@@ -9,13 +9,13 @@ script Drayton
   if var VAR_PALDEA_BB_DRAYTON >= 99 goto Beaten
   if var VAR_PALDEA_BB_DRAYTON == 2 goto Battle
   say "Heya. You found me. I was going to hide, but you have to stand up for that."
-  say "My trial's a line of people who aren't me. Anton, Beatriz, Cosmo. One after another, no breaks. I don't make the rules. I mean, I do."
+  say "My trial's a line of people who aren't me. Alaric, Beatriz, Cosmo. One after another, no breaks. I don't make the rules. I mean, I do."
   ask "Take on all three of Drayton's students in a row?"
   if no goto Later
-  faceto gauntlet_anton player
-  speaker "Anton"
+  faceto gauntlet_alaric player
+  speaker "Alaric"
   say "A first, then. Try to remember me!"
-  battle gauntlet_anton as "paldea_bb_anton"
+  battle gauntlet_alaric as "paldea_bb_alaric"
   faceto gauntlet_beatriz player
   speaker "Beatriz"
   say "No, don't sit down. Straight on!"

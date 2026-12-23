@@ -1,0 +1,125 @@
+{
+  "displayName": {
+    "en": [
+      "Blueberry Academy"
+    ],
+    "text": [
+      "Academia Blueberry"
+    ]
+  },
+  "people": {
+    "nurse_blueberry": {
+      "name": {
+        "en": [
+          "Nurse"
+        ],
+        "text": [
+          "Asistenta"
+        ]
+      }
+    },
+    "12,3": {
+      "name": {
+        "en": [
+          "PC Terminal"
+        ],
+        "text": [
+          "Terminal PC"
+        ]
+      }
+    },
+    "blueberry_clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzătorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Clerk: School shop! Pens, Potions, Poké Balls. We sell a great many more of the last two."
+        ],
+        "text": [
+          "Vânzător: Magazinul școlii! Pixuri, Poțiuni, Poké Balls. Din ultimele două vindem cu mult mai multe."
+        ]
+      }
+    },
+    "cyrano_hall": {
+      "name": {
+        "en": [
+          "Cyrano"
+        ],
+        "text": [
+          "Cyrano"
+        ]
+      }
+    },
+    "lacey_hall": {
+      "name": {
+        "en": [
+          "Lacey"
+        ],
+        "text": [
+          "Lacey"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "One moment. I'm finding my place in the speech."
+        ],
+        "text": [
+          "O clipă. Caut unde am rămas în discurs."
+        ]
+      }
+    },
+    "blueberry_pilot": {
+      "name": {
+        "en": [
+          "Attendant"
+        ],
+        "text": [
+          "Însoțitoarea"
+        ]
+      }
+    },
+    "hall_student_a": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Student"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The door behind me's the League's club room. Knock, wait, and don't say \"wowzers\". He hates it now."
+        ],
+        "text": [
+          "Ușa din spatele meu e sala clubului Ligii. Bate, așteaptă și nu spune „măiculiță”. Acum nu mai suportă."
+        ]
+      }
+    },
+    "hall_student_b": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Student"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "You can hear the sea if you put your ear to the wall. Or it's the plumbing. We've a bet on it."
+        ],
+        "text": [
+          "Dacă lipești urechea de perete, auzi marea. Sau țevile. Am pus pariu pe asta."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

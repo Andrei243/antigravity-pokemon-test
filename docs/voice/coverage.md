@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1957 | 1893 | 64 | 1 | 0 |
-| Scripts (`script:`) | 15692 | 15081 | 611 | 18 | 36 |
+| People of the hand-made maps (`map:`) | 1969 | 1905 | 64 | 1 | 0 |
+| Scripts (`script:`) | 15802 | 15189 | 613 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 26111 | 25394 | 717 | 23 | 36 |
+| **All** | 26233 | 25514 | 719 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -23,16 +23,16 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 |---|---|
 | a Pokémon's cry | 271 |
 | a question's answers | 1368 |
-| a sign | 1824 |
+| a sign | 1827 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 337 |
-| the game's own voice (text) | 2905 |
+| the game's own voice (text) | 2918 |
 
 ## The cast
 
-- Named characters: 1109 voices (486 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1120 voices (497 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 618 voices.
-- Archetypes in use: 256, with 773 voices to cast (V5).
+- Archetypes in use: 258, with 779 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 498.
 
 ## Lines by voice
@@ -43,7 +43,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 |---|---|---|
 | `look:gentleman (any)` | 1244 | 54 |
 | `rival` | 672 | 21 |
-| `look:clerk (any)` | 657 | 17 |
+| `look:clerk (any)` | 658 | 17 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 601 | 10 |
 | `look:lass (any)` | 586 | 22 |
@@ -121,6 +121,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:battle_girl (any)` | 60 | 0 |
 | `class:beauty (any)` | 60 | 0 |
 | `cheren` | 59 | 1 |
+| `kieran` | 59 | 2 |
 | `prof_elm` | 59 | 1 |
 | `officer` | 57 | 5 |
 | `royale_judge` | 57 | 0 |
@@ -135,7 +136,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:gentleman (any)` | 50 | 0 |
 | `class:young_couple (any)` | 50 | 0 |
 | `drayden` | 50 | 0 |
-| `kieran` | 50 | 1 |
 | `clair` | 49 | 4 |
 | `depot_agent` | 49 | 3 |
 | `look:lockwork_agent_m (any)` | 49 | 0 |
@@ -159,6 +159,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `flint` | 43 | 1 |
 | `look:clown (any)` | 43 | 0 |
 | `mystery` | 43 | 4 |
+| `carmine` | 42 | 0 |
 | `class:bird_keeper_gs (any)` | 42 | 0 |
 | `class:ruin_maniac (any)` | 42 | 0 |
 | `look:blackbelt (any)` | 42 | 1 |
@@ -190,12 +191,12 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:trainer (any)` | 36 | 0 |
 | `mars` | 36 | 0 |
 | `president` | 36 | 0 |
-| `carmine` | 35 | 0 |
 | `kurt` | 35 | 6 |
 | `move_deleter` | 35 | 5 |
 | `class:school_kid (any)` | 34 | 0 |
 | `class:super_nerd (any)` | 34 | 0 |
 | `clay` | 34 | 3 |
+| `lacey` | 34 | 0 |
 | `look:expert_m (any)` | 34 | 0 |
 | `mr_briney` | 34 | 1 |
 | `psychic` | 34 | 1 |

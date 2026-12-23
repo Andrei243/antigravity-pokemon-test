@@ -87,7 +87,7 @@ internal static partial class OpenMonumentArt
             for (int i = 0; i < Ribs; i++)
             {
                 float a = MathF.Tau * i / Ribs;
-                for (int s = 0; s < Steps; s++) Beam(At(a, Crown * s / Steps), At(a, Crown * (s + 1) / Steps), 0.8f, steel, White);
+                for (int s = 0; s < Steps; s++) Beam(At(a, Crown * s / Steps), At(a, Crown * (s + 1) / Steps), 0.6f, steel, White);
                 foreach (int hoop in new[] { 2, 4, 6, 8 })
                 {
                     float t = Crown * hoop / Steps;
@@ -275,6 +275,30 @@ internal static partial class OpenMonumentArt
             {
                 float rr = r * size;
                 Lathe(x, z, new[] { (rr * 0.3f, y - 0.05f), (rr * 0.92f, y + 0.1f), (rr, y + 0.32f), (rr * 0.72f, y + 0.66f), (0.05f, y + 0.8f) }, 12, leaves, White);
+            }
+        }
+
+        /// <summary>What Crispin sends one out for, by its name's last digit: a bush of red peppers (1) or sour yellow berries (2), or a low grey herb (3).</summary>
+        public void SpiceBush(int which)
+        {
+            float high = MathF.Max(0.6f, h), r = MathF.Min(w, d) / 2f;
+            Color leaf = which == 3 ? new(142, 156, 148, 255) : PalmLeaf, light = which == 3 ? new(186, 198, 186, 255) : PalmLeafLight, dark = which == 3 ? new(98, 112, 112, 255) : PalmLeafDark;
+            Color fruit = which switch { 1 => new(216, 52, 40, 255), 2 => new(240, 214, 78, 255), _ => new(170, 142, 196, 255) };
+            var leaves = kit.Face($"mon.b.spice.{which}", 32, 32, c =>
+            {
+                c.Rect(0, 0, 32, 32, leaf);
+                for (int i = 0; i < 110; i++) c.Rect(i * 13 % 31, i * 29 % 31, 2, 1, i % 3 == 0 ? dark : light);
+            });
+            foreach (var (x, z, size) in new[] { (0f, 0f, 1f), (-0.5f * r, 0.36f * r, 0.6f), (0.52f * r, 0.2f * r, 0.66f) })
+                Lathe(x, z, new[] { (r * 0.5f * size, -0.1f), (r * 0.72f * size, high * 0.35f * size), (r * 0.6f * size, high * 0.74f * size), (0.03f, high * size) }, 9, leaves, White, x);
+            // The fruit, hung over the leaves: long peppers, round berries, the herb's little violet flowers
+            var ripe = kit.Face($"mon.b.fruit.{which}", 4, 4, c => { c.Rect(0, 0, 4, 4, fruit); c.Rect(0, 0, 2, 1, PixelCanvas.Light1(fruit, 0.4f)); });
+            for (int i = 0; i < 16; i++)
+            {
+                float a = MathF.Tau * (i * 7 % 16) / 16f, v = 0.3f + 0.5f * (i * 5 % 16) / 16f, out_ = r * (0.74f - 0.22f * v) + 0.02f, y = high * v;
+                float half = which == 1 ? 0.035f : 0.05f, tall = which == 1 ? 0.2f : 0.1f;
+                float fx = MathF.Sin(a) * out_, fz = MathF.Cos(a) * out_;
+                Box(fx - half, fx + half, y - tall, y, fz - half, fz + half, ripe, ripe, ripe, White, bottom: true);
             }
         }
 

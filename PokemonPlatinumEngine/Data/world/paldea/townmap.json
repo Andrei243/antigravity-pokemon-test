@@ -59,7 +59,7 @@
     { "key": "terarium_central_plaza", "flag": "FLAG_FIRST_ARRIVAL_TERARIUM_CENTRAL_PLAZA", "about": "A round plaza where the lift from Blueberry Academy comes up into the dome, under the mast that makes its weather." },
     { "key": "terarium_savanna_biome", "about": "Dry grass and flat-topped trees round a waterhole. Crispin of the BB League cooks here." },
     { "key": "terarium_coastal_biome", "about": "A beach, a warm lagoon and an island on a bar of sand, where Lacey of the BB League keeps her court." },
-    { "key": "terarium_canyon_biome", "about": "Red walls, a bridge of rock and a mesa, with Amarys of the BB League on its top." },
+    { "key": "terarium_canyon_biome", "about": "High walls, a bridge of rock and a mesa, with Amarys of the BB League on its top." },
     { "key": "terarium_polar_biome", "about": "Snow the year round, a tarn with ice on it and a white hill. Drayton of the BB League is somewhere in it." },
     { "key": "terarium_chargestone_cavern", "about": "Blue stones full of electricity, under the ridge between the canyon and the snow." },
     { "key": "terarium_torchlit_labyrinth", "about": "A ring of torchlit ways and one blind end, under the ridge between the coast and the savanna." }

@@ -4672,7 +4672,8 @@
         "personality": 1537169265
       },
       {
-        "species": "Golem-Alola",
+        "species": "Golem",
+        "form": "Golem-Alola",
         "level": 70,
         "ivScale": 20,
         "personality": 3789740374
@@ -4813,13 +4814,15 @@
     "doubleBattle": true,
     "party": [
       {
-        "species": "Sandslash-Alola",
+        "species": "Sandslash",
+        "form": "Sandslash-Alola",
         "level": 72,
         "ivScale": 20,
         "personality": 2266280293
       },
       {
-        "species": "Ninetales-Alola",
+        "species": "Ninetales",
+        "form": "Ninetales-Alola",
         "level": 72,
         "ivScale": 20,
         "personality": 2868543034
@@ -4891,7 +4894,8 @@
         "personality": 2021759220
       },
       {
-        "species": "Muk-Alola",
+        "species": "Muk",
+        "form": "Muk-Alola",
         "level": 71,
         "ivScale": 20,
         "personality": 209758237
@@ -4899,8 +4903,8 @@
     ]
   },
   {
-    "id": "paldea_bb_anton",
-    "name": "Anton",
+    "id": "paldea_bb_alaric",
+    "name": "Alaric",
     "class": "Student",
     "ai": [
       "Basic",
@@ -5034,7 +5038,8 @@
         "personality": 328819281
       },
       {
-        "species": "Rotom-Heat",
+        "species": "Rotom",
+        "form": "Rotom-Heat",
         "level": 78,
         "ivScale": 30,
         "personality": 2951330486

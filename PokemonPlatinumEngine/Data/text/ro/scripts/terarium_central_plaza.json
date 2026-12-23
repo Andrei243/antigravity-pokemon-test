@@ -1,0 +1,102 @@
+{
+  "TheTour": [
+    {
+      "en": [
+        "Lacey"
+      ],
+      "text": [
+        "Lacey"
+      ]
+    },
+    {
+      "en": [
+        "There you are. This is the Terarium: four countries under one roof. Please hold your questions until the end."
+      ],
+      "text": [
+        "Iată-te. Acesta e Terarium: patru țări sub un singur acoperiș. Vă rog, întrebările la sfârșit."
+      ]
+    },
+    {
+      "en": [
+        "Savanna! Grass, heat, and Crispin, who cooks. If you smell burning it's probably lunch."
+      ],
+      "text": [
+        "Savana! Iarbă, căldură și Crispin, care gătește. Dacă miroase a ars, probabil e prânzul."
+      ]
+    },
+    {
+      "en": [
+        "Coast! The island at the end of the sand is my court. It has the nicest view, and that isn't an opinion."
+      ],
+      "text": [
+        "Coasta! Insula de la capătul nisipului e terenul meu. Are cea mai frumoasă priveliște, și asta nu e o părere."
+      ]
+    },
+    {
+      "en": [
+        "Canyon! Amarys keeps the top of the mesa. She says exactly what she means. It takes some getting used to."
+      ],
+      "text": [
+        "Canionul! Amarys ține vârful mesei. Spune exact ce gândește. Îți ia ceva să te obișnuiești."
+      ]
+    },
+    {
+      "en": [
+        "And the snow. Drayton's in there somewhere. If you find him awake, write down the time."
+      ],
+      "text": [
+        "Și zăpada. Drayton e pe acolo, pe undeva. Dacă îl găsești treaz, notează ora."
+      ]
+    },
+    {
+      "en": [
+        "The two caves join the biomes up behind, so you can walk all the way round. The warden by the lift sees to tired teams."
+      ],
+      "text": [
+        "Cele două peșteri leagă biomurile prin spate, așa că poți face înconjurul pe jos. Îngrijitorul de lângă lift vede de echipele obosite."
+      ]
+    },
+    {
+      "en": [
+        "That's the end. No questions? Good. Now come and see the League's club room, back in the hall and on the right."
+      ],
+      "text": [
+        "Asta a fost. Nicio întrebare? Bine. Acum vino să vezi sala clubului Ligii, înapoi în hol, pe dreapta."
+      ]
+    },
+    {
+      "en": [
+        "I'll warn you: the Champion's not in a good mood. He hasn't been in one since he won."
+      ],
+      "text": [
+        "Te previn: Campionul nu e bine dispus. N-a mai fost de când a câștigat."
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "Warden"
+      ],
+      "text": [
+        "Îngrijitorul"
+      ]
+    },
+    {
+      "en": [
+        "Sand in the paws, snow in the ears. Let's have a look at them."
+      ],
+      "text": [
+        "Nisip în lăbuțe, zăpadă în urechi. Ia să ne uităm la ei."
+      ]
+    },
+    {
+      "en": [
+        "Good as new. Try to bring them back the same color."
+      ],
+      "text": [
+        "Ca noi. Încearcă să-i aduci înapoi de aceeași culoare."
+      ]
+    }
+  ]
+}

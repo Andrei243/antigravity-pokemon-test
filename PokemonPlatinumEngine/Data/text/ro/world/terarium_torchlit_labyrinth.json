@@ -1,0 +1,33 @@
+{
+  "people": {
+    "terarium_wren": {
+      "dialog": {
+        "en": [
+          "I've been going round this ring since lunch. You'll do for a landmark!",
+          "If I go left at you, then... no. That's the ring again."
+        ],
+        "text": [
+          "De la prânz tot dau ocol inelului ăstuia. O să-mi fii reper!",
+          "Dacă o iau la stânga de la tine, atunci... nu. Iar e inelul."
+        ]
+      },
+      "before": {
+        "en": [
+          "I've been going round this ring since lunch. You'll do for a landmark!"
+        ],
+        "text": [
+          "De la prânz tot dau ocol inelului ăstuia. O să-mi fii reper!"
+        ]
+      },
+      "after": {
+        "en": [
+          "If I go left at you, then... no. That's the ring again."
+        ],
+        "text": [
+          "Dacă o iau la stânga de la tine, atunci... nu. Iar e inelul."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

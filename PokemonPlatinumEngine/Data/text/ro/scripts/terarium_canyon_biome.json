@@ -1,0 +1,156 @@
+{
+  "Amarys": [
+    {
+      "en": [
+        "Amarys"
+      ],
+      "text": [
+        "Amarys"
+      ]
+    },
+    {
+      "en": [
+        "You climbed at an average of four kilometers an hour. That is the correct speed. I am Amarys."
+      ],
+      "text": [
+        "Ai urcat cu o medie de patru kilometri pe oră. Este viteza corectă. Eu sunt Amarys."
+      ]
+    },
+    {
+      "en": [
+        "My trial has four rings. The first is under the arch, the second at the north bend, the third at the west end of the floor."
+      ],
+      "text": [
+        "Proba mea are patru inele. Primul e sub arcadă, al doilea la cotul de nord, al treilea la capătul de vest al văii."
+      ]
+    },
+    {
+      "en": [
+        "The fourth is on the far table. It is reached over the arch. Ride or walk: I measure the order, not the time."
+      ],
+      "text": [
+        "Al patrulea e pe platoul de vizavi. Se ajunge peste arcadă. Călare sau pe jos: eu măsor ordinea, nu timpul."
+      ]
+    },
+    {
+      "en": [
+        "You are not entered in the League. The club room is in the academy's hall. The door is on the right. I will be here."
+      ],
+      "text": [
+        "Nu ești în Ligă. Sala clubului e în holul academiei. Ușa e în dreapta. Eu voi fi aici."
+      ]
+    },
+    {
+      "en": [
+        "Under the arch. The north bend. The west end. The far table, over the arch. You have not finished. I would have seen you."
+      ],
+      "text": [
+        "Sub arcadă. Cotul de nord. Capătul de vest. Platoul de vizavi, peste arcadă. N-ai terminat. Te-aș fi văzut."
+      ]
+    },
+    {
+      "en": [
+        "Four rings, in order. I watched all of it from here. You waved at the third one. That was not required."
+      ],
+      "text": [
+        "Patru inele, în ordine. Am privit totul de aici. La al treilea ai făcut cu mâna. Nu era cerut."
+      ]
+    },
+    {
+      "en": [
+        "I have decided that I liked it."
+      ],
+      "text": [
+        "Am hotărât că mi-a plăcut."
+      ]
+    },
+    {
+      "en": [
+        "Battle Amarys of the Elite Four?"
+      ],
+      "text": [
+        "Lupți cu Amarys din Elita celor Patru?"
+      ]
+    },
+    {
+      "en": [
+        "Good. I will not hold back. I do not know how it is done."
+      ],
+      "text": [
+        "Bine. Nu mă voi abține. Nu știu cum se face."
+      ]
+    },
+    {
+      "en": [
+        "Amarys"
+      ],
+      "text": [
+        "Amarys"
+      ]
+    },
+    {
+      "en": [
+        "I calculated that I would win. I will check the calculation. That is one of the four for you. Congratulations. I mean it."
+      ],
+      "text": [
+        "Am calculat că voi câștiga. Voi verifica acest calcul. Ai trecut de una din cei patru. Felicitări. Vorbesc serios."
+      ]
+    },
+    {
+      "en": [
+        "Understood. I will stand here."
+      ],
+      "text": [
+        "Am înțeles. Voi sta aici."
+      ]
+    },
+    {
+      "en": [
+        "I have checked the calculation. There was no error in it. You were the error. This is a compliment."
+      ],
+      "text": [
+        "Am verificat calculul. Nu avea nicio eroare. Eroarea ai fost tu. Acesta e un compliment."
+      ]
+    }
+  ],
+  "RingOne": [
+    {
+      "en": [
+        "The first ring rang as {player} went through. Next, the north bend."
+      ],
+      "text": [
+        "Primul inel a sunat când a trecut {player}. Urmează cotul de nord."
+      ]
+    }
+  ],
+  "RingTwo": [
+    {
+      "en": [
+        "The second ring rang. Next, the west end of the canyon's floor."
+      ],
+      "text": [
+        "A sunat al doilea inel. Urmează capătul de vest al văii."
+      ]
+    }
+  ],
+  "RingThree": [
+    {
+      "en": [
+        "The third ring rang. The last is on the far table, over the arch."
+      ],
+      "text": [
+        "A sunat al treilea inel. Ultimul e pe platoul de vizavi, peste arcadă."
+      ]
+    }
+  ],
+  "RingFour": [
+    {
+      "en": [
+        "The fourth ring rang, and somebody on the mesa across the canyon nodded, once."
+      ],
+      "text": [
+        "A sunat al patrulea inel, iar cineva de pe mesa, de peste canion, a dat din cap, o dată."
+      ]
+    }
+  ]
+}

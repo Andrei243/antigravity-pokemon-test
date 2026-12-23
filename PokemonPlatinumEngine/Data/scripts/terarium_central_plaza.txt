@@ -50,5 +50,5 @@ script Warden
   say "Sand in the paws, snow in the ears. Let's have a look at them."
   heal
   fanfare heal
-  say "Good as new. Try to bring them back the same colour."
+  say "Good as new. Try to bring them back the same color."
   end

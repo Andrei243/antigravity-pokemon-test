@@ -89,7 +89,7 @@
   "people": [
     { "name": "lacey_court", "at": [-94, 4.18, 89.5], "yaw": 0, "look": "lacey", "displayName": "Lacey", "script": "Lacey", "shownBy": "FLAG_PALDEA_BB_LACEY_AT_COURT" },
     { "name": "terarium_marisol", "at": [-51, 5.01, 52], "yaw": 120, "trainer": "paldea_bb_student_marisol", "lines": ["The tide's on a timer here. So's my patience! Battle!", "Out goes the tide. Out goes me."], "sight": { "length": 8, "angle": 50 } },
-    { "name": "terarium_kai", "at": [-71, 2.82, 67], "yaw": 120, "trainer": "paldea_bb_student_kai", "lines": ["Nobody crosses to the island dry. Metaphorically!", "You're dry. You're completely dry."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "terarium_kai", "at": [-64.5, 3.17, 65], "yaw": 120, "trainer": "paldea_bb_student_kai", "lines": ["Nobody crosses to the island dry. Metaphorically!", "You're dry. You're completely dry."], "sight": { "length": 8, "angle": 50 } },
     { "name": "terarium_elin", "at": [-80, 4.33, 33], "yaw": 60, "trainer": "paldea_bb_student_elin", "lines": ["I was asleep under this palm until your bag jingled. This is on you!", "Good night. I mean it this time."], "sight": { "length": 8, "angle": 50 } },
     { "name": "coast_swimmer", "at": [-42, 3.86, 71], "yaw": 250, "look": "swimmer_m", "displayName": "Swimmer", "lines": ["Real sea on the outside, pretend sea on the inside. I've swum both. This one's warmer and has a café."] },
     { "name": "coast_slowpoke", "at": [-46, 3.38, 68], "yaw": 300, "species": "Slowpoke", "displayName": "Slowpoke", "lines": ["Slowpoke has its tail in the water. You've time to read its whole Pokédex entry before it looks round."] }

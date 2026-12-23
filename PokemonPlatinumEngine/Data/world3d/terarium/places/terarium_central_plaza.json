@@ -38,7 +38,7 @@
     { "name": "the snow's pillar 24", "min": [25.75, 11.98, -19.25], "max": [26.25, 14.98, -18.75] }
   ],
   "monuments": [
-    { "name": "the dome", "kind": "terariumDome", "min": [-176, 50, -176], "max": [176, 122, 176] },
+    { "name": "the dome", "kind": "terariumDome", "min": [-172, 40, -172], "max": [172, 112, 172] },
     { "name": "the climate mast", "kind": "climateMast", "min": [-2.5, 12, 5.5], "max": [2.5, 36, 10.5] },
     { "name": "a lamp of the plaza 1", "kind": "lamp", "min": [-13.4, 12, -9.4], "max": [-12.6, 15.8, -8.6] },
     { "name": "a lamp of the plaza 2", "kind": "lamp", "min": [12.6, 12, -9.4], "max": [13.4, 15.8, -8.6] },

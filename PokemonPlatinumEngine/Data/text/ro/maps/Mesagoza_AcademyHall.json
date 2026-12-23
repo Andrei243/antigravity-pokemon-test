@@ -73,6 +73,26 @@
           "Șoferul"
         ]
       }
+    },
+    "blueberry_director": {
+      "name": {
+        "en": [
+          "Cyrano"
+        ],
+        "text": [
+          "Cyrano"
+        ]
+      }
+    },
+    "blueberry_attendant": {
+      "name": {
+        "en": [
+          "Attendant"
+        ],
+        "text": [
+          "Însoțitoarea"
+        ]
+      }
     }
   },
   "signs": {}

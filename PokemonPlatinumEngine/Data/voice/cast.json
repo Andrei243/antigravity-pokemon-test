@@ -101,6 +101,10 @@
       "note": "first spoken at LumioseCity_TableATrois.txt(22)",
       "provisional": true
     },
+    "alaric": {
+      "note": "first spoken at terarium_polar_biome.txt(16)",
+      "provisional": true
+    },
     "alder": {
       "note": "first spoken at floccesy_town.txt(22)",
       "provisional": true
@@ -119,6 +123,10 @@
     },
     "altar_keeper": {
       "note": "first spoken at poni_altar.txt(167)",
+      "provisional": true
+    },
+    "amarys": {
+      "note": "first spoken at terarium_canyon_biome.txt(9)",
       "provisional": true
     },
     "ampere": {
@@ -368,6 +376,10 @@
     },
     "bea": {
       "note": "first spoken at StowOnSide_StadiumPitch.txt(18)",
+      "provisional": true
+    },
+    "beatriz": {
+      "note": "first spoken at terarium_polar_biome.txt(20)",
       "provisional": true
     },
     "beauty": {
@@ -4313,6 +4325,10 @@
       "note": "first spoken at KalosRoute7_BattleChateau.txt(183)",
       "provisional": true
     },
+    "cosmo": {
+      "note": "first spoken at terarium_polar_biome.txt(24)",
+      "provisional": true
+    },
     "costache": {
       "note": "first spoken at Voioasa_PalaceNightRoom.txt(8)",
       "provisional": true
@@ -4392,6 +4408,10 @@
       "note": "first spoken at striaton_city_2.txt(48)",
       "provisional": true
     },
+    "crispin": {
+      "note": "first spoken at terarium_savanna_biome.txt(8)",
+      "provisional": true
+    },
     "cristin": {
       "note": "first spoken at phone.txt(350)",
       "provisional": true
@@ -4453,6 +4473,10 @@
         "pitch": 0.97,
         "accent": "en-us"
       }
+    },
+    "cyrano": {
+      "note": "first spoken at Blueberry_EntranceHall.txt(13)",
+      "provisional": true
     },
     "cyrus": {
       "brief": {
@@ -4735,6 +4759,10 @@
     },
     "drayden": {
       "note": "first spoken at opelucid_city.txt(101)",
+      "provisional": true
+    },
+    "drayton": {
+      "note": "first spoken at Blueberry_LeagueClub.txt(36)",
       "provisional": true
     },
     "dulse": {
@@ -6117,6 +6145,10 @@
         "pitch": 0.908,
         "accent": "en-us"
       }
+    },
+    "lacey": {
+      "note": "first spoken at Blueberry_EntranceHall.txt(17)",
+      "provisional": true
     },
     "lady_celeste": {
       "note": "first spoken at PokemonMansion.txt(122)",
@@ -10281,16 +10313,16 @@
       "note": "first spoken at AreaZero.txt(68)",
       "provisional": true
     },
-    "perrin": {
-      "note": "first spoken at kitakami_timeless_woods.txt(7)",
-      "provisional": true
-    },
     "peonia": {
       "note": "first spoken at tundra_slippery_slope.txt(17): Peony's daughter, sixteen, dry, tired of being toured",
       "provisional": true
     },
     "peony": {
       "note": "first spoken at Freezington_PeonysLodge.txt(13): the tour's father, loud, warm, a shout to every sentence",
+      "provisional": true
+    },
+    "perrin": {
+      "note": "first spoken at kitakami_timeless_woods.txt(7)",
       "provisional": true
     },
     "petrel": {
@@ -12089,11 +12121,13 @@
     "Agatha": "agatha",
     "Agnès": "agnes",
     "Aide": "look:aide",
+    "Alaric": "alaric",
     "Alder": "alder",
     "Aliana": "aliana",
     "Alice": "alice",
     "Allister": "allister",
     "Altar Keeper": "altar_keeper",
+    "Amarys": "amarys",
     "Ampère": "ampere",
     "Anatole": "anatole",
     "Announcer": "look:announcer",
@@ -12126,6 +12160,7 @@
     "Bastien": "bastien",
     "Battle Fan": "battle_fan",
     "Bea": "bea",
+    "Beatriz": "beatriz",
     "Beauty": "beauty",
     "Bede": "bede",
     "Bellhop": "bellhop",
@@ -12227,6 +12262,7 @@
     "Cook": "cook",
     "Cooltrainer": "cooltrainer",
     "Corentin": "corentin",
+    "Cosmo": "cosmo",
     "Costache": "costache",
     "Costel": "costel",
     "Cowgirl": "cowgirl",
@@ -12234,12 +12270,14 @@
     "Craftswoman": "craftswoman",
     "Crasher Wake": "crasher_wake",
     "Cress": "cress",
+    "Crispin": "crispin",
     "Cristin": "cristin",
     "Crystal Carver": "crystal_carver",
     "Cup Clerk": "cup_clerk",
     "Curator": "curator",
     "Cyclist": "cyclist",
     "Cynthia": "cynthia",
+    "Cyrano": "cyrano",
     "Cyrus": "cyrus",
     "Dahlia": "dahlia",
     "Dalton": "dalton",
@@ -12267,6 +12305,7 @@
     "Drake": "drake",
     "Drasna": "drasna",
     "Drayden": "drayden",
+    "Drayton": "drayton",
     "Dulse": "dulse",
     "Dumitru": "dumitru",
     "Dusty": "dusty",
@@ -12432,6 +12471,7 @@
     "Kukui": "kukui",
     "Kuni": "kuni",
     "Kurt": "kurt",
+    "Lacey": "lacey",
     "Lady": "look:lady",
     "Lady Celeste": "lady_celeste",
     "Lamp Keeper": "lamp_keeper",
@@ -12582,9 +12622,9 @@
     "Pavel": "pavel",
     "Paxton": "paxton",
     "Penny": "penny",
-    "Perrin": "perrin",
     "Peonia": "peonia",
     "Peony": "peony",
+    "Perrin": "perrin",
     "Petrel": "petrel",
     "Pharmacist": "pharmacist",
     "Philibert": "philibert",

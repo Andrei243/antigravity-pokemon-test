@@ -302,7 +302,7 @@ public class TerariumTests
         int fought = 0;
         g.Play("terarium_polar_biome", "Drayton", fight: _ => ++fought == 2 ? BattleOutcome.Lost : BattleOutcome.Won);
         Assert.Equal(0, g.Story.Var("VAR_PALDEA_BB_DRAYTON"));
-        Assert.Equal(new[] { "paldea_bb_anton", "paldea_bb_beatriz", "paldea_bb_cosmo", "paldea_drayton" }, g.Fights(g.Play("terarium_polar_biome", "Drayton")));
+        Assert.Equal(new[] { "paldea_bb_alaric", "paldea_bb_beatriz", "paldea_bb_cosmo", "paldea_drayton" }, g.Fights(g.Play("terarium_polar_biome", "Drayton")));
     }
 
     [Theory]

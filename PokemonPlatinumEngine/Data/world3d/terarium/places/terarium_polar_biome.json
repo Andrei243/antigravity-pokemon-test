@@ -5,8 +5,8 @@
   "markers": [
     { "name": "polar_way_in", "at": [42, 13.31, -41], "yaw": 135 },
     { "name": "polar_court", "at": [106, 16.6, -42], "yaw": 180 },
-    { "name": "polar_tarn", "at": [60, 15.1, -74], "yaw": 60 },
-    { "name": "polar_hill", "at": [112, 38.19, -98], "yaw": 0 },
+    { "name": "polar_tarn", "at": [60, 15.11, -74], "yaw": 60 },
+    { "name": "polar_hill", "at": [112, 31.13, -98], "yaw": 0 },
     { "name": "polar_cavern_mouth", "at": [29, 12.58, -114], "yaw": 270 },
     { "name": "polar_gap", "at": [118, 14.18, -10], "yaw": 0 }
   ],
@@ -82,10 +82,10 @@
   ],
   "people": [
     { "name": "drayton_court", "at": [106, 16.58, -49], "yaw": 0, "look": "drayton", "displayName": "Drayton", "script": "Drayton", "shownBy": "FLAG_PALDEA_BB_DRAYTON_AT_COURT" },
-    { "name": "gauntlet_anton", "at": [99.5, 16.6, -41], "yaw": 180, "look": "bb_student_m", "displayName": "Anton", "lines": ["I'm first. It's not that I'm the weakest. It's alphabetical."] },
+    { "name": "gauntlet_alaric", "at": [99.5, 16.6, -41], "yaw": 180, "look": "bb_student_m", "displayName": "Alaric", "lines": ["I'm first. It's not that I'm the weakest. It's alphabetical."] },
     { "name": "gauntlet_beatriz", "at": [106, 16.6, -39.6], "yaw": 180, "look": "bb_student_f", "displayName": "Beatriz", "lines": ["Nobody's got past me with a full team since the spring."] },
     { "name": "gauntlet_cosmo", "at": [112.5, 16.6, -41], "yaw": 180, "look": "bb_student_m", "displayName": "Cosmo", "lines": ["I go last. Drayton says it's because I'm dramatic."] },
-    { "name": "terarium_freya", "at": [72, 14.54, -53], "yaw": 250, "trainer": "paldea_bb_student_freya", "lines": ["I packed for a beach. Nobody told me which way the beach was! Battle me, I'm freezing!", "Oh, that helped. I can feel my hands."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "terarium_freya", "at": [72, 14.5, -53], "yaw": 250, "trainer": "paldea_bb_student_freya", "lines": ["I packed for a beach. Nobody told me which way the beach was! Battle me, I'm freezing!", "Oh, that helped. I can feel my hands."], "sight": { "length": 8, "angle": 50 } },
     { "name": "terarium_osk", "at": [51, 13.97, -79], "yaw": 20, "trainer": "paldea_bb_student_osk", "lines": ["Quiet. They're asleep under the ice. ...All right. Loudly, then!", "Well, they're awake now."], "sight": { "length": 8, "angle": 50 } },
     { "name": "terarium_ines", "at": [116, 15.72, -24], "yaw": 350, "trainer": "paldea_bb_student_ines", "lines": ["Last stop before the court. Show me you're not wasting Drayton's time!", "You're not. He'll be so annoyed. He'll have to stand up."], "sight": { "length": 8, "angle": 50 } },
     { "name": "polar_researcher", "at": [60, 14.58, -70], "yaw": 150, "look": "scientist_f", "displayName": "Researcher", "lines": ["It's minus four in here and twenty-six behind that ridge. The heating bill goes straight to the director. He sighs, and he pays it."] }

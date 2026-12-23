@@ -54,7 +54,7 @@ script SpiceOne
   if flag FLAG_PALDEA_BB_SPICE_1 end
   setflag FLAG_PALDEA_BB_SPICE_1
   sound "grotto_rustle"
-  text "Red peppers, warm from the sun. {player} picked a handful, and won't rub {player}'s eyes for a while."
+  text "Red peppers, warm from the sun. {player} picked a handful. Best not to rub your eyes for a while."
   end
 
 

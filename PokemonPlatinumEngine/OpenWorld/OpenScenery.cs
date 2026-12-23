@@ -247,6 +247,8 @@ public enum OpenMonumentKind
     Palm,
     /// <summary>A flat-topped tree of the savanna, its crown the box's width.</summary>
     FlatTopTree,
+    /// <summary>A bush of red peppers, one of sour berries or a low grey herb, by its name's last digit (1 to 3).</summary>
+    SpiceBush,
     /// <summary>A torch on an iron post.</summary>
     Torch,
     /// <summary>Blue crystals full of electricity, lit from inside.</summary>
