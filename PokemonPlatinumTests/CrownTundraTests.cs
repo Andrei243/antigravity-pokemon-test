@@ -79,6 +79,9 @@ public class CrownTundraTests
             var place = OpenPlaceFiles.Read(File.ReadAllText(Path.Combine(Folder, OpenPlaceFiles.Folder, key + ".json")), key);
             foreach (var marker in place.Markers) Assert.True(map.AreaAt(map.Marker(marker.Name)!.Pos)?.Key == key, $"{marker.Name} of {key} is in {map.AreaAt(map.Marker(marker.Name)!.Pos)?.Key}");
         }
+        // A solid that is no building is held whole by its piece, or it would be drawn as a bare block over it
+        foreach (var solid in map.Solids.Where(b => map.Buildings.All(x => x.Box.Name != b.Name)))
+            Assert.True(map.Monuments.Any(m => m.Holds(solid)), $"{solid.Name} is drawn as a block");
         Assert.Equal(4, map.Monuments.Count(m => m.Kind == OpenMonumentKind.TitanTemple));
         Assert.Equal(4, map.Monuments.Where(m => m.Kind == OpenMonumentKind.TitanTemple).Select(m => m.Name[^1]).Distinct().Count());
     }

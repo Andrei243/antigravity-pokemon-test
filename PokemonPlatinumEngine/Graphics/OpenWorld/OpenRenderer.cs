@@ -606,7 +606,8 @@ internal sealed class OpenRenderer
         // The rings to the horizon (plan 32 · OW9), their hills the map's own by its name, and their far forests; where
         // a long run of the border is under water, the sea beyond it (plan 34 · PD1's second session)
         var land = OpenHorizon.Of(bounds, (x, z) => ground.Footing(x, z, 2000, -2000)?.Y is { } y ? (float)y : null, Core.SplitMix.Fnv(map.Name),
-            waterAt: (x, z) => ground.WaterAt(x, z) is { } w ? (float)w : null);
+            waterAt: (x, z) => ground.WaterAt(x, z) is { } w ? (float)w : null,
+            snowAt: (x, z) => ground.CoverUnder(x, z, 2000, -2000) == OpenCover.Snow);
         horizon = land.Mesh.Pack();
         Gpu.Upload(ref horizon, "openchunk");
         HorizonTriangles = land.Mesh.Triangles;

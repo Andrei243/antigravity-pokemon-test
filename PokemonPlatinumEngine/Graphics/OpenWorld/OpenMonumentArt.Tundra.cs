@@ -187,7 +187,7 @@ internal static partial class OpenMonumentArt
             }
             // the crown: a round over each bough, one in the middle, all flat-topped
             void Crown(float cx, float cz, float rad, float y, float tall, float turn) =>
-                Lathe(cx, cz, new[] { (rad * 0.3f, y - tall * 0.34f), (rad * 0.86f, y - tall * 0.2f), (rad, y + tall * 0.1f), (rad * 0.8f, y + tall * 0.42f), (rad * 0.4f, y + tall * 0.6f), (0.02f, y + tall * 0.66f) }, 9, leaves, White, turn);
+                Lathe(cx, cz, new[] { (0.02f, y - tall * 0.3f), (rad * 0.86f, y - tall * 0.2f), (rad, y + tall * 0.1f), (rad * 0.8f, y + tall * 0.42f), (rad * 0.4f, y + tall * 0.6f), (0.02f, y + tall * 0.66f) }, 9, leaves, White, turn);
             for (int i = 0; i < 5; i++)
             {
                 float a = MathF.Tau * i / 5f + 0.2f, k = r * 0.58f;

@@ -37,6 +37,19 @@ partial class Harness
             Shot(shot);
             TellOpenShot(shot);
         }
+        // What stands too tall for the walk's own camera: the same, looked up at (a pitch under nought) or down on
+        void Up(string shot, double x, double z, double yaw, double pitch, double arm)
+        {
+            if (!Wanted(shot)) return;
+            if (DryGroundNear(tundra, x, z, 200, -20) is not { } at) { Console.WriteLine($"!! {shot}: no dry ground near ({x}, {z})"); return; }
+            PutInLab(tundra, at, yaw, yaw);
+            game.LocationSign.Hide();
+            Frames(38);
+            game.OpenCamera.Pose(yaw * Math.PI / 180, pitch * Math.PI / 180, arm);
+            Frames(2);
+            Shot(shot);
+            TellOpenShot(shot);
+        }
         void Room(string shot, string map, int x, int y, Direction facing)
         {
             if (!Wanted(shot)) return;
@@ -57,7 +70,7 @@ partial class Harness
         Stand("gt06_the_slopes_bend", -78, 127, 100);
         ShootToward(tundra, "gt07_max_lair_front", "max_lair_door", -30, 110, 24);
         Stand("gt08_into_freezington", -66, 95, 235);
-        ShootToward(tundra, "gt09_the_wooden_king", "freezington_square", -90, 75, 14);
+        ShootToward(tundra, "gt09_the_wooden_king", "freezington_square", -90, 75, 9);
         ShootToward(tundra, "gt10_peonys_lodge_front", "peonys_lodge_door", -117, 60, 22);
         Stand("gt11_freezington_from_the_north", -97, 52, 10);
         Stand("gt12_frostpoint_field", -99, 36, 180);
@@ -80,8 +93,8 @@ partial class Harness
         Stand("gt29_lakeside_cave_mouth", 105, 0, 180);
         Stand("gt30_lakeside_cave", 103, -20, 230, 14, 4);
         Stand("gt31_ballimere_lake", 88, -60, 160);
-        ShootToward(tundra, "gt32_the_great_red_tree", "ballimere_south", 132, -62, 34);
-        Stand("gt33_the_red_tree_close", 122, -52, 135);
+        Up("gt32_the_great_red_tree", 88, -72, 77, -2, 8);
+        Up("gt33_the_red_tree_close", 118, -50, 131, -10, 8);
         Stand("gt34_roaring_sea_caves", 113, 74, 60, 13, 2);
         Stand("gt35_frigid_sea", 72, 106, 30);
         Stand("gt36_three_point_pass", 9, 96, 0);

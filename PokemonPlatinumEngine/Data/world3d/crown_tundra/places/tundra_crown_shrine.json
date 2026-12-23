@@ -2,13 +2,13 @@
   // The Crown Shrine (plan 33 · GL9): the old king's seat on the mountain, broken and empty. Our own shrine.
   // Scripts: Data/scripts/tundra_crown_shrine.txt
   "markers": [
-    { "name": "crown_shrine", "at": [30, 44.13, -119.6], "yaw": 30 }
+    { "name": "crown_shrine", "at": [30, 44.06, -119.6], "yaw": 30 }
   ],
   "triggers": [
-    { "name": "the_empty_seat", "cylinder": {"at": [36, -122.2], "radius": 1.6, "bottom": 42.97, "top": 47.97}, "script": "TheEmptySeat" }
+    { "name": "the_empty_seat", "cylinder": {"at": [36, -122.2], "radius": 1.6, "bottom": 43, "top": 48}, "script": "TheEmptySeat" }
   ],
   "solids": [
-    { "name": "the shrine's steps", "min": [29, 43.6, -137.6], "max": [43, 44.7, -124.4] }
+    { "name": "the shrine's steps", "min": [29, 44, -137.6], "max": [43, 44.7, -124.4] }
   ],
   "monuments": [
     { "name": "the Crown Shrine", "kind": "peakShrine", "min": [28.6, 44, -138], "max": [43.4, 52, -124] }

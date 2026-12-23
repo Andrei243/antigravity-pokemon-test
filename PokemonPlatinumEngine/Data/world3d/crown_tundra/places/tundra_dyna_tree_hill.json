@@ -8,7 +8,7 @@
     { "name": "the_red_tree", "cylinder": {"at": [127.4, -59.2], "radius": 1.8, "bottom": 14.08, "top": 19.08}, "script": "TheRedTree" }
   ],
   "solids": [
-    { "name": "the great tree's trunk", "min": [130.4, 15.01, -63.6], "max": [133.6, 23.41, -60.4] }
+    { "name": "the great tree's trunk", "min": [130.4, 15.41, -63.6], "max": [133.6, 23.41, -60.4] }
   ],
   "monuments": [
     { "name": "the great red tree", "kind": "greatTree", "min": [121, 15.41, -73], "max": [143, 32.41, -51] }

@@ -7,7 +7,7 @@
     { "name": "tundra_station_door", "at": [-118, 11.55, 136.5], "yaw": 180 },
     { "name": "tundra_station_yard", "at": [-114, 11.71, 130], "yaw": 90 },
     { "name": "slope_bend", "at": [-61, 13.99, 121], "yaw": 180 },
-    { "name": "max_lair_door", "at": [-30, 14.09, 122.5], "yaw": 180 },
+    { "name": "max_lair_door", "at": [-30, 14.25, 122.5], "yaw": 180 },
     { "name": "slope_nia_runs", "at": [-96, 12.2, 125.5], "yaw": 90 }
   ],
   "doors": [
@@ -15,11 +15,11 @@
   ],
   "triggers": [
     { "name": "the_quarrel_at_the_station", "box": {"min": [-128, 9.81, 130.5], "max": [-104, 16.81, 133]}, "script": "TheQuarrel", "var": "VAR_GALAR_TUNDRA", "value": 1 },
-    { "name": "the_shut_lair", "cylinder": {"at": [-30, 121.4], "radius": 1.6, "bottom": 13.06, "top": 18.06}, "script": "LairDoor" }
+    { "name": "the_shut_lair", "cylinder": {"at": [-30, 121.4], "radius": 1.6, "bottom": 13.21, "top": 18.2}, "script": "LairDoor" }
   ],
   "solids": [
     { "name": "Crown Tundra Station", "min": [-130, 11.2, 141], "max": [-106, 17.6, 151], "building": {"kind": "terminal", "town": "snow", "sign": "CROWN TUNDRA", "faces": "up"} },
-    { "name": "the Max Lair", "min": [-37.8, 14.07, 112.2], "max": [-22.2, 22.67, 119.8] },
+    { "name": "the Max Lair", "min": [-37.8, 14.2, 112.2], "max": [-22.2, 22.8, 119.8] },
     { "name": "a lamp at the station", "min": [-124.15, 11.5, 138.45], "max": [-123.85, 14.5, 138.75] },
     { "name": "another lamp at the station", "min": [-112.15, 11.5, 138.45], "max": [-111.85, 14.5, 138.75] },
     { "name": "a bench by the station", "min": [-110, 11.5, 138.6], "max": [-108, 13.2, 139.4] },
@@ -27,7 +27,7 @@
     { "name": "a snowman by the station 1", "min": [-125.4, 11.5, 134.6], "max": [-124.4, 13.2, 135.6] }
   ],
   "monuments": [
-    { "name": "the Max Lair", "kind": "lairFront", "min": [-38, 14.07, 112], "max": [-22, 24.07, 120] },
+    { "name": "the Max Lair", "kind": "lairFront", "min": [-38, 14.2, 112], "max": [-22, 24.2, 120] },
     { "name": "a lamp at the station", "kind": "lamp", "min": [-124.4, 11.5, 138.2], "max": [-123.6, 15.5, 139] },
     { "name": "another lamp at the station", "kind": "lamp", "min": [-112.4, 11.5, 138.2], "max": [-111.6, 15.5, 139] },
     { "name": "a bench by the station", "kind": "bench", "min": [-110, 11.5, 138.6], "max": [-108, 13.2, 139.4], "faces": "up" },
@@ -74,9 +74,9 @@
   "people": [
     { "name": "peony_station", "at": [-114, 11.79, 127], "yaw": 0, "look": "peony", "displayName": "Peony", "script": "TheQuarrel", "shownBy": "FLAG_GALAR_PEONY_AT_STATION" },
     { "name": "peonia_station", "at": [-111, 11.83, 127.6], "yaw": 300, "look": "peonia", "displayName": "Peonia", "script": "TheQuarrel", "shownBy": "FLAG_GALAR_PEONY_AT_STATION" },
-    { "name": "peonia_lair", "at": [-26, 15.14, 123.5], "yaw": 250, "look": "peonia", "displayName": "Peonia", "script": "Peonia", "shownBy": "FLAG_GALAR_PEONIA_AT_LAIR" },
+    { "name": "peonia_lair", "at": [-26, 14.25, 123.5], "yaw": 250, "look": "peonia", "displayName": "Peonia", "script": "Peonia", "shownBy": "FLAG_GALAR_PEONIA_AT_LAIR" },
     { "name": "tundra_porter", "at": [-122, 11.55, 136.4], "yaw": 160, "look": "worker", "displayName": "Porter", "lines": ["Mind the slope. It's in the name. I've swept it twice today and it has laughed at me both times."] },
-    { "name": "lair_scientist", "at": [-35, 14.12, 123], "yaw": 150, "look": "scientist", "displayName": "Scientist", "lines": ["The caves behind these doors run for miles, and something giant is asleep in every one. We go down when the lift is safe. The lift is not safe."] },
+    { "name": "lair_scientist", "at": [-35, 14.23, 123], "yaw": 150, "look": "scientist", "displayName": "Scientist", "lines": ["The caves behind these doors run for miles, and something giant is asleep in every one. We go down when the lift is safe. The lift is not safe."] },
     { "name": "tundra_tudur", "at": [-84, 12.61, 127], "yaw": 90, "trainer": "galar_hiker_tudur", "lines": ["Halfway up and still on your feet! Let's see if your Pokémon can say the same!", "Down I go. On the slope, I mean. All the way."], "sight": {"length": 8, "angle": 50} },
     { "name": "tundra_betsan", "at": [-66, 13.52, 123], "yaw": 250, "trainer": "galar_lass_betsan", "lines": ["I came up here to see snow. I've seen it now. Battle me, please, before I freeze!", "Warmer already, thank you!"], "sight": {"length": 8, "angle": 50} }
   ],

@@ -30,7 +30,7 @@
     { "name": "a cart by the store", "min": [-73.2, 18, 88.2], "max": [-71.8, 19.7, 91.2] },
     { "name": "the village's well", "min": [-83, 18, 69.4], "max": [-81, 19.7, 71.4] },
     { "name": "a snowman by the lodge 2", "min": [-108, 18, 71.2], "max": [-107, 19.7, 72.2] },
-    { "name": "a small snowman 3", "min": [-106.3, 18, 72.1], "max": [-105.3, 19.7, 73.1] },
+    { "name": "a small snowman 3", "min": [-106.3, 18, 72.1], "max": [-105.3, 19.2, 73.1] },
     { "name": "the lodge's fence", "min": [-109.4, 17.87, 54], "max": [-109, 19.57, 63.6] }
   ],
   "monuments": [
