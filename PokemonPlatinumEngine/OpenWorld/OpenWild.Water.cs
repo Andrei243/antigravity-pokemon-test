@@ -48,7 +48,8 @@ public sealed partial class OpenWildField
         var walk = w.Walk;
         if (walk == null && w.Body.Stance == OpenStance.Swimming) return;
         var before = w.Pos;
-        var input = walk?.InputFor(w.Body) ?? OpenInput.None;
+        // (never a run: where the bed shelves at the edge the capsule stands, and would go at a runner's pace)
+        var input = (walk?.InputFor(w.Body) ?? OpenInput.None) with { Run = false };
         if (w.Mood == OpenWildMood.Roaming) input = input with { StickX = input.StickX * DriftPace, StickZ = input.StickZ * DriftPace };
         w.Body.Step(map.Ground, input, MovementGrants.Swim);
         if (walk != null && walk.After(w.Body) && ReferenceEquals(w.Walk, walk)) w.Walk = null;

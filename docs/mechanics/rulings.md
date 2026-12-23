@@ -14847,6 +14847,8 @@ swimming and met by swimming into it.
   three times round, and a step into the shallows is undone.
 - **They heed only a player who swims**: whoever stands on the bank or wades is out of their world, and a chase ends as the
   player lands. A script or a trainer's walk up holds them as it holds every other.
+- **The mount is got back on after a battle on the water**: a battle's fade takes the rider off, and on foot in deep water
+  nobody can mount. The bike already did so.
 - **They are met only from the water** (swimming, on a mount or the bike afloat, or wading up to one at the shallows' edge),
   so the battle is always on the water's stage and by its terrain. Let's Go passes them by: the lead is sent over the ground.
 - **The Pokédex** counts them as met by surfing on the area page, at any hour.
