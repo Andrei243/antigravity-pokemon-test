@@ -159,6 +159,19 @@
       ],
       "isPokeMartClerk": true,
       "mart": "mossui_teacups"
+    },
+    {
+      "id": "curio_seller",
+      "name": "Curio Seller",
+      "npcType": "old_man",
+      "x": 2,
+      "y": 7,
+      "facing": "Right",
+      "dialog": [
+        "Curio Seller: Stones off the mountain, a claw, a fang, a good length of cord. Some Pokémon take one look and are never the same."
+      ],
+      "isPokeMartClerk": true,
+      "mart": "mossui_curios"
     }
   ],
   "wildEncounters": []

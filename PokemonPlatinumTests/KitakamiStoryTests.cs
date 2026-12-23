@@ -50,6 +50,13 @@ public class KitakamiStoryTests
                 Fight = who => who == null ? wild : battle, Map = map, OpenMap = room == null ? Valley : null,
                 OpenMapNamed = n => n == Name ? Valley : null, Region = RegionDatabase.Paldea
             };
+            if (map != null)
+            {
+                // (a room is come into by its door)
+                var door = Valley.Doors.Single(d => d.Room == room);
+                host.PlayerTile = (door.RoomX, door.RoomY);
+                host.PlayerFacing = Direction.Up;
+            }
             if (time is { } hour) host.TimeOfDay = hour;
             foreach (int a in answers) host.Answers.Enqueue(a);
             var runner = new ScriptRunner(ScriptLibrary.Default, host);
@@ -214,8 +221,10 @@ public class KitakamiStoryTests
         Assert.Equal(1, g.Bag.GetQuantity(ItemDatabase.Get("Syrupy Apple")!));
         var potter = MapDatabase.Fresh()("Kitakami_Shop").Everyone.Single(n => n.Id == "potter");
         Assert.Equal("mossui_teacups", potter.Mart);
+        Assert.Contains("Linking Cord", MartDatabase.Stock("mossui_curios", 0).Select(i => i.Name));
         // The festival's berries: the berry race with the valley's own three
-        Assert.Contains(g.Play("kitakami_hall", "BerryStall").Log, l => l.Contains("link:berries:kitakami", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(g.Play("kitakami_hall", "BerryStall").Log, l => l == "open Ride");
+        Assert.True(PokemonPlatinumEngine.Models.LinkRooms.LinkGames.TryRead("link:berries:kitakami", out _, out _));
     }
 
     /// <summary>Every scene of the tale on the open map, played and skipped (<c>SceneSkipTests</c> leaves them to this).</summary>

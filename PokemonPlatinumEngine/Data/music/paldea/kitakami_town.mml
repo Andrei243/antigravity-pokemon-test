@@ -8,35 +8,35 @@ reverb 0.3
 nighttempo 0.92
 room chamber 1.7
 
-track lead bambooflute night=celesta vol=0.86 pan=0.05 rev=0.32
+track lead bambooflute night=celesta vol=1 pan=0.05 rev=0.32
   r1 | L o5 d4. e8 g4 a4 | o5 b2 a4 g4 | o5 a4. g8 e4 d4 |
   o5 e2. r4 | o5 d4. e8 g4 a4 | o5 b4 o6 d4 o5 b4 a4 | o5 g4 a8 g8 e4 d4 |
-  o5 d2. r4 | o5 b4. a8 b4 o6 d4 | o6 e2 d4 o5 b4 | o5 a4 b8 a8 g4 e4 |
-  o5 a2. r4 | o5 g4. a8 b4 a4 | o5 g4 e4 d4 e4 | o5 g4 a4 e4. d8 |
+  o5 d2. r4 | o5 b4. a8 b4 o6 d4 | o6 e2 d4 o5 a4 | o5 a4 b8 a8 g4 e4 |
+  o5 a2. r4 | o5 e4. g8 a4 g4 | o5 g4 e4 d4 e4 | o5 a4 b8 a8 e4. d8 |
   o5 d2. r4 |
 
-track harp harp vol=0.42 pan=-0.25 rev=0.28
+track harp harp vol=0.5 pan=-0.25 rev=0.28
   o4 g8 o4 b8 o5 d8 o5 g8 o5 d8 o4 b8 o5 d8 o4 b8 | L o4 g8 o4 b8 o5 d8 o5 g8 o5 d8 o4 b8 o5 d8 o4 b8 | o4 e8 o4 g8 o4 b8 o5 e8 o4 b8 o4 g8 o4 b8 o4 g8 | o4 d8 o4 f+8 o4 a8 o5 d8 o4 a8 o4 f+8 o4 a8 o4 f+8 |
   o4 e8 o4 g8 o4 b8 o5 e8 o4 b8 o4 g8 o4 b8 o4 g8 | o4 g8 o4 b8 o5 d8 o5 g8 o5 d8 o4 b8 o5 d8 o4 b8 | o4 e8 o4 g8 o4 b8 o5 e8 o4 b8 o4 g8 o4 b8 o4 g8 | o4 c8 o4 e8 o4 g8 o5 c8 o4 g8 o4 e8 o4 g8 o4 e8 |
   o4 g8 o4 b8 o5 d8 o5 g8 o5 d8 o4 b8 o5 d8 o4 b8 | o4 e8 o4 g8 o4 b8 o5 e8 o4 b8 o4 g8 o4 b8 o4 g8 | o4 c8 o4 e8 o4 g8 o5 c8 o4 g8 o4 e8 o4 g8 o4 e8 | o4 g8 o4 b8 o5 d8 o5 g8 o5 d8 o4 b8 o5 d8 o4 b8 |
   o4 d8 o4 f+8 o4 a8 o5 d8 o4 a8 o4 f+8 o4 a8 o4 f+8 | o4 c8 o4 e8 o4 g8 o5 c8 o4 g8 o4 e8 o4 g8 o4 e8 | o4 e8 o4 g8 o4 b8 o5 e8 o4 b8 o4 g8 o4 b8 o4 g8 | o4 d8 o4 f+8 o4 a8 o5 d8 o4 a8 o4 f+8 o4 a8 o4 f+8 |
   o4 g8 o4 b8 o5 d8 o5 g8 o5 d8 o4 b8 o5 d8 o4 b8 |
 
-track pads strings night=warmpad vol=0.2 pan=0.2 rev=0.35
+track pads strings night=warmpad vol=0.24 pan=0.2 rev=0.35
   o4 (g b > d)1 | L o4 (g b > d)1 | o4 (e g b)1 | o4 (d f+ a)1 |
   o4 (e g b)1 | o4 (g b > d)1 | o4 (e g b)1 | o4 (c e g)1 |
   o4 (g b > d)1 | o4 (e g b)1 | o4 (c e g)1 | o4 (g b > d)1 |
   o4 (d f+ a)1 | o4 (c e g)1 | o4 (e g b)1 | o4 (d f+ a)1 |
   o4 (g b > d)1 |
 
-track bass pizzicato vol=0.5 rev=0.12
+track bass pizzicato vol=0.58 rev=0.12
   o3 g4 r4 o4 d4 r4 | L o3 g4 r4 o4 d4 r4 | o3 e4 r4 o3 b4 r4 | o3 d4 r4 o3 a4 r4 |
   o3 e4 r4 o3 b4 r4 | o3 g4 r4 o4 d4 r4 | o3 e4 r4 o3 b4 r4 | o3 c4 r4 o3 g4 r4 |
   o3 g4 r4 o4 d4 r4 | o3 e4 r4 o3 b4 r4 | o3 c4 r4 o3 g4 r4 | o3 g4 r4 o4 d4 r4 |
   o3 d4 r4 o3 a4 r4 | o3 c4 r4 o3 g4 r4 | o3 e4 r4 o3 b4 r4 | o3 d4 r4 o3 a4 r4 |
   o3 g4 r4 o4 d4 r4 |
 
-track log logdrum vol=0.2 pan=0.3 rev=0.25
+track log logdrum vol=0.24 pan=0.3 rev=0.25
   r4 v60 o4 g8 r8 r4 v44 o4 g8 o4 b8 | L r4 v60 o4 g8 r8 r4 v44 o4 g8 o4 b8 | r4 v60 o4 e8 r8 r4 v44 o4 e8 o4 g8 | r4 v60 o4 d8 r8 r4 v44 o4 d8 o4 f+8 |
   r4 v60 o4 e8 r8 r4 v44 o4 e8 o4 g8 | r4 v60 o4 g8 r8 r4 v44 o4 g8 o4 b8 | r4 v60 o4 e8 r8 r4 v44 o4 e8 o4 g8 | r4 v60 o4 c8 r8 r4 v44 o4 c8 o4 e8 |
   r4 v60 o4 g8 r8 r4 v44 o4 g8 o4 b8 | r4 v60 o4 e8 r8 r4 v44 o4 e8 o4 g8 | r4 v60 o4 c8 r8 r4 v44 o4 c8 o4 e8 | r4 v60 o4 g8 r8 r4 v44 o4 g8 o4 b8 |

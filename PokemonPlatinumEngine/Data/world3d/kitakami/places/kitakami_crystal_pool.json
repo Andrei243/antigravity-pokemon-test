@@ -22,6 +22,7 @@
         { "species": "Glimmet", "minLevel": 61, "maxLevel": 63, "weight": 14 },
         { "species": "Ducklett", "minLevel": 60, "maxLevel": 62, "weight": 14, "time": "Day" },
         { "species": "Swanna", "minLevel": 63, "maxLevel": 65, "weight": 6, "time": "Day" },
+        { "species": "Tynamo", "minLevel": 60, "maxLevel": 62, "weight": 10, "time": "Night" },
         { "species": "Froslass", "minLevel": 64, "maxLevel": 66, "weight": 2, "time": "Night", "weather": ["Snow"] }
       ],
       "density": 2, "cap": 3

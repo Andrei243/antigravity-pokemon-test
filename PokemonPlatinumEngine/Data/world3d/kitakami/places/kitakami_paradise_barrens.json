@@ -8,7 +8,7 @@
   "triggers": [
     { "name": "tale_board_barrens", "cylinder": {"at": [-90, 99.2], "radius": 1.4, "bottom": 2.37, "top": 7.37}, "script": "TaleBoard" },
     { "name": "okidogi_sand", "cylinder": {"at": [-120, 118], "radius": 9, "bottom": 1.6, "top": 8.6}, "script": "Okidogi", "var": "VAR_PALDEA_KITAKAMI", "value": 13 },
-    { "name": "crystal_kitakami_barrens_1", "cylinder": {"at": [-126, 130], "radius": 1.5, "bottom": 1, "top": 20}, "script": "CrystalKitakamiBarrens1" }
+    { "name": "crystal_kitakami_barrens_1", "cylinder": {"at": [-104, 124], "radius": 1.5, "bottom": 1, "top": 20}, "script": "CrystalKitakamiBarrens1" }
   ],
   "solids": [
     { "name": "the Barrens' tale board 3", "min": [-91.45, 3.46, 96.85], "max": [-88.55, 5.76, 97.15] }

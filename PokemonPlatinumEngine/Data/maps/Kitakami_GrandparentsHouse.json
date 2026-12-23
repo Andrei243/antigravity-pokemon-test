@@ -1,7 +1,7 @@
 {
   "name": "Kitakami_GrandparentsHouse",
   "displayName": "Carmine and Kieran's House",
-  "bgmTrack": "paldea/cortondo",
+  "bgmTrack": "paldea/kitakami_town",
   "interior": "House",
   "trees": "Round",
   "width": 11,

@@ -67,7 +67,10 @@
         { "species": "Ducklett", "minLevel": 60, "maxLevel": 62, "weight": 14 },
         { "species": "Wooper", "minLevel": 60, "maxLevel": 62, "weight": 14 },
         { "species": "Yanma", "minLevel": 61, "maxLevel": 63, "weight": 8 },
-        { "species": "Yanmega", "minLevel": 64, "maxLevel": 66, "weight": 2 }
+        { "species": "Yanmega", "minLevel": 64, "maxLevel": 66, "weight": 2 },
+        { "species": "Magikarp", "minLevel": 60, "maxLevel": 62, "weight": 12 },
+        { "species": "Arrokuda", "minLevel": 60, "maxLevel": 62, "weight": 10 },
+        { "species": "Basculin-White-Striped", "minLevel": 61, "maxLevel": 63, "weight": 8 }
       ],
       "density": 3, "cap": 4
     }
