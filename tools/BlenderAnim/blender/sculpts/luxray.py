@@ -1,270 +1,132 @@
 # Luxray sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/luxray.py -- <the export's Luxray.glb> <out.glb>
-# Luxio grown: a lean black lion on long legs. A great spiky black mane over the head and round the neck and shoulders,
-# out of which come the narrow blue face and the round blue ears with their yellow; fierce eyes, a red sclera round a
-# yellow iris, cut along the top by the mane's black as Luxio's are; black forelegs whose backs are blue with three
-# yellow bands; a blue belly and blue hind legs under black haunches; spikes along the back; and a long thin tail that
-# rises in an arc and hangs a yellow four-pointed star behind.
+# From its 3D picture: a black cat stalking, the head carried low before the shoulders under a mane that stands up and back
+# in great split spikes, taller than all the rest of it: its hair falls in one mass down the brow to a small red nose, and
+# out of it look a narrow blue face, a red eye with a yellow iris and two round ears, blue about yellow. A burst of
+# feathered fur back over each shoulder, a blue flank and belly, black forelegs whose backs are blue barred with yellow,
+# blue hind legs under black haunches, a crown of spikes on the rump, and a long thin tail that rises, turns over and
+# hangs a yellow star. Luxio grown: the kit with a turned head, the locks, the paws and the star are luxio.py's.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from mathutils import Euler
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, tri, unit, eye_look, polygon, lumpy, args
+from sculptkit import Kit, ell, tube, inside, unit, tri, outward, args, sibling
 
-src, out = args()
-k = Kit(src, coat="fur")
+lx = sibling("luxio"); lock, so, ex, cutout = lx.lock, lx.so, lx.ex, lx.cutout
+BLUE, BLACK, YELLOW, STAR = "#72BCE4", "#29282B", "#F4C222", "#F8CE34"
+NOSE, INK, RED, RING = "#DE3038", "#19181C", "#E02A36", "#8A4A12"
 
-BLUE, BLACK, YELLOW, NOSE, INK = "#5EAEE2", "#2C2C36", "#F7C832", "#E0404C", "#22222C"
-H = np.array([0, -0.31, 0.82])          # the head's centre
-HR = np.array([0.15, 0.17, 0.15])
-
-
-def in_poly(x, y, pts):
-    pts = np.array(pts, float)
-    res = np.zeros(len(x), bool)
-    for (x1, y1), (x2, y2) in zip(pts, np.roll(pts, -1, axis=0)):
-        res ^= ((y1 > y) != (y2 > y)) & (x < (x2 - x1) * (y - y1) / (y2 - y1 + 1e-12) + x1)
-    return res
+H, HR, R = np.array([0, -0.365, 0.635]), np.array([0.142, 0.15, 0.155]), 0.142
+FORE = {"R": (0.125, -0.345, 0.0), "L": (0.125, -0.2, 0.0)}
+HIND = {"R": (0.128, 0.35, 0.0), "L": (0.128, 0.19, 0.0)}
 
 
-def poly_mask(x, y, pts, edge=0.0035):
-    """A polygon painted with a soft edge: the signed distance to its outline (negative inside), eased."""
-    pts = np.array(pts, float)
-    d = np.full(len(x), 9.0)
-    for (x1, y1), (x2, y2) in zip(pts, np.roll(pts, -1, axis=0)):
-        ex, ey = x2 - x1, y2 - y1
-        t = np.clip(((x - x1) * ex + (y - y1) * ey) / (ex * ex + ey * ey + 1e-12), 0, 1)
-        d = np.minimum(d, np.hypot(x - x1 - t * ex, y - y1 - t * ey))
-    return inside(np.where(in_poly(x, y, pts), -d, d), edge)
+def add_body(b):
+    b.add("chest", ell((0, -0.17, 0.42), (0.145, 0.165, 0.165), rot=(-10, 0, 0)), BLACK, "body")
+    b.add("middle", ell((0, 0.05, 0.405), (0.122, 0.22, 0.108)), BLUE, "body")
+    b.add("rump", ell((0, 0.235, 0.41), (0.13, 0.14, 0.14)), BLACK, "body")
+    b.add("neck", tube([(0, -0.18, 0.47), (0, -0.26, 0.55), (0, -0.34, 0.62)], [0.135, 0.128, 0.12]), BLACK, "head")
+    A = lambda t, s: np.array(t[s])
+    b.each("foremass", lambda s: ell((0.105, -0.185, 0.385), (0.08, 0.1, 0.14)), BLACK, "leg{s}")
+    b.each("fore", lambda s: tube([(0.11, -0.18, 0.37), (0.122, -0.17 + 0.35 * (FORE[s][1] + 0.18), 0.245), A(FORE, s) + (0, 0.05, 0.115), A(FORE, s) + (0, 0.02, 0.062)], [0.082, 0.061, 0.05, 0.055]), BLACK, "leg{s}")
+    b.each("thigh", lambda s: ell((0.102, 0.235 + 0.3 * (HIND[s][1] - 0.26), 0.34), (0.09, 0.135, 0.165), rot=(-14, 0, 0)), BLACK, "hind{s}")
+    b.each("hind", lambda s: tube([(0.115, 0.23 + 0.3 * (HIND[s][1] - 0.26), 0.29), (0.128, HIND[s][1] + 0.065, 0.185), A(HIND, s) + (0, 0.045, 0.1), A(HIND, s) + (0, 0.02, 0.06)], [0.088, 0.064, 0.054, 0.056]), BLUE, "hind{s}")
+    lx.paw(b, "forepaw", FORE, (0.074, 0.096, 0.046), BLACK, "leg{s}")
+    lx.paw(b, "hindpaw", HIND, (0.072, 0.092, 0.044), BLUE, "hind{s}")
+    # the flank and the belly blue, the back black over them; the haunch comes down in a slanting point
+    b.paint(lambda P: inside(0.468 + 0.01 * tri(P[:, 1] / 0.07) - P[:, 2], 0.0045), BLACK, on=["middle", "chest", "rump"])
+    b.paint(lambda P: inside(-0.03 - 0.25 * (0.42 - P[:, 2]) - P[:, 1], 0.0045) * inside(P[:, 1] - 0.12 - 0.3 * (0.42 - P[:, 2]), 0.0045) * inside(P[:, 2] - 0.462, 0.0045), BLUE, on=["middle", "chest", "rump"])
+    for s in ("R", "L"):
+        y0 = HIND[s][1]
+        b.paint(lambda P, y0=y0: inside(P[:, 2] - (0.215 + 0.55 * (P[:, 1] - y0 + 0.02)), 0.0045), BLUE, on=["thigh" + s, "hind" + s])
+        b.paint(lambda P, y0=y0: inside((0.215 + 0.55 * (P[:, 1] - y0 + 0.02)) - P[:, 2], 0.0045), BLACK, on=["thigh" + s, "hind" + s])
+        # the back of each foreleg: blue barred with yellow, from the elbow to a torn end over the ankle
+        y1 = FORE[s][1]
+        line = lambda P, y1=y1: np.interp(P[:, 2], [0.06, 0.115, 0.245, 0.37], [y1 + 0.02, y1 + 0.05, -0.17 + 0.35 * (y1 + 0.18), -0.18])
+        back = lambda P, line=line: inside(line(P) - 0.012 - P[:, 1], 0.0045) * inside(P[:, 2] - 0.315, 0.0045) * inside(0.1 + 0.03 * tri(P[:, 0] / 0.05) - P[:, 2], 0.003)
+        b.paint(back, BLUE, on=["fore" + s, "foremass" + s])
+        b.paint(lambda P, back=back: back(P) * inside(np.min(np.abs(P[:, 2][:, None] - np.array([0.285, 0.232, 0.179, 0.126])[None]), axis=1) - 0.0145, 0.0045), YELLOW, on=["fore" + s, "foremass" + s])
 
 
-def mirrored(half):
-    return half + [(-a, z) for a, z in half[::-1][1:-1]]
+def spike(b, name, pts, radii, axis, f=0.7, tips=True, mirror=False, bone="head"):
+    """A great spike of the mane: one fused mass, its end split in three sharp points."""
+    lock(b, name, pts, radii, axis, BLACK, bone, f=f, mirror=mirror)
+    if tips:
+        p = np.array(pts, float); d = unit(*(p[-1] - p[-2])); s = unit(*np.cross(d, axis)); L = np.linalg.norm(p[-1] - p[-2]); r = radii[-2]
+        for i, (o, k, h) in enumerate(((0.0, 1.06, 0.6), (0.62, 0.9, 0.5), (-0.62, 0.8, 0.5))):
+            q = p[-2] + s * r * o * 0.75
+            lock(b, f"{name}tip{i}", [q - d * L * 0.25, q + d * L * 0.35 + s * r * o * 0.1, q + d * L * k + s * r * o * 0.35], [r * h * 0.9, r * h * 0.75, 0.002], axis, BLACK, bone, f=0.7, fuse=False, mirror=mirror, seg=8)
 
 
-# --- the body -----------------------------------------------------------------------------------------------------------
-# A lean black body, a deep chest under the mane, the head held up on a short neck; a longer muzzle than Luxio's
-k.add("body", ell((0, 0.06, 0.53), (0.165, 0.33, 0.19)), BLACK, "body")
-k.add("chest", ell((0, -0.19, 0.56), (0.18, 0.17, 0.22)), BLACK, "body")
-k.add("neck", ell((0, -0.26, 0.71), (0.13, 0.13, 0.14)), BLACK, "head")
-k.add("head", ell(H, HR), BLACK, "head")
-k.add("muzzle", ell((0, -0.45, 0.755), (0.072, 0.075, 0.056)), BLUE, "head")
-
-# The eyes' make, in an eye's own units (u outward, v up, one unit HE): an almond eye whose top is cut off straight,
-# slanting down toward the nose, by the black fur of the forehead; the Fierce lid comes lower toward the nose
-HE = 0.042
-SL = 0.5
-def eye_top(u):
-    return 0.22 + SL * u
-def cut(state, u):
-    return np.minimum(eye_top(u), 0.04 + 0.65 * u) if state == "Fierce" else eye_top(u)
-de = unit(0.5, -0.86, 0.1)
-E = H + de / np.linalg.norm(de / HR) + np.array([0, 0, 0.0])
-def frame(n):
-    n = np.array(n, float); n /= np.linalg.norm(n)
-    right = np.cross((0, 0, 1.0), n); right /= np.linalg.norm(right)
-    return right, np.cross(n, right)
-ERI, EUP = frame(de)
-R = 0.16
-def round_head(P):
-    P = np.atleast_2d(P)
-    return np.arctan2(P[:, 0], -(P[:, 1] - H[1])) * R, P[:, 2]
-def on_head(u, v):
-    o = E + de * 0.35 + ERI * u * HE + EUP * v * HE
-    oc, dd = (o - H) / HR, -de / HR
-    a, b, c = dd @ dd, 2 * oc @ dd, oc @ oc - 1
-    return o + dd * HR * (-b - math.sqrt(max(b * b - 4 * a * c, 0))) / (2 * a)
-
-# The black of the mane comes down over the forehead in one shape: along the top of each eye (just under its cut), to
-# a point between them at the nose's ridge, and out over the temples; the face is blue below, round the cheeks and
-# down to the chin, where the ruff begins
-brow = []
-for u in np.linspace(-1.8, 1.6, 36):
-    s, z = round_head(on_head(u, eye_top(u) - 0.2))
-    if s[0] > 0.004:
-        brow.append((float(s[0]), float(z[0])))
-(s0, z0), (s1, z1) = brow[0], brow[1]
-point = z0 - (z1 - z0) / (s1 - s0) * s0
-FACE = mirrored([(0.0, point)] + brow + [(brow[-1][0] + 0.01, brow[-1][1] - 0.02), (0.2, 0.79), (0.19, 0.72),
-                                        (0.15, 0.67), (0.08, 0.65), (0.0, 0.645)])
-FRONT = lambda P: (P[:, 1] < H[1] + 0.05) * (np.abs(np.arctan2(P[:, 0], -(P[:, 1] - H[1]))) < 1.4)
-k.paint(lambda P: FRONT(P) * (P[:, 2] > 0.8), BLACK, on=["head", "muzzle"])
-k.paint(lambda P: poly_mask(*round_head(P), FACE, edge=0.003) * FRONT(P) * (P[:, 2] > 0.64), BLUE)
-
-# The mane: a few large swept masses, never a fringe. A smooth cap over the crown behind the face fills the roots; three
-# big spikes sweep up and back from the crown (the front one the tallest, about 1.08); big pointed cheek manes sweep out
-# and down beside the face; a ruff hangs over the chest; a tuft over each shoulder points back
-k.add("hood", ell((0, -0.25, 0.89), (0.14, 0.15, 0.1)), BLACK, "head")
-CROWN = [  # (points, radii, flattened along, how round)
-    ([(0.0, -0.33, 0.9), (0.0, -0.33, 0.99), (0.0, -0.3, 1.08)], [0.12, 0.075, 0.006], (0, 1, 0.2), 0.7),
-    ([(0.0, -0.26, 0.93), (0.0, -0.15, 1.01), (0.0, 0.0, 1.06)], [0.11, 0.07, 0.005], (1, 0, 0), 0.8),
-    ([(0.06, -0.3, 0.92), (0.15, -0.25, 1.0), (0.27, -0.16, 1.06)], [0.095, 0.06, 0.005], (0.1, -0.6, 0.8), 0.45),
-    ([(0.07, -0.22, 0.93), (0.16, -0.12, 0.99), (0.27, 0.0, 1.0)], [0.09, 0.055, 0.005], (0.2, -0.3, 0.9), 0.45),
-]
-for i, (pts, rr, ax, f) in enumerate(CROWN):
-    k.add(f"mane{i}", blade(pts, rr, ax, f), BLACK, "head", mirror=pts[0][0] > 0)
-# the cheek manes, flat front to back, sweeping out and down past the jaw; a second behind each
-for i, (pts, rr) in enumerate([([(0.1, -0.29, 0.8), (0.22, -0.3, 0.71), (0.35, -0.27, 0.58)], [0.095, 0.06, 0.005]),
-                               ([(0.1, -0.21, 0.84), (0.23, -0.17, 0.78), (0.36, -0.1, 0.72)], [0.09, 0.055, 0.005])]):
-    k.add(f"cheek{i}", blade(pts, rr, (0, 1, 0.3), 0.5), BLACK, "head", mirror=True)
-# the ruff over the chest, pointing down, and its two sides
-k.add("ruff", blade([(0, -0.3, 0.68), (0, -0.35, 0.55), (0, -0.33, 0.42)], [0.1, 0.065, 0.005], (0, 1, 0), 0.5),
-      BLACK, "body")
-k.add("ruffside", blade([(0.08, -0.29, 0.66), (0.13, -0.32, 0.54), (0.16, -0.3, 0.43)], [0.075, 0.05, 0.005], (0, 1, 0),
-                        0.5), BLACK, "body", mirror=True)
-# the shoulders' tufts, swept back
-k.add("shoulder", blade([(0.12, -0.15, 0.66), (0.19, -0.05, 0.7), (0.24, 0.06, 0.7)], [0.065, 0.04, 0.005], (0, 0, 1),
-                        0.5), BLACK, "body", mirror=True)
-
-# A few big tufts at the rump, rising up and back
-k.add("spike0", blade([(0.0, 0.16, 0.66), (0.0, 0.23, 0.78), (0.0, 0.32, 0.87)], [0.07, 0.045, 0.005], (1, 0, 0), 0.45),
-      BLACK, "body")
-k.add("spike1", blade([(0.07, 0.2, 0.65), (0.13, 0.28, 0.75), (0.19, 0.36, 0.8)], [0.06, 0.04, 0.005], (0.5, -0.4, 0.8),
-                      0.45), BLACK, "body", mirror=True)
-k.add("spike2", blade([(0.0, 0.05, 0.68), (0.0, 0.1, 0.77), (0.0, 0.17, 0.83)], [0.055, 0.035, 0.005], (1, 0, 0), 0.45),
-      BLACK, "body")
-
-# Round ears at the head's upper corners, coming out of the mane and tilted out
-EC = np.array([0.2, -0.25, 0.97])
-ER = (0, 30, 8)
-k.add("ear", ell(EC, (0.075, 0.03, 0.088), rot=ER), BLUE, "ear{s}", mirror=True)
-
-# Legs: the forelegs black down to the paws, their backs blue with three yellow bands; black haunches, blue below
-k.add("leg", tube([(0.12, -0.2, 0.52), (0.125, -0.21, 0.28), (0.125, -0.22, 0.06)], [0.075, 0.062, 0.056]), BLACK,
-      "leg{s}", mirror=True)
-k.add("paw", ell((0.125, -0.25, 0.045), (0.068, 0.085, 0.045)), BLACK, "leg{s}", mirror=True)
-k.add("thigh", ell((0.11, 0.27, 0.49), (0.095, 0.14, 0.17)), BLACK, "hind{s}", mirror=True)
-k.add("hind", tube([(0.12, 0.29, 0.44), (0.125, 0.31, 0.25), (0.125, 0.27, 0.06)], [0.07, 0.056, 0.052]), BLACK,
-      "hind{s}", mirror=True)
-k.add("hpaw", ell((0.125, 0.25, 0.045), (0.065, 0.083, 0.045)), BLUE, "hind{s}", mirror=True)
-
-# the forelegs' backs: behind the leg's own line, from the elbow to the ankle, blue and then three yellow bands
-def legline(z):
-    return -0.2 - 0.02 * (0.52 - z) / 0.46
-def back_of_leg(P):
-    return inside(legline(P[:, 2]) - P[:, 1], 0.0025) * inside(P[:, 2] - 0.43, 0.0025) * inside(0.12 - P[:, 2], 0.0025)
-k.paint(back_of_leg, BLUE, on=["leg"])
-k.paint(lambda P: back_of_leg(P) * inside(np.min(np.abs(P[:, 2][:, None] - np.array([0.37, 0.28, 0.19])[None]), axis=1)
-                                          - 0.022, 0.0025), YELLOW, on=["leg"])
-# the hind legs blue from below the haunch
-k.paint(lambda P: inside(P[:, 2] - (0.4 - 0.25 * (P[:, 1] - 0.22)), 0.0025) * (P[:, 1] > 0.1), BLUE)
-# a blue belly from behind the forelegs to the haunches
-k.paint(lambda P: inside(P[:, 2] - (0.45 + 0.03 * tri((P[:, 1] + 0.1) / 0.09)), 0.0025) * (P[:, 1] > -0.13)
-        * (P[:, 1] < 0.24) * (P[:, 2] > 0.3), BLUE, on=["body", "chest"])
-
-# The long thin tail: up from the rump in an arc and down, the star hanging behind
-k.add("tail", tube([(0, 0.38, 0.6), (0, 0.48, 0.72), (0, 0.56, 0.86), (0, 0.66, 0.93), (0, 0.76, 0.9), (0, 0.82, 0.8),
-                    (0, 0.84, 0.69)], [0.03, 0.026, 0.023, 0.021, 0.02, 0.019, 0.018]), BLACK, "tail")
-def star(V):
-    V = V.copy()
-    th = np.arctan2(V[:, 2], V[:, 1])
-    p = 0.7
-    s = (np.abs(np.cos(th)) ** p + np.abs(np.sin(th)) ** p) ** (-1 / p)
-    V[:, 1] *= s; V[:, 2] *= s
-    return V
-k.add("star", ell((0, 0.85, 0.57), (0.035, 0.14, 0.14), rot=(20, 0, 0), deform=star), YELLOW, "tail", fuse=False,
-      surface="shell")
-
-# The ears' yellow, crisp
-m = np.array(Euler([math.radians(a) for a in ER]).to_matrix())
-en = m @ np.array([0, -1.0, 0]); eu = m @ np.array([0, 0, 1.0])
-k.decal(EC + en * 0.026 - eu * 0.008, en, (0.05, 0.064), YELLOW, up=eu, eps=0.003, rings=10, segs=48, mirror=True)
-
-# A red nose like a triangle at the muzzle's end, and a short mouth line
-def nose(V):
-    V = V.copy()
-    t = np.clip((V[:, 2] + 1) / 2, 0, 1)
-    V[:, 0] *= 0.25 + 0.85 * t
-    return V
-k.add("nose", ell((0, -0.512, 0.795), (0.024, 0.013, 0.016), deform=nose), NOSE, "head", fuse=False, surface="skin")
-CB, CI = srgb(BLUE), srgb(INK)
-def mouth(u, v):
-    c = np.tile(CB, (len(u), 1))
-    c[(np.abs(v - (0.1 - 0.45 * u * u)) < 0.14) & (np.abs(u) < 0.85)] = CI
-    c[(np.abs(u) < 0.08) & (v > 0.05)] = CI
-    return c
-k.decal((0, -0.508, 0.76), unit(0, -1, -0.3), (0.034, 0.022), mouth, eps=0.003, rings=16, segs=72)
-
-# --- the eyes ---------------------------------------------------------------------------------------------------------------
-# No rim: a red sclera, a big yellow iris with an orange ring, a small black pupil of its own, each piece's outline cut
-# straight along the top where the mane's black comes over it (the black is painted just under the cut). The Fierce lid
-# is a black patch of its own. The patches are laid by hand, u toward +X on both sides.
-SCLERA, IRIS, RING, PUPIL = srgb("#D8303A"), srgb(YELLOW), srgb("#D8861A"), srgb("#16161C")
+def add_head(b, mane=1.0):
+    """mane: how far of his length the spikes on the crown reach."""
+    b.look((0, -0.22, 0.52), yaw=-20, size=1.09)
+    b.add("head", ell(H, HR), BLACK, "head")
+    b.add("snout", ell((0, -0.462, 0.525), (0.075, 0.07, 0.068)), BLUE, "head")
+    b.add("cheeks", ell((0, -0.41, 0.535), (0.118, 0.095, 0.09)), BLUE, "head")
+    b.add("bang", ell((0, -0.47, 0.625), (0.074, 0.056, 0.125), rot=(-6, 0, 0)), BLACK, "head")
+    b.add("hood", ell((0, -0.3, 0.7), (0.152, 0.16, 0.13)), BLACK, "head")
+    def to(P):
+        P = np.array(P, float); return P[0] + (P - P[0]) * mane
+    spike(b, "front", to([(0, -0.38, 0.72), (0, -0.4, 0.86), (0, -0.4, 0.95), (0, -0.385, 1.025)]), [0.125, 0.094, 0.052, 0.004], (1, 0.0, 0), f=0.8)
+    spike(b, "back", to([(0, -0.27, 0.72), (0, -0.19, 0.85), (0, -0.135, 0.935), (0, -0.09, 1.0)]), [0.13, 0.098, 0.054, 0.004], (1, 0, 0), f=0.8)
+    spike(b, "wing", to([(0.075, -0.24, 0.68), (0.165, -0.15, 0.735), (0.235, -0.09, 0.79), (0.3, -0.03, 0.845)]), [0.115, 0.086, 0.05, 0.004], (0.35, -0.75, 0.55), f=0.72, mirror=True)
+    spike(b, "side", to([(0.09, -0.36, 0.72), (0.155, -0.355, 0.8), (0.2, -0.35, 0.865), (0.235, -0.34, 0.93)]), [0.08, 0.06, 0.034, 0.004], (0.6, -0.7, 0.2), f=0.72, mirror=True)
+    spike(b, "nape", to([(0.0, -0.16, 0.62), (0.0, -0.05, 0.66), (0.0, 0.03, 0.69), (0.0, 0.1, 0.735)]), [0.11, 0.08, 0.044, 0.004], (0, -0.4, 1), f=0.75)
+    # the fur behind the cheek, to a few points under the ear
+    lock(b, "jowl", [(0.095, -0.35, 0.56), (0.155, -0.315, 0.52), (0.185, -0.26, 0.485)], [0.075, 0.05, 0.004], (1, 0.5, 0), BLACK, "head", f=0.6, mirror=True)
+    lock(b, "jowl2", [(0.09, -0.32, 0.51), (0.135, -0.28, 0.46), (0.15, -0.23, 0.42)], [0.07, 0.046, 0.004], (1, 0.4, 0), BLACK, "head", f=0.6, mirror=True)
+    lx.ear(b, "ear", (0.162, -0.392, 0.69), (0.032, 0.086, 0.102), (-12, 8, -38), 0, (0.08, -0.06), (0.56, 0.6), BLUE, YELLOW)
+    FACE = lx.mirrored([(0.0, 0.503), (0.035, 0.52), (0.07, 0.552), (0.105, 0.6), (0.128, 0.64), (0.155, 0.63), (0.158, 0.575), (0.14, 0.56), (0.146, 0.525), (0.12, 0.505), (0.118, 0.47), (0.06, 0.445), (0.0, 0.44)])
+    def around(P):
+        return np.arctan2(P[:, 0], -(P[:, 1] - H[1])) * R, P[:, 2]
+    b.paint(lambda P: inside(P[:, 1] - H[1] - 0.02, 0.01) * (P[:, 2] > 0.4), BLACK, on=["head", "snout", "cheeks", "bang", "hood"])
+    b.paint(lambda P: lx.poly_mask(*around(P), FACE) * (P[:, 1] < H[1] + 0.02), BLUE, on=["head", "snout", "cheeks", "bang"])
+    b.paint(lambda P: np.ones(len(P)), BLACK, on=["jowl", "hood"])
+    b.ahead()
 
 
-def clipped(cx, cy, rx, ry, top, n=96):
-    pts = []
-    for th in np.linspace(0, 2 * math.pi, n, endpoint=False):
-        du, dv = rx * math.cos(th), ry * math.sin(th)
-        t = 1.0
-        if cy + dv > float(top(cx + du)):
-            lo, hi = 0.0, 1.0
-            for _ in range(40):
-                t = (lo + hi) / 2
-                if cy + t * dv > float(top(cx + t * du)):
-                    hi = t
-                else:
-                    lo = t
-            t = lo
-        pts.append((t * math.cos(th), t * math.sin(th)))
-    return pts
+def add_fur(b):
+    # the burst over each shoulder, back and down
+    for i, (P, r) in enumerate((([(0.1, -0.2, 0.47), (0.155, -0.1, 0.505), (0.175, 0.03, 0.54)], 0.06), ([(0.115, -0.2, 0.43), (0.168, -0.08, 0.45), (0.182, 0.075, 0.455)], 0.066),
+                                ([(0.12, -0.19, 0.39), (0.172, -0.075, 0.395), (0.18, 0.06, 0.375)], 0.064), ([(0.12, -0.18, 0.355), (0.168, -0.085, 0.34), (0.172, 0.015, 0.305)], 0.058),
+                                ([(0.12, -0.18, 0.32), (0.16, -0.105, 0.295), (0.162, -0.04, 0.262)], 0.048))):
+        lock(b, f"burst{i}", P, [r * 0.95, r * 0.9, 0.003], (1, -0.2, 0.15), BLACK, "body", f=0.5, fuse=False, mirror=True, seg=12)
+    # the crown on the rump
+    for i, (P, r, a, m) in enumerate((([(0, 0.08, 0.48), (0, 0.13, 0.56), (0, 0.17, 0.625)], 0.045, (1, 0, 0), False), ([(0, 0.17, 0.48), (0, 0.25, 0.6), (0, 0.345, 0.7)], 0.065, (1, 0, 0), False),
+                                      ([(0.05, 0.22, 0.48), (0.09, 0.32, 0.57), (0.13, 0.42, 0.64)], 0.055, (1, -0.4, 0.4), True), ([(0.075, 0.26, 0.44), (0.13, 0.365, 0.485), (0.175, 0.465, 0.515)], 0.05, (1, -0.4, 0.4), True),
+                                      ([(0.095, 0.27, 0.38), (0.15, 0.36, 0.39), (0.195, 0.44, 0.385)], 0.044, (1, -0.4, 0), True))):
+        lock(b, f"crown{i}", P, [r, r * 0.74, 0.003], a, BLACK, "body", f=0.62, fuse=False, mirror=m, seg=12)
 
 
-SC = (0.0, 0.0, 1.0, 0.8)                     # the sclera: an almond, wider than tall
-IR = (-0.1, -0.05, 0.62, 0.62)                # the iris
-PU = (-0.13, -0.05, 0.2, 0.3)                 # the pupil
+def add_tail(b):
+    T = [(0, 0.31, 0.46), (0.015, 0.41, 0.585), (0.06, 0.5, 0.675), (0.13, 0.565, 0.68), (0.18, 0.59, 0.6), (0.185, 0.575, 0.48), (0.18, 0.56, 0.4)]
+    b.add("tail", outward(tube(T, [0.03, 0.024, 0.022, 0.0215, 0.021, 0.02, 0.019], seg=14, per=6)), BLACK, "tail", fuse=False)
+    b.add("star", lx.star((0.175, 0.535, 0.315), (0.45, -0.88, 0.1), (0, 0, 1), 0.112, 0.045, 0.042, turn=math.radians(-20)), STAR, "tail", fuse=False, surface="shell")
 
 
-def fierce_lid():
-    inside_lid = lambda u, v: (v > cut("Fierce", u) - 1e-9) & (v < eye_top(u) + 0.06 + 1e-9)
-    pts = []
-    for th in np.linspace(0, 2 * math.pi, 240, endpoint=False):
-        u, v = 1.04 * math.cos(th), 0.84 * math.sin(th)
-        if inside_lid(u, v):
-            pts.append((u, v))
-    for u in np.linspace(-1.1, 1.1, 89):
-        for v in (float(cut("Fierce", u)), float(eye_top(u)) + 0.06):
-            if (u / 1.04) ** 2 + (v / 0.84) ** 2 <= 1 and inside_lid(u, v):
-                pts.append((u, v))
-    pts = np.array(pts)
-    mid = pts.mean(axis=0)
-    rel = pts - mid
-    rel = rel[np.argsort(np.arctan2(rel[:, 1], rel[:, 0]))]
-    return mid, [tuple(p) for p in rel]
+def add_face(b, tree):
+    f = so.Face(tree, (0, -0.53, 0.505), (0, -1, 0.1))
+    b.add("nose", cutout(f.at, [(-0.021, 0.011), (0, 0.015), (0.021, 0.011), (0.013, -0.008), (0, -0.013), (-0.013, -0.008)], 0.0085, 0.012, 0.01), NOSE, "head", fuse=False, surface="skin")
+    for s in (1, -1):
+        m = so.Face(tree, (0.045, -0.51, 0.485), (0.55, -1, -0.05), s)
+        b.add(f"mouth{s}", cutout(m.at, so.stroke([(-0.05, 0.004), (-0.02, -0.006), (0.015, -0.007), (0.042, 0.006)], 0.007), 0.004, 0.008, 0.012), INK, "head", fuse=False, surface="skin")
 
 
-LID_MID, LID_PTS = fierce_lid()
+def add_eyes(b, tree):
+    top = lambda O: so.clip(O, 0.3, 0.78)
+    c = (-0.2, -0.22)
+    layers = [(None, RED, None), (top(so.oval(0.66, 0.66, c)), INK, None), (top(so.oval(0.57, 0.57, c)), YELLOW, None), (top(so.oval(0.26, 0.3, c)), RING, None), (top(so.oval(0.12, 0.15, c)), YELLOW, None)]
+    ex.eyes_of(b, tree, (0.088, -0.475, 0.565), unit(0.7, -0.72, 0.05), (0.047, 0.05), top(so.oval(1, 0.95, n=60)), layers, INK, brow=(0.02, 0.8), rim=1.06, line=0.24, fine=0.02)
 
 
-def place(side, cx, cy):
-    return (E + ERI * cx * HE + EUP * cy * HE) * np.array([side, 1, 1.0])
+def luxray(src, out, mane=1.0):
+    k = Kit(src, coat="fur"); b = lx.Beast(k)
+    add_body(b); add_head(b, mane); add_fur(b); add_tail(b)
+    b.again(); tree = b.skin(0.0097); add_face(b, tree); b.ahead()
+    b.build(voxel=0.0097, band=0.005)
+    b.again(); add_eyes(b, tree); b.ahead()
+    k.export(out)
 
 
-def piece(state, side, shape, look, eps, rings, segs):
-    cx, cy, rx, ry = shape
-    pts = clipped(cx, cy, rx, ry, (lambda u: cut(state, u)) if shape is not SC else eye_top)
-    outline = polygon([(side * a, b) for a, b in pts])
-    def col(a, b):
-        return look(cx + side * a * rx, cy + b * ry)
-    k.decal(place(side, cx, cy), de * np.array([side, 1, 1.0]), (rx * HE, ry * HE), col, eps=eps, outline=outline,
-            rings=rings, segs=segs)
-
-
-def eyes(state):
-    for side in (1, -1):
-        if state in ("Open", "Fierce"):
-            piece(state, side, SC, lambda u, v: np.tile(SCLERA, (len(u), 1)), 0.007, 18, 72)
-            piece(state, side, IR, lambda u, v: np.where((np.hypot(u - IR[0], v - IR[1]) > 0.8 * IR[2])[:, None],
-                                                         RING, IRIS), 0.009, 12, 56)
-            piece(state, side, PU, lambda u, v: np.tile(PUPIL, (len(u), 1)), 0.011, 6, 32)
-            if state == "Fierce":
-                k.decal(place(side, *LID_MID), de * np.array([side, 1, 1.0]), (HE, HE), srgb(BLACK), eps=0.013,
-                        outline=polygon([(side * a, b) for a, b in LID_PTS]), rings=6, segs=72)
-        else:
-            open_look = lambda u, v: np.tile(CB, (len(u), 1))
-            piece(state, side, SC, eye_look(state, open_look, CB, CI), 0.007, 18, 72)
-
-
-k.build(voxel=0.009)
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    luxray(*args())
