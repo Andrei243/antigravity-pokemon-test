@@ -120,7 +120,9 @@ public class PaldeaTests
         Assert.Equal(new[] { "poco_path_west", "poco_path_lighthouse", "poco_beach", "area_one_west", "area_one_east",
             "area_two_south", "area_two_north", "area_three_south", "area_three_north", "east_one_grass",
             "desert_dunes", "desert_east", "west_one_south", "west_one_north", "west_two_grass",
-            "north_one_grass", "glaseado_foot_west", "glaseado_foot_east", "east_three_grass", "alfornada_grass" }.OrderBy(n => n), map.Zones.Select(z => z.Name).OrderBy(n => n));
+            "north_one_grass", "glaseado_foot_west", "glaseado_foot_east", "east_three_grass", "alfornada_grass",
+            // and in its waters (rulings, "Wild Pokémon that swim in the open maps")
+            "cabo_sea", "poco_sea", "area_one_sea", "marinada_sea", "levincia_sea", "cascarrafa_basin", "casseroya_lake" }.OrderBy(n => n), map.Zones.Select(z => z.Name).OrderBy(n => n));
         // (a row of our own species keeps its own levels after the Hall of Fame: plan 03 · D15, PaldeaPostgameTests)
         foreach (var slot in map.Zones.SelectMany(z => z.Slots).Where(s => !s.Ours))
         {

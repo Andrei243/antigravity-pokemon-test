@@ -198,13 +198,22 @@ public partial class GameEngine
         // The Rotom Bike and its rider (style guide, "The Rotom Bike"): nothing on foot
         OpenBikeDraw? bike = null;
         if (body.Cycling && mount == null) (bike, riderRoot) = OpenBikeNow(open, drawn, yaw, ref pose, riderRoot);
+        // Fishing, the player holds the rod (rulings, "Fishing in the open maps"): their own look holding one, built in the
+        // background the first time a cast is made, the plain look standing in until it is ready
+        string look = OpenPlayerLook;
+        if (flow.Fishing != null && !IsHeadless)
+        {
+            pose.Stance = OpenFishingStance;
+            string holding = CharacterStyle.Holding(OpenPlayerLook, HeldProp.Rod);
+            if (CharacterModels.TryGet(holding, renderContext.Shaders) != null) look = holding;
+        }
         // A script's zoom (`camera zoom`) is the grid's rig's, which runs beside the orbit camera: its lens, not its arm;
         // riding widens it by the mount's share (nothing of it on foot)
         // (a script's `lighting` holds the open map's light as the grid's, plan 46 · CP24: the capital's false dawn and its midnight)
-        return new OpenScene(open.Map, V(feet), yaw, pose, OpenPlayerLook,
+        return new OpenScene(open.Map, V(feet), yaw, pose, look,
             V(eye), V(target), world.HeldHour ?? GameClock.Hour, OpenWeatherHere(open), (float)openUnderRock.Share, FrameClock.Now,
             body.Stance == OpenStance.Swimming, (float)openCamera.RideLens(OrbitCamera.LensFor(world.Camera.Lens)), figures, OpenWalkersOf(open, figures),
-            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike, OpenEffectsNow());
+            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike, OpenEffectsNow(), OpenBiteAge);
     }
 
     private readonly List<Graphics.SceneQuad> openEffects = new();

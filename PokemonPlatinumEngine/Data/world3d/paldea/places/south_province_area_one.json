@@ -58,6 +58,28 @@
         { "species": "Starly", "minLevel": 4, "maxLevel": 6, "weight": 10 }
       ],
       "density": 3, "cap": 5
+    },
+    // (plan 32 · OW7's water zones; the rod's table ours, since Scarlet and Violet have no fishing) The sea west of the province
+    {
+      "name": "area_one_sea",
+      "water": true,
+      "polygon": [[-112, -250], [-88, -250], [-88, -150], [-112, -150]],
+      "minY": -0.5, "maxY": 0.5,
+      "slots": [
+        { "species": "Magikarp", "minLevel": 4, "maxLevel": 6, "weight": 30 },
+        { "species": "Arrokuda", "minLevel": 4, "maxLevel": 6, "weight": 25 },
+        { "species": "Finizen", "minLevel": 4, "maxLevel": 6, "weight": 20 },
+        { "species": "Wingull", "minLevel": 4, "maxLevel": 6, "weight": 15 },
+        { "species": "Luvdisc", "minLevel": 4, "maxLevel": 6, "weight": 10 },
+        { "species": "Buizel", "minLevel": 5, "maxLevel": 7, "weight": 10 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 4, "maxLevel": 6, "weight": 55 },
+        { "species": "Arrokuda", "minLevel": 4, "maxLevel": 6, "weight": 25 },
+        { "species": "Luvdisc", "minLevel": 4, "maxLevel": 6, "weight": 15 },
+        { "species": "Finneon", "minLevel": 5, "maxLevel": 6, "weight": 5 }
+      ],
+      "density": 2, "cap": 3
     }
   ],
   "people": [

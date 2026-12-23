@@ -38,9 +38,7 @@
       "slots": [
         { "species": "Wingull", "minLevel": 36, "maxLevel": 38, "weight": 20 },
         { "species": "Pelipper", "minLevel": 37, "maxLevel": 39, "weight": 20 },
-        { "species": "Arrokuda", "minLevel": 36, "maxLevel": 38, "weight": 20 },
         { "species": "Pyukumuku", "minLevel": 36, "maxLevel": 38, "weight": 20 },
-        { "species": "Wailmer", "minLevel": 36, "maxLevel": 38, "weight": 20 },
         // Species of our own (plan 03 · D15): met once Galar's Hall of Fame is entered, at their own levels
         { "species": "Rapierfin", "minLevel": 230, "maxLevel": 234, "weight": 1 },
         { "species": "Gannetgulp", "minLevel": 229, "maxLevel": 233, "weight": 1 },
@@ -64,6 +62,35 @@
         { "species": "Wraithreef", "minLevel": 234, "maxLevel": 238, "weight": 1 }
       ],
       "density": 2, "cap": 4
+    },
+    // (plan 32 · OW7's water zones; a rod's table after Sword and Shield's for the place) Circhester Bay, wall to wall across the route
+    {
+      "name": "circhester_bay",
+      "water": true,
+      "polygon": [[-66, -1532], [20, -1532], [20, -1414], [-66, -1414]],
+      "minY": 24.9, "maxY": 25.9,
+      "slots": [
+        { "species": "Wailmer", "minLevel": 36, "maxLevel": 38, "weight": 30 },
+        { "species": "Mantyke", "minLevel": 36, "maxLevel": 38, "weight": 25 },
+        { "species": "Qwilfish", "minLevel": 36, "maxLevel": 38, "weight": 15 },
+        { "species": "Remoraid", "minLevel": 36, "maxLevel": 38, "weight": 10 },
+        { "species": "Arrokuda", "minLevel": 36, "maxLevel": 38, "weight": 10 },
+        { "species": "Mantine", "minLevel": 38, "maxLevel": 40, "weight": 8 },
+        { "species": "Octillery", "minLevel": 37, "maxLevel": 39, "weight": 6 },
+        { "species": "Lapras", "minLevel": 38, "maxLevel": 40, "weight": 2 },
+        { "species": "Wailord", "minLevel": 40, "maxLevel": 41, "weight": 2 }
+      ],
+      "fishing": [
+        { "species": "Octillery", "minLevel": 37, "maxLevel": 39, "weight": 30 },
+        { "species": "Mantyke", "minLevel": 36, "maxLevel": 38, "weight": 25 },
+        { "species": "Wishiwashi", "minLevel": 36, "maxLevel": 38, "weight": 15 },
+        { "species": "Wailmer", "minLevel": 36, "maxLevel": 38, "weight": 17 },
+        { "species": "Pyukumuku", "minLevel": 36, "maxLevel": 38, "weight": 5 },
+        { "species": "Mantine", "minLevel": 38, "maxLevel": 40, "weight": 5 },
+        { "species": "Wailord", "minLevel": 40, "maxLevel": 41, "weight": 2 },
+        { "species": "Lapras", "minLevel": 38, "maxLevel": 40, "weight": 1 }
+      ],
+      "density": 1, "cap": 6
     }
   ],
   "people": [

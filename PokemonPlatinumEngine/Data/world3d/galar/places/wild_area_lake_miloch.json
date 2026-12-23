@@ -29,6 +29,27 @@
         { "species": "Pikachu", "minLevel": 12, "maxLevel": 15, "weight": 10, "weather": ["Thunderstorm"] }
       ],
       "density": 3, "cap": 6
+    },
+    // (plan 32 · OW7's water zones; a rod's table after Sword and Shield's for the place) The lake
+    {
+      "name": "lake_miloch_water",
+      "water": true,
+      "polygon": [[58, -556], [82, -556], [82, -534], [58, -534]],
+      "minY": 1.4, "maxY": 2.4,
+      "slots": [
+        { "species": "Goldeen", "minLevel": 12, "maxLevel": 15, "weight": 45 },
+        { "species": "Barboach", "minLevel": 12, "maxLevel": 15, "weight": 20 },
+        { "species": "Wingull", "minLevel": 12, "maxLevel": 15, "weight": 20 },
+        { "species": "Frillish", "minLevel": 13, "maxLevel": 16, "weight": 15 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 12, "maxLevel": 15, "weight": 50 },
+        { "species": "Remoraid", "minLevel": 12, "maxLevel": 15, "weight": 38 },
+        { "species": "Barboach", "minLevel": 12, "maxLevel": 15, "weight": 9 },
+        { "species": "Basculin", "minLevel": 13, "maxLevel": 16, "weight": 2 },
+        { "species": "Pyukumuku", "minLevel": 13, "maxLevel": 16, "weight": 1 }
+      ],
+      "density": 7, "cap": 3
     }
   ]
 }

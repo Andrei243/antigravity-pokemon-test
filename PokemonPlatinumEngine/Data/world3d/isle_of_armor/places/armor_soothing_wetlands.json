@@ -55,6 +55,52 @@
         { "species": "Happiny", "minLevel": 58, "maxLevel": 60, "weight": 8 }
       ],
       "density": 2, "cap": 5
+    },
+    // (plan 32 · OW7's water zones; a rod's table after Sword and Shield's for the place) The western pool
+    {
+      "name": "wetlands_pool_west",
+      "water": true,
+      "polygon": [[-40, -10], [-14, -10], [-14, 16], [-40, 16]],
+      "minY": 1.1, "maxY": 2.1,
+      "slots": [
+        { "species": "Wooper", "minLevel": 58, "maxLevel": 60, "weight": 25 },
+        { "species": "Chewtle", "minLevel": 58, "maxLevel": 60, "weight": 20 },
+        { "species": "Barboach", "minLevel": 58, "maxLevel": 60, "weight": 20 },
+        { "species": "Poliwag", "minLevel": 58, "maxLevel": 60, "weight": 20 },
+        { "species": "Psyduck", "minLevel": 58, "maxLevel": 60, "weight": 10 },
+        { "species": "Quagsire", "minLevel": 61, "maxLevel": 63, "weight": 6 },
+        { "species": "Poliwhirl", "minLevel": 60, "maxLevel": 62, "weight": 5 },
+        { "species": "Whiscash", "minLevel": 61, "maxLevel": 63, "weight": 4 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 58, "maxLevel": 60, "weight": 50 },
+        { "species": "Barboach", "minLevel": 58, "maxLevel": 60, "weight": 40 },
+        { "species": "Whiscash", "minLevel": 61, "maxLevel": 63, "weight": 10 }
+      ],
+      "density": 6, "cap": 3
+    },
+    // (plan 32 · OW7's water zones; a rod's table after Sword and Shield's for the place) The eastern pool
+    {
+      "name": "wetlands_pool_east",
+      "water": true,
+      "polygon": [[20, -32], [40, -32], [40, -12], [20, -12]],
+      "minY": 1.1, "maxY": 2.1,
+      "slots": [
+        { "species": "Wooper", "minLevel": 58, "maxLevel": 60, "weight": 25 },
+        { "species": "Chewtle", "minLevel": 58, "maxLevel": 60, "weight": 20 },
+        { "species": "Barboach", "minLevel": 58, "maxLevel": 60, "weight": 20 },
+        { "species": "Poliwag", "minLevel": 58, "maxLevel": 60, "weight": 20 },
+        { "species": "Psyduck", "minLevel": 58, "maxLevel": 60, "weight": 10 },
+        { "species": "Quagsire", "minLevel": 61, "maxLevel": 63, "weight": 6 },
+        { "species": "Poliwhirl", "minLevel": 60, "maxLevel": 62, "weight": 5 },
+        { "species": "Whiscash", "minLevel": 61, "maxLevel": 63, "weight": 4 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 58, "maxLevel": 60, "weight": 50 },
+        { "species": "Barboach", "minLevel": 58, "maxLevel": 60, "weight": 40 },
+        { "species": "Whiscash", "minLevel": 61, "maxLevel": 63, "weight": 10 }
+      ],
+      "density": 6, "cap": 3
     }
   ],
   "people": [

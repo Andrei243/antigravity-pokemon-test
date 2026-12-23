@@ -73,6 +73,12 @@
         { "species": "Vidrut", "minLevel": 17, "maxLevel": 20, "weight": 10 },
         { "species": "Castorel", "minLevel": 16, "maxLevel": 19, "weight": 10 }
       ],
+      "fishing": [
+        { "species": "Somnel", "minLevel": 16, "maxLevel": 20, "weight": 45 },
+        { "species": "Stiucuta", "minLevel": 16, "maxLevel": 20, "weight": 30 },
+        { "species": "Morunel", "minLevel": 17, "maxLevel": 20, "weight": 20 },
+        { "species": "Tritonel", "minLevel": 16, "maxLevel": 19, "weight": 5 }
+      ],
       "density": 1, "cap": 6
     }
   ],

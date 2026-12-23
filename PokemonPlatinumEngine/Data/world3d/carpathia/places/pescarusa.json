@@ -83,6 +83,12 @@
         { "species": "Guvizel", "minLevel": 12, "maxLevel": 14, "weight": 20 },
         { "species": "Racut", "minLevel": 12, "maxLevel": 14, "weight": 10 }
       ],
+      "fishing": [
+        { "species": "Guvizel", "minLevel": 12, "maxLevel": 14, "weight": 45 },
+        { "species": "Calutmar", "minLevel": 12, "maxLevel": 15, "weight": 25 },
+        { "species": "Meduzel", "minLevel": 12, "maxLevel": 15, "weight": 18 },
+        { "species": "Racut", "minLevel": 12, "maxLevel": 14, "weight": 12 }
+      ],
       "density": 1, "cap": 6
     }
   ],

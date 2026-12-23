@@ -5575,3 +5575,35 @@ script SwordsParted
   setflag FLAG_GALAR_KELDEO_FOUND
   text "Somewhere to the north-east, over the water, something young and out of breath called after the three of them."
   return
+
+
+# A fisher of an open region (rulings, "Fishing in the open maps"): a word of their own first, then the next rod the
+# player has none of, the Old Rod at once, the Good Rod from three of the region's badges and the Super Rod from six.
+# Plaureni's in Carpathia, Hulbury's in Galar, Cascarrafa's in Paldea.
+script RodFisher
+  sayown
+  speaker "Fisherman"
+  if item "Super Rod" goto Done
+  if item "Good Rod" goto HasGood
+  if item "Old Rod" goto HasOld
+  say "No rod of your own? Have this old one. Stand on the bank, face the water and cast. It only brings up the commonest fish, but it's a start."
+  give "Old Rod"
+  end
+label HasOld
+  if badges >= 3 goto GiveGood
+  say "Still casting that Old Rod? Come back with three badges of this region and I'll find you something better."
+  end
+label GiveGood
+  say "Three badges already! Then you've earned a better line. The Old Rod never sees half of what swims here. This one does."
+  give "Good Rod"
+  end
+label HasGood
+  if badges >= 6 goto GiveSuper
+  say "The rare ones only take a Super Rod. Six badges, and mine's yours."
+  end
+label GiveSuper
+  say "Six badges! A promise is a promise. Take my Super Rod. There's nothing in any water it can't bring up."
+  give "Super Rod"
+  end
+label Done
+  end

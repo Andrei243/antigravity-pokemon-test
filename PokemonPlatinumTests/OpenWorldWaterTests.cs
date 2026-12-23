@@ -232,6 +232,11 @@ public class OpenWorldWaterTests
     [Theory]
     [InlineData("Carpathia", "Carpathia", 7)]
     [InlineData("Paldea", "Kitakami", 4)]
+    [InlineData("Paldea", "Paldea", 7)]
+    [InlineData("Paldea", "Terarium", 3)]
+    [InlineData("Galar", "Galar", 6)]
+    [InlineData("Galar", "IsleOfArmor", 7)]
+    [InlineData("Galar", "CrownTundra", 3)]
     public void EveryWaterZoneOfTheRegionsHasWaterItsPokemonComeOutIn(string region, string mapName, int least)
     {
         var map = OpenRegions.Load(RegionDatabase.Get(region)!).Single(m => m.Name == mapName);

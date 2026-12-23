@@ -4252,6 +4252,7 @@
     },
     "noMapHere": "Nu există o hartă a acestui loc.",
     "noWater": "Nu e apă aici în care să pescuiești.",
+    "rodAfloat": "Nu poți arunca undița cât ești în apă. Caută întâi un loc unde să stai pe picioare.",
     "noWayOut": "Aici nu se găsește nicio ieșire cu el.",
     "scriptWentWrong": "Un script a mers prost: {problem}",
     "onlyCanBeChosen": "Aici poate fi ales doar {only}.",

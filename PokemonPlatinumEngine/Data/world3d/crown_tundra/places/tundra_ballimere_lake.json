@@ -46,8 +46,9 @@
     },
     {
       "name": "ballimere_water",
-      "polygon": [[92, -120], [132, -120], [134, -98], [92, -98]],
-      "minY": -2, "maxY": 7.4,
+      "water": true,
+      "polygon": [[80, -134], [146, -134], [146, -86], [80, -86]],
+      "minY": 5.9, "maxY": 6.9,
       "slots": [
         { "species": "Feebas", "minLevel": 62, "maxLevel": 64, "weight": 6 },
         { "species": "Milotic", "minLevel": 67, "maxLevel": 68, "weight": 1 },
@@ -57,7 +58,19 @@
         { "species": "Lapras", "minLevel": 65, "maxLevel": 67, "weight": 3 },
         { "species": "Carracosta", "minLevel": 66, "maxLevel": 68, "weight": 1 },
         { "species": "Omastar", "minLevel": 66, "maxLevel": 68, "weight": 1 },
-        { "species": "Kabutops", "minLevel": 66, "maxLevel": 68, "weight": 1 }
+        { "species": "Kabutops", "minLevel": 66, "maxLevel": 68, "weight": 1 },
+        { "species": "Basculin", "minLevel": 62, "maxLevel": 64, "weight": 14 },
+        { "species": "Dratini", "minLevel": 63, "maxLevel": 65, "weight": 4 },
+        { "species": "Relicanth", "minLevel": 64, "maxLevel": 66, "weight": 4 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 62, "maxLevel": 63, "weight": 20 },
+        { "species": "Basculin", "minLevel": 62, "maxLevel": 64, "weight": 20 },
+        { "species": "Barboach", "minLevel": 62, "maxLevel": 64, "weight": 20 },
+        { "species": "Gyarados", "minLevel": 65, "maxLevel": 67, "weight": 15 },
+        { "species": "Whiscash", "minLevel": 64, "maxLevel": 66, "weight": 15 },
+        { "species": "Feebas", "minLevel": 62, "maxLevel": 64, "weight": 5 },
+        { "species": "Dratini", "minLevel": 63, "maxLevel": 65, "weight": 5 }
       ],
       "density": 1, "cap": 3
     }

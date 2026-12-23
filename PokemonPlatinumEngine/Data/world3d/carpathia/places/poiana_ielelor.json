@@ -40,6 +40,12 @@
         { "species": "Brotacel", "minLevel": 13, "maxLevel": 16, "weight": 20, "time": "Night" },
         { "species": "Somnel", "minLevel": 13, "maxLevel": 16, "weight": 10 }
       ],
+      "fishing": [
+        { "species": "Somnel", "minLevel": 13, "maxLevel": 16, "weight": 50 },
+        { "species": "Izvoras", "minLevel": 13, "maxLevel": 16, "weight": 25 },
+        { "species": "Serpel", "minLevel": 13, "maxLevel": 16, "weight": 15 },
+        { "species": "Brotacel", "minLevel": 13, "maxLevel": 16, "weight": 10 }
+      ],
       "density": 2, "cap": 5
     }
   ],

@@ -275,21 +275,24 @@ internal sealed class OpenFigureDraw
     /// The "!" over each trainer who has caught the player's eye (the grid's bubble: half size, four fifths, whole in
     /// three frames of a twelfth of a second), a card facing the camera 0.45 m over the head, dimmed as paper is after dark.
     /// </summary>
-    public void DrawBubbles(Camera3D camera, float lit, double time)
+    /// <param name="player">The player's feet and how long the "!" has stood over them (a bite on the rod), or null for none.</param>
+    public void DrawBubbles(Camera3D camera, float lit, double time, (Vector3 Feet, float Age)? player = null)
     {
         var art = SceneTextures.Bubble(EmoteBubble.Exclaim);
         var paper = new Color((byte)Math.Clamp(255 * lit, 0, 255), (byte)Math.Clamp(255 * lit, 0, 255), (byte)Math.Clamp(255 * lit, 0, 255), (byte)255);
         var forward = Vector3.Normalize(camera.Target - camera.Position);
         var right = Vector3.Normalize(Vector3.Cross(forward, Vector3.UnitY));
         bool any = false;
+        if (player is { } bitten) Bubble(bitten.Feet, 1.62f, bitten.Age);
         foreach (var f in figures)
+            if (f.Exclaiming && motion.TryGetValue(f.Key, out var m) && !double.IsNaN(m.Exclaimed))
+                Bubble(f.Feet, f.Kind == OpenFigureKind.Person ? 1.62f : OpenFigures.PokemonHeight(f.Height), (float)(time - m.Exclaimed));
+
+        void Bubble(Vector3 feet, float head, float age)
         {
-            if (!f.Exclaiming || !motion.TryGetValue(f.Key, out var m) || double.IsNaN(m.Exclaimed)) continue;
-            float age = (float)(time - m.Exclaimed);
             float size = age < 0.04f ? 0.5f : age < 0.08f ? 0.8f : 1f;
             float w = LifeArt.BubbleWidth / 32f * OpenBuildingKit.MetresPerTile * size, h = LifeArt.BubbleHeight / 32f * OpenBuildingKit.MetresPerTile * size;
-            float head = f.Kind == OpenFigureKind.Person ? 1.62f : OpenFigures.PokemonHeight(f.Height);
-            var bottom = f.Feet + new Vector3(0, head + 0.15f, 0);
+            var bottom = feet + new Vector3(0, head + 0.15f, 0);
             if (!any)
             {
                 Rlgl.DrawRenderBatchActive();

@@ -59,6 +59,7 @@ public partial class GameEngine
         openCrossings.Settle(map, pos);
         openWalk = null;
         doorAfterTheScene = null;
+        flow.Fishing = null;
         // A raid and a Let's Go don't outlast being put down elsewhere (plan 34 · PD5)
         ForgetTheLetsGo();
         // Everyone back where they were put, and whoever travels along behind the player (OW6)
@@ -129,6 +130,12 @@ public partial class GameEngine
         {
             field.WildMayAct = false;
             WalkTheTrainersUp(field, dt);
+            return;
+        }
+        // A rod is out: the keys are the rod's until it is put away (rulings, "Fishing in the open maps")
+        if (flow.Fishing != null)
+        {
+            UpdateOpenFishing(field, dt);
             return;
         }
         // The start menu: open, it has the frame; the menu button opens it (an open map had no way to it)

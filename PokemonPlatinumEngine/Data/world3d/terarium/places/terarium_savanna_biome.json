@@ -118,6 +118,26 @@
       ],
       "density": 2,
       "cap": 6
+    },
+    // (plan 32 · OW7's water zones; the rod's table ours, since Scarlet and Violet have no fishing) The waterhole
+    {
+      "name": "savanna_waterhole_water",
+      "water": true,
+      "polygon": [[80, 68], [112, 68], [112, 100], [80, 100]],
+      "minY": 10.4, "maxY": 11.4,
+      "slots": [
+        { "species": "Slowpoke", "minLevel": 66, "maxLevel": 68, "weight": 35 },
+        { "species": "Slowbro", "minLevel": 69, "maxLevel": 71, "weight": 10 },
+        { "species": "Dewpider", "minLevel": 66, "maxLevel": 68, "weight": 30 },
+        { "species": "Araquanid", "minLevel": 69, "maxLevel": 71, "weight": 10 },
+        { "species": "Tynamo", "minLevel": 66, "maxLevel": 68, "weight": 10, "time": "Night" }
+      ],
+      "fishing": [
+        { "species": "Finneon", "minLevel": 66, "maxLevel": 68, "weight": 60 },
+        { "species": "Tynamo", "minLevel": 66, "maxLevel": 68, "weight": 30 },
+        { "species": "Alomomola", "minLevel": 68, "maxLevel": 70, "weight": 10 }
+      ],
+      "density": 4, "cap": 3
     }
   ],
   "people": [

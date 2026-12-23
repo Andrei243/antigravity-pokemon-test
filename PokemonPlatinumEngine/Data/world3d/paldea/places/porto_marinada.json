@@ -26,6 +26,41 @@
     { "name": "the warehouse by the ramp", "min": [-668, 3, -716], "max": [-650, 10, -700], "building": { "kind": "house", "town": "paldea", "storeys": 2 } },
     { "name": "the house on the quay", "min": [-722, 3, -648], "max": [-710, 8.5, -636], "building": { "kind": "house", "town": "paldea", "storeys": 1 } }
   ],
+  "zones": [
+    // (plan 32 · OW7's water zones; the rod's table ours, since Scarlet and Violet have no fishing) The harbour and the sea off it
+    {
+      "name": "marinada_sea",
+      "water": true,
+      "polygon": [[-800, -758], [-728, -758], [-728, -590], [-800, -590]],
+      "minY": -0.5, "maxY": 0.5,
+      "slots": [
+        { "species": "Finizen", "minLevel": 26, "maxLevel": 28, "weight": 20 },
+        { "species": "Barraskewda", "minLevel": 27, "maxLevel": 29, "weight": 12 },
+        { "species": "Shellder", "minLevel": 26, "maxLevel": 28, "weight": 15 },
+        { "species": "Qwilfish", "minLevel": 26, "maxLevel": 28, "weight": 12 },
+        { "species": "Luvdisc", "minLevel": 26, "maxLevel": 28, "weight": 10 },
+        { "species": "Finneon", "minLevel": 26, "maxLevel": 28, "weight": 10 },
+        { "species": "Skrelp", "minLevel": 26, "maxLevel": 28, "weight": 8 },
+        { "species": "Clauncher", "minLevel": 26, "maxLevel": 28, "weight": 8 },
+        { "species": "Mareanie", "minLevel": 26, "maxLevel": 28, "weight": 10 },
+        { "species": "Pelipper", "minLevel": 27, "maxLevel": 29, "weight": 8 },
+        { "species": "Gyarados", "minLevel": 28, "maxLevel": 30, "weight": 3 },
+        { "species": "Bruxish", "minLevel": 28, "maxLevel": 30, "weight": 4 },
+        { "species": "Alomomola", "minLevel": 27, "maxLevel": 29, "weight": 4 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 26, "maxLevel": 28, "weight": 35 },
+        { "species": "Finneon", "minLevel": 26, "maxLevel": 28, "weight": 20 },
+        { "species": "Shellder", "minLevel": 26, "maxLevel": 28, "weight": 17 },
+        { "species": "Qwilfish", "minLevel": 26, "maxLevel": 28, "weight": 10 },
+        { "species": "Barraskewda", "minLevel": 27, "maxLevel": 29, "weight": 8 },
+        { "species": "Skrelp", "minLevel": 26, "maxLevel": 28, "weight": 4 },
+        { "species": "Clauncher", "minLevel": 26, "maxLevel": 28, "weight": 4 },
+        { "species": "Bruxish", "minLevel": 28, "maxLevel": 30, "weight": 2 }
+      ],
+      "density": 1, "cap": 5
+    }
+  ],
   "people": [
     // The auctioneer before the auction house's doors: Kofu's errand (Cascarrafa_GymTest.txt sends the player here)
     {

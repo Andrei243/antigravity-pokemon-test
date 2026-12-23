@@ -4,8 +4,9 @@
   "zones": [
     {
       "name": "workout_sea_south",
-      "polygon": [[-96, 144], [40, 144], [120, 160], [186, 158], [186, 188], [-96, 188]],
-      "minY": -12, "maxY": 1,
+      "water": true,
+      "polygon": [[-194, 92], [60, 92], [60, 194], [-194, 194]],
+      "minY": -0.5, "maxY": 0.5,
       "slots": [
         { "species": "Wailmer", "minLevel": 60, "maxLevel": 62, "weight": 16 },
         { "species": "Tentacool", "minLevel": 59, "maxLevel": 61, "weight": 18 },
@@ -16,12 +17,18 @@
         { "species": "Arrokuda", "minLevel": 59, "maxLevel": 61, "weight": 14 },
         { "species": "Pincurchin", "minLevel": 60, "maxLevel": 62, "weight": 8 }
       ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 58, "maxLevel": 60, "weight": 50 },
+        { "species": "Remoraid", "minLevel": 59, "maxLevel": 61, "weight": 40 },
+        { "species": "Octillery", "minLevel": 61, "maxLevel": 63, "weight": 10 }
+      ],
       "density": 1, "cap": 5
     },
     {
       "name": "workout_sea_west",
-      "polygon": [[-188, -10], [-158, -10], [-160, 40], [-160, 80], [-130, 104], [-188, 110]],
-      "minY": -12, "maxY": 1,
+      "water": true,
+      "polygon": [[-194, -84], [-110, -84], [-110, 92], [-194, 92]],
+      "minY": -0.5, "maxY": 0.5,
       "slots": [
         { "species": "Tentacruel", "minLevel": 62, "maxLevel": 64, "weight": 8 },
         { "species": "Carvanha", "minLevel": 60, "maxLevel": 62, "weight": 14 },
@@ -32,12 +39,18 @@
         { "species": "Lanturn", "minLevel": 62, "maxLevel": 64, "weight": 5, "time": "Night" },
         { "species": "Barraskewda", "minLevel": 62, "maxLevel": 64, "weight": 5 }
       ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 58, "maxLevel": 60, "weight": 50 },
+        { "species": "Wishiwashi", "minLevel": 59, "maxLevel": 61, "weight": 40 },
+        { "species": "Barraskewda", "minLevel": 62, "maxLevel": 64, "weight": 10 }
+      ],
       "density": 1, "cap": 4
     },
     {
       "name": "workout_sea_north",
-      "polygon": [[-150, -188], [186, -188], [186, -150], [120, -170], [40, -180], [-60, -172], [-150, -164]],
-      "minY": -12, "maxY": 1,
+      "water": true,
+      "polygon": [[-194, -194], [194, -194], [194, -126], [-132, -126], [-132, -84], [-194, -84]],
+      "minY": -0.5, "maxY": 0.5,
       "slots": [
         { "species": "Seadra", "minLevel": 61, "maxLevel": 63, "weight": 8 },
         { "species": "Clauncher", "minLevel": 60, "maxLevel": 62, "weight": 12 },
@@ -48,7 +61,37 @@
         { "species": "Cloyster", "minLevel": 62, "maxLevel": 64, "weight": 5 },
         { "species": "Wingull", "minLevel": 59, "maxLevel": 61, "weight": 14 }
       ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 58, "maxLevel": 60, "weight": 50 },
+        { "species": "Remoraid", "minLevel": 59, "maxLevel": 61, "weight": 40 },
+        { "species": "Octillery", "minLevel": 61, "maxLevel": 63, "weight": 10 }
+      ],
       "density": 1, "cap": 4
+    },
+    // (plan 32 · OW7's water zones; a rod's table after Sword and Shield's for the place) The Honeycalm Sea, east and south-east
+    {
+      "name": "honeycalm_sea",
+      "water": true,
+      "polygon": [[130, -126], [194, -126], [194, 194], [60, 194], [60, 140], [130, 140]],
+      "minY": -0.5, "maxY": 0.5,
+      "slots": [
+        { "species": "Tentacool", "minLevel": 59, "maxLevel": 61, "weight": 24 },
+        { "species": "Wailmer", "minLevel": 60, "maxLevel": 62, "weight": 20 },
+        { "species": "Mantyke", "minLevel": 59, "maxLevel": 61, "weight": 15 },
+        { "species": "Wingull", "minLevel": 59, "maxLevel": 61, "weight": 15 },
+        { "species": "Horsea", "minLevel": 59, "maxLevel": 61, "weight": 10 },
+        { "species": "Seadra", "minLevel": 61, "maxLevel": 63, "weight": 4 },
+        { "species": "Clauncher", "minLevel": 60, "maxLevel": 62, "weight": 5 },
+        { "species": "Skrelp", "minLevel": 60, "maxLevel": 62, "weight": 5 },
+        { "species": "Clawitzer", "minLevel": 62, "maxLevel": 64, "weight": 1 },
+        { "species": "Gyarados", "minLevel": 63, "maxLevel": 64, "weight": 1 },
+        { "species": "Kingdra", "minLevel": 64, "maxLevel": 64, "weight": 1 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 58, "maxLevel": 60, "weight": 60 },
+        { "species": "Wishiwashi", "minLevel": 59, "maxLevel": 61, "weight": 40 }
+      ],
+      "density": 1, "cap": 6
     }
   ]
 }

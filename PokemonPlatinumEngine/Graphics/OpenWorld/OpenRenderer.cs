@@ -19,7 +19,9 @@ internal sealed record OpenScene(
     IReadOnlyList<OpenFigure>? Figures = null, IReadOnlyList<Vector3>? Walkers = null,
     OpenMountDraw? Mount = null, Matrix4x4? RiderRoot = null, IReadOnlyList<DenBeam>? Beams = null,
     string? Mood = null, float MoodShare = 0f, Core.Season? Season = null, OpenBikeDraw? Bike = null,
-    IReadOnlyList<SceneQuad>? Effects = null);
+    IReadOnlyList<SceneQuad>? Effects = null,
+    // The "!" over the player, by how long it has stood (a bite on the rod), or null for none
+    float? PlayerBubble = null);
 
 /// <summary>
 /// The mount as a frame draws it (plan 30 · FM13; style guide, "Open world", "The mount"): its ride form's model, its
@@ -267,7 +269,7 @@ internal sealed class OpenRenderer
         FrameProfiler.Lap(FrameSection.Characters);
         // The light the buildings throw on the ground after dark, the "!" over a trainer, then the weather
         buildings.DrawLights(rig);
-        figureDraw.DrawBubbles(camera, Paper(rig), scene.Time);
+        figureDraw.DrawBubbles(camera, Paper(rig), scene.Time, scene.PlayerBubble is { } age ? (scene.Feet, age) : null);
         DrawBeams(scene);
         DrawSceneEffects(scene);
         DrawLife(scene, rig);

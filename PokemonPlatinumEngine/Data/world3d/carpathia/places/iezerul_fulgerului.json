@@ -50,6 +50,11 @@
         { "species": "Vidrut", "minLevel": 21, "maxLevel": 24, "weight": 15 },
         { "species": "Brotacel", "minLevel": 21, "maxLevel": 24, "weight": 15, "time": "Night" }
       ],
+      "fishing": [
+        { "species": "Tritonel", "minLevel": 21, "maxLevel": 24, "weight": 60 },
+        { "species": "Izvoras", "minLevel": 21, "maxLevel": 24, "weight": 30 },
+        { "species": "Brotacel", "minLevel": 21, "maxLevel": 24, "weight": 10 }
+      ],
       "density": 4, "cap": 3
     }
   ],

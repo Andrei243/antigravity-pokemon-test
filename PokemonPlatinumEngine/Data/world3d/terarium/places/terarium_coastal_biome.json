@@ -84,6 +84,38 @@
       ],
       "density": 2,
       "cap": 6
+    },
+    // (plan 32 · OW7's water zones; the rod's table ours, since Scarlet and Violet have no fishing) The Coastal Biome's sea
+    {
+      "name": "coast_sea",
+      "water": true,
+      "polygon": [[-156, 26], [-22, 26], [-22, 156], [-156, 156]],
+      "minY": 1.5, "maxY": 2.5,
+      "slots": [
+        { "species": "Tentacool", "minLevel": 66, "maxLevel": 68, "weight": 20 },
+        { "species": "Tentacruel", "minLevel": 69, "maxLevel": 71, "weight": 6 },
+        { "species": "Horsea", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Seadra", "minLevel": 69, "maxLevel": 71, "weight": 5 },
+        { "species": "Chinchou", "minLevel": 66, "maxLevel": 68, "weight": 12 },
+        { "species": "Lanturn", "minLevel": 69, "maxLevel": 71, "weight": 5, "time": "Night" },
+        { "species": "Inkay", "minLevel": 66, "maxLevel": 68, "weight": 8, "time": "Night" },
+        { "species": "Finneon", "minLevel": 66, "maxLevel": 68, "weight": 12 },
+        { "species": "Lumineon", "minLevel": 69, "maxLevel": 71, "weight": 5 },
+        { "species": "Luvdisc", "minLevel": 66, "maxLevel": 68, "weight": 8 },
+        { "species": "Bruxish", "minLevel": 68, "maxLevel": 70, "weight": 6 },
+        { "species": "Alomomola", "minLevel": 68, "maxLevel": 70, "weight": 6 },
+        { "species": "Qwilfish", "minLevel": 66, "maxLevel": 68, "weight": 6 }
+      ],
+      "fishing": [
+        { "species": "Finneon", "minLevel": 66, "maxLevel": 68, "weight": 40 },
+        { "species": "Horsea", "minLevel": 66, "maxLevel": 68, "weight": 20 },
+        { "species": "Chinchou", "minLevel": 66, "maxLevel": 68, "weight": 16 },
+        { "species": "Qwilfish", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Luvdisc", "minLevel": 66, "maxLevel": 68, "weight": 8 },
+        { "species": "Lumineon", "minLevel": 69, "maxLevel": 71, "weight": 4 },
+        { "species": "Bruxish", "minLevel": 68, "maxLevel": 70, "weight": 2 }
+      ],
+      "density": 1, "cap": 6
     }
   ],
   "people": [

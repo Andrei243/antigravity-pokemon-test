@@ -133,6 +133,12 @@ public sealed record OpenZone(string Name, string Place, IReadOnlyList<(int X, i
     /// </summary>
     public bool Water { get; init; }
 
+    /// <summary>
+    /// What bites a rod cast into a zone of the water (rulings, "Fishing in the open maps"): one table for the three rods,
+    /// each hooking its share of it (<see cref="OpenFishing.Bites"/>); empty where nothing bites.
+    /// </summary>
+    public IReadOnlyList<OpenSlot> Fishing { get; init; } = Array.Empty<OpenSlot>();
+
     /// <summary>Whether a zone of the water holds a column whose surface stands at a height, in millimetres.</summary>
     public bool HoldsWater(int x, int z, int surface) => surface >= MinY && surface < MaxY && OpenPolygons.Holds(Polygon, x, z);
 

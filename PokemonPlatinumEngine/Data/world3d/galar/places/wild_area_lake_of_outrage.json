@@ -30,6 +30,29 @@
         { "species": "Glacichthys", "minLevel": 238, "maxLevel": 242, "weight": 1 }
       ],
       "density": 3, "cap": 5
+    },
+    // (plan 32 · OW7's water zones; a rod's table after Sword and Shield's for the place) The lake
+    {
+      "name": "lake_of_outrage_water",
+      "water": true,
+      "polygon": [[108, -1122], [138, -1122], [138, -1094], [108, -1094]],
+      "minY": 24.5, "maxY": 25.5,
+      "slots": [
+        { "species": "Mantyke", "minLevel": 30, "maxLevel": 32, "weight": 45 },
+        { "species": "Mantine", "minLevel": 32, "maxLevel": 34, "weight": 20 },
+        { "species": "Barraskewda", "minLevel": 30, "maxLevel": 32, "weight": 10 },
+        { "species": "Lanturn", "minLevel": 30, "maxLevel": 32, "weight": 10, "time": "Night" },
+        { "species": "Seaking", "minLevel": 33, "maxLevel": 34, "weight": 8 },
+        { "species": "Lapras", "minLevel": 32, "maxLevel": 34, "weight": 3 },
+        { "species": "Gyarados", "minLevel": 50, "maxLevel": 52, "weight": 3 }
+      ],
+      "fishing": [
+        { "species": "Barraskewda", "minLevel": 30, "maxLevel": 32, "weight": 50 },
+        { "species": "Lanturn", "minLevel": 30, "maxLevel": 32, "weight": 35 },
+        { "species": "Qwilfish", "minLevel": 30, "maxLevel": 32, "weight": 10 },
+        { "species": "Gyarados", "minLevel": 32, "maxLevel": 34, "weight": 5 }
+      ],
+      "density": 6, "cap": 4
     }
   ],
   "people": [

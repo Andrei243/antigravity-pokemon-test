@@ -34,6 +34,35 @@
     { "name": "the tower by the sea wall", "min": [556, 11, -760], "max": [576, 22, -744], "building": { "kind": "apartments", "town": "paldea", "storeys": 3 } },
     { "name": "the shop on the plaza", "min": [516, 11, -740], "max": [530, 17, -726], "building": { "kind": "shop", "town": "paldea" } }
   ],
+  "zones": [
+    // (plan 32 · OW7's water zones; the rod's table ours, since Scarlet and Violet have no fishing) The eastern sea below the city
+    {
+      "name": "levincia_sea",
+      "water": true,
+      "polygon": [[602, -864], [674, -864], [674, -602], [602, -602]],
+      "minY": -0.5, "maxY": 0.5,
+      "slots": [
+        { "species": "Finizen", "minLevel": 18, "maxLevel": 21, "weight": 20 },
+        { "species": "Magikarp", "minLevel": 18, "maxLevel": 19, "weight": 15 },
+        { "species": "Arrokuda", "minLevel": 18, "maxLevel": 21, "weight": 20 },
+        { "species": "Finneon", "minLevel": 18, "maxLevel": 21, "weight": 12 },
+        { "species": "Wingull", "minLevel": 18, "maxLevel": 21, "weight": 12 },
+        { "species": "Luvdisc", "minLevel": 18, "maxLevel": 21, "weight": 10 },
+        { "species": "Shellder", "minLevel": 18, "maxLevel": 21, "weight": 8 },
+        { "species": "Pincurchin", "minLevel": 19, "maxLevel": 21, "weight": 6 },
+        { "species": "Qwilfish", "minLevel": 19, "maxLevel": 21, "weight": 6 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 18, "maxLevel": 19, "weight": 40 },
+        { "species": "Arrokuda", "minLevel": 18, "maxLevel": 21, "weight": 25 },
+        { "species": "Finneon", "minLevel": 18, "maxLevel": 21, "weight": 20 },
+        { "species": "Qwilfish", "minLevel": 19, "maxLevel": 21, "weight": 8 },
+        { "species": "Luvdisc", "minLevel": 18, "maxLevel": 21, "weight": 5 },
+        { "species": "Pincurchin", "minLevel": 19, "maxLevel": 21, "weight": 2 }
+      ],
+      "density": 1, "cap": 5
+    }
+  ],
   "people": [
     // Iono's stream hunt (plan 34 · PD3's second session): three Wattrel hiding about the city for the stream, each found by
     // a word and gone once found (levincia.txt's HiddenWattrel1 to 3)

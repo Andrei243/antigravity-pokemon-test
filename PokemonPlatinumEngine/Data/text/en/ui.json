@@ -4176,6 +4176,7 @@
     },
     "noMapHere": "There is no map of this place.",
     "noWater": "There's no water here to fish in.",
+    "rodAfloat": "A rod can't be cast while you're in the water. Find some ground to stand on first.",
     "noWayOut": "There's no way out to be found with it here.",
     "scriptWentWrong": "A script went wrong: {problem}",
     "onlyCanBeChosen": "Only {only} can be chosen here.",
