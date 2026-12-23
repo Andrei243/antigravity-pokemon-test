@@ -25,6 +25,7 @@ What changes from one release to the next, for players. Every session's close-ou
 - Losing a battle the story lets you lose no longer counts as blacking out on your statistics page.
 - In Johto, Mom now keeps the part of your savings your purse has no room for; it used to be lost.
 - The dye house no longer charges you, or takes a berry, for a dyed garment you already own.
+- A long walk through one of the open regions no longer takes more and more memory (Carpathia walked whole came to over five gigabytes).
 - Photographs from the studio and the photo tour are no longer squashed on wide or square screens.
 - Keldeo changes form as soon as it learns or forgets Secret Sword outside a battle.
 - A game saved on the Mamoswine in the middle of Route 17's snow no longer wakes you stuck on foot.
