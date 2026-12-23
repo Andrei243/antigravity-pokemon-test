@@ -1,0 +1,95 @@
+{
+  "people": {
+    "freezington_woman": {
+      "name": {
+        "en": [
+          "Old Woman"
+        ],
+        "text": [
+          "Bătrână"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "That's the King of Bountiful Harvests. My gran left him a carrot every autumn. We've lost the habit, and the fields have lost theirs."
+        ],
+        "text": [
+          "Acela e Regele Recoltelor Bogate. Bunica îi lăsa un morcov în fiecare toamnă. Noi ne-am pierdut obiceiul, iar câmpurile și l-au pierdut pe al lor."
+        ]
+      }
+    },
+    "freezington_man": {
+      "name": {
+        "en": [
+          "Farmer"
+        ],
+        "text": [
+          "Fermier"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The ground up here gives us turnips the size of a thumb. In the old songs it gave us turnips the size of a Snorlax."
+        ],
+        "text": [
+          "Pământul de aici ne dă napi cât degetul mare. În cântecele vechi ne dădea napi cât un Snorlax."
+        ]
+      }
+    },
+    "freezington_child": {
+      "name": {
+        "en": [
+          "Boy"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The big one's Dad. The little one's me. I'm not doing Mum's nose till somebody finds a carrot."
+        ],
+        "text": [
+          "Cel mare e tata. Cel mic sunt eu. Nasul mamei nu-l fac până nu găsește cineva un morcov."
+        ]
+      }
+    },
+    "freezington_smith": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeț"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Four stone houses stand out there with no way in: one in the snowfield, two in the Giant's Bed, one down the pass. I've knocked on all four."
+        ],
+        "text": [
+          "Pe acolo stau patru case de piatră fără nicio intrare: una în câmpul de zăpadă, două în Giant's Bed, una jos în trecătoare. Am bătut la toate patru."
+        ]
+      }
+    },
+    "freezington_yamper": {
+      "name": {
+        "en": [
+          "Yamper"
+        ],
+        "text": [
+          "Yamper"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Yamper shakes the snow off its back and onto yours."
+        ],
+        "text": [
+          "Yamper își scutură zăpada de pe spinare pe a ta."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

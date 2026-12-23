@@ -1,0 +1,51 @@
+{
+  "people": {
+    "tundra_morgan": {
+      "dialog": {
+        "en": [
+          "Nothing's bitten all day but the cold. You'll do!",
+          "You've got more bite than the whole fjord."
+        ],
+        "text": [
+          "Azi nu m-a mușcat nimic în afară de ger. Merge și o luptă!",
+          "Muști mai tare decât tot fiordul."
+        ]
+      },
+      "before": {
+        "en": [
+          "Nothing's bitten all day but the cold. You'll do!"
+        ],
+        "text": [
+          "Azi nu m-a mușcat nimic în afară de ger. Merge și o luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "You've got more bite than the whole fjord."
+        ],
+        "text": [
+          "Muști mai tare decât tot fiordul."
+        ]
+      }
+    },
+    "frigid_woman": {
+      "name": {
+        "en": [
+          "Woman"
+        ],
+        "text": [
+          "Femeie"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "There's a Lapras out by the big ice. It comes in when somebody sings. I only know one song, and it's heard it."
+        ],
+        "text": [
+          "E un Lapras acolo, lângă gheața cea mare. Vine la mal când cântă cineva. Eu știu un singur cântec, și pe ăla l-a auzit."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

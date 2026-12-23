@@ -833,7 +833,14 @@
               "MaxMushroom",
               "GalaricaTwigs",
               "HoneyNest",
-              "ItemBall"
+              "ItemBall",
+              "KingStatue",
+              "TitanTemple",
+              "GreatTree",
+              "Gravestone",
+              "PeakShrine",
+              "LairFront",
+              "Snowman"
             ]
           },
           "min": {

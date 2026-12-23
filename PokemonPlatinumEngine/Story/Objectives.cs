@@ -445,6 +445,11 @@ public static class Objectives
         (756, "galarArmorTowers", AtLeast("VAR_GALAR_ARMOR", 11), false),
         (757, "galarArmorHoney", AtLeast("VAR_GALAR_ARMOR", 13), false),
         (758, "galarArmorMustard", AtLeast("VAR_GALAR_ARMOR", 15), false),
+        // Plan 33 · GL9: the Crown Tundra by VAR_GALAR_TUNDRA (tundra_slippery_slope.txt's header): the train from Wedgehurst,
+        // Peony before its station, his lodge in Freezington
+        (759, "galarTundraTrain", AtLeast("VAR_GALAR_TUNDRA", 1), false),
+        (760, "galarTundraPeony", AtLeast("VAR_GALAR_TUNDRA", 2), false),
+        (761, "galarTundraLodge", AtLeast("VAR_GALAR_TUNDRA", 3), false),
         (799, "galarFree", null, false));
 
     // Paldea (plan 34 · PD1): the first chapter, Cabo Poco to the academy's door in Mesagoza, by VAR_PALDEA_STORY

@@ -1,0 +1,30 @@
+{
+  // The Crown Shrine (plan 33 · GL9): the old king's seat on the mountain, broken and empty. Our own shrine.
+  // Scripts: Data/scripts/tundra_crown_shrine.txt
+  "markers": [
+    { "name": "crown_shrine", "at": [30, 44.06, -119.6], "yaw": 30 }
+  ],
+  "triggers": [
+    { "name": "the_empty_seat", "cylinder": {"at": [36, -122.2], "radius": 1.6, "bottom": 43, "top": 48}, "script": "TheEmptySeat" }
+  ],
+  "solids": [
+    { "name": "the shrine's steps", "min": [29, 44, -137.6], "max": [43, 44.7, -124.4] }
+  ],
+  "monuments": [
+    { "name": "the Crown Shrine", "kind": "peakShrine", "min": [28.6, 44, -138], "max": [43.4, 52, -124] }
+  ],
+  "zones": [
+    {
+      "name": "the_shrines_top",
+      "polygon": [[22, -128], [27, -138], [26, -124], [30, -121], [46, -122], [50, -128], [46, -139], [45, -123.4], [27.4, -123]],
+      "minY": 42, "maxY": 48,
+      "slots": [
+        { "species": "Cryogonal", "minLevel": 64, "maxLevel": 66, "weight": 10 },
+        { "species": "Bronzong", "minLevel": 65, "maxLevel": 67, "weight": 8 },
+        { "species": "Cottonee", "minLevel": 62, "maxLevel": 64, "weight": 6 },
+        { "species": "Whimsicott", "minLevel": 65, "maxLevel": 67, "weight": 2 }
+      ],
+      "density": 6, "cap": 2
+    }
+  ]
+}

@@ -3660,5 +3660,356 @@
         "personality": 1693409280
       }
     ]
+  },
+  // Plan 33 · GL9 (ours): the Crown Tundra's: Peony before its station, and twelve about it
+  {
+    "id": "galar_peony_1",
+    "name": "Peony",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 7000,
+    "party": [
+      {
+        "species": "Copperajah",
+        "level": 68,
+        "ivScale": 20,
+        "personality": 3653244403
+      },
+      {
+        "species": "Coalossal",
+        "level": 68,
+        "ivScale": 20,
+        "personality": 3932918448
+      },
+      {
+        "species": "Aggron",
+        "level": 68,
+        "ivScale": 20,
+        "personality": 3131000105
+      },
+      {
+        "species": "Copperajah",
+        "level": 70,
+        "ivScale": 20,
+        "personality": 3818463406
+      }
+    ]
+  },
+  {
+    "id": "galar_hiker_tudur",
+    "name": "Tudur",
+    "class": "Hiker",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1100,
+    "party": [
+      {
+        "species": "Mudsdale",
+        "level": 64,
+        "ivScale": 14,
+        "personality": 79437391
+      },
+      {
+        "species": "Piloswine",
+        "level": 65,
+        "ivScale": 14,
+        "personality": 3580832220
+      }
+    ]
+  },
+  {
+    "id": "galar_lass_betsan",
+    "name": "Betsan",
+    "class": "Lass",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 960,
+    "party": [
+      {
+        "species": "Vanillish",
+        "level": 64,
+        "ivScale": 14,
+        "personality": 4215147237
+      },
+      {
+        "species": "Audino",
+        "level": 65,
+        "ivScale": 14,
+        "personality": 1926928826
+      }
+    ]
+  },
+  {
+    "id": "galar_picnicker_lowri",
+    "name": "Lowri",
+    "class": "Picnicker",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 960,
+    "party": [
+      {
+        "species": "Boltund",
+        "level": 64,
+        "ivScale": 14,
+        "personality": 2714128491
+      },
+      {
+        "species": "Centiskorch",
+        "level": 65,
+        "ivScale": 14,
+        "personality": 2880636872
+      }
+    ]
+  },
+  {
+    "id": "galar_hiker_gwilym",
+    "name": "Gwilym",
+    "class": "Hiker",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1200,
+    "party": [
+      {
+        "species": "Avalugg",
+        "level": 66,
+        "ivScale": 14,
+        "personality": 1950969953
+      },
+      {
+        "species": "Lairon",
+        "level": 65,
+        "ivScale": 14,
+        "personality": 1871222662
+      }
+    ]
+  },
+  {
+    "id": "galar_battle_girl_angharad",
+    "name": "Angharad",
+    "class": "Battle Girl",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1100,
+    "party": [
+      {
+        "species": "Lucario",
+        "level": 66,
+        "ivScale": 14,
+        "personality": 1391953991
+      },
+      {
+        "species": "Gurdurr",
+        "level": 66,
+        "ivScale": 14,
+        "personality": 752146548
+      }
+    ]
+  },
+  {
+    "id": "galar_black_belt_cadoc",
+    "name": "Cadoc",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1600,
+    "party": [
+      {
+        "species": "Conkeldurr",
+        "level": 67,
+        "ivScale": 16,
+        "personality": 3461067165
+      },
+      {
+        "species": "Falinks",
+        "level": 66,
+        "ivScale": 16,
+        "personality": 583443986
+      }
+    ]
+  },
+  {
+    "id": "galar_worker_deri",
+    "name": "Deri",
+    "class": "Worker",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1100,
+    "party": [
+      {
+        "species": "Stonjourner",
+        "level": 65,
+        "ivScale": 14,
+        "personality": 1494901219
+      },
+      {
+        "species": "Golett",
+        "level": 64,
+        "ivScale": 14,
+        "personality": 1386285024
+      },
+      {
+        "species": "Durant",
+        "level": 64,
+        "ivScale": 14,
+        "personality": 909560473
+      }
+    ]
+  },
+  {
+    "id": "galar_beauty_heledd",
+    "name": "Heledd",
+    "class": "Beauty",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1600,
+    "party": [
+      {
+        "species": "Whimsicott",
+        "level": 65,
+        "ivScale": 14,
+        "personality": 1382355294
+      },
+      {
+        "species": "Altaria",
+        "level": 66,
+        "ivScale": 14,
+        "personality": 755448127
+      }
+    ]
+  },
+  {
+    "id": "galar_camper_ifan",
+    "name": "Ifan",
+    "class": "Camper",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 960,
+    "party": [
+      {
+        "species": "Galvantula",
+        "level": 65,
+        "ivScale": 14,
+        "personality": 2772353548
+      },
+      {
+        "species": "Greedent",
+        "level": 65,
+        "ivScale": 14,
+        "personality": 2619373397
+      }
+    ]
+  },
+  {
+    "id": "galar_fisherman_morgan",
+    "name": "Morgan",
+    "class": "Fisherman",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1100,
+    "party": [
+      {
+        "species": "Sealeo",
+        "level": 64,
+        "ivScale": 14,
+        "personality": 1055712618
+      },
+      {
+        "species": "Whiscash",
+        "level": 65,
+        "ivScale": 14,
+        "personality": 1388325467
+      },
+      {
+        "species": "Basculin",
+        "level": 65,
+        "ivScale": 14,
+        "personality": 2786849528
+      }
+    ]
+  },
+  {
+    "id": "galar_worker_elwyn",
+    "name": "Elwyn",
+    "class": "Worker",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 1100,
+    "party": [
+      {
+        "species": "Bronzong",
+        "level": 66,
+        "ivScale": 14,
+        "personality": 566113233
+      },
+      {
+        "species": "Carkol",
+        "level": 65,
+        "ivScale": 14,
+        "personality": 1986784822
+      }
+    ]
+  },
+  {
+    "id": "galar_lass_nesta",
+    "name": "Nesta",
+    "class": "Lass",
+    "ai": [
+      "Basic",
+      "EvalAttack"
+    ],
+    "items": [],
+    "prizeMoney": 960,
+    "party": [
+      {
+        "species": "Araquanid",
+        "level": 66,
+        "ivScale": 14,
+        "personality": 1112346935
+      },
+      {
+        "species": "Eldegoss",
+        "level": 65,
+        "ivScale": 14,
+        "personality": 4254680740
+      }
+    ]
   }
 ]

@@ -1,0 +1,9 @@
+# Freezington (plan 33 · GL9): the wooden king in its square, read as it is come up to. The king himself is GL9's second
+# session's (docs/mechanics/rulings.md, "The Crown Tundra"). Our own lines.
+
+
+script TheKing
+  text "A small wooden king holds out an empty hand. On his head is a ring of splinters, where something broad was broken off long ago."
+  if var VAR_GALAR_TUNDRA < 3 end
+  text "Peony's note has it right: no crown. The break is old, but one of the splinters is quite new."
+  end

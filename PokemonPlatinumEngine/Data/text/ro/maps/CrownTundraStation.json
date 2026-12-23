@@ -1,0 +1,67 @@
+{
+  "displayName": {
+    "en": [
+      "Crown Tundra Station"
+    ],
+    "text": [
+      "Gara Crown Tundra"
+    ]
+  },
+  "people": {
+    "tundra_line_attendant": {
+      "name": {
+        "en": [
+          "Station Attendant"
+        ],
+        "text": [
+          "Însoțitoarea gării"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Crown Tundra Station, end of the line!"
+        ],
+        "text": [
+          "Gara Crown Tundra, capăt de linie!"
+        ]
+      }
+    },
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Clerk: Hot tea, hot soup, hot water bottles. And Poké Balls. The Poké Balls are cold."
+        ],
+        "text": [
+          "Vânzător: Ceai cald, supă caldă, sticle cu apă caldă. Și Poké Ball-uri. Poké Ball-urile sunt reci."
+        ]
+      }
+    },
+    "station_waiting_man": {
+      "name": {
+        "en": [
+          "Man"
+        ],
+        "text": [
+          "Bărbat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I've been going up that slope since breakfast. This is as far as I've got. It's a very good bench."
+        ],
+        "text": [
+          "Tot urc panta aia de la micul dejun. Până aici am ajuns. E o bancă foarte bună."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

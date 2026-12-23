@@ -19,6 +19,10 @@ public static class Pictures
         Cover.GrassDeep => new Color(80, 162, 88, 255),
         Cover.Path => new Color(222, 204, 160, 255),
         Cover.Rock => new Color(150, 140, 128, 255),
+        Cover.Sand => new Color(214, 206, 176, 255),
+        Cover.Snow => new Color(236, 242, 250, 255),
+        Cover.Mud => new Color(128, 104, 78, 255),
+        Cover.Paving => new Color(196, 184, 196, 255),
         Cover.RockDark => new Color(112, 104, 98, 255),
         Cover.CaveFloor => new Color(128, 108, 88, 255),
         _ => new Color(136, 168, 112, 255)

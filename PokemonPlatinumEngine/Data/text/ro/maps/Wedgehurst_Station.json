@@ -43,6 +43,24 @@
           "Linia spre Isle of Armor pleacă de la peronul din capăt."
         ]
       }
+    },
+    "tundra_line_clerk": {
+      "name": {
+        "en": [
+          "Tundra Line Attendant"
+        ],
+        "text": [
+          "Însoțitoarea liniei spre Crown Tundra"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The Crown Tundra's line leaves from the end platform."
+        ],
+        "text": [
+          "Linia spre Crown Tundra pleacă de la ultimul peron."
+        ]
+      }
     }
   },
   "signs": {}

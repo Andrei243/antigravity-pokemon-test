@@ -1,0 +1,61 @@
+{
+  "people": {
+    "tundra_gwilym": {
+      "dialog": {
+        "en": [
+          "The whole hill moves when it wants to. Let's battle before it wants to!",
+          "It hasn't moved. You have, though. On you go."
+        ],
+        "text": [
+          "Dealul ăsta se mișcă tot când vrea el. Hai să luptăm până nu vrea!",
+          "Nu s-a mișcat. Tu, da. Dă-i înainte."
+        ]
+      },
+      "before": {
+        "en": [
+          "The whole hill moves when it wants to. Let's battle before it wants to!"
+        ],
+        "text": [
+          "Dealul ăsta se mișcă tot când vrea el. Hai să luptăm până nu vrea!"
+        ]
+      },
+      "after": {
+        "en": [
+          "It hasn't moved. You have, though. On you go."
+        ],
+        "text": [
+          "Nu s-a mișcat. Tu, da. Dă-i înainte."
+        ]
+      }
+    },
+    "tundra_angharad": {
+      "dialog": {
+        "en": [
+          "I ran up here! Then I rolled down! Then I ran up again! Your turn to run at me!",
+          "Rolling down it is."
+        ],
+        "text": [
+          "Am urcat în fugă! Apoi m-am rostogolit la vale! Apoi am urcat iar în fugă! Acum fugi tu spre mine!",
+          "Deci iar mă rostogolesc."
+        ]
+      },
+      "before": {
+        "en": [
+          "I ran up here! Then I rolled down! Then I ran up again! Your turn to run at me!"
+        ],
+        "text": [
+          "Am urcat în fugă! Apoi m-am rostogolit la vale! Apoi am urcat iar în fugă! Acum fugi tu spre mine!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Rolling down it is."
+        ],
+        "text": [
+          "Deci iar mă rostogolesc."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

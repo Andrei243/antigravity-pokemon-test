@@ -1,0 +1,33 @@
+{
+  "people": {
+    "tundra_elwyn": {
+      "dialog": {
+        "en": [
+          "I'm surveying the pass. Three points, and you're standing on two of them!",
+          "Four points, counting the one you've just made."
+        ],
+        "text": [
+          "Măsor trecătoarea. Trei puncte, și tu stai pe două dintre ele!",
+          "Patru puncte, cu cel pe care tocmai l-ai marcat."
+        ]
+      },
+      "before": {
+        "en": [
+          "I'm surveying the pass. Three points, and you're standing on two of them!"
+        ],
+        "text": [
+          "Măsor trecătoarea. Trei puncte, și tu stai pe două dintre ele!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Four points, counting the one you've just made."
+        ],
+        "text": [
+          "Patru puncte, cu cel pe care tocmai l-ai marcat."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

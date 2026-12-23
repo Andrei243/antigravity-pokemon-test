@@ -1103,6 +1103,9 @@ public class SceneSkipTests
         // Plan 33 · GL8: the version's rival outside Armor Station, on the Isle of Armor's own open map, played both ways by
         // IsleOfArmorTests.TheRivalOutsideTheStationPlayedAndSkippedLeavesTheSame
         "armor_fields_of_honor.Outside Armor Station",
+        // Plan 33 · GL9: Peony and Peonia before Crown Tundra Station, played both ways by
+        // CrownTundraTests.TheQuarrelPlayedAndSkippedLeavesTheSame
+        "tundra_slippery_slope.Before Crown Tundra Station",
         // Plan 34 · PD10: Carmine at the head of Mossui Town's bus road, played both ways by
         // KitakamiTests.TheSisterPlayedAndSkippedLeavesTheSame
         "kitakami_mossui_town.At the head of the bus road",

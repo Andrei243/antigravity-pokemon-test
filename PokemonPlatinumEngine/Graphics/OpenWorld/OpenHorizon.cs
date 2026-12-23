@@ -75,9 +75,11 @@ internal static class OpenHorizon
     /// long under water, the land beyond it is the sea's (plan 34 · PD1's second session): its floor stays under the
     /// water's surface out to the horizon, no hills rise there, and a sea at that surface is laid over it out to
     /// <see cref="Reach"/> (<see cref="Land.Sea"/>). With no such run, or no <paramref name="waterAt"/>, the land is as it was.
+    /// Where <paramref name="snowAt"/> finds more than half of the border under snow (plan 33 · GL9: the Crown Tundra's
+    /// ring of mountains), the land beyond is snow country: snow wherever it would be grass, and its forests all pines.
     /// </summary>
     public static Land Of((int X0, int Z0, int X1, int Z1) bounds, Func<float, float, float?> heightAt, uint seed, bool trees = true,
-        Func<float, float, float?>? waterAt = null)
+        Func<float, float, float?>? waterAt = null, Func<float, float, bool>? snowAt = null)
     {
         float side = OpenMap.ChunkSide / (float)OpenPos.PerMetre;
         var rect = (X0: bounds.X0 * side, Z0: bounds.Z0 * side, X1: (bounds.X1 + 1) * side, Z1: (bounds.Z1 + 1) * side);
@@ -98,6 +100,14 @@ internal static class OpenHorizon
         all.Sort();
         float median = all.Count > 0 ? all[all.Count / 2] : 0f;
         foreach (var key in new List<float>(own.Keys)) if (float.IsNaN(own[key])) own[key] = median;
+
+        bool snow = false;
+        if (snowAt != null)
+        {
+            int white = 0;
+            foreach (var p in basePoints) if (snowAt((p.Border - p.Out * Under).X, (p.Border - p.Out * Under).Y)) white++;
+            snow = white * 2 > basePoints.Count;
+        }
 
         var (seaShare, seaLevel) = waterAt == null ? (null, 0f) : SeaShares(basePoints, own, waterAt);
         // A ring point's share of the sea, by the border point nearest it along the loop
@@ -155,8 +165,8 @@ internal static class OpenHorizon
 
         var mesh = new OpenVertices(16384);
         // The band is lit as level ground, as OW8's plain was (a river's channel eased out into it is no dark wedge); the hills by their faces
-        for (int r = 0; r + 1 < rings.Count; r++) Zip(mesh, rings[r].Points, rings[r + 1].Points, median, level: rings[r + 1].D <= Level);
-        var farTrees = trees ? Trees(mesh, rect, seed) : new List<OpenFarTree>();
+        for (int r = 0; r + 1 < rings.Count; r++) Zip(mesh, rings[r].Points, rings[r + 1].Points, median, level: rings[r + 1].D <= Level, snow);
+        var farTrees = trees ? Trees(mesh, rect, seed, snow) : new List<OpenFarTree>();
         if (seaShare == null) return new Land(mesh, farTrees, median);
 
         // No tree stands in the sea, nor on the shore within a metre of it
@@ -335,7 +345,7 @@ internal static class OpenHorizon
     /// Two rings joined by triangles, walking round both together by their points' <c>U</c>: whichever ring's next point
     /// comes first along the loop is taken next. Every triangle faces up, and is covered by its slope and height.
     /// </summary>
-    private static void Zip(OpenVertices mesh, List<(Vector3 At, float U)> a, List<(Vector3 At, float U)> b, float median, bool level)
+    private static void Zip(OpenVertices mesh, List<(Vector3 At, float U)> a, List<(Vector3 At, float U)> b, float median, bool level, bool snow)
     {
         int i = 0, j = 0, na = a.Count, nb = b.Count;
         float Next(List<(Vector3 At, float U)> ring, int index) => index + 1 < ring.Count ? ring[index + 1].U : 4f + ring[0].U;
@@ -346,18 +356,18 @@ internal static class OpenHorizon
             bool stepA = j >= nb || (i < na && Next(a, i) <= Next(b, j));
             if (stepA)
             {
-                Tri(mesh, ai, a[(i + 1) % na].At, bj, median, level);
+                Tri(mesh, ai, a[(i + 1) % na].At, bj, median, level, snow);
                 i++;
             }
             else
             {
-                Tri(mesh, ai, b[(j + 1) % nb].At, bj, median, level);
+                Tri(mesh, ai, b[(j + 1) % nb].At, bj, median, level, snow);
                 j++;
             }
         }
     }
 
-    private static void Tri(OpenVertices mesh, Vector3 a, Vector3 b, Vector3 c, float median, bool level)
+    private static void Tri(OpenVertices mesh, Vector3 a, Vector3 b, Vector3 c, float median, bool level, bool snow)
     {
         var n = Vector3.Cross(b - a, c - a);
         // Nothing from above: a sliver standing upright (the first ring's corner, whose points stand on one spot at
@@ -371,17 +381,18 @@ internal static class OpenHorizon
         // dark wedge of shade nor a streak of the deep grass
         var up = level ? Vector3.UnitY : face;
         float slope = level ? 1f : face.Y;
-        var covers = OpenTerrainMesh.Covers(CoverOf(slope, a.Y - median), CoverOf(slope, b.Y - median), CoverOf(slope, c.Y - median));
+        var covers = OpenTerrainMesh.Covers(CoverOf(slope, a.Y - median, snow), CoverOf(slope, b.Y - median, snow), CoverOf(slope, c.Y - median, snow));
         mesh.Add(a, up, covers, OpenTerrainMesh.Corners[0]);
         mesh.Add(b, up, covers, OpenTerrainMesh.Corners[1]);
         mesh.Add(c, up, covers, OpenTerrainMesh.Corners[2]);
     }
 
-    /// <summary>The far land's cover by its slope (the face's normal's height) and its height over the median: as the baker's rules have them, in broad strokes.</summary>
-    public static OpenCover CoverOf(float normalY, float over)
+    /// <summary>The far land's cover by its slope (the face's normal's height) and its height over the median: as the baker's rules have them, in broad strokes; in <paramref name="snow"/> country, snow for all its grass.</summary>
+    public static OpenCover CoverOf(float normalY, float over, bool snow = false)
     {
         if (normalY < MathF.Cos(63f * MathF.PI / 180f)) return OpenCover.RockDark;
         if (normalY < MathF.Cos(40f * MathF.PI / 180f)) return OpenCover.Rock;
+        if (snow) return OpenCover.Snow;
         if (over > 22f) return OpenCover.Highland;
         if (normalY < MathF.Cos(25f * MathF.PI / 180f)) return OpenCover.GrassDeep;
         return OpenCover.Grass;
@@ -393,7 +404,7 @@ internal static class OpenHorizon
     /// from the border; its foot is on the land's own triangles (found through a coarse index of them), its kind by
     /// another noise, so a forest is mostly pines or mostly round trees.
     /// </summary>
-    private static List<OpenFarTree> Trees(OpenVertices mesh, (float X0, float Z0, float X1, float Z1) rect, uint seed)
+    private static List<OpenFarTree> Trees(OpenVertices mesh, (float X0, float Z0, float X1, float Z1) rect, uint seed, bool snow)
     {
         const float IndexCell = 48f;
         var index = new Dictionary<(int, int), List<int>>();
@@ -425,7 +436,7 @@ internal static class OpenHorizon
                 float forest = forests.Raw(new Vector2(x, z) * 1.6f);
                 if (forest < 0.53f || ((h >> 20) & 1023) > 900) continue;
                 if (FootOn(mesh, index, IndexCell, x, z) is not { } foot || foot.NormalY < 0.86f) continue;
-                bool pine = forests.Raw(new Vector2(z, x) * 0.7f + new Vector2(311, 97)) > 0.48f;
+                bool pine = snow || forests.Raw(new Vector2(z, x) * 0.7f + new Vector2(311, 97)) > 0.48f;
                 int variant = (int)((h >> 4) % OpenTree.Variants);
                 float scale = 0.95f + 0.45f * ((h >> 24) & 255) / 255f;
                 // A little into the ground, so no far tree stands over a dip of its triangle

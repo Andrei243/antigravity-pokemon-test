@@ -1,0 +1,60 @@
+{
+  "displayName": {
+    "en": [
+      "The Mayor's House"
+    ],
+    "text": [
+      "Casa primarului"
+    ]
+  },
+  "people": {
+    "freezington_mayor": {
+      "name": {
+        "en": [
+          "Mayor"
+        ],
+        "text": [
+          "Primarul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Welcome to Freezington! Forty people, five houses and one king, and the king's made of wood.",
+          "My grandfather's grandfather said he was real, and rode a great horse up to the mountain. We'd all like to believe it. It's a long winter."
+        ],
+        "text": [
+          "Bun venit în Freezington! Patruzeci de oameni, cinci case și un rege, iar regele e de lemn.",
+          "Bunicul bunicului meu zicea că a fost aievea și că urca muntele pe un cal măreț. Cu toții am vrea s-o credem. Iarna e lungă."
+        ]
+      }
+    },
+    "mayors_wife": {
+      "name": {
+        "en": [
+          "Mayor's Wife"
+        ],
+        "text": [
+          "Soția primarului"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The soup's turnip. It's always turnip. Ask me what's for pudding. Go on."
+        ],
+        "text": [
+          "Supa e de napi. Mereu e de napi. Întreabă-mă ce avem la desert. Hai."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "9,3": {
+      "en": [
+        "\"Harvests of Freezington, year by year.\" The numbers begin very large and end very small. Somebody has stopped filling it in."
+      ],
+      "text": [
+        "„Recoltele din Freezington, an de an.” Numerele încep foarte mari și se termină foarte mici. Cineva n-a mai completat."
+      ]
+    }
+  }
+}

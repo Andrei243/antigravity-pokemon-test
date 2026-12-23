@@ -25,36 +25,15 @@ public class GalarSpeciesTests
     /// (Since plan 03 · D15 thirteen are had after the Hall of Fame from the Eggs of the species of ours met in the
     /// zones, which count as ways as Paldea's do: Basculin, Milcery, Stunfisk, Cufant and Copperajah, Qwilfish, Cramorant,
     /// Ponyta and Rapidash, Indeedee, Morpeko, Pincurchin and Eiscue. Since plan 33 · GL8's second session the Isle of Armor's
-    /// Watt trader sells the Linking Cord, the Metal Coat, two stones and the two apples.)
+    /// Watt trader sells the Linking Cord, the Metal Coat, two stones and the two apples. Since plan 33 · GL9 thirty-one
+    /// more are met in the Crown Tundra, or evolve from one met there, from Obstagoon to Dreepy's and Deino's lines.)
     /// </summary>
     public static readonly Dictionary<string, string> Owed = Owe(Places,
-        "Obstagoon",
-        "Shiftry", "Cinccino", "Vileplume", "Bellossom", 
-       
-        "Feebas", "Milotic",
-        
-        "Alcremie", "Cutiefly", "Ribombee",
-         "Vaporeon", 
-           "Leafeon", "Glaceon",  
-        "Espurr", "Meowstic", "Swirlix", "Slurpuff",  "Aromatisse", "Dewpider",
-        "Araquanid", "Wynaut", "Wobbuffet",         "Shuckle",
-        "Bonsly", "Sudowoodo", "Cleffa",
-        "Clefairy", "Clefable", "Togepi", "Togetic", "Togekiss",
-        "Whimsicott", "Gothita", "Gothorita", "Gothitelle", "Solosis",
-        "Duosion", "Reuniclus", 
-        "Litwick", "Lampent", "Chandelure", "Sableye",
-        "Mawile", "Maractus", "Sigilyph",  "Mimikyu", 
-            
-        "Heliolisk", "Hawlucha",   
-        "Honedge", "Doublade", "Aegislash", 
-        "Polteageist", 
-        "Drampa", "Turtonator",
-        
-        "Dhelmise", "Lunatone", "Solrock", "Mime Jr.", "Mr. Mime", "Mr. Rime",
-        "Rotom", "Dracozolt",
-        "Arctozolt", "Dracovish", "Arctovish", "Charmander", "Charmeleon", "Charizard", "Type: Null", "Silvally",
-        "Deino", "Zweilous", "Hydreigon", 
-        "Dreepy", "Drakloak", "Dragapult");
+        "Shiftry", "Cinccino", "Vileplume", "Bellossom", "Alcremie", "Cutiefly", "Ribombee", "Vaporeon", "Leafeon", "Glaceon", "Espurr",
+        "Meowstic", "Swirlix", "Slurpuff", "Aromatisse", "Wynaut", "Wobbuffet", "Bonsly", "Sudowoodo", "Togepi", "Togetic", "Togekiss",
+        "Chandelure", "Maractus", "Sigilyph", "Heliolisk", "Hawlucha", "Honedge", "Doublade", "Aegislash", "Polteageist", "Drampa",
+        "Turtonator", "Lunatone", "Solrock", "Rotom", "Dracozolt", "Arctozolt", "Dracovish", "Arctovish", "Charmander", "Charmeleon",
+        "Charizard", "Type: Null", "Silvally");
 
     /// <summary>The items and places Galar's evolutions ask for that nothing in Galar gives, and who owes each.</summary>
     public static readonly Dictionary<string, string> OwedNeeds = Owe(Places,

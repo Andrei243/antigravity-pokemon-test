@@ -1263,6 +1263,9 @@ public static class RegionDatabase
                 "TowerOfDarkness", "TowerOfWaters",
                 // Plan 47 · WD7c: Motostoke's boutique, a room of ours (the clothing floor of Galar)
                 "Motostoke_Boutique",
+                // Plan 33 · GL9: the Crown Tundra's station, Peony's lodge and the mayor's house, on Galar's third open map,
+                // "CrownTundra" (Data/world3d/crown_tundra)
+                "CrownTundraStation", "Freezington_PeonysLodge", "Freezington_MayorsHouse",
             }
         },
         new()

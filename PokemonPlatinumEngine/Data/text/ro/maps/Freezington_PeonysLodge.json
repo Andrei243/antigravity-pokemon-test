@@ -1,0 +1,68 @@
+{
+  "displayName": {
+    "en": [
+      "Peony's Lodge"
+    ],
+    "text": [
+      "Cabana lui Peony"
+    ]
+  },
+  "people": {
+    "peony_lodge": {
+      "name": {
+        "en": [
+          "Peony"
+        ],
+        "text": [
+          "Peony"
+        ]
+      }
+    },
+    "lodge_keeper": {
+      "name": {
+        "en": [
+          "Lodge Keeper"
+        ],
+        "text": [
+          "Cabaniera"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Boots off, please."
+        ],
+        "text": [
+          "Fără ghete, te rog."
+        ]
+      }
+    },
+    "lodge_cufant": {
+      "name": {
+        "en": [
+          "Cufant"
+        ],
+        "text": [
+          "Cufant"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Cufant has found the warm end of the rug. It isn't moving."
+        ],
+        "text": [
+          "Cufant a găsit capătul cald al covorului. Nu se mișcă de acolo."
+        ]
+      }
+    }
+  },
+  "signs": {
+    "9,3": {
+      "en": [
+        "A guest book. Every page of this month says the same: \"PEONY WAS HERE! (and Nia!)\" The second name is in much smaller writing."
+      ],
+      "text": [
+        "O carte de oaspeți. Pe fiecare pagină din luna asta scrie la fel: „PEONY A FOST AICI! (și Nia!)” Al doilea nume e scris mult mai mic."
+      ]
+    }
+  }
+}

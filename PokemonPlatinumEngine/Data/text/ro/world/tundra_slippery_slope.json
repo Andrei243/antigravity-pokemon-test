@@ -1,0 +1,127 @@
+{
+  "people": {
+    "peony_station": {
+      "name": {
+        "en": [
+          "Peony"
+        ],
+        "text": [
+          "Peony"
+        ]
+      }
+    },
+    "peonia_station": {
+      "name": {
+        "en": [
+          "Peonia"
+        ],
+        "text": [
+          "Peonia"
+        ]
+      }
+    },
+    "peonia_lair": {
+      "name": {
+        "en": [
+          "Peonia"
+        ],
+        "text": [
+          "Peonia"
+        ]
+      }
+    },
+    "tundra_porter": {
+      "name": {
+        "en": [
+          "Porter"
+        ],
+        "text": [
+          "Hamal"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mind the slope. It's in the name. I've swept it twice today and it has laughed at me both times."
+        ],
+        "text": [
+          "Ai grijă la pantă. Scrie și în nume că e alunecoasă. Am măturat-o de două ori azi, și de fiecare dată a râs de mine."
+        ]
+      }
+    },
+    "lair_scientist": {
+      "name": {
+        "en": [
+          "Scientist"
+        ],
+        "text": [
+          "Om de știință"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The caves behind these doors run for miles, and something giant is asleep in every one. We go down when the lift is safe. The lift is not safe."
+        ],
+        "text": [
+          "Peșterile din spatele acestor uși se întind pe kilometri întregi, și în fiecare doarme ceva uriaș. Coborâm când liftul e sigur. Liftul nu e sigur."
+        ]
+      }
+    },
+    "tundra_tudur": {
+      "dialog": {
+        "en": [
+          "Halfway up and still on your feet! Let's see if your Pokémon can say the same!",
+          "Down I go. On the slope, I mean. All the way."
+        ],
+        "text": [
+          "La jumătatea pantei și tot în picioare! Să vedem dacă și Pokémonii tăi pot zice la fel!",
+          "Eu o iau la vale. Pe pantă, adică. Până jos."
+        ]
+      },
+      "before": {
+        "en": [
+          "Halfway up and still on your feet! Let's see if your Pokémon can say the same!"
+        ],
+        "text": [
+          "La jumătatea pantei și tot în picioare! Să vedem dacă și Pokémonii tăi pot zice la fel!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Down I go. On the slope, I mean. All the way."
+        ],
+        "text": [
+          "Eu o iau la vale. Pe pantă, adică. Până jos."
+        ]
+      }
+    },
+    "tundra_betsan": {
+      "dialog": {
+        "en": [
+          "I came up here to see snow. I've seen it now. Battle me, please, before I freeze!",
+          "Warmer already, thank you!"
+        ],
+        "text": [
+          "Am venit aici să văd zăpadă. Am văzut-o. Luptă-te cu mine, te rog, până nu îngheț!",
+          "Deja mi-e mai cald, mulțumesc!"
+        ]
+      },
+      "before": {
+        "en": [
+          "I came up here to see snow. I've seen it now. Battle me, please, before I freeze!"
+        ],
+        "text": [
+          "Am venit aici să văd zăpadă. Am văzut-o. Luptă-te cu mine, te rog, până nu îngheț!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Warmer already, thank you!"
+        ],
+        "text": [
+          "Deja mi-e mai cald, mulțumesc!"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

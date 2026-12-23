@@ -6260,6 +6260,10 @@
       "note": "first spoken at mossdeep_city_gym.txt(24)",
       "provisional": true
     },
+    "lodge_keeper": {
+      "note": "first spoken at Freezington_PeonysLodge.txt(38): the lodge's keeper in Freezington, warm and dry",
+      "provisional": true
+    },
     "lola": {
       "note": "first spoken at phone.txt(231)",
       "provisional": true
@@ -10273,6 +10277,14 @@
       "note": "first spoken at kitakami_timeless_woods.txt(7)",
       "provisional": true
     },
+    "peonia": {
+      "note": "first spoken at tundra_slippery_slope.txt(17): Peony's daughter, sixteen, dry, tired of being toured",
+      "provisional": true
+    },
+    "peony": {
+      "note": "first spoken at Freezington_PeonysLodge.txt(13): the tour's father, loud, warm, a shout to every sentence",
+      "provisional": true
+    },
     "petrel": {
       "note": "first spoken at goldenrod_radio_tower_5f.txt(51)",
       "provisional": true
@@ -11592,6 +11604,10 @@
         "accent": "en-us"
       }
     },
+    "tundra_line_attendant": {
+      "note": "first spoken at Wedgehurst_Station.txt(69): the Crown Tundra line's attendant in Wedgehurst",
+      "provisional": true
+    },
     "tuscany": {
       "note": "first spoken at route_29.txt(45)",
       "provisional": true
@@ -12555,6 +12571,8 @@
     "Paxton": "paxton",
     "Penny": "penny",
     "Perrin": "perrin",
+    "Peonia": "peonia",
+    "Peony": "peony",
     "Petrel": "petrel",
     "Pharmacist": "pharmacist",
     "Philibert": "philibert",
@@ -12726,6 +12744,7 @@
     "Tristan": "tristan",
     "Tucker": "tucker",
     "Tulip": "tulip",
+    "Tundra Line Attendant": "tundra_line_attendant",
     "Tuscany": "tuscany",
     "Tutor": "tutor",
     "TV": "tv",

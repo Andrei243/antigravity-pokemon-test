@@ -73,7 +73,9 @@
     { "id": 9, "area": "ballonlea", "x": 0, "y": 0, "room": "Ballonlea_PokemonCenter", "map": "Galar" },
     { "id": 10, "area": "circhester", "x": 0, "y": 0, "room": "Circhester_PokemonCenter", "map": "Galar" },
     { "id": 11, "area": "spikemuth", "x": 0, "y": 0, "room": "Spikemuth_PokemonCenter", "map": "Galar" },
-    { "id": 12, "area": "wyndon", "x": 0, "y": 0, "room": "Wyndon_PokemonCenter", "map": "Galar" }
+    { "id": 12, "area": "wyndon", "x": 0, "y": 0, "room": "Wyndon_PokemonCenter", "map": "Galar" },
+    // Peony's lodge in Freezington, in the Crown Tundra (plan 33 · GL9), whose keeper sees to a team
+    { "id": 13, "area": "tundra_freezington", "x": 0, "y": 0, "room": "Freezington_PeonysLodge", "map": "CrownTundra" }
   ],
   // Plan 18 · W4 with plan 03 · D14's Galar proposals: Sword and Shield's levels for a team that crossed from Alola,
   // from Alola's post-game at 238 the first route stands at 224 (a crossed region's climb starts under the region

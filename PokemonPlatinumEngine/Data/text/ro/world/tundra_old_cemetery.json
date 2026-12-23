@@ -1,0 +1,23 @@
+{
+  "people": {
+    "cemetery_keeper": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrân"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I sweep the leaves off them. There isn't a tree for half a mile, but there are always leaves. I don't ask any more."
+        ],
+        "text": [
+          "Le mătur de frunze. Nu e niciun copac cale de un kilometru, dar mereu sunt frunze. Eu nu mai întreb."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

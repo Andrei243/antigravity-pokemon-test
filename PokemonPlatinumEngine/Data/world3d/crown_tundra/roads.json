@@ -1,0 +1,21 @@
+{
+  // The Crown Tundra's ways (plan 33 · GL9): up Slippery Slope from the station to Freezington, north through the snowfield to the tunnel,
+  // east down into the Giant's Bed and on to the cemetery, the Giant's Foot and the pass, through the two caves to the lake and
+  // the fjord, and the shelf to the Crown Shrine
+  "roads": [
+    { "name": "the station's way up Slippery Slope", "points": [[-118, 133], [-110, 128], [-92, 125], [-72, 126], [-59, 120], [-57, 107], [-64, 96], [-78, 88]], "width": 3.4, "shoulder": 3 },
+    { "name": "to the lair", "points": [[-60, 121], [-46, 126], [-30, 125]], "width": 2.8, "shoulder": 3 },
+    { "name": "north to Frostpoint Field", "points": [[-94, 70], [-99, 58], [-100, 46], [-101, 28], [-100, 6], [-104, -14], [-106, -34], [-104, -50], [-108, -70], [-108, -88], [-102, -103]], "width": 3, "shoulder": 3 },
+    { "name": "east to the Giant's Bed", "points": [[-80, 76], [-62, 75], [-46, 75], [-26, 68], [-4, 56], [6, 36]], "width": 3.2, "shoulder": 3 },
+    { "name": "from the snowfield to the Giant's Bed", "points": [[-98, 4], [-70, 6], [-46, 5], [-26, 4], [-4, 14], [6, 30]], "width": 3, "shoulder": 3 },
+    { "name": "north to the cemetery", "points": [[6, 34], [2, 10], [-2, -18], [-5, -40], [-5, -55], [-4, -66]], "width": 3, "shoulder": 3 },
+    { "name": "east to the Giant's Foot", "points": [[6, 34], [24, 26], [50, 20], [76, 19], [96, 18], [108, 8]], "width": 3.2, "shoulder": 3 },
+    { "name": "to the lakeside cave", "points": [[108, 7.7, 8], [106, 7.7, -4], [104, 7.7, -14]], "width": 3, "shoulder": 3 },
+    { "name": "out of the lakeside cave", "points": [[104, 7.7, -39], [98, 7.6, -50], [84, 7.6, -62], [78, 7.5, -84], [78, 7.4, -110]], "width": 2.8, "shoulder": 3 },
+    { "name": "up to the great tree", "points": [[98, -50], [112, -50], [120, -56], [127, -61]], "width": 2.6, "shoulder": 3 },
+    { "name": "to the sea caves", "points": [[96, 7.8, 18], [104, 7.6, 36], [111, 6.6, 52], [112, 5.2, 64]], "width": 3, "shoulder": 3 },
+    { "name": "out of the sea caves", "points": [[106, 5.2, 95], [100, 3.6, 102], [86, 2.4, 107], [56, 2.1, 105], [30, 2.6, 104], [16, 4, 100]], "width": 2.8, "shoulder": 3 },
+    { "name": "south to the pass", "points": [[4, 54], [8, 66], [9, 77], [9, 90], [10, 100], [6, 116], [4, 138]], "width": 3, "shoulder": 3 },
+    { "name": "the Path to the Peak", "points": [[-66, 28.4, -114], [-44, 31.5, -112], [-24, 35, -111], [-4, 38.5, -112], [12, 41.5, -115], [26, 44, -122]], "width": 3.4, "shoulder": 1.2, "surface": "Snow" }
+  ]
+}
