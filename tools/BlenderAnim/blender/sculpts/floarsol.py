@@ -1,148 +1,120 @@
-# Floarsol sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Floarsol, the sunflower sun (Carpathia No. 10040), sculpted from nothing on the skeleton and clips of the game's own export
+# of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/floarsol.py -- <the export's Floarsol.glb> <out.glb>
 #
-# Carpathia No. 10040 (plan 46, CP-dex-1b, "40. Floarsol: the sunflower sun"), grown from Soarel's script
-# (sibling("soarel")): the line's greens, its disc and petal rings, its leaf, its smile. From the project's picture:
-# a great golden face like a small sun, ringed by two rows of long pointed petals, deep orange behind and
-# orange-gold in front, green sepals peeping round them; open brown eyes with a glint under brown brows, a few dark
-# seeds on the brow and freckles of seeds on the cheeks, a small nose and a warm smile; a thick stalk of twisted green
-# strands; two broad leaves for arms, their edges scorched orange (carried out, forward and down here, where the
-# picture lifts one); splayed roots for feet; wisps of heat by the head.
+# From its picture (docs/art/reference/gemini/carpathia/10040-Floarsol.jpg) and its brief (CP-dex-1b, "40. Floarsol: the
+# sunflower sun"): a tall sunflower that has taken in so much sun it is one. A golden face, round and calm, dark seeds on its
+# brow and cheeks for freckles; two rows of pointed petals round it, gold at their edges and orange in their hearts, a ruff of
+# broad green sepals behind; a stem of thick cords twisted round one another that spreads into bent roots, its feet; and two
+# great toothed leaves for arms, their edges scorched gold and orange. The licks of heat round its head are a drawn effect
+# and are left out.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, unit, eye_look, inside, args, outward, sibling
+from sculptkit import Kit, ell, tube, srgb, smoothstep, unit, spline, outward, sibling, args
 
-sl = sibling("soarel")
+c_ = sibling("clopotel"); w_ = sibling("mumapadura")
+v_, u_, m, mix, flat, noise = c_.v_, c_.u_, c_.m, c_.mix, c_.flat, c_.noise
+TOWARD, RIGHT, UP, Place, around = c_.TOWARD, c_.RIGHT, c_.UP, c_.Place, c_.around
 
-GREEN, GREEN_DEEP = sl.GREEN, sl.GREEN_DEEP
-STALK, STRAND = "#62A64A", "#4C8C3A"
-FACE, FACE_RIM = "#F4C640", "#E2A430"
-PETAL_BACK, PETAL_FRONT = "#E2701C", "#F29A28"
-SCORCH, HEAT = "#F0A030", "#F7A65A"
-BROWN, IRIS = srgb("#6A3E1C"), srgb("#8A5428")
-SEED = "#5A3618"
-BLACK, WHITE = srgb("#1E120A"), np.array([1.0, 1.0, 1.0])
-
-# --- Floarsol's frame (joints: body (0, 0, 0.398), arms (+-0.04, 0, 0.548), head (0, 0, 0.698), legs (+-0.06, 0, 0.118))
-FC = np.array([0.0, -0.062, 0.84])        # the face's middle
-FN = unit(0.0, -1.0, 0.16)
-DISC_R, DISC_T = 0.142, 0.055
+GOLD, GOLDLT, GOLDDK = "#F6C63F", "#FFE27C", "#DE9429"
+PETAL, PETALLT, PETALDK, BACK, BACKDK = "#F48A24", "#FFC93C", "#D4661C", "#EB7722", "#B94E17"
+STEM, STEMLT, STEMDK, GROOVE = "#74A548", "#93C062", "#547F37", "#365E29"
+LEAF, LEAFDK, RIM, SCORCH = "#6BA341", "#44752E", "#FFC23A", "#DB6420"
+SEED, BROW, INK = "#4A3020", "#B65F1E", "#4A2A16"
+AT = Place(510, 946, 0.00134)
+FACE = unit(*(TOWARD - RIGHT * 0.16 + UP * 0.06))
+X = unit(*np.cross(UP, FACE)); Y = np.cross(FACE, X)
+O = np.array(AT(513, 320, 34)); R = 103                                   # the face's middle and its radius, in pixels
 
 
-def stalk(k):
-    k.add("stalk", tube([(0, 0.0, 0.14), (0, 0.0, 0.42), (0, 0.004, 0.72)], [0.08, 0.062, 0.056]), STALK, "body")
-    for strand in range(2):
-        pts = []
-        for i in range(9):
-            t = i / 8
-            a = strand * math.pi + t * 2.2 * math.pi
-            pts.append((math.cos(a) * 0.045, math.sin(a) * 0.04, 0.16 + 0.56 * t))
-        k.add(f"strand{strand}", tube(pts, [0.05 - 0.012 * (i / 8) for i in range(9)]), STALK if strand else STRAND,
-              "body")
-    # where the stalk meets the head, the calyx
-    k.add("calyx", sl.oriented(FC - FN * 0.05, FN, 0.1, 0.06), GREEN_DEEP, "head")
+def head(P):
+    n = len(P); return {"head": np.full(n, 0.88), "body": np.full(n, 0.12)}
 
 
-def roots(k):
-    """Splayed roots, three a side, thick at the stalk and tapering out over the ground."""
-    for s, nm in ((1, "R"), (-1, "L")):
-        for i, (ax, ay, L) in enumerate(((0.95, -0.3, 0.26), (0.45, -0.9, 0.22), (0.55, 0.85, 0.2))):
-            d = np.array([ax * s, ay, 0.0]); d /= np.linalg.norm(d)
-            p0 = np.array([0.03 * s, 0.0, 0.2])
-            pts = [p0, p0 + d * L * 0.4 + (0, 0, -0.12), p0 + d * L * 0.8 + (0, 0, -0.165), p0 + d * L + (0, 0, -0.17)]
-            k.add(f"root{nm}{i}", tube(pts, [0.06, 0.042, 0.026, 0.018]), STRAND, f"leg{nm}")
+def on(a, r, out):
+    """A place round the face: a its turn from the top toward the picture's right, r how far out and out how far before it, in pixels."""
+    a = math.radians(a); return O + ((X * math.sin(a) + Y * math.cos(a)) * r + FACE * out) * AT.U
 
 
-def arms(k):
-    """Broad leaves, a scorched orange rim round each: a larger thinner orange plate under the green."""
-    for s, nm in ((1, "R"), (-1, "L")):
-        base = (0.06 * s, -0.01, 0.56)
-        d = (0.86 * s, -0.36, -0.2)
-        n = (0.05 * s, -0.55, 0.85)
-        sl.add_leaf(k, f"arm{nm}", base, d, n, 0.34, 0.1, f"arm{nm}", droop=0.16, fold=0.18, thick=0.03,
-                    colour=STALK, vein=sl.VEIN)
-        k.add(f"arm{nm}rim", sl.leaf_plate(base, d, n, 0.365, 0.112, droop=0.16, fold=0.18, thick=0.02), SCORCH,
-              f"arm{nm}", fuse=False, surface="leaf")
+def add_petals(k):
+    rs = np.random.RandomState(6)
+    prof = ((0, 0.5), (0.2, 0.84), (0.42, 1.0), (0.6, 0.84), (0.78, 0.5), (0.92, 0.18), (1, 0.02))
+    reach = lambda a: 196 + 22 * math.exp(-((a + 180) % 360 - 180) ** 2 / 2600) + 10 * math.sin(math.radians(a)) - 22 * math.exp(-(a % 360 - 180) ** 2 / 3000)
+    for row, (n, r0, z0, z1, w, dr, col) in enumerate(((14, 80, 10, 50, 38, 0, (PETAL, PETALLT, PETALDK)), (14, 84, -12, 0, 40, 14, (BACK, PETALLT, BACKDK)))):
+        for i in range(n):
+            a = 360 * (i + 0.5 * row) / n + rs.uniform(-3, 3); L = reach(a) + dr + rs.uniform(-9, 9); sw = rs.choice([-1, 1]) * rs.uniform(2, 6)
+            P = [on(a + s, r0 + (L - r0) * t, z0 + (z1 - z0) * t + 16 * math.sin(math.pi * t)) for t, s in ((0, 0), (0.25, 0), (0.5, 0), (0.75, sw * 0.3), (1, sw))]
+            base, lt, dk = col
+            def tone(x, b, base=base, lt=lt, dk=dk):
+                C = mix(flat(base, len(x)), lt, np.maximum(smoothstep(0.68, 0.88, np.abs(b)), smoothstep(0.78, 1.0, x)) * 0.95); C = mix(C, dk, smoothstep(0.17, 0.06, np.abs(b)) * smoothstep(0.78, 0.5, x) * 0.85); return mix(C, dk, smoothstep(0.24, 0.05, x) * 0.6)
+            v_.petal(k, AT, f"petal{row}_{i}", None, FACE, w, tone, "head", share=head, points=P, prof=prof, cup=0.42, na=17, nb=9, thick=6, lining=BACKDK if row else PETALDK, step=(2, 4), under=0.35, surface="leaf")
 
 
-def flower(k):
-    k.add("disc", sl.oriented(FC, FN, DISC_R, DISC_T), FACE, "head")
-    right, up, nn = sl.frame(FN)
-    def rim(P):
-        q = P - FC
-        r = np.sqrt((q @ right) ** 2 + (q @ up) ** 2)
-        return smooth(r - 0.112)
-    k.paint(rim, FACE_RIM, on=["disc"])
-    # green sepals behind, longest below
-    sl.petal_ring(k, "sepal", FC, FN, 9, 270 + 20, 0.112, 0.17, 0.045, -12, GREEN, 0.03, back=0.04,
-                  outline=sl.pointed_outline, lengths=[1.0, 0.85, 0.6, 0.5, 0.45, 0.5, 0.6, 0.85, 1.0])
-    sl.petal_ring(k, "petalBack", FC, FN, 18, 0.0, 0.125, 0.155, 0.041, 4, PETAL_BACK, 0.03, back=0.022,
-                  outline=sl.pointed_outline)
-    sl.petal_ring(k, "petalFront", FC, FN, 16, 360 / 32, 0.133, 0.116, 0.039, 12, PETAL_FRONT, 0.03, back=0.0,
-                  outline=sl.pointed_outline)
+def add_sepals(k):
+    green = lambda a, b: mix(mix(flat(STEM, len(a)), STEMLT, smoothstep(-0.05, 0.12, b) * 0.65), GROOVE, np.maximum(smoothstep(0.12, 0.05, np.abs(b)) * 0.75, smoothstep(0.3, 0.05, a) * 0.6))
+    V, F = ell((0, 0, 0), (1, 1, 1), sub=3); W = O + (V[:, :1] * X * 108 + V[:, 1:2] * Y * 108 + (V[:, 2:] * 56 - 34) * FACE) * AT.U; m.tint(k, "back", outward((W, F)), flat(STEMDK, len(V)), "head", share=head, surface="leaf")
+    for i, (a, L, w, z) in enumerate(((100, 246, 50, -30), (128, 262, 56, -26), (153, 236, 54, -20), (181, 224, 50, -14), (205, 236, 54, -20), (232, 240, 54, -26), (258, 214, 48, -30), (40, 200, 50, -40), (0, 196, 50, -42), (320, 200, 50, -40), (285, 196, 46, -40), (70, 210, 50, -40))):
+        P = [on(a, 30, -70), on(a, 90, -64), on(a, 90 + (L - 90) * 0.55, z - 22), on(a, L, z - 34)]
+        v_.petal(k, AT, f"sepal{i}", None, FACE, w, green, "head", share=head, points=P, prof=((0, 0.5), (0.35, 0.95), (0.6, 1.0), (0.82, 0.62), (0.95, 0.22), (1, 0.03)), cup=0.3, na=16, nb=9, thick=7, lining=STEMDK, step=(3, 4), under=0.5, surface="leaf")
 
 
-def smooth(d):
-    return 1 - inside(d, 0.008)
+    pale = lambda a, b: mix(mix(flat(STEM, len(a)), STEMLT, smoothstep(0.45, 0.85, np.abs(b)) * 0.9), GROOVE, np.maximum(smoothstep(0.12, 0.05, np.abs(b)) * 0.8, smoothstep(0.35, 0.05, a) * 0.5))
+    for i, a in enumerate((8, 58, 106, 150, 210, 254, 306)):                                                                # a second, smaller ruff over the first, seen from behind
+        v_.petal(k, AT, f"calyx{i}", None, -FACE, 44, pale, "head", share=head, points=[on(a, 24, -92), on(a, 70, -88), on(a, 112, -76), on(a, 150, -80)], prof=((0, 0.5), (0.35, 0.95), (0.6, 1.0), (0.82, 0.62), (0.95, 0.22), (1, 0.03)), cup=0.25, na=14, nb=9, thick=6, lining=STEMDK, step=(3, 4), under=0.4, surface="leaf")
 
 
-def heat(k):
-    """Wisps of heat by the head: short glowing curls at its sides and over it."""
-    for i, (x, z, h) in enumerate(((0.3, 0.82, 0.09), (0.27, 0.98, 0.07))):
-        pts = [(x, 0.01, z), (x + 0.025, 0.01, z + h * 0.4), (x - 0.01, 0.01, z + h * 0.75), (x + 0.01, 0.01, z + h)]
-        k.add(f"heat{i}", outward(tube(pts, [0.022, 0.021, 0.018, 0.014])), SCORCH, "head", fuse=False, mirror=True,
-              glow=HEAT)
+def add_face(k):
+    U = AT.U; V, F = ell((0, 0, 0), (1, 1, 1), sub=5); W = O + (V[:, :1] * X * R + V[:, 1:2] * Y * R + V[:, 2:] * FACE * 74) * U; d = np.hypot(V[:, 0] + 0.3, V[:, 1] - 0.42); C = mix(flat(GOLD, len(V)), GOLDLT, smoothstep(0.75, 0.1, d) * 0.7); C = mix(C, GOLDDK, smoothstep(0.62, 1.05, np.hypot(V[:, 0], V[:, 1])) * smoothstep(0.35, -0.6, V[:, 1] - V[:, 0] * 0.6) * 0.75); S = outward((W, F)); m.tint(k, "face", S, C, "head", share=head, surface="skin"); tree = m.tree_of(S); at = AT
+    P = [on(a, R + 1, 6) for a in np.linspace(0, 360, 61)]; u_.cord_of(k, "ring", np.array(P), 9 * U, "#B4631D", "head", share=head, surface="leaf", ends=1)
+    for i, (x, y, w, h, t) in enumerate(((521, 247, 9, 13, 24), (481, 262, 7, 10, -14), (433, 338, 11, 7.5, 6), (446, 358, 9, 6.5, -20), (582, 334, 11, 7.5, -14), (567, 356, 9, 6.5, 24), (556, 266, 6, 8, 30))):
+        c_.stamp(k, tree, at, f"seed{i}", c_.oval((x, y), (w, h), 18, t), SEED, "head", centre=(x, y), rings=2, share=head)
+    c_.brush(k, tree, at, "smile", [(458, 356), (473, 367), (497, 371), (521, 366), (537, 352)], (2.2, 4.2, 4.6, 4.2, 2.2), INK, "head", share=head); c_.brush(k, tree, at, "nose", [(486, 338), (493, 342), (500, 338)], (1.6, 3, 1.6), GOLDDK, "head", share=head)
+    for i, L in enumerate(([(434, 292), (446, 280), (462, 277), (473, 281)], [(526, 279), (540, 273), (556, 275), (567, 286)])):
+        c_.brush(k, tree, at, f"brow{i}", L, (2, 5.5, 5.5, 2.5), BROW, "head", share=head)
+    return tree
 
 
-def eye_open(u, v):
-    """A brown eye: a dark lash over its top, a brown iris round a black pupil, a big glint high to the outside."""
-    c = np.tile(WHITE, (len(u), 1))
-    r = np.sqrt((u * 0.95) ** 2 + (v + 0.05) ** 2)
-    c[r < 0.82] = IRIS
-    c[r < 0.42] = BLACK
-    c[((u - 0.22) / 0.26) ** 2 + ((v - 0.3) / 0.24) ** 2 < 1] = WHITE
-    c[((u + 0.3) / 0.12) ** 2 + ((v + 0.38) / 0.12) ** 2 < 1] = WHITE
-    c[v > 0.62 + 0.12 * u] = BROWN
-    return c
+def add_stem(k):
+    U = AT.U; A = [(528, 470, -22), (524, 530, -8), (512, 600, 0), (498, 680, 4), (498, 760, 2), (504, 826, 0)]; r = [42, 50, 60, 72, 82, 100]; P = spline(AT.line(A), n=41); q = np.linspace(0, 1, 41); W = np.interp(q, np.linspace(0, 1, 6), r)
+    lean = lambda V: (lambda py: (lambda g, h: {"root": (1 - g), "body": g * (1 - h), "head": g * h})(smoothstep(905, 700, py), smoothstep(610, 450, py) * 0.88))(AT.back(V)[1])
+    for i in range(3):
+        a = 2 * math.pi * i / 3 + 0.9 + q * 2 * math.pi * 0.92; c = P + (np.cos(a)[:, None] * RIGHT + np.sin(a)[:, None] * TOWARD) * (W * 0.5 * U)[:, None]; k.add(f"cord{i}", tube(c[::2], (W * 0.56 * U)[::2], seg=16, per=3), STEM, "body", surface="leaf")
+    k.add("neck", tube(AT.line([(526, 500, -14), (520, 430, -36), (514, 370, -44)]), np.array([38, 38, 44]) * U, seg=14, per=5), STEM, "body", surface="leaf")
+    for i, (L, r) in enumerate((([(474, 760, 14), (420, 822, 26), (374, 858, 36), (338, 862, 40), (304, 872, 42)], (50, 38, 27, 21, 12)), ([(480, 756, 34), (436, 840, 82), (398, 880, 104), (362, 886, 114), (334, 911, 122)], (52, 42, 30, 24, 14)), ([(522, 756, 36), (556, 836, 84), (596, 872, 104), (616, 890, 116), (632, 918, 126)], (54, 46, 34, 27, 16)),
+                                 ([(532, 760, 6), (600, 818, 10), (652, 842, 14), (700, 852, 16), (742, 872, 18)], (52, 40, 29, 22, 13)), ([(530, 780, -44), (590, 822, -84), (634, 854, -104), (668, 884, -114)], (44, 32, 23, 11)), ([(478, 780, -44), (430, 824, -88), (404, 860, -108), (380, 884, -126)], (44, 32, 23, 11)))):
+        b = "legL" if L[-1][0] < 510 else "legR"; k.add(f"root{i}", tube(AT.line(L), np.array(r) * U, seg=16, per=7), STEM, b, surface="leaf")
+    def weigh(P, W, bi):
+        w = lean(P); legs = W[:, bi["legL"]] + W[:, bi["legR"]]; legs = legs / np.maximum(W.sum(1), 1e-9) * 0.75; N = np.zeros_like(W); t = np.maximum(W[:, bi["legL"]] + W[:, bi["legR"]], 1e-9)
+        for b in ("legL", "legR"): N[:, bi[b]] = legs * W[:, bi[b]] / t
+        for b in w: N[:, bi[b]] += (1 - legs) * w[b]
+        return N
+    k.weigh = weigh
 
 
-def face(k):
-    right, up, nn = sl.frame(FN)
-    front = FC + nn * DISC_T * 0.97
-    def at(u, v):
-        return front + right * u + up * v
-    # brows, curving over the eyes
-    def brow(u, v):
-        c = np.tile(srgb(FACE), (len(u), 1))
-        c[np.abs(v - (-0.3 + 0.7 * (1 - u * u))) < 0.32] = BROWN
-        return c
-    k.decal(at(0.054, 0.068), FN, (0.028, 0.009), brow, up=up, eps=0.004, rings=8, segs=40, mirror=True)
-    # seeds on the brow, freckles on the cheeks, the nose
-    for i, (u, v, a, b) in enumerate(((0.0, 0.104, 0.009, 0.013), (-0.034, 0.094, 0.008, 0.011), (0.034, 0.096, 0.008, 0.011))):
-        k.decal(at(u, v), FN, (a, b), SEED, up=up, eps=0.0042, rings=6, segs=24)
-    for u, v in ((0.08, -0.014), (0.097, -0.032), (0.071, -0.039)):
-        k.decal(at(u, v), FN, (0.0055, 0.0055), SEED, up=up, eps=0.0042, rings=5, segs=20, mirror=True)
-    k.decal(at(0.0, -0.016), FN, (0.007, 0.006), FACE_RIM, up=up, eps=0.0042, rings=6, segs=24)
-    k.decal(at(0.0, -0.057), FN, (0.036, 0.016), sl.smile_patch(FACE, 0.26), up=up, eps=0.004, rings=12, segs=48)
+def add_leaves(k):
+    """The two great leaves that are its arms, toothed and scorched at the edge."""
+    teeth = lambda A, B: 1 - 0.19 * (((A * 5.6 + 0.18 * (B > 0)) % 1.0)) ** 1.3 * smoothstep(0.55, 0.95, np.abs(B)) * smoothstep(0.08, 0.2, A) * smoothstep(1.0, 0.93, A)
+    def tone(a, b):
+        C = mix(flat(LEAF, len(a)), STEMLT, smoothstep(-0.05, 0.1, b) * 0.5); r = np.abs((((a - np.abs(b) * 0.2) * 5.2) % 1) - 0.5); C = mix(C, LEAFDK, smoothstep(0.14, 0.06, r) * (np.abs(b) < 0.66) * smoothstep(0.1, 0.2, a) * 0.8); C = mix(C, LEAFDK, smoothstep(0.1, 0.045, np.abs(b)) * smoothstep(1.0, 0.8, a) * 0.95)
+        e = np.maximum(np.abs(b), smoothstep(0.7, 1.05, a) * 0.98) * smoothstep(0.05, 0.22, a) + 0.05 * np.sin(a * 23); C = mix(C, RIM, smoothstep(0.7, 0.8, e)); return mix(C, SCORCH, smoothstep(0.9, 0.96, e))
+    prof = ((0, 0.12), (0.12, 0.42), (0.3, 0.92), (0.48, 1.0), (0.68, 0.8), (0.86, 0.44), (0.96, 0.15), (1, 0.03))
+    for b, stalk, L, w in (("armL", [(480, 566, 20), (450, 574, 44), (420, 572, 60), (396, 562, 66)], [(414, 566, 62), (352, 540, 78), (290, 518, 88), (222, 520, 92), (162, 556, 92)], 80), ("armR", [(526, 584, 26), (552, 566, 48), (580, 560, 62), (604, 570, 68)], [(590, 562, 66), (642, 592, 80), (714, 648, 92), (788, 706, 98), (858, 738, 100)], 94)):
+        x0, x1 = (470, 380) if b == "armL" else (540, 630); share = lambda P, b=b, x0=x0, x1=x1: (lambda q: {b: q, "body": 1 - q})(0.9 * smoothstep(x0, x1, AT.back(P)[0]) + 0.05)
+        V, F = outward(tube(AT.line(stalk), np.array([24, 17, 14, 11]) * AT.U, seg=12, per=6)); m.tint(k, "stalk" + b, (V, F), flat(STEM, len(V)), b, share=share, surface="leaf")
+        v_.petal(k, AT, "leaf" + b, L, TOWARD + UP * 0.32, w, tone, b, share=share, prof=prof, cup=0.22, edge=teeth, na=62, nb=19, thick=8, lining=LEAFDK, step=(3, 3), under=0.75, wave=0.05, surface="leaf")
+
+
+def look(u, v):
+    C = flat("#FFFBEA", len(u)); q = np.hypot((u - 0.02) / 0.72, (v + 0.02) / 0.84) < 1; C[q] = mix(flat("#7A4520", int(q.sum())), "#C27A34", smoothstep(0.1, -0.8, v[q])); C[np.hypot((u - 0.02) / 0.38, v / 0.46) < 1] = srgb("#33190C"); C[np.hypot((u + 0.2) / 0.25, (v - 0.36) / 0.25) < 1] = (1, 1, 1); C[(np.hypot(u, v) > 0.8) & (v > 0.05)] = srgb(INK); C[(np.hypot(u, v) > 0.92)] = srgb("#8A5526"); return C
 
 
 def floarsol(src, out):
-    k = Kit(src, coat="leaf")
-    stalk(k)
-    roots(k)
-    arms(k)
-    flower(k)
-    heat(k)
-    face(k)
-    k.build(voxel=0.008, smooth=4, band=0.008)
-
-    right, up, nn = sl.frame(FN)
-    p = FC + nn * DISC_T * 0.97 + up * 0.018 + right * 0.053
-    def eyes(state):
-        k.decal(p, FN, (0.026, 0.03), eye_look(state, eye_open, srgb(FACE), BROWN, line=0.17), up=up, eps=0.005,
-                rings=20, segs=56, mirror=True)
-    k.eye_states(eyes)
+    k = Kit(src, coat="leaf"); add_stem(k); add_sepals(k); add_petals(k); tree = add_face(k); add_leaves(k)
+    def skin(P, C):
+        h, N = w_.relief(P, k.surfaces[k.name][1]); C = mix(flat(STEM, len(P)), STEMLT, smoothstep(0.001, 0.006, h) * 0.75); C = mix(C, STEMDK, smoothstep(0.3, 0.9, N @ RIGHT) * 0.45); return mix(C, GROOVE, smoothstep(-0.001, -0.005, h) * 0.95)
+    u_.build(k, skin, voxel=0.0085, smooth=2, band=0.01, wband=0.05)
+    c_.round_eyes(k, tree, AT, ((455, 315), (543, 312)), (20, 25), look, "#F3C04A", INK, "head", line=0.16, share=head)
     k.export(out)
 
 
