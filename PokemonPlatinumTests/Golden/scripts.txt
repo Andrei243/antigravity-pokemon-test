@@ -8194,6 +8194,18 @@ way -
 from Referee at 12,12 of Mesagoza_AceCourt
 way -
   Referee> The court's closed between tournaments. Sign up at the desk in the entrance hall.
+=== Mesagoza_Boutique.Clerk
+from Clerk at 10,4 of Mesagoza_Boutique
+way -
+  Clerk> Welcome! Something light for the plaza, or something smart for class? We have both. Have a look.
+  Clerk> Lovely. Now go and be seen in it. That's what the plaza is for.
+  * open Wardrobe mesagoza
+=== Mesagoza_Boutique.Dyer
+from Dyer at 2,6 of Mesagoza_Boutique
+way -
+  Dyer> Clay red, tile blue, any colour under the sun. A garment and its berry, and I'll do the rest.
+  Dyer> There. Hang it on a balcony for an hour and it's yours for good.
+  * open Wardrobe dye:mesagoza
 === Montenevera_Gym.GymGuide
 from Gym Guide at 2,7 of Montenevera_Gym
 way -
@@ -8229,6 +8241,18 @@ way 1, from answer 1
   > The beat stumbled. Somewhere in the crowd, somebody winced.
   MC> Ohhh, you lost the rhyme! No shame. Talk to me again and I'll give you that line one more time.
   ? Answer the MC! = I forgot my scarf at home.
+=== Motostoke_Boutique.Clerk
+from Clerk at 3,4 of Motostoke_Boutique
+way -
+  Clerk> Welcome to Motostoke Outfitters! Wool from Postwick, tweed from the hills, and a tee for every stadium.
+  Clerk> Wrap up warm out there. The steam keeps the city cosy, but the wind doesn't care.
+  * open Wardrobe motostoke
+=== Motostoke_Boutique.Dyer
+from Dyer at 14,6 of Motostoke_Boutique
+way -
+  Dyer> Fancy a change of colours? Bring me something of yours and the right berry, and it's in the vat.
+  Dyer> Fast colours, those. Rain, mud or cheering, they won't budge.
+  * open Wardrobe dye:motostoke
 === Motostoke_Hotel.HotelClerk
 from Hotel Clerk at 5,4 of Motostoke_Hotel
 way -

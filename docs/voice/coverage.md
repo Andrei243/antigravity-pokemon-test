@@ -41,11 +41,11 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 
 | Voice | Lines | Shown only |
 |---|---|---|
-| `look:gentleman (any)` | 1241 | 54 |
+| `look:gentleman (any)` | 1242 | 54 |
 | `rival` | 672 | 21 |
 | `look:clerk (any)` | 656 | 17 |
 | `look:grunt (any)` | 612 | 0 |
-| `look:lady (any)` | 601 | 10 |
+| `look:lady (any)` | 600 | 10 |
 | `look:lass (any)` | 586 | 22 |
 | `look:youngster (any)` | 531 | 32 |
 | `@self` | 493 | 71 |

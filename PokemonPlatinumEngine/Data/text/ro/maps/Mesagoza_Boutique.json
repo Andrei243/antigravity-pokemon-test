@@ -14,7 +14,7 @@
           "Clerk"
         ],
         "text": [
-          "Vânzătoarea"
+          "Vânzătorul"
         ]
       }
     },
@@ -49,10 +49,10 @@
     "shopper_2": {
       "name": {
         "en": [
-          "Shopper"
+          "Gentleman"
         ],
         "text": [
-          "Cumpărătoarea"
+          "Domnul"
         ]
       },
       "dialog": {

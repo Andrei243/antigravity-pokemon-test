@@ -48,10 +48,10 @@ internal static partial class OpenMonumentArt
             Lathe(0, 0, new[] { (r * 1.01f, cy - r * band), (r * 1.01f, cy + r * band) }, sides, dark, White);
             Lathe(0, 0, top.ToArray(), sides, red, White);
             float b = r * 0.27f, k = r * 0.17f;
-            Box(-b, b, cy - b, cy + b, -r * 1.03f, r * 1.03f, dark, dark, dark, White, bottom: true);
-            Box(-r * 1.03f, r * 1.03f, cy - b, cy + b, -b, b, dark, dark, dark, White, bottom: true);
-            Box(-k, k, cy - k, cy + k, -r * 1.07f, r * 1.07f, pale, pale, pale, White, bottom: true);
-            Box(-r * 1.07f, r * 1.07f, cy - k, cy + k, -k, k, pale, pale, pale, White, bottom: true);
+            Box(-b, b, cy - b, cy + b, -r * 1.015f, r * 1.015f, dark, dark, dark, White, bottom: true);
+            Box(-r * 1.015f, r * 1.015f, cy - b, cy + b, -b, b, dark, dark, dark, White, bottom: true);
+            Box(-k, k, cy - k, cy + k, -r * 1.035f, r * 1.035f, pale, pale, pale, White, bottom: true);
+            Box(-r * 1.035f, r * 1.035f, cy - k, cy + k, -k, k, pale, pale, pale, White, bottom: true);
         }
     }
 }

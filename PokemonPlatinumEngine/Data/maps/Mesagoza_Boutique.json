@@ -234,8 +234,8 @@
     },
     {
       "id": "shopper_2",
-      "name": "Shopper",
-      "npcType": "Lady",
+      "name": "Gentleman",
+      "npcType": "Gentleman",
       "x": 7,
       "y": 6,
       "facing": "Down",
