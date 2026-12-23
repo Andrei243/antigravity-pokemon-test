@@ -259,10 +259,16 @@ def lanita(src, out, tones=WOOL):
     L += [Lock(a, 0.0, q, 0.42, 0.17, over=0.13, wave=0.06, long=1.3, phase=a, tip=0.5, end=0.7, tone=t, lean=l) for a, q, t, l in ((-16, 0.36, 0.7, -0.1), (18, 0.38, 0.0, 0.12), (75, 0.42, -0.4, 0.1), (130, 0.5, 0.4, 0), (182, 0.46, 0.0, 0), (232, 0.5, 0.6, 0), (288, 0.42, -0.2, -0.1))]
     Fleece(rows, L, nu=150, nv=52, qmin=0.5, put=lambda V: V * F.g @ F.M.T + F.c, tones=tones, occ=0.25, low=0.1, line=0.55).lay(k, "mop", "head")
     neck = fleece(k, T, tones)
-    # the strap under the chin and the bell on it
-    P = [neck.at(a, 0.56 - 0.06 * abs(a / 48) ** 2, 0.003 - 0.034 * abs(a / 48) ** 3) for a in range(-48, 49, 6)]; SV, SF = outward(tube(P, [0.0085] * len(P), seg=8, per=2)); m = P[len(P) // 2]
-    sway = lambda Q: (lambda w: {"head": w, "body": 1 - w})(0.45 * np.exp(-((Q[:, 0] - m[0]) / 0.075) ** 2)); tint(k, "strap", (SV, SF), np.tile(srgb(STRAP), (len(SV), 1)), "body", share=sway, surface="skin")     # its front gives way to the bowed head
-    c = neck.at(2, 0.57, 0.014); bell(k, "bell", c, unit(*T.way(0, -0.12, -1)), 0.066, 0.029, "body", share=lambda Q: {"head": np.full(len(Q), 0.45), "body": np.full(len(Q), 0.55)})
+    # the strap low on the breast, its ends gone under the cheek's locks, and the bell on it
+    wool = lambda Q: (lambda w: {"head": 0.55 * w, "body": 1 - 0.55 * w})(smoothstep(0.28, 0.42, Q[:, 2]))      # as the ruff they lie on
+    down = lambda a: 0.76 - (0.15 if a < 0 else 0.2) * abs(a / 42) ** 1.7
+    P = [neck.at(a, down(a), 0.004 - 0.02 * smoothstep(36, 44, abs(a))) for a in range(-40, 45, 4)]
+    for i, (a, w) in enumerate(((-43, 0.03), (44, 0.034))):
+        Q = [neck.at(a, down(a) + d, l) for d, l in ((-0.2, -0.008), (-0.11, 0.004), (-0.01, 0.01), (0.08, 0.009), (0.13, 0.004))]; n = unit(*(Q[2] - neck.at(a, down(a), -0.05)))
+        V, t, u = tress(Q, [w * 0.7, w, w * 1.05, w * 0.72, 0.003], n, 0.42, seg=14); tint(k, f"tuck{i}", V, mix(mix(np.tile(srgb(tones[0]), (len(t), 1)), tones[1], smoothstep(0.55, 1.0, t) * 0.8), tones[2], smoothstep(0.82, 1.0, np.abs(u)) * 0.6), "body", share=wool, surface="fur")
+    SV, SF = outward(tube(P, [0.0085] * len(P), seg=8, per=2))
+    tint(k, "strap", (SV, SF), np.tile(srgb(STRAP), (len(SV), 1)), "body", share=wool, surface="skin")
+    c = neck.at(2, 0.77, 0.014); bell(k, "bell", c, unit(*T.way(0, -0.12, -1)), 0.066, 0.029, "body", share=wool)
     build(k, None, voxel=VOXEL, smooth=SMOOTH, band=0.004, wband=0.03)
     lu.eyes(k, F, (0.5, -0.82, 0.02), (0.55, -0.83, 0.1), (0.29, 0.27), ROUND, black_eye("#A87C66", "#5E4034"), FACE, LINE, up=(0, 0, 1), line=0.17, lift=0.003)
     k.export(out)

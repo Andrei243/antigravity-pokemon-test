@@ -1,178 +1,89 @@
-# Rapanel (Carpathia No. 10160) sculpted from nothing on the skeleton and clips of the game's own export of it
-# (sculptkit.py):
+# Rapanel, the little whelk (Carpathia No. 10160, Water), sculpted from nothing on the skeleton and clips of the game's own
+# export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/rapanel.py -- <the export's Rapanel.glb> <out.glb>
-# Written to be grown from: rapanor.py imports it (sibling("rapanel")) and keeps its frame: the coiled shell swept along
-# a spiral that drifts toward +X and back as it shrinks, its ridges and brown bands, the soft grey body, the eye on its
-# stalk and the way of laying it.
 #
-# The design, from the project's picture (docs/art/reference/gemini/carpathia/10160-Rapanel.jpg): a small sea snail
-# creeping. A big round cream shell, some four fifths of the whole height and three quarters of its length, its
-# outline lumpy with ridges; a spiral on its side (the eye of the coil a fifth from the back, a knob of small whorls
-# standing out of it), the last whorl huge over the top and the front; wavy brown bands across the whorls along their
-# growth lines. Under it a soft blue-grey body: a long flat foot with a wavy skirt running back past the shell as a
-# thin tail, rising at the front into a thick neck and a round head; two stalks on the head's top, the eyes white balls
-# with dark pupils on their tips, splayed and leaning forward; a little pair of tentacles low on the face pointing
-# forward and down; a small wavy mouth; slime drips on the head; darker speckles on the body.
-# Joints: body (0, 0, 0.12), head (0, -0.17, 0.08): the shell and the foot on the body, the neck and head on the head.
+# From its picture (docs/art/reference/gemini/carpathia/10160-Rapanel.jpg, read mirrored: it faces right) and its brief
+# (CP-dex-3b-river-and-caves-more, "160. Rapanel: a small sea snail"): a heavy cream shell wound up to a point, its turns
+# thrown into ribs that end in knobs on the shoulder, with brown flames between them; a soft blue-grey body with a darker
+# throat, a pale wavy hem that climbs to the cheek, two tall stalks with round white eyes, and two short feelers.
+#
+# The shell, the foot and the eyes on stalks are melcut.py's. rapanor.py takes from here: whelk (the shell and its flames)
+# and the colours.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, sheet, srgb, inside, unit, eye_look, outward, args
+from sculptkit import Kit, ell, tube, srgb, smoothstep, unit, spline, outward, sibling, args
 
-SHELL, BAND, LINING = "#EDE2C6", "#9A6A40", "#C8B48E"
-BODY, SPECK, SKIRT, SLIME = "#7B91A4", "#566B7E", "#9FB2C2", "#93A9BB"
-WHITE, INK, IRIS, MOUTHC = "#F7F5EF", "#15171B", "#2B2F36", "#3A4652"
+s_ = sibling("melcut")
+u_, m, mix, flat, noise = s_.u_, s_.m, s_.mix, s_.flat, s_.noise
+TOWARD, RIGHT, UP, Place, brush, Whorls, near_face = s_.TOWARD, s_.RIGHT, s_.UP, s_.Place, s_.brush, s_.Whorls, s_.near_face
 
-
-# --- the shell -------------------------------------------------------------------------------------------------------
-class Shell:
-    """A coiled shell: a section swept along a logarithmic spiral in the body's side plane (th in degrees from straight
-    up toward the front), its middle drifting toward +X (the eye of the coil stands out on the front camera's side) and
-    toward the back as the whorls shrink."""
-
-    def __init__(self, cc, r_end=0.16, th_end=160.0, grow=3.0, hc=0.52, wx=(0.03, 0.62), drift=(0.22, 0.0),
-                 r_min=0.01, ridge=0.07, ridges=11, sq=2.2, stretch=1.15):
-        self.cc, self.r_end, self.th_end, self.grow, self.hc = np.array(cc, float), r_end, th_end, grow, hc
-        self.wx, self.drift, self.r_min, self.ridge, self.ridges, self.sq, self.stretch = wx, drift, r_min, ridge, ridges, sq, stretch
-        self.t0 = th_end - 360.0 * math.log(r_end / r_min) / math.log(grow)
-
-    def r(self, th):
-        return self.r_end * self.grow ** ((th - self.th_end) / 360.0)
-
-    def at(self, th, phi, off=0.0, scale=1.0):
-        t = np.radians(th)
-        r = self.r(th)
-        D = np.stack([np.zeros_like(t), -np.sin(t), np.cos(t)], axis=-1)
-        cp = np.cos(phi)
-        # the ridges: the outer side of the whorl bulges at intervals along it
-        bump = 1 + self.ridge * (0.5 + 0.5 * np.cos(t * self.ridges)) ** 3 * np.clip(cp, 0, 1)
-        h = self.hc * r * scale * bump + off
-        w = (self.wx[0] + self.wx[1] * r) * scale + off
-        rad = h * np.sign(cp) * np.abs(cp) ** (2 / self.sq)
-        sp = np.sin(phi)
-        x = w * np.sign(sp) * np.abs(sp) ** (2 / self.sq)
-        k = self.r_end - r
-        mid = self.cc + np.stack([k * self.drift[0], k * self.drift[1], np.zeros_like(k)], axis=-1)
-        D = D * np.array([1.0, self.stretch, 1.0])
-        return mid + (r + rad)[..., None] * D + x[..., None] * np.array([1.0, 0, 0])
-
-    def add(self, k, colour=SHELL, band=BAND, lining=LINING, bone="body", thick=0.01, band_w=0.026, step=34.0,
-            wave=11.0, lift=0.0055, turns_banded=1.25):
-        turns = (self.th_end - self.t0) / 360.0
-
-        def wall(u, v):
-            return self.at(self.t0 + u * (self.th_end - self.t0), math.pi + 2 * math.pi * v)
-        k.add("shell", outward(sheet(wall, int(105 * turns), 46, thick)), colour, bone, fuse=False, surface="shell")
-
-        def lin(u, v):
-            return self.at(self.th_end - 60 + u * 59.5, math.pi + 2 * math.pi * v, scale=0.9)
-        k.add("lining", outward(sheet(lin, 24, 48, thick * 0.8)), lining, bone, fuse=False, surface="shell")
-
-        # the brown bands across the whorls, each bending as a wave round the section
-        th = self.th_end - 10.0
-        i = 0
-        while th > self.th_end - 360 * turns_banded:
-            r = self.r(th)
-            dth = math.degrees(band_w / max(r, 0.02)) * (0.8 + 0.4 * ((i * 7) % 3) / 2)
-
-            def rib(u, v, th=th, dth=dth, i=i):
-                phi = (u - 0.5) * math.radians(330)
-                return self.at(th + (v - 0.5) * dth + wave * np.sin(2.2 * phi + i * 1.3), phi, off=lift)
-            k.add(f"band{i}", outward(sheet(rib, 52, 3, lift * 1.2)), band, bone, fuse=False, surface="shell")
-            th -= step * (0.85 + 0.3 * ((i * 5) % 4) / 3)
-            i += 1
+CREAM, CREAMLT, CREAMDK, FLAME, FLAMEDK, SEAM = "#E9DFC4", "#F5EFDC", "#C4AC90", "#83542F", "#694023", "#8A6A4E"
+BLUE, BLUELT, BLUEDK, SLATE, SLATEDK, HEM, INK = "#7A959C", "#97AFB4", "#5F7882", "#6C7A8A", "#566272", "#BACDD2", "#191420"
+AT = Place(490, 805, 0.000621)
+U = AT.U
 
 
-# --- the eye on its stalk --------------------------------------------------------------------------------------------
-def eye_open(u, v, px=-0.05, py=-0.02, pr=0.58):
-    """A white ball's front: a big dark pupil looking forward, a glint."""
-    c = np.tile(srgb(WHITE), (len(u), 1))
-    c[(u - px) ** 2 + (v - py) ** 2 < pr * pr] = srgb(IRIS)
-    c[(u - px) ** 2 + (v - py) ** 2 < (pr * 0.72) ** 2] = srgb(INK)
-    c[((u - px - 0.2) / 0.2) ** 2 + ((v - py - 0.24) / 0.2) ** 2 < 1] = srgb(WHITE)
-    return c
+def knobbed(ribs, deep=0.36, shoulder=0.7):
+    """Ribs across the tube, ribs to a turn, each swelling into a knob where it goes over the shoulder on either face."""
+    def f(s, a):
+        a = np.abs((np.asarray(a) + math.pi) % (2 * math.pi) - math.pi); c = (0.5 + 0.5 * np.cos(np.asarray(s) * ribs * 2 * math.pi)) ** 1.6; return deep * c * (0.42 + 0.58 * np.exp(-((a - shoulder) / 0.4) ** 2)) * smoothstep(2.5, 1.5, a) * (1 - 0.35 * np.clip(s, 0, 2)) - 0.03
+    return f
 
 
-def stalk(k, name, pts, radii, ball, colour=BODY, eye=WHITE, bone="head"):
-    """A stalk through pts with a white ball fused on its tip (mirrored)."""
-    k.add(name, tube(pts, radii), colour, bone, mirror=True)
-    k.add(name + "ball", ell(ball[0], ball[1]), eye, bone, mirror=True)
-
-
-def lay_eyes(k, state, ball_c, d, half, lid=BODY, look=eye_open, ink=INK):
-    lk = eye_look(state, look, srgb(lid), srgb(ink), line=0.2)
-    for s in (1, -1):
-        col = lk if s > 0 else (lambda uu, v, f=lk: f(-uu, v))
-        dd = unit(d[0] * s, d[1], d[2])
-        k.decal(np.array(ball_c) * (s, 1, 1) + dd * 0.001, dd, (half, half), col, eps=0.0025, rings=20, segs=56)
-
-
-def speckles(k, colour, region, n, seed, rmin, rmax, on):
-    """Darker speckles over the body: n little round spots at places drawn once from a fixed seed inside a box."""
-    rs = np.random.RandomState(seed)
-    lo, hi = np.array(region[0]), np.array(region[1])
-    C = lo + (hi - lo) * rs.rand(n, 3)
-    R = rmin + (rmax - rmin) * rs.rand(n)
-    def mask(P):
-        m = np.zeros(len(P))
-        for c, r in zip(C, R):
-            m = np.maximum(m, inside(np.linalg.norm(P - c, axis=1) - r, 0.002))
-        return m
-    k.paint(mask, colour, on=on)
-
-
-# --- Rapanel ---------------------------------------------------------------------------------------------------------
-HEAD_C, HEAD_R = np.array([0.0, -0.19, 0.258]), np.array([0.074, 0.077, 0.074])
-BALL_C, BALL_R = np.array([0.058, -0.232, 0.41]), 0.027
-EYE_D = (0.32, -0.92, 0.18)
+def whelk(k, at, c, R, start, bone="body", ribs=9, near=lambda s: 0.33 + 0.15 * s, far=lambda s: 0.34 + 0.08 * s, tilt=36, squash=0.9, turns=2.5, flames=True, tone=None, deep=0.36, extra=None, ring=48, colours=(CREAM, CREAMLT, CREAMDK, SEAM), flame=FLAME, throat="#6E4F3C"):
+    """The family's shell, ribbed and pointed, with its flames. Returns it."""
+    relief = knobbed(ribs, deep); both = relief if extra is None else (lambda s, a: relief(s, a) + extra(s, a))
+    W = Whorls(at(*c), near_face(tilt), R * at.U, turns, start, q=0.5, near=near, far=far, squash=squash, skew=0.14, relief=both, square=2.2); rows = np.linspace(0, turns - 0.06, int(ribs * 8 * turns))
+    def own(S, A):
+        a = np.abs((A + math.pi) % (2 * math.pi) - math.pi).ravel(); r = (0.5 + 0.5 * np.cos(S * ribs * 2 * math.pi)).ravel(); C = mix(flat(colours[0], a.size), colours[1], r ** 2 * smoothstep(1.4, 0.6, a) * 0.9); C = mix(C, colours[2], (1 - r) ** 3 * 0.45)
+        C = mix(C, colours[3], smoothstep(1.7, 2.35, a) * 0.85); return (C if tone is None else tone(S.ravel(), A.ravel(), C)).reshape(*S.shape, 3)
+    S, C = W.shape(rows, own, ring=ring, lip=colours[2], throat=throat); m.tint(k, "shell", S, C, bone, surface="shell"); W.heart(k, colours[1], bone, big=1.6, high=1.04)
+    if flames:
+        n = 1; s = 0.5 / ribs; e = 1 / ribs
+        while s < turns - 0.7:
+            w = 0.5 ** s * R * at.U * 0.058
+            for side in (1, -1):                                                                 # between two ribs, down either face: a long flame, and every other time one that curls over at its head
+                if (n + (side < 0)) % 2:
+                    L, H = [(s + 0.16 * e, -0.45 * side), (s + 0.02 * e, 0.1 * side), (s - 0.1 * e, 0.7 * side), (s - 0.02 * e, 1.25 * side), (s + 0.16 * e, 1.75 * side), (s + 0.2 * e, 2.1 * side)], [w * 0.1, w * 0.85, w * 1.15, w, w * 0.7, w * 0.15]
+                else:
+                    L, H = [(s + 0.12 * e, 2.1 * side), (s + 0.12 * e, 1.7 * side), (s, 1.25 * side), (s - 0.02 * e, 0.8 * side), (s + 0.16 * e, 0.45 * side), (s + 0.4 * e, 0.5 * side), (s + 0.42 * e, 0.75 * side), (s + 0.3 * e, 0.84 * side)], [w * 0.15, w * 0.8, w * 1.1, w, w * 0.8, w * 0.7, w * 0.6, w * 0.3]
+                W.stroke(k, f"flame{n}{side}", L, H, flame, bone, per=8)
+            n += 1; s += e
+    return W
 
 
 def rapanel(src, out):
     k = Kit(src, coat="skin")
+    k.add("foot", s_.foot(AT, [(268, 285), (330, 190), (430, 85), (560, -15), (690, -110), (822, -205)], [128, 150, 152, 144, 122, 76, 11], [110, 196, 206, 172, 118, 56, 13], hem=26, wave=0.085, waves=6, lift=22, flare=1.35), BLUE, "body")
+    face = unit(*(TOWARD * 0.86 - RIGHT * 0.5)); side = np.cross(UP, face)
+    rows = [((330, 730, 170), 88, 102, 140), ((308, 670, 194), 86, 92, 120), ((288, 600, 212), 80, 82, 98), ((272, 530, 222), 78, 76, 84), ((268, 484, 222), 74, 70, 74)]
+    k.add("neck", s_.grounded(m.loft([(AT(*p), w * U, f * U, b * U) for p, w, f, b in rows], -face, side=side, seg=30), 6 * U), BLUE, "head")
+    k.add("head", ell(AT(268, 480, 226), (80 * U, 80 * U, 68 * U)), BLUE, "head"); k.add("muzzle", ell(AT(246, 500, 268), (62 * U, 48 * U, 36 * U)), BLUE, "head")
+    k.add("feelerL", tube(AT.line([(202, 498, 262), (176, 522, 274), (158, 546, 278)]), np.array([16, 11, 13]) * U), BLUE, "head"); k.add("feelerR", tube(AT.line([(282, 502, 300), (298, 530, 316), (302, 562, 318)]), np.array([16, 11, 13]) * U), BLUE, "head")
+    s_.stalk(k, AT, "stalkL", [(232, 436, 236), (212, 392, 242), (192, 346, 246), (180, 316, 248)], [27, 16, 13, 14], BLUE, "head"); s_.stalk(k, AT, "stalkR", [(306, 436, 222), (314, 384, 224), (318, 334, 224), (320, 306, 224)], [27, 16, 13, 14], BLUE, "head")
+    balls = [(AT(176, 304, 249), 31 * U, TOWARD * 0.95 - RIGHT * 0.25, "head", -1), (AT(320, 292, 224), 32 * U, TOWARD * 0.97 - RIGHT * 0.2, "head", 1)]
+    for i, (c, r, d, b, s) in enumerate(balls):
+        k.add(f"ball{i}", ell(c, (r, r, r)), BLUE, b)
+    EDGE = [(334, 548), (346, 610), (356, 668), (384, 706), (430, 738)]; FAR = [(206, 560), (210, 640), (218, 710), (214, 770)]
+    s_.folds(k, s_.skin_tree(k, 0.005), AT, [EDGE], 13, HEM, "body", sink=0.35)
+    k.parts = [dict(p, V=p["V"] + RIGHT * 16 * U * smoothstep(620, 560, AT.back(p["V"])[1])[:, None]) if p["bone"] == "head" else p for p in k.parts]      # the head carried a little nearer the shell than the picture has it, for the cell
+    balls = [(c + RIGHT * 16 * U, *b) for c, *b in balls]; W = whelk(k, AT, (640, 510, -60), 360, 197)
 
-    # The foot: long and flat, a wavy skirt, a thin tail running back past the shell
-    def foot(V):
-        V = V.copy()
-        t = np.clip((V[:, 1] + 1) / 2, 0, 1)                    # 0 at the front, 1 at the tail
-        V[:, 2] *= 1 - 0.55 * t ** 1.5
-        V[:, 0] *= (1 - 0.45 * t ** 2) * (1 + 0.06 * np.sin(V[:, 1] * 14))
-        return V
-    k.add("foot", ell((0, 0.0, 0.038), (0.112, 0.29, 0.046), deform=foot), BODY, "body")
-    k.add("under", ell((0, 0.075, 0.125), (0.112, 0.17, 0.095)), BODY, "body")
-
-    # The thick neck rising out of the shell's mouth, the round head on it
-    k.add("neck", tube([(0, -0.11, 0.105), (0, -0.16, 0.13), (0, -0.185, 0.2)], [0.095, 0.088, 0.075]), BODY, "head")
-    k.add("head", ell(HEAD_C, HEAD_R), BODY, "head")
-    k.add("snout", ell(HEAD_C + (0, -0.048, -0.03), (0.058, 0.05, 0.048)), BODY, "head")
-
-    # The eye stalks on the head's top, splayed and leaning forward, the white balls on their tips
-    stalk(k, "stalk", [(0.03, -0.185, 0.3), (0.042, -0.205, 0.355), BALL_C - (0.004, -0.004, 0.022)],
-          [0.0125, 0.0108, 0.0102], (BALL_C, (BALL_R, BALL_R * 0.9, BALL_R)))
-    # The little feelers low on the face, pointing forward and down, with a knob at each tip
-    k.add("feeler", tube([(0.042, -0.25, 0.212), (0.058, -0.272, 0.19), (0.066, -0.282, 0.172)],
-                         [0.012, 0.011, 0.0102]), BODY, "head", mirror=True)
-    k.add("feelerknob", ell((0.067, -0.284, 0.168), (0.0135, 0.0135, 0.0135)), BODY, "head", mirror=True)
-
-    # (The picture's slime drips on the head are left out: as lobes they read as little arms beside the face.)
-
-    # A small smiling mouth low on the face
-    def mouth(u, v):
-        c = np.tile(srgb(BODY), (len(u), 1))
-        c[(np.abs(v - (-0.35 + 0.8 * u * u)) < 0.3) & (np.abs(u) < 0.88)] = srgb(MOUTHC)
-        return c
-    k.decal((0, -0.285, 0.222), unit(0, -1, -0.15), (0.03, 0.012), mouth, eps=0.0025, rings=10, segs=56)
-
-    # The paler skirt round the foot's edge, the speckles
-    k.paint(lambda P: inside(P[:, 2] - 0.014, 0.004) * (P[:, 1] > -0.27), SKIRT, on=["foot"])
-    speckles(k, SPECK, ((-0.11, -0.25, 0.0), (0.11, 0.3, 0.32)), 38, 7, 0.006, 0.011,
-             on=["foot", "neck", "head", "snout", "under"])
-
-    # The shell on the back
-    sh = Shell((0, 0.083, 0.3))
-    sh.add(k)
-
-    k.build(voxel=0.0042, smooth=4, band=0.005, wband=0.04)
-    k.eye_states(lambda st: lay_eyes(k, st, BALL_C, EYE_D, 0.02))
+    def skin(P, C):
+        px, py, t = AT.back(P); px = px - 16 * smoothstep(620, 560, py); C = flat(BLUE, len(P)); C = mix(C, BLUELT, smoothstep(500, 420, py) * 0.7)
+        mid = np.interp(py, [480, 600, 670, 805], [268, 288, 308, 350]); tm = np.interp(py, [480, 600, 805], [222, 212, 150]); x, f = px - mid, t - tm; ang = np.degrees(np.arctan2(x * 0.86 + f * 0.5, f * 0.86 - x * 0.5)); line = np.interp(py, [540, 640, 720, 805], [66, 66, 74, 92])
+        near = smoothstep(150, 135, np.hypot(x, f) - np.maximum(py - 640, 0) * 1.2); throat = near * smoothstep(4, -4, np.abs(ang) - line) * smoothstep(532, 544, py); C = mix(C, SLATE, throat); C = mix(C, SLATEDK, throat * smoothstep(720, 800, py) * 0.6)
+        rim = near * smoothstep(8, 5, np.abs(np.abs(ang) - line - 5)) * smoothstep(540, 560, py); hem = smoothstep(26, 21, AT.floor - py) * (1 - throat); C = mix(C, HEM, np.maximum(rim, hem) * 0.9)
+        d = np.linalg.norm(P - W.c, axis=1) / U; return mix(C, BLUEDK, smoothstep(390, 300, d) * 0.8 * (1 - throat) * smoothstep(400, 450, px))
+    m.build(k, skin, voxel=0.0034, smooth=5, band=0.004, wband=0.03)
+    tree = m.tree_of(k.surfaces[k.name][:2])
+    brush(k, tree, AT, "mouth", [(220, 518), (242, 526), (266, 526), (288, 518)], [2.4, 4.8, 4.8, 2.4], "#2C3440", "head", surface="skin", lift=0.0008)
+    for i, (x, y, r) in enumerate(((452, 690, 13), (478, 670, 8), (424, 640, 9), (366, 470, 0), (540, 756, 9))):
+        if r:
+            s_.stamp(k, tree, AT, f"dot{i}", s_.c_.oval((x, y), (r * 1.25, r), 18, -20), BLUEDK, "body", centre=(x, y), rings=2, surface="skin", lift=0.0008)
+    m.build(k, None, name="marks")
+    s_.globes(k, balls, s_.dot_eye(pupil=(0.46, 0.56), white="#F7F4EC", ink=INK), BLUELT, INK)
     k.export(out)
 
 

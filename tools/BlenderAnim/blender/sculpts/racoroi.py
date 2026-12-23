@@ -1,234 +1,186 @@
-# Racoroi sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Racoroi, the armoured crayfish (Carpathia No. 10154, Water / Steel), sculpted from nothing on the skeleton and clips of the
+# game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/racoroi.py -- <the export's Racoroi.glb> <out.glb>
 #
-# Carpathia No. 10154, an armoured crayfish, grown from Racut (racut.py: its carapace, tail, legs, pincer and feelers,
-# at the scale K of the larger skeleton). From its picture: a large crayfish plated in dull dark bronze like a
-# knight: overlapping plates across the carapace with rivets at their ends, a helmet over the head whose brow
-# overhangs two small black eyes, a pointed rostrum like a visor's nose. One claw much bigger than the other: on +X a
-# crushing hammer, a great blunt block of plate with a maroon finger closing along its inner face, raised high; on -X
-# a small pincer of bronze with maroon fingers. Orange feelers with jagged barbs; four plated legs a side ending in
-# sharp points; the plated tail raised behind it, ending in a fan of plates swept out toward +X.
+# From its picture (docs/art/reference/gemini/carpathia/10154-Racoroi.jpg) and its brief (CP-dex-3b-river-and-caves-more,
+# "154. Racoroi: an armoured crayfish"): Racut grown into a knight. Its shell is plates of dull dark bronze with bright worn
+# edges and rivets, lapped down its back to a tail lifted behind it and spread in a fan; a helmet with a slotted visor over a
+# folded brown face with two short tusks, a black eye, three thorned orange feelers; one claw a huge hammer of three blocks
+# over dark red flesh, raised; the others small, one lifted, one held low before it; legs like blades.
 #
-# Joints: body (0, 0, 0.187), head (0, -0.174, 0.216), arm{s} (+-0.087, -0.145, 0.187), leg{s} (+-0.072, 0, 0.143),
-# tail (0, 0.116, 0.187). The hammer is on +X, where the game's front camera sees it; neither claw is before the face.
+# The frame of the crayfish (sweep, rings, teeth) is racut.py's.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, slab, hull, sheet, ring_band, srgb, inside, unit, eye_look, args, outward, sibling
+from sculptkit import Kit, ell, tube, srgb, smoothstep, unit, spline, outward, sibling, args
 
-rc = sibling("racut")
+r_ = sibling("racut"); s_ = r_.s_
+u_, m, mix, flat, noise = r_.u_, r_.m, r_.mix, r_.flat, r_.noise
+TOWARD, RIGHT, UP, Place, ACROSS, sweep, rings, teeth = r_.TOWARD, r_.RIGHT, r_.UP, r_.Place, r_.ACROSS, r_.sweep, r_.rings, r_.teeth
 
-BRONZE, BDARK, BUNDER, MAROON, RIVET, LEGC, FEELER = ("#5C4828", "#2A2012", "#6C5634", "#5A2220", "#B0945C",
-                                                      "#5C4828", "#CC7A2E")
-WORN = "#9C7E4C"                 # the lighter worn edge of each plate
-K = 1.47
-
-
-# --- plates over the carapace, each a curved band standing just off it, with rivets at its ends --------------------
-CARA_C = np.array([0.0, -0.02, 0.135]) * K
-CARA_R = np.array([0.07, 0.1, 0.06]) * K
-
-
-def plate_band(y0, width, rise=1.07, span=74, thick=0.012):
-    """A plate across the carapace at y0: an arc over the top from one side to the other."""
-    def at(u, v):
-        th = np.radians(-span + 2 * span * u)
-        y = y0 + (v - 0.5) * width
-        # the carapace's section at y, a little larger
-        q = np.sqrt(np.clip(1 - ((y - CARA_C[1]) / (CARA_R[1] * 1.02)) ** 2, 0.15, 1))
-        x = CARA_R[0] * rise * q * np.sin(th)
-        z = CARA_C[2] + CARA_R[2] * rise * q * np.cos(th) + 0.004 * (v - 0.5) * 2
-        return np.stack([x, y, z], axis=-1)
-    return outward(sheet(at, 25, 4, thick))
+BRONZE, BRONZELT, EDGE, BRONZEDK, BRONZEDP = "#73623F", "#8E7B52", "#A28D5E", "#51432C", "#30271A"
+FLESH, FLESHLT, FLESHDK, FACE, FACELT, FACEDK, TUSK = "#6A322C", "#8E4A3E", "#3E1D1A", "#7C6346", "#9A8060", "#4E3C2A", "#D8C69C"
+FEELER, FEELERDK, INK = "#DE8030", "#A85520", "#0F0C0A"
+AT = Place(590, 835, 0.000988)
+U = AT.U
+BOX = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
 
 
-def armour(k):
-    for i, y0 in enumerate((-0.098, -0.04, 0.018, 0.074)):
-        k.add(f"plate{i}", plate_band(y0, 0.066, rise=1.05 + 0.012 * i), BRONZE, "body", fuse=False, surface="metal")
-        # the plate's worn rear edge, lighter, standing a little proud of it, and the dark joint under the next
-        k.add(f"plateedge{i}", plate_band(y0 + 0.026, 0.014, rise=1.06 + 0.012 * i, span=76, thick=0.014), WORN,
-              "body", fuse=False, surface="metal")
-        for s in (1, -1):
-            th = math.radians(62)
-            q = math.sqrt(max(1 - ((y0 - CARA_C[1]) / (CARA_R[1] * 1.02)) ** 2, 0.15))
-            p = (s * CARA_R[0] * 1.12 * q * math.sin(th), y0, CARA_C[2] + CARA_R[2] * 1.12 * q * math.cos(th))
-            k.add(f"rivet{i}{'R' if s > 0 else 'L'}", ell(p, (0.008,) * 3, sub=2), RIVET, "body", fuse=False,
-                  surface="metal")
+def plated(k, name, at, pts, wide, deep, bone, poly=BOX, cut=0.12, tones=(BRONZE, BRONZELT, BRONZEDK, EDGE), face=TOWARD, bevel=5.0, lean=(0, 0), light=(-0.25, -0.35, 0.9), share=None, surface="metal"):
+    """
+    A block of armour with flat faces along pts (px, py, t): its section poly (corners across and toward face, each -1 to 1)
+    with every corner cut, its ends bevelled; wide and deep, half its breadth and half its depth at each of pts. Each face has
+    one tone, by how it looks to the light, and every cut edge is worn bright. lean tilts its two ends in the plane.
+    """
+    X = np.array(at.line(pts), float); T = np.gradient(X, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); f = np.array(face, float); A = np.cross(T, f); A /= np.linalg.norm(A, axis=1, keepdims=True); D = np.cross(A, T); poly = np.array(poly, float); n = len(poly); S, edge = [], []
+    for i in range(n):
+        p, a, b = poly[i], poly[i - 1], poly[(i + 1) % n]; S += [p + (a - p) * cut / 2, p + (b - p) * cut / 2]; edge += [True, False]                          # the short face after a corner's first point is the cut
+    S = np.array(S); q = len(S); R = []; W, Z = pairs(wide), np.array(deep, float); L = len(X); mid = S.mean(0)
+    def ring(i, off, inset):
+        w, z = (W[i, 0] + W[i, 1]) / 2, Z[i]; o = (W[i, 1] - W[i, 0]) / 2; g = 1 - inset / max(min(w, z), 1); B = mid + (S - mid) * g; tilt = lean[0] if i == 0 else lean[1] if i == L - 1 else 0
+        return X[i] + T[i] * off * at.U + ((B[:, 0] * w + o)[:, None] * A[i] + (B[:, 1] * z)[:, None] * D[i] + (B[:, 0] * tilt)[:, None] * T[i]) * at.U
+    R.append((ring(0, 0, bevel), 1)); R += [(ring(i, bevel if i == 0 else -bevel if i == L - 1 else 0, 0), 0) for i in range(L)]; R.append((ring(L - 1, 0, bevel), 1)); V, F, C = [], [], []; l = unit(*light); c0 = X.mean(0)
+    def put(Q, worn):
+        Q = np.array(Q); e = np.cross(Q[1] - Q[0], Q[2] - Q[0]); e = e / max(np.linalg.norm(e), 1e-12); e = e if e @ (Q.mean(0) - c0) > 0 else -e; h = e @ l; c = srgb(tones[3]) if worn else m.ramp([h], [(-1.0, tones[2]), (-0.1, tones[2]), (0.35, tones[0]), (0.95, tones[1])])[0]; F.append(list(range(len(V), len(V) + len(Q)))); V.extend(Q); C.extend([c] * len(Q))
+    for (a, ea), (b, eb) in zip(R, R[1:]):
+        for j in range(q):
+            put([a[j], a[(j + 1) % q], b[(j + 1) % q], b[j]], bool(ea or eb) or edge[j])
+    put(R[0][0][::-1], False); put(R[-1][0], False); m.tint(k, name, outward((np.array(V), F)), np.array(C), bone, share=share, surface=surface); return X, A, D
 
 
-# --- the helmet: a brow of plate over the head, its front edge over the eyes ---------------------------------------
-EYE_BALL = np.array([0.044, -0.222, 0.27])
-EYE_R = 0.023
+def pairs(w):
+    return r_.pairs(w)
 
 
-def helmet(k):
-    # a curved plate over the head's top, its front edge just over the eyes (a hull would fill in under the curve)
-    def at(u, v):
-        th = np.radians(-72 + 144 * u)
-        y = -0.24 + 0.14 * v
-        return np.stack([0.084 * np.sin(th), y, 0.25 + 0.066 * np.cos(th) - 0.012 * v], axis=-1)
-    k.add("helmet", outward(sheet(at, 25, 6, 0.014)), BRONZE, "head", fuse=False, surface="metal")
-    # a ridge down its middle, like a helm's crest
-    k.add("helmetridge", hull([(x, y, z) for x in (-0.012, 0.012) for y, z in ((-0.236, 0.31), (-0.1, 0.298))]
-                              + [(0, -0.236, 0.328), (0, -0.1, 0.314)]), BDARK, "head", fuse=False, surface="metal")
-    for s in (1, -1):
-        k.add(f"hrivet{'R' if s > 0 else 'L'}", ell((s * 0.05, -0.16, 0.305), (0.008,) * 3, sub=2),
-              RIVET, "head", fuse=False, surface="metal")
+def rivets(k, name, places, r, bone, share=None):
+    """Round heads of bronze, each at a place."""
+    V, F = m.join([ell(p, (r * U, r * U, r * U), sub=2) for p in places]); m.tint(k, name, (V, F), flat(EDGE, len(V)), bone, share=share, surface="metal")
 
 
-def eyes(k):
-    k.add("stalk", tube([(0.018, -0.19, 0.24), EYE_BALL], [0.013, 0.012], seg=14), BRONZE, "head", mirror=True)
-    k.add("eyeball", ell(EYE_BALL, (EYE_R,) * 3), BRONZE, "head", mirror=True)
+def small_claw(k, tag, at, cuff, wide, big, thumb, bone, side, share=None):
+    """A gauntlet and the two dark red fingers that come out of it."""
+    plated(k, tag + "cuff", at, cuff, wide, [w * 0.86 for w in wide], bone, share=share, bevel=6)
+    red = lambda b: (lambda u, c, s: mix(mix(mix(flat(FLESH, len(u)), FLESHLT, smoothstep(0.2, 0.9, c * b) * 0.7), FLESHDK, smoothstep(0.2, 0.9, -c * b) * 0.7), BRONZEDP, smoothstep(0.15, 0.0, u) * 0.7))
+    sweep(k, tag + "big", at, big[0], big[1], [w * 0.8 if np.ndim(w) == 0 else max(w) * 0.8 for w in big[1]], red(-side), bone, n=30, ring=18, bump=teeth(0.3, 0.95, 3, 0.4, side), share=share); sweep(k, tag + "thumb", at, thumb[0], thumb[1], [w * 0.8 for w in thumb[1]], red(side), bone, n=24, ring=16, bump=teeth(0.3, 0.95, 2, 0.4, -side), share=share)
 
 
-def lay_eyes(k, state):
-    n = unit(0.3, -1.0, 0.05)
-    c = EYE_BALL + n * EYE_R
-    look = eye_look(state, rc.open_eye, srgb(BRONZE), srgb(rc.INK), line=0.16)
-    k.decal(c, n, (0.0165, 0.0165), look, eps=0.003, rings=20, segs=56, mirror=True)
+def blade_leg(k, name, L, bone, near):
+    """A leg in armour: a jointed thigh out from under the body, a cap on the knee and a shin like a blade."""
+    a, b, c = (np.array(p, float) for p in L); plated(k, name + "thigh", AT, [a, (a + b) / 2 + (0, -5, 0), b], [19, 20, 17], [16, 17, 15], bone, bevel=4)
+    d = (c - b) / np.linalg.norm(c - b); DIA = [(-1, 0), (0, -1), (1, 0), (0, 1)]; plated(k, name + "shin", AT, [b - d * 26, b + d * 24, b + (c - b) * 0.55, c], [15, 25, 18, 2.2], [13, 20, 14, 2.2], bone, poly=DIA, cut=0.16, bevel=3); plated(k, name + "knee", AT, [b - d * 34, b - d * 4, b + d * 26], [10, 27, 29], [10, 22, 24], bone, poly=DIA, cut=0.2, bevel=4)
 
 
-# --- the hammer claw on +X and the small pincer on -X --------------------------------------------------------------
-HAMMER_ARM = [(0.087, -0.145, 0.187), (0.18, -0.17, 0.28), (0.215, -0.19, 0.375)]
-SMALL_ARM = [(0.087, -0.145, 0.187), (0.15, -0.2, 0.22), (0.168, -0.22, 0.27)]
-
-
-def box(c, a, n, d, half, ch):
-    """A box in the frame (a, n, d) about c with chamfered edges: a flat-faced hull."""
-    pts = []
-    for sa in (-1, 1):
-        for sn_ in (-1, 1):
-            for sd in (-1, 1):
-                for e in range(3):
-                    o = [half[0] * sa, half[1] * sn_, half[2] * sd]
-                    o[e] -= ch * [sa, sn_, sd][e]
-                    pts.append(c + a * o[0] + n * o[1] + d * o[2])
-    return hull(pts)
-
-
-def hammer(k):
-    """The crushing claw: on a thick jointed arm, a palm, the heavy squared upper finger (a block with raised worn
-    bands, its inner face maroon) and a shorter maroon lower finger closing against it across a gap the front camera
-    sees, raised high and out to +X, clear of the face."""
-    rc.arm(k, 1, 1.0, pts=HAMMER_ARM, r=(0.04, 0.037, 0.04), color=BRONZE)
-    for i, (p, r) in enumerate(((HAMMER_ARM[1], 0.041), (HAMMER_ARM[2], 0.043))):
-        q = np.array(HAMMER_ARM[min(i + 2, 2)]) - np.array(HAMMER_ARM[i])
-        k.add(f"armjoint{i}", ring_band(p, q, r, 0.016, thick=0.01), BDARK, "armR", fuse=False, surface="metal")
-    W = np.array(HAMMER_ARM[-1], float)
-    d = unit(0.12, -0.4, 1.0)
-    n = np.array([0.3, -1.0, 0.0]); n = n - d * (n @ d); n /= np.linalg.norm(n)
-    a = np.cross(n, d)
-    if a[0] < 0:
-        a = -a
-    k.add("hammerpalm", box(W + d * 0.045 - a * 0.012, a, n, d, (0.095, 0.06, 0.05), 0.016), BRONZE, "armR", fuse=False,
-          surface="metal")
-    bc = W + d * 0.165 + a * 0.035
-    k.add("hammer", box(bc, a, n, d, (0.055, 0.062, 0.085), 0.02), BRONZE, "armR", fuse=False, surface="metal")
-    for i, t in enumerate((-0.04, 0.03)):
-        k.add(f"hammerband{i}", box(bc + d * t, a, n, d, (0.061, 0.068, 0.011), 0.008), WORN, "armR", fuse=False,
-              surface="metal")
-    # the block's inner face maroon, seen in the gap
-    k.add("hammerpad", box(bc - a * 0.052, a, n, d, (0.007, 0.05, 0.072), 0.004), MAROON, "armR", fuse=False,
-          surface="metal")
-    # the lower finger: shorter, its tip hooking toward the block
-    pts = []
-    for dd, a0, a1, t in ((0.075, -0.1, -0.064, 0.028), (0.15, -0.096, -0.064, 0.023), (0.2, -0.082, -0.058, 0.013)):
-        for aa in (a0, a1):
-            for s in (-1, 1):
-                pts.append(W + d * dd + a * aa + n * s * t)
-    pts.append(W + d * 0.228 - a * 0.05)
-    k.add("hammerfinger", hull(pts), MAROON, "armR", fuse=False, surface="metal")
-    for i, (x, z) in enumerate(((0.55, 0.065), (-0.2, 0.065), (0.55, -0.065))):
-        k.add(f"hrv{i}", ell(bc + a * x * 0.055 - n * 0.064 + d * z, (0.008,) * 3, sub=2), RIVET, "armR",
-              fuse=False, surface="metal")
-
-
-def small_claw(k):
-    rc.arm(k, -1, 1.0, pts=SMALL_ARM, r=(0.026, 0.024, 0.024), color=BRONZE)
-    rc.claw(k, -1, 1.0, SMALL_ARM[-1], (-0.1, -0.2, 1.0), (0.3, -1.0, 0.1), size=1.15, green=BRONZE, red=MAROON)
-
-
-# --- the plated tail raised behind, its fan of plates turned out to +X -------------------------------------------
-TAIL = [(0, 0.11, 0.2), (0.005, 0.17, 0.215), (0.015, 0.225, 0.245), (0.03, 0.265, 0.29), (0.045, 0.29, 0.335), (0.055, 0.3, 0.375)]
-TAIL_R = [0.075, 0.07, 0.064, 0.057, 0.05, 0.043]
-
-
-def tail_fan(k):
-    end = np.array(TAIL[-1], float)
-    up = unit(0.05, 0.3, 1.0)
-    out = unit(0.82, -0.57, 0.0)             # the fan's plane turned some 35 degrees to +X from across
-    for i, ang in enumerate((-50, -25, 0, 25, 50)):
-        th = math.radians(ang)
-        dirn = up * math.cos(th) + out * math.sin(th)
-        side = np.cross(dirn, np.cross(out, up)); side /= np.linalg.norm(side)
-        L = 0.125 - 0.016 * abs(ang) / 25
-        w = 0.034
-        outline = [(-w * 0.6, 0.0), (w * 0.6, 0.0), (w, L * 0.75), (w * 0.4, L), (-w * 0.4, L), (-w, L * 0.75)]
-        k.add(f"fan{i}", slab(outline, end + dirn * 0.01, side, dirn, 0.018), BRONZE if i % 2 else "#7A6238", "tail",
-              fuse=False, surface="metal")
-
-
-# --- plated legs ending in sharp points ---------------------------------------------------------------------------
-LEGS = [(-0.1, 0.0), (-0.05, 0.01), (0.0, 0.015), (0.05, 0.01)]        # (y of the root, more reach)
-
-
-def legs(k):
-    """Four plated legs a side, bent: up and out to a high knee, then down to a sharp dark point on the ground."""
-    for i, (y, more) in enumerate(LEGS):
-        root = np.array((0.066, y, 0.15))
-        knee = np.array((0.15 + more, y * 1.2, 0.2))
-        ankle = np.array((0.19 + more, y * 1.4, 0.075))
-        k.add(f"leg{i}", outward(tube([root, knee, ankle], [0.019, 0.016, 0.014], seg=12, per=6)), LEGC, "leg{s}",
-              fuse=False, mirror=True, surface="metal")
-        foot = np.array((0.205 + more, y * 1.5, 0.0))
-        d = unit(*(foot - ankle))
-        a = np.cross(d, (0, 1.0, 0)); a /= np.linalg.norm(a)
-        b = np.cross(d, a)
-        base = ankle - d * 0.01
-        pts = [base + (a * math.cos(t) + b * math.sin(t)) * 0.019 for t in np.linspace(0, 2 * math.pi, 6,
-                                                                                         endpoint=False)]
-        pts.append(foot)
-        k.add(f"legtip{i}", hull(pts), BDARK, "leg{s}", fuse=False, mirror=True, surface="metal")
-        k.add(f"knee{i}", ring_band(knee, ankle - root, 0.02, 0.014, thick=0.008), BDARK, "leg{s}", fuse=False,
-              mirror=True, surface="metal")
-
-
-def wear(k):
-    """What tells the armour from Racut's shell: the carapace dark where its plates' joints show between them, and a
-    lighter worn edge just before each dark joint of the tail."""
-    k.paint(lambda P: inside(CARA_C[2] + 0.01 - P[:, 2], 0.006), "#3A2C18", on=["carapace"])
-    P0 = np.array(TAIL, float)
-    def edges(Q):
-        m = np.zeros(len(Q))
-        for i in range(len(P0) - 1):
-            b = (P0[i] + P0[i + 1]) / 2
-            t = unit(*(P0[i + 1] - P0[i]))
-            s = (Q - b) @ t
-            m = np.maximum(m, inside(np.abs(s + 0.009) - 0.0045, 0.0015)
-                           * inside(np.linalg.norm(Q - b, axis=1) - 0.1, 0.004))
-        return m
-    k.paint(edges, WORN, on=["tail"])
+def thorned(k, name, L, r, bone="head"):
+    """A feeler: straight between its bends, tapering, with thorns on its outer side."""
+    P = np.array(AT.line(L)); Q = [tube(P, np.array(r) * U, seg=8, per=3)]; a, b = P[-2], P[-1]; d = unit(*(b - a)); o = unit(*np.cross(d, TOWARD))
+    for i, q in enumerate((0.16, 0.36, 0.56, 0.74)):
+        p = a + (b - a) * q; h = np.interp(q, [0, 1], [r[-2], r[-1]]) * U; z = -1 if i % 2 else 1; Q.append(tube([p, p + o * z * h * 1.4 + d * 8 * U, p + o * z * (h + 13 * U) + d * 24 * U], [h * 0.9, h * 0.7, 0.8 * U], seg=6, per=2))
+    V, F = m.join(Q); e = np.linalg.norm(V - P[0], axis=1); m.tint(k, name, (V, F), mix(flat(FEELER, len(V)), FEELERDK, smoothstep(0.35, 0.0, e / e.max()) * 0.8), bone, surface="shell")
 
 
 def racoroi(src, out):
-    k = Kit(src, coat="metal")
-    rc.carapace(k, K, color=BRONZE, under=BUNDER)
-    rc.grooves(k, K, line=BDARK)
-    rc.tail(k, 1.0, color=BRONZE, line=BDARK, pts=TAIL, radii=TAIL_R, fan=False)
-    wear(k)
-    eyes(k)
-    hammer(k)
-    small_claw(k)
-    rc.rostrum(k, K, color=BRONZE)
-    armour(k)
-    helmet(k)
-    tail_fan(k)
-    legs(k)
-    rc.feelers(k, K, color=FEELER, root=(0.046, -0.15, 0.19), up=(0.5, -0.25, 1.0), scale=(0.62, 1.15))
-    k.build(voxel=0.004, smooth=3, band=0.005, wband=0.03)
-    k.eye_states(lambda state: lay_eyes(k, state))
+    k = Kit(src, coat="metal"); far_ = lambda L: [(446 + (x - 446) * 0.78, y, t) for x, y, t in L]; back = lambda L: [(620 + (x - 620) * 0.74, y, t) for x, y, t in L]                  # the hammer and the tail drawn in a little, for the cell
+    # what is under the armour
+    k.add("trunk", tube(AT.line(back([(700, 580, -80), (640, 566, -10), (570, 550, 70), (510, 520, 120)])), np.array([58, 80, 80, 60]) * U, seg=22), BRONZEDP, "body"); k.add("head", ell(AT(506, 440, 142), (58 * U, 64 * U, 56 * U)), FACEDK, "head")
+    # the back and the tail: lapped plates with bright rims
+    hard = lambda c, s: (np.sign(c) * np.abs(c) ** 0.72, np.sign(s) * np.abs(s) ** 0.72)
+    def plate(i, v, c, s):
+        C = mix(flat(BRONZE, len(v)), BRONZELT, smoothstep(0.35, 0.95, c) * 0.7); C = mix(C, BRONZEDK, smoothstep(0.2, -0.5, c) * 0.85); C = mix(C, BRONZEDP, smoothstep(0.2, 0.0, v) * 0.7); return mix(C, EDGE, smoothstep(0.88, 0.93, v) * smoothstep(-0.6, -0.1, c) * 0.9)
+    LINE = back([(560, 530, 84), (622, 548, 14), (694, 574, -66), (764, 572, -118), (814, 524, -138), (828, 462, -132), (828, 410, -122)]); H = [92, 98, 84, 66, 55, 46, 40]; B = [92, 96, 82, 66, 56, 48, 42]
+    _, on = rings(k, "plate", AT, LINE, H, B, 7, plate, "tail", low=0.6, lap=0.22, flare=(0.9, 1.07), angle=hard, ring=36, steps=12, face=ACROSS, share=lambda P: tail_share(P), surface="metal")
+    rivets(k, "studs", [on((i + 0.66) / 7, *x) for i in range(7) for x in ((0.52, 0.95), (0.52, -0.95))], 7, "tail", share=lambda P: tail_share(P))
+    # the points under the tail, and its fan
+    for i, z in enumerate((0.5, 0.6, 0.7, 0.8)):
+        for s in (1, -1):
+            p, q = on(z, -0.28, 0.92 * s), on(z + 0.03, -1.05, 1.0 * s); d = q - p; V, F = tube([p, p + d * 0.6, q + d * 0.5], np.array([16, 11, 1]) * U, seg=6, per=2); m.tint(k, f"barb{i}{s}", (V, F), flat(BRONZEDK, len(V)), "tail", share=lambda P: tail_share(P), surface="metal")
+    root = np.array(back([(832, 424, -126)])[0]); LOBE = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+    for i, (a, long, w, dt) in enumerate(((-50, 124, 30, -14), (-25, 134, 33, -7), (0, 140, 35, 0), (28, 132, 33, -7), (56, 120, 30, -14))):
+        t = math.radians(a + 6); d = np.array([math.sin(t), -math.cos(t), 0.0]); d[0] *= 0.92; plated(k, f"fan{i}", AT, [root + (0, 0, dt), root + d * long * 0.55 + (0, 0, dt), root + d * long + (0, 0, dt + 6)], [9, w * 0.8, w], [9, 10, 8], "tail", bevel=3, cut=0.2, share=lambda P: tail_share(P))
+    plated(k, "fanroot", AT, [root + (-4, 46, 4), root + (0, 6, 6), root + (3, -36, 8)], [44, 46, 30], [40, 34, 18], "tail", bevel=4, cut=0.26, share=lambda P: tail_share(P))
+    # the breastplate and the gorget
+    plated(k, "breast", AT, [(520, 652, 118), (512, 590, 150), (498, 536, 158)], [54, 74, 70], [44, 50, 46], "body", poly=[(-1, -0.5), (0, -1), (1, -0.5), (1, 1), (-1, 1)], cut=0.14, bevel=7); plated(k, "collar", AT, [(486, 554, 176), (500, 524, 170)], [66, 72], [44, 50], "body", poly=[(-1, -0.4), (0, -1), (1, -0.4), (1, 1), (-1, 1)], cut=0.14, bevel=6)
+    rivets(k, "breastrivets", [AT(x, 545, 224) for x in (462, 498, 534)], 6.5, "body")
+    # the face under the visor, and its two tusks
+    face_t = lambda u, c, s: mix(mix(flat(FACE, len(u)), FACELT, smoothstep(0.1, 0.9, s) * 0.6), FACEDK, smoothstep(0.55, 1.0, np.abs(c)) * 0.7)
+    for i, (L, w) in enumerate((([(438, 452, 196), (468, 462, 210), (508, 462, 204)], [14, 19, 14]), ([(446, 480, 196), (474, 492, 210), (512, 490, 200)], [12, 17, 13]), ([(458, 506, 190), (482, 518, 200), (514, 514, 190)], [10, 15, 11]))):
+        sweep(k, f"fold{i}", AT, L, w, [15, 18, 14], face_t, "head", n=18, ring=16)
+    for i, (x, y) in enumerate(((470, 508), (500, 512))):
+        V, F = tube([AT(x, y + 14, 212), AT(x - 3, y - 6, 222), AT(x + 1, y - 28, 222)], np.array([11, 9, 1]) * U, seg=10, per=3); m.tint(k, f"tusk{i}", (V, F), flat(TUSK, len(V)), "head", surface="shell")
+    # the helmet: a skull piece, a peak over the visor with its slots, and a cheek plate; ribbed rings at the nape
+    helm = lambda u, c, s: mix(mix(mix(flat(BRONZE, len(u)), BRONZELT, smoothstep(0.1, 0.9, c) * 0.8), BRONZEDK, smoothstep(0.1, -0.7, c) * 0.8), EDGE, np.maximum(smoothstep(0.09, 0.06, u), smoothstep(0.9, 0.94, u)) * 0.9)
+    for i in range(2):
+        sweep(k, f"nape{i}", AT, [(606 - i * 20, 462 - i * 8, 60 + i * 18), (586 - i * 20, 454 - i * 8, 78 + i * 18)], [(66, 66), (70, 70)], [70, 72], lambda u, c, s: mix(flat(BRONZEDK, len(u)), EDGE, smoothstep(0.55, 0.8, u) * 0.7), "head", face=ACROSS, n=8, ring=32, sq=2.6)
+    sweep(k, "helmet", AT, [(566, 446, 96), (528, 428, 132), (486, 416, 168), (446, 410, 200)], [(58, 72), (56, 68), (40, 52), (18, 30)], [74, 74, 62, 40], helm, "head", face=ACROSS, n=28, ring=36, sq=2.7); shell = k.parts[-1]["V"], k.parts[-1]["F"]
+    plated(k, "cheek", AT, [(552, 440, 186), (548, 486, 184), (536, 516, 180)], [30, 27, 16], [16, 16, 12], "head", bevel=5); plated(k, "cheekF", AT, [(452, 440, 88), (452, 480, 92), (456, 506, 100)], [22, 20, 12], [14, 14, 10], "head", bevel=5)
+    rivets(k, "helmrivets", [AT(560, 462, 204), AT(536, 494, 199), AT(566, 408, 176)], 6.5, "head")
+    thorned(k, "feelerA", [(446, 432, 212), (408, 388, 236), (446, 250, 226)], [7.5, 7, 1.6]); thorned(k, "feelerB", [(472, 440, 222), (446, 384, 244), (546, 244, 216)], [7.5, 7, 1.6]); thorned(k, "feelerC", [(442, 450, 206), (396, 420, 232), (362, 362, 236)], [7, 6.5, 1.6])
+    # the hammer: an arm in plates, a great cuff, dark red flesh, and three blocks over it
+    calm = lambda P: {"armL": np.full(len(P), 0.6), "body": np.full(len(P), 0.4)}
+    flesh = lambda u, c, s: mix(mix(flat(FLESH, len(u)), FLESHLT, smoothstep(0.3, 0.95, s) * 0.5), FLESHDK, smoothstep(0.5, 1.0, np.abs(c)) * 0.7)
+    G = lambda n, L, w, d, **kw: plated(k, n, AT, far_(L), w, d, "armL", share=calm, **kw); bar = lambda n, L, w, d: sweep(k, n, AT, far_(L), w, d, flesh, "armL", n=16, ring=20, share=calm)
+    bar("armflesh", [(470, 556, 96), (400, 556, 124), (330, 520, 142)], [24, 34, 38], [24, 32, 34]); G("armA", [(456, 552, 108), (412, 558, 124), (372, 548, 136)], [40, 42, 44], [38, 40, 42], bevel=4, cut=0.26); G("armB", [(366, 548, 134), (336, 520, 142), (322, 484, 146)], [44, 54, 48], [42, 48, 44], bevel=4, cut=0.28)
+    G("vambrace", [(316, 536, 146), (284, 478, 152), (254, 396, 156)], [50, 82, 100], [48, 70, 82], bevel=6, cut=0.2, lean=(0, -14)); rivets(k, "cuffrivets", [AT(*far_([p])[0]) for p in ((186, 440, 216), (250, 402, 240), (322, 398, 222))], 8, "armL", share=calm)
+    bar("wrist", [(244, 420, 150), (212, 340, 150), (200, 270, 154)], [66, 66, 62], [62, 66, 62]); bar("neck", [(130, 300, 158), (210, 262, 158), (300, 232, 158)], [68, 62, 44], [60, 58, 44])
+    G("blockA", [(66, 338, 160), (118, 312, 160), (172, 288, 160)], [70, 82, 80], [70, 80, 78], bevel=9, cut=0.2); G("blockB", [(190, 280, 160), (222, 262, 160), (252, 246, 160)], [80, 78, 72], [76, 74, 68], bevel=7, cut=0.2); G("blockC", [(270, 236, 158), (310, 214, 156), (342, 212, 154), (362, 238, 152)], [62, 50, 34, 14], [60, 50, 36, 16], bevel=6, cut=0.24)
+    thumb = lambda u, c, s: mix(mix(flat(FLESH, len(u)), FLESHLT, smoothstep(0.2, 0.9, -c) * 0.7), FLESHDK, smoothstep(0.2, 0.9, c) * 0.7)
+    sweep(k, "thumb", AT, far_([(312, 410, 190), (330, 358, 194), (320, 306, 194), (280, 254, 190)]), [30, 27, 20, 3], [28, 26, 18, 4], thumb, "armL", n=28, ring=18, bump=teeth(0.35, 0.95, 3, 0.4, -1), share=calm)
+    # the near arm: a pauldron, plates, a gauntlet lifted beside the head
+    over = lambda L: [(x, y, t - 40) for x, y, t in L]; up = lambda P: {"armR": np.full(len(P), 0.35), "body": np.full(len(P), 0.65)}                    # beside the eye: it swings little
+    k.add("pauldron", ell(AT(594, 528, 158), (46 * U, 42 * U, 46 * U)), BRONZE, "body", fuse=False, surface="metal"); plated(k, "armC", AT, over([(612, 526, 196), (652, 506, 200), (690, 474, 200)]), [30, 34, 34], [28, 32, 32], "armR", bevel=4, cut=0.26, share=up); rivets(k, "armrivets", [AT(*p) for p in over([(630, 506, 236), (664, 488, 238)])], 6.5, "armR", share=up)
+    small_claw(k, "up", AT, over([(698, 482, 198), (694, 432, 196), (680, 380, 194)]), [36, 42, 38], (over([(684, 392, 194), (682, 350, 194), (650, 314, 192), (596, 296, 190)]), [30, 31, 23, 3]), (over([(652, 398, 206), (622, 372, 208), (590, 316, 204)]), [21, 20, 3]), "armR", -1, share=up)
+    low_ = lambda P: {"legR": np.full(len(P), 0.35), "body": np.full(len(P), 0.65)}; plated(k, "armD", AT, [(600, 588, 150), (640, 606, 178), (650, 646, 200)], [28, 32, 30], [26, 30, 28], "body", bevel=4, cut=0.26, share=low_)
+    small_claw(k, "low", AT, [(664, 640, 212), (624, 668, 222), (578, 696, 228)], [42, 48, 42], ([(594, 690, 228), (552, 696, 232), (520, 716, 232), (490, 752, 230)], [32, 30, 21, 3]), ([(604, 724, 226), (562, 744, 230), (506, 762, 228)], [18, 17, 3]), "body", -1, share=low_)
+    # its legs
+    for i, L in enumerate(([(660, 632, 60), (704, 676, 108), (712, 833, 130)], [(690, 628, 0), (764, 676, 40), (790, 833, 52)], [(690, 622, -50), (770, 650, -92), (806, 833, -118)])):
+        blade_leg(k, f"near{i}", back(L), "legR", True)
+    for i, L in enumerate(([(500, 616, 90), (404, 624, 120), (356, 833, 142)], [(520, 626, 40), (446, 660, 24), (440, 833, 30)], [(540, 626, -20), (500, 664, -52), (500, 833, -70)])):
+        blade_leg(k, f"far{i}", L, "legL", False)
+    joint = AT(*back([(664, 560, -30)])[0])
+
+    def tail_share(P):
+        q = smoothstep(-0.02, 0.12, (P - joint) @ unit(0.3, 1, 0)); q = np.maximum(q, 0); return {"tail": q * 0.8, "body": 1 - q * 0.8}
+    m.build(k, None, voxel=0.008, smooth=3, band=0.008, wband=0.04)
+    # the visor's slots and rim, and the eye that looks out beside them, are drawn on the helmet, on both its sides
+    tree = m.tree_of(shell)
+    for s in (1, -1):
+        mark = Sided(k, tree, s); mark.band("rim", [(428, 420), (470, 428), (520, 430), (566, 424)], [3, 5, 5, 3], EDGE)
+        for i, (x, y) in enumerate(((452, 396), (468, 392), (484, 389)) if s > 0 else ()):                 # the slots stand across its middle, once
+            mark.band(f"slot{i}", [(x - 2, y + 17), (x, y), (x + 3, y - 15)], [3.6, 4.4, 3.6], INK)
+    m.build(k, None, name="marks")
+
+    def lay(state):
+        for s in (1, -1):
+            mark = Sided(k, tree, s); mark.disc("socket", (514, 398), 25, lambda u, v: flat(EDGE, len(u)), 3); mark.disc("eye", (514, 398), 20, lambda u, v: s_.eye_look(state, visor_eye, srgb(BRONZELT), srgb(INK), line=0.2)(u, v), 5)
+    s_.c_.eye_states(k, lay)
     k.export(out)
 
+
+def visor_eye(u, v):
+    C = np.tile(srgb(INK), (len(u), 1)); C[((u + 0.25) / 0.34) ** 2 + ((v - 0.12) / 0.36) ** 2 < 1] = (1, 1, 1); return C
+
+
+class Sided:
+    """Marks drawn on the helmet as the picture shows its near side, and the same turned over for its far one."""
+
+    def __init__(self, k, tree, side):
+        self.k, self.tree, self.side = k, tree, side
+
+    def lay(self, name, Q, F, C, lift):
+        P, ok = [], []; flip = np.array([self.side, 1, 1.0]); d = TOWARD * flip
+        for x, y in Q:
+            h = self.tree.ray_cast(u_.Vector(AT(x, y, 420) * flip), u_.Vector(-d)); ok.append(h[0] is not None); P.append(np.array(h[0]) + np.array(h[1]) * (1 if np.array(h[1]) @ d > 0 else -1) * lift * U if ok[-1] else np.zeros(3))
+        P = np.array(P); F = [f for f in F if all(ok[i] for i in f)]
+        if not F:
+            print("LOT: a mark missed", name); return
+        g = sum(float(np.cross(P[f[1]] - P[f[0]], P[f[2]] - P[f[0]]) @ d) for f in F); F = [f[::-1] for f in F] if g < 0 else F; m.tint(self.k, f"{name}{self.side}", (P, F), C, "head", surface="metal")
+
+    def band(self, name, pts, half, colour, lift=2.0):
+        Q = spline([(x, y, 0) for x, y in pts], per=8)[:, :2]; d = np.gradient(Q, axis=0); d /= np.linalg.norm(d, axis=1, keepdims=True); o = np.stack([-d[:, 1], d[:, 0]], 1); h = np.interp(np.linspace(0, 1, len(Q)), np.linspace(0, 1, len(half)), half); G = (Q[:, None] + o[:, None] * (h[:, None] * np.linspace(-1, 1, 3))[..., None]).reshape(-1, 2); n = len(Q)
+        self.lay(name, G, [[i * 3 + j, (i + 1) * 3 + j, (i + 1) * 3 + j + 1, i * 3 + j + 1] for i in range(n - 1) for j in range(2)], flat(colour, len(G)), lift)
+
+    def disc(self, name, c, r, tone, lift, rows=14, n=44):
+        rr = np.linspace(0, 1, rows + 1)[1:]; th = np.linspace(0, 2 * math.pi, n, endpoint=False); u = np.concatenate([[0], np.outer(rr, np.cos(th)).ravel()]); v = np.concatenate([[0], np.outer(rr, np.sin(th)).ravel()])
+        F = [[0, 1 + j, 1 + (j + 1) % n] for j in range(n)] + [[1 + a * n + j, 1 + (a + 1) * n + j, 1 + (a + 1) * n + (j + 1) % n, 1 + a * n + (j + 1) % n] for a in range(rows - 1) for j in range(n)]; self.lay(name, np.stack([c[0] + u * r, c[1] - v * r], 1), F, tone(u, v), lift)
 
 if __name__ == "__main__":
     racoroi(*args())
