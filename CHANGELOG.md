@@ -4,7 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
-- Two boutiques have opened their doors: Motostoke Outfitters in Galar, with beanies, jumpers and a supporter's tee for every stadium, and the boutique by Mesagoza's plaza in Paldea, with wide hats, painted-tile stripes and rope espadrilles. Thirty-six new garments, and a dyer in each.
+- Two boutiques have opened their doors: Motostoke Outfitters in Galar, with beanies, jumpers and a supporter's tee for every stadium, and the boutique by Mesagoza's plaza in Paldea, with wide hats, painted-tile stripes and rope espadrilles. Motostoke also sells flat caps and Mesagoza uniform shirts with ties, two new shapes: forty-eight new garments, and a dyer in each.
 - Thirty more garments are scattered through Galar and Paldea, fifteen in each. Some are given by people you talk to, and some lie in Poké Balls out in the open, which you can now see and pick up there.
 - In Romanian, every garment's name and description is now in Romanian, in the shops, in your wardrobe and at the dye house.
 - Carpathia's credits have a song of their own, a horă sung in Romanian.

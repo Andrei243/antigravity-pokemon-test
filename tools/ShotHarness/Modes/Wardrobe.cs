@@ -126,10 +126,10 @@ partial class Harness
             Save(board, mark + "08_faces");
         }
 
-        // The regional shapes that wait for the user's word (plan 47 · WD7c, second sitting): each close up in both
+        // The two regional shapes (plan 47 · WD7c, second sitting): each close up in both
         // makings on both players, then every row in its colours, a uniform in motion, and both as the field shows them
-        var caps = ClothingDatabase.Proposed.Where(g => g.Slot == ClothingSlot.Hat).ToList();
-        var shirts = ClothingDatabase.Proposed.Where(g => g.Slot == ClothingSlot.Top).ToList();
+        var caps = ClothingDatabase.All.Where(g => g.Hat == "FlatCap").ToList();
+        var shirts = ClothingDatabase.All.Where(g => g.Tie).ToList();
         if (caps.Count + shirts.Count == 0) return;
         string With(string look, string? hat, string? top) => Named(look, bare with { Hat = hat ?? "no_hat", Top = top ?? "cable_jumper", Bottoms = look == "PLAYER" ? "denim_jeans" : "navy_skirt" });
         var both = new[] { ("PLAYER", "boy"), ("DAWN", "girl") };

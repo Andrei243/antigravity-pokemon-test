@@ -299,7 +299,7 @@ public class CharacterFilesTests
     {
         string? folder = Environment.GetEnvironmentVariable("CHARACTER_FILES");
         if (string.IsNullOrEmpty(folder)) return;
-        var outfits = PokemonPlatinumEngine.Data.ClothingDatabase.All.Concat(PokemonPlatinumEngine.Data.ClothingDatabase.Proposed).Select(g => PokemonPlatinumEngine.Core.Outfit.Own.With(g.Slot, g.Id))
+        var outfits = PokemonPlatinumEngine.Data.ClothingDatabase.All.Select(g => PokemonPlatinumEngine.Core.Outfit.Own.With(g.Slot, g.Id))
             .Concat(PokemonPlatinumEngine.Data.ClothingDatabase.Cuts.SelectMany(cut => new[] { "no_hat", "red_cap", "silk_bow" }
                 .Select(hat => PokemonPlatinumEngine.Core.Outfit.Own with { Hair = cut, Hat = hat }))).ToList();
         foreach (string look in Players)

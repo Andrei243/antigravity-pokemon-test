@@ -118,11 +118,6 @@ public sealed class ClothingData
 {
     public List<Garment> Garments { get; set; } = new();
 
-    /// <summary>
-    /// Garments of a shape the user hasn't approved yet (plan 47 · WD7c, "board first"): known by id, so the harness can
-    /// dress a player in one, but in no list a counter, a script, the introduction or a wardrobe is made from.
-    /// </summary>
-    public List<Garment> Proposed { get; set; } = new();
     public Dictionary<string, List<string>> Boutiques { get; set; } = new();
     public List<OutfitSet> Sets { get; set; } = new();
 
@@ -178,12 +173,9 @@ public static class ClothingDatabase
     public const string FileName = "clothes.json";
 
     private static readonly ClothingData Data = GameDataFiles.Load<ClothingData>(FileName);
-    private static readonly Dictionary<string, Garment> ById = Data.Garments.Concat(Data.Proposed).ToDictionary(g => g.Id, StringComparer.OrdinalIgnoreCase);
+    private static readonly Dictionary<string, Garment> ById = Data.Garments.ToDictionary(g => g.Id, StringComparer.OrdinalIgnoreCase);
 
     public static IReadOnlyList<Garment> All => Data.Garments;
-
-    /// <summary>The garments that wait for the user's word on their shape (<see cref="ClothingData.Proposed"/>): never among <see cref="All"/>.</summary>
-    public static IReadOnlyList<Garment> Proposed => Data.Proposed;
 
     public static IReadOnlyDictionary<string, List<string>> Boutiques => Data.Boutiques;
 

@@ -379,7 +379,19 @@
     "Bamboo Grove Skirt": "Fustă de bambus",
     "Glacier Backpack": "Rucsac de ghețar",
     "Mask Festival Jacket": "Jachetă de festivalul măștilor",
-    "Mask Festival Headband": "Bentiță de festivalul măștilor"
+    "Mask Festival Headband": "Bentiță de festivalul măștilor",
+    "Herringbone Cap": "Șapcă spic",
+    "Peat Cap": "Șapcă de turbă",
+    "Moorland Cap": "Șapcă de lande",
+    "Oxblood Cap": "Șapcă vișinie",
+    "Harbour Cap": "Șapcă de port",
+    "Oatmeal Cap": "Șapcă de ovăz",
+    "Spring Term Shirt": "Cămașă de primăvară cu cravată",
+    "Summer Term Shirt": "Cămașă de vară cu cravată",
+    "Autumn Term Shirt": "Cămașă de toamnă cu cravată",
+    "Winter Term Shirt": "Cămașă de iarnă cu cravată",
+    "Night Class Shirt": "Cămașă de seral",
+    "Exam Day Shirt": "Cămașă de examen"
   },
   "descriptions": {
     "clothes": {
@@ -762,7 +774,19 @@
       "Bamboo Grove Skirt": "O fustă verde care foșnește la mers.",
       "Glacier Backpack": "Un rucsac bleu ca gheața, cu baretele țepene de ger.",
       "Mask Festival Jacket": "O haină de festival verde ca frunza, cu guler deschis. A fost a tatălui cuiva.",
-      "Mask Festival Headband": "O pânză roșie legată la spate, cum o leagă Kitakami la Festivalul Măștilor."
+      "Mask Festival Headband": "O pânză roșie legată la spate, cum o leagă Kitakami la Festivalul Măștilor.",
+      "Herringbone Cap": "O șapcă plată din lână gri. Toate coșurile din Motostoke au văzut măcar una trecând.",
+      "Peat Cap": "O șapcă plată maro, pentru o zi pe mlaștină și o seară lângă foc.",
+      "Moorland Cap": "O șapcă plată verde ca mușchiul. Cei de Wooloo se țin după ea.",
+      "Oxblood Cap": "O șapcă plată roșu-închis, purtată la meciuri de dinainte ca stadionul să aibă acoperiș.",
+      "Harbour Cap": "O șapcă plată bleumarin din piața de pește din Hulbury. Vântul n-a luat-o niciodată.",
+      "Oatmeal Cap": "O șapcă plată deschisă, cu cozoroc arămiu. Cea mai elegantă pălărie de la ceai.",
+      "Spring Term Shirt": "O cămașă albă de uniformă cu cravată verde crud, scrobită pentru prima zi de școală.",
+      "Summer Term Shirt": "Mâneci scurte și cravată portocalie, pentru lecțiile cu toate ferestrele deschise.",
+      "Autumn Term Shirt": "O cămașă măslinie cu cravată roșcată. În buzunar e o frunză uscată.",
+      "Winter Term Shirt": "O cămașă albastru-gheață cu cravată bleumarin, groasă cât pentru o clasă rece.",
+      "Night Class Shirt": "O cămașă antracit cu cravată aurie, pentru cine învață la lumina lămpii.",
+      "Exam Day Shirt": "O cămașă liliachie cu cravată prună. Se zice că face două puncte în plus."
     }
   }
 }

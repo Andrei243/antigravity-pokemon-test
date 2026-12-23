@@ -408,12 +408,8 @@
     { "id": "glacier_backpack", "name": "Glacier Backpack", "slot": "Bag", "price": 1000, "color": "#a8d0e4", "accent": "#4c6c8c", "found": "paldea", "description": "An ice-blue backpack, stiff with frost at the straps." },
     // Kitakami's Festival of Masks (plan 34 · PD10), lent by Carmine: our own cut and colours
     { "id": "masks_jacket", "name": "Mask Festival Jacket", "slot": "Top", "price": 1000, "color": "#2f5a4a", "accent": "#e8dcc0", "piece": "Jacket", "found": "paldea", "description": "A leaf-green festival coat with a pale collar. It was somebody's dad's." },
-    { "id": "masks_headband", "name": "Mask Festival Headband", "slot": "Hat", "price": 1000, "hat": "Headband", "color": "#c8443a", "found": "paldea", "description": "A red cloth tied at the back, as Kitakami ties it for the Festival of Masks." }
-  ],
-  // Garments of the two regional shapes (plan 47 · WD7c, second sitting), which no counter sells and nothing gives until
-  // the user has seen them on a board: Galar's flat caps (for "motostoke") and Paldea's uniform shirts (for "mesagoza").
-  // Approved, a row moves up into "garments" with its Romanian, and its id into its boutique
-  "proposed": [
+    { "id": "masks_headband", "name": "Mask Festival Headband", "slot": "Hat", "price": 1000, "hat": "Headband", "color": "#c8443a", "found": "paldea", "description": "A red cloth tied at the back, as Kitakami ties it for the Festival of Masks." },
+    // The two regional shapes (plan 47 · WD7c, second sitting): Galar's flat caps and Paldea's uniform shirts
     { "id": "herringbone_cap", "name": "Herringbone Cap", "slot": "Hat", "price": 2400, "hat": "FlatCap", "color": "#868a94", "accent": "#50545f", "description": "A flat cap in grey wool. Every chimney in Motostoke has seen one go by." },
     { "id": "peat_cap", "name": "Peat Cap", "slot": "Hat", "price": 2400, "hat": "FlatCap", "color": "#7a5438", "accent": "#4a3224", "description": "A brown flat cap, for a day on the moor and an evening by the fire." },
     { "id": "moorland_cap", "name": "Moorland Cap", "slot": "Hat", "price": 2400, "hat": "FlatCap", "color": "#66784a", "accent": "#3f4c30", "description": "A flat cap in moss green. Wooloo follow it about." },
@@ -423,7 +419,7 @@
 
     { "id": "spring_term_shirt", "name": "Spring Term Shirt", "slot": "Top", "price": 2800, "tie": true, "color": "#f4f4f6", "accent": "#4c9a62", "description": "A white uniform shirt with a leaf-green tie, crisp for the first day of term." },
     { "id": "summer_term_shirt", "name": "Summer Term Shirt", "slot": "Top", "price": 2800, "tie": true, "shortSleeves": true, "color": "#f6ecc8", "accent": "#e07a34", "description": "Short sleeves and an orange tie, for lessons with every window open." },
-    { "id": "autumn_term_shirt", "name": "Autumn Term Shirt", "slot": "Top", "price": 2800, "tie": true, "color": "#e8cfae", "accent": "#a8402c", "description": "A warm shirt with a russet tie. There is a dry leaf in the pocket." },
+    { "id": "autumn_term_shirt", "name": "Autumn Term Shirt", "slot": "Top", "price": 2800, "tie": true, "color": "#767c46", "accent": "#a8402c", "description": "An olive shirt with a russet tie. There is a dry leaf in the pocket." },
     { "id": "winter_term_shirt", "name": "Winter Term Shirt", "slot": "Top", "price": 2800, "tie": true, "color": "#bcd0ea", "accent": "#2c3e74", "description": "An ice-blue shirt with a navy tie, thick enough for a cold classroom." },
     { "id": "night_class_shirt", "name": "Night Class Shirt", "slot": "Top", "price": 3400, "tie": true, "color": "#444656", "accent": "#e0b448", "description": "A charcoal shirt with a golden tie, for whoever studies by lamplight." },
     { "id": "exam_day_shirt", "name": "Exam Day Shirt", "slot": "Top", "price": 3400, "tie": true, "color": "#d2c2e8", "accent": "#66347c", "description": "A lilac shirt with a plum tie. Said to be worth two marks." }
@@ -463,8 +459,8 @@
     "megamart_wear": [ "lagoon_sun_hat", "hibiscus_sun_hat", "reef_visor", "sunset_visor", "ring_bandana", "palm_bandana", "surfline_tee", "mango_tee", "plumeria_tee", "royal_tee", "lagoon_shorts", "sand_shorts", "coral_shorts", "hibiscus_skirt", "lagoon_skirt", "palm_sandals", "reef_sneakers", "beach_backpack" ],
     "clothier": [ "camp_headband", "survey_headband", "crimson_headband", "reed_wide_hat", "sedge_wide_hat", "indigo_kerchief", "ochre_kerchief", "field_shirt", "indigo_shirt", "field_trousers", "indigo_trousers_hisui", "madder_skirt", "straw_sandals", "bundle_wrap" ],
     // The open lands' (plan 47 · WD7c): Motostoke Outfitters and Mesagoza's boutique by the plaza
-    "motostoke": [ "fell_beanie", "boiler_beanie", "fog_beanie", "derby_cap", "turf_kit_tee", "tide_kit_tee", "furnace_kit_tee", "toadstool_kit_tee", "away_kit_tee", "cable_jumper", "heather_jumper", "tweed_trousers", "works_trousers", "claret_skirt", "pitch_shorts", "terrace_trainers", "cobble_brogues", "challenge_backpack" ],
-    "mesagoza": [ "campo_hat", "plaza_hat", "vineyard_hat", "orange_grove_cap", "azulejo_tee", "terracotta_tee", "olive_tee", "siesta_tee", "saffron_shirt", "courtyard_shirt", "plaza_trousers", "study_trousers", "geranium_skirt", "picnic_shorts", "rope_espadrilles", "arcade_loafers", "stairway_sneakers", "student_backpack" ]
+    "motostoke": [ "fell_beanie", "boiler_beanie", "fog_beanie", "derby_cap", "turf_kit_tee", "tide_kit_tee", "furnace_kit_tee", "toadstool_kit_tee", "away_kit_tee", "cable_jumper", "heather_jumper", "tweed_trousers", "works_trousers", "claret_skirt", "pitch_shorts", "terrace_trainers", "cobble_brogues", "challenge_backpack", "herringbone_cap", "peat_cap", "moorland_cap", "oxblood_cap", "harbour_cap", "oatmeal_cap" ],
+    "mesagoza": [ "campo_hat", "plaza_hat", "vineyard_hat", "orange_grove_cap", "azulejo_tee", "terracotta_tee", "olive_tee", "siesta_tee", "saffron_shirt", "courtyard_shirt", "plaza_trousers", "study_trousers", "geranium_skirt", "picnic_shorts", "rope_espadrilles", "arcade_loafers", "stairway_sneakers", "student_backpack", "spring_term_shirt", "summer_term_shirt", "autumn_term_shirt", "winter_term_shirt", "night_class_shirt", "exam_day_shirt" ]
   },
   // Where each boutique's garments are said to come from at home (plan 47 · WD7a): the home wardrobe's headings, in
   // this order. A garment in several is under the first; a dyed one follows its plain one; a found one is "found"

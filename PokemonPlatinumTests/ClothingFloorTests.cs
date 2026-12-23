@@ -89,8 +89,8 @@ public class ClothingFloorTests
     [InlineData("lumiose_couture", 19)]
     [InlineData("megamart_wear", 18)]
     [InlineData("clothier", 14)]
-    [InlineData("motostoke", 18)]
-    [InlineData("mesagoza", 18)]
+    [InlineData("motostoke", 24)]
+    [InlineData("mesagoza", 24)]
     public void AFloorSellsItsOwnRowsOfTodaysShapes(string floor, int rows)
     {
         var stock = ClothingDatabase.Stock(floor);
@@ -101,34 +101,6 @@ public class ClothingFloorTests
         // Sold on this floor alone
         foreach (var (other, ids) in ClothingDatabase.Boutiques)
             if (other != floor) Assert.Empty(ids.Intersect(stock.Select(g => g.Id)));
-    }
-
-    /// <summary>
-    /// The two regional shapes wait for the user's look at their boards (plan 47 · WD7c, second sitting): six of each are
-    /// known by id, and nothing sells, gives, finds or offers one until then.
-    /// </summary>
-    [Fact]
-    public void TheRegionalShapesWaitForTheUsersWord()
-    {
-        var proposed = ClothingDatabase.Proposed;
-        Assert.Equal(6, proposed.Count(g => g.Hat == "FlatCap"));
-        Assert.Equal(6, proposed.Count(g => g.Tie));
-        Assert.Equal(12, proposed.Count);
-        Assert.Single(proposed, g => g.ShortSleeves);
-        var ids = proposed.Select(g => g.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        Assert.DoesNotContain(ClothingDatabase.All, g => ids.Contains(g.Id));
-        Assert.Empty(ClothingDatabase.Boutiques.Values.SelectMany(b => b).Intersect(ids));
-        Assert.Empty(ClothingDatabase.Sets.SelectMany(s => s.Garments).Intersect(ids));
-        Assert.Empty(Handed().Select(h => h.Garment).Intersect(ids));
-        Assert.Empty(proposed.Select(g => g.Name).Intersect(ClothingDatabase.All.Select(g => g.Name)));
-        Assert.All(proposed, g =>
-        {
-            Assert.Same(g, ClothingDatabase.Get(g.Id));
-            Assert.Null(ClothingDatabase.HomeOf(g.Id));
-            Assert.False(g.Coat || g.Scarf || g.Stripes, g.Id);
-        });
-        // A dyed one keeps its tie
-        Assert.True(ClothingDatabase.Get(ClothingDatabase.DyedId("spring_term_shirt", "plum"))!.Tie);
     }
 
     [Fact]
