@@ -14719,6 +14719,8 @@ Sword and Shield's shape and **decided here, for the user to confirm**:
   forty-seven, those not kept yet first. Each is kept once until all have been.
 - **Dynite Ore**: two pieces for each raid won and four more for the legend, twelve a way down, spent at the trader inside on the
   stones the tundra's evolutions ask for, Max Mushrooms, a Bottle Cap, an Ability Capsule and the **Ability Patch** (sixty). The prices are ours.
+- **A randomised run changes nothing here**, as it changes no den's raid: what the lair lends and holds is the lair's, and the one kept is
+  the one that was caught. A crossed game meets the lair at its own levels, and maps the level of the one kept as a gift's is.
 - **Nothing of a way down is saved.** The game can't be saved on it, and closed on it the player wakes before the desk with nothing changed.
 
 ## Galar's and Paldea's first towns made fuller (2026-12-19)

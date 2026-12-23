@@ -387,5 +387,5 @@ In a worktree beside three other agents (nothing was timed). The rulings' "The C
 
 **Owed**: the tundra's own songs (Freezington, the wilds, the temples, the legends' battles: Galar's stand in, the temples on the Darkest Day's);
 the voices designed by ear (Calyrex's above all); the Galarian Star Tournament; the bot's way and `profile` in the tundra; species of ours in its
-zones; the temples' doors drawn open and the wooden king drawn with his crown (both are told, and drawn as they were); the birds truly roaming; falls counted over a whole
+zones; the temples' doors drawn open and the wooden king drawn with his crown (both are told, and drawn as they were), and the two strips of turned earth drawn at all; the birds truly roaming; falls counted over a whole
 adventure, and the lair's berries and hikers on the way.

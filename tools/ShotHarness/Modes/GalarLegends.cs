@@ -31,6 +31,8 @@ partial class Harness
             game.Party.Add(new Pokemon(PokemonDatabase.Get("Cinderace")!, 90));
             Frames(10);
             game.Story.Set("GalarHallOfFame");
+            // (a Champion's eight badges: with none, everything here is over a ball's reach, Models/CatchLimits.cs)
+            foreach (string badge in new[] { "Grass", "Water", "Fire", "Fighting", "Fairy", "Rock", "Dark", "Dragon" }) game.Story.GiveBadge(RegionDatabase.Galar, badge);
             game.Story.SetVar("VAR_GALAR_VERSION", 1);
             game.Story.SetVar("VAR_GALAR_TUNDRA", 3);
             game.Story.SetVar("VAR_GALAR_CALYREX", king);
@@ -94,6 +96,39 @@ partial class Harness
             if (!engine.ScriptRunning) Console.WriteLine($"  !! {trigger}: the scene never began");
         }
 
+        // Whatever is said and asked read on (every question's first answer) until a battle begins, or the script has ended
+        bool IntoBattle()
+        {
+            for (int n = 0; n < 900 && game.State != GameState.Battle && (n < 10 || engine.ScriptRunning); n++)
+            {
+                Frames(8);
+                InputManager.Feed(ActionFrame.Press(GameAction.Confirm));
+                Frames(1);
+                InputManager.Feed(null);
+            }
+            if (game.State == GameState.Battle) { Skip(1.5); return true; }
+            return false;
+        }
+        // The battle under way played to its end by the game's own rules: a ball at its first menu, or the move the engine suggests
+        void PlayOut(string? ball)
+        {
+            var fight = game.Battle!;
+            for (int guard = 0; guard < 500 && !fight.IsBattleOver; guard++)
+            {
+                if (fight.HUD.MenuState == PokemonPlatinumEngine.Battle.BattleMenuState.Main)
+                {
+                    if (ball != null) fight.UseBagItem(ball);
+                    else { fight.SelectMainMenuOption(0); fight.SelectMove(Math.Max(0, fight.Suggest())); }
+                }
+                if (fight.HUD.MenuState == PokemonPlatinumEngine.Battle.BattleMenuState.SelectTarget) fight.SelectTarget(0);
+                else if (fight.HUD.MenuState != PokemonPlatinumEngine.Battle.BattleMenuState.Main) Confirm(fight);
+                Skip(0.5);
+            }
+            Console.WriteLine($"  the battle ended {fight.Result} on turn {fight.Core.Turn}");
+            for (int f = 0; f < 900 && game.State == GameState.Battle; f++) Frames(1);
+            Frames(30);
+        }
+
         Begin();
         Room("gu00_rock_peak_ruins", "RockPeakRuins", 6, 9, Direction.Up, "FLAG_GALAR_REGIROCK_WAITS");
         Room("gu01_iceberg_ruins", "IcebergRuins", 6, 9, Direction.Up, "FLAG_GALAR_REGICE_WAITS");
@@ -103,7 +138,7 @@ partial class Harness
 
         See(tundra, "gu10_calyrex_in_the_square", "calyrex_square", 6, "FLAG_GALAR_CALYREX_IN_SQUARE");
         See(tundra, "gu11_glastrier_in_the_square", "glastrier_square", 9, "FLAG_GALAR_GLASTRIER_IN_SQUARE");
-        See(tundra, "gu12_glastrier_in_its_field", "glastrier_field", 9, "FLAG_GALAR_GLASTRIER_IN_FIELD");
+        See(tundra, "gu12_glastrier_in_its_field", "glastrier_field", 5, "FLAG_GALAR_GLASTRIER_IN_FIELD");
         See(tundra, "gu13_spectrier_by_the_wall", "spectrier_field", 9, "FLAG_GALAR_SPECTRIER_IN_FIELD");
         See(tundra, "gu14_the_ice_rider", "ice_rider_shrine", 9, "FLAG_GALAR_ICE_RIDER_AT_SHRINE");
         game.Story.Unset("FLAG_GALAR_ICE_RIDER_AT_SHRINE");
@@ -129,6 +164,16 @@ partial class Harness
             game.Story.Set("FLAG_GALAR_CALYREX_AT_SHRINE");
             Onto("the_empty_seat", "crown_shrine");
             Read("gu41_the_kings_ride", 6);
+            game.Bag.AddItem(ItemDatabase.Get("Master Ball")!, 1);
+            if (IntoBattle())
+            {
+                Shot("gu42_the_kings_battle");
+                PlayOut("Master Ball");
+                IntoBattle();
+                var king = System.Linq.Enumerable.FirstOrDefault(game.Party.Members, p => p.Species.Name == "Calyrex");
+                Console.WriteLine($"  gu42: count {game.Story.Var("VAR_GALAR_CALYREX")}, caught {king?.Form} with {king?.FusedWith?.Species.Name} level {king?.FusedWith?.Level} in it, knowing {(king == null ? "" : string.Join(", ", System.Linq.Enumerable.Select(king.Moves, m => m.Name)))}");
+            }
+            else Console.WriteLine("  !! gu42: no battle began");
         }
         if (Wanted("gu50_an_adventure"))
         {
@@ -156,6 +201,19 @@ partial class Harness
             var core = game.Battle!.Core;
             Console.WriteLine($"  gu51: {core.PlayerSlots[0].Pokemon!.Species.Name} and {string.Join(", ", System.Linq.Enumerable.Select(core.Raid!.Allies, a => a.Name + "'s " + a.Party.Members[0].Species.Name))} against "
                 + $"{core.EnemySlots[0].Pokemon!.Species.Name} {core.EnemySlots[0].Pokemon!.CurrentHP}/{core.EnemySlots[0].Pokemon!.MaxHP}, the player's own team {game.Party.Count}");
+            PlayOut(null);
+            for (int f = 0; f < 600 && game.State != GameState.Dialogue; f++) Frames(1);
+            Frames(120);
+            Shot("gu52_after_the_raid");
+            Console.WriteLine($"  gu52: {game.Dialogue.CurrentLine} (the one lent has {core.PlayerSlots[0].Pokemon!.CurrentHP}/{core.PlayerSlots[0].Pokemon!.MaxHP}, falls {core.RaidFalls})");
+            // (the way down read on: the next den's raid, begun with what the first left)
+            if (IntoBattle())
+            {
+                for (int n = 0; n < 200 && game.Battle!.HUD.MenuState != PokemonPlatinumEngine.Battle.BattleMenuState.Main; n++) { game.Battle.ConfirmMessage(); Skip(0.6); }
+                Shot("gu53_the_second_den");
+                Console.WriteLine($"  gu53: {game.Battle!.Core.PlayerSlots[0].Pokemon!.Species.Name} {game.Battle.Core.PlayerSlots[0].Pokemon!.CurrentHP}/{game.Battle.Core.PlayerSlots[0].Pokemon!.MaxHP} against {game.Battle.Core.EnemySlots[0].Pokemon!.Species.Name}");
+            }
+            else Console.WriteLine($"  gu53: the way down is over, {game.Story.Var("VAR_GALAR_DYNITE")} Dynite Ore");
         }
         game.OpenWeather = null;
     }
