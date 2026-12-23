@@ -16,7 +16,7 @@ partial class Harness
     /// place of the valley by day (<c>pk10</c> to <c>pk34</c>), four places at dusk and after dark (<c>pk4*</c>), the rooms
     /// (<c>pk50</c> to <c>pk52</c>), the first chapter's scenes at their lines (<c>pk60</c>, <c>pk61</c>), and the tale's (plan 34 · PD10,
     /// its second session: <c>pk70</c> to <c>pk79</c>, each walked into from beside its trigger, the wild battles at their menus), what
-    /// Carmine lends to wear (<c>pk80</c>), the festival's berries (<c>pk81</c>) and the maps and the Pokédex (<c>pk90</c> on).
+    /// Carmine lends to wear (<c>pk80</c>), the festival's berries (<c>pk81</c>), its crystals (<c>pk82</c>), the paddies (<c>pk83</c>) and the maps and the Pokédex (<c>pk90</c> on).
     /// </summary>
     void PaldeaKitakami()
     {
@@ -164,15 +164,21 @@ partial class Harness
     /// <summary>The tale's scenes, each in a game of its own at its count: the player put down beside the trigger, walked into it by the stick, and every line shot.</summary>
     void KitakamiTale(OpenMap valley)
     {
-        void Scene(string shot, int count, string[] flags, double x, double z, double yaw, int lines, bool battle = false, double top = 200, TimeOfDay hour = TimeOfDay.Day)
+        // A game of its own, with nothing left of the scene before it
+        void Afresh()
         {
-            if (!Wanted(shot)) return;
             engine.StartNewGame();
             game.State = GameState.Overworld;
             game.Dialogue.Close();
             game.Party.Clear();
             game.Party.Add(new Pokemon(PokemonDatabase.Get("Skeledirge")!, 78));
             Frames(10);
+        }
+
+        void Scene(string shot, int count, string[] flags, double x, double z, double yaw, int lines, bool battle = false, double top = 200, TimeOfDay hour = TimeOfDay.Day)
+        {
+            if (!Wanted(shot)) return;
+            Afresh();
             engine.Settings.TimeOfDay = hour;
             engine.ApplySettings(window: false);
             game.OpenWeather = FieldWeather.Clear;
@@ -233,6 +239,7 @@ partial class Harness
         engine.ApplySettings(window: false);
         if (Wanted("pk78b_ogerpon"))
         {
+            Afresh();
             game.Story.Set("FLAG_PALDEA_OGRE_HOME");
             game.Story.Unset("FLAG_PALDEA_FRIENDS_AT_DEN");
             game.Story.SetVar("VAR_PALDEA_KITAKAMI", 15);
@@ -243,6 +250,7 @@ partial class Harness
         }
         if (Wanted("pk80_festival_clothes"))
         {
+            Afresh();
             foreach (string flag in met) game.Story.Set(flag);
             foreach (string id in new[] { "masks_jacket", "masks_headband" }) game.Wardrobe.Give(id);
             var before = PlayerIdentity.Outfit;
@@ -256,6 +264,58 @@ partial class Harness
             PlayerIdentity.SetOutfit(before);
             engine.Settings.TimeOfDay = TimeOfDay.Day;
             engine.ApplySettings(window: false);
+        }
+        // The stall's berries: the stallkeeper spoken to, yes, and the game on its screen
+        if (Wanted("pk81_berries"))
+        {
+            Afresh();
+            foreach (string flag in met) game.Story.Set(flag);
+            if (DryGroundNear(valley, 116.7, 30.2, 200, -20) is { } at) PutInLab(valley, at, 180, 180);
+            game.LocationSign.Hide();
+            Frames(40);
+            for (int f = 0; f < 900 && game.State != GameState.Ride; f++)
+            {
+                if (f % 30 == 29) InputManager.Feed(ActionFrame.Press(GameAction.Confirm));
+                Frames(1);
+                InputManager.Feed(null);
+            }
+            if (game.State != GameState.Ride) Console.WriteLine($"  !! pk81: no game, {game.State}");
+            if (game.State == GameState.Ride)
+            {
+                Frames(60);
+                Shot("pk81_berries_briefing");
+                game.RideScreen.Confirm();
+                Frames(4);
+                game.RideScreen.PlayLink(240, e => e.Autopilot(0.9f));
+                Frames(1);
+                Shot("pk81_berries_play");
+            }
+        }
+        // The valley's four crystals on a day each is lit, and the paddies with whoever lives in them
+        foreach (var crystal in Raids.Paldea.Dens.Where(c => c.Id.StartsWith("kitakami_", StringComparison.Ordinal)))
+        {
+            string shot = "pk82_crystal_" + crystal.Id;
+            if (!Wanted(shot)) continue;
+            Afresh();
+            game.Story.Set("PaldeaHallOfFame");
+            int stars = Raids.TeraMostStarsOf(game.Story);
+            uint day = game.Flow.Encounters.DailyNumber;
+            for (uint d = 0; d < 60; d++)
+                if (Raids.CrystalStandsUpTo(crystal, day + d, 1, stars, false)) { game.Flow.Encounters.DailyNumber = day + d; break; }
+            var spot = valley.Triggers.First(t => t.Name == "crystal_" + crystal.Id).Shape.Base;
+            if (DryGroundNear(valley, spot.X / 1000.0, spot.Z / 1000.0 + 8, 200, -20) is { } at) PutInLab(valley, at, 180, 180);
+            game.LocationSign.Hide();
+            Frames(60);
+            Shot(shot);
+        }
+        if (Wanted("pk83_paddies"))
+        {
+            Afresh();
+            if (DryGroundNear(valley, -112, 53, 200, -20) is { } at) PutInLab(valley, at, 270, 270);
+            Skip(20);
+            game.LocationSign.Hide();
+            Frames(10);
+            Shot("pk83_paddies");
         }
     }
 

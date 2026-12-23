@@ -206,6 +206,12 @@ public class KitakamiStoryTests
         Assert.DoesNotContain(g.Cross("TheBear", time: TimeOfDay.Day).Log, l => l.StartsWith("wildbattle", StringComparison.Ordinal));
         Assert.Contains(g.Cross("TheBear", time: TimeOfDay.Night).Log, l => l.StartsWith("wildbattle Ursaluna", StringComparison.Ordinal));
         Assert.DoesNotContain(g.Cross("TheBear", time: TimeOfDay.Night).Log, l => l.StartsWith("wildbattle", StringComparison.Ordinal));
+        Assert.DoesNotContain("moon_bear", g.There());
+        // A battle lost ends the script, and leaves no bear on the path
+        g.Story.Unset("FLAG_DAILY_PALDEA_BLOODMOON");
+        g.Cross("TheBear", wild: BattleOutcome.Lost, time: TimeOfDay.Night);
+        Assert.DoesNotContain("moon_bear", g.There());
+        Assert.Equal(4, g.Story.Var("VAR_PALDEA_BLOODMOON"));
         g.Story.Unset("FLAG_DAILY_PALDEA_BLOODMOON");
         g.Cross("TheBear", wild: BattleOutcome.Caught, time: TimeOfDay.Night);
         Assert.Equal(5, g.Story.Var("VAR_PALDEA_BLOODMOON"));

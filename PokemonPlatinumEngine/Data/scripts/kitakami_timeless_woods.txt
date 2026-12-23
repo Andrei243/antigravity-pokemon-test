@@ -69,9 +69,10 @@ script TheBear
   letterbox off
   camera release 0.5
   setflag FLAG_DAILY_PALDEA_BLOODMOON
-  wildbattle "Ursaluna-Bloodmoon" 70
+  # (off the path before the battle, since a battle lost ends the script)
   hide moon_bear
   clearflag FLAG_PALDEA_BLOODMOON_OUT
+  wildbattle "Ursaluna-Bloodmoon" 70
   if result == 3 goto Caught
   text "The red went out of the fog. It will be back another night."
   endscene
