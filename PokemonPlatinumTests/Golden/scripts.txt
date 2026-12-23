@@ -2431,6 +2431,28 @@ way 1, from answer 1
   Crasher Wake> "He'll douse every fire and wash you away! Crash! Crash! ...But lightning, he'd rather not say!" Thank you, thank you.
   ? What is there for a Trainer to do in a place like this? As far as I can see, nothing but battle! Well? = No
   + FLAG_MAP_LOCAL_BATTLEGROUND_DECLINED_WAKE
+=== Blueberry_EntranceHall.Cyrano
+from Cyrano at 11,8 of Blueberry_EntranceHall
+way -
+  Cyrano> Lacey has gone on ahead to the Terarium. Take the lift at the end of the hall. I'd hurry. She has a pointer.
+=== Blueberry_EntranceHall.FlightHome
+from Attendant at 13,10 of Blueberry_EntranceHall
+way 0
+  Attendant> Up the lift and home to Mesagoza?
+  ? Up the lift and home to Mesagoza? = Yes
+  * warp Mesagoza_AcademyHall 7 10
+way 1, from answer 1
+  Attendant> Very sensible. It's raining up there.
+  ? Up the lift and home to Mesagoza? = No
+=== Blueberry_LeagueClub.Carmine
+from Carmine at 9,6 of Blueberry_LeagueClub
+way -
+  Carmine> The savanna, the island, the mesa, the snow. Go on! I'll stay here and glare at his chair.
+=== Blueberry_LeagueClub.TheChair
+from the tile read at 11,7 of Blueberry_LeagueClub
+from the tile read at 11,8 of Blueberry_LeagueClub
+way -
+  > A big swivel chair with a cushion the shape of nobody. A notebook lies open on it: battles, in small, careful, tired handwriting.
 === BlushMountain_PowerPlant.Chief
 from Plant Chief at 8,4 of BlushMountain_PowerPlant
 way -
@@ -8173,6 +8195,33 @@ way -
 from Tournament Desk at 13,9 of Mesagoza_AcademyHall
 way -
   Receptionist> The Academy Ace Tournament is for students who've finished their treasure hunt. Come back once yours is done!
+=== Mesagoza_AcademyHall.BlueberryDirector
+from Cyrano at 5,10 of Mesagoza_AcademyHall
+way 0
+  Cyrano> Now, let me see. Walks in as though the building belonged to nobody in particular. A bag full of sand. You'll be Lucas!
+  Cyrano> I'm Cyrano, the director of Blueberry Academy. We're Briar's school, and we're at the bottom of the sea. On purpose, I should add.
+  Cyrano> She sent me your account of the Kitakami tale. I read it twice. The second time I missed my flight.
+  Cyrano> I've come to ask you to be our exchange student. We battle two against two, we've a country under a glass roof, and the canteen is improving.
+  Cyrano> Go to Blueberry Academy as an exchange student?
+  Cyrano> Splendid! Clavell will be sorry. I shall tell him over my shoulder.
+  > A flight over the sea, a landing on it, and a lift that goes down for longer than a lift should...
+  ? Go to Blueberry Academy as an exchange student? = Yes
+  * warp Blueberry_EntranceHall 8 11
+  + FLAG_PALDEA_BB_LACEY_IN_HALL
+  + FLAG_PALDEA_BLUEBERRY_INVITED
+  = VAR_PALDEA_BLUEBERRY 0 -> 1
+way 1, from answer 1
+  Cyrano> Take your time. I shall be admiring your staircase. We've only the one lift, and nobody has ever admired it.
+  ? Go to Blueberry Academy as an exchange student? = No
+=== Mesagoza_AcademyHall.BlueberryFlight
+from Attendant at 5,10 of Mesagoza_AcademyHall
+way 0
+  Attendant> The next flight to Blueberry Academy is whenever you say so. Shall we?
+  ? The next flight to Blueberry Academy is whenever you say so. Shall we? = Yes
+  * warp Blueberry_EntranceHall 8 11
+way 1, from answer 1
+  Attendant> Then the sea will wait. It's good at it.
+  ? The next flight to Blueberry Academy is whenever you say so. Shall we? = No
 === Mesagoza_AcademyHall.Clavell
 from Director Clavell at 7,4 of Mesagoza_AcademyHall
 way -
@@ -17519,6 +17568,9 @@ way -
   * fade out
   * fanfare FanfareHeal
   * fade in
+=== common.BlueberryFour
+from a trainer with lines of their own
+way -
 === common.Bookshelf
 from a trainer with lines of their own
 way -

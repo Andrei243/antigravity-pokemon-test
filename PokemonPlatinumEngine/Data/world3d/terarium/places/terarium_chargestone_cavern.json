@@ -1,0 +1,39 @@
+{
+  // Chargestone Cavern (plan 34 · PD11): the way under the north ridge from the canyon to the snow, its blue stones full of electricity. Our own
+  // place under the original's name.
+  "markers": [
+    { "name": "chargestone_hall", "at": [0, 12.4, -114], "yaw": 90 }
+  ],
+  "solids": [
+    { "name": "a charged stone of the hall 1", "min": [-6.8, 12.4, -120.8], "max": [-5.2, 14.2, -119.2] },
+    { "name": "a charged stone of the hall 2", "min": [6.3, 12.4, -120.2], "max": [7.7, 14.2, -118.8] }
+  ],
+  "monuments": [
+    { "name": "a charged stone of the hall 1", "kind": "chargedStone", "min": [-7.2, 12.4, -121.2], "max": [-4.8, 15.6, -118.8] },
+    { "name": "a charged stone of the hall 2", "kind": "chargedStone", "min": [6, 12.4, -120.5], "max": [8, 14.8, -118.5] },
+    { "name": "a charged stone of the hall 3", "kind": "chargedStone", "min": [-16.1, 12.4, -118.2], "max": [-14.9, 13.8, -117] },
+    { "name": "a charged stone of the hall 4", "kind": "chargedStone", "min": [13.9, 12.4, -117.4], "max": [15.1, 14, -116.2] }
+  ],
+  "zones": [
+    {
+      "name": "chargestone_cavern",
+      "polygon": [[-14, -118], [-9, -122], [9, -122], [14, -117], [9, -108.5], [-9, -108.5]],
+      "minY": 10,
+      "maxY": 16,
+      "slots": [
+        { "species": "Joltik", "minLevel": 66, "maxLevel": 68, "weight": 18 },
+        { "species": "Galvantula", "minLevel": 69, "maxLevel": 71, "weight": 5 },
+        { "species": "Tynamo", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Eelektrik", "minLevel": 69, "maxLevel": 71, "weight": 5 },
+        { "species": "Magnemite", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Graveler-Alola", "minLevel": 68, "maxLevel": 70, "weight": 8 },
+        { "species": "Metang", "minLevel": 69, "maxLevel": 71, "weight": 3 }
+      ],
+      "density": 8,
+      "cap": 4
+    }
+  ],
+  "people": [
+    { "name": "terarium_dario", "at": [3, 12.4, -110.4], "yaw": 350, "trainer": "paldea_bb_student_dario", "lines": ["Touch the big stone first! It makes your hair stand up. Now, where was I? Battling!", "My hair's gone flat. That's how you know I lost."], "sight": { "length": 8, "angle": 50 } }
+  ]
+}

@@ -39,6 +39,8 @@ partial class Harness
 
         // PALDEA_ONLY=postgame: after the Hall of Fame (plan 34 · PD9) alone
         if (Environment.GetEnvironmentVariable("PALDEA_ONLY") == "postgame") { PaldeaPostgame(paldea); return; }
+        // PALDEA_ONLY=terarium: Blueberry Academy and its dome (plan 34 · PD11) alone
+        if (Environment.GetEnvironmentVariable("PALDEA_ONLY") == "terarium") { PaldeaTerarium(); return; }
         // PALDEA_ONLY=kitakami: the Teal Mask's valley (plan 34 · PD10) alone
         if (Environment.GetEnvironmentVariable("PALDEA_ONLY") == "kitakami") { PaldeaKitakami(); return; }
 

@@ -1,0 +1,71 @@
+# Blueberry Academy's entrance hall (plan 34 · PD11), on the sea's floor under the lift: the director's welcome and Lacey's
+# first battle, two against two; the infirmary's counter, the school shop, the ways to the classroom and the League's club
+# room, and the lift out into the Terarium. VAR_PALDEA_BLUEBERRY is terarium_central_plaza.txt's count. Our own lines on the
+# beats of the Indigo Disk as they are publicly described (docs/mechanics/rulings.md, "The Terarium").
+
+
+script OnEnter
+  if var VAR_PALDEA_BLUEBERRY == 1 goto Welcome
+  end
+label Welcome
+  scene "Welcome under the sea"
+  show lacey_hall
+  face cyrano_hall player
+  speaker "Cyrano"
+  say "Here we are! Do swallow, it helps the ears. Welcome to Blueberry Academy."
+  say "There's a mile of sea over your head and not a drop of it in here. I'm told that's the important part."
+  face lacey_hall player
+  speaker "Lacey"
+  say "Director! You said four o'clock. It's six minutes past. I've had the welcome speech ready since lunch."
+  speaker "Cyrano"
+  say "This is Lacey, one of our Elite Four. She'll show you round. She's extremely thorough."
+  speaker "Lacey"
+  say "Rule number one: here, a battle is two against two. Always. One Pokémon by itself is only half a thought."
+  say "The best way to learn it is to do it. Two of yours, two of mine. Ready? Of course you are."
+  battle lacey_hall as "paldea_lacey_1" canlose
+  speaker "Lacey"
+  if lost goto LaceyWon
+  say "Oh! Correct. Completely correct. That doesn't happen to me on a first day."
+  goto Told
+label LaceyWon
+  say "Not bad! You were still thinking about them one at a time. It'll come. It came to me on a Tuesday."
+label Told
+  heal
+  say "Now, the part everybody's here for. Up the lift, straight ahead, and don't touch the mast. I'll go first!"
+  hide lacey_hall
+  clearflag FLAG_PALDEA_BB_LACEY_IN_HALL
+  setflag FLAG_PALDEA_BB_LACEY_IN_PLAZA
+  setvar VAR_PALDEA_BLUEBERRY 2
+  endscene
+  end
+
+
+script Cyrano
+  face cyrano_hall player
+  speaker "Cyrano"
+  if var VAR_PALDEA_BLUEBERRY >= 6 goto Match
+  if var VAR_PALDEA_BLUEBERRY >= 4 goto League
+  if var VAR_PALDEA_BLUEBERRY >= 3 goto Club
+  say "Lacey has gone on ahead to the Terarium. Take the lift at the end of the hall. I'd hurry. She has a pointer."
+  end
+label Club
+  say "Everyone who battles here ends up in the League's club room sooner or later. It's the door on the right. Mind the cushions."
+  end
+label League
+  say "The BB League! In my day we had a tennis court. Four of the Elite Four, in any order you like, each with a trial of their own making."
+  end
+label Match
+  say "A challenger for the Champion, and it's my exchange student! I have to book the hall, warn the canteen and find my good tie."
+  say "I'll send for you when it's all arranged. Do go on enjoying the savanna meanwhile."
+  end
+
+
+script FlightHome
+  speaker blueberry_attendant "Attendant"
+  ask "Up the lift and home to Mesagoza?"
+  if no goto Later
+  warp "Mesagoza_AcademyHall" 7 10 up
+  end
+label Later
+  say "Very sensible. It's raining up there."
+  end

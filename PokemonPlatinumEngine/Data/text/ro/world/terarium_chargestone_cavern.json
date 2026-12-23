@@ -1,0 +1,33 @@
+{
+  "people": {
+    "terarium_dario": {
+      "dialog": {
+        "en": [
+          "Touch the big stone first! It makes your hair stand up. Now, where was I? Battling!",
+          "My hair's gone flat. That's how you know I lost."
+        ],
+        "text": [
+          "Atinge întâi piatra mare! Ți se ridică părul măciucă. Unde rămăsesem? La luptă!",
+          "Mi s-a lăsat părul. Așa se vede că am pierdut."
+        ]
+      },
+      "before": {
+        "en": [
+          "Touch the big stone first! It makes your hair stand up. Now, where was I? Battling!"
+        ],
+        "text": [
+          "Atinge întâi piatra mare! Ți se ridică părul măciucă. Unde rămăsesem? La luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "My hair's gone flat. That's how you know I lost."
+        ],
+        "text": [
+          "Mi s-a lăsat părul. Așa se vede că am pierdut."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

@@ -184,6 +184,27 @@
       "facing": "Left",
       "script": "TripDriver",
       "shownBy": "FLAG_PALDEA_KITAKAMI_TRIP"
+    },
+    {
+      "id": "blueberry_director",
+      "name": "Cyrano",
+      "npcType": "cyrano",
+      "x": 5,
+      "y": 10,
+      "facing": "Up",
+      "script": "BlueberryDirector",
+      "hiddenBy": "FLAG_PALDEA_BLUEBERRY_INVITED",
+      "shownBy": "FLAG_PALDEA_OGERPON_CAUGHT"
+    },
+    {
+      "id": "blueberry_attendant",
+      "name": "Attendant",
+      "npcType": "receptionist",
+      "x": 5,
+      "y": 10,
+      "facing": "Up",
+      "script": "BlueberryFlight",
+      "shownBy": "FLAG_PALDEA_BLUEBERRY_INVITED"
     }
   ],
   "wildEncounters": []

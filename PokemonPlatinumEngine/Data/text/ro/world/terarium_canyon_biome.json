@@ -1,0 +1,117 @@
+{
+  "people": {
+    "amarys_court": {
+      "name": {
+        "en": [
+          "Amarys"
+        ],
+        "text": [
+          "Amarys"
+        ]
+      }
+    },
+    "terarium_rudo": {
+      "dialog": {
+        "en": [
+          "These walls echo. When I win, I win four times!",
+          "Lost... lost... lost... I hate this canyon."
+        ],
+        "text": [
+          "Pereții ăștia au ecou. Când câștig, câștig de patru ori!",
+          "Am pierdut... pierdut... pierdut... Nu suport canionul ăsta."
+        ]
+      },
+      "before": {
+        "en": [
+          "These walls echo. When I win, I win four times!"
+        ],
+        "text": [
+          "Pereții ăștia au ecou. Când câștig, câștig de patru ori!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Lost... lost... lost... I hate this canyon."
+        ],
+        "text": [
+          "Am pierdut... pierdut... pierdut... Nu suport canionul ăsta."
+        ]
+      }
+    },
+    "terarium_petra": {
+      "dialog": {
+        "en": [
+          "I'm cataloguing every stone on this floor. You're standing on forty-one!",
+          "Forty-one was a good stone."
+        ],
+        "text": [
+          "Fac catalogul tuturor pietrelor de aici. Ai călcat pe patruzeci și unu!",
+          "Patruzeci și unu era o piatră bună."
+        ]
+      },
+      "before": {
+        "en": [
+          "I'm cataloguing every stone on this floor. You're standing on forty-one!"
+        ],
+        "text": [
+          "Fac catalogul tuturor pietrelor de aici. Ai călcat pe patruzeci și unu!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Forty-one was a good stone."
+        ],
+        "text": [
+          "Patruzeci și unu era o piatră bună."
+        ]
+      }
+    },
+    "terarium_sami": {
+      "dialog": {
+        "en": [
+          "Everyone's out of breath by the time they get to me. It's a strategy!",
+          "You didn't even breathe hard! Who are you?"
+        ],
+        "text": [
+          "Toți ajung la mine cu sufletul la gură. E o strategie!",
+          "Nici măcar n-ai gâfâit! Cine ești?"
+        ]
+      },
+      "before": {
+        "en": [
+          "Everyone's out of breath by the time they get to me. It's a strategy!"
+        ],
+        "text": [
+          "Toți ajung la mine cu sufletul la gură. E o strategie!"
+        ]
+      },
+      "after": {
+        "en": [
+          "You didn't even breathe hard! Who are you?"
+        ],
+        "text": [
+          "Nici măcar n-ai gâfâit! Cine ești?"
+        ]
+      }
+    },
+    "canyon_hiker": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumețul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The top's that way, up the ramp. The other top's over the arch. Don't look down on it. I mean, do, but not while you're walking."
+        ],
+        "text": [
+          "Vârful e încolo, pe rampă. Celălalt vârf e peste arcadă. Nu te uita de sus la el. Adică uită-te, dar nu din mers."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

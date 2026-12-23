@@ -14569,6 +14569,46 @@ numbers. Every choice here is **decided here, for the user to confirm**:
 - **The songs**: the town's, the wilds' and the festival's are the valley's own; Infernal Pass, the Timeless Woods and the Crystal Pool keep
   Paldea's. Ogerpon and the three have had battle themes of their own since plan 05.
 
+## The Terarium (2026-12-23, plan 34 · PD11, its first session)
+
+Blueberry Academy and its dome, on the beats of Scarlet and Violet's Indigo Disk as they are publicly described, in our own words, with our
+own places, teams and numbers. Plan 34's decisions stay at their recommendations. What PD11 left open is **decided here, for the user to confirm**:
+
+- **The split.** The first session is the land, the academy and the BB League's four; the second Kieran's match, Area Zero's Underdepths,
+  Terapagos, Snacksworth's legendaries and the Blueberry Pokédex (plan 34, "PD11", has the list).
+- **Its own folder, its own bake**: `Data/world3d/terarium`, whose `world.json` names the region Paldea, as Kitakami's does. The mainland's and
+  the valley's chunks are untouched to the byte. `mount` is true: the player's Koraidon or Miraidon is ridden here.
+- **One dome, about 310 m across**, inside a white wall 40 m high that nobody climbs, with the ribs of the roof over it: a paved plaza in the middle, the
+  savanna south-east, the coast south-west, the canyon north-west and the snow north-east. The four are the original's by name and by what
+  they are, laid out our own way. A ridge parts each from the next; Chargestone Cavern and the Torchlit Labyrinth run under two of them and the other two
+  have a gap, so the whole is walked round on foot. The sky through the ribs is the sky of the hour and not the sea.
+- **When it opens.** Once Kitakami's tale is told (Ogerpon caught), as in the original, where Cyrano comes to Mesagoza's hall and asks. A game that
+  already has Ogerpon finds him there, with no story version. The flight lands in the academy's hall, with no scene between, and runs both ways from then on.
+- **Everything is two against two.** Every trainer of the academy is a double battle (`doubleBattle`), the fourteen students about the dome
+  too, by the rules of double battles as they stand; a player with one Pokémon able to fight meets what any double trainer gives them.
+- **One count**, `VAR_PALDEA_BLUEBERRY` (0 to 6, `terarium_central_plaza.txt`'s header), and one for each of the four (`VAR_PALDEA_BB_CRISPIN`,
+  `_LACEY`, `_AMARYS`, `_DRAYTON`, 99 once beaten), so they are fought in any order. The objectives (880 to 885) are read from them and none
+  is stored, since a Champion may come here with the mainland's or the valley's still to do.
+- **Lacey's first battle** may be lost; the League's are lost as anywhere and asked again, their trials kept.
+- **The trials** are ours on the original's ideas. Crispin's is three things to find in the savanna and a sandwich to eat (the original's is a
+  sandwich ordered right). Lacey's is five statements, right or wrong, all put right in one go. Amarys's is four rings gone through in her order, walked
+  or ridden, **with no clock** (the original's is flown against one). Drayton's is three of his students one after another without a rest (the
+  original also limits the team to the Terarium's Pokémon; ours doesn't). **Entering costs nothing**: the original's Blueberry Points aren't in the game yet.
+- **Kieran** is the League's Champion, and Carmine has come after him. He agrees to a match once the four are beaten, and Cyrano goes to
+  arrange it: that is where this session ends.
+- **Levels.** Wild Pokémon stand at 66 to 72, the students at 70 to 72, Drayton's three at 73 to 75, the four at 77 to 80, a step over Kitakami's. A crossed
+  game meets them at Paldea's mapped levels. The four Terastallize their last Pokémon.
+- **Wild Pokémon** are of the Blueberry Pokédex alone (a test holds every row to it), in places that suit them, with our weights and levels. **The partners of
+  every region, the paradox Pokémon, Terapagos, Pecharunt, Hydrapple and Archaludon are met nowhere yet.** The Pokédex itself is the second session's.
+- **Weather** is the academy's own doing (`calendar.json`): clear over the plaza and in the caves, mostly dry over the savanna, showers on the coast,
+  sandstorms in the canyon, snow on most days in the snow. The mast on the plaza is said to make it; nothing changes it.
+- **The academy** is three rooms: the hall (a nurse, the school's shop, a PC), a classroom and the League's club room. The hall is where a
+  white-out comes back to, Paldea's thirteenth place, and Fly lands on the plaza. The original's hall has more doors and floors.
+- **Paldea's Town Map** has the dome under Kitakami with a row of sea between them; the original draws it off another region's coast. By it the
+  Pokédex's AREA page has its Pokémon.
+- **The songs** are Paldea's own by what a place is (the academy's on the plaza, the provinces', Porto Marinada's and Glaseado's in the biomes) until
+  the second session.
+
 ## The Isle of Armor's story (2026-12-22, plan 33 · GL8, its second session)
 
 On the beats of Sword and Shield's expansion as they are publicly described, in our own words, with our own rooms, teams and

@@ -1,0 +1,135 @@
+{
+  "people": {
+    "lacey_court": {
+      "name": {
+        "en": [
+          "Lacey"
+        ],
+        "text": [
+          "Lacey"
+        ]
+      }
+    },
+    "terarium_marisol": {
+      "dialog": {
+        "en": [
+          "The tide's on a timer here. So's my patience! Battle!",
+          "Out goes the tide. Out goes me."
+        ],
+        "text": [
+          "Aici mareea merge după ceas. Și răbdarea mea! Luptă!",
+          "Se duce mareea. Mă duc și eu."
+        ]
+      },
+      "before": {
+        "en": [
+          "The tide's on a timer here. So's my patience! Battle!"
+        ],
+        "text": [
+          "Aici mareea merge după ceas. Și răbdarea mea! Luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Out goes the tide. Out goes me."
+        ],
+        "text": [
+          "Se duce mareea. Mă duc și eu."
+        ]
+      }
+    },
+    "terarium_kai": {
+      "dialog": {
+        "en": [
+          "Nobody crosses to the island dry. Metaphorically!",
+          "You're dry. You're completely dry."
+        ],
+        "text": [
+          "Nimeni nu trece pe insulă cu piciorul uscat. La figurat!",
+          "Nu te-ai udat. Nu te-ai udat deloc."
+        ]
+      },
+      "before": {
+        "en": [
+          "Nobody crosses to the island dry. Metaphorically!"
+        ],
+        "text": [
+          "Nimeni nu trece pe insulă cu piciorul uscat. La figurat!"
+        ]
+      },
+      "after": {
+        "en": [
+          "You're dry. You're completely dry."
+        ],
+        "text": [
+          "Nu te-ai udat. Nu te-ai udat deloc."
+        ]
+      }
+    },
+    "terarium_elin": {
+      "dialog": {
+        "en": [
+          "I was asleep under this palm until your bag jingled. This is on you!",
+          "Good night. I mean it this time."
+        ],
+        "text": [
+          "Dormeam sub palmierul ăsta până ți-a zornăit geanta. E vina ta!",
+          "Noapte bună. De data asta vorbesc serios."
+        ]
+      },
+      "before": {
+        "en": [
+          "I was asleep under this palm until your bag jingled. This is on you!"
+        ],
+        "text": [
+          "Dormeam sub palmierul ăsta până ți-a zornăit geanta. E vina ta!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Good night. I mean it this time."
+        ],
+        "text": [
+          "Noapte bună. De data asta vorbesc serios."
+        ]
+      }
+    },
+    "coast_swimmer": {
+      "name": {
+        "en": [
+          "Swimmer"
+        ],
+        "text": [
+          "Înotătorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Real sea on the outside, pretend sea on the inside. I've swum both. This one's warmer and has a café."
+        ],
+        "text": [
+          "Mare adevărată afară, mare de mucava înăuntru. Le-am înotat pe amândouă. Asta e mai caldă și are cafenea."
+        ]
+      }
+    },
+    "coast_slowpoke": {
+      "name": {
+        "en": [
+          "Slowpoke"
+        ],
+        "text": [
+          "Slowpoke"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Slowpoke has its tail in the water. You've time to read its whole Pokédex entry before it looks round."
+        ],
+        "text": [
+          "Slowpoke își ține coada în apă. Ai timp să-i citești tot articolul din Pokédex până întoarce capul."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

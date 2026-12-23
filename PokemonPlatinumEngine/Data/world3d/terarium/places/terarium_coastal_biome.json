@@ -1,0 +1,103 @@
+{
+  // The Coastal Biome (plan 34 · PD11): a meadow that falls to a beach and a warm lagoon, palms, and a bar of sand out to an island with
+  // Lacey's court of the BB League on it. The gap at its north-west leads into the canyon, the Torchlit Labyrinth to the savanna.
+  // Our own place. Scripts: Data/scripts/terarium_coastal_biome.txt
+  "markers": [
+    { "name": "coast_way_in", "at": [-42, 8.61, 41], "yaw": 315 },
+    { "name": "coast_beach", "at": [-61, 3.09, 61], "yaw": 315 },
+    { "name": "coast_court", "at": [-94, 4.2, 98], "yaw": 180 },
+    { "name": "coast_gap", "at": [-100, 11.31, 14], "yaw": 180 },
+    { "name": "coast_labyrinth_mouth", "at": [-27, 11.89, 78], "yaw": 270 }
+  ],
+  "solids": [
+    { "name": "a lamp of the island 1", "min": [-102.65, 4.21, 87.35], "max": [-102.35, 7.21, 87.65] },
+    { "name": "a lamp of the island 2", "min": [-85.65, 4.21, 100.35], "max": [-85.35, 7.21, 100.65] },
+    { "name": "a boat drawn up on the beach", "min": [-50.8, 3.27, 72], "max": [-49.2, 4.97, 76] },
+    { "name": "a palm 1's trunk", "min": [-54.3, 3.32, 59.7], "max": [-53.7, 5.52, 60.3] },
+    { "name": "a palm 2's trunk", "min": [-70.3, 3.19, 45.7], "max": [-69.7, 5.39, 46.3] },
+    { "name": "a palm 3's trunk", "min": [-40.3, 4.33, 81.7], "max": [-39.7, 6.53, 82.3] },
+    { "name": "a palm 4's trunk", "min": [-104.3, 4.2, 95.7], "max": [-103.7, 6.4, 96.3] },
+    { "name": "a palm 5's trunk", "min": [-84.3, 3.98, 87.7], "max": [-83.7, 6.18, 88.3] },
+    { "name": "a palm 6's trunk", "min": [-82.3, 3.28, 39.7], "max": [-81.7, 5.48, 40.3] },
+    { "name": "a palm 7's trunk", "min": [-60.3, 3.4, 51.7], "max": [-59.7, 5.6, 52.3] },
+    { "name": "a palm 8's trunk", "min": [-90.3, 4.3, 102.7], "max": [-89.7, 6.5, 103.3] }
+  ],
+  "monuments": [
+    { "name": "the island's court", "kind": "battleCourt", "min": [-101, 4.2, 86], "max": [-87, 5.4, 102] },
+    { "name": "a lamp of the island 1", "kind": "lamp", "min": [-102.9, 4.21, 87.1], "max": [-102.1, 8.01, 87.9] },
+    { "name": "a lamp of the island 2", "kind": "lamp", "min": [-85.9, 4.21, 100.1], "max": [-85.1, 8.01, 100.9] },
+    { "name": "a boat drawn up on the beach", "kind": "boat", "min": [-51, 3.27, 71.7], "max": [-49, 5.27, 76.3] },
+    { "name": "a palm 1", "kind": "palm", "min": [-57, 3.32, 57], "max": [-51, 10.32, 63], "faces": "down" },
+    { "name": "a palm 2", "kind": "palm", "min": [-73, 3.19, 43], "max": [-67, 10.79, 49], "faces": "left" },
+    { "name": "a palm 3", "kind": "palm", "min": [-43, 4.33, 79], "max": [-37, 10.93, 85], "faces": "right" },
+    { "name": "a palm 4", "kind": "palm", "min": [-107, 4.2, 93], "max": [-101, 10.6, 99], "faces": "up" },
+    { "name": "a palm 5", "kind": "palm", "min": [-87, 3.98, 85], "max": [-81, 10.78, 91], "faces": "down" },
+    { "name": "a palm 6", "kind": "palm", "min": [-85, 3.28, 37], "max": [-79, 10.48, 43], "faces": "right" },
+    { "name": "a palm 7", "kind": "palm", "min": [-63, 3.4, 49], "max": [-57, 9.6, 55], "faces": "up" },
+    { "name": "a palm 8", "kind": "palm", "min": [-93, 4.3, 100], "max": [-87, 11.3, 106], "faces": "left" }
+  ],
+  "zones": [
+    {
+      "name": "coast_meadow",
+      "polygon": [[-84, 12], [-50, 12], [-40, 26], [-54, 40], [-84, 28]],
+      "minY": 7,
+      "maxY": 16,
+      "slots": [
+        { "species": "Cottonee", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Oddish", "minLevel": 66, "maxLevel": 68, "weight": 14 },
+        { "species": "Gloom", "minLevel": 68, "maxLevel": 70, "weight": 6 },
+        { "species": "Comfey", "minLevel": 68, "maxLevel": 70, "weight": 8 },
+        { "species": "Slakoth", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Vigoroth", "minLevel": 68, "maxLevel": 70, "weight": 5 },
+        { "species": "Zangoose", "minLevel": 68, "maxLevel": 70, "weight": 6, "time": "Day" },
+        { "species": "Seviper", "minLevel": 68, "maxLevel": 70, "weight": 6, "time": "Night" },
+        { "species": "Oricorio", "minLevel": 67, "maxLevel": 69, "weight": 6, "time": "Day" },
+        { "species": "Fletchling", "minLevel": 66, "maxLevel": 68, "weight": 8, "time": "Day" },
+        { "species": "Diglett-Alola", "minLevel": 66, "maxLevel": 68, "weight": 8 }
+      ],
+      "rustle": [
+        { "species": "Oddish", "minLevel": 66, "maxLevel": 68, "weight": 12 },
+        { "species": "Cottonee", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Diglett-Alola", "minLevel": 66, "maxLevel": 68, "weight": 8 }
+      ],
+      "density": 2,
+      "cap": 6
+    },
+    {
+      "name": "coast_beach",
+      "polygon": [[-70, 32], [-86, 36], [-58, 64], [-46, 76], [-34, 88], [-26, 76], [-50, 50]],
+      "minY": 2.2,
+      "maxY": 9,
+      "slots": [
+        { "species": "Slowpoke", "minLevel": 66, "maxLevel": 68, "weight": 16 },
+        { "species": "Slowbro", "minLevel": 69, "maxLevel": 71, "weight": 5 },
+        { "species": "Crabrawler", "minLevel": 66, "maxLevel": 68, "weight": 12 },
+        { "species": "Inkay", "minLevel": 66, "maxLevel": 68, "weight": 12, "time": "Night" },
+        { "species": "Exeggutor-Alola", "minLevel": 69, "maxLevel": 71, "weight": 4, "time": "Day" },
+        { "species": "Dewpider", "minLevel": 66, "maxLevel": 68, "weight": 12 },
+        { "species": "Araquanid", "minLevel": 69, "maxLevel": 71, "weight": 4 },
+        { "species": "Torkoal", "minLevel": 68, "maxLevel": 70, "weight": 6, "time": "Day" },
+        { "species": "Tentacool", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Chinchou", "minLevel": 66, "maxLevel": 68, "weight": 8, "time": "Night" },
+        { "species": "Horsea", "minLevel": 66, "maxLevel": 68, "weight": 8 },
+        { "species": "Grimer-Alola", "minLevel": 67, "maxLevel": 69, "weight": 5 }
+      ],
+      "density": 2,
+      "cap": 6
+    }
+  ],
+  "people": [
+    { "name": "lacey_court", "at": [-94, 4.18, 89.5], "yaw": 0, "look": "lacey", "displayName": "Lacey", "script": "Lacey", "shownBy": "FLAG_PALDEA_BB_LACEY_AT_COURT" },
+    { "name": "terarium_marisol", "at": [-51, 5.01, 52], "yaw": 120, "trainer": "paldea_bb_student_marisol", "lines": ["The tide's on a timer here. So's my patience! Battle!", "Out goes the tide. Out goes me."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "terarium_kai", "at": [-64.5, 3.17, 65], "yaw": 120, "trainer": "paldea_bb_student_kai", "lines": ["Nobody crosses to the island dry. Metaphorically!", "You're dry. You're completely dry."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "terarium_elin", "at": [-80, 4.33, 33], "yaw": 60, "trainer": "paldea_bb_student_elin", "lines": ["I was asleep under this palm until your bag jingled. This is on you!", "Good night. I mean it this time."], "sight": { "length": 8, "angle": 50 } },
+    { "name": "coast_swimmer", "at": [-42, 3.86, 71], "yaw": 250, "look": "swimmer_m", "displayName": "Swimmer", "lines": ["Real sea on the outside, pretend sea on the inside. I've swum both. This one's warmer and has a café."] },
+    { "name": "coast_slowpoke", "at": [-46, 3.38, 68], "yaw": 300, "species": "Slowpoke", "displayName": "Slowpoke", "lines": ["Slowpoke has its tail in the water. You've time to read its whole Pokédex entry before it looks round."] }
+  ],
+  "trees": [
+    { "at": [-38, 24], "kind": "round", "size": 1 },
+    { "at": [-60, 22], "kind": "round", "size": 1 },
+    { "at": [-30, 40], "kind": "round", "size": 1 },
+    { "at": [-46, 18], "kind": "round", "size": 1 }
+  ]
+}

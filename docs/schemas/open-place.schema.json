@@ -840,7 +840,17 @@
               "Gravestone",
               "PeakShrine",
               "LairFront",
-              "Snowman"
+              "Snowman",
+              "TerariumDome",
+              "ClimateMast",
+              "BiomePillar",
+              "BattleCourt",
+              "RingBeacon",
+              "Palm",
+              "FlatTopTree",
+              "SpiceBush",
+              "Torch",
+              "ChargedStone"
             ]
           },
           "min": {

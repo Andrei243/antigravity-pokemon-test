@@ -1,0 +1,30 @@
+{
+  // What is cut through the Terarium's ridges and what stands on its land (plan 34 · PD11), our own shapes: Chargestone Cavern
+  // under the north ridge from the canyon to the snow, the Torchlit Labyrinth under the south one from the coast to the
+  // savanna with a ring and a blind end in it, an arch of rock over the canyon, the savanna's round rocks, stacks in the
+  // lagoon and ice on the tarn
+  "carves": [
+    { "kind": "capsules", "name": "Chargestone Cavern", "points": [[-28, 14.6, -117], [-14, 14.6, -116], [0, 14.6, -113], [14, 14.6, -115], [30, 14.8, -114]], "radius": 2.9, "floor": 12.4 },
+    { "kind": "ellipsoid", "name": "the cavern's hall", "centre": [0, 15, -115], "radii": [12, 6.6, 8.5], "floor": 12.4 },
+    { "kind": "capsules", "name": "the Torchlit Labyrinth", "points": [[-28, 14.4, 78], [-12, 14.4, 77], [-2, 14.4, 86], [10, 14.4, 80], [28, 14.4, 80]], "radius": 2.7, "floor": 12.2 },
+    { "kind": "capsules", "name": "the labyrinth's ring", "points": [[-11, 14.4, 77], [-8, 14.4, 64], [6, 14.4, 63], [10, 14.4, 79]], "radius": 2.6, "floor": 12.2 },
+    { "kind": "capsules", "name": "the labyrinth's blind end", "points": [[-2, 14.4, 86], [-4, 14.4, 96], [5, 14.4, 102]], "radius": 2.6, "floor": 12.2 }
+  ],
+  "additions": [
+    { "kind": "capsules", "name": "the arch over the canyon", "points": [[-92, 28, -77], [-76, 29, -80], [-58, 28, -84]], "radius": 2.6 },
+    { "kind": "ellipsoid", "name": "a round rock of the savanna, 1", "centre": [60, 12, 88], "radii": [5.4, 5, 4.4] },
+    { "kind": "ellipsoid", "name": "a round rock of the savanna, 2", "centre": [66, 12, 92], "radii": [3.4, 3.4, 3] },
+    { "kind": "ellipsoid", "name": "a round rock of the savanna, 3", "centre": [128, 12, 44], "radii": [4.4, 4.6, 3.8] },
+    { "kind": "ellipsoid", "name": "a round rock of the savanna, 4", "centre": [36, 12, 128], "radii": [4, 3.6, 4.6] },
+    { "kind": "ellipsoid", "name": "a stack in the lagoon", "centre": [-128, 0, 74], "radii": [4, 9, 3.6] },
+    { "kind": "ellipsoid", "name": "its shoulder", "centre": [-123.6, 0, 76.6], "radii": [3, 4.6, 2.8] },
+    { "kind": "ellipsoid", "name": "a low rock in the lagoon", "centre": [-56, 0, 122], "radii": [4.4, 3.6, 3.6] },
+    { "kind": "ellipsoid", "name": "a rock on the beach", "centre": [-76, 3, 58], "radii": [2.6, 2.2, 2] },
+    { "kind": "ellipsoid", "name": "a boulder in the canyon", "centre": [-94, 12, -46], "radii": [2.6, 2.8, 2.2] },
+    { "kind": "ellipsoid", "name": "a boulder under the arch", "centre": [-68.6, 12, -92], "radii": [2.2, 2.4, 2] },
+    { "kind": "ellipsoid", "name": "ice on the tarn, 1", "centre": [73, 14.5, -94], "radii": [5, 0.9, 3.6] },
+    { "kind": "ellipsoid", "name": "ice on the tarn, 2", "centre": [82, 14.5, -88], "radii": [3.6, 0.85, 3] },
+    { "kind": "ellipsoid", "name": "a rock in the snow", "centre": [70, 14, -40], "radii": [3.2, 3.2, 2.6] },
+    { "kind": "ellipsoid", "name": "another rock in the snow", "centre": [128, 18, -66], "radii": [3, 3.6, 2.6] }
+  ]
+}

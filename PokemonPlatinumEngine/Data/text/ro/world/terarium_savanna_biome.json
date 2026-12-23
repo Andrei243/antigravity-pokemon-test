@@ -1,0 +1,135 @@
+{
+  "people": {
+    "crispin_court": {
+      "name": {
+        "en": [
+          "Crispin"
+        ],
+        "text": [
+          "Crispin"
+        ]
+      }
+    },
+    "terarium_oriol": {
+      "dialog": {
+        "en": [
+          "Rule one of the League: two at a time! Rule two: whoever's nearest goes first!",
+          "Rule three: be gracious. I'm getting better at rule three."
+        ],
+        "text": [
+          "Regula întâi a Ligii: câte doi! Regula a doua: începe cine e mai aproape!",
+          "Regula a treia: pierde frumos. Mă descurc tot mai bine la regula a treia."
+        ]
+      },
+      "before": {
+        "en": [
+          "Rule one of the League: two at a time! Rule two: whoever's nearest goes first!"
+        ],
+        "text": [
+          "Regula întâi a Ligii: câte doi! Regula a doua: începe cine e mai aproape!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Rule three: be gracious. I'm getting better at rule three."
+        ],
+        "text": [
+          "Regula a treia: pierde frumos. Mă descurc tot mai bine la regula a treia."
+        ]
+      }
+    },
+    "terarium_nadia": {
+      "dialog": {
+        "en": [
+          "I came out here to study how herds move. They move away from me. You didn't!",
+          "You move like a herd of one. I'm writing that down."
+        ],
+        "text": [
+          "Am venit aici să studiez cum se mișcă turmele. Se mișcă departe de mine. Tu nu!",
+          "Te miști ca o turmă de unu. Asta o notez."
+        ]
+      },
+      "before": {
+        "en": [
+          "I came out here to study how herds move. They move away from me. You didn't!"
+        ],
+        "text": [
+          "Am venit aici să studiez cum se mișcă turmele. Se mișcă departe de mine. Tu nu!"
+        ]
+      },
+      "after": {
+        "en": [
+          "You move like a herd of one. I'm writing that down."
+        ],
+        "text": [
+          "Te miști ca o turmă de unu. Asta o notez."
+        ]
+      }
+    },
+    "terarium_idris": {
+      "dialog": {
+        "en": [
+          "The snow's through that gap. Warm up here first!",
+          "Warm enough! Go and see the snow."
+        ],
+        "text": [
+          "Zăpada e dincolo de trecătoarea aia. Încălzește-te întâi aici!",
+          "Destul de cald! Du-te să vezi zăpada."
+        ]
+      },
+      "before": {
+        "en": [
+          "The snow's through that gap. Warm up here first!"
+        ],
+        "text": [
+          "Zăpada e dincolo de trecătoarea aia. Încălzește-te întâi aici!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Warm enough! Go and see the snow."
+        ],
+        "text": [
+          "Destul de cald! Du-te să vezi zăpada."
+        ]
+      }
+    },
+    "savanna_researcher": {
+      "name": {
+        "en": [
+          "Researcher"
+        ],
+        "text": [
+          "Cercetătoarea"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Every evening they all come to the same waterhole, hunters and hunted, and nobody bites anybody. I've no idea who told them."
+        ],
+        "text": [
+          "În fiecare seară vin toți la aceeași apă, vânători și vânați, și nimeni nu mușcă pe nimeni. Habar n-am cine le-a spus."
+        ]
+      }
+    },
+    "savanna_tauros": {
+      "name": {
+        "en": [
+          "Tauros"
+        ],
+        "text": [
+          "Tauros"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Tauros paws the ground at you, thinks better of it, and goes back to the grass."
+        ],
+        "text": [
+          "Tauros scurmă pământul spre tine, se răzgândește și se întoarce la iarbă."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}
