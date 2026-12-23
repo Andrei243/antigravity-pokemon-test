@@ -559,9 +559,10 @@ Kalos on sell the new shapes only once WD5 covers them" is met for these two.
    length or width)?
 3. **The twelve rows' names, colours and prices**: yes, or which to change?
 
-*What a yes does* (a short sitting, data alone): the rows move from `proposed` into `garments`, the caps' ids into
-`motostoke` and the shirts' into `mesagoza`, their Romanian into `names.clothes.json`, the counts of
-`ClothingFloorTests` from 18 to 24 each, and a line in the changelog. A no to a shape leaves its six rows where they are.
+**Answered 2026-12-23: yes, sell them**, with the Autumn Term Shirt recoloured from a tan that read as bare skin to
+an olive (`#767c46`). The twelve rows are on `motostoke` and `mesagoza` (24 rows each) with their Romanian, and the
+`proposed` list is gone. On the sculpting kits' grown girl the shirt's hem fades softly into a skirt; the files' figures,
+which the game draws where they are built, end cleanly.
 Carpathia's two regional shapes, the embroidered blouse and the fur hat, are plan 46 · CP24's and not touched.
 
 ## Status
@@ -573,6 +574,6 @@ Carpathia's two regional shapes, the embroidered blouse and the fur hat, are pla
 - [ ] WD4 · New shapes
 - [ ] WD5 · The grown player
 - [ ] WD6 · Optional
-- [~] WD7 · The clothing floors: **WD7a built** (the grid stores, 2026-12-06; the floors made each their own in a second sitting, 2026-12-16; its 60 placements wait for the user), **WD7b built** (the drawn stores and the mall, 2026-12-06; its 60 placements wait for the user), **WD7c's first sitting built** (Motostoke's and Mesagoza's boutiques, the thirty garments over Galar and Paldea, the garments' names in Romanian, 2026-12-23; its 30 placements wait for the user), WD7c's second sitting built to its question (2026-12-23): the flat cap and the uniform shirt with its tie are drawn and their boards wait for the user, nothing sells one ("WD7c as built, second sitting") (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); its questions answered)
+- [~] WD7 · The clothing floors: **WD7a built** (the grid stores, 2026-12-06; the floors made each their own in a second sitting, 2026-12-16; its 60 placements wait for the user), **WD7b built** (the drawn stores and the mall, 2026-12-06; its 60 placements wait for the user), **WD7c's first sitting built** (Motostoke's and Mesagoza's boutiques, the thirty garments over Galar and Paldea, the garments' names in Romanian, 2026-12-23; its 30 placements wait for the user), **WD7c's second sitting built** (the flat cap and the uniform shirt with its tie, sold in Motostoke and Mesagoza since the user's yes of 2026-12-23) (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); its questions answered)
 
 Built before the plan, as drafts (2026-11-12, uncommitted when this was written): `tools/BlenderAnim/blender/sculptkit.py` (a model built a piece at a time, zones, `cut`, decals on another piece), `sculpts/hero.py` (the 18 pieces and the file's format in its header) and `sculpts/hero_outfits.py` (the board).
