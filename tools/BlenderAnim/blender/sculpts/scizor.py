@@ -1,316 +1,151 @@
-# Scizor sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Scizor (No. 212) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/scizor.py -- <the export's Scizor.glb> <out.glb>
-# Grown from scyther.py: its frame (the named joints, the thorax, the abdomen and its tilt, the head ball and muzzle,
-# the eyes as narrow almond patches laid by `eye_frame`, the wings by `wing`), the same lean; what the pictures change.
-#
-# From the references: the same mantis in red metal, leaner. A head with three blunt points standing up from its
-# crown (the middle one tallest), yellow eyes with a black pupil cut by the brow; a dark grey V from under the eyes
-# down the chin and the neck to a point on the chest. A red thorax, a red abdomen with a dark chevron band across
-# its top. Thin red arms, each ending in a great round PINCER: two red jaws, the upper the larger, dark between them,
-# a yellow ring with a dark middle like an eye on each outer side. One pair of short thin grey wings. Thin red thighs
-# and long lean shins tapering to a white claw at the toe, a small spur behind each knee.
-# Skeleton: body (0, 0, 0.42), head (0, -0.04, 0.6), arms (+-0.08, -0.03, 0.56), wings (+-0.04, 0.05, 0.54),
-# legs (+-0.07, 0.02, 0.3).
+# From its two pictures: Scyther recast in red steel (scyther.py lends its helpers). A head like a crown of three points that
+# narrows to the chin, yellow eyes hard in its lower edge; pauldrons, a tight waist, a pointed abdomen with a grey chevron
+# breastplate; rods for thighs and shins like spindles on one white claw; and two pincers, each larger than the head, with a
+# ragged jaw, a dark throat and a false yellow eye on its cheeks: the right one held up and open, the left one shut and low.
+# scizor(src, out, belly=1.0): the abdomen's size (the female's is larger, scizorf.py).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from mathutils import Euler
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, unit, eye_look, polygon, args
+from sculptkit import Kit, ell, tube, blade, inside, smoothstep, unit, spline, outward, srgb, args, sibling
 
-src, out = args()
-k = Kit(src, coat="metal")
+S_ = sibling("scyther")
+g, ramp, claw, share, over, eyes5, fin, ringed, Place, follow = S_.g, S_.ramp, S_.claw, S_.share, S_.over, S_.eyes5, S_.fin, S_.ringed, S_.Place, S_.follow
 
-RED, DARK, CLAW, YELLOW = "#D9323C", "#3C3C46", "#F4F4F0", "#F4C52C"
-WING, WINGEDGE, INK, WHITE = "#DCE2EA", "#A4ACBA", "#15171C", "#F8F8F6"
+RED, REDLT, REDDK, SEAM = "#CF2B35", "#EC4650", "#95202A", "#5E121B"
+STEEL, STEELLT, STEELDK, INK = "#4A5056", "#666D74", "#2F3338", "#17161B"
+WHITE = [(0, "#BFC3C9"), (0.3, "#E4E6E9"), (1, "#F1F2F3")]
+GLASS = ["#93A9B1", "#B3C6CC", "#CBDADE"]
+YELLOW = "#F2BE16"
 
-# --- the frame (scyther.py's, on Scizor's joints, leaner) -----------------------------------------------------------------
-TH_C, TH_R = np.array([0.0, -0.025, 0.52]), (0.07, 0.062, 0.074)
-AB_C, AB_R, AB_TILT = np.array([0.0, 0.02, 0.375]), (0.064, 0.066, 0.086), 22
-NECK = [(0, -0.03, 0.57), (0, -0.05, 0.645)]
-HJ, HS = np.array([0.0, -0.04, 0.6]), 1.2     # the head's joint, and how much the head is grown about it (scyther.py)
-
-
-def hs(p):
-    """A point of the head drawn at its first size, grown about the head's joint."""
-    return HJ + (np.array(p, float) - HJ) * HS
+HC, YAW, PITCH = np.array([0.0, -0.075, 0.625]), -13, -6
+#            hip, the pad's middle, knee, foot
+LEGS = {1: [(0.055, 0.02, 0.36), (0.104, 0.0, 0.352), (0.172, -0.02, 0.232), (0.262, -0.01, 0.045)], -1: [(-0.055, 0.015, 0.36), (-0.104, -0.02, 0.355), (-0.176, -0.085, 0.245), (-0.228, -0.12, 0.045)]}
 
 
-H, HR = hs([0.0, -0.07, 0.69]), np.array([0.064, 0.07, 0.064]) * HS
-MUZ_C, MUZ_R = hs([0.0, -0.118, 0.656]), np.array([0.034, 0.04, 0.036]) * HS   # a short pointed chin, no snout
-SHOULDER = np.array([0.095, -0.03, 0.555])
-ELBOW = np.array([0.14, -0.07, 0.48])
-WRIST = np.array([0.175, -0.15, 0.5])
-KNEE = np.array([0.11, -0.01, 0.2])
-ANKLE = np.array([0.12, -0.03, 0.045])
+def add_body(b, belly):
+    A = lambda n, s, c=RED, bone="body", **kw: b.add(n, s, c, bone, **kw)
+    A("thorax", ell((0, 0.0, 0.485), (0.07, 0.062, 0.062))); A("yoke", ell((0, 0.004, 0.53), (0.078, 0.055, 0.042)))
+    A("neck", tube([(0, -0.012, 0.53), (0, -0.045, 0.6)], [0.036, 0.036]), STEEL, bone="head"); A("waist", tube([(0, 0.008, 0.45), (0, 0.006, 0.405)], [0.042, 0.042]))
+    A("pad", ell((0.102, -0.004, 0.532), (0.05, 0.056, 0.06), rot=(0, 18, 0)), mirror=True)
+    a = math.radians(17); ax = np.array([0, math.sin(a), -math.cos(a)]); top = np.array([0, 0.0, 0.425]); L = 0.13 * belly; c = top + ax * L; w = 1 + 0.75 * (belly - 1)
+    def egg(V):
+        V = V.copy(); z = V[:, 2]; k = 1 - 0.1 * z - 0.42 * np.clip(-z - 0.1, 0, 1) ** 1.6; V[:, 0] *= k; V[:, 1] *= k; return V
+    A("abdomen", ell(c, (0.092 * w, 0.082 * w, L), rot=(17, 0, 0), deform=egg))
+    b.paint(lambda P: 0.55 * smoothstep(0.02, 0.08, P[:, 1] + 0.25 * (P[:, 2] - 0.4)), REDDK, on=["thorax", "abdomen", "yoke", "waist"]); b.paint(lambda P: 0.5 * inside(P[:, 2] - c[2] + 0.03, 0.06), REDDK, on=["abdomen"]); b.paint(lambda P: 0.45 * smoothstep(0.54, 0.585, P[:, 2]), REDLT, on=["pad"])
+    # the grey: a wedge down the breast and the plate over the abdomen, a point down its middle
+    b.paint(lambda P: inside(np.abs(P[:, 0]) - np.interp(P[:, 2], [0.462, 0.52, 0.56, 0.6], [0.0, 0.026, 0.034, 0.036]), 0.005) * (P[:, 1] < -0.02), STEEL, on=["thorax", "yoke", "neck", "pad"])
+    low = lambda x: c[2] - 0.028 * belly + 0.82 * np.abs(x)
+    b.paint(lambda P: inside(low(P[:, 0]) - P[:, 2], 0.005) * inside(P[:, 2] - 0.415 - 0.1 * np.abs(P[:, 0]), 0.005) * (P[:, 1] < 0.03), STEEL, on=["abdomen", "waist"])
+    return c, low
 
 
-def ab_axis():
-    a = math.radians(AB_TILT)
-    return np.array([0.0, -math.sin(a), math.cos(a)])
+def add_seams(b, tree, low):
+    for i, up in enumerate((0.036, 0.07)):
+        P = []
+        for x in np.linspace(-0.062, 0.062, 21):
+            h = tree.ray_cast(S_.Vector((x, -0.4, low(x) + up)), S_.Vector((0, 1, 0)))
+            if h[0] is not None:
+                P.append(np.array(h[0]))
+        b.add(f"chevron{i}", outward(tube(P, np.r_[0.0008, np.full(len(P) - 2, 0.0032), 0.0008], seg=6, per=1)), STEELDK, "body", fuse=False)
 
 
-# --- flat plates (yanmega.py's, as scyther.py) ---------------------------------------------------------------------------
-def area(p):
-    return 0.5 * np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1])
+def add_legs(b):
+    for s, (H, T, K, F) in LEGS.items():
+        t = "R" if s > 0 else "L"; H, T, K, F = [np.array(p) for p in (H, T, K, F)]; A = lambda n, sh, c=RED, **kw: b.add(n + t, sh, c, "leg" + t, **kw)
+        A("hip", tube([H, T], [0.038, 0.04])); A("cap", ell(T + (0.008 * s, 0, 0.004), (0.054, 0.05, 0.043), rot=(0, 14 * s, 0))); A("rod", tube([T, (T + K) / 2, K, K + (F - K) * 0.12], [0.028, 0.0195, 0.0175, 0.02], seg=18))
+        d = F - K; n = np.array([0.012 * s, 0.022, 0]); A("shin", tube([K + d * 0.02, K + d * 0.25 + n, K + d * 0.55 + n * 1.2, K + d * 0.82 + n * 0.5, F + (0, 0, 0.004)], [0.017, 0.043, 0.056, 0.047, 0.026], seg=24))
+        e = unit(0.5 * s, -0.7, -0.35); p = F + e * 0.012; sh, c = claw([p - e * 0.02, p + e * 0.014, p + e * 0.042 - (0, 0, 0.004), F + (0.034 * s, -0.052, -0.042)], 0.0215, WHITE); b.add("claw" + t, sh, None, "leg" + t, tint=c, fuse=False, surface="shell")
+        e = unit(-0.1 * s, 0.9, -0.3); p = F + e * 0.02; sh, c = claw([p - e * 0.01, p + e * 0.018, F + (0, 0.058, -0.036)], 0.0135, WHITE); b.add("spur" + t, sh, None, "leg" + t, tint=c, fuse=False, surface="shell")
+    b.paint(lambda P: 0.55 * inside(P[:, 2] - 0.08, 0.05), REDDK, on=["shin"]); b.paint(lambda P: 0.4 * np.exp(-((P[:, 2] - 0.17) / 0.05) ** 2) * (P[:, 1] < -0.0), REDLT, on=["shin"])
 
 
-def earclip(p):
-    idx = list(range(len(p)))
-    tris = []
-    def cross(o, a, b):
-        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-    guard = 0
-    while len(idx) > 3 and guard < 100000:
-        guard += 1
-        m = len(idx)
-        cut = False
-        for i in range(m):
-            a, b, c = idx[i - 1], idx[i], idx[(i + 1) % m]
-            if cross(p[a], p[b], p[c]) <= 1e-12:
-                continue
-            ok = True
-            for j in idx:
-                if j in (a, b, c):
-                    continue
-                q = p[j]
-                if cross(p[a], p[b], q) >= 0 and cross(p[b], p[c], q) >= 0 and cross(p[c], p[a], q) >= 0:
-                    ok = False
-                    break
-            if ok:
-                tris.append((a, b, c)); idx.pop(i); cut = True
-                break
-        if not cut:
-            tris.append((idx[-1], idx[0], idx[1])); idx.pop(0)
-    tris.append(tuple(idx))
-    return tris
+def add_head(b):
+    h = Place(b, HC, g=1.12, yaw=YAW, pitch=PITCH); loc = lambda P: (P - h.c) @ h.M / h.g
+    h.add("skull", ell((0, 0.0, 0.022), (0.072, 0.06, 0.06)), RED); h.add("face", ell((0, -0.022, -0.018), (0.062, 0.05, 0.048)), RED)
+    h.add("beak", tube([(0, -0.03, -0.024), (0, -0.056, -0.05), (0, -0.066, -0.07)], [0.044, 0.028, 0.0095], seg=18), RED)
+    h.add("crest", blade([(0, -0.028, 0.02), (0, -0.018, 0.07), (0, -0.004, 0.12), (0, 0.012, 0.182)], [0.05, 0.042, 0.027, 0.0075], (0.0, 1, 0.1), 0.8), RED)
+    h.add("point", blade([(0.022, -0.02, 0.026), (0.062, -0.012, 0.062), (0.09, 0.0, 0.098), (0.115, 0.014, 0.134)], [0.046, 0.038, 0.0245, 0.0075], (0.1, 1, 0.1), 0.78), RED, both=True)
+    h.add("ridge", tube([(0, -0.076, -0.03), (0.026, -0.072, -0.006), (0.06, -0.046, 0.026)], [0.008, 0.012, 0.011]), RED, both=True)
+    b.paint(lambda P: 0.55 * smoothstep(0.05, 0.13, loc(P)[:, 2]), REDLT, on=["skull", "point", "crest"]); b.paint(lambda P: 0.45 * smoothstep(0.01, 0.05, loc(P)[:, 1]), REDDK, on=["skull", "crest", "point", "face"])
+    return h
 
 
-def flat(outline, origin, ex, ez, thick):
-    """A flat plate of a polygon (a, b in the plane of ex, ez about origin), wound outward whichever way ex points."""
-    ex, ez = unit(*ex), unit(*ez)
-    nrm = np.cross(ex, ez); nrm /= np.linalg.norm(nrm)
-    p = np.array(outline, float)
-    if area(p) < 0:
-        p = p[::-1]
-    W = np.array(origin, float) + p[:, :1] * ex + p[:, 1:] * ez
-    m = len(p)
-    front, back = W + nrm * thick / 2, W - nrm * thick / 2
-    F = []
-    for a, b, c in earclip(p):
-        F.append([a, b, c]); F.append([m + c, m + b, m + a])
-    rim = []
-    for i in range(m):
-        j = (i + 1) % m
-        rim.extend([front[i], back[i], back[j], front[j]])
-        F.append([2 * m + 4 * i + q for q in range(4)])
-    return np.vstack([front, back, np.array(rim)]), F
+class Pincer:
+    """One claw in its own measures: x to its side, y back from the way it opens, z up; two jaws on one hinge behind."""
+    R = np.array([0.094, 0.124, 0.104])
+
+    def __init__(self, b, t, c, d, up, gape, size=1.0):
+        d = unit(*d); u = np.array(up, float); u = unit(*(u - d * (u @ d))); self.M = np.stack([np.cross(u, -d) * -1, -d, u]); self.M[0] = np.cross(self.M[1], self.M[2]); self.b, self.t, self.c, self.g = b, t, np.array(c, float), size
+        self.jaw("upper", gape * 0.42, 1, (0.5, 0.36)); self.jaw("lower", gape * 0.58, -1, (0.86, 0.3)); self.eyes(gape * 0.42)
+
+    def put(self, P):
+        return np.asarray(P, float) * self.g @ self.M + self.c
+
+    def swing(self, P, a):
+        """A jaw turned about the hinge, a degrees up."""
+        a = math.radians(-a); h = np.array([0, 0.075, 0]); q = P - h; y, z = q[..., 1], q[..., 2]; return np.stack([q[..., 0], y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a)], -1) + h
+
+    def jaw(self, name, a, s, k, n=84):
+        """A cap of the ball down to a ragged rim, its inside dark: s 1 the upper, -1 the lower jaw, which lies within the other."""
+        th = np.linspace(0, 2 * math.pi, n, endpoint=False); front = np.clip(-np.sin(th), -0.2, 1)                  # -y is the mouth
+        R = self.R * ((1, 1, 1) if s > 0 else (0.9, 0.93, 0.92)); w = ((th / (2 * math.pi)) * 9 + 0.75) % 1.0; saw = np.abs(w - 0.5) * 2
+        low = (-0.06 - 0.42 * saw * np.clip(front * 1.6, 0, 1) if s > 0 else -0.04 + 0.05 * front) * np.ones(n); e = np.concatenate([[0]]); rows, cols = [], []
+        D = np.stack([np.cos(th), np.sin(th)], 1)
+        for q in np.linspace(0.02, 1, 18):
+            el = math.pi / 2 - (math.pi / 2 - np.arcsin(np.clip(low, -0.9, 0.9))) * q; P = np.stack([D[:, 0] * np.cos(el), D[:, 1] * np.cos(el), np.sin(el)], 1); rows.append(P * R)
+            cols.append(ramp(P[:, 2] * 0.5 * s + 0.5 - 0.12 * P[:, 1] * 0, [(0, REDDK), (0.45, RED), (1, REDLT)]))
+        rim = rows[-1]
+        for f, up, c in ((0.965, -0.004, RED), (0.9, 0.0, REDDK), (0.885, 0.004, STEELDK), (0.7, 0.03, STEEL), (0.35, 0.046, STEEL), (0.02, 0.05, STEEL)):
+            P = rim * (f, f, 1); P[:, 2] = rim[:, 2] * max(f, 0.0) ** (1 if f > 0.8 else 3) + up; rows.append(P); cols.append(np.tile(srgb(c), (n, 1)))
+        V = np.concatenate(rows) * (1, 1, s); V = self.swing(V, a * s); m = len(rows); F = [[i * n + j, i * n + (j + 1) % n, i * n + n + (j + 1) % n, i * n + n + j] for i in range(m - 1) for j in range(n)] + [list(range(n))[::-1], [(m - 1) * n + j for j in range(n)]]
+        self.b.add(name + self.t, outward((self.put(V), F)), None, "arm" + self.t, tint=np.concatenate(cols), fuse=False, surface="metal")
+
+    def eyes(self, a):
+        """The false eye on each cheek: a yellow oval in a grey one, bedded in the ball."""
+        for sx in (1, -1):
+            for n, r, l, c in (("ring", (0.036, 0.044), 0.0022, STEEL), ("spot", (0.0205, 0.029), 0.0052, YELLOW)):
+                q = np.linspace(0, 1, 6); th = np.linspace(0, 2 * math.pi, 30, endpoint=False); G_ = [np.array([0.03 + r[0] * f * np.cos(th), 0.026 + r[1] * f * np.sin(th)]) for f in (0.02, 0.4, 0.75, 0.97, 1.0)]; rows = []
+                for j, (y, z) in enumerate(G_):
+                    x = self.R[0] * np.sqrt(np.clip(1 - (y / self.R[1]) ** 2 - (z / self.R[2]) ** 2, 0, 1)) + (l if j < 4 else -0.006); rows.append(np.stack([x * sx, y, z], 1))
+                V = self.put(self.swing(np.concatenate(rows), a)); F = [[i * 30 + j, i * 30 + (j + 1) % 30, i * 30 + 30 + (j + 1) % 30, i * 30 + 30 + j] for i in range(4) for j in range(30)] + [list(range(30))[::-1], [120 + j for j in range(30)]]
+                self.b.add(f"{n}{self.t}{sx}", outward((V, F)), c, "arm" + self.t, fuse=False, surface="metal")
 
 
-# --- the wings: scyther.py's, one pair, short and grey ---------------------------------------------------------------
-def wing_width(t, W):
-    return W * np.sqrt(np.clip(1 - ((t - 0.42) / 0.58) ** 2, 0, 1)) * (1.0 - 0.55 * t)
+def add_arms(b):
+    for t, S, E, W, C, d, up, gape in (("R", (0.105, -0.01, 0.53), (0.18, 0.0, 0.535), (0.25, -0.02, 0.6), (0.335, -0.075, 0.665), (0.62, -0.74, -0.16), (-0.1, 0.1, 1), 50),
+                                       ("L", (-0.105, -0.01, 0.53), (-0.17, 0.0, 0.485), (-0.2, -0.05, 0.47), (-0.265, -0.135, 0.485), (-0.66, -0.6, -0.42), (-0.45, 0.2, 1), 7)):
+        S, E, W, C = [np.array(p) for p in (S, E, W, C)]; b.add("arm" + t, tube([S * (0.7, 1, 1), E, W, W + (C - W) * (0.0 if t == "R" else 0.3)], [0.03, 0.0245, 0.024, 0.026], seg=18), RED, "arm" + t); Pincer(b, t, C, d, up, gape, 1.0 if t == "R" else 0.98)
 
 
-def wing_outline(L, W, t0=0.0, t1=1.0, inset=1.0, n=28):
-    t = np.linspace(t0, t1, n)
-    a = 0.004 + t * L
-    w = np.maximum(wing_width(t, W) * inset, 0.0008)
-    return np.vstack([np.stack([a, w], 1), np.stack([a, -w], 1)[::-1]])
+def add_wings(b):
+    for s in (1, -1):
+        t = "R" if s > 0 else "L"
+        for n, o, d, L, w, dn in (("up", (0.03, 0.05, 0.535), (0.55, 0.55, 0.62), 0.31, 0.1, (0.4, 0.2, -1)), ("low", (0.034, 0.05, 0.5), (0.78, 0.56, -0.22), 0.25, 0.125, (0, 0, -1))):
+            o, d, dn = over(o, s), over(unit(*d), s), over(dn, s); dn = unit(*(dn - d * (dn @ d))); q = np.linspace(0, 1, 9); lead = o + d * (q * L)[:, None] - dn * (0.022 * np.sin(q * math.pi))[:, None]; f = np.interp(q, [0, 0.15, 0.5, 0.82, 0.94, 1], [0.12, 0.35, 0.8, 1, 0.82, 0.3]); trail = lead + dn * (w * f)[:, None] + d * (0.03 * np.sin(q * math.pi / 2) * (q < 1))[:, None] * 0
+            (V, F), u, x = fin(lead.tolist(), trail.tolist(), 0.0105, per=3, across=9); v = np.minimum(np.abs(x - 0.36), np.abs(x - 0.7)); b.add(f"wing{n}{t}", (V, F), None, "wing" + t, tint=ramp(np.clip(v / 0.1, 0, 1), [(0, GLASS[0]), (0.5, GLASS[1]), (1, GLASS[2])]), fuse=False, surface="skin")
+        # the red case that stands over each shoulder
+        o = over((0.066, 0.04, 0.54), s); d = over(unit(0.5, 0.22, 0.84), s); V, F = outward(blade([o - d * 0.02, o + d * 0.06, o + d * 0.125, o + d * 0.19], [0.03, 0.037, 0.03, 0.004], over(unit(0.55, -0.8, 0.0), s), 0.42)); b.add("case" + t, (V, F), None, "body", tint=ramp((V[:, 2] - o[2]) / 0.16, [(0, REDDK), (0.5, RED), (1, REDLT)]), fuse=False, surface="metal")
 
 
-def wing_axes(s, sweep, lift, twist):
-    sw, li = math.radians(sweep), math.radians(lift)
-    ex = np.array([s * math.cos(li) * math.cos(sw), -math.cos(li) * math.sin(sw), math.sin(li)])
-    ez = np.array([0.0, 1.0, math.tan(math.radians(twist))])
-    ez = ez - ex * np.dot(ez, ex)
-    return ex, ez / np.linalg.norm(ez)
+EYE = [(-1.0, -0.86), (-0.5, -0.24), (0.05, 0.3), (0.55, 0.84), (0.86, 1.0), (1.0, 0.5), (0.92, -0.1), (0.6, -0.62), (0.1, -0.92), (-0.5, -1.0)]
 
 
-def wing(name, root, L, W, sweep, lift, twist, rim=WINGEDGE, fill=WING, thick=0.004):
-    for s, side in ((1, "R"), (-1, "L")):
-        o = np.array(root, float) * (s, 1, 1)
-        ex, ez = wing_axes(s, sweep, lift, twist)
-        b = f"wing{side}"
-        k.add(f"{name}{side}", flat(wing_outline(L, W), o, ex, ez, thick), rim, b, fuse=False)
-        k.add(f"{name}in{side}", flat(wing_outline(L, W, 0.05, 0.97, 0.78), o, ex, ez, thick * 1.6), fill, b,
-              fuse=False)
+def look(u, v):
+    mix = lambda c, d, col, e: c * (1 - inside(d - 1, e)[:, None]) + srgb(col)[None] * inside(d - 1, e)[:, None]
+    c = mix(np.tile(srgb("#EFEFEE"), (len(u), 1)), np.hypot((u + 0.02) / 0.56, (v + 0.12) / 0.62), YELLOW, 0.1); return mix(c, np.hypot((u + 0.08) / 0.26, (v + 0.06) / 0.34), "#15120E", 0.12)
 
 
-def add_wings():
-    wing("wing", (0.03, 0.055, 0.55), 0.17, 0.042, -35, 26, 60)
+def scizor(src, out, belly=1.0):
+    k = Kit(src, coat="metal"); b = g.Bird(k)
+    c, low = add_body(b, belly); add_legs(b); h = add_head(b); add_seams(b, sibling("abyssaurus").only(b, ("abdomen", "waist"), 0.0072), low); add_wings(b)
+    b.build(voxel=0.0072, smooth=4, band=0.005, wband=0.026)
+    P = [h.at((0.0465 * s, -0.064, -0.012)) for s in (1, -1)]; N = [h.way((0.62 * s, -1, 0.05)) for s in (1, -1)]
+    eyes5(b, k.name, list(zip(P, N)), (0.0325, 0.0285), EYE, look, RED, INK, rim=INK, rimwide=1.16, cut=(0.12, 0.6), shut=0.92, lw=0.2)
+    add_arms(b); ob = b.build(voxel=0.0072, smooth=4, band=0.005, wband=0.026, name="arms"); share(ob, "armR", "body", 0.55); share(ob, "armL", "body", 0.6)
+    k.export(out)
 
 
-# --- the body ---------------------------------------------------------------------------------------------------------
-def add_body(colour=RED, neck=DARK):
-    k.add("thorax", ell(TH_C, TH_R), colour, "body")
-    k.add("abdomen", ell(AB_C, AB_R, rot=(AB_TILT, 0, 0)), colour, "body")
-    k.add("neck", tube(NECK, [0.027, 0.026]), neck, "head")
-
-
-def ab_chevron(colour):
-    """A dark band across the abdomen's top, dipping to a point in front (the references' V)."""
-    ax = ab_axis()
-    def m(P):
-        a = (P - AB_C) @ ax
-        dip = 0.03 * np.clip(1 - np.abs(P[:, 0]) / 0.06, 0, 1) * (P[:, 1] < AB_C[1])
-        top = AB_R[2] * 0.82 - dip
-        return inside(np.abs(a - (top - 0.026)) - 0.024, 0.003)
-    k.paint(m, colour, on=["abdomen"])
-
-
-def chest_v(colour):
-    """The dark V from the neck down the chest's front to a point."""
-    def m(P):
-        z = P[:, 2]
-        half = 0.05 * np.clip((z - 0.46) / 0.1, 0, 1)
-        return inside(np.abs(P[:, 0]) - half, 0.003) * (P[:, 1] < TH_C[1] - 0.02) * inside(z - 0.6, 0.004)
-    k.paint(m, colour, on=["thorax", "neck"])
-
-
-# --- the legs: a thin red thigh, a long lean shin tapering to a white claw, a spur behind the knee -------------------
-def add_legs(colour=RED, claw=CLAW):
-    k.add("thigh", tube([(0.045, 0.025, 0.33), (0.085, 0.01, 0.27), KNEE], [0.026, 0.022, 0.024]), colour,
-          "leg{s}", mirror=True)
-    mid = KNEE * 0.6 + ANKLE * 0.4 + (0, 0.008, 0)
-    k.add("shin", tube([KNEE, mid, ANKLE + (0, 0, 0.01)], [0.03, 0.046, 0.028]), colour, "leg{s}", mirror=True)
-    k.add("toe", ell(ANKLE + (0, -0.03, -0.012), (0.03, 0.05, 0.026)), colour, "leg{s}", mirror=True)
-    c0 = ANKLE + (0, -0.07, -0.016)
-    k.add("claw", blade([c0, c0 + (0, -0.025, -0.008), c0 + (0, -0.04, -0.028)], [0.017, 0.011, 0.0015], (0, 0, 1),
-                        0.6), claw, "leg{s}", fuse=False, mirror=True)
-    b0 = KNEE + (0.005, 0.02, -0.01)
-    k.add("spur", blade([b0, b0 + (0.004, 0.03, -0.01), b0 + (0.006, 0.05, -0.03)], [0.016, 0.01, 0.0015],
-                        (1, 0, 0), 0.6), colour, "leg{s}", fuse=False, mirror=True)
-
-
-# --- the arms: scyther.py's, thinner ------------------------------------------------------------------------------------
-def add_arms(colour=RED):
-    k.add("shoulder", ell(SHOULDER, (0.04, 0.04, 0.04)), colour, "arm{s}", mirror=True)
-    k.add("upper", tube([SHOULDER, (SHOULDER + ELBOW) / 2 + (0.006, 0, 0), ELBOW], [0.024, 0.02, 0.021]), colour,
-          "arm{s}", mirror=True)
-    k.add("fore", tube([ELBOW, (ELBOW + WRIST) / 2, WRIST], [0.021, 0.022, 0.03]), colour, "arm{s}", mirror=True)
-
-
-# --- the pincers: two red jaws hinged at the wrist, open forward, dark inside, an eye on each outer side ---------------
-PIN_R = 0.074                   # the upper jaw's radius across
-PIN_TURN = 12                   # the jaws' opening turned this far outward from straight ahead
-
-
-def turned(V, c, rot):
-    m = np.array(Euler([math.radians(a) for a in rot]).to_matrix())
-    return (V - c) @ m.T + c
-
-
-def disc(c, n, r, thick):
-    """A flat round loose disc at c, its face along n."""
-    n = np.array(n, float); n /= np.linalg.norm(n)
-    a = np.cross(n, (0, 0, 1.0))
-    if np.linalg.norm(a) < 1e-3:
-        a = np.cross(n, (1.0, 0, 0))
-    a /= np.linalg.norm(a); b = np.cross(n, a)
-    V, F = ell((0, 0, 0), (r, r, thick), sub=3)
-    return V @ np.stack([a, b, n], axis=1).T + np.array(c, float), F
-
-
-def add_pincers(colour=RED, inner=DARK, ring=YELLOW, mark=INK):
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        bone = f"arm{side}"
-        hinge = WRIST * m
-        turn = (0, 0, s * PIN_TURN)
-        # the upper jaw: a long dome from the hinge forward, its underside flat, its front raised a little
-        def dome(V):
-            V = V.copy()
-            V[:, 2] = np.where(V[:, 2] < 0, V[:, 2] * 0.5, V[:, 2])
-            return V
-        uc = hinge + (0, -0.072, 0.036)
-        UR = np.array([PIN_R, 0.096, 0.07])
-        V, F = ell(uc, UR, rot=(-16, 0, 0), deform=dome)
-        k.add(f"jawU{side}", (turned(V, hinge, turn), F), colour, bone, fuse=False)
-        # the lower jaw: smaller, its top flat, its front dropped
-        def bowl(V):
-            V = V.copy()
-            V[:, 2] = np.where(V[:, 2] > 0, V[:, 2] * 0.35, V[:, 2])
-            return V
-        lc = hinge + (0, -0.052, -0.018)
-        V, F = ell(lc, (PIN_R * 0.8, 0.074, 0.034), rot=(20, 0, 0), deform=bowl)
-        k.add(f"jawL{side}", (turned(V, hinge, turn), F), colour, bone, fuse=False)
-        # dark between the jaws, filling the back so the mouth opens at the front only
-        V, F = ell(hinge + (0, -0.05, 0.01), (PIN_R * 0.78, 0.068, 0.03))
-        k.add(f"maw{side}", (turned(V, hinge, turn), F), inner, bone, fuse=False)
-        # the eye on the upper jaw's outer side, toward the front three-quarter
-        d = unit(s * 0.85, -0.35, 0.4)
-        p = uc + d / math.sqrt(((d / UR) ** 2).sum())
-        nrm = (p - uc) / UR ** 2; nrm /= np.linalg.norm(nrm)
-        p = turned(turned(np.array([p]), uc, (-16, 0, 0)), hinge, turn)[0]
-        nrm = turned(turned(np.array([nrm]), np.zeros(3), (-16, 0, 0)), np.zeros(3), turn)[0]
-        k.add(f"pinring{side}", disc(p + nrm * 0.002, nrm, 0.024, 0.005), ring, bone, fuse=False)
-        k.add(f"pinmark{side}", disc(p + nrm * 0.005, nrm, 0.012, 0.005), mark, bone, fuse=False)
-
-
-# --- the head: scyther.py's ball and a short chin, three blunt points standing up ---------------------------------------
-def add_head(colour=RED):
-    k.add("head", ell(H, HR), colour, "head")
-    k.add("muzzle", ell(MUZ_C, MUZ_R), colour, "head")
-    k.add("jaw", ell(H + np.array([0, -0.03, -0.035]) * HS, np.array([0.04, 0.045, 0.03]) * HS), colour, "head")
-
-
-def add_crest(colour=RED):
-    # three short broad blunt points, each about half the head's height: one in the middle, one to each side
-    k.add("crest", blade([hs(p) for p in [(0, -0.062, 0.735), (0, -0.056, 0.775), (0, -0.05, 0.808)]],
-                         np.array([0.036, 0.028, 0.015]) * HS, (1, 0, 0), 0.55), colour, "head", fuse=False)
-    k.add("sidepoint", blade([hs(p) for p in [(0.035, -0.066, 0.725), (0.055, -0.062, 0.758), (0.074, -0.058, 0.786)]],
-                             np.array([0.03, 0.023, 0.013]) * HS, unit(0.25, 1, 0), 0.55), colour, "head", fuse=False,
-          mirror=True)
-
-
-def eye_frame(side, d=(0.6, -0.76, 0.24)):
-    de = unit(side * d[0], d[1], d[2])
-    p = H + de / math.sqrt(((de / HR) ** 2).sum())
-    n = (p - H) / HR ** 2
-    return p, n / np.linalg.norm(n)
-
-
-def add_face_v(colour=DARK):
-    """The dark V from under the eyes down the chin: a patch pointed below, on the face's front."""
-    k.decal(MUZ_C + np.array([0, -0.03, 0.0]) * HS, unit(0, -1, -0.1), (0.034 * HS, 0.05 * HS), colour, eps=0.003, rings=14, segs=48,
-            outline=polygon([(-1.0, 0.75), (-0.3, 0.55), (0.0, 0.3), (0.3, 0.55), (1.0, 0.75), (0.0, -1.0)]))
-
-
-# --- the eyes: scyther.py's almonds, yellow ------------------------------------------------------------------------------
-EYE_HALF = (0.031 * HS, 0.021 * HS)
-EYE_SHAPE = [(-1.0, -0.15), (-0.55, 0.2), (0.0, 0.55), (0.55, 0.85), (1.0, 0.75), (0.95, 0.1), (0.55, -0.55),
-             (0.0, -0.7), (-0.6, -0.5)]
-
-
-def eye_open(sclera, pupil):
-    CW, CK = srgb(sclera), srgb(pupil)
-    def eye(u, v):
-        c = np.tile(CW, (len(u), 1))
-        c[((u + 0.12) / 0.4) ** 2 + ((v + 0.02) / 0.74) ** 2 < 1] = CK
-        c[((u + 0.0) / 0.15) ** 2 + ((v - 0.28) / 0.19) ** 2 < 1] = (1, 1, 1)
-        return c
-    return eye
-
-
-def add_eyes(state, lid=RED, sclera=YELLOW, pupil=INK):
-    look = eye_look(state, eye_open(sclera, pupil), srgb(lid), srgb(INK), line=0.17)
-    for side in (1, -1):
-        c, n = eye_frame(side)
-        col = look if side == 1 else (lambda a, b, f=look: f(-a, b))
-        shape = EYE_SHAPE if side == 1 else [(-a, b) for a, b in EYE_SHAPE]
-        k.decal(c, n, EYE_HALF, col, eps=0.003, rings=20, segs=56, outline=polygon(shape))
-
-
-add_body()
-ab_chevron(DARK)
-chest_v(DARK)
-add_legs()
-add_arms()
-add_head()
-add_crest()
-add_wings()
-add_pincers()
-add_face_v()
-k.build(voxel=0.0055)
-k.eye_states(add_eyes)
-k.export(out)
+if __name__ == "__main__":
+    scizor(*args())
