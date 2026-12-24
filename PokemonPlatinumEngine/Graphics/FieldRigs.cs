@@ -161,6 +161,11 @@ internal sealed class FieldRigs
     // How far under the frame's bottom row the feet stand, as a sprite's (CharacterSprites.DrawBillboard)
     private const float Margin = 0.05f;
 
+    // A cyclist's impostor: the rows left under their place for the nearer wheel, and how far that place is over the frame's bottom row
+    private const int CycleRows = 4;
+    private static readonly float CycleMargin = 80f / CharacterSprites.TexelsPerUnit / 2f
+        - (80f / CharacterSprites.TexelsPerUnit / 2f - Margin) * MathF.Cos(CharacterSprites.ViewPitchDeg * MathF.PI / 180f) + CycleRows / (float)CharacterSprites.TexelsPerUnit;
+
     private static readonly SceneLighting StudioLight = new(Vector3.Normalize(new Vector3(-0.5f, 0.75f, 0.6f)),
         new Vector3(0.62f, 0.58f, 0.52f), new Vector3(0.6f, 0.62f, 0.7f), new Vector3(0.42f, 0.4f, 0.38f));
 
@@ -268,10 +273,11 @@ internal sealed class FieldRigs
             if (live.Contains(i)) continue;
             var stance = figures[i].Pose.Stance;
             if (!HasImpostor(stance)) continue;
-            string name = ImpostorKey(grown[i]!.Type, stance);
+            Overworld.BikeKind? bike = CharacterSprites.Cycles(figures[i].Pose) ? figures[i].Pose.Bike : null;
+            string name = ImpostorKey(grown[i]!.Type, stance, bike);
             if (impostors.TryGetValue(name, out var have)) { impostors[name] = have with { Used = time }; continue; }
             if (bakedOne && !Patient) continue;
-            Bake(context, grown[i]!, time, stance);
+            Bake(context, grown[i]!, time, stance, bike);
             bakedOne = true;
         }
     }
@@ -285,8 +291,9 @@ internal sealed class FieldRigs
     public static bool HasImpostor(Overworld.Stance stance) => FieldRigChoice.LiveIn(stance);
 
     /// <summary>The name a look's impostors are kept under in a stance: the look's own name standing, as it always was; a tug is a fisher's.</summary>
-    public static string ImpostorKey(string look, Overworld.Stance stance) => stance switch
+    public static string ImpostorKey(string look, Overworld.Stance stance, Overworld.BikeKind? bike = null) => stance switch
     {
+        Overworld.Stance.Stand when bike is { } ridden => $"{look}#{ridden}Bike",
         Overworld.Stance.Stand => look,
         Overworld.Stance.Tug => $"{look}#{Overworld.Stance.Fish}",
         _ => $"{look}#{stance}"
@@ -294,10 +301,12 @@ internal sealed class FieldRigs
 
     /// <summary>
     /// An impostor's frame in a stance, in texels (style guide, "Live rigs in the field"): 48 by 64 for a body upright, 80
-    /// by 88 for a fisher (the rod's reach on either side and its tip held up), 112 by 64 for a lier (the body's length on either side).
+    /// by 88 for a fisher (the rod's reach on either side and its tip held up), 112 by 64 for a lier (the body's length on either side),
+    /// 72 by 80 for a cyclist (the bicycle's length and the nearer wheel's foot).
     /// </summary>
-    public static (int W, int H) ImpostorFrame(Overworld.Stance stance) => stance switch
+    public static (int W, int H) ImpostorFrame(Overworld.Stance stance, bool cycling = false) => stance switch
     {
+        Overworld.Stance.Stand when cycling => (72, 80),
         Overworld.Stance.Fish or Overworld.Stance.Tug => (80, 88),
         Overworld.Stance.Lie => (112, ImpostorH),
         _ => (ImpostorW, ImpostorH)
@@ -367,6 +376,13 @@ internal sealed class FieldRigs
         moved.Add(key);
         var pose = f.Pose;
         m.Motion.Fill(ref pose);
+        // On a bicycle the crank goes by what the field says was ridden, and the rider bends low in top gear, not by the gait
+        if (CharacterSprites.Cycles(f.Pose))
+        {
+            pose.Walk = f.Pose.Walk;
+            pose.Running = f.Pose.Running;
+            pose.RunBlend = f.Pose.Running ? pose.RunBlend : 0f;
+        }
         // (drawn off the feet the motion follows: the player's step back in a talk, which no step of theirs is)
         return (pose, m.Motion.Yaw, at + f.Drawn);
     }
@@ -385,10 +401,19 @@ internal sealed class FieldRigs
         {
             var (pose, yaw, at) = posed[i];
             var rig = grown[i]!;
+            // A cyclist's bicycle under them, both tipped in a jump (style guide, "On a bicycle")
+            var bike = CharacterSprites.Cycles(pose) ? BicycleArt.TryGet(Data.CharacterKit.Grown, pose.Bike) : null;
             if (pass == CharacterPass.Depth)
             {
                 // The sun sees the body as it stands, not stretched for the camera
-                CharacterRenderer.Draw(context, rig, pose, Matrix4x4.CreateRotationY(yaw) * Matrix4x4.CreateTranslation(at), CharacterPass.Depth);
+                var stands = Matrix4x4.CreateRotationY(yaw) * Matrix4x4.CreateTranslation(at);
+                if (bike != null)
+                {
+                    stands = BicycleArt.Tilt(rig, pose.Hop) * stands;
+                    BicycleArt.Draw(context, bike, rig, stands, pose.Walk, pose.WheelTurn, CharacterPass.Depth);
+                    stands = BicycleArt.RiderRoot(rig, stands);
+                }
+                CharacterRenderer.Draw(context, rig, pose, stands, CharacterPass.Depth);
                 ShadowTriangles += TrianglesOf(rig, outline: false);
                 continue;
             }
@@ -396,6 +421,14 @@ internal sealed class FieldRigs
             // Under a bridge's deck the boards hide them as they hide a sprite (plan 30, the gate's owed)
             var over = figures[i].Over;
             if (over != null) shaders.SetLiveDeckOver(over);
+            if (bike != null)
+            {
+                root = BicycleArt.Tilt(rig, pose.Hop) * root;
+                BicycleArt.Draw(context, bike, rig, root, pose.Walk, pose.WheelTurn, CharacterPass.Color);
+                BicycleArt.Draw(context, bike, rig, root, pose.Walk, pose.WheelTurn, CharacterPass.Outline);
+                Rlgl.DisableBackfaceCulling();
+                root = BicycleArt.RiderRoot(rig, root);
+            }
             CharacterRenderer.Draw(context, rig, pose, root, CharacterPass.Color);
             CharacterRenderer.Draw(context, rig, pose, root, CharacterPass.Outline);
             if (over != null) { Rlgl.DrawRenderBatchActive(); shaders.SetLiveDeckOver(null); }
@@ -417,7 +450,7 @@ internal sealed class FieldRigs
             // (in the shadow pass too: what the boards hide of a card casts no shadow on them)
             if (f.Over != null) shaders.SetDeckOver(f.Over);
             // (a sitter beyond the live twelve is a seated impostor where the grown body sits)
-            if (grown[i] is { } rig && HasImpostor(f.Pose.Stance) && impostors.TryGetValue(ImpostorKey(rig.Type, f.Pose.Stance), out var views))
+            if (grown[i] is { } rig && HasImpostor(f.Pose.Stance) && impostors.TryGetValue(ImpostorKey(rig.Type, f.Pose.Stance, CharacterSprites.Cycles(f.Pose) ? f.Pose.Bike : null), out var views))
             {
                 // An impostor: the facing of eight nearest the way they face, its foot as a sprite's is
                 var (_, yaw, at) = posed[i];
@@ -429,12 +462,14 @@ internal sealed class FieldRigs
                     var foot = LierCard(at, yaw, LierNeck * crown, GrownAnimation.LieLift * crown, vs);
                     CharacterSprites.DrawCard(card, new Vector3(foot.X, foot.Y - Margin * vs, foot.Z + 0.02f), vs, pass);
                 }
+                else if (CharacterSprites.Cycles(f.Pose))
+                    CharacterSprites.DrawCard(card, CharacterSprites.OnItsFoot(at, CycleMargin, vs, pass == CharacterPass.Depth || MirrorPlane != null) + new Vector3(0, 0, 0.02f), vs, pass);
                 else CharacterSprites.DrawCard(card, new Vector3(at.X, at.Y - Margin * vs, at.Z + 0.02f), vs, pass);
                 if (pass == CharacterPass.Color) { Impostors++; Triangles += 2; }
             }
             else
             {
-                CharacterSprites.DrawBillboard(context, f.Rig, f.Pose, f.Yaw, f.Feet, vs, pass);
+                CharacterSprites.DrawBillboard(context, f.Rig, f.Pose, f.Yaw, f.Feet, vs, pass, MirrorPlane != null);
                 if (pass == CharacterPass.Color) { Sprites++; Triangles += 2; }
             }
             if (f.Over != null) shaders.SetDeckOver(null);
@@ -447,7 +482,8 @@ internal sealed class FieldRigs
     /// </summary>
     public (Texture2D Texture, float Width, float Height)? ReflectionOf(int figure)
     {
-        if (figure < 0 || figure >= figures.Count || grown[figure] is not { } rig || !impostors.TryGetValue(rig.Type, out var views)) return null;
+        if (figure < 0 || figure >= figures.Count || grown[figure] is not { } rig || !impostors.TryGetValue(rig.Type, out var views)
+            || CharacterSprites.Cycles(figures[figure].Pose)) return null;
         var card = views.Views[FieldRigChoice.Facing8(figures[figure].Yaw)];
         return (card.Texture, card.Width, card.Height);
     }
@@ -463,7 +499,7 @@ internal sealed class FieldRigs
     /// A grown look's eight impostors: the rig standing still, turned to each eighth of a turn, seen from 24° above as the
     /// field's sprites are, its painted face drawn small, outlined in ink; into the least lately used place when full.
     /// </summary>
-    private unsafe void Bake(RenderContext context, CharacterRig rig, double time, Overworld.Stance stance = Overworld.Stance.Stand)
+    private unsafe void Bake(RenderContext context, CharacterRig rig, double time, Overworld.Stance stance = Overworld.Stance.Stand, Overworld.BikeKind? bike = null)
     {
         if (impostors.Count >= MostLooks)
         {
@@ -478,24 +514,24 @@ internal sealed class FieldRigs
         var shaders = context.Shaders;
         // (a tug is baked as a fisher: one key for both, ImpostorKey)
         if (stance == Overworld.Stance.Tug) stance = Overworld.Stance.Fish;
-        var (w, h) = ImpostorFrame(stance);
+        var (w, h) = ImpostorFrame(stance, bike != null);
         var views = new CharacterSprites.Card[8];
         for (int k = 0; k < 8; k++)
         {
-            var texture = View(context, rig, k, stance);
+            var texture = View(context, rig, k, stance, bike);
             views[k] = new CharacterSprites.Card(texture, RenderContext.MaterialFor(shaders.Sprite, texture), RenderContext.MaterialFor(shaders.Depth, texture),
                 w / (float)CharacterSprites.TexelsPerUnit, h / (float)CharacterSprites.TexelsPerUnit);
         }
-        impostors[ImpostorKey(rig.Type, stance)] = (views, time);
+        impostors[ImpostorKey(rig.Type, stance, bike)] = (views, time);
     }
 
     /// <summary>
     /// One of a grown look's eight views (<paramref name="k"/> eighths of a turn from facing the eye), as an impostor is
     /// baked: standing still, seen from the sprites' 24°, its face drawn small, outlined in ink. Outside any texture mode.
     /// </summary>
-    private Texture2D View(RenderContext context, CharacterRig rig, int k, Overworld.Stance stance = Overworld.Stance.Stand)
+    private Texture2D View(RenderContext context, CharacterRig rig, int k, Overworld.Stance stance = Overworld.Stance.Stand, Overworld.BikeKind? bike = null)
     {
-        var (w, h) = ImpostorFrame(stance);
+        var (w, h) = ImpostorFrame(stance, bike != null);
         if (!bakeTargets.TryGetValue(w, out var bakeTarget))
             bakeTargets[w] = bakeTarget = Gpu.Target(w, h, "fieldrig");
         var shaders = context.Shaders;
@@ -504,6 +540,7 @@ internal sealed class FieldRigs
         // feet always the margin over its bottom row)
         float frameH = h / (float)CharacterSprites.TexelsPerUnit;
         var look = new Vector3(0, frameH / 2f - Margin, 0);
+        if (bike != null) look -= new Vector3(0, MathF.Cos(pitch), -MathF.Sin(pitch)) * (CycleRows / (float)CharacterSprites.TexelsPerUnit);
         var camera = new Camera3D(look + new Vector3(0, MathF.Sin(pitch), MathF.Cos(pitch)) * 20f, look, Vector3.UnitY, frameH, CameraProjection.Orthographic);
         Raylib.BeginTextureMode(bakeTarget);
         Raylib.ClearBackground(new Color(0, 0, 0, 0));
@@ -512,7 +549,15 @@ internal sealed class FieldRigs
         shaders.SetLighting(Matrix4x4.Identity, StudioLight, camera.Position, 1f);
         shaders.SetCharacterStyle(shadowStrength: 0f, rimStrength: 0.2f);
         shaders.SetStudio();
-        CharacterRenderer.Draw(context, rig, new CharacterPose { Time = 0.4f, Stance = stance }, Matrix4x4.CreateRotationY(k * MathF.PI / 4f), CharacterPass.Color);
+        var pose = new CharacterPose { Time = 0.4f, Stance = stance };
+        var root = Matrix4x4.CreateRotationY(k * MathF.PI / 4f);
+        if (bike is { } ridden)
+        {
+            pose = pose with { Riding = Riding.Bicycle, Bike = ridden, Walk = 0.2f };
+            BicycleArt.Draw(context, BicycleArt.Get(rig.Style.Kit, ridden), rig, root, pose.Walk, 0f, CharacterPass.Color);
+            root = BicycleArt.RiderRoot(rig, root);
+        }
+        CharacterRenderer.Draw(context, rig, pose, root, CharacterPass.Color);
         Raylib.EndMode3D();
         Raylib.EndTextureMode();
         Rlgl.SetClipPlanes(0.01, 1000.0);

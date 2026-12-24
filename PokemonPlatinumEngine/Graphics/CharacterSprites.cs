@@ -8,10 +8,10 @@ using Raylib_cs;
 namespace PokemonPlatinumEngine.Graphics;
 
 /// <summary>Which strip of sprite frames a pose takes its frame from.</summary>
-internal enum SpriteAnim { Idle, Walk, Run, Hop, Wave, Surprised, Nod, Cheer, Bow, Shrug, Point, Laugh, Sit, SitGround, Lie, Swim, Fish, Tug }
+internal enum SpriteAnim { Idle, Walk, Run, Hop, Wave, Surprised, Nod, Cheer, Bow, Shrug, Point, Laugh, Sit, SitGround, Lie, Swim, Fish, Tug, Cycle, CycleLow, CycleHop }
 
-/// <summary>One baked sprite frame: a character type, facing, strip, frame, and its face.</summary>
-internal readonly record struct SpriteKey(CharacterRig Rig, int Facing, SpriteAnim Anim, int Frame, bool Blink, Expression Expression, bool Open = false);
+/// <summary>One baked sprite frame: a character type, facing, strip, frame, its face, and the bicycle under a cyclist.</summary>
+internal readonly record struct SpriteKey(CharacterRig Rig, int Facing, SpriteAnim Anim, int Frame, bool Blink, Expression Expression, bool Open = false, Overworld.BikeKind Bike = Overworld.BikeKind.Bicycle);
 
 /// <summary>
 /// HD-2D characters: each 3D rig is rendered once per facing and animation frame into a small pixel-art sprite (at
@@ -33,7 +33,7 @@ internal static class CharacterSprites
     // Seen a little from above, like hand-drawn overworld sprites
     internal const float ViewPitchDeg = 24f;
 
-    public const int WalkFrames = 8, IdleFrames = 2, HopFrames = 3, EmoteFrames = 6, SwimFrames = 4, TugFrames = 3;
+    public const int WalkFrames = 8, IdleFrames = 2, HopFrames = 3, EmoteFrames = 6, SwimFrames = 4, TugFrames = 3, CycleFrames = 8;
 
     /// <summary>Seconds per idle breath (in and out), as in the idle clip.</summary>
     private const float BreathPeriod = 3.4f;
@@ -85,6 +85,14 @@ internal static class CharacterSprites
             return new SpriteKey(rig, facing, SpriteAnim.Idle, 0, false, Expression.Neutral);
 
         var expression = CharacterAnimation.ExpressionOf(pose);
+        // On a bicycle: the crank's eighth, bent low or not, or a jump's third; no hop, stance's strip or gesture of someone on foot
+        if (Cycles(pose))
+        {
+            var (strip, turn) = pose.Hop > 0f && pose.Hop < 1f
+                ? (SpriteAnim.CycleHop, Math.Clamp((int)(pose.Hop * HopFrames), 0, HopFrames - 1))
+                : (pose.Running ? SpriteAnim.CycleLow : SpriteAnim.Cycle, (int)MathF.Floor(Fraction(pose.Walk) * CycleFrames) % CycleFrames);
+            return new SpriteKey(rig, facing, strip, turn, pose.Blink, expression, pose.MouthOpen, pose.Bike);
+        }
         // A stance has its own two breaths, and nothing else shows over it (plan 11 · C7)
         if (pose.Stance != Overworld.Stance.Stand)
         {
@@ -116,6 +124,11 @@ internal static class CharacterSprites
         int breath = MathF.Sin(pose.Time * MathF.Tau / BreathPeriod) > 0f ? 1 : 0;
         return new SpriteKey(rig, facing, SpriteAnim.Idle, breath, pose.Blink, expression, pose.MouthOpen);
     }
+
+    /// <summary>Whether a pose is a cyclist's: on a bicycle and in no stance, which is taken off it.</summary>
+    internal static bool Cycles(CharacterPose pose) => pose.Riding == Riding.Bicycle && pose.Stance == Overworld.Stance.Stand;
+
+    private static bool IsCycle(SpriteAnim strip) => strip is SpriteAnim.Cycle or SpriteAnim.CycleLow or SpriteAnim.CycleHop;
 
     private static float Fraction(float x) => ((x % 1f) + 1f) % 1f;
 
@@ -206,6 +219,20 @@ internal static class CharacterSprites
                 pose.Stance = Overworld.Stance.Tug;
                 pose.Time = (key.Frame + 0.5f) / TugFrames * Overworld.Seats.TugSeconds;
                 break;
+            case SpriteAnim.Cycle:
+            case SpriteAnim.CycleLow:
+                pose.Riding = Riding.Bicycle;
+                pose.Bike = key.Bike;
+                pose.Running = key.Anim == SpriteAnim.CycleLow;
+                pose.Walk = (key.Frame + 0.5f) / CycleFrames;
+                break;
+            case SpriteAnim.CycleHop:
+                // The pedals level, as one lands
+                pose.Riding = Riding.Bicycle;
+                pose.Bike = key.Bike;
+                pose.Hop = (key.Frame + 0.5f) / HopFrames;
+                pose.Walk = 0.25f;
+                break;
             default:
                 pose.Emote = EmoteOf(key.Anim);
                 pose.EmoteTime = (key.Frame + 0.5f) / EmoteFrames * CharacterAnimation.Duration(pose.Emote);
@@ -218,7 +245,8 @@ internal static class CharacterSprites
     /// <summary>The file a hand-drawn frame is looked for under (in the character type's folder).</summary>
     public static string OverrideName(SpriteKey key) =>
         $"{(key.Facing switch { 0 => "down", 1 => "right", 2 => "up", _ => "left" })}_{key.Anim.ToString().ToLowerInvariant()}_{key.Frame}" +
-        (key.Blink ? "_blink" : "") + (key.Expression != Expression.Neutral ? "_" + key.Expression.ToString().ToLowerInvariant() : "") + (key.Open ? "_open" : "") + ".png";
+        (key.Blink ? "_blink" : "") + (key.Expression != Expression.Neutral ? "_" + key.Expression.ToString().ToLowerInvariant() : "") + (key.Open ? "_open" : "")
+        + (key.Bike != Overworld.BikeKind.Bicycle ? "_" + key.Bike.ToString().ToLowerInvariant() : "") + ".png";
 
     /// <summary>Bakes the sprite this pose needs, if it isn't cached yet. Call outside any texture mode.</summary>
     public static void Prepare(RenderContext context, CharacterRig rig, CharacterPose pose, float yaw) => Bake(context, KeyOf(rig, pose, yaw));
@@ -287,10 +315,15 @@ internal static class CharacterSprites
         var pose = BakePose(key);
         float yaw = key.Facing * MathF.PI / 2f;
         var root = Matrix4x4.CreateRotationY(yaw);
+        // A cyclist's bicycle is drawn with them, the wheels' foot where the feet would be, both tipped in a jump
+        bool cycles = IsCycle(key.Anim);
+        var ground = cycles ? BicycleArt.Tilt(rig, pose.Hop) * root : root;
+        if (cycles) root = BicycleArt.RiderRoot(rig, ground);
 
         var shaders = context.Shaders;
         float pitch = ViewPitchDeg * MathF.PI / 180f;
         var look = new Vector3(0, FrameH / 2f - 0.05f, 0);
+        if (cycles) look -= new Vector3(0, MathF.Cos(pitch), -MathF.Sin(pitch)) * (CycleRows / (float)TexelsPerUnit);
         var camera = new Camera3D(look + new Vector3(0, MathF.Sin(pitch), MathF.Cos(pitch)) * 20f, look, Vector3.UnitY,
             FrameH, CameraProjection.Orthographic);
 
@@ -302,6 +335,8 @@ internal static class CharacterSprites
         shaders.SetCharacterStyle(shadowStrength: 0f, rimStrength: 0.2f);
         shaders.SetStudio();
         CharacterRenderer.Draw(context, rig, pose, root, CharacterPass.Color, drawFace: false);
+        // (the wheels half a turn for one of the crank: with four spokes the last frame runs into the first)
+        if (cycles) BicycleArt.Draw(context, BicycleArt.Get(rig.Style.Kit, key.Bike), rig, ground, pose.Walk, pose.Walk * 0.5f, CharacterPass.Color);
         Raylib.EndMode3D();
         Raylib.EndTextureMode();
         Rlgl.SetClipPlanes(0.01, 1000.0);
@@ -331,18 +366,38 @@ internal static class CharacterSprites
         return canvas;
     }
 
+    /// <summary>Rows left under a cyclist's place in the frame, for the nearer wheel seen from the front or behind.</summary>
+    private const int CycleRows = 4;
+
+    // How far a cyclist's place is over the frame's bottom row, in tiles: where the baking camera puts the ground, and the rows under it
+    private static readonly float CycleMargin = FrameH / 2f - (FrameH / 2f - 0.05f) * MathF.Cos(ViewPitchDeg * MathF.PI / 180f) + CycleRows / (float)TexelsPerUnit;
+
+    /// <summary>
+    /// Where a card whose figure stands <paramref name="margin"/> tiles over its bottom row is stood so that none of it is
+    /// in the ground and all of it shows where it would (style guide, "On a bicycle"): toward the camera by as much as a
+    /// step over the ground lowers a thing on the picture, its bottom row on the ground. In place, with the margin under
+    /// the ground, for the shadow and the mirror (<paramref name="inPlace"/>).
+    /// </summary>
+    internal static Vector3 OnItsFoot(Vector3 feet, float margin, float vs, bool inPlace)
+    {
+        float sin = MathF.Sqrt(MathF.Max(0f, 1f - 1f / (vs * vs)));
+        return inPlace || sin < 0.2f ? feet - new Vector3(0, margin * vs, 0) : feet + new Vector3(0, 0, margin / sin);
+    }
+
     /// <summary>
     /// Draws a prepared sprite as an upright card at <paramref name="feet"/>, stretched by the field's vertical
     /// scale so it reads at its true proportions from the steep camera.
     /// </summary>
-    public static void DrawBillboard(RenderContext context, CharacterRig rig, CharacterPose pose, float yaw, Vector3 feet, float vs, CharacterPass pass)
+    public static void DrawBillboard(RenderContext context, CharacterRig rig, CharacterPose pose, float yaw, Vector3 feet, float vs, CharacterPass pass, bool mirrored = false)
     {
         if (pass == CharacterPass.Outline) return;
         if (!Cache.TryGetValue(KeyOf(rig, pose, yaw), out var baked)) return;
 
         // The sprite's bottom row is a little below the feet (the frame leaves a margin under the shoes)
+        bool cycles = rig.Kind == RigKind.Humanoid && Cycles(pose);
+        if (cycles) feet = OnItsFoot(feet, CycleMargin, vs, pass == CharacterPass.Depth || mirrored);
         var at = new Vector3(WorldRenderer.SnapToTexel(feet.X), feet.Y, WorldRenderer.SnapToTexel(feet.Z));
-        var m = Matrix4x4.CreateScale(FrameW, FrameH * vs, 1f) * Matrix4x4.CreateTranslation(at + new Vector3(0, -0.05f * vs, 0.02f));
+        var m = Matrix4x4.CreateScale(FrameW, FrameH * vs, 1f) * Matrix4x4.CreateTranslation(at + new Vector3(0, cycles ? 0f : -0.05f * vs, 0.02f));
         Raylib.DrawMesh(quad, pass == CharacterPass.Depth ? baked.Depth : baked.Color, Matrix4x4.Transpose(m));
         FrameProfiler.Count(2);
     }
@@ -358,14 +413,14 @@ internal static class CharacterSprites
     public static void DrawReflection(CharacterRig rig, CharacterPose pose, float yaw, Vector3 feet, float pitchDeg, float reach, Camera3D? straight, Reflections.Tint tint)
     {
         if (!Cache.TryGetValue(KeyOf(rig, pose, yaw), out var baked)) return;
-        DrawReflection(baked.Texture, FrameW, FrameH, feet, pitchDeg, reach, straight, tint);
+        DrawReflection(baked.Texture, FrameW, FrameH, feet, pitchDeg, reach, straight, tint, Cycles(pose) ? CycleMargin : 0.05f);
     }
 
     /// <summary>
     /// A frame of <paramref name="FrameW"/> by <paramref name="FrameH"/> tiles mirrored in a puddle as a sprite is, its feet
-    /// 0.05 over its bottom row: a sprite's own, or a grown region's impostor (plan 30 · FM3).
+    /// <paramref name="margin"/> over its bottom row: a sprite's own, or a grown region's impostor (plan 30 · FM3).
     /// </summary>
-    internal static void DrawReflection(Texture2D texture, float FrameW, float FrameH, Vector3 feet, float pitchDeg, float reach, Camera3D? straight, Reflections.Tint tint)
+    internal static void DrawReflection(Texture2D texture, float FrameW, float FrameH, Vector3 feet, float pitchDeg, float reach, Camera3D? straight, Reflections.Tint tint, float margin = 0.05f)
     {
         float sin = MathF.Sin(pitchDeg * MathF.PI / 180f);
         float length = FrameH / sin;
@@ -373,7 +428,7 @@ internal static class CharacterSprites
         if (shown <= 1f / TexelsPerUnit) return;
 
         // The feet stand a little above the sprite's bottom row (DrawBillboard's margin): the mirror starts at them
-        float footV = 1f - 0.05f / FrameH;
+        float footV = 1f - margin / FrameH;
         float endV = MathF.Max(0f, footV - shown * sin / FrameH);
         float x0 = WorldRenderer.SnapToTexel(feet.X) - FrameW / 2f, x1 = x0 + FrameW;
         float z0 = WorldRenderer.SnapToTexel(feet.Z), z1 = z0 + MathF.Round(shown * TexelsPerUnit) / TexelsPerUnit;
@@ -455,13 +510,13 @@ internal static class CharacterSprites
     /// Every frame of a strip for one facing, side by side, enlarged without filtering (for the harness's sprite
     /// sheets). Bakes what isn't baked yet; call outside any texture mode.
     /// </summary>
-    internal static Image Sheet(RenderContext context, string npcType, int facing, SpriteAnim anim, int frames, int scale, bool blink = false, Expression expression = Expression.Neutral)
+    internal static Image Sheet(RenderContext context, string npcType, int facing, SpriteAnim anim, int frames, int scale, bool blink = false, Expression expression = Expression.Neutral, Overworld.BikeKind bike = Overworld.BikeKind.Bicycle)
     {
         var rig = CharacterModels.Get(npcType, context.Shaders);
         var sheet = new PixelCanvas(SpriteW * frames, SpriteH);
         for (int f = 0; f < frames; f++)
         {
-            var key = new SpriteKey(rig, facing, anim, f, blink, expression);
+            var key = new SpriteKey(rig, facing, anim, f, blink, expression, Bike: bike);
             Bake(context, key);
             sheet.Blit(LoadOverride(key) ?? Render(context, key), f * SpriteW, 0);
         }
