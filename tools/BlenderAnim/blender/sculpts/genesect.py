@@ -1,185 +1,85 @@
-# Genesect sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Genesect (No. 649) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/genesect.py -- <the export's Genesect.glb> <out.glb>
-#
-# From the references: a purple insect of war standing upright, angular and smooth like a machine. The head is a long
-# pointed wedge held forward at shoulder height (no saucer), its snout tip pink, a white grin of teeth along each
-# side and a great red compound eye behind it with two pale lenses. Light lavender ball joints at the neck, the
-# shoulders and the hips; the thorax banded, a pale V plate low on the front. On the back a purple housing carries a
-# great pale cannon pointing forward over the head, a dark bore at its mouth and the drive's slot (yellow-orange) on
-# its top at the back, dark gaps under it. Thin angular arms: an upper arm to the elbow, then a long flat blade of a
-# forearm down and forward to a white claw. Digitigrade legs: block thighs angled out, a pointed knee, shins flaring
-# to a white pointed toe and a heel spur. Limbs stout enough to read.
-# The frame is in named constants and functions (the drives change DRIVE): build under __main__.
-# Bones: body (0, 0, 0.36); head (0, -0.03, 0.48); arms (+-0.08, -0.03, 0.46); legs (+-0.06, 0, 0.26). The export
-# stands 0.72 tall.
+# From its two pictures: an old hunter rebuilt in steel. A wide saucer of a head with a pale lip and two red lamps for
+# eyes, thrust forward under the cannon on its back; a banded chest hung between two pale shoulder drums; thin arms that
+# swell to blades with pale claws; a cone of an abdomen with a pale plate, two pointed skirts and long flared shins.
+# Built of hard plates on a thin fused core, laid out in the picture's pixels on lugia.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, hull, lathe, ring_band, outward, srgb, inside, unit, eye_look, polygon, boxy, args)
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, hull, lathe, torus, smoothstep, unit, outward, srgb, args, sibling
 
-PURPLE = "#A274CC"
-PURPLE_D = "#7E54A8"
-JOINT = "#CFB6E6"
-PALE = "#ECE0F4"
-CLAW = "#F4EEF8"
-GAP = "#2C3140"
-DRIVE = "#F2A81E"
-SNOUT = "#F08A92"
-TEETH = "#F6F4F6"
-EYE_RED, EYE_RIM, EYE_LENS = "#E2404E", "#8E1A2C", "#F7A8AE"
-
-H = np.array([0.0, -0.11, 0.488])        # the head's centre
-HR = np.array([0.078, 0.165, 0.072])
-SHOULDER = np.array([0.085, -0.03, 0.455])
-ELBOW = np.array([0.165, -0.065, 0.385])
-HAND = np.array([0.205, -0.15, 0.225])
-HIP = np.array([0.062, 0.0, 0.265])
-KNEE = np.array([0.12, -0.055, 0.155])
-ANKLE = np.array([0.13, 0.02, 0.035])
+Z = sibling("zekrom"); L_, U, C, D, g, painted = Z.L_, Z.U, Z.C, Z.D, Z.g, Z.painted
+PURPLE, LIGHT, DEEP, PALE, PALEDK, DARK, RED, REDLT, DRIVE, INK = "#9A6CB6", "#BE94D2", "#66437F", "#EBDDEA", "#B9A5C0", "#33303C", "#E2485A", "#F59A9C", "#EFA62C", "#1B1822"
+B = U.Board(278, 545, 0.00135, 0.0); Q = B.q; at = B.at
 
 
-def box_along(a, b, w0, t0, w1, t1, up=(0, 0, 1)):
-    """A flat-faced limb from a to b: a rectangle w0 by t0 at a growing to w1 by t1 at b (a hull)."""
-    a, b = np.array(a, float), np.array(b, float)
-    d = b - a; d /= np.linalg.norm(d)
-    s = np.cross(d, up); s /= np.linalg.norm(s)
-    f = np.cross(s, d)
-    pts = []
-    for c, w, t in ((a, w0, t0), (b, w1, t1)):
-        for sx in (1, -1):
-            for sy in (1, -1):
-                pts.append(c + s * sx * w / 2 + f * sy * t / 2)
-    return hull(pts)
+def plate(k, name, P, bone, tones=(DEEP, PURPLE, LIGHT), merge=9.0):
+    """A hard plate: the hull of places (X, Y, depth), each face toned by the light that falls on it."""
+    V, F = hull([at(*p) for p in P], merge=merge); c = np.zeros((len(V), 3)); l = unit(-0.2, -0.5, 0.85)
+    for f in F:
+        n = unit(*np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]])); c[f] = D.ramp([n @ l], [(-0.6, tones[0]), (0.25, tones[1]), (0.95, tones[2])])[0]
+    k.bird.add(name, (V, F), None, bone, tint=np.clip(c, 0, 1), fuse=False, surface="metal")
 
 
-def point_along(a, d, length, w, t, up=(0, 0, 1)):
-    """A pointed claw: a kite-section root at a narrowing to a point length along d (a hull)."""
-    a = np.array(a, float); d = np.array(d, float); d /= np.linalg.norm(d)
-    s = np.cross(d, up); s /= np.linalg.norm(s)
-    f = np.cross(s, d)
-    return hull([a + s * w / 2, a - s * w / 2, a + f * t / 2, a - f * t / 2, a - d * 0.004, a + d * length])
+def ring(P, w, d=0.0):
+    """The places of a cross section thrown out in depth: each (X, Y) at d + w and d - w."""
+    return [(x, y, d + s * w) for x, y in P for s in (1, -1)]
 
 
-# --- the body -------------------------------------------------------------------------------------------------------------
-def add_body(k):
-    k.add("thorax", ell((0, 0.012, 0.405), (0.078, 0.066, 0.078), deform=boxy(3)), PURPLE, "body")
-    k.add("waist", ell((0, 0.012, 0.325), (0.052, 0.046, 0.05)), PURPLE, "body")
-    k.add("waistring", ring_band((0, 0.012, 0.328), (0, 0, 1), 0.05, 0.022, thick=0.008), JOINT, "body", fuse=False,
-          surface="metal")
-    k.add("pelvis", ell((0, 0.004, 0.272), (0.07, 0.058, 0.05), deform=boxy(3)), PURPLE, "body")
-    k.add("neck", tube([(0, -0.02, 0.43), (0, -0.05, 0.47)], [0.034, 0.032]), PURPLE, "head")
-    k.add("neckring", ring_band((0, -0.034, 0.448), unit(0, -0.6, 0.8), 0.033, 0.02, thick=0.008), JOINT, "head",
-          fuse=False, surface="metal")
-    # Bands across the thorax
-    k.paint(lambda P: sum(inside(np.abs(P[:, 2] - z) - 0.004, 0.0025) for z in (0.375, 0.41, 0.445))
-            * (P[:, 1] < 0.03), PURPLE_D, on=["thorax"])
-    # The pale V plate low on the front (pelvis)
-    k.decal((0, -0.054, 0.272), (0, -1, 0), (0.05, 0.038), PALE, eps=0.003,
-            outline=polygon([(-1, 0.9), (1, 0.9), (0, -1)]), rings=8, segs=40)
+def limb(k, name, p, q, r0, r1, bone, colour=PURPLE):
+    k.add(name, outward(tube([p, (np.array(p) + np.array(q)) / 2, q], [r0 * Q, (r0 + r1) / 2 * Q, r1 * Q], seg=16, per=4)), colour, bone, fuse=False, surface="metal")
 
 
-def add_head(k):
-    def wedge(V):
-        V = boxy(3)(V)
-        f = 1 - 0.62 * np.clip(-V[:, 1], 0, 1)
-        V[:, 0] *= f; V[:, 2] *= 1 - 0.45 * np.clip(-V[:, 1], 0, 1)
-        V[:, 2] = np.where(V[:, 2] > 0, V[:, 2] * 0.85, V[:, 2])
-        return V
-    k.add("head", ell(H, HR, rot=(-8, 0, 0), deform=wedge), PURPLE, "head")
-    k.add("crown", ell(H + (0, 0.08, 0.01), (0.074, 0.07, 0.066), deform=boxy(2.6)), PURPLE, "head")
-    # The pink tip of the snout
-    tip = H[1] - HR[1] * 0.98
-    k.paint(lambda P: inside(P[:, 1] - (tip + 0.011), 0.002) * (np.abs(P[:, 0]) < 0.06) * (P[:, 2] > 0.38),
-            SNOUT, on=["head"])
-
-
-def add_teeth(k):
-    """A white grin along each side of the head, one clean strip with a dark edge."""
+def genesect(src, out):
+    k = Kit(src, coat="metal"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=PURPLE: b.add(n, s, c, bone); PALES = (PALEDK, PALE, "#FBF4F8")
+    # the core, a dark spine from the neck to the hip
+    A("spine", tube([at(238, 200, 0.0), at(222, 252, 0.0), at(224, 300, 0.0), at(246, 350, 0.0)], [34 * Q, 38 * Q, 21 * Q, 24 * Q], seg=26, per=8), c=DEEP); A("neck", tube([at(222, 70, 0.0), at(238, 120, 0.0), at(248, 190, 0.0)], [24 * Q, 27 * Q, 34 * Q], seg=22, per=8), c=DEEP)
+    # the chest in bands, a pale drum at each shoulder
+    for i, (x, y, r, c) in enumerate(((236, 214, 47, PURPLE), (224, 236, 48, LIGHT), (212, 258, 41, PURPLE))):
+        a = unit(*(np.array(at(206, 280, 0.0)) - np.array(at(240, 200, 0.0)))); k.add(f"band{i}", outward(tube([np.array(at(x, y, 0.012)) - a * 15 * Q, np.array(at(x, y, 0.012)) - a * 9 * Q, np.array(at(x, y, 0.012)) + a * 9 * Q, np.array(at(x, y, 0.012)) + a * 15 * Q], [r * 0.86 * Q, r * Q, r * Q, r * 0.82 * Q], seg=34, per=3)), c, "body", fuse=False, surface="metal")
+    n = unit(*(B.N * 0.7 + B.E * 0.7)); 
+    for t, p, m in (("R", at(262, 206, 0.075), n), ("L", at(196, 222, -0.05), -n)):
+        p = np.array(p); k.add("drum" + t, lathe(p, m, [(r_ * Q, h_ * Q) for r_, h_ in ((0, -22), (28, -22), (33, -16), (33, 8), (27, 13), (17, 13), (15, 9), (0, 9))]), PALE, "body", fuse=False, surface="metal"); k.add("hub" + t, ell(p + m * 9 * Q, (10 * Q,) * 3, sub=3), DEEP, "body", fuse=False, surface="metal")
+    # the head: a saucer in facets, its top plate, the pale lip with its teeth
+    TOP = [(10, 188), (52, 146), (92, 96), (140, 86), (206, 112), (236, 148), (238, 172)]
+    plate(k, "crown", ring([(14, 190), (232, 172)], 0.045, 0.07) + ring([(66, 144), (150, 128)], 0.055, 0.075) + ring([(96, 104), (136, 98)], 0.018, 0.075) + ring([(212, 134)], 0.06, 0.062) + ring([(110, 200), (180, 196)], 0.092, 0.07) + ring([(40, 204)], 0.055, 0.075), "head")
+    plate(k, "chin", ring([(18, 198), (40, 214), (118, 222), (186, 206), (222, 184)], 0.05, 0.07) + ring([(112, 206), (178, 198)], 0.09, 0.07), "head", (DEEP, "#7C5298", PURPLE))
+    plate(k, "ridge", ring([(66, 138), (100, 92), (132, 84), (190, 108), (150, 132)], 0.016, 0.075) + ring([(82, 144), (150, 136)], 0.045, 0.075), "head", (PURPLE, LIGHT, "#D2AEE2"))
+    for i in range(8):
+        t = i / 7; p = np.array(at(26 + 92 * t, 200 + 9 * math.sin(t * 2.2), 0.13 + 0.034 * t)); k.add(f"tooth{i}", ell(p, (5.6 * Q, 5.0 * Q, 5.6 * Q), sub=3), PALE, "head", fuse=False, surface="shell")
+    k.add("lamp", ell(at(14, 192, 0.085), (9 * Q, 9 * Q, 8 * Q), sub=3), REDLT, "head", fuse=False, glow=RED)
+    # the cannon on its back: a pale muzzle with a three-cornered bore, the body, its wing over the shoulder, the drive
+    a, e = np.array(at(150, 44, 0.045)), np.array(at(28, 30, 0.105)); d_ = unit(*(e - a)); u = unit(*np.cross((0, 0, 1.0), d_)); w = np.cross(d_, u)
+    k.add("barrel", lathe(a, d_, [(0, -0.02), (36 * Q, -0.02), (39 * Q, 0.0), (32 * Q, np.linalg.norm(e - a) * 0.6), (25 * Q, np.linalg.norm(e - a) - 0.006), (22 * Q, np.linalg.norm(e - a)), (0, np.linalg.norm(e - a))]), PALE, "body", fuse=False, surface="metal")
+    V, F = hull([e + d_ * s + (u * math.cos(t) + w * math.sin(t)) * 16.5 * Q for s in (-0.01, 0.003) for t in (math.pi / 2, math.pi / 2 + 2.1, math.pi / 2 - 2.1)], merge=4); k.add("bore", (V, F), INK, "body", fuse=False, surface="metal")
+    plate(k, "mount", ring([(142, 6), (142, 78), (228, 26), (232, 96), (268, 54), (250, 108)], 0.042, 0.03), "body"); plate(k, "wingR", ring([(190, 40), (222, 34)], 0.02, 0.06) + ring([(250, 62), (300, 66), (302, 98), (262, 112), (228, 96)], 0.02, 0.095), "body", (DEEP, PURPLE, LIGHT)); plate(k, "wingL", ring([(190, 58), (224, 120), (268, 116), (250, 70)], 0.016, -0.055), "body", (DARK, DEEP, PURPLE))
+    plate(k, "drive", ring([(188, 14), (194, 36), (246, 24), (244, 46)], 0.026, 0.035), "body", ("#B87414", DRIVE, "#FFC860")); k.add("stub", outward(tube([at(196, 22, 0.0), at(196, 2, 0.0)], [11 * Q, 12 * Q], seg=18)), DARK, "body", fuse=False, surface="metal")
+    # the arms: a thin link, then a blade that swells and ends in a pale claw
+    limb(k, "linkR", at(276, 206, 0.1), at(318, 178, 0.125), 7, 9, "armR"); plate(k, "elbowR", ring([(300, 186), (318, 164), (350, 158), (336, 192)], 0.013, 0.125), "armR"); plate(k, "foreR", ring([(330, 158), (346, 116), (336, 196), (300, 262), (282, 256)], 0.012, 0.125) + ring([(318, 200), (304, 236)], 0.027, 0.13), "armR"); plate(k, "clawR", ring([(276, 240), (306, 246), (288, 268)], 0.021, 0.13) + ring([(256, 288)], 0.002, 0.135), "armR", PALES)
+    limb(k, "linkL", at(186, 240, -0.045), at(144, 252, -0.03), 8, 9, "armL"); plate(k, "elbowL", ring([(156, 246), (142, 238), (120, 262), (136, 274)], 0.014, -0.02), "armL"); plate(k, "foreL", ring([(142, 262), (112, 262), (52, 312), (62, 334), (98, 322)], 0.012, 0.0) + ring([(100, 282), (74, 312)], 0.026, 0.0), "armL"); plate(k, "clawL", ring([(48, 304), (74, 328), (56, 338)], 0.019, 0.01) + ring([(28, 368)], 0.002, 0.02), "armL", PALES)
+    # the abdomen: a waist, a cone with its pale plate, the skirts
+    plate(k, "waist", ring([(196, 282), (232, 268), (250, 300), (204, 316)], 0.036, 0.005), "body"); plate(k, "cone", ring([(202, 304), (258, 300), (276, 372), (222, 352)], 0.048, 0.0) + ring([(270, 438)], 0.006, -0.01), "body", (DEEP, PURPLE, LIGHT)); plate(k, "plate", [(196, 336, 0.055), (232, 352, 0.07), (268, 338, 0.06), (270, 372, 0.052), (238, 392, 0.05), (206, 368, 0.05), (200, 350, 0.0), (262, 360, 0.0), (238, 384, 0.0)], "body", PALES)
+    # the legs: a thigh under a pointed skirt, a joint, a long shin that flares over a pale toe
+    limb(k, "thighR", at(262, 332, 0.04), at(326, 402, 0.075), 18, 14, "legR", DEEP); plate(k, "skirtR", ring([(268, 268), (306, 300), (350, 410), (322, 398), (296, 420), (276, 340)], 0.017, 0.075) + ring([(290, 322)], 0.032, 0.075), "legR")
+    plate(k, "shinR", ring([(306, 396), (346, 402), (398, 500), (386, 508), (340, 496), (316, 440)], 0.022, 0.09) + ring([(340, 440)], 0.04, 0.095), "legR"); plate(k, "toeR", ring([(332, 496), (380, 500), (362, 484)], 0.026, 0.1) + ring([(394, 540)], 0.006, 0.12) + ring([(372, 530)], 0.018, 0.11), "legR", PALES)
+    limb(k, "thighL", at(216, 326, -0.03), at(160, 372, -0.05), 17, 13, "legL", DEEP); plate(k, "skirtL", ring([(208, 296), (174, 316), (118, 398), (146, 386), (160, 414), (206, 336)], 0.016, -0.045) + ring([(176, 348)], 0.03, -0.045), "legL")
+    plate(k, "shinL", ring([(140, 392), (172, 396), (170, 484), (110, 492), (106, 484), (138, 430)], 0.02, -0.055) + ring([(152, 440)], 0.036, -0.052), "legL"); plate(k, "toeL", ring([(108, 484), (160, 480), (130, 472)], 0.022, -0.05) + ring([(74, 512), (118, 512)], 0.009, -0.04), "legL", PALES)
+    # the red lamps of the eyes, on thin plates of the core lying on the saucer
+    V, F = hull([at(*p) for p in ring([(14, 190), (232, 172)], 0.045, 0.07) + ring([(66, 144), (150, 128)], 0.055, 0.075) + ring([(96, 104), (136, 98)], 0.018, 0.075) + ring([(212, 134)], 0.06, 0.062) + ring([(110, 200), (180, 196)], 0.092, 0.07) + ring([(40, 204)], 0.055, 0.075)], merge=9); shell = BVHTree.FromPolygons([tuple(v) for v in V], F); where = []
+    for i, s in enumerate((1, -1)):
+        d = unit(*(B.N * s - B.E * 0.12 + np.array([0, 0, 0.25]))); p, m, _, _ = shell.ray_cast(Vector(np.array(at(162, 170, 0.07)) + d * 0.4), Vector(-d)); p, m = np.array(p), unit(*m); x_ = unit(*np.cross((0, 0, 1.0), m)); y_ = np.cross(m, x_); S = ell((0, 0, 0), (0.06, 0.038, 0.0105), sub=5); A(f"pan{i}", (p + S[0][:, :1] * x_ + S[0][:, 1:2] * y_ + S[0][:, 2:3] * m, S[1]), "head", DEEP); where.append((p + m * 0.0105, m))
+    ob = b.build(voxel=0.0062, smooth=4, band=0.004, wband=0.035)
+    EYE = [(-1.0, -0.75), (-0.45, 0.15), (0.2, 0.7), (1.0, 1.0), (0.9, 0.1), (0.5, -0.6), (-0.3, -0.95)]
     def look(u, v):
-        c = np.tile(srgb(TEETH), (len(u), 1))
-        c[np.abs(u) > 0.7] = srgb(GAP)
+        c = np.tile(srgb(RED), (len(u), 1)); r = np.hypot((u + 0.1) / 0.7, (v - 0.1) / 0.8); c = c + (srgb(REDLT) - c) * np.clip(1 - r, 0, 1)[:, None]
+        for x in (-0.16, 0.24):
+            q = np.hypot((u - x) / 0.15, (v + 0.05) / 0.3); c[(q < 1) & (q > 0.56)] = srgb("#9E2436")
         return c
-    for sx in (1, -1):
-        k.decal((sx * 0.052, -0.17, 0.462), unit(sx, -0.3, -0.15), (0.009, 0.05), look, up=unit(0, -1, -0.12),
-                eps=0.003, rings=6, segs=40)
-
-
-def add_arms(k):
-    k.add("shoulder", ell(SHOULDER, (0.032, 0.032, 0.032), sub=3), JOINT, "arm{s}", fuse=False, mirror=True,
-          surface="metal")
-    k.add("upper", box_along(SHOULDER + (0.01, 0, 0), ELBOW, 0.036, 0.034, 0.03, 0.03), PURPLE, "arm{s}",
-          fuse=False, mirror=True, surface="metal")
-    k.add("elbow", ell(ELBOW, (0.022, 0.022, 0.022), sub=3), JOINT, "arm{s}", fuse=False, mirror=True, surface="metal")
-    # The forearm: a long flat blade, broad at the elbow, its face turned out and forward
-    k.add("fore", box_along(ELBOW, HAND, 0.05, 0.03, 0.03, 0.024, up=unit(1, -0.6, 0)), PURPLE, "arm{s}",
-          fuse=False, mirror=True, surface="metal")
-    k.add("claw", point_along(HAND + (0, 0, 0.004), HAND - ELBOW, 0.05, 0.03, 0.024, up=unit(1, -0.6, 0)), CLAW,
-          "arm{s}", fuse=False, mirror=True, surface="metal")
-
-
-def add_legs(k):
-    k.add("hip", ell(HIP + (0.012, 0, 0), (0.036, 0.036, 0.036), sub=3), JOINT, "leg{s}", fuse=False, mirror=True,
-          surface="metal")
-    k.add("thigh", box_along(HIP + (0.02, 0, 0), KNEE, 0.066, 0.05, 0.05, 0.044, up=(0, -1, 0.3)), PURPLE, "leg{s}",
-          fuse=False, mirror=True, surface="metal")
-    k.add("kneeball", ell(KNEE, (0.03, 0.03, 0.03), sub=3), JOINT, "leg{s}", fuse=False, mirror=True, surface="metal")
-    k.add("knee", point_along(KNEE + (0, -0.01, 0.005), (0.1, -1, 0.45), 0.05, 0.036, 0.032), PURPLE, "leg{s}",
-          fuse=False, mirror=True, surface="metal")
-    k.add("shin", box_along(KNEE, ANKLE, 0.04, 0.038, 0.062, 0.05, up=(0, -1, 0.1)), PURPLE, "leg{s}",
-          fuse=False, mirror=True, surface="metal")
-    k.add("toe", point_along(ANKLE + (0, -0.01, -0.012), (0.05, -1, -0.15), 0.07, 0.044, 0.03), CLAW, "leg{s}",
-          fuse=False, mirror=True, surface="metal")
-    k.add("heel", point_along(ANKLE + (0, 0.02, -0.01), (0, 1, -0.1), 0.04, 0.032, 0.026), CLAW, "leg{s}",
-          fuse=False, mirror=True, surface="metal")
-
-
-def add_cannon(k, drive=DRIVE):
-    """The housing on the back, the cannon pointing forward over the head and the drive's slot on top."""
-    house = [(sx * 0.05, y, z) for sx in (1, -1) for y, z in ((-0.03, 0.6), (-0.03, 0.655), (0.13, 0.665),
-                                                             (0.17, 0.62), (0.12, 0.57), (0.02, 0.575))]
-    k.add("housing", hull(house), PURPLE, "body", fuse=False, surface="metal")
-    k.add("under", hull([(sx * 0.044, y, z) for sx in (1, -1) for y, z in ((0.03, 0.45), (0.1, 0.47), (0.02, 0.585), (0.11, 0.585),
-                                                                          (0.0, 0.6))]),
-          GAP, "body", fuse=False, surface="metal")
-    d = unit(0, -1, 0.06)
-    c = np.array([0, 0.02, 0.632])
-    k.add("barrel", lathe(c, d, [(0, 0), (0.046, 0.0), (0.048, 0.05), (0.04, 0.24), (0.042, 0.27), (0.024, 0.27),
-                                 (0.024, 0.235), (0, 0.235)], seg=40), PALE, "body", fuse=False, surface="metal")
-    k.add("bore", lathe(c, d, [(0, 0.2), (0.0235, 0.2), (0.0235, 0.262), (0, 0.262)], seg=32), GAP, "body",
-          fuse=False, surface="metal")
-    k.add("drive", hull([(sx * 0.028, y, z) for sx in (1, -1) for y, z in ((0.08, 0.655), (0.08, 0.705), (0.15, 0.705),
-                                                                          (0.15, 0.655))]),
-          drive, "body", fuse=False, surface="metal")
-
-
-# --- the eyes: great red compound eyes with two pale lenses ---------------------------------------------------------------
-def eye_open(u, v):
-    c = np.tile(srgb(EYE_RIM), (len(u), 1))
-    c[(u / 0.86) ** 2 + (v / 0.82) ** 2 < 1] = srgb(EYE_RED)
-    for cu in (-0.38, 0.32):
-        r = ((u - cu) / 0.3) ** 2 + ((v + 0.02) / 0.42) ** 2
-        c[r < 1] = srgb(EYE_LENS)
-        c[r < 0.38] = srgb(EYE_RED)
-    return c
-
-
-def eyes(k, state):
-    f = eye_look(state, eye_open, srgb(EYE_RIM), srgb(GAP), line=0.16)
-    for side in (1, -1):
-        col = f if side == 1 else (lambda a, b, g=f: g(-a, b))
-        k.decal((side * 0.068, -0.085, 0.5), unit(side * 0.85, -0.5, 0.15), (0.04, 0.031), col,
-                up=unit(0, 0.2, 1), eps=0.003, rings=20, segs=56)
+    D.eyes5(b, k.name, where, (0.05, 0.031), EYE, look, DEEP, REDLT, rim=INK, rimwide=1.14, cut=(0.12, 0.5), shut=1.0, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    k = Kit(src, coat="metal")
-    add_body(k)
-    add_head(k)
-    add_teeth(k)
-    add_arms(k)
-    add_legs(k)
-    add_cannon(k)
-    k.build(voxel=0.006, band=0.005)
-    k.eye_states(lambda s: eyes(k, s))
-    k.export(out)
+    genesect(*args())
