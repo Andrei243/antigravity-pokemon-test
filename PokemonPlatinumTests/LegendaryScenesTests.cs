@@ -35,6 +35,25 @@ public class LegendaryScenesTests
         ["slumbering_weald.Legend Zacian"] = "plan 33 GL7's legend in the Weald's fog (a Sword game); its beat is owed to plan 29 LS",
         ["slumbering_weald.Legend Zamazenta"] = "plan 33 GL7's legend in the Weald's fog (a Shield game); its beat is owed to plan 29 LS",
         ["Wyndon_EnergyPlant.OnEnter Eternatus"] = "plan 33 GL7's first battle with Eternatus on the Energy Plant's roof; its beat is owed to plan 29 LS",
+        // Plan 33 · GL8 and GL9's legends of the Isle of Armor and the Crown Tundra, written with no beat of plan 29's
+        ["IcebergRuins.Titan Regice"] = "plan 33 GL9's temple of the Crown Tundra; its beat is owed to plan 29 LS",
+        ["IronRuins.Titan Registeel"] = "plan 33 GL9's temple of the Crown Tundra; its beat is owed to plan 29 LS",
+        ["RockPeakRuins.Titan Regirock"] = "plan 33 GL9's temple of the Crown Tundra; its beat is owed to plan 29 LS",
+        ["SplitDecisionRuins.Regieleki Regieleki"] = "plan 33 GL9's temple of the Crown Tundra; its beat is owed to plan 29 LS",
+        ["SplitDecisionRuins.Regidrago Regidrago"] = "plan 33 GL9's temple of the Crown Tundra; its beat is owed to plan 29 LS",
+        ["armor_potbottom_desert.Moltres Moltres-Galar"] = "plan 33 GL9's bird of the three lands; its beat is owed to plan 29 LS",
+        ["tundra_frostpoint_field.ArticunoMet Articuno-Galar"] = "plan 33 GL9's bird of the three lands; its beat is owed to plan 29 LS",
+        ["tundra_ballimere_lake.Keldeo Keldeo"] = "plan 33 GL9's meeting at Ballimere Lake; its beat is owed to plan 29 LS",
+        ["tundra_crown_shrine.TheKingsBattle Calyrex-Ice"] = "plan 33 GL9's king at the Crown Shrine; its beat is owed to plan 29 LS",
+        ["tundra_crown_shrine.TheKingsBattle Calyrex-Shadow"] = "plan 33 GL9's king at the Crown Shrine; its beat is owed to plan 29 LS",
+        ["tundra_freezington.Calyrex Glastrier"] = "plan 33 GL9's steed in Freezington; its beat is owed to plan 29 LS",
+        ["tundra_freezington.Calyrex Spectrier"] = "plan 33 GL9's steed in Freezington; its beat is owed to plan 29 LS",
+        ["tundra_frostpoint_field.Cobalion Cobalion"] = "plan 33 GL9's Sword of Justice; its beat is owed to plan 29 LS",
+        ["tundra_giants_bed.Virizion Virizion"] = "plan 33 GL9's Sword of Justice; its beat is owed to plan 29 LS",
+        ["tundra_lakeside_cave.Terrakion Terrakion"] = "plan 33 GL9's Sword of Justice; its beat is owed to plan 29 LS",
+        ["tundra_old_cemetery.Spectrier Spectrier"] = "plan 33 GL9's steed in the Old Cemetery; its beat is owed to plan 29 LS",
+        ["tundra_snowslide_slope.Glastrier Glastrier"] = "plan 33 GL9's steed on Snowslide Slope; its beat is owed to plan 29 LS",
+        ["wild_area_rolling_fields.ZapdosThird Zapdos-Galar"] = "plan 33 GL9's bird of the three lands; its beat is owed to plan 29 LS",
     };
 
     /// <summary>Whether a wild battle's species (or form) is a legendary or a mythical one.</summary>
