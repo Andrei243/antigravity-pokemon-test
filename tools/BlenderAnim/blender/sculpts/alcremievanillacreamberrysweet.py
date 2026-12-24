@@ -1,30 +1,21 @@
-# Alcremie's creams and sweets (62 forms) as its Vanilla Cream with the Strawberry Sweet (alcremie.py, untouched)
-# through the kit's variant():
+# Alcremie's creams and sweets (62 forms): alcremie.py's own sculpt handed another cream and another sweet.
 #   blender --background --factory-startup --python sculpts/alcremievanillacreamberrysweet.py -- <export> <out.glb>
 # The family's two tables are here, a table an axis: CREAMS (nine) and SWEETS (seven). Every other form's script
 # calls alcremies() through sibling with its own cream and sweet.
-# From the pictures:
-# - The cream is the body's tone (every part of cream, the eyes' lids and the mouth's ground with it), its shade at the
-#   puddle's rim, and the thin swirls' colour. Three creams and the three swirls grade some parts into another colour:
-#   the peak's tip, the locks' hanging ends, the gown's hem with the puddle (Mint and Lemon: lilac-white lock ends and
-#   Lemon a white tip; Ruby Swirl: pink tip, ends and hem; Caramel Swirl: white tip, ends and hem; Rainbow Swirl: a
-#   pink tip, golden ends and a blue hem), with the swirls running on over the grading.
-# - The sweet is the pair of pieces on the puffs (the base's strawberries left out and the sweet's own added in their
-#   place) AND the eyes' colour: the iris, its deep pupil and its rim, and the two dots on the brow, take the sweet's
-#   colour (red with the strawberry, blue with the berries, pink with the heart, yellow with the star, green with the
-#   clover, orange with the flower, purple with the ribbon). The eye's rim colour is also the mouth's ink in the base:
-#   the mouth takes the sweet's dark tone with it, which reads as the same small dark mouth.
+# From the pictures: the cream is the body's tone, its shade at the puddle's rim and the swirls' colour, and three
+# creams and the three swirls grade the peak's tip, the locks' ends or the hem into another; the sweet is the pair of
+# pieces on the puffs and the colour of the eyes and the brow's dots.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import variant, args, sibling, ell, slab, unit, outward, smoothstep
+from sculptkit import args, sibling, ell, slab, unit, outward
 
 al = sibling("alcremie")
 
 # --- the creams ----------------------------------------------------------------------------------------------------
 #            cream       shade      swirl      the peak's tip  the locks' ends  the hem
 CREAMS = {
-    "Vanilla-Cream": (al.CREAM, al.SHADE, al.SWIRL, None, None, None),
+    "Vanilla-Cream": al.VANILLA,
     "Ruby-Cream":    ("#F6D0DE", "#E6B2C6", "#E8829E", None, None, None),
     "Matcha-Cream":  ("#E0ECC4", "#C8DAA4", "#88C454", None, None, None),
     "Mint-Cream":    ("#D4EEEC", "#B4DAD6", "#46C2C8", None, "#E4DAF0", None),
@@ -38,7 +29,7 @@ CREAMS = {
 # --- the sweets ----------------------------------------------------------------------------------------------------
 #          the iris    its pupil  its rim    the brow's dots  the sweet's colours (main, second)
 SWEETS = {
-    "Strawberry": (al.EYE_RED, al.EYE_DEEP, al.EYE_RIM, al.BERRY_DEEP, None),
+    "Strawberry": (*al.STRAWBERRY, None),
     "Berry":      ("#3478D2", "#143E8C", "#0E2C64", "#2462B4", ("#2A66C4", "#A8D0F4")),
     "Love":       ("#F07898", "#B83E5E", "#882842", "#D45878", ("#F2849C", "#FBC4D2")),
     "Star":       ("#EED41E", "#A08A0E", "#6A5A08", "#C4A414", ("#F8DE24", "#FFF2A0")),
@@ -47,51 +38,27 @@ SWEETS = {
     "Ribbon":     ("#A682D0", "#684896", "#48306E", "#8A66B6", ("#BC92DA", "#9A6CC2")),
 }
 
-BERRY_AT = np.array([0.14, -0.032, 0.462])      # where the base's strawberry sits on the +X puff
-THICK = 0.024                                   # a sweet's plates: over 0.03 of the model's height of 0.6 at their rim
-
-
-# --- the creams' grading -------------------------------------------------------------------------------------------
-def az(P):
-    return np.arctan2(P[:, 0], -P[:, 1])
-
-
-def peak_swirl(P):
-    return al.stripes(az(P) * 2 / (2 * math.pi) + P[:, 2] / 0.07, 0.085)
-
-
-def lock_swirl(P):
-    X = np.abs(P[:, 0]) - 0.15
-    return al.stripes(np.arctan2(X, -P[:, 1]) / (2 * math.pi) + P[:, 2] / 0.075, 0.1)
-
-
-def gown_swirl(P):
-    return al.stripes(az(P) * 3 / (2 * math.pi) + P[:, 2] / 0.08, 0.09) * (P[:, 2] > 0.03)
-
-
-def grade(k, swirl, tip, ends, hem):
-    """Each grading laid over the base's paint, and the swirls laid again over it, as the pictures run them on."""
-    if tip:
-        m = lambda P: smoothstep(0.47, 0.53, P[:, 2])
-        k.paint(m, tip, on=["peak"])
-        k.paint(lambda P: m(P) * peak_swirl(P), swirl, on=["peak"])
-    if ends:
-        m = lambda P: smoothstep(0.24, 0.19, P[:, 2])
-        k.paint(m, ends, on=["lock"])
-        k.paint(lambda P: m(P) * lock_swirl(P), swirl, on=["lock"])
-    if hem:
-        m = lambda P: smoothstep(0.075, 0.035, P[:, 2])
-        k.paint(m, hem, on=["gown", "puddle"])
-        k.paint(lambda P: m(P) * gown_swirl(P), swirl, on=["gown"])
+THICK = 0.024                                   # a sweet's plates, before SIZE
+SIZE = 1.42                                     # the pieces below were drawn on a smaller sculpt
 
 
 # --- the sweets' pieces --------------------------------------------------------------------------------------------
-def frame(side):
+def frame(spot):
     """Where a sweet sits on a puff and the plane it faces in: out, forward and a little up, as the strawberry leans."""
-    f = unit(0.4 * side, -1.0, 0.45)
-    ex = np.cross((0.0, 0.0, 1.0), f); ex /= np.linalg.norm(ex)
-    ez = np.cross(f, ex)
-    return BERRY_AT * np.array([side, 1, 1]), ex, ez, f
+    (x, y, d), lean = spot
+    t = unit(*(al.UP * 0.34 + al.E * lean * 1.6 + al.N * 0.86))
+    ex = unit(*np.cross((0.0, 0.0, 1.0), t))
+    return np.array(al.at(x, y, d)) + unit(*(al.UP * 0.5 + al.N * 0.8 + al.E * lean * 1.4)) * 46 * al.Q, ex, np.cross(t, ex), t
+
+
+class Grown:
+    """The kit as the pieces see it: what they add is grown about the sweet's own middle."""
+    def __init__(self, J, at):
+        self.J, self.at = J, at
+
+    def add(self, name, shape, colour, bone, fuse=False, surface="skin"):
+        V, F = shape
+        self.J(name, (self.at + (np.array(V) - self.at) * SIZE, F), bone, colour, surface)
 
 
 def ring(n, r, start=90.0):
@@ -174,19 +141,14 @@ PIECES = {"Berry": berries, "Love": heart, "Star": star, "Clover": clover, "Flow
 
 # --- the family ----------------------------------------------------------------------------------------------------
 def alcremies(src, out, cream, sweet):
-    body, shade, swirl, tip, ends, hem = CREAMS[cream]
-    iris, pupil, rim, dots, pair = SWEETS[sweet]
-    recolor = {al.CREAM: body, al.SHADE: shade, al.SWIRL: swirl,
-               al.EYE_RED: iris, al.EYE_DEEP: pupil, al.EYE_RIM: rim, al.BERRY_DEEP: dots}
-    recolor = {a: b for a, b in recolor.items() if a != b}
+    *eyes, pair = SWEETS[sweet]
 
-    def own(k):
-        grade(k, swirl, tip, ends, hem)
-        if pair:
-            for side, nm in ((1, "R"), (-1, "L")):
-                PIECES[sweet](k, nm, *frame(side), *pair)
+    def sweets(J):
+        for spot, nm in zip(al.SPOTS, "LR"):
+            at, ex, ez, f = frame(spot)
+            PIECES[sweet](Grown(J, at), nm, at, ex, ez, f, *pair)
 
-    return variant("alcremie", "alcremie", src, out, recolor=recolor, skip=("berry*",) if pair else (), own=own)
+    al.alcremie(src, out, cream=CREAMS[cream], sweet=tuple(eyes), sweets=sweets if pair else al.strawberries)
 
 
 if __name__ == "__main__":
