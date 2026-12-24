@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, lathe, polygon, srgb, unit, eye_look, args, outward, sibling
 
-gr = sibling("greninja")
+gr = sibling("greninja_first")
 fk = gr.fk
 CREAM, PINK, WHITE, RED, INK = gr.CREAM, gr.PINK, gr.WHITE, gr.RED, gr.INK
 BLACK = "#252A40"

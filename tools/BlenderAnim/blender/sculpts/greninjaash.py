@@ -15,7 +15,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, blade, hull, slab, polygon, srgb, inside, unit, eye_look, args, sibling
 
 fk = sibling("froakie")
-gr = sibling("greninja")
+gr = sibling("greninja_first")
 BLUE, CREAM, CYAN, PINK, WHITE, RED, INK = ("#2A5EC4", "#EDE2A6", "#8ED6F2", "#EE8CA0", "#E8ECF4", "#D8303C",
                                             "#1A1C26")
 BLACK, SLASH, WATER = "#1C1E26", "#D8402E", "#86D4F2"

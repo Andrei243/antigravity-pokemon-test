@@ -9,7 +9,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from sculptkit import variant, sibling, on_ell, args
 
-x = sibling("xerneas")
+x = sibling("xerneas_first")
 
 CREAM, CREAM2, PALE_A = "#F4ECBE", "#E6D8A0", "#F2EAC8"
 # the rump's ellipsoid as raikou.add_trunk lays it in xerneas.py (centre, radii), and its lights (direction, colour)
@@ -26,7 +26,7 @@ def lights(k):
 
 
 def xerneas_active(src, out):
-    variant("xerneas", "xerneas", src, out, recolor={x.ANTLER: CREAM, x.ANTLER2: CREAM2, x.PALE: PALE_A}, own=lights,
+    variant("xerneas_first", "xerneas", src, out, recolor={x.ANTLER: CREAM, x.ANTLER2: CREAM2, x.PALE: PALE_A}, own=lights,
             active=True)
 
 

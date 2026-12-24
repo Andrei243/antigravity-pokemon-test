@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import (Kit, ell, tube, blade, hull, outward, lathe, ribbon, ring_band, srgb, inside, unit, sibling, args)
 
-fr = sibling("furfrou")                     # the natural coat: its frame, face, nose and eyes
+fr = sibling("furfrou_first")                     # the natural coat: its frame, face, nose and eyes
 WHITE, FACE, PAW, CLAW = fr.WHITE, fr.FACE, fr.PAW, fr.CLAW
 H, M = fr.H, fr.M
 LEG_X, FORE_Y, HIND_Y, LEG_TOP = fr.LEG_X, fr.FORE_Y, fr.HIND_Y, fr.LEG_TOP

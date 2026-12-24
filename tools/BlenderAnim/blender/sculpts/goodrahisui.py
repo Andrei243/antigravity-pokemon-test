@@ -1,7 +1,7 @@
 # Goodra-Hisui sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/goodrahisui.py -- <the export's Goodra-Hisui.glb> <out.glb>
 #
-# Goodra and Sliggoo-Hisui grown (sibling("goomy"), sibling("goodra"), sibling("sliggoohisui")): Goodra's lilac body,
+# Goodra and Sliggoo-Hisui grown (sibling("goomy"), sibling("goodra_first"), sibling("sliggoohisui")): Goodra's lilac body,
 # stubby legs, forward arms with their drips, its feelers and short horns; Sliggoo-Hisui's pale steel shell with its
 # drawn spiral and its sleepy lidded eyes.
 # From the references (drawn from the front three-quarter): a great ball of pale steel on its back, the largest mass by
@@ -23,7 +23,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, outward, srgb, inside, unit, eye_look, args, sibling
 
 g = sibling("goomy")
-gd = sibling("goodra")
+gd = sibling("goodra_first")
 LAVENDER, PURPLE, LINE, INK = "#DCC8E8", "#9C84D2", g.LINE, g.INK
 FOOT, DRIP = "#A894C6", "#A9BDD4"
 SHELL_C, SPIRAL, DIMPLE = "#CED2DB", "#7C8293", "#A3A8B4"

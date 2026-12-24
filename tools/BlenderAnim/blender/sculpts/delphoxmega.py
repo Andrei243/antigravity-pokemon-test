@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, hull, inside, smoothstep, unit, args, sibling
 
-d_ = sibling("delphox")
+d_ = sibling("delphox_first")
 b_ = d_.b_
 f = d_.f
 YELLOW, FUR, WHITE, WOOD = b_.YELLOW, b_.FUR, b_.WHITE, b_.WOOD
