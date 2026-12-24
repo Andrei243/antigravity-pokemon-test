@@ -1,155 +1,57 @@
-# Goodra sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Goodra (No. 706) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/goodra.py -- <the export's Goodra.glb> <out.glb>
-#
-# Goomy and Sliggoo grown (sibling("goomy"), sibling("sliggoo")): the colours, the green spots, the horns and feelers
-# with their round knobs, Sliggoo's green eye.
-# From the references (drawn from the front three-quarter): a tall plump dragon of lavender slime, a pear widest at
-# the hips sitting low on short stubby legs with greyish feet, a long thick neck running up into a large head carried
-# forward; a purple stripe down the front from under the chin to between the legs; a thick tail sweeping back and out,
-# curling up at its tip, purple beneath with a row of green spots along each side; short arms held forward and down,
-# flat mitts dripping green slime; green drips from the corners of the jaw; a short rounded snout with a small smile;
-# green eyes with a dark pupil and a glint; a row of green dots under each eye; two short horns on the head's top front;
-# two great feelers from the top of the head, thick at the root, rising, arching back and drooping down the back,
-# each curling at its end. (The task's "antennae that curl": they curl only at their ends, after hanging down.)
-# Skeleton: body (0, 0, 0.28), head (0, -0.06, 0.56), ears (+-0.03, -0.06, 0.65), arms (+-0.1, -0.04, 0.36),
-# legs (+-0.07, 0, 0.15), tail (0, 0.08, 0.18). The export is 0.74 tall.
+# From its two pictures: the kindest of dragons, all of one soft slope. A long neck out of a pear of a body, violet down
+# the front; a small round head with a gentle green eye, two nubs and two long feelers that arch back and curl; arms held
+# out, slime at the chin and hands; a heavy tail that curls over, green spots along its side. The body is drawn from the
+# right and mirrored (M) so that it goes the way its head looks. On lugia.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, outward, srgb, inside, unit, eye_look, args, sibling
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, smoothstep, unit, outward, srgb, args, sibling
 
-g = sibling("goomy")
-sl = sibling("sliggoo")
-LAVENDER, PURPLE, LINE, INK = "#D8C6EC", g.PURPLE, g.LINE, g.INK
-FOOT, SLIME = "#B2A2C8", "#A8D86C"
-EYE, EYE_RIM = sl.EYE, sl.EYE_RIM
-
-HEAD, HEADR = np.array([0.0, -0.09, 0.635]), np.array([0.095, 0.105, 0.088])
-SNOUT, SNOUTR = HEAD + (0, -0.083, -0.03), np.array([0.07, 0.062, 0.054])
-TAIL = [(0.0, 0.08, 0.21), (0.04, 0.21, 0.14), (0.12, 0.31, 0.115), (0.2, 0.37, 0.15), (0.235, 0.375, 0.23),
-        (0.215, 0.345, 0.285), (0.18, 0.33, 0.27)]
-TAILR = [0.125, 0.09, 0.066, 0.05, 0.038, 0.031, 0.027]
+L_ = sibling("latias"); U, C, D, g, painted = L_.U, L_.C, L_.D, L_.g, L_.painted
+LILAC, LILACLT, LILACDK, VIOLET, VIOLETDK, GREEN, GREENLT, SLIME, INK = "#CDB9DE", "#E6D8F0", "#A08CB8", "#9377C2", "#6E569C", "#45A05A", "#7CC888", "#C6DC7A", "#241C30"
+B = U.Board(284, 545, 0.0014, 0.0); Q = B.q; M = lambda X: 560 - X; at = lambda X, Y, d=0.0: B.at(M(X), Y, d); hd = lambda X, Y, d=0.0: B.at(258 + (X - 296), Y, d)      # the head's own places
 
 
-def drip(k, name, top, length, r, bone):
-    """A drip of green slime: a short neck swelling to a round drop (loose)."""
-    top = np.array(top, float)
-    k.add(name, outward(tube([top, top + (0, -0.002, -length * 0.5), top + (0, -0.004, -length)],
-                             [r * 0.85, r * 0.8, r * 1.2], seg=14)), SLIME, bone, fuse=False)
-
-
-def under(path, radii, share=0.15, start=0):
-    """The purple under a tube's line: points lower than its centre by more than share of its radius."""
-    fine = []
-    for a, b, ra, rb in zip(path[:-1], path[1:], radii[:-1], radii[1:]):
-        for t in np.linspace(0, 1, 30, endpoint=False):
-            fine.append((*(np.array(a) + (np.array(b) - np.array(a)) * t), ra + (rb - ra) * t))
-    fine = np.array(fine)
-    C, R = fine[:, :3], fine[:, 3]
-    def mask(P):
-        j = np.concatenate([((P[a:a + 3000, None, :] - C[None]) ** 2).sum(2).argmin(1) for a in range(0, len(P), 3000)])
-        d = np.linalg.norm(P - C[j], axis=1)
-        return inside(P[:, 2] - C[j, 2] + share * R[j], 0.003) * (j >= start) * (d < R[j] * 1.6)
-    return mask
-
-
-def belly(P):
-    """The purple stripe down the front: narrow under the chin, broad over the belly, narrowing between the legs."""
-    z = P[:, 2]
-    w = np.interp(z, [0.05, 0.14, 0.27, 0.42, 0.52, 0.6], [0.0, 0.07, 0.105, 0.075, 0.05, 0.0])
-    return inside(np.abs(P[:, 0]) - w, 0.0025) * (P[:, 1] < -0.03) * (z > 0.06) * (z < 0.6)
-
-
-def eye_open(u, v):
-    """Green with a dark rim, a black pupil and a white glint."""
-    c = np.tile(srgb(EYE), (len(u), 1))
-    c[u * u + v * v > 0.8 ** 2] = srgb(EYE_RIM)
-    c[((u + 0.05) / 0.36) ** 2 + ((v + 0.02) / 0.46) ** 2 < 1] = srgb(INK)
-    c[((u - 0.16) / 0.18) ** 2 + ((v - 0.28) / 0.18) ** 2 < 1] = np.array([1.0, 1.0, 1.0])
-    return c
-
-
-def smile(u, v):
-    c = np.tile(srgb(LAVENDER), (len(u), 1))
-    c[(np.abs(v - (0.6 * u * u - 0.25)) < 0.22) & (np.abs(u) < 0.95)] = srgb(LINE)
-    return c
+def goodra(src, out):
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=LILAC: b.add(n, s, c, bone)
+    A("trunk", tube([at(302, 206, 0.0), at(300, 258, 0.0), at(292, 316, 0.0), at(284, 382, 0.0), at(276, 442, 0.0)], [31 * Q, 36 * Q, 55 * Q, 79 * Q, 84 * Q], seg=40, per=8))
+    A("tail", tube([at(246, 440, -0.02), at(180, 452, -0.03), at(116, 434, -0.035), at(76, 384, -0.035), at(72, 338, -0.035), at(96, 314, -0.035), at(116, 326, -0.034), at(108, 344, -0.033)], [68 * Q, 53 * Q, 43 * Q, 30 * Q, 19 * Q, 13.5 * Q, 11 * Q, 8 * Q], seg=28, per=9), "tail")
+    for n, L, R, d in (("legR", [(222, 416), (210, 466), (212, 510), (208, 530)], [52, 47, 27, 22], [0.055, 0.085, 0.085, 0.09]), ("legL", [(322, 424), (334, 462), (332, 494), (338, 508)], [46, 38, 22, 18], [-0.03, -0.045, -0.045, -0.04])):
+        A(n, tube([at(x, y, e) for (x, y), e in zip(L, d)], [r * Q for r in R], seg=28, per=8), n); x, y = L[-1]
+        for i, (dx, dz) in enumerate(((4, 0.022), (18, 0.02), (27, 0.004))):
+            A(f"toe{n}{i}", tube([at(x, y, d[-1]), at(x + dx, y + 6, d[-1] + dz)], [16 * Q, 9 * Q], seg=16), n)
+    # the arms held out before it
+    A("armR", tube([at(258, 326, 0.055), at(286, 330, 0.085), at(322, 304, 0.105), at(358, 284, 0.115)], [30 * Q, 24 * Q, 19 * Q, 14 * Q], seg=22, per=8), "armR"); A("armL", tube([at(320, 316, -0.02), at(360, 318, -0.025), at(400, 304, -0.025), at(424, 298, -0.025)], [26 * Q, 21 * Q, 17 * Q, 13 * Q], seg=22, per=8), "armL")
+    for n, h, d, T in (("armR", (358, 284), 0.115, ((14, -12), (18, 0), (8, 9))), ("armL", (424, 298), -0.025, ((13, -8), (15, 4), (4, 10)))):
+        for i, (x, y) in enumerate(T):
+            A(f"fing{n}{i}", tube([at(*h, d), at(h[0] + x, h[1] + y, d + 0.004)], [11 * Q, 6 * Q], seg=14), n)
+    # the head, its nubs, the feelers
+    A("skull", ell(hd(294, 146, 0.0), (43 * Q, 42 * Q, 47 * Q), sub=5), "head"); A("snout", tube([hd(290, 168, 0.016), hd(268, 178, 0.024), hd(256, 180, 0.026)], [32 * Q, 24 * Q, 17 * Q], seg=26, per=8), "head"); A("throat", tube([hd(300, 176, 0.0), at(302, 214, 0.0)], [34 * Q, 32 * Q], seg=26), "head")
+    A("nubL", tube([hd(270, 122, -0.025), hd(256, 100, -0.03), hd(248, 84, -0.032)], [13 * Q, 11 * Q, 8 * Q], seg=18, per=6), "head"); A("nubR", tube([hd(290, 112, 0.03), hd(290, 92, 0.036), hd(288, 78, 0.038)], [13 * Q, 11 * Q, 8 * Q], seg=18, per=6), "head")
+    A("feelR", tube([hd(302, 116, 0.024), hd(318, 80, 0.036), hd(354, 78, 0.045), hd(390, 110, 0.045), hd(420, 164, 0.04), hd(454, 208, 0.036), hd(486, 212, 0.034), hd(504, 192, 0.034)], [21 * Q, 24 * Q, 24 * Q, 20 * Q, 15 * Q, 10.5 * Q, 8.5 * Q, 6.5 * Q], seg=22, per=9), "earR"); A("feelL", tube([hd(296, 112, -0.022), hd(302, 78, -0.036), hd(328, 80, -0.048), hd(346, 124, -0.054), hd(356, 184, -0.054), hd(374, 232, -0.05), hd(392, 236, -0.048), hd(394, 222, -0.048)], [19 * Q, 21 * Q, 20 * Q, 16 * Q, 12.5 * Q, 9 * Q, 7.5 * Q, 6 * Q], seg=20, per=9), "earL")
+    X = lambda P: np.stack([560 - B.back(P)[0][:, 0], B.back(P)[0][:, 1]], 1); H = lambda P: np.stack([B.back(P)[0][:, 0] + 38, B.back(P)[0][:, 1]], 1)
+    lo = lambda y: np.interp(y, [190, 250, 316, 360, 420, 480, 520], [304, 306, 290, 262, 244, 246, 262]); hi = lambda y: np.interp(y, [190, 300, 360, 420, 520], [400, 400, 400, 400, 400]); b.paint(lambda P: smoothstep(-2, 2, X(P)[:, 0] - np.where(P @ B.N > 0, lo(X(P)[:, 1]), lo(X(P)[:, 1]) + 46)) * smoothstep(190, 198, X(P)[:, 1]), VIOLET, on=["trunk", "throat"])
+    b.paint(lambda P: smoothstep(-2, 2, H(P)[:, 1] - np.interp(H(P)[:, 0], [240, 262, 300, 336], [184, 184, 188, 178])), VIOLET, on=["skull", "snout", "throat"]); b.paint(lambda P: smoothstep(-2, 2, X(P)[:, 1] - np.interp(X(P)[:, 0], [40, 74, 116, 180, 250], [396, 430, 452, 468, 474])), VIOLET, on=["tail"])
+    b.paint(lambda P: 0.55 * smoothstep(0.0, -0.12, P @ B.N), LILACDK, on=["trunk", "tail", "leg", "arm", "skull", "feel"]); b.paint(lambda P: 0.6 * np.exp(-((X(P)[:, 0] - 204) / 20) ** 2 - ((X(P)[:, 1] - 436) / 26) ** 2) * (P @ B.N > 0.05), LILACLT, on=["leg"]); b.paint(lambda P: 0.6 * np.exp(-((H(P)[:, 0] - 286) / 20) ** 2 - ((H(P)[:, 1] - 120) / 12) ** 2), LILACLT, on=["skull"])
+    for x, y, rx, ry in ((89, 430, 13, 18), (124, 448, 14, 20), (160, 456, 13, 20)):
+        b.paint(lambda P, x=x, y=y, rx=rx, ry=ry: smoothstep(1.08, 0.94, np.hypot((X(P)[:, 0] - x) / rx, (X(P)[:, 1] - y) / ry)), GREEN, on=["tail"])
+    for x, y, rx, ry in ((322, 164, 9, 14), (334, 186, 7, 10)):
+        b.paint(lambda P, x=x, y=y, rx=rx, ry=ry: smoothstep(1.08, 0.94, np.hypot((H(P)[:, 0] - x) / rx, (H(P)[:, 1] - y) / ry)), GREEN, on=["skull", "throat"])
+    # slime: at the chin and at each wrist
+    def drip(n, bone, P):
+        for i, (p, L, r) in enumerate(P):
+            p = np.array(p); k.add(f"drip{n}{i}", outward(tube([p + (0, 0, 3 * Q), p - (0, 0, L * 0.55 * Q), p - (0, 0, L * Q)], [r * 0.85 * Q, r * 0.62 * Q, r * 0.95 * Q], seg=14, per=6)), SLIME, bone, fuse=False, surface="skin")
+    drip("c", "head", [(hd(264, 198, 0.038), 18, 7), (hd(276, 200, 0.044), 32, 8), (hd(288, 200, 0.044), 20, 7)]); drip("r", "armR", [(at(320, 318, 0.112), 24, 7), (at(334, 312, 0.116), 32, 8), (at(346, 302, 0.118), 20, 7)]); drip("l", "armL", [(at(378, 324, -0.018), 22, 7), (at(392, 320, -0.016), 32, 8), (at(404, 314, -0.016), 18, 7)])
+    tree = b.skin(0.0064, 4); S = np.array(C.spline([(*p, 0) for p in ((250, 186), (266, 192), (286, 186), (298, 174))], per=8))[:, :2]; J = [tree.ray_cast(Vector(hd(x, y, 0.6)), Vector(-B.N))[0] for x, y in S]; J = [np.array(p) for p in J if p is not None]; n = len(J); k.add("smile", outward(tube(J, [0.0021 * min(1, 0.3 + 5 * min(j, n - 1 - j) / n) for j in range(n)], seg=8, per=1)), VIOLETDK, "head", fuse=False)
+    ob = b.build(voxel=0.0062, smooth=4, band=0.004, wband=0.045); C.share(ob, "tail", "body", 0.55); C.share(ob, "armR", "body", 0.8); C.share(ob, "armL", "body", 0.8); C.share(ob, "head", "body", 0.7); C.share(ob, "earR", "head", 0.6); C.share(ob, "earL", "head", 0.6)
+    EYE = [(-0.85, -0.5), (-0.95, 0.3), (-0.4, 0.95), (0.4, 0.98), (0.95, 0.35), (0.85, -0.5), (0.3, -0.98), (-0.4, -0.95)]
+    def look(u, v):
+        c = np.tile(srgb("#F6F6F8"), (len(u), 1)); q = np.hypot((u + 0.1) / 0.62, (v + 0.02) / 0.78); c[q < 1] = srgb("#3C9A4C"); c[(q < 0.8) & (v < -0.05)] = srgb(GREENLT); c[np.hypot((u + 0.1) / 0.22, (v - 0.02) / 0.42) < 1] = srgb(INK); c[np.hypot((u + 0.26) / 0.16, (v - 0.38) / 0.18) < 1] = 1.0; return c
+    L_.eyes(b, k, B, [(hd(294, 160, 0.0), B.N * s - B.E * 0.42 + np.array([0, 0, 0.04])) for s in (1, -1)], (0.0165, 0.023), EYE, look, LILAC, rimwide=1.1, cut=(0.12, 0.3), shut=1.0, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    k = Kit(src, coat="scales")
-
-    # The pear: broad hips low to the ground, a narrower chest, a thick neck
-    k.add("torso", ell((0, 0.012, 0.245), (0.152, 0.142, 0.205)), LAVENDER, "body")
-    k.add("chest", ell((0, -0.02, 0.415), (0.108, 0.102, 0.11)), LAVENDER, "body")
-    k.add("neck", tube([(0, -0.025, 0.45), (0, -0.045, 0.53), (0, -0.07, 0.6)], [0.085, 0.07, 0.064]), LAVENDER,
-          "head")
-
-    # The legs: thighs fused into the hips, a stub and a greyish foot
-    k.add("hip", ell((0.072, -0.005, 0.13), (0.088, 0.1, 0.11)), LAVENDER, "leg{s}", mirror=True)
-    k.add("foot", ell((0.085, -0.04, 0.03), (0.062, 0.08, 0.032)), FOOT, "leg{s}", mirror=True)
-
-    # The head: large, carried forward, a short rounded snout, two short horns
-    k.add("head", ell(HEAD, HEADR), LAVENDER, "head")
-    k.add("snout", ell(SNOUT, SNOUTR), LAVENDER, "head")
-    for s in (1, -1):
-        m = np.array([s, 1, 1.0]); nm = "R" if s > 0 else "L"
-        k.add(f"horn{nm}", g.feeler(np.array([(0.04, -0.13, 0.7), (0.048, -0.136, 0.73), (0.054, -0.138, 0.752)])
-                                    * m, [0.018, 0.013, 0.0085], bulb=1.0), LAVENDER, "head", fuse=False)
-        # The feelers: thick at the root, up, back and down the back, swept out, curling at the end
-        k.add(f"feeler{nm}", g.feeler(np.array([(0.035, -0.07, 0.7), (0.05, -0.035, 0.75), (0.08, 0.03, 0.765),
-                                                (0.12, 0.1, 0.72), (0.15, 0.16, 0.63), (0.165, 0.2, 0.54),
-                                                (0.175, 0.22, 0.47), (0.195, 0.2, 0.425), (0.21, 0.165, 0.44)]) * m,
-                                      [0.036, 0.034, 0.031, 0.027, 0.023, 0.02, 0.018, 0.017, 0.016], bulb=1.15),
-              LAVENDER, f"ear{nm}", fuse=False)
-
-    # The arms: short, forward and down, elbows bent, flat mitts dripping green
-    k.add("arm", tube([(0.095, -0.03, 0.385), (0.122, -0.09, 0.375), (0.115, -0.16, 0.35)], [0.044, 0.037, 0.031]),
-          LAVENDER, "arm{s}", mirror=True)
-    k.add("mitt", ell((0.11, -0.195, 0.335), (0.042, 0.04, 0.022), rot=(-22, 0, 8)), LAVENDER, "arm{s}", mirror=True)
-    for s in (1, -1):
-        nm = "R" if s > 0 else "L"
-        for j, (x, y, ln) in enumerate(((0.095, -0.205, 0.05), (0.13, -0.19, 0.038))):
-            drip(k, f"handdrip{nm}{j}", (x * s, y, 0.33), ln, 0.012, f"arm{nm}")
-        drip(k, f"chindrip{nm}", (0.06 * s, -0.15, 0.585), 0.05, 0.012, "head")
-
-    # The tail: thick, back and out to +X, curling up at its tip
-    k.add("tail", tube(TAIL, TAILR), LAVENDER, "tail")
-
-    # The purple: the stripe down the front, the tail beneath, the feet's line kept crisp
-    k.paint(belly, PURPLE, on=["torso", "chest", "neck", "hip"])
-    k.paint(under(TAIL, TAILR, share=0.1, start=12), PURPLE, on=["tail"])
-
-    # Green spots along each side of the tail, over the purple's edge
-    for s in (1, -1):
-        for t in (0.45, 0.95, 1.45, 1.9):
-            i = int(t); f = t - i
-            c = np.array(TAIL[i]) + (np.array(TAIL[i + 1]) - np.array(TAIL[i])) * f
-            r = TAILR[i] + (TAILR[i + 1] - TAILR[i]) * f
-            d = np.array(TAIL[i + 1]) - np.array(TAIL[i]); d[2] = 0; d /= np.linalg.norm(d)
-            side = np.cross(d, (0, 0, 1.0)) * s
-            n = unit(*(side + (0, 0, -0.35)))
-            k.decal(c + n * r * 0.95, n, (0.018, 0.022), g.spot_look(), eps=0.002, rings=12, segs=48,
-                    up=tuple(d))
-
-    # A row of green dots under each eye, the smile on the snout
-    for s in (1, -1):
-        for d, h in (((0.62, -0.55, -0.3), 0.011), ((0.75, -0.38, -0.38), 0.011), ((0.84, -0.18, -0.4), 0.01),
-                     ((0.88, 0.02, -0.35), 0.009)):
-            p, n = g.on(HEAD, HEADR, (d[0] * s, d[1], d[2]))
-            g.spot(k, p, n, (h, h * 1.15), eps=0.0018)
-    p, n = g.on(SNOUT, SNOUTR, (0, -0.85, -0.45))
-    k.decal(p, unit(0, -0.9, -0.4), (0.04, 0.017), smile, eps=0.002, rings=10, segs=48)
-
-    k.build(voxel=0.0065, smooth=4, band=0.009, wband=0.05)
-
-    CL = srgb(LAVENDER)
-
-    def eyes(state):
-        for s in (1, -1):
-            p, n = g.on(HEAD, HEADR, (0.55 * s, -0.76, 0.22))
-            k.decal(p, n, (0.022, 0.026), g.mirrored(eye_look(state, eye_open, CL, srgb(INK), line=0.17), s),
-                    eps=0.003, rings=20, segs=56)
-
-    k.eye_states(eyes)
-    k.export(out)
+    goodra(*args())
