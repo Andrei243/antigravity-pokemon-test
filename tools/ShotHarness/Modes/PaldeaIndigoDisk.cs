@@ -202,7 +202,14 @@ partial class Harness
         if (Any("pi5"))
         {
             After();
-            Room("AreaZero_Underdepths", 9, 16);
+            // One of the guests spoken to by the button, as a player does: its script found in its own place's file, and its battle
+            game.Story.Set("FLAG_PALDEA_SNACK_RAIKOU");
+            Beside(paldea, paldea.People.Single(p => p.ShownBy == "FLAG_PALDEA_SNACK_RAIKOU").Key, "pi54_guest_spoken_to", 1.3);
+            InputManager.Feed(ActionFrame.Press(GameAction.Confirm));
+            Frames(1);
+            InputManager.Feed(null);
+            PlayOn(new() { ["It has crumbs"] = "pi55_crumbs" }, "pi56_guest_battle");
+            Room("AreaZero_Underdepths", 10, 16);
             Shot("pi50_gouging_fire");
             Room("AreaZero_Underdepths", 15, 13);
             Shot("pi51_raging_bolt");

@@ -877,7 +877,7 @@ One session in its own worktree beside others (nothing timed). The rulings' "The
 - **No bake moved** but the Terarium's `index.json`, with its areas' songs: no solid was added anywhere.
 - **Tests**: `IndigoDiskTests` (the chapter from 6 to 11 with battles lost on the way, a save made at 10, the raid itself against the Stellar Form, the points, the dues, the rematches, the
   twenty-five, the six, the Underdepths walked wall by wall, the Pokédex and its species check).
-- **Shots**: the `paldea` mode's `PALDEA_ONLY=disk` (`Modes/PaldeaIndigoDisk.cs`, `pi00` to `pi63`).
+- **Shots**: the `paldea` mode's `PALDEA_ONLY=disk` (`Modes/PaldeaIndigoDisk.cs`, `pi00` to `pi63`; `pi54` to `pi56` speak to a guest by the button and meet it).
 
 **Found on the shots and in the tests**: a raid boss that Terastallizes as the raid begins never reached a form its ability gives it on Terastallizing (Terapagos stood in the raid
 Terastal and not Stellar), so `BattleCore.BeginTheTeraRaid` runs `TeraOnEntry` first; the match hall was a sunlit parlour until it took a Water hall with no windows (the academy's three

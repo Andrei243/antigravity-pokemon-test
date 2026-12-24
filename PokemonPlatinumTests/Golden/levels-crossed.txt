@@ -1741,7 +1741,7 @@ paldea_kofu_b7 254 (48) [Veluza → Sashimaru, Wugtrio → Wugsextet, Crabominab
 paldea_kofu_rematch 260 (70) [Veluza → Sashimaru, Wugtrio → Wugsextet, Clawitzer → Salvoclaw, Pelipper → Pelicaptain, Crabominable → Glacipincer]
 paldea_lacey_1 260 (71) [Whimsicott → Cottonimbus, Granbull → Mastiffang, Slowbro → Slowmantle, Excadrill → Excavarch]
 paldea_lacey_2 260 (79) [Whimsicott → Cottonimbus, Granbull → Mastiffang, Slowbro → Slowmantle, Excadrill → Excavarch, Alcremie → Patisserene]
-paldea_lacey_rematch 260 (84) [Whimsicott → Cottonimbus, Slowbro → Slowmantle, Excadrill → Excavarch, Alcremie → Patisserene]
+paldea_lacey_rematch 260 (84) [Whimsicott → Cottonimbus, Comfey → Wreathfey, Slowbro → Slowmantle, Excadrill → Excavarch, Alcremie → Patisserene]
 paldea_larry 251 (36) [Komala → Somnikoala]
 paldea_larry_b0 245 (15) [Komala → Somnikoala]
 paldea_larry_b1 246 (17) [Komala → Somnikoala]
