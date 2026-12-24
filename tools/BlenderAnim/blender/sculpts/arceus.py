@@ -1,222 +1,122 @@
-# Arceus (its Normal look, no plate) sculpted from nothing on the skeleton and clips of the game's own export of it
-# (sculptkit.py):
+# Arceus (No. 493, its Normal look, no plate) sculpted again from nothing on the skeleton and clips of the game's own export
+# of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/arceus.py -- <the export's Arceus.glb> <out.glb>
-#
-# From the references: a white horse-like quadruped of centaur's proportions, grey along its belly and down the front
-# of its neck; a long neck carried upright with pointed fins down its back; a long narrow head with its muzzle pointing
-# forward and down, a gold stripe down the face to a gold tip, green eyes with a red middle, two short pointed ears on
-# top and a great white crest streaming back from the head to a point, grey beneath; round its waist a golden wheel,
-# a hoop with four long spokes on its diagonals reaching past it, each with a side prong, a green gem where each spoke
-# crosses the hoop; long legs with broad white shoulders and thighs, a pointed spur back from each lower leg, grey on
-# the inner side below the knee, each ending in a long pointed gold hoof; a long white streamer of a tail, grey beneath.
-# The export's joints: body (0, 0.02, 0.4), head (0, -0.18, 0.73), tail (0, 0.2, 0.43), legs (+-0.065, -0.13, 0.36),
-# hinds (+-0.065, 0.15, 0.36).
+# From its two pictures: a white creature reared on its hind legs. A round deep chest over a narrow waist, grey down the
+# throat and the breast; an upright neck with two points behind it and one before; a small helmet of a head, grey under the
+# brow, with a gold ridge down the nose, two tall ears and a great crest that sweeps back and up in an S, grey beneath; the
+# forelegs lifted, long tapering shins that end in gold; a spur behind each hock; a tail like the crest; and about its waist
+# a golden wheel of four forked arms, a green stone in each.
+# The colours are the family's: arceusfighting.py's table swaps these very constants for each plate, so every part, paint
+# and patch is given one of them plainly.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, srgb, inside, unit, eye_look, polygon, args, hull, ring_band, outward)
+from sculptkit import Kit, ell, tube, hull, torus, srgb, inside, smoothstep, unit, spline, eye_look, polygon, args, outward
 
-src, out = args()
-k = Kit(src, coat="fur")
-
-WHITE, GREY, GOLD, GOLD2, GEM = "#F0F0EC", "#6E727C", "#E2BC48", "#CFA638", "#4CE07A"
+WHITE, SHADE, GREY, GOLD, GOLD2, GEM = "#F0F0EC", "#C9CDD6", "#6E727C", "#E2BC48", "#CFA638", "#4CE07A"
 EYE_GREEN, EYE_RED, INK = "#3EC070", "#D0303A", "#1E2A26"
+J, HS = np.array([0, -0.135, 0.7]), 1.42                                               # the head is drawn about its root
 
 
-def kite(name, base, d, wdir, length, width, thick, bone, color, mid=0.55, midw=0.8, surface="metal"):
-    """One solid blade: a kite in section (thin edges, a ridge down both faces), from base along d to a point."""
-    base, d = np.array(base, float), unit(*d)
-    w = np.array(wdir, float); w = w - d * (w @ d); w /= np.linalg.norm(w)
-    n = np.cross(w, d)
-    pts = []
-    for t, ww in ((0.0, 1.0), (mid, midw)):
-        c = base + d * length * t
-        for a in (-1, 1):
-            pts.append(c + w * a * width / 2 * ww)
-            pts.append(c + n * a * thick / 2 * (1 - 0.35 * t))
-    pts.append(base + d * length)
-    k.add(name, hull(pts), color, bone, fuse=False, surface=surface)
+TURN = math.radians(27)                                                               # the whole figure turned to its left, as the pictures have it
 
 
-# --- the trunk: a barrel, a deep chest, a rump --------------------------------------------------------------------
-k.add("body", ell((0, 0.02, 0.43), (0.094, 0.18, 0.087)), WHITE, "body")
-k.add("chest", ell((0, -0.11, 0.46), (0.09, 0.1, 0.094)), WHITE, "body")
-k.add("rump", ell((0, 0.13, 0.44), (0.09, 0.1, 0.086)), WHITE, "body")
-
-# --- the legs: broad shoulders and thighs fused over long tapering legs, grey inside below the knee, gold hooves ----
-LX = 0.085
-LEGS = (("F", -0.13, "leg{s}", 0), ("H", 0.15, "hind{s}", 1))
-for tag, y, bone, hind in LEGS:
-    sg = 1 if hind else -1
-    if hind:
-        k.add("thigh", ell((0.074, y + 0.01, 0.37), (0.07, 0.1, 0.13)), WHITE, bone, mirror=True)
-    else:
-        k.add("shoulder", ell((0.072, y - 0.005, 0.375), (0.064, 0.085, 0.125)), WHITE, bone, mirror=True)
-    knee = (LX + 0.002, y + sg * 0.035, 0.215)
-    ankle = (LX + 0.002, y + sg * 0.005, 0.1)
-    k.add("leg" + tag, tube([(LX - 0.006, y, 0.36), knee, ankle], [0.05 + 0.006 * hind, 0.024, 0.015]), WHITE, bone,
-          mirror=True)
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        a = np.array(ankle) * m
-        # the long pointed gold hoof over the lowest third of the lower leg, down and forward to a point on the ground
-        tip = np.array((s * LX, y - 0.045, 0.0))
-        top = [a + (0.021 * math.cos(q), 0.021 * math.sin(q), 0.03) for q in np.linspace(0, 2 * math.pi, 7, endpoint=False)]
-        midr = [a + (0.014 * math.cos(q), -0.018 + 0.014 * math.sin(q), -0.045) for q in np.linspace(0, 2 * math.pi, 6, endpoint=False)]
-        k.add(f"hoof{tag}{side}", hull(top + midr + [tip]), GOLD, bone.format(s=side), fuse=False, surface="metal")
-        # a gold edge up the front of the shin from the hoof toward the knee
-        kn0 = np.array(knee) * m
-        lo = a + (0, -0.016, 0.02)
-        hi = kn0 + (0, -0.022, -0.01)
-        kite(f"shin{tag}{side}", lo, hi - lo, (1, 0, 0), float(np.linalg.norm(hi - lo)), 0.016, 0.02,
-             bone.format(s=side), GOLD, mid=0.5, midw=0.8)
-        # a white spur back from the lower leg
-        kn = np.array(knee) * m
-        kite(f"spur{tag}{side}", kn + (0, 0.01, -0.035), (0, 1, -0.5), (s, 0, 0), 0.09, 0.036, 0.032,
-             bone.format(s=side), WHITE, surface="fur")
-# grey on the inner side of each lower leg
-k.paint(lambda P: inside(P[:, 2] - 0.2, 0.004) * inside(np.abs(P[:, 0]) - (LX - 0.006), 0.003), GREY, on=["legF", "legH"])
-
-# --- the neck: thick at its root, carried upright, grey down its front, fins down its back -------------------------
-NECK = np.array([(0, -0.1, 0.47), (0, -0.15, 0.58), (0, -0.175, 0.67), (0, -0.185, 0.74)])
-NECK_R = np.array([0.088, 0.064, 0.052, 0.046])
-k.add("necklo", tube(NECK[:3], NECK_R[:3]), WHITE, "body")
-k.add("neckhi", tube(NECK[1:], NECK_R[1:]), WHITE, "head")
+def turned(P, back=False):
+    P = np.asarray(P, float); c, q = math.cos(TURN), math.sin(TURN) * (-1 if back else 1); return np.stack([P[..., 0] * c + P[..., 1] * q, -P[..., 0] * q + P[..., 1] * c, P[..., 2]], -1)
 
 
-def throat(P):
-    """One band down the front: narrow under the chin, widening down the throat onto the chest, into the belly."""
-    z = P[:, 2]
-    cy = np.interp(z, [0.3, 0.45, 0.58, 0.67, 0.74], [-0.11, -0.11, -0.15, -0.175, -0.185])
-    r = np.interp(z, [0.3, 0.45, 0.58, 0.67, 0.74], [0.09, 0.09, 0.064, 0.052, 0.046])
-    w = np.interp(z, [0.3, 0.38, 0.47, 0.56, 0.66, 0.74], [0.07, 0.065, 0.052, 0.034, 0.022, 0.016])
-    front = inside((P[:, 1] - cy) + 0.35 * r, 0.008)
-    under = inside(z - 0.4, 0.006) * inside(P[:, 1] - 0.0, 0.01)
-    return np.maximum(front, under) * inside(np.abs(P[:, 0]) - w, 0.006) * inside(z - 0.76, 0.006)
+def grow(P):
+    return J + (np.asarray(P, float) - J) * HS
 
 
-k.paint(throat, GREY, on=["neck", "chest", "body"])
-for i, z in enumerate((0.55, 0.62, 0.69)):
-    cy = np.interp(z, NECK[:, 2], NECK[:, 1]); r = np.interp(z, NECK[:, 2], NECK_R)
-    kite(f"fin{i}", (0, cy + r * 0.6, z), (0, 1, 0.45), (1, 0, 0), 0.085 - 0.008 * i, 0.048, 0.036,
-         "head" if z > 0.66 else "body", WHITE, surface="fur")
-# grey along the belly, from the chest back under the barrel
-k.paint(lambda P: inside(P[:, 2] - 0.37, 0.004) * inside(np.abs(P[:, 0]) - 0.07, 0.006), GREY,
-        on=["body", "chest", "rump"])
-
-# --- the head: a narrow skull, a long muzzle pointing forward and down, a gold stripe to a gold tip ----------------
-H = np.array([0, -0.2, 0.785])
-HEAD_FIRST = len(k.parts)
-k.add("cranium", ell(H, (0.045, 0.055, 0.05)), WHITE, "head")
-MZ = H + (0, -0.06, -0.03)
-MANG = 32                    # the muzzle's tilt down at its front, degrees
+def streamer(L, R, flat=0.6, sway=0.0, seg=26):
+    """A long tapering lock in the middle plane: the line L with a radius a point, flattened sideways, its end swayed to +X."""
+    L = np.array(L, float); V, F = tube(L, R, seg=seg, per=8); S = spline([tuple(p) for p in L], per=24); q = np.argmin(((V[:, None, 1:] - S[None, :, 1:]) ** 2).sum(2), 1) / (len(S) - 1); V[:, 0] = V[:, 0] * flat + sway * q ** 1.6; return outward((V, F))
 
 
-def taper(V):
-    V = V.copy()
-    t = np.clip(-V[:, 1], 0, 1)
-    V[:, 0] *= 1 - 0.45 * t
-    V[:, 2] *= 1 - 0.35 * t
-    return V
+def under(P, L, drop):
+    """How far below the line L (by y) a point is, past drop: the grey beneath a lock."""
+    S = spline([tuple(p) for p in np.array(L, float)], per=24); q = np.argmin(((P[:, None, 1:] - S[None, :, 1:]) ** 2).sum(2), 1); t = np.gradient(S[:, 1:], axis=0)[q]; n = np.stack([-t[:, 1], t[:, 0]], 1); n /= np.linalg.norm(n, axis=1)[:, None]; return ((P[:, 1:] - S[q][:, 1:]) * n).sum(1) + drop
 
 
-k.add("muzzle", ell(MZ, (0.031, 0.058, 0.032), rot=(MANG, 0, 0), deform=taper), WHITE, "head")
-MTIP = MZ + np.array([0, -math.cos(math.radians(MANG)), -math.sin(math.radians(MANG))]) * 0.058
-k.add("nosetip", hull([MTIP + (0, 0.022, 0.012), MTIP + (0.012, 0.018, -0.004), MTIP + (-0.012, 0.018, -0.004),
-                       MTIP + (0, 0.02, -0.016), MTIP + (0, -0.008, -0.006)]), GOLD, "head", fuse=False, surface="metal")
-
-# two short pointed ears on top of the head
-for s, side in ((1, "R"), (-1, "L")):
-    kite(f"ear{side}", H + (s * 0.024, 0.005, 0.03), (s * 0.18, 0.12, 1), (0, 1, 0), 0.075, 0.034, 0.03, "head", WHITE,
-         surface="fur", mid=0.4, midw=0.9)
-
-# the great crest: streaming back from the back of the head to a point, laid back, a little out to +X at its end
-CREST = np.array([(0, -0.175, 0.815), (0, -0.11, 0.845), (0, -0.03, 0.862), (0.012, 0.05, 0.876), (0.03, 0.13, 0.886),
-                  (0.05, 0.2, 0.892)])
-k.add("crest", blade(CREST, [0.046, 0.046, 0.04, 0.03, 0.019, 0.009], (1, 0, 0), 0.62), WHITE, "head")
-
-# the head, crest and ears grown about the head's joint (the head was some 25 pixels across in the game)
-J, HS = np.array([0, -0.18, 0.73]), 1.35
-for p in k.parts[HEAD_FIRST:]:
-    p["V"] = J + (p["V"] - J) * HS
+def thorn(k, name, p, d, L, r, bone, colour=WHITE, flat=1.0, fuse=True, mirror=False, curl=(0, 0, 0), **kw):
+    p, d, c = np.array(p, float), unit(*d), np.array(curl, float); V, F = tube([p - d * L * 0.25, p + d * L * 0.25, p + d * L * 0.65 + c * 0.35, p + d * L + c], [r, r * 0.85, r * 0.45, r * 0.06], seg=16, per=5); k.add(name, outward((V, F)), colour, bone, fuse=fuse, mirror=mirror, **kw)
 
 
-def grow(p):
-    return J + (np.asarray(p, float) - J) * HS
+CREST = grow([(0, -0.135, 0.762), (0, -0.085, 0.782), (0, -0.045, 0.822), (0, -0.018, 0.868), (0, 0.022, 0.9), (0, 0.075, 0.912), (0, 0.118, 0.914)])
+TAIL = [(0, 0.17, 0.4), (0, 0.25, 0.425), (0, 0.315, 0.455), (0, 0.355, 0.5), (0, 0.405, 0.53), (0, 0.455, 0.535)]
+NECK = [(0, -0.09, 0.48), (0, -0.118, 0.56), (0, -0.128, 0.64), (0, -0.13, 0.72)]
 
 
-H, MZ, MTIP, CREST = grow(H), grow(MZ), grow(MTIP), grow(CREST)
-TAN = math.tan(math.radians(MANG))
+def add_body(k):
+    A = lambda n, s, bone="body", **kw: k.add(n, s, WHITE, bone, **kw)
+    A("chest", ell((0, -0.055, 0.43), (0.108, 0.118, 0.112), rot=(-20, 0, 0), sub=5)); A("waist", tube([(0, -0.02, 0.41), (0, 0.06, 0.385), (0, 0.13, 0.37)], [0.09, 0.076, 0.086], seg=28)); A("rump", ell((0, 0.135, 0.365), (0.094, 0.098, 0.088)))
+    A("necklo", tube(NECK[:3], [0.078, 0.053, 0.044], seg=26)); A("neckhi", tube(NECK[2:], [0.044, 0.046], seg=26), "head")
+    for i, (p, d, L, b) in enumerate((((0, -0.085, 0.64), (0, 1, 0.22), 0.13, "head"), ((0, -0.07, 0.56), (0, 1, 0.28), 0.13, "body"), ((0, -0.16, 0.6), (0, -1, 0.24), 0.085, "body"))):
+        thorn(k, f"fin{i}", p, d, L, 0.039, b)
+    # hind legs on the ground: a broad thigh, a hock with its spur, a long shin forward to a point
+    A("thigh", tube([(0.07, 0.125, 0.36), (0.088, 0.15, 0.285), (0.092, 0.178, 0.215)], [0.076, 0.056, 0.036], seg=24), "hind{s}", mirror=True)
+    A("shinH", tube([(0.092, 0.185, 0.215), (0.095, 0.16, 0.14), (0.098, 0.118, 0.058), (0.1, 0.09, 0.01)], [0.036, 0.034, 0.025, 0.008], seg=22), "hind{s}", mirror=True)
+    thorn(k, "spurH", (0.092, 0.195, 0.2), (0.05, 0.8, 0.7), 0.12, 0.031, "hind{s}", mirror=True)
+    # forelegs lifted, one higher than the other
+    for s, t, kn, an, tip in ((1, "R", (0.105, -0.245, 0.405), (0.115, -0.285, 0.285), (0.12, -0.315, 0.165)), (-1, "L", (-0.108, -0.27, 0.345), (-0.112, -0.26, 0.23), (-0.112, -0.222, 0.115))):
+        kn, an, tip = np.array(kn), np.array(an), np.array(tip); sh = np.array([0.075 * s, -0.09, 0.42]); A("arm" + t, tube([sh, (sh + kn) / 2 + (0, 0, 0.012), kn], [0.064, 0.05, 0.037], seg=24), "leg" + t); A("shin" + t, tube([kn, (kn + an) / 2 + (0, -0.006, 0), an, tip], [0.037, 0.038, 0.031, 0.008], seg=22), "leg" + t)
+        thorn(k, "spur" + t, kn + (0, 0.012, -0.03), (0.1 * s, 1.0, -0.45), 0.09, 0.028, "leg" + t)
 
 
-def face_stripe(P):
-    above = P[:, 2] - (MZ[2] + TAN * (P[:, 1] - MZ[1]))
-    return (inside(np.abs(P[:, 0]) - 0.011 * HS, 0.0025) * inside(-above + 0.008 * HS, 0.003)
-            * inside(P[:, 1] - (H[1] - 0.03 * HS), 0.003))
+def add_hooves(k):
+    """The gold blade up the front of each shin from its point."""
+    for n, b, P, m in (("hoofH", "hind{s}", [(0.097, 0.129, 0.165), (0.0992, 0.093, 0.078), (0.1, 0.07, 0.002)], True), ("hoofR", "legR", [(0.1125, -0.292, 0.325), (0.118, -0.32, 0.222), (0.121, -0.328, 0.142)], False), ("hoofL", "legL", [(-0.1115, -0.296, 0.262), (-0.113, -0.264, 0.162), (-0.113, -0.222, 0.088)], False)):
+        k.add(n, outward(tube(P, [0.003, 0.0215, 0.0045], seg=16, per=8)), GOLD, b, fuse=False, mirror=m, surface="metal")
 
 
-def lower_face(P):
-    """The lower half of the face grey, from under the eye down the jaw into the throat."""
-    above = P[:, 2] - (MZ[2] + 0.016 + TAN * (P[:, 1] - MZ[1]))
-    return inside(above, 0.003) * inside(P[:, 1] - (H[1] + 0.01), 0.006)
+def add_head(k):
+    A = lambda n, s, **kw: k.add(n, s, WHITE, "head", **kw)
+    A("cranium", ell(grow((0, -0.142, 0.74)), np.array((0.043, 0.056, 0.047)) * HS, sub=5)); A("muzzle", tube(grow([(0, -0.15, 0.742), (0, -0.195, 0.727), (0, -0.238, 0.698)]), np.array([0.042, 0.032, 0.012]) * HS, seg=24)); A("jaw", ell(grow((0, -0.16, 0.71)), np.array((0.031, 0.045, 0.024)) * HS, rot=(18, 0, 0)))
+    V, F = streamer(CREST, np.array([0.042, 0.047, 0.043, 0.036, 0.026, 0.014, 0.002]) * HS, sway=0.03); k.add("crest", (V, F), WHITE, "head")
+    for s in (1, -1):
+        p, t = grow((0.026 * s, -0.152, 0.768)), grow((0.044 * s, -0.142, 0.85)); d = t - p; thorn(k, f"ear{s}", p, d, float(np.linalg.norm(d)), 0.0185 * HS, "head")
+    n = grow([(0, -0.187, 0.7635), (0, -0.218, 0.744), (0, -0.244, 0.712), (0, -0.25, 0.682)]); V, F = tube(n, np.array([0.003, 0.0105, 0.011, 0.002]) * HS, seg=14, per=8); k.add("ridge", outward((V, F)), GOLD, "head", fuse=False, surface="metal")
 
 
-k.paint(lower_face, GREY, on=["cranium", "muzzle"])
-k.paint(face_stripe, GOLD, on=["cranium", "muzzle"])
-k.paint(lambda P: inside(P[:, 2] - np.interp(P[:, 1], CREST[:, 1], CREST[:, 2]) + 0.008, 0.003)
-        * inside(-P[:, 1] - 0.13, 0.003), GREY, on=["crest"])
-
-# --- the tail: a long white streamer, back, up and out to +X, grey beneath ---------------------------------------
-TAIL = np.array([(0, 0.2, 0.44), (0, 0.3, 0.45), (0.025, 0.4, 0.47), (0.06, 0.48, 0.52), (0.09, 0.52, 0.6)])
-k.add("tail", blade(TAIL, [0.052, 0.042, 0.032, 0.02, 0.009], (1, 0, 0), 0.65), WHITE, "tail")
-k.paint(lambda P: inside(P[:, 2] - np.interp(P[:, 1], TAIL[:, 1], TAIL[:, 2]) + 0.006, 0.003)
-        * inside(0.27 - P[:, 1], 0.004), GREY, on=["tail"])
-
-# --- the golden wheel round the waist: a hoop facing front and back, four spokes past it, a gem at each crossing --
-WC = np.array([0, 0.06, 0.425])
-WN = unit(math.sin(math.radians(16)), math.cos(math.radians(16)), -0.17)
-WA = unit(*np.cross(WN, (0, 0, 1.0)) * -1)          # in the plane, toward +X
-WB = unit(*np.cross(WA, WN))                         # in the plane, up
-if WB[2] < 0:
-    WB = -WB
-WR = 0.185
-k.add("hoop", ring_band(WC, WN, WR, 0.036, thick=0.026), GOLD, "body", fuse=False, surface="metal")
-for i, th in enumerate((45, 135, 225, 315)):
-    t = math.radians(th)
-    d = math.cos(t) * WA + math.sin(t) * WB
-    w = np.cross(WN, d)
-    kite(f"spoke{i}", WC + d * 0.085, d, w, 0.31, 0.052, 0.042, "body", GOLD, mid=0.6, midw=0.75)
-    # a short prong off each spoke past the hoop, all turned the same way round the wheel
-    kite(f"prong{i}", WC + d * 0.26, unit(*(d * 0.55 + w * 0.85)), d, 0.075, 0.03, 0.03, "body", GOLD2, mid=0.5,
-         midw=0.8)
-    # the gem set into the spoke where it crosses the hoop: a smooth oval along the spoke, just proud of both faces
-    g = WC + d * WR
-    V, F = ell((0, 0, 0), (0.0125, 0.02, 0.0255), sub=3)
-    k.add(f"gem{i}", outward((g + V @ np.stack([w, d, WN]), F)), GEM, "body", fuse=False, surface="metal", glow=GEM)
-
-body = k.build(voxel=0.0068, smooth=3, band=0.005)
-
-# --- the eyes: green with a red middle, almond-shaped, slanting up toward the back ---------------------------------
-CG, CR, CK, LID = srgb(EYE_GREEN), srgb(EYE_RED), srgb(INK), srgb(WHITE)
-OUT = polygon([(-1, -0.15), (-0.45, -0.7), (0.4, -0.75), (1, -0.1), (0.85, 0.45), (0.2, 0.75), (-0.6, 0.45)])
+WC, WN = np.array([0, 0.065, 0.385]), unit(0.14, 1, -0.24)
+WA = unit(*np.cross((0, 0, 1.0), WN)); WA = WA if WA[0] > 0 else -WA; WB = unit(*np.cross(WN, WA)); WB = WB if WB[2] > 0 else -WB
+WR = 0.2
 
 
-def eye(u, v):
-    c = np.tile(CG, (len(u), 1))
-    c[((u + 0.03) / 0.3) ** 2 + ((v - 0.0) / 0.39) ** 2 < 1] = CR
-    frac = np.array([math.hypot(a, b) / OUT(math.atan2(b, a)) for a, b in zip(u, v)])
-    c[frac > 0.85] = CK
-    return c
+def add_wheel(k):
+    k.add("hoop", torus(WC, WN, WR, 0.0145, seg=88, rseg=12), GOLD, "body", fuse=False, surface="metal")
+    for i, a in enumerate((47, 133, 227, 313)):
+        a = math.radians(a); d = WA * math.cos(a) + WB * math.sin(a); w = -WA * math.sin(a) + WB * math.cos(a); s = 1 if i % 2 == 0 else -1; p = WC + d * WR
+        k.add(f"arm{i}", outward(tube([p - d * 0.085 - w * s * 0.02, p - d * 0.03, p + d * 0.022, p + d * 0.075 + w * s * 0.008, p + d * 0.15 + w * s * 0.034], [0.003, 0.019, 0.027, 0.018, 0.002], seg=16, per=7)), GOLD, "body", fuse=False, surface="metal")
+        k.add(f"prong{i}", outward(tube([p + d * 0.005, p + d * 0.045 - w * s * 0.028, p + d * 0.092 - w * s * 0.074], [0.017, 0.0145, 0.002], seg=14, per=7)), GOLD2, "body", fuse=False, surface="metal")
+        V, F = ell((0, 0, 0), (0.0155, 0.029, 0.0285), sub=3); k.add(f"gem{i}", outward((p + d * 0.012 + V @ np.stack([w, d, WN]), F)), GEM, "body", fuse=False, surface="metal", glow=GEM)
 
 
-EYE_DIR = unit(0.7, -0.62, 0.2)
-E = H + np.array([0, -0.025, 0.0]) + EYE_DIR * 0.06
+def arceus(src, out):
+    k = Kit(src, coat="skin"); add_body(k); add_head(k); add_hooves(k); add_wheel(k); k.add("tail", streamer(TAIL, [0.048, 0.046, 0.041, 0.034, 0.021, 0.002], flat=0.62, sway=0.05), WHITE, "tail")
+    for part in k.parts:
+        part["V"] = turned(part["V"])
+    paint = k.paint; k.paint = lambda mask, colour, on=None: paint(lambda P: mask(turned(P, True)), colour, on=on)
+    k.paint(lambda P: 0.55 * smoothstep(0.42, 0.3, P[:, 2]) * (P[:, 1] < 0.24), SHADE); k.paint(lambda P: 0.5 * smoothstep(0.03, 0.09, P[:, 1]) * (P[:, 2] > 0.5) * (P[:, 2] < 0.7), SHADE)
+    # grey: the throat and breast into the belly, under the crest and the tail, the face under the brow, inside the shins
+    def breast(P):
+        w = np.interp(P[:, 2], [0.3, 0.36, 0.43, 0.5, 0.56, 0.62, 0.68], [0.05, 0.05, 0.047, 0.05, 0.03, 0.02, 0.018]); c = np.interp(P[:, 2], [0.3, 0.43, 0.56, 0.7], [-0.02, -0.055, -0.118, -0.13]); return inside(np.abs(P[:, 0]) - w, 0.004) * (P[:, 1] < c + 0.01) * inside(P[:, 2] - 0.69, 0.005)
+    k.paint(breast, GREY, on=["chest", "neck", "waist"]); k.paint(lambda P: inside(np.abs(P[:, 0]) - 0.045, 0.005) * inside(P[:, 2] - 0.335, 0.005) * (P[:, 1] < 0.12), GREY, on=["chest", "waist", "rump"])
+    k.paint(lambda P: inside(under(P, CREST, 0.012 * HS), 0.004) * (P[:, 1] > J[1] + 0.02), GREY, on=["crest", "cranium"]); k.paint(lambda P: inside(under(P, TAIL, 0.012), 0.004) * (P[:, 1] > 0.2), GREY, on=["tail"])
+    a, c = grow((0, -0.235, 0.714)), grow((0, -0.105, 0.752)); k.paint(lambda P: inside(P[:, 2] - np.interp(P[:, 1], [a[1], c[1]], [a[2], c[2]]), 0.0035) * inside(P[:, 1] - c[1], 0.006) * (P[:, 2] > 0.66), GREY, on=["cranium", "muzzle", "jaw"])
+    k.build(voxel=0.0066, smooth=3, band=0.004, wband=0.035)
+    CG, CR, CK, LID = srgb(EYE_GREEN), srgb(EYE_RED), srgb(INK), srgb(GREY); O = [(-1, -0.25), (-0.4, -0.75), (0.4, -0.7), (1, 0.1), (0.8, 0.62), (0.1, 0.5), (-0.6, 0.15)]; OUT = polygon(O)
+    def eye(u, v):
+        c = np.tile(CG, (len(u), 1)); c[np.hypot((u + 0.05) / 0.36, (v + 0.08) / 0.46) < 1] = CR; c[np.hypot((u + 0.05) / 0.15, (v + 0.08) / 0.2) < 1] = CK; f = np.array([math.hypot(a, b) / OUT(math.atan2(b, a)) for a, b in zip(u, v)]); c[f > 0.84] = CK; return c
+    n = unit(0.82, -0.6, 0.0); E = grow((0.034, -0.18, 0.7275)); W = polygon([(-u, v) for u, v in O[::-1]])
+    def lay(state):
+        f = eye_look(state, eye, LID, CK, line=0.18)
+        for m, o, look in (((1, 1, 1), OUT, f), ((-1, 1, 1), W, lambda u, v: f(-u, v))):
+            k.decal(turned(E * m), turned(n * m), (0.03, 0.0245), look, eps=0.0055, rings=20, segs=56, outline=o, up=tuple(turned((0, 0.3, 1))))
+    k.eye_states(lay)
+    k.export(out)
 
 
-def eyes(state):
-    k.decal(E, EYE_DIR, (0.03, 0.023), eye_look(state, eye, LID, CK, line=0.16), eps=0.005, rings=20, segs=56,
-            outline=OUT, up=(0, 0.35, 1), mirror=True)
-
-
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    arceus(*args())
