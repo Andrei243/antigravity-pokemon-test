@@ -1,8 +1,8 @@
-# Koraidon-Gliding-Build: the body koraidonlimitedbuild.py writes for all four builds, in its gliding pose, on this form's
-# own export:  blender --background --factory-startup --python sculpts/koraidonglidingbuild.py -- <Koraidon-Gliding-Build.glb> <out.glb>
+# Koraidon-Gliding-Build, on koraidonsprintingbuild.py's ride(): its plume open in two wings.
+#   blender --background --factory-startup --python sculpts/koraidonglidingbuild.py -- <the export's Koraidon-Gliding-Build.glb> <out.glb>
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from sculptkit import sibling, args
+from sculptkit import args, sibling
 
 if __name__ == "__main__":
-    sibling("koraidonlimitedbuild").koraidon_build(*args(), "gliding")
+    sibling("koraidonsprintingbuild").ride(*args(), "gliding")
