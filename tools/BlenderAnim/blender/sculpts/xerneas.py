@@ -18,7 +18,12 @@ def horn(k, name, L, R, d, colour=PALE, bone="head", seg=14):
     P = [at(x, y, e) for (x, y), e in zip(L, d)]; V, F = outward(tube(P, [r * Q for r in R], seg=seg, per=8)); S = np.array(C.spline(P, per=20)); i = np.argmin(((np.array(V)[:, None] - S[None]) ** 2).sum(2), 1) / (len(S) - 1); c = srgb(colour) + (srgb(PALELT) - srgb(colour)) * smoothstep(0.35, 0.95, i)[:, None]; k.bird.add(name, (V, F), None, bone, tint=c, fuse=False, surface="shell")
 
 
-def xerneas(src, out):
+LIGHTS = ("#F05050", "#F6A03C", "#FAD850", "#6CC86C", "#58A0F0", "#B46CDC", "#F07AB0")
+
+
+def xerneas(src, out, active=False):
+    """active: the Active Mode, its pale parts turned to cream-gold and every tine's end lit in a colour of its own."""
+    PALE_ = "#F6E8A8" if active else PALE
     k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=DARK: b.add(n, s, c, bone)
     A("trunk", tube([at(210, 322, -0.01), at(262, 326, 0.0), at(312, 314, 0.0)], [34 * Q, 32 * Q, 37 * Q], seg=30, per=8)); A("neck", tube([at(318, 308, 0.0), at(318, 264, 0.0), at(310, 222, 0.0), at(302, 190, 0.0)], [37 * Q, 24 * Q, 18.5 * Q, 19 * Q], seg=26, per=8), c=BLUE)
     # the legs: long thighs, thin shins, small pointed hooves; the far fore leg lifted
@@ -35,7 +40,9 @@ def xerneas(src, out):
     HO = (([(290, 172), (246, 156), (204, 132), (150, 94), (80, 34)], [10, 11, 10, 8.5, 1], [S1, 0.05, 0.065, 0.075, 0.08]), ([(226, 146), (178, 136), (136, 112), (96, 40)], [9, 8.5, 8, 1], [0.055, 0.075, 0.085, 0.085]), ([(214, 138), (190, 104), (182, 82), (168, 52)], [9, 8, 7, 1], [0.06, 0.055, 0.05, 0.045]),
           ([(300, 168), (288, 132), (290, 104), (316, 54)], [9, 8.5, 8, 1], [S1, 0.03, 0.03, 0.035]), ([(306, 168), (312, 126), (340, 84), (362, 32)], [10, 10, 9, 1], [0.0, -0.01, -0.02, -0.025]), ([(308, 168), (334, 128), (386, 82), (432, 32)], [10, 11, 9.5, 1], [S2, -0.035, -0.05, -0.055]), ([(312, 172), (350, 138), (416, 96), (482, 46)], [10, 11, 9.5, 1], [S2, -0.05, -0.075, -0.085]))
     for i, (L, R, d) in enumerate(HO):
-        horn(k, f"antler{i}", L, R, d)
+        horn(k, f"antler{i}", L, R, d, PALE_)
+        if active:
+            for j, f in ((0, 0.62), (1, 0.12)): (x0, y0), (x1, y1) = L[-2], L[-1]; p = np.array(at(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, d[-2] + (d[-1] - d[-2]) * f)); w = (R[-2] * (1 - f) + R[-1] * f) * 1.35 * Q; C_ = LIGHTS[(i * 2 + j * 3) % 7]; k.add(f"tine{i}{j}", ell(p, (w, w, w * 1.25), sub=3), C_, "head", fuse=False, surface="shell", glow=C_)
     for i, (p, q, r, d) in enumerate((((288, 164), (286, 126), 9, 0.045), ((302, 166), (312, 128), 9, 0.025), ((314, 166), (334, 132), 9, 0.005))):
         A(f"crest{i}", tube([at(*p, d), at((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, d), at(*q, d)], [r * Q, r * 0.95 * Q, 1.2 * Q], seg=14, per=6), "head", BLUEDK)
     # the collar, turned up in two horns, a pale blaze down it
@@ -48,10 +55,10 @@ def xerneas(src, out):
     X = lambda P: np.stack([560 - B.back(P)[0][:, 0], B.back(P)[0][:, 1]], 1); b.paint(lambda P: 0.55 * smoothstep(0.0, -0.08, P @ B.N), BLACK, on=["trunk", "leg", "hind"]); b.paint(lambda P: 0.6 * smoothstep(0.0, -0.07, P @ B.N), BLUEDK, on=["neck", "collar", "skull"]); b.paint(lambda P: 0.55 * np.exp(-((X(P)[:, 0] - 306) / 7) ** 2) * (P @ B.N > 0), BLUELT, on=["neck"]); b.paint(lambda P: 0.6 * np.exp(-((X(P)[:, 1] - 306) / 12) ** 2), DARKLT, on=["trunk"])
     tree = b.skin(0.0062, 4)                                                       # the light that edges it: cords laid on its near side
     for i, (L, bone, r) in enumerate((([(318, 296), (314, 318), (310, 350)], "body", 5.0), ([(322, 300), (326, 322), (322, 342)], "body", 3.4), ([(290, 340), (290, 380), (298, 410), (312, 474), (324, 522)], "legR", 3.4), ([(200, 350), (188, 404), (186, 460), (184, 498)], "hindR", 3.0))):
-        S = np.array(C.spline([(*p, 0) for p in L], per=8))[:, :2]; H = [tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-B.N))[0] for x, y in S]; H = [np.array(p) for p in H if p is not None]; n = len(H); k.add(f"light{i}", outward(tube(H, [r * Q * min(1, 0.2 + 5 * min(j, n - 1 - j) / n) for j in range(n)], seg=10, per=1)), PALE, bone, fuse=False)
+        S = np.array(C.spline([(*p, 0) for p in L], per=8))[:, :2]; H = [tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-B.N))[0] for x, y in S]; H = [np.array(p) for p in H if p is not None]; n = len(H); k.add(f"light{i}", outward(tube(H, [r * Q * min(1, 0.2 + 5 * min(j, n - 1 - j) / n) for j in range(n)], seg=10, per=1)), PALE_, bone, fuse=False)
     for i, (L, bone, d) in enumerate((([(364, 326), (398, 334), (400, 350), (386, 394), (358, 438)], "legL", (-0.022, -0.024, -0.024, -0.02, -0.016)),)):
-        k.add(f"edge{i}", outward(tube([at(x, y, e) for (x, y), e in zip(L, d)], [1 * Q, 4.5 * Q, 4.5 * Q, 3.6 * Q, 1.5 * Q], seg=12, per=8)), PALE, bone, fuse=False)
-    horn(k, "browline", [(276, 170), (300, 180), (322, 190)], [4, 4.5, 0.8], [0.032, 0.0335, 0.022])
+        k.add(f"edge{i}", outward(tube([at(x, y, e) for (x, y), e in zip(L, d)], [1 * Q, 4.5 * Q, 4.5 * Q, 3.6 * Q, 1.5 * Q], seg=12, per=8)), PALE_, bone, fuse=False)
+    horn(k, "browline", [(276, 170), (300, 180), (322, 190)], [4, 4.5, 0.8], [0.032, 0.0335, 0.022], PALE_)
     ob = b.build(voxel=0.0055, smooth=4, band=0.004, wband=0.03)
     for t in ("legR", "legL", "hindR", "hindL"):
         C.share(ob, t, "body", 0.85)

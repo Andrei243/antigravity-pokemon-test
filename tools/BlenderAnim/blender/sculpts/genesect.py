@@ -33,7 +33,7 @@ def limb(k, name, p, q, r0, r1, bone, colour=PURPLE):
     k.add(name, outward(tube([p, (np.array(p) + np.array(q)) / 2, q], [r0 * Q, (r0 + r1) / 2 * Q, r1 * Q], seg=16, per=4)), colour, bone, fuse=False, surface="metal")
 
 
-def genesect(src, out):
+def genesect(src, out, drive=("#B87414", DRIVE, "#FFC860")):
     k = Kit(src, coat="metal"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=PURPLE: b.add(n, s, c, bone); PALES = (PALEDK, PALE, "#FBF4F8")
     # the core, a dark spine from the neck to the hip
     A("spine", tube([at(238, 200, 0.0), at(222, 252, 0.0), at(224, 300, 0.0), at(246, 350, 0.0)], [34 * Q, 38 * Q, 21 * Q, 24 * Q], seg=26, per=8), c=DEEP); A("neck", tube([at(222, 70, 0.0), at(238, 120, 0.0), at(248, 190, 0.0)], [24 * Q, 27 * Q, 34 * Q], seg=22, per=8), c=DEEP)
@@ -56,7 +56,7 @@ def genesect(src, out):
     k.add("barrel", lathe(a, d_, [(0, -0.02), (36 * Q, -0.02), (39 * Q, 0.0), (32 * Q, np.linalg.norm(e - a) * 0.6), (25 * Q, np.linalg.norm(e - a) - 0.006), (22 * Q, np.linalg.norm(e - a)), (0, np.linalg.norm(e - a))]), PALE, "body", fuse=False, surface="metal")
     V, F = hull([e + d_ * s + (u * math.cos(t) + w * math.sin(t)) * 16.5 * Q for s in (-0.01, 0.003) for t in (math.pi / 2, math.pi / 2 + 2.1, math.pi / 2 - 2.1)], merge=4); k.add("bore", (V, F), INK, "body", fuse=False, surface="metal")
     plate(k, "mount", ring([(142, 6), (142, 78), (228, 26), (232, 96), (268, 54), (250, 108)], 0.042, 0.03), "body"); plate(k, "wingR", ring([(190, 40), (222, 34)], 0.02, 0.06) + ring([(250, 62), (300, 66), (302, 98), (262, 112), (228, 96)], 0.02, 0.095), "body", (DEEP, PURPLE, LIGHT)); plate(k, "wingL", ring([(190, 58), (224, 120), (268, 116), (250, 70)], 0.016, -0.055), "body", (DARK, DEEP, PURPLE))
-    plate(k, "drive", ring([(188, 14), (194, 36), (246, 24), (244, 46)], 0.026, 0.035), "body", ("#B87414", DRIVE, "#FFC860")); k.add("stub", outward(tube([at(196, 22, 0.0), at(196, 2, 0.0)], [11 * Q, 12 * Q], seg=18)), DARK, "body", fuse=False, surface="metal")
+    plate(k, "drive", ring([(188, 14), (194, 36), (246, 24), (244, 46)], 0.026, 0.035), "body", drive); k.add("stub", outward(tube([at(196, 22, 0.0), at(196, 2, 0.0)], [11 * Q, 12 * Q], seg=18)), DARK, "body", fuse=False, surface="metal")
     # the arms: a thin link, then a blade that swells and ends in a pale claw
     limb(k, "linkR", at(276, 206, 0.1), at(318, 178, 0.125), 7, 9, "armR"); plate(k, "elbowR", ring([(300, 186), (318, 164), (350, 158), (336, 192)], 0.013, 0.125), "armR"); plate(k, "foreR", ring([(330, 158), (346, 116), (336, 196), (300, 262), (282, 256)], 0.012, 0.125) + ring([(318, 200), (304, 236)], 0.027, 0.13), "armR"); plate(k, "clawR", ring([(276, 240), (306, 246), (288, 268)], 0.021, 0.13) + ring([(256, 288)], 0.002, 0.135), "armR", PALES)
     limb(k, "linkL", at(186, 240, -0.045), at(144, 252, -0.03), 8, 9, "armL"); plate(k, "elbowL", ring([(156, 246), (142, 238), (120, 262), (136, 274)], 0.014, -0.02), "armL"); plate(k, "foreL", ring([(142, 262), (112, 262), (52, 312), (62, 334), (98, 322)], 0.012, 0.0) + ring([(100, 282), (74, 312)], 0.026, 0.0), "armL"); plate(k, "clawL", ring([(48, 304), (74, 328), (56, 338)], 0.019, 0.01) + ring([(28, 368)], 0.002, 0.02), "armL", PALES)

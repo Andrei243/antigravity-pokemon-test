@@ -1,5 +1,5 @@
 # Silvally carrying its Fighting Memory, and the family's table: every memory is Silvally (silvally.py, the Normal
-# type, untouched) through the kit's variant(), with the memory's colour on the crest's five feathers, the tail's fin,
+# type) through its own memory argument, with the memory's colour on the crest's five feathers, the tail's fin,
 # the disc on each side of the head and the eye's iris. The trunk, legs, white mane, red mask, blue spine and the
 # rest are the base's. Each other memory is a script of a few lines that calls memory() through sibling.
 #   blender --background --factory-startup --python sculpts/silvallyfighting.py -- <export's Silvally-Fighting.glb> <out.glb>
@@ -11,13 +11,7 @@
 # no picture: the game's own sculptor's teal.
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from sculptkit import variant, args
-
-# The base's colours that a memory takes (as silvally.py writes them)
-FEATHER = "#F2F4F7"     # the crest's five feathers
-MEMBRANE = "#E6EAF0"    # the tail's fin
-DISC = "#9A9FA9"        # the disc on each side of the head (its slot stays dark)
-IRIS = "#E0303C"        # the eye's iris (the mask round the eye stays red)
+from sculptkit import sibling, args
 
 # memory: (main tone: feathers, fin and disc; the iris)
 MEMORIES = {
@@ -44,8 +38,7 @@ MEMORIES = {
 
 def memory(src, out, which):
     """Silvally carrying the memory `which` (a key of MEMORIES), built on this run's src and out."""
-    main, iris = MEMORIES[which]
-    variant("silvally_first", None, src, out, recolor={FEATHER: main, MEMBRANE: main, DISC: main, IRIS: iris})
+    sibling("silvally").silvally(src, out, memory=MEMORIES[which])
 
 
 if __name__ == "__main__":
