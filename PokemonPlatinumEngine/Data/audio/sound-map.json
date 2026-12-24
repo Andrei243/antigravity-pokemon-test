@@ -1,5 +1,5 @@
 {
-  "comment": "Which music a trainer class brings: the eye theme that plays when one of them spots the player (the original's table in src/field_bgm.c, by our names for the classes; a class the original splits by gender, as School Kid, takes the boy's), and the battle theme for the few whose battle has one of its own. A class not listed gets eye_boy and the trainer battle theme. Values are the short names of MusicDirector.EyeThemes and BattleThemes. eyeSongs names, for a class, a song file of a region's own folder that plays there in place of the eye theme (Emerald's Team Magma, plan 21 · H4, part b).",
+  "comment": "Which music a trainer class brings: the eye theme that plays when one of them spots the player (the original's table in src/field_bgm.c, by our names for the classes; a class the original splits by gender, as School Kid, takes the boy's), and the battle theme for the few whose battle has one of its own. A class not listed gets eye_boy and the trainer battle theme. Values are the short names of MusicDirector.EyeThemes and BattleThemes. eyeSongs names, for a class, a song file of a region's own folder that plays there in place of the eye theme (Emerald's Team Magma, plan 21 · H4, part b). battleSongs names, for one trainer by id (or a stem ending in *), the song files of a region's own folder that play there in place of the class's battle theme, the first there is (Paldea's great battles, a song each, 2026-12-24).",
   "eyeThemes": {
     "Lockwork Agent": "galactic",
     "Stiller": "galactic",
@@ -289,5 +289,32 @@
     "Team Plasma Zinzolin": "eye_plasma",
     "Team Plasma Shadow": "eye_plasma",
     "Team Plasma Ghetsis": "eye_plasma"
+  },
+  "battleSongs": {
+    "paldea_nemona_1*": ["battle_rival"],
+    "paldea_arven": ["battle_rival"],
+    "paldea_star_giacomo*": ["star_giacomo", "battle_star_rave"],
+    "paldea_star_mela*": ["star_mela", "battle_star_rave"],
+    "paldea_star_atticus*": ["star_atticus", "battle_star_rave"],
+    "paldea_star_ortega*": ["star_ortega", "battle_star_rave"],
+    "paldea_star_eri*": ["star_eri", "battle_star_rave"],
+    "paldea_rika*": ["elite_rika", "battle_star_rave"],
+    "paldea_poppy*": ["elite_poppy", "battle_star_rave"],
+    "paldea_larry_elite*": ["elite_larry", "battle_star_rave"],
+    "paldea_hassel*": ["elite_hassel", "battle_star_rave"],
+    "paldea_geeta*": ["champion_geeta", "battle_zero_hour"],
+    "paldea_nemona_8*": ["final_nemona", "battle_zero_hour"],
+    "paldea_ai_sada*": ["climax_sada", "battle_zero_hour"],
+    "paldea_ai_turo*": ["climax_turo", "battle_zero_hour"],
+    "paldea_crispin*": ["bb_crispin", "battle_star_rave"],
+    "paldea_amarys*": ["bb_amarys", "battle_star_rave"],
+    "paldea_lacey_2": ["bb_lacey", "battle_star_rave"],
+    "paldea_lacey_rematch": ["bb_lacey", "battle_star_rave"],
+    "paldea_drayton*": ["bb_drayton", "battle_star_rave"],
+    "paldea_kieran_champion": ["bb_kieran", "battle_zero_hour"],
+    "paldea_kieran_rematch": ["bb_kieran", "battle_zero_hour"],
+    "paldea_kieran_terapagos": ["climax_terapagos", "battle_zero_hour"],
+    "paldea_kieran_3": ["battle_zero_hour"],
+    "paldea_kieran_4": ["battle_star_rave"]
   }
 }

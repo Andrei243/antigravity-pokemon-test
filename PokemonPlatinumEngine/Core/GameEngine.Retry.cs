@@ -113,7 +113,7 @@ public partial class GameEngine
             foreach (var (made, was) in fresh.Trainers.Zip(setup.Trainers)) made.Look = was.Look;
             var again = setup.Again(fresh.WildPokemon, fresh.Trainers, fresh.Partner ?? setup.Partner, fresh.FirstTrainerPokemon, random: null);
             AwaitModels(PrepareModels(again.WildPokemon.Concat(again.Trainers.SelectMany(t => t.Party.Members))));
-            if (again.Trainers.Count > 0) AudioManager.PlayMusic(MusicDirector.BattleRole(again.Trainers.Select(t => t.TrainerClass)), immediate: true);
+            if (again.Trainers.Count > 0) AudioManager.PlayBattleMusic(again.Trainers);
             else if (again.WildPokemon.Count > 0) AudioManager.PlayWildBattleMusic(again.WildPokemon[0].Species);
             flow.Battle = keptFor = new BattleEngine(again);
             battleSetup = again;
@@ -326,7 +326,7 @@ public partial class GameEngine
         foreach (var key in suspension.TrainerPeople)
             if (flow.Map.Everyone.FirstOrDefault(n => n.Key == key && n.TrainerData != null) is { } person) flow.BattleTrainers.Add(person);
         eyeThemePlaying = false;
-        if (setup.Trainers.Count > 0) AudioManager.PlayMusic(MusicDirector.BattleRole(setup.Trainers.Select(t => t.TrainerClass)), immediate: true);
+        if (setup.Trainers.Count > 0) AudioManager.PlayBattleMusic(setup.Trainers);
         else if (setup.WildPokemon.Count > 0) AudioManager.PlayWildBattleMusic(setup.WildPokemon[0].Species);
         if (suspension.Hooked && flow.Open == null) battleRenderer.SetArena(BattleArena.Water, trees: flow.Map.TreesAt(flow.Player.GridX, flow.Player.GridY));
         // (in an open map the stage of the ground under the player, as the battle began on: plan 32 · OW7)

@@ -439,7 +439,9 @@ public class ModernMusicTests
 
     [Theory]
     [MemberData(nameof(PaldeaSongs))]
-    public void TestEachPaldeaSongRendersCleanlyInTheModernSoundInEveryArrangement(string id) => RendersCleanlyInEveryArrangement(id);
+    public void TestEachPaldeaSongRendersCleanlyInTheModernSoundInEveryArrangement(string id) =>
+        // The songs the sound map gives one fighter's battle are battle themes whatever they are called (star_mela)
+        RendersCleanlyInEveryArrangement(id, id.Contains("/battle_") || SoundMap.BattleSongs.Values.Any(songs => songs.Contains(id["paldea/".Length..])));
 
     /// <summary>
     /// A song of a later region in the modern sound, in every arrangement it has (day, night, red, giant, both): in the

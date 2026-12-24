@@ -722,11 +722,12 @@ An open region's land (plan 32 · OW2; `tools/OpenWorldBake`) is written as data
 ```json
 {
   "eyeThemes": { "Youngster": "boy", "Lass": "girl", "Hiker": "mountain", "Galactic": "galactic" },
-  "battleThemes": { "Gym Leader": "gym", "Rival": "rival", "Galactic": "galactic", "Champion": "champion" }
+  "battleThemes": { "Gym Leader": "gym", "Rival": "rival", "Galactic": "galactic", "Champion": "champion" },
+  "battleSongs": { "paldea_star_mela*": ["star_mela", "battle_star_rave"], "paldea_arven": ["battle_rival"] }
 }
 ```
 
-`eyeThemes` is the original's table of eye themes (`src/field_bgm.c`), by our names for the classes, one entry where the original has one for each gender; its values are the short names of `MusicDirector.EyeThemes` (`boy`, `girl`, `kid`, `lady`, `rich`, `mountain`, `fighter`, `sport`, `fun`, `mystery`, `sailor`, `galactic`, `ace`, `eliteFour`, `champion`). `battleThemes` names the few classes whose battle has a theme of its own (`MusicDirector.BattleThemes`: `gym`, `rival`, `galactic`, `galacticBoss`, `eliteFour`, `champion`). A class in neither gets `eye_boy` and the trainer battle theme. `MusicTests` holds every trainer class the maps use to an entry.
+`eyeThemes` is the original's table of eye themes (`src/field_bgm.c`), by our names for the classes, one entry where the original has one for each gender; its values are the short names of `MusicDirector.EyeThemes` (`boy`, `girl`, `kid`, `lady`, `rich`, `mountain`, `fighter`, `sport`, `fun`, `mystery`, `sailor`, `galactic`, `ace`, `eliteFour`, `champion`). `battleThemes` names the few classes whose battle has a theme of its own (`MusicDirector.BattleThemes`: `gym`, `rival`, `galactic`, `galacticBoss`, `eliteFour`, `champion`). A class in neither gets `eye_boy` and the trainer battle theme. `eyeSongs` names, for a class, an eye song of a region's own folder. `battleSongs` names, for **one trainer** by id (or a stem ending in `*`; their own entry first, then the longest stem), the battle songs of a region's own folder, the first of them there is playing in that region in place of the class's theme (`MusicDirector.BattleSong`, played by `AudioManager.PlayBattleMusic`): for a fighter who shares a class with others. `BattleSongTests` holds each key to a trainer and its last file to a song. `MusicTests` holds every trainer class the maps use to an entry.
 
 ## Voice packs
 
