@@ -1,112 +1,40 @@
-# Mabosstiff sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Mabosstiff (No. 943) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/mabosstiff.py -- <the export's Mabosstiff.glb> <out.glb>
-#
-# Maschiff grown (maschiff.py: its legs and paws, floppy ear, scowling eye, locks of hair, nose). From the references:
-# a great level mastiff, taupe grey-brown, leaning forward; a head as wide as the body carried low in front, a great
-# black beard hanging from the muzzle to the chest in ragged points with a taupe lip down its middle; an orange nose;
-# sleepy orange eyes under heavy lids and thick silver brows curling out and down; floppy taupe ears; a silver crest
-# of waves from the forehead back along the spine, ending in a long silver tail hanging back; a black saddle over the
-# back, its lower edge ragged down the flanks; thick legs, big toed paws.
-# The pictures overrule the brief: the coat is taupe, not grey, and the dark mass round the face is a beard hanging
-# from the muzzle, with the silver crest and brows the head's signature.
+# From its two pictures: the head of the family. A great sad mastiff with silver swept back from the brow and all down its spine, white eyebrows
+# like moustaches over tired amber eyes, a black beard to its chest, and a black cloak of fur in rags along the flank.
+# In the picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, tri, unit, polygon, boxy, lumpy, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-M = sibling("maschiff")
-
-TAUPE, BLACK, SILVER = "#7E7064", "#2E292C", "#B4B5BC"
-NOSE, IRIS, PUPIL, WHITE, INK = "#F0A040", "#E99B2E", "#18141A", "#F4F0E4", "#1E1A1C"
-SHADE = "#5E5248"
-
-# --- the frame (joints: body (0, 0.05, 0.3), head (0, -0.15, 0.38), legs (+-0.1, -0.12, 0.24),
-#     hinds (+-0.1, 0.2, 0.24), tail (0, 0.28, 0.35)) ---------------------------------------------------------------------
-HC = np.array([0.0, -0.275, 0.45])        # the skull, carried low in front
-HR = np.array([0.164, 0.14, 0.138])
-MC = np.array([0.0, -0.37, 0.37])         # the muzzle under the beard
-MR = np.array([0.11, 0.08, 0.075])
-LX, FY, HY = 0.105, -0.13, 0.2
-BROW = (0.18, 0.12)                       # heavy lids, nearly level
-
-
-def beard(k, col):
-    """The great black beard: a mass from the muzzle down to the chest, wider than the jaw, ragged points below."""
-    k.add("beard", ell((0, -0.35, 0.31), (0.135, 0.095, 0.115)), col, "head")
-    k.add("beardside", ell((0.085, -0.31, 0.33), (0.07, 0.085, 0.11)), col, "head", mirror=True)
-    for i, x in enumerate((-0.11, -0.065, -0.022, 0.022, 0.065, 0.11)):
-        ln = 0.085 if i in (1, 4) else 0.07 if i in (2, 3) else 0.06
-        M.tuft(k, f"beardtuft{i}", (x, -0.36 + abs(x) * 0.45, 0.23), (x * 1.6, -0.15, -1), ln, 0.034, col, "head",
-               flat=(0, 1, 0), f=0.45)
-
-
-def crest(k, col):
-    """The silver crest: waves from the forehead back over the crown, a ridge down the spine, the tail hanging back
-    from its end, flat, its face turned up and out to +X."""
-    # one swept mass: a roll rising over the forehead, back over the crown, narrowing into the ridge
-    k.add("crest", blade([(0, -0.4, 0.525), (0, -0.36, 0.585), (0, -0.28, 0.595), (0, -0.19, 0.57), (0, -0.12, 0.545)],
-                         [0.07, 0.1, 0.1, 0.08, 0.062], (0, 0, 1), 0.7), col, "head")
-    for i, x in enumerate((-0.05, 0.05)):             # two soft waves along its sides
-        k.add(f"wave{i}", tube([(x, -0.39, 0.55), (x * 1.2, -0.34, 0.595), (x * 1.15, -0.26, 0.6),
-                                (x, -0.18, 0.575)], [0.03, 0.04, 0.04, 0.032]), col, "head")
-    k.add("ridge", blade([(0, -0.17, 0.555), (0, -0.04, 0.51), (0, 0.1, 0.49), (0, 0.22, 0.47)],
-                         [0.06, 0.055, 0.05, 0.045], (0, 0, 1), 0.45), col, "body")
-    T = [(0.0, 0.26, 0.47), (0.03, 0.33, 0.43), (0.065, 0.385, 0.35), (0.09, 0.41, 0.27), (0.1, 0.415, 0.2)]
-    k.add("tail", blade(T, [0.055, 0.055, 0.048, 0.036, 0.014], unit(0.7, -0.3, 0.6), 0.42), col, "tail")
-
-
-def brows(k, col):
-    """Thick silver brows over each eye, curling out and down at the side (mirrored)."""
-    k.add("brow", tube([(0.03, -0.405, 0.505), (0.075, -0.4, 0.52), (0.12, -0.37, 0.515), (0.15, -0.34, 0.49),
-                        (0.15, -0.35, 0.46)], [0.02, 0.026, 0.028, 0.026, 0.02]), col, "head", mirror=True)
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+BROWN, BROWNLT, BROWNDK, BLACK, BLACKLT, SILVER, SILVERLT, SILVERDK, NOSE, AMBER, INK = "#84705E", "#AC9886", "#564636", "#3A3430", "#5E5650", "#C6C4C8", "#EEECF2", "#8C8A94", "#ECA43A", "#F0A83C", "#17131A"
+B = L_.Short(270, 532, 0.00178, 0.84); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
 def mabosstiff(src, out):
-    k = Kit(src, coat="fur")
-
-    # --- the trunk: deep and level, the haunches fused into it -------------------------------------------------------
-    k.add("chest", ell((0, -0.11, 0.335), (0.152, 0.135, 0.14)), TAUPE, "body")
-    k.add("middle", ell((0, 0.06, 0.335), (0.142, 0.15, 0.125)), TAUPE, "body")
-    k.add("rump", ell((0, 0.2, 0.345), (0.142, 0.1, 0.13)), TAUPE, "body")
-
-    # --- thick legs, big toed paws ---------------------------------------------------------------------------------
-    PR = (0.066, 0.078, 0.038)
-    pf = M.leg(k, LX, FY, 0.24, 0.066, PR, TAUPE, "leg{s}", "leg", (0.085, 0.095, 0.12))
-    ph = M.leg(k, LX, HY, 0.24, 0.066, PR, TAUPE, "hind{s}", "hind", (0.09, 0.105, 0.125))
-    M.toe_lines(k, [pf, ph], PR, SHADE)
-
-    # the black saddle over the back, its lower edge ragged down the flanks
-    k.paint(lambda P: inside((0.4 - 0.05 * tri(P[:, 1] * 9) - 0.015 * tri(P[:, 1] * 23)) - P[:, 2], 0.004)
-            * (P[:, 1] > -0.2) * (P[:, 1] < 0.29), BLACK, on=["chest", "middle", "rump"])
-
-    # --- the head: a great skull carried low, the muzzle, the beard; floppy ears -----------------------------------
-    k.add("neck", ell((0, -0.19, 0.42), (0.13, 0.11, 0.12)), TAUPE, "head")
-    k.add("head", ell(HC, HR, deform=boxy(2.3)), TAUPE, "head")
-    k.add("muzzle", ell(MC, MR, deform=boxy(2.4)), BLACK, "head")
-    beard(k, BLACK)
-    # the taupe lip down the middle of the beard, under the nose
-    k.decal(M.on_ell(MC, MR, 0.0, MC[2] - 0.035), unit(0, -1, -0.1), (0.04, 0.07),
-            TAUPE, eps=0.003, outline=polygon([(0, 1), (0.75, 0.55), (0.9, -0.2), (0.45, -0.85), (0, -1),
-                                               (-0.45, -0.85), (-0.9, -0.2), (-0.75, 0.55)]), rings=12, segs=48)
-    M.floppy_ear(k, (0.138, -0.3, 0.525), 0.15, (0.032, 0.072), TAUPE, bone="head", out=0.45)
-
-    crest(k, SILVER)
-    brows(k, SILVER)
-    # ragged taupe hair on the chest's front and the shoulders, under the beard
-    for i, (x, z) in enumerate(((0.11, 0.26), (-0.11, 0.26), (0.13, 0.33), (-0.13, 0.33))):
-        M.tuft(k, f"shag{i}", (x, -0.22, z), (np.sign(x) * 0.5, -0.4, -1), 0.07, 0.03, TAUPE, "body", flat=(0, 1, 0))
-
-    k.add("nose", ell(MC + (0, -MR[1] - 0.006, 0.042), (0.034, 0.024, 0.024), rot=(14, 0, 0)), NOSE, "head",
-          fuse=False, surface="skin")
-
-    k.build(voxel=0.0068, smooth=3, band=0.008, wband=0.07)
-
-    # --- sleepy orange eyes under heavy lids ------------------------------------------------------------------------
-    E = M.on_ell(HC, HR, 0.07, HC[2] + 0.012)
-    n = unit(0.32, -1, 0.05)
-    look = M.scowl(white=WHITE, pupil=PUPIL, ink=INK, brow=BROW, band=0.28, p=(-0.08, -0.12, 0.62), iris=IRIS)
-    k.eye_states(lambda s: M.lay_eyes(k, s, E, n, (0.036, 0.03), look, TAUPE, brow=BROW))
-    k.export(out)
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=BROWN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    tuft = lambda n, x, y, u, v, d, r, bone, col, e=0.0, bow=2: J(n, T([(x, y, d), ((x + u) / 2 + bow, (y + v) / 2 + bow, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 14), bone, col, "fur")
+    A("chest", T([(180, 250, 0.08), (250, 226, 0.02), (330, 214, -0.04)], [90, 104, 92], 44)); A("rump", T([(330, 214, -0.05), (420, 216, -0.11)], [92, 86], 42)); A("neck", T([(210, 200, 0.07), (150, 176, 0.11)], [88, 84], 40), "head"); A("head", ell(at(118, 166, 0.13), (98 * Q, 84 * Q, 86 * Q), sub=6), "head"); A("muzzle", ell(at(96, 218, 0.185), (56 * Q, 44 * Q, 42 * Q), sub=5), "head", BLACK); J("nose", hull([np.array(at(x, y, z)) for x, y, z in ((62, 224, 0.262), (72, 216, 0.278), (104, 216, 0.284), (114, 222, 0.268), (106, 240, 0.280), (88, 244, 0.286), (74, 240, 0.276), (88, 218, 0.24), (88, 240, 0.25))], merge=4), "head", NOSE, "skin")
+    # silver hair, brows
+    for i, (L, R) in enumerate((([(104, 130, 0.262), (78, 88, 0.19), (100, 48, 0.09), (160, 44, 0.03), (232, 74, -0.01)], (3, 30, 40, 38, 14)), ([(104, 132, 0.268), (106, 78, 0.21), (140, 40, 0.10), (200, 54, 0.04), (270, 84, -0.01)], (3, 26, 40, 34, 12)), ([(108, 130, 0.262), (142, 86, 0.20), (182, 62, 0.10), (232, 78, 0.04), (280, 92, 0.0)], (3, 26, 36, 28, 10)))): J(f"mane{i}", T(L, R, 30), "head", SILVER, "fur")
+    for i, L in enumerate(([(108, 122, 0.268), (124, 148, 0.290), (160, 156, 0.272), (204, 150, 0.222), (220, 166, 0.200)], [(96, 124, 0.266), (84, 146, 0.282), (56, 152, 0.250), (32, 168, 0.196), (22, 186, 0.170)])): J(f"brow{i}", T(L, [4, 13, 15, 11, 1.2], 22), "head", SILVERLT, "fur")
+    J("spine", T([(220, 74, 0.02), (300, 96, -0.03), (380, 104, -0.08), (440, 112, -0.115), (466, 140, -0.13)], [16, 22, 20, 18, 14], 26), "body", SILVER, "fur"); J("tail", T([(462, 132, -0.13), (484, 186, -0.14), (510, 236, -0.145), (558, 282, -0.145)], [16, 18, 15, 1], 24), "tail", SILVER, "fur"); J("tailb", T([(466, 150, -0.125), (490, 210, -0.13), (508, 252, -0.13)], [12, 12, 1], 18), "tail", SILVERDK, "fur")
+    for s, L in ((1, [(196, 116, 0.13), (238, 130, 0.15), (250, 184, 0.175), (230, 240, 0.19)]), (-1, [(48, 110, 0.07), (12, 126, 0.07), (0, 170, 0.085), (16, 214, 0.10)])): V, F = T(L, [20, 31, 33, 9], 26); V = np.array(V); o = np.array(at(*L[1])); V = V - N * ((V - o) @ N)[:, None] * 0.62; J(f"ear{s}", (V, F), "head", BROWN, "fur")
+    # the beard, the ruff at the chest
+    for i, (x, y, u, v, d, r) in enumerate(((52, 240, 34, 318, 0.19, 24), (70, 262, 60, 348, 0.22, 26), (150, 262, 178, 366, 0.225, 30), (178, 244, 214, 348, 0.195, 26), (126, 270, 150, 352, 0.235, 24), (44, 210, 24, 262, 0.16, 18), (196, 214, 214, 292, 0.17, 22))): tuft(f"beard{i}", x, y, u, v, d, r, "head", BLACK)
+    J("chin", T([(94, 262, 0.226), (86, 304, 0.222), (98, 348, 0.21), (122, 384, 0.19)], [16, 25, 28, 16], 28), "head", BROWN, "fur"); [tuft(f"ruff{i}", x, y, u, v, d, r, "body", BROWN) for i, (x, y, u, v, d, r) in enumerate(((132, 372, 144, 452, 0.17, 26), (164, 372, 180, 446, 0.17, 26), (110, 356, 124, 420, 0.17, 22), (232, 330, 274, 420, 0.12, 24)))]
+    # legs
+    for t, L, fx, fy, d, bn, r in (("L", [(228, 270, 0.085), (226, 370, 0.110), (212, 460, 0.120)], 204, 498, 0.130, "legL", 1.0), ("R", [(156, 330, 0.03), (160, 400, 0.02), (156, 444, 0.02)], 150, 462, 0.03, "legR", 0.80), ("hL", [(430, 260, -0.03), (440, 330, -0.02), (438, 390, -0.02)], 428, 412, -0.015, "hindL", 0.92), ("hR", [(350, 300, -0.14), (346, 370, -0.16), (340, 394, -0.16)], 334, 404, -0.155, "hindR", 0.72)): A("leg" + t, T(L, [72 * r, 56 * r, 46 * r], 36), bn); A("foot" + t, ell(at(fx, fy, d), (55 * r * Q, 50 * r * Q, 30 * r * Q), sub=5), bn); [J(f"toe{t}{i}", ell(at(fx - 12 * r + 28 * i * r, fy + 5, d + (0.072 - 0.012 * abs(i)) * r), (18 * r * Q, 19 * r * Q, 21 * r * Q), sub=3), bn, BROWN, "fur") for i in (-1, 0, 1)]
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.paint(lambda P: smoothstep(1.4, -1.4, X(P)[:, 1] - 140 - 66 * (1 - np.abs((((X(P)[:, 0] + 0.35 * X(P)[:, 1]) / 44) % 1) * 2 - 1))) * smoothstep(222, 228, X(P)[:, 0]), BLACK, on=["chest", "rump"]); b.paint(poly([(70, 112), (138, 112), (150, 146), (166, 194), (204, 212), (214, 250), (180, 290), (120, 296), (40, 280), (28, 214), (62, 190)], 0.05), BLACK, on=["head", "neck", "muzzle"]); b.paint(poly([(330, 290), (356, 250), (380, 262), (384, 316), (350, 322)], -9), BLACK, on=["legR", "leghR", "rump", "chest"]); b.paint(lambda P: 0.4 * smoothstep(420, 490, X(P)[:, 1]), BROWNDK, on=["leg", "foot"])
+    [b.paint(lambda P, x=x, y=y, r=r: smoothstep(0.08, -0.08, np.hypot((X(P)[:, 0] - x) / r, (X(P)[:, 1] - y) / 22) - 1) * (P @ N > 0.08), BROWN, on=["head"]) for x, y, r in ((160, 172, 30), (64, 172, 22))]
+    b.build(voxel=0.0080, smooth=5, band=0.0032, wband=0.040)
+    EYE = [(-0.95, 0.10), (-0.4, 0.42), (0.3, 0.30), (0.98, -0.05), (0.6, -0.62), (0.0, -0.80), (-0.6, -0.55)]
+    def look(u, v):
+        c = np.tile(srgb("#4A4038"), (len(u), 1)); c[np.hypot((u + 0.15) / 0.34, (v + 0.02) / 0.50) < 1] = srgb(AMBER); c[np.hypot((u + 0.15) / 0.12, (v + 0.02) / 0.36) < 1] = srgb("#FFF0C0"); c[v < -0.50] = srgb(SILVERLT); return c
+    L_.eyes(b, k, B, [(at(156, 178, 0.2), N * 0.95 + E * 0.24), (at(66, 176, 0.2), N * 0.86 - E * 0.50)], (0.039, 0.033), EYE, look, BROWNLT, rimwide=1.05, cut=(0.25, 0.2), shut=0.9, lw=0.22); k.export(out)
 
 
 if __name__ == "__main__":
