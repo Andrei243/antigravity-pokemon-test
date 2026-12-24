@@ -2521,6 +2521,12 @@ public partial class GameEngine
         // (and the player's look holding a rod, which a cast builds: plan 11 · C8)
         if (trim) CharacterModels.Trim(looks.Append(CharacterStyle.Holding(PlayerIdentity.Character, HeldProp.Rod)));
         CharacterModels.Preload(looks);
+        // The bicycle in the bag, so that getting on it shows it at once
+        if (!IsHeadless && BikeInTheBagOrNone() is { } bike)
+        {
+            BicycleArt.TryGet(Data.CharacterKit.Chibi, bike);
+            if (KitHere == Data.CharacterKit.Grown) BicycleArt.TryGet(Data.CharacterKit.Grown, bike);
+        }
         // The Pokémon that stand in the field near the player (plan 10 · F1), whose sprites are baked from their
         // models: only those no earlier run has baked (plan 03 · D13), so that they are there before they are in view
         foreach (string species in flow.Map.Everyone

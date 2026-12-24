@@ -704,6 +704,16 @@ internal static class GrownAnimation
                 pose.Turn(HumanBones.CoatTail, 0.35f);
                 pose.Turn(HumanBones.Skirt, -0.5f);
                 pose.Turn(HumanBones.Hair, 0.1f + 0.1f * Math.Clamp(p.WalkBlend, 0f, 1f));
+                if (run > 0f)
+                {
+                    // Bent low in top gear, the arms folded back by as much so the hands stay on the bars
+                    pose.Turn(HumanBones.Spine, 0.22f * run);
+                    pose.Turn(HumanBones.Head, -0.2f * run);
+                    pose.Turn(HumanBones.UpperArmL, 0.12f * run);
+                    pose.Turn(HumanBones.UpperArmR, 0.12f * run);
+                    pose.Turn(HumanBones.ForeArmL, -0.5f * run);
+                    pose.Turn(HumanBones.ForeArmR, -0.5f * run);
+                }
                 break;
             }
             case Riding.Mount:
