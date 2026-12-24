@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, lathe, srgb, inside, unit, eye_look, args, sibling
 
-base = sibling("falinks")
+base = sibling("falinks_first")
 Frame, cone, eye_open, clear_cast = base.Frame, base.cone, base.eye_open, base.clear_cast
 BLACK, YELLOW, RED, WHITE, CYAN, TOE = base.BLACK, base.YELLOW, base.RED, base.WHITE, base.CYAN, base.TOE
 

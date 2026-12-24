@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, polygon, srgb, inside, unit, boxy, lumpy, eye_look, args, sibling
 
-sc = sibling("scorbunny")
+sc = sibling("scorbunny_first")
 GREY, EARGREY, DARK, WOOL = "#D9D9DC", "#CFCFD3", "#46474F", "#55565F"
 SCARF, YELLOW, WHITE, PAD = "#E2502A", "#F6CC4E", "#F4F3EF", "#E8C24A"
 INK, IRIS, PUPIL = sc.INK3, srgb("#E8501E"), srgb("#1A1214")

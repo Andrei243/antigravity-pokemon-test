@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import ell, sheet, ribbon, outward, tri, args, variant, sibling
 
-z = sibling("zarude")
+z = sibling("zarude_first")
 
 CAPE, CAPE_D = "#CB72CF", "#A2509F"
 
@@ -38,7 +38,7 @@ def cape(k):
 
 
 def dada(src, out):
-    return variant("zarude", "zarude", src, out, skip=("thorn*",), own=cape)
+    return variant("zarude_first", "zarude", src, out, skip=("thorn*",), own=cape)
 
 
 if __name__ == "__main__":

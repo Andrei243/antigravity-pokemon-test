@@ -2,7 +2,7 @@
 # (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/corviknightgmax.py -- <Corviknight-Gmax.glb> <out.glb>
 #
-# Corviknight's own body, head, helm, beak, eyes, tail and feet (sibling("corviknight"), which builds under
+# Corviknight's own body, head, helm, beak, eyes, tail and feet (sibling("corviknight_first"), which builds under
 # __main__): the form's skeleton is the base's. From the two pictures, the masses largest first: the two wings spread
 # wide and raised, each as long as the body is tall, a fan of long separate feathers of dark indigo steel, every one
 # with a long glowing red slit down its middle; then the body as the base's, its folded cape gone, the breast's blue
@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, slab, hull, inside, unit, args, sibling, max_clouds, MAX_RED
 
-cvk = sibling("corviknight")
+cvk = sibling("corviknight_first")
 r = cvk.r
 spike = r.spike
 NAVY, DEEP, SHEEN, VISOR = cvk.NAVY, cvk.DEEP, cvk.SHEEN, cvk.VISOR

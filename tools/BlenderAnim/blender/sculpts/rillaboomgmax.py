@@ -27,7 +27,7 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, hull, lathe, torus, ring_band, lumpy, outward, axes, srgb, unit, eye_look,
                        polygon, spline, args, sibling, max_clouds, MAX_RED)
 
-r = sibling("rillaboom")
+r = sibling("rillaboom_first")
 g = sibling("grookey")
 BROWN, BLACK, IRIS, INK, TAN = r.BROWN, r.BLACK, r.IRIS, r.INK, r.TAN
 H, HR = r.H, r.HR

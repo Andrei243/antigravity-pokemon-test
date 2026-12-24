@@ -15,7 +15,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, slab, hull, lathe, polygon, srgb, inside, unit, eye_look, args, sibling
 
 sb = sibling("sobble")
-it = sibling("inteleon")
+it = sibling("inteleon_first")
 LIGHT, NAVY, BLACK, SHIRT, YELLOW, GOLD = it.LIGHT, it.NAVY, it.BLACK, it.SHIRT, it.YELLOW, it.GOLD
 INK, WHITE, VOXEL = it.INK, it.WHITE, it.VOXEL
 COAT, TEAL, FLARE, SCOPE, LENS = "#243C78", "#28A0A0", "#E8E678", "#282C40", "#C8F6FA"

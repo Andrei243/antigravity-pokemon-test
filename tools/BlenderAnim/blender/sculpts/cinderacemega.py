@@ -18,8 +18,8 @@ import numpy as np
 from sculptkit import Kit, ell, tube, hull, lathe, ring_band, outward, polygon, srgb, inside, unit, boxy, lumpy, args, \
     sibling
 
-sc = sibling("scorbunny")
-cd = sibling("cinderace")
+sc = sibling("scorbunny_first")
+cd = sibling("cinderace_first")
 WHITE, YELLOW, GOLD, NAVY, PINK, INK = cd.WHITE, cd.YELLOW, cd.GOLD, cd.NAVY, cd.PINK, cd.INK
 IRIS, PUPIL, SCL = cd.IRIS, cd.PUPIL, cd.SCL
 CRIMSON, RIM, HEART, BAND, FIRE = "#B0283A", "#F05A28", "#FFDC6E", "#ECBE40", "#F47828"

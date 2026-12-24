@@ -25,7 +25,7 @@ from sculptkit import (Kit, ell, tube, hull, flame, srgb, inside, unit, eye_look
                        max_clouds, MAX_RED)
 
 tx = sibling("toxel")
-tt = sibling("toxtricity")
+tt = sibling("toxtricity_first")
 
 NAVY, PINK, BELLY = "#3A2868", "#EC74C0", "#C266B2"
 TOWER, TOWER_SPIKE = "#E870B8", "#F49AD0"

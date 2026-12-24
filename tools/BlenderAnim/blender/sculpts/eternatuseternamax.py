@@ -1,5 +1,5 @@
 # Eternatus-Eternamax sculpted on the skeleton and clips of the game's own export of the form (sculptkit.py), with
-# eternatus.py's segments, spikes and eye as its worked example (sibling("eternatus")):
+# eternatus.py's segments, spikes and eye as its worked example (sibling("eternatus_first")):
 #   blender --background --factory-startup --python sculpts/eternatuseternamax.py -- <the export's Eternatus-Eternamax.glb> <out.glb>
 #
 # Another body. From the references, largest mass first: (1) a great pink body like a swollen heart, some third of the
@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, outward, ring_band, spline, srgb, unit, eye_look, inside, args, sibling
 
-E = sibling("eternatus")
+E = sibling("eternatus_first")
 
 NAVY, DARK = E.NAVY, E.DARK
 PINK = "#EE6AA6"

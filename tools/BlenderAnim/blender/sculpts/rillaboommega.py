@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, lathe, lumpy, outward, srgb, inside, unit, eye_look, polygon, args, sibling
 
-rl = sibling("rillaboom")
+rl = sibling("rillaboom_first")
 g = rl.g
 BROWN, GREEN, GREEN_D, BLACK, IRIS, INK = rl.BROWN, rl.GREEN, rl.GREEN_D, rl.BLACK, rl.IRIS, rl.INK
 LIGHT, WOOD, WOOD_D, FACE, FACE_D, VINE, MOSS = ("#60AC5C", "#8C6446", "#5E3F2A", "#DEC696", "#B49C70", "#2E6A32",

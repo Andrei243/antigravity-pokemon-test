@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, unit, args, sibling
 
-t = sibling("toxtricity")
+t = sibling("toxtricity_first")
 
 PURPLE = t.PURPLE
 BLUE, CREST, CREST_LIGHT, SPIKE, IRIS, MOUTH = "#84C6EA", "#B8E2F2", "#E4F4FA", "#C084D4", "#3C3046", "#3A2450"
