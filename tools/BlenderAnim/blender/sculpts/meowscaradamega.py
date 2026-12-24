@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, sheet, outward, unit, polygon, args, sibling
 
-M = sibling("meowscarada")
+M = sibling("meowscarada_first")
 sp = M.sp
 BODY = "#466E4A"          # the Mega's body: its white turned to a dark leaf green
 EYERIM = "#B9E6A8"        # the eye's rim kept pale, so the eyes stay the brightest thing on the face

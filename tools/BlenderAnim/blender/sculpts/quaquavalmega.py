@@ -20,7 +20,7 @@ import numpy as np
 import sculptkit
 from sculptkit import ell, outward, unit, args, sibling
 
-QV = sibling("quaquaval")
+QV = sibling("quaquaval_first")
 Q = QV.Q
 BLUE, TEAL = "#3454BE", "#46AAC8"
 SPOT = "#F27034"

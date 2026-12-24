@@ -21,7 +21,7 @@ import numpy as np
 import sculptkit
 from sculptkit import ell, tube, outward, srgb, inside, unit, args, sibling
 
-SK = sibling("skeledirge")
+SK = sibling("skeledirge_first")
 F = SK.F
 MAROON = "#96282C"
 BONE = SK.BONE

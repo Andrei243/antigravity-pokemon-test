@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, lathe, slab, axes, unit, inside, polygon, sibling, spline, args
 
-kb = sibling("koraidon")
+kb = sibling("koraidon_first")
 RED, REDD, TYRE, TREAD, WHITE, CREAM = kb.RED, kb.REDD, kb.TYRE, kb.TREAD, kb.WHITE, kb.CREAM
 NAVY, ROSE, VIOLET, INK = kb.NAVY, kb.ROSE, kb.VIOLET, kb.INK
 BRAIDGREY = "#C4C0CA"

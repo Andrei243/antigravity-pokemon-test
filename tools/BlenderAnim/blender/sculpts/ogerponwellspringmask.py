@@ -19,7 +19,7 @@ import numpy as np
 from sculptkit import (ell, tube, hull, slab, outward, srgb, inside, unit, polygon, scroll, flame, args, sibling,
                        variant)
 
-og = sibling("ogerpon")
+og = sibling("ogerpon_first")
 
 GREEN = og.GREEN
 U = np.array((0.0, 0.0, 1.0))
@@ -222,7 +222,7 @@ def nothing(k):
 
 def ogerpon_mask(src, out_path, mask):
     t = TABLES[mask]
-    return variant("ogerpon", "ogerpon", src, out_path, recolor={og.FLAP: t["flap"], og.FLAPLIGHT: t["low"]},
+    return variant("ogerpon_first", "ogerpon", src, out_path, recolor={og.FLAP: t["flap"], og.FLAPLIGHT: t["low"]},
                    own=lambda k: own(k, mask), mask=nothing, face=nothing)
 
 

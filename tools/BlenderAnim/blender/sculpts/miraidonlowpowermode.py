@@ -19,7 +19,7 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, hull, slab, lathe, ring_band, torus, ribbon, spline, on_ell, inside, unit, srgb,
                        eye_look, sibling, args)
 
-M = sibling("miraidon")
+M = sibling("miraidon_first")
 VIOLET, DARK, LILAC, SWIRL, BLUE, YELLOW = M.VIOLET, M.DARK, M.LILAC, M.SWIRL, M.BLUE, M.YELLOW
 SILVER, HELM, VISOR, CLAW, BOLT, BOLTCORE = M.SILVER, M.HELM, M.VISOR, M.CLAW, M.BOLT, M.BOLTCORE
 HR = M.HR

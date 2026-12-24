@@ -1,7 +1,7 @@
 # Baxcalibur-Mega sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/baxcaliburmega.py -- <the export's Baxcalibur-Mega.glb> <out.glb>
 #
-# Grown from Baxcalibur (sibling("baxcalibur"), and through it frigibax's shards, claws, hexagons and the yellow eye cut
+# Grown from Baxcalibur (sibling("baxcalibur_first"), and through it frigibax's shards, claws, hexagons and the yellow eye cut
 # by a brow): its navy, its masked head, its claws and red quills. From the references (they overrule the C#
 # sculptor's sword with a hilt and gem, which it says was a guess): the dragon no longer stands like a film monster
 # but leans far forward over its haunches, trunk near level, head carried low in front, a long heavy tail lying out
@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, unit, args, sibling
 
-bx = sibling("baxcalibur")
+bx = sibling("baxcalibur_first")
 fb, bg = bx.fb, bx.bg
 
 NAVY, ICE, BLACK, RED = "#2D5584", bx.ICE, bx.BLACK, bx.RED
