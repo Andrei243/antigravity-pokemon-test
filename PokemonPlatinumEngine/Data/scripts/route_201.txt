@@ -29,7 +29,7 @@ script OnEnter
 script RowanAppears
   scene "The professor"
   face rival player
-  music "common/rival"
+  music "sinnoh/rival"
   speaker "{rival}"
   say "There you are, {player}! Way too slow! That's a ten-million fine!"
   say "Listen. Professor Rowan's back, right? So he's got to have loads of Pokémon. We ask him, he gives us one each. Easy!"
@@ -37,7 +37,7 @@ script RowanAppears
   say "Ready? On three. One... two..."
   speaker "???"
   say "Wait! Stay right where you are!"
-  music "common/rowan"
+  music "sinnoh/rowan"
   # Each of the three is cleared off its flag as well as shown, as the original does (ClearFlag, then AddObject):
   # shown alone, they were gone again the next time the player came out of a door, the briefcase with them
   clearflag FLAG_HIDE_ROUTE_201_PROF_ROWAN
@@ -76,7 +76,7 @@ label Agreed
   speaker "Prof. Rowan"
   say "...You would speak up for your friend. Very well. I will trust you both with a Pokémon."
   say "But promise me you will never be so reckless again. Now, where has my briefcase got to...?"
-  music "common/assistant"
+  music "sinnoh/assistant"
   clearflag FLAG_HIDE_ROUTE_201_COUNTERPART
   show counterpart
   walk counterpart right 3 fast
@@ -184,7 +184,7 @@ label Home
 script OffToTheLake
   scene "Off to the lake"
   face rival player
-  music "common/rival"
+  music "sinnoh/rival"
   speaker "{rival}"
   say "Took you long enough! I want to go and thank Professor Rowan properly."
   say "But first! You know the lake past the western end of this road? They say a legendary Pokémon lives in it!"

@@ -1,37 +1,95 @@
-# Lake Verity and the other lakes: still water and something watching. Original composition for this game.
+# Lake Verity and the other lakes: still water and something watching. An E minor nocturne in three at 76: a flute alone over a harp's ripples and
+# a bell far down, the violins take it as the mist lifts; then the water stirs, the horns and a wordless choir in C sharp minor over a low drum,
+# whatever sleeps there turning over; it rises through the whole orchestra and sinks again, the flute left on the shore. By night the ocarina, a
+# celesta and a pad. Original composition for this game.
 title Lake Verity
 tempo 76
 meter 3/4
-reverb 0.5
 nighttempo 0.95
+sound modern
+reverb 0.46
+room hall 3
 
-track lead flute night=ocarina vol=0.75 pan=0 rev=0.5
-  L o4 b2 >e4 | g2. | a4 g4 e4 | d+2 f+4 |
-  <b2 >e4 | >d2 <g4 | a2 f+4 | e2 d+4 |
-  e4 g4 b4 | >d2. | c4 <b4 a4 | g2 e4 |
-  e4 g4 >c4 | <a2 >d4 | c2 <a4 | b2 a4 |
+# The flute, alone on the shore
+track flute flute night=ocarina vol=0.86 pan=-0.06 rev=0.5
+  L v91 q8 o4 b2 o5 e4 | v97 q8 o5 g2. | v102 q8 o5 a4 g4 e4 | v96 q8 o5 d+2 f+4 | v91 q8 o4 b2 o5 e4 | v97 q8 o6 d2 o5 g4 | v102 q8 o5 a2 f+4 | v96 q8 o5 e2 d+4 | r2. | 
+  r4 v55 q8 o5 b4 o6 g4 | r2. | r4 v55 q8 o5 b4 o6 e4 | r2. | r4 v55 q8 o6 f+4 a4 | r2. | r4 v55 q8 o5 f+4 b4 | [ r2. | ]9 r4 v69 q8 o6 e4 g4 | r2. | 
+  r4 v68 q8 o5 b4 o6 f+4 | r2. | r4 v69 q8 o6 g4 e4 | r2. | r4 v68 q8 o5 b4 a4 | v91 q8 o4 e4 v89 g4 v88 o5 c4 | v92 q8 o4 a2 v89 o5 d4 | v92 q8 o5 c2 v82 o4 a4 | 
+  v60 q8 o4 b2 r4 | 
 
-track bell bell night=celesta vol=0.38 pan=0.35 rev=0.7
-  L o5 b2. | r2. | a2. | r2. |
-  b2. | r2. | a2. | r2. |
-  >e2. | r2. | <a2. | r2. |
-  >e2. | r2. | c2. | r2. |
+# The violins, as the mist lifts
+track violins orchestra night=strings vol=0.76 pan=-0.2 rev=0.46 width=1
+  L [ r2. | ]4 v39 q8 o4 g2. | v41 q8 o4 g2. | v44 q8 o4 f+2. | v41 q8 o4 f+2. | v85 q8 o5 e4 g4 b4 | v91 q8 o6 d2. | v96 q8 o6 c4 o5 b4 a4 | v90 q8 o5 g2 e4 | 
+  v85 q8 o5 e4 g4 o6 c4 | v91 q8 o5 a2 o6 d4 | v96 q8 o6 c2 o5 a4 | v90 q8 o5 b2 a4 | [ r2. | ]4 v52 q8 o4 f+2 a4 | v55 q8 o4 e2 g+4 | v58 q8 o4 a2 o5 c4 | 
+  v55 q8 o5 d+2 f+4 | v85 q8 o5 b2 v86 o6 e4 | v92 q8 o6 g2. | v99 q8 o6 a4 g4 v100 e4 | v94 q8 o6 d+2 v95 f+4 | v90 q8 o5 b2 v86 o6 e4 | v90 q8 o7 d2 v85 o6 g4 | 
+  v87 q8 o6 a2 v83 f+4 | v75 q8 o6 f+2 v71 d+4 | v41 q8 o4 g2. | v43 q8 o4 f+2. | v46 q8 o4 e2. | r2. | 
 
-track harp harp vol=0.45 pan=-0.3 rev=0.45
-  L o3 e8 g8 b8 >e8 g8 b8 | <e8 g8 >c8 d8 e8 g8 | <e8 a8 >c8 e8 a8 >c8 | o3 f+8 a8 b8 >d+8 f+8 a8 |
-  <e8 g8 b8 >e8 g8 b8 | <e8 g8 >c8 d8 e8 g8 | <f+8 a8 >d8 f+8 a8 >d8 | o3 e8 f+8 b8 >e8 <f+8 b8 |
-  e8 g8 >c8 d8 e8 g8 | <g8 b8 >d8 g8 b8 >d8 | o3 e8 g8 a8 >c8 e8 g8 | <e8 g8 b8 >e8 g8 b8 |
-  <e8 g8 >c8 d8 e8 g8 | <f+8 a8 >d8 f+8 a8 >d8 | o3 e8 g8 a8 >c8 e8 g8 | <f+8 a8 b8 >d+8 f+8 a8 |
+track fiddler strings night=clarinet vol=0.4 pan=0 rev=0.42
+  L [ r2. | ]24 v86 q8 o4 b2 o5 e4 | v86 q8 o5 g2. | v86 q8 o5 a4 g4 e4 | v86 q8 o5 d+2 f+4 | v86 q8 o4 b2 o5 e4 | v86 q8 o6 d2 o5 g4 | v86 q8 o5 a2 f+4 | 
+  v86 q8 o5 f+2 d+4 | [ r2. | ]4 
 
-track choir choir night=pad vol=0.42 pan=0.1 rev=0.6
-  L o3 (b >e g)2. | o4 (c d e)2. | o3 (a >c e)2. | (a b >d+)2. |
-  (g b >e)2. | o4 (c d e)2. | o3 (a >d f+)2. | (b >e f+)2 (b >d+ f+)4 |
-  o4 (c d e)2. | o3 (b >d g)2. | (a >c g)2. | (g b >e)2. |
-  o4 (c d e)2. | o3 (a >d f+)2. | (a >c g)2. | (a b >d+)2. |
+# Something turning over in the deep
+track horns horn night=horn vol=0.78 pan=0.24 rev=0.48
+  L [ r2. | ]16 v85 q8 o4 g+2 o5 c+4 | v91 q8 o4 c+4 e4 a4 | v96 q8 o4 b2 g+4 | v90 q8 o4 f+2. | v85 q8 o4 a2 o5 c+4 | v91 q8 o4 g+2 e4 | v96 q8 o4 c4 e4 a4 | 
+  v90 q8 o4 b2 a4 | v78 q8 o4 g2 v79 e4 | v84 q8 o4 g2 v85 o5 c4 | v91 q8 o4 a2 v92 e4 | v86 q8 o4 f+2 v87 a4 | v83 q8 o4 g2 v79 b4 | v82 q8 o4 g2 v78 e4 | 
+  v80 q8 o4 f+2 v76 a4 | v68 q8 o4 b2 v64 a4 | [ r2. | ]4 
 
-track bass contrabass vol=0.55 rev=0.3
-  L o3 e2. | >c2. | <a2. | b2. |
-  e2. | >c2. | d2. | <b2 b4 |
-  >c2. | <b2. | a2. | e2. |
-  >c2. | d2. | <a2. | b2. |
+track cello cello night=cello vol=0.78 pan=0.18 rev=0.4
+  L v56 q8 o3 g2. | v59 q8 o3 g2. | v63 q8 o3 a2. | v59 q8 o3 a2. | v56 q8 o3 g2. | v59 q8 o3 g2. | v63 q8 o3 f+2. | v59 q8 o3 e2. | v61 q8 o3 g2 g4 | v65 q8 o3 g2 g4 | 
+  v69 q8 o3 g2 g4 | v64 q8 o3 g2 g4 | v61 q8 o3 g2 g4 | v65 q8 o3 f+2 f+4 | v69 q8 o3 g2 g4 | v64 q8 o3 f+2 f+4 | v72 q8 o3 e2 g+4 | v77 q8 o3 a2 e4 | v81 q8 o3 g+2 e4 | 
+  v76 q8 o3 d+2 f+4 | v72 q8 o3 f+2 a4 | v77 q8 o3 g+2 e4 | v81 q8 o3 a2 e4 | v76 q8 o3 f+2 d+4 | v80 q8 o3 g2 g4 | v85 q8 o3 g2 g4 | v90 q8 o3 a2 o4 c4 | 
+  v84 q8 o3 a2 a4 | v80 q8 o3 g2 g4 | v85 q8 o3 g2 g4 | v90 q8 o3 f+2 f+4 | v84 q8 o3 f+2 f+4 | v52 q8 o3 g2. | v52 q8 o3 f+2. | v52 q8 o3 g2. | v30 q8 o3 f+2^8. r16 | 
 
+# Ripples
+track harp harp night=harp vol=0.62 pan=-0.34 rev=0.5
+  L v102 q8 o3 e8 v86 g8 b8 o4 e8 g8 b8 | v102 q8 o3 c8 v86 g8 o4 c8 e8 g8 e8 | v102 q8 o2 a8 v86 o3 c8 e8 a8 o4 c8 e8 | v102 q8 o2 b8 v86 o3 f+8 b8 o4 d+8 f+8 d+8 | 
+  v102 q8 o3 e8 v86 g8 b8 o4 e8 g8 b8 | v102 q8 o3 c8 v86 g8 o4 c8 e8 g8 e8 | v102 q8 o3 d8 v86 f+8 a8 o4 d8 f+8 a8 | v102 q8 o2 b8 v86 o3 f+8 b8 o4 e8 f+8 e8 | 
+  v76 q8 o3 c8 g8 o4 c8 e8 g8 e8 | v76 q8 o3 g8 o4 d8 g8 b8 o5 d8 o4 b8 | v76 q8 o2 a8 o3 e8 a8 o4 c8 e8 c8 | v76 q8 o3 e8 b8 o4 e8 g8 b8 g8 | 
+  v76 q8 o3 c8 g8 o4 c8 e8 g8 e8 | v76 q8 o3 d8 a8 o4 d8 f+8 a8 f+8 | v76 q8 o2 a8 o3 e8 a8 o4 c8 e8 c8 | v76 q8 o2 b8 o3 f+8 b8 o4 d+8 f+8 d+8 | 
+  v62 q8 o3 c+4 g+4 o4 c+4 | v62 q8 o2 a4 o3 e4 a4 | v62 q8 o3 e4 b4 o4 e4 | v62 q8 o2 b4 o3 f+4 b4 | v62 q8 o3 f+4 o4 c+4 f+4 | v62 q8 o3 c+4 g+4 o4 c+4 | 
+  v62 q8 o2 a4 o3 e4 a4 | v62 q8 o2 b4 o3 f+4 b4 | v84 q8 o3 e16 b16 o4 e16 g16 b16 v85 o5 e16 g16 e16 o4 b16 g16 e16 o3 b16 | 
+  v85 q8 o3 c16 g16 o4 c16 v86 e16 g16 o5 c16 e16 c16 o4 g16 e16 c16 o3 g16 | v87 q8 o2 a16 o3 e16 a16 o4 c16 e16 a16 o5 c16 o4 a16 e16 c16 v88 o3 a16 e16 | 
+  v88 q8 o2 b16 o3 f+16 b16 o4 d+16 f+16 b16 o5 d+16 v89 o4 b16 f+16 d+16 o3 b16 f+16 | 
+  v89 q8 o3 e16 b16 v88 o4 e16 v87 g16 b16 v86 o5 e16 g16 v85 e16 o4 b16 v84 g16 e16 v83 o3 b16 | 
+  v83 q8 o3 c16 v82 g16 o4 c16 v81 e16 g16 v80 o5 c16 e16 v79 c16 o4 g16 v78 e16 v77 c16 o3 g16 | 
+  v76 q8 o3 d16 a16 v75 o4 d16 f+16 v74 a16 o5 d16 v73 f+16 d16 v72 o4 a16 f+16 v71 d16 o3 a16 | 
+  v70 q8 o2 b16 o3 f+16 v69 b16 o4 d+16 v68 f+16 b16 v67 o5 d+16 v66 o4 b16 f+16 v65 d+16 o3 b16 v64 f+16 | v62 q8 o3 c8 v61 g8 o4 c8 v60 e8 g8 v59 e8 | 
+  v59 q8 o3 d8 v58 a8 o4 d8 v57 f+8 a8 v56 f+8 | v56 q8 o2 a8 v54 o3 e8 v53 a8 v51 o4 c8 v50 e8 v48 c8 | v45 q8 o2 b8 v39 o3 f+8 v34 b8 v29 o4 d+8 v24 f+8 r8 | 
+
+# A bell far down
+track bell bell night=celesta vol=0.46 pan=0.38 rev=0.65
+  L r4 v88 q7 o5 b2 | r2. | v88 q7 o5 a2. | r2. | v88 q7 o5 b2. | r2. | v88 q7 o5 a2. | r2. | v78 q7 o6 e2. | r2. | v78 q7 o5 a2. | r2. | v78 q7 o6 e2. | r2. | 
+  v78 q7 o6 c2. | r2. | v66 q7 o5 g+2. | r2. | v66 q7 o5 b2. | r2. | v66 q7 o5 a2. | [ r2. | r2. | r2. | v90 q7 o6 e2. | ]2 [ r2. | ]3 v66 q7 o6 e2. | r2. | 
+  v66 q7 o6 c2. | r2. | 
+
+# Whoever is watching
+track choir choir night=pad vol=0.5 pan=0.04 rev=0.6
+  L v66 q8 o3 (g b > e)2. | v66 q8 o4 (c d e)2. | v66 q8 o3 (a > c e)2. | v66 q8 o3 (a > d+ f+)2. | v66 q8 o3 (g b > e)2. | v66 q8 o4 (c d e)2. | v66 q8 o3 (a > d f+)2. | 
+  v66 q8 o3 (b > e f+)2. | v62 q8 o4 (d e)2. | v62 q8 o3 (b > d)2. | v62 q8 o4 (c e)2. | v62 q8 o3 (b > e)2. | v62 q8 o4 (d e)2. | v62 q8 o4 (d f+)2. | 
+  v62 q8 o4 (c e)2. | v62 q8 o4 (d+ f+)2. | v90 q8 o3 (g+ > c+ e)2. | v90 q8 o3 (a > c+ e)2. | v90 q8 o3 (g+ b > e)2. | v90 q8 o3 (b > d+ f+)2. | 
+  v90 q8 o3 (a > c+ e f+)2. | v90 q8 o3 (g+ > c+ e)2. | v90 q8 o3 (a > c e)2. | v90 q8 o3 (a > d+ f+)2. | v84 q8 o3 (b > e g)2. | v85 q8 o4 (c e g)2. | 
+  v87 q8 o3 (a > c e)2. | v88 q8 o3 (a > d+ f+)2. | v89 q8 o3 (b > e g)2. | v83 q8 o4 (c e g)2. | v76 q8 o3 (a > d f+)2. | v70 q8 o3 (a > d+ f+)2. | v54 q8 o4 (d e)2. | 
+  v51 q8 o4 (d f+)2. | v49 q8 o4 (c e)2. | v30 q8 o4 (d+ f+)2^8. r16 | 
+
+track strings strings night=pad vol=0.4 pan=0 rev=0.46 width=1
+  L [ r2. | ]8 v60 q8 o3 (g > c d e)2. | v60 q8 o3 (g b > d)2. | v60 q8 o3 (g a > c e)2. | v60 q8 o3 (g b > e)2. | v60 q8 o3 (g > c d e)2. | v60 q8 o3 (a > d f+)2. | 
+  v60 q8 o3 (g a > c e)2. | v60 q8 o3 (a > d+ f+)2. | v58 q8 o3 (e g+ > c+)2. | v58 q8 o3 (e a > c+)2. | v58 q8 o3 (e g+ b)2. | v58 q8 o3 (f+ b > d+)2. | 
+  v58 q8 o3 (e f+ a > c+)2. | v58 q8 o3 (e g+ > c+)2. | v58 q8 o3 (e a > c)2. | v58 q8 o3 (f+ a > d+)2. | v84 q8 o3 (g b > e)2. | v85 q8 o3 (g > c e)2. | 
+  v87 q8 o3 (a > c e)2. | v88 q8 o3 (a > d+ f+)2. | v89 q8 o3 (g b > e)2. | v83 q8 o3 (g > c e)2. | v76 q8 o3 (a > d f+)2. | v70 q8 o3 (a > d+ f+)2. | 
+  v40 q8 o3 (g > c d e)2. | v38 q8 o3 (a > d f+)2. | v36 q8 o3 (g a > c e)2. | v22 q8 o3 (a > d+ f+)2^8. r16 | 
+
+track bass contrabass night=contrabass vol=0.7 rev=0.26
+  L v86 q8 o2 e2. | v86 q8 o3 c2. | v86 q8 o2 a2. | v86 q8 o2 b2. | v86 q8 o2 e2. | v86 q8 o3 c2. | v86 q8 o3 d2. | v86 q8 o2 b2. | v86 q8 o3 c2. | v86 q8 o2 g2. | 
+  v86 q8 o2 a2. | v86 q8 o2 e2. | v86 q8 o3 c2. | v86 q8 o3 d2. | v86 q8 o2 a2. | v86 q8 o2 b2. | v96 q8 o3 c+2. | v96 q8 o2 a2. | v96 q8 o2 e2. | v96 q8 o2 b2. | 
+  v96 q8 o2 f+2. | v96 q8 o3 c+2. | v96 q8 o2 a2. | v96 q8 o2 b2. | v100 q8 o2 e2 b4 | v100 q8 o3 c2 g4 | v100 q8 o2 a2 o3 e4 | v100 q8 o2 b2 o3 f+4 | v100 q8 o2 e2 b4 | 
+  v100 q8 o3 c2 g4 | v100 q8 o3 d2 a4 | v100 q8 o2 b2 o3 f+4 | v70 q8 o3 c2. | v67 q8 o3 d2. | v63 q8 o2 a2. | v39 q8 o2 b2^8. r16 | 
+
+track timpani timpani night=contrabass vol=0.46 rev=0.4
+  L [ r2. | ]16 v60 q8 o3 c+4 c+2 | v60 q8 o2 a4 a2 | v60 q8 o3 e4 e2 | v60 q8 o2 b4 b2 | v60 q8 o3 f+4 f+2 | v60 q8 o3 c+4 c+2 | v60 q8 o2 a4 a2 | 
+  v60 q8 o2 b16 b16 b16 b16 b16 b16 b16 b16 b16 b16 b16 b16 | v86 q8 o3 e2. | v86 q8 o3 c4 c2 | v86 q8 o2 a2. | v86 q8 o2 b4 b2 | v86 q8 o3 e2. | v86 q8 o3 c4 c2 | 
+  v86 q8 o3 d2. | v86 q8 o2 b4 b2 | [ r2. | ]4 
+
+# and a drum under the water
+track deep kit vol=0.5 rev=0.5
+  L [ r2. | ]16 [ v50 q7 f4 r2 | v34 q7 f4 r4 v24 f4 | ]2 v54 q7 f4 r2 | v38 q7 f4 r4 v28 f4 | v56 q7 f4 r2 | v26 q7 c4 v32 c4 v40 c4 | v80 q7 (b c)4 r2 | r2. | 
+  v44 q7 f4 r2 | r2. | v56 q7 (f c)4 r2 | r2. | v40 q7 f4 r2 | [ r2. | ]5 

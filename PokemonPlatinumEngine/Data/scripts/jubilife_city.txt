@@ -17,7 +17,7 @@ script FirstArrival
   show counterpart
   emote counterpart exclaim
   walk counterpart down 3
-  music "common/assistant"
+  music "sinnoh/assistant"
   speaker "{assistant}"
   say "{player}! There you are. The professor asked me to keep an eye out for you."
   say "Welcome to Jubilife City, the biggest city in Sinnoh! Come on, I'll show you around."
@@ -200,7 +200,7 @@ label Beaten
   walk grunt_m_2 up 6 fast
   hide grunt_m_2
   setflag FLAG_HIDE_JUBILIFE_GALACTIC_GRUNTS
-  music "common/rowan"
+  music "sinnoh/rowan"
   face prof_rowan player
   speaker "Prof. Rowan"
   say "Hmm. You two are a good team. Thank you, {player}."

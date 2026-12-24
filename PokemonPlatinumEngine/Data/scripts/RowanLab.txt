@@ -56,7 +56,7 @@ script OnEnter
   face player right
   speaker "{assistant}"
   say "I'm glad! I could tell straight away that you're kind to Pokémon."
-  music "common/rowan"
+  music "sinnoh/rowan"
   face player up
   speaker "Prof. Rowan"
   say "Now. As you know, I am Rowan, and I study Pokémon. There is something I would ask of you."

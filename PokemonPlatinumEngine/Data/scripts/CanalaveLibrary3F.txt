@@ -44,7 +44,7 @@ script Meeting
   say "...OK, OK! I get it! Quit looking at me like that. I'm staying, all right?"
   walk rival down 1
   wait 0.2
-  music "common/rowan"
+  music "sinnoh/rowan"
   speaker "Prof. Rowan"
   say "Good. Then we are all here at last."
   walk prof_rowan right 1

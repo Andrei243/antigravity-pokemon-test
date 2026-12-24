@@ -71,7 +71,7 @@ public class EternaTests
         var rival = game.Step("RivalAndCyrus");
         Assert.Contains(rival.Transcript, l => l.Speaker == OpeningTests.Game.Rival);
         Assert.Contains(rival.Transcript, l => l.Speaker == "Cyrus" && l.Text.Contains("Time and space"));
-        Assert.Contains("music common/rival", rival.Log);
+        Assert.Contains("music sinnoh/rival", rival.Log);
         Assert.Contains("camera Pan 327 525", rival.Log);
         Assert.Equal(1, game.Story.Var("VAR_ETERNA_CITY_STATE"));
         Assert.Equal((323, 526), game.Tile);

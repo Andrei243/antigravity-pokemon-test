@@ -1,0 +1,99 @@
+# Inside a Pokémon Center (Sinnoh's own): warm, unhurried, a place to rest. The flute has the tune over a turning piano, as in the shared
+# theme, and the strings answer; then the cello takes its first figure down to C, with one borrowed minor chord like a deep breath, and
+# the strings bring the tune home with the flute above them and the clarinet to close. Original composition for this game.
+title Pokémon Center
+tempo 108
+meter 4/4
+nighttempo 0.95
+sound modern
+reverb 0.32
+room hall 1.9
+
+# The flute has the tune
+track flute flute night=ocarina vol=0.78 pan=-0.04 rev=0.38
+  L v100 q7 o5 b4 o6 d8 o5 b8 a4 f+4 | v100 q7 o5 e4 g8 b8 o6 d2 | v100 q7 o6 c4. o5 b8 a4 e4 | v100 q7 o5 f+2 a4 o6 c4 | v100 q7 o5 b4 o6 d8 o5 b8 o6 f+4 d4 | 
+  v100 q7 o6 e4. d8 o5 b4 g4 | v100 q7 o5 e4 g8 b8 o6 e4 d8 c8 | v100 q7 o6 d2 c4 o5 a4 | [ r1 | ]3 r2 r8 v60 q8 o5 a8 o6 c8 d8 | [ r1 | ]3 r2 r8 v62 q8 o5 g8 b8 o6 d8 | 
+  [ r1 | ]8 r2 r8 v66 q8 o6 d8 f+8 a8 | v66 q8 o6 g2 r2 | r2 r8 v66 q8 o6 e8 c8 o5 b8 | v66 q8 o5 a2 r2 | r8 v66 q8 o5 b8 o6 d8 f+8 a2 | v66 q8 o6 g4. f+8 d2 | 
+  r8 v66 q8 o6 e8 g8 e8 o5 b4 o6 c4 | v66 q8 o6 d4 r2. | [ r1 | ]7 r4 v62 q8 o5 b8 o6 d8 g4 r4 | 
+
+# The strings answer it, then bring it home
+track violins orchestra night=strings vol=0.65 pan=-0.2 rev=0.42 width=1
+  L [ r1 | ]8 v100 q7 o5 g4 o6 c4 e4 d8 c8 | v100 q7 o6 d2 o5 b4 f+4 | v100 q7 o5 a4 o6 c8 e8 g4 e4 | v100 q7 o6 f+2 d4 c4 | v100 q7 o5 b4 o6 d4 g4 e4 | 
+  v100 q7 o6 c+2 e4 g4 | v100 q7 o6 c4 o5 a4 f+4 a4 | v100 q7 o5 g2. r4 | v54 q8 o5 b1 | v54 q8 o5 b2 a2 | v54 q8 o5 g1 | v54 q8 o5 g2 b2 | v60 q8 o6 c2 o5 b2 | 
+  v60 q8 o5 b1 | v60 q8 o6 c2 o5 a2 | v60 q8 o5 a2 f+2 | v96 q7 o5 b4 o6 d8 o5 b8 a4 f+4 | v96 q7 o5 e4 g8 b8 o6 d2 | v96 q7 o6 c4. o5 b8 a4 e4 | v96 q7 o5 f+2 a4 o6 c4 | 
+  v96 q7 o5 b4 o6 d8 o5 b8 o6 f+4 d4 | v96 q7 o6 e4. d8 o5 b4 g4 | v96 q7 o5 e4 g8 b8 o6 e4 d8 c8 | v96 q7 o6 d2 c4 o5 a4 | v66 q8 o5 e2 g2 | v66 q8 o5 f+2 d2 | 
+  v66 q8 o5 e2 c2 | v66 q8 o5 d2 o4 a2 | v66 q8 o4 b2 o5 d2 | v66 q8 o5 e2 c+2 | v66 q8 o5 c2 o4 a2 | v66 q8 o4 b2. r4 | 
+
+track clarinet clarinet vol=0.65 pan=0.22 rev=0.38
+  L [ r1 | ]4 v62 q8 o4 d2 f+2 | v62 q8 o4 g2 b2 | v62 q8 o4 g2 o5 c2 | v62 q8 o4 a2 f+2 | v58 q8 o4 g2 e2 | v58 q8 o4 f+2 b2 | v58 q8 o4 e2 a2 | v58 q8 o4 f+2 a2 | 
+  v58 q8 o4 g2 b2 | v58 q8 o4 g2 e2 | v58 q8 o4 e2 f+2 | v58 q8 o4 g2. r4 | r1 | r4. v64 q8 o4 d8 g8 b8 o5 d4 | r1 | r4. v64 q8 o4 e8 g8 b8 o5 d4 | r1 | 
+  r4. v66 q8 o4 g8 b8 o5 d8 g4 | [ r1 | ]10 v92 q7 o5 g4 o6 c4 e4 d8 c8 | v92 q7 o6 d2 o5 b4 f+4 | v92 q7 o5 a4 o6 c8 e8 g4 e4 | v92 q7 o6 f+2 d4 c4 | 
+  v92 q7 o5 b4 o6 d4 g4 e4 | v92 q7 o6 c+2 e4 g4 | v92 q7 o6 c4 o5 a4 f+4 a4 | v92 q7 o5 g2. r4 | 
+
+# The cello, and the borrowed chord
+track celli cello vol=0.69 pan=0.12 rev=0.34
+  L [ r1 | ]4 v56 q8 o3 g2 b2 | v56 q8 o3 b2 g2 | v56 q8 o3 e2 g2 | v56 q8 o3 a2 f+2 | v64 q8 o3 a2 o4 c2 | v64 q8 o3 b2 f+2 | v64 q8 o3 a2 e2 | v64 q8 o3 a2 f+2 | 
+  v64 q8 o3 b2 g2 | v64 q8 o3 a2 o4 c+2 | v64 q8 o4 c2 o3 a2 | v64 q8 o3 b2 g2 | v92 q8 o4 e4 g8 e8 d4 o3 b4 | v92 q8 o3 b4 o4 d8 o3 b8 a4 g4 | 
+  v92 q8 o4 c4 e8 c8 o3 b4 g4 | v92 q8 o3 b2. o4 d4 | v92 q8 o4 e4 g8 e8 o5 c4 o4 b4 | v92 q8 o4 a4 g8 d8 g2 | v92 q8 o4 d+4 g8 d+8 o5 c4 o4 a4 | v92 q8 o4 g2 f+4 a4 | 
+  v70 q8 o3 b2 o4 d2 | v70 q8 o3 b2 g2 | v70 q8 o3 a2 o4 c2 | v70 q8 o3 a2 f+2 | v70 q8 o3 b2 o4 d2 | v70 q8 o3 b2 g2 | v70 q8 o3 g2 o4 c2 | v70 q8 o3 a2 f+2 | 
+  v64 q8 o3 a2 o4 c2 | v64 q8 o3 b2 f+2 | v64 q8 o3 a2 e2 | v64 q8 o3 a2 f+2 | v64 q8 o3 b2 g2 | v64 q8 o3 a2 o4 c+2 | v64 q8 o4 c2 o3 a2 | v64 q8 o3 b2 g2 | 
+
+track horns horn night=clarinet vol=0.39 pan=0.34 rev=0.46
+  L [ r1 | ]24 v60 q8 o4 d1 | [ v60 q8 o4 e1 | ]2 v60 q8 o4 f+1 | v60 q8 o4 d1 | [ v60 q8 o4 e1 | ]2 v60 q8 o4 d2 f+2 | [ r1 | ]8 
+
+# A piano turning over
+track piano piano vol=0.71 pan=-0.16 rev=0.3
+  L v74 q8 o2 g8 v62 o3 d8 r8 b8 o4 d8 o3 b8 r8 d8 | v74 q8 o3 e8 v62 b8 o4 e8 g8 b8 g8 e8 o3 b8 | v74 q8 o2 a8 v62 o3 e8 a8 o4 c8 e8 c8 o3 a8 e8 | 
+  v74 q8 o3 d8 v62 a8 o4 d8 f+8 a8 f+8 d8 o3 a8 | v74 q8 o2 g8 v62 o3 d8 r8 b8 o4 d8 o3 b8 r8 d8 | v74 q8 o3 e8 v62 b8 o4 e8 g8 b8 g8 e8 o3 b8 | 
+  v74 q8 o3 c8 v62 g8 r8 o4 e8 g8 e8 r8 o3 g8 | v74 q8 o3 d8 v62 a8 o4 d8 g8 a8 f+8 d8 o3 a8 | v78 q8 o2 a8 v66 o3 e8 a8 o4 c8 e8 c8 o3 a8 e8 | 
+  v78 q8 o2 b8 v66 o3 f+8 b8 o4 d8 f+8 d8 o3 b8 f+8 | v78 q8 o2 a8 v66 o3 e8 a8 o4 c8 e8 c8 o3 a8 e8 | v78 q8 o3 d8 v66 a8 o4 d8 f+8 a8 f+8 d8 o3 a8 | 
+  v78 q8 o3 e8 v66 b8 o4 e8 g8 b8 g8 e8 o3 b8 | v78 q8 o2 a8 v66 o3 e8 a8 o4 c+8 e8 c+8 o3 a8 e8 | v78 q8 o2 a8 v66 o3 e8 a8 o4 c8 a8 f+8 d8 o3 a8 | 
+  v78 q8 o2 g8 v66 o3 d8 g8 b8 o4 d8 o3 b8 g8 d8 | v70 q8 o3 c8 v58 g8 r8 o4 e8 g8 e8 r8 e8 | v70 q8 o2 g8 v58 o3 d8 g8 b8 o4 d8 o3 b8 g8 b8 | 
+  v70 q8 o2 a8 v58 o3 e8 a8 o4 c8 e8 c8 o3 a8 o4 c8 | v70 q8 o3 e8 v58 b8 o4 e8 g8 b8 g8 e8 g8 | v70 q8 o3 c8 v58 g8 r8 o4 e8 g8 e8 r8 e8 | 
+  v70 q8 o2 g8 v58 o3 d8 g8 b8 o4 d8 o3 b8 g8 b8 | v70 q8 o3 c8 v58 g8 o4 c8 d+8 g8 d+8 c8 d+8 | v70 q8 o3 d8 v58 a8 o4 d8 g8 a8 f+8 d8 f+8 | 
+  v82 q8 o2 g8 v70 o3 d8 r8 b8 o4 d8 o3 b8 r8 d8 | v82 q8 o3 e8 v70 b8 o4 e8 g8 b8 g8 e8 o3 b8 | v82 q8 o2 a8 v70 o3 e8 a8 o4 c8 e8 c8 o3 a8 e8 | 
+  v82 q8 o3 d8 v70 a8 o4 d8 f+8 a8 f+8 d8 o3 a8 | v82 q8 o2 g8 v70 o3 d8 r8 b8 o4 d8 o3 b8 r8 d8 | v82 q8 o3 e8 v70 b8 o4 e8 g8 b8 g8 e8 o3 b8 | 
+  v82 q8 o3 c8 v70 g8 r8 o4 e8 g8 e8 r8 o3 g8 | v82 q8 o3 d8 v70 a8 o4 d8 g8 a8 f+8 d8 o3 a8 | v74 q8 o2 a8 v62 o3 e8 a8 o4 c8 e8 c8 o3 a8 e8 | 
+  v74 q8 o2 b8 v62 o3 f+8 b8 o4 d8 f+8 d8 o3 b8 f+8 | v74 q8 o2 a8 v62 o3 e8 a8 o4 c8 e8 c8 o3 a8 e8 | v74 q8 o3 d8 v62 a8 o4 d8 f+8 a8 f+8 d8 o3 a8 | 
+  v74 q8 o3 e8 v62 b8 o4 e8 g8 b8 g8 e8 o3 b8 | v74 q8 o2 a8 v62 o3 e8 a8 o4 c+8 e8 c+8 o3 a8 e8 | v74 q8 o2 a8 v62 o3 e8 a8 o4 c8 a8 f+8 d8 o3 a8 | 
+  v70 q8 o2 g8 v58 o3 d8 g8 b8 o4 d8 r4. | 
+
+track guitar nylonguitar vol=0.39 pan=0.4 rev=0.26
+  L [ r1 | ]8 r4 v66 q7 o3 (g a > c e)8 r4. (g a > c e)8 r8 | r4 v66 q7 o3 (a b > d f+)8 r4. (a b > d f+)8 r8 | r4 v66 q7 o3 (g a > c e)8 r4. (g a > c e)8 r8 | 
+  r4 v66 q7 o3 (a > c f+)8 r4. (a > c f+)8 r8 | r4 v66 q7 o3 (g b > d e)8 r4. (g b > d e)8 r8 | r4 v66 q7 o3 (g > c+ e)8 r4. (g > c+ e)8 r8 | 
+  r4 v66 q7 o3 (g a > c e)8 r4. (a > c f+)8 r8 | r4 v66 q7 o3 (g b > d)8 r4. (g b > d)8 r8 | [ r1 | ]8 r4 v70 q7 o3 (b > d f+)8 r4. (b > d f+)8 r8 | 
+  r4 v70 q7 o3 (g b > d e)8 r4. (g b > d e)8 r8 | r4 v70 q7 o3 (g a > c e)8 r4. (g a > c e)8 r8 | r4 v70 q7 o3 (a > c f+)8 r4. (a > c f+)8 r8 | 
+  r4 v70 q7 o3 (b > d f+)8 r4. (b > d f+)8 r8 | r4 v70 q7 o3 (g b > d e)8 r4. (g b > d e)8 r8 | r4 v70 q7 o3 (g > e)8 r4. (g > e)8 r8 | 
+  r4 v70 q7 o3 (g a > c e)8 r4. (a > c f+)8 r8 | r4 v62 q7 o3 (g a > c e)8 r4. (g a > c e)8 r8 | r4 v62 q7 o3 (a b > d f+)8 r4. (a b > d f+)8 r8 | 
+  r4 v62 q7 o3 (g a > c e)8 r4. (g a > c e)8 r8 | r4 v62 q7 o3 (a > c f+)8 r4. (a > c f+)8 r8 | r4 v62 q7 o3 (g b > d e)8 r4. (g b > d e)8 r8 | 
+  r4 v62 q7 o3 (g > c+ e)8 r4. (g > c+ e)8 r8 | r4 v62 q7 o3 (g a > c e)8 r4. (a > c f+)8 r8 | r4 v62 q7 o3 (g b > d)8 r4. (g b > d)8 r8 | 
+
+track celesta celesta vol=0.39 pan=-0.44 rev=0.5
+  L r1 | r2 r8 v62 q7 o6 d8 g8 b8 | r1 | r2 r8 v62 q7 o6 a8 f+8 c8 | r1 | r2 r8 v62 q7 o6 b8 g8 e8 | [ r1 | ]10 r4 v58 q7 o6 g8 b8 o7 e4 r4 | r1 | 
+  r4 v58 q7 o6 g8 o7 c8 e4 r4 | r1 | r4 v58 q7 o6 g8 b8 o7 e4 r4 | r1 | r4 v58 q7 o6 g8 o7 c8 d+4 r4 | r1 | r4 v56 q7 o6 d8 r2 r8 | r4 v56 q7 o6 g8 r4. b8 r8 | 
+  r4 v56 q7 o6 e8 r4. a8 r8 | r4 v56 q7 o6 f+8 r4. a8 r8 | r4 v56 q7 o6 d8 r4. g8 r8 | r4 v56 q7 o6 g8 r4. b8 r8 | r4 v56 q7 o6 g8 r4. o7 c8 r8 | 
+  r4 v56 q7 o6 g8 r4. a8 r8 | [ r1 | ]8 
+
+track pad strings night=pad vol=0.32 pan=0.04 rev=0.44
+  L v62 q8 o3 (f+ b > d)1 | v62 q8 o3 (b > d e)1 | v62 q8 o3 (a > c e)1 | v62 q8 o3 (f+ a > c)1 | v62 q8 o3 (b > d)1 | v62 q8 o3 (b > d e)1 | v62 q8 o3 (g > e)1 | 
+  v62 q8 o3 (a > c e)2 (f+ a > c)2 | v62 q8 o3 (a > c e)1 | v62 q8 o3 (a b > d)1 | v62 q8 o3 (a > c e)1 | v62 q8 o3 (f+ a > c)1 | v62 q8 o3 (b > d e)1 | 
+  v62 q8 o3 (g > c+ e)1 | v62 q8 o3 (a > c e)2 (f+ a > c)2 | v62 q8 o3 (g b > d)1 | v62 q8 o3 (g b > e)1 | v62 q8 o3 (g b > d)1 | v62 q8 o3 (a > e)1 | 
+  v62 q8 o3 (b > d e)1 | v62 q8 o3 (g > e)1 | v62 q8 o3 (g b > d)1 | v62 q8 o3 (g a > d+)1 | v62 q8 o3 (a > c e)2 (f+ a > c)2 | v74 q8 o3 (f+ b > d)1 | 
+  v74 q8 o3 (b > d e)1 | v74 q8 o3 (a > c e)1 | v74 q8 o3 (f+ a > c)1 | v74 q8 o3 (f+ b > d)1 | v74 q8 o3 (b > d e)1 | v74 q8 o3 (g > e)1 | 
+  v74 q8 o3 (a > c e)2 (f+ a > c)2 | v62 q8 o3 (a > c e)1 | v62 q8 o3 (a b > d)1 | v62 q8 o3 (a > c e)1 | v62 q8 o3 (f+ a > c)1 | v62 q8 o3 (b > d e)1 | 
+  v62 q8 o3 (g > c+ e)1 | v62 q8 o3 (a > c e)2 (f+ a > c)2 | v62 q8 o3 (g b > d)1 | 
+
+track choir choir vol=0.26 pan=0 rev=0.55
+  L [ r1 | ]16 v58 q8 o4 (e g)1 | v58 q8 o4 (d g)1 | v58 q8 o4 (g a)1 | [ v58 q8 o4 (e g)1 | ]2 v58 q8 o4 (d g)1 | v58 q8 o4 (g a)1 | v58 q8 o4 (g a)2 (f+ a)2 | 
+  v64 q8 o4 (d f+)1 | v64 q8 o4 (e g)1 | v64 q8 o4 (g a)1 | v64 q8 o4 (f+ a)1 | v64 q8 o4 (d f+)1 | [ v64 q8 o4 (e g)1 | ]2 v64 q8 o4 (g a)2 (f+ a)2 | [ r1 | ]8 
+
+track bass contrabass vol=0.65 rev=0.16
+  L v84 q7 o2 g2 o3 d2 | v84 q7 o2 e2 b2 | v84 q7 o2 a2 o3 e2 | v84 q7 o3 d2 a2 | v84 q7 o2 g2 o3 d2 | v84 q7 o2 e2 b2 | v84 q7 o3 c2 g2 | v84 q7 o3 d2 a2 | 
+  v84 q7 o3 c2 e2 | v84 q7 o2 b2 o3 f+2 | v84 q7 o2 a2 o3 e2 | v84 q7 o3 d2 a2 | v84 q7 o2 e2 b2 | v84 q7 o2 a2 o3 e2 | v84 q7 o2 a2 o3 a2 | v84 q7 o2 g2 o3 d2 | 
+  v80 q8 o3 c1 | v80 q8 o2 b1 | v80 q8 o2 a1 | v80 q8 o2 e1 | v80 q8 o3 c1 | v80 q8 o2 b1 | v80 q8 o3 c1 | v80 q8 o3 d1 | v84 q7 o2 g2 o3 d2 | v84 q7 o2 e2 b2 | 
+  v84 q7 o2 a2 o3 e2 | v84 q7 o3 d2 a2 | v84 q7 o2 g2 o3 d2 | v84 q7 o2 e2 b2 | v84 q7 o3 c2 g2 | v84 q7 o3 d2 a2 | v84 q7 o3 c2 e2 | v84 q7 o2 b2 o3 f+2 | 
+  v84 q7 o2 a2 o3 e2 | v84 q7 o3 d2 a2 | v84 q7 o2 e2 b2 | v84 q7 o2 a2 o3 e2 | v84 q7 o2 a2 o3 a2 | v84 q7 o2 g2 o3 d2 | 
+
+# A heartbeat and a brush
+track brush kit vol=0.43 rev=0.18
+  L [ v60 q7 b4 v34 k8 k8 v46 k4 v34 k8 k8 | ]16 [ v50 q7 b2 v36 k4 v28 k4 | ]8 [ v60 q7 b4 v34 k8 k8 v46 k4 v34 k8 k8 | ]15 v56 q7 b4 v32 k8 k8 v40 k4 r4 | 

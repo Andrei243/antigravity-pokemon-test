@@ -15,7 +15,7 @@ script Assistant
   clearflag FLAG_HIDE_ROUTE_207_COUNTERPART
   show counterpart
   emote counterpart exclaim
-  music "common/assistant"
+  music "sinnoh/assistant"
   walk counterpart right 8
   face player left
   speaker "{assistant}"

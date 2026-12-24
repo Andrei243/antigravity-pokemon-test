@@ -1,7 +1,7 @@
 {
   "name": "FightAreaPokemonCenterB1F",
   "displayName": "Pokémon Center",
-  "bgmTrack": "common/pokecenter",
+  "bgmTrack": "sinnoh/pokecenter",
   "interior": "PokemonCenter",
   "trees": "Round",
   "width": 17,

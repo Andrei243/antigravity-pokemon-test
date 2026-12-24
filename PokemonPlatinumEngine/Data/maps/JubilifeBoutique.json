@@ -1,7 +1,7 @@
 {
   "name": "JubilifeBoutique",
   "displayName": "Jubilife Boutique",
-  "bgmTrack": "common/pokemart",
+  "bgmTrack": "sinnoh/pokemart",
   "interior": "PokeMart",
   "trees": "Round",
   "width": 11,

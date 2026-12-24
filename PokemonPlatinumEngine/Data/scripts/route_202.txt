@@ -69,7 +69,7 @@ label Again
   end
 label Lesson
   scene "The catching lesson"
-  music "common/assistant"
+  music "sinnoh/assistant"
   face counterpart player
   speaker "{assistant}"
   say "Oh, {player}! Are you off to Jubilife City? ...Do you know how to catch a Pokémon? I'll show you. Watch closely!"

@@ -209,7 +209,7 @@ public class VeilstoneAndPastoriaTests
         WinTheCobbleBadge(game);
         Assert.Equal((684, 612), game.Tile);
         Assert.Contains(game.Said, l => l.Text.Contains("Pokédex"));
-        Assert.Contains("music common/assistant", game.Last.Log);
+        Assert.Contains("music sinnoh/assistant", game.Last.Log);
         Assert.Equal(2, game.Story.Var("VAR_VEILSTONE_CITY_COUNTERPART_NEEDS_HELP_STATE"));
         var assistant = game.Present("counterpart", "veilstone_city")!;
         Assert.Equal((696, 596), (assistant.GridX, assistant.GridY));

@@ -1,7 +1,7 @@
 {
   "name": "VeilstoneStoreWear",
   "displayName": "Veilstone Dept. Store",
-  "bgmTrack": "common/pokemart",
+  "bgmTrack": "sinnoh/pokemart",
   "interior": "PokeMart",
   "trees": "Round",
   "hall": "StoreStone",

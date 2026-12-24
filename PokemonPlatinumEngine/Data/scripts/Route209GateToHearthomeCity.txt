@@ -9,7 +9,7 @@
 script Rival
   scene "The rival in Hearthome"
   emote rival exclaim
-  music "common/rival"
+  music "sinnoh/rival"
   if var PLAYER_Y == 5 walk rival left 2 up 2 fast
   if var PLAYER_Y == 6 walk rival left 2 up 1 fast
   if var PLAYER_Y == 7 walk rival left 2 fast

@@ -111,6 +111,8 @@ public class ModernMusicTests
         // remade ones (2026-12-24); no other song does
         Assert.All(MusicLibrary.All, s => Assert.Equal(IsLaterLegendary(s.Id) || IsTheTitles(s.Id) || IsSinnohsRemade(s.Id) ? SynthSound.Modern : (SynthSound?)null, s.Sound));
         Assert.All(SinnohsRemade, id => Assert.True(MusicLibrary.Exists(id), id));
+        // and Sinnoh's folder holds no other song of notes
+        Assert.Equal(SinnohsRemade.Order(), MusicLibrary.Ids.Where(id => id.StartsWith("sinnoh/") && MusicLibrary.Get(id) != null).Order());
     }
 
     /// <summary>
@@ -132,8 +134,8 @@ public class ModernMusicTests
     public static bool IsTheTitles(string id) => id is "common/title" or "common/title_menu";
 
     /// <summary>
-    /// Sinnoh's songs remade for an orchestra on 2026-12-24, in the modern sound by their own header: eight towns, eight
-    /// routes and Sinnoh's own eight battle themes. The rest of Sinnoh's are the DS sound's still.
+    /// Sinnoh's songs remade for an orchestra on 2026-12-24, in the modern sound by their own header: every town, route and
+    /// place of its folder, its own eight battle themes, and its own versions of ten of the everyday songs.
     /// </summary>
     public static readonly string[] SinnohsRemade =
         new[]
@@ -142,6 +144,10 @@ public class ModernMusicTests
             "route201", "route202", "route203", "route205", "route206", "route209", "route210", "route216",
             "battle_wild", "battle_trainer", "battle_gym", "battle_rival", "battle_galactic", "battle_galactic_boss",
             "battle_elite_four", "battle_champion",
+            "canalave", "celestic", "pastoria", "snowpoint", "sunyshore", "veilstone", "amity_square", "lab", "lake", "valor",
+            "cave", "forest", "mine", "mt_coronet", "great_marsh", "distortion_world", "turnback_cave", "spear_pillar",
+            "victory_road", "pokemon_league",
+            "pokecenter", "pokemart", "gym", "surf", "bicycle", "evolution", "rowan", "intro", "assistant", "rival",
         }.Select(name => "sinnoh/" + name).ToArray();
 
     public static bool IsSinnohsRemade(string id) => SinnohsRemade.Contains(id);

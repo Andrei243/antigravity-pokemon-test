@@ -15193,12 +15193,27 @@ the opening's: an orchestra, in the modern sound.
   routes' songs (`route201`, `202`, `203`, `205`, `206`, `209`, `210`, `216`), each in its old song's place, so every place
   plays the one it did; and eight battle themes of Sinnoh's own (`sinnoh/battle_wild`, `trainer`, `gym`, `rival`, `galactic`,
   `galactic_boss`, `elite_four`, `champion`).
-- **What isn't yet**: the rest of Sinnoh's folder (the caves, the lakes, the later towns, the League's) and what every region
-  shares in `common` (the Pokémon Center, the eye themes, the victories, the fanfares) keep the DS sound.
+- **Then the rest of the folder**: the later towns and Amity Square (`canalave`, `celestic`, `pastoria`, `snowpoint`,
+  `sunyshore`, `veilstone`, `amity_square`), the lab, the lakes and Lake Valor's shore (`lab`, `lake`, `valor`), and the
+  caves, the wood, the marsh, the summit, the Distortion World and the League (`cave`, `mine`, `forest`, `mt_coronet`,
+  `great_marsh`, `distortion_world`, `turnback_cave`, `spear_pillar`, `victory_road`, `pokemon_league`), each in its old
+  song's place.
+- **And ten of the everyday songs, Sinnoh's own version of each**: `sinnoh/pokecenter`, `pokemart`, `gym`, `surf`, `bicycle`,
+  `evolution`, `rowan`, `intro`, `assistant` and `rival`. The roles find theirs by the region; the rooms and scripts that name
+  a song (every Pokémon Center, Mart and Gym, Professor Rowan's, the assistant's and the rival's scenes) name Sinnoh's in
+  Sinnoh, and `common`'s everywhere else (Unova's Pokémon Centers, the hub's, Lumiose's, Carpathia's Gyms).
+- **The professor's welcome** is the song of the region the new game begins in (`GameEngine` says which as the welcome opens):
+  Sinnoh's for a game of Sinnoh's, `common/intro` for any other's, since no other region has one.
+- **What isn't yet**: what every region shares in `common` and Sinnoh has no version of (the eye themes, the victories, the
+  fanfares) keeps the DS sound.
+- **Places of other regions that borrow a song of Sinnoh's places** go on naming it, and so play the new one: Hisui's village,
+  four caves of Unova's, Trainer Hill, the Furtunaur's crest in Carpathia (`CreastaFurtunii`), and the floors made as they are
+  come to (the hollows, the hideaways, the caves in the sky). `MusicTests.TestNoOtherRegionsPlacesPlaySinnohsSongs` lists the
+  rooms among them, so none joins by accident, and none has one of the ten everyday songs.
 - **Sinnoh's battles sound in Sinnoh alone.** The shared themes of `common` are untouched: a region with a battle theme of its
   own plays that, and one with none (Hisui, the hub, the Lumiose era, some of the later regions' roles) plays `common`'s, as
-  before. Wild legendaries keep the themes they had. `MusicTests.TestSinnohsOwnBattleThemesAreHeardInSinnohAlone` holds it.
-- **The sound is named by each song's header** (`sound modern`), not by Sinnoh's region file, since the folder's other songs
-  are written for the DS sound.
+  before. Wild legendaries keep the themes they had. `MusicTests.TestSinnohsOwnThemesAreHeardInSinnohAlone` holds it.
+- **The sound is named by each song's header** (`sound modern`), not by Sinnoh's region file, since they were remade
+  a part at a time and the folder's others were the DS sound's until the last was.
 - **The old songs of Twinleaf Town and Route 201** are kept by the tests alone (`PokemonPlatinumTests/Fixtures/songs`): the DS
   sound's hashes were measured on them.

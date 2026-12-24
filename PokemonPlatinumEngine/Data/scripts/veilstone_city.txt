@@ -37,7 +37,7 @@ label NeedsHelp
   clearflag FLAG_HIDE_VEILSTONE_COUNTERPART
   place counterpart 682 614 up
   show counterpart
-  music "common/assistant"
+  music "sinnoh/assistant"
   emote counterpart exclaim
   walk counterpart right 2 up 1
   speaker "{assistant}"
@@ -58,7 +58,7 @@ label NeedsHelp
 script CrasherWake
   scene "Crasher Wake in Veilstone"
   emote counterpart exclaim
-  music "common/assistant"
+  music "sinnoh/assistant"
   if var PLAYER_X == 681 walk counterpart left 1 down 1
   if var PLAYER_X == 682 walk counterpart down 1
   if var PLAYER_X == 683 walk counterpart right 1 down 1
@@ -128,7 +128,7 @@ label WakeTalks
 script Assistant
   speaker "{assistant}"
   if var VAR_VEILSTONE_CITY_COUNTERPART_NEEDS_HELP_STATE < 2 goto Waiting
-  music "common/assistant"
+  music "sinnoh/assistant"
   say "{player}, you came! It's those Team Galactic people again, the ones who were after the professor's research in Jubilife."
   say "Two of them are guarding that warehouse, and they've got my Pokédex!"
   ask "Will you take them on with me, two against two?"

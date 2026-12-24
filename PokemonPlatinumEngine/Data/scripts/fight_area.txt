@@ -77,7 +77,7 @@ label Pier
 # to the rival's own tune; the townspeople wander across that road here, so the picture closes on the pier and opens
 # before the gate (docs/mechanics/rulings.md, "After the Hall of Fame, part a").
 script ToTheGate
-  music "common/rival"
+  music "sinnoh/rival"
   speaker "{rival}"
   say "{player}! There you are! I've been on this pier so long I know every plank of it by name!"
   say "No time to explain. Something big is going on up at the gate. Come on, come with me!"

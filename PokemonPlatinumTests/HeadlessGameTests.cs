@@ -133,6 +133,37 @@ public class HeadlessGameTests
     }
 
     [Fact]
+    public void TheWelcomePlaysTheSongOfTheRegionTheGameBeginsIn()
+    {
+        // NEW GAME on the title: Sinnoh's welcome has a song of its own (2026-12-24), every other region's the shared one,
+        // whatever region was played before it
+        string folder = Path.Combine(Path.GetTempPath(), "headless-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        var paths = SavePaths.Current;
+        string? region = AudioManager.Region;
+        try
+        {
+            SavePaths.Current = SavePaths.In(folder);
+            foreach (var (begins, song) in new[] { (RegionDatabase.Sinnoh, "sinnoh/intro"), (RegionDatabase.Kanto, "common/intro"), (null, "sinnoh/intro") })
+            {
+                var engine = Headless();
+                engine.NewGameRegion = begins;
+                AudioManager.Region = RegionDatabase.Hoenn;
+                Until(engine, () => engine.Drive.State == GameState.Intro, "the welcome", press: true);
+                Assert.Equal(song, PokemonPlatinumEngine.Audio.MusicDirector.Resolve(PokemonPlatinumEngine.Audio.MusicRole.Introduction,
+                    AudioManager.Region, PokemonPlatinumEngine.Audio.MusicLibrary.Exists));
+            }
+        }
+        finally
+        {
+            InputManager.Feed(null);
+            AudioManager.Region = region;
+            SavePaths.Current = paths;
+            try { Directory.Delete(folder, recursive: true); } catch (IOException) { }
+        }
+    }
+
+    [Fact]
     public void TheDexNavSwitchedOffPlaysPlatinumsGrassAndSwitchedOnFindsARustle()
     {
         // Plan 10 · F12: off, a walk through the grass finds nothing hiding and the run button stays a run; on, a rustle

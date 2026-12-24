@@ -1,7 +1,7 @@
 {
   "name": "SunyshoreGymRoom3",
   "displayName": "Sunyshore Gym",
-  "bgmTrack": "common/gym",
+  "bgmTrack": "sinnoh/gym",
   "interior": "Gym",
   "trees": "Round",
   "battleArena": "Gym",

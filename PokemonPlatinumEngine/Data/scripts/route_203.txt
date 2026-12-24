@@ -8,7 +8,7 @@
 # The west end of the route (the original's trigger 6, four tiles deep).
 script Rival
   scene "The rival on Route 203"
-  music "common/rival"
+  music "sinnoh/rival"
   emote rival exclaim
   if var PLAYER_Y == 757 walk rival left 4
   if var PLAYER_Y == 758 walk rival left 4 down 1

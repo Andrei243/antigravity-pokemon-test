@@ -107,17 +107,73 @@ public class MusicTests
     }
 
     [Fact]
-    public void TestSinnohsOwnBattleThemesAreHeardInSinnohAlone()
+    public void TestSinnohsOwnThemesAreHeardInSinnohAlone()
     {
-        // Sinnoh's eight battle themes of its own (2026-12-24) stand before common's there; every other region's roles
-        // are what they are without them, its own or common's
+        // Sinnoh's eight battle themes and five of the everyday roles' (2026-12-24) stand before common's there; every
+        // other region's roles are what they are without them, its own or common's
         foreach (var region in RegionDatabase.All.Select(r => r.Id).Where(r => r != RegionDatabase.Sinnoh).Append(null))
             foreach (var role in Enum.GetValues<MusicRole>())
                 Assert.Equal(MusicDirector.Resolve(role, region, id => !id.StartsWith("sinnoh/") && MusicLibrary.Exists(id)),
                     MusicDirector.Resolve(role, region, MusicLibrary.Exists));
         foreach (var role in new[] { MusicRole.BattleWild, MusicRole.BattleTrainer, MusicRole.BattleGymLeader, MusicRole.BattleRival,
-                     MusicRole.BattleGalactic, MusicRole.BattleGalacticBoss, MusicRole.BattleEliteFour, MusicRole.BattleChampion })
+                     MusicRole.BattleGalactic, MusicRole.BattleGalacticBoss, MusicRole.BattleEliteFour, MusicRole.BattleChampion,
+                     MusicRole.Introduction, MusicRole.Rival, MusicRole.Evolution, MusicRole.Surf, MusicRole.Bicycle })
             Assert.Equal("sinnoh/" + MusicDirector.FileName(role), MusicDirector.Resolve(role, RegionDatabase.Sinnoh, MusicLibrary.Exists));
+    }
+
+    /// <summary>The everyday songs Sinnoh has its own version of that a map or a script names: <c>common/&lt;name&gt;</c> anywhere else.</summary>
+    private static readonly string[] SinnohsEveryday = { "pokecenter", "pokemart", "gym", "rowan", "assistant", "rival" };
+
+    /// <summary>
+    /// The rooms and caves of other regions whose files name a song of Sinnoh's places, as they did before Sinnoh's were
+    /// remade: Hisui's village is Jubilife City long ago, Unova's caves and the others have no song of their own.
+    /// </summary>
+    private static readonly HashSet<string> BorrowSinnohs = new()
+    {
+        "CasteliaSewers sinnoh/cave", "GuidanceChamber sinnoh/cave", "MistraltonCave sinnoh/cave", "MistraltonCave_2F sinnoh/cave",
+        "CreastaFurtunii sinnoh/spear_pillar",
+        "JubilifeVillage_Clothier sinnoh/jubilife", "JubilifeVillage_GalaxyHall sinnoh/lab", "JubilifeVillage_GeneralStore sinnoh/jubilife",
+        "JubilifeVillage_Quarters sinnoh/jubilife", "JubilifeVillage_Wallflower sinnoh/jubilife",
+        "TrainerHillFloor sinnoh/veilstone", "TrainerHillLobby sinnoh/veilstone", "TrainerHillRoof sinnoh/veilstone"
+    };
+
+    [Fact]
+    public void TestNoOtherRegionsPlacesPlaySinnohsSongs()
+    {
+        MapDatabase.Initialize();
+        var everyday = SinnohsEveryday.Select(n => "common/" + n).ToHashSet();
+        var borrowed = new HashSet<string>();
+        var regionsOf = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+        void Place(string key, string region)
+        {
+            if (!regionsOf.TryGetValue(key, out var set)) regionsOf[key] = set = new HashSet<string>();
+            set.Add(region);
+        }
+        foreach (var name in MapDatabase.MapNames)
+        {
+            var map = MapDatabase.Get(name);
+            string region = RegionDatabase.RegionOfMap(name)?.Id ?? "";
+            Place(name, region);
+            foreach (var area in map.Areas) Place(area.Key, region);
+            foreach (var track in map.Areas.Select(a => a.BgmTrack).Append(map.BgmTrack).Where(t => !string.IsNullOrEmpty(t)))
+            {
+                // Sinnoh's Pokémon Centers, Marts and Gyms play Sinnoh's version, and nobody else's do
+                if (region == RegionDatabase.Sinnoh) Assert.False(everyday.Contains(track), $"{name} plays {track}, not Sinnoh's own");
+                else if (track.StartsWith("sinnoh/")) borrowed.Add($"{name} {track}");
+            }
+        }
+        Assert.Equal(BorrowSinnohs.Order(), borrowed.Order());
+
+        // The scripts: a song of Sinnoh's is played in Sinnoh's places, and Sinnoh's never play the shared version
+        int played = 0;
+        foreach (var script in ScriptLibrary.Default.All)
+            foreach (var line in script.Code.Where(i => i.Op == Op.Music && i.Name.Length > 0))
+            {
+                bool inSinnoh = regionsOf.TryGetValue(script.File, out var regions) && regions.SetEquals(new[] { RegionDatabase.Sinnoh });
+                if (line.Name.StartsWith("sinnoh/")) { Assert.True(inSinnoh, $"{script.File}.{script.Name} plays {line.Name}"); played++; }
+                else if (inSinnoh) Assert.False(everyday.Contains(line.Name), $"{script.File}.{script.Name} plays {line.Name}, not Sinnoh's own");
+            }
+        Assert.True(played >= 35, $"only {played} lines play a song of Sinnoh's");
     }
 
     [Fact]
@@ -693,10 +749,10 @@ public class MusicTests
         // Each eye theme is a tune of its own, not a copy of another's
         var eyes = Enum.GetValues<MusicRole>().Where(r => r.ToString().StartsWith("Eye")).Select(r => MusicDirector.Resolve(r, null, MusicLibrary.Exists)).ToList();
         Assert.Equal(eyes.Count, eyes.Distinct().Count());
-        // The Marts play their own theme
+        // The Marts play their own theme, Sinnoh's its own version of it
         MapDatabase.Initialize();
         foreach (var mart in MapDatabase.MapNames.Where(n => n.EndsWith("PokeMart")))
-            Assert.Equal("common/pokemart", MapDatabase.Get(mart).BgmTrack);
+            Assert.Equal("sinnoh/pokemart", MapDatabase.Get(mart).BgmTrack);
     }
 
     [Fact]
@@ -815,6 +871,6 @@ public class MusicTests
         var runner = new ScriptRunner(library, host);
         runner.Start(outOfHisDoor);
         runner.RunToEnd();
-        Assert.Equal(new[] { "music common/rival", "music area" }, host.Log.Where(l => l.StartsWith("music")));
+        Assert.Equal(new[] { "music sinnoh/rival", "music area" }, host.Log.Where(l => l.StartsWith("music")));
     }
 }

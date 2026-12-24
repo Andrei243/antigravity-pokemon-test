@@ -1,7 +1,7 @@
 {
   "name": "HearthomeGym",
   "displayName": "Hearthome Gym",
-  "bgmTrack": "common/gym",
+  "bgmTrack": "sinnoh/gym",
   "interior": "Gym",
   "trees": "Round",
   "battleArena": "Gym",

@@ -118,7 +118,7 @@ label RivalWest
   walk rival up 8 fast
   face rival left
 label RivalHere
-  music "common/rival"
+  music "sinnoh/rival"
   speaker "{rival}"
   say "Hey! Don't you dare start without me!"
   speaker "Jupiter"
