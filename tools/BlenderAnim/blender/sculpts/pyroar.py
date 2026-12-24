@@ -1,231 +1,51 @@
-# Pyroar (the male) sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Pyroar (No. 668) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/pyroar.py -- <the export's Pyroar.glb> <out.glb>
-# Litleo grown (its colours, its paws and toes, its nose, its tail's tan curl): a lion on sturdy tan legs whose back is
-# Litleo's dark grey-brown, the dark coming down over the shoulders and haunches in ragged points. Its largest mass is
-# the mane: a great blaze of red round a narrow tan face and down over the chest, shaped like the fire sign: two tall
-# horns of flame on the crown with a yellow V between them, flames curling out at the upper sides with yellow tips, a
-# broad red bib with a yellow flame under the chin, and yellow tips curling out at its lower corners. The face is long
-# and narrow, a darker stripe down its bridge, dark brows slanting over sharp teal eyes, a dark nose. A long thin dark
-# tail rises high behind and ends in Litleo's tan curl, grown.
+# From its two pictures: a lion that is its mane. A narrow tan face with cold blue eyes in the middle of a great burning mask of red
+# and gold, crest, cheeks and beard; behind it a dark lean cat with pale stockings and a hook of a tail. In the picture's
+# pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, hull, outward, srgb, inside, smoothstep, tri, unit, eye_look, polygon, args)
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-# --- colours (Litleo's coat and tan; the mane's red and gold) -----------------------------------------------------------
-DARK = "#4E4442"
-TAN = "#D9BC8A"
-BRIDGE = "#B8946A"         # the darker stripe down the face's bridge
-BROW = "#5A4640"
-RED, GOLD = "#E0302C", "#F7C93C"
-NOSE, INK = "#3A2C28", "#221A18"
-EYE, IRIS, PUPIL = "#F2F6F4", "#2EB6C8", "#10181C"
-
-# --- the frame (the skeleton's joints: body (0, 0.02, 0.3), head (0, -0.14, 0.38), legs (+-0.07, -0.15, 0.26), hind
-#     legs (+-0.07, 0.17, 0.26), tail (0, 0.2, 0.34)) ------------------------------------------------------------------------
-BODY_Z = 0.33
-LEG_X = 0.072
-FORE_Y, HIND_Y = -0.15, 0.17
-LEG_TOP = 0.27
-LEG_R = (0.05, 0.042, 0.04)
-F = np.array([0, -0.305, 0.53])          # the face's centre, carried high in the mane
-FR = np.array([0.061, 0.058, 0.074])
-M = np.array([0, -0.2, 0.52])            # the mane's centre
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+RED, REDLT, REDDK, GOLD, GOLDLT, GOLDDK, TAN, TANDK, BROWN, BROWNLT, TEAL, WHITE, INK = "#DE4632", "#F27E60", "#98261E", "#F4C038", "#FCE08A", "#BE8A1E", "#D6B07C", "#A07E50", "#5C4E50", "#80706E", "#2E9CA6", "#FAFAF8", "#17131A"
+B = L_.Short(330, 546, 0.00186, 0.87); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def add_body(color=TAN):
-    """A deep trunk, as deep as the leg showing under it."""
-    k.add("chest", ell((0, -0.1, BODY_Z), (0.1, 0.1, 0.112)), color, "body")
-    k.add("middle", ell((0, 0.03, BODY_Z - 0.008), (0.09, 0.13, 0.102)), color, "body")
-    k.add("rump", ell((0, 0.16, BODY_Z), (0.096, 0.085, 0.106)), color, "body")
+def soft(P, n=2):
+    """An outline with its corners rounded off."""
+    P = [np.array(p, float) for p in P]
+    for _ in range(n): P = [q for a, c in zip(P, P[1:] + P[:1]) for q in (a * 0.75 + c * 0.25, a * 0.25 + c * 0.75)]
+    return [tuple(p) for p in P]
 
 
-def add_legs(color=TAN):
-    """Sturdy legs: broad shoulders and thighs fused over their upper halves, short thick shins, broad paws."""
-    k.add("shoulder", ell((LEG_X - 0.004, FORE_Y + 0.006, LEG_TOP), (0.056, 0.064, 0.1)), color, "leg{s}", mirror=True)
-    k.add("leg", tube([(LEG_X, FORE_Y, LEG_TOP), (LEG_X, FORE_Y - 0.005, 0.13), (LEG_X, FORE_Y - 0.008, 0.045)],
-                      list(LEG_R)), color, "leg{s}", mirror=True)
-    k.add("paw", ell((LEG_X + 0.002, FORE_Y - 0.022, 0.026), (0.047, 0.058, 0.028)), color, "leg{s}", mirror=True)
-    k.add("thigh", ell((LEG_X - 0.004, HIND_Y + 0.004, LEG_TOP + 0.01), (0.064, 0.085, 0.11)), color, "hind{s}", mirror=True)
-    k.add("hind", tube([(LEG_X, HIND_Y + 0.01, LEG_TOP - 0.02), (LEG_X, HIND_Y + 0.012, 0.13), (LEG_X, HIND_Y, 0.045)],
-                       list(LEG_R)), color, "hind{s}", mirror=True)
-    k.add("hpaw", ell((LEG_X + 0.002, HIND_Y - 0.016, 0.026), (0.046, 0.056, 0.028)), color, "hind{s}", mirror=True)
-    # Litleo's three toes along the front of each paw
-    for bone, y in (("leg{s}", FORE_Y - 0.022), ("hind{s}", HIND_Y - 0.016)):
-        for j, dx in enumerate((-0.6, 0.0, 0.6)):
-            c = (LEG_X + 0.002 + dx * 0.047, y - 0.045, 0.022)
-            k.add(f"toe{bone[0]}{j}", ell(c, (0.016, 0.017, 0.02)), color, bone, mirror=True)
-
-
-def add_back(color=DARK):
-    """The dark of the back, its edge a row of ragged points down the flanks, longer points over shoulder and haunch."""
-    def edge(P):
-        y, ax = P[:, 1], np.abs(P[:, 0])
-        teeth = 0.035 * (1 - np.abs(tri(y / 0.06 + 0.25)))
-        over = 0.07 * np.exp(-((y - FORE_Y) / 0.05) ** 2) + 0.075 * np.exp(-((y - HIND_Y) / 0.06) ** 2)
-        return 0.37 - teeth - over * (ax > 0.04)
-    k.paint(lambda P: inside(edge(P) - P[:, 2], 0.0025) * (P[:, 1] > -0.2), color,
-            on=["chest", "middle", "rump", "shoulder", "thigh"])
-
-
-# --- the tail: long and thin, rising high behind and over, swung a little out to +X so the cameras see it --------------
-TAIL = [(0.0, 0.2, 0.36), (0.005, 0.25, 0.42), (0.02, 0.29, 0.5), (0.035, 0.31, 0.57), (0.05, 0.34, 0.61), (0.07, 0.39, 0.61)]
-TAIL_R = [0.022, 0.016, 0.0135, 0.0125, 0.012, 0.012]
-
-
-def add_tail(color=DARK, tuft=TAN):
-    k.add("tail", tube(TAIL, TAIL_R), color, "tail")
-    end = np.array(TAIL[-1]); d = unit(*(end - np.array(TAIL[-2])))
-    c = end + d * 0.02
-    k.add("tailtuft", ell(c, (0.034, 0.042, 0.03), rot=(0, 0, -25)), tuft, "tail")
-    # Litleo's curl grown: a flame of fur back and down from the tuft, and a point rising
-    k.add("tailflame", blade([c + d * 0.02, c + d * 0.06 + (0, 0, -0.02), c + d * 0.08 + (0, 0, -0.06)],
-                             [0.028, 0.016, 0.002], (0, 0, 1), 0.55), tuft, "tail")
-    k.add("tailcurl", blade([c + (0, 0, 0.02), c + (0, -0.01, 0.045), c + (0, -0.03, 0.055)], [0.016, 0.01, 0.002],
-                            (1, 0, 0), 0.6), tuft, "tail")
-
-
-# --- the mane: a fused red mass round the face and over the chest, its flames as fused tongues, gold painted ----------
-LOBES = {  # name: (points, radii) on +X, mirrored
-    "horn": ([(0.045, -0.2, 0.62), (0.08, -0.205, 0.7), (0.105, -0.21, 0.79)], [0.075, 0.05, 0.004]),
-    "upside": ([(0.11, -0.2, 0.6), (0.17, -0.205, 0.64), (0.21, -0.215, 0.61)], [0.075, 0.05, 0.004]),
-    "midside": ([(0.13, -0.2, 0.5), (0.18, -0.21, 0.5), (0.205, -0.22, 0.46)], [0.08, 0.05, 0.004]),
-    "lowside": ([(0.1, -0.24, 0.34), (0.16, -0.26, 0.3), (0.2, -0.27, 0.3)], [0.07, 0.045, 0.004]),
-}
-
-
-def add_mane(color=RED):
-    k.add("manecore", ell(M + (0, 0.03, 0), (0.158, 0.15, 0.17)), color, "head")
-    k.add("maneback", ell(M + (0, 0.1, -0.06), (0.135, 0.12, 0.14)), color, "head")
-    k.add("bib", ell((0, -0.235, 0.37), (0.125, 0.09, 0.125)), color, "body")
-    k.add("bibtip", blade([(0, -0.27, 0.32), (0, -0.285, 0.26), (0, -0.28, 0.2)], [0.06, 0.035, 0.004], (0, 1, 0), 0.5),
-          color, "body")
-    for nm, (pts, rr) in LOBES.items():
-        bone = "body" if nm == "lowside" else "head"
-        k.add(nm, blade(pts, rr, (0, 1, 0), 0.8), color, bone, mirror=True)
-
-
-def add_mane_gold(color=GOLD):
-    # a V between the horns on the crown, taking their inner edges
-    k.paint(lambda P: inside(np.abs(P[:, 0]) - (0.012 + 0.55 * (P[:, 2] - 0.6)), 0.003) * (P[:, 2] > 0.6), color,
-            on=["horn", "manecore"])
-    # the tips curling out at the upper and lower sides
-    k.paint(lambda P: inside(0.165 - np.abs(P[:, 0]), 0.003), color, on=["upside"])
-    k.paint(lambda P: inside(0.145 - np.abs(P[:, 0]), 0.003), color, on=["lowside"])
-    # a flame under the chin, pointed at both ends
-    def lens(P):
-        t = np.clip(1 - ((P[:, 2] - 0.385) / 0.085) ** 2, 0, None)
-        return inside(np.abs(P[:, 0]) - 0.05 * t ** 0.8, 0.003) * (P[:, 1] < -0.22)
-    k.paint(lens, color, on=["bib", "manecore"])
-
-
-# --- the face: long and narrow, tan, standing out of the mane -----------------------------------------------------------
-def add_face(color=TAN):
-    k.add("neck", ell((0, -0.19, 0.43), (0.07, 0.08, 0.08)), color, "head")
-    k.add("face", ell(F, FR), color, "head")
-    k.add("muzzle", ell(F + (0, -0.045, -0.048), (0.034, 0.036, 0.032)), color, "head")
-    k.add("chin", ell(F + (0, -0.03, -0.072), (0.026, 0.026, 0.018)), color, "head")
-
-
-def add_face_marks():
-    # a darker stripe down the bridge, from the forehead to the nose
-    k.paint(lambda P: inside(np.abs(P[:, 0]) - (0.012 + 0.08 * np.clip(P[:, 2] - F[2], 0, None)), 0.002)
-            * (P[:, 2] > F[2] - 0.042) * (P[:, 1] < F[1] - 0.02), BRIDGE, on=["face", "muzzle"])
-
-
-def nose_shape(V):
-    V = V.copy()
-    t = np.clip((V[:, 2] + 1) / 2, 0, 1)
-    V[:, 0] *= 0.3 + 0.85 * t
-    return V
-
-
-def add_nose():
-    k.add("nose", ell(F + (0, -0.083, -0.03), (0.019, 0.01, 0.012), rot=(12, 0, 0), deform=nose_shape), NOSE, "head",
-          fuse=False, surface="skin")
-
-
-CT, CI = srgb(TAN), srgb(INK)
-
-
-def mouth(u, v):
-    c = np.tile(CT, (len(u), 1))
-    c[(np.abs(v - (0.1 - 0.5 * u * u)) < 0.16) & (np.abs(u) < 0.85)] = CI
-    c[(np.abs(u) < 0.09) & (v > 0.05)] = CI
-    return c
-
-
-def add_mouth():
-    k.decal(F + (0, -0.074, -0.064), unit(0, -1, -0.35), (0.022, 0.014), mouth, eps=0.0035, rings=16, segs=64)
-
-
-# --- the eyes: sharp almonds, a teal iris and a black pupil, their tops cut by a dark brow sloping down to the nose ----
-EYE_DIR = unit(0.5, -0.85, 0.16)
-EH = 0.022
-E = F + EYE_DIR / np.linalg.norm(EYE_DIR / FR) * 0.995
-BROW_CUT = (0.3, 0.45)       # the cut: v = a + b u (u outward)
-
-
-def clipped(rx=1.0, ry=0.62, top=lambda u: BROW_CUT[0] + BROW_CUT[1] * u, n=96):
-    pts = []
-    for th in np.linspace(0, 2 * math.pi, n, endpoint=False):
-        du, dv = rx * math.cos(th), ry * math.sin(th)
-        t = 1.0
-        if dv > top(du):
-            lo, hi = 0.0, 1.0
-            for _ in range(40):
-                t = (lo + hi) / 2
-                if t * dv > top(t * du):
-                    hi = t
-                else:
-                    lo = t
-            t = lo
-        pts.append((t * du, t * dv))
-    return pts
-
-
-OUT = clipped()
-CW, CIR, CP, CB = srgb(EYE), srgb(IRIS), srgb(PUPIL), srgb(BROW)
-
-
-def eye(u, v):
-    c = np.tile(CW, (len(u), 1))
-    r = np.hypot((u + 0.12) / 0.56, (v + 0.02) / 0.6)
-    c[r < 1] = CIR
-    c[r < 0.5] = CP
-    c[np.hypot(u - 0.05, v - 0.18) < 0.13] = (1, 1, 1)
-    return c
-
-
-def eyes(state):
-    look = eye_look(state, eye, srgb(TAN), srgb(INK), line=0.17)
-    for side in (1, -1):
-        n = EYE_DIR * np.array([side, 1, 1.0])
-        c = E * np.array([side, 1, 1.0])
-        if state in ("Open", "Fierce"):
-            k.decal(c, n, (EH * 1.25, EH), look if side == 1 else (lambda a, b, f=look: f(-a, b)), eps=0.004,
-                    outline=polygon([(side * a / 1.0, b / 1.0) for a, b in OUT]), rings=20, segs=56)
-        else:
-            k.decal(c, n, (EH * 1.25, EH * 0.62), look if side == 1 else (lambda a, b, f=look: f(-a, b)), eps=0.004,
-                    rings=20, segs=56)
-        # the brow: a dark bar along the eye's cut, rising out to the temple
-        bc = c + np.array([side * 0.004, -0.002, 0.012])
-        k.decal(bc, n, (EH * 1.35, EH * 0.28), CB, up=unit(-side * 0.35, 0, 1), eps=0.0045, rings=8, segs=40)
+def pyroar(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=BROWN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("chest", T([(368, 340, -0.07), (330, 336, -0.12), (278, 330, -0.18), (228, 318, -0.25)], [60, 66, 62, 56], 40)); A("head", ell(at(374, 212, 0.05), (42 * Q, 52 * Q, 62 * Q), sub=5), "head", TAN); A("muzzle", ell(at(377, 250, 0.105), (25 * Q, 28 * Q, 24 * Q), sub=5), "head", TAN); A("mass", ell(at(372, 246, -0.045), (108 * Q, 50 * Q, 114 * Q), sub=5), "head", RED); A("massb", ell(at(372, 180, -0.05), (80 * Q, 42 * Q, 70 * Q), sub=5), "head", RED)
+    # the mane, leaf on leaf
+    M = lambda P: [(746 - x, y) for x, y in P]; cup = lambda d: (lambda u, v: d - 0.0000050 * (u - 373) ** 2)
+    def flame(n, P, d, col, thick=0.03, both=True, fields=()):
+        for t, O in (("a", P),) + ((("b", M(P)[::-1]),) if both else ()): pad(b, B, n + t, O, cup(d), col, "head", thick=thick, fields=[(F_ if t == "a" else M(F_), c_) for F_, c_ in fields])
+    flame("crown", [(374, 214), (352, 170), (336, 146), (300, 138), (318, 120), (322, 92), (306, 64), (336, 76), (360, 98), (374, 118)], 0.052, RED); flame("wingc", soft([(342, 206), (312, 164), (290, 144), (264, 138), (240, 112), (240, 150), (244, 186), (262, 218), (292, 236), (330, 236)], 1), 0.034, RED); flame("cheek", soft([(346, 204), (322, 180), (290, 162), (262, 150), (246, 132), (246, 164), (252, 192), (268, 216), (296, 234), (326, 236), (346, 226)], 1), 0.078, GOLD)
+    flame("side", soft([(350, 246), (312, 236), (276, 240), (256, 262), (254, 292), (270, 324), (300, 348), (330, 356), (360, 330), (372, 290)], 2), 0.060, RED); flame("sash", [(374, 262), (354, 280), (334, 312), (302, 346), (274, 364), (252, 376), (268, 396), (300, 408), (332, 396), (352, 366), (362, 332), (374, 304)], 0.122, GOLD)
+    flame("crest", [(373, 214), (357, 176), (347, 144), (346, 112), (332, 78), (354, 90), (373, 116), (392, 90), (414, 78), (400, 112), (399, 144), (389, 176)], 0.094, GOLD, both=False); flame("beard", [(373, 294), (394, 328), (410, 368), (402, 398), (384, 420), (368, 444), (350, 412), (334, 384), (336, 354), (354, 324)], 0.142, RED, both=False, thick=0.036)
+    # legs in stockings, big paws
+    for t, L, fx, fy, d, r, bn in (("R", [(410, 360, 0.0), (410, 430, 0.02), (408, 490, 0.03)], 408, 520, 0.05, 36, "legR"), ("L", [(336, 366, 0.02), (342, 440, 0.05), (346, 504, 0.06)], 346, 532, 0.08, 36, "legL"), ("hL", [(214, 330, -0.23), (182, 400, -0.24), (200, 440, -0.25), (206, 490, -0.23)], 204, 512, -0.20, 33, "hindL"), ("hR", [(282, 344, -0.24), (276, 410, -0.26), (290, 448, -0.27), (304, 480, -0.26)], 306, 500, -0.24, 30, "hindR")):
+        A("leg" + t, T(L, ([44, 33, 30] if len(L) == 3 else [54, 34, 25, 24]), 30), bn); A("paw" + t, ell(at(fx, fy - 4, d), (r * Q, r * 1.1 * Q, 23 * Q), sub=4), bn, TAN); [J(f"toe{t}{i}", ell(at(fx + i * r * 0.56, fy, d + 0.052), (r * 0.36 * Q, 15 * Q, 14 * Q), sub=4), bn, TAN, "fur") for i in (-1, 0, 1)]
+    A("tail", T([(212, 292, -0.27), (200, 252, -0.28), (214, 206, -0.29), (208, 160, -0.29), (176, 134, -0.29), (138, 126, -0.29)], [20, 11, 10.5, 10, 9.5, 11], 20), "tail"); J("tuft", T([(144, 126, -0.29), (106, 126, -0.29), (76, 144, -0.288), (64, 172, -0.286), (76, 200, -0.286), (116, 210, -0.286)], [11, 19, 24, 22, 14, 0.9], 24), "tail", TAN, "fur"); J("tuftb", T([(78, 140, -0.288), (70, 122, -0.288), (68, 104, -0.288)], [16, 9, 0.8], 18), "tail", TAN, "fur")
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    zz = lambda P, y, a, w: X(P)[:, 1] - (y - a * np.abs(((X(P)[:, 0] / w) % 1) * 2 - 1)); [b.paint(lambda P, y=y: smoothstep(-1.3, 1.3, zz(P, y, 34, 26)), TAN, on=[n]) for n, y in (("legR", 456), ("legL", 470), ("leghL", 400), ("leghR", 440))]; b.paint(lambda P: 0.45 * smoothstep(1.2, 0.0, np.abs(X(P)[:, 0] - 377) - 4) * smoothstep(250, 262, X(P)[:, 1]) * (dep(P) > 0.08), TANDK, on=["muzzle"])
+    for s in (1, -1): b.paint(lambda P, s=s: smoothstep(1.2, -1.2, U.apart(X(P), [(374 + s * a, y) for a, y in ((8, 212), (34, 184), (40, 200), (40, 232), (30, 240), (16, 226))][::s])) * (dep(P) > 0.02), BROWN, on=["head"])
+    from mathutils import Vector
+    tree = b.skin(0.007, 4); on = lambda x, y: (lambda h: 0.0 if h is None else 0.6 - (Vector(at(x, y, 0.6)) - h).length)(tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-N))[0]); Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at
+    J("nose", hull([np.array(at(377 + x, y, on(377, 238) + z)) for x, y in ((-13, 230), (13, 230), (0, 248), (-7, 242), (7, 242)) for z in (-0.03, 0.006)], merge=1), "head", INK, "skin"); Z.seams(k, tree, [[(377, 246), (377, 258)], [(362, 266), (370, 261), (377, 258), (385, 261), (393, 266)]], 0.0, "head", 0.0028)
+    b.build(voxel=0.0072, smooth=4, band=0.0032, wband=0.036)
+    EYE = [(-0.95, -0.35), (0.0, 0.2), (0.95, 0.75), (0.95, 0.1), (0.5, -0.65), (-0.2, -0.85), (-0.7, -0.75)]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); q = np.hypot((u + 0.08) / 0.5, (v + 0.12) / 0.62); c[q < 1] = srgb(TEAL); c[q < 0.5] = srgb(INK); c[np.hypot(u + 0.22, v - 0.12) < 0.13] = srgb(WHITE); return c
+    L_.eyes(b, k, B, [(at(397, 214, 0.1), N * 0.92 + E * 0.38), (at(351, 214, 0.1), N * 0.92 - E * 0.38)], (0.030, 0.027), EYE, look, "#80706E", rimwide=1.1, cut=(0.25, 0.3), shut=0.9, lw=0.22); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    k = Kit(src, coat="fur")
-    add_body()
-    add_legs()
-    add_back()
-    add_tail()
-    add_mane()
-    add_mane_gold()
-    add_face()
-    add_face_marks()
-    add_nose()
-    add_mouth()
-    k.build(voxel=0.0072, smooth=4, band=0.006, wband=0.06)
-    k.eye_states(eyes)
-    k.export(out)
+    pyroar(*args())

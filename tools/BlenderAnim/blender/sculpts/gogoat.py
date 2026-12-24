@@ -1,136 +1,58 @@
-# Gogoat sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), grown from
-# Skiddo's script (skiddo.py, imported as sibling("skiddo")): the same leafy spikes on a lumpy fused core for the mane,
-# the same sprig of leaves, the same horns banded darker, the same shaggy fringe and legs with socks and hooves.
+# Gogoat (No. 673) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/gogoat.py -- <the export's Gogoat.glb> <out.glb>
-#
-# The design, from the references: a big goat standing tall; a tan body with a jagged shaggy fringe under the belly
-# and at the elbows, a brown saddle over the back whose lower edge hangs in points; a great green mane of leaves from
-# behind the head down over the chest and shoulders (the largest mass at the front), running as a ridge along the back
-# to a tall leafy tuft of a tail; a brown head held high, white over the snout and down into a white beard, a dark grey
-# nose; a serious red eye in a white patch outlined in grey under a brown brow; small pointed brown ears; great dark
-# grey horns from the crown sweeping up, back and down, banded darker; brown lower legs with a grey band, white socks
-# and red-orange hooves.
-# Reference ratios (3D picture): head 0.25 of the height, horns over the head 0.23, leg showing under the fringe 0.2,
-# mane 0.45 of the height at the front.
+# From its two pictures: a billy goat with a hedge on. A white mask of a face with a dark ring round a red eye, horns ridged and swept
+# right back, a ruff of leaves down its whole front and along its spine to a sprig of a tail, a tan fleece ragged at the hem
+# and white socks over red hooves. In the picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, outward, srgb, inside, unit, tri, polygon, eye_look, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-sk = sibling("skiddo")
-t, dl = sk.t, sk.dl
-lv = sibling("larvitar")              # the eye cut by a brow
-
-TAN, BROWN, DARK, GREY = "#D3B98A", "#8E5A34", "#7A4A2C", "#A9A8B4"
-SOCK, HOOF, GREEN, GREEN2 = "#F4F2EE", "#E4502E", "#1F9566", "#2DAA78"
-WHITE, NOSE, HORN, BAND, RIM = "#F6F4F0", "#5E6068", "#5A585E", "#36343A", "#7E7C86"
-IRIS = srgb("#D8342A")
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+LEAF, LEAFLT, LEAFDK, TAN, TANDK, BROWN, BROWNLT, HORN, HORNLT, HORNDK, WHITE, RED, REDDK, INK = "#3E9A66", "#78C492", "#24664A", "#C4AE8A", "#8E7A5A", "#94643A", "#B88A5C", "#6E6C70", "#94929A", "#454348", "#F4F2EE", "#DC5840", "#98341F", "#17131A"
+B = L_.Short(290, 546, 0.0019, 0.86); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def gogoat(src, out_path):
-    k = Kit(src, coat="fur")
-    H = np.array([0, -0.23, 0.53])              # the head's middle (its bone is at 0, -0.162, 0.364)
-    HR = np.array([0.071, 0.079, 0.075])
-    B = np.array([0, 0.03, 0.3])                # the trunk's middle
+def shag(J, n, c, d, r, count, size, bone, colour, up=None, lift=0.35, flat=1.0, seed=0):
+    """A ring of pointed tufts round c, lying along d (a direction) with their tips outward by lift."""
+    d = unit(*d); s = unit(*np.cross(d, (0.3, 0.1, 1.0) if abs(d[2]) < 0.9 else (1.0, 0.2, 0.0))); t = np.cross(d, s); c = np.array(c); rs = np.random.RandomState(seed)
+    for i in range(count):
+        a = i * 2 * math.pi / count + 0.2 * rs.rand(); v = s * math.cos(a) + t * math.sin(a) * flat; w = size * (0.85 + 0.35 * rs.rand()); J(f"{n}{i}", tube([c + v * r * 0.75 - d * w * 0.5, c + v * r * (0.98 + lift * 0.25) + d * w * 0.25, c + v * r * (1 + lift * 0.6) + d * w], [w * 0.42, w * 0.32, 0.0014], seg=12, per=6), bone, colour, "fur")
 
-    # --- the trunk: deep, the belly low, shoulders and thighs fused over the legs ------------------------------
-    k.add("barrel", ell(B, (0.108, 0.21, 0.11)), TAN, "body")
-    k.add("belly", ell((0, 0.03, 0.235), (0.095, 0.18, 0.075)), TAN, "body")
-    k.add("rump", ell((0, 0.17, 0.31), (0.108, 0.1, 0.11)), TAN, "body")
-    k.add("chest", ell((0, -0.13, 0.31), (0.1, 0.1, 0.115)), TAN, "body")
-    k.add("shoulder", ell((0.075, -0.16, 0.225), (0.05, 0.06, 0.085)), TAN, "leg{s}", mirror=True)
-    k.add("thigh", ell((0.077, 0.17, 0.235), (0.056, 0.072, 0.09)), TAN, "hind{s}", mirror=True)
-    dl.leg(k, "fore", 0.079, -0.162, 0.19, (0.042, 0.034, 0.03), "leg{s}", color=BROWN, hoof=HOOF)
-    dl.leg(k, "hind", 0.08, 0.175, 0.19, (0.044, 0.034, 0.03), "hind{s}", color=BROWN, hoof=HOOF, knee=0.008)
-    LEGS = lambda P: inside(np.abs(P[:, 0]) - 0.16, 0.004)
-    k.paint(lambda P: inside(P[:, 2] - 0.15, 0.003) * LEGS(P), BROWN)
-    k.paint(lambda P: inside(P[:, 2] - 0.095, 0.0025) * LEGS(P), GREY)
-    k.paint(lambda P: inside(P[:, 2] - 0.075, 0.0025) * LEGS(P), SOCK)
 
-    # the saddle: brown over the back, its lower edge hanging in points
-    def saddle(P):
-        edge = 0.36 - 0.035 * (1 - np.abs(tri((P[:, 1] + 0.3) / 0.085)))
-        return inside(edge - P[:, 2], 0.003) * inside(P[:, 1] - 0.3, 0.004) * inside(-0.18 - P[:, 1], 0.004)
-    k.paint(saddle, BROWN, on=["barrel", "rump", "chest", "belly", "thigh", "shoulder"])
-
-    # --- the neck inside the mane, the head held high; a muzzle forward and down, a big grey nose ---------------
-    k.add("neck", tube([(0, -0.15, 0.36), (0, -0.19, 0.46), (0, -0.205, 0.5)], [0.07, 0.062, 0.058]), BROWN, "head")
-    HEAD = ell(H, HR)
-    k.add("head", HEAD, BROWN, "head")
-    MUZ = ell(H + (0, -0.068, -0.046), (0.05, 0.062, 0.046), rot=(28, 0, 0))
-    k.add("muzzle", MUZ, BROWN, "head")
-    k.add("nose", outward(ell(H + (0, -0.12, -0.052), (0.032, 0.021, 0.028), rot=(-25, 0, 0))), NOSE, "head",
-          fuse=False, surface="skin")
-    k.add("ear", ell((0.072, -0.2, 0.575), (0.04, 0.014, 0.02), rot=(0, -20, 25)), BROWN, "ear{s}", mirror=True)
-
-    # the face white over the snout and the lower face, the crown and the brow brown
-    FRONT = lambda P: (P[:, 1] < H[1] + 0.02) * (P[:, 2] > 0.38)
-    z0 = H[2]
-    FACE = t.mirrored([(0.0, z0 - 0.005), (0.03, z0 - 0.01), (0.06, z0 - 0.022), (0.085, z0 - 0.03),
-                       (0.09, z0 - 0.06), (0.075, z0 - 0.11), (0.0, z0 - 0.13)])
-    k.paint(lambda P: t.poly_mask(*t.round_about(P, H, HR[0]), FACE, edge=0.002) * FRONT(P), WHITE,
-            on=["head", "muzzle"])
-
-    # the white beard under the jaw
-    for i, (x, L, d) in enumerate(((0.0, 0.075, (0, -0.2, -1)), (0.022, 0.06, (0.35, -0.15, -1)),
-                                   (-0.022, 0.06, (-0.35, -0.15, -1)), (0.042, 0.045, (0.7, -0.1, -0.8)),
-                                   (-0.042, 0.045, (-0.7, -0.1, -0.8)))):
-        sk.spike(k, f"beard{i}", (x, -0.262 + 0.02 * abs(x) / 0.042, 0.465), d, L, 0.02, 0.009, "head", WHITE,
-                 side=(1, 0, 0))
-
-    # --- great horns from the crown, up, back and down, banded darker -------------------------------------------
-    for s in (1, -1):
-        sk.horn(k, [(0.026, -0.215, 0.585), (0.034, -0.2, 0.645), (0.05, -0.158, 0.69), (0.068, -0.1, 0.705),
-                    (0.088, -0.04, 0.69), (0.104, 0.008, 0.652), (0.112, 0.03, 0.612), (0.116, 0.034, 0.585)],
-                [0.022, 0.021, 0.019, 0.017, 0.015, 0.013, 0.011, 0.0085], [2, 3, 4, 5], s, colour=HORN, band=BAND)
-
-    # --- the mane of leaves: round the neck, over the chest and shoulders, a ridge along the back --------------
-    sk.mane(k, [((0, -0.17, 0.39), (0.118, 0.11, 0.14)), ((0, -0.13, 0.515), (0.088, 0.07, 0.07)),
-                ((0, -0.02, 0.43), (0.075, 0.11, 0.045)), ((0, 0.1, 0.425), (0.05, 0.1, 0.03))],
-            [((0, -0.17, 0.28), (0.1, 0.1), np.linspace(-120, 120, 11), 0.085, 0.036, 0.011, 1.0),
-             ((0, -0.17, 0.37), (0.118, 0.106), np.linspace(-115, 115, 10), 0.075, 0.034, 0.011, 0.55),
-             ((0, -0.15, 0.47), (0.1, 0.085), np.linspace(-120, 120, 9), 0.065, 0.032, 0.011, 0.3),
-             ((0, -0.03, 0.43), (0.07, 0.09), [-120, -95, -70, 70, 95, 120], 0.055, 0.03, 0.01, 0.7),
-             ((0, 0.1, 0.42), (0.05, 0.08), [-110, -80, 80, 110], 0.045, 0.026, 0.01, 0.8)],
-            [GREEN, GREEN2])
-
-    # --- the tall leafy tuft of the tail ------------------------------------------------------------------------
-    sk.sprig(k, (0, 0.235, 0.41), [((0, 0.2, 1), 0.2, 0.04), ((0.45, 0.25, 0.9), 0.16, 0.036),
-                                    ((-0.45, 0.25, 0.9), 0.16, 0.036), ((0.3, 0.8, 0.6), 0.13, 0.032),
-                                    ((-0.3, 0.8, 0.6), 0.13, 0.032), ((0, 0.6, 0.85), 0.15, 0.034)],
-             [GREEN, GREEN2])
-
-    # --- the shaggy fringe under the belly, at the elbows and round the rump ------------------------------------
-    roots = [((0.09, y, 0.215), (0.55, 0, -1)) for y in np.linspace(-0.08, 0.2, 6)]
-    roots += [((0.04, y, 0.165), (0.3, 0.1, -1)) for y in (-0.02, 0.07, 0.15)]
-    roots += [((0.105, -0.16, 0.2), (0.8, -0.2, -0.8)), ((0.11, 0.17, 0.2), (0.8, 0.2, -0.8)),
-              ((0.06, 0.26, 0.26), (0.4, 0.9, -0.6))]
-    sk.fringe(k, roots, TAN, 0.065, 0.026, 0.011)
-
-    # --- the eye: a white patch outlined in grey, the red eye in it cut by the brown brow -----------------------
-    de = unit(0.62, -0.74, 0.18)
-    E = t.hit(HEAD, H + (0.04, -1, 0.012), (0, 1, 0))
-    RIMC, WC = srgb(RIM), srgb(WHITE)
-    def patch(u, v):
-        c = np.tile(WC, (len(u), 1))
-        c[np.hypot(u, v / 0.8) > 0.8] = RIMC
-        return c
-    k.decal(E + (0, 0, -0.002), de, (0.034, 0.024), patch, eps=0.004, rings=12, segs=56, mirror=True)
-
-    cut = lv.brow_cut(0.22, 0.25)
-    look = lv.angry_eye(cut, iris=IRIS, rim=0.8, iris_c=(-0.15, -0.12), iris_r=0.55, pupil_r=0.22)
-    m = np.array([-1, 1, 1.0])
-    INK = lv.INK
-
-    def eyes(state):
-        lk = eye_look(state, look, WC, INK, line=0.16)
-        k.decal(E, de, (0.022, 0.017), lk, eps=0.0065, rings=20, segs=56, outline=cut)
-        k.decal(E * m, de * m, (0.022, 0.017), lambda u, v: lk(-u, v), eps=0.0065, rings=20, segs=56,
-                outline=lambda th: cut(math.pi - th))
-
-    k.build(voxel=0.006, band=0.006, wband=0.05)
-    k.eye_states(eyes)
-    k.export(out_path)
+def gogoat(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=TAN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("body", T([(250, 344, 0.0), (330, 354, 0.0), (410, 356, 0.0), (440, 350, 0.0)], [84, 84, 78, 66], 44)); A("neck", T([(256, 330, 0.0), (212, 270, 0.0), (182, 216, 0.0)], [78, 66, 48], 36), "head", LEAF); A("skull", ell(at(172, 198, 0.0), (52 * Q, 44 * Q, 46 * Q), sub=5), "head", BROWN); A("snout", T([(156, 204, 0.0), (120, 212, 0.0), (98, 218, 0.0)], [41, 30, 21], 30), "head", WHITE); J("nose", ell(at(84, 222, 0.0), (15 * Q, 18 * Q, 17 * Q), sub=4), "head", HORNDK, "skin")
+    shag(J, "beard", at(134, 230, 0.0), -UP * 0.9 + E * 0.15, 30 * Q, 11, 0.058, "head", WHITE, lift=0.45, flat=1.3, seed=2); shag(J, "beardb", at(156, 236, 0.0), -UP * 0.9 + E * 0.15, 30 * Q, 9, 0.052, "head", WHITE, lift=0.5, seed=4)
+    # the horns, ridged
+    for t, P, d in (("R", [(124, 172), (146, 140), (196, 108), (250, 78), (300, 80), (334, 122), (362, 188)], [0.035, 0.055, 0.075, 0.09, 0.10, 0.105, 0.11]), ("L", [(112, 164), (126, 124), (160, 92), (200, 88), (232, 112), (256, 146), (278, 180)], [-0.035, -0.055, -0.075, -0.09, -0.10, -0.105, -0.11])):
+        L = [(*p, z) for p, z in zip(P, d)]; R = [24, 23, 21, 19, 17, 12, 1]; V = tube([at(*p) for p in L], [r * Q for r in R], seg=28, per=9); J("horn" + t, V, "head", HORN, "shell")
+        for i in (1, 2, 3, 4, 5):
+            for e in (-0.06, 0.06):
+                a, c = np.array(at(*L[i])), np.array(at(*L[i + 1])); p = a + (c - a) * (0.35 + e); v = unit(*(c - np.array(at(*L[i - 1])))); r = R[i] + (R[i + 1] - R[i]) * 0.35; q = np.array(at(*L[i])) ; J(f"ridge{t}{i}{e}", lathe(p - v * 1.2 * Q, v, [(0, 0), ((r + 2.2) * Q, 0), ((r + 2.2) * Q, 2.4 * Q), (0, 2.4 * Q)], seg=26), "head", HORNDK, "shell") if i in (1, 3) else None
+    J("earR", T([(198, 186, 0.06), (224, 164, 0.09), (252, 152, 0.10)], [17, 20, 6], 20), "earR", BROWN, "fur"); J("earL", T([(198, 186, -0.06), (222, 166, -0.10), (246, 158, -0.12)], [17, 20, 6], 20), "earL", BROWN, "fur")
+    # leaves: rings of them down the neck, along the back, the sprig
+    def leaves(n, c, d, r, count, L, w, bone, seed, flat=1.0, col=LEAF):
+        d = unit(*d); s = unit(*np.cross(d, UP * 0.3 + N)); t = np.cross(d, s); rs = np.random.RandomState(seed); c = np.array(c)
+        for i in range(count):
+            a = i * 2 * math.pi / count + 0.25 * rs.rand(); v = s * math.cos(a) + t * math.sin(a) * flat; g_ = np.cross(v, d); q = c + v * r * Q; e = unit(*(d + v * 0.42)); l = L * (0.85 + 0.3 * rs.rand()); P = [q - e * l * 0.35 * Q] + [q + e * l * f * Q + g_ * w * h * k_ * Q + v * 3 * Q for f, h in ((0.05, 0.75), (0.45, 1.0), (0.8, 0.6)) for k_ in (-1, 1)] + [q + e * l * 1.12 * Q] + [q + e * l * 0.4 * Q + v * 11 * Q, q + e * l * 0.4 * Q - v * 6 * Q]; J(f"{n}{i}", hull(P, merge=3), bone, col if rs.rand() > 0.3 else LEAFLT, "leaf")
+    ax = -UP * 0.8 + E * 0.42; [leaves(f"ruff{j}", at(x, y, 0.0), ax, r, n_, 40, 17, "head" if j < 3 else "body", j) for j, (x, y, r, n_) in enumerate(((188, 232, 50, 10), (200, 260, 62, 12), (212, 288, 72, 14), (226, 316, 79, 15), (238, 346, 80, 15)))]; leaves("bib", at(214, 372, 0.0), -UP + E * 0.1, 48, 11, 46, 18, "body", 9)
+    for i, x in enumerate(range(300, 462, 20)):
+        for s in (-1, 0, 1): p = np.array(at(x, np.interp(x, [300, 380, 420, 460], [258, 266, 274, 290]) + 8 * abs(s), 0.058 * s)); e = unit(*(E * 0.9 + N * s * 0.55 + UP * 0.12)); g_ = unit(*np.cross(e, UP)); J(f"back{i}{s}", hull([p - e * 16 * Q] + [p + e * f * Q + g_ * w * k_ * Q for f, w in ((0, 13), (16, 14)) for k_ in (-1, 1)] + [p + e * 34 * Q, p + e * 8 * Q + UP * 9 * Q, p - UP * 12 * Q], merge=3), "body", LEAF if (i + s) % 3 else LEAFLT, "leaf")
+    J("stem", T([(436, 288, 0.0), (440, 262, 0.0), (448, 222, 0.0)], [10, 9, 5], 16), "tail", LEAFDK, "leaf")
+    for i, (x, y, z) in enumerate(((460, 148, 0.0), (484, 186, 0.03), (482, 220, 0.045), (470, 258, 0.04), (424, 190, 0.02), (408, 224, 0.03), (396, 262, 0.02), (478, 200, -0.04), (420, 206, -0.04))): p, q = np.array(at(442, min(max(y + 40, 224), 272), 0.0)), np.array(at(x, y, z)); e = q - p; g_ = unit(*np.cross(e, N)); J(f"sprig{i}", hull([p] + [p + e * f + g_ * w * k_ * Q for f, w in ((0.35, 13), (0.7, 14)) for k_ in (-1, 1)] + [q, p + e * 0.5 + N * 9 * Q, p + e * 0.5 - N * 9 * Q], merge=3), "tail", LEAF if i % 3 else LEAFLT, "leaf")
+    # legs: fleece to the knee, ragged; brown, a white sock, a red hoof
+    for t, x, fx, d, bn, dy in (("R", 250, 220, 0.075, "legR", 0), ("L", 212, 262, -0.075, "legL", -46), ("hR", 446, 450, 0.07, "hindR", -8), ("hL", 386, 340, -0.07, "hindL", -22)):
+        g_ = 546 + dy; kn = g_ - 104; A("thigh" + t, T([(x, 372, d * 0.8), (x + (fx - x) * 0.25, kn - 22, d)], [54, 32], 30), bn); shag(J, "hem" + t, at(x + (fx - x) * 0.25, kn - 22, d), -UP, 28 * Q, 10, 0.052, bn, TAN, lift=0.4, seed=5); y1, y2 = kn - 14, g_ - 66; m = (x + (fx - x) * 0.6); J("shank" + t, T([(x + (fx - x) * 0.25, y1 - 8, d), (m, y2 + 2, d)], [20, 17], 22), bn, BROWN, "fur"); J("sock" + t, T([(m, y2 - 2, d), (m + (fx - m) * 0.7, g_ - 28, d)], [18.5, 21], 22), bn, WHITE, "fur"); h = np.array(at(fx, g_, d)); J("hoof" + t, hull([h + E * a * Q + N * c * Q + UP * z * Q for z, a0, a1, w in ((0, -32, 24, 22), (12, -26, 24, 22), (30, -12, 22, 18)) for a, c in ((a0, -w * 0.5), (a0, w * 0.5), (a1, -w), (a1, w), (a0 * 0.3, -w), (a0 * 0.3, w))], merge=3), bn, RED, "shell")
+    shag(J, "hem", at(330, 420, 0.0), -UP, 60 * Q, 13, 0.05, "body", TAN, lift=0.3, flat=1.1, seed=7)
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    zz = lambda P: X(P)[:, 1] - (318 + 34 * np.abs(((X(P)[:, 0] / 38) % 1) * 2 - 1)); b.paint(lambda P: smoothstep(1.4, -1.4, zz(P)) * smoothstep(262, 270, X(P)[:, 0]), BROWN, on=["body"]); b.paint(lambda P: 0.4 * smoothstep(0.02, -0.14, dep(P)), TANDK, on=["body", "thigh"]); b.paint(lambda P: 0.35 * smoothstep(400, 440, X(P)[:, 1]), TANDK, on=["body", "thigh"])
+    HD = ["skull", "snout"]; b.paint(lambda P: smoothstep(1.2, -1.2, U.apart(X(P), [(96, 196), (132, 178), (166, 170), (192, 174), (194, 196), (176, 214), (166, 236), (96, 244)])), WHITE, on=HD); b.paint(lambda P: smoothstep(1.2, -1.2, U.apart(X(P), [(96, 206), (118, 184), (148, 166), (140, 190), (118, 204)])), BROWN, on=HD); b.paint(lambda P: smoothstep(1.1, -1.1, U.apart(X(P), [(118, 210), (132, 192), (156, 180), (184, 178), (182, 192), (166, 206), (142, 214)])), HORNDK, on=HD)
+    b.build(voxel=0.007, smooth=4, band=0.0032, wband=0.036)
+    EYE = [(-0.95, -0.45), (0.0, 0.25), (0.95, 0.75), (0.9, 0.0), (0.4, -0.75), (-0.4, -0.85)]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); q = np.hypot((u + 0.02) / 0.48, (v + 0.08) / 0.62); c[q < 1] = srgb(RED); c[q < 0.4] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(146, 196, 0.0), N * 0.94 - E * 0.3), (at(146, 196, 0.0), -N * 0.94 - E * 0.3)], (0.030, 0.025), EYE, look, HORNLT, rimwide=1.05, cut=(0.2, 0.3), shut=0.95, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":

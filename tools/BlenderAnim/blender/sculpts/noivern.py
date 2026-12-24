@@ -1,150 +1,64 @@
-# Noivern sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Noivern (No. 715) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/noivern.py -- <the export's Noivern.glb> <out.glb>
-# Grown from Noibat's script (sibling("noibat")): its ear dishes, its eye and its jags of fur, grown into a wyvern.
-# From the references: a charcoal wyvern crouched on short clawed legs. Its head is carried forward under two great
-# round loudspeaker dishes set side by side on its brow, facing forward, teal in bold black rings, a small black point
-# over each; a red crest runs down between them into a pointed red snout; small yellow eyes under the dishes at the
-# snout's sides. A white shaggy ruff round its neck and chest over a purple belly; great wings standing up from the
-# shoulders like sails, charcoal with a broad purple trailing strip down their outer edges, a teal panel low against
-# the body, two black spines standing up off each, three red claws hanging at each wing's foot; a black tail out
-# behind to the +X side ending in a fan of spikes; red claws on the feet.
+# From its two pictures: a wyvern built round its ears. Two great cups of sound on a small red-nosed face, a ruff of white, wings of
+# violet hung from long black fingers and jade at the armpits, red claws at every end of it. In the picture's pixels (560)
+# on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, outward, srgb, inside, smoothstep, unit, eye_look, polygon, args, \
-    sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-nb = sibling("noibat")
-
-BLACK, PURPLE, TEAL, WHITE, RED = "#3B3338", "#8E4FC0", "#2FC2B4", "#ECEAE6", "#D42A34"
-RING, CLAWRED = "#1C181C", "#C41E2C"
-EYE, EYEINK = nb.EYE, nb.EYEINK
-
-HC = np.array([0.0, -0.045, 0.452])            # the skull, carried forward of its joint (0, -0.02, 0.399)
-HR = np.array([0.066, 0.06, 0.056])
-DISH = np.array([0.054, -0.082, 0.49])        # the +X dish's middle on the brow
-DISH_R = (0.05, 0.05, 0.018)
-VOXEL = 0.0052
-
-# the wing, in its own plane from the shoulder: a outward, b up
-W_ORIGIN = np.array((0.075, 0.022, 0.35))
-W_EX, W_EZ = unit(1, 0.32, 0), unit(0.16, 0.16, 1)
-W_OUT = [(0.0, 0.035), (0.06, 0.14), (0.118, 0.225), (0.15, 0.13), (0.172, 0.0), (0.17, -0.12), (0.158, -0.245),
-         (0.125, -0.2), (0.085, -0.14), (0.045, -0.085), (0.0, -0.05)]
-W_PURPLE = [(0.118, 0.225), (0.15, 0.13), (0.172, 0.0), (0.17, -0.12), (0.158, -0.245), (0.122, -0.198),
-            (0.112, -0.06), (0.108, 0.08), (0.104, 0.19)]
-W_TEAL = [(0.0, 0.01), (0.035, -0.02), (0.07, -0.118), (0.045, -0.085), (0.0, -0.05)]
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+BROWN, BROWNLT, BROWNDK, VIOLET, VIOLETLT, VIOLETDK, JADE, JADEDK, RED, REDDK, CREAM, CREAMDK, YEL, INK = "#574C54", "#7E727C", "#362E34", "#8E66B4", "#B492D6", "#5E3E80", "#4CB69C", "#2A7E68", "#CE3A3A", "#8E2228", "#F2EEE6", "#C8C0B4", "#F4D23A", "#17131A"
+B = L_.Short(275, 546, 0.0018, 0.86); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def wframe():
-    ex = W_EX; ez = W_EZ - ex * (W_EZ @ ex); ez /= np.linalg.norm(ez)
-    return ex, ez, np.cross(ex, ez)
+def soft(P, n=2):
+    """An outline with its corners rounded off."""
+    P = [np.array(p, float) for p in P]
+    for _ in range(n): P = [q for a, c in zip(P, P[1:] + P[:1]) for q in (a * 0.75 + c * 0.25, a * 0.25 + c * 0.75)]
+    return [tuple(p) for p in P]
 
 
-def wp(a, b, lift=0.0):
-    ex, ez, n = wframe()
-    return W_ORIGIN + a * ex + b * ez + n * lift
-
-
-def wings(k):
-    ex, ez, n = wframe()
-    nb.wing_plate(k, "wing", "wing{s}", W_ORIGIN, ex, ez, W_OUT, 0.017, BLACK)
-    nb.wing_plate(k, "wpurple", "wing{s}", W_ORIGIN, ex, ez, W_PURPLE, 0.023, PURPLE)
-    nb.wing_plate(k, "wteal", "wing{s}", W_ORIGIN, ex, ez, W_TEAL, 0.023, TEAL)
-    # the arm along the leading edge, up to the wing's top
-    k.add("arm", outward(tube([wp(-0.03, 0.0), wp(0.02, 0.06), wp(0.065, 0.145), wp(0.112, 0.215)],
-                              [0.03, 0.024, 0.019, 0.014])), BLACK, "wing{s}", fuse=False, mirror=True)
-    # two black spines standing up off the wing
-    for j, (a, b, L) in enumerate(((0.07, 0.11, 0.075), (0.095, 0.03, 0.065))):
-        k.add(f"spine{j}", nb.claw(wp(a, b), ez * 0.98 + ex * 0.2, L, 0.013, up=n), BLACK, "wing{s}", fuse=False,
-              mirror=True, surface="shell")
-    # the hand at the wing's foot and its three red claws hanging down
-    foot = wp(0.152, -0.232)
-    k.add("hand", outward(ell(foot, (0.02, 0.016, 0.022), sub=3)), BLACK, "wing{s}", fuse=False, mirror=True)
-    for j, da in enumerate((-0.6, 0.0, 0.6)):
-        d = -ez + ex * 0.35 * da - n * 0.25
-        k.add(f"wclaw{j}", nb.claw(foot + ex * 0.012 * da - ez * 0.01, d, 0.048, 0.0105, up=n), CLAWRED, "wing{s}",
-              fuse=False, mirror=True, surface="shell")
+def shag(J, n, c, d, r, count, size, bone, colour, up=None, lift=0.35, flat=1.0, seed=0):
+    """A ring of pointed tufts round c, lying along d (a direction) with their tips outward by lift."""
+    d = unit(*d); s = unit(*np.cross(d, (0.3, 0.1, 1.0) if abs(d[2]) < 0.9 else (1.0, 0.2, 0.0))); t = np.cross(d, s); c = np.array(c); rs = np.random.RandomState(seed)
+    for i in range(count):
+        a = i * 2 * math.pi / count + 0.2 * rs.rand(); v = s * math.cos(a) + t * math.sin(a) * flat; w = size * (0.85 + 0.35 * rs.rand()); J(f"{n}{i}", tube([c + v * r * 0.75 - d * w * 0.5, c + v * r * (0.98 + lift * 0.25) + d * w * 0.25, c + v * r * (1 + lift * 0.6) + d * w], [w * 0.42, w * 0.32, 0.0014], seg=12, per=6), bone, colour, "fur")
 
 
 def noivern(src, out):
-    k = Kit(src, coat="fur")
-
-    # the body: a chest leaning forward, a purple belly, the thighs fused in as haunches
-    k.add("chest", ell((0, -0.02, 0.33), (0.074, 0.066, 0.085), rot=(-18, 0, 0)), BLACK, "body")
-    k.add("belly", ell((0, -0.004, 0.258), (0.07, 0.062, 0.066)), BLACK, "body")
-    k.add("neck", tube([(0, -0.02, 0.36), (0, -0.035, 0.41)], [0.045, 0.042]), BLACK, "head")
-    k.add("thigh", ell((0.07, 0.004, 0.196), (0.046, 0.058, 0.062), rot=(15, 0, -12)), BLACK, "leg{s}", mirror=True)
-    k.add("shin", tube([(0.1, -0.04, 0.142), (0.118, 0.012, 0.07), (0.122, 0.005, 0.035)], [0.03, 0.022, 0.019]),
-          BLACK, "leg{s}", mirror=True)
-    k.add("foot", ell((0.124, -0.03, 0.02), (0.028, 0.044, 0.018)), BLACK, "leg{s}", mirror=True)
-    for j, dx in enumerate((-0.017, 0.0, 0.017)):
-        k.add(f"toe{j}", nb.claw((0.124 + dx, -0.068, 0.018), (dx * 12, -1, -0.45), 0.032, 0.0095),
-              CLAWRED, "leg{s}", fuse=False, mirror=True, surface="shell")
-    k.add("heel", nb.claw((0.122, 0.012, 0.022), (0, 1, -0.5), 0.026, 0.009), CLAWRED, "leg{s}", fuse=False,
-          mirror=True, surface="shell")
-
-    # the tail: back and out to the +X side, a fan of spikes at its end
-    TAIL = [(0, 0.05, 0.215), (0.03, 0.16, 0.175), (0.09, 0.25, 0.13), (0.16, 0.31, 0.1)]
-    k.add("tail", tube(TAIL, [0.038, 0.026, 0.019, 0.013]), BLACK, "tail")
-    e = np.array(TAIL[-1]); d = unit(*(e - np.array(TAIL[-2])))
-    sideways = unit(*np.cross(d, (0, 0, 1)))
-    for j, (a, b) in enumerate(((0.0, 0.0), (0.7, 0.55), (-0.7, 0.55), (0.0, 1.0))):
-        dd = d + sideways * a * 0.8 + np.array((0, 0, 1.0)) * b * 0.7
-        base = e - d * 0.02 * (j > 0)
-        k.add(f"tailspike{j}", nb.claw(base, dd, 0.05 if j == 0 else 0.04, 0.012), BLACK, "tail", fuse=False,
-              surface="shell")
-    for j, t in enumerate((0.45, 0.7)):
-        p = np.array(TAIL[1]) * (1 - t) + np.array(TAIL[2]) * t
-        k.add(f"tailback{j}", nb.claw(p + (0, 0, 0.014), (0.2, 0.4, 1), 0.028, 0.009), BLACK, "tail", fuse=False,
-              surface="shell")
-
-    # the ruff: a white shag round the neck and over the chest, its jags standing out
-    k.add("ruff", ell((0, -0.038, 0.356), (0.078, 0.058, 0.052)), WHITE, "body")
-    k.add("ruffchest", ell((0, -0.06, 0.32), (0.05, 0.034, 0.05)), WHITE, "body")
-    places = []
-    for a, z, up in ((-80, 0.355, -0.1), (-45, 0.365, 0.05), (-10, 0.375, 0.4), (25, 0.37, 0.45), (60, 0.36, 0.3),
-                     (100, 0.355, 0.2), (-100, 0.33, -0.4), (-70, 0.31, -0.6)):
-        t = math.radians(a)
-        dx, dy = math.cos(t), math.sin(t)
-        places.append(((0.07 * dx, -0.038 + 0.052 * dy, z), (dx, dy, up), 0.04, 0.016))
-    nb.tufts(k, "ruffjag", WHITE, "body", places)
-    k.add("ruffjagF", nb.claw((0, -0.088, 0.31), (0, -0.4, -1), 0.04, 0.016), WHITE, "body", fuse=False)
-
-    wings(k)
-
-    # the head: a black skull carried forward, the jaw under a pointed red snout
-    k.add("skull", ell(HC, HR), BLACK, "head")
-    k.add("jaw", ell((0, -0.1, 0.405), (0.036, 0.05, 0.022), rot=(-12, 0, 0)), BLACK, "head")
-    k.add("snout", tube([(0, -0.086, 0.43), (0, -0.125, 0.418), (0, -0.158, 0.398)], [0.024, 0.017, 0.006]), RED,
-          "head")
-    k.add("crest", tube([(0, -0.11, 0.462), (0, -0.136, 0.436), (0, -0.162, 0.405)], [0.017, 0.016, 0.008]),
-          RED, "head")
-    # the two dishes on the brow, facing forward, teal in bold black rings
-    nb.ear_dish(k, "dish", "ear{s}", DISH, unit(1, 0, 0.35), unit(0.32, -1, 0.3), DISH_R, RING,
-                [(0.88, TEAL, None, 0.003), (0.64, RING, None, 0.005), (0.47, TEAL, None, 0.007),
-                 (0.2, RING, None, 0.009)], front=0.4)
-    # a small black point over each dish
-    k.add("earpoint", nb.claw((0.088, -0.058, 0.512), (0.55, 0.45, 1), 0.05, 0.016), BLACK, "ear{s}", fuse=False,
-          mirror=True, surface="shell")
-
-    # the purple belly painted crisp on the front
-    k.paint(lambda P: inside(P[:, 1] + 0.006, 0.003) * inside(P[:, 2] - 0.315, 0.004) * inside(0.2 - P[:, 2], 0.004)
-            * inside(np.abs(P[:, 0]) - 0.066, 0.004), PURPLE)
-
-    k.build(voxel=VOXEL, smooth=4, band=0.006, wband=0.05)
-
-    # the eyes: small, yellow, at the snout's sides under the dishes
-    LID, INK = srgb(BLACK), srgb(EYEINK)          # a pale line for the closed states on the black face
-    ED = unit(0.76, -0.62, -0.12)
-    E = np.array([0.056, -0.084, 0.43])
-    ALMOND = polygon([(-1, 0.0), (-0.5, 0.62), (0.5, 0.62), (1, 0.0), (0.5, -0.58), (-0.5, -0.58)])
-    def eyes(state):
-        k.decal(E, ED, (0.022, 0.016), eye_look(state, nb.slit_eye(rim=0.86, slit=0.3), LID,
-                                                 INK if state in ("Open", "Fierce") else srgb("#A0949C"), line=0.2),
-                rings=20, segs=56, eps=0.004, outline=ALMOND, mirror=True)
-    k.eye_states(eyes)
-    k.export(out)
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=BROWN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("chest", T([(248, 316, 0.0), (252, 360, 0.0), (268, 410, 0.0)], [52, 54, 50], 38)); A("hips", ell(at(282, 420, 0.0), (52 * Q, 44 * Q, 42 * Q), sub=5)); A("neck", T([(242, 312, 0.0), (216, 278, 0.0), (194, 262, 0.0)], [38, 28, 32], 30), "head"); A("head", ell(at(192, 254, 0.0), (44 * Q, 42 * Q, 46 * Q), sub=5), "head"); A("snout", T([(178, 268, 0.0), (158, 286, 0.0), (148, 296, 0.0)], [32, 24, 16], 26), "head"); J("nose", T([(178, 238, 0.0), (160, 258, 0.0), (144, 282, 0.0), (140, 296, 0.0)], [7, 13, 17, 10], 24), "head", RED, "shell")
+    # the ears: cups with rings within, tipped with points
+    for t, c, d_, tp in (("L", (174, 214, -0.045), -E * 0.42 + N * 0.86 - UP * 0.05, (212, 160, -0.05)), ("R", (222, 222, 0.055), E * 0.10 + N * 0.95 - UP * 0.05, (268, 168, 0.045))):
+        o = np.array(at(*c)); d = unit(*d_); up = unit(*(np.array(at(*tp)) - o)); up = unit(*(up - d * (up @ d))); s = np.cross(d, up); oval = lambda r, z, n_=40: [o + (s * math.cos(a) * r * 0.62 + up * math.sin(a) * r) * Q + d * z * Q for a in np.linspace(0, 2 * math.pi, n_ + 1)[:-1]]
+        J("cup" + t, hull(oval(50, 4) + oval(54, -4) + oval(44, -22) + oval(22, -34), merge=6), "ear" + t, BROWN, "fur"); J("tip" + t, T([(c[0] + (tp[0] - c[0]) * 0.55, c[1] + (tp[1] - c[1]) * 0.55, c[2] - 0.012), ((c[0] * 0.2 + tp[0] * 0.8) - 2, (c[1] * 0.2 + tp[1] * 0.8), tp[2] - 0.012), (*tp[:2], tp[2] - 0.012)], [26, 13, 0.9], 22), "ear" + t, BROWN, "fur")
+        for i, (r, z, col) in enumerate(((44, 6.2, JADE), (27, 8.0, JADEDK), (20, 9.6, JADE), (9, 11.0, INK))): J(f"ring{t}{i}", hull(oval(r, z - 3) + oval(r, z), merge=3), "ear" + t, col, "shell")
+    # ruff
+    shag(J, "ruff", at(246, 300, 0.0), -UP * 0.8 + E * 0.1, 46 * Q, 15, 0.062, "body", CREAM, lift=0.9, seed=3); shag(J, "ruffb", at(244, 288, 0.0), -UP * 0.4 + E * 0.35, 40 * Q, 13, 0.056, "body", CREAM, lift=1.4, seed=6); [J(f"mane{i}", T([(254, 296, z * 0.6), ((254 + u) / 2, (290 + v) / 2, z), (u, v, z)], [22, 15, 0.9], 18), "body", CREAM, "fur") for i, (u, v, z) in enumerate(((306, 238, 0.0), (322, 262, 0.035), (332, 288, 0.0), (322, 308, 0.04), (322, 262, -0.035), (320, 308, -0.04), (290, 236, 0.03)))]
+    # wings: arm, fingers, the skin between them
+    nw = lambda G: [nw(p) if isinstance(p[0], (tuple, list)) else (275 + (p[0] - 275) * 0.86, *p[1:]) for p in G] if isinstance(G, list) else tuple(nw([p])[0] if isinstance(p, tuple) else p for p in G)
+    def wing(t, arm, panel, violet, spikes, claws, jade, d0, s):
+        arm, panel, violet, spikes, claws = (nw(g_) for g_ in (arm, panel, violet, spikes, claws))
+        f = lambda u, v: d0 + s * 0.00045 * abs(u - 250); A("arm" + t, T([(*p, f(*p)) for p in arm], [22, 16, 13, 14][:len(arm)], 22), "wing" + t); pad(b, B, "skin" + t, panel, f, BROWN, "wing" + t, thick=0.018); pad(b, B, "sail" + t, violet, lambda u, v: f(u, v) + 0.004, VIOLET, "wing" + t, thick=0.020, fields=[([violet[0], violet[1], violet[2], violet[-2], violet[-1]], VIOLETLT)])
+        for i, (p, q, r) in enumerate(spikes): J(f"spike{t}{i}", T([(*p, f(*p) + 0.006), ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, f(*q) + 0.008), (*q, f(*q) + 0.004)], [r, r * 0.8, 0.8], 16), "wing" + t, BROWN, "fur")
+        for i, (p, q) in enumerate(claws): J(f"claw{t}{i}", T([(*p, f(*p) + 0.008), ((p[0] + q[0]) / 2 + 1, (p[1] + q[1]) / 2, f(*p) + 0.018), (*q, f(*p) + 0.014)], [7.5, 6.5, 0.8], 16), "wing" + t, RED, "shell")
+        pad(b, B, "jade" + t, jade, d0 - 0.022, JADE, "body", thick=0.014)
+    wing("L", [(216, 336), (156, 338), (112, 372), (90, 456)], [(196, 324), (150, 332), (116, 330), (92, 330), (78, 380), (72, 466), (104, 468), (118, 408), (150, 372), (196, 350)], [(58, 182), (34, 214), (18, 262), (14, 320), (30, 392), (60, 452), (78, 472), (84, 400), (82, 330), (72, 250)], [((88, 356), (80, 220), 10), ((108, 348), (112, 244), 10)], [((78, 458), (72, 506)), ((88, 462), (92, 508)), ((98, 460), (108, 500))], [(166, 352), (216, 344), (232, 392), (200, 374)], -0.05, -1)
+    wing("R", [(284, 330), (352, 312), (420, 330), (392, 446)], [(284, 314), (320, 318), (372, 298), (424, 290), (470, 290), (478, 300), (444, 372), (412, 430), (402, 470), (370, 470), (358, 420), (330, 388), (300, 360)], [(552, 162), (520, 196), (490, 250), (466, 310), (430, 384), (400, 466), (440, 436), (490, 384), (528, 308), (546, 236)], [((424, 330), (440, 206), 11), ((462, 330), (502, 200), 11)], [((376, 462), (362, 510)), ((388, 466), (382, 514)), ((398, 462), (402, 506))], [(286, 352), (330, 372), (316, 398), (286, 394)], 0.05, 1)
+    # legs, the barbed tail
+    for t, L, FT, d in (("L", [(252, 424, -0.03), (204, 436, -0.04), (190, 452, -0.04), (212, 484, -0.04)], ((172, 508), (188, 516), (206, 512)), -0.04), ("R", [(300, 418, 0.03), (356, 456, 0.05), (398, 476, 0.05), (404, 512, 0.05)], ((396, 540), (412, 546), (428, 536)), 0.05)):
+        A("leg" + t, T(L, [40, 28, 18, 13], 28), "leg" + t); x, y, _ = L[3]
+        for i, (u, v) in enumerate(FT): z = d + 0.022 * (1 - abs(i - 1)) + 0.03; J(f"toe{t}{i}", T([(x, y, d), ((x + u) / 2, (y + v) / 2, z), (u, v - 4, z)], [12, 10, 9], 18), "leg" + t, BROWN, "fur"); J(f"nail{t}{i}", T([((x + u * 2) / 3, (y + v * 2) / 3 - 4, z + 0.008), (u, v - 4, z + 0.01), (u + (u - x) * 0.12, v + 5, z + 0.004)], [6, 9, 1], 16), "leg" + t, RED, "shell")
+    A("tail", T([(306, 424, -0.045), (376, 440, -0.09), (440, 442, -0.12), (482, 446, -0.13), (524, 468, -0.14)], [30, 15, 10, 9, 0.9], 22), "tail"); [J(f"barb{i}", T([(x, y, -0.125), (x + 10, y - 10, -0.125), (u, v, -0.125)], [9, 7, 0.8], 14), "tail", BROWN, "fur") for i, (x, y, u, v) in enumerate(((466, 440, 474, 406), (492, 450, 506, 424), (478, 448, 494, 478)))]
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.paint(poly([(222, 322), (262, 322), (292, 372), (308, 420), (290, 450), (258, 446), (236, 402), (224, 360)], 0.0), VIOLET, on=["chest", "hips"]); b.paint(lambda P: 0.35 * smoothstep(0.02, -0.12, dep(P)), BROWNDK, on=["chest", "hips", "leg"]); b.paint(lambda P: 0.8 * smoothstep(-1.5, 1.5, X(P)[:, 1] - 288 + 0.35 * (X(P)[:, 0] - 160)) * (X(P)[:, 0] < 190), VIOLETDK, on=["snout"])
+    b.build(voxel=0.0066, smooth=4, band=0.003, wband=0.032)
+    EYE = [(-0.95, -0.35), (0.0, 0.35), (0.95, 0.7), (0.9, 0.0), (0.4, -0.75), (-0.35, -0.8)]
+    def look(u, v):
+        c = np.tile(srgb(YEL), (len(u), 1)); c[np.hypot((u - 0.02) / 0.13, (v + 0.05) / 0.5) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(178, 276, 0.0), N * 0.92 - E * 0.4), (at(178, 276, 0.0), -N * 0.92 - E * 0.4)], (0.030, 0.026), EYE, look, BROWNLT, rimwide=1.05, cut=(0.2, 0.3), shut=0.95, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
