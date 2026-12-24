@@ -1,169 +1,88 @@
-# Kommo-o sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Kommo-o (No. 784) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/kommoo.py -- <the export's Kommo-o.glb> <out.glb>
-# Hakamo-o grown up (built on jangmoo.py's and hakamoo.py's frame through sibling): from the references a big grey
-# dragon standing on two legs, its chest out, the head carried forward on a thick neck. The head, large with its mane,
-# is the top mass: a pale grey hooked muzzle with a pair of small white tusks, the line's red eye under a black brow, a
-# red-middled yellow scale on its crown and one on each cheek, and a mane of grey scales edged yellow hanging from the
-# back of the skull down the neck, a column of them down the front of the neck. A spiky white ruff at the base of the
-# neck. Thick grey arms held forward, a little out and down, elbows bent, the claws at knee height, edged with
-# yellow-rimmed scales, a great red-middled shield on each forearm and yellow claws. Grey haunches with scales over long
-# black shins, black feet with yellow claws, a pale patch under the belly. A row of grey bumps down the back and a long
-# grey tail swinging back and out to its right, ending behind the rump at hip-to-shoulder height in a rattle of loose
-# yellow-edged scales like the petals of a flower.
-# (The game's shot of the first round read as a gorilla: the arms reached the ground, the head was small and the
-# rattle stood beside the head like a second one. This round answers it.)
+# From its two pictures: a dragon that rattles. A grey lean body hung with rows of gold-rimmed scales: down the throat,
+# in two braids from the crown, over the shoulder and arms to the knuckles, down the hip like a skirt, and in a flower at
+# the end of the tail; a white beak, a red plate on the brow, a white ruff, dark legs with gold claws. Laid out in the
+# picture's pixels on latias.py's foreshortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, srgb, inside, smoothstep, unit, polygon, eye_look, axes, sibling, args
+from sculptkit import Kit, ell, tube, smoothstep, unit, outward, srgb, args, sibling
 
-jm = sibling("jangmoo")
-hk = sibling("hakamoo")
-GREY, DARK, YELLOW, PALEYELLOW, RED = "#A9AAB0", "#2E2C32", jm.YELLOW, jm.PALEYELLOW, jm.RED
-WHITE_FUR, INK = jm.WHITE_FUR, jm.INK
-PALE = "#DCDCE0"
-claw, oriented, scale, on_ell, shield = jm.claw, jm.oriented, jm.scale, jm.on_ell, hk.shield
+L_ = sibling("latias"); U, C, D, g = L_.U, L_.C, L_.D, L_.g; squash = sibling("hydreigon").squash
+GREY, GREYLT, GREYDK, GOLD, GOLDLT, GOLDDK, RED, REDDK, WHITE, WHITEDK, DARK, INK = "#93919A", "#B6B4BC", "#66646E", "#E4C448", "#F6E08C", "#A8861E", "#CC4A42", "#8E2A2C", "#F1F0EE", "#BDBCC2", "#35333B", "#17161B"
+B = L_.Short(278, 548, 0.0015, 0.84); Q = B.q; at = B.at; E = unit(*B.E); N = B.N; UP = np.array([0, 0, 1.0])
 
 
-def kscale(k, name, c, n, d, size, bone):
-    """Kommo-o's scale: grey with a yellow rim all round, the rim widest at its free end."""
-    scale(k, name, c, n, d, size, bone, inner=GREY, rim=YELLOW, rim_share=0.08, thick=0.3, inner_share=0.66)
+def lens(n=26):
+    """A round lens of radius one, light in points: rings from the middle of one face over the rim to the other's."""
+    R = [(math.sin(a), math.cos(a)) for a in np.linspace(0, math.pi, 13)[1:-1]]; V = [(0, 0, 1.0)] + [(r * math.cos(t), r * math.sin(t), z) for r, z in R for t in np.linspace(0, 2 * math.pi, n, endpoint=False)] + [(0, 0, -1.0)]; m = len(R); F = [[0, 1 + i, 1 + (i + 1) % n] for i in range(n)]
+    for j in range(m - 1):
+        F += [[1 + j * n + i, 1 + (j + 1) * n + i, 1 + (j + 1) * n + (i + 1) % n, 1 + j * n + (i + 1) % n] for i in range(n)]
+    return np.array(V), F + [[1 + m * n, 1 + (m - 1) * n + (i + 1) % n, 1 + (m - 1) * n + i] for i in range(n)]
+
+
+def scale(k, name, c, way, R, bone, core=GREY, face=None, long=1.25, thick=0.42):
+    """A gold-rimmed scale: a lens on the place c, long along way, its plate turned to face; a smaller lens of the core's
+    colour set through it so that it shows on both sides."""
+    c = np.array(c); f = unit(*(face if face is not None else N)); y = np.array(way, float); y = unit(*(y - f * (y @ f))); x = np.cross(y, f); r = R * Q
+    for n_, s, t, col, up_ in (("rim", 1.0, thick, GOLD, 0.0), ("core", 0.66, thick * 1.28, core, 0.05)):
+        V, F = lens(26 if R > 14 else 20); w = 1 - 0.18 * V[:, 1]; P = c + x * (V[:, :1] * r * s) * w[:, None] + y * (V[:, 1:2] * r * s * long + r * up_) + f * V[:, 2:3] * r * t; k.add(f"{name}{n_}", outward((P, F)), col, bone, fuse=False, surface="shell")
+
+
+def chain(k, name, L, R, d, bone, cores=(GREY,), face=None, over=0.8, thick=0.42):
+    """A row of scales along places of the picture, each lapping the one before."""
+    P = [np.array(at(x, y, e)) for (x, y), e in zip(L, d if hasattr(d, "__len__") else [d] * len(L))]
+    for i, p in enumerate(P):
+        way = (P[i + 1] - p) if i + 1 < len(P) else (p - P[i - 1]); r = R[i] if hasattr(R, "__len__") else R
+        scale(k, f"{name}{i}", p + (face if face is not None else N) * 0.002 * (len(P) - i), way, r, bone, cores[i % len(cores)] if len(cores) != len(P) else cores[i], face, thick=thick)
+
+
+def tuft(k, name, p, q, r, d, bone, e=None):
+    sibling("hydreigon").B = B; P = [at(*p, d), at((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, d), at(*q, d if e is None else e)]; k.add(name, outward(squash(tube(P, [r * Q, r * 0.75 * Q, 0.6 * Q], seg=14, per=6), P, 0.55)), WHITE, bone, fuse=False, surface="fur")
 
 
 def kommoo(src, out):
-    k = Kit(src, coat="scales")
-
-    # --- the trunk: standing, the chest out and high in front, the hips under it ----------------------------------
-    k.add("chest", ell((0, -0.045, 0.53), (0.11, 0.1, 0.1), rot=(-12, 0, 0)), GREY, "body")
-    k.add("belly", ell((0, 0.01, 0.44), (0.094, 0.1, 0.09), rot=(-8, 0, 0)), GREY, "body")
-    k.add("hips", ell((0, 0.05, 0.35), (0.1, 0.09, 0.08)), GREY, "body")
-    # the pale patch under the belly
-    k.paint(lambda P: inside(P[:, 2] - 0.37, 0.004) * inside(np.abs(P[:, 0]) - 0.06, 0.004)
-            * inside(P[:, 1] - 0.04, 0.004) * inside(-0.06 - P[:, 1], 0.004), PALE, on=["belly", "hips"])
-    # the row of bumps down the back
-    for j, (y, z) in enumerate(((0.05, 0.62), (0.085, 0.56), (0.105, 0.49), (0.12, 0.42), (0.14, 0.35))):
-        k.add(f"bump{j}", ell((0, y, z), (0.03, 0.022, 0.035), rot=(-10, 0, 0)), GREY, "body")
-    # the flanks' scales
-    for j, (y, z) in enumerate(((-0.03, 0.49), (0.04, 0.45), (0.06, 0.38), (0.0, 0.56))):
-        for s, side in ((1, "R"), (-1, "L")):
-            m = np.array([s, 1, 1.0])
-            kscale(k, f"flank{j}{side}", np.array((0.1, y, z)) * m, unit(s, 0, 0.3), (0, 0.4, -1), 0.04, "body")
-
-    # --- the neck: thick, up and forward to the head, a column of scales down its front ---------------------------
-    k.add("neck", tube([(0, -0.06, 0.58), (0, -0.1, 0.65), (0, -0.13, 0.71)], [0.075, 0.068, 0.064]), GREY, "head")
-    for j, (y, z) in enumerate(((-0.165, 0.665), (-0.14, 0.61), (-0.115, 0.555))):
-        kscale(k, f"throat{j}", (0, y, z), unit(0, -1, 0.25), (0, 0.2, -1), 0.042, "head" if j == 0 else "body")
-    # the white ruff at the base of the neck: points out and down, round the front and sides
-    for j, a in enumerate(np.linspace(-110, 110, 9)):
-        r = math.radians(a)
-        d = unit(math.sin(r), -math.cos(r) * 0.9, -0.45)
-        b = np.array((0.08 * math.sin(r), -0.06 - 0.07 * math.cos(r), 0.56))
-        k.add(f"ruff{j}", claw(b, d, 0.07 if j % 2 else 0.055, 0.045, up=(0, 0, 1), flat=0.35), WHITE_FUR, "body",
-              fuse=False, surface="fur")
-
-    # --- the legs: grey haunches with a scale, long black shins, black feet, yellow claws -------------------------
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        k.add(f"thigh{side}", ell(np.array((0.1, 0.04, 0.28)) * m, (0.075, 0.095, 0.11), rot=(-20, 0, 0)), GREY,
-              f"leg{side}")
-        k.add(f"shin{side}", tube(np.array([(0.11, 0.09, 0.2), (0.115, 0.105, 0.12), (0.115, 0.06, 0.04)]) * m,
-                                  [0.045, 0.04, 0.036]), DARK, f"leg{side}")
-        k.add(f"foot{side}", ell(np.array((0.115, 0.01, 0.024)) * m, (0.045, 0.075, 0.025)), DARK, f"leg{side}")
-        for j, dx in enumerate((-0.024, 0.0, 0.024)):
-            k.add(f"toe{side}{j}", claw(np.array((0.115 + dx, -0.06, 0.02)) * m, unit(dx * 6 * s, -1, -0.2), 0.04,
-                                        0.024), YELLOW, f"leg{side}", fuse=False, surface="shell")
-        kscale(k, f"thighscale{side}", np.array((0.17, 0.02, 0.3)) * m, unit(s, -0.2, 0.2), (0, 0.4, -1), 0.045,
-               f"leg{side}")
-    k.paint(lambda P: inside(P[:, 2] - 0.19, 0.004), DARK, on=["thigh"])
-
-    # --- the arms: thick, forward, a little out and down, elbows bent, the claws at knee height --------------------
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        sh, el, wr = np.array((0.11, -0.04, 0.55)), np.array((0.165, -0.1, 0.43)), np.array((0.15, -0.215, 0.33))
-        k.add(f"shoulder{side}", ell(sh * m, (0.06, 0.06, 0.06)), GREY, f"arm{side}")
-        k.add(f"upper{side}", tube([sh * m, el * m], [0.05, 0.047]), GREY, f"arm{side}")
-        k.add(f"fore{side}", tube([el * m, ((el + wr) / 2) * m, wr * m], [0.048, 0.052, 0.048]), GREY, f"arm{side}")
-        ha = wr + np.array((0.0, -0.03, -0.035))
-        k.add(f"hand{side}", ell(ha * m, (0.048, 0.048, 0.044)), GREY, f"arm{side}")
-        for j, (dx, dz) in enumerate(((-0.025, 0.008), (0.0, -0.008), (0.025, 0.006))):
-            b = ha + np.array((dx, -0.045, dz - 0.012))
-            k.add(f"claw{side}{j}", claw(b * m, unit(dx * 5 * s, -0.7, -0.7), 0.045, 0.026, up=(0, 0.7, 1)), YELLOW,
-                  f"arm{side}", fuse=False, surface="shell")
-        # scales down the outside of the arm, a great shield on the forearm
-        kscale(k, f"pauldron{side}", (sh + (0.045, 0.0, 0.03)) * m, unit(0.75 * s, -0.1, 0.65), (s * 0.6, 0, -0.8),
-               0.05, f"arm{side}")
-        kscale(k, f"upperscale{side}", ((sh + el) / 2 + (0.045, 0.0, 0.0)) * m, unit(s, -0.1, 0.1), (0, 0.3, -1), 0.04,
-               f"arm{side}")
-        shield(k, f"shield{side}", ((el + wr) / 2 + (0.05, -0.01, 0.0)) * m, unit(0.8 * s, -0.6, 0.0),
-               (0, -0.8, -0.6), 0.08, f"arm{side}")
-        kscale(k, f"wristscale{side}", (wr + (0.035, -0.01, 0.01)) * m, unit(0.8 * s, -0.5, 0.2), (0, -0.7, -0.7),
-               0.035, f"arm{side}")
-
-    # --- the tail: back and out to the right, rising to a rattle behind the rump at hip-to-shoulder height ---------
-    tp = [(0, 0.1, 0.35), (0.03, 0.22, 0.3), (0.09, 0.33, 0.31), (0.15, 0.4, 0.36), (0.19, 0.43, 0.42),
-          (0.205, 0.44, 0.45)]
-    k.add("tail", tube(tp, [0.062, 0.05, 0.042, 0.035, 0.03, 0.026]), GREY, "tail")
-    for j, p in enumerate(((0.035, 0.24, 0.345), (0.1, 0.34, 0.35))):
-        k.add(f"tailbump{j}", ell(p, (0.022, 0.03, 0.02)), GREY, "tail")
-    RC = np.array([0.215, 0.45, 0.48])
-    A = unit(0.55, 0.75, 0.35)           # the flower's axis: back, out to the right and up, so both cameras see faces
-    a1, a2 = axes(A)
-    k.add("rattlecore", ell(RC, (0.04, 0.04, 0.04)), GREY, "tail")
-    for j in range(7):
-        t = 2 * math.pi * (j + 0.25) / 7
-        radial = math.cos(t) * a1 + math.sin(t) * a2
-        n = unit(*(A * 0.75 + radial * 0.65))
-        kscale(k, f"petal{j}", RC + radial * 0.075 + A * 0.01, n, radial, 0.07, "tail")
-    kscale(k, "petalmid", RC + A * 0.04, A, a2, 0.045, "tail")
-
-    # --- the head: large with its mane, the top mass, a hooked pale muzzle forward ---------------------------------
-    # Laid out at the first round's size and place, then moved up and back onto the upright neck (T) and grown a
-    # third about the neck's top (J, G)
-    J, G, T = np.array([0.0, -0.13, 0.72]), 1.33, np.array([0.0, 0.07, 0.04])
-    def hp(p):
-        return J + (np.array(p, float) + T - J) * G
-    first, firstd = len(k.parts), len(k.decals)
-    H, HR = np.array([0.0, -0.2, 0.7]), np.array([0.078, 0.088, 0.075])
-    k.add("head", ell(H, HR), GREY, "head")
-    k.add("muzzle", ell((0, -0.275, 0.69), (0.05, 0.065, 0.045), rot=(-8, 0, 0)), PALE, "head")
-    k.add("hook", tube([(0, -0.3, 0.715), (0, -0.335, 0.7), (0, -0.345, 0.675)], [0.03, 0.022, 0.014]), PALE, "head")
-    k.add("jaw", ell((0, -0.26, 0.655), (0.045, 0.06, 0.025), rot=(-6, 0, 0)), PALE, "head")
-    k.decal((0, -0.318, 0.672), unit(0, -1, -0.1), (0.028, 0.004), INK, eps=0.003, rings=4, segs=40)
-    for s in (1, -1):
-        k.decal(np.array((0.04 * s, -0.29, 0.668)), unit(0.8 * s, -0.6, -0.05), (0.02, 0.0035), INK, eps=0.003,
-                rings=4, segs=32)
-        k.add("tusk" + ("R" if s > 0 else "L"), claw((0.03 * s, -0.305, 0.66), unit(0.15 * s, -0.3, 1), 0.024, 0.016,
-                                                      up=(0, -1, 0)), "#F6F6F2", "head", fuse=False, surface="shell")
-    # the crown's red-middled scale and one on each cheek
-    shield(k, "crown", (0, -0.235, 0.77), unit(0, -0.55, 0.85), (0, 1, 0.3), 0.06, "head")
-    for s, side in ((1, "R"), (-1, "L")):
-        shield(k, f"cheek{side}", (0.07 * s, -0.16, 0.675), unit(s, -0.25, -0.1), (0, 0.3, -1), 0.045, "head")
-    # the mane: scales hanging from the back of the skull down the neck, three rows
-    n = 0
-    for el_, azs, sz in ((25, (45, 100, 155), 0.06), (-20, (70, 120, 170), 0.062), (-55, (95, 150), 0.058)):
-        for az in azs:
-            for s in (1, -1):
-                a, e = math.radians(az * s), math.radians(el_)
-                d = np.array([math.cos(e) * math.sin(a), math.cos(e) * math.cos(a), math.sin(e)])
-                c = H + np.array((0, 0.035, -0.02)) + d * np.array((HR[0] * 1.08, HR[1] * 1.02, HR[2] * 1.08))
-                kscale(k, f"mane{n}", c, d, (0, 0.4, -1), sz, "head")
-                n += 1
-    for p in k.parts[first:]:
-        p["V"] = J + (p["V"] + T - J) * G
-    for dd in k.decals[firstd:]:
-        dd["c"] = hp(dd["c"])
-        dd["half"] = tuple(h * G for h in dd["half"])
-
-    # --- the eyes: the line's red eye under the black brow -----------------------------------------------------
-    de = unit(0.6, -0.76, 0.15)
-    E = hp(on_ell(H, HR, de))
-    cut = jm.brow_cut(0.45, -0.2)
-    eyes = jm.eye_pair(k, E, de, (0.038, 0.033), jm.line_eye(0.45, -0.2), srgb(GREY), outline=cut, line=0.16,
-                       eps=0.005)
-
-    k.build(voxel=0.0075, smooth=4, band=0.004)
-    k.eye_states(eyes)
-    k.export(out)
+    k = Kit(src, coat="scales"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=GREY: b.add(n, s, c, bone)
+    # the neck, breast and hip in one leaning line; the tail that climbs behind
+    A("trunk", tube([at(170, 236, 0.0), at(178, 280, 0.0), at(194, 334, 0.0), at(228, 368, 0.0), at(276, 388, 0.0)], [25 * Q, 27 * Q, 47 * Q, 54 * Q, 50 * Q], seg=34, per=8)); A("tail", tube([at(290, 384, -0.02), at(352, 398, -0.045), at(412, 392, -0.06), at(464, 360, -0.065), at(494, 310, -0.065), at(494, 256, -0.06), at(462, 222, -0.055), at(424, 206, -0.05)], [44 * Q, 33 * Q, 25 * Q, 21 * Q, 17 * Q, 13 * Q, 10 * Q, 8 * Q], seg=26, per=9), "tail")
+    # the legs, dark from the knee
+    for n, L, R, d, S, W in (("legR", [(276, 392), (300, 420), (314, 446)], [43, 38, 25], [0.03, 0.045, 0.045], [(314, 446), (320, 476), (306, 506), (292, 522)], [22, 16, 13, 14]), ("legL", [(226, 396), (222, 424), (224, 446)], [38, 32, 22], [-0.05, -0.06, -0.06], [(224, 446), (232, 472), (222, 500), (210, 514)], [20, 14, 12, 13])):
+        A(n, tube([at(x, y, e) for (x, y), e in zip(L, d)], [r * Q for r in R], seg=24, per=8), n); A(n + "shin", tube([at(x, y, d[-1]) for x, y in S], [r * Q for r in W], seg=20, per=8), n, DARK); h = S[-1]
+        for i, (x, y, z) in enumerate(((-24, 9, 0.004), (-14, 16, 0.024), (6, 16, 0.026))):
+            p, e = np.array(at(*h, d[-1])), np.array(at(h[0] + x * 1.25, h[1] + y, d[-1] + z * 1.2)); m = p + (e - p) * 0.55; A(f"toe{n}{i}", tube([p, m], [11 * Q, 8.5 * Q], seg=14), n, DARK); k.add(f"claw{n}{i}", outward(tube([m - (e - m) * 0.25, m + (e - m) * 0.4 + (0, 0, 0.004), e], [8.5 * Q, 7 * Q, 0.8 * Q], seg=14, per=5)), GOLD, n, fuse=False, surface="shell")
+    # the arms: the far one held forward, the near one hanging to a heavy fist
+    A("armL", tube([at(168, 330, -0.02), at(138, 364, -0.01), at(114, 412, 0.0), at(88, 446, 0.01)], [30 * Q, 23 * Q, 23 * Q, 27 * Q], seg=24, per=8), "armL"); A("armR", tube([at(218, 338, 0.055), at(212, 384, 0.085), at(204, 436, 0.1), at(188, 484, 0.11)], [33 * Q, 25 * Q, 25 * Q, 32 * Q], seg=24, per=8), "armR")
+    for n, h, d, T in (("armL", (82, 456), 0.012, ((-22, 10, 0.01), (-10, 20, 0.024), (8, 24, 0.026), (22, 14, 0.012))), ("armR", (180, 498), 0.112, ((-26, 10, 0.012), (-14, 26, 0.024), (6, 30, 0.026), (24, 18, 0.014)))):
+        for i, (x, y, z) in enumerate(T):
+            p, e = np.array(at(*h, d)), np.array(at(h[0] + x * 1.3, h[1] + y * 1.35, d + z)); m = p + (e - p) * 0.62; A(f"fing{n}{i}", tube([p, m], [14 * Q, 10.5 * Q], seg=14), n); k.add(f"nail{n}{i}", outward(tube([m - (e - m) * 0.3, m + (e - m) * 0.4, e], [9 * Q, 7 * Q, 0.8 * Q], seg=14, per=5)), GOLD, n, fuse=False, surface="shell")
+    # the head: a wedge with a white beak, the gold brow with its red plate
+    A("skull", ell(at(160, 206, 0.012), (33 * Q, 28 * Q, 27 * Q), rot=(0, -8, 0), sub=5), "head"); A("snout", tube([at(148, 212, 0.018), at(118, 220, 0.026)], [23 * Q, 15 * Q], seg=22), "head"); A("jaw", tube([at(158, 226, 0.012), at(122, 234, 0.024)], [14 * Q, 8 * Q], seg=18), "head", GREYDK)
+    k.add("beak", outward(tube([at(112, 217, 0.027), at(100, 217, 0.029), at(90, 207, 0.03), at(86, 188, 0.03)], [15.5 * Q, 14 * Q, 9 * Q, 1 * Q], seg=22, per=7)), WHITE, "head", fuse=False, surface="shell"); k.add("chin", outward(tube([at(128, 236, 0.024), at(112, 238, 0.029), at(99, 233, 0.031)], [9 * Q, 7.5 * Q, 1 * Q], seg=16, per=6)), WHITE, "head", fuse=False, surface="shell")
+    for s, d in ((1, 0.05), (-1, -0.028)):
+        f = unit(*(N * s * 0.8 + UP * 0.62 - E * 0.2)); scale(k, f"brow{s}", at(152, 183, d * 0.75), E * 0.9 + UP * 0.42, 21, "head", RED, f, 1.42, 0.4)
+    k.add("crest", outward(tube([at(140, 182, 0.012), at(166, 164, 0.012), at(196, 150, 0.012)], [15 * Q, 14 * Q, 1 * Q], seg=18, per=7)), GOLD, "head", fuse=False, surface="shell")
+    # the scales: braids from the crown, near and far; the throat; the shoulder and arms; the skirt; the tail's flower
+    chain(k, "braidA", [(180, 204), (196, 232), (208, 262), (216, 292)], [21, 19, 16, 12], [0.052, 0.054, 0.052, 0.046], "head", (RED, RED, RED, GREY)); chain(k, "braidB", [(190, 176), (214, 190), (234, 212), (248, 238), (256, 266)], [19, 18, 16, 14, 11], [0.03, 0.036, 0.038, 0.034, 0.03], "head", (GREY,)); chain(k, "braidC", [(186, 178), (212, 194), (230, 220), (240, 250)], [18, 17, 14, 11], [-0.02, -0.03, -0.034, -0.032], "head", (GREY,), -N); chain(k, "braidD", [(178, 206), (194, 236), (204, 268)], [20, 17, 13], [-0.035, -0.04, -0.038], "head", (RED,), -N)
+    ff = unit(*(N * 0.62 - E * 0.78)); chain(k, "throat", [(149, 244), (147, 272), (147, 300), (152, 328), (166, 354), (186, 378)], [17, 18, 19, 19, 19, 18], [0.012, 0.016, 0.02, 0.026, 0.034, 0.045], "body", (GREY, GREYLT), ff, thick=0.5)
+    chain(k, "armRs", [(214, 366), (208, 398), (198, 428)], [22, 23, 24], [0.112, 0.128, 0.135], "armR"); scale(k, "fistR", at(184, 470, 0.146), -UP + E * -0.16, 37, "armR", RED, unit(*(N * 0.97 + UP * 0.1)), 1.24, 0.36); fl = unit(*(N * 0.6 - E * 0.6 + UP * 0.5)); chain(k, "armLs", [(132, 356), (114, 386), (94, 414), (74, 442)], [18, 19, 21, 23], [0.012, 0.018, 0.024, 0.03], "armL", (GREY,), fl)
+    chain(k, "skirtR", [(252, 356), (280, 376), (306, 402), (328, 432), (346, 464)], [22, 24, 26, 28, 30], [0.07, 0.078, 0.082, 0.082, 0.078], "body", (GREY,), unit(*(N * 0.95 + UP * 0.25))); chain(k, "skirtL", [(250, 350), (276, 372), (300, 398), (318, 430)], [21, 23, 25, 27], [-0.07, -0.078, -0.08, -0.078], "body", (GREY,), -N)
+    chain(k, "spine", [(300, 352), (326, 362), (352, 370), (378, 374), (402, 372), (426, 364)], [16, 15, 14, 13, 12, 11], [-0.01, -0.03, -0.042, -0.05, -0.055, -0.058], "tail", (GREYLT, WHITE), unit(*(N * 0.5 + UP * 0.85)), thick=0.5)
+    c0 = (440, 208); PET = (((452, 172), 31, 90), ((484, 188), 28, 40), ((492, 222), 27, -10), ((466, 246), 25, -50), ((422, 238), 34, 215), ((398, 250), 24, 235), ((402, 206), 26, 172), ((416, 178), 24, 130))
+    for i, (p, r, a) in enumerate(PET):
+        w = E * (p[0] - c0[0]) - UP * (p[1] - c0[1]); scale(k, f"petal{i}", at(p[0], p[1], -0.046 + 0.012 * (i % 3)), w, r, "tail", GREY, unit(*(N * 0.96 + E * 0.18 * ((i % 2) * 2 - 1))), 1.32, 0.26)
+    chain(k, "tailend", [(486, 262), (500, 284), (508, 308)], [15, 14, 12], [-0.045, -0.046, -0.048], "tail"); k.add("spur", outward(tube([at(436, 210, -0.03), at(414, 200, -0.026), at(396, 188, -0.024)], [9 * Q, 6 * Q, 0.6 * Q], seg=14, per=5)), WHITE, "tail", fuse=False, surface="shell")
+    # the white ruff
+    for i, (p, q, r, d, e) in enumerate((((196, 316), (186, 352), 15, 0.052, 0.07), ((210, 316), (208, 358), 17, 0.064, 0.084), ((226, 316), (238, 354), 17, 0.064, 0.082), ((236, 312), (268, 338), 17, 0.054, 0.066), ((236, 302), (278, 308), 16, 0.036, 0.04), ((180, 316), (160, 344), 14, 0.036, 0.046), ((230, 294), (262, 280), 14, 0.02, 0.018), ((232, 304), (268, 322), 16, -0.036, -0.046), ((212, 314), (222, 354), 16, -0.05, -0.066), ((190, 316), (182, 350), 14, -0.04, -0.052))):
+        tuft(k, f"ruff{i}", p, q, r, d, "body", e)
+    for i, (p, q) in enumerate((((300, 446), (292, 468)), ((316, 450), (314, 472)), ((330, 442), (338, 462)))):
+        tuft(k, f"knee{i}", p, q, 12, 0.062, "legR")
+    X = lambda P: B.back(P)[0]; b.paint(lambda P: 0.55 * smoothstep(0.0, -0.1, P @ N), GREYDK, on=["trunk", "tail", "leg", "arm", "skull"]); b.paint(lambda P: 0.55 * np.exp(-((X(P)[:, 0] - 288) / 20) ** 2 - ((X(P)[:, 1] - 410) / 22) ** 2) * (P @ N > 0.04), GREYLT, on=["leg"]); b.paint(lambda P: 0.5 * np.exp(-((X(P)[:, 1] - 196) / 8) ** 2), GREYLT, on=["skull"])
+    ob = b.build(voxel=0.006, smooth=4, band=0.004, wband=0.035); C.share(ob, "tail", "body", 0.6); C.share(ob, "armR", "body", 0.8); C.share(ob, "armL", "body", 0.8); C.share(ob, "legR", "body", 0.8); C.share(ob, "legL", "body", 0.8); C.share(ob, "head", "body", 0.75)
+    EYE = [(-1.0, -0.6), (-0.4, 0.0), (0.3, 0.45), (1.0, 0.75), (0.9, 0.0), (0.4, -0.65), (-0.4, -0.85)]
+    def look(u, v):
+        c = np.tile(srgb("#F2EFEC"), (len(u), 1)); q = np.hypot((u + 0.02) / 0.46, (v + 0.08) / 0.7); c[q < 1] = srgb("#D03A34"); c[q < 0.44] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(143, 212, 0.016), N - E * 0.3 + UP * 0.02), (at(140, 210, 0.012), -N * 0.6 - E * 0.7 + UP * 0.02)], (0.021, 0.0145), EYE, look, GREY, rimwide=1.24, cut=(0.12, 0.5), shut=1.0, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
