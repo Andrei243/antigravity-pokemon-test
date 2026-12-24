@@ -1,191 +1,61 @@
-# Rayquaza's Mega Evolution sculpted on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Mega Rayquaza sculpted again from nothing, from its two pictures: a sky serpent coiled on the air, its jaw grown into
+# four long blades edged in gold, two whiskers of light that trail from the horns and a ribbon of rings along its body.
 #   blender --background --factory-startup --python sculpts/rayquazamega.py -- <the export's Rayquaza-Mega.glb> <out.glb>
-# From the two pictures: Rayquaza's coil, darker and armoured. Largest first: two long gold streamers out of the back
-# of the head, flowing up and back over the coil, flat orange vanes along them and a red-orange bead at each end (kept
-# within the coil's span here: as long as the picture's, they would make the body a speck in the game's cell); the
-# head grown large and armoured, a long green blade a side running forward and down past the jaw like a mandible, a
-# great crest a side swept up and back off the crown, gold lines on them, the mouth open (red within), a gold V on the
-# brow, red eyes; the body's underside black with a row of orange spots, the green above crossed by dark lines; the
-# fins down its sides longer, swept back, green with gold rims; orange flame wisps behind the jaw; small dark arms
-# with white claws.
-# Grown from rayquaza.py (sibling): its coil, its spline and frame, its arms, its eyes cut by a brow.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, ring_band, outward, srgb, inside, unit, eye_look, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, slab, ring_band, smoothstep, unit, outward, srgb, args, sibling
 
-ray = sibling("rayquaza_first")
-
-GREEN, DARKG, BELLY = "#239A5E", "#17683E", "#1C1F22"
-GOLD, ORANGE, BEAD = "#F0C23C", "#F59A3C", "#E8603A"
-RED_MAW, WHITE, INKC = "#B8323E", ray.WHITE, ray.INKC
-EYE_RED = srgb("#E23C4A")
-
-HJ = ray.HJ
-HS = 1.4                                     # the head grown about its joint (larger than Rayquaza's)
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, GREENLT, GREENDK, BLACK, GOLD, ORANGE, RED, MOUTH, WHITE, INK = "#1F9A4C", "#46C46E", "#126A36", "#2A2D30", "#F0DC4C", "#FAB06C", "#F26A50", "#D85A6A", "#FAFAF6", "#17131A"
+B = L_.Short(275, 530, 0.0017, 0.84); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def body(k):
-    for i, bone in enumerate(ray.BONES):
-        sel = (ray.SEG >= i - 0.15) & (ray.SEG <= i + 1.15)
-        k.add(f"seg{i:02d}", tube(ray.CRV[sel][::2], ray.RAD[sel][::2], seg=24, per=5), GREEN, bone)
-    # dark lines round the body between its segments
-    for j, s in enumerate((2.5, 4.0, 5.5, 7.0, 8.5, 10.0)):
-        c, t, side, up, r = ray.at(s)
-        k.add(f"band{j}", ring_band(c, t, r - 0.001, 0.009, thick=0.006), INKC, ray.BONES[int(s)], fuse=False)
-    FC, FS, UPV, R, P = ray.FC, ray.FS, ray.UPV, ray.R, ray.P
-    # the underside black: below the centre line by its own up
-    def under(Q):
-        j = np.concatenate([((Q[a:a + 3000, None, :] - FC[None]) ** 2).sum(2).argmin(1) for a in range(0, len(Q), 3000)])
-        rad = Q - FC[j]
-        rr = np.interp(FS[j], np.arange(len(P)), R)
-        return inside((rad * UPV[j]).sum(1) + 0.12 * rr, 0.003) * (FS[j] > 0.3)
-    k.paint(under, BELLY, on=["seg"])
-    # a row of orange spots down the black
-    spots = []
-    for s in np.arange(0.9, 10.6, 0.55):
-        c, t, side, up, r = ray.at(s)
-        spots.append((c - up * r * 0.98, 0.022 * r / 0.065 + 0.006))
-    def dots(Q):
-        m = np.zeros(len(Q))
-        for c, rd in spots:
-            m = np.maximum(m, inside(np.linalg.norm(Q - c, axis=1) - rd, 0.003))
-        return m
-    k.paint(dots, ORANGE, on=["seg"])
-
-
-FIN = [(0.0, -0.05), (0.07, -0.08), (0.15, -0.13), (0.13, -0.04), (0.11, 0.035), (0.05, 0.055), (0.0, 0.05)]
-
-
-def fins(k):
-    # Fins down the sides, longer and swept back toward the tail, gold-rimmed, banked so that their faces show
-    for j, (s, size) in enumerate(((3.0, 0.95), (6.0, 1.1), (9.0, 0.9))):
-        c, t, side, up, r = ray.at(s)
-        for sd in (1, -1):
-            out_ = side * sd
-            ex = unit(*(out_ * 0.9 + up * 0.35))
-            o = c + out_ * r * 0.6
-            nm = f"{j}{'R' if sd > 0 else 'L'}"
-            k.add(f"fin{nm}", slab(np.array(FIN) * size, o, ex, t, 0.024), GOLD, ray.BONES[int(s)], fuse=False,
-                  surface="scales")
-            inner = np.array(FIN) * size * np.array([0.84, 0.74]) + np.array([0.004, 0.0])
-            k.add(f"finin{nm}", slab(inner, o, ex, t, 0.032), GREEN, ray.BONES[int(s)], fuse=False, surface="scales")
-    # the tail's fin of three points, gold-rimmed
-    c, t, side, up, r = ray.at(0.05)
-    d = -t
-    TF = [(0.0, -0.03), (0.07, -0.1), (0.05, -0.03), (0.14, 0.0), (0.05, 0.03), (0.07, 0.1), (0.0, 0.03)]
-    ez = unit(*(side * 0.8 + up * 0.6))
-    k.add("tailfin", slab(TF, ray.TIP - d * 0.02, d, ez, 0.024), GOLD, "tail", fuse=False, surface="scales")
-    inner = [(0.012, -0.018), (0.055, -0.066), (0.045, -0.02), (0.11, 0.0), (0.045, 0.02), (0.055, 0.066),
-             (0.012, 0.018)]
-    k.add("tailfinin", slab(inner, ray.TIP - d * 0.02, d, ez, 0.032), GREEN, "tail", fuse=False, surface="scales")
-
-
-def blade(b, d, ln, w, th, up=(0, 0, 1.0)):
-    """A flat-faced blade from b along d, wide across up, th thick."""
-    b, d = np.array(b, float), unit(*d)
-    u = np.array(up, float); u = u - d * (u @ d); u /= np.linalg.norm(u)
-    side = np.cross(d, u)
-    return hull([b - d * 0.03 + u * w / 2, b - d * 0.03 - u * w / 2, b + side * th / 2, b - side * th / 2,
-                 b + d * ln * 0.5 + u * w * 0.4, b + d * ln * 0.5 - u * w * 0.3,
-                 b + d * ln * 0.5 + side * th * 0.35, b + d * ln * 0.5 - side * th * 0.35, b + d * ln])
-
-
-def head(k):
-    """The head as laid out at Rayquaza's size; the caller grows it about its joint."""
-    k.add("skull", ell(ray.H, ray.HR * np.array([1.05, 1.0, 1.08])), GREEN, "head")
-    k.add("snout", ell((0, -0.345, 0.6), (0.046, 0.1, 0.034), rot=(-4, 0, 0)), GREEN, "head")
-    k.add("brow", ell((0.034, -0.3, 0.63), (0.028, 0.05, 0.017), rot=(-12, 0, -15)), GREEN, "head", mirror=True)
-    # the jaws open, red within
-    k.add("jaw", ell((0, -0.32, 0.535), (0.042, 0.09, 0.02), rot=(24, 0, 0)), GREEN, "head")
-    k.add("maw", ell((0, -0.31, 0.56), (0.037, 0.075, 0.026), rot=(12, 0, 0)), RED_MAW, "head")
-    # gold lines along the snout's sides and a gold V on the brow
-    def lines(Q):
-        Q = HJ + (Q - HJ) / HS
-        y, z, x = Q[:, 1], Q[:, 2], np.abs(Q[:, 0])
-        side_ = inside(np.abs(z - (0.603 + 0.12 * (y + 0.3))) - 0.0045, 0.0015) * (y < -0.27) * (y > -0.42) * (x > 0.02)
-        vee = inside(np.abs(x - 0.6 * (y + 0.345)) - 0.0055, 0.0015) * (y > -0.345) * (y < -0.27) * (z > 0.628)
-        return np.maximum(side_ * (z > 0.575), vee)
-    k.paint(lines, GOLD, on=["snout", "skull", "brow"])
-    for s in (1, -1):
-        a = np.array((0.028 * s, -0.4, 0.58))
-        k.add(f"fang{s}", hull([a + (0.008, 0, 0), a - (0.008, 0, 0), a + (0, 0.01, 0), a - (0, 0.006, 0),
-                                a + (0.002 * s, -0.004, -0.03)]), WHITE, "head", fuse=False, surface="shell")
-    for s, sd in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        # the mandible: a long blade off the cheek running forward and down past the jaw, a gold edge under it
-        k.add(f"mandible{sd}", blade(np.array((0.05, -0.23, 0.57)) * m, np.array((0.18, -0.72, -0.5)) * m, 0.26, 0.06,
-                                     0.026, up=(0, 0.5, 1)), GREEN, "head", fuse=False, surface="scales")
-        k.add(f"mandedge{sd}", blade(np.array((0.052, -0.24, 0.548)) * m, np.array((0.18, -0.72, -0.5)) * m, 0.245,
-                                     0.022, 0.03, up=(0, 0.5, 1)), GOLD, "head", fuse=False, surface="scales")
-        # the great crest swept up and back off the crown, a smaller one behind it, both gold-edged beneath
-        k.add(f"crest{sd}", blade(np.array((0.03, -0.25, 0.645)) * m, np.array((0.3, 0.85, 0.42)) * m, 0.27, 0.06,
-                                  0.03, up=(0, -0.6, 0.8)), GREEN, "head", fuse=False, surface="scales")
-        k.add(f"crestedge{sd}", blade(np.array((0.032, -0.25, 0.632)) * m, np.array((0.3, 0.85, 0.42)) * m, 0.25,
-                                      0.022, 0.034, up=(0, -0.6, 0.8)), GOLD, "head", fuse=False, surface="scales")
-        k.add(f"cheek{sd}", blade(np.array((0.05, -0.22, 0.59)) * m, np.array((0.75, 0.62, 0.1)) * m, 0.14, 0.04,
-                                  0.026), GREEN, "head", fuse=False, surface="scales")
-        # orange flame wisps behind the jaw
-        for j, (dz, dl) in enumerate(((0.02, 0.1), (-0.015, 0.12), (-0.05, 0.09))):
-            k.add(f"wisp{sd}{j}", blade(np.array((0.045, -0.24, 0.55 + dz)) * m, np.array((0.4, 0.85, 0.15 - dz * 4)) * m,
-                                        dl, 0.035, 0.022), ORANGE, "head", fuse=False, surface="scales")
-
-
-def streamers(k):
-    """The two gold streamers out of the back of the head, up and back over the coil, vanes along them, a bead at the
-    end (laid out at full size: not grown with the head)."""
-    for s, sd in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        pts = np.array([(0.05, -0.15, 0.66), (0.12, -0.08, 0.75), (0.21, 0.04, 0.78), (0.27, 0.18, 0.73),
-                        (0.28, 0.32, 0.66), (0.23, 0.45, 0.64), (0.2, 0.55, 0.69)]) * m
-        k.add(f"streamer{sd}", outward(tube(pts, [0.016, 0.016, 0.015, 0.015, 0.014, 0.014, 0.013])), GOLD, "head",
-              fuse=False, surface="scales")
-        for j, i in enumerate((2, 4)):
-            c = pts[i]
-            d = unit(*(pts[i + 1] - pts[i - 1]))
-            up = np.array([0, 0, 1.0]); up = up - d * (up @ d); up /= np.linalg.norm(up)
-            V = [(-0.06, 0.0), (-0.02, 0.035), (0.04, 0.02), (0.07, 0.0), (0.04, -0.02), (-0.02, -0.035)]
-            k.add(f"vane{sd}{j}", slab(V, c, d, up, 0.02), ORANGE, "head", fuse=False, surface="scales")
-        k.add(f"bead{sd}", outward(ell(pts[-1] + unit(*(pts[-1] - pts[-2])) * 0.015, (0.03, 0.03, 0.03), sub=3)), BEAD,
-              "head", fuse=False, surface="scales")
-
-
-def eye_open(u, v):
-    c = np.tile(EYE_RED, (len(u), 1))
-    c[((u + 0.05) / 0.3) ** 2 + (v / 0.42) ** 2 < 1] = ray.CK
-    r = np.sqrt(u * u + v * v)
-    c[r > 0.84] = ray.CK
-    return c
-
-
-def eyes(k, state):
-    E = ray.on_ell(HJ + (ray.H - HJ) * HS, ray.HR * np.array([1.05, 1.0, 1.08]) * HS, ray.DE) + np.array([0, -0.006, 0])
-    look = eye_look(state, eye_open, ray.CG, ray.CK, line=0.2)
-    mm = np.array([-1, 1, 1.0])
-    half = (0.024 * HS, 0.02 * HS)
-    k.decal(E, ray.DE, half, look, eps=0.004, rings=20, segs=56, outline=ray.cut)
-    k.decal(E * mm, ray.DE * mm, half, lambda u, v: look(-u, v), eps=0.004, rings=20, segs=56,
-            outline=lambda th: ray.cut(math.pi - th))
-
-
-def rayquaza_mega(src, out):
-    k = Kit(src, coat="scales")
-    body(k)
-    fins(k)
-    n0 = len(k.parts)
-    ray.arms(k)
-    for p in k.parts[n0:]:
-        if p["name"].startswith(("arm", "hand")):
-            p["color"] = srgb(BELLY)
-    n0 = len(k.parts)
-    head(k)
-    for p in k.parts[n0:]:
-        p["V"] = HJ + (p["V"] - HJ) * HS
-    streamers(k)
-    k.build(voxel=0.0055, smooth=4, band=0.004)
-    k.eye_states(lambda state: eyes(k, state))
-    k.export(out)
+def rayquazamega(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=MAIN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    X = lambda P: B.back(P)[0]; P2 = lambda O, soft=1.2: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)))
+    def plate(n, O, z, bone, col, th=0.012, m="metal", lean=None):
+        """A plate in the picture's plane, thick in its middle; z a depth, or a rule of X and Y."""
+        O = np.array(O, float); c = O.mean(0); d = z if callable(z) else (lambda x, y: z); R = []
+        for f, e in ((1.0, 0.0022), (0.55, th)):
+            for x, y in c + (O - c) * f: R += [np.array(at(x, y, d(x, y))) + N * e, np.array(at(x, y, d(x, y))) - N * e]
+        J(n, hull(R, merge=4), bone, col, m)
+    def tuft(n, x, y, u, v, d, r, bone, col, e=0.0): J(n, T([(x, y, d), ((x + u) / 2 + 2, (y + v) / 2, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 13), bone, col, "fur")
+    def flat(n, L, R, bone, col, f=0.35, m="metal", sg=18):
+        P = [at(*p) for p in L]; S = np.array(C.spline(P, per=14)); V, F = tube(P, [r * Q for r in R], seg=sg, per=9); V = np.array(V); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = (V - S[i]) @ N; J(n, (V - np.outer(o * (1 - f), N), F), bone, col, m)
+    LIM = lambda n, L, R, bone, c=None, sg=26: A(n, T(L, R, sg), bone, *(() if c is None else (c,)))
+    saw = lambda P, w=12, p=20, i=0: w * np.abs(((X(P)[:, i] / p) % 1) * 2 - 1); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); above = lambda y, k=0.0, x0=0.0, soft=1.5: (lambda P: smoothstep(soft, -soft, X(P)[:, 1] - y - k * (X(P)[:, 0] - x0) - saw(P)))
+    H_ = lambda n, P, bone="body", c=MAIN, m=3, s="shell": J(n, hull([np.array(at(*p)) for p in P], merge=m), bone, c, s); kx = float(np.linalg.norm(np.array(at(1, 0, 0)) - np.array(at(0, 0, 0)))); sheet = lambda n, P, th, c, bone="body", z=0.0, s="shell": J(n, slab([(x * kx, (-y) * Q) for x, y in P], np.array(at(0, 0, z)), B.E, UP, th), bone, c, s)
+    def edged(n, P, z, bone="body", c=None, r=None, th=0.012, inset=5):          # a plate with a rim of gold
+        c = c or MAIN; r = r or GOLD; m_ = np.mean(np.array(P, float), 0); sheet(n + "r", P, th, r, bone, z); sheet(n, [tuple(m_ + (np.array(p) - m_) * max(0.2, 1 - inset / max(1, np.linalg.norm(np.array(p) - m_)))) for p in P], th * 1.7, c, bone, z)
+    P1 = [(76, 262, 0.030), (96, 214, 0.030), (140, 182, 0.020), (196, 174, 0.0), (240, 194, -0.010), (262, 236, 0.0)]; P2_ = [(258, 228, 0.0), (260, 280, 0.010), (236, 326, 0.020), (212, 372, 0.030)]; P3 = [(214, 362, 0.030), (196, 404, 0.034), (192, 446, 0.034), (200, 474, 0.030)]; P4 = [(196, 462, 0.030), (222, 498, 0.020), (262, 506, 0.0), (292, 494, -0.020)]; P5 = [(284, 498, -0.016), (330, 470, -0.040), (360, 424, -0.060), (376, 372, -0.074), (368, 330, -0.080)]; P6 = [(370, 336, -0.080), (344, 304, -0.090), (312, 296, -0.096), (290, 316, -0.100), (284, 344, -0.100), (292, 372, -0.100)]
+    LIM("neck", P1, [35, 37, 36, 35, 34, 32], "head"); LIM("blackA", P2_, [31, 32, 32, 31], "body", BLACK); LIM("mid", P3, [34, 36, 36, 33], "body"); LIM("blackB", P4, [32, 32, 31, 29], "body", BLACK); LIM("rear", P5, [31, 29, 27, 24, 21], "body"); LIM("tailc", P6, [21, 19, 16, 13, 9, 1.5], "tail")
+    for i, (x, y, z, dx, dy, r) in enumerate(((204, 172, 0.0, 1, 0.2, 38), (262, 232, 0.0, 0.1, 1, 35), (214, 366, 0.030, -0.4, 1, 37), (198, 468, 0.030, 0.3, 1, 36), (288, 496, -0.018, 1, -0.3, 32), (376, 372, -0.074, 0, 1, 26))): J(f"seam{i}", ring_band(at(x, y, z), unit(*(E * dx - UP * dy)), r * Q, 0.010, thick=0.005), "body" if i else "head", BLACK, "scales")
+    [J(f"spot{i}", ell(at(x, y, z), (10 * Q, 10 * Q, 11 * Q), sub=3), "body", ORANGE) for i, (x, y, z) in enumerate(((270, 298, 0.062), (246, 340, 0.074), (230, 500, 0.074), (262, 508, 0.052), (372, 390, -0.030), (362, 420, -0.014)))]
+    # the head: a wedge between four blades
+    A("skull", ell(at(66, 262, 0.036), (42 * Q, 40 * Q, 40 * Q), sub=5), "head"); LIM("snout", [(62, 272, 0.046), (46, 300, 0.060), (38, 316, 0.064)], [35, 20, 8], "head"); LIM("jaw", [(92, 286, 0.036), (82, 316, 0.050), (66, 334, 0.056)], [20, 15, 7], "head"); b.add("maw", ell(at(66, 310, 0.074), (22 * Q, 26 * Q, 15 * Q), rot=(0, 28, 0), sub=4), MOUTH, "head", carve=True); [J(f"fang{i}", T([(x, y, z), (x - 1, y + v, z)], [4, 0.8], 10), "head", WHITE, "shell") for i, (x, y, z, v) in enumerate(((56, 304, 0.082, 13), (70, 296, 0.086, 10), (74, 326, 0.080, -11)))]
+    edged("hornL", [(52, 268), (30, 236), (26, 180), (22, 96), (40, 150), (42, 180), (62, 232)], 0.078, "head"); edged("hornR", [(66, 252), (92, 200), (124, 156), (182, 106), (158, 160), (120, 208), (92, 256)], -0.004, "head"); edged("chinL", [(48, 296), (30, 318), (28, 356), (40, 402), (54, 352), (62, 328)], 0.072, "head"); edged("chinR", [(98, 252), (166, 256), (150, 300), (104, 346), (62, 400), (72, 348), (96, 320), (106, 296)], 0.010, "head")
+    J("browg", T([(44, 272, 0.082), (52, 288, 0.088), (66, 262, 0.080)], [2.6, 3, 2.6], 8), "head", GOLD); J("crown", T([(58, 226, 0.060), (80, 236, 0.070), (92, 218, 0.054), (84, 200, 0.040)], [3, 3.4, 3.4, 3], 10), "head", GOLD); [J(f"flame{i}", T(L, [2, 5, 1], 10), "head", BLACK) for i, L in enumerate(([(84, 268, 0.074), (102, 244, 0.082), (118, 214, 0.074)], [(92, 272, 0.070), (116, 250, 0.076), (136, 216, 0.064)], [(110, 226, 0.076), (134, 206, 0.066), (166, 194, 0.052)]))]
+    # two whiskers of light
+    def light(n, L, r, c0_, c1_, bone="head"): V, F = tube([at(*p) for p in L], [r * Q] * len(L), seg=10, per=9); V = np.array(V); t = np.clip((X(V)[:, 0] - L[0][0]) / (L[-1][0] - L[0][0]), 0, 1)[:, None]; b.add(n, outward((V, F)), None, bone, tint=srgb(c0_) * (1 - t) + srgb(c1_) * t, fuse=False, surface="skin")
+    light("whiskL", [(30, 84, 0.078), (56, 50, 0.060), (104, 44, 0.030), (150, 72, 0.0), (190, 94, -0.030), (238, 82, -0.050), (282, 50, -0.060)], 4.2, ORANGE, GOLD); light("whiskR", [(184, 98, -0.004), (240, 74, 0.0), (310, 66, 0.0), (352, 92, 0.0), (376, 150, 0.0), (404, 196, 0.0), (440, 212, 0.0), (474, 188, 0.0), (494, 150, 0.0)], 5, ORANGE, GOLD)
+    for i, (x, y, w, h, z) in enumerate(((30, 78, 11, 17, 0.078), (190, 94, 17, 13, -0.004))): H_(f"dia{i}", [(x - w, y, z), (x + w, y, z), (x, y - h, z), (x, y + h, z), (x, y, z + 0.012), (x, y, z - 0.012)], "head", ORANGE)
+    J("dropL", T([(278, 52, -0.060), (288, 48, -0.060), (300, 44, -0.060)], [4, 7, 1], 12), "head", GOLD); J("dropR", T([(490, 156, 0.0), (498, 144, 0.0), (518, 122, 0.0)], [6, 13, 1], 14), "head", GOLD)
+    # the fins of the back, the plates of the coils
+    edged("finA", [(176, 150), (214, 118), (262, 92), (246, 134), (228, 172), (190, 168)], -0.052); edged("finB", [(206, 170), (290, 160), (374, 172), (330, 190), (286, 208), (240, 200)], 0.036); edged("plateA", [(170, 392), (146, 404), (134, 446), (152, 432), (162, 448), (176, 424)], 0.050); edged("plateB", [(216, 388), (240, 402), (252, 474), (232, 448), (216, 452), (208, 420)], 0.066); edged("plateC", [(340, 424), (388, 440), (366, 458), (330, 466)], -0.020); edged("plateD", [(312, 474), (346, 482), (356, 512), (326, 506)], -0.030); edged("plateE", [(290, 454), (268, 448), (280, 474), (300, 480)], -0.052); edged("plateF", [(352, 316), (386, 330), (390, 356), (362, 350)], -0.050)
+    [J(f"branch{i}", T(L, R, 10), "tail", GOLD) for i, (L, R) in enumerate((([(366, 330, -0.080), (392, 344, -0.080), (420, 322, -0.080), (456, 296, -0.080)], [6, 6, 4.5, 0.9]), ([(372, 352, -0.080), (410, 354, -0.076), (450, 318, -0.074), (478, 288, -0.074)], [6, 6, 4.5, 0.9]), ([(330, 296, -0.090), (324, 284, -0.090), (316, 274, -0.090)], [6, 4, 0.9])))]
+    # a mane of flame and the ribbon of rings
+    for i, (x, y, u_, v, r) in enumerate(((168, 212, 150, 250, 13), (170, 236, 154, 282, 14), (164, 262, 146, 312, 13), (182, 224, 196, 268, 12), (176, 252, 184, 292, 11))): tuft(f"mane{i}", x, y, u_, v, 0.066 + 0.004 * i, r, "head", ORANGE)
+    light("ribA", [(162, 216, 0.066), (196, 200, 0.066), (236, 206, 0.062), (272, 236, 0.056), (284, 250, 0.056)], 5, ORANGE, ORANGE, "body"); light("ribB", [(286, 300, 0.056), (272, 340, 0.056), (276, 384, 0.056), (298, 412, 0.050)], 4.4, GOLD, GOLD, "body"); light("ribC", [(350, 414, 0.030), (380, 398, 0.020), (398, 372, 0.010)], 4, GOLD, GOLD, "body"); light("ribD", [(412, 344, 0.0), (424, 316, -0.010), (440, 302, -0.016)], 3.6, GOLD, GOLD, "tail"); light("ribE", [(456, 298, -0.020), (490, 292, -0.024), (526, 300, -0.024)], 3.4, ORANGE, GOLD, "tail"); light("ribF", [(166, 300, 0.060), (156, 340, 0.060), (166, 366, 0.060)], 3.4, ORANGE, GOLD, "head")
+    for i, (x, y, z, r, bone) in enumerate(((288, 250, 0.056, 15, "body"), (294, 288, 0.056, 14, "body"), (308, 416, 0.048, 13, "body"), (338, 416, 0.036, 13, "body"), (402, 366, 0.010, 8, "tail"), (408, 350, 0.004, 8, "tail"), (444, 303, -0.016, 7, "tail"), (453, 300, -0.018, 7, "tail"), (168, 372, 0.060, 7, "head"))): J(f"hoop{i}", tube([np.array(at(x + r * math.cos(t), y + r * math.sin(t), z)) for t in np.linspace(0, 2 * math.pi, 25)], [r * 0.30 * Q] * 25, seg=10, per=1), bone, GOLD if i % 2 else ORANGE)
+    for n, x, y, z, r, bone in (("starT", 532, 300, -0.024, 22, "tail"), ("starB", 316, 222, 0.010, 15, "body")): J(n, hull([np.array(at(x + r * w * math.cos(t), y + r * w * math.sin(t), z)) for i, t in enumerate(np.linspace(0, 2 * math.pi, 9)[:-1]) for w in ((1.0 if i % 2 == 0 else 0.42),)] + [np.array(at(x, y, z + e)) for e in (0.010, -0.010)], merge=1), bone, MAIN, "shell")
+    LIM("armR", [(244, 208, 0.040), (238, 250, 0.066), (206, 280, 0.084), (192, 306, 0.090)], [17, 13, 11, 13], "armR"); LIM("armL", [(206, 194, -0.046), (180, 230, -0.060), (170, 256, -0.060)], [15, 11, 10], "armL"); [J(f"claw{i}", T([(192, 306, 0.092), (184 + 10 * i, 322, 0.102), (180 + 10 * i, 336, 0.102)], [9, 7, 0.9], 12), "armR", BLACK, "shell") for i in range(3)]
+    b.paint(lambda P: 0.45 * smoothstep(0.2, 0.9, np.clip((X(P)[:, 1] - 180) / 40, 0, 1)) * (X(P)[:, 0] < 240), GREENDK, on=["neck"]); b.build(voxel=0.0066, smooth=4, band=0.003, wband=0.034)
+    EYE = [(-1.0, -0.4), (-0.4, 0.1), (0.4, 0.5), (1.0, 0.7), (0.8, -0.1), (0.2, -0.6), (-0.5, -0.7)]
+    def look(u_, v):
+        c = np.tile(srgb(GOLD), (len(u_), 1)); c[np.hypot((u_ + 0.05) / 0.26, (v + 0.02) / 0.6) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(72, 272, 0.036), N * 0.95 - E * 0.1 + UP * 0.05), (at(60, 272, 0.036), -N * 0.90 - E * 0.42)], (0.020, 0.0145), EYE, look, GREENLT, rimwide=1.22, cut=(0.12, 0.35), shut=1.0, lw=0.26); k.export(out)
 
 
 if __name__ == "__main__":
-    rayquaza_mega(*args())
+    rayquazamega(*args())
