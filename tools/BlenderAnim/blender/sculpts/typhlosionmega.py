@@ -12,7 +12,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, blade, hull, srgb, inside, smoothstep, unit, polygon, args, sibling, axes
 
 cq = sibling("cyndaquil")
-ql = sibling("quilava")
+ql = sibling("quilava_first")
 
 GREY, ASH, CREAM = "#929096", "#5E5E68", "#F5E09A"
 ROCK, ROCK2 = "#3A363C", "#4E484E"

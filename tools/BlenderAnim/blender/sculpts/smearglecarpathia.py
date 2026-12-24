@@ -18,7 +18,7 @@ OCHRE, OCHRE_DEEP = "#D8963A", "#B87428"
 BLUE, GOLD = "#1F3C9C", "#DB9E1E"
 SHIRT = "#FBF4E4"
 
-m = sibling("smeargle")
+m = sibling("smeargle_first")
 m.CREAM, m.CAP, m.BROWN, m.GREEN = CREAM, CAP, OCHRE, BLUE
 m.CB, m.CC = srgb(OCHRE), srgb(CREAM)
 

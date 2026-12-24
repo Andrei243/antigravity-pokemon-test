@@ -14,7 +14,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, blade, hull, srgb, inside, smoothstep, unit, polygon, outward, args, sibling
 
 cq = sibling("cyndaquil")
-ql = sibling("quilava")
+ql = sibling("quilava_first")
 INDIGO, CREAM = "#352E62", "#F4E6A4"
 VIOLET, VCORE = "#B65AD8", "#E8344E"
 GLOW_VIOLET, GLOW_VCORE = "#C060E8", "#FF3C58"

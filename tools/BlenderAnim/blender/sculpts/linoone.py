@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, tri, unit, eye_look, polygon, args, sibling
 
-z_ = sibling("zigzagoon")
+z_ = sibling("zigzagoon_first")
 
 CREAM, BROWN, NOSE, CLAW = "#E8DFD4", "#8E7462", "#2A2626", z_.CLAW
 IRIS, PUPIL, WHITE, INK = "#3AA8E0", "#10202C", "#F6F4F0", "#2A2220"

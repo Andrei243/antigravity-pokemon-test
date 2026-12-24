@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import (Kit, ell, tube, hull, slab, lathe, srgb, inside, smoothstep, unit, eye_look, args, sibling)
 
-el = sibling("electrike")             # poly_mask: a polygon painted with a crisp edge
+el = sibling("electrike_first")             # poly_mask: a polygon painted with a crisp edge
 
 # --- the line's colours -------------------------------------------------------------------------------------------
 GREY, WHITE, MANE = "#55575E", "#F4F4F2", "#E9EAEE"

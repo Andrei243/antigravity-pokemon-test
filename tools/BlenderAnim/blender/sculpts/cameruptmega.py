@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, lathe, srgb, inside, unit, polygon, tri, sibling, args
 
-cm = sibling("camerupt")
+cm = sibling("camerupt_first")
 nm = cm.nm
 on_ell, normal_on, oriented, spike = nm.on_ell, nm.normal_on, nm.oriented, nm.spike
 

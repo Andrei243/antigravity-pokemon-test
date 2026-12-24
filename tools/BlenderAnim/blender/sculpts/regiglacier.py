@@ -14,7 +14,7 @@ from mathutils.bvhtree import BVHTree
 from sculptkit import Kit, ell, tube, hull, lathe, unit, spread, sibling, args
 
 m = sibling("regimonolith")
-crystal = sibling("regice").crystal
+crystal = sibling("regice_first").crystal
 block, boulder = m.block, m.boulder
 
 ICE = ("#A6E2EC", "#69B8D4", "#3882B0")

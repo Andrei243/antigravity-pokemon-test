@@ -13,8 +13,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, hull, srgb, inside, unit, eye_look, polygon, boxy, sibling, args
 
-e = sibling("electrike")
-mn = sibling("manectric")
+e = sibling("electrike_first")
+mn = sibling("manectric_first")
 spike, almond, poly_mask = e.spike, e.almond, e.poly_mask
 
 BLUE, YELLOW, NAVY = mn.BLUE, mn.YELLOW, mn.NAVY

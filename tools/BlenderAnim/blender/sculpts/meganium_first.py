@@ -15,7 +15,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, hull, sheet, srgb, unit, args, outward, sibling
 
 c = sibling("chikorita")
-bl = sibling("bayleef")
+bl = sibling("bayleef_first")
 
 GREEN = "#A6D873"
 PINK, PETALWHITE, YELLOW = "#EF6A8E", "#FBF2F4", "#F4CF3C"

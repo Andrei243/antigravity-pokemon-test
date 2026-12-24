@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, unit, args, hull, slab, lathe, outward, polygon, sibling
 
-b = sibling("beldum")
+b = sibling("beldum_first")
 STEEL, SHADE, DEEP, JOINT, CLAW = b.STEEL, b.SHADE, b.DEEP, b.JOINT, b.CLAW
 
 

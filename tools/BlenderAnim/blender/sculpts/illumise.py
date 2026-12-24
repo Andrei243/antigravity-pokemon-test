@@ -1,7 +1,7 @@
 # Illumise sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/illumise.py -- <the export's Illumise.glb> <out.glb>
 #
-# Volbeat's counterpart, built with volbeat.py's makes (sibling("volbeat")): its wings, arms, pointed legs and roll.
+# Volbeat's counterpart, built with volbeat.py's makes (sibling("volbeat_first")): its wings, arms, pointed legs and roll.
 # From the references: a round light blue face in a lavender hood that runs over the top of the head from cheek to
 # cheek and rolls up into a big curl at each cheek; two yellow antennae, long pointed spindles rising in a V; large
 # eyes, white with a big blue iris and a dark pupil, a dark lid line along the top; a small smile. A dark grey dress
@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, unit, eye_look, polygon, outward, args, sibling
 
-v = sibling("volbeat")
+v = sibling("volbeat_first")
 DRESS, INK = "#3E3E4A", "#1E2030"
 FACE = "#6CC0EE"
 PANEL, PANEL_LINE = "#78C8F0", "#3A84BC"

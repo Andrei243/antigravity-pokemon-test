@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, srgb, inside, unit, boxy, tri, eye_look, args, sibling
 
-E = sibling("exploud")
+E = sibling("exploud_first")
 WC = sibling("whismurcarpathia")
 
 WOOL, WOOL_DEEP = WC.WOOL, WC.WOOL_DEEP

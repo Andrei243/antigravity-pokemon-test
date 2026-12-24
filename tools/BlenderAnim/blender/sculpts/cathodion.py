@@ -16,7 +16,7 @@ gl = sibling("glacirune")
 Bird, ramp = gl.Bird, gl.ramp
 cutout, caster = sibling("totemsight").cutout, sibling("cerberhound").caster
 steady, lay_eyes = sibling("tripluma").steady, sibling("pincerex").lay_eyes
-lick, poly_mask = sibling("kirinine").lick, sibling("electrike").poly_mask
+lick, poly_mask = sibling("kirinine").lick, sibling("electrike_first").poly_mask
 
 BLUE, DEEP, CREAM, CYAN = "#1D84F2", "#1F5DBE", "#F9E8C4", "#62F2FC"
 NAVY, LINE, METAL = "#14245A", "#4A3A54", "#9FB6C6"

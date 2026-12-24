@@ -14,7 +14,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, hull, lathe, ring_band, srgb, inside, unit, tri, eye_look, args, sibling
 
 lt = sibling("lotad")
-lb = sibling("lombre")
+lb = sibling("lombre_first")
 
 YELLOW, GREEN, BROWN = "#F2DE78", "#8CCB52", "#9A7656"
 BILL, MOUTH, KNOB, KNOB_BAND, STRAW = "#F29A4A", "#E87A86", "#8C6648", "#6E4C36", "#E2C77E"
