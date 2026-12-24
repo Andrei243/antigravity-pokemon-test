@@ -1,192 +1,42 @@
-# Meloetta (Aria Forme) sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Meloetta sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/meloetta.py -- <the export's Meloetta.glb> <out.glb>
-#
-# From the references: a little floating sprite. A big round white head with large pale teal eyes, a dark teal pupil
-# and a glint; a small open mouth; a teal gem at the front of a pale green cap of hair over the crown. A dark grey
-# headset: two leaf-shaped prongs standing up from the top of the head, and on the viewer's left (-X) a line down
-# the side of the head ending in a curl with a bulb by the cheek, like a treble clef. From the back of the crown on
-# the viewer's right (+X) a long broad ribbon of pale green hair falls in waves nearly to the ground, lined like a
-# stave with teal notes on it. A thin dark neck, a little pale green chest, a dark grey teardrop of a dress; thin
-# dark grey arms with round paddle hands, carried forward and down (the art flings them up); thin white legs to
-# points under the dress. (The pictures overrule the old C# sculpt, whose arms were white; and its hair a tube.)
-# Bones: root, body (0, 0, 0.2), arm{s} (0.03, 0, 0.26), head (0, -0.005, 0.26), leg{s} (0.02, 0, 0.15).
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): a singer in mid-step. A round
+# white face, blue-eyed, with a jewel on its brow, too large for so slight a dancer; the hair falls from a cap past the feet in
+# one long wave, and it is sheet music, with staves drawn down it, bars across and blue notes on them. The arms are
+# stalks that end in paddles, the body a dark drop that runs out to a point, the white legs bent in the dance.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, sheet, outward, srgb, inside, smoothstep, unit, eye_look, args)
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-WHITE, GREY, GREEN, STAVE, NOTE = "#F4F5F8", "#5E5658", "#C3E6A4", "#7DAE6E", "#58BCD6"
-IRIS, PUPIL, GLINT, MOUTHC, TONGUE = "#8ED8E6", "#2C7A92", "#FFFFFF", "#7A2A34", "#E0707A"
-
-H = np.array([0.0, -0.01, 0.33])
-HR = np.array([0.061, 0.055, 0.057])
-
-
-def body(k):
-    k.add("neck", tube([(0, 0.0, 0.29), (0, 0.0, 0.255)], [0.011, 0.011]), GREY, "head")
-    k.add("chest", ell((0, 0.0, 0.243), (0.027, 0.022, 0.018)), GREEN, "body")
-
-    def drop(V):
-        V = V.copy()
-        t = np.clip((V[:, 2] + 1) / 2, 0, 1)
-        s = 0.12 + 0.88 * t ** 0.75 * (1.15 - 0.15 * t)
-        V[:, 0] *= s; V[:, 1] *= s
-        return V
-    k.add("dress", ell((0, 0.002, 0.175), (0.041, 0.033, 0.072), deform=drop), GREY, "body")
-    for s, side in ((1, "R"), (-1, "L")):
-        k.add(f"leg{side}", tube([(0.017 * s, 0.004, 0.16), (0.024 * s, -0.002, 0.09), (0.022 * s, -0.01, 0.02),
-                                  (0.02 * s, -0.012, 0.009)], [0.013, 0.0115, 0.0085, 0.0075]), WHITE, f"leg{side}")
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, across, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.across, nf.sharp
+FACE, FACEDK, HAIR, HAIRDK, HAIRLT, DARK, DARKDK, DARKLT, STAVE, BLUE, BLUELT, MOUTH, TONGUE, LEG, INK = "#F8F8F8", "#C6CCD0", "#C2E294", "#94BC64", "#DDF4B8", "#786A66", "#4C4240", "#978884", "#6E8A50", "#5CC0E4", "#A4E4F8", "#7C2430", "#D8605C", "#F2F4F6", "#1C1A1C"
+q = 0.00109
+LOCK = [(283, 104), (300, 88), (325, 112), (338, 145), (342, 185), (340, 212), (346, 232), (368, 254), (380, 284), (380, 314), (370, 344), (350, 369), (337, 390), (331, 412), (332, 428), (338, 443), (300, 448), (267, 453), (262, 430), (262, 405), (270, 380), (285, 360), (300, 335), (308, 315), (308, 295), (303, 270), (290, 235), (283, 215), (281, 160)]
 
 
-def head(k):
-    k.add("head", ell(H, HR), WHITE, "head")
-    k.add("face", ell(H + (0, -0.012, -0.006), (0.054, 0.046, 0.051)), WHITE, "head")
-
-    def cap(P):
-        thr = H[2] + 0.024 - 0.55 * (P[:, 1] - H[1])
-        return inside(thr - P[:, 2], 0.0015) * inside(0.29 - P[:, 2], 0.002)
-    k.paint(cap, GREEN)
-
-
-def arms(k):
-    for s, side in ((1, "R"), (-1, "L")):
-        pts = [(0.024 * s, 0.0, 0.262), (0.058 * s, -0.012, 0.238), (0.072 * s, -0.03, 0.208)]
-        k.add(f"arm{side}", outward(tube(pts, [0.009, 0.0085, 0.008])), GREY, f"arm{side}", fuse=False,
-              surface="cloth")
-        k.add(f"hand{side}", ell((0.08 * s, -0.04, 0.19), (0.017, 0.009, 0.021), rot=(-15, 18 * s, 0)), GREY,
-              f"arm{side}", fuse=False, surface="cloth")
-
-
-def headset(k):
-    for s in (1, -1):
-        pts = [(0.018 * s, 0.006, 0.374), (0.025 * s, 0.008, 0.396), (0.031 * s, 0.01, 0.416), (0.035 * s, 0.011, 0.431)]
-        k.add(f"prong{'R' if s > 0 else 'L'}", outward(blade(pts, [0.007, 0.014, 0.0125, 0.005], (0, 1, 0), 0.42)),
-              GREY, "head", fuse=False, surface="plastic")
-    # the clef on -X: down the side of the head, curling out by the cheek into a bulb
-    pts = [(-0.034, 0.004, 0.368), (-0.056, -0.004, 0.345), (-0.064, -0.01, 0.315), (-0.07, -0.016, 0.292),
-           (-0.083, -0.018, 0.284), (-0.092, -0.017, 0.296), (-0.086, -0.016, 0.307)]
-    k.add("clef", outward(tube(pts, [0.0075] * 6 + [0.007])), GREY, "head", fuse=False, surface="plastic")
-    k.add("bulb", ell((-0.078, -0.017, 0.304), (0.0105, 0.0095, 0.0105)), GREY, "head", fuse=False, surface="plastic")
-
-
-# --- the ribbon of hair: a centre line from the back of the crown on +X, waving down to near the ground
-LINE = np.array([(0.012, 0.036, 0.376), (0.054, 0.048, 0.358), (0.08, 0.052, 0.31), (0.097, 0.05, 0.255),
-                 (0.088, 0.058, 0.195), (0.106, 0.055, 0.135), (0.096, 0.066, 0.078), (0.104, 0.066, 0.03)])
-FACING = unit(0.42, -1, 0)
-
-
-def _curve(n=200):
-    p = LINE
-    ext = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
-    out = []
-    for i in range(len(p) - 1):
-        p0, p1, p2, p3 = ext[i:i + 4]
-        for t in np.linspace(0, 1, 30, endpoint=False):
-            out.append(0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
-                              + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
-    out.append(p[-1])
-    out = np.array(out)
-    arc = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(out, axis=0), axis=1))])
-    s = np.linspace(0, arc[-1], n)
-    P = np.stack([np.interp(s, arc, out[:, j]) for j in range(3)], axis=1)
-    T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
-    A = np.cross(FACING, T); A /= np.linalg.norm(A, axis=1, keepdims=True)
-    return P, T, A
-
-
-_P, _T, _A = _curve()
-
-
-def half_width(u):
-    return 0.024 + 0.022 * smoothstep(0.0, 0.2, u) - 0.008 * smoothstep(0.8, 1.0, u)
-
-
-def frame(u, v):
-    """The ribbon's point at u along (0..1) and v across (0..1), its tangent, across and normal."""
-    i = np.clip(np.round(np.asarray(u) * (len(_P) - 1)).astype(int), 0, len(_P) - 1)
-    p = _P[i] + _A[i] * ((np.asarray(v) - 0.5) * 2 * half_width(np.asarray(u)))[..., None]
-    return p, _T[i], _A[i]
-
-
-def at_range(u0, u1, v0, v1):
-    def at(u, v):
-        uu = u0 + (u1 - u0) * u
-        vv = v0 + (v1 - v0) * v
-        return frame(uu, vv)[0]
-    return at
-
-
-def hair(k):
-    k.add("hair", outward(sheet(at_range(0.0, 1.0, 0.0, 1.0), 120, 12, 0.009)), GREEN, "head", fuse=False,
-          surface="hair")
-    for i, v in enumerate((0.33, 0.67)):
-        k.add(f"stave{i}", outward(sheet(at_range(0.06, 0.97, v - 0.055, v + 0.055), 110, 3, 0.0125)), STAVE, "head",
-              fuse=False, surface="hair")
-    for i, u in enumerate((0.36, 0.7)):
-        k.add(f"bar{i}", outward(sheet(at_range(u - 0.006, u + 0.006, 0.04, 0.96), 3, 12, 0.0125)), STAVE, "head",
-              fuse=False, surface="hair")
-    V0, F0 = ell((0, 0, 0), (1, 1, 1), sub=3)
-    for i, (u, v) in enumerate(((0.22, 0.5), (0.46, 0.22), (0.6, 0.72), (0.84, 0.42))):
-        p, t, a = frame(u, v)
-        n = np.cross(t, a)
-        M = np.stack([a * 0.0125, t * 0.0155, n * 0.0075], axis=0)
-        k.add(f"note{i}", outward((V0 @ M + p, F0)), NOTE, "head", fuse=False, surface="hair")
-
-
-# --- the face: large pale teal eyes, a small open mouth, the gem at the front of the cap
-CI, CP, CG, CW, CM, CT = (srgb(c) for c in (IRIS, PUPIL, GLINT, WHITE, MOUTHC, TONGUE))
-OUTL = srgb("#3A3E48")
-
-
-def eye_open(u, v):
-    c = np.tile(CI, (len(u), 1))
-    o = u * u + v * v
-    c[o > 0.86] = OUTL
-    c[((u + 0.02) / 0.46) ** 2 + ((v + 0.06) / 0.52) ** 2 < 1] = CP
-    c[((u - 0.2) / 0.22) ** 2 + ((v - 0.3) / 0.24) ** 2 < 1] = CG
-    return c
-
-
-def on_head(d, c=H, r=HR):
-    d = unit(*d)
-    p = c + d / math.sqrt(((d / r) ** 2).sum())
-    n = (p - c) / r ** 2
-    return p, n / np.linalg.norm(n)
-
-
-def marks(k):
-    p, n = on_head((0, -0.72, -0.62))
-    def mouth(u, v):
-        c = np.tile(CM, (len(u), 1))
-        c[((u) / 0.6) ** 2 + ((v + 0.45) / 0.45) ** 2 < 1] = CT
-        return c
-    k.decal(p, n, (0.0075, 0.0095), mouth, eps=0.0015, rings=10, segs=36)
-    p, n = on_head((0, -0.72, 0.66))
-    def gem(u, v):
-        c = np.tile(srgb(NOTE), (len(u), 1))
-        c[((u + 0.25) / 0.3) ** 2 + ((v - 0.3) / 0.3) ** 2 < 1] = CW
-        c[u * u + v * v > 0.82] = srgb("#2E7A92")
-        return c
-    k.decal(p, n, (0.011, 0.0085), gem, eps=0.002, rings=12, segs=40)
-
-
-def eyes(state):
-    look = eye_look(state, eye_open, CW, OUTL, line=0.16)
-    for side in (1, -1):
-        p, n = on_head((side * 0.44, -0.86, -0.02))
-        col = look if side == 1 else (lambda a, b, f=look: f(-a, b))
-        k.decal(p, n, (0.018, 0.0225), col, eps=0.002, rings=20, segs=56)
+def meloetta(src, out):
+    k = Kit(src, coat="skin"); b = lx.Beast(k); V = Low(b, q, 250, 446, slope=-0.18)
+    V.lump("face", "head", 235, 151, 10, (50, 60, 52), FACE, 0, sub=5, fuse=True); face = b.skin(0.0046, 4)
+    V.flesh("trunk", "body", [(253, 214, 0, 7), (250, 228, 0, 9), (246, 242, 0, 14), (241, 262, 0, 20), (232, 290, 0, 28), (230, 318, 0, 29), (233, 348, 0, 21), (239, 372, 0, 11), (251, 393, 0, 2)], DARK, seg=24)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; b.paint(lambda P: 0.5 * smoothstep(0, -26, D(P)), DARKDK, on=["trunk"]); b.paint(lambda P: 0.6 * np.exp(-(((np.stack(V.pic(P), 1) - (222, 296)) / (9, 30)) ** 2).sum(1)) * (D(P) > 0), DARKLT, on=["trunk"]); up, lo = (lambda P: Y(P) - np.interp(X(P), [225, 242, 258], [234, 237, 243])), (lambda P: Y(P) - np.interp(X(P), [220, 236, 256], [256, 258, 268])); b.paint(lambda P: smoothstep(-1.4, 1.4, up(P)) * smoothstep(1.4, -1.4, lo(P)), HAIR, on=["trunk"]); b.paint(lambda P: 0.55 * smoothstep(180, 214, Y(P)), FACEDK, on=["face"]); b.paint(lambda P: 0.4 * smoothstep(20, -30, D(P)), FACEDK, on=["face"])
+    V.flesh("legL", "legL", [(216, 298, 8, 15), (184, 298, 14, 11), (148, 294, 18, 7.5), (143, 299, 18, 6.5), (152, 320, 16, 6), (166, 346, 14, 1.6)], LEG, seg=16); V.flesh("legR", "legR", [(222, 322, 10, 17), (194, 326, 18, 13), (172, 352, 22, 9), (152, 379, 24, 5.5), (133, 404, 24, 1.4)], LEG, seg=16)
+    V.lump("bun", "head", 192, 160, -22, (16, 30, 24), DARK, 0, sub=3, surface="skin"); V.lump("collar", "head", 250, 190, -10, (38, 26, 38), DARK, 0, sub=4, surface="skin"); V.roll("curl", "head", [(196, 180, -6, 5), (194, 194, 2, 4), (186, 204, 6, 4)], DARK, seg=10, surface="skin"); V.lump("curlb", "head", 178, 207, 8, (11, 10.5, 10.5), DARK, 0, sub=3, surface="skin")
+    V.roll("armR", "armR", [(253, 224, 6, 4), (270, 223, 12, 3.6), (287, 220, 18, 3.6), (304, 208, 24, 3.6), (320, 196, 28, 4.4)], DARK, seg=10, surface="skin"); V.lump("handR", "armR", 346, 184, 32, (31, 16.5, 15), DARK, -12, sub=4, surface="skin"); V.roll("armL", "armL", [(248, 230, -4, 4), (228, 262, 18, 3.6), (213, 273, 28, 3.8), (200, 260, 34, 4.2)], DARK, seg=10, surface="skin"); V.lump("handL", "armL", 209, 239, 38, (17, 23, 14), DARK, 28, sub=4, surface="skin")
+    V.lump("cap", "head", 265, 142, -20, (69, 64, 54), HAIR, 0, sub=5, surface="fur"); L = lambda n, P, c, f=0.45: V.leaf(n, "head", P, c, f, seg=14)
+    L("earL", [(210, 124, 4, 8), (197, 100, 4, 15), (184, 76, 2, 10), (179, 58, 0, 0.9)], DARK); L("earR", [(222, 100, -12, 9), (230, 82, -14, 14), (238, 68, -14, 9), (241, 59, -14, 0.9)], DARK); V.lump("gem", "head", 219, 113, 50, (9, 13, 5), BLUE, 20, sub=3, surface="shell")
+    sway = lambda X, Y: -10 - 0.30 * (np.asarray(X, float) - 283) - 0.05 * (np.asarray(Y, float) - 100) + 9 * np.sin((np.asarray(Y, float) - 100) / 58.0)
+    look = lambda X, Y: srgb(HAIR) + (srgb(HAIRLT) - srgb(HAIR)) * (0.8 * np.exp(-((np.asarray(X) - np.interp(Y, [100, 215, 300, 380, 450], [292, 292, 316, 280, 276])) / 14) ** 2))[:, None]
+    V.sail("lock", "head", LOCK, look, sway, 6, fine=9, smooth=2, surface="fur"); hair, cap = V.tree("lock"), V.tree("cap")
+    SC = [((272, 84), (296, 98), (309, 120), (311, 145), (309, 172)), ((300, 94), (318, 116), (324, 140), (324, 165), (318, 190)), ((276, 100), (300, 100), (320, 112))]
+    ST = [((307, 214), (316, 240), (332, 280), (334, 300), (330, 320), (312, 350), (289, 380), (282, 410), (283, 432), (289, 447)), ((326, 212), (333, 225), (350, 255), (357, 290), (355, 320), (340, 350), (314, 385), (304, 410), (304, 428), (311, 443)), ((352, 246), (360, 254), (372, 278), (373, 310), (366, 337), (345, 365), (326, 393), (321, 420), (328, 440)), ((286, 213), (312, 212), (330, 216)), ((308, 316), (340, 321), (376, 327)), ((264, 400), (300, 393), (332, 399))]; NC = [oval(310, 138, 7.5, 12, -12)]; NT = [oval(326, 260, 8, 12, -28), oval(372, 296, 4.5, 13, 0), oval(330, 361, 15, 6, -45), oval(291, 420, 6.5, 11, 8)]
+    for e, d, o in ((0, 90, None), (1, 0, -V.N)):
+        V.marks(f"stave{e}", "head", hair, [(line(*P, w=1.1), STAVE) for P in ST], d=d, lift=0.8, fine=9, out=o); V.marks(f"stavec{e}", "head", cap, [(line(*P, w=1.1), STAVE) for P in SC], d=d, lift=0.8, fine=9, out=o); V.marks(f"notec{e}", "head", cap, [(O_, BLUE) for O_ in NC], d=d, lift=1.8, fine=6, out=o); V.marks(f"note{e}", "head", hair, [(O_, BLUE) for O_ in NT], d=d, lift=1.8, fine=6, out=o)
+    M = lambda n, P, l=0.9: V.marks(n, "head", face, P, d=150, lift=l, fine=5); M("band", [(line((194, 126), (207, 117), (222, 112), (252, 107), (274, 110), w=1.0), "#7A7C80")], 0.7); M("maw", [([(223, 172), (230, 171), (234, 178), (235, 186), (231, 189), (226, 184)], MOUTH)]); M("tongue", [([(227, 183), (231, 180), (234, 184), (232, 188), (229, 187)], TONGUE)], 1.8); M("lash", [(line((237, 128), (247, 121), (262, 119), (272, 121), (274, 130), w=1.5), INK), (line((189, 146), (194, 139), (200, 138), (205, 142), w=1.3), INK)])
+    b.build(voxel=0.0058, smooth=4, band=0.003, wband=0.025)
+    hy.gaze(b, face, eyes_at(V, face, ((250, 141, 0.30), (199, 157, -0.72))), (14.5 * q, 19.5 * q), so.oval(1.0, 1.0), [(None, BLUE, None), (so.oval(0.36, 0.34, (-0.20, 0.44)), "#FFFFFF", None), (so.oval(0.60, 0.26, (0.0, -0.60)), BLUELT, None)], "#2C4650", brow=(0.05, 0.6), rim=1.07, line=0.26, fine=0.0072, base=0.0012, shut=INK)
+    k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    k = Kit(src, coat="fur")
-    body(k)
-    head(k)
-    arms(k)
-    headset(k)
-    hair(k)
-    marks(k)
-    k.build(voxel=0.004, smooth=3, band=0.006)
-    k.eye_states(eyes)
-    k.export(out)
+    meloetta(*args())
