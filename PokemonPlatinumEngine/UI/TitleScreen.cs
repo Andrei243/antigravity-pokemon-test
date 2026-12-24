@@ -136,7 +136,7 @@ public sealed class TitleScreen
     /// How long the title waits for a button before it plays its opening again (plan 09 · L4), as Platinum's title
     /// returns to its film: the fly-over shots and the reveal, never the notice.
     /// </summary>
-    public const float IdleTime = 30f;
+    public const float IdleTime = 96f;
 
     internal static readonly (string Map, Vector2 From, Vector2 To, float Hour)[] Segments =
     {
