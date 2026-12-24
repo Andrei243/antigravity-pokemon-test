@@ -1,183 +1,50 @@
 # Naganadel sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/naganadel.py -- <the export's Naganadel.glb> <out.glb>
+# From its 3D picture, laid out in its pixels, read in a mirror so that it lies as its bones do, on the plane the game's front camera sees
+# (skeledirge.py's Low): a wasp whose sting is the engine of it. The great violet abdomen, ringed with magenta, trails its white
+# needle as long as the rest, with two lesser ones beside; out of the front of it climbs a thin arched neck to a small horned dragon's head,
+# the second face, visored in cyan; small clawed arms, spurs at the shoulder, and ragged wings with a magenta star in each web.
 #
-# Poipole grown (sibling("poipole")): its purple, magenta and pale lavender, its pale needles and its angular cyan
-# eyes. From the references: a purple wasp of a dragon in flight. Its largest mass is a great purple abdomen lying
-# behind, an egg with a magenta socket at its rear end from which a long pale lavender stinger runs back and down to
-# a dark hollow tip; a pale needle with a dark tip on each side of the abdomen. From the abdomen's front a thin purple
-# body rises in an S to a small dragon's head carried forward: a pointed snout, a magenta jaw, cyan visor eyes and a
-# crest of three purple blades swept back, tipped magenta. Two great pale needles stand out from the shoulders; small
-# thin arms end in magenta pincers. Two great purple wings, broad at the root, scalloped and hanging to a long point at
-# their outer foot, a magenta streak along the top and magenta four-point stars on them, a few purple spines along the
-# top edge. Here the wings are a mirror pair raised in a V with their faces to the game's cameras, the stinger straight
-# back (the art turns the whole beast).
-# Skeleton: body (0, 0, 0.174), wings (+-0.02, -0.09, 0.294), arms (+-0.03, -0.12, 0.264), head (0, -0.12, 0.304).
+# The picture shows it from behind its sting; here the head looks the way it flies, which is the way its bones face.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, lathe, srgb, inside, unit, eye_look, polygon, args, sibling
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-pp = sibling("poipole")
-PURPLE, MAGENTA, NEEDLE, CYAN, INK = pp.PURPLE, pp.MAGENTA, pp.NEEDLE, pp.CYAN, pp.INK
-TIP = "#2A2034"
-VOXEL = 0.0045
-
-AB_C = np.array([0.0, 0.085, 0.185])       # the abdomen, the largest mass
-AB_R = np.array([0.098, 0.145, 0.098])
-ST_DIR = unit(0, 1, -0.28)                  # the stinger: back and a little down
-ST_BASE = AB_C + ST_DIR * 0.13
-HC = np.array([0.0, -0.155, 0.342])          # the head, carried forward of its joint
-HR = np.array([0.046, 0.064, 0.043])
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, across, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.across, nf.sharp
+from sculptkit import spline
+VIO, VIODK, VIOLT, DEEP, DEEPDK, PINKM, PINKDK, PINKLT, BONE, BONEDK, CYAN, INK = "#9A6CDC", "#6A42AC", "#BE98F4", "#5A28A8", "#3A1678", "#E83CB0", "#A41E7C", "#F884D0", "#EFE4F2", "#BCA8C8", "#7CF0F4", "#161020"
+q = 0.00150
 
 
-def spike(base, d, length, w, thick, up=(0, 0, 1)):
-    """A solid spike or blade: a kite at its root, a point at its tip (a flat-faced hull)."""
-    d = unit(*d)
-    a = np.cross(d, up); a = a / np.linalg.norm(a) if np.linalg.norm(a) > 1e-3 else np.array([1.0, 0, 0])
-    b = np.cross(a, d)
-    base = np.array(base, float)
-    pts = [base + a * w, base - a * w, base + b * thick, base - b * thick, base - d * 0.01,
-           base + d * length * 0.55 + a * w * 0.45, base + d * length * 0.55 - a * w * 0.45, base + d * length]
-    return hull(pts)
-
-
-def tipped_needle(k, name, base, d, length, r, bone, mirror=False):
-    """A pale needle (Poipole's) ending in a dark hollow tip."""
-    d = unit(*d)
-    base = np.array(base, float)
-    k.add(name, lathe(base - d * 0.01, d, [(0, 0), (r, 0), (r * 0.92, length * 0.4), (r * 0.6, length * 0.85),
-                                          (0.0, length * 0.86)]), NEEDLE, bone, fuse=False, mirror=mirror,
-          surface="shell")
-    k.add(name + "tip", lathe(base + d * length * 0.8, d, [(0, 0), (r * 0.66, 0), (r * 0.5, length * 0.12),
-                                                          (0.0, length * 0.2)]), TIP, bone, fuse=False, mirror=mirror,
-          surface="shell")
-
-
-def abdomen(k):
-    k.add("abdomen", ell(AB_C, AB_R, sub=5), PURPLE, "body")
-    # the magenta socket at the rear, where the stinger leaves
-    k.add("socket", ell(AB_C + ST_DIR * 0.118, (0.06, 0.04, 0.06), rot=(-16, 0, 0)), MAGENTA, "body")
-    k.paint(lambda P: inside(np.abs((P - AB_C) @ ST_DIR - 0.096) - 0.012, 0.002), MAGENTA, on=["abdomen"])
-    k.add("stinger", lathe(ST_BASE, ST_DIR, [(0, 0), (0.036, 0), (0.03, 0.05), (0.022, 0.2), (0.012, 0.31),
-                                             (0.0, 0.312)]), NEEDLE, "body", fuse=False, surface="shell")
-    k.add("stingertip", lathe(ST_BASE + ST_DIR * 0.285, ST_DIR, [(0, 0), (0.0148, 0), (0.0128, 0.03), (0.0, 0.05)]),
-          TIP, "body", fuse=False, surface="shell")
-    for s in (1, -1):
-        tipped_needle(k, "sideneedle" + ("R" if s > 0 else "L"), AB_C + (0.088 * s, 0.03, -0.02),
-                      (0.55 * s, 0.25, -0.8), 0.07, 0.011, "body")
-    # small spines on the abdomen's back
-    for i, y in enumerate((0.02, 0.1)):
-        k.add(f"backspine{i}", spike(AB_C + (0, y - 0.085, AB_R[2] * 0.95 - abs(y - 0.085) * 0.25), (0, 0.6, 1),
-                                     0.04, 0.012, 0.008, up=(1, 0, 0)), PURPLE, "body", fuse=False)
-
-
-def body(k):
-    k.add("waist", ell(AB_C + (0, -0.12, 0.03), (0.05, 0.05, 0.05)), PURPLE, "body")
-    k.add("neck", tube([(0, -0.055, 0.225), (0, -0.09, 0.27), (0, -0.105, 0.3), (0, -0.13, 0.322)],
-                       [0.034, 0.029, 0.024, 0.022]), PURPLE, "head")
-    k.add("chest", ell((0, -0.085, 0.272), (0.034, 0.032, 0.036)), PURPLE, "body")
-    k.paint(lambda P: inside(np.abs(P[:, 2] - 0.247) - 0.008, 0.002) * inside(P[:, 1] + 0.05, 0.01), MAGENTA,
-            on=["neck", "chest", "waist"])
-    for s in (1, -1):
-        sd = "R" if s > 0 else "L"
-        # the great pale needles out of the shoulders
-        k.add("shoulderneedle" + sd, lathe((0.025 * s, -0.08, 0.282), unit(0.85 * s, 0.35, 0.3),
-                                           [(0, 0), (0.014, 0), (0.012, 0.035), (0.006, 0.08), (0.0, 0.1)]),
-              NEEDLE, "wing" + sd, fuse=False, surface="shell")
-        # small arms forward and down, magenta pincers
-        k.add("arm" + sd, tube([(0.026 * s, -0.11, 0.262), (0.045 * s, -0.135, 0.235), (0.04 * s, -0.16, 0.215)],
-                               [0.011, 0.01, 0.009]), PURPLE, "arm" + sd)
-        for j, dz in enumerate((0.012, -0.012)):
-            k.add(f"pincer{j}" + sd, spike((0.04 * s, -0.162, 0.215 + dz * 0.4), (0.15 * s, -1, dz * 3), 0.036, 0.012,
-                                           0.009, up=(1, 0, 0)), MAGENTA, "arm" + sd, fuse=False, surface="shell")
-
-
-def head(k):
-    k.add("skull", ell(HC, HR, rot=(-8, 0, 0)), PURPLE, "head")
-    k.add("snout", ell(HC + (0, -0.058, -0.01), (0.026, 0.044, 0.024), rot=(-10, 0, 0)), PURPLE, "head")
-    k.add("jaw", ell(HC + (0, -0.04, -0.028), (0.028, 0.042, 0.015), rot=(-12, 0, 0)), MAGENTA, "head")
-    # the crest: three purple blades swept back, tipped magenta
-    k.add("crestmid", spike(HC + (0, -0.01, 0.026), (0, 0.85, 0.5), 0.085, 0.012, 0.008, up=(1, 0, 0)), PURPLE,
-          "head", fuse=False)
-    k.add("crestmidtip", spike(HC + (0, -0.01, 0.026) + unit(0, 0.85, 0.5) * 0.05, (0, 0.85, 0.5), 0.042, 0.007,
-                               0.0095, up=(1, 0, 0)), MAGENTA, "head", fuse=False)
-    for s in (1, -1):
-        sd = "R" if s > 0 else "L"
-        d = unit(0.6 * s, 0.75, 0.32)
-        root = HC + (0.022 * s, 0.0, 0.016)
-        k.add("crest" + sd, spike(root, d, 0.08, 0.012, 0.008), PURPLE, "head", fuse=False)
-        k.add("cresttip" + sd, spike(root + d * 0.045, d, 0.04, 0.007, 0.0095), MAGENTA, "head", fuse=False)
-
-
-# --- the wings: a mirror pair raised in a V, faces forward and back to the game's cameras --------------------------
-W_ORIGIN = np.array([0.03, -0.075, 0.29])
-W_EX = unit(0.85, 0.12, 0.5)           # outward and up
-W_EZ = unit(0.0, 0.5, 1.0)             # up and back
-W_OUT = [(0.0, 0.02), (0.07, 0.09), (0.15, 0.15), (0.22, 0.165), (0.28, 0.13), (0.33, 0.06), (0.355, -0.04),
-         (0.35, -0.2), (0.3, -0.11), (0.245, -0.085), (0.19, -0.12), (0.135, -0.07), (0.08, -0.09), (0.03, -0.04),
-         (0.0, -0.02)]
-W_STREAK = [(0.05, 0.07), (0.15, 0.135), (0.22, 0.15), (0.21, 0.125), (0.15, 0.11), (0.06, 0.05)]
-
-
-def star(cx, cy, r):
-    pts = []
-    for i in range(8):
-        a = math.pi / 2 + i * math.pi / 4
-        rr = r if i % 2 == 0 else r * 0.38
-        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
-    return pts
-
-
-WS = 0.74             # the wings' size: kept under the abdomen's and the stinger's length, so the body reads
-
-
-def wings(k):
-    ex = W_EX; ez = W_EZ - ex * (W_EZ @ ex); ez /= np.linalg.norm(ez)
-    sc = lambda pts: [(a * WS, b * WS) for a, b in pts]
-    k.add("wing", slab(sc(W_OUT), W_ORIGIN, ex, ez, 0.016), PURPLE, "wing{s}", fuse=False, mirror=True)
-    k.add("wstreak", slab(sc(W_STREAK), W_ORIGIN, ex, ez, 0.022), MAGENTA, "wing{s}", fuse=False, mirror=True)
-    for i, (cx, cy, r) in enumerate(((0.27, 0.02, 0.045), (0.15, 0.0, 0.038), (0.32, -0.12, 0.034))):
-        k.add(f"wstar{i}", slab(sc(star(cx, cy, r)), W_ORIGIN, ex, ez, 0.022), MAGENTA, "wing{s}", fuse=False,
-              mirror=True)
-    n = np.cross(ex, ez)
-    # spines along the top edge, pointing out of it
-    for i, (a, b) in enumerate(((0.12, 0.13), (0.25, 0.155), (0.335, 0.03))):
-        p = W_ORIGIN + WS * (a * ex + b * ez)
-        d = ez * 0.8 + ex * 0.6
-        k.add(f"wspine{i}", spike(p, d, 0.05, 0.013, 0.009, up=n), PURPLE, "wing{s}", fuse=False, mirror=True)
-    # the arm along the leading edge
-    k.add("warm", tube([W_ORIGIN, W_ORIGIN + WS * (0.1 * ex + 0.1 * ez), W_ORIGIN + WS * (0.22 * ex + 0.16 * ez)],
-                       [0.016, 0.013, 0.01]), PURPLE, "wing{s}", fuse=False, mirror=True)
-
-
-# --- the eyes: Poipole's angular cyan, set on the head's sides and turned forward ----------------------------------
-EYE_HALF = (0.025, 0.015)
-CM, CI = srgb(MAGENTA), srgb(INK)
-CP = srgb(PURPLE)
-
-
-def eyes(k, state):
-    look = eye_look(state, pp.eye_open, CP, CI, line=0.18)
-    for s in (1, -1):
-        c = HC + (0.033 * s, -0.034, 0.014)
-        n = unit(0.75 * s, -0.6, 0.25)
-        col = look if s > 0 else (lambda a, b, f=look: f(-a, b))
-        outline = pp.EYE_OUT if s > 0 else [(-u, v) for u, v in pp.EYE_OUT]
-        if state in ("Open", "Fierce"):
-            k.decal(c, n, EYE_HALF, INK, eps=0.0015, outline=polygon(outline), rings=12, segs=56)
-            k.decal(c, n, (EYE_HALF[0] * pp.RIM, EYE_HALF[1] * pp.RIM), col, eps=0.0025, outline=polygon(outline),
-                    rings=20, segs=56)
-        else:
-            k.decal(c, n, EYE_HALF, col, eps=0.0015, outline=polygon(outline), rings=20, segs=56)
+def naganadel(src, out):
+    k = Kit(src, coat="shell"); b = lx.Beast(k); V = Low(b, q, 290, 402, flip=True, slope=0.72)
+    V.lump("sac", "body", 258, 296, 0, (78, 68, 68), DEEP, 0, sub=5, fuse=True); V.flesh("root", "body", [(214, 306, 0, 54), (190, 312, 0, 44), (174, 316, 0, 32)], PINKM, seg=30); V.flesh("thorax", "body", [(306, 262, 0, 38), (326, 240, 0, 27), (340, 224, 0, 21)], VIO, seg=24)
+    V.flesh("neck", "head", [(338, 226, 0, 19), (354, 206, 0, 14), (358, 184, 0, 12.5), (350, 164, 0, 13), (352, 148, 0, 15)], VIO, seg=22); V.lump("skull", "head", 362, 142, 0, (22, 18, 18), VIO, 0, sub=4, fuse=True); V.flesh("snout", "head", [(372, 145, 0, 15), (390, 151, 0, 10), (404, 156, 0, 6), (410, 157, 0, 3)], VIO, seg=20); face = b.skin(0.0070, 4)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; sun = lambda c, r, k_: (lambda P: k_ * np.exp(-(((np.stack(V.pic(P), 1) - c) / r) ** 2).sum(1)) * (D(P) > 0))
+    b.paint(lambda P: 0.55 * smoothstep(300, 366, Y(P)), DEEPDK, on=["sac"]); b.paint(lambda P: 0.45 * smoothstep(-10, -64, D(P)), DEEPDK, on=["sac"]); b.paint(lambda P: smoothstep(1.06, 0.98, (((X(P) - 264) / 62) ** 2 + ((Y(P) - 232) / 16) ** 2) ** 0.5), VIO, on=["sac"]); b.paint(sun((268, 268), (26, 14), 0.5), VIOLT, on=["sac"])
+    b.paint(lambda P: smoothstep(1.05, 0.97, (((X(P) - 268) / 38) ** 2 + ((Y(P) - 312) / 34) ** 2) ** 0.5) * smoothstep(20, 34, np.abs(D(P))), VIO, on=["sac"]); b.paint(lambda P: smoothstep(-2.5, 2.5, 226 + 9 * np.cos((Y(P) - 300) / 9.0) - X(P)), PINKM, on=["sac"]); b.paint(lambda P: 0.7 * smoothstep(3.6, 1.8, np.abs(X(P) - 206 - 0.0016 * (Y(P) - 308) ** 2 * -1)), PINKDK, on=["sac", "root"]); b.paint(lambda P: 0.55 * smoothstep(316, 356, Y(P)), PINKDK, on=["root"])
+    b.paint(lambda P: 0.55 * smoothstep(0, -18, D(P)), VIODK, on=["neck", "skull", "snout", "thorax"]); b.paint(lambda P: smoothstep(-1.5, 1.5, np.interp(Y(P), [140, 164, 184, 206, 230, 262], [334, 340, 350, 346, 330, 300]) - X(P)), DEEP, on=["neck", "thorax"]); b.paint(lambda P: smoothstep(-1.5, 1.5, Y(P) - np.interp(X(P), [352, 372, 392, 412], [156, 153, 156, 159])), PINKM, on=["skull", "snout"])
+    S_ = lambda n, bone, L, seg=20: V.roll(n, bone, L, BONE, seg=seg, per=6, surface="shell")
+    S_("needle", "body", [(204, 310, 0, 33), (184, 315, 0, 29), (160, 322, 0, 21), (120, 334, 0, 16.5), (76, 347, 0, 14.5), (44, 356, 0, 13), (30, 361, 0, 12)], 24); V.roll("needlet", "body", [(33, 360, 0, 12), (24, 363, 0, 11), (14, 367, 0, 7), (4, 371, 0, 1)], INK, seg=20, surface="shell"); V.roll("needler", "body", [(83, 345, 0, 14.6), (82, 345.4, 0, 15.8), (79, 346, 0, 15.8), (78, 346.4, 0, 14.6)], BONEDK, seg=22, per=2, surface="shell"); V.leaf("needles", "body", [(150, 336, 0, 5), (128, 350, 0, 4), (110, 362, 0, 0.8)], BONEDK, 0.5, seg=8, surface="shell")
+    for t, s in (("R", 1), ("L", -1)):
+        S_("dart" + t, "body", [(258, 316, 52 * s, 13), (256, 330, 64 * s, 11), (252, 350, 72 * s, 7.6), (250, 360, 76 * s, 6.6)]); V.roll("dartt" + t, "body", [(250, 359, 75.5 * s, 6.6), (248, 366, 78 * s, 5), (246, 374, 80 * s, 1)], INK, seg=14, surface="shell"); V.leaf("fin" + t, "body", [(300, 302, 52 * s, 5), (320, 304, 66 * s, 7), (344, 303, 78 * s, 0.9)], DEEP, 0.35, seg=10, surface="shell")
+        V.leaf("spur" + t, "body", [(330, 228, 18 * s, 10), (344, 210, 38 * s, 8), (356, 186, 58 * s, 0.9)], BONE, 0.9, seg=14, surface="shell"); V.roll("arm" + t, "arm" + t, [(336, 238, 16 * s, 9), (352, 250, 32 * s, 6.6), (362, 268, 40 * s, 5.4)], VIO, seg=14, surface="skin"); V.roll("hand" + t, "arm" + t, [(362, 268, 40 * s, 5.4), (376, 262, 48 * s, 4.8), (386, 256, 52 * s, 4.4)], VIOLT, seg=12, surface="skin")
+        for i, (x, y, d) in enumerate(((398, 244, 50), (404, 262, 58), (392, 274, 62))):
+            V.leaf(f"claw{t}{i}", "arm" + t, [(384, 257, 51 * s, 4.4), ((384 + x) / 2 + 2, (257 + y) / 2, (51 + d) / 2 * s, 4.4), (x, y, d * s, 0.8)], PINKM, 0.8, seg=8, surface="shell")
+        wing = [(334, 222), (330, 184), (318, 146), (296, 116), (262, 104), (300, 98), (270, 86), (232, 86), (196, 98), (158, 76), (168, 112), (150, 134), (118, 132), (148, 158), (142, 196), (152, 236), (168, 268), (180, 226), (204, 198), (232, 194), (252, 212), (272, 194), (296, 198), (314, 220)]
+        web = [(324, 208), (318, 176), (304, 142), (280, 118), (246, 104), (212, 108), (184, 122), (166, 146), (158, 180), (160, 220), (166, 240), (176, 210), (200, 186), (232, 182), (252, 198), (272, 182), (298, 186)]
+        dd = lambda X_, Y_, s=s: s * (12 + 0.78 * np.maximum(334 - np.asarray(X_, float), 0))
+        V.sail("wing" + t, "wing" + t, wing, VIO, dd, 6.5, fine=10, surface="skin")
+        for f in (1, -1):
+            V.sail(f"web{t}{f}", "wing" + t, web, lambda X_, Y_: srgb(DEEP) + (srgb(DEEPDK) - srgb(DEEP)) * smoothstep(130, 230, np.asarray(Y_))[:, None], lambda X_, Y_, f=f, dd=dd: dd(X_, Y_) + f * 5.4, 2.6, fine=11, surface="skin"); V.sail(f"stara{t}{f}", "wing" + t, sharp([(196, 116), (204, 128), (218, 128), (208, 138), (212, 154), (198, 146), (184, 154), (188, 138), (176, 130), (190, 128)]), PINKM, lambda X_, Y_, f=f, dd=dd: dd(X_, Y_) + f * 8.4, 2.0, fine=8, surface="skin"); V.sail(f"starb{t}{f}", "wing" + t, sharp([(160, 178), (168, 186), (178, 184), (172, 194), (176, 204), (164, 200), (156, 206)]), PINKM, lambda X_, Y_, f=f, dd=dd: dd(X_, Y_) + f * 8.4, 2.0, fine=8, surface="skin")
+        V.leaf("thumb" + t, "wing" + t, [(300, 112, s * 40, 7), (324, 98, s * 32, 5), (352, 92, s * 26, 0.9)], PINKM, 0.6, seg=10, surface="shell")
+        V.leaf("horn" + t, "head", [(360, 132, 9 * s, 7), (340, 122, 15 * s, 5.5), (314, 116, 20 * s, 0.9)], PINKM, 0.6, seg=10, surface="shell"); V.leaf("hornb" + t, "head", [(358, 142, 12 * s, 6), (338, 138, 19 * s, 4.6), (318, 138, 24 * s, 0.8)], PINKDK, 0.6, seg=10, surface="shell"); V.leaf("tusk" + t, "head", [(350, 140, 15 * s, 6), (366, 133, 20 * s, 4.4), (386, 127, 21 * s, 0.8)], BONE, 0.9, seg=10, surface="shell")
+    V.leaf("crest", "head", [(366, 128, 0, 8), (356, 114, 0, 6.5), (342, 100, 0, 0.9)], VIO, 0.6, seg=12, surface="shell"); V.leaf("nosehorn", "head", [(394, 145, 0, 6), (400, 138, 0, 4), (404, 128, 0, 0.8)], VIO, 0.7, seg=10, surface="shell")
+    b.build(voxel=0.0086, smooth=4, band=0.0045, wband=0.035)
+    hy.gaze(b, face, eyes_at(V, face, ((376, 144, 0.05),)) + [across(V, face, 374, 142, tip=0.8, turn=0.5)], (14.5 * q, 8 * q), [(-1.0, -0.62), (-0.2, 0.36), (0.5, 0.95), (1.0, 0.72), (0.82, -0.25), (0.2, -0.82), (-0.5, -0.96)], [(None, CYAN, "#2C8088"), (so.oval(0.36, 0.52, (-0.05, 0.0)), "#E8FFFF", "#6CB8BC")], INK, brow=(0.05, 0.5), rim=1.16, line=0.55, fine=0.0066, base=0.0018)
+    k.export(out)
 
 
 if __name__ == "__main__":
-    src, dst = args()
-    k = Kit(src, coat="scales")
-    abdomen(k)
-    body(k)
-    head(k)
-    wings(k)
-    k.build(voxel=VOXEL, smooth=5, band=0.006, wband=0.04)
-    k.eye_states(lambda state: eyes(k, state))
-    k.export(dst)
+    naganadel(*args())

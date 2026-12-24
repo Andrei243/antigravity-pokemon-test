@@ -1,148 +1,53 @@
 # Pheromosa sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/pheromosa.py -- <the export's Pheromosa.glb> <out.glb>
-#
-# From the references: a slender white insect like a dancer. An oval white head, wider at the brow and narrowing to the
-# chin, with a gold tiara across the brow rising to a point at each side; heavy half-shut eyes, a dark lashed lid over
-# a blue-violet iris; a thin neck to a gold collar; a torso of three flared white tiers like a stack of lampshades, the
-# top one widest; a narrow waist over a short flared skirt; long thin white arms with gold cuffs (carried forward and
-# down here); very long legs with gold knee knobs ending in pointed gold feet; a great pale veil of wings behind it from
-# the back of the head to the ground, an oval forked at its foot; two long antennae arching up and out and down,
-# tipped gold (shorter than the art's, which reach the ground).
-# The skeleton: body (0, 0, 0.55), armL/R (-+0.03, 0, 0.67), head (0, 0, 0.68), legL/R (-+0.025, 0, 0.46).
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): a cockroach who is a great
+# beauty and knows it. All line: a neck like a stalk, tiers of little capes for a dress, arms and legs as thin as straws with
+# gold at the joints, one hand on the hip; two feelers that rise and fall round her to the ground, weighted with gold; and behind it all
+# her folded wings, pale as a veil, that end in two trailing points. A gold tiara over heavy violet eyes.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, hull, sheet, lathe, ring_band, outward, polygon, srgb, inside, smoothstep, unit,
-                       eye_look, args)
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-WHITE, SHADE, GOLD, VEIL = "#F3F2EE", "#DEDDD8", "#E1BF63", "#D7D8E0"
-IRIS, INK, LASH = "#5560B8", "#22202C", "#1E1A26"
-
-HC, HR = np.array([0.0, -0.004, 0.797]), np.array([0.063, 0.057, 0.067])
-VOXEL = 0.0042
-
-
-def on_ell(c, r, d):
-    d = unit(*d)
-    return np.array(c, float) + d / math.sqrt(((d / np.array(r)) ** 2).sum())
-
-
-def head_shape(V):
-    """Wider at the brow, narrowing to the chin."""
-    V = V.copy()
-    z = V[:, 2]
-    V[:, :2] *= (1 - 0.28 * np.clip(-z, 0, 1) ** 1.3)[:, None]
-    return V
-
-
-def tier(k, name, top, bottom, r_top, r_bot):
-    """A flared tier of the torso: a crisp lathe, white above and its underside shaded."""
-    k.add(name, lathe((0, 0, 0), (0, 0, 1), [(0, top), (r_top, top), (r_bot, bottom + 0.004), (r_bot, bottom),
-                                               (r_bot * 0.75, bottom - 0.002), (0, bottom - 0.002)], seg=48),
-          WHITE, "body", fuse=False)
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, across, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.across, nf.sharp
+WHITE, WHITEDK, VEIL, VEILDK, GOLD, GOLDDK, GOLDLT, VIOLET, SKYB, INK = "#F6F2EE", "#CFC6C4", "#EFEAEA", "#C2B9BE", "#E6C468", "#B08C34", "#F6E4A4", "#6C4CB4", "#4C9CDC", "#1C1822"
+q = 0.00198
 
 
 def pheromosa(src, out):
-    k = Kit(src, coat="shell")
-
-    # --- the head: an oval wider at the brow, a gold tiara --------------------------------------------------------------
-    k.add("head", ell(HC, HR, deform=head_shape), WHITE, "head")
-    # the tiara: a gold band across the brow, dipping to a point between the eyes
-    def tiara(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        low = 0.815 - 0.012 * np.clip(1 - np.abs(x) / 0.02, 0, 1)
-        return inside(low - z, 0.0018) * inside(z - 0.832, 0.0018) * smoothstep(0.0, -0.02, y)
-    k.paint(tiara, GOLD, on=["head"])
-    for s, side in ((1, "R"), (-1, "L")):
-        b = np.array([0.052 * s, -0.028, 0.817])
-        k.add(f"tiara{side}", hull([b + (0.0, 0.012, -0.008), b + (0.0, -0.01, -0.008), b + (-0.012 * s, 0.0, 0.004),
-                                    b + (0.022 * s, 0.006, 0.042)]), GOLD, "head", fuse=False, surface="metal")
-
-    # --- the neck, collar and tiers -----------------------------------------------------------------------------------
-    k.add("neck", tube([(0, 0.0, 0.66), (0, 0.0, 0.705), (0, -0.002, 0.745)], [0.016, 0.0145, 0.016]), WHITE, "head")
-    k.add("collar", ell((0, 0.0, 0.684), (0.03, 0.027, 0.011)), GOLD, "body", fuse=False, surface="metal")
-    k.add("torso", ell((0, 0.0, 0.625), (0.033, 0.028, 0.065)), WHITE, "body")
-    tier(k, "tier1", 0.68, 0.652, 0.026, 0.072)
-    tier(k, "tier2", 0.652, 0.624, 0.03, 0.058)
-    tier(k, "tier3", 0.624, 0.598, 0.026, 0.046)
-    k.add("waist", ell((0, 0.0, 0.575), (0.026, 0.023, 0.03)), WHITE, "body")
-    k.add("skirt", lathe((0, 0, 0), (0, 0, 1), [(0, 0.566), (0.026, 0.566), (0.058, 0.5), (0.05, 0.494), (0, 0.494)],
-                         seg=48), WHITE, "body", fuse=False)
-
-    # --- the arms: long and thin, forward and down, gold cuffs --------------------------------------------------------
-    SH, EL, WR = np.array([0.05, 0.0, 0.648]), np.array([0.086, -0.02, 0.56]), np.array([0.066, -0.085, 0.505])
-    k.add("upper", tube([SH, (SH + EL) / 2, EL], [0.017, 0.016, 0.014]), WHITE, "arm{s}", mirror=True)
-    k.add("fore", tube([EL, (EL + WR) / 2, WR], [0.014, 0.014, 0.0128]), WHITE, "arm{s}", mirror=True)
-    k.add("hand", ell(WR + (0, -0.01, -0.006), (0.014, 0.016, 0.018)), WHITE, "arm{s}", mirror=True)
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        w = WR * m
-        k.add(f"cuff{side}", ring_band(w + (EL * m - w) * 0.12, EL * m - w, 0.0155, 0.016, thick=0.006), GOLD,
-              f"arm{side}", fuse=False, surface="metal")
-        t = w + np.array([0, -0.02, -0.028])
-        k.add(f"claw{side}", hull([t + (-0.01, 0.008, 0.012), t + (0.01, 0.008, 0.012), t + (0, -0.006, 0.014),
-                                   t + (0, 0.002, -0.014)]), GOLD, f"arm{side}", fuse=False, surface="metal")
-
-    # --- the legs: very long, gold knees, pointed gold feet ----------------------------------------------------------
-    HP, KN, AN = np.array([0.03, 0.0, 0.5]), np.array([0.036, -0.012, 0.25]), np.array([0.04, 0.0, 0.058])
-    k.add("thigh", tube([HP, (HP + KN) / 2, KN], [0.031, 0.025, 0.019]), WHITE, "leg{s}", mirror=True)
-    k.add("shin", tube([KN, (KN + AN) / 2, AN], [0.0185, 0.017, 0.0135]), WHITE, "leg{s}", mirror=True)
-    k.add("knee", ell(KN + (0, -0.008, 0), (0.022, 0.02, 0.026)), GOLD, "leg{s}", fuse=False, mirror=True,
-          surface="metal")
-    for s, side in ((1, "R"), (-1, "L")):
-        a = AN * np.array([s, 1, 1.0])
-        k.add(f"foot{side}", hull([a + (-0.016, 0.012, 0.02), a + (0.016, 0.012, 0.02), a + (0, -0.02, 0.02),
-                                   a + (-0.012, 0.01, -0.02), a + (0.012, 0.01, -0.02), a + (0, -0.032, -0.058)]),
-              GOLD, f"leg{side}", fuse=False, surface="metal")
-    # the gold collar and knees show crisp; a shade under each tier on the torso
-    k.paint(lambda P: inside(np.abs(P[:, 2] - 0.6) - 0.02, 0.004), SHADE, on=["torso", "waist"])
-
-    # --- the veil of wings behind it, from the back of the head to the ground ----------------------------------------
-    def veil(u, v):
-        x = (u * 2 - 1)                                          # -1..1 across
-        z = 0.8 - 0.79 * v                                       # top to foot
-        w = 0.035 + 0.19 * np.sin(np.pi * np.clip(v / 0.95, 0, 1) ** 0.75) + 0.12 * smoothstep(0.82, 1.0, v)
-        fork = 0.07 * (1 - np.abs(x)) * smoothstep(0.85, 1.0, v)  # the foot forked at its middle
-        X = x * w
-        Y = 0.035 + 0.07 * (1 - x * x) * np.sin(np.pi * np.clip(v, 0.05, 0.95)) + 0.02 * v
-        return np.stack([X, Y, z + fork], -1)
-    k.add("veil", outward(sheet(veil, 41, 70, 0.008)), VEIL, "body", fuse=False)
-
-    # --- the antennae: up and out from the head's top, down to gold tips ----------------------------------------------
-    for s, side in ((1, "R"), (-1, "L")):
-        A = np.array([(0.016, 0.004, 0.842), (0.06, 0.02, 0.915), (0.15, 0.03, 0.9), (0.21, 0.03, 0.75),
-                      (0.232, 0.025, 0.56), (0.236, 0.02, 0.43)]) * np.array([s, 1, 1.0])
-        k.add(f"antenna{side}", outward(tube(A, [0.0135] * 6)), WHITE, "head", fuse=False)
-        k.add(f"atip{side}", ell(A[-1] + (0, 0, -0.03), (0.019, 0.017, 0.034)), GOLD, "head", fuse=False,
-              surface="metal")
-
-    k.build(voxel=VOXEL, smooth=4, band=0.005, wband=0.04)
-
-    # --- the eyes: half shut, a dark lashed lid over a blue-violet iris ---------------------------------------------
-    CW, CI, CK, CL = srgb(WHITE), srgb(IRIS), srgb(INK), srgb(LASH)
-    def lidded(slope, base):
-        def look(u, v):
-            c = np.tile(srgb("#FFFFFF"), (len(u), 1))
-            c[((u + 0.1) / 0.5) ** 2 + ((v + 0.3) / 0.6) ** 2 < 1] = CI
-            c[((u + 0.1) / 0.22) ** 2 + ((v + 0.35) / 0.3) ** 2 < 1] = CK
-            lid = base + slope * u + (0.16 * (1 - u * u) if slope < 0.3 else 0)       # an arched, calm lid
-            c[v > lid] = CW
-            c[np.abs(v - lid) < 0.17] = CL
-            c[(v > lid) & (v < lid + 0.4) & (u > 0.55)] = CL            # the lashes swept out at the corner
-            return c
-        return look
-    open_eye = lidded(0.0, -0.1)
-    fierce = lidded(0.45, -0.1)
-    ALMOND = [(-1, 0.0), (-0.6, -0.6), (0.2, -0.85), (0.85, -0.45), (1, 0.2), (0.55, 0.7), (-0.2, 0.75), (-0.75, 0.45)]
-    def lay(state):
-        look = fierce if state == "Fierce" else eye_look(state, open_eye, CW, CL, line=0.17)
-        for s in (1, -1):
-            shape = polygon([(u * s, v) for u, v in ALMOND])
-            col = look if s > 0 else (lambda u, v, f=look: f(-u, v))
-            d = unit(0.5 * s, -0.85, 0.05)
-            k.decal(on_ell(HC, HR, d) + (0, 0, -0.012), d, (0.024, 0.018), col, up=(0, 0.1, 1), eps=0.002,
-                    outline=shape, rings=20, segs=56)
-    k.eye_states(lay)
+    k = Kit(src, coat="shell"); b = lx.Beast(k); V = Low(b, q, 260, 494, slope=0.0); gown = sibling("celesteela").gown; fine_ = sibling("celesteela").fine_
+    V.lump("skull", "head", 263, 137, 6, (27, 17, 22), WHITE, 0, sub=4, fuse=True); V.lump("chin", "head", 263, 146, 10, (15, 9, 14), WHITE, 0, sub=4, fuse=True); face = b.skin(0.0056, 4); b.paint(lambda P: 0.4 * smoothstep(4, -18, V.deep(P)), WHITEDK, on=["skull"])
+    R_ = lambda n, bone, L, c=WHITE, s=12: V.roll(n, bone, L, c, seg=s, surface="shell")
+    R_("neck", "head", [(263, 150, 4, 3), (263, 168, 2, 2.6), (263, 186, 0, 3.4)]); R_("spine", "body", [(263, 184, 0, 8), (263, 204, 0, 8.5), (263, 224, 0, 7), (263, 246, 0, 11), (263, 262, 0, 14)], WHITE, 18)
+    sh = lambda y0, y1, c0=WHITE: (lambda a, y, s: (srgb(c0) * (1 - 0.45 * smoothstep(y0 + (y1 - y0) * 0.5, y1, y)) + srgb(WHITEDK) * 0.45 * smoothstep(y0 + (y1 - y0) * 0.5, y1, y)) if s > 0 else srgb(WHITEDK))
+    V.lump("clasp", "body", 263, 186, 0, (13, 6, 12), GOLD, 0, sub=3, surface="shell")
+    for n, P, c in (("cape", [(183, 6), (187, 19), (194, 30), (204, 37), (215, 40)], 262), ("tier1", [(200, 8), (208, 13), (216, 18)], 263), ("tier2", [(216, 8), (226, 12), (235, 17)], 263), ("tier3", [(232, 9), (244, 15), (256, 25)], 263), ("hem", [(252, 13), (262, 16), (273, 19)], 263)):
+        gown(V, n, "body", c, fine_(P, 9), -179.9, 180, WHITE, WHITEDK, 1.8, seg=40, look=sh(P[0][0], P[-1][0]))
+    for t, bone, L in (("R", "armR", [((290, 200, 8, 3.8), (318, 208, 22, 3.6), (346, 218, 30, 3.4)), ((346, 218, 30, 3.4), (316, 236, 36, 3.2), (286, 252, 34, 3))]), ("L", "armL", [((240, 202, 6, 3.8), (238, 230, 12, 3.6), (236, 258, 18, 3.4)), ((236, 262, 18, 3.4), (218, 302, 28, 3.2), (201, 342, 36, 3))])):
+        R_("upper" + t, bone, L[0]); R_("fore" + t, bone, L[1])
+    V.lump("elbowR", "armR", 344, 217, 30, (7, 5.4, 6), GOLD, -28, sub=3, surface="shell"); V.lump("elbowL", "armL", 236, 260, 18, (5, 7, 5.4), GOLD, 10, sub=3, surface="shell")
+    F = lambda n, bone, L, c, f=0.85, s=10: V.leaf(n, bone, L, c, f, seg=s, surface="shell")
+    for i, L in enumerate(([(285, 252, 35, 2.4), (290, 262, 40, 2.2), (298, 267, 42, 0.8)], [(284, 252, 35, 2.4), (286, 264, 41, 2.2), (291, 270, 43, 0.8)], [(283, 252, 35, 2.4), (282, 264, 40, 2), (284, 270, 42, 0.8)])):
+        F(f"handR{i}", "armR", L, GOLD)
+    for i, L in enumerate(([(201, 341, 36, 2.6), (199, 352, 38, 2.2), (201, 364, 40, 0.8)], [(202, 341, 37, 2.6), (203, 353, 41, 2.2), (207, 363, 43, 0.8)], [(200, 341, 35, 2.4), (196, 350, 35, 2), (197, 359, 35, 0.8)])):
+        F(f"handL{i}", "armL", L, GOLD)
+    V.roll("thighL", "legL", [(255, 262, 4, 9), (257, 296, 8, 8), (260, 330, 12, 5.6), (261, 350, 14, 4.6)], WHITE, seg=16, surface="shell"); V.roll("shinL", "legL", [(261, 352, 14, 5), (260, 392, 14, 6), (253, 432, 12, 4.4), (244, 470, 12, 2.8)], WHITE, seg=16, surface="shell"); V.roll("thighR", "legR", [(271, 262, -4, 9), (271, 296, -6, 8), (269, 330, -4, 5.6), (267, 350, -2, 4.6)], WHITE, seg=16, surface="shell"); V.roll("shinR", "legR", [(267, 354, -2, 5), (274, 388, -4, 6), (279, 426, -4, 4.4), (277, 466, -2, 2.8)], WHITE, seg=16, surface="shell")
+    V.lump("kneeL", "legL", 260, 353, 18, (5.6, 10, 5.6), GOLD, 0, sub=3, surface="shell"); V.lump("kneeR", "legR", 268, 354, 2, (5, 9, 5.6), GOLD, 0, sub=3, surface="shell")
+    for i, (bone, L) in enumerate((("legL", [(244, 468, 12, 3), (236, 486, 22, 2.8), (225, 499, 32, 0.8)]), ("legL", [(244, 468, 12, 3), (246, 484, 18, 2.6), (246, 498, 26, 0.8)]), ("legL", [(244, 468, 12, 2.6), (246, 482, 2, 2.2), (248, 493, -6, 0.8)]), ("legR", [(277, 464, -2, 3), (270, 484, 8, 2.8), (261, 498, 20, 0.8)]), ("legR", [(277, 464, -2, 3), (279, 482, 4, 2.6), (280, 496, 12, 0.8)]), ("legR", [(277, 464, -2, 2.6), (280, 480, -12, 2.2), (284, 491, -20, 0.8)]))):
+        F(f"toe{i}", bone, L, GOLD)
+    for t, L, tip in (("L", [(247, 126, 8, 1.8), (240, 100, 6, 1.8), (228, 74, 4, 1.9), (211, 65, 2, 2), (190, 78, 2, 2.1), (160, 116, 4, 2.2), (130, 180, 6, 2.2), (109, 256, 8, 2.2), (97, 326, 10, 2.1), (96, 392, 12, 2), (104, 442, 14, 1.9)], (108, 458, 14, 6)), ("R", [(279, 126, 8, 1.8), (287, 100, 6, 1.8), (300, 74, 4, 1.9), (320, 64, 2, 2), (342, 76, 2, 2.1), (370, 122, 4, 2.2), (396, 184, 6, 2.2), (412, 256, 8, 2.2), (417, 326, 10, 2.1), (416, 392, 12, 2), (410, 440, 14, 1.9)], (407, 456, 14, -6))):
+        V.roll("feeler" + t, "head", L, WHITE, seg=8, per=7, surface="shell"); V.lump("bob" + t, "head", tip[0], tip[1], tip[2], (6.4, 16.5, 6.4), GOLD, -tip[3], sub=3, surface="shell")
+    veil = [(263, 124), (298, 132), (326, 164), (346, 214), (357, 270), (354, 330), (334, 384), (304, 420), (263, 452), (222, 418), (190, 382), (170, 330), (164, 270), (176, 214), (200, 166), (230, 132)]
+    V.sail("veil", "body", veil, lambda X, Y: srgb(VEIL) + (srgb(VEILDK) - srgb(VEIL)) * (0.55 * smoothstep(0, 60, 60 - np.abs(np.asarray(X) - 262)))[:, None] * smoothstep(420, 300, np.asarray(Y))[:, None], lambda X, Y: -22 - 26 * np.clip(1 - ((np.asarray(X, float) - 262) / 100) ** 2, 0, 1) * smoothstep(120, 200, np.asarray(Y, float)) * smoothstep(470, 380, np.asarray(Y, float)), 2.6, fine=11, smooth=2, surface="leaf")
+    for t, s in (("R", 1), ("L", -1)):
+        V.sail("train" + t, "body", [(262 + s * x, y) for x, y in ((-22, 418), (4, 424), (30, 442), (70, 464), (114, 480), (62, 478), (20, 462), (-10, 440))], VEIL, lambda X, Y, s=s: -27 - s * 1.6 + 0 * np.asarray(X, float), 2.4, fine=9, smooth=2, surface="leaf")
+    vt = V.tree("veil", "train"); VL = [((236, 136), (206, 188), (193, 250), (196, 312), (222, 372), (262, 412)), ((250, 138), (228, 196), (221, 262), (232, 326), (258, 376), (276, 398)), ((290, 136), (320, 188), (329, 250), (328, 312), (304, 372), (262, 410)), ((276, 138), (296, 196), (300, 262), (292, 326), (268, 376), (250, 398))]
+    for e, d, o in ((0, 20, None), (1, 0, -V.N)):
+        V.marks(f"nerve{e}", "body", vt, [(line(*P, w=0.9), VEILDK) for P in VL], d=d, lift=0.7, fine=9, out=o)
+    M = lambda n, L, l=0.9, f=4.0: V.marks(n, "head", face, L, d=120, lift=l, fine=f); M("tiara", [([(238, 137), (245, 132), (247, 124), (251, 136), (256, 141), (260, 138), (263, 142), (266, 138), (270, 141), (275, 136), (279, 124), (281, 132), (289, 137), (284, 143), (263, 146), (243, 143)], GOLD)], 1.4); F("pointL", "head", [(248, 134, 20, 3), (247, 124, 17, 2.4), (246, 114, 14, 0.7)], GOLDLT); F("pointR", "head", [(278, 134, 20, 3), (279, 124, 17, 2.4), (280, 114, 14, 0.7)], GOLDLT)
+    M("lash", [(sharp([(241, 144), (235, 140), (242, 147)]), INK), (sharp([(242, 147), (236, 146), (245, 149)]), INK), (sharp([(285, 144), (291, 140), (284, 147)]), INK), (sharp([(284, 147), (290, 146), (281, 149)]), INK)], 1.0); M("lip", [(oval(263, 152.5, 2.2, 0.9, 0), "#8E7A80")], 0.8, 3)
+    b.build(voxel=0.0078, smooth=4, band=0.003, wband=0.02)
+    hy.gaze(b, face, eyes_at(V, face, ((275, 146, 0.30), (251, 146, -0.30))), (8.6 * q, 4.4 * q), [(-1.0, 0.0), (-0.6, 0.72), (0.0, 0.86), (0.7, 0.92), (1.0, 0.62), (0.7, -0.45), (0.1, -0.96), (-0.6, -0.72)], [(None, WHITE, None), (so.oval(0.56, 0.95, (0.0, 0.05)), VIOLET, None), (so.oval(0.30, 0.55, (0.0, -0.05)), SKYB, None), (so.oval(0.14, 0.34, (0.0, 0.0)), INK, None), ([(-1.2, 0.10), (0.0, 0.30), (1.2, 0.34), (1.2, 1.3), (-1.2, 1.3)], "#D8CCD0", None), ([(-1.2, -0.06), (0.0, 0.14), (1.2, 0.18), (1.2, 0.46), (0.0, 0.42), (-1.2, 0.22)], INK, None)], INK, brow=(0.05, 0.5), rim=1.16, line=0.6, fine=0.0050, base=0.0016)
     k.export(out)
 
 
