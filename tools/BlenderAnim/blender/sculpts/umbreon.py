@@ -1,190 +1,180 @@
 # Umbreon sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/umbreon.py -- <the export's Umbreon.glb> <out.glb>
-# Grown from eevee.py (the same frame of four legs and a trunk, the same head, nose, mouth and way of making eyes):
-# a sleek slim quadruped in a very dark blue-grey coat with no ruff and no crown; long pointed ears and a thick
-# pointed tail, each with a wide yellow band round it; a yellow ring on the forehead and one on each shoulder and
-# thigh; slanted red eyes with a dark pupil and a white glint.
+# From its 3D picture: a lean dark fox that stands and looks away, soft charcoal and not black. A trunk drawn up at the
+# loins, a thick neck, a round head with a small muzzle carried high and turned aside; ears and tail are one shape at two
+# sizes, a full leaf drawn to a point, each with a yellow band; a yellow ring on the brow and on every shoulder and thigh;
+# narrow red eyes with a black slit.
+#
+# WRITTEN TO BE GROWN FROM: Eevee's evolutions of the games are one family and stand on what is here first, Frame, trunk,
+# seat, head, vane, leaf, face and gaze (jolteon.py, flareon.py, vaporeon.py, espeon.py, leafeon.py, glaceon.py). The kit
+# with a turned head, the locks and the paws are luxio.py's.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, tri, unit, eye_look, polygon, args
+from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, spline, outward, args, sibling
 
-src, out = args()
-k = Kit(src, coat="fur")
-
-# --- colours ----------------------------------------------------------------------------------------------------------
-COAT = "#30343F"           # a very dark blue-grey, not black, so the body keeps its shape in the game
-GOLD = "#F4CA36"           # the rings and bands: between the drawing's ochre and the 3D model's bright yellow
-EYE, PUPIL = "#E2263A", "#160A0E"
-NOSE, INK = "#15161B", "#121318"
-LINE = "#9096A6"           # the closed eyes' line: light, since the face round them is dark
-
-# --- the frame (the skeleton's joints: body 0.28 up, head joint (0, -0.13, 0.43), ears (+-0.05, -0.13, 0.54),
-#     forelegs (+-0.05, -0.08, 0.26), hind legs (+-0.05, 0.13, 0.26), tail (0, 0.16, 0.30)) ------------------------------
-# Against Eevee's script: legs about twice as long (joints at 0.26 against 0.13), the body some 1.3 times as long
-# (legs 0.215 apart against 0.165), the head's radii some 0.9 of Eevee's on a model 1.2 times as tall.
-H = np.array([0, -0.17, 0.505])          # the head's centre, over and in front of its joint
-HR = np.array([0.112, 0.112, 0.102])     # its radii: Eevee's grown by some 12 percent, a little longer
-LEG_X = 0.05
-FORE_Y, HIND_Y = -0.085, 0.13
-BODY_Z = 0.29
+lx = sibling("luxio"); lock, so, ex, cutout = lx.lock, lx.so, lx.ex, lx.cutout
+cushion = sibling("prinplup").cushion
 
 
-def head_shape(V):
-    V = V.copy()
-    V[:, 0] *= 1 + 0.06 * np.clip(-V[:, 2], 0, 1) * (1 - np.clip(-V[:, 2], 0, 1))
-    return V
+# ==== the family's =============================================================================================================
+class Frame:
+    """Where one of the family stands: j the height of its legs' joints, which all the rest goes by; fore and hind where each
+    side's feet are (x, y); girth and stout how broad the trunk and the legs are; H the skull's middle and s its size."""
+
+    def __init__(f, j, fore=((0.052, -0.13), (0.052, -0.07)), hind=((0.054, 0.17), (0.054, 0.085)), girth=1.0, stout=1.0, head=(0, -0.135, 0.195), s=1.0, foot=1.0):
+        f.j, f.girth, f.stout, f.s, f.foot = j, girth, stout, s, foot
+        f.fore, f.hind = ({"R": np.array([*t[0], 0.0]), "L": np.array([*t[1], 0.0])} for t in (fore, hind)); f.H = np.array([head[0], head[1], j + head[2]])
+
+    def at(f, x, y, z):
+        """A place on the head, from the skull's middle, in the family's measure."""
+        return f.H + np.array([x, y, z]) * f.s
 
 
-def add_head():
-    k.add("head", ell(H, HR, deform=head_shape), COAT, "head")
-    # A muzzle a little longer than Eevee's, standing forward under the eyes
-    k.add("muzzle", ell(H + (0, -0.096, -0.038), (0.047, 0.044, 0.034)), COAT, "head")
-    # A short thick neck from the chest into the head, so the head never sits on a pole
-    k.add("neck", tube([(0, -0.07, 0.33), (0, -0.11, 0.39), (0, -0.15, 0.45)], [0.074, 0.068, 0.068]), COAT, "head")
+def trunk(b, f, coat, neck=1.0):
+    """The standing body: chest, a waist drawn up, round haunches, tapering legs bent at knee and hock, round paws."""
+    j, g, w = f.j, f.girth, f.stout
+    b.add("chest", ell((0, -0.082, j + 0.026), (0.07 * g, 0.078, 0.086 * g)), coat, "body")
+    b.add("middle", ell((0, 0.02, j + 0.032), (0.0615 * g, 0.135, 0.07 * g)), coat, "body")
+    b.add("rump", ell((0, 0.112, j + 0.024), (0.069 * g, 0.079, 0.08 * g)), coat, "body")
+    n = f.H + (0, 0.022, -0.05); b.add("neck", tube([(0, -0.082, j + 0.045), (0, -0.103, j + 0.105), n], [0.068 * neck, 0.056 * neck, 0.054 * neck]), coat, "head")
+    k = j / 0.26
+    b.each("foremass", lambda s: ell((0.045, -0.083 + 0.2 * (f.fore[s][1] + 0.08), j - 0.02), (0.038 * w, 0.049 * w, 0.076 * k)), coat, "leg{s}")
+    b.each("fore", lambda s: tube([(0.047, -0.082, j - 0.035), (0.051, -0.076 + 0.38 * (f.fore[s][1] + 0.08), 0.55 * j), f.fore[s] + (0, 0.017, 0.24 * j), f.fore[s] + (0, 0.009, 0.033)], np.array([0.0395, 0.0315, 0.0265, 0.0275]) * w), coat, "leg{s}")
+    b.each("haunch", lambda s: ell((0.045, 0.112 + 0.3 * (f.hind[s][1] - 0.12), j - 0.022), (0.043 * w, 0.067 * w, 0.085 * k), rot=(-14, 0, 0)), coat, "hind{s}")
+    b.each("hind", lambda s: tube([(0.047, 0.1 + 0.35 * (f.hind[s][1] - 0.12), j - 0.055), (0.052, f.hind[s][1] + 0.01, 0.57 * j), f.hind[s] + (0, 0.034, 0.4 * j), f.hind[s] + (0, 0.022, 0.2 * j), f.hind[s] + (0, 0.009, 0.033)], np.array([0.0475, 0.037, 0.0295, 0.026, 0.0275]) * w), coat, "hind{s}")
+    r = np.array([0.036, 0.046, 0.025]) * f.foot * w
+    lx.paw(b, "forepaw", {s: f.fore[s] + (0, -0.006, 0) for s in "RL"}, r, coat, "leg{s}"); lx.paw(b, "hindpaw", {s: f.hind[s] + (0, -0.006, 0) for s in "RL"}, r * (0.97, 0.97, 0.97), coat, "hind{s}")
 
 
-def add_body():
-    # A deep sturdy trunk: chest, middle and rump, its belly low enough that the legs show short under it
-    k.add("chest", ell((0, -0.065, BODY_Z), (0.075, 0.082, 0.096)), COAT, "body")
-    k.add("middle", ell((0, 0.03, BODY_Z + 0.004), (0.068, 0.11, 0.084)), COAT, "body")
-    k.add("rump", ell((0, 0.12, BODY_Z), (0.074, 0.072, 0.092)), COAT, "body")
+def seat(b, f, coat, neck=1.0, top=0.0):
+    """The sitting body: a pear that leans on two straight forelegs, the haunches folded at its sides; the hind legs go with it,
+    since a bone at the hip would swing them off the ground. top: how much higher the chest is carried."""
+    g, w = f.girth, f.stout; T = f.j + top
+    b.add("rump", ell((0, 0.082, 0.098), (0.083 * g, 0.092, 0.097)), coat, "body")
+    b.add("middle", tube([(0, 0.085, 0.11), (0, 0.048, 0.165), (0, 0.002, T - 0.02), (0, -0.032, T + 0.032)], np.array([0.09, 0.0855, 0.07, 0.055]) * g, seg=20), coat, "body")
+    b.add("chest", ell((0, -0.052, T - 0.01), (0.066 * g, 0.063, 0.092), rot=(-10, 0, 0)), coat, "body")
+    n = f.H + (0, 0.018, -0.05); b.add("neck", tube([(0, -0.055, T + 0.03), (0, -0.07, (T + n[2]) / 2 + 0.03), n], [0.056 * neck, 0.05 * neck, 0.046 * neck]), coat, "head")
+    b.each("foremass", lambda s: ell((0.04, -0.066, T - 0.055), (0.033 * w, 0.038 * w, 0.064)), coat, "leg{s}")
+    b.each("fore", lambda s: tube([(0.041, -0.066, T - 0.06), (0.043, -0.08, 0.5 * T), f.fore[s] + (0, 0.012, 0.055), f.fore[s] + (0, 0.008, 0.03)], np.array([0.033, 0.0275, 0.024, 0.0245]) * w), coat, "leg{s}")
+    b.add("haunch", ell((0.06 * g, 0.062, 0.083), (0.044 * w, 0.076 * w, 0.08), rot=(10, 0, 0)), coat, "body", mirror=True)
+    r = np.array([0.031, 0.041, 0.0225]) * f.foot * w
+    lx.paw(b, "forepaw", {s: f.fore[s] + (0, -0.006, 0) for s in "RL"}, r, coat, "leg{s}")
+    b.add("shank", ell((0.075 * g, 0.012, 0.021), (0.025 * w, 0.058, 0.0205)), coat, "body", mirror=True)
+    lx.paw(b, "hindpaw", {s: np.array([0.077 * g, -0.03, 0]) for s in "RL"}, r, coat, "body")
 
 
-def add_legs(color=COAT):
-    # Eevee's leg and paw, longer: a broad shoulder and thigh covering the upper half of each leg, the leg tapering
-    # under it, a clear paw
-    k.add("shoulder", ell((LEG_X + 0.006, FORE_Y + 0.004, 0.215), (0.046, 0.056, 0.1)), color, "leg{s}", mirror=True)
-    k.add("leg", tube([(LEG_X, FORE_Y + 0.005, 0.22), (LEG_X + 0.002, FORE_Y, 0.12), (LEG_X + 0.003, FORE_Y - 0.004, 0.035)],
-                      [0.042, 0.034, 0.03]), color, "leg{s}", mirror=True)
-    k.add("paw", ell((LEG_X + 0.003, FORE_Y - 0.016, 0.022), (0.034, 0.045, 0.024)), color, "leg{s}", mirror=True)
-    k.add("thigh", ell((LEG_X + 0.006, HIND_Y + 0.008, 0.215), (0.05, 0.07, 0.105)), color, "hind{s}", mirror=True)
-    k.add("hind", tube([(LEG_X + 0.002, HIND_Y + 0.012, 0.2), (LEG_X + 0.003, HIND_Y + 0.026, 0.12),
-                        (LEG_X + 0.003, HIND_Y + 0.012, 0.065), (LEG_X + 0.003, HIND_Y, 0.035)],
-                       [0.044, 0.034, 0.031, 0.03]), color, "hind{s}", mirror=True)
-    k.add("hpaw", ell((LEG_X + 0.003, HIND_Y - 0.016, 0.022), (0.034, 0.045, 0.024)), color, "hind{s}", mirror=True)
+def head(b, f, coat, snout=1.0, cheek=1.0):
+    """A round skull, full cheeks and a small muzzle set low. Between b.look and b.ahead."""
+    s = f.s
+    b.add("skull", ell(f.H, np.array([0.09, 0.091, 0.085]) * s), coat, "head")
+    b.add("cheek", ell(f.at(0.038, -0.03, -0.03), np.array([0.052 * cheek, 0.056, 0.048]) * s), coat, "head", mirror=True)
+    b.add("muzzle", tube([f.at(0, -0.045, -0.024), f.at(0, -0.078 - 0.01 * snout, -0.03), f.at(0, -0.086 - 0.024 * snout, -0.033)], np.array([0.054, 0.039, 0.0265]) * s), coat, "head")
 
 
-def along(P, pts, n=200):
-    """Nearest place on a polyline (|x| taken, so a mirrored part's both sides): its share of the length and the offset."""
-    pts = np.array(pts, float)
-    seg = np.linalg.norm(np.diff(pts, axis=0), axis=1)
-    cum = np.concatenate([[0], np.cumsum(seg)]); L = cum[-1]
-    s = np.linspace(0, L, n)
-    line = np.stack([np.interp(s, cum, pts[:, i]) for i in range(3)], axis=1)
-    Q = P.copy(); Q[:, 0] = np.abs(Q[:, 0])
-    j = np.concatenate([((Q[a:a + 4000, None, :] - line[None]) ** 2).sum(2).argmin(1) for a in range(0, len(Q), 4000)])
-    return s[j] / L, Q - line[j]
+def leaf(b, name, pts, wide, thick, face, colour, bone, mirror=False, fuse=True, seg=20, **kw):
+    """A full leaf drawn to a point along a curve: wide across it, thick toward face."""
+    lock(b, name, pts, np.array(wide, float), face, colour, bone, f=thick, fuse=fuse, mirror=mirror, seg=seg, **kw)
 
 
-# --- the ears: long and pointed, leaning out and a little back, dark inside (no lining), a wide yellow band round
-#     their middle ---------------------------------------------------------------------------------------------------
-EAR = [(0.055, -0.135, 0.575), (0.075, -0.13, 0.63), (0.097, -0.124, 0.69), (0.118, -0.117, 0.75), (0.136, -0.11, 0.805)]
-EAR_R = [0.044, 0.058, 0.058, 0.038, 0.004]
-
-
-def add_ears():
-    k.add("ear", blade(EAR, EAR_R, (0, 1, 0), 0.4), COAT, "ear{s}", mirror=True)
-
-    def band(P):
-        t, off = along(P, EAR)
-        return (inside(np.abs(t - 0.5) - 0.095, 0.0025) * (np.linalg.norm(off, axis=1) < 0.06) * (P[:, 2] > 0.6))
-    k.paint(band, GOLD, on=["ear"])
-
-
-# --- the tail: thick and pointed, back and up, swung out to the model's +X side as Eevee's is, a wide yellow band
-#     round its fullest part --------------------------------------------------------------------------------------------
-TAIL = [(0.0, 0.15, 0.3), (0.02, 0.2, 0.335), (0.05, 0.25, 0.39), (0.08, 0.285, 0.45), (0.1, 0.31, 0.51),
-        (0.115, 0.325, 0.565)]
-TAIL_R = [0.03, 0.062, 0.086, 0.084, 0.052, 0.004]
-
-
-def add_tail():
-    k.add("tail", blade(TAIL, TAIL_R, unit(1, -0.6, 0), 0.75), COAT, "tail")
-
-    def band(P):
-        t, off = along(P, TAIL)
-        return inside(np.abs(t - 0.5) - 0.085, 0.0025) * (np.linalg.norm(off, axis=1) < 0.12) * (P[:, 1] > 0.17)
-    k.paint(band, GOLD, on=["tail"])
-
-
-# --- the rings: patches on the fused surface, a thick yellow ring round the coat's own colour ------------------------
-CC, CG = srgb(COAT), srgb(GOLD)
-
-
-def ring(inner):
-    def f(u, v):
-        c = np.tile(CC, (len(u), 1))
-        c[u * u + v * v > inner * inner] = CG
-        return c
+def neck_share(low, high, most=1.0):
+    """A weigh for build(): what stands round the neck goes with the body below and, by most of it, with the head above."""
+    def f(P, W, bi):
+        s = most * smoothstep(low, high, P[:, 2]); W = np.zeros_like(W); W[:, bi["head"]] = s; W[:, bi["body"]] = 1 - s
+        return W
     return f
 
 
-def add_rings():
-    # The shoulders and the thighs, upright ovals on their outer sides
-    k.decal((LEG_X + 0.06, FORE_Y + 0.004, 0.205), (1, 0, 0), (0.034, 0.055), ring(0.6), eps=0.004, rings=20, segs=56,
-            mirror=True)
-    k.decal((LEG_X + 0.06, HIND_Y + 0.008, 0.21), (1, 0, 0), (0.04, 0.058), ring(0.6), eps=0.004, rings=20, segs=56,
-            mirror=True)
-    # The forehead, an upright oval just over the eyes
-    n = unit(0, -0.6, 0.8)
-    k.decal(H + n * 0.1, n, (0.027, 0.037), ring(0.52), eps=0.004, rings=20, segs=56)
+def vane(b, name, O, along, face, A, B, look, bone, high=0.01, low=0.01, bend=None, n=46, m=27, mirror=False, back=None, surface="fur", **kw):
+    """
+    An ear, a fin, a leaf of a tail as one smooth cushion: A and B its two edges from root to tip as (across, along) from O in
+    metres, face the way its good side looks; look(u, v) gives the colours of that side from the same measures, back those of
+    the other (or one colour); bend(v): how far it curls toward its face at v.
+    """
+    d = unit(*along); n_ = np.array(face, float); n_ = unit(*(n_ - d * (n_ @ d))); x = np.cross(d, n_); O = np.array(O, float)
+    at = lambda u, v, l: O + np.outer(u, x) + np.outer(v, d) + np.outer(np.asarray(l) + (bend(np.asarray(v)) if bend else 0), n_)
+    (V, F), U, K = cushion(at, A, B, high, low, n=n, m=m, **kw); q = (V - O) @ n_ - (bend(U[:, 1]) if bend else 0)
+    C = look(U[:, 0], U[:, 1]); D = C if back is None else np.tile(srgb(back), (len(U), 1)) if isinstance(back, str) else back(U[:, 0], U[:, 1])
+    b.add(name, (V, F), None, bone, tint=np.where((q >= -1e-5)[:, None], C, D), fuse=False, mirror=mirror, surface=surface)
 
 
-# --- the face ---------------------------------------------------------------------------------------------------------
-CI = srgb(INK)
+def fields(ground, *areas, edge=0.0021):
+    """Colours for a vane: the ground, then each (outline, colour) laid over what is under it."""
+    def f(u, v):
+        C = np.tile(srgb(ground), (len(u), 1))
+        for O, c in areas:
+            m = lx.poly_mask(u, v, O, edge=edge)[:, None]; C = C * (1 - m) + srgb(c) * m
+        return C
+    return f
 
 
-def add_nose(at=H + (0, -0.145, -0.03), half=(0.013, 0.009), color=NOSE):
-    k.decal(at, unit(0, -1, 0.1), half, color, eps=0.003, outline=polygon([(-1, 0.7), (1, 0.7), (0, -1)]),
-            rings=6, segs=24)
+def burst(b, name, spikes, colour, bone, first=0, mid=0.62, **kw):
+    """Spikes or tips of fur that leave a mass, each (root, tip, half its width): run into one mesh with what they stand on, so
+    that only their points break its outline."""
+    for i, (p, q, r) in enumerate(spikes):
+        p, q = np.array(p, float), np.array(q, float); b.add(f"{name}{first + i}", outward(tube([p, p * 0.5 + q * 0.5, q], [r, r * mid, 0.0022], seg=12, per=5)), colour, bone, **kw)
 
 
-def mouth(u, v):
-    c = np.tile(CC, (len(u), 1))
-    c[(np.abs(v - (-0.2 + 1.4 * (np.abs(u) - 0.45) ** 2)) < 0.26) & (np.abs(u) < 0.88)] = CI
-    return c
+def ring(b, c, n, half, wide, colour, on, turn=0.0, reach=0.06):
+    """A ring painted on the coat about c, seen along n: half its half sizes, wide its band's width."""
+    n = unit(*n); x = unit(*np.cross((0, 0, 1.0), n)); y = np.cross(n, x); a = math.radians(turn); x, y = x * math.cos(a) + y * math.sin(a), y * math.cos(a) - x * math.sin(a); c = np.array(c, float); h = np.array(half, float)
+    def f(P):
+        q = P - c; u, v = q @ x, q @ y; e = np.hypot(u / h[0], v / h[1]); i = np.hypot(u / (h[0] - wide), v / (h[1] - wide))
+        return inside((e - 1) * h.min(), 0.0022) * inside((1 - i) * (h.min() - wide), 0.0022) * (np.abs(q @ n) < reach)
+    b.paint(f, colour, on=on)
 
 
-def add_mouth(at=H + (0, -0.138, -0.063), half=(0.024, 0.014), look=mouth):
-    k.decal(at, unit(0, -1, -0.2), half, look, eps=0.003, rings=16, segs=72)
+def face(b, tree, f, ink, nose="#17141A", y=-0.11, z=-0.026, wide=0.026, smile=0.2, size=1.0):
+    """The nose and one small line of a mouth under it."""
+    s = f.s; p = so.Face(tree, f.at(0, y, z), (0, -1, 0.25)); b.add("nose", cutout(p.at, [(u * s * size, v * s * size) for u, v in ((-0.0085, 0.004), (0, 0.0058), (0.0085, 0.004), (0.0045, -0.0035), (0, -0.0055), (-0.0045, -0.0035))], 0.0035, 0.008, 0.008), nose, "head", fuse=False, surface="skin")
+    p = so.Face(tree, f.at(0, y, z - 0.021), (0, -1, -0.2)); w = wide * s; b.add("mouth", cutout(p.at, so.stroke([(-w, smile * w), (-w * 0.5, -0.12 * w), (0, 0.1 * w), (w * 0.5, -0.12 * w), (w, smile * w)], 0.0048 * s), 0.003, 0.008, 0.009), ink, "head", fuse=False, surface="skin")
 
 
-# The eyes: Eevee's way of making them, the shape sharpened into a slanted almond (its top edge falling to the nose)
-# and coloured red with a dark pupil and a white glint; no rim. u outward, v up.
-EYE_DIR = unit(0.5, -0.86, 0.0)
-EYE_HALF = (0.04, 0.032)
-EYE_OUTLINE = [(-1.0, -0.15), (-0.6, 0.35), (0.05, 0.72), (0.65, 0.92), (1.0, 0.65), (0.95, 0.0), (0.6, -0.6),
-               (0.0, -0.85), (-0.6, -0.65)]
-CE, CP = srgb(EYE), srgb(PUPIL)
+def gaze(b, tree, f, p, n, half, outline, layers, ink, **kw):
+    """The eyes in their five states, clear of the head's outline."""
+    q = dict(brow=(0.05, 0.6), rim=1.12, line=0.32, fine=0.012, base=0.006); q.update(kw)
+    ex.eyes_of(b, tree, f.at(*p), unit(*n), (half[0] * f.s, half[1] * f.s), outline, layers, ink, **q)
 
 
-def eye(u, v):
-    c = np.tile(CE, (len(u), 1))
-    c[((u + 0.06) / 0.17) ** 2 + ((v + 0.02) / 0.72) ** 2 < 1] = CP
-    c[((u - 0.32) / 0.17) ** 2 + ((v - 0.38) / 0.17) ** 2 < 1] = (1, 1, 1)
-    return c
-E = H + EYE_DIR * 0.11 + np.array([0, 0, 0.008])
+# ==== Umbreon ==================================================================================================================
+COAT, GOLD, RED, INK = "#3E4A4B", "#F4CE34", "#E8202E", "#0E1012"
+F = Frame(0.26, head=(0, -0.128, 0.2), s=1.0)
+ALMOND = [(-1.12, -0.2), (-0.65, 0.42), (0.0, 0.86), (0.6, 0.9), (1.22, 0.42), (0.75, -0.42), (0.2, -0.88), (-0.45, -0.8)]
 
 
-def eyes(state):
-    look = eye_look(state, eye, CC, srgb(LINE))
-    # Laid by hand, a side each: u runs toward +X on both, so the left one's look and outline are turned over
-    k.decal(E, EYE_DIR, EYE_HALF, look, eps=0.004, rings=20, segs=56, outline=polygon(EYE_OUTLINE))
-    m = np.array([-1, 1, 1.0])
-    k.decal(E * m, EYE_DIR * m, EYE_HALF, lambda u, v: look(-u, v), eps=0.004, rings=20, segs=56,
-            outline=polygon([(-x, y) for x, y in EYE_OUTLINE]))
+def band(b, pts, t0, t1, colour, on, reach=0.09):
+    """A band painted square across a leaf, from t0 to t1 of its length."""
+    L = spline(pts, n=161); c = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]); t = c / c[-1]; T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); size = c[-1]
+    def f(P):
+        r = np.zeros(len(P))
+        for i in range(0, len(P), 4000):
+            p = P[i:i + 4000]; D = ((p[:, None] - L[None]) ** 2).sum(2); j = D.argmin(1); s = t[j] + ((p - L[j]) * T[j]).sum(1) / size
+            r[i:i + 4000] = inside((t0 - s) * size, 0.002) * inside((s - t1) * size, 0.002) * (D.min(1) < reach ** 2)
+        return r
+    b.paint(f, colour, on=on)
 
 
-add_body()
-add_legs()
-add_head()
-add_ears()
-add_tail()
-add_rings()
-add_nose()
-add_mouth()
+def umbreon(src, out):
+    k = Kit(src, coat="fur"); b = lx.Beast(k); f = F
+    trunk(b, f, COAT)
+    # the tail: the ears' leaf at twice the size, up and back and to the right
+    T = [np.array(q) for q in ((0.0, 0.155, 0.295), (0.04, 0.21, 0.335), (0.085, 0.265, 0.39), (0.125, 0.315, 0.465), (0.15, 0.345, 0.55))]
+    leaf(b, "tail", T, [0.026, 0.058, 0.066, 0.046, 0.003], 0.82, (0.8, -0.55, 0.0), COAT, "tail"); band(b, T, 0.46, 0.64, GOLD, ["tail"], reach=0.12)
+    for s, m in (("R", 1), ("L", -1)):
+        ring(b, (0.08 * m, -0.09 + 0.2 * (f.fore[s][1] + 0.08), 0.228), (m, -0.12, 0), (0.025, 0.0375), 0.0115, GOLD, ["fore", "chest"], turn=-12 * m)
+        ring(b, (0.085 * m, 0.108 + 0.3 * (f.hind[s][1] - 0.12), 0.215), (m, 0.05, 0), (0.027, 0.0395), 0.012, GOLD, ["haunch", "hind", "rump", "middle"], turn=-26 * m)
+    b.look((0, -0.105, 0.39), yaw=-24, pitch=-2)
+    head(b, f, COAT, snout=1.15)
+    E = [f.at(0.045, 0.02, 0.055), f.at(0.083, 0.06, 0.098), f.at(0.127, 0.105, 0.147), f.at(0.166, 0.147, 0.19), f.at(0.19, 0.174, 0.222)]
+    leaf(b, "ear", E, [0.021, 0.036, 0.0415, 0.029, 0.003], 0.72, (0.55, -0.6, -0.15), COAT, "head", mirror=True)
+    band(b, E, 0.5, 0.69, GOLD, ["ear"]); band(b, [p * (-1, 1, 1) for p in E], 0.5, 0.69, GOLD, ["ear"])
+    ring(b, f.at(0, -0.07, 0.062), (0, -0.74, 0.67), (0.0195, 0.0295), 0.0095, GOLD, ["skull"], reach=0.05)
+    tree = b.skin(0.0056); face(b, tree, f, INK, wide=0.022, smile=-0.25); b.ahead()
+    b.build(voxel=0.0056, smooth=5, band=0.004, wband=0.045)
+    b.again(); cut = lambda O: ex.within(O, ALMOND)
+    gaze(b, tree, f, (0.058, -0.07, -0.004), (0.8, -0.6, 0.04), (0.033, 0.0215), ALMOND, [(None, RED, None), (so.oval(0.17, 0.8, (-0.12, 0.0)), INK, None), (so.oval(0.17, 0.24, (-0.42, 0.34)), "#FFFFFF", None)], INK, brow=(-0.02, 0.4), shut="#0A0C0E", rim=1.16)
+    b.ahead(); k.export(out)
 
-k.build(voxel=0.0058)
-k.eye_states(eyes)
-k.export(out)
+
+if __name__ == "__main__":
+    umbreon(*args())
