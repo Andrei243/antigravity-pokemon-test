@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, hull, slab, srgb, inside, smoothstep, unit, args, sibling
 
-sm = sibling("samurott")
+sm = sibling("samurott_first")
 o = sm.o
 NAVY, PALE, STEEL, RIDGE, WHITE, NOSE = "#40547A", "#96ACC8", "#96A6BE", "#6A7892", "#F2EEDC", sm.NOSE
 GOLD, CREAM, EDGE, SHEATH = "#E8BE46", "#ECE2BE", "#D4DCE8", "#28344F"

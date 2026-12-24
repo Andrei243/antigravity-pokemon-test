@@ -9,7 +9,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from sculptkit import variant, sibling, args
 
-g = sibling("genesect")
+g = sibling("genesect_first")
 
 DRIVES = {
     "Douse": "#28A8E0",
@@ -20,7 +20,7 @@ DRIVES = {
 
 
 def drive(src, out, which):
-    variant("genesect", None, src, out, recolor={g.DRIVE: DRIVES[which]})
+    variant("genesect_first", None, src, out, recolor={g.DRIVE: DRIVES[which]})
 
 
 if __name__ == "__main__":
