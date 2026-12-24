@@ -1,134 +1,205 @@
-# Nidoking sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Nidoking (No. 34) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/nidoking.py -- <the export's Nidoking.glb> <out.glb>
-# Grown from nidoranm.py and nidorino.py (the line's lilac, its ears with their teal lining and notched edges, its
-# horn and spines as solid pieces, its white claws and fangs, Nidorino's white scowling eye), by their functions.
-# From the references: a heavy biped reptile, the thighs one with a leaning body, short thick shins and broad feet
-# each with one great white claw; a pale belly from the throat down, crossed by lines like plates; a long thick
-# horn on the forehead and a spike behind it; great ears, rounder than Nidorino's, teal inside, notched behind;
-# the mouth open and pink, white fangs above and below; thick arms carried forward and down, two white claws a hand;
-# spines down the back; a thick tail ringed by grooves, curling up to one side, two white spikes along it.
-import os, sys
+# From its two pictures: a brawler of a dragon, crouched wide and leaning forward. A great pale belly in three lapped plates,
+# thighs out to the sides with a pad of armour on each knee, one huge white claw a foot; round shoulders, thick forearms
+# held out with claws hanging; and low between them a broad head with a long horn on its snout, a wicked open grin full of
+# teeth, spikes on the crown and the cheeks and two enormous ears with torn edges, teal inside; a ringed tail curling up.
+# For Nidoqueen, Tyranitar and Blastoise: Titan (a Beast that knows its hide's paint again round a carved mouth, gape),
+# talon, seam, dish (an ear or a fin from an outline in the picture's pixels), rings (a ringed tail), teeth, eyes.
+import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from types import SimpleNamespace
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, ring_band, inside, unit, boxy, sibling, args
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, hull, blade, boxy, inside, smoothstep, unit, srgb, spline, outward, args, sibling
 
-N = sibling("nidoranm")
-LILAC, CLAW = N.LILAC, N.CLAW
-BELLY, PLATE, GROOVE, MOUTH = "#E6E0E8", "#AEA4B6", "#9A6AA8", "#D8707E"
+lx = sibling("luxio"); fr = sibling("froslass"); rh = sibling("rhydon"); ramp, eyes5, poly_mask = rh.ramp, rh.eyes5, lx.poly_mask
+HIDE, HIDELT, HIDEDK, SEAM, INK = "#B57CBE", "#C994D0", "#97639F", "#6B4A5E", "#1B171C"
+PALE, PALEDK = "#D3D3D6", "#A9A6AE"
+TEAL, TEALDK, MOUTH, TONGUE, WHITE = "#1BA6A8", "#0D7A92", "#C84F50", "#E0857B", "#EDEEF0"
+CLAW = [(0, "#B4B6BC"), (0.4, "#DADCE0"), (1, "#EEF0F2")]
 
-L = SimpleNamespace(
-    H=np.array([0.0, -0.13, 0.69]),                    # the head bone is at 0, -0.06, 0.64
-    HR=np.array([0.112, 0.118, 0.1]),
-    ear_base=(0.07, -0.08, 0.75), ear_d=(0.52, 0.32, 0.8), ear_n=(0.5, -1.0, 0.15),
-    ear_len=0.25, ear_w=0.23, ear_t=0.04, ear_point=1.0, notches=3, notch=0.4,
-    lining_at=0.48, lining_w=0.74, lining_h=0.35,
-    horn_base=(0, -0.2, 0.765), horn_d=(0, -0.58, 0.81), horn_len=0.17, horn_r=0.046,
-    iris=N.SCLERA, pupil="#1A0C10", pupil_w=0.42, brow=0.28, brow_slope=0.95,
-    eye_c=None, eye_n=None, eye_h=(0.032, 0.03), eye_up=(0, 0.15, 1),
-)
-L.eye_n = unit(0.55, -0.8, 0.22)
-L.eye_c = L.H + np.array([0.0, -0.02, 0.0]) + L.eye_n * 0.105
 
-# The tail's line: thick at the hips, back along the ground and curling up to the model's +X side
-TAIL = np.array([(0, 0.12, 0.33), (0.02, 0.27, 0.22), (0.1, 0.42, 0.17), (0.23, 0.5, 0.21), (0.33, 0.48, 0.3),
-                 (0.36, 0.4, 0.4)])
-TAIL_R = [0.13, 0.11, 0.085, 0.062, 0.042, 0.012]
+# ==== for the four of them ===================================================================================================
+class Titan(lx.Beast):
+    """A heavy beast on two legs: it remembers how its hide is painted, to paint it afresh round a carved mouth."""
+    hide = HIDE; coats = (); mouths = ()
+
+    def paint(self, mask, colour, on=None):
+        super().paint(mask, colour, on=on)
+        if on is None or "skull" in on:
+            self.coats = (*self.coats, (mask, colour, self.M))
+
+    def coat(self, P):
+        C = np.tile(srgb(self.hide), (len(P), 1)); was = self.M
+        for mask, colour, M in self.coats:
+            self.M = M; m = np.asarray(mask(self.back(P)), float)[:, None]; C = C * (1 - m) + srgb(colour) * m
+        self.M = was; return C
+
+    def gape(self, name, shape, colour):
+        """A mouth cut out of the head: any closed shape."""
+        V, F = shape; self.add(name, shape, colour, "head", carve=True); W = self.out(V); self.mouths = (*self.mouths, (BVHTree.FromPolygons(W.tolist(), [tuple(f) for f in F]), colour))
+
+    def form(self, **kw):
+        """Builds the body; the kit colours a voxel round a carved hollow, and here the lips take the hide's paint again."""
+        ob = self.build(**kw); P = np.asarray(self.k.surfaces[self.k.name][0], float); d = np.full(len(P), 9.0); C = self.coat(P); M = C.copy()
+        for tree, colour in self.mouths:
+            for i in range(len(P)):
+                q = tree.find_nearest(Vector(P[i]), 0.03)
+                if q[0] is not None:
+                    e = float((Vector(P[i]) - q[0]).length) * (1 if (Vector(P[i]) - q[0]).dot(q[1]) > 0 else -1)
+                    if abs(e) < abs(d[i]):
+                        d[i] = e; M[i] = srgb(colour)
+        m = inside(d - 0.0035, 0.002)[:, None]; C = C * (1 - m) + M * m; data = ob.data.color_attributes["Color"].data; near = np.abs(d) < 0.02
+        for l in ob.data.loops:
+            if l.vertex_index < len(P) and near[l.vertex_index]:
+                data[l.index].color = (*C[l.vertex_index], 1)
+        return ob
+
+    def eyes(self, p, n, half, outline, look, lid, **kw):
+        """A pair in five states, p and n in the head's own frame."""
+        R = self.M[0] if self.M is not None else np.eye(3); E = [(self.out(np.array(p) * (s, 1, 1)), np.array(n) * (s, 1, 1) @ R.T) for s in (1, -1)]
+        eyes5(self, self.k.name, E, half, outline, look, lid, INK, rim=INK, **kw)
+
+
+def hit(tree, o, d):
+    h = tree.ray_cast(Vector(o), Vector(unit(*d))); return (np.array(h[0]), np.array(h[1])) if h[0] is not None else (None, None)
+
+
+def talon(b, name, bone, p, d, L, r, stops=CLAW, droop=(0, 0, -1), flat=1.0, sink=0.35):
+    """A thick claw set in the flesh, bent a little toward droop."""
+    p, d, q = np.array(p, float), unit(*d), np.array(droop, float); V, F = outward(tube([p - d * L * sink, p + d * L * 0.25 - q * L * 0.03, p + d * L * 0.65 + q * L * 0.02, p + d * L + q * L * 0.14], [r, r, r * 0.68, r * 0.08], seg=14, per=4))
+    if flat != 1.0:
+        w = unit(*np.cross(d, (0, 0, 1.0))); u = np.cross(w, d); V = V - np.outer(((V - p) @ u) * (1 - flat), u)
+    b.add(name, (V, F), None, bone, tint=ramp(np.clip((V - p) @ d / L, 0, 1), stops), fuse=False, surface="shell")
+
+
+def seam(b, tree, name, pts, bone, r=0.0032, colour=SEAM, per=8, reach=0.3):
+    """A crease drawn on the hide: pts are (place, way out) pairs or places cast from the front."""
+    P = spline(pts, per=per); L = [hit(tree, p + np.array([0, -reach, 0]), (0, 1, 0))[0] for p in P]; L = [p + np.array([0, -0.0016, 0]) for p in L if p is not None]; m = len(L); r = r * 1.45
+    b.add(name, outward(tube(L, [r * min(1, 0.25 + 3 * min(i, m - 1 - i) / m) for i in range(m)], seg=8, per=1)), colour, bone, fuse=False)
+
+
+def dish(b, name, outline, fields, q, at0, origin, right, up, ground, back, cup=0.02, thick=0.009, edge=0.0045, centre=None, bone="head", mirror=True, step=5.0):
+    """An ear from its outline in a picture's pixels: at0 the pixel that lies on origin, q the size of one; hollow by cup."""
+    x = unit(*right); y = np.array(up, float); y = unit(*(y - x * (y @ x))); n = np.cross(x, y); O = np.array(outline, float); c = np.array(centre) if centre is not None else O.mean(0); R = np.abs(O - c).max(0)
+    def at(u, v, l):
+        u, v, l = (np.ravel(a) for a in np.broadcast_arrays(u, v, l)); r = np.clip(((u - c[0]) / R[0]) ** 2 + ((v - c[1]) / R[1]) ** 2, 0, 1)
+        return np.array(origin) + np.outer((u - at0[0]) * q, x) - np.outer((v - at0[1]) * q, y) + np.outer(l - cup * (1 - r), n)
+    (V, F), C = fr.cushion(at, outline, ground, fields=fields, thick=thick, edge=edge, round_=10.0, step=step); m = len(V) // 2; C = np.array(C); C[m:] = srgb(back); b.add(name, (V, F), None, bone, tint=C, fuse=False, mirror=mirror, surface="skin")
+
+
+def rings(b, name, pts, radii, cuts, bone="tail", hide=HIDE, light=HIDELT, dark=HIDEDK, line=SEAM, n=97, seg=30):
+    """A tail turned from a line, a dark groove at each of cuts, light before it and shade behind."""
+    L = spline(pts, n=n); t = np.linspace(0, 1, n); R = np.interp(t, np.linspace(0, 1, len(radii)), radii); C = np.tile(srgb(hide), (n, 1))
+    for c in cuts:
+        j = int(round(c * (n - 1))); R[j] *= 0.955; C[j] = srgb(line); R[j - 1] *= 1.012; C[j - 1] = srgb(light); C[j + 1] = srgb(dark) * 0.6 + srgb(hide) * 0.4
+    (V, F), a = rh.turned(L, R, C, seg); C = np.repeat(C, seg, 0); b.add(name, (V, F), None, bone, tint=np.concatenate([C, C[:1], C[-1:]]), fuse=False, surface="skin")
+
+
+def teeth(b, tree, name, plane, angles, about, up, size, inset=0.007, colour=WHITE):
+    """Teeth round a jaw's lip: plane(y) the height of its cut face, angles round about (0 the front, + the +X side), up 1 for
+    the lower jaw's. size(a) gives (length, radius)."""
+    for i, a in enumerate(angles):
+        a = math.radians(a); d = np.array([math.sin(a), -math.cos(a), 0]); z = plane(about[1] - 0.1)
+        for _ in range(4):
+            o = np.array([about[0], about[1], z - 0.012 * up]); p, _n = hit(tree, o + d * 0.4, -d)
+            if p is None:
+                break
+            z = plane(p[1])
+        if p is None:
+            continue
+        L, r = size(a); q = p - d * (inset + r * 0.6); q[2] = z; u = np.array([0, 0, up]); b.add(f"{name}{i}", outward(tube([q - u * 0.006, q + u * L * 0.35, q + u * L + d * 0.002], [r, r * 0.85, r * 0.08], seg=10, per=3)), colour, "head", fuse=False, surface="shell")
+
+
+def fierce(iris, pupil=INK, at=(-0.12, 0.0), r=(0.4, 0.6), glint=True, white="#F0EFEF", core=0.5):
+    def look(u, v):
+        c = np.tile(srgb(white), (len(u), 1)); d = np.hypot((u - at[0]) / r[0], (v - at[1]) / r[1]); c[d < 1] = srgb(iris); c[d < core] = srgb(pupil)
+        if glint:
+            c[np.hypot((u - at[0] - 0.12) / 0.13, (v - at[1] - 0.26) / 0.16) < 1] = 1.0
+        return c
+    return look
+
+
+# ==== Nidoking ===============================================================================================================
+HC = np.array([0, -0.165, 0.595]); HY, HZ, OPEN = HC[1] + 0.01, HC[2] - 0.062, 0.45
+
+
+def add_body(b):
+    A = lambda n, s, bone="body", **kw: b.add(n, s, HIDE, bone, **kw)
+    A("belly", ell((0, -0.055, 0.245), (0.178, 0.172, 0.165))); A("hips", ell((0, 0.03, 0.2), (0.185, 0.155, 0.125))); A("chest", ell((0, -0.05, 0.425), (0.158, 0.142, 0.125), rot=(-8, 0, 0))); A("back", ell((0, 0.05, 0.4), (0.15, 0.125, 0.17))); A("nape", ell((0, -0.03, 0.535), (0.12, 0.125, 0.1)))
+    A("thigh", ell((0.195, -0.005, 0.205), (0.1, 0.135, 0.13), rot=(10, 0, -18)), bone="leg{s}", mirror=True); A("knee", ell((0.232, -0.1, 0.205), (0.068, 0.056, 0.082), rot=(-8, 0, 14), deform=boxy(2.3)), bone="leg{s}", mirror=True)
+    A("shin", tube([(0.222, -0.03, 0.15), (0.236, -0.055, 0.105), (0.242, -0.06, 0.09)], [0.09, 0.088, 0.086]), bone="leg{s}", mirror=True); A("foot", ell((0.247, -0.1, 0.045), (0.083, 0.095, 0.05), rot=(0, 0, 12), deform=boxy(2.4)), bone="leg{s}", mirror=True)
+    A("shoulder", ell((0.198, -0.045, 0.505), (0.086, 0.085, 0.086)), bone="arm{s}", mirror=True)
+    b.each("arm", lambda s: tube([(0.24, -0.05, 0.512), (0.3, -0.06, 0.505), (0.345, -0.1, 0.475)] if s == "R" else [(0.24, -0.06, 0.512), (0.3, -0.09, 0.51), (0.34, -0.14, 0.495)], [0.055, 0.056, 0.062]), HIDE, "arm{s}")
+    b.each("fore", lambda s: tube([(0.325, -0.075, 0.505), (0.362, -0.13, 0.468), (0.378, -0.185, 0.41)] if s == "R" else [(0.325, -0.115, 0.52), (0.37, -0.18, 0.49), (0.392, -0.24, 0.44)], [0.064, 0.073, 0.062], seg=22), HIDE, "arm{s}")
+
+
+def plates(P):
+    """How far the belly's pale plates reach to each side, by height."""
+    return np.interp(P[:, 2], [0.085, 0.11, 0.17, 0.25, 0.32, 0.345, 0.4, 0.46, 0.52, 0.56], [0.0, 0.075, 0.135, 0.158, 0.148, 0.122, 0.132, 0.128, 0.1, 0.07])
+
+
+def add_claws(b):
+    for s, t in ((1, "R"), (-1, "L")):
+        talon(b, "toe" + t, "leg" + t, (0.256 * s, -0.178, 0.034), (0.2 * s, -1, -0.04), 0.092, 0.046, flat=0.8)
+        e = np.array([0.38, -0.195, 0.392]) if s > 0 else np.array([-0.396, -0.252, 0.422])
+        for i, (p, d) in enumerate((((-0.035, -0.022, 0.0), (-0.35, -0.6, -1)), ((0.012, -0.036, -0.006), (0.0, -0.7, -1)), ((0.046, 0.006, 0.004), (0.3, -0.35, -1)))):
+            talon(b, f"claw{t}{i}", "arm" + t, e + np.array(p) * (s, 1, 1) + (0, 0, -0.018), np.array(d) * (s, 1, 1), 0.056, 0.0205, droop=(0, 0.6, 0))
+
+
+EAR = [(210, 206), (222, 172), (236, 142), (246, 122), (253, 104), (261, 122), (286, 108), (317, 99), (311, 124), (324, 146), (315, 160), (311, 188), (294, 208), (268, 224), (243, 228)]
+EARIN = [(219, 206), (229, 180), (246, 152), (268, 135), (292, 130), (308, 139), (313, 158), (305, 182), (288, 203), (264, 219), (244, 224)]
+EARDK = [(221, 206), (233, 178), (250, 156), (266, 147), (279, 150), (284, 166), (277, 188), (260, 206), (240, 218)]
+
+
+def add_head(b):
+    A = lambda n, s, c=HIDE, **kw: b.add(n, s, c, "head", **kw)
+    b.look((0, -0.1, 0.56), yaw=-7, pitch=7, size=1.12)
+    A("skull", ell(HC, (0.115, 0.118, 0.094), deform=boxy(2.2))); A("snout", tube([HC + (0, -0.05, -0.008), HC + (0, -0.12, -0.022), HC + (0, -0.182, -0.042)], [0.098, 0.082, 0.055], seg=22))
+    A("jaw", tube([HC + (0, -0.02, -0.09), HC + (0, -0.09, -0.126), HC + (0, -0.15, -0.158)], [0.094, 0.08, 0.054], seg=22)); A("cheek", ell(HC + (0.075, 0.0, -0.05), (0.05, 0.08, 0.062)), mirror=True)
+    A("brow", tube([HC + (0.028, -0.118, 0.042), HC + (0.07, -0.096, 0.062), HC + (0.11, -0.04, 0.082)], [0.014, 0.021, 0.014]), mirror=True)
+    A("horn", tube([HC + (0, -0.085, 0.022), HC + (0, -0.15, 0.054), HC + (0, -0.215, 0.088), HC + (0, -0.292, 0.112)], [0.058, 0.046, 0.0295, 0.004], seg=20))
+    for i, (p, d, L, r) in enumerate((((0, -0.035, 0.07), (0, -0.12, 1), 0.125, 0.03), ((0, 0.045, 0.06), (0, 0.22, 1), 0.13, 0.028))):
+        o, d = HC + p, unit(*d); A(f"crown{i}", tube([o, o + d * L * 0.5, o + d * L], [r, r * 0.55, 0.0035]))
+    for i, (p, d, L, r) in enumerate((((0.09, 0.035, -0.012), (0.75, 0.62, 0.3), 0.105, 0.032), ((0.085, 0.03, -0.062), (0.72, 0.66, -0.2), 0.09, 0.03))):
+        o, d = HC + p, unit(*d); A(f"barb{i}", blade([o, o + d * L * 0.5, o + d * L], [r, r * 0.6, 0.003], (0.5, -0.8, 0), 0.6), mirror=True)
+    w = 0.135; f, h = 0.27, HY; W = [(s * w, h + 0.004, HZ + z) for s in (1, -1) for z in (0.006, -0.006)] + [(s * w, h - f, HZ + z) for s in (1, -1) for z in (0.004, -f * OPEN)]
+    b.gape("gape", hull(W), MOUTH)
+    dish(b, "ear", EAR, [(EARIN, TEAL), (EARDK, TEALDK)], 0.00198, (229, 214), HC + (0.066, 0.008, 0.046), (0.86, 0.5, -0.12), (0.12, 0.16, 1), HIDELT, HIDE, cup=0.024, centre=(268, 170))
+    b.ahead()
+
+
+def add_mouth(b, tree):
+    """What is in the mouth and on the snout, on the head as it sees itself straight ahead."""
+    b.add("tongue", ell(HC + (0, -0.075, -0.108), (0.052, 0.088, 0.02), rot=(27, 0, 0), sub=3), TONGUE, "head", fuse=False, surface="skin")
+    low = lambda y: HZ - (HY - y) * OPEN; high = lambda y: HZ + 0.004
+    teeth(b, tree, "low", low, (-60, -46, -32, -18, 18, 32, 46, 60), (0, HC[1] - 0.06), 1, lambda a: (0.03, 0.0095)); teeth(b, tree, "high", high, (-78, -20, 20, 78), (0, HC[1] - 0.06), -1, lambda a: (0.044, 0.0125) if abs(a) > 1 else (0.034, 0.0105))
+    for s in (1, -1):
+        p, n = hit(tree, HC + (0.024 * s, -0.5, -0.022), (0, 1, 0)); b.add(f"nostril{s}", ell(p, (0.0085, 0.006, 0.0055), rot=(0, 25 * s, 0), sub=2), INK, "head", fuse=False)
+
+
+EYE = [(-1.0, -0.5), (-0.6, -0.2), (0.1, 0.3), (0.95, 1.0), (1.0, 0.2), (0.7, -0.5), (0.1, -0.86), (-0.55, -0.85)]
+
+
+def head_tree(b):
+    P, F = b.k._fuse(0.009, 4)
+    return BVHTree.FromPolygons(b.back(P).tolist(), F)
 
 
 def nidoking(src, out):
-    k = Kit(src, coat="scales")
-    H, HR = L.H, L.HR
-
-    # The body: a heavy leaning trunk, wide at the hips, the thighs one with it
-    def pear(V):
-        V = V.copy()
-        low = np.clip(-V[:, 2], 0, 1)
-        V[:, :2] *= (1 + 0.12 * low)[:, None]
-        return V
-    TC, TR = np.array([0.0, 0.02, 0.46]), np.array([0.2, 0.17, 0.2])
-    k.add("torso", ell(TC, TR, deform=pear), LILAC, "body")
-    k.add("chest", ell((0, -0.03, 0.58), (0.19, 0.15, 0.11)), LILAC, "body")
-    k.add("hips", ell((0, 0.04, 0.32), (0.2, 0.16, 0.12)), LILAC, "body")
-    k.add("neck", tube([(0, -0.02, 0.6), (0, -0.07, 0.66), (0, -0.1, 0.69)], [0.12, 0.1, 0.09]), LILAC, "head")
-
-    # The legs: thighs fused into the hips, short thick shins, broad feet with one great white claw
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        k.add(f"thigh{side}", ell(np.array((0.16, 0.0, 0.27)) * m, (0.13, 0.145, 0.15)), LILAC, f"leg{side}")
-        k.add(f"shin{side}", tube(np.array([(0.165, -0.01, 0.18), (0.17, -0.02, 0.12), (0.172, -0.03, 0.09)]) * m,
-                                  [0.1, 0.09, 0.082]), LILAC, f"leg{side}")
-        k.add(f"foot{side}", ell(np.array((0.172, -0.06, 0.035)) * m, (0.09, 0.115, 0.04)), LILAC, f"leg{side}")
-        b = np.array((0.172, -0.15, 0.03))
-        k.add(f"toe{side}", hull(np.array([b + (-0.035, 0.03, -0.022), b + (0.035, 0.03, -0.022),
-                                            b + (-0.03, 0.03, 0.03), b + (0.03, 0.03, 0.03),
-                                            b + (0.012, -0.1, -0.008)]) * m), CLAW, f"leg{side}", fuse=False,
-              surface="shell")
-
-    # The arms: thick, forward and a little down, a great forearm, two white claws a hand
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        k.add(f"arm{side}", tube(np.array([(0.17, -0.04, 0.57), (0.26, -0.09, 0.53), (0.3, -0.18, 0.49)]) * m,
-                                 [0.085, 0.078, 0.082]), LILAC, f"arm{side}")
-        k.add(f"fore{side}", ell(np.array((0.3, -0.2, 0.485)) * m, (0.085, 0.1, 0.08), rot=(0, 0, 20 * s)), LILAC,
-              f"arm{side}")
-        for j, (dx, dz) in enumerate(((0.03, 0.02), (-0.035, -0.015))):
-            base = np.array((0.3 + dx, -0.285, 0.475 + dz))
-            N.fang(k, f"handclaw{side}{j}", base * m, (0.25 * s * np.sign(dx), -1, -0.35), 0.05, 0.018,
-                   bone=f"arm{side}")
-
-    # The tail, ringed by grooves, two white spikes along its outer side
-    k.add("tail", tube(TAIL, TAIL_R), LILAC, "tail")
-    for i in range(1, len(TAIL) - 1):
-        a = TAIL[i + 1] - TAIL[i - 1]
-        k.add(f"groove{i}", ring_band(TAIL[i], a, TAIL_R[i] + 0.004, 0.014), GROOVE, "tail", fuse=False,
-              surface="scales")
-    for j, (i, out_) in enumerate(((3, (0.6, 0.6, 0.55)), (4, (0.75, 0.15, 0.65)))):
-        c = TAIL[i]; d = unit(*out_)
-        N.spine(k, f"tailspike{j}", c + d * TAIL_R[i] * 0.7, d, 0.11, 0.06, 0.04, bone="tail", color=CLAW,
-                lean=(0, 0, 1))
-
-    # The head: a broad crown, a snout over a dropped jaw, the mouth open and pink
-    k.add("cranium", ell(H, HR), LILAC, "head")
-    def wedge(V):
-        V = boxy(2.4)(V)
-        V[:, 0] *= 1 + 0.15 * V[:, 1]
-        return V
-    k.add("snout", ell(H + (0, -0.105, -0.025), (0.085, 0.1, 0.058), rot=(-6, 0, 0), deform=wedge), LILAC, "head")
-    k.add("jaw", ell(H + (0, -0.075, -0.105), (0.08, 0.1, 0.038), rot=(16, 0, 0), deform=wedge), LILAC, "head")
-    k.add("cheek", ell(H + (0, -0.02, -0.06), (0.1, 0.07, 0.065)), LILAC, "head")
-    k.add("brow", ell(H + (0.055, -0.07, 0.045), (0.045, 0.055, 0.022), rot=(-15, 0, -12)), LILAC, "head",
-          mirror=True)
-    def gape(V):
-        V = V.copy()
-        V[:, 2] += 0.3 * V[:, 1] ** 2
-        return V
-    k.add("mouth", ell(H + (0, -0.14, -0.07), (0.066, 0.1, 0.028), rot=(-4, 0, 0), deform=gape), MOUTH, "head",
-          carve=True)
-    for m, side in ((1, "R"), (-1, "L")):
-        N.fang(k, "fang" + side, H + (0.045 * m, -0.195, -0.05), (0.1 * m, -0.15, -1), 0.034, 0.012)
-        N.fang(k, "lowfang" + side, H + (0.045 * m, -0.17, -0.098), (0.1 * m, -0.2, 1), 0.026, 0.011)
-
-    # The ears, the horn, the spike behind it and the spines down the back
-    N.ear(k, L)
-    N.horn(k, L)
-    N.spine(k, "crown", H + (0, 0.03, 0.09), (0, 0.25, 1), 0.1, 0.07, 0.04, bone="head", lean=(0, 1, 0))
-    for j, (y, z, ln, lean) in enumerate([(0.1, 0.62, 0.15, 1), (0.15, 0.53, 0.16, -1), (0.18, 0.43, 0.14, 1),
-                                          (0.18, 0.34, 0.11, -1)]):
-        N.spine(k, f"spine{j}", (0.015 * lean, y, z), (0.1 * lean, 0.8, 0.6), ln, 0.1, 0.045, lean=(0, 1, -0.4))
-
-    # The pale belly from the throat down, crossed by lines like plates
-    def belly(P):
-        a = np.abs(np.arctan2(P[:, 0], -(P[:, 1] - 0.02)))
-        top = 0.66 - 0.05 * (a / 1.0) ** 2
-        return inside(a - 0.95, 0.006) * inside(P[:, 2] - top, 0.004) * inside(0.24 - P[:, 2], 0.004) * (P[:, 1] < 0.06)
-    def plates(P):
-        return belly(P) * sum(inside(np.abs(P[:, 2] - z) - 0.004, 0.0025) for z in (0.33, 0.42, 0.51, 0.59))
-    k.paint(belly, BELLY, on=["torso", "chest", "hips", "neck"])
-    k.paint(plates, PLATE, on=["torso", "chest", "hips", "neck"])
-
-    k.build(voxel=0.0075, smooth=4)
-    k.eye_states(N.eyes_of(k, L))
+    k = Kit(src, coat="skin"); b = Titan(k); add_body(b); add_claws(b); add_head(b)
+    b.paint(lambda P: 0.5 * smoothstep(0.2, 0.02, P[:, 2]), HIDEDK); b.paint(lambda P: 0.45 * smoothstep(0.45, 0.72, P[:, 2]), HIDELT)
+    pale = lambda P: inside(np.abs(P[:, 0]) - plates(P), 0.0065) * (P[:, 1] < np.interp(P[:, 2], [0.4, 0.5], [0.02, -0.06])) * (P[:, 2] > 0.085)
+    on = ["belly", "hips", "chest", "back", "nape"]; b.paint(pale, PALE, on=on); b.paint(lambda P: 0.6 * pale(P) * smoothstep(0.2, 0.09, P[:, 2]), PALEDK, on=on)
+    tree = rh.only(b, ("belly", "hips", "chest", "back"))
+    seam(b, tree, "seam0", [(-0.147, 0, 0.318), (-0.07, 0, 0.302), (0, 0, 0.282), (0.07, 0, 0.302), (0.147, 0, 0.318)], "body"); seam(b, tree, "seam1", [(-0.128, 0, 0.362), (-0.06, 0, 0.358), (0, 0, 0.336), (0.06, 0, 0.358), (0.128, 0, 0.362)], "body")
+    for i, (y, z, d, L, r) in enumerate(((0.13, 0.52, (0, 0.75, 0.75), 0.15, 0.055), (0.165, 0.41, (0, 0.9, 0.5), 0.15, 0.06), (0.17, 0.3, (0, 0.95, 0.35), 0.115, 0.052))):
+        o, d = np.array([0, y, z]), unit(*d); b.add(f"spine{i}", blade([o - d * 0.03, o + d * L * 0.45, o + d * L], [r, r * 0.62, 0.003], (1, 0, 0), 0.42), HIDE, "body")
+    rings(b, "tail", [(0, 0.05, 0.225), (0.06, 0.2, 0.185), (0.165, 0.315, 0.175), (0.245, 0.36, 0.255), (0.282, 0.36, 0.38), (0.285, 0.345, 0.5), (0.27, 0.33, 0.6)], [0.14, 0.13, 0.1, 0.082, 0.063, 0.042, 0.009], (0.44, 0.54, 0.64, 0.74, 0.84, 0.93))
+    b.again(); add_mouth(b, head_tree(b)); b.ahead()
+    b.form(voxel=0.0085, smooth=4, band=0.006, wband=0.035)
+    b.again(); b.eyes(HC + (0.082, -0.098, 0.022), unit(0.78, -0.8, 0.12), (0.031, 0.022), EYE, fierce(INK, r=(0.27, 0.5), at=(-0.12, -0.12), core=0.0), "#BB83C3", cut=(0.1, 0.55), shut=1.0, lw=0.22, rimwide=1.16)
     k.export(out)
 
 

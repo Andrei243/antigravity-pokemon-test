@@ -1,119 +1,135 @@
-# Blastoise sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), grown
-# from Squirtle's script (its torso, rim, plates, limbs, paws, eyes and mouth) and Wartortle's (its claws):
+# Blastoise (No. 9) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/blastoise.py -- <the export's Blastoise.glb> <out.glb>
-#
-# The design, from the references: a big, broad, heavy blue turtle; a great brown shell over its back rimmed in white,
-# its plates parted by dark lines; a short silver-grey cannon out of the shell above each shoulder, its back end in a
-# rounded housing of the shell, pointing forward and a little out and up, its bore dark; a head on a short neck, a long
-# snout with a cream jaw and throat, small brown eyes under a heavy brow, small pointed ears dark inside; a cream
-# plastron; thick arms down along the sides with three white claws, thick thighs fused into the body, feet with white
-# claws; a short pointed tail.
+# From its two pictures: a fortress of a turtle. A shell as tall as two thirds of it, brown plates with a raised seam between
+# them and a thick white rim that clasps the body like a harness; out of the shell's shoulders two brown gun ports and a
+# long white cannon in each, thrown forward and out; a cream breast in plates; pillars of legs and thick arms with white
+# claws; and on a short neck a broad calm head with a blunt snout, a cream jaw and small ears, black inside.
+# Built with nidoking.py's helpers. blastoisemega.py and blastoisegmax.py read blastoise_first.py, not this.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, unit, hull, lathe, sibling, args
+from sculptkit import Kit, ell, tube, hull, blade, boxy, inside, smoothstep, unit, srgb, spline, torus, outward, args, sibling
 
-sq = sibling("squirtle")
-wt = sibling("wartortle")
+nk = sibling("nidoking"); rh = nk.rh; ramp = nk.ramp
+HIDE, HIDELT, HIDEDK, SEAM = "#6097CB", "#7FB3E0", "#44739C", "#3A5A7A"
+CREAM, CREAMDK, CREAMLINE = "#E9D8A2", "#C6B075", "#8D7848"
+BROWN, BROWNLT, BROWNDK, BROWNLINE = "#93602F", "#AE7740", "#724621", "#4A2C14"
+RIM, STEEL, BORE = "#D5D8DD", [(0, "#A9ADB6"), (0.4, "#D3D6DC"), (1, "#E2E5EA")], "#1D1E22"
 
-BLUE, CREAM, SHELL, RIM_COL = "#6FA6E0", sq.CREAM, "#94603A", sq.RIM
-METAL, BORE, EARIN, CLAW = "#C9CED6", "#2A2C34", "#22242E", wt.CLAW
-IRIS = "#7A4626"
-
-H = np.array([0, -0.105, 0.805])
-HR = np.array([0.136, 0.138, 0.115])           # 15% over the first build
-HS = 1.15                                      # the same, for the parts placed about the head
-TC = np.array([0, -0.03, 0.47])
-TR = np.array([0.265, 0.2, 0.27])              # broad: 15% wider than the first build
-SC = np.array([0, 0.075, 0.52])
-SR = np.array([0.32, 0.21, 0.33])
-RIM_R = 0.04
-RIM_PLANE = sq.plane(0.035, 0.18, SC[2])
-VOXEL = 0.0075
-
-CB = np.array([0.17, 0.0, 0.715])              # a cannon's back end, inside its housing
-CD = unit(0.12, -1, 0.12)                      # forward, a little out and up: both bores show from the front
-CL, CR, CRI, DEPTH = 0.25, 0.06, 0.042, 0.035
-HOUSING = (np.array([0.17, -0.02, 0.715]), (0.095, 0.08, 0.088))
+HC = np.array([0, -0.135, 0.795])
+SC, SR, TILT = np.array([0, 0.055, 0.43]), np.array([0.262, 0.245, 0.31]), math.radians(-10)
 
 
-def cannon(k):
-    """A short silver-grey barrel out of a rounded housing of shell above the shoulder, a lip at its muzzle."""
-    k.add("housing", ell(*HOUSING), SHELL, "body", mirror=True, surface="shell")
-    k.add("cannon", lathe(CB, CD, [(0, 0.0), (CR, 0.0), (CR, CL - 0.04), (CR * 1.12, CL - 0.035), (CR * 1.12, CL),
-                                   (CRI, CL), (CRI, CL - DEPTH), (0, CL - DEPTH)]),
-          METAL, "body", fuse=False, mirror=True, surface="metal")
-    k.add("bore", lathe(CB + CD * (CL - DEPTH + 0.002), CD, [(0, 0), (CRI * 0.98, 0), (CRI * 0.98, 0.004), (0, 0.004)]),
-          BORE, "body", fuse=False, mirror=True, surface="metal")
+def on_shell(x, z, lift=0.0):
+    """A place on the shell's back from shares of its half width and half height."""
+    y = math.sqrt(max(1 - x * x - z * z, 0.0)); p = SR * (x, y, z); n = unit(x / SR[0], y / SR[1], z / SR[2]); c, s = math.cos(TILT), math.sin(TILT); R = np.array([[1, 0, 0], [0, c, -s], [0, s, c]]); return SC + R @ (p + n * lift), R @ n
+
+
+class Turtle(nk.Titan):
+    hide = HIDE
+
+
+def add_body(b):
+    A = lambda n, s, bone="body", **kw: b.add(n, s, HIDE, bone, **kw)
+    A("belly", ell((0, -0.055, 0.34), (0.19, 0.15, 0.22))); A("chest", ell((0, -0.06, 0.53), (0.18, 0.13, 0.13))); A("hips", ell((0, 0.02, 0.22), (0.18, 0.15, 0.12)))
+    A("neck", tube([(0, -0.03, 0.6), (0, -0.075, 0.68), (0, -0.115, 0.76)], [0.13, 0.108, 0.096], seg=24), bone="head")
+    A("thigh", ell((0.175, -0.02, 0.205), (0.102, 0.125, 0.14), rot=(4, 0, -14)), bone="leg{s}", mirror=True); A("shin", tube([(0.195, -0.04, 0.15), (0.205, -0.055, 0.1), (0.208, -0.06, 0.092)], [0.094, 0.089, 0.088]), bone="leg{s}", mirror=True)
+    A("foot", ell((0.215, -0.1, 0.045), (0.087, 0.105, 0.047), rot=(0, 0, 12), deform=boxy(2.4)), bone="leg{s}", mirror=True); A("shoulder", ell((0.2, -0.07, 0.54), (0.082, 0.082, 0.09)), bone="arm{s}", mirror=True)
+    b.each("arm", lambda s: tube([(0.215, -0.075, 0.535), (0.28, -0.1, 0.475), (0.315, -0.155, 0.43), (0.318, -0.215, 0.41)] if s == "R" else [(0.215, -0.08, 0.535), (0.285, -0.125, 0.5), (0.325, -0.19, 0.48), (0.335, -0.25, 0.48)], [0.07, 0.074, 0.076, 0.062], seg=24), HIDE, "arm{s}")
+
+
+def add_claws(b):
+    for s, t in ((1, "R"), (-1, "L")):
+        for i, q in enumerate((-0.052, 0.004, 0.058)):
+            nk.talon(b, f"toe{t}{i}", "leg" + t, ((0.232 + q) * s, -0.192 + 0.5 * abs(q - 0.004), 0.034), ((0.24 + q * 6) * s, -1, -0.08), 0.066, 0.0255)
+        e, f = (np.array([0.318, -0.25, 0.4]), unit(0.02, -1, -0.3)) if s > 0 else (np.array([-0.337, -0.288, 0.48]), unit(-0.1, -1, 0.0))
+        up = unit(*(np.array([0, 0, 1.0]) - f * f[2])); side = np.cross(f, up)
+        for i, (u, v) in enumerate(((0.036, 0.012), (0.0, 0.03), (-0.036, 0.012))):
+            nk.talon(b, f"claw{t}{i}", "arm" + t, e + up * v + side * u, f + (up * v + side * u) * 6, 0.055, 0.0205)
+
+
+HEXA = [(0.0, 0.46), (0.36, 0.24), (0.36, -0.2), (0.0, -0.42), (-0.36, -0.2), (-0.36, 0.24)]
+
+
+def add_shell(b):
+    """The dome in one smooth piece, its seams laid on it, and the white rim that clasps the body in front of it."""
+    V, F = ell(SC, SR, sub=5); c, s = math.cos(TILT), math.sin(TILT); R = np.array([[1, 0, 0], [0, c, -s], [0, s, c]]); Q = (V - SC); Q[:, 1] = np.where(Q[:, 1] < 0, Q[:, 1] * 0.2, Q[:, 1]); P = SC + Q @ R.T
+    tone = 0.5 + 0.5 * (Q[:, 2] / SR[2]); r = np.hypot(Q[:, 0] / SR[0], Q[:, 2] / SR[2]); b.add("shell", (P, F), None, "body", tint=ramp(tone, [(0, BROWNDK), (0.35, BROWN), (0.8, BROWN), (1, BROWNLT)]) * (1 - 0.12 * smoothstep(0.75, 1, r))[:, None], fuse=False, surface="shell")
+    out = lambda p: tuple(np.array(p) / math.hypot(*p) * 0.975)
+    for i, p in enumerate(HEXA):
+        for n, (a, d) in enumerate(((p, HEXA[(i + 1) % 6]), (p, out(p)))):
+            L = [on_shell(a[0] + (d[0] - a[0]) * t, a[1] + (d[1] - a[1]) * t, 0.0)[0] for t in np.linspace(0, 1, 15)]; b.add(f"plate{i}{n}", outward(tube(L, [0.0052] * 15, seg=8, per=1)), BROWNLINE, "body", fuse=False)
+    a = np.linspace(0, 2 * math.pi, 49)[:-1]; L = []
+    for t in a:
+        q = SR * (1.055 * math.sin(t), -0.04, 1.04 * math.cos(t)); q[1] -= 0.045 * max(math.cos(t), 0) - 0.02 * max(-math.cos(t), 0); L.append(SC + R @ q)
+    L = np.array(L + L[:1]); T = np.gradient(np.vstack([L[-2], L, L[1]]), axis=0)[1:-1]; W, H = 0.05, 0.037; seg = 16; V = []
+    for p, t in zip(L[:-1], T[:-1]):
+        t = unit(*t); o = unit(*((p - SC) - t * ((p - SC) @ t))); u = np.cross(t, o); V += [p + u * W * math.cos(w) * abs(math.cos(w)) ** -0.2 + o * H * math.sin(w) for w in np.linspace(0, 2 * math.pi, seg, endpoint=False) + 0.01]
+    n = len(L) - 1; F = [[i * seg + j, i * seg + (j + 1) % seg, ((i + 1) % n) * seg + (j + 1) % seg, ((i + 1) % n) * seg + j] for i in range(n) for j in range(seg)]
+    b.add("rim", outward((np.array(V), F)), RIM, "body", fuse=False, surface="shell")
+
+
+def add_guns(b):
+    """The ports are blocks of the shell; the barrels rise forward steeply, so that the camera sees their length and not two rings."""
+    for s, t in ((1, "R"), (-1, "L")):
+        S_ = lambda *v: np.array([v[0] * s, v[1], v[2]]); d = unit(0.12 * s, -0.76, 0.7); o = S_(0.2, 0.005, 0.7); x = unit(*np.cross(d, (0, 0, 1.0))); u = np.cross(x, d)
+        P = [o + d * 0.035 + x * a * 0.075 + u * c * 0.068 for a in (-1, 1) for c in (-1, 1)] + [o - d * 0.17 + x * a * 0.05 + u * (c * 0.06 - 0.055) for a in (-1, 1) for c in (-1, 1)]; V, F = hull(P)
+        C = np.zeros((len(V), 3)); l = unit(0.2, -0.2, 1)
+        for f in F:
+            n = unit(*np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]])); C[f] = srgb(BROWNDK) * 0.6 if n @ d > 0.9 else ramp([n @ l], [(-0.6, BROWNDK), (0.2, BROWN), (1, BROWNLT)])[0]
+        b.add("port" + t, (V, F), None, "body", tint=C, fuse=False, surface="shell")
+        A_ = np.array([(-0.05, 0.036), (0.1, 0.036), (0.104, 0.05), (0.236, 0.053), (0.244, 0.05), (0.245, 0.036), (0.238, 0.033), (0.16, 0.032)]); m = 28; w = np.linspace(0, 2 * math.pi, m, endpoint=False)
+        V = np.concatenate([o + d * l_ + r * (np.cos(w)[:, None] * x + np.sin(w)[:, None] * u) for l_, r in A_] + [[o + d * -0.05], [o + d * 0.16]]); n = len(A_)
+        F = [[i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j] for i in range(n - 1) for j in range(m)] + [[n * m, (j + 1) % m, j] for j in range(m)] + [[n * m + 1, (n - 1) * m + j, (n - 1) * m + (j + 1) % m] for j in range(m)]
+        C = np.concatenate([np.tile(srgb(c), (m, 1)) for c in ("#8D929C", "#8D929C", "#D3D6DC", "#DDE0E5", "#DDE0E5", "#C5C9D0", BORE, BORE)] + [[srgb("#8D929C")], [srgb(BORE)]]); b.add("gun" + t, outward((V, F)), None, "body", tint=C, fuse=False, surface="shell")
+
+
+def add_head(b):
+    A = lambda n, s, c=HIDE, **kw: b.add(n, s, c, "head", **kw)
+    b.look((0, -0.1, 0.74), yaw=-6, pitch=0, size=1.14)
+    A("skull", ell(HC, (0.105, 0.112, 0.09), deform=boxy(2.2))); A("snout", tube([HC + (0, -0.04, -0.022), HC + (0, -0.11, -0.028), HC + (0, -0.158, -0.03)], [0.092, 0.081, 0.057], seg=24))
+    A("jaw", tube([HC + (0, -0.0, -0.066), HC + (0, -0.075, -0.074), HC + (0, -0.125, -0.07)], [0.09, 0.076, 0.05], seg=24)); A("cheek", ell(HC + (0.068, -0.01, -0.035), (0.045, 0.075, 0.055)), mirror=True)
+    A("brow", tube([HC + (0.024, -0.112, 0.05), HC + (0.06, -0.095, 0.058), HC + (0.088, -0.045, 0.058)], [0.012, 0.018, 0.012]), mirror=True)
+    A("ear", blade([HC + (0.075, 0.03, 0.05), HC + (0.098, 0.055, 0.082), HC + (0.114, 0.082, 0.112)], [0.045, 0.034, 0.004], (0.35, -0.9, 0.1), 0.55), mirror=True)
+    V, F = blade([HC + (0.086, 0.01, 0.056), HC + (0.1, 0.03, 0.08), HC + (0.111, 0.055, 0.1)], [0.022, 0.018, 0.002], (0.35, -0.9, 0.1), 0.45); b.add("earin", outward((V, F)), BORE, "head", fuse=False, mirror=True)
+    b.paint(lambda P: inside(P[:, 2] - lip(P[:, 0], P[:, 1]), 0.0045) * inside(P[:, 1] - (HC[1] + 0.045), 0.006) * (P[:, 2] > HC[2] - 0.19), CREAM, on=["skull", "snout", "jaw", "cheek", "neck"])
+    b.ahead()
+
+
+def lip(x, y):
+    """The mouth's height: level round the snout, up at the corners in a hard half smile."""
+    return HC[2] - 0.056 + 0.03 * smoothstep(HC[1] - 0.095, HC[1] - 0.03, y)
+
+
+def add_mouth(b, tree):
+    L = []
+    for a in np.linspace(-1.75, 1.75, 41):
+        d = np.array([math.sin(a), -math.cos(a), 0]); c = np.array([0, HC[1] - 0.075, 0]); z = lip(0, HC[1] - 0.2)
+        for _ in range(3):
+            p, n = nk.hit(tree, c + d * 0.4 + (0, 0, z), -d); z = lip(p[0], p[1])
+        L.append(p)
+    b.add("mouth", outward(tube(L, [0.0032 * min(1, 0.3 + min(i, 40 - i) / 5) for i in range(41)], seg=8, per=1)), "#2B3E55", "head", fuse=False)
+    for s in (1, -1):
+        p, n = nk.hit(tree, HC + (0.02 * s, -0.5, -0.004), (0, 1, 0)); b.add(f"nostril{s}", ell(p, (0.0075, 0.005, 0.005), rot=(0, 20 * s, 0), sub=2), "#1E2E40", "head", fuse=False)
+
+
+EYE = [(-1.0, -0.45), (-0.55, 0.1), (0.15, 0.5), (0.95, 0.85), (1.0, 0.0), (0.65, -0.65), (0.0, -0.9), (-0.65, -0.82)]
 
 
 def blastoise(src, out):
-    k = Kit(src, coat="scales")
-
-    def at(x, y, z):
-        """A point placed about the first build's head, moved with the larger head."""
-        return H + (np.array([x, y, z]) - np.array([0, -0.1, 0.795])) * HS
-
-    # Head: a long snout, a short thick neck, a heavy brow over each eye
-    k.add("head", ell(H, HR), BLUE, "head")
-    k.add("snout", ell(at(0, -0.19, 0.76), (0.106, 0.115, 0.076)), BLUE, "head")
-    k.add("neck", tube([(0, -0.04, 0.6), (0, -0.075, 0.73)], [0.12, 0.11]), BLUE, "head")
-    de = unit(0.55, -0.78, 0.26)
-    k.add("brow", ell(H + unit(0.5, -0.74, 0.46) * 0.128, (0.048, 0.024, 0.02), rot=(0, 0, 32)), BLUE, "head",
-          mirror=True)
-    # Small pointed ears, dark inside
-    for s in (1, -1):
-        sd = "R" if s > 0 else "L"
-        def P(x, y, z):
-            return at(x * s, y, z)
-        k.add(f"ear{sd}", hull([P(0.045, -0.085, 0.865), P(0.115, -0.07, 0.85), P(0.085, -0.03, 0.86),
-                                P(0.088, -0.07, 0.935)]), BLUE, "head", fuse=False, surface="scales")
-        k.add(f"earin{sd}", hull([P(0.058, -0.088, 0.875), P(0.102, -0.078, 0.866), P(0.082, -0.07, 0.875),
-                                  P(0.086, -0.08, 0.918)]), EARIN, "head", fuse=False, surface="scales")
-
-    sq.torso(k, TC, TR, SC, SR, RIM_PLANE, RIM_R, CREAM, SHELL, RIM_COL, collar=0.68)
-    sq.plastron_lines(k, TC, TR, RIM_PLANE, scale=1.9, w=0.005)
-    sq.shell_plates(k, SC, SR, RIM_PLANE, RIM_R, w=0.006, hexr=0.11, reach=0.45)
-    cannon(k)
-
-    # Thick arms down along the sides and a little forward, the hands before the plastron's edge, three white claws
-    sq.limb(k, "arm", [(0.2, -0.03, 0.63), (0.29, -0.07, 0.52), (0.28, -0.15, 0.4)], [0.105, 0.09, 0.078], BLUE,
-            "arm{s}")
-    sq.paw(k, "hand", (0.28, -0.185, 0.375), (0.072, 0.08, 0.062), (0.15, -1), BLUE, "arm{s}", amp=0.18)
-    wt.claws(k, "handclaw", (0.29, -0.25, 0.36), (0.15, -1, -0.35), 0.035, 0.034, "arm{s}")
-    # Thick thighs fused into the body, short shins, broad feet with white claws
-    k.add("thigh", ell((0.16, -0.01, 0.28), (0.155, 0.15, 0.16)), BLUE, "leg{s}", mirror=True)
-    sq.limb(k, "leg", [(0.17, -0.02, 0.22), (0.18, -0.03, 0.08)], [0.115, 0.1], BLUE, "leg{s}")
-    sq.paw(k, "foot", (0.185, -0.07, 0.045), (0.105, 0.13, 0.048), (0.1, -1), BLUE, "leg{s}", amp=0.12)
-    wt.claws(k, "footclaw", (0.192, -0.198, 0.035), (0.08, -1, -0.1), 0.045, 0.036, "leg{s}")
-    # A short pointed tail, back and out to +X
-    k.add("tail", tube([(0, 0.14, 0.27), (0.06, 0.29, 0.18), (0.11, 0.39, 0.08)], [0.075, 0.048, 0.012]), BLUE,
-          "tail")
-
-    # The cream jaw and throat, below a line along the snout's side, clear down the neck to the plastron
-    jz = at(0, -0.19, 0.76)[2] - 0.01
-    def jaw(P):
-        line = jz + 0.05 * np.clip(P[:, 1] - (H[1] - 0.1), 0, 1)
-        return inside(P[:, 2] - line, 0.003) * (P[:, 1] < H[1] + 0.03)
-    k.paint(jaw, CREAM, on=["head", "snout", "neck"])
-    # The mouth: a long line along the snout, rising a little at its corners
-    mc = at(0, -0.288, 0.755)
-    sq.smile(k, mc, unit(0, -1, 0.05), (0.086, 0.025), curve=0.4, thick=0.5)
-
-    # Small brown eyes under a heavy brow
-    base = sq.round_eye(iris=IRIS, look_in=0.1)
-    LID, INK = srgb(BLUE), srgb(sq.INK)
-    def eye(u, v):
-        c = base(u, v)
-        edge = 0.42 + 0.2 * u
-        c[v > edge + 0.18] = LID
-        c[np.abs(v - edge - 0.02) <= 0.17] = INK
-        return c
-    def eyes(state):
-        sq.eye_patch(k, state, H, HR[1], de, (0.034, 0.041), eye, BLUE, sq.INK)
-
-    k.build(voxel=VOXEL, band=0.004)
-    k.eye_states(eyes)
+    k = Kit(src, coat="skin"); b = Turtle(k); add_body(b); add_claws(b); add_head(b); add_shell(b); add_guns(b)
+    trunk = ["belly", "chest", "hips"]
+    b.paint(lambda P: 0.5 * smoothstep(0.2, 0.02, P[:, 2]), HIDEDK); b.paint(lambda P: 0.4 * smoothstep(0.6, 0.86, P[:, 2]), HIDELT, on=["skull", "snout", "cheek"])
+    b.paint(lambda P: 1.0 * (P[:, 1] < 0.2), CREAM, on=trunk); b.paint(lambda P: 0.6 * smoothstep(0.3, 0.1, P[:, 2]), CREAMDK, on=trunk)
+    b.coats = tuple(c for c in b.coats if c[1] != CREAMDK and not (c[1] == CREAM and c[2] is None))
+    tree = rh.only(b, tuple(trunk))
+    nk.seam(b, tree, "seamv", [(0, 0, z) for z in (0.6, 0.45, 0.3, 0.16)], "body", r=0.0036, colour=CREAMLINE)
+    for i, z in enumerate((0.5, 0.385, 0.27)):
+        nk.seam(b, tree, f"seamh{i}", [(x, 0, z + 0.7 * x * x) for x in (-0.17, -0.085, 0, 0.085, 0.17)], "body", r=0.0036, colour=CREAMLINE)
+    b.add("tail", outward(tube([(0, 0.13, 0.19), (0.06, 0.27, 0.145), (0.13, 0.36, 0.14), (0.2, 0.41, 0.19)], [0.095, 0.085, 0.058, 0.006], seg=24)), HIDE, "tail", fuse=False)
+    b.again(); add_mouth(b, nk.head_tree(b)); b.ahead()
+    b.build(voxel=0.0085, smooth=4, band=0.006, wband=0.035)
+    b.again(); b.eyes(HC + (0.076, -0.094, 0.018), unit(0.75, -0.85, 0.08), (0.033, 0.0245), EYE, nk.fierce("#6E4424", r=(0.38, 0.66), at=(-0.15, -0.1), core=0.55), "#6AA0D2", cut=(0.12, 0.45), shut=1.0, lw=0.22, rimwide=1.17)
     k.export(out)
 
 

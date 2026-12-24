@@ -1,155 +1,89 @@
-# Nidoqueen sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Nidoqueen (No. 31) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/nidoqueen.py -- <the export's Nidoqueen.glb> <out.glb>
-# Grown from nidoranf.py (its spines, claws, ears with a two-patch lining, glint), stood up as
-# rhydon.py stands Rhyhorn up. From the references: a heavy blue biped, a great round belly over wide hips, the thighs
-# one with the body, short legs and broad feet with three white claws; a cream lower jaw running down the throat into
-# two rounded lobes on the chest and a cream band across the low belly, its lower edge pointed; the head carried
-# forward, the mouth wide open and pink; a small horn on the crown; great ears standing up and out, a tan lining with
-# a pale peach crescent on the outer side; white eyes with a dark pupil under a heavy dark upper lid; thick arms held
-# forward and a little down, three white claws a hand; spines down the back and on the thick tail.
-# The pictures overrule the old C# sculpt, whose eyes are red: hers are white with a dark pupil.
+# From her two pictures: a broad blue mother of a dragon. A pear of a body on great thighs, a belt of two cream plates round
+# the belly and two cream ovals on the breast; round shoulder plates and forearms as heavy as clubs, one held before her;
+# a big blunt head thrown back in a roar, the mouth as wide as the head and its lower jaw cream, a short horn on the snout,
+# a small one on the crown, two round ears, brown inside; plates down the back and a thick short tail to her left.
+# Built with nidoking.py's helpers.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, srgb, inside, unit, boxy, polygon, eye_look, sibling, args
+from sculptkit import Kit, ell, tube, hull, blade, boxy, inside, smoothstep, unit, srgb, args, sibling
 
-nf = sibling("nidoranf")
-on_ell, spine, claw, glint, pointed_ear = nf.on_ell, nf.spine, nf.claw, nf.glint, nf.pointed_ear
+nk = sibling("nidoking"); rh = nk.rh
+HIDE, HIDELT, HIDEDK, SEAM = "#5F9FD2", "#7DB7E4", "#41789F", "#4A6076"
+CREAM, CREAMDK, MOUTH, TONGUE, EARIN, EARRIM = "#EFDC8E", "#CDB568", "#8E2A33", "#D7706C", "#7D6428", "#E2B795"
 
-BLUE, CREAM = "#5E9EDC", "#EBD596"
-LINING, RIM = "#A8803E", "#E2AE8A"
-CLAW = nf.CLAW
-MOUTH = "#CC6478"
-PUPIL, INK, WHITE = srgb("#24160E"), nf.INK, nf.WHITE
-
-TORSO_C, TORSO_R = np.array([0.0, 0.0, 0.43]), np.array([0.27, 0.21, 0.22])
-CRAN_C, CRAN_R = np.array([0.0, -0.135, 0.755]), np.array([0.148, 0.14, 0.13])
+HC = np.array([0, -0.115, 0.7]); HY, HZ, OPEN = HC[1] + 0.03, HC[2] - 0.042, 0.62
 
 
-def pear(V):
-    """Wider toward the foot (Rhydon's)."""
-    V = V.copy()
-    low = np.clip(-V[:, 2], 0, 1)
-    V[:, :2] *= (1 + 0.15 * low)[:, None]
-    return V
+class Queen(nk.Titan):
+    hide = HIDE
 
 
-def wedge(V):
-    V = boxy(2.4)(V)
-    V[:, 0] *= 1 + 0.15 * V[:, 1]                        # narrower toward the front
-    return V
+def add_body(b):
+    A = lambda n, s, bone="body", **kw: b.add(n, s, HIDE, bone, **kw)
+    A("belly", ell((0, -0.02, 0.25), (0.185, 0.17, 0.17))); A("hips", ell((0, 0.03, 0.185), (0.188, 0.155, 0.115))); A("chest", ell((0, -0.005, 0.425), (0.163, 0.145, 0.15))); A("back", ell((0, 0.05, 0.4), (0.15, 0.125, 0.16))); A("nape", ell((0, -0.02, 0.57), (0.125, 0.125, 0.105)))
+    A("breast", ell((0.075, -0.095, 0.435), (0.066, 0.06, 0.088), rot=(-6, 0, 0)), mirror=True)
+    A("thigh", ell((0.19, 0.0, 0.195), (0.1, 0.13, 0.135), rot=(6, 0, -14)), bone="leg{s}", mirror=True); A("shin", tube([(0.21, -0.02, 0.15), (0.222, -0.035, 0.1), (0.226, -0.04, 0.088)], [0.092, 0.086, 0.084]), bone="leg{s}", mirror=True)
+    A("foot", ell((0.238, -0.09, 0.044), (0.088, 0.11, 0.046), rot=(0, 0, 14), deform=boxy(2.4)), bone="leg{s}", mirror=True); A("shoulder", ell((0.205, -0.02, 0.5), (0.086, 0.086, 0.094)), bone="arm{s}", mirror=True)
+    b.each("arm", lambda s: tube([(0.23, -0.03, 0.485), (0.272, -0.055, 0.455), (0.282, -0.095, 0.435)] if s == "R" else [(0.225, -0.03, 0.49), (0.29, -0.055, 0.46), (0.335, -0.095, 0.435)], [0.062, 0.058, 0.064]), HIDE, "arm{s}")
+    b.each("fore", lambda s: tube([(0.285, -0.08, 0.436), (0.278, -0.155, 0.424), (0.242, -0.222, 0.42)] if s == "R" else [(0.32, -0.085, 0.445), (0.355, -0.155, 0.42), (0.36, -0.225, 0.39)], [0.07, 0.075, 0.062], seg=24), HIDE, "arm{s}")
 
 
-def eye_open():
-    """A white eye, a large dark pupil toward the front and up, a dark rim heavier along the top (the lid's line)."""
-    def eye(u, v):
-        r = np.sqrt(u * u + v * v)
-        c = np.tile(WHITE, (len(u), 1))
-        c[((u + 0.2) / 0.5) ** 2 + ((v + 0.05) / 0.62) ** 2 < 1] = PUPIL
-        c[(r >= 0.82) | (v > 0.36 - 0.12 * u)] = INK
-        c[v > 0.56 - 0.12 * u] = srgb(BLUE)
-        return c
-    return eye
+def add_claws(b):
+    for s, t in ((1, "R"), (-1, "L")):
+        for i, q in enumerate((-0.05, 0.004, 0.056)):
+            nk.talon(b, f"toe{t}{i}", "leg" + t, ((0.258 + q) * s, -0.186 + 0.5 * abs(q - 0.004), 0.034), ((0.28 + q * 6) * s, -1, -0.08), 0.056, 0.0225)
+        e, f = (np.array([0.229, -0.243, 0.42]), unit(-0.35, -1, 0.0)) if s > 0 else (np.array([-0.36, -0.245, 0.382]), unit(0.1, -1, -0.45))
+        up = unit(*(np.array([0, 0, 1.0]) - f * f[2])); side = np.cross(f, up)
+        for i, (u, v) in enumerate(((0.036, 0.024), (0.006, 0.044), (-0.012, -0.022)) if s > 0 else ((0.034, 0.016), (-0.034, 0.016), (0.0, -0.034))):
+            nk.talon(b, f"claw{t}{i}", "arm" + t, e + up * v + side * u + f * 0.02, f + (up * v + side * u) * 7, 0.05, 0.0195, droop=(0, 0, -1) if v > 0 else (0, 0, 1))
+
+
+EAR = [(338, 126), (322, 102), (326, 84), (346, 70), (372, 65), (404, 69), (428, 64), (418, 84), (422, 112), (414, 142), (396, 156), (370, 153), (350, 142)]
+RIM = [(340, 122), (332, 102), (338, 87), (356, 77), (380, 75), (404, 80), (411, 104), (406, 134), (392, 148), (370, 146), (352, 137)]
+DARK = [(341, 120), (334, 102), (340, 88), (356, 79), (376, 77), (392, 86), (400, 108), (393, 132), (376, 141), (354, 136)]
+
+
+def add_head(b):
+    A = lambda n, s, c=HIDE, **kw: b.add(n, s, c, "head", **kw)
+    b.look((0, -0.08, 0.63), yaw=-8, pitch=-21, size=1.06)
+    A("skull", ell(HC, (0.128, 0.13, 0.11), deform=boxy(2.2))); A("snout", tube([HC + (0, -0.05, 0.0), HC + (0, -0.13, -0.004), HC + (0, -0.2, -0.012)], [0.108, 0.094, 0.062], seg=24))
+    A("jaw", tube([HC + (0, 0.0, -0.095), HC + (0, -0.075, -0.142), HC + (0, -0.14, -0.182)], [0.112, 0.094, 0.066], seg=24)); A("cheek", ell(HC + (0.088, 0.015, -0.055), (0.05, 0.085, 0.075)), mirror=True)
+    A("brow", tube([HC + (0.035, -0.135, 0.058), HC + (0.08, -0.11, 0.074), HC + (0.115, -0.05, 0.078)], [0.012, 0.018, 0.012]), mirror=True)
+    A("horn", tube([HC + (0, -0.1, 0.06), HC + (0, -0.118, 0.11), HC + (0, -0.12, 0.165)], [0.046, 0.027, 0.0035], seg=18)); A("crown", tube([HC + (0, 0.02, 0.085), HC + (0, 0.035, 0.13), HC + (0, 0.05, 0.172)], [0.032, 0.019, 0.003]))
+    w, f = 0.152, 0.32; W = [(s * w, HY + 0.004, HZ + z) for s in (1, -1) for z in (0.008, -0.008)] + [(s * w, HY - f, HZ + z) for s in (1, -1) for z in (0.004, -f * OPEN)]
+    b.paint(lambda P: inside(P[:, 2] - (HZ - 0.03 - 0.34 * np.clip(HY + 0.02 - P[:, 1], 0, 1)), 0.006) * inside(P[:, 1] - (HY + 0.045), 0.004) * inside(HZ - 0.135 - 0.75 * np.clip(HY - P[:, 1], 0, 1) - P[:, 2], 0.004), CREAM, on=["skull", "jaw", "cheek", "nape"])
+    b.gape("gape", hull(W), MOUTH)
+    nk.dish(b, "ear", EAR, [(RIM, EARRIM), (DARK, EARIN)], 0.00205, (342, 128), HC + (0.082, 0.02, 0.06), (0.88, 0.46, 0.05), (0.0, 0.1, 1), HIDELT, HIDE, cup=0.026, centre=(372, 110))
+    b.ahead()
+
+
+def add_mouth(b, tree):
+    b.add("tongue", ell(HC + (0, -0.075, -0.118), (0.062, 0.1, 0.022), rot=(33, 0, 0), sub=3), TONGUE, "head", fuse=False, surface="skin")
+    for s in (1, -1):
+        p, n = nk.hit(tree, HC + (0.026 * s, -0.5, 0.012), (0, 1, 0)); b.add(f"nostril{s}", ell(p, (0.0075, 0.006, 0.006), sub=2), "#1C2A38", "head", fuse=False)
+
+
+EYE = [(-1.0, -0.35), (-0.85, 0.2), (-0.2, 0.62), (0.6, 0.8), (1.0, 0.7), (1.0, -0.2), (0.75, -0.75), (0.0, -0.9), (-0.7, -0.8)]
 
 
 def nidoqueen(src, out):
-    k = Kit(src, coat="scales")
-
-    # The body: a great round belly over wide hips, the thighs one with it
-    k.add("torso", ell(TORSO_C, TORSO_R, deform=pear), BLUE, "body")
-    k.add("chest", ell((0, -0.045, 0.57), (0.22, 0.16, 0.11)), BLUE, "body")
-    k.add("hips", ell((0, 0.03, 0.3), (0.27, 0.18, 0.13)), BLUE, "body")
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        k.add(f"thigh{side}", ell(np.array((0.18, -0.005, 0.24)) * m, (0.135, 0.14, 0.14)), BLUE, f"leg{side}")
-        k.add(f"shin{side}", tube(np.array([(0.19, -0.01, 0.17), (0.195, -0.02, 0.12), (0.195, -0.025, 0.09)]) * m,
-                                  [0.104, 0.096, 0.09]), BLUE, f"leg{side}")
-        k.add(f"foot{side}", ell(np.array((0.197, -0.062, 0.038)) * m, (0.1, 0.125, 0.044)), BLUE, f"leg{side}")
-        for j, dx in enumerate((-0.042, 0.0, 0.042)):
-            b = np.array((0.197 + dx, -0.176, 0.028))
-            k.add(f"toe{side}{j}", claw(b * m, np.array((dx * 0.7, -1, -0.4)) * m, 0.036, 0.026), CLAW,
-                  f"leg{side}", fuse=False, surface="shell")
-
-    # The tail: thick at the hips, lying behind on the ground, tapering
-    TAIL = [(0, 0.12, 0.34), (0, 0.26, 0.22), (0.03, 0.38, 0.13), (0.08, 0.47, 0.095), (0.13, 0.53, 0.1)]
-    k.add("tail", tube(TAIL, [0.14, 0.11, 0.08, 0.052, 0.018]), BLUE, "tail")
-
-    # The neck, short and thick, and the head carried forward on it
-    k.add("neck", tube([(0, -0.02, 0.6), (0, -0.07, 0.66), (0, -0.11, 0.7)], [0.12, 0.108, 0.1]), BLUE, "head")
-    k.add("cranium", ell(CRAN_C, CRAN_R, deform=boxy(2.4)), BLUE, "head")
-    k.add("snout", ell((0, -0.265, 0.74), (0.12, 0.128, 0.073), rot=(-10, 0, 0), deform=wedge), BLUE, "head")
-    k.add("lowjaw", ell((0, -0.225, 0.628), (0.115, 0.132, 0.058), rot=(16, 0, 0), deform=wedge), CREAM, "head")
-    k.add("cheek", ell((0, -0.15, 0.665), (0.13, 0.098, 0.088)), BLUE, "head")
-    # the mouth: wide open between the jaws, pink within
-    def gape(V):
-        V = V.copy()
-        V[:, 2] += 0.3 * V[:, 1] ** 2
-        return V
-    k.add("mouth", ell((0, -0.285, 0.685), (0.088, 0.128, 0.043), rot=(-4, 0, 0), deform=gape), MOUTH, "head",
-          carve=True)
-
-    # The cream: the lower jaw and the throat under it, two smooth ovals side by side on the chest, and one band low
-    # across the belly with smooth edges, all on the front
-    def front(P, a=1.15):
-        return inside(np.abs(np.arctan2(P[:, 0], -(P[:, 1] - 0.03))) - a, 0.008) * (P[:, 1] < 0.08)
-    def cream(P):
-        x, z = P[:, 0], P[:, 2]
-        throat = inside(np.abs(x) - 0.06, 0.008) * inside(z - 0.66, 0.008) * inside(0.55 - z, 0.008)
-        lobes = inside(np.sqrt(((np.abs(x) - 0.1) / 0.088) ** 2 + ((z - 0.485) / 0.1) ** 2) - 1, 0.008)
-        band = inside(z - 0.345, 0.008) * inside(0.245 + 0.05 * (x / 0.22) ** 2 - z, 0.008)
-        return np.maximum(np.maximum(throat, lobes), band) * front(P)
-    k.paint(cream, CREAM)
-
-    # A small horn on the crown, laid back
-    hb = on_ell(CRAN_C, CRAN_R, (0, -0.1, 1))
-    k.add("horn", spine(hb, (0, 0.35, 1), 0.075, 0.055, sink=0.02), BLUE, "head", fuse=False, surface="shell")
-
-    # The ears: the line's plated ears, smaller, low on the sides of the head, a tan lining inside a peach rim
-    EB = on_ell(CRAN_C, CRAN_R, (0.8, 0.3, 0.52))
-    d = unit(0.6, 0.55, 0.75)
-    pointed_ear(k, EB - d * 0.03, d, (0.55, -1.0, 0.25), 0.2, 0.17, 0.03, BLUE, LINING, RIM,
-                root=(EB - d * 0.025, 0.04))
-
-    # The arms: thick, forward from the shoulders and a little down, three white claws a hand
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        SH, EL, WR = np.array((0.17, -0.03, 0.57)), np.array((0.29, -0.11, 0.51)), np.array((0.295, -0.22, 0.47))
-        k.add(f"arm{side}", tube(np.array([SH, EL, WR]) * m, [0.1, 0.09, 0.082]), BLUE, f"arm{side}")
-        HC = np.array((0.3, -0.262, 0.46))
-        k.add(f"hand{side}", ell(HC * m, (0.074, 0.072, 0.07)), BLUE, f"arm{side}")
-        for j, dz in enumerate((0.03, 0.0, -0.03)):
-            b = np.array((0.305 + 0.012 * (j - 1), -0.33, 0.46 + dz))
-            k.add(f"claw{side}{j}", claw(b * m, np.array((0.1, -1, -0.15)) * m, 0.03, 0.022), CLAW, f"arm{side}",
-                  fuse=False, surface="shell")
-
-    # Spines down the back and the tail, laid back
-    for j, (d, lean, length, width) in enumerate([((0, 0.55, 0.85), (0, 0.8, 0.6), 0.12, 0.075),
-                                                  ((0, 0.8, 0.45), (0, 0.9, 0.35), 0.11, 0.07),
-                                                  ((0, 0.95, -0.05), (0, 1, 0.15), 0.075, 0.06)]):
-        b = on_ell(TORSO_C, TORSO_R, d)
-        k.add(f"spine{j}", spine(b, lean, length, width, sink=0.025), BLUE, "body", fuse=False, surface="shell")
-    for j, (d, lean, length) in enumerate([((0.4, 0.55, 0.75), (0.5, 0.7, 0.55), 0.095),
-                                           ((0.45, 0.8, 0.25), (0.5, 0.85, 0.2), 0.085)]):
-        b = on_ell(TORSO_C, TORSO_R, d)
-        k.add(f"backspine{j}", spine(b, lean, length, 0.055, sink=0.02), BLUE, "body", fuse=False, mirror=True,
-              surface="shell")
-    for j, (p, r) in enumerate([((0, 0.28, 0.25), 0.085), ((0.025, 0.37, 0.15), 0.062), ((0.07, 0.45, 0.1), 0.045)]):
-        k.add(f"tailspine{j}", spine(np.array(p) + (0, 0, r * 0.85), (0, 0.6, 1), 0.06 - 0.01 * j, 0.05 - 0.008 * j,
-                                     sink=0.02), BLUE, "tail", fuse=False, surface="shell")
-
-    # The eyes: white with a dark pupil, high on the sides of the head under a heavy lid
-    de = unit(0.6, -0.74, 0.3)
-    E = on_ell(CRAN_C, CRAN_R, de)
-    half = (0.04, 0.03)
-    LID = srgb(BLUE)
-    def eyes(state):
-        k.decal(E, de, half, eye_look(state, eye_open(), LID, INK, line=0.15), up=(0, 0.25, 1), eps=0.006,
-                rings=20, segs=56, mirror=True)
-        if state == "Open":
-            glint(k, E, de, half, at=(-0.3, 0.2), size=0.22, eps=0.008)
-
-    k.build(voxel=0.0075, smooth=4, band=0.004)
-    k.eye_states(eyes)
+    k = Kit(src, coat="skin"); b = Queen(k); add_body(b); add_claws(b); add_head(b)
+    b.paint(lambda P: 0.5 * smoothstep(0.2, 0.02, P[:, 2]), HIDEDK); b.paint(lambda P: 0.45 * smoothstep(0.5, 0.8, P[:, 2]), HIDELT, on=["back", "nape", "skull", "snout", "shoulder"])
+    front = lambda P: inside(P[:, 1] + 0.01, 0.006)
+    b.paint(lambda P: inside(np.hypot((np.abs(P[:, 0]) - 0.079) / 0.062, (P[:, 2] - 0.44) / np.where(P[:, 2] > 0.44, 0.105, 0.078)) - 1, 0.1) * front(P), CREAM, on=["breast", "chest", "belly", "nape"])
+    band = lambda P: inside(np.abs(P[:, 2] - 0.2 - 0.35 * P[:, 0] ** 2) - 0.09, 0.0055) * inside(np.abs(P[:, 0]) - 0.165, 0.006) * front(P)
+    b.paint(band, CREAM, on=["belly", "hips"]); b.paint(lambda P: 0.45 * band(P) * smoothstep(0.19, 0.11, P[:, 2]), CREAMDK, on=["belly", "hips"])
+    tree = rh.only(b, ("belly", "hips", "chest", "back")); X = (-0.158, -0.08, 0, 0.08, 0.158)
+    nk.seam(b, tree, "seam0", [(x, 0, 0.29 + 0.35 * x * x) for x in X], "body", colour=SEAM); nk.seam(b, tree, "seam1", [(x, 0, 0.218 + 0.9 * x * x) for x in X], "body", colour=SEAM)
+    for i, (y, z, d, L, r) in enumerate(((0.115, 0.56, (0, 0.8, 0.6), 0.14, 0.055), (0.16, 0.435, (0, 0.95, 0.38), 0.145, 0.06), (0.165, 0.32, (0, 0.98, 0.2), 0.11, 0.05))):
+        o, d = np.array([0, y, z]), unit(*d); b.add(f"spine{i}", blade([o - d * 0.03, o + d * L * 0.45, o + d * L], [r, r * 0.62, 0.003], (1, 0, 0), 0.5), HIDE, "body")
+    nk.rings(b, "tail", [(0, 0.05, 0.205), (0.07, 0.2, 0.17), (0.165, 0.305, 0.14), (0.25, 0.365, 0.19), (0.28, 0.375, 0.285)], [0.14, 0.132, 0.1, 0.064, 0.008], (0.52, 0.74), hide=HIDE, light=HIDELT, dark=HIDEDK, line="#2F5677")
+    b.again(); add_mouth(b, nk.head_tree(b)); b.ahead()
+    b.form(voxel=0.0085, smooth=4, band=0.006, wband=0.035)
+    b.again(); b.eyes(HC + (0.095, -0.105, 0.035), unit(0.8, -0.8, 0.1), (0.033, 0.0225), EYE, nk.fierce(nk.INK, r=(0.36, 0.72), at=(-0.4, -0.05), core=0.0), "#6CA8DA", cut=(0.15, 0.4), shut=1.0, lw=0.22, rimwide=1.15)
     k.export(out)
 
 
