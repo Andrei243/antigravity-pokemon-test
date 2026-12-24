@@ -1,191 +1,49 @@
-# Clauncher sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Clauncher (No. 692) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/clauncher.py -- <the export's Clauncher.glb> <out.glb>
-#
-# From the references: a small light blue shrimp lying low, a round dome of a head in front and a body of shrinking
-# segments behind it, dark grey bands between them, a dark grey fan of a tail. Two bored yellow eyes on the front of
-# the head, half covered by a straight blue lid; a fringe of short blue points hangs under the face; two long thin
-# yellow feelers rise from the top of the head and curve forward. One great claw on its right side (+X), held before
-# it: a blue palm banded dark grey at its root, a big blue upper finger curving down to a point and a small yellow
-# lower finger curving up under it. Short blue legs under the body.
-#
-# Written to be grown from (clawitzer.py imports it with sibling): the frame is in the constants and the functions that
-# take the kit; the build is under the main guard. Bones: body (0, 0, 0.1), head (-0.02, -0.05, 0.13), armR (0.035,
-# -0.04, 0.13), tail (0, 0.056, 0.1), leg{s}, hind{s} (+-0.04, -0.03 / 0.04, 0.07). There is no left arm.
+# From its two pictures: a shrimp that is mostly one claw. A hammer of a pincer as big as its head, two long yellow feelers, a sleepy
+# gold eye under a heavy lid, black bands down a curled back and a small claw held in reserve. In the picture's pixels (560)
+# on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, unit, eye_look, args, outward, hull, slab, polygon, lathe
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-BLUE, BAND, YELLOW = "#62BEEA", "#46484F", "#F2C232"
-IRIS, INK, PUPIL = "#F2AE26", "#1E2028", "#121216"
-
-# ---- the frame ----------------------------------------------------------------------------------------------------
-HEAD_C, HEAD_R = np.array([-0.015, -0.06, 0.088]), np.array([0.072, 0.068, 0.07])
-SEGS = [((0.0, 0.02, 0.085), (0.066, 0.058, 0.062)), ((0.0, 0.078, 0.083), (0.054, 0.05, 0.052)),
-        ((0.0, 0.127, 0.083), (0.042, 0.04, 0.042)), ((0.0, 0.166, 0.086), (0.031, 0.03, 0.032))]
-BANDS = (0.0, 0.052, 0.104, 0.148)          # y of the dark bands between the segments
-BAND_W = 0.0075
-FAN = dict(root=(0.0, 0.186, 0.09), d=(0.42, 0.85, 0.32), L=0.075, W=0.05)
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+CYAN, CYANLT, CYANDK, NAVY, NAVYLT, NAVYDK, SOOT, GOLD, GOLDDK, EYE_, WHITE, INK = "#6CC0E8", "#A8E0F8", "#3E86B0", "#2E6CB4", "#6C9EDC", "#1C4276", "#4E4C54", "#F2C444", "#B88C1C", "#F6C23C", "#FAFAF8", "#17131A"
+B = L_.Short(280, 548, 0.0019, 0.72); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def head(k, c=HEAD_C, r=HEAD_R, color=BLUE):
-    k.add("head", ell(c, r), color, "head")
-    k.add("chin", ell(c + (0, -0.012, -0.03), r * (0.8, 0.8, 0.55)), color, "head")
-
-
-def segments(k, segs=SEGS, color=BLUE):
-    for i, (c, r) in enumerate(segs):
-        k.add(f"seg{i}", ell(c, r), color, "body" if i < 2 else "tail")
-
-
-def bands(k, ys=BANDS, w=BAND_W, color=BAND, xmax=0.075):
-    """Dark grey bands round the body between the segments, painted crisp."""
-    def m(P):
-        out = np.zeros(len(P))
-        for y in ys:
-            out = np.maximum(out, inside(np.abs(P[:, 1] - y) - w, 0.002))
-        return out * inside(np.abs(P[:, 0]) - xmax, 0.002)
-    k.paint(m, color)
-
-
-def fan(k, root, d, L, W, color=BAND, bone="tail"):
-    """The tail's fan: three lobes, run back, up and some 35 degrees out to +X."""
-    d = unit(*d)
-    ez = np.cross(d, unit(-0.6, 0.8, 0)); ez /= np.linalg.norm(ez)
-    outline = [(0, -0.35), (0.55, -1.0), (0.8, -0.7), (0.7, -0.25), (1.0, 0.0), (0.7, 0.25), (0.8, 0.7),
-               (0.55, 1.0), (0, 0.35)]
-    k.add("fan", slab([(a * L, b * W) for a, b in outline], root, d, ez, 0.016), color, bone, fuse=False,
-          surface="shell")
-
-
-def bristles(k, c=HEAD_C, r=HEAD_R, n=6, length=0.03, w=0.012, color=BLUE, bone="head", spread=0.85):
-    """The fringe of short blue points hanging under the face."""
-    for i in range(n):
-        t = (i - (n - 1) / 2) / ((n - 1) / 2)
-        a = math.radians(t * 50 * spread)
-        root = c + np.array([math.sin(a) * r[0] * 0.62, -math.cos(a) * r[1] * 0.72, -r[2] * 0.58])
-        tip = root + np.array([math.sin(a) * 0.006, -0.008, -length * (1 - 0.25 * abs(t))])
-        side = np.array([math.cos(a), math.sin(a), 0.0])
-        pts = [root + side * w, root - side * w, root + (0, w * 0.7, 0.003), root + (0, -w * 0.7, 0.003), tip]
-        k.add(f"bristle{i}", hull(pts), color, bone, fuse=False, surface="shell")
-
-
-def feelers(k, c=HEAD_C, r=HEAD_R, path=((0, 0, 0), (0.004, -0.028, 0.048), (0.008, -0.07, 0.082),
-                                          (0.01, -0.118, 0.096)), off=0.024, radii=(0.0065, 0.006, 0.0055, 0.005),
-            color=YELLOW, bone="head"):
-    for sx in (1, -1):
-        root = c + np.array([sx * off, 0.01, r[2] * 0.9])
-        pts = [root + np.array(p) * np.array([sx, 1, 1]) for p in path]
-        k.add("feeler" + ("R" if sx > 0 else "L"), outward(tube(pts, list(radii), seg=10, per=6)), color, bone,
-              fuse=False, surface="shell")
-
-
-LEGS = [("legR", (0.04, -0.03, 0.04), (0.066, -0.04, 0.004)), ("legL", (-0.04, -0.03, 0.04), (-0.066, -0.04, 0.004)),
-        ("hindR", (0.04, 0.04, 0.04), (0.062, 0.05, 0.004)), ("hindL", (-0.04, 0.04, 0.04), (-0.062, 0.05, 0.004))]
-
-
-def legs(k, specs=LEGS, r=(0.014, 0.012, 0.009), color=BLUE):
-    for bone, a, b in specs:
-        a, b = np.array(a), np.array(b)
-        m = (a + b) / 2 + np.array([np.sign(a[0]) * 0.012, 0, 0.012])
-        k.add("leg" + bone, outward(tube([a, m, b], list(r), seg=12, per=6)), color, bone, fuse=False,
-              surface="shell")
-
-
-# ---- the claw ---------------------------------------------------------------------------------------------------
-CLAW = dict(shoulder=(0.045, -0.045, 0.095), wrist=(0.1, -0.088, 0.097), palm_c=(0.115, -0.13, 0.1),
-            palm_r=(0.052, 0.058, 0.056), band_y=-0.092,
-            upper=((0.115, -0.16, 0.126), (0.117, -0.205, 0.119), (0.117, -0.238, 0.089), (0.115, -0.25, 0.054)),
-            upper_r=(0.042, 0.033, 0.02, 0.008),
-            lower=((0.115, -0.16, 0.059), (0.115, -0.2, 0.056), (0.115, -0.225, 0.074)), lower_w=0.021)
-
-
-def claw(k, shoulder, wrist, palm_c, palm_r, band_y, upper, upper_r, lower, lower_w, color=BLUE, band=BAND,
-         jaw=YELLOW, band_r=0.04, band_len=0.022):
-    """The claw, all loose pieces: it stands before the face, and a fused claw would catch the eyes' patches."""
-    k.add("clawarm", outward(tube([shoulder, wrist], [0.02, 0.024], seg=14, per=4)), color, "armR", fuse=False,
-          surface="shell")
-    k.add("clawpalm", outward(ell(palm_c, palm_r)), color, "armR", fuse=False, surface="shell")
-    k.add("clawupper", outward(tube(list(upper), list(upper_r), seg=16, per=6)), color, "armR", fuse=False,
-          surface="shell")
-    bc = np.array([palm_c[0], band_y, palm_c[2]])
-    k.add("clawband", lathe(bc + (0, band_len / 2, 0), (0, -1, 0),
-                            [(0, 0), (band_r, 0), (band_r, band_len), (0, band_len)], seg=40), band, "armR",
-          fuse=False, surface="shell")
-    # the yellow lower finger: a curved fang of three hulls
-    L = [np.array(p, float) for p in lower]
-    for i in range(len(L) - 1):
-        a, b = L[i], L[i + 1]
-        w = lower_w * (1 - 0.4 * i)
-        w2 = lower_w * (1 - 0.4 * (i + 1)) if i + 2 < len(L) else 0.002
-        pts = [a + (w, 0, 0), a - (w, 0, 0), a + (0, 0, w * 0.8), a - (0, 0, w * 0.8),
-               b + (w2, 0, 0), b - (w2, 0, 0), b + (0, 0, w2 * 0.8), b - (0, 0, w2 * 0.8)]
-        k.add(f"jaw{i}", hull(pts), jaw, "armR", fuse=False, surface="shell")
-
-
-# ---- the eyes: bored, yellow, a straight blue lid over their tops --------------------------------------------------
-CB, CK, CI, CP = srgb(BLUE), srgb(INK), srgb(IRIS), srgb(PUPIL)
-EYE_OFF, EYE_Z = 0.034, 0.008                 # from the head's middle: across, and up
-EYE_HALF = (0.021, 0.022)
-TOP = lambda u: 0.22 - 0.12 * u              # u toward the inner side here (flipped for each side below)
-
-
-def clauncher_eye(u, v, top=TOP):
-    c = np.tile(CK, (len(u), 1))
-    rr = u * u + v * v
-    t = top(u)
-    c[(rr < 0.72) & (v < t - 0.16)] = CI
-    c[((u + 0.08) / 0.2) ** 2 + ((v + 0.12) / 0.3) ** 2 < 1] = CP
-    return c
-
-
-def cut_outline(top=TOP, n=96):
-    t = np.linspace(0, 2 * math.pi, n, endpoint=False)
-    u, v = 0.98 * np.cos(t), 0.98 * np.sin(t)
-    return np.stack([u, np.minimum(v, top(u))], axis=1)
-
-
-def eye_places(c=HEAD_C, r=HEAD_R, off=EYE_OFF, z=EYE_Z):
-    """Each eye's centre and normal on the head's ellipsoid, mirrored about the head's own middle."""
-    out_ = []
-    for sx in (1, -1):
-        p = np.array([sx * off, 0.0, z])
-        y = -r[1] * math.sqrt(max(1 - (p[0] / r[0]) ** 2 - (p[2] / r[2]) ** 2, 0.05))
-        q = np.array([p[0], y, p[2]])
-        n = q / r ** 2; n /= np.linalg.norm(n)
-        out_.append((c + q, n, sx))
-    return out_
-
-
-def eyes(k, look=clauncher_eye, places=None, half=EYE_HALF, top=TOP, lid=CB, ink=CK, eps=0.0025):
-    places = eye_places() if places is None else places
-    OUT = cut_outline(top)
-
-    def lay(state):
-        f = look if state == "Open" else eye_look(state, look, lid, ink, line=0.18)
-        for c, n, sx in places:
-            # hand-laid: +u runs toward +X on both; make it run inward on each
-            if sx > 0:
-                k.decal(c, n, half, lambda u, v: f(-u, v), eps=eps, rings=20, segs=56,
-                        outline=polygon(OUT * np.array([-1, 1])))
-            else:
-                k.decal(c, n, half, f, eps=eps, rings=20, segs=56, outline=polygon(OUT))
-    return lay
+def soft(P, n=2):
+    """An outline with its corners rounded off."""
+    P = [np.array(p, float) for p in P]
+    for _ in range(n): P = [q for a, c in zip(P, P[1:] + P[:1]) for q in (a * 0.75 + c * 0.25, a * 0.25 + c * 0.75)]
+    return [tuple(p) for p in P]
 
 
 def clauncher(src, out):
-    k = Kit(src, coat="shell")
-    head(k)
-    segments(k)
-    claw(k, **CLAW)
-    bands(k)
-    fan(k, **FAN)
-    bristles(k)
-    feelers(k)
-    legs(k)
-    k.build(voxel=0.0028, smooth=3, band=0.004, wband=0.025)
-    k.eye_states(eyes(k))
-    k.export(out)
+    k = Kit(src, coat="shell"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=CYAN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("head", ell(at(272, 442, 0.02), (92 * Q, 90 * Q, 88 * Q), sub=5), "head"); A("body", T([(290, 442, -0.05), (350, 440, -0.12), (392, 452, -0.17), (424, 462, -0.20)], [84, 66, 44, 26], 40)); A("tail", T([(420, 460, -0.20), (452, 460, -0.225), (478, 452, -0.24)], [26, 17, 8], 26), "tail")
+    ax = [np.array(at(*p)) for p in ((306, 442, -0.07), (350, 440, -0.12), (392, 452, -0.17), (424, 462, -0.20), (452, 460, -0.225), (478, 452, -0.24))]; [J(f"band{i}", lathe(np.array(at(x, y, d)) - v * 7 * Q, v, [(0, 0), (r * Q, 0), ((r + 4) * Q, 4 * Q), ((r + 4) * Q, 12 * Q), ((r - 2) * Q, 17 * Q), (0, 17 * Q)], seg=44), "body" if i < 3 else "tail", SOOT, "shell") for i, (x, y, d, r) in enumerate(((342, 440, -0.112, 69), (386, 450, -0.163, 48), (418, 460, -0.196, 30), (444, 460, -0.219, 20.5))) for v in [unit(*(ax[min(5, i + 2)] - ax[i]))]]
+    pad(b, B, "fan0", [(460, 456), (474, 432), (496, 414), (494, 440), (482, 458)], -0.215, SOOT, "tail", thick=0.02); pad(b, B, "fan1", [(466, 462), (486, 442), (518, 424), (532, 432), (514, 456), (484, 470)], -0.235, SOOT, "tail", thick=0.02); pad(b, B, "fan2", [(462, 462), (490, 466), (512, 482), (488, 486), (466, 476)], -0.25, SOOT, "tail", thick=0.02)
+    # the great claw: a wrist, a band, the hammer, a yellow thumb under it
+    A("wrist", T([(236, 452, 0.06), (206, 432, 0.10), (192, 428, 0.11)], [36, 46, 56], 32), "armR"); V = ell((0, 0, 0), (1, 1, 1), sub=5); V, F = (np.array(V[0]), V[1]); o = np.array(at(140, 458, 0.13))
+    x, y, z = V[:, 0].copy(), V[:, 1].copy(), V[:, 2].copy(); w = 1 - 0.75 * np.clip(-x, 0, 1) ** 2.2; P = o + np.outer(x * 86, E) * Q + np.outer(y * 58 * w, N) * Q + np.outer(z * 76 * w - 44 * np.clip(-x, 0, 1) ** 1.6 - 30 * (z < 0) * z * 0.8, UP) * Q; J("claw", (P, F), "armR", CYAN, "shell")
+    v = unit(*(E * 0.86 - UP * 0.42 + N * -0.1)); J("cuff", lathe(np.array(at(178, 444, 0.125)) - v * 8 * Q, v, [(0, 0), (71 * Q, 0), (74 * Q, 5 * Q), (71 * Q, 21 * Q), (0, 21 * Q)], seg=48), "armR", SOOT, "shell"); J("thumb", T([(176, 500, 0.135), (150, 508, 0.145), (118, 510, 0.145), (100, 500, 0.14)], [13, 13, 9, 1], 22), "armR", GOLD, "shell")
+    # feelers, mouth legs, walking legs, the small claw
+    for i, (L, r) in enumerate((([(224, 432, 0.115), (222, 388, 0.13), (236, 326, 0.13), (280, 268, 0.12)], 7), ([(256, 440, 0.12), (276, 386, 0.14), (320, 326, 0.15), (390, 272, 0.15)], 7))): J(f"feeler{i}", T(L, [r, r, r * 0.8, 0.9], 16), "head", GOLD, "shell")
+    for i, (x, y, u, v_, d) in enumerate(((210, 480, 182, 518, 0.10), (222, 490, 208, 528, 0.12), (240, 494, 236, 530, 0.125), (256, 494, 258, 520, 0.12))): J(f"beard{i}", T([(x, y, d - 0.02), ((x + u) / 2 - 2, (y + v_) / 2, d + 0.005), (u, v_, d)], [13, 10, 0.9], 18), "head", CYAN, "shell")
+    A("armb", T([(332, 482, 0.03), (356, 488, 0.05)], [20, 18], 22), "legR"); J("cuffb", T([(352, 482, 0.055), (372, 480, 0.06), (384, 484, 0.06)], [20, 23, 16], 24), "legR", SOOT, "shell"); J("clawb", T([(374, 488, 0.065), (364, 512, 0.075), (344, 546, 0.075)], [23, 23, 1], 26), "legR", CYAN, "shell"); J("clawc", T([(384, 496, 0.055), (382, 518, 0.06), (362, 540, 0.07)], [14, 12, 1], 20), "legR", CYANDK, "shell")
+    for i, (x, y, d, u, v_, bn) in enumerate(((382, 484, -0.10, 392, 520, "hindR"), (408, 484, -0.13, 420, 514, "hindR"), (430, 480, -0.16, 446, 506, "hindR"), (300, 500, -0.12, 296, 536, "hindL"), (330, 500, -0.16, 332, 530, "hindL"), (250, 508, -0.06, 240, 540, "legL"))): J(f"leg{i}", T([(x, y, d), ((x + u) / 2 + 6, (y + v_) / 2, d + 0.01), (u, v_, d + 0.005)], [12, 9, 1], 16), bn, CYAN, "shell")
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.paint(lambda P: 0.45 * smoothstep(478, 520, X(P)[:, 1]), CYANDK, on=["head", "body"]); b.paint(lambda P: 0.35 * smoothstep(0.02, -0.2, dep(P)), CYANDK, on=["body"]); b.paint(lambda P: 0.6 * smoothstep(1.0, 0.0, np.abs(np.hypot((X(P)[:, 0] - 250) / 100, (X(P)[:, 1] - 440) / 118) - 0.93) * 60) * (X(P)[:, 0] > 280), CYANDK, on=["head", "body"]); b.paint(lambda P: 0.5 * np.exp(-((X(P)[:, 0] - 250) / 34) ** 2 - ((X(P)[:, 1] - 384) / 20) ** 2) * (dep(P) > 0), CYANLT, on=["head"])
+    from mathutils import Vector
+    tree = b.skin(0.007, 4); on = lambda x, y: (lambda h: 0.0 if h is None else 0.6 - (Vector(at(x, y, 0.6)) - h).length)(tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-N))[0]); Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at
+    Z.seams(k, tree, [[(226, 464), (260, 466), (300, 452), (340, 432)], [(268, 452), (276, 436), (292, 428), (310, 430), (322, 440)]], 0.0, "head", 0.0034)
+    b.build(voxel=0.0074, smooth=4, band=0.0035, wband=0.04)
+    EYE = [(-0.98, 0.0), (0.0, 0.30), (0.98, 0.62), (0.9, -0.3), (0.45, -0.85), (-0.1, -0.98), (-0.7, -0.65)]
+    def look(u, v):
+        c = np.tile(srgb(EYE_), (len(u), 1)); c[np.hypot((u + 0.12) / 0.2, (v - 0.0) / 0.3) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(302, 466, 0.1), N * 0.95 + E * 0.3), (at(214, 460, 0.08), N * 0.55 - E * 0.83)], (0.053, 0.050), EYE, look, CYAN, rimwide=1.08, cut=(0.2, 0.3), shut=0.9, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":
