@@ -1,167 +1,67 @@
 # Zigzagoon-Galar sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/zigzagoongalar.py -- <the export's Zigzagoon-Galar.glb> <out.glb>
-# Zigzagoon's frame (zigzagoon.py: its spikes, feet, zigzag bands and nose) in Galar's colours. From the references:
-# the same low bristly raccoon, but black and white: a big white shaggy head and mane over the shoulders, a black band
-# across the eyes that spreads into a black star round each eye, half-lidded pink eyes with dark pupils, a black nose
-# on a short white muzzle, a great open mouth (dark inside, a zigzag row of white teeth along its top) with a long pink
-# tongue hanging out over the chin; large white jagged ears; the coat in black and white zigzags with black legs and
-# black paws with white claws; a bushy black tail with a pale zigzag band. Linoone-Galar grows from this.
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): a small punk who never stops. All
+# coat and mouth: a white face with a black star round each pink eye, a jagged grin and a tongue that will not go back in;
+# and behind it the coat in saw-toothed rings, black and white by turns, laid like slates, to a black brush.
+#
+# slate(...) serves linoonegalar.py too: one tooth of such a coat, a flat-sided point.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, slab, srgb, inside, unit, eye_look, polygon, outward, args, sibling
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-z_ = sibling("zigzagoon_first")
-
-WHITE, BLACK, MASK, GREYBAND = "#ECECEE", "#2E2C32", "#1C1A1F", "#BDBDC3"
-CLAW, NOSE, MOUTH, TONGUE = "#F4F4F2", "#141216", "#3E1C26", "#E58BA6"
-IRIS, PUPIL, GLINT, INK = "#E4306C", "#3A0A1C", "#FFFFFF", "#141216"
-
-# Zigzagoon's frame, the head a tenth larger (the Galar head and mane are the design's first mass)
-HC = np.array([0.0, -0.165, 0.185])
-HR = np.array([0.104, 0.097, 0.097])
-BC, BR = z_.BC, z_.BR
-LX, FY, HY = z_.LX, z_.FY, z_.HY
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, across, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.across, nf.sharp
+from sculptkit import outward, spline
+WHITE, WHITEDK, BLACK, BLACKLT, PINK, PINKDK, MAW, TONGUE, TONGUELT, INK = "#F6F5F4", "#CFCDD0", "#2C2826", "#48423E", "#F0408C", "#B01E60", "#B03064", "#F490B4", "#FBB8D0", "#141012"
+q = 0.00086
 
 
-def star(n=5, inner=0.5, turn=90.0):
-    pts = []
-    for i in range(2 * n):
-        a = math.radians(turn + i * 180.0 / n)
-        r = 1.0 if i % 2 == 0 else inner
-        pts.append((r * math.cos(a), r * math.sin(a)))
-    return polygon(pts)
+def slate(V, name, bone, p, tip, wide, out, colour, thick=0.32):
+    """A point from p to tip (places in the world), wide pixels across its shoulders, standing on the side that looks along out."""
+    p, tip, out = np.array(p, float), np.array(tip, float), np.array(out, float); u = tip - p; out = out - u * (out @ u) / (u @ u); out /= np.linalg.norm(out); s = np.cross(u, out); s /= np.linalg.norm(s); m = p + u * 0.36; w = wide * V.q; W = [p + s * w * 0.62, p - s * w * 0.62, m + s * w, m - s * w, m + out * w * thick, p + out * w * thick * 0.5, tip, m - out * w * thick * 0.6, p - out * w * thick * 0.5]
+    V.b.add(name, outward((np.array(W), [[0, 2, 4, 5], [1, 5, 4, 3], [2, 6, 4], [3, 4, 6], [2, 7, 6], [3, 6, 7], [0, 8, 7, 2], [1, 3, 7, 8], [0, 5, 1, 8]])), colour, bone, fuse=False, surface="fur")
 
 
-def mouth_outline():
-    """A wide D: round below, its top a zigzag of four white teeth biting down into the dark."""
-    pts = []
-    for th in np.linspace(math.pi, 2 * math.pi, 15):
-        pts.append((0.95 * math.cos(th), 0.95 * math.sin(th)))
-    top = [(0.95, 0.15), (0.78, 0.62), (0.58, 0.2), (0.38, 0.66), (0.19, 0.22), (0.0, 0.68),
-           (-0.19, 0.22), (-0.38, 0.66), (-0.58, 0.2), (-0.78, 0.62), (-0.95, 0.15)]
-    return polygon(pts + top)
-
-
-def zigzagoon_galar(src, out_path):
-    k = Kit(src, coat="fur")
-
-    # The long low body, its belly near the ground, the haunches fused in (zigzagoon.py's)
-    k.add("body", ell(BC, BR), BLACK, "body")
-    k.add("chest", ell((0, -0.085, 0.15), (0.108, 0.085, 0.1)), WHITE, "body")
-    k.add("rump", ell((0, 0.13, 0.145), (0.1, 0.08, 0.09)), BLACK, "body")
-    k.add("belly", ell((0, 0.02, 0.085), (0.088, 0.15, 0.058)), BLACK, "body")
-    for name, (x, y), bone in (("leg", (LX, FY), "leg{s}"), ("hind", (LX, HY), "hind{s}")):
-        k.add(name, tube([(x - 0.008, y, 0.1), (x, y - 0.004, 0.035)], [0.042, 0.036]), BLACK, bone, mirror=True)
-    z_.feet(k, [("leg", (LX, FY, 0), "leg{s}"), ("hind", (LX, HY, 0), "hind{s}")], (0.036, 0.044, 0.022), BLACK, CLAW,
-            None)
-
-    # The big round white head and its short muzzle, a chin under the open mouth
-    k.add("head", ell(HC, HR), WHITE, "head")
-    k.add("snout", ell(HC + (0, -0.09, -0.015), (0.048, 0.042, 0.036)), WHITE, "head")
-    k.add("chin", ell(HC + (0, -0.06, -0.072), (0.064, 0.055, 0.04)), WHITE, "head")
-
-    # The coat's zigzag bands round the body, white over black; the mane white over the shoulders
-    bands = z_.zigzag((0, 1, 0.25), (0, -0.07, 0.14), 0.085, 0.02, 7)
-    k.paint(lambda P: bands(P) * (P[:, 1] > -0.04) * (P[:, 2] > 0.085), WHITE, on=["body", "rump"])
-    k.paint(lambda P: inside(P[:, 1] + 0.035 + 0.02 * np.abs(np.sin(P[:, 0] * 60)), 0.004) * (P[:, 2] > 0.1),
-            WHITE, on=["body", "chest"])
-
-    def col_at(p):
-        if p[1] < -0.035:
-            return WHITE
-        return WHITE if bands(np.array([p]))[0] > 0.5 else BLACK
-    for yy in np.linspace(-0.06, 0.17, 6):
-        for az in np.linspace(-1.3, 1.3, 7):
-            x, z = BR[0] * 0.97 * math.sin(az), 0.14 + BR[2] * 0.97 * math.cos(az)
-            yl = yy + 0.012 * (abs(az) > 0.6)
-            base = np.array([x, yl, z])
-            d = unit(0.55 * math.sin(az), 1.0, 0.35 * math.cos(az) - 0.1)
-            k.add(f"fur{len(k.parts)}", z_.spike(base - d * 0.01, d, 0.06, 0.024, 0.016), col_at(base), "body",
-                  fuse=False, surface="fur")
-
-    # A shaggy white mane: tufts round the back of the head and down the cheeks to the chest
-    for i, az in enumerate(np.linspace(-1.4, 1.4, 7)):
-        base = HC + np.array([HR[0] * 0.9 * math.sin(az), 0.035, HR[2] * 0.9 * math.cos(az)])
-        d = unit(0.6 * math.sin(az), 1.0, 0.55 * math.cos(az))
-        k.add(f"nape{i}", z_.spike(base - d * 0.01, d, 0.058, 0.026, 0.017), WHITE, "head", fuse=False,
-              surface="fur")
-    for s in (1, -1):
-        for j, (dy, dz, ln) in enumerate(((-0.03, 0.0, 0.05), (-0.005, -0.045, 0.055), (0.01, -0.09, 0.05))):
-            base = HC + np.array([0.09 * s, dy, dz])
-            k.add(f"cheek{'R' if s > 0 else 'L'}{j}", z_.spike(base, (s, 0.45, -0.3 - j * 0.15), ln, 0.026, 0.017),
-                  WHITE, "head", fuse=False, surface="fur")
-
-    # Large white ears, jagged along their tops, standing up and tilted out
-    EAR = [(-0.036, 0.0), (0.036, 0.0), (0.05, 0.042), (0.032, 0.04), (0.036, 0.074), (0.014, 0.056), (0.0, 0.09),
-           (-0.014, 0.056), (-0.036, 0.074), (-0.032, 0.04), (-0.05, 0.042)]
-    for s in (1, -1):
-        o = np.array([0.058 * s, -0.152, 0.262])
-        ex = unit(s, 0.0, -0.5)
-        ez = unit(0.5 * s, 0.12, 1.0)
-        k.add(f"ear{'R' if s > 0 else 'L'}", slab(EAR, o, ex, ez, 0.022), WHITE, "ear" + ("R" if s > 0 else "L"),
-              fuse=False, surface="fur")
-
-    # The bushy black tail, up and back, swung out to the model's right, one pale zigzag band
-    TB, TD = np.array([0.0, 0.17, 0.18]), unit(0.35, 0.75, 0.6)
-    k.add("tail", ell(TB + TD * 0.1, (0.072, 0.067, 0.115), rot=(-40, 0, -25)), BLACK, "tail")
-    tailband = z_.zigzag(TD, TB + TD * 0.035, 0.12, 0.015, 6, share=0.3)
-    k.paint(lambda P: tailband(P) * inside(np.linalg.norm(P - TB, axis=1) - 0.16), GREYBAND, on=["tail"])
-    a = np.cross(TD, (0, 0, 1.0)); a /= np.linalg.norm(a); b = np.cross(TD, a)
-    n = 0
-    for t in (0.05, 0.1, 0.15):
-        for th in np.linspace(0, 2 * math.pi, 7, endpoint=False):
-            base = TB + TD * t + 0.06 * (math.cos(th) * a + math.sin(th) * b) * (1 - (t - 0.1) ** 2 * 30)
-            d = unit(*(TD * 0.9 + 0.6 * (math.cos(th) * a + math.sin(th) * b)))
-            col = GREYBAND if tailband(np.array([base]))[0] > 0.5 else BLACK
-            k.add(f"tailfur{n}", z_.spike(base - d * 0.01, d, 0.055, 0.024, 0.016), col, "tail", fuse=False,
-                  surface="fur"); n += 1
-    k.add("tailtip", z_.spike(TB + TD * 0.2, TD, 0.05, 0.03, 0.02), BLACK, "tail", fuse=False, surface="fur")
-
-    # The black band across the eyes, round the head
-    def band(P):
-        d = (P - HC) / HR
-        return inside(np.abs(d[:, 2] - 0.2 - 0.12 * np.abs(d[:, 0])) - 0.2, 0.03) * (d[:, 1] < 0.15) * \
-            (np.abs(d[:, 0]) > 0.0) * inside(np.linalg.norm(d, axis=1) - 1.4)
-    k.paint(band, MASK, on=["head"])
-
-    # A black star round each eye, its points up out of the band (in every eye state, so before build)
-    de = unit(0.52, -0.82, 0.18)
-    E = HC + de / np.linalg.norm(de / HR) + (0, 0, 0.004)
-    for s in (1, -1):
-        k.decal(E * np.array([s, 1, 1.0]), de * np.array([s, 1, 1.0]), (0.058, 0.058), MASK, eps=0.004,
-                outline=star(turn=90 + 12 * s), rings=16, segs=60)
-
-    # The black nose on the muzzle; the great open mouth under it, teeth along its top
-    k.add("nose", ell(HC + (0, -0.133, -0.004), (0.024, 0.016, 0.017)), NOSE, "head", fuse=False, surface="skin")
-    CM = srgb(MOUTH)
-    k.decal(HC + (0, -0.106, -0.06), unit(0, -1, -0.35), (0.058, 0.042), CM, eps=0.0035, outline=mouth_outline(),
-            rings=18, segs=96)
-
-    # The long pink tongue, out of the mouth and down over the chin, flat across
-    tg = [HC + (0, -0.098, -0.07), HC + (0, -0.122, -0.098), HC + (0.004, -0.126, -0.125), HC + (0.008, -0.118, -0.148)]
-    k.add("tongue", outward(blade(tg, [0.022, 0.028, 0.028, 0.022], (0, -1, 0.15), 0.42)), TONGUE, "head", fuse=False,
-          surface="skin")
-
-    k.build(voxel=0.006, smooth=3, band=0.006)
-
-    WH, IR, PU, KK, MK = srgb(WHITE), srgb(IRIS), srgb(PUPIL), srgb(INK), srgb(MASK)
-    def look(u, v):
-        """Half-lidded: a pink eye, its dark pupil upright, cut flat across its top by the black lid."""
-        c = np.tile(IR, (len(u), 1))
-        c[np.hypot((u + 0.05) / 0.3, (v + 0.12) / 0.52) < 1] = PU
-        c[np.hypot(u - 0.3, v - 0.05) < 0.16] = (1, 1, 1)
-        c[np.hypot(u, v) > 0.88] = KK
-        c[v > 0.32 - 0.12 * u] = MK
-        c[np.abs(v - (0.32 - 0.12 * u)) < 0.11] = KK
-        return c
-
-    def eyes(state):
-        f = eye_look(state, look, MK, srgb("#8A8A90"), line=0.16)
-        k.decal(E, de, (0.031, 0.031), f, eps=0.0065, rings=20, segs=56, mirror=True)
-    k.eye_states(eyes)
-    k.export(out_path)
+def zigzagoongalar(src, out):
+    k = Kit(src, coat="fur"); b = lx.Beast(k); V = Low(b, q, 262, 416, slope=-0.62)
+    V.lump("head", "head", 158, 206, 6, (82, 80, 76), WHITE, 0, sub=5, fuse=True); face = b.skin(0.0052, 4)
+    V.lump("chest", "body", 222, 262, 0, (76, 84, 72), WHITE, 0, sub=5, fuse=True); V.lump("trunk", "body", 288, 288, 0, (72, 72, 66), WHITE, 0, sub=5, fuse=True); V.flesh("rump", "body", [(320, 302, 0, 58), (354, 316, 0, 50), (384, 326, 0, 36)], WHITE, seg=24); V.flesh("tail", "tail", [(376, 330, 0, 40), (408, 332, 0, 42), (438, 328, 0, 28), (458, 326, 0, 8)], BLACK, seg=22)
+    b.paint(lambda P: 0.45 * smoothstep(0, -70, V.deep(P)), WHITEDK, on=["head", "chest", "trunk", "rump"])
+    # The coat: rings of slates round a line that runs back from the head
+    A = np.array([(156, 212, 0, 78), (196, 236, 0, 88), (240, 262, 0, 86), (286, 284, 0, 78), (330, 304, 0, 66), (372, 322, 0, 50), (410, 332, 0, 44), (450, 330, 0, 24)], float); n_ = 0
+    def ring(t, count, reach, wide, colour, bone, a0=0.0, a1=360.0, dip=0.0):
+        nonlocal n_
+        i = min(int(t), len(A) - 2); f = t - i; c = A[i] * (1 - f) + A[i + 1] * f; g = A[i + 1] - A[i]; g = g[:3] / np.linalg.norm(g[:3]); side = np.array((-g[1], g[0], 0.0)); C = V.at(*c[:3]); G = V.at(*(c[:3] + g * 10)) - V.at(*(c[:3] - g * 10)); G /= np.linalg.norm(G); P = V.at(*(c[:3] + side * 10)) - V.at(*(c[:3] - side * 10)); P = P - G * (P @ G); P /= np.linalg.norm(P); N = np.cross(G, P)
+        for j in range(count):
+            a = math.radians(a0 + (a1 - a0) * (j + 0.5 * (n_ % 2)) / count); o = P * math.cos(a) + N * math.sin(a); r = c[3] * V.q; tl = reach * (1.18 if j % 2 else 0.88); slate(V, f"slate{n_}_{j}", bone, C + o * r * 0.94 - G * 14 * V.q, C + o * (r * 1.02 + dip * V.q) + G * tl * V.q, wide, o, colour)
+        n_ += 1
+    ring(0.45, 7, 50, 30, WHITE, "head", 172, 368, 6.0)
+    for t, c, bone, r, w, L, d in ((1.25, WHITE, "head", 10, 34, 58, 8), (1.9, BLACK, "body", 10, 33, 56, 8), (2.7, WHITE, "body", 10, 31, 54, 8), (3.45, BLACK, "body", 9, 30, 52, 8), (4.2, WHITE, "body", 9, 26, 48, 7), (4.85, BLACK, "body", 8, 24, 46, 7), (5.35, WHITE, "tail", 8, 20, 40, 8), (5.75, BLACK, "tail", 9, 24, 62, 16), (6.3, BLACK, "tail", 8, 20, 56, 12), (6.9, BLACK, "tail", 6, 14, 36, 4)):
+        ring(t, r, L, w, c, bone, dip=d)
+    # Beard and breast
+    for i, (x0, y0, x, y, d, w, c, bone) in enumerate(((98, 262, 76, 285, 26, 12, WHITE, "head"), (92, 244, 66, 256, 22, 12, WHITE, "head"), (90, 214, 66, 222, 18, 11, WHITE, "head"), (116, 268, 112, 317, 44, 17, WHITE, "head"), (204, 262, 214, 302, 60, 17, WHITE, "head"), (222, 244, 240, 292, 54, 15, WHITE, "head"), (190, 270, 180, 312, 58, 14, WHITE, "head"), (118, 292, 111, 350, 22, 20, BLACK, "body"), (146, 300, 140, 365, 32, 23, BLACK, "body"), (176, 306, 187, 379, 38, 24, BLACK, "body"), (204, 304, 208, 360, 44, 21, BLACK, "body"), (228, 306, 236, 362, 46, 21, BLACK, "body"), (160, 330, 156, 376, 14, 16, WHITE, "body"), (190, 344, 201, 394, 22, 18, WHITE, "body"), (216, 350, 214, 398, 30, 16, BLACK, "body"), (234, 352, 236, 405, 34, 17, BLACK, "body"))):
+        p, tp = V.at(x0, y0, d), V.at(x, y, d + 6); slate(V, f"beard{i}", bone, p, tp, w, V.N, c)
+    # Ears: three points each
+    for t, d, E_ in (("R", 30, ((232, 178, 252, 90, 26), (246, 176, 307, 101, 27), (252, 184, 320, 149, 22), (226, 176, 222, 122, 18))), ("L", -34, ((112, 146, 121, 76, 21), (124, 146, 148, 97, 16), (102, 154, 92, 112, 16)))):
+        for i, (x0, y0, x, y, w) in enumerate(E_):
+            V.leaf(f"ear{t}{i}", "head", [(x0, y0, d, w * 0.62), ((x0 + x) / 2, (y0 + y) / 2, d + 5, w), (x, y, d, 1)], WHITE, 0.45, seg=10, surface="fur")
+    M = lambda n, L, l=0.9, f=5.0: V.marks(n, "head", face, L, d=170, lift=l, fine=f)
+    M("star", [([(98, 170), (120, 165), (158, 166), (178, 144), (197, 170), (221, 178), (204, 199), (206, 225), (180, 210), (148, 217), (148, 196), (132, 182), (112, 184), (100, 196), (90, 190)], BLACK)]); M("starL", [([(99, 152), (99, 172), (96, 196), (88, 214), (80, 224), (80, 196), (86, 170)], BLACK)])
+    M("maw", [([(92, 246), (99, 250), (106, 235), (119, 246), (128, 234), (146, 246), (160, 234), (184, 250), (218, 236), (206, 256), (190, 272), (168, 284), (140, 292), (124, 292), (108, 276)], MAW)]); M("lip", [(line((90, 242), (100, 268), (114, 286), (126, 297), w=2.6), WHITE), (line((220, 235), (208, 256), (192, 274), w=2.6), WHITE)], 2.0)
+    V.lump("snout", "head", 122, 214, 44, (39, 28, 37), WHITE, 0, sub=4, surface="fur")
+    for i, (x, y, d, w) in enumerate(((104, 236, 68, 8), (121, 240, 72, 8), (138, 239, 74, 8), (154, 235, 72, 8), (172, 238, 72, 9))):
+        slate(V, f"grin{i}", "head", V.at(x, y - 9, d), V.at(x + 1, y + 13, d + 6), w, V.N, WHITE)
+    V.lump("nose", "head", 112, 200, 84, (18, 13, 10), BLACK, 0, sub=3, surface="shell")
+    V.flesh("tongue", "head", [(182, 262, 66, 16), (166, 276, 84, 24), (160, 300, 92, 27), (164, 316, 88, 20), (166, 328, 82, 7)], TONGUE, seg=20, fuse=False, surface="skin"); V.marks("groove", "head", V.tree("tongue"), [(line((158, 262), (152, 278), (156, 294), (163, 308), w=1.4), "#C85C84")], d=170, lift=0.8, fine=5)
+    F = lambda n, bone, L, c, f=0.9, s=8: V.leaf(n, bone, L, c, f, seg=s, surface="shell"); F("fang0", "head", [(114, 288, 66, 5), (115, 280, 68, 4), (115, 268, 68, 0.8)], WHITE); F("fang1", "head", [(192, 274, 66, 6), (188, 268, 68, 5), (183, 262, 68, 0.8)], WHITE)
+    # Paws
+    V.flesh("armR", "legR", [(268, 300, 50, 34), (252, 308, 74, 32), (236, 308, 84, 29)], BLACK, seg=22, fuse=False, surface="fur"); V.flesh("armL", "legL", [(124, 308, -4, 30), (96, 312, 0, 27), (66, 318, 6, 23)], BLACK, seg=20, fuse=False, surface="fur"); V.flesh("footR", "hindR", [(276, 366, 40, 24), (274, 388, 48, 20), (270, 398, 52, 14)], WHITE, seg=18, fuse=False, surface="fur"); V.flesh("footL", "hindL", [(340, 356, -34, 22), (364, 362, -34, 17), (376, 360, -32, 11)], WHITE, seg=16, fuse=False, surface="fur")
+    for i, (bone, x0, y0, d0, x, y, d, w, c) in enumerate((("legR", 230, 292, 96, 223, 273, 104, 8, WHITE), ("legR", 249, 290, 100, 250, 271, 108, 9, WHITE), ("legR", 268, 294, 94, 276, 277, 102, 9, WHITE), ("legL", 58, 308, 10, 40, 316, 14, 6, WHITE), ("legL", 54, 318, 14, 36, 326, 18, 6, WHITE), ("legL", 56, 328, 12, 38, 337, 14, 6, WHITE), ("hindR", 264, 404, 56, 268, 418, 62, 6, BLACK), ("hindR", 276, 400, 58, 282, 414, 64, 6, BLACK), ("hindR", 286, 392, 54, 294, 405, 58, 6, BLACK), ("hindL", 382, 330, -30, 395, 338, -28, 6, BLACK), ("hindL", 378, 346, -28, 389, 352, -26, 6, BLACK), ("hindL", 372, 360, -28, 384, 364, -26, 6, BLACK))):
+        F(f"claw{i}", bone, [(x0, y0, d0, w), ((x0 + x) / 2, (y0 + y) / 2, (d0 + d) / 2 + 2, w * 0.8), (x, y, d, 0.8)], c)
+    b.build(voxel=0.0068, smooth=4, band=0.003, wband=0.026)
+    hy.gaze(b, face, eyes_at(V, face, ((179, 189, 0.30), (91, 195, -0.75))), (22 * q, 15.5 * q), [(-1.0, 0.86), (0.0, 0.92), (1.0, 0.92), (0.98, 0.0), (0.62, -0.76), (0.0, -1.0), (-0.62, -0.76), (-0.98, 0.0)], [(None, PINK, None), (so.oval(0.22, 0.58, (0.04, 0.14)), INK, None), (so.oval(0.24, 0.26, (-0.42, 0.52)), "#FFFFFF", None)], INK, brow=(0.05, 0.3), rim=1.12, line=0.30, fine=0.0050, base=0.0018, shut=PINK)
+    k.export(out)
 
 
 if __name__ == "__main__":
-    zigzagoon_galar(*args())
+    zigzagoongalar(*args())
