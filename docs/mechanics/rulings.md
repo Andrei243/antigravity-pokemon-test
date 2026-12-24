@@ -14614,6 +14614,9 @@ own places, teams and numbers. Plan 34's decisions stay at their recommendations
 From the match agreed with Kieran to Terapagos and what comes after it, on the beats of Scarlet and Violet's Indigo Disk as they are
 publicly described, in our own words, with our own places, teams and numbers. Every choice here is **decided here, for the user to confirm**:
 
+**Confirmed by the user on 2026-12-24**: every choice below is kept. One thing is asked for on top: **a more techno music for Paldea's
+important battles**, in the spirit of the battle with Penny in Scarlet and Violet (our own composition, nothing of theirs).
+
 - **One count.** `VAR_PALDEA_BLUEBERRY` goes on from 6 to 11 (`terarium_central_plaza.txt`'s header); a save of the first session stands at 6
   or under and goes on by itself, with no story version: Cyrano has the hall arranged the first time he is asked. The objectives (886 to 889)
   are read from the count and none is stored.
@@ -15017,6 +15020,8 @@ swimming and met by swimming into it.
 
 The three rods are used from the bag in an open map as on the grid, and what follows the cast is the grid's own (the
 original's fishing task: the wait, the "!" and the rod's moment to press in, the timing assist, the words). Ours:
+
+**Confirmed by the user on 2026-12-24**: the choices below are kept.
 
 - **Where a line goes.** Straight ahead of the way the player faces, onto the first water deep enough to swim (over 1.1 m)
   between one and eight metres off and no more than six metres below the feet. The line flies out level with the eyes and drops: it goes over

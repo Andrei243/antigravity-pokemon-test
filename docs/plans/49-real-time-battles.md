@@ -17,6 +17,13 @@ Written 2026-12-15, before any session, on the user's answer B2 of 2026-12-14 (`
 
 ## Decisions for the user
 
+**Answered on 2026-12-24, after LB0** (decisions 1 to 5 and the two choices of look): 1, the widened battle stage; 2, the driver of its
+own over the core; 3, **not the beat: everything is counted in seconds**, so each rule that counts in turns gets a time of its own
+(the alternative below; LB1 writes the table of times and the beat is gone from the design, the face and decision 8 included); 4, every
+move the era's Pokémon learn; 5, no accuracy roll. The wind-up's look is the **filling glow** and the camera is the **high** one.
+Decisions 6 to 12: **approved as recommended**, the same day
+(8 timed in seconds, as 3 has it).
+
 Each has a recommended answer first. Session LB0 is a prototype made so that questions 1 to 5 are answered from pictures and a played battle, not from this text, as plan 30 · FM0 and plan 32 · OW0 were.
 
 1. **Where a real-time battle is fought.** *Recommended:* **(a) on the battle stage, widened into an arena of the place's own ground** (a disc of about fourteen metres, the stage's sky and scenery round it), entered through the way into a battle the game has today (`SceneTransition`), the trainer and the Pokémon moving on it. Everything the battle's face has (the models, the effects, the stages, the HP boxes, the sounds) is kept. (b) In the field itself, with no transition, as Z-A has it: the city's street is the arena and the Pokémon models are drawn live on the grid map at battle scale. (b) is the look of the original and the larger build (the grid's renderer draws no battle model and its camera is steep); it is offered as LB7, after (a) has been played.
@@ -134,7 +141,7 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 
 ## Status
 
-- [ ] LB0 The prototype (the gate): *built 2026-12-24, waiting for the user's look and answers to decisions 1 to 5, the wind-up's look and the camera's height* ("LB0 as built")
+- [x] LB0 The prototype (the gate): built and answered 2026-12-24 ("LB0 as built"; "Decisions for the user")
 - [ ] LB1 The driver and the resolution entry point
 - [ ] LB2 The moves' live table, conditions and abilities on the clock
 - [ ] LB3 The mind
