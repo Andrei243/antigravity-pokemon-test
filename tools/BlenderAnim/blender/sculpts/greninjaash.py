@@ -1,178 +1,56 @@
-# Ash-Greninja sculpted on the skeleton and clips of the game's own export of it (sculptkit.py):
-#   blender --background --factory-startup --python sculpts/greninjaash.py -- <Greninja-Ash.glb> <out.glb>
-#
-# The base with changes: Greninja's body, crouch, hands, feet, spots and eyes (greninja.py, copied, since its function
-# takes nothing that reaches the parts; through it froakie.py's digits, sibling("froakie")). From the pictures: the
-# body a brighter, deeper blue; the head's crest grown into Ash's cap: a broad pale cyan crest over the crown between
-# a tall blue horn on -X and a great black blade sweeping up and out on +X (where Greninja's cream blade was), a red
-# slash from the crest's top down the -X side of the face to the cheek, and black spiky tufts at both cheeks; the
-# eyes larger, red in white. The pink tongue is wound round the neck over the mouth as before, but its end rises
-# behind the head and arcs out to +X like a plume. On its back a great water shuriken of four pale cyan blades.
-# Skeleton: the same as Greninja's.
+# Ash-Greninja sculpted again from nothing, from its two pictures: the ninja frog stood on one long leg with the other
+# folded, a red blade and a pale visor on its brow, one blue horn and one black, its tongue wound about its neck and
+# thrown up behind, and a shuriken of water on its back.
+#   blender --background --factory-startup --python sculpts/greninjaash.py -- <the export's Greninja-Ash.glb> <out.glb>
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, hull, slab, polygon, srgb, inside, unit, eye_look, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-fk = sibling("froakie")
-gr = sibling("greninja_first")
-BLUE, CREAM, CYAN, PINK, WHITE, RED, INK = ("#2A5EC4", "#EDE2A6", "#8ED6F2", "#EE8CA0", "#E8ECF4", "#D8303C",
-                                            "#1A1C26")
-BLACK, SLASH, WATER = "#1C1E26", "#D8402E", "#86D4F2"
-web, splay = gr.web, gr.splay
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, BLUELT, NAVY, BLACK, RED, ROSE, ROSEDK, CREAM, CYAN, CYANLT, WHITE, INK = "#2C62C4", "#5A8EE4", "#1A3576", "#2C2E38", "#DC3C34", "#F08CA0", "#BE5870", "#EFE5A6", "#58C6E6", "#A6E6F6", "#F6F6FA", "#141722"
+B = L_.Short(250, 546, 0.0017, 0.92); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
 def greninjaash(src, out):
-    k = Kit(src, coat="scales")
-    V = 0.0058
-    LEAN = -0.53
-
-    # --- the trunk (Greninja's) ---
-    k.add("pelvis", ell((0, 0.04, 0.2), (0.08, 0.07, 0.062)), BLUE, "body")
-    k.add("waist", ell((0, 0.0, 0.272), (0.058, 0.052, 0.062), rot=(-25, 0, 0)), BLUE, "body")
-    k.add("chest", ell((0, -0.048, 0.358), (0.088, 0.068, 0.078), rot=(-25, 0, 0)), BLUE, "body")
-    k.add("neck", ell((0, -0.088, 0.425), (0.046, 0.044, 0.042), rot=(-25, 0, 0)), BLUE, "body")
-    k.add("shoulder", ell((0.075, -0.058, 0.4), (0.042, 0.044, 0.042)), BLUE, "arm{s}", mirror=True)
-    def bib(P):
-        z = P[:, 2]
-        front = P[:, 1] - LEAN * (z - 0.272)
-        return (inside(np.abs(P[:, 0]) - 0.056 * np.clip((z - 0.22) / 0.19, 0, 1), 0.003)
-                * inside(front + 0.035, 0.006) * inside(z - 0.43, 0.004))
-    k.paint(bib, CREAM, on=["chest", "waist", "neck"])
-
-    # --- the head (Greninja's) ---
-    HC = np.array([0.0, -0.11, 0.475])
-    k.add("head", ell(HC, (0.084, 0.08, 0.07)), BLUE, "head")
-    k.add("snout", ell((0, -0.163, 0.452), (0.06, 0.05, 0.038)), BLUE, "head")
-    T = np.array([0.0, -0.075, -0.075])
-    # the broad pale cyan crest over the crown, wider and taller than Greninja's plate
-    k.add("crest", hull(np.array([(-0.03, -0.056, 0.6), (0.03, -0.056, 0.6), (0.1, 0.03, 0.682),
-                                  (-0.088, 0.03, 0.69), (0.0, 0.0, 0.708),
-                                  (-0.03, -0.038, 0.6), (0.03, -0.038, 0.6), (0.1, 0.046, 0.682),
-                                  (-0.088, 0.046, 0.69), (0.0, 0.02, 0.712)]) + T), CYAN, "head", fuse=False)
-    # the red slash: from the crest's top down the -X side of the face to the cheek
-    # a strip lying on the crest's front face, then paint on the head itself
-    cn = unit(0, -0.89, 0.47)
-    top, low = np.array([0.008, -0.004, 0.703]) + T, np.array([-0.03, -0.06, 0.6]) + T
-    across = np.cross(cn, low - top); across /= np.linalg.norm(across)
-    sl = [top + across * 0.011, top - across * 0.011, low + across * 0.014, low - across * 0.014]
-    k.add("slash", hull(np.vstack([np.array(sl) + cn * 0.0055, np.array(sl) + cn * 0.0015])), SLASH, "head",
-          fuse=False)
-    a0, a1 = np.array([-0.026, 0.534]), np.array([-0.084, 0.47])
-    ad = (a1 - a0) / np.linalg.norm(a1 - a0)
-    def slash(P):
-        q = np.stack([P[:, 0], P[:, 2]], axis=1) - a0
-        along = q @ ad
-        dist = np.abs(q[:, 0] * ad[1] - q[:, 1] * ad[0])
-        return (inside(dist - 0.011, 0.0018) * inside(-along, 0.002) * inside(along - np.linalg.norm(a1 - a0), 0.004)
-                * (P[:, 1] < -0.1) * (P[:, 2] > 0.516))
-    k.paint(slash, SLASH, on=["head"])
-    # the two great black fins, a matched pair sweeping up, out and back from the head's sides
-    bl = np.array([(0.04, -0.045, 0.585), (0.088, -0.01, 0.565), (0.08, -0.055, 0.625), (0.18, 0.1, 0.7),
-                   (0.12, 0.05, 0.655)]) + T
-    for s in (1, -1):
-        m = np.array([s, 1, 1.0])
-        off = 0.011 * unit(0.35 * s, -1, 0.1)
-        k.add("blade" + ("R" if s > 0 else "L"), hull(np.vstack([bl * m + off, bl * m - off])), BLACK, "head",
-              fuse=False)
-    # the red fin down the middle of the head, from the brow over the face to the nose
-    def ridge(c, r, angles, half=0.0045, rise=0.011):
-        pts = []
-        for th in np.radians(angles):
-            p = c + np.array([0.0, -r[1] * math.sin(th), r[2] * math.cos(th)])
-            n = unit(0.0, -math.sin(th) / r[1], math.cos(th) / r[2])
-            for x in (half, -half):
-                pts += [p + (x, 0, 0) - n * 0.004, p + (x * 0.7, 0, 0) + n * rise]
-        return hull(np.array(pts))
-    k.add("finHead", ridge(HC, (0.084, 0.08, 0.07), (12, 30, 50, 68, 82)), SLASH, "head", fuse=False)
-    k.add("finSnout", ridge(np.array([0.0, -0.163, 0.452]), (0.06, 0.05, 0.038), (25, 45, 65, 80), rise=0.009),
-          SLASH, "head", fuse=False)
-    # black spiky tufts at both cheeks, beside the eyes
-    for s in (1, -1):
-        for i, (tip, w) in enumerate((((0.128, -0.12, 0.5), 0.016), ((0.118, -0.135, 0.455), 0.014),
-                                      ((0.1, -0.15, 0.43), 0.012))):
-            root = np.array([0.07 * s, -0.135, 0.48 - 0.018 * i])
-            tp = np.array(tip) * np.array([s, 1, 1.0])
-            d = tp - root; d /= np.linalg.norm(d)
-            side = np.cross(d, (0, -1.0, 0)); side /= np.linalg.norm(side)
-            k.add(f"tuft{i}{'R' if s > 0 else 'L'}",
-                  hull([root + side * w, root - side * w, root + (0, -0.012, 0), root + (0, 0.012, 0), tp]),
-                  BLACK, "head", fuse=False)
-
-    # --- the tongue: wound round the neck under the chin; its end rises behind the head and arcs out to +X ---
-    NC = np.array([0.0, -0.082, 0.418])
-    ring = []
-    for a in np.linspace(0, 2 * math.pi, 19)[:-1]:
-        th = math.radians(50) + a
-        x, y = 0.072 * math.sin(th), NC[1] + 0.068 * math.cos(th)
-        z = NC[2] + 0.02 * math.cos(th)
-        ring.append((x, y, z))
-    ring.append(ring[0]); ring.append(ring[1])
-    k.add("scarf", tube(ring, [0.024] * len(ring), seg=20), PINK, "head", fuse=False, surface="skin")
-    r0 = np.array(ring[0])
-    trail = [r0, r0 + (0.03, 0.03, 0.05), r0 + (0.055, 0.05, 0.13), r0 + (0.1, 0.06, 0.2), r0 + (0.155, 0.055, 0.23),
-             r0 + (0.2, 0.04, 0.22)]
-    k.add("trail", blade(trail, [0.022, 0.024, 0.025, 0.024, 0.022, 0.02], unit(0.52, -0.85, 0.1), 0.6), PINK,
-          "head", fuse=False, surface="skin")
-
-    # --- the water shuriken on its back: four pale cyan blades about a hub, its face to the back ---
-    HUB = np.array([0.0, 0.09, 0.42])
-    nb = unit(0.15, 1, 0.12)
-    ea = np.array([1.0, 0, 0]) - nb * nb[0]; ea /= np.linalg.norm(ea)
-    eb = np.cross(nb, ea)
-    k.add("hub", ell(HUB, (0.03, 0.018, 0.03)), WATER, "body", fuse=False, surface="skin", glow="#38C0F0")
-    for i in range(4):
-        a = math.radians(45 + 90 * i)
-        d = math.cos(a) * ea + math.sin(a) * eb
-        q = np.cross(nb, d)
-        k.add(f"shuriken{i}", slab([(0.0, -0.03), (0.08, -0.036), (0.25, 0.0), (0.14, 0.024), (0.0, 0.03)],
-                                   HUB, d, q, 0.016), WATER, "body", fuse=False, surface="skin", glow="#38C0F0")
-
-    # --- arms (Greninja's) ---
-    SH, EL, WR = np.array((0.078, -0.06, 0.405)), np.array((0.14, -0.075, 0.335)), np.array((0.12, -0.155, 0.255))
-    k.add("upper", tube([SH, (0.115, -0.065, 0.38), EL], [0.03, 0.027, 0.024]), BLUE, "arm{s}", mirror=True)
-    k.add("fore", tube([EL, (0.138, -0.12, 0.29), WR], [0.024, 0.021, 0.019]), BLUE, "arm{s}", mirror=True)
-    HB = np.array((0.118, -0.172, 0.24))
-    k.add("hand", ell(HB, (0.022, 0.024, 0.016)), BLUE, "arm{s}", mirror=True)
-    fd, fs = (0.15, -0.75, -0.6), (0.06, 0, -0.01)
-    fk.digits(k, "finger", HB, fd, fs, 0.06, 0.009, BLUE, "arm{s}", tip=BLUE, tip_r=0.0155)
-    web(k, "palmweb", HB, splay(HB, fd, fs, 0.06), np.cross(unit(*fd), unit(*fs)), CREAM, "arm{s}")
-
-    # --- legs (Greninja's) ---
-    HIP, KN, AN = np.array((0.055, 0.03, 0.2)), np.array((0.19, -0.09, 0.15)), np.array((0.17, 0.0, 0.035))
-    k.add("thigh", tube([HIP, (0.13, -0.02, 0.19), KN], [0.074, 0.068, 0.052]), BLUE, "leg{s}", mirror=True)
-    k.add("shin", tube([KN, (0.192, -0.06, 0.085), AN], [0.045, 0.035, 0.027]), BLUE, "leg{s}", mirror=True)
-    FB = np.array((0.172, -0.03, 0.022))
-    k.add("foot", ell(FB + (0, 0.02, 0.004), (0.026, 0.04, 0.02)), BLUE, "leg{s}", mirror=True)
-    td, ts = (0.3, -1.0, -0.08), (0.075, 0, 0)
-    fk.digits(k, "toe", FB, td, ts, 0.085, 0.01, BLUE, "leg{s}", tip=BLUE, tip_r=0.017)
-    web(k, "footweb", FB, splay(FB, td, ts, 0.085), (0, 0, 1), CREAM, "leg{s}")
-
-    k.decal((0.2, -0.135, 0.17), unit(0.4, -1, 0.4), (0.032, 0.026), WHITE, eps=0.002, rings=12, segs=48,
-            mirror=True)
-    k.decal((0.118, -0.088, 0.385), unit(0.5, -1, 0.35), (0.018, 0.015), WHITE, eps=0.002, rings=12, segs=48,
-            mirror=True)
-
-    k.build(voxel=V, smooth=4, band=0.008, wband=0.04)
-
-    # --- the eyes: Greninja's almond, larger and rounder, red in white ---
-    CW, CR, CK, CN = srgb(WHITE), srgb(RED), srgb(INK), srgb(BLUE)
-    cut = polygon([(-1.3, -1.3), (1.3, -1.3), (1.3, 0.85), (-1.3, 0.35)])
-    def almond(th):
-        return min(1.0, cut(th))
-    def eye(u, v):
-        c = np.tile(CW, (len(u), 1))
-        c[((u + 0.1) / 0.6) ** 2 + ((v + 0.05) / 0.8) ** 2 < 1] = CR
-        c[((u + 0.1) / 0.28) ** 2 + ((v + 0.05) / 0.4) ** 2 < 1] = CK
-        c[((u - 0.12) / 0.13) ** 2 + ((v - 0.22) / 0.15) ** 2 < 1] = CW
-        return c
-    E = np.array([0.038, -0.18, 0.49])
-    de = unit(0.4, -1, 0.15)
-    def eyes(state):
-        k.decal(E, de, (0.029, 0.024), eye_look(state, eye, CN, CK, line=0.15), eps=0.002, rings=20, segs=56,
-                mirror=True, outline=almond)
-    k.eye_states(eyes)
-    k.export(out)
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=MAIN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    X = lambda P: B.back(P)[0]; P2 = lambda O, soft=1.2: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)))
+    def plate(n, O, z, bone, col, th=0.012, m="metal", lean=None):
+        """A plate in the picture's plane, thick in its middle; z a depth, or a rule of X and Y."""
+        O = np.array(O, float); c = O.mean(0); d = z if callable(z) else (lambda x, y: z); R = []
+        for f, e in ((1.0, 0.0022), (0.55, th)):
+            for x, y in c + (O - c) * f: R += [np.array(at(x, y, d(x, y))) + N * e, np.array(at(x, y, d(x, y))) - N * e]
+        J(n, hull(R, merge=4), bone, col, m)
+    def tuft(n, x, y, u, v, d, r, bone, col, e=0.0): J(n, T([(x, y, d), ((x + u) / 2 + 2, (y + v) / 2, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 13), bone, col, "fur")
+    def flat(n, L, R, bone, col, f=0.35, m="metal", sg=18):
+        P = [at(*p) for p in L]; S = np.array(C.spline(P, per=14)); V, F = tube(P, [r * Q for r in R], seg=sg, per=9); V = np.array(V); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = (V - S[i]) @ N; J(n, (V - np.outer(o * (1 - f), N), F), bone, col, m)
+    LIM = lambda n, L, R, bone, c=None, sg=26: A(n, T(L, R, sg), bone, *(() if c is None else (c,)))
+    saw = lambda P, w=12, p=20, i=0: w * np.abs(((X(P)[:, i] / p) % 1) * 2 - 1); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); above = lambda y, k=0.0, x0=0.0, soft=1.5: (lambda P: smoothstep(soft, -soft, X(P)[:, 1] - y - k * (X(P)[:, 0] - x0) - saw(P)))
+    LIM("trunk", [(222, 286, 0.0), (234, 316, 0.0), (236, 352, 0.0)], [28, 24, 27], "body")
+    LIM("thighR", [(244, 354, 0.02), (252, 386, 0.044), (256, 420, 0.050)], [26, 34, 28], "legR"); LIM("shinR", [(254, 428, 0.048), (252, 462, 0.040), (246, 506, 0.036), (244, 526, 0.036)], [18, 11, 9, 11], "legR"); LIM("thighL", [(222, 356, 0.0), (188, 372, 0.030), (156, 380, 0.052)], [27, 37, 28], "legL"); LIM("shinL", [(158, 388, 0.050), (206, 400, 0.010), (246, 408, -0.020), (262, 440, -0.026), (272, 474, -0.026)], [22, 13, 10, 9, 10], "legL")
+    LIM("armR", [(246, 288, 0.0), (292, 298, 0.012), (328, 304, 0.018), (366, 326, 0.022), (386, 332, 0.024)], [18, 15, 19, 10, 11], "armR"); LIM("armL", [(206, 296, -0.03), (190, 326, -0.050), (208, 350, -0.060)], [18, 13, 12], "armL")
+    def digits(n, w, T_, bone, r=9):
+        for i, t in enumerate(T_): A(f"{n}{i}", T([w, tuple((np.array(w) + np.array(t)) / 2), t], [r, r * 0.8, r * 1.35], 14), bone)
+        for i in range(len(T_) - 1): a, e, p = (np.array(at(*t)) for t in (T_[i], T_[i + 1], w)); J(f"web{n}{i}", hull([x + y for x in (p, p + (a - p) * 0.72, p + (e - p) * 0.72) for y in ((0, 0, 0.004), (0, 0, -0.004), N * 0.004, -N * 0.004)], merge=3), bone, CREAM)
+    digits("footR", (244, 528, 0.036), ((212, 540, 0.050), (242, 543, 0.094), (278, 540, 0.056)), "legR"); digits("footL", (272, 474, -0.026), ((262, 494, -0.010), (278, 500, 0.002), (290, 488, -0.036)), "legL", 8); digits("handR", (388, 332, 0.024), ((394, 352, 0.040), (420, 336, 0.044), (436, 318, 0.030), (418, 312, 0.012)), "armR", 7.5); digits("handL", (208, 350, -0.060), ((226, 360, -0.050), (214, 372, -0.056)), "armL", 7.5)
+    for i, (x, y, d, r, bn) in enumerate(((258, 408, 0.090, 21, "legR"), (152, 380, 0.076, 21, "legL"), (326, 300, 0.044, 14, "armR"))): J(f"blister{i}", ell(at(x, y, d), (r * Q, 12 * Q, r * 1.1 * Q), sub=4), bn, WHITE)
+    # the head in its mask, the scarf of tongue
+    A("head", ell(at(206, 236, 0.030), (58 * Q, 48 * Q, 37 * Q), sub=5), "head"); LIM("snout", [(196, 252, 0.060), (184, 264, 0.092)], [32, 18], "head")
+    n = 26; J("scarf", tube([at(214 + 56 * math.cos(a), 280 + 16 * math.sin(a), 0.020 + 0.085 * math.sin(a)) for a in np.linspace(-0.3, 2 * math.pi - 0.3, n)], [15 * Q] * n, seg=18, per=2), "body", ROSE); J("tongue", T([(262, 264, -0.030), (268, 220, -0.050), (290, 150, -0.056), (326, 104, -0.052), (372, 82, -0.050), (404, 88, -0.050)], [12, 13, 14, 17, 21, 17], 24), "head", ROSE)
+    hn = lambda n_, O, d, c, th=0.017: plate(n_, O, d, "head", c, th, "skin")
+    hn("hornL", [(160, 120), (180, 176), (184, 216), (158, 220), (148, 184)], 0.040, MAIN); hn("hornR", [(320, 142), (276, 206), (246, 226), (226, 214), (232, 176)], 0.030, BLACK); hn("finL", [(120, 196), (150, 204), (164, 232), (142, 240), (124, 218)], 0.020, NAVY, 0.014); hn("visor", [(160, 182), (196, 196), (236, 196), (284, 192), (262, 210), (224, 220), (176, 216)], 0.076, CYAN, 0.012); hn("blade", [(216, 164), (210, 206), (194, 236), (168, 236), (164, 226), (184, 200)], 0.124, RED, 0.012)
+    for i, (x, y, u, v, d, r) in enumerate(((244, 236, 284, 222, 0.050, 14), (246, 246, 292, 246, 0.050, 14), (242, 256, 276, 272, 0.050, 12), (244, 238, 280, 230, -0.030, 14), (244, 250, 276, 264, -0.030, 13), (166, 238, 140, 244, 0.060, 9))): tuft(f"side{i}", x, y, u, v, d, r, "head", BLACK)
+    J("dash", T([(240, 244, 0.092), (256, 246, 0.084), (274, 240, 0.062)], [0.9, 4, 0.9], 12), "head", RED)
+    # the water shuriken behind it
+    c = np.array(at(250, 296, -0.090))
+    for i, (u, v) in enumerate(((330, 200), (376, 382), (176, 330), (170, 252))): z = np.array(at(u, v, -0.105)); d = z - c; s = unit(*np.cross(N, d)); J(f"water{i}", hull([c + s * 6 * Q, c - s * 6 * Q] + [c + d * 0.42 + s * 17 * Q * e + N * 0.004 * f for e in (1, -1) for f in (1, -1)] + [c + d * 0.4 + N * 0.013, c + d * 0.4 - N * 0.013, z], merge=3), "body", CYAN, "metal"); J(f"waterlt{i}", hull([c + d * 0.62 + s * 10 * Q * e + N * 0.0095 * f for e in (1, -1) for f in (1, -1)] + [c + d * 0.76 + s * 6 * Q * e + N * 0.007 * f for e in (1, -1) for f in (1, -1)], merge=2), "body", CYANLT, "metal")
+    b.paint(front(P2([(204, 292), (226, 300), (226, 326), (238, 340), (220, 336), (206, 314)])), CREAM, on=["trunk"]); b.paint(lambda P: 0.5 * smoothstep(0.0, -0.07, P @ N), NAVY); b.paint(front(P2([(160, 262), (196, 254), (226, 262), (220, 272), (180, 280)]), 0.05), CREAM, on=["snout", "head"]); b.paint(front(P2([(210, 228), (238, 222), (240, 238), (232, 262), (214, 256)]), 0.03), BLACK, on=["head"])
+    b.build(voxel=0.0058, smooth=4, band=0.003, wband=0.032)
+    for t in ("armR", "armL"): C.share(b.ob if hasattr(b, "ob") else None, t, "body", 0.8) if hasattr(b, "ob") else None
+    EYE = [(1.0, -0.1), (0.9, 0.2), (0.3, 0.35), (-0.4, 0.75), (-1.0, 0.95), (-0.95, 0.0), (-0.45, -0.75), (0.5, -0.7)]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); q = np.hypot((u - 0.05) / 0.42, (v + 0.12) / 0.55); c[q < 1] = srgb("#D8463C"); c[q < 0.4] = srgb(INK); return c
+    f = unit(*(N * 0.9 + UP * 0.1)); L_.eyes(b, k, B, [(at(224, 242, 0.04), unit(*(f + E * 0.38))), (at(164, 238, 0.04), unit(*(f - E * 0.55)))], (0.030, 0.0235), EYE, look, MAIN, rimwide=1.1, cut=(0.12, 0.5), shut=1.0, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
