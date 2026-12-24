@@ -1,189 +1,59 @@
-# Smeargle sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Smeargle (No. 235) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/smeargle.py -- <the export's Smeargle.glb> <out.glb>
-#
-# From the references: a cream beagle standing upright, nearly half of it head. Over the head a wide cream beret of fur
-# with a point standing up from its crown, leaning back; long brown ears hanging from under it; a long muzzle carried
-# forward and a little down, the tip of a pink tongue out under it; round eyes on the sides of the head, a white with a
-# black pupil in a thick brown ring. A brown collar round the neck; slim arms held forward and down, two brown stripes
-# round each forearm, small hands of three fingers; legs on cream feet, a brown band at each ankle. A long thin tail out
-# of the back, round the model's right (+X) side to the front, up through the right hand to a brush: a white bulb and a
-# green tip with a ragged lower edge. A brown paw print on the back. (The brief's "brown cap": the pictures show the
-# beret cream like the coat; its brown is the ears, the eye rings, the collar and the stripes.)
+# From its two pictures: a painter who is all brush. A beagle's face under a beret of its own skin, thin banded arms and
+# a tail three times its length, brought right round the front so the hand can hold the wet green end like a pen. In the
+# picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, ring_band, outward, srgb, inside, tri, unit, eye_look, args)
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-# --- colours ----------------------------------------------------------------------------------------------------------
-CREAM = "#EEE6D6"
-CAP = "#E6DDC8"
-BROWN = "#9A4C2E"
-GREEN = "#8EC43E"
-TONGUE = "#E58A9A"
-NOSE = "#3A2E30"
-WHITE, INK = "#FBFAF6", "#1C1A1E"
-
-# --- the frame (the skeleton's joints: body (0, 0, 0.35), head (0, -0.01, 0.48), arms (+-0.07, 0, 0.41),
-#     ears (+-0.08, 0, 0.6), legs (+-0.055, 0, 0.25), tail (0, 0.07, 0.28)) -----------------------------------------------
-H = np.array([0, -0.03, 0.53])           # the head's middle
-HR = np.array([0.112, 0.102, 0.096])     # a tenth over the reference's measure
-CAP_C = np.array([0, -0.005, 0.615])
-CAP_R = np.array([0.15, 0.142, 0.072])
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+HIDE, HIDELT, HIDEDK, BROWN, BROWNDK, GREEN, GREENLT, TONGUE, WHITE, INK = "#E8DCCC", "#F8F2E8", "#B4A28E", "#8E4A30", "#5E2E1C", "#5C9A34", "#92C45C", "#E88A92", "#FCFCFA", "#17131A"
+B = L_.Short(268, 546, 0.00182, 0.86); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def on_head(x, z, h=H, hr=HR):
-    zn = (z - h[2]) / hr[2]
-    q = max(0.0, 1 - zn * zn - (x / hr[0]) ** 2)
-    p = np.array([x, h[1] - hr[1] * math.sqrt(q), z])
-    n = (p - h) / hr ** 2; n /= np.linalg.norm(n)
-    return p, n
-
-
-def flat_under(V):
-    """The beret: domed above, nearly flat under its rim."""
-    V = V.copy()
-    V[:, 2] = np.where(V[:, 2] < 0, V[:, 2] * 0.35, V[:, 2])
-    return V
-
-
-def add_head(k):
-    k.add("head", ell(H, HR), CREAM, "head")
-    k.add("muzzle", tube([(0, -0.07, 0.515), (0, -0.14, 0.492), (0, -0.19, 0.476)], [0.056, 0.048, 0.044]), CREAM,
-          "head")
-    k.add("neck", tube([(0, 0.0, 0.39), (0, -0.015, 0.46)], [0.052, 0.054]), CREAM, "head")
-    # long brown ears hanging from under the beret's rim
-    k.add("ear", ell((0.122, -0.005, 0.522), (0.032, 0.05, 0.078), rot=(0, -12, 0)), BROWN, "ear{s}", mirror=True)
-
-
-def add_cap(k):
-    k.add("cap", ell(CAP_C, CAP_R, deform=flat_under), CAP, "head", fuse=False, surface="fur")
-    k.add("point", outward(blade([(0, 0.0, 0.66), (0, 0.018, 0.72), (0, 0.04, 0.775)], [0.042, 0.024, 0.006],
-                                 (1, 0, 0), 0.8)), CAP, "head", fuse=False, surface="fur")
-
-
-def add_face(k):
-    k.add("nose", ell((0, -0.224, 0.49), (0.014, 0.009, 0.01)), NOSE, "head", fuse=False, surface="shell")
-    k.add("tongue", ell((0.008, -0.178, 0.438), (0.019, 0.012, 0.024), rot=(-10, 0, 0)), TONGUE, "head", fuse=False,
-          surface="skin")
-
-
-def add_body(k):
-    def pear(V):
-        V = V.copy()
-        s = 1 - 0.14 * np.clip(V[:, 2], 0, 1) + 0.08 * np.clip(-V[:, 2], 0, 1)
-        V[:, 0] *= s; V[:, 1] *= s
-        return V
-    k.add("body", ell((0, 0.005, 0.31), (0.088, 0.078, 0.115), deform=pear), CREAM, "body")
-    k.add("collar", ring_band((0, -0.008, 0.428), unit(0, -0.2, 1), 0.053, 0.032, thick=0.012), BROWN, "body",
-          fuse=False, surface="fur")
-
-
-def add_legs(k):
-    k.add("thigh", ell((0.058, 0.0, 0.225), (0.058, 0.056, 0.068)), CREAM, "leg{s}", mirror=True)
-    k.add("shin", tube([(0.06, 0.0, 0.2), (0.064, -0.004, 0.12), (0.066, -0.008, 0.05)], [0.045, 0.039, 0.035]),
-          CREAM, "leg{s}", mirror=True)
-    k.add("foot", ell((0.067, -0.032, 0.03), (0.042, 0.062, 0.031)), CREAM, "leg{s}", mirror=True)
-    for i, dx in enumerate((-0.022, 0.0, 0.022)):
-        k.add(f"toe{i}", ell((0.067 + dx, -0.082, 0.024), (0.015, 0.018, 0.02)), CREAM, "leg{s}", mirror=True)
-    k.add("ankle", ring_band((0.066, -0.007, 0.072), (0, 0, 1), 0.034, 0.022, thick=0.008), BROWN, "leg{s}",
-          fuse=False, mirror=True, surface="fur")
-
-
-def add_arm(k, side, pts, hand, fingers):
-    """A slim arm through pts to a small hand of three thick fingers, two brown stripes round the forearm."""
-    s = "R" if side > 0 else "L"
-    k.add("arm" + s, tube(pts, [0.03, 0.028, 0.026, 0.025]), CREAM, "arm" + s)
-    k.add("hand" + s, ell(hand, (0.03, 0.03, 0.028)), CREAM, "arm" + s)
-    for i, d in enumerate(fingers):
-        d = unit(*d)
-        k.add(f"finger{i}{s}", tube([hand + d * 0.015, hand + d * 0.042], [0.015, 0.013]), CREAM, "arm" + s)
-    elbow, wrist = np.array(pts[-2]), np.array(pts[-1])
-    d = unit(*(wrist - elbow))
-    for j, t in enumerate((0.28, 0.62)):
-        c = elbow + (wrist - elbow) * t
-        k.add(f"stripe{j}{s}", ring_band(c, d, 0.025, 0.015, thick=0.007), BROWN, "arm" + s, fuse=False,
-              surface="fur")
-
-
-HAND_R = np.array([0.205, -0.112, 0.43])        # the right hand, round the tail
-
-
-def add_arms(k):
-    # the right (+X) forearm comes forward to hold the tail; the left hangs forward and down
-    add_arm(k, 1, [(0.05, 0.0, 0.415), (0.072, 0.0, 0.41), (0.14, -0.03, 0.37), (0.195, -0.088, 0.412)], HAND_R,
-            [(0.3, -0.6, 0.2), (0.0, -0.8, -0.1), (-0.4, -0.6, 0.05)])
-    add_arm(k, -1, [(-0.05, 0.0, 0.415), (-0.072, 0.0, 0.41), (-0.12, -0.03, 0.355), (-0.135, -0.085, 0.315)],
-            np.array([-0.138, -0.112, 0.302]), [(-0.4, -0.6, -0.4), (0.0, -0.7, -0.6), (0.4, -0.6, -0.4)])
-
-
-TAIL = [(0, 0.06, 0.29), (0.04, 0.16, 0.255), (0.15, 0.18, 0.26), (0.245, 0.07, 0.3), (0.25, -0.05, 0.37),
-        (0.212, -0.11, 0.43), (0.205, -0.118, 0.5)]
-BRUSH = np.array([0.205, -0.12, 0.548])
-
-
-def add_tail(k):
-    """Out of the back, round the right side to the front, up through the right hand to a brush tipped green."""
-    k.add("tail", tube(TAIL, [0.026, 0.022, 0.02, 0.02, 0.02, 0.02, 0.022]), CREAM, "tail")
-    k.add("brush", ell(BRUSH, (0.036, 0.036, 0.05)), CREAM, "tail")
-
-    def taper(V):
-        V = V.copy()
-        s = 1 - 0.55 * np.clip(V[:, 2], 0, 1) ** 1.5
-        V[:, 0] *= s; V[:, 1] *= s
-        return V
-    k.add("brushtip", ell(BRUSH + (0.0, 0.004, 0.068), (0.04, 0.036, 0.075), rot=(8, 0, 0), deform=taper), CREAM,
-          "tail")
-
-    def green(P):
-        dx, dy = P[:, 0] - BRUSH[0], P[:, 1] - BRUSH[1]
-        th = np.arctan2(dy, dx) / (2 * math.pi)
-        edge = BRUSH[2] + 0.03 + 0.016 * tri(5 * th)
-        return inside(edge - P[:, 2], 0.003) * (np.hypot(dx, dy) < 0.07) * (P[:, 2] > BRUSH[2] - 0.02)
-    k.paint(green, GREEN)
-
-
-def add_print(k):
-    """A brown paw print on the back: a round pad and three toes."""
-    k.decal((0, 0.08, 0.35), (0, 1, 0), (0.026, 0.021), BROWN, eps=0.003, rings=10, segs=44)
-    for x, z in ((-0.027, 0.383), (0.0, 0.394), (0.027, 0.383)):
-        k.decal((x, 0.075, z), (0, 1, 0.1), (0.011, 0.012), BROWN, eps=0.003, rings=6, segs=32)
-
-
-# The eyes: on the sides of the head, a white with a black pupil inside a thick brown ring that stays in every state
-CW, CI, CB, CC = srgb(WHITE), srgb(INK), srgb(BROWN), srgb(CREAM)
-RING = 0.66
-
-
-def inner(u, v):
-    c = np.tile(CW, (len(u), 1))
-    c[np.hypot(u + 0.08, v + 0.02) < 0.34] = CI
-    return c
-
-
-def lay_eyes(k, state, x=0.074, z=0.538, half=(0.036, 0.036)):
-    f = eye_look(state, inner, CC, CI, line=0.13)
-
+def smeargle(src, out):
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=HIDE: b.add(n, s, c, bone); T = lambda L, R, sg=26: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("torso", T([(268, 300, 0.0), (268, 346, 0.0), (272, 392, 0.0), (272, 412, 0.0)], [36, 42, 56, 44], 36)); A("skull", ell(at(264, 214, 0.0), (66 * Q, 62 * Q, 62 * Q), sub=5), "head"); A("muzzle", T([(250, 226, 0.02), (216, 238, 0.05), (190, 242, 0.066)], [56, 50, 38], 36), "head")
+    def beret(V):
+        V = V.copy(); V[:, 2] = np.where(V[:, 2] < 0, V[:, 2] * 0.62, V[:, 2]); return V
+    J("beret", ell(at(262, 156, -0.004), (90 * Q, 88 * Q, 50 * Q), deform=beret, sub=5), "head", HIDELT); J("stalk", T([(262, 122, -0.004), (264, 98, -0.004), (266, 72, -0.004)], [26, 11, 5]), "head", HIDELT)
+    ear = lambda n, L, R, bn: J(n, sibling("hydreigon").squash(T(L, R, 22), [at(*p) for p in L], 0.5), bn, BROWN, "fur"); sibling("hydreigon").B = B; ear("earR", [(318, 176, 0.03), (340, 202, 0.045), (352, 236, 0.05), (350, 258, 0.048)], [12, 24, 24, 9], "earR"); ear("earL", [(196, 172, -0.10), (164, 184, -0.13), (148, 202, -0.14), (146, 214, -0.14)], [12, 20, 19, 8], "earL")
+    J("tongue", sibling("hydreigon").squash(T([(206, 276, 0.07), (204, 294, 0.085), (206, 304, 0.085)], [13, 14, 8], 18), [at(206, 276, 0.07), at(204, 294, 0.085), at(206, 304, 0.085)], 0.5), "head", TONGUE); J("collar", T([(226, 288, 0.05), (262, 290, 0.075), (296, 276, 0.06), (306, 264, 0.03)], [10, 14, 14, 9], 18), "body", BROWN, "fur"); J("collarb", T([(306, 268, 0.03), (290, 284, -0.05), (250, 292, -0.07), (226, 288, 0.0), (226, 288, 0.05)], [12, 14, 14, 12, 10], 18), "body", BROWN, "fur")
+    # the arms: one on the brush, one flung out
+    A("armR", T([(292, 306, 0.04), (330, 316, 0.075), (372, 312, 0.10)], [18, 15, 16]), "armR"); A("palmR", ell(at(388, 300, 0.115), (20 * Q, 18 * Q, 20 * Q)), "armR")
+    for i, (x, y, d) in enumerate(((400, 262, 0.13), (374, 296, 0.15), (384, 316, 0.15), (428, 306, 0.09))):
+        A(f"fingR{i}", T([(388, 300, 0.115), ((388 + x) / 2, (300 + y) / 2, d), (x, y, d)], [13, 11, 10]), "armR")
+    A("armL", T([(306, 340, -0.05), (344, 366, -0.08), (376, 384, -0.09)], [17, 14, 14]), "armL")
+    for i, (x, y) in enumerate(((416, 358), (410, 384), (402, 412))):
+        A(f"fingL{i}", T([(376, 384, -0.09), ((376 + x) / 2, (384 + y) / 2, -0.095), (x, y, -0.10)], [14, 11, 10]), "armL")
+    # legs like boots
+    for t, x, f, d in (("L", 242, 228, 0.02), ("R", 294, 298, 0.0)):
+        A("leg" + t, T([(x, 424, d), (x - (x - f) * 0.4, 460, d + 0.004), (f, 500, d + 0.012), (f, 516, d + 0.018)], [22, 17, 31, 32]), "leg" + t)
+        for i, u in enumerate((-24, -8, 8, 24)):
+            A(f"toe{t}{i}", T([(f + u * 0.9, 524, d + 0.045), (f + u, 532, d + 0.074 - abs(u) * 0.0006)], [12, 10], 18), "leg" + t)
+    # the tail and its brush
+    P = [(226, 404, -0.04), (172, 384, -0.07), (110, 352, -0.05), (78, 318, 0.02), (106, 292, 0.09), (178, 312, 0.14), (258, 342, 0.155), (330, 336, 0.15), (388, 300, 0.145), (414, 266, 0.135), (432, 232, 0.12), (440, 196, 0.11), (430, 146, 0.10), (408, 104, 0.095)]; S = np.array(C.spline([at(*p) for p in P], per=9)); V, F = outward(tube([at(*p) for p in P], [q * Q for q in (15, 12, 11.5, 11.5, 11.5, 11.5, 11.5, 11.5, 12, 15, 29, 34, 24, 1.5)], seg=24, per=9)); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); s = i / 9.0; o = (V - S[i]); an = np.arctan2(o @ N, o @ E); w = smoothstep(-0.02, 0.02, s - 10.7 - 0.26 * np.abs(((an * 9 / (2 * math.pi)) % 1) * 2 - 1))[:, None]; b.add("tail", (V, F), None, "tail", tint=srgb(HIDE) * (1 - w) + srgb(GREEN) * w, fuse=False, surface="fur")
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; band = lambda a, w: (lambda P: smoothstep(a + w + 1.2, a + w - 1.2, X(P)[:, 0]) * smoothstep(a - w - 1.2, a - w + 1.2, X(P)[:, 0]))
+    for a in (322, 340):
+        b.paint(band(a, 6), BROWN, on=["armR"])
+    for a in (342, 358):
+        b.paint(band(a, 5), BROWN, on=["armL"])
+    b.paint(lambda P: smoothstep(464, 461, X(P)[:, 1]) * smoothstep(446, 449, X(P)[:, 1]), BROWN, on=["leg"]); b.paint(lambda P: 0.4 * smoothstep(0.0, -0.12, dep(P)), HIDEDK, on=["torso", "skull", "leg"]); b.paint(lambda P: 0.45 * smoothstep(262, 300, X(P)[:, 1]), HIDEDK, on=["muzzle", "skull"])
+    for x, y, r in ((268, 372, 16), (246, 350, 7), (258, 340, 7), (274, 339, 7), (289, 348, 7)):
+        b.paint(lambda P, x=x, y=y, r=r: smoothstep(1.1, 0.92, np.hypot(X(P)[:, 0] - x, X(P)[:, 1] - y) / r) * (dep(P) < -0.02), BROWN, on=["torso"])
+    from mathutils import Vector
+    tree = b.skin(0.0068, 4); nn = (unit(*(N * 0.99 + UP * 0.05)), unit(*(-N * 0.45 - E * 0.86 + UP * 0.1))); pp = (at(276, 212, 0.0), at(236, 214, -0.03))
+    for n, p in zip(nn, pp):
+        h = np.array(tree.ray_cast(Vector(p + n * 0.4), Vector(-n))[0]); b.paint(lambda P, h=h: smoothstep(0.0635, 0.0605, np.linalg.norm((P - h) * [1, 1, 0.94], axis=1)), BROWN, on=["skull", "muzzle"])
+    Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at; Z.seams(k, tree, [[(172, 240), (170, 248), (174, 253)], [(192, 244), (188, 251), (190, 257)]], 0.0, "head", 0.0022)
+    b.build(voxel=0.0062, smooth=4, band=0.003, wband=0.03)
+    a = np.linspace(0, 2 * math.pi, 25)[:-1]; EYE = [(math.cos(t), math.sin(t)) for t in a]
     def look(u, v):
-        c = f(u / RING, v / RING)
-        c[np.hypot(u, v) > RING] = CB
-        return c
-    for s in (1, -1):
-        p, n = on_head(x * s, z)
-        col = look if s == 1 else (lambda a, b: look(-a, b))
-        k.decal(p, n, half, col, eps=0.004, rings=20, segs=56)
+        c = np.tile(srgb(WHITE), (len(u), 1)); c[np.hypot((u + 0.2) / 0.16, (v + 0.02) / 0.42) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, list(zip(pp, nn)), (0.0465, 0.049), EYE, look, HIDE, rimwide=1.03, cut=(0.12, 0.45), shut=0.95, lw=0.17); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    k = Kit(src, coat="fur")
-    add_body(k)
-    add_legs(k)
-    add_arms(k)
-    add_head(k)
-    add_tail(k)
-    add_cap(k)
-    add_face(k)
-    add_print(k)
-    k.build(voxel=0.0055, band=0.005)
-    k.eye_states(lambda s: lay_eyes(k, s))
-    k.export(out)
+    smeargle(*args())

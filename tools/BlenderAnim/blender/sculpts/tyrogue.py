@@ -1,100 +1,41 @@
-# Tyrogue sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Tyrogue (No. 236) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/tyrogue.py -- <the export's Tyrogue.glb> <out.glb>
-# From the references (the baby of Hitmonlee's and Hitmonchan's line, its eyes made as theirs are): a big lilac head,
-# round, with three blunt horns across its crown (the middle one tallest) and a raised round disc on each side; fierce
-# almond eyes, amber with a black slit and a heavy dark upper line, slanting down to the inner corner; a small frown;
-# a short lilac trunk with a white band round the waist; bulging brown shorts; lilac legs on round brown shoes; lilac
-# arms with white wraps at the wrists and big splayed hands of three fingers and a thumb. The art crouches; the model
-# stands as the skeleton does, its arms hanging forward and a little out.
+# From its two pictures: a street fighter not yet ten. Down in a crouch with its open hands before it, one leg thrown out
+# behind; a round lilac head too big for it, three blunt horns, an old scowl; bandaged waist and brown trunks and shoes.
+# In the picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, sheet, lathe, outward, ring_band, polygon, srgb, unit, eye_look, args
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-SKIN, SHORTS, WRAP = "#D4B2DA", "#8E5E3E", "#F2EEE4"
-INK, AMBER, MOUTH = "#1C1418", "#E4A23A", "#4E3446"
-H = np.array([0.0, -0.02, 0.565])            # the head's middle (the head bone is at 0, -0.01, 0.45)
-HR = np.array([0.152, 0.138, 0.142])
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+LILAC, LILACLT, LILACDK, BROWN, BROWNLT, BROWNDK, WRAP, GOLD, WHITE, INK = "#CCAED2", "#EAD8EE", "#8E6E98", "#8E5A38", "#B47E54", "#5E3820", "#EEEAE4", "#EEB038", "#FCFCFA", "#17131A"
+B = L_.Short(280, 548, 0.00185, 0.84); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
 def tyrogue(src, out):
-    k = Kit(src, coat="fur")
-
-    # The head: big and round, three blunt horns across the crown, a raised disc on each side
-    k.add("head", ell(H, HR), SKIN, "head")
-    k.add("hornmid", tube([(0, -0.01, 0.68), (0, 0.0, 0.75), (0, 0.006, 0.79)], [0.052, 0.042, 0.032]), SKIN, "head")
-    k.add("horn", tube([(0.085, -0.005, 0.665), (0.118, 0.0, 0.72), (0.135, 0.005, 0.75)], [0.042, 0.034, 0.027]),
-          SKIN, "head", mirror=True)
-    for s, side in ((1, "R"), (-1, "L")):
-        d = np.array([s, 0, 0.12])
-        k.add(f"disc{side}", lathe(np.array([0.128 * s, 0.004, 0.555]), d,
-                                   [(0, 0), (0.068, 0), (0.07, 0.019), (0.06, 0.033), (0, 0.036)], seg=40),
-              SKIN, "head", fuse=False)
-
-    # The trunk: a short lilac waist under a thick neck, a white band round it, bulging brown shorts below
-    k.add("neck", ell((0, 0.0, 0.445), (0.056, 0.05, 0.045)), SKIN, "head")
-    k.add("torso", ell((0, 0.0, 0.385), (0.074, 0.064, 0.064)), SKIN, "body")
-    def band_at(u, v):
-        a = 2 * math.pi * u
-        return np.stack([np.sin(a) * 0.078, np.cos(a) * 0.068 + 0.002, 0.333 + (v - 0.5) * 0.03 + 0 * u], -1)
-    k.add("waistband", outward(sheet(band_at, 97, 3, 0.012)), WRAP, "body", fuse=False, surface="cloth")
-    k.add("shorts", ell((0, 0.012, 0.268), (0.12, 0.096, 0.078)), SHORTS, "body", surface="cloth")
-    k.add("seat", ell((0, 0.05, 0.262), (0.1, 0.07, 0.07)), SHORTS, "body", surface="cloth")
-    k.add("cuff", ell((0.066, 0.01, 0.222), (0.064, 0.07, 0.058)), SHORTS, "leg{s}", mirror=True, surface="cloth")
-
-    # The legs: lilac, tapering a little, on round brown shoes
-    k.add("leg", tube([(0.07, 0.0, 0.22), (0.086, -0.008, 0.13), (0.094, -0.004, 0.06)], [0.036, 0.032, 0.03]),
-          SKIN, "leg{s}", mirror=True)
-    k.add("shoe", ell((0.097, -0.03, 0.033), (0.056, 0.078, 0.036)), SHORTS, "leg{s}", mirror=True, surface="leather")
-
-    # The arms: lilac, hanging forward and a little out; a white wrap at the wrist; a big splayed hand
-    SH, EL, WR = np.array([0.08, 0.0, 0.4]), np.array([0.13, -0.035, 0.325]), np.array([0.152, -0.085, 0.245])
-    k.add("arm", tube([SH, EL, WR], [0.037, 0.033, 0.031]), SKIN, "arm{s}", mirror=True)
-    d = unit(*(WR - EL))
-    k.add("wrap", ring_band(EL + (WR - EL) * 0.72, d, 0.034, 0.032, thick=0.007), WRAP, "arm{s}", fuse=False,
-          mirror=True, surface="cloth")
-    PALM = np.array([0.16, -0.1, 0.216])
-    k.add("palm", ell(PALM, (0.034, 0.028, 0.034)), SKIN, "arm{s}", mirror=True)
-    for i, dd in enumerate(((0.55, -0.35, -0.75), (0.1, -0.45, -0.9), (-0.35, -0.45, -0.8), (-0.85, -0.5, -0.1))):
-        dd = unit(*dd)
-        a = PALM + dd * 0.02
-        ln = 0.04 if i == 3 else 0.055
-        k.add(f"finger{i}", tube([a, a + dd * ln], [0.017, 0.016]), SKIN, "arm{s}", mirror=True)
-
-    # A small frown
-    CS, CM = srgb(SKIN), srgb(MOUTH)
-    def frown(u, v):
-        c = np.tile(CS, (len(u), 1))
-        c[(np.abs(v - (-0.45 + 0.75 * (1 - u * u))) < 0.3) & (np.abs(u) < 0.9)] = CM
-        return c
-    k.decal((0, -0.125, 0.475), unit(0, -1, -0.5), (0.026, 0.012), frown, eps=0.003, rings=10, segs=56)
-
-    k.build(voxel=0.006, smooth=4, band=0.004)
-
-    # The eyes: fierce almonds, a heavy dark line along the top sloping to the inner corner, amber with a black slit
-    CK, CA = srgb(INK), srgb(AMBER)
-    OUT = [(-1.0, -0.32), (-0.5, 0.05), (0.1, 0.42), (0.6, 0.62), (0.95, 0.5), (1.0, 0.0), (0.7, -0.5), (0.1, -0.7),
-           (-0.5, -0.6)]
-    def top(u):
-        return np.interp(u, [-1.0, -0.5, 0.1, 0.6, 0.95, 1.0], [-0.32, 0.05, 0.42, 0.62, 0.5, 0.0])
-    def open_eye(u, v):
-        c = np.tile(CK, (len(u), 1))
-        amber = (((u - 0.04) / 0.86) ** 2 + ((v + 0.06) / 0.6) ** 2 < 1) & (v < top(u) - 0.24)
-        c[amber] = CA
-        c[((u - 0.12) / 0.13) ** 2 + ((v + 0.08) / 0.44) ** 2 < 1] = CK
-        c[((u - 0.36) / 0.1) ** 2 + ((v - 0.02) / 0.1) ** 2 < 1] = (1, 1, 1)
-        return c
-    E = np.array([0.066, -0.14, 0.545])
-    def lay(state):
-        look = eye_look(state, open_eye, CS, CK, line=0.18)
-        for s in (1, -1):
-            shape = polygon([(u * s, v) for u, v in OUT])
-            col = look if s > 0 else (lambda u, v, f=look: f(-u, v))
-            k.decal(E * np.array([s, 1, 1]), unit(0.42 * s, -0.9, 0.05), (0.05, 0.044), col, up=(0, 0.1, 1),
-                    eps=0.005, outline=shape, rings=20, segs=56)
-
-    k.eye_states(lay)
-    k.export(out)
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=LILAC: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("head", ell(at(230, 284, 0.02), (104 * Q, 98 * Q, 100 * Q), sub=5), "head"); A("jaw", ell(at(208, 330, 0.045), (74 * Q, 66 * Q, 52 * Q), sub=5), "head")
+    for i, (L, R) in enumerate((([(196, 208, 0.02), (190, 176, 0.022), (188, 148, 0.022)], (30, 21, 18)), ([(248, 200, -0.01), (246, 180, -0.012), (244, 160, -0.012)], (24, 16, 13)), ([(158, 256, 0.075), (146, 228, 0.105), (142, 206, 0.115)], (26, 18, 13)))):
+        A(f"horn{i}", T(L, R), "head")
+    A("chest", T([(276, 350, 0.01), (312, 364, 0.0), (340, 366, -0.006)], [44, 42, 40])); J("band", T([(330, 364, -0.004), (352, 366, -0.008)], [46, 46], 34), "body", WRAP, "cloth"); A("trunks", T([(356, 368, -0.01), (386, 374, -0.012), (396, 382, -0.012)], [46, 50, 46]), c=BROWN)
+    A("thighR", T([(392, 384, -0.02), (412, 410, -0.03)], [42, 32]), "legR", BROWN); A("shinR", T([(412, 408, -0.03), (446, 436, -0.045), (460, 470, -0.05), (460, 494, -0.05)], [24, 18, 14, 14]), "legR"); A("shoeR", ell(at(460, 512, -0.045), (40 * Q, 44 * Q, 36 * Q), sub=5), "legR", BROWN)
+    A("thighL", T([(352, 384, 0.02), (306, 406, 0.045)], [38, 30]), "legL", BROWN); A("shinL", T([(306, 406, 0.045), (274, 440, 0.05), (264, 476, 0.04), (262, 502, 0.035)], [24, 19, 15, 15]), "legL"); A("shoeL", T([(270, 520, 0.035), (238, 524, 0.05), (206, 528, 0.062)], [27, 26, 20]), "legL", BROWN)
+    # the open hands
+    A("armR", T([(312, 366, 0.05), (326, 412, 0.09), (296, 442, 0.13), (258, 456, 0.15)], [21, 17, 15, 15]), "armR"); A("armL", T([(236, 372, 0.0), (206, 404, 0.02), (172, 434, 0.05), (146, 450, 0.06)], [18, 15, 14, 14]), "armL")
+    for t, p, d, FG in (("R", (244, 458), 0.155, ((218, 398), (188, 462), (228, 510))), ("L", (138, 452), 0.065, ((134, 390), (74, 450), (106, 520)))):
+        A("palm" + t, ell(at(*p, d), (21 * Q, 17 * Q, 21 * Q)), "arm" + t)
+        for i, (x, y) in enumerate(FG):
+            m = ((p[0] + x) / 2, (p[1] + y) / 2); A(f"finger{t}{i}", T([(*p, d), (m[0] + (6 if i == 0 else 0), m[1] - 3, d + 0.012), (x, y, d + 0.012)], [15, 12.5, 11], 20), "arm" + t)
+    for n, L, r, bn in (("R", [(296, 442, 0.13), (270, 453, 0.144)], 18.5, "armR"), ("L", [(182, 426, 0.043), (160, 442, 0.054)], 17, "armL")):
+        J("wrap" + n, T(L, [r, r], 24), bn, WRAP, "cloth")
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; b.paint(lambda P: 0.45 * smoothstep(0.02, -0.16, dep(P)), LILACDK, on=["head", "jaw", "horn", "chest"]); b.paint(lambda P: 0.4 * smoothstep(336, 384, X(P)[:, 1]), LILACDK, on=["jaw", "head"]); b.paint(lambda P: 0.55 * np.exp(-((X(P)[:, 0] - 216) / 34) ** 2 - ((X(P)[:, 1] - 222) / 13) ** 2) * (dep(P) > 0), LILACLT, on=["head"]); b.paint(lambda P: 0.5 * smoothstep(388, 424, X(P)[:, 1]), BROWNDK, on=["trunks", "thigh"]); b.paint(lambda P: 0.6 * smoothstep(524, 540, X(P)[:, 1]), BROWNDK, on=["shoe"])
+    tree = b.skin(0.0068, 4); Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at; Z.seams(k, tree, [[(184, 316), (206, 298), (230, 284)], [(126, 288), (140, 302), (154, 316)], [(166, 376), (184, 372), (206, 380)], [(297 + 31 * math.cos(t), 288 + 54 * math.sin(t)) for t in np.linspace(0.3, 0.3 + 2 * math.pi, 22)]], 0.0, "head", 0.0032)
+    b.build(voxel=0.0066, smooth=4, band=0.0035, wband=0.034)
+    EYE = [tuple(p[:2]) for p in C.spline([(x, y, 0) for x, y in ((-0.85, 0.3), (0.1, 0.95), (0.9, 0.95), (1.0, 0.1), (0.7, -0.75), (0.0, -1.0), (-0.7, -0.6))], per=3, closed=True)]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); q = np.hypot((u + 0.05) / 0.56, (v + 0.05) / 0.78); c[q < 1] = srgb(GOLD); c[np.hypot((u + 0.05) / 0.2, (v + 0.05) / 0.5) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(212, 324, 0.04), N * 0.98 + E * 0.05), (at(140, 326, 0.04), N * 0.72 - E * 0.69)], (0.037, 0.047), EYE, look, LILAC, rimwide=1.08, cut=(0.35, 0.5), shut=0.9, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":
