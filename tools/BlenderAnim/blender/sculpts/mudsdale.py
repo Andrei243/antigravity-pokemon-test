@@ -1,150 +1,51 @@
-# Mudsdale sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), grown from
-# Mudbray's script (mudbray.py, imported as sibling("mudbray")): the same brown body, the same blunt locks of mane,
-# the same painted splotches and the same way of making the eye, the legs grown from socks of mud into boots.
+# Mudsdale (No. 750) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/mudsdale.py -- <the export's Mudsdale.glb> <out.glb>
-#
-# From the references: a great heavy draft horse, brown, its deep barrel on short legs; a thick neck arched high and a
-# long head carried pointing down, an orange-red muzzle and a red-orange smear up its forehead; small pointed ears;
-# heavy-lidded eyes, white with a dark pupil under a low brown lid, red beneath; a thick wavy mane of dark slate from
-# the poll down the crest of the neck to the withers, braided dreadlocks hanging over the shoulders and one beside the
-# face, each ending in a red-orange tip; each leg sunk to the belly in a great boot of red-orange mud in stacked rings,
-# widest at the ground, a dark cleft at its front; a thick dark tail hanging down with red-orange ends.
+# From its two pictures, turned about: a cart horse that has never hurried. A great arched neck under a dark mane bound in ropes dipped in
+# clay, a sad patient eye, a barrel of a body and four boots of dried red mud wound ring on ring, one of them lifted to
+# set down again. In the picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, outward, srgb, inside, unit, polygon, eye_look, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-mb = sibling("mudbray")
-bz = mb.bz
-BROWN, MANE, MUD = "#8C5E48", "#2E3742", "#E0603E"
-LEGDARK, CLEFT, NOSTRIL = "#6E3A2E", "#2A1E1C", "#1B1A1E"
-WHITE, INK, GLINT = mb.WHITE, mb.INK, mb.GLINT
-LID, UNDER = srgb(BROWN), srgb("#C8463A")
-
-
-def boot(k, name, x, y, top, r0, r1, bone, rings=5):
-    """A great boot of mud: rings stacked from top to the ground, each a squat ball, widening downward."""
-    hz = top / rings * 0.62
-    for i in range(rings):
-        t = i / (rings - 1)
-        z = top * (1 - t) + hz * t
-        rr = r0 + (r1 - r0) * t
-        k.add(f"{name}ring{i}", ell((x, y - 0.006 * t, z), (rr, rr * 1.04, hz)), MUD, bone, mirror=True)
-    # the cleft at the front of the hoof: a dark wedge set into the boot's foot, standing just proud of it
-    yf = y - 0.006 - r1 * 1.04
-    k.add(name + "cleft", hull([(x - 0.02, yf + 0.004, 0.0), (x + 0.02, yf + 0.004, 0.0), (x, yf - 0.005, 0.0),
-                                (x, yf - 0.002, 0.065), (x - 0.016, yf + 0.03, 0.0), (x + 0.016, yf + 0.03, 0.0),
-                                (x, yf + 0.03, 0.065)]),
-          CLEFT, bone, fuse=False, mirror=True, surface="shell")
-
-
-def dread(k, name, pts, r, bone, tip_len, beads=True):
-    """A braided dreadlock: a dark tube beaded along its length, ending in a red-orange tip."""
-    pts = np.array(pts, float)
-    n = 14
-    s = np.linspace(0, 1, n)
-    P = np.array([np.interp(s, np.linspace(0, 1, len(pts)), pts[:, j]) for j in range(3)]).T
-    R = r * (1 - 0.25 * s) * (1 + (0.16 * np.cos(s * math.pi * 10) if beads else 0))
-    k.add(name, outward(tube(P, R, seg=14, per=4)), MANE, bone, fuse=False, surface="hair")
-    d = P[-1] - P[-2]; d /= np.linalg.norm(d)
-    c = P[-1] + d * tip_len * 0.45
-    k.add(name + "tip", outward(tube([P[-1] - d * 0.004, c, P[-1] + d * tip_len], [R[-1] * 1.15, R[-1] * 1.25,
-                                                                                    R[-1] * 0.9], seg=14, per=4)),
-          MUD, bone, fuse=False, surface="hair")
-
-
-def heavy_eye(u, v):
-    """The open eye: a white under a low brown lid, a dark pupil toward the front, red beneath (u outward, v up)."""
-    r = np.sqrt(u * u + v * v)
-    c = np.tile(UNDER, (len(u), 1))
-    c[r < 0.8] = WHITE
-    c[((u + 0.12) / 0.4) ** 2 + ((v + 0.05) / 0.55) ** 2 < 1] = INK
-    c[np.hypot(u + 0.02, v - 0.0) < 0.12] = GLINT
-    lid = 0.36 - 0.14 * u
-    c[v > lid] = LID
-    c[np.abs(v - lid) < 0.12] = INK
-    c[(r > 0.8) & (v > lid)] = LID
-    return c
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+HIDE, HIDELT, HIDEDK, MANE, MANELT, MANEDK, CLAY, CLAYLT, CLAYDK, WHITE, INK = "#8E6452", "#B48A76", "#5E3E32", "#3C444E", "#646E7A", "#262C34", "#DE6E50", "#F4A088", "#9E402A", "#FAFAF8", "#17131A"
+B = L_.Short(275, 548, 0.0019, 0.82); Q = B.q; at = lambda x, y, d: B.at(560 - x, y, d); E = -unit(*B.E); N = B.N; UP = np.array([0, 0, 1.0]); MX = lambda P: [(560 - x, y) for x, y in P][::-1]
 
 
 def mudsdale(src, out):
-    k = Kit(src, coat="fur")
-
-    # --- the trunk: a deep heavy barrel, the chest and rump great round masses, the belly at a quarter of the height
-    k.add("barrel", ell((0, 0.02, 0.33), (0.112, 0.21, 0.135)), BROWN, "body")
-    k.add("chest", ell((0, -0.15, 0.35), (0.11, 0.105, 0.13)), BROWN, "body")
-    k.add("rump", ell((0, 0.17, 0.35), (0.112, 0.11, 0.122)), BROWN, "body")
-
-    # --- legs: shoulders and thighs fused low over them, a short dark shin, then the boot of mud ----------------
-    k.add("shoulder", ell((0.074, -0.13, 0.27), (0.058, 0.07, 0.09)), BROWN, "leg{s}", mirror=True)
-    k.add("thigh", ell((0.076, 0.165, 0.28), (0.062, 0.084, 0.1)), BROWN, "hind{s}", mirror=True)
-    for name, y, bone in (("fore", -0.132, "leg{s}"), ("hind", 0.165, "hind{s}")):
-        k.add(name, tube([(0.08, y, 0.25), (0.08, y - 0.004, 0.2)], [0.05, 0.046]), LEGDARK, bone, mirror=True)
-        boot(k, name, 0.08, y, 0.19, 0.05, 0.066, bone)
-
-    # --- a thick neck arched high; a long head pointing down and forward, the orange-red muzzle ----------------
-    k.add("neck", tube([(0, -0.16, 0.38), (0, -0.2, 0.5), (0, -0.225, 0.6)], [0.1, 0.085, 0.07]), BROWN, "head")
-    C, CR = np.array([0, -0.245, 0.64]), np.array([0.066, 0.075, 0.066])
-    k.add("cranium", ell(C, CR), BROWN, "head")
-    FC = np.array([0, -0.305, 0.575])
-    k.add("face", ell(FC, (0.054, 0.056, 0.1), rot=(-36, 0, 0)), BROWN, "head")
-    MZ, MR = np.array([0, -0.352, 0.505]), np.array([0.05, 0.05, 0.045])
-    k.add("muzzle", ell(MZ, MR, rot=(-36, 0, 0)), MUD, "head", surface="skin")
-    for s in (1, -1):
-        dn = unit(0.35 * s, -0.9, -0.35)
-        k.decal(MZ + np.array([0.022 * s, -0.04, -0.012]), dn, (0.01, 0.013), NOSTRIL, up=unit(-0.3 * s, 0.3, 1),
-                eps=0.003, rings=8, segs=40)
-    # the red-orange smear up the forehead
-    fn = unit(0, -0.82, 0.57)
-    k.decal(FC + fn * 0.054 + np.array([0, 0.006, 0.03]), fn, (0.024, 0.05), MUD, up=unit(0, 0.57, 0.82), eps=0.003,
-            outline=polygon([(-1, 1), (1, 1), (0.6, -0.3), (0.25, -1), (-0.25, -1), (-0.6, -0.3)]), rings=10,
-            segs=44)
-
-    # --- small pointed ears, up and a little back ----------------------------------------------------------------
-    k.add("ear", tube([(0.036, -0.235, 0.69), (0.046, -0.228, 0.73), (0.055, -0.222, 0.77)], [0.024, 0.017, 0.004]),
-          BROWN, "ear{s}", mirror=True)
-
-    # --- the mane: a thick wavy ridge of dark slate from the poll down the crest to the withers ------------------
-    for i, t in enumerate(np.linspace(0, 1, 9)):
-        p = np.array((0, -0.235, 0.71)) * (1 - t) + np.array((0, -0.06, 0.46)) * t
-        p = p + np.array((0, 0.028 + 0.012 * math.sin(t * math.pi), 0.012 * math.sin(t * math.pi)))
-        r = 0.05 + 0.012 * math.sin(t * math.pi)
-        k.add(f"mane{i}", ell(p + (0.008 * (1 if i % 2 else -1), 0, 0), (r * 1.05, r * 0.9, r * 0.8),
-                              rot=(-30 + 25 * t, 0, 0)), MANE, "head" if t < 0.55 else "body", surface="hair")
-    # the mane's front over the poll, between the ears
-    k.add("poll", ell((0, -0.25, 0.71), (0.034, 0.04, 0.03)), MANE, "head", surface="hair")
-    # braided dreadlocks hanging over the shoulders, one beside the face, each with a red-orange tip
-    for s in (1, -1):
-        m = np.array([s, 1, 1.0])
-        dread(k, "dreadA" + "RL"[s < 0], [np.array(p) * m for p in [(0.04, -0.16, 0.6), (0.085, -0.16, 0.5),
-                                                                     (0.1, -0.17, 0.4), (0.112, -0.175, 0.33)]],
-              0.026, "head", 0.05)
-        dread(k, "dreadB" + "RL"[s < 0], [np.array(p) * m for p in [(0.04, -0.09, 0.52), (0.09, -0.07, 0.45),
-                                                                     (0.118, -0.06, 0.37), (0.124, -0.05, 0.31)]],
-              0.026, "body", 0.05)
-    dread(k, "dreadF", [(0.05, -0.215, 0.6), (0.078, -0.27, 0.52), (0.074, -0.3, 0.45), (0.07, -0.31, 0.41)],
-          0.022, "head", 0.045)
-
-    # --- the tail: thick dark locks hanging back and down, splayed, red-orange at their ends ------------------------
-    TB = np.array((0, 0.265, 0.43))
-    k.add("tailroot", ell(TB, (0.04, 0.04, 0.04)), MANE, "tail", surface="hair")
-    for i, (dx, dz, L) in enumerate([(0.0, -0.85, 0.2), (0.45, -0.7, 0.18), (-0.45, -0.7, 0.18), (0.22, -0.4, 0.16),
-                                     (-0.22, -0.4, 0.16)]):
-        d = unit(dx, 0.5, dz)
-        bend = np.array((0, 0.02, 0.0))
-        dread(k, f"tail{i}", [TB, TB + d * L * 0.5 + bend, TB + d * L + bend * 0.5], 0.034, "tail", 0.05,
-              beads=False)
-
-    # --- the eyes: heavy-lidded, on the sides of the head turned a little forward ----------------------------------
-    de = unit(0.74, -0.6, 0.15)
-    E = bz.on_ell(C + (0, -0.012, -0.012), CR, de)
-    def eyes(state):
-        k.decal(E, de, (0.031, 0.026), eye_look(state, heavy_eye, LID, INK, line=0.16), up=unit(0, 0.2, 1),
-                eps=0.005, rings=20, segs=56, mirror=True)
-
-    k.build(voxel=0.0065, smooth=4, band=0.006)
-    k.eye_states(eyes)
-    k.export(out)
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=HIDE: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("barrel", T([(176, 304, 0.0), (240, 312, 0.0), (310, 304, 0.0), (366, 288, 0.0)], [80, 82, 82, 76], 44)); A("neck", T([(366, 270, 0.0), (396, 208, 0.0), (424, 148, 0.0)], [78, 64, 50], 40), "head"); A("skull", ell(at(442, 146, 0.0), (52 * Q, 44 * Q, 54 * Q), sub=5), "head"); A("muzzle", T([(452, 172, 0.0), (478, 214, 0.0), (488, 244, 0.0)], [42, 31, 24], 32), "head")
+    J("blaze", T([(478, 150, 0.0), (494, 184, 0.0), (504, 226, 0.0), (500, 256, 0.0)], [8, 14, 19, 12], 24), "head", CLAY, "skin"); [J(f"nose{s}", ell(at(488, 240, 0.036 * s), (15 * Q, 8 * Q, 16 * Q), sub=3), "head", INK, "skin") for s in (1, -1)]; J("chin", ell(at(474, 256, 0.0), (22 * Q, 24 * Q, 13 * Q), sub=4), "head", CLAY, "skin")
+    # the mane: rolls down the crest, a forelock dipped in clay
+    for i, (x, y, r) in enumerate(((312, 164, 30), (330, 138, 36), (356, 110, 40), (386, 84, 42), (418, 64, 42), (452, 52, 38))): J(f"roll{i}", ell(at(x, y, 0.0), (r * Q, 40 * Q, r * 1.05 * Q), sub=4), "head", MANE, "fur")
+    J("fore", T([(452, 62, 0.0), (478, 56, 0.0), (500, 76, 0.0)], [36, 36, 30], 30), "head", MANE, "fur"); o = np.array(at(492, 66, 0.0)); v = unit(*(E * 0.90 - UP * 0.42)); J("dip", lathe(o, v, [(0, 0), (33 * Q, 0), (36 * Q, 12 * Q), (32 * Q, 30 * Q), (0, 33 * Q)], seg=32), "head", CLAY, "skin"); A("mask", T([(424, 100, 0.0), (420, 150, 0.0), (400, 196, 0.0)], [52, 47, 34], 34), "head", MANE)
+    [J(f"ear{s}", T([(452 + 14 * (s < 0), 90, 0.075 * s), (462 + 16 * (s < 0), 56, 0.095 * s), (468 + 26 * (s < 0), 28, 0.10 * s)], [17, 16, 1.5], 20), "ear" + ("L" if s > 0 else "R"), MANE, "fur") for s in (1, -1)]; [J(f"earin{s}", ell(at(462 + 16 * (s < 0), 62, 0.122 * s), (8 * Q, 5 * Q, 20 * Q), sub=3), "ear" + ("L" if s > 0 else "R"), HIDE, "skin") for s in (1, -1)]
+    # the ropes, knotted, their ends dipped
+    def rope(n, L, r, bone, dip=22):
+        P = [np.array(at(*p)) for p in L]; f = np.linspace(0, len(P) - 1, 5); K = [np.array([np.interp(x, range(len(P)), [p[j] for p in P]) for j in range(3)]) for x in f]
+        for i in range(4): a, c = K[i], K[i + 1]; J(f"{n}{i}", tube([a, a * 0.7 + c * 0.3, (a + c) / 2, a * 0.3 + c * 0.7, c], [r * q_ * Q for q_ in (0.62, 0.98, 1.08, 0.98, 0.62)], seg=20, per=4), bone, MANE, "fur")
+        d = unit(*(K[4] - K[3])); J(n + "e", lathe(K[4] - d * 10 * Q, d, [(0, 0), (r * 0.8 * Q, 0), (r * 1.15 * Q, dip * Q), (r * 1.22 * Q, (dip + 8) * Q), (0, (dip + 10) * Q)], seg=26), bone, CLAY, "skin")
+    for s in (1, -1): rope(f"ropeA{s}", [(372, 176, 0.115 * s), (306, 206, 0.165 * s), (238, 250, 0.175 * s), (182, 294, 0.165 * s)], 17, "head"); rope(f"ropeB{s}", [(380, 190, 0.125 * s), (326, 236, 0.18 * s), (278, 280, 0.185 * s), (264, 316, 0.18 * s)], 17, "head"); rope(f"ropeC{s}", [(398, 176, 0.115 * s), (386, 222, 0.150 * s), (368, 272, 0.17 * s)], 17, "head", 12)
+    rope("ropeD", [(500, 120, -0.04), (504, 170, -0.06), (490, 226, -0.075), (482, 288, -0.075)], 13, "head")
+    # the boots of mud, ring on ring, with a cleft hoof
+    def boot(n, p, q, r, bone, rings=4):
+        p, q = np.array(at(*p)), np.array(at(*q)); d = unit(*(q - p)); L = np.linalg.norm(q - p) / Q; pr = [(0, 0)]
+        for i in range(rings): y0 = L * 0.72 * i / rings; h = L * 0.72 / rings; f_ = 0.74 + 0.28 * i / rings; pr += [(r * (f_ - 0.10) * Q, (y0 + 0.02 * h) * Q), (r * f_ * Q, (y0 + 0.25 * h) * Q), (r * (f_ + 0.03) * Q, (y0 + 0.6 * h) * Q), (r * (f_ - 0.10) * Q, (y0 + 0.98 * h) * Q)]
+        pr += [(r * 0.98 * Q, L * 0.74 * Q), (r * 1.10 * Q, L * 0.97 * Q), (r * 1.06 * Q, L * Q), (0, L * Q)]; J("boot" + n, lathe(p, d, pr, seg=44), bone, CLAY, "skin"); f = unit(*(E * 0.75 + N * 0.66)); f = unit(*(f - d * (f @ d))); g_ = np.cross(f, d); e = q + f * r * 1.06 * Q; J("cleft" + n, hull([e - d * 2 * Q * 0 + g_ * w * 11 * Q + f * z * Q for w in (-1, 1) for z in (-12, 3.5)] + [e - d * 42 * Q + f * z * Q for z in (-14, 1.0)], merge=1), bone, INK, "shell")
+    A("haunchL", T([(170, 300, 0.09), (146, 350, 0.12), (120, 404, 0.13)], [74, 56, 38], 34), "hindL"); boot("hL", (112, 398, 0.13), (106, 546, 0.13), 47, "hindL"); A("haunchR", T([(206, 320, -0.09), (230, 366, -0.12)], [66, 40], 32), "hindR"); boot("hR", (232, 368, -0.12), (232, 502, -0.12), 42, "hindR")
+    A("legR", T([(362, 310, -0.07), (356, 366, -0.09)], [62, 40], 32), "legR"); boot("fR", (354, 366, -0.09), (358, 524, -0.09), 45, "legR"); A("legL", T([(350, 292, 0.10), (376, 310, 0.16)], [66, 44], 32), "legL"); boot("fL", (378, 290, 0.17), (432, 462, 0.215), 50, "legL")
+    # the tail, dipped
+    J("tail", T([(150, 246, 0.0), (112, 258, -0.01), (76, 304, -0.015), (62, 360, -0.015)], [24, 38, 44, 40], 34), "tail", MANE, "fur"); [J(f"taile{i}", T([(66, 336, z), (52 + 14 * i, 366, z), (30 + 30 * i, 398 - 3 * i, z)], [38, 32, 17], 26), "tail", CLAY, "skin") for i, z in enumerate((0.01, 0.02, -0.03))]
+    for i, (x, y, r) in enumerate(((228, 226, 20), (204, 222, 23), (180, 226, 25), (156, 236, 25))): J(f"knot{i}", ell(at(x, y, 0.0), (r * Q, 21 * Q, 19 * Q), sub=4), "body", MANE, "fur")
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    X = lambda P: B.back(P)[0] * np.array([-1.0, 1.0]) + np.array([560.0, 0.0])
+    b.paint(lambda P: 0.45 * smoothstep(340, 400, X(P)[:, 1]), HIDEDK, on=["barrel", "haunch"]); b.paint(lambda P: 0.4 * np.exp(-((X(P)[:, 0] - 190) / 40) ** 2 - ((X(P)[:, 1] - 252) / 18) ** 2), HIDELT, on=["barrel", "haunch"]); b.paint(lambda P: smoothstep(1.4, -1.4, X(P)[:, 1] - 190 + 0.5 * (X(P)[:, 0] - 440)) * 1.0, MANE, on=["skull"]); b.paint(lambda P: smoothstep(-1.4, 1.4, 300 - X(P)[:, 0] - 0.0 * X(P)[:, 1] + 0.62 * (300 - X(P)[:, 1]) + 26), MANE, on=["neck"]) if False else None
+    b.build(voxel=0.0076, smooth=4, band=0.0035, wband=0.042)
+    EYE = [(-0.95, 0.1), (0.0, 0.35), (0.95, 0.55), (0.8, -0.45), (0.2, -0.95), (-0.5, -0.8)]
+    def look(u_, v_):
+        c = np.tile(srgb(WHITE), (len(u_), 1)); c[np.hypot((u_ + 0.28) / 0.42, (v_ + 0.08) / 0.5) < 1] = srgb(INK); c[v_ < -0.62] = srgb(CLAY); c[np.hypot(u_ + 0.35, v_ - 0.1) < 0.12] = srgb(WHITE); return c
+    L_.eyes(b, k, B, [(at(450, 158, 0.0), N * 0.93 + E * 0.35), (at(450, 158, 0.0), -N * 0.93 + E * 0.35)], (0.038, 0.034), EYE, look, MANELT, rimwide=1.08, cut=(0.2, 0.25), shut=0.9, lw=0.22); k.export(out)
 
 
 if __name__ == "__main__":
