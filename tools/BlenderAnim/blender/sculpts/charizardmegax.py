@@ -1,266 +1,65 @@
-# Mega Charizard X sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Charizard-Mega-X sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/charizardmegax.py -- <the export's Charizard-Mega-X.glb> <out.glb>
-# Charizard's frame (charizard.py, copied here, since its function takes no arguments) turned black: charcoal scales,
-# a pale blue belly from the jaw down the throat to between the legs and under the tail, red eyes. Its largest change
-# is the wings: larger, black-edged, their membrane blue on both faces, the trailing edge cut into three long sharp
-# points. Its jaws stand open (a dark mouth, a pink tongue, a white fang each side) and blue fire streams back from
-# each corner of them; its two horns are longer and stand up and back, tipped in blue; two blue spikes jut from each
-# shoulder, a row of small black spikes runs down the back of the neck, and the tail's flame is blue.
-#
-# Written to be grown from (Mega Charizard Y imports it with sibling("charizardmegax")): the frame is `charizard_mega`,
-# and what a form changes is a `Look` (colours and the functions that add its wings, horns, mouth and other parts).
+# From its 3D picture, laid out in its pixels, read in a mirror so that its tail lies as its bones do, on the plane the game's front camera sees
+# (skeledirge.py's Low): the dragon it always wanted to be. Black, with a sky-blue belly, leaning into a roar with its fists up; so hot that
+# the fire has turned blue and runs out of the corners of its mouth on both sides; cyan horns on its shoulders; wings cut
+# into long leaves under a hooked wrist, and a tail that carries a pale torch.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, outward, axes, srgb, inside, smoothstep, unit, eye_look, args, sibling
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-cm = sibling("charmander")
-cl = sibling("charmeleon")
-
-# The head's place and size: Charizard's, a tenth larger
-H0, HR0 = np.array([0.0, -0.15, 1.02]), np.array([0.088, 0.09, 0.078])
-HS = 1.1
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, across, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.across, nf.sharp
+lm = sibling("lucariomega"); strand = sibling("zoroarkhisui").strand
+SLATE, SLATEDK, SLATELT, SKY, SKYDK, SKYLT, WING, WINGDK, CYAN, PALE, MAW, TONGUE, WHITE, RED, INK = "#4C4F56", "#2C2E34", "#6E727A", "#82BEEA", "#5088B4", "#A6EEF0", "#1468B0", "#0C4478", "#18CCF8", "#D2ECF8", "#9A2830", "#E88478", "#F6F6F8", "#C81848", "#121318"
+q = 0.00255
 
 
-def along(shape, base, d):
-    """A shape made along +z (its root at the origin) laid along d from base, its frame right-handed."""
-    V, F = shape
-    a, b = axes(d)
-    d = unit(*d)
-    return outward((np.array(base, float) + V[:, :1] * a + V[:, 1:2] * b + V[:, 2:3] * d, F))
-
-
-def tongue(w, length, th=None):
-    """A flame's tongue along +z from the origin: round at its root, pointed at its end (Charmander's teardrop)."""
-    th = w * 0.85 if th is None else th
-    V, F = ell((0, 0, length / 2), (w, th, length / 2), deform=cm.teardrop)
-    return V, F
-
-
-def flame_along(k, name, base, d, length, w, outer, heart, bone, licks=((0.35, 0.55, 30), (-0.25, 0.45, -35))):
-    """A flame streaming from base along d: a main tongue, two smaller licking out, a pale heart through both faces."""
-    d = unit(*d)
-    a, b = axes(d)
-    shapes = [along(tongue(w, length), base, d)]
-    for t, s, ang in licks:
-        dd = unit(*(d * math.cos(math.radians(ang)) + a * math.sin(math.radians(ang))))
-        shapes.append(along(tongue(w * 0.5, length * s), np.array(base) + d * length * 0.18 + a * w * t, dd))
-    k.add(name, cm.join(*shapes), outer, bone, fuse=False, glow=outer)
-    k.add(name + "heart", along(tongue(w * 0.62, length * 0.72, th=w * 0.95), np.array(base) + d * length * 0.04, d),
-          heart, bone, fuse=False, glow=heart)
-
-
-def pulled(p, a0=0.29, f=0.6):
-    """A point of Mega Charizard X's wing outline with the outer wing, past a = a0, pulled in to f of its reach."""
-    a, b = p
-    return (a0 + (a - a0) * f if a > a0 else a, b)
-
-
-class Look:
-    """Mega Charizard X: what the frame asks of a form."""
-    BODY, BELLY = "#3A3D49", "#7CC8F0"
-    IRIS = srgb("#D8303A")
-    CLAW = cm.CLAW
-    BLUE, PALE = "#3F8CF2", "#CDEBFF"
-    OPEN_MOUTH = True
-    MOUTH, TONGUE = "#5A1420", "#E07888"
-
-    # --- the wings: larger than Charizard's, three long sharp points on the trailing edge ------------------------
-    WING_ROOT = np.array([0.1, 0.15, 0.655])
-    WING_EX = unit(0.82, 0.48, 0.2)
-    WING_EZ = unit(0.3, 0.22, 1.0)
-    WING_SCALE = 1.38
-    # The outer wing, past a = 0.29, is pulled in to 0.6 of its reach (and the tip raised a little) so that the +X
-    # wing's tip, swept out and back along the board's diagonal, keeps within the game's cell (plan 48, the board's
-    # cuts). Only X's own outline is pulled: wing_frame and wing_point stay as they were for the forms grown from it.
-    WING = [pulled(p) for p in [(0.0, 0.03), (0.2, 0.3), (0.5, -0.05), (0.4, -0.05), (0.43, -0.22), (0.31, -0.08),
-                                (0.29, -0.27), (0.2, -0.1), (0.15, -0.23), (0.08, -0.07), (0.03, -0.12), (0.0, -0.07)]]
-    TOP, TIP = (0.2, 0.3), pulled((0.5, -0.05))
-    LEAD = pulled((0.36, 0.12))
-    STRUTS = [pulled((0.43, -0.22)), (0.29, -0.27), (0.15, -0.23)]
-    MEMBRANE_FRONT, MEMBRANE_BACK = "#2B7FD0", "#22609E"
-
-    def wing_frame(self):
-        ex = self.WING_EX
-        ez = self.WING_EZ - ex * (self.WING_EZ @ ex); ez /= np.linalg.norm(ez)
-        return ex, ez, np.cross(ex, ez)
-
-    def wing_point(self, a, b, lift=0.0):
-        ex, ez, n = self.wing_frame()
-        return self.WING_ROOT + self.WING_SCALE * (a * ex + b * ez) + n * lift
-
-    def wings(self, k):
-        ex, ez, n = self.wing_frame()
-        P = np.array(self.WING) * self.WING_SCALE
-        mid = P.mean(axis=0)
-        inner = [tuple(mid + (p - mid) * 0.9 + (0.006, 0.0)) for p in P]
-        # The back plate is the membrane's back face; a thinner plate on the front is its front face
-        k.add("wingback", slab([tuple(p) for p in P], self.WING_ROOT, ex, ez, 0.018), self.MEMBRANE_BACK, "wing{s}",
-              fuse=False, mirror=True)
-        k.add("wingface", slab(inner, self.WING_ROOT + n * 0.0105, ex, ez, 0.006), self.MEMBRANE_FRONT, "wing{s}",
-              fuse=False, mirror=True)
-        wp = self.wing_point
-        lead = outward(tube([wp(0.0, 0.02), wp(0.1, 0.17), wp(*self.TOP), wp(*self.LEAD), wp(*self.TIP)],
-                            [0.04, 0.032, 0.026, 0.019, 0.012]))
-        k.add("wingedge", lead, self.BODY, "wing{s}", fuse=False, mirror=True)
-        # Black struts from the top to each point, on both faces
-        for j, e in enumerate(self.STRUTS):
-            e = np.array(self.TOP) + (np.array(e) - np.array(self.TOP)) * 0.93
-            for side, lift in (("f", 0.011), ("b", -0.0105)):
-                st = outward(tube([wp(*self.TOP, lift=lift), wp(*((np.array(self.TOP) + e) / 2), lift=lift),
-                                   wp(*e, lift=lift)], [0.016, 0.013, 0.009]))
-                k.add(f"wingstrut{side}{j}", st, self.BODY, "wing{s}", fuse=False, mirror=True)
-        t = wp(*self.TOP)
-        k.add("wingclaw", cm.claw(t, unit(0.3, 0.25, 1), 0.06, 0.038, 0.03, up=(0, 1, 0)), self.BODY, "wing{s}",
-              fuse=False, mirror=True)
-
-    # --- the head's own parts -------------------------------------------------------------------------------------
-    def horns(self, k, at):
-        """Two horns standing up and back off the back of the skull, black, their tips blue."""
-        for s in (1, -1):
-            side = "R" if s > 0 else "L"
-            b, d, L = at(0.045 * s, 0.06, 0.035), unit(0.28 * s, 0.75, 0.75), 0.19
-            k.add(f"horn{side}", cm.claw(b, d, L, 0.046, 0.04, up=(0, -1, 1)), self.BODY, "head", fuse=False,
-                  surface="scales")
-            k.add(f"horntip{side}", cm.claw(b + d * L * 0.52, d, L * 0.5 + 0.004, 0.034, 0.03, up=(0, -1, 1)),
-                  self.BLUE, "head", fuse=False, surface="scales")
-
-    def head_extras(self, k, at):
-        """Blue fire streaming back from each corner of the jaws, a row of small black spikes down the neck."""
-        for s in (1, -1):
-            side = "R" if s > 0 else "L"
-            flame_along(k, f"jawfire{side}", at(0.06 * s, -0.07, -0.045), unit(0.36 * s, 0.78, 0.72), 0.31, 0.05,
-                        self.BLUE, self.PALE, "head")
-        for j, (y, z, L) in enumerate([(0.07, 0.94, 0.05), (0.075, 0.86, 0.055), (0.08, 0.78, 0.055)]):
-            b = (0, y, z)
-            k.add(f"neckspike{j}", cm.claw(b, unit(0, 1, 0.55), L, 0.034, 0.03, up=(1, 0, 0)), self.BODY,
-                  "head" if z > 0.83 else "body", fuse=False, surface="scales")
-
-    def body_extras(self, k):
-        """Two blue spikes jutting up and out from each shoulder."""
-        for s in (1, -1):
-            side = "R" if s > 0 else "L"
-            m = np.array([s, 1, 1.0])
-            for j, (b, d, L, w) in enumerate([((0.165, -0.03, 0.7), (0.35, -0.25, 1), 0.11, 0.052),
-                                              ((0.215, -0.08, 0.64), (0.75, -0.35, 0.6), 0.085, 0.042)]):
-                k.add(f"shoulderspike{side}{j}", cm.claw(np.array(b) * m, np.array(unit(*d)) * m, L, w, w * 0.9,
-                                                         up=(0, -1, 0)), self.BLUE, f"arm{side}", fuse=False,
-                      surface="shell")
-
-    def tail_flame(self, k, tip):
-        flame_along(k, "flame", np.array(tip) - (0, 0, 0.01), unit(0.15, 0.25, 1), 0.33, 0.07, self.BLUE, self.PALE,
-                    "flame", licks=((0.6, 0.6, 32), (-0.6, 0.5, -30)))
-
-    def wrist_extras(self, k):
-        pass
-
-    def tail_extras(self, k, tail):
-        pass
-
-
-def throat(lo=0.56, hi=0.97):
-    """The belly's colour up the front of the neck to the jaw: in front of the neck's line, narrow at the top."""
-    Z = np.array([0.5, 0.62, 0.73, 0.83, 0.91, 0.975, 1.0])
-    Y = np.array([-0.02, 0.03, 0.035, 0.0, -0.05, -0.11, -0.13])
-    W = np.array([0.11, 0.1, 0.075, 0.06, 0.052, 0.05, 0.05])
-    def mask(P):
-        yc = np.interp(P[:, 2], Z, Y)
-        w = np.interp(P[:, 2], Z, W)
-        return (inside(P[:, 1] - (yc - 0.04), 0.005) * inside(np.abs(P[:, 0]) - w, 0.006)
-                * inside(P[:, 2] - hi, 0.005) * smoothstep(lo - 0.01, lo + 0.01, P[:, 2]))
-    return mask
-
-
-def charizard_mega(src, out, L):
-    k = Kit(src, coat="scales")
-    BODY = L.BODY
-
-    # The head: Charizard's, a tenth larger, carried forward and up on the long neck
-    H, HR = H0, HR0 * HS
-    def at(x, y, z):
-        return H + np.array([x, y, z]) * HS
-    k.add("head", ell(H, HR), BODY, "head")
-    k.add("snout", ell(at(0, -0.095, -0.02), np.array((0.062, 0.1, 0.052)) * HS, rot=(-6, 0, 0)), BODY, "head")
-    if L.OPEN_MOUTH:
-        # The jaw dropped open, the mouth's dark and a tongue set back between the jaws
-        k.add("jaw", ell(at(0, -0.06, -0.075), np.array((0.066, 0.095, 0.036)) * HS, rot=(30, 0, 0)), BODY, "head")
-        k.add("mouthin", ell(at(0, -0.075, -0.052), np.array((0.05, 0.08, 0.03)) * HS, rot=(10, 0, 0)), L.MOUTH, "head")
-        k.add("tongue", ell(at(0, -0.1, -0.06), np.array((0.038, 0.05, 0.016)) * HS, rot=(18, 0, 0)), L.TONGUE, "head")
-    else:
-        k.add("jaw", ell(at(0, -0.045, -0.055), np.array((0.07, 0.1, 0.042)) * HS, rot=(10, 0, 0)), BODY, "head")
-    k.add("brow", ell(at(0, -0.045, 0.025), np.array((0.075, 0.07, 0.035)) * HS, rot=(12, 0, 0)), BODY, "head")
-    L.horns(k, at)
-    k.add("neckroot", tube([(0, 0.03, 0.62), (0, 0.035, 0.73), (0, 0.0, 0.83)], [0.12, 0.09, 0.072]), BODY, "body")
-    k.add("neck", tube([(0, 0.0, 0.83), (0, -0.05, 0.91), (0, -0.11, 0.975)], [0.072, 0.064, 0.06]), BODY, "head")
-
-    # The body: Charizard's great pear, a little heavier
-    k.add("chest", ell((0, 0.0, 0.6), (0.175, 0.145, 0.125)), BODY, "body")
-    k.add("torso", ell((0, 0.0, 0.47), (0.24, 0.2, 0.215)), BODY, "body")
-    k.add("hips", ell((0, 0.03, 0.35), (0.25, 0.19, 0.145)), BODY, "body")
-    k.decal((0, -0.2, 0.47), (0, -1, 0), (0.172, 0.225), L.BELLY, eps=0.003, rings=18, segs=60)
-    k.paint(throat(), L.BELLY)
-
-    # The arms: Charizard's, the forearm forward, three fingers with white claws in front of the belly's edge
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        k.add(f"arm{side}", tube(np.array([(0.15, -0.04, 0.65), (0.228, -0.145, 0.6), (0.205, -0.24, 0.55)]) * m,
-                                 [0.054, 0.047, 0.04]), BODY, f"arm{side}")
-        HC = np.array((0.198, -0.272, 0.536))
-        k.add(f"hand{side}", ell(HC * m, (0.04, 0.038, 0.034)), BODY, f"arm{side}")
-        for j, d in enumerate([(0.35, -0.9, -0.15), (0.0, -1, -0.3), (-0.35, -0.9, -0.15)]):
-            d = unit(*d)
-            b = HC + d * 0.03
-            k.add(f"finger{side}{j}", tube(np.array([b, b + d * 0.03]) * m, [0.016, 0.013]), BODY, f"arm{side}")
-            tip = b + d * 0.038
-            k.add(f"claw{side}{j}", cm.claw(tip * m, np.array(d) * m, 0.028, 0.018, 0.015), L.CLAW, f"arm{side}",
-                  fuse=False, surface="shell")
-    L.wrist_extras(k)
-    L.body_extras(k)
-
-    # The legs: heavy thighs fused into the hips, short shins, broad feet with three white claws
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        k.add(f"thigh{side}", ell(np.array((0.195, -0.01, 0.3)) * m, (0.14, 0.155, 0.165), rot=(-12, 0, 0)), BODY,
-              f"leg{side}")
-        k.add(f"shin{side}", tube(np.array([(0.2, -0.02, 0.18), (0.2, -0.015, 0.07)]) * m, [0.08, 0.072]), BODY,
-              f"leg{side}")
-        k.add(f"foot{side}", ell(np.array((0.2, -0.06, 0.038)) * m, (0.08, 0.115, 0.04)), BODY, f"leg{side}")
-        for j, dx in enumerate((-0.036, 0.0, 0.036)):
-            b = np.array((0.2 + dx, -0.155, 0.026))
-            k.add(f"toe{side}{j}", cm.claw(b * m, np.array((dx * 0.6, -1, -0.35)) * m, 0.045, 0.03, 0.023),
-                  L.CLAW, f"leg{side}", fuse=False, surface="shell")
-
-    # The tail: thick at the hips, back low and curling up on the +X side to its flame, the belly's colour beneath
-    TAIL = [(0, 0.1, 0.36), (0.02, 0.27, 0.2), (0.09, 0.42, 0.14), (0.18, 0.5, 0.19), (0.22, 0.53, 0.28)]
-    k.add("tail", tube(TAIL, [0.125, 0.088, 0.06, 0.043, 0.034]), BODY, "tail")
-    k.paint(cl.tail_underside(TAIL, below=0.016, start=0.22), L.BELLY)
-    L.tail_flame(k, (0.22, 0.53, 0.29))
-    L.tail_extras(k, TAIL)
-
-    L.wings(k)
-    L.head_extras(k, at)
-
-    # The mouth: open (a white fang down from each side of the upper jaw), or shut on a dark line with the fangs
+def charizardmegax(src, out):
+    k = Kit(src, coat="skin"); b = lx.Beast(k); V = lm.drawn_in(230, 420, 0.70)(b, q, 318, 500, flip=True, slope=0.30)
+    V.lump("skull", "head", 448, 184, 0, (33, 27, 30), SLATE, 14, sub=5, fuse=True); V.flesh("snout", "head", [(462, 194, 0, 25), (482, 208, 0, 18), (496, 214, 0, 14), (502, 217, 0, 9)], SLATE, seg=22); face = b.skin(0.0100, 4); V.flesh("neck", "head", [(424, 184, 0, 23), (392, 200, 0, 23), (362, 222, 0, 27)], SLATE, seg=22)
+    V.flesh("trunk", "body", [(342, 250, 0, 34), (326, 288, 0, 44), (324, 334, 0, 56), (322, 382, 0, 62), (314, 408, 0, 48)], SLATE, seg=28); V.lump("thighR", "legR", 246, 388, 34, (41, 60, 38), SLATE, 0, sub=4, fuse=True); V.lump("thighL", "legL", 392, 388, -28, (30, 50, 34), SLATE, 0, sub=4, fuse=True)
+    V.flesh("legR", "legR", [(238, 428, 36, 32), (228, 456, 40, 25), (228, 472, 48, 24)], SLATE, seg=20); V.flesh("legL", "legL", [(388, 426, -24, 24), (374, 446, -18, 20), (374, 456, -8, 17), (396, 461, -2, 13)], SLATE, seg=20)
+    V.flesh("armR", "armR", [(308, 252, 34, 22), (286, 272, 46, 15), (264, 299, 52, 12.5), (284, 324, 62, 13), (304, 334, 68, 15)], SLATE, seg=18); V.flesh("armL", "armL", [(362, 258, -28, 20), (380, 284, -34, 13), (394, 318, -34, 11), (420, 327, -30, 11), (444, 318, -26, 15)], SLATE, seg=18)
+    V.flesh("tail", "tail", [(270, 402, -8, 46), (216, 408, -16, 30), (160, 412, -26, 21), (110, 396, -34, 13), (76, 366, -40, 7), (58, 344, -42, 4)], SLATE, seg=22); tree = b.skin(0.0125, 4)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; on = ["skull", "snout", "neck", "trunk", "thigh", "leg", "arm", "tail"]; b.paint(lambda P: 0.5 * smoothstep(0, -48, D(P)), SLATEDK, on=on)
+    b.paint(lambda P: lx.poly_mask(X(P), Y(P), [(436, 206), (410, 200), (384, 208), (352, 232), (334, 262), (314, 284), (300, 306), (288, 346), (284, 366), (291, 396), (262, 446), (344, 436), (368, 410), (390, 370), (384, 330), (370, 290), (373, 260), (404, 226), (446, 214)], edge=2.4) * smoothstep(-34, -24, D(P)), SKY, on=["neck", "trunk"])
+    b.paint(lambda P: smoothstep(-2, 2, Y(P) - np.interp(X(P), [60, 90, 130, 200, 280], [364, 400, 424, 427, 424])), SKY, on=["tail"]); b.paint(lambda P: 0.7 * np.exp(-(((X(P) - 326) / 26) ** 2 + ((Y(P) - 312) / 26) ** 2)) * (D(P) > 0), SKYLT, on=["trunk"]); b.paint(lambda P: 0.5 * smoothstep(380, 430, Y(P)) * (X(P) > 262), SKYDK, on=["trunk"]); b.paint(lambda P: 0.6 * np.exp(-(((X(P) - 246) / 20) ** 2 + ((Y(P) - 376) / 26) ** 2)) * (D(P) > 0), SLATELT, on=["thighR"])
+    F = lambda n, bone, L, c, f=0.85, s=10, **kw: V.leaf(n, bone, L, c, f, seg=s, **{"surface": "shell", **kw})
+    # The mouth
+    V.flesh("jaw", "head", [(414, 206, 0, 20), (430, 224, 0, 16), (444, 240, 0, 11), (452, 246, 0, 7)], SKY, seg=18, fuse=False, surface="skin"); V.flesh("maw", "head", [(438, 210, 0, 17), (452, 224, 0, 13), (458, 236, 0, 8)], MAW, seg=16, fuse=False, surface="skin"); V.flesh("tongue", "head", [(446, 218, 0, 10), (456, 230, 0, 9), (458, 240, 0, 5)], TONGUE, seg=14, fuse=False, surface="skin")
     for s in (1, -1):
-        side = "R" if s > 0 else "L"
-        if not L.OPEN_MOUTH:
-            k.decal(at(0.048 * s, -0.115, -0.043), unit(0.85 * s, -0.4, -0.2), (0.058, 0.005), "#5A1A16", up=(0, 0, 1),
-                    eps=0.004, rings=4, segs=32)
-        k.add(f"fang{side}", cm.claw(at(0.04 * s, -0.15, -0.045), (0, -0.2, -1), 0.03, 0.018, 0.013, up=(0, 1, 0)),
-              L.CLAW, "head", fuse=False, surface="shell")
-    k.decal(at(0.02, -0.185, 0.003), unit(0.2, -0.6, 0.8), (0.0075, 0.006), "#2A1C1C", eps=0.004, rings=4, segs=16,
-            mirror=True)
-
-    # The eyes: small and fierce under the brow, sloping down toward the snout
-    cut = cl.brow_cut(0.32, 0.45)
-    de = unit(0.68, -0.68, 0.26)
-    E = cm.on_ell(H, HR, de)
-    eyes = cl.eyes_under_brow(k, E, de, (0.03, 0.035), cl.fierce_eye(L.IRIS, cut), cut, srgb(BODY))
-
-    k.build(voxel=0.008, smooth=4)
-    k.eye_states(eyes)
+        for i, L in enumerate(([(480, 226, 12, 4.4), (479, 232, 12, 3.4), (477, 238, 12, 0.8)], [(448, 246, 7, 4), (448, 242, 8, 3), (446, 238, 8, 0.8)], [(464, 243, 5, 3.6), (466, 239, 5, 2.8), (468, 234, 5, 0.8)])):
+            F(f"fang{i}{s}", "head", [(x, y, d * s, r) for x, y, d, r in L], WHITE, 0.9, 8)
+        V.lump(f"nostril{s}", "head", 489, 206, s * 12, (6, 4, 4), SLATEDK, 20, sub=2, surface="skin")
+    HN = [(0, SLATE), (0.52, SLATE), (0.56, CYAN), (1, CYAN)]; strand(V, "hornR", "head", [(436, 168, 14, 14), (420, 146, 18, 10), (409, 126, 20, 6.5), (400, 106, 22, 0.8)], HN, 1.0, seg=14, surface="shell"); strand(V, "hornL", "head", [(462, 168, -14, 12), (458, 144, -18, 8.5), (456, 122, -20, 5.4), (455, 96, -22, 0.8)], HN, 1.0, seg=14, surface="shell")
+    for i, (x0, y0, x, y, d) in enumerate(((424, 176, 409, 158, 18), (344, 220, 318, 204, 0), (362, 206, 344, 194, 0), (326, 240, 322, 226, 0))):
+        F(f"barb{i}", "head" if i != 3 else "body", [(x0, y0, d, 9), ((x0 + x) / 2, (y0 + y) / 2, d, 6.5), (x, y, d, 0.9)], SLATE)
+    BLZ = [(0, PALE), (0.38, PALE), (0.6, "#6ADCFA"), (1, CYAN)]
+    for t, s in (("R", 1), ("L", -1)):
+        for i, L in enumerate(([(446, 210, 16, 6), (420, 200, 30, 19), (390, 184, 38, 25), (360, 166, 42, 20), (336, 142, 44, 14), (322, 116, 44, 8), (311, 92, 44, 1)], [(404, 190, 38, 14), (384, 164, 44, 14), (396, 148, 44, 1)] if s > 0 else [(404, 180, 38, 14), (392, 150, 44, 13), (404, 126, 44, 1)], [(362, 178, 42, 14), (346, 170, 46, 9), (334, 156, 46, 1)])):
+            strand(V, f"blaze{t}{i}", "head", [(x, y, d * s, r) for x, y, d, r in L], BLZ, 0.5, seg=12, surface="glow")
+    # Wings: a hooked wrist, an arm and five leaves
+    MEM = [(214, 112), (168, 100), (106, 97), (55, 104), (96, 128), (144, 150), (106, 160), (62, 182), (25, 213), (62, 218), (128, 218), (84, 252), (50, 290), (28, 314), (82, 306), (142, 284), (203, 253), (168, 292), (136, 350), (182, 334), (216, 310), (250, 286), (292, 262), (276, 240), (232, 210), (214, 184)]
+    for t, s in (("R", 1), ("L", -1)):
+        dd = lambda X_, Y_, s=s: s * (24 + 0.30 * np.maximum(292 - np.asarray(X_, float), 0)); V.sail("leafs" + t, "wing" + t, MEM, lambda X_, Y_: srgb(WING) + (srgb(WINGDK) - srgb(WING)) * (0.6 * smoothstep(200, 290, np.asarray(X_)))[:, None], dd, 3, fine=14, smooth=2, surface="skin"); z = lambda x, y: float(dd(x, y))
+        for i, (L, sg) in enumerate((([(318, 246, 0, 12), (292, 226, 0, 10), (262, 230, 0, 9), (214, 196, 0, 8.4), (206, 146, 0, 8), (200, 102, 0, 9)], 14), ([(196, 108, 0, 9), (206, 98, 0, 11), (232, 108, 0, 13), (252, 112, 0, 11), (260, 124, 0, 7), (258, 141, 0, 1)], 14), ([(206, 98, 0, 8), (170, 90, 0, 7), (120, 85, 0, 5), (74, 85, 0, 1.6)], 12))):
+            V.roll(f"spar{t}{i}", "wing" + t, [(x, y, z(x, y) + s * 2, r) for x, y, _, r in L], SLATE, seg=sg, per=5, surface="skin")
+    for i, (bone, L) in enumerate((("armR", [(286, 252, 54, 12), (288, 240, 58, 9), (293, 223, 60, 0.9)]), ("armR", [(318, 274, 56, 13), (325, 262, 62, 9.5), (327, 246, 64, 0.9)]), ("armL", [(388, 278, -20, 11), (396, 268, -16, 8), (399, 250, -14, 0.9)]))):
+        F(f"stud{i}", bone, L, CYAN, 0.95, 12)
+    for bone, C in (("armR", ((322, 322, 78, 10), (324, 338, 80, 10), (312, 352, 74, 9))), ("armL", ((442, 298, -14, 9), (456, 306, -10, 9), (454, 322, -10, 9)))):
+        for i, (x, y, d, r) in enumerate(C):
+            V.lump(f"finger{bone}{i}", bone, x, y, d, (r + 2, r, r), SLATE, 0, sub=3, surface="skin"); dx = 9 if bone == "armR" else -7; F(f"nail{bone}{i}", bone, [(x + dx * 0.4, y - 2, d + 7, 4), (x + dx * 0.9, y - 3, d + 9, 3.4), (x + dx * 1.5, y - 4, d + 8, 0.8)], WHITE, 0.9, 8)
+    for i, (bone, L) in enumerate((("legR", [(222, 474, 58, 15), (209, 481, 68, 11)]), ("legR", [(230, 474, 60, 15), (228, 482, 74, 11)]), ("legR", [(238, 474, 58, 15), (248, 480, 66, 11)]), ("legL", [(396, 460, 4, 12), (404, 463, 14, 9.5)]), ("legL", [(400, 458, 0, 12), (416, 460, 8, 9.5)]), ("legL", [(402, 456, -4, 12), (420, 455, 0, 9.5)]))):
+        V.flesh(f"toe{i}", bone, L, SLATE, seg=14, per=4, fuse=False, surface="skin")
+    for i, (bone, L) in enumerate((("legR", [(208, 477, 74, 8.5), (206, 487, 80, 7), (205, 503, 80, 0.9)]), ("legR", [(228, 477, 80, 8.5), (232, 487, 86, 7), (241, 503, 86, 0.9)]), ("legR", [(249, 475, 72, 8.5), (256, 484, 76, 7), (267, 498, 76, 0.9)]), ("legL", [(405, 461, 20, 8), (412, 468, 24, 6.5), (421, 480, 24, 0.9)]), ("legL", [(418, 458, 12, 8), (426, 464, 16, 6.5), (437, 474, 16, 0.9)]), ("legL", [(422, 453, 4, 8), (432, 460, 6, 6.5), (444, 469, 6, 0.9)]))):
+        F(f"claw{i}", bone, L, WHITE)
+    for i, L in enumerate(([(58, 344, -42, 7), (46, 326, -42, 23), (42, 296, -42, 22), (46, 272, -42, 12), (34, 252, -42, 9), (27, 219, -42, 1)], [(40, 296, -40, 15), (26, 276, -40, 9), (8, 268, -40, 1)], [(38, 262, -44, 9), (24, 252, -44, 6), (10, 244, -44, 1)], [(56, 326, -44, 14), (64, 312, -44, 9), (68, 298, -44, 1)])):
+        strand(V, f"torch{i}", "flame", L, [(0, PALE), (0.45, PALE), (0.75, "#5ADAFA"), (1, CYAN)], 0.75, seg=13, surface="glow")
+    b.build(voxel=0.0128, smooth=4, band=0.0055, wband=0.055)
+    hy.gaze(b, face, eyes_at(V, face, ((464, 196, 0.05),)) + [across(V, face, 466, 196, tip=0.85, turn=0.4)], (12.5 * q, 9 * q), [(-1.0, -0.95), (-0.35, -0.10), (0.35, 0.62), (1.0, 1.0), (0.95, -0.2), (0.45, -0.9), (-0.4, -1.05)], [(None, WHITE, None), (so.oval(0.46, 0.80, (-0.18, -0.30)), RED, None), (so.oval(0.18, 0.38, (-0.22, -0.28)), INK, None), (so.oval(0.10, 0.16, (-0.02, -0.05)), "#FFFFFF", None)], INK, brow=(0.05, 0.4), rim=1.14, line=0.45, fine=0.0090, base=0.0030)
     k.export(out)
 
 
 if __name__ == "__main__":
-    charizard_mega(*args(), Look())
+    charizardmegax(*args())
