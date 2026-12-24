@@ -1,144 +1,55 @@
-# Blastoise-Mega sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Mega Blastoise sculpted again from nothing, from its two pictures: a great turtle under one huge cannon, a white fur
+# collar round its brown shell and a smaller cannon mounted on each forearm.
 #   blender --background --factory-startup --python sculpts/blastoisemega.py -- <the export's Blastoise-Mega.glb> <out.glb>
-#
-# Grown from blastoise.py (sibling: its frame, head, torso, plates, limbs, paws, claws and eyes). From the two pictures,
-# what the Mega changes, largest mass first: the two shoulder cannons gone, one great silver cannon in their place
-# out of a raised housing on the shell's top, laid over the head and pointing forward and up, a black band near its
-# back end and a dark bore; a heavier shell reaching higher behind the head, its white rim broad; the forearms
-# carried forward, each in a brown cuff of shell rimmed in white with a short cannon on its top, the hand under its
-# muzzle; red eyes; an open mouth; a short pointed tail.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, unit, hull, lathe, ring_band, sibling, args
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-bl = sibling("blastoise_first")
-sq, wt = bl.sq, bl.wt
-
-BLUE, CREAM, SHELL, RIM_COL = bl.BLUE, bl.CREAM, "#8E5C38", bl.RIM_COL
-METAL, BORE, EARIN, BAND = "#D2D6DE", "#2A2C34", bl.EARIN, "#24242A"
-IRIS, MOUTH, TONGUE = "#C8323A", "#8E2E3A", "#E88A96"
-
-H, HR, HS = bl.H, bl.HR, bl.HS
-TC, TR = bl.TC, bl.TR
-SC = np.array([0, 0.08, 0.53])
-SR = np.array([0.335, 0.225, 0.35])               # heavier than Blastoise's (0.32, 0.21, 0.33)
-RIM_R = 0.048
-RIM_PLANE = sq.plane(0.035, 0.18, SC[2])
-VOXEL = 0.0078
-
-# The great cannon: from inside its housing on the shell's top, forward over the head and up
-GB = np.array([0, 0.25, 0.9])
-GD = unit(0, -1, 0.3)
-GL, GR, GRI, GDEPTH = 0.66, 0.08, 0.058, 0.05
-HOUSING = (np.array([0, 0.16, 0.86]), (0.15, 0.16, 0.12))
-
-# The forearm: shoulder, elbow, wrist, carried forward
-SHOULDER, ELBOW, WRIST = np.array([0.2, -0.03, 0.63]), np.array([0.3, -0.08, 0.53]), np.array([0.29, -0.24, 0.47])
-FD = unit(0.02, -1, -0.08)
-
-
-def at(x, y, z):
-    return H + (np.array([x, y, z]) - np.array([0, -0.1, 0.795])) * HS
-
-
-def great_cannon(k):
-    k.add("housing", ell(*HOUSING), SHELL, "body", surface="shell")
-    k.add("gcannon", lathe(GB, GD, [(0, 0.0), (GR, 0.0), (GR, GL - 0.05), (GR * 1.1, GL - 0.045), (GR * 1.1, GL),
-                                     (GRI, GL), (GRI, GL - GDEPTH), (0, GL - GDEPTH)], seg=48),
-          METAL, "body", fuse=False, surface="metal")
-    k.add("gbore", lathe(GB + GD * (GL - GDEPTH + 0.002), GD, [(0, 0), (GRI * 0.98, 0), (GRI * 0.98, 0.004), (0, 0.004)]),
-          BORE, "body", fuse=False, surface="metal")
-    # the black band near its back end, just out of the housing
-    k.add("gband", ring_band(GB + GD * 0.2, GD, GR + 0.004, 0.045, thick=0.008), BAND, "body", fuse=False,
-          surface="metal")
-
-
-def forearms(k):
-    sq.limb(k, "arm", [SHOULDER, ELBOW, WRIST], [0.1, 0.088, 0.078], BLUE, "arm{s}")
-    sq.paw(k, "hand", WRIST + (-0.005, -0.04, -0.03), (0.07, 0.078, 0.062), (0.05, -1), BLUE, "arm{s}", amp=0.18)
-    wt.claws(k, "handclaw", WRIST + (0.0, -0.105, -0.045), (0.05, -1, -0.35), 0.034, 0.034, "arm{s}")
-    # the cuff of shell round the forearm, rimmed in white at both ends
-    cc = (ELBOW + WRIST) / 2 + np.array([0.008, 0.0, 0.012])
-    ad = unit(*(WRIST - ELBOW))
-    k.add("cuff", lathe(cc - ad * 0.1, ad, [(0, 0), (0.088, 0), (0.096, 0.03), (0.096, 0.17), (0.086, 0.2), (0, 0.2)]),
-          SHELL, "arm{s}", fuse=False, mirror=True, surface="shell")
-    for t0 in (-0.105, 0.075):
-        k.add(f"cuffrim{'f' if t0 > 0 else 'b'}", lathe(cc + ad * t0, ad, [(0, 0), (0.101, 0), (0.104, 0.015),
-                                                                          (0.101, 0.03), (0, 0.03)]),
-              RIM_COL, "arm{s}", fuse=False, mirror=True, surface="shell")
-    # the short cannon on the cuff's top, its muzzle past the hand
-    cb = cc + np.array([0.025, 0.06, 0.07])
-    L, R, RI = 0.29, 0.046, 0.032
-    k.add("acannon", lathe(cb, FD, [(0, 0.0), (R, 0.0), (R, L - 0.03), (R * 1.12, L - 0.026), (R * 1.12, L), (RI, L),
-                                    (RI, L - 0.03), (0, L - 0.03)]), METAL, "arm{s}", fuse=False, mirror=True,
-          surface="metal")
-    k.add("abore", lathe(cb + FD * (L - 0.028), FD, [(0, 0), (RI * 0.98, 0), (RI * 0.98, 0.004), (0, 0.004)]), BORE,
-          "arm{s}", fuse=False, mirror=True, surface="metal")
-
-
-def head(k):
-    k.add("head", ell(H, HR), BLUE, "head")
-    k.add("snout", ell(at(0, -0.19, 0.76), (0.108, 0.118, 0.08)), BLUE, "head")
-    k.add("neck", tube([(0, -0.04, 0.6), (0, -0.075, 0.73)], [0.125, 0.115]), BLUE, "head")
-    k.add("brow", ell(H + unit(0.5, -0.74, 0.46) * 0.128, (0.05, 0.026, 0.022), rot=(0, 0, 32)), BLUE, "head",
-          mirror=True)
-    # short pointed ears, laid back, dark inside
-    for s in (1, -1):
-        sd = "R" if s > 0 else "L"
-        def P(x, y, z):
-            return at(x * s, y, z)
-        k.add(f"ear{sd}", hull([P(0.045, -0.075, 0.865), P(0.118, -0.06, 0.85), P(0.09, -0.01, 0.86),
-                                P(0.1, -0.03, 0.915)]), BLUE, "head", fuse=False, surface="scales")
-        k.add(f"earin{sd}", hull([P(0.06, -0.078, 0.872), P(0.104, -0.066, 0.864), P(0.086, -0.05, 0.874),
-                                  P(0.094, -0.05, 0.902)]), EARIN, "head", fuse=False, surface="scales")
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, BLUELT, BLUEDK, CREAM, CREAMDK, BROWN, BROWNLT, BROWNDK, STEEL, STEELDK, BLACK, WHITE, RED, MOUTH, INK = "#5AA8E0", "#8CC8F0", "#3676AC", "#EFE29C", "#C6B468", "#93603A", "#B07C50", "#66402A", "#E2E6EA", "#A4AAB2", "#2A2C30", "#F8F8F8", "#D83038", "#C04858", "#17131A"
+B = L_.Short(290, 548, 0.0017, 0.88); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
 def blastoisemega(src, out):
-    k = Kit(src, coat="scales")
-    head(k)
-    sq.torso(k, TC, TR, SC, SR, RIM_PLANE, RIM_R, CREAM, SHELL, RIM_COL, collar=0.7)
-    sq.plastron_lines(k, TC, TR, RIM_PLANE, scale=1.9, w=0.005)
-    sq.shell_plates(k, SC, SR, RIM_PLANE, RIM_R, w=0.006, hexr=0.11, reach=0.45)
-    great_cannon(k)
-    forearms(k)
-    # Thick thighs fused into the body, short shins, broad feet with white claws, set a little wider
-    k.add("thigh", ell((0.17, -0.01, 0.28), (0.165, 0.155, 0.165)), BLUE, "leg{s}", mirror=True)
-    sq.limb(k, "leg", [(0.18, -0.02, 0.22), (0.19, -0.03, 0.08)], [0.12, 0.105], BLUE, "leg{s}")
-    sq.paw(k, "foot", (0.195, -0.07, 0.045), (0.108, 0.13, 0.048), (0.12, -1), BLUE, "leg{s}", amp=0.12)
-    wt.claws(k, "footclaw", (0.205, -0.198, 0.035), (0.1, -1, -0.1), 0.045, 0.036, "leg{s}")
-    # a short tail with a pointed fin, back and out to +X
-    k.add("tail", tube([(0, 0.14, 0.27), (0.07, 0.3, 0.17), (0.13, 0.41, 0.07)], [0.078, 0.05, 0.014]), BLUE, "tail")
-    k.add("tailfin", hull([(0.07, 0.31, 0.2), (0.11, 0.33, 0.21), (0.16, 0.47, 0.16), (0.09, 0.32, 0.14),
-                           (0.12, 0.34, 0.15)]), BLUE, "tail", fuse=False, surface="scales")
-
-    # the cream jaw and throat
-    jz = at(0, -0.19, 0.76)[2] - 0.01
-    def jaw(P):
-        line = jz + 0.05 * np.clip(P[:, 1] - (H[1] - 0.1), 0, 1)
-        return inside(P[:, 2] - line, 0.003) * (P[:, 1] < H[1] + 0.03)
-    k.paint(jaw, CREAM, on=["head", "snout", "neck"])
-    # the mouth open: a dark crescent along the snout with a pink tongue in it
-    mc = at(0, -0.285, 0.742)
-    n = unit(0, -1, -0.1)
-    sq.smile(k, mc, n, (0.09, 0.05), color=MOUTH, curve=0.25, thick=1.0)
-    k.decal(mc + np.array([0, 0.0, -0.012]), n, (0.045, 0.018), TONGUE, eps=0.006, rings=10, segs=40)
-
-    base = sq.round_eye(iris=IRIS, look_in=0.1)
-    LID, INK = srgb(BLUE), srgb(sq.INK)
-    def eye(u, v):
-        c = base(u, v)
-        edge = 0.42 + 0.2 * u
-        c[v > edge + 0.18] = LID
-        c[np.abs(v - edge - 0.02) <= 0.17] = INK
-        return c
-    de = unit(0.55, -0.78, 0.26)
-    def eyes(state):
-        sq.eye_patch(k, state, H, HR[1], de, (0.034, 0.041), eye, BLUE, sq.INK)
-
-    k.build(voxel=VOXEL, band=0.004)
-    k.eye_states(eyes)
-    k.export(out)
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=MAIN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    X = lambda P: B.back(P)[0]; P2 = lambda O, soft=1.2: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)))
+    def plate(n, O, z, bone, col, th=0.012, m="metal", lean=None):
+        """A plate in the picture's plane, thick in its middle; z a depth, or a rule of X and Y."""
+        O = np.array(O, float); c = O.mean(0); d = z if callable(z) else (lambda x, y: z); R = []
+        for f, e in ((1.0, 0.0022), (0.55, th)):
+            for x, y in c + (O - c) * f: R += [np.array(at(x, y, d(x, y))) + N * e, np.array(at(x, y, d(x, y))) - N * e]
+        J(n, hull(R, merge=4), bone, col, m)
+    def tuft(n, x, y, u, v, d, r, bone, col, e=0.0): J(n, T([(x, y, d), ((x + u) / 2 + 2, (y + v) / 2, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 13), bone, col, "fur")
+    def flat(n, L, R, bone, col, f=0.35, m="metal", sg=18):
+        P = [at(*p) for p in L]; S = np.array(C.spline(P, per=14)); V, F = tube(P, [r * Q for r in R], seg=sg, per=9); V = np.array(V); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = (V - S[i]) @ N; J(n, (V - np.outer(o * (1 - f), N), F), bone, col, m)
+    LIM = lambda n, L, R, bone, c=None, sg=26: A(n, T(L, R, sg), bone, *(() if c is None else (c,)))
+    saw = lambda P, w=12, p=20, i=0: w * np.abs(((X(P)[:, i] / p) % 1) * 2 - 1); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); above = lambda y, k=0.0, x0=0.0, soft=1.5: (lambda P: smoothstep(soft, -soft, X(P)[:, 1] - y - k * (X(P)[:, 0] - x0) - saw(P)))
+    F_ = unit(*(N * 0.74 - E * 0.66)); u = unit(*np.cross(UP, F_)); u = u if u @ E > 0 else -u; o = np.array(at(290, 350, 0.0)); bp = lambda x, y, z: o + (u * x + UP * y + F_ * z) * Q
+    A("belly", ell(bp(0, -6, 18), (104 * Q, 104 * Q, 104 * Q), sub=5), "body", CREAM); J("shell", ell(bp(0, 40, -58), (128 * Q, 118 * Q, 138 * Q), sub=5), "body", BROWN, "shell"); from sculptkit import loop
+    J("collar", loop([bp(122 * math.cos(t), 26 + 124 * math.sin(t), -14 + 12 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 41)[:-1]], 21 * Q, seg=18, per=1), "body", WHITE, "fur"); [J(f"plate{i}", loop([bp(r * math.cos(t), 44 + r * 1.06 * math.sin(t), -58 - math.sqrt(max(0.0, 1 - (r / 128) ** 2)) * 119) for t in np.linspace(0, 2 * math.pi, 7)[:-1]], 3.2 * Q, seg=8, per=6), "body", BROWNDK, "shell") for i, r in enumerate((52, 96))]
+    for i in range(6): t = 2 * math.pi * i / 6; h = lambda r: -58 - math.sqrt(max(0.0, 1 - (r / 128) ** 2)) * 119; J(f"seam{i}", tube([bp(r * math.cos(t), 44 + r * 1.06 * math.sin(t), h(r)) for r in (52, 74, 96, 114)], [3.2 * Q] * 4, seg=8, per=4), "body", BROWNDK, "shell")
+    # the great cannon over the shoulders
+    a, z = np.array(at(396, 184, -0.060)), np.array(at(114, 130, 0.120)); d = unit(*(z - a)); ln = np.linalg.norm(z - a); J("cannon", lathe(a, d, [(0, 0), (34 * Q, 0), (36 * Q, ln * 0.30), (50 * Q, ln * 0.34), (52 * Q, ln * 0.62), (54 * Q, ln - 8 * Q), (51 * Q, ln), (39 * Q, ln), (37 * Q, ln - 8 * Q), (35 * Q, ln - 60 * Q), (0, ln - 60 * Q)], seg=48), "body", STEEL, "metal"); J("bore", lathe(a + d * (ln - 62 * Q), d, [(0, 0), (35.5 * Q, 0), (35.5 * Q, 8 * Q), (0, 8 * Q)], seg=36), "body", BLACK, "metal"); J("bandc", lathe(a + d * ln * 0.30, d, [(0, 0), (41 * Q, 0), (41 * Q, 14 * Q), (0, 14 * Q)], seg=40), "body", BLACK, "metal")
+    J("mount", hull([np.array(at(*p)) for p in ((352, 160, 0.020), (440, 156, -0.060), (440, 156, -0.160), (352, 160, -0.110), (340, 236, 0.050), (452, 250, -0.030), (456, 250, -0.170), (344, 236, -0.140), (396, 136, -0.070))], merge=5), "body", BROWN, "shell")
+    # the head
+    hc = bp(-14, 72, 96); H = lambda x, y, z_: hc + (u * x + UP * y + F_ * z_) * Q; LIMH = lambda n, L, R, c=MAIN: A(n, tube([H(*p) for p in L], [r * Q for r in R], seg=26, per=8), "head", c)
+    LIMH("neck", [(0, -30, -60), (0, -6, -14)], [62, 50]); A("head", ell(H(0, 0, 0), (52 * Q, 52 * Q, 44 * Q), sub=5), "head"); LIMH("snout", [(0, 0, 22), (0, -4, 52), (0, -6, 66)], [38, 30, 20]); LIMH("jaw", [(0, -40, 0), (0, -50, 30), (0, -50, 48)], [36, 28, 17], CREAM); b.add("maw", ell(H(0, -30, 50), (27 * Q, 27 * Q, 15 * Q), rot=(0, 0, math.degrees(math.atan2(F_[0], -F_[1]))), sub=4), MOUTH, "head", carve=True)
+    for s in (1, -1): J(f"brow{s}", tube([H(8 * s, 16, 58), H(28 * s, 22, 42), H(52 * s, 34, 10), H(66 * s, 44, -20)], [5 * Q, 11 * Q, 13 * Q, 1 * Q], seg=16, per=7), "head", MAIN, "scales"); J(f"ear{s}", tube([H(48 * s, 14, -8), H(66 * s, 24, -20), H(78 * s, 38, -36)], [14 * Q, 11 * Q, 1 * Q], seg=16, per=6), "head", MAIN, "scales"); J(f"nostril{s}", ell(H(9 * s, 6, 80), (3.5 * Q,) * 3, sub=3), "head", BLUEDK); J(f"fang{s}", tube([H(17 * s, -17, 64), H(17.5 * s, -28, 64)], [4.5 * Q, 0.8 * Q], seg=10, per=4), "head", WHITE, "shell")
+    # arms, a cannon on each
+    for s, bn, L, tip in ((1, "armR", [(80, 26, 30), (126, 0, 66), (120, -8, 124), (112, -4, 146)], (110, -4, 168)), (-1, "armL", [(-80, 26, 26), (-136, 4, 56), (-150, -8, 108), (-148, -8, 130)], (-146, -8, 152))):
+        P = [bp(*p) for p in L]; A("arm" + bn, tube(P, [36 * Q, 34 * Q, 34 * Q, 33 * Q], seg=26, per=8), bn); f = unit(*(np.array(bp(*tip)) - P[-1])); c = P[2]; J("cuff" + bn, lathe(c + f * 10 * Q, f, [(0, 0), (37 * Q, 0), (41 * Q, 8 * Q), (37 * Q, 16 * Q), (0, 16 * Q)], seg=32), bn, WHITE, "fur")
+        [J(f"claw{bn}{i}", tube([P[-1] + (u * x + UP * y) * Q + f * 22 * Q, P[-1] + (u * x + UP * y) * 1.15 * Q + f * 36 * Q, P[-1] + (u * x + UP * (y - 8)) * 1.2 * Q + f * 50 * Q], [11 * Q, 10 * Q, 1.5 * Q], seg=16, per=6), bn, WHITE, "shell") for i, (x, y) in enumerate(((-18, 14), (2, 20), (20, 10)))]
+        g_ = c + u * s * 30 * Q + UP * 22 * Q - f * 6 * Q; J("guard" + bn, ell(g_ - f * 16 * Q, (44 * Q, 44 * Q, 40 * Q), sub=4), bn, BROWN, "shell"); J("gun" + bn, lathe(g_ - f * 10 * Q + UP * 12 * Q, f, [(0, 0), (20 * Q, 0), (21 * Q, 84 * Q), (14 * Q, 84 * Q), (13 * Q, 62 * Q), (0, 62 * Q)], seg=32), bn, STEEL, "metal"); J("gunb" + bn, lathe(g_ + f * 34 * Q + UP * 12 * Q, f, [(0, 0), (22.5 * Q, 0), (22.5 * Q, 8 * Q), (0, 8 * Q)], seg=28), bn, BLACK, "metal"); J("gunh" + bn, lathe(g_ + f * 51 * Q + UP * 12 * Q, f, [(0, 0), (13.5 * Q, 0), (13.5 * Q, 3 * Q), (0, 3 * Q)], seg=24), bn, BLACK, "metal")
+    for s, bn in ((1, "legR"), (-1, "legL")):
+        A("leg" + bn, tube([bp(66 * s, -70, 0), bp(88 * s, -118, 14), bp(90 * s, -166, 18)], [60 * Q, 50 * Q, 42 * Q], seg=28, per=8), bn); A("foot" + bn, ell(bp(92 * s, -176, 34), (44 * Q, 46 * Q, 20 * Q), sub=4), bn); [J(f"toe{bn}{i}", tube([bp((92 + 26 * i) * s, -178, 68 - 8 * abs(i)), bp((92 + 30 * i) * s, -183, 88 - 10 * abs(i)), bp((92 + 32 * i) * s, -194, 100 - 12 * abs(i))], [14 * Q, 13 * Q, 2 * Q], seg=16, per=6), bn, WHITE, "shell") for i in (-1, 0, 1)]
+    A("tail", tube([bp(0, -100, -110), bp(0, -124, -160), bp(0, -126, -208)], [34 * Q, 24 * Q, 3 * Q], seg=22, per=8), "tail"); bh = lambda P: (P - o) @ UP / Q
+    b.paint(lambda P: 0.8 * smoothstep(2.6, 1.2, np.min([np.abs(bh(P) - y + 0.0016 * ((P - o) @ u / Q) ** 2) for y in (24, -26, -70)], axis=0)) * ((P - o) @ F_ > 0), CREAMDK, on=["belly"]); b.paint(lambda P: 0.45 * smoothstep(0.02, -0.12, (P - o) @ F_), BLUEDK, on=["leg", "arm", "tail"])
+    b.build(voxel=0.0078, smooth=4, band=0.003, wband=0.036)
+    EYE = [(-1.0, -0.45), (-0.3, 0.1), (0.5, 0.6), (1.0, 0.85), (0.9, 0.0), (0.4, -0.6), (-0.4, -0.75)]
+    def look(u_, v):
+        c = np.tile(srgb(WHITE), (len(u_), 1)); q = np.hypot((u_ + 0.05) / 0.42, (v + 0.02) / 0.58); c[q < 1] = srgb(RED); c[q < 0.45] = srgb(INK); return c
+    L_.eyes(b, k, B, sorted([(H(24 * s, 8, 10), F_ * 0.90 + u * s * 0.44) for s in (1, -1)], key=lambda t: -(t[0] @ E)), (0.0285, 0.020), EYE, look, MAIN, rimwide=1.18, cut=(0.12, 0.35), shut=1.0, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
