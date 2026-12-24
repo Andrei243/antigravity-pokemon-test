@@ -1,188 +1,73 @@
-# Zoroark sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), grown from
-# Zorua's script (zorua.py, imported: its colours, ears and lining, eyes under a red mark, nose):
+# Zoroark (No. 571) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/zoroark.py -- <the export's Zoroark.glb> <out.glb>
-# A tall dark grey fox standing on two legs, crouched a little: a long pointed muzzle with a red line of a mouth,
-# tall ears lined dark, a cyan eye under a red mark; a great red mane from the crown over the back of the head and the
-# shoulders, its points tipped black, falling behind into a thick tail of mane bound by a teal bead, below it a black
-# tuft with a red tip; a black ruff on the chest; arms held forward and down, broad forearms, three red claws to each
-# hand; great haunches over short thick shins, three red claws to each foot.
+# From its two pictures: a lean grey fox in a deep crouch, leading with one clawed hand. Over it rolls a crimson mane as
+# big as the rest of it, breaking into locks with black points, gathered by a teal bead and let out again as a brush of
+# black and red; a black ruff rises to a point behind a narrow face with one long ear. Laid out in the picture's pixels
+# on lugia.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, hull, lathe, srgb, inside, smoothstep, unit, tri, polygon, args, sibling
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, smoothstep, unit, outward, srgb, args, sibling
 
-z_ = sibling("zorua")
-
-GREY, RUFF, RED = "#4A4858", z_.RUFF, z_.RED
-MANE = "#B52436"
-TIP = "#1E1E30"
-TEAL = "#2EB4B8"
-CLAW = "#D63046"
-
-# --- the frame (the skeleton's joints: body (0, 0, 0.44), arms (+-0.08, -0.02, 0.56), tail (0, 0.06, 0.64), head
-#     (0, -0.04, 0.62), ears (+-0.035, -0.05, 0.72), legs (+-0.06, 0.02, 0.36)) ------------------------------------------
-# The figure hunches: the trunk leans forward some 20 degrees, the head is carried forward and a little down in front
-# of the mane, a sixth larger than first laid out (G grows a place laid out about the first head, H0, onto it)
-H0 = np.array([0, -0.07, 0.668])
-G = 1.15
-H = np.array([0, -0.125, 0.638])
-HR = np.array([0.064, 0.068, 0.062]) * G
-OUT = unit(0.57, 0.82, 0)                    # the tail of mane swings back and out to +X
+L_ = sibling("latias"); U, C, D, g, painted = L_.U, L_.C, L_.D, L_.g, L_.painted
+GREY, LIGHT, DARK, BLACK, BLACKLT, RED, REDLT, REDDK, TEAL, INK = "#5E6068", "#7C7E88", "#404249", "#2A2834", "#454255", "#B8263A", "#D8485A", "#7E1828", "#48BFC4", "#15141A"
+B = U.Board(290, 545, 0.00135, 0.0); Q = B.q; at = B.at
 
 
-def g(p):
-    """A place laid out on the first head, on the grown head."""
-    return H + G * (np.array(p, float) - H0)
+def lock(k, name, L, R, d, bone, tip=0.55, base=RED, end=BLACK, flat=0.7):
+    """A lock of the mane: a tube along places of the picture to a point, red to a ragged edge and black from there."""
+    P = [at(x, y, e) for (x, y), e in zip(L, d if hasattr(d, "__len__") else [d] * len(L))]; seg = 20; V, F = tube(P, [r * Q for r in R], seg=seg, per=9); V = np.array(V); S = np.array(C.spline(P, per=30)); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); t = i / (len(S) - 1); o = V - S[i]; V = V - np.outer((o @ B.N) * (1 - flat), B.N); a = np.arctan2(o @ B.N, o @ np.array([0, 0, 1.0]))
+    m = smoothstep(tip - 0.03, tip + 0.03, t + 0.07 * np.sin(5 * a)); c = srgb(base) + (srgb(end) - srgb(base)) * m[:, None]; V, F = outward((V, F)); k.bird.add(name, (V, F), None, bone, tint=c, fuse=False, surface="fur")
 
 
-def taper(V):
-    V = V.copy()
-    t = np.clip(-V[:, 1], 0, 1)
-    V[:, 0] *= 1 - 0.5 * t
-    V[:, 2] *= 1 - 0.35 * t
-    return V
-
-
-def add_head(k):
-    k.add("head", ell(H, HR, deform=z_.cheeky), GREY, "head")
-    k.add("muzzle", ell(H + G * np.array([0, -0.08, -0.026]), np.array([0.036, 0.07, 0.032]) * G, rot=(-14, 0, 0),
-                        deform=taper), GREY, "head")
-    k.add("neck", tube([(0, -0.05, 0.56), (0, -0.08, 0.59), (0, -0.11, 0.615)], [0.056, 0.052, 0.05]), GREY, "head")
-    # a point of fur back from each cheek
-    for s in (1, -1):
-        b = H + G * np.array([0.05 * s, 0.01, -0.03])
-        k.add(f"cheek{'R' if s > 0 else 'L'}", blade([b, b + (0.02 * s, 0.025, -0.007), b + (0.034 * s, 0.05, -0.018)],
-                                                     [0.02, 0.014, 0.002], (0, 0, 1), 0.5), GREY, "head")
-
-
-def add_body(k):
-    # The trunk leaning forward some 20 degrees over the hips
-    k.add("chest", ell((0, -0.05, 0.52), (0.082, 0.07, 0.08), rot=(-20, 0, 0)), GREY, "body")
-    k.add("waist", ell((0, -0.022, 0.445), (0.062, 0.056, 0.07), rot=(-20, 0, 0)), GREY, "body")
-    k.add("hips", ell((0, 0.01, 0.39), (0.068, 0.06, 0.058)), GREY, "body")
-    # the black ruff over the chest, from under the jaw to a point in the middle of the chest
-    k.add("ruff", ell((0, -0.09, 0.56), (0.074, 0.048, 0.062), rot=(-20, 0, 0)), RUFF, "body")
-    k.add("ruffpt", blade([(0, -0.105, 0.53), (0, -0.1, 0.49), (0, -0.085, 0.455)], [0.04, 0.025, 0.004], (0, 1, 0), 0.45),
-          RUFF, "body")
-
-
-def add_arms(k):
-    # Brought forward and down, bent at the elbow, the claws in front of the thighs; the forearm broad
-    SH, EL, WR = np.array([0.088, -0.05, 0.545]), np.array([0.135, -0.1, 0.455]), np.array([0.11, -0.18, 0.37])
-    k.add("upper", tube([SH, EL], [0.042, 0.038]), GREY, "arm{s}", mirror=True)
-    k.add("fore", tube([EL, (EL + WR) / 2 + (0.01, 0, 0), WR], [0.042, 0.05, 0.04]), GREY, "arm{s}", mirror=True)
-    k.add("shtuft", blade([SH + (0.02, 0.0, 0.01), SH + (0.05, 0.02, 0.02), SH + (0.075, 0.035, 0.02)],
-                          [0.024, 0.015, 0.002], (0, 0, 1), 0.5), GREY, "arm{s}", mirror=True)
-    k.add("eltuft", blade([EL + (0.02, 0.01, 0), EL + (0.04, 0.03, -0.004), EL + (0.055, 0.05, -0.01)],
-                          [0.02, 0.013, 0.002], (0, 0, 1), 0.5), GREY, "arm{s}", mirror=True)
-    HAND = WR + np.array([-0.004, -0.018, -0.024])
-    k.add("hand", ell(HAND, (0.038, 0.04, 0.032)), GREY, "arm{s}", mirror=True)
-    for j, dx in enumerate((-0.02, 0.0, 0.02)):
-        a = HAND + np.array([dx, -0.026, -0.014])
-        tip = a + np.array([dx * 0.4, -0.03, -0.048])
-        mid = a + np.array([dx * 0.2, -0.026, -0.014])
-        k.add(f"claw{j}", hull([a + (0.007, 0.006, 0.004), a + (-0.007, 0.006, 0.004), a + (0, -0.006, 0.008),
-                                a + (0, 0.004, -0.008), mid + (0.004, 0, 0), mid + (-0.004, 0, 0), tip]),
-              CLAW, "arm{s}", fuse=False, mirror=True, surface="shell")
-
-
-def add_legs(k):
-    # Great haunches fused into the hips and reaching down near the ankle, a short thick shin, a long foot
-    k.add("thigh", ell((0.072, -0.02, 0.31), (0.054, 0.072, 0.092), rot=(18, 0, 0)), GREY, "leg{s}", mirror=True)
-    KN, AN, TO = np.array([0.082, -0.075, 0.215]), np.array([0.088, 0.0, 0.1]), np.array([0.092, -0.07, 0.022])
-    k.add("shin", tube([KN, AN], [0.042, 0.032]), GREY, "leg{s}", mirror=True)
-    k.add("foot", tube([AN, (AN + TO) / 2 + (0, 0, -0.01), TO], [0.03, 0.028, 0.026]), GREY, "leg{s}", mirror=True)
-    k.add("toes", ell(TO + (0, -0.01, -0.004), (0.036, 0.04, 0.02)), GREY, "leg{s}", mirror=True)
-    for j, dx in enumerate((-0.02, 0.0, 0.02)):
-        a = TO + np.array([dx, -0.045, -0.004])
-        tip = a + np.array([dx * 0.3, -0.03, -0.016])
-        k.add(f"tclaw{j}", hull([a + (0.007, 0.008, 0.006), a + (-0.007, 0.008, 0.006), a + (0, 0.006, -0.008),
-                                 a + (0, -0.004, 0.006), tip]), CLAW, "leg{s}", fuse=False, mirror=True, surface="shell")
-
-
-# --- the mane: a great red mass from the crown over the back of the head and the shoulders, its points tipped black;
-#     a tail of it behind, bound by a teal bead, a black tuft with a red tip below -------------------------------------
-MC = np.array([0, 0.06, 0.64])
-# (root on the mane's surface, tip, thickness): the points out over the top, the sides and the back, mirrored off the midline
-SPIKES = [((0, 0.02, 0.8), (0, 0.1, 0.89), 0.05), ((0.1, 0.04, 0.77), (0.17, 0.08, 0.85), 0.046),
-          ((0.17, 0.08, 0.67), (0.26, 0.12, 0.71), 0.046), ((0.18, 0.13, 0.54), (0.27, 0.19, 0.51), 0.046),
-          ((0.14, 0.18, 0.41), (0.22, 0.25, 0.35), 0.04), ((0.06, 0.2, 0.75), (0.09, 0.3, 0.8), 0.046),
-          ((0, 0.25, 0.6), (0, 0.36, 0.62), 0.046), ((0.08, 0.26, 0.47), (0.12, 0.36, 0.43), 0.04)]
-# drawn out from their roots past the grown mane's surface (the top one less, for the height), and thicker
-SPIKES = [(b, tuple(np.array(b) + (np.array(t) - np.array(b)) * (1.3 if i == 0 else 1.8)), r * 1.15)
-          for i, (b, t, r) in enumerate(SPIKES)]
-
-
-def add_mane(k):
-    # The largest mass of the design: from over the brow, over the shoulders wider than them, and down the back to the
-    # knees
-    k.add("manecrown", ell(H + (0, 0.075, 0.075), (0.082, 0.08, 0.072)), MANE, "head")
-    k.add("mane", ell(MC + (0, 0.02, 0.04), (0.19, 0.14, 0.15)), MANE, "tail")
-    k.add("maneback", ell(MC + (0, 0.1, -0.15), (0.165, 0.12, 0.15)), MANE, "tail")
-    k.add("manelow", ell(MC + (0, 0.14, -0.31), (0.12, 0.09, 0.12)), MANE, "tail")
-    # one swept mass: a thick tube down through the three, so they read as one fall of mane and not as balls
-    k.add("manefall", tube([MC + (0, 0.0, 0.07), MC + (0, 0.07, -0.06), MC + (0, 0.12, -0.2), MC + (0, 0.15, -0.31)],
-                           [0.165, 0.16, 0.14, 0.105]), MANE, "tail")
-    for i, (b, t, r) in enumerate(SPIKES):
-        b, t = np.array(b), np.array(t)
-        d = unit(*(t - b))
-        ax = np.cross(d, (0, 0, 1.0)) if abs(d[2]) < 0.9 else np.array([1.0, 0, 0])
-        k.add(f"spike{i}", blade([b, b + (t - b) * 0.5, t], [r, r * 0.6, 0.003], ax, 0.5), MANE, "tail",
-              mirror=b[0] != 0)
-    # the black tips of the points
-    def tips(P):
-        q = P.copy(); q[:, 0] = np.abs(q[:, 0])
-        m = np.zeros(len(P))
-        for b, t, r in SPIKES:
-            b, t = np.array(b), np.array(t)
-            d = t - b
-            s = ((q - b) @ d) / (d @ d)
-            m = np.maximum(m, inside(0.55 - s, 0.02))
-        return m
-    k.paint(tips, TIP, on=["spike"])
-    # the tail of mane: from behind the shoulders back and down to the bead
-    root = MC + np.array([0, 0.18, -0.3])
-    bead = root + OUT * 0.1 + np.array([0, 0, -0.12])
-    k.add("ponytail", tube([root, root + OUT * 0.06 + (0, 0, -0.05), bead], [0.08, 0.066, 0.044]), MANE, "tail")
-    d = unit(*(bead - (root + OUT * 0.07 + np.array([0, 0, -0.05]))))
-    k.add("bead", lathe(bead, d, [(0, -0.026), (0.03, -0.024), (0.05, -0.012), (0.052, 0.0), (0.05, 0.012),
-                                  (0.03, 0.024), (0, 0.026)]), TEAL, "tail", fuse=False, surface="shell")
-    # the tuft below the bead: black, swept back and up to a red tip, flat in the tail's own plane
-    a = bead + d * 0.02
-    pts = [a, a + OUT * 0.05 + (0, 0, -0.05), a + OUT * 0.13 + (0, 0, -0.06), a + OUT * 0.2 + (0, 0, -0.02)]
-    side = np.cross(OUT, (0, 0, 1.0))
-    k.add("tuft", blade(pts, [0.044, 0.05, 0.034, 0.004], side, 0.55), TIP, "tail")
-    k.paint(lambda P: inside(0.13 - ((P - a) @ OUT), 0.006) * ((P - a) @ OUT > 0), RED, on=["tuft"])
-
-
-def add_face(k):
-    tip = g(H0 + (0, -0.15, -0.032))
-    k.decal(tip, unit(0, -1, 0.2), (0.014, 0.0105), z_.NOSE, eps=0.003,
-            outline=polygon([(-1, 0.6), (1, 0.6), (0.3, -0.9), (-0.3, -0.9)]), rings=6, segs=28)
-    # a red line of a mouth along each side of the muzzle, curling up at its end
-    CG, CR = srgb(GREY), srgb(RED)
-    def line(u, v):
-        c = np.tile(CG, (len(u), 1))
-        c[(np.abs(v - (-0.25 + 0.5 * np.clip(u - 0.3, 0, 1) ** 2 * 3)) < 0.22) & (np.abs(u) < 0.95)] = CR
-        return c
-    for s in (1, -1):
-        at = g(H0 + (0.026 * s, -0.1, -0.05))
-        k.decal(at, unit(s * 0.9, -0.3, -0.3), (0.039, 0.014), line if s > 0 else (lambda u, v: line(-u, v)),
-                up=unit(0, -0.3, 1), eps=0.003, rings=8, segs=40)
+def zoroark(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=GREY: b.add(n, s, c, bone)
+    # the lean trunk, the legs crouched wide
+    A("trunk", tube([at(214, 306, 0.02), at(238, 340, 0.02), at(254, 374, 0.02), at(262, 398, 0.02)], [44 * Q, 27 * Q, 30 * Q, 38 * Q], seg=28, per=8))
+    LEGS = (("legR", [(276, 388), (326, 424), (374, 462)], [40, 36, 24], [(372, 456), (420, 468), (424, 500), (414, 520)], [23, 17, 17, 21], 0.05, 0.105), ("legL", [(246, 390), (202, 398), (164, 420)], [36, 27, 20], [(166, 416), (200, 434), (216, 452), (200, 472)], [19, 15, 15, 17], -0.015, -0.02))
+    for n, L, R, S, W, d0, d1 in LEGS:
+        A("thigh" + n, tube([at(x, y, d0 + (d1 - d0) * i / 2) for i, (x, y) in enumerate(L)], [r * Q for r in R], seg=26, per=8), n); A("shin" + n, tube([at(x, y, d1) for x, y in S], [r * Q for r in W], seg=20, per=8), n)
+        e = S[-1]; T = ((-34, 22, 0.02), (-8, 28, 0.035), (20, 26, 0.02)) if n == "legR" else ((-44, 14, 0.01), (-30, 22, 0.025), (-4, 22, 0.03))
+        for i, (x, y, z) in enumerate(T):
+            p, q = np.array(at(e[0] + x * 0.42, e[1] + y * 0.3, d1 + z * 0.6)), np.array(at(e[0] + x, e[1] + y, d1 + z)); A(f"toe{n}{i}", tube([at(*e, d1), p], [15 * Q, 11.5 * Q], seg=14), n); k.add(f"claw{n}{i}", outward(tube([p, (p + q) / 2 + (0, 0, 0.006), q], [9 * Q, 7.5 * Q, 0.8 * Q], seg=14, per=5)), RED, n, fuse=False, surface="shell")
+    # the arms: the near one drawn back with a tufted elbow, the far one reaching low before it
+    A("armR", tube([at(248, 262, 0.09), at(290, 262, 0.12), at(322, 262, 0.13)], [25 * Q, 18 * Q, 18 * Q], seg=20, per=8), "armR"); A("foreR", tube([at(324, 260, 0.13), at(284, 272, 0.15), at(248, 292, 0.16)], [18 * Q, 20 * Q, 21 * Q], seg=22, per=8), "armR")
+    A("armL", tube([at(196, 306, -0.005), at(168, 324, 0.0), at(146, 340, 0.005)], [22 * Q, 13 * Q, 14 * Q], seg=18, per=8), "armL"); A("foreL", tube([at(148, 338, 0.005), at(108, 354, 0.02), at(72, 370, 0.03)], [15 * Q, 20 * Q, 18 * Q], seg=20, per=8), "armL")
+    for i, (p, q, r, d, n) in enumerate((((324, 254), (356, 236), 10, 0.13, "armR"), ((326, 262), (362, 254), 9, 0.128, "armR"), ((320, 272), (346, 272), 8, 0.13, "armR"), ((146, 332), (170, 312), 8, 0.0, "armL"), ((152, 344), (176, 338), 7, 0.0, "armL"))):
+        A(f"tuft{i}", tube([at(*p, d), at((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, d), at(*q, d)], [r * Q, r * 0.7 * Q, 0.8 * Q], seg=12, per=5), n)
+    for n, h, d, T in (("armR", (248, 294), 0.16, ((226, 322), (242, 336), (262, 326))), ("armL", (72, 370), 0.03, ((40, 374), (46, 396), (72, 402)))):
+        p = np.array(at(*h, d))
+        for i, q in enumerate(T):
+            e = np.array(at(*q, d + 0.012)); k.add(f"nail{n}{i}", outward(tube([p + (e - p) * 0.3, p + (e - p) * 0.65 + (0, 0, 0.004), e], [8.5 * Q, 7.5 * Q, 0.8 * Q], seg=14, per=5)), RED, n, fuse=False, surface="shell")
+    # the head: a long narrow muzzle, the ear with its red hollow
+    A("skull", ell(at(168, 254, 0.06), (42 * Q, 36 * Q, 30 * Q), rot=(0, -18, 0), sub=5), "head"); A("muzzle", tube([at(162, 260, 0.065), at(126, 276, 0.075), at(96, 286, 0.08)], [27 * Q, 16 * Q, 6 * Q], seg=24, per=8), "head")
+    A("ear", B.flat(tube([at(176, 242, 0.095), at(196, 212, 0.108), at(214, 170, 0.112)], [18 * Q, 17 * Q, 1.2 * Q], seg=18, per=8), 0.103, 0.6), "earR"); A("earF", B.flat(tube([at(150, 226, 0.0), at(154, 200, -0.005), at(160, 176, -0.005)], [14 * Q, 13 * Q, 1.2 * Q], seg=16, per=8), 0.0, 0.6), "earL")
+    k.add("hollow", outward(B.flat(tube([at(184, 236, 0.112), at(198, 212, 0.122), at(209, 188, 0.123)], [6 * Q, 7.5 * Q, 0.6 * Q], seg=14, per=8), 0.119, 0.5)), REDDK, "earR", fuse=False)
+    # the black ruff, rising to a point
+    lock(k, "ruffA", [(150, 296), (184, 322), (230, 306), (258, 246), (276, 180)], [14, 30, 34, 26, 1], [0.05, 0.078, 0.1, 0.118, 0.112], "body", 9, BLACK, BLACK, 0.6); lock(k, "ruffB", [(148, 288), (172, 316), (214, 330), (246, 322)], [12, 24, 24, 3], [-0.005, -0.015, -0.01, 0.0], "body", 9, BLACK, BLACK, 0.7); lock(k, "ruffC", [(158, 292), (196, 300), (236, 288)], [16, 24, 10], [0.075, 0.1, 0.1], "body", 9, BLACKLT, BLACKLT, 0.5)
+    # the mane: one great wave over the back, its locks standing out of it, the bead and the brush
+    V, F = tube([at(*p) for p in ((120, 246, 0.05), (142, 196, 0.045), (208, 172, 0.02), (288, 188, 0.0), (344, 242, -0.015), (376, 306, -0.02), (378, 342, -0.02))], [11 * Q, 46 * Q, 66 * Q, 79 * Q, 70 * Q, 43 * Q, 19 * Q], seg=44, per=12); V = np.array(V); X0 = B.back(V)[0]; dd = V @ B.N
+    c = np.tile(srgb(RED), (len(V), 1)); c += (srgb(REDLT) - c) * (0.75 * np.exp(-((X0[:, 1] - 140) / 34) ** 2))[:, None]; c += (srgb(REDDK) - c) * (0.7 * smoothstep(-0.02, -0.1, dd))[:, None]; m = smoothstep(312, 322, X0[:, 1] + 9 * np.sin(X0[:, 0] / 5.0)); c += (srgb(BLACK) - c) * m[:, None]
+    for s in (0, 1, 2, 3):                                                         # shadows between its strands
+        y0 = 176 + 34 * s; c += (srgb(REDDK) - c) * (0.5 * np.exp(-((X0[:, 1] - y0 - 26 * np.sin((X0[:, 0] - 190) / 70)) / 4) ** 2) * (X0[:, 0] > 200) * (X0[:, 0] < 372))[:, None]
+    V, F = outward((V, F)); b.add("mane", (V, F), None, "tail", tint=c, fuse=False, surface="fur")
+    LK = (([(138, 196), (128, 160), (126, 122)], [22, 15, 1], 0.05, 0.5), ([(176, 150), (190, 112), (202, 82)], [26, 16, 1], 0.03, 0.55), ([(214, 132), (238, 98), (252, 72)], [26, 16, 1], -0.01, 0.55), ([(250, 142), (296, 118), (338, 94)], [30, 20, 1], 0.03, 0.55), ([(304, 158), (356, 134), (404, 104)], [36, 23, 1], 0.0, 0.6),
+          ([(342, 204), (410, 196), (482, 218)], [36, 24, 1], 0.02, 0.5), ([(330, 180), (386, 172), (436, 168)], [30, 18, 1], -0.06, 0.55), ([(360, 250), (414, 258), (452, 280)], [30, 17, 1], -0.05, 0.55), ([(278, 150), (300, 112), (300, 82)], [26, 15, 1], -0.06, 0.55))
+    for i, (L, R, d, t) in enumerate(LK):
+        lock(k, f"lock{i}", L, R, d, "tail", t, flat=0.75)
+    k.add("bead", ell(at(378, 354, -0.02), (21 * Q, 21 * Q, 19 * Q), sub=4), TEAL, "tail", fuse=False, surface="shell"); lock(k, "brush", [(378, 366), (396, 402), (448, 420), (494, 398), (518, 362)], [15, 42, 37, 18, 1], -0.02, "tail", 0.62, BLACK, RED, 0.85)
+    X = lambda P: B.back(P)[0]; b.paint(lambda P: 0.55 * smoothstep(0.02, -0.12, P @ B.N) + 0.0, DARK); b.paint(lambda P: 0.55 * np.exp(-((X(P)[:, 0] - 330) / 30) ** 2 - ((X(P)[:, 1] - 414) / 18) ** 2), LIGHT, on=["thigh"]); b.paint(lambda P: 0.5 * np.exp(-((X(P)[:, 1] - 252) / 10) ** 2) * (X(P)[:, 0] < 150), LIGHT, on=["muzzle", "skull"])
+    ob = b.build(voxel=0.006, smooth=4, band=0.004, wband=0.035); C.share(ob, "armR", "body", 0.8); C.share(ob, "armL", "body", 0.8); C.share(ob, "legR", "body", 0.85); C.share(ob, "legL", "body", 0.85)
+    EYE = [(-1.0, -0.7), (-0.4, -0.1), (0.3, 0.45), (1.0, 0.95), (0.85, 0.1), (0.4, -0.55), (-0.3, -0.85)]
+    def look(u, v):
+        c = np.tile(srgb("#F2F4F6"), (len(u), 1)); q = np.hypot((u + 0.02) / 0.5, (v + 0.16) / 0.7); c[q < 1] = srgb("#37B6D0"); c[q < 0.45] = srgb(INK); return c
+    V, F, _ = k.surfaces[k.name]; tree = BVHTree.FromPolygons(V.tolist(), F); where = []
+    for q in (1, -1):
+        d = unit(*(B.N * q - B.E * 0.34 + np.array([0, 0, 0.1]))); p = tree.ray_cast(Vector(np.array(at(150, 256, 0.06)) + d * 0.3), Vector(-d))[0]; where.append((np.array(p), d))
+    D.eyes5(b, k.name, where, (0.0245, 0.0175), EYE, look, GREY, INK, rim=RED, rimwide=1.32, cut=(0.12, 0.5), shut=1.0, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    k = Kit(src, coat="fur")
-    add_body(k)
-    add_arms(k)
-    add_legs(k)
-    add_head(k)
-    z_.add_ears(k, ear=[g(p) for p in ((0.034, -0.068, 0.712), (0.044, -0.06, 0.75), (0.053, -0.05, 0.788), (0.06, -0.04, 0.822))],
-                radii=[0.034, 0.03, 0.016, 0.003], color=GREY, lining=RUFF, width=0.02)
-    add_mane(k)
-    add_face(k)
-    k.build(voxel=0.0068, band=0.004)
-    k.eye_states(lambda s: z_.lay_eyes(k, s, H, HR, x=0.034, dz=0.007, half=(0.023, 0.016), lid=GREY, iris="#2AA8D8",
-                                       turn=1.35))
-    k.export(out)
+    zoroark(*args())
