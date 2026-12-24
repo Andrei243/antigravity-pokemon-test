@@ -1,187 +1,110 @@
 # Salamence sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/salamence.py -- <the export's Salamence.glb> <out.glb>
-# From the references: a blue dragon on four legs, its body low and long, the deep chest and belly a pale grey-white
-# crossed by darker plates (not red: the pictures overrule the brief), a thick neck rising forward to a long head held
-# high with its mouth open (pink inside, white fangs down from the upper jaw, the lower jaw pale), a red cap over the
-# brow and the back of the skull, red down the throat; three blue crests a side, flat-faced blades swept back off the
-# skull (the tallest up and back, one out to the side, one down off the jaw); small angry eyes under the red brow. Thick
-# legs splayed out, three white claws a foot; a long flat tail out behind, red beneath; two great red crescent wings
-# off the shoulders, thick plates raised in a V and swept back.
-# Bagon's line (sibling("bagon")): its colours, its claws and fangs and its angry eye cut by a brow.
+# From its 3D picture, which has the game's own view of it, laid out in its pixels on the plane the front camera sees (hypno.py's
+# View): a dragon crouched like a lizard on four thick splayed legs, its long neck thrown up and round to roar aside. Two great
+# red crescents of wings stand up off its shoulders, broad to both cameras; its tail runs back and round behind it, red
+# below; white plates lap over the breast. The head is a flat blue wedge with red brows and three long spines at either
+# side, up, out and down, the lower jaw a white scoop hanging open round a red mouth.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, hull, slab, outward, srgb, inside, unit, polygon, eye_look, args, sibling
+from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, spline, slab, outward, args, sibling
 
-bg = sibling("bagon")
+sc = sibling("sceptile"); hy, lx, lock, so, ball, limb, blob, cutout, Z = sc.hy, sc.lx, sc.lock, sc.so, sc.ball, sc.limb, sc.blob, sc.cutout, sc.Z
+BLUE, BLUEDK, BLUELT, RED, REDDK, WHITE, WHITEDK = "#2495B8", "#176F8C", "#3FB4D4", "#B71A3A", "#8C1230", "#D9E0E6", "#A6B2BE"
+MAW, TONGUE, INK = "#7E1C28", "#DB7C78", "#14181C"
+q = 0.00165
+V = hy.View(q, 270, 474)
+H = sc.Head(V, V(105, 228, 0.2), 48, -3, 1.05)
 
-BLUE = "#3FA6D6"
-RED, DARKRED = "#D33A4E", "#A82A3C"
-BELLY, PLATE = "#E6E8EE", "#B4B8C4"
-MOUTH = "#C9566A"
-JAW = "#E8EAF0"
-FANG = bg.FANG
-EYE_RED = srgb("#B82634")
-
-HC = np.array([0.0, -0.345, 0.612])         # the skull's middle
-HS = 1.18                                   # the head a size larger than first measured
-HR = np.array([0.072, 0.085, 0.066]) * HS
+NEAR = [(248, 121), (264, 113), (292, 108), (335, 109), (378, 117), (412, 132), (442, 155), (467, 186), (487, 222), (499, 262), (503, 305), (496, 342), (481, 319), (458, 304), (428, 295), (400, 292), (370, 295), (346, 308), (330, 326), (318, 345), (285, 340), (274, 314), (296, 290), (312, 261), (319, 230), (315, 200), (305, 174), (291, 154), (270, 135)]
+FAR = [(82, 163), (104, 154), (150, 150), (196, 156), (242, 173), (288, 201), (326, 238), (330, 262), (300, 262), (282, 268), (272, 284), (271, 314), (274, 335), (238, 330), (231, 300), (223, 272), (204, 242), (180, 214), (150, 191), (112, 173)]
 
 
-def spike(base, d, length, width, thick, up):
-    """A crest or spike: a flat-faced blade from base along d, wide across `up`, thick along it."""
-    base, d = np.array(base, float), unit(*d)
-    up = np.array(up, float); up = up - d * (up @ d); up /= np.linalg.norm(up)
-    side = np.cross(d, up)
-    b = base - d * 0.02
-    return hull([b + side * thick / 2, b - side * thick / 2, b + up * width / 2, b - up * width / 2,
-                 base + d * length * 0.5 + side * thick * 0.3, base + d * length * 0.5 - side * thick * 0.3,
-                 base + d * length * 0.5 + up * width * 0.3, base + d * length * 0.5 - up * width * 0.3,
-                 base + d * length])
+def add_body(b):
+    b.add("trunk", tube([(0, -0.175, 0.168), (0, -0.07, 0.162), (0, 0.06, 0.15), (0, 0.18, 0.125), (0, 0.27, 0.112)], [0.106, 0.124, 0.118, 0.092, 0.068], seg=28), BLUE, "body")
+    b.add("neck", tube(V.line([(236, 346, 0.1), (210, 318, 0.135), (172, 280, 0.165), (140, 248, 0.19)]), np.array([44, 34, 27, 27]) * q, seg=24), BLUE, "head")
+    b.add("saddle", ell((0, -0.05, 0.215), (0.1, 0.1, 0.06)), BLUE, "body")
+    for t, s in (("R", 1), ("L", -1)):
+        w = 0.03 if s < 0 else 0.0
+        b.add("leg" + t, tube([((0.09 + w * 0.3) * s, -0.1, 0.18), ((0.15 + w) * s, -0.115, 0.135), ((0.178 + w * 1.6) * s, -0.13, 0.08), ((0.182 + w * 1.8) * s, -0.14, 0.05)], [0.07, 0.066, 0.056, 0.05], seg=20), BLUE, "leg" + t)
+        b.add("hind" + t, tube([(0.08 * s, 0.17, 0.125), (0.14 * s, 0.175, 0.115), (0.168 * s, 0.185, 0.07), (0.17 * s, 0.18, 0.043)], [0.066, 0.063, 0.05, 0.043], seg=20), BLUE, "hind" + t)
+        for nm, c, r in (("leg", np.array([(0.183 + w * 1.8) * s, -0.158, 0.0]), 0.05), ("hind", np.array([0.171 * s, 0.163, 0.0]), 0.043)):
+            b.add(nm + t + "foot", ell(c + (0, 0, r * 0.62), (r * 0.98, r * 1.05, r * 0.62)), BLUE, nm + t)
+            for i in (-1, 0, 1):
+                a = math.radians(30 * i + 8 * s); f = np.array([math.sin(a), -math.cos(a), 0]); p = c + f * r * 0.72 + Z * r * 0.55
+                b.add(f"claw{nm}{t}{i}", outward(tube([p, p + f * r * 0.42 + Z * r * 0.02, p + f * r * 0.86 - Z * r * 0.5], [r * 0.33, r * 0.29, 0.0012], seg=12, per=5)), WHITE, nm + t, fuse=False, surface="shell")
+    # the plates of the breast: white under a stepped edge, each lapping the next with a line of shade
+    O = [(160, 392), (181, 402), (181, 389), (221, 387), (228, 397), (257, 389), (278, 410), (300, 452), (300, 480), (150, 480), (150, 420)]
+    front = lambda P: inside(-(P @ V.N) + 0.01, 0.004)
+    b.paint(lambda P: lx.poly_mask(*V.pic(P), O, edge=1.2) * front(P), WHITE, on=["trunk", "neck"]); b.paint(lambda P: inside(P[:, 2] - 0.058, 0.004) * inside(P[:, 1] - 0.16, 0.004), WHITE, on=["trunk"])
+    for L in ([(181, 389), (187, 412), (204, 432), (232, 450), (262, 462)], [(228, 396), (238, 416), (260, 436), (296, 452)], [(163, 404), (172, 424), (190, 444)]):
+        A = spline([(x, y, 0) for x, y in L], per=5)[:, :2]; N = np.gradient(A, axis=0); N = np.stack([-N[:, 1], N[:, 0]], 1) / np.linalg.norm(N, axis=1, keepdims=True); w = 3.2
+        b.paint(lambda P, R=[tuple(p) for p in A] + [tuple(p) for p in (A + N * w)[::-1]]: 0.9 * lx.poly_mask(*V.pic(P), R, edge=1.1) * front(P) * (lx.poly_mask(*V.pic(P), O, edge=1.2) > 0.5), WHITEDK, on=["trunk"])
+    b.paint(lambda P: lx.poly_mask(*V.pic(P), [(112, 292), (124, 268), (146, 268), (166, 283), (184, 304), (199, 331), (201, 349), (188, 359), (173, 352), (161, 326), (146, 303)], edge=1.3) * front(P), RED, on=["neck", "trunk", "saddle", "leg"])
+    b.paint(lambda P: 0.7 * smoothstep(0.19, 0.26, P[:, 2]) * smoothstep(0.05, -0.02, np.abs(P[:, 0]) - 0.05) * smoothstep(-0.13, -0.07, P[:, 1]) * (P[:, 2] < 0.34), BLUELT, on=["trunk", "saddle"])
 
 
-# --- the wings: crescents off the shoulders, raised in a V and swept back -----------------------------------------------
-WING_ROOT = np.array([0.075, -0.01, 0.39])
-WING_EX = unit(0.3, 0.95, 0.12)            # back, a little out and up
-WING_EZ = unit(0.85, -0.05, 0.8)           # up, leaning out (the V)
-WING_SCALE = 0.86
-WING = [(0.0, 0.0), (-0.02, 0.15), (0.0, 0.3), (0.06, 0.41), (0.13, 0.46), (0.25, 0.47), (0.37, 0.42),
-        (0.47, 0.32), (0.54, 0.18), (0.58, 0.03), (0.6, -0.1), (0.52, 0.0), (0.43, 0.09), (0.33, 0.14),
-        (0.23, 0.14), (0.14, 0.1), (0.07, 0.03), (0.05, -0.04)]
-LEAD = [(0.0, 0.0), (-0.015, 0.15), (0.0, 0.3), (0.06, 0.41), (0.13, 0.46), (0.25, 0.47), (0.37, 0.42),
-        (0.47, 0.32), (0.54, 0.18), (0.58, 0.03), (0.6, -0.1)]
+def add_tail(b):
+    T = [(350, 392, -0.12, 34), (405, 388, -0.21, 34), (446, 385, -0.235, 32), (460, 386, -0.285, 29), (430, 394, -0.335, 27), (340, 408, -0.355, 24), (230, 414, -0.335, 20), (125, 402, -0.28, 14), (62, 384, -0.23, 8), (14, 358, -0.18, 0.8)]
+    limb(b, V, "tail", "tail", T, BLUE, seg=24); L = spline(V.line(T), n=121); r = np.interp(np.linspace(0, 1, 121), np.linspace(0, 1, len(T)), [p[3] * q for p in T])
+    def low(P):
+        D = np.empty(len(P))
+        for i in range(0, len(P), 3000):
+            p = P[i:i + 3000]; j = ((p[:, None] - L[None]) ** 2).sum(2).argmin(1); D[i:i + 3000] = (p[:, 2] - L[j, 2]) + 0.42 * r[j]
+        return inside(D, 0.0035)
+    b.paint(low, RED); b.k.weigh = sibling("ponyta").shared(lambda P: 0.55 + 0.45 * (P[:, 1] < 0.2) * smoothstep(0.24, 0.2, P[:, 1]), "tail", "body", 0.9)
+    b.build(voxel=0.0095, smooth=4, name="tail", wband=0.05)
 
 
-def wing_frame():
-    ex = WING_EX
-    ez = WING_EZ - ex * (WING_EZ @ ex); ez /= np.linalg.norm(ez)
-    return ex, ez, np.cross(ex, ez)
+def add_wings(b):
+    """Each a thick plate cut to its outline on the picture's plane, then bowed: its points lean back, its middle forward."""
+    for t, O, d0, mid in (("R", NEAR, 0.035, (385, 210)), ("L", FAR, -0.075, (215, 215))):
+        root = np.array([300, 318] if t == "R" else [262, 312]); A = root + (spline([(x, y, 0) for x, y in O], per=3, closed=True)[:, :2] - root) * 1.13; mid = tuple(root + (np.array(mid) - root) * 1.13); b.add("wing" + t, slab([((x - V.x0) * q, (V.g - y) * q) for x, y in A], V.N * d0 + Z * 0.17 * d0, V.E, Z, 0.021), RED, "wing" + t)
+        c = np.array([(mid[0] - V.x0) * q, (V.g - mid[1]) * q])
+        r = lambda P, c=c: np.hypot(P @ V.E - c[0], (P[:, 2] - c[1]) * 0.9)
+        b.paint(lambda P, r=r: 0.75 * smoothstep(0.1, 0.24, r(P)), REDDK)
+        ob = b.build(voxel=0.0072, smooth=3, name="wing" + t, surface="leaf"); P = np.array([v.co for v in ob.data.vertices]); rr = r(P); W = P + np.outer(0.03 - 1.35 * rr ** 2, V.N)
+        ob.data.vertices.foreach_set("co", W.ravel()); ob.data.update()
 
 
-def wing_point(a, b, lift=0.0):
-    ex, ez, n = wing_frame()
-    return WING_ROOT + WING_SCALE * (a * ex + b * ez) + n * lift
+def add_head(b):
+    A = lambda n, s, c=BLUE, **kw: b.add(n, s, c, "head", **kw)
+    A("skull", H.ball(0, 0.012, 0.002, (0.066, 0.088, 0.044))); A("snout", H.tube([(0, 0.06, -0.006, 0.042), (0, 0.12, -0.013, 0.031), (0, 0.17, -0.022, 0.0185), (0, 0.186, -0.026, 0.011)]))
+    A("side", H.ball(0.036, 0.075, -0.013, (0.026, 0.07, 0.02))); A("sidel", H.ball(-0.036, 0.075, -0.013, (0.026, 0.07, 0.02)))
+    for t, s in (("R", 1), ("L", -1)):
+        A("brow" + t, H.tube([(0.026 * s, 0.137, 0.006, 0.009), (0.044 * s, 0.1, 0.021, 0.0175), (0.051 * s, 0.045, 0.032, 0.022), (0.045 * s, -0.02, 0.034, 0.02), (0.034 * s, -0.062, 0.022, 0.012)], seg=16), RED)
+        for nm, p, m, e, w in (("up", (0.045, -0.02, 0.0), (0.105, -0.022, 0.055), (0.186, -0.022, 0.135), 0.032), ("out", (0.045, -0.03, -0.006), (0.1, -0.05, -0.002), (0.17, -0.068, 0.006), 0.02), ("down", (0.042, -0.03, -0.018), (0.092, -0.036, -0.058), (0.152, -0.036, -0.12), 0.031)):
+            lock(b, nm + t, H.line([(a * s, f, z) for a, f, z in (p, m, e)]), np.array([w, w * 0.62, 0.0014]) * H.k, H.F, BLUE, "head", f=0.62)
+    # the mouth: a white scoop hung from the cheeks, red within
+    A("throat", H.ball(0, -0.012, -0.055, (0.05, 0.045, 0.05)), WHITE)
+    A("scoop", H.ball(0, 0.03, -0.1, (0.052, 0.068, 0.03), tilt=36), WHITE)
+    A("rim", H.tube([(0.05, -0.022, -0.045, 0.0125), (0.053, 0.015, -0.078, 0.014), (0.043, 0.055, -0.108, 0.0145), (0.021, 0.078, -0.12, 0.0145), (0, 0.084, -0.122, 0.0145), (-0.021, 0.078, -0.12, 0.0145), (-0.043, 0.055, -0.108, 0.0145), (-0.053, 0.015, -0.078, 0.014), (-0.05, -0.022, -0.045, 0.0125)], seg=14), WHITE)
+    def maw(P):
+        s, f, z = H.back(P); top = -0.034; low = -0.05 - 0.86 * np.clip(f + 0.02, 0, 1); return inside(np.abs(s) - 0.041, 0.0028) * inside(z - top, 0.0026) * inside(-0.014 - f, 0.003) * inside(low - z - 0.004, 0.0028) * inside(f - 0.082, 0.003)
+    b.paint(maw, MAW, on=["throat", "scoop", "skull", "snout", "side", "neck"])
 
 
-def wings(k):
-    ex, ez, n = wing_frame()
-    P = np.array(WING) * WING_SCALE
-    k.add("wing", slab([tuple(p) for p in P], WING_ROOT, ex, ez, 0.026), RED, "wing{s}", fuse=False, mirror=True)
-    # A thick rounded leading edge round the crescent's outer side
-    lead = outward(tube([wing_point(*p) for p in LEAD], [0.03, 0.028, 0.026, 0.024, 0.022, 0.021, 0.02, 0.018,
-                                                          0.016, 0.013, 0.008]))
-    k.add("wingedge", lead, DARKRED, "wing{s}", fuse=False, mirror=True)
+def add_mouth(b):
+    W, F = H.tube([(0, 0.0, -0.066, 0.02), (0, 0.03, -0.088, 0.025), (0, 0.058, -0.104, 0.017)], seg=18); b.add("tongue", (W, F), TONGUE, "head", fuse=False, surface="skin")
+    for s in (1, -1):
+        for i, (p, e, r) in enumerate((((0.017, 0.168, -0.034), (0.0175, 0.17, -0.058), 0.0062), ((0.032, 0.128, -0.031), (0.033, 0.13, -0.053), 0.0068), ((0.036, 0.066, -0.108), (0.036, 0.066, -0.086), 0.0075))):
+            p, e = H(p[0] * s, *p[1:]), H(e[0] * s, *e[1:]); b.add(f"fang{i}{s}", outward(tube([p, (p + e) / 2, e], [r, r * 0.85, 0.0008], seg=10, per=4)), WHITE, "head", fuse=False, surface="shell")
 
 
-def tail_under(path, rads, share=0.2):
-    """The red under a tube's line: points below its centre by more than share of its radius."""
-    fine = []
-    for a, b, ra, rb in zip(path[:-1], path[1:], rads[:-1], rads[1:]):
-        for t in np.linspace(0, 1, 30, endpoint=False):
-            fine.append((*(np.array(a) + (np.array(b) - np.array(a)) * t), ra + (rb - ra) * t))
-    fine = np.array(fine)
-    C, R = fine[:, :3], fine[:, 3]
-    def mask(P):
-        j = np.concatenate([((P[a:a + 3000, None, :] - C[None]) ** 2).sum(2).argmin(1) for a in range(0, len(P), 3000)])
-        return inside(P[:, 2] - C[j, 2] + share * R[j], 0.003) * (j > 6)
-    return mask
+LID = [(-1.05, -0.5), (-0.5, 0.05), (0.3, 0.6), (1.05, 0.95), (1.0, 0.1), (0.6, -0.75), (0.0, -0.95), (-0.6, -0.9)]
 
 
-def claws(k, foot, front, spread, bone):
-    for j, dx in enumerate((-spread, 0.0, spread)):
-        b = np.array((foot[0] + dx, front, 0.025))
-        k.add(f"{bone.split('{')[0]}claw{j}", bg.fang(b, (dx * 1.2, -1, -0.3), 0.04, 0.026, up=(0, 0, 1)), FANG, bone,
-              fuse=False, mirror=True, surface="shell")
+def places():
+    return [(H(0.062 * s, 0.075, 0.001), H.way(s, 0.62, 0.12)) for s in (1, -1)]
 
 
 def salamence(src, out):
-    k = Kit(src, coat="scales")
-
-    # The body: low and long, a deep chest, the belly hanging low between the legs
-    k.add("torso", ell((0, 0.02, 0.245), (0.145, 0.22, 0.13)), BLUE, "body")
-    k.add("chest", ell((0, -0.1, 0.27), (0.13, 0.115, 0.135)), BLUE, "body")
-    k.add("rump", ell((0, 0.15, 0.24), (0.13, 0.1, 0.115)), BLUE, "body")
-
-    # The neck: thick, rising forward to the head
-    k.add("neck", tube([(0, -0.13, 0.33), (0, -0.21, 0.44), (0, -0.27, 0.53), (0, -0.31, 0.58)],
-                       [0.098, 0.08, 0.068, 0.06]), BLUE, "head")
-    # The throat: red down the front of the neck
-    def throat(P):
-        t = np.clip((P[:, 2] - 0.33) / 0.24, 0, 1)
-        cy = -0.13 - 0.18 * t
-        return inside(P[:, 1] - cy + 0.03, 0.003) * inside(np.abs(P[:, 0]) - 0.04, 0.003) * \
-            (P[:, 2] > 0.34) * (P[:, 2] < 0.555)
-    k.paint(throat, RED, on=["neck"])
-
-    # The head: a long skull, the upper jaw raised over an open mouth, the pale lower jaw dropped
-    k.add("skull", ell(HC, HR), BLUE, "head")
-    k.add("snout", ell(HC + HS * np.array((0, -0.1, 0.014)), HS * np.array((0.056, 0.095, 0.034)), rot=(-10, 0, 0)),
-          BLUE, "head")
-    k.add("jaw", ell(HC + HS * np.array((0, -0.075, -0.068)), HS * np.array((0.05, 0.088, 0.026)), rot=(18, 0, 0)),
-          JAW, "head")
-    k.add("mouth", ell(HC + HS * np.array((0, -0.066, -0.03)), HS * np.array((0.046, 0.08, 0.034)), rot=(4, 0, 0)),
-          MOUTH, "head")
-    # The red cap over the brow and the back of the skull
-    def cap(P):
-        q = (P - HC) / HS
-        return inside(-(q[:, 2] - 0.022 - 0.35 * (q[:, 1] + 0.03)), 0.003) * inside(np.linalg.norm(q, axis=1) - 0.11,
-                                                                                    0.003)
-    k.paint(cap, RED, on=["skull"])
-
-    # The fangs down from the front of the upper jaw
-    for s, side in ((1, "R"), (-1, "L")):
-        k.add(f"fang{side}", bg.fang(HC + HS * np.array((0.03 * s, -0.17, -0.008)), unit(0, -0.2, -1), 0.042, 0.026),
-              FANG, "head", fuse=False, surface="shell")
-
-    # The crests: flat-faced blue blades swept back off the skull
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        k.add(f"crestup{side}", spike(HC + HS * np.array([0.035, 0.02, 0.035]) * m, unit(0.38 * s, 0.6, 0.7), 0.21, 0.075,
-                                      0.034, (0, -0.6, 0.8)), BLUE, "head", fuse=False)
-        k.add(f"crestside{side}", spike(HC + HS * np.array([0.055, 0.0, 0.0]) * m, unit(0.75 * s, 0.6, 0.15), 0.14,
-                                        0.056, 0.03, (0, 0, 1)), BLUE, "head", fuse=False)
-        k.add(f"crestjaw{side}", spike(HC + HS * np.array([0.04, -0.02, -0.055]) * m, unit(0.35 * s, 0.45, -0.8), 0.11,
-                                       0.05, 0.03, (0, -1, 0)), BLUE, "head", fuse=False)
-
-    # The legs: heavy masses fused into the shoulders and haunches, short thick lower legs splayed out to broad feet
-    k.add("shoulder", ell((0.11, -0.12, 0.24), (0.085, 0.085, 0.095)), BLUE, "leg{s}", mirror=True)
-    k.add("foreleg", tube([(0.13, -0.13, 0.2), (0.17, -0.17, 0.11), (0.19, -0.2, 0.045)], [0.07, 0.06, 0.053]),
-          BLUE, "leg{s}", mirror=True)
-    k.add("forefoot", ell((0.192, -0.215, 0.027), (0.062, 0.07, 0.03)), BLUE, "leg{s}", mirror=True)
-    claws(k, (0.192, -0.215), -0.275, 0.036, "leg{s}")
-    k.add("haunch", ell((0.12, 0.13, 0.22), (0.095, 0.11, 0.11)), BLUE, "hind{s}", mirror=True)
-    k.add("hindleg", tube([(0.14, 0.14, 0.16), (0.175, 0.12, 0.09), (0.19, 0.1, 0.045)], [0.07, 0.06, 0.053]),
-          BLUE, "hind{s}", mirror=True)
-    k.add("hindfoot", ell((0.192, 0.075, 0.027), (0.062, 0.07, 0.03)), BLUE, "hind{s}", mirror=True)
-    claws(k, (0.192, 0.075), 0.015, 0.036, "hind{s}")
-
-    # The tail: long and flat, out behind and round to the +X side, red beneath
-    TAIL = [(0, 0.22, 0.26), (0.03, 0.36, 0.18), (0.1, 0.47, 0.12), (0.19, 0.55, 0.09), (0.28, 0.6, 0.075)]
-    TR = [0.09, 0.072, 0.058, 0.042, 0.02]
-    k.add("tail", blade(TAIL, TR, (0, 0, 1), 0.62), BLUE, "tail")
-    k.paint(tail_under(TAIL, TR), RED, on=["tail"])
-
-    wings(k)
-
-    # The belly: pale grey-white from the chest down between the legs, crossed by darker plates
-    P_, B_ = srgb(BELLY), srgb(PLATE)
-    def plates(u, v):
-        c = np.tile(P_, (len(u), 1))
-        for r in (-0.55, -0.15, 0.25, 0.62):
-            c[np.abs(v - r) < 0.05] = B_
-        return c
-    k.decal((0, -0.01, 0.14), unit(0, -0.25, -1), (0.1, 0.21), plates, up=(0, -1, 0), eps=0.004, rings=24, segs=72)
-    k.decal((0, -0.2, 0.25), unit(0, -1, -0.3), (0.085, 0.08), BELLY, eps=0.0035, rings=12, segs=48)
-
-    # The eyes: small and angry under the red brow, which slopes down toward the snout
-    de = unit(0.66, -0.66, 0.3)
-    E = bg.on_ell(HC, HR, de)
-    cut = bg.brow_cut(0.25, 0.5)
-    eyes = bg.eyes_under_brow(k, E, de, (0.03, 0.027), bg.angry_eye(cut, iris=EYE_RED, pupil_c=(-0.2, -0.15),
-                                                                      pupil_r=0.26, iris_r=0.5), cut, srgb(BLUE))
-
-    k.build(voxel=0.0065, smooth=3, band=0.004)
-    k.eye_states(eyes)
+    k = Kit(src, coat="skin"); b = lx.Beast(k)
+    add_head(b); tree = b.skin(0.0056); add_mouth(b); add_body(b)
+    sibling("ponyta").crumbs(b.build(voxel=0.0068, smooth=4, band=0.004, wband=0.045), 30)
+    add_tail(b); add_wings(b)
+    hy.gaze(b, tree, places(), (0.03, 0.0165), LID, [(None, "#F1F4F5", None), (so.oval(0.2, 0.62, (-0.32, -0.2)), INK, None), (so.oval(0.075, 0.18, (-0.38, 0.05)), "#FFFFFF", None)], INK, brow=(0.0, 0.5), rim=1.12, line=0.34, fine=0.011, base=0.007)
     k.export(out)
 
 
