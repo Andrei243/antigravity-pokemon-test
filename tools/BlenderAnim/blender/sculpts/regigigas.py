@@ -1,247 +1,178 @@
 # Regigigas sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/regigigas.py -- <the export's Regigigas.glb> <out.glb>
 #
-# The design, from the references: a white golem whose body is its head. A broad white trunk like an egg stood on its
-# point, widest at the shoulders, on short thick bowed legs whose feet are lost in bushes of green moss. Down the front
-# a tall gold plate, rounded at the top where a head would be and running to a point at the belly, with a zigzag of
-# black dots down it. Beside it, on the white chest, six round gems in two columns: red, teal and grey from the top.
-# On each shoulder a great gold disc, its domed face turned out and a little forward; tufts of moss on top of the
-# trunk between the discs and the plate. Long thick white arms (here carried forward and down, not flung wide as in
-# the art) banded black, each ending in a great gold cuff with a dark hand inside it and three thick white fingers
-# hooking down out of it to the ground. Black hooked marks on the trunk's sides and back.
-# The eyes' five states are laid on the six gems: open they shine with a highlight, shut they dim (each keeping its
-# own colour) with a dark line across.
+# From the references: a white golem that is all trunk, broad as a barrel, with no head but a gold ridge that begins where
+# a head would be and runs down its front to a point, black dots along it; three round gems on either side of the ridge
+# (red, blue, grey, each with a glint and a black dash at each side); a great gold disc on each shoulder and a tuft of
+# moss between disc and ridge; long arms that hang wide, banded and keyed in black, each ending in a gold ring as wide as
+# its forearm is long, black inside, with three hooked white fingers; short legs set wide in boots of moss.
+# Its marks are traced in the 3D picture's pixels and cast from the picture's own angle (View). The eyes' five states are
+# laid on the six gems, as the older sculpts had them: they shine open and go dim behind a dark line when shut.
+# For others: View (paint from outlines in a picture seen from any angle), moss (a jagged tuft in one piece).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, sheet, srgb, unit, inside, lumpy, polygon, eye_look, args, ring_band, lathe, outward,
-                       axes)
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, torus, lathe, srgb, inside, smoothstep, unit, spline, outward, _ico, sibling, args
 
-# --- colours ----------------------------------------------------------------------------------------------------------
-WHITE, INK, GOLD, GOLDDARK = "#EEEEE8", "#2A2A30", "#F0C540", "#C99A26"
-MOSS, MOSSLIGHT = "#2E9A4E", "#4FB45E"
-GEMS = ("#E8443A", "#3EC4CC", "#A4A6AC")          # red, teal, grey, top to bottom
-HAND = "#2E2E34"
-FINGER = "#E2E3E0"
+fr = sibling("froslass")
+Bird, ramp, within, far_from, rig, so, cutout = fr.Bird, fr.ramp, fr.within, fr.far_from, fr.rig, fr.so, fr.cutout
+states = sibling("raitenko").states
+UP = np.array([0, 0, 1.0])
 
-# --- the frame --------------------------------------------------------------------------------------------------------
-TRUNK_C, TRUNK_R, TAPER = np.array([0, 0.03, 0.58]), np.array([0.27, 0.22, 0.32]), 0.22
-PLATE_A = (-48.0, 86.0)            # the plate's run over the trunk, in degrees of the trunk's own angle up its front
-PLATE_IN, PLATE_T = 0.003, 0.04    # its gap off the white, its thickness
-SHOULDER = np.array([0.25, 0.0, 0.64])
-ELBOW = np.array([0.42, 0.0, 0.48])
-WRIST = np.array([0.39, -0.07, 0.29])     # the cuff hangs beside the knee, not before it
-ARM_R = [0.085, 0.08, 0.075]
-DOME_C, DOME_D = np.array([0.31, 0.01, 0.71]), unit(1, -0.35, 0.1)
-HIP = np.array([0.1, 0.03, 0.33])
-KNEE = np.array([0.2, -0.01, 0.19])
-ANKLE = np.array([0.23, -0.02, 0.09])
-LEG_R = [0.095, 0.085, 0.075]
-GEM_X, GEM_Z, GEM_HALF = 0.142, (0.64, 0.56, 0.48), 0.034
+WHITE, WHITE2, WHITE3, INK, INK2 = "#C3C8CC", "#D6DADC", "#9FA5AC", "#2B3535", "#3E4A4A"
+GOLD, GOLD2, GOLD3, MOSS, MOSS2, MOSS3 = "#EFB92C", "#FFD548", "#C08F1E", "#0C8F58", "#1FAE6E", "#066B40"
+RED, BLUE, GREY = ("#D8102E", "#FF4A5E", "#6E1A26"), ("#0AA2C8", "#3CC8EA", "#1B5364"), ("#949CA2", "#BCC3C8", "#5A6066")
 
 
-def tsurf(a, phi, off=0.0):
-    """A point of the trunk's surface (an egg widest above its middle), off it by off: a up the front, phi round."""
-    s = 1 + TAPER * np.sin(a)
-    rx, ry, rz = TRUNK_R
-    return np.stack([(rx * s + off) * np.cos(a) * np.sin(phi),
-                     TRUNK_C[1] - (ry * s + off) * np.cos(a) * np.cos(phi),
-                     TRUNK_C[2] + (rz + off) * np.sin(a) + 0 * phi], -1)
+class View:
+    """A picture's own camera: right, away and up of it, a pixel's size, where the pixel (x0, y0) lies; outlines in its pixels
+    become masks on whatever faces it (s = -1: the same from the mirrored side)."""
+
+    def __init__(self, yaw, size, x0, y0, z0=0.0, middle=(0, 0, 0)):
+        a = math.radians(yaw); self.e, self.n = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0]); self.s, self.x0, self.y0, self.z0, self.c = size, x0, y0, z0, np.array(middle, float)
+
+    def px(self, P, s=1):
+        P = np.asarray(P, float) * (s, 1, 1); return np.stack([P @ self.e / self.s + self.x0, self.y0 - (P[:, 2] - self.z0) / self.s], 1), (P - self.c) @ self.n
+
+    def field(self, poly, sides=(1,), soft=1.4, turn=False):
+        """turn: the outline laid on the far side as well, turned about the upright, for a back the picture doesn't show."""
+        L = np.array(list(poly) + [poly[0]], float)
+        def mask(P):
+            m = np.zeros(len(P))
+            for s in sides:
+                for t in ((1, -1) if turn else (1,)):
+                    Q = P * (t, t, 1); q, d = self.px(Q, s); i = np.nonzero((d < 0.02) & (q[:, 0] > L[:, 0].min() - 9) & (q[:, 0] < L[:, 0].max() + 9) & (q[:, 1] > L[:, 1].min() - 9) & (q[:, 1] < L[:, 1].max() + 9))[0]
+                    if len(i):
+                        m[i] = np.maximum(m[i], inside(far_from(q[i], L) * np.where(within(q[i], poly), -1, 1), soft))
+            return m
+        return mask
+
+    def cast(self, tree, s=1):
+        """A surface for cutout: pixels cast on tree along the camera's way."""
+        def at(u, v, l):
+            R = []
+            for x, y, h in zip(np.ravel(u), np.ravel(v), np.ravel(l)):
+                o = (self.e * (x - self.x0) * self.s - self.n * 1.5) * (s, 1, 1) + (0, 0, self.z0 + (self.y0 - y) * self.s); q = tree.ray_cast(Vector(o), Vector(self.n * (s, 1, 1))); R.append(np.array(q[0]) + np.array(q[1]) * h if q[0] is not None else o)
+            return np.array(R)
+        return at
 
 
-def tnormal(a, phi, off=0.0):
-    e = 1e-4
-    da = tsurf(a + e, phi, off) - tsurf(a - e, phi, off)
-    dp = tsurf(a, phi + e, off) - tsurf(a, phi - e, off)
-    n = np.cross(dp, da)
-    return n / np.linalg.norm(n)
+V_ = View(17, 0.00255, 255, 501)
 
 
-def front_at(x, z, off=0.0):
-    """(a, phi) of the trunk's front at width x and height z."""
-    a = math.asin(np.clip((z - TRUNK_C[2]) / TRUNK_R[2], -1, 1))
-    R = TRUNK_R[0] * (1 + TAPER * math.sin(a)) * math.cos(a)
-    return a, math.asin(np.clip(x / R, -1, 1))
+def moss(c, r, seed, jag=0.2, flat=None):
+    """A tuft of moss as one jagged piece, its hollows dark and its points light. flat: the height its foot is cut off at."""
+    V, F = _ico(3); g = np.random.default_rng(seed); lump = sum(np.sin(V @ g.normal(size=3) * 3.2 + g.uniform(0, 6)) for _ in range(4)) / 4
+    k = 1 + 0.1 * lump + jag * g.uniform(-0.75, 1, len(V)) * (g.uniform(size=len(V)) < 0.62); P = V * k[:, None] * r + c; t = np.clip((k - 0.88) / 0.3, 0, 1) * 0.7 + 0.3 * np.clip(V[:, 2] * 0.5 + 0.5, 0, 1)
+    if flat is not None:
+        P[:, 2] = np.maximum(P[:, 2], flat)
+    return outward((P, F)), ramp(t, [(0, MOSS3), (0.45, MOSS), (1, MOSS2)])
 
 
-def trunk_deform(V):
-    V = V.copy()
-    s = 1 + TAPER * V[:, 2]
-    V[:, 0] *= s; V[:, 1] *= s
-    return V
+def lit(V, c, r, tones, way=(-0.25, -0.5, 0.83)):
+    return ramp((np.clip(((V - c) / r) @ unit(*way), -1, 1) + 1) / 2, [(0.1, tones[2]), (0.5, tones[0]), (0.95, tones[1])])
 
 
-def plate_half(v):
-    """The gold plate's half width up its length: a point at the belly, widest high, rounded over the top."""
-    return np.interp(v, [0, 0.12, 0.4, 0.6, 0.72, 0.8, 0.87, 0.93, 1.0],
-                     [0.012, 0.03, 0.046, 0.075, 0.098, 0.096, 0.078, 0.05, 0.02])
+# ==== the trunk ======================================================================================================================
+TRUNK = [(0.232, 0.06), (0.245, 0.13), (0.29, 0.183), (0.36, 0.214), (0.45, 0.226), (0.55, 0.226), (0.64, 0.215), (0.7, 0.19), (0.745, 0.14), (0.762, 0.06)]
+COLLAR = [(272, 225), (276, 209), (281, 204), (298, 204), (292, 214), (290, 224)]
+HOOK = [(305, 314), (326, 314), (348, 318), (348, 332), (342, 337), (332, 332), (319, 330), (316, 345), (302, 345)]
+HIP = [(212, 419), (223, 405), (227, 409), (216, 422)]
 
 
-def plate_at(u, v, off):
-    a = np.radians(PLATE_A[0] + (PLATE_A[1] - PLATE_A[0]) * v)
-    R = np.maximum(TRUNK_R[0] * (1 + TAPER * np.sin(a)) * np.cos(a), 0.05)
-    phi = (u - 0.5) * 2 * plate_half(v) / R
-    return tsurf(a, phi, off)
+def add_trunk(b):
+    Z = np.array([z for z, _ in TRUNK]); L = spline([(z, r, 0) for z, r in TRUNK], n=40); a = np.linspace(0, 2 * math.pi, 40, endpoint=False)
+    V = np.vstack([np.stack([np.cos(a) * r * 1.0, np.sin(a) * r * 0.84, np.full(40, z)], 1) for z, r in L[:, :2]]); F = [[i * 40 + j, i * 40 + (j + 1) % 40, (i + 1) * 40 + (j + 1) % 40, (i + 1) * 40 + j] for i in range(39) for j in range(40)] + [list(range(40))[::-1], [39 * 40 + j for j in range(40)]]
+    b.add("trunk", outward((V, F)), WHITE, "body")
+    for s, t in ((1, "R"), (-1, "L")):
+        b.add("leg" + t, tube([(0.1 * s, 0, 0.32), (0.175 * s, -0.008, 0.245), (0.238 * s, -0.012, 0.15), (0.252 * s, -0.012, 0.1)], [0.098, 0.09, 0.082, 0.08]), WHITE, "leg" + t)
+    b.paint(lambda P: 0.75 * smoothstep(0.45, 0.75, P[:, 2]), WHITE2); b.paint(lambda P: 0.7 * smoothstep(0.42, 0.25, P[:, 2]), WHITE3, on=["trunk"])
+    b.paint(V_.field(COLLAR, (1, -1), turn=True), INK, on=["trunk"]); b.paint(V_.field(HOOK, (1, -1), turn=True), INK, on=["trunk"])
+    def garter(P):                                                                             # a black band slanting round each thigh
+        m = np.zeros(len(P))
+        for s in (1, -1):
+            d = unit(0.55 * s, 0, -0.83); q = P - np.array([0.205 * s, -0.01, 0.2]); m = np.maximum(m, inside(np.abs(q @ d) - 0.0175, 0.0035) * (np.linalg.norm(q, axis=1) < 0.13))
+        return m
+    b.paint(garter, INK, on=["leg"])
 
 
-def plate(k):
-    mid = PLATE_IN + PLATE_T / 2
-    def at(u, v):
-        return plate_at(0.015 + 0.97 * u, 0.01 + 0.98 * v, mid)
-    k.add("plate", outward(sheet(at, 21, 61, PLATE_T)), GOLD, "head", fuse=False, surface="metal")
-    # the zigzag of black dots down it
-    for i, (v, du) in enumerate([(0.3, 0.0), (0.4, 0.13), (0.5, -0.13), (0.6, 0.13), (0.7, -0.13), (0.8, 0.13),
-                                 (0.89, -0.05)]):
-        u = 0.5 + du
-        a = math.radians(PLATE_A[0] + (PLATE_A[1] - PLATE_A[0]) * v)
-        R = max(TRUNK_R[0] * (1 + TAPER * math.sin(a)) * math.cos(a), 0.05)
-        phi = (u - 0.5) * 2 * float(plate_half(v)) / R
-        top = PLATE_IN + PLATE_T
-        p = tsurf(a, phi, top)
-        n = tnormal(a, phi, top)
-        e1, e2 = axes(n)
-        V, F = ell((0, 0, 0), (0.0135, 0.0135, 0.005), sub=3)
-        V = V @ np.stack([e1, e2, n]) + p + n * 0.001
-        k.add(f"dot{i}", outward((V, F)), INK, "head", fuse=False, surface="metal")
+RIDGE = [(0, 0.075, 0.752, 0.052), (0, 0.02, 0.775, 0.068), (0, -0.055, 0.765, 0.079), (0, -0.118, 0.705, 0.078), (0, -0.15, 0.62, 0.066), (0, -0.166, 0.53, 0.051), (0, -0.172, 0.45, 0.037), (0, -0.168, 0.39, 0.027), (0, -0.158, 0.362, 0.018)]
+DOTS = [(0.034, 0.835), (-0.034, 0.805), (0.034, 0.755), (-0.036, 0.715), (0.03, 0.665), (-0.02, 0.6), (0.012, 0.53), (-0.004, 0.455)]
+GEMS = [(271, 258.5, RED), (269.5, 296, BLUE), (267, 331, GREY)]
 
 
-def along(pts, t):
-    pts = np.array(pts, float)
-    seg = np.linalg.norm(np.diff(pts, axis=0), axis=1)
-    s = np.concatenate([[0], np.cumsum(seg)]) / seg.sum()
-    i = min(np.searchsorted(s, t, side="right") - 1, len(seg) - 1)
-    f = (t - s[i]) / (s[i + 1] - s[i])
-    return pts[i] + (pts[i + 1] - pts[i]) * f, unit(*(pts[i + 1] - pts[i]))
+def add_front(b, tree):
+    L = spline([r[:3] for r in RIDGE], n=44); R = spline([(i, r[3], 0) for i, r in enumerate(RIDGE)], n=44)[:, 1]; V, F = outward(tube(L, R, seg=26, per=1)); j = ((V[:, None] - L[None]) ** 2).sum(2).argmin(1)
+    b.add("ridge", (V, F), None, "body", tint=lit(V, L[j], R[j][:, None], (GOLD, GOLD2, GOLD3)), fuse=False, surface="metal")
+    gold = BVHTree.FromPolygons(V.tolist(), F)
+    for i, (x, z) in enumerate(DOTS):                                                          # cast square to the ridge from ahead and above
+        o = np.array([x, -0.02, 0.64]) + (np.array([0, -0.6, 0.62]) if z > 0.74 else np.array([0, -0.8, z - 0.64])); t = np.array([x, -0.03 if z > 0.74 else 0.0, z if z < 0.74 else z - 0.05]); d = unit(*(t - o)); q = gold.ray_cast(Vector(o), Vector(d))
+        f = so.Face(gold, np.array(q[0]), np.array(q[1])); b.add(f"dot{i}", cutout(f.at, so.oval(0.0105, 0.0105, n=16), 0.0025, 0.006, 0.02), INK, "body", fuse=False)
+    spots = []
+    for s in (1, -1):
+        at = V_.cast(tree, s)
+        for i, (x, y, c) in enumerate(GEMS):
+            p, q = at([x], [y], [0.0])[0], at([x], [y], [0.01])[0]; n = unit(*(q - p)); spots.append((p, n, c)); side = unit(*np.cross((0, 0, 1.0), n))
+            for t in (1, -1):
+                e = at([x + 15 * t], [y - 1.0 * t], [0.0])[0]; b.add(f"dash{s}{i}{t}", ell(e, (0.0165, 0.0165, 0.011), sub=2), INK, "body", fuse=False)
+    return spots
 
 
-def banded(k, name, pts, radii, bands, bone, width=0.036, lift=0.005):
-    """A white limb with loose black rings at shares of its length."""
-    k.add(name, tube(pts, radii), WHITE, bone, mirror=True)
-    for i, t in enumerate(bands):
-        c, d = along(pts, t)
-        r = np.interp(t, np.linspace(0, 1, len(radii)), radii)
-        k.add(f"{name}band{i}", ring_band(c, d, r + lift, width), INK, bone, fuse=False, mirror=True)
+def add_shoulders(b):
+    for s in (1, -1):
+        c, n = np.array([0.262 * s, -0.004, 0.655]), unit(0.93 * s, -0.12, 0.2); up = unit(*((0, 0, 1.0) - n * n[2])); w = np.cross(up, n)
+        V, F = _ico(4); q = np.sign(V[:, 0]) * np.abs(V[:, 0]) ** 0.8; P = c + np.outer(q * 0.062, n) + np.outer(V[:, 1] * 0.142, w) + np.outer(V[:, 2] * 0.172, up)
+        b.add(f"disc{s}", outward((P, F)), None, "body", tint=ramp((np.clip(V[:, 2] * 0.75 - V[:, 1] * (w[1]) * 0.0 + q * s * 0.0 + 0.1, -1, 1) + 1) / 2, [(0.1, GOLD3), (0.45, GOLD), (0.9, GOLD2)]), fuse=False, surface="metal")
+        t, C = moss(np.array([0.137 * s, 0.0, 0.768]), np.array([0.062, 0.07, 0.056]), 5 + s); b.add(f"tuft{s}", t, None, "body", tint=C, fuse=False, surface="leaf")
+        t, C = moss(np.array([0.252 * s, -0.012, 0.075]), np.array([0.118, 0.12, 0.112]), 11 + s, flat=0.0); b.add(f"boot{s}", t, None, "leg" + ("R" if s > 0 else "L"), tint=C, fuse=False, surface="leaf")
 
 
-def trunk(k):
-    k.add("trunk", ell(TRUNK_C, TRUNK_R, deform=trunk_deform), WHITE, "body")
-    k.add("hips", ell((0, 0.03, 0.33), (0.16, 0.15, 0.1)), WHITE, "body")
-    # the gems sit proud: a small white dome under each
-    for z in GEM_Z:
-        a, phi = front_at(GEM_X, z)
-        p, n = tsurf(a, phi), tnormal(a, phi)
-        k.add("gembump", ell(p - n * 0.016, (0.037, 0.037, 0.037), sub=3), WHITE, "body", mirror=True)
+# ==== the arms ========================================================================================================================
+ARM = [(0.262, 0.0, 0.662), (0.318, -0.006, 0.622), (0.365, -0.018, 0.55), (0.392, -0.036, 0.465), (0.404, -0.058, 0.385)]
 
 
-def moss(k):
-    k.add("mossfoot", ell(ANKLE + (0.01, -0.01, -0.005), (0.125, 0.12, 0.09), deform=lumpy(6, 3, 0.2)), MOSS,
-          "leg{s}", mirror=True, surface="leaf")
-    k.add("mossfoot2", ell(ANKLE + (0.03, -0.06, 0.04), (0.06, 0.055, 0.05), deform=lumpy(4, 2, 0.25)), MOSSLIGHT,
-          "leg{s}", mirror=True, surface="leaf")
-    k.add("mosstop", ell((0.15, 0.04, 0.845), (0.08, 0.075, 0.055), deform=lumpy(5, 3, 0.25)), MOSS, "body",
-          mirror=True, surface="leaf")
-    k.add("mosstop2", ell((0.13, 0.0, 0.875), (0.04, 0.04, 0.03), deform=lumpy(4, 2, 0.25)), MOSSLIGHT, "body",
-          mirror=True, surface="leaf")
+def add_arms(b):
+    for s, t in ((1, "R"), (-1, "L")):
+        m = np.array([s, 1, 1]); P = np.array(ARM) * m; b.add("arm" + t, tube(P, [0.066, 0.069, 0.071, 0.07, 0.07], seg=24), WHITE, "arm" + t)
+        L = spline(P, n=80); T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); o = unit(s, 0.0, 0.3)
+        def keys(Q, L=L, T=T, s=s, o=o):
+            """The bands: how far along the arm, how far round from its outer side; a band's place steps as it goes round."""
+            j = np.concatenate([((q[:, None] - L[None]) ** 2).sum(2).argmin(1) for q in np.array_split(Q, max(len(Q) // 3000, 1))]); d = Q - L[j]; u = j / 79 + (d * T[j]).sum(1) / 0.33; x = o - T[j] * (T[j] @ o)[:, None]; x /= np.linalg.norm(x, axis=1, keepdims=True); y = np.cross(T[j], x)
+            a = np.degrees(np.arctan2((d * y).sum(1), (d * x).sum(1))) * s; r = 0.33; e = 0.0035; near = np.linalg.norm(d, axis=1) < 0.085
+            B = lambda c, w: inside((np.abs(u - c) - w) * r, e); A = lambda lo, hi: inside((np.abs(a - (lo + hi) / 2) - (hi - lo) / 2) * 0.0012, e)
+            return near * np.max([B(0.21, 0.052), B(0.43, 0.05) * A(-200, 22), B(0.52, 0.12) * A(-28, 26), B(0.61, 0.05) * A(0, 200), B(0.83, 0.052)], 0)
+        b.paint(keys, INK, on=["arm" + t])
+        c, d = np.array([0.41 * s, -0.076, 0.318]), unit(0.08 * s, -0.72, -1); R, r = 0.106, 0.049; V, F = torus(c, d, R, r, seg=44, rseg=18); w = V - c; w = w - np.outer(w @ d, d); w = c + w / np.linalg.norm(w, axis=1, keepdims=True) * R
+        b.add("ring" + t, (V, F), None, "arm" + t, tint=lit(V, w, r, (GOLD, GOLD2, GOLD3)), fuse=False, surface="metal")
+        b.add("palm" + t, lathe(c, d, [(0, -0.035), (0.075, -0.03), (0.088, 0.0), (0.08, 0.021), (0, 0.026)], seg=30), INK, "arm" + t, fuse=False)
+        x = unit(*np.cross(d, (0, 1, 0))); y = np.cross(d, x); f0 = unit(*(np.array([0, -1.0, 0]) - d * -d[1]))
+        for i, (a, h, k) in enumerate(((52, 0.185, 1), (-52, 0.185, 1), (180, 0.165, 1))):                     # two fingers before, one behind, each hooked inward
+            q = math.radians(a); g = f0 * math.cos(q) + np.cross(d, f0) * math.sin(q); Q = [c + g * 0.05 - d * 0.005, c + g * 0.068 + d * 0.045, c + g * 0.072 + d * 0.088 - UP * 0.008, c + g * 0.066 + d * (h - 0.075) - UP * 0.032, c + g * 0.052 + d * (h - 0.05) - UP * 0.072]
+            V, F = outward(tube(Q, [0.0255, 0.0275, 0.0275, 0.026, 0.0215], seg=14, per=5)); L2 = spline(Q, n=30); j = ((V[:, None] - L2[None]) ** 2).sum(2).argmin(1); b.add(f"finger{t}{i}", (V, F), None, "arm" + t, tint=lit(V, L2[j], 0.027, (WHITE, WHITE2, WHITE3)), fuse=False, surface="shell")
 
 
-def arms(k):
-    pts = [SHOULDER, ELBOW, WRIST]
-    banded(k, "arm", pts, ARM_R, (0.4, 0.62, 0.78), "arm{s}")
-    d = unit(*(WRIST - ELBOW))
-    cc = WRIST + d * 0.02
-    # the dark hand in the cuff
-    k.add("hand", ell(cc + d * 0.01, (0.085, 0.085, 0.085)), HAND, "arm{s}", mirror=True, surface="skin")
-    # the cuff: a thick gold ring round the wrist, open toward the fingers
-    prof = [(0.092, -0.06), (0.128, -0.06), (0.142, -0.04), (0.145, 0.0), (0.142, 0.04), (0.13, 0.062),
-            (0.096, 0.062), (0.092, 0.0), (0.092, -0.06)]
-    k.add("cuff", lathe(cc, d, prof, seg=48), GOLD, "arm{s}", fuse=False, mirror=True, surface="metal")
-    # three short fat pale fingers out of it, curled in toward the palm (the body's side) like hooks
-    ex = np.array([1.0, 0, 0])
-    ex = ex - d * (ex @ d); ex /= np.linalg.norm(ex)
-    q = np.cross(d, ex); q /= np.linalg.norm(q)
-    for i, (o, lo) in enumerate([(0.045, -0.05), (0.055, 0.0), (0.045, 0.05)]):
-        B = cc + d * 0.03 + ex * o + q * lo
-        P1 = B + d * 0.06 + ex * 0.005
-        T = P1 + d * 0.03 - ex * 0.05
-        k.add(f"finger{i}", outward(tube([B, P1, T], [0.042, 0.041, 0.036])), FINGER, "arm{s}",
-              fuse=False, mirror=True, surface="skin")
-
-
-def domes(k):
-    prof = [(0, -0.05), (0.15, -0.05), (0.178, -0.032), (0.19, 0.0), (0.18, 0.03), (0.155, 0.05), (0.09, 0.066),
-            (0, 0.072)]
-    k.add("dome", lathe(DOME_C, DOME_D, prof, seg=56), GOLD, "arm{s}", fuse=False, mirror=True, surface="metal")
-
-
-def legs(k):
-    banded(k, "leg", [HIP, KNEE, ANKLE], LEG_R, (0.45,), "leg{s}", width=0.04)
-
-
-RECT = polygon([(-1, -1), (1, -1), (1, 1), (-1, 1)])
-
-
-def bar(k, c, n, half, up=(0, 0, 1)):
-    k.decal(c, n, half, INK, up=up, eps=0.004, outline=RECT, rings=8, segs=64, mirror=True)
-
-
-def marks(k):
-    """The black hooked marks on the trunk: a hook painted low on the belly each side (the arms stand in front of it,
-    so a patch cast there lands on them), patches behind the shoulders and across the back."""
-    def belly_hook(P):
-        ph = np.arctan2(np.abs(P[:, 0]), -(P[:, 1] - TRUNK_C[1]))
-        z = P[:, 2]
-        h = np.where(np.abs(ph - 0.92) < 0.3, np.abs(z - 0.41) - 0.016, 1.0)
-        v = np.where((z < 0.42) & (z > 0.34), np.abs(ph - 0.64) - 0.07, 1.0)
-        return np.maximum(inside(h, 0.003), inside(v, 0.003))
-    k.paint(belly_hook, INK, on=["trunk", "hips"])
-    for z, phi_deg, hook in ((0.72, 112, 1),):
-        a = math.asin((z - TRUNK_C[2]) / TRUNK_R[2])
-        phi = math.radians(phi_deg)
-        p, n = tsurf(a, phi), tnormal(a, phi)
-        bar(k, p, n, (0.06, 0.017))
-        e_side = np.cross((0, 0, 1.0), n); e_side /= np.linalg.norm(e_side)
-        hp = p + e_side * 0.05 * hook + np.array([0, 0, -0.03])
-        bar(k, hp, n, (0.017, 0.04))
-    # one across the back at the waist
-    a = math.asin((0.42 - TRUNK_C[2]) / TRUNK_R[2])
-    for phi_deg in (150,):
-        phi = math.radians(phi_deg)
-        bar(k, tsurf(a, phi), tnormal(a, phi), (0.05, 0.017))
-
-
-# --- the gems, which are the eyes -------------------------------------------------------------------------------------
-def gem_look(col):
-    c0 = srgb(col)
-    rim = c0 * 0.45
-    hi = np.array([1.0, 1.0, 1.0]) * 0.92
-    def look(u, v):
-        c = np.tile(c0, (len(u), 1))
-        rr = u * u + v * v
-        c[rr > 0.84 ** 2] = rim
-        c[(u + 0.22) ** 2 + (v - 0.3) ** 2 < 0.24 ** 2] = hi
-        return c
-    return look
-
-
-def gems(k, state):
-    for z, col in zip(GEM_Z, GEMS):
-        a, phi = front_at(GEM_X, z)
-        p, n = tsurf(a, phi), tnormal(a, phi)
-        c0 = srgb(col)
-        look = eye_look(state, gem_look(col), c0 * 0.55, c0 * 0.18, line=0.18)
-        k.decal(p + n * 0.006, n, (GEM_HALF, GEM_HALF), look, eps=0.005, rings=20, segs=56, mirror=True)
+def regigigas(src, out):
+    k = Kit(src, coat="shell"); b = Bird(k)
+    add_trunk(b); tree = b.skin(0.0072, 5); spots = add_front(b, tree); add_shoulders(b); add_arms(b)
+    b.build(voxel=0.0072, smooth=5, band=0.004, wband=0.03)
+    def gems(state):
+        dim = state in ("Shut", "Squeeze", "Smile")
+        for i, (p, n, c) in enumerate(spots):
+            x = unit(*np.cross((0, 0, 1.0), n)); y = np.cross(n, x); V, F = _ico(3); P = p + n * 0.004 + np.outer(V[:, 0], x) * 0.0345 + np.outer(V[:, 1], y) * 0.0345 + np.outer(V[:, 2], n) * 0.026; t = V @ unit(-0.2, 0.75, 0.6)
+            C = np.tile(srgb(c[2]), (len(V), 1)) * (1 + 0.25 * t[:, None]) if dim else ramp((t + 1) / 2, [(0.1, c[2]), (0.45, c[0]), (0.95, c[1])]); b.add(f"gem{i}", outward((P, F)), None, "body", tint=C, fuse=False, surface="shell")
+            q = lambda u, v, w: p + x * u + y * v + n * w
+            if dim:                                                                                    # a dark line over the dimmed stone
+                s = {"Shut": [(-0.026, 0.002), (0, -0.009), (0.026, 0.002)], "Smile": [(-0.026, -0.006), (0, 0.006), (0.026, -0.006)], "Squeeze": [(-0.026, 0.008), (0.0, -0.001), (0.026, 0.008)]}[state]
+                b.add(f"line{i}", outward(tube([q(u, v, 0.004 + 0.027 * math.sqrt(max(1 - (u * u + v * v) / 0.0345 ** 2, 0.05))) for u, v in s], [0.003, 0.0052, 0.003], seg=8, per=5)), INK, "body", fuse=False)
+            else:
+                b.add(f"glint{i}", ell(q(-0.005, 0.006, 0.0225), (0.0125, 0.0125, 0.0125), sub=2), "#F4F6F6", "body", fuse=False)
+                if state == "Fierce":
+                    sg = 1 if p[0] > 0 else -1; b.add(f"brow{i}", outward(tube([q(-0.032 * sg, 0.006, 0.017), q(0, 0.021, 0.024), q(0.032 * sg, 0.034, 0.008)], [0.004, 0.0072, 0.004], seg=8, per=5)), INK, "body", fuse=False)
+    states(b, gems)
+    k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    k = Kit(src, coat="shell")
-    trunk(k)
-    plate(k)
-    moss(k)
-    arms(k)
-    domes(k)
-    legs(k)
-    marks(k)
-    k.build(voxel=0.008, band=0.004)
-    k.eye_states(lambda state: gems(k, state))
-    k.export(out)
+    regigigas(*args())

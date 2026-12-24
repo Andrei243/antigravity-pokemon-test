@@ -1,207 +1,73 @@
 # Togekiss sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/togekiss.py -- <the export's Togekiss.glb> <out.glb>
 #
-# Grown from togetic.py (and so from togepi.py): its white, its red and blue, its crown_point(), its mark() and its way
-# of making the eyes and the mouth, its wings' grooves. From the references: a glider of a body, an egg lying level,
-# the head the front of it with no neck between, the body tapering back to a small fan of tail feathers; the wings are
-# the body's own sides, wide, flat and swept back to rounded points (held here with their tips raised and the span
-# shorter than the pictures', so the body is not drawn small), each with a grey groove of an oval on its top; the crown
-# three broad points sweeping back, the one on its right tipped in blue, the middle white, the one on its left tipped in
-# red; small black eyes with a glint and a small open happy mouth; small solid red and blue triangles on the belly (not
-# hollow, as Togepi's and Togetic's are); two small white feet under the belly.
+# From the references: a white glider, its head and body one smooth pear with no neck, and its wings the body's own sides
+# drawn out long and round, a feathered lobe curled on each in a grey line; three broad points swept back off its head,
+# blue on its left, white in the middle, red on its right; small tall black eyes and a happy open mouth; a few solid red
+# and blue triangles on its belly; two pairs of little white toes and three small feathers for a tail.
+# Its wings are carried in a V and trimmed a little against the drawing, or the body would be a speck in the game's cell;
+# it is yawed and banked, so that both cameras see a wing broad. Body and wings are one fused mass (mantyke.py's Ray).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, unit, eye_look, tri, polygon, args
+from mathutils import Vector
+from sculptkit import Kit, srgb, inside, smoothstep, unit, spline, outward, sibling, args
 
-src, out = args()
-k = Kit(src, coat="fur")
+fi, my, re = sibling("finneon"), sibling("mantyke"), sibling("regigigas")
+Swim, pad, loft, ramp, cutout, eyes_of, so, build_worn, mark, Ray, View = fi.Swim, fi.pad, fi.loft, fi.ramp, fi.cutout, fi.eyes_of, fi.so, fi.build_worn, my.mark, my.Ray, re.View
 
-# --- the line's colours (togepi.py's) ----------------------------------------------------------------------------------
-WHITE, CREAM, RED, BLUE = "#F7F6F1", "#F6EBA6", "#E4463C", "#3E9BE6"
-INKH, MOUTHH, TONGUEH = "#17151C", "#A42C3C", "#F2879A"
-GROOVE = "#C9CDD6"                            # the wings' grooves (togetic.py's)
+WHITE, WHITE2, WHITE3, BLUE, BLUE2, RED, RED2, LINE, INK, MAW, TONGUE = "#BFCBD0", "#D3DEE0", "#97A8B2", "#3E94D2", "#5FB4EC", "#DE4434", "#F0685A", "#7C8C98", "#10141C", "#8A343A", "#E07A78"
 
-# --- the frame ---------------------------------------------------------------------------------------------------------
-BODY_C = np.array([0.0, 0.02, 0.172])         # the level egg (the body bone is at 0, 0, 0.159)
-BODY_R = np.array([0.122, 0.178, 0.112])
-HEAD_C = np.array([0.0, -0.088, 0.218])        # the head, the egg's front (the head bone is at 0, -0.14, 0.199)
-HEAD_R = np.array([0.112, 0.1, 0.098])
-WING_C, WING_R = np.array([0.2, 0.09, 0.195]), np.array([0.15, 0.24, 0.044])
-WING_DIHEDRAL, WING_SWEEP = 18, 18            # degrees: the tips raised and swept back
-FOOT_C, FOOT_R = np.array([0.045, -0.02, 0.06]), np.array([0.026, 0.034, 0.03])
+C = np.array([0, 0, 0.19])
+ROWS = [(-0.236, 0.262, 0.011, 0.011), (-0.227, 0.261, 0.045, 0.049), (-0.196, 0.257, 0.077, 0.084), (-0.14, 0.24, 0.112, 0.121), (-0.04, 0.203, 0.134, 0.15), (0.065, 0.19, 0.131, 0.149), (0.135, 0.185, 0.106, 0.118), (0.182, 0.178, 0.074, 0.082), (0.21, 0.169, 0.036, 0.042), (0.221, 0.166, 0.01, 0.01)]
+WINGS = Ray([(0.05, -0.07, 0.12, 0.262, 0.05, 0.0), (0.135, -0.068, 0.132, 0.272, 0.034, 0.03), (0.2, -0.068, 0.148, 0.295, 0.0275, 0.08), (0.27, -0.05, 0.158, 0.324, 0.0235, 0.105), (0.34, -0.016, 0.152, 0.35, 0.02, 0.1), (0.405, 0.028, 0.136, 0.37, 0.0175, 0.075), (0.455, 0.07, 0.126, 0.382, 0.0145, 0.038), (0.474, 0.092, 0.12, 0.386, 0.0075, 0.008)], thin=0.4)
+SIDE = View(60, 0.0018, 215, 270, 0.19, (0, 0, 0.19))
+TRI = [([(188, 300), (174, 315), (202, 319)], RED), ([(210, 322), (236, 320), (222, 335)], BLUE), ([(252, 333), (274, 328), (253, 345)], BLUE)]
+FRONT = View(0, 0.0018, 0, 270, 0.19, (0, 0, 0.19))
+CURL = [(0.392, 0.128), (0.365, 0.075), (0.315, 0.043), (0.255, 0.046), (0.212, 0.08), (0.206, 0.112), (0.226, 0.13), (0.265, 0.122), (0.302, 0.098), (0.314, 0.072)]
 
 
-def taper_back(V):
-    """The body's egg, fullest toward the front and narrowing toward the tail."""
-    V = V.copy()
-    s = 1 - 0.3 * np.clip(V[:, 1], 0, 1) ** 1.5
-    V[:, 0] *= s; V[:, 2] *= s
-    return V
+def add_marks(b, tree):
+    # the curl on both faces of each wing, drawn in plan and cast from above and from below
+    for s in (1, -1):
+        for way in (1, -1):
+            def at(u, v, l, way=way):
+                R = []
+                for x, y, h in zip(np.ravel(u), np.ravel(v), np.ravel(l)):
+                    q = tree.ray_cast(Vector((x, y, WINGS.mid(x) + 0.2 * way)), Vector((0, 0, -way))); R.append(np.array(q[0]) + np.array(q[1]) * h if q[0] is not None else np.array([x, y, WINGS.mid(x)]))
+                return np.array(R)
+            b.add(f"curl{s}{way}", cutout(at, so.stroke([(x * s, y) for x, y in CURL], 0.0058), 0.002, 0.0055, 0.013), LINE, "wing" + ("R" if s > 0 else "L"), fuse=False, surface="skin")
+    f = so.Face(tree, (0, -0.236, 0.243), (0, -1, 0.02)); M = [tuple(p[:2]) for p in spline([(-0.032, 0.014, 0), (-0.016, 0.0105, 0), (0, 0.0095, 0), (0.016, 0.0105, 0), (0.032, 0.014, 0)], per=4)] + [tuple(p[:2]) for p in spline([(0.0305, 0.0, 0), (0.0215, -0.016, 0), (0.0075, -0.0245, 0), (-0.0075, -0.0245, 0), (-0.0215, -0.016, 0), (-0.0305, 0.0, 0)], per=4)]
+    mark(b, "mouth", f, [(u * 1.09, (v + 0.004) * 1.11 - 0.004) for u, v in M], INK, "head", 0.002, 0.012); mark(b, "maw", f, M, MAW, "head", 0.0036, 0.012); mark(b, "tongue", f, [(u * 0.96, v * 0.96 - 0.0004) for u, v in so.clip(M, -0.003, 0.0)], TONGUE, "head", 0.0052, 0.012)
 
 
-def wing_shape(V):
-    """A wing in its own frame: the leading edge straight, the chord and the thickness narrowing to a rounded point
-    at the tip (+x)."""
-    V = V.copy()
-    t = np.clip((V[:, 0] + 1) / 2, 0, 1)
-    w = 1 - 0.76 * t ** 1.1
-    V[:, 1] = (V[:, 1] + 1) * w - 1
-    V[:, 2] *= 1 - 0.45 * t
-    return V
+def togekiss(src, out):
+    k = Kit(src, coat="fur"); b = Swim(k, C, yaw=13, pitch=-6, roll=5)
+    b.add("pear", loft(ROWS, seg=32), WHITE, "body"); b.add("wing", WINGS.wing(), WHITE, "wing{s}", mirror=True)
+    b.paint(lambda P: 0.75 * smoothstep(0.17, 0.3, P[:, 2]), WHITE2); b.paint(lambda P: 0.65 * smoothstep(0.15, 0.06, P[:, 2]), WHITE3)
+    for t, c in TRI:
+        b.paint(SIDE.field(t, (1, -1), soft=1.2), c, on=["pear"])
+    b.paint(FRONT.field([(-14, 297), (14, 297), (0, 314)], soft=1.2), BLUE, on=["pear"])
+    tree = b.skin(0.0052, 6); add_marks(b, tree)
+    # the crown: three broad points swept back
+    for name, a, e, w, t, face, tones, h in (("red", (-0.05, -0.17, 0.318), (-0.128, 0.0, 0.4), 0.037, 0.0175, (-0.62, -0.3, 0.72), [(0, WHITE2), (0.26, WHITE), (0.27, RED), (0.6, RED2), (1, RED)], (-0.01, 0.0, 0.02)), ("blue", (0.05, -0.17, 0.318), (0.128, 0.0, 0.4), 0.037, 0.0175, (0.62, -0.3, 0.72), [(0, WHITE2), (0.26, WHITE), (0.27, BLUE), (0.6, BLUE2), (1, BLUE)], (0.01, 0.0, 0.02)),
+                                             ("white", (0, -0.19, 0.318), (0.006, 0.012, 0.448), 0.043, 0.02, (0.35, -0.5, 0.79), [(0, WHITE), (0.5, WHITE2), (1, WHITE2)], (0, -0.004, 0.026))):
+        s, u = pad(a, e, w, t, face, most=0.5, bend=h, sub=40, seg=22); d = np.array(e) - np.array(a); V = s[0].copy(); m = np.array(a) + np.outer(u, d) + np.outer(np.sin(np.pi * u), h); V = m + (V - m) * (1 - 0.62 * smoothstep(0.6, 1.0, u))[:, None]       # its end drawn to a point
+        b.add("crown" + name, (V, s[1]), None, "head", tint=ramp(u, tones), fuse=False, surface="skin")
+    # three small feathers for a tail, and the toes
+    for i, (e, w) in enumerate((((0.0, 0.322, 0.19), 0.0235), ((0.052, 0.294, 0.146), 0.021), ((-0.052, 0.294, 0.146), 0.021))):
+        s, u = pad((e[0] * 0.3, 0.19, 0.165), e, w, 0.0125, (0.45, -0.3, 0.85), most=0.62, sub=20, seg=14); b.add(f"tail{i}", s, None, "tail", tint=ramp(u, [(0, WHITE), (1, WHITE2)]), fuse=False, surface="skin")
+    for s, t in ((1, "R"), (-1, "L")):
+        for i, x in enumerate((0.028, 0.058)):
+            q, u = pad((0.043 * s, 0.028, 0.092), (x * s, 0.006, 0.022), 0.0185, 0.0165, (0, -1, 0.2), most=0.6, sub=18, seg=14); b.add(f"toe{t}{i}", q, None, "leg" + t, tint=ramp(u, [(0, WHITE3), (0.5, WHITE), (1, WHITE2)]), fuse=False, surface="skin")
+    def weigh(P, W, bi):
+        q = b.back(P); a = np.abs(q[:, 0]); f = 0.75 * smoothstep(0.12, 0.23, a); h = smoothstep(-0.07, -0.14, q[:, 1]) * (1 - f); t = 0.4 * smoothstep(0.12, 0.2, q[:, 1]) * (1 - f); W[:] = 0
+        W[:, bi["wingR"]], W[:, bi["wingL"]], W[:, bi["head"]], W[:, bi["tail"]], W[:, bi["body"]] = f * (q[:, 0] > 0), f * (q[:, 0] <= 0), h, t, 1 - f - h - t
+        return W
+    k.weigh = weigh; build_worn(b, ("curl", "mouth", "maw", "tongue"), voxel=0.0052, smooth=6, band=0.004)
+    eyes_of(b, tree, (0.066, -0.205, 0.282), (0.66, -0.74, 0.12), (0.0165, 0.0285), so.oval(1, 1), [(None, INK, None), (so.oval(0.42, 0.33, (-0.12, 0.45)), "#FFFFFF", None)], INK, brow=(0.3, 0.6), line=0.28, fine=0.011, rim=1.0, base=0.001)
+    k.export(out)
 
 
-def on_ell(c, r, az, el, lift=0.0):
-    """The point of an ellipsoid at azimuth az (0 the front, -Y; + toward +X) and elevation el, in degrees, and its
-    outward normal there."""
-    a, e = math.radians(az), math.radians(el)
-    d = np.array([math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)])
-    s = 1 / math.sqrt(((d / r) ** 2).sum())
-    p = np.array(c) + d * s
-    n = (p - c) / np.array(r) ** 2
-    n /= np.linalg.norm(n)
-    return p + n * lift, n
-
-
-def crown_point(k, name, base, d, length, r0, color, bone, tip=0.2):
-    """A broad blunt point of the crown, from inside the head out along d: a cone with a rounded tip."""
-    d = unit(*d)
-    pts = [base - d * r0 * 0.6, base + d * length * 0.35, base + d * length * 0.75, base + d * length]
-    k.add(name, tube(pts, [r0, r0 * 0.78, r0 * (0.25 + tip), r0 * tip]), color, bone)
-
-
-def rounded(corners, r=0.18, n=5):
-    """A polygon's corners in u, v rounded off by arcs of radius r (in the unit square's measure)."""
-    P = np.array(corners, float)
-    out = []
-    m = len(P)
-    for i in range(m):
-        a, b, c = P[i - 1], P[i], P[(i + 1) % m]
-        da, dc = unit(*(a - b), 0)[:2], unit(*(c - b), 0)[:2]
-        half = math.acos(np.clip(np.dot(da, dc), -1, 1)) / 2
-        t = r / math.tan(half)
-        p0, p1 = b + da * t, b + dc * t
-        bis = unit(*(da + dc), 0)[:2]
-        centre = b + bis * (r / math.sin(half))
-        a0 = math.atan2(*(p0 - centre)[::-1]); a1 = math.atan2(*(p1 - centre)[::-1])
-        da_ = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
-        for j in range(n + 1):
-            th = a0 + da_ * j / n
-            out.append(centre + r * np.array([math.cos(th), math.sin(th)]))
-    return out
-
-
-TRIANGLE = [(-0.95, 0.62), (0.95, 0.62), (0.0, -0.95)]          # pointing down
-QUAD = [(0.0, 0.95), (0.8, 0.0), (0.0, -0.95), (-0.8, 0.0)]     # a rhombus
-
-
-def turned(pts, roll):
-    a = math.radians(roll)
-    return [(x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)) for x, y in pts]
-
-
-def mark(k, at, n, size, shape, roll, color, hollow=True, hole=0.32, up=(0, 0, 1)):
-    """A mark of the line: a rounded triangle or rhombus of colour, hollow (a white one over its middle, laid higher)
-    or solid; size is its half size, roll its turn in degrees."""
-    outline = rounded(turned(shape, roll), 0.2)
-    k.decal(at, n, (size, size), color, eps=0.003, outline=polygon(outline), rings=10, segs=90, up=up)
-    if hollow:
-        inner = rounded(turned([(x * hole, y * hole) for x, y in shape], roll), 0.07)
-        k.decal(at, n, (size, size), WHITE, eps=0.0042, outline=polygon(inner), rings=8, segs=90, up=up)
-
-
-# --- the body: one level egg, the head its front -----------------------------------------------------------------------
-k.add("body", ell(BODY_C, BODY_R, deform=taper_back), WHITE, "body")
-k.add("head", ell(HEAD_C, HEAD_R), WHITE, "head")
-
-# The wings: the body's own sides, flat, swept back, their tips raised
-k.add("wing", ell(WING_C, WING_R, rot=(0, -WING_DIHEDRAL, WING_SWEEP), deform=wing_shape, sub=5), WHITE, "wing{s}",
-      mirror=True)
-
-# Two small feet under the belly
-k.add("foot", ell(FOOT_C, FOOT_R), WHITE, "leg{s}", mirror=True)
-
-# The crown: three broad points sweeping back, red-tipped on the left (-X), white in the middle, blue on the right
-CROWN = [(-58, 58, 0.172, 0.054, RED), (0, 74, 0.115, 0.054, None), (58, 58, 0.178, 0.054, BLUE)]
-tips = []
-for i, (az, el, ln, r0, col) in enumerate(CROWN):
-    p, nn = on_ell(HEAD_C, HEAD_R, az, el)
-    a, e = math.radians(az), math.radians(el)
-    d = unit(math.sin(a) * 0.55, 0.85, 0.55)
-    base = p - nn * 0.012
-    crown_point(k, f"crown{i}", base, d, ln, r0, WHITE, "head")
-    if col:
-        tips.append((base, d, ln, col))
-for base, d, ln, col in tips:
-    def tip(P, base=base, d=d, ln=ln):
-        q = P - base
-        t = q @ d
-        perp = np.linalg.norm(q - np.outer(t, d), axis=1)
-        return inside(ln * 0.6 - t, 0.0022) * inside(perp - 0.045, 0.002)
-    k.paint(tip, col)
-
-# The tail: a small fan of feathers behind and under, turned out to the right so that it shows from the front
-# three-quarter and from behind
-for i, (sx, dz, ln) in enumerate(((-0.6, -0.1, 0.075), (-0.2, -0.05, 0.085), (0.2, -0.05, 0.085), (0.6, -0.1, 0.075))):
-    root = np.array([sx * 0.03, 0.17, 0.13])
-    d = unit(sx * 0.6 + 0.25, 1.0, -0.35 + dz)
-    pts = [root, root + d * ln * 0.5, root + d * ln]
-    k.add(f"tail{i}", blade(pts, [0.016, 0.018, 0.006], unit(0.3, 0, 1), 0.35), WHITE, "tail", fuse=False)
-
-# --- the marks on the belly: small solid triangles of red and blue -----------------------------------------------------
-MARKS = [(-26, -12, 0.024, TRIANGLE, 180, RED), (10, -16, 0.024, TRIANGLE, 0, BLUE), (-10, -34, 0.024, TRIANGLE, 0, RED),
-         (30, -30, 0.024, TRIANGLE, 180, BLUE)]
-for az, el, size, shape, roll, col in MARKS:
-    p, nn = on_ell(BODY_C, BODY_R, az, el)
-    mark(k, p, nn, size, shape, roll, col, hollow=False)
-
-# The grooves on the wings' tops: a grey oval with a white one laid over its middle
-for s in (1, -1):
-    a = math.radians(WING_DIHEDRAL)
-    n = np.array([-s * math.sin(a), 0.0, math.cos(a)])
-    c = np.array([s * 0.24, 0.02, 0.27])
-    k.decal(c, n, (0.07, 0.055), GROOVE, eps=0.003, up=(s * 0.35, -1, 0), rings=12, segs=72)
-    k.decal(c, n, (0.06, 0.045), WHITE, eps=0.0042, up=(s * 0.35, -1, 0), rings=12, segs=72)
-
-# --- the mouth (togepi.py's) -------------------------------------------------------------------------------------------
-INK, MOUTH, TONGUE, LID = srgb(INKH), srgb(MOUTHH), srgb(TONGUEH), srgb(WHITE)
-MOUTH_AT, MOUTH_HALF = (0.0, -0.185, 0.198), (0.02, 0.015)
-
-
-def mouth(u, v):
-    c = np.tile(MOUTH, (len(u), 1))
-    c[(u / 0.6) ** 2 + ((v + 0.8) / 0.55) ** 2 < 1] = TONGUE
-    return c
-
-
-def mouth_shape(th):
-    s = math.sin(th)
-    return min(1.0, 0.3 / s) if s > 0 else 1.0
-
-
-def lay_mouth(k, at, n, half):
-    k.decal(at, n, half, mouth, eps=0.003, outline=mouth_shape, rings=16, segs=64)
-
-
-lay_mouth(k, MOUTH_AT, unit(0, -1, -0.1), MOUTH_HALF)
-
-k.build(voxel=0.0055, smooth=4, band=0.006)
-
-
-# --- the eyes (togepi.py's) --------------------------------------------------------------------------------------------
-def eye(u, v):
-    c = np.tile(INK, (len(u), 1))
-    c[((u - 0.1) / 0.42) ** 2 + ((v - 0.42) / 0.3) ** 2 < 1] = (1, 1, 1)
-    return c
-
-
-EYE_AT, EYE_HALF = np.array([0.045, -0.172, 0.24]), (0.0115, 0.0165)
-
-
-def eyes(state):
-    k.decal(EYE_AT, unit(0.45, -0.88, 0.1), EYE_HALF, eye_look(state, eye, LID, INK, line=0.22), eps=0.004,
-            rings=20, segs=56, mirror=True)
-
-
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    togekiss(*args())
