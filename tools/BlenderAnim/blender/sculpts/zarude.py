@@ -17,7 +17,8 @@ def lock(b, name, L, R, d, bone, colour=BLACK, shade=BLACKDK, flat=0.6, surface=
     P = [at(x, y, e) for (x, y), e in zip(L, d if hasattr(d, "__len__") else [d] * len(L))]; sibling("hydreigon").B = B; V, F = outward(squash(tube(P, [r * Q for r in R], seg=16, per=7), P, flat)); S = np.array(C.spline(P, per=14)); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = V - S[i]; o = o / np.maximum(1e-9, np.linalg.norm(o, axis=1))[:, None]; c = srgb(colour) + (srgb(shade) - srgb(colour)) * smoothstep(0.2, -0.9, o @ unit(*(N * 0.5 + UP * 0.8)))[:, None]; b.add(name, (V, F), None, bone, tint=c, fuse=False, surface=surface)
 
 
-def zarude(src, out):
+def zarude(src, out, own=None):
+    """own(A, b): a form's pieces, laid just before the body is built (Dada's cloak)."""
     k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=BLACK: b.add(n, s, c, bone)
     # the lean trunk
     A("trunk", tube([at(318, 262, 0.0), at(294, 300, 0.0), at(276, 348, -0.01), at(268, 392, -0.02), at(270, 420, -0.02)], [54 * Q, 62 * Q, 48 * Q, 43 * Q, 46 * Q], seg=30, per=9)); A("nape", tube([at(312, 262, 0.0), at(344, 256, 0.04)], [46 * Q, 40 * Q], seg=24))
@@ -66,6 +67,7 @@ def zarude(src, out):
     b.paint(poly([(350, 284), (366, 283), (384, 288), (400, 290), (394, 300), (374, 300), (356, 294)], 0.06, 1.2), "#7A2430", on=["snout", "jaw", "skull"])
     for i, (x, y, L, d) in enumerate(((358, 284, 10, 0.118), (371, 286, 7, 0.132), (381, 288, 7, 0.137), (391, 289, 10, 0.13), (364, 298, -8, 0.122), (386, 301, -8, 0.128))):
         blade(b, f"fang{i}", at(x, y, d), at(x, y + L, d + 0.004), 3.6 * Q, 3.2 * Q, E, "head", WHITE)
+    if own: own(A, b)
     ob = b.build(voxel=0.0054, smooth=4, band=0.004, wband=0.03); C.share(ob, "tail", "body", 0.6)
     for t in ("armR", "armL", "legR", "legL"):
         C.share(ob, t, "body", 0.85)
