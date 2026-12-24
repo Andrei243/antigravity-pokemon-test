@@ -1,165 +1,61 @@
-# Cherrim (Overcast Form) sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Cherrim (No. 421, the Overcast Form) sculpted again from nothing on the skeleton and clips of the game's own export of
+# it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/cherrim.py -- <the export's Cherrim.glb> <out.glb>
-# Cherubi grown: the closed bud against the clouds. Two big dark purple petals folded down round a small pink body like a
-# cloak, the outer one overlapping the inner along a seam that runs from under the sepals down and out to the hem; the
-# hem flaring a little; a green five-pointed sepal cap on top, its front point hanging down the bud's front, the sides
-# straight out; Cherubi's stem grown into a rose-pink comma curled over the top; the pink body peeking out under the
-# hem with its eyes, on two tiny feet.
+# From its two pictures: a flower that has shut itself up for the rain. A purple bell of two petals lapped one over the
+# other, its hem swung out like a skirt; a star of green sepals for a cap, a fat pink hook of a stalk; and under the hem
+# a little of the rose body, asleep. In the picture's pixels (512) on lugia.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, sheet, srgb, unit, eye_look, args
+from sculptkit import Kit, ell, tube, smoothstep, unit, outward, srgb, args, sibling
 
-src, out = args()
-k = Kit(src, coat="leaf")
-
-PURPLE, INNER, GREEN, PINK, FEET = "#7C5A98", "#694A86", "#3DA84A", "#DD6A82", "#CC5A72"
-PLUM, CRIMSON = "#6E1636", "#B02A50"
-
-
-def spline(pts, per=12):
-    p = np.array(pts, float)
-    e = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
-    o = []
-    for i in range(len(p) - 1):
-        p0, p1, p2, p3 = e[i], e[i + 1], e[i + 2], e[i + 3]
-        for j in range(per):
-            t = j / per
-            o.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
-                            + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
-    o.append(p[-1])
-    return np.array(o)
+L_ = sibling("latias"); U, C, D, g = L_.U, L_.C, L_.D, L_.g
+PURPLE, PURPLELT, PURPLEDK, INSIDE, GREEN, GREENLT, GREENDK, PINK, PINKLT, PINKDK, INK = "#84588C", "#A47AAA", "#5E3E68", "#4A3054", "#3AA850", "#6CCE74", "#257A3A", "#D87484", "#F0A2AC", "#A64E60", "#3C1C26"
+B = L_.Short(250, 502, 0.0021, 0.96); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
+PROF = [(166, 4), (170, 34), (182, 66), (204, 92), (236, 109), (274, 116), (316, 114), (352, 106), (384, 103), (412, 110), (436, 126), (456, 146), (470, 160)]    # the bell: a row of the picture, its half breadth
 
 
-# --- the bud's profile: (radius out from the axis, height), from the top under the sepals down to the flared hem ----
-PROF = spline([(0.0, 0.53), (0.07, 0.524), (0.13, 0.505), (0.172, 0.476), (0.198, 0.432), (0.212, 0.372),
-               (0.219, 0.3), (0.217, 0.232), (0.218, 0.172), (0.23, 0.122), (0.247, 0.086), (0.262, 0.064)], 16)
-SEG = np.linalg.norm(np.diff(PROF, axis=0), axis=1)
-ARC = np.concatenate([[0], np.cumsum(SEG)])
-TAN = np.gradient(PROF, axis=0); TAN /= np.linalg.norm(TAN, axis=1, keepdims=True)
-NRM = np.stack([-TAN[:, 1], TAN[:, 0]], axis=1)          # outward: away from the axis and up on the dome
-DEPTH = 0.93                                              # the bud a little shallower front to back
+def bell(a, v, off=0.0):
+    """A point of the bell: a the angle from the viewer's side toward the right, v from the crown (0) to the hem (1)."""
+    y, r = (np.interp(v * (len(PROF) - 1), range(len(PROF)), [p[i] for p in PROF]) for i in (0, 1)); fl = smoothstep(0.66, 1.0, v); s = np.sin(a); y = y - fl * (30 * s ** 2 + 3) - fl * 10 * smoothstep(0.55, 0.0, np.abs(np.angle(np.exp(1j * (a - 0.32))))); r = r * (1 - 0.13 * fl * (1 - s ** 2)) + off / Q; x = 250 + (y - 300) * 0.0
+    return at(0, 0, 0) + np.multiply.outer((x - 0) * Q + r * Q * s, E) * 1.0 + np.multiply.outer(r * Q * np.cos(a), N) - np.multiply.outer(y * Q, UP) if np.ndim(a) or np.ndim(v) else np.array(at(250, y, 0.0)) + E * r * Q * s + N * r * Q * np.cos(a)
 
 
-def prof(s, off=0.0):
-    """Radius and height at arc length s down the profile, pushed off along its outward normal."""
-    h = np.interp(s, ARC, PROF[:, 0]); z = np.interp(s, ARC, PROF[:, 1])
-    nh = np.interp(s, ARC, NRM[:, 0]); nz = np.interp(s, ARC, NRM[:, 1])
-    return h + off * nh, z + off * nz
+def grid(f, na, nv):
+    V = np.array([f(a, v) for v in np.linspace(0, 1, nv) for a in np.linspace(0, 2 * math.pi, na, endpoint=False)]); F = [[i * na + j, i * na + (j + 1) % na, (i + 1) * na + (j + 1) % na, (i + 1) * na + j] for i in range(nv - 1) for j in range(na)]; return V, F
 
 
-def s_at_height(z):
-    return np.interp(-z, -PROF[:, 1], ARC)
+def cherrim(src, out):
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=PINK: b.add(n, s, c, bone); J = lambda n, s, bone, c, m="leaf": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    # the body asleep under it, its feet
+    A("body", ell(at(250, 440, 0.0), (84 * Q, 82 * Q, 58 * Q), sub=5)); A("footL", tube([at(206, 474, 0.05), at(200, 494, 0.066)], [24 * Q, 12 * Q], seg=20), "legL"); A("footR", tube([at(290, 476, 0.03), at(296, 497, 0.044)], [25 * Q, 12 * Q], seg=20), "legR")
+    # the bell: its outside and its dark inside one closed skin; the second petal's edge lapped over the first
+    na, nv = 72, 40; Vo, F1 = grid(lambda a, v: bell(float(a), float(v)), na, nv); Vi, F2 = grid(lambda a, v: bell(float(a), float(v), -0.016), na, nv); n = len(Vo); F = list(F1) + [[n + i for i in f[::-1]] for f in F2]; F += [[(nv - 1) * na + j, (nv - 1) * na + (j + 1) % na, n + (nv - 1) * na + (j + 1) % na, n + (nv - 1) * na + j] for j in range(na)]; F += [list(range(na))[::-1], [n + j for j in range(na)]]
+    a = np.tile(np.linspace(0, 2 * math.pi, na, endpoint=False), nv); v = np.repeat(np.linspace(0, 1, nv), na); edge = lambda v_: 1.32 - 1.18 * smoothstep(0.2, 1.0, v_) ** 1.25; ang = np.angle(np.exp(1j * a)); two = ((ang > edge(v)) & (ang < math.pi + 1)) | (ang < -math.pi + 1.18 * smoothstep(0.2, 1.0, v) ** 1.25 + 0.3); c = np.where(two[:, None], srgb("#75497E"), srgb(PURPLE)); lt = np.exp(-((ang + 0.35) / 0.4) ** 2 - ((v - 0.36) / 0.13) ** 2)[:, None] * 0.6; c = c * (1 - lt) + srgb(PURPLELT) * lt; lo = (0.35 * smoothstep(0.62, 0.74, v) * smoothstep(0.94, 0.8, v))[:, None]; c = c * (1 - lo) + srgb(PURPLEDK) * lo; hm = (0.55 * smoothstep(0.86, 1.0, v))[:, None]; c = c * (1 - hm) + srgb(PURPLELT) * hm; bk = (0.3 * smoothstep(0.2, -0.8, np.cos(ang)))[:, None]; c = c * (1 - bk) + srgb(PURPLEDK) * bk
+    b.add("bell", outward((np.r_[Vo, Vi], F)), None, "body", tint=np.r_[c, np.tile(srgb(INSIDE), (n, 1))], fuse=False, surface="leaf")
+    for i, f in enumerate((lambda t: float(edge(t)), lambda t: float(math.pi + 1.18 * smoothstep(0.2, 1.0, t) ** 1.25 + 0.3))):
+        J(f"lap{i}", tube([bell(f(t), float(t), 0.0012) for t in np.linspace(0.24, 0.995, 26)], [0.0034] * 26, seg=8, per=1), "body", PURPLEDK)
+    J("hem", tube([bell(float(t), 1.0, -0.006) for t in np.linspace(0, 2 * math.pi, 73)], [0.0085] * 73, seg=10, per=1), "body", PURPLELT)
+    # the sepals: a star of five draped over the crown, their points lifted
+    TIPS = [(-0.12, 0.50), (1.25, 0.42), (2.45, 0.36), (3.75, 0.40), (5.0, 0.42)]
+    def reach(t):
+        best = 0.2
+        for c0, l in TIPS:
+            dd = abs(np.angle(np.exp(1j * (t - c0)))); best = max(best, 0.2 + (l - 0.2) * max(0.0, 1 - dd / 0.64) ** 1.15)
+        return best
+    def sep(t, s, off):
+        L = reach(float(t)); vv = s * L; lift = 0.02 * max(0.0, (s * L - 0.24) / 0.2) ** 1.6 * (L > 0.24); p = bell(float(t), float(vv), off + lift); return p + UP * lift * 0.9
+    na, nv = 90, 16; Vo, F1 = grid(lambda t, s: sep(t, s, 0.013), na, nv); Vi, F2 = grid(lambda t, s: sep(t, s, 0.001), na, nv); n = len(Vo); F = list(F1) + [[n + i for i in f[::-1]] for f in F2]; F += [[(nv - 1) * na + j, (nv - 1) * na + (j + 1) % na, n + (nv - 1) * na + (j + 1) % na, n + (nv - 1) * na + j] for j in range(na)]; F += [list(range(na))[::-1], [n + j for j in range(na)]]; s = np.repeat(np.linspace(0, 1, nv), na)[:, None]; c = srgb(GREEN) * (1 - 0.5 * s) + srgb(GREENLT) * 0.5 * s; b.add("sepals", outward((np.r_[Vo, Vi], F)), None, "sepals", tint=np.r_[c, np.tile(srgb(GREENDK), (n, 1))], fuse=False, surface="leaf")
+    for i, (c0, l) in enumerate(TIPS):
+        J(f"rib{i}", tube([sep(c0, x, 0.0136) for x in np.linspace(0.3, 0.92, 10)], [0.0022 * (1 - 0.7 * x) for x in np.linspace(0, 1, 10)], seg=8, per=1), "sepals", GREENDK)
+    # the stalk: a fat hook
+    A("stalk", tube([at(240, 204, 0.075), at(247, 172, 0.066), at(238, 138, 0.05), at(206, 122, 0.04), at(174, 138, 0.036), at(162, 168, 0.036)], [3 * Q, 13 * Q, 23 * Q, 32 * Q, 38 * Q, 37 * Q], seg=30, per=10), "sepals", PINK); A("stub", tube([at(244, 178, 0.03), at(246, 160, 0.05)], [16 * Q, 14 * Q], seg=18), "sepals", PINK)
+    X = lambda P: B.back(P)[0]; b.paint(lambda P: 0.7 * np.exp(-((X(P)[:, 0] - 160) / 13) ** 2 - ((X(P)[:, 1] - 148) / 10) ** 2) * (P @ N > 0.04), PINKLT, on=["stalk"]); b.paint(lambda P: 0.45 * smoothstep(172, 204, X(P)[:, 1]) * (X(P)[:, 1] < 260), PINKDK, on=["stalk"]); b.paint(lambda P: 0.35 * smoothstep(440, 498, X(P)[:, 1]), PINKDK, on=["body", "foot"])
+    b.build(voxel=0.0066, smooth=4, band=0.004, wband=0.03)
+    EYE = [(math.cos(t), 0.3 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 17)[:-1]]
+    look = lambda u, v: np.tile(srgb(INK), (len(u), 1))
+    L_.eyes(b, k, B, [(at(220, 477, 0.0), N * 0.96 - E * 0.2 - UP * 0.2), (at(268, 475, 0.0), N * 0.98 + E * 0.05 - UP * 0.2)], (0.024, 0.0155), EYE, look, PINK, rimwide=1.02, cut=(0.12, 0.5), shut=1.0, lw=0.24); k.export(out)
 
 
-S0 = float(np.interp(0.035, PROF[:, 0], ARC))             # where the petals start, hidden under the sepals
-
-
-def hem(th):
-    """The hem's height round the bud: higher at the front, so the face shows under it."""
-    return 0.066 + 0.05 * np.clip(np.cos(th), 0, 1) ** 2
-
-
-def around(th, h, z):
-    return np.stack([np.sin(th) * h, -np.cos(th) * h * DEPTH, z], axis=-1)
-
-
-def petal(lo, hi, off):
-    """A petal: lo(f), hi(f) its angles at f (0 top, 1 hem) of its length; off how far out from the profile."""
-    def at(u, v):
-        f0 = v
-        th0 = lo(f0) + (hi(f0) - lo(f0)) * u
-        s1 = s_at_height(hem(th0))
-        s = S0 + (s1 - S0) * v
-        f = (s - S0) / (ARC[-1] - S0)
-        th = lo(f) + (hi(f) - lo(f)) * u
-        h, z = prof(s, off)
-        return around(th, h, z)
-    return sheet(at, 96, 40, 0.011)
-
-
-D = math.radians
-# The outer petal wraps from the back round the model's left and across the front; its edge runs from the top's front
-# down and out to the hem on the right. The inner petal shows to the right of that edge and is overlapped at the back.
-SEAM = lambda f: D(4) + D(52) * f ** 1.2
-k.add("petalA", petal(lambda f: SEAM(f) - D(236), SEAM, 0.016), PURPLE, "body", fuse=False)
-k.add("petalB", petal(lambda f: -D(30) + 0 * f, lambda f: D(205) + 0 * f, 0.0), INNER, "body", fuse=False)
-k.add("cap", ell((0, 0, 0.522), (0.06, 0.056, 0.022)), PURPLE, "body", fuse=False)
-
-# --- the sepals: a green star of five points laid over the bud's top -------------------------------------------------
-TIPS = [(0.0, 0.29, 0.0), (D(72), 0.235, D(10)), (-D(72), 0.235, D(10)), (D(144), 0.215, D(30)),
-        (-D(144), 0.215, D(30))]          # (angle, length along the surface, how far it lifts off when it leaves it)
-
-
-def sepal_at(u, v):
-    th = (u - 0.5) * 2 * math.pi
-    L = np.full_like(th, 0.11)
-    lift_at = np.full_like(th, 0.5)
-    alpha = np.zeros_like(th)
-    wsum = np.zeros_like(th)
-    for a, length, lift in TIPS:
-        d = np.angle(np.exp(1j * (th - a)))
-        w = np.clip(1 - np.abs(d) / D(36), 0, 1) ** 1.0
-        L = np.maximum(L, 0.11 + (length - 0.11) * w)
-        wf = np.clip(1 - np.abs(d) / D(36), 0, 1)
-        alpha += wf * lift
-        wsum += wf
-    alpha /= np.maximum(wsum, 1e-6)
-    # every point leaves the dome at its shoulder but the front one, which hangs down the bud's front
-    front = np.clip(1 - np.abs(np.angle(np.exp(1j * th))) / D(40), 0, 1) ** 0.6
-    lift_at = 0.15 + 0.4 * front
-    sig = (0.02 + 0.98 * v) * L
-    sl = np.minimum(sig, lift_at)
-    h, z = prof(sl, 0.03)
-    beyond = np.maximum(sig - lift_at, 0)
-    h = h + beyond * np.cos(alpha)
-    z = z + beyond * np.sin(alpha)
-    return around(th, h, z)
-
-
-k.add("sepals", sheet(sepal_at, 180, 26, 0.016), GREEN, "sepals", fuse=False)
-k.add("sepalheart", ell((0, 0, 0.545), (0.05, 0.047, 0.02)), GREEN, "sepals", fuse=False)
-
-# --- the curl: Cherubi's stem grown into a pink comma, its round head on the left, its tail hooked over to the right ---
-BALL = np.array([-0.11, 0.0, 0.565])
-def lift(pts):          # the curl drawn on the old, lower top: raised onto the bud's top and kept a little shorter
-    return [(x, y, 0.53 + (z - 0.48) * 0.9) for x, y, z in pts]
-
-
-BALL = np.array(lift([tuple(BALL)])[0])
-k.add("curlball", ell(BALL, (0.07, 0.062, 0.066)), PINK, "sepals", fuse=False)
-k.add("curl", tube(lift([(-0.11, 0.0, 0.57), (-0.085, 0.0, 0.615), (-0.04, 0.0, 0.638), (0.005, 0.0, 0.626),
-                         (0.038, 0.0, 0.592), (0.046, 0.0, 0.553), (0.034, 0.0, 0.518), (0.016, 0.0, 0.497)]),
-                   [0.062, 0.053, 0.044, 0.036, 0.029, 0.02, 0.012, 0.003], seg=24), PINK, "sepals", fuse=False)
-k.add("stem", tube(lift([(-0.02, 0.0, 0.48), (-0.06, 0.0, 0.5), (-0.1, 0.0, 0.53)]), [0.026, 0.03, 0.04]), PINK,
-      "sepals", fuse=False)
-
-# --- the pink body under the cloak, and its feet ---------------------------------------------------------------------
-FC = np.array([0, -0.055, 0.12])
-FR = np.array([0.15, 0.13, 0.11])
-k.add("face", ell(FC, FR), PINK, "body")
-k.add("foot", ell((0.065, -0.07, 0.03), (0.045, 0.055, 0.032)), FEET, "leg{s}", mirror=True)
-
-# Cherubi's eyes grown: dark plum with a crimson lower half and a glint, set apart, peeking out under the hem
-CP, CPL, CCR = srgb(PINK), srgb(PLUM), srgb(CRIMSON)
-
-
-def eye(u, v):
-    c = np.tile(CPL, (len(u), 1))
-    c[(u / 0.62) ** 2 + ((v + 0.25) / 0.55) ** 2 < 1] = CCR
-    c[((u - 0.2) / 0.34) ** 2 + ((v - 0.4) / 0.3) ** 2 < 1] = (1, 1, 1)
-    return c
-
-
-de = unit(0.42, -0.9, -0.08)
-E = FC + de / np.linalg.norm(de / FR)
-E = E + np.array([0, 0, -0.035])
-
-
-def eyes(state):
-    k.decal(E, de, (0.02, 0.026), eye_look(state, eye, CP, CPL), eps=0.004, rings=20, segs=56, mirror=True)
-
-
-k.build(voxel=0.006)
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    cherrim(*args())

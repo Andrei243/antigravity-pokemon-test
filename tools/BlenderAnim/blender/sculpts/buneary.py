@@ -1,98 +1,47 @@
-# Buneary sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Buneary (No. 427) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/buneary.py -- <the export's Buneary.glb> <out.glb>
+# From its two pictures: a rabbit in the middle of a skip. A head bigger than all the rest of it, one ear stood up and the
+# other rolled, each ending in a cloud of cream wool; small stiff arms held out, wool for a skirt, one foot down and the
+# other kicked up behind. In the picture's pixels (560) on lugia.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, unit, boxy, eye_look, polygon, args
+from sculptkit import Kit, ell, tube, smoothstep, unit, outward, srgb, args, sibling
 
-src, out = args()
-k = Kit(src, coat="fur")
-
-BROWN, CREAM, PINK, INK = "#A5674A", "#F3DE98", "#E8909E", "#1A1414"
-H = np.array([0, -0.01, 0.6])            # the head's centre
-HR = np.array([0.17, 0.15, 0.152])
+L_ = sibling("latias"); U, C, D, g = L_.U, L_.C, L_.D, L_.g
+BROWN, BROWNLT, BROWNDK, CREAM, CREAMDK, PINK, NOSE, INK = "#AA6248", "#C88466", "#7E4632", "#F6E6A4", "#D2B870", "#E896A4", "#E88A98", "#1C1514"
+B = L_.Short(272, 550, 0.0021, 0.95); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def puff(name, c, r, bone, n=8, tilt=0.0):
-    """A cloud of fleece: a core and fused balls round it, a few lower ones fuller."""
-    c = np.array(c, float)
-    k.add(name, ell(c, (r * 0.78, r * 0.74, r * 0.74)), CREAM, bone)
-    g = math.pi * (3 - math.sqrt(5))
-    for i in range(n):
-        z = 1 - 2 * (i + 0.5) / n
-        rr = math.sqrt(1 - z * z)
-        a = g * i + tilt
-        d = np.array([rr * math.cos(a), rr * math.sin(a), z * 0.8])
-        k.add(f"{name}{i}", ell(c + d * r * 0.48, (r * 0.5, r * 0.5, r * 0.48)), CREAM, bone)
+def buneary(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=BROWN: b.add(n, s, c, bone)
+    def cloud(n, c, r, R, m, bone, squash=1.0):
+        """A tuft of wool: m balls of the size R set out over a ball of the size r, on every side."""
+        c = np.array(c); A(n, ell(c, (r * Q, r * Q, r * squash * Q), sub=4), bone, CREAM)
+        for i in range(m):
+            z = 1 - 2 * (i + 0.5) / m; a = i * 2.39996; s = math.sqrt(1 - z * z); A(f"{n}{i}", ell(c + np.array((s * math.cos(a), s * math.sin(a), z * squash)) * r * Q, (R * Q, R * Q, R * Q), sub=3), bone, CREAM)
+    # the head, the ear that stands, the ear that is rolled
+    A("skull", ell(at(256, 342, 0.0), (80 * Q, 72 * Q, 58 * Q), sub=5), "head"); A("cheek", ell(at(228, 362, 0.05), (48 * Q, 40 * Q, 34 * Q), sub=5), "head")
+    A("ear", tube([at(244, 300, 0.0), at(241, 258, 0.0), at(246, 206, 0.0)], [25 * Q, 30 * Q, 34 * Q], seg=26, per=8), "earL"); cloud("puff", at(249, 164, 0.0), 30, 21, 13, "earL", 0.92)
+    roll = tube([at(270, 318, 0.02), at(290, 292, 0.05), at(324, 288, 0.066), at(346, 312, 0.07), at(342, 346, 0.07), at(312, 366, 0.062), at(290, 352, 0.05)], [16 * Q, 31 * Q, 36 * Q, 37 * Q, 36 * Q, 30 * Q, 14 * Q], seg=32, per=10); R0 = np.array(roll[0]); m = (0.45 * smoothstep(0.02, -0.05, R0 @ N) + 0.35 * smoothstep(330, 390, B.back(R0)[0][:, 1]))[:, None]; b.add("roll", outward(roll), None, "earR", tint=srgb(BROWN) * (1 - m) + srgb(BROWNDK) * m, fuse=False, surface="fur"); cloud("puffb", at(338, 326, 0.12), 25, 17, 13, "earR", 1.05)
+    # the slip of a body, the skirt of wool, the feet
+    A("chest", tube([at(262, 386, 0.0), at(268, 412, 0.0), at(278, 440, 0.0)], [25 * Q, 24 * Q, 32 * Q], seg=24, per=8)); A("armL", tube([at(262, 410, 0.01), at(226, 416, 0.03), at(192, 416, 0.044)], [15 * Q, 13.5 * Q, 15.5 * Q], seg=20, per=8), "armL"); A("armR", tube([at(276, 408, 0.0), at(308, 406, 0.004), at(338, 398, 0.008)], [15 * Q, 13.5 * Q, 14.5 * Q], seg=20, per=8), "armR")
+    cloud("wool", at(286, 460, 0.0), 40, 21, 22, "body", 0.72); A("legL", tube([at(290, 484, 0.02), at(293, 512, 0.026), at(292, 526, 0.034)], [26 * Q, 26 * Q, 25 * Q], seg=22, per=8), "legL", CREAM); A("legR", tube([at(312, 468, -0.03), at(344, 462, -0.05), at(362, 456, -0.056)], [24 * Q, 23 * Q, 26 * Q], seg=22, per=8), "legR", CREAM); A("scut", ell(at(286, 446, -0.1), (22 * Q, 22 * Q, 20 * Q), sub=4), "tail", CREAM)
+    X = lambda P: B.back(P)[0]; b.paint(lambda P: 0.5 * smoothstep(0.0, -0.1, P @ N), BROWNDK, on=["skull", "chest"]); b.paint(lambda P: 0.45 * np.exp(-((X(P)[:, 0] - 228) / 34) ** 2 - ((X(P)[:, 1] - 302) / 11) ** 2) * (P @ N > 0), BROWNLT, on=["skull"]); b.paint(lambda P: 0.55 * smoothstep(0.2, -0.9, (P - np.array(at(286, 460, 0.0))) @ UP / (52 * Q)), CREAMDK, on=["wool"])
+    from mathutils import Vector
+    tree = b.skin(0.0068, 4); hit = lambda x, y: np.array(tree.ray_cast(Vector(np.array(at(x, y, 0.0)) + N * 0.6), Vector(-N))[0])
+    J = lambda n, s, bone, c, m="fur": b.add(n, outward(s), c, bone, fuse=False, surface=m); J("lining", tube([hit(238, y) - N * 0.0045 for y in (290, 280, 268, 254, 240, 228, 218)], [6 * Q, 11 * Q, 14 * Q, 15 * Q, 14 * Q, 10 * Q, 4 * Q], seg=20, per=4), "earL", PINK, "skin"); J("nose", ell(hit(207, 359), (6 * Q, 4 * Q, 4.5 * Q), sub=4), "head", NOSE, "skin")
+    for i, (x, y) in enumerate(((193, 314), (251, 327))):
+        J(f"brow{i}", ell(hit(x, y) - N * 0.001, (6.5 * Q, 3 * Q, 5.5 * Q), sub=4), "head", CREAM)
+    Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at; Z.seams(k, tree, [[(207, 362), (207, 378), (212, 390), (226, 396)], [(207, 378), (200, 386), (194, 386)]], 0.0, "head", 0.0013); Z.seams(k, tree, [[(284, 516), (283, 536)], [(300, 516), (301, 536)]], 0.0, "legL", 0.0012)
+    ob = b.build(voxel=0.0068, smooth=4, band=0.004, wband=0.036)
+    for t in ("armL", "armR", "legL", "legR"):
+        C.share(ob, t, "body", 0.85)
+    a = np.linspace(0, 2 * math.pi, 17)[:-1]; EYE = [(math.cos(t), math.sin(t)) for t in a]
+    def look(u, v):
+        c = np.tile(srgb(INK), (len(u), 1)); c[np.hypot((u + 0.15) / 0.36, (v - 0.42) / 0.3) < 1] = 1.0; return c
+    L_.eyes(b, k, B, [(at(188, 349, 0.0), N * 0.8 - E * 0.6), (at(246, 361, 0.0), N * 0.98 - E * 0.05)], (0.0225, 0.0335), EYE, look, BROWN, rimwide=1.04, cut=(0.12, 0.5), shut=0.8, lw=0.2); k.export(out)
 
 
-# A round brown head on a small brown body
-k.add("head", ell(H, HR, deform=boxy(2.2)), BROWN, "head")
-k.add("torso", ell((0, 0.0, 0.39), (0.098, 0.082, 0.105)), BROWN, "body")
-k.add("neck", ell((0, -0.005, 0.46), (0.085, 0.075, 0.05)), BROWN, "body")
-
-# Short arms held straight out, a little down, rounded ends
-k.add("arm", tube([(0.07, -0.015, 0.415), (0.14, -0.025, 0.402), (0.19, -0.03, 0.39)], [0.04, 0.037, 0.036]),
-      BROWN, "arm{s}", mirror=True)
-k.add("hand", ell((0.198, -0.032, 0.388), (0.04, 0.037, 0.036)), BROWN, "arm{s}", mirror=True)
-
-# The cream fleece round its middle: a puffy skirt of fused balls over the hips, low over the legs
-k.add("fleececore", ell((0, 0.005, 0.255), (0.135, 0.12, 0.1)), CREAM, "body")
-for i in range(10):
-    a = 2 * math.pi * (i + 0.5) / 10
-    k.add(f"fleece{i}", ell((0.12 * math.sin(a), -0.105 * math.cos(a), 0.28 + 0.014 * math.cos(3 * a)),
-                            (0.066, 0.063, 0.06)), CREAM, "body")
-for i in range(9):
-    a = 2 * math.pi * i / 9
-    k.add(f"fleecelow{i}", ell((0.115 * math.sin(a), -0.1 * math.cos(a), 0.195), (0.062, 0.058, 0.055)), CREAM, "body")
-
-# Short cream legs and big feet below the fleece
-k.add("leg", tube([(0.072, 0.0, 0.19), (0.078, -0.005, 0.11), (0.08, -0.01, 0.06)], [0.058, 0.055, 0.052]), CREAM,
-      "leg{s}", mirror=True)
-k.add("foot", ell((0.082, -0.045, 0.038), (0.058, 0.085, 0.038)), CREAM, "leg{s}", mirror=True)
-
-# A cream puff of a tail behind
-puff("tail", (0, 0.17, 0.24), 0.075, "tail", n=7)
-
-# The standing ear on its right (+X): tall, flat front to back, a pink lining and a cream cloud at its tip
-k.add("ear", blade([(0.072, 0.0, 0.69), (0.09, 0.005, 0.8), (0.1, 0.012, 0.9)], [0.05, 0.054, 0.046], (0, 1, 0), 0.45),
-      BROWN, "earR")
-puff("eartuft", (0.106, 0.014, 0.955), 0.088, "earR", n=9)
-LENS = polygon([(0, 1), (0.6, 0.6), (1, 0.0), (0.7, -0.6), (0, -1), (-0.7, -0.6), (-1, 0.0), (-0.6, 0.6)])
-k.decal((0.089, -0.03, 0.795), unit(0, -1, 0.0), (0.024, 0.085), PINK, up=unit(0.15, 0, 1), eps=0.003,
-        outline=LENS, rings=10, segs=48)
-
-# The rolled ear on its left (-X): a brown roll at the head's side, its cream cloud at the outer end
-k.add("roll", tube([(-0.09, 0.03, 0.69), (-0.15, 0.045, 0.695), (-0.2, 0.05, 0.68)], [0.065, 0.08, 0.082]), BROWN,
-      "earL")
-puff("rolltuft", (-0.25, 0.035, 0.67), 0.085, "earL", n=9, tilt=0.6)
-
-# Two cream dots over the eyes
-dd = unit(0.4, -0.8, 0.45)
-k.decal(H + dd * 0.16, dd, (0.013, 0.011), CREAM, eps=0.003, rings=5, segs=20, mirror=True)
-
-# A small pink nose and a little smile
-NOSE = polygon([(-1, 0.7), (1, 0.7), (0, -1)])
-k.decal((0, -0.16, 0.567), unit(0, -1, -0.1), (0.014, 0.011), PINK, eps=0.004, outline=NOSE, rings=6, segs=24)
-CB, CI = srgb(BROWN), srgb("#3A1E16")
-def smile(u, v):
-    c = np.tile(CB, (len(u), 1))
-    c[(np.abs(v - (-0.25 + 0.7 * u * u)) < 0.2) & (np.abs(u) < 0.9)] = CI
-    c[(np.abs(u) < 0.09) & (v > -0.2)] = CI
-    return c
-k.decal((0, -0.158, 0.538), unit(0, -1, -0.3), (0.032, 0.02), smile, eps=0.003, rings=8, segs=40)
-
-# Big dark eyes with a white glint, wide apart and a little low on the face
-CE = srgb(INK)
-def eye(u, v):
-    c = np.tile(CE, (len(u), 1))
-    c[((u - 0.18) / 0.32) ** 2 + ((v - 0.38) / 0.28) ** 2 < 1] = (1, 1, 1)
-    return c
-de = unit(0.45, -0.88, -0.08)
-E = H + de * 0.15
-def eyes(state):
-    k.decal(E, de, (0.028, 0.039), eye_look(state, eye, CB, CE), eps=0.004, rings=20, segs=56, mirror=True)
-
-k.build(voxel=0.006)
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    buneary(*args())
