@@ -1,262 +1,84 @@
-# Mega Steelix sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Mega Steelix sculpted again from nothing, from its two pictures: a great ribbed hood of a head over a grinning face, a
+# chain of boulders on hexagon joints, long prisms of crystal grown from them and shards afloat about it.
+# Traced in its 3D picture's own pixels, 1120 to the side, each part with a depth toward the viewer.
 #   blender --background --factory-startup --python sculpts/steelixmega.py -- <the export's Steelix-Mega.glb> <out.glb>
-# Copied from steelix.py (which builds as it is read) and changed as the two pictures change it: the same chain of
-# cut-steel drums arching up to a fused head, now with the head the Mega's largest mass, a fifth larger, its lower jaw
-# a great scoop whose front hangs in a comb of four square pillars and whose sides sweep back and up behind the skull
-# in a jagged crescent; jagged ridges along the top of the head; blue eyes; a black hexagon ringed in blue on each side
-# of every drum, the drums behind the head larger; long crystals of pale pink, blue and lilac jutting from every other
-# drum and from the tail in place of the steel blades; a few pale shards of steel hanging over the head.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import bmesh
 import numpy as np
-from sculptkit import Kit, ell, tube, slab, srgb, inside, smoothstep, unit, boxy, eye_look, args
+from sculptkit import Kit, ell, tube, hull, lathe, slab, ring_band, smoothstep, unit, outward, srgb, args, sibling
 
-src, out = args()
-k = Kit(src, coat="metal")
-
-STEEL, SEAM, GUM, TOOTH = "#A6B4D0", "#6C7894", "#262A36", "#EEEEE8"
-HEXDARK, HEXBLUE, SHARD = "#1E222E", "#2E9BE2", "#DDE5F2"
-CRYSTALS = ["#F6CCE4", "#C6E6FA", "#DCD2FA"]
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, LIGHT, DARK, JOINT, GLOW, CRYST, PINK, SHARD, WHITE, INK = "#9CAED0", "#BFCDE8", "#6F82A4", "#55585C", "#1C86CC", "#DDF5F0", "#F0B4E4", "#EEF3FC", "#F6F4EC", "#17131A"
+B = L_.Short(282, 522, 0.00195, 0.74); Q = B.q / 2; at = lambda x, y, d=0.0: B.at(x / 2, y / 2, d); E = unit(*B.E); DX = np.array(B.E) * Q; N = B.N; UP = np.array([0, 0, 1.0]); KX = float(np.linalg.norm(DX))
 
 
-def shade(h, f):
-    c = np.clip(np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) * f, 0, 255).astype(int)
-    return "#%02X%02X%02X" % tuple(c)
+def steelixmega(src, out_):
+    k = Kit(src, coat="shell"); b = k.bird = g.Bird(k); SH = {}; X = lambda P: B.back(P)[0] * 2.0
+    def A(n, s, bone="body", c=MAIN): SH[n] = s; b.add(n, outward(s), c, bone)                                     # fused
+    def J(n, s, bone, c, m="skin"): SH[n] = s; b.add(n, outward(s), c, bone, fuse=False, surface=m)                  # loose
+    T = lambda L, R, sg=26: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); LIM = lambda n, L, R, bone="body", c=MAIN, sg=26: A(n, T(L, R, sg), bone, c); SP = lambda n, L, R, bone="body", c=MAIN, m="shell", sg=18: J(n, T(L, R, sg), bone, c, m)
+    def egg(x, y, d, rx, ry, rz, a=0, sub=5):                 # an ellipsoid in the picture's plane, turned by a degrees
+        V, F = ell((0, 0, 0), (1, 1, 1), sub=sub); a = math.radians(a); V = np.array(V); u, w, v = V[:, 0] * rx, V[:, 1] * rz * Q, V[:, 2] * ry; return np.array(at(x, y, d)) + np.outer(u * math.cos(a) + v * math.sin(a), DX) + np.outer(w, N) + np.outer(v * math.cos(a) - u * math.sin(a), UP * Q), F
+    EL = lambda n, x, y, d, rx, ry, rz, bone="body", c=MAIN, a=0: A(n, egg(x, y, d, rx, ry, rz, a), bone, c); EJ = lambda n, x, y, d, rx, ry, rz, bone, c, m="skin", a=0, sub=4: J(n, egg(x, y, d, rx, ry, rz, a, sub), bone, c, m)
+    H_ = lambda n, P, bone="body", c=MAIN, m=3, s="shell": J(n, hull([np.array(at(*p)) for p in P], merge=m), bone, c, s); RK = lambda n, x, y, d, rx, ry, rz, bone, c, m=14, s="shell": J(n, hull(list(egg(x, y, d, rx, ry, rz, 11, 1)[0]), merge=m), bone, c, s)
+    def tris(names):                                           # the triangles of parts, in pixels with their depth
+        R = []
+        for n in names:
+            V, F = SH[n]; V = np.array(V); p = np.column_stack([X(V), V @ N]); R += [p[[f[0], f[i], f[i + 1]]] for f in F for i in range(1, len(f) - 1)]
+        return np.array(R)
+    def over(W, P, miss):                                      # how far toward the viewer the parts reach at each point
+        a, e, f = W[:, 0], W[:, 1] - W[:, 0], W[:, 2] - W[:, 0]; den = e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]; den = np.where(abs(den) < 1e-9, 1e-9, den); R = []
+        for p in P:
+            q = p - a[:, :2]; s = (q[:, 0] * f[:, 1] - q[:, 1] * f[:, 0]) / den; t = (e[:, 0] * q[:, 1] - e[:, 1] * q[:, 0]) / den; ok = (s >= -1e-3) & (t >= -1e-3) & (s + t <= 1.001); R.append((a[:, 2] + s * e[:, 2] + t * f[:, 2])[ok].max() if ok.any() else np.nan)
+        R = np.array(R); return np.where(np.isnan(R), np.nanmin(R) if (~np.isnan(R)).any() else miss, R)
+    def mark(n, O, on, bone, c, lift=0.006, m="skin", rings=0, step=14.0, cut=2):   # a crisp mark laid on parts, from any outline that doesn't cross itself
+        from mathutils.geometry import tessellate_polygon
+        O = np.array(O, float); o = []; [o.extend(p + (q - p) * t for t in np.linspace(0, 1, max(1, int(np.linalg.norm(q - p) / (step * 2.4))) + 1)[:-1]) for p, q in zip(O, np.roll(O, -1, 0))]; P = [tuple(p) for p in o]; W = [list(t) for t in tessellate_polygon([[(x, y, 0.0) for x, y in P]])]
+        area = lambda t: (P[t[1]][0] - P[t[0]][0]) * (P[t[2]][1] - P[t[0]][1]) - (P[t[2]][0] - P[t[0]][0]) * (P[t[1]][1] - P[t[0]][1]); W = [t if area(t) > 0 else t[::-1] for t in W if abs(area(t)) > 1e-6]
+        for _ in range(cut):
+            M = {}; R = []
+            def half(i, j):
+                e = (min(i, j), max(i, j))
+                if e not in M: M[e] = len(P); P.append(tuple((np.array(P[i]) + np.array(P[j])) / 2))
+                return M[e]
+            for a, e, f in W: x, y, z = half(a, e), half(e, f), half(f, a); R += [[a, x, z], [x, e, y], [z, y, f], [x, y, z]]
+            W = R
+        z = over(tris(on), np.array(P), 0.0); K = len(P); edge = {}
+        for t in W:
+            for a, e in zip(t, t[1:] + t[:1]): edge[(a, e)] = 1
+        rim = [(a, e) for a, e in edge if (e, a) not in edge]; V = np.array([at(x, y, d + lift) for (x, y), d in zip(P, z)] + [at(x, y, d - 0.012) for (x, y), d in zip(P, z)])
+        J(n, (V, W + [[K + i for i in t[::-1]] for t in W] + [f for a, e in rim for f in ([e, a, K + a], [e, K + a, K + e])]), bone, c, m)
+    oval = lambda x, y, rx, ry, a=0, n=20: [(x + rx * math.cos(t) * math.cos(math.radians(a)) - ry * math.sin(t) * math.sin(math.radians(a)), y + rx * math.cos(t) * math.sin(math.radians(a)) + ry * math.sin(t) * math.cos(math.radians(a))) for t in np.linspace(0, 2 * math.pi, n + 1)[:-1]]
+    ribbon = lambda L, w: [(x + w * nx, y + w * ny) for (x, y), (nx, ny) in zip(L, nrm(L))] + [(x - w * nx, y - w * ny) for (x, y), (nx, ny) in list(zip(L, nrm(L)))[::-1]]
+    def nrm(L): P = np.array(L, float); t = np.gradient(P, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9; return np.column_stack([-t[:, 1], t[:, 0]])
+    sheet = lambda n, P, d, th, c, bone="body", m="skin": J(n, slab([((x - P[0][0]) * KX, (P[0][1] - y) * Q) for x, y in P], np.array(at(P[0][0], P[0][1], d)), unit(*DX), UP, th), bone, c, m)
+    def drum(n, x, y, d, o, rs, bone, m="metal", sg=28, cap=6):  # rings one on another, facing o: (radius, colour)
+        o = unit(*o); c_ = np.array(at(x, y, d)); [J(f"{n}{i}", lathe(c_ + o * i * 4 * Q, o, [(0, -14 * Q), (r * Q, -14 * Q), (r * Q, 2 * Q), (r * 0.86 * Q, cap * Q), (0, cap * Q)], seg=sg), bone, col, m) for i, (r, col) in enumerate(rs)]
+    band = lambda n, x, y, d, o, r, w, bone, c, m="skin", sg=30: J(n, lathe(np.array(at(x, y, d)), unit(*o), [(0, -w * Q), (r * 0.98 * Q, -w * Q), (r * Q, 0), (r * 0.96 * Q, w * Q), (0, w * Q)], seg=sg), bone, c, m)
+    P2 = lambda O, soft=2.4: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O))); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); shade = lambda on, c, f=0.45, z0=0.03, z1=-0.10: b.paint(lambda P: f * smoothstep(z0, z1, P @ N), c, on=on)
+    def face(places, half, out, look, lid, lids=None, **kw): b.build(voxel=0.0070, smooth=4, band=0.003, wband=0.034); L_.eyes(b, k, B, [(at(x, y, d), n) for x, y, d, n in places], half, out, look, lid, **{**dict(rimwide=1.18, cut=(0.12, 0.35), shut=1.0, lw=0.26), **kw}); k.export(out_)
+    def iris(white, col, pupil=INK, cx=0.0, cy=0.0, r=(0.46, 0.66), p=(0.18, 0.44)):
+        def look(u_, v): c = np.tile(srgb(white), (len(u_), 1)); c[np.hypot((u_ - cx) / r[0], (v - cy) / r[1]) < 1] = srgb(col); c[np.hypot((u_ - cx) / p[0], (v - cy) / p[1]) < 1] = srgb(pupil); return c
+        return look
+    HD, BO = "head", "seg7"
+    # the head: a boss of steel, the rim round it, the ribs of the hood
+    EL("skull", 300, 470, 0.060, 215, 138, 150, HD, a=-20); EL("bowl", 322, 492, 0.050, 232, 118, 165, HD, a=-24); EL("brow", 215, 462, 0.150, 105, 58, 90, HD, a=-18); EL("muz", 172, 515, 0.190, 58, 40, 60, HD, a=-8)
+    SP("rim", [(96, 520, 0.090), (118, 582, 0.190), (200, 616, 0.235), (320, 600, 0.225), (440, 545, 0.180), (530, 452, 0.110), (556, 388, 0.040)], [26, 30, 32, 32, 30, 26, 14], HD, LIGHT); SP("rimb", [(96, 520, 0.090), (110, 430, 0.020), (190, 340, -0.060)], [26, 22, 10], HD, LIGHT)
+    for i, (L, w) in enumerate((([(150, 440, 0.120), (205, 375, 0.080), (262, 330, 0.0), (312, 308, -0.080)], 24), ([(270, 418, 0.190), (320, 372, 0.130), (372, 334, 0.050), (416, 316, -0.050)], 28), ([(386, 470, 0.190), (430, 420, 0.140), (480, 385, 0.060), (520, 378, -0.010)], 26))): SP(f"rib{i}", L, [w * 0.7, w, w, w * 0.6], HD, LIGHT, "shell", 5)
+    [SP(f"cheek{i}", [(x, y, 0.120), (u_, v, 0.030)], [20, 15], HD, MAIN, "shell", 5) for i, (x, y, u_, v) in enumerate(((112, 478, 40, 512), (104, 536, 26, 570), (108, 590, 30, 622)))]; [SP(f"tusk{i}", [(x, y, d), (u_, v, d + 0.020)], [25, 21], HD, LIGHT, "shell", 5) for i, (x, y, u_, v, d) in enumerate(((210, 600, 186, 696, 0.170), (276, 604, 276, 702, 0.180), (364, 580, 366, 686, 0.150)))]
+    mark("teeth", [(146, 528), (168, 536), (202, 540), (196, 554), (168, 556), (148, 544)], ["muz", "skull"], HD, WHITE, 0.010, step=8.0); mark("notch", [(214, 402), (240, 398), (284, 366), (286, 380), (244, 416), (220, 416)], ["skull", "brow"], HD, DARK, 0.010); SP("lip", [(150, 556, 0.235), (230, 560, 0.240), (300, 545, 0.225), (352, 500, 0.190)], [9, 12, 12, 6], HD, LIGHT)
+    # the chain
+    for i, (x, y, d, r) in enumerate(((640, 480, 0.0, 142), (888, 582, -0.030, 92), (930, 792, -0.040, 66))): RK(f"rock{i}", x, y, d, r, r, r * 0.94, BO, MAIN)
+    for i, (x, y, d, r) in enumerate(((538, 500, 0.115, 58), (828, 538, 0.060, 48), (914, 722, 0.030, 42), (918, 892, 0.0, 28))): RK(f"link{i}", x, y - 4, d - 0.050, r * 1.18, r * 1.18, r * 1.1, BO, LIGHT); drum(f"hex{i}", x, y, d, N * 0.94 + E * 0.10, ((r, JOINT), (r * 0.68, GLOW), (r * 0.42, JOINT)), BO, sg=6)
+    # the prisms, each out of a collar of torn steel
+    for i, (x, y, u_, v, r, d, e) in enumerate(((742, 400, 875, 155, 56, -0.040, -0.060), (505, 580, 426, 744, 38, 0.060, 0.090), (945, 575, 1100, 535, 30, -0.040, -0.050), (800, 625, 674, 645, 27, 0.030, 0.060), (975, 795, 1082, 813, 24, -0.040, -0.050), (872, 782, 778, 768, 15, 0.0, 0.010), (884, 915, 716, 1022, 34, 0.0, 0.040))):
+        p, q = np.array((x, y, d), float), np.array((u_, v, e), float); w = lambda t: tuple(p + (q - p) * t); n_ = np.array((-(v - y), u_ - x, 0.0)) / math.hypot(u_ - x, v - y); SP(f"prism{i}", [w(0.0), w(0.30), w(0.80), w(1.0)], [r * 0.80, r, r * 0.72, r * 0.10], BO, CRYST, "shell", 7); SP(f"vein{i}", [tuple(np.array(w(0.12)) + n_ * r * 0.42 + (0, 0, r * Q * 0.52)), tuple(np.array(w(0.45)) + n_ * r * 0.40 + (0, 0, r * Q * 0.62)), tuple(np.array(w(0.86)) + n_ * r * 0.16 + (0, 0, r * Q * 0.30))], [r * 0.26, r * 0.34, r * 0.06], BO, PINK, "shell", 5)
+        [SP(f"torn{i}{j}", [w(-0.06), tuple(np.array(w(0.10)) + n_ * r * f * 0.95 + (0, 0, h)), tuple(np.array(w(0.30)) + n_ * r * f * 0.95 + (0, 0, h))], [r * 0.6, r * 0.46, 1.0], BO, MAIN, "shell", 5) for j, (f, h) in enumerate(((1.0, 0.0), (0.35, r * Q * 0.9), (-0.45, r * Q * 0.85), (-1.0, 0.0)))]
+    # shards afloat
+    for i, (x, y, rx, ry, a, d) in enumerate(((246, 268, 34, 62, 20, -0.120), (250, 196, 18, 30, 20, -0.120), (176, 306, 13, 30, 12, -0.060), (318, 218, 10, 22, 30, -0.140), (518, 140, 58, 25, -8, -0.100), (424, 111, 22, 13, 10, -0.100), (536, 178, 32, 11, 4, -0.080), (606, 175, 22, 19, 0, -0.090), (724, 388, 30, 64, -12, 0.160), (681, 285, 16, 36, -14, 0.140), (673, 368, 14, 24, 0, 0.170), (694, 468, 15, 27, 0, 0.170), (778, 436, 13, 24, 0, 0.140), (676, 592, 15, 24, 14, 0.140), (616, 682, 36, 62, 12, 0.110), (551, 763, 17, 28, 12, 0.130), (616, 767, 18, 24, 24, 0.080), (356, 743, 46, 26, 30, 0.150), (315, 790, 15, 17, 0, 0.170), (440, 776, 24, 14, 30, 0.130))): J(f"shard{i}", hull([p for p in egg(x, y, d, rx, ry, min(rx, ry) * 0.55, a, 1)[0]], merge=22), BO, SHARD, "shell")
+    shade(["skull"], DARK, 0.5); EYE = [(-1.0, -0.55), (-0.2, 0.15), (1.0, 0.95), (0.95, -0.25), (0.2, -0.75), (-0.6, -0.80)]; look = iris("#F4F4F2", "#2A7CC4", INK, -0.42, -0.1, (0.34, 0.9), (0.14, 0.5))
+    face([(240, 494, 0.0, N * 0.97 - E * 0.20), (120, 470, -0.05, -E * 0.94 + N * 0.30)], (0.034, 0.021), EYE, lambda u_, v: np.where((u_ > 0.36)[:, None], srgb(INK), look(u_, v)), LIGHT)
 
 
-def hull(V, lift=True):
-    """As steelix.py's: points made into a solid, their convex hull with the faces in one plane merged."""
-    bm = bmesh.new()
-    for v in np.asarray(V).tolist():
-        bm.verts.new(v)
-    h = bmesh.ops.convex_hull(bm, input=bm.verts[:])
-    bmesh.ops.delete(bm, geom=list({g for g in h["geom_interior"] + h["geom_unused"] if isinstance(g, bmesh.types.BMVert)}), context="VERTS")
-    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(3), verts=bm.verts[:], edges=bm.edges[:])
-    bm.verts.index_update()
-    res = (np.array([v.co[:] for v in bm.verts]), [[v.index for v in f.verts] for f in bm.faces])
-    bm.free()
-    if lift:
-        res[0][:, 2] += max(0.0, -res[0][:, 2].min())
-    return res
-
-
-def frame(t):
-    t = t / np.linalg.norm(t)
-    side = np.array([1.0, 0, 0]) - t * t[0]
-    if np.linalg.norm(side) < 1e-3:
-        side = np.cross(t, (0, 0, 1.0))
-    side /= np.linalg.norm(side)
-    return side, np.cross(t, side)
-
-
-def drum(at, t, r, length, turn):
-    t = np.asarray(t, float); t /= np.linalg.norm(t)
-    a, b = frame(t)
-    pts = []
-    for z, rr in ((-length / 2 - 0.18 * r, 0.72), (-length / 2, 1.0), (length / 2, 1.0), (length / 2 + 0.18 * r, 0.72)):
-        for j in range(8):
-            th = turn + j * math.pi / 4
-            pts.append(at + t * z + (a * math.cos(th) + b * math.sin(th)) * r * rr)
-    return hull(pts)
-
-
-def spike(base, tip, r, flat, axis, sides=6):
-    base, tip = np.asarray(base, float), np.asarray(tip, float)
-    t = tip - base; L = np.linalg.norm(t); t /= L
-    ax = np.asarray(axis, float); ax = ax - t * np.dot(ax, t); ax /= np.linalg.norm(ax)
-    bx = np.cross(t, ax)
-    pts = [tip]
-    for s, rr in ((-0.25 * r / L, 0.75), (0.0, 1.0), (0.35, 0.82)):
-        for j in range(sides):
-            th = (j + 0.5) * 2 * math.pi / sides
-            pts.append(base + t * L * s + (ax * math.cos(th) * flat + bx * math.sin(th)) * r * rr)
-    return hull(pts, lift=False)
-
-
-FLAT = []
-
-
-def loose(name, shape, color, bone, surface=None):
-    k.add(name, shape, color, bone, fuse=False, surface=surface)
-    FLAT.append(name)
-
-
-def hexagon(rad):
-    return [(rad * math.cos(j * math.pi / 3 + math.pi / 6), rad * math.sin(j * math.pi / 3 + math.pi / 6)) for j in range(6)]
-
-
-# --- the chain: as steelix.py's, a drum a joint; the drums behind the head larger -----------------------------------
-JOINTS = [("body", (0.3, -0.08, 0.05), 0.064), ("seg1", (0.33, -0.01, 0.06), 0.078),
-          ("seg2", (0.355, 0.125, 0.085), 0.09), ("seg3", (0.325, 0.235, 0.14), 0.1),
-          ("seg4", (0.275, 0.295, 0.25), 0.11), ("seg5", (0.225, 0.29, 0.4), 0.125),
-          ("seg6", (0.175, 0.235, 0.56), 0.14), ("seg7", (0.12, 0.155, 0.705), 0.16),
-          ("seg8", (0.06, 0.065, 0.81), 0.17)]
-P = [np.array(at) for _, at, _ in JOINTS] + [np.array((0.0, -0.07, 0.9))]
-for i, (bone, at, r) in enumerate(JOINTS):
-    at = np.array(at)
-    t = P[i + 1] - (P[i - 1] if i else at + (at - P[i + 1]))
-    length = np.linalg.norm(P[i + 1] - at) * 0.78
-    R = r * 1.1
-    loose(f"drum{i}", drum(at, t, R, length, 0.2 * i), shade(STEEL, 0.93 + (0.05 if i % 2 else 0.0)), bone)
-    # A black hexagon ringed in blue on each side of the drum, standing just proud of it
-    tt = t / np.linalg.norm(t)
-    side, up = frame(tt)
-    for s, nm in ((1, "R"), (-1, "L")):
-        c = at + side * s * R * 0.97
-        n = side * s
-        hr = R * 0.5
-        loose(f"hexa{i}{nm}", slab(hexagon(hr), c, tt, up, 0.03), HEXDARK, bone)
-        loose(f"hexb{i}{nm}", slab(hexagon(hr * 0.72), c + n * 0.006, tt, up, 0.03), HEXBLUE, bone)
-        loose(f"hexc{i}{nm}", slab(hexagon(hr * 0.5), c + n * 0.011, tt, up, 0.03), HEXDARK, bone)
-
-# Crystals: long, pale, hexagonal, a pair from every other drum, jutting out, up and back
-for n, (i, length) in enumerate(((2, 0.2), (4, 0.28), (6, 0.32), (8, 0.26))):
-    bone, at, r = JOINTS[i]
-    at = np.array(at)
-    t = P[i + 1] - P[i - 1]; t /= np.linalg.norm(t)
-    side, up = frame(t)
-    if up[2] < 0:
-        up = -up
-    for s, nm in ((1, "R"), (-1, "L")):
-        d = unit(*(side * s + up * 0.55 - t * 0.35))
-        base = at + d * r * 0.7
-        loose(f"crystal{i}{nm}", spike(base, base + d * (length + r * 0.6), r * 0.55, 0.5, t),
-              CRYSTALS[(n + (s > 0)) % 3], bone, surface="shell")
-
-# The tail: small drums curling away, a long point, and two crystals off its end
-TAIL = [((0.265, -0.13, 0.045), 0.045), ((0.225, -0.17, 0.035), 0.036), ((0.185, -0.188, 0.028), 0.028)]
-prev = np.array(JOINTS[0][1])
-for i, (at, r) in enumerate(TAIL):
-    at = np.array(at)
-    nxt = np.array(TAIL[i + 1][0]) if i + 1 < len(TAIL) else at + (at - prev)
-    loose(f"tail{i}", drum(at, nxt - prev, r, np.linalg.norm(nxt - at) * 0.9, 0.4 * i), shade(STEEL, 0.9), "tail")
-    prev = at
-loose("tailtip", spike((0.17, -0.19, 0.028), (0.05, -0.17, 0.03), 0.026, 0.8, (0, 0, 1)), shade(STEEL, 0.95), "tail")
-loose("tailcrys0", spike((0.24, -0.15, 0.06), (0.22, -0.22, 0.24), 0.03, 0.55, (1, 0, 0)), CRYSTALS[0], "tail", "shell")
-loose("tailcrys1", spike((0.28, -0.12, 0.06), (0.4, -0.2, 0.19), 0.026, 0.55, (0, 1, 0)), CRYSTALS[1], "tail", "shell")
-
-# --- the head: steelix.py's, grown about its joint a fifth larger ---------------------------------------------------
-J, HS = np.array([0.0, -0.04, 0.86]), 1.22
-
-
-def hp(p):
-    return J + (np.array(p, float) - J) * HS
-
-
-def hs(shape):
-    V, F = shape
-    return J + (np.asarray(V) - J) * HS, F
-
-
-HC = np.array([0.0, -0.21, 0.955])
-HEAD_PLANES = [((0, 0, 1), 0.84), ((1, 0, 0.15), 0.88), ((-1, 0, 0.15), 0.88), ((0, -0.7, 1), 0.86),
-               ((0.8, -0.8, 0.1), 0.94), ((-0.8, -0.8, 0.1), 0.94), ((0.7, 0.6, 0.6), 0.86), ((-0.7, 0.6, 0.6), 0.86),
-               ((0, 0, -1), 0.86), ((0, 1, 0), 0.9), ((0, -1, 0), 0.94)]
-HN = np.array([unit(*n) for n, _ in HEAD_PLANES]); HD = np.array([d for _, d in HEAD_PLANES])
-def block(V):
-    V = boxy(3.0)(V)
-    V[:, 0] *= 1 + 0.16 * V[:, 1]
-    return V / np.maximum((V @ HN.T / HD[None]).max(1), 0.3)[:, None]
-k.add("skull", hs(ell(HC, (0.165, 0.26, 0.11), deform=block)), STEEL, "head")
-k.add("brow", hs(ell((0.075, -0.25, 1.0), (0.07, 0.07, 0.028), rot=(-10, -16, 8), deform=boxy(4.0))), STEEL, "head",
-      mirror=True)
-k.add("crest", hs(ell((0, -0.09, 1.005), (0.11, 0.12, 0.045), rot=(10, 0, 0), deform=boxy(3.0))), STEEL, "head")
-
-# Jagged ridges along the top of the head: a row of laid-back teeth either side of the middle
-for s, nm in ((1, "R"), (-1, "L")):
-    for j, y in enumerate((-0.33, -0.24, -0.15, -0.06)):
-        x = 0.055 * s
-        z = 1.035 if y > -0.12 else 1.03
-        pts = [hp((x - 0.016, y - 0.035, z - 0.03)), hp((x + 0.016, y - 0.035, z - 0.03)),
-               hp((x - 0.016, y + 0.04, z - 0.03)), hp((x + 0.016, y + 0.04, z - 0.03)),
-               hp((x, y + 0.045, z + 0.035 + 0.006 * j))]
-        loose(f"ridge{j}{nm}", hull(pts, lift=False), shade(STEEL, 1.05), "head")
-
-# The lower jaw: the shovel of steelix.py's, larger, on the jaw bone
-JAW = [(0.16, -0.06, 0.85), (-0.16, -0.06, 0.85), (0.12, -0.42, 0.85), (-0.12, -0.42, 0.85), (0.05, -0.53, 0.845),
-       (-0.05, -0.53, 0.845), (0.0, -0.56, 0.84),
-       (0.14, -0.03, 0.77), (-0.14, -0.03, 0.77), (0.165, -0.2, 0.74), (-0.165, -0.2, 0.74), (0.11, -0.4, 0.76),
-       (-0.11, -0.4, 0.76), (0.03, -0.53, 0.815), (-0.03, -0.53, 0.815), (0.0, -0.3, 0.715)]
-loose("jaw", hull([hp(p) for p in JAW], lift=False), shade(STEEL, 1.02), "jaw")
-loose("gum", hs(ell((0, -0.22, 0.857), (0.13, 0.2, 0.014))), GUM, "head")
-
-# The comb: four square pillars hanging from the jaw's front
-for j, x in enumerate((-0.09, -0.03, 0.03, 0.09)):
-    y = -0.44 + 0.04 * abs(x) / 0.09
-    L = 0.13 if abs(x) < 0.05 else 0.11
-    pts = []
-    for dx in (-0.024, 0.024):
-        for dy in (-0.022, 0.022):
-            pts += [hp((x + dx, y + dy, 0.77)), hp((x + dx * 0.85, y + dy * 0.85, 0.77 - L))]
-    loose(f"pillar{j}", hull(pts, lift=False), shade(STEEL, 0.98), "jaw")
-
-# The crescent: the jaw's sides sweeping back past the skull and up behind it, jagged on their outer edge
-ARC = [(0.165, -0.14, 0.77), (0.2, -0.02, 0.8), (0.21, 0.09, 0.88), (0.18, 0.16, 0.99), (0.11, 0.17, 1.09)]
-WID = [0.15, 0.17, 0.16, 0.13, 0.07]
-for s, nm in ((1, "R"), (-1, "L")):
-    A = [np.array((x * s, y, z)) for x, y, z in ARC]
-    for j in range(len(A) - 1):
-        pts = []
-        for q, w_ in ((A[j], WID[j]), (A[j + 1], WID[j + 1])):
-            out_ = np.array((s, 0.0, 0.0))
-            tdir = unit(*(A[j + 1] - A[j]))
-            inn = np.cross(tdir, out_); inn /= np.linalg.norm(inn)
-            for a_ in (-1, 1):
-                for b_ in (-1, 1):
-                    pts.append(hp(q + out_ * a_ * 0.03 + inn * b_ * w_ * 0.5))
-        loose(f"arc{j}{nm}", hull(pts, lift=False), shade(STEEL, 0.97), "jaw")
-        # a jagged tooth on the outer edge of each piece
-        m = (A[j] + A[j + 1]) / 2
-        tdir = unit(*(A[j + 1] - A[j]))
-        inn = np.cross(tdir, np.array((s, 0.0, 0.0))); inn /= np.linalg.norm(inn)
-        o = -inn if (inn[1] < 0 and j < 2) or inn[2] < 0 else inn
-        pts = [hp(m + tdir * 0.03 + np.array((0.018 * s, 0, 0))), hp(m + tdir * 0.03 - np.array((0.018 * s, 0, 0))),
-               hp(m - tdir * 0.03 + np.array((0.018 * s, 0, 0))), hp(m - tdir * 0.03 - np.array((0.018 * s, 0, 0))),
-               hp(m - o * (WID[j] * 0.5 + 0.045) + tdir * 0.02)]
-        loose(f"arct{j}{nm}", hull(pts, lift=False), shade(STEEL, 0.97), "jaw")
-
-TEETH = [(0.02, -0.43, 0), (0.06, -0.422, 6), (0.097, -0.403, 20), (0.124, -0.37, 40), (0.137, -0.325, 62), (0.142, -0.275, 80)]
-for i, (x, y, turn) in enumerate(TEETH):
-    for s, nm in ((1, "R"), (-1, "L")):
-        k.add(f"tooth{i}{nm}", hs(ell((x * s, y, 0.852), (0.02, 0.014, 0.022), rot=(0, 0, turn * s), deform=boxy(6))),
-              TOOTH, "head", fuse=False, surface="shell")
-
-# A few pale shards of steel hanging over the head
-for j, (c, sz) in enumerate([((0.27, -0.05, 1.12), 0.045), ((-0.25, -0.2, 1.1), 0.04), ((0.05, 0.14, 1.2), 0.04)]):
-    rs = np.random.RandomState(40 + j)
-    D = rs.normal(size=(7, 3)); D /= np.linalg.norm(D, axis=1, keepdims=True)
-    loose(f"shard{j}", hull(np.array(c) + D * sz * np.array((1.3, 0.8, 0.5)), lift=False), SHARD, "head")
-
-k.paint(lambda P: inside(np.abs(P[:, 2] - hp((0, 0, 0.968))[2]) - 0.009, 0.005) *
-        smoothstep(hp((0, -0.18, 0))[1], hp((0, -0.22, 0))[1], P[:, 1]) * smoothstep(0.035, 0.07, np.abs(P[:, 0])),
-        SEAM, on=["skull", "brow"])
-
-# Small fierce eyes under the brow, as steelix.py's, the iris blue
-SCLERA, IRIS, PUPIL, LID, INK = srgb("#F2F2EE"), srgb("#2A8FE0"), srgb("#141216"), srgb(STEEL), srgb("#1C1E26")
-def eye(u, v):
-    c = np.tile(SCLERA, (len(u), 1))
-    c[((u + 0.35) / 0.45) ** 2 + ((v + 0.1) / 0.78) ** 2 < 1] = IRIS
-    c[((u + 0.4) / 0.2) ** 2 + ((v + 0.1) / 0.42) ** 2 < 1] = PUPIL
-    c[u * u + v * v > 0.78] = INK
-    edge = 0.25 + 0.45 * u
-    c[v > edge + 0.12] = LID
-    c[np.abs(v - edge) <= 0.12] = INK
-    return c
-de = unit(0.62, -0.76, 0.05)
-def eyes(state):
-    k.decal(hp((0.112, -0.262, 0.952)), de, (0.046, 0.03), eye_look(state, eye, LID, INK), eps=0.006, rings=20,
-            segs=56, mirror=True)
-
-loose_parts = [(p["name"], len(p["F"])) for p in k.parts if not p["fuse"] and not p["carve"]]
-body = k.build(voxel=0.006, smooth=1)
-me = body.data
-smooth = np.ones(len(me.polygons), bool)
-end = len(me.polygons)
-for name, count in reversed(loose_parts):
-    if name in FLAT:
-        smooth[end - count:end] = False
-    end -= count
-me.polygons.foreach_set("use_smooth", smooth.tolist())
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    steelixmega(*args())
