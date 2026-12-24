@@ -1,82 +1,52 @@
-# Chingling sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Chingling (No. 433) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/chingling.py -- <the export's Chingling.glb> <out.glb>
-#
-# The design, from the references: a small round yellow bell, a little wider than tall, with two small dark upright
-# eyes and a thin dark seam round its front below them (the bell's lip); a round dark opening on each side at the seam;
-# stubby yellow arms out at its sides and two stubby feet under its front. From a small yellow knob at the top of its
-# back two thick cords stream back and up, banded red and white like sausages, each ending in three stubby fingers,
-# red, white and red. (No open red mouth or clapper shows in either picture: the seam is all the mouth there is.)
+# From its two pictures: a round yellow bell, two small upright eyes, one line of a smile from side to side that ends in a
+# dark round spot on each cheek, four short stubs for its arms and feet, a loop on its crown and out of it two short thick
+# cords banded red, white and red, each ending in three round tassels.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, eye_look, args
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, smoothstep, unit, spline, outward, args, sibling
 
-src, out = args()
-k = Kit(src, coat="shell")
-
-YELLOW, INK, HOLE, RED, WHITE = "#F2D03A", "#2B2628", "#3E383C", "#E85A5E", "#E2E8F0"
-C = np.array([0.0, 0.0, 0.215])
-R = np.array([0.145, 0.132, 0.132])
-
-# The bell, the knob on its back, the arms and feet
-k.add("bell", ell(C, R), YELLOW, "body")
-k.add("knob", ell((0, 0.075, 0.325), (0.032, 0.032, 0.03)), YELLOW, "body")
-k.add("arm", ell((0.158, -0.035, 0.25), (0.05, 0.03, 0.031), rot=(0, -38, 0)), YELLOW, "arm{s}", mirror=True)
-k.add("foot", ell((0.062, -0.07, 0.072), (0.04, 0.05, 0.04), rot=(-12, 0, 0)), YELLOW, "leg{s}", mirror=True)
-
-# The seam round the front below the eyes, a faint smile
-def seam(P):
-    x = P[:, 0] - C[0]
-    curve = C[2] - 0.028 + 0.9 * x * x
-    return inside(np.abs(P[:, 2] - curve) - 0.0028, 0.0018) * (P[:, 1] < -0.02) * inside(np.abs(x) - 0.13, 0.004)
-k.paint(seam, INK, on=["bell"])
-
-# A round dark opening on each side, on the seam
-for s in (1, -1):
-    d = unit(s * math.sin(math.radians(60)), -math.cos(math.radians(60)), -0.34)
-    hc = C + d * R
-    k.paint(lambda P, hc=hc: inside(np.linalg.norm(P - hc, axis=1) - 0.044, 0.003), HOLE, on=["bell"])
+C = sibling("clefairy")
+GOLD, GOLDLT, GOLDDK, INK, SPOT, LINE = "#F5CB1C", "#FCE052", "#CE9A10", "#14110E", "#403E40", "#A8780C"
+RED, WHITE = "#E63A5C", "#EDEFF4"
+O, R = np.array([0.0, 0.0, 0.2]), 0.152
 
 
-# The two cords: banded sausages along a curve from the knob back and up, each with three stubby fingers at its end
-def bez(p0, p1, p2, t):
-    t = np.asarray(t)[:, None]
-    return (1 - t) ** 2 * p0 + 2 * (1 - t) * t * p1 + t * t * p2
+def cord(b, i, P, end, side):
+    """A cord from the crown: thin at its root, thick beyond its middle, in three bands; its tassels fan about its end."""
+    r = [0.024, 0.04, 0.05, 0.051, 0.043, 0.03]; S = spline([tuple(p) for p in P], per=22); n = len(S); V, F = outward(tube(S, np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(r)), r), seg=26, per=1))
+    q = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1) / (n - 1); red, white = C.srgb(RED), C.srgb(WHITE); tint = np.where(((q > 0.33) & (q < 0.68))[:, None], white[None], red[None]) * (0.9 + 0.1 * np.clip((V - S[(q * (n - 1)).round().astype(int)])[:, 2:3] / 0.04, -1, 1))
+    b.add(f"cord{i}", (V, F), None, "body", tint=np.clip(tint, 0, 1), fuse=False, surface="skin"); e = S[-1]; d = unit(*(S[-1] - S[-4])); w = unit(*(np.array(side, float) - d * (np.array(side) @ d)))
+    for j, (a, c, L) in enumerate(((0.62, RED, 0.084), (0.0, WHITE, 0.098), (-0.62, RED, 0.084))):
+        k = d * math.cos(a) + w * math.sin(a); s = e + w * 0.016 * np.sign(a) + np.array([0, 0.004 * (j == 1), 0]); b.add(f"tassel{i}{j}", outward(tube([s - d * 0.012, s + k * L * 0.5, s + k * L], [0.017, 0.0225, 0.0205], seg=18, per=6)), c, "body", fuse=False, surface="skin")
 
-BANDS = [(0.0, 0.2, RED), (0.2, 0.38, WHITE), (0.38, 0.58, RED), (0.58, 0.78, WHITE), (0.78, 1.0, RED)]
-for s, side in ((1, "R"), (-1, "L")):
-    p0 = np.array([0.018 * s, 0.07, 0.335])
-    p1 = np.array([0.05 * s, 0.22, 0.42])
-    p2 = np.array([0.15 * s, 0.37, 0.43])
-    rad = lambda t: 0.021 + 0.017 * t
-    for i, (a, b, col) in enumerate(BANDS):
-        ts = np.linspace(a, b, 4)
-        pts = bez(p0, p1, p2, ts)
-        k.add(f"cord{side}{i}", tube(pts, [rad(t) * (0.92 if 0 < j < 3 else 0.82) + 0.002 for j, t in enumerate(ts)]),
-              col, "body", fuse=False, surface="cloth")
-    end = bez(p0, p1, p2, [1.0])[0]
-    D = end - bez(p0, p1, p2, [0.95])[0]; D /= np.linalg.norm(D)
-    up = np.array([0, 0, 1.0]); n = up - D * np.dot(up, D); n /= np.linalg.norm(n)
-    for j, col in ((-1, RED), (0, WHITE), (1, RED)):
-        f = D + 0.8 * j * n; f /= np.linalg.norm(f)
-        base = end - D * 0.012
-        k.add(f"finger{side}{j + 1}", tube([base, base + f * 0.035, base + f * 0.062], [0.016, 0.018, 0.019]), col,
-              "body", fuse=False, surface="cloth")
 
-# The eyes: small dark upright ovals, set apart above the seam
-CY, CI = srgb(YELLOW), srgb(INK)
-def eye(u, v):
-    c = np.tile(CI, (len(u), 1))
-    c[((u - 0.25) / 0.22) ** 2 + ((v - 0.45) / 0.2) ** 2 < 1] = srgb("#6A6266")
-    return c
-def eyes(state):
+def chingling(src, out):
+    k = Kit(src, coat="skin"); b = C.g.Bird(k)
+    b.add("body", ell(O, (R, R, R * 0.965), sub=6), GOLD, "body"); b.add("knob", ell(O + (0.0, 0.03, R * 1.02), (0.035, 0.033, 0.03), sub=4), GOLD, "body")
+    for s, t in ((1, "R"), (-1, "L")):
+        b.add("arm" + t, tube([(0.12 * s, -0.004, 0.24), (0.168 * s, -0.016, 0.252), (0.212 * s, -0.03, 0.264)], [0.022, 0.025, 0.026], seg=20), GOLD, "arm" + t)
+        b.add("foot" + t, tube([(0.06 * s, -0.06, 0.085), (0.076 * s, -0.1, 0.05), (0.086 * s, -0.142, 0.033)], [0.027, 0.03, 0.03], seg=20), GOLD, "leg" + t)
+    b.paint(lambda P: 0.6 * smoothstep(0.17, 0.03, P[:, 2]), GOLDDK, on=["body"]); b.paint(lambda P: 0.7 * np.exp(-((P[:, 2] - 0.3) / 0.05) ** 2 - ((P[:, 0] + 0.03) / 0.08) ** 2) * (P[:, 1] < 0.03), GOLDLT, on=["body"])
+    tree = b.skin(0.006, 4)
+    def on(a, h):                                                                      # a point of the face by the way round and the height
+        d = np.array([math.sin(a) * math.cos(h), -math.cos(a) * math.cos(h), math.sin(h)]); p = np.array(tree.ray_cast(Vector(O + d * 0.4), Vector(-d))[0]); return p, d
+    H = lambda a: -0.3 + 0.24 * (abs(a) / 1.05) ** 2
+    A = np.linspace(-0.79, 0.79, 41); S = [on(a, H(a))[0] for a in A]; b.add("smile", outward(tube(S, np.interp(A, [-0.79, 0, 0.79], [0.0044, 0.004, 0.0044]), seg=8, per=1)), LINE, "body", fuse=False, surface="skin")
     for s in (1, -1):
-        dn = unit(s * 0.42, -0.9, 0.12)
-        e = C + dn * R
-        look = eye_look(state, eye, CY, CI, line=0.2)
-        lk = look if s > 0 else (lambda f: (lambda u, v: f(-u, v)))(look)
-        k.decal(e, dn, (0.013, 0.021), lk, eps=0.003, rings=20, segs=56)
+        p, d = on(1.03 * s, -0.12); C.patch(k, tree, p, d, (0.043, 0.038), None, SPOT, eps=0.0035, rings=12, segs=72)
+    T0 = O + (0.0, 0.035, R * 1.1)
+    cord(b, 0, [T0 + (-0.004, 0, 0.0), T0 + (-0.045, 0.02, 0.066), T0 + (-0.078, 0.03, 0.15), T0 + (-0.088, 0.03, 0.222)], None, (1, 0, 0))
+    cord(b, 1, [T0 + (0.006, -0.002, 0.0), T0 + (0.082, 0.01, 0.036), T0 + (0.165, 0.016, 0.088), T0 + (0.228, 0.012, 0.14)], None, (0, 0, 1))
+    k_ob = b.build(voxel=0.006, smooth=4, band=0.006, wband=0.02)
+    for t in "RL":
+        C.share(k_ob, "arm" + t, "body", 0.35); C.share(k_ob, "leg" + t, "body", 0.35)
+    C.dots(b, k.name, [on(0.4 * s, 0.2) for s in (1, -1)], (0.0105, 0.0265), (0.026, 0.025), GOLD, glint=(5, 5), ink=INK)
+    k.export(out)
 
-k.build(voxel=0.004, smooth=3)
-k.eye_states(eyes)
-k.export(out)
+
+if __name__ == "__main__":
+    chingling(*args())
