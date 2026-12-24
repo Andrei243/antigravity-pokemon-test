@@ -15,7 +15,8 @@ namespace PokemonPlatinumEngine.Battle.Sim;
 // before the next thing happens.
 // Each step asks Due first (plan 49 · LB1): in a turn everything is due, always; in a battle on the clock only what
 // has come to its own time (BattleCore.Live.cs). A new step of a turn's end is a value of Timed, its seconds in
-// LiveTimes and a line of Running.
+// LiveTimes and a line of RunningNow: with no Due it would run whenever anything else's time came. (A Dynamax's steps
+// and the masks' have none: neither is to be had on the clock.)
 public sealed partial class BattleCore
 {
     /// <summary>Someone on the field is making an uproar: nobody can sleep.</summary>
@@ -143,7 +144,7 @@ public sealed partial class BattleCore
         // The terrain runs down (plan 06 · R19b; Showdown's onFieldResidual, after the weather)
         if (Due(Timed.Terrain) && Field.Terrain is { } terrain && Field.TerrainTurns > 0 && --Field.TerrainTurns == 0) EndTerrain(terrain);
         // And a tale (plan 46 · CP11)
-        TaleRunsDown();
+        if (Due(Timed.Tale)) TaleRunsDown();
         return true;
     }
 
@@ -201,7 +202,7 @@ public sealed partial class BattleCore
             if (b.IsActive) GMaxBurns(b);
             if (b.IsActive && Due(Timed.TerrainHeal, b)) GrassyTerrainHeals(b);
             // And Muma Pădurii's forest, a Grass type's (plan 46 · CP11)
-            if (b.IsActive) TaleForestHeals(b);
+            if (b.IsActive && Due(Timed.TaleHeal, b)) TaleForestHeals(b);
 
             // Roots and a ring of water give a sixteenth back
             // The roots have a moment of their own (subscript_ingrain_heal); the ring of water plays the heal's (plan 25 · Y3)

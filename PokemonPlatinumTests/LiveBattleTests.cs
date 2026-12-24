@@ -180,9 +180,10 @@ public class LiveBattleTests
     {
         // Two hundred battles of three against three drawn from the whole of the modern data: nothing the rules do in a
         // turn stops the clock, and everyone stays whole and on the disc
-        var species = PokemonDatabase.GetAll().Where(s => s.DexNumber >= 1).OrderBy(s => s.DexNumber).Select(s => s.Under(Ruleset.Modern)).ToList();
+        var species = PokemonDatabase.Everyone().Where(s => s.DexNumber >= 1).OrderBy(s => s.DexNumber).Select(s => s.Under(Ruleset.Modern)).ToList();
         var moves = MoveDatabase.GetAll().Where(m => m.Kind == MoveKind.Standard && MoveDatabase.Runs(m.Name)).OrderBy(m => m.Name, StringComparer.Ordinal).Select(m => m.Under(Ruleset.Modern)).ToList();
         var items = ItemDatabase.GetAll().Where(i => i.HoldEffect != null).OrderBy(i => i.Name, StringComparer.Ordinal).ToList();
+        var abilities = AbilityDatabase.GetAll().Select(a => a.Name).OrderBy(n => n, StringComparer.Ordinal).ToList();
         int landed = 0, ended = 0;
         for (int seed = 1; seed <= 200; seed++)
         {
@@ -193,6 +194,8 @@ public class LiveBattleTests
                 p.Moves.Clear();
                 while (p.Moves.Count < 4) p.Moves.Add(new Move(moves[draw.Next(moves.Count)]));
                 if (draw.Next(2) == 0) p.HeldItem = items[draw.Next(items.Count)];
+                // One in two has any ability of the table, ours among them
+                if (draw.Next(2) == 0) p.AbilityName = abilities[draw.Next(abilities.Count)];
                 return p;
             }
             var b = Live(new[] { Drawn(), Drawn(), Drawn() }, new[] { Drawn(), Drawn(), Drawn() }, trainer: true, rolls: new BattleRandom((uint)seed), mind: new Restless());
@@ -494,6 +497,37 @@ public class LiveBattleTests
         b = Live(Modern("Golem", 50), Modern("Snorlax", 50), sky: BattleWeather.Rain);
         Run(b, 40 * S);
         Assert.Equal(BattleWeather.Rain, b.Core.Field.Weather);
+    }
+
+    [Fact]
+    public void NothingRunsWhenAnothersTimeComes()
+    {
+        // A tale told by an ability, a Reflect, a burn, a poison and Leftovers, each beside the others: every one keeps its own seconds
+        var mine = Modern("Meganium", 50, "Reflect");
+        mine.AbilityName = "Eclipse";
+        mine.Status = StatusCondition.Burn;
+        mine.HeldItem = ItemDatabase.Get("Leftovers");
+        var foe = Modern("Snorlax", 80);
+        foe.Status = StatusCondition.Poison;
+        var b = Live(mine, foe);
+        Assert.NotNull(b.Core.Field.Tale);
+        int turns = b.Core.Field.Tale!.Turns, tale = 0, reflect = 0, up = 0;
+        var (burnt, bitten) = (0, 0);
+        int mineHad = mine.CurrentHP, foeHad = foe.CurrentHP;
+        for (int i = 0; i < 23 * S; i++)
+        {
+            b.Step(new() { Move = i == 0 ? 1 : 0 });
+            if (mine.CurrentHP < mineHad && b.Tick % (2 * S) == 0) burnt++;
+            if (foe.CurrentHP < foeHad) { bitten++; Assert.Equal(0, b.Tick % (3 * S)); }
+            (mineHad, foeHad) = (mine.CurrentHP, foe.CurrentHP);
+            if (b.Core.Field.Side(BattleSide.Player).Reflect) { if (up == 0) up = b.Tick; }
+            else if (up > 0 && reflect == 0) reflect = b.Tick - up;
+            if (b.Core.Field.Tale == null && tale == 0) tale = b.Tick;
+        }
+        Assert.Equal(turns * 4 * S, tale);
+        Assert.Equal(15 * S, reflect);
+        Assert.Equal(7, bitten);
+        Assert.True(burnt >= 7, $"burnt {burnt} times");
     }
 
     [Fact]

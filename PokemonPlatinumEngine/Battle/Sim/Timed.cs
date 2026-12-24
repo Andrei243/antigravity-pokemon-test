@@ -12,7 +12,7 @@ public enum Timed
 {
     // ---- what bites, or gives a little back, again and again
     Poison, Toxic, Burn, Curse, Nightmare, LeechSeed, Bind, WeatherWear, SeaOfFireBurn, SaltCure, Syrup, Octolock, BadDreams, Loose,
-    TerrainHeal, Roots, Item, ItemHarm, Ability, Affection, Shape,
+    TerrainHeal, TaleHeal, Roots, Item, ItemHarm, Ability, Affection, Shape,
 
     // ---- what a Pokémon has for a while
     Sleep, Freeze, Confusion, Recharge, Truant, SlowStart,
@@ -21,7 +21,7 @@ public enum Timed
 
     // ---- what a side, a place or the field has for a while
     Reflect, LightScreen, AuroraVeil, Mist, Safeguard, Tailwind, LuckyChant, Rainbow, SeaOfFire, Swamp,
-    Wish, Ahead, Echo, Weather, Terrain, TrickRoom, Gravity, WonderRoom, MagicRoom,
+    Wish, Ahead, Echo, Weather, Terrain, TrickRoom, Gravity, WonderRoom, MagicRoom, Tale,
 
     // ---- how long "this turn" and "the turn before" are
     Guard, SideGuard, Coat, Mark, IonDeluge, Roost, Blow, Acted, StagesMoved, HeadsUsed, FirstMoments, Failure, Fallen, EchoedVoice, Fusion,

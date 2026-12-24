@@ -141,8 +141,9 @@ public sealed partial class BattleCore
         var b = At(who);
         if (!b.IsActive) return LiveRefusal.Down;
         var v = b.Volatile;
-        if (b.Pokemon!.Status == StatusCondition.Sleep && !UsableAsleep(move.Data)) return LiveRefusal.Asleep;
-        if (b.Pokemon.Status == StatusCondition.Freeze && !move.Data.ThawsUser) return LiveRefusal.Frozen;
+        // (Snore and the moves that thaw their user among the rest, until LB2 says what they do here)
+        if (b.Pokemon!.Status == StatusCondition.Sleep) return LiveRefusal.Asleep;
+        if (b.Pokemon.Status == StatusCondition.Freeze) return LiveRefusal.Frozen;
         if (v.Recharging) return LiveRefusal.Recharging;
         if (Loafs(b)) return LiveRefusal.Loafing;
         if (b.IsHeldToItsMove) return v.LockedMove == move.Data ? LiveRefusal.None : LiveRefusal.Held;
@@ -330,9 +331,9 @@ public sealed partial class BattleCore
         foreach (var (rule, count) in new[]
         {
             (Timed.Terrain, Field.Terrain != null ? Field.TerrainTurns : 0), (Timed.TrickRoom, Field.TrickRoomTurns), (Timed.Gravity, Field.GravityTurns),
-            (Timed.WonderRoom, Field.WonderRoomTurns), (Timed.MagicRoom, Field.MagicRoomTurns)
+            (Timed.WonderRoom, Field.WonderRoomTurns), (Timed.MagicRoom, Field.MagicRoomTurns), (Timed.Tale, Field.Tale?.Turns ?? 0)
         })
-            if (count > 0) yield return new(rule, WholeField, rule == Timed.Terrain ? Field.Terrain : null, count);
+            if (count > 0) yield return new(rule, WholeField, rule == Timed.Terrain ? Field.Terrain : rule == Timed.Tale ? Field.Tale!.Id : null, count);
 
         foreach (var b in AllBattlers)
         {
@@ -364,6 +365,7 @@ public sealed partial class BattleCore
             if (v.Loose) yield return Of(Timed.Loose);
             if (v.Ingrained || v.AquaRing) yield return Of(Timed.Roots);
             if (Field.Terrain == FieldCondition.GrassyTerrain) yield return Of(Timed.TerrainHeal);
+            if (Field.Tale != null) yield return Of(Timed.TaleHeal);
             if (Field.Side(b.Side).SeaOfFire) yield return Of(Timed.SeaOfFireBurn);
             if (b.Ability?.Effect != null) yield return new(Timed.Ability, b.Place, b.Ability, 1);
             if (ItemEffectOf(b) != null)

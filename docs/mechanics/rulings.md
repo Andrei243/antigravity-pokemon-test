@@ -15091,7 +15091,7 @@ target its shape found. So damage, effects, abilities and items are a turn's.
 **Where a move lands.** Its shape is laid on the ground as it is told and never moves after. Whoever has any of their
 circle in it as it lands is hit; there is no accuracy roll (decision 5), an attack sent ahead (Future Sight) included. Accuracy and evasion
 stages are the shape's width, by the original's own table, between half and half as much again. A target outside is a
-target out of reach: the move is told and shown missing, a High Jump Kick crashes, a rampage ends. A move that is its user's or the field's
+target out of reach: the move is told and shown missing, a High Jump Kick crashes, a Rollout ends (a rampage goes on, as in a turn). A move that is its user's or the field's
 needs nobody anywhere. The rule that gives a move its shape from its data is the prototype's (`LiveMove.Of`); LB2 writes the table.
 
 **A turn spent getting ready** (Solar Beam, Fly) is a wind-up a second and a third longer, and the move lands as the strike of its second turn;
@@ -15115,7 +15115,7 @@ for five) or by a roll (a sleep) lasts as many times longer here, with nothing w
 | A sandstorm's or hail's wear; a loose Pokémon's | 3 | with the sky | The pace of poison, half its bite |
 | The sea of fire, Salt Cure | 2.5 | 20 | An eighth with nothing to cure it: between poison and a burn |
 | Syrup Bomb; Octolock | 2; 3 | 8; while held | Stages, so no faster than a move could take them |
-| Grassy Terrain, Ingrain, Aqua Ring, Leftovers, Black Sludge, the orbs, a Sticky Barb, affection's shaking off, shapes by HP | 3 | while there | What gives back goes at the pace of what bites, so they weigh against each other as in turns |
+| Grassy Terrain, a tale's forest, Ingrain, Aqua Ring, Leftovers, Black Sludge, the orbs, a Sticky Barb, affection's shaking off, shapes by HP | 3 | while there | What gives back goes at the pace of what bites, so they weigh against each other as in turns |
 | An ability of the turn's end (Speed Boost, Moody, Shed Skin, Harvest) | 4 | while there | Mostly stages for good: slower than any bite |
 | Sleep; Yawn | 1.5 | 3 to 6; 3 | What takes a Pokémon out of the fight is shortest: standing still is longest to whoever waits |
 | A freeze's roll of one in five | 1.5 | 7.5 on average | The same |
@@ -15133,7 +15133,7 @@ for five) or by a roll (a sleep) lasts as many times longer here, with nothing w
 | A rainbow, a sea of fire, a swamp | 3 | 12 | The same, their four turns |
 | Tailwind, Trick Room | 2.5 | 10; 12.5 | Changes who acts first, which on a clock is every second of it: shorter than a screen |
 | Gravity, Wonder Room, Magic Room | 3 | 15 | A screen's |
-| Weather, terrain | 4 | 20; 32 with a rock | The field's own, seen all the time: the longest of what is set |
+| Weather, terrain, a tale told by an ability (Eclipse) | 4 | 20; 32 with a rock | The field's own, seen all the time: the longest of what is set; a tale goes with the sky it brought |
 | Wish; Future Sight and Doom Desire; Echo Pouch | 2.5; 2; 3 | 5; 6; 3 | Comes while it is still remembered |
 | Protect, Endure, a side's guard | 1.5 | 1.5 | Longer than a wind-up is late to read, shorter than two moves |
 | Magic Coat, Snatch, Roost's grounding, having acted (Payback), stages just moved, two Fusion moves together | 2 | 2 | A turn's worth |
@@ -15150,7 +15150,7 @@ their Pokémon for 1.5 (a wild Pokémon's only, and no harm to the trainer).
 ### Readings
 
 - **"Still to act"** is winding up: a flinch catches only that, and breaks it (the move isn't spent); Sucker Punch works against an attack being wound up; Protect, Magic Coat and the guards never fail for want of anyone to act after them.
-- **Held to a move** (a rampage, an uproar, Rollout): that move alone may be told, at once each time.
+- **Held to a move** (a rampage, an uproar, Rollout): that move alone may be told, at once each time. Rollout is held by its uses, not by seconds: its five, or a miss.
 - **Pursuit** wound up as its target is called back lands where it was laid: it catches nobody leaving.
 - **Whoever leaves by a move or an item** (U-turn, an Eject Button) is followed by the first of the team's order: the clock doesn't stop to ask.
 - **Speed** is how fast a Pokémon walks, from half to twice its own pace with what the battle makes of it; two moves landing in one tick go quicker first, the player's between equals.
@@ -15158,6 +15158,6 @@ their Pokémon for 1.5 (a wild Pokémon's only, and no harm to the trainer).
 
 ### What waits (LB2 unless said)
 
-Paralysis's fits, confusion's own harm, love, and sleep as drowsiness (decision 8); priority, a Quick Claw and Stall beyond a halved wind-up; the items and abilities of accuracy; Lock-On.
+Paralysis's fits, confusion's own harm, love, sleep as drowsiness, and what is used through a sleep or a freeze (Snore, a move that thaws its user) (decision 8); priority, a Quick Claw and Stall beyond a halved wind-up; the items and abilities of accuracy; Lock-On.
 Refused on the clock until a row is written: moves that use another (Metronome, Mirror Move, Sleep Talk, Assist, Copycat, Me First, Nature Power, Instruct), Bide, Sky Drop, Shell Trap and the one-hit knockouts.
-Disobedience, locked hearts and the Mega gauge are LB5's; none of the other later mechanics is offered.
+Disobedience, locked hearts and the Mega gauge are LB5's; none of the other later mechanics is offered (so the turn's end's steps for a Dynamax, its G-Max fields and the masks have no seconds).

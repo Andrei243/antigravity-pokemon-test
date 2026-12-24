@@ -49,7 +49,7 @@ public sealed class LiveTimes
         Timed.Syrup => 2,
         Timed.Octolock => 3,
         // What gives back goes at the pace of what bites, so the two weigh against each other as they do in turns
-        Timed.TerrainHeal or Timed.Roots or Timed.Item or Timed.ItemHarm or Timed.Affection or Timed.Shape => 3,
+        Timed.TerrainHeal or Timed.TaleHeal or Timed.Roots or Timed.Item or Timed.ItemHarm or Timed.Affection or Timed.Shape => 3,
         // An ability of the turn's end changes stages for good (Speed Boost, Moody): slower than any bite
         Timed.Ability => 4,
 
@@ -71,7 +71,8 @@ public sealed class LiveTimes
         Timed.Rainbow or Timed.SeaOfFire or Timed.Swamp => 3,
         Timed.Tailwind or Timed.TrickRoom => 2.5,
         Timed.Gravity or Timed.WonderRoom or Timed.MagicRoom => 3,
-        Timed.Weather or Timed.Terrain => 4,
+        // (a tale, which an ability can tell, goes with the sky it brought)
+        Timed.Weather or Timed.Terrain or Timed.Tale => 4,
         // What is on its way comes while it is still remembered
         Timed.Wish => 2.5,
         Timed.Ahead => 2,
