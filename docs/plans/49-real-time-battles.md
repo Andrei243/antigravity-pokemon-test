@@ -21,7 +21,8 @@ Written 2026-12-15, before any session, on the user's answer B2 of 2026-12-14 (`
 own over the core; 3, **not the beat: everything is counted in seconds**, so each rule that counts in turns gets a time of its own
 (the alternative below; LB1 writes the table of times and the beat is gone from the design, the face and decision 8 included); 4, every
 move the era's Pokémon learn; 5, no accuracy roll. The wind-up's look is the **filling glow** and the camera is the **high** one.
-Decisions 6 to 12 are still open.
+Decisions 6 to 12: **approved as recommended**, the same day
+(8 timed in seconds, as 3 has it).
 
 Each has a recommended answer first. Session LB0 is a prototype made so that questions 1 to 5 are answered from pictures and a played battle, not from this text, as plan 30 · FM0 and plan 32 · OW0 were.
 
