@@ -38,6 +38,13 @@
         { "species": "Whiscash", "minLevel": 63, "maxLevel": 65, "weight": 6 },
         { "species": "Barraskewda", "minLevel": 63, "maxLevel": 65, "weight": 4 }
       ],
+      "fishing": [
+        { "species": "Barboach", "minLevel": 60, "maxLevel": 62, "weight": 45 },
+        { "species": "Arrokuda", "minLevel": 60, "maxLevel": 62, "weight": 25 },
+        { "species": "Basculin-White-Striped", "minLevel": 61, "maxLevel": 63, "weight": 18 },
+        { "species": "Whiscash", "minLevel": 63, "maxLevel": 65, "weight": 7 },
+        { "species": "Barraskewda", "minLevel": 63, "maxLevel": 65, "weight": 5 }
+      ],
       "density": 4, "cap": 3
     }
   ],

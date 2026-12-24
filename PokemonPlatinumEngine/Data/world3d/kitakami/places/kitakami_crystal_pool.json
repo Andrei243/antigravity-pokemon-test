@@ -41,6 +41,13 @@
         { "species": "Whiscash", "minLevel": 63, "maxLevel": 65, "weight": 5 },
         { "species": "Milotic", "minLevel": 65, "maxLevel": 66, "weight": 1 }
       ],
+      "fishing": [
+        { "species": "Barboach", "minLevel": 60, "maxLevel": 62, "weight": 50 },
+        { "species": "Tynamo", "minLevel": 60, "maxLevel": 62, "weight": 25 },
+        { "species": "Whiscash", "minLevel": 63, "maxLevel": 65, "weight": 15 },
+        { "species": "Feebas", "minLevel": 60, "maxLevel": 62, "weight": 8 },
+        { "species": "Milotic", "minLevel": 65, "maxLevel": 66, "weight": 2 }
+      ],
       "density": 5, "cap": 3
     }
   ],

@@ -60,7 +60,7 @@ public class IsleOfArmorTests
         foreach (string key in Areas.Where(k => k is not ("armor_brawlers_cave" or "armor_warm_up_tunnel")))
             Assert.True(map.Calendar!.Keeps(key), $"{key} has no column of the calendar");
         foreach (string key in Areas) Assert.Contains(map.Zones, z => z.Place == key);
-        foreach (var slot in map.Zones.SelectMany(z => z.Slots.Concat(z.Rustle)))
+        foreach (var slot in map.Zones.SelectMany(z => z.Slots.Concat(z.Rustle).Concat(z.Fishing)))
         {
             var species = PokemonDatabase.Get(slot.Species) ?? PokemonDatabase.SpeciesOfForm(slot.Species);
             Assert.True(species != null, slot.Species);

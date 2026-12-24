@@ -157,6 +157,8 @@ public sealed class SpeciesSources
                     foreach (var slot in zone.Slots) inTheField.Add((slot.Species, $"{zone.Place}: {zone.Name}, in the field"));
                     // and its rustling grass's (plan 33 · GL2)
                     foreach (var slot in zone.Rustle) inTheField.Add((slot.Species, $"{zone.Place}: {zone.Name}, in its rustling grass"));
+                    // and what bites a rod in its water (rulings, "Fishing in the open maps")
+                    foreach (var slot in zone.Fishing) inTheField.Add((slot.Species, $"{zone.Place}: {zone.Name}, on a rod"));
                 }
                 foreach (var list in map.Sites.Values) openSites.AddRange(list);
             }
@@ -205,7 +207,7 @@ public sealed class SpeciesSources
                 var given = RegionDatabase.All.SelectMany(r => r.Starters.Select(s => (s, $"{r.Id}'s professor's three")))
                     // and the open regions' zones, whose Pokémon are met in the field (plan 33 · GL1), with their rustling
                     // grass's (GL2)
-                    .Concat(openMaps.SelectMany(m => m.Zones.SelectMany(z => z.Slots.Concat(z.Rustle).Select(s => (s.Species, $"{z.Place}: {z.Name}, in the field")))))
+                    .Concat(openMaps.SelectMany(m => m.Zones.SelectMany(z => z.Slots.Concat(z.Rustle).Concat(z.Fishing).Select(s => (s.Species, $"{z.Place}: {z.Name}, in the field")))))
                     // and Galar's Max Raid dens (plan 33 · GL3)
                     .Concat(Models.Raids.Galar.Dens.SelectMany(d => d.Rows.Select(r => (r.Species, $"{d.Area}: the den {d.Id}"))));
                 var found = Gather(worlds, sinnohWorld, ScriptLibrary.Default, Rooms().ToList(), _ => true, given, ownCounters: false,

@@ -686,6 +686,12 @@ public partial class GameEngine
         }
         if (FishingAttempt.RodOf(item) is { } rod)
         {
+            // In an open map the line is cast the way the player faces, wherever that is (rulings, "Fishing in the open maps")
+            if (flow.Open is { } openField)
+            {
+                CastInTheOpen(openField, rod);
+                return;
+            }
             if (!FishingAttempt.CanCast(flow.Map, x, y, flow.Player.Facing, flow.Player.HeightOn(flow.Map)))
             {
                 ShowNotification(Text.Of("engine.noWater"));

@@ -58,7 +58,7 @@ public class TerariumTests
         // regions' first partners stand only in the four zones the League club's dues open (IndigoDiskTests)
         string[] later = RegionDatabase.All.SelectMany(r => r.Starters).Concat(new[] { "Gouging Fire", "Raging Bolt", "Iron Crown", "Iron Boulder", "Walking Wake",
             "Iron Leaves", "Terapagos", "Pecharunt", "Hydrapple", "Archaludon" }).ToArray();
-        foreach (var slot in map.Zones.Where(z => z.OpenedBy == null).SelectMany(z => z.Slots.Concat(z.Rustle)))
+        foreach (var slot in map.Zones.Where(z => z.OpenedBy == null).SelectMany(z => z.Slots.Concat(z.Rustle).Concat(z.Fishing)))
         {
             var species = PokemonDatabase.Get(slot.Species) ?? PokemonDatabase.SpeciesOfForm(slot.Species);
             Assert.True(species != null, slot.Species);

@@ -56,13 +56,38 @@
     { "name": "a house on the quay", "min": [116, 25.4, -1026], "max": [130, 32, -1014], "building": { "kind": "house", "town": "galar", "storeys": 2 } },
     { "name": "the lighthouse", "min": [138, 25.4, -1028], "max": [146, 44, -1020], "building": { "kind": "lighthouse", "town": "galar" } }
   ],
+  "zones": [
+    // (plan 32 · OW7's water zones; a rod's table after Sword and Shield's for the place) The harbour
+    {
+      "name": "hulbury_harbour",
+      "water": true,
+      "polygon": [[62, -1058], [158, -1058], [158, -1034], [62, -1034]],
+      "minY": 23.9, "maxY": 24.9,
+      "slots": [
+        { "species": "Arrokuda", "minLevel": 17, "maxLevel": 20, "weight": 30 },
+        { "species": "Basculin", "minLevel": 17, "maxLevel": 20, "weight": 20 },
+        { "species": "Wingull", "minLevel": 17, "maxLevel": 20, "weight": 20 },
+        { "species": "Mantyke", "minLevel": 18, "maxLevel": 20, "weight": 10 },
+        { "species": "Chinchou", "minLevel": 17, "maxLevel": 20, "weight": 15, "time": "Night" },
+        { "species": "Chewtle", "minLevel": 17, "maxLevel": 20, "weight": 10 }
+      ],
+      "fishing": [
+        { "species": "Arrokuda", "minLevel": 17, "maxLevel": 20, "weight": 50 },
+        { "species": "Chinchou", "minLevel": 17, "maxLevel": 20, "weight": 20 },
+        { "species": "Chewtle", "minLevel": 17, "maxLevel": 20, "weight": 15 },
+        { "species": "Basculin", "minLevel": 17, "maxLevel": 20, "weight": 10 },
+        { "species": "Wishiwashi", "minLevel": 18, "maxLevel": 20, "weight": 5 }
+      ],
+      "density": 2, "cap": 5
+    }
+  ],
   "people": [
     {
       "name": "mine_2_staffer", "at": [100, 26.3, -969], "yaw": 180, "look": "clerk", "displayName": "League Staff",
       "lines": ["Galar Mine No. 2 runs south under the banks to Motostoke. It's open to challengers with the Water Badge."]
     },
     {
-      "name": "hulbury_fisherman", "at": [104, 26.3, -1026], "yaw": 180, "look": "fisherman", "displayName": "Fisherman",
+      "name": "hulbury_fisherman", "at": [104, 26.3, -1026], "yaw": 180, "look": "fisherman", "displayName": "Fisherman", "script": "RodFisher",
       "lines": ["The catch comes in at dawn and it's on a plate in the restaurant by noon. Hulbury lives on the sea."]
     },
     {

@@ -64,6 +64,29 @@
     { "name": "the wall round the west cottage's yard", "kind": "stoneWall", "min": [-49.6, 8, 3], "max": [-49, 9.2, 18], "faces": "left" },
     { "name": "the wall along the lane's top", "kind": "stoneWall", "min": [-14, 8, -28.6], "max": [-9, 9.2, -28] }
   ],
+  "zones": [
+    // (plan 32 · OW7's water zones; the rod's table ours, since Scarlet and Violet have no fishing) The sea below the cliffs
+    {
+      "name": "cabo_sea",
+      "water": true,
+      "polygon": [[-52, 56], [90, 56], [90, 66], [-52, 66]],
+      "minY": -0.5, "maxY": 0.5,
+      "slots": [
+        { "species": "Magikarp", "minLevel": 2, "maxLevel": 4, "weight": 30 },
+        { "species": "Arrokuda", "minLevel": 2, "maxLevel": 4, "weight": 25 },
+        { "species": "Finizen", "minLevel": 2, "maxLevel": 4, "weight": 20 },
+        { "species": "Wingull", "minLevel": 2, "maxLevel": 4, "weight": 15 },
+        { "species": "Luvdisc", "minLevel": 2, "maxLevel": 4, "weight": 10 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 2, "maxLevel": 4, "weight": 55 },
+        { "species": "Arrokuda", "minLevel": 2, "maxLevel": 4, "weight": 25 },
+        { "species": "Luvdisc", "minLevel": 2, "maxLevel": 4, "weight": 15 },
+        { "species": "Finneon", "minLevel": 3, "maxLevel": 4, "weight": 5 }
+      ],
+      "density": 3, "cap": 3
+    }
+  ],
   "people": [
     // The director and the president on the terrace, waiting with the three (hidden once the battle is over)
     {

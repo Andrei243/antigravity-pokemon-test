@@ -76,6 +76,18 @@ public static class OpenHabitats
                     if (time is OpenSlotTime.Any or OpenSlotTime.Day) Add(habitat.Day ??= new(), slot.Species);
                     if (time is OpenSlotTime.Any or OpenSlotTime.Night) Add(habitat.Night ??= new(), slot.Species);
                 }
+                // What each rod hooks in a zone of the water (rulings, "Fishing in the open maps")
+                foreach (var rod in Enum.GetValues<Overworld.FishingRod>())
+                    foreach (var slot in OpenFishing.Bites(rod, zone.Fishing ?? new List<OpenSlotFile>(), s => s.Weight))
+                    {
+                        if (PokemonDatabase.Get(slot.Species)?.IsPastHundred == true) continue;
+                        Add(rod switch
+                        {
+                            Overworld.FishingRod.Old => habitat.OldRod ??= new(),
+                            Overworld.FishingRod.Good => habitat.GoodRod ??= new(),
+                            _ => habitat.SuperRod ??= new()
+                        }, slot.Species);
+                    }
                 file.Areas.Add(habitat);
             }
             if (own.Land.Count > 0 || own.Surf is { Count: > 0 }) ours.Add((area.Key, own));

@@ -55,7 +55,7 @@ public class CrownTundraTests
         foreach (string key in Areas.Where(k => k != "tundra_freezington")) Assert.Contains(map.Zones, z => z.Place == key);
         string[] later = { "Regirock", "Regice", "Registeel", "Regieleki", "Regidrago", "Articuno", "Zapdos", "Moltres", "Cobalion", "Terrakion",
             "Virizion", "Glastrier", "Spectrier", "Calyrex" };
-        foreach (var slot in map.Zones.SelectMany(z => z.Slots.Concat(z.Rustle)))
+        foreach (var slot in map.Zones.SelectMany(z => z.Slots.Concat(z.Rustle).Concat(z.Fishing)))
         {
             var species = PokemonDatabase.Get(slot.Species) ?? PokemonDatabase.SpeciesOfForm(slot.Species);
             Assert.True(species != null, slot.Species);

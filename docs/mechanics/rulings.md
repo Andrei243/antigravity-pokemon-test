@@ -14031,7 +14031,7 @@ part; ours throughout, on Legends: Arceus's beats as publicly described):
   the whole game (`PlaythroughTests`): the first sitting's "can't be reached in play" no longer holds.
 - **Not built, for want of an engine piece** (each said, not worked round): wild Pokémon on an open map come out only
   on walkable ground and never on swum water (`OpenWild.Spawn`), and a rod casts only on a grid map's tiles, so the
-  delta and the sea had no water encounters (built since: "Wild Pokémon that swim in the open maps"; a rod still doesn't); scripts have no clock and the open map no bells, buoys or tower
+  delta and the sea had no water encounters (built since: "Wild Pokémon that swim in the open maps", and for a rod "Fishing in the open maps"); scripts have no clock and the open map no bells, buoys or tower
   figures, so neither gym's open-world trial (the buoy course against the clock, the glide between reed towers) is
   built, and no gym's badge waits for a trial; no buoy or shoal figure exists to mark where a swimmer is turned back.
 
@@ -15000,5 +15000,42 @@ swimming and met by swimming into it.
   Chilling Waterhead's spring and the gorge's river (60 to 66). The pike, the goby and the paddies' three fish left the land
   rows they had stood in for want of water. Izvoras, Morunel, Somnel, Brotacel, Delfinel, Calutmar, Meduzel, Proteu, Serpel
   and Cormoran of Carpathia live in the wild for the first time.
-- **A rod still casts on the grid's maps alone.** The waters of Galar, the Isle of Armor, the Crown Tundra and Paldea's own
-  land have no zones of the water yet: each is a zone in its place's file.
+- **Every other open region's waters** (2026-12-24, placed here, for the user to confirm), at the levels of the land round
+  them and with species of each region's own Pokédex. **Galar**, after what swims there in Sword and Shield: Route 2's lake
+  (5 to 7), Hulbury's harbour (17 to 20), the lakes of Miloch and of Outrage, the river under Bridge Field and Circhester Bay
+  (36 to 41), where Arrokuda and Wailmer had stood among Route 9's land rows. **The Isle of Armor** (58 to 64): the sea in four parts, the
+  lagoon and the wetlands' two pools. **The Crown Tundra** (62 to 68): Ballimere Lake, the Frigid Sea and the Giant's Bed's
+  pool. The isle's and the tundra's six older zones "of the water" had been laid on the bed of the sea, where nobody comes
+  out: they are zones of the water now, their polygons the whole of their water. **Paldea** (2 to 46): the sea below Cabo
+  Poco, off Poco Path and off the South Province, Porto Marinada's, Levincia's, Cascarrafa's basin and Casseroya Lake
+  (`false_dragon`). **The Terarium** (66 to 71): the Coastal Biome's sea, the Savanna's waterhole and the Polar tarn.
+- **Where Sword's sea and Shield's differ** (Clauncher and Skrelp) both live in ours, in either version's game.
+- **Lake Axewell and the Giant's Mirror's water are under a metre deep** as baked, so nothing swims in them and no rod
+  reaches a fish there; deepening them is a change of the land and its bake. The Motostoke Riverbank has no water at all.
+
+## Fishing in the open maps (2026-12-24)
+
+The three rods are used from the bag in an open map as on the grid, and what follows the cast is the grid's own (the
+original's fishing task: the wait, the "!" and the rod's moment to press in, the timing assist, the words). Ours:
+
+- **Where a line goes.** Straight ahead of the way the player faces, onto the first water deep enough to swim (over 1.1 m)
+  between one and eight metres off and no more than six metres below the feet. The line flies out level with the eyes and drops: it goes over
+  a quay's edge and a kerb, never through a wall or a deck. Fished on foot: whoever rides gets off, and nobody casts while
+  swimming. Levincia's sea has no table: its sea wall stands sixteen metres over it, so no line reaches it.
+- **What bites** is the `fishing` table of the zone of the water the float lies in: **one table for the three rods**, since
+  Sword and Shield have one rod. The **Old Rod** hooks its commonest species alone, the **Good Rod** those that make fifteen
+  in a hundred or more, the **Super Rod** every one. Whether anything bites at all is Platinum's chance: 25, 50 and 75 in a
+  hundred. Water no zone holds never bites.
+- **Whose tables.** Galar's, the Isle of Armor's and the Crown Tundra's are Sword and Shield's own for each place, by
+  species and share, at our levels; a species the island's or the tundra's Pokédex lacks here is left out (Dhelmise off the isle's Challenge
+  Beach, Wailmer in the Frigid Sea, where Pincurchin takes its share), and Circhester Bay's joins Route 9's two. Scarlet
+  and Violet have no fishing: Paldea's, Kitakami's and the Terarium's are ours, of what swims there and Magikarp. So are
+  Carpathia's (the goby and the seahorse of the sea, the catfish, the pike and the sturgeon fry of the river, the newt and
+  the blind Proteu). Nothing with wings comes up on a line.
+- **A hooked Pokémon** is fought on the water's stage, counts as fished (the Lure Ball, the Hooked mark), goes on the chain
+  of hooks (a spot is two metres square) and is the place's one meeting under a Nuzlocke, as on the grid. While the rod is
+  out people go on about their day and nothing wild comes out or comes over.
+- **Where the rods are had.** No open region gave one, so a game begun there had none: a fisher in each now does
+  (`common.RodFisher`: Plaureni's in Carpathia, Hulbury's in Galar, Cascarrafa's in Paldea): the Old Rod at once, the Good
+  Rod from three of the region's badges, the Super Rod from six, none to who already holds a better one.
+- **The Pokédex's area page** lists each species by the rods that hook it.
