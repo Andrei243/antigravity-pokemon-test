@@ -1,101 +1,59 @@
 # Murkrow sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/murkrow.py -- <the export's Murkrow.glb> <out.glb>
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): a witch who is all
+# hat and broom. The hat has a real brim, tilted over the eyes, and a crown broken into three points; under it a big hooked
+# beak and two sulky red-ringed eyes; a neck like a stalk out of a torn collar, a round belly, and behind it, tied on with a red band,
+# the broom, a great sheaf of feathers wider than the bird. Yellow slippers for feet.
+#
+# murkrow(src, out, crown): crown is how high the hat's points stand; murkrowf.py builds the female with a lower one.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, tri, unit, eye_look, args
+from sculptkit import Kit, outward, srgb, smoothstep, unit, args, sibling
 
-src, out = args()
-k = Kit(src, coat="fur")
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at; ball = sibling("riolu").ball
+NAVY, NAVYDK, NAVYLT, GOLD, GOLDDK, GOLDLT, WHITE, RED, INK = "#1F4680", "#122A54", "#3A6AAC", "#EFC650", "#BE8E2C", "#FAE394", "#F6F6F8", "#DB3A2E", "#0C1226"
+q = 0.00158
+BROOM = [(308, 303, 10), (339, 298, 4), (383, 304, 14), (432, 321, 0), (408, 371, 22), (417, 415, 6), (410, 437, 24), (374, 441, 40), (375, 462, 10), (333, 449, 26), (322, 312, -36), (366, 312, -48), (412, 344, -44), (400, 396, -54), (390, 428, -46), (350, 452, -34), (300, 334, -34), (396, 352, 40), (384, 398, 46), (344, 420, 48), (356, 340, 44), (318, 350, 40), (320, 432, -30)]
 
-NAVY, DEEP, BEAK, RED, CLAW = "#24396C", "#1B2B55", "#F0CB5A", "#D8302E", "#F4F2EE"
 
-# A round ball of a body, a short neck and a round head
-H = np.array([0, -0.075, 0.48])
-k.add("body", ell((0, 0.01, 0.29), (0.125, 0.14, 0.125)), NAVY, "body")
-k.add("neck", ell((0, -0.045, 0.39), (0.065, 0.06, 0.06)), NAVY, "head")
-k.add("head", ell(H, (0.095, 0.095, 0.09)), NAVY, "head")
-# Wings folded to the sides, their tips sweeping back
-k.add("wing", ell((0.11, 0.035, 0.3), (0.035, 0.11, 0.085), rot=(-20, 0, -6)), NAVY, "wing{s}", mirror=True)
+def add_body(b, V):
+    V.lump("belly", "body", 196, 386, 0, (60, 54, 56), NAVY, 0, sub=5, fuse=True); V.flesh("rump", "body", [(210, 378, 0, 48), (230, 383, -2, 32), (247, 389, -3, 10)], NAVY); V.flesh("bust", "body", [(192, 356, 0, 44), (191, 336, 0, 24), (191, 318, 0, 12), (191, 300, 0, 10.5)], NAVY); V.flesh("stalk", "head", [(191, 308, 0, 10.5), (192, 290, 2, 11), (194, 276, 4, 16)], NAVY)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; b.paint(lambda P: 0.55 * smoothstep(394, 440, Y(P)), NAVYDK, on=["belly", "rump"]); b.paint(lambda P: 0.55 * smoothstep(0, -52, D(P)), NAVYDK, on=["belly", "rump", "bust"]); b.paint(lambda P: 0.6 * np.exp(-(((np.stack(V.pic(P), 1) - (190, 366)) / (28, 22)) ** 2).sum(1)) * (D(P) > 0), NAVYLT, on=["belly", "bust"])
+    for i, (x, y, d) in enumerate(((153, 316, 4), (163, 308, 24), (178, 313, 38), (204, 312, 36), (217, 309, 20), (230, 312, 0), (222, 308, -24), (200, 306, -38), (176, 306, -36), (158, 310, -20))):
+        V.leaf(f"ruff{i}", "body", [(191 + (x - 191) * 0.25, 338, d * 0.3, 9), (191 + (x - 191) * 0.62, 328, d * 0.75, 9.5), (x, y, d, 0.8)], (NAVY, "#274F8C")[i % 2], 0.5, seg=10)
+    for s, bone, L in ((1, "wingR", [(204, 344, 36, 16), (220, 368, 46, 28), (234, 394, 40, 20), (246, 416, 26, 1)]), (-1, "wingL", [(184, 348, -40, 14), (188, 376, -50, 24), (198, 402, -46, 17), (208, 422, -38, 1)])):
+        V.leaf("wing" + "LR"[s > 0], bone, L, "#224A86", 0.42, seg=16)
+    for t, bone, x, d in (("R", "legR", 198, 24), ("L", "legL", 228, -22)):
+        g = 498 + 0.17 * d; V.flesh("shank" + t, bone, [(x, 426, d, 10), (x, 452, d, 8.5), (x + 2, g - 14, d, 10)], GOLD, seg=16)
+        for i, (dx, dd) in enumerate(((-56, 6), (-40, 30), (30, 2))):
+            p = lambda u, h: (x + 2 + dx * u, g - h + 0.17 * dd * u, d + dd * u); V.flesh(f"toe{t}{i}", bone, [(*p(0.05, 12), 11), (*p(0.55, 9.5), 9.5), (*p(0.95, 8), 7.5)], GOLD, seg=14); V.leaf(f"nail{t}{i}", bone, [(*p(0.95, 9), 6.5), (*p(1.12, 7), 5.8), (*p(1.32, 1), 0.8)], WHITE, 0.85, seg=10)
+    b.paint(lambda P: 0.5 * smoothstep(450, 430, Y(P)), GOLDDK, on=["shank"])
 
-# The ruff: a ring of short feathers splayed out and down where the head meets the body
-for i in range(12):
-    a = 2 * math.pi * i / 12
-    d = np.array([math.sin(a), -math.cos(a), 0])
-    base = np.array([0, -0.035, 0.405]) + d * 0.045
-    tip = base + d * 0.06 + np.array([0, 0, -0.035 + 0.01 * (i % 2)])
-    side = np.cross(d, (0, 0, 1.0))
-    k.add(f"ruff{i}", blade([base, (base + tip) / 2, tip], [0.02, 0.016, 0.002], np.cross(side, tip - base), 0.35),
-          NAVY, "head", fuse=False)
 
-# The witch's hat: a wide brim tilted down to the back, and a crown of three swept feathers
-def brim(V):
-    V = V.copy()
-    th = np.arctan2(V[:, 1], V[:, 0])
-    V[:, 0] *= 1 + 0.04 * np.sin(5 * th); V[:, 1] *= 1 + 0.04 * np.sin(5 * th)
-    return V
-k.add("brim", ell((0, -0.06, 0.555), (0.175, 0.16, 0.014), rot=(8, 0, 0), deform=brim), NAVY, "head", fuse=False)
-k.add("cap", ell((0, -0.055, 0.565), (0.085, 0.085, 0.05)), NAVY, "head", fuse=False)
-for i, (b, t, r) in enumerate([((0, -0.07, 0.58), (0.0, -0.06, 0.75), 0.07),
-                               ((0.03, -0.03, 0.58), (0.06, 0.06, 0.70), 0.055),
-                               ((-0.03, -0.03, 0.58), (-0.06, 0.06, 0.70), 0.055),
-                               ((0, -0.1, 0.575), (0.0, -0.17, 0.67), 0.045)]):
-    b, t = np.array(b), np.array(t)
-    m = b + (t - b) * 0.45 + np.array([0, 0.012, 0])
-    k.add(f"crown{i}", blade([b, m, t], [r, r * 0.65, 0.003], (1, 0, 0) if i in (0, 3) else (0, 1, 0), 0.4),
-          NAVY, "head", fuse=False)
+def add_broom(b, V):
+    V.roll("band", "body", [(243, 388, -2, 8), (250, 389, -3, 10.5), (257, 390, -4, 10.5), (264, 390, -5, 8)], RED, seg=16); r0 = np.array((262.0, 390.0))
+    V.lump("sheaf", "body", 312, 378, -8, (42, 40, 28), NAVY, 0, sub=4, surface="fur")
+    for i, (x, y, d) in enumerate(BROOM):
+        t = np.array((x, y), float); w = 21 if abs(d) < 30 else 18; m1, m2 = r0 + (t - r0) * 0.38, r0 + (t - r0) * 0.72; bow = (0, 10 if y > 390 else -10)
+        V.leaf(f"straw{i}", "body", [(*r0, -4 + d * 0.1, 7), (*(m1 + bow), d * 0.7 - 4, w), (*(m2 + np.array(bow) * 0.5), d * 0.95 - 6, w * 0.85), (*t, d - 8, 0.9)], (NAVY, "#28528F", "#1A3C70")[i % 3], 0.6, seg=12)
 
-# The crooked beak: a long upper bill hooked down over a short lower one
-k.add("beak", tube([(0, -0.14, 0.475), (0, -0.2, 0.47), (0, -0.245, 0.45), (0.005, -0.258, 0.42), (0.008, -0.248, 0.4)],
-                   [0.048, 0.04, 0.028, 0.014, 0.003]), BEAK, "head", fuse=False, surface="shell")
-k.add("jaw", ell((0, -0.19, 0.438), (0.035, 0.05, 0.016), rot=(10, 0, 0)), BEAK, "head", fuse=False, surface="shell")
 
-# The broom of a tail: a fan of ragged feathers out behind, a red band where it meets the body
-k.add("band", ell((0, 0.155, 0.28), (0.04, 0.025, 0.042)), RED, "tail", fuse=False)
-k.add("tailbase", ell((0, 0.27, 0.31), (0.035, 0.13, 0.1), rot=(-10, 0, 0)), NAVY, "tail", fuse=False)
-for i, a in enumerate(np.linspace(-38, 52, 9)):
-    r = math.radians(a)
-    for x in (-0.018, 0.018) if i % 2 else (0.0,):
-        d = np.array([x * 2, math.cos(r), math.sin(r)])
-        base = np.array([x, 0.17, 0.285])
-        L = 0.2 + 0.06 * math.cos(math.radians(a - 8) * 1.6)
-        tip = base + d * L
-        mid = base + d * L * 0.5
-        k.add(f"tail{i}{x}", blade([base, mid, tip], [0.035, 0.03, 0.003], (1, 0, 0), 0.4), NAVY if x == 0 else DEEP,
-              "tail", fuse=False)
+def add_hat(b, V, crown):
+    up = lambda L: [(x, 204 - (204 - y) * crown if y < 204 else y, d, r) for x, y, d, r in L]
+    a, t = math.radians(19), 0.24; e = V.m * V.E; up_ = Z * math.cos(a) + e * math.sin(a); V.b.add("brim", outward(ball(V.at(188, 231, 2), np.array((114, 80, 9)) * V.q, e * math.cos(a) - Z * math.sin(a), up_ * math.cos(t) - V.N * math.sin(t), sub=5)), "#1C4078", "head", fuse=False, surface="fur")          # its near edge lifted off the eyes; V.lump("band_", "head", 206, 218, 4, (56, 30, 48), NAVY, 19, sub=4, fuse=True)
+    for n, L in (("point0", [(208, 206, 6, 50), (222, 174, 2, 36), (240, 138, -2, 17), (250, 119, -4, 7), (253, 110, -5, 2)]), ("point1", [(226, 214, 0, 42), (256, 198, -6, 26), (281, 185, -10, 11), (299, 177, -13, 2)]), ("point2", [(172, 204, 14, 34), (161, 178, 18, 20), (157, 156, 18, 9), (155, 142, 18, 2.5)])):
+        V.flesh(n, "head", up(L), NAVY, seg=24)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; rim = lambda P: Y(P) - (235 + (X(P) - 188) * 0.344); b.paint(lambda P: 0.55 * smoothstep(0, -44, D(P)), NAVYDK, on=["point", "band_", "skull"]); b.paint(lambda P: 0.5 * np.exp(-(((np.stack(V.pic(P), 1) - (186, 184)) / (30, 26)) ** 2).sum(1)) * (D(P) > 0), NAVYLT, on=["point", "band_"]); b.paint(lambda P: 0.5 * smoothstep(-24, -10, rim(P)), NAVYDK, on=["band_", "point"])
+    V.roll("beak", "head", [(184, 281, 44, 7), (164, 273, 56, 15), (140, 270, 66, 18.5), (123, 276, 71, 17.5), (113, 290, 74, 11), (111, 304, 75, 3)], GOLD, seg=20); V.roll("ridge", "head", [(165, 240, 50, 5), (161, 252, 56, 10), (150, 262, 62, 14)], GOLD, seg=16); V.roll("lip", "head", [(158, 280, 56, 11), (184, 285, 50, 8), (202, 288, 42, 5.5), (211, 288, 36, 3)], GOLD, seg=14); V.leaf("jaw", "head", [(190, 284, 40, 7), (166, 292, 50, 9), (148, 296, 58, 7), (134, 296, 62, 1.5)], "#D6A63C", 0.7, seg=14, surface="shell")
 
-# Thin yellow legs on yellow feet, three toes forward and one back, white claws
-for s, side in ((1, "R"), (-1, "L")):
-    x = 0.05 * s
-    k.add(f"leg{side}", tube([(x, 0.0, 0.2), (x * 1.08, -0.005, 0.1), (x * 1.1, -0.01, 0.035)], [0.017, 0.014, 0.014]),
-          BEAK, f"leg{side}", fuse=False, surface="shell")
-    base = np.array([x * 1.1, -0.01, 0.025])
-    for i, ang in enumerate((-30, 0, 30, 180)):
-        rr = math.radians(ang)
-        d = np.array([math.sin(rr), -math.cos(rr), 0])
-        tip = base + d * (0.065 if ang != 180 else 0.04) + np.array([0, 0, -0.012])
-        k.add(f"toe{side}{i}", tube([base, (base + tip) / 2 + np.array([0, 0, 0.005]), tip], [0.013, 0.011, 0.009]),
-              BEAK, f"leg{side}", fuse=False, surface="shell")
-        k.add(f"claw{side}{i}", tube([tip, tip + (d + np.array([0, 0, -0.4])) * 0.02], [0.008, 0.0015]), CLAW,
-              f"leg{side}", fuse=False, surface="shell")
 
-# The eyes: white with a red iris round a white pupil, the lid half down and slanting to the beak in a scowl
-CW, CR, CN, CK = srgb("#F8F6F2"), srgb(RED), srgb(NAVY), srgb("#0E1426")
-def eye(u, v):
-    c = np.tile(CW, (len(u), 1))
-    r = np.sqrt((u + 0.08) ** 2 + (v + 0.12) ** 2)
-    c[r < 0.5] = CR
-    c[r < 0.3] = CW
-    c[r < 0.13] = CR
-    lid = 0.3 + 0.3 * u                         # lower toward the beak (u inward is negative)
-    c[v > lid] = CN
-    c[np.abs(v - lid) < 0.1] = CK
-    return c
-E = np.array([0.052, -0.148, 0.5])
-de = unit(0.55, -0.83, 0.05)
-def eyes(state):
-    k.decal(E, de, (0.03, 0.036), eye_look(state, eye, CN, CK), eps=0.006, rings=20, segs=56, mirror=True)
+def murkrow(src, out, crown=1.0):
+    k = Kit(src, coat="fur"); b = lx.Beast(k); V = Low(b, q, 204, 498, slope=-0.30); V.lump("skull", "head", 194, 256, 6, (50, 45, 44), NAVY, 0, sub=5, fuse=True); face = b.skin(0.0068, 4); add_hat(b, V, crown); add_body(b, V); add_broom(b, V)
+    b.build(voxel=0.0082, smooth=4, band=0.0045, wband=0.035)
+    hy.gaze(b, face, eyes_at(V, face, ((199, 259, 0.10), (153, 252, -0.80))), (19.5 * q, 16.5 * q), [(-1.0, 0.86), (-0.3, 0.92), (0.4, 0.74), (1.0, 0.54), (0.95, -0.05), (0.52, -0.76), (-0.1, -1.0), (-0.66, -0.7), (-0.98, 0.0)], [(None, WHITE, None), (so.oval(0.58, 0.92, (0.22, 0.06)), RED, None), (so.oval(0.30, 0.56, (0.24, 0.10)), "#FFFFFF", None)], INK, brow=(0.1, 0.45), rim=1.1, line=0.3, fine=0.0085, base=0.0018)
+    k.export(out)
 
-k.build(voxel=0.006)
-k.eye_states(eyes)
-k.export(out)
+
+if __name__ == "__main__":
+    murkrow(*args())

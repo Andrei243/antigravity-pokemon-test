@@ -1,213 +1,51 @@
 # Togetic sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/togetic.py -- <the export's Togetic.glb> <out.glb>
-#
-# Grown from togepi.py: its white, its red and blue, its crown_point(), its hollow mark() and its way of making the eyes
-# and the mouth. From the references: all white now, out of the shell; a pear of a body, fullest low down, narrowing
-# into a short thick neck; a big head, wider at its top, as wide as the body nearly, whose two top corners are the
-# crown's two broad points, with a lower third point behind them; small black upright eyes with a glint, a small open
-# happy mouth; stubby flat arms out at the sides; two leaf-shaped wings rising up, out and back from the upper back,
-# each with a groove round inside its edge; two oval feet pointing forward; hollow marks on the belly, a red triangle in
-# the middle, a blue one on its right side and a red one on its left. The brief's "small round head" is not the
-# pictures': the head is large, about as wide as the body.
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): a little white luck-bringer
+# out for a walk in the air. A round pear of a body on a slim neck, and a head drawn up into three soft peaks like a jester's cap, which
+# are the head itself and no ears; small tall eyes, a laugh, paddles of arms and feet, two hollow wings, and the triangles
+# of its old eggshell, red and blue, round its middle.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, eye_look, tri, polygon, leaf, args
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-src, out = args()
-k = Kit(src, coat="fur")
-
-# --- the line's colours (togepi.py's) ----------------------------------------------------------------------------------
-WHITE, CREAM, RED, BLUE = "#F7F6F1", "#F6EBA6", "#E4463C", "#3E9BE6"
-INKH, MOUTHH, TONGUEH = "#17151C", "#A42C3C", "#F2879A"
-GROOVE = "#C9CDD6"                            # the wings' grooves, the soft grey the pictures draw them in
-
-# --- the frame ---------------------------------------------------------------------------------------------------------
-BODY_C = np.array([0.0, 0.0, 0.215])         # the pear's middle (the body bone is at 0, 0, 0.274)
-BODY_R = np.array([0.112, 0.104, 0.145])
-NECK = [(0.0, -0.002, 0.3), (0.0, -0.008, 0.35), (0.0, -0.014, 0.395)]
-HEAD_C = np.array([0.0, -0.018, 0.46])       # the head bone is at 0, -0.01, 0.394
-HEAD_R = np.array([0.1, 0.09, 0.083])
-ARM_ROOT, ARM_TIP = np.array([0.075, -0.04, 0.3]), np.array([0.13, -0.065, 0.272])
-FOOT_C, FOOT_R, FOOT_TURN = np.array([0.058, -0.05, 0.088]), np.array([0.034, 0.058, 0.03]), 14
-WING_ROOT, WING_DIR, WING_LEN, WING_W = np.array([0.06, 0.06, 0.33]), (0.72, 0.32, 0.62), 0.3, 0.072
-WING_FACE = (0.3, -0.92, 0.12)               # the wing's face turned to the front and out, its back to behind
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.sharp
+WHITE, SHADE, DEEP, RED, BLUE, MOUTH, TONGUE, INK = "#F1EDE2", "#CFC9BA", "#DDD8CA", "#E43A2A", "#3E8FD0", "#6E1C24", "#DC6058", "#121010"
+q = 0.00124
 
 
-def pear(V):
-    """Fullest low down, narrowing upward into the neck, its bottom a little flatter."""
-    V = V.copy()
-    s = 1 + 0.06 * np.clip(-V[:, 2], 0, 1) - 0.34 * np.clip(V[:, 2], 0, 1) ** 1.6
-    V[:, 0] *= s; V[:, 1] *= s
-    V[:, 2] = np.where(V[:, 2] < 0, np.maximum(V[:, 2], -0.94), V[:, 2])
-    return V
+def add_body(b, V):
+    V.lump("egg", "body", 264, 354, 0, (87, 75, 80), WHITE, 0, sub=5, fuse=True); V.flesh("neck", "body", [(252, 312, 0, 56), (242, 280, 0, 37), (234, 250, 0, 26), (228, 222, 0, 23)], WHITE, seg=26)
+    V.flesh("armL", "armL", [(204, 312, -18, 20), (180, 304, -16, 25), (152, 284, -12, 25.5), (128, 265, -10, 16), (115, 258, -9, 7)], WHITE, seg=20); V.flesh("armR", "armR", [(290, 306, 46, 17), (289, 282, 60, 25), (294, 254, 68, 22), (302, 234, 70, 12), (305, 227, 70, 6)], WHITE, seg=20)
+    V.flesh("shankL", "legL", [(250, 412, 6, 20), (226, 432, 16, 14), (206, 446, 22, 14)], WHITE); V.flesh("footL", "legL", [(148, 415, 24, 14), (168, 430, 24, 22), (192, 448, 24, 25), (208, 460, 24, 17)], WHITE, seg=20); V.flesh("shankR", "legR", [(286, 400, 40, 22), (300, 418, 76, 17)], WHITE); V.flesh("footR", "legR", [(300, 388, 92, 17), (304, 412, 92, 25), (313, 438, 90, 23), (317, 455, 88, 13)], WHITE, seg=20)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; on = ["egg", "neck", "arm", "shank", "foot"]
+    b.paint(lambda P: 0.45 * smoothstep(-6, -76, D(P)), SHADE, on=on); b.paint(lambda P: 0.6 * smoothstep(384, 430, Y(P)), SHADE, on=["egg"]); b.paint(lambda P: 0.5 * smoothstep(236, 206, Y(P)), SHADE, on=["neck"]); b.paint(lambda P: 0.35 * smoothstep(290, 345, X(P)), SHADE, on=["egg"])
+    wing = [(401, 142), (402, 152), (395, 185), (382, 214), (362, 240), (347, 262), (337, 280), (322, 289), (302, 292), (296, 266), (311, 219), (330, 190), (352, 168), (378, 152)]; hollow = [(396, 162), (391, 185), (376, 215), (358, 241), (344, 262), (334, 262), (330, 246), (341, 221), (362, 195), (384, 171)]
+    near = lambda X, Y: 14 - 0.45 * (np.asarray(X, float) - 300); far = lambda X, Y: -26 - 1.7 * (300 - np.asarray(X, float))
+    shift = lambda O_: [(300 - (x - 300) * 0.62, y + 6) for x, y in O_]
+    for n, bone, m, d, s in (("wingR", "wingR", lambda O_: O_, near, 1.0), ("wingL", "wingL", shift, far, 2.0)):
+        V.sail(n, bone, m(wing), WHITE, d, 8 * s, fine=9, smooth=3, surface="skin")
+        for f in (1, -1):
+            V.sail(f"{n}h{f}", bone, m(hollow), DEEP, lambda X, Y, f=f, d=d: d(X, Y) + f * 6.6 * s, 2.4 * s, fine=9, smooth=3, surface="skin")
 
 
-def wide_top(V):
-    """A head wider across its top than at its chin."""
-    V = V.copy()
-    V[:, 0] *= 1 + 0.16 * V[:, 2]
-    return V
+def add_head(b, V):
+    V.lump("skull", "head", 199, 143, 4, (71, 64, 62), WHITE, 0, sub=5, fuse=True); V.flesh("nape", "head", [(226, 214, 0, 23), (218, 190, 2, 32)], WHITE); V.flesh("peak0", "head", [(184, 120, 6, 56), (179, 88, 4, 41), (180, 62, 2, 22), (182, 46, 2, 9), (183, 38, 2, 3)], WHITE, seg=26); V.flesh("peak1", "head", [(224, 122, 0, 52), (250, 96, -6, 36), (272, 76, -11, 19), (287, 62, -14, 7), (293, 56, -15, 2)], WHITE, seg=26); V.flesh("peak2", "head", [(186, 122, -20, 46), (170, 98, -48, 27), (159, 82, -68, 13), (153, 72, -80, 3)], WHITE, seg=24)
+    D = V.deep; b.paint(lambda P: 0.45 * smoothstep(0, -66, D(P)), SHADE, on=["skull", "peak", "nape"]); b.paint(lambda P: 0.5 * smoothstep(170, 212, V.pic(P)[1]), SHADE, on=["skull", "nape"]); b.paint(lambda P: 0.3 * smoothstep(230, 285, V.pic(P)[0]), SHADE, on=["peak1", "skull"])
 
 
-def on_ell(c, r, az, el, lift=0.0):
-    """The point of an ellipsoid at azimuth az (0 the front, -Y; + toward +X) and elevation el, in degrees, and its
-    outward normal there."""
-    a, e = math.radians(az), math.radians(el)
-    d = np.array([math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)])
-    s = 1 / math.sqrt(((d / r) ** 2).sum())
-    p = np.array(c) + d * s
-    n = (p - c) / np.array(r) ** 2
-    n /= np.linalg.norm(n)
-    return p + n * lift, n
+def togetic(src, out):
+    k = Kit(src, coat="skin"); b = lx.Beast(k); V = Low(b, q, 262, 524, slope=-0.24); add_head(b, V); face = b.skin(0.0062, 4); add_body(b, V); tree = b.skin(0.0066, 4)
+    M = lambda n, L, l=0.9, f=5.0: V.marks(n, "head", face, L, d=150, lift=l, fine=f); M("brow", [(line((179, 118), (187, 112), (203, 110), w=1.5), INK)]); M("maw", [([(164, 190), (177, 187), (188, 181), (192, 188), (193, 194), (189, 199), (180, 199), (171, 195)], MOUTH)]); M("tongue", [([(172, 193), (180, 188), (191, 189), (192, 194), (188, 198), (180, 198)], TONGUE)], 2.0)
+    ring = [(212, 325), (215, 320), (222, 320), (272, 329), (279, 334), (278, 341), (262, 364), (245, 382), (237, 385), (230, 381), (222, 362), (214, 340)]; hole = [(227, 337), (231, 334), (256, 339), (262, 344), (258, 352), (245, 366), (239, 368), (234, 364)]
+    def tri(n, dx, dy, s, c, o=None, sx=1.0):
+        g = lambda O_: [(246 + dx + (x - 246) * s * sx, 350 + dy + (y - 350) * s) for x, y in O_]; V.marks(n, "body", tree, [(g(ring), c)], d=130 if o is None else 0, lift=1.8, fine=6, out=o); V.marks(n + "h", "body", tree, [(g(hole), WHITE)], d=130 if o is None else 0, lift=3.0, fine=6, out=o)
+    tri("red0", 0, 0, 1.0, RED); V.marks("blue0", "body", tree, [([(190, 362), (196, 367), (206, 387), (205, 393), (200, 397), (192, 384)], BLUE)], d=130, lift=0.9, fine=5); V.marks("blue1", "body", tree, [([(252, 398), (258, 388), (262, 400), (258, 408)], BLUE)], d=130, lift=0.9, fine=5); V.marks("red1", "body", tree, [([(340, 350), (343, 356), (339, 372), (333, 386), (330, 380), (333, 364)], RED)], d=130, lift=0.9, fine=5); tri("blue2", 44, 4, 0.8, BLUE, -V.N); tri("red2", -26, 22, 0.7, RED, -V.N)
+    V.marks("toeL", "legL", tree, [(line((142, 411), (149, 415), (155, 421), w=1.2), "#A8A090")], d=130, lift=0.9, fine=5); V.marks("toeR", "legR", tree, [(line((297, 376), (298, 384), (302, 392), w=1.2), "#A8A090")], d=140, lift=0.9, fine=5)
+    b.build(voxel=0.0068, smooth=5, band=0.004, wband=0.018)
+    hy.gaze(b, face, eyes_at(V, face, ((196, 143, 0.10), (144, 162, -0.80))), (6.6 * q, 13.5 * q), so.oval(1.0, 1.0), [(None, INK, None), (so.oval(0.5, 0.36, (-0.25, 0.55)), "#FFFFFF", None)], INK, brow=(0.1, 0.5), rim=1.05, line=0.42, fine=0.0052, base=0.0012)
+    k.export(out)
 
 
-def crown_point(k, name, base, d, length, r0, color, bone, tip=0.2):
-    """A broad blunt point of the crown, from inside the head out along d: a cone with a rounded tip."""
-    d = unit(*d)
-    pts = [base - d * r0 * 0.6, base + d * length * 0.35, base + d * length * 0.75, base + d * length]
-    k.add(name, tube(pts, [r0, r0 * 0.78, r0 * (0.25 + tip), r0 * tip]), color, bone)
-
-
-def rounded(corners, r=0.18, n=5):
-    """A polygon's corners in u, v rounded off by arcs of radius r (in the unit square's measure)."""
-    P = np.array(corners, float)
-    out = []
-    m = len(P)
-    for i in range(m):
-        a, b, c = P[i - 1], P[i], P[(i + 1) % m]
-        da, dc = unit(*(a - b), 0)[:2], unit(*(c - b), 0)[:2]
-        half = math.acos(np.clip(np.dot(da, dc), -1, 1)) / 2
-        t = r / math.tan(half)
-        p0, p1 = b + da * t, b + dc * t
-        bis = unit(*(da + dc), 0)[:2]
-        centre = b + bis * (r / math.sin(half))
-        a0 = math.atan2(*(p0 - centre)[::-1]); a1 = math.atan2(*(p1 - centre)[::-1])
-        da_ = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
-        for j in range(n + 1):
-            th = a0 + da_ * j / n
-            out.append(centre + r * np.array([math.cos(th), math.sin(th)]))
-    return out
-
-
-TRIANGLE = [(-0.95, 0.62), (0.95, 0.62), (0.0, -0.95)]          # pointing down
-QUAD = [(0.0, 0.95), (0.8, 0.0), (0.0, -0.95), (-0.8, 0.0)]     # a rhombus
-
-
-def turned(pts, roll):
-    a = math.radians(roll)
-    return [(x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)) for x, y in pts]
-
-
-def mark(k, at, n, size, shape, roll, color, hollow=True, hole=0.32, up=(0, 0, 1)):
-    """A mark of the line: a rounded triangle or rhombus of colour, hollow (a white one over its middle, laid higher)
-    or solid; size is its half size, roll its turn in degrees."""
-    outline = rounded(turned(shape, roll), 0.2)
-    k.decal(at, n, (size, size), color, eps=0.003, outline=polygon(outline), rings=10, segs=90, up=up)
-    if hollow:
-        inner = rounded(turned([(x * hole, y * hole) for x, y in shape], roll), 0.07)
-        k.decal(at, n, (size, size), WHITE, eps=0.0042, outline=polygon(inner), rings=8, segs=90, up=up)
-
-
-def vane(base, d, face, length, width, thick):
-    """A flat pointed leaf from base along d, its flat face turned toward face (the kit's leaf() always faces the
-    sky's side of d, which left the wings edge-on from the front)."""
-    d = unit(*d)
-    face = np.array(face, float); face = face - d * np.dot(face, d); face /= np.linalg.norm(face)
-    side = np.cross(face, d)          # (side, face, d) right-handed, or the faces are wound inside out
-    def shape(V):
-        V = V.copy()
-        t = (V[:, 2] + 1) / 2
-        w = np.sqrt(np.clip(t, 0, 1)) * (1 - t ** 1.6) * 1.6
-        V[:, 0] *= w; V[:, 1] *= w
-        return V
-    V, F = ell((0, 0, 0), (width, thick, length / 2), deform=shape, sub=3)
-    return V @ np.stack([side, face, d], axis=1).T + np.array(base, float) + d * length / 2, F
-
-
-def wing(k, name, root, d, face, length, width, bone):
-    """A leaf of a wing with a groove round inside its edge: a white leaf, a thicker grey one a little smaller
-    through it, and a thicker white one smaller still, so that only a band of grey shows on both faces."""
-    k.add(name, vane(root, d, face, length, width, 0.024), WHITE, bone, fuse=False)
-    d_ = unit(*d)
-    k.add(name + "groove", vane(root + d_ * length * 0.13, d, face, length * 0.78, width * 0.74, 0.028), GROOVE, bone,
-          fuse=False)
-    k.add(name + "inner", vane(root + d_ * length * 0.17, d, face, length * 0.7, width * 0.6, 0.032), WHITE, bone,
-          fuse=False)
-
-
-# --- the body ----------------------------------------------------------------------------------------------------------
-k.add("body", ell(BODY_C, BODY_R, deform=pear), WHITE, "body")
-k.add("necklow", tube(NECK[:2], [0.052, 0.046]), WHITE, "body")
-k.add("neckup", tube(NECK[1:], [0.046, 0.05]), WHITE, "head")
-k.add("head", ell(HEAD_C, HEAD_R, deform=wide_top), WHITE, "head")
-
-# The crown: the head's two top corners drawn out into broad points, and a lower one behind them
-CROWN = [(62, 50, 0.085, 0.05), (-62, 50, 0.085, 0.05), (180, 52, 0.06, 0.042)]
-for i, (az, el, ln, r0) in enumerate(CROWN):
-    p, nn = on_ell(HEAD_C, HEAD_R, az, max(el - 15, 0))
-    a, e = math.radians(az), math.radians(el)
-    d = (math.sin(a) * math.cos(e) * 0.75, -math.cos(a) * math.cos(e) * 0.6 + 0.12, math.sin(e) * 1.25)
-    crown_point(k, f"crown{i}", p - nn * 0.012, d, ln, r0, WHITE, "head")
-
-# Stubby flat arms out at the sides, a little down
-k.add("arm", tube([ARM_ROOT, ARM_ROOT + (ARM_TIP - ARM_ROOT) * 0.55, ARM_TIP], [0.03, 0.028, 0.022]), WHITE,
-      "arm{s}", mirror=True)
-# Oval feet pointing forward, on short legs out of the body's bottom
-k.add("leg", tube([(0.045, 0.0, 0.15), (0.055, -0.02, 0.1)], [0.036, 0.032]), WHITE, "leg{s}", mirror=True)
-k.add("foot", ell(FOOT_C, FOOT_R, rot=(0, 0, FOOT_TURN)), WHITE, "leg{s}", mirror=True)
-
-# The wings: up, out and back from the upper back, so they show from the front three-quarter and from behind
-for s in (1, -1):
-    sd = "R" if s > 0 else "L"
-    wing(k, f"wing{sd}", WING_ROOT * np.array([s, 1, 1]), (WING_DIR[0] * s, WING_DIR[1], WING_DIR[2]),
-         (WING_FACE[0] * s, WING_FACE[1], WING_FACE[2]), WING_LEN, WING_W, f"wing{sd}")
-
-# --- the marks on the belly: hollow triangles, red in the middle, blue on its right side, red on its left -----------
-MARKS = [(0, -12, 0.036, TRIANGLE, 0, RED), (-62, -18, 0.032, TRIANGLE, 8, BLUE), (62, -18, 0.032, TRIANGLE, -8, RED)]
-for az, el, size, shape, roll, col in MARKS:
-    p, nn = on_ell(BODY_C, BODY_R, az, el)
-    mark(k, p, nn, size, shape, roll, col)
-
-# --- the mouth (togepi.py's) -------------------------------------------------------------------------------------------
-INK, MOUTH, TONGUE, LID = srgb(INKH), srgb(MOUTHH), srgb(TONGUEH), srgb(WHITE)
-MOUTH_AT, MOUTH_HALF = (0.0, -0.1, 0.428), (0.022, 0.016)
-
-
-def mouth(u, v):
-    c = np.tile(MOUTH, (len(u), 1))
-    c[(u / 0.6) ** 2 + ((v + 0.8) / 0.55) ** 2 < 1] = TONGUE
-    return c
-
-
-def mouth_shape(th):
-    s = math.sin(th)
-    return min(1.0, 0.3 / s) if s > 0 else 1.0
-
-
-def lay_mouth(k, at, n, half):
-    k.decal(at, n, half, mouth, eps=0.003, outline=mouth_shape, rings=16, segs=64)
-
-
-lay_mouth(k, MOUTH_AT, unit(0, -1, 0.15), MOUTH_HALF)
-
-k.build(voxel=0.0055, smooth=4, band=0.006)
-
-
-# --- the eyes (togepi.py's) --------------------------------------------------------------------------------------------
-def eye(u, v):
-    c = np.tile(INK, (len(u), 1))
-    c[((u - 0.1) / 0.42) ** 2 + ((v - 0.42) / 0.3) ** 2 < 1] = (1, 1, 1)
-    return c
-
-
-EYE_AT, EYE_HALF = np.array([0.04, -0.1, 0.468]), (0.0125, 0.019)
-
-
-def eyes(state):
-    k.decal(EYE_AT, unit(0.4, -0.9, 0.08), EYE_HALF, eye_look(state, eye, LID, INK, line=0.22), eps=0.004,
-            rings=20, segs=56, mirror=True)
-
-
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    togetic(*args())
