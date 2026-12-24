@@ -1,5 +1,15 @@
 {
   "people": {
+    "snack_latias": {
+      "name": {
+        "en": [
+          "Latias"
+        ],
+        "text": [
+          "Latias"
+        ]
+      }
+    },
     "student_iris": {
       "dialog": {
         "en": [

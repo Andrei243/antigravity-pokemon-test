@@ -59,3 +59,20 @@ label Strength
   setvar VAR_PALDEA_LEGENDS 5
   endscene
   end
+
+# Snacksworth's guests here, once their treats have been put out (plan 34 · PD11; terarium_central_plaza.txt)
+
+script PaldeaSnackHoOh
+  call PaldeaSnackThere
+  cry "Ho-Oh"
+  if flag FLAG_DAILY_PALDEA_SNACK_HO_OH goto Rests
+  wildbattle "Ho-Oh" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_HO_OH
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_HO_OH
+  end

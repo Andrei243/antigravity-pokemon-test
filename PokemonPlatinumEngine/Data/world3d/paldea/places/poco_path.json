@@ -73,6 +73,9 @@
     { "name": "the lighthouse", "min": [56, 9, -96], "max": [64, 26, -88], "building": { "kind": "lighthouse", "town": "paldea" } }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_suicune", "at": [-72, 1.14, -116], "yaw": 180, "species": "Suicune", "displayName": "Suicune", "script": "PaldeaSnackSuicune", "shownBy": "FLAG_PALDEA_SNACK_SUICUNE" },
+    { "name": "snack_lugia", "at": [-66, 1.29, 17], "yaw": 180, "species": "Lugia", "displayName": "Lugia", "script": "PaldeaSnackLugia", "shownBy": "FLAG_PALDEA_SNACK_LUGIA" },
     // A garment lying there in its ball (plan 47 · WD7c)
     {
       "name": "parcel_beachcomber_shorts", "at": [-68, 1.18, -20], "look": "ItemBall", "displayName": "Parcel",

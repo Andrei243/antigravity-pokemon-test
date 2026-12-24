@@ -71,6 +71,12 @@ public class RematchParityTests
         (RegionDatabase.Paldea, "paldea_nemona_8a", "paldea_nemona_8a_rematch"),
         (RegionDatabase.Paldea, "paldea_nemona_8b", "paldea_nemona_8b_rematch"),
         (RegionDatabase.Paldea, "paldea_nemona_8c", "paldea_nemona_8c_rematch"),
+        // the Blueberry League's four on their courts and Kieran in its club, once a day each after the Indigo Disk's match (PD11)
+        (RegionDatabase.Paldea, "paldea_crispin", "paldea_crispin_rematch"),
+        (RegionDatabase.Paldea, "paldea_lacey_2", "paldea_lacey_rematch"),
+        (RegionDatabase.Paldea, "paldea_amarys", "paldea_amarys_rematch"),
+        (RegionDatabase.Paldea, "paldea_drayton", "paldea_drayton_rematch"),
+        (RegionDatabase.Paldea, "paldea_kieran_champion", "paldea_kieran_rematch"),
         // Johto: the sixteen by phone (Saffron's dojo), the Four's and Lance's second round in their rooms (EG5)
         (RegionDatabase.Johto, "johto_leader_falkner_falkner", "johto_leader_falkner_falkner_2"),
         (RegionDatabase.Johto, "johto_leader_bugsy_bugsy", "johto_leader_bugsy_bugsy_2"),

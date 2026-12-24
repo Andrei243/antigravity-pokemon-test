@@ -90,6 +90,9 @@
     }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_articuno", "at": [-124, 12, -913], "yaw": 180, "species": "Articuno", "displayName": "Articuno", "script": "PaldeaSnackArticuno", "shownBy": "FLAG_PALDEA_SNACK_ARTICUNO" },
+    { "name": "snack_kyurem", "at": [212, 12, -913], "yaw": 180, "species": "Kyurem", "displayName": "Kyurem", "script": "PaldeaSnackKyurem", "shownBy": "FLAG_PALDEA_SNACK_KYUREM" },
     // A garment lying there in its ball (plan 47 · WD7c)
     {
       "name": "parcel_glacier_backpack", "at": [200, 12, -914], "look": "ItemBall", "displayName": "Parcel",

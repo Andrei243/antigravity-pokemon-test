@@ -11,6 +11,7 @@
     { "name": "canyon_gap", "at": [-101, 12.27, -6], "yaw": 0 }
   ],
   "triggers": [
+    { "name": "crystal_terarium_canyon_1", "cylinder": { "at": [-92,-52], "radius": 1.5, "bottom": 1, "top": 40 }, "script": "CrystalTerariumCanyon1" },
     { "name": "ring_one", "cylinder": { "at": [-78, -87], "radius": 2.6, "bottom": 10.81, "top": 16.31 }, "script": "RingOne", "var": "VAR_PALDEA_BB_AMARYS", "value": 1 },
     { "name": "ring_two", "cylinder": { "at": [-58, -128.8], "radius": 2.6, "bottom": 10.71, "top": 16.21 }, "script": "RingTwo", "var": "VAR_PALDEA_BB_AMARYS", "value": 2 },
     { "name": "ring_three", "cylinder": { "at": [-103, -45], "radius": 2.8, "bottom": 10.69, "top": 16.19 }, "script": "RingThree", "var": "VAR_PALDEA_BB_AMARYS", "value": 3 },
@@ -32,6 +33,24 @@
     { "name": "a charged stone 2", "kind": "chargedStone", "min": [-32.3, 12.28, -112.3], "max": [-30.7, 13.78, -110.7] }
   ],
   "zones": [
+    // The regions' first partners, once the League club's dues for this biome are paid (plan 34 · PD11; Blueberry_LeagueClub.txt, TheBook)
+    {
+      "name": "canyon_partners",
+      "polygon": [[-60, -46], [-108, -38], [-108, -60], [-72, -66], [-60, -60]],
+      "minY": 10,
+      "maxY": 15,
+      "openedBy": "FLAG_PALDEA_BB_DUES_CANYON",
+      "slots": [
+        { "species": "Cyndaquil", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Fennekin", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Treecko", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Snivy", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Grookey", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Turtwig", "minLevel": 66, "maxLevel": 68, "weight": 10 }
+      ],
+      "density": 2,
+      "cap": 3
+    },
     {
       "name": "canyon_floor",
       "polygon": [[-60, -46], [-108, -38], [-108, -60], [-72, -66], [-60, -60]],

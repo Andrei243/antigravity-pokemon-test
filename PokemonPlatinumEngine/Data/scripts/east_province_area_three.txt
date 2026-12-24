@@ -12,3 +12,34 @@ script WardrobeFindOreDustTrousers
   setflag FLAG_WD_FOUND_ORE_DUST_TROUSERS
   wardrobe find "ore_dust_trousers"
   end
+
+# Snacksworth's guests here, once their treats have been put out (plan 34 · PD11; terarium_central_plaza.txt)
+
+script PaldeaSnackEntei
+  call PaldeaSnackThere
+  cry "Entei"
+  if flag FLAG_DAILY_PALDEA_SNACK_ENTEI goto Rests
+  wildbattle "Entei" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_ENTEI
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_ENTEI
+  end
+script PaldeaSnackZekrom
+  call PaldeaSnackThere
+  cry "Zekrom"
+  if flag FLAG_DAILY_PALDEA_SNACK_ZEKROM goto Rests
+  wildbattle "Zekrom" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_ZEKROM
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_ZEKROM
+  end

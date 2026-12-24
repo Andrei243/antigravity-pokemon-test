@@ -1,5 +1,25 @@
 {
   "people": {
+    "snack_suicune": {
+      "name": {
+        "en": [
+          "Suicune"
+        ],
+        "text": [
+          "Suicune"
+        ]
+      }
+    },
+    "snack_lugia": {
+      "name": {
+        "en": [
+          "Lugia"
+        ],
+        "text": [
+          "Lugia"
+        ]
+      }
+    },
     "parcel_beachcomber_shorts": {
       "name": {
         "en": [

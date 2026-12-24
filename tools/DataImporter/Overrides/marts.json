@@ -113,6 +113,8 @@
     // Mossui Town in Kitakami (plan 34 · PD10): the apple stall in the square and the potter in the shop
     "mossui_apples": [ "Syrupy Apple", "Sweet Apple", "Tart Apple" ],
     "mossui_teacups": [ "Unremarkable Teacup", "Masterpiece Teacup" ],
-    "mossui_curios": [ "Fire Stone", "Water Stone", "Leaf Stone", "Thunder Stone", "Moon Stone", "Sun Stone", "Shiny Stone", "Dusk Stone", "Dawn Stone", "Ice Stone", "Linking Cord", "Razor Claw", "Razor Fang", "Reaper Cloth" ]
+    "mossui_curios": [ "Fire Stone", "Water Stone", "Leaf Stone", "Thunder Stone", "Moon Stone", "Sun Stone", "Shiny Stone", "Dusk Stone", "Dawn Stone", "Ice Stone", "Linking Cord", "Razor Claw", "Razor Fang", "Reaper Cloth" ],
+    // Blueberry Academy's school shop, its second clerk (plan 34 · PD11): what the academy's Pokédex's evolutions ask
+    "blueberry_curios": [ "Metal Alloy", "Protector", "Electirizer", "Magmarizer", "Upgrade", "Dubious Disc", "Dragon Scale", "Metal Coat", "King's Rock", "Black Augurite", "Oval Stone", "Linking Cord", "Cracked Pot", "Chipped Pot", "Strawberry Sweet", "Berry Sweet", "Love Sweet", "Star Sweet", "Clover Sweet", "Flower Sweet", "Ribbon Sweet" ]
   }
 }

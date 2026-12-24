@@ -1,5 +1,15 @@
 {
   "people": {
+    "snack_reshiram": {
+      "name": {
+        "en": [
+          "Reshiram"
+        ],
+        "text": [
+          "Reshiram"
+        ]
+      }
+    },
     "student_noa": {
       "dialog": {
         "en": [

@@ -1479,9 +1479,17 @@ public static class ScriptParser
                     if (stars < Battle.Sim.RaidTerms.FewestStars || stars > Battle.Sim.RaidTerms.MostStars) throw r.Error("a raid has 1 to 5 stars");
                     bool cannotFail = r.PeekIs("cannotfail");
                     if (cannotFail) r.Next();
+                    // A Tera Raid of the story's (plan 34 · PD11, Terapagos): `tera Stellar` before the raiders
+                    string? tera = null;
+                    if (r.PeekIs("tera"))
+                    {
+                        r.Next();
+                        tera = r.Word("a Tera Type");
+                        tera = Models.TeraType.Parse(tera)?.Name ?? throw r.Error($"'{tera}' is no Tera Type");
+                    }
                     r.Word("'with'");
                     var raiders = r.Texts(3, 3, "three trainers' ids");
-                    return new Instruction { Op = Op.Raid, Line = line, Name = what, Other = boss, Number = level, Numbers = new[] { stars }, Trainers = raiders, CanLose = !cannotFail };
+                    return new Instruction { Op = Op.Raid, Line = line, Name = what, Other = boss, Number = level, Numbers = new[] { stars }, Trainers = raiders, CanLose = !cannotFail, Move = tera ?? "" };
                 }
                 if (what == "catch")
                 {

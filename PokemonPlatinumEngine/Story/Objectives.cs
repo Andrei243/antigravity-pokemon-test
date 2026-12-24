@@ -538,6 +538,11 @@ public static class Objectives
         (883, "paldeaBlueberryClub", AtLeast("VAR_PALDEA_BLUEBERRY", 4), false),
         (884, "paldeaBlueberryFour", AtLeast("VAR_PALDEA_BLUEBERRY", 5), false),
         (885, "paldeaBlueberryKieran", AtLeast("VAR_PALDEA_BLUEBERRY", 6), false),
+        // (its second session: the match, Briar's disk, the way down and Terapagos)
+        (886, "paldeaBlueberryMatch", AtLeast("VAR_PALDEA_BLUEBERRY", 7), false),
+        (887, "paldeaBlueberryBriar", AtLeast("VAR_PALDEA_BLUEBERRY", 8), false),
+        (888, "paldeaBlueberryUnderdepths", AtLeast("VAR_PALDEA_BLUEBERRY", 9), false),
+        (889, "paldeaBlueberryTerapagos", AtLeast("VAR_PALDEA_BLUEBERRY", 11), false),
         (899, "paldeaFree", null, false));
 
     // Carpathia (plan 46 · CP18): the prologue in Vatra Nucului, the evening of the tales to the pony lent, by

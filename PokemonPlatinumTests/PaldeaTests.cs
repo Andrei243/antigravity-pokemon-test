@@ -106,7 +106,9 @@ public class PaldeaTests
             // (and Kitakami's, behind the valley's own doors: KitakamiTests)
             "Kitakami_CommunityCenter", "Kitakami_Shop", "Kitakami_GrandparentsHouse",
             // (and Blueberry Academy's, under the Terarium's lift: TerariumTests)
-            "Blueberry_EntranceHall", "Blueberry_Classroom", "Blueberry_LeagueClub" };
+            "Blueberry_EntranceHall", "Blueberry_Classroom", "Blueberry_LeagueClub",
+            // (and the Indigo Disk's end, come to by its scripts: IndigoDiskTests)
+            "Blueberry_MatchHall", "AreaZero_Underdepths", "AreaZero_CrystalHall" };
         Assert.Equal(Region.Maps.Where(m => !behind.Contains(m)).OrderBy(m => m), map.Doors.Select(d => d.Room).Distinct().OrderBy(m => m));
         foreach (var door in map.Doors)
         {

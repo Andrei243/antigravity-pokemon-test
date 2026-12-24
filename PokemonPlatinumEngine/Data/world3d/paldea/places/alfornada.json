@@ -58,6 +58,9 @@
     }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_necrozma", "at": [-562, 12, -338], "yaw": 180, "species": "Necrozma", "displayName": "Necrozma", "script": "PaldeaSnackNecrozma", "shownBy": "FLAG_PALDEA_SNACK_NECROZMA" },
+    { "name": "snack_spectrier", "at": [-644, 12, -291], "yaw": 180, "species": "Spectrier", "displayName": "Spectrier", "script": "PaldeaSnackSpectrier", "shownBy": "FLAG_PALDEA_SNACK_SPECTRIER" },
     // A garment lying there in its ball (plan 47 · WD7c)
     {
       "name": "parcel_pillar_sandals", "at": [-648, 12.03, -304], "look": "ItemBall", "displayName": "Parcel",

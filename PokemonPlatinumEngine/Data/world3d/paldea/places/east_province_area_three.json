@@ -35,6 +35,9 @@
     }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_entei", "at": [442.5, 12, -803.3], "yaw": 247, "species": "Entei", "displayName": "Entei", "script": "PaldeaSnackEntei", "shownBy": "FLAG_PALDEA_SNACK_ENTEI" },
+    { "name": "snack_zekrom", "at": [452, 12, -937], "yaw": 180, "species": "Zekrom", "displayName": "Zekrom", "script": "PaldeaSnackZekrom", "shownBy": "FLAG_PALDEA_SNACK_ZEKROM" },
     // A garment lying there in its ball (plan 47 · WD7c)
     {
       "name": "parcel_ore_dust_trousers", "at": [448, 12, -880], "look": "ItemBall", "displayName": "Parcel",

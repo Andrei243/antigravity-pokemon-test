@@ -1,0 +1,126 @@
+# The Crystal Hall at the end of the Underdepths (plan 34 · PD11, its second session): Terapagos asleep, Kieran's ball, his
+# battle with it, the Pokémon too big for its own light, the raid of the four, and the ball he gives the player for it.
+# VAR_PALDEA_BLUEBERRY goes from 9 to 11 here; a battle lost to Kieran begins the hall again. Our own lines on the beats of
+# the Indigo Disk as they are publicly described (docs/mechanics/rulings.md, "The Indigo Disk").
+
+
+script OnEnter
+  if var VAR_PALDEA_BLUEBERRY == 9 goto Asleep
+  if var VAR_PALDEA_BLUEBERRY == 10 goto Loose
+  end
+label Asleep
+  # (where he came in, whichever telling this is: a battle lost here leaves him at the crystals)
+  place kieran_deep 5 8 right
+  scene "What was under the floor"
+  walk player up 3
+  letterbox on
+  camera pan 7 4 1.2
+  text "A small Pokémon lay asleep on a bed of crystal. Every color in the hall came from it, and went back to it."
+  speaker "Briar"
+  say "It's so small. He never said it was small! He wrote \"my treasure\". I thought he meant..."
+  letterbox off
+  camera release 0.6
+  walk kieran_deep up 3
+  face kieran_deep up
+  speaker "Kieran"
+  say "Nobody else has one. Nobody else in the world."
+  face carmine_deep kieran_deep
+  speaker "Carmine"
+  say "Kieran. Put the ball down. It's asleep."
+  speaker "Kieran"
+  say "You always get there first. The ogre. The League. This one's mine. I saw it."
+  sound "ball_throw"
+  text "The ball shook once, twice, three times. Terapagos hadn't even woken up."
+  hide terapagos
+  walk kieran_deep right 2
+  face kieran_deep player
+  speaker "Kieran"
+  say "I did it. I caught it. Look! ...You're not smiling."
+  say "Then battle me. One more time. Now I've got the strongest one there is, let's see!"
+  heal
+  battle kieran_deep as "paldea_kieran_terapagos"
+  setvar VAR_PALDEA_BLUEBERRY 10
+  endscene
+label Loose
+  scene "Too much light"
+  hide terapagos
+  place kieran_deep 7 5 down
+  speaker "Kieran"
+  say "Come on! Again! You've got more than that, I know you have. Shine!"
+  shake kieran_deep 8
+  effect burst 7 4 wait
+  text "The ball in his hand cracked. The light came out of it, and went on coming."
+  cry "Terapagos"
+  effect ripple 7 4
+  speaker "Briar"
+  say "It can't stop! It's drinking the crystal, all of it, the whole crater's. It's frightened. Look at it!"
+  speaker "Kieran"
+  say "I did that. I told it to. I... {player}. {player}, please. I can't do this one on my own."
+  speaker "Carmine"
+  say "You're not on your own, you walnut! There's four of us!"
+  heal
+  raid boss "Terapagos" 80 stars 5 cannotfail tera Stellar with "paldea_raid_kieran" "paldea_raid_carmine" "paldea_raid_briar"
+  text "The great shell of light went out, panel by panel. In the middle of the hall sat a very small Pokémon, blinking."
+  setflag FLAG_PALDEA_UD_FRIENDS_3
+  place terapagos 7 4 down
+  show terapagos
+  cry "Terapagos"
+  text "It looked at Kieran. It looked at each of them. Then it walked over to {player}, and sat on {player}'s foot."
+  face kieran_deep player
+  speaker "Kieran"
+  say "...Yeah. That's fair."
+  if rule nocatching "Terapagos" goto Stays
+  say "Here. It's my last ball. I was saving it for something I'd be proud of. I think this is it."
+  additem "Premier Ball"
+  raid catch "Premier Ball"
+  hide terapagos
+  text "The ball closed without a sound. {player} caught Terapagos!"
+  fanfare pokemon
+  goto Told
+label Stays
+  text "Terapagos yawned, climbed back onto its bed of crystal, and went to sleep. It didn't look frightened any more."
+label Told
+  setflag FLAG_PALDEA_UD_TERAPAGOS_GONE
+  hide terapagos
+  speaker "Kieran"
+  say "I wanted to be you so much that I forgot I was anybody. I was horrible to everyone. I was horrible to it."
+  say "I'm sorry. You were my first friend from anywhere else, and I made you into a page in a notebook."
+  ask "Can we... start again? As friends?"
+  if no goto Shy
+  say "...Wowzers."
+  goto Friends
+label Shy
+  say "That's all right. I'll ask again tomorrow. I'm good at studying."
+label Friends
+  face carmine_deep kieran_deep
+  speaker "Carmine"
+  say "HE SAID IT. Did you hear? He said it! I'm not crying, it's the crystal. It gets in your eyes."
+  speaker "Briar"
+  say "A hundred and sixty years, and it only wanted somebody to sit on. I shall have to begin my book again. I'm so happy!"
+  text "They took the lift up, and the long way home, and nobody was in a hurry."
+  setvar VAR_PALDEA_BLUEBERRY 11
+  clearflag FLAG_PALDEA_UD_FRIENDS_3
+  setflag FLAG_PALDEA_UD_GOUGING_FIRE
+  setflag FLAG_PALDEA_UD_RAGING_BOLT
+  setflag FLAG_PALDEA_UD_WALKING_WAKE
+  setflag FLAG_PALDEA_UD_IRON_CROWN
+  setflag FLAG_PALDEA_UD_IRON_BOULDER
+  setflag FLAG_PALDEA_UD_IRON_LEAVES
+  setflag FLAG_PALDEA_BB_KIERAN_IN_CLUB
+  setflag FLAG_PALDEA_BB_CARMINE_IN_CLUB
+  setflag FLAG_PALDEA_BB_BRIAR_IN_HALL
+  setflag FLAG_PALDEA_BB_SNACKSWORTH
+  heal
+  endscene
+  warp "Blueberry_EntranceHall" 8 11 up
+  end
+
+
+script Terapagos
+  text "It's asleep. The light comes and goes with its breath."
+  end
+
+
+script FriendsDeep
+  text "Nobody says anything. Nobody wants to be the one who wakes it."
+  end

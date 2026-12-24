@@ -42,6 +42,15 @@ label Later
   end
 label Beaten
   say "I have checked the calculation. There was no error in it. You were the error. This is a compliment."
+  if var VAR_PALDEA_BLUEBERRY < 7 end
+  if flag FLAG_DAILY_PALDEA_BB_AMARYS end
+  ask "I have made a new calculation. May I test it?"
+  if no end
+  battle amarys_court as "paldea_amarys_rematch"
+  setflag FLAG_DAILY_PALDEA_BB_AMARYS
+  addvar VAR_PALDEA_BLUEBERRY_POINTS 60
+  speaker "Amarys"
+  say "It was wrong again. I have begun to look forward to that. Sixty points."
   end
 
 
@@ -70,4 +79,11 @@ script RingFour
   sound "lift_ding"
   setvar VAR_PALDEA_BB_AMARYS 5
   text "The fourth ring rang, and somebody on the mesa across the canyon nodded, once."
+  end
+
+
+# Its Tera crystal (plan 34 · PD7): what it holds today is drawn by the day (Models/Raids.cs), the raid is common.TeraCrystal
+script CrystalTerariumCanyon1
+  raid crystal "terarium_canyon_1"
+  call TeraCrystal
   end

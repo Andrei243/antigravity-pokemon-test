@@ -10,6 +10,9 @@
     { "name": "polar_cavern_mouth", "at": [29, 12.58, -114], "yaw": 270 },
     { "name": "polar_gap", "at": [118, 14.18, -10], "yaw": 0 }
   ],
+  "triggers": [
+    { "name": "crystal_terarium_snow_1", "cylinder": { "at": [84, -66], "radius": 1.5, "bottom": 1, "top": 40 }, "script": "CrystalTerariumSnow1" }
+  ],
   "solids": [
     { "name": "a lamp of the snowfield 1", "min": [97.35, 16.28, -35.65], "max": [97.65, 19.28, -35.35] },
     { "name": "a lamp of the snowfield 2", "min": [114.35, 16.6, -35.65], "max": [114.65, 19.6, -35.35] },
@@ -23,6 +26,24 @@
     { "name": "a charged stone 3", "kind": "chargedStone", "min": [33.1, 13.96, -119.9], "max": [34.9, 15.76, -118.1] }
   ],
   "zones": [
+    // The regions' first partners, once the League club's dues for this biome are paid (plan 34 · PD11; Blueberry_LeagueClub.txt, TheBook)
+    {
+      "name": "snow_partners",
+      "polygon": [[44, -18], [96, -16], [94, -34], [62, -42], [40, -32]],
+      "minY": 11,
+      "maxY": 22,
+      "openedBy": "FLAG_PALDEA_BB_DUES_SNOW",
+      "slots": [
+        { "species": "Piplup", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Froakie", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Chimchar", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Bulbasaur", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Chikorita", "minLevel": 66, "maxLevel": 68, "weight": 10 },
+        { "species": "Rowlet", "minLevel": 66, "maxLevel": 68, "weight": 10 }
+      ],
+      "density": 2,
+      "cap": 3
+    },
     {
       "name": "snowfield",
       "polygon": [[44, -18], [96, -16], [94, -34], [62, -42], [40, -32]],

@@ -12,3 +12,20 @@ script WardrobeFindOrchardBackpack
   setflag FLAG_WD_FOUND_ORCHARD_BACKPACK
   wardrobe find "orchard_backpack"
   end
+
+# Snacksworth's guests here, once their treats have been put out (plan 34 · PD11; terarium_central_plaza.txt)
+
+script PaldeaSnackLatios
+  call PaldeaSnackThere
+  cry "Latios"
+  if flag FLAG_DAILY_PALDEA_SNACK_LATIOS goto Rests
+  wildbattle "Latios" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_LATIOS
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_LATIOS
+  end

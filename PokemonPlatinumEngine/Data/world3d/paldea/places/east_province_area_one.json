@@ -29,6 +29,8 @@
     }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_reshiram", "at": [442, 12, -627], "yaw": 180, "species": "Reshiram", "displayName": "Reshiram", "script": "PaldeaSnackReshiram", "shownBy": "FLAG_PALDEA_SNACK_RESHIRAM" },
     {
       "name": "student_noa", "at": [452, 12.0, -520], "yaw": 270, "trainer": "paldea_student_noa",
       "lines": ["I'm on my way to be on Iono's stream! I just need one more win to get my nerve up.", "Okay, maybe I'll just watch the stream instead."],

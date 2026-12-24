@@ -5674,5 +5674,25 @@
         "Undeva la nord-est, peste apă, ceva tânăr și cu sufletul la gură a strigat după cei trei."
       ]
     }
+  ],
+  "PaldeaSnackThere": [
+    {
+      "en": [
+        "It has crumbs on its chin and nowhere else to be. It looks up."
+      ],
+      "text": [
+        "Are firimituri pe bărbie și nicio grabă. Își ridică privirea."
+      ]
+    }
+  ],
+  "PaldeaSnackAway": [
+    {
+      "en": [
+        "It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow."
+      ],
+      "text": [
+        "Linge hârtia în care a fost gustarea și se ghemuiește pe loc. O să fie aici și mâine."
+      ]
+    }
   ]
 }

@@ -28,3 +28,20 @@ script Hint3
   say "Our boss is Larry, by the way. Gym leader, and the least excitable man in Paldea."
   setflag FLAG_PALDEA_MEDALI_TEST_3
   end
+
+# Snacksworth's guests here, once their treats have been put out (plan 34 · PD11; terarium_central_plaza.txt)
+
+script PaldeaSnackKubfu
+  call PaldeaSnackThere
+  cry "Kubfu"
+  if flag FLAG_DAILY_PALDEA_SNACK_KUBFU goto Rests
+  wildbattle "Kubfu" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_KUBFU
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_KUBFU
+  end

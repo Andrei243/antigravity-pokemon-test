@@ -119,6 +119,34 @@
           "Dacă lipești urechea de perete, auzi marea. Sau țevile. Am pus pariu pe asta."
         ]
       }
+    },
+    "briar_hall": {
+      "name": {
+        "en": [
+          "Briar"
+        ],
+        "text": [
+          "Briar"
+        ]
+      }
+    },
+    "blueberry_curios": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzătorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Clerk: Oddments! Things that hum, things that shine, and one drawer nobody's opened."
+        ],
+        "text": [
+          "Vânzătorul: Mărunțișuri! Lucruri care zumzăie, lucruri care lucesc și un sertar pe care nu l-a deschis nimeni."
+        ]
+      }
     }
   },
   "signs": {}

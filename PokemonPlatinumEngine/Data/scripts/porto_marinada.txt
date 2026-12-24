@@ -71,3 +71,20 @@ script WardrobeGiftAuctionStripes
 label OwnAuctionStripes
   sayown
   end
+
+# Snacksworth's guests here, once their treats have been put out (plan 34 · PD11; terarium_central_plaza.txt)
+
+script PaldeaSnackKyogre
+  call PaldeaSnackThere
+  cry "Kyogre"
+  if flag FLAG_DAILY_PALDEA_SNACK_KYOGRE goto Rests
+  wildbattle "Kyogre" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_KYOGRE
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_KYOGRE
+  end

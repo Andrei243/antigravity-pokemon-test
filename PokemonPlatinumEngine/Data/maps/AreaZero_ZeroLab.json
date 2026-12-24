@@ -93,13 +93,7 @@
       "targetFacing": "Down"
     }
   ],
-  "signboards": [
-    {
-      "x": 7,
-      "y": 3,
-      "text": "The machine hums. Its panel shows one word over and over: OPEN."
-    }
-  ],
+  "signboards": [],
   "npcs": [
     {
       "id": "ai_sada",
@@ -170,6 +164,11 @@
       "facing": "Up",
       "script": "Penny"
     }
+  ],
+  "tileScripts": [
+    { "x": 6, "y": 3, "script": "TheMachine" },
+    { "x": 7, "y": 3, "script": "TheMachine" },
+    { "x": 8, "y": 3, "script": "TheMachine" }
   ],
   "wildEncounters": []
 }

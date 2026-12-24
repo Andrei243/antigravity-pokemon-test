@@ -98,5 +98,279 @@
         "Ca noi. Încearcă să-i aduci înapoi de aceeași culoare."
       ]
     }
+  ],
+  "Snacksworth": [
+    {
+      "en": [
+        "Snacksworth"
+      ],
+      "text": [
+        "Snacksworth"
+      ]
+    },
+    {
+      "en": [
+        "Hush. Smell that? Butter, honey, and the inside of a thundercloud. I am Snacksworth. I bake for those who do not come when they're called."
+      ],
+      "text": [
+        "Sst. Simți mirosul? Unt, miere și miezul unui nor de furtună. Eu sunt Snacksworth. Coc pentru cei care nu vin când îi chemi."
+      ]
+    },
+    {
+      "en": [
+        "There are Pokémon that nobody meets. They're not rare. They're particular. For fifty of those points of yours I'll bake one of them something."
+      ],
+      "text": [
+        "Sunt Pokémoni pe care nu-i întâlnește nimeni. Nu sunt rari. Sunt mofturoși. Pentru cincizeci din punctele tale îi coc unuia dintre ei ceva."
+      ]
+    },
+    {
+      "en": [
+        "Blueberry Points: {var:VAR_PALDEA_BLUEBERRY_POINTS}. Treats so far: {var:VAR_PALDEA_SNACKS} of twenty-five."
+      ],
+      "text": [
+        "Puncte Blueberry: {var:VAR_PALDEA_BLUEBERRY_POINTS}. Gustări până acum: {var:VAR_PALDEA_SNACKS} din douăzeci și cinci."
+      ]
+    },
+    {
+      "en": [
+        "Fifty points for the next treat. Shall I light the oven?"
+      ],
+      "text": [
+        "Cincizeci de puncte pentru următoarea gustare. Aprind cuptorul?"
+      ]
+    },
+    {
+      "en": [
+        "He folded, whisked, whispered, and slid a tiny tray into an oven that hadn't been there a moment ago."
+      ],
+      "text": [
+        "A împăturit, a bătut, a șoptit și a băgat o tăviță într-un cuptor care cu o clipă înainte nu era acolo."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Articuno. It'll be waiting in the snow at Glaseado Mountain's west foot."
+      ],
+      "text": [
+        "Gata. Asta e pentru Articuno. O să aștepte în zăpadă, la poalele de vest ale Glaseado Mountain."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Zapdos. It'll be waiting at the north end of the North Province's first area, where the grass stands on end."
+      ],
+      "text": [
+        "Gata. Asta e pentru Zapdos. O să aștepte la capătul de nord al primei zone din North Province, unde iarba stă zburlită."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Moltres. It'll be waiting at the north edge of the Asado Desert, over the hot stones."
+      ],
+      "text": [
+        "Gata. Asta e pentru Moltres. O să aștepte la marginea de nord a Asado Desert, peste pietrele încinse."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Raikou. It'll be waiting by Levincia's sea wall, where the lights are."
+      ],
+      "text": [
+        "Gata. Asta e pentru Raikou. O să aștepte lângă digul din Levincia, unde sunt luminile."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Entei. It'll be waiting where the road comes into the East Province's third area."
+      ],
+      "text": [
+        "Gata. Asta e pentru Entei. O să aștepte unde drumul intră în a treia zonă din East Province."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Suicune. It'll be waiting on the beach under Poco Path, at the water's edge."
+      ],
+      "text": [
+        "Gata. Asta e pentru Suicune. O să aștepte pe plaja de sub Poco Path, la marginea apei."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Lugia. It'll be waiting at the south end of Poco Path's beach, facing the sea."
+      ],
+      "text": [
+        "Gata. Asta e pentru Lugia. O să aștepte la capătul de sud al plajei de la Poco Path, cu fața la mare."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Ho-Oh. It'll be waiting up on the Open Sky Titan's ledge."
+      ],
+      "text": [
+        "Gata. Asta e pentru Ho-Oh. O să aștepte sus, pe polița Titanului Open Sky."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Latias. It'll be waiting at the west end of the South Province's second area."
+      ],
+      "text": [
+        "Gata. Asta e pentru Latias. O să aștepte la capătul de vest al celei de-a doua zone din South Province."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Latios. It'll be waiting at the east end of the South Province's third area."
+      ],
+      "text": [
+        "Gata. Asta e pentru Latios. O să aștepte la capătul de est al celei de-a treia zone din South Province."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Kyogre. It'll be waiting on Porto Marinada's quay, and nobody can get to their boats."
+      ],
+      "text": [
+        "Gata. Asta e pentru Kyogre. O să aștepte pe cheiul din Porto Marinada, și nimeni nu mai ajunge la bărci."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Groudon. It'll be waiting before the Quaking Earth Titan's hollow."
+      ],
+      "text": [
+        "Gata. Asta e pentru Groudon. O să aștepte în fața vizuinii Titanului Quaking Earth."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Rayquaza. It'll be waiting at the top of the Stony Cliff."
+      ],
+      "text": [
+        "Gata. Asta e pentru Rayquaza. O să aștepte în vârful Stony Cliff."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Cobalion. It'll be waiting below the Stony Cliff."
+      ],
+      "text": [
+        "Gata. Asta e pentru Cobalion. O să aștepte sub Stony Cliff."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Terrakion. It'll be waiting at the west end of the West Province's first area."
+      ],
+      "text": [
+        "Gata. Asta e pentru Terrakion. O să aștepte la capătul de vest al primei zone din West Province."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Virizion. It'll be waiting in the grass north of Los Platos."
+      ],
+      "text": [
+        "Gata. Asta e pentru Virizion. O să aștepte în iarba de la nord de Los Platos."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Reshiram. It'll be waiting on the road south of Levincia."
+      ],
+      "text": [
+        "Gata. Asta e pentru Reshiram. O să aștepte pe drumul de la sud de Levincia."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Zekrom. It'll be waiting at the north end of the East Province's third area."
+      ],
+      "text": [
+        "Gata. Asta e pentru Zekrom. O să aștepte la capătul de nord al celei de-a treia zone din East Province."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Kyurem. It'll be waiting in the snow at Glaseado Mountain's east foot."
+      ],
+      "text": [
+        "Gata. Asta e pentru Kyurem. O să aștepte în zăpadă, la poalele de est ale Glaseado Mountain."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Solgaleo. It'll be waiting at the south edge of the Asado Desert."
+      ],
+      "text": [
+        "Gata. Asta e pentru Solgaleo. O să aștepte la marginea de sud a Asado Desert."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Lunala. It'll be waiting on the north shore of the False Dragon's lake."
+      ],
+      "text": [
+        "Gata. Asta e pentru Lunala. O să aștepte pe malul de nord al lacului lui False Dragon."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Necrozma. It'll be waiting where Alfornada's cavern comes out, and the light goes missing."
+      ],
+      "text": [
+        "Gata. Asta e pentru Necrozma. O să aștepte la ieșirea din peștera de la Alfornada, unde se pierde lumina."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Kubfu. It'll be waiting by Medali's south gate, practicing."
+      ],
+      "text": [
+        "Gata. Asta e pentru Kubfu. O să aștepte lângă poarta de sud din Medali, la antrenament."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Glastrier. It'll be waiting on the road west of Montenevera."
+      ],
+      "text": [
+        "Gata. Asta e pentru Glastrier. O să aștepte pe drumul de la vest de Montenevera."
+      ]
+    },
+    {
+      "en": [
+        "Done. This one is for Spectrier. It'll be waiting by the ruins at Alfornada."
+      ],
+      "text": [
+        "Gata. Asta e pentru Spectrier. O să aștepte lângă ruinele din Alfornada."
+      ]
+    },
+    {
+      "en": [
+        "Not enough points, and I don't bake on credit. I did once. It was a Snorlax."
+      ],
+      "text": [
+        "Nu-s destule puncte, și nu coc pe datorie. Am făcut-o o dată. Era un Snorlax."
+      ]
+    },
+    {
+      "en": [
+        "As you wish. Dough is patient. It's the only thing I know that is."
+      ],
+      "text": [
+        "Cum dorești. Aluatul are răbdare. E singurul pe care îl știu că are."
+      ]
+    },
+    {
+      "en": [
+        "Twenty-five trays. Not one crumb left. I may retire. I may start on puddings."
+      ],
+      "text": [
+        "Douăzeci și cinci de tăvi. N-a rămas nicio firimitură. Poate mă retrag. Poate mă apuc de budinci."
+      ]
+    }
   ]
 }

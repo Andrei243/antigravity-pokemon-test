@@ -1,0 +1,62 @@
+# Blueberry Academy's match hall (plan 34 · PD11, its second session): the match for the BB League's title, against Kieran, two
+# against two, and Briar with her disk after it. Come to only with Cyrano (Blueberry_EntranceHall.txt). VAR_PALDEA_BLUEBERRY
+# is terarium_central_plaza.txt's count. Our own lines on the beats of the Indigo Disk as they are publicly described
+# (docs/mechanics/rulings.md, "The Indigo Disk").
+
+
+script OnEnter
+  if var VAR_PALDEA_BLUEBERRY == 6 goto Match
+  end
+label Match
+  scene "The match for the title"
+  walk player up 6
+  speaker "Cyrano"
+  say "Students, teachers, whoever let the Wooper in: the match for the title of the BB League! Two against two, as it should be."
+  face kieran_match player
+  speaker "Kieran"
+  say "I've watched you beat all four of them. I made notes. I made notes about my notes."
+  say "In Kitakami you had the ogre, and the tale, and my sister laughing at your jokes. I had a notebook."
+  say "So I filled it. Every page. There's nothing you can do today that isn't in here."
+  face carmine_match kieran_match
+  speaker "Carmine"
+  say "When did you last sleep, Kieran?"
+  face kieran_match carmine_match
+  speaker "Kieran"
+  say "Sleep's on page forty."
+  face kieran_match player
+  say "Come on, then. Beat me the way you always do. Try."
+  battle kieran_match as "paldea_kieran_champion"
+  speaker "Kieran"
+  say "...No. No, that isn't right. I had an answer for that one. I had an answer for all of them."
+  text "The notebook lay open on the floor. He picked it up, looked for a page, and didn't find it."
+  say "I did everything. I stopped sleeping. I stopped laughing, I stopped going home. I did all of it, and I'm still me."
+  face lacey_match kieran_match
+  speaker "Lacey"
+  say "I've scored it. It was the best battle anybody has ever fought in this hall. Both halves of it."
+  face drayton_match player
+  speaker "Drayton"
+  say "New Champion, then. Congrats. You get the big chair. It squeaks. Hey, Kieran? You could come and sit in one of the small ones."
+  speaker "Kieran"
+  say "...I don't know what I'm supposed to do now."
+  walk briar_match right 3
+  speaker "Briar"
+  say "I might. Forgive me, this is a dreadful moment to have a book with me, but I always have a book with me."
+  face briar_match player
+  say "My great-great-grandfather went down into the Great Crater, and wrote of a Pokémon under the bottom of it that shone like treasure. Nobody believed him."
+  say "And last week Paldea's Champion sent me this. It was in the lab, in a drawer. A disk, indigo, with no label at all."
+  text "She held it up. The light went into it, and took its time coming out."
+  say "There's a machine down there that asks for one. There is a floor under the floor, {player}. I need the strongest Trainers I can find."
+  face kieran_match briar_match
+  speaker "Kieran"
+  say "A Pokémon nobody's ever caught?"
+  face carmine_match kieran_match
+  speaker "Carmine"
+  say "Oh, I know that voice. If he's going, I'm going. Somebody has to carry the plasters."
+  speaker "Briar"
+  say "Then it's four of us. I'll be out in the hall, with my coat on."
+  clearflag FLAG_PALDEA_BB_MATCH_DAY
+  setflag FLAG_PALDEA_BB_BRIAR_IN_HALL
+  setvar VAR_PALDEA_BLUEBERRY 7
+  heal
+  endscene
+  end

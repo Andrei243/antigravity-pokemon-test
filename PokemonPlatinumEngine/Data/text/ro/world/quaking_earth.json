@@ -1,5 +1,15 @@
 {
   "people": {
+    "snack_groudon": {
+      "name": {
+        "en": [
+          "Groudon"
+        ],
+        "text": [
+          "Groudon"
+        ]
+      }
+    },
     "titan_great_tusk": {
       "name": {
         "en": [

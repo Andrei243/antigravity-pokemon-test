@@ -27,6 +27,8 @@
     { "name": "the house on the quay", "min": [-722, 3, -648], "max": [-710, 8.5, -636], "building": { "kind": "house", "town": "paldea", "storeys": 1 } }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_kyogre", "at": [-716, 4, -661], "yaw": 180, "species": "Kyogre", "displayName": "Kyogre", "script": "PaldeaSnackKyogre", "shownBy": "FLAG_PALDEA_SNACK_KYOGRE" },
     // The auctioneer before the auction house's doors: Kofu's errand (Cascarrafa_GymTest.txt sends the player here)
     {
       "name": "porto_auctioneer", "at": [-711, 4.0, -697], "yaw": 180, "look": "gentleman", "displayName": "Auctioneer",

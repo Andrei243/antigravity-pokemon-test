@@ -1315,6 +1315,8 @@ public static class RegionDatabase
                 "Kitakami_CommunityCenter", "Kitakami_Shop", "Kitakami_GrandparentsHouse",
                 // Plan 34 · PD11: Blueberry Academy under the sea, whose lift comes up on Paldea's third open map, "Terarium" (Data/world3d/terarium)
                 "Blueberry_EntranceHall", "Blueberry_Classroom", "Blueberry_LeagueClub",
+                // ... its second session: the match hall, and the Underdepths under Area Zero's lab with Terapagos's hall at their end
+                "Blueberry_MatchHall", "AreaZero_Underdepths", "AreaZero_CrystalHall",
                 // Plan 47 · WD7c: Mesagoza's boutique by the plaza, a room of ours (the clothing floor of Paldea)
                 "Mesagoza_Boutique",
             }

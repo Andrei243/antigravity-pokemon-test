@@ -149,13 +149,7 @@
       "targetFacing": "Down"
     }
   ],
-  "signboards": [
-    {
-      "x": 12,
-      "y": 3,
-      "text": "The League's table on the screen: one name at the top, and a long gap under it."
-    }
-  ],
+  "signboards": [],
   "npcs": [
     {
       "id": "kieran_club",
@@ -164,9 +158,7 @@
       "x": 7,
       "y": 4,
       "facing": "Down",
-      "dialog": [
-        "...What?"
-      ],
+      "script": "Kieran",
       "shownBy": "FLAG_PALDEA_BB_KIERAN_IN_CLUB"
     },
     {
@@ -215,6 +207,7 @@
     }
   ],
   "tileScripts": [
+    { "x": 12, "y": 3, "script": "TheBook" },
     { "x": 11, "y": 7, "script": "TheChair" },
     { "x": 11, "y": 8, "script": "TheChair" }
   ],
