@@ -8,4 +8,4 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from sculptkit import sibling, args
 
 src, dst = args()
-sibling("absolmega").absol_mega(src, dst, z=True, voxel=0.0085)
+sibling("absolmega_first").absol_mega(src, dst, z=True, voxel=0.0085)

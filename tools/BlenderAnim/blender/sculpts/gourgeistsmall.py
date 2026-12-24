@@ -18,7 +18,7 @@ SIZES = {"Small": 0.276 / AVERAGE_HEAD, "Large": 0.34 / AVERAGE_HEAD, "Super": 0
 
 
 def gourgeistsize(src, out, which):
-    sibling("cinderacegmax").ride("gourgeist", "gourgeist", src, out, SIZES[which], 0.0)
+    sibling("cinderacegmax_first").ride("gourgeist", "gourgeist", src, out, SIZES[which], 0.0)
 
 
 if __name__ == "__main__":

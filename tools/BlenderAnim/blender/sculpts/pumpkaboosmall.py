@@ -19,7 +19,7 @@ SIZES = {"Small": 0.164 / AVERAGE_HEAD, "Large": 0.211 / AVERAGE_HEAD, "Super": 
 
 
 def pumpkaboosize(src, out, which):
-    sibling("cinderacegmax").ride("pumpkaboo", "pumpkaboo", src, out, SIZES[which], 0.0)
+    sibling("cinderacegmax_first").ride("pumpkaboo", "pumpkaboo", src, out, SIZES[which], 0.0)
 
 
 if __name__ == "__main__":

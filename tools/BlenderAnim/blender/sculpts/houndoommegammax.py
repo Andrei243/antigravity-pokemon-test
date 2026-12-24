@@ -166,4 +166,4 @@ def build(self, *a, **kw):
     return _build(self, *a, **kw)
 Kit.build = build
 
-sibling("houndoommega")          # builds as it is read, with this script's own arguments
+sibling("houndoommega_first")          # builds as it is read, with this script's own arguments

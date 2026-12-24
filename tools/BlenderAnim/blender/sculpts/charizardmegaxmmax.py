@@ -171,7 +171,7 @@ def maxed(k, mx):
     repaint(k)
 
 
-m = sibling("charizardmegax")
+m = sibling("charizardmegax_first")
 _build, _laid = Kit.build, []
 def build(self, *a, **kw):
     if not _laid:               # the first build is the body's; the eyes' five states build after it

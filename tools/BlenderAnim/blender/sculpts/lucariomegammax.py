@@ -132,5 +132,5 @@ def build(self, *a, **kw):
     return _build(self, *a, **kw)
 Kit.build = build
 
-m = sibling("lucariomega")
+m = sibling("lucariomega_first")
 m.lucario_mega(*args())

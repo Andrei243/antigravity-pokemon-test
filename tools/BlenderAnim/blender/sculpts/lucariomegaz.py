@@ -9,4 +9,4 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from sculptkit import sibling, args
 
 src, dst = args()
-sibling("lucariomega").lucario_mega(src, dst, z=True)
+sibling("lucariomega_first").lucario_mega(src, dst, z=True)

@@ -124,7 +124,7 @@ def maxed(k, am):
                                     [0.008, 0.012, 0.005], seg=8, per=4)), CYAN, "body", fuse=False, glow=CYAN)
 
 
-am = sibling("absolmega")
+am = sibling("absolmega_first")
 _build, _laid = Kit.build, []
 def build(self, *a, **kw):
     if not _laid:               # the first build is the body's; the eyes' five states build after it

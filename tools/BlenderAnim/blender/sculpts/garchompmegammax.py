@@ -107,5 +107,5 @@ def build(self, *a, **kw):
     return _build(self, *a, **kw)
 Kit.build = build
 
-m = sibling("garchompmega")
+m = sibling("garchompmega_first")
 m.garchomp_mega(*args())

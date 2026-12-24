@@ -155,4 +155,4 @@ def build(self, *a, **kw):
     return _build(self, *a, **kw)
 Kit.build = build
 
-sculptkit.sibling("gyaradosmega")      # builds as it is read, with this script's own arguments
+sculptkit.sibling("gyaradosmega_first")      # builds as it is read, with this script's own arguments

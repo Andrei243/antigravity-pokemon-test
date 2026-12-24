@@ -201,4 +201,4 @@ def build(self, *a, **kw):
 Kit.build = build
 
 # gardevoirmega.py builds as it is read, with this script's own arguments
-sibling("gardevoirmega")
+sibling("gardevoirmega_first")

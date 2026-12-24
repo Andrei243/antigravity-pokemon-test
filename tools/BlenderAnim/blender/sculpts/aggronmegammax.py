@@ -130,5 +130,5 @@ def build(self, *a, **kw):
 
 Kit.build = build
 
-m = sibling("aggronmega")
+m = sibling("aggronmega_first")
 m.aggronmega(*args())

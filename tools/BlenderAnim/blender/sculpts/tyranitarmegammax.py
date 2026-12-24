@@ -216,5 +216,5 @@ def build(self, *a, **kw):
     return _build(self, *a, **kw)
 Kit.build = build
 
-m = sibling("tyranitarmega")
+m = sibling("tyranitarmega_first")
 m.tyranitarmega(*args())

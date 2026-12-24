@@ -131,4 +131,4 @@ def build(self, *a, **kw):
 
 Kit.build = build
 
-sibling("pinsirmega")           # builds as it is read, with this script's own arguments
+sibling("pinsirmega_first")           # builds as it is read, with this script's own arguments

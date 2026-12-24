@@ -111,4 +111,4 @@ def build(self, *a, **kw):
     return ob
 Kit.build = build
 
-sibling("lopunnymega")          # builds as it is read, with this script's own arguments
+sibling("lopunnymega_first")          # builds as it is read, with this script's own arguments
