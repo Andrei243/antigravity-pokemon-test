@@ -1,145 +1,62 @@
-# Doduo sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Doduo (No. 84) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/doduo.py -- <the export's Doduo.glb> <out.glb>
-# A fuzzy brown ball of a body on two long pale legs with big three-toed feet; two black necks fanned apart, each
-# carrying a fuzzy round head with a long pale beak and small black eyes. No wings. Written to be grown from: Dodrio
-# imports it (sibling("doduo")) and builds its three heads, its legs and its fur with these functions.
+# From its two pictures: a ball of quills on two bird's legs with two heads that never agree, one looking down its beak
+# to the side and the other up at the sky, on thin bare necks. In the picture's pixels (560) on latias.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, eye_look, outward, args
+from sculptkit import Kit, ell, tube, smoothstep, unit, outward, srgb, args, sibling
 
-FUR, NECK, BEAK, LEG, CLAW = "#C98552", "#2A272C", "#EAD6B8", "#E8CBA6", "#E9EBF0"
-EYE, GLINT = "#16131A", "#FFFFFF"
-
-
-# --- fur ---------------------------------------------------------------------------------------------------------------
-def spiky(n=70, amp=0.24, width=0.16, seed=3, keep=None):
-    """A deform of the unit sphere into a ball of fur: n tufts standing out, evenly spread (a Fibonacci sphere, jittered),
-    amp their length in radii, width their angular size; keep(D) is True for tuft directions left smooth (a face)."""
-    rs = np.random.RandomState(seed)
-    i = np.arange(n) + 0.5
-    z = 1 - 2 * i / n
-    th = math.pi * (1 + 5 ** 0.5) * i + rs.uniform(-0.3, 0.3, n)
-    D = np.stack([np.sqrt(1 - z * z) * np.cos(th), np.sqrt(1 - z * z) * np.sin(th), z], 1)
-    if keep is not None:
-        D = D[~keep(D)]
-    L = amp * (0.8 + 0.4 * rs.rand(len(D)))
-    def f(V):
-        c = np.clip(V @ D.T, -1, 1)                       # cosine to each tuft
-        a = np.arccos(c) / width
-        bump = (np.clip(1 - a, 0, 1) ** 1.15 * L[None]).max(1)
-        return V * (1 + bump)[:, None]
-    return f
+L_ = sibling("latias"); U, C, D, g = L_.U, L_.C, L_.D, L_.g
+FUR, FURLT, FURDK, BEAK, BEAKDK, NECK, CLAW, INK = "#C07A44", "#DCA06A", "#8A5228", "#E6C6A0", "#BC9468", "#2A272C", "#F4F2EE", "#17131A"
+B = L_.Short(325, 546, 0.00175, 0.85); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def frame(look, up=(0, 0, 1.0)):
-    """A right-handed frame for a head: columns side, back (-look), up; local -Y is where the head looks."""
-    L = np.array(look, float); L /= np.linalg.norm(L)
-    side = np.cross(-L, up); side /= np.linalg.norm(side)
-    up2 = np.cross(side, -L)
-    return np.stack([side, -L, up2], axis=1)
+def quills(b, name, c, r, n, bone, L=0.014, w=0.0115, keep=None):
+    """A ball's coat of short quills, laid evenly round it and leaning down; one loose piece. Shared with dodrio.py."""
+    V, F, K = [], [], []; ga = math.pi * (3 - math.sqrt(5)); rng = np.random.RandomState(7)
+    for i in range(n):
+        z = 1 - 2 * (i + 0.5) / n; h = math.sqrt(1 - z * z); d = np.array([h * math.cos(ga * i), h * math.sin(ga * i), z])
+        if keep is not None and not keep(d):
+            continue
+        p = np.array(c) + d * np.array(r) * 0.985; m = unit(*(d / np.array(r))); s = unit(*np.cross(m, (0.1, 0.05, 1.0))); t = np.cross(m, s); a = 0.6 * rng.rand(); l = L * (0.8 + 0.4 * rng.rand()); T = p + unit(*(m - UP * 0.45 * h)) * l
+        R = [p - m * 0.004 + (s * math.cos(a + q) + t * math.sin(a + q)) * w for q in (0, 2.0944, 4.1888)]; col = srgb(FUR) * (0.93 + 0.14 * rng.rand())
+        o = (R[0] + R[1] + R[2] + T) / 4
+        for A in ((R[0], R[1], T), (R[1], R[2], T), (R[2], R[0], T), (R[2], R[1], R[0])):
+            A = A if np.dot(np.cross(A[1] - A[0], A[2] - A[0]), (A[0] + A[1] + A[2]) / 3 - o) > 0 else A[::-1]; j = len(V); V += list(A); F.append((j, j + 1, j + 2)); K += [col * 1.08 if q is T else col for q in A]
+    b.add(name, (np.array(V), np.array(F)), None, bone, tint=np.clip(np.array(K), 0, 1), fuse=False, surface="fur")
 
 
-def placed(shape, c, M):
-    V, F = shape
-    return V @ M.T + np.array(c, float), F
+def many(k, calls):
+    """Several pairs of eyes on one body: each call lays its pair, and all are shown state by state together."""
+    real = k.eye_states; held = []; k.eye_states = lambda lay, **kw: held.append((lay, kw))
+    for c in calls:
+        c()
+    k.eye_states = real; real(lambda s: [l(s) for l, _ in held], **held[0][1])
 
 
-# --- a head on its neck ----------------------------------------------------------------------------------------------
-class Head:
-    """A fuzzy round head at centre on a black neck from base, looking along look, its beak open by gape (radians);
-    its eyes are laid by eyes(state)."""
-
-    def __init__(self, k, tag, bone, base, centre, look, r=0.08, neck=0.019, beak=0.14, gape=0.0, fur=FUR,
-                 bend=(0, 0, 0)):
-        self.k, self.tag, self.c, self.r = k, tag, np.array(centre, float), r
-        self.M = frame(look)
-        self.L = -self.M[:, 1]
-        self.lid = srgb(fur)
-        b = np.array(base, float)
-        mid = (b + self.c) / 2 + np.array(bend, float)
-        k.add(f"neck{tag}", outward(tube([b, mid, self.c - self.L * r * 0.5], [neck, neck * 0.95, neck * 1.05])),
-              NECK, bone, fuse=False, surface="skin")
-        # the fur's face is left smooth so the eyes and the beak's root lie on it
-        k.add(f"head{tag}", placed(ell((0, 0, 0), (r, r, r), deform=spiky(60, 0.32, 0.18, seed=len(tag) + 7,
-                                                                           keep=lambda D: D[:, 1] < -0.25)),
-                                   self.c, self.M), fur, bone)
-        self.beak(beak, gape, bone)
-        self.specs = []
-        for s in (1, -1):
-            de = self.M @ unit(0.8 * s, -0.55, 0.32)
-            self.specs.append((self.c + de * r, de))
-
-    def beak(self, length, gape, bone):
-        """A long pale cone from the face, curving a little down; a gaping beak is two, the inside pink."""
-        k, c, M, r = self.k, self.c, self.M, self.r
-        def cone(tilt, thick, name, colour):
-            d = M @ unit(0, -math.cos(tilt), math.sin(tilt))
-            b0 = c + d * r * 0.65
-            p = [b0, b0 + d * length * 0.5 + M[:, 2] * -0.004, b0 + d * length + M[:, 2] * -0.012]
-            k.add(name, outward(tube(p, [thick, thick * 0.55, 0.003])), colour, bone, fuse=False, surface="shell")
-        if gape <= 0:
-            cone(-0.05, 0.024, f"beak{self.tag}", BEAK)
-        else:
-            cone(gape * 0.6, 0.02, f"beak{self.tag}", BEAK)
-            cone(-gape * 0.5, 0.017, f"jaw{self.tag}", BEAK)
-            # the pink inside between the two halves
-            d = M @ unit(0, -1, 0.05 * gape)
-            b0 = c + d * r * 0.7
-            k.add(f"mouth{self.tag}", outward(tube([b0, b0 + d * length * 0.6], [0.012 + 0.055 * gape, 0.006])),
-                  "#D9727E", bone, fuse=False, surface="skin")
-
-    def eyes(self, state, half=(0.02, 0.026)):
-        """Small black eyes with a white glint, one on each side of the face."""
-        k = self.k
-        black, white = srgb(EYE), srgb(GLINT)
-        for p, de in self.specs:
-            up = self.M[:, 2]
-            right = np.cross(up, de); right /= np.linalg.norm(right)
-            s = -1.0 if np.dot(right, self.L) > 0 else 1.0            # +u away from the beak
-            def look(u, v, s=s):
-                c = np.tile(black, (len(u), 1))
-                c[(s * u - 0.2) ** 2 + (v - 0.35) ** 2 < 0.09] = white
-                return c
-            lk = eye_look(state, look, self.lid, black, line=0.22)
-            k.decal(p, de, half, (lambda u, v, lk=lk, s=s: lk(s * u, v)), up=up, eps=0.006, rings=20, segs=56)
-
-
-# --- legs ------------------------------------------------------------------------------------------------------------
-def legs(k, hip, knee, ankle, radii=(0.042, 0.026, 0.018), toe=0.09, toe_r=0.014):
-    """Long pale legs: the thigh in the body, the shin bending back at the knee and tapering, three long toes forward
-    and one back, each with a pale claw. Given for the +X leg; mirrored."""
-    k.add("leg", outward(tube([hip, knee, ankle], list(radii))), LEG, "leg{s}", fuse=False, mirror=True,
-          surface="skin")
-    foot = np.array(ankle, float) + np.array([0, 0, -ankle[2] + toe_r])
-    k.add("heel", outward(ell(foot + np.array([0, 0.004, 0.006]), (0.02, 0.02, 0.018))), LEG, "leg{s}",
-          fuse=False, mirror=True, surface="skin")
-    for j, ang in enumerate((-32, 0, 32, 180)):
-        a = math.radians(ang)
-        d = np.array([math.sin(a), -math.cos(a), 0.0])
-        n = toe * (0.55 if ang == 180 else 1.0)
-        tip = foot + d * n
-        k.add(f"toe{j}", outward(tube([foot, foot + d * n * 0.5 + np.array([0, 0, 0.004]), tip],
-                                      [toe_r, toe_r * 0.9, toe_r * 0.75])), LEG, "leg{s}", fuse=False, mirror=True,
-              surface="skin")
-        k.add(f"claw{j}", outward(tube([tip, tip + (d * 1.0 + np.array([0, 0, -0.7])) * 0.022],
-                                       [toe_r * 0.8, 0.002])), CLAW, "leg{s}", fuse=False, mirror=True,
-              surface="shell")
+def foot(b, A, t, bone, ankle, toes, d, r=9.0):
+    for i, ((x, y), e) in enumerate(toes):
+        m = ((ankle[0] + x) / 2, (ankle[1] + y) / 2 - 3); A(f"toe{t}{i}", tube([at(*ankle, d), at(*m, (d + e) / 2), at(x, y, e)], [r * Q, r * 0.85 * Q, r * 0.6 * Q], seg=16, per=7), bone, BEAK); v = np.array([x - ankle[0], y - ankle[1]], float); v /= np.hypot(*v); q = 14 * v
+        b.add(f"claw{t}{i}", outward(tube([at(x - q[0] * 0.2, y - q[1] * 0.2, e), at(x + q[0] * 0.6, y + q[1] * 0.6, e + (e - d) * 0.15), at(x + q[0] * 1.3, y + q[1] * 1.3 + 2, e + (e - d) * 0.25)], [r * 0.62 * Q, r * 0.5 * Q, 0.6 * Q], seg=12, per=6)), CLAW, bone, fuse=False, surface="shell")
 
 
 def doduo(src, out):
-    k = Kit(src, coat="fur")
-    # the body: a ball of fur over the hips
-    k.add("body", ell((0, 0, 0.375), (0.13, 0.13, 0.13), deform=spiky(96, 0.3, 0.16, seed=5)), FUR, "body")
-    legs(k, (0.05, 0.0, 0.3), (0.064, 0.05, 0.155), (0.06, -0.005, 0.045))
-    # two heads fanned apart: the left looking out to its side and forward, the right up and forward
-    heads = [Head(k, "L", "headL", (-0.04, 0.0, 0.47), (-0.15, -0.03, 0.71), unit(-0.8, -0.55, 0.08),
-                  bend=(-0.02, 0.0, 0.0)),
-             Head(k, "R", "headR", (0.04, 0.0, 0.47), (0.08, 0.01, 0.79), unit(0.3, -0.5, 0.81),
-                  bend=(0.015, 0.0, 0.0))]
-    k.build(voxel=0.0062, smooth=2)
-    k.eye_states(lambda state: [h.eyes(state) for h in heads])
-    k.export(out)
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=FUR: b.add(n, s, c, bone); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    c0 = at(325, 350, 0.0); A("ball", ell(c0, (68 * Q,) * 3, sub=5)); quills(b, "coat", c0, (68 * Q,) * 3, 520, "body")
+    H = (("L", (257, 214), 0.03, 43, [(283, 312), (270, 280), (262, 244)]), ("R", (363, 182), 0.0, 43, [(343, 312), (354, 270), (363, 214)]))
+    for t, h, d, r, L in H:
+        c = at(*h, d); A("head" + t, ell(c, (r * Q,) * 3, sub=5), "head" + t); quills(b, "crown" + t, c, (r * Q,) * 3, 230, "head" + t, L=0.0115, w=0.0095); J("neck" + t, tube([at(x, y, d * i / 2 + 0.01) for i, (x, y) in enumerate(L)], [10 * Q, 8.5 * Q, 9 * Q], seg=20, per=9), "head" + t, NECK); J("collar" + t, tube([at(L[0][0] - 1, L[0][1] - 3, 0.01), at(L[0][0] - 2, L[0][1] - 11, 0.01)], [17 * Q, 13 * Q], seg=10), "body", FURDK, "fur")
+    J("beakL", tube([at(238, 217, 0.04), at(206, 214, 0.05), at(170, 202, 0.055), at(136, 192, 0.056)], [15 * Q, 11 * Q, 8.5 * Q, 3 * Q], seg=22, per=9), "headL", BEAK, "shell"); J("beakR", tube([at(372, 178, 0.055), at(384, 150, 0.075), at(403, 112, 0.085), at(420, 74, 0.088)], [15 * Q, 12 * Q, 9 * Q, 3 * Q], seg=22, per=9), "headR", BEAK, "shell")
+    # one foot on the ground, one drawn up
+    A("legL", tube([at(318, 400, -0.02), at(338, 440, -0.02), at(338, 480, -0.014), at(334, 512, 0.0)], [16 * Q, 11 * Q, 10 * Q, 11 * Q], seg=18, per=9), "legL", BEAK); foot(b, A, "L", "legL", (334, 514), (((272, 526), 0.03), ((304, 536), 0.07), ((368, 524), 0.05), ((362, 516), -0.05)), 0.0)
+    A("legR", tube([at(362, 396, 0.03), at(384, 418, 0.03), at(384, 434, 0.034), at(340, 438, 0.05)], [16 * Q, 11 * Q, 10.5 * Q, 10 * Q], seg=18, per=9), "legR", BEAK); foot(b, A, "R", "legR", (338, 438), (((308, 472), 0.07), ((340, 468), 0.085), ((382, 462), 0.075)), 0.05)
+    X = lambda P: B.back(P)[0]; b.paint(lambda P: 0.45 * smoothstep(376, 420, X(P)[:, 1]), FURDK, on=["ball"]); b.paint(lambda P: 0.45 * smoothstep(0.0, -0.05, P @ N), BEAKDK, on=["leg", "toe"])
+    b.build(voxel=0.0058, smooth=4, band=0.003, wband=0.03)
+    a = np.linspace(0, 2 * math.pi, 21)[:-1]; EYE = [(math.cos(t), math.sin(t)) for t in a]
+    def look(u, v):
+        c = np.tile(srgb(INK), (len(u), 1)); c[np.hypot(u + 0.15, v - 0.35) < 0.36] = srgb("#FFFFFF"); return c
+    pair = lambda P: (lambda: L_.eyes(b, k, B, P, (0.0165, 0.0185), EYE, look, FUR, rimwide=1.02, cut=(0.12, 0.5), shut=1.1, lw=0.3, lift=0.007)); many(k, [pair([(at(247, 207, 0.03), N * 0.92 - E * 0.3 + UP * 0.1), (at(247, 207, 0.03), -N * 0.92 - E * 0.3 + UP * 0.1)]), pair([(at(386, 168, 0.0), N * 0.72 + E * 0.66 + UP * 0.1), (at(352, 160, 0.0), N * 0.84 - E * 0.3 + UP * 0.42)])]); k.export(out)
 
 
 if __name__ == "__main__":

@@ -1,126 +1,45 @@
-# Kakuna sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Kakuna (No. 14) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/kakuna.py -- <the export's Kakuna.glb> <out.glb>
-#
-# From the references: a golden chrysalis standing on its point. A smooth dome of a head with a hard brim over a
-# flat underside; the eyes on the dome's lower front, just over the brim, black slanting triangles with a small white
-# glint, their outer corners high (a scowl). Under the brim a beak of a point in the middle, a shoulder plate at each
-# side and a folded arm plate below it running in and down, and a long pointed plate down the front's middle. The
-# lower body tapers to a point, ringed by curved seams. All one gold, the plates shaded flat.
-# Skeleton: body (0, 0, 0.3) alone.
+# From its two pictures: a yellow pod that glowers. A helmet of a head drawn down over slanted black eyes, two folded
+# collars with pointed flaps, a blade like a tie down its front between folded limbs, and a ringed point below. In the
+# picture's pixels (560) on latias.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, hull, srgb, inside, smoothstep, unit, eye_look, polygon, args
+from sculptkit import Kit, ell, tube, smoothstep, unit, outward, srgb, args, sibling
 
-src, out = args()
-k = Kit(src, coat="shell")
-
-GOLD, SEAM, INK = "#E8C64A", "#A8862E", "#16120E"
-
-# --- the frame -------------------------------------------------------------------------------------------------------
-DOME_C, DOME_R = np.array([0.0, -0.005, 0.395]), np.array([0.158, 0.152, 0.165])
-BODY_C, BODY_R = np.array([0.0, 0.005, 0.235]), np.array([0.132, 0.122, 0.21])
+L_ = sibling("latias"); U, C, D, g = L_.U, L_.C, L_.D, L_.g
+YELLOW, YELLOWLT, YELLOWDK, BLACK, WHITE, INK = "#E8C63A", "#F8E67E", "#A8821E", "#1E1A1E", "#FAFAF8", "#17131A"
+B = L_.Short(280, 552, 0.0019, 0.95); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def flat_under(V):
-    """The dome's lower half pressed up flat: a brim over a flat underside."""
-    V = V.copy()
-    lo = V[:, 2] < 0
-    V[lo, 2] *= 0.32
-    return V
-
-
-def taper(V):
-    """The body narrowing below its middle to a blunt point."""
-    V = V.copy()
-    t = np.clip(-V[:, 2], 0, 1)
-    f = 1 - 0.62 * t ** 1.4
-    V[:, 0] *= f; V[:, 1] *= f
-    return V
-
-
-def surf(angle, z, lift):
-    """A point of the trunk's surface at an angle round from the front (degrees, + toward +X) and a height, lifted."""
-    q = np.clip((z - BODY_C[2]) / BODY_R[2], -0.999, 0.999)
-    s = math.sqrt(1 - q * q) * (1 - 0.62 * max(-q, 0) ** 1.4)
-    a = math.radians(angle)
-    p = BODY_C + np.array([BODY_R[0] * s * math.sin(a), -BODY_R[1] * s * math.cos(a), z - BODY_C[2]])
-    n = unit(math.sin(a) / BODY_R[0], -math.cos(a) / BODY_R[1], 0)
-    return p + n * lift
-
-
-def add_body():
-    k.add("dome", ell(DOME_C, DOME_R, deform=flat_under, sub=5), GOLD, "body")
-    k.add("trunk", ell(BODY_C, BODY_R, deform=taper, sub=5), GOLD, "body")
-    # the body widest right under the brim, behind and at the sides, so no neck shows under the dome
-    k.add("shoulders", ell((0, 0.03, 0.315), (0.145, 0.115, 0.06)), GOLD, "body")
-
-
-def plates():
-    """The hard plates under the brim: a beak, the shoulders, the folded arms and the long middle plate."""
-    def plate(name, outline, lift, mirror=False, tip=None):
-        # a low cut stone: the outline and its edges' middles lifted, and its middle lifted a little more, so it is a few
-        # large facets meeting at a ridge, standing clear of the body's curve
-        o = np.array(outline, float)
-        mids = (o + np.roll(o, -1, axis=0)) / 2
-        cen = o.mean(axis=0)
-        pts = ([surf(a, z, lift) for a, z in o] + [surf(a, z, lift) for a, z in mids] + [surf(cen[0], cen[1], lift * 1.35)]
-               + [surf(a, z, -0.012) for a, z in o])
-        if tip is not None:
-            pts.append(surf(tip[0], tip[1], tip[2]))
-        k.add(name, hull(pts, merge=2.0), GOLD, "body", fuse=False, mirror=mirror, surface="shell")
-    # lapels hugging the body, layered: the arms under the shoulders, the middle plate over both
-    plate("arm", [(10, 0.282), (70, 0.284), (58, 0.232), (12, 0.152)], 0.02, mirror=True)
-    plate("shoulder", [(14, 0.338), (86, 0.334), (88, 0.29), (60, 0.27), (20, 0.29)], 0.03, mirror=True)
-    plate("middle", [(-11, 0.33), (11, 0.33), (10, 0.23), (0, 0.105), (-10, 0.23)], 0.034)
-    plate("beak", [(-14, 0.348), (14, 0.348), (0, 0.282)], 0.042, tip=(0, 0.335, 0.066))
-
-
-def seams():
-    """Curved seams round the lower body, bowed up at the front middle."""
-    def m(P):
-        q = P - BODY_C
-        ring = np.zeros(len(P))
-        for z0 in (0.135, 0.098, 0.064):
-            z = z0 + 0.018 * smoothstep(0.0, -0.1, q[:, 1]) - 1.0 * q[:, 0] ** 2
-            ring = np.maximum(ring, inside(np.abs(P[:, 2] - z) - 0.0028, 0.0018))
-        return ring * (P[:, 2] < 0.17)
-    k.paint(m, SEAM, on=["trunk"])
-
-
-# --- the eyes: black slanting triangles with a white glint, outer corners high --------------------------------------
-CK, CW, CL = srgb(INK), np.array([1.0, 1.0, 1.0]), srgb(GOLD)
-EYE_SHAPE = [(1.0, 0.62), (0.4, 0.35), (-0.3, 0.08), (-0.95, -0.12), (-0.55, -0.55), (0.0, -0.72), (0.55, -0.55),
-             (0.9, -0.05)]
-
-
-def eye_open(u, v):
-    c = np.tile(CK, (len(u), 1))
-    c[((u + 0.38) / 0.2) ** 2 + ((v + 0.25) / 0.24) ** 2 < 1] = CW
-    return c
-
-
-def eye_frame(side, d=(0.5, -0.84, -0.1)):
-    de = unit(side * d[0], d[1], d[2])
-    p = DOME_C + de / math.sqrt(((de / DOME_R) ** 2).sum())
-    n = (p - DOME_C) / DOME_R ** 2
-    return p + np.array([0, 0, 0.04]), n / np.linalg.norm(n)
-
-
-EYE_HALF = (0.045, 0.034)
-def eyes(state):
-    look = eye_look(state, eye_open, CL, CK, line=0.17)
-    for side in (1, -1):
-        c, n = eye_frame(side)
-        col = look if side == 1 else (lambda a, b, f=look: f(-a, b))
-        shape = EYE_SHAPE if side == 1 else [(-a, b) for a, b in EYE_SHAPE]
-        k.decal(c, n, EYE_HALF, col, eps=0.003, rings=20, segs=56, outline=polygon(shape))
+def kakuna(src, out):
+    k = Kit(src, coat="shell"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=YELLOW: b.add(n, s, c, bone)
+    def helm(V):
+        V = V.copy(); V[:, 2] = np.where(V[:, 2] < 0, V[:, 2] * 0.36, V[:, 2]); return V
+    A("helmet", ell(at(280, 238, 0.0), (110 * Q, 104 * Q, 114 * Q), deform=helm, sub=5)); A("brim", ell(at(280, 244, 0.0), (108 * Q, 102 * Q, 26 * Q), sub=5))
+    A("pod", tube([at(292, 310, 0.0), at(294, 368, 0.0), at(282, 430, 0.0), at(262, 486, 0.0), at(248, 526, 0.0)], [90 * Q, 88 * Q, 70 * Q, 45 * Q, 25 * Q], seg=48, per=10))
+    A("collar1", ell(at(284, 300, 0.0), (105 * Q, 100 * Q, 34 * Q), sub=5)); A("collar2", ell(at(286, 336, 0.0), (102 * Q, 98 * Q, 34 * Q), sub=5))
+    K_ = sibling("krabby"); K_.at, K_.N = at, N; on = K_.seat(b); P = lambda x, y, d: at(x, y, on(x, y) + d)
+    # the flaps, the tie, the folded limbs
+    dep = lambda u, v: np.vectorize(lambda a, c: on(float(a), float(c)))(u, v) + 0.006
+    for i, O in enumerate(([(232, 284), (300, 280), (374, 296), (370, 316), (308, 342), (256, 314)], [(238, 320), (300, 318), (370, 324), (366, 346), (308, 376), (260, 350)], [(230, 284), (192, 290), (188, 310), (206, 330), (228, 314)], [(230, 320), (194, 326), (192, 346), (208, 364), (228, 350)])):
+        L_.pad(b, B, f"flap{i}", O, dep, YELLOW if i % 2 == 0 else "#DCB834", "body", thick=0.024, step=5.0)
+    for i, (L, R) in enumerate((([(340, 372), (334, 414), (306, 452), (270, 470)], [22, 25, 23, 15]), ([(306, 376), (296, 416), (268, 452)], [17, 19, 12]), ([(200, 366), (206, 410), (226, 444)], [15, 17, 11]))):
+        A(f"limb{i}", tube([P(x, y, -0.012) for x, y in L], [r * Q for r in R], seg=22, per=9))
+    sibling("hydreigon").B = B; d0 = on(236, 330)
+    for n, L, R, up in (("tie", [(238, 290), (236, 334), (234, 380), (232, 448)], [10, 25, 21, 1.5], 0.012), ("point", [(238, 268), (237, 284), (235, 312)], [17, 17, 1.5], 0.02)):
+        Z = [at(x, y, max(on(x, y), d0 - 0.02) + up) for x, y in L]; V, F = outward(sibling("hydreigon").squash(tube(Z, [r * Q for r in R], seg=20, per=10), Z, 0.55)); b.add(n, (V, F), YELLOW, "body", fuse=False, surface="shell")
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; line = lambda y, s=0.0008: (lambda P: 0.85 * smoothstep(3.0, 1.0, np.abs(X(P)[:, 1] - y + s * (X(P)[:, 0] - 262) ** 2 * np.sign(dep(P)))))
+    for y in (476, 510):
+        b.paint(line(y), YELLOWDK, on=["pod"])
+    b.paint(lambda P: 0.8 * smoothstep(5, 1.5, np.abs(X(P)[:, 1] - 275)), YELLOWDK, on=["helmet", "brim", "collar1"]); b.paint(lambda P: 0.45 * smoothstep(0.02, -0.16, dep(P)), YELLOWDK); b.paint(lambda P: 0.4 * smoothstep(380, 520, X(P)[:, 1]), YELLOWDK, on=["pod", "limb"]); b.paint(lambda P: 0.7 * np.exp(-((X(P)[:, 0] - 246) / 34) ** 2 - ((X(P)[:, 1] - 158) / 16) ** 2) * (dep(P) > 0), YELLOWLT, on=["helmet"])
+    b.build(voxel=0.0062, smooth=3, band=0.004, wband=0.03)
+    EYE = [tuple(p[:2]) for p in C.spline([(x, y, 0) for x, y in ((-0.95, -0.85), (-0.45, 0.25), (0.2, 0.9), (0.75, 0.9), (0.95, 0.2), (0.75, -0.4), (0.0, -0.75))], per=3, closed=True)]
+    def look(u, v):
+        c = np.tile(srgb(BLACK), (len(u), 1)); c[np.hypot((u + 0.62) * 0.9 + (v + 0.42) * 0.35, (v + 0.42) * 0.9 - (u + 0.62) * 0.45) < 0.27] = srgb(WHITE); return c
+    L_.eyes(b, k, B, [(at(282, 223, 0.0), N * 0.98 + E * 0.1), (at(184, 220, 0.0), N * 0.58 - E * 0.81)], (0.066, 0.047), EYE, look, YELLOW, rimwide=1.03, cut=(0.2, 0.55), shut=0.9, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":
-    add_body()
-    seams()
-    plates()
-    k.build(voxel=0.006, smooth=4)
-    k.eye_states(eyes)
-    k.export(out)
+    kakuna(*args())
