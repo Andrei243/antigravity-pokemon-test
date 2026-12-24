@@ -1,187 +1,59 @@
-# Mega Greninja sculpted on the skeleton and clips of the game's own export of the form (sculptkit.py), grown from
-# Greninja's script (greninja.py, imported: its colours, its webs and fanned digits with round pads, the almond eye cut
-# straight along its brow, the tongue wound round the neck as a scarf):
+# Mega Greninja sculpted again from nothing, from its two pictures: the ninja hung head down by its toes from a great star of
+# water, legs folded black under it, arms crossed in the scarf of its tongue, a blue star for a mask and its tongue hanging
+# in a long curl below.
 #   blender --background --factory-startup --python sculpts/greninjamega.py -- <the export's Greninja-Mega.glb> <out.glb>
-# The form hangs head down (the export's skeleton is upside down: the legs' joints at 0.816 over the arms' at 0.596),
-# so everything here is written where it hangs, not built standing and turned over.
-# From the two pictures, the masses by size:
-#   1. the great shuriken of water it hangs from, as wide as the whole figure is tall: a star of eight points, four
-#      long and four short, pale blue, a dark blue ring at its middle where the feet cling. It is two stars crossed at
-#      a shallow angle (one tilted toward each of the game's cameras), since one level star is an edge to both;
-#   2. the body, near black with a blue cast, hanging straight down from the feet: long legs, a cream bib, the arms
-#      bent out at the head's level with blue three-fingered hands and cream webs;
-#   3. the pink tongue wound round the neck and one end dangling far below the head, curling at its tip;
-#   4. cyan crossed blades at the outer side of each knee, a big white spot on the front of each thigh;
-#   5. the head at the bottom: a cyan blade sweeping down and out from the crown and a dark horn beside it, narrow red
-#      eyes in white, the brow's straight cut toward the crown.
-# (The pictures overrule the game's sculptor where it differs: the shuriken is pale water with a dark ring, not a glow
-# of six even blades, and the body is near black, not navy and pale blue.)
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, lathe, polygon, srgb, unit, eye_look, args, outward, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-gr = sibling("greninja_first")
-fk = gr.fk
-CREAM, PINK, WHITE, RED, INK = gr.CREAM, gr.PINK, gr.WHITE, gr.RED, gr.INK
-BLACK = "#252A40"
-BLUE = "#2F4AB0"
-CYAN = "#58C6F0"
-WATER = "#8ED6F2"
-DEEP = "#3A84CE"
-LINE = "#7C8CC0"            # the closed eye's line, light on the dark lid
-
-SC = np.array([0.0, 0.0, 0.985])      # the shuriken's middle
-SR, SR2, SIN = 0.37, 0.2, 0.14        # its long points, short points and the inner corners
-TILT = 17.0
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, NAVY, NAVYLT, CREAM, ROSE, ROSEDK, CYAN, CYANLT, CYANDK, WHITE, INK = "#34343C", "#262E86", "#4650B4", "#F0E6AA", "#F08098", "#BE5068", "#54BEEC", "#B0E6FA", "#2E8CC4", "#EEF0F4", "#141722"
+B = L_.Short(280, 548, 0.0017, 0.86); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def rx(v, deg):
-    a = math.radians(deg)
-    x, y, z = v
-    return np.array([x, y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a)])
-
-
-def shuriken(k):
-    pts = []
-    for i in range(16):
-        a = math.pi * i / 8 + math.radians(8)
-        r = (SR if i % 4 == 0 else SR2) if i % 2 == 0 else SIN
-        a2 = a + (math.radians(7) if i % 2 == 0 else 0.0)          # the points swept round a little, a pinwheel
-        pts.append((r * math.cos(a2), r * math.sin(a2)))
-    for j, tilt in enumerate((TILT, -TILT)):
-        ex = rx((1, 0, 0), tilt)
-        ez = rx((0, 1, 0), tilt)
-        P = pts if j == 0 else [(0.88 * r * math.cos(math.atan2(y, x) + math.pi / 4), 0.88 * r * math.sin(math.atan2(y, x) + math.pi / 4))
-                                for x, y in pts for r in [math.hypot(x, y)]]
-        k.add(f"shuriken{j}", slab(P, SC, ex, ez, 0.026), WATER, "body", fuse=False, surface="plastic")
-    # the dark ring at its middle, where the feet cling
-    k.add("hub", lathe(SC + np.array([0, 0, -0.012]), (0, 0, 1),
-                       [(0.0, -0.035), (0.1, -0.035), (0.115, -0.02), (0.115, 0.02), (0.1, 0.032), (0.0, 0.032)], seg=48),
-          DEEP, "body", fuse=False, surface="plastic")
-    k.add("hubin", lathe(SC + np.array([0, 0, -0.012]), (0, 0, 1),
-                         [(0.0, -0.039), (0.06, -0.039), (0.06, 0.036), (0.0, 0.036)], seg=40), WATER, "body",
-          fuse=False, surface="plastic")
-
-
-def body(k):
-    k.add("pelvis", ell((0, 0.01, 0.685), (0.066, 0.058, 0.052)), BLACK, "body")
-    k.add("waist", ell((0, 0.0, 0.632), (0.052, 0.046, 0.05)), BLACK, "body")
-    k.add("chest", ell((0, -0.012, 0.578), (0.076, 0.058, 0.05)), BLACK, "body")
-    k.add("neck", ell((0, -0.014, 0.528), (0.042, 0.04, 0.03)), BLACK, "body")
-    k.add("shoulder", ell((0.066, -0.01, 0.578), (0.034, 0.036, 0.034)), BLACK, "arm{s}", mirror=True)
-    # the cream bib on the front, from the chest toward the hips
-    k.paint(lambda P: (np.abs(P[:, 0]) < 0.035 * np.clip((0.7 - P[:, 2]) / 0.12, 0.2, 1)) * (P[:, 1] < -0.03)
-            * (P[:, 2] > 0.555) * (P[:, 2] < 0.69), CREAM, on=["chest", "waist", "pelvis"])
-
-
-def legs(k):
-    HIP, KN, AN = np.array((0.045, 0.01, 0.69)), np.array((0.092, -0.035, 0.795)), np.array((0.07, 0.0, 0.9))
-    k.add("thigh", tube([HIP, (0.075, -0.015, 0.745), KN], [0.05, 0.046, 0.036]), BLACK, "leg{s}", mirror=True)
-    k.add("shin", tube([KN, (0.085, -0.02, 0.85), AN], [0.034, 0.028, 0.024]), BLACK, "leg{s}", mirror=True)
-    FB = np.array((0.07, 0.0, 0.925))
-    k.add("foot", ell(FB, (0.028, 0.036, 0.022)), BLUE, "leg{s}", mirror=True)
-    td, ts = (0.25, -0.4, 0.75), (0.08, 0.0, 0.0)
-    fk.digits(k, "toe", FB, td, ts, 0.05, 0.011, BLUE, "leg{s}", tip=BLUE, tip_r=0.017)
-    gr.web(k, "footweb", FB, gr.splay(FB, td, ts, 0.05), np.cross(unit(*td), unit(*ts)), CREAM, "leg{s}")
-    # the cyan crossed blades at the outer side of each knee: two plates, each a long thin diamond
-    c = KN + np.array([0.035, -0.008, 0.0])
-    n = unit(0.75, -0.66, 0.0)
-    ex = unit(-n[1], n[0], 0.0)
-    for j, ang in enumerate((40, -40)):
-        a = math.radians(ang)
-        e1 = ex * math.cos(a) + np.array([0, 0, 1.0]) * math.sin(a)
-        e2 = np.cross(n, e1)
-        L, W = 0.085, 0.017
-        k.add(f"kneeblade{j}", slab([(-L, 0), (0, -W), (L, 0), (0, W)], c + n * 0.004 * j, e1, e2, 0.011), CYAN,
-              "leg{s}", fuse=False, mirror=True, surface="plastic")
-    # the big white spot on the front of each thigh
-    k.decal((0.075, -0.06, 0.745), unit(0.35, -1, 0.0), (0.03, 0.028), WHITE, eps=0.002, rings=12, segs=48,
-            mirror=True)
-
-
-def arms(k):
-    SH, EL, WR = np.array((0.068, -0.01, 0.585)), np.array((0.132, -0.02, 0.555)), np.array((0.152, -0.06, 0.505))
-    k.add("upper", tube([SH, (0.1, -0.012, 0.575), EL], [0.026, 0.024, 0.021]), BLACK, "arm{s}", mirror=True)
-    k.add("fore", tube([EL, (0.146, -0.04, 0.53), WR], [0.021, 0.019, 0.018]), BLACK, "arm{s}", mirror=True)
-    HB = np.array((0.158, -0.074, 0.49))
-    k.add("hand", ell(HB, (0.022, 0.022, 0.018)), BLUE, "arm{s}", mirror=True)
-    fd, fs = (0.2, -0.55, -0.7), (0.065, 0.0, 0.0)
-    fk.digits(k, "finger", HB, fd, fs, 0.05, 0.009, BLUE, "arm{s}", tip=BLUE, tip_r=0.015)
-    gr.web(k, "palmweb", HB, gr.splay(HB, fd, fs, 0.05), np.cross(unit(*fd), unit(*fs)), CREAM, "arm{s}")
-
-
-HC = np.array([0.0, -0.025, 0.455])
-HR = np.array((0.078, 0.072, 0.066))
-
-
-def head(k):
-    k.add("head", ell(HC, HR), BLACK, "head")
-    k.add("snout", ell((0, -0.08, 0.478), (0.058, 0.046, 0.036)), BLACK, "head")
-    # the cyan blade sweeping down and out from the crown to -X, a dark horn beside it to +X
-    def plate(p1, p2, p3, th):
-        p1, p2, p3 = map(np.array, (p1, p2, p3))
-        n = unit(*np.cross(p2 - p1, p3 - p1))
-        pts = np.array([p1, p2, p3, (p1 + p2) / 2 + (p3 - (p1 + p2) / 2) * 0.35 + n * 0.0])
-        return hull(np.vstack([pts + n * th, pts - n * th]))
-    k.add("crestblade", plate((-0.02, -0.07, 0.405), (0.03, 0.02, 0.392), (-0.16, -0.03, 0.29), 0.013), CYAN, "head",
-          fuse=False, surface="plastic")
-    k.add("horn", plate((0.015, -0.05, 0.4), (-0.015, 0.03, 0.395), (0.1, 0.0, 0.32), 0.012), BLACK, "head",
-          fuse=False)
-
-
-def tongue(k):
-    NC = np.array([0.0, -0.016, 0.528])
-    ring = []
-    for a in np.linspace(0, 2 * math.pi, 19)[:-1]:
-        th = math.radians(50) + a
-        x, y = 0.07 * math.sin(th), NC[1] + 0.066 * math.cos(th)
-        z = NC[2] - 0.016 * math.cos(th)            # lower at the back, over the snout in front
-        ring.append((x, y, z))
-    ring.append(ring[0]); ring.append(ring[1])
-    k.add("scarf", outward(tube(ring, [0.022] * len(ring), seg=20)), PINK, "head", fuse=False, surface="skin")
-    r0 = np.array(ring[1])               # from the neck's +X side, down beside the head, never before the eye
-    trail = [r0, r0 + (0.03, -0.005, -0.05), r0 + (0.045, -0.005, -0.13), r0 + (0.035, 0.0, -0.22),
-             r0 + (0.01, 0.0, -0.3), r0 + (0.015, 0.015, -0.36), r0 + (0.055, 0.02, -0.385), r0 + (0.085, 0.015, -0.37)]
-    k.add("trail", outward(tube(trail, [0.021, 0.022, 0.021, 0.02, 0.019, 0.018, 0.016, 0.014], seg=16)), PINK, "head",
-          fuse=False, surface="skin")
-
-
-def lay_eyes(k, state):
-    CW, CR, CK, CN = srgb(WHITE), srgb(RED), srgb(INK), srgb(BLACK)
-    # the base's almond, its brow cut slanting down toward the nose; here v runs toward the crown (down)
-    cut = polygon([(-1.3, -1.3), (1.3, -1.3), (1.3, 0.7), (-1.3, 0.0)])
-    def almond(th):
-        return min(1.0, cut(th))
-    def eye(u, v):
-        c = np.tile(CW, (len(u), 1))
-        c[((u + 0.1) / 0.62) ** 2 + ((v + 0.05) / 0.85) ** 2 < 1] = CR
-        c[((u + 0.1) / 0.26) ** 2 + ((v + 0.05) / 0.4) ** 2 < 1] = CK
-        return c
-    look = eye_look(state, eye, CN, srgb(LINE), line=0.16)
-    up = (0, 0, -1.0)
-    for s in (1, -1):
-        E = np.array([0.04 * s, -0.087, 0.44])
-        d = unit(0.42 * s, -1, -0.1)
-        if s > 0:        # u runs inward here: the picture and its outline turned
-            k.decal(E, d, (0.026, 0.02), lambda u, v: look(-u, v), up=up, eps=0.002, rings=20, segs=56,
-                    outline=lambda th: almond(math.pi - th))
-        else:
-            k.decal(E, d, (0.026, 0.02), look, up=up, eps=0.002, rings=20, segs=56, outline=almond)
-
-
-def greninja_mega(src, out):
-    k = Kit(src, coat="scales")
-    shuriken(k)
-    body(k)
-    legs(k)
-    arms(k)
-    head(k)
-    tongue(k)
-    k.build(voxel=0.0062, smooth=4, band=0.008, wband=0.04)
-    k.eye_states(lambda s: lay_eyes(k, s))
-    k.export(out)
+def greninjamega(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=MAIN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    X = lambda P: B.back(P)[0]; P2 = lambda O, soft=1.2: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)))
+    def plate(n, O, z, bone, col, th=0.012, m="metal", lean=None):
+        """A plate in the picture's plane, thick in its middle; z a depth, or a rule of X and Y."""
+        O = np.array(O, float); c = O.mean(0); d = z if callable(z) else (lambda x, y: z); R = []
+        for f, e in ((1.0, 0.0022), (0.55, th)):
+            for x, y in c + (O - c) * f: R += [np.array(at(x, y, d(x, y))) + N * e, np.array(at(x, y, d(x, y))) - N * e]
+        J(n, hull(R, merge=4), bone, col, m)
+    def tuft(n, x, y, u, v, d, r, bone, col, e=0.0): J(n, T([(x, y, d), ((x + u) / 2 + 2, (y + v) / 2, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 13), bone, col, "fur")
+    def flat(n, L, R, bone, col, f=0.35, m="metal", sg=18):
+        P = [at(*p) for p in L]; S = np.array(C.spline(P, per=14)); V, F = tube(P, [r * Q for r in R], seg=sg, per=9); V = np.array(V); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = (V - S[i]) @ N; J(n, (V - np.outer(o * (1 - f), N), F), bone, col, m)
+    LIM = lambda n, L, R, bone, c=None, sg=26: A(n, T(L, R, sg), bone, *(() if c is None else (c,)))
+    saw = lambda P, w=12, p=20, i=0: w * np.abs(((X(P)[:, i] / p) % 1) * 2 - 1); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); above = lambda y, k=0.0, x0=0.0, soft=1.5: (lambda P: smoothstep(soft, -soft, X(P)[:, 1] - y - k * (X(P)[:, 0] - x0) - saw(P)))
+    # the star of water it hangs from, lying level, its near side a little down
+    c = np.array(at(288, 96, 0.0)); F_ = unit(*(UP * 0.94 + N * 0.34)); u = unit(*(E - F_ * (E @ F_))); v = np.cross(F_, u); v = v if v @ N < 0 else -v
+    for i, (a, r) in enumerate(((3, 208), (52, 176), (128, 172), (177, 214), (228, 150), (300, 152))):
+        t = math.radians(a); d = u * math.cos(t) + v * math.sin(t); s = np.cross(F_, d); J(f"ray{i}", hull([c + s * 30 * Q * e + F_ * 5 * f * Q for e in (1, -1) for f in (1, -1)] + [c + d * r * 0.42 * Q + s * 27 * e * Q + F_ * 4 * f * Q for e in (1, -1) for f in (1, -1)] + [c + d * r * 0.36 * Q + F_ * 9 * Q, c + d * r * 0.36 * Q - F_ * 9 * Q, c + d * r * Q], merge=3), "body", CYAN, "metal")
+        J(f"wave{i}", hull([c + d * r * k_ * Q + s * w * e * Q + F_ * h * f * Q for k_, w, h in ((0.60, 15, 6.5), (0.74, 10, 4.8)) for e in (1, -1) for f in (1, -1)], merge=2), "body", CYANLT, "metal")
+    for i, (r, col, h) in enumerate(((58, CYANLT, 9.5), (50, CYAN, 10.5), (34, CYANDK, 11.5))): J(f"pool{i}", lathe(c - F_ * h * Q, F_, [(0, 0), (r * Q, 0), (r * Q, 2 * h * Q), (0, 2 * h * Q)], seg=40), "body", col, "metal")
+    # legs folded under it, the feet on the star
+    LIM("shinR", [(286, 176, 0.020), (276, 146, 0.030), (268, 122, 0.030)], [15, 9, 8], "legR", NAVY, 18); LIM("shinL", [(322, 186, -0.010), (306, 160, -0.016), (302, 126, -0.014)], [14, 9, 8], "legL", NAVY, 18)
+    for t, w, bn, T_ in (("R", (268, 122, 0.030), "legR", ((246, 110, 0.040), (272, 106, 0.070), (292, 108, 0.030))), ("L", (302, 126, -0.014), "legL", ((288, 108, 0.000), (316, 108, 0.022), (336, 112, -0.030)))): [A(f"toe{t}{i}", T([w, tuple((np.array(w) + np.array(e)) / 2), e], [7, 6, 9.5], 14), bn, NAVY) for i, e in enumerate(T_)]
+    A("thighR", ell(at(292, 218, 0.036), (39 * Q, 38 * Q, 53 * Q), sub=5), "legR"); A("thighL", ell(at(334, 222, -0.024), (36 * Q, 36 * Q, 44 * Q), sub=5), "legL"); LIM("hip", [(288, 258, 0.0), (284, 280, 0.0)], [28, 21], "body"); LIM("trunk", [(284, 278, 0.0), (276, 304, 0.0), (278, 336, 0.0)], [20, 25, 24], "body")
+    for i, (x, y, d, rx, rz, bn) in enumerate(((292, 198, 0.094, 17, 22, "legR"), (352, 208, 0.016, 13, 20, "legL"), (292, 312, 0.084, 17, 9, "armR"))): J(f"pad{i}", ell(at(x, y, d), (rx * Q, 9 * Q, rz * Q), rot=(0, 0, 31 if i != 1 else 60), sub=4), bn, WHITE)
+    for i, (x, y, d, bn, k_) in enumerate(((258, 238, 0.080, "legR", 1.0), (366, 240, -0.030, "legL", 0.8))):
+        o = np.array(at(x, y, d)); J(f"cross{i}", hull([o + (E * a + UP * h) * k_ * Q for a, h in ((-30, 14), (0, 5), (22, -14), (0, -5), (-5, 0), (5, 0))] + [o + N * 4 * Q, o - N * 4 * Q], merge=2), bn, CYANLT, "metal"); J(f"crossb{i}", hull([o + (E * a + UP * h) * k_ * Q for a, h in ((-4, 34), (5, 4), (8, -30), (-5, -4))] + [o + N * 5 * Q, o - N * 5 * Q], merge=2), bn, CYAN, "metal")
+    # crossed arms, webbed hands
+    LIM("armR", [(302, 296, 0.040), (296, 308, 0.066), (264, 312, 0.076), (252, 320, 0.080)], [15, 13, 10, 9], "armR"); LIM("armL", [(262, 294, 0.030), (290, 300, 0.054), (326, 300, 0.056), (334, 316, 0.056)], [14, 12, 10, 9], "armL")
+    for t, w, bn, T_ in (("R", (250, 320, 0.080), "armR", ((232, 326, 0.092), (228, 340, 0.094), (244, 346, 0.100), (246, 310, 0.090))), ("L", (336, 318, 0.056), "armL", ((342, 324, 0.080), (348, 346, 0.074), (338, 372, 0.080), (320, 338, 0.090)))): [A(f"fing{t}{i}", T([w, tuple((np.array(w) + np.array(e)) / 2), e], [7, 5.5, 8], 14), bn, NAVY) for i, e in enumerate(T_)]
+    # the scarf of tongue, the head hanging in its mask
+    n = 26; J("scarf", tube([at(278 + 42 * math.cos(a), 344 + 9 * math.sin(a), 0.012 + 0.078 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, n)], [16 * Q] * n, seg=18, per=2), "head", ROSE); A("head", ell(at(286, 376, 0.020), (46 * Q, 44 * Q, 33 * Q), sub=5), "head"); LIM("jaw", [(286, 358, 0.066), (280, 366, 0.090)], [24, 13], "head", CREAM)
+    J("tongue", T([(240, 362, 0.024), (208, 388, 0.020), (184, 420, 0.016), (190, 462, 0.012), (230, 490, 0.010), (264, 512, 0.010), (276, 530, 0.010)], [12, 12, 11, 12, 15, 19, 17], 24), "head", ROSE)
+    sk = lambda n_, O, d, c, th=0.012: plate(n_, O, d, "head", c, th, "metal"); sk("mask", [(322, 384), (286, 392), (244, 402), (198, 444), (240, 432), (262, 418), (284, 444), (292, 408)], lambda x, y: 0.104 - 0.0010 * abs(x - 262), CYAN); sk("maskb", [(300, 388), (326, 394), (344, 436), (318, 416), (296, 428), (288, 404)], lambda x, y: 0.092 - 0.0014 * abs(x - 290), CYANDK, 0.010)
+    for i, (x, y, u, v, d, r) in enumerate(((304, 392, 316, 424, 0.030, 16), (292, 398, 276, 420, 0.010, 16), (318, 386, 340, 404, 0.0, 14), (290, 400, 306, 428, -0.030, 16), (262, 394, 254, 416, -0.024, 14), (318, 380, 344, 390, -0.02, 13))): tuft(f"side{i}", x, y, u, v, d, r, "head", MAIN)
+    b.paint(front(P2([(272, 258), (300, 258), (298, 300), (270, 296)], 2.0), 0.0), CREAM, on=["trunk", "hip"])
+    b.build(voxel=0.0058, smooth=4, band=0.003, wband=0.03)
+    EYE = [(math.cos(t), math.sin(t)) for t in np.linspace(0, 2 * math.pi, 21)[:-1]]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); q = np.hypot((u - 0.0) / 0.55, v / 0.55); c[q < 1] = srgb("#E45C74"); c[q < 0.42] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(306, 375, 0.02), N * 0.94 + E * 0.34), (at(262, 375, 0.02), N * 0.94 - E * 0.34)], (0.0205, 0.0185), EYE, look, MAIN, rimwide=1.2, cut=(0.1, 0.5), shut="#9AA0B0" and 1.0, lw=0.26); k.export(out)
 
 
 if __name__ == "__main__":
-    greninja_mega(*args())
+    greninjamega(*args())

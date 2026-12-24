@@ -1,193 +1,58 @@
-# Mega Delphox sculpted on the skeleton and clips of the game's own export of the form (sculptkit.py), grown from
-# Delphox's script (delphox.py, imported: its sleeves with their ragged cuffs, the robe's way of being made, and
-# through it Braixen's head, white face, ears, plumes, eyes, nose and mouth and Fennekin's cheek tufts):
+# Mega Delphox sculpted again from nothing, from its two pictures: a witch of fire riding a burning branch, skirts of dark
+# plum fur, long sleeves, hair a great orange fan, and two lit wands circling her.
 #   blender --background --factory-startup --python sculpts/delphoxmega.py -- <the export's Delphox-Mega.glb> <out.glb>
-# The form hovers: its joints stand 0.076 over Delphox's (the export is lifted so), and everything here is Delphox's
-# frame raised by LIFT.
-# From the two pictures, the masses by size:
-#   1. the robe, wider than Delphox's, flaring into a great ragged skirt of dark purple tatters; red-orange from the
-#      neck to the waist, dark purple below;
-#   2. the mane of the ears' plumes, grown into a great sweep of red-orange fur back and out from the head, its ends
-#      dark purple;
-#   3. the branch it rides like a witch's broom, under the skirt, its front end raised, its back end down and out to
-#      +X in a great ball of flame;
-#   4. two floating sticks, each burning at its lower end, beside the hands;
-#   5. the wide purple sleeves with ragged cuffs, black hands with grey claws; the long white ruff down the chest.
-# (The pictures overrule the game's sculptor: the sticks float beside the hands rather than being held, and it rides a
-# burning branch. They float close to the hands here, not out where the drawing throws them, which would make the model
-# twice as wide and its body small in the game. No tail shows under the robe in the pictures; none is built.)
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, hull, inside, smoothstep, unit, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-d_ = sibling("delphox_first")
-b_ = d_.b_
-f = d_.f
-YELLOW, FUR, WHITE, WOOD = b_.YELLOW, b_.FUR, b_.WHITE, b_.WOOD
-ROBE = "#3C2846"            # the dark purple
-TOP = "#CC3E22"             # the red-orange of the chest and shoulders
-HAND = d_.HAND
-CLAW = d_.CLAW
-FLAME, FLAME_IN = d_.FLAME, d_.FLAME_IN
-PLUME = "#E4502A"
-BRANCH = "#6E4A36"
-
-d_.ROBE = ROBE              # the sleeves read it as they are made
-
-LIFT = 0.076
-H = d_.H + np.array([0, 0, LIFT])
-HR = d_.HR * 1.06
-SNOUT = d_.SNOUT
-ROBE_Y = 0.012
-HEM_Z = 0.115
-PROFILE = [(0.47, 0.06), (0.41, 0.084), (0.34, 0.118), (0.25, 0.165), (0.165, 0.2)]
-DEPTH = 0.9
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, REDDK, PLUM, PLUMLT, PLUMDK, YEL, ORANGE, WHITE, GREY, WOOD, WOODDK, FIRE, FIRELT, PINKF, INK = "#D8451E", "#9E2C14", "#46344A", "#5E4862", "#2E2232", "#F6D450", "#EE5E1C", "#FAFAF8", "#6A6466", "#76564C", "#54392F", "#FA8A3C", "#FFC64C", "#F8405E", "#17131A"
+B = L_.Short(280, 546, 0.0017, 0.86); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def robe_radius(z):
-    zz = [p[0] for p in PROFILE][::-1]; rr = [p[1] for p in PROFILE][::-1]
-    return np.interp(z, zz, rr)
-
-
-def add_robe(k):
-    V, F = tube([(0, ROBE_Y, z) for z, _ in PROFILE], [r for _, r in PROFILE], seg=40)
-    V = V - np.array([0, ROBE_Y, 0]); V[:, 1] *= DEPTH; V = V + np.array([0, ROBE_Y, 0])
-    V[:, 2] = np.clip(V[:, 2], HEM_Z, 0.5)
-    k.add("robe", (V, F), ROBE, "body")
-    # the skirt's tatters: many, long and uneven, hanging down and out
-    rs = np.random.RandomState(5)
-    for i, a in enumerate(np.linspace(0, 2 * math.pi, 22, endpoint=False)):
-        c, s = math.sin(a), -math.cos(a)
-        b = np.array([0.19 * c, ROBE_Y + 0.19 * DEPTH * s, HEM_Z + 0.035])
-        dd = unit(0.38 * c, 0.38 * s, -1)
-        ln = 0.06 + 0.035 * rs.rand() + 0.02 * (i % 2)
-        k.add(f"hem{i}", blade([b, b + dd * ln * 0.5, b + dd * ln], [0.032, 0.022, 0.004], (c, s, 0), 0.5), ROBE,
-              "body")
-    # red-orange above the waist, the purple rising a little higher at the back
-    k.paint(lambda P: smoothstep(0.31, 0.35, P[:, 2] - 0.03 * np.clip(P[:, 1] / 0.1, 0, 1)), TOP,
-            on=["robe", "chest"])
-    # the robe opens over the chest in a V, the yellow showing
-    def v(P):
-        return (inside(np.abs(P[:, 0]) - 0.05 * np.clip((P[:, 2] - 0.38) / 0.1, 0, 1), 0.002) * (P[:, 1] < -0.02)
-                * (P[:, 2] > 0.38))
-    k.paint(v, YELLOW, on=["robe", "chest"])
-
-
-def add_chest(k):
-    z = LIFT
-    k.add("chest", ell((0, -0.012, 0.41 + z), (0.058, 0.048, 0.06)), YELLOW, "body")
-    # the long white ruff down the front, from under the jaw to a point at the waist
-    k.add("ruff", blade([(0, -0.054, 0.435 + z), (0, -0.068, 0.37 + z), (0, -0.08, 0.3 + z), (0, -0.092, 0.22 + z)],
-                        [0.04, 0.036, 0.026, 0.004], (0, 1, 0), 0.45), WHITE, "body")
-    for s in (1, -1):
-        b = np.array([0.03 * s, -0.064, 0.32 + z])
-        k.add(f"ruffpt{'R' if s > 0 else 'L'}",
-              blade([b, b + (0.01 * s, -0.004, -0.035), b + (0.014 * s, -0.008, -0.06)], [0.018, 0.012, 0.003],
-                    (0, 1, 0), 0.5), WHITE, "body")
-
-
-def stick(k, name, flame_at, d, bone):
-    """A floating stick: its shaft from the flame up and out along d, a side twig, the flame at its lower end."""
-    d = unit(*d)
-    top = flame_at + d * 0.17
-    k.add(name, tube([flame_at + d * 0.01, (flame_at + top) / 2 + np.array([0, 0, 0.006]), top], [0.012, 0.012, 0.011],
-                     seg=12), WOOD, bone, fuse=False, surface="leather")
-    tw = flame_at + d * 0.11
-    k.add(name + "twig", tube([tw, tw + unit(*(d + np.array([0, 0, 0.9]))) * 0.04], [0.01, 0.009], seg=10), WOOD, bone,
-          fuse=False, surface="leather")
-    # the flame: a ball of fire at the end, its tongues licking back along the shaft's other way and up
-    back = -d
-    k.add(name + "fire", ell(flame_at - d * 0.012, (0.032, 0.032, 0.03)), FLAME, bone, fuse=False, glow=FLAME)
-    fl = [flame_at - d * 0.02, flame_at + back * 0.045 + np.array([0, 0, 0.02]),
-          flame_at + back * 0.075 + np.array([0, 0, 0.012])]
-    k.add(name + "tongue", blade(fl, [0.026, 0.018, 0.004], (0, 1, 0), 0.55), FLAME, bone, fuse=False, glow=FLAME)
-    k.add(name + "core", ell(flame_at - d * 0.016 + np.array([0, -0.016, 0]), (0.019, 0.019, 0.018)), FLAME_IN, bone,
-          fuse=False, glow=FLAME_IN)
-
-
-def add_arms(k):
-    sh = np.array([0.06, -0.01, 0.466])
-    hand, bone = d_.sleeve(k, 1, sh, np.array([0.115, -0.06, 0.415]), np.array([0.11, -0.145, 0.425]))
-    handl, bonel = d_.sleeve(k, -1, sh, np.array([0.115, -0.06, 0.405]), np.array([0.105, -0.14, 0.39]))
-    # grey claws on the black hands
-    for h_, bn, s in ((hand, bone, 1), (handl, bonel, -1)):
-        for j, dx in enumerate((-0.012, 0.0, 0.012)):
-            a = h_ + np.array([dx * s, -0.016, 0.004 - abs(dx) * 0.3])
-            tip = a + np.array([dx * 0.5 * s, -0.016, -0.012])
-            k.add(f"hclaw{j}{bn[-1]}", hull([a + (0.005, 0.004, 0.005), a + (-0.005, 0.004, 0.005), a + (0, 0.004, -0.005),
-                                              a + (0, -0.004, 0.004), tip]), CLAW, bn, fuse=False, surface="shell")
-    # the floating sticks, burning at their lower ends just beyond each hand
-    stick(k, "stickR", hand + np.array([0.045, -0.03, 0.05]), (0.55, 0.15, 0.82), bone)
-    stick(k, "stickL", handl + np.array([-0.045, -0.03, 0.035]), (-0.6, 0.2, 0.78), bonel)
-
-
-def add_feet(k):
-    # seated on the branch: the shins hang forward under the skirt, the black feet with grey claws peeping out in front
-    HIP, KN, AN = np.array([0.04, 0.0, 0.27]), np.array([0.06, -0.1, 0.24]), np.array([0.064, -0.13, 0.16])
-    k.add("thigh", tube([HIP, KN], [0.036, 0.03]), d_.BLACK, "leg{s}", mirror=True)
-    k.add("shin", tube([KN, AN], [0.028, 0.022]), d_.BLACK, "leg{s}", mirror=True)
-    TO = AN + np.array([0.004, -0.04, -0.015])
-    k.add("toes", ell(TO, (0.024, 0.03, 0.015)), d_.BLACK, "leg{s}", mirror=True)
-    for j, dx in enumerate((-0.014, 0.0, 0.014)):
-        a = TO + np.array([dx, -0.026, -0.002])
-        tip = a + np.array([dx * 0.4, -0.018, -0.008])
-        k.add(f"claw{j}", hull([a + (0.006, 0.006, 0.006), a + (-0.006, 0.006, 0.006), a + (0, 0.006, -0.006),
-                                a + (0, -0.004, 0.006), tip]), CLAW, "leg{s}", fuse=False, mirror=True, surface="shell")
-
-
-def add_branch(k):
-    # under the skirt from front to back, the front end raised; the back end down and out to +X, burning
-    FR, BK = np.array([-0.06, -0.33, 0.3]), np.array([0.13, 0.25, 0.13])
-    mid = (FR + BK) / 2 + np.array([0, 0, -0.01])
-    k.add("branch", tube([FR, mid, BK], [0.019, 0.02, 0.018], seg=14), BRANCH, "body", fuse=False, surface="leather")
-    for i, (t, dd, ln) in enumerate(((0.12, (-0.5, -0.6, 0.6), 0.07), (0.82, (0.6, 0.3, -0.5), 0.06),
-                                     (0.62, (-0.6, 0.4, -0.6), 0.06))):
-        p = FR + (BK - FR) * t
-        k.add(f"twig{i}", tube([p, p + unit(*dd) * ln], [0.012, 0.009], seg=10), BRANCH, "body", fuse=False,
-              surface="leather")
-    # the great ball of flame at its back end, trailing back and up
-    back = unit(*(BK - FR))
-    c = BK + back * 0.05
-    k.add("fireball", ell(c, (0.09, 0.095, 0.08)), FLAME, "body", fuse=False, glow=FLAME)
-    for i, (dd, ln, r) in enumerate((((0.3, 1, 0.5), 0.12, 0.045), ((0.8, 0.6, 0.35), 0.1, 0.04),
-                                     ((-0.3, 1, 0.2), 0.1, 0.038))):
-        q = c + unit(*dd) * 0.04
-        e = unit(*dd)
-        k.add(f"firetongue{i}", blade([q, q + e * ln * 0.5 + np.array([0, 0, 0.015]), q + e * ln],
-                                      [r, r * 0.7, 0.005], (0, 0, 1), 0.6), FLAME, "body", fuse=False, glow=FLAME)
-    k.add("firecore", ell(c + np.array([0.012, -0.04, 0.0]), (0.06, 0.058, 0.052)), FLAME_IN, "body", fuse=False,
-          glow=FLAME_IN)
-
-
-def add_mane(k):
-    # Braixen's plumes grown into a great sweep back and out, a mass of the same fur behind the head
-    # (the yellow ears stand up clear of it, as in both pictures: the fur sweeps out, back and down from their roots)
-    s = 1.4
-    plumes = [([(0.035, 0.0, 0.06), (0.09, 0.02, 0.05), (0.14, 0.05, 0.02), (0.17, 0.075, -0.03), (0.18, 0.09, -0.07)],
-               [0.03, 0.04, 0.036, 0.026, 0.005]),
-              ([(0.045, 0.02, 0.04), (0.07, 0.05, 0.015), (0.08, 0.08, -0.03), (0.085, 0.1, -0.08)],
-               [0.022, 0.032, 0.026, 0.004])]
-    b_.add_ears(k, h=H, plumes=plumes, scale=s, fur=PLUME)
-    k.add("backhair", ell(H + np.array([0, 0.07, 0.0]), (0.085, 0.062, 0.075)), PLUME, "head")
-    k.add("backhair2", ell(H + np.array([0, 0.1, -0.065]), (0.08, 0.055, 0.07)), PLUME, "head")
-    # the ends dark purple
-    k.paint(lambda P: smoothstep(0.16, 0.2, np.hypot(P[:, 0], P[:, 1] - H[1] - 0.02)) * (P[:, 2] > H[2] - 0.2),
-            ROBE, on=["plume", "backhair"])
+def delphoxmega(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=MAIN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    X = lambda P: B.back(P)[0]; P2 = lambda O, soft=1.2: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)))
+    def plate(n, O, z, bone, col, th=0.012, m="metal", lean=None):
+        """A plate in the picture's plane, thick in its middle; z a depth, or a rule of X and Y."""
+        O = np.array(O, float); c = O.mean(0); d = z if callable(z) else (lambda x, y: z); R = []
+        for f, e in ((1.0, 0.0022), (0.55, th)):
+            for x, y in c + (O - c) * f: R += [np.array(at(x, y, d(x, y))) + N * e, np.array(at(x, y, d(x, y))) - N * e]
+        J(n, hull(R, merge=4), bone, col, m)
+    def tuft(n, x, y, u, v, d, r, bone, col, e=0.0): J(n, T([(x, y, d), ((x + u) / 2 + 2, (y + v) / 2, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 13), bone, col, "fur")
+    def flat(n, L, R, bone, col, f=0.35, m="metal", sg=18):
+        P = [at(*p) for p in L]; S = np.array(C.spline(P, per=14)); V, F = tube(P, [r * Q for r in R], seg=sg, per=9); V = np.array(V); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = (V - S[i]) @ N; J(n, (V - np.outer(o * (1 - f), N), F), bone, col, m)
+    LIM = lambda n, L, R, bone, c=None, sg=26: A(n, T(L, R, sg), bone, *(() if c is None else (c,)))
+    saw = lambda P, w=12, p=20, i=0: w * np.abs(((X(P)[:, i] / p) % 1) * 2 - 1); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); above = lambda y, k=0.0, x0=0.0, soft=1.5: (lambda P: smoothstep(soft, -soft, X(P)[:, 1] - y - k * (X(P)[:, 0] - x0) - saw(P)))
+    # the branch and its fire
+    LIM_ = lambda n, L, R, bone, c, sf="leather", sg=18: J(n, T(L, R, sg), bone, c, sf)
+    LIM_("branch", [(170, 304, 0.070), (196, 366, 0.060), (222, 404, 0.050), (280, 420, 0.030), (350, 452, 0.010), (384, 470, 0.0)], [16, 14, 13, 12, 11, 10], "body", WOOD); LIM_("twig", [(262, 416, 0.036), (276, 446, 0.044), (284, 472, 0.046)], [8, 6, 5], "body", WOOD); J("cut", lathe(at(168, 300, 0.071), unit(*(UP * 0.92 - E * 0.36)), [(0, 0), (13 * Q, 0), (12 * Q, 4 * Q), (0, 4 * Q)], seg=24), "body", "#C09A80", "leather")
+    def fire(n, x, y, d, r, bone, w=1.0):
+        o = np.array(at(x, y, d)); V, F = ell(o, (r * Q,) * 3, sub=4); V = np.array(V); m = smoothstep(-0.6, 0.9, ((V - o) @ unit(*(E * 0.8 - UP * 0.4))) / (r * Q))[:, None]; J(n, (V, F), bone, FIRE, "hair"); J(n + "h", ell(o - E * r * 0.30 * Q + N * r * 0.30 * Q, (r * 0.78 * Q,) * 3, sub=4), bone, FIRELT, "hair")
+        for i, (a, h, l, q_) in enumerate(((0.75, 0.40, 1.9, 0.46), (0.90, 0.0, 2.05, 0.46), (0.70, -0.45, 1.85, 0.44), (0.30, -0.80, 1.55, 0.36), (0.45, 0.72, 1.35, 0.34))): p = o + (E * a + UP * h) * r * 0.62 * Q; z = o + (E * a + UP * (h - 0.16)) * r * l * Q; J(f"{n}t{i}", tube([p, (p + z) / 2 + UP * (-1) ** i * r * 0.14 * Q, z], [r * q_ * Q, r * q_ * 0.72 * Q, 0.9 * Q], seg=16, per=7), bone, (PINKF, "#FB6A4C")[i % 2], "hair")
+    fire("blaze", 392, 478, -0.010, 50, "body"); fire("orbL", 172, 188, 0.150, 23, "body"); fire("orbR", 466, 112, -0.120, 31, "body"); LIM_("wandL", [(50, 134, 0.190), (92, 150, 0.176), (128, 160, 0.166), (152, 178, 0.156)], [5, 5, 5, 6], "body", WOODDK, sg=12); LIM_("wandR", [(352, 18, -0.090), (386, 46, -0.098), (430, 60, -0.108), (448, 84, -0.116)], [5, 6, 5, 7], "body", WOODDK, sg=12); LIM_("wandRt", [(430, 60, -0.108), (450, 56, -0.110)], [4.5, 3], "body", WOODDK, sg=10)
+    # the body: slim, red, into a bell of plum fur
+    LIM("torso", [(296, 236, 0.010), (300, 268, 0.006), (306, 304, 0.0), (312, 336, 0.0)], [22, 21, 25, 36], "body"); A("skirt", ell(at(306, 364, 0.0), (84 * Q, 72 * Q, 66 * Q), sub=5), "body", PLUM); LIM("lap", [(280, 370, 0.040), (246, 392, 0.070)], [48, 32], "legL", PLUM); LIM("lapR", [(320, 390, 0.030), (344, 420, 0.040)], [48, 34], "legR", PLUM)
+    for i, (x, y, u, v, d, r, e) in enumerate(((260, 380, 172, 300, 0.030, 30, 0.02), (250, 392, 154, 346, 0.040, 28, 0.02), (246, 400, 152, 382, 0.056, 27, 0.02), (250, 408, 176, 412, 0.064, 25, 0.02), (330, 410, 396, 402, 0.056, 26, 0.0), (332, 420, 400, 424, 0.060, 26, 0.0), (330, 426, 384, 444, 0.056, 24, 0.0), (322, 424, 344, 450, 0.074, 24, 0.0), (352, 350, 436, 370, -0.030, 34, -0.03), (344, 330, 420, 340, -0.050, 30, -0.03), (340, 380, 420, 398, -0.050, 32, -0.02), (270, 350, 220, 322, 0.0, 28, 0.0), (280, 400, 262, 442, 0.080, 22, 0.0), (300, 400, 296, 444, -0.070, 30, -0.01), (260, 390, 214, 420, -0.050, 30, -0.01), (330, 400, 352, 440, -0.070, 28, -0.01))): tuft(f"fur{i}", x, y, u, v, d, r, "body", PLUM if i % 3 else PLUMLT, e)
+    for i, (x, d) in enumerate(((228, 0.100), (244, 0.106), (258, 0.104))): J(f"claw{i}", T([(x, 392, d - 0.016), (x - 2, 402, d + 0.004), (x - 3, 412, d)], [7, 7, 3], 12), "legL", GREY, "shell")
+    # sleeves
+    LIM("armL", [(282, 240, 0.020), (250, 246, 0.050), (222, 244, 0.066)], [13, 11, 11], "armL"); LIM("armR", [(314, 244, -0.010), (342, 258, -0.016), (366, 278, -0.020)], [13, 11, 11], "armR")
+    for i, (L, R, bn, c_) in enumerate((([(244, 244, 0.052), (208, 248, 0.070), (184, 240, 0.080)], [14, 19, 12], "armL", PLUM), ([(214, 250, 0.068), (228, 276, 0.066), (260, 296, 0.060)], [22, 16, 0.9], "armL", PLUM), ([(196, 248, 0.074), (212, 278, 0.074), (238, 296, 0.070)], [16, 13, 0.9], "armL", PLUMDK), ([(354, 266, -0.018), (388, 292, -0.024), (418, 296, -0.024)], [14, 20, 12], "armR", PLUM), ([(380, 286, -0.022), (402, 328, -0.030), (444, 362, -0.040)], [23, 20, 0.9], "armR", PLUM), ([(404, 296, -0.022), (424, 326, -0.026), (446, 340, -0.030)], [16, 13, 0.9], "armR", PLUMDK), ([(368, 282, -0.024), (376, 322, -0.034), (404, 364, -0.044)], [18, 15, 0.9], "armR", PLUMDK))): J(f"sleeve{i}", T(L, R, 20), bn, c_, "fur")
+    for t, bn, w, FG in (("L", "armL", (186, 238, 0.082), ((172, 232, 0.090), (174, 242, 0.096), (184, 228, 0.094))), ("R", "armR", (422, 294, -0.022), ((434, 286, -0.014), (438, 296, -0.010), (430, 304, -0.008)))): [J(f"fing{t}{i}", T([w, tuple((np.array(w) + np.array(e)) / 2), e], [7.5, 6.5, 4], 12), bn, GREY) for i, e in enumerate(FG)]
+    # the head, ears, beard, the fan of hair
+    A("head", ell(at(292, 182, 0.030), (30 * Q, 30 * Q, 28 * Q), sub=5), "head", YEL); LIM("snout", [(282, 190, 0.054), (268, 196, 0.080), (258, 199, 0.094)], [18, 11, 6], "head", WHITE); J("nose", ell(at(253, 197, 0.102), (5.5 * Q, 5 * Q, 4.5 * Q), sub=3), "head", ORANGE)
+    for i, (L, R) in enumerate((([(306, 164, 0.034), (314, 146, 0.036), (320, 122, 0.030)], [11, 11, 0.9]), ([(284, 160, 0.034), (278, 150, 0.030), (274, 132, 0.026)], [9, 9, 0.9]))): J(f"ear{i}", T(L, R, 18), "head", YEL, "fur")
+    for i, (L, R, c_) in enumerate((([(306, 178, -0.010), (336, 156, -0.016), (362, 142, -0.020), (376, 122, -0.024)], [26, 34, 24, 0.9], ORANGE), ([(308, 184, -0.012), (346, 176, -0.020), (386, 168, -0.028), (414, 176, -0.034)], [26, 32, 22, 6], ORANGE), ([(308, 192, -0.006), (344, 196, -0.014), (366, 214, -0.020)], [22, 23, 0.9], ORANGE), ([(282, 184, -0.012), (262, 186, -0.020), (252, 212, -0.020), (268, 232, -0.016)], [22, 21, 16, 0.9], ORANGE), ([(282, 176, -0.016), (260, 168, -0.022), (254, 148, -0.024)], [20, 16, 0.9], ORANGE), ([(292, 172, -0.03), (296, 156, -0.05), (312, 140, -0.056)], [26, 24, 0.9], REDDK))): J(f"hair{i}", T(L, R, 24), "head", c_, "fur")
+    for i, (L, R) in enumerate((([(392, 160, -0.030), (420, 172, -0.034), (434, 200, -0.036), (472, 216, -0.040)], [16, 16, 14, 0.9]), ([(430, 194, -0.034), (446, 214, -0.036), (458, 232, -0.038)], [12, 10, 0.9]), ([(374, 178, -0.028), (396, 204, -0.030), (398, 226, -0.032), (410, 244, -0.032)], [15, 13, 11, 0.9]), ([(394, 206, -0.028), (380, 226, -0.028), (388, 248, -0.028)], [11, 9, 0.9]))): J(f"lock{i}", T(L, R, 18), "head", PLUM, "fur")
+    for i, (x, y, u, v, d, r, c_) in enumerate(((280, 200, 300, 256, 0.066, 15, WHITE), (286, 202, 280, 244, 0.066, 13, WHITE), (292, 200, 316, 240, 0.056, 13, WHITE), (298, 226, 314, 334, 0.044, 14, WHITE), (304, 270, 352, 342, 0.046, 14, WHITE), (290, 224, 268, 236, 0.030, 15, YEL), (300, 226, 324, 246, 0.026, 15, YEL), (288, 228, 280, 262, 0.036, 14, YEL), (300, 228, 306, 264, -0.040, 16, YEL), (290, 226, 276, 254, -0.036, 14, YEL))): tuft(f"ruff{i}", x, y, u, v, d, r, "body" if i in (3, 4) else "head", c_, 0.012 if i == 4 else 0.0)
+    b.paint(front(P2([(280, 306), (344, 306), (352, 360), (336, 396), (300, 384), (288, 340)], 7)), MAIN, on=["skirt", "lap"]); b.paint(front(P2([(272, 172), (284, 178), (296, 174), (300, 168), (286, 170)]), 0.02), ORANGE, on=["head"])
+    b.build(voxel=0.0062, smooth=4, band=0.0032, wband=0.032)
+    EYE = [(-1.0, -0.4), (-0.4, 0.1), (0.4, 0.5), (1.0, 0.75), (0.8, -0.1), (0.2, -0.6), (-0.5, -0.7)]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); q = np.hypot((u + 0.05) / 0.46, (v + 0.05) / 0.62); c[q < 1] = srgb("#C83030"); c[q < 0.42] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(298, 182, 0.02), N * 0.92 + E * 0.18), (at(276, 182, 0.02), N * 0.52 - E * 0.84)], (0.0195, 0.0145), EYE, look, YEL, rimwide=1.2, cut=(0.12, 0.35), shut=1.0, lw=0.26); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    k = Kit(src, coat="fur")
-    add_feet(k)
-    add_robe(k)
-    add_chest(k)
-    add_arms(k)
-    add_branch(k)
-    b_.add_head(k, h=H, hr=HR, snout=SNOUT, neck=[H + (0, 0.025, -0.1), H + (0, 0.012, -0.055)])
-    add_mane(k)
-    f.add_cheeks(k, h=H, hr=HR, out=0.047, back=0.06, up=-0.012, r=0.025, at=(0.8, 0.1, -0.4))
-    b_.add_face(k, h=H, snout=SNOUT)
-    k.build(voxel=0.0058, band=0.004, wband=0.035)
-    k.eye_states(lambda s: b_.lay_eyes(k, s, h=H, hr=HR, half=(0.028, 0.028)))
-    k.export(out)
+    delphoxmega(*args())
