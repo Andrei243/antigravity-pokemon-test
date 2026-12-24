@@ -1,256 +1,65 @@
-# Archaludon sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Archaludon (No. 1018) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/archaludon.py -- <the export's Archaludon.glb> <out.glb>
-#
-# Duraludon's evolution, from the references: a dragon of steel built like a bridge. Its front is one great navy band,
-# a bridge's deck seen end-on, arching forward from its top down to the ground between its forelegs: on its upper half
-# a lattice of white girders (each panel an X of navy between four white triangles), on its lower half three red
-# stripes running its length. At the band's top the small navy head looks forward, a yellow glaring eye on each side
-# facet, two navy spires tipped red rising behind it. On each side a great white pylon stands upright beside the band,
-# held on a white strut from the shoulder: it rises to a pale yellow tip and ends below in a navy block of a fist, a
-# short fin flaring out from its foot. Behind the band the body is white with a toothed ridge; four short white legs
-# with navy toes; a white tail running back and out, toothed along its top, rising at its end to a yellow-tipped spike.
-# Every part flat-faced with hard edges, loose hulls as Duraludon's; the eyes lie on thin fused plates on the head's
-# side facets. (Duraludon's tower is not this shape: only its way of making the head and the glaring eye is kept.)
-# Bones: body (0, 0, 0.58); arms (+-0.1, 0, 0.72); head (0, -0.02, 0.8); legs (+-0.09, -0.05, 0.55);
-# hind legs (+-0.09, 0.05, 0.48); tail (0, 0.07, 0.44).
+# From its two pictures: a suspension bridge that walks. Four white pylons for its arms and legs, a deck of dark blue steel standing on end for a
+# body with its braces and red stripes, two masts tipped in warning red, and somewhere up in the girders one yellow eye. In
+# the picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, hull, srgb, unit, eye_look, args, polygon, outward, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-sui = sibling("suicune_first")
-
-WHITE, NAVY, RED, TIP, YELLOW, INK = "#DCDFE8", "#2C3B78", "#C2665C", "#EBCF7A", "#F3D23E", "#141830"
-GIRDER = "#EEF2F8"
-TOOTH = "#B9BECB"
-
-BAND_PATH = [(-0.11, 0.87), (-0.175, 0.73), (-0.215, 0.56), (-0.21, 0.39), (-0.17, 0.24), (-0.11, 0.12)]
-BAND_HW, BAND_TH = 0.115, 0.075
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+STEEL, STEELLT, STEELDK, NAVY, NAVYLT, NAVYDK, RED, REDLT, GOLD, GOLDLT, EYE_, INK = "#D8D6E2", "#F6F4FA", "#9C9AB2", "#1E3A6C", "#3C609C", "#122446", "#CC5048", "#EC8A80", "#E8BE4C", "#F8E098", "#F2C838", "#17131A"
+B = L_.Short(280, 548, 0.00184, 0.86); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def box(c, half, bevel=0.3):
-    hx, hy, hz = half
-    b = min(half) * bevel
-    pts = []
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            for sz in (-1, 1):
-                pts += [(sx * hx, sy * (hy - b), sz * (hz - b)), (sx * (hx - b), sy * hy, sz * (hz - b)),
-                        (sx * (hx - b), sy * (hy - b), sz * hz)]
-    return hull(np.array(pts) + np.array(c))
+def stone(b, n, P, bone, base, light, dark, merge=3, surface="shell"):
+    """A block with flat faces from its corners, each face shaded by the way it looks."""
+    V, F = hull(P, merge=merge); V = np.array(V); K = np.zeros((len(V), 3)); L = unit(*(N * 0.55 - E * 0.25 + UP * 0.6))
+    for f in F:
+        q = V[list(f)]; m = np.cross(q[1] - q[0], q[2] - q[0]); a = float(np.clip((m / max(1e-12, np.linalg.norm(m))) @ L, -1, 1)); K[list(f)] = srgb(base) * (1 - abs(a)) + srgb(light if a > 0 else dark) * abs(a)
+    b.add(n, (V, F), None, bone, tint=K, fuse=False, surface=surface)
 
 
-class Band:
-    """The navy band's centre line: points, their downward tangents and forward normals, by arc length 0..1."""
-    def __init__(self):
-        P = sui.smooth_path([(0, y, z) for y, z in BAND_PATH], per=4)
-        self.P = P
-        T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
-        self.N = np.stack([np.zeros(len(T)), T[:, 2], -T[:, 1]], axis=1)       # forward, square to the band
-        self.N /= np.linalg.norm(self.N, axis=1, keepdims=True)
-        seg = np.linalg.norm(np.diff(P, axis=0), axis=1)
-        self.s = np.concatenate([[0], np.cumsum(seg)]) / seg.sum()
-
-    def at(self, s, u, lift):
-        """A point of the band's front at arc length s, across u (x), lift off the front face."""
-        p = np.array([np.interp(s, self.s, self.P[:, i]) for i in range(3)])
-        n = np.array([np.interp(s, self.s, self.N[:, i]) for i in range(3)]); n /= np.linalg.norm(n)
-        return p + n * (BAND_TH / 2 + lift) + np.array((u, 0, 0))
+def sharp(P, f=0.12):
+    """A line's corners kept: each is two points close by."""
+    P = [np.array(p, float) for p in P]; O = [P[0]]
+    for a, p, c in zip(P, P[1:], P[2:]): O += [p + (a - p) * f, p + (c - p) * f]
+    return O + [P[-1]]
 
 
-def add_band(k, b):
-    for i in range(len(b.P) - 1):
-        pts = []
-        for j in (i, i + 1):
-            for sx in (-1, 1):
-                for sn in (-1, 1):
-                    pts.append(b.P[j] + np.array((sx * BAND_HW, 0, 0)) + b.N[j] * sn * BAND_TH / 2)
-        k.add(f"band{i}", hull(pts), NAVY, "body" if b.P[i][2] < 0.72 else "head", fuse=False, surface="metal")
+def ringed(c, rs, zs, n=10, q=0.2, sq=1.0):
+    return [np.array(c) + (E * math.cos(a) + N * math.sin(a) * sq) * r * Q - UP * z * Q for r, z in zip(rs, zs) for a in np.linspace(0, 2 * math.pi, n + 1)[:-1] + q]
 
 
-def flat(k, name, corners, b_s, color, bone, lift=(0.0, 0.007)):
-    """A thin flat piece lying proud on the band's front: corners (s, u)."""
-    pts = [b_s.at(s, u, l) for s, u in corners for l in lift]
-    k.add(name, hull(pts), color, bone, fuse=False, surface="metal")
-
-
-def add_girders(k, b):
-    """Two panels of white girders: four triangles round a navy X, the triangles pulled in from the X's lines."""
-    hw = BAND_HW - 0.022
-    for j, (s0, s1) in enumerate(((0.1, 0.28), (0.295, 0.475))):
-        corners = {"tl": (s0, -hw), "tr": (s0, hw), "bl": (s1, -hw), "br": (s1, hw)}
-        mid = ((s0 + s1) / 2, 0.0)
-        for name, (a, c) in (("t", ("tl", "tr")), ("b", ("bl", "br")), ("l", ("tl", "bl")), ("r", ("tr", "br"))):
-            tri = [corners[a], corners[c], mid]
-            cs = np.mean([t[0] for t in tri]); cu = np.mean([t[1] for t in tri])
-            tri = [(cs + (s - cs) * 0.68, cu + (u - cu) * 0.68) for s, u in tri]
-            flat(k, f"girder{j}{name}", tri, b, GIRDER, "head" if s1 < 0.3 else "body")
-
-
-def add_stripes(k, b):
-    """Three red stripes running down the band's lower half."""
-    S = np.linspace(0.51, 0.96, 7)
-    for j, u in enumerate((-0.062, 0.0, 0.062)):
-        for i in range(len(S) - 1):
-            flat(k, f"stripe{j}_{i}", [(S[i], u - 0.019), (S[i], u + 0.019), (S[i + 1], u - 0.019), (S[i + 1], u + 0.019)],
-                 b, RED, "body")
-
-
-# --- the head: Duraludon's way, smaller, a navy block looking forward at the band's top ------------------------------
-HEAD_PLAN = [(0.0, 0.06), (0.06, 0.055), (0.085, -0.01), (0.048, -0.085), (0.0, -0.1)]
-HEAD_PLAN = HEAD_PLAN + [(-x, y) for x, y in HEAD_PLAN[1:-1][::-1]]
-HY, HZ = -0.175, 0.0
-
-
-def head(k):
-    pts = []
-    for z, s, dy in ((0.77, 0.9, 0.015), (0.82, 1.0, 0.0), (0.885, 1.0, 0.0), (0.93, 0.72, -0.015)):
-        pts += [(x * s, y * s + dy + HY, z) for x, y in HEAD_PLAN]
-    k.add("head", hull(pts), NAVY, "head", fuse=False, surface="metal")
-    # a blunt snout: the front coming forward and down a little
-    sn = [(sx * 0.04, -0.09 + HY, 0.865) for sx in (-1, 1)] + [(sx * 0.04, -0.085 + HY, 0.785) for sx in (-1, 1)]
-    sn += [(sx * 0.028, -0.135 + HY, 0.8) for sx in (-1, 1)] + [(sx * 0.03, -0.125 + HY, 0.845) for sx in (-1, 1)]
-    k.add("snout", hull(sn), NAVY, "head", fuse=False, surface="metal")
-    # the two spires rising behind the head, tipped red, the right one taller
-    for j, (x, top, lean) in enumerate(((0.035, 1.06, 0.02), (-0.04, 1.0, -0.025))):
-        b0 = np.array((x, -0.085, 0.85))
-        mid = np.array((x + lean, -0.07, top - 0.05))
-        root = [b0 + (sx * 0.026, sy * 0.024, 0) for sx in (-1, 1) for sy in (-1, 1)]
-        upper = [mid + (sx * 0.016, sy * 0.015, 0) for sx in (-1, 1) for sy in (-1, 1)]
-        k.add(f"spire{j}", hull(root + upper), NAVY, "head", fuse=False, surface="metal")
-        k.add(f"spiretip{j}", hull(upper + [mid + (lean * 0.3, 0.005, 0.07)]), RED, "head", fuse=False, surface="metal")
-
-
-def eye_facet():
-    a, b = np.array(HEAD_PLAN[2]), np.array(HEAD_PLAN[3])
-    e = b - a
-    n = unit(-e[1], e[0], 0)
-    if n[0] < 0:
-        n = -n
-    m = a + e * 0.42
-    return np.array([m[0], m[1] + HY, 0.85]), n, unit(e[0], e[1], 0)
-
-
-# --- the pylons, the body, the legs and the tail -----------------------------------------------------------------------
-def pylons(k):
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        bone = f"arm{side}"
-        col = []
-        for z, x, hx, hy in ((0.41, 0.255, 0.062, 0.058), (0.6, 0.27, 0.05, 0.047), (0.8, 0.29, 0.035, 0.033),
-                             (0.9, 0.3, 0.025, 0.024)):
-            col += [(x + sx * hx, -0.09 + sy * hy, z) for sx in (-1, 1) for sy in (-1, 1)]
-        k.add(f"pylon{side}", hull(np.array(col) * m), WHITE, bone, fuse=False, surface="metal")
-        tip = col[-4:] + [(0.31, -0.095, 0.99)]
-        k.add(f"pylontip{side}", hull(np.array(tip) * m), TIP, bone, fuse=False, surface="metal")
-        # the navy fist under it
-        k.add(f"fist{side}", box(np.array((0.255, -0.09, 0.355)) * m, (0.075, 0.07, 0.06)), NAVY, bone, fuse=False,
-              surface="metal")
-        # a fin flaring out from its foot
-        fin = [(0.3, -0.115, 0.43), (0.3, -0.065, 0.43), (0.3, -0.115, 0.56), (0.3, -0.065, 0.56), (0.39, -0.09, 0.42),
-               (0.37, -0.09, 0.47)]
-        k.add(f"fin{side}", hull(np.array(fin) * m), WHITE, bone, fuse=False, surface="metal")
-        # the strut from the shoulder
-        k.add(f"strut{side}", box(np.array((0.17, -0.07, 0.62)) * m, (0.09, 0.035, 0.032)), WHITE, bone, fuse=False,
-              surface="metal")
-
-
-def body(k):
-    pts = []
-    for z, hx, yf, yb in ((0.24, 0.13, -0.12, 0.15), (0.45, 0.135, -0.13, 0.15), (0.62, 0.115, -0.11, 0.12),
-                          (0.78, 0.07, -0.07, 0.04)):
-        pts += [(sx * hx, y, z) for sx in (-1, 1) for y in (yf, yb)]
-    k.add("body", hull(pts), WHITE, "body", fuse=False, surface="metal")
-    # the toothed ridge down the back's two edges
-    for s in (1, -1):
-        for j, z in enumerate((0.72, 0.6, 0.48, 0.36)):
-            x = s * (0.1 if z > 0.6 else 0.125)
-            c = np.array((x, 0.14 - (0.08 if z > 0.7 else 0.0), z))
-            pts = [c + (sx * 0.02, -0.02, sz * 0.04) for sx in (-1, 1) for sz in (-1, 1)] + [c + (0, 0.07, -0.045)]
-            k.add(f"tooth{'R' if s > 0 else 'L'}{j}", hull(pts), TOOTH, "body", fuse=False, surface="metal")
-
-
-def legs(k):
-    for bone, y in (("leg", -0.09), ("hind", 0.11)):
-        for s, side in ((1, "R"), (-1, "L")):
-            m = np.array([s, 1, 1.0])
-            pts = []
-            for z, x, hx, hy in ((0.3, 0.115, 0.052, 0.058), (0.0, 0.135, 0.062, 0.07)):
-                pts += [(x + sx * hx, y + sy * hy, z) for sx in (-1, 1) for sy in (-1, 1)]
-            k.add(f"{bone}{side}", hull(np.array(pts) * m), WHITE, bone + side, fuse=False, surface="metal")
-            for j, dx in enumerate((-0.03, 0.03)):
-                t = [(0.135 + dx + sx * 0.016, y - 0.07, 0.0) for sx in (-1, 1)]
-                t += [(0.135 + dx, y - 0.071, 0.065), (0.135 + dx, y - 0.088, 0.0), (0.135 + dx, y - 0.05, 0.0),
-                      (0.135 + dx, y - 0.05, 0.06)]
-                k.add(f"toe{bone}{side}{j}", hull(np.array(t) * m), NAVY, bone + side, fuse=False, surface="metal")
-
-
-def tail(k):
-    path = [np.array(p) for p in ((0.0, 0.13, 0.4), (0.07, 0.26, 0.33), (0.14, 0.38, 0.28), (0.19, 0.47, 0.27))]
-    sizes = [0.07, 0.058, 0.048, 0.04]
+def archaludon(src, out):
+    k = Kit(src, coat="metal"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=NAVY: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    P3 = lambda G: [np.array(at(*p)) for p in G]; W3 = (STEEL, STEELLT, STEELDK); N3 = (NAVY, NAVYLT, NAVYDK); G3 = (GOLD, GOLDLT, "#B08A24"); R3 = (RED, REDLT, "#8A2C28"); S = lambda n, G, bone, c, mg=2: stone(b, n, P3(G), bone, *c, mg, "metal")
+    # the deck: a front of navy bent in three lengths, a white hull behind it
+    Lf = [(238, 146), (183, 304), (190, 364), (244, 472)]; Rt = [(298, 148), (270, 306), (284, 372), (334, 482)]
     for i in range(3):
-        p0, p1 = path[i], path[i + 1]
-        d = unit(*(p1 - p0))
-        u = np.cross(d, (0, 0, 1.0)); u /= np.linalg.norm(u)
-        v = np.cross(u, d)
-        pts = [p + u * su * r + v * sv * r * 0.9 for p, r in ((p0, sizes[i]), (p1 - d * 0.01, sizes[i + 1] * 1.05))
-               for su in (-1, 1) for sv in (-1, 1)]
-        k.add(f"tail{i}", hull(pts), WHITE, "tail", fuse=False, surface="metal")
-        # a tooth on top of each block
-        c = (p0 + p1) / 2 + np.array((0, 0, sizes[i] * 0.85))
-        k.add(f"tailtooth{i}", hull([c - d * 0.035 + u * 0.018, c - d * 0.035 - u * 0.018, c + d * 0.02 + u * 0.018,
-                                     c + d * 0.02 - u * 0.018, c + d * 0.04 + (0, 0, 0.05)]), TOOTH, "tail",
-              fuse=False, surface="metal")
-    # the spike rising at its end
-    e = path[-1]
-    sp = [e + (sx * 0.032, sy * 0.03, -0.03) for sx in (-1, 1) for sy in (-1, 1)]
-    up = [e + (0.02 + sx * 0.018, 0.03 + sy * 0.016, 0.17) for sx in (-1, 1) for sy in (-1, 1)]
-    k.add("tailspike", hull(sp + up), WHITE, "tail", fuse=False, surface="metal")
-    k.add("tailtip", hull(up + [e + (0.03, 0.045, 0.25)]), TIP, "tail", fuse=False, surface="metal")
-
-
-def archaludon(src, dst):
-    k = Kit(src, coat="metal")
-    b = Band()
-    add_band(k, b)
-    add_girders(k, b)
-    add_stripes(k, b)
-    head(k)
-    pylons(k)
-    body(k)
-    legs(k)
-    tail(k)
-    ec, en, ea = eye_facet()
-    k.add("eyeplate", outward(hull([ec + en * h + ea * a + np.array([0, 0, z])
-                                    for h in (-0.012, 0.0015) for a in (-0.045, 0.045) for z in (-0.04, 0.04)])),
-          NAVY, "head", mirror=True)
-    k.build(voxel=0.003, smooth=2, band=0.003, wband=0.02)
-
-    Y, N, K = srgb(YELLOW), srgb(NAVY), srgb(INK)
-    def glare(u, v):
-        c = np.tile(Y, (len(u), 1))
-        c[((u + 0.25) / 0.2) ** 2 + (v / 0.75) ** 2 < 1] = K
-        return c
-    shape = [(-1.0, 0.25), (-0.55, -0.55), (0.6, -0.65), (1.0, -0.2), (0.75, 0.55), (-0.3, 0.75)]
-    def lay(state):
-        if state == "Fierce":
-            def look(u, v):
-                c = glare(u, v)
-                c[v > 0.05 - 0.45 * u] = N
-                return c
-        else:
-            look = eye_look(state, glare, N, K, line=0.18)
-        for s in (1, -1):
-            m = np.array([s, 1, 1.0])
-            out_ = polygon([(s * a * 1.2, b_ * 1.2) for a, b_ in shape])
-            inn = polygon([(s * a, b_) for a, b_ in shape])
-            f = look if s > 0 else (lambda u, v, lk=look: lk(-u, v))
-            k.decal((ec + en * 0.0015) * m, en * m, (0.036, 0.026), INK, up=(0, 0, 1), eps=0.0012, outline=out_,
-                    rings=12, segs=72)
-            k.decal((ec + en * 0.0015) * m, en * m, (0.036, 0.026), f, up=(0, 0, 1), eps=0.0022, outline=inn,
-                    rings=20, segs=72)
-    k.eye_states(lay)
-    k.export(dst)
+        q = [Lf[i], Rt[i], Rt[i + 1], Lf[i + 1]]; S(f"deck{i}", [(x, y, 0.10) for x, y in q] + [(x + 24, y - 6, 0.045) for x, y in q], "body", N3, 1); S(f"hull{i}", [(x + 30, y - 6 + (4 if j < 2 else -4), 0.046) for j, (x, y) in enumerate(q)] + [(x + 98, y - 14 + (4 if j < 2 else -10), -0.13) for j, (x, y) in enumerate(q)], "body", W3, 1)
+    F_ = lambda s, t: (lambda i, f: tuple(np.array(Lf[i]) * (1 - s) * (1 - f) + np.array(Rt[i]) * s * (1 - f) + np.array(Lf[i + 1]) * (1 - s) * f + np.array(Rt[i + 1]) * s * f))(min(2, int(t)), t - min(2, int(t))); mark = lambda n, G, c: J(n, hull([np.array(at(*F_(s, t), z)) for s, t in G for z in (0.094, 0.1035)], merge=1), "body", c, "metal")
+    for i, t in enumerate((0.10, 0.56)): u = 0.36; mark(f"brt{i}", [(0.20, t), (0.80, t), (0.5, t + u * 0.42)], STEELLT); mark(f"brb{i}", [(0.20, t + u), (0.80, t + u), (0.5, t + u * 0.58)], STEELLT); mark(f"brl{i}", [(0.14, t + 0.05), (0.14, t + u - 0.05), (0.42, t + u / 2)], STEELLT); mark(f"brr{i}", [(0.86, t + 0.05), (0.86, t + u - 0.05), (0.58, t + u / 2)], STEELLT)
+    for j, s in enumerate((0.26, 0.60)): mark(f"stra{j}", [(s, 1.18), (s + 0.17, 1.18), (s + 0.085, 1.02), (s, 1.98), (s + 0.17, 1.98)], RED); mark(f"strb{j}", [(s, 2.02), (s + 0.17, 2.02), (s, 2.90), (s + 0.17, 2.90)], RED)
+    # masts, the back of the head with its boom
+    S("mastR", [(292, 150, 0.09), (322, 150, 0.075), (292, 150, 0.045), (322, 150, 0.035), (318, 48, 0.085), (342, 48, 0.075), (318, 48, 0.05), (342, 48, 0.04)], "head", N3); S("mastRt", [(318, 48, 0.085), (342, 48, 0.075), (318, 48, 0.05), (342, 48, 0.04), (332, 12, 0.062)], "head", R3); S("mastL", [(236, 148, 0.02), (256, 148, 0.02), (236, 148, -0.02), (256, 148, -0.02), (252, 58, 0.015), (266, 58, 0.015), (252, 58, -0.015), (266, 58, -0.015)], "head", N3); S("mastLt", [(252, 58, 0.015), (266, 58, 0.015), (252, 58, -0.015), (266, 58, -0.015), (270, 22, 0.0)], "head", R3)
+    S("crown", [(288, 98, 0.03), (322, 96, 0.02), (288, 98, -0.06), (322, 96, -0.06), (366, 160, -0.01), (366, 160, -0.08), (296, 178, 0.035), (356, 188, 0.0), (296, 178, -0.08), (356, 188, -0.09)], "head", W3); S("boom", [(352, 150, -0.02), (362, 186, -0.02), (352, 150, -0.07), (362, 186, -0.07), (374, 174, -0.03), (376, 186, -0.03), (374, 174, -0.06), (376, 186, -0.06)], "head", W3); S("boomt", [(372, 172, -0.03), (374, 187, -0.03), (372, 172, -0.06), (374, 187, -0.06), (394, 186, -0.045)], "head", G3)
+    A("skull", ell(at(276, 134, 0.028), (31 * Q, 22 * Q, 25 * Q), sub=5), "head", STEEL); S("visor", [(236, 108, 0.05), (290, 100, 0.06), (236, 108, 0.0), (290, 100, 0.0), (240, 140, 0.055), (262, 122, 0.075), (288, 118, 0.072), (250, 168, 0.045), (240, 140, 0.005), (250, 168, 0.005)], "head", N3); S("chin", [(268, 146, 0.066), (296, 144, 0.062), (272, 160, 0.060), (294, 158, 0.056), (268, 146, 0.0), (296, 144, 0.0), (280, 164, 0.03)], "head", R3)
+    # the pylons for arms, each on its ring
+    S("ringR", [(290, 246, 0.055), (352, 242, 0.075), (290, 272, 0.055), (352, 272, 0.08), (290, 246, -0.02), (352, 242, 0.0), (290, 272, -0.02), (352, 272, 0.0)], "armR", W3); S("ringL", [(160, 256, 0.02), (212, 246, 0.02), (160, 284, 0.02), (212, 272, 0.02), (160, 256, -0.04), (212, 246, -0.04), (160, 284, -0.04), (212, 272, -0.04)], "armL", W3)
+    for t, tip, a, sh, bot, d, bn in (("R", (470, 52), [(454, 82), (476, 84)], [(352, 232), (420, 236)], [(298, 316), (384, 368), (300, 346), (372, 402)], 0.105, "armR"), ("L", (180, 88), [(170, 110), (188, 112)], [(142, 240), (178, 252)], [(88, 324), (178, 360), (86, 346), (160, 388)], -0.02, "armL")):
+        S("pyl" + t, [(x, y, d + z) for x, y in a for z in (0.014, -0.014)] + [(x, y, d + z) for x, y in sh for z in (0.040, -0.040)], bn, W3, 1); S("cap" + t, [(x, y, d + z) for x, y in a for z in (0.014, -0.014)] + [(tip[0], tip[1], d)], bn, G3, 1); S("pil" + t, [(x, y, d + z) for x, y in sh for z in (0.040, -0.040)] + [(bot[0][0], bot[0][1], d + 0.052), (bot[1][0], bot[1][1], d + 0.052), (bot[0][0], bot[0][1], d - 0.05), (bot[1][0], bot[1][1], d - 0.05)], bn, W3, 1)
+        lx, rx = bot[0][0], bot[1][0]; w_ = rx - lx; f_ = lambda s, dy: (lx + w_ * s, bot[0][1] + (bot[1][1] - bot[0][1]) * s + dy); [S(f"foot{t}{i}", [(*f_(s, 0), d + z) for s in (s0, s1) for z in (0.050, -0.048)] + [(*f_(s, 30), d + z) for s in (s0, s1) for z in (0.046, -0.044)], bn, N3, 1) for i, (s0, s1) in enumerate(((0.02, 0.40), (0.56, 0.98)))]
+    # legs, tail
+    for t, x0, x1, y0, y1, d, bn in (("a", 342, 398, 384, 544, 0.085, "legR"), ("b", 186, 232, 378, 526, 0.055, "legL"), ("c", 386, 420, 390, 536, -0.075, "hindR"), ("d", 246, 272, 440, 518, -0.09, "hindL")): sp = 22 if t in "ab" else 8; S("leg" + t, [(x, y0, d + z) for x in (x0, x1) for z in (0.034, -0.034)] + [(x0 - sp, y1, d + 0.046), (x1 + sp, y1 - 6, d + 0.046), (x0 - sp, y1, d - 0.042), (x1 + sp, y1 - 6, d - 0.042)], bn, W3, 1); m_ = (x0 + x1) / 2; J("cleft" + t, hull(P3([(m_ - 12, y1 + 1, d + 0.040), (m_ + 10, y1 - 1, d + 0.040), (m_ - 2, y1 - 40, d + 0.036), (m_ - 12, y1 + 1, d + 0.050), (m_ + 10, y1 - 1, d + 0.050), (m_ - 2, y1 - 40, d + 0.0445)]), merge=1), bn, NAVY, "metal")
+    S("tail", [(360, 376, -0.05), (360, 420, -0.05), (360, 376, -0.13), (360, 420, -0.13), (440, 332, -0.07), (476, 394, -0.075), (440, 332, -0.13), (476, 394, -0.125), (412, 432, -0.07), (412, 432, -0.13)], "tail", W3); S("keel", [(376, 434, -0.055), (478, 392, -0.065), (376, 434, -0.13), (478, 392, -0.13), (384, 452, -0.065), (476, 406, -0.075), (384, 452, -0.12), (476, 406, -0.12)], "tail", N3); S("stern", [(434, 344, -0.08), (474, 392, -0.08), (434, 344, -0.12), (474, 392, -0.12), (446, 306, -0.09), (462, 304, -0.09), (446, 306, -0.11), (462, 304, -0.11)], "tail", W3); S("sternt", [(446, 306, -0.09), (462, 304, -0.09), (446, 306, -0.11), (462, 304, -0.11), (453, 276, -0.10)], "tail", G3)
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.build(voxel=0.0050, smooth=3, band=0.0028, wband=0.030)
+    EYE = [(-0.95, -0.55), (-0.85, 0.35), (0.95, 0.75), (0.95, -0.60)]
+    def look(u, v):
+        q = np.hypot(u + 0.05, v + 0.02); c = np.tile(srgb(EYE_), (len(u), 1)); c[(q < 0.52) & (q > 0.36)] = srgb(INK); c[q < 0.18] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(282, 134, 0.02), N * 0.98 + E * 0.1), (at(270, 134, 0.02), -N * 0.98 - E * 0.1)], (0.024, 0.021), EYE, look, STEELDK, rimwide=1.1, cut=(0.2, 0.25), shut=0.9, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
