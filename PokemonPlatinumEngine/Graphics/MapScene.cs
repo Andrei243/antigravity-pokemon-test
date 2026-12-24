@@ -158,6 +158,7 @@ internal sealed class MapScene
     /// <summary>How the field is looked at on a map: a room's own camera, or the one the place's header names.</summary>
     public static FieldView ViewOf(Map map)
     {
+        if (RoomInTheRound.Is(map)) return new FieldView(RoomInTheRound.PitchDeg, RoomInTheRound.FovYDeg, RoomInTheRound.Distance);
         if (map.IsIndoors) return new FieldView(IndoorPitchDeg, IndoorFovYDeg, IndoorDistance);
         return map.Camera switch
         {
@@ -1182,7 +1183,11 @@ internal sealed class MapScene
     /// </summary>
     private void AddInterior(MeshBatches batches, KitBuilder kit)
     {
-        const int T = GroundBaker.ArtTile, wallH = PropModels.WallHeight, cap = 16;
+        const int T = GroundBaker.ArtTile, cap = 16;
+        // A room of an open region is stood in: walls a storey high, which throw no shadow over it, and a ceiling
+        bool round = RoomInTheRound.Is(Map);
+        int wallH = round ? RoomInTheRound.WallHeight : PropModels.WallHeight;
+        var walls = round ? kit.Flat : kit.Solid;
         int w = Map.Width, h = Map.Height;
         var (lx, by) = roomCorner;
         int left = lx * T, right = (w - 1) * T, back = by * T, front = (h - 1) * T;
@@ -1191,6 +1196,13 @@ internal sealed class MapScene
 
         var theme = Map.ArenaType;
         var look = Map.Hall;
+        string? house = RoomInTheRound.HouseOf(Map);
+        void PaintWhole(PixelCanvas c)
+        {
+            if (house != null) RoomInTheRound.PaintHouse(c, house);
+            else if (round) RoomInTheRound.PaintWall(c, low => GroundBaker.PaintWall(low, style, 0, theme, look));
+            else GroundBaker.PaintWall(c, style, 0, theme, look);
+        }
 
         // A room with relief (plan 01 · M9: the Oreburgh Gym's tiers) has its walls standing on its highest ground,
         // and under them, wherever the floor beside a wall is lower, the face of the ground from the floor up to it
@@ -1214,8 +1226,8 @@ internal sealed class MapScene
         for (int a = left; a < right; a += length)
         {
             int run = Math.Min(length, right - a);
-            var backWall = kit.Face(whole ? "wall.back" : $"wall.back.{run}", run, wallH, c => GroundBaker.PaintWall(c, style, 0, theme, look));
-            kit.Quad(kit.At(a, 0, back), kit.At(a + run, 0, back), kit.At(a + run, wallH, back), kit.At(a, wallH, back), backWall, KitBuilder.FrontNormal);
+            var backWall = kit.Face(whole ? "wall.back" : $"wall.back.{run}", run, wallH, PaintWhole);
+            kit.Quad(kit.At(a, 0, back), kit.At(a + run, 0, back), kit.At(a + run, wallH, back), kit.At(a, wallH, back), backWall, KitBuilder.FrontNormal, walls);
         }
         // A house whose plan is no rectangle (plan 01 · M11, part b: the Pokémon Mansion's cross; style guide, "Rooms")
         // has nothing where its plan has nothing: beyond the wall that bounds its floor the tiles are void. A side wall
@@ -1228,27 +1240,27 @@ internal sealed class MapScene
             return row == h - 1 ? front : (row - 1) * T;
         }
         int westEnd = SideEnd(lx), eastEnd = SideEnd(w - 2);
-        Art SideWall(int end) => kit.Face(end == front ? "wall.side" : $"wall.side.{end - back}", end - back, wallH, c => GroundBaker.PaintWall(c, style, 0, theme, look));
+        Art SideWall(int end) => kit.Face(end == front ? "wall.side" : $"wall.side.{end - back}", end - back, wallH, PaintWhole);
         // A room deeper than the art sheet is wide (Petalburg's Gym, a hundred and twelve tiles from its door to its
         // Leader, plan 21 · H2) has its side walls laid in lengths of thirty-two tiles too, as the back wall is
         if (westEnd - back <= length && eastEnd - back <= length)
         {
-            kit.Quad(kit.At(left, 0, westEnd), kit.At(left, 0, back), kit.At(left, wallH, back), kit.At(left, wallH, westEnd), SideWall(westEnd), Vector3.UnitX);
-            kit.Quad(kit.At(right, 0, back), kit.At(right, 0, eastEnd), kit.At(right, wallH, eastEnd), kit.At(right, wallH, back), SideWall(eastEnd), -Vector3.UnitX);
+            kit.Quad(kit.At(left, 0, westEnd), kit.At(left, 0, back), kit.At(left, wallH, back), kit.At(left, wallH, westEnd), SideWall(westEnd), Vector3.UnitX, walls);
+            kit.Quad(kit.At(right, 0, back), kit.At(right, 0, eastEnd), kit.At(right, wallH, eastEnd), kit.At(right, wallH, back), SideWall(eastEnd), -Vector3.UnitX, walls);
         }
         else
         {
             for (int a = back; a < westEnd; a += length)
             {
                 int run = Math.Min(length, westEnd - a);
-                var side = kit.Face($"wall.side.run.{run}", run, wallH, c => GroundBaker.PaintWall(c, style, 0, theme, look));
-                kit.Quad(kit.At(left, 0, a + run), kit.At(left, 0, a), kit.At(left, wallH, a), kit.At(left, wallH, a + run), side, Vector3.UnitX);
+                var side = kit.Face($"wall.side.run.{run}", run, wallH, PaintWhole);
+                kit.Quad(kit.At(left, 0, a + run), kit.At(left, 0, a), kit.At(left, wallH, a), kit.At(left, wallH, a + run), side, Vector3.UnitX, walls);
             }
             for (int a = back; a < eastEnd; a += length)
             {
                 int run = Math.Min(length, eastEnd - a);
-                var side = kit.Face($"wall.side.run.{run}", run, wallH, c => GroundBaker.PaintWall(c, style, 0, theme, look));
-                kit.Quad(kit.At(right, 0, a), kit.At(right, 0, a + run), kit.At(right, wallH, a + run), kit.At(right, wallH, a), side, -Vector3.UnitX);
+                var side = kit.Face($"wall.side.run.{run}", run, wallH, PaintWhole);
+                kit.Quad(kit.At(right, 0, a), kit.At(right, 0, a + run), kit.At(right, wallH, a + run), kit.At(right, wallH, a), side, -Vector3.UnitX, walls);
             }
         }
 
@@ -1284,19 +1296,21 @@ internal sealed class MapScene
                 kit.Quad(kit.At(x0, 0, z), kit.At(x0 + PalaceArt.DoorWidth, 0, z), kit.At(x0 + PalaceArt.DoorWidth, PalaceArt.DoorHeight, z), kit.At(x0, PalaceArt.DoorHeight, z), door, KitBuilder.FrontNormal);
             }
 
+        if (house != null) RoomInTheRound.HangOnTheWalls(kit, house, left, right, back, westEnd, eastEnd);
+        if (round) RoomInTheRound.AddCeiling(kit, left, right, back, front, lamps: style != InteriorStyle.Gym);
         // The dark tops of the cut-away walls frame the room
         Art Top(int tw, int td) => kit.Face($"wall.top.{tw}x{td}", tw, td, GroundBaker.PaintWallTop);
         // One length of a long top or kerb: its pale line along its sides, and at an end only where the whole run ends
         Art TopOf(string what, int tw, int td, bool west, bool east) => west && east ? what == "top" ? Top(tw, td) : kit.Face($"wall.{what}.{tw}", tw, td, GroundBaker.PaintWallTop)
             : kit.Face($"wall.{what}.{tw}x{td}.{(west ? "w" : "")}{(east ? "e" : "")}", tw, td, c => GroundBaker.PaintWallTop(c, true, true, west, east));
-        for (int a = left - cap, end = right + cap; a < end; a += length)
+        for (int a = left - cap, end = right + cap; a < end && !round; a += length)
         {
             int run = end - a <= length + 2 * cap ? end - a : length;
             kit.Box(a, a + run, back - cap, back, wallH - 1, wallH, top: TopOf("top", run, cap, a == left - cap, a + run == end));
             if (a + run == end) break;
         }
-        kit.Box(left - cap, left, back, westEnd + cap, wallH - 1, wallH, top: Top(cap, westEnd - back + cap));
-        kit.Box(right, right + cap, back, eastEnd + cap, wallH - 1, wallH, top: Top(cap, eastEnd - back + cap));
+        if (!round) kit.Box(left - cap, left, back, westEnd + cap, wallH - 1, wallH, top: Top(cap, westEnd - back + cap));
+        if (!round) kit.Box(right, right + cap, back, eastEnd + cap, wallH - 1, wallH, top: Top(cap, eastEnd - back + cap));
 
         // The front wall is cut down to a low kerb so the camera can see in, with a gap for the door; with relief it
         // stands on the floor of the front row, not on the walls' foot
@@ -1379,7 +1393,7 @@ internal sealed class MapScene
                 }
                 if (Jog(tx, ty))
                 {
-                    jog ??= kit.Face("wall.jog", T, wallH, c => GroundBaker.PaintWall(c, style, 0, theme, look));
+                    jog ??= kit.Face("wall.jog", T, wallH, PaintWhole);
                     var jogTop = kit.Face($"wall.top.jog.{(s ? "s" : "")}{(wst ? "w" : "")}{(e ? "e" : "")}", T, T, c => GroundBaker.PaintJogTop(c, style, theme, look, s, wst, e));
                     // Beside a lower wall its side shows too, above that wall's top
                     bool west = wst || tx - 1 >= lx && Map.GetGroundTile(tx - 1, ty) == TileType.Wall && !Jog(tx - 1, ty), east = e || tx + 1 < w - 1 && Map.GetGroundTile(tx + 1, ty) == TileType.Wall && !Jog(tx + 1, ty);
@@ -1388,7 +1402,7 @@ internal sealed class MapScene
                     kit.Box(tx * T, tx * T + T, ty * T, ty * T + T, 0, wallH, jogTop, south ? jog : null, west ? jog : null, east ? jog : null);
                     continue;
                 }
-                inner ??= kit.Face("wall.inner", T, innerH, c => GroundBaker.PaintWall(c, style, wallH - innerH, theme, look));
+                inner ??= kit.Face("wall.inner", T, innerH, c => GroundBaker.PaintWall(c, style, PropModels.WallHeight - innerH, theme, look));
                 var top = kit.Face($"wall.top.inner.{(n ? "n" : "")}{(s ? "s" : "")}{(wst ? "w" : "")}{(e ? "e" : "")}", T, T,
                     c => GroundBaker.PaintInnerWallTop(c, style, theme, look, n, s, wst, e));
                 // With relief a wall stands on the highest floor beside it (the Pastoria Gym's wings by its entrance)

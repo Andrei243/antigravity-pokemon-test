@@ -1096,6 +1096,13 @@ public sealed partial class WorldRenderer
         float pitch = MapScene.PitchOf(map) * MathF.PI / 180f;
         var dir = new Vector3(0, MathF.Sin(pitch), MathF.Cos(pitch));
 
+        if (room != null && RoomInTheRound.Is(map))
+        {
+            // A room of an open region is followed from inside it (style guide, "Rooms in the round")
+            var (position, target) = RoomInTheRound.Camera(room.Value, px, pz, map.HasRelief ? groundY : 0f);
+            return new Camera3D(position, target, Vector3.UnitY, canvas.FovYFor(Camera.Fov(RoomInTheRound.FovYDeg)), CameraProjection.Perspective);
+        }
+
         if (room != null)
         {
             // Deeper rooms pull the camera back a little so the whole room stays in frame; a hall deeper than
