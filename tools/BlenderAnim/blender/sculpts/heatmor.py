@@ -1,139 +1,47 @@
-# Heatmor sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Heatmor (No. 631) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/heatmor.py -- <the export's Heatmor.glb> <out.glb>
-#
-# From the references: an anteater standing hunched on two short legs. A grey-brown hood over the top of its body that
-# runs forward into a long snout like a pipe, arching down to an open end; a small white eye with a black pupil high on
-# each side of the hood under a stern brow. A red pear of a body with wavy yellow stripes running down it. Thin grey-
-# brown upper arms to big round grey-brown hands, each a ball with a red cuff, black round holes over it and two big
-# yellow claws. Grey-brown hoses looped over the body. Short red thighs, grey-brown shins and feet with small yellow
-# claws. Its tail is a red exhaust pipe bent upward behind it with an open end. The brief's "tail like a flame" is the
-# flame of its breath in the pictures, out of its snout, and is left out (it would only widen the model).
-# Skeleton: body (0, 0, 0.28), head (0, -0.06, 0.42), arms (+-0.1, -0.03, 0.35), tail (0, 0.11, 0.22),
-# legs (+-0.07, 0, 0.14).
+# From its two pictures: an anteater with a furnace for a belly. A long drooping snout over a scowl, a red coat with fire running
+# down the seams, sooty balls of fists with three claws, a tube for breath from belly to back and a stovepipe for a tail.
+# In the picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, lathe, outward, srgb, inside, unit, eye_look, polygon, args
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-RED, YELLOW, BROWN, DUSK, INK = "#C4453C", "#F2B22A", "#9C8878", "#7E6C5E", "#18161A"
-CLAW, WHITE = "#F4B624", "#F6F4EE"
-
-BC, BR = np.array([0.0, 0.01, 0.27]), np.array([0.13, 0.115, 0.165])
-HC, HR = np.array([0.0, -0.06, 0.43]), np.array([0.1, 0.105, 0.078])
-SNOUT = [(0, -0.12, 0.45), (0, -0.2, 0.445), (0, -0.265, 0.405), (0, -0.3, 0.34), (0, -0.305, 0.29)]
-SHOULDER = np.array([0.11, -0.03, 0.36])
-ELBOW = np.array([0.15, -0.09, 0.3])
-HAND = np.array([0.163, -0.165, 0.28])
-HIP = np.array([0.075, 0.0, 0.14])
-
-
-def on_ell(c, r, d):
-    d = unit(*d)
-    p = c + d / math.sqrt(((d / r) ** 2).sum())
-    n = (p - c) / r ** 2
-    return p, n / np.linalg.norm(n)
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+BROWN, BROWNLT, BROWNDK, RED, REDLT, REDDK, GOLD, GOLDDK, SOOT, WHITE, FIRE, INK = "#92806E", "#B8A590", "#665644", "#AE4440", "#D4706A", "#74262A", "#F2A83A", "#B87420", "#2C2830", "#FAFAF6", "#F47A3A", "#17131A"
+B = L_.Short(300, 546, 0.0022, 0.88); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
 def heatmor(src, out):
-    k = Kit(src, coat="fur")
-
-    # --- the body: a red pear ----------------------------------------------------------------------------------
-    def pear(V):
-        V = V.copy()
-        w = 1.0 + 0.12 * np.clip(-V[:, 2], 0, 1) - 0.12 * np.clip(V[:, 2], 0, 1)
-        V[:, 0] *= w; V[:, 1] *= w
-        return V
-    k.add("body", ell(BC, BR, rot=(-6, 0, 0), deform=pear), RED, "body")
-    # --- the hood and the snout: grey-brown, arching forward and down to an open end ----------------------------
-    k.add("hood", ell(HC, HR, rot=(12, 0, 0)), BROWN, "head")
-    k.add("snout", tube(SNOUT, [0.052, 0.04, 0.032, 0.026, 0.024]), BROWN, "head")
-    # the hood runs back over the shoulders
-    k.paint(lambda P: inside(-(P[:, 2] - 0.4 - 0.05 * np.clip(P[:, 1] / 0.1, 0, 1)), 0.003), BROWN, on=["body"])
-
-    # wavy yellow stripes running down the red
-    def stripes(P):
-        rel = P - BC
-        th = np.arctan2(rel[:, 0], -rel[:, 1])
-        wave = th * 4.5 / math.pi + 0.35 * np.sin(rel[:, 2] * 32)
-        band = np.abs(wave - np.round(wave))
-        return inside(band - 0.1, 0.02) * inside(P[:, 2] - 0.4, 0.003) * inside(0.16 - P[:, 2], 0.003)
-    k.paint(stripes, YELLOW, on=["body"])
-
-    # --- the legs: short red thighs, grey-brown shins and feet, small yellow claws ------------------------------
-    k.add("thigh", ell(HIP + (0.012, -0.005, -0.005), (0.07, 0.072, 0.07)), RED, "leg{s}", mirror=True)
-    k.add("shin", tube([HIP + (0.016, -0.01, -0.04), (0.092, -0.025, 0.04)], [0.042, 0.04]), BROWN, "leg{s}",
-          mirror=True)
-    k.add("foot", ell((0.094, -0.045, 0.02), (0.046, 0.065, 0.024)), BROWN, "leg{s}", mirror=True)
-    for s, side in ((1, "R"), (-1, "L")):
-        for i, dx in enumerate((-0.02, 0.0, 0.02)):
-            t = np.array((0.094 * s + dx, -0.108, 0.014))
-            k.add(f"toe{side}{i}", hull([t + (-0.008, 0.012, 0.0), t + (0.008, 0.012, 0.0), t + (-0.007, 0.01, 0.016),
-                                        t + (0.007, 0.01, 0.016), t + (0, -0.016, -0.008)]), CLAW, f"leg{side}",
-                  fuse=False)
-
-    # --- the arms: thin grey-brown, to big round hands with red cuffs, black holes and two yellow claws ----------
-    k.add("upperarm", tube([SHOULDER, ELBOW, HAND], [0.028, 0.025, 0.027]), BROWN, "arm{s}", mirror=True)
-    k.add("cuff", ell(HAND + (0.0, 0.02, 0.008), (0.05, 0.035, 0.05), rot=(-20, 0, 0)), RED, "arm{s}", mirror=True)
-    k.add("hand", ell(HAND + (0.012, -0.04, 0.0), (0.064, 0.058, 0.06)), BROWN, "arm{s}", mirror=True)
-    for s, side in ((1, "R"), (-1, "L")):
-        c = (HAND + (0.012, -0.04, 0.0)) * (s, 1, 1)
-        for j, (a, b) in enumerate(((-0.02, -0.035), (0.02, -0.035))):
-            r = c + np.array((a, -0.05, -0.03 + b * 0.4))
-            tip = r + np.array((0.0, -0.035, -0.06))
-            k.add(f"claw{side}{j}", hull([r + (-0.013, 0.01, 0.01), r + (0.013, 0.01, 0.01), r + (-0.012, 0.012, -0.012),
-                                         r + (0.012, 0.012, -0.012), r + (0, -0.014, 0.004), tip]), CLAW,
-                  f"arm{side}", fuse=False)
-
-    # --- hoses: grey-brown tubes looped over the body ----------------------------------------------------------
-    k.add("hosefront", outward(tube([(0.12, -0.07, 0.34), (0.06, -0.125, 0.27), (-0.02, -0.13, 0.2),
-                                    (-0.08, -0.1, 0.15)], [0.013, 0.013, 0.013, 0.013])), BROWN, "body", fuse=False)
-    k.add("hoseback", outward(tube([(-0.11, 0.02, 0.36), (-0.06, 0.11, 0.33), (0.02, 0.13, 0.26),
-                                   (0.03, 0.125, 0.2)], [0.013, 0.013, 0.013, 0.013])), BROWN, "body", fuse=False)
-
-    # --- the tail: a red exhaust pipe bent upward behind, its end open, turned out to +X --------------------------
-    d = unit(0.45, 0.89, 0)
-    t0 = np.array((0.0, 0.1, 0.2))
-    bend = t0 + d * 0.14 + np.array((0, 0, -0.04))
-    k.add("tail", tube([t0, t0 + d * 0.07 + (0, 0, -0.025), bend, bend + (0, 0, 0.05)], [0.04, 0.036, 0.034, 0.034]),
-          RED, "tail")
-    top = bend + np.array((0, 0, 0.055))
-    k.add("tailend", lathe(top, (0, 0, 1), [(0, -0.01), (0.04, -0.01), (0.042, 0.022), (0.026, 0.022),
-                                            (0.026, 0.004), (0, 0.004)]), RED, "tail", fuse=False)
-    k.add("tailbore", ell(top + (0, 0, 0.008), (0.024, 0.024, 0.006), sub=3), INK, "tail", fuse=False)
-
-    # the snout's open end, and black holes over the hands
-    tip = np.array(SNOUT[-1])
-    k.decal(tip + (0, 0, -0.022), (0, -0.25, -1), (0.015, 0.015), INK, eps=0.002, rings=8, segs=32)
-    for s in (1, -1):
-        c = (HAND + (0.012, -0.04, 0.0)) * (s, 1, 1)
-        for d2 in ((0.9, -0.4, 0.2), (0.75, -0.55, -0.35), (0.55, -0.35, 0.75), (0.95, 0.25, -0.15), (0.5, -0.8, 0.3),
-                   (0.6, 0.3, 0.7)):
-            p, n = on_ell(c, np.array((0.064, 0.058, 0.06)), (d2[0] * s, d2[1], d2[2]))
-            k.decal(p, n, (0.012, 0.012), INK, eps=0.002, rings=6, segs=24)
-
-    k.build(voxel=0.0055, smooth=3, band=0.008)
-
-    # --- the eyes: small white, a black pupil, high on each side of the hood under a stern brow --------------------
-    EC, EN = on_ell(HC, HR, (0.6, -0.68, 0.38))
-    shape = [(-1.0, -0.2), (-0.6, -0.75), (0.2, -0.85), (0.8, -0.5), (1.0, 0.1), (0.75, 0.5), (-0.9, 0.1)]
-    CW, CK, CL = srgb(WHITE), srgb(INK), srgb(BROWN)
-    def eye_open(u, v):
-        c = np.tile(CW, (len(u), 1))
-        c[((u + 0.35) / 0.38) ** 2 + ((v + 0.15) / 0.5) ** 2 < 1] = CK
-        return c
-    def lay(state):
-        look = eye_look(state, eye_open, CL, CK, line=0.2)
-        for s in (1, -1):
-            mm = np.array([s, 1, 1.0])
-            col = look if s == 1 else (lambda a, b, f=look: f(-a, b))
-            sh = shape if s == 1 else [(-a, b) for a, b in shape]
-            k.decal(EC * mm, EN * mm, (0.024, 0.018), col, eps=0.003, rings=20, segs=56, outline=polygon(sh))
-            # the stern brow over it, a dark stroke slanting down to the snout
-            brow = [(-1.0, -0.35), (1.0, 0.25), (1.0, 0.75), (-1.0, 0.25)]
-            k.decal(EC * mm + np.array([0, 0, 0.017]), EN * mm, (0.026, 0.008), CK, eps=0.003, rings=6, segs=32,
-                    outline=polygon(brow if s == 1 else [(-a, b) for a, b in brow]))
-    k.eye_states(lay)
-    k.export(out)
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=RED: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("body", T([(330, 244, 0.0), (338, 304, 0.0), (342, 372, 0.0), (340, 424, 0.0)], [56, 77, 91, 78], 44)); A("neck", T([(316, 252, 0.0), (276, 224, 0.0), (228, 214, 0.0), (180, 222, 0.0)], [62, 53, 44, 38], 38), "head", BROWN); A("snout", T([(196, 216, 0.0), (152, 236, 0.0), (128, 272, 0.0), (118, 326, 0.0)], [40, 31, 19, 9], 30), "head", BROWN)
+    # legs
+    for t, L, fx, fy, d in (("R", [(388, 410, 0.05), (432, 442, 0.08), (446, 500, 0.09)], 446, 522, 0.10), ("L", [(276, 410, -0.03), (232, 446, -0.02), (222, 486, 0.0)], 220, 500, 0.0)):
+        A("leg" + t, T(L, [66, 47, 34], 34), "leg" + t); A("foot" + t, T([(fx, fy - 8, d - 0.01), (fx - 10, fy, d + 0.035)], [29, 24], 26), "leg" + t, BROWN); [J(f"toe{t}{i}", T([(fx - 12 + 13 * i, fy + 6, d + 0.055), (fx - 16 + 13 * i, fy + 14, d + 0.085), (fx - 18 + 13 * i, fy + 22, d + 0.10)], [9, 8, 0.8], 16), "leg" + t, GOLD, "shell") for i in (-1, 0, 1)]
+    # arms: thin, then a cuff, then a great sooted fist with three claws
+    for t, L, c, r, v, bn in (("R", [(352, 236, 0.09), (400, 266, 0.13), (408, 312, 0.165)], (398, 360, 0.18), 50, (-0.75, -0.55, 0.32), "armR"), ("L", [(268, 298, -0.06), (246, 334, -0.07), (218, 360, -0.06)], (180, 372, -0.035), 45, (-0.62, -0.75, 0.25), "armL")):
+        A("arm" + t, T(L, [24, 22, 24], 24), bn, BROWN); o = np.array(at(*c)); d = unit(*(E * v[0] + UP * v[1] + N * v[2])); a = np.array(at(*L[2])); J("cuff" + t, tube([a - unit(*(o - a)) * 0.012, a + (o - a) * 0.28, a + (o - a) * 0.55], [24 * Q, 42 * Q, r * 0.93 * Q], seg=30, per=7), bn, RED, "fur")
+        V, F = outward(ell(o, (r * Q,) * 3, sub=5)); V = np.array(V); K = np.tile(srgb(BROWN), (len(V), 1)); s = unit(*np.cross(d, UP * 0.3 + E * 0.2 + N)); q = np.cross(d, s); w = (V - o) / (r * Q)
+        for j in range(8):
+            h = j * math.pi / 4 + 0.3; m = unit(*(d * 0.12 + s * math.cos(h) + q * math.sin(h))); g_ = unit(*np.cross(d, m)); K[(np.hypot(w @ g_ / 0.21, (w @ np.cross(m, g_)) / 0.31) < 1) & (w @ m > 0)] = srgb(SOOT)
+        K[w @ d > 0.72] = srgb(RED); b.add("fist" + t, (V, F), None, bn, tint=K, fuse=False, surface="fur")
+        for i, h in enumerate((0.3, 2.4, 4.5)):
+            e = s * math.cos(h) + q * math.sin(h); J(f"claw{t}{i}", tube([o + d * r * 0.7 * Q + e * 14 * Q, o + d * r * 1.35 * Q + e * 21 * Q, o + d * r * 1.95 * Q + e * 12 * Q - UP * 6 * Q], [16 * Q, 15 * Q, 1 * Q], seg=20, per=7), bn, GOLD, "shell")
+    # the tube over its belly, the stovepipe
+    J("tube", T([(398, 300, 0.12), (356, 340, 0.185), (308, 356, 0.20), (284, 384, 0.195), (290, 426, 0.175), (312, 452, 0.15)], [15, 15, 15, 15, 15, 14], 22), "body", BROWN, "leather"); J("tubeb", T([(378, 428, 0.18), (352, 440, 0.185), (340, 470, 0.15), (326, 486, 0.11)], [14, 15, 15, 14], 22), "body", BROWN, "leather")
+    A("tailb", T([(404, 396, -0.05), (450, 420, -0.07), (478, 414, -0.07)], [30, 19, 17], 24), "tail", BROWN); c = np.array(at(500, 424, -0.07)); J("pipea", T([(462, 418, -0.07), (490, 420, -0.07), (500, 404, -0.07), (500, 380, -0.07)], [19, 23, 23, 23], 28), "tail", RED, "leather"); o = np.array(at(500, 392, -0.07)); J("pipe", lathe(o, UP, [(0, 0), (23 * Q, 0), (23 * Q, 28 * Q), (25 * Q, 30 * Q), (25 * Q, 36 * Q), (17 * Q, 36 * Q), (17 * Q, 16 * Q), (0, 16 * Q)], seg=36), "tail", RED, "leather"); J("pipein", lathe(o, UP, [(0, 0), (16.5 * Q, 0), (16.5 * Q, 34 * Q), (0, 34 * Q)], seg=28), "tail", SOOT, "leather")
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (dep(P) > front))
+    BD = ["body"]; b.paint(lambda P: smoothstep(-1.4, 1.4, X(P)[:, 0] - 300 - 0.12 * (X(P)[:, 1] - 200)) * 1.0, RED, on=["neck"]); b.paint(lambda P: smoothstep(1.4, -1.4, X(P)[:, 0] - 300 - 0.12 * (X(P)[:, 1] - 200)) * smoothstep(1.4, -1.4, X(P)[:, 1] - 262), BROWN, on=BD); b.paint(lambda P: smoothstep(-1.3, 1.3, X(P)[:, 1] - 454), BROWN, on=["legR"]); b.paint(lambda P: smoothstep(-1.3, 1.3, X(P)[:, 1] - 448), BROWN, on=["legL"]); b.paint(lambda P: smoothstep(-1.4, 1.4, X(P)[:, 1] - 474), BROWN, on=BD)
+    for O in ([(276, 280), (298, 326), (300, 372), (318, 430), (312, 470), (300, 430), (286, 376), (286, 330)], [(292, 246), (322, 296), (334, 322), (336, 372), (330, 420), (322, 482), (312, 470), (322, 410), (324, 366), (318, 328), (306, 300)], [(304, 210), (340, 240), (356, 268), (376, 300), (380, 360), (372, 420), (360, 480), (350, 478), (362, 414), (366, 360), (358, 308), (336, 276), (328, 250)], [(312, 194), (350, 210), (378, 230), (396, 258), (420, 300), (430, 350), (418, 350), (406, 310), (380, 270), (352, 226)]):
+        b.paint(poly(O, -0.03), GOLD, on=["body", "neck"]); b.paint(lambda P, O=O: smoothstep(1.3, -1.3, U.apart(X(P), O)) * (dep(P) < -0.03), GOLD, on=["body", "neck"])
+    b.paint(lambda P: 0.4 * smoothstep(0.02, -0.16, dep(P)), REDDK, on=["body", "leg"]); b.paint(lambda P: 0.4 * smoothstep(0.02, -0.12, dep(P)), BROWNDK, on=["snout"])
+    J("fire", T([(118, 332, 0.0), (112, 362, 0.004), (84, 404, 0.008), (66, 444, 0.008), (68, 482, 0.006), (86, 488, 0.006), (88, 474, 0.006)], [2, 9, 17, 19, 14, 8, 1], 22), "head", FIRE); J("fireb", T([(76, 412, 0.008), (58, 396, 0.006), (56, 374, 0.004)], [14, 9, 1], 18), "head", GOLD); J("firec", T([(66, 440, 0.02), (62, 470, 0.02), (76, 492, 0.014)], [12, 11, 1], 18), "head", "#FBD58A")
+    b.build(voxel=0.0075, smooth=4, band=0.0032, wband=0.036)
+    EYE = [(-0.95, -0.55), (0.0, 0.05), (0.95, 0.65), (0.95, 0.0), (0.6, -0.7), (0.0, -0.95), (-0.6, -0.85)]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); c[np.hypot((u + 0.05) / 0.17, (v + 0.2) / 0.32) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(170, 234, 0.0), N * 0.95 - E * 0.25 + UP * 0.1), (at(170, 234, 0.0), -N * 0.95 - E * 0.25 + UP * 0.1)], (0.044, 0.044), EYE, look, BROWN, rimwide=1.14, cut=(0.2, 0.3), shut=0.95, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":

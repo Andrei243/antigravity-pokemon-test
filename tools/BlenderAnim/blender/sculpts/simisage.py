@@ -1,252 +1,67 @@
-# Simisage sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Simisage (No. 512) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/simisage.py -- <the export's Simisage.glb> <out.glb>
-#
-# The tall monkey of the elemental three, grown from Pansage's frame (sibling("pansage"): its ears with their loose
-# linings, its face painted cream below an edge, its crisp waist, its way of laying eyes and mouths) and written to be
-# grown from in turn: tall(src, out, P) takes the colours and the head's crest, so Simisear is this with its own
-# dictionary (sibling("simisage")). From the references: a head wider than tall, cream over the whole face up to the
-# brows; a tall leafy crest rising from the brow, a cone of leaf with jagged edges and three yellow seeds at its foot
-# (laid back here, so the body stays large in the game); white bushy brows sweeping out over fierce eyes cut flat and
-# sloping by a dark lid, pupils to the inner side; a small dark nose and a smirk; round green ears, pale green within;
-# a ruff of white fur round the neck, ragged below; a cream chest; green arms with leafy cuffs at the wrists and cream
-# hands, the thumb up (one arm flung out in the art, both carried forward and a little down here); green leafy trousers
-# with a jagged top, a leafy tuft at each ankle, cream feet; a long green tail out to the +X side, rising behind the
-# shoulder, tipped with a three-lobed tuft of leaf.
+# From its two pictures: a street tough under a leaf. A plume of green standing taller than the rest of it, white brows drawn
+# down hard, a ruff and trousers torn along every hem, one thumb up and the other hand flung wide. In the picture's pixels
+# (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from mathutils import Euler
-import sculptkit
-from sculptkit import Kit, ell, tube, hull, sheet, srgb, inside, unit, boxy, polygon, eye_look, tri, args
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-p = sculptkit.sibling("pansage")
-CREAM, INK, WHITE = p.CREAM, p.INK, p.WHITE
-FUR = "#F6F4EE"
-
-H = np.array([0, -0.01, 0.415])          # the head's centre
-HR = np.array([0.114, 0.1, 0.086])
-CH, CR = H + np.array([0, -0.03, -0.03]), np.array([0.1, 0.07, 0.056])     # the lower face standing forward
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+GREEN, GREENLT, GREENDK, CREAM, CREAMDK, WHITE, PALE, INK = "#3E9E62", "#78C88C", "#24683E", "#F0CC80", "#C09A50", "#F8F8F6", "#A4E0B8", "#17131A"
+B = L_.Short(270, 548, 0.00186, 0.88); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def turn(rot):
-    return np.array(Euler([math.radians(a) for a in rot]).to_matrix())
+def shag(J, n, c, d, r, count, size, bone, colour, up=None, lift=0.35, flat=1.0, seed=0):
+    """A ring of pointed tufts round c, lying along d (a direction) with their tips outward by lift."""
+    d = unit(*d); s = unit(*np.cross(d, (0.3, 0.1, 1.0) if abs(d[2]) < 0.9 else (1.0, 0.2, 0.0))); t = np.cross(d, s); c = np.array(c); rs = np.random.RandomState(seed)
+    for i in range(count):
+        a = i * 2 * math.pi / count + 0.2 * rs.rand(); v = s * math.cos(a) + t * math.sin(a) * flat; w = size * (0.85 + 0.35 * rs.rand()); J(f"{n}{i}", tube([c + v * r * 0.75 - d * w * 0.5, c + v * r * (0.98 + lift * 0.25) + d * w * 0.25, c + v * r * (1 + lift * 0.6) + d * w], [w * 0.42, w * 0.32, 0.0014], seg=12, per=6), bone, colour, "fur")
 
 
-def spikes(k, name, c, axis, r, n, length, lean, color, bone, phase=0.0, width=0.016, mirror=True):
-    """A ring of short solid leaf points round a limb: kites on the ring, each tip out and along lean."""
-    a, b = sculptkit.axes(axis)
-    ax = unit(*axis)
-    for i in range(n):
-        t = phase + 2 * math.pi * i / n
-        e = math.cos(t) * a + math.sin(t) * b
-        tg = np.cross(ax, e)
-        base = np.array(c) + e * r
-        tip = base + e * length + np.array(lean) * length
-        pts = [base + tg * width, base - tg * width, base + ax * width * 0.9, base - ax * width * 0.9,
-               base - e * 0.012, tip]
-        k.add(f"{name}{i}", hull(pts), color, bone, fuse=False, mirror=mirror)
+def soft(P, n=2):
+    """An outline with its corners rounded off."""
+    P = [np.array(p, float) for p in P]
+    for _ in range(n): P = [q for a, c in zip(P, P[1:] + P[:1]) for q in (a * 0.75 + c * 0.25, a * 0.25 + c * 0.75)]
+    return [tuple(p) for p in P]
 
 
-# --- the crests ---------------------------------------------------------------------------------------------------------
-def leaf_crest(k, P):
-    """A tall cone of leaf from the brow, laid back, jagged at its sides, three seeds at its foot."""
-    main = P["main"]
-    R = np.array([0.078, 0.062, 0.16])
-    M = turn((-24, -7, 0))
-    base = np.array([0, -0.018, 0.462])
-    c = base + M @ np.array([0, 0, R[2]])
-    def taper(V):
-        V = V.copy()
-        t = np.clip(V[:, 2], 0, 1)
-        th = np.arctan2(V[:, 1], V[:, 0])
-        s = (1 - 0.92 * t ** 1.15) * (1 + 0.05 * np.abs(np.sin(4 * th)))
-        V[:, 0] *= s; V[:, 1] *= s
-        return V
-    k.add("crest", ell(c, R, rot=(-24, -7, 0), deform=taper), main, "head")
-    # The jagged leaf points up each side
-    for side in (1, -1):
-        for j, f in enumerate((0.42, 0.6, 0.76)):
-            vz = -1 + 2 * f
-            w = math.sqrt(max(1 - vz * vz, 0)) * (1 - 0.92 * max(vz, 0) ** 1.15)
-            edge = np.array([side * R[0] * w * 0.92, 0.0, R[2] * vz])
-            tip = edge + np.array([side * 0.034, 0.004, 0.05])
-            pts = [edge + (0, 0.018, -0.01), edge + (0, -0.018, -0.01), edge + (-side * 0.012, 0, 0.012),
-                   edge + (-side * 0.012, 0, -0.03), tip]
-            k.add(f"crestleaf{j}{'R' if side > 0 else 'L'}", hull([c + M @ q for q in pts]), main, "head", fuse=False)
-    # The seeds: three yellow dashes at its foot, the middle one longest
-    for i, (x, h) in enumerate(((0, 0.026), (0.03, 0.019), (-0.03, 0.019))):
-        q = np.array([x, 0, -R[2] * 0.72])
-        d = M @ unit(q[0] / R[0], -1, q[2] / R[2])
-        at = p.on_ell(c, R, d)
-        n = unit(*(M @ (((M.T @ (at - c)) / R ** 2))))
-        k.decal(at, n, (0.0085, h), P["seed"], up=tuple(M @ (0, 0, 1.0)), eps=0.004, rings=8, segs=28)
-
-
-def white_brows(k, P):
-    """Bushy white brows: from over each eye's inner corner out and up to the crest's side, a point at the end."""
-    k.add("brow", sculptkit.outward(sculptkit.blade(
-        [(0.018, -0.104, 0.452), (0.055, -0.092, 0.468), (0.088, -0.07, 0.49), (0.104, -0.05, 0.512)],
-        [0.017, 0.021, 0.016, 0.004], unit(0.35, -1, 0.35), 0.62)), FUR, "head", fuse=False, mirror=True)
-
-
-# --- the collars ----------------------------------------------------------------------------------------------------------
-def ruff(k, P):
-    """A ruff of white fur round the neck, flaring down to a ragged edge, its seam behind."""
-    def at(u, v):
-        a = 2 * math.pi * (0.02 + 0.96 * u)
-        rag = (tri(a * 9 / (2 * math.pi)) + 1) / 2
-        ztop, zbot = 0.342, 0.292 - 0.028 * rag - 0.012 * np.clip(-np.cos(a), 0, 1)
-        r = 0.054 + v * (0.098 + 0.01 * rag - 0.054)
-        z = ztop + v * (zbot - ztop)
-        return np.stack([r * np.sin(a), -0.008 + 0.96 * r * np.cos(a), z], axis=-1)
-    k.add("ruff", sculptkit.outward(sheet(at, 97, 7, 0.014)), FUR, "body", fuse=False, surface="fur")
-
-
-# --- the hands ----------------------------------------------------------------------------------------------------------
-def thumbs_up(k, P, W, fw):
-    """A cream mitten, the thumb up."""
-    C = W + fw * 0.03
-    k.add("hand", ell(C, (0.036, 0.034, 0.033), deform=boxy(2.4)), CREAM, "arm{s}", mirror=True)
-    k.add("thumb", tube([C + (-0.018, -0.012, 0.016), C + (-0.022, -0.022, 0.052)], [0.016, 0.0145]), CREAM, "arm{s}",
-          mirror=True)
-
-
-def leaf_tip(k, P, end, plane):
-    """The tail's tuft: three big lobes of leaf in a plane facing back and out."""
-    side = np.cross(plane, (0, 0, 1.0)); side /= np.linalg.norm(side)
-    E = np.array(end)
-    k.add("tiplobe0", ell(E + (0, 0, 0.06), (0.042, 0.03, 0.05)), P["main"], "tail")
-    for i, s in enumerate((1, -1)):
-        k.add(f"tiplobe{i + 1}", ell(E + side * s * 0.044 + (0, 0, 0.026), (0.038, 0.028, 0.042)), P["main"], "tail")
-
-
-def long_tail(k, P):
-    TP = [(0, 0.06, 0.17), (0.05, 0.15, 0.13), (0.14, 0.2, 0.15), (0.2, 0.2, 0.23), (0.23, 0.175, 0.32),
-          (0.235, 0.165, 0.37)]
-    k.add("tail", tube(TP, [0.022, 0.02, 0.019, 0.019, 0.019, 0.02]), P["main"], "tail")
-    P["tip"](k, P, TP[-1], unit(0.6, 0.8, 0))
-
-
-def leafy_waist(th):
-    """Trousers of leaf: a jagged top all round, the points up."""
-    return 0.205 + 0.026 * (tri(th * 8 / (2 * math.pi) + 0.5) + 1) / 2
-
-
-def sage_top(ax):
-    """Cream over the whole face, up to the brows."""
-    return 0.05 - 1.0 * ax ** 2
-
-
-# --- the eyes and the mouths ------------------------------------------------------------------------------------------
-FIERCE = [(-1.0, -0.02), (-0.72, -0.72), (0.0, -0.96), (0.72, -0.74), (1.0, -0.08), (0.9, 0.62)]
-
-
-def fierce_eye(u, v):
-    """A white cut by a dark lid sloping down to the inner corner, a large black pupil to the inner side, low."""
-    c = np.tile(WHITE, (len(u), 1))
-    top = -0.02 + 0.64 * (u + 1) / 1.9
-    c[v > top - 0.3] = srgb(INK)
-    c[((u + 0.24) / 0.44) ** 2 + ((v + 0.3) / 0.52) ** 2 < 1] = srgb(INK)
-    return c
-
-
-def smirk():
-    CC, CI = srgb(CREAM), srgb(INK)
+def simisage(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=GREEN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("chest", T([(230, 354, 0.0), (238, 386, 0.0), (242, 414, 0.0)], [40, 48, 52], 34)); A("hips", ell(at(242, 432, 0.0), (58 * Q, 48 * Q, 34 * Q), sub=5)); A("head", ell(at(238, 288, 0.0), (76 * Q, 62 * Q, 52 * Q), sub=5), "head"); A("muzzle", ell(at(232, 306, 0.034), (56 * Q, 46 * Q, 31 * Q), sub=5), "head", CREAM)
+    # the plume: a bud of leaves
+    L = [(236, 268, -0.004), (230, 214, -0.004), (216, 156, -0.004), (196, 104, -0.004), (178, 70, -0.004)]; A("plume", T(L, [64, 65, 52, 28, 2], 40), "head")
+    for i, (x, y, d, u, v, r) in enumerate(((286, 226, 0.02, 292, 168, 22), (264, 164, 0.0, 256, 118, 18), (232, 114, 0.01, 218, 76, 15), (170, 190, 0.02, 156, 140, 18), (172, 130, 0.0, 166, 92, 15), (206, 100, 0.03, 196, 72, 13), (250, 200, -0.09, 246, 140, 24), (206, 170, -0.09, 190, 116, 22), (236, 250, -0.10, 250, 196, 26), (190, 230, -0.08, 170, 176, 22))):
+        J(f"leaf{i}", T([(x, y + 26, d * 0.8), (x, y - 8, d), (u, v, d * 0.8)], [r * 0.7, r, 0.8], 18), "head", GREEN, "leaf")
+    # ears
+    pad(b, B, "earL", soft([(160, 268), (136, 246), (104, 240), (82, 254), (80, 278), (96, 300), (124, 312), (152, 306), (168, 292)]), -0.012, GREEN, "earL", thick=0.036, fields=[(soft([(148, 272), (128, 256), (104, 252), (92, 264), (94, 280), (110, 296), (134, 298), (152, 288)]), PALE)]); pad(b, B, "earR", soft([(304, 268), (318, 242), (350, 226), (384, 222), (402, 236), (398, 262), (376, 290), (344, 308), (312, 304)]), -0.012, GREEN, "earR", thick=0.036, fields=[(soft([(320, 270), (330, 252), (354, 238), (382, 234), (390, 244), (382, 262), (360, 282), (334, 292), (320, 286)]), PALE)])
+    # brows of white, the ruff
+    for t, P in (("R", [(214, 256), (232, 262), (254, 262), (272, 244), (292, 232), (284, 250), (292, 262), (276, 274), (258, 282), (240, 284), (226, 274)]), ("L", [(214, 256), (206, 262), (190, 262), (172, 242), (158, 234), (164, 252), (158, 264), (174, 276), (190, 284), (206, 280)])):
+        pad(b, B, "brow" + t, P, lambda u, v: 0.112 - 0.0000105 * (u - 226) ** 2 - 0.0004 * (262 - v), WHITE, "head", thick=0.026)
+    shag(J, "ruff", at(228, 336, 0.004), -UP * 0.75, 52 * Q, 15, 0.05, "body", WHITE, lift=1.5, flat=0.85, seed=4); shag(J, "ruffb", at(228, 326, 0.004), -UP * 0.6, 44 * Q, 13, 0.044, "body", WHITE, lift=1.7, flat=0.85, seed=7)
+    # arms torn at the wrist, a thumb up, a hand open
+    A("armR", T([(282, 348, 0.0), (328, 358, 0.005), (374, 370, 0.01)], [22, 19, 24], 26), "armR"); A("armL", T([(184, 356, 0.0), (152, 384, 0.02), (122, 392, 0.045)], [22, 20, 23], 26), "armL"); shag(J, "cuffR", at(362, 368, 0.01), E * 0.9 - UP * 0.4, 25 * Q, 9, 0.05, "armR", GREEN, lift=0.9, seed=1); shag(J, "cuffL", at(130, 392, 0.04), -E * 0.7 - UP * 0.5 + N * 0.3, 24 * Q, 9, 0.05, "armL", GREEN, lift=0.9, seed=2)
+    J("palmR", T([(384, 376, 0.012), (412, 382, 0.016), (436, 388, 0.018)], [17, 25, 20], 24), "armR", CREAM)
+    for i, (x, y, d) in enumerate(((470, 352, 0.02), (482, 376, 0.03), (478, 398, 0.03), (456, 414, 0.024), (412, 424, 0.02))):
+        o = (432, 384) if i < 4 else (412, 390); J(f"fingR{i}", T([(*o, 0.018), ((o[0] + x) / 2, (o[1] + y) / 2, d), (x, y, d)], [11, 9.5, 8], 18), "armR", CREAM)
+    J("palmL", ell(at(130, 380, 0.075), (29 * Q, 27 * Q, 31 * Q), sub=4), "armL", CREAM); J("thumbL", T([(130, 372, 0.085), (131, 346, 0.09), (130, 330, 0.09)], [13, 11, 11], 20), "armL", CREAM); [J(f"fingL{i}", T([(142, 366 + 14 * i, 0.09), (156, 366 + 14 * i, 0.10), (142, 368 + 14 * i, 0.125), (128, 368 + 14 * i, 0.125)], [8, 8.5, 8.5, 7], 16), "armL", CREAM) for i in range(3)]
+    # trousers and feet
+    for t, L, fx, fy, d in (("R", [(270, 440, 0.0), (312, 468, 0.01), (326, 506, 0.02)], 328, 530, 0.03), ("L", [(214, 440, 0.0), (160, 474, 0.01), (128, 508, 0.02)], 124, 530, 0.03)):
+        A("leg" + t, T(L, [40, 31, 29], 28), "leg" + t); shag(J, "hem" + t, at(L[2][0], L[2][1] - 2, L[2][2]), -UP * 0.6, 29 * Q, 10, 0.042, "leg" + t, GREEN, lift=1.3, seed=3); J("foot" + t, ell(at(fx, fy, d + 0.01), (38 * Q, 40 * Q, 18 * Q), sub=4), "leg" + t, CREAM); [J(f"toe{t}{i}", ell(at(fx + 21 * i, fy + 2, d + 0.075 - 0.012 * abs(i)), (13.5 * Q, 17 * Q, 14 * Q), sub=4), "leg" + t, CREAM) for i in (-1, 0, 1)]
+    shag(J, "waist", at(240, 424, 0.0), UP, 53 * Q, 15, 0.05, "body", GREEN, lift=0.75, seed=6)
+    A("tail", T([(250, 450, -0.075), (284, 490, -0.12), (340, 496, -0.13), (372, 456, -0.12), (380, 396, -0.10), (380, 356, -0.09)], [13, 13, 12, 12, 12, 13], 22), "tail"); [J(f"tuft{i}", T([(382, 372, -0.09), ((382 + x) / 2, (372 + y) / 2, -0.09 + z), (x, y, -0.09 + z)], [11, 19, 13], 20), "tail", GREENDK, "leaf") for i, (x, y, z) in enumerate(((350, 338, 0.0), (376, 312, 0.012), (408, 300, 0.0), (416, 340, 0.012), (386, 330, -0.045)))]
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.paint(lambda P: 0.5 * smoothstep(250, 90, X(P)[:, 1]), GREENLT, on=["plume"]); b.paint(poly([(212, 336), (262, 336), (284, 420), (270, 440), (212, 440), (192, 420)], 0.0), CREAM, on=["chest", "hips"]); b.paint(lambda P: 0.45 * smoothstep(0.02, -0.10, dep(P)), GREENDK, on=["chest", "hips", "head", "leg", "arm"]); [b.paint(lambda P, x=x, y=y, r=r: smoothstep(1.12, 0.9, np.hypot((X(P)[:, 0] - x + 0.2 * (X(P)[:, 1] - y)) / r, (X(P)[:, 1] - y) / (r * 2.6))) * (dep(P) > 0), CREAM, on=["plume"]) for x, y, r in ((201, 233, 6.5), (187, 243, 4), (224, 240, 4))]
+    from mathutils import Vector
+    tree = b.skin(0.007, 4); on = lambda x, y: (lambda h: 0.0 if h is None else 0.6 - (Vector(at(x, y, 0.6)) - h).length)(tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-N))[0]); Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at
+    J("nose", ell(at(216, 312, on(216, 312) + 0.001), (8 * Q, 5 * Q, 5.5 * Q), sub=3), "head", INK); Z.seams(k, tree, [[(192, 316), (204, 324), (216, 322), (232, 326), (250, 320)]], 0.0, "head", 0.0028)
+    b.build(voxel=0.0068, smooth=4, band=0.0032, wband=0.03)
+    EYE = [(-0.85, 0.2), (0.0, 0.62), (0.8, 0.95), (0.95, 0.0), (0.6, -0.75), (0.0, -0.95), (-0.65, -0.65)]
     def look(u, v):
-        c = np.tile(CC, (len(u), 1))
-        line = -0.1 + 0.45 * u * u - 0.12 * u
-        c[(np.abs(v - line) < 0.26) & (np.abs(u) < 0.9)] = CI
-        return c
-    return look, None, (0.032, 0.016), (0, -1, -0.5)
-
-
-SIMISAGE = dict(
-    main="#3FAE5A", lining="#9ADDA6", seed="#F0DC6A",
-    ear_c=(0.168, 0.02, 0.45), ear_r=(0.066, 0.022, 0.074), ear_rot=(0, -14, 24), ear_outline=None,
-    crest=leaf_crest, brows=white_brows, collar=ruff, cuffs=True, hand=thumbs_up, tail=long_tail, tip=leaf_tip,
-    top=sage_top, waist=leafy_waist, arm_color=None, legs_cuffs=True,
-    eye=fierce_eye, eye_outline=FIERCE, eye_half=(0.031, 0.027), eye_dir=(0.41, -0.9, 0.08), lid=CREAM,
-    mouth=smirk, hips=(0.092, 0.076, 0.056),
-)
-
-
-def tall(src, out, P):
-    k = Kit(src, coat="fur")
-    main = P["main"]
-    arm = P["arm_color"] or main
-
-    # --- the head, the lower face standing forward ------------------------------------------------------------------
-    k.add("head", ell(H, HR), main, "head")
-    k.add("cheeks", ell(CH, CR), main, "head")
-
-    # --- the body: a cream chest broad at the top, the hips in the colour ------------------------------------------
-    def chest(V):
-        V = V.copy(); s = 1 + 0.12 * V[:, 2]
-        V[:, 0] *= s; V[:, 1] *= s
-        return V
-    k.add("torso", ell((0, 0.0, 0.272), (0.076, 0.064, 0.082), deform=chest), CREAM, "body")
-    k.add("neck", ell((0, -0.004, 0.335), (0.054, 0.05, 0.034)), CREAM, "body")
-    k.add("hips", ell((0, 0.006, 0.19), P["hips"]), main, "body")
-
-    # --- legs: haunches fused into the hips, short thick shins, cream feet ------------------------------------------
-    k.add("thigh", ell((0.066, -0.004, 0.158), (0.052, 0.056, 0.062)), main, "leg{s}", mirror=True)
-    k.add("shin", tube([(0.075, -0.008, 0.13), (0.088, -0.016, 0.085), (0.094, -0.018, 0.05)], [0.042, 0.035, 0.031]),
-          main, "leg{s}", mirror=True)
-    F = np.array([0.097, -0.04, 0.022])
-    k.add("foot", ell(F, (0.044, 0.058, 0.024)), CREAM, "leg{s}", mirror=True)
-    for j, dx in enumerate((-0.026, 0.0, 0.026)):
-        k.add(f"toe{j}", ell(F + (dx, -0.05, -0.002), (0.016, 0.018, 0.018)), CREAM, "leg{s}", mirror=True)
-    p.waist_paint(k, P["waist"], main, CREAM, 0.12, band=0.06)
-    if P["legs_cuffs"]:
-        spikes(k, "ankleleaf", (0.093, -0.018, 0.058), (0, 0, 1), 0.026, 7, 0.026, (0, 0, 0.9), main, "leg{s}")
-
-    # --- arms carried forward and a little down -----------------------------------------------------------------------
-    S, El, W = (np.array(P.get(n, d)) for n, d in (("shoulder", (0.058, -0.006, 0.302)), ("elbow", (0.118, -0.034, 0.268)),
-                                                     ("wrist", (0.152, -0.076, 0.236))))
-    k.add("arm", tube([S, El, W], P.get("arm_r", [0.031, 0.027, 0.025])), arm, "arm{s}", mirror=True)
-    if P.get("arm_paint"):
-        k.paint(lambda Q: np.ones(len(Q)), arm, on=["arm"])          # the arm its own colour where the waist ran over it
-    fw = unit(*(W - El))
-    if P["cuffs"]:
-        spikes(k, "cuffleaf", W - fw * 0.012, fw, 0.022, 7, 0.026, -fw * 0.8, arm, "arm{s}", phase=0.3)
-    P["hand"](k, P, W, fw)
-
-    # --- the ears, the crest, the brows, the collar, the tail --------------------------------------------------------
-    p.ear(k, P["ear_c"], P["ear_r"], P["ear_rot"], main, P["lining"], P["ear_outline"])
-    P["crest"](k, P)
-    if P["brows"]:
-        P["brows"](k, P)
-    P["collar"](k, P)
-    P["tail"](k, P)
-
-    # --- the face: cream below its edge, the nose and the mouth ------------------------------------------------------
-    p.face_paint(k, H, HR, P["top"], CREAM)
-    dn = unit(0, -1, 0.05)
-    k.decal(p.on_ell(CH, CR, dn), dn, (0.013, 0.009), "#3A2420", eps=0.004, rings=8, segs=32)
-    look, shape, half, dm = P["mouth"]()
-    dm = unit(*dm)
-    k.decal(p.on_ell(CH, CR, dm), dm, half, look, eps=0.003, outline=shape, rings=20, segs=64)
-
-    # --- the eyes ------------------------------------------------------------------------------------------------------
-    look = lambda st: eye_look(st, P["eye"], srgb(P["lid"]), srgb(INK), line=0.17)
-    def eyes(state):
-        L = look(state)
-        if P["eye_outline"] is None:
-            de = unit(*P["eye_dir"])
-            k.decal(p.on_ell(H, HR, de), de, P["eye_half"], L, eps=0.005, rings=20, segs=56, mirror=True)
-            return
-        for side in (1, -1):
-            de = unit(*(np.array(P["eye_dir"]) * (side, 1, 1)))
-            if side > 0:
-                col, out_ = L, polygon(P["eye_outline"])
-            else:
-                col, out_ = (lambda u, v: L(-u, v)), polygon([(-a, b) for a, b in P["eye_outline"]])
-            k.decal(p.on_ell(H, HR, de), de, P["eye_half"], col, outline=out_, eps=0.005, rings=20, segs=56)
-
-    k.build(voxel=0.006, band=0.005)
-    k.eye_states(eyes)
-    k.export(out)
+        c = np.tile(srgb(WHITE), (len(u), 1)); c[np.hypot((u + 0.12) / 0.46, (v + 0.12) / 0.62) < 1] = srgb(INK); c[np.hypot(u + 0.2, v - 0.16) < 0.16] = srgb(WHITE); return c
+    L_.eyes(b, k, B, [(at(252, 290, 0.0), N * 0.96 + E * 0.2), (at(188, 290, 0.0), N * 0.94 - E * 0.3)], (0.0315, 0.036), EYE, look, CREAM, rimwide=1.1, cut=(0.25, 0.35), shut=0.9, lw=0.22); k.export(out)
 
 
 if __name__ == "__main__":
-    tall(*args(), SIMISAGE)
+    simisage(*args())

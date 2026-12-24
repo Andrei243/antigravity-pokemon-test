@@ -1,185 +1,62 @@
-# Accelgor sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Accelgor (No. 617) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/accelgor.py -- <the export's Accelgor.glb> <out.glb>
-#
-# From the references: a ninja slug out of Shelmet's shell. A great pink head (half the height) like a tall helmet
-# leaning back, a raised spiral curl on each side at the back, a green band running over the crown from side to side
-# behind the face, a black four-pointed star on the forehead; under the helmet's front a black mask band, sharp at its
-# outer ends, with white eyes and dark pupils glaring out, a round pink nose under it. The body is wrapped in thick
-# blue-grey cloth, a cocoon tapering to a ragged point at the ground, its arms folded across the chest, the wrapping's
-# seams dark zigzag lines; two thick ribbons of the same cloth stream back from the neck with ragged ends.
-#
-# Grown from shelmet.py (its pink, green and eye; sibling). Bones: root, body, head, arm{s}, leg{s}.
+# From its two pictures: a ninja who left his armour for speed. A pink helm of a head coiled at the back, banded in green and marked
+# with a black star, a scowl in a black mask, and the rest of it wound in blue cloth with two scarves flying. In the
+# picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, unit, eye_look, args, outward, hull, sheet, polygon, tri, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-sh = sibling("shelmet")
-PINK, GREEN = sh.PINK, sh.GREEN
-WRAP, WRAPDARK, SEAM = "#6E8AB6", "#5C76A0", "#2C3654"
-MASK, WHITE, PUPIL, STAR = "#1C1A22", "#F2F2EA", "#3A3640", "#18161C"
-
-HEAD_C, HEAD_R, HEAD_ROT = np.array([0.0, 0.005, 0.418]), np.array([0.082, 0.088, 0.112]), (-12, 0, 0)
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+PINK, PINKLT, PINKDK, GREEN, GREENDK, BLUE, BLUELT, BLUEDK, BLACK, WHITE, INK = "#EA7288", "#F8A8B4", "#AE4860", "#8AD47E", "#569A50", "#6E88AE", "#9CB4D2", "#46597C", "#2E2A34", "#FAFAF8", "#17131A"
+B = L_.Short(340, 548, 0.0019, 0.88); Q = B.q; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0]); at = lambda x, y, d: B.at(x, y, d + (0.25 * B.k * (330 - x) * B.q if x < 330 else 0.0))
 
 
-# ---- the body: a wrapped cocoon tapering to a ragged point, arms folded ----------------------------------------------
-def taper(V):
-    V = V.copy()
-    t = np.clip((V[:, 2] + 1) / 2, 0, 1)             # 0 at the bottom, 1 at the top
-    s = 0.22 + 0.78 * np.sqrt(t)
-    V[:, 0] *= s; V[:, 1] *= s
-    return V
+def stone(b, n, P, bone, base, light, dark, merge=3, surface="shell"):
+    """A block with flat faces from its corners, each face shaded by the way it looks."""
+    V, F = hull(P, merge=merge); V = np.array(V); K = np.zeros((len(V), 3)); L = unit(*(N * 0.55 - E * 0.25 + UP * 0.6))
+    for f in F:
+        q = V[list(f)]; m = np.cross(q[1] - q[0], q[2] - q[0]); a = float(np.clip((m / max(1e-12, np.linalg.norm(m))) @ L, -1, 1)); K[list(f)] = srgb(base) * (1 - abs(a)) + srgb(light if a > 0 else dark) * abs(a)
+    b.add(n, (V, F), None, bone, tint=K, fuse=False, surface=surface)
 
 
-def body(k):
-    k.add("body", ell((0.0, 0.01, 0.19), (0.09, 0.078, 0.17), rot=(-6, 0, 0), deform=taper), WRAP, "body")
-    k.add("chest", ell((0.0, -0.01, 0.29), (0.08, 0.07, 0.05)), WRAP, "body")
-    k.add("hips", ell((0.0, 0.01, 0.13), (0.055, 0.05, 0.05)), WRAP, "body")
-    # the folded arms: each from its shoulder forward and across under the other
-    k.add("armR", tube([(0.06, -0.01, 0.31), (0.075, -0.06, 0.28), (0.02, -0.085, 0.262), (-0.045, -0.07, 0.258)],
-                       [0.026, 0.027, 0.026, 0.024], seg=18, per=6), WRAP, "armR")
-    k.add("armL", tube([(-0.06, -0.01, 0.31), (-0.075, -0.06, 0.29), (-0.02, -0.088, 0.29), (0.045, -0.074, 0.288)],
-                       [0.026, 0.027, 0.026, 0.024], seg=18, per=6), WRAP, "armL")
-    # the wrapping's seams: zigzag lines round the body, tilted
-    def seams(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        a = np.arctan2(x, -y)
-        out = np.zeros(len(P))
-        for z0, tilt in ((0.07, 0.25), (0.13, -0.2), (0.19, 0.3), (0.235, -0.15)):
-            line = z0 + tilt * y + 0.006 * tri(a * 4 / math.pi)
-            out = np.maximum(out, inside(np.abs(z - line) - 0.0022, 0.0012))
-        return out * inside(z - 0.25, 0.002)
-    k.paint(seams, SEAM)
-    def armseams(P):
-        x, z = P[:, 0], P[:, 2]
-        line = 0.277 + 0.25 * x + 0.004 * tri(x * 40)
-        return inside(np.abs(z - line) - 0.002, 0.0012) * inside(P[:, 1] + 0.07, 0.003)
-    k.paint(armseams, SEAM, on=["arm"])
-    # the ragged end at the bottom: a few pointed tatters
-    for i, a in enumerate(np.radians([0, 70, 150, 215, 290])):
-        d = np.array([math.sin(a), -math.cos(a), 0.0])
-        root = np.array([0.0, 0.03, 0.05]) + d * 0.022
-        tip = root + d * (0.04 + 0.01 * (i % 2)) + np.array([0, 0.02, -0.045])
-        b = np.cross(d, (0, 0, 1.0))
-        pts = [root + b * 0.014 + (0, 0, 0.012), root - b * 0.014 + (0, 0, 0.012), root + b * 0.012 - (0, 0, 0.01),
-               root - b * 0.012 - (0, 0, 0.01), root - d * 0.012, tip]
-        k.add(f"tatter{i}", hull(pts, merge=0), WRAP, "body", fuse=False, surface="cloth")
+def sharp(P, f=0.12):
+    """A line's corners kept: each is two points close by."""
+    P = [np.array(p, float) for p in P]; O = [P[0]]
+    for a, p, c in zip(P, P[1:], P[2:]): O += [p + (a - p) * f, p + (c - p) * f]
+    return O + [P[-1]]
 
-
-# ---- the scarf: two thick ribbons streaming back from the neck ------------------------------------------------------
-def ribbon(k, name, root, way, length, width, twist, droop, side):
-    root = np.array(root, float); way = unit(*way)
-    across0 = unit(0, 0, 1) - way * way[2]; across0 /= np.linalg.norm(across0)
-    def at(u, v):
-        u = 0.015 + 0.97 * u
-        vv = v - 0.5
-        # a ragged end: the length at each strip across falls in a zigzag
-        L = length * (1 - 0.13 * (1 - np.abs(tri(vv * 2.0))) * 0.5 - 0.06 * np.abs(np.sin(vv * 9)))
-        s = u * L
-        ang = twist * u
-        bend = np.array([0, 0, -1.0])
-        pos = root[None, None, :] + way[None, None, :] * s[..., None] + bend * (droop * u ** 2)[..., None] \
-            + np.array([side, 0, 0]) * (0.02 * np.sin(u * 3.0))[..., None]
-        side_dir = np.cross(way, across0)
-        cross = np.cos(ang)[..., None] * across0 + np.sin(ang)[..., None] * side_dir
-        w = width * (1 - 0.25 * u)
-        return pos + cross * (vv * w)[..., None]
-    k.add(name, outward(sheet(at, 30, 7, 0.012)), WRAPDARK if side < 0 else WRAP, "body", fuse=False,
-          surface="cloth")
-
-
-def scarf(k):
-    ribbon(k, "scarfR", (0.035, 0.05, 0.32), (0.5, 0.85, 0.05), 0.27, 0.075, 1.3, 0.04, 1)
-    ribbon(k, "scarfL", (-0.03, 0.055, 0.3), (0.3, 0.92, -0.14), 0.24, 0.068, -1.1, 0.05, -1)
-
-
-# ---- the head: a tall pink helmet leaning back ------------------------------------------------------------------------
-def head(k):
-    k.add("head", ell(HEAD_C, HEAD_R, rot=HEAD_ROT), PINK, "head", surface="skin")
-    k.add("nose", ell((0.0, -0.092, 0.334), (0.021, 0.017, 0.018)), PINK, "head", surface="skin")
-    # the curls: a raised spiral on each side at the back
-    for s in (1, -1):
-        t = np.linspace(0, 1, 36)
-        th = 1.2 + t * 2.4 * math.pi
-        rr = 0.042 * (1 - 0.78 * t)
-        cy, cz = HEAD_C[1] + 0.035, HEAD_C[2] + 0.02
-        y, z = cy + rr * np.cos(th), cz + rr * np.sin(th)
-        q = 1 - ((y - HEAD_C[1]) / HEAD_R[1]) ** 2 - ((z - HEAD_C[2]) / HEAD_R[2]) ** 2
-        x = s * (HEAD_R[0] * np.sqrt(np.clip(q, 0.02, 1)) + 0.002)
-        k.add(f"curl{'R' if s > 0 else 'L'}", tube(np.stack([x, y, z], 1), np.full(36, 0.0075), seg=12, per=3),
-              PINK, "head", surface="skin")
-    # the green band over the crown, side to side, behind the face
-    def band(P):
-        q = P - HEAD_C
-        line = 0.0 - 0.15 * q[:, 2]
-        return inside(np.abs(q[:, 1] - line) - 0.016, 0.0018) * inside(-(q[:, 2] + 0.02), 0.003) \
-            * inside(np.linalg.norm(q / (HEAD_R + 0.02), axis=1) - 1, 0.01)
-    k.paint(band, GREEN, on=["head", "curl"])
-    # the mask: a black band under the helmet's front, its ends sharp and rising toward the back
-    def mask(P):
-        q = P - HEAD_C
-        a = np.abs(np.arctan2(q[:, 0], -q[:, 1]))
-        top = -0.036 + 0.034 * np.clip((a - 0.4) / 1.0, 0, 1)
-        bottom = -0.088 + 0.06 * np.clip((a - 0.3) / 1.1, 0, 1) ** 1.3
-        return inside(q[:, 2] - top, 0.0015) * inside(bottom - q[:, 2], 0.0015) * inside(a - 1.45, 0.003) \
-            * inside(np.linalg.norm(q / (HEAD_R + 0.02), axis=1) - 1, 0.01)
-    k.paint(mask, MASK, on=["head"])
-
-
-STAR_PTS = []
-for i in range(8):
-    a = math.pi / 2 + i * math.pi / 4
-    r = 1.0 if i % 2 == 0 else 0.26
-    STAR_PTS.append((r * math.cos(a), r * math.sin(a)))
-
-
-def star(k):
-    d = unit(0, -1, 0.55)
-    p = HEAD_C + d / math.sqrt(((d / HEAD_R) ** 2).sum())
-    k.decal(p, d, (0.034, 0.034), STAR, outline=polygon(STAR_PTS), up=(0.25, 0, 1), eps=0.003, rings=12, segs=120)
-
-
-EYE_N = unit(0.6, -1, 0.0)
-EYE_C = HEAD_C + np.array([0.0, 0.0, -0.052]) + EYE_N * np.array([0.068, 0.074, 0.0])
-
-
-def open_eye(u, v):
-    c = np.tile(srgb(WHITE), (len(u), 1))
-    c[((u + 0.18) / 0.34) ** 2 + ((v + 0.02) / 0.56) ** 2 < 1] = srgb(PUPIL)
-    return c
-
-
-EYE_OUTLINE = [(-1.0, 0.12), (0.9, 0.62), (0.98, -0.25), (0.45, -0.72), (-0.75, -0.5)]   # u outward: inner corner low
-
-
-def eyes(k):
-    """Two patches laid by hand (the outline is not symmetric), u outward on both."""
-    def lay(state):
-        look = eye_look(state, open_eye, srgb(MASK), srgb(WHITE), line=0.17)
-        if state == "Fierce":
-            def look(u, v):
-                c = open_eye(u, v)
-                c[v > 0.3 + 0.35 * u] = srgb(MASK)
-                return c
-        for s in (1, -1):
-            m = np.array([s, 1, 1.0])
-            outline = polygon([(a * s, b) for a, b in EYE_OUTLINE])
-            colour = look if s > 0 else (lambda u, v, f=look: f(-u, v))
-            k.decal(EYE_C * m, EYE_N * m, (0.03, 0.021), colour, outline=outline, eps=0.003, rings=20, segs=56)
-    return lay
 
 
 def accelgor(src, out):
-    k = Kit(src, coat="fur")
-    body(k)
-    head(k)
-    scarf(k)
-    star(k)
-    k.build(voxel=0.0045, smooth=3, band=0.005)
-    k.eye_states(eyes(k))
-    k.export(out)
+    k = Kit(src, coat="cloth"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=BLUE: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("body", T([(318, 268, 0.0), (366, 348, 0.0), (418, 410, 0.0), (460, 478, 0.0), (484, 520, 0.0)], [54, 62, 58, 42, 26], 44)); A("collar", T([(312, 244, 0.0), (358, 322, 0.0), (414, 372, 0.0)], [48, 52, 42], 38)); A("head", ell(at(424, 204, 0.0), (92 * Q, 84 * Q, 104 * Q), sub=5), "head", PINK); A("crown", ell(at(392, 178, 0.0), (72 * Q, 66 * Q, 66 * Q), sub=5), "head", PINK); A("snout", ell(at(466, 276, 0.03), (56 * Q, 62 * Q, 46 * Q), sub=5), "head", PINK)
+    # the coil at the back of its head
+    a = np.linspace(-0.5, 2 * math.pi * 1.35, 36); [J(f"coil{z}", tube([np.array(at(346 - q * math.cos(t), 178 - q * math.sin(t), z * (0.058 + 0.0009 * i))) for i, (q, t) in enumerate(zip(np.linspace(27, 5, 36), a))], np.linspace(31, 10, 36) * Q, seg=26, per=2), "head", PINK, "shell") for z in (1, -1)]
+    J("nub", ell(at(506, 296, 0.09), (17 * Q, 17 * Q, 15 * Q), sub=4), "head", PINK, "shell"); J("lip", T([(430, 316, 0.105), (458, 324, 0.128), (488, 318, 0.10)], [8, 12, 9], 20), "head", PINK, "shell")
+    # crossed arms of cloth, points of the collar
+    A("armR", T([(344, 322, 0.085), (388, 372, 0.13), (442, 378, 0.145), (484, 360, 0.11)], [28, 30, 29, 25], 28), "armR"); A("armL", T([(482, 350, 0.0), (494, 374, 0.05), (464, 394, 0.10)], [26, 26, 24], 26), "armL")
+    for i, (p, q, r, d) in enumerate((((300, 256), (236, 208), 24, 0.045), ((318, 246), (274, 216), 22, 0.0), ((336, 238), (322, 216), 18, 0.05), ((300, 256), (244, 214), 22, -0.05), ((330, 270), (286, 244), 24, -0.09), ((360, 262), (346, 230), 20, -0.08))):
+        J(f"point{i}", T([(*p, d), ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, d), (*q, d)], [r, r * 0.6, 0.8], 18), "body", BLUE, "cloth")
+    # the scarves, the torn foot
+    pad(b, B, "scarfa", [(318, 290), (290, 288), (250, 296), (206, 290), (160, 262), (120, 224), (84, 208), (62, 206), (76, 226), (70, 236), (92, 246), (106, 262), (140, 290), (180, 312), (222, 322), (262, 316), (300, 318)], lambda u, v: -0.03 - 0.0006 * (330 - u) + 0.012 * np.sin(u / 36.0), BLUE, "body", thick=0.022, fields=[([(60, 204), (120, 226), (160, 264), (150, 276), (110, 244), (72, 226)], BLUELT)]); pad(b, B, "scarfb", [(320, 300), (290, 312), (250, 312), (200, 300), (150, 288), (96, 278), (50, 280), (72, 296), (68, 306), (100, 318), (120, 328), (170, 344), (220, 352), (262, 350), (280, 330), (310, 322)], lambda u, v: 0.02 - 0.0004 * (330 - u) + 0.012 * np.sin(u / 30.0 + 2), BLUE, "body", thick=0.022, fields=[([(50, 280), (150, 288), (200, 300), (190, 312), (120, 300), (72, 296)], BLUEDK)])
+    A("foot", T([(486, 524, 0.0), (440, 526, 0.0), (398, 514, 0.0)], [25, 25, 21], 26), "legL"); [J(f"rag{i}", T([(408, 514, z * 0.5), ((408 + x) / 2 - 4, (514 + y) / 2, z), (x, y, z)], [16, 12, 0.8], 16), "legL", BLUE, "cloth") for i, (x, y, z) in enumerate(((346, 494, 0.02), (366, 462, 0.0), (388, 474, 0.03), (350, 520, 0.03), (374, 540, 0.02), (356, 506, -0.03), (380, 470, -0.03)))]
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    HD = ["head", "crown", "snout"]; b.paint(lambda P: 0.45 * smoothstep(0.02, -0.14, dep(P)), BLUEDK, on=["body", "collar"]); b.paint(lambda P: 0.35 * smoothstep(0.02, -0.14, dep(P)), PINKDK, on=HD)
+    b.paint(lambda P: smoothstep(1.2, -1.2, U.apart(X(P), [(330, 122), (352, 108), (398, 136), (430, 182), (446, 238), (444, 290), (416, 288), (416, 240), (402, 192), (376, 154), (350, 134)])), GREEN, on=HD); b.paint(poly([(478, 160), (486, 206), (518, 216), (490, 224), (490, 268), (474, 230), (446, 214), (472, 206)], 0.0, 1.1), BLACK, on=HD); b.paint(lambda P: smoothstep(1.2, -1.2, U.apart(X(P), [(364, 226), (392, 262), (420, 262), (446, 284), (484, 286), (520, 300), (520, 308), (470, 302), (430, 306), (402, 306), (388, 290)])), BLACK, on=HD)
+    from mathutils import Vector
+    tree = b.skin(0.007, 4); on = lambda x, y: (lambda h: 0.0 if h is None else 0.6 - (Vector(at(x, y, 0.6)) - h).length)(tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-N))[0]); Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at
+    def line(n, pts, r, col, bone, s=1, up=0.0006, rays=None):
+        R = [tree.ray_cast(Vector(np.array(at(x, y, 0.0)) + N * 0.5 * s), Vector(-N * s))[0] for x, y in pts]; R = [np.array(p) + N * s * up for p in R if p is not None]; J(n, tube(R, [r] * len(R), seg=8, per=5), bone, col)
+    for i, L in enumerate(([(338, 370), (352, 376), (356, 368), (378, 376), (384, 368), (420, 376), (424, 368), (446, 374), (450, 366), (490, 364)], [(382, 428), (396, 434), (400, 426), (426, 434), (430, 426), (456, 430), (460, 422), (498, 424)], [(414, 480), (428, 486), (432, 478), (454, 484), (458, 476), (510, 472)], [(336, 318), (352, 312), (348, 326), (366, 322), (362, 340), (380, 340)])):
+        line(f"wrap{i}", [tuple(p) for p in sharp(L)], 0.0032, BLUEDK, "body")
+    b.build(voxel=0.007, smooth=4, band=0.0032, wband=0.036)
+    EYE = [(-1.0, -0.4), (0.0, 0.15), (0.9, 0.75), (0.95, 0.0), (0.5, -0.75), (-0.2, -0.9), (-0.8, -0.8)]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); c[np.hypot((u + 0.1) / 0.2, (v + 0.12) / 0.36) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(420, 276, 0.0), N * 0.96 - E * 0.1), (at(500, 268, 0.0), N * 0.3 + E * 0.95)][::1], (0.056, 0.048), [(-u, v) for u, v in EYE][::-1], lambda u, v: look(-u, v), "#77727F", rimwide=1.1, cut=(0.2, 0.3), shut=0.9, lw=0.22); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    accelgor(src, out)
+    accelgor(*args())
