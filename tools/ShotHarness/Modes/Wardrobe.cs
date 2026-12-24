@@ -88,6 +88,8 @@ partial class Harness
         Board("06_dyes", ClothingDatabase.Dyes.Select(d => (Named("DAWN", bare with { Top = ClothingDatabase.DyedId("striped_tee", d.Id), Bottoms = ClothingDatabase.DyedId("red_skirt", d.Id) }), d.Id)).ToList(),
             new[] { 0.5f }, 190, 330, whole.View, whole.At, 8, kits: false);
 
+        var both = new[] { ("PLAYER", "boy"), ("DAWN", "girl") };
+
         // In motion: nothing of a body comes through what covers it (the files alone)
         var outfits = new (string Look, Outfit Outfit)[]
         {
@@ -126,13 +128,14 @@ partial class Harness
             Save(board, mark + "08_faces");
         }
 
+        NewShapes(both, poses, Board, Named, whole);
+
         // The two regional shapes (plan 47 · WD7c, second sitting): each close up in both
         // makings on both players, then every row in its colours, a uniform in motion, and both as the field shows them
         var caps = ClothingDatabase.All.Where(g => g.Hat == "FlatCap").ToList();
         var shirts = ClothingDatabase.All.Where(g => g.Tie).ToList();
         if (caps.Count + shirts.Count == 0) return;
         string With(string look, string? hat, string? top) => Named(look, bare with { Hat = hat ?? "no_hat", Top = top ?? "cable_jumper", Bottoms = look == "PLAYER" ? "denim_jeans" : "navy_skirt" });
-        var both = new[] { ("PLAYER", "boy"), ("DAWN", "girl") };
         (float View, float At) hatted = grown ? (0.46f, 1.35f) : head;
         Board("09_shape_flat_cap", both.Select((p, i) => (With(p.Item1, caps[i * 2].Id, null), $"{caps[i * 2].Name}, the {p.Item2}")).ToList(),
             new[] { 0f, 0.7f, MathF.PI / 2f, 2.6f }, 300, 300, hatted.View, hatted.At, 1);
@@ -167,5 +170,68 @@ partial class Harness
                 CharacterFiles.Enabled = true;
                 Save(sheet, mark + "15_field_" + (files ? "files" : "kits"));
             }
+
+        // WD4's shapes as the field shows them: each player in one of each, at 4x
+        if (Wanted(mark + "21_field"))
+            foreach (bool files in new[] { false, true })
+            {
+                CharacterFiles.Enabled = files;
+                var worn = both.SelectMany(p => NewShapesOf().Select(g => Named(p.Item1, Dressing(p.Item1, g)))).ToList();
+                var sheet = Raylib.GenImageColor(worn.Count * 160, 4 * 232, new Color(206, 218, 232, 255));
+                for (int i = 0; i < worn.Count; i++)
+                {
+                    CharacterModels.Forget(worn[i]);
+                    for (int facing = 0; facing < 4; facing++)
+                    {
+                        var cell = CharacterSprites.Sheet(context, worn[i], facing, SpriteAnim.Idle, 1, 4);
+                        Raylib.ImageDraw(ref sheet, cell, new Rectangle(0, 0, cell.Width, cell.Height), new Rectangle(i * 160, facing * 232, cell.Width, cell.Height), Color.White);
+                        Raylib.UnloadImage(cell);
+                    }
+                    CharacterModels.Forget(worn[i]);
+                }
+                CharacterFiles.Enabled = true;
+                Save(sheet, mark + "21_field_" + (files ? "files" : "kits"));
+            }
+    }
+
+    private delegate void WardrobeBoard(string name, IReadOnlyList<(string Type, string Text)> looks, float[] round, int w, int h, float view, float at, int perRow, CharacterPose? pose = null, bool kits = true);
+
+    /// <summary>What a row of WD4's is, in a word: the shapes the boards go through, in the rows' own order.</summary>
+    private static string ShapeName(Garment g) => g.Boots ? "boots" : g.Robe ? "robe" : g.Vest ? "vest" : g.ShortCoat ? g.Hood ? "parka" : "short_coat" : g.Hood ? "hoodie" : g.Buttoned ? "buttoned_coat" : "jacket";
+
+    /// <summary>One row of each of WD4's shapes, proposed or sold.</summary>
+    private static List<Garment> NewShapesOf() => NewRows().GroupBy(ShapeName).Select(s => s.First()).ToList();
+
+    private static IEnumerable<Garment> NewRows() => ClothingDatabase.Proposed.Values.SelectMany(p => p).Concat(ClothingDatabase.All)
+        .Where(g => g.Boots || g.Robe || g.Vest || g.ShortCoat || g.Hood || g.Buttoned || g.Jacket);
+
+    /// <summary>A garment with plain things round it: no hat, no bag, the boy in trousers and the girl in a skirt.</summary>
+    private static Outfit Dressing(string look, Garment g) =>
+        (Outfit.Own with { Hat = "no_hat", Bag = "no_bag", Top = "cable_jumper", Bottoms = look == "PLAYER" ? "denim_jeans" : "navy_skirt" }).With(g.Slot, g.Id);
+
+    /// <summary>
+    /// The new shapes of plan 47 · WD4, for the user to look at before a counter sells one: each from four sides on both
+    /// players in both makings (16), what a hood meets on a back (17), boots over what they are worn with (18), every
+    /// proposed row in its colours by its counter (19) and one of each in motion (20).
+    /// </summary>
+    private static void NewShapes((string, string)[] both, (string Name, CharacterPose Pose)[] poses, WardrobeBoard board, Func<string, Outfit, string> named, (float View, float At) whole)
+    {
+        var shapes = NewShapesOf();
+        if (shapes.Count == 0) return;
+        foreach (var g in shapes)
+            board("16_shape_" + ShapeName(g), both.Select(p => (named(p.Item1, Dressing(p.Item1, g)), $"{g.Name}, the {p.Item2}")).ToList(),
+                new[] { 0f, 0.7f, MathF.PI / 2f, MathF.PI }, 270, 420, whole.View * 0.92f, whole.At, 2);
+        var hooded = NewRows().Where(g => g.Hood).GroupBy(g => g.ShortCoat).Select(s => s.First()).ToList();
+        board("17_hoods_behind", hooded.SelectMany(g => new[] { ("DAWN", "Long", "no_bag"), ("DAWN", "Ponytail", "no_bag"), ("DAWN", "Braids", "no_bag"), ("PLAYER", null, "blue_backpack") }
+                .Select(o => (named(o.Item1, Dressing(o.Item1, g) with { Hair = o.Item2, Bag = o.Item3 }), $"{g.Name}, {o.Item2 ?? "a backpack"}"))).ToList(),
+            new[] { 1.3f, MathF.PI, 3.9f }, 220, 360, whole.View, whole.At, 4);
+        var boots = NewRows().Where(g => g.Boots).Take(2).ToList();
+        board("18_boots_under", boots.SelectMany(g => new[] { ("PLAYER", "khaki_shorts", "cable_jumper"), ("DAWN", "denim_jeans", "cable_jumper"), ("DAWN", "navy_skirt", "winter_coat"), ("PLAYER", "denim_jeans", "winter_coat") }
+                .Select(o => (named(o.Item1, Dressing(o.Item1, g) with { Bottoms = o.Item2, Top = o.Item3 }), $"{g.Name}, {o.Item2}, {o.Item3}"))).ToList(),
+            new[] { 0f, 0.9f, 2.6f }, 220, 360, whole.View, whole.At, 4);
+        foreach (var (counter, rows) in ClothingDatabase.Proposed)
+            board("19_rows_" + counter, rows.Select((g, i) => (named(both[i % 2].Item1, Dressing(both[i % 2].Item1, g)), g.Name)).ToList(), new[] { 0.35f, 3.5f }, 200, 330, whole.View, whole.At, 5);
+        foreach (var (name, pose) in poses)
+            board("20_" + name, shapes.Select((g, i) => (named(both[i % 2].Item1, Dressing(both[i % 2].Item1, g)), g.Name)).ToList(), new[] { 0f, 0.9f, 2.5f }, 200, 330, whole.View, whole.At, 4, pose);
     }
 }

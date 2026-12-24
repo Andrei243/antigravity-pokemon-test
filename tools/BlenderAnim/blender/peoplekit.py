@@ -154,6 +154,21 @@ def strip(pts, halves, thick, seg=12):
     return np.array(Vs, float), F
 
 
+def flat_top(shape, top):
+    """A shape with everything over a height pressed down to it: a tube's round end made a flat rim (a boot's shaft)."""
+    Vs, F = shape
+    Vs = np.array(Vs, float)
+    Vs[:, 2] = np.minimum(Vs[:, 2], top)
+    return Vs, F
+
+
+def pocket_edge(Q, y, half, tall, width):
+    """The outline of a pocket across a hoodie's front, its sides slanting in to the top: a line `width` wide on each side of it."""
+    up = np.clip((Q[:, 1] - (y - tall)) / (2 * tall), 0, 1)
+    d = np.maximum(np.abs(Q[:, 0]) - half * (1 - 0.34 * smoothstep(0.3, 1.0, up)), np.abs(Q[:, 1] - y) - tall)
+    return inside(np.abs(d) - width, 0.002) * (Q[:, 2] > 0)
+
+
 class People:
     """A build's file being made: the kit on the build's skeleton, and the pieces' names and extras."""
 
@@ -196,6 +211,62 @@ class People:
         self.k.add("tie", strip(pts, halves, thick), P, "under", fuse=False)
         self.k.add("knot", E((0, knot_y, self.front(on, knot_y, knot) + thick), (knot, knot * 0.95, knot * 0.62), deform=boxy(3), sub=3), SHADE,
                    "under", fuse=False)
+
+    def hood(self, at, bone, wide=1.0, thick=1.0, pouch=1.0):
+        """
+        A hood lying down (plan 47 · WD4), in the collar's place: at(a) is the middle of its roll at an angle round the
+        neck from the front, where the roll is thin, to the back, where it is thick and falls into a pouch between the
+        shoulders; its edge, a cord in the accent colour, runs along the top of the roll, and the inside past it is darker.
+        """
+        n = 24
+        behind = lambda a: 0.5 - 0.5 * math.cos(a)
+        th = lambda a: (0.017 + 0.021 * behind(a) ** 1.3) * thick
+        ang = [2 * math.pi * i / n for i in range(n + 1)]
+        self.add("roll", T([at(a) for a in ang], [th(a) for a in ang], seg=14, per=2), P, bone)
+        back = at(math.pi)
+        def fall(Vb):
+            # Flat against the back, narrower at its foot
+            Vb = Vb.copy()
+            Vb[:, 0] *= 1 - 0.28 * np.clip(-Vb[:, 2], 0, 1)
+            return Vb
+        self.add("pouch", E(back + V((0, -0.05, -0.004)) * pouch, V((0.088, 0.074, 0.036)) * pouch * (wide, 1, 1), pitch=0.14, deform=fall, sub=4), P, bone)
+        # The edge stands on the roll's top, a little to its outside
+        def edge(a):
+            p = at(a); out = unit(math.sin(a), 0, math.cos(a))
+            return p + np.array(out) * th(a) * 0.45 + (0, th(a) * 0.86, 0)
+        mid = np.mean([at(a) for a in ang[:-1]], axis=0)
+        ring = np.array([edge(a) for a in ang[:-1]])
+        def within(Q):
+            # Inside the edge, seen from above, and over the roll's middle
+            az = np.arctan2(Q[:, 0] - mid[0], Q[:, 2] - mid[2]) % (2 * math.pi)
+            r = np.hypot(Q[:, 0] - mid[0], Q[:, 2] - mid[2])
+            rr = np.interp(az, ang[:-1] + [2 * math.pi], np.append(np.hypot(ring[:, 0] - mid[0], ring[:, 2] - mid[2]), math.hypot(ring[0, 0] - mid[0], ring[0, 2] - mid[2])))
+            yy = np.interp(az, ang[:-1] + [2 * math.pi], np.append(ring[:, 1], ring[0, 1]))
+            return inside(r - rr, 0.003) * (Q[:, 1] > yy - 0.03)
+        self.paint(within, SHADE)
+        self.add("edge", T([edge(a) for a in ang], [0.0085 * thick] * (n + 1), seg=8, per=2), A, bone, fuse=False)
+
+    def cords(self, on, x, high, low, r):
+        """Two cords hanging down the front of a hoodie already made, each with a knot at its end."""
+        ys = np.linspace(high, low, 5)
+        pts = [(x + 0.06 * (high - y), y, self.front(on, y, x + 0.01) + r * 0.5) for y in ys]
+        self.add("cord", T(pts, [r] * 5, seg=8, per=2), P, "under", fuse=False, mirror=True)
+        self.add("knot", E(pts[-1], (r * 1.5, r * 2.0, r * 1.5), sub=2), P, "under", fuse=False, mirror=True)
+
+    def zip(self, on, high, low, half, thick):
+        """A zip down the front of a coat already made, with a pale pull near its top."""
+        ys = np.linspace(high, low, 14)
+        self.k.add("zip", strip([(0, y, self.front(on, y, half) + thick * 0.3) for y in ys], [half] * 14, thick), P, "under", fuse=False)
+        y = high - 0.1 * (high - low)
+        self.k.add("pull", E((0, y, self.front(on, y, half) + thick * 1.1), (half * 1.1, half * 2.0, thick), sub=2), W * 0.82, "under", fuse=False)
+
+    def buttons(self, on, x, ys, r):
+        """Pairs of buttons down the front of a coat already made."""
+        for i, y in enumerate(ys):
+            Pb = self.k.surfaces[on][0]
+            near = Pb[(np.abs(Pb[:, 0] - x) < r * 1.2) & (np.abs(Pb[:, 2] - y) < r * 1.2)]
+            z = float((-near[:, 1]).max()) if len(near) else self.front(on, y, x)
+            self.k.add(f"btn{i}", E((x, y, z + r * 0.2), (r, r, r * 0.62), sub=2), P, "under", fuse=False, mirror=True)
 
     def decal(self, c, n, half, zone, up=(0, 1, 0), **kw):
         self.k.decal(B(c), B(n), half, zone, up=B(up), **kw)
