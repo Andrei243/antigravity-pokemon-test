@@ -1,199 +1,96 @@
 # Graveler sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/graveler.py -- <the export's Graveler.glb> <out.glb>
-# Geodude grown: the same grey stone, the same small scowling eyes, now a boulder on two stubby legs with four arms,
-# its face set inside a ring of squared rock teeth like a cog, its mouth gaping pink.
+# Held to the games' own 3D picture in its pixels (grotle.py's Photo): one great boulder with a face, pale grey-green: a domed
+# brow edged above with blocks that stand out like a hairline, a heavy scowl over two sharp white eyes, a stone lip over a
+# broad pink mouth; knobs of rock over its crown and back; two thick arms flung out from its shoulders to square hands of
+# three blunt fingers, two smaller ones folded before its belly with their fists nearly together, and two stub feet.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import bmesh
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, boxy, facets, eye_look, args
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, facets, boxy, srgb, inside, smoothstep, unit, on_ell, outward, sibling, args
 
-src, out = args()
-k = Kit(src, coat="shell")
+sv = sibling("staravia"); pr, g, Bird, ramp, so = sv.pr, sv.g, sv.Bird, sv.ramp, sv.so
+STONE, STONEDK, STONELT, CLEFT = "#999E8E", "#73776B", "#B9BEAC", "#595D53"
+PINK, INK, WHITE = "#DF7D78", "#23241F", "#EEF1F0"
 
-GREY, DARK, CRACK, UNDER = "#ACAAA0", "#8E8C84", "#6A6862", "#8C8E94"
-C = np.array([0.0, 0.0, 0.4])            # the boulder's middle, on the body bone
-R = np.array([0.27, 0.235, 0.25])        # its radii
-
-
-def shade(h, f):
-    """A grey a little lighter or darker (f above or below 1), still written as on screen."""
-    c = np.clip(np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) * f, 0, 255).astype(int)
-    return "#%02X%02X%02X" % tuple(c)
+M = g.Photo(10, 5, 0.0031, 250, 488)
+C, CR = np.array([0, 0.0, 0.335]), np.array([0.315, 0.29, 0.3])
 
 
-def stone(n, seed, depth, jitter=0.2):
-    """Cut rock: n planes spread round the sphere, each at a depth of its own (onix.py)."""
-    rs = np.random.RandomState(seed)
-    i = np.arange(n) + 0.5
-    ph = np.arccos(1 - 2 * i / n); th = math.pi * (1 + 5 ** 0.5) * i
-    N = np.stack([np.cos(th) * np.sin(ph), np.sin(th) * np.sin(ph), np.cos(ph)], 1) + rs.normal(size=(n, 3)) * jitter
-    N /= np.linalg.norm(N, axis=1, keepdims=True)
-    q, _ = np.linalg.qr(rs.normal(size=(3, 3)))
-    N = N @ q
-    d = depth[0] + (depth[1] - depth[0]) * rs.rand(n)
-    def f(V):
-        return V / np.maximum((V @ N.T / d[None]).max(1), 0.3)[:, None]
-    return f
+def block(p, q, w, t, up):
+    """A squared block of stone from p to q, w wide and t thick, its flat side toward up."""
+    p, q = np.array(p, float), np.array(q, float); d = unit(*(q - p)); n = np.array(up, float); n = unit(*(n - d * (n @ d))); s = np.cross(d, n)
+    V, F = ell((0, 0, 0), (w / 2, t / 2, np.linalg.norm(q - p) / 2), deform=boxy(7), sub=4); V[:, 0] *= 1 - 0.12 * V[:, 2] / np.linalg.norm(q - p)
+    return outward((V @ np.stack([s, n, d], 1).T + (p + q) / 2, F))
 
 
-def rock(shape):
-    """A stone's points made into the stone itself: their convex hull, its coplanar faces merged (onix.py)."""
-    V, _ = shape
-    bm = bmesh.new()
-    for v in V.tolist():
-        bm.verts.new(v)
-    hull = bmesh.ops.convex_hull(bm, input=bm.verts[:])
-    bmesh.ops.delete(bm, geom=list({g for g in hull["geom_interior"] + hull["geom_unused"] if isinstance(g, bmesh.types.BMVert)}), context="VERTS")
-    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(3), verts=bm.verts[:], edges=bm.edges[:])
-    bm.verts.index_update()
-    out_ = (np.array([v.co[:] for v in bm.verts]), [[v.index for v in f.verts] for f in bm.faces])
-    bm.free()
-    return out_
+def add_body(b):
+    b.add("ball", ell(C, CR, deform=facets(24, 0.9, 5, keep_front=0.35, depth=(0.88, 1.0))), STONE, "body")
+    b.add("dome", ell((0, -0.115, 0.42), (0.205, 0.19, 0.165)), STONE, "body")
+    b.add("lip", ell((0, -0.262, 0.252), (0.158, 0.056, 0.045), deform=boxy(2.6)), STONE, "body")
+    b.add("chin", ell((0, -0.215, 0.18), (0.14, 0.08, 0.055)), STONE, "body")
+    rs = np.random.RandomState(8)
+    for i, (d, r) in enumerate((((0.1, 0.0, 1), 0.075), ((-0.35, 0.05, 1), 0.08), ((0.5, 0.15, 0.9), 0.082), ((-0.1, 0.5, 0.9), 0.09), ((0.35, 0.8, 0.6), 0.085), ((-0.5, 0.7, 0.55), 0.09), ((0.0, 1, 0.25), 0.085), ((0.7, 0.7, 0.1), 0.08), ((-0.75, 0.6, -0.05), 0.085), ((0.25, 0.9, -0.3), 0.08), ((-0.3, 0.9, -0.35), 0.075), ((0.9, 0.2, -0.3), 0.07), ((-0.9, 0.15, -0.35), 0.07))):
+        p, n = on_ell(C, CR, d); b.add(f"knob{i}", ell(p - n * r * 0.28, (r, r * 0.95, r * 0.85), rot=tuple(rs.uniform(-40, 40, 3)), deform=facets(9, 0.9, 30 + i, depth=(0.78, 0.97))), STONE, "body")
 
 
-ROCKS = []              # the names of the loose rocks, drawn flat-faced
+def add_hair(b, t):
+    """The blocks round the brow, each lying along the stone from the dome's edge outward."""
+    for i, (p, q, w) in enumerate((((205, 342), (186, 306), 0.074), ((241, 335), (250, 294), 0.08), ((266, 340), (286, 311), 0.066), ((277, 356), (302, 336), 0.062), ((189, 356), (160, 330), 0.076), ((184, 378), (153, 366), 0.066), ((281, 378), (310, 368), 0.056))):
+        a, n = M.hit(t, *p); e, m = M.hit(t, *q); u = unit(*(n + m)); b.add(f"hair{i}", block(a + n * 0.004, e + m * 0.02, w, 0.052, u), STONE, "body")
 
 
-def boulder(name, at, r, seed, bone, tone=1.0, mirror=False, planes=9, rot=(0, 0, 0)):
-    k.add(name, rock(ell(at, r, rot=rot, deform=stone(planes, seed, (0.68, 0.82)), sub=3)), shade(GREY, tone), bone,
-          fuse=False, mirror=mirror, surface="shell")
-    ROCKS.append(name)
+def add_scowl(b, t):
+    for i, L in enumerate(([(240, 391), (257, 382), (283, 369)], [(226, 393), (209, 386), (184, 374)])):
+        P = [np.add(*[q * k for q, k in zip(M.hit(t, X, Y - 11), (1, 0.006))]) for X, Y in L]; b.add(f"scowl{i}", tube(P, [0.03, 0.036, 0.028]), STONE, "body")
 
 
-def on_body(d, lift=0.0):
-    """The point of the boulder's ellipsoid along direction d from its middle, lifted along d."""
-    d = unit(*d)
-    t = 1 / np.sqrt(((d / R) ** 2).sum())
-    return C + d * (t + lift)
+def add_arms(b):
+    A = [(0.17, 0.0, 0.445), (0.27, -0.02, 0.47), (0.37, -0.045, 0.425), (0.445, -0.085, 0.34), (0.48, -0.115, 0.265)]
+    b.add("arm", tube(A, [0.12, 0.105, 0.082, 0.085, 0.066]), STONE, "arm{s}", mirror=True)
+    b.add("elbow", ell((0.385, -0.05, 0.42), (0.085, 0.082, 0.078), rot=(20, 30, 0), deform=facets(9, 0.9, 71, depth=(0.8, 0.97))), STONE, "arm{s}", mirror=True)
+    b.add("fore", ell((0.452, -0.095, 0.325), (0.09, 0.086, 0.098), rot=(10, 25, 20), deform=facets(8, 0.8, 72, depth=(0.82, 0.98))), STONE, "arm{s}", mirror=True)
+    b.add("palm", ell((0.488, -0.125, 0.225), (0.074, 0.058, 0.07), rot=(0, 20, 0), deform=boxy(3.2)), STONE, "arm{s}", mirror=True)
+    for i, (p, q, w) in enumerate((((0.52, -0.13, 0.245), (0.625, -0.15, 0.225), 0.07), ((0.5, -0.135, 0.2), (0.565, -0.175, 0.1), 0.072), ((0.46, -0.14, 0.215), (0.385, -0.2, 0.135), 0.072))):
+        b.add(f"finger{i}", block(p, q, w, 0.066, (0.2, -1, 0.35)), STONE, "arm{s}", mirror=True)
+    B = [(0.235, -0.1, 0.235), (0.255, -0.215, 0.19), (0.19, -0.3, 0.16), (0.105, -0.325, 0.152)]
+    b.add("small", tube(B, [0.09, 0.085, 0.07, 0.055]), STONE, "lowArm{s}", mirror=True)
+    b.add("smallelbow", ell((0.25, -0.2, 0.19), (0.082, 0.085, 0.08), deform=facets(8, 0.9, 73, depth=(0.8, 0.97))), STONE, "lowArm{s}", mirror=True)
+    for i, (p, q, w) in enumerate((((0.105, -0.335, 0.175), (0.03, -0.35, 0.178), 0.046), ((0.105, -0.335, 0.135), (0.038, -0.35, 0.125), 0.05))):
+        b.add(f"smallfinger{i}", block(p, q, w, 0.055, (0, -1, 0.1)), STONE, "lowArm{s}", mirror=True)
+    for i, x in enumerate((0.075, 0.13, 0.185)):
+        b.add(f"toe{i}", ell((x, -0.115 + 0.25 * abs(x - 0.12), 0.038), (0.032, 0.06, 0.038), deform=boxy(3.4)), STONE, "leg{s}", mirror=True)
+    b.add("foot", ell((0.128, -0.02, 0.065), (0.092, 0.115, 0.065), deform=boxy(2.8)), STONE, "leg{s}", mirror=True)
 
 
-# The boulder: round, a little wider than tall, faceted on its back and sides, smoother where the face is
-k.add("body", ell(C, R, deform=facets(16, 1.0, 75, keep_front=0.5, depth=(0.82, 0.94))), GREY, "body")
+def add_chips(b, t):
+    """Flat chips of stone set in the skin, and the dark clefts between the great knobs."""
+    for i, (d, r) in enumerate((((0.8, -0.35, 0.45), 0.05), ((-0.8, -0.3, 0.5), 0.046), ((0.86, -0.1, -0.1), 0.052), ((-0.85, 0.1, 0.1), 0.05), ((0.55, 0.3, 1), 0.05), ((0.5, 0.95, 0.15), 0.055), ((-0.25, 1, 0.55), 0.05), ((0.1, 1, -0.05), 0.05), ((-0.6, 0.9, -0.4), 0.05))):
+        p, n = on_ell(C, CR, d); h = t.ray_cast(tuple(p + n * 0.4), tuple(-n))
+        if h[0] is not None:
+            p = np.array(h[0]); s = unit(*np.cross(n, (0.3, 0.2, 1))); b.add(f"chip{i}", block(p - s * r, p + s * r, r * 1.5, 0.05, n), STONE, "body")
 
-# The ring of squared rock teeth round the face, like a cog: fused, so the brow at its lower edge takes no loose
-# piece over the eyes. Each tooth is a short block standing proud of the stone along its own direction.
-F = unit(0, -1, 0.32)                     # the middle of the face, seen from the boulder's middle
-A = unit(1, 0, 0); Bv = np.cross(F, A)    # the face's own right and up
-for i, ang in enumerate(np.linspace(-35, 215, 9)):
-    a = math.radians(ang)
-    d = unit(*(F * math.cos(math.radians(43)) + math.sin(math.radians(43)) * (A * math.cos(a) + Bv * math.sin(a))))
-    p = on_body(d, 0.004)
-    # a block turned to the surface: its long side along the ring, its depth along d
-    along = unit(*(-A * math.sin(a) + Bv * math.cos(a)))
-    side = np.cross(d, along)
-    M = np.stack([along, side, d], axis=1)
-    V, Fc = ell((0, 0, 0), (0.046, 0.036, 0.048), deform=boxy(6.0), sub=4)
-    k.add(f"tooth{i}", (V @ M.T + p, Fc), GREY, "body")
 
-# A heavy brow over each eye, dipping to a notch in the middle: the scowl (the ring's lower edge)
-k.add("brow", ell((0.075, -0.222, 0.482), (0.085, 0.04, 0.03), rot=(-14, -16, 9), deform=facets(10, 0.5, 7)), GREY,
-      "body", mirror=True)
-# The cheeks under the eyes and round the mouth
-k.add("cheek", ell((0.105, -0.2, 0.37), (0.07, 0.045, 0.06), deform=facets(8, 0.5, 11)), GREY, "body", mirror=True)
+def tones(b):
+    b.paint(lambda P: 0.7 * smoothstep(0.32, 0.56, P[:, 2] - 0.35 * P[:, 1]), STONELT)
+    b.paint(lambda P: 0.75 * smoothstep(0.26, 0.05, P[:, 2] + 0.12 * (np.abs(P[:, 0]) > 0.36)), STONEDK)
+    b.paint(lambda P: 0.2 * smoothstep(0.08, 0.28, P[:, 1]), STONEDK)
 
-# Rocks all over its back, top and sides: loose cut stones standing off the boulder
-rs = np.random.RandomState(7)
-dirs = [(0.3, 0.6, 0.75), (-0.35, 0.55, 0.75), (0.0, 0.9, 0.4), (0.7, 0.55, 0.3), (-0.7, 0.5, 0.35),
-        (0.55, 0.8, -0.1), (-0.5, 0.85, -0.15), (0.0, 0.95, -0.3), (0.9, 0.2, -0.2), (-0.9, 0.25, -0.15),
-        (0.15, 0.4, 0.9), (-0.2, 0.25, 0.95), (0.85, 0.05, 0.4), (-0.85, 0.0, 0.45), (0.3, 0.9, 0.2), (-0.3, 0.9, 0.05)]
-for i, d in enumerate(dirs):
-    r = 0.05 + 0.025 * rs.rand()
-    boulder(f"lump{i}", on_body(d, -0.012), (r, r * 0.85, r * 0.8), 20 + i, "body", tone=0.92 + 0.12 * rs.rand(),
-            rot=tuple((rs.rand(3) * 90 - 45).tolist()))
 
-# The upper arms: craggy stone reaching out and down to great open hands of three thick fingers
-SH = np.array([0.2, -0.04, 0.48]); EL = np.array([0.38, -0.08, 0.45]); WR = np.array([0.5, -0.13, 0.34])
-k.add("arm", tube([SH, EL, WR], [0.055, 0.052, 0.046]), GREY, "arm{s}", mirror=True)
-for j, (t, r) in enumerate([(0.3, 0.06), (0.62, 0.065), (0.85, 0.058)]):
-    p = SH + (EL - SH) * min(t * 2, 1) if t < 0.5 else EL + (WR - EL) * (t - 0.5) * 2
-    boulder(f"armrock{j}", p + np.array([0.0, 0.004, 0.012]), (r, r * 0.9, r * 0.85), 50 + j, "arm{s}", mirror=True,
-            tone=0.95 + 0.04 * j, rot=(15 * j, 30 * j, 10))
-HC = np.array([0.53, -0.16, 0.29])
-k.add("palm", ell(HC, (0.07, 0.06, 0.055), rot=(0, 20, 0), deform=boxy(3.0)), GREY, "arm{s}", mirror=True)
-# three thick blocky fingers spread out and down, each a fused tube with a cut stone for its tip
-for j, (dx, dy, dz) in enumerate([(0.09, -0.06, -0.08), (0.03, -0.1, -0.11), (-0.06, -0.09, -0.06)]):
-    tip = HC + np.array([dx, dy, dz])
-    k.add(f"finger{j}", tube([HC + np.array([dx, dy, dz]) * 0.3, tip], [0.03, 0.026]), GREY, "arm{s}", mirror=True)
-    boulder(f"tip{j}", tip, (0.03, 0.03, 0.03), 60 + j, "arm{s}", mirror=True, planes=8)
+EYE = [(-1.0, -0.55), (-0.35, 0.0), (0.35, 0.52), (1.0, 0.98), (1.02, 0.0), (0.85, -0.42), (0.1, -0.72), (-0.6, -0.86)]
 
-# The lower arms: short, curling round to the front of the belly, two small fists meeting under the mouth
-LS = np.array([0.2, -0.1, 0.3]); LE = np.array([0.18, -0.22, 0.25]); LF = np.array([0.08, -0.26, 0.26])
-k.add("lowarm", tube([LS, LE, LF + np.array([0.02, 0.02, 0])], [0.045, 0.042, 0.038]), GREY, "lowArm{s}", mirror=True)
-boulder("lowrock", LE + np.array([0.01, -0.01, 0.01]), (0.045, 0.04, 0.04), 70, "lowArm{s}", mirror=True)
-boulder("lowfist", LF, (0.05, 0.042, 0.045), 72, "lowArm{s}", mirror=True, planes=10, rot=(0, 0, 20))
 
-# Short stubby legs under the boulder, on flat blocky feet
-k.add("leg", tube([(0.12, 0.0, 0.2), (0.13, -0.01, 0.1), (0.13, -0.02, 0.08)], [0.085, 0.08, 0.072]), GREY,
-      "leg{s}", mirror=True)
-k.add("foot", ell((0.135, -0.04, 0.05), (0.09, 0.1, 0.045), deform=boxy(3.0)), GREY, "leg{s}", mirror=True)
-for j, x in enumerate((0.1, 0.17)):
-    boulder(f"toe{j}", (x, -0.12, 0.045), (0.028, 0.03, 0.026), 80 + j, "leg{s}", mirror=True, planes=12)
+def graveler(src, out):
+    k = Kit(src, coat="scales"); b = Bird(k)
+    add_body(b); t = b.skin(0.0095, 3); add_hair(b, t); add_scowl(b, t); t = b.skin(0.0095, 3); add_chips(b, t); add_arms(b); tones(b)
+    lay = sv.Bust(b, M, t, 0.0, edge=0.004)
+    lay([(233, 402), (254, 401), (278, 395), (268, 409), (248, 419), (233, 421)], CLEFT); lay([(233, 405), (253, 404), (271, 399), (262, 409), (246, 415), (233, 417)], PINK)
+    b.build(voxel=0.0095, smooth=1, band=0.006, wband=0.04)
+    P, F, W = k.surfaces[k.name]; tree = BVHTree.FromPolygons(P.tolist(), F); p, n = M.hit(tree, 258, 388)
+    sv.lay_eyes(b, tree, p, unit(*(n * 0.6 + (0.15, -0.6, 0.0))), (0.056, 0.039), EYE, [(None, WHITE, None), (so.oval(0.15, 0.42, (-0.2, -0.22), n=14), INK, None)], INK, brow=(-0.05, 0.6), line=0.34, fine=0.014, rim=1.14, base=0.006, head="body")
+    k.export(out)
 
-# The underside darker, bluish, where the boulder curves in under itself
-k.paint(lambda P: smoothstep(0.27, 0.19, P[:, 2]) * inside(np.linalg.norm(P[:, :2] - [0, 0], axis=1) - 0.3, 0.01),
-        UNDER, on=["body", "cheek"])
 
-# Cracks in the stone, as on Geodude: thin dark lines over the top, sides and back
-def cracks(P):
-    m = np.zeros(len(P))
-    Q = P - C; Q /= np.linalg.norm(Q, axis=1, keepdims=True)
-    lines = [((0.15, 0.05, 0.6), (0.2, 0.12, 0.55), (0.24, 0.18, 0.47)),
-             ((-0.16, 0.06, 0.6), (-0.22, 0.12, 0.52)),
-             ((0.05, 0.2, 0.6), (0.1, 0.25, 0.48), (0.12, 0.24, 0.36)),
-             ((-0.08, 0.22, 0.58), (-0.04, 0.26, 0.42)),
-             ((0.25, -0.05, 0.3), (0.26, 0.05, 0.24)),
-             ((-0.25, -0.03, 0.33), (-0.26, 0.08, 0.27))]
-    for pts in lines:
-        pts = np.array(pts) - C
-        pts /= np.linalg.norm(pts, axis=1, keepdims=True)
-        for a, b in zip(pts[:-1], pts[1:]):
-            ab = b - a
-            t = np.clip(((Q - a) @ ab) / (ab @ ab), 0, 1)
-            d = np.linalg.norm(Q - (a + t[:, None] * ab), axis=1) * 0.25
-            m = np.maximum(m, inside(d - 0.004, 0.003))
-    return m
-k.paint(cracks, CRACK, on=["body"])
-# The shadow under the brow, darker
-k.paint(lambda P: inside(np.abs(P[:, 2] - 0.455) - 0.012, 0.01) * smoothstep(-0.17, -0.21, P[:, 1]) *
-        inside(np.abs(P[:, 0]) - 0.16), DARK, on=["body", "brow"])
-
-# The mouth: a wide hollow gaping open under the eyes, pink within, its corners drawn down a little
-def gape(V):
-    V = V.copy()
-    V[:, 2] -= 0.25 * V[:, 0] ** 2
-    return V
-k.add("mouth", ell((0, -0.245, 0.36), (0.085, 0.06, 0.03), rot=(-12, 0, 0), deform=gape), "#E07A86", "body",
-      carve=True)
-
-# Small angry eyes under the brow: Geodude's, white, a dark iris to the inside, the lid slanting down to the middle
-SCLERA, IRIS, PUPIL, LID, INK = srgb("#F4F2EC"), srgb("#4A3426"), srgb("#120E0C"), srgb(GREY), srgb("#2A2824")
-def eye(u, v):
-    c = np.tile(SCLERA, (len(u), 1))
-    c[((u + 0.2) / 0.42) ** 2 + ((v + 0.05) / 0.85) ** 2 < 1] = IRIS
-    c[((u + 0.22) / 0.24) ** 2 + ((v + 0.05) / 0.5) ** 2 < 1] = PUPIL
-    c[((u + 0.05) / 0.13) ** 2 + ((v - 0.22) / 0.16) ** 2 < 1] = (1, 1, 1)
-    c[u * u + v * v > 0.84] = INK
-    edge = 0.25 + 0.45 * u
-    c[v > edge + 0.12] = LID
-    c[np.abs(v - edge) <= 0.12] = INK
-    return c
-de = unit(0.4, -0.91, 0.08)
-E = np.array([0.072, -0.215, 0.438])
-def eyes(state):
-    k.decal(E, de, (0.036, 0.026), eye_look(state, eye, LID, INK), eps=0.006, rings=20, segs=56, mirror=True)
-
-# The rocks' faces are drawn flat: the loose pieces come after the fused body in its faces, in the order they were
-# added, and this build lays no patch
-loose = [(p["name"], len(p["F"])) for p in k.parts if not p["fuse"] and not p["carve"]]
-body = k.build(voxel=0.008, smooth=1)
-me = body.data
-smooth = np.ones(len(me.polygons), bool)
-end = len(me.polygons)
-for name, count in reversed(loose):
-    if any(name.startswith(r) for r in ROCKS):
-        smooth[end - count:end] = False
-    end -= count
-me.polygons.foreach_set("use_smooth", smooth.tolist())
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    graveler(*args())

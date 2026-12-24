@@ -1,151 +1,84 @@
 # Noctowl sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/noctowl.py -- <the export's Noctowl.glb> <out.glb>
-# Hoothoot grown: the same brown and cream, the red eyes with black pupils of the same make and the pale beak, but a
-# tall owl standing on two cream legs, its front marked with two rows of dark arrowheads, darker wings folded like a
-# cloak and a fan of a tail behind; on the head a cream band whose lower edge slants down over the eyes to a point of
-# brown between them, rising at the sides into two great flat crests jagged at their tops like horns.
+# Held to the games' own 3D picture in its pixels (grotle.py's Photo): a great round head set on an egg of a body, and over
+# the face one pale board of a brow, bent in a V down to the beak and standing up at each side in a broad horn of three
+# points, with a spike in its middle; under it two huge ringed eyes, black, white and red, each in a pale disc, half hidden by
+# the scowl; two rows of dark triangles on a rosy breast, dark wings folded on the flanks with one long feather drawn on
+# them, a dark fan of a tail swept to +X, and broad cream feet with rosy claws.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, unit, eye_look, polygon, boxy, args
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, outward, sibling, args
 
-src, out = args()
-k = Kit(src, coat="fur")
+sv = sibling("staravia"); pr, g, Bird, ramp, so = sv.pr, sv.g, sv.Bird, sv.ramp, sv.so
+cutout = sibling("totemsight").cutout
+BROWN, BROWNDK, ROSE = "#A9755A", "#875842", "#BE8468"
+DARK, DARKDK, DARKLT, INK = "#4E2E22", "#341D15", "#63402F", "#2A1F20"
+CREAM, CREAMDK, CREAMLT = "#E6C892", "#BE9F6C", "#F2DBA8"
+PINK, PINKDK = "#EBBBAA", "#C98F80"
 
-BROWN, WING, DARK, CREAM, PALE = "#B07F68", "#7A4B36", "#2E2226", "#E8D2A0", "#EAD9B2"
-BEAK, FOOT, CLAW = "#E6B4AA", "#EBD3A0", "#F2D2D0"
-H = np.array([0, -0.025, 0.775])          # the head's centre
-HR = np.array([0.15, 0.135, 0.14])
-
-
-def in_poly(x, y, pts):
-    pts = np.array(pts, float)
-    res = np.zeros(len(x), bool)
-    for (x1, y1), (x2, y2) in zip(pts, np.roll(pts, -1, axis=0)):
-        res ^= ((y1 > y) != (y2 > y)) & (x < (x2 - x1) * (y - y1) / (y2 - y1 + 1e-12) + x1)
-    return res
-
-
-def poly_mask(x, y, pts, edge=0.0035):
-    """A polygon painted with a soft edge: the signed distance to its outline (negative inside), eased."""
-    pts = np.array(pts, float)
-    d = np.full(len(x), 9.0)
-    for (x1, y1), (x2, y2) in zip(pts, np.roll(pts, -1, axis=0)):
-        ex, ey = x2 - x1, y2 - y1
-        t = np.clip(((x - x1) * ex + (y - y1) * ey) / (ex * ex + ey * ey + 1e-12), 0, 1)
-        d = np.minimum(d, np.hypot(x - x1 - t * ex, y - y1 - t * ey))
-    return inside(np.where(in_poly(x, y, pts), -d, d), edge)
+Q, GROUND = 0.00215, 470
+MH = g.Photo(6, 3, Q, 222, GROUND)                                   # the head looks almost straight out of the picture
+H, HR = np.array([0, -0.02, 0.663]), np.array([0.2, 0.187, 0.168])
+BODY = [(0.09, 0.02, 0.05, 0.05), (0.112, 0.02, 0.125, 0.125), (0.17, 0.018, 0.163, 0.163), (0.26, 0.012, 0.184, 0.184), (0.36, 0.004, 0.186, 0.182), (0.45, -0.004, 0.172, 0.167), (0.53, -0.012, 0.15, 0.145), (0.6, -0.016, 0.1, 0.1), (0.63, -0.016, 0.03, 0.03)]
+WINGA = [(-0.17, 0.36), (-0.165, 0.44), (-0.125, 0.505), (-0.05, 0.53), (0.03, 0.495), (0.1, 0.41), (0.155, 0.3), (0.175, 0.19), (0.165, 0.115)]
+WINGB = [(-0.17, 0.36), (-0.155, 0.28), (-0.1, 0.19), (-0.02, 0.115), (0.05, 0.078), (0.11, 0.07), (0.165, 0.115)]
+QUILL = [(0.0, 0.345), (0.07, 0.385), (0.14, 0.31), (0.165, 0.2), (0.15, 0.12), (0.08, 0.082)]
 
 
-def mirrored(half):
-    return half + [(-a, z) for a, z in half[::-1][1:-1]]
+def side(u, v, l):
+    u, v = np.asarray(u, float), np.asarray(v, float)
+    return np.stack([0.178 - 1.0 * np.maximum(u - 0.02, 0) ** 1.8 - 1.0 * np.maximum(-u - 0.02, 0) ** 1.7 - 0.9 * np.maximum(v - 0.36, 0) ** 1.8 - 0.55 * np.maximum(0.3 - v, 0) ** 1.8 + np.asarray(l), u, v], -1)
 
 
-# A tall egg of a body under a big round head
-k.add("body", ell((0, 0.01, 0.38), (0.185, 0.17, 0.27)), BROWN, "body")
-k.add("chest", ell((0, -0.03, 0.59), (0.15, 0.135, 0.11)), BROWN, "body")
-k.add("head", ell(H, HR), BROWN, "head")
-# the face a little flatter, so the eyes and their pale rings lie on it without wrapping round
-k.add("face", ell((0, -0.07, 0.76), (0.135, 0.1, 0.115)), BROWN, "head")
+def add_body(b):
+    b.add("body", pr.barrel(BODY), BROWN, "body")
+    b.add("head", ell(H, HR), BROWN, "head")
+    b.add("thigh", ell((0.068, -0.01, 0.13), (0.055, 0.06, 0.045)), BROWNDK, "leg{s}", mirror=True)
+    b.paint(lambda P: 0.75 * smoothstep(0.03, -0.12, P[:, 1]) * smoothstep(0.2, 0.42, P[:, 2]) * (P[:, 2] < 0.52), ROSE)
+    b.paint(lambda P: 0.55 * smoothstep(0.24, 0.12, P[:, 2]), BROWNDK)
+    b.paint(lambda P: 0.55 * inside(np.abs(P[:, 2] - 0.505 + 0.1 * P[:, 1]) - 0.008, 0.012), BROWNDK)
+    b.paint(lambda P: 0.6 * smoothstep(0.0, 0.14, P[:, 1]), BROWNDK, on=["body", "head"])
+    # two rows of dark points on the breast, one in the middle and one each side
+    for z, h, T in ((0.388, 0.118, (0, 35, 70)), (0.236, 0.088, (0, 36, 70))):
+        for a in T:
+            w = 14 if a < 60 else 9; O = [((a - w) * 0.0031, z), ((a + w) * 0.0031, z + 0.004), ((a + (2 if a else 0)) * 0.0031, z - h)]
+            b.paint(lambda P, O=O: inside(g.signed(np.stack([np.degrees(np.arctan2(np.abs(P[:, 0]), 0.01 - P[:, 1])) * 0.0031 * (np.sign(P[:, 0]) if O[0][0] < 0 else 1), P[:, 2]], 1), O), 0.004) * (P[:, 1] < 0.02), INK)
+    # the pale disc round each eye
+    def disc(P):
+        x, z = np.abs(P[:, 0]), P[:, 2]; return inside(np.hypot((x - 0.079) / 0.08, (z - 0.642) / 0.08) - 1, 0.05) * (P[:, 1] < -0.06)
+    b.paint(disc, CREAMDK); b.paint(lambda P: disc(P) * smoothstep(0.57, 0.6, P[:, 2]) * 0.8, CREAM)
 
-# The crests: from each side of the crown a broad flat plate rising and leaning out, its top cut into three points,
-# fused into the head so that it grows out of the cream band
-def flared(V):
-    V = boxy(4)(V)
-    t = np.clip((V[:, 2] + 1) / 2, 0, 1)                 # 0 at the root, 1 at the top
-    V[:, 0] *= 0.8 + 0.3 * t                             # a little wider toward the top
-    return V
-CT = np.radians(16)                                      # how far each crest leans out
-cu = np.array([math.sin(CT), 0.04, math.cos(CT)]); cx = np.array([math.cos(CT), 0, -math.sin(CT)])
-CB = np.array([0.135, -0.04, 0.9])                       # the middle of a crest's plate
-k.add("crest", ell(CB, (0.08, 0.024, 0.075), rot=(-3, 16, 0), deform=flared), CREAM, "head", mirror=True)
-k.add("crest_root", ell((0.095, -0.05, 0.85), (0.07, 0.045, 0.05), rot=(0, 26, 0)), CREAM, "head", mirror=True)
-# its top cut into three points, the outer one the tallest
-for j, (off, h) in enumerate(((-0.048, 0.03), (0.0, 0.025), (0.052, 0.045))):
-    b0 = CB + cx * off + cu * 0.055
-    tip = b0 + cu * (0.035 + h) + cx * off * 0.25
-    k.add(f"crestpt{j}", blade([b0, tip], [0.042, 0.004], (0, 1, 0), 0.55), CREAM, "head", mirror=True)
 
-# The cream band across the brow, measured round the head's upright axis (a in radians from the front, z): its lower
-# edge slanting down toward the middle over the eyes, notched there by a point of brown rising into it
-AX = H[1]
-BAND = mirrored([(0.0, 0.93), (0.5, 0.95), (0.95, 0.95), (1.3, 0.92), (1.3, 0.82), (0.95, 0.825), (0.6, 0.805),
-                 (0.3, 0.78), (0.17, 0.772), (0.0, 0.885)])
-def band(P):
-    a = np.arctan2(P[:, 0], -(P[:, 1] - AX))
-    R = 0.15
-    return poly_mask(a * R, P[:, 2], [(p * R, z) for p, z in BAND]) * (P[:, 2] > 0.72)
-k.paint(band, CREAM, on=["head", "face", "crest"])
-# and the brown below it crisp, the crests' roots kept off the face and the point between the eyes
-def under_band(P):
-    a = np.arctan2(P[:, 0], -(P[:, 1] - AX))
-    return (1 - band(P)) * (P[:, 2] > 0.72) * (P[:, 2] < 0.9) * (np.abs(a) < 1.25)
-k.paint(under_band, BROWN, on=["head", "face", "crest_root"])
+def add_brow(b):
+    """The brow: one bent board clear of the skull, its two horns leaning back and out."""
+    R = [(221, 184), (240, 178), (268, 169), (333, 150), (339, 118), (345, 88), (347, 54), (334, 66), (323, 28), (304, 58), (294, 39), (286, 78), (281, 108), (277, 131), (237, 146), (232, 124), (227, 104)]
+    O = [((X - 221) * Q, (GROUND - Y) * Q + 0.01) for X, Y in R]; O[-1] = (0.0, O[-1][1])
+    def at(u, v, l):
+        u, v = np.asarray(u, float), np.asarray(v, float); y = -0.236 + 1.75 * u ** 2 + 0.3 * np.maximum(v - 0.73, 0) + 0.12 * np.maximum(0.66 - v, 0); n = np.stack([3.0 * u, -np.ones_like(u), 0.25 * np.ones_like(u)], -1); n /= np.linalg.norm(n, axis=1, keepdims=True)
+        return np.stack([u, y, v], -1) + n * np.broadcast_to(np.asarray(l, float), u.shape)[:, None]
+    V, F = cutout(at, O + [(-x, z) for x, z in O[-2:0:-1]], 0.016, 0.034, 0.05)
+    b.add("brow", (V, F), None, "head", tint=ramp(V[:, 2] - 0.35 * np.abs(V[:, 0]), [(0.52, CREAMDK), (0.6, CREAM), (0.7, CREAMLT), (0.85, CREAM)]), fuse=False, surface="shell")
+    b.add("beak", outward(tube([(0, -0.19, 0.628), (0, -0.222, 0.606), (0, -0.232, 0.57), (0, -0.219, 0.538)], [0.026, 0.0305, 0.025, 0.006], seg=18)), PINK, "head", fuse=False, surface="shell")
+    b.add("lowbeak", outward(tube([(0, -0.18, 0.575), (0, -0.206, 0.553), (0, -0.212, 0.535)], [0.024, 0.021, 0.009], seg=14)), PINKDK, "head", fuse=False, surface="shell")
 
-# The two rows of dark arrowheads on the front, pointing down
-TRI = polygon([(-1, 0.6), (1, 0.6), (0, -1.0)])
-for z, xs in ((0.52, (0.0, 0.09)), (0.37, (0.0, 0.095))):
-    for x in xs:
-        n = unit(x / 0.185 * 0.9, -1, 0.1)
-        k.decal((x, -0.12, z), n, (0.048, 0.055), DARK, outline=TRI, eps=0.003, rings=8, segs=36, mirror=x > 0)
 
-# The wings, darker, folded down the sides like a cloak and past the tail at their tips; a feather line on each
-k.add("wing", ell((0.16, 0.035, 0.42), (0.055, 0.15, 0.25), rot=(18, -6, 0)), WING, "wing{s}", fuse=False, mirror=True)
-k.add("wingtip", ell((0.115, 0.17, 0.25), (0.04, 0.09, 0.13), rot=(40, -6, 0)), WING, "wing{s}", fuse=False,
-      mirror=True)
-k.add("feather", tube([(0.207, -0.01, 0.53), (0.21, 0.025, 0.41), (0.19, 0.09, 0.3)], [0.005, 0.005, 0.004]),
-      "#5E3828", "wing{s}", fuse=False, mirror=True)
+def noctowl(src, out):
+    k = Kit(src, coat="fur"); b = Bird(k)
+    add_body(b); add_brow(b)
+    sv.wing_pad(b, side, WINGA, WINGB, [(0, DARKDK), (0.5, DARK), (1, DARKLT)], [(QUILL, [(0, INK), (1, INK)]), ([(0.075 + (u - 0.075) * 0.86, 0.24 + (v - 0.24) * 0.93) for u, v in QUILL], [(0.08, DARKDK), (0.36, DARK)])], h=0.05)
+    sv.feet(b, (0.082, -0.045), (0.07, -0.005, 0.13), 0.0235, 0.118, 8, spreads=(-40, 0, 42), colour=CREAM, dark=CREAMDK, claw=PINK)
+    st = [(0, DARKDK), (0.5, DARK), (1, DARKDK)]
+    sv.add_tail(b, (0.02, 0.1, 0.19), (0.45, 0.8, -0.3), [(0.35, 0.29, 0.05, st, 0.0), (0.05, 0.31, 0.054, st, 0.01), (-0.28, 0.3, 0.052, st, 0.02)])
+    b.build(voxel=0.0078, smooth=4, band=0.005, wband=0.03)
+    sv.ease_wings(k, 0.45)
+    P, F, _ = k.surfaces[k.name]; tree = BVHTree.FromPolygons(P.tolist(), F); p, n = MH.hit(tree, 259, 178)
+    cut = lambda O: so.clip(O, 0.56, 0.3); c = (0.0, 0.2)
+    sv.lay_eyes(b, tree, p, unit(*(n + (0, -0.25, 0))), (0.066, 0.062), cut(so.oval(1, 1, c, n=48)), [(None, "#17110F", None), (cut(so.oval(0.74, 0.76, c, n=36)), "#EEF0F2", None), (cut(so.oval(0.47, 0.5, c, n=30)), "#DE2A36", None), (cut(so.oval(0.2, 0.23, c, n=18)), "#17110F", None), (so.oval(0.09, 0.1, (-0.16, 0.24), n=10), "#FFFFFF", None)],
+                "#17110F", brow=(0.12, 0.45), line=0.24, fine=0.028, rim=1.01, base=0.006)
+    k.export(out)
 
-# The tail: a fan of dark feathers sloping back and down behind the legs
-for i, (side, length) in enumerate(((0.0, 0.3), (0.045, 0.27), (-0.045, 0.27))):
-    d = unit(side * 2.0, 1, -0.75)
-    base = np.array([side * 0.5, 0.11, 0.3])
-    k.add(f"tail{i}", blade([base, base + d * length * 0.55, base + d * length], [0.06, 0.07, 0.015], (0, 0.6, 0.8),
-                            0.3), WING, "tail", fuse=False)
 
-# The beak: small, pale and hooked, pointing down between the eyes
-k.add("beak", tube([(0, -0.14, 0.77), (0, -0.175, 0.75), (0, -0.183, 0.715), (0, -0.172, 0.69)],
-                   [0.024, 0.02, 0.012, 0.003]), BEAK, "head", fuse=False, surface="shell")
-
-# Two cream legs under the body, three long toes forward and one back, pale pink claws
-for s, side in ((1, "R"), (-1, "L")):
-    x = 0.065 * s
-    k.add(f"leg{side}", tube([(x, -0.02, 0.27), (x * 1.05, -0.025, 0.13), (x * 1.1, -0.03, 0.04)], [0.038, 0.032, 0.026]),
-          FOOT, f"leg{side}", fuse=False, surface="fur")
-    base = np.array([x * 1.1, -0.035, 0.03])
-    for j, ang in enumerate((-35, 0, 35, 180)):
-        rr = math.radians(ang + 8 * s)
-        d = np.array([math.sin(rr), -math.cos(rr), 0])
-        tip = base + d * (0.075 if ang != 180 else 0.04) + np.array([0, 0, -0.012])
-        k.add(f"toe{side}{j}", tube([base, (base + tip) / 2 + np.array([0, 0, 0.005]), tip], [0.016, 0.014, 0.012]),
-              FOOT, f"leg{side}", fuse=False, surface="shell")
-        k.add(f"claw{side}{j}", tube([tip, tip + (d + np.array([0, 0, -0.6])) * 0.03], [0.01, 0.0015]), CLAW,
-              f"leg{side}", fuse=False, surface="shell")
-
-# The pale rings round the eyes (on the fused face, under the eyes)
-de = unit(0.42, -0.9, -0.02)
-E = H + np.array([0, 0, -0.025]) + de * 0.142
-k.decal(E, de, (0.05, 0.042), PALE, eps=0.003, rings=12, segs=48, mirror=True)
-
-# The eyes: Hoothoot's red eyes with black pupils, rimmed in black with a white ring; the band's cream edge cuts their
-# tops, slanting down toward the beak in a scowl
-CRED, CBLK, CWHT, LID, CC = srgb("#E03C3C"), srgb("#141214"), srgb("#FFFFFF"), srgb(PALE), srgb(CREAM)
-def eye(u, v):
-    r = np.sqrt((u / 1.0) ** 2 + (v / 0.9) ** 2)
-    c = np.tile(CBLK, (len(u), 1))
-    c[r < 0.84] = CWHT
-    c[r < 0.62] = CRED
-    c[r < 0.3] = CBLK
-    return c
-def browed(look):
-    def f(u, v):
-        c = look(u, v)
-        c[v > 0.35 + 0.4 * u] = CC
-        return c
-    return f
-def eyes(state):
-    k.decal(E, de, (0.036, 0.032), browed(eye_look(state, eye, LID, CBLK)), eps=0.006, rings=20, segs=56, mirror=True)
-
-k.build(voxel=0.007)
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    noctowl(*args())
