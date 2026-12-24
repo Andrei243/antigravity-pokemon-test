@@ -32,7 +32,12 @@ partial class Harness
         game.TrainersLookOnArrival = false;
         Console.WriteLine($"bicycle: {PlayerIdentity.Character} is {(CharacterModels.Get(PlayerIdentity.Character, game.RenderContext.Shaders).File != null ? "drawn from a file" : "sculpted by the kit")}");
 
-        void Close(string name, int reach = 120) => ShotCrop(name + "_close", 960 - reach, 520 - reach, reach * 2, reach * 2, 3);
+        // The player and a little round them, wherever the picture has them (a cave's camera and a room's stand elsewhere)
+        void Close(string name, int reach = 120)
+        {
+            var at = game.World.PlayerOnPicture * new Vector2(1920f, 1080f);
+            ShotCrop(name + "_close", Math.Clamp((int)at.X - reach, 0, 1920 - 2 * reach), Math.Clamp((int)at.Y - 20 - reach, 0, 1080 - 2 * reach), reach * 2, reach * 2, 3);
+        }
         void Tell(string name) => Console.WriteLine($"  {name}: {me.Mode} on the {me.Bike}{(me.FastGear ? ", top gear" : "")} at {me.GridX},{me.GridY} of {game.Map.Name}, facing {me.Facing}, hop {me.HopProgress:0.00}, height {me.HeightOn(game.Map):0.0}");
         void Both(string name) { Tell(name); Shot(name); Close(name); }
         void On(string map, int x, int y, Direction facing, BikeKind bike = BikeKind.Bicycle, bool fast = false)
@@ -110,6 +115,8 @@ partial class Harness
             {
                 On("Sinnoh", grass.X, grass.Y, Direction.Right);
                 Both("bk19_tall_grass");
+                On("Sinnoh", grass.X, grass.Y, Direction.Down);
+                Both("bk19b_tall_grass_down");
             }
             engine.Settings.TimeOfDay = TimeOfDay.Night;
             engine.ApplySettings(window: false);
@@ -173,6 +180,11 @@ partial class Harness
             // Under Route 205's footbridge, whose deck is two tiles over the grass
             On("Sinnoh", 205, 618, Direction.Right);
             Ride("bk22_under_the_bridge", Direction.Right, 4, shots: 4, every: 5);
+            foreach (var (bx, way, n) in new[] { (207, Direction.Down, "a"), (207, Direction.Up, "b"), (205, Direction.Down, "c"), (205, Direction.Up, "d") })
+            {
+                On("Sinnoh", bx, 618, way);
+                Both($"bk22{n}_under_{bx}_{way}");
+            }
             // Over it
             On("Sinnoh", 207, 613, Direction.Down);
             Ride("bk23_over_the_bridge", Direction.Down, 22, shots: 2);
@@ -183,6 +195,31 @@ partial class Harness
             // A ramp jumped in top gear, wherever one with room before and past it is
             Jump("bk26_before_a_ramp", "bk27_ramp", MapDatabase.MapNames.Select(MapDatabase.Get).Where(m => m.Name != "Sinnoh"),
                 (m, x, y) => m.BehaviourAt(x, y) == TileBehavior.BikeRampEast && m.IsWalkable(x - 1, y) && m.IsWalkable(x - 2, y) && m.IsWalkable(x + 3, y), BikeKind.Bicycle);
+            // A ledge hopped down, seen from the front
+            if (Find(sinnoh, "route_201", (x, y) => sinnoh.BehaviourAt(x, y) == TileBehavior.LedgeSouth && sinnoh.IsWalkable(x, y - 1) && sinnoh.IsWalkable(x, y + 1)) is { } ledge)
+            {
+                On("Sinnoh", ledge.X, ledge.Y - 1, Direction.Down);
+                game.Steering = (Direction.Down, false);
+                for (int f = 0, shot = 0; f < 60 && shot < 3; f++)
+                {
+                    Frames(1);
+                    if (me.HopProgress > 0.1f + shot * 0.36f) Both($"bk27b_ledge_{shot++}");
+                }
+                game.Steering = null;
+                Frames(20);
+            }
+            else Console.WriteLine("  !! no ledge on Route 201");
+            // The Bicycle got on from the bag, as a player does, and off again
+            At("Sinnoh", 116, 888, Direction.Right);
+            game.Player.SetMode(TravelMode.OnFoot);
+            var item = ItemDatabase.Get("Bicycle")!;
+            game.Bag.AddItem(item, 1);
+            game.UseFieldItem(item);
+            Frames(6);
+            Both("bk29c_got_on");
+            game.UseFieldItem(item);
+            Frames(6);
+            Both("bk29d_got_off");
             // A puddle mirrors the rider, and water beside them
             foreach (string area in new[] { "route_212", "route_213", "pastoria_city", "route_212_south", "route_212_north" })
                 if (Find(sinnoh, area, (x, y) => sinnoh.BehaviourAt(x, y) is TileBehavior.Puddle or TileBehavior.StillPuddle && sinnoh.BehaviourAt(x, y + 1) is TileBehavior.Puddle or TileBehavior.StillPuddle && sinnoh.IsWalkable(x, y)) is { } p)
@@ -239,7 +276,27 @@ partial class Harness
                 Ride($"{prefix}{i + 4}_ridden_{ways[i]}", ways[i], 14, shots: 2);
             }
         }
-        if (Part("kalos")) Grown("bk4", RegionDatabase.Kalos, "aquacorde_town");
+        if (Part("kalos"))
+        {
+            Grown("bk4", RegionDatabase.Kalos, "aquacorde_town");
+            // Past the live twelve: the impostor of rider and bicycle; and the girl
+            FieldRigChoice.LiveCap = 0;
+            foreach (var way in ways)
+            {
+                On(game.Map.Name, me.GridX, me.GridY, way, BikeKind.Mach);
+                Both($"bk48_impostor_{way}");
+            }
+            FieldRigChoice.LiveCap = null;
+            PlayerIdentity.Set(PlayerIdentity.Name, PlayerLook.Girl);
+            foreach (var way in new[] { Direction.Right, Direction.Down })
+            {
+                On(game.Map.Name, me.GridX, me.GridY, way, BikeKind.Acro);
+                Both($"bk49_girl_{way}");
+            }
+            On(game.Map.Name, me.GridX, me.GridY, Direction.Right, BikeKind.Mach);
+            Ride("bk49_girl_mach", Direction.Right, 10);
+            PlayerIdentity.Set(PlayerIdentity.Name, PlayerLook.Boy);
+        }
         if (Part("alola")) Grown("bk5", RegionDatabase.Alola, "konikoni_city");
     }
 }
