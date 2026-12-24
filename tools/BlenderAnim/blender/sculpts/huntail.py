@@ -1,178 +1,56 @@
-# Huntail sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Huntail (No. 367) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/huntail.py -- <the export's Huntail.glb> <out.glb>
-#
-# From the references: a long sky-blue eel in an S, its big round head low in front and its tail rising behind; the
-# head's mouth gapes wide, pink inside with a paler tongue, white fangs (two big ones at the upper corners, two small
-# between them, two below); round white eyes ringed black with a black pupil high on the head's sides; white spots
-# ringed orange on the face and down both sides of the body; a big orange fan with ribs standing up behind the head;
-# round orange lobes along the back and under the body, two orange fins under the jaw; and the tail ending in a lure
-# like a little blue fish: a pointed snout, a white spot ringed orange, two fins forked where it joins the tail.
-# The body is laid as dratini.py's (its Line, by sibling): one smooth line through the chain of joints, a tube a
-# stretch on its own bone. The skeleton: body (0.04, 0.34, 0.264) with the tail on the same joint, seg1 (0.06, 0.24,
-# 0.144), seg2 (0, 0.08, 0.204), seg3 (-0.04, -0.06, 0.144), head (0, -0.14, 0.104).
+# From its two pictures: a mouth from the bottom of the sea with a lure for a tail. A jaw that hangs open to its throat with
+# six fangs in it, a crest like an open fan, orange frills down a body that winds back on itself, and at the far end a
+# false little fish. In the picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, unit, eye_look, args, outward, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-BLUE, ORANGE, ORANGE2, WHITE = "#58AEE6", "#F29A40", "#E2832C", "#F8F8F4"
-MOUTH, TONGUE, INK, RIB = "#C8566A", "#EE98A2", "#141418", "#B8662A"
-
-dr = sibling("dratini")
-
-# The line, tail's end first, through the joints to the head
-LINE = [(0.03, 0.43, 0.36), (0.045, 0.395, 0.31), (0.04, 0.34, 0.264), (0.058, 0.29, 0.19), (0.06, 0.24, 0.144),
-        (0.035, 0.16, 0.168), (0.0, 0.08, 0.204), (-0.026, 0.01, 0.186), (-0.04, -0.06, 0.15), (0.0, -0.14, 0.13)]
-RADS = [0.021, 0.026, 0.031, 0.035, 0.039, 0.042, 0.045, 0.048, 0.052, 0.058]
-BONES = ["tail", "tail", "body", "body", "seg1", "seg1", "seg2", "seg2", "seg3"]
-
-SC = np.array([0.0, -0.21, 0.168])          # the skull (the head above the gape)
-SR = np.array([0.088, 0.105, 0.066])
-JC = np.array([0.0, -0.222, 0.056])         # the lower jaw
-JR = np.array([0.08, 0.098, 0.038])
-
-
-def on(c, r, d):
-    d = unit(*d)
-    return c + d * r, d
-
-
-def ring_spot(rim=0.68):
-    W, O = srgb(WHITE), srgb(ORANGE)
-    def look(u, v):
-        c = np.tile(W, (len(u), 1))
-        c[u * u + v * v > rim * rim] = O
-        return c
-    return look
-
-
-def fang(root, tip, w):
-    root, tip = np.array(root, float), np.array(tip, float)
-    d = tip - root; d /= np.linalg.norm(d)
-    a = np.cross(d, (1.0, 0, 0)); a /= np.linalg.norm(a)
-    b = np.cross(d, a)
-    return hull([root + w * b, root - w * b, root + 0.6 * w * a, root - 0.6 * w * a, tip])
-
-
-def lobe(k, name, c, ex, up, r, bone, color=ORANGE, tilt=35):
-    """A round orange lobe standing out from the body: a half disc along ex from its middle c, its plane turned
-    tilt degrees about ex toward +X so its face shows from the front three-quarter and from behind."""
-    ex = np.array(ex, float); ex /= np.linalg.norm(ex)
-    up = np.array(up, float); up = up - ex * (up @ ex); up /= np.linalg.norm(up)
-    side = np.cross(ex, up)
-    if side[0] < 0:
-        side = -side
-    t = math.radians(tilt)
-    ez = math.cos(t) * up + math.sin(t) * side
-    pts = [(-r, -0.02)] + [(r * math.cos(a), r * 1.05 * math.sin(a)) for a in np.linspace(math.pi, 0, 15)] + [(r, -0.02)]
-    k.add(name, slab(pts[::-1], c, ex, ez, 0.015), color, bone, fuse=False, surface="scales")
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+BLUE, BLUELT, BLUEDK, ORANGE, ORANGEDK, MOUTH, TONGUE, WHITE, INK = "#5CAEDA", "#96D2F0", "#2E7AA8", "#F0914A", "#B85E22", "#7C2838", "#E6808A", "#FAFAF6", "#17131A"
+B = L_.Short(280, 472, 0.0018, 0.8); Q = B.q; at = lambda x, y, d: B.at(x, y, d - 0.61 * B.k * (x - B.X0) * B.q); E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
 def huntail(src, out):
-    k = Kit(src, coat="scales")
-    line = dr.Line(LINE, RADS)
-    line.tubes(k, BONES, BLUE)
-
-    # --- the head: a skull over a gaping mouth, the lower jaw tipped down in front -------------------------------
-    k.add("nape", tube([LINE[-2], LINE[-1], (0, -0.16, 0.13)], [0.052, 0.058, 0.064]), BLUE, "head")
-    k.add("skull", ell(SC, SR, rot=(-14, 0, 0)), BLUE, "head")
-    k.add("cheeks", ell((0, -0.16, 0.12), (0.082, 0.075, 0.07)), BLUE, "head")
-    k.add("jaw", ell(JC, JR, rot=(21, 0, 0)), BLUE, "head")
-    # inside the gape: the pink of the mouth set back, a paler tongue on the jaw
-    k.add("mouth", ell((0, -0.212, 0.1), (0.07, 0.066, 0.046)), MOUTH, "head")
-    k.add("tongue", ell((0, -0.245, 0.078), (0.05, 0.052, 0.016), rot=(14, 0, 0)), TONGUE, "head")
-
-    # fangs: two big at the upper corners, two small between, two below
-    for s in (1, -1):
-        k.add("fangbig" + "RL"[s < 0], fang((s * 0.052, -0.272, 0.138), (s * 0.05, -0.282, 0.098), 0.011),
-              WHITE, "head", fuse=False, surface="shell")
-        k.add("fangsmall" + "RL"[s < 0], fang((s * 0.02, -0.298, 0.142), (s * 0.02, -0.304, 0.117), 0.008),
-              WHITE, "head", fuse=False, surface="shell")
-        k.add("fanglow" + "RL"[s < 0], fang((s * 0.048, -0.27, 0.068), (s * 0.047, -0.28, 0.1), 0.009),
-              WHITE, "head", fuse=False, surface="shell")
-
-    # the fan behind the head: wedges of two oranges, standing up and back, turned toward +X
-    ex, ez = unit(0.57, 0.82, 0), np.array([0, 0, 1.0])
-    root = np.array([0.0, -0.17, 0.21])
-    R = 0.14
-    angs = np.linspace(math.radians(18), math.radians(112), 6)
-    for i in range(5):
-        a0, a1 = angs[i], angs[i + 1]
-        arc = [(R * (1 - 0.06 * math.sin(math.pi * t)) * math.cos(a), R * (1 - 0.06 * math.sin(math.pi * t)) * math.sin(a))
-               for t, a in zip(np.linspace(0, 1, 6), np.linspace(a0, a1, 6))]
-        pts = [(0.0, 0.0)] + arc
-        k.add(f"fan{i}", slab(pts, root, ex, ez, 0.016 + 0.003 * (i % 2)), ORANGE if i % 2 == 0 else ORANGE2, "head",
-              fuse=False, surface="scales")
-    k.add("fanroot", ell(root + (0, 0.005, -0.005), (0.03, 0.025, 0.02)), BLUE, "head")
-
-    # the two fins under the jaw, down and out
-    for s in (1, -1):
-        exf = unit(s * 0.45, 0.35, -0.82)
-        ezf = unit(0, 1, 0.3)
-        pts = [(0.0, -0.025), (0.04, -0.03), (0.075, -0.012), (0.085, 0.01), (0.06, 0.03), (0.02, 0.028), (0.0, 0.02)]
-        k.add("pec" + "RL"[s < 0], slab(pts, (s * 0.05, -0.19, 0.062), exf, ezf, 0.016), ORANGE, "head", fuse=False,
-              surface="scales")
-
-    # lobes along the back and under the body
-    for name, s, below, r in (("lobe0", 1.2, False, 0.032), ("lobe1", 2.9, False, 0.036), ("lobe2", 4.6, False, 0.04),
-                              ("lobe3", 6.3, False, 0.042), ("lobe4", 4.0, True, 0.04), ("lobe5", 7.4, True, 0.046)):
-        p, t, rad = line.at(s)
-        up = np.array([0, 0, -1.0 if below else 1.0])
-        upn = up - t * (up @ t); upn /= np.linalg.norm(upn)
-        bone = BONES[min(int(s), len(BONES) - 1)]
-        lobe(k, name, p + upn * rad * 0.7, t, upn, r * 1.3, bone)
-
-    # --- the lure: a little blue fish at the tail's end -------------------------------------------------------------
-    p, t, rad = line.at(0.0)
-    d = -t
-    k.add("lure", tube([p, p + d * 0.03, p + d * 0.062, p + d * 0.1], [0.018, 0.028, 0.02, 0.006]), BLUE, "tail")
-    for s in (1, -1):
-        w = unit(s * 1.0, 0.0, 0.0)
-        exl = d * -0.45 + w * 0.9; exl /= np.linalg.norm(exl)
-        ezl = np.cross(exl, unit(0, -1, 0.3))
-        pts = [(0.0, -0.012), (0.04, -0.016), (0.07, -0.004), (0.045, 0.01), (0.0, 0.014)]
-        k.add("lurefin" + "RL"[s < 0], slab(pts, p + d * 0.022, exl, ezl, 0.014), BLUE, "tail", fuse=False,
-              surface="scales")
-
-    # --- spots: white ringed orange, on the face and down both sides ------------------------------------------------
-    spot = ring_spot()
-    for s in (1, -1):
-        c, n = on(SC, SR, (s * 0.42, -0.9, -0.05))
-        k.decal(c, n, (0.016, 0.016), spot, eps=0.003, rings=10, segs=40)
-        c, n = on(SC, SR, (s * 0.96, -0.15, -0.1))
-        k.decal(c, n, (0.016, 0.016), spot, eps=0.003, rings=10, segs=40)
-        for sv in (1.6, 3.3, 5.3, 7.2):
-            p, t, rad = line.at(sv)
-            side = np.cross(t, (0, 0, 1.0)); side /= np.linalg.norm(side)
-            if side[0] * s < 0:
-                side = -side
-            nrm = side * 0.85 + np.array([0, 0, 0.5]); nrm /= np.linalg.norm(nrm)
-            k.decal(p + nrm * rad, nrm, (0.0115 + 0.001 * sv, 0.0115 + 0.001 * sv), spot, eps=0.003, rings=10, segs=40)
-        lp = line.at(0.0)[0] + d * 0.035
-        k.decal(lp + np.array([s * 0.025, 0, 0]), unit(s, -0.3, 0.2), (0.011, 0.011), spot, eps=0.003, rings=10,
-                segs=40)
-
-    k.build(voxel=0.004, smooth=4, band=0.004)
-
-    # --- the eyes: round, white, ringed black, a black pupil, high on the head's sides ----------------------------------
-    W, K, L = srgb(WHITE), srgb(INK), srgb(BLUE)
-
-    def eye(u, v):
-        c = np.tile(W, (len(u), 1))
-        r2 = u * u + v * v
-        c[r2 > 0.8 ** 2] = K
-        c[(u + 0.08) ** 2 + (v - 0.02) ** 2 < 0.36 ** 2] = K
-        return c
-
-    def eyes(state):
-        look = eye_look(state, eye, L, K, line=0.18)
-        for s in (1, -1):
-            lk = look if s > 0 else (lambda f: (lambda u, v: f(-u, v)))(look)
-            c, n = on(SC, SR, (s * 0.6, -0.42, 0.68))
-            k.decal(c, n, (0.026, 0.026), lk, eps=0.003, rings=20, segs=56)
-
-    k.eye_states(eyes)
-    k.export(out)
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=BLUE: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    BODY = [(188, 356, 0.0), (244, 372, 0.0), (330, 358, 0.02), (396, 318, 0.0), (412, 262, -0.05), (374, 230, -0.10), (300, 212, -0.13), (262, 196, -0.17), (290, 172, -0.20), (360, 162, -0.21), (436, 158, -0.21)]; R = [66, 54, 44, 34, 26, 22, 18, 15, 12.5, 11, 11]; P = [at(*p) for p in BODY]; names = ["head", "head", "seg1", "seg1", "seg21", "seg21", "seg32", "seg32", "tail", "tail"]
+    bone = lambda n: {"seg1": "seg3", "seg21": "seg2", "seg32": "seg1", "head": "head", "tail": "tail"}[n]; S = np.array(C.spline(P, per=9))
+    for i, n in enumerate(names):
+        A(f"loop{i}", tube([tuple(p) for p in S[i * 9:(i + 1) * 9 + 1:3]], [(R[i] + (R[i + 1] - R[i]) * j / 3) * Q for j in range(4)], seg=30, per=3), bone(n))
+    A("skull", ell(at(142, 304, 0.02), (92 * Q, 80 * Q, 58 * Q), sub=5), "head"); A("throat", ell(at(158, 372, 0.0), (76 * Q, 70 * Q, 56 * Q), sub=5), "head")
+    A("jaw", T([(54, 408, 0.10), (84, 424, 0.125), (136, 430, 0.13), (190, 424, 0.115), (222, 396, 0.075), (222, 350, 0.05)], [12, 16, 19, 21, 21, 20], 24), "head"); A("jawb", T([(54, 408, 0.10), (70, 402, 0.02), (108, 420, -0.03), (170, 416, -0.03)], [12, 15, 22, 30], 24), "head")
+    J("tongue", ell(at(142, 402, 0.075), (56 * Q, 44 * Q, 22 * Q), sub=5), "head", TONGUE)
+    # the lure
+    A("lure", ell(at(462, 160, -0.21), (38 * Q, 34 * Q, 36 * Q), sub=5), "tail"); A("point", T([(474, 160, -0.21), (500, 160, -0.21), (522, 160, -0.21)], [27, 15, 1.5], 24), "tail")
+    for i, L in enumerate(([(452, 134, -0.21), (440, 112, -0.21), (422, 84, -0.21)], [(452, 188, -0.21), (442, 206, -0.21), (420, 226, -0.21)])):
+        A(f"finlet{i}", T(L, [14, 12, 3], 18), "tail")
+    # the fan of its crest, the frills, the fins below
+    sl = lambda u: -0.61 * B.k * (u - B.X0) * B.q; fan = [(148, 266), (110, 222), (76, 192), (100, 170), (134, 158), (170, 156), (206, 162), (234, 178), (256, 214), (214, 234), (186, 262)]; rays = [([(150, 262), (108, 168), (114, 165), (156, 258)], ORANGEDK), ([(170, 262), (206, 160), (212, 164), (176, 262)], ORANGEDK)]; pad(b, B, "crest", fan, lambda u, v: sl(u) + 0.02, ORANGE, "head", thick=0.026, fields=rays)
+    for i, (t, w, h) in enumerate(((1.62, 40, 34), (2.35, 38, 34), (3.25, 32, 32), (4.6, 30, 28), (5.5, 28, 27), (7.2, 22, 22), (7.95, 24, 22), (8.8, 24, 20))):
+        j = int(t * 9); c = S[j]; d = unit(*(S[min(j + 2, len(S) - 1)] - S[j - 2])); up = unit(*(UP - d * (UP @ d))); r = np.interp(t, range(len(R)), R) * Q; n = unit(*np.cross(d, up)); bn = bone(names[min(int(t), 9)]); a = np.linspace(0, math.pi, 13); O = [c + up * r * 0.6 + d * w * Q * math.cos(q) + up * (h * Q * math.sin(q) + r * 0.3) for q in a] + [c + up * r * 0.5 - d * w * 0.8 * Q, c + up * r * 0.5 + d * w * 0.8 * Q]; J(f"frill{i}", hull([p + n * e for p in O for e in (0.007, -0.007)], merge=1), bn, ORANGE)
+    pad(b, B, "finR", [(196, 418), (232, 420), (242, 446), (228, 470), (200, 472), (172, 464), (150, 446)], lambda u, v: sl(u) + 0.10, ORANGE, "head", thick=0.022); pad(b, B, "finL", [(74, 424), (56, 436), (46, 456), (48, 466), (66, 456), (94, 432)], lambda u, v: sl(u) + 0.01, ORANGE, "head", thick=0.02)
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N + 0.61 * B.k * (B.back(P)[0][:, 0] - B.X0) * Q; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (dep(P) > front))
+    HD = ["skull", "throat", "jaw", "loop0"]; OP = [(66, 352), (96, 346), (150, 348), (196, 344), (204, 362), (200, 398), (180, 412), (130, 416), (76, 408), (70, 384)]; b.paint(lambda P: 0.45 * smoothstep(0.0, -0.13, dep(P)), BLUEDK, on=["skull", "throat"]); b.paint(poly(OP, 0.0), MOUTH, on=["skull", "throat", "loop0"]); b.paint(lambda P: 0.55 * np.exp(-((X(P)[:, 0] - 130) / 40) ** 2 - ((X(P)[:, 1] - 266) / 11) ** 2) * (dep(P) > 0), BLUELT, on=["skull"])
+    from mathutils import Vector
+    tree = b.skin(0.007, 4); on = lambda x, y: (lambda h: 0.0 if h is None else 0.6 - (Vector(at(x, y, 0.6)) - h).length)(tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-N))[0]); Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at
+    def spot(x, y, r, dr=N):
+        h, m = tree.ray_cast(Vector(np.array(at(x, y, 0.0)) + dr * 0.35), Vector(-dr))[:2]
+        if h is None:
+            return
+        h = np.array(h); dd = lambda P: np.linalg.norm(P - h, axis=1) + 1.0 * ((P - h) @ dr < -0.03); b.paint(lambda P: smoothstep(r * Q + 0.0015, r * Q - 0.0015, dd(P)), ORANGE); b.paint(lambda P: smoothstep(r * 0.74 * Q + 0.0015, r * 0.74 * Q - 0.0015, dd(P)), WHITE)
+    for x, y, r in ((78, 314, 15), (134, 316, 17), (344, 346, 21), (405, 280, 15), (312, 222, 13), (338, 169, 10), (464, 160, 20)):
+        spot(x, y, r)
+        if x > 200:
+            spot(x, y, r, -N)
+    for i, (x, y, r, l) in enumerate(((98, 346, 12, 26), (156, 346, 12, 24), (70, 350, 9, 20), (196, 344, 10, 20), (64, 404, 14, -36), (162, 416, 15, -38))):
+        d = max(on(x, y + (4 if l > 0 else 10)), 0.06) - 0.004; J(f"fang{i}", T([(x, y - (6 if l > 0 else -6), d - 0.008), (x, y + l * 0.45, d + 0.006), (x, y + l, d + 0.004)], [r, r * 0.75, 0.8], 16), "head", WHITE, "shell")
+    b.build(voxel=0.0062, smooth=4, band=0.003, wband=0.03)
+    a = np.linspace(0, 2 * math.pi, 25)[:-1]; EYE = [(math.cos(t), math.sin(t)) for t in a]
+    def look(u, v):
+        c = np.tile(srgb(ORANGE), (len(u), 1)); q = np.hypot(u, v); c[q < 0.84] = srgb(WHITE); c[np.hypot((u + 0.1) / 0.3, v / 0.36) < 1] = srgb(INK); c[np.hypot(u + 0.1, v) < 0.1] = srgb(WHITE); return c
+    L_.eyes(b, k, B, [(at(198, 304, 0.02), N * 0.86 + E * 0.42 + UP * 0.2), (at(84, 292, -0.02), -N * 0.5 - E * 0.7 + UP * 0.4)], (0.034, 0.04), EYE, look, BLUE, rimwide=1.03, cut=(0.2, 0.45), shut=0.85, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":
