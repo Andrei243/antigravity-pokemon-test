@@ -1,266 +1,127 @@
-# Incineroar sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), grown from
-# Litten's and Torracat's scripts (litten.py, torracat.py, imported as siblings: the line's colours, its solid points
-# of fur, its cut eye, its bands round a limb and its spiky tail tuft):
+# Incineroar sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/incineroar.py -- <the export's Incineroar.glb> <out.glb>
-# From the references: a great heel of a tiger wrestler standing upright. A big red head with a broad black muzzle and
-# jaw, a grin of white teeth across it; fierce yellow eyes under heavy red brows, the black running back from under
-# them; red ears swept back and red points of fur swept back from the cheeks; a mane of black spikes behind the head
-# and over the shoulders; a broad grey chest and belly with black marks (a bar across the chest, one down the middle,
-# short bars slanting off it), the waist pinched at a belt of fire (yellow at its heart, orange and red at its tips);
-# great red arms with three black bands each, huge red hands with white claws (carried forward and down here, raised
-# in the art); thick red thighs, a black band at the knee and one at the ankle, big red feet; a red tail with black
-# bands and a black spiky ruff near its tip. The back is black after the C# sculpt (the pictures show only the front).
-# Reference ratios (3D picture, to the crown): head crown to chin / height 0.25 (0.31 here, crown 0.808, jaw 0.558);
-# chest width / height 0.36 (0.38 here); arm thickness / height 0.11 (0.13 here); hand / head width 0.55 (0.47 here);
-# arms: hand centres at x +-0.135 inside the chest's half-width 0.155, y -0.2 before the belly's front (-0.09), the elbows
-# bent out to x +-0.275 (the model's width);
-# belt's height / height 0.45 (0.44 here).
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (hypno.py's View; solgaleo.py's flat, roll
+# and line): the heel of the wrestling ring, playing to the crowd. One great arm flung up with its claws spread, the other
+# fist cocked at the hip, one knee driven forward and the other leg braced far back. Shoulders like barrels over a
+# narrow waist, a grey chest cut with black, a belt of living flame with a golden buckle; red limbs hooped in black; a
+# sneering tiger's face in a red and black mane, yellow eyes with green in them, every tooth on show.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, hull, outward, srgb, inside, smoothstep, unit, polygon, axes, eye_look, args,
-                       sibling)
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, spline, outward, args, sibling
 
-lt = sibling("litten")
-
-RED = "#E2392E"
-BLACK = "#2A2C33"
-GREY = "#6E7079"
-WHITE, CLAW = "#F4F4F2", "#ECECEE"
-YELLOW, AMBER = lt.YELLOW, lt.AMBER
-IRIS = "#3E9A4A"
-INK = lt.INK
-PAD = "#F4904A"
-FLAME_RED, FLAME, FLAME_CORE = "#E8452A", "#F68A2A", "#FFD23A"
-
-# --- the frame (the skeleton's joints: body (0, 0, 0.42), arms (+-0.12, 0, 0.54), head (0, -0.02, 0.58), legs
-#     (+-0.07, 0, 0.28), tail (0, 0.08, 0.34)) -----------------------------------------------------------------------
-H = np.array([0.0, -0.065, 0.69])
-HR = np.array([0.124, 0.113, 0.118])
-BELT = 0.36
-SH = np.array([0.155, 0.0, 0.565])            # the shoulder's middle
-EL = np.array([0.225, -0.03, 0.455])          # the elbow, bent out
-WR = np.array([0.155, -0.16, 0.37])           # the wrist, in front of the belly
-HAND = np.array([0.135, -0.2, 0.33])
+so_ = sibling("solgaleo"); hy, lx, lock, so, ball, limb, Z, plume, Head, pane, laid, Flank, flat, line, oval, roll = so_.hy, so_.lx, so_.lock, so_.so, so_.ball, so_.limb, so_.Z, so_.plume, so_.Head, so_.pane, so_.laid, so_.Flank, so_.flat, so_.line, so_.oval, so_.roll
+RED, REDDK, BLACK, GREY, GREYDK, FLAME, AMBER, GOLD, PAD, WHITE, YELLOW, GREEN, INK = "#E8343C", "#B01F28", "#2C2A2B", "#5E6369", "#46494E", "#F0692C", "#F8A838", "#F6D91E", "#F4803C", "#F4F4F2", "#F3DE1C", "#0F9A5C", "#171516"
+q = 0.00166
+V = hy.View(q, 222, 497)
+H = Head(V, V(196, 207, 0.085), 60, 2)
+FACE = Flank(V, H)
+O = unit(*(V.N + 0.17 * Z))
+BANDS = {"armR": [(0.27, 0.47), (0.6, 0.71), (0.83, 0.97)], "legL": [(0.36, 0.64), (0.86, 0.96)], "legR": [(0.44, 0.67), (0.84, 0.95)], "tail": [(0.24, 0.42)], "armL": [(0.5, 0.72)]}
+LIMBS = {"armR": [(256, 243, 0.02, 40), (276, 236, 0.05, 33), (296, 214, 0.08, 27), (307, 190, 0.09, 20), (314, 164, 0.1, 14.5), (318, 138, 0.105, 11.5), (318, 122, 0.105, 15)],
+         "armL": [(176, 252, -0.03, 32), (158, 270, -0.03, 25), (155, 296, 0.0, 20), (166, 320, 0.04, 15.5), (172, 336, 0.075, 13)],
+         "legL": [(214, 384, 0.02, 33), (186, 398, 0.055, 29), (162, 418, 0.085, 25), (172, 430, 0.05, 19), (196, 430, 0.0, 14), (214, 432, -0.03, 11.5), (221, 446, -0.045, 13)],
+         "legR": [(242, 388, -0.01, 36), (272, 402, -0.025, 33), (303, 420, -0.045, 25), (326, 440, -0.055, 17.5), (344, 460, -0.065, 13), (356, 476, -0.065, 13)],
+         "tail": [(262, 368, -0.075, 14), (290, 364, -0.11, 14), (312, 346, -0.13, 14.5), (325, 324, -0.135, 15.5), (336, 306, -0.135, 13)]}
 
 
-def tongue(base, d, length, width, depth=None, bend=0.0):
-    """A flame's tongue: round at its root, tapering to a point along d, its tip bent up by bend."""
-    d = unit(*d)
-    depth = depth or width * 0.8
-    def shape(V):
-        V = V.copy()
-        t = np.clip((V[:, 2] + 1) / 2, 0, 1)
-        w = 1 - 0.9 * t ** 1.3
-        V[:, 0] *= w; V[:, 1] *= w
-        return V
-    V, F = ell((0, 0, 0), (width, depth, length / 2), deform=shape, sub=3)
-    a, b = axes(d)
-    t = V[:, 2] / length + 0.5
-    V = V[:, :1] * a + V[:, 1:2] * b + V[:, 2:] * d + np.outer(t ** 2 * bend * length, (0, 0, 1.0))
-    return outward((V + np.array(base, float) + d * length / 2, F))
+def add_body(b):
+    limb(b, V, "torso", "body", [(228, 384, -0.012, 38), (226, 360, -0.01, 35), (224, 336, -0.008, 36), (220, 306, -0.004, 47), (214, 270, 0.0, 56), (216, 238, 0.0, 47), (212, 214, 0.02, 32)], GREY, seg=30)
+    blob_ = lambda n, X, Y, d, r, c, bone="body": b.add(n, ball(V(X, Y, d), (r[0] * q, r[2], r[1] * q), V.E, Z), c, bone); blob_("trunks", 228, 384, -0.012, (43, 24, 0.062), RED); blob_("pecR", 206, 264, 0.052, (30, 27, 0.05), GREY); blob_("pecL", 172, 268, 0.02, (25, 27, 0.05), GREY)
+    for t, L in LIMBS.items():
+        limb(b, V, t, t, L, RED, seg=24)
+        C = spline([V(*p[:3]) for p in L], n=121); s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]); s /= s[-1]
+        def hoops(P, C=C, s=s, t=t):
+            m = np.zeros(len(P)); a = np.zeros(len(P))
+            for i in range(0, len(P), 4000):
+                a[i:i + 4000] = s[np.argmin(((P[i:i + 4000, None] - C[None]) ** 2).sum(2), 1)]
+            for u, v in BANDS[t]:
+                m = np.maximum(m, smoothstep(u - 0.013, u + 0.013, a) * smoothstep(v + 0.013, v - 0.013, a))
+            return m
+        b.paint(hoops, BLACK, on=[t])
+    b.paint(lambda P: 0.95 * smoothstep(250, 236, V.pic(P)[1]) , BLACK, on=["torso"]); b.paint(lambda P: 0.95 * smoothstep(-0.01, -0.04, P @ V.N + 0.25 * (P @ V.E)), BLACK, on=["torso"])
+    b.paint(lambda P: smoothstep(366, 372, V.pic(P)[1]), RED, on=["torso"])
+    b.paint(lambda P: 0.55 * smoothstep(385, 408, V.pic(P)[1]) * (V.pic(P)[1] < 420), REDDK, on=["trunks", "leg"])
 
 
-class Pieces:
-    """Several shapes joined into one loose piece (one material for a colour of flame)."""
-    def __init__(self):
-        self.V, self.F = [], []
-
-    def put(self, shape):
-        V, F = outward(shape)
-        o = sum(len(v) for v in self.V)
-        self.V.append(V); self.F.extend([[i + o for i in f] for f in F])
-
-    def shape(self):
-        return np.vstack(self.V), self.F
+def add_chest(b, tree):
+    at = lambda X, Y, l: flat(V, X, Y, np.full(np.size(X), 0.1)); D = unit(*(O - V.E * 0.25))
+    M = [[(184, 266), (190, 284), (198, 291), (211, 287), (226, 277), (223, 292), (212, 303), (201, 307), (199, 312), (212, 308), (225, 306), (219, 322), (208, 331), (203, 336), (200, 336), (197, 332), (186, 331), (176, 326), (192, 322), (190, 313), (172, 313), (166, 303), (176, 301), (181, 296), (182, 284)]]
+    laid(b, "cut", "body", tree, at, O, [(M[0], BLACK)], lift=0.0026, fine=8)
 
 
-# --- the trunk: a broad chest, the waist pinched at the belt, red hips ------------------------------------------------
-def add_body(k):
-    k.add("chest", ell((0, -0.005, 0.53), (0.155, 0.112, 0.1)), GREY, "body")
-    k.add("abs", ell((0, -0.0, 0.435), (0.112, 0.092, 0.1)), GREY, "body")
-    k.add("hips", ell((0, 0.012, 0.33), (0.128, 0.1, 0.075)), RED, "body")
-    k.add("neck", tube([(0, -0.02, 0.58), (0, -0.045, 0.65)], [0.085, 0.08]), RED, "head")
-    # the grey stops at the belt, red below
-    k.paint(lambda P: inside(P[:, 2] - (BELT - 0.004), 0.003), RED, on=["abs", "hips", "chest"])
-    # the black marks on the front: a bar across the chest, a bar down the middle, short bars slanting off it
-    def marks(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        ax = np.abs(x)
-        front = (y < -0.04)
-        across = inside(np.abs(z - 0.49) - 0.016 + 0.12 * np.clip(ax - 0.05, 0, 1), 0.003) * inside(ax - 0.1, 0.003)
-        down = inside(ax - 0.015, 0.003) * inside(z - 0.5, 0.003) * inside(0.405 - z, 0.003)
-        slant = inside(np.abs(z - (0.45 - 0.5 * (ax - 0.01))) - 0.012, 0.003) * inside(ax - 0.07, 0.003)
-        top = 0 * z
-        return np.maximum.reduce([across, down, slant, top]) * front
-    k.paint(marks, BLACK)
-    # the back black above the belt, the grey only on the front
-    k.paint(lambda P: inside(-0.015 - P[:, 1], 0.004) * inside(BELT - P[:, 2], 0.003), BLACK, on=["chest", "abs"])
+def add_belt(b):
+    n = 30; c = lambda a, Y, k=1.0: V(227 + 39 * k * math.sin(a), Y, -0.01 + 0.062 * k * math.cos(a))
+    b.add("belt", outward(tube([c(0, 346, 0.6), c(0, 351, 0.6)], [0.03, 0.03], seg=8)), FLAME, "body", fuse=False)
+    from sculptkit import loop
+    b.add("ringA", outward(loop([c(2 * math.pi * i / n, 354, 1.0) for i in range(n)], 9.5 * q, seg=10, per=2)), AMBER, "body", fuse=False, surface="glow" if False else "fur"); b.add("ringB", outward(loop([c(2 * math.pi * i / n, 366, 1.04) for i in range(n)], 9.5 * q, seg=10, per=2)), FLAME, "body", fuse=False, surface="fur")
+    up = [27, 14, 34, 18, 24, 13]; dn = [18, 9, 22, 12]
+    for i in range(18):
+        a = 2 * math.pi * i / 18 + 0.1; e = V.E * math.sin(a) + V.N * math.cos(a); h = up[i % 6]; w = 12.5 if h > 16 else 9.5; s = (0.34, -0.2, 0.26, 0.4, -0.12, 0.3)[i % 6]
+        lock(b, f"lick{i}", [c(a, 358, 1.05), c(a - s * 0.35, 347, 1.17), c(a + s * 0.25, 343 - h * 0.45, 1.18), c(a + s, 343 - h, 1.1)], np.array([w, w * 0.95, w * 0.5, 0.6]) * q, e, (AMBER, GOLD, "#F58A32")[i % 3], "body", f=0.5, fuse=False, seg=10)
+    for i in range(16):
+        a = 2 * math.pi * i / 16; e = V.E * math.sin(a) + V.N * math.cos(a); h = dn[i % 4]; s = -0.14 if i % 2 else 0.12
+        lock(b, f"lap{i}", [c(a, 360, 1.06), c(a + s * 0.5, 370, 1.16), c(a + s, 374 + h, 1.18)], np.array([10, 7.5, 0.6]) * q, e, FLAME if i % 2 else AMBER, "body", f=0.5, fuse=False, seg=10)
+    a = -0.28; b.add("buckle", outward(tube([c(a, 344, 1.32), c(a, 356, 1.36), c(a, 367, 1.38), c(a, 376, 1.32)], np.array([1, 6, 10.5, 4]) * q, seg=16)), GOLD, "body", fuse=False, surface="shell")
 
 
-def add_belt(k):
-    """The belt of fire round the waist: tongues out and up all round, red and orange at the tips, yellow at heart."""
-    red, mid, core = Pieces(), Pieces(), Pieces()
-    n = 16
-    for i in range(n):
-        a = 2 * math.pi * i / n
-        s_, c = math.sin(a), math.cos(a)
-        base = np.array([0.112 * s_, 0.012 - 0.096 * c, BELT - 0.01])
-        out = np.array([s_, -c, 0.0])
-        (red if i % 2 else mid).put(tongue(base, out * 0.55 + (0, 0, 0.85), 0.09 + 0.02 * (i % 3 == 0), 0.034,
-                                           bend=0.1))
-        core.put(tongue(base + out * 0.012 + (0, 0, -0.005), out * 0.4 + (0, 0, 0.9), 0.06, 0.024))
-    k.add("flamered", red.shape(), FLAME_RED, "body", fuse=False, glow=FLAME_RED)
-    k.add("flamemid", mid.shape(), FLAME, "body", fuse=False, glow=FLAME)
-    k.add("flamecore", core.shape(), FLAME_CORE, "body", fuse=False)
+def add_hands(b):
+    r = lambda n, t, L, c=RED, **kw: roll(b, V, n, t, L, c, seg=14, **kw); f = 0.105
+    b.add("palmR", ball(V(319, 112, f), (22 * q, 0.026, 24 * q), V.E, Z), RED, "armR")
+    F = [([(304, 104, f, 9.5), (299, 86, f + 0.012, 10), (290, 75, f + 0.024, 10), (281, 77, f + 0.034, 8.5)], (268, 85, f + 0.04)), ([(312, 100, f - 0.004, 10), (310, 80, f + 0.008, 10.5), (306, 67, f + 0.024, 10.5), (299, 66, f + 0.036, 8.5)], (289, 71, f + 0.044)), ([(323, 100, f - 0.006, 10.5), (328, 82, f + 0.006, 11), (326, 70, f + 0.022, 11), (317, 69, f + 0.036, 8.5)], (306, 76, f + 0.044)), ([(334, 108, f - 0.006, 10.5), (340, 94, f + 0.004, 10.5), (338, 83, f + 0.02, 10), (331, 86, f + 0.034, 8)], (325, 97, f + 0.04)), ([(308, 122, f, 11), (292, 127, f + 0.012, 11), (278, 125, f + 0.022, 10.5), (269, 120, f + 0.028, 8)], (262, 109, f + 0.034))]
+    for i, (L, c) in enumerate(F):
+        r(f"fingerR{i}", "armR", L); X, Y, d, w = L[-1]; r(f"clawR{i}", "armR", [(X * 1.15 - c[0] * 0.15, Y * 1.15 - c[1] * 0.15, d, 5), ((X + c[0]) / 2, (Y + c[1]) / 2 - 1, (d + c[2]) / 2 + 0.004, 5.2), (*c, 0.8)], WHITE)
+    b.add("pad", outward(ball(V(313, 118, f + 0.021), (9 * q, 0.007, 12 * q), V.E, Z)), PAD, "armR", fuse=False, surface="skin")
+    f = 0.09; b.add("fist", ball(V(165, 350, f), (24 * q, 0.033, 14 * q), unit(*(V.E - Z * 0.12)), Z), RED, "armL")
+    for i, (X, Y) in enumerate(((147, 344), (157, 348), (167, 351), (177, 352))):
+        r(f"fingerL{i}", "armL", [(X, Y - 10, f + 0.014, 8.5), (X - 2, Y - 1, f + 0.032, 9.5), (X, Y + 9, f + 0.026, 8.5), (X + 2, Y + 11, f + 0.01, 7)])
+    r("thumbL", "armL", [(168, 338, f, 9), (158, 326, f + 0.008, 10), (149, 323, f + 0.014, 9.5)]); r("clawL", "armL", [(150, 322, f + 0.02, 4.5), (154, 328, f + 0.026, 5), (157, 337, f + 0.026, 1)], WHITE)
+    # the feet: a tiger's, three toes to each
+    for t, X, Y, d, k in (("legL", 219, 457, -0.05, 0.9), ("legR", 354, 488, -0.045, 1.12)):
+        way = unit(*(V.N * 0.8 - V.E * 0.6)); c = V(X, Y, d); b.add("foot" + t, ball(c + way * 0.012, (17 * q * k, 0.04 * k, 13 * q * k), np.cross(Z, way) * -1, Z), RED, t)
+        for i in (-1, 0, 1):
+            s = np.cross(Z, way); p = c + way * (0.043 - 0.008 * abs(i)) * k + s * i * 11 * q * k - Z * 3 * q; b.add(f"toe{t}{i}", ball(p, (6.6 * q * k, 0.018 * k, 9 * q * k), s, Z), RED, t)
 
 
-# --- the legs: thick red thighs fused into the hips, short shins bent back, big red feet, black bands ------------------
-def add_legs(k):
-    knee, ankle = np.array((0.095, -0.03, 0.175)), np.array((0.1, 0.02, 0.075))
-    k.add("thigh", ell((0.085, 0.0, 0.265), (0.078, 0.088, 0.11)), RED, "leg{s}", mirror=True)
-    k.add("shin", tube([knee, ankle], [0.058, 0.045]), RED, "leg{s}", mirror=True)
-    k.add("foot", ell((0.102, -0.035, 0.033), (0.055, 0.085, 0.034)), RED, "leg{s}", mirror=True)
-    lt.add_bands(k, "legband", knee, ankle, (0.058, 0.045), (0.22, 0.78), 0.022, color=BLACK, bone="leg{s}",
-                 thick=0.006)
+def add_tail(b):
+    c = np.array(V(346, 303, -0.135)); e = unit(*(V.E * 0.96 + Z * 0.28))
+    for i in range(16):
+        a = 2 * math.pi * i / 8 + (0.2 if i > 7 else 0); u = Z * math.cos(a) + np.cross(e, Z) * math.sin(a); u = unit(*(u - e * (u @ e))); lean = 0.25 if i < 8 else -0.35; w = unit(*(u + e * lean)); lock(b, f"tuft{i}", [c + w * 0.006, c + w * 0.034, c + w * (0.064 if i % 2 else 0.054)], [0.018, 0.0145, 0.0009], np.cross(w, e), BLACK, "tail", f=0.6, fuse=False, seg=9)
+    b.add("bob", outward(ball(V(357, 301, -0.14), (21.5 * q, 0.034, 19.5 * q), V.E, Z)), RED, "tail", fuse=False)
 
 
-# --- the arms: carried forward and down, the elbows bent out, three black bands, huge red hands with white claws ------
-def add_arms(k):
-    k.add("shoulder", ell(SH, (0.075, 0.08, 0.075)), RED, "arm{s}", mirror=True)
-    k.add("upper", tube([SH, EL], [0.058, 0.052]), RED, "arm{s}", mirror=True)
-    k.add("fore", tube([EL, WR], [0.052, 0.048]), RED, "arm{s}", mirror=True)
-    k.add("hand", ell(HAND, (0.058, 0.062, 0.06), deform=lambda V: V / (np.abs(V) ** 2.3).sum(1, keepdims=True) ** (1 / 2.3)),
-          RED, "arm{s}", mirror=True)
-    lt.add_bands(k, "armband", SH, EL, (0.058, 0.052), (0.42, 0.85), 0.026, color=BLACK, bone="arm{s}", thick=0.006)
-    lt.add_bands(k, "foreband", EL, WR, (0.052, 0.048), (0.55,), 0.026, color=BLACK, bone="arm{s}", thick=0.006)
-    # four white claws hooking down out of the hand's front and a thumb's on its inner side
-    for i, dx in enumerate((-0.036, -0.012, 0.012, 0.036)):
-        b = HAND + np.array((dx, -0.055, -0.03))
-        k.add(f"claw{i}", hull([b + (0.009, 0.012, 0.012), b + (-0.009, 0.012, 0.012), b + (0.009, -0.006, 0.01),
-                                b + (-0.009, -0.006, 0.01), b + (0, -0.02, -0.03)]), CLAW, "arm{s}", fuse=False,
-              mirror=True, surface="shell")
-    b = HAND + np.array((-0.05, -0.035, 0.0))
-    k.add("thumbclaw", hull([b + (0.012, 0.01, 0.01), b + (0.012, -0.01, 0.01), b + (0.012, 0.01, -0.01),
-                             b + (0.012, -0.01, -0.01), b + (-0.022, -0.018, -0.022)]), CLAW, "arm{s}", fuse=False,
-          mirror=True, surface="shell")
+def add_head(b):
+    b.add("skull", H.ball(0, -0.006, 0.004, (0.055, 0.062, 0.053)), RED, "head"); b.add("cheeks", H.ball(0, 0.012, -0.022, (0.056, 0.048, 0.034)), RED, "head"); b.add("muzzle", H.ball(0, 0.054, -0.008, (0.03, 0.032, 0.021), 12), BLACK, "head"); b.add("jaw", H.ball(0, 0.04, -0.043, (0.037, 0.036, 0.018), 6), RED, "head")
+    def crown(P):
+        s, f, z = H.back(P); return np.maximum(smoothstep(-0.002, 0.002, z - 0.034 + 0.25 * np.maximum(f - 0.01, 0)) * smoothstep(0.004, 0.0075, np.abs(np.abs(s) - 0.016)), smoothstep(-0.03, -0.045, f))
+    b.paint(crown, BLACK, on=["skull"])
 
 
-# --- the mane: black spikes behind the head and over the shoulders -----------------------------------------------------
-def add_mane(k):
-    k.add("manebase", ell((0, 0.04, 0.6), (0.15, 0.09, 0.09)), BLACK, "body")
-    k.add("shouldermane", ell((0.12, 0.01, 0.6), (0.07, 0.08, 0.055)), BLACK, "body", mirror=True)
-    spikes = []
-    for i, a in enumerate(np.radians(np.linspace(-150, 150, 11))):
-        o = np.array([math.sin(a), math.cos(a), 0])
-        root = np.array([0, 0.0, 0.6]) + o * np.array([0.15, 0.12, 0])
-        d = o * (1.0 if abs(a) > 1.2 else 0.7) + (0, 0, 0.55 + 0.25 * (i % 2))
-        spikes.append((root, d, 0.075 + 0.02 * (i % 2)))
-    for j, (x, z) in enumerate(((0.07, 0.72), (0.0, 0.73), (-0.07, 0.72), (0.05, 0.66), (-0.05, 0.66))):
-        root = np.array([x, H[1] + HR[1] * 0.78, z])
-        spikes.append((root, (x * 3, 1.0, 0.45), 0.1))
-    for i, (root, d, ln) in enumerate(spikes):
-        k.add(f"manespike{i}", lt.spike(root, d, ln, 0.03, 0.017), BLACK, "body" if root[2] < 0.65 else "head",
-              fuse=False, surface="fur")
-
-
-# --- the head: red, a broad black muzzle and jaw, red ears and cheek points swept back ---------------------------------
-def add_head(k):
-    k.add("head", ell(H, HR, deform=lambda V: V * (1 + 0.06 * np.clip(-V[:, 2], 0, 1))[:, None]), RED, "head")
-    k.add("muzzle", ell(H + (0, -0.08, -0.045), (0.086, 0.066, 0.06)), BLACK, "head")
-    k.add("jaw", ell(H + (0, -0.04, -0.09), (0.094, 0.072, 0.042)), BLACK, "head")
-    # black from under the eyes back along the cheeks, a crisp line
-    def mask(P):
-        s, z = lt.round_head(P, H, HR)
-        poly = lt.mirrored([(0.0, -0.03), (0.03, -0.018), (0.06, -0.013), (0.09, -0.002), (0.13, 0.004),
-                            (0.15, -0.04), (0.12, -0.12), (0.0, -0.14)])
-        return lt.poly_mask(s, z - H[2], poly, 0.002) * (P[:, 1] < H[1] + 0.05)
-    k.paint(mask, BLACK, on=["head"])
-    # the ears: red points swept back from the head's top corners
+def add_mane(b):
+    P = lambda n, L, c, f=0.5: plume(b, V, n, "head", L, c, f=f, fuse=False, seg=12)
+    for i, (L, c) in enumerate((([(212, 212, 0.085, 20), (232, 194, 0.075, 22), (247, 174, 0.065, 12), (250, 147, 0.055, 0.8)], RED), ([(208, 194, 0.075, 14), (220, 180, 0.07, 11), (224, 160, 0.06, 0.8)], RED), ([(214, 228, 0.09, 13), (228, 224, 0.08, 9), (230, 227, 0.07, 0.8)], RED), ([(230, 224, 0.045, 20), (248, 200, 0.035, 18), (258, 163, 0.02, 0.8)], BLACK), ([(236, 236, 0.03, 18), (264, 212, 0.02, 12), (280, 189, 0.012, 0.8)], BLACK), ([(218, 216, 0.09, 9), (222, 204, 0.09, 7), (219, 189, 0.085, 0.8)], BLACK), ([(206, 204, -0.03, 15), (232, 186, -0.04, 12), (240, 164, -0.045, 0.8)], RED), ([(222, 220, -0.03, 16), (244, 206, -0.05, 12), (262, 190, -0.06, 0.8)], BLACK),
+        ([(180, 214, 0.115, 6), (162, 224, 0.12, 6), (141, 222, 0.115, 0.8)], RED), ([(186, 232, 0.12, 8), (170, 242, 0.125, 6.5), (151, 243, 0.12, 0.8)], RED), ([(198, 236, 0.12, 10), (184, 246, 0.125, 8), (166, 252, 0.12, 0.8)], RED), ([(170, 204, 0.07, 5), (162, 211, 0.065, 4), (149, 213, 0.06, 0.8)], BLACK), ([(170, 262, 0.0, 12), (156, 256, 0.0, 8), (140, 244, 0.0, 0.8)], BLACK), ([(196, 238, 0.09, 14), (212, 250, 0.075, 10), (232, 246, 0.05, 0.8)], RED))):
+        P(f"mane{i}", L, c)
     for s in (1, -1):
-        m = np.array([s, 1, 1.0])
-        root = H + np.array([0.075, 0.02, 0.07]) * m
-        k.add("ear" + ("R" if s > 0 else "L"), lt.spike(root, (0.35 * s, 0.85, 0.55), 0.095, 0.032, 0.018), RED,
-              "head", fuse=False, surface="fur")
-    # red points of fur swept back from the cheeks, over the black
-    for i, (dz, ln) in enumerate(((0.0, 0.08), (-0.04, 0.07))):
-        for s in (1, -1):
-            root = H + np.array([0.1 * s, -0.02, dz])
-            k.add(f"cheek{i}{'R' if s > 0 else 'L'}", lt.spike(root, (0.75 * s, 0.6, 0.2 - 0.25 * i), ln, 0.026, 0.014),
-                  RED, "head", fuse=False, surface="fur")
+        W = [H(s * 0.028, -0.004, 0.044), H(s * 0.036, -0.01, 0.066), H(s * 0.036, -0.014, 0.088)]; lock(b, f"ear{s}", W, [0.02, 0.0165, 0.004], H.F, BLACK, "head", f=0.5, fuse=False, seg=14)
+        W = [H(s * 0.012, 0.05, 0.024), H(s * 0.022, 0.044, 0.046), H(s * 0.032, 0.024, 0.074)]; lock(b, f"flash{s}", W, [0.0045, 0.006, 0.0006], H.F, RED, "head", f=0.6, fuse=False, seg=10)
+    b.add("nose", outward(H.ball(0, 0.086, -0.002, (0.0085, 0.006, 0.0055))), "#D8566A", "head", fuse=False, surface="skin")
 
 
-def add_mouth(k):
-    """A grin of white teeth across the black muzzle, notched between the teeth."""
-    CM, CW = srgb(BLACK), srgb(WHITE)
-    def grin(u, v):
-        c = np.tile(CM, (len(u), 1))
-        c[np.abs(v - 0.12 * u * u) < 0.5] = CW
-        c[(np.abs(v - 0.12 * u * u) < 0.52) & (np.abs(np.abs(u) - 0.5) < 0.07)] = CM
-        c[(np.abs(v - 0.12 * u * u) < 0.06)] = CM
-        return c
-    at = H + np.array([0, -0.142, -0.07])
-    k.decal(at, unit(0, -1, -0.25), (0.058, 0.019), grin, eps=0.003, rings=10, segs=64,
-            outline=polygon([(-1, 0.6), (1, 0.6), (1.0, -0.6), (-1, -0.6)]))
+def add_grin(b, tree):
+    at = lambda X, Y, l: flat(V, X, Y, np.full(np.size(X), 0.18)); G = [(169, 236), (176, 226), (188, 218), (199, 212), (204, 218), (204, 227), (194, 232), (182, 235), (174, 240)]
+    laid(b, "grin", "head", tree, at, O, [(G, WHITE)], lift=0.0026, fine=5)
+    Q = G[1:4] + [(204, 221)]; laid(b, "teeth", "head", tree, at, O, [(line((170, 235), (182, 228), (194, 223), (204, 222), w=1.2), INK)] + [(line((x, y), (x + dx, y + 8), w=1.0, n=5), INK) for x, y, dx in ((177, 226, 1), (184, 222, 1), (191, 218, 1), (197, 215, 1))], lift=0.0042, fine=4)
+    far = lambda X, Y, l: FACE.turn(at(X, Y, l)); laid(b, "gring", "head", tree, far, unit(*(O - 2 * (O @ H.S) * H.S)), [(G, WHITE)], lift=0.0026, fine=5)
 
 
-# --- the eyes: yellow with a green iris and a black pupil, cut along the top by the heavy red brow -------------------
-OUTLINE = [(-1.0, -0.05), (-0.5, 0.18), (0.2, 0.42), (0.9, 0.58), (1.0, 0.2), (0.82, -0.42), (0.38, -0.72),
-           (-0.2, -0.74), (-0.7, -0.5)]
-
-
-def eye_colour():
-    CY, CA, CG, CI = srgb(YELLOW), srgb(AMBER), srgb(IRIS), srgb(INK)
-    rim = polygon(OUTLINE)
-    def eye(u, v):
-        t = np.clip((0.1 - v) / 0.9, 0, 1)[:, None]
-        c = CY[None] * (1 - t) + CA[None] * t
-        c[np.hypot((u + 0.05) / 0.34, (v + 0.08) / 0.48) < 1] = CG
-        c[np.hypot((u + 0.05) / 0.17, (v + 0.08) / 0.3) < 1] = CI
-        c[np.hypot((u - 0.32) / 0.13, (v + 0.1) / 0.15) < 1] = srgb(WHITE)
-        rr = np.hypot(u, v) / np.array([rim(t_) for t_ in np.arctan2(v, u)])
-        c[(rr > 0.6) & (v > 0.05 + 0.3 * u)] = CI
-        c[rr > 0.82] = CI
-        return c
-    return eye
-
-
-# --- the tail: red, out and back, black bands, a black spiky ruff near its red tip -------------------------------------
-TAIL = [(0.0, 0.1, 0.34), (0.0, 0.17, 0.3), (0.0, 0.24, 0.3), (0.0, 0.3, 0.34), (0.0, 0.33, 0.4)]
-
-
-def add_tail(k):
-    pts = lt.tail_pts(TAIL)
-    r = [0.04, 0.034, 0.03, 0.028, 0.026]
-    k.add("tail", tube(pts, r), RED, "tail")
-    for i, (a, b) in enumerate(((1, 2), (2, 3))):
-        lt.add_bands(k, f"tailband{i}", pts[a], pts[b], (r[a], r[b]), (0.5,), 0.024, color=BLACK, bone="tail",
-                     mirror=False, thick=0.006)
-    # the ruff: black spikes all round, a little short of the tip
-    end, d = pts[-1], unit(*(pts[-1] - pts[-2]))
-    a, b = axes(d)
-    c = pts[-2] + (pts[-1] - pts[-2]) * 0.45
-    for i in range(7):
-        ang = 2 * math.pi * i / 7
-        out = unit(*(a * math.cos(ang) + b * math.sin(ang) + d * 0.3))
-        k.add(f"ruff{i}", lt.spike(c + out * 0.02, out, 0.05, 0.02, 0.012), BLACK, "tail", fuse=False, surface="fur")
-
-
-def incineroar(src, out_path):
-    k = Kit(src, coat="fur")
-    add_body(k)
-    add_belt(k)
-    add_legs(k)
-    add_arms(k)
-    add_mane(k)
-    add_head(k)
-    add_tail(k)
-    add_mouth(k)
-    k.build(voxel=0.0075, smooth=4, band=0.003, wband=0.06)
-    look = eye_colour()
-    k.eye_states(lambda s: lt.lay_eyes(k, s, H, HR, x=0.054, dz=0.006, half=(0.034, 0.026), lid=RED, line=INK,
-                                       outline=OUTLINE, look=look, eps=0.0018))
-    k.export(out_path)
+def incineroar(src, out):
+    k = Kit(src, coat="fur"); b = lx.Beast(k); add_head(b); face = b.skin(0.0062); add_grin(b, face); add_body(b); add_hands(b); tree = b.skin(0.0078, 3); add_chest(b, tree); add_belt(b); add_tail(b); add_mane(b); b.build(voxel=0.0072, smooth=3, band=0.0036, wband=0.05)
+    h = face.ray_cast(Vector(V(187, 203, 0.2) + 0.3 * O), Vector(-O)); p = np.array(h[0]); n = unit(*(np.array(h[1]) + V.N * 0.4)); m = FACE.turn(p[None])[0]; nm = n - 2 * (n @ H.S) * H.S
+    E = [(-1.0, -0.75), (-0.5, -0.05), (0.2, 0.55), (0.95, 1.0), (1.0, 0.1), (0.8, -0.72), (0.0, -0.9)]
+    hy.gaze(b, face, [(p, n), (m, nm)], (0.0205, 0.0175), E, [(None, YELLOW, None), (so.oval(0.34, 0.5, (-0.3, -0.35)), GREEN, None), (so.oval(0.13, 0.24, (-0.34, -0.34)), INK, None), (so.oval(0.09, 0.09, (-0.42, -0.12)), "#FFFFFF", None)], INK, brow=(0.2, 0.5), rim=1.14, line=0.32, fine=0.009, base=0.004)
+    k.export(out)
 
 
 if __name__ == "__main__":
