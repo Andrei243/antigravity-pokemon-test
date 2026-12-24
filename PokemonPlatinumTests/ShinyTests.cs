@@ -95,9 +95,39 @@ public class ShinyTests
         var palette = ShinyPalettes.For(model, colors);
         var main = ShinyPalettes.MainColor(colors);
         var shined = palette.Map(main);
-        Assert.False(shined.R == main.R && shined.G == main.G && shined.B == main.B, $"{model}'s main colour {main.R},{main.G},{main.B} stays as it is");
+        // Where the games' own colours are known a shiny may keep its main colour (a Garchomp's is all but its own): then
+        // some colour of it changes, but for Minior's shell, which no shiny Minior tells until it breaks
+        if (palette.Pairs.Count > 0) Assert.True(model.StartsWith("Minior") || palette.Pairs.Any(p => !Same(p.From, p.To)), $"nothing of {model} changes");
+        else Assert.False(shined.R == main.R && shined.G == main.G && shined.B == main.B, $"{model}'s main colour {main.R},{main.G},{main.B} stays as it is");
         // And the palette is a function: the same colour maps the same way every time
         Assert.Equal(shined, palette.Map(main));
+    }
+
+    private static bool Same(Color a, Color b) => a.R == b.R && a.G == b.G && a.B == b.B;
+
+    /// <summary>The games' own colours (plan 48): every row is a model's, reads, and gives its colours back as it has them.</summary>
+    [Fact]
+    public void TheShinyColoursOfTheGamesAreAModelsAndComeOutAsTheyStand()
+    {
+        var names = PokemonDatabase.Everyone().SelectMany(s => (s.Forms ?? new()).Select(f => f.Name).Append(s.Name)).ToHashSet();
+        Assert.True(ShinyColours.Names.Count > 1600, $"{ShinyColours.Names.Count} rows");
+        foreach (var name in ShinyColours.Names)
+        {
+            Assert.Contains(name.EndsWith("+f") ? name[..^2] : name, names);
+            var pairs = ShinyColours.Parse(ShinyColours.RowOf(name, "")!);
+            Assert.NotEmpty(pairs);
+            var palette = ShinyPalette.Exact(name, pairs[0].From, pairs);
+            foreach (var pair in pairs)
+            {
+                var got = palette.Map(pair.From);
+                Assert.True(Math.Abs(got.R - pair.To.R) + Math.Abs(got.G - pair.To.G) + Math.Abs(got.B - pair.To.B) <= 9, $"{name}: {pair.From} came out {got}, not {pair.To}");
+            }
+        }
+        // Every species of the games has a row; ours and a form of Carpathia have none and go by the rule
+        foreach (var species in PokemonDatabase.GetAll())
+            Assert.True(ShinyColours.RowOf(species.Name, species.Name) != null, species.Name);
+        Assert.Null(ShinyColours.RowOf("Golurk-Carpathia", "Golurk"));
+        Assert.Equal(ShinyColours.RowOf("Pikachu", "Pikachu"), ShinyColours.RowOf("Pikachu-Original-Cap", "Pikachu"));
     }
 
     [Fact]
@@ -134,7 +164,7 @@ public class ShinyTests
     {
         var colors = PokemonModels.Get("Gyarados").Mesh.Colors;
         var palette = ShinyPalettes.For("Gyarados", colors);
-        Assert.True(palette.Picked);
+        Assert.NotEmpty(palette.Pairs);
         var (h, s, _) = ShinyPalette.ToHsv(palette.Map(ShinyPalettes.MainColor(colors)));
         Assert.True(s > 0.3f && (h > 330f || h < 20f), $"the main colour's hue is {h}");
     }

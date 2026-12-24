@@ -258,8 +258,13 @@ Run in a git worktree, `sculpt` also installs each file into the main checkout's
 played from (the folder is ignored by git, so a merge carries no model). A script written since the tool was last
 built is not found with `--no-build`: the scripts are copied beside the tool as it builds. A form is a script of its
 own named without the hyphen (`gastrodoneast.py` for `Gastrodon-East`, `mimejr.py` for `Mime Jr.`), built on the
-form's own export and grown from its species' script; shiny looks in the games' own colours are owed as a second
-palette a script and a second file a species (plan 48, "Shiny looks in the games' own colours, and forms").
+form's own export and grown from its species' script. A shiny look is no file: its colours are a row of
+`Data/shiny-colours.json`, read off the plain and the shiny 3D picture by `tools/BlenderAnim/blender/shinytable.py`,
+which is run for a species after it is sculpted again (plan 48, "Shiny looks in the games' own colours, and forms").
+
+A form of the Max energy is a dozen lines on `maxlib.py` (`grow("<mega>", lay)`). A script that borrows down a long
+line of siblings and takes minutes or gigabytes to build asks for `sculptkit.share_siblings()` before its first
+`sibling`, and is proved to build the same bytes.
 
 A species is at parity with a hand-built sculpt only with both of these, so every new script has them:
 

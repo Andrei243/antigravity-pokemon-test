@@ -1,0 +1,142 @@
+# shinytable.py: the shiny looks in the games' own colours, written as numbers into Data/shiny-colours.json.
+#
+#   blender --background --factory-startup --python tools/BlenderAnim/blender/shinytable.py -- [Name...] [--part i/n]
+#
+# With names (after a species is sculpted again) only their rows are read anew; with none, every model's, some minutes in
+# one process: `--part 0/4` to `3/4` in four at once each write a part beside the file, and `--join` puts them in it.
+# The pictures are the project's references, outside the repository (REFERENCES, or `references` beside it): the plain 3D
+# picture `pokemon/<n>_<Name>_3d.png` and the shiny one `shiny/<n>.png` (`<n>f` a female's) from the PokeAPI sprites
+# repository (`other/home`, `other/home/shiny`). They are one picture in two colourings, the same to the pixel. A form
+# whose shiny goes by a name of its own is a line of shinytable.tsv: the plain picture, the shiny's name, the model's.
+import bpy, numpy as np, sys, os, json, struct, re
+HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.abspath(os.path.join(HERE,"..","..",".."))
+def main_checkout(p):                                     # a worktree's models and references are the main checkout's
+    i=p.replace("\\","/").find("/.claude/worktrees/"); return p[:i] if i>=0 else p
+TOP=main_checkout(ROOT); REF=os.environ.get("REFERENCES",os.path.join(TOP,"..","references")).replace("\\","/")
+R=REF+"/pokemon/"; S=REF+"/shiny/"; M=os.path.join(TOP,"built","models").replace("\\","/")+"/"; DATA=os.path.join(ROOT,"PokemonPlatinumEngine","Data"); OUT=os.path.join(DATA,"shiny-colours.json")
+A=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []; JOIN="--join" in A; PART=None
+if "--part" in A: i=A.index("--part"); PART=tuple(int(x) for x in A[i+1].split("/")); del A[i:i+2]
+ONLY={a for a in A if not a.startswith("--")}
+def im(p): i=bpy.data.images.load(p); w,h=i.size; a=np.array(i.pixels[:],np.float32).reshape(-1,4); bpy.data.images.remove(i); return a
+AREA={}; KEEP=[]; BW=None
+def area(j,B,p,n):
+    def rd(i,w):
+        a=j["accessors"][i]; v=j["bufferViews"][a["bufferView"]]; o=v.get("byteOffset",0)+a.get("byteOffset",0); t={5121:np.uint8,5123:np.uint16,5125:np.uint32,5126:np.float32}[a["componentType"]]; k=t().itemsize; st=v.get("byteStride",0) or w*k
+        raw=np.frombuffer(B,np.uint8,count=(a["count"]-1)*st+w*k,offset=o); return raw[np.arange(a["count"])[:,None]*st+np.arange(w*k)[None]].copy().view(t).reshape(-1,w)
+    V=rd(p["attributes"]["POSITION"],3).astype(float); F=rd(p["indices"],1).reshape(-1,3).astype(int) if "indices" in p else np.arange(n).reshape(-1,3); A=np.linalg.norm(np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]),axis=1)/6; w=np.zeros(n)
+    for k in range(3): np.add.at(w,F[:,k],A)
+    return w+1e-12
+def colours(f):
+    d=open(f,"rb").read(); n=struct.unpack("<I",d[12:16])[0]; j=json.loads(d[20:20+n]); B=d[28+n:]; body=[]; eyes=[]; tn={}
+    for nd in j["nodes"]:
+        if "mesh" in nd: tn[nd["mesh"]]=nd.get("name","")
+    for mi,m in enumerate(j["meshes"]):
+        for p in m["primitives"]:
+            if "COLOR_0" not in p["attributes"]: continue
+            a=j["accessors"][p["attributes"]["COLOR_0"]]; v=j["bufferViews"][a["bufferView"]]; o=v.get("byteOffset",0)+a.get("byteOffset",0); w={"VEC3":3,"VEC4":4}[a["type"]]; t={5121:np.uint8,5123:np.uint16,5126:np.float32}[a["componentType"]]; k=t().itemsize; st=v.get("byteStride",0) or w*k
+            raw=np.frombuffer(B,np.uint8,count=(a["count"]-1)*st+w*k,offset=o); idx=np.arange(a["count"])[:,None]*st+np.arange(w*k)[None]; c=raw[idx].copy().view(t).reshape(-1,w)[:,:3].astype(float); c=c/(255 if t==np.uint8 else 65535 if t==np.uint16 else 1)
+            c=np.round(np.clip(c,0,1)**(1/2.2)*255); AREA[id(c)]=area(j,B,p,a["count"]); KEEP.append(c); (eyes if tn.get(mi,"").startswith("eyes") or m.get("name","").startswith("eyes") else body).append(c)
+    global BW; BW=np.concatenate([AREA[id(c)] for c in body]) if body else None
+    return np.concatenate(body) if body else None, np.concatenate(eyes) if eyes else None
+SHARE={}
+def pick(C,most,reach,share,W=None):                               # the colours that stand for them all, the commonest first
+    u,iv,n=np.unique(C.astype(np.int32),axis=0,return_inverse=True,return_counts=True); n=n.astype(float) if W is None else np.bincount(iv.ravel(),W,len(u)); out=[]; total=n.sum(); left=total
+    while len(out)<most and left>share*total:
+        i=n.argmax(); near=((u-u[i])**2).sum(1)<=reach**2; c=u[i]; out.append(c); SHARE[tuple(c.astype(int))]=n[near].sum()/total; left-=n[near].sum(); n[near]=0
+    return np.array(out,float)
+def feat(c): c=c/255.0; v=c.max(1); mn=c.min(1); l=c.mean(1,keepdims=True); return np.concatenate([(c-l)/(0.35+0.65*v[:,None])*1.6,v[:,None]*0.42],1)
+def hexof(c): return "%02X%02X%02X"%tuple(int(x) for x in c)
+# Written by hand: where a colour was paired wrongly, where the two pictures are not one pose, and where the games' shiny
+# changes so little that the reader passes it over
+HANDS={"Staryu":{"E5C14D":"D9C44F","D8AD3D":"C4AC3C"}}
+HAND={"Floette-Eternal":{"406ACF":"E39AA2","2E51AF":"C57C88","4F71D0":"E3A0A8","7C90D5":"EAB6BA","95A3D8":"EEC6C8"},"Floette-Mega":{"3E77D7":"A6DCDC","406ACF":"E39AA2","2E51AF":"C57C88","4E71D0":"E3A0A8","617DD2":"B4D8DC","9CA9DB":"D3E8E8","A8B3DE":"D8EAEA"}}
+SMALL={"Diancie-Mega":{"E3E7F2":"FBD5EA","F8F8FC":"FFF1F9","E5D8EA":"F6CDE4"},"Oinkologne":{"6A5E71":"F9CBE3","4B3D59":"F3B4D6","5E5268":"F5BFDC","554860":"F4B9D8"},"Avalugg-Hisui":{"D1E7F6":"A9DDF2","C2DEF3":"98D2EC","E7ECF3":"C9ECF9"},"Carkol":{"323035":"322B2A","424046":"443A37"},"Reuniclus":{"58A87B":"BFDCE2"},"Passimian":{"ED7F3B":"B5803C"},
+       "Tandemaus":{"BFC9E1":"E9DCC8","D0D6E5":"EFE6D8"},"Maushold":{"BFC9E1":"E9DCC8"},"Maushold-Family-Of-Three":{"BFC9E1":"E9DCC8","DCDFE8":"EFE6D8"},"Charcadet":{"F8D135":"4FC8F5","C3291C":"1E6FD8"},"Armarouge":{"FFF05A":"6FD0FF"},"Ceruledge":{"F7F5FC":"FFCF7A"}}
+def row(name,num,f,note):
+    """A model's row, or None with the reason noted."""
+    female=name.endswith("+f"); sf=S+num+("f" if female else "")+".png"; g=M+name+".glb"
+    if not os.path.exists(g): g=M+name.replace(":","")+".glb"
+    if not os.path.exists(sf) or os.path.getsize(sf)<500 or not os.path.exists(g): note.append(name+" no picture"); return None
+    a,b=im(R+f),im(sf)
+    if a.shape!=b.shape: note.append(name+" size"); return None
+    al=((a[:,3]>.98)==(b[:,3]>.98)).mean()
+    if al<.985:                                               # the same picture at another size: both cut to their outline
+        def fit(x):
+            n=int(len(x)**.5); x=x.reshape(n,n,4); m=x[...,3]>.98; y=np.where(m.any(1))[0]; z=np.where(m.any(0))[0]; q=(np.arange(320)+.5)/320
+            return x[(y[0]+q*(y[-1]+1-y[0])).astype(int)][:,(z[0]+q*(z[-1]+1-z[0])).astype(int)].reshape(-1,4)
+        a,b=fit(a),fit(b); al=((a[:,3]>.98)==(b[:,3]>.98)).mean(); al=1 if al>.94 else al
+    if al<.985: note.append(name+" %.3f"%al); return None
+    ok=(a[:,3]>.98)&(b[:,3]>.98); P,Q=a[ok,:3]*255,b[ok,:3]*255
+    if len(P)>24000: s=np.random.RandomState(1).choice(len(P),24000,False); P,Q=P[s],Q[s]
+    body,eyes=colours(g)
+    if body is None: note.append(name+" no colours"); return None
+    C=pick(body,26,13,.003,BW); 
+    if eyes is not None: E=pick(eyes,12,20,.03); C=np.concatenate([C]+[e[None] for e in E if ((C-e)**2).sum(1).min()>200])
+    FP=feat(P); rows=[]; SHARE.clear(); K=len(pick(body,26,13,.003,BW)); sh=np.array([SHARE[tuple(c.astype(int))] for c in C[:K]]); SHARE.clear()
+    J=np.concatenate([P,Q],1)//10*10+5; G=pick(J,22,30,.02); gs=np.array([SHARE[tuple(c.astype(int))] for c in G]); lab=((J[:,None]-G[None])**2).sum(2).argmin(1); gs=np.bincount(lab,minlength=len(G))/len(J); GF=feat(G[:,:3])
+    D=((feat(C[:K])[:,None]-GF[None])**2).sum(2); eps,rho=.006,.4; KK=np.exp(-D/eps)+1e-30; a_=sh/sh.sum(); b_=gs/gs.sum()+1e-6; u_=np.ones(K); v_=np.ones(len(G)); fi=rho/(rho+eps)
+    for _ in range(300): u_=(a_/(KK@v_))**fi; v_=(b_/(KK.T@u_))**fi
+    PL=u_[:,None]*KK*v_[None]
+    for ci,c in enumerate(C):
+        if ci>=K and (c.max()<70 or c.min()>225): rows.append((c,c)); continue       # an eye's ink and its white stay
+        d=((FP-feat(c[None]))**2).sum(1); n=0
+        if ci<K:
+            on=PL[ci]>=.5*PL[ci].max(); near=D[ci]<=D[ci].min()+.004
+            if sh[ci]<.05 and D[ci][on].min()>D[ci].min()+.03 or c.min()>185 and c.max()-c.min()<26 and sh[ci]<.2: on=near      # a small colour, and a white, go by themselves
+            d=np.where(on[lab],d,9.0)               # only where the whole palettes, paired by the area they cover, put it
+        for r in ((.05,.09,.15,.25,.4,.7) if ci<K else (.05,.09)):
+            w=np.exp(-d/(r*r)); n=w.sum()
+            if n>=(max(10,.15*sh[ci]*len(P)) if ci<K else 10): break
+        if n<10: rows.append((c,c)); continue
+        lum=lambda x: x@np.array([.3,.59,.11])
+        def med(X): o=np.argsort(X); k=np.cumsum(w[o]); return X[o][np.searchsorted(k,k[-1]/2)]
+        p=np.array([med(P[:,i]) for i in range(3)]); q=np.array([med(Q[:,i]) for i in range(3)])
+        if abs(p-q).max()<7: rows.append((c,c)); continue
+        lum=lambda x: x@np.array([.3,.59,.11]); k=np.clip((lum(c)+12)/(lum(p)+12),.6,1.7); t=np.clip(q*k,0,255)
+        if c.max()<60: t=np.clip(t*min(1,(lum(c)+16)/(lum(t)+1e-3)),0,255)             # what is nearly black stays nearly black
+        if c.min()>232 and t.min()>222: t=c
+        rows.append((c,t))
+    big=[i for i in range(min(K,len(rows))) if sh[i]>=.05]             # a small colour beside a great one is its shade, and goes with it
+    for i in range(min(K,len(rows))):
+        if sh[i]<.05 and big:
+            j=min(big,key=lambda q:((C[q]-C[i])**2).sum()); e=np.sqrt(((C[j]-C[i])**2).sum())
+            if e<42: k=np.clip((lum(C[i])+12)/(lum(C[j])+12),.6,1.6); rows[i]=(C[i],C[i] if (rows[j][0]==rows[j][1]).all() else np.clip(rows[j][1]*k,0,255))
+    if name in HANDS: rows=[(c,np.array([int(HANDS[name]["%02X%02X%02X"%tuple(c.astype(int))][q:q+2],16) for q in (0,2,4)],float)) if "%02X%02X%02X"%tuple(c.astype(int)) in HANDS[name] else (c,t) for c,t in rows]
+    return " ".join("%02X%02X%02X%s"%(*c.astype(int),"" if (c==t).all() else ">%02X%02X%02X"%tuple(np.round(t).astype(int))) for c,t in rows)
+names={}
+for f in sorted(os.listdir(R)):
+    m=re.match(r"^(\d+)_(.+)_3d\.png$",f)
+    if m: names[{"Type Null":"Type: Null"}.get(m[2],m[2])]=(m[1],f)
+for l in open(os.path.join(HERE,"shinytable.tsv"),encoding="utf8"):
+    a=l.rstrip("\n").split("\t"); names[a[2]]=(a[1],a[0])
+species=json.load(open(os.path.join(DATA,"species.json"),encoding="utf8")); num={}
+for s in species:
+    num[s["name"]]=s["dexNumber"]
+    for f in s.get("forms") or []: num[f["name"]]=s["dexNumber"]
+names={n:v for n,v in names.items() if n.replace("+f","") in num}; table=json.load(open(OUT,encoding="utf8")) if os.path.exists(OUT) else {}; note=[]; got={}
+if JOIN:
+    for i in range(64):
+        p=OUT.replace(".json",f".part{i}.json")
+        if os.path.exists(p): got.update(json.load(open(p,encoding="utf8"))); os.remove(p)
+    table={}
+else:
+    for i,(n,(k,f)) in enumerate(names.items()):
+        if ONLY and n not in ONLY or PART and i%PART[1]!=PART[0]: continue
+        r=row(n,k,f,note)
+        if r: got[n]=r
+if PART: json.dump(got,open(OUT.replace(".json",f".part{PART[0]}.json"),"w",encoding="utf8"),ensure_ascii=False); print("SHINY part",PART,len(got),"rows; without:",note); sys.exit()
+for n,h in HAND.items():
+    if ONLY and n not in ONLY: continue
+    b,_=colours(M+n+".glb"); got[n]=" ".join(hexof(c)+(">"+h[hexof(c)] if hexof(c) in h else "") for c in pick(b,26,13,.004))
+for n in got:
+    if n.startswith("Vivillon"): SMALL[n]={"B0B0B6":"F2F2F4","4B4B53":"8E8F8E"}
+    if n in SMALL: got[n]=" ".join(w[:6]+">"+SMALL[n][w[:6]] if w[:6] in SMALL[n] else w for w in got[n].split())
+table.update(got)
+for n in num:                                              # a Mega Dynamax form: its Mega's row, and what its Max energy adds in its own colours
+    if not n.endswith("-Mmax") or not os.path.exists(M+n+".glb") or ONLY and "Mmax" not in ONLY and n not in ONLY and n[:-5] not in ONLY: continue
+    base=table.get(n[:-5]) or table.get(n.split("-Mega")[0])
+    if not base: continue
+    P=[np.array([int(w[i:i+2],16) for i in (0,2,4)],float) for w in base.split()]; b,_=colours(M+n+".glb"); table[n]=base+"".join(" "+hexof(c) for c in pick(b,40,13,.003) if min(((c-p)**2).sum() for p in P)>400)
+table={n:r for n,r in table.items() if ">" in r or n=="Minior"}         # a picture that is only the plain one again (Minior's shell is, in the games)
+table=dict(sorted(table.items(),key=lambda kv:(num[kv[0].replace("+f","")],"-" in kv[0],kv[0])))
+open(OUT,"w",encoding="utf8",newline="\n").write("{\n"+",\n".join(f"  {json.dumps(k,ensure_ascii=False)}: {json.dumps(v)}" for k,v in table.items())+"\n}\n"); print("SHINY",len(got),"read,",len(table),"rows; without:",note)

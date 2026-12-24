@@ -62,6 +62,29 @@ internal sealed class ShinyPalette
         Greys = greys;
     }
 
+    /// <summary>The model's own colours with their shiny ones, where the games' are known (plan 48 · BL-S), or none.</summary>
+    public IReadOnlyList<ShinyPair> Pairs { get; private init; } = Array.Empty<ShinyPair>();
+
+    /// <summary>A palette of the games' own colours, a pair for each colour the model has.</summary>
+    public static ShinyPalette Exact(string species, Color main, IReadOnlyList<ShinyPair> pairs) => new(species, 0f, main) { Pairs = pairs };
+
+    /// <summary>
+    /// A colour by the pairs: each moves it as it moves its own, the nearest by far the most, so a colour of the table
+    /// comes out as the table has it and a blend between two of them as the blend of their shiny ones.
+    /// </summary>
+    private Color ByPairs(Color c)
+    {
+        float sum = 0f, r = 0f, g = 0f, b = 0f;
+        foreach (var pair in Pairs)
+        {
+            float x = c.R - pair.From.R, y = c.G - pair.From.G, z = c.B - pair.From.B;
+            float d = x * x + y * y + z * z + 1f, w = 1f / (d * d);
+            sum += w; r += w * (pair.To.R - pair.From.R); g += w * (pair.To.G - pair.From.G); b += w * (pair.To.B - pair.From.B);
+        }
+        return new Color((int)Math.Clamp(MathF.Round(c.R + r / sum), 0f, 255f), (int)Math.Clamp(MathF.Round(c.G + g / sum), 0f, 255f),
+            (int)Math.Clamp(MathF.Round(c.B + b / sum), 0f, 255f), c.A);
+    }
+
     /// <summary>Whether the palette is the table's.</summary>
     public bool Picked => Rules.Count > 0 || Greys != null;
 
@@ -75,6 +98,7 @@ internal sealed class ShinyPalette
     /// <summary>A colour of the body (a vertex's, a mark's, the eyelid's) in the shiny's colours.</summary>
     public Color Map(Color c)
     {
+        if (Pairs.Count > 0) return ByPairs(c);
         var (h, s, v) = ToHsv(c);
         bool nearMain = Math.Abs(c.R - Main.R) <= MainReach && Math.Abs(c.G - Main.G) <= MainReach && Math.Abs(c.B - Main.B) <= MainReach;
         if (Picked)
@@ -113,6 +137,7 @@ internal sealed class ShinyPalette
         sb.Append(Species).Append('|').Append(Angle.ToString("R", CultureInfo.InvariantCulture)).Append('|').Append(Main.R).Append(',').Append(Main.G).Append(',').Append(Main.B);
         foreach (var r in Rules) sb.Append('|').Append(r.From).Append('-').Append(r.To).Append('>').Append(r.Hue).Append('x').Append(r.Saturation.ToString("R", CultureInfo.InvariantCulture)).Append('x').Append(r.Value.ToString("R", CultureInfo.InvariantCulture));
         if (Greys is { } g) sb.Append("|grey>").Append(g.Hue).Append('x').Append(g.Saturation.ToString("R", CultureInfo.InvariantCulture)).Append('x').Append(g.Value.ToString("R", CultureInfo.InvariantCulture));
+        foreach (var pair in Pairs) sb.Append('|').Append(pair.From.R).Append(',').Append(pair.From.G).Append(',').Append(pair.From.B).Append('>').Append(pair.To.R).Append(',').Append(pair.To.G).Append(',').Append(pair.To.B);
         return sb.ToString();
     }
 
@@ -161,7 +186,7 @@ internal sealed class ShinyPalette
 internal static class ShinyPalettes
 {
     /// <summary>Raise when a palette changes, so the shiny sprites baked are baked again (the plain ones never are).</summary>
-    public const int Version = 1;
+    public const int Version = 2;
 
     /// <summary>The angle the rule turns a species' colours by: 60° + (47 × its National number mod 240)°.</summary>
     public static float AngleOf(int nationalNumber) => 60f + (47 * Math.Max(0, nationalNumber)) % 240;
@@ -178,11 +203,15 @@ internal static class ShinyPalettes
     private static string SpeciesOf(string model) =>
         PokemonDatabase.Get(model)?.Name ?? PokemonDatabase.SpeciesOfForm(model)?.Name ?? model;
 
-    /// <summary>A model's shiny palette, from its name (a species or a form, never a look name) and the colours of its mesh.</summary>
-    public static ShinyPalette For(string model, IReadOnlyList<Color> colors)
+    /// <summary>
+    /// A model's shiny palette, from its name (a species or a form, or its female look, never a shiny one) and the colours
+    /// of its mesh: the games' own colours where they are known, else the table's row, else the rule.
+    /// </summary>
+    public static ShinyPalette For(string look, IReadOnlyList<Color> colors)
     {
         var main = MainColor(colors);
-        string species = SpeciesOf(model);
+        string model = PokemonPlatinumEngine.Models.PokemonLook.Base(look), species = SpeciesOf(model);
+        if (ShinyColours.RowOf(look, species) is { } row) return ShinyPalette.Exact(species, main, ShinyColours.Parse(row));
         float angle = AngleOf(NumberOf(model));
         return Table.TryGetValue(species, out var picked)
             ? new ShinyPalette(species, angle, main, picked.Rules, picked.Greys)
@@ -193,9 +222,10 @@ internal static class ShinyPalettes
     /// What a model's palette is made by, as text, without its mesh (its main colour is the sculpt's, which the
     /// model's own signature already covers): the table's row, or the rule's angle. What a shiny signature hashes.
     /// </summary>
-    public static string Describe(string model)
+    public static string Describe(string look)
     {
-        string species = SpeciesOf(model);
+        string model = PokemonPlatinumEngine.Models.PokemonLook.Base(look), species = SpeciesOf(model);
+        if (ShinyColours.RowOf(look, species) is { } row) return ShinyPalette.Exact(species, default, ShinyColours.Parse(row)).Describe();
         var palette = Table.TryGetValue(species, out var picked)
             ? new ShinyPalette(species, AngleOf(NumberOf(model)), default, picked.Rules, picked.Greys)
             : new ShinyPalette(species, AngleOf(NumberOf(model)), default);
