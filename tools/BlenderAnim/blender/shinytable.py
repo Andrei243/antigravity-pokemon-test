@@ -1,6 +1,6 @@
 # shinytable.py: the shiny looks in the games' own colours, written as numbers into Data/shiny-colours.json.
 #
-#   blender --background --factory-startup --python tools/BlenderAnim/blender/shinytable.py -- [Name...] [--part i/n]
+#   blender --background --factory-startup --python tools/BlenderAnim/blender/shinytable.py -- [Name...] [--carpathia] [--part i/n]
 #
 # With names (after a species is sculpted again) only their rows are read anew; with none, every model's, some minutes in
 # one process: `--part 0/4` to `3/4` in four at once each write a part beside the file, and `--join` puts them in it.
@@ -16,7 +16,7 @@ TOP=main_checkout(ROOT); REF=os.environ.get("REFERENCES",os.path.join(TOP,"..","
 R=REF+"/pokemon/"; S=REF+"/shiny/"; M=os.path.join(TOP,"built","models").replace("\\","/")+"/"; DATA=os.path.join(ROOT,"PokemonPlatinumEngine","Data"); OUT=os.path.join(DATA,"shiny-colours.json")
 A=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []; JOIN="--join" in A; PART=None
 if "--part" in A: i=A.index("--part"); PART=tuple(int(x) for x in A[i+1].split("/")); del A[i:i+2]
-ONLY={a for a in A if not a.startswith("--")}
+ONLY={a for a in A if not a.startswith("--")}; CARPATHIA="--carpathia" in A
 def im(p): i=bpy.data.images.load(p); w,h=i.size; a=np.array(i.pixels[:],np.float32).reshape(-1,4); bpy.data.images.remove(i); return a
 AREA={}; KEEP=[]; BW=None
 def area(j,B,p,n):
@@ -50,16 +50,29 @@ def hexof(c): return "%02X%02X%02X"%tuple(int(x) for x in c)
 # changes so little that the reader passes it over
 HANDS={"Staryu":{"E5C14D":"D9C44F","D8AD3D":"C4AC3C"}}
 HAND={"Floette-Eternal":{"406ACF":"E39AA2","2E51AF":"C57C88","4F71D0":"E3A0A8","7C90D5":"EAB6BA","95A3D8":"EEC6C8"},"Floette-Mega":{"3E77D7":"A6DCDC","406ACF":"E39AA2","2E51AF":"C57C88","4E71D0":"E3A0A8","617DD2":"B4D8DC","9CA9DB":"D3E8E8","A8B3DE":"D8EAEA"}}
-SMALL={"Diancie-Mega":{"E3E7F2":"FBD5EA","F8F8FC":"FFF1F9","E5D8EA":"F6CDE4"},"Oinkologne":{"6A5E71":"F9CBE3","4B3D59":"F3B4D6","5E5268":"F5BFDC","554860":"F4B9D8"},"Avalugg-Hisui":{"D1E7F6":"A9DDF2","C2DEF3":"98D2EC","E7ECF3":"C9ECF9"},"Carkol":{"323035":"322B2A","424046":"443A37"},"Reuniclus":{"58A87B":"BFDCE2"},"Passimian":{"ED7F3B":"B5803C"},
+SMALL={"Zimbrel":{"E1BE84":"C4662F","ECCF99":"D67A3E","E3C593":"CB6E36","F0D6A5":"DE8A4C","C2A17D":"9C5730","D9B57E":"B85F2D","C9A272":"A85629","A77F50":"8A4724","D1AB78":"B05A2B"},
+       "Meduzel":{"C3D5E7":"2F8E7C","DBE7F1":"45A58E","BEC9E4":"2F8E7C","CEDCEB":"3C9C86","ADC2DA":"277B6C","AAD8E4":"57B79A","94ADD1":"226D61","BCBCE2":"2C8575","A7B2D0":"277B6C","FBFEFF":"A9E2C4","C8B7CF":"E27C5E","A78FD7":"D9663F","B9AFDF":"EA8C68","9E95BF":"C96A4C"},
+       "Meduzaur":{"D2DCF6":"3F9E8A","B2C7EB":"2F8A7A","BED5F2":"379483","A9BAE7":"2A8071","C8C7F0":"4AA993","95D0E7":"5CBBA0","6F6BB3":"1F5F57","6E77BB":"226B61","7359AC":"8C3A30"},
+       "Calutregal":{"F08879":"3E9E78","F7A693":"63B98F","F39584":"4FAA82","E68273":"358C6A","F3AF9F":"78C49C","8DDECA":"E9DFA8"},"Tambalet":{"996132":"7A2630","934130":"6B1F2A","7D3325":"5A1A24"},
+       "Furtunaur":{"5CCAFF":"FFC84A","339AD5":"E09A3A","A7E7FF":"FFEBB0"},"Diancie-Mega":{"E3E7F2":"FBD5EA","F8F8FC":"FFF1F9","E5D8EA":"F6CDE4"},"Oinkologne":{"6A5E71":"F9CBE3","4B3D59":"F3B4D6","5E5268":"F5BFDC","554860":"F4B9D8"},"Avalugg-Hisui":{"D1E7F6":"A9DDF2","C2DEF3":"98D2EC","E7ECF3":"C9ECF9"},"Carkol":{"323035":"322B2A","424046":"443A37"},"Reuniclus":{"58A87B":"BFDCE2"},"Passimian":{"ED7F3B":"B5803C"},
        "Tandemaus":{"BFC9E1":"E9DCC8","D0D6E5":"EFE6D8"},"Maushold":{"BFC9E1":"E9DCC8"},"Maushold-Family-Of-Three":{"BFC9E1":"E9DCC8","DCDFE8":"EFE6D8"},"Charcadet":{"F8D135":"4FC8F5","C3291C":"1E6FD8"},"Armarouge":{"FFF05A":"6FD0FF"},"Ceruledge":{"F7F5FC":"FFCF7A"}}
+def cut_out(p):
+    """A drawing on white, its background made clear (the white that reaches its edge) and its ink with it: a dark line is no colour of the creature's, a dark patch is."""
+    i=bpy.data.images.load(p); i.scale(480,480); a=np.array(i.pixels[:],np.float32).reshape(480,480,4); bpy.data.images.remove(i); w=a[...,:3].min(2)>.93; bg=np.zeros_like(w); bg[0],bg[-1],bg[:,0],bg[:,-1]=w[0],w[-1],w[:,0],w[:,-1]
+    while True:
+        n=bg.copy(); n[1:]|=bg[:-1]; n[:-1]|=bg[1:]; n[:,1:]|=bg[:,:-1]; n[:,:-1]|=bg[:,1:]; n&=w
+        if (n==bg).all(): break
+        bg=n
+    d=a[...,:3].max(2)<.24; c=np.pad(d.astype(float),4).cumsum(0).cumsum(1); c=np.pad(c,((1,0),(1,0))); m=c[9:,9:]-c[:-9,9:]-c[9:,:-9]+c[:-9,:-9]; e=bg.copy(); e[1:]|=bg[:-1]; e[:-1]|=bg[1:]; e[:,1:]|=bg[:,:-1]; e[:,:-1]|=bg[:,1:]
+    a[...,3]=np.where(e|(d&(m<48)),0,1); return a.reshape(-1,4)
 def row(name,num,f,note):
     """A model's row, or None with the reason noted."""
-    female=name.endswith("+f"); sf=S+num+("f" if female else "")+".png"; g=M+name+".glb"
+    female=name.endswith("+f"); drawn=os.path.isabs(f); f=f if drawn else R+f; sf=num if drawn else S+num+("f" if female else "")+".png"; g=M+name+".glb"
     if not os.path.exists(g): g=M+name.replace(":","")+".glb"
     if not os.path.exists(sf) or os.path.getsize(sf)<500 or not os.path.exists(g): note.append(name+" no picture"); return None
-    a,b=im(R+f),im(sf)
+    a,b=(cut_out(f),cut_out(sf)) if drawn else (im(f),im(sf))
     if a.shape!=b.shape: note.append(name+" size"); return None
-    al=((a[:,3]>.98)==(b[:,3]>.98)).mean()
+    al=1 if drawn else ((a[:,3]>.98)==(b[:,3]>.98)).mean()          # a drawing's shiny is its own picture recoloured, looked at when it was made
     if al<.985:                                               # the same picture at another size: both cut to their outline
         def fit(x):
             n=int(len(x)**.5); x=x.reshape(n,n,4); m=x[...,3]>.98; y=np.where(m.any(1))[0]; z=np.where(m.any(0))[0]; q=(np.arange(320)+.5)/320
@@ -73,7 +86,7 @@ def row(name,num,f,note):
     C=pick(body,26,13,.003,BW); 
     if eyes is not None: E=pick(eyes,12,20,.03); C=np.concatenate([C]+[e[None] for e in E if ((C-e)**2).sum(1).min()>200])
     FP=feat(P); rows=[]; SHARE.clear(); K=len(pick(body,26,13,.003,BW)); sh=np.array([SHARE[tuple(c.astype(int))] for c in C[:K]]); SHARE.clear()
-    J=np.concatenate([P,Q],1)//10*10+5; G=pick(J,22,30,.02); gs=np.array([SHARE[tuple(c.astype(int))] for c in G]); lab=((J[:,None]-G[None])**2).sum(2).argmin(1); gs=np.bincount(lab,minlength=len(G))/len(J); GF=feat(G[:,:3])
+    J=np.concatenate([P,Q],1)//10*10+5; G=pick(J,*((44,26,.004) if drawn else (22,30,.02))); gs=np.array([SHARE[tuple(c.astype(int))] for c in G]); lab=((J[:,None]-G[None])**2).sum(2).argmin(1); gs=np.bincount(lab,minlength=len(G))/len(J); GF=feat(G[:,:3])
     D=((feat(C[:K])[:,None]-GF[None])**2).sum(2); eps,rho=.006,.4; KK=np.exp(-D/eps)+1e-30; a_=sh/sh.sum(); b_=gs/gs.sum()+1e-6; u_=np.ones(K); v_=np.ones(len(G)); fi=rho/(rho+eps)
     for _ in range(300): u_=(a_/(KK@v_))**fi; v_=(b_/(KK.T@u_))**fi
     PL=u_[:,None]*KK*v_[None]
@@ -82,10 +95,11 @@ def row(name,num,f,note):
         d=((FP-feat(c[None]))**2).sum(1); n=0
         if ci<K:
             on=PL[ci]>=.5*PL[ci].max(); near=D[ci]<=D[ci].min()+.004
-            if sh[ci]<.05 and D[ci][on].min()>D[ci].min()+.03 or c.min()>185 and c.max()-c.min()<26 and sh[ci]<.2: on=near      # a small colour, and a white, go by themselves
+            if sh[ci]<.05 and D[ci][on].min()>D[ci].min()+(.004 if drawn else .03) or c.min()>185 and c.max()-c.min()<26 and sh[ci]<.2: on=near      # a small colour, and a white, go by themselves
             d=np.where(on[lab],d,9.0)               # only where the whole palettes, paired by the area they cover, put it
         for r in ((.05,.09,.15,.25,.4,.7) if ci<K else (.05,.09)):
             w=np.exp(-d/(r*r)); n=w.sum()
+            if drawn and ci<K and sh[ci]<.06 and c.max()-c.min()>.4*c.max(): w=w*((Q.max(1)-Q.min(1))/np.maximum(Q.max(1),1)+.03)**2       # a small vivid mark: read where its shiny is vivid, not at its pale rim
             if n>=(max(10,.15*sh[ci]*len(P)) if ci<K else 10): break
         if n<10: rows.append((c,c)); continue
         lum=lambda x: x@np.array([.3,.59,.11])
@@ -93,7 +107,7 @@ def row(name,num,f,note):
         p=np.array([med(P[:,i]) for i in range(3)]); q=np.array([med(Q[:,i]) for i in range(3)])
         if abs(p-q).max()<7: rows.append((c,c)); continue
         lum=lambda x: x@np.array([.3,.59,.11]); k=np.clip((lum(c)+12)/(lum(p)+12),.6,1.7); t=np.clip(q*k,0,255)
-        if c.max()<60: t=np.clip(t*min(1,(lum(c)+16)/(lum(t)+1e-3)),0,255)             # what is nearly black stays nearly black
+        if c.max()<60 and not (drawn and ci<K and sh[ci]>.2): t=np.clip(t*min(1,(lum(c)+16)/(lum(t)+1e-3)),0,255)             # what is nearly black stays nearly black
         if c.min()>232 and t.min()>222: t=c
         rows.append((c,t))
     big=[i for i in range(min(K,len(rows))) if sh[i]>=.05]             # a small colour beside a great one is its shade, and goes with it
@@ -109,6 +123,10 @@ for f in sorted(os.listdir(R)):
     if m: names[{"Type Null":"Type: Null"}.get(m[2],m[2])]=(m[1],f)
 for l in open(os.path.join(HERE,"shinytable.tsv"),encoding="utf8"):
     a=l.rstrip("\n").split("\t"); names[a[2]]=(a[1],a[0])
+CARP=os.path.join(ROOT,"docs","art","reference","gemini","carpathia")            # Carpathia's own: Gemini's drawings of them, and of their shinies
+for f in sorted(os.listdir(CARP)):
+    m=re.match(r"^\d+-(Carpathian-)?(.+)\.jpg$",f)
+    if m: names[m[2]+("-Carpathia" if m[1] else "")]=(os.path.join(CARP,"shiny",f),os.path.join(CARP,f))
 species=json.load(open(os.path.join(DATA,"species.json"),encoding="utf8")); num={}
 for s in species:
     num[s["name"]]=s["dexNumber"]
@@ -118,10 +136,9 @@ if JOIN:
     for i in range(64):
         p=OUT.replace(".json",f".part{i}.json")
         if os.path.exists(p): got.update(json.load(open(p,encoding="utf8"))); os.remove(p)
-    table={}
 else:
     for i,(n,(k,f)) in enumerate(names.items()):
-        if ONLY and n not in ONLY or PART and i%PART[1]!=PART[0]: continue
+        if ONLY and n not in ONLY or CARPATHIA and not os.path.isabs(f) or PART and i%PART[1]!=PART[0]: continue
         r=row(n,k,f,note)
         if r: got[n]=r
 if PART: json.dump(got,open(OUT.replace(".json",f".part{PART[0]}.json"),"w",encoding="utf8"),ensure_ascii=False); print("SHINY part",PART,len(got),"rows; without:",note); sys.exit()
@@ -133,8 +150,9 @@ for n in got:
     if n in SMALL: got[n]=" ".join(w[:6]+">"+SMALL[n][w[:6]] if w[:6] in SMALL[n] else w for w in got[n].split())
 table.update(got)
 for n in num:                                              # a Mega Dynamax form: its Mega's row, and what its Max energy adds in its own colours
-    if not n.endswith("-Mmax") or not os.path.exists(M+n+".glb") or ONLY and "Mmax" not in ONLY and n not in ONLY and n[:-5] not in ONLY: continue
-    base=table.get(n[:-5]) or table.get(n.split("-Mega")[0])
+    tale=n.endswith("-Tale")                               # and a creature in its Tale the same: its own row, and what the Tale puts on it
+    if not (tale or n.endswith("-Mmax")) or not os.path.exists(M+n+".glb") or ONLY and n[-4:] not in ONLY and n not in ONLY and n[:-5] not in ONLY: continue
+    base=table.get(n[:-5]) or (None if tale else table.get(n.split("-Mega")[0]))
     if not base: continue
     P=[np.array([int(w[i:i+2],16) for i in (0,2,4)],float) for w in base.split()]; b,_=colours(M+n+".glb"); table[n]=base+"".join(" "+hexof(c) for c in pick(b,40,13,.003) if min(((c-p)**2).sum() for p in P)>400)
 table={n:r for n,r in table.items() if ">" in r or n=="Minior"}         # a picture that is only the plain one again (Minior's shell is, in the games)

@@ -14,6 +14,10 @@ using System.Text.RegularExpressions;
 //       sides (a front three-quarter view, a side view, a three-quarter view from behind) on one wide sheet,
 //       docs/art/reference/gemini/<set>/views/<No>-<Name>.jpg; --single asks for one square render from the front
 //       three-quarter (<set>/views/<No>-<Name>-front.jpg). A sculptor's second reference: what the back holds.
+//   dotnet run --project tools/GeminiArt -- shiny --set carpathia [--force] [--limit <n>] [name ...]
+//       a creature's own picture sent back to be recoloured as its shiny form, Gemini choosing the palette; a later stage
+//       is also shown the shiny of the stage before it. <set>/shiny/<No>-<Name>.jpg, the same drawing in other colours:
+//       tools/BlenderAnim/blender/shinytable.py reads what each colour of the model becomes off the two.
 // The key is read from the GEMINI_API_KEY environment variable and never written anywhere.
 // Pictures go to docs/art/reference/gemini/<set>/: references for the sculptors, not game art, not shipped.
 // A brief that evolves from another brief of its set (the other's "- **Evolution**: into <Name>") is sent the other's
@@ -92,6 +96,9 @@ static class Cli
 
             case "views":
                 return await Views(root, chosen, model, size, delay, limit, force, outDir, single);
+
+            case "shiny":
+                return await Shiny(root, all, chosen, model, size, delay, limit, force);
 
             default:
                 Console.Error.WriteLine($"unknown command {verb}");
@@ -211,6 +218,53 @@ static class Cli
 
             Console.Write($"{b.Set}/{b.Slug} {(single ? "front" : "views")} ... ");
             var result = await Ask(http, model, size, b.ViewsPrompt(single), dir, new[] { await File.ReadAllBytesAsync(drawn) }, single ? "1:1" : "16:9");
+            if (result.Bytes == null)
+            {
+                Console.WriteLine("FAILED: " + result.Error);
+                failed++;
+                if (result.Fatal) return 1;
+            }
+            else
+            {
+                await File.WriteAllBytesAsync(path, result.Bytes);
+                Console.WriteLine($"{result.Bytes.Length / 1024} KB");
+                made++;
+            }
+            await Task.Delay(delay);
+        }
+        Console.WriteLine($"made {made}, kept {skipped}, failed {failed}" + (undrawn > 0 ? $", with no picture to start from {undrawn}" : ""));
+        return failed == 0 ? 0 : 1;
+    }
+
+    /// <summary>A creature's own picture recoloured as its shiny form, the stages of a line in their order.</summary>
+    static async Task<int> Shiny(string root, List<Brief> all, List<Brief> chosen, string model, string size, int delay, int limit, bool force)
+    {
+        string? key = Environment.GetEnvironmentVariable("GEMINI_API_KEY");
+        if (string.IsNullOrWhiteSpace(key))
+        {
+            Console.Error.WriteLine("set GEMINI_API_KEY first (the key is only read from the environment).");
+            return 2;
+        }
+        if (chosen.Count == 0) { Console.Error.WriteLine("nothing matches."); return 2; }
+
+        using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(4) };
+        http.DefaultRequestHeaders.Add("x-goog-api-key", key);
+
+        int made = 0, skipped = 0, failed = 0, undrawn = 0;
+        foreach (var b in chosen)
+        {
+            if (made >= limit) break;
+            string set = Path.Combine(root, "docs", "art", "reference", "gemini", b.Set), dir = Path.Combine(set, "shiny");
+            string drawn = Path.Combine(set, b.Slug + ".jpg"), path = Path.Combine(dir, b.Slug + ".jpg");
+            if (!File.Exists(drawn)) { undrawn++; continue; }
+            if (File.Exists(path) && !force) { skipped++; continue; }
+            Directory.CreateDirectory(dir);
+
+            var images = new List<byte[]> { await File.ReadAllBytesAsync(drawn) };
+            string? before = b.From == null ? null : Path.Combine(dir, (Briefs.Before(all, b)?.Slug ?? Briefs.SlugOf(b.From)) + ".jpg");
+            if (before != null && File.Exists(before)) images.Add(await File.ReadAllBytesAsync(before));
+            Console.Write($"{b.Set}/{b.Slug} shiny ... ");
+            var result = await Ask(http, model, size, b.ShinyPrompt(images.Count > 1), dir, images);
             if (result.Bytes == null)
             {
                 Console.WriteLine("FAILED: " + result.Error);
@@ -447,6 +501,22 @@ record Brief(string Set, string Name, string Slug, string Typing, string Categor
         if (Size.Length > 0) sb.AppendLine($"Real-world size: {Size}");
         sb.AppendLine("The written brief the drawing was made from, to settle what a part is where the drawing is unclear:");
         sb.AppendLine(Look);
+        return sb.ToString();
+    }
+
+    public string ShinyPrompt(bool family)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("The first picture is a creature of a monster-catching role-playing game. Draw its SHINY form: the rare alternate colouring such games give one creature in thousands, as in Pokemon.");
+        sb.AppendLine();
+        sb.AppendLine("Think first, as the game's art director would, about which colours this creature should have: what it is, what it is made of, its type and its character. A good shiny is recognised as special at a glance, looks natural and beautiful on this body, keeps a clear relation of light and dark parts, and often tells a small story (another season, another metal or stone, another time of day, another animal's coat). Choose a palette of your own for it: change the main colour of the body clearly, choose what the secondary parts, the markings, the glowing parts and the eyes become to go with it, and leave a part as it is where that serves the design. Avoid a plain hue shift of everything, muddy or neon colours, and all-gold unless it truly suits it.");
+        if (family) sb.AppendLine("The second picture is the shiny form of the creature it evolves from. Shinies of one family belong together: let this one's palette grow out of that one's, without copying it blindly.");
+        // Left to itself the model paints every other creature midnight blue
+        else sb.AppendLine("This Pokedex already has many shinies in midnight blue, navy, violet, indigo and ice blue, often with gold or cyan marks: do not use any of these as the body's main colour. Look further: the whole range of nature, minerals, metals, porcelain, folk costume, fruit, birds and insects is open (leaf and jade greens, teal, rose, coral, crimson, wine, copper, ochre, cream, pearl, silver, chalk white, soot black, olive, turquoise, plum, sand).");
+        sb.AppendLine();
+        sb.AppendLine("Then give the SAME PICTURE recoloured, and nothing else: exactly the same drawing, line for line, the same pose, size, place in the frame, shading and plain white background. Do not move, add, remove or redraw anything, and add no sparkles, text, frame or shadow.");
+        sb.AppendLine();
+        sb.AppendLine($"About the creature: {Category}, {Typing} type. {Look}");
         return sb.ToString();
     }
 
