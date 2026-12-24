@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, srgb, inside, unit, eye_look, args, sibling
 
-g = sibling("greattusk")
+g = sibling("greattusk_first")
 on_ell = g.on_ell
 
 SILVER, SEAM = "#B6BAC4", "#767A86"

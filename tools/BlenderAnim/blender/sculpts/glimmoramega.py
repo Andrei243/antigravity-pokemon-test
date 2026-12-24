@@ -1,7 +1,7 @@
 # Glimmora-Mega sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/glimmoramega.py -- <the export's Glimmora-Mega.glb> <out.glb>
 #
-# Grown from Glimmora and Glimmet (sibling("glimmora"), whose module holds sibling("glimmet")): their deep blue
+# Grown from Glimmora and Glimmet (sibling("glimmora_first"), whose module holds sibling("glimmet")): their deep blue
 # crystal, their lilac, their pointed crystal petals (petal) and the face's cone with its eyes (cone, cone_eyes).
 # From the references (they overrule the C# sculptor's stalks of crystal and its long cone of blades): the bud has
 # burst; six great blue petals float free in a pinwheel round the heart, each a fat cupped teardrop with pale teal
@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, hull, srgb, inside, smoothstep, unit, args, sibling
 
-GM = sibling("glimmora")
+GM = sibling("glimmora_first")
 G = GM.G
 
 BLUE, BLUE_DK, TEAL, STREAK = "#1A44C0", "#132F8C", "#35BFC0", "#5CC6E8"

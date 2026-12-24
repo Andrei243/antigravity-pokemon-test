@@ -1,6 +1,6 @@
 # Munkidori sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/munkidori.py -- <the export's Munkidori.glb> <out.glb>
-# The second of the Loyal Three, its toxic chain Okidogi's (sibling("okidogi")). From the references: a monkey in a
+# The second of the Loyal Three, its toxic chain Okidogi's (sibling("okidogi_first")). From the references: a monkey in a
 # black hood of fur that falls round it like a long cloak to a ragged hem just over its feet; a bun of black hair on
 # its crown with three points rising from it; a big pale blue face, oval, with a broad muzzle standing out under it,
 # two nostrils and a sly smirk; heavy-lidded yellow eyes, the black lid lying over their top half; a pink chain round
@@ -18,7 +18,7 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, hull, ring_band, outward, srgb, inside, unit, boxy, polygon, eye_look, args,
                        sibling)
 
-ok = sibling("okidogi")
+ok = sibling("okidogi_first")
 lt = ok.lt
 
 BLACK = "#2A2A33"
