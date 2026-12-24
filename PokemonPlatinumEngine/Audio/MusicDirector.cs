@@ -337,6 +337,22 @@ public static class MusicDirector
         return classes.Select(BattleRoleOf).MaxBy(Rank);
     }
 
+    /// <summary>
+    /// The song of a battle against these trainers in a region: the one of the region's own folder the sound map names
+    /// for the first of them it names one for by id (<c>battleSongs</c>, 2026-12-24: Paldea's great battles, each its own
+    /// song), the first of that trainer's files the region has, and otherwise the song of the most important of their classes' themes (<see cref="BattleRole"/>).
+    /// </summary>
+    public static string? BattleSong(IEnumerable<Trainer> trainers, string? region, Func<string, bool> exists)
+    {
+        var foes = trainers.ToList();
+        if (!string.IsNullOrEmpty(region))
+            foreach (var foe in foes)
+                foreach (string file in SoundMap.BattleSongsOf(foe.Id))
+                    if (exists($"{region.ToLowerInvariant()}/{file}"))
+                        return $"{region.ToLowerInvariant()}/{file}";
+        return Resolve(BattleRole(foes.Select(t => t.TrainerClass)), region, exists);
+    }
+
     /// <summary>How much a battle theme matters when two trainers bring different ones: the champion's over a grunt's.</summary>
     private static int Rank(MusicRole role) => role switch
     {

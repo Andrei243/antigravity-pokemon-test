@@ -333,6 +333,16 @@ public static class AudioManager
         if (id != null) PlayMusic(id, immediate: true);
     }
 
+    /// <summary>
+    /// Cuts to the song of a battle against these trainers: the one of the region's own a foe brings by their id, or
+    /// their class's battle theme (<see cref="MusicDirector.BattleSong"/>).
+    /// </summary>
+    public static void PlayBattleMusic(IEnumerable<Trainer> trainers)
+    {
+        if (!isInitialized) return;
+        if (MusicDirector.BattleSong(trainers, Region, MusicLibrary.Exists) is { } id) PlayMusic(id, immediate: true);
+    }
+
     /// <summary>Pauses the music for a jingle (healing, an item, a level-up), then lets it carry on.</summary>
     public static void PlayFanfare(MusicRole role)
     {

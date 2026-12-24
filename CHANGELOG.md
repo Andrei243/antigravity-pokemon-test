@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Paldea's great battles are fought to techno: Team Star's bosses, the Elite Fours of Paldea and Blueberry Academy, Geeta, Nemona at the League, the professor's machine in Area Zero, and Kieran when it matters most. Nemona's first battle and Arven's play the rival's theme. New songs join the jukebox once you've heard them.
 - Eight new shapes of clothing are on sale across the boutiques: hoodies, parkas, short coats, buttoned coats, vests, robes, zip-up jackets and tall boots. Seventy-three new garments, each of which can be dyed.
 - The Indigo Disk goes on to its end: the match for the BB League's title against Kieran, Briar's strange disk and the way down under Area Zero, and Terapagos, fought as four. Afterwards Blueberry Points bring every region's first partners to the Terarium, a baker on the plaza calls twenty-five legendary Pokémon to Paldea one treat at a time, six Pokémon of another time wait in the Underdepths, and the academy has a Pokédex of its own.
 - You can fish in the open regions. Stand on a bank, a quay or a beach in Carpathia, Galar or Paldea, face the water and use your rod: each stretch of sea, lake and river has its own fish, and the better the rod, the rarer they get. No rod yet? The fishers of Plaureni, Hulbury and Cascarrafa will give you one, and better ones as you win badges.
