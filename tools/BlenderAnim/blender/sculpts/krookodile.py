@@ -1,177 +1,49 @@
 # Krookodile sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/krookodile.py -- <the export's Krookodile.glb> <out.glb>
-# Sandile and Krokorok grown into a big red crocodile standing upright (built by sandile.py's functions: the line's
-# skull with its brows, the snout with its band, bulb and nostrils, the mouth's line, the painted mask and the eyes
-# on it): a great pear of a body with a pale blue-white belly from the chest to the legs; a broad head whose top
-# corners rise into two short points, a black bandit's mask across the eyes sweeping up over the fronts of the points,
-# small pale eyes with dark pupils in it; a wide jaw flaring under the mask with white teeth hanging at its corners; a
-# long thick snout hanging forward and down, a black band round its root, a bulb with nostrils at its end; a black
-# wedge on each side of the chest pointing in toward the belly; arms carried forward and down, black round the upper
-# arm and the wrist, three white claws a hand; thick thighs fused down to the ankle, black cuffs, white claws; a
-# thick tail rising behind out to +X, banded black.
+# From its 3D picture, laid out in its pixels, read in a mirror so that it stands as its bones do, on the plane the game's front camera sees
+# (skeledirge.py's Low): a gangster of a crocodile. The black band over the eyes runs up into two peaks like a mask; the snout hangs
+# off it as long as an arm, ringed in black, wide at the nose; teeth stick out at the jaw's corners. A white barrel of a belly
+# on two great haunches, black slashes in from the sides, thin arms with hooked three-fingered hands, a banded tail held high.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from types import SimpleNamespace
 import numpy as np
-from sculptkit import Kit, ell, tube, ring_band, srgb, inside, unit, args, sibling
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-D = sibling("sandile")
-RED = "#C8404E"
-BELLY = "#DCE3EE"
-DARK = "#3A3B42"
-WHITE = "#F4F2EE"
-VOXEL = 0.0065
-
-H = SimpleNamespace(**vars(D.H))
-H.O = (0.0, -0.06, 0.635)
-H.skull_r = (0.112, 0.1, 0.082)
-H.dome_c, H.dome_r = (0.046, -0.025, 0.036), (0.052, 0.05, 0.04)
-H.saddle_c, H.saddle_r = (0.0, -0.02, 0.035), (0.045, 0.04, 0.035)
-H.cheek_c, H.cheek_r = (0.0, 0.025, -0.045), (0.105, 0.07, 0.05)
-H.snout_root, H.snout_pitch = (0.0, 0.06, -0.04), 30.0
-H.snout_c, H.snout_r = (0.0, 0.1, 0.0), (0.058, 0.14, 0.04)
-H.nose_c, H.nose_r = (0.0, 0.235, 0.006), (0.064, 0.05, 0.044)
-H.bump_c, H.bump_r = (0.024, 0.25, 0.034), (0.022, 0.02, 0.018)
-H.jaw_c, H.jaw_r = (0.0, 0.1, -0.05), (0.053, 0.13, 0.025)
-H.mouth_u, H.mouth_rise, H.mouth_corner, H.mouth_curl, H.mouth_w = -0.034, 0.02, 0.0, 0.04, 0.0034
-H.band_f, H.band_col = (0.03, 0.09), "#1C1C22"
-H.nostril, H.nostril_r = (0.024, 0.274, 0.024), 0.011
-H.eye_dir = (0.32, 1.0, 0.1)
-H.mask_ab, H.mask_out, H.mask_tilt, H.mask_reach = (0.001, 0.001), 0.0, 0.0, 0.01
-H.bridge = (0.0, 0.0, 0.0, 9.0)          # the band below is the whole mask
-H.eye_h = (0.026, 0.02)
-H.eye_look = D.eye_open(eye=srgb("#C9CCD4"), r=0.7, pupil=(-0.08, -0.05, 0.36, 0.5))
-H.glint = (-0.35, 0.35, 0.26)
-HORN = [(0.064, 0.015, 0.042), (0.1, 0.026, 0.076), (0.126, 0.05, 0.096)]
-HORN_R = [0.031, 0.02, 0.008]
-
-# The head a tenth larger than first measured (the game's shots want it so): everything in its frames scaled
-HS = 1.12
-for key in ("skull_r", "dome_c", "dome_r", "saddle_c", "saddle_r", "cheek_c", "cheek_r", "snout_root", "snout_c",
-            "snout_r", "nose_c", "nose_r", "bump_c", "bump_r", "jaw_c", "jaw_r", "nostril", "eye_h", "band_f"):
-    setattr(H, key, tuple(np.array(getattr(H, key)) * HS))
-for key in ("mouth_u", "mouth_rise", "mouth_curl", "nostril_r"):
-    setattr(H, key, getattr(H, key) * HS)
-H.O = (0.0, -0.06, 0.645)
-HORN = [tuple(np.array(p) * HS) for p in HORN]
-HORN_R = [r * HS for r in HORN_R]
-
-
-def horns_front(P, F):
-    """The fronts of the head's two points, black as the mask runs up over them."""
-    x, f, u = F.local(P)
-    out = np.zeros(len(P))
-    for s in (1, -1):
-        a, b = np.array(HORN[0]) * (s, 1, 1), np.array(HORN[-1]) * (s, 1, 1)
-        q = np.stack([x, f, u], 1) - a
-        d = b - a
-        t = np.clip(q @ d / (d @ d), 0, 1)
-        near = np.linalg.norm(q - np.outer(t, d), axis=1)
-        front = f > (a[1] + d[1] * t) - 0.004
-        out = np.maximum(out, (near < 0.05) * front * inside(t - 0.85, 0.05) * (u > 0.02))
-    return out
-
-
-def mask_band(P, F):
-    """The bandit's mask across the face: a band dipping at the middle, rising and widening outward, and running up
-    over the fronts of the head's two points."""
-    x, f, u = F.local(P)
-    ax = np.abs(x)
-    uc = 0.026 * HS + 0.22 * ax
-    h = 0.016 * HS + 0.11 * ax
-    band = inside(np.abs(u - uc) - h, 0.0025) * inside(ax - 0.112 * HS, 0.004) * (f > -0.04) * (f < 0.085)
-    return np.maximum(band, horns_front(P, F))
-
-
-H.mask_more = mask_band
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, across, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.across, nf.sharp
+RED, REDDK, REDLT, WHITE, BLUEISH, SHADE, BLACK, BLACKLT, CLAW, GREY, INK = "#C93248", "#86182C", "#EE5E70", "#F0F6F8", "#C6D6E8", "#98A8BA", "#33363C", "#565A62", "#F6F6F6", "#A8B0B8", "#0A0A0C"
+q = 0.00155
 
 
 def krookodile(src, out):
-    k = Kit(src, coat="scales")
-
-    # The body: a great pear widest at the belly, wide low hips, a broad chest, a thick neck
-    def pear(V):
-        V = V.copy()
-        V[:, :2] *= (1 + 0.12 * np.clip(-V[:, 2], 0, 1))[:, None]
-        return V
-    k.add("torso", ell((0, 0.0, 0.34), (0.165, 0.145, 0.19), deform=pear), RED, "body")
-    k.add("hips", ell((0, 0.015, 0.24), (0.16, 0.13, 0.1)), RED, "body")
-    k.add("chest", ell((0, -0.01, 0.48), (0.14, 0.11, 0.09)), RED, "body")
-    k.add("neck", tube([(0, 0.0, 0.49), (0, -0.03, 0.55), (0, -0.05, 0.6)], [0.1, 0.095, 0.09]), RED, "head")
-
-    # The pale belly down the front, and a black wedge on each side of the chest pointing in toward it
-    def belly(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        e = np.sqrt((x / 0.128) ** 2 + ((z - 0.32) / 0.2) ** 2)
-        return inside(e - 1, 0.02) * inside(y + 0.03, 0.004) * inside(-0.21 - y, 0.004)
-    k.paint(belly, BELLY)
-    def wedges(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        a, b = np.array((0.15, 0.48)), np.array((0.075, 0.37))
-        q = np.stack([np.abs(x), z], 1) - a
-        d = b - a
-        t = np.clip(q @ d / (d @ d), 0, 1)
-        dist = np.linalg.norm(q - np.outer(t, d), axis=1)
-        w = 0.022 * (1 - t) + 0.002
-        return inside(dist - w, 0.003) * inside(y + 0.02, 0.004) * inside(-0.2 - y, 0.004)
-    k.paint(wedges, DARK)
-
-    # The legs: thick thighs fused into the hips down to just above the ankle, a black cuff, a broad foot with three
-    # white claws
-    for s in (1, -1):
-        side = "R" if s > 0 else "L"
-        b, m = f"leg{side}", np.array([s, 1, 1.0])
-        k.add(f"thigh{side}", ell(np.array((0.118, 0.0, 0.18)) * m, (0.092, 0.1, 0.12)), RED, b)
-        k.add(f"shin{side}", tube(np.array([(0.13, -0.008, 0.11), (0.135, -0.018, 0.05)]) * m, [0.064, 0.06]), RED, b)
-        foot = np.array((0.137, -0.06, 0.026))
-        k.add(f"foot{side}", ell(foot * m, (0.066, 0.088, 0.028)), RED, b)
-        k.add(f"cuff{side}", ring_band(np.array((0.135, -0.016, 0.065)) * m, (0, -0.1, 1), 0.063, 0.036), DARK, b,
-              fuse=False, surface="scales")
-        for j, dx in enumerate((-0.04, 0.0, 0.04)):
-            base = foot + np.array((dx, -0.075, 0.006))
-            D.claw(k, f"claw{side}{j}", base * m, np.array((dx * 3, -1.0, -0.3)) * m, 0.05, 0.03, b, color=WHITE)
-
-    # The arms: forward and a little down, black round the upper arm and the wrist, three white claws a hand
-    for s in (1, -1):
-        side = "R" if s > 0 else "L"
-        b, m = f"arm{side}", np.array([s, 1, 1.0])
-        sh, el, wr = np.array((0.125, -0.01, 0.47)), np.array((0.205, -0.075, 0.41)), np.array((0.215, -0.17, 0.355))
-        k.add(f"arm{side}", tube(np.array([sh, el, wr]) * m, [0.048, 0.041, 0.036]), RED, b)
-        k.add(f"palm{side}", ell((wr + np.array((0, -0.025, -0.008))) * m, (0.038, 0.036, 0.032)), RED, b)
-        for j, d in enumerate([(0.45, -1, -0.35), (0.0, -1, -0.45), (-0.45, -1, -0.35)]):
-            d = unit(*d)
-            p0 = wr + np.array((0, -0.045, -0.01))
-            tip = p0 + d * 0.03
-            k.add(f"finger{side}{j}", tube(np.array([p0, tip]) * m, [0.016, 0.015]), RED, b)
-            D.claw(k, f"hclaw{side}{j}", (tip + d * 0.01) * m, d * m, 0.035, 0.022, b, color=WHITE)
-        ua, fa = el - sh, wr - el
-        k.add(f"upperband{side}", ring_band((sh + ua * 0.5) * m, ua * m, 0.046, 0.05), DARK, b, fuse=False,
-              surface="scales")
-        k.add(f"wristband{side}", ring_band((el + fa * 0.72) * m, fa * m, 0.037, 0.026), DARK, b, fuse=False,
-              surface="scales")
-
-    # The tail: thick, rising behind and out to +X, banded black to its point
-    D.banded_tail(k, "tail", [(0, 0.1, 0.25), (0.05, 0.25, 0.18), (0.13, 0.36, 0.23), (0.18, 0.41, 0.37),
-                              (0.2, 0.4, 0.52)], [0.095, 0.078, 0.06, 0.04, 0.012], RED,
-                  bands=[(0.27, 0.04), (0.44, 0.04), (0.61, 0.038), (0.77, 0.035)], tip_from=0.92, band_col=DARK)
-
-    # The head, its two points, the snout's band, the mouth's line, the nostrils, the teeth, the mask and the eyes
-    F, S = D.head(k, H, RED)
-    for s in (1, -1):
-        side = "R" if s > 0 else "L"
-        k.add(f"horn{side}", tube([F.p(*(np.array(p) * (s, 1, 1))) for p in HORN], HORN_R), RED, "head")
-    D.nostrils(k, H, S)
-    for s in (1, -1):
-        side = "R" if s > 0 else "L"
-        for j, (f, x, ln) in enumerate(((-0.01, 0.075, 0.034), (0.035, 0.062, 0.03))):
-            base = S.p(x * s, f, H.mouth_u + 0.006)
-            k.add(f"tooth{side}{j}", D.fang(base, (0.15 * s, -0.25, -1.0), ln, 0.024, 0.016, up=(0, 1, 0)), WHITE,
-                  "head", fuse=False, surface="shell")
-    D.mask(k, H, F)
-    lay = D.eyes(k, H, F)
-
-    k.build(voxel=VOXEL, smooth=4, band=0.006)
-    k.eye_states(lay)
+    k = Kit(src, coat="scales"); b = lx.Beast(k); V = Low(b, q, 262, 492, flip=True, slope=0.12)
+    V.lump("belly", "body", 266, 352, 6, (96, 94, 86), RED, 0, sub=5, fuse=True); V.flesh("chest", "body", [(270, 296, 2, 82), (274, 244, -4, 62), (272, 200, -8, 48), (264, 166, -8, 42)], RED, seg=30)
+    V.lump("skull", "head", 256, 142, 18, (90, 52, 62), RED, 0, sub=5, fuse=True); V.lump("dome", "head", 254, 114, 14, (56, 36, 48), RED, 0, sub=4, fuse=True); V.flesh("hornR", "head", [(212, 124, 26, 30), (198, 96, 20, 16), (190, 74, 16, 6), (189, 64, 15, 2)], RED, seg=18); V.flesh("hornL", "head", [(302, 128, 22, 30), (320, 102, 14, 16), (331, 86, 10, 6), (335, 78, 9, 2)], RED, seg=18)
+    face = b.skin(0.0086, 4); V.flesh("snout", "head", [(246, 184, 46, 34), (242, 204, 72, 37), (236, 238, 98, 37), (231, 268, 114, 40), (228, 288, 120, 39)], RED, seg=28); V.lump("nosepad", "head", 226, 290, 124, (45, 29, 34), RED, 0, sub=4, fuse=True); full = b.skin(0.0086, 4)
+    V.lump("thighR", "legR", 140, 412, 16, (43, 58, 46), RED, 0, sub=5, fuse=True); V.flesh("shinR", "legR", [(136, 440, 22, 40), (134, 470, 30, 35), (132, 486, 34, 32)], RED, seg=22); V.lump("thighL", "legL", 384, 408, 14, (46, 66, 48), RED, 0, sub=5, fuse=True); V.flesh("shinL", "legL", [(386, 440, 20, 42), (386, 470, 28, 36), (388, 486, 32, 33)], RED, seg=22)
+    V.flesh("tail", "tail", [(190, 372, -44, 66), (146, 360, -76, 52), (104, 332, -96, 38), (82, 292, -104, 29), (74, 246, -104, 23), (82, 200, -100, 17), (95, 164, -96, 8), (108, 142, -92, 1.5)], RED, seg=24)
+    ARMR = [(212, 218, 0, 26), (184, 208, 8, 17), (166, 202, 20, 15), (150, 218, 34, 13.5), (138, 232, 44, 15)]; ARML = [(318, 226, 2, 30), (356, 234, 10, 21), (392, 226, 20, 17.5), (412, 234, 32, 16), (424, 256, 42, 15)]
+    V.flesh("armR", "armR", ARMR, RED, seg=20); V.flesh("armL", "armL", ARML, RED, seg=20)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; on = ["belly", "chest", "skull", "dome", "horn", "snout", "nosepad", "thigh", "shin", "tail", "arm"]; sun = lambda c, r, k_: (lambda P: k_ * np.exp(-(((np.stack(V.pic(P), 1) - c) / r) ** 2).sum(1)) * (D(P) > 0)); poly = lambda O_, e=2.6: (lambda P: lx.poly_mask(X(P), Y(P), O_, edge=e))
+    b.paint(lambda P: 0.55 * smoothstep(0, -66, D(P)), REDDK, on=["belly", "chest", "skull", "dome", "thigh", "arm"]); b.paint(lambda P: 0.5 * smoothstep(150, 196, Y(P)), REDDK, on=["skull"]); b.paint(sun((250, 108), (24, 20), 0.7), REDLT, on=["dome", "skull"]); b.paint(sun((236, 244), (14, 26), 0.6), REDLT, on=["snout"]); b.paint(sun((388, 396), (14, 40), 0.7), REDLT, on=["thighL"]); b.paint(sun((136, 392), (13, 34), 0.6), REDLT, on=["thighR"]); b.paint(lambda P: 0.5 * smoothstep(284, 318, Y(P)), REDDK, on=["nosepad", "snout"])
+    white = poly(e=4.5, O_=[(284, 208), (308, 238), (330, 272), (344, 326), (354, 372), (358, 402), (334, 440), (300, 462), (230, 462), (194, 434), (176, 396), (172, 350), (178, 306), (200, 280), (240, 230), (264, 200)]); front = lambda P: smoothstep(-8, 4, D(P))
+    b.paint(lambda P: white(P) * front(P), WHITE, on=["belly", "chest"]); b.paint(lambda P: 0.75 * white(P) * front(P) * smoothstep(300, 400, Y(P)), BLUEISH, on=["belly", "chest"]); b.paint(lambda P: 0.7 * white(P) * front(P) * smoothstep(396, 446, Y(P)), SHADE, on=["belly"])
+    for O_ in ([(272, 273), (310, 252), (326, 224), (400, 214), (400, 262), (362, 262), (330, 272)], [(304, 353), (340, 333), (372, 298), (410, 290), (410, 340), (382, 326), (345, 350)], [(206, 329), (184, 306), (168, 288), (130, 290), (130, 326), (170, 324)]):
+        b.paint(lambda P, O_=O_: poly(O_)(P) * smoothstep(-60, -40, D(P)), BLACK, on=["belly", "chest"])
+    bd = lambda lo, hi, s, x0: (lambda P: smoothstep(-2, 2, Y(P) + s * (X(P) - x0) - lo) * smoothstep(2, -2, Y(P) + s * (X(P) - x0) - hi)); b.paint(lambda P: smoothstep(2, -2, Y(P) - 210), BLACK, on=["tail"]); b.paint(bd(258, 300, 0.18, 80), BLACK, on=["tail"]); b.paint(lambda P: smoothstep(-2, 2, Y(P) - 298), BLACK, on=["tail"]); b.paint(poly([(30, 316), (84, 291), (120, 288), (108, 312), (94, 342), (78, 370), (30, 372)]), RED, on=["tail"])
+    b.paint(lambda P: smoothstep(-2, 2, Y(P) - (184 + 0.004 * (X(P) - 242) ** 2)) * smoothstep(2, -2, Y(P) - (208 + 0.008 * (X(P) - 242) ** 2)), BLACK, on=["snout"]); b.paint(lambda P: smoothstep(-2, 2, X(P) - 148 + 0.6 * (Y(P) - 215)) * smoothstep(178, 173, X(P)), BLACK, on=["armR"]); b.paint(lambda P: smoothstep(-2, 2, X(P) - 382) * smoothstep(242, 238, Y(P)), BLACK, on=["armL"]); b.paint(lambda P: smoothstep(-2, 2, Y(P) - (474 + 0.17 * 30)), BLACK, on=["shin"])
+    M = lambda n, L, l=0.9, t=face, f=7.0: V.marks(n, "head", t, L, d=170, lift=l, fine=f); M("mask", [([(192, 80), (199, 106), (212, 130), (229, 152), (245, 147), (262, 152), (270, 156), (296, 136), (318, 108), (331, 88), (330, 118), (319, 146), (302, 166), (280, 177), (268, 172), (256, 160), (245, 158), (233, 165), (217, 171), (204, 161), (195, 142), (190, 112)], INK)]); M("nost", [(sharp([(191, 283), (199, 292), (200, 304), (193, 296)]), INK), (sharp([(247, 288), (243, 298), (232, 306), (236, 296)]), INK)], 0.9, full, 5); M("seam", [(line((198, 240), (206, 256), (211, 270), w=1.4), REDDK), (line((256, 246), (244, 256), (231, 270), w=1.4), REDDK)], 0.8, full, 5)
+    depth = sibling("feraligatr").depth
+    for i, (x, y) in enumerate(((190, 180), (200, 186), (296, 196), (309, 191))):
+        d = depth(V, face, x, y); V.leaf(f"tooth{i}", "head", [(x, y - 2, d - 3, 7), (x + 1, y + 6, d + 3, 5), (x + 2, y + 15, d + 4, 0.8)], WHITE, 0.8, seg=10, surface="shell")
+    for i, s in enumerate((0.35, -0.35)):
+        V.sail(f"ridge{i}", "tail", sharp([(126, 260), (163, 300), (170, 338), (132, 350), (100, 306)]), BLACK, lambda X, Y, s=s: -70 + s * (300 - np.asarray(Y, float)), 5, fine=11, surface="scales")
+    def hand(t, bone, F):
+        for i, (L, tip) in enumerate(F):
+            V.flesh(f"finger{t}{i}", bone, L, RED, seg=14); x, y, d, r = L[-1]; u = (np.array(tip, float) - (x, y, d)); V.leaf(f"nail{t}{i}", bone, [(x - u[0] * 0.15, y - u[1] * 0.15, d, 8), (*(np.array((x, y, d)) + u * 0.45), 6.5), (*tip, 0.8)], CLAW, 0.85, seg=10, surface="shell")
+    hand("R", "armR", [([(138, 232, 46, 13), (122, 219, 56, 9.5), (112, 224, 62, 8)], (122, 242, 68)), ([(140, 238, 46, 13), (118, 246, 58, 9.5), (105, 250, 64, 8)], (120, 258, 74)), ([(144, 236, 44, 13), (162, 246, 56, 9.5), (163, 256, 62, 8)], (140, 261, 72))]); hand("L", "armL", [([(424, 258, 44, 13), (444, 256, 58, 9.5), (450, 264, 64, 8)], (427, 290, 74)), ([(422, 266, 44, 13), (402, 280, 56, 9.5), (396, 292, 62, 8)], (414, 310, 70)), ([(430, 268, 42, 13), (454, 284, 52, 9.5), (460, 304, 56, 8)], (434, 322, 64))])
+    nf.claws(V, "toeR", "legR", (((112, 484, 62), (98, 498, 76)), ((126, 488, 70), (114, 503, 84)), ((144, 488, 70), (138, 504, 84))), CLAW, w=9.5); nf.claws(V, "toeL", "legL", (((376, 488, 68), (372, 504, 82)), ((394, 488, 70), (398, 505, 84)), ((410, 484, 62), (420, 499, 76))), CLAW, w=9.5)
+    b.build(voxel=0.0094, smooth=4, band=0.0045, wband=0.05)
+    hy.gaze(b, face, eyes_at(V, face, ((216, 156, 0.40), (281, 162, -0.30))), (9 * q, 11 * q), so.oval(1.0, 1.0), [(None, "#8C96A2", None), (so.oval(0.44, 0.60, (-0.06, -0.10)), INK, None), (so.oval(0.34, 0.30, (-0.10, 0.44)), "#FFFFFF", None)], INK, brow=(0.05, 0.6), rim=1.10, line=0.46, fine=0.0066, base=0.0034, shut=GREY)
     k.export(out)
 
 

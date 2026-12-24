@@ -1,164 +1,72 @@
-# Conkeldurr sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), grown from
-# Timburr's script (timburr.py, imported: its feet, hands, the way an eye is cut along its top line) as Gurdurr is:
+# Conkeldurr sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/conkeldurr.py -- <the export's Conkeldurr.glb> <out.glb>
-# From the references: the line grown old and hunched, its skin now tan. A round head carried low and forward with one
-# thick knob on a stalk standing up from the crown; a big red bulb of a nose; heavy-lidded eyes, a thick dark lid
-# straight across over the white and a black pupil just under it; a grey pointed beard under the nose; a smirk off to
-# one side. Huge shoulders and arms wound round with raised pink-purple veins in coils, pink lines on the thighs, short
-# bowed legs on small pointed feet. A grey concrete pillar in each hand, broken at both ends, the big fingers hooked
-# over its top. The pillars stand a little forward and in from where the pictures hold them, so the model is no wider
-# than it is tall.
-# Reference ratios (3D picture, knob to feet): head without the knob / height 0.33, the knob / height 0.14, head width /
-# height 0.3, shoulders and arms across / height 0.83, a pillar's height / height 0.83, a pillar's width / height 0.24.
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): an old foreman who leans on
+# two concrete columns as another would on a stick. Everything is arms: shoulders wider than he is tall, roped with pink veins that
+# stand out of the skin, great hands hooked over the tops of the pillars; between them a clown of a face, a red ball for a nose, one
+# sour eye under a heavy lid; and all of it on a short waist and bandy legs. The pillars are round, cracked and broken off below.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, unit, axes, eye_look, outward, args, sibling
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-t = sibling("timburr")
-
-TAN, VEIN, RED, BEARD = "#C8966E", "#C8709E", "#D0404E", "#A0A0A6"
-STONE, INK, MOUTH, CRACK = "#AEB0B6", "#2A2220", "#3E2A26", "#5C5E66"
-
-H = np.array([0.0, -0.105, 0.528])           # the head's middle (the head bone is at 0, -0.08, 0.46)
-HR = np.array([0.1, 0.086, 0.088])
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, across, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.across, nf.sharp
+from sculptkit import outward, spline
 
 
-NECK = np.array([0.0, -0.08, 0.44])           # the head is drawn HS times larger about this point, then sunk
-HS, SINK = 1.35, 0.022
+def depth(V, tree, X, Y):
+    """How far the skin stands before the body's plane at a pixel; the plane itself off its edge."""
+    h = tree.ray_cast(tuple(V.at(X, Y, 160)), tuple(-V.N)); return 0.0 if h[0] is None else float(V.deep(np.array([h[0]]))[0])
 
 
-def hp(p):
-    return NECK + (np.array(p, float) - NECK) * HS - np.array([0, 0, SINK])
+SKIN, SKINDK, SKINLT, VEIN, VEINDK, STONE, STONEDK, STONELT, CRACK, NOSE, NOSELT, BEARD, WHITE, INK = "#C68E62", "#8E5E3C", "#E8B88C", "#DC8496", "#A8566A", "#A2A9AD", "#7C8282", "#C9D0D4", "#6A7072", "#D43A50", "#F07882", "#A4A8AA", "#F6F6F4", "#16120E"
+q = 0.00174
 
 
-def hs(shape):
-    V, F = shape
-    return hp(V), F
+class Pressed(Low):
+    """What stands out at the sides is drawn in a little, or the game's board would cut the pillars."""
+
+    def at(V, X, Y, d=0.0):
+        e = X - 255; return Low.at(V, X if abs(e) < 55 else 255 + math.copysign(55 + (abs(e) - 55) * 0.88, e), Y, d)
+
+    def pic(V, P):
+        X, Y = Low.pic(V, P); e = X - 255; return np.where(np.abs(e) < 55, X, 255 + np.sign(e) * (55 + (np.abs(e) - 55) / 0.88)), Y
 
 
-def coil(k, name, a, b, ra, rb, turns, bone, start=0.0, lift=0.006, r=0.011):
-    """A raised vein wound round the part from a to b (radii ra to rb), fused."""
-    a, b = np.array(a, float), np.array(b, float)
-    d = b - a
-    e1, e2 = axes(d)
-    pts = []
-    for i in range(int(turns * 24) + 1):
-        s = i / (turns * 24)
-        th = start + 2 * math.pi * turns * s
-        rr = ra + (rb - ra) * s + lift
-        pts.append(a + d * s + rr * (math.cos(th) * e1 + math.sin(th) * e2))
-    k.add(name, tube(pts, [r] * len(pts), seg=12, per=3), VEIN, bone, mirror=True)
+def column(V, x, d, y0, y1, r, seg=40):
+    """A round column with flat ends, broken off unevenly below."""
+    rows = [(y0, 0.02), (y0, 0.96), (y0 + 2, 1.0), (y0 + 50, 1.0), ((y0 + y1) / 2, 1.0), (y1 - 50, 1.0), (y1 - 14, 1.0), (None, 1.0), (y1 - 9, 0.92), (y1 - 9, 0.02)]; W = []
+    for y, g in rows:
+        c = V.at(x, y1 if y is None else y, d)
+        for i in range(seg):
+            t = 2 * math.pi * i / seg; jag = V.q * (7 * abs(math.sin(2.5 * t + x)) + 4 * abs(math.sin(5.5 * t))) if y is None else 0.0; W.append(c + r * g * V.q * (math.cos(t) * V.E + math.sin(t) * V.N) + jag * Z)
+    return np.array(W), [(j * seg + i, j * seg + (i + 1) % seg, (j + 1) * seg + (i + 1) % seg, (j + 1) * seg + i) for j in range(len(rows) - 1) for i in range(seg)]
 
 
 def conkeldurr(src, out):
-    k = Kit(src, coat="fur")
-
-    # The head: round, carried low and forward, a thick knob on a stalk standing up from the crown
-    # (the whole head, its nose, beard, knob, eyes and mouth, drawn at HS about the neck and sunk between the
-    # shoulders: the game's shot showed the face a few pixels under a tiny knob)
-    k.add("head", hs(ell(H, HR)), TAN, "head")
-    k.add("jowl", hs(ell(H + (0, -0.03, -0.045), (0.085, 0.06, 0.045))), TAN, "head")
-    k.add("stalk", hs(tube([(0.0, -0.1, 0.59), (0.004, -0.088, 0.64), (0.01, -0.078, 0.668)], [0.026, 0.02, 0.019])),
-          TAN, "head")
-    k.add("knob", hs(ell((0.012, -0.074, 0.685), (0.032, 0.03, 0.034))), TAN, "head")
-    k.add("nose", outward(hs(ell((0.0, -0.205, 0.505), (0.043, 0.037, 0.039)))), RED, "head", fuse=False,
-          surface="skin")
-    # the grey beard under the nose, a pointed wedge
-    k.add("beard", hull([hp(p) for p in [(0.042, -0.178, 0.485), (-0.042, -0.178, 0.485), (0.036, -0.145, 0.48),
-                                         (-0.036, -0.145, 0.48), (0.0, -0.172, 0.418), (0.0, -0.148, 0.422),
-                                         (0.024, -0.186, 0.455), (-0.024, -0.186, 0.455)]]),
-          BEARD, "head", fuse=False, surface="hair")
-
-    # The body: a hunched heavy chest, a round belly, wide hips
-    k.add("chest", ell((0, -0.035, 0.415), (0.15, 0.115, 0.11), rot=(15, 0, 0)), TAN, "body")
-    k.add("hips", ell((0, 0.01, 0.215), (0.12, 0.088, 0.068)), TAN, "body")
-    k.add("trunk", ell((0, -0.012, 0.31), (0.138, 0.104, 0.17)), TAN, "body")        # one pear, no rolls
-
-    # The arms: huge shoulders, arms out and forward to the pillars' tops, wound with veins
-    SH, EL, WR = np.array([0.15, -0.04, 0.445]), np.array([0.235, -0.09, 0.43]), np.array([0.25, -0.14, 0.468])
-    k.add("shoulder", ell((0.158, -0.04, 0.455), (0.086, 0.082, 0.082)), TAN, "arm{s}", mirror=True)
-    k.add("upper", tube([SH, (SH + EL) / 2, EL], [0.075, 0.072, 0.064]), TAN, "arm{s}", mirror=True)
-    k.add("fore", tube([EL, WR], [0.062, 0.05]), TAN, "arm{s}", mirror=True)
-    coil(k, "veinup", (0.12, -0.03, 0.452), EL + (0.01, 0, 0), 0.08, 0.064, 2.6, "arm{s}", start=1.0)
-    coil(k, "veinfore", EL + (0.005, -0.01, 0.005), WR, 0.06, 0.05, 1.2, "arm{s}", start=2.5, r=0.01)
-    # the hand on the pillar's top, three thick fingers hooked over its front edge, a thumb on its inner side
-    k.add("palm", ell((0.262, -0.158, 0.49), (0.054, 0.052, 0.03)), TAN, "arm{s}", mirror=True)
-    for i, x in enumerate((0.302, 0.265, 0.228)):
-        k.add(f"finger{i}", tube([(x, -0.19, 0.49), (x, -0.232, 0.48), (x + 0.002, -0.24, 0.448)],
-                                 [0.021, 0.019, 0.016]), TAN, "arm{s}", mirror=True)
-    k.add("thumb", tube([(0.198, -0.15, 0.482), (0.176, -0.168, 0.455)], [0.02, 0.016]), TAN, "arm{s}", mirror=True)
-
-    # The pillars: grey concrete, squared with bevelled corners, broken at both ends, a crack or two as dark grooves
-    rs = np.random.RandomState(534)
-    def crack(line, w):
-        """A groove's outline from its middle line (a, b points), w wide."""
-        line = np.array(line, float)
-        L, R = [], []
-        for i in range(len(line)):
-            d = line[min(i + 1, len(line) - 1)] - line[max(i - 1, 0)]
-            n = np.array([-d[1], d[0]]) / np.linalg.norm(d) * w / 2
-            L.append(line[i] + n); R.append(line[i] - n)
-        return L + R[::-1]
-    for s, side in ((1, "R"), (-1, "L")):
-        cx, cy, hx, hy, b = 0.265 * s, -0.15, 0.078, 0.07, 0.017
-        front = np.array([cx, cy - hy - 0.0015, 0.0])
-        k.add(f"crackfront{side}", slab(crack([(0.012 * s, 0.4), (-0.016 * s, 0.34), (0.006 * s, 0.29),
-                                               (-0.01 * s, 0.24), (0.004 * s, 0.2)], 0.011),
-                                        front, (1, 0, 0), (0, 0, 1), 0.004), CRACK, f"arm{side}", fuse=False,
-              surface="shell")
-        k.add(f"crackfront2{side}", slab(crack([(-0.02 * s, 0.13), (0.004 * s, 0.09), (-0.008 * s, 0.05)], 0.01),
-                                         front, (1, 0, 0), (0, 0, 1), 0.004), CRACK, f"arm{side}", fuse=False,
-              surface="shell")
-        outer = np.array([cx + s * (hx + 0.0015), cy, 0.0])
-        k.add(f"crackside{side}", slab(crack([(0.02, 0.36), (-0.008, 0.3), (0.012, 0.25), (-0.004, 0.19)], 0.011),
-                                       outer, (0, 1, 0), (0, 0, 1), 0.004), CRACK, f"arm{side}", fuse=False,
-              surface="shell")
-        ring = [(hx - b, hy), (hx, hy - b), (hx, -hy + b), (hx - b, -hy), (-hx + b, -hy), (-hx, -hy + b),
-                (-hx, hy - b), (-hx + b, hy)]
-        pts = []
-        for i, (x, y) in enumerate(ring):
-            pts.append((cx + x, cy + y, 0.004 + 0.03 * rs.rand()))
-            pts.append((cx + x, cy + y, 0.43 + 0.035 * rs.rand()))
-        k.add(f"pillar{side}", hull(pts), STONE, f"arm{side}", fuse=False, surface="shell")
-
-    # The legs: short, bowed, thick thighs with pink lines on them, small feet with pointed toes
-    k.add("thigh", ell((0.095, 0.0, 0.15), (0.076, 0.07, 0.082)), TAN, "leg{s}", mirror=True)
-    k.add("veinthigh", tube([(0.06, -0.06, 0.17), (0.11, -0.055, 0.15), (0.155, -0.02, 0.15)], [0.01, 0.011, 0.009],
-                            seg=12), VEIN, "leg{s}", mirror=True)
-    k.add("shin", tube([(0.105, 0.0, 0.09), (0.116, -0.014, 0.035)], [0.048, 0.042]), TAN, "leg{s}", mirror=True)
-    t.foot(k, (0.122, -0.04, 0.018), (0.048, 0.062, 0.018), TAN, "leg{s}")
-
-    # The smirk, off toward +X beside the beard
-    CS, CM = srgb(TAN), srgb(MOUTH)
-    def smirk(u, v):
-        c_ = np.tile(CS, (len(u), 1))
-        c_[(np.abs(v - (-0.2 + 0.5 * (u + 1) ** 2 / 4 * 1.6)) < 0.32) & (np.abs(u) < 0.92)] = CM
-        return c_
-    MP, _ = t.front_of(H + (0, -0.03, -0.045), (0.085, 0.06, 0.045), 0.05, 0.478)
-    k.decal(hp(MP), unit(0.5, -1, -0.2), (0.024 * HS, 0.012 * HS), smirk, eps=0.003, rings=10, segs=56)
-
-    k.build(voxel=0.0052, smooth=4, band=0.004)
-
-    # The eyes: heavy-lidded, a thick dark lid straight across the top, white below, a black pupil under the lid
-    CK = srgb(INK)
-    def top(u):
-        return 0.55 + 0.06 * u
-    def open_eye(u, v):
-        c_ = np.tile(np.array([1.0, 1.0, 1.0]), (len(u), 1))
-        c_[u * u + v * v > 0.86 ** 2] = CK
-        c_[((u + 0.12) / 0.3) ** 2 + ((v - 0.0) / 0.42) ** 2 < 1] = CK
-        c_[v > top(u) - 0.55] = CK
-        return c_
-    E, EN = t.front_of(H, HR, 0.046, 0.553)
-    E = hp(E)
-    EN = unit(EN[0], EN[1], EN[2] + 0.05)
-    def lay(state):
-        look = eye_look(state, open_eye, CS, CK, line=0.16)
-        for s in (1, -1):
-            t.eye_patch(k, E, EN, (0.028 * HS, 0.024 * HS), look, CS, CK, top, s)
-
-    k.eye_states(lay)
+    k = Kit(src, coat="skin"); b = lx.Beast(k); V = Pressed(b, q, 255, 492, slope=-0.12)
+    V.lump("chest", "body", 278, 268, 0, (72, 74, 58), SKIN, 0, sub=5, fuse=True); V.flesh("waist", "body", [(290, 320, 0, 48), (292, 350, 0, 40), (288, 376, 0, 46)], SKIN, seg=26); V.lump("hips", "body", 284, 394, 0, (73, 45, 50), SKIN, 0, sub=4, fuse=True)
+    V.flesh("legR", "legR", [(318, 402, 8, 44), (334, 434, 16, 31), (332, 458, 22, 20), (330, 480, 26, 17)], SKIN, seg=22); V.flesh("footR", "legR", [(332, 484, 26, 13), (312, 490, 46, 11), (296, 494, 58, 6)], SKIN, seg=16); V.flesh("legL", "legL", [(246, 402, 4, 44), (228, 434, 8, 31), (230, 458, 12, 20), (232, 480, 14, 17)], SKIN, seg=22); V.flesh("footL", "legL", [(236, 482, 14, 13), (214, 488, 24, 11), (198, 491, 30, 6)], SKIN, seg=16)
+    V.lump("ballL", "armL", 190, 268, 0, (52, 66, 48), SKIN, 0, sub=5, fuse=True); V.flesh("foreL", "armL", [(176, 280, -8, 48), (142, 272, -26, 42), (124, 242, -40, 31), (116, 206, -42, 21), (108, 186, -30, 17)], SKIN, seg=24); V.lump("ballR", "armR", 350, 264, 4, (56, 74, 50), SKIN, 0, sub=5, fuse=True); V.flesh("foreR", "armR", [(362, 276, -12, 52), (400, 268, -36, 48), (430, 244, -46, 37), (438, 208, -40, 25), (430, 184, -22, 19)], SKIN, seg=24)
+    palm = lambda n, bone, L: V.flesh(n, bone, L, SKIN, seg=16)
+    palm("palmL", "armL", [(120, 186, -28, 17), (90, 188, -12, 16), (62, 190, -8, 14)]); palm("f0L", "armL", [(62, 190, -4, 13), (54, 192, 28, 14), (50, 204, 48, 15), (52, 212, 52, 13)]); palm("f1L", "armL", [(104, 182, -8, 15), (102, 180, 26, 16), (99, 193, 50, 16), (99, 202, 54, 13)]); palm("thumbL", "armL", [(122, 200, -30, 15), (146, 216, 0, 14), (150, 236, 22, 15), (147, 246, 30, 13)])
+    palm("palmR", "armR", [(438, 184, -20, 18), (404, 182, 0, 16), (374, 180, 6, 15)]); palm("f0R", "armR", [(374, 176, 6, 15), (370, 176, 50, 17), (366, 190, 78, 16), (366, 198, 82, 13)]); palm("f1R", "armR", [(436, 182, 0, 16), (434, 180, 48, 17), (432, 196, 78, 16), (433, 206, 82, 13)]); palm("thumbR", "armR", [(388, 200, -30, 16), (350, 214, 14, 14), (334, 232, 44, 14), (332, 248, 52, 13)])
+    V.lump("skull", "head", 253, 246, 48, (47, 56, 45), SKIN, 0, sub=5, fuse=True); face = b.skin(0.0076, 4); V.flesh("knob", "head", [(258, 200, 42, 20), (262, 184, 42, 14), (268, 164, 42, 22), (272, 156, 42, 17)], SKIN, seg=20); tree = b.skin(0.0094, 4)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; on = ["chest", "waist", "hips", "leg", "foot", "ball", "fore", "palm", "f0", "f1", "thumb", "skull", "knob"]; sun = lambda c, r, k_: (lambda P: k_ * np.exp(-(((np.stack(V.pic(P), 1) - c) / r) ** 2).sum(1)) * (D(P) > 0))
+    b.paint(lambda P: 0.5 * smoothstep(0, -60, D(P)), SKINDK, on=on); b.paint(lambda P: 0.5 * smoothstep(296, 344, Y(P)) * smoothstep(380, 350, Y(P)), SKINDK, on=["chest", "waist", "ball"]); b.paint(sun((258, 210), (20, 12), 0.8), SKINLT, on=["skull"]); b.paint(sun((280, 382), (34, 18), 0.6), SKINLT, on=["hips", "waist"]); b.paint(sun((152, 250), (14, 22), 0.6), SKINLT, on=["foreL", "ballL"]); b.paint(sun((268, 158), (10, 12), 0.7), SKINLT, on=["knob"])
+    for i, (bone, r, P) in enumerate((("armL", 8.5, [(204, 214), (186, 236), (178, 268), (186, 302), (212, 334)]), ("armL", 8.5, [(222, 216), (206, 240), (200, 270), (208, 304), (236, 334)]), ("armL", 6.5, [(150, 226), (168, 218), (186, 222)]), ("armR", 9, [(342, 200), (326, 220), (316, 254), (320, 296), (342, 332)]), ("body", 7, [(334, 196), (312, 206), (296, 224)]), ("body", 7, [(276, 296), (288, 316), (308, 332), (334, 336)]), ("body", 6.5, [(260, 304), (263, 326), (270, 346)]), ("legL", 6.5, [(246, 368), (233, 378), (236, 400)]), ("legR", 7, [(344, 370), (324, 382), (310, 398)]))):
+        P = [tuple(p[:2]) for p in spline([(*p, 0) for p in P], n=13)]; L = [(x, y, depth(V, tree, x, y) + r * 0.35, r) for x, y in P]; L[0] = (*L[0][:3], r * 0.5); L[-1] = (*L[-1][:3], r * 0.4); V.roll(f"vein{i}", bone, L, VEIN if i % 2 == 0 else "#CE7688", seg=12, surface="skin")
+    for x, y, d in ((150, 262, -78), (180, 262, -56)):
+        V.roll(f"veinb{x}", "armL", [(x - 6, 214, d + 40, 4), (x, 236, d + 8, 7), (x + 2, 268, d, 7.5), (x, 300, d + 10, 7), (x - 4, 322, d + 36, 4)], VEIN, seg=10, surface="skin"); V.roll(f"veinc{x}", "armR", [(560 - x + 6, 206, d + 30, 4), (560 - x, 230, d - 2, 7.5), (560 - x, 266, d - 8, 8), (560 - x, 302, d + 4, 7.5), (560 - x + 2, 328, d + 34, 4)], VEIN, seg=10, surface="skin")
+    for n, bone, x, d, y0, r in (("pillarL", "armL", 90, 0, 208, 47), ("pillarR", "armR", 400, 26, 199, 56)):
+        y1 = 490 + 0.17 * d; W, F_ = column(V, x, d, y0, y1, r); XX, YY = V.pic(W); o = W - np.array([V.at(x, yy, d) for yy in YY]); o /= np.linalg.norm(o, axis=1, keepdims=True) + 1e-9
+        l = smoothstep(0.2, 1.0, o @ unit(*(V.N * 0.9 - V.E * 0.4)))[:, None]; dk = (0.8 * smoothstep(y1 - 34, y1 - 6, YY))[:, None]; b.add(n, outward((W, F_)), None, bone, tint=(srgb(STONE) * (1 - l) + srgb(STONELT) * l) * (1 - dk) + srgb(STONEDK) * dk, fuse=False, surface="shell")
+        ps = V.tree(n); C = [((68, 214), (67, 252), (54, 272), (58, 286)), ((54, 272), (46, 275)), ((104, 376), (105, 420), (109, 436)), ((88, 390), (92, 398), (105, 404)), ((126, 214), (127, 240), (124, 262), (126, 280))] if n == "pillarL" else [((380, 206), (385, 222), (384, 248), (401, 269), (426, 254), (432, 240)), ((401, 269), (384, 280)), ((400, 398), (400, 440), (390, 476)), ((400, 432), (420, 420), (423, 412))]
+        V.marks(n + "c", bone, ps, [(line(*P, w=1.9), CRACK) for P in C] + ([(oval(98, 284, 2.4, 2, 0), CRACK), (oval(103, 312, 2.6, 2, 0), CRACK), (oval(107, 336, 2.4, 2, 0), CRACK), (oval(76, 306, 6.5, 8, 0), STONEDK), (oval(128, 344, 3.5, 9, 0), STONEDK)] if n == "pillarL" else [(oval(405, 315, 3, 2.2, 0), CRACK), (oval(403, 336, 3, 2.2, 0), CRACK), (oval(392, 358, 2.4, 2.4, 0), CRACK), (oval(361, 434, 6.5, 6.5, 0), STONEDK), (oval(446, 286, 4, 8, 0), STONEDK)]), d=170, lift=0.9, fine=8)
+        V.marks(n + "b", bone, ps, [(line(*[(2 * x - a_, b_) for a_, b_ in P], w=1.9), CRACK) for P in C[:2]], d=0, lift=0.9, fine=8, out=-V.N)
+    V.lump("nose", "head", 221, 256, 96, (24, 22.5, 22), NOSE, 0, sub=4, surface="shell"); V.lump("noses", "head", 215, 246, 114, (6, 4.5, 3), NOSELT, 0, sub=2, surface="shell")
+    M = lambda n, L, l=0.9: V.marks(n, "head", face, L, d=170, lift=l, fine=6); M("beard", [(sharp([(226, 280), (243, 282), (268, 296), (239, 312), (220, 292)]), BEARD)], 3.0); M("smile", [(line((232, 272), (252, 271), (266, 266), (277, 259), w=1.8), "#4A3018")]); M("brow", [(line((214, 228), (238, 228), (260, 228), w=1.8), "#4A3018"), (line((206, 236), (240, 236), (274, 236), w=1.6), "#4A3018")])
+    b.build(voxel=0.0098, smooth=4, band=0.0045, wband=0.05)
+    hy.gaze(b, face, eyes_at(V, face, ((258, 245, 0.30), (211, 243, -0.80))), (18 * q, 10.5 * q), [(-1.0, 0.72), (0.0, 0.76), (1.0, 0.72), (0.86, -0.25), (0.40, -0.95), (-0.40, -0.95), (-0.86, -0.25)], [(None, INK, None), (so.oval(0.66, 0.86, (0, 0.30)), WHITE, None), (so.oval(0.40, 0.56, (0, 0.44)), INK, None), (so.oval(0.14, 0.18, (0, 0.46)), WHITE, None)], INK, brow=(0.05, 0.6), rim=1.04, line=0.42, fine=0.0095, base=0.0020)
     k.export(out)
 
 
