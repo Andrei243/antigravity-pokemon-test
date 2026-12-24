@@ -1,0 +1,46 @@
+# A sailor's eyes meet the player's, in Sinnoh: the swaying, sentimental ballad of common/eye_sailor sung by a solo cello with a squeezebox at
+# its shoulder, the harp rocking like a boat at its mooring and a horn answering from the harbour mouth. Original composition for this game.
+title Eyes Meet! Sailor (Sinnoh)
+tempo 104
+meter 4/4
+sound modern
+reverb 0.4
+room hall 2
+
+# The cello sings
+track lead cello vol=0.792 pan=-0.08 rev=0.36
+  L v108 q8 o5 e4. f8 e4 c4 | v108 q8 o5 d4 f4 a4. f8 | v108 q8 o5 e4. f8 e4 o4 b4 | v108 q8 o5 c4. o4 b8 a2 | v108 q8 o5 a4. g8 f4 c4 |
+  v108 q8 o5 d4 f4 a4 f4 | v108 q8 o5 e4. f8 e4 d4 | v108 q8 o5 e4 c4 o4 a2 |
+
+# The squeezebox at its shoulder
+track squeeze accordion double=lead vol=0.293 pan=0.22 rev=0.34
+
+# The strings, a slow swell
+track strings orchestra vol=0.327 pan=0.12 rev=0.44 width=1
+  L v88 q8 o4 (c e a)1 | v88 q8 o4 (d f a)1 | v88 q8 o4 (e g+ b)1 | v88 q8 o4 (c e a)1 | v88 q8 o4 (c f a)1 | v88 q8 o4 (d f a)1 |
+  v88 q8 o4 (d e g+ b)1 | v88 q8 o4 (c e a)1 |
+
+# The harp rocks
+track rock harp vol=0.379 pan=-0.3 rev=0.34
+  L v90 q8 o3 a8 o4 e8 a8 e8 o3 a8 o4 e8 a8 e8 | v90 q8 o3 d8 a8 o4 d8 o3 a8 o3 d8 a8 o4 d8 o3 a8 | v90 q8 o3 e8 b8 o4 e8 o3 b8 o3 e8 b8 o4 e8 o3 b8 |
+  v90 q8 o3 a8 o4 e8 a8 e8 o3 a8 o4 e8 a8 e8 | v90 q8 o3 f8 o4 c8 f8 c8 o3 f8 o4 c8 f8 c8 | v90 q8 o3 d8 a8 o4 d8 o3 a8 o3 d8 a8 o4 d8 o3 a8 |
+  v90 q8 o3 e8 b8 o4 e8 o3 b8 o3 e8 b8 o4 e8 o3 b8 | v90 q8 o3 a8 o4 e8 a8 e8 o3 a4 r4 |
+
+# The horn from the harbour mouth
+track horn horn vol=0.43 pan=0.36 rev=0.48
+  L r1 | r1 | r1 | r2 v84 q8 o4 e4 a4 | v88 q8 o5 c2 o4 a2 | v88 q8 o4 a2 o5 d2 | v88 q8 o4 b2 g+2 | v88 q8 o4 a2. r4 |
+
+# The basses
+track bass contrabass vol=0.534 rev=0.16
+  L v98 q7 o3 a2 e2 | v98 q7 o3 d2 a2 | v98 q7 o3 e2 b2 | v98 q7 o3 a2 e2 | v98 q7 o3 f2 c2 | v98 q7 o3 d2 a2 | v98 q7 o3 e2 b2 | v98 q7 o3 a2 r2 |
+
+# A roll of the timpani as a wave comes in
+track timpani timpani vol=0.293 rev=0.32
+  L v90 o3 a4 r2. | r1 | v90 o3 e4 r2. | v90 o3 a4 r4 v50 e16 e16 v60 e16 e16 v72 e16 e16 v84 e16 e16 | v92 o3 f4 r2. | r1 | v92 o3 e4 r2. |
+  v92 o3 a4 r2. |
+
+# Water along the hull
+track drums kit vol=0.31 rev=0.24
+  L v78 b4 v40 k8 v50 k8 v68 (b k)4 v50 k8 v40 k8 | v78 b4 v40 k8 v50 k8 v68 (b k)4 v50 k8 v40 k8 | v78 b4 v40 k8 v50 k8 v68 (b k)4 v50 k8 v40 k8 |
+  v78 b4 v40 k8 v50 k8 v68 (b k)4 v50 k8 v40 k8 | v78 b4 v40 k8 v50 k8 v68 (b k)4 v50 k8 v40 k8 | v78 b4 v40 k8 v50 k8 v68 (b k)4 v50 k8 v40 k8 |
+  v78 b4 v40 k8 v50 k8 v68 (b k)4 v50 k8 v40 k8 | v78 b4 v40 k8 v50 k8 v68 (b k)4 v50 k8 v40 k8 |

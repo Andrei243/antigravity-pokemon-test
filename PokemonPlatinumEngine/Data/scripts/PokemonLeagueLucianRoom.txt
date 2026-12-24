@@ -20,7 +20,7 @@ script Lucian
   speaker "Lucian"
   if flag FLAG_DEFEATED_LUCIAN goto Beaten
   scene "Lucian"
-  music "common/eye_elite_four"
+  music "sinnoh/eye_elite_four"
   say "...One moment, please. I'm at the last page of the chapter."
   say "There. Thank you for waiting. I am Lucian, the last of the Elite Four, and I battle with Psychic Pokémon."
   say "Three of my colleagues have already lost to you, so I know how this is likely to end. I intend to enjoy finding out all the same. Shall we?"

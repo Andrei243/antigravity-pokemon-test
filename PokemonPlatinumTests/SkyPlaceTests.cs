@@ -67,6 +67,7 @@ public class SkyPlaceTests
                     var file = SkyPlaces.ToFile(place, date, "place");
                     var made = file.ToMap();
                     Assert.Equal(SkyPlaces.MapNameOf(region), made.Name);
+                    Assert.True(PokemonPlatinumEngine.Audio.MusicLibrary.Exists(made.BgmTrack), $"{place.Kind} plays '{made.BgmTrack}'");
                     Assert.False(made.IsSolid(beacon.X, beacon.Y));
                 }
     }

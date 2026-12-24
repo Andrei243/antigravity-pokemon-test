@@ -1,0 +1,51 @@
+# Sinnoh's Gym Badge won: the shared call (common/fanfare_badge) for a full orchestra. The brass has the tune with the violins an octave over it,
+# the horns answer, the snare rolls up to the last chord and the bells ring over it.
+# Plays once, then the music comes back. Original composition for this game.
+title Badge Obtained (Sinnoh)
+tempo 120
+meter 4/4
+sound modern
+reverb 0.3
+room hall 1.5
+
+# The brass carries the call
+track lead brass vol=0.65 pan=0.06 rev=0.3
+  v104 q7 o4 b-8. b-16 b-8. b-16 o5 d4 f4 | e-8. e-16 e-8. e-16 g4 b-4 | v112 a8 b-8 o6 c8 o5 a8 f4 o6 c4 | v118 q8 d2 o5 b-2 |
+
+# The violins an octave over it
+track violins violin vol=0.35 pan=-0.24 rev=0.34
+  v92 q7 o5 b-8. b-16 b-8. b-16 o6 d4 f4 | e-8. e-16 e-8. e-16 g4 b-4 | v104 a8 b-8 o7 c8 o6 a8 f4 o7 c4 | v112 q8 d2 o6 b-2 |
+
+track horns horn vol=0.55 pan=-0.3 rev=0.34
+  v92 q8 o4 f4 b-4 b-4 o5 d4 | o4 b-4 g4 b-4 o5 e-4 | v104 c4 o4 a4 a4 o5 e-4 | v112 f4 d4 o4 f2 |
+
+track trombones brass vol=0.30 pan=0.32 rev=0.26
+  v96 q6 o3 (b- > d f)4 r8 (d f)8 (d f)4 (d f)4 | (e- g)4 r8 (e- g)8 (e- g)4 (e- g)4 | v106 (c f)4 r8 (c f)8 (c f)4 (c f)4 | q8 (d f)1 |
+
+# The strings hold the chords, and ring on
+track strings orchestra vol=0.35 pan=-0.05 rev=0.36 width=1
+  v84 q8 o4 (d f b-)1 | v92 (e- g b-)1 | v100 (c f a)1 | v108 (d f b-)1 |
+
+track runs fiddle vol=0.30 pan=-0.42 rev=0.2
+  v84 q6 o4 b-16 f16 b-16 o5 d16 f16 d16 o4 b-16 f16 b-16 o5 d16 f16 b-16 f16 d16 f16 d16 | e-16 o4 b-16 o5 e-16 g16 b-16 g16 e-16 o4 b-16 o5 e-16 g16 b-16 o6 e-16 o5 b-16 g16 b-16 g16 | v96 o5 c16 f16 a16 f16 c16 f16 a16 f16 v106 c16 d16 e-16 f16 g16 a16 b-16 o6 c16 | v112 d4 r2. |
+
+track bass contrabass vol=0.62 rev=0.12
+  v100 q7 o3 b-4 f4 b-4 f4 | e-4 b-4 e-4 b-4 | f4 c4 f4 c4 | q8 o2 b-1 |
+
+track tuba tuba vol=0.32 rev=0.14
+  v96 q7 o3 b-2 b-2 | e-2 e-2 | f2 f2 | q8 b-1 |
+
+track timpani timpani vol=0.53 rev=0.24
+  v108 o3 b-4 f8 f8 b-4 f4 | e-4 b-8 b-8 e-4 b-4 | v84 [ f16 ]8 v104 [ f16 ]8 | v120 b-4 r2. |
+
+track bells bell vol=0.26 pan=0.4 rev=0.4
+  r1 | r1 | r1 | v100 o5 b-2 f2 |
+
+track glock glockenspiel vol=0.23 pan=0.36 rev=0.4
+  r2 v84 o5 d4 f4 | r2 g4 b-4 | r1 | v100 q8 o5 d8 f8 b-8 f8 (d b-)2 |
+
+track choir choir vol=0.23 pan=0.15 rev=0.4
+  r1 | r1 | v80 q8 o4 (a > c)1 | v104 (b- > d)1 |
+
+track drums kit vol=0.44 rev=0.18
+  v104 (b c)4 v78 s8 s16 s16 v100 b4 v84 s8 s8 | v100 b4 v78 s8 s16 s16 v100 b4 v84 s8 s8 | v56 [ s32 ]8 v68 [ s32 ]8 v82 [ s32 ]8 v98 [ s32 ]8 | v116 (b c)2 r2 |

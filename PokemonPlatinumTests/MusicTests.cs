@@ -52,6 +52,36 @@ public class MusicTests
             Assert.True(MusicLibrary.Exists(track), $"{place} plays '{track}', which is not in Data/music");
     }
 
+    [Fact]
+    public void TestEverySongTheCodeOrTheDataNamesExists()
+    {
+        // A song's id written in quotes ("sinnoh/route209"): a room made as it is come to names its song in the code, where
+        // no check of the maps looks (the open places in the sky named one that was never there)
+        string engine = System.IO.Path.Combine(Repository.Root, "PokemonPlatinumEngine");
+        char slash = System.IO.Path.DirectorySeparatorChar;
+        var folders = System.IO.Directory.GetDirectories(System.IO.Path.Combine(engine, "Data", "music")).Select(System.IO.Path.GetFileName);
+        var id = new System.Text.RegularExpressions.Regex($"\"((?:{string.Join('|', folders)})/[a-zA-Z0-9_/]+)\"");
+        // What holds no song's name and much else: a map's ground, an open region's bake, the translations, the voices, builds
+        var aside = new[] { "bin", "obj", "chunks", "baked", "text", "voice" }.Select(d => $"{slash}{d}{slash}").ToArray();
+        var named = new HashSet<string>();
+        foreach (var pattern in new[] { "*.cs", "*.json", "*.txt" })
+            foreach (var file in System.IO.Directory.EnumerateFiles(engine, pattern, System.IO.SearchOption.AllDirectories))
+            {
+                string relative = file[engine.Length..];
+                if (aside.Any(relative.Contains)) continue;
+                foreach (System.Text.RegularExpressions.Match match in id.Matches(System.IO.File.ReadAllText(file)))
+                {
+                    string song = match.Groups[1].Value;
+                    named.Add(song);
+                    Assert.True(MusicLibrary.Exists(song) || MusicLibrary.HasRecording(song), $"{relative} names '{song}', which is not in Data/music");
+                }
+            }
+        Assert.True(named.Count >= 250, $"only {named.Count} songs named");
+        // and the ones made of a folder and a name
+        for (int tune = 0; tune < PokemonPlatinumEngine.Models.TravellingFolk.Tunes.Count; tune++)
+            Assert.True(MusicLibrary.Exists(PokemonPlatinumEngine.Models.TravellingFolk.TrackOf(tune)));
+    }
+
     /// <summary>Every place with a theme of its own: each small map, and each open area of a map of the imported world.</summary>
     private static IEnumerable<(string Place, string Track)> Themes()
     {
@@ -74,10 +104,11 @@ public class MusicTests
             Assert.True(song.Loops, $"{id} should loop");
             Assert.True(song.LoopDuration() >= 25, $"{id} loops after only {song.LoopDuration():0.0} s");
         }
-        foreach (var role in new[] { MusicRole.FanfareHeal, MusicRole.FanfareItem, MusicRole.FanfareLevelUp, MusicRole.FanfarePokemon,
-                     MusicRole.FanfareEvolution, MusicRole.FanfareBadge, MusicRole.FanfareTM, MusicRole.FanfareKeyItem })
+        // Sinnoh's own (2026-12-25) as the shared ones
+        foreach (var region in new[] { null, RegionDatabase.Sinnoh })
+        foreach (var role in Enum.GetValues<MusicRole>().Where(r => r.ToString().StartsWith("Fanfare")))
         {
-            var song = MusicLibrary.Get(MusicDirector.Resolve(role, null, MusicLibrary.Exists)!)!;
+            var song = MusicLibrary.Get(MusicDirector.Resolve(role, region, MusicLibrary.Exists)!)!;
             Assert.False(song.Loops, $"{song.Id} should play once");
             Assert.InRange(song.Duration(), 0.5, 8);
         }
@@ -109,20 +140,27 @@ public class MusicTests
     [Fact]
     public void TestSinnohsOwnThemesAreHeardInSinnohAlone()
     {
-        // Sinnoh's eight battle themes and five of the everyday roles' (2026-12-24) stand before common's there; every
-        // other region's roles are what they are without them, its own or common's
+        // Sinnoh's battle themes, five of the everyday roles' (2026-12-24), its eye themes, victories and fanfares (2026-12-25)
+        // stand before common's there; every other region's roles are what they are without them, its own or common's
         foreach (var region in RegionDatabase.All.Select(r => r.Id).Where(r => r != RegionDatabase.Sinnoh).Append(null))
             foreach (var role in Enum.GetValues<MusicRole>())
                 Assert.Equal(MusicDirector.Resolve(role, region, id => !id.StartsWith("sinnoh/") && MusicLibrary.Exists(id)),
                     MusicDirector.Resolve(role, region, MusicLibrary.Exists));
         foreach (var role in new[] { MusicRole.BattleWild, MusicRole.BattleTrainer, MusicRole.BattleGymLeader, MusicRole.BattleRival,
                      MusicRole.BattleGalactic, MusicRole.BattleGalacticBoss, MusicRole.BattleEliteFour, MusicRole.BattleChampion,
-                     MusicRole.Introduction, MusicRole.Rival, MusicRole.Evolution, MusicRole.Surf, MusicRole.Bicycle })
+                     MusicRole.BattleLegendary,
+                     MusicRole.Introduction, MusicRole.Rival, MusicRole.Evolution, MusicRole.Surf, MusicRole.Bicycle }
+                     .Concat(EyesVictoriesAndFanfares))
             Assert.Equal("sinnoh/" + MusicDirector.FileName(role), MusicDirector.Resolve(role, RegionDatabase.Sinnoh, MusicLibrary.Exists));
     }
 
-    /// <summary>The everyday songs Sinnoh has its own version of that a map or a script names: <c>common/&lt;name&gt;</c> anywhere else.</summary>
-    private static readonly string[] SinnohsEveryday = { "pokecenter", "pokemart", "gym", "rowan", "assistant", "rival" };
+    /// <summary>Every eye theme, victory and fanfare but the tournament's: Sinnoh has its own version of each (2026-12-25).</summary>
+    private static readonly MusicRole[] EyesVictoriesAndFanfares = Enum.GetValues<MusicRole>()
+        .Where(r => r != MusicRole.VictoryTournament && (r.ToString().StartsWith("Eye") || r.ToString().StartsWith("Victory") || r.ToString().StartsWith("Fanfare"))).ToArray();
+
+    /// <summary>The everyday songs Sinnoh has its own version of that a map or a script names, or could: <c>common/&lt;name&gt;</c> anywhere else.</summary>
+    private static readonly string[] SinnohsEveryday =
+        new[] { "pokecenter", "pokemart", "gym", "rowan", "assistant", "rival" }.Concat(EyesVictoriesAndFanfares.Select(MusicDirector.FileName)).ToArray();
 
     /// <summary>
     /// The rooms and caves of other regions whose files name a song of Sinnoh's places, as they did before Sinnoh's were
@@ -740,9 +778,10 @@ public class MusicTests
         // Plan 05 · A5 and A6: every role has its own song; the fallbacks are for a region that brings only some of its own
         foreach (var role in Enum.GetValues<MusicRole>())
             Assert.True(MusicLibrary.Exists($"{MusicDirector.Common}/{MusicDirector.FileName(role)}"), $"{role} has no song of its own");
+        foreach (var region in new[] { null, RegionDatabase.Sinnoh })
         foreach (var role in Enum.GetValues<MusicRole>().Where(r => r.ToString().StartsWith("Eye")).Append(MusicRole.Evolution).Append(MusicRole.Rival).Append(MusicRole.Introduction))
         {
-            var song = MusicLibrary.Get(MusicDirector.Resolve(role, null, MusicLibrary.Exists)!)!;
+            var song = MusicLibrary.Get(MusicDirector.Resolve(role, region, MusicLibrary.Exists)!)!;
             Assert.True(song.Loops, $"{song.Id} should loop");
             Assert.True(song.LoopDuration() >= 8, $"{song.Id} loops after only {song.LoopDuration():0.0} s");
         }
@@ -815,6 +854,13 @@ public class MusicTests
         Assert.False(Mml.Parse("test", "night none\ntrack a flute\n  c1 |\n").HasNight);
     }
 
+    /// <summary>The legendary and mythical Pokémon with a theme of Sinnoh's own, in <c>sinnoh/legendary</c> (2026-12-25).</summary>
+    private static readonly string[] SinnohsLegends =
+    {
+        "uxie", "mesprit", "azelf", "dialga", "palkia", "heatran", "regigigas", "giratina", "cresselia", "phione", "manaphy",
+        "darkrai", "shaymin", "arceus",
+    };
+
     [Fact]
     public void TestEveryLegendaryAndMythicalHasABattleThemeOfItsOwn()
     {
@@ -823,17 +869,25 @@ public class MusicTests
         var themes = new HashSet<string>();
         foreach (var species in grand)
         {
-            string id = MusicDirector.WildBattleTheme(species, RegionDatabase.Sinnoh, MusicLibrary.Exists)!;
-            Assert.Equal($"common/legendary/{MusicDirector.LegendaryKey(species.Name)}", id);
-            Assert.True(themes.Add(id), $"{species.Name} shares {id}");
-            var song = MusicLibrary.Get(id)!;
-            Assert.StartsWith("Battle!", song.Title);
-            Assert.True(song.Loops && song.LoopDuration() >= 18, $"{id} loops after {song.LoopDuration():0.0} s");
-            // A battle theme: it turns agitated while the player's Pokémon is in the red
-            Assert.True(song.LowHpTempo > 1.0, $"{id} plays no faster in the red");
-            Assert.Contains(song.Tracks, t => t.When == TrackWhen.LowHp);
-            Assert.Contains(song.Tracks, t => t.LowHpInstrument != null);
+            string key = MusicDirector.LegendaryKey(species.Name);
+            // The shared theme everywhere, but for Sinnoh's own fourteen in Sinnoh (2026-12-25)
+            foreach (var region in RegionDatabase.All.Select(r => r.Id).Append(null))
+                Assert.Equal($"{(region == RegionDatabase.Sinnoh && SinnohsLegends.Contains(key) ? "sinnoh" : "common")}/legendary/{key}",
+                    MusicDirector.WildBattleTheme(species, region, MusicLibrary.Exists));
+            foreach (var id in new[] { null, RegionDatabase.Sinnoh }.Select(r => MusicDirector.WildBattleTheme(species, r, MusicLibrary.Exists)!).Distinct())
+            {
+                Assert.True(themes.Add(id), $"{species.Name} shares {id}");
+                var song = MusicLibrary.Get(id)!;
+                Assert.StartsWith("Battle!", song.Title);
+                Assert.True(song.Loops && song.LoopDuration() >= 18, $"{id} loops after {song.LoopDuration():0.0} s");
+                // A battle theme: it turns agitated while the player's Pokémon is in the red
+                Assert.True(song.LowHpTempo > 1.0, $"{id} plays no faster in the red");
+                Assert.Contains(song.Tracks, t => t.When == TrackWhen.LowHp);
+                Assert.Contains(song.Tracks, t => t.LowHpInstrument != null);
+            }
         }
+        // They are Sinnoh's: every legendary and mythical Pokémon first met there
+        Assert.Equal(SinnohsLegends.Order(), grand.Where(s => s.Generation == 4).Select(s => MusicDirector.LegendaryKey(s.Name)).Order());
         // Nothing else is in the folder: every theme there belongs to a species
         var keys = grand.Select(s => MusicDirector.LegendaryKey(s.Name)).ToHashSet();
         Assert.All(MusicLibrary.Ids.Where(i => i.Contains("/legendary/")), i => Assert.Contains(i[(i.LastIndexOf('/') + 1)..], keys));
@@ -845,7 +899,10 @@ public class MusicTests
         var dialga = PokemonDatabase.Get("Dialga")!;
         Assert.Equal(("ho_oh", "type_null", "tapu_koko", "wo_chien"),
             (MusicDirector.LegendaryKey("Ho-Oh"), MusicDirector.LegendaryKey("Type: Null"), MusicDirector.LegendaryKey("Tapu Koko"), MusicDirector.LegendaryKey("Wo-Chien")));
-        Assert.Equal("common/legendary/dialga", MusicDirector.WildBattleTheme(dialga, RegionDatabase.Sinnoh, MusicLibrary.Exists));
+        // Sinnoh's own where it is met in Sinnoh, the shared one anywhere else
+        Assert.Equal("sinnoh/legendary/dialga", MusicDirector.WildBattleTheme(dialga, RegionDatabase.Sinnoh, MusicLibrary.Exists));
+        Assert.Equal("common/legendary/dialga", MusicDirector.WildBattleTheme(dialga, RegionDatabase.Hisui, MusicLibrary.Exists));
+        Assert.Equal("common/legendary/mew", MusicDirector.WildBattleTheme(PokemonDatabase.Get("Mew")!, RegionDatabase.Sinnoh, MusicLibrary.Exists));
         Assert.Equal("common/legendary/mew", MusicDirector.WildBattleTheme(PokemonDatabase.Get("Mew")!, RegionDatabase.Kanto, MusicLibrary.Exists));
         // Anyone else meets the wild battle theme (the region's own where it has one)
         Assert.Equal("sinnoh/battle_wild", MusicDirector.WildBattleTheme(PokemonDatabase.Get("Bidoof")!, RegionDatabase.Sinnoh, MusicLibrary.Exists));

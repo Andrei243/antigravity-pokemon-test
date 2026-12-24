@@ -1,0 +1,145 @@
+# Victory over Sinnoh's Champion: the shared summit anthem in D (common/victory_champion) for the whole orchestra. The violins and a horn begin it over a
+# rolling harp, brass and choir join at its second half, and eight new bars rise by B flat and C, the far side of the mountain in sight, back into D.
+# Original composition for this game.
+title Victory! Champion (Sinnoh)
+tempo 120
+meter 4/4
+sound modern
+reverb 0.32
+room hall 2.1
+
+# The violins carry the anthem
+track lead violin vol=0.56 pan=-0.1 rev=0.34
+  v104 q7 o4 d4 f+4 a4 o5 d4 | v104 q7 o5 (d f+ a)2. r4 | 
+  L v98 q8 o5 a2 f+4 d4 | v98 q8 o5 e4. f+8 e4 c+4 | v98 q8 o5 d4 f+8 b8 o6 d4 c+8 o5 b8 | v98 q8 o5 b2 g4 d4 | v98 q8 o5 f+4 a8 o6 d8 f+4 e4 | 
+  v98 q8 o6 c+4. o5 a8 f+4 c+4 | v98 q8 o5 d4 g8 b8 o6 d4 e4 | v98 q8 o6 c+2. r4 | v106 q8 o5 b4. o6 d8 g4 f+4 | v106 q8 o6 e4. c+8 o5 a4 o6 c+4 | 
+  v106 q8 o6 c+4 o5 a8 f+8 a4 o6 c+4 | v106 q8 o5 b2 o6 d4 f+4 | v106 q8 o6 g4. f+8 e4 o5 b4 | v106 q8 o6 e2 c+4 o5 a4 | v106 q8 o6 d4 c+8 o5 b8 a4 f+4 | 
+  v106 q8 o5 e4 a4 o6 c+4 e4 | v106 q8 o5 d4. f8 a+4 a8 f8 | v106 q8 o5 g4. e8 c4 g4 | v106 q8 o5 f+4 a4 o6 d2 | v106 q8 o5 b4. a8 f+4 d4 | v106 q8 o5 g4. a8 b4 o6 d4 | 
+  v106 q8 o5 b4 g4 e4 g4 | v106 q8 o5 a4 o6 c+4 e4 d4 | v106 q8 o6 c+2 o5 a4 r4 | 
+
+track violins orchestra vol=0.43 pan=-0.26 rev=0.36 width=1
+  v94 q7 o4 d4 f+4 a4 o5 d4 | v94 q7 o5 (d f+ a)2. r4 | 
+  L v84 q8 o5 a2 f+4 d4 | v84 q8 o5 e4. f+8 e4 c+4 | v84 q8 o5 d4 f+8 b8 o6 d4 c+8 o5 b8 | v84 q8 o5 b2 g4 d4 | v84 q8 o5 f+4 a8 o6 d8 f+4 e4 | 
+  v84 q8 o6 c+4. o5 a8 f+4 c+4 | v84 q8 o5 d4 g8 b8 o6 d4 e4 | v84 q8 o6 c+2. r4 | v98 q8 o5 b4. o6 d8 g4 f+4 | v98 q8 o6 e4. c+8 o5 a4 o6 c+4 | 
+  v98 q8 o6 c+4 o5 a8 f+8 a4 o6 c+4 | v98 q8 o5 b2 o6 d4 f+4 | v98 q8 o6 g4. f+8 e4 o5 b4 | v98 q8 o6 e2 c+4 o5 a4 | v98 q8 o6 d4 c+8 o5 b8 a4 f+4 | 
+  v98 q8 o5 e4 a4 o6 c+4 e4 | v98 q8 o5 d4. f8 a+4 a8 f8 | v98 q8 o5 g4. e8 c4 g4 | v98 q8 o5 f+4 a4 o6 d2 | v98 q8 o5 b4. a8 f+4 d4 | v98 q8 o5 g4. a8 b4 o6 d4 | 
+  v98 q8 o5 b4 g4 e4 g4 | v98 q8 o5 a4 o6 c+4 e4 d4 | v98 q8 o6 c+2 o5 a4 r4 | 
+
+# The trumpets join at its second half
+track trumpets trumpet vol=0.46 pan=0.24 rev=0.32
+  r2 v104 q7 o4 a4 o5 d4 | v104 q8 o5 f+2. r4 | 
+  L [ r1 | ]8 v94 q7 o5 b4. o6 d8 g4 f+4 | v94 q7 o6 e4. c+8 o5 a4 o6 c+4 | v94 q7 o6 c+4 o5 a8 f+8 a4 o6 c+4 | v94 q7 o5 b2 o6 d4 f+4 | v94 q7 o6 g4. f+8 e4 o5 b4 | 
+  v94 q7 o6 e2 c+4 o5 a4 | v94 q7 o6 d4 c+8 o5 b8 a4 f+4 | v94 q7 o5 e4 a4 o6 c+4 e4 | [ r1 | ]4 v100 q8 o5 g4. a8 b4 o6 d4 | v100 q8 o5 b4 g4 e4 g4 | 
+  v100 q8 o5 a4 o6 c+4 e4 d4 | v100 q8 o6 c+2 o5 a4 r4 | 
+
+track firsts violin vol=0.4 pan=-0.36 rev=0.4
+  [ r1 | ]2 
+  L [ r1 | ]12 v92 q8 o7 g4. f+8 e4 o6 b4 | v92 q8 o7 e2 c+4 o6 a4 | v92 q8 o7 d4 c+8 o6 b8 a4 f+4 | v92 q8 o6 e4 a4 o7 c+4 e4 | v92 q8 o6 d4. f8 a+4 a8 f8 | 
+  v92 q8 o6 g4. e8 c4 g4 | v92 q8 o6 f+4 a4 o7 d2 | v92 q8 o6 b4. a8 f+4 d4 | v92 q8 o6 g4. a8 b4 o7 d4 | v92 q8 o6 b4 g4 e4 g4 | v92 q8 o6 a4 o7 c+4 e4 d4 | 
+  v92 q8 o7 c+2 o6 a4 r4 | 
+
+# A horn with them, an octave under
+track horntune horn vol=0.43 pan=0.14 rev=0.38
+  [ r1 | ]2 
+  L v94 q8 o4 a2 f+4 d4 | v94 q8 o4 e4. f+8 e4 c+4 | v94 q8 o4 d4 f+8 b8 o5 d4 c+8 o4 b8 | v94 q8 o4 b2 g4 d4 | v94 q8 o4 f+4 a8 o5 d8 f+4 e4 | 
+  v94 q8 o5 c+4. o4 a8 f+4 c+4 | v94 q8 o4 d4 g8 b8 o5 d4 e4 | v94 q8 o5 c+2. r4 | [ r1 | ]8 v102 q8 o4 d4. f8 a+4 r8 f8 | v102 q8 o4 g4. e8 c4 g4 | 
+  v102 q8 o4 f+4 a4 o5 d2 | v102 q8 o4 b4. a8 f+4 d4 | v102 q8 o4 g4. a8 b4 o5 d4 | v102 q8 o4 b4 g4 e4 g4 | v102 q8 o4 a4 o5 c+4 e4 r4 | v102 q8 o5 c+2 o4 a4 r4 | 
+
+# The horns between
+track horns horn vol=0.5 pan=-0.3 rev=0.38
+  v98 q8 o3 d4 f+4 a4 o4 d4 | v104 q8 o4 a2. r4 | 
+  L v88 q8 o4 d2 o3 a2 | v88 q8 o4 c+2 e2 | v88 q8 o4 d2 f+2 | v88 q8 o4 g2 g2 | [ v88 q8 o4 f+2 a2 | ]2 v88 q8 o4 g2 g2 | v88 q8 o4 e2 e2 | v88 q8 o4 d2 o3 b2 | 
+  v88 q8 o4 c+2 e2 | v88 q8 o4 c+2 c+2 | v88 q8 o4 d2 o3 b2 | v88 q8 o3 b2 g2 | v88 q8 o3 a2 o4 c+2 | v88 q8 o3 a2 f+2 | v88 q8 o3 a2 a2 | v88 q8 o3 a+2 o4 d2 | 
+  v88 q8 o4 e2 e2 | v88 q8 o4 f+2 a2 | v88 q8 o4 f+2 f+2 | v88 q8 o4 g2 g2 | v88 q8 o4 e2 g2 | [ v88 q8 o4 e2 c+2 | ]2 
+
+track brass brass vol=0.38 pan=0.3 rev=0.3
+  r1 | v104 q8 o4 (d f+)2. r4 | 
+  L [ r1 | ]8 v86 q8 o3 (b > d)1 | [ v86 q8 o3 (a > c+)1 | ]2 v86 q8 o3 (b > d)1 | v86 q8 o3 (g b)1 | v86 q8 o3 (a > c+)1 | v86 q8 o3 (a > d)1 | v86 q8 o3 (a > c+)1 | 
+  v94 q8 o3 (a+ > d)1 | v94 q8 o3 (g > c)1 | v94 q8 o3 (a > d)1 | [ v94 q8 o3 (b > d)1 | ]2 v94 q8 o3 (g b)1 | v94 q8 o3 (a > c+)1 | v94 q8 o3 (g > c+)1 | 
+
+# The harp rolls under it
+track harp harp vol=0.52 pan=0.4 rev=0.32
+  r1 | v96 q7 o3 d16 a16 o4 d16 f+16 a16 o5 d16 f+16 a16 o6 d4 r4 | 
+  L v90 q8 o3 d8 a8 o4 d8 f+8 a8 f+8 d8 o3 a8 | v90 q8 o3 a8 o4 e8 a8 o5 c+8 e8 c+8 o4 a8 e8 | v90 q8 o3 b8 o4 f+8 b8 o5 d8 f+8 d8 o4 b8 f+8 | 
+  v90 q8 o3 g8 o4 d8 g8 b8 o5 d8 o4 b8 g8 d8 | v90 q8 o3 d8 a8 o4 d8 f+8 a8 f+8 d8 o3 a8 | v90 q8 o3 f+8 o4 c+8 f+8 a8 o5 c+8 o4 a8 f+8 c+8 | 
+  v90 q8 o3 g8 o4 d8 g8 b8 o5 d8 o4 b8 g8 d8 | v90 q8 o3 a8 o4 e8 a8 o5 c+8 e8 c+8 o4 a8 e8 | v92 q8 o3 g8 o4 d8 g8 b8 o5 d8 o4 b8 g8 d8 | 
+  v92 q8 o3 a8 o4 e8 a8 o5 c+8 e8 c+8 o4 a8 e8 | v92 q8 o3 f+8 o4 c+8 f+8 a8 o5 c+8 o4 a8 f+8 c+8 | v92 q8 o3 b8 o4 f+8 b8 o5 d8 f+8 d8 o4 b8 f+8 | 
+  v92 q8 o3 e8 b8 o4 e8 g8 b8 g8 e8 o3 b8 | v92 q8 o3 a8 o4 e8 a8 o5 c+8 e8 c+8 o4 a8 e8 | v92 q8 o3 d8 a8 o4 d8 f+8 a8 f+8 d8 o3 a8 | 
+  v92 q8 o3 a8 o4 e8 a8 o5 c+8 e8 c+8 o4 a8 e8 | v94 q8 o3 a+8 o4 f8 a+8 o5 d8 f8 a+8 f8 d8 | v94 q8 o4 c8 g8 o5 c8 e8 g8 o6 c8 o5 g8 e8 | 
+  v94 q8 o3 d8 a8 o4 d8 f+8 a8 o5 d8 o4 a8 f+8 | v94 q8 o3 b8 o4 f+8 b8 o5 d8 f+8 b8 f+8 d8 | v94 q8 o3 g8 o4 d8 g8 b8 o5 d8 g8 d8 o4 b8 | 
+  v94 q8 o3 e8 b8 o4 e8 g8 b8 o5 e8 o4 b8 g8 | [ v94 q8 o3 a8 o4 e8 a8 o5 c+8 e8 a8 e8 c+8 | ]2 
+
+track spiccato fiddle vol=0.5 pan=-0.44 rev=0.22
+  [ r1 | ]2 
+  L [ r1 | ]8 v92 q5 o4 g16 v76 g16 o5 d16 d16 g16 g16 d16 d16 v92 o4 g16 v76 g16 o5 d16 d16 g16 g16 d16 d16 | 
+  v92 q5 o3 a16 v76 a16 o4 e16 e16 a16 a16 e16 e16 v92 o3 a16 v76 a16 o4 e16 e16 a16 a16 e16 e16 | 
+  v92 q5 o4 f+16 v76 f+16 o5 c+16 c+16 f+16 f+16 c+16 c+16 v92 o4 f+16 v76 f+16 o5 c+16 c+16 f+16 f+16 c+16 c+16 | 
+  v92 q5 o3 b16 v76 b16 o4 f+16 f+16 b16 b16 f+16 f+16 v92 o3 b16 v76 b16 o4 f+16 f+16 b16 b16 f+16 f+16 | 
+  v92 q5 o4 e16 v76 e16 b16 b16 o5 e16 e16 o4 b16 b16 v92 e16 v76 e16 b16 b16 o5 e16 e16 o4 b16 b16 | 
+  v92 q5 o3 a16 v76 a16 o4 e16 e16 a16 a16 e16 e16 v92 o3 a16 v76 a16 o4 e16 e16 a16 a16 e16 e16 | 
+  v92 q5 o4 d16 v76 d16 a16 a16 o5 d16 d16 o4 a16 a16 v92 d16 v76 d16 a16 a16 o5 d16 d16 o4 a16 a16 | 
+  v92 q5 o3 a16 v76 a16 o4 e16 e16 a16 a16 e16 e16 v92 o3 a16 v76 a16 o4 e16 e16 a16 a16 e16 e16 | 
+  v98 q5 o3 a+16 v82 o4 d16 f16 a+16 o5 d16 o4 a+16 f16 d16 v98 o3 a+16 v82 o4 d16 f16 a+16 o5 d16 o4 a+16 f16 d16 | 
+  v98 q5 o4 c16 v82 e16 g16 o5 c16 e16 c16 o4 g16 e16 v98 c16 v82 e16 g16 o5 c16 e16 c16 o4 g16 e16 | 
+  v98 q5 o4 d16 v82 f+16 a16 o5 d16 f+16 d16 o4 a16 f+16 v98 d16 v82 f+16 a16 o5 d16 f+16 d16 o4 a16 f+16 | 
+  v98 q5 o3 b16 v82 o4 d16 f+16 b16 o5 d16 o4 b16 f+16 d16 v98 o3 b16 v82 o4 d16 f+16 b16 o5 d16 o4 b16 f+16 d16 | 
+  v98 q5 o4 g16 v82 b16 o5 d16 g16 b16 g16 d16 o4 b16 v98 g16 v82 b16 o5 d16 g16 b16 g16 d16 o4 b16 | 
+  v98 q5 o4 e16 v82 g16 b16 o5 e16 g16 e16 o4 b16 g16 v98 e16 v82 g16 b16 o5 e16 g16 e16 o4 b16 g16 | 
+  v98 q5 o3 a16 v82 o4 c+16 e16 a16 o5 c+16 o4 a16 e16 c+16 v98 o3 a16 v82 o4 c+16 e16 a16 r16 a16 e16 c+16 | 
+  v98 q5 o3 a16 v82 o4 c+16 e16 a16 o5 c+16 o4 a16 e16 c+16 v98 o3 a16 v82 o4 c+16 e16 a16 o5 c+16 o4 a16 e16 c+16 | 
+
+track strings orchestra vol=0.29 pan=0.08 rev=0.4 width=1
+  v72 q8 o4 d1 | v98 q8 o4 (d f+ a)2. r4 | 
+  L v78 q8 o3 (a > d)1 | v78 q8 o4 (c+ e)1 | [ v78 q8 o3 (b > d)1 | ]2 v78 q8 o3 (a > d)1 | v78 q8 o3 (a > c+)1 | v78 q8 o3 (b > d)1 | v78 q8 o4 (c+ e)1 | 
+  v84 q8 o3 (g b > d)1 | v84 q8 o3 (a > c+ e)1 | v84 q8 o3 (f+ a > c+)1 | v84 q8 o3 (f+ b > d)1 | v84 q8 o3 (g b > e)1 | v84 q8 o3 (a > c+ e)1 | v84 q8 o3 (f+ a > d)1 | 
+  v84 q8 o3 (a > c+ e)1 | v84 q8 o3 (f a+ > d)1 | v84 q8 o3 (g > c e)1 | v84 q8 o3 (f+ a > d)1 | v84 q8 o3 (f+ b > d)1 | v84 q8 o3 (g b > d)1 | v84 q8 o3 (g b > e)1 | 
+  v84 q8 o3 (a > c+ e)1 | v84 q8 o3 (g > c+ e)1 | 
+
+# The choir
+track choir choir vol=0.34 pan=0.1 rev=0.44
+  r1 | v92 q8 o4 (a > d)2. r4 | 
+  L [ r1 | ]8 v88 q8 o4 (g b)1 | v88 q8 o4 (e a)1 | v88 q8 o4 (f+ a)1 | v88 q8 o4 (f+ b)1 | v88 q8 o4 (g b)1 | v88 q8 o4 (e a)1 | v88 q8 o4 (f+ a)1 | v88 q8 o4 (e a)1 | 
+  v98 q8 o4 (d f a+)1 | v98 q8 o4 (c e g)1 | v98 q8 o4 (d f+ a)1 | v98 q8 o4 (d f+ b)1 | v98 q8 o4 (d g b)1 | v98 q8 o4 (e g b)1 | v98 q8 o4 (c+ e a)1 | 
+  v98 q8 o4 (c+ e g)1 | 
+
+track celli cello vol=0.43 pan=0.3 rev=0.28
+  v88 q8 o3 d1 | v88 q8 o3 d2. r4 | 
+  L v88 q8 o2 d4 a4 o3 d4 o2 a4 | v88 q8 o2 a4 o3 e4 a4 e4 | v88 q8 o2 b4 o3 f+4 b4 f+4 | v88 q8 o2 g4 o3 d4 g4 d4 | v88 q8 o2 d4 a4 o3 d4 o2 a4 | 
+  v88 q8 o2 f+4 o3 c+4 f+4 c+4 | [ v88 q8 o2 g4 o3 d4 g4 d4 | v88 q8 o2 a4 o3 e4 a4 e4 | ]2 v88 q8 o2 f+4 o3 c+4 f+4 c+4 | v88 q8 o2 b4 o3 f+4 b4 f+4 | 
+  v88 q8 o2 e4 b4 o3 e4 o2 b4 | v88 q8 o2 a4 o3 e4 a4 e4 | v88 q8 o2 d4 a4 o3 d4 o2 a4 | v88 q8 o2 a4 o3 e4 a4 e4 | v88 q8 o2 a+4 o3 f4 a+4 f4 | 
+  v88 q8 o3 c4 g4 o4 c4 o3 g4 | v88 q8 o2 d4 a4 o3 d4 o2 a4 | v88 q8 o2 b4 o3 f+4 b4 f+4 | v88 q8 o2 g4 o3 d4 g4 d4 | v88 q8 o2 e4 b4 o3 e4 o2 b4 | 
+  [ v88 q8 o2 a4 o3 e4 a4 e4 | ]2 
+
+track bass contrabass vol=0.6 rev=0.14
+  v96 q8 o3 d1 | v96 q8 o3 d2. r4 | 
+  L v92 q8 o2 d2 a2 | v92 q8 o2 a2 o3 e2 | v92 q8 o2 b2 o3 f+2 | v92 q8 o2 g2 o3 d2 | v92 q8 o2 d2 a2 | v92 q8 o2 f+2 o3 c+2 | v92 q8 o2 g2 o3 d2 | v92 q8 o2 a2 o3 e2 | 
+  v98 q7 o2 g2 g4 o3 d4 | v98 q7 o2 a2 a4 o3 e4 | v98 q7 o2 f+2 f+4 o3 c+4 | v98 q7 o2 b2 b4 o3 f+4 | v98 q7 o2 e2 e4 b4 | v98 q7 o2 a2 a4 o3 e4 | v98 q7 o2 d2 d4 a4 | 
+  v98 q7 o2 a2 a4 o3 e4 | v100 q7 o2 a+2 a+4 a+4 | v100 q7 o3 c2 c4 c4 | v100 q7 o2 d2 d4 d4 | v100 q7 o2 b2 b4 b4 | v100 q7 o2 g2 g4 g4 | v100 q7 o2 e2 e4 e4 | 
+  [ v100 q7 o2 a2 a4 a4 | ]2 
+
+track timpani timpani vol=0.43 rev=0.3
+  v64 q7 o3 d16 d16 d16 d16 d16 d16 d16 d16 v96 d16 d16 d16 d16 d16 d16 d16 d16 | v114 q7 o3 d4 r2. | 
+  L v88 q7 o3 d4 r2. | v88 q7 o3 a4 r2. | r1 | v88 q7 o3 g4 r2. | v88 q7 o3 d4 r2. | v88 q7 o3 f+4 r2. | v88 q7 o3 g4 r4 g4 r4 | v96 q7 o3 a4 r4 a8 a8 a8 a8 | 
+  v104 q7 o3 g4 r4. g8 g4 | v104 q7 o3 a4 r2. | v104 q7 o3 f+4 r4. f+8 f+4 | v104 q7 o3 b4 r2. | v104 q7 o3 e4 r4 e4 r4 | v104 q7 o3 a4 r4 a4 r4 | 
+  v104 q7 o3 d4 a4 d4 a4 | v84 q7 o3 a16 a16 a16 a16 a16 a16 a16 a16 v106 a16 a16 a16 a16 a16 a16 a16 a16 | v112 q7 o3 a+4 r4. a+8 a+4 | v112 q7 o4 c4 r4. c8 c4 | 
+  v112 q7 o4 d4 r4. d8 d4 | v112 q7 o3 b4 r2. | v106 q7 o3 g4 r4 g4 r4 | v106 q7 o3 e4 r4 e4 r4 | v106 q7 o3 a4 a4 a4 a4 | 
+  v80 q7 o3 a16 a16 a16 a16 a16 a16 a16 a16 v110 a16 a16 a16 a16 a16 a16 a16 a16 | 
+
+track drums kit vol=0.38 rev=0.22
+  v44 q7 s32 s32 s32 s32 s32 s32 s32 s32 v56 s32 s32 s32 s32 s32 s32 s32 s32 v70 s32 s32 s32 s32 s32 s32 s32 s32 v86 s32 s32 s32 s32 s32 s32 s32 s32 | 
+  v112 q7 (b c)2. r4 | 
+  L v84 q7 (b c)4 v64 s8 v50 s16 s16 v76 b4 v64 s8 v50 s8 | [ v80 q7 b4 v64 s8 v50 s16 s16 v76 b4 v64 s8 v50 s8 | ]6 
+  v60 q7 s16 s16 s16 s16 v74 s16 s16 s16 s16 v88 s16 s16 s16 s16 v102 s16 s16 s16 s16 | v106 q7 (b c)4 v94 s8 v66 s16 s16 v98 b8 b8 v94 s8 v66 s8 | 
+  [ v100 q7 b4 v94 s8 v66 s16 s16 v98 b8 b8 v94 s8 v66 s8 | ]3 v106 q7 (b c)4 v94 s8 v66 s16 s16 v98 b8 b8 v94 s8 v66 s8 | 
+  [ v100 q7 b4 v94 s8 v66 s16 s16 v98 b8 b8 v94 s8 v66 s8 | ]2 
+  v60 q7 s32 s32 s32 s32 s32 s32 s32 s32 v76 s32 s32 s32 s32 s32 s32 s32 s32 v92 s32 s32 s32 s32 s32 s32 s32 s32 v108 s32 s32 s32 s32 s32 s32 s32 s32 | 
+  [ v106 q7 (b c)4 v94 s8 v66 s16 s16 v98 b8 b8 v94 s8 v66 s8 | v100 q7 b4 v94 s8 v66 s16 s16 v98 b8 b8 v94 s8 v66 s8 | ]2 
+  [ v100 q7 b4 v94 s8 v66 s16 s16 v98 b8 b8 v94 s8 v66 s8 | ]2 v106 q7 (b c)4 v94 s8 v66 s16 s16 v98 b8 b8 v94 s8 v66 s8 | 
+  v60 q7 s32 s32 s32 s32 s32 s32 s32 s32 v76 s32 s32 s32 s32 s32 s32 s32 s32 v92 s32 s32 s32 s32 s32 s32 s32 s32 v108 s32 s32 s32 s32 s32 s32 s32 s32 | 
+
+# Bells over the summit
+track bells bell vol=0.43 pan=0.36 rev=0.42
+  r1 | v98 q7 o5 d2. r4 | 
+  L [ r1 | ]8 v84 q8 o5 g4 r2. | v84 q8 o5 a4 r2. | v84 q8 o5 f+4 r2. | v84 q8 o5 b4 r2. | v84 q8 o5 e4 r2. | v84 q8 o5 a4 r2. | v84 q8 o5 d4 r2. | v84 q8 o5 a4 r2. | 
+  v92 q8 o5 a+4 r4 f4 r4 | v92 q8 o6 c4 r4 o5 g4 r4 | v92 q8 o5 d4 r4 o4 a4 r4 | v92 q8 o5 b4 r4 f+4 r4 | v92 q8 o5 g4 r4 d4 r4 | v92 q8 o5 e4 r4 o4 b4 r4 | 
+  [ v92 q8 o5 a4 r4 e4 r4 | ]2 

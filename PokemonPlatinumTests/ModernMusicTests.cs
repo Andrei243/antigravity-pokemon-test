@@ -134,8 +134,9 @@ public class ModernMusicTests
     public static bool IsTheTitles(string id) => id is "common/title" or "common/title_menu";
 
     /// <summary>
-    /// Sinnoh's songs remade for an orchestra on 2026-12-24, in the modern sound by their own header: every town, route and
-    /// place of its folder, its own eight battle themes, and its own versions of ten of the everyday songs.
+    /// Sinnoh's songs remade for an orchestra on 2026-12-24 and 25, in the modern sound by their own header: every town, route
+    /// and place of its folder, its own nine battle themes, its own versions of ten of the everyday songs, of every eye theme,
+    /// victory and fanfare, and the themes of its fourteen legendary and mythical Pokémon.
     /// </summary>
     public static readonly string[] SinnohsRemade =
         new[]
@@ -148,9 +149,26 @@ public class ModernMusicTests
             "cave", "forest", "mine", "mt_coronet", "great_marsh", "distortion_world", "turnback_cave", "spear_pillar",
             "victory_road", "pokemon_league",
             "pokecenter", "pokemart", "gym", "surf", "bicycle", "evolution", "rowan", "intro", "assistant", "rival",
+            "eye_boy", "eye_girl", "eye_kid", "eye_lady", "eye_rich", "eye_mountain", "eye_fighter", "eye_sport", "eye_fun",
+            "eye_mystery", "eye_sailor", "eye_galactic", "eye_ace", "eye_elite_four", "eye_champion",
+            "victory_wild", "victory_trainer", "victory_gym", "victory_galactic", "victory_galactic_boss", "victory_elite_four",
+            "victory_champion",
+            "fanfare_heal", "fanfare_item", "fanfare_levelup", "fanfare_pokemon", "fanfare_evolution", "fanfare_badge",
+            "fanfare_tm", "fanfare_keyitem", "fanfare_medal",
+            "battle_legendary", "legendary/uxie", "legendary/mesprit", "legendary/azelf", "legendary/dialga", "legendary/palkia",
+            "legendary/heatran", "legendary/regigigas", "legendary/giratina", "legendary/cresselia", "legendary/phione",
+            "legendary/manaphy", "legendary/darkrai", "legendary/shaymin", "legendary/arceus",
         }.Select(name => "sinnoh/" + name).ToArray();
 
     public static bool IsSinnohsRemade(string id) => SinnohsRemade.Contains(id);
+
+    /// <summary>The battle themes of Sinnoh's legendary and mythical Pokémon, and its legendary battle's.</summary>
+    public static IEnumerable<object[]> SinnohsLegends() =>
+        SinnohsRemade.Where(id => id.StartsWith("sinnoh/legendary/") || id == "sinnoh/battle_legendary").Select(id => new object[] { id });
+
+    [Theory]
+    [MemberData(nameof(SinnohsLegends))]
+    public void TestEachOfSinnohsLegendsRendersCleanlyInEveryArrangement(string id) => AssertCleanInEveryArrangement(id, battle: true);
 
     public static bool IsLaterLegendary(string id) =>
         id.StartsWith("common/legendary/") && LaterLegendaryKeys.Contains(id["common/legendary/".Length..]);

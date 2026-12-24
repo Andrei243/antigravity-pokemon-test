@@ -1,0 +1,58 @@
+# A fighter's eyes meet the player's, in Sinnoh: the driving riff of common/eye_fighter for war drums and brass, the trombones and the
+# violins throwing it together, the low strings hacking under it in threes and twos. Original composition for this game.
+title Eyes Meet! Fighter (Sinnoh)
+tempo 168
+meter 4/4
+sound modern
+reverb 0.2
+room hall 1.3
+
+# The violins, bows down
+track lead fiddle vol=0.47 pan=-0.12 rev=0.2
+  L v108 q6 o5 e8 e8 r8 e8 g8 e8 d8 e8 | v108 q6 o5 b8 b8 r8 b8 a8 g8 f+8 g8 | v108 q6 o6 c8 c8 r8 c8 e8 d8 c8 d8 |
+  v108 q6 o6 d8 d8 r8 d8 f+8 e8 d8 o5 a8 | v108 q6 o5 e8 g8 b8 o6 e8 d8 o5 b8 g8 b8 | v108 q6 o6 e4 d8 o5 b8 o6 e4 g4 |
+  v108 q6 o6 g8 e8 c8 e8 g8 a8 g8 e8 | v108 q6 o6 f+4 d+4 o5 b2 |
+
+# The brass, an octave under
+track brass brass vol=0.501 pan=0.1 rev=0.2
+  L v106 q6 o4 e8 e8 r8 e8 g8 e8 d8 e8 | v106 q6 o4 b8 b8 r8 b8 a8 g8 f+8 g8 | v106 q6 o5 c8 c8 r8 c8 e8 d8 c8 d8 |
+  v106 q6 o5 d8 d8 r8 d8 f+8 e8 d8 o4 a8 | v106 q6 o4 e8 g8 b8 o5 e8 d8 o4 b8 g8 b8 | v106 q6 o5 e4 d8 o4 b8 o5 e4 g4 |
+  v106 q6 o5 g8 e8 c8 e8 g8 a8 g8 e8 | v106 q6 o5 f+4 d+4 o4 b2 |
+
+# The low strings hack
+track hack fiddle vol=0.303 pan=-0.38 rev=0.14
+  L q4 o3 v108 (e b)8 v82 (e b)8 (e b)8 v108 (e b)8 v82 (e b)8 (e b)8 v108 (e b)8 v82 (e b)8 |
+  q4 o3 v108 (e b)8 v82 (e b)8 (e b)8 v108 (e b)8 v82 (e b)8 (e b)8 v108 (e b)8 v82 (e b)8 |
+  q4 o3 v108 (c g)8 v82 (c g)8 (c g)8 v108 (c g)8 v82 (c g)8 (c g)8 v108 (c g)8 v82 (c g)8 |
+  q4 o3 v108 (d a)8 v82 (d a)8 (d a)8 v108 (d a)8 v82 (d a)8 (d a)8 v108 (d a)8 v82 (d a)8 |
+  q4 o3 v108 (e b)8 v82 (e b)8 (e b)8 v108 (e b)8 v82 (e b)8 (e b)8 v108 (e b)8 v82 (e b)8 |
+  q4 o3 v108 (e b)8 v82 (e b)8 (e b)8 v108 (e b)8 v82 (e b)8 (e b)8 v108 (e b)8 v82 (e b)8 |
+  q4 o3 v108 (c g)8 v82 (c g)8 (c g)8 v108 (c g)8 v82 (c g)8 (c g)8 v108 (c g)8 v82 (c g)8 |
+  q4 o2 v108 (b >f+)8 v82 (b >f+)8 (b >f+)8 v108 (b >f+)8 v82 (b >f+)8 (b >f+)8 v108 (b >f+)8 v82 (b >f+)8 |
+
+# Trumpets stab at the breaks
+track stabs trumpet vol=0.364 pan=0.3 rev=0.26
+  L r1 | r2. v104 q4 o4 (b >e)8 (b >e)8 | r1 | r4 v104 q4 o4 (a >d)8 r8 r4 (a >d)8 (a >d)8 | v96 q8 o4 (g b)2. (b >e)4 | v96 q8 o4 (g b)2 (b >e)2 |
+  v98 q8 o4 (g >c)2 (>c e)2 | v106 q8 o4 (b >d+)2 (f+ b)8 q4 (f+ b)8 (f+ b)8 r8 |
+
+# The basses
+track bass contrabass vol=0.47 rev=0.08
+  L v100 q5 o3 e8 e8 e8 e8 e8 e8 e8 e8 | v100 q5 o3 e8 e8 e8 e8 e8 e8 e8 e8 | v100 q5 o3 c8 c8 c8 c8 c8 c8 c8 c8 | v100 q5 o3 d8 d8 d8 d8 d8 d8 d8 d8 |
+  v100 q5 o3 e8 e8 e8 e8 e8 e8 e8 e8 | v100 q5 o3 e8 e8 e8 e8 e8 e8 e8 e8 | v100 q5 o3 c8 c8 c8 c8 c8 c8 c8 c8 | v100 q5 o2 b8 b8 b8 b8 b8 b8 b8 b8 |
+
+# The tuba on the accents
+track tuba tuba vol=0.455 pan=0.08 rev=0.12
+  L v108 q6 o3 e4. e4. e4 | v108 q6 o3 e4. e4. e4 | v108 q6 o3 c4. c4. c4 | v108 q6 o3 d4. d4. d4 | v108 q6 o3 e4. e4. e4 | v108 q6 o3 e4. e4. e4 |
+  v108 q6 o3 c4. c4. c4 | v108 q6 o2 b4. b4. b4 |
+
+# Timpani, on the same accents
+track timpani timpani vol=0.303 rev=0.22
+  L v104 o3 e4. e4. e4 | v104 o3 e4. e4. e4 | v104 o3 c4. c4. c4 | v104 o3 d4. d4. d4 | v104 o3 e4. e4. e4 | v104 o3 e4. e4. e4 | v104 o3 c4. c4. c4 |
+  v104 o3 b4. b4. b16 b16 b16 b16 |
+
+# The war drums
+track drums kit vol=0.319 rev=0.18
+  L v108 (b c)8 v76 f16 f16 f8 v108 (b x)8 v80 m8 f8 v108 (b x)8 v80 f8 | v108 (b f)8 v76 f16 f16 f8 v108 (b x)8 v80 m8 f8 v108 (b x)8 v80 f8 |
+  v108 (b f)8 v76 f16 f16 f8 v108 (b x)8 v80 m8 f8 v108 (b x)8 v80 f8 | v108 b8 v76 f16 f16 f8 v108 b8 v80 m8 m8 v108 (b f)8 (b f)8 |
+  v108 (b c)8 v76 f16 f16 f8 v108 (b x)8 v80 m8 f8 v108 (b x)8 v80 f8 | v108 (b f)8 v76 f16 f16 f8 v108 (b x)8 v80 m8 f8 v108 (b x)8 v80 f8 |
+  v108 (b f)8 v76 f16 f16 f8 v108 (b x)8 v80 m8 f8 v108 (b x)8 v80 f8 | v108 b8 v76 f16 f16 f8 v108 b8 v88 m16 m16 m16 m16 v104 f16 f16 v112 f16 f16 |

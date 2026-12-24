@@ -1,0 +1,52 @@
+# A lady's eyes meet the player's, in Sinnoh: the elegant little waltz of common/eye_lady in a ballroom, a solo violin over the harp,
+# the flute above it the second time and the whole string orchestra turning beneath. Original composition for this game.
+title Eyes Meet! Lady (Sinnoh)
+tempo 132
+meter 3/4
+sound modern
+reverb 0.38
+room hall 1.7
+
+# The solo violin
+track lead violin vol=0.78 pan=-0.08 rev=0.36
+  L v104 q8 o5 a4. g8 f4 | v104 q8 o5 f4 a4 d4 | v104 q8 o5 g4. a8 b-4 | v104 q8 o6 c2 o5 b-4 | v104 q8 o5 a4. g8 o6 c4 | v104 q8 o6 d4. c8 o5 b-4 |
+  v104 q8 o5 g4 a4 b-4 | v100 q7 o5 a2. |
+
+# The flute, over it from the second half
+track flute flute vol=0.42 pan=0.22 rev=0.4
+  L r2. | r2. | r2. | r4 v80 q8 o5 c8 e8 g8 b-8 | v84 q8 o6 a4. g8 o7 c4 | v84 q8 o7 d4. c8 o6 b-4 | v84 q8 o6 g4 a4 b-4 | v84 q8 o6 a4 f8 c8 o5 a4 |
+
+# The harp
+track harp harp vol=0.5 pan=0.3 rev=0.4
+  L v92 q8 o3 f8 o4 c8 f8 a8 o5 c8 o4 a8 | v92 q8 o3 d8 a8 o4 d8 f8 a8 f8 | v92 q8 o3 g8 o4 d8 g8 d8 b-8 d8 | v92 q8 o3 c8 g8 o4 c8 e8 g8 e8 |
+  v92 q8 o3 f8 o4 c8 f8 a8 o5 c8 o4 a8 | v92 q8 o3 b-8 o4 f8 b-8 o5 d8 f8 d8 | v92 q8 o3 c8 g8 o4 c8 e8 g8 e8 | v84 q8 o3 f8 o4 c8 f8 a8 o5 c8 o4 a8 |
+
+# The strings, turning
+track strings orchestra vol=0.34 pan=-0.25 rev=0.42 width=1
+  L v88 q8 o4 (c f a)2. | v88 q8 o4 (d f a)2. | v88 q8 o4 (d g b-)2. | v88 q8 o4 (c e g)2. | v88 q8 o4 (c f a)2. | v88 q8 o4 (d f b-)2. |
+  v88 q8 o4 (c e g)2. | v84 q7 o4 (c f a)2. |
+
+# The cellos answer
+track cellos cello vol=0.42 pan=-0.35 rev=0.34
+  L v88 q8 r2 o3 a4 | v88 q8 o4 d2 o3 a4 | v88 q8 o3 b-2 o4 d4 | v88 q8 o4 e4. d8 c4 | v88 q8 o4 c2 f4 | v88 q8 o4 f4. e8 d4 | v88 q8 o4 e4 c4 o3 g4 |
+  v88 q7 o3 a2 o4 c4 |
+
+# A bell on the turns
+track bell celesta vol=0.32 pan=0.38 rev=0.45
+  L v84 o6 f4 r2 | v84 r4 o6 a4 f4 | v84 o6 d4 r2 | v84 r4 o6 g4 e4 | v84 o6 f4 r2 | v84 r4 o6 f4 d4 | v84 o6 e4 r2 | v84 o6 a4 f4 r4 |
+
+# The second and third beats, plucked
+track pluck pizzicato vol=0.3 pan=0.12 rev=0.28
+  L v78 r4 o4 (c f a)4 (c f a)4 | v78 r4 o4 (d f a)4 (d f a)4 | v78 r4 o4 (d g b-)4 (d g b-)4 | v78 r4 o4 (c e g)4 (c e g)4 |
+  v78 r4 o4 (c f a)4 (c f a)4 | v78 r4 o4 (d f b-)4 (d f b-)4 | v78 r4 o4 (c e g)4 (c e g)4 | v78 r4 o4 (c f a)4 (c f a)4 |
+
+# The basses
+track bass contrabass vol=0.6 rev=0.16
+  L v96 q6 o3 f4 r4 c4 | v96 q6 o3 d4 r4 a4 | v96 q6 o3 g4 r4 d4 | v96 q6 o3 c4 r4 g4 | v96 q6 o3 f4 r4 c4 | v96 q6 o3 b-4 r4 f4 | v96 q6 o3 c4 r4 g4 |
+  v96 q6 o3 f4 r2 |
+
+# A brushed cymbal
+track drums kit vol=0.32 rev=0.24
+  L v76 (b k)4 v54 k8 v46 k8 v58 k8 v46 k8 | v76 b4 v54 k8 v46 k8 v58 k8 v46 k8 | v76 b4 v54 k8 v46 k8 v58 k8 v46 k8 |
+  v76 b4 v54 k8 v46 k8 v58 k8 v46 k8 | v76 (b k)4 v54 k8 v46 k8 v58 k8 v46 k8 | v76 b4 v54 k8 v46 k8 v58 k8 v46 k8 |
+  v76 b4 v54 k8 v46 k8 v58 k8 v46 k8 | v76 b4 v54 k8 v46 k8 v58 k8 v46 k8 |

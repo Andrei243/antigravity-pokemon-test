@@ -273,7 +273,7 @@ public static class SkyPlaces
         {
             Name = MapNameOf(place.Region),
             DisplayName = displayName,
-            BgmTrack = cave ? "sinnoh/cave" : "sinnoh/route_209",
+            BgmTrack = cave ? "sinnoh/cave" : "sinnoh/route209",
             BattleArena = place.Kind switch
             {
                 SkyPlaceKind.Islet => BattleArena.Sand,

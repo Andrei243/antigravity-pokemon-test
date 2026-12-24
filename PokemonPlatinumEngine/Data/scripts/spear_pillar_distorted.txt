@@ -28,7 +28,7 @@ script OnEnter
   camera pan 31 26 0.1
   wait 0.4
   setvar VAR_SPEAR_PILLAR_DISTORTED_STATE 2
-  music "common/eye_champion"
+  music "sinnoh/eye_champion"
   walk cynthia up 4
   speaker "Cynthia"
   say "No... I'm too late."

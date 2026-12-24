@@ -1,0 +1,49 @@
+# A key item received in Sinnoh: the shared, glittering call (common/fanfare_keyitem) that something important has changed hands. A horn and the trumpets
+# over celesta and harp, the strings swelling, the choir and a bell on the last chord.
+# Plays once, then the music comes back. Original composition for this game.
+title Key Item Obtained (Sinnoh)
+tempo 132
+meter 4/4
+sound modern
+reverb 0.32
+room hall 1.6
+
+# The trumpets carry the call
+track lead trumpet vol=0.65 pan=0.06 rev=0.32
+  v98 q8 o4 a8. a16 o5 d8. e16 f+4 a4 | v106 g8. a16 b8. a16 g4 d4 | v112 a4 c+4 d2 |
+
+# The violins an octave over it
+track violins violin vol=0.39 pan=-0.24 rev=0.36
+  v90 q8 o5 a8. a16 o6 d8. e16 f+4 a4 | v100 g8. a16 b8. a16 g4 d4 | v108 a4 c+4 d2 |
+
+# The glitter
+track sparkle celesta vol=0.43 pan=0.36 rev=0.4
+  v90 [ o6 d16 f+16 a16 f+16 ]4 | [ d16 g16 b16 g16 ]4 | [ c+16 e16 a16 e16 ]2 [ d16 f+16 a16 f+16 ]2 |
+
+track harp harp vol=0.43 pan=-0.4 rev=0.34
+  v84 o3 d8 a8 o4 d8 f+8 a8 f+8 d8 o3 a8 | g8 o4 d8 g8 b8 o5 d8 o4 b8 g8 d8 | o3 a8 o4 e8 a8 o5 c+8 v96 o4 d16 f+16 a16 o5 d16 f+16 a16 o6 d8 |
+
+track horns horn vol=0.56 pan=-0.3 rev=0.36
+  v88 q8 o4 f+2 a4 o5 d4 | v96 d4 o4 b4 b2 | v104 o5 c+4 e4 f+2 |
+
+# The strings hold the chords, and ring on
+track strings orchestra vol=0.43 pan=-0.05 rev=0.38 width=1
+  v80 q8 o4 (d f+ a)1 | v92 (d g b)1 | v102 (c+ e a)2 v108 (d f+ a)2 |
+
+track bass contrabass vol=0.63 rev=0.14
+  v96 q8 o3 d1 | g1 | a2 d2 |
+
+track celli cello vol=0.41 pan=0.28 rev=0.24
+  v88 q8 o3 d4 a4 d4 a4 | g4 d4 g4 b4 | a4 e4 d2 |
+
+track timpani timpani vol=0.47 rev=0.26
+  r1 | r2 v72 o3 g4 g4 | v68 [ a16 ]4 v92 [ a16 ]4 v112 d4 r4 |
+
+track bells bell vol=0.28 pan=0.3 rev=0.4
+  v84 o5 d1 | g1 | r2 v98 d2 |
+
+track choir choir vol=0.30 pan=0.12 rev=0.42
+  r1 | v72 q8 o4 (b > d)1 | v84 a2 v100 (a > d)2 |
+
+track cymbals kit vol=0.33 rev=0.2
+  v84 c1 | r1 | v44 [ s32 ]4 v56 [ s32 ]4 v68 [ s32 ]4 v80 [ s32 ]4 v104 (b c)2 |

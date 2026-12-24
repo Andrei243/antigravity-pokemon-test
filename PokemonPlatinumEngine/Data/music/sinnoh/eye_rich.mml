@@ -1,0 +1,58 @@
+# A rich trainer's eyes meet the player's, in Sinnoh: the pompous dotted strut of common/eye_rich dressed for court, violins and trumpets
+# over a harpsichord, the horns bowing behind them and the drums announcing it all. Original composition for this game.
+title Eyes Meet! Rich (Sinnoh)
+tempo 116
+meter 4/4
+sound modern
+reverb 0.3
+room hall 1.5
+
+# The violins, chins up
+track lead violin vol=0.543 pan=-0.12 rev=0.28
+  L v104 q7 o5 b-8. f16 b-8. o6 d16 f4 d4 | v104 q7 o6 e-8. d16 e-8. g16 b-4 g4 | v104 q7 o6 f8. e-16 d8. c16 c4 o5 a4 | v104 q7 o5 b-4 f4 b-2 |
+  v104 q7 o5 b-8. f16 b-8. o6 d16 f4 b-4 | v104 q7 o6 g8. f16 e-8. d16 e-4 g4 | v104 q7 o6 f8. a16 o7 c8. o6 a16 f4 e-4 |
+  v104 q7 o6 d4 o5 b-4 o6 d4 r4 |
+
+# The trumpets, an octave under
+track trumpets trumpet vol=0.51 pan=0.12 rev=0.28
+  L v100 q6 o4 b-8. f16 b-8. o5 d16 f4 d4 | v100 q6 o5 e-8. d16 e-8. g16 b-4 g4 | v100 q6 o5 f8. e-16 d8. c16 c4 o4 a4 | v100 q6 o4 b-4 f4 b-2 |
+  v100 q6 o4 b-8. f16 b-8. o5 d16 f4 b-4 | v100 q6 o5 g8. f16 e-8. d16 e-4 g4 | v100 q6 o5 f8. a16 o6 c8. o5 a16 f4 e-4 |
+  v100 q6 o5 d4 o4 b-4 o5 d4 r4 |
+
+# The harpsichord
+track keys harpsichord vol=0.189 pan=0.3 rev=0.26
+  L v98 q6 o4 (d f b-)8 r8 o4 (d f b-)8 r8 o4 (d f b-)8 r8 o4 (d f b-)8 r8 | v98 q6 o4 (e- g b-)8 r8 o4 (e- g b-)8 r8 o4 (e- g b-)8 r8 o4 (e- g b-)8 r8 |
+  v98 q6 o4 (c f a)8 r8 o4 (c f a)8 r8 o4 (c f a)8 r8 o4 (c f a)8 r8 |
+  v98 q6 o4 (d f b-)8 r8 o4 (d f b-)8 r8 o4 b-16 o5 c16 d16 e-16 f16 g16 a16 b-16 |
+  v98 q6 o4 (d f b-)8 r8 o4 (d f b-)8 r8 o4 (d f b-)8 r8 o4 (d f b-)8 r8 | v98 q6 o4 (e- g b-)8 r8 o4 (e- g b-)8 r8 o4 (e- g b-)8 r8 o4 (e- g b-)8 r8 |
+  v98 q6 o4 (e- f a)8 r8 o4 (e- f a)8 r8 o4 (e- f a)8 r8 o4 (e- f a)8 r8 |
+  v98 q6 o4 (d f b-)8 r8 o4 (d f b-)8 r8 o4 (d f b-)8 r8 o5 f16 d16 o4 b-16 f16 |
+
+# The horns bow
+track horns horn vol=0.362 pan=-0.3 rev=0.34
+  L v90 q8 o4 (d f)2 (f b-)2 | v90 q8 o4 (e- g)2 (g b-)2 | v90 q8 o4 (f a)2 (c f)2 | v90 q8 o4 (d f)2 (d f)2 | v90 q8 o4 (d f)2 (f b-)2 |
+  v90 q8 o4 (g b-)2 (e- g)2 | v90 q8 o4 (f a)2 (e- a)2 | v90 q8 o4 (d f)2 (d f)4 r4 |
+
+# The strings, held
+track strings orchestra vol=0.23 pan=0.05 rev=0.36 width=1
+  L v84 q8 o3 (b- >f)1 | v84 q8 o3 (b- >e-)1 | v84 q8 o4 (c f)1 | v84 q8 o3 (b- >d)1 | v84 q8 o3 (b- >f)1 | v84 q8 o3 (b- >e-)1 | v84 q8 o4 (c f)1 |
+  v84 q8 o3 (b- >d)2. r4 |
+
+# The tuba struts
+track bass tuba vol=0.51 pan=0.05 rev=0.12
+  L v98 q5 o3 b-4 f4 b-4 f4 | v98 q5 o4 e-4 o3 b-4 o4 e-4 o3 b-4 | v98 q5 o3 f4 o4 c4 o3 f4 o4 c4 | v98 q5 o3 b-4 f4 b-4 r4 | v98 q5 o3 b-4 f4 b-4 f4 |
+  v98 q5 o4 e-4 o3 b-4 o4 e-4 o3 g4 | v98 q5 o3 f4 o4 c4 o3 f4 a4 | v98 q5 o3 b-4 f4 b-4 r4 |
+
+# The basses with it
+track low contrabass double=bass vol=0.312 pan=-0.1 rev=0.12
+
+# The drums announce
+track timpani timpani vol=0.345 rev=0.26
+  L v98 o3 b-4 r4 f4 r4 | v98 o4 e-4 r4 o3 b-4 r4 | v98 o3 f4 r4 f4 r4 | v98 o3 b-4 f8 f8 b-4 r4 | v98 o3 b-4 r4 f4 r4 | v98 o4 e-4 r4 o3 b-4 r4 |
+  v98 o3 f4 r8 f8 f8. f16 f4 | v98 o3 b-4 f4 b-4 r8 f16 f16 |
+
+# A side drum, dotted
+track drums kit vol=0.345 rev=0.18
+  L v90 (b c)4 v84 s8. v60 s16 v90 b4 v84 s4 | v90 b4 v84 s8. v60 s16 v90 b4 v84 s4 | v90 b4 v84 s8. v60 s16 v90 b4 v84 s4 |
+  v90 b4 v84 s8. v60 s16 v90 b4 v84 s4 | v90 (b c)4 v84 s8. v60 s16 v90 b4 v84 s4 | v90 b4 v84 s8. v60 s16 v90 b4 v84 s4 |
+  v90 b4 v84 s8. v60 s16 v90 b4 v84 s4 | v90 b4 v84 s8. v60 s16 v96 (b s)4 v66 s16 s16 v80 s16 s16 |

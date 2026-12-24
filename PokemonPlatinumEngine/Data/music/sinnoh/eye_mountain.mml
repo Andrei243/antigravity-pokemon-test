@@ -1,0 +1,55 @@
+# A hiker's eyes meet the player's, in Sinnoh: the hearty tune of common/eye_mountain for hunting horns in two parts, a clarinet along
+# for the walk, the tuba's heavy boots under them and an echo that comes back from the far side of the valley. Original composition for this game.
+title Eyes Meet! Mountain (Sinnoh)
+tempo 120
+meter 4/4
+sound modern
+reverb 0.3
+room hall 1.7
+
+# The first horn
+track lead horn vol=0.446 pan=-0.08 rev=0.28
+  L v108 q7 o5 g4 b8 a8 g4 d4 | v108 q7 o5 e4 g8 a8 g4 e4 | v108 q7 o5 f+4 a8 b8 a4 f+4 | v108 q7 o5 g2 d2 | v108 q7 o5 g4 b8 o6 d8 o5 b4 g4 |
+  v108 q7 o6 c4 e8 d8 c4 o5 g4 | v108 q7 o5 a4 o6 c8 o5 a8 f+4 d4 | v108 q7 o5 g2. r4 |
+
+# The second horn, under it
+track second horn vol=0.304 pan=0.2 rev=0.28
+  L v98 q7 o5 d4 g8 f+8 d4 o4 b4 | v98 q7 o5 c4 e8 e8 e4 c4 | v98 q7 o5 d4 f+8 g8 f+4 d4 | v98 q7 o5 d2 o4 b2 | v98 q7 o5 d4 g8 b8 g4 d4 |
+  v98 q7 o5 e4 g8 g8 e4 e4 | v98 q7 o5 f+4 a8 f+8 d4 c4 | v98 q7 o4 b2. r4 |
+
+# A clarinet walks along
+track reed clarinet double=lead vol=0.203 pan=0.05 rev=0.24
+
+# The echo across the valley
+track echo cornet vol=0.253 pan=0.55 rev=0.6
+  L r1 | r1 | r1 | r2 v76 q8 o5 d8 g8 b4 | r1 | r1 | r1 | r2 v76 q8 o5 d8 g8 b8 o6 d8 |
+
+# The strings strum off the beat
+track strum pizzicato vol=0.233 pan=0.28 rev=0.24
+  L v94 r4 o4 (d g b)4 r4 o4 (d g b)4 | v94 r4 o4 (e g >c)4 r4 o4 (e g >c)4 | v94 r4 o4 (d f+ a)4 r4 o4 (d f+ a)4 | v94 r4 o4 (d g b)4 r4 o4 (d g b)4 |
+  v94 r4 o4 (d g b)4 r4 o4 (d g b)4 | v94 r4 o4 (e g >c)4 r4 o4 (e g >c)4 | v94 r4 o4 (d f+ >c)4 r4 o4 (d f+ >c)4 | v94 r4 o4 (d g b)4 r4 r4 |
+
+# The violas bow with them
+track bows fiddle vol=0.132 pan=-0.3 rev=0.2
+  L v84 q3 r4 o4 (d g b)8 o4 (d g b)8 r4 o4 (d g b)8 o4 (d g b)8 | v84 q3 r4 o4 (e g >c)8 o4 (e g >c)8 r4 o4 (e g >c)8 o4 (e g >c)8 |
+  v84 q3 r4 o4 (d f+ a)8 o4 (d f+ a)8 r4 o4 (d f+ a)8 o4 (d f+ a)8 | v84 q3 r4 o4 (d g b)8 o4 (d g b)8 r4 o4 (d g b)8 o4 (d g b)8 |
+  v84 q3 r4 o4 (d g b)8 o4 (d g b)8 r4 o4 (d g b)8 o4 (d g b)8 | v84 q3 r4 o4 (e g >c)8 o4 (e g >c)8 r4 o4 (e g >c)8 o4 (e g >c)8 |
+  v84 q3 r4 o4 (d f+ >c)8 o4 (d f+ >c)8 r4 o4 (d f+ >c)8 o4 (d f+ >c)8 | v84 q3 r4 o4 (d g b)8 o4 (d g b)8 r4 r4 |
+
+# The tuba's boots
+track bass tuba vol=0.365 rev=0.12
+  L v104 q6 o3 g4 r4 d4 r4 | v104 q6 o4 c4 r4 o3 g4 r4 | v104 q6 o4 d4 r4 o3 a4 r4 | v104 q6 o3 g4 r4 d4 r4 | v104 q6 o3 g4 r4 d4 r4 |
+  v104 q6 o4 c4 r4 o3 g4 r4 | v104 q6 o4 d4 r4 o3 a4 r4 | v104 q6 o3 g4 r4 d4 g4 |
+
+# The basses with it
+track low contrabass double=bass vol=0.213 pan=-0.1 rev=0.12
+
+# Timpani at the ends of the lines
+track timpani timpani vol=0.213 rev=0.28
+  L v96 o3 g4 r2. | r1 | r1 | v96 o3 g4 r4 d8 d8 d4 | v96 o3 g4 r2. | r1 | r1 | v96 o3 g4 r4 d8 d8 g4 |
+
+# A big drum and a side drum
+track drums kit vol=0.253 rev=0.16
+  L v96 (b c)4 v80 s4 v96 b4 v80 s8 v60 s8 | v96 b4 v80 s4 v96 b8 b8 v80 s8 v60 s8 | v96 b4 v80 s4 v96 b4 v80 s8 v60 s8 |
+  v96 b4 v80 s4 v96 b8 b8 v80 s8 v60 s8 | v96 (b c)4 v80 s4 v96 b4 v80 s8 v60 s8 | v96 b4 v80 s4 v96 b8 b8 v80 s8 v60 s8 |
+  v96 b4 v80 s4 v96 b4 v80 s8 v60 s8 | v96 b4 v80 s4 v96 b8 b8 v80 s8 v60 s8 |

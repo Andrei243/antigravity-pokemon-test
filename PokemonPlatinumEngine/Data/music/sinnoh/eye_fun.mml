@@ -1,0 +1,46 @@
+# A fun-loving trainer's eyes meet the player's, in Sinnoh: the goofy shuffle of common/eye_fun for a circus band, the clarinet clowning,
+# a trombone slipping on its way up to each new line, a woodblock's footsteps and a bass that goes for a stroll. Original composition for this game.
+title Eyes Meet! Fun (Sinnoh)
+tempo 144
+meter 4/4
+sound modern
+reverb 0.26
+room chamber 1.2
+
+# The clarinet clowns
+track lead clarinet vol=0.793 pan=-0.06 rev=0.24
+  L v104 q6 o5 a8. b-16 o6 c8. o5 a16 f4 c4 | v104 q6 o5 f+8. g16 a8. f+16 d4 o6 c4 | v104 q6 o5 b-8. a16 g8. a16 b-4 o6 d4 |
+  v104 q6 o6 c8. o5 b-16 g8. e16 c4 b-4 | v104 q6 o5 a8. b-16 o6 c8. d16 c4 o5 a4 | v104 q6 o6 d8. c16 o5 b-8. a16 b-4 o6 d4 |
+  v104 q6 o6 c8. d16 e8. g16 b-4 g4 | v104 q6 o6 a4 f4 c2 |
+
+# The oboe joins in the second time
+track oboe oboe vol=0.491 pan=0.24 rev=0.28
+  L r1 | r1 | r1 | r1 | v92 q6 o4 a8. b-16 o5 c8. d16 c4 o4 a4 | v92 q6 o5 d8. c16 o4 b-8. a16 b-4 o5 d4 | v92 q6 o5 c8. d16 e8. g16 b-4 g4 |
+  v92 q6 o5 a4 f4 c2 |
+
+# The trombone slips
+track slide brass vol=0.566 pan=0.18 rev=0.22
+  L r2. v96 q8 o4 c8 c+8 | v96 q4 o4 d4 r4 r4 q8 r8 f+8 | v96 q4 o4 g4 r4 r4 q8 o3 b-8 b8 | v96 q4 o4 c4 r4 r4 q8 e8 e-8 |
+  v100 q4 o4 f4 r4 r4 q8 o3 a8 a-8 | v100 q4 o3 b-4 r4 r4 q8 b8 r8 | v100 q4 o4 c4 r4 q8 e8 r8 e8 e8 | v104 q8 o4 f4 r8 q4 c8 f4 r4 |
+
+# Plucked chords on the back of the beat
+track pluck pizzicato vol=0.415 pan=0.3 rev=0.2
+  L v94 r4 o4 (c f a)4 r4 o4 (c f a)4 | v94 r4 o4 (c f+ a)4 r4 o4 (c f+ a)4 | v94 r4 o4 (d g b-)4 r4 o4 (d g b-)4 | v94 r4 o4 (e g b-)4 r4 o4 (e g b-)4 |
+  v94 r4 o4 (c f a)4 r4 o4 (c f a)4 | v94 r4 o4 (d f b-)4 r4 o4 (d f b-)4 | v94 r4 o4 (e g b-)4 r4 o4 (e g b-)4 | v94 r4 o4 (c f a)4 r4 o4 (c f a)4 |
+
+# A piccolo's giggles
+track giggle piccolo vol=0.472 pan=0.4 rev=0.3
+  L r1 | r1 | r1 | r2 v90 q5 o5 c16 e16 g16 b-16 r4 | r1 | r1 | r1 | r2 v94 q5 o5 f12 a12 o6 c12 f4 |
+
+# The basses stroll
+track bass contrabass vol=0.661 rev=0.1
+  L v98 q6 o3 f4 a4 o4 c4 o3 a4 | v98 q6 o3 d4 f+4 a4 f+4 | v98 q6 o3 g4 b-4 o4 d4 o3 b-4 | v98 q6 o3 c4 e4 g4 b-4 | v98 q6 o3 f4 a4 o4 c4 o3 a4 |
+  v98 q6 o3 b-4 o4 d4 f4 d4 | v98 q6 o3 c4 e4 g4 b-4 | v98 q6 o3 f4 o4 c4 o3 a4 f4 |
+
+# The woodblock's footsteps, a bass drum and a cymbal
+track drums kit vol=0.434 rev=0.14
+  L v96 (b c)8. v66 w16 v84 (s w)8. v66 w16 v96 b8. v66 w16 v84 (s w)8. v66 w16 |
+  v96 b8. v66 w16 v84 (s w)8. v66 w16 v96 b8. v66 w16 v84 (s w)8. v66 w16 | v96 b8. v66 w16 v84 (s w)8. v66 w16 v96 b8. v66 w16 v84 (s w)8. v66 w16 |
+  v96 b8. v66 w16 v84 (s w)8. v66 w16 v96 b8. v66 w16 v96 (s o)4 | v96 (b c)8. v66 w16 v84 (s w)8. v66 w16 v96 b8. v66 w16 v84 (s w)8. v66 w16 |
+  v96 b8. v66 w16 v84 (s w)8. v66 w16 v96 b8. v66 w16 v84 (s w)8. v66 w16 | v96 b8. v66 w16 v84 (s w)8. v66 w16 v96 b8. v66 w16 v84 (s w)8. v66 w16 |
+  v96 b8. v66 w16 v84 (s w)8. v66 w16 v96 b8. v66 w16 v96 (s o)4 |

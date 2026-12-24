@@ -70,10 +70,15 @@ public class SetPieceTests
     public void TheBallsAreLitForAsLongAsTheFanfareOnItsOwnBeat()
     {
         // The heal's fanfare is two bars of four at 116 a minute, the last beat a rest: the balls are lit while it sounds
-        var heal = MusicLibrary.Get("common/fanfare_heal")!;
         Assert.Equal(60f / 116f, SetPieces.LitBeat, 5);
         Assert.InRange(SetPieces.LitSeconds, 6.9f * SetPieces.LitBeat, 7.1f * SetPieces.LitBeat);
-        Assert.InRange(SetPieces.LitSeconds, heal.Duration() - 1.2, heal.Duration());
+        // whichever region's heal it is (Sinnoh has its own since 2026-12-25)
+        foreach (var region in RegionDatabase.All.Select(r => r.Id).Append(null))
+        {
+            var heal = MusicLibrary.Get(MusicDirector.Resolve(MusicRole.FanfareHeal, region, MusicLibrary.Exists)!)!;
+            Assert.InRange(SetPieces.LitSeconds, heal.Duration() - 1.2, heal.Duration());
+            Assert.Equal(SetPieces.LitBeat, heal.SecondsPerTick(false) * Song.TicksPerQuarter, 4);
+        }
         // Lit for three quarters of each beat, plain for the last
         const int team = 2;
         float lit = team * SetPieces.BallSeconds;

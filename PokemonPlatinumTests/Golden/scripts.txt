@@ -12217,7 +12217,7 @@ way 0
   Aaron> I lost, with the toughest and most beautiful Bug Pokémon there are... We aren't perfect yet, it seems.
   Aaron> That was a wonderful battle, though. The door is open. Go on to the next room!
   * scene PokemonLeagueAaronRoom.Aaron
-  * music common/eye_elite_four
+  * music sinnoh/eye_elite_four
   * battle elite_four_aaron Won
   * sound lift_stop
   * endscene
@@ -12237,7 +12237,7 @@ way 0
   Bertha> Well, I never! You and your Pokémon are quite something, dear. I'm glad I lived to see it.
   Bertha> Off you go, then. The next one burns a good deal hotter than I do.
   * scene PokemonLeagueBerthaRoom.Bertha
-  * music common/eye_elite_four
+  * music sinnoh/eye_elite_four
   * battle elite_four_bertha Won
   * sound lift_stop
   * endscene
@@ -12283,7 +12283,7 @@ way 0
   Flint> ...Whew. Burned right down to the ashes. And it feels great!
   Flint> I can see what Volkner saw in you. Go on! One more of us, and then the Champion.
   * scene PokemonLeagueFlintRoom.Flint
-  * music common/eye_elite_four
+  * music sinnoh/eye_elite_four
   * emote Flint Exclaim
   * battle elite_four_flint Won
   * sound lift_stop
@@ -12304,7 +12304,7 @@ way 0
   Lucian> I see. So that is how it ends. Congratulations: you have beaten all four of us.
   Lucian> But there is one more room. The Champion is far stronger than any of us. Rest your mind a moment, then go through that door.
   * scene PokemonLeagueLucianRoom.Lucian
-  * music common/eye_elite_four
+  * music sinnoh/eye_elite_four
   * battle elite_four_lucian Won
   * sound lift_stop
   * endscene

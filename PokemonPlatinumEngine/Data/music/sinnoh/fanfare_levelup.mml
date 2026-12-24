@@ -1,0 +1,40 @@
+# A level grown in Sinnoh: the shared quick flourish (common/fanfare_levelup) up the flutes and violins to a stab of the whole orchestra.
+# Plays once, then the music comes back. Original composition for this game.
+title Level Up (Sinnoh)
+tempo 152
+meter 4/4
+sound modern
+reverb 0.28
+room chamber 1.1
+
+# The flourish
+track lead trumpet vol=0.55 pan=0.04 rev=0.26
+  v104 q7 o5 c16 d16 e16 g16 e16 g16 q8 v114 o6 c4 r4. |
+
+track flutes flute vol=0.52 pan=0.24 rev=0.3
+  v108 q7 o6 c16 d16 e16 g16 e16 g16 q8 o7 c4 r4. |
+
+track violins violin vol=0.40 pan=-0.26 rev=0.3
+  v104 q7 o6 c16 d16 e16 g16 e16 g16 q8 v114 o7 c4 r4. |
+
+track chime glockenspiel vol=0.42 pan=0.34 rev=0.36
+  v100 r8. o5 g16 r8 v112 (g > c)4 r4. |
+
+track harp harp vol=0.46 pan=-0.4 rev=0.3
+  v92 o4 c16 e16 g16 o5 c16 e16 g16 v104 o6 (c e)4 r4. |
+
+track chords brass vol=0.46 pan=-0.18 rev=0.26
+  r4 v96 q6 o4 e16 g16 v112 q7 (e g > c)8 (g > c e)4 r4 |
+
+# The strings hold the chord, and ring on
+track strings orchestra vol=0.42 pan=0.05 rev=0.32 width=1
+  v92 q8 o4 (c e g)4. v110 (c e g)4. r4 |
+
+track bass contrabass vol=0.66 rev=0.12
+  v104 q6 o3 c8 r8 g8 q8 c4. r4 |
+
+track timpani timpani vol=0.50 rev=0.22
+  v98 o4 c8 r8 o3 g16 g16 v114 o4 c4 r4. |
+
+track drums kit vol=0.39 rev=0.16
+  v74 s16 s16 s16 s16 v92 s16 s16 v108 (b c)4 r4. |
