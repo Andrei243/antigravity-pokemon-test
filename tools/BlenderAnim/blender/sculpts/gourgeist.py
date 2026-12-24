@@ -1,123 +1,56 @@
-# Gourgeist (the average size) sculpted from nothing on the skeleton and clips of the game's own export of it
-# (sculptkit.py):
+# Gourgeist (No. 711) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/gourgeist.py -- <the export's Gourgeist.glb> <out.glb>
-#
-# Pumpkaboo grown (pumpkaboo.py: its lobed pumpkin, the curl of its stalk, its slit eyes): the pumpkin is now the
-# body, dark brown, an egg narrowing upward into a long gold neck, with a glowing jack-o'-lantern face carved on it
-# (two triangles and a wide crescent grin with one tooth). On the neck a small pale-gold face with one yellow slit
-# eye showing and a closed smile; a mop of salmon hair over it, a lock falling across the face's other side and one
-# down its right cheek, the dark stalk curling up out of the hair to the left. Two long flat locks of hair are its
-# arms, each ending in a hand of three fingers: the art throws one up and out, here both hang forward and down before
-# the pumpkin's shoulders.
-# The skeleton: body (0, 0, 0.176), head (0, -0.02, 0.311), armR/armL at (+-0.04, -0.01, 0.361).
+# From its two pictures: a lantern that sings. A brown gourd carved with a grin and lit from inside, a gold throat rising to a small
+# sly face, long rose hair that is also its arms, one flung out and one hanging, and a curl on top like a stalk. In the
+# picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, polygon, srgb, inside, smoothstep, unit, eye_look, sibling, args
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-PB = sibling("pumpkaboo")
-BODY, BODYRIB, STALK = "#5A4632", "#3E3024", "#5E4430"
-NECKDARK, NECK, FACE = "#8C7234", "#C49A48", "#DDB868"
-HAIR, HAIRDARK = "#EF9583", "#D9786A"
-CARVE, CARVEDEEP = "#FFD84A", "#D48A1C"
-EYEINK, SMILE = PB.EYEINK, "#6E4A22"
-
-BODYC = np.array([0.0, 0.0, 0.12]); BODYR = np.array([0.11, 0.1, 0.095])
-HEADC = np.array([0.0, -0.014, 0.352]); HEADR = np.array([0.052, 0.047, 0.056])
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+BROWN, BROWNLT, BROWNDK, GOLD, GOLDLT, GOLDDK, ROSE, ROSELT, ROSEDK, FIRE, FIRELT, INK = "#665242", "#8A725E", "#42342A", "#C4994E", "#E4C27C", "#8E6A2E", "#EC9480", "#FABEAC", "#B8604E", "#F8D848", "#FFF4A0", "#17131A"
+B = L_.Short(270, 492, 0.00192, 0.88); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def egg(V):
-    """Pumpkaboo's lobes on an egg: narrowing toward the top, where the neck rises."""
-    V = PB.lobes(8, 0.045)(V)
-    t = np.clip(V[:, 2], 0, 1)
-    V[:, :2] *= (1 - 0.42 * t ** 1.6)[:, None]
-    return V
+def soft(P, n=2):
+    """An outline with its corners rounded off."""
+    P = [np.array(p, float) for p in P]
+    for _ in range(n): P = [q for a, c in zip(P, P[1:] + P[:1]) for q in (a * 0.75 + c * 0.25, a * 0.25 + c * 0.75)]
+    return [tuple(p) for p in P]
 
 
-def body(k):
-    PB.pumpkin(k, BODYC, BODYR, BODY, BODYRIB, "body", extra=egg)
-    k.add("neck", tube([(0, 0.0, 0.19), (0, -0.004, 0.235), (0, -0.008, 0.28), (0, -0.012, 0.32)],
-                        [0.046, 0.033, 0.03, 0.038]), NECKDARK, "body")
-    k.paint(lambda P: smoothstep(0.2, 0.31, P[:, 2]), NECK, on=["neck"])
-
-
-def lantern(k):
-    """The glowing jack-o'-lantern face: two triangles leaning in and a wide crescent grin with one tooth."""
-    for side in (1, -1):
-        tri_ = [(-0.9 * side, -0.75), (1.0 * side, -0.75), (-0.3 * side, 1.0)]
-        def look(u, v):
-            c = np.tile(srgb(CARVE), (len(u), 1))
-            c[v > 0.3] = srgb(CARVEDEEP)
-            return c
-        k.decal((0.044 * side, -0.094, 0.158), unit(0.42 * side, -1, 0.18), (0.023, 0.023), look, eps=0.003,
-                outline=polygon(tri_), rings=14, segs=72)
-    body_c, carve, deep = srgb(BODY), srgb(CARVE), srgb(CARVEDEEP)
-    def grin(u, v):
-        e1 = u * u + ((v - 0.25) / 1.2) ** 2 < 1
-        e2 = (u / 0.92) ** 2 + ((v - 0.92) / 1.0) ** 2 < 1
-        band = (u / 0.98) ** 2 + ((v - 0.92) / 1.16) ** 2 < 1
-        c = np.tile(body_c, (len(u), 1))
-        m = e1 & ~e2
-        c[m] = carve
-        c[m & band] = deep
-        tooth = (np.abs(u - 0.18) < 0.13) & (v > -0.32)
-        c[tooth & m] = body_c
-        return c
-    k.decal((0, -0.106, 0.09), unit(0, -1, -0.12), (0.074, 0.04), grin, eps=0.003, rings=40, segs=120)
-
-
-def head(k):
-    k.add("head", ell(HEADC, HEADR), FACE, "head")
-    # the hair: a cap over the back and top of the head, its front edge well behind the face
-    k.add("cap", ell((0.0, 0.02, 0.378), (0.06, 0.05, 0.048)), HAIR, "head", surface="hair")
-    # one lock hanging over the face's -X side (as both pictures have it), and a short one by its +X cheek
-    k.add("fringe", blade([(-0.016, -0.04, 0.405), (-0.034, -0.06, 0.372), (-0.046, -0.058, 0.338), (-0.052, -0.044, 0.305)],
-                          [0.02, 0.02, 0.017, 0.012], (0, 1, 0), 0.6), HAIR, "head", surface="hair")
-    k.add("cheek", blade([(0.046, -0.004, 0.375), (0.058, -0.016, 0.345), (0.062, -0.016, 0.318)],
-                         [0.013, 0.012, 0.009], (0, 1, 0), 0.6), HAIR, "head", surface="hair")
-    PB.curl(k, (0.0, 0.03, 0.416), 0.85, STALK, "head", turn=180)
-    # the closed smile, under the eye
-    k.decal((0.01, -0.061, 0.326), unit(0.2, -1, -0.1), (0.014, 0.0055), smile_line, eps=0.003, rings=10, segs=60)
-
-
-def smile_line(u, v):
-    c = np.tile(srgb(FACE), (len(u), 1))
-    c[np.abs(v - (-0.35 + 0.8 * u * u)) < 0.32] = srgb(SMILE)
-    return c
-
-
-def arms(k):
-    """Two flat locks from the back of the head's sides, hanging down and a little forward beside the neck and the
-    pumpkin, each tapering to a hand of three fingers, clear of the lantern face."""
-    for side in (1, -1):
-        bone = "armR" if side == 1 else "armL"
-        m = np.array([side, 1, 1.0])
-        path = [np.array(p) * m for p in ((0.042, 0.022, 0.372), (0.074, 0.012, 0.34), (0.1, -0.008, 0.282),
-                                          (0.118, -0.026, 0.222), (0.124, -0.04, 0.17))]
-        k.add(f"lock{side}", blade(path, [0.024, 0.024, 0.021, 0.018, 0.015], (0, 1, 0), 0.6), HAIR, bone,
-              surface="hair")
-        hand = np.array([0.125, -0.044, 0.158]) * m
-        k.add(f"palm{side}", ell(hand, (0.019, 0.016, 0.018)), HAIR, bone, surface="hair")
-        for i, (dx, dy) in enumerate(((-0.012, -0.006), (0.0, -0.01), (0.012, -0.004))):
-            f0 = hand + np.array([dx * side, dy, -0.01])
-            k.add(f"finger{side}{i}", tube([f0, f0 + (dx * 0.5 * side, -0.008, -0.018), f0 + (dx * 0.8 * side, -0.004, -0.032)],
-                                           [0.009, 0.008, 0.0066]), HAIR, bone, surface="hair")
-
-
-def eyes(k, state):
-    k.decal((0.019, -0.059, 0.352), unit(0.32, -1, 0.05), (0.0083, 0.018),
-            eye_look(state, PB.slit, srgb(FACE), srgb(EYEINK), line=0.17), eps=0.0045, rings=20, segs=56)
-
-
-def gourgeist(src, out_path):
-    k = Kit(src, coat="leaf")
-    body(k)
-    lantern(k)
-    head(k)
-    arms(k)
-    k.build(voxel=0.0042, smooth=3, band=0.005, wband=0.03)
-    k.eye_states(lambda s: eyes(k, s))
-    k.export(out_path)
+def gourgeist(src, out):
+    k = Kit(src, coat="shell"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=BROWN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    c = np.array(at(264, 378, 0.0)); V, F = ell((0, 0, 0), (1, 1, 1), sub=5); V = np.array(V); a = np.arctan2(V @ N, V @ E); h = V[:, 2]; r = 1 - 0.045 * np.abs(np.cos(a * 4)) ** 6 * (1 - h ** 2); w = np.where(h > 0, 1 - 0.30 * h ** 1.5, 1.0); A("gourd", (c + (np.outer(V @ E, E) * (102 * r * w)[:, None] + np.outer(V @ N, N) * (98 * r * w)[:, None]) * Q + np.outer(h * 108, UP) * Q, F))
+    A("throat", T([(236, 330, 0.0), (228, 280, 0.0), (218, 226, 0.0), (212, 180, 0.0)], [58, 37, 29, 31], 38), "head", GOLD); [J(f"foot{i}", T([(x, y, z), ((x + u) / 2, (y + v) / 2, z), (u, v, z)], [30, 19, 0.9], 22), "body", BROWN, "shell") for i, (x, y, u, v, z) in enumerate(((240, 456, 226, 492, 0.0), (338, 420, 384, 430, 0.0), (300, 440, 318, 482, -0.09), (190, 420, 156, 440, -0.05)))]
+    # the hair: a cap, locks, two arms, the curl
+    A("cap", ell(at(204, 166, 0.0), (40 * Q, 38 * Q, 33 * Q), sub=5), "head", ROSE)
+    def ribbon(n, L, W_, bone, col=ROSE, flat=0.42):
+        P = np.array([at(*p) for p in L]); f = np.linspace(0, len(P) - 1, 34); C = np.stack([np.interp(f, range(len(P)), P[:, j]) for j in range(3)], 1); C = np.stack([np.convolve(np.pad(C[:, j], 3, mode="edge"), np.ones(7) / 7, "valid") for j in range(3)], 1); C[0], C[-1] = P[0], P[-1]; w = np.interp(f, range(len(P)), W_); t = np.gradient(C, axis=0); t = t / np.linalg.norm(t, axis=1)[:, None]; s = np.cross(t, N); s = s / np.linalg.norm(s, axis=1)[:, None]; m = np.cross(s, t); V = np.array([C[i] + s[i] * math.cos(j * math.pi / 9) * w[i] * Q + m[i] * math.sin(j * math.pi / 9) * w[i] * flat * Q for i in range(34) for j in range(18)]); F = [[i * 18 + j, i * 18 + (j + 1) % 18, (i + 1) * 18 + (j + 1) % 18, (i + 1) * 18 + j] for i in range(33) for j in range(18)] + [list(range(18))[::-1], [33 * 18 + j for j in range(18)]]; J(n, (V, F), bone, col, "fur")
+    ribbon("lockF", [(196, 146, 0.03), (194, 184, 0.062), (190, 220, 0.066), (206, 242, 0.05)], [20, 24, 21, 1], "head", flat=0.5); ribbon("lockB", [(218, 156, -0.02), (252, 186, -0.05), (284, 208, -0.055), (306, 246, -0.05)], [22, 28, 26, 1], "head", ROSEDK); ribbon("lockC", [(200, 158, -0.04), (180, 200, -0.06), (184, 240, -0.06)], [26, 24, 1], "head", ROSEDK); ribbon("lockD", [(222, 156, 0.03), (244, 178, 0.045), (262, 204, 0.04)], [18, 17, 1], "head")
+    ribbon("armR", [(212, 154, 0.0), (246, 170, 0.03), (290, 178, 0.06), (330, 160, 0.085), (372, 122, 0.10), (408, 104, 0.10)], [22, 18, 18, 24, 32, 26], "armR"); [ribbon(f"fingR{i}", [(396, 106, 0.10), ((404 + u) / 2, (106 + v) / 2, 0.104), (u, v, 0.10)], [17, 13, 1], "armR", flat=0.55) for i, (u, v) in enumerate(((398, 66), (460, 92), (464, 148)))]
+    ribbon("armL", [(190, 162, 0.0), (168, 194, 0.02), (150, 232, 0.035), (134, 268, 0.045), (150, 304, 0.045), (142, 344, 0.045), (128, 378, 0.045)], [20, 16, 19, 22, 24, 28, 23], "armL"); [ribbon(f"fingL{i}", [(132, 370, 0.045), ((130 + u) / 2 - 2, (374 + v) / 2, 0.05), (u, v, 0.045)], [15, 11, 1], "armL", flat=0.55) for i, (u, v) in enumerate(((102, 390), (132, 424), (156, 398)))]
+    a = np.linspace(0, 1, 26); P = [(186, 144), (168, 128), (160, 98), (172, 74), (196, 66), (220, 72), (232, 92), (226, 116)]; g_ = np.linspace(0, 7, 26); J("curl", tube([at(np.interp(x, range(8), [p[0] for p in P]), np.interp(x, range(8), [p[1] for p in P]), 0.0) for x in g_], np.interp(g_, range(8), [20, 21, 20, 18, 17, 14, 9, 0.9]) * Q, seg=26, per=2), "head", BROWNLT, "fur"); J("curlb", tube([at(np.interp(x, range(8), [p[0] for p in P]) + 5 * math.cos(x * 0.8), np.interp(x, range(8), [p[1] for p in P]) + 6, 0.018) for x in np.linspace(0, 4.5, 16)], np.interp(np.linspace(0, 4.5, 16), range(6), [17, 15, 12, 8, 4, 1]) * Q, seg=20, per=2), "head", ROSE, "fur")
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.paint(poly([(198, 276), (252, 266), (264, 268), (250, 300), (236, 346), (216, 312)], 0.0), GOLD, on=["gourd", "throat"]); b.paint(lambda P: smoothstep(-1.4, 1.4, X(P)[:, 1] - 272 - 74 * np.clip(1 - np.abs(X(P)[:, 0] - 234) / 34, 0, 1)) * 1.0, BROWN, on=["throat"]); b.paint(lambda P: 0.45 * smoothstep(0.02, -0.14, dep(P)), BROWNDK, on=["gourd"])
+    # the grin, cut and lit: an edge of dark gold, fire within
+    TR = [(188, 356), (222, 390), (190, 398), (182, 392)], [(276, 334), (308, 372), (258, 388)]; MO = [(182, 402), (208, 424), (234, 428), (240, 398), (248, 400), (268, 420), (292, 400), (308, 380), (306, 412), (290, 440), (262, 456), (230, 460), (202, 444)]
+    from mathutils import Vector
+    tree = b.skin(0.007, 4); on = lambda x, y: (lambda h: 0.0 if h is None else 0.6 - (Vector(at(x, y, 0.6)) - h).length)(tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-N))[0]); Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at
+    from sculptkit import polygon
+    def lit(n, O, inn, col, eps):
+        m = np.mean(O, axis=0); K = [tuple(m + (np.array(p) - m) * inn) for p in O]; p = np.array(at(*m, on(*m))); r = max(math.hypot(x - m[0], y - m[1]) for x, y in K) * 1.02
+        k.decal(p, N, (r * Q, r * Q), col, eps=eps, rings=14, segs=120, outline=polygon([((x - m[0]) / r, (m[1] - y) / r) for x, y in K]))
+    for i, O in enumerate(TR): lit(f"cut{i}", O, 1.12, GOLDDK, 0.004); lit(f"lit{i}", O, 0.86, FIRE, 0.0056)
+    for i, O in enumerate(([(182, 402), (208, 424), (234, 428), (240, 424), (240, 460), (230, 460), (202, 444)], [(236, 398), (248, 400), (268, 420), (276, 440), (262, 456), (236, 460)], [(264, 418), (292, 400), (308, 380), (306, 412), (290, 440), (262, 456)])): lit(f"grin{i}", O, 1.05, GOLDDK, 0.004 + 0.0003 * i)
+    for i, O in enumerate(([(190, 414), (208, 430), (242, 434), (242, 453), (230, 454), (206, 439)], [(240, 408), (248, 408), (268, 427), (274, 440), (260, 450), (238, 454)], [(264, 426), (292, 408), (303, 396), (301, 410), (287, 435), (262, 450)])): lit(f"glow{i}", O, 1.0, FIRE, 0.0064 + 0.0003 * i)
+    Z.seams(k, tree, [[(204, 218), (212, 224), (222, 222), (228, 214)]], 0.0, "head", 0.0026)
+    b.build(voxel=0.0072, smooth=4, band=0.0032, wband=0.036)
+    a = np.linspace(0, 2 * math.pi, 25)[:-1]; EYE = [(math.cos(t), math.sin(t)) for t in a]
+    def look(u, v):
+        c = np.tile(srgb(FIRE), (len(u), 1)); c[np.hypot(u / 0.6, v / 0.75) < 1] = srgb(FIRELT); return c
+    L_.eyes(b, k, B, [(at(226, 196, 0.0), N * 0.95 + E * 0.25)], (0.017, 0.031), EYE, look, GOLD, rimwide=1.14, cut=(0.25, 0.5), shut=1.1, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
