@@ -1,230 +1,83 @@
-# Ogerpon (the Teal Mask) sculpted from nothing on the skeleton and clips of the game's own export of it
-# (sculptkit.py):
+# Ogerpon (No. 1017) in the Teal Mask, sculpted again from nothing on the skeleton and clips of the game's own export of
+# it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/ogerpon.py -- <the export's Ogerpon.glb> <out.glb>
-# Written to be grown from (the other masks are ogerpon(src, out, mask=...) with another mask function). From the
-# references: a little ogre in a dark hood with two pointed ears and a green sprout on its crown; a round orange face
-# in the hood's opening, big yellow eyes with a white four-pointed star in each, three dark freckles on each cheek,
-# a small mouth with one white fang; a green leafy tunic falling to a hem of leaf points, a yellow button high on its
-# right and another low, a white flower on its left; two great rounded green flaps from the hood's sides drooping out
-# and down like sleeves, pale green along their lower edges; long dark legs with two little green leaves at each foot;
-# dark arms, the left raised to hold the mask beside its head. The mask: a black face with sparkling crescent eyes and
-# a grin of cream teeth, a brown beard under it, a crown of teal spikes with a white star, green leaves round it.
-# The pictures overrule the task's text: the mask is held up beside the head on its left (-X), not worn on the face,
-# and the face is Ogerpon's own (the game's sculptor tips it over that side too).
-# Reference ratios (3D picture, to the ears' tips): hood head (without ears) / height 0.37 (0.36 here); face / head
-# width 0.72 (0.7 here); mask height / head height 1.0 (0.95 here, its spikes added); legs under the hem / height
-# 0.34 (0.33 here); flaps reach out to x +-0.27 (the picture's right one to 0.4 of the height out, drawn in here so
-# the model is not wider than it is tall).
+# From its two pictures: a small ogre skipping in a child's festival coat. A round head in a dark hood with one horn, an
+# orange face with a star in each eye; a body like a strawberry with a frill of leaves; great sleeves of a green coat
+# that fly out behind, two long dark socks of legs; and held out before it the mask, a grinning tan face under a teal
+# crown and a beard of leaves. In the picture's pixels (512) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, hull, slab, leaf, outward, srgb, inside, unit, axes, boxy, polygon, eye_look,
-                       args, sibling)
+from sculptkit import Kit, ell, tube, hull, slab, smoothstep, unit, outward, srgb, args, sibling
 
-lt = sibling("litten")
-
-DARK = "#2F3236"
-GREEN = "#4EA63A"
-LIGHT = "#86CE5E"
-FLAP, FLAPLIGHT = "#3E9C3C", "#8AD27C"
-ORANGE = "#F29A2C"
-FRECKLE = "#7A4A1E"
-YELLOW = "#F4D43A"
-IRIS, INK = "#E8A21E", "#2A1A10"
-WHITE = "#F6F6F2"
-TEAL, TEALDEEP = "#2EA8A0", "#1E7C78"
-MASKFACE, TEETH, BEARD = "#1C1C21", "#F0E2A4", "#C47E40"
-
-H = np.array([0.0, 0.0, 0.555])
-HR = np.array([0.1, 0.092, 0.118])
-FACE = np.array([0.0, -0.05, 0.51])
-FR = np.array([0.074, 0.05, 0.074])
-MASK = np.array([-0.19, -0.06, 0.6])           # the mask's middle, held up close beside the head on the left, overlapping it
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad; squash = sibling("hydreigon").squash; blade = sibling("eternatus").blade; leaf = sibling("rillaboom").leaf
+GREEN, GREENLT, GREENDK, COAT, COATDK, PALE, HOOD, HOODLT, HOODDK, FACE, FACEDK, YELLOW, TEAL, TEALLT, TEALDK, TAN, TANDK, ICE, WHITE, INK = "#4FA034", "#7CC44E", "#2F6E28", "#3FA868", "#287848", "#A6E2BC", "#403F42", "#5C5B60", "#2A292C", "#EE8A30", "#B8601E", "#F6D83C", "#2F9CA0", "#58C4C4", "#1C6A74", "#D8A678", "#A67A50", "#E2F2F4", "#F6F6F4", "#1A1718"
+B = L_.Short(262, 508, 0.0016, 0.85); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def add_body(k):
-    k.add("tunic", ell((0, 0.0, 0.37), (0.1, 0.084, 0.102)), GREEN, "body")
-    k.add("skirt", ell((0, 0.0, 0.31), (0.112, 0.094, 0.05)), GREEN, "body")
+def ogerpon(src, out):
+    k = Kit(src, coat="cloth"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=GREEN: b.add(n, s, c, bone); J = lambda n, s, bone="body", c=GREEN, m="cloth": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    # the strawberry of a body, its frill
+    A("berry", tube([at(276, 222, 0.0), at(284, 262, 0.0), at(290, 296, 0.0)], [42 * Q, 59 * Q, 55 * Q], seg=36, per=9))
+    for i in range(12):
+        a = 2 * math.pi * i / 12; ca, sa = math.cos(a), math.sin(a); o = unit(*(E * ca + N * sa)); leaf(b, f"frill{i}", np.array(at(290, 318, 0.0)) + o * 44 * Q, o * 0.75 - UP * 0.7, o + UP * 0.6, 38 * Q, 19 * Q, "body", (GREEN, GREENLT)[i % 2])
     for i in range(10):
-        a = 2 * math.pi * (i + 0.5) / 10
-        s_, c_ = math.sin(a), math.cos(a)
-        root = np.array([0.096 * s_, -0.08 * c_, 0.3])
-        out = np.array([s_, -c_, 0.0])
-        k.add(f"hem{i}", lt.spike(root, out * 0.35 + (0, 0, -1.0), 0.05, 0.032, 0.014), GREEN if i % 2 else LIGHT,
-              "body", fuse=False, surface="leaf")
-    k.add("button", outward(ell((0.045, -0.082, 0.4), (0.016, 0.01, 0.016), sub=3)), YELLOW, "body", fuse=False,
-          surface="plastic")
-    k.add("button2", outward(ell((0.08, -0.055, 0.33), (0.013, 0.01, 0.013), sub=3)), YELLOW, "body", fuse=False,
-          surface="plastic")
-    # the white flower on its left breast: five petals
-    star = [(0.9 * math.cos(math.pi / 2 + i * math.pi / 5) * (1 if i % 2 == 0 else 0.42),
-             0.9 * math.sin(math.pi / 2 + i * math.pi / 5) * (1 if i % 2 == 0 else 0.42)) for i in range(10)]
-    k.decal((-0.042, -0.084, 0.37), unit(-0.35, -1, 0.05), (0.022, 0.022), WHITE, eps=0.0018,
-            outline=polygon(star), rings=8, segs=60)
-
-
-def add_legs(k):
-    k.add("leg", tube([(0.05, 0.0, 0.32), (0.056, -0.004, 0.17), (0.06, -0.008, 0.06)], [0.05, 0.045, 0.04]),
-          DARK, "leg{s}", mirror=True)
-    k.add("foot", ell((0.062, -0.035, 0.036), (0.046, 0.072, 0.037)), DARK, "leg{s}", mirror=True)
-    for j, (d, col) in enumerate((((0.4, -0.6, 0.7), GREEN), ((-0.3, -0.7, 0.65), LIGHT))):
-        k.add(f"footleaf{j}", outward(leaf((0.062, -0.075, 0.06), d, 0.05, 0.017, thick=0.009)), col, "leg{s}",
-              fuse=False, mirror=True, surface="leaf")
-
-
-def add_arms(k):
-    # the right arm down at its side under the flap, the left raised to hold the mask
-    s, e, w = np.array((0.065, -0.005, 0.455)), np.array((0.1, -0.03, 0.38)), np.array((0.095, -0.06, 0.31))
-    k.add("armR", tube([s, e, w], [0.022, 0.02, 0.019]), DARK, "armR")
-    k.add("handR", ell(w + (0, -0.008, -0.012), (0.022, 0.022, 0.022)), DARK, "armR")
-    s, e, w = np.array((-0.065, -0.005, 0.455)), np.array((-0.12, -0.05, 0.42)), np.array((-0.135, -0.085, 0.5))
-    k.add("armL", tube([s, e, w], [0.022, 0.02, 0.019]), DARK, "armL")
-    k.add("handL", ell(w, (0.022, 0.022, 0.022)), DARK, "armL")
-
-
-def add_head(k):
-    k.add("hood", ell(H, HR), DARK, "head")
-    k.add("face", ell(FACE, FR), ORANGE, "head")
-    # the hood's two pointed ears and the green sprout on its crown
-    for s in (1, -1):
-        b = np.array((0.05 * s, 0.0, 0.645))
-        tip = np.array((0.085 * s, 0.01, 0.775 if s > 0 else 0.745))
-        k.add("hoodear" + ("R" if s > 0 else "L"), hull([b + (0.032 * s, 0, 0), b + (-0.03 * s, 0, 0.012),
-                                                          b + (0, -0.03, 0), b + (0, 0.03, 0), tip]), DARK, "head",
-              fuse=False, surface="cloth")
-    k.add("stem", tube([(-0.01, 0.0, 0.66), (-0.016, -0.004, 0.715)], [0.011, 0.01]), GREEN, "head")
-    k.add("sprout", outward(ell((-0.018, -0.006, 0.73), (0.02, 0.016, 0.024), sub=3)), GREEN, "head", fuse=False,
-          surface="leaf")
-    # three dark freckles on each cheek
-    for s in (1, -1):
-        for x, z in ((0.04, 0.488), (0.052, 0.498), (0.03, 0.494)):
-            p, n = lt.on_head(x * s, z, FACE, FR)
-            k.decal(p, n, (0.0055, 0.0055), FRECKLE, eps=0.0015, rings=4, segs=20)
-    # a small mouth with one white fang
-    CI, CW = srgb(INK), srgb(WHITE)
-    def mouth(u, v):
-        c = np.tile(CI, (len(u), 1))
-        c[(u > 0.1) & (u < 0.55) & (v < 0.1 - 1.5 * np.abs(u - 0.32))] = CW
-        return c
-    p, n = lt.on_head(0.0, 0.462, FACE, FR)
-    k.decal(p, n, (0.024, 0.012), mouth, eps=0.0015, rings=8, segs=40,
-            outline=polygon([(-1, 0.6), (1, 0.6), (0.8, -0.2), (0.3, -0.9), (-0.3, -0.7), (-0.8, -0.2)]))
-
-
-def add_flaps(k):
-    """The two great rounded green flaps from the hood's sides, drooping out and down, pale along their lower edges."""
-    for s in (1, -1):
-        c = np.array((0.19 * s, 0.04, 0.465))
-        k.add("flap" + ("R" if s > 0 else "L"), ell(c, (0.144, 0.0625, 0.106), rot=(0, -28 * s, 22 * s),
-                                                    deform=boxy(2.4)), FLAP, "head")
-        k.add("flaproot" + ("R" if s > 0 else "L"), ell((0.09 * s, 0.03, 0.53), (0.062, 0.062, 0.075)), FLAP, "head")
-    def pale(P):
-        x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]
-        edge = 0.405 - 0.35 * (x - 0.14)
-        return inside(z - edge, 0.003) * (x > 0.08)
-    k.paint(pale, FLAPLIGHT, on=["flap"])
-
-
-# --- the mask, held up beside the head on its left -------------------------------------------------------------------
-MN = unit(0.35, -1, 0.0)                     # the way the mask looks: forward and a little in
-
-
-MS = 1.62                                    # the mask taller than the hooded head, as the pictures draw it
-
-
-def add_mask(k):
-    a, b = axes(MN)                          # a across the mask, b up it
-    def at(x, y, z):
-        return MASK + np.array((x, y, z)) * MS
-    def r(*v):
-        return tuple(np.array(v) * MS)
-    k.add("maskface", ell(MASK, r(0.066, 0.03, 0.068), rot=(0, 0, -19)), MASKFACE, "armL")
-    k.add("beard", ell(at(0.005, 0.01, -0.07), r(0.04, 0.025, 0.04)), BEARD, "armL")
-    k.add("maskback", ell(at(0.0, 0.022, 0.0), r(0.07, 0.025, 0.074), rot=(0, 0, -19)), TEAL, "armL")
-    # the crown of teal spikes, a fan over the top
-    for i, ang in enumerate(np.radians(np.linspace(-70, 70, 6))):
-        d = unit(math.sin(ang) * 0.9 + 0.1, 0.05, math.cos(ang))
-        root = at(0.0, 0.01, 0.045) + d * 0.03 * MS
-        col = TEAL if i % 2 == 0 else TEALDEEP
-        k.add(f"crown{i}", lt.spike(root, d, (0.085 + 0.02 * (i in (2, 3))) * MS, 0.032 * MS, 0.02 * MS), col, "armL",
-              fuse=False, surface="shell")
-    k.add("crownbase", outward(ell(at(0, 0.008, 0.055), r(0.068, 0.034, 0.04), sub=3)), TEAL, "armL",
-          fuse=False, surface="shell")
-    # the white star on the crown
-    star = [(math.cos(math.pi / 2 + i * math.pi / 5) * (1 if i % 2 == 0 else 0.45),
-             math.sin(math.pi / 2 + i * math.pi / 5) * (1 if i % 2 == 0 else 0.45)) for i in range(10)]
-    sc = at(0.0, -0.03, 0.075)
-    k.add("maskstar", slab([(x * 0.024 * MS, y * 0.024 * MS) for x, y in star], sc - MN * 0.012, a,
-                           np.array((0, 0, 1.0)), 0.01), WHITE, "armL", fuse=False, surface="shell")
-    # green leaves round the mask's sides and below, each with a pale middle
-    for i, ang in enumerate(np.radians((-115, -150, 175, 140, 105, 60))):
-        d = unit(math.cos(ang) * 0.95, 0.15, math.sin(ang))
-        root = at(math.cos(ang) * 0.055, 0.015, math.sin(ang) * 0.055)
-        k.add(f"maskleaf{i}", outward(leaf(root, d, 0.09 * MS, 0.03 * MS, thick=0.012)), FLAP, "armL", fuse=False,
-              surface="leaf")
-        k.add(f"maskvein{i}", outward(leaf(root + d * 0.012 - MN * 0.005, d, 0.06 * MS, 0.009 * MS, thick=0.014)),
-              FLAPLIGHT, "armL", fuse=False, surface="leaf")
-
-
-def mask_face(k):
-    """Sparkling crescent eyes and a grin of cream teeth on the mask's black face."""
-    CW, CY, CM = srgb(WHITE), srgb("#E9EF9C"), srgb(MASKFACE)
-    def eye(u, v):
-        c = np.tile(CY, (len(u), 1))
-        c[(np.abs(u - 0.2 * v) < 0.16)] = CW
-        return c
-    crescent = polygon([(-1, -0.3), (-0.5, 0.38), (0.5, 0.38), (1, -0.3), (0.5, -0.06), (-0.5, -0.06)])
-    for s in (1, -1):
-        c = MASK + np.array((0.04 * s, -0.03, 0.02)) * MS
-        k.decal(c, MN, (0.044, 0.044), eye, eps=0.0018, outline=crescent, rings=8, segs=48, up=(0, 0, 1))
-    def grin(u, v):
-        c = np.tile(srgb(TEETH), (len(u), 1))
-        zig = 0.05 + 0.4 * lt_tri(u * 1.6)
-        c[np.abs(v - zig) < 0.2] = CM
-        return c
-    k.decal(MASK + np.array((0.0, -0.03, -0.024)) * MS, MN, (0.088, 0.04), grin, eps=0.0018, rings=10, segs=60,
-            outline=polygon([(-1, 0.7), (1, 0.7), (0.85, -0.6), (-0.85, -0.6)]))
-
-
-def lt_tri(t):
-    return 2 * np.abs(2 * (t - np.floor(t + 0.5))) - 1
-
-
-# --- the eyes: big and yellow, a white star in each --------------------------------------------------------------------
-def eye_colour():
-    CY, CI, CA, CW = srgb(YELLOW), srgb(INK), srgb(IRIS), srgb(WHITE)
-    def eye(u, v):
-        r = np.hypot(u, v)
-        t = np.clip((0.3 - v) / 1.2, 0, 1)[:, None]
-        c = CY[None] * (1 - t) + CA[None] * t
-        # a four-pointed star
-        star = (np.abs(u) ** 0.6 + np.abs(v) ** 0.6) < 0.62 ** 0.6 * 1.25
-        c[star] = CW
-        c[r > 0.84] = CI
-        return c
-    return eye
-
-
-def lay_eyes(k, state):
-    look = eye_look(state, eye_colour(), srgb(ORANGE), srgb(INK), line=0.17)
-    for s in (1, -1):
-        p, n = lt.on_head(0.031 * s, FACE[2] + 0.014, FACE, FR)
-        n = unit(n[0] * 1.15, n[1], n[2])
-        k.decal(p, n, (0.025, 0.026), look if s > 0 else (lambda u, v: look(-u, v)), eps=0.0015, rings=20, segs=56)
-
-
-def ogerpon(src, out_path, mask=None, face=None):
-    k = Kit(src, coat="leaf")
-    add_body(k)
-    add_legs(k)
-    add_arms(k)
-    add_head(k)
-    add_flaps(k)
-    (mask or add_mask)(k)
-    (face or mask_face)(k)
-    k.build(voxel=0.0055, smooth=4, band=0.004, wband=0.04)
-    k.eye_states(lambda s: lay_eyes(k, s))
-    k.export(out_path)
+        a = 2 * math.pi * (i + 0.5) / 10; ca, sa = math.cos(a), math.sin(a); o = unit(*(E * ca + N * sa)); leaf(b, f"collar{i}", np.array(at(276, 218, 0.004)) + o * 38 * Q, o * 0.6 - UP * 0.8, o + UP * 0.3, 32 * Q, 17 * Q, "body", (GREENLT, GREEN)[i % 2])
+    # the legs, one kicked out
+    A("legL", tube([at(258, 316, 0.03), at(212, 336, 0.06), at(164, 354, 0.075), at(128, 364, 0.082)], [20 * Q, 16 * Q, 16.5 * Q, 20 * Q], seg=24, per=9), "legL", HOOD); A("legR", tube([at(300, 330, 0.01), at(302, 372, 0.02), at(290, 420, 0.03), at(274, 466, 0.04)], [20 * Q, 17 * Q, 17 * Q, 21 * Q], seg=24, per=9), "legR", HOOD)
+    for t, bn, L, r in (("L", "legL", ((106, 344, 0.088), (102, 364, 0.1), (106, 384, 0.088)), 15), ("R", "legR", ((248, 488, 0.05), (266, 494, 0.064), (284, 490, 0.056)), 15)):
+        for i, p in enumerate(L):
+            A(f"toe{t}{i}", ell(at(*p), (r * Q, r * 1.1 * Q, r * Q), sub=4), bn, HOOD)
+    for i, (p, d, bn) in enumerate((((112, 344, 0.105), E * -0.7 + UP * 0.9, "legL"), ((112, 350, 0.108), E * 0.25 + UP * 1, "legL"), ((258, 480, 0.07), E * -1 + UP * 0.25, "legR"), ((264, 480, 0.072), E * 1 - UP * 0.05, "legR"))):
+        leaf(b, f"sprig{i}", at(*p), d, N + UP * 0.5, 27 * Q, 8 * Q, bn, GREENLT)
+    # the coat: the back of it and the two sleeves that fly
+    A("sleeveR", tube([at(326, 210, -0.02), at(366, 206, -0.03), at(404, 200, -0.034)], [44 * Q, 56 * Q, 62 * Q], seg=30, per=9), "armR", COAT); A("sleeveR2", tube([at(400, 190, -0.034), at(436, 176, -0.034), at(462, 160, -0.032)], [62 * Q, 62 * Q, 42 * Q], seg=30, per=9), "armR", GREEN); A("sleeveR3", tube([at(396, 252, -0.032), at(426, 262, -0.032), at(446, 266, -0.032)], [38 * Q, 36 * Q, 24 * Q], seg=26, per=8), "armR", PALE); A("coat", tube([at(300, 176, -0.05), at(292, 228, -0.062), at(296, 272, -0.066)], [58 * Q, 62 * Q, 48 * Q], seg=30, per=9), "body", COAT)
+    A("sleeveL", tube([at(238, 230, 0.0), at(204, 252, 0.012), at(178, 268, 0.02)], [30 * Q, 35 * Q, 36 * Q], seg=26, per=9), "armL", COAT); A("sleeveL2", tube([at(172, 262, 0.02), at(158, 270, 0.024)], [33 * Q, 26 * Q], seg=24), "armL", GREENLT); A("arm", tube([at(196, 244, 0.05), at(172, 220, 0.07), at(154, 196, 0.08)], [13 * Q, 12 * Q, 12 * Q], seg=18, per=8), "armL", HOOD)
+    # the head: the hood round the face, one horn, two little ones, the bud on top
+    A("hood", ell(at(286, 150, 0.0), (66 * Q, 64 * Q, 66 * Q), sub=5), "head", HOOD); A("drapeL", tube([at(240, 162, 0.03), at(230, 204, 0.052), at(236, 246, 0.06)], [22 * Q, 17 * Q, 5 * Q], seg=20, per=8), "head", HOOD); A("drapeR", tube([at(328, 162, 0.016), at(338, 210, 0.034), at(342, 256, 0.042)], [24 * Q, 20 * Q, 6 * Q], seg=20, per=8), "head", HOOD); A("cape", tube([at(290, 170, -0.045), at(292, 214, -0.08), at(294, 246, -0.09)], [54 * Q, 44 * Q, 12 * Q], seg=26, per=8), "head", HOOD)
+    A("face", ell(at(264, 172, 0.052), (45 * Q, 40 * Q, 40 * Q), sub=5), "head", FACE)
+    J("horn", tube([at(286, 104, 0.02), at(285, 78, 0.022), at(284, 48, 0.02)], [21 * Q, 13 * Q, 1 * Q], seg=22, per=8), "head", HOODLT, "shell"); J("hornb", tube([at(332, 184, 0.054), at(344, 186, 0.064), at(354, 184, 0.07)], [10 * Q, 7 * Q, 0.8 * Q], seg=18, per=7), "head", HOODLT, "shell"); J("hornc", tube([at(338, 118, 0.02), at(352, 112, 0.022), at(366, 104, 0.022)], [10 * Q, 7 * Q, 0.8 * Q], seg=18, per=7), "head", HOODLT, "shell")
+    J("stem", tube([at(270, 92, 0.03), at(258, 72, 0.034), at(252, 56, 0.034)], [6 * Q, 4.5 * Q, 5 * Q], seg=14, per=8), "head", GREEN, "leaf"); J("bud", tube([at(252, 58, 0.034), at(256, 40, 0.034), at(268, 24, 0.034)], [7 * Q, 17 * Q, 8 * Q], seg=22, per=10), "head", GREENLT, "leaf")
+    for i, (p, d) in enumerate((((262, 128, 0.1), E * -1 + UP * 0.1), ((266, 128, 0.102), E * 0.9 + UP * 0.05), ((264, 130, 0.106), E * -0.1 - UP * 0.6))):
+        leaf(b, f"brow{i}", at(*p), d, N + UP * 0.6, 34 * Q, 11 * Q, "head", GREEN)
+    # the mask, held out: the tan face, the teal crown, the beard of leaves
+    mb = "armL"; md = 0.13; A2 = lambda n, O, d, c, th, m="shell": pad(b, B, n, O, d, c, mb, thick=th)
+    FO = [(76, 112), (100, 106), (124, 112), (152, 100), (158, 120), (150, 150), (134, 178), (112, 190), (92, 182), (78, 152)]; A2("mface", FO, md, TAN, 0.05); A2("mback", [(68, 78), (120, 74), (172, 74), (168, 140), (140, 186), (104, 200), (76, 170), (64, 130)], md - 0.026, TEALDK, 0.022)
+    J("mbeard", tube([at(84, 186, md), at(78, 206, md + 0.004), at(90, 230, md + 0.004), at(108, 238, md)], [12 * Q, 13 * Q, 9 * Q, 1 * Q], seg=18, per=8), mb, TAN, "shell"); J("mnose", tube([at(110, 128, md + 0.048), at(104, 142, md + 0.064), at(106, 150, md + 0.05)], [6 * Q, 7.5 * Q, 5 * Q], seg=16, per=7), mb, TANDK, "shell")
+    CR = [(60, 40), (92, 50), (116, 46), (134, 6), (158, 30), (188, 46), (228, 28), (214, 68), (240, 98), (206, 98), (170, 90), (126, 98), (74, 96), (70, 78), (84, 72)]; A2("crown", CR, md + 0.004, TEAL, 0.05); A2("brim", [(66, 84), (124, 90), (172, 78), (222, 88), (198, 98), (164, 98), (126, 106), (72, 102)], md + 0.012, TEALLT, 0.05)
+    S = [(130 + (22 if i % 2 == 0 else 8.5) * math.sin(math.pi * i / 5), 66 - (22 if i % 2 == 0 else 8.5) * math.cos(math.pi * i / 5)) for i in range(10)]; px = lambda O: [((x - B.X0) * Q * B.k, (B.ground - y) * Q) for x, y in O]; b.add("star", slab(px(S), N * (md + 0.054), unit(*B.E), UP, 0.016), ICE, mb, fuse=False, surface="metal")
+    for i, (L, r) in enumerate((([(168, 62), (184, 78), (204, 74)], 3.5), ([(96, 66), (84, 84), (90, 98)], 3), ([(160, 84), (176, 94), (196, 88)], 2.5))):
+        J(f"curl{i}", tube([at(x, y, md + 0.056) for x, y in L], [r * Q, r * 1.2 * Q, r * 0.5 * Q], seg=10, per=8), mb, TEALLT, "metal")
+    for i, (r, tip, w, c) in enumerate((((80, 156), (26, 108), 17, GREEN), ((78, 172), (2, 184), 18, GREENLT), ((82, 182), (30, 248), 19, GREEN), ((92, 188), (88, 236), 14, GREENDK), ((148, 150), (222, 144), 19, GREENLT), ((146, 164), (214, 200), 20, GREEN), ((140, 176), (212, 252), 21, GREENLT), ((132, 184), (140, 246), 18, GREEN), ((150, 142), (206, 122), 15, GREENDK))):
+        p, q = np.array(at(*r, md + 0.012 - 0.002 * i)), np.array(at(*tip, md + 0.004)); leaf(b, f"mleaf{i}", p, q - p, N + UP * 0.2, float(np.linalg.norm(q - p)), w * Q, mb, c)
+        if i in (0, 1, 5, 6):
+            d_ = unit(*(q - p)); J(f"mvein{i}", tube([p + (q - p) * 0.45 + N * 0.0135, p + (q - p) * 0.62 + N * 0.011, p + (q - p) * 0.8 + N * 0.006], [2 * Q, 4.5 * Q, 0.8 * Q], seg=10, per=7), mb, ICE, "metal")
+    for i, L in enumerate(([(84, 134), (92, 124), (102, 128)], [(118, 124), (132, 114), (146, 118)])):
+        J(f"meye{i}", tube([at(x, y, md + 0.05) for x, y in L], [2.5 * Q, 5.5 * Q, 2 * Q], seg=12, per=8), mb, INK, "shell"); J(f"meyew{i}", tube([at(x, y + 1, md + 0.057) for x, y in L], [1 * Q, 2.6 * Q, 0.8 * Q], seg=10, per=8), mb, WHITE, "shell")
+    M = [(80, 152), (90, 146), (98, 152), (110, 146), (122, 150), (134, 142), (150, 146), (138, 158), (130, 168), (120, 160), (110, 172), (100, 162), (90, 170), (84, 162)]; b.add("mgrin", slab(px(M), N * (md + 0.05), unit(*B.E), UP, 0.007), INK, mb, fuse=False, surface="shell")
+    # painted: the seeds and the flower, the bands of the sleeve, the face
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N
+    b.paint(lambda P: 0.5 * smoothstep(0.0, -0.08, dep(P)), GREENDK, on=["berry"]); b.paint(lambda P: 0.5 * smoothstep(-0.02, -0.12, dep(P)), COATDK, on=["coat"]); b.paint(lambda P: 0.45 * smoothstep(0.0, -0.08, dep(P)), HOODDK, on=["hood", "leg", "cape"]); b.paint(lambda P: smoothstep(396, 402, X(P)[:, 0] - 0.12 * (X(P)[:, 1] - 190)) * (X(P)[:, 1] < 236 + 0.1 * (X(P)[:, 0] - 400)), GREEN, on=["sleeveR"])
+    b.paint(lambda P: 0.5 * np.exp(-((X(P)[:, 0] - 330) / 26) ** 2 - ((X(P)[:, 1] - 126) / 10) ** 2) * (dep(P) > 0), HOODLT, on=["hood"])
+    from mathutils import Vector
+    tree = b.skin(0.0062, 4); hit = lambda x, y: np.array(tree.ray_cast(Vector(np.array(at(x, y, 0.0)) + N * 0.5), Vector(-N))[0])
+    for i, (x, y, r) in enumerate(((299, 264, 15), (333, 302, 12), (262, 312, 7))):
+        J(f"seed{i}", ell(hit(x, y) - N * 0.001, (r * Q, 5 * Q, r * Q), rot=(0, 0, 31), sub=4), "body", YELLOW, "shell")
+    f0 = hit(250, 284)
+    for i in range(5):
+        a = 2 * math.pi * i / 5 + 0.3; q = E * math.sin(a) + UP * math.cos(a); blade(b, f"flower{i}", f0 + N * 0.003, f0 + q * 19 * Q + N * 0.002, 6.5 * Q, 4 * Q, np.cross(N, q), "body", WHITE, mid=0.55)
+    Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at; Z.seams(k, tree, [[(250, 196), (262, 201), (276, 197), (286, 188)]], 0.0, "head", 0.0013)
+    for i, (x, y) in enumerate(((258, 200), (277, 197))):
+        blade(b, f"fang{i}", hit(x, y) + N * 0.001, hit(x, y) + N * 0.003 - UP * 7 * Q, 3 * Q, 2.4 * Q, E, "head", WHITE)
+    for i, (x, y) in enumerate(((230, 200), (236, 206), (298, 182), (303, 176))):
+        J(f"mark{i}", ell(hit(x, y), (3.4 * Q, 2 * Q, 4.5 * Q), sub=3), "head", FACEDK, "skin")
+    ob = b.build(voxel=0.0062, smooth=4, band=0.004, wband=0.034)
+    for t in ("armR", "armL", "legR", "legL"):
+        C.share(ob, t, "body", 0.85)
+    a = np.linspace(0, 2 * math.pi, 17)[:-1]; EYE = [(math.cos(t), math.sin(t)) for t in a]
+    def look(u, v):
+        c = np.tile(srgb("#7A3A10"), (len(u), 1)); q = np.hypot(u, v); c[q < 0.9] = srgb("#F2B028"); t = np.arctan2(u, v); st = 0.62 * np.cos(math.pi / 5) / np.cos((t % (2 * math.pi / 5)) - math.pi / 5) * 0.62; sp = 0.28 + 0.42 * (np.abs(((t / (2 * math.pi / 5)) % 1) - 0.5) * 2) ** 1.6; c[q < sp] = srgb("#FFF8E0"); return c
+    L_.eyes(b, k, B, [(at(240, 178, 0.06), N * 0.97 - E * 0.24), (at(282, 162, 0.06), N * 0.97 + E * 0.24)], (0.0265, 0.0285), EYE, look, FACE, rimwide=1.1, cut=(0.12, 0.5), shut=1.0, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":
