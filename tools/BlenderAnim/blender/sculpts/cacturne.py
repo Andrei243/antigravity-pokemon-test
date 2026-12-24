@@ -1,143 +1,120 @@
 # Cacturne sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/cacturne.py -- <the export's Cacturne.glb> <out.glb>
-#
-# Grown from Cacnea's script (its thorns, diamonds and black dots, its dark green): from the references, a tall pale
-# green cactus scarecrow: a body like a gingerbread figure, narrow at the shoulders and widening to thick short legs
-# on rounded feet; thick arms ending in round mitts (carried forward and down here, not out like the art's scarecrow);
-# dark green pyramid thorns along the tops of the arms and down the outer sides of body and legs; four dark diamonds
-# down its front; a round head under a great dark green pointed hat of four faces with a ragged brim and a small star
-# on its tip, its front flap hanging over the head's left eye, so one yellow eye with a black pupil in a dark socket
-# shows; a row of five black stitches for a mouth.
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (hypno.py's View): a scarecrow in the
+# moonlight. One soft pale body like a gingerbread man, arms hung out from narrow shoulders and heavy at their ends, legs
+# like bolsters; dark thorns set along the arms and down both flanks, four dark diamonds down the front; a round head all but
+# lost under a great four-cornered hat drawn up to a star, one corner pulled down over half the face, so that one gold
+# eye looks out of its black socket over a row of black stitches.
+# His female (cacturnef.py) has one great diamond where he has two: cacturne(src, out, diamonds).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, srgb, unit, eye_look, sibling, args
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, spline, outward, args, sibling
 
-c = sibling("cacnea")
-GREEN, DARK, INK, LIGHTLINE = "#A6D27E", c.DARK, c.INK, c.LIGHTLINE
-HAT = "#4A8A3C"
-EYE, SOCKET = "#F2C43A", "#26321F"
-
-HEAD = np.array([0.0, -0.01, 0.55])
-HR = np.array([0.084, 0.078, 0.084])
-TORSO = np.array([0.0, 0.0, 0.32])
-TR = np.array([0.15, 0.1, 0.175])
-SH = np.array([0.07, 0.0, 0.455]); EL = np.array([0.15, -0.065, 0.38]); HAND = np.array([0.212, -0.122, 0.302])
-HIP = np.array([0.08, 0.0, 0.25]); KNEE = np.array([0.092, -0.006, 0.13]); ANKLE = np.array([0.1, -0.01, 0.076])
-LEG_R = (0.072, 0.07, 0.072)
+hy = sibling("hypno"); lx, so, ball, limb, blob, cutout, Z = hy.lx, hy.so, hy.ball, hy.limb, hy.blob, hy.cutout, hy.Z
+cloth = sibling("gardevoir").cloth
+GREEN, GREENDK, GREENLT, HAT, HATDK, HATLT, GOLD, INK = "#B4D674", "#8DB653", "#CBE690", "#457F2B", "#2E5C1C", "#5A9A3A", "#EDBF26", "#12140E"
+q = 0.0018
+V = hy.View(q, 242, 494)
+HC = V(252, 180, 0.0)
 
 
-def taper(V):
-    """The torso narrows toward the shoulders: a gingerbread figure's body."""
-    V = V.copy()
-    t = (np.clip(V[:, 2], -1, 1) + 1) / 2
-    V[:, 0] *= 1 - 0.45 * t
-    V[:, 1] *= 1 - 0.2 * t
-    return V
+def add_body(b):
+    b.add("trunk", hy.turned(V, [(206, 0), (210, 18), (226, 21), (244, 26), (270, 36), (300, 47), (335, 58), (365, 62), (388, 52), (398, 26), (402, 0)], lambda y: 250 - 10 * smoothstep(230, 340, y), deep=0.72), GREEN, "body")
+    limb(b, V, "legR", "legR", [(268, 350, 0.0, 44), (286, 392, 0.02, 47), (297, 432, 0.03, 49), (300, 456, 0.03, 48)], GREEN, seg=26); limb(b, V, "legL", "legL", [(212, 350, -0.01, 42), (194, 392, -0.03, 43), (186, 430, -0.04, 44), (184, 447, -0.04, 43)], GREEN, seg=26)
+    limb(b, V, "armR", "armR", [(262, 262, 0.0, 18), (305, 264, 0.01, 19.5), (345, 268, 0.02, 23), (385, 284, 0.03, 29), (420, 299, 0.035, 34), (430, 303, 0.035, 33)], GREEN); limb(b, V, "armL", "armL", [(232, 262, 0.0, 18), (190, 262, -0.01, 18.5), (155, 266, -0.01, 22), (118, 284, 0.0, 27), (88, 302, 0.01, 33), (82, 305, 0.01, 32)], GREEN)
+    b.paint(lambda P: 0.7 * smoothstep(V(0, 440)[2], V(0, 498)[2], P[:, 2]), GREENDK, on=["leg"]); b.paint(lambda P: 0.7 * smoothstep(0.35, -0.9, ((P[:, 2] - np.interp(np.abs(V.pic(P)[0] - 250), [0, 60, 100, 140, 180], [V(0, y)[2] for y in (262, 264, 270, 288, 304)])) / (30 * q))), GREENDK, on=["arm"])
+    b.paint(lambda P: 0.7 * np.exp(-(((np.stack(V.pic(P), 1) - (238, 310)) / (26, 46)) ** 2).sum(1)) * (P @ V.N > 0), GREENLT, on=["trunk"])
 
 
-def torso_x(z):
-    q = np.clip((z - TORSO[2]) / TR[2], -1, 1)
-    t = (q + 1) / 2
-    return TR[0] * math.sqrt(max(1 - q * q, 0)) * (1 - 0.45 * t)
+def on_skin(tree, o, d, far=0.4):
+    h = tree.ray_cast(Vector(o + d * far), Vector(-d)); return (np.array(h[0]), np.array(h[1])) if h[0] is not None else (None, None)
 
 
-def body(k):
-    k.add("torso", ell(TORSO, TR, deform=taper), GREEN, "body")
-    k.add("neck", tube([(0, 0, 0.44), (0, -0.006, 0.5)], [0.042, 0.04]), GREEN, "body")
-    k.add("head", ell(HEAD, HR), GREEN, "head")
-    k.add("leg", tube([HIP, KNEE, ANKLE], LEG_R), GREEN, "leg{s}", mirror=True)
-    k.add("foot", ell((0.105, -0.022, 0.032), (0.08, 0.09, 0.034)), GREEN, "leg{s}", mirror=True)
-    k.add("arm", tube([SH, EL, HAND], [0.042, 0.045, 0.05]), GREEN, "arm{s}", mirror=True)
-    k.add("mitt", ell(HAND + (0.008, -0.01, -0.012), (0.057, 0.056, 0.062)), GREEN, "arm{s}", mirror=True)
+def thorn(b, name, bone, p, n, up, w, h, tall):
+    """A pyramid with four points and hollow sides, a tone a face."""
+    n = unit(*n); u = np.array(up, float); u = unit(*(u - n * (n @ u))); x = np.cross(u, n); p = p - n * 0.006
+    R = [p + (x * math.cos(a) * w * r + u * math.sin(a) * h * r) for a, r in ((math.pi / 4 * i, 1.0 if i % 2 == 0 else 0.52) for i in range(8))]; T = p + n * tall; B = p - n * 0.01; W, F, C = [], [], []; L = unit(-0.3, -0.5, 0.8)
+    for i in range(8):
+        for tri_, col in (((R[i], R[(i + 1) % 8], T), None), ((R[(i + 1) % 8], R[i], B), 1)):
+            m = unit(*np.cross(tri_[1] - tri_[0], tri_[2] - tri_[0])); t = np.clip(0.45 + 0.6 * (m @ L), 0, 1); F.append([len(W), len(W) + 1, len(W) + 2]); W += list(tri_); C += [srgb(HATDK) * (1 - t) + srgb(HATLT) * t] * 3
+    b.add(name, outward((np.array(W), F)), None, bone, tint=np.array(C), fuse=False, surface="shell")
 
 
-def thorns(k):
-    # along the tops of the arms
-    for j, t in enumerate((0.15, 0.42, 0.68, 0.92)):
-        p = SH + (EL - SH) * min(t * 2, 1) if t < 0.5 else EL + (HAND - EL) * (t - 0.5) * 2
-        n = unit(0.35, 0.15, 0.92)
-        c.thorn(k, f"armthorn{j}", p + n * 0.044, n, 0.046, 0.022, "arm{s}", sides=4, mirror=True)
-    # down the outer sides of the body and the legs
-    for j, z in enumerate((0.39, 0.32, 0.25)):
-        x = torso_x(z)
-        n = unit(1, 0.05, -0.15)
-        c.thorn(k, f"sidethorn{j}", np.array([x - 0.004, 0.0, z]), n, 0.046, 0.022, "body", sides=4, mirror=True)
-    for j, t in enumerate((0.45, 0.85)):
-        p = KNEE + (ANKLE - KNEE) * t if t > 0.5 else HIP + (KNEE - HIP) * (t * 2)
-        n = unit(1, 0.05, -0.2)
-        c.thorn(k, f"legthorn{j}", p + n * 0.068, n, 0.046, 0.022, "leg{s}", sides=4, mirror=True)
+def add_thorns(b, tree):
+    """Along the tops of the arms, down the outer sides from the armpit to the foot, a pair at the throat, and as many behind."""
+    up = lambda s: unit(*(Z * 0.8 + V.N * 0.5 + V.E * 0.12 * s))
+    for t, s, L in (("R", 1, [(298, 247, 10), (335, 246, 11.5), (379, 256, 14), (418, 268, 17)]), ("L", -1, [(187, 247, 10), (153, 246, 11.5), (116, 260, 14), (80, 276, 17)])):
+        for i, (X, Y, w) in enumerate(L):
+            d = up(s); p, n = on_skin(tree, V(X, Y + 14, 0.01), d)
+            if p is not None:
+                thorn(b, f"top{t}{i}", "under", p, d, V.E, w * q * 1.4, w * q * 1.25, w * q * 1.05)
+    for t, s, L in (("R", 1, [(292, 316, 9), (300, 350, 12), (316, 390, 14.5), (326, 438, 18)]), ("L", -1, [(200, 316, 9), (178, 348, 12), (164, 388, 14), (158, 434, 17)])):
+        for i, (X, Y, w) in enumerate(L):
+            d = unit(*(V.E * s * 0.93 + V.N * (0.3 if s > 0 else 0.12))); p, n = on_skin(tree, V(X - s * 24, Y, -0.01), d, 0.085)
+            if p is not None:
+                thorn(b, f"side{t}{i}", "under", p, d, Z, w * q * 1.1, w * q * 1.45, w * q * 0.95)
+    for t, s in (("R", 1), ("L", -1)):
+        d = unit(*(V.E * s * 0.9 + V.N * 0.42)); p, n = on_skin(tree, V(247, 232, 0.0), d); thorn(b, "neck" + t, "under", p, d, Z, 8.5 * q, 10 * q, 7 * q)
 
 
-def hat(k):
-    """A great four-faced pointed hat, its front corner hanging down over the head's left eye, a ragged brim."""
-    tip = np.array([0.012, 0.025, 0.83])
-    L = np.array([-0.19, 0.012, 0.6]); R = np.array([0.19, 0.022, 0.66])
-    F = np.array([-0.055, -0.155, 0.548]); B = np.array([0.02, 0.17, 0.61])
-    k.add("hat", hull([tip, L, R, F, B, (L + F) / 2 + (0, 0, 0.012), (R + B) / 2 + (0, 0, 0.012)]), HAT, "head",
-          fuse=False, surface="leaf")
-    # ragged points of the brim hanging off its corners
-    for i, (p, out, down) in enumerate([(L, (-1, 0, -0.3), (0.015, -0.03, -0.045)),
-                                        (R, (1, 0, -0.2), (-0.02, -0.02, -0.04)),
-                                        (F, (-0.2, -1, -0.5), (0.035, 0.0, -0.04)),
-                                        ((L + F) / 2, (-0.6, -0.8, -0.3), (0.0, -0.01, -0.045))]):
-        o = unit(*out)
-        pts = [p + (0, 0, 0.012), p - o * 0.05 + (0, 0, 0.012), p - o * 0.03 + (0, 0, -0.012), p + np.array(down),
-               p - o * 0.045 + np.array(down) * 0.55]
-        k.add(f"brim{i}", hull(pts), HAT, "head", fuse=False, surface="leaf")
-    # a small four-pointed star on its tip, two crossed plates
-    # each point a hull of its own, or the hull of the whole is a diamond
-    s = tip + (0, 0, 0.014)
-    face = np.array([0.0, -0.6, 0.0]); across = np.array([1.0, 0, 0]); up = np.array([0, 0, 1.0])
-    for i, ang in enumerate(range(0, 360, 90)):
-        d = math.cos(math.radians(ang)) * across + math.sin(math.radians(ang)) * up
-        w = np.cross(d, unit(*face))
-        pts = [s + d * 0.05]
-        for q in (-1, 1):
-            for f in (-1, 1):
-                pts.append(s - d * 0.006 + w * 0.014 * q + unit(*face) * 0.015 * f)
-        k.add(f"star{i}", hull(pts), HAT, "head", fuse=False, surface="leaf")
+HIS = [(238, 236, 9.5, 10.5), (233, 272, 13, 12.5), (226, 312, 16.5, 18), (223, 364, 17.5, 19.5)]
+HERS = [(238, 236, 8, 9.5), (234, 294, 29, 33), (224, 364, 16.5, 19)]
 
 
-def marks(k):
-    for z in (0.43, 0.365, 0.3, 0.235):
-        c.diamond(k, (0, -0.1, z), (0, -1, 0.08), (0.021, 0.025))
-    # the stitched mouth: five black dots in a shallow smile
-    for x in (-0.036, -0.018, 0.0, 0.018, 0.036):
-        z = 0.512 + 0.012 * (x / 0.036) ** 2
-        c.dot(k, (x + 0.004, -0.085, z), unit(x * 6, -1, 0.1), 0.0098)
+def add_diamonds(b, tree, D):
+    for i, (X, Y, w, h) in enumerate(D):
+        d = unit(*(V.N * 0.97 - V.E * 0.22)); f = so.Face(tree, V(X, Y, 0.1), d); O = [(0, h), (w, 0), (0, -h), (-w, 0)]
+        b.add(f"diamond{i}", cutout(f.at, [(u * q, v * q) for u, v in O], 0.004, 0.008, 0.012), HAT, "under", fuse=False, surface="skin")          # it bends with the skin it lies on
 
 
-EYE_P = np.array([0.037, -0.074, 0.566])
-EYE_N = unit(0.42, -0.9, 0.08)
+LOOK = 27.0                                        # how far the face is turned from the camera toward the picture's left
 
 
-def socket(k):
-    k.decal(EYE_P, EYE_N, (0.029, 0.026), SOCKET, eps=0.0028, rings=12, segs=48)
+def on_face(a, z):
+    """The place and the way of the head's skin a degrees round from the face's middle toward +X, z from the head's middle."""
+    a = math.radians(a - LOOK); d = V.N * math.cos(a) + V.E * math.sin(a); r = math.sqrt(max(0.02, 1 - (z / (40 * q)) ** 2)); return HC + d * 51 * q * r + Z * z, unit(*(d * r / 51 + Z * z / (40 * q) / 40))
 
 
-def eye_open(u, v):
-    c_ = np.tile(srgb(EYE), (len(u), 1))
-    r = u * u + v * v
-    c_[r > 0.78] = srgb(INK)
-    c_[((u + 0.06) / 0.42) ** 2 + (v / 0.44) ** 2 < 1] = srgb(INK)
-    c_[((u + 0.22) / 0.16) ** 2 + ((v - 0.2) / 0.16) ** 2 < 1] = srgb("#FFFFFF")
-    return c_
+def add_head(b):
+    b.add("head", ell(HC, (51 * q, 51 * q, 40 * q)), GREEN, "head"); b.paint(lambda P: 0.6 * smoothstep(HC[2] - 0.02, HC[2] - 0.07, P[:, 2]), GREENDK, on=["head"])
 
 
-def eyes(k, state):
-    k.decal(EYE_P, EYE_N, (0.019, 0.019), eye_look(state, eye_open, srgb(SOCKET), srgb(LIGHTLINE), line=0.2),
-            eps=0.005, rings=20, segs=56)
+def add_mouth(b, tree):
+    for i, (a, Y, r) in enumerate(((-54, 206, 2.6), (-36, 208, 3.3), (-19, 209, 3.9), (-2, 208, 4.5), (16, 206, 5.0), (38, 203, 6.2))):
+        z = (180 - Y) * q; p, n = on_face(a, z); f = so.Face(tree, p, n); b.add(f"stitch{i}", cutout(f.at, so.oval(r * q * 1.12, r * q * (0.8 if i < 5 else 0.9)), 0.004, 0.008, 0.008), INK, "head", fuse=False, surface="skin")
+
+
+def add_hat(b):
+    A = V(248, 86, 0.0); K = [(V(352, 167, -0.01), V.E), (V(186, 199, 0.165), unit(*(V.N * 0.9 - V.E * 0.45))), (V(138, 168, -0.03), -V.E), (V(300, 168, -0.19), unit(*(V.E * 0.4 - V.N * 0.9)))]       # its four corners, right, front, left, behind
+    n = 27; rim = []
+    for i in range(4):
+        (p, d), (r, e) = K[i], K[(i + 1) % 4]; s = unit(*(r - p)); mid = (p + r) / 2; sag = (mid - A * (1, 1, 0) - Z * mid[2]) * (0.34 if i in (0, 3) else 0.12) + Z * (0.054 if i == 0 else 0.014)          # the near side arches up, clear of the eye
+        for j in range(n):
+            t = j / n; w = p + (r - p) * t + sag * 4 * t * (1 - t)
+            # a star's point at each corner: a tip, a notch, a second tip
+            near = min(t, 1 - t); c, o = (p, d) if t < 0.5 else (r, e); notch = 0.02 * math.exp(-((near - 0.075) / 0.022) ** 2) - 0.012 * math.exp(-((near - 0.125) / 0.02) ** 2); rim.append(np.concatenate([w, -o * notch * 1.5]))
+    rim = np.array(rim + [rim[0]]); torn = rim[:, 3:]; rim = rim[:, :3]; m = len(rim); U = np.linspace(0, 1, m)
+    def at(u, v):
+        R = np.stack([np.interp(u, U, rim[:, i]) for i in range(3)], -1); c = A + (R - A) * 0.0; h = 0.055 + 0.945 * v ** 1.0; z = 1 - (1 - v) ** 2.1; P = A + (R - A) * h[..., None]; P[..., 2] = A[2] + (R[..., 2] - A[2]) * z; return P + np.stack([np.interp(u, U, torn[:, i]) for i in range(3)], -1) * (smoothstep(0.86, 1.0, v))[..., None]
+    def tone(u, v):
+        t = u * 4; side = np.floor(np.clip(t, 0, 3.999)); f = t - side; base = np.array([0.5, 0.18, 0.62, 0.35])[side.astype(int)]; k = np.clip(base + 0.25 * (1 - v) + 0.12 * np.cos(f * math.pi), 0, 1)[:, None]; return srgb(HATDK) * (1 - k) + srgb(HATLT) * k
+    cloth(b, "hat", at, m, 18, 0.0125, tone, lambda u, v: np.tile(srgb(HATDK) * 0.8, (len(u), 1)), "head", centre=(A[0], A[1]), surface="leaf")
+    b.add("star", lx.star(V(248, 79, 0.0), V.N, Z, 23.5 * q, 9.5 * q, 0.016, points=5, turn=math.pi / 2, puff=0.4), HAT, "head", fuse=False, surface="leaf")
+
+
+SOCKET = [(-1.25, -0.42), (-0.7, 0.35), (0.0, 0.85), (0.7, 0.85), (1.0, 0.2), (0.8, -0.55), (0.2, -0.95), (-0.5, -0.85)]
+
+
+def cacturne(src, out, diamonds=HIS):
+    k = Kit(src, coat="skin"); b = lx.Beast(k)
+    add_head(b); face = b.skin(0.0074); add_mouth(b, face); add_body(b); tree = b.skin(0.0074); add_thorns(b, tree); add_diamonds(b, tree, diamonds); add_hat(b)
+    b.build(voxel=0.0074, smooth=5, band=0.006, wband=0.055)
+    E = [on_face(36, -0.001), on_face(-44, 0.006)]
+    hy.gaze(b, face, E, (0.0275, 0.0245), SOCKET, [(None, INK, None), (so.oval(0.42, 0.5, (-0.02, 0.06)), GOLD, None), (so.oval(0.17, 0.22, (-0.05, 0.08)), INK, None), (so.oval(0.07, 0.09, (-0.12, 0.2)), "#FFFFFF", None)], INK, brow=(0.3, 0.35), rim=1.03, line=0.3, fine=0.012, base=0.004)
+    k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    k = Kit(src, coat="leaf")
-    body(k)
-    thorns(k)
-    hat(k)
-    marks(k)
-    socket(k)
-    k.build(voxel=0.005, smooth=3)
-    k.eye_states(lambda state: eyes(k, state))
-    k.export(out)
+    cacturne(*args())
