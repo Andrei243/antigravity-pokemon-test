@@ -1,173 +1,76 @@
-# Grimer sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Grimer (No. 88) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/grimer.py -- <the export's Grimer.glb> <out.glb>
-#
-# From the references: a lavender heap of sludge spreading into a flat puddle with a wavy rim; a soft column rising out
-# of it to a round head lump that leans forward over a great open mouth, a tall oval, dark within with a pale grey-blue
-# floor and two thick drips hanging from its lower lip; two round white eyes with small black pupils on bumps at the
-# head's front-top; two thick arms held forward with stubby fingers, ooze dripping from them; dark purple wavy bands
-# across the body, round the arms and over the head (the drawing's; the 3D model has none).
-# The skeleton: body (0, 0, 0.2), armR/armL (+-0.12, -0.05, 0.24).
-# Muk is grown from this script (sibling("grimer")): the colours, the eye, the drip, the hand, the stripes, the mouth.
+# From its two pictures: a living heap of sludge that flows out into a wavy skirt. A blunt head juts over a great open mouth
+# with a pale tongue and a dripping lip, two round white eyes with pinpoint pupils, two soft arms held out with blunt
+# fingers, and dark ripples that run through it all. Laid out in the picture's pixels on lugia.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, eye_look, args
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, inside, smoothstep, unit, srgb, args, sibling
 
-PURPLE, STRIPE, MOUTH, FLOOR = "#9C86C2", "#634E86", "#2A2034", "#A9B1CB"
-WHITE, PUPIL, INK = "#F7F6FA", "#141018", "#221A2C"
+U = sibling("lugia"); D = U.D; C = U.C; g = D.g
+SLUDGE, LIGHT, DARK, RIPPLE, MAW, TONGUE, TONGUEDK, INK = "#A184C6", "#BFA6DE", "#7F62A6", "#6A4D92", "#1B1520", "#E9B9DC", "#C58DBB", "#1A151F"
 
 
-# --- the line's makes ---------------------------------------------------------------------------------------------
-def puddle(k, name, c, rx, ry, h, bone, n=9, amp=0.09, phase=0.4):
-    """The flat puddle the heap spreads into: its rim in soft lobes, its sole flat on the ground."""
+def pool(c, rx, ry, rz, waves=7, deep=0.1, turn=0.0, seed=0.0):
+    """A flat roll of sludge with a wavy rim; ry its radius toward the viewer, in metres like the others."""
     def f(V):
-        V = V.copy()
-        th = np.arctan2(V[:, 1], V[:, 0])
-        s = 1 + amp * np.sin(n * th + phase) * smoothstep(0.3, -0.6, V[:, 2])
-        V[:, 0] *= s; V[:, 1] *= s
-        V[:, 2] = np.maximum(V[:, 2], -0.7)
-        return V
-    k.add(name, ell(c, (rx, ry, h), deform=f), PURPLE, bone)
+        a = np.arctan2(V[:, 1], V[:, 0]); r = np.hypot(V[:, 0], V[:, 1]); w = 1 + deep * r ** 2 * (0.6 * np.sin(waves * a + seed) + 0.4 * np.sin((waves - 3) * a + 2.1 * seed + 1)); x, y = V[:, 0] * w * rx, V[:, 1] * w * ry; q = turn
+        return np.stack([x * math.cos(q) - y * math.sin(q), x * math.sin(q) + y * math.cos(q), V[:, 2] * rz * (1 - 0.12 * r ** 4)], 1) + np.array(c)
+    return ell((0, 0, 0), (1, 1, 1), deform=f, sub=5)
 
 
-def drip(k, name, top, length, r, bone, colour=PURPLE):
-    """A thick drip of ooze hanging from a point: a short neck swelling to a round drop."""
-    top = np.array(top, float)
-    k.add(name, tube([top, top + (0, -0.002, -length * 0.55), top + (0, -0.004, -length)],
-                     [r * 0.8, r * 0.75, r * 1.15], seg=14), colour, bone)
+TURN = math.atan2(0.522, 0.853)                                                        # the picture's plane, as a turn about the upright
 
 
-def hand(k, s, H, size, bone, fingers=4, spread=34, turn=18):
-    """A soft hand of ooze at H with stubby fingers fanned forward and out (s the side)."""
-    m = np.array([s, 1, 1.0])
-    k.add(f"hand{'R' if s > 0 else 'L'}", ell(H * m, (size * 1.0, size * 0.95, size * 0.62)), PURPLE, bone)
-    for j in range(fingers):
-        a = math.radians(-spread + 2 * spread * j / max(fingers - 1, 1) + turn)
-        d = np.array([math.sin(a), -math.cos(a), -0.12])
-        d /= np.linalg.norm(d)
-        b = H + d * size * 0.6
-        k.add(f"finger{'R' if s > 0 else 'L'}{j}", tube([b * m, (b + d * size * 0.55) * m],
-                                                         [size * 0.36, size * 0.32], seg=14), PURPLE, bone)
-
-
-def arm(k, s, path, radii, bone):
-    m = np.array([s, 1, 1.0])
-    k.add(f"arm{'R' if s > 0 else 'L'}", tube(np.array(path) * m, radii), PURPLE, bone)
-
-
-def bands(zs, amp, width, n=3, keep=None):
-    """A paint mask of wavy dark bands round the heap at heights zs."""
-    def mask(P):
-        th = np.arctan2(P[:, 1], P[:, 0])
-        m = np.zeros(len(P))
-        for i, z0 in enumerate(zs):
-            zc = z0 + amp * np.sin(n * th + 1.7 * i) + 0.5 * amp * np.sin((n + 2) * th + 0.9 * i)
-            m = np.maximum(m, inside(np.abs(P[:, 2] - zc) - width, 0.003))
-        if keep is not None:
-            m = m * keep(P)
+def ripples(B, lines, wide=5.0):
+    """Dark ripples drawn in the picture's pixels, each a line of points: a mask that thins toward the ends of each."""
+    L = [np.array(C.spline([(*p, 0) for p in l], per=14))[:, :2] for l in lines]
+    def f(P):
+        X, d = B.back(P); m = np.zeros(len(P))
+        for S in L:
+            q = np.hypot(X[:, None, 0] - S[None, :, 0], X[:, None, 1] - S[None, :, 1]); j = q.argmin(1); t = j / (len(S) - 1); m = np.maximum(m, smoothstep(1.6, -1.6, q.min(1) - wide * np.sin(np.clip(t, 0.02, 0.98) * math.pi) ** 0.5))
         return m
-    return mask
+    return f
 
 
-def arm_bands(s, a, b, ts, width, reach):
-    """A paint mask of bands round an arm from a to b, at shares ts of its length."""
-    a = np.array(a, float) * (s, 1, 1); b = np.array(b, float) * (s, 1, 1)
-    d = b - a; L = np.linalg.norm(d); d /= L
-    def mask(P):
-        t = (P - a) @ d / L
-        r = np.linalg.norm((P - a) - np.outer(t * L, d), axis=1)
-        m = np.zeros(len(P))
-        for i, t0 in enumerate(ts):
-            tc = t0 + 0.04 * np.sin(9 * P[:, 2] + 3 * i)
-            m = np.maximum(m, inside(np.abs(t - tc) - width / L, 0.003))
-        return m * inside(r - reach, 0.004)
-    return mask
+def grounded(shape):
+    """Nothing of the heap goes under the ground it lies on."""
+    V, F = shape; V = V.copy(); V[:, 2] = np.maximum(V[:, 2], 0.004); return V, F
 
 
-def eye_open(u, v):
-    """Round and white with a dark rim and a small black pupil."""
-    c = np.tile(srgb(WHITE), (len(u), 1))
-    rr = u * u + v * v
-    c[rr > 0.8 ** 2] = srgb(INK)
-    c[(u + 0.04) ** 2 + (v + 0.02) ** 2 < 0.27 ** 2] = srgb(PUPIL)
-    return c
+def blunt(b, name, e, tips, r, bone, col=SLUDGE):
+    for i, p in enumerate(tips):
+        e, p = np.array(e, float), np.array(p, float); b.add(f"{name}{i}", tube([e, (e + p) / 2 + np.array([0, 0, 0.004]), p], [r * 1.15, r, r * 0.95], seg=18, per=6), col, bone)
 
 
-# --- Grimer -------------------------------------------------------------------------------------------------------
-HEAD = np.array([0.0, -0.035, 0.425])
-HEADR = np.array([0.12, 0.11, 0.08])
-EYE = np.array([0.052, -0.098, 0.468])          # the +X eye bump's middle
-EYER = 0.034
-MOUTHC = np.array([0.0, -0.13, 0.305])
-MOUTHR = (0.07, 0.055, 0.082)
-FLOORC = np.array([0.0, -0.112, 0.263])        # a second cutter in the mouth's lower part: its pale floor
-FLOORR = (0.052, 0.045, 0.031)
-SHOULDER = (0.12, -0.05, 0.24)
-ARM = [SHOULDER, (0.162, -0.118, 0.212), (0.165, -0.185, 0.175)]
-HAND = np.array([0.143, -0.222, 0.155])
-ARM_TURN = 0                                    # the fingers fanned this far outward (degrees): the board
-ARM_DRIP = (0.165, -0.15, 0.17)                 # the drip under each forearm
-
-
-def mouth_box(P):
-    """1 away from the mouth's front: keeps bands off the open mouth."""
-    q = ((P[:, 0] / 0.1) ** 2 + ((P[:, 2] - MOUTHC[2]) / 0.12) ** 2)
-    return 1 - inside(q - 1, 0.1) * (P[:, 1] < -0.06)
+def grimer(src, out):
+    B = U.Board(258, 500, 0.00195, 0.0); Q = B.q; at = lambda X, Y, d=0.0: B.at(255 + (X - 255) * 0.86, Y, d); k = Kit(src, coat="skin"); b = g.Bird(k); A = lambda n, s, bone="body": b.add(n, grounded(s), SLUDGE, bone)
+    A("skirt", pool(at(298, 470), 146 * Q, 124 * Q, 40 * Q, 8, 0.12, TURN, 0.4)); A("roll", pool(at(296, 426), 112 * Q, 104 * Q, 38 * Q, 6, 0.07, TURN, 1.7)); A("roll2", pool(at(352, 398, -0.04), 62 * Q, 70 * Q, 30 * Q, 5, 0.07, TURN, 0.9))
+    A("heap", tube([at(292, 425), at(282, 370), at(268, 312), at(256, 262)], [100 * Q, 91 * Q, 80 * Q, 68 * Q], seg=36, per=8)); A("shoulder", tube([at(348, 392, -0.03), at(330, 330, -0.02), at(292, 262, 0.0)], [60 * Q, 60 * Q, 46 * Q], seg=26))
+    A("head", ell(at(244, 246, 0.035), (76 * Q, 76 * Q, 43 * Q), sub=5)); A("lip", tube([at(170, 282, 0.12), at(212, 291, 0.152), at(262, 283, 0.12)], [15 * Q, 17 * Q, 14 * Q], seg=18))
+    A("chin", tube([at(178, 292, 0.105), at(170, 340, 0.13), at(186, 376, 0.15), at(220, 386, 0.16), at(252, 370, 0.145), at(266, 332, 0.12), at(264, 292, 0.105)], [10 * Q, 14 * Q, 16 * Q, 17 * Q, 16 * Q, 14 * Q, 10 * Q], seg=18, per=8)); A("drip", tube([at(214, 386, 0.166), at(219, 402, 0.17), at(221, 411, 0.17)], [11 * Q, 8 * Q, 6.5 * Q], seg=14))
+    A("armR", tube([at(318, 332, 0.06), at(352, 360, 0.1), at(348, 402, 0.15), at(306, 420, 0.19)], [43 * Q, 42 * Q, 36 * Q, 30 * Q], seg=24, per=8), "armR"); blunt(b, "fingerR", at(302, 418, 0.195), (at(264, 394, 0.215), at(254, 426, 0.24), at(300, 444, 0.235)), 14.5 * Q, "armR")
+    A("armL", tube([at(196, 338, 0.02), at(168, 356, 0.06), at(146, 384, 0.115), at(126, 395, 0.145)], [34 * Q, 36 * Q, 32 * Q, 27 * Q], seg=24, per=8), "armL"); blunt(b, "fingerL", at(124, 394, 0.145), (at(94, 368, 0.155), at(82, 404, 0.17), at(118, 418, 0.195)), 14.5 * Q, "armL")
+    b.paint(lambda P: 0.5 * smoothstep(0.13, 0.0, P[:, 2]) + 0.4 * smoothstep(0.02, -0.13, P @ B.N), DARK); b.paint(lambda P: 0.7 * np.exp(-((B.back(P)[0] - np.array([232, 222])) ** 2).sum(1) / 1100) * (P @ B.N > -0.02), LIGHT, on=["head"])
+    R = [[(222, 212), (262, 206), (300, 222)], [(268, 268), (300, 262), (326, 276)], [(286, 306), (322, 312), (352, 306)], [(168, 268), (182, 262), (200, 268)], [(302, 352), (330, 340), (366, 352)], [(320, 384), (346, 376), (380, 384)], [(120, 366), (138, 384), (134, 410)], [(150, 352), (166, 372), (160, 396)], [(180, 428), (222, 420), (262, 432)], [(330, 424), (372, 412), (412, 424)], [(160, 470), (214, 458), (270, 470), (300, 462)], [(326, 470), (372, 456), (430, 462)], [(240, 446), (270, 452), (300, 446)]]
+    b.paint(ripples(B, [[(255 + (x - 255) * 0.86, y) for x, y in l] for l in R]), RIPPLE); tree = b.skin(0.0072, 4)
+    n = unit(*(B.N * 1.0 - B.E * 0.18 + np.array([0, 0, 0.05]))); p = np.array(tree.ray_cast(Vector(at(219, 334, 0.6)), Vector(-B.N))[0]); O = [(-0.86, 0.98), (0, 1.0), (0.9, 0.98), (0.98, 0.2), (0.8, -0.5), (0.42, -0.92), (-0.1, -1.0), (-0.6, -0.8), (-0.94, -0.3), (-1.0, 0.4)]
+    def mouth(u, v):
+        c = np.tile(srgb(MAW), (len(u), 1)); m = smoothstep(0.05, -0.05, np.hypot((u - 0.02) / 0.74, (v + 0.52) / 0.74) - 1)[:, None]; t = srgb(TONGUE)[None] * (1 - 0.35 * np.exp(-((u - 0.02) / 0.07) ** 2))[:, None]; return c * (1 - m) + t * m
+    C.patch(k, tree, p, n, (0.083, 0.094), O, mouth, eps=0.005, rings=40, segs=120)
+    b.build(voxel=0.0072, smooth=6, band=0.004, wband=0.04)
+    V, F, _ = k.surfaces[k.name]; tree = BVHTree.FromPolygons(V.tolist(), F); E = []
+    for x, y, s in ((259, 246, 0.3), (179, 243, -0.62)):
+        m = unit(*(B.N + B.E * s + np.array([0, 0, 0.12]))); E.append((np.array(tree.ray_cast(Vector(at(x, y, 0.03) + m * 0.5), Vector(-m))[0]), m))
+    EYE = [(math.cos(a), math.sin(a)) for a in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
+    def look(u, v):
+        c = np.tile(srgb("#F6F5F8"), (len(u), 1)); c[np.hypot((u + 0.12) / 0.17, (v - 0.0) / 0.17) < 1] = srgb(INK); return c
+    D.eyes5(b, k.name, E, (0.034, 0.036), EYE, look, SLUDGE, INK, rim=INK, rimwide=1.1, cut=(0.2, 0.45), shut=0.9, lw=0.16)
+    k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    k = Kit(src, coat="scales")
-
-    # The heap: a puddle on the ground, a broad low mound, a column and the head lump leaning forward
-    puddle(k, "puddle", (0, 0.01, 0.028), 0.25, 0.23, 0.04, "body")
-    k.add("mound", ell((0, 0.02, 0.105), (0.195, 0.175, 0.1)), PURPLE, "body")
-    k.add("torso", ell((0, 0.0, 0.215), (0.158, 0.14, 0.13)), PURPLE, "body")
-    k.add("upper", ell((0, -0.005, 0.32), (0.13, 0.118, 0.11)), PURPLE, "body")
-    k.add("head", ell(HEAD, HEADR), PURPLE, "body")
-    k.add("eyebump", ell(EYE, (EYER, EYER * 0.9, EYER)), PURPLE, "body", mirror=True)
-    # Lumps of sludge on the mound and the column, so the heap is no smooth bell
-    for i, (x, y, z, r) in enumerate([(0.15, -0.06, 0.12, 0.05), (-0.16, -0.04, 0.11, 0.055), (0.12, 0.12, 0.13, 0.055),
-                                      (-0.1, 0.13, 0.15, 0.05), (0.0, 0.15, 0.1, 0.06), (0.13, 0.02, 0.24, 0.045),
-                                      (-0.13, 0.03, 0.25, 0.045), (0.0, 0.1, 0.3, 0.05)]):
-        k.add(f"lump{i}", ell((x, y, z), (r, r, r * 0.85)), PURPLE, "body")
-    # Drips down the sides into the puddle
-    for i, (x, y, z) in enumerate([(0.165, -0.05, 0.13), (-0.17, 0.0, 0.14), (0.1, 0.15, 0.15)]):
-        drip(k, f"sidedrip{i}", (x, y, z), 0.08, 0.022, "body")
-
-    # The arms: thick, forward and a little down, a hand of four stubby fingers, a drip under each forearm
-    for s in (1, -1):
-        b = "armR" if s > 0 else "armL"
-        arm(k, s, ARM, [0.058, 0.05, 0.046], b)
-        hand(k, s, HAND, 0.05, b, turn=ARM_TURN)
-        drip(k, f"armdrip{'R' if s > 0 else 'L'}", np.array(ARM_DRIP) * (s, 1, 1), 0.05, 0.017, b)
-
-    # The mouth: a tall oval carved in the front under the head, its top leaning forward, a pale floor within
-    k.add("mouth", ell(MOUTHC, MOUTHR, rot=(-14, 0, 0)), MOUTH, "body", carve=True)
-    k.add("floor", ell(FLOORC, FLOORR), FLOOR, "body", carve=True)
-    # Two drips hanging from the lower lip
-    for x, ln in ((0.03, 0.06), (-0.022, 0.045)):
-        drip(k, f"lipdrip{x:+.2f}", (x, -0.142, 0.225), ln, 0.016, "body")
-
-    # The dark bands: round the heap, the head's back and the arms
-    body = ["puddle", "mound", "torso", "upper", "head", "lump", "sidedrip"]
-    k.paint(bands([0.06, 0.13, 0.2, 0.275, 0.355], 0.012, 0.0075, keep=mouth_box), STRIPE, on=body)
-    k.paint(lambda P: inside(np.abs(P[:, 2] - (0.44 + 0.04 * (P[:, 1] + 0.03) / 0.1)) - 0.007, 0.003)
-            * (P[:, 1] > -0.05), STRIPE, on=["head"])
-    for s in (1, -1):
-        k.paint(arm_bands(s, SHOULDER, HAND, (0.35, 0.6, 0.85), 0.008, 0.075), STRIPE,
-                on=["arm", "hand"])
-
-    k.build(voxel=0.0055, smooth=3)
-
-    CL, CI = srgb(PURPLE), srgb(INK)
-
-    def eyes(state):
-        for s in (1, -1):
-            n = unit(0.42 * s, -0.8, 0.42)
-            look = eye_look(state, eye_open, CL, CI, line=0.16)
-            lk = look if s > 0 else (lambda f: (lambda u, v: f(-u, v)))(look)
-            k.decal(EYE * (s, 1, 1) + n * EYER * 0.92, n, (0.031, 0.031), lk, eps=0.004, rings=20, segs=56)
-
-    k.eye_states(eyes)
-    k.export(out)
+    grimer(*args())
