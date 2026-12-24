@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, unit, args, sibling
 
-dz = sibling("dracozolt")
+dz = sibling("dracozolt_first")
 
 SNOW = "#EEF4FA"
 AQUA = "#B6E2E8"

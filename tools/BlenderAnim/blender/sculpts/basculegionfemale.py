@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, srgb, inside, unit, args, sibling
 
-m = sibling("basculegion")
+m = sibling("basculegion_first")
 
 GREEN, MINT, MINT_D, IRIS, LID = "#5C8A6A", "#CFEDE6", "#9ED2C6", "#8E9C9A", "#B9DDD4"
 BACK, FIN, WHITE, INK, MOUTH = m.BACK, m.FIN, m.WHITE, m.INK, m.MOUTH

@@ -1,5 +1,5 @@
 # Spectrier sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), on
-# Glastrier's frame (glastrier.py, imported as sibling("glastrier")): the same barrel, legs and way of making them,
+# Glastrier's frame (glastrier.py, imported as sibling("glastrier_first")): the same barrel, legs and way of making them,
 # slimmer, as the two are a pair.
 #   blender --background --factory-startup --python sculpts/spectrier.py -- <the export's Spectrier.glb> <out.glb>
 #
@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, unit, polygon, eye_look, args, sibling, blade
 
-gl = sibling("glastrier")
+gl = sibling("glastrier_first")
 BLACK, PURPLE, LILAC, TIP = "#2C2E38", "#5C3FB8", "#CBB8EA", "#9C88DC"
 WHITE, PUPIL, INK = srgb("#F4F0FF"), srgb("#8A6EE0"), srgb("#14141C")
 SLIM = dict(z=0.458, half_w=0.112, half_d=0.152, half_l=0.235, y=0.0)    # the belly at about 0.32

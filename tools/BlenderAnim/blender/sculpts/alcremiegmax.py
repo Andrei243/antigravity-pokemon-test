@@ -23,7 +23,7 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, srgb, inside, smoothstep, unit, polygon, on_ell, outward, max_clouds, MAX_RED,
                        args, sibling)
 
-al = sibling("alcremie")
+al = sibling("alcremie_first")
 mi = al.mi
 
 CREAM, SHADE = "#FBF6E6", "#DCCFAE"

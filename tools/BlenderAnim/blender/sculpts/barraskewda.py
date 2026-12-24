@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, hull, slab, srgb, inside, unit, tri, args, sibling
 
-ar = sibling("arrokuda")
+ar = sibling("arrokuda_first")
 
 BROWN, PANEL, BELLY, ORANGE, WHITE, INK, MOUTH, SHADE = ("#8C7462", "#EEE6A2", "#E8DFA8", "#F25A24", "#F6F6F2",
                                                          "#18161A", "#3A2C26", "#5E4D42")

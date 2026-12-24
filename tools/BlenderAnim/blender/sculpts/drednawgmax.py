@@ -2,7 +2,7 @@
 # (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/drednawgmax.py -- <Drednaw-Gmax.glb> <out.glb>
 #
-# Drednaw's colours, claws, spikes and way of making the eye cut by its brow (sibling("drednaw"), sibling("chewtle")),
+# Drednaw's colours, claws, spikes and way of making the eye cut by its brow (sibling("drednaw_first"), sibling("chewtle")),
 # on a body of the form's own: the two pictures stand it up. The masses largest first: a great rounded trunk, its
 # front a cream-ochre plastron grooved down its length; on its back a mountain of a shell, rocks of rust brown and
 # dark red with orange edges, rising over the head into a hood that juts forward to a horn; the head under the hood,
@@ -16,7 +16,7 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, hull, ring_band, srgb, inside, unit, boxy, spread, sibling, args, max_cloud,
                        MAX_RED)
 
-dn = sibling("drednaw")
+dn = sibling("drednaw_first")
 ch = dn.ch
 TEAL, DARKTEAL, CLAW, INK, GUM = dn.TEAL, dn.DARKTEAL, dn.CLAW, dn.INK, dn.GUM
 BELLY, GROOVE = "#F2C27A", "#C98A3C"

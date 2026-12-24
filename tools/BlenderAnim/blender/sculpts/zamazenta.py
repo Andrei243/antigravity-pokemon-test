@@ -2,7 +2,7 @@
 # (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/zamazenta.py -- <the export's Zamazenta.glb> <out.glb>
 #
-# Zacian's twin, built by zacian.py's functions (sibling("zacian")): the same trunk, legs, hooves, eyes and fur. From
+# Zacian's twin, built by zacian.py's functions (sibling("zacian_first")): the same trunk, legs, hooves, eyes and fur. From
 # the references: a stockier deep red wolf, its coat in ragged darker red points along the back and down the flanks,
 # black streaks among the points at the chest; white scars, a great cross on the flank and slashes on the shoulder.
 # A red head held lower and forward, the muzzle and jaw white, a blue nose, a black band through the yellow eye and
@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, outward, inside, unit, lumpy, args, sibling
 
-Z = sibling("zacian")
+Z = sibling("zacian_first")
 
 C = dict(
     coat="#CC3646", deep="#962636", leg="#DCDCE6", hoof="#1C1A20", face="#F2F2F6", nose="#2C3E9E",

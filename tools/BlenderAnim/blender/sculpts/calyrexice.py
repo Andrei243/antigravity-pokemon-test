@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, tube, slab, unit, srgb, args, sibling
 
-# sibling("glastrier") and sibling("calyrex") are the two scripts run (inside riding())
+# sibling("glastrier_first") and sibling("calyrex_first") are the two scripts run (inside riding())
 
 BULB_RIDING = "#2A8A76"                 # the riding forms' bulb, a clear teal (the base's is "#215E4C")
 FEATHER, FEATHER_TIP = "#E8E6F2", "#2C3C9C"
@@ -57,7 +57,7 @@ def riding(horse, horse_fn, src, out, scale, seat, lean, own, recolor=None, skip
     of its own ("rider"); the eyes' states lay the horse's and the rider's eyes together.
     """
     hm = sibling(horse)
-    rm = sibling("calyrex")
+    rm = sibling("calyrex_first")
     s = float(scale)
     R = rot_x(lean)
     M = R * s

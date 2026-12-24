@@ -1,5 +1,5 @@
-# Zamazenta-Crowned (the Crowned Shield) built by zamazenta.py's and zacian.py's functions (sibling("zamazenta"),
-# sibling("zacian")) on the skeleton and clips of the game's own export of the form (sculptkit.py):
+# Zamazenta-Crowned (the Crowned Shield) built by zamazenta.py's and zacian.py's functions (sibling("zamazenta_first"),
+# sibling("zacian_first")) on the skeleton and clips of the game's own export of the form (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/zamazentacrowned.py -- <the export's Zamazenta-Crowned.glb> <out.glb>
 #
 # The base with changes (the two skeletons are the same bone for bone): Zamazenta's red trunk, grey legs with blue
@@ -15,8 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, slab, blade, polygon, outward, unit, args, sibling
 
-Z = sibling("zacian")
-M = sibling("zamazenta")
+Z = sibling("zacian_first")
+M = sibling("zamazenta_first")
 
 C = dict(M.C)
 C.update(gold="#F0DE88", gold2="#D6B85A", shieldred="#D63A48", line="#F2F2F6")

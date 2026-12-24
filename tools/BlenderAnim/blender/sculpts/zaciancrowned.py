@@ -1,4 +1,4 @@
-# Zacian-Crowned (the Crowned Sword) built by zacian.py's functions (sibling("zacian")) on the skeleton and clips of
+# Zacian-Crowned (the Crowned Sword) built by zacian.py's functions (sibling("zacian_first")) on the skeleton and clips of
 # the game's own export of the form (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/zaciancrowned.py -- <the export's Zacian-Crowned.glb> <out.glb>
 #
@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, ribbon, polygon, outward, unit, args, sibling
 
-Z = sibling("zacian")
+Z = sibling("zacian_first")
 
 C = dict(Z.C)
 C.update(gold="#EED97A", gold2="#C9A64C", sash="#EE8A78", sash2="#D8705E", tail="#E07C6C", tail2="#C6655A",
