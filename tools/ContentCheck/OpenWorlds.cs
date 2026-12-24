@@ -162,7 +162,7 @@ public static class OpenWorlds
         foreach (var zone in map.Zones)
         {
             string file = PlaceFile(region, zone.Place);
-            foreach (var slot in zone.Slots)
+            foreach (var slot in zone.Slots.Concat(zone.Rustle).Concat(zone.Fishing))
                 if (PokemonDatabase.Get(slot.Species) == null && PokemonDatabase.SpeciesOfForm(slot.Species) == null)
                     found.Add(new Finding(Kind.Data, file, zone.Name, $"has a '{slot.Species}', which is no species or form"));
             if (zone.Water)

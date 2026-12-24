@@ -328,9 +328,9 @@ public partial class GameEngine
         eyeThemePlaying = false;
         if (setup.Trainers.Count > 0) AudioManager.PlayMusic(MusicDirector.BattleRole(setup.Trainers.Select(t => t.TrainerClass)), immediate: true);
         else if (setup.WildPokemon.Count > 0) AudioManager.PlayWildBattleMusic(setup.WildPokemon[0].Species);
-        if (suspension.Hooked) battleRenderer.SetArena(BattleArena.Water, trees: flow.Map.TreesAt(flow.Player.GridX, flow.Player.GridY));
+        if (suspension.Hooked && flow.Open == null) battleRenderer.SetArena(BattleArena.Water, trees: flow.Map.TreesAt(flow.Player.GridX, flow.Player.GridY));
         // (in an open map the stage of the ground under the player, as the battle began on: plan 32 · OW7)
-        else if (flow.Open is { } open) battleRenderer.SetArena(ArenaOf(OpenTerrainHere(open)));
+        else if (flow.Open is { } open) battleRenderer.SetArena(ArenaOf(suspension.Hooked ? Battle.Sim.BattleTerrain.Water : OpenTerrainHere(open)));
         else battleRenderer.SetArena(flow.Map, flow.Player.GridX, flow.Player.GridY);
         flow.OpenOn(GameState.Battle);
         Log.Info($"The battle against {file.Foe} was taken up from slot {slot}, {file.Answers.Count} answers played back.");

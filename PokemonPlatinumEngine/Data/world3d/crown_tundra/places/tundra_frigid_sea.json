@@ -22,8 +22,9 @@
     },
     {
       "name": "frigid_water",
-      "polygon": [[50, 124], [138, 122], [140, 142], [50, 144]],
-      "minY": -6, "maxY": 1,
+      "water": true,
+      "polygon": [[24, 110], [154, 110], [154, 158], [24, 158]],
+      "minY": -0.5, "maxY": 0.5,
       "slots": [
         { "species": "Magikarp", "minLevel": 62, "maxLevel": 63, "weight": 14 },
         { "species": "Gyarados", "minLevel": 65, "maxLevel": 67, "weight": 4 },
@@ -31,7 +32,16 @@
         { "species": "Basculin", "minLevel": 62, "maxLevel": 64, "weight": 14 },
         { "species": "Dhelmise", "minLevel": 65, "maxLevel": 67, "weight": 2, "weather": ["Fog"] },
         { "species": "Relicanth", "minLevel": 64, "maxLevel": 66, "weight": 4 },
-        { "species": "Dratini", "minLevel": 63, "maxLevel": 65, "weight": 3 }
+        { "species": "Dratini", "minLevel": 63, "maxLevel": 65, "weight": 3 },
+        { "species": "Spheal", "minLevel": 62, "maxLevel": 64, "weight": 8 },
+        { "species": "Tirtouga", "minLevel": 62, "maxLevel": 64, "weight": 3 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 62, "maxLevel": 63, "weight": 30 },
+        { "species": "Basculin", "minLevel": 62, "maxLevel": 64, "weight": 30 },
+        { "species": "Pincurchin", "minLevel": 62, "maxLevel": 64, "weight": 20 },
+        { "species": "Gyarados", "minLevel": 65, "maxLevel": 67, "weight": 15 },
+        { "species": "Dhelmise", "minLevel": 65, "maxLevel": 67, "weight": 5 }
       ],
       "density": 1, "cap": 4
     }

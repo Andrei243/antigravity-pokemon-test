@@ -889,3 +889,7 @@ asleep is a few pixels on the field, as small as it is; Levincia's guest by "the
 
 **Owed**: species of ours in the Terarium's zones; the plaza's and the caves' own songs; the new voices' designs and the three songs by ear; the playthrough bot's way
 through the academy; `profile` in the dome; errands as the original has them, if they are wanted; Pecharunt (PD12).
+
+**The water's own Pokémon and the rods (2026-12-24)**: zones of the water, each with a `fishing` table but Levincia's (its sea wall is too high to fish from), lie off Cabo Poco, Poco Path, the South
+Province's Area One, Porto Marinada and Levincia, in Cascarrafa's basin and Casseroya Lake (on the Town Map since), and in the Terarium's sea,
+waterhole and tarn, where only zones were added: the lagoon's and the tarn's fish on the shore's own land zones are still there.

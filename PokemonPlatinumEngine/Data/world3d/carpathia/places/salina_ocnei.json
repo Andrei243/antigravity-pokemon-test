@@ -46,6 +46,10 @@
         { "species": "Proteu", "minLevel": 36, "maxLevel": 39, "weight": 50 },
         { "species": "Tritanor", "minLevel": 37, "maxLevel": 40, "weight": 20 }
       ],
+      "fishing": [
+        { "species": "Proteu", "minLevel": 36, "maxLevel": 39, "weight": 80 },
+        { "species": "Tritanor", "minLevel": 37, "maxLevel": 40, "weight": 20 }
+      ],
       "density": 3, "cap": 3
     }
   ],

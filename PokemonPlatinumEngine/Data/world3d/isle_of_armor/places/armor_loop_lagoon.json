@@ -32,15 +32,23 @@
     },
     {
       "name": "lagoon_water",
-      "polygon": [[-124, -122], [-86, -122], [-80, -106], [-88, -90], [-120, -90], [-130, -104]],
-      "minY": -8, "maxY": 1,
+      "water": true,
+      "polygon": [[-132, -126], [-76, -126], [-76, -84], [-132, -84]],
+      "minY": -0.5, "maxY": 0.5,
       "slots": [
         { "species": "Goldeen", "minLevel": 58, "maxLevel": 60, "weight": 18 },
         { "species": "Seaking", "minLevel": 61, "maxLevel": 63, "weight": 6 },
         { "species": "Magikarp", "minLevel": 58, "maxLevel": 60, "weight": 20 },
         { "species": "Wishiwashi", "minLevel": 59, "maxLevel": 61, "weight": 12 },
         { "species": "Octillery", "minLevel": 62, "maxLevel": 64, "weight": 5 },
-        { "species": "Remoraid", "minLevel": 59, "maxLevel": 61, "weight": 14 }
+        { "species": "Remoraid", "minLevel": 59, "maxLevel": 61, "weight": 14 },
+        { "species": "Tentacruel", "minLevel": 62, "maxLevel": 64, "weight": 4 },
+        { "species": "Gyarados", "minLevel": 63, "maxLevel": 64, "weight": 3 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 58, "maxLevel": 60, "weight": 50 },
+        { "species": "Shellder", "minLevel": 59, "maxLevel": 61, "weight": 40 },
+        { "species": "Cloyster", "minLevel": 62, "maxLevel": 64, "weight": 10 }
       ],
       "density": 2, "cap": 4
     }

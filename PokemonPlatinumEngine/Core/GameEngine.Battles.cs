@@ -289,9 +289,9 @@ public partial class GameEngine
             });
             // A Pokémon hooked on a rod is fought on the water's stage, as a surfer's is (the original's water
             // terrain gives both the same platforms), whatever ground the player cast from
-            if (flow.Hooked) battleRenderer.SetArena(BattleArena.Water, trees: flow.Map.TreesAt(flow.Player.GridX, flow.Player.GridY));
+            if (flow.Hooked && flow.Open == null) battleRenderer.SetArena(BattleArena.Water, trees: flow.Map.TreesAt(flow.Player.GridX, flow.Player.GridY));
             // In an open map the stage of the ground under the player (plan 32 · OW7)
-            else if (flow.Open is { } open) battleRenderer.SetArena(ArenaOf(OpenTerrainHere(open)));
+            else if (flow.Open is { } open) battleRenderer.SetArena(ArenaOf(flow.Hooked ? Battle.Sim.BattleTerrain.Water : OpenTerrainHere(open)));
             else battleRenderer.SetArena(flow.Map, flow.Player.GridX, flow.Player.GridY);
         }, SceneTransition.ForBattle(meeting));
     }

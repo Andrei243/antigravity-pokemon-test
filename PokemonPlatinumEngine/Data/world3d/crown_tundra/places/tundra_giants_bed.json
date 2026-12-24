@@ -85,6 +85,30 @@
         { "species": "Boltund", "minLevel": 64, "maxLevel": 66, "weight": 8 }
       ],
       "density": 2, "cap": 5
+    },
+    // (plan 32 · OW7's water zones; a rod's table after Sword and Shield's for the place) The river's pool under the bed
+    {
+      "name": "giants_bed_pool",
+      "water": true,
+      "polygon": [[22, 38], [40, 38], [40, 54], [22, 54]],
+      "minY": 6.5, "maxY": 7.5,
+      "slots": [
+        { "species": "Magikarp", "minLevel": 62, "maxLevel": 63, "weight": 33 },
+        { "species": "Barboach", "minLevel": 62, "maxLevel": 64, "weight": 33 },
+        { "species": "Basculin", "minLevel": 62, "maxLevel": 64, "weight": 33 },
+        { "species": "Whiscash", "minLevel": 64, "maxLevel": 66, "weight": 8 },
+        { "species": "Gyarados", "minLevel": 65, "maxLevel": 67, "weight": 4 },
+        { "species": "Feebas", "minLevel": 62, "maxLevel": 64, "weight": 1 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 62, "maxLevel": 63, "weight": 20 },
+        { "species": "Barboach", "minLevel": 62, "maxLevel": 64, "weight": 20 },
+        { "species": "Basculin", "minLevel": 62, "maxLevel": 64, "weight": 20 },
+        { "species": "Gyarados", "minLevel": 65, "maxLevel": 67, "weight": 15 },
+        { "species": "Whiscash", "minLevel": 64, "maxLevel": 66, "weight": 15 },
+        { "species": "Lileep", "minLevel": 62, "maxLevel": 64, "weight": 10 }
+      ],
+      "density": 10, "cap": 3
     }
   ],
   "people": [

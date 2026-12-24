@@ -44,6 +44,12 @@
         { "species": "Delfinel", "minLevel": 13, "maxLevel": 15, "weight": 10 },
         { "species": "Cormoran", "minLevel": 13, "maxLevel": 15, "weight": 8, "time": "Day" }
       ],
+      "fishing": [
+        { "species": "Guvizel", "minLevel": 11, "maxLevel": 14, "weight": 45 },
+        { "species": "Calutmar", "minLevel": 12, "maxLevel": 14, "weight": 25 },
+        { "species": "Rapanel", "minLevel": 12, "maxLevel": 14, "weight": 18 },
+        { "species": "Meduzel", "minLevel": 11, "maxLevel": 14, "weight": 12 }
+      ],
       "density": 1, "cap": 6
     }
   ],

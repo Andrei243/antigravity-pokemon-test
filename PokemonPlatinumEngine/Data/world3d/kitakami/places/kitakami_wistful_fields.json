@@ -86,6 +86,13 @@
         { "species": "Barraskewda", "minLevel": 63, "maxLevel": 65, "weight": 6 },
         { "species": "Gyarados", "minLevel": 64, "maxLevel": 66, "weight": 3 }
       ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 60, "maxLevel": 62, "weight": 50 },
+        { "species": "Arrokuda", "minLevel": 60, "maxLevel": 62, "weight": 25 },
+        { "species": "Basculin-White-Striped", "minLevel": 61, "maxLevel": 63, "weight": 15 },
+        { "species": "Barraskewda", "minLevel": 63, "maxLevel": 65, "weight": 7 },
+        { "species": "Gyarados", "minLevel": 64, "maxLevel": 66, "weight": 3 }
+      ],
       "density": 3, "cap": 5
     }
   ],

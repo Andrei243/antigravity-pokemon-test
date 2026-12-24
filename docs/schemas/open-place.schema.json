@@ -341,6 +341,15 @@
           },
           "water": {
             "type": "boolean"
+          },
+          "fishing": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/properties/zones/items/properties/slots/items"
+            }
           }
         },
         "required": [

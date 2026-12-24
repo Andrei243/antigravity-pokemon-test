@@ -67,6 +67,27 @@
         { "species": "Shellos", "minLevel": 3, "maxLevel": 5, "weight": 10 }
       ],
       "density": 2, "cap": 3
+    },
+    // (plan 32 · OW7's water zones; the rod's table ours, since Scarlet and Violet have no fishing) The sea off the beach
+    {
+      "name": "poco_sea",
+      "water": true,
+      "polygon": [[-112, -150], [-88, -150], [-88, 52], [-52, 56], [-52, 66], [-112, 66]],
+      "minY": -0.5, "maxY": 0.5,
+      "slots": [
+        { "species": "Magikarp", "minLevel": 3, "maxLevel": 5, "weight": 30 },
+        { "species": "Arrokuda", "minLevel": 3, "maxLevel": 5, "weight": 25 },
+        { "species": "Finizen", "minLevel": 3, "maxLevel": 5, "weight": 20 },
+        { "species": "Wingull", "minLevel": 3, "maxLevel": 5, "weight": 15 },
+        { "species": "Luvdisc", "minLevel": 3, "maxLevel": 5, "weight": 10 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 3, "maxLevel": 5, "weight": 55 },
+        { "species": "Arrokuda", "minLevel": 3, "maxLevel": 5, "weight": 25 },
+        { "species": "Luvdisc", "minLevel": 3, "maxLevel": 5, "weight": 15 },
+        { "species": "Finneon", "minLevel": 4, "maxLevel": 5, "weight": 5 }
+      ],
+      "density": 1, "cap": 4
     }
   ],
   "solids": [

@@ -256,6 +256,12 @@ public sealed class OpenZoneFile
     /// deep enough to be swum, <c>minY</c> and <c>maxY</c> then the surface's; left out, they walk on dry ground.
     /// </summary>
     public bool Water { get; set; }
+
+    /// <summary>
+    /// What bites a rod cast into a zone of the water (rulings, "Fishing in the open maps"): the Super Rod hooks every row,
+    /// the Good Rod the commoner ones, the Old Rod the commonest. Left out, nothing bites.
+    /// </summary>
+    public List<OpenSlotFile>? Fishing { get; set; }
 }
 
 /// <summary>A row of a zone's table.</summary>
@@ -363,7 +369,8 @@ public static class OpenPlaceFiles
             map.Add(new OpenDoor(d.Name, key, ShapeOf(d.Box, d.Cylinder), d.Room, d.At[0], d.At[1], d.Facing, d.Out, d.OpenedBy));
         foreach (var z in place.Zones)
             map.Add(new OpenZone(z.Name, key, z.Polygon.Select(Ground).ToList(), OpenPos.Millimetres(z.MinY), OpenPos.Millimetres(z.MaxY),
-                z.Slots.Select(SlotOf).ToList(), z.Density, z.Cap) { Rustle = z.Rustle?.Select(SlotOf).ToList() ?? (IReadOnlyList<OpenSlot>)Array.Empty<OpenSlot>(), OpenedBy = z.OpenedBy, Water = z.Water });
+                z.Slots.Select(SlotOf).ToList(), z.Density, z.Cap) { Rustle = z.Rustle?.Select(SlotOf).ToList() ?? (IReadOnlyList<OpenSlot>)Array.Empty<OpenSlot>(), OpenedBy = z.OpenedBy, Water = z.Water,
+                    Fishing = z.Fishing?.Select(SlotOf).ToList() ?? (IReadOnlyList<OpenSlot>)Array.Empty<OpenSlot>() });
         foreach (var w in place.Water) map.Add(OpenWaterBox.Metres(w.Name, w.Min[0], w.Min[1], w.Max[0], w.Max[1], w.Level));
         foreach (var s in place.Solids)
         {
@@ -518,7 +525,10 @@ public static class OpenPlaceFiles
             if (z.Cap < 1) Fail(file, $"$.zones[{i}].cap", "is one or more");
             if (z.Density < 1) Fail(file, $"$.zones[{i}].density", "is one or more");
             var rows = z.Slots.Select((slot, n) => (slot, path: $"$.zones[{i}].slots[{n}]"))
-                .Concat((z.Rustle ?? new()).Select((slot, n) => (slot, path: $"$.zones[{i}].rustle[{n}]")));
+                .Concat((z.Rustle ?? new()).Select((slot, n) => (slot, path: $"$.zones[{i}].rustle[{n}]")))
+                .Concat((z.Fishing ?? new()).Select((slot, n) => (slot, path: $"$.zones[{i}].fishing[{n}]")));
+            if (z.Fishing != null && !z.Water) Fail(file, $"$.zones[{i}].fishing", "only a zone of the water is fished");
+            if (z.Fishing is { Count: 0 }) Fail(file, $"$.zones[{i}].fishing", "a water's fishing has a row of its table or more, or is left out");
             if (z.Water && z.Rustle != null) Fail(file, $"$.zones[{i}].rustle", "a zone of the water has no grass to rustle");
             if (z.Rustle is { Count: 0 }) Fail(file, $"$.zones[{i}].rustle", "a zone's rustling grass has a row of its table or more, or is left out");
             foreach (var (slot, path) in rows)

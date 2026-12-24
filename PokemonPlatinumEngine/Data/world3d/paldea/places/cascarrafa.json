@@ -38,9 +38,29 @@
     { "name": "the house under the hills", "min": [-506, 11, -690], "max": [-494, 16.5, -678], "building": { "kind": "house", "town": "paldea", "storeys": 1 } },
     { "name": "the tower by the falls", "min": [-428, 11, -736], "max": [-412, 22, -720], "building": { "kind": "apartments", "town": "paldea", "storeys": 3 } }
   ],
+  "zones": [
+    // (plan 32 · OW7's water zones; the rod's table ours, since Scarlet and Violet have no fishing) The city's great basin
+    {
+      "name": "cascarrafa_basin",
+      "water": true,
+      "polygon": [[-400, -724], [-380, -724], [-380, -706], [-400, -706]],
+      "minY": 10.7, "maxY": 11.7,
+      "slots": [
+        { "species": "Psyduck", "minLevel": 20, "maxLevel": 23, "weight": 40 },
+        { "species": "Magikarp", "minLevel": 18, "maxLevel": 19, "weight": 30 },
+        { "species": "Buizel", "minLevel": 20, "maxLevel": 23, "weight": 30 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 18, "maxLevel": 19, "weight": 80 },
+        { "species": "Barboach", "minLevel": 20, "maxLevel": 23, "weight": 15 },
+        { "species": "Luvdisc", "minLevel": 20, "maxLevel": 23, "weight": 5 }
+      ],
+      "density": 5, "cap": 1
+    }
+  ],
   "people": [
     {
-      "name": "cascarrafa_fisherman", "at": [-382, 12.0, -698], "yaw": 0, "look": "fisherman", "displayName": "Fisherman",
+      "name": "cascarrafa_fisherman", "at": [-382, 12.0, -698], "yaw": 0, "look": "fisherman", "displayName": "Fisherman", "script": "RodFisher",
       "lines": ["The falls never stop. The water comes all the way down from the snow in the north, cold enough to wake you up."]
     },
     {

@@ -93,8 +93,15 @@ public partial class GameEngine
             flow.CatchStreak.BreakChain();
             return 0;
         }
-        int before = flow.CatchStreak.ChainFor(hooked.SpeciesName, flow.Map.Name, flow.Player.GridX, flow.Player.GridY);
-        flow.CatchStreak.Hooked(hooked.SpeciesName, flow.Map.Name, flow.Player.GridX, flow.Player.GridY);
+        // (in an open map the spot is the two metres square the player casts from)
+        var (map, x, y) = flow.Open is { } open
+            ? (open.Map.Name, OpenSpotOf(open.Player.Pos.X), OpenSpotOf(open.Player.Pos.Z))
+            : (flow.Map.Name, flow.Player.GridX, flow.Player.GridY);
+        int before = flow.CatchStreak.ChainFor(hooked.SpeciesName, map, x, y);
+        flow.CatchStreak.Hooked(hooked.SpeciesName, map, x, y);
         return CatchStreak.HookRolls(before);
     }
+
+    /// <summary>The spot of a chain of hooks along an axis of an open map, from a place in millimetres: squares of two metres.</summary>
+    private static int OpenSpotOf(int millimetres) => (int)System.Math.Floor(millimetres / (2.0 * OpenWorld.OpenPos.PerMetre));
 }

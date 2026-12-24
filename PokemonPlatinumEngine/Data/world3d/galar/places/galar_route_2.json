@@ -51,6 +51,26 @@
         { "species": "Hoothoot", "minLevel": 4, "maxLevel": 6, "weight": 10, "time": "Night" }
       ],
       "density": 3, "cap": 4
+    },
+    // (plan 32 · OW7's water zones; a rod's table after Sword and Shield's for the place) The lake at the professor's door
+    {
+      "name": "route2_lake",
+      "water": true,
+      "polygon": [[18, -264], [52, -264], [52, -234], [18, -234]],
+      "minY": 1, "maxY": 2.2,
+      "slots": [
+        { "species": "Magikarp", "minLevel": 5, "maxLevel": 7, "weight": 30 },
+        { "species": "Arrokuda", "minLevel": 5, "maxLevel": 7, "weight": 30 },
+        { "species": "Chewtle", "minLevel": 5, "maxLevel": 7, "weight": 20 },
+        { "species": "Wingull", "minLevel": 5, "maxLevel": 7, "weight": 15 }
+      ],
+      "fishing": [
+        { "species": "Magikarp", "minLevel": 4, "maxLevel": 6, "weight": 74 },
+        { "species": "Chewtle", "minLevel": 4, "maxLevel": 6, "weight": 20 },
+        { "species": "Arrokuda", "minLevel": 4, "maxLevel": 6, "weight": 5 },
+        { "species": "Feebas", "minLevel": 6, "maxLevel": 7, "weight": 1 }
+      ],
+      "density": 4, "cap": 3
     }
   ],
   "solids": [

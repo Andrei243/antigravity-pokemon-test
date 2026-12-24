@@ -65,6 +65,12 @@
         { "species": "Cormoran", "minLevel": 14, "maxLevel": 16, "weight": 5, "time": "Day" },
         { "species": "Brotacel", "minLevel": 12, "maxLevel": 15, "weight": 15, "time": "Night" }
       ],
+      "fishing": [
+        { "species": "Somnel", "minLevel": 12, "maxLevel": 15, "weight": 40 },
+        { "species": "Stiucuta", "minLevel": 12, "maxLevel": 15, "weight": 30 },
+        { "species": "Morunel", "minLevel": 12, "maxLevel": 15, "weight": 22 },
+        { "species": "Serpel", "minLevel": 12, "maxLevel": 15, "weight": 8 }
+      ],
       "density": 2, "cap": 6
     }
   ],
@@ -78,7 +84,7 @@
       "script": "BunicaVeta"
     },
     {
-      "name": "delta_fisher", "at": [1360, 1.2, 552], "yaw": 0, "look": "fisherman", "displayName": "Fisherman",
+      "name": "delta_fisher", "at": [1360, 1.2, 552], "yaw": 0, "look": "fisherman", "displayName": "Fisherman", "script": "RodFisher",
       "lines": ["The pelicans come in off the sea at dusk and the whole island goes white. Pavel counts them from the gym's roof."]
     },
     {
