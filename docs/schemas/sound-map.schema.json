@@ -36,6 +36,21 @@
           "null"
         ]
       }
+    },
+    "battleSongs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
     }
   },
   "additionalProperties": false

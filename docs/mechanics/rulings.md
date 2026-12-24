@@ -13521,7 +13521,8 @@ ecipes.json's sandwiches, a second section of the camp's one table
   own type). Classes `Elite Four` and `Champion`.
 - **Looks** `rika`, `poppy`, `hassel` and `geeta` of `characters.json` (ours); Larry and Nemona keep theirs. **Songs**: none
   new; the rooms play `paldea/gym`, and the battles fall back through the music director's roles (the Elite Four's and the
-  Champion's battle songs to the gym leader's) until Paldea has League songs.
+  Champion's battle songs to the gym leader's) until Paldea has League songs (it has since 2026-12-24: "Paldea's techno
+battles", below).
 - **Objective** 835 `paldeaLeague`, English and Romanian, done by `PaldeaHallOfFame`.
 - **Paldea has no departure of its own**: it is the chain's last region with maps (`RegionDatabase.LinkFrom` has no link
   from it until plan 46's Carpathia joins the chain), so no attendant stands anywhere in Paldea after its Hall of Fame.
@@ -15044,3 +15045,34 @@ original's fishing task: the wait, the "!" and the rod's moment to press in, the
   (`common.RodFisher`: Plaureni's in Carpathia, Hulbury's in Galar, Cascarrafa's in Paldea): the Old Rod at once, the Good
   Rod from three of the region's badges, the Super Rod from six, none to who already holds a better one.
 - **The Pokédex's area page** lists each species by the rods that hook it.
+
+## Paldea's techno battles (2026-12-24)
+
+Decided on the user's word of 2026-12-24: Paldea's important battles (Kitakami's and the Terarium's included) are techno,
+**each with a song of its own**, and the two drafts the user liked are kept and heard too. A fighter's rematches play the
+fighter's song. The files are `Data/music/paldea/<name>.mml`; until one is written its battle plays the take named here:
+
+| Battle | Song | Until it is there |
+|---|---|---|
+| Team Star's Giacomo, Mela, Atticus, Ortega, Eri | `star_giacomo`, `star_mela`, `star_atticus`, `star_ortega`, `star_eri` | `battle_star_rave` |
+| Rika, Poppy, Larry of the Elite Four, Hassel | `elite_rika`, `elite_poppy`, `elite_larry`, `elite_hassel` | `battle_star_rave` |
+| Geeta | `champion_geeta` | `battle_zero_hour` |
+| Nemona ending the assessment | `final_nemona` | `battle_zero_hour` |
+| The professor's machine, both fights | `climax_sada`, `climax_turo` | `battle_zero_hour` |
+| The BB League's Crispin, Amarys, Lacey, Drayton | `bb_crispin`, `bb_amarys`, `bb_lacey`, `bb_drayton` | `battle_star_rave` |
+| Kieran for the BB League's title | `bb_kieran` | `battle_zero_hour` |
+| Kieran with Terapagos in his ball | `climax_terapagos` | `battle_zero_hour` |
+
+- **The two takes' own battles** are Kieran's in Kitakami: `battle_zero_hour` (hard acid techno, dark) at the Loyal
+  Three's stones, when he has been lied to, and `battle_star_rave` (rave breakbeat, a tune to sing) at the ogre's den.
+- **The rival's theme** (`paldea/battle_rival`), which nothing had played: Nemona's first battle on the terrace and Arven's
+  at the lighthouse.
+- **What stays**: the Gym Leaders, everyone else of the region, the wild Pokémon, the Titans among them, and the
+  legendaries, each of which has a theme of its own (Terapagos's plays in the raid of the four). Lacey's first battle, in
+  the academy's hall, is a student's. Penny has no battle in the game. The songs of victory stay the class's. The
+  Champion's theme Paldea had (`paldea/battle_champion`) stays the region's for a Champion with no song of their own, and
+  today nobody there is one.
+- **How**: by the trainer's id, in the sound map's `battleSongs` (a list, the first song there is), since Kieran, Nemona,
+  Arven and the professor share their classes with others. The songs are the region's own folder's, so the same trainer
+  met in another region brings what their class brings there, and no other region changes. The song is the same when a
+  lost battle is tried again, a battle put down is taken up, or a recording is watched.

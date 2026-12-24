@@ -657,7 +657,7 @@ public partial class GameEngine
         trainer = trainers[0];
 
         eyeThemePlaying = false;
-        AudioManager.PlayMusic(MusicDirector.BattleRole(trainers.Select(t => t.TrainerClass)), immediate: true);
+        AudioManager.PlayBattleMusic(trainers);
         var shown = PrepareModels(trainers.SelectMany(t => t.Party.Members).Concat(partner?.Party.Members ?? Enumerable.Empty<Pokemon>()));
         bool two = trainer.DoubleBattle || trainers.Count > 1 || partner != null;
         // A trainer of a later game's format alone against the player asks for it (plan 14 · B6: a triple), which the

@@ -81,7 +81,7 @@ public partial class GameEngine
 
         eyeThemePlaying = false;
         if (film?.Song is { } song) AudioManager.PlayMusic(song, immediate: true);
-        else if (setup.Trainers.Count > 0) AudioManager.PlayMusic(MusicDirector.BattleRole(setup.Trainers.Select(t => t.TrainerClass)), immediate: true);
+        else if (setup.Trainers.Count > 0) AudioManager.PlayBattleMusic(setup.Trainers);
         else if (setup.WildPokemon.Count > 0) AudioManager.PlayWildBattleMusic(setup.WildPokemon[0].Species);
 
         StartTransition(GameState.Battle, () =>

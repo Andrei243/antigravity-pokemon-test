@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace PokemonPlatinumEngine.Data;
 
@@ -24,6 +25,14 @@ public sealed class SoundMapFile
     /// own); a region without the file plays the eye theme.
     /// </summary>
     public Dictionary<string, string> EyeSongs { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// A trainer's id, or a stem ending in <c>*</c> → the files of a region's own folder that are their battle's song
+    /// (<c>star_mela</c>, then <c>battle_star_rave</c>), the first there is played in that region in place of the
+    /// class's battle theme (2026-12-24: Paldea's great battles, whose fighters share their classes with others). A
+    /// region with none of the files plays the class's theme.
+    /// </summary>
+    public Dictionary<string, List<string>> BattleSongs { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 }
 
 public static class SoundMap
@@ -38,11 +47,22 @@ public static class SoundMap
             Comment = read.Comment,
             EyeThemes = new Dictionary<string, string>(read.EyeThemes, StringComparer.OrdinalIgnoreCase),
             BattleThemes = new Dictionary<string, string>(read.BattleThemes, StringComparer.OrdinalIgnoreCase),
-            EyeSongs = new Dictionary<string, string>(read.EyeSongs, StringComparer.OrdinalIgnoreCase)
+            EyeSongs = new Dictionary<string, string>(read.EyeSongs, StringComparer.OrdinalIgnoreCase),
+            BattleSongs = new Dictionary<string, List<string>>(read.BattleSongs, StringComparer.OrdinalIgnoreCase)
         };
     });
 
     public static IReadOnlyDictionary<string, string> EyeThemes => file.Value.EyeThemes;
     public static IReadOnlyDictionary<string, string> BattleThemes => file.Value.BattleThemes;
     public static IReadOnlyDictionary<string, string> EyeSongs => file.Value.EyeSongs;
+    public static IReadOnlyDictionary<string, List<string>> BattleSongs => file.Value.BattleSongs;
+
+    /// <summary>The battle songs a trainer brings by their id, the first there is to be played: their own entry, or the longest stem their id begins with; empty for none.</summary>
+    public static IReadOnlyList<string> BattleSongsOf(string? trainerId)
+    {
+        if (string.IsNullOrEmpty(trainerId)) return Array.Empty<string>();
+        if (BattleSongs.TryGetValue(trainerId, out var own)) return own;
+        return BattleSongs.Where(s => s.Key.EndsWith('*') && trainerId.StartsWith(s.Key[..^1], StringComparison.OrdinalIgnoreCase))
+            .OrderByDescending(s => s.Key.Length).Select(s => s.Value).FirstOrDefault() ?? (IReadOnlyList<string>)Array.Empty<string>();
+    }
 }
