@@ -4,6 +4,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Houses, shops and halls in Galar, Paldea and Carpathia are real rooms now: you walk through them with the camera behind you, between full walls and under a ceiling. Every region's homes have walls of their own: glazed tiles in Paldea, oak panels and sprigged paper in Galar, whitewash and red cross-stitch in Carpathia.
+- The open regions are livelier: bushes, ferns, mushrooms, fallen logs, reeds and rocks grow where they should, ivy and moss hang down weathered cliffs, Galar's towns are cobbled, and on fine days hot-air balloons drift over the land.
 - Everyone looks and moves better. Hair is cut in real locks, hands have fingers, and clothes are properly made: cuffs, collars, lapels, pockets, belts, pleats, laced trainers. People stand with their weight on one foot, each in their own way (Cyrus with his hands behind his back, Gardenia with hers on her hips), walk and run with knees, heels and shoulders, and trainers wait on guard with a hand ready before they throw.
 - The Pokémon that only this game has, those your team grows into past level 100, have shinies designed for them, each in the family of the shiny it evolves from.
 - The title has new music, two songs of it: a full orchestra for the opening, whose theme arrives as the title lights up, and a calm, snowy song for the menu where you pick your save. Both are in the jukebox from the start.

@@ -25,6 +25,8 @@ internal sealed class OpenChunkMeshes
 
     /// <summary>The grass's tufts on the chunk's finest ground (plan 32 · OW9), none at a thinned level.</summary>
     public IReadOnlyList<OpenTuft> Tufts { get; init; } = Array.Empty<OpenTuft>();
+    /// <summary>The undergrowth on it (<see cref="OpenClutter"/>), none at a thinned level.</summary>
+    public IReadOnlyList<OpenClutterPiece> Clutter { get; init; } = Array.Empty<OpenClutterPiece>();
     public bool HasWater => Water != null;
 
     public void Unload()
@@ -235,6 +237,7 @@ internal sealed class OpenStream
                 X = x, Z = z, Level = level, WaterCells = chunk.Water,
                 EdgeHeights = OpenTerrainMesh.EdgeHeights(chunk, x == bounds.X0, x == bounds.X1, z == bounds.Z0, z == bounds.Z1),
                 Tufts = OpenGrass.Of(chunk),
+                Clutter = OpenClutter.Of(chunk),
                 SurfaceTriangles = surface.Triangles, WaterTriangles = water?.Triangles ?? 0,
                 Min = surface.Min, Max = surface.Max
             };

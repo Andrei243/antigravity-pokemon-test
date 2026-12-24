@@ -74,6 +74,19 @@ internal static class OpenCoverArt
         _ => (Rgb(255, 0, 255), Rgb(255, 0, 255), Rgb(255, 0, 255), Rgb(255, 0, 255))
     };
 
+    /// <summary>
+    /// A region's own stone (style guide, "Open world", "Ground"): Paldea's warm sandstone, Galar's pale limestone; null for
+    /// every other cover and region, whose colours are the table's.
+    /// </summary>
+    public static (Color Base, Color Patch, Color Dark, Color Light)? StoneOf(string region, OpenCover cover) => (region, cover) switch
+    {
+        ("Paldea", OpenCover.Rock) => (Rgb(196, 160, 124), Rgb(212, 178, 140), Rgb(140, 104, 84), Rgb(236, 208, 170)),
+        ("Paldea", OpenCover.RockDark) => (Rgb(158, 122, 98), Rgb(174, 138, 110), Rgb(110, 82, 72), Rgb(204, 168, 134)),
+        ("Galar", OpenCover.Rock) => (Rgb(166, 162, 150), Rgb(184, 180, 166), Rgb(116, 112, 110), Rgb(218, 214, 200)),
+        ("Galar", OpenCover.RockDark) => (Rgb(126, 124, 122), Rgb(142, 140, 134), Rgb(88, 86, 92), Rgb(178, 174, 166)),
+        _ => null
+    };
+
     /// <summary>A whole number's hash, the same on any machine (no floating point).</summary>
     private static uint Hash(int x, int y, int salt)
     {

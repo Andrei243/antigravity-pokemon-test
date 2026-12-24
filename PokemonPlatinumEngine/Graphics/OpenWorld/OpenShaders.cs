@@ -202,6 +202,7 @@ uniform vec3 sunColor;
 uniform vec3 skyAmbient;
 uniform vec3 groundAmbient;
 uniform float worldRamp;
+uniform float setts;
 out vec4 finalColor;
 " + Shared + CascadeFunctions + @"
 // How many metres the sheet covers at each of its three sizes: no two a whole multiple of one another
@@ -222,6 +223,10 @@ vec4 Sheet(vec3 p, vec3 w, float s, vec3 dx, vec3 dy)
 // How many metres a texel of the picture spans on the ground here (main's, worked out before any branch): what the
 // paving's joints fade by, since no slope may be asked inside a branch
 float pavingFootprint = 0.0;
+
+// The noise drawn out down a cliff (main's, for a steep face alone): its crevices, its stains and what grows on it
+vec4 wallNoise = vec4(0.5);
+float relief = 0.0;
 
 // One cover's colour at a point, and how rough it is to the light
 vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out float rough)
@@ -305,8 +310,42 @@ vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out f
         c = mix(c, light, smoothstep(0.90, 1.0, f) * steep * (slot == 11 ? 0.5 : 0.2));
         c = mix(c, dark, smoothstep(0.84, 0.99, fine.a) * smoothstep(0.35, 0.65, mid.g) * 0.34);
         c = mix(c, light, smoothstep(0.76, 0.95, fine.r) * 0.26);
+        if (steep > 0.25 && slot != 11)
+        {
+            // A cliff is weathered from the top down: crevices cut into its beds, warm stains run under them, and moss
+            // hangs from every ledge that holds a little earth
+            float face = smoothstep(0.25, 0.55, steep);
+            float crevice = smoothstep(0.56, 0.80, wallNoise.r);
+            c = mix(c, c * vec3(1.20, 1.02, 0.78), smoothstep(0.42, 0.72, wallNoise.g) * 0.75 * face);
+            c = mix(c, light, smoothstep(0.62, 0.90, 1.0 - wallNoise.r) * 0.38 * face);
+            c = mix(c, dark * 0.62, crevice * 0.72 * face);
+            float green = smoothstep(0.50, 0.68, wallNoise.b * 0.65 + mid.g * 0.35 + 0.16 * smoothstep(0.72, 1.0, f));
+            c = mix(c, mix(coverDark[2], coverPatch[2], fine.a) * (0.72 + 0.4 * fine.r), green * 0.80 * face);
+            relief = (wallNoise.r * 1.5 + (1.0 - f) * 0.35) * face;
+        }
+        if (setts > 0.5 && slot <= 9 && steep < 0.16)
+        {
+            // Galar's level stone is its streets: small setts in courses, each a tone of its own, moss in some joints, and
+            // a band of pale slabs every seven metres both ways
+            float lie = 1.0 - smoothstep(0.08, 0.16, steep);
+            vec2 q = vec2(p.x / 0.46, p.z / 0.30);
+            q.x += 0.5 * mod(floor(q.y), 2.0);
+            vec2 g = fract(q);
+            float tone = Hash(floor(q) + vec2(5.0, 29.0));
+            float sharp = 1.0 - smoothstep(0.015, 0.075, pavingFootprint);
+            vec3 sett = mix(vec3(0.60, 0.56, 0.53), vec3(0.76, 0.71, 0.65), tone * 0.75 + mid.r * 0.25);
+            sett = mix(sett, vec3(0.70, 0.56, 0.48), step(0.86, tone) * 0.7);
+            float edge = min(min(g.x, 1.0 - g.x) * 0.46, min(g.y, 1.0 - g.y) * 0.30);
+            vec3 joint = mix(vec3(0.36, 0.33, 0.33), vec3(0.36, 0.50, 0.30), smoothstep(0.45, 0.62, mid.g));
+            sett = mix(sett, joint, (1.0 - smoothstep(0.012, 0.034, edge)) * 0.85 * sharp);
+            vec2 band = abs(fract(p.xz / 7.0) - 0.5) * 7.0;
+            float slab = smoothstep(3.18, 3.22, max(band.x, band.y));
+            float crack = 1.0 - smoothstep(0.012, 0.03, min(abs(fract((band.x > band.y ? p.z : p.x) / 0.9) - 0.5) * 0.9, abs(max(band.x, band.y) - 3.20)));
+            sett = mix(sett, mix(vec3(0.84, 0.80, 0.72), vec3(0.42, 0.39, 0.37), crack * sharp * 0.8), slab);
+            c = mix(c, slot == 9 ? sett * vec3(0.90, 0.90, 0.97) : sett, lie);
+        }
         c *= 0.86 + 0.28 * macro.r;
-        rough = 1.0;
+        rough = 1.0 + 1.6 * smoothstep(0.25, 0.55, steep);
     }
     else
     {
@@ -341,6 +380,7 @@ void main()
     vec4 mid = Sheet(fragWorld, w, Mid, wdx, wdy);
     vec4 macro = texture(texture0, fragWorld.xz * Macro);
     float steep = 1.0 - w.y;
+    if (steep > 0.25 && !mirrored) wallNoise = Sheet(vec3(fragWorld.x, fragWorld.y * 0.24, fragWorld.z), w, 1.0 / 13.0, vec3(wdx.x, wdx.y * 0.24, wdx.z), vec3(wdy.x, wdy.y * 0.24, wdy.z));
 
     // The corners' covers, those of one cover summed, each pushed by the noise and the greatest winning softly
     ivec3 c = fragSlots;
@@ -361,13 +401,13 @@ void main()
 
     // The grain as the light feels it: the surface's height from the noise, its slope across the picture turned
     // into a lean of the normal (far off the sheet's mip levels flatten it, so the distance is smooth)
-    float h = fine.r * 0.5 + (1.0 - fine.b) * 0.3 + mid.r * 0.2;
+    float h = fine.r * 0.5 + (1.0 - fine.b) * 0.3 + mid.r * 0.2 - relief;
     vec3 sx = dFdx(fragWorld), sy = dFdy(fragWorld);
     vec3 r1 = cross(sy, n), r2 = cross(n, sx);
     float det = dot(sx, r1);
     vec3 lean = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
     vec3 nb = mirrored ? n : normalize(abs(det) * n - lean * (0.09 * rough));
-    albedo *= 1.0 - rough * 0.16 * (0.5 - h);
+    albedo *= 1.0 - min(rough, 1.4) * 0.16 * (0.5 - max(h, -0.6));
 
     float ndl = dot(n, sunDir);
     float shadow = ndl > 0.0 ? CascadeShadow(fragWorld, n) : 0.0;
@@ -814,22 +854,25 @@ void main()
 
     private Core.Season? coversOf;
     private bool coversSet;
+    private string stoneOf = "";
 
     /// <summary>
     /// The covers' colours the ground's program keeps, a season's greens where the map has one (plan 46 · CP16; style
     /// guide, "Seasons in the open world"): handed over only when the season differs from the last handed.
     /// </summary>
-    public void SetCovers(Core.Season? season)
+    public void SetCovers(Core.Season? season, string region = "")
     {
         // (spring is the table's own, as no season is)
         if (OpenSeasonLook.IsOwn(season)) season = null;
-        if (coversSet && coversOf == season) return;
-        var (bases, patches, darks, lights) = OpenGroundArt.Palette(season);
+        if (coversSet && coversOf == season && stoneOf == region) return;
+        var (bases, patches, darks, lights) = OpenGroundArt.Palette(season, region);
         SetColours("coverBase", bases);
         SetColours("coverPatch", patches);
         SetColours("coverDark", darks);
         SetColours("coverLight", lights);
+        Set(Terrain, "setts", region == "Galar" ? 1f : 0f);
         coversOf = season;
+        stoneOf = region;
         coversSet = true;
     }
 

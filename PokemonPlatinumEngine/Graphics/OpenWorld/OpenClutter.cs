@@ -1,0 +1,145 @@
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+using PokemonPlatinumEngine.Core;
+using PokemonPlatinumEngine.OpenWorld;
+
+namespace PokemonPlatinumEngine.Graphics.OpenWorld;
+
+/// <summary>The kinds of undergrowth (style guide, "Open world", "Undergrowth"); a mesh each (<see cref="OpenTreeArt.Clutter"/>).</summary>
+internal enum OpenClutterKind { Bush, FlowerBush, GorseBush, SnowBush, Fern, Stones, SnowStones, Crag, Ivy, Reeds, Mushrooms, Log, Agave, DuneGrass }
+
+/// <summary>A piece of undergrowth on an open map's ground.</summary>
+internal readonly record struct OpenClutterPiece(Vector3 At, OpenClutterKind Kind, float Yaw, float Scale);
+
+/// <summary>
+/// The undergrowth (2026-12-25; style guide, "Open world", "Undergrowth"): what stands between the trees, strewn over a
+/// chunk's finest ground by its cover, its slope and the water beside it, in thickets with open meadow between them.
+/// Crags and ivy stand only on faces nobody walks. Like the tufts it is the picture's alone: walked through, never in
+/// the way, the same on every machine (<see cref="SplitMix.Mix"/> of the chunk and the triangle, never <c>Dice</c>),
+/// worked out on the streamer's worker. GPU-free.
+/// </summary>
+internal static class OpenClutter
+{
+    /// <summary>How far from the eye it is drawn, and over how many of those metres it shrinks to nothing.</summary>
+    public const float Reach = 82f, Fade = 18f;
+
+    public static readonly int Kinds = Enum.GetValues<OpenClutterKind>().Length;
+
+    /// <summary>A thicket's square, in metres: three in ten of them are thick, the rest nearly open.</summary>
+    private const float Thicket = 17f;
+
+    // What a square metre of each cover holds, in a thicket (an open square has a sixth of it)
+    private static readonly (OpenClutterKind Kind, float Density, float Least, float Most)[] grass =
+        { (OpenClutterKind.Bush, 0.020f, 0.8f, 1.5f), (OpenClutterKind.FlowerBush, 0.012f, 0.7f, 1.2f), (OpenClutterKind.GorseBush, 0.008f, 0.8f, 1.4f), (OpenClutterKind.Stones, 0.010f, 0.7f, 1.3f) };
+    private static readonly (OpenClutterKind, float, float, float)[] deep =
+        { (OpenClutterKind.Fern, 0.050f, 0.8f, 1.5f), (OpenClutterKind.Bush, 0.022f, 0.9f, 1.7f), (OpenClutterKind.Mushrooms, 0.012f, 0.8f, 1.6f), (OpenClutterKind.Log, 0.004f, 0.8f, 1.2f), (OpenClutterKind.Stones, 0.008f, 0.8f, 1.5f) };
+    private static readonly (OpenClutterKind, float, float, float)[] highland =
+        { (OpenClutterKind.Stones, 0.026f, 0.8f, 1.9f), (OpenClutterKind.GorseBush, 0.022f, 0.7f, 1.3f), (OpenClutterKind.Bush, 0.006f, 0.6f, 1.0f) };
+    private static readonly (OpenClutterKind, float, float, float)[] sand =
+        { (OpenClutterKind.DuneGrass, 0.030f, 0.8f, 1.6f), (OpenClutterKind.Agave, 0.007f, 0.8f, 1.5f), (OpenClutterKind.Stones, 0.010f, 0.6f, 1.4f) };
+    private static readonly (OpenClutterKind, float, float, float)[] snow =
+        { (OpenClutterKind.SnowBush, 0.014f, 0.7f, 1.4f), (OpenClutterKind.SnowStones, 0.018f, 0.7f, 1.8f) };
+
+    /// <summary>The undergrowth of a chunk at its finest level; none at a thinned one.</summary>
+    public static List<OpenClutterPiece> Of(BakedChunk chunk)
+    {
+        var pieces = new List<OpenClutterPiece>();
+        if (chunk.Level != 0) return pieces;
+        uint seed = SplitMix.Mix(0xbb67ae85u, (uint)chunk.ChunkX, (uint)chunk.ChunkZ);
+        // Which way round the ground's triangles are wound: the first level one says which side is up
+        float wound = 0f;
+        for (int t = 0; t < chunk.GroundTriangles && wound == 0f; t++)
+        {
+            var (a, b, c) = Corners(chunk, t);
+            var n = Vector3.Cross(b - a, c - a);
+            if (MathF.Abs(n.Y) > 0.95f * n.Length() && n.Length() > 1e-4f) wound = MathF.Sign(n.Y);
+        }
+        if (wound == 0f) wound = 1f;
+        for (int t = 0; t < chunk.GroundTriangles; t++)
+        {
+            var cover = chunk.Covers[chunk.Indices[t * 3]];
+            if (OpenCovers.FamilyOf(cover) != OpenCovers.FamilyOf(chunk.Covers[chunk.Indices[t * 3 + 1]]) || OpenCovers.FamilyOf(cover) != OpenCovers.FamilyOf(chunk.Covers[chunk.Indices[t * 3 + 2]])) continue;
+            var (a, b, c) = Corners(chunk, t);
+            var cross = Vector3.Cross(b - a, c - a) * wound;
+            float area = cross.Length() * 0.5f;
+            if (area < 1e-6f) continue;
+            float up = cross.Y / (2f * area);
+            uint h = SplitMix.Mix(seed, (uint)t, 0x51u);
+            float roll = (h & 0xFFFFFF) / (float)0x1000000 / area, share = ((h >> 24) & 0xFF) / 255f;
+            uint g = SplitMix.Mix(seed, (uint)t, 0x52u);
+            float u = (g & 0x3FF) / 1023f, v = ((g >> 10) & 0x3FF) / 1023f, yaw = ((g >> 20) & 0x3FF) / 1023f * MathF.Tau;
+            if (u + v > 1f) { u = 1f - u; v = 1f - v; }
+            var at = a + (b - a) * u + (c - a) * v;
+
+            if (up is < 0.45f and > -0.25f)
+            {
+                // A face: crags standing out of it and ivy hanging down it, neither on rock the mount climbs
+                if (cover is not (OpenCover.Rock or OpenCover.RockDark)) continue;
+                var n = cross / (2f * area);
+                float outward = MathF.Atan2(n.X, n.Z);
+                if (roll < 0.011f) pieces.Add(new OpenClutterPiece(at - n * 0.25f, OpenClutterKind.Crag, yaw, 0.7f + 1.7f * share * share));
+                else if (roll < 0.011f + 0.020f * (Thick(at, 0x77u) ? 1.6f : 0.3f)) pieces.Add(new OpenClutterPiece(at + n * 0.05f, OpenClutterKind.Ivy, outward, 0.9f + 0.9f * share));
+                continue;
+            }
+            if (up < 0.80f) continue;
+            var table = cover switch
+            {
+                OpenCover.Grass or OpenCover.GrassLight => grass,
+                OpenCover.GrassDeep => deep,
+                OpenCover.Highland => highland,
+                OpenCover.Sand => sand,
+                OpenCover.Snow => snow,
+                _ => null
+            };
+            if (table == null) continue;
+            int water = Shore(chunk, at);
+            if (water > 0) continue;                        // under it
+            if (water == 0 && cover is not (OpenCover.Snow or OpenCover.Sand))
+            {
+                if (roll < 0.16f) pieces.Add(new OpenClutterPiece(at - new Vector3(0, 0.05f, 0), OpenClutterKind.Reeds, yaw, 0.7f + 0.6f * share));
+                continue;
+            }
+            float much = Thick(at, 0x33u) ? 1f : 0.16f, sum = 0f;
+            foreach (var (kind, density, least, most) in table)
+            {
+                sum += density * much;
+                if (roll >= sum) continue;
+                pieces.Add(new OpenClutterPiece(at - new Vector3(0, 0.03f, 0), kind, yaw, least + (most - least) * share));
+                break;
+            }
+        }
+        return pieces;
+    }
+
+    /// <summary>How large a piece is drawn at a distance from the eye.</summary>
+    public static float Shown(float distance) => distance >= Reach ? 0f : Math.Clamp((Reach - distance) / Fade, 0f, 1f);
+
+    private static bool Thick(Vector3 at, uint salt) =>
+        (SplitMix.Mix(salt, (uint)(int)MathF.Floor(at.X / Thicket), (uint)(int)MathF.Floor(at.Z / Thicket)) & 0xFF) < 78;
+
+    // 1 under water, 0 on the shore just over it, −1 away from any
+    private static int Shore(BakedChunk chunk, Vector3 at)
+    {
+        float side = OpenMap.ChunkSide / (float)OpenPos.PerMetre, cell = side / BakedChunk.WaterCells;
+        int i = Math.Clamp((int)MathF.Floor((at.X - chunk.ChunkX * side) / cell), 0, BakedChunk.WaterCells - 1), k = Math.Clamp((int)MathF.Floor((at.Z - chunk.ChunkZ * side) / cell), 0, BakedChunk.WaterCells - 1);
+        int found = -1;
+        for (int dk = -1; dk <= 1; dk++)
+            for (int di = -1; di <= 1; di++)
+            {
+                int ci = i + di, ck = k + dk;
+                if (ci < 0 || ck < 0 || ci >= BakedChunk.WaterCells || ck >= BakedChunk.WaterCells) continue;
+                int level = chunk.WaterAt(ci, ck);
+                if (level == BakedChunk.NoWater) continue;
+                float over = at.Y - level / (float)OpenPos.PerMetre;
+                if (over < -0.12f) return 1;
+                if (over < 0.55f) found = 0;
+            }
+        return found;
+    }
+
+    private static (Vector3, Vector3, Vector3) Corners(BakedChunk c, int t) => (Pos(c, c.Indices[t * 3]), Pos(c, c.Indices[t * 3 + 1]), Pos(c, c.Indices[t * 3 + 2]));
+
+    private static Vector3 Pos(BakedChunk c, int v) =>
+        new(c.Positions[v * 3] / (float)OpenPos.PerMetre, c.Positions[v * 3 + 1] / (float)OpenPos.PerMetre, c.Positions[v * 3 + 2] / (float)OpenPos.PerMetre);
+}

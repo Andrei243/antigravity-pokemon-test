@@ -119,7 +119,7 @@ internal static class OpenGroundArt
     /// list: each cover's base, its patches', and its marks' dark and light (the style guide's table), the green covers'
     /// a season's where the map has one (<see cref="OpenSeasonLook"/>).
     /// </summary>
-    public static (float[] Base, float[] Patch, float[] Dark, float[] Light) Palette(Core.Season? season = null)
+    public static (float[] Base, float[] Patch, float[] Dark, float[] Light) Palette(Core.Season? season = null, string region = "")
     {
         // A season's greens (plan 46 · CP16); none, or spring, is the table's own
         var look = OpenSeasonLook.For(season);
@@ -127,7 +127,8 @@ internal static class OpenGroundArt
         var lists = (Base: new float[n * 3], Patch: new float[n * 3], Dark: new float[n * 3], Light: new float[n * 3]);
         for (int i = 0; i < n; i++)
         {
-            var (b, p, d, l) = look.ColoursOf(i < OpenCoverArt.Order.Length ? OpenCoverArt.Order[i] : OpenCover.Grass);
+            var cover = i < OpenCoverArt.Order.Length ? OpenCoverArt.Order[i] : OpenCover.Grass;
+            var (b, p, d, l) = OpenCoverArt.StoneOf(region, cover) ?? look.ColoursOf(cover);
             Put(lists.Base, i, b);
             Put(lists.Patch, i, p);
             Put(lists.Dark, i, d);

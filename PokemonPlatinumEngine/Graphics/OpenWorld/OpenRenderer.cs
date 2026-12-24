@@ -151,7 +151,7 @@ internal sealed class OpenRenderer
     {
         EnsureResources(scene.Season);
         // The covers' greens of the season (plan 46 · CP16), handed over only when it changes
-        shaders.SetCovers(scene.Season);
+        shaders.SetCovers(scene.Season, scene.Map.Region);
         // 1920×1080 on every preset; dynamic resolution steps under it, never over (plan 16 · T23)
         // (By the target's height in 16:9's width, so a wider canvas keeps its texels: the same number on 16:9)
         Step = StepFor((int)(context.Target.Texture.Height * 16L / 9)) * context.ResolutionStep;
@@ -183,6 +183,7 @@ internal sealed class OpenRenderer
         buildings.Use(scene.Map, context, shaders);
         buildings.Eye = scene.Eye;
         foliage.Prepare(scene.Eye, scene.Feet, stream.Ready);
+        foliage.Fly(scene.Eye, scene.Feet.Y, scene.Time, scene.Hour is > 6.5f and < 18.5f && (scene.Weather is FieldWeather.Clear or FieldWeather.Cloudy) && scene.Mood == null && scene.CaveShare < 0.01f && scene.Map.Name != "Terarium");
         var figures = scene.Figures ?? Array.Empty<OpenFigure>();
         figureDraw.SetEye(scene.Eye);
         figureDraw.Prepare(context, shaders, figures, scene.Eye, scene.Time);

@@ -12,7 +12,7 @@ namespace PokemonPlatinumEngine.Graphics.OpenWorld;
 /// broad leaves, a bough of needles and the bark. Every number of a shape comes from <see cref="Rand"/> of its variant,
 /// so a shape is the same on any machine. GPU-free.
 /// </summary>
-internal static class OpenTreeArt
+internal static partial class OpenTreeArt
 {
     /// <summary>The sheet's side in texels: four quarters (the leaves' spray, the needles' bough, the bark, plain white).</summary>
     public const int Sheet = 512;

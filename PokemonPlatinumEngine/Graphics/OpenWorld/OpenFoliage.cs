@@ -34,6 +34,10 @@ internal sealed class OpenFoliage
     private readonly Mesh[] trees = new Mesh[Rows];
     private readonly int[] treeTriangles = new int[Rows];
     private readonly Mesh[] tufts = new Mesh[OpenGrass.Looks];
+    private readonly Mesh[] clutter = new Mesh[OpenClutter.Kinds];
+    private readonly List<(float D, Matrix4x4 M)>[] strewn = new List<(float, Matrix4x4)>[OpenClutter.Kinds];
+    private readonly Mesh[] balloons = new Mesh[OpenTreeArt.Balloons];
+    private readonly List<Matrix4x4>[] aloft = { new(), new(), new(), new() };
     private Material instanced, instancedDepth, impostor, leaves, leavesDepth;
     private Texture2D sheet;
     private Texture2D atlas;
@@ -58,6 +62,7 @@ internal sealed class OpenFoliage
     public int NearTreeTriangles { get; private set; }
     public int FarTrees { get; private set; }
     public int Tufts { get; private set; }
+    public int Clutter { get; private set; }
     public int MapTrees => placed.Count;
 
     /// <summary>The impostors' atlas as baked, for the harness to write out and look at.</summary>
@@ -67,6 +72,7 @@ internal sealed class OpenFoliage
     {
         for (int i = 0; i < Rows; i++) near[i] = new();
         for (int i = 0; i < OpenGrass.Looks; i++) grass[i] = new();
+        for (int i = 0; i < OpenClutter.Kinds; i++) strewn[i] = new();
     }
 
     // The season the trees' and tufts' meshes and the impostors were made for (plan 46 · CP16): null, the open world's own
@@ -86,6 +92,8 @@ internal sealed class OpenFoliage
         {
             foreach (var m in trees) Gpu.Unload(m);
             foreach (var m in tufts) Gpu.Unload(m);
+            foreach (var m in clutter) Gpu.Unload(m);
+            foreach (var m in balloons) Gpu.Unload(m);
             season = wanted;
             MakeMeshes();
             if (baked)
@@ -128,6 +136,8 @@ internal sealed class OpenFoliage
             OpenTreeArt.Tuft(b, 11 + v * 7, root, tip, flower: look.Flowers ? v / OpenGrass.Variants - 1 : -1);
             tufts[v] = b.Upload("opentree");
         }
+        for (int k = 0; k < OpenTreeArt.Balloons; k++) balloons[k] = OpenTreeArt.Balloon(k).Upload("opentree");
+        for (int k = 0; k < OpenClutter.Kinds; k++) clutter[k] = OpenTreeArt.Clutter((OpenClutterKind)k, look).Upload("opentree");
     }
 
     /// <summary>A tree's shape of a row: the soft pine's or round tree's of the row's seed, standing at the origin, in a season's look.</summary>
@@ -279,8 +289,22 @@ internal sealed class OpenFoliage
         }
         foreach (var list in near) list.Sort((a, b) => a.D.CompareTo(b.D));
         Tufts = 0;
+        Clutter = 0;
+        foreach (var list in strewn) list.Clear();
         foreach (var chunk in chunks)
         {
+            if (chunk.Level == 0 && chunk.Clutter.Count > 0)
+            {
+                float ex = Math.Clamp(eye.X, chunk.Min.X, chunk.Max.X), ez = Math.Clamp(eye.Z, chunk.Min.Z, chunk.Max.Z);
+                if (Vector2.Distance(new Vector2(ex, ez), new Vector2(eye.X, eye.Z)) < OpenClutter.Reach)
+                    foreach (var p in chunk.Clutter)
+                    {
+                        float d = Vector2.Distance(new Vector2(p.At.X, p.At.Z), new Vector2(eye.X, eye.Z)), shown = OpenClutter.Shown(d);
+                        if (shown <= 0.05f) continue;
+                        strewn[(int)p.Kind].Add((d, Matrix4x4.CreateScale(p.Scale * shown) * Matrix4x4.CreateRotationY(p.Yaw) * Matrix4x4.CreateTranslation(p.At)));
+                        Clutter++;
+                    }
+            }
             if (chunk.Level != 0 || chunk.Tufts.Count == 0) continue;
             float cx = Math.Clamp(feet.X, chunk.Min.X, chunk.Max.X), cz = Math.Clamp(feet.Z, chunk.Min.Z, chunk.Max.Z);
             if (Vector2.Distance(new Vector2(cx, cz), new Vector2(feet.X, feet.Z)) >= OpenGrass.Reach) continue;
@@ -294,6 +318,36 @@ internal sealed class OpenFoliage
             }
         }
     }
+
+    /// <summary>How wide a square of the sky one balloon has to itself, how far off they are seen, and the wind they ride (metres, and metres a second).</summary>
+    public const float BalloonSquare = 210f, BalloonReach = 620f, BalloonWind = 1.6f;
+
+    /// <summary>
+    /// The balloons over the land by day in fair weather (style guide, "Open world", "Balloons"): three squares of the sky
+    /// in five have one, drifting with the wind and rising and sinking a little, a pure function of the time and the place.
+    /// </summary>
+    public void Fly(Vector3 eye, float ground, double time, bool fair)
+    {
+        foreach (var list in aloft) list.Clear();
+        if (!fair) return;
+        double drift = time * BalloonWind;
+        int across = (int)MathF.Ceiling(BalloonReach / BalloonSquare);
+        int cx = (int)Math.Floor((eye.X - drift) / BalloonSquare), cz = (int)MathF.Floor(eye.Z / BalloonSquare);
+        for (int z = cz - across; z <= cz + across; z++)
+            for (int x = cx - across; x <= cx + across; x++)
+            {
+                uint h = Core.SplitMix.Mix(0x510e527fu, (uint)x, (uint)z);
+                if (h % 5 >= 3) continue;
+                float fx = ((h >> 4) & 0xFF) / 255f, fz = ((h >> 12) & 0xFF) / 255f, fy = ((h >> 20) & 0xFF) / 255f;
+                var at = new Vector3((float)((x + 0.15 + 0.7 * fx) * BalloonSquare + drift), 0f, (z + 0.15f + 0.7f * fz) * BalloonSquare);
+                float d = Vector2.Distance(new Vector2(at.X, at.Z), new Vector2(eye.X, eye.Z));
+                if (d > BalloonReach || d < 45f) continue;
+                at.Y = ground + 44f + 46f * fy + 3f * (float)Math.Sin(time * 0.21 + fx * 6.28);
+                aloft[(int)(h >> 28) % OpenTreeArt.Balloons].Add(Matrix4x4.CreateScale(1.45f * MathF.Min(1f, (BalloonReach - d) / 90f)) * Matrix4x4.CreateRotationY(fx * 6.28f + (float)(time * 0.03)) * Matrix4x4.CreateTranslation(at));
+            }
+    }
+
+    private static readonly OpenClutterKind[] shading = { OpenClutterKind.Bush, OpenClutterKind.FlowerBush, OpenClutterKind.GorseBush, OpenClutterKind.SnowBush, OpenClutterKind.Crag, OpenClutterKind.Log, OpenClutterKind.Agave };
 
     /// <summary>The near trees into a shadow map, those whose box <paramref name="casts"/> says can cast into it.</summary>
     public int DrawDepth(Func<Vector3, Vector3, bool> casts)
@@ -313,6 +367,16 @@ internal sealed class OpenFoliage
             Raylib.DrawMeshInstanced(trees[row], leavesDepth, buffer, n);
             triangles += n * treeTriangles[row];
         }
+        // The undergrowth near the eye throws its shade too, but for what is small or hangs on a face
+        foreach (var kind in shading)
+        {
+            int n = 0;
+            foreach (var (d, m) in strewn[(int)kind])
+                if (d < 34f && casts(m.Translation - new Vector3(1.5f), m.Translation + new Vector3(1.5f))) Put(ref n, m);
+            if (n == 0) continue;
+            Raylib.DrawMeshInstanced(clutter[(int)kind], leavesDepth, buffer, n);
+            triangles += n * clutter[(int)kind].TriangleCount;
+        }
         Rlgl.EnableBackfaceCulling();
         return triangles;
     }
@@ -329,6 +393,22 @@ internal sealed class OpenFoliage
             if (n == 0) continue;
             Raylib.DrawMeshInstanced(trees[row], leaves, buffer, n);
             FrameProfiler.Count(n * treeTriangles[row]);
+        }
+        for (int k = 0; k < aloft.Length; k++)
+        {
+            int n = 0;
+            foreach (var m in aloft[k]) Put(ref n, m);
+            if (n == 0) continue;
+            Raylib.DrawMeshInstanced(balloons[k], leaves, buffer, n);
+            FrameProfiler.Count(n * balloons[k].TriangleCount);
+        }
+        for (int k = 0; k < OpenClutter.Kinds; k++)
+        {
+            int n = 0;
+            foreach (var (_, m) in strewn[k]) Put(ref n, m);
+            if (n == 0) continue;
+            Raylib.DrawMeshInstanced(clutter[k], leaves, buffer, n);
+            FrameProfiler.Count(n * clutter[k].TriangleCount);
         }
         for (int v = 0; v < OpenGrass.Looks; v++)
         {
@@ -383,6 +463,8 @@ internal sealed class OpenFoliage
         {
             foreach (var m in trees) Gpu.Unload(m);
             foreach (var m in tufts) Gpu.Unload(m);
+            foreach (var m in clutter) Gpu.Unload(m);
+            foreach (var m in balloons) Gpu.Unload(m);
             Raylib.MemFree(instanced.Maps);
             Raylib.MemFree(instancedDepth.Maps);
             Raylib.MemFree(leaves.Maps);
