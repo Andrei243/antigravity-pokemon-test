@@ -1,152 +1,62 @@
-# Vigoroth sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), grown from
-# Slakoth's script (slakoth.py, imported as sibling("slakoth")): the same hull claws two to a hand, the same flat tufts
-# of fur, the eye set in a brown mask, the fur painted crisp by place.
+# Vigoroth (No. 288) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/vigoroth.py -- <the export's Vigoroth.glb> <out.glb>
-#
-# The design, from the references: a white ape, hunched, its big round head (as wide as its chest) sunk onto the body
-# with no neck; a red flame-shaped tuft standing up and forward from the brow; a brown mask round both eyes, joined
-# over a round red nose; round white eyes with small black pupils, wild; a great open mouth under the nose, brown lips,
-# pink inside, two white fangs hanging from the upper jaw; spiky fur at the cheeks and a white ruff on the chest; a
-# brown patch on each flank; long thick arms (carried forward and down here, where the art flings one up), each hand
-# with a round pink pad on the palm and two long dark-grey claws; short thick legs, broad feet with two dark-grey
-# claws; a white tufted tail behind.
+# From its two pictures: a sloth that cannot sit still. Bent low and roaring with one long arm to the sky and the other to
+# the ground, a red flame of a crest over ringed eyes, a brown rim to a mouth all teeth. In the picture's pixels (560)
+# on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, unit, boxy, eye_look, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-s_ = sibling("slakoth")
-hit, claw, poly_mask, round_about, mirrored, tuft = s_.hit, s_.claw, s_.poly_mask, s_.round_about, s_.mirrored, s_.tuft
-
-WHITE_FUR, MASK, RED, PINK, PAD = "#EEEDEA", "#8C6248", "#E03A48", "#E58A98", "#EE5868"
-CLAW, INK, FANG = "#56545C", s_.INK, "#FFFFFF"
-WHITE = np.array([1.0, 1.0, 1.0])
-
-H = np.array([0.0, -0.065, 0.565])           # the head's middle (its bone is at 0, -0.02, 0.48)
-HR = np.array([0.135, 0.122, 0.118])
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+FUR, FURLT, FURDK, RED, REDDK, BROWN, MOUTH, TONGUE, CLAW, WHITE, INK = "#ECEAE6", "#FFFFFF", "#AEAAB0", "#E03E54", "#9E2438", "#8E6A4C", "#7C2434", "#E67C88", "#4A484E", "#FCFCFA", "#17131A"
+B = L_.Short(270, 548, 0.00178, 0.9); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def dark_claws(k, name, tip, d, bone, length=0.06, width=0.016, spread=0.02):
-    """Two long dark claws out of a hand or foot along d."""
-    d = unit(*d)
-    a = np.cross(d, (0, 0, 1.0))
-    if np.linalg.norm(a) < 1e-3:
-        a = np.array([1.0, 0, 0])
-    a /= np.linalg.norm(a)
-    for i, o in enumerate((-1, 1)):
-        claw(k, f"{name}{i}", np.array(tip) + a * o * spread, d + a * o * 0.1, length, width, bone, CLAW)
+def shag(J, n, c, d, r, count, size, bone, colour, up=None, lift=0.35, flat=1.0, seed=0):
+    """A ring of pointed tufts round c, lying along d (a direction) with their tips outward by lift."""
+    d = unit(*d); s = unit(*np.cross(d, (0.3, 0.1, 1.0) if abs(d[2]) < 0.9 else (1.0, 0.2, 0.0))); t = np.cross(d, s); c = np.array(c); rs = np.random.RandomState(seed)
+    for i in range(count):
+        a = i * 2 * math.pi / count + 0.2 * rs.rand(); v = s * math.cos(a) + t * math.sin(a) * flat; w = size * (0.85 + 0.35 * rs.rand()); J(f"{n}{i}", tube([c + v * r * 0.75 - d * w * 0.5, c + v * r * (0.98 + lift * 0.25) + d * w * 0.25, c + v * r * (1 + lift * 0.6) + d * w], [w * 0.42, w * 0.32, 0.0014], seg=12, per=6), bone, colour, "fur")
 
 
 def vigoroth(src, out):
-    k = Kit(src, coat="fur")
-
-    # The torso: a round heavy pear, the belly low; hips fused over the thighs
-    def pear(V):
-        V = V.copy()
-        s = 1 + 0.08 * np.clip(-V[:, 2], 0, 1) - 0.06 * np.clip(V[:, 2], 0, 1)
-        V[:, 0] *= s; V[:, 1] *= s
-        return V
-    B = np.array([0.0, 0.01, 0.345])
-    k.add("torso", ell(B, (0.152, 0.128, 0.17), deform=pear), WHITE_FUR, "body")
-    k.add("chest", ell((0, -0.03, 0.45), (0.155, 0.115, 0.1)), WHITE_FUR, "body")
-
-    # The big round head sunk forward onto the chest
-    def head_shape(V):
-        V = boxy(2.2)(V)
-        V[:, 0] *= 1 + 0.05 * np.clip(-V[:, 2], 0, 1)
-        return V
-    HEAD = ell(H, HR, deform=head_shape)
-    k.add("head", HEAD, WHITE_FUR, "head")
-
-    # Spiky fur at the cheeks, and the ruff on the chest
-    for side in (1, -1):
-        for i, (dz, ang) in enumerate([(0.03, 20), (-0.03, -10)]):
-            root = H + np.array([side * HR[0] * 0.86, 0.01, dz])
-            tuft(k, f"cheek{i}{'R' if side > 0 else 'L'}", root,
-                 (side * 0.9, 0.2, math.sin(math.radians(ang))), 0.05, 0.022, 0.026, "head", WHITE_FUR)
-    for i, x in enumerate((-0.07, -0.025, 0.025, 0.07)):
-        root = np.array([x, -0.135, 0.42 - 0.012 * (i % 2)])
-        tuft(k, f"ruff{i}", root, (x * 2.5, -0.55, -0.85), 0.055, 0.022, 0.026, "body", WHITE_FUR)
-
-    # The red flame of a tuft, up and forward from the brow: thick, flat across, its point leaning forward
-    from sculptkit import blade
-    k.add("crest", blade([H + (0, -0.06, HR[2] * 0.7), H + (0, -0.11, HR[2] + 0.045), H + (0, -0.19, HR[2] + 0.075)],
-                         [0.058, 0.042, 0.006], (1, 0, 0), 0.75), RED, "head", fuse=False, surface="fur")
-    k.add("crestroot", ell(H + (0, -0.055, HR[2] * 0.72), (0.04, 0.035, 0.03)), RED, "head")
-
-    # The brown mask round both eyes, joined over the nose
-    FRONT = lambda P: P[:, 1] < H[1] - 0.02
-    z0 = H[2]
-    MASKP = mirrored([(0.0, z0 + 0.02), (0.035, z0 + 0.05), (0.075, z0 + 0.062), (0.11, z0 + 0.05),
-                      (0.135, z0 + 0.015), (0.13, z0 - 0.025), (0.1, z0 - 0.048), (0.06, z0 - 0.045),
-                      (0.03, z0 - 0.035), (0.0, z0 - 0.04)])
-    k.paint(lambda P: poly_mask(*round_about(P, H, HR[0]), MASKP, edge=0.0025) * FRONT(P), MASK, on=["head"])
-
-    # The round red nose in the middle of the mask
-    k.add("nose", ell(H + (0, -HR[1] * 0.98, -0.022), (0.033, 0.026, 0.028)), RED, "head")
-
-    # The great open mouth: carved, pink inside, brown lips round it, two white fangs hanging from the upper jaw
-    MC = H + np.array([0, -HR[1] * 0.92, -0.085])
-    MR = np.array([0.07, 0.05, 0.042])
-    k.add("mouth", ell(MC, MR), PINK, "head", carve=True)
-    def emouth(P, s):
-        return np.sqrt(((P[:, 0] - MC[0]) / (MR[0] * s)) ** 2 + ((P[:, 2] - MC[2]) / (MR[2] * s)) ** 2)
-    k.paint(lambda P: inside(emouth(P, 1.22) - 1, 0.003) * (P[:, 1] < MC[1] + 0.05), MASK, on=["head", "chest"])
-    k.paint(lambda P: inside(emouth(P, 0.93) - 1, 0.003) * (P[:, 1] > MC[1] - 0.03) * (P[:, 1] < MC[1] + MR[1] * 1.3), PINK)
-    for side in (1, -1):
-        base = MC + np.array([side * 0.038, 0.008, MR[2] * 0.82])
-        claw(k, f"fang{'R' if side > 0 else 'L'}", base, (side * 0.1, -0.2, -1), 0.03, 0.011, "head", FANG)
-
-    # A brown patch on each flank, round the waist behind
-    k.paint(lambda P: inside(np.abs(P[:, 2] - 0.3) - 0.03, 0.003) * inside(-P[:, 1] - 0.06, 0.004)
-            * (np.abs(P[:, 0]) > 0.085), MASK, on=["torso"])
-
-    # Long thick arms carried forward and down, round hands with a pink pad on the palm and two dark claws
-    for s, bone in ((1, "armR"), (-1, "armL")):
-        m = np.array([s, 1, 1.0])
-        pts = [np.array(p) * m for p in [(0.12, 0.0, 0.47), (0.2, -0.03, 0.39), (0.235, -0.09, 0.28),
-                                        (0.235, -0.15, 0.2)]]
-        k.add("arm" + bone[-1], tube(pts, [0.065, 0.058, 0.054, 0.05]), WHITE_FUR, bone)
-        HC = np.array((0.235, -0.165, 0.175)) * m
-        k.add("hand" + bone[-1], ell(HC, (0.055, 0.05, 0.055)), WHITE_FUR, bone)
-        k.decal(HC + np.array([0, -0.05, 0.0]), unit(-0.15 * s, -1, 0.1), (0.026, 0.026), PAD, eps=0.003, rings=10,
-                segs=44)
-        dark_claws(k, "clawh" + bone[-1], HC + np.array([0.0, -0.025, -0.04]), (0.12 * s, -0.55, -1), bone,
-                   length=0.065, width=0.017, spread=0.022)
-
-    # Short thick legs, the thighs fused into the hips, broad feet with two dark claws
-    for s, bone in ((1, "legR"), (-1, "legL")):
-        m = np.array([s, 1, 1.0])
-        k.add("thigh" + bone[-1], ell(np.array((0.09, 0.0, 0.2)) * m, (0.085, 0.09, 0.1)), WHITE_FUR, bone)
-        k.add("shin" + bone[-1], tube([np.array(p) * m for p in [(0.1, -0.01, 0.13), (0.11, -0.025, 0.05)]],
-                                      [0.062, 0.055]), WHITE_FUR, bone)
-        k.add("foot" + bone[-1], ell(np.array((0.11, -0.05, 0.03)) * m, (0.06, 0.08, 0.032)), WHITE_FUR, bone)
-        dark_claws(k, "clawf" + bone[-1], np.array((0.11, -0.115, 0.03)) * m, (0.12 * s, -1, -0.25), bone,
-                   length=0.045, width=0.016, spread=0.022)
-
-    # The white tufted tail behind, run back and out to +X so the cameras see its face
-    for i, (lean, L) in enumerate([(0.0, 0.15), (0.35, 0.125), (-0.35, 0.125)]):
-        root = np.array([0.03, 0.13, 0.25])
-        d = unit(0.55 + lean * 0.3, 0.8, 0.25 + lean)
-        tuft(k, f"tail{i}", root + d * 0.05, d, L, 0.04, 0.04, "body", WHITE_FUR)
-    k.add("tailroot", ell((0.06, 0.16, 0.26), (0.065, 0.075, 0.058), rot=(0, 0, 35)), WHITE_FUR, "body")
-
-    # Round white eyes with small black pupils, set in the mask
-    CW, CK, CM = WHITE, srgb(INK), srgb(MASK)
-    def eye(u, v):
-        c = np.tile(CK, (len(u), 1))
-        c[u * u + v * v < 0.84 ** 2] = CW
-        c[((u + 0.12) / 0.3) ** 2 + ((v - 0.0) / 0.34) ** 2 < 1] = CK
-        return c
-    de = unit(0.42, -0.9, 0.08)
-    E = hit(HEAD, (0.06, -1, H[2] + 0.012), (0, 1, 0))
-    def lay(state):
-        k.decal(E, de, (0.03, 0.032), eye_look(state, eye, CM, CK, line=0.17), eps=0.005, rings=20, segs=56,
-                mirror=True)
-
-    k.build(voxel=0.0075, band=0.004)
-    k.eye_states(lay)
-    k.export(out)
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=FUR: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("trunk", T([(256, 330, 0.0), (288, 376, 0.0), (326, 424, 0.0), (350, 452, 0.0)], [74, 72, 64, 52], 44)); A("head", ell(at(196, 294, 0.05), (66 * Q, 62 * Q, 58 * Q), sub=5), "head"); A("jaw", ell(at(188, 346, 0.075), (46 * Q, 44 * Q, 48 * Q), sub=5), "head"); A("neck", T([(210, 310, 0.03), (254, 324, 0.0)], [54, 62], 34), "head")
+    A("armR", T([(280, 306, 0.01), (318, 246, 0.02), (346, 188, 0.03), (356, 130, 0.035), (346, 112, 0.035)], [52, 40, 33, 29, 27], 32), "armR"); A("armL", T([(222, 366, 0.06), (178, 408, 0.09), (164, 456, 0.10), (182, 504, 0.115), (206, 520, 0.12)], [50, 38, 34, 30, 26], 32), "armL")
+    for i, L in enumerate(([(334, 102, 0.035), (320, 90, 0.04), (302, 82, 0.04)], [(356, 96, 0.035), (348, 78, 0.04), (328, 66, 0.04)])):
+        J(f"clawR{i}", T(L, [15, 11.5, 0.8], 18), "armR", CLAW, "shell")
+    for i, L in enumerate(([(218, 520, 0.135), (236, 508, 0.14), (246, 484, 0.14)], [(228, 530, 0.125), (248, 524, 0.13), (258, 498, 0.13)])):
+        J(f"clawL{i}", T(L, [14, 11, 0.8], 18), "armL", CLAW, "shell")
+    A("legR", T([(350, 456, 0.02), (376, 476, 0.05), (362, 500, 0.06), (380, 512, 0.075)], [50, 40, 24, 18], 28), "legR"); A("legL", T([(306, 450, -0.05), (270, 484, -0.05), (262, 516, -0.05), (244, 530, -0.04)], [46, 34, 24, 18], 28), "legL")
+    for t, L in (("R", ([(376, 512, 0.09), (394, 520, 0.105), (410, 532, 0.11)], [(388, 508, 0.075), (408, 514, 0.085), (424, 526, 0.09)])), ("L", ([(240, 530, -0.03), (222, 536, -0.02), (206, 546, -0.015)], [(250, 536, -0.05), (232, 542, -0.045), (218, 548, -0.04)]))):
+        for i, P in enumerate(L):
+            J(f"toe{t}{i}", T(P, [12, 9, 0.8], 16), "leg" + t, CLAW, "shell")
+    for i, P in enumerate(([(386, 440, -0.03), (420, 418, -0.05), (438, 374, -0.06)], [(388, 446, -0.03), (418, 436, -0.055), (434, 406, -0.065)], [(384, 452, -0.03), (410, 450, -0.05), (430, 444, -0.06)])):
+        J(f"tail{i}", T(P, [24, 18, 0.8], 18), "body", FUR, "fur")
+    # crest, nose, the tufts at its cheeks, throat and elbow
+    for i, P in enumerate(([(160, 304, 0.155), (150, 270, 0.165), (164, 236, 0.15), (172, 212, 0.13)], [(162, 300, 0.15), (166, 262, 0.16), (178, 240, 0.14), (184, 226, 0.13)], [(156, 300, 0.155), (140, 276, 0.155), (142, 250, 0.14), (156, 226, 0.13)])):
+        J(f"crest{i}", T(P, [14, 25, 16, 0.8], 24), "head", RED, "fur")
+    J("nose", ell(at(148, 314, 0.165), (16 * Q, 12 * Q, 11 * Q), sub=4), "head", RED); J("ear", T([(236, 262, 0.02), (240, 246, 0.018), (230, 232, 0.018)], [18, 12, 0.8], 18), "head", FUR, "fur"); J("earL", T([(166, 258, -0.03), (160, 240, -0.035), (166, 226, -0.035)], [18, 12, 0.8], 18), "head", FUR, "fur")
+    for i, (x, y, u, v, d) in enumerate(((240, 312, 24, -10, 0.09), (246, 328, 26, 6, 0.09), (242, 344, 22, 20, 0.09), (196, 400, -32, 2, 0.13), (202, 412, -26, 20, 0.13), (206, 420, -14, 34, 0.13), (232, 330, 20, -4, -0.03))):
+        J(f"tuft{i}", T([(x - u * 0.5, y - v * 0.5, d - 0.01), (x + u * 0.4, y + v * 0.4, d + 0.004), (x + u * 1.3, y + v * 1.3, d)], [15, 11, 0.8], 14), "head" if i not in (3, 4, 5) else "body", FUR, "fur")
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    HD = ["head", "jaw", "neck"]; OP = [(144, 326), (170, 318), (202, 316), (216, 326), (216, 352), (206, 374), (182, 382), (160, 372), (150, 350)]; RIM = [(138, 322), (170, 312), (206, 308), (228, 320), (230, 356), (216, 388), (182, 398), (150, 386), (138, 352)]; b.paint(lambda P: 0.42 * smoothstep(0.0, -0.14, dep(P)), FURDK); b.paint(lambda P: 0.35 * smoothstep(440, 510, X(P)[:, 1]), FURDK, on=["trunk", "leg"]); b.paint(poly(RIM, 0.0), BROWN, on=HD); b.paint(poly(OP, 0.0), MOUTH, on=HD); b.paint(poly([(162, 358), (186, 346), (212, 344), (206, 366), (184, 376), (166, 370)], 0.0), TONGUE, on=HD)
+    for O in ([(300, 356), (326, 364), (330, 382), (306, 384)], [(326, 396), (352, 408), (352, 424), (330, 422)]):
+        b.paint(poly(O, 0.0), BROWN, on=["trunk"]); b.paint(lambda P, O=O: smoothstep(1.3, -1.3, U.apart(X(P), [(x + 14, y) for x, y in O])) * (dep(P) < 0), BROWN, on=["trunk"])
+    from mathutils import Vector
+    tree = b.skin(0.007, 4); on = lambda x, y: (lambda h: 0.0 if h is None else 0.6 - (Vector(at(x, y, 0.6)) - h).length)(tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-N))[0]); Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at
+    pp = ((182, 294, N * 0.97 + E * 0.2 + UP * 0.05), (134, 294, N * 0.7 - E * 0.7 + UP * 0.05)); H = []
+    for x, y, n in pp:
+        n = unit(*n); h = np.array(tree.ray_cast(Vector(np.array(at(x, y, 0.05)) + n * 0.4), Vector(-n))[0]); H.append((h, n)); b.paint(lambda P, h=h: smoothstep(0.050, 0.0465, np.linalg.norm((P - h) * [1, 1, 0.95], axis=1)), BROWN, on=["head", "jaw"])
+    n = unit(*(N * 0.97 + E * 0.1)); h = np.array(tree.ray_cast(Vector(np.array(at(351, 146, 0.0)) + n * 0.4), Vector(-n))[0]); b.paint(lambda P: smoothstep(19 * Q + 0.0016, 19 * Q - 0.0016, np.linalg.norm(P - h, axis=1)), RED, on=["armR"])
+    for i, (x, y, r, l) in enumerate(((154, 324, 7, 18), (198, 318, 8, 20), (176, 320, 5, 12), (168, 380, 8, -18), (200, 378, 8, -18))):
+        d = max(on(x, y + (3 if l > 0 else 6)), 0.08) - 0.003; J(f"fang{i}", T([(x, y - (5 if l > 0 else -5), d - 0.008), (x, y + l * 0.45, d + 0.005), (x, y + l, d + 0.003)], [r, r * 0.75, 0.8], 14), "head", WHITE, "shell")
+    b.build(voxel=0.0066, smooth=4, band=0.0032, wband=0.036)
+    a = np.linspace(0, 2 * math.pi, 25)[:-1]; EYE = [(math.cos(t), math.sin(t)) for t in a]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); c[np.hypot((u + 0.2) / 0.2, (v + 0.04) / 0.32) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, H, (0.032, 0.035), EYE, look, BROWN, rimwide=1.05, cut=(0.22, 0.5), shut=0.95, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":
