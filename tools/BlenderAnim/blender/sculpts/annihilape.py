@@ -1,186 +1,73 @@
-# Annihilape sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Annihilape (No. 979) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/annihilape.py -- <the export's Annihilape.glb> <out.glb>
-#
-# Grown from mankey.py and primeape.py (their pig's snout with two nostrils, their anger mark of four arcs, their
-# black iron cuffs: mankey's shackle), on a skeleton of its own (no head bone: the face is on the body, as Mankey's).
-# From the references (they overrule the C# sculpt's purple ghost fire, glowing rings and cat's ears, none of which the
-# pictures show): a tall shaggy grey mass that is body and head in one, darker toward its ragged bottom fringe; on top
-# a great shock of white fur standing up in fat flame-like locks that curl outward at their tips, the largest mass of
-# all; two long white locks hanging down over the face like a curtain, parting over a black band across the eyes with
-# two furious red eyes in it, slanting down to the middle; a pink pig's snout under the band; a dark anger mark on the
-# brow; white spiky tufts at the arm roots. Long thick slate-grey arms out of the sides, bent at the elbow, big hands
-# low beside the knees; a black iron cuff on the right forearm; short bowed slate legs with big feet, a black cuff on
-# each ankle. The art's thin floating wisps are left out (they would set the height and shrink the body); the locks'
-# tips stand in for them.
+# From its two pictures: rage that outlived its body. A ball of grey fur that burns upward in great white-tipped flames,
+# some already come away; two red slits and a pink snout deep between hanging locks; broken black shackles on slate
+# wrists and ankles, fists like hammers on arms too thin for them. In the picture's pixels (512) on lugia.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, srgb, inside, smoothstep, unit, eye_look, polygon, outward, sibling, args
+from sculptkit import Kit, ell, tube, ring_band, smoothstep, unit, outward, srgb, args, sibling
 
-m = sibling("mankey")
-
-GREY, DARKGREY, WHITE_FUR, SHADE = "#A4A4AE", "#6E6E78", "#ECECF2", "#C4C4CE"
-SLATE, IRON, BAND, RED, PINK = "#4E5666", "#202024", "#26242C", "#E0303A", "#EC8AAE"
-NOSTRIL, VEIN, INK = "#6A2E40", "#2E2D36", "#121014"
-
-C, R = np.array([0, 0.0, 0.45]), np.array([0.245, 0.215, 0.265])     # the grey body and face
+L_ = sibling("latias"); U, C, D, g = L_.U, L_.C, L_.D, L_.g; squash = sibling("hydreigon").squash
+GREY, GREYDK, WHITE, SLATE, SLATELT, SLATEDK, BLACK, BLACKLT, PINK, PINKDK, RED, INK = "#A9A9B8", "#77778A", "#F2F2F6", "#5E6E80", "#8292A4", "#3E4A5A", "#2E2E34", "#4C4C54", "#EE7EA2", "#B84A70", "#E0302E", "#1B1A1F"
+B = L_.Short(250, 508, 0.0017, 0.92); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def body(k):
-    def shag(V):
-        th = np.arctan2(V[:, 1], V[:, 0]); ph = np.arccos(np.clip(V[:, 2], -1, 1))
-        face = smoothstep(0.3, 0.7, -V[:, 1]) * smoothstep(-0.5, 0.0, V[:, 2])
-        V = V * (1 + 0.04 * (1 - face) * np.abs(np.sin(9 * th) * np.sin(6 * ph)))[:, None]
-        V[:, 2] = np.where(V[:, 2] < 0, V[:, 2] * 0.92, V[:, 2])
-        return V
-    k.add("body", ell(C, R, deform=shag), GREY, "body")
-    # the ragged fringe round its bottom: shaggy points hanging down and out
-    rs = np.random.RandomState(979)
-    for i in range(26):
-        a = 2 * math.pi * (i + 0.5) / 26 + rs.uniform(-0.08, 0.08)
-        d = np.array([math.cos(a), math.sin(a), 0])
-        base = C + d * R * np.array([0.82, 0.82, 0]) + np.array([0, 0, -0.17])
-        L = rs.uniform(0.07, 0.1)
-        tip = base + d * 0.04 + np.array([0, 0, -L])
-        k.add(f"fringe{i}", tube([base, (base + tip) / 2 + d * 0.012, tip], [0.05, 0.03, 0.012]), GREY, "body")
-    # white spiky tufts at the arm roots
-    for j, (dy, dz) in enumerate(((-0.05, 0.05), (0.03, 0.07), (-0.01, -0.02))):
-        base = np.array([0.215, dy, 0.5 + dz])
-        tip = base + unit(1, dy * 2, 0.3 + dz * 3) * 0.1
-        k.add(f"tuft{j}", tube([base, (base + tip) / 2, tip], [0.03, 0.017, 0.006]), WHITE_FUR, "body", mirror=True)
-    # darker toward the bottom
-    k.paint(lambda P: smoothstep(0.38, 0.22, P[:, 2]), DARKGREY, on=["body", "fringe"])
+def flame(b, name, L, R, d, bone="body", start=0.45, end=0.85, flat=0.72, root=GREY):
+    """A tongue of fur along L that burns white toward its tip."""
+    sibling("hydreigon").B = B; P = [at(x, y, e) for (x, y), e in zip(L, d if hasattr(d, "__len__") else [d] * len(L))]; V, F = outward(squash(tube(P, [r * Q for r in R], seg=20, per=9), P, flat)); S = np.array(C.spline(P, per=14)); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); t = i / (len(S) - 1); o = V - S[i]; o = o / np.maximum(1e-9, np.linalg.norm(o, axis=1))[:, None]; w = smoothstep(start, end, t)[:, None]; c = srgb(root) * (1 - w) + srgb(WHITE) * w; m = smoothstep(0.25, -0.9, o @ unit(*(N * 0.5 + UP * 0.8)))[:, None]; b.add(name, (V, F), None, bone, tint=c * (1 - m * 0.26), fuse=False, surface="fur")
 
 
-# --- the shock of white fur on top: a core and fat locks rising like flames, curling out at their tips ---------------
-LOCKS = [  # (points, radii, bone)
-    ([(0, 0.02, 0.84), (0, 0.0, 0.98), (-0.01, -0.02, 1.1), (0.03, -0.02, 1.18)], [0.12, 0.1, 0.06, 0.022], "body"),
-    ([(0.1, 0.0, 0.84), (0.16, 0.0, 0.96), (0.22, 0.0, 1.05), (0.28, 0.01, 1.08)], [0.1, 0.085, 0.05, 0.02], "body"),
-    ([(0.17, 0.02, 0.76), (0.27, 0.02, 0.85), (0.33, 0.03, 0.92), (0.38, 0.04, 0.93)], [0.095, 0.075, 0.045, 0.018],
-     "ear{s}"),
-    ([(0.2, 0.02, 0.66), (0.3, 0.03, 0.69), (0.36, 0.04, 0.75), (0.39, 0.05, 0.74)], [0.08, 0.06, 0.035, 0.017],
-     "ear{s}"),
-    ([(0.05, 0.14, 0.8), (0.07, 0.24, 0.92), (0.06, 0.29, 1.0), (0.1, 0.32, 1.02)], [0.1, 0.075, 0.045, 0.019], "body"),
-]
-
-
-def crown(k):
-    k.add("crown", ell((0, 0.03, 0.8), (0.26, 0.23, 0.18), deform=m.fur(6, 4, 0.06)), WHITE_FUR, "body")
-    for i, (pts, radii, bone) in enumerate(LOCKS):
-        mirror = abs(pts[0][0]) > 1e-6
-        k.add(f"lock{i}", tube(pts, radii), WHITE_FUR, bone, mirror=mirror)
-    # a soft grey shade where the shock meets the body, as the pictures have it
-    k.paint(lambda P: smoothstep(0.74, 0.66, P[:, 2]) * (P[:, 2] > 0.6), SHADE, on=["crown", "lock"])
-
-
-def face_locks(k):
-    """The two long locks hanging over the face like a curtain, parting over the band: loose, so no eye lands on
-    them, and curling outward at their ends beside the snout."""
-    radii = [0.062, 0.056, 0.046, 0.034, 0.02]
-    xz = [(0.035, 0.78), (0.085, 0.68), (0.125, 0.59), (0.155, 0.51), (0.2, 0.47)]
-    for s in (1, -1):
-        pts = []
-        for (x, z), r in zip(xz, radii):
-            q = 1 - (x / R[0]) ** 2 - ((z - C[2]) / R[2]) ** 2
-            y = -R[1] * math.sqrt(max(q, 0.05)) - r * 0.45     # lying close over the face, not hanging off it
-            pts.append((s * x, y, z))
-        k.add(f"facelock{'R' if s > 0 else 'L'}", outward(tube(pts, radii)), WHITE_FUR,
-              "body", fuse=False, surface="hair")
-
-
-# --- the face: the black band, the snout, the anger mark --------------------------------------------------------------
-BZ = 0.555                     # the band's middle height
-
-
-def face(k):
-    def band(P):
-        a = np.arctan2(P[:, 0], -P[:, 1]) * 0.22            # across the front, in metres
-        dz = np.abs(P[:, 2] - BZ - 0.12 * a * a)
-        d = np.maximum(np.abs(a) - 0.11, 0)
-        return inside(np.sqrt(d * d + np.maximum(dz - 0.029, 0) ** 2) - 0.006, 0.0025) * (P[:, 1] < -0.1)
-    k.paint(band, BAND)
-    Sn = np.array([0, -0.205, 0.485])
-    sr = np.array((0.058, 0.04, 0.044))
-    k.add("snout", m.ell(Sn, sr, deform=m.boxy(2.8)), PINK, "body")
-    front = Sn[1] - sr[1]
-    for side in (1, -1):
-        k.decal((side * sr[0] * 0.33, front, Sn[2] + 0.004), (side * 0.1, -1, 0), (0.01, 0.016), NOSTRIL, eps=0.003,
-                rings=8, segs=32)
-    # the anger mark: four dark arcs on the brow, off to one side, between the parted locks
-    d = unit(0.0, -0.8, 0.62)
-    at = C + d / math.sqrt(((d / R) ** 2).sum())
-    V = srgb(VEIN)
-    def mark(u, v):
-        c = np.tile(srgb(GREY), (len(u), 1))
-        for sx in (1, -1):
-            for sy in (1, -1):
-                dd = np.sqrt((u - sx * 1.0) ** 2 + (v - sy * 1.0) ** 2)
-                c[(np.abs(dd - 0.72) < 0.26) & (u * sx > 0.1) & (v * sy > 0.1)] = V
-        return c
-    k.decal(at, d, (0.024, 0.024), mark, eps=0.003, rings=24, segs=72)
-
-
-# --- the eyes: red and furious, slanting down to the middle, in the black band -----------------------------------------
-LID, EINK = srgb(BAND), srgb("#8C8C96")
-
-
-def eye(u, v):
-    c = np.tile(LID, (len(u), 1))
-    half = 0.62 * np.sqrt(np.clip(1 - u * u, 0, 1))
-    inner = (np.abs(v - 0.3 * u + 0.05) < half) & (np.abs(u) < 0.95)
-    c[inner] = srgb(RED)
-    c[inner & ((u + 0.05) ** 2 / 0.05 + (v + 0.02) ** 2 / 0.12 < 1)] = srgb(INK)
-    return c
-
-
-def eyes(k, state):
-    for s in (1, -1):
-        d = unit(s * 0.28, -0.95, 0.06)
-        at = C + d / math.sqrt(((d / R) ** 2).sum())
-        at[2] = BZ + 0.004
-        look = eye_look(state, eye, LID, EINK, line=0.17)
-        col = look if s > 0 else (lambda u, v, look=look: look(-u, v))
-        k.decal(at, d, (0.044, 0.025), col, eps=0.002, rings=20, segs=56)
-
-
-# --- the limbs ------------------------------------------------------------------------------------------------------
-def limbs(k):
-    S, E, W = np.array([0.18, 0.0, 0.47]), np.array([0.3, -0.05, 0.42]), np.array([0.255, -0.16, 0.28])
-    k.add("arm", tube([S, (S + E) / 2 + np.array([0, 0, 0.012]), E, (E + W) / 2, W], [0.062, 0.06, 0.056, 0.052,
-                                                                                     0.05]), SLATE, "arm{s}",
-          mirror=True)
-    fw = unit(*(W - E))
-    H = W + fw * 0.06
-    k.add("palm", ell(H, (0.062, 0.058, 0.066), rot=(-20, 0, 0)), SLATE, "arm{s}", mirror=True)
-    for j, dx in enumerate((-0.032, 0.0, 0.032)):
-        p0 = H + np.array([dx, -0.03, -0.03])
-        k.add(f"finger{j}", tube([p0, p0 + np.array([dx * 0.3, -0.035, -0.035]),
-                                  p0 + np.array([dx * 0.4, -0.03, -0.075])], [0.024, 0.022, 0.019]), SLATE,
-              "arm{s}", mirror=True)
-    k.add("thumb", tube([H + np.array([-0.05, -0.02, 0.01]), H + np.array([-0.07, -0.06, -0.02])], [0.024, 0.02]),
-          SLATE, "arm{s}", mirror=True)
-    # the black iron cuff on the right forearm alone (+X, the viewer's right in the art)
-    cuff_c = E + (W - E) * 0.55
-    k.add("cuff", m.shackle(cuff_c, fw, 0.07, 0.085), IRON, "armR", fuse=False, surface="metal")
-    # short bowed legs, big feet, a cuff on each ankle
-    Hp, K, A = np.array([0.09, 0.0, 0.3]), np.array([0.145, -0.02, 0.17]), np.array([0.14, -0.03, 0.075])
-    k.add("leg", tube([Hp, K, A], [0.064, 0.058, 0.052]), SLATE, "leg{s}", mirror=True)
-    F = np.array([0.15, -0.075, 0.035])
-    k.add("foot", ell(F, (0.065, 0.095, 0.038), rot=(0, 0, -10)), SLATE, "leg{s}", mirror=True)
-    for j, dx in enumerate((-0.035, 0.0, 0.035)):
-        k.add(f"toe{j}", ell(F + np.array([dx, -0.08, -0.004]), (0.024, 0.03, 0.028)), SLATE, "leg{s}", mirror=True)
-    k.add("anklecuff", m.shackle(A + np.array([0, 0.005, 0.02]), unit(0.05, 0.1, 1), 0.066, 0.055), IRON, "leg{s}",
-          fuse=False, mirror=True, surface="metal")
+def annihilape(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=GREY: b.add(n, s, c, bone)
+    A("ball", ell(at(248, 288, 0.0), (98 * Q, 92 * Q, 100 * Q), sub=5)); A("skirt", tube([at(252, 340, 0.0), at(252, 386, 0.0)], [82 * Q, 50 * Q], seg=30))
+    # the limbs: thin, with great hands and feet
+    A("armL", tube([at(172, 306, 0.02), at(116, 300, 0.05), at(82, 322, 0.076), at(62, 364, 0.09)], [20 * Q, 18 * Q, 20 * Q, 23 * Q], seg=22, per=9), "armL", SLATE); A("handL", ell(at(50, 410, 0.096), (35 * Q, 33 * Q, 42 * Q), sub=5), "armL", SLATE); A("armR", tube([at(330, 300, 0.0), at(384, 292, 0.02), at(420, 316, 0.046), at(432, 356, 0.06), at(438, 392, 0.07)], [20 * Q, 17 * Q, 18 * Q, 22 * Q, 25 * Q], seg=22, per=9), "armR", SLATE); A("handR", ell(at(450, 424, 0.076), (38 * Q, 35 * Q, 44 * Q), sub=5), "armR", SLATE)
+    for t, bn, L in (("L", "armL", (((38, 442), (32, 462), 0.116), ((56, 446), (52, 470), 0.126), ((72, 436), (72, 458), 0.116), ((80, 408), (90, 430), 0.13))), ("R", "armR", (((476, 446), (476, 470), 0.09), ((458, 456), (456, 484), 0.112), ((438, 450), (438, 476), 0.112), ((420, 416), (410, 444), 0.108)))):
+        for i, (m, e, d) in enumerate(L):
+            A(f"fing{t}{i}", tube([at(m[0], m[1] - 14, d - 0.012), at(*m, d), at(*e, d)], [15 * Q, 13.5 * Q, 11 * Q], seg=16, per=7), bn, SLATE)
+    A("legL", tube([at(196, 372, 0.03), at(168, 392, 0.05), at(172, 432, 0.056)], [22 * Q, 17 * Q, 17 * Q], seg=20, per=8), "legL", SLATE); A("legR", tube([at(312, 376, 0.0), at(348, 390, 0.016), at(338, 446, 0.02)], [22 * Q, 17 * Q, 17 * Q], seg=20, per=8), "legR", SLATE)
+    for t, bn, p, d, TO in (("L", "legL", (164, 462), 0.062, ((112, 466, 0.066), (124, 476, 0.092), (144, 482, 0.108), (166, 482, 0.112))), ("R", "legR", (338, 474, ), 0.028, ((308, 490, 0.062), (326, 496, 0.078), (346, 496, 0.076), (362, 488, 0.06)))):
+        A("foot" + t, ell(at(*p, d), ((40 if t == "L" else 33) * Q, 36 * Q, 25 * Q), sub=5), bn, SLATE)
+        for i, (x, y, e) in enumerate(TO):
+            A(f"toe{t}{i}", ell(at(x, y, e), (13 * Q, 13 * Q, 11 * Q), sub=4), bn, SLATE)
+    # the shackles: hoops of iron with a broken link
+    for n_, bn, p, q, r in (("cuffR", "armR", (430, 352, 0.058), (437, 384, 0.068), 28), ("cuffLl", "legL", (170, 412, 0.053), (171, 440, 0.057), 24), ("cuffLr", "legR", (342, 424, 0.018), (339, 456, 0.021), 24)):
+        a, e = np.array(at(*p)), np.array(at(*q)); ax = unit(*(e - a)); m = (a + e) / 2; L = np.linalg.norm(e - a)
+        for j, (rr, ln, cc) in enumerate(((r + 3, L, BLACK), (r + 6, L * 0.26, BLACKLT))):
+            for s in ((0,) if j == 0 else (-1, 1)):
+                b.add(f"{n_}{j}{s}", ring_band(m + ax * s * L * 0.4, ax, rr * Q, ln, 0.011), cc, bn, fuse=False, surface="metal")
+    for i, (x, y, d) in enumerate(((462, 354, 0.086), (470, 374, 0.092))):
+        b.add(f"link{i}", outward(tube([np.array(at(x, y, d)) + (E * math.cos(a) * 11 + UP * math.sin(a) * 9) * Q for a in np.linspace(0.6, 5.6, 14)], [4.5 * Q] * 14, seg=12, per=2)), BLACK, "armR", fuse=False, surface="metal")
+    # the fire of it, from behind to the front
+    for i, (L, R, d) in enumerate((
+        ([(210, 250), (172, 206), (146, 160), (128, 134), (86, 124)], [34, 40, 31, 17, 1], (0.0, -0.01, -0.02, -0.02, -0.016)), ([(196, 280), (140, 246), (112, 206), (88, 186), (50, 186)], [30, 31, 24, 13, 1], (0.03, 0.036, 0.03, 0.024, 0.02)),
+        ([(228, 236), (208, 168), (240, 118), (288, 90), (268, 34)], [38, 48, 42, 24, 1], (0.03, 0.03, 0.02, 0.01, 0.006)), ([(292, 240), (302, 178), (328, 136), (346, 80)], [42, 50, 28, 1], (0.0, -0.01, -0.02, -0.022)), ([(324, 266), (362, 214), (392, 172), (430, 132)], [36, 40, 27, 1], (0.03, 0.03, 0.02, 0.012)),
+        ([(210, 260), (190, 214), (180, 196)], [44, 38, 14], (0.05, 0.05, 0.04)), ([(274, 250), (278, 206), (282, 178)], [46, 42, 16], (0.05, 0.05, 0.036)), ([(320, 280), (372, 256), (398, 250), (424, 226)], [30, 26, 15, 1], (0.0, -0.01, -0.016, -0.02)),
+        ([(200, 240), (176, 180), (150, 128)], [44, 38, 1], (-0.08, -0.11, -0.12)), ([(250, 230), (246, 160), (232, 92)], [50, 46, 1], (-0.08, -0.11, -0.12)), ([(300, 240), (338, 184), (374, 140)], [44, 38, 1], (-0.08, -0.11, -0.12)), ([(190, 280), (140, 250), (96, 232)], [40, 32, 1], (-0.06, -0.09, -0.1)), ([(310, 280), (364, 250), (408, 200)], [40, 32, 1], (-0.06, -0.09, -0.1)))):
+        flame(b, f"fire{i}", L, R, d)
+    for i, (L, R, d) in enumerate((([(192, 226), (158, 252), (156, 300), (180, 344), (196, 378)], [15, 24, 22, 13, 1], (0.12, 0.13, 0.142, 0.15, 0.144)), ([(180, 244), (148, 284), (156, 330), (140, 374)], [18, 24, 17, 1], (0.09, 0.1, 0.11, 0.108)), ([(240, 226), (284, 234), (322, 276), (324, 316), (334, 366)], [14, 24, 25, 16, 1], (0.142, 0.15, 0.142, 0.144, 0.136)), ([(262, 226), (324, 236), (360, 274), (394, 312)], [14, 24, 18, 1], (0.12, 0.114, 0.1, 0.09)), ([(270, 236), (304, 270), (320, 312), (318, 340)], [12, 16, 11, 1], (0.144, 0.15, 0.15, 0.146)))):
+        flame(b, f"lock{i}", L, R, d, start=0.55, end=0.95, flat=0.6)
+    for i, (L, R, d) in enumerate((([(192, 350), (194, 400), (206, 444)], [26, 22, 1], 0.09), ([(220, 360), (222, 420), (236, 482)], [30, 27, 1], 0.1), ([(258, 360), (264, 412), (282, 462)], [30, 26, 1], 0.096), ([(290, 350), (302, 392), (324, 432)], [28, 22, 1], 0.074), ([(168, 330), (142, 344), (112, 352)], [22, 16, 1], 0.03), ([(166, 306), (130, 310), (96, 290)], [22, 16, 1], 0.0), ([(330, 320), (362, 330), (386, 316)], [22, 15, 1], 0.0), ([(210, 350), (204, 410), (214, 456)], [34, 28, 1], -0.09), ([(250, 356), (252, 426), (244, 482)], [38, 32, 1], -0.1), ([(292, 350), (302, 404), (300, 446)], [34, 28, 1], -0.09), ([(180, 336), (164, 382), (150, 408)], [26, 19, 1], -0.04), ([(322, 336), (338, 376), (358, 396)], [26, 18, 1], -0.04))):
+        flame(b, f"beard{i}", L, R, d, start=1.5, end=2.0, flat=0.55)
+    for i, (L, R, d) in enumerate((([(238, 72), (248, 40), (230, 18), (204, 0)], [1.5, 11, 10, 1], 0.0), ([(82, 152), (68, 142), (58, 124), (42, 104)], [2, 9, 8, 1], 0.02), ([(384, 132), (398, 108), (400, 88), (414, 60)], [1.5, 11, 9, 1], 0.0))):
+        flame(b, f"wisp{i}", L, R, d, start=-1, end=0, flat=0.6)
+    # the face: a band of dark under the brow, the snout, the marks of its anger
+    X = lambda P: B.back(P)[0]; poly = lambda O, front=0.0, soft=1.4: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front)); b.paint(poly([(172, 284), (212, 296), (248, 296), (296, 274), (308, 294), (292, 326), (244, 336), (200, 334), (176, 316)], 0.05), "#3A3840", on=["ball"]); b.paint(lambda P: 0.6 * smoothstep(0.0, -0.1, P @ N), GREYDK, on=["ball", "skirt"]); b.paint(lambda P: 0.5 * smoothstep(0.03, -0.03, P @ N), SLATEDK, on=["arm", "leg"]); b.paint(lambda P: 0.4 * np.exp(-((X(P)[:, 0] - 40) / 12) ** 2 - ((X(P)[:, 1] - 396) / 22) ** 2), SLATELT, on=["handL"])
+    from mathutils import Vector
+    tree = b.skin(0.0066, 4); hit = lambda x, y: np.array(tree.ray_cast(Vector(np.array(at(x, y, 0.0)) + N * 0.5), Vector(-N))[0]); s0 = hit(232, 322); b.add("snout", outward(ell(s0 + N * 0.004, (25 * Q, 15 * Q, 20 * Q), rot=(0, 0, 31), sub=5)), PINK, "body", fuse=False, surface="skin")
+    for i, x in enumerate((-7, 7)):
+        b.add(f"nostril{i}", outward(ell(s0 + N * (0.004 + 14.2 * Q) + E * x * Q, (2.6 * Q, 2 * Q, 5.5 * Q), sub=3)), PINKDK, "body", fuse=False, surface="skin")
+    for i, (cx, cy) in enumerate(((244, 266), (276, 304))):
+        for j in range(4):
+            a = math.pi / 2 * j + 0.5; c = np.array((cx + 4 * math.cos(a), cy + 4 * math.sin(a))); L = [c + 8 * np.array((math.cos(a + 0.62), math.sin(a + 0.62))), c, c + 8 * np.array((math.cos(a - 0.62), math.sin(a - 0.62)))]; H = [hit(*p) + N * 0.0012 for p in L]; b.add(f"vein{i}{j}", outward(tube(H, [1.2 * Q, 1.7 * Q, 1.2 * Q], seg=8, per=4)), INK, "body", fuse=False, surface="skin")
+    ob = b.build(voxel=0.0066, smooth=4, band=0.004, wband=0.036)
+    for t in ("armR", "armL", "legR", "legL"):
+        C.share(ob, t, "body", 0.85)
+    EYE = [(-1.0, 0.8), (0.0, 0.42), (1.0, -0.1), (0.7, -0.6), (0.0, -0.6), (-0.8, 0.0)]
+    look = lambda u, v: np.tile(srgb(RED), (len(u), 1))
+    L_.eyes(b, k, B, [(at(200, 308, 0.06), N * 0.96 - E * 0.2), (at(270, 301, 0.06), N * 0.98 + E * 0.1)], (0.036, 0.0225), EYE, look, "#3A3840", rimwide=1.12, cut=(0.12, 0.5), shut=1.0, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    k = Kit(src, coat="fur")
-    body(k)
-    crown(k)
-    face_locks(k)
-    limbs(k)
-    face(k)
-    k.build(voxel=0.008, smooth=4, band=0.006)
-    k.eye_states(lambda s: eyes(k, s))
-    k.export(out)
+    annihilape(*args())
