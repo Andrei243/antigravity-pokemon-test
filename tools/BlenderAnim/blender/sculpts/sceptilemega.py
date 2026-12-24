@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, srgb, inside, unit, args, sibling
 
-SC = sibling("sceptile")
+SC = sibling("sceptile_first")
 T, G, L = SC.T, SC.G, SC.L
 GREEN, RED = SC.GREEN, T.RED
 BLADE, FERN, CLAW = SC.BLADE, SC.FERN, SC.CLAW

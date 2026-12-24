@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, ring_band, outward, srgb, inside, unit, eye_look, args, sibling
 
-ray = sibling("rayquaza")
+ray = sibling("rayquaza_first")
 
 GREEN, DARKG, BELLY = "#239A5E", "#17683E", "#1C1F22"
 GOLD, ORANGE, BEAD = "#F0C23C", "#F59A3C", "#E8603A"

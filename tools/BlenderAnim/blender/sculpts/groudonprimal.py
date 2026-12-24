@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, srgb, inside, unit, args, sibling, smoothstep
 
-g = sibling("groudon")
+g = sibling("groudon_first")
 
 RED, BLACK, SEAM = "#D6263A", "#2A2228", "#F6EC9A"
 g.RED, g.GREY, g.INKC = RED, BLACK, SEAM

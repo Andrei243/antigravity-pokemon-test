@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, blade, srgb, inside, unit, eye_look, sibling, outward, axes, args
 
-SW = sibling("swampert")
+SW = sibling("swampert_first")
 mk, mt = SW.mk, SW.mt
 BLUE, SLATE, PALE, INK = SW.BLUE, SW.SLATE, SW.PALE, SW.INK
 FIST = "#3C4A5C"

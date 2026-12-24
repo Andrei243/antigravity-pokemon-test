@@ -16,7 +16,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, srgb, unit, smoothstep, inside, eye_look, args, boxy, hull, polygon, sheet, \
     outward, sibling
 
-stone = sibling("regirock").stone          # a stone with flat faces: a box with its edges cut back by chance
+stone = sibling("regirock_first").stone          # a stone with flat faces: a box with its edges cut back by chance
 
 # --- colours (Golurk grows from these) --------------------------------------------------------------------------------
 DEEP, PATCH, ROCK, ROCKSHADE = "#2A7FAE", "#6FB9C6", "#86C6CC", "#6CAFB8"

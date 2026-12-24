@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, unit, eye_look, polygon, args, slab, sibling
 
-lat = sibling("latias")
+lat = sibling("latias_first")
 on_ell, kite = lat.on_ell, lat.kite
 
 LATIAS_MEGA = dict(

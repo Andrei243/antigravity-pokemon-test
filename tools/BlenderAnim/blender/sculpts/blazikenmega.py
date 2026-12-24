@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, srgb, inside, unit, args, sibling
 
-BZ = sibling("blaziken")
+BZ = sibling("blaziken_first")
 T = BZ.T
 RED, CREAM, GREY, CLAW, INK = BZ.RED, BZ.CREAM, BZ.GREY, BZ.CLAW, BZ.INK
 DARK = "#3A2A26"

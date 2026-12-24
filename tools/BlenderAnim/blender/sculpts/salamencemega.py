@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, hull, slab, sheet, outward, srgb, inside, unit, args, sibling
 
-sal = sibling("salamence")
+sal = sibling("salamence_first")
 bg = sal.bg
 
 BLUE, RED, DARKRED = sal.BLUE, sal.RED, sal.DARKRED
