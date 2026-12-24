@@ -1,157 +1,58 @@
-# Cyclizar sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Cyclizar (No. 967) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/cyclizar.py -- <the export's Cyclizar.glb> <out.glb>
-#
-# From the references: a green lizard standing crouched on two strong legs, its trunk leaning forward. Its head is
-# carried forward: a pale green snout, a white eye with a black pupil at its front, half covered by the dark green
-# helmet that caps the head and sweeps back into a broad point; an orange round on each side at the helmet's edge.
-# Round its neck a great black tyre, ridged in segments, tilted low at the front over a white throat. Long green arms
-# hanging forward with three clawed fingers, dark claws; thick thighs, long sloped shins and broad feet of three toes.
-# The tail is black and ridged, a dark green stripe along its top, and curls up at its end to a white tip; it runs
-# back and out to the +X side.
+# From its two pictures: a lizard that is most of a motorbike. A crest swept back like a helmet's visor, a tyre slung under its throat and
+# another run out for a tail, orange lamps at the temples, long green hands and big splayed feet, crouched for the
+# off. In the picture's pixels (560) on latias.py's shortened Board, the picture turned about.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-import sculptkit
-from sculptkit import Kit, ell, tube, blade, hull, srgb, inside, unit, eye_look, args
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-GREEN, LIGHT, DARK, STRIPE = "#86B98F", "#9CCBA3", "#3D5847", "#4E7258"
-TYRE, GROOVE = "#2B2F36", "#454B55"
-THROAT, ORANGE, CLAW = "#E2EEDF", "#E8683A", "#2B2F36"
-WHITE, PUPIL = "#F6F7F2", "#141617"
-VOXEL = 0.0072
-
-HC = np.array([0.0, -0.245, 0.705])          # the skull
-HS = 1.56                                       # the head grown past the measure (a third, then a fifth)
-EYE_AT = HC + HS * np.array([0.058, -0.06, 0.012])
-EYE_N = unit(0.8, -0.52, 0.18)
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+GREEN, GREENLT, GREENDK, HELM, HELMLT, TYRE, TYRELT, TYREDK, CREAM, LAMP, PAD, INK = "#7CBC94", "#ACDCBA", "#4E8468", "#465C50", "#6E887A", "#3A404A", "#626A76", "#22262E", "#EEF4DC", "#F0703A", "#3E4A38", "#17131A"
+B = L_.Short(290, 552, 0.00166, 0.86); Q = B.q; at = lambda x, y, d: B.at(560 - x, y, d); E = -unit(*B.E); N = B.N; UP = np.array([0, 0, 1.0]); MX = lambda P: [(560 - x, y) for x, y in P][::-1]
 
 
-def tyre(c, axis, R, r, grooves=12, dip=0.16, nu=96, nv=18):
-    """A ridged ring: a torus whose tube dips a little at each of `grooves` places round it (a loose piece)."""
-    a, b = sculptkit.axes(axis)
-    d = unit(*axis)
-    c = np.array(c, float)
-    V, F = [], []
-    for i in range(nu):
-        t = 2 * math.pi * i / nu
-        dip_t = 1 - dip * max(0.0, math.cos(grooves * t)) ** 40
-        ctr = c + R * (math.cos(t) * a + math.sin(t) * b)
-        out = math.cos(t) * a + math.sin(t) * b
-        for j in range(nv):
-            p = 2 * math.pi * j / nv
-            V.append(ctr + r * dip_t * (math.cos(p) * out + math.sin(p) * d))
-    for i in range(nu):
-        for j in range(nv):
-            i1, j1 = (i + 1) % nu, (j + 1) % nv
-            F.append([i * nv + j, i1 * nv + j, i1 * nv + j1, i * nv + j1])
-    return sculptkit.outward((np.array(V), F))
-
-
-def claw(k, name, bone, base, d, length, width):
-    d = unit(*d)
-    a, b = sculptkit.axes(d)
-    base = np.array(base, float)
-    pts = [base + a * width, base - a * width, base + b * width, base - b * width, base + d * length]
-    k.add(name, hull(pts), CLAW, bone, fuse=False, surface="shell")
-
-
-def eye_open(u, v):
-    """A white eye, a black pupil toward the front (-u), the helmet's dark lid along its top."""
-    c = np.tile(srgb(WHITE), (len(u), 1))
-    c[((u + 0.28) / 0.42) ** 2 + ((v + 0.05) / 0.6) ** 2 < 1] = srgb(PUPIL)
-    c[v > 0.5 - 0.15 * u] = srgb(DARK)
-    c[(u * u + v * v) > 0.9 ** 2] = srgb(DARK)
-    return c
+def strk(P, pts, w, soft=1.1):
+    """How much of a drawn line lies on each point of the picture."""
+    m = np.full(len(P), 1e9)
+    for a, c in zip(pts, pts[1:]): a, c = np.array(a, float), np.array(c, float); f = np.clip(((P - a) @ (c - a)) / ((c - a) @ (c - a)), 0, 1); m = np.minimum(m, np.linalg.norm(P - a - f[:, None] * (c - a), axis=1))
+    return smoothstep(soft, -soft, m - w)
 
 
 def cyclizar(src, out):
-    k = Kit(src, coat="scales")
-
-    # The trunk: leaning forward some 35 degrees from upright, a deep chest over low hips
-    k.add("hips", ell((0, 0.055, 0.36), (0.12, 0.11, 0.105)), GREEN, "body")
-    k.add("chest", ell((0, -0.1, 0.5), (0.1, 0.095, 0.13), rot=(35, 0, 0)), GREEN, "body")
-    k.add("neck", tube([(0, -0.15, 0.585), (0, -0.19, 0.64), (0, -0.215, 0.68)], [0.064, 0.06, 0.058]), GREEN, "head")
-    # the white throat, large inside the tyre
-    k.paint(lambda P: inside(np.linalg.norm((P - (0, -0.2, 0.53)) / (0.085, 0.06, 0.12), axis=1) - 1, 0.05)
-            * (P[:, 1] < -0.15), THROAT)
-
-    # The head (a third and a fifth larger than measured): a long skull, a pale snout, the dark helmet capping it and
-    # swept back into a long broad crest
-    def h(x, y, z):
-        return HC + HS * np.array([x, y, z])
-    k.add("skull", ell(HC, HS * np.array((0.07, 0.1, 0.068))), LIGHT, "head")
-    k.add("snout", ell(h(0, -0.085, -0.022), HS * np.array((0.048, 0.07, 0.042))), LIGHT, "head")
-    k.add("helmet", ell(h(0, 0.02, 0.03), HS * np.array((0.078, 0.125, 0.06)), rot=(8, 0, 0)), DARK, "head")
-    k.add("crest", blade([h(0, 0.04, 0.05), h(0, 0.15, 0.05), h(0, 0.25, 0.045), h(0, 0.33, 0.045)],
-                         HS * np.array([0.06, 0.05, 0.035, 0.012]), (0, 0, 1), 0.5), DARK, "head")
-    k.add("hood", ell(h(0, 0.07, -0.025), HS * np.array((0.066, 0.06, 0.05))), DARK, "head")
-    # the orange rounds at the helmet's edge
-    k.decal(h(0.072, 0.03, -0.012), unit(1, 0.15, -0.1), (0.032, 0.032), srgb(ORANGE), eps=0.002, mirror=True)
-    # the mouth: a short dark line along each side of the snout's tip
-    k.decal(h(0.033, -0.135, -0.045), unit(0.55, -0.7, -0.35), (0.04, 0.0065), srgb(DARK), up=(0, 0, 1),
-            eps=0.0018, mirror=True)
-
-    # The tyre: a great wheel hanging from the nape down over the chest, its hole facing forward and up
-    k.add("tyre", tyre((0, -0.155, 0.52), (0, -0.75, 0.66), 0.168, 0.047, grooves=8, dip=0.22), TYRE, "body",
-          fuse=False, surface="shell")
-
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        # Legs crouched and short: great thighs forward and out to the knee, thick shins sloped back, broad feet
-        k.add(f"thigh{side}", ell(np.array((0.12, -0.04, 0.27)) * m, (0.12, 0.15, 0.115), rot=(45, 0, -10 * s)),
-              GREEN, f"leg{side}")
-        k.add(f"shin{side}", tube(np.array([(0.16, -0.13, 0.2), (0.152, -0.065, 0.115), (0.142, 0.0, 0.062)]) * m,
-                                  [0.066, 0.056, 0.046]), GREEN, f"leg{side}")
-        k.add(f"foot{side}", ell(np.array((0.142, -0.05, 0.03)) * m, (0.056, 0.085, 0.032)), GREEN, f"leg{side}")
-        for j, dx in enumerate((-0.45, 0.0, 0.45)):
-            d = unit(dx * s, -1, -0.05)
-            b0 = np.array((0.142 * s, -0.095, 0.023))
-            tip = b0 + d * 0.065
-            k.add(f"toe{side}{j}", tube([b0, tip], [0.022, 0.017]), GREEN, f"leg{side}")
-            claw(k, f"toeclaw{side}{j}", f"leg{side}", tip + d * 0.008 - (0, 0, 0.004), d + np.array([0, 0, -0.2]),
-                 0.028, 0.011)
-        # Arms: thick, forward and down from under the tyre, bent at the elbow, three clawed fingers
-        sh, el, wr = np.array((0.09, -0.13, 0.53)), np.array((0.145, -0.19, 0.41)), np.array((0.13, -0.28, 0.3))
-        k.add(f"arm{side}", tube(np.array([sh, el, wr]) * m, [0.056, 0.048, 0.042]), GREEN, f"arm{side}")
-        k.add(f"hand{side}", ell((wr + (0, -0.018, -0.022)) * m, (0.04, 0.044, 0.036)), GREEN, f"arm{side}")
-        for j, dx in enumerate((-0.5, 0.0, 0.5)):
-            d = unit(dx * s, -0.55, -1)
-            b0 = (wr + (0, -0.025, -0.045)) * m
-            tip = b0 + d * 0.05
-            k.add(f"finger{side}{j}", tube([b0, tip], [0.017, 0.014]), GREEN, f"arm{side}")
-            claw(k, f"claw{side}{j}", f"arm{side}", tip + d * 0.007, d, 0.028, 0.011)
-
-    # The tail: black and ridged, a dark green stripe on top, raised behind to balance the head, curling up to a white
-    # tip out to the +X side
-    C = [(0, 0.08, 0.38), (0.04, 0.18, 0.33), (0.12, 0.29, 0.33), (0.2, 0.37, 0.4), (0.24, 0.4, 0.5),
-         (0.24, 0.37, 0.58)]
-    R = [0.078, 0.066, 0.052, 0.038, 0.027, 0.016]
-    k.add("tail", tube(C, R), TYRE, "tail")
-    k.add("tailstripe", tube([np.array(p) + (0, 0, r * 0.62) for p, r in zip(C[:4], R[:4])],
-                             [r * 0.62 for r in R[:4]]), STRIPE, "tail")
-    line = np.array(C, float)
-    dense = np.vstack([line[i] + (line[i + 1] - line[i]) * t for i in range(len(line) - 1)
-                       for t in np.linspace(0, 1, 30, endpoint=False)] + [line[-1]])
-    arc = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(dense, axis=0), axis=1))])
-    def along(P):
-        i = np.argmin(((P[:, None, :] - dense[None]) ** 2).sum(2), axis=1)
-        return arc[i], np.linalg.norm(P - dense[i], axis=1)
-    def grooves(P):
-        s, r = along(P)
-        near = inside(r - 0.08, 0.002) * (P[:, 1] > 0.09)
-        ph = (s / 0.05) % 1.0
-        return near * inside(np.abs(ph - 0.5) - 0.06, 0.004) * inside(-(s - 0.08), 0.004) * inside(s - arc[-1] + 0.12, 0.004)
-    k.paint(grooves, GROOVE, on=["tail"])
-    def tip(P):
-        s, r = along(P)
-        return inside(arc[-1] - 0.09 - s, 0.004) * inside(r - 0.05, 0.002)
-    k.paint(tip, WHITE)
-
-    k.build(voxel=VOXEL, smooth=4, band=0.008, wband=0.05)
-    look = lambda state: eye_look(state, eye_open, srgb(LIGHT), srgb(DARK), line=0.2)
-    k.eye_states(lambda state: k.decal(EYE_AT, EYE_N, (0.037, 0.03), look(state), up=(0, 0, 1), eps=0.0018,
-                                       rings=20, segs=56, mirror=True))
-    k.export(out)
+    k = Kit(src, coat="scales"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=GREEN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    X = lambda P: B.back(P)[0] * np.array([-1.0, 1.0]) + np.array([560.0, 0.0])
+    A("body", T([(312, 176, 0.0), (296, 230, 0.0), (300, 290, 0.0), (300, 340, 0.0)], [52, 57, 58, 60], 40)); A("neck", T([(330, 190, 0.0), (352, 140, 0.0), (376, 100, 0.0)], [50, 44, 42], 36), "head", HELM); A("head", T([(384, 92, 0.0), (424, 98, 0.0), (462, 122, 0.0), (484, 138, 0.0)], [44, 43, 29, 15], 36), "head"); J("crest", T([(480, 118, 0.0), (452, 80, 0.0), (408, 52, 0.0), (362, 34, 0.0), (322, 14, 0.0)], [16, 32, 36, 25, 1.4], 36), "head", HELM, "scales")
+    # a tyre at the throat, a tyre for a tail
+    tyre = lambda n, L, R, bone: (J(n, T(L, R, 34), bone, TYRE, "leather"), [J(f"{n}g{i}", tube([np.array(p) for p in G], [0.0022] * len(G), seg=6, per=1), bone, TYREDK, "leather") for i, G in enumerate(grooves(L, R))]); 
+    def grooves(L, R, count=7):
+        P = np.array([at(*p) for p in L]); f = np.linspace(0, len(P) - 1, 90); C = np.stack([np.interp(f, range(len(P)), P[:, j]) for j in range(3)], 1); r = np.interp(f, range(len(P)), R) * Q
+        for _ in range(12): C[1:-1] = (C[:-2] + 2 * C[1:-1] + C[2:]) / 4
+        t = np.gradient(C, axis=0); t = t / np.linalg.norm(t, axis=1)[:, None]; out_ = []
+        for i in np.linspace(12, 78, count).astype(int): s = unit(*np.cross(t[i], N)); q = np.cross(s, t[i]); out_.append([C[i] + (s * math.cos(a) + q * math.sin(a)) * r[i] * 1.004 for a in np.linspace(0, 2 * math.pi, 33)])
+        return out_
+    tyre("tyre", [(398, 142, 0.0), (424, 168, 0.0), (428, 208, 0.0), (404, 248, 0.0), (366, 266, 0.0), (336, 268, 0.0)], [28, 42, 45, 42, 34, 14], "body"); J("throat", ell(at(372, 200, 0.0), (36 * Q, 40 * Q, 56 * Q), sub=5), "body", CREAM, "scales")
+    tyre("tail", [(320, 350, 0.0), (270, 368, 0.0), (206, 336, -0.01), (156, 270, -0.02), (112, 218, -0.03), (90, 202, -0.03)], [48, 58, 50, 38, 26, 20], "tail"); J("tailtip", T([(98, 206, -0.03), (62, 196, -0.03), (36, 214, -0.03), (24, 248, -0.03)], [21, 16, 10, 0.9], 24), "tail", CREAM, "scales"); J("pad", T([(170, 256, -0.015), (208, 296, -0.005), (246, 320, 0.0)], [16, 26, 18], 26), "tail", PAD, "leather")
+    for s in (1, -1): J(f"lamp{s}", ell(at(371, 84, 0.069 * s), (13 * Q, 7 * Q, 17 * Q), sub=4), "head", LAMP, "plastic")
+    # arms
+    A("armL", T([(286, 192, 0.070), (240, 210, 0.105), (226, 260, 0.120), (236, 316, 0.125), (238, 336, 0.125)], [31, 27, 21, 22, 23], 30), "armL"); [A(f"fingL{i}", T(L, [12, 11, 2], 18), "armL") for i, L in enumerate(([(222, 336, 0.13), (212, 360, 0.14), (208, 388, 0.14)], [(236, 340, 0.14), (238, 366, 0.155), (244, 392, 0.155)], [(248, 336, 0.13), (260, 354, 0.14), (264, 378, 0.14)], [(252, 316, 0.13), (276, 322, 0.14), (298, 344, 0.14)]))]
+    A("armR", T([(340, 236, -0.05), (400, 268, -0.07), (452, 290, -0.075), (478, 300, -0.075)], [27, 22, 20, 21], 28), "armR"); [A(f"fingR{i}", T(L, [12, 11, 2], 18), "armR") for i, L in enumerate(([(482, 296, -0.07), (516, 300, -0.065), (536, 330, -0.065)], [(480, 306, -0.06), (506, 322, -0.05), (526, 350, -0.05)], [(472, 310, -0.055), (488, 330, -0.045), (500, 340, -0.045)], [(464, 300, -0.05), (460, 316, -0.04), (470, 324, -0.04)]))]
+    # legs
+    A("legL", T([(282, 356, 0.055), (248, 384, 0.085), (222, 432, 0.100), (214, 478, 0.105)], [58, 54, 46, 37], 36), "legL"); A("legR", T([(326, 344, -0.045), (376, 346, -0.075), (408, 372, -0.085), (384, 418, -0.085), (386, 446, -0.08)], [52, 46, 38, 29, 26], 34), "legR")
+    for t, fx, fy, d, bn, D_ in (("L", 214, 496, 0.112, "legL", ((-64, 26, 0.03), (4, 54, 0.05), (62, 26, 0.03))), ("R", 404, 454, -0.072, "legR", ((52, -2, -0.02), (56, 18, 0.01), (26, 30, 0.035)))): A("foot" + t, ell(at(fx, fy, d), (36 * Q, 34 * Q, 22 * Q), sub=4), bn); [A(f"toe{t}{i}", T([(fx + u * 0.2, fy + v * 0.2 + 2, d), (fx + u * 0.65, fy + v * 0.6 + 2, d + w * 0.7), (fx + u, fy + v, d + w)], [20, 17, 2.4], 22), bn) for i, (u, v, w) in enumerate(D_)]
+    dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.paint(poly([(362, 60), (398, 70), (402, 88), (392, 104), (384, 118), (396, 132), (372, 176), (330, 210), (300, 160), (330, 90)], -9), HELM, on=["neck", "head"]); b.paint(lambda P: 0.45 * smoothstep(300, 340, X(P)[:, 1]) * (P @ N < -0.03), GREENDK, on=["legR"])
+    from mathutils import Vector
+    tree = b.skin(0.007, 4); on = lambda x, y: (lambda h: 0.0 if h is None else 0.6 - (Vector(at(x, y, 0.6)) - h).length)(tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-N))[0]); Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at
+    def line(n, pts, r, col, bone, s=1, up=0.0006, rays=None):
+        R = [tree.ray_cast(Vector(np.array(at(x, y, 0.0)) + N * 0.5 * s), Vector(-N * s))[0] for x, y in pts]; R = [np.array(p) + N * s * up for p in R if p is not None]; J(n, tube(R, [r] * len(R), seg=8, per=5), bone, col)
+    [line(f"mouth{s}", [(396, 130), (424, 138), (456, 146), (482, 146)], 0.0022, GREENDK, "head", s) for s in (1, -1)]; [J(f"nost{s}", ell(at(485, 132, 0.014 * s), (2.6 * Q, 2.6 * Q, 2.6 * Q), sub=2), "head", INK, "skin") for s in (1, -1)]
+    b.build(voxel=0.0062, smooth=4, band=0.0028, wband=0.032)
+    EYE = [(-0.95, -0.05), (-0.7, 0.45), (0.0, 0.62), (0.7, 0.45), (0.98, 0.0), (0.6, -0.55), (0.0, -0.72), (-0.65, -0.55)]
+    def look(u, v):
+        c = np.tile(srgb("#FAFAF0"), (len(u), 1)); q = np.hypot((u + 0.18) / 0.40, (v + 0.02) / 0.62); c[q < 1] = srgb(INK); c[np.hypot((u + 0.22) / 0.10, (v - 0.10) / 0.22) < 1] = srgb("#FFFFFF"); return c
+    L_.eyes(b, k, B, [(at(426, 94, 0.0), N * 0.95 + E * 0.24 + UP * 0.1), (at(426, 94, 0.0), -N * 0.95 + E * 0.24 + UP * 0.1)], (0.036, 0.030), EYE, look, GREENLT, rimwide=1.12, cut=(0.2, 0.25), shut=0.9, lw=0.22); k.export(out)
 
 
 if __name__ == "__main__":

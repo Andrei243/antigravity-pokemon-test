@@ -1,332 +1,72 @@
-# Great Tusk sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Great Tusk (No. 984) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/greattusk.py -- <the export's Great Tusk.glb> <out.glb>
-#
-# Donphan's ancient past, a design of its own (Phanpy's stub legs and on_ell are borrowed, nothing else). From the
-# references: a heavy pale blue-grey barrel of a body, low, its belly near the ground; a dark violet plate of armour
-# over the whole back and the crown, its hem jagged down the flanks, rows of pink-red spikes along its ridge and down
-# its sides; the plate runs on over the brow and down in front of the face as a broad, thick band of segments to the
-# ground, curling back under at its foot (the wheel it rolls on), pink spikes along its edges; two huge cream tusks
-# out of the face low beside the band, forward and out, then up and curling back in, each a great C as tall as the
-# body; a narrow dark violet ear out of each side of the head under the plate, pointing forward, red underneath;
-# a small slanted yellow eye ringed red under the plate's brow; a jagged white grin on each cheek; a cluster of red
-# diamonds on each flank under the hem; short thick legs hidden in ruffs of spiky pink-red fur, cream claws; a long
-# tail trailing back and a little out, pale below and dark violet above with plates along its top.
-# Written to be grown from (irontreads.py imports it with sibling("greattusk")): the band, the spikes and the eye are
-# functions with their sizes and colours as arguments; the build is under the main guard.
-# Bones: body (0, 0.02, 0.32), head (0, -0.22, 0.32), ears (+-0.09, -0.24, 0.34), legs (+-0.13, -0.14, 0.24), hind legs
-# (+-0.13, 0.17, 0.24), tail (0, 0.29, 0.36).
+# From its two pictures: an elephant from when things were worse. Slate-blue under a purple hide that hangs over it like armour, a crest of
+# pink spikes from brow to tail, a segmented trunk as thick as a leg, tusks curled right over, and pink fur at its feet.
+# In the picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, hull, slab, sheet, outward, polygon, srgb, inside, unit, eye_look, args,
-                       sibling, tri)
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-p = sibling("phanpy")
-on_ell = p.on_ell
-
-GREY, BELLY = "#A9B8D8", "#9CABCC"
-ARMOUR, GROOVE = "#4E4282", "#2C2448"
-SPIKE, SPIKE_DARK = "#E43C6C", "#B42850"
-RED_SPOT = "#C8203A"
-TUSK, CLAW = "#E9E0C6", "#F1EADA"
-FUR, FUR_DARK = "#E44C78", "#B02E54"
-INK, YELLOW, EYE_RED, WHITE = "#16141E", "#F4D23C", "#D83A5C", "#FFFFFF"
-
-H = np.array([0.0, -0.23, 0.31])               # the head's middle
-HR = np.array([0.15, 0.13, 0.14])
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+HIDE, HIDELT, HIDEDK, BLUE, BLUELT, BLUEDK, PINK, PINKLT, PINKDK, BONE, BONELT, BONEDK, YEL, RED, INK = "#54407A", "#7C66A4", "#362752", "#90ACC4", "#BCD2E4", "#607C96", "#E43A6E", "#F87CA0", "#A81E48", "#EEE8D0", "#FCFAEC", "#C0B692", "#F2D63A", "#C42A48", "#17131A"
+B = L_.Short(290, 438, 0.00208, 0.65); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-# --- a smooth line and its points evenly spaced ----------------------------------------------------------------------
-def path(pts, n):
-    """n points evenly along a smooth line through pts (y, z) in the midline, with their tangents and its length."""
-    P = np.array([(0.0, y, z) for y, z in pts])
-    ext = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]])
-    fine = []
-    for i in range(len(P) - 1):
-        p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
-        for t in np.linspace(0, 1, 40, endpoint=False):
-            fine.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
-                               + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
-    fine.append(P[-1])
-    fine = np.array(fine)
-    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(fine, axis=0), axis=1))])
-    at = np.linspace(0, s[-1], n)
-    Q = np.stack([np.interp(at, s, fine[:, j]) for j in range(3)], axis=1)
-    T = np.gradient(Q, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
-    return Q, T, s[-1]
+def stone(b, n, P, bone, base, light, dark, merge=3, surface="shell"):
+    """A block with flat faces from its corners, each face shaded by the way it looks."""
+    V, F = hull(P, merge=merge); V = np.array(V); K = np.zeros((len(V), 3)); L = unit(*(N * 0.55 - E * 0.25 + UP * 0.6))
+    for f in F:
+        q = V[list(f)]; m = np.cross(q[1] - q[0], q[2] - q[0]); a = float(np.clip((m / max(1e-12, np.linalg.norm(m))) @ L, -1, 1)); K[list(f)] = srgb(base) * (1 - abs(a)) + srgb(light if a > 0 else dark) * abs(a)
+    b.add(n, (V, F), None, bone, tint=K, fuse=False, surface=surface)
 
 
-# --- a spike: a flat-faced solid from a base on a surface out along a direction ----------------------------------------
-def spike(k, name, at, n, d, length, base, col, bone, flat=0.55, surface="shell"):
-    """A kite-sectioned spike: its base a diamond about `at` (sunk a little under the surface of normal n), its tip
-    `length` along d. flat: its thickness across against its width along d's side."""
-    n = unit(*n); d = unit(*d)
-    side = np.cross(d, n)
-    if np.linalg.norm(side) < 1e-3:
-        side = np.cross(d, (1.0, 0, 0))
-    side /= np.linalg.norm(side)
-    up = np.cross(side, d)
-    a = np.array(at, float) - n * base * 0.5
-    pts = [a + side * base, a - side * base, a + up * base * flat, a - up * base * flat,
-           a - d * base * 0.6, a + d * length]
-    k.add(name, hull(pts), col, bone, fuse=False, surface=surface)
+def sharp(P, f=0.12):
+    """A line's corners kept: each is two points close by."""
+    P = [np.array(p, float) for p in P]; O = [P[0]]
+    for a, p, c in zip(P, P[1:], P[2:]): O += [p + (a - p) * f, p + (c - p) * f]
+    return O + [P[-1]]
 
 
-# --- the band of segments: armour from the brow (or the back) down in front of the face -------------------------------
-def band(k, line, n, width, depth, block, groove, bone, strips=3, core=0.75, core_from=0.0, extra=None, surface="shell"):
-    """
-    A band of n blocks along line (y, z points in the midline): a dark fused core along it (core_from 0..1 of the way
-    on) and over it a flat-faced block a step, each cut into strips across so it can curve. width(f), depth(f) give its
-    half width and thickness at f (0..1 along). bone(f) names a block's bone. extra(k, i, c, t, N, X, w, d, half) adds a
-    block's own pieces (spikes, panels), with its middle c on the line, its tangent t, its outward normal N.
-    """
-    Q, T, L = path(line, 120)
-    f = np.linspace(0, 1, len(Q))
-    w, d = width(f), depth(f)
-    X = np.array([1.0, 0, 0])
-    sel = f >= core_from
-    k.add("bandcore", tube(Q[sel][:-2:5], d[sel][:-2:5] * core), groove, bone(0.9), surface=surface)
-    for i in range(n):
-        g = (i + 0.5) / n
-        j = int(round(g * (len(Q) - 1)))
-        c, t = Q[j], T[j]
-        N = np.cross(t, X); N /= np.linalg.norm(N)
-        if N @ (c - np.array([0, 0.0, 0.3])) < 0:
-            N = -N
-        hl = L / n * 0.47
-        wi, di = float(width(np.array([g]))[0]), float(depth(np.array([g]))[0])
-        ch = min(0.016, hl * 0.35)
-        cuts = np.linspace(-wi, wi, strips + 1)
-        for q in range(strips):
-            b0, b1 = cuts[q] - 0.002, cuts[q + 1] + 0.002
-            pts = []
-            for b in (b0, b1):
-                drop = -0.25 * di * (b / wi) ** 2
-                edge = ch if abs(b) > wi - 0.01 else 0.0
-                for a in (-hl, hl):
-                    pts.append(c + t * a + X * b + N * (drop - di * 0.55))
-                    pts.append(c + t * a + X * b + N * (drop + di - ch - edge * 0.5))
-                for a in (-hl + ch, hl - ch):
-                    pts.append(c + t * a + X * b + N * (drop + di - edge))
-            k.add(f"band{i}_{q}", hull(pts), block, bone(g), fuse=False, surface=surface)
-        if extra:
-            extra(k, i, c, t, N, X, wi, di, hl, bone(g))
+def ringed(c, rs, zs, n=10, q=0.2, sq=1.0):
+    return [np.array(c) + (E * math.cos(a) + N * math.sin(a) * sq) * r * Q - UP * z * Q for r, z in zip(rs, zs) for a in np.linspace(0, 2 * math.pi, n + 1)[:-1] + q]
 
 
-# --- the plate over the back: a thick sheet with a jagged hem ---------------------------------------------------------
-PLATE_Y = np.array([-0.31, -0.22, -0.10, 0.05, 0.20, 0.34])
-PLATE_RIDGE = np.array([0.49, 0.535, 0.56, 0.565, 0.535, 0.43])
-PLATE_HALF = np.array([0.155, 0.195, 0.228, 0.238, 0.228, 0.175])
-PLATE_HEM = np.array([0.36, 0.31, 0.275, 0.265, 0.275, 0.315])
-TEETH = 6                                         # the hem's points down each flank
-
-
-def plate_at(u, t):
-    """A point of the plate's middle surface: u 0..1 front to back, t the angle from the ridge (+ to +X)."""
-    y = PLATE_Y[0] + (PLATE_Y[-1] - PLATE_Y[0]) * u
-    zr = np.interp(y, PLATE_Y, PLATE_RIDGE)
-    a = np.interp(y, PLATE_Y, PLATE_HALF)
-    hem = np.interp(y, PLATE_Y, PLATE_HEM)
-    zc = (hem + 0.323 * zr) / 1.323                  # the hem lies at t = 1.9 rad
-    return np.stack([a * np.sin(t), y, zc + (zr - zc) * np.cos(t)], axis=-1)
-
-
-def plate_reach(u):
-    """How far down a flank the plate reaches at u: a row of points (a jagged hem)."""
-    return 1.72 + 0.26 * (1 - np.abs(tri(u * TEETH + 0.5)))
-
-
-def plate(k, col=ARMOUR, thick=0.026):
-    def at(u, v):
-        uu = 0.004 + 0.992 * u
-        t = (v * 2 - 1) * plate_reach(uu)
-        return plate_at(uu, t)
-    k.add("plate", outward(sheet(at, 90, 61, thick)), col, "body", fuse=False, surface="shell")
-
-
-def plate_point(u, t, lift=0.013):
-    """A point on the plate's outer face and its normal there."""
-    e = 1e-3
-    c = plate_at(np.array(u), np.array(t))
-    du = (plate_at(np.array(u + e), np.array(t)) - plate_at(np.array(u - e), np.array(t)))
-    dt = (plate_at(np.array(u), np.array(t + e)) - plate_at(np.array(u), np.array(t - e)))
-    nn = np.cross(du, dt); nn /= np.linalg.norm(nn)
-    if nn[2] < -0.5 or (nn @ (c - np.array([0, c[1], 0.33]))) < 0:
-        nn = -nn
-    return c + nn * lift, nn
-
-
-def plate_spikes(k):
-    """Rows of pink spikes: the ridge's, tall, leaning back; two rows down each side, shorter."""
-    for i, u in enumerate(np.linspace(0.1, 0.88, 6)):
-        c, nn = plate_point(u, 0.0, 0.006)
-        L = 0.11 - 0.04 * abs(u - 0.45)
-        spike(k, f"ridge{i}", c, nn, nn * 0.75 + np.array([0, 0.75, 0]), L, 0.042, SPIKE, "body")
-    for row, (t0, n_, L, b) in enumerate(((0.75, 5, 0.085, 0.036), (1.38, 5, 0.065, 0.03))):
-        for i, u in enumerate(np.linspace(0.14 + 0.05 * row, 0.86, n_)):
-            for s in (1, -1):
-                c, nn = plate_point(u, s * t0, 0.006)
-                col = SPIKE if (i + row) % 3 else SPIKE_DARK
-                spike(k, f"side{row}_{i}{'R' if s > 0 else 'L'}", c, nn, nn * 0.8 + np.array([0, 0.6, 0.15]), L, b,
-                      col, "body")
-
-
-# --- the eye: a small slanted yellow almond with a slit, ringed red ----------------------------------------------------
-def slit_eye(yellow=YELLOW, ring=EYE_RED, ink=INK):
-    Y, Rg, K, Wt = srgb(yellow), srgb(ring), srgb(ink), srgb(WHITE)
+def greattusk(src, out):
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=BLUE: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    from sculptkit import lumpy
+    A("body", T([(180, 280, 0.05), (260, 282, 0.02), (340, 290, 0.0), (420, 300, -0.02)], [74, 92, 88, 60], 46)); A("head", ell(at(176, 292, 0.10), (74 * Q, 66 * Q, 74 * Q), sub=5), "head"); A("tailb", T([(420, 310, -0.02), (480, 318, -0.02), (520, 312, -0.02)], [40, 20, 6], 28), "tail")
+    # the hide: a dome over the back, its flank edge flaring out, the tail's sheath
+    V, F = T([(136, 240, 0.08), (186, 214, 0.05), (256, 206, 0.02), (330, 216, 0.0), (396, 246, -0.012), (446, 280, -0.02)], [36, 54, 63, 57, 40, 20], 46); V = np.array(V); V = V + N * ((V - np.array(at(260, 200, 0.02))) @ N)[:, None] * 0.50; J("dome", (V, F), "body", HIDE, "leather"); J("tailsh", T([(424, 262, -0.02), (470, 282, -0.02), (510, 292, -0.02), (544, 302, -0.02)], [34, 24, 15, 1.2], 28), "tail", HIDE, "leather")
+    for s in (1, -1): J(f"skirt{s}", hull([np.array(at(*p)) for p in ((186, 208, 0.150 * s), (240, 184, 0.150 * s), (330, 208, 0.140 * s), (214, 246, 0.215 * s), (270, 250, 0.228 * s), (340, 262, 0.214 * s), (404, 280, 0.180 * s), (400, 250, 0.10 * s), (214, 244, 0.185 * s), (270, 246, 0.195 * s), (340, 258, 0.18 * s), (404, 276, 0.15 * s))], merge=4), "body", HIDE, "leather")
+    J("earfar", hull([np.array(at(*p)) for p in ((44, 240, -0.03), (110, 222, 0.0), (130, 238, 0.02), (100, 250, 0.0), (110, 222, -0.03), (110, 244, -0.03))], merge=1), "earR", HIDE, "leather")
+    # the trunk in its rings
+    G = [(150, 232, 0.150), (136, 278, 0.195), (132, 326, 0.215), (142, 376, 0.218), (162, 412, 0.210)]; J("trunk", T(G, [50, 48, 47, 45, 42], 40), "head", HIDE, "leather"); J("trunkt", ell(at(166, 418, 0.205), (45 * Q, 42 * Q, 23 * Q), sub=5), "head", HIDE, "leather")
+    for i, (x, y, z, r) in enumerate(((137, 266, 0.186, 51), (131, 308, 0.210, 50), (136, 350, 0.217, 49), (150, 390, 0.215, 47))): J(f"fold{i}", tube([np.array(at(x, y, z)) + (E * math.cos(a) + N * math.sin(a)) * r * Q for a in np.linspace(0, 2 * math.pi, 41)], [5 * Q] * 41, seg=10, per=1), "head", HIDEDK, "leather")
+    # pink spikes: brow, trunk, back, tail
+    sp = lambda n, x, y, u, v, d, w, bone, e=0.0: stone(b, n, [np.array(at(x - w, y + 4, d)), np.array(at(x + w, y + 4, d)), np.array(at(x, y + 6, d + 0.022)), np.array(at(x, y + 6, d - 0.022)), np.array(at((x + u) / 2 - w * 0.75, (y + v) / 2, d + e / 2)), np.array(at((x + u) / 2 + w * 0.6, (y + v) / 2, d + e / 2)), np.array(at(u, v, d + e))], bone, PINK, PINKLT, PINKDK, 1)
+    for i, (x, y, u, v, d, w) in enumerate(((152, 204, 174, 158, 0.07, 13), (198, 166, 222, 126, 0.05, 15), (228, 150, 264, 114, 0.03, 18), (274, 140, 304, 122, 0.01, 14), (314, 146, 354, 118, 0.0, 18), (352, 166, 398, 150, -0.01, 17), (386, 192, 422, 178, -0.015, 14), (414, 218, 446, 208, -0.02, 13), (440, 256, 464, 238, -0.02, 11), (470, 272, 486, 260, -0.02, 8), (494, 282, 508, 272, -0.02, 7), (516, 290, 530, 280, -0.02, 6))): sp(f"spine{i}", x, y + 6, u, v, d, w * 1.35, "body" if i < 8 else "tail")
+    for s in (1, -1): [sp(f"side{s}{i}", x, y, u, v, d * s, 9, "body", 0.012 * s) for i, (x, y, u, v, d) in enumerate(((172, 222, 170, 196, 0.15), (262, 166, 294, 146, 0.11), (222, 204, 236, 186, 0.165)))]
+    for i, (x, y, z) in enumerate(((118, 276, 0.232), (136, 272, 0.260), (156, 276, 0.268), (112, 354, 0.268))): J(f"stud{i}", T([(x, y + 22, z - 0.004), (x, y + 4, z + 0.012), (x + 1, y - 18, z - 0.008)], [3, 9, 0.9], 14), "head", PINK, "shell")
+    # the tusks, right over
+    J("tuskL", T([(312, 392, 0.235), (300, 352, 0.262), (276, 290, 0.278), (240, 222, 0.268), (202, 194, 0.250), (174, 210, 0.245), (168, 248, 0.250)], [24, 25, 23, 20, 16, 11, 1.4], 30), "head", BONE, "shell"); J("tuskR", T([(106, 338, 0.120), (62, 334, 0.100), (24, 294, 0.080), (18, 240, 0.075), (50, 196, 0.085), (92, 190, 0.110), (122, 226, 0.140)], [22, 24, 23, 21, 17, 12, 1.4], 30), "head", BONE, "shell"); J("jowl", T([(218, 336, 0.130), (270, 362, 0.180), (308, 384, 0.215)], [40, 32, 25], 28), "head", BLUE, "skin")
+    # legs and their pink fur
+    for t, x, y0, y1, d, r, bn in (("L", 300, 336, 420, 0.105, 42, "legL"), ("R", 224, 340, 396, -0.075, 34, "legR"), ("hL", 406, 326, 384, 0.050, 40, "hindL"), ("hR", 350, 336, 380, -0.115, 34, "hindR")):
+        A("leg" + t, T([(x, y0, d * 0.8), (x, y1 - 22, d)], [r * 1.1, r], 30), bn); c = np.array(at(x, y1 - 24, d)); J("fur" + t, ell(c, (r * 1.12 * Q, r * 1.10 * Q, 20 * Q), sub=4), bn, PINK, "fur")
+        for i in range(14): a = i * math.pi / 7 + 0.15; v = E * math.cos(a) + N * math.sin(a); z_ = 12 if i % 2 else -6; J(f"tuft{t}{i}", tube([c + v * r * 0.70 * Q + UP * (14 + z_) * Q, c + v * r * 1.16 * Q + UP * z_ * Q, c + v * r * 1.46 * Q - UP * (20 - z_) * Q], [17 * Q, 14 * Q, 0.9 * Q], seg=12, per=6), bn, PINK, "fur")
+        [J(f"nail{t}{i}", T([(x - 16 + 22 * i, y1 - 10, d + r * Q * (0.75 - 0.2 * abs(i))), (x - 22 + 24 * i, y1 + 2, d + r * Q * (1.05 - 0.2 * abs(i))), (x - 26 + 26 * i, y1 + 10, d + r * Q * (1.2 - 0.2 * abs(i)))], [11, 11, 2], 14), bn, BONE, "shell") for i in (-1, 0, 1)]
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.paint(lambda P: 0.35 * smoothstep(320, 380, X(P)[:, 1]), BLUEDK, on=["body", "leg"])
+    from mathutils import Vector
+    tree = b.skin(0.007, 4); on = lambda x, y: (lambda h: 0.0 if h is None else 0.6 - (Vector(at(x, y, 0.6)) - h).length)(tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-N))[0]); Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at
+    for i, (x, y, r) in enumerate(((360, 298, 14), (374, 272, 9), (390, 294, 8))): h = tree.ray_cast(Vector(np.array(at(x, y, 0.6))), Vector(-N))[0]; J(f"mark{i}", ell(np.array(h), (r * Q, r * 0.35 * Q, r * 1.05 * Q), sub=3), "body", RED, "skin")
+    J("lid", hull([np.array(at(*p)) for p in ((206, 278, 0.232), (240, 268, 0.236), (246, 282, 0.232), (212, 290, 0.236), (206, 278, 0.17), (246, 282, 0.17))], merge=1), "head", BLUEDK, "skin") if False else None
+    b.build(voxel=0.0078, smooth=4, band=0.003, wband=0.038)
+    EYE = [(-0.95, -0.30), (0.0, 0.10), (0.95, 0.55), (0.90, -0.30), (0.10, -0.70), (-0.6, -0.65)]
     def look(u, v):
-        c = np.tile(Rg, (len(u), 1))
-        r = np.hypot(u / 0.8, v / 0.72)
-        c[r < 1] = Y
-        c[(np.abs(u + 0.05) < 0.17) & (np.abs(v) < 0.62)] = K
-        c[np.hypot((u - 0.32) / 0.16, (v - 0.28) / 0.16) < 1] = Wt
-        return c
-    return look
-
-
-def almond(th):
-    """An almond: pointed at both ends."""
-    return 0.62 + 0.38 * abs(math.cos(th)) ** 0.5 if abs(math.sin(th)) > 0 else 1.0
-
-
-def eyes(k, centre, normal, half, lid, look=None, up=(0, 0.25, 1)):
-    look = look or slit_eye()
-    L, K = srgb(lid), srgb(INK)
-    def lay(state):
-        if state == "Fierce":
-            def f(u, v, look=look):
-                c = look(u, v)
-                edge = 0.18 + 0.45 * u
-                c[v > edge] = L
-                c[np.abs(v - edge) < 0.16] = K
-                return c
-        else:
-            f = eye_look(state, look, L, K, line=0.2)
-        k.decal(centre, normal, half, f, eps=0.003, rings=20, segs=56, mirror=True, up=up)
-    return lay
-
-
-# --- Great Tusk ------------------------------------------------------------------------------------------------------
-TRUNK = [(-0.27, 0.47), (-0.36, 0.455), (-0.435, 0.39), (-0.475, 0.29), (-0.49, 0.19), (-0.475, 0.1),
-         (-0.435, 0.065), (-0.38, 0.065)]
-TUSK_PATH = [(0.1, -0.32, 0.2), (0.16, -0.42, 0.14), (0.22, -0.53, 0.15), (0.258, -0.62, 0.23), (0.265, -0.645, 0.34),
-             (0.242, -0.605, 0.44), (0.197, -0.525, 0.48), (0.158, -0.455, 0.47)]
-TUSK_R = [0.042, 0.04, 0.036, 0.031, 0.026, 0.02, 0.014, 0.008]
-
-
-def trunk_pads(k, i, c, t, N, X, w, d, hl, bone):
-    """A pink spike on each edge of a block, out and back along the band."""
-    for s in (1, -1):
-        at = c + X * s * (w - 0.004) + N * d * 0.3
-        out = X * s * 0.8 + N * 0.35 - t * 0.35
-        spike(k, f"pad{i}{'R' if s > 0 else 'L'}", at, X * s, out, 0.045, 0.022, SPIKE, bone)
-
-
-def ears(k):
-    """A narrow dark violet ear out of each side of the head under the plate, pointing forward and out, red under."""
-    o = np.array([0.125, -0.25, 0.37])
-    ex = unit(0.45, -0.88, -0.12)
-    ez = unit(0.0, 0.1, 1.0)
-    out = [(0.0, -0.038), (0.07, -0.036), (0.15, -0.02), (0.215, 0.0), (0.15, 0.014), (0.07, 0.03), (0.0, 0.036)]
-    k.add("ear", slab(out, o, ex, ez, 0.024), ARMOUR, "ear{s}", fuse=False, mirror=True, surface="shell")
-    red = [(0.02, -0.03), (0.07, -0.029), (0.15, -0.016), (0.19, -0.004), (0.15, 0.0), (0.07, -0.004), (0.02, -0.004)]
-    k.add("earred", slab(red, o - np.array([0, 0, 0.004]), ex, ez, 0.028), SPIKE, "ear{s}", fuse=False, mirror=True,
-          surface="skin")
-
-
-def fur_ruffs(k, x, ys):
-    """A ruff of spiky pink-red fur round each ankle: shards out and down, two pinks."""
-    for y, bone in ((ys[0], "leg{s}"), (ys[1], "hind{s}")):
-        for tier, (z, m, L, b, rr) in enumerate(((0.13, 8, 0.075, 0.036, 0.066), (0.075, 9, 0.065, 0.032, 0.072))):
-            for j in range(m):
-                a = 2 * math.pi * (j + 0.5 * tier) / m + 0.2
-                r = np.array([math.cos(a), math.sin(a), 0.0])
-                at = np.array([x, y, z]) + r * rr
-                d = r * 0.8 + np.array([0, 0, -0.6])
-                col = FUR if (j + tier) % 3 else FUR_DARK
-                spike(k, f"fur{y:+.2f}_{tier}{j}", at, r, d, L, b, col, bone, flat=0.6, surface="fur")
-    def lower_leg(P):
-        return inside(P[:, 2] - 0.11, 0.003)
-    k.paint(lower_leg, FUR, on=["leg", "hind"])
-
-
-def mirror_last(k, n):
-    """Copy the last n loose parts to -X (their bone's R to L)."""
-    for part in list(k.parts[-n:]):
-        k.parts.append(dict(part, name=part["name"] + "L", V=part["V"] * np.array([-1, 1, 1]),
-                            F=[f[::-1] for f in part["F"]], bone=part["bone"].replace("R", "L")))
-
-
-def great_tusk(src, out_path):
-    k = Kit(src, coat="shell")
-    def barrel(V):
-        V = V.copy()
-        V[:, :2] *= (1 + 0.1 * np.clip(-V[:, 2], 0, 1))[:, None]
-        return V
-    k.add("body", ell((0, 0.04, 0.29), (0.2, 0.27, 0.205), deform=barrel), GREY, "body")
-    k.add("back", ell((0, 0.04, 0.37), (0.19, 0.27, 0.165)), GREY, "body")
-    k.add("rump", ell((0, 0.19, 0.27), (0.19, 0.15, 0.16)), GREY, "body")
-    k.add("chest", ell((0, -0.13, 0.27), (0.18, 0.14, 0.16)), GREY, "body")
-    k.add("head", ell(H, HR), GREY, "head")
-    k.add("jaw", ell((0, -0.3, 0.21), (0.12, 0.085, 0.08)), GREY, "head")
-    # the plate and its spikes
-    plate(k)
-    plate_spikes(k)
-    # the band over the brow and down to the ground
-    band(k, TRUNK, 9, lambda f: np.interp(f, [0, 0.3, 1], [0.1, 0.098, 0.086]),
-         lambda f: np.interp(f, [0, 0.4, 1], [0.055, 0.06, 0.055]), ARMOUR, GROOVE,
-         lambda f: "head", extra=trunk_pads)
-    ears(k)
-    # the tusks
-    k.add("tusk", tube(TUSK_PATH, TUSK_R, seg=20), TUSK, "head", fuse=False, mirror=True, surface="shell")
-    # legs, claws and ruffs of fur
-    p.legs(k, 0.13, -0.14, 0.17, 0.17, (0.1, 0.1, 0.1), 0.07, (0.08, 0.088, 0.032), GREY, CLAW, nails=3,
-           nail_size=0.028)
-    n0 = len(k.parts)
-    fur_ruffs(k, 0.13, (-0.15, 0.16))
-    shards = [q for q in k.parts[n0:] if q["name"].startswith("fur")]
-    for q in shards:
-        q["bone"] = q["bone"].format(s="R")
-        k.parts.append(dict(q, name=q["name"] + "L", V=q["V"] * np.array([-1, 1, 1]), F=[f[::-1] for f in q["F"]],
-                            bone=q["bone"].replace("R", "L")))
-    # the tail: long, back and a little out, dark violet plates along its top
-    TAIL = [(0, 0.27, 0.34), (0.02, 0.37, 0.28), (0.06, 0.46, 0.22), (0.11, 0.53, 0.18), (0.15, 0.58, 0.17)]
-    k.add("tail", tube(TAIL, [0.072, 0.056, 0.04, 0.026, 0.013]), GREY, "tail")
-    TP = np.array(TAIL)
-    def tail_top(P):
-        z_line = np.interp(P[:, 1], TP[:, 1], TP[:, 2])
-        return inside(z_line + 0.006 - P[:, 2], 0.003) * (P[:, 1] > 0.3)
-    k.paint(tail_top, ARMOUR, on=["tail"])
-    for i, g in enumerate((0.2, 0.38, 0.56, 0.74)):
-        Q, T, L = path([(y, z) for _, y, z in TAIL], 60)
-        j = int(g * 59)
-        x = np.interp(Q[j][1], TP[:, 1], TP[:, 0])
-        r = np.interp(Q[j][1], TP[:, 1], [0.072, 0.056, 0.04, 0.026, 0.013])
-        c = np.array([x, Q[j][1], Q[j][2] + r * 0.85])
-        spike(k, f"tailplate{i}", c, (0, -0.2, 1), (0.1, 0.7, 0.75), 0.06 - 0.008 * i, 0.03 - 0.004 * i, ARMOUR,
-              "tail")
-    # red diamonds on the flanks, under the hem
-    diamond = polygon([(1, 0), (0, 1), (-1, 0), (0, -1)])
-    for (y, z, s) in ((0.09, 0.205, 0.036), (0.15, 0.235, 0.023), (0.155, 0.18, 0.021), (0.05, 0.165, 0.02)):
-        d = unit(1.0, (y - 0.04) / 0.27, (z - 0.29) / 0.205 * 0.9)
-        c = on_ell((0, 0.04, 0.29), (0.2 * (1 + 0.1 * max(0, 0.29 - z) / 0.205), 0.27, 0.205), d)
-        k.decal(c, d, (s, s), RED_SPOT, eps=0.003, outline=diamond, rings=8, segs=40, mirror=True)
-    # a jagged white grin on each cheek
-    Wt, K, G = srgb(WHITE), srgb(INK), srgb(GREY)
-    def grin(u, v):
-        c = np.tile(G, (len(u), 1))
-        zig = 0.42 * tri((u + 1) * 1.25)
-        band_ = np.abs(v - zig) < 0.62
-        c[band_] = K
-        c[np.abs(v - zig) < 0.32] = Wt
-        return c
-    gd = unit(0.74, -0.55, -0.38)
-    k.decal(on_ell(H, HR, gd), gd, (0.05, 0.022), grin, eps=0.003, rings=12, segs=56, mirror=True, up=(0, 0.3, 1))
-    k.build(voxel=0.0065, smooth=5, band=0.006)
-    ed = unit(0.82, -0.5, 0.12)
-    k.eye_states(eyes(k, on_ell(H, HR, ed), ed, (0.03, 0.021), GREY))
-    k.export(out_path)
+        c = np.tile(srgb(YEL), (len(u), 1)); c[np.hypot((u + 0.1) / 0.16, (v + 0.2) / 0.3) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(222, 284, 0.2), N * 0.93 + E * 0.36), (at(112, 288, 0.12), N * 0.36 - E * 0.93)], (0.034, 0.028), EYE, look, BLUELT, rimwide=1.1, cut=(0.15, 0.2), shut=0.9, lw=0.22); k.export(out)
 
 
 if __name__ == "__main__":
-    great_tusk(*args())
+    greattusk(*args())

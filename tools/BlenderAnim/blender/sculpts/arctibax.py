@@ -1,126 +1,59 @@
-# Arctibax sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Arctibax (No. 997) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/arctibax.py -- <the export's Arctibax.glb> <out.glb>
-#
-# Frigibax grown (frigibax.py: the same yellow eye cut by a brow, the same pale claws and ice, the same dark fin), from
-# the references: a slate-blue dragon crouched forward on two legs, its trunk leaning, a thick neck curving up to a
-# head held forward. A mask of ice over the head: a pale visor across the brow cutting the top of each yellow eye,
-# and the snout and jaw cased in ice ending in a hook at the chin. A great dark rounded fin on the back with tall
-# jagged spikes of ice standing up in front of it. Long arms hanging forward to near the ground, three pale claws to
-# each hand and an orange V hanging from the back of each wrist. Pale grey patches on the chest and the lower belly,
-# heavy thighs, short shins, feet of three pale claws, a long tail out behind.
+# From its two pictures: a young dragon that wears the winter. A round blue head shut in a beak of ice, one frowning yellow eye, spikes of
+# clear ice standing against a dark sail at the back, and a pair of orange blades folded at each wrist. In the picture's
+# pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, unit, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-fb = sibling("frigibax")
-bg = fb.bg
-
-SLATE = "#6E88A5"
-PALE = "#A9B7C6"
-ORANGE = "#F39B28"
-SPIKE = "#BEDDEE"
-ICE, FIN, CLAW = fb.ICE, fb.FIN, fb.CLAW
-
-HC, HR = np.array([0.0, -0.215, 0.47]), np.array([0.082, 0.09, 0.074])     # the skull
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+BLUE, BLUELT, BLUEDK, ICE, ICELT, ICEDK, SAIL, GOLD, GOLDDK, YEL, PALE, WHITE, INK = "#6088A4", "#90B4CC", "#3E5E78", "#BCE4EE", "#EAFAFE", "#7CB0C8", "#3C4E68", "#F0A428", "#B0700C", "#F6D030", "#A8C4D0", "#FAFCFE", "#17131A"
+B = L_.Short(258, 519, 0.00182, 0.84); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def prong(a, b, w0, w1, t):
-    """A flat-faced bar from a to b, w0 wide at a and w1 at b, t thick: a hull (one leg of the orange V)."""
-    a, b = np.array(a, float), np.array(b, float)
-    d = unit(*(b - a))
-    side = np.cross(d, (0, 1.0, 0))
-    if np.linalg.norm(side) < 1e-3:
-        side = np.array([1.0, 0, 0])
-    side /= np.linalg.norm(side)
-    up = np.cross(side, d)
-    P = []
-    for c, w in ((a, w0), (b, w1)):
-        for s in (1, -1):
-            for q in (1, -1):
-                P.append(c + up * s * w / 2 + side * q * t / 2)
-    return hull(P)
+def stone(b, n, P, bone, base, light, dark, merge=3, surface="shell"):
+    """A block with flat faces from its corners, each face shaded by the way it looks."""
+    V, F = hull(P, merge=merge); V = np.array(V); K = np.zeros((len(V), 3)); L = unit(*(N * 0.55 - E * 0.25 + UP * 0.6))
+    for f in F:
+        q = V[list(f)]; m = np.cross(q[1] - q[0], q[2] - q[0]); a = float(np.clip((m / max(1e-12, np.linalg.norm(m))) @ L, -1, 1)); K[list(f)] = srgb(base) * (1 - abs(a)) + srgb(light if a > 0 else dark) * abs(a)
+    b.add(n, (V, F), None, bone, tint=K, fuse=False, surface=surface)
+
+
+def sharp(P, f=0.12):
+    """A line's corners kept: each is two points close by."""
+    P = [np.array(p, float) for p in P]; O = [P[0]]
+    for a, p, c in zip(P, P[1:], P[2:]): O += [p + (a - p) * f, p + (c - p) * f]
+    return O + [P[-1]]
+
+
+def ringed(c, rs, zs, n=10, q=0.2, sq=1.0):
+    return [np.array(c) + (E * math.cos(a) + N * math.sin(a) * sq) * r * Q - UP * z * Q for r, z in zip(rs, zs) for a in np.linspace(0, 2 * math.pi, n + 1)[:-1] + q]
 
 
 def arctibax(src, out):
-    k = Kit(src, coat="scales")
-
-    # --- the trunk leaning forward, the chest up toward a thick neck -------------------------------------------------
-    k.add("trunk", ell((0, 0.03, 0.27), (0.11, 0.15, 0.12), rot=(-22, 0, 0)), SLATE, "body")
-    k.add("chest", ell((0, -0.09, 0.33), (0.092, 0.085, 0.1)), SLATE, "body")
-    k.add("neck", tube([(0, -0.09, 0.34), (0, -0.15, 0.41), (0, -0.19, 0.45)], [0.075, 0.066, 0.06]), SLATE, "head")
-
-    # --- the head held forward, its snout cased in ice ---------------------------------------------------------------
-    k.add("skull", ell(HC, HR), SLATE, "head")
-    k.add("snout", ell((0, -0.3, 0.446), (0.06, 0.07, 0.052), rot=(12, 0, 0)), ICE, "head", surface="shell")
-    k.add("jaw", ell((0, -0.28, 0.405), (0.058, 0.07, 0.035), rot=(18, 0, 0)), ICE, "head", surface="shell")
-    # the hook of ice at the chin
-    k.add("hook", bg.fang((0, -0.335, 0.41), (0, 0.35, -1), 0.065, 0.06, up=(0, 1, 0)), ICE, "head", fuse=False,
-          surface="shell")
-    # the visor across the brow: a hard plate of ice, its point forward over the snout, its wings over the eyes
-    k.add("visor", hull([(0, -0.375, 0.492), (0, -0.35, 0.465), (0.088, -0.27, 0.522), (-0.088, -0.27, 0.522),
-                         (0.09, -0.285, 0.495), (-0.09, -0.285, 0.495), (0.075, -0.15, 0.53), (-0.075, -0.15, 0.53),
-                         (0, -0.2, 0.552), (0, -0.27, 0.548), (0.03, -0.22, 0.5), (-0.03, -0.22, 0.5)]),
-          ICE, "head", fuse=False, surface="shell")
-
-    # --- the fin: a great dark rounded fan on the back, banked a little to +X, spikes of ice in front of it ----------
-    ez = unit(math.sin(math.radians(14)), 0, math.cos(math.radians(14)))
-    FN = [(-0.05, 0.33), (-0.04, 0.43), (-0.01, 0.51), (0.04, 0.565), (0.1, 0.585), (0.15, 0.56), (0.185, 0.5),
-          (0.195, 0.42), (0.18, 0.33), (0.09, 0.28)]
-    k.add("fin", slab(FN, (0, 0, 0), (0, 1, 0), ez, 0.026), FIN, "body", fuse=False, surface="shell")
-    k.add("finroot", tube([(0, -0.04, 0.33), (0, 0.06, 0.34), (0, 0.16, 0.32)], [0.03, 0.034, 0.026]), SLATE, "body")
-    spikes = [((0, -0.05, 0.38), (0.06, 0.12, 1), 0.25, 0.1), ((0.0, 0.03, 0.42), (0.1, 0.55, 1), 0.17, 0.08),
-              ((0.02, -0.07, 0.39), (0.6, -0.35, 0.75), 0.1, 0.06), ((-0.02, -0.07, 0.39), (-0.6, -0.35, 0.75), 0.1, 0.06),
-              ((0.0, 0.1, 0.42), (0.25, 0.75, 0.9), 0.11, 0.065)]
-    for i, (b, d, ln, w) in enumerate(spikes):
-        k.add(f"icespike{i}", fb.shard(b, d, ln, w, w * 0.4), SPIKE, "body", fuse=False, surface="shell")
-
-    # --- the tail: long and level, out behind, its end a little out to +X --------------------------------------------
-    k.add("tail", tube([(0, 0.12, 0.26), (0, 0.24, 0.25), (0.03, 0.34, 0.24), (0.06, 0.42, 0.235)],
-                       [0.075, 0.052, 0.032, 0.015]), SLATE, "tail")
-
-    # --- the legs: heavy thighs fused into the hips, short shins, feet of three pale claws ---------------------------
-    k.add("thigh", ell((0.09, 0.05, 0.2), (0.076, 0.095, 0.1), rot=(-15, 0, 0)), SLATE, "leg{s}", mirror=True)
-    k.add("shin", tube([(0.097, 0.085, 0.13), (0.097, 0.075, 0.045)], [0.045, 0.036]), SLATE, "leg{s}", mirror=True)
-    k.add("foot", ell((0.097, 0.02, 0.023), (0.044, 0.066, 0.025)), SLATE, "leg{s}", mirror=True)
-    for s in (1, -1):
-        sd = "R" if s > 0 else "L"
-        for j, dx in enumerate((-0.026, 0.0, 0.026)):
-            k.add(f"toe{sd}{j}", fb.claw((s * (0.097 + dx), -0.035, 0.016), (s * dx * 4, -1, -0.25), 0.04, 0.026),
-                  CLAW, f"leg{sd}", fuse=False, surface="shell")
-
-    # --- the arms: hanging forward and down to near the ground, three pale claws, an orange V at the wrist -----------
-    k.add("arm", tube([(0.07, -0.09, 0.355), (0.097, -0.15, 0.26), (0.09, -0.2, 0.145)], [0.034, 0.028, 0.024]),
-          SLATE, "arm{s}", mirror=True)
-    k.add("hand", ell((0.088, -0.214, 0.118), (0.027, 0.029, 0.028)), SLATE, "arm{s}", mirror=True)
-    for s in (1, -1):
-        sd = "R" if s > 0 else "L"
-        for j, dx in enumerate((-0.016, 0.0, 0.016)):
-            k.add(f"hclaw{sd}{j}", fb.claw((s * (0.088 + dx), -0.232, 0.1), (s * dx * 3, -0.55, -0.85), 0.04, 0.02,
-                                           up=(0, 1, 0)), CLAW, f"arm{sd}", fuse=False, surface="shell")
-        # the orange V: down from the back of the wrist to a point, and up and back again
-        W = np.array((s * 0.104, -0.178, 0.15))
-        V = np.array((s * 0.118, -0.15, 0.035))
-        T = np.array((s * 0.12, -0.075, 0.115))
-        k.add(f"vA{sd}", prong(W, V, 0.024, 0.016, 0.019), ORANGE, f"arm{sd}", fuse=False, surface="shell")
-        k.add(f"vB{sd}", prong(V + (0, 0.004, 0), T, 0.018, 0.006, 0.019), ORANGE, f"arm{sd}", fuse=False,
-              surface="shell")
-
-    # --- pale grey patches on the chest and the lower belly ----------------------------------------------------------
-    def patch(c, r):
-        return lambda P: inside(np.sqrt((((P - np.array(c)) / np.array(r)) ** 2).sum(1)) - 1, 0.05)
-    k.paint(patch((0, -0.15, 0.3), (0.075, 0.05, 0.075)), PALE, on=["chest", "trunk"])
-    k.paint(patch((0, -0.04, 0.17), (0.075, 0.1, 0.04)), PALE, on=["trunk"])
-
-    k.build(voxel=0.0055, smooth=3, band=0.005, wband=0.04)
-
-    # --- the eyes: yellow, a black pupil toward the snout, the top cut by the visor ----------------------------------
-    cut, look = fb.yellow_eye(BA=0.42, BB=0.42, pupil_c=(-0.22, -0.08), pupil_r=0.5)
-    de = unit(0.8, -0.5, 0.2)
-    E = bg.on_ell(HC, HR, de)
-    eyes = fb.eyes_under_brow(k, E, de, (0.034, 0.032), look, cut, srgb(SLATE), eps=0.003)
-    k.eye_states(eyes)
-    k.export(out)
+    k = Kit(src, coat="scales"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=BLUE: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    P3 = lambda G: [np.array(at(*p)) for p in G]; ice = lambda n, G, bone, mg=2: stone(b, n, P3(G), bone, ICE, ICELT, ICEDK, mg)
+    A("head", ell(at(122, 164, 0.0), (86 * Q, 76 * Q, 80 * Q), sub=6), "head"); A("neck", T([(142, 188, 0.0), (186, 246, 0.0), (228, 300, 0.0)], [62, 56, 64], 40), "head"); A("body", T([(214, 306, 0.0), (270, 344, 0.0), (330, 354, 0.0)], [74, 86, 70], 44)); A("tail", T([(320, 338, 0.0), (400, 304, 0.0), (480, 298, 0.0), (556, 322, 0.0)], [70, 47, 25, 1.5], 38), "tail")
+    # the beak of ice: an upper mask, a hooked jaw
+    for s in (1, -1): ice(f"mask{s}", [(18, 156, 0.010 * s), (40, 132, 0.030 * s), (50, 166, 0.085 * s), (92, 178, 0.128 * s), (156, 198, 0.140 * s), (142, 228, 0.128 * s), (92, 236, 0.132 * s), (40, 238, 0.090 * s), (6, 222, 0.015 * s), (4, 192, 0.0), (60, 190, 0.118 * s), (10, 236, 0.0), (90, 210, 0.05 * s)], "head"); ice(f"jaw{s}", [(8, 234, 0.004 * s), (46, 242, 0.084 * s), (96, 238, 0.118 * s), (92, 256, 0.090 * s), (64, 284, 0.022 * s), (62, 288, 0.0), (28, 262, 0.032 * s), (8, 234, 0.0), (96, 240, 0.0)], "head")
+    for s in (1, -1): ice(f"brow{s}", [(72, 164, 0.140 * s), (84, 142, 0.142 * s), (120, 122, 0.132 * s), (142, 124, 0.120 * s), (120, 140, 0.146 * s), (92, 160, 0.152 * s), (84, 158, 0.115 * s), (124, 134, 0.105 * s)], "head")
+    # the sail and its spikes
+    J("sail", hull(P3([(238, 236, 0.030), (238, 236, -0.030), (250, 180, 0.028), (250, 180, -0.028), (286, 120, 0.024), (286, 120, -0.024), (326, 96, 0.020), (326, 96, -0.020), (356, 110, 0.020), (356, 110, -0.020), (382, 170, 0.022), (382, 170, -0.022), (394, 244, 0.026), (394, 244, -0.026), (388, 292, 0.026), (388, 292, -0.026), (260, 290, 0.03), (260, 290, -0.03)]), merge=8), "body", SAIL, "shell")
+    for s in (1, -1): [ice(f"spike{s}{i}", [(x0, y0, 0.036 * s), (x1, y1, 0.036 * s), ((x0 + x1) / 2 - 2, (y0 + y1) / 2, 0.088 * s), ((x0 * 2 + x1) / 3 + (u - (x0 + x1) / 2) * 0.4, (y0 + y1) / 2 + (v - (y0 + y1) / 2) * 0.4, 0.074 * s), (u, v, w * s)], "body") for i, (x0, y0, x1, y1, u, v, w) in enumerate(((246, 244, 304, 262, 240, 96, 0.042), (286, 262, 366, 262, 362, 40, 0.040), (328, 250, 380, 272, 412, 202, 0.048)))]
+    # arms and their blades
+    for t, L, G, d, bn in (("L", [(196, 344, 0.080), (222, 378, 0.105), (208, 404, 0.120), (190, 412, 0.128)], [(100, 408), (166, 392), (182, 404), (150, 496), (142, 494), (150, 420), (110, 420)], 0.150, "armL"), ("R", [(150, 330, -0.055), (134, 366, -0.070), (116, 386, -0.070), (108, 396, -0.068)], [(84, 392), (92, 378), (98, 394), (76, 470), (66, 468), (72, 430), (78, 410)], -0.055, "armR")):
+        A("arm" + t, T(L, [37, 30, 23, 18], 28), bn); O = G; J("bladeA" + t, hull(P3([(x, y, d + z) for x, y in ((O[0][0], O[0][1]), (O[1][0], O[1][1]), (O[2][0], O[2][1]), (O[6][0], O[6][1])) for z in (0.011, -0.011)]), merge=1), bn, GOLD, "shell"); J("bladeB" + t, hull(P3([(x, y, d + z) for x, y in ((O[1][0], O[1][1]), (O[2][0], O[2][1]), (O[5][0], O[5][1])) for z in (0.012, -0.012)] + [(x, y, d + 0.004) for x, y in ((O[3][0], O[3][1]), (O[4][0], O[4][1]))]), merge=1), bn, GOLD, "shell"); x, y, z = L[3]; [J(f"nail{t}{i}", T([(x - 4 + 9 * i, y + 4, z), (x - 10 + 9 * i, y + 24, z + 0.012), (x - 6 + 9 * i, y + 38, z + 0.012)], [7, 6, 0.9], 12), bn, ICE, "shell") for i in (-1, 0, 1)]
+    # legs
+    for t, L, fx, fy, d, bn, r in (("L", [(312, 380, 0.075), (320, 424, 0.095), (350, 456, 0.095), (326, 486, 0.100)], 312, 494, 0.105, "legL", 1.0), ("R", [(246, 400, -0.065), (250, 434, -0.080), (252, 458, -0.080), (244, 474, -0.080)], 236, 482, -0.075, "legR", 0.72)): A("leg" + t, T(L, [66 * r, 52 * r, 30 * r, 30 * r], 34), bn); A("foot" + t, T([L[3], (fx, fy, d + 0.008)], [30 * r, 25 * r], 26), bn); [J(f"claw{t}{i}", T([(fx + 2 + 14 * i * r, fy + 4, d + 0.026 + 0.022 * i), (fx - 16 * r + 14 * i * r, fy + 8, d + 0.036 + 0.026 * i), (fx - 34 * r + 14 * i * r, fy + 18 * r + 2, d + 0.036 + 0.028 * i)], [13 * r, 12 * r, 1.4], 16), bn, ICE, "shell") for i in (-1, 0, 1)]
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.paint(poly([(140, 326), (168, 290), (190, 320), (188, 356), (170, 366)], -0.02), PALE, on=["neck", "body"]); b.paint(poly([(214, 400), (260, 398), (262, 424), (236, 424)], -9), PALE, on=["body"]); b.paint(lambda P: 0.40 * smoothstep(340, 420, X(P)[:, 1]) * (X(P)[:, 0] < 300), BLUEDK, on=["body"]); b.paint(poly([(12, 186), (60, 176), (158, 206), (150, 232), (100, 246), (40, 246), (6, 230)], -9), ICE, on=["head", "neck"])
+    b.build(voxel=0.0072, smooth=4, band=0.003, wband=0.036)
+    EYE = [(-0.90, -0.60), (-0.95, 0.05), (-0.2, 0.40), (0.6, 0.80), (0.95, 0.45), (0.90, -0.40), (0.45, -0.85), (-0.35, -0.90)]
+    def look(u, v):
+        c = np.tile(srgb(YEL), (len(u), 1)); c[np.hypot((u + 0.18) / 0.34, (v + 0.02) / 0.52) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(106, 178, 0.0), N * 0.96 - E * 0.24 + UP * 0.05), (at(106, 178, 0.0), -N * 0.96 - E * 0.24 + UP * 0.05)], (0.046, 0.044), EYE, look, BLUELT, rimwide=1.08, cut=(0.15, 0.2), shut=0.9, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":
