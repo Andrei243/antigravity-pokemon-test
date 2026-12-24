@@ -1,6 +1,6 @@
 # Drampa-Mega sculpted on the skeleton and clips of the game's own export of the form (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/drampamega.py -- <the export's Drampa-Mega.glb> <out.glb>
-# Grown from drampa.py (sibling("drampa")): its on_ell, along and torus helpers, its way of a head (a skull, a snout
+# Grown from drampa.py (sibling("drampa_first")): its on_ell, along and torus helpers, its way of a head (a skull, a snout
 # and a jaw fused, the eye a small dark patch with a glint high on the snout) and of a cloud of fused lobes.
 #
 # From the references (10302): an old dragon risen out of a storm. Its masses, largest first: (1) a dark storm cloud
@@ -23,7 +23,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, smoothstep, unit, eye_look, axes, lumpy, outward, \
     sibling, args
 
-D = sibling("drampa")
+D = sibling("drampa_first")
 on_ell, along, torus = D.on_ell, D.along, D.torus
 
 GREEN, GREEN_DK, CREAM = "#1F8F55", "#156B3F", "#ECEEDC"

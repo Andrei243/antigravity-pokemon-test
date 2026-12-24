@@ -18,7 +18,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, lathe, slab, srgb, inside, smoothstep, unit, lumpy, outward, args, sibling
 
 p = sibling("popplio")
-pr = sibling("primarina")
+pr = sibling("primarina_first")
 
 WHITE, BLUE, HAIR, FRILL, PINK, PEARL = pr.WHITE, pr.BLUE, pr.HAIR, pr.FRILL, pr.PINK, pr.PEARL
 STRIPE, EYEBLUE, EYEDEEP = pr.STRIPE, pr.EYEBLUE, pr.EYEDEEP

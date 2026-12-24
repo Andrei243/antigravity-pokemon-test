@@ -1,5 +1,5 @@
 # Mega Incineroar (a Mega of our own, plan 06 · R20b) sculpted on the skeleton and clips of the game's own export of
-# the form (sculptkit.py), grown from incineroar.py (sibling("incineroar"): its legs, arms, mane, head, mouth, tail and
+# the form (sculptkit.py), grown from incineroar.py (sibling("incineroar_first"): its legs, arms, mane, head, mouth, tail and
 # eyes as they are; its trunk copied here and broadened; its belt of fire taken away):
 #   blender --background --factory-startup --python sculpts/incineroarmega.py -- <the export's Incineroar-Mega.glb> <out.glb>
 # No pictures: the game's own sculptor (PokemonModels.Ours.Megas.cs, IncineroarMega) is the design. Broader in the
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, sheet, outward, ring_band, inside, unit, args, sibling
 
-ib = sibling("incineroar")
+ib = sibling("incineroar_first")
 lt = ib.lt
 RED, BLACK, GREY, INK = ib.RED, ib.BLACK, ib.GREY, ib.INK
 GOLD, GOLDDARK, BAND, BRACER = "#ECBE46", "#94681E", "#3C2C2A", "#A82424"

@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import (Kit, ell, tube, blade, slab, leaf, hull, outward, srgb, unit, polygon, args, sibling)
 
-T = sibling("tapukoko")
+T = sibling("tapukoko_first")
 
 BODY, PURPLE, LINING, RIM = "#25242E", "#7A50C8", "#3E3066", "#1C1A24"
 FIN, WHITE, CLAW, TEAL = "#A8C8F0", "#EEF0F8", "#8C5CDA", "#40C6CE"

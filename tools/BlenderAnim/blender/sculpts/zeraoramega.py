@@ -1,6 +1,6 @@
 # Zeraora-Mega sculpted on the skeleton and clips of the game's own export of the form (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/zeraoramega.py -- <the export's Zeraora-Mega.glb> <out.glb>
-# Grown from zeraora.py (sibling("zeraora")): its head, face, eyes, ruff, arms and fists are the base's own functions,
+# Grown from zeraora.py (sibling("zeraora_first")): its head, face, eyes, ruff, arms and fists are the base's own functions,
 # called with the base's colour names set to the Mega's; its legs and tail are written here.
 #
 # From the references (10319): Zeraora gone dark. Its masses, largest first: (1) TWO long tails from the small of the
@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, hull, slab, srgb, inside, tri, unit, sibling, args
 
-Z = sibling("zeraora")
+Z = sibling("zeraora_first")
 spike = Z.spike
 
 COAT, LIMB, FACE = "#2F3039", "#464852", "#4E505B"

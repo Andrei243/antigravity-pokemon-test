@@ -15,7 +15,7 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, sheet, slab, hull, lathe, ring_band, outward, srgb, unit, tri, polygon, args,
                        sibling)
 
-T = sibling("tapukoko")
+T = sibling("tapukoko_first")
 
 BLACK, RED, RED_D, YELLOW = "#2A2830", "#D8383A", "#A42A2E", "#E8C230"
 WHITE, SILVER, TEAL, INK = "#F6F4F0", "#C8CCD6", "#58CCC8", "#16141A"

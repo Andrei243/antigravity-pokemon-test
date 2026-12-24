@@ -1,5 +1,5 @@
 # Mega Decidueye (a Mega of our own, plan 06 · R20b) sculpted on the skeleton and clips of the game's own export of
-# the form (sculptkit.py), grown from decidueye.py (sibling("decidueye"): its hood, fringe, crest, beak, cross, vine,
+# the form (sculptkit.py), grown from decidueye.py (sibling("decidueye_first"): its hood, fringe, crest, beak, cross, vine,
 # tail feathers and feet as they are; its cloak copied here and lengthened; its eyes recoloured):
 #   blender --background --factory-startup --python sculpts/decidueyemega.py -- <the export's Decidueye-Mega.glb> <out.glb>
 # No pictures: the game's own sculptor (PokemonModels.Ours.Megas.cs, DecidueyeMega) is the design. Its hood deepened
@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, outward, srgb, unit, eye_look, args, sibling
 
-d = sibling("decidueye")
+d = sibling("decidueye_first")
 r, p = d.r, d.p
 HOOD, HOODDARK, CLOAK, CLOAKTIP, CORAL = d.HOOD, d.HOODDARK, d.CLOAK, d.CLOAKTIP, d.CORAL
 VINE, QUILL = "#60543A", "#7A5A3A"

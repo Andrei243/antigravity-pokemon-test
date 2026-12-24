@@ -4,7 +4,7 @@
 #
 # The form's skeleton is Lunala's raised 0.042, so Lunala's build is run in its own space and every part, paint and
 # patch lifted by that much (the kit's Kit, swapped for one that lifts, under variant()'s own). Lunala's body, head and
-# the wings' bones and slits are left out; the facets are Necrozma's own helpers (sibling("necrozma")).
+# the wings' bones and slits are left out; the facets are Necrozma's own helpers (sibling("necrozma_first")).
 # From the pictures: Lunala's wings in pale moonlight blue, their great crescents and stars a light sky blue, two black
 # prisms jutting from each wing's outer edge (one high, one low); the body Necrozma's black crystal: a broad faceted
 # chest whose middle is Lunala's ribcage turned to a pink disc crossed by black lines, a spike from each shoulder, and
@@ -18,8 +18,8 @@ import numpy as np
 import sculptkit
 from sculptkit import variant, args, sibling, hull, ell, tube, unit, on_ell, blade, outward
 
-nz = sibling("necrozma")
-lu = sibling("lunala")            # its colours and wing frame, as lunala.py writes them
+nz = sibling("necrozma_first")
+lu = sibling("lunala_first")            # its colours and wing frame, as lunala.py writes them
 
 LIFT = 0.042
 BLACK, FACET, WHITE = nz.BLACK, nz.FACET, nz.WHITE
@@ -181,7 +181,7 @@ def necrozmadawn(src, out):
     plain = sculptkit.Kit
     sculptkit.Kit = Lifted              # variant() builds its kit on this one
     try:
-        return variant("lunala", "lunala", src, out, recolor=RECOLOR, skip=SKIP, own=own)
+        return variant("lunala_first", "lunala", src, out, recolor=RECOLOR, skip=SKIP, own=own)
     finally:
         sculptkit.Kit = plain
 

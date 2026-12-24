@@ -1,7 +1,7 @@
 # Necrozma-Ultra (Ultra Necrozma) sculpted on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/necrozmaultra.py -- <Necrozma-Ultra.glb export> <out.glb>
 #
-# Another body: Necrozma's skeleton raised 0.104 with a pair of wing bones. Necrozma's script (sibling("necrozma")) is
+# Another body: Necrozma's skeleton raised 0.104 with a pair of wing bones. Necrozma's script (sibling("necrozma_first")) is
 # the example: its flat-faced helpers (point_along, box_along, hexring) and its way of making a prism.
 # From the pictures: a dragon of golden light. Its largest masses are four wings, two a side, pale cream sails with
 # scalloped trailing edges, each held by a gold strut along its leading edge that ends in a hooked claw (the upper
@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import (Kit, ell, tube, hull, slab, srgb, unit, eye_look, polygon, on_ell, inside, args, sibling)
 
-nz = sibling("necrozma")
+nz = sibling("necrozma_first")
 
 LIGHT, SHADE = "#FBF5D8", "#EFE2A8"         # the body of light, and its shaded fold
 GOLD, GOLDDEEP = "#F4CA22", "#D9A614"

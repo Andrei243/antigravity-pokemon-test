@@ -11,7 +11,7 @@ import numpy as np
 from sculptkit import tube, inside, unit, lumpy, ell, args, sibling, variant
 
 r_ = sibling("rockruff")
-sibling("lycanroc")
+sibling("lycanroc_first")
 
 ORANGE, GREEN = "#E2752F", "#3DB45A"
 WHITE, GREY, ROCK = "#F2F0EE", "#A9A29E", "#4E423C"
@@ -49,7 +49,7 @@ def own(k):
 
 
 def lycanroc_dusk(src, out):
-    variant("lycanroc", "lycanroc", src, out, recolor={"#D6B4A2": ORANGE, "#4C9EE0": GREEN},
+    variant("lycanroc_first", "lycanroc", src, out, recolor={"#D6B4A2": ORANGE, "#4C9EE0": GREEN},
             skip=("tailroot", "tail", "tailtip", "tailfur*"), own=own)
 
 

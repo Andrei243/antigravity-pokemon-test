@@ -15,7 +15,7 @@ import numpy as np
 from mathutils import Euler
 from sculptkit import Kit, ell, tube, ring_band, outward, srgb, inside, unit, polygon, args, sibling
 
-T = sibling("tapukoko")
+T = sibling("tapukoko_first")
 
 BLACK, PINK, HAIR, PUFF = "#2A2830", "#F4A8C8", "#E8506E", "#F7B4D2"
 WHITE, LINE, HEXFILL, DARK = "#FAF6F4", "#5A2838", "#D8486A", "#2A262C"

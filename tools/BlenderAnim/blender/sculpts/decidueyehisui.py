@@ -1,7 +1,7 @@
 # Decidueye-Hisui sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/decidueyehisui.py -- <the export's Decidueye-Hisui.glb> <out.glb>
 #
-# Grown from decidueye.py (sibling("decidueye")): its frame, its jagged hood, fringe, ruff and tail feathers, its beak,
+# Grown from decidueye.py (sibling("decidueye_first")): its frame, its jagged hood, fringe, ruff and tail feathers, its beak,
 # its eyes under the fringe and its folded wings at the sides, with what the pictures change. From the references: the
 # hood red, a ragged red fringe over the brow and a broad red ruff of jagged feathers round the shoulders, the hood's
 # crown orange like the top of a hat; on top a tall white tuft of five points like a crown of feathers, an orange star
@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, outward, srgb, inside, unit, args, sibling
 
-d = sibling("decidueye")
+d = sibling("decidueye_first")
 r, p = d.r, d.p
 
 RED, REDDARK, CAP, FACE, WHITE = "#D2352C", "#A4241E", "#F39A2C", "#E6E6E8", "#F3F3F4"

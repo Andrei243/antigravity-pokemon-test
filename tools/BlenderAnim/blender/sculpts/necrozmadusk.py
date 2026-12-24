@@ -2,7 +2,7 @@
 #   blender --background --factory-startup --python sculpts/necrozmadusk.py -- <Necrozma-Dusk.glb export> <out.glb>
 #
 # The form's skeleton is Solgaleo's to the digit, so the body is Solgaleo's own build, recoloured and armoured; the
-# armour's facets are Necrozma's own helpers (sibling("necrozma"): point_along, box_along, hexring, its rainbow eye).
+# armour's facets are Necrozma's own helpers (sibling("necrozma_first"): point_along, box_along, hexring, its rainbow eye).
 # From the pictures: Solgaleo's lion in a pale cream glowing gold, its mane's slashes and leg bands yellow, under black
 # prisms of Necrozma: a black helm over the upper face (the visor's place) and the muzzle, Solgaleo's slanting eyes in it
 # turned cyan, Necrozma's rainbow triangle on the brow; two long black spikes rising from the crown, one nearly upright
@@ -18,8 +18,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import (variant, args, sibling, hull, tube, ell, srgb, inside, unit, polygon, on_ell)
 
-nz = sibling("necrozma")
-sg = sibling("solgaleo")        # its colours and frame, as solgaleo.py writes them
+nz = sibling("necrozma_first")
+sg = sibling("solgaleo_first")        # its colours and frame, as solgaleo.py writes them
 
 CREAM, CREAMSHADE = "#FBF1D2", "#EFDDA6"
 YELLOW = "#F6C42C"
@@ -164,7 +164,7 @@ def own(k):
 
 
 def necrozmadusk(src, out):
-    return variant("solgaleo", "solgaleo", src, out, recolor=RECOLOR, skip=SKIP, own=own)
+    return variant("solgaleo_first", "solgaleo", src, out, recolor=RECOLOR, skip=SKIP, own=own)
 
 
 if __name__ == "__main__":

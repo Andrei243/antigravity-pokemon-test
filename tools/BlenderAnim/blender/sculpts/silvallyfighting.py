@@ -45,7 +45,7 @@ MEMORIES = {
 def memory(src, out, which):
     """Silvally carrying the memory `which` (a key of MEMORIES), built on this run's src and out."""
     main, iris = MEMORIES[which]
-    variant("silvally", None, src, out, recolor={FEATHER: main, MEMBRANE: main, DISC: main, IRIS: iris})
+    variant("silvally_first", None, src, out, recolor={FEATHER: main, MEMBRANE: main, DISC: main, IRIS: iris})
 
 
 if __name__ == "__main__":
