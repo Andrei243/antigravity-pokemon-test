@@ -1,146 +1,67 @@
-# Drednaw sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Drednaw (No. 834) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/drednaw.py -- <the export's Drednaw.glb> <out.glb>
-#
-# Chewtle grown (its frame through sibling("chewtle"): the eye cut flat by its brow, the claws, the spikes, a point on
-# an ellipsoid). From the references: a great snapping turtle low on four thick teal legs, longer than it is tall. The
-# largest mass is the shell: a rust-brown dome of rounded plates, skirted all round by a broad ochre-yellow rim that
-# sweeps up at the front into a hood over the neck. The head is the second mass, big and blocky on a thick neck: teal,
-# under a yellow helmet that juts forward over the snout into a point with a nostril and rises to a peak over the crown;
-# a huge cream lower jaw like a scoop, its top edge a zigzag of teeth under a red gum line, a fang at its front; small
-# fierce white eyes under a heavy black brow; a yellow knob at each jaw hinge. Yellow spikes on the elbows, white claws,
-# a cream plastron under the body, a thick tail with yellow spikes along it, two more at the shell's back.
-# Reference ratios (3D picture): height / length 0.6, the shell 0.62 of the length and the head with its jaw 0.3 of it
-# and 0.55 of the height, the belly 0.18 of the height off the ground.
+# From its two pictures: a snapping turtle with a pickaxe for a nose. A hooked plate of yellow over the beak, a jaw that shuts in zigzags,
+# a flaring yellow rim round a red cracked dome of a shell, thick banded legs and white claws. In the picture's pixels
+# (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, sheet, outward, srgb, inside, unit, boxy, tri, sibling, args
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-ch = sibling("chewtle")
-spike, claws, on_ell, normal_at, lay_eyes, eye_open = ch.spike, ch.claws, ch.on_ell, ch.normal_at, ch.lay_eyes, ch.eye_open
-
-TEAL, YELLOW, BROWN, SEAM, CREAM = "#47C2BE", "#F0B428", "#B8481C", "#7E2C12", "#F4D68C"
-GUM, INK, CLAW, KNOB = "#D24A40", "#1A1E22", "#F6F4EE", "#F2BC2E"
-DARKTEAL = "#2E8C8A"
-
-SC = np.array([0.0, 0.07, 0.33])          # the shell's dome
-SR = np.array([0.255, 0.34, 0.2])
-HC = np.array([0.0, -0.38, 0.305])        # the head's block
-HR = np.array([0.128, 0.14, 0.118])
-VOXEL = 0.0075
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+TEAL, TEALLT, TEALDK, YEL, YELLT, YELDK, RUST, RUSTLT, RUSTDK, JAW, JAWDK, MOUTH, WHITE, INK = "#4AA6A0", "#84D0CA", "#2A6E6A", "#E2A83E", "#F6D084", "#A67420", "#A44A34", "#CC7458", "#6E2C1E", "#EACB8E", "#B4925A", "#C8505A", "#FAFAF6", "#17131A"
+B = L_.Short(260, 548, 0.0020, 0.76); Q = B.q; SL = lambda x: -0.61 * B.k * (x - B.X0) * B.q; at = lambda x, y, d: B.at(x, y, d + SL(x)); E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def dome_point(th, e, scale=1.0):
-    """A point of the shell's dome: th round from the front (+ toward +X), e its elevation (radians)."""
-    th, e = np.asarray(th, float), np.asarray(e, float)
-    return np.stack([SC[0] + SR[0] * scale * np.cos(e) * np.sin(th),
-                     SC[1] - SR[1] * scale * np.cos(e) * np.cos(th),
-                     SC[2] + SR[2] * scale * np.sin(e)], axis=-1)
+def stone(b, n, P, bone, base, light, dark, merge=3, surface="shell"):
+    """A block with flat faces from its corners, each face shaded by the way it looks."""
+    V, F = hull(P, merge=merge); V = np.array(V); K = np.zeros((len(V), 3)); L = unit(*(N * 0.55 - E * 0.25 + UP * 0.6))
+    for f in F:
+        q = V[list(f)]; m = np.cross(q[1] - q[0], q[2] - q[0]); a = float(np.clip((m / max(1e-12, np.linalg.norm(m))) @ L, -1, 1)); K[list(f)] = srgb(base) * (1 - abs(a)) + srgb(light if a > 0 else dark) * abs(a)
+    b.add(n, (V, F), None, bone, tint=K, fuse=False, surface=surface)
 
 
-def rim():
-    """The ochre rim round the dome, sweeping up at the front into a hood that stands off the shell."""
-    def at(u, v):
-        th = (u - 0.5) * 2 * math.pi + math.pi            # the seam behind
-        th = np.where(th > math.pi, th - 2 * math.pi, th)
-        front = np.exp(-(th / 0.75) ** 2)
-        e_top = 0.2 + 0.95 * front
-        e = -0.2 + (e_top + 0.2) * v
-        scale = 1.045 + 0.06 * (1 - v) + 0.1 * v * v * front
-        return dome_point(th, e, scale)
-    return outward(sheet(at, 97, 9, 0.024))
+def sharp(P, f=0.12):
+    """A line's corners kept: each is two points close by."""
+    P = [np.array(p, float) for p in P]; O = [P[0]]
+    for a, p, c in zip(P, P[1:], P[2:]): O += [p + (a - p) * f, p + (c - p) * f]
+    return O + [P[-1]]
+
+
+def ringed(c, rs, zs, n=10, q=0.2, sq=1.0):
+    return [np.array(c) + (E * math.cos(a) + N * math.sin(a) * sq) * r * Q - UP * z * Q for r, z in zip(rs, zs) for a in np.linspace(0, 2 * math.pi, n + 1)[:-1] + q]
 
 
 def drednaw(src, out):
-    k = Kit(src, coat="shell")
-
-    # --- the body under the shell, cream beneath -----------------------------------------------------------
-    k.add("body", ell((0, 0.03, 0.248), (0.215, 0.33, 0.145)), TEAL, "body", surface="skin")
-    k.paint(lambda P: inside(P[:, 2] - 0.2, 0.004) * (np.abs(P[:, 0]) < 0.2) * (np.abs(P[:, 1] - 0.03) < 0.3),
-            CREAM, on=["body"])
-
-    # --- the shell: a rust dome of rounded plates and its ochre rim ------------------------------------------
-    k.add("shell", ell(SC, SR), BROWN, "body")
-    def seams(P):
-        p = (P - SC) / SR
-        e = np.arcsin(np.clip(p[:, 2], -1, 1))
-        th = np.arctan2(p[:, 0], -p[:, 1])
-        ring = inside(np.abs(e - 0.78) - 0.025, 0.006)
-        merid = inside(np.abs(tri(th / 1.15 + 0.5)) - 0.0 - 1 + 0.045, 0.01) * (e > 0.12) * (e < 0.78)
-        top = inside(np.abs(p[:, 0] / 1.0) - 0.035, 0.008) * (e > 0.78) * (np.abs(p[:, 1]) < 0.45)
-        return np.clip(ring + merid + top, 0, 1) * (np.linalg.norm(p, axis=1) > 0.97)
-    k.paint(seams, SEAM, on=["shell"])
-    # under the rim the dome is the body's: teal, so no brown shows between the rim and the legs
-    k.paint(lambda P: inside(P[:, 2] - (SC[2] - 0.045), 0.004), TEAL, on=["shell"])
-    k.add("rim", rim(), YELLOW, "body", fuse=False)
-    for i, (y, z) in enumerate(((0.37, 0.26), (0.41, 0.3))):
-        k.add(f"backspike{i}", spike((0.06 + 0.07 * i, y, z), (0.35, 0.8, 0.45), 0.075, 0.03, 0.022), YELLOW, "body",
-              fuse=False, mirror=True)
-
-    # --- thick legs: shoulders fused into the flanks, short shins, wide feet with white claws, spiked elbows ---
-    FOOT = (0.072, 0.082, 0.04)
-    for nm, bone, y in (("leg", "leg{s}", -0.17), ("hind", "hind{s}", 0.17)):
-        dy = -0.02 if nm == "leg" else 0.02
-        k.add(nm + "top", ell((0.15, y, 0.22), (0.09, 0.1, 0.1)), TEAL, bone, mirror=True, surface="skin")
-        k.add(nm, tube([(0.16, y, 0.2), (0.185, y + dy, 0.12), (0.195, y + dy * 1.5, 0.06)], [0.078, 0.07, 0.066]),
-              TEAL, bone, mirror=True, surface="skin")
-        foot = (0.2, y + dy * 2 - 0.02, 0.038)
-        k.add(nm + "foot", ell(foot, FOOT), TEAL, bone, mirror=True, surface="skin")
-        claws(k, foot, FOOT, 3, CLAW, bone, size=1.0, spread=0.6)
-        # a dark segment line round the leg
-        k.paint(lambda P, y=y: inside(np.abs(P[:, 2] - 0.135) - 0.004, 0.002) * (np.abs(np.abs(P[:, 0]) - 0.18) < 0.09)
-                * (np.abs(P[:, 1] - y) < 0.09), DARKTEAL, on=[nm])
-    k.add("elbow", spike((0.24, -0.14, 0.19), (0.7, 0.55, 0.35), 0.07, 0.03, 0.02), YELLOW, "leg{s}", fuse=False,
-          mirror=True)
-
-    # --- the tail: thick, back and a little out to +X, yellow spikes along its top --------------------------
-    T = [(0, 0.3, 0.25), (0.03, 0.42, 0.21), (0.08, 0.53, 0.17)]
-    k.add("tail", tube(T, [0.075, 0.05, 0.022]), TEAL, "tail", surface="skin")
-    for i, t in enumerate((0.25, 0.55, 0.82)):
-        p = np.array(T[0]) + (np.array(T[2]) - np.array(T[0])) * t
-        r = 0.075 + (0.022 - 0.075) * t
-        k.add(f"tailspike{i}", spike(p + (0, 0, r * 0.7), (0.3, 0.6, 1), 0.07 - 0.02 * t, 0.026 - 0.008 * t, 0.018),
-              YELLOW, "tail", fuse=False)
-
-    # --- the head: a blocky teal head on a thick neck, a huge cream jaw ---------------------------------------
-    k.add("neck", tube([(0, -0.15, 0.3), (0, -0.25, 0.31), (0, -0.31, 0.31)], [0.105, 0.1, 0.1]), TEAL, "head",
-          surface="skin")
-    k.add("head", ell(HC, HR, deform=boxy(2.6)), TEAL, "head", surface="skin")
-    k.add("snout", ell((0, -0.47, 0.31), (0.1, 0.075, 0.075), deform=boxy(2.4)), TEAL, "head", surface="skin")
-    k.add("jaw", ell((0, -0.43, 0.2), (0.128, 0.13, 0.072), deform=boxy(2.4)), CREAM, "head", surface="skin")
-    # The mouth: the jaw's top a zigzag of teeth, a red gum line over it, a dark lip line over that
-    def zig(P):
-        p = P - HC
-        th = np.arctan2(p[:, 0], -p[:, 1])
-        return 0.238 + 0.026 * tri(th * 2.2 + 0.5)
-    front = lambda P: (P[:, 1] < -0.3) * (P[:, 2] > 0.12) * (P[:, 2] < 0.34)
-    k.paint(lambda P: inside(P[:, 2] - zig(P), 0.0025) * front(P), CREAM, on=["jaw", "head", "snout"])
-    k.paint(lambda P: inside(np.abs(P[:, 2] - zig(P) - 0.014) - 0.012, 0.0025) * front(P), GUM)
-    k.paint(lambda P: inside(np.abs(P[:, 2] - zig(P) - 0.03) - 0.0045, 0.002) * front(P), INK)
-    k.add("fang", spike((0.045, -0.545, 0.235), (0.15, -0.3, 1), 0.06, 0.018, 0.014), CREAM, "head", fuse=False,
-          mirror=True)
-    k.add("knob", ell((0.128, -0.33, 0.265), (0.035, 0.042, 0.048)), KNOB, "head", fuse=False, mirror=True)
-
-    # The yellow helmet: over the crown, jutting forward past the snout to a point, a peak over the crown
-    helm = [(0, -0.62, 0.37), (0.05, -0.56, 0.34), (-0.05, -0.56, 0.34), (0.1, -0.46, 0.37), (-0.1, -0.46, 0.37),
-            (0.115, -0.32, 0.4), (-0.115, -0.32, 0.4), (0.07, -0.25, 0.43), (-0.07, -0.25, 0.43),
-            (0, -0.31, 0.56), (0, -0.5, 0.445), (0.04, -0.42, 0.47), (-0.04, -0.42, 0.47)]
-    k.add("helmet", hull(helm), YELLOW, "head", fuse=False)
-    k.add("nostril", ell((0, -0.598, 0.36), (0.012, 0.01, 0.012)), INK, "head", fuse=False)
-
-    k.build(voxel=VOXEL, smooth=4, band=0.006)
-    V = np.array([v.co[:] for v in k.ob.data.vertices])
-    a = math.radians(31.5)
-    proj = V[:, 0] * math.cos(a) + V[:, 1] * math.sin(a)
-    h, w, l = V[:, 2].max(), np.ptp(V[:, 0]), np.ptp(V[:, 1])
-    print("KIT: board: shows %.3f in a square of %.3f" % (np.ptp(proj), 1.3 * max(h, 0.85 * max(w, l))))
-
-    # Small fierce eyes on the head's sides under the helmet, a heavy brow sloping down to the snout
-    E = on_ell(HC, HR * 1.04, 0.098, 0.345)
-    de = unit(*(normal_at(HC, HR, E) + np.array((0, -0.55, 0.05))))
-    cut = lambda u: 0.2 + 0.35 * u
-    k.eye_states(lambda s: lay_eyes(k, s, E, de, (0.03, 0.026), eye_open(0.15), TEAL, cut, line=0.22, eps=0.003))
-    k.export(out)
+    k = Kit(src, coat="scales"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=TEAL: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("belly", T([(180, 428, 0.0), (260, 430, 0.0), (350, 440, 0.0), (400, 440, 0.0)], [66, 74, 70, 50], 42)); A("neck", T([(210, 398, 0.0), (160, 394, 0.0)], [66, 58], 36), "head"); A("head", T([(152, 376, 0.0), (112, 376, 0.0), (84, 384, 0.0)], [54, 48, 34], 36), "head"); A("jaw", T([(168, 432, 0.0), (128, 446, 0.0), (90, 450, 0.0)], [44, 38, 27], 34), "head", JAW)
+    # the shell: a flared rim of yellow, a red dome in plates
+    P3 = lambda G: [np.array(at(*p)) for p in G]; c = np.array(at(296, 372, 0.0)); rim = []
+    n_ = 40; RX = lambda a: 168 + 14 * max(0, math.cos(a)); ph = np.linspace(0, 2 * math.pi, n_ + 1)[:-1]; ring_ = lambda f, y, up=0.0, tl=0.24: [c + E * math.cos(a) * RX(a) * f * Q + N * math.sin(a) * 128 * f * Q - UP * (y - 0) * Q - UP * tl * math.cos(a) * RX(a) * f * Q for a in ph]
+    G = [ring_(0.90, 14), ring_(1.02, 10), ring_(1.03, 2), ring_(0.90, -22), ring_(0.74, -58), ring_(0.60, -60), ring_(0.60, 20)]; V = np.array(sum(G, [])); F = [[i * n_ + j, i * n_ + (j + 1) % n_, ((i + 1) % 7) * n_ + (j + 1) % n_, ((i + 1) % 7) * n_ + j] for i in range(7) for j in range(n_)]; J("rim", (V, F), "body", YEL, "shell")
+    dm = []; 
+    for r_, y in ((0.82, -30), (0.74, -64), (0.56, -90), (0.34, -104)): dm.append([c + E * (math.cos(a) * RX(a) * r_ + 10) * Q + N * math.sin(a) * 128 * r_ * Q - UP * y * Q - UP * 0.24 * math.cos(a) * RX(a) * r_ * Q for a in np.linspace(0, 2 * math.pi, 9)[:-1] + 0.2])
+    for i in range(3):
+        for j in range(8): q = (j + 1) % 8; G4 = [dm[i][j], dm[i][q], dm[i + 1][j], dm[i + 1][q]]; m_ = np.mean(G4, axis=0); ctr = c - UP * -40 * Q; nrm = unit(*(m_ - ctr)); stone(b, f"plate{i}{j}", [p + (m_ - p) * 0.04 for p in G4] + [p - nrm * 0.04 for p in G4] + [m_ + nrm * 9 * Q], "body", RUST, RUSTLT, RUSTDK, 2)
+    stone(b, "crown", dm[3] + [p - UP * 0.04 for p in dm[3]] + [np.mean(dm[3], axis=0) + UP * 9 * Q], "body", RUST, RUSTLT, RUSTDK, 2); J("under", ell(c + UP * 4 * Q, (104 * Q, 78 * Q, 60 * Q), sub=5), "body", RUSTDK, "shell")
+    stone(b, "hood", P3([(150, 330, z) for z in (0.13, -0.13)] + [(172, 308, z) for z in (0.09, -0.09)] + [(238, 282, z) for z in (0.03, -0.03)] + [(284, 226, 0.0), (284, 316, 0.05), (284, 316, -0.05), (240, 352, 0.17), (240, 352, -0.17), (290, 372, 0.12), (290, 372, -0.12)]), "body", YEL, YELLT, YELDK, 3); [J(f"spine{i}", T([(x, y, 0.0), (x + 6, y - 22, 0.0), (u, v, 0.0)], [17, 11, 1], 16), "tail", YEL, "shell") for i, (x, y, u, v) in enumerate(((470, 442, 480, 404), (506, 446, 516, 414)))]
+    # the pickaxe over its nose, cheeks, the zigzag teeth
+    stone(b, "pick", P3([(42, 298, 0.0), (74, 310, 0.02), (74, 310, -0.02), (108, 332, 0.035), (108, 332, -0.035), (156, 338, 0.06), (156, 338, -0.06), (150, 356, 0.075), (150, 356, -0.075), (92, 354, 0.075), (92, 354, -0.075), (52, 344, 0.03), (52, 344, -0.03), (44, 392, 0.03), (44, 392, -0.03), (76, 410, 0.05), (76, 410, -0.05), (92, 380, 0.075), (92, 380, -0.075), (62, 318, 0.0), (38, 378, 0.0), (58, 344, 0.048), (58, 344, -0.048)]), "head", YEL, YELLT, YELDK, 3); [J(f"nose{s}", ell(at(60, 380, 0.045 * s), (8 * Q, 7 * Q, 8 * Q), sub=3), "head", INK, "shell") for s in (1, -1)]; [J(f"knob{s}", ell(at(196, 384, 0.115 * s), (19 * Q, 15 * Q, 26 * Q), sub=4), "head", YEL, "shell") for s in (1, -1)]
+    for s in (1, -1):
+        for i, (G, col) in enumerate((([(74, 396), (96, 392), (106, 428)], TEAL), ([(100, 396), (132, 396), (124, 430)], TEAL), ([(132, 396), (166, 392), (156, 420)], TEAL), ([(84, 456), (112, 456), (92, 416)], JAW), ([(108, 456), (146, 450), (134, 416)], JAW), ([(142, 450), (184, 434), (172, 406)], JAW))): d0 = np.interp(np.mean([p[0] for p in G]), [70, 110, 150, 180], [0.045, 0.076, 0.092, 0.098]); J(f"fang{s}{i}", hull([np.array(at(x, y, (d0 + z) * s)) for x, y in G for z in (-0.02, 0.026)], merge=1), "head", col, "scales")
+        J(f"gum{s}", T([(82, 422, 0.046 * s), (118, 416, 0.066 * s), (156, 408, 0.079 * s), (182, 396, 0.084 * s)], [8, 9, 9, 3], 20), "head", MOUTH, "skin"); J(f"tusk{s}", T([(98, 452, 0.066 * s), (90, 434, 0.078 * s), (88, 418, 0.076 * s)], [10, 8, 1], 14), "head", WHITE, "shell")
+    A("tail", T([(410, 438, 0.0), (460, 450, 0.0), (524, 456, 0.0)], [44, 27, 1.5], 28), "tail")
+    # legs: banded, clawed
+    for t, x, y0, fx, fy, d, r, bn in (("L", 238, 436, 238, 542, 0.115, 50, "legL"), ("R", 134, 450, 126, 520, -0.085, 40, "legR"), ("hL", 430, 456, 434, 532, 0.095, 40, "hindL"), ("hR", 352, 462, 344, 524, -0.10, 38, "hindR")):
+        A("leg" + t, T([(x, y0, d * 0.85), ((x + fx) / 2, (y0 + fy) / 2 - 4, d), (fx, fy - r * 0.5, d)], [r * 1.12, r, r * 0.86], 32), bn); [J(f"band{t}{i}", tube([np.array(at(x + (fx - x) * f, y0 + (fy - y0) * f, d)) + (E * math.cos(a) + N * math.sin(a)) * r * w * Q for a in np.linspace(0, 2 * math.pi, 31)], [0.003] * 31, seg=8, per=2), bn, TEALDK, "scales") for i, (f, w) in enumerate(((0.40, 1.01), (0.62, 0.945)))]; A("foot" + t, ell(at(fx - 6, fy - 14, d + 0.012), (r * 0.98 * Q, r * Q, 20 * Q), sub=4), bn); [J(f"claw{t}{i}", tube([np.array(at(fx - 6, y_, d + 0.012)) + unit(*(-E * math.cos(0.75 + 0.55 * i) + N * math.sin(0.75 + 0.55 * i))) * r * f_ * Q for y_, f_ in ((fy - 18, 0.80), (fy - 8, 1.06), (fy + 4, 1.16))], [10 * Q, 8.5 * Q, 1.5 * Q], seg=16, per=7), bn, WHITE, "shell") for i in (-1, 0, 1)]
+    J("fin", hull(P3([(248, 436, 0.205), (274, 452, 0.20), (252, 476, 0.208), (258, 452, 0.235), (256, 452, 0.17)]), merge=1), "legL", YEL, "shell")
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    dep = lambda P: P @ N + 0.61 * B.k * (X(P)[:, 0] - B.X0) * B.q; b.paint(lambda P: 0.45 * smoothstep(440, 500, X(P)[:, 1]), TEALDK, on=["belly", "leg", "foot"]); b.paint(lambda P: 0.4 * smoothstep(446, 480, X(P)[:, 1]), JAWDK, on=["jaw"]); b.paint(poly([(290, 452), (340, 440), (390, 440), (380, 480), (340, 516), (290, 510)], -9), YEL, on=["belly"]); b.paint(lambda P: 0.55 * smoothstep(1.6, 0.3, np.abs(((X(P)[:, 0] + 0.3 * X(P)[:, 1]) % 22) - 11)) * smoothstep(196, 206, X(P)[:, 0]) * (X(P)[:, 0] < 260), TEALDK, on=["neck"])
+    b.build(voxel=0.0074, smooth=4, band=0.0032, wband=0.036)
+    EYE = [(-0.95, -0.5), (0.0, 0.05), (0.95, 0.85), (0.95, 0.0), (0.5, -0.75), (-0.2, -0.95), (-0.75, -0.85)]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); c[np.hypot((u + 0.15) / 0.2, (v + 0.2) / 0.38) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(142, 374, 0.0), N * 0.95 - E * 0.25), (at(142, 374, 0.0), -N * 0.95 - E * 0.25)], (0.042, 0.040), EYE, look, TEAL, rimwide=1.12, cut=(0.2, 0.3), shut=0.9, lw=0.22); k.export(out)
 
 
 if __name__ == "__main__":

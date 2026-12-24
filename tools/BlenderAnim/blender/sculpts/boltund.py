@@ -1,117 +1,37 @@
-# Boltund sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Boltund (No. 836) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/boltund.py -- <the export's Boltund.glb> <out.glb>
-#
-# Yamper grown (its frame through sibling("yamper"): the ring eye, the ear and its lining, the tongue): a lean greyhound,
-# deep in the chest and drawn in at the waist. Its head, neck and a mantle over the withers and shoulders are yellow,
-# the muzzle, cheeks, throat and chest white, the rest of the body and the legs dark green. A long white muzzle with a
-# dark nose, the mouth open with the tongue out; round pale green eyes; yellow ears lined dark green. The forelegs green
-# down to a yellow band, white below it; the hind legs green with a yellow band at the hock and yellow feet. Yellow
-# tufts sweep back off the withers; the tail is a long yellow streamer with green spikes at its root.
-# Reference ratios (3D picture): head with muzzle 0.18 of the body's length, the head 0.2 of the height, the chest as
-# deep as the foreleg showing under it, the tail 0.4 of the body's length.
+# From its two pictures: a dog in the middle of the best run of its life. Stretched out flat with its tongue going, a white face in a yellow
+# mane, green coat over long springing legs, bolts of yellow at the rump and a tail like a whip crack. In the picture's
+# pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, hull, ring_band, srgb, inside, unit, sibling, args
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-y_ = sibling("yamper")
-ring_eye, lay_eyes, ear, ear_lining, tongue, on_ell, normal_at = (y_.ring_eye, y_.lay_eyes, y_.ear, y_.ear_lining,
-                                                                  y_.tongue, y_.on_ell, y_.normal_at)
-
-YELLOW, WHITE, GREEN, DARK = "#F4CF2A", "#F6F4EE", "#4F6B4A", "#2E3E2C"
-NOSE, MOUTH, TONGUE, INK = "#2A302A", "#4A1E22", "#E8707C", "#2A3A20"
-
-HC, HR = np.array([0.0, -0.33, 0.5]), np.array([0.112, 0.118, 0.106])
-VOXEL = 0.0058
-
-
-def spike(base, d, length, w, t):
-    base = np.array(base, float); d = unit(*d)
-    side = np.cross(d, (0, 0, 1.0))
-    if np.linalg.norm(side) < 1e-3:
-        side = np.array([1.0, 0, 0])
-    side /= np.linalg.norm(side)
-    face = np.cross(d, side)
-    return hull([base + side * w, base - side * w, base + face * t, base - face * t,
-                 base + d * length * 0.5 + side * w * 0.5, base + d * length * 0.5 - side * w * 0.5, base + d * length])
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+GREEN, GREENLT, GREENDK, YEL, YELLT, YELDK, WHITE, WHITEDK, MOUTH, TONGUE, IRIS, INK = "#56705E", "#84A08C", "#364A3E", "#ECC63E", "#FAE490", "#B08E1E", "#F8F8F6", "#C6C8D0", "#A83A46", "#EE8A94", "#A8DC5A", "#17131A"
+B = L_.Short(250, 492, 0.00196, 0.76); Q = B.q; SL = lambda x: -0.61 * B.k * (x - B.X0) * B.q; at = lambda x, y, d: B.at(x, y, d + SL(x)); E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
 def boltund(src, out):
-    k = Kit(src, coat="fur")
-
-    # --- the trunk: a ready stance, the chest deep and low between the forelegs, the back sloping to lean hips ---
-    k.add("chest", ell((0, -0.13, 0.29), (0.105, 0.13, 0.13)), GREEN, "body")
-    k.add("waist", ell((0, 0.03, 0.315), (0.08, 0.13, 0.088)), GREEN, "body")
-    k.add("rump", ell((0, 0.16, 0.3), (0.09, 0.095, 0.092)), GREEN, "body")
-
-    # --- legs: short and thick, bent; forelegs forward (elbows back), hind legs set back (hocks well back) -----
-    k.add("shoulder", ell((0.07, -0.16, 0.235), (0.068, 0.085, 0.13)), GREEN, "leg{s}", mirror=True)
-    k.add("leg", tube([(0.072, -0.17, 0.235), (0.075, -0.13, 0.14), (0.077, -0.2, 0.045)], [0.07, 0.054, 0.046]),
-          GREEN, "leg{s}", mirror=True)
-    k.add("paw", ell((0.078, -0.225, 0.026), (0.05, 0.066, 0.028)), WHITE, "leg{s}", mirror=True)
-    k.paint(lambda P: inside(P[:, 2] - 0.105, 0.003) * (P[:, 1] < -0.06), WHITE, on=["leg", "paw"])
-    k.paint(lambda P: inside(np.abs(P[:, 2] - 0.127) - 0.022, 0.003) * (P[:, 1] < -0.06), YELLOW, on=["leg"])
-
-    k.add("thigh", ell((0.072, 0.19, 0.27), (0.078, 0.105, 0.14)), GREEN, "hind{s}", mirror=True)
-    k.add("hind", tube([(0.073, 0.19, 0.255), (0.076, 0.18, 0.17), (0.077, 0.285, 0.095), (0.078, 0.25, 0.04)],
-                       [0.07, 0.056, 0.047, 0.045]), GREEN, "hind{s}", mirror=True)
-    k.add("hpaw", ell((0.079, 0.23, 0.026), (0.05, 0.066, 0.028)), YELLOW, "hind{s}", mirror=True)
-    k.paint(lambda P: inside(np.abs(P[:, 2] - 0.105) - 0.02, 0.003) * (P[:, 1] > 0.08), YELLOW, on=["hind"])
-    k.paint(lambda P: inside(P[:, 2] - 0.05, 0.003) * (P[:, 1] > 0.08), YELLOW, on=["hind", "hpaw"])
-
-    # --- neck and head: a thick neck carrying the head forward, a long white muzzle -------------------------------
-    k.add("neck", tube([(0, -0.15, 0.355), (0, -0.24, 0.425), (0, -0.3, 0.465)], [0.1, 0.092, 0.086]), YELLOW, "head")
-    k.add("head", ell(HC, HR), YELLOW, "head")
-    def taper(V):
-        V = V.copy(); t = np.clip((-V[:, 1] + 1) / 2, 0, 1)
-        V[:, 0] *= 1 - 0.28 * t; V[:, 2] *= 1 - 0.18 * t
-        return V
-    MC, MR = np.array((0, -0.455, 0.46)), np.array((0.062, 0.118, 0.054))
-    k.add("muzzle", ell(MC, MR, deform=taper), WHITE, "head")
-    k.add("nose", ell((0, -0.57, 0.482), (0.022, 0.016, 0.017)), NOSE, "head", fuse=False, surface="skin")
-
-    # The yellow mantle over the withers and shoulders, the white throat and chest in front, the white cheeks
-    k.paint(lambda P: inside(P[:, 1] - (0.0 + 0.8 * (P[:, 2] - 0.36)), 0.006) * inside(0.27 - P[:, 2], 0.006)
-            * (P[:, 1] < 0.05), YELLOW, on=["chest", "waist", "shoulder"])
-    k.paint(lambda P: inside(P[:, 1] - (-0.2 + 0.6 * (P[:, 2] - 0.335)), 0.004) * inside(np.abs(P[:, 0]) - 0.1, 0.006)
-            * inside(P[:, 2] - 0.465, 0.004) * inside(0.175 - P[:, 2], 0.004), WHITE,
-            on=["chest", "neck", "shoulder", "head"])
-    def cheeks(P):
-        p = P - HC
-        line = -0.005 + 0.25 * np.clip(-(p[:, 1]), 0, 0.2)
-        return inside(p[:, 2] - line, 0.003) * (p[:, 1] < 0.01) * (np.linalg.norm(p / (HR * 1.3), axis=1) < 1)
-    k.paint(cheeks, WHITE, on=["head", "muzzle"])
-
-    # The mouth open under the muzzle, the tongue out
-    mp = on_ell(MC, MR * np.array((0.85, 1, 0.9)), 0.0, MC[2] - 0.036)
-    k.decal(mp, unit(0, -0.6, -1), (0.044, 0.056), MOUTH, eps=0.003, rings=12, segs=56)
-    k.add("tongue", tongue(mp + (0.012, 0.012, -0.008), (0.25, -0.55, -1), 0.075, 0.023), TONGUE, "head", fuse=False,
-          surface="skin")
-
-    # Ears: yellow points up and out, a little forward, lined dark green
-    for s in (1, -1):
-        b, t = (0.068 * s, -0.3, 0.585), (0.128 * s, -0.29, 0.68)
-        ear(k, "ear" + ("R" if s > 0 else "L"), b, t, 0.042, YELLOW, (0.3 * s, 1, 0))
-        ear_lining(k, b, t, 0.034, (0.15 * s, -1, 0), DARK, DARK, ["ear" + ("R" if s > 0 else "L")])
-
-    # --- yellow tufts sweeping back off the withers, the tail a thick yellow streamer with green spikes ---------
-    for i, (x, y, z, d) in enumerate(((0.03, -0.1, 0.425, (0.25, 1, 0.5)), (-0.035, -0.06, 0.415, (-0.3, 1, 0.45)),
-                                      (0.05, -0.02, 0.405, (0.45, 1, 0.4)))):
-        k.add(f"tuft{i}", spike((x, y, z), d, 0.1, 0.03, 0.02), YELLOW, "body", fuse=False)
-    # back and out to +X, its broad face turned up and out so both game cameras see it
-    T = [(0.0, 0.22, 0.345), (0.07, 0.32, 0.38), (0.16, 0.41, 0.405), (0.26, 0.49, 0.415)]
-    k.add("tail", blade(T, [0.062, 0.052, 0.038, 0.016], unit(0.55, -0.45, 0.7), 0.5), YELLOW, "tail")
-    for i, (p, d) in enumerate((((0.0, 0.22, 0.375), (0.15, 0.8, 0.75)), ((0.04, 0.24, 0.355), (0.7, 0.75, 0.35)),
-                                ((-0.03, 0.23, 0.345), (-0.4, 0.85, 0.35)))):
-        k.add(f"tailspike{i}", spike(p, d, 0.11, 0.028, 0.02), DARK if i == 0 else GREEN, "tail", fuse=False)
-
-    k.build(voxel=VOXEL, smooth=4, band=0.005)
-
-    # round pale green eyes on the yellow, high on the head's sides toward the front
-    E = on_ell(HC, HR, 0.064, 0.525)
-    en = unit(*(normal_at(HC, HR, E) + np.array((0, -0.4, 0))))
-    k.eye_states(lambda s: lay_eyes(k, s, E, en, (0.028, 0.03), ring_eye(), YELLOW, INK))
-    k.export(out)
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=GREEN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("chest", T([(150, 200, 0.0), (180, 236, 0.0), (220, 262, 0.0)], [50, 62, 58], 40)); A("loin", T([(210, 256, 0.0), (270, 238, 0.0), (330, 226, 0.0)], [58, 44, 50], 38)); A("neck", T([(148, 206, 0.0), (112, 176, 0.0), (90, 150, 0.0)], [50, 44, 44], 34), "head", YEL); A("head", ell(at(80, 144, 0.0), (47 * Q, 41 * Q, 44 * Q), sub=5), "head", YEL); A("snout", T([(64, 162, 0.0), (36, 174, 0.0), (14, 176, 0.0)], [31, 21, 14], 28), "head", WHITE); J("nose", ell(at(6, 172, 0.0), (9 * Q, 10 * Q, 8 * Q), sub=3), "head", GREENDK, "skin"); A("jaw", T([(76, 194, 0.0), (48, 210, 0.0)], [23, 10], 24), "head", WHITE); J("tongue", T([(66, 196, 0.0), (40, 208, 0.0), (18, 216, 0.0), (14, 222, 0.0)], [15, 14, 12, 6], 22), "head", TONGUE, "skin")
+    for s, (u, v) in ((1, (194, 104)), (-1, (160, 92))): J(f"ear{s}", T([(106 + 6 * s, 116, 0.046 * s), (136 + 8 * s, 112, 0.074 * s), (u, v, 0.082 * s)], [23, 20, 1.2], 24), "head", YEL, "fur"); J(f"earin{s}", T([(118 + 8 * s, 126, 0.066 * s), (136 + 8 * s, 126, 0.090 * s), (u - 22, v + 16, 0.088 * s)], [7, 12, 1], 18), "head", GREENDK, "fur")
+    for i, (x, y, u, v, z) in enumerate(((136, 150, 160, 142, 0.02), (144, 164, 172, 160, 0.03), (148, 176, 176, 180, 0.03), (136, 150, 162, 146, -0.03), (148, 170, 176, 170, -0.035), (128, 140, 148, 126, 0.0))): J(f"mane{i}", T([(x, y, z), ((x + u) / 2, (y + v) / 2 - 1, z * 1.3), (u, v, z * 1.3)], [18, 11, 0.9], 18), "head", YEL, "fur")
+    # legs in full stretch
+    A("legR", T([(150, 240, -0.05), (120, 290, -0.07), (128, 330, -0.075), (108, 388, -0.075)], [44, 29, 19, 17], 28), "legR"); A("footR", T([(108, 388, -0.075), (90, 422, -0.075), (52, 426, -0.075), (32, 420, -0.075)], [18, 20, 24, 17], 24), "legR", WHITE); A("legL", T([(196, 250, 0.065), (236, 300, 0.09), (256, 314, 0.095), (226, 316, 0.105), (190, 320, 0.11)], [54, 34, 23, 21, 18], 30), "legL"); A("footL", T([(200, 318, 0.108), (164, 334, 0.115), (156, 364, 0.115), (160, 378, 0.115)], [19, 21, 23, 16], 24), "legL", WHITE)
+    A("hindL", T([(330, 238, 0.065), (366, 282, 0.085), (398, 312, 0.085), (440, 356, 0.08)], [58, 45, 24, 15], 32), "hindL"); A("hfootL", T([(430, 344, 0.08), (456, 376, 0.08), (470, 392, 0.08)], [16, 22, 19], 24), "hindL", YEL); A("hindR", T([(306, 246, -0.06), (306, 288, -0.08), (346, 300, -0.085), (366, 326, -0.085)], [50, 40, 22, 15], 30), "hindR"); A("hfootR", T([(358, 316, -0.085), (376, 346, -0.085), (380, 362, -0.085)], [16, 20, 16], 24), "hindR", YEL)
+    # bolts at the rump, the whip of a tail
+    for i, (x, y, u, v, z, c) in enumerate(((286, 208, 348, 158, 0.02, YEL), (276, 212, 334, 172, 0.04, YEL), (300, 206, 356, 172, 0.045, YEL), (336, 206, 388, 156, 0.012, GREEN), (346, 214, 396, 176, 0.035, GREEN), (346, 222, 390, 196, 0.045, GREEN), (290, 208, 350, 164, -0.03, YEL), (340, 210, 392, 164, -0.03, GREEN))): J(f"bolt{i}", T([(x, y, z), ((x + u) / 2 + 2, (y + v) / 2 + 3, z * 1.2), (u, v, z * 1.2)], [19, 13, 0.9], 20), "body", c, "fur")
+    J("tail", T([(356, 208, 0.0), (400, 198, 0.0), (446, 214, 0.0), (490, 206, 0.0), (520, 184, 0.0)], [13, 14, 13, 9, 0.9], 22), "tail", YEL, "fur"); J("tailb", T([(400, 198, 0.008), (440, 208, 0.012), (468, 200, 0.012), (478, 184, 0.012)], [8, 9, 7, 0.9], 18), "tail", YEL, "fur")
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    P2 = lambda O: (lambda P: smoothstep(1.2, -1.2, U.apart(X(P), O))); b.paint(P2([(112, 130), (190, 150), (196, 208), (230, 214), (290, 196), (300, 212), (230, 236), (188, 236), (176, 268), (188, 300), (150, 310), (110, 250)]), YEL, on=["chest", "loin", "legR"]); b.paint(P2([(104, 190), (140, 196), (156, 230), (160, 272), (146, 290), (120, 262), (112, 226)]), WHITE, on=["chest", "neck", "legR"]); b.paint(P2([(50, 130), (62, 110), (92, 108), (100, 124), (88, 140), (112, 170), (122, 206), (90, 214), (60, 190), (30, 190)]), WHITE, on=["head", "neck", "jaw"])
+    b.paint(P2([(52, 194), (64, 188), (96, 178), (92, 194), (72, 206), (56, 206)]), MOUTH, on=["head", "neck", "jaw", "snout"]); [b.paint(lambda P, x=x, y=y, nx=nx, ny=ny: smoothstep(1.2, -1.2, np.abs((X(P)[:, 0] - x) * nx + (X(P)[:, 1] - y) * ny) - 13) * (X(P)[:, 1] > 298), YEL, on=[n]) for n, x, y, nx, ny in (("legR", 128, 330, -0.2, 0.98), ("legL", 222, 316, 0.98, -0.1))]; b.paint(lambda P: smoothstep(-1.2, 1.2, X(P)[:, 1] - 344 - 0.2 * (118 - X(P)[:, 0])), WHITE, on=["legR"]); b.paint(lambda P: 0.4 * smoothstep(250, 310, X(P)[:, 1]), GREENDK, on=["loin", "hind"])
+    b.build(voxel=0.0068, smooth=4, band=0.003, wband=0.034)
+    EYE = [(math.cos(t), math.sin(t)) for t in np.linspace(0, 2 * math.pi, 25)[:-1]]
+    def look(u, v):
+        q = np.hypot(u + 0.05, v); c = np.tile(srgb(WHITE), (len(u), 1)); c[q < 0.84] = srgb(IRIS); c[q < 0.44] = srgb(INK); c[np.hypot(u + 0.22, v - 0.2) < 0.17] = srgb(WHITE); return c
+    L_.eyes(b, k, B, [(at(74, 150, 0.0), N * 0.93 - E * 0.36), (at(74, 150, 0.0), -N * 0.93 - E * 0.36)], (0.031, 0.036), EYE, look, WHITE, rimwide=1.0, cut=(0.25, 0.35), shut=0.9, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":

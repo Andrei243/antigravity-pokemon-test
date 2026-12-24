@@ -1,138 +1,47 @@
-# Greedent sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Greedent (No. 820) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/greedent.py -- <the export's Greedent.glb> <out.glb>
-# Skwovet grown fat and upright: a pinkish-tan pear of a body with a dark brown belly from the chest to the feet,
-# short thick legs, little fists held together at the chest; the head with a great dark brown beard of cheek fur
-# flecked orange, an open mouth with two big buck teeth, an orange nose, upright black oval eyes and Skwovet's
-# two-pronged ear tufts; behind, the tail curled up into a huge pink ball as wide as the whole Pokemon, two small
-# curls on its top, a dark fern of a fringe up its side.
-#
-# Grown from skwovet.py (its ear tufts, nose, tail ball and the way of its eyes).
+# From its two pictures: a squirrel in front of its larder. A great round tail of a haystack behind it with twigs caught in the fur, a merry
+# buck-toothed face over cheeks like a moustache, crumbs on them, and two small paws held to a full brown belly. In the
+# picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, unit, eye_look, polygon, tri, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-sk = sibling("skwovet")
-
-# --- colours ----------------------------------------------------------------------------------------------------------
-PINK = "#D9A190"            # the coat and the tail ball
-BROWN = "#86432F"           # the belly, the beard, the fringe and the ear tufts
-FACE = "#E8BEAA"            # the paler face round the eyes
-FLECK = "#E8A562"           # the orange flecks on the beard
-ORANGE = sk.ORANGE
-INK, MOUTH, TONGUE, TOOTH = "#18141A", "#5A2026", "#E86F7C", "#FFFFFF"
-
-# --- the frame (skeleton: body (0, 0, 0.3), head (0, -0.04, 0.42), arms (+-0.15, -0.08, 0.34),
-#     legs (+-0.1, -0.02, 0.12), tail (0, 0.15, 0.23)) ------------------------------------------------------------------
-H = np.array([0, -0.075, 0.515])
-HR = np.array([0.122, 0.106, 0.112])
-BALL = np.array([0, 0.19, 0.55])
-BALL_R = np.array([0.245, 0.165, 0.25])
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+PINK, PINKLT, PINKDK, BROWN, BROWNLT, BROWNDK, GOLD, WHITE, MOUTH, TONGUE, INK = "#CC9A8C", "#E8C0B4", "#966458", "#8A4C36", "#B0745C", "#5E3022", "#E8A848", "#FAFAF6", "#8E2C36", "#E8808A", "#17131A"
+B = L_.Short(290, 548, 0.0019, 0.86); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def add_body(k):
-    def pear(V):
-        V = V.copy(); s = 1 - 0.14 * V[:, 2]
-        V[:, 0] *= s; V[:, 1] *= s
-        return V
-    k.add("body", ell((0, -0.01, 0.25), (0.16, 0.14, 0.22), deform=pear), PINK, "body")
-    # the belly, dark brown, from the chest to between the feet; its sides in points
-    def belly(P):
-        z = P[:, 2]
-        w = 0.118 - 0.06 * smoothstep(0.2, 0.42, z) + 0.012 * tri(z * 28)
-        return inside(np.abs(P[:, 0]) - w, 0.003) * inside(P[:, 1] + 0.05, 0.004) * inside(z - 0.43, 0.004) \
-            * inside(0.035 - z, 0.003)
-    k.paint(belly, BROWN, on=["body"])
-    # short thick legs: haunches fused into the flanks, wide feet
-    k.add("haunch", ell((0.1, -0.01, 0.1), (0.075, 0.085, 0.09)), PINK, "leg{s}", mirror=True)
-    k.add("foot", ell((0.1, -0.065, 0.022), (0.052, 0.07, 0.022)), PINK, "leg{s}", mirror=True)
-    # the arms forward and in, the little fists held together at the chest under the beard
-    k.add("arm", tube([(0.14, -0.07, 0.35), (0.12, -0.15, 0.33), (0.07, -0.19, 0.345)], [0.04, 0.035, 0.032]),
-          PINK, "arm{s}", mirror=True)
-    k.add("fist", ell((0.052, -0.2, 0.355), (0.034, 0.03, 0.036)), PINK, "arm{s}", mirror=True)
+def soft(P, n=2):
+    """An outline with its corners rounded off."""
+    P = [np.array(p, float) for p in P]
+    for _ in range(n): P = [q for a, c in zip(P, P[1:] + P[:1]) for q in (a * 0.75 + c * 0.25, a * 0.25 + c * 0.75)]
+    return [tuple(p) for p in P]
 
 
-def add_head(k):
-    k.add("head", ell(H, HR), PINK, "head")
-    k.add("neck", ell((0, -0.06, 0.42), (0.1, 0.08, 0.06)), PINK, "body")
-    # the beard: a wide dark mass across the lower face, its lower edge in points
-    k.add("beard", ell(H + (0, -0.056, -0.082), (0.158, 0.08, 0.085)), BROWN, "head")
-    for i, x in enumerate((0.11, 0.06, 0.0)):
-        for s in ((1, -1) if x else (1,)):
-            b = H + np.array([x * 1.15 * s, -0.085 + abs(x) * 0.25, -0.138])
-            t = b + np.array([0.02 * s, -0.006, -0.05 + abs(x) * 0.12])
-            k.add(f"beardpt{i}{'R' if s > 0 else 'L'}", blade([b, (b + t) / 2, t], [0.03, 0.02, 0.007], (0, 1, 0), 0.5),
-                  BROWN, "head")
-    sk.ear_tuft(k, H + (0.072, 0.012, 0.08), 1.3, H, colour=BROWN)
-
-
-def add_tail(k):
-    # the tail curled up into the great ball behind
-    k.add("tailball", ell(BALL, BALL_R), PINK, "tail")
-    k.add("tailroot", tube([(0, 0.1, 0.16), (0, 0.16, 0.22), (0, 0.2, 0.32)], [0.08, 0.1, 0.12]), PINK, "tail")
-    # two small curls on its top
-    for s in (1, -1):
-        b = BALL + np.array([0.13 * s, 0.0, BALL_R[2] * 0.82])
-        k.add(f"curl{'R' if s > 0 else 'L'}", tube([b, b + (0.012 * s, -0.01, 0.05), b + (0.03 * s, -0.035, 0.07),
-                                                     b + (0.04 * s, -0.05, 0.055)], [0.03, 0.024, 0.018, 0.013]),
-              PINK, "tail")
-    # the fern: a dark fringe up the ball's +X side, its fronds out and back
-    spine = [(0.12, 0.16, 0.16), (0.2, 0.17, 0.27), (0.25, 0.17, 0.4), (0.27, 0.16, 0.53), (0.25, 0.13, 0.65)]
-    k.add("fern", tube(spine, [0.05, 0.06, 0.06, 0.05, 0.035]), BROWN, "tail")
-    # broad drooping leaves of fur, alternately out to the side and out behind, their faces to the front and back
-    for i, (a, l, back) in enumerate(((0.12, 0.13, 0), (0.27, 0.15, 1), (0.42, 0.16, 0), (0.57, 0.15, 1),
-                                      (0.72, 0.13, 0), (0.88, 0.1, 1))):
-        P = np.array(spine); j = a * (len(P) - 1); i0 = int(j); f = j - i0
-        q = P[i0] * (1 - f) + P[min(i0 + 1, len(P) - 1)] * f
-        d = unit(0.8, 0.2 + 0.5 * back, -0.45 + 0.35 * a)
-        bend = np.array([0, 0, -0.03])
-        k.add(f"frond{i}", blade([q, q + d * l * 0.5, q + d * l + bend], [0.045, 0.034, 0.01], (0, 1, 0), 0.42),
-              BROWN, "tail")
-
-
-def add_face(k):
-    # the pale face round the eyes, painted over the upper head's front
-    def face(P):
-        d = (P - (H + (0, -0.07, 0.034))) / np.array([0.098, 0.068, 0.062])
-        return inside(np.linalg.norm(d, axis=1) - 1, 0.004)
-    k.paint(face, FACE, on=["head"])
-    k.add("nose", ell(H + (0, -0.134, -0.034), (0.024, 0.014, 0.015)), ORANGE, "head", fuse=False, surface="skin")
-    # the open mouth with two big buck teeth
-    CB, CM, CT, CW = srgb(BROWN), srgb(MOUTH), srgb(TONGUE), srgb(TOOTH)
-    def mouth(u, v):
-        c = np.tile(CM, (len(u), 1))
-        c[(u / 0.7) ** 2 + ((v + 0.85) / 0.6) ** 2 < 1] = CT
-        c[(np.abs(u) < 0.36) & (np.abs(u) > 0.03) & (v > -0.15)] = CW
-        return c
-    def mouth_shape(th):
-        s = math.sin(th)
-        return min(1.0, 0.55 / s) if s > 0 else 1.0
-    k.decal(H + (0, -0.134, -0.08), unit(0, -1, -0.15), (0.046, 0.048), mouth, eps=0.003, outline=mouth_shape,
-            rings=20, segs=64)
-    # orange flecks on the beard, three to a side
-    for x, z in ((0.07, -0.05), (0.095, -0.075), (0.065, -0.085)):
-        for s in (1, -1):
-            p = H + np.array([x * 1.15 * s, -0.145 + x * 0.35, z * 1.12])
-            k.decal(p, unit(0.6 * s, -1, 0.1), (0.008, 0.008), FLECK, eps=0.003, rings=5, segs=20)
-
-
-def eye_colour():
-    CI = srgb(INK)
-    def eye(u, v):
-        c = np.tile(CI, (len(u), 1))
-        c[np.hypot((u - 0.2) / 0.3, (v - 0.35) / 0.26) < 1] = (1, 1, 1)
-        return c
-    return eye
+def greedent(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=PINK: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    # the tail: a broad wheel of fur, brown along its far edge
+    A("tail", ell(at(322, 312, -0.16), (178 * Q, 112 * Q, 224 * Q), sub=6), "tail"); A("tailb", ell(at(196, 330, -0.17), (108 * Q, 92 * Q, 160 * Q), sub=5), "tail", BROWN)
+    for i, (L, r, c) in enumerate((([(206, 126, -0.14), (212, 98, -0.13), (206, 70, -0.13)], 19, PINK), ([(420, 124, -0.14), (438, 100, -0.13), (426, 68, -0.13)], 20, PINK), ([(424, 122, -0.14), (440, 124, -0.13), (450, 114, -0.13)], 13, PINK), ([(136, 210, -0.14), (132, 160, -0.13), (160, 112, -0.13)], 22, BROWN), ([(220, 220, -0.11), (252, 206, -0.09), (286, 186, -0.09)], 21, BROWN), ([(226, 236, -0.10), (246, 236, -0.08), (270, 240, -0.08)], 16, BROWN), ([(222, 246, -0.10), (238, 252, -0.08), (252, 268, -0.08)], 13, BROWN), ([(110, 270, -0.15), (76, 280, -0.14), (48, 262, -0.14)], 24, BROWN), ([(112, 294, -0.15), (90, 304, -0.14), (72, 318, -0.14)], 17, BROWN), ([(112, 310, -0.15), (100, 322, -0.14), (82, 328, -0.14)], 13, BROWN), ([(196, 330, -0.08), (180, 334, -0.07), (156, 330, -0.07)], 15, BROWN), ([(170, 440, -0.17), (160, 466, -0.16), (138, 470, -0.16)], 24, BROWN), ([(192, 452, -0.17), (196, 474, -0.16), (188, 490, -0.16)], 22, BROWN))): J(f"twig{i}", T(L, [r, r * 0.9, r * 0.3], 22), "tail", c, "fur")
+    # its body in front
+    A("body", T([(398, 330, 0.06), (400, 400, 0.06), (400, 452, 0.05), (400, 474, 0.05)], [66, 92, 98, 72], 44)); A("head", ell(at(392, 296, 0.115), (72 * Q, 62 * Q, 62 * Q), sub=5), "head")
+    for t, w in (("L", -1), ("R", 1)):
+        J("cheek" + t, T([(392 + 14 * w, 318, 0.195), (392 + 58 * w, 326, 0.185), (392 + 88 * w, 308, 0.155), (392 + 98 * w, 282, 0.145)], [32, 38, 23, 3], 30), "head", BROWN, "fur"); J("lip" + t, ell(at(382 + 14 * w, 318, 0.235), (19 * Q, 14 * Q, 13 * Q), sub=4), "head", BROWN, "fur"); [J(f"crumb{t}{i}", ell(at(392 + x * w, y, z), (4.4 * Q, 4 * Q, 4.4 * Q), sub=2), "head", GOLD, "skin") for i, (x, y, z) in enumerate(((46, 302, 0.250), (62, 296, 0.248), (56, 314, 0.258)))]
+        J("antler" + t, T([(392 + 28 * w, 246, 0.10), (392 + 33 * w, 222, 0.10)], [18, 15], 20), "head", PINK, "fur"); [J(f"tine{t}{i}", T([(392 + 33 * w, 230, 0.10), (392 + 33 * w + u, 214, 0.10), (392 + 33 * w + u * 1.9, 198, 0.10)], [14.5, 10, 1], 18), "head", BROWN, "fur") for i, u in enumerate((-9, 9))]; J("nub" + t, T([(392 + 52 * w, 258, 0.10), (392 + 58 * w, 238, 0.10)], [15, 6], 18), "head", GOLD, "skin")
+        A("arm" + t, T([(400 + 70 * w, 368, 0.09), (400 + 88 * w, 408, 0.15), (400 + 66 * w, 426, 0.21), (400 + 42 * w, 416, 0.245)], [42, 37, 27, 20], 30), "arm" + t); [J(f"fing{t}{i}", T([(400 + 40 * w, 408 + 9 * i, 0.258), (400 + 28 * w, 410 + 8 * i, 0.262)], [8.5, 6], 14), "arm" + t, PINK, "fur") for i in range(3)]
+        J("foot" + t, ell(at(400 + 62 * w, 540, 0.17), (27 * Q, 32 * Q, 13 * Q), sub=4), "leg" + t, PINK, "fur"); A("thigh" + t, ell(at(400 + 62 * w, 486, 0.09), (58 * Q, 60 * Q, 56 * Q), sub=4), "leg" + t)
+    J("nose", ell(at(384, 306, 0.252), (17 * Q, 9 * Q, 8 * Q), sub=4), "head", GOLD, "skin"); J("maw", ell(at(386, 354, 0.196), (25 * Q, 16 * Q, 31 * Q), sub=4), "head", MOUTH, "skin"); J("tongue", ell(at(388, 368, 0.208), (17 * Q, 13 * Q, 16 * Q), sub=4), "head", TONGUE, "skin"); [J(f"tooth{i}", hull([np.array(at(x + dx, y, z)) for dx in (-6, 6) for y, z in ((332, 0.226), (354, 0.234), (332, 0.246), (354, 0.244))], merge=1), "head", WHITE, "shell") for i, x in enumerate((378, 392))]
+    for i, (x, y, u, v) in enumerate(((330, 492, 306, 478), (340, 508, 304, 508), (472, 492, 496, 478), (464, 508, 496, 506))): J(f"tuft{i}", T([(x, y, 0.205), ((x + u) / 2, (y + v) / 2 + 3, 0.222), (u, v, 0.215)], [19, 13, 1], 18), "body", BROWN, "fur")
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.paint(poly([(352, 392), (400, 384), (450, 392), (478, 430), (482, 480), (460, 516), (400, 530), (344, 516), (326, 470), (332, 424)], 0.04), BROWN, on=["body", "thigh"]); b.paint(lambda P: 0.4 * smoothstep(0.0, -0.34, dep(P)), PINKDK, on=["tail"]); b.paint(lambda P: 0.4 * smoothstep(0.0, -0.34, dep(P)), BROWNDK, on=["tailb"]); b.paint(poly([(340, 292), (362, 270), (388, 284), (412, 268), (440, 288), (440, 310), (340, 312)], 0.1), PINKLT, on=["head"]); b.paint(lambda P: 0.35 * smoothstep(330, 480, X(P)[:, 1]), PINKDK, on=["tail"])
+    b.build(voxel=0.0092, smooth=5, band=0.004, wband=0.046)
+    EYE = [(math.cos(t), math.sin(t)) for t in np.linspace(0, 2 * math.pi, 25)[:-1]]
+    def look(u, v):
+        c = np.tile(srgb(INK), (len(u), 1)); c[np.hypot(u / 0.42, (v + 0.12) / 0.62) < 1] = srgb("#5A565E"); c[np.hypot(u + 0.05, v - 0.4) < 0.3] = srgb(WHITE); return c
+    L_.eyes(b, k, B, [(at(402, 279, 0.1), N * 0.98 + E * 0.12), (at(368, 282, 0.1), N * 0.98 - E * 0.15)], (0.0195, 0.034), EYE, look, PINKLT, rimwide=1.0, cut=(0.25, 0.4), shut=1.1, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    k = Kit(src, coat="fur")
-    add_body(k)
-    add_head(k)
-    add_tail(k)
-    add_face(k)
-    k.build(voxel=0.0075, band=0.004)
-    k.eye_states(lambda s: sk.lay_eyes(k, s, x=0.042, dz=0.034, half=(0.021, 0.031), lid=FACE, h=H, hr=HR,
-                                       look=eye_colour()))
-    k.export(out)
+    greedent(*args())
