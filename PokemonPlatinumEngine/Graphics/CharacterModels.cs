@@ -48,6 +48,12 @@ internal struct CharacterPose
     /// <summary>How they are set (plan 11 · C7): standing, sitting on a seat or on the ground, or lying; nobody walks, hops or plays a gesture but standing.</summary>
     public Overworld.Stance Stance;
 
+    /// <summary>Which bicycle is ridden while <see cref="Riding"/> is <see cref="Riding.Bicycle"/>, on the grid (<see cref="BicycleArt"/>); <see cref="Walk"/> is then the crank's turn and <see cref="Running"/> a rider bent low.</summary>
+    public Overworld.BikeKind Bike;
+
+    /// <summary>How far round the bicycle's wheels are, in turns (a grown region's live bicycle; a sprite's go by the crank's).</summary>
+    public float WheelTurn;
+
     // ---- the grown kit's alone (plan 30 · FM5; style guide, "Grown animation"): a chibi rig never reads them. GrownMotion fills them
 
     /// <summary>0 walking .. 1 running: the grown gait's blend (0 with <see cref="Running"/> set reads as 1).</summary>
@@ -68,7 +74,7 @@ internal struct CharacterPose
     /// <summary>Speaking with a hand: the right forearm raised before the body, beating with the words.</summary>
     public bool Talking;
 
-    /// <summary>What a grown body rides on: kneeling on a Surfer's back, on a Bicycle, astride a mount.</summary>
+    /// <summary>What a grown body rides on: kneeling on a Surfer's back, on a Bicycle, astride a mount. A chibi rig reads the Bicycle alone.</summary>
     public Riding Riding;
 
     /// <summary>How a rider sits the mount (plan 30 · FM13): seated at the trot, crouched in a dash, low swimming, wide gliding, flat climbing.</summary>

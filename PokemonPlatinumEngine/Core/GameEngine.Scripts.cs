@@ -494,11 +494,13 @@ public partial class GameEngine
     };
 
     /// <summary>The bicycle the bag holds, Emerald's two before Platinum's: what a save made cycling is ridden on.</summary>
-    private BikeKind BikeInTheBag()
+    private BikeKind BikeInTheBag() => BikeInTheBagOrNone() ?? BikeKind.Bicycle;
+
+    private BikeKind? BikeInTheBagOrNone()
     {
-        foreach (var name in new[] { "Mach Bike", "Acro Bike" })
+        foreach (var name in new[] { "Mach Bike", "Acro Bike", "Bicycle" })
             if (ItemDatabase.Get(name) is { } bike && flow.Bag.GetQuantity(bike) > 0) return BikeOf(name);
-        return BikeKind.Bicycle;
+        return null;
     }
 
     /// <summary>The Itemfinder used where the player stands (<see cref="Itemfinder"/>).</summary>

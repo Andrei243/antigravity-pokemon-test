@@ -195,7 +195,8 @@ internal sealed partial class FieldLife
 
         // Left foot and right foot in turn, each a little to its own side of the line walked
         float side = steps % 2 == 0 ? 0.11f : -0.11f;
-        if (TileBehaviors.KeepsFootprints(behaviour))
+        // (a rider's shoes are on the pedals: no print of them)
+        if (TileBehaviors.KeepsFootprints(behaviour) && mode != TravelMode.Cycling)
         {
             var tint = behaviour == TileBehavior.Sand ? Rgb(196, 170, 118) : Rgb(140, 160, 206);
             int turn = facing switch { Direction.Up => 0, Direction.Right => 1, Direction.Down => 2, _ => 3 };

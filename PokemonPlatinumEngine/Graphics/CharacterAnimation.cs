@@ -126,6 +126,12 @@ internal static class CharacterAnimation
         var walk = walkScratch is { } w && w.Count == pose.Count ? w : walkScratch = new SkeletonPose(pose.Count);
         var extra = extraScratch is { } e && e.Count == pose.Count ? e : extraScratch = new SkeletonPose(pose.Count);
 
+        // On a bicycle the whole body is the rider's (style guide, "On a bicycle")
+        if (p.Riding == Riding.Bicycle && p.Stance == Overworld.Stance.Stand)
+        {
+            BicycleArt.Ride(rig, p.Walk, p.Running, pose);
+            return;
+        }
         Idle(p.Time, pose);
         // A stance is breathed in as the idle is, and nothing else plays over it (plan 11 · C7)
         if (p.Stance != Overworld.Stance.Stand)

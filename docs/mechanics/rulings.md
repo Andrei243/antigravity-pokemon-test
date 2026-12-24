@@ -376,7 +376,7 @@ Platinum's table and thresholds (`Pokemon_UpdateFriendship`). The +1 for being i
 | Chatter in the field | Records the player's voice as Chatot's cry | Not in the party menu | No microphone (as Chatter's confusion, above) |
 | A partner travelling with the player | Fly, Teleport, Dig and an Escape Rope are refused while Cheryl, Mira, Riley or Buck walks along | The check is there (`FieldMoveError.Partner`) and never fires | Nobody walks along yet: their chapters (plan 02 · S6, S7, S10, S15) |
 | The Pokétch | Twenty-five apps on the lower touch screen | The digital watch, the pedometer and the team's app, on a watch over the field (P shows it, O changes the app) | One screen and no touch; the other apps come with what they show (the Dowsing Machine with item hunting, the Day-Care Checker with the Day Care) |
-| The Bicycle | The player drawn riding it | Its pace, rules, music and sounds; the player is drawn on foot | No riding sprite yet |
+| The Bicycle | The player drawn riding it | The same, on a bicycle of our own, in every region of the grid (style guide, "On a bicycle"); until 2026-12-24 the player was drawn on foot. The riders met on the Cycling Road still stand on their own feet | Done for the player |
 | Fly's map | A cursor over the town map | A cursor over the map since plan 01 · M12 ("The Town Map", below); it was a list of the towns beside the map | Done |
 
 ## After the battle (2026-10-06, plan 06 · R10)

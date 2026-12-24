@@ -1486,6 +1486,8 @@ public sealed partial class WorldRenderer
         };
         // A gesture and a face a script gave the player (plan 11 · C11); a ledge's hop goes before a jump on the spot
         float playerJump = Acted(ref playerPose, player.HopProgress > 0f ? null : player.Gesture, player.GestureAge, player.Mood);
+        // On a bicycle (style guide, "On a bicycle"): seated on it, the crank and the wheels turned by the ground covered
+        KeepTheBicycle(player, px, pz, ref playerPose);
         // On the water the player sits on a Pokémon's back, and the two bob together, a texel up and a texel down.
         // The Pokémon is the one whose Surf it is, once its field sprite is ready (plan 10 · F1); the swimmer every
         // Pokémon shares stands in meanwhile
@@ -1548,8 +1550,10 @@ public sealed partial class WorldRenderer
         var playerAt = new Vector3(px + NudgeOf(null), feet, pz);
         // A stance a script set them in, while they stand still on foot (plan 11 · C7): a step stands them up again
         FieldSeating? playerSeating = null;
-        if (player.Posed is { } posed && player.Mount == null && player.WalkBlend < 0.5f && player.HopProgress <= 0f)
+        if (player.Posed is { } posed && player.Mount == null && (player.WalkBlend < 0.5f || player.Mode == TravelMode.Cycling) && player.HopProgress <= 0f)
         {
+            // (whoever is set in a stance has got off the bicycle)
+            playerPose.Riding = playerPose.Riding == Riding.Bicycle ? Riding.None : playerPose.Riding;
             playerPose.Stance = posed;
             var underThem = map.SeatAt(player.GridX, player.GridY);
             playerSeating = new FieldSeating(playerAt, player.Facing, underThem?.Type, false);
@@ -1576,6 +1580,52 @@ public sealed partial class WorldRenderer
         // A ride on land stands on the ground under its rider, a little nearer the camera, so its back covers their shoes
         else if (riding && carrier != null)
             mount = (new Vector3(px + NudgeOf(null), groundY + lift + bob - Rows(FieldSprites.FootRows), pz + (grownRide ? rideAhead : 0.06f)), player.Yaw, carrier, groundY, playerUnder);
+    }
+
+    // The bicycle under the player: where it was last drawn, how far round its crank and its wheels are, and when it last moved
+    private Vector2? bikeAt;
+    private float bikeCrank, bikeWheel;
+    private double bikeMovedAt = double.NegativeInfinity;
+
+    /// <summary>How long a rider stays bent low after the last ground covered: a step's end is a frame that covers none.</summary>
+    private const double BikeLowSeconds = 0.12;
+
+    /// <summary>
+    /// Poses the player on their bicycle while they cycle and it has been made (<see cref="BicycleArt"/>), its crank and
+    /// wheels turned on by the way the player has gone since the last frame; a jump (a warp) turns nothing.
+    /// </summary>
+    private void KeepTheBicycle(Player player, float px, float pz, ref CharacterPose pose)
+    {
+        if (player.Mode != TravelMode.Cycling)
+        {
+            bikeAt = null;
+            return;
+        }
+        // The sprite's bicycle, and in a grown region the live rider's too; the harness never shows a rider without one
+        bool ready = true;
+        foreach (var kit in GrownField ? new[] { Data.CharacterKit.Chibi, Data.CharacterKit.Grown } : new[] { Data.CharacterKit.Chibi })
+            ready &= (FieldSprites.Patient ? BicycleArt.Get(kit, player.Bike) : BicycleArt.TryGet(kit, player.Bike)) != null;
+        bool fast = player.Bike == BikeKind.Mach || (player.Bike == BikeKind.Bicycle && player.FastGear);
+        var at = new Vector2(px, pz);
+        if (bikeAt is not { } was)
+        {
+            bikeCrank = bikeWheel = 0f;
+            bikeMovedAt = double.NegativeInfinity;
+        }
+        else if (Vector2.Distance(at, was) is > 0f and <= FieldRigChoice.Teleport and var ridden)
+        {
+            bikeCrank = (bikeCrank + ridden / (fast ? BicycleArt.CrankStrideFast : BicycleArt.CrankStride)) % 1f;
+            bikeWheel = (bikeWheel + ridden / BicycleArt.Grown.Girth) % 1f;
+            bikeMovedAt = Life.Now;
+        }
+        bikeAt = at;
+        if (!ready) return;
+        pose.Riding = Riding.Bicycle;
+        pose.Bike = player.Bike;
+        pose.Walk = bikeCrank;
+        pose.WheelTurn = bikeWheel;
+        pose.WalkBlend = 0f;
+        pose.Running = fast && Life.Now >= bikeMovedAt && Life.Now - bikeMovedAt < BikeLowSeconds;
     }
 
     /// <summary>How many rows above the ground a rider of a ride on land sits: a little under half of the Pokémon's height (plan 23, wave 91).</summary>
@@ -1733,7 +1783,7 @@ public sealed partial class WorldRenderer
             // Whoever is under a bridge's deck is hidden by its boards, and casts no shadow on them (style guide, "Relief")
             if (actor.Over != null) shaders.SetDeckOver(actor.Over);
             if (roomCards) shaders.SetCardFloor(actor.Floor);
-            CharacterSprites.DrawBillboard(context, actor.Rig, actor.Pose, actor.Yaw, actor.Feet, VerticalScale, pass);
+            CharacterSprites.DrawBillboard(context, actor.Rig, actor.Pose, actor.Yaw, actor.Feet, VerticalScale, pass, liveRigs.MirrorPlane != null);
             if (actor.Over != null) shaders.SetDeckOver(null);
         }
         DrawMount(pass);

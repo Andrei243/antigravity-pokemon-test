@@ -8,6 +8,7 @@
 //   dotnet run --project tools/ShotHarness -- <output dir> export [species ...]   species' models as .glb files, to edit and drop into overrides/models
 //   dotnet run --project tools/ShotHarness -- <output dir> profile            where a frame goes: the heavy scenes timed, then taken apart pass by pass
 //   dotnet run --project tools/ShotHarness -- <output dir> opening            the first chapter's scenes, played by its own scripts
+//   dotnet run --project tools/ShotHarness -- <output dir> bicycle            the player on a bicycle: the sprites large, ridden the four ways in Sinnoh, the Cycling Road, a ramp, water, Hoenn's two, Kalos and Alola (BICYCLE_PART=sheets,sinnoh,road,hoenn,kalos,alola); not part of all
 //   dotnet run --project tools/ShotHarness -- <output dir> encounters         wild Pokémon beyond the tables: the Poké Radar, a honey tree, poison, swarms, a roamer, Feebas
 //   dotnet run --project tools/ShotHarness -- <output dir> berries            berry patches in each stage, a patch picked, and the Lottery Corner
 //   dotnet run --project tools/ShotHarness -- <output dir> poffins            the Poffin House's pot at each stage, the Poffin Case, a Poffin fed, the condition
@@ -293,6 +294,7 @@ if (mode == "venues") h.VenuesMode();
 if (mode == "journey") h.JourneyMode();
 if (mode == "layers") h.LayersMode();
 if (mode == "relief") h.ReliefMode();
+if (mode == "bicycle") h.BicycleMode();
 if (mode == "machines") h.StreamedMachinesMode();
 if (mode == "soak") h.SoakMode();
 if (mode == "chunks") h.ChunksMode();
