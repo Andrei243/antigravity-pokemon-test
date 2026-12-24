@@ -32,7 +32,8 @@ def ringed(c, rs, zs, n=10, q=0.2, sq=1.0):
     return [np.array(c) + (E * math.cos(a) + N * math.sin(a) * sq) * r * Q - UP * z * Q for r, z in zip(rs, zs) for a in np.linspace(0, 2 * math.pi, n + 1)[:-1] + q]
 
 
-def glastrier(src, out):
+def glastrier(src, out, own=None):
+    """own(k, b, T, J): what a form lays on the steed before the body is built (Calyrex on its back)."""
     k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=COAT: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
     def limb(t, L, R, bone, col): A("limb" + t, T(L, R, 28), bone, col)
     def tuft(n, x, y, u, v, d, r, bone, col, e=0.0): J(n, T([(x, y, d), ((x + u) / 2 + 2, (y + v) / 2, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 13), bone, col, "fur")
@@ -57,6 +58,7 @@ def glastrier(src, out):
     for i, (x, y, u, v, w) in enumerate(((416, 250, 456, 274, 13), (432, 268, 402, 292, 13), (440, 274, 450, 318, 16), (434, 300, 420, 330, 14), (444, 306, 456, 336, 11), (430, 322, 432, 366, 13))): shard(f"link{i}", x + 4, y, u + 8, v, 0.014 * (-1) ** i, w * 1.35, "tail", 0.0, i)
     X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
     b.paint(lambda P: 0.55 * smoothstep(338, 372, X(P)[:, 1]), COATDK, on=["body"]); b.paint(lambda P: 0.4 * smoothstep(0.0, -0.10, dep(P)), COATDK, on=["limbR", "limbhR"])
+    if own: own(k, b, T, J)
     b.build(voxel=0.0072, smooth=5, band=0.0032, wband=0.036)
     EYE = [(-0.95, -0.35), (-0.3, 0.35), (0.6, 0.6), (0.95, 0.2), (0.4, -0.45), (-0.4, -0.6)]
     def look(u, v):
