@@ -1,130 +1,53 @@
 # Sneasel sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/sneasel.py -- <the export's Sneasel.glb> <out.glb>
-# A slim dark blue weasel-cat standing upright: a big round head with a long red-pink feather for its ear on one side
-# (+X, the viewer's right from the front) and a short dark pointed ear on the other, a yellow gem on the brow and one on
-# the chest, sly red eyes slanting up toward their outer corners with a dark flick of lash, an open pink mouth, thin
-# arms held out to the sides ending in white hands with two hooked claws, lean legs with two white claws on each foot,
-# and a fan of three red-pink feathers off the tail.
-# The export's joints: body (0, 0, 0.4), tail (0, 0.05, 0.33), arms (+-0.09, -0.02, 0.5), head (0, -0.02, 0.53),
-# ears (+-0.07, 0, 0.7), legs (+-0.06, 0.01, 0.32).
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): a cat burglar in the middle of a
+# leap. A great round head on a pear of a body, one pointed ear and one long red feather; lashes, a sneer and two gold
+# drops, on the brow and the breast; long tubes of arms flung wide that end in hooked white claws, big paddles of feet, three red plumes behind.
+#
+# sneasel(src, out, female): sneaself.py builds her, whose feather is short.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, unit, eye_look, args
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-src, out = args()
-k = Kit(src, coat="fur")
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.sharp; depth = sibling("feraligatr").depth
+SLATE, SLATEDK, SLATELT, RED, REDDK, GOLD, GOLDLT, WHITE, GREY, MOUTH, TONGUE, IRIS, INK = "#426C8A", "#25435A", "#6E9CBA", "#EE4258", "#B02440", "#F0C030", "#FBE48C", "#F5F6F8", "#C6CCD4", "#7A2028", "#D06468", "#D82440", "#0E0E14"
+q = 0.00214
+PLUME = [(240, 125), (254, 102), (275, 78), (300, 58), (326, 47), (352, 41), (376, 37), (363, 68), (342, 100), (316, 124), (290, 137), (266, 145), (277, 131), (262, 126), (270, 112)]
+SHORT = [(240, 125), (252, 104), (268, 92), (288, 87), (315, 85), (313, 104), (304, 124), (288, 137), (266, 145), (277, 131), (262, 126), (270, 112)]
 
-DARK, WHITE, PINK, GOLD, MOUTH, INK = "#3A6083", "#EEF2F7", "#EC5A74", "#F2C232", "#B23C5A", "#12141E"
-H = np.array([0, -0.035, 0.66])           # the head's centre
-HR = np.array([0.136, 0.115, 0.124])
 
-# The head: round above, the cheeks narrowing below to a small chin, a short muzzle low on the face, two small points
-# of fur at the back of the cheeks
-def jowl(V):
-    V = V.copy()
-    low = np.clip(-V[:, 2], 0, 1)
-    V[:, 0] *= 1 - 0.22 * low ** 1.4
-    V[:, 1] *= 1 - 0.08 * low ** 1.4
-    return V
-k.add("head", ell(H, HR, deform=jowl), DARK, "head")
-k.add("face", ell((0, -0.085, 0.615), (0.09, 0.07, 0.075)), DARK, "head")
-k.add("muzzle", ell((0, -0.134, 0.585), (0.048, 0.04, 0.034)), DARK, "head")
-k.add("cheek", blade([(0.105, 0.0, 0.6), (0.135, 0.018, 0.585), (0.158, 0.034, 0.575)], [0.026, 0.016, 0.003],
-                     (0, 0, 1), 0.5), DARK, "head", mirror=True)
-k.add("neck", tube([(0, 0.0, 0.47), (0, -0.015, 0.53), (0, -0.025, 0.57)], [0.05, 0.048, 0.05]), DARK, "head")
+def add_body(b, V, female):
+    V.flesh("trunk", "body", [(210, 236, 0, 20), (213, 258, 0, 25), (214, 288, 0, 37), (212, 324, 0, 47), (214, 348, 0, 40)], SLATE, seg=28)
+    V.flesh("armR", "armR", [(232, 252, 6, 19), (268, 238, 16, 18), (320, 212, 26, 17.5), (364, 190, 32, 19), (392, 176, 36, 20)], SLATE, seg=20); V.flesh("armL", "armL", [(200, 246, -8, 18), (172, 200, -20, 16.5), (142, 156, -26, 17), (112, 126, -28, 19), (98, 116, -28, 19)], SLATE, seg=20)
+    V.flesh("legL", "legL", [(194, 350, 6, 25), (160, 357, 14, 16), (140, 370, 20, 16)], SLATE); V.flesh("footL", "legL", [(134, 386, 24, 17), (112, 374, 28, 25), (90, 358, 32, 21)], SLATE, seg=20); V.flesh("legR", "legR", [(234, 354, 8, 26), (262, 376, 16, 17), (284, 394, 22, 18)], SLATE); V.flesh("footR", "legR", [(290, 392, 24, 19), (302, 414, 30, 27), (312, 434, 34, 23)], SLATE, seg=20)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; b.paint(lambda P: 0.5 * smoothstep(0, -46, D(P)), SLATEDK, on=["trunk", "arm", "leg", "foot"]); b.paint(lambda P: 0.6 * smoothstep(262, 238, Y(P)), SLATEDK, on=["trunk"]); b.paint(lambda P: 0.65 * np.exp(-(((np.stack(V.pic(P), 1) - (208, 308)) / (18, 34)) ** 2).sum(1)) * (D(P) > 0), SLATELT, on=["trunk"])
+    V.lump("fistR", "armR", 412, 170, 38, (25, 20, 21), WHITE, -10, sub=4, surface="shell"); V.lump("fistL", "armL", 82, 108, -26, (23, 19, 20), WHITE, 24, sub=4, surface="shell")
+    for i, (bone, L) in enumerate((("armR", [(412, 160, 44, 12), (440, 154, 48, 12), (458, 168, 48, 9), (466, 190, 46, 1)]), ("armR", [(416, 172, 52, 12), (438, 170, 58, 11.5), (452, 184, 58, 8.5), (456, 208, 54, 1)]), ("armR", [(414, 180, 40, 11), (430, 184, 42, 10), (442, 196, 42, 7), (449, 214, 40, 1)]), ("armL", [(86, 98, -22, 11), (64, 92, -18, 11), (52, 102, -18, 8), (47, 122, -20, 1)]), ("armL", [(84, 106, -14, 11), (66, 104, -8, 10.5), (58, 114, -8, 7.5), (56, 132, -10, 1)]), ("armL", [(86, 112, -32, 10), (72, 114, -32, 9), (66, 124, -32, 6.5), (66, 138, -32, 1)]),
+                       ("armR", [(406, 160, 46, 12), (392, 164, 48, 8), (381, 170, 48, 0.8)]), ("armR", [(408, 180, 46, 12), (398, 188, 46, 8), (392, 197, 44, 0.8)]), ("armL", [(86, 100, -12, 11), (98, 96, -8, 8), (110, 98, -8, 0.8)]), ("armL", [(82, 116, -12, 11), (84, 126, -10, 7), (88, 136, -12, 0.8)]),
+                       ("legL", [(98, 350, 42, 13), (76, 338, 46, 10.5), (51, 331, 48, 1)]), ("legL", [(88, 366, 42, 13), (68, 354, 46, 10.5), (47, 338, 48, 1)]), ("legR", [(308, 438, 46, 13), (320, 458, 52, 10.5), (332, 479, 54, 1)]), ("legR", [(324, 428, 42, 13), (334, 448, 48, 10.5), (339, 472, 50, 1)]))):
+        V.leaf(f"claw{i}", bone, L, WHITE, 0.8, seg=14, surface="shell")
+    for i, L in enumerate(([(238, 318, -30, 10), (276, 311, -46, 13), (316, 308, -58, 10), (350, 310, -68, 0.9)], [(236, 332, -32, 11), (280, 350, -48, 16), (326, 370, -62, 12), (370, 387, -74, 0.9)], [(224, 352, -28, 10), (238, 392, -40, 14), (256, 432, -50, 11), (272, 470, -58, 0.9)])):
+        V.leaf(f"plume{i}", "tail", L, RED, 0.35, seg=16)
 
-# A slim body, a narrow chest swelling to a round belly
-k.add("chest", ell((0, 0.0, 0.45), (0.072, 0.065, 0.075)), DARK, "body")
-k.add("belly", ell((0, -0.006, 0.375), (0.088, 0.078, 0.085)), DARK, "body")
 
-# Lean legs bending forward at the knee, feet with two white claws each
-k.add("thigh", ell((0.058, 0.0, 0.31), (0.045, 0.05, 0.06)), DARK, "leg{s}", mirror=True)
-k.add("leg", tube([(0.06, 0.005, 0.3), (0.082, -0.06, 0.2), (0.09, 0.03, 0.08), (0.09, -0.005, 0.04)],
-                  [0.042, 0.032, 0.026, 0.026]), DARK, "leg{s}", mirror=True)
-k.add("foot", ell((0.09, -0.035, 0.028), (0.033, 0.055, 0.026)), DARK, "leg{s}", mirror=True)
-k.paint(lambda P: inside(P[:, 1] + 0.07, 0.003) * (P[:, 2] < 0.06) * (np.abs(P[:, 0]) > 0.04), WHITE, on=["foot"])
-for j, dx in enumerate((-0.016, 0.016)):
-    k.add(f"toe{j}", blade([(0.09 + dx, -0.07, 0.03), (0.09 + dx * 1.3, -0.105, 0.03), (0.09 + dx * 1.5, -0.13, 0.008)],
-                           [0.014, 0.011, 0.002], (0, 0, 1), 0.6), WHITE, "leg{s}", fuse=False, mirror=True,
-          surface="shell")
+def add_head(b, V, female):
+    V.flesh("ear", "head", [(178, 134, 0, 40), (167, 104, -4, 23), (164, 86, -6, 11), (166, 74, -7, 2)], SLATE, seg=22); V.flesh("tuft", "head", [(246, 140, 12, 30), (260, 122, 14, 14), (276, 106, 14, 1.5)], SLATE); V.flesh("tuftb", "head", [(256, 150, 10, 26), (270, 135, 14, 11), (284, 125, 14, 1.5)], SLATE)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; b.paint(lambda P: 0.5 * smoothstep(0, -66, D(P)), SLATEDK, on=["head_", "ear", "muzz"]); b.paint(lambda P: 0.5 * smoothstep(205, 245, Y(P)), SLATEDK, on=["head_", "muzz"]); b.paint(lambda P: 0.6 * np.exp(-(((np.stack(V.pic(P), 1) - (206, 138)) / (34, 20)) ** 2).sum(1)) * (D(P) > 0), SLATELT, on=["head_"])
+    O_ = SHORT if female else PLUME; d = lambda X, Y: 6 - 0.22 * (np.asarray(X, float) - 240); end = (314, 86) if female else (374, 39); look = lambda X, Y: srgb(RED) + (srgb(REDDK) - srgb(RED)) * (0.75 * np.exp(-((np.asarray(Y) - np.interp(X, [258, 280, 310, 350], [118, 98, 74, 50] if not female else [124, 108, 96, 86])) / 2.2) ** 2) * smoothstep(end[0] - 10, end[0] - 40, np.asarray(X)))[:, None]
+    V.sail("feather", "head", O_, look, d, 5.5, fine=6, surface="fur")
 
-# Thin arms held out to the sides and a little up, white hands at their ends with two hooked claws each
-SH, EL, WR = np.array([0.075, -0.02, 0.5]), np.array([0.165, -0.05, 0.53]), np.array([0.235, -0.075, 0.56])
-k.add("arm", tube([SH, EL, WR], [0.034, 0.027, 0.024]), DARK, "arm{s}", mirror=True)
-HAND = np.array([0.262, -0.085, 0.57])
-k.add("hand", ell(HAND, (0.036, 0.032, 0.03), rot=(0, -20, 0)), DARK, "arm{s}", mirror=True)
-# the hand white beyond a zigzag cuff
-k.paint(lambda P: inside(0.238 + 0.008 * np.cos((P[:, 1] + P[:, 2]) * 220) - np.abs(P[:, 0]), 0.003)
-        * (P[:, 2] > 0.5), WHITE, on=["hand", "arm"])
-for j, dz in enumerate((0.014, -0.014)):
-    a = HAND + np.array([0.022, -0.012, dz])
-    k.add(f"claw{j}", blade([a, a + np.array([0.035, -0.012, dz * 0.4]), a + np.array([0.05, -0.03, -0.022])],
-                            [0.013, 0.01, 0.002], (0, 0, 1), 0.6), WHITE, "arm{s}", fuse=False, mirror=True,
-          surface="shell")
 
-# The ears: a short dark point on -X; on +X a dark stub out of which the long red-pink feather sweeps up and out
-k.add("ear", blade([(-0.075, 0.0, 0.72), (-0.1, 0.01, 0.78), (-0.12, 0.02, 0.82)], [0.042, 0.027, 0.003],
-                   (0, 1, 0), 0.45), DARK, "earL")
-k.add("stub", blade([(0.075, 0.0, 0.72), (0.095, 0.008, 0.755)], [0.042, 0.032], (0, 1, 0), 0.5), DARK, "earR")
-FEATHER = [(0.085, 0.008, 0.74), (0.125, 0.015, 0.775), (0.175, 0.022, 0.81), (0.22, 0.028, 0.84), (0.26, 0.034, 0.865)]
-k.add("feather", blade(FEATHER, [0.024, 0.044, 0.046, 0.033, 0.004], (0, 1, 0.1), 0.25), PINK, "earR", fuse=False,
-      surface="fur")
+def sneasel(src, out, female=False):
+    k = Kit(src, coat="fur"); b = lx.Beast(k); V = Low(b, q, 215, 470, slope=-0.16); V.lump("head_", "head", 224, 176, 6, (81, 73, 74), SLATE, 0, sub=5, fuse=True); V.flesh("muzz", "head", [(206, 194, 30, 48), (190, 204, 42, 34), (184, 208, 48, 26)], SLATE, seg=24); face = b.skin(0.0104, 4); add_head(b, V, female); add_body(b, V, female); tree = b.skin(0.0110, 4)
+    for n, bone, t, x, y, r, a in (("dropb", "head", face, 189, 170, (9.5, 18.5, 7), 9), ("dropc", "body", tree, 203, 260, (8.5, 14.5, 6.5), 22)):
+        dd = depth(V, t, x, y) if n == "dropb" else 21.0; V.lump(n, bone, x, y, dd, r, GOLD, a, sub=4); V.lump(n + "s", bone, x - 2, y - r[1] * 0.35, dd + r[2] * 0.75, (r[0] * 0.35, r[1] * 0.35, r[2] * 0.3), GOLDLT, a, sub=2)
+    M = lambda n, L, l=0.9, f=6.0: V.marks(n, "head", face, L, d=170, lift=l, fine=f); M("nose", [(oval(184, 217, 4.5, 1.8, 0), INK)], 0.9, 4); M("lipl", [(line((158, 218), (166, 225), (180, 223), (200, 226), (213, 231), (224, 224), w=1.5), INK)]); M("maw", [([(168, 226), (181, 224), (200, 227), (212, 231), (211, 239), (203, 240), (186, 236)], MOUTH)], 1.5); M("tongue", [([(180, 233), (196, 232), (209, 235), (208, 239), (202, 240), (186, 236)], TONGUE)], 2.4)
+    M("lash", [(sharp([(248, 184), (262, 167), (256, 190)]), INK), (sharp([(256, 189), (273, 177), (262, 197)]), INK), (sharp([(258, 196), (275, 196), (260, 204)]), INK)], 0.8, 4); M("frown", [(line((208, 197), (212, 186), (223, 176), w=1.3), SLATEDK)])
+    b.build(voxel=0.0104, smooth=4, band=0.005, wband=0.05)
+    hy.gaze(b, face, eyes_at(V, face, ((236, 194, 0.35), (157, 184, -0.85))), (29 * q, 18.5 * q), [(-1.0, -0.98), (-0.5, 0.0), (0.0, 0.7), (0.42, 1.0), (0.80, 0.5), (0.94, -0.12), (0.2, -0.56)], [(None, WHITE, None), (so.oval(0.24, 0.62, (-0.34, -0.30)), IRIS, None), (so.oval(0.10, 0.34, (-0.34, -0.34)), INK, None)], INK, brow=(0.05, 0.6), rim=1.14, line=0.34, fine=0.0150, base=0.0022)
+    k.export(out)
 
-# The tail's fan of three long red-pink feathers, spread out to +X (the viewer's right) and down, so that from the front
-# they show beside the hip
-for j, tip in enumerate([(0.27, 0.17, 0.4), (0.29, 0.19, 0.24), (0.21, 0.16, 0.08)]):
-    b = np.array([0.02, 0.06, 0.34]); t = np.array(tip)
-    d = unit(*(t - b))
-    ax = np.array([0, 1.0, 0]) - d * d[1]; ax /= np.linalg.norm(ax)
-    k.add(f"plume{j}", blade([b, b + (t - b) * 0.45 + [0, 0.012, 0.012], t], [0.016, 0.036, 0.003], ax, 0.28),
-          PINK, "tail", fuse=False, surface="fur")
-k.add("rump", ell((0, 0.05, 0.34), (0.04, 0.035, 0.035)), DARK, "tail")
 
-# The yellow gems: an upright oval on the brow and one on the chest
-k.decal((0, -0.145, 0.712), unit(0, -1, 0.5), (0.015, 0.026), GOLD, eps=0.004, rings=8, segs=32, surface="shell")
-k.decal((0, -0.075, 0.455), unit(0, -1, 0.05), (0.012, 0.022), GOLD, eps=0.004, rings=8, segs=32, surface="shell")
-
-# The mouth: a small sly grin low on the muzzle, one dark shape on the fur (no rim): a thin line rising to +X, open below
-# it on that side, a little white fang hanging from its top
-CM, CF, CDK = srgb("#24101A"), srgb(WHITE), srgb(DARK)
-def grin(u, v):
-    c = np.tile(CDK, (len(u), 1))
-    top = 0.05 + 0.32 * u + 0.18 * u * u
-    lens = np.clip(1 - ((u - 0.3) / 0.62) ** 2, 0, 1)
-    low = top - 0.2 - 0.75 * lens
-    dark = (v < top) & (v > low) & (np.abs(u) < 0.9)
-    c[dark] = CM
-    fang = (v < top - 0.02) & (v > top - 0.42) & (np.abs(u - 0.5) < 0.16 * (v - (top - 0.42)) / 0.4)
-    c[dark & fang] = CF
-    return c
-k.decal((0.004, -0.168, 0.577), unit(0, -1, -0.15), (0.034, 0.021), grin, eps=0.004, rings=12, segs=48)
-
-# The eyes: almond, slanting up to the outer corner where a dark lash flicks out; a thick dark top lid; a red iris
-# looking in toward the nose, a dark pupil
-CD, CW, CR, CP, CI, LIGHT = srgb(DARK), srgb(WHITE), srgb("#D8283E"), srgb("#1A0A10"), srgb(INK), srgb("#A9C2D8")
-def top(u):
-    return 0.18 + 0.42 * u - 0.12 * u * u
-def bottom(u):
-    return -0.5 + 0.2 * u + 0.22 * u * u
-def eye(u, v):
-    c = np.tile(CD, (len(u), 1))
-    white = (v < top(u)) & (v > bottom(u)) & (np.abs(u) < 0.96)
-    c[white] = CW
-    iris = white & (((u + 0.22) / 0.36) ** 2 + ((v + 0.08) / 0.5) ** 2 < 1)
-    c[iris] = CR
-    c[iris & (((u + 0.22) / 0.13) ** 2 + ((v + 0.08) / 0.3) ** 2 < 1)] = CP
-    c[(np.abs(v - top(u) - 0.03) < 0.13) & (np.abs(u) < 0.98)] = CI
-    # the lash: a dark wedge flicking up and out from the outer corner
-    c[(u > 0.55) & (v > top(u) - 0.05) & (v < top(u) + 0.32 * (u - 0.4)) & (u * u + v * v < 0.97)] = CI
-    return c
-de = unit(0.48, -0.87, 0.08)
-E = H + de * 0.117 + np.array([0, 0, -0.01])
-def eyes(state):
-    ink = CI if state in ("Open", "Fierce") else LIGHT
-    k.decal(E, de, (0.042, 0.035), eye_look(state, eye, CD, ink, line=0.17), eps=0.005, rings=20, segs=56,
-            mirror=True)
-
-k.build(voxel=0.0055)
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    sneasel(*args())

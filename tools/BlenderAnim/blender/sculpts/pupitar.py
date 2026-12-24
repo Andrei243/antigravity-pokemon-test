@@ -1,131 +1,34 @@
 # Pupitar sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/pupitar.py -- <the export's Pupitar.glb> <out.glb>
-# From the references: a hard blue-grey cocoon standing on its point, a crown of big flat-faced spikes fanning out
-# round its top and sides and down its back, the front left smooth as a face plate with a raised ridge down its middle
-# and a V of a seam under it; through the plate two large black sockets slanting down to the middle, in each a white
-# eye with a small red pupil, and over each a black slot of a vent; two black vents on each side; the lower half in
-# stepped rings to the point, a short spike out at the front of the lowest ring.
-# Larvitar's line (sibling("larvitar")): its spikes of flat-faced rock and its eye cut by a brow.
+# From its 3D picture, laid out in its pixels, read in a mirror, on the plane the game's front camera sees (skeledirge.py's Low): a shell
+# with somebody in it. A heavy steel-blue cocoon, tilted, tapering to a blunt end below in overlapping bands; round the face stand
+# thick spikes, as broad at the root as they are long, and a split crest on top; and in the face, cut like windows,
+# two great black sockets with white eyes, and two black slots over them.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, ring_band, srgb, inside, smoothstep, unit, polygon, eye_look, args, sibling
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-lv = sibling("larvitar")
-
-SHELL, SEAM = "#97A6D2", "#6A76A6"
-INK, WHITE, PALE = lv.INK, lv.WHITE, srgb("#C8D2EE")
-PUPIL = srgb("#D8304A")
-
-# The shell: a turned body along z, its radius at each height
-SZ = [0.02, 0.07, 0.14, 0.23, 0.34, 0.44, 0.515, 0.56]
-SR = [0.012, 0.08, 0.125, 0.152, 0.16, 0.146, 0.11, 0.05]
-SY = [0.01, 0.008, 0.004, 0.0, 0.0, 0.01, 0.02, 0.025]
-
-
-def shell_r(z):
-    return np.interp(z, SZ, SR)
-
-
-def shell_y(z):
-    return np.interp(z, SZ, SY)
-
-
-# The face plate: a flattened swelling over the front of the upper shell
-FC, FR = np.array([0, -0.045, 0.38]), np.array([0.128, 0.118, 0.14])
-
-
-def front_y(z, x=0.0):
-    """The front surface's y at height z (on the face plate where it stands proud, else on the shell)."""
-    t = 1 - ((z - FC[2]) / FR[2]) ** 2 - (x / FR[0]) ** 2
-    yf = FC[1] - FR[1] * math.sqrt(t) if t > 0 else 9.0
-    r = shell_r(z)
-    ys = shell_y(z) - math.sqrt(max(r * r - x * x, 0))
-    return min(yf, ys)
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.sharp
+STEEL, STEELDK, STEELLT, SEAM, WHITE, RED, INK = "#8DA4D6", "#5B6C9C", "#B6CBF2", "#4C5C8A", "#FAFAFC", "#E41C48", "#0E0E12"
+q = 0.00124
+SPIKES = [[(270, 145, 14, 62), (238, 98, 8, 34), (216, 62, 6, 13), (210, 46, 6, 5.5)], [(238, 188, 18, 58), (172, 166, 12, 31), (116, 144, 8, 12), (94, 138, 8, 5.5)], [(238, 268, 18, 54), (168, 291, 12, 31), (110, 309, 8, 11), (87, 313, 8, 5)], [(372, 172, 62, 32), (338, 108, 52, 20), (309, 68, 46, 9), (303, 58, 46, 5)], [(378, 172, 52, 34), (375, 104, 38, 21), (373, 54, 30, 10), (373, 40, 30, 7)], [(396, 150, 22, 26), (408, 112, 8, 11), (414, 92, 4, 5)], [(392, 140, -16, 26), (398, 112, -28, 10), (399, 100, -32, 4)],
+          [(276, 160, -56, 52), (240, 112, -88, 24), (222, 88, -104, 5)], [(250, 220, -62, 54), (186, 214, -104, 25), (152, 210, -126, 5)], [(262, 290, -56, 48), (200, 322, -96, 22), (170, 338, -116, 5)], [(176, 394, 4, 24), (148, 398, 4, 14), (127, 405, 4, 5)], [(226, 420, -44, 24), (214, 440, -66, 12), (206, 450, -78, 4)]]
 
 
 def pupitar(src, out):
-    k = Kit(src, coat="shell")
-    k.add("shell", tube([(0, y, z) for y, z in zip(SY, SZ)], SR, seg=40, per=8), SHELL, "body")
-    k.add("face", ell(FC, FR), SHELL, "body")
-
-    # The stepped rings of the lower half: a lip of the shell's colour over a dark seam at each step
-    for z in (0.14, 0.22):
-        r = shell_r(z)
-        k.add(f"lip{z}", ring_band((0, shell_y(z), z + 0.012), (0, 0, 1), r + 0.003, 0.018, thick=0.008), SHELL,
-              "body", fuse=False, surface="shell")
-        k.add(f"seam{z}", ring_band((0, shell_y(z), z - 0.004), (0, 0, 1), r - 0.001, 0.012, thick=0.006), SEAM,
-              "body", fuse=False, surface="shell")
-
-    # The short spike out at the front of the lowest ring, and the point under it
-    lv.spike(k, "lowspike", (0, -0.1, 0.11), (0, -1, -0.35), 0.075, 0.05, 0.036, (1, 0, 0), SHELL, "body",
-             sink=0.03)
-
-    # The crown: big flat-faced spikes fanning out round the top, the sides and down the back, the face left clear.
-    # Each is a kite whose broad face is in the plane of its own direction and the upright, thick across it.
-    CROWN = [(58, 34, 0.16, 0.48), (102, 26, 0.16, 0.42), (145, 36, 0.15, 0.45), (180, 46, 0.15, 0.47),
-             (25, 70, 0.14, 0.54), (125, 66, 0.14, 0.53), (0, 80, 0.13, 0.555)]
-    for j, (phi, el, ln, z0) in enumerate(CROWN):
-        for s in ((1, -1) if phi not in (0, 180) else (1,)):
-            p, e = math.radians(phi) * s, math.radians(el)
-            rad = np.array([math.sin(p), -math.cos(p), 0.0])
-            d = math.cos(e) * rad + np.array([0, 0, math.sin(e)])
-            base = np.array([0, shell_y(z0), z0]) + rad * shell_r(z0) * 0.8
-            tang = np.array([math.cos(p), math.sin(p), 0.0])
-            lv.spike(k, f"crown{j}{'R' if s > 0 else 'L'}", base, d, ln, 0.125, 0.05, tang, SHELL, "body",
-                     sink=0.035)
-
-    # The crown's middle: one spike up and back off the shell's top
-    lv.spike(k, "crowntop", (0, 0.025, 0.55), (0, 0.45, 1), 0.15, 0.12, 0.05, (1, 0, 0), SHELL, "body", sink=0.05)
-
-    # The ridge down the middle of the face plate: a low flat-faced keel from the crown down to between the eyes
-    pts = []
-    for z, w, lift in ((0.55, 0.012, 0.004), (0.47, 0.022, 0.014), (0.38, 0.024, 0.016), (0.305, 0.006, 0.006)):
-        y = front_y(z)
-        pts += [(0, y - lift, z), (w, y + 0.012, z), (-w, y + 0.012, z)]
-    k.add("keel", hull(np.array(pts)), SHELL, "body", fuse=False, surface="shell")
-
-    # The V of a seam under the face plate, down to a point under the keel
-    def vee(P):
-        return inside(np.abs(P[:, 2] - (0.29 + 0.55 * np.abs(P[:, 0]))) - 0.006, 0.0025) * (P[:, 1] < -0.04) * \
-            inside(np.abs(P[:, 0]) - 0.135, 0.004)
-    # (the V painted as a seam hatched at the voxel: left out)
-
-    # The slots over the eyes and the vents on the sides: black, crisp patches
-    SLOT = [(-1, -0.2), (-0.4, -0.9), (0.9, -0.8), (1, 0.3), (0.3, 0.9), (-0.8, 0.8)]
-    for s in (1, -1):
-        sp = [(a * s, b) for a, b in SLOT] if s > 0 else [(a * s, b) for a, b in SLOT][::-1]
-        k.decal((0.062 * s, front_y(0.455, 0.062), 0.455), unit(0.45 * s, -0.88, 0.25), (0.032, 0.024), INK,
-                eps=0.005, outline=polygon(sp), rings=8, segs=48)
-        for z, w in ((0.39, 0.04), (0.33, 0.034)):
-            k.decal((0.14 * s, 0.03, z), unit(s, 0.25, 0.05), (w, 0.011), INK, eps=0.004,
-                    outline=polygon([(-1, -1), (1, -1), (1, 1), (-1, 1)]), rings=6, segs=40)
-
-    # The eyes: a large black socket slanting down to the middle, a white eye in it, a small red pupil ringed black
-    de = unit(0.5, -0.86, 0.04)
-    E = np.array([0.068, front_y(0.37, 0.068), 0.37])
-    cut = lv.brow_cut(0.42, 0.42)
-
-    def eye(u, v):
-        reach = np.array([cut(t) for t in np.arctan2(v, u)])
-        rho = np.sqrt(u * u + v * v) / reach
-        c = np.tile(INK, (len(u), 1))
-        w = (((u + 0.08) / 0.62) ** 2 + ((v + 0.06) / 0.58) ** 2 < 1) & (rho < 0.8)
-        c[w] = WHITE
-        d = np.sqrt((u + 0.12) ** 2 + (v + 0.06) ** 2)
-        c[w & (d < 0.27)] = INK
-        c[w & (d < 0.19)] = PUPIL
-        return c
-    m = np.array([-1, 1, 1.0])
-
-    def eyes(state):
-        look = eye_look(state, eye, INK, PALE, line=0.12)
-        k.decal(E, de, (0.056, 0.05), look, eps=0.006, rings=20, segs=56, outline=cut)
-        k.decal(E * m, de * m, (0.056, 0.05), lambda u, v: look(-u, v), eps=0.006, rings=20, segs=56,
-                outline=lambda th: cut(math.pi - th))
-
-    k.build(voxel=0.0065, smooth=4)
-    k.eye_states(eyes)
+    k = Kit(src, coat="shell"); b = lx.Beast(k); V = Low(b, q, 286, 530, flip=True, slope=0.10)
+    V.flesh("shell", "body", [(326, 188, 0, 102), (314, 240, 0, 116), (300, 290, 0, 112), (262, 345, 0, 100), (228, 392, -2, 72), (206, 430, -4, 46), (197, 452, -5, 26)], STEEL, seg=40); V.lump("brow", "body", 330, 262, 16, (92, 96, 92), STEEL, 0, sub=5, fuse=True); face = b.skin(0.0078, 4)
+    for i, L in enumerate(SPIKES):
+        V.flesh(f"spike{i}", "body", L, STEEL, seg=20)
+    V.flesh("spikec", "body", [(258, 322, 66, 38), (230, 358, 64, 20), (207, 393, 54, 4)], STEEL, seg=20)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; sun = lambda c, r, k_: (lambda P: k_ * np.exp(-(((np.stack(V.pic(P), 1) - c) / r) ** 2).sum(1)) * (D(P) > 0)); on = ["shell", "brow", "spike"]
+    b.paint(lambda P: 0.45 * smoothstep(10, -100, D(P)), STEELDK, on=on); b.paint(lambda P: 0.5 * smoothstep(320, 440, Y(P)), STEELDK, on=["shell", "brow"]); b.paint(sun((330, 225), (40, 46), 0.7), STEELLT, on=["brow", "shell"]); b.paint(sun((250, 160), (34, 30), 0.5), STEELLT, on=["shell", "spike0", "spike1"])
+    b.paint(lambda P: 0.45 * lx.poly_mask(X(P), Y(P), [(206, 390), (260, 370), (302, 349), (366, 298), (371, 326), (356, 375), (335, 411), (290, 413), (222, 390)], edge=2.0) * (D(P) > 10), STEELDK, on=["shell", "brow"])
+    bands = [(line((160, 336), (174, 358), (202, 380), (240, 400), (290, 413), (330, 409), w=2.0), SEAM), (line((164, 420), (182, 441), (210, 456), (232, 459), (246, 456), w=2.0), SEAM)]; V.marks("bandf", "body", face, bands, d=190, lift=1.0, fine=6); V.marks("bandb", "body", face, bands, d=0, lift=1.0, fine=6, out=-V.N)
+    M = lambda n, L, l=1.0, f=6.0: V.marks(n, "body", face, L, d=190, lift=l, fine=f); M("slot", [(sharp([(275, 196), (290, 184), (303, 178), (314, 182), (327, 202), (338, 232), (332, 237), (310, 228), (281, 207)]), INK), (sharp([(404, 250), (408, 230), (415, 216), (418, 232), (413, 250)]), INK)]); M("jaw", [(line((222, 384), (262, 369), (302, 349), (340, 321), (366, 298), w=1.8), SEAM), (line((366, 298), (371, 326), (360, 362), (346, 392), w=1.8), SEAM)])
+    b.build(voxel=0.0088, smooth=4, band=0.0045, wband=0.05)
+    hy.gaze(b, face, eyes_at(V, face, ((279, 266, 0.42), (398, 294, -0.98))), (50 * q, 49 * q), [(0.52, 0.98), (-0.45, 0.42), (-1.0, 0.0), (-0.76, -0.54), (-0.35, -0.92), (0.16, -1.04), (0.72, -0.76), (1.0, -0.2), (0.88, 0.42)], [(None, INK, None), (so.oval(0.58, 0.74, (0.02, 0.02)), WHITE, None), (so.oval(0.15, 0.24, (-0.12, 0.10)), RED, None), (so.oval(0.06, 0.09, (-0.14, 0.20)), "#FFFFFF", None)], "#5F72A6", brow=(0.05, 0.55), rim=1.10, line=0.20, fine=0.0120, base=0.0020, shut=INK, head="body")
     k.export(out)
 
 

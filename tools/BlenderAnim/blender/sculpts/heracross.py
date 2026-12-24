@@ -1,153 +1,51 @@
 # Heracross sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/heracross.py -- <the export's Heracross.glb> <out.glb>
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): a beetle that lifts things. The
+# body is one egg of armour, seamed like a barrel; the horn comes out of the brow as thick as a thigh and forks like an anchor. The arms are
+# pauldron, bare elbow and a great bell of a forearm with barbs behind; the thighs are eggs with a thorn, on short clawed feet.
 #
-# From the references: a blue beetle standing upright, its head and body one tall egg of shell. One great horn rises
-# from between the eyes, in front of the dome, and parts at its top into two flat prongs, each with a barb on its outer
-# edge (the male's plain fork). Two short antennae with round tips on the dome. Round yellow eyes in a black rim with a
-# black pupil and a glint; a small dark mouth under the horn's foot. A plate over the belly, outlined dark, split down
-# the middle; wing cases behind with a seam. Round shoulders, thin upper arms and broad flat hands with spikes on their
-# edges and two white talons curving in. Round thighs with a spike, short shins, feet with two white claws.
-# The export's joints: body (0, 0, 0.5), head (0, -0.02, 0.7), ears (+-0.07, -0.04, 0.85), arms (+-0.19, -0.02, 0.64),
-# legs (+-0.11, 0, 0.36).
+# heracross(src, out, female): heracrossf.py builds her, whose horn ends in a heart.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, unit, eye_look, args
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-src, out = args()
-k = Kit(src, coat="shell")
-
-BLUE, DEEP, LIGHT, LINE = "#4D86CB", "#3C6CAE", "#5F96D6", "#22385E"
-CLAW, YELLOW, INK, MOUTH = "#F2F2EE", "#F6C631", "#16181E", "#26324E"
-
-BC = np.array([0.0, 0.0, 0.51])          # the egg's middle
-BR = np.array([0.245, 0.2, 0.33])       # and its radii
-
-# --- the egg of head and body -----------------------------------------------------------------------------------
-k.add("body", ell(BC, BR), BLUE, "body")
-k.add("dome", ell((0, -0.01, 0.7), (0.21, 0.178, 0.15)), BLUE, "head")
-# the horn's foot: a ridge on the face between the eyes, running down to just over the mouth
-k.add("hornfoot", ell((0, -0.18, 0.67), (0.055, 0.045, 0.075)), BLUE, "head")
-
-# --- the horn: a stem rising in front of the dome, leaning back a little, a fork of two flat prongs at its top --------
-STEM = [(0, -0.188, 0.66), (0, -0.178, 0.78), (0, -0.14, 0.9), (0, -0.105, 1.0), (0, -0.09, 1.045)]
-k.add("horn", tube(STEM, [0.058, 0.05, 0.039, 0.031, 0.03]), BLUE, "head", fuse=False)
-FORK = np.array([0, -0.088, 1.04])
-for s, side in ((1, "R"), (-1, "L")):
-    m = np.array([s, 1, 1.0])
-    tip = np.array([0.125, -0.07, 1.245]) if s == 1 else np.array([0.11, -0.072, 1.225])
-    pts = [FORK + np.array([0.008 * s, 0, 0]), FORK + np.array([0.05 * s, 0.006, 0.09]), tip * m]
-    k.add(f"prong{side}", blade(pts, [0.036, 0.04, 0.006], (0, 1, 0), 0.35), BLUE, "head", fuse=False,
-          surface="shell")
-    # a barb on the prong's outer edge, pointing out and down
-    b0 = FORK + np.array([0.06 * s, 0.006, 0.125])
-    k.add(f"barb{side}", blade([b0, b0 + np.array([0.035 * s, 0.002, -0.012]), b0 + np.array([0.06 * s, 0.003, -0.04])],
-                               [0.018, 0.012, 0.003], (0, 1, 0), 0.45), BLUE, "head", fuse=False, surface="shell")
-
-# --- antennae: short, up and out from the dome, round tips -----------------------------------------------------------
-k.add("feeler", tube([(0.065, -0.05, 0.84), (0.11, -0.06, 0.9), (0.15, -0.065, 0.935)], [0.013, 0.011, 0.01]),
-      BLUE, "ear{s}", fuse=False, mirror=True)
-k.add("knob", ell((0.155, -0.066, 0.945), (0.026, 0.026, 0.026), sub=3), BLUE, "ear{s}", fuse=False, mirror=True)
-
-# --- arms: a round shoulder, a thin upper arm, a broad flat hand with spiky edges and two white talons -------------
-k.add("shoulder", ell((0.225, -0.015, 0.64), (0.07, 0.065, 0.066)), BLUE, "arm{s}", mirror=True)
-k.add("upper", tube([(0.26, -0.03, 0.6), (0.29, -0.05, 0.54), (0.315, -0.065, 0.49)], [0.032, 0.028, 0.03]), DEEP,
-      "arm{s}", mirror=True)
-HAND = np.array([0.345, -0.085, 0.39])
-k.add("hand", ell(HAND, (0.052, 0.07, 0.115), rot=(-12, -14, 0)), BLUE, "arm{s}", mirror=True)
-for i, (dz, L) in enumerate(((0.06, 0.05), (0.0, 0.055), (-0.055, 0.045))):
-    b0 = HAND + np.array([0.035, 0.0, dz])
-    k.add(f"hspike{i}", blade([b0, b0 + np.array([L * 0.75, 0.005, -L * 0.5]), b0 + np.array([L, 0.008, -L * 0.85])],
-                              [0.02, 0.012, 0.002], (0, 1, 0), 0.5), BLUE, "arm{s}", mirror=True)
-# two white talons out of the hand's foot, curving down and in
-for s, side in ((1, "R"), (-1, "L")):
-    m = np.array([s, 1, 1.0])
-    for j, (dx, dy) in enumerate(((0.02, -0.03), (-0.025, 0.0))):
-        b0 = HAND + np.array([dx, dy - 0.02, -0.085])
-        pts = np.array([b0, b0 + np.array([-0.008, -0.025, -0.045]), b0 + np.array([-0.03, -0.035, -0.08])]) * m
-        k.add(f"talon{j}{side}", blade(pts, [0.022, 0.015, 0.002], (1, 0, 0), 0.55), CLAW, f"arm{side}", fuse=False,
-              surface="shell")
-
-# --- legs: a round thigh with a spike, a short shin, a foot with two white claws -----------------------------------
-k.add("thigh", ell((0.21, -0.01, 0.24), (0.11, 0.1, 0.1)), BLUE, "leg{s}", mirror=True)
-b0 = np.array([0.26, 0.0, 0.31])
-k.add("tspike", blade([b0, b0 + (0.035, 0.005, 0.04), b0 + (0.055, 0.01, 0.075)], [0.026, 0.015, 0.002],
-                      (0, 1, 0), 0.5), BLUE, "leg{s}", mirror=True)
-k.add("shin", tube([(0.21, -0.025, 0.18), (0.215, -0.04, 0.11), (0.215, -0.05, 0.07)], [0.045, 0.04, 0.036]), DEEP,
-      "leg{s}", mirror=True)
-k.add("foot", ell((0.215, -0.07, 0.04), (0.05, 0.065, 0.038)), BLUE, "leg{s}", mirror=True)
-for s, side in ((1, "R"), (-1, "L")):
-    m = np.array([s, 1, 1.0])
-    for j, dx in enumerate((-0.025, 0.028)):
-        b0 = np.array([0.215 + dx, -0.115, 0.035])
-        pts = np.array([b0, b0 + np.array([dx * 0.5, -0.04, -0.004]), b0 + np.array([dx * 1.0, -0.075, -0.022])]) * m
-        k.add(f"claw{j}{side}", blade(pts, [0.019, 0.013, 0.002], (0, 0, 1), 0.6), CLAW, f"leg{side}", fuse=False,
-              surface="shell")
-
-# --- the belly's plate: lighter, outlined dark, split down the middle -----------------------------------------------
-TOP = 0.565
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at
+BLUE, BLUEDK, BLUELT, SEAM, WHITE, YELLOW, INK = "#5187B8", "#2E587F", "#8FC0E4", "#1E3E62", "#F6F6F8", "#F8DC28", "#101018"
+q = 0.00296
 
 
-def angle(P):
-    return np.arctan2(P[:, 0], -P[:, 1])
+def horn(V, female):
+    V.flesh("horn", "head", [(234, 246, 52, 27), (229, 220, 58, 25), (220, 188, 56, 20)] + ([(211, 162, 52, 12.5), (205, 138, 50, 9), (203, 114, 49, 4)] if female else [(210, 160, 50, 15), (204, 138, 46, 13)]), BLUE, seg=24)
+    if female:          # the heart, two leaves apart from the stem that stands before them
+        V.lump("heartl", "head", 182, 141, 42, (17.5, 38, 9), BLUE, -24, sub=4); V.lump("heartr", "head", 233, 146, 42, (18.5, 40, 9), BLUE, 27, sub=4); return
+    for n, L in (("forkr", [(204, 128, 46, 14), (222, 114, 45, 17), (240, 95, 44, 13), (252, 74, 43, 7), (256, 65, 43, 4)]), ("barbr", [(228, 114, 45, 15), (246, 122, 44, 9), (257, 137, 43, 2.5)]), ("forkl", [(204, 128, 46, 14), (188, 112, 45, 14), (177, 92, 44, 9), (172, 74, 43, 5), (171, 66, 43, 4)]), ("barbl", [(188, 114, 45, 12), (174, 122, 44, 7), (167, 136, 43, 2.5)])):
+        V.flesh(n, "head", L, BLUE, seg=18)
 
 
-ON = ["body", "dome"]
+def add_body(b, V):
+    V.lump("belly", "body", 265, 352, 0, (82, 84, 78), BLUE, 0, sub=5, fuse=True); V.lump("dome", "head", 263, 288, 0, (81, 86, 80), BLUE, 0, sub=5, fuse=True); V.lump("brow", "head", 236, 262, 34, (46, 34, 44), BLUE, 0, sub=4, fuse=True)
+    V.lump("padR", "armR", 346, 306, 18, (30, 31, 29), BLUE, 0, sub=4, fuse=True); V.flesh("upR", "armR", [(350, 308, 18, 28), (370, 326, 26, 21), (382, 340, 30, 15)], BLUE); V.flesh("elR", "armR", [(380, 338, 30, 8), (400, 355, 36, 8)], BLUE); V.flesh("bellR", "armR", [(402, 356, 40, 11), (416, 380, 48, 20), (427, 404, 54, 26), (432, 422, 56, 24), (432, 436, 56, 17)], BLUE, seg=22)
+    V.lump("padL", "armL", 184, 306, -14, (28, 28, 28), BLUE, 0, sub=4, fuse=True); V.flesh("upL", "armL", [(180, 308, -14, 25), (166, 328, -8, 19), (156, 341, -4, 14)], BLUE); V.flesh("elL", "armL", [(158, 338, -4, 8), (138, 354, 2, 8)], BLUE); V.flesh("bellL", "armL", [(138, 354, 2, 12), (112, 366, 6, 20), (86, 378, 10, 26), (74, 388, 12, 24), (68, 396, 14, 17)], BLUE, seg=22)
+    for n, bone, L in (("bR0", "armR", [(424, 392, 40, 16), (444, 398, 38, 10), (462, 403, 36, 1.5)]), ("bR1", "armR", [(432, 412, 42, 18), (454, 422, 38, 11), (475, 429, 36, 1.5)]), ("bL0", "armL", [(104, 376, 0, 14), (108, 396, -6, 9), (107, 413, -10, 1.5)]), ("bL1", "armL", [(86, 392, 2, 16), (82, 412, -4, 10), (81, 430, -8, 1.5)])):
+        V.flesh(n, bone, L, BLUE)
+    V.lump("thighR", "legR", 355, 404, 16, (34, 38, 35), BLUE, 10, sub=4, fuse=True); V.flesh("thornR", "legR", [(376, 384, 12, 15), (385, 368, 6, 8), (387, 357, 4, 2)], BLUE); V.lump("ankleR", "legR", 376, 446, 26, (22, 15, 21), BLUE, 0, sub=3, fuse=True); V.flesh("footR", "legR", [(374, 462, 28, 18), (392, 474, 36, 17), (400, 482, 40, 12)], BLUE); V.lump("thighL", "legL", 180, 406, -6, (33, 40, 34), BLUE, -10, sub=4, fuse=True); V.flesh("thornL", "legL", [(172, 386, -14, 15), (164, 370, -20, 8), (162, 358, -22, 2)], BLUE); V.lump("ankleL", "legL", 181, 450, 2, (21, 15, 20), BLUE, 0, sub=3, fuse=True); V.flesh("footL", "legL", [(182, 466, 6, 18), (164, 476, 12, 16), (156, 482, 16, 12)], BLUE)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; sun = lambda c, r, k_: (lambda P: k_ * np.exp(-(((np.stack(V.pic(P), 1) - c) / r) ** 2).sum(1)) * (D(P) > 0)); on = ["belly", "dome", "pad", "up", "bell", "thigh", "foot", "ankle", "el", "bR", "bL", "thorn"]
+    b.paint(lambda P: 0.5 * smoothstep(0, -80, D(P)), BLUEDK, on=on); b.paint(lambda P: 0.5 * smoothstep(380, 440, Y(P)), BLUEDK, on=["belly"]); b.paint(sun((236, 278), (30, 16), 0.8), BLUELT, on=["dome", "brow"]); b.paint(sun((236, 350), (34, 36), 0.45), BLUELT, on=["belly"]); b.paint(sun((342, 300), (15, 15), 0.7), BLUELT, on=["pad"]); b.paint(sun((356, 396), (16, 20), 0.8), BLUELT, on=["thighR"]); b.paint(sun((176, 398), (14, 18), 0.6), BLUELT, on=["thighL"]); b.paint(sun((420, 402), (12, 18), 0.6), BLUELT, on=["bellR"]); b.paint(sun((96, 372), (16, 10), 0.6), BLUELT, on=["bellL"]); b.paint(sun((222, 214), (9, 36), 0.6), BLUELT, on=["horn"])
+    for i, (bone, L) in enumerate((("armR", [(422, 436, 62, 10), (417, 454, 68, 9.5), (412, 474, 68, 1.2)]), ("armR", [(442, 440, 60, 10), (440, 458, 66, 9.5), (436, 477, 66, 1.2)]), ("armL", [(74, 388, 32, 10), (73, 402, 38, 9.5), (74, 419, 38, 1.2)]), ("armL", [(58, 392, 24, 10), (55, 408, 30, 9.5), (57, 426, 30, 1.2)]), ("legR", [(394, 480, 48, 13), (408, 490, 56, 10.5), (424, 505, 62, 1.2)]), ("legL", [(160, 480, 24, 13), (146, 488, 32, 10.5), (128, 500, 38, 1.2)]))):
+        V.leaf(f"claw{i}", bone, L, WHITE, 0.9, seg=14, surface="shell")
+    for s, L in (("L", [(212, 246, 48, 7), (194, 220, 42, 5.5), (182, 206, 38, 5.5)]), ("R", [(268, 244, 48, 7), (282, 218, 44, 5.5), (291, 204, 42, 5.5)])):
+        x, y, d, r = L[-1]; V.roll("feel" + s, "head", L, BLUE, seg=12); V.lump("knob" + s, "head", x - 4 if s == "L" else x + 4, y - 11, d, (14.5, 14.5, 14.5), BLUE, 0, sub=3)
 
 
-def plate_d(P):
-    """Signed distance-ish to the plate's edge (negative inside), in metres along the surface."""
-    a = angle(P)
-    r = np.sqrt(P[:, 0] ** 2 + P[:, 1] ** 2)
-    side = (np.abs(a) - 0.98) * r
-    top = P[:, 2] - TOP
-    low = 0.19 - P[:, 2]
-    return np.maximum(np.maximum(side, top), low) * (P[:, 1] < 0.02) + (P[:, 1] >= 0.02) * 1.0
+def heracross(src, out, female=False):
+    k = Kit(src, coat="shell"); b = lx.Beast(k); V = Low(b, q, 262, 494, slope=-0.12); add_body(b, V); tree = b.skin(0.0150, 4); horn(V, female)
+    M = lambda n, bone, L, d=190, out_=None: V.marks(n, bone, tree, [(line(*P, w=1.6), SEAM) for P in L], d=d, lift=0.8, fine=5, out=out_); M("mouth", "head", [((205, 283), (212, 291), (255, 293), (266, 285))]); M("belt", "body", [((186, 303), (197, 311), (235, 315), (278, 314), (318, 303))]); M("stave", "body", [((197, 311), (202, 350), (211, 388), (219, 411), (226, 424)), ((278, 314), (284, 350), (292, 388), (298, 412), (302, 428)), ((219, 411), (260, 415), (298, 412))])
+    M("wing", "body", [((190, 303), (230, 312), (270, 314), (320, 303)), ((262, 314), (263, 360), (264, 400), (264, 424))], 0, -V.N); M("wingh", "head", [((262, 312), (263, 280), (262, 240), (258, 218))], 0, -V.N)
+    b.build(voxel=0.0140, smooth=3, band=0.007, wband=0.07)
+    hy.gaze(b, tree, eyes_at(V, tree, ((273, 267, 0.35), (202, 264, -0.75))), (17 * q, 19 * q), so.oval(1.0, 1.0), [(None, YELLOW, None), (so.oval(0.56, 0.64, (-0.08, -0.04)), INK, None), (so.oval(0.20, 0.20, (-0.04, 0.30)), "#FFFFFF", None)], INK, brow=(0.1, 0.55), rim=1.09, line=0.28, fine=0.0230, base=0.0030)
+    k.export(out)
 
 
-k.paint(lambda P: inside(plate_d(P) + 0.006, 0.0025), LIGHT, on=ON)
-k.paint(lambda P: inside(np.abs(plate_d(P) + 0.0) - 0.0055, 0.0022), LINE, on=ON)
-k.paint(lambda P: inside(np.abs(P[:, 0] - 0.004) - 0.0045, 0.0022) * inside(plate_d(P), 0.002) * (P[:, 1] < 0), LINE,
-        on=ON)
-# the wing cases' seam down the back
-k.paint(lambda P: inside(np.abs(P[:, 0]) - 0.0045, 0.0022) * (P[:, 1] > 0.05) * inside(P[:, 2] - 0.82, 0.004)
-        * inside(0.2 - P[:, 2], 0.004), LINE, on=ON)
-
-# --- the mouth: a small dark curve under the horn's foot -------------------------------------------------------------
-CB, CM = srgb(BLUE), srgb(MOUTH)
-
-
-def mouth(u, v):
-    c = np.tile(CB, (len(u), 1))
-    c[np.abs(v - (-0.25 + 0.55 * u * u)) < 0.38] = CM
-    return c
-
-
-k.decal((0, -0.185, 0.592), unit(0, -1, -0.15), (0.048, 0.016), mouth, eps=0.004, rings=10, segs=48)
-
-k.build(voxel=0.0075)
-
-# --- the eyes: round yellow in a black rim, a black pupil, a glint -------------------------------------------------
-CY, CK, CW = srgb(YELLOW), srgb(INK), np.array([1.0, 1.0, 1.0])
-
-
-def eye(u, v):
-    r = u * u + v * v
-    c = np.tile(CK, (len(u), 1))
-    c[r < 0.86 ** 2] = CY
-    c[((u + 0.06) / 0.25) ** 2 + ((v + 0.02) / 0.34) ** 2 < 1] = CK
-    c[((u + 0.14) / 0.11) ** 2 + ((v - 0.14) / 0.11) ** 2 < 1] = CW
-    return c
-
-
-de = unit(0.4, -0.88, 0.22)
-E = np.array([0.104, -0.152, 0.676])
-
-
-def eyes(state):
-    k.decal(E, de, (0.05, 0.058), eye_look(state, eye, CB, CK, line=0.15), eps=0.005, rings=20, segs=56,
-            mirror=True)
-
-
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    heracross(*args())

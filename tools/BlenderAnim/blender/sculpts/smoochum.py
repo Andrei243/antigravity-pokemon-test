@@ -1,116 +1,47 @@
 # Smoochum sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/smoochum.py -- <the export's Smoochum.glb> <out.glb>
-# From the references (Jynx's baby: its lips and its hair, as jynx.py makes them, grown down to a child): a big head,
-# a round pink face looking out of a blonde bob cut blunt across the brow with a small pink peak in the middle, the
-# sides falling straight to the shoulders; a sprig of five leaf-like locks standing out of the crown; large round
-# white eyes with teal irises looking up and out; round pink lips pushed forward with a small dark O; a cream top
-# with short cream arms whose hands rest on the hips; a round pink belly under it; two short cream feet.
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): a baby in a wig. The hair is cut,
+# not poured: a cap with a fringe in two panels parted over the brow, a flap over each temple, a bob that flares behind the
+# cheeks and a tuft of four blades on top. Under the fringe two round eyes look up, over a pair of lips like a rubber ring; hands on hips.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, unit, boxy, eye_look, args
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-SKIN, HAIR, CREAM = "#E2649E", "#F2DC6C", "#F4E8B4"
-LIPS, LIPDARK = "#F2A6B0", "#B8445E"
-WHITE, INK, IRIS, PUPIL = "#FBFBFB", "#1C1424", "#2A9AA4", "#14262C"
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at
+HAIR, HAIRDK, HAIRLT, SKIN, SKINDK, SKINLT, CREAM, CREAMDK, LIP, LIPLT, MOUTH, WHITE, BLUE, INK = "#F4D838", "#C49C1C", "#FBEC86", "#D268BC", "#9E4490", "#EE94DC", "#F3E8AE", "#CDBB78", "#F29AB4", "#FAC4D2", "#B8484C", "#F8F8F8", "#1C9CC4", "#141014"
+q = 0.00143
+dome = lambda X, Y: -10 + 106 * np.sqrt(np.clip(1 - ((np.asarray(X, float) - 248) / 132) ** 2 - ((np.asarray(Y, float) - 264) / 88) ** 2, 0.02, 1))
 
-# --- the frame (the skeleton's joints: body (0, 0, 0.2), head (0, 0, 0.27), arms (+-0.08, 0, 0.22),
-#     legs (+-0.05, 0, 0.1)) ------------------------------------------------------------------------------------------
-F = np.array([0, -0.014, 0.335])            # the face's middle
-FR = np.array([0.108, 0.094, 0.1])
-HC = np.array([0, 0.014, 0.37])             # the hair's middle
-HCR = np.array([0.138, 0.124, 0.122])
-FRINGE = 0.378                              # the fringe's straight cut across the brow
+
+def add_body(b, V):
+    V.flesh("trunk", "body", [(256, 372, 0, 46), (256, 398, 0, 58), (256, 424, 0, 65), (255, 440, 0, 57)], CREAM, seg=30); V.lump("seat", "body", 256, 427, 0, (67, 45, 59), CREAM, 0, sub=5, fuse=True)
+    for s, bone, L in ((-1, "armL", [(214, 380, 8, 21), (186, 389, 14, 18), (179, 404, 22, 14), (188, 420, 32, 10.5)]), (1, "armR", [(302, 376, 8, 21), (330, 386, 14, 18), (337, 400, 22, 14), (328, 415, 32, 10.5)])):
+        V.flesh(bone, bone, L, CREAM, seg=20)
+    V.flesh("legL", "legL", [(206, 456, 8, 23), (196, 476, 16, 26), (194, 485, 20, 20)], CREAM); V.flesh("legR", "legR", [(296, 458, 8, 23), (303, 478, 16, 25), (304, 487, 20, 19)], CREAM)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; b.paint(lambda P: 0.5 * smoothstep(0, -50, D(P)), CREAMDK, on=["trunk", "seat", "arm", "leg"]); b.paint(lambda P: 0.5 * smoothstep(398, 372, Y(P)), CREAMDK, on=["trunk"]); hem = lambda P: smoothstep(-2.8, 2.8, Y(P) - np.interp(X(P), [180, 197, 215, 245, 272, 300, 322, 340], [398, 406, 422, 436, 440, 434, 423, 412])); b.paint(hem, SKIN, on=["trunk", "seat"]); b.paint(lambda P: 0.5 * hem(P) * smoothstep(446, 484, Y(P)), SKINDK, on=["trunk", "seat"])
+
+
+def add_hair(b, V):
+    V.lump("cap", "head", 248, 256, -16, (119, 76, 94), HAIR, 0, sub=5, fuse=True)
+    for i, L in enumerate(([(152, 258, -24, 34), (138, 300, -28, 27), (134, 336, -28, 17)], [(346, 246, -24, 36), (364, 284, -28, 29), (374, 312, -28, 18)], [(190, 268, -62, 50), (178, 312, -74, 42), (175, 330, -76, 26)], [(306, 262, -62, 50), (324, 306, -74, 42), (328, 322, -76, 26)], [(248, 270, -72, 54), (250, 308, -86, 48), (252, 326, -88, 30)], [(158, 262, -46, 38), (146, 314, -54, 32), (140, 346, -56, 16)], [(340, 254, -46, 38), (358, 300, -54, 32), (366, 328, -56, 16)])):
+        V.flesh(f"bob{i}", "head", L, HAIR, seg=20)
+    V.lump("bobh", "head", 248, 314, -62, (114, 52, 56), HAIR, 0, sub=5, fuse=True)          # one hem all round
+    D = V.deep; b.paint(lambda P: 0.55 * smoothstep(0, -96, D(P)), HAIRDK, on=["cap", "bob"]); b.paint(lambda P: 0.45 * smoothstep(300, 366, V.pic(P)[1]), HAIRDK, on=["bob"]); b.paint(lambda P: 0.6 * np.exp(-(((np.stack(V.pic(P), 1) - (244, 196)) / (60, 14)) ** 2).sum(1)), HAIRLT, on=["cap"])
+    look = lambda X, Y: srgb(HAIRLT) + (srgb(HAIR) - srgb(HAIRLT)) * smoothstep(195, 240, np.asarray(Y))[:, None]
+    for i, (O_, up) in enumerate((([(236, 190), (238, 206), (234, 230), (231, 262), (200, 268), (170, 273), (157, 267), (158, 238), (168, 212), (190, 196)], 4), ([(240, 190), (290, 186), (312, 197), (324, 218), (333, 242), (324, 254), (290, 256), (259, 260), (252, 240), (243, 210)], 4), ([(170, 206), (160, 236), (152, 274), (138, 284), (120, 277), (124, 256), (140, 230)], 0), ([(312, 196), (336, 204), (356, 221), (374, 246), (360, 256), (340, 253), (326, 226)], 0))):
+        V.sail(f"fringe{i}", "head", O_, look if up else (lambda X, Y: look(X, Y) * 0.86), lambda X, Y, up=up: dome(X, Y) + up, 7, fine=9, surface="fur")
+    V.sail("part", "head", [(239, 218), (250, 246), (257, 264), (231, 266), (234, 246)], SKIN, lambda X, Y: dome(X, Y) - 1.5, 5, fine=6, surface="skin"); V.lump("knot", "head", 236, 183, -6, (30, 13, 26), HAIR, 0, sub=3)
+    for i, L in enumerate(([(226, 184, 0, 13), (190, 166, 4, 18), (158, 146, 4, 11), (133, 137, 2, 1.5)], [(232, 182, 6, 9), (216, 156, 12, 12), (203, 134, 12, 7), (199, 122, 10, 1.5)], [(240, 180, 6, 9), (248, 152, 12, 12), (255, 130, 12, 7), (256, 114, 10, 1.5)], [(246, 184, 0, 13), (284, 164, 4, 18), (312, 138, 4, 11), (330, 117, 2, 1.5)], [(230, 184, -14, 12), (206, 160, -34, 14), (190, 140, -48, 1.5)], [(244, 184, -14, 12), (268, 158, -34, 14), (284, 136, -48, 1.5)])):
+        V.leaf(f"blade{i}", "head", L, HAIR if i % 2 else HAIRLT, 0.7, seg=14)
 
 
 def smoochum(src, out):
-    k = Kit(src, coat="fur")
-
-    # The body: a round pink belly, a cream top over the chest
-    k.add("belly", ell((0, 0.0, 0.125), (0.086, 0.078, 0.078)), SKIN, "body")
-    k.add("top", ell((0, 0.004, 0.205), (0.1, 0.086, 0.06), deform=boxy(2.2)), CREAM, "body")
-    # the top's lower edge: two shallow scallops meeting a little lower in the middle; pink below it, crisp
-    def hem(P):
-        x = np.abs(P[:, 0])
-        return 0.166 - 0.012 * np.cos(np.clip(x / 0.09, 0, 1) * math.pi * 0.5) + 0.006 * np.sin(x / 0.09 * math.pi)
-    k.paint(lambda P: inside(P[:, 2] - hem(P), 0.0025) * (P[:, 2] < 0.2), SKIN, on=["belly", "top"])
-    k.paint(lambda P: inside(hem(P) - P[:, 2], 0.0025) * (P[:, 2] > 0.13) * (P[:, 2] < 0.26), CREAM)
-
-    # The legs: short cream stubs on rounded feet
-    k.add("leg", tube([(0.05, 0.0, 0.095), (0.054, -0.008, 0.04)], [0.032, 0.03]), CREAM, "leg{s}", mirror=True)
-    k.add("foot", ell((0.056, -0.022, 0.026), (0.036, 0.046, 0.027)), CREAM, "leg{s}", mirror=True)
-
-    # The arms: short cream stubs, elbows out a little, the hands resting on the hips
-    k.add("arm", tube([(0.08, 0.0, 0.215), (0.122, -0.012, 0.19), (0.118, -0.016, 0.152)], [0.032, 0.03, 0.028]),
-          CREAM, "arm{s}", mirror=True)
-    k.add("hand", ell((0.11, -0.016, 0.146), (0.03, 0.03, 0.028)), CREAM, "arm{s}", mirror=True)
-
-    # The face: a round pink ball under the hair, its cheeks full
-    k.add("face", ell(F, FR, deform=boxy(2.1)), SKIN, "head")
-    k.add("neck", ell((0, 0.0, 0.25), (0.06, 0.055, 0.04)), SKIN, "head")
-
-    # The hair: a bob over the head, the front lower half drawn back behind the face (a window for it), the sides
-    # flaring a little toward their straight cut at the jaw
-    def bob(U):
-        x, y, z = U[:, 0].copy(), U[:, 1].copy(), U[:, 2].copy()
-        flare = 1 + 0.1 * np.clip(-z, 0, 1)
-        x *= flare; y *= flare
-        m = ((1 - smoothstep(0.08, 0.22, z)) * smoothstep(0.0, 0.35, -y) * (1 - smoothstep(0.68, 0.84, np.abs(x))))
-        floor = 0.05
-        y = y + m * (floor - y)
-        z = np.maximum(z, -0.82)                    # the cut at the jaw: flat underneath
-        return np.stack([x, y, z], axis=1)
-    k.add("hair", ell(HC, HCR, deform=bob, sub=5), HAIR, "head")
-    # the fringe: a blunt brim of hair over the brow
-    k.add("fringe", ell((0, -0.07, FRINGE + 0.03), (0.11, 0.055, 0.04), deform=boxy(2.4)), HAIR, "head")
-    # side locks down beside the cheeks to the jaw
-    k.add("lock", ell((0.12, -0.022, 0.305), (0.044, 0.066, 0.07), deform=boxy(2.3)), HAIR, "head", mirror=True)
-    # the colour line: pink under the fringe's straight cut and inside the side locks, a small peak in the middle
-    def facemask(P):
-        x = np.abs(P[:, 0])
-        cut = FRINGE + 0.024 * np.clip(1 - x / 0.018, 0, 1)         # the peak, up into the fringe
-        return (inside(P[:, 2] - cut, 0.0025) * inside(x - 0.1, 0.0025) * (P[:, 1] < -0.035)
-                * (P[:, 2] > 0.25))
-    k.paint(facemask, SKIN)
-
-    # The sprig on the crown: five leaf-like locks, the outer ones leaning out, all laid a little back
-    for name, d, ln, w in (("sprigmid", (0.0, 0.25, 1.0), 0.1, 0.034), ("sprigR1", (0.32, 0.25, 1.0), 0.09, 0.032),
-                           ("sprigL1", (-0.32, 0.25, 1.0), 0.09, 0.032), ("sprigR2", (0.9, 0.3, 0.6), 0.1, 0.032),
-                           ("sprigL2", (-0.9, 0.3, 0.6), 0.1, 0.032)):
-        d = unit(*d)
-        base = np.array([0.0, 0.02, HC[2] + HCR[2] - 0.02]) + np.array([d[0], 0, 0]) * 0.012
-        pts = [base, base + d * ln * 0.45, base + d * ln * 0.85, base + d * ln]
-        side = np.cross(d, (1.0, 0, 0)) if abs(d[0]) < 0.5 else np.cross(d, (0, 1.0, 0))
-        k.add(name, blade(pts, [w * 0.8, w, w * 0.7, w * 0.2], side, 0.45), HAIR, "head")
-
-    # The lips: round, pushed forward, with a small dark O
-    k.add("lips", ell((0, -0.098, 0.3), (0.036, 0.03, 0.03)), LIPS, "head")
-    CL, CD = srgb(LIPS), srgb(LIPDARK)
-    def lipo(u, v):
-        c = np.tile(CL, (len(u), 1))
-        c[(u / 0.34) ** 2 + ((v + 0.12) / 0.4) ** 2 < 1] = CD
-        return c
-    k.decal(np.array([0, -0.128, 0.298]), unit(0, -1, -0.12), (0.026, 0.024), lipo, eps=0.004, rings=12, segs=56)
-
-    k.build(voxel=0.005, band=0.004)
-
-    # The eyes: large round whites with a dark rim, teal irises looking up and out, a dark pupil and a glint
-    CS, CW, CI, CIR, CPU = srgb(SKIN), srgb(WHITE), srgb(INK), srgb(IRIS), srgb(PUPIL)
-    def eye(u, v):
-        c = np.tile(CI, (len(u), 1))
-        c[u * u + v * v < 0.8] = CW
-        c[((u - 0.26) / 0.5) ** 2 + ((v - 0.16) / 0.5) ** 2 < 1] = CIR
-        c[((u - 0.3) / 0.25) ** 2 + ((v - 0.2) / 0.25) ** 2 < 1] = CPU
-        c[((u - 0.15) / 0.13) ** 2 + ((v - 0.34) / 0.13) ** 2 < 1] = CW
-        c[u * u + v * v >= 0.96] = CI
-        return c
-    de = unit(0.42, -0.9, 0.12)
-    E = np.array([0.044, -0.088, 0.345])
-    def lay(state):
-        k.decal(E, de, (0.034, 0.036), eye_look(state, eye, CS, CI, line=0.16), eps=0.005, rings=20, segs=56,
-                mirror=True)
-
-    k.eye_states(lay)
+    k = Kit(src, coat="skin"); b = lx.Beast(k); V = Low(b, q, 250, 497, slope=-0.06); V.lump("face", "head", 250, 299, 10, (101, 77, 86), SKIN, 0, sub=5, fuse=True); face = b.skin(0.0074, 4); add_hair(b, V); add_body(b, V)
+    b.paint(lambda P: 0.55 * smoothstep(320, 376, V.pic(P)[1]), SKINDK, on=["face"]); b.paint(lambda P: 0.6 * np.exp(-(((np.stack(V.pic(P), 1) - (246, 280)) / (28, 26)) ** 2).sum(1)) * (V.deep(P) > 0), SKINLT, on=["face"])
+    V.lump("lips", "head", 254, 334, 84, (34, 32, 17), LIP, 0, sub=5, surface="skin"); lips = V.tree("lips"); V.marks("lipin", "head", lips, [(oval(254, 332, 20, 18, 0), LIPLT)], d=170, lift=0.6, fine=5); V.marks("maw", "head", lips, [(oval(254, 335, 11.5, 11.5, 0), MOUTH)], d=170, lift=1.8, fine=4)
+    b.build(voxel=0.0070, smooth=4, band=0.0045, wband=0.04)
+    hy.gaze(b, face, eyes_at(V, face, ((302, 284, 0.30), (194, 290, -0.32))), (29.5 * q, 29.5 * q), so.oval(1.0, 1.0), [(None, WHITE, None), (so.oval(0.56, 0.76, (-0.22, 0.05)), INK, None), (so.oval(0.42, 0.36, (-0.22, -0.32)), BLUE, None), (so.oval(0.20, 0.24, (-0.22, 0.46)), "#FFFFFF", None)], INK, brow=(0.05, 0.6), rim=1.06, line=0.24, fine=0.0120, base=0.0018)
     k.export(out)
 
 

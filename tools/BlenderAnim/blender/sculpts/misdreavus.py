@@ -1,98 +1,45 @@
 # Misdreavus sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/misdreavus.py -- <the export's Misdreavus.glb> <out.glb>
-# The skeleton is one body bone; everything hangs from it.
+# From its 3D picture, laid out in its pixels, read in a mirror, on the plane the game's front camera sees (skeledirge.py's Low): a head
+# in a gale. A round face with heavy-lidded eyes and a small wicked smile, and off it the hair streams in great soft lobes that
+# end in pink wisps; a ragged little gown of points hangs under it, and round the neck are beads, each a ball by itself, one far bigger.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, leaf, srgb, inside, smoothstep, unit, tri, eye_look, args, outward
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-src, out = args()
-k = Kit(src, coat="fur")
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at
+TEAL, TEALDK, TEALLT, PINK, PINKDK, BEAD, BEADLT, WHITE, YELLOW, RED, INK = "#3F8DA9", "#235A72", "#6FBFDA", "#F093B0", "#C8688A", "#E0405A", "#F58A98", "#FFFFFF", "#F8D82A", "#F03C58", "#121018"
+q = 0.00164
 
-TEAL, FACE, PINK, DEEPPINK = "#3A8CAE", "#4C9CBC", "#E89AA8", "#D27088"
-RED, REDLIGHT = "#E0525E", "#FFC4C6"
-H = np.array([0.0, 0.0, 0.47])          # the head's middle
 
-# The head, and the hair round it in great soft waves: two lumps on top, a fuller puff to each side
-k.add("head", ell(H, (0.165, 0.15, 0.15)), TEAL, "body")
-for i, (c, r) in enumerate([((0.07, 0.01, 0.6), (0.085, 0.08, 0.07)), ((-0.075, 0.015, 0.595), (0.09, 0.08, 0.07)),
-                             ((0.0, 0.05, 0.6), (0.09, 0.09, 0.07))]):
-    k.add(f"hairtop{i}", ell(c, r), TEAL, "body")
-k.add("hairside", ell((0.17, 0.02, 0.5), (0.09, 0.1, 0.1)), TEAL, "body", mirror=True)
-k.add("hairlow", ell((0.15, 0.04, 0.395), (0.08, 0.09, 0.07)), TEAL, "body", mirror=True)
-k.add("hairback", ell((0.0, 0.11, 0.47), (0.16, 0.08, 0.14)), TEAL, "body")
-# (The face is the head's own teal: a lighter face showed as rings round the shut eyes, whose lids are teal)
+def add_hair(b, V):
+    F = lambda n, L, s=26: V.flesh(n, "body", L, TEAL, seg=s); B = lambda n, x, y, d, r: V.lump(n, "body", x, y, d, r, TEAL, 0, sub=4, fuse=True)
+    F("top", [(345, 150, 24, 46), (300, 132, 10, 52), (252, 120, -10, 38), (214, 112, -24, 25), (200, 108, -28, 20)]); F("side", [(260, 185, -26, 62), (205, 190, -42, 52), (160, 204, -50, 40), (124, 206, -52, 38), (106, 216, -52, 32)]); F("under", [(215, 245, -60, 44), (165, 258, -72, 32), (136, 276, -78, 18)])
+    B("crown", 372, 168, 0, (56, 46, 54)); B("roll", 424, 204, -16, (51, 57, 46)); B("curl", 420, 278, -28, (33, 36, 32)); B("back", 300, 210, -66, (92, 88, 56)); F("low", [(385, 310, -36, 44), (404, 344, -44, 32), (382, 370, -48, 22)])
+    for i, L in enumerate(([(214, 104, -28, 21), (192, 98, -32, 19), (184, 80, -34, 12), (189, 57, -34, 1)], [(204, 100, -26, 17), (186, 84, -28, 10), (180, 63, -30, 1)], [(206, 96, -36, 16), (200, 82, -40, 9), (201, 66, -42, 1)], [(196, 104, -20, 12), (214, 92, -10, 9), (238, 87, 4, 1)], [(196, 110, -26, 14), (188, 122, -28, 8), (191, 136, -30, 1)],
+                       [(116, 232, -54, 30), (94, 256, -58, 27), (62, 266, -60, 20), (43, 251, -60, 10), (40, 230, -60, 1)], [(96, 238, -48, 20), (86, 222, -48, 10), (82, 202, -48, 1)], [(134, 290, -78, 15), (124, 310, -82, 13), (95, 310, -84, 1)], [(136, 296, -84, 14), (128, 322, -88, 11), (98, 318, -92, 1)], [(140, 300, -80, 13), (134, 324, -82, 9), (116, 328, -82, 1)],
+                       [(366, 380, -48, 22), (358, 402, -46, 19), (378, 416, -44, 10), (400, 412, -44, 1)], [(352, 384, -48, 13), (344, 398, -48, 9), (332, 398, -46, 1)])):
+        V.leaf(f"wisp{i}", "body", L, PINK if i % 3 != 1 else "#E07C9C", 0.75, seg=14)
 
-# The lower body: a short neck and a skirt below it frayed into six pointed tails, flaring out and down
-k.add("neck", ell((0, 0.0, 0.34), (0.1, 0.09, 0.06)), TEAL, "body")
-k.add("skirt", ell((0, 0.01, 0.28), (0.13, 0.12, 0.07)), TEAL, "body")
-# Six pointed tails flaring out and down from it, one at the front, flat and wide at the root
-for i in range(6):
-    a = 2 * math.pi * i / 6
-    o = np.array([math.sin(a), -math.cos(a), 0.0])
-    tip = np.array([0, 0.01, 0]) + o * (0.2 + 0.01 * (i % 2)) + np.array([0, 0, 0.2 - 0.012 * (i % 2)])
-    mid = np.array([0, 0.01, 0]) + o * 0.15 + np.array([0, 0, 0.235])
-    root = np.array([0, 0.01, 0]) + o * 0.07 + np.array([0, 0, 0.28])
-    k.add(f"skirttail{i}", blade([root, mid, tip], [0.08, 0.05, 0.008], (0, 0, 1), 0.55), TEAL, "body")
 
-# Locks of hair curling off the waves, flat and wide, teal where they leave the hair and pink toward a frayed tip:
-# a fused teal root, a loose pink curl over its end, and two short frays at the tip
-def lock(name, pts, face):
-    pts = np.array(pts, float)
-    k.add(name, blade(pts[:2], [0.045, 0.036], face, 0.4), TEAL, "body")
-    k.add(name + "pink", blade(pts[1:], [0.034, 0.03, 0.012], face, 0.28), PINK, "body", fuse=False)
-    end, before = pts[-1], pts[-2]
-    d = end - before; d /= np.linalg.norm(d)
-    sv = np.cross(d, face); sv /= np.linalg.norm(sv)
-    for j, turn in enumerate((0.4, -0.35)):
-        dd = d + sv * turn; dd /= np.linalg.norm(dd)
-        k.add(f"{name}fray{j}", outward(leaf(before + (end - before) * 0.5 + sv * turn * 0.03, dd, 0.05, 0.016, thick=0.009)),
-              DEEPPINK, "body", fuse=False)
-lock("locktop", [(-0.06, 0.03, 0.62), (-0.1, 0.035, 0.67), (-0.15, 0.045, 0.7), (-0.19, 0.055, 0.69)], (0, 1, 0))
-for s in (1, -1):
-    sd = "R" if s > 0 else "L"
-    lock(f"lockside{sd}", [(0.23 * s, 0.03, 0.53), (0.27 * s, 0.04, 0.555), (0.305 * s, 0.05, 0.59),
-                           (0.31 * s, 0.06, 0.63)], (0, 1, 0))
-    lock(f"locklow{sd}", [(0.2 * s, 0.06, 0.37), (0.24 * s, 0.07, 0.345), (0.27 * s, 0.08, 0.31),
-                          (0.275 * s, 0.085, 0.27)], (0, 1, 0))
+def add_gown(b, V):
+    V.flesh("waist", "body", [(262, 322, -10, 62), (242, 356, -4, 66), (236, 386, 0, 62)], TEAL, seg=28)
+    for i, L in enumerate(([(215, 380, -4, 48), (170, 391, -10, 25), (136, 392, -14, 9)], [(226, 388, 18, 48), (213, 428, 28, 25), (207, 452, 32, 9)], [(258, 388, 18, 48), (288, 426, 26, 25), (299, 450, 30, 9)], [(268, 368, 0, 46), (318, 376, -4, 24), (344, 382, -6, 9)], [(190, 340, -14, 40), (156, 312, -26, 24), (143, 296, -32, 12)], [(214, 392, -30, 46), (184, 420, -62, 24), (172, 436, -78, 9)], [(258, 392, -30, 46), (262, 426, -66, 24), (264, 444, -84, 9)], [(276, 376, -26, 42), (318, 396, -58, 22), (338, 406, -74, 8)])):
+        V.flesh(f"point{i}", "body", L, TEAL, seg=20)
 
-# The necklace: red pearls round the front of the neck, the middle one large
-for j, (a, r) in enumerate([(-0.95, 0.017), (-0.68, 0.021), (-0.38, 0.025), (0.0, 0.037), (0.38, 0.025),
-                            (0.68, 0.021), (0.95, 0.017)]):
-    rad = 0.095 + r * 0.3
-    c = np.array([math.sin(a) * rad, -math.cos(a) * rad, 0.355 - 0.05 * (1 - abs(a))])
-    k.add(f"pearl{j}", ell(c, (r, r, r)), RED, "body", fuse=False, surface="shell")
-    hl = c + unit(-0.45, -0.75, 0.55) * r * 0.82
-    k.add(f"shine{j}", ell(hl, (r * 0.3, r * 0.18, r * 0.24), sub=2), REDLIGHT, "body", fuse=False, surface="shell")
 
-# A small smirk under the eyes, rising to one side
-INK, CT = srgb("#1A2632"), srgb(TEAL)
-def smirk(u, v):
-    c = np.tile(CT, (len(u), 1))
-    line = -0.25 + 0.55 * (u + 0.1) ** 2 + 0.12 * u
-    c[(np.abs(v - line) < 0.16) & (np.abs(u) < 0.85)] = INK
-    return c
-k.decal((0.01, -0.16, 0.44), unit(0, -1, 0.0), (0.035, 0.02), smirk, eps=0.004, rings=10, segs=48)
+def misdreavus(src, out):
+    k = Kit(src, coat="skin"); b = lx.Beast(k); V = Low(b, q, 272, 503, flip=True, slope=0.10); V.lump("face", "body", 314, 234, 12, (119, 109, 100), TEAL, 8, sub=5, fuse=True); face = b.skin(0.0086, 4); add_hair(b, V); add_gown(b, V)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; hair = ["top", "side", "under", "crown", "roll", "curl", "back", "low"]; sun = lambda c, r, k_: (lambda P: k_ * np.exp(-(((np.stack(V.pic(P), 1) - c) / r) ** 2).sum(1)) * (D(P) > 0))
+    b.paint(lambda P: 0.5 * smoothstep(10, -90, D(P)), TEALDK, on=hair + ["face", "waist", "point"]); b.paint(lambda P: 0.55 * smoothstep(270, 346, Y(P)), TEALDK, on=["face"]); b.paint(lambda P: 0.7 * smoothstep(350, 320, Y(P)), TEALDK, on=["waist"]); b.paint(sun((352, 172), (42, 36), 0.85), TEALLT, on=["face", "crown", "top"]); b.paint(sun((246, 372), (40, 26), 0.6), TEALLT, on=["waist", "point"]); b.paint(sun((430, 190), (24, 26), 0.6), TEALLT, on=["roll"]); b.paint(lambda P: 0.5 * smoothstep(220, 262, Y(P)), TEALDK, on=["side", "under", "low"])
+    for i, (x, y, d, r) in enumerate(((206, 286, 22, 10), (222, 302, 46, 12.5), (241, 320, 66, 17.5), (283, 354, 84, 27.5), (322, 368, 72, 17.5), (342, 360, 50, 12.5), (352, 344, 26, 10))):
+        V.lump(f"bead{i}", "body", x, y, d, (r, r, r), BEAD, 0, sub=4 if r > 20 else 3); V.lump(f"shine{i}", "body", x - r * 0.34, y - r * 0.40, d + r * 0.80, (r * 0.24, r * 0.20, r * 0.10), BEADLT, 0, sub=2)
+    V.marks("smile", "body", face, [(line((339, 226), (345, 243), (358, 254), (373, 258), (386, 253), w=3.0), INK)], d=170, lift=0.9, fine=6)
+    b.build(voxel=0.0092, smooth=5, band=0.005, wband=0.05)
+    hy.gaze(b, face, eyes_at(V, face, ((305, 195, 0.45), (409, 252, -0.92))), (43 * q, 28.5 * q), [(0.97, 0.98), (0.0, 0.88), (-0.5, 0.52), (-1.0, -0.08), (-0.62, -0.66), (-0.08, -1.0), (0.5, -0.68), (0.92, 0.1)], [(None, YELLOW, None), (so.oval(0.60, 1.1, (-0.44, -0.08)), RED, None), (so.oval(0.24, 0.46, (-0.34, 0.20)), INK, None), (so.oval(0.12, 0.19, (-0.16, 0.16)), WHITE, None)], INK, brow=(0.05, 0.6), rim=1.12, line=0.24, fine=0.0125, base=0.0022, head="body")
+    k.export(out)
 
-k.build(voxel=0.006, smooth=3)
 
-# The eyes: big, half-lidded yellow eyes with red irises toward the middle, a dark pupil and a glint; the lid's line
-# straight and slanting a little down toward the nose. u runs outward, v up.
-YEL, IRIS, PUP, LID = srgb("#F6CE3A"), srgb("#D8303C"), srgb("#3A0C12"), srgb(TEAL)
-def eye(u, v):
-    c = np.tile(YEL, (len(u), 1))
-    lid = 0.32 + 0.1 * u
-    c[((u + 0.18) / 0.5) ** 2 + ((v + 0.05) / 0.62) ** 2 < 1] = IRIS
-    c[((u + 0.2) / 0.2) ** 2 + ((v + 0.05) / 0.32) ** 2 < 1] = PUP
-    c[((u + 0.0) / 0.13) ** 2 + ((v - 0.12) / 0.14) ** 2 < 1] = (1, 1, 1)
-    c[u * u + v * v > 0.8] = INK
-    c[v > lid + 0.12] = LID
-    c[np.abs(v - lid) <= 0.12] = INK
-    return c
-de = unit(0.46, -0.86, 0.22)
-def eyes(state):
-    k.decal(H + de * 0.15, de, (0.052, 0.044), eye_look(state, eye, LID, INK), eps=0.006, rings=20, segs=56,
-            mirror=True)
-
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    misdreavus(*args())
