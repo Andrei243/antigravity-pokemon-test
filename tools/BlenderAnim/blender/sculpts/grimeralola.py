@@ -5,14 +5,14 @@
 # bands; the great open mouth edged all round in a thick yellow lip whose yellow runs down in a drip from the lower
 # lip; dark within, the lower part a broad blue tongue; two white crystal teeth hanging from the upper lip under the
 # eyes; round white eyes with small black pupils and a dark rim, on bumps at the head's front-top.
-# Grown from grimer.py (sibling("grimer")): its puddle, drips, hands, arms, bands, eye and two-cutter mouth; its main
+# Grown from grimer.py (sibling("grimer_first")): its puddle, drips, hands, arms, bands, eye and two-cutter mouth; its main
 # block is copied here and changed, since it builds outside a function.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, unit, eye_look, hull, args, sibling
 
-g = sibling("grimer")
+g = sibling("grimer_first")
 GREEN, STRIPE, MOUTH, TONGUE, LIP = "#4C8A6C", "#2C6448", "#1E1A24", "#3B7BDB", "#F2D33A"
 TOOTH = "#F4F4F8"
 g.PURPLE = GREEN                     # the line's makes colour by the module's own name

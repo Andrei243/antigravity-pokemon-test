@@ -14,7 +14,7 @@ import numpy as np
 from mathutils import Vector
 from sculptkit import Kit, ell, tube, hull, srgb, inside, smoothstep, unit, polygon, eye_look, on_ell, spread, outward, sibling, args
 
-g = sibling("grimer")
+g = sibling("grimer_first")
 kin = sibling("kirinine")
 steady = sibling("tripluma").steady
 
