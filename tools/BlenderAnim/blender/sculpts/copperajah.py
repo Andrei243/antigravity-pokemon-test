@@ -1,176 +1,72 @@
-# Copperajah sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Copperajah (No. 879) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/copperajah.py -- <the export's Copperajah.glb> <out.glb>
-#
-# Cufant grown (cufant.py's frame, by sibling: its blotches, its zigzag socks, its way of laying the face). From the
-# references: a great dark teal elephant of weathered copper. Its trunk is the largest mass: out of the face under the
-# brow it arches up over the head and forward, then hangs down far in front, broad and round, its end a flat club with
-# four long white claws down its front and a pale cyan band with a wavy upper edge round its tip. The head is a high
-# block with a flat top, copper orange over the crown and down the trunk's upper side, patched with teal; small sleepy
-# eyes under heavy lids at its sides; a short square white tusk out of each side of the face beside the trunk's root,
-# forward and a little out; an open pink mouth under the trunk. Small square ears flat against the head's sides, toward
-# the back. A barrel of a body, the back sloping down from the head to the rump, pale cyan down the chest and under the
-# belly with a wavy edge, orange curling strokes on the flanks. Four thick legs, each foot an orange cuff with a zigzag
-# top over three great white nails. A thin tail with a cyan ball at its end.
-# (The pictures overrule the brief: the trunk is no block but a broad round arch with a club at its end, the toes are
-# white nails under an orange zigzag cuff, and the front legs stand on the ground: the 3D picture's raised forefoot is
-# a pose, and the skeleton is a quadruped's.)
-# Bones: body (0, 0.02, 0.42), head (0, -0.22, 0.48), ears (+-0.11, -0.27, 0.54), legs (+-0.12, -0.17, 0.28), hind
-# legs (+-0.12, 0.2, 0.28), tail (0, 0.29, 0.47).
+# From its two pictures: a copper elephant reared up on its hind legs, green with age and orange where it shines. The
+# trunk is the whole of it: a great hood that arches over from the brow and hangs like a shovel, white slits down its
+# face and a ragged pale hem; blunt tusks, a turban of a crest, half-shut eyes, a pale breast and belly, short pillars
+# of legs with white nails under a crown of orange. In the picture's pixels (512) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, hull, srgb, inside, unit, eye_look, args, sibling, polygon, tri, boxy,
-                       outward)
+from sculptkit import Kit, ell, tube, hull, smoothstep, unit, outward, srgb, args, sibling
 
-cu = sibling("cufant")
-ph = cu.ph
-TEAL, CYAN, ORANGE, WHITE = "#176469", "#45C9BF", "#E4872E", "#E9EFEE"
-INK, SCLERA, MOUTH, TONGUE = "#1A1A1E", "#E8DC96", "#8E2E3C", "#E8909A"
-E_ = cu.E_
-
-H, HR = np.array([0.0, -0.3, 0.765]), np.array([0.155, 0.14, 0.15])        # the head's block
-TRUNK = [(0.0, -0.37, 0.8), (0.0, -0.45, 0.915), (0.0, -0.555, 0.965), (0.0, -0.645, 0.905), (0.0, -0.69, 0.785),
-         (0.0, -0.695, 0.635), (0.0, -0.68, 0.5)]
-TRUNK_R = [0.1, 0.12, 0.135, 0.145, 0.155, 0.162, 0.165]
-EYE_D = unit(0.8, -0.55, 0.2)
-
-
-def centre_z(y):
-    """The trunk's middle line's height over a place along y, on its rising half (from the face to its top)."""
-    P = np.array(TRUNK)[:3]
-    return np.interp(-y, -P[:, 1], P[:, 2])
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+GREEN, GREENLT, GREENDK, TEAL, TEALDK, ORANGE, YELLOW, WHITE, WHITEDK, PINK, INK = "#1F6464", "#34807C", "#134444", "#34BCA2", "#1F8A7A", "#E2822E", "#F2B23A", "#EEF2EE", "#B8C4C2", "#DC7C80", "#101E22"
+B = L_.Short(250, 503, 0.00162, 0.84); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
 def copperajah(src, out):
-    k = Kit(src, coat="shell")
-    # the body: a barrel, the chest high and full in front, the back sloping down to the rump
-    k.add("torso", ell((0, 0.04, 0.45), (0.215, 0.31, 0.22)), TEAL, "body")
-    k.add("chest", ell((0, -0.17, 0.51), (0.205, 0.17, 0.22)), TEAL, "body")
-    k.add("rump", ell((0, 0.25, 0.47), (0.18, 0.12, 0.17)), TEAL, "body")
-    k.add("neck", ell((0, -0.24, 0.66), (0.165, 0.14, 0.14)), TEAL, "head")
-    # the head: a high block, a flat top, the jaw under the face
-    k.add("head", ell(H, HR, deform=boxy(3.2)), TEAL, "head")
-    k.add("jaw", ell((0, -0.37, 0.615), (0.1, 0.085, 0.07)), TEAL, "head")
-    # the trunk: up from under the brow, over and forward, down to a broad club
-    k.add("trunk", tube(TRUNK, TRUNK_R, seg=24), TEAL, "head")
-    k.add("club", ell((0, -0.685, 0.47), (0.185, 0.15, 0.12)), TEAL, "head")
-    # copper over the crown and along the trunk's rising top, patched with teal
-    def copper(P):
-        crown = inside(0.85 + 0.015 * tri(P[:, 0] * 9) - P[:, 2], E_) * (P[:, 1] < -0.15) * (P[:, 1] > -0.46)
-        rising = (P[:, 1] < -0.33) * (P[:, 1] > -0.68) * inside(centre_z(P[:, 1]) + 0.015 - P[:, 2], E_) \
-            * (np.abs(P[:, 0]) < 0.115)
-        return np.maximum(crown, rising)
-    k.paint(copper, ORANGE, on=["head", "trunk", "neck"])
-    eye = cu.on_ell(H, HR, EYE_D)
-    blot = []
-    for s in (1, -1):
-        blot += [((0.1 * s, -0.24, 0.9), 0.035), ((0.05 * s, -0.5, 0.99), 0.03), ((0.07 * s, -0.36, 0.92), 0.022)]
-    cu.spots(k, blot, TEAL, on=["head", "trunk"])
-    # the trunk's tip: a cyan band with a wavy upper edge
-    def band(P):
-        return inside(P[:, 2] - (0.43 + 0.03 * (0.5 + 0.5 * tri(P[:, 0] * 7 + 0.25))), E_) * (P[:, 1] < -0.55)
-    k.paint(band, CYAN, on=["trunk", "club"])
-    # the four white claws down the club's front, ending at the band
-    CLAW = polygon([(0.0, -1.0), (0.7, -0.6), (0.85, 0.4), (0.5, 1.0), (-0.5, 1.0), (-0.85, 0.4), (-0.7, -0.6)])
-    for x in (-0.105, -0.036, 0.036, 0.105):
-        r = 0.162
-        yf = -0.695 - math.sqrt(max(r * r - x * x, 0.0)) * 0.98
-        n = unit(x / r, -1.0, -0.05)
-        k.decal((x, yf, 0.59), n, (0.019, 0.095), WHITE, eps=0.003, outline=CLAW, rings=14, segs=72, up=(0, 0, 1))
-    # pale cyan down the chest and under the belly, a wavy edge
-    def underside(P):
-        low = inside(P[:, 2] - (0.33 + 0.025 * tri(P[:, 1] * 6)), E_)
-        chest = inside(P[:, 1] + 0.27 - 0.03 * tri(P[:, 2] * 7), E_) * inside(np.abs(P[:, 0]) - 0.13, E_) \
-            * inside(P[:, 2] - 0.6, E_)
-        return np.maximum(low, chest)
-    k.paint(underside, CYAN, on=["torso", "chest", "rump"])
-    # orange strokes curling down the flanks
-    strokes = [[(0.1, 0.62), (0.07, 0.54), (0.1, 0.47), (0.16, 0.45)],
-               [(0.21, 0.63), (0.19, 0.53), (0.23, 0.44), (0.28, 0.42)]]
-    def flanks(P):
-        m = np.zeros(len(P))
-        side = inside(0.13 - np.abs(P[:, 0]), E_)
-        for line in strokes:
-            L = np.array(line)
-            for a, b in zip(L[:-1], L[1:]):
-                q = np.stack([P[:, 1], P[:, 2]], axis=1)
-                e = b - a
-                t = np.clip(((q - a) @ e) / (e @ e), 0, 1)
-                d = np.linalg.norm(q - (a + t[:, None] * e), axis=1)
-                m = np.maximum(m, inside(d - 0.016, E_) * side)
-        return m
-    k.paint(flanks, ORANGE, on=["torso", "rump"])
-    # the open mouth under the trunk, pink within
-    CM, CT = srgb(MOUTH), srgb(TONGUE)
-    def mouth(u, v):
-        c = np.tile(CM, (len(u), 1))
-        c[(u / 0.6) ** 2 + ((v + 0.45) / 0.55) ** 2 < 1] = CT
-        return c
-    k.decal((0, -0.415, 0.585), unit(0, -0.3, -0.95), (0.056, 0.04), mouth, eps=0.004, rings=18, segs=64,
-            up=(0, -0.95, 0.3))
-    # four thick legs: fat shoulders and haunches fused in, short thick shins, an orange zigzag cuff over white nails
-    for name, y, bone in (("leg", -0.17, "leg{s}"), ("hind", 0.2, "hind{s}")):
-        x = 0.135
-        k.add(name + "top", ell((x, y, 0.3), (0.135, 0.145, 0.15)), TEAL, bone, mirror=True)
-        k.add(name, tube([(x, y, 0.3), (x + 0.004, y - 0.006, 0.19), (x + 0.004, y - 0.01, 0.12)], [0.11, 0.1, 0.098]),
-              TEAL, bone, mirror=True)
-        k.add(name + "foot", ell((x, y - 0.012, 0.055), (0.108, 0.118, 0.055)), TEAL, bone, mirror=True)
-    feet = [(sx * 0.136, y - 0.012, 5) for sx in (1, -1) for y in (-0.17, 0.2)]
-    cu.socks(k, feet, 0.1, 0.05, ORANGE, on=["leg", "hind"])
-    for name, y, bone in (("nail", -0.17, "leg{s}"), ("hnail", 0.2, "hind{s}")):
-        fc = np.array([0.135, y - 0.012, 0.0])
-        for j, a in enumerate((-40, 0, 40)):
-            t = math.radians(a)
-            d = np.array([math.sin(t), -math.cos(t), 0.0])
-            side = np.array([math.cos(t), math.sin(t), 0.0])
-            base = fc + d * 0.1
-            w, h, th = 0.032, 0.09, 0.03
-            pts = [base + side * sx * w + d * dd + (0, 0, z) for sx in (-1, 1) for dd in (-th, th * 0.5)
-                   for z in (0.003, h)]
-            pts += [base + d * th * 0.7 + side * sx * w * 0.7 + (0, 0, h * 0.5) for sx in (-1, 1)]
-            k.add(f"{name}{j}", hull(pts), WHITE, bone, fuse=False, mirror=True, surface="shell")
-    # the tusks: short square white blocks out of the face beside the trunk, forward and a little out
-    for s in (1,):
-        d = unit(0.38, -1.0, -0.08)
-        side = np.cross(d, (0, 0, 1.0)); side /= np.linalg.norm(side)
-        up = np.cross(side, d)
-        root = np.array([0.095, -0.39, 0.69])
-        pts = []
-        for t, sc in ((0.0, 1.0), (0.2, 0.92)):
-            for sx in (-1, 1):
-                for sz in (-1, 1):
-                    pts.append(root + d * t + side * sx * 0.042 * sc + up * sz * 0.04 * sc)
-        k.add("tusk", hull(pts), WHITE, "head", fuse=False, mirror=True, surface="shell")
-    # small square ears flat against the head's sides toward the back
-    k.add("ear", cu.frame_ell((0.168, -0.22, 0.77), (0.095, 0.032, 0.085), unit(-0.25, -1, 0), unit(1, -0.25, 0),
-                              deform=boxy(3.0)), TEAL, "ear{s}", fuse=False, mirror=True, surface="shell")
-    # a thin tail with a cyan ball at its end
-    k.add("tail", tube([(0.0, 0.34, 0.56), (0.02, 0.41, 0.5), (0.04, 0.44, 0.42), (0.05, 0.45, 0.37)],
-                       [0.026, 0.022, 0.02, 0.02]), TEAL, "tail")
-    k.add("tailball", ell((0.05, 0.452, 0.345), (0.038, 0.038, 0.042)), CYAN, "tail")
-    k.build(voxel=0.0088, smooth=5, band=0.008)
-
-    # sleepy eyes: a pale almond under a heavy lid, a dark pupil looking forward
-    T_, K, Sc = srgb(TEAL), srgb(INK), srgb(SCLERA)
-    def sleepy(u, v):
-        c = np.tile(Sc, (len(u), 1))
-        c[((u + 0.25) / 0.42) ** 2 + ((v + 0.1) / 0.75) ** 2 < 1] = K
-        c[v > 0.18 - 0.12 * u] = T_
-        c[np.abs(v - (0.18 - 0.12 * u)) < 0.13] = K
-        return c
-    lid = polygon([(-1.0, 0.05), (-0.6, -0.6), (0.0, -0.8), (0.6, -0.6), (1.0, 0.05), (0.7, 0.8), (-0.7, 0.8)])
-    def lay(state):
-        if state == "Fierce":
-            def look(u, v):
-                c = sleepy(u, v)
-                c[v > 0.05 + 0.4 * u] = T_
-                c[np.abs(v - (0.05 + 0.4 * u)) < 0.13] = K
-                return c
-        else:
-            look = eye_look(state, sleepy, T_, K, line=0.17)
-        k.decal(eye, EYE_D, (0.044, 0.03), look, eps=0.002, rings=20, segs=56, mirror=True, outline=lid)
-    k.eye_states(lay)
-    k.export(out)
+    k = Kit(src, coat="metal"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=GREEN: b.add(n, s, c, bone); H = lambda n, P, bone, c: b.add(n, hull([np.array(at(*p)) for p in P], merge=3), c, bone, fuse=False, surface="shell")
+    # the bulk, standing up
+    A("trunk", tube([at(296, 226, -0.02), at(322, 266, -0.02), at(352, 322, -0.03), at(362, 352, -0.03)], [82 * Q, 102 * Q, 106 * Q, 92 * Q], seg=40, per=9))
+    # the hind pillars; the forelegs in the air
+    for n_, bn, L, R in (("hindA", "hindL", [(300, 384, 0.075), (286, 430, 0.09), (280, 478, 0.09)], (54, 44, 39)), ("hindB", "hindR", [(396, 380, -0.02), (398, 430, 0.0), (399, 484, 0.0)], (56, 43, 38)), ("foreA", "legL", [(222, 286, 0.06), (170, 316, 0.105), (154, 354, 0.125)], (32, 41, 40)), ("foreB", "legR", [(318, 284, 0.08), (288, 312, 0.15), (281, 352, 0.17)], (36, 44, 43))):
+        A(n_, tube([at(*p) for p in L], [r * Q for r in R], seg=30, per=9), bn)
+    # the head and the hood of a trunk that comes over from the brow
+    A("skull", ell(at(318, 142, 0.055), (72 * Q, 66 * Q, 62 * Q), sub=5), "head"); A("jaw", tube([at(290, 168, 0.06), at(250, 182, 0.09), at(236, 194, 0.1)], [46 * Q, 34 * Q, 21 * Q], seg=26, per=7), "head")
+    TR = [(290, 118, 0.07), (238, 92, 0.085), (180, 74, 0.095), (128, 86, 0.1), (90, 134, 0.105), (86, 176, 0.11), (96, 204, 0.112)]; RR = [40, 36, 46, 55, 60, 65, 66]
+    for i, s in enumerate((-1, 1)):
+        A(f"hood{i}", tube([at(x, y, d + s * 0.034 * w) for (x, y, d), w in zip(TR, (0.3, 0.5, 0.8, 1, 1.15, 1.2, 1.2))], [r * Q for r in RR], seg=32, per=9), "head")
+    for i, (x, y, d, r) in enumerate(((42, 238, 0.1, 25), (58, 254, 0.17, 27), (92, 264, 0.2, 27), (126, 258, 0.195, 28), (156, 238, 0.16, 28), (160, 232, 0.09, 28), (130, 256, 0.03, 28), (84, 260, 0.02, 28), (96, 250, 0.11, 34))):
+        A(f"hem{i}", ell(at(x, y, d), (r * Q, r * Q, 32 * Q), sub=4), "head", TEAL)
+    # the turban: a cap of two slabs and a bun behind
+    H("cap", [(268, 104, 0.06), (272, 92, 0.13), (350, 122, 0.145), (376, 108, 0.05), (366, 74, 0.05), (352, 70, 0.125), (284, 58, 0.115), (290, 50, 0.05), (330, 104, -0.04), (322, 60, -0.03), (280, 84, 0.0)], "head", GREENLT); H("captop", [(288, 62, 0.1), (298, 46, 0.09), (352, 60, 0.1), (366, 76, 0.07), (346, 60, 0.0), (300, 46, 0.02), (290, 66, 0.02), (350, 80, 0.12)], "head", GREEN)
+    H("capgold", [(284, 80, 0.132), (300, 50, 0.105), (336, 62, 0.118), (316, 70, 0.134), (306, 84, 0.139), (290, 92, 0.136), (310, 66, 0.1)], "head", YELLOW)
+    for i, (x, y, d, r) in enumerate(((384, 112, 0.05, 30), (392, 132, 0.0, 32), (360, 92, -0.04, 32), (318, 92, -0.055, 32))):
+        P = [np.array(at(x, y, d)) + np.array(v) * r * Q for v in ((1, 0.3, 0.2), (-1, -0.2, 0.1), (0.3, 1, 0.1), (-0.2, -1, 0.2), (0.4, 0.3, 0.9), (-0.4, -0.4, 0.85), (0.3, -0.5, -0.8), (-0.5, 0.4, -0.7), (0.8, -0.6, 0.4), (-0.7, 0.7, 0.5))]; b.add(f"bun{i}", hull(P, merge=3), (GREEN, GREENLT)[i % 2], "head", fuse=False, surface="shell")
+    # the tusks, cut blunt
+    for n_, p, q, d0, d1 in (("tuskR", (300, 176), (236, 122), 0.13, 0.175), ("tuskL", (214, 172), (164, 128), 0.02, 0.03)):
+        a, e = np.array(at(*p, d0)), np.array(at(*q, d1)); d = unit(*(e - a)); s = unit(*np.cross(d, N)); f = np.cross(d, s); b.add(n_, hull([a + (s * u + f * v) * 17 * Q for u, v in ((1, 0.4), (0.4, 1), (-1, 0.4), (-0.4, 1), (0, -1), (0.9, -0.5), (-0.9, -0.5))] + [e + (s * u + f * v) * 11 * Q + d * w * Q for u, v, w in ((1, 0.8, -10), (-1, 0.8, 4), (1, -0.8, -10), (-1, -0.8, 4))], merge=2), WHITE, "head", fuse=False, surface="shell")
+    # the ears
+    EAR = [(346, 164), (366, 152), (396, 166), (430, 176), (456, 184), (444, 206), (420, 226), (398, 246), (376, 250), (358, 216), (346, 190)]
+    for s, bn, d in ((1, "earR", 0.135), (-1, "earL", -0.05)):
+        pad(b, B, "ear" + bn, EAR, (lambda u, v, s=s, d=d: d + s * 0.02 * smoothstep(-60, 40, np.asarray(u, float))), GREENLT, bn, thick=0.028)
+    H("eargold", [(362, 150, 0.14), (400, 164, 0.168), (386, 192, 0.182), (346, 188, 0.166), (352, 168, 0.172), (372, 170, 0.18), (370, 170, 0.14)], "earR", YELLOW)
+    for i, (s0, d) in enumerate(((1, 0.16), (-1, -0.055))):    # the heavy green lid
+        k.add(f"lid{i}", hull([np.array(at(x, y, d + s0 * e)) for x, y, e in ((276, 128, 0.0), (290, 118, 0.004), (314, 114, 0.004), (336, 120, -0.004), (330, 130, 0.0), (306, 127, 0.011), (286, 130, 0.008), (306, 118, -0.02))], merge=3), GREEN, "head", fuse=False, surface="metal")
+    A("tail", tube([at(446, 312, -0.05), at(470, 338, -0.055), at(480, 352, -0.055)], [12 * Q, 6 * Q, 6 * Q], seg=14), "tail"); A("tailball", ell(at(486, 360, -0.055), (15 * Q, 15 * Q, 16 * Q), sub=4), "tail", TEAL)
+    # what is painted: the bright underside of the hood, the slits, the breast and belly, the nails, the copper showing through
+    X = lambda P: B.back(P)[0]; poly = lambda O, front=0.0, soft=1.6: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front)); HD = ["skull", "hood", "jaw", "hem"]
+    b.paint(poly([(190, 92), (214, 98), (262, 96), (300, 112), (346, 124), (352, 150), (334, 158), (296, 152), (274, 150), (262, 178), (240, 180), (214, 176), (188, 140), (164, 112), (170, 98)], -1), ORANGE, on=HD); b.paint(poly([(166, 28), (184, 28), (186, 42), (168, 38)], -1), YELLOW, on=HD); b.paint(poly([(262, 96), (290, 104), (322, 110), (350, 118), (356, 136), (340, 146), (318, 144), (300, 116), (280, 112)], -1), YELLOW, on=["skull", "hood"])
+    for cx, cy, w, h in ((29, 186, 8.5, 46), (63, 168, 12.5, 63), (108, 188, 10.5, 43)):
+        O = [(cx + w * (1 - abs(t) ** 1.7) * s, cy + h * t) for s, T in ((1, np.linspace(-1, 1, 11)), (-1, np.linspace(1, -1, 11)[1:-1])) for t in T]; b.paint(poly(O, 0.05, 1.2), WHITE, on=HD)
+    b.paint(poly([(212, 178), (262, 178), (258, 198), (240, 208), (220, 206)], 0.03), PINK, on=["jaw"])
+    b.paint(poly([(204, 196), (222, 206), (258, 200), (274, 200), (270, 220), (284, 240), (274, 262), (282, 280), (262, 300), (232, 330), (262, 372), (322, 380), (338, 328), (372, 330), (380, 358), (412, 366), (416, 390), (378, 398), (372, 440), (318, 440), (240, 390), (190, 330), (196, 280), (208, 262), (200, 238), (210, 220)], -0.02), TEAL, on=["trunk"])
+    for O in ([(424, 224), (440, 262), (452, 300), (470, 330), (468, 352), (446, 318), (430, 284), (428, 252)], [(396, 238), (406, 242), (404, 264), (412, 282), (420, 264), (424, 270), (412, 300), (398, 280)], [(456, 218), (470, 240), (474, 262), (462, 246)]):
+        b.paint(poly(O, -1, 1.2), ORANGE, on=["trunk"])
+    for n_, cx, y0, w, back in (("hindA", 280, 420, 38, 0), ("hindB", 399, 428, 37, 0), ("foreA", 154, 292, 40, 0), ("foreB", 280, 284, 44, 0)):
+        t0 = y0; fr = {"hindA": 0.07, "hindB": -0.02, "foreA": 0.1, "foreB": 0.14}[n_]; J = [(cx - w * 1.3, y0 + 100), (cx - w * 1.3, y0 + 44), (cx - w * 0.95, y0 + 24), (cx - w * 0.66, y0 + 4), (cx - w * 0.36, y0 + 18), (cx, y0), (cx + w * 0.36, y0 + 18), (cx + w * 0.66, y0 + 6), (cx + w * 0.95, y0 + 26), (cx + w * 1.3, y0 + 46), (cx + w * 1.3, y0 + 100)]; yb = y0 + (72 if "fore" in n_ else 66); b.paint(poly(J, fr), ORANGE, on=[n_])
+        for j, (o, ww, yy) in enumerate(((-0.62, 0.24, 36), (-0.02, 0.3, 26), (0.6, 0.25, 36))):
+            K = [(cx + (o - ww) * w, yb + 8), (cx + (o - ww) * w, y0 + yy + 8), (cx + (o - ww * 0.4) * w, y0 + yy), (cx + (o + ww * 0.4) * w, y0 + yy), (cx + (o + ww) * w, y0 + yy + 8), (cx + (o + ww) * w, yb + 8)]; b.paint(poly(K, fr, 1.2), WHITE, on=[n_])
+        if "fore" in n_:
+            b.paint(lambda P, yb=yb: smoothstep(yb + 4, yb + 8, X(P)[:, 1]), GREENDK, on=[n_])
+    b.paint(lambda P: 0.5 * smoothstep(0.0, -0.13, P @ N), GREENDK, on=["trunk", "skull", "hood"]); b.paint(lambda P: 0.5 * np.exp(-((X(P)[:, 0] - 120) / 34) ** 2 - ((X(P)[:, 1] - 42) / 14) ** 2), GREENLT, on=["hood"])
+    ob = b.build(voxel=0.0072, smooth=4, band=0.004, wband=0.04); C.share(ob, "head", "body", 0.7)
+    for t in ("legR", "legL", "hindL", "hindR"):
+        C.share(ob, t, "body", 0.8)
+    EYE = [(-1.0, 0.0), (-0.4, 0.22), (0.4, 0.2), (1.0, 0.05), (0.7, -0.5), (0.0, -0.8), (-0.7, -0.6)]
+    def look(u, v):
+        c = np.tile(srgb("#F2F2EC"), (len(u), 1)); q = np.hypot((u + 0.05) / 0.36, (v + 0.1) / 0.62); c[q < 1] = srgb(INK); c[np.hypot((u + 0.16) / 0.1, (v - 0.08) / 0.14) < 1] = 1.0; return c
+    L_.eyes(b, k, B, [(at(304, 131, 0.07), N * 0.97 - E * 0.1), (at(304, 131, 0.05), -N * 0.94 - E * 0.3)], (0.034, 0.019), EYE, look, YELLOW, rimwide=1.2, cut=(0.12, 0.5), shut=1.0, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":

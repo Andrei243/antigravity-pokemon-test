@@ -1,182 +1,78 @@
-# Zarude sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Zarude (No. 893) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/zarude.py -- <the export's Zarude.glb> <out.glb>
-#
-# The design, from the references: a black ape of the jungle crouched to spring, the trunk leaning forward; a grey
-# chest and belly with a black mark like a spine and ribs down its middle; a black head with great swept-up pointed
-# tufts for ears, spiky fur on the crown and jagged fur at the cheeks; red eyes with black pupils in white angular
-# rims, a pale grey muzzle standing forward with a dark nose, an open snarl with two white fangs; a shaggy black ruff
-# round the neck; very long arms (one raised in the pictures, carried forward and down here, the claws at knee height)
-# each wound at the forearm with thick lime vines in four coils; huge dark hands with long curved claws and pale
-# palms; a green thorn at each shoulder's back and at each heel; crouched legs, thick thighs level forward over short
-# sloped shins, long dark feet with long toes; a long thin tail curling up behind, run out to +X, a tuft at its tip.
-# Reference ratios (3D picture, the raised arm left out): head with its tufts 0.3 of the height, head width / chest
-# width 0.95, vine coils' width / head width 0.8, hand length / height 0.25.
+# From its two pictures: a black ape crouched to spring. One long arm thrown up with its claws hooked, the other planted
+# flat, both wound in green vine; lean and hollow under the ribs, a mask of white round red eyes, a bared white muzzle, a
+# crest like two torn ears and a tail with a tuft. The pictures face right and are mirrored. On lugia.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, lathe, outward, srgb, inside, unit, polygon, eye_look, args, sibling
+from sculptkit import Kit, ell, tube, hull, torus, smoothstep, unit, outward, srgb, args, sibling
 
-kb = sibling("kubfu")
-hit, sk = kb.hit, kb.sk
-
-BLACK, GREY, MUZZLE, PALM = "#2A2B33", "#6B6D76", "#B4B6BE", "#C9CDD3"
-VINE, VINE_D, THORN = "#7CC43A", "#55A02C", "#6DBB34"
-HANDS, CLAW = "#232838", "#3A3E4E"
-WHITE, RED, MOUTH, FANG = srgb("#F2F2EE"), srgb("#E2381E"), "#3A1E22", "#F4F2EA"
-INK = srgb("#121216")
-
-H = np.array([0.0, -0.13, 0.665])            # the head's middle (its bone is at 0, -0.06, 0.56)
-HR = np.array([0.098, 0.092, 0.098])
+L_ = sibling("latias"); U, C, D, g = L_.U, L_.C, L_.D, L_.g; squash = sibling("hydreigon").squash; blade = sibling("eternatus").blade
+BLACK, BLACKLT, BLACKDK, BLUE, GREY, VINE, VINEDK, VINELT, WHITE, WHITEDK, INK = "#34373C", "#50545A", "#202226", "#243244", "#74777C", "#74BE34", "#48842A", "#98DC50", "#ECECEC", "#B4B6BA", "#121316"
+B = L_.Short(290, 532, 0.0015, 0.96); Q = B.q; MX = lambda X: 580 - X; at = lambda X, Y, d=0.0: B.at(MX(X), Y, d); E, N, UP = -unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def torus(c, d, R, r, seg=36, rseg=14):
-    """A ring (a coil of vine) round axis d: a lathe of a circle of radius r at R from the axis."""
-    prof = [(R + r * math.cos(a), r * math.sin(a)) for a in np.linspace(0, 2 * math.pi, rseg + 1)]
-    return lathe(c, d, prof, seg=seg)
+def lock(b, name, L, R, d, bone, colour=BLACK, shade=BLACKDK, flat=0.6, surface="fur"):
+    P = [at(x, y, e) for (x, y), e in zip(L, d if hasattr(d, "__len__") else [d] * len(L))]; sibling("hydreigon").B = B; V, F = outward(squash(tube(P, [r * Q for r in R], seg=16, per=7), P, flat)); S = np.array(C.spline(P, per=14)); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = V - S[i]; o = o / np.maximum(1e-9, np.linalg.norm(o, axis=1))[:, None]; c = srgb(colour) + (srgb(shade) - srgb(colour)) * smoothstep(0.2, -0.9, o @ unit(*(N * 0.5 + UP * 0.8)))[:, None]; b.add(name, (V, F), None, bone, tint=c, fuse=False, surface=surface)
 
 
-def zarude(src, out_path):
-    k = Kit(src, coat="fur")
-
-    # --- the trunk leaning forward: the chest out over the belly; grey in front with the black spine and ribs ----
-    k.add("chest", ell((0, -0.06, 0.53), (0.12, 0.105, 0.115), rot=(-15, 0, 0)), BLACK, "body")
-    k.add("belly", ell((0, 0.0, 0.405), (0.1, 0.095, 0.105)), BLACK, "body")
-    k.add("hips", ell((0, 0.035, 0.34), (0.105, 0.09, 0.07)), BLACK, "body")
-    def front(P):
-        x, z = np.abs(P[:, 0]), P[:, 2]
-        cut = -0.035 - 0.25 * (z - 0.45)          # the grey front, forward of a line slanting with the lean
-        return (inside(P[:, 1] - cut, 0.003) * inside(x - (0.085 - 0.15 * np.abs(z - 0.5)), 0.003)
-                * inside(z - 0.62, 0.003) * inside(0.33 - z, 0.003))
-    k.paint(front, GREY, on=["chest", "belly"])
-    def spine(P):
-        x, z = np.abs(P[:, 0]), P[:, 2]
-        m = inside(x - 0.009, 0.002) * inside(z - 0.6, 0.003) * inside(0.34 - z, 0.003)
-        for zr in (0.58, 0.53, 0.48, 0.43):
-            m = np.maximum(m, inside(np.abs(z - (zr - 0.45 * x)) - 0.009, 0.002) * inside(x - 0.07, 0.003))
-        return m * (P[:, 1] < -0.02)
-    k.paint(spine, BLACK, on=["chest", "belly"])
-
-    # --- the head: black; a pale grey muzzle standing forward, its nose; the snarl and two fangs ----------------
-    HEAD = ell(H, HR)
-    k.add("head", HEAD, BLACK, "head")
-    k.add("neckfill", ell((0, -0.09, 0.6), (0.085, 0.08, 0.07)), BLACK, "head")
-    MZ = H + (0, -0.085, -0.045)
-    MZS = ell(MZ, (0.05, 0.045, 0.042))
-    k.add("muzzle", MZS, MUZZLE, "head")
-    NC = hit(MZS, MZ + (0, -0.5, 0.022), (0, 1, 0))
-    k.decal(NC, unit(0, -1, 0.3), (0.022, 0.01), "#1A1A20", eps=0.003, rings=8, segs=44,
-            outline=polygon([(-1, 0.3), (-0.6, 0.9), (0.6, 0.9), (1, 0.3), (0.3, -0.9), (-0.3, -0.9)]))
-    MC = hit(MZS, MZ + (0, -0.5, -0.016), (0, 1, 0))
-    k.decal(MC, unit(0, -1, -0.15), (0.034, 0.016), MOUTH, eps=0.003, rings=10, segs=56,
-            outline=polygon([(-1, 0.5), (0, 0.85), (1, 0.5), (0.7, -0.6), (0, -0.9), (-0.7, -0.6)]))
-    for s in (1, -1):
-        p = MC + np.array([0.018 * s, -0.002, 0.012])
-        k.add("fang" + ("R" if s > 0 else "L"), hull([p + (-0.006, 0, 0), p + (0.006, 0, 0), p + (0, 0.008, 0),
-                                                      p + (0.002 * s, -0.004, -0.02)]), FANG, "head", fuse=False)
-
-    # the great pointed tufts swept up and out for ears, the spiky crown, jagged fur at the cheeks
-    kb.spikes(k, H, [((0.075, 0.01, 0.055), (1, 0.15, 0.62), 0.165, 0.062, 0.022),
-                     ((0.088, 0.02, 0.02), (1, 0.3, 0.2), 0.11, 0.045, 0.019),
-                     ((0.065, 0.045, 0.065), (0.75, 0.6, 0.6), 0.1, 0.04, 0.018),
-                     ((0.085, -0.02, -0.04), (0.9, 0.0, -0.4), 0.07, 0.03, 0.015),
-                     ((0.07, -0.05, -0.07), (0.6, -0.2, -0.8), 0.06, 0.026, 0.014)], BLACK, tag="tuft", mirror=True)
-    kb.spikes(k, H, [((0.0, 0.03, 0.093), (0.05, 0.75, 1), 0.065, 0.034, 0.016),
-                     ((0.0, 0.08, 0.06), (0.0, 1, 0.35), 0.065, 0.034, 0.016)], BLACK, tag="crown")
-
-    # --- a shaggy black ruff round the neck and over the shoulders, pointing down and out -----------------------
-    for i, a in enumerate(np.radians(np.linspace(-150, 150, 11))):
-        o = np.array([math.sin(a), math.cos(a), 0.0])
-        root = np.array([0, -0.04, 0.6]) + o * np.array([0.1, 0.085, 0])
-        sk.spike(k, f"ruff{i}", root, o + (0, 0, -0.9 - 0.3 * (i % 2)), 0.07 + 0.02 * (i % 2), 0.032, 0.015, "body",
-                 BLACK, mid=0.3)
-
-    # --- very long arms carried forward and down, vines wound round each forearm, huge clawed hands -------------
-    for s, bone in ((1, "armR"), (-1, "armL")):
-        m = np.array([s, 1, 1.0])
-        S = np.array((0.125, -0.04, 0.545)) * m
-        E = np.array((0.175, -0.11, 0.42)) * m
-        W = np.array((0.15, -0.255, 0.31)) * m
-        k.add("shoulder" + bone[-1], ell(S + np.array([0.01 * s, 0.01, 0]), (0.065, 0.065, 0.065)), BLACK, bone)
-        k.add("upper" + bone[-1], tube([S, (S + E) / 2 + np.array([0.01 * s, 0, 0]), E], [0.05, 0.047, 0.044]),
-              BLACK, bone)
-        k.add("fore" + bone[-1], tube([E, W], [0.044, 0.04]), BLACK, bone)
-        d = unit(*(W - E))
-        for j, t in enumerate(np.linspace(0.3, 0.92, 4)):
-            c = E + (W - E) * t
-            R = 0.05 + 0.006 * math.sin(math.pi * (t - 0.2) / 0.8)
-            k.add(f"vine{bone[-1]}{j}", torus(c, d, R, 0.024), VINE if j % 2 == 0 else VINE_D, bone, fuse=False,
-                  surface="leaf")
-        # a green thorn at the shoulder's back
-        sk.spike(k, f"thorn{bone[-1]}", S + np.array([0.03 * s, 0.05, 0.03]), (0.3 * s, 0.6, 0.75), 0.075, 0.022,
-                 0.013, bone, THORN, surface="leaf")
-        # the huge hand: a dark palm, its pale inside, long fingers curling down, long curved claws
-        hd = unit(0.05 * s, -0.75, -0.65)                 # the hand's way: forward and down
-        P = W + hd * 0.05
-        PS = ell(P, (0.066, 0.056, 0.05))
-        k.add("palm" + bone[-1], PS, HANDS, bone)
-        pn = unit(-0.2 * s, 0.55, -0.8)
-        # its pale inside: paint on the palm alone, on the side turned down and back (the hand hangs forward)
-        k.paint(lambda Q, P=P, pn=pn: inside(np.linalg.norm(Q - P, axis=1) - 0.075, 0.003)
-                * inside(0.025 - (Q - P) @ pn, 0.003), PALM, on=["palm" + bone[-1]])
-        for i, ang in enumerate((-32, -11, 11, 32)):
-            a = math.radians(ang)
-            side = np.array([math.sin(a) * s, 0, 0]) - hd * (1 - math.cos(a)) * 0.6
-            base = P + side * 0.06 + hd * 0.035
-            mid = base + hd * 0.055 + side * 0.02
-            tip = mid + np.array([0, -0.012, -0.05])
-            k.add(f"finger{bone[-1]}{i}", tube([base, mid, tip], [0.021, 0.018, 0.015]), HANDS, bone)
-            cd = unit(*(tip - mid))
-            k.add(f"claw{bone[-1]}{i}", hull([tip + (0.009, 0, 0), tip - (0.009, 0, 0), tip + (0, -0.01, 0.003),
-                                               tip + (0, 0.009, 0.0), tip + cd * 0.05 + (0, 0.018, 0)]),
-                  CLAW, bone, fuse=False, surface="shell")
-
-    # --- crouched legs: thick thighs level forward over short sloped shins, long feet, a thorn at the heel --------
-    for s, bone in ((1, "legR"), (-1, "legL")):
-        m = np.array([s, 1, 1.0])
-        k.add("haunch" + bone[-1], ell(np.array((0.1, 0.04, 0.32)) * m, (0.075, 0.09, 0.085)), BLACK, bone)
-        K = np.array((0.155, -0.08, 0.26)) * m
-        A = np.array((0.15, 0.01, 0.07)) * m
-        k.add("thigh" + bone[-1], tube([np.array((0.1, 0.04, 0.33)) * m, K], [0.068, 0.055]), BLACK, bone)
-        k.add("shin" + bone[-1], tube([K, A], [0.05, 0.04]), BLACK, bone)
-        F = np.array((0.15, -0.045, 0.024)) * m
-        k.add("foot" + bone[-1], ell(F, (0.045, 0.085, 0.026)), HANDS, bone)
-        for i, dx in enumerate((-0.028, -0.009, 0.009, 0.028)):
-            b0 = F + np.array([dx * s, -0.065, 0.0])
-            tip = b0 + np.array([dx * s * 0.4, -0.04, -0.012])
-            k.add(f"toe{bone[-1]}{i}", tube([b0, tip], [0.013, 0.011]), HANDS, bone)
-            k.add(f"toeclaw{bone[-1]}{i}", hull([tip + (0.006, 0, 0.003), tip - (0.006, 0, -0.003),
-                                                  tip + (0, 0, 0.01), tip + (0, -0.03, -0.01)]),
-                  CLAW, bone, fuse=False, surface="shell")
-        sk.spike(k, f"heel{bone[-1]}", A + np.array([0, 0.03, -0.01]), (0.2 * s, 1, 0.5), 0.07, 0.02, 0.012, bone,
-                 THORN, surface="leaf")
-
-    # --- the long thin tail curling up behind, run out to +X, a tuft at its tip ---------------------------------
-    T = [np.array(p) for p in [(0.0, 0.1, 0.33), (0.04, 0.22, 0.22), (0.11, 0.32, 0.15), (0.19, 0.38, 0.18),
-                               (0.22, 0.37, 0.26), (0.19, 0.33, 0.3)]]
-    k.add("tail", tube(T, [0.024, 0.02, 0.018, 0.017, 0.017, 0.016]), BLACK, "tail")
-    for i, d in enumerate([(-0.4, -0.5, 0.5), (0.3, -0.3, 0.8), (-0.6, 0.0, -0.2)]):
-        sk.spike(k, f"tailtuft{i}", T[-1], d, 0.05, 0.022, 0.012, "tail", BLACK, mid=0.3)
-
-    # --- the eyes: red with a black pupil, in white angular rims slanting up to the outer corners --------------
-    OUT = [(-1.0, -0.35), (-0.45, -0.85), (0.5, -0.75), (1.0, 0.05), (0.85, 0.8), (0.1, 0.45), (-0.75, 0.15)]
-    def open_look(u, v):
-        c = np.tile(WHITE, (len(u), 1))
-        c[(u / 0.62) ** 2 + ((v + 0.08) / 0.48) ** 2 < 1] = RED
-        c[((u + 0.05) / 0.2) ** 2 + ((v + 0.08) / 0.32) ** 2 < 1] = INK
-        return c
-    de = unit(0.4, -0.9, 0.08)
-    E = hit(HEAD, H + (0.043, -0.5, 0.018), (0, 1, 0))
-    def lay(state):
-        look = eye_look(state, open_look, WHITE, INK, line=0.2)
-        for s in (1, -1):
-            o = polygon(OUT if s > 0 else [(-a, b) for a, b in OUT])
-            col = look if s > 0 else (lambda u, v, look=look: look(-u, v))
-            k.decal(E * np.array([s, 1, 1]), de * np.array([s, 1, 1]), (0.03, 0.024), col, outline=o,
-                    eps=0.0025, rings=20, segs=56)
-
-    k.build(voxel=0.0068, smooth=4, band=0.004, wband=0.05)
-    k.eye_states(lay)
-    k.export(out_path)
+def zarude(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=BLACK: b.add(n, s, c, bone)
+    # the lean trunk
+    A("trunk", tube([at(318, 262, 0.0), at(294, 300, 0.0), at(276, 348, -0.01), at(268, 392, -0.02), at(270, 420, -0.02)], [54 * Q, 62 * Q, 48 * Q, 43 * Q, 46 * Q], seg=30, per=9)); A("nape", tube([at(312, 262, 0.0), at(344, 256, 0.04)], [46 * Q, 40 * Q], seg=24))
+    # the legs, folded
+    A("legL", tube([at(256, 412, -0.01), at(206, 418, 0.03), at(188, 440, 0.035), at(174, 480, 0.02), at(172, 508, 0.02)], [42 * Q, 39 * Q, 30 * Q, 19 * Q, 17 * Q], seg=24, per=9), "legL"); A("legR", tube([at(288, 412, 0.0), at(336, 420, 0.04), at(344, 440, 0.045), at(316, 470, 0.02), at(300, 494, 0.01)], [40 * Q, 33 * Q, 26 * Q, 18 * Q, 16 * Q], seg=24, per=9), "legR")
+    FEET = (("L", "legL", (172, 512), 0.022, [((140, 518), (106, 521), 0.02), ((156, 522), (136, 530), 0.045), ((178, 522), (168, 531), 0.055), ((202, 514), (228, 511), 0.04)]), ("R", "legR", (304, 500), 0.012, [((284, 506), (266, 512), 0.02), ((316, 508), (322, 520), 0.035), ((332, 506), (350, 514), 0.03), ((336, 500), (362, 505), 0.012)]))
+    for t, bn, p, d, TO in FEET:
+        A("foot" + t, ell(at(*p, d), (22 * Q, 20 * Q, 13 * Q), sub=4), bn, BLUE)
+        for i, (m, e, dd) in enumerate(TO):
+            A(f"toe{t}{i}", tube([at(*p, d), at(*m, dd), at(*e, dd + 0.006)], [12 * Q, 10 * Q, 6 * Q], seg=14, per=6), bn, BLUE)
+    # the arm thrown up
+    A("armL", tube([at(286, 262, -0.02), at(236, 246, -0.03), at(176, 238, -0.03), at(146, 226, -0.02), at(120, 180, 0.0), at(106, 134, 0.01)], [40 * Q, 27 * Q, 22 * Q, 24 * Q, 26 * Q, 25 * Q], seg=22, per=9), "armL"); A("palmL", tube([at(104, 128, 0.012), at(106, 96, 0.016), at(108, 68, 0.016)], [29 * Q, 37 * Q, 33 * Q], seg=24, per=8), "armL", BLUE)
+    for i, L in enumerate(([(84, 74, 0.02), (74, 48, 0.036), (82, 26, 0.056), (96, 22, 0.076)], [(100, 62, 0.02), (98, 36, 0.038), (110, 14, 0.056), (128, 18, 0.076)], [(120, 62, 0.02), (130, 34, 0.036), (150, 20, 0.052), (166, 32, 0.07)], [(134, 72, 0.02), (156, 50, 0.032), (178, 46, 0.048), (184, 64, 0.066)], [(132, 112, 0.024), (160, 120, 0.034), (182, 106, 0.05), (182, 84, 0.064)])):
+        A(f"fingL{i}", tube([at(*p) for p in L], [15 * Q, 12.5 * Q, 10 * Q, 3 * Q], seg=14, per=7), "armL", BLUE)
+    # the arm planted
+    A("armR", tube([at(344, 290, 0.01), at(384, 306, 0.02), at(404, 344, 0.03), at(408, 400, 0.04), at(412, 480, 0.05)], [38 * Q, 32 * Q, 24 * Q, 24 * Q, 21 * Q], seg=22, per=9), "armR"); A("palmR", ell(at(414, 506, 0.054), (32 * Q, 30 * Q, 16 * Q), sub=4), "armR", BLUE)
+    for i, L in enumerate(([(398, 508, 0.056), (364, 508, 0.06), (330, 514, 0.064)], [(404, 514, 0.07), (384, 520, 0.094), (366, 530, 0.11)], [(416, 514, 0.075), (420, 520, 0.106), (420, 531, 0.126)], [(430, 512, 0.066), (460, 516, 0.088), (482, 528, 0.1)], [(434, 506, 0.054), (470, 510, 0.054), (500, 523, 0.056)])):
+        A(f"fingR{i}", tube([at(*p) for p in L], [14 * Q, 11.5 * Q, 4 * Q], seg=14, per=6), "armR", BLUE)
+    # the vine wound round both forearms
+    for t, bn, P, R, n in (("L", "armL", [at(140, 232, -0.014), at(124, 194, -0.004), at(106, 146, 0.01)], (33, 35, 40), 5), ("R", "armR", [at(404, 384, 0.038), at(410, 432, 0.044), at(414, 484, 0.05)], (33, 33, 32), 5)):
+        P = [np.array(p) for p in P]
+        for i in range(n):
+            f = i / (n - 1) * 2; j = min(int(f), 1); u = f - j; c = P[j] + (P[j + 1] - P[j]) * u; r = (R[j] + (R[j + 1] - R[j]) * u) * Q; ax = unit(*(P[j + 1] - P[j])); th = 13 * Q; tilt = unit(*(ax + E * (0.22 if i % 2 else -0.16) + N * 0.12)); V, F = outward(torus(c, tilt, r - th * 0.72, th, seg=36, rseg=14)); o = V - c; m = smoothstep(-0.2, 0.9, (o / np.linalg.norm(o, axis=1)[:, None]) @ unit(*(N * 0.6 + UP * 0.6 - E * 0.3)))[:, None]; b.add(f"vine{t}{i}", (V, F), None, bn, tint=srgb(VINEDK) * (1 - m) + srgb((VINE, "#69B02E")[i % 2]) * m, fuse=False, surface="leaf")
+    for i, (r, tip, d, bn) in enumerate((((112, 140), (106, 104), 0.056, "armL"), ((86, 142), (70, 112), 0.03, "armL"), ((276, 268), (280, 218), 0.036, "body"), ((290, 250), (286, 222), -0.05, "body"))):
+        blade(b, f"thorn{i}", at(*r, d), at(*tip, d), 9 * Q, 7 * Q, E, bn, VINELT if i % 2 == 0 else VINE)
+    # the head
+    A("skull", ell(at(356, 254, 0.066), (46 * Q, 44 * Q, 42 * Q), sub=5), "head"); A("snout", tube([at(368, 268, 0.09), at(378, 278, 0.116), at(382, 284, 0.128)], [27 * Q, 20 * Q, 14 * Q], seg=22, per=8), "head", WHITE); A("jaw", tube([at(358, 288, 0.08), at(374, 298, 0.108)], [23 * Q, 13 * Q], seg=20), "head")
+    for i, (L, R, d) in enumerate((([(338, 232), (312, 200), (294, 166), (277, 132)], [30, 26, 16, 1], (0.05, 0.034, 0.024, 0.018)), ([(328, 236), (300, 220), (276, 208)], [20, 13, 1], (0.04, 0.02, 0.012)), ([(330, 246), (302, 244), (278, 240)], [18, 12, 1], (0.04, 0.018, 0.01)), ([(334, 214), (300, 190), (280, 172)], [17, 12, 1], 0.022), ([(376, 234), (408, 226), (434, 214), (457, 203)], [27, 21, 13, 1], (0.05, 0.034, 0.022, 0.014)), ([(388, 244), (420, 240), (446, 226)], [19, 12, 1], 0.03), ([(390, 254), (416, 256), (438, 248)], [16, 11, 1], 0.034), ([(356, 222), (352, 204), (362, 186)], [20, 13, 1], 0.05))):
+        lock(b, f"crest{i}", L, R, d, "head")
+    for i, (L, R, d) in enumerate((([(338, 282), (330, 306), (322, 330)], [22, 15, 1], (0.07, 0.076, 0.07)), ([(352, 292), (350, 318), (352, 344)], [20, 14, 1], (0.084, 0.09, 0.082)), ([(368, 298), (374, 320), (384, 340)], [18, 12, 1], (0.09, 0.094, 0.086)), ([(384, 290), (396, 308), (410, 322)], [15, 10, 1], (0.076, 0.076, 0.066)), ([(324, 268), (308, 290), (296, 306)], [18, 12, 1], (0.056, 0.062, 0.062)), ([(390, 276), (412, 288), (430, 294)], [14, 9, 1], 0.05))):
+        lock(b, f"beard{i}", L, R, d, "head")
+    for i, (L, R, d, bn) in enumerate((([(252, 238), (238, 214), (228, 190)], [16, 11, 1], -0.024, "body"), ([(270, 230), (260, 208), (252, 188)], [16, 11, 1], -0.03, "body"), ([(402, 320), (424, 320), (438, 308)], [13, 9, 1], 0.026, "armR"), ([(412, 336), (430, 342), (444, 336)], [12, 8, 1], 0.026, "armR"), ([(286, 280), (262, 300), (250, 320)], [18, 12, 1], -0.06, "body"))):
+        lock(b, f"tuft{i}", L, R, d, bn)
+    # the tail
+    A("tail", tube([at(*p) for p in ((246, 416, -0.05), (206, 450, -0.066), (160, 466, -0.066), (118, 464, -0.064), (94, 436, -0.06), (96, 400, -0.058), (116, 374, -0.056))], [r * Q for r in (18, 13, 11, 10.5, 10.5, 10, 10)], seg=18, per=9), "tail")
+    for i, (L, R) in enumerate((([(108, 386), (116, 364), (112, 340)], [13, 12, 1]), ([(112, 382), (130, 362), (142, 350)], [12, 11, 1]), ([(110, 388), (134, 378), (150, 372)], [11, 9, 1]))):
+        lock(b, f"tailtuft{i}", L, R, -0.056, "tail")
+    back = lambda P: B.back(P); X = lambda P: np.stack([MX(back(P)[0][:, 0]), back(P)[0][:, 1]], 1); poly = lambda O, front=0.0, soft=1.4: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    # the hollow breast in grey, with the ribs across it
+    b.paint(poly([(236, 276), (262, 268), (292, 282), (308, 300), (330, 318), (318, 352), (304, 384), (290, 420), (276, 404), (262, 420), (248, 418), (238, 386), (240, 356), (228, 316)]), GREY, on=["trunk"])
+    for R in ([(232, 290), (252, 296), (276, 316), (278, 324), (250, 308), (232, 302)], [(232, 314), (252, 318), (276, 332), (276, 339), (250, 331), (234, 327)], [(238, 340), (256, 340), (276, 346), (274, 353), (256, 351), (240, 353)], [(332, 316), (312, 316), (290, 324), (290, 331), (312, 327), (330, 330)], [(326, 338), (308, 336), (290, 340), (290, 347), (308, 347), (322, 350)], [(280, 300), (286, 300), (287, 372), (281, 372)]):
+        b.paint(poly(R, soft=1.1), BLACK, on=["trunk"])
+    b.paint(poly([(82, 74), (106, 66), (132, 74), (136, 104), (126, 146), (98, 148), (84, 128)], 0.02), WHITE, on=["palmL"]); b.paint(lambda P: 0.5 * smoothstep(0.02, -0.07, P @ N), BLACKDK, on=["trunk", "leg", "arm", "nape"]); b.paint(lambda P: 0.45 * np.exp(-((X(P)[:, 0] - 204) / 14) ** 2 - ((X(P)[:, 1] - 408) / 12) ** 2) * (P @ N > 0), BLACKLT, on=["legL"])
+    # the white mask round the eyes, down into the muzzle
+    b.paint(poly([(318, 222), (346, 226), (368, 246), (378, 252), (384, 244), (402, 240), (412, 246), (402, 266), (392, 282), (376, 274), (362, 274), (338, 264), (324, 246)], 0.03), WHITE, on=["skull", "snout"]); b.paint(lambda P: smoothstep(1.1, 0.9, np.hypot((X(P)[:, 0] - 384) / 7, (X(P)[:, 1] - 270) / 4)) * (P @ N > 0.09), "#54565A", on=["snout"])
+    b.paint(poly([(350, 284), (366, 283), (384, 288), (400, 290), (394, 300), (374, 300), (356, 294)], 0.06, 1.2), "#7A2430", on=["snout", "jaw", "skull"])
+    for i, (x, y, L, d) in enumerate(((358, 284, 10, 0.118), (371, 286, 7, 0.132), (381, 288, 7, 0.137), (391, 289, 10, 0.13), (364, 298, -8, 0.122), (386, 301, -8, 0.128))):
+        blade(b, f"fang{i}", at(x, y, d), at(x, y + L, d + 0.004), 3.6 * Q, 3.2 * Q, E, "head", WHITE)
+    ob = b.build(voxel=0.0054, smooth=4, band=0.004, wband=0.03); C.share(ob, "tail", "body", 0.6)
+    for t in ("armR", "armL", "legR", "legL"):
+        C.share(ob, t, "body", 0.85)
+    EYE = [(1.0, 0.8), (0.0, 0.62), (-1.0, -0.2), (-0.8, -0.65), (0.1, -0.7), (0.8, -0.1)]
+    def look(u, v):
+        c = np.tile(srgb("#E03A2A"), (len(u), 1)); q = np.hypot((u + 0.2) / 0.34, (v + 0.08) / 0.46); c[q < 1] = srgb("#9CC43C"); c[q < 0.55] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(343, 245, 0.07), N * 0.94 - E * 0.3), (at(394, 254, 0.07), N * 0.86 + E * 0.5)], (0.0245, 0.0185), EYE, look, WHITE, rimwide=1.18, cut=(0.12, 0.5), shut=1.0, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
