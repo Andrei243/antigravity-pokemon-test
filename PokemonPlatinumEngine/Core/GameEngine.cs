@@ -460,6 +460,16 @@ public partial class GameEngine
     }
 
     /// <summary>
+    /// A song of the title's from its top, once the one playing has faded: the menu's as the menu opens, the opening's
+    /// as the opening is about to play again, though it may be the one playing.
+    /// </summary>
+    private static void StartTheTitlesSong(MusicRole song)
+    {
+        AudioManager.StopMusic();
+        AudioManager.PlayMusic(song);
+    }
+
+    /// <summary>
     /// The game with no window (plan 16 · T12): the data, the scripts, the options and the slots, and nothing that
     /// needs a screen or a sound card. No model or sprite is asked for up front and <see cref="Draw"/> is never to be
     /// called; <see cref="Update"/> runs the whole game, fed its actions as frames (<see cref="InputManager.Feed"/>).
@@ -1515,6 +1525,7 @@ public partial class GameEngine
         {
             case GameState.Title:
                 flow.TitleScreen.Update(dt);
+                if (flow.TitleScreen.TakeSong() is { } titleSong) StartTheTitlesSong(titleSong);
                 // A save the player asked to delete, and said yes to
                 if (flow.TitleScreen.TakeDeletion() is { } gone) DeleteSlot(gone);
                 switch (flow.TitleScreen.TakeChoice())

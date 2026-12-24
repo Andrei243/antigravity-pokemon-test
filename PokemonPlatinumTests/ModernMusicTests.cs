@@ -104,11 +104,11 @@ public class ModernMusicTests
     }
 
     [Fact]
-    public void TestOnlyTheLaterLegendariesNameASoundInTheirHeader()
+    public void TestOnlyTheLaterLegendariesAndTheTitleNameASoundInTheirHeader()
     {
         // MU0 to MU6 named no sound in a song's header (a region's file names its folder's); MU7's later legendaries,
-        // which live in common/legendary, name the modern sound in their own, and no other song does
-        Assert.All(MusicLibrary.All, s => Assert.Equal(IsLaterLegendary(s.Id) ? SynthSound.Modern : (SynthSound?)null, s.Sound));
+        // which live in common/legendary, name the modern sound in their own, and so do the title's two (2026-12-24); no other song does
+        Assert.All(MusicLibrary.All, s => Assert.Equal(IsLaterLegendary(s.Id) || IsTheTitles(s.Id) ? SynthSound.Modern : (SynthSound?)null, s.Sound));
     }
 
     /// <summary>
@@ -125,6 +125,9 @@ public class ModernMusicTests
         "wo_chien", "chien_pao", "ting_lu", "chi_yu", "koraidon", "miraidon", "okidogi", "munkidori", "fezandipiti", "ogerpon",
         "terapagos", "pecharunt",
     };
+
+    /// <summary>The title's two songs, the opening's and the menu's: the game's own front, no region's, in the modern sound since 2026-12-24.</summary>
+    public static bool IsTheTitles(string id) => id is "common/title" or "common/title_menu";
 
     public static bool IsLaterLegendary(string id) =>
         id.StartsWith("common/legendary/") && LaterLegendaryKeys.Contains(id["common/legendary/".Length..]);

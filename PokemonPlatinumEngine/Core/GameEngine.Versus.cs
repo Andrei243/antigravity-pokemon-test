@@ -72,7 +72,7 @@ public partial class GameEngine
             {
                 LeaveTheLinkBattle();
                 versus = null;
-                AudioManager.PlayMusic(MusicRole.Title);
+                AudioManager.PlayMusic(flow.TitleScreen.Song);
                 flow.BattleRoomScreen.AfterVersus(BuiltTeams.Read(TeamsFile).Teams);
             });
         });

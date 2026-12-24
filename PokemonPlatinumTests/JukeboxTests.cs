@@ -62,6 +62,15 @@ public class JukeboxTests
     }
 
     [Fact]
+    public void TheTitlesTwoSongsAreNeverLockedAndHaveNamesOfTheirOwn()
+    {
+        // Whoever opens the jukebox has come in by the title, so an older save that knows of neither still lists both
+        Assert.Equal(new[] { "common/title", "common/title_menu" }, JukeboxScreen.TitlesSongs());
+        var songs = JukeboxScreen.Songs(new HashSet<string>(JukeboxScreen.TitlesSongs())).Where(e => e.Unlocked).ToList();
+        Assert.Equal(new[] { "Title Opening", "Title Menu" }, songs.Select(e => JukeboxScreen.LabelOf(JukeboxTab.Songs, e)));
+    }
+
+    [Fact]
     public void AFanfareAndASongIdThatIsNoSongAreHandledToo()
     {
         AudioManager.SetHeard(new[] { "no/such/song", MusicLibrary.Ids.First() });

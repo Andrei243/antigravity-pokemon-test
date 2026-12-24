@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using PokemonPlatinumEngine.Audio;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.UI;
@@ -108,6 +109,100 @@ public class TitleScreenTests
             Assert.Equal(TitlePhase.Idle, title.Phase);
             Assert.Equal(TitleChoice.None, title.TakeChoice());
         }
+    }
+
+    [Fact]
+    public void TheOpeningHasItsSongAndTheMenuAnother()
+    {
+        // The game starts the opening's song itself, with the notice; the title asks for nothing until the menu opens
+        var title = new TitleScreen(Save());
+        Assert.Equal(MusicRole.Title, title.Song);
+        title.PressConfirm();
+        Assert.Null(title.TakeSong());
+        title.PressConfirm();
+        Assert.Equal(TitlePhase.Menu, title.Phase);
+        Assert.Equal(MusicRole.TitleMenu, title.TakeSong());
+        Assert.Null(title.TakeSong());
+
+        // Put away, the menu keeps its song, and opened again it plays on from where it was
+        title.PressCancel();
+        Assert.Equal(TitlePhase.Idle, title.Phase);
+        Run(title, 5f);
+        title.PressConfirm();
+        Assert.Null(title.TakeSong());
+        Assert.Equal(MusicRole.TitleMenu, title.Song);
+
+        // Nothing chosen on the menu changes it (the screens it opens leave the title's song playing), nor a notice over it
+        title.Tell(TitleNotice.NoFreeSlot);
+        Assert.Null(title.TakeSong());
+        title.PressConfirm();
+        title.PressConfirm();
+        Assert.Equal(TitlePhase.Leaving, title.Phase);
+        Assert.Null(title.TakeSong());
+        Assert.Equal(MusicRole.TitleMenu, title.Song);
+    }
+
+    [Fact]
+    public void ANoticeBeforeTheMenuHasTheMenusSongFromTheButtonOn()
+    {
+        var title = new TitleScreen(Save(), TitleNotice.NoFreeSlot);
+        title.PressConfirm();
+        title.PressConfirm();
+        Assert.Equal(TitlePhase.Warning, title.Phase);
+        Assert.Equal(MusicRole.TitleMenu, title.TakeSong());
+        title.PressConfirm();
+        Assert.Equal(TitlePhase.Menu, title.Phase);
+        Assert.Null(title.TakeSong());
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void TheOpeningPlayedAgainStartsItsSongAsFarAheadAsTheNoticeIsLong(bool menuOpenedAndPutAway)
+    {
+        // The song's theme arrives with the light on the lettering, counted from the notice, which the replay leaves out
+        var title = new TitleScreen(null);
+        title.PressConfirm();
+        if (menuOpenedAndPutAway)
+        {
+            title.PressConfirm();
+            title.PressCancel();
+            title.TakeSong();
+        }
+        for (int round = 0; round < 2; round++)
+        {
+            float asked = -1f, waited = 0f;
+            for (; title.Phase == TitlePhase.Idle; waited += Step)
+            {
+                title.Advance(Step);
+                if (title.TakeSong() is not { } song) continue;
+                Assert.Equal(MusicRole.Title, song);
+                Assert.True(asked < 0f, "asked for twice");
+                asked = waited;
+            }
+            Assert.Equal(TitlePhase.Journey, title.Phase);
+            Assert.Equal(TitleScreen.NoticeTime, waited - asked - TitleScreen.SongFade, 0.05f);
+            Run(title, TitleScreen.SegmentTime * TitleScreen.Segments.Length + TitleScreen.RevealTime);
+            Assert.Equal(TitlePhase.Idle, title.Phase);
+            Assert.Null(title.TakeSong());
+        }
+
+        // A button after the song has begun again, ahead of the film, opens the menu with the menu's own
+        Run(title, TitleScreen.SongAgainAt + 0.5f);
+        Assert.Equal(MusicRole.Title, title.TakeSong());
+        title.PressConfirm();
+        Assert.Equal(MusicRole.TitleMenu, title.TakeSong());
+    }
+
+    [Fact]
+    public void TheOpeningsThemeArrivesWithTheLight()
+    {
+        // Bar 7 of the song, its loop's start, against the notice, the three shots and the flash of the reveal (Draw's 1.35 s)
+        var song = MusicLibrary.Get("common/title")!;
+        double light = TitleScreen.NoticeTime + TitleScreen.SegmentTime * TitleScreen.Segments.Length + 1.35;
+        Assert.InRange(song.LoopTick * song.SecondsPerTick(night: false) - light, -0.15, 0.15);
+        Assert.Equal("common/title", MusicDirector.Resolve(MusicRole.Title, null, MusicLibrary.Exists));
+        Assert.Equal("common/title_menu", MusicDirector.Resolve(MusicRole.TitleMenu, null, MusicLibrary.Exists));
     }
 
     [Theory]

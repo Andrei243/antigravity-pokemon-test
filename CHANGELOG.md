@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- The title has new music, two songs of it: a full orchestra for the opening, whose theme arrives as the title lights up, and a calm, snowy song for the menu where you pick your save. Both are in the jukebox from the start.
 - You can see your bicycle at last. Riding it, in Sinnoh and in every region with one, you sit in the saddle with your hands on the bars and your feet turning the pedals, bent low in top gear and tipping up off a ramp. Hoenn's Mach Bike and Acro Bike have looks of their own.
 - Paldea's great battles are fought to techno: Team Star's bosses, the Elite Fours of Paldea and Blueberry Academy, Geeta, Nemona at the League, the professor's machine in Area Zero, and Kieran when it matters most. Nemona's first battle and Arven's play the rival's theme. New songs join the jukebox once you've heard them.
 - Eight new shapes of clothing are on sale across the boutiques: hoodies, parkas, short coats, buttoned coats, vests, robes, zip-up jackets and tall boots. Seventy-three new garments, each of which can be dyed.
