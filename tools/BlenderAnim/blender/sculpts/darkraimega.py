@@ -1,167 +1,75 @@
-# Darkrai-Mega sculpted on the skeleton and clips of the game's own export of the form (sculptkit.py), grown from
-# darkrai.py (which builds as it is read, so what is needed is copied here: the line's black, the white of its hair,
-# the almond eye with a pale rim, a dark pupil and a glint):
+# Mega Darkrai sculpted again from nothing, from its two pictures: an orb of night cracked with pale light, one eye burning
+# in a mask of white flame, tatters of shadow streaming from it on every side.
+# Traced in its 3D picture's own pixels, 1120 to the side, each part with a depth toward the viewer.
 #   blender --background --factory-startup --python sculpts/darkraimega.py -- <the export's Darkrai-Mega.glb> <out.glb>
-# From the references (they overrule the game's sculptor, which lays the body along the dark): Darkrai curled into a
-# ball of night. Largest mass first: the black ball itself, crazed with pale cracks; long black tendrils of smoke
-# streaming from it in waves, the longest out to each side, others up, back and down; a star of dark grey spikes
-# spread over the ball's front round the face (the base's red collar gone grey and flat); a small black head in the
-# star's middle with ONE magenta eye; a white plume standing up from the crown in a wavering flame, thin at its tip,
-# and two white locks falling down beside the face.
-# Reference ratios (3D picture): the plume above the ball / the ball's height 0.95; the width over the tendrils / the
-# ball's width 3.4 (held to 2.8 here, so that the game's cell keeps the ball large); the star's span / the ball's
-# width 0.75; the eye / the ball's width 0.09.
-# The export's joints: body (0, 0, 0.14), head (0, -0.06, 0.21), trails (+-0.06, -0.03..0.03, 0.16..0.11).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, hull, outward, srgb, unit, eye_look, polygon, inside, args)
+from sculptkit import Kit, ell, tube, hull, lathe, slab, ring_band, smoothstep, unit, outward, srgb, args, sibling
 
-src, out = args()
-k = Kit(src, coat="fur")
-
-BLACK, SMOKE, STAR, WHITE = "#2A2A32", "#26262E", "#7A7888", "#ECEDF1"
-CRACK = "#D4BCD2"
-PINK, PALE, PUPIL, GLINT = "#E23CC8", "#F6C2EE", "#2A0C2A", "#FFF2FC"
-
-BC, BR = np.array([0.0, 0.015, 0.2]), np.array([0.148, 0.142, 0.142])
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, GREY, WHITE, GLOW, LINE, INK = "#2B2B30", "#60607A", "#F4F4F8", "#E040F0", "#F0D8E4", "#17131A"
+B = L_.Short(330, 470, 0.00205, 0.70); Q = B.q / 2; at = lambda x, y, d=0.0: B.at(x / 2, y / 2, d); E = unit(*B.E); DX = np.array(B.E) * Q; N = B.N; UP = np.array([0, 0, 1.0]); KX = float(np.linalg.norm(DX))
 
 
-def on_ball(d):
-    u = unit(*d)
-    p = BC + BR * u
-    n = u / BR; n /= np.linalg.norm(n)
-    return p, n
+def darkraimega(src, out_):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); SH = {}; X = lambda P: B.back(P)[0] * 2.0
+    def A(n, s, bone="body", c=MAIN): SH[n] = s; b.add(n, outward(s), c, bone)                                     # fused
+    def J(n, s, bone, c, m="skin"): SH[n] = s; b.add(n, outward(s), c, bone, fuse=False, surface=m)                  # loose
+    T = lambda L, R, sg=26: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); LIM = lambda n, L, R, bone="body", c=MAIN, sg=26: A(n, T(L, R, sg), bone, c); SP = lambda n, L, R, bone="body", c=MAIN, m="shell", sg=18: J(n, T(L, R, sg), bone, c, m)
+    def egg(x, y, d, rx, ry, rz, a=0, sub=5):                 # an ellipsoid in the picture's plane, turned by a degrees
+        V, F = ell((0, 0, 0), (1, 1, 1), sub=sub); a = math.radians(a); V = np.array(V); u, w, v = V[:, 0] * rx, V[:, 1] * rz * Q, V[:, 2] * ry; return np.array(at(x, y, d)) + np.outer(u * math.cos(a) + v * math.sin(a), DX) + np.outer(w, N) + np.outer(v * math.cos(a) - u * math.sin(a), UP * Q), F
+    EL = lambda n, x, y, d, rx, ry, rz, bone="body", c=MAIN, a=0, sub=5: A(n, egg(x, y, d, rx, ry, rz, a, sub), bone, c); EJ = lambda n, x, y, d, rx, ry, rz, bone, c, m="skin", a=0, sub=4: J(n, egg(x, y, d, rx, ry, rz, a, sub), bone, c, m)
+    H_ = lambda n, P, bone="body", c=MAIN, m=3, s="shell": J(n, hull([np.array(at(*p)) for p in P], merge=m), bone, c, s); RK = lambda n, x, y, d, rx, ry, rz, bone, c, m=14, s="shell": J(n, hull(list(egg(x, y, d, rx, ry, rz, 11, 1)[0]), merge=m), bone, c, s)
+    def tris(names):                                           # the triangles of parts, in pixels with their depth
+        R = []
+        for n in names:
+            V, F = SH[n]; V = np.array(V); p = np.column_stack([X(V), V @ N]); R += [p[[f[0], f[i], f[i + 1]]] for f in F for i in range(1, len(f) - 1)]
+        return np.array(R)
+    def over(W, P, miss):                                      # how far toward the viewer the parts reach at each point
+        a, e, f = W[:, 0], W[:, 1] - W[:, 0], W[:, 2] - W[:, 0]; den = e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]; den = np.where(abs(den) < 1e-9, 1e-9, den); R = []
+        for p in P:
+            q = p - a[:, :2]; s = (q[:, 0] * f[:, 1] - q[:, 1] * f[:, 0]) / den; t = (e[:, 0] * q[:, 1] - e[:, 1] * q[:, 0]) / den; ok = (s >= -1e-3) & (t >= -1e-3) & (s + t <= 1.001); R.append((a[:, 2] + s * e[:, 2] + t * f[:, 2])[ok].max() if ok.any() else np.nan)
+        R = np.array(R); return np.where(np.isnan(R), np.nanmin(R) if (~np.isnan(R)).any() else miss, R)
+    def mark(n, O, on, bone, c, lift=0.006, m="skin", rings=0, step=14.0, cut=2):   # a crisp mark laid on parts, from any outline that doesn't cross itself
+        from mathutils.geometry import tessellate_polygon
+        O = np.array(O, float); o = []; [o.extend(p + (q - p) * t for t in np.linspace(0, 1, max(1, int(np.linalg.norm(q - p) / (step * 2.4))) + 1)[:-1]) for p, q in zip(O, np.roll(O, -1, 0))]; P = [tuple(p) for p in o]; W = [list(t) for t in tessellate_polygon([[(x, y, 0.0) for x, y in P]])]
+        area = lambda t: (P[t[1]][0] - P[t[0]][0]) * (P[t[2]][1] - P[t[0]][1]) - (P[t[2]][0] - P[t[0]][0]) * (P[t[1]][1] - P[t[0]][1]); W = [t if area(t) > 0 else t[::-1] for t in W if abs(area(t)) > 1e-6]
+        for _ in range(cut):
+            M = {}; R = []
+            def half(i, j):
+                e = (min(i, j), max(i, j))
+                if e not in M: M[e] = len(P); P.append(tuple((np.array(P[i]) + np.array(P[j])) / 2))
+                return M[e]
+            for a, e, f in W: x, y, z = half(a, e), half(e, f), half(f, a); R += [[a, x, z], [x, e, y], [z, y, f], [x, y, z]]
+            W = R
+        z = over(tris(on), np.array(P), 0.0); K = len(P); edge = {}
+        for t in W:
+            for a, e in zip(t, t[1:] + t[:1]): edge[(a, e)] = 1
+        rim = [(a, e) for a, e in edge if (e, a) not in edge]; V = np.array([at(x, y, d + lift) for (x, y), d in zip(P, z)] + [at(x, y, d - 0.012) for (x, y), d in zip(P, z)])
+        J(n, (V, W + [[K + i for i in t[::-1]] for t in W] + [f for a, e in rim for f in ([e, a, K + a], [e, K + a, K + e])]), bone, c, m)
+    oval = lambda x, y, rx, ry, a=0, n=20: [(x + rx * math.cos(t) * math.cos(math.radians(a)) - ry * math.sin(t) * math.sin(math.radians(a)), y + rx * math.cos(t) * math.sin(math.radians(a)) + ry * math.sin(t) * math.cos(math.radians(a))) for t in np.linspace(0, 2 * math.pi, n + 1)[:-1]]
+    ribbon = lambda L, w: [(x + w * nx, y + w * ny) for (x, y), (nx, ny) in zip(L, nrm(L))] + [(x - w * nx, y - w * ny) for (x, y), (nx, ny) in list(zip(L, nrm(L)))[::-1]]
+    def nrm(L): P = np.array(L, float); t = np.gradient(P, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9; return np.column_stack([-t[:, 1], t[:, 0]])
+    sheet = lambda n, P, d, th, c, bone="body", m="skin": J(n, slab([((x - P[0][0]) * KX, (P[0][1] - y) * Q) for x, y in P], np.array(at(P[0][0], P[0][1], d)), unit(*DX), UP, th), bone, c, m)
+    def drum(n, x, y, d, o, rs, bone, m="metal", sg=28, cap=6):  # rings one on another, facing o: (radius, colour)
+        o = unit(*o); c_ = np.array(at(x, y, d)); [J(f"{n}{i}", lathe(c_ + o * i * 4 * Q, o, [(0, -14 * Q), (r * Q, -14 * Q), (r * Q, 2 * Q), (r * 0.86 * Q, cap * Q), (0, cap * Q)], seg=sg), bone, col, m) for i, (r, col) in enumerate(rs)]
+    band = lambda n, x, y, d, o, r, w, bone, c, m="skin", sg=30: J(n, lathe(np.array(at(x, y, d)), unit(*o), [(0, -w * Q), (r * 0.98 * Q, -w * Q), (r * Q, 0), (r * 0.96 * Q, w * Q), (0, w * Q)], seg=sg), bone, c, m)
+    P2 = lambda O, soft=2.4: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O))); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); shade = lambda on, c, f=0.45, z0=0.03, z1=-0.10: b.paint(lambda P: f * smoothstep(z0, z1, P @ N), c, on=on)
+    def face(places, half, out, look, lid, lids=None, **kw): b.build(voxel=0.0070, smooth=4, band=0.003, wband=0.034); L_.eyes(b, k, B, [(at(x, y, d), n) for x, y, d, n in places], half, out, look, lid, **{**dict(rimwide=1.18, cut=(0.12, 0.35), shut=1.0, lw=0.26), **kw}); k.export(out_)
+    def iris(white, col, pupil=INK, cx=0.0, cy=0.0, r=(0.46, 0.66), p=(0.18, 0.44)):
+        def look(u_, v): c = np.tile(srgb(white), (len(u_), 1)); c[np.hypot((u_ - cx) / r[0], (v - cy) / r[1]) < 1] = srgb(col); c[np.hypot((u_ - cx) / p[0], (v - cy) / p[1]) < 1] = srgb(pupil); return c
+        return look
+    EL("orb", 692, 652, 0.0, 168, 146, 152); on = ["orb"]
+    mark("collar", [(568, 650), (680, 610), (650, 553), (730, 572), (762, 542), (800, 546), (826, 600), (862, 650), (818, 676), (832, 738), (782, 716), (668, 742), (694, 684)], on, "body", GREY, 0.008, cut=3)
+    [mark(f"crack{i}", ribbon(L, 4.2), on, "body", LINE, 0.010, m="glow") for i, L in enumerate(([(568, 572), (606, 572), (640, 592), (672, 600)], [(638, 517), (672, 522), (706, 548)], [(578, 722), (622, 726), (648, 696), (676, 692)], [(646, 778), (692, 768), (712, 748)], [(830, 578), (816, 604)], [(816, 690), (828, 728)], [(774, 748), (784, 772)]))]
+    # the mask of white flame
+    SP("flame", [(770, 572, 0.150), (776, 530, 0.134), (770, 470, 0.110), (788, 420, 0.100), (770, 320, 0.090), (771, 222, 0.086)], [46, 42, 28, 27, 14, 1.2], "head", WHITE, "glow"); SP("drL", [(732, 590, 0.160), (730, 660, 0.166), (742, 700, 0.160), (737, 737, 0.156)], [26, 17, 14, 1.4], "head", WHITE, "glow"); SP("drR", [(812, 590, 0.136), (812, 660, 0.136), (814, 700, 0.132), (820, 742, 0.126)], [24, 14, 12, 1.4], "head", WHITE, "glow")
+    # tatters of shadow
+    for i, (L, R, bn) in enumerate((([(600, 640, -0.030), (500, 600, -0.030), (400, 636, -0.030), (322, 578, -0.030), (240, 616, -0.030), (110, 658, -0.030), (28, 624, -0.030)], [74, 54, 38, 40, 28, 20, 1.2], "trailL0"), ([(590, 700, -0.020), (480, 700, -0.010), (380, 692, -0.010)], [54, 32, 1.2], "trailL1"), ([(596, 730, 0.010), (510, 744, 0.020), (412, 762, 0.020)], [48, 28, 1.2], "trailL1"), ([(620, 750, 0.0), (560, 776, 0.0), (508, 803, 0.0)], [40, 22, 1.2], "trailL2"), ([(820, 650, -0.030), (900, 650, -0.040), (970, 664, -0.040), (1022, 712, -0.040), (1066, 676, -0.040), (1092, 640, -0.040)], [60, 46, 30, 19, 12, 1.2], "trailR0"), ([(690, 770, 0.020), (706, 836, 0.030), (668, 896, 0.030), (640, 872, 0.030), (598, 866, 0.030)], [36, 32, 21, 12, 1.2], "trailR1"), ([(710, 530, -0.030), (670, 460, -0.040), (612, 440, -0.040), (584, 396, -0.040), (592, 356, -0.040)], [46, 36, 19, 10, 1.2], "trailR2"), ([(640, 560, -0.030), (572, 498, -0.030), (546, 452, -0.030), (494, 460, -0.030), (454, 436, -0.030)], [44, 29, 21, 11, 1.2], "trailL0"), ([(750, 530, -0.040), (736, 470, -0.050), (690, 426, -0.050)], [28, 17, 1.2], "trailR2"), ([(600, 590, -0.020), (520, 560, -0.020), (474, 526, -0.020), (436, 520, -0.020)], [40, 26, 18, 1.2], "trailL1"))): SP(f"tat{i}", L, [q * 1.12 for q in R], bn, MAIN, "fur", 18)
+    SP("wisp", [(470, 730, -0.030), (400, 742, -0.040), (350, 718, -0.040), (300, 710, -0.040)], [26, 23, 17, 1.2], "trailL2", GREY)
+    EYE = [(-1.0, 0.1), (-0.4, 0.85), (0.5, 0.8), (1.0, -0.1), (0.4, -0.85), (-0.5, -0.8)]; face([(772, 654, 0.140, N * 0.99)], (0.026, 0.026), EYE, iris("#1A1020", GLOW, "#7A1890", 0, 0, (0.70, 0.74), (0.26, 0.34)), GREY, lw=0.34, lift=0.016)
 
 
-# --- the ball, and the small head at its front --------------------------------------------------------------------
-k.add("ball", ell(BC, BR), BLACK, "body")
-HC = np.array([0.0, -0.11, 0.245])
-k.add("head", ell(HC, (0.064, 0.05, 0.068)), BLACK, "head")
-
-
-# The cracks: pale zigzag lines over the ball, each a short path on its surface
-CRACKS = [[(0.3, -0.5, 0.8), (0.55, -0.2, 0.8), (0.7, 0.05, 0.7), (0.85, 0.2, 0.45)],
-          [(-0.35, -0.45, 0.82), (-0.6, -0.25, 0.75), (-0.75, 0.0, 0.6)],
-          [(0.2, 0.5, 0.85), (0.0, 0.7, 0.7), (0.15, 0.9, 0.4), (0.0, 1.0, 0.05)],
-          [(0.95, -0.2, 0.0), (0.9, 0.2, -0.25), (0.75, 0.5, -0.35)],
-          [(-0.95, -0.15, 0.1), (-0.85, 0.3, -0.2), (-0.6, 0.65, -0.35)],
-          [(-0.3, 0.6, 0.75), (-0.5, 0.75, 0.4), (-0.4, 0.9, 0.1)],
-          [(0.6, -0.75, -0.2), (0.75, -0.55, -0.45)],
-          [(-0.55, -0.75, -0.25), (-0.72, -0.5, -0.45)]]
-SEGS = []
-for path in CRACKS:
-    pts = [on_ball(d)[0] for d in path]
-    SEGS += list(zip(pts[:-1], pts[1:]))
-
-
-def cracks(P):
-    best = np.full(len(P), 9.0)
-    for a, b in SEGS:
-        ab = b - a
-        t = np.clip(((P - a) @ ab) / (ab @ ab), 0, 1)
-        best = np.minimum(best, np.linalg.norm(P - (a + np.outer(t, ab)), axis=1))
-    return inside(best - 0.0055, 0.002)
-
-
-k.paint(cracks, CRACK, on=["ball"])
-
-# --- the star: dark grey spikes spread over the ball's front round the face ----------------------------------------
-STAR_POINTS = [(90, 0.13), (35, 0.11), (145, 0.11), (0, 0.14), (180, 0.14), (-30, 0.12), (-150, 0.12),
-               (-65, 0.13), (-115, 0.13)]
-FN = unit(0, -1, 0.32)                                      # the face's middle on the ball
-FX, FZ = np.array([1.0, 0, 0]), unit(0, 0.32, 1)
-for i, (ang, ln) in enumerate(STAR_POINTS):
-    a = math.radians(ang)
-    d = FX * math.cos(a) + FZ * math.sin(a)
-    side = np.cross(FN, d)
-
-    def onb(off):
-        q = FN + off
-        p, n = on_ball(q)
-        return p, n
-    r0, n0 = onb(d * 0.32)
-    rl, nl = onb(d * 0.3 + side * 0.26)
-    rr, nr = onb(d * 0.3 - side * 0.26)
-    tp, nt = onb(d * (0.32 + (ln + 0.025) / 0.14))
-    k.add(f"star{i}", hull([rl + nl * 0.018, rr + nr * 0.018, rl - nl * 0.02, rr - nr * 0.02,
-                            r0 + n0 * 0.022, tp + nt * 0.006, tp - nt * 0.006]), STAR, "body", fuse=False,
-          surface="fur")
-
-
-# --- the tendrils: black ribbons of smoke waving out from the ball -------------------------------------------------
-def tendril(name, root, d, length, wave, amp, r0, bone, n=9, phase=0.0, turn=0.0, barbs=()):
-    """A flat ribbon from root along d, waving along `wave` (its broad face holds d and wave), tapering to a point."""
-    d, wave = unit(*d), unit(*wave)
-    wave = wave - d * (wave @ d); wave /= np.linalg.norm(wave)
-    t = np.linspace(0, 1, n)
-    pts = [np.array(root) + d * length * s + wave * amp * math.sin(2.6 * math.pi * s + phase) * min(1, s * 3)
-           + np.array((0, 0, turn)) * s * s for s in t]
-    radii = [r0 * (1 - 0.8 * s ** 1.2) for s in t]
-    flat = np.cross(d, wave)
-    k.add(name, outward(blade(pts, radii, flat, 0.26)), SMOKE, bone, fuse=False, surface="fur")
-    # sharp barbs off the ribbon's edges, the smoke torn into points
-    for j, sj in enumerate(barbs):
-        q = int(sj * (n - 1))
-        p = pts[q]
-        e = wave * (1 if j % 2 == 0 else -1)
-        w = radii[q]
-        k.add(f"{name}barb{j}", hull([p + d * w * 0.8 + flat * 0.01, p - d * w * 0.8 + flat * 0.01,
-                                      p + d * w * 0.8 - flat * 0.01, p - d * w * 0.8 - flat * 0.01,
-                                      p + e * (w + 0.035) + d * 0.025]), SMOKE, bone, fuse=False, surface="fur")
-
-
-for s, side in ((1, "R"), (-1, "L")):
-    tendril(f"side{side}", (0.1 * s, 0.075, 0.2), (s, 0.12, 0.12), 0.3, (0, 0, 1), 0.03, 0.062, f"trail{side}1",
-            barbs=(0.3, 0.5, 0.7))
-    tendril(f"up{side}", (0.06 * s, 0.085, 0.28), (0.5 * s, 0.3, 0.85), 0.21, (s, 0, -0.5), 0.02, 0.048,
-            f"trail{side}0", phase=1.0, barbs=(0.45,))
-    tendril(f"low{side}", (0.09 * s, 0.09, 0.13), (0.75 * s, 0.4, -0.45), 0.2, (0, 0, 1), 0.022, 0.052,
-            f"trail{side}2", phase=2.0, barbs=(0.4,))
-    tendril(f"under{side}", (0.05 * s, 0.02, 0.08), (0.45 * s, -0.2, -0.55), 0.11, (s, 0, 0.4), 0.014, 0.04,
-            f"trail{side}2", phase=0.5)
-tendril("back", (0.0, 0.11, 0.22), (0.15, 1, 0.25), 0.22, (0, 0, 1), 0.025, 0.056, "body", phase=0.6, barbs=(0.4, 0.65))
-tendril("crown", (-0.02, 0.06, 0.3), (-0.3, 0.55, 0.8), 0.18, (1, 0, 0), 0.02, 0.046, "body", phase=1.7)
-# Broad roots: dark puffs where the side tendrils leave the ball
-for s in (1, -1):
-    k.add(f"root{'R' if s > 0 else 'L'}", ell((0.11 * s, 0.07, 0.19), (0.05, 0.06, 0.06)), BLACK,
-          f"trail{'R' if s > 0 else 'L'}1")
-
-# --- the plume: a white wavering flame up from the crown, and two locks falling beside the face --------------------
-PLUME = [(0.0, -0.085, 0.3), (0.01, -0.085, 0.35), (-0.012, -0.08, 0.4), (0.012, -0.075, 0.45),
-         (-0.006, -0.07, 0.5), (0.01, -0.065, 0.54)]
-k.add("plume", blade(PLUME, [0.05, 0.044, 0.036, 0.028, 0.02, 0.013], (0, 1, 0), 0.62), WHITE, "head",
-      surface="hair")
-k.add("plumebase", ell((0.0, -0.1, 0.3), (0.06, 0.045, 0.032)), WHITE, "head", surface="hair")
-for s, side in ((1, "R"), (-1, "L")):
-    k.add(f"lock{side}", tube([(0.03 * s, -0.13, 0.305), (0.056 * s, -0.152, 0.265), (0.062 * s, -0.155, 0.215),
-                               (0.054 * s, -0.146, 0.17)], [0.024, 0.022, 0.019, 0.014]), WHITE, "head",
-          surface="hair")
-
-k.build(voxel=0.0055, smooth=3, band=0.004)
-
-# --- the eye: one magenta almond in the face's middle, a pale rim, a dark pupil and a glint ------------------------
-EC = np.array([0.004, -0.16, 0.245])
-EN = unit(0.04, -1, 0.05)
-ALMOND = polygon([(1.0, 0.1), (0.62, 0.62), (0.05, 0.86), (-0.55, 0.66), (-1.0, 0.05), (-0.6, -0.58),
-                  (0.0, -0.82), (0.6, -0.6)])
-C_, P_, D_, G_ = srgb(PINK), srgb(PALE), srgb(PUPIL), srgb(GLINT)
-LID, INK = srgb(BLACK), srgb("#C88AC0")
-
-
-def open_eye(u, v):
-    r = np.sqrt(u * u + v * v)
-    c = np.tile(C_, (len(u), 1))
-    c[r > 0.8] = P_
-    c[(u * 1.6) ** 2 + (v * 1.1) ** 2 < 0.42 ** 2] = D_
-    c[(u + 0.18) ** 2 + (v - 0.28) ** 2 < 0.16 ** 2] = G_
-    return c
-
-
-def eyes(state):
-    k.decal(EC, EN, (0.03, 0.026), eye_look(state, open_eye, LID, INK, line=0.17), eps=0.004,
-            outline=ALMOND, rings=20, segs=56)
-
-
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    darkraimega(*args())
