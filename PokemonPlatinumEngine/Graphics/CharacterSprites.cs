@@ -395,7 +395,7 @@ internal static class CharacterSprites
 
         // The sprite's bottom row is a little below the feet (the frame leaves a margin under the shoes)
         bool cycles = rig.Kind == RigKind.Humanoid && Cycles(pose);
-        if (cycles) feet = OnItsFoot(feet, CycleMargin, vs, pass == CharacterPass.Depth || mirrored);
+        if (cycles) feet = OnItsFoot(feet, CycleMargin, vs, pass == CharacterPass.Depth || mirrored || FacingIndex(yaw) is 1 or 3);
         var at = new Vector3(WorldRenderer.SnapToTexel(feet.X), feet.Y, WorldRenderer.SnapToTexel(feet.Z));
         var m = Matrix4x4.CreateScale(FrameW, FrameH * vs, 1f) * Matrix4x4.CreateTranslation(at + new Vector3(0, cycles ? 0f : -0.05f * vs, 0.02f));
         Raylib.DrawMesh(quad, pass == CharacterPass.Depth ? baked.Depth : baked.Color, Matrix4x4.Transpose(m));

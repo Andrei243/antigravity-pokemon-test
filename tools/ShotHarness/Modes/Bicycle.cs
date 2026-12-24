@@ -19,7 +19,7 @@ partial class Harness
     //   bk10 to bk19  Twinleaf Town, stood and ridden the four ways, in low gear and in top gear, each close up too
     //   bk20 to bk29  Route 206: the deck of the Cycling Road, its north gate ridden through, the ground under it, a
     //                 ramp jumped, a puddle, tall grass
-    //   bk30 to bk35  Hoenn: the Mach Bike and the Acro Bike, on Route 110 and along a rail
+    //   bk30 to bk35  Hoenn: the Mach Bike and the Acro Bike, on Route 117 and on a rail of Route 119
     //   bk40 to bk49  Kalos, the grown rider stood and ridden the four ways and in top gear; bk50 on, Alola
     //
     // It prints how the player travels at each shot and whether the look comes from a file.
@@ -104,6 +104,12 @@ partial class Harness
             {
                 On("Sinnoh", 116, 888, ways[i], fast: i % 2 == 1);
                 Ride($"bk1{i + 4}_ridden_{ways[i]}", ways[i], 12, shots: 3);
+            }
+            var sinnoh = MapDatabase.Get("Sinnoh");
+            if (Find(sinnoh, "route_201", (x, y) => sinnoh.GetGroundTile(x, y) == TileType.TallGrass && sinnoh.GetGroundTile(x, y + 1) == TileType.TallGrass && sinnoh.IsWalkable(x, y)) is { } grass)
+            {
+                On("Sinnoh", grass.X, grass.Y, Direction.Right);
+                Both("bk19_tall_grass");
             }
             engine.Settings.TimeOfDay = TimeOfDay.Night;
             engine.ApplySettings(window: false);
@@ -198,7 +204,7 @@ partial class Harness
 
         if (Part("hoenn"))
         {
-            var (map, x, y) = AreaSpot("route_110");
+            var (map, x, y) = AreaSpot("route_117");
             foreach (var who in map.Everyone.Where(n => n.IsTrainer)) who.HasBattled = true;
             On(map.Name, x, y, Direction.Left, BikeKind.Mach);
             Both("bk30_mach_stood");
@@ -208,8 +214,12 @@ partial class Harness
             Ride("bk33_acro_ridden", Direction.Right, 8, shots: 2);
             On(map.Name, x, y, Direction.Down, BikeKind.Acro);
             Both("bk34_acro_down");
-            Jump("bk35_before_a_rail", "bk36_rail", new[] { map }.Concat(MapDatabase.MapNames.Select(MapDatabase.Get).Where(m => m != map)),
-                (m, rx, ry) => m.BehaviourAt(rx, ry) == TileBehavior.RailEastWest && m.IsWalkable(rx - 1, ry) && m.IsWalkable(rx - 2, ry), BikeKind.Acro);
+            if (Find(map, "route_119", (rx, ry) => map.BehaviourAt(rx, ry) == TileBehavior.RailEastWest && map.BehaviourAt(rx + 1, ry) == TileBehavior.RailEastWest) is { } rail)
+            {
+                On(map.Name, rail.X, rail.Y, Direction.Right, BikeKind.Acro);
+                Both("bk35_on_a_rail");
+            }
+            else Console.WriteLine("  !! no rail on Route 119");
         }
 
         void Grown(string prefix, string region, string key)
