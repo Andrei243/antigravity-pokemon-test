@@ -1,290 +1,145 @@
-# Roserade sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Roserade (No. 407) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/roserade.py -- <the export's Roserade.glb> <out.glb>
-#
-# Grown from Roselia's script: the same greens and pale limbs, the same way of painting a hood and laying a mouth.
-# From the references: a compact, almost chibi figure. A big green head (with its bloom about two fifths of the whole
-# height, the face as wide as the hips) under a great white bloom of hair, one smooth mass set like a cap over the top
-# of the head and swept back, a few short points off its top on the -X side and a swept lock at each side, the larger
-# out to +X; a dark green mask across sly eyes (a yellow eye under a dark lid line, a red iris), a small smirk. A short
-# pear of a torso: a yellow ring at the neck, a darker green vest ending in a V on the chest, pale belly, round pale
-# hips; short legs, thick at the hip and tapering to yellow points. Short thin pale arms with a jagged leaf cuff at
-# each wrist, each holding a bouquet of three big round roses about as big as the face: red in the hand on -X, raised
-# by the cheek, blue on +X, low by the hip. A dark green leaf of a cape behind, from the collar to about the knees,
-# wider than the hips and ending in a toothed point.
+# From its two pictures: a masked dandy that is a rose. A white bloom of hair, wider than its face, that swells over the
+# brow into a point thrown forward to its right, two more off the crown and two loose petals behind to its left; a green
+# mask over half-shut eyes, yellow lids over white and red, a pale chin with half a smile, and a green leaf of a collar
+# swept up behind each cheek; a yellow ring at the throat, a green vest that comes to a point on pale hips, short pale
+# legs to yellow toes; the right hand up beside the face with three red roses in a cup of leaf, the left low with three
+# blue ones, a sign in a ring on each; and a cape of leaf that sweeps out behind to its left and ends in teeth.
+# roserade(src, out, cape=1.0): the female's cape is longer (roseradef.py).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, leaf, sheet, srgb, inside, smoothstep, tri, unit, eye_look, polygon, args, outward
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, blade, torus, tri, inside, smoothstep, unit, srgb, spline, axes, outward, args, sibling
 
-src, out = args()
-k = Kit(src, coat="leaf")
+gd = sibling("gardevoir"); g = gd.g; ramp = gd.ramp; cloth = gd.cloth; eyes5 = gd.eyes5; ease = sibling("aurelias").ease
+GREEN, GREENLT, GREENDK = "#349638", "#4BAE4A", "#22702E"
+PALE, PALEDK, CHIN = "#A4CF88", "#7FAE6A", "#93BD8E"
+WHITE, WHITEDK, YELLOW, YELLOWDK, INK = "#CDD5DC", "#A3B0BD", "#E3BE3E", "#B8922C", "#17221A"
+REDS, BLUES = ("#DA4458", "#B02E45", "#7C1E33"), ("#2F7FD0", "#1F62AE", "#123F78")
 
-GREEN, PALE, CAPE, MASK = "#47B046", "#C6E59C", "#24703A", "#1C4824"
-WHITE, YELLOW, INKH = "#F6F6F0", "#F0D24A", "#24301C"
-H = np.array([0.0, -0.01, 0.71])         # the head's centre
-HEADR = np.array([0.14, 0.125, 0.115])
-E_ = 0.0055                              # a crisp paint's edge, under a voxel or so
-
-
-def torus(c, R, r, n=48, m=14):
-    """A ring about the upright axis."""
-    a = np.linspace(0, 2 * math.pi, n, endpoint=False)
-    b = np.linspace(0, 2 * math.pi, m, endpoint=False)
-    A, Bb = np.meshgrid(a, b, indexing="ij")
-    V = np.stack([(R + r * np.cos(Bb)) * np.cos(A), (R + r * np.cos(Bb)) * np.sin(A), r * np.sin(Bb)], -1)
-    V = V.reshape(-1, 3) + np.array(c)
-    F = []
-    for i in range(n):
-        for j in range(m):
-            F.append([i * m + j, ((i + 1) % n) * m + j, ((i + 1) % n) * m + (j + 1) % m, i * m + (j + 1) % m])
-    return V, F
+HC = np.array([0, -0.012, 0.628])
 
 
-# --- legs and body: short legs, thick at the hip, under a short pear of a torso -------------------------------
-k.add("leg", tube([(0.055, 0.0, 0.3), (0.054, -0.006, 0.21), (0.046, -0.014, 0.13), (0.038, -0.02, 0.07),
-                   (0.034, -0.022, 0.05)], [0.068, 0.056, 0.036, 0.02, 0.014]), PALE, "leg{s}", mirror=True)
-# the feet: yellow points
-k.add("foot", tube([(0.034, -0.022, 0.07), (0.033, -0.028, 0.03), (0.032, -0.036, 0.003)], [0.016, 0.011, 0.002]),
-      YELLOW, "leg{s}", fuse=False, mirror=True)
-k.add("hips", ell((0, 0.004, 0.31), (0.126, 0.1, 0.1)), PALE, "body")
-def pear(V):
-    V = V.copy()
-    t = np.clip(V[:, 2], 0, 1)
-    V[:, 0] *= 1 - 0.45 * t ** 1.5; V[:, 1] *= 1 - 0.4 * t ** 1.5
-    return V
-k.add("torso", ell((0, 0.0, 0.45), (0.088, 0.078, 0.135), deform=pear), GREEN, "body")
-k.add("neck", tube([(0, 0.0, 0.55), (0, 0.0, 0.64)], [0.034, 0.034]), GREEN, "head")
+def add_body(b):
+    A = lambda n, s, c=PALE, bone="body", **kw: b.add(n, s, c, bone, **kw)
+    A("hips", ell((0, 0.004, 0.315), (0.088, 0.078, 0.086)))
+    A("vest", tube([(0, 0.004, 0.33), (0, 0.0, 0.4), (0, 0.0, 0.46), (0, 0.0, 0.5)], [0.078, 0.066, 0.052, 0.034], seg=24), GREEN)
+    A("throat", tube([(0, 0, 0.48), (0, -0.006, 0.56)], [0.03, 0.032]), GREEN, "head")
+    A("ring", torus((0, -0.002, 0.506), (0.05, 0.0, 1), 0.037, 0.0165, seg=40, rseg=12), YELLOW, fuse=False, surface="shell")
+    b.paint(lambda P: inside(P[:, 2] - (0.372 - 0.1 * np.clip(1 - np.abs(P[:, 0]) / 0.058, 0, 1) * np.clip(-P[:, 1] / 0.03, 0, 1)), 0.005) * (P[:, 2] > 0.2), PALE, on=["hips", "vest"])
+    b.paint(lambda P: 1 - inside(P[:, 2] - (0.372 - 0.1 * np.clip(1 - np.abs(P[:, 0]) / 0.058, 0, 1) * np.clip(-P[:, 1] / 0.03, 0, 1)), 0.005), GREEN, on=["hips", "vest"])
+    for s, tag, y in ((1, "R", -0.012), (-1, "L", 0.012)):
+        L = [(0.046 * s, y, 0.3), (0.05 * s, y - 0.016, 0.21), (0.041 * s, y - 0.006, 0.125), (0.034 * s, y - 0.02, 0.06)]
+        A("leg" + tag, tube(L, [0.05, 0.0445, 0.031, 0.021]), bone="leg" + tag)
+        for i, q in enumerate((-0.0105, 0.0105)):
+            p = np.array([0.034 * s + q, y - 0.021, 0.064]); V, F = outward(tube([p + (0, 0, 0.012), p + (q * 0.3, -0.006, -0.018), p + (q * 0.4, -0.016, -0.046), p + (0, -0.022, -0.063)], [0.012, 0.0145, 0.011, 0.002], seg=12, per=4))
+            b.add(f"toe{tag}{i}", (V, F), None, "leg" + tag, tint=ramp(np.clip(V[:, 2] / 0.07, 0, 1), [(0, YELLOW), (0.6, YELLOW), (1, YELLOWDK)]), fuse=False, surface="shell")
 
-# the vest: green over the chest ending in a V at the front; the belly, hips and legs pale
-def belly(P):
-    front = np.clip(-P[:, 1] / 0.03, 0, 1)
-    edge = 0.485 - 0.085 * np.clip(1 - np.abs(P[:, 0]) / 0.075, 0, 1) * front
-    return inside(P[:, 2] - edge, E_) * (P[:, 2] < 0.56)
-k.paint(belly, PALE)
 
-# the yellow ring at the neck
-k.add("collar", torus((0, 0.0, 0.575), 0.04, 0.013), YELLOW, "body", fuse=False, surface="leaf")
-
-# --- the cape: one dark green leaf down the back from the collar to about the knees, wider than the hips so it shows
-# past them from the front, its edges curling in toward the body and its end a toothed point
-def cape(inset, lift):
+def add_cape(b, long=1.0):
+    C = np.array([(0.0, 0.038, 0.505), (0.04, 0.115, 0.44), (0.13, 0.205, 0.375), (0.25, 0.285, 0.325)]); C = C[0] + (C - C[0]) * np.array([long, long, 1 + (long - 1) * 1.4]); Q = spline(C, n=40); q = np.linspace(0, 1, 40)
     def at(u, v):
-        v = 0.015 + 0.97 * v
-        c = 2 * u - 1
-        z = 0.57 - 0.4 * v
-        w = inset * (0.035 + 0.17 * np.sin(np.pi * np.clip(v, 0, 1) ** 1.1)) * (1 - v) ** 0.3
-        w = w * (1 + 0.14 * tri(v * 7) * smoothstep(0.5, 0.7, v))      # teeth along the lower edges
-        x = c * w + 0.05 * v ** 3                                       # the point swept a little to +X
-        yb = 0.055 + 0.11 * np.sin(np.pi * np.clip(v / 1.1, 0, 1) ** 0.8)
-        y = yb + lift - 1.6 * (c * w) ** 2
-        return np.stack([x, y, z], -1)
-    return at
-k.add("cape", sheet(cape(1.0, 0.0), 16, 34, 0.012), CAPE, "cape", fuse=False)
-k.add("capein", sheet(cape(0.9, -0.007), 16, 34, 0.004), "#3A8E46", "cape", fuse=False)
-
-# --- the arms, leafy cuffs and bouquets: short thin pale arms -------------------------------------------------
-ARMS = {
-    -1: [(-0.07, 0.0, 0.545), (-0.13, -0.035, 0.53), (-0.175, -0.07, 0.575)],    # raised, the red bouquet by the cheek
-    1: [(0.07, 0.0, 0.545), (0.125, -0.02, 0.47), (0.165, -0.05, 0.415)],         # low, the blue one by the hip
-}
-for s, pts in ARMS.items():
-    side = "R" if s > 0 else "L"
-    k.add(f"arm{side}", tube(pts, [0.02, 0.016, 0.015]), PALE, f"arm{side}", fuse=False)
-    hand = np.array(pts[-1])
-    k.add(f"hand{side}", ell(hand, (0.019, 0.019, 0.019)), PALE, f"arm{side}", fuse=False)
-    # the jagged leaf cuff round the wrist: leaves radiating about the forearm's line
-    ax = unit(*(hand - np.array(pts[1])))
-    a1 = np.cross(ax, (0, 0, 1.0)); a1 /= np.linalg.norm(a1)
-    a2 = np.cross(ax, a1)
-    for i in range(6):
-        th = i * math.pi / 3 + 0.3
-        d = 0.75 * (math.cos(th) * a1 + math.sin(th) * a2) + 0.55 * ax
-        k.add(f"cuff{side}{i}", outward(leaf(hand - ax * 0.008, d, 0.05, 0.02, 0.008)), "#B4DC8C", f"arm{side}", fuse=False)
+        w = 2 * u - 1; e = v * (0.9 + 0.1 * (1 - np.abs(tri(u * 1.5 + 0.25)))) + 0.12 * v ** 6 * (np.abs(tri(u * 1.5 + 0.25)) * -1 + 0.5)
+        P = np.stack([np.interp(np.clip(e, 0, 1), q, Q[:, i]) for i in range(3)], -1); hw = np.interp(v, [0, 0.25, 0.7, 1], [0.045, 0.085, 0.115, 0.135]) * (1 + 0.25 * (long - 1))
+        k = smoothstep(0.0, 0.6, v)[..., None]; side = np.array([1.0, 0.0, 0.05]) * (1 - k) + np.array([0.26, 0.34, 0.8]) * k; side = side / np.linalg.norm(side, axis=-1, keepdims=True)
+        P = P + side * (w * hw)[..., None]; P = P + np.array([0.3, 0.5, 0.0]) * (0.25 * hw * (1 - w * w) * v)[..., None]
+        return P
+    rib = lambda u, v: np.exp(-((np.abs(2 * u - 1) - 0.42) / 0.05) ** 2) * (v > 0.12)
+    cloth(b, "cape", at, 37, 26, 0.0115, lambda u, v: ramp(np.clip(v + 0.0 * u, 0, 1), [(0, GREENDK), (0.35, "#2B8433"), (1, GREEN)]) * (1 - 0.34 * rib(u, v))[:, None], lambda u, v: np.tile(srgb(GREENDK), (len(u), 1)), "cape", centre=(0.03, 0.0), surface="leaf")
 
 
-def rose(name, c, axis, R, col, dark, bone, turn):
-    """A tidy rose: a round ball wrapped in a few shells of petal lying close on it, each starting a little further
-    from the face than the one inside it so their rims spiral, and a thin dark spiral drawn on the face."""
-    z = unit(*axis)
-    x = np.cross(z, (0, 0, 1.0)); x /= np.linalg.norm(x)
-    y = np.cross(z, x)
-    c = np.array(c, float)
-    k.add(f"{name}ball", ell(c, (0.97 * R, 0.97 * R, 0.97 * R), sub=4), col, bone, fuse=False)
-    for j in range(4):
-        a0 = turn + j * 1.75
-        rj = R * (1.0 + 0.03 * j)
-        p0 = 0.55 + 0.2 * j
-        shade = col * (0.94 if j % 2 else 1.0)
-        def at(u, v, a0=a0, rj=rj, p0=p0):
-            cu = 2 * u - 1
-            a = a0 + 2.5 * u
-            ph = p0 + 0.45 * cu * cu + (2.55 - p0 - 0.45 * cu * cu) * v
-            lip = 1 + 0.05 * np.clip(1 - v / 0.25, 0, 1)            # the rim turned out a little
-            d = (np.sin(ph) * np.cos(a))[..., None] * x + (np.sin(ph) * np.sin(a))[..., None] * y \
-                + np.cos(ph)[..., None] * z
-            return c + d * (rj * lip)[..., None]
-        k.add(f"{name}pet{j}", sheet(at, 22, 14, 0.007), shade, bone, fuse=False)
-    t = np.linspace(0, 3.2 * math.pi, 48)
-    rr = 0.12 + 0.6 * t / t[-1]
-    pts = [c + R * 1.012 * (q * math.cos(a + turn) * x + q * math.sin(a + turn) * y + math.sqrt(1 - q * q) * z)
-           for q, a in zip(rr, t)]
-    k.add(f"{name}curl", tube(pts, [0.0032] * len(pts), seg=8, per=2), dark, bone, fuse=False)
+def rose(b, name, c, r, face, tones, bone, turn):
+    """A bud as a smooth ball, on the side it shows a ring with a sign of three petals folded in it."""
+    c = np.array(c, float); V, F = ell(c, (r, r, r), sub=4); n = unit(*face); a = np.cross((0, 0, 1.0), n); a = unit(*a); u = np.cross(n, a); t = (V[:, 2] - c[2]) / r
+    b.add(name, (V, F), None, bone, tint=ramp(np.clip(0.55 + 0.5 * t, 0, 1), [(0, tones[1]), (0.5, tones[0]), (1, tones[0])]), fuse=False, surface="leaf")
+    at = lambda x, y: c + (a * x + u * y + n * math.sqrt(max(1 - x * x - y * y, 0))) * r * 1.004
+    R = 0.62; w = 0.0034; L = [[at(R * math.cos(q), R * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 37)]]
+    for i in range(3):
+        g0 = turn + i * 2 * math.pi / 3; p0, p1 = np.array([math.cos(g0), math.sin(g0)]) * R, np.array([math.cos(g0 + 2.2), math.sin(g0 + 2.2)]) * R; m = (p0 + p1) / 2 * 0.35
+        L.append([at(*((1 - q) ** 2 * p0 + 2 * q * (1 - q) * m + q * q * p1)) for q in np.linspace(0, 1, 12)])
+    for i, P in enumerate(L):
+        b.add(f"{name}sign{i}", outward(tube(P, [w] * len(P), seg=6, per=1)), tones[2], bone, fuse=False)
 
 
-def bouquet(name, hand, s, lift, col, dark, bone):
-    """Three big round roses in a tight trefoil before the hand, facing forward and a little out."""
-    axis = unit(0.3 * s, -1, 0.1)
-    xx = np.cross(axis, (0, 0, 1.0)); xx /= np.linalg.norm(xx)
-    yy = np.cross(axis, xx)
-    mid = np.array(hand) + np.array((0.055 * s, -0.05, lift))
-    for i, a in enumerate((90, 210, 330)):
-        p = mid + 0.07 * (math.cos(math.radians(a)) * yy + math.sin(math.radians(a)) * xx)
-        rose(f"{name}{i}", p, axis, 0.062, col, dark, bone, 1.3 * i)
-
-bouquet("red", ARMS[-1][-1], -1, 0.04, srgb("#E2505E"), srgb("#A82A3C"), "armL")
-bouquet("blue", ARMS[1][-1], 1, -0.035, srgb("#3B7FE2"), srgb("#1E4EA8"), "armR")
-
-# --- the head: big, round, drawn down a little to a soft chin -------------------------------------------------
-def chin(V):
-    V = V.copy()
-    t = np.clip(-V[:, 2], 0, 1)
-    V[:, 0] *= 1 - 0.2 * t ** 1.5
-    V[:, 2] -= 0.08 * t ** 2 * np.clip(-V[:, 1], 0, 1)
-    return V
-k.add("head", ell(H, HEADR, deform=chin), GREEN, "head")
-
-# --- the white bloom of hair: one smooth mass fused to the head, a cap over the top swept back, a short point or two
-# off its top on the -X side, a broad lock swept out and back to +X and a smaller one at the -X temple. Every piece
-# thick and round, so the remesh keeps its edges smooth.
-def bl(name, shape):
-    k.add(name, shape, WHITE, "head", surface="leaf")
-def capshape(V):
-    V = V.copy()
-    V[:, 2] = np.where(V[:, 2] < 0, V[:, 2] * 0.8, V[:, 2])        # a little flatter underneath, a round dome
-    s = np.clip(V[:, 0], 0, 1) * np.clip(0.55 + 0.6 * V[:, 1], 0, 1)
-    V[:, 0] += 0.6 * s ** 1.5                                      # one mass swept out to +X and back
-    V[:, 1] += 0.25 * s ** 1.5 + 0.18 * np.clip(V[:, 1], 0, 1) ** 2
-    V[:, 2] += 0.04 * s ** 2
-    return V
-bl("bloom", ell((0.02, 0.035, 0.82), (0.172, 0.168, 0.135), deform=capshape))
-bl("bloomBack", ell((0.03, 0.1, 0.79), (0.15, 0.11, 0.1)))
-# a roll along the brow, so the bloom comes down to the hairline in one mass with no ledge over the face
-roll = []
-for th in np.linspace(-1.95, 1.95, 15):
-    hl = 0.042 - 0.03 * float(smoothstep(0.6, 1.5, abs(th))) - 0.05 * float(smoothstep(1.7, 2.7, abs(th)))
-    roll.append((0.136 * math.sin(th), -0.01 - 0.121 * math.cos(th), H[2] + hl + 0.026))
-bl("bloomRoll", tube(roll, [0.03] * len(roll)))
-bl("lockR", leaf((0.17, 0.1, 0.85), (1, 0.55, -0.12), 0.2, 0.1, 0.065))
-bl("lockR2", leaf((0.11, 0.0, 0.775), (1, 0.25, -0.45), 0.12, 0.05, 0.045))
-bl("lockL", leaf((-0.13, 0.0, 0.78), (-0.5, 0.2, -0.85), 0.13, 0.06, 0.05))
-for i, (base, tip, r) in enumerate([
-        ((-0.08, 0.02, 0.9), (-0.14, 0.0, 0.99), 0.045),
-        ((-0.035, 0.03, 0.93), (-0.06, 0.02, 1.02), 0.045),
-        ((0.02, 0.04, 0.93), (0.035, 0.05, 0.99), 0.035)]):
-    mid = np.array(base) * 0.45 + np.array(tip) * 0.55
-    bl(f"bloomPoint{i}", blade([base, mid, tip], [r, r * 0.6, 0.01], (0, 1, 0), 0.75))
+def cup(b, name, p, d, L, r0, r1, bone, n=7):
+    """The leaf that holds them: a pale cone with a torn rim."""
+    p, d = np.array(p, float), unit(*d); x, y = axes(d)[:2]
+    def at(u, v):
+        a = 2 * math.pi * u; h = v * (0.8 + 0.42 * (1 - np.abs(tri(u * n / 2)))); r = r0 + (r1 - r0) * h ** 1.5
+        return p + x * (np.cos(a) * r)[..., None] + y * (np.sin(a) * r)[..., None] + d * (h * L)[..., None]
+    from sculptkit import sheet
+    V, F = sheet(at, 8 * n + 1, 12, 0.008); t = np.clip((V - p) @ d / L, 0, 1); b.add(name, outward((V, F)), None, bone, tint=ramp(t, [(0, PALE), (0.6, PALE), (1, "#B9DD9E")]), fuse=False, surface="leaf")
 
 
-def hairline(P):
-    """Above it the bloom: just over the eyes in front, lower at the sides, lowest behind."""
-    q = P - H
-    th = np.abs(np.arctan2(q[:, 0], -q[:, 1]))
-    return q[:, 2] - (0.042 - 0.03 * smoothstep(0.6, 1.5, th) - 0.05 * smoothstep(1.7, 2.7, th))
-def hair(P):
-    q = P - H
-    far = np.linalg.norm(q / HEADR, axis=1) > 1.12
-    above = inside(-hairline(P), 0.006) * (np.linalg.norm(q, axis=1) < 0.2)
-    return np.maximum(above, far * (P[:, 2] > 0.72)) * (P[:, 2] > 0.66)
-def skin(P):
-    """The head's own green back under the hairline, where the fused bloom's white spread onto it."""
-    q = P - H
-    return inside(hairline(P), 0.005) * (np.linalg.norm(q, axis=1) < 0.15) * (P[:, 2] > 0.6)
-k.paint(skin, GREEN)
+def add_arms(b):
+    for tag, P, C, tones in (("L", [(-0.022, 0.004, 0.478), (-0.12, -0.03, 0.41), (-0.172, -0.062, 0.375), (-0.2, -0.082, 0.42), (-0.218, -0.09, 0.462)], [(-0.298, -0.018, 0.566), (-0.228, 0.022, 0.632), (-0.202, -0.03, 0.556)], REDS), ("R", [(0.022, 0.004, 0.478), (0.088, -0.016, 0.42), (0.128, -0.042, 0.35), (0.158, -0.07, 0.3)], [(0.142, -0.158, 0.222), (0.272, -0.09, 0.268), (0.232, -0.135, 0.142)], BLUES)):
+        b.add("arm" + tag, outward(tube(P, np.interp(np.linspace(0, 1, len(P)), [0, 0.5, 1], [0.0165, 0.0155, 0.019]), seg=14, per=6)), PALE, "arm" + tag, fuse=False, surface="skin")
+        m = np.mean(C, 0); e = np.array(P[-1]); d = unit(0.0, 0.1, 1) if tag == "L" else unit(*(m - e)); cup(b, "cup" + tag, e - d * 0.012, d, 0.1 if tag == "L" else 0.07, 0.016, 0.078 if tag == "L" else 0.045, "arm" + tag)
+        for i, c in enumerate(C):
+            face = unit(*(unit(0.52, -0.85, 0.12) * 0.8 + unit(*(np.array(c) - m)) * 0.45)); rose(b, f"rose{tag}{i}", c, 0.07 if tag == "L" else 0.077, face, tones, "arm" + tag, 0.6 + 1.1 * i)
 
-# the dark green mask across the eyes, in coordinates round the head's upright axis (angle times radius, height)
-def mask(P):
-    q = P - H
-    ang = np.arctan2(q[:, 0], -q[:, 1])
-    au = np.abs(ang) * 0.13
-    zr = q[:, 2]
-    top = 0.2                      # up under the bloom, whose painted hairline is the crisp edge
-    low = -0.022 - 0.022 * np.sin(np.clip(au / 0.115, 0, 1) * math.pi * 0.85) + 0.04 * smoothstep(0.1, 0.15, au)
-    front = (q[:, 1] < 0.0) & (np.linalg.norm(q, axis=1) < 0.16)
-    m = inside(zr - top, E_) * inside(low - zr, E_) * inside(au - 0.15, E_)
-    return m * front
-k.paint(mask, MASK)
-k.paint(hair, WHITE)
 
-# the smirk, low on the face, lifting at the +X corner
-INK = srgb(INKH)
-def smirk(u, v):
-    c = np.tile(srgb(GREEN), (len(u), 1))
-    line = -0.15 + 0.35 * u * u + 0.25 * u
-    c[(np.abs(v - line) < 0.2) & (np.abs(u) < 0.88)] = INK
+def add_head(b):
+    A = lambda n, s, c=GREEN, **kw: b.add(n, s, c, "head", **kw)
+    V, F = ell((0, 0, 0), (0.152, 0.135, 0.12)); t = np.clip(-V[:, 2] / 0.12, 0, 1); V[:, 0] *= 1 - 0.42 * t ** 1.8; V[:, 1] = V[:, 1] * (1 - 0.3 * t ** 2) - 0.012 * t
+    A("skull", (V + HC, F))
+    b.paint(lambda P: inside(P[:, 2] - (0.586 + 0.6 * np.clip(np.abs(P[:, 0]) - 0.03, 0, 1) - 0.12 * np.clip(0.03 - np.abs(P[:, 0]), 0, 1)), 0.003) * (P[:, 1] < 0.0) * (P[:, 2] > 0.525) * inside(np.abs(P[:, 0]) - 0.118, 0.004), CHIN, on=["skull"])
+    for s, tag in ((1, "R"), (-1, "L")):
+        # the leaf behind the cheek, from under the chin up and back to a point
+        P = [(0.03 * s, -0.05, 0.535), (0.092 * s, -0.045, 0.562), (0.158 * s, 0.0, 0.612), (0.212 * s, 0.045, 0.66), (0.272 * s, 0.09, 0.69)]
+        P = P if s > 0 else [P[0], P[1], (-0.148, 0.004, 0.612), (-0.176, 0.05, 0.655), (-0.196, 0.098, 0.69)]          # clear of the roses
+        V, F = blade(P, [0.018, 0.042, 0.05, 0.034, 0.002], (0.45 * s, -0.75, 0.45), 0.3); q = np.clip((np.abs(V[:, 0]) - 0.03) / 0.24, 0, 1)
+        A("leaf" + tag, outward((V, F)), None, tint=ramp(q, [(0, GREENDK), (0.4, GREEN), (1, GREENLT)]), fuse=False, surface="leaf")
+
+
+
+def add_mouth(b):
+    tree = b.skin(0.008, 3); L = []
+    for x, z in ((-0.024, -0.081), (-0.008, -0.0845), (0.01, -0.0825), (0.026, -0.0735)):
+        h = tree.ray_cast(Vector(HC + (x, -0.4, z)), Vector((0, 1, 0))); L.append(np.array(h[0]) - (0, 0.001, 0))
+    b.add("mouth", outward(tube(L, [0.0008, 0.003, 0.003, 0.0008], seg=6, per=4)), INK, "head", fuse=False)
+
+
+def add_hair(b):
+    """The bloom, one mass with its points; and the two loose petals behind."""
+    A = lambda n, s, **kw: b.add(n, s, WHITE, "head", surface="leaf", **kw)
+    A("bloom", ell((-0.012, 0.012, 0.77), (0.172, 0.158, 0.105), rot=(0, 9, 0)))
+    A("brow", ell((-0.03, -0.04, 0.775), (0.162, 0.13, 0.1), rot=(0, 12, 0)))
+    A("nape", ell((0.0, 0.055, 0.7), (0.135, 0.095, 0.09)))
+    A("point0", tube([(-0.09, -0.05, 0.79), (-0.165, -0.065, 0.842), (-0.22, -0.07, 0.872), (-0.272, -0.07, 0.878)], [0.09, 0.064, 0.034, 0.007], seg=18))
+    A("point1", tube([(-0.075, -0.01, 0.82), (-0.125, -0.014, 0.89), (-0.158, -0.014, 0.957)], [0.07, 0.038, 0.004], seg=16))
+    A("point2", tube([(-0.015, 0.0, 0.82), (-0.05, -0.002, 0.89), (-0.082, -0.002, 0.95)], [0.07, 0.04, 0.004], seg=16))
+    A("back", ell((0.06, 0.05, 0.8), (0.11, 0.1, 0.08), rot=(0, 14, 0)))
+    b.paint(lambda P: 0.8 * inside(P[:, 2] - 0.69, 0.05), WHITEDK)
+    b.paint(lambda P: 0.5 * inside(np.abs(P[:, 0] - 0.1 - 0.7 * (P[:, 2] - 0.76) - 0.15 * (P[:, 1] + 0.05)) - 0.002, 0.012) * inside(P[:, 1] - 0.09, 0.03) * (P[:, 2] > 0.7), WHITEDK)
+    def petal(name, P, W, face, th):
+        L = spline(P, n=15); from_ = sibling("bossquawk").swell; V, C = from_(L, [face] * 15, np.interp(np.linspace(0, 1, 15), np.linspace(0, 1, len(W)), W), th * np.interp(np.linspace(0, 1, 15), [0, 0.8, 1], [1, 0.8, 0.3]), [(0, WHITEDK), (0.35, WHITE), (1, WHITE)], comb=0.08)
+        b.add(name, V, None, "head", tint=C, fuse=False, surface="leaf")
+    petal("petal0", [(0.085, 0.07, 0.72), (0.165, 0.115, 0.775), (0.235, 0.14, 0.822), (0.296, 0.155, 0.84)], [0.055, 0.082, 0.076, 0.05, 0.012], (0.35, -0.8, 0.45), 0.034)
+    petal("petal1", [(0.07, 0.08, 0.8), (0.12, 0.1, 0.855), (0.155, 0.11, 0.9), (0.16, 0.115, 0.925)], [0.075, 0.08, 0.06, 0.012], (0.3, -0.85, 0.4), 0.032)
+
+
+EYE = [tuple(p[:2]) for p in spline(np.array([(-1.0, -0.62, 0), (-0.72, 0.0, 0), (-0.2, 0.55, 0), (0.4, 0.88, 0), (0.95, 0.95, 0), (1.02, 0.35, 0), (0.8, -0.3, 0), (0.3, -0.78, 0), (-0.4, -0.95, 0)], float), per=4, closed=True)]
+
+
+def look(u, v):
+    c = np.tile(srgb("#ECEEEE"), (len(u), 1)); d = np.hypot((u - 0.42) / 0.46, (v + 0.08) / 0.62)
+    c[d < 1] = srgb("#7A1828"); c[d < 0.86] = srgb("#DE3F56"); c[np.hypot((u - 0.52) / 0.15, (v + 0.06) / 0.3) < 1] = srgb("#160E12"); c[np.hypot((u - 0.24) / 0.14, (v - 0.02) / 0.17) < 1] = 1.0
+    lid = 0.02 + 0.52 * u - 0.22 * (u - 0.1) ** 2; c[v > lid] = srgb(INK); c[v > lid + 0.14] = srgb(YELLOW)
     return c
-mdir = unit(0, -1, -0.62)
-k.decal(H + mdir * 0.112, mdir, (0.028, 0.014), smirk, eps=0.004, rings=8, segs=36)
 
-# --- the eyes: sly yellow almonds slanting up outward, a dark lid line along the top, a red iris and a dark pupil.
-# u runs outward, v up.
-HE = 0.043
-SL = 0.32
-def eye_top(u):
-    return 0.28 + SL * u
-def eye_bottom(u):
-    return eye_top(u) - 0.85 * (1 - u * u) ** 0.75
-ALMOND = [(u, eye_top(u)) for u in np.linspace(1, -1, 9)] + [(u, eye_bottom(u)) for u in np.linspace(-0.92, 0.92, 13)]
-SCL, LIDR, IRIS, IRISRIM, DARK, LID = (srgb("#F4D64A"), srgb("#2A140E"), srgb("#D8303C"), srgb("#8A1424"),
-                                       srgb("#1A0E10"), srgb(MASK))
-RI = 0.46
-UC = -0.05
-VC = eye_top(UC) - (RI - 0.12) * math.sqrt(1 + SL * SL)
-def lid_cut(state, u):
-    return np.minimum(eye_top(u), 0.02 + 0.6 * u) if state == "Fierce" else eye_top(u)
-def eye_open(state):
-    def look(u, v):
-        c = np.tile(SCL, (len(u), 1))
-        cut = lid_cut(state, u)
-        c[v > cut - 0.16] = LIDR
-        c[v > cut] = LID
-        return c
-    return look
-def iris_look(state):
-    def look(a, b):
-        u, v = UC + a * RI, VC + b * RI
-        r = np.sqrt(a * a + b * b)
-        c = np.tile(IRIS, (len(a), 1))
-        c[r > 0.8] = IRISRIM
-        c[r < 0.42] = DARK
-        c[((a + 0.25) / 0.18) ** 2 + ((b - 0.3) / 0.18) ** 2 < 1] = (1, 1, 1)
-        c[v > lid_cut(state, u) - 0.16] = LIDR
-        c[v > lid_cut(state, u)] = LID
-        c[(v < eye_bottom(u) + 0.02) | (np.abs(u) > 0.95)] = SCL
-        c[v < eye_bottom(u)] = LID
-        return c
-    return look
-de = unit(0.45, -0.89, 0.08)
-EC = np.array([0.06, -0.122, 0.72])
-def frame(n):
-    n = np.array(n, float); n /= np.linalg.norm(n)
-    right = np.cross((0, 0, 1.0), n); right /= np.linalg.norm(right)
-    return right, np.cross(n, right)
-def eyes(state):
-    for side in (1, -1):
-        m = np.array([side, 1, 1.0])
-        c, n = EC * m, de * m
-        right, up = frame(n)
-        flip = (lambda f: f) if side == 1 else (lambda f: (lambda u, v: f(-u, v)))
-        outline = polygon([(side * u, v) for u, v in (ALMOND if side == 1 else ALMOND[::-1])])
-        if state in ("Open", "Fierce"):
-            k.decal(c, n, (HE, HE), flip(eye_open(state)), eps=0.006, outline=outline, rings=20, segs=56)
-            ic = c + right * side * UC * HE + up * VC * HE
-            k.decal(ic, n, (RI * HE, RI * HE), flip(iris_look(state)), eps=0.008, rings=12, segs=40)
-        else:
-            # closed: the yellow lid's line on the dark mask
-            k.decal(c, n, (HE, HE), flip(eye_look(state, eye_open("Open"), LID, SCL, line=0.16)), eps=0.006,
-                    outline=outline, rings=20, segs=56)
 
-k.build(voxel=0.0065, smooth=4)
-k.eye_states(eyes)
-k.export(out)
+def roserade(src, out, cape=1.0):
+    k = Kit(src, coat="leaf"); b = g.Bird(k)
+    add_body(b); add_cape(b, cape); add_arms(b); add_head(b); add_mouth(b)
+    ob = b.build(voxel=0.008, smooth=3, band=0.004, wband=0.025); ease(ob, {"arm": 0.42})      # its shoulders lie under their bones
+    p, n = HC + (0.068, -0.11, 0.018), unit(0.55, -1, 0.0)
+    eyes5(b, k.name, [(p * (s, 1, 1), n * (s, 1, 1)) for s in (1, -1)], (0.047, 0.041), EYE, look, GREEN, INK, rim=INK, rimwide=1.09, cut=(0.14, 0.55), shut=0.85, lw=0.15)
+    add_hair(b); b.build(voxel=0.0088, smooth=12, band=0.006, wband=0.03, name="hair")
+    k.export(out)
+
+
+if __name__ == "__main__":
+    roserade(*args())
