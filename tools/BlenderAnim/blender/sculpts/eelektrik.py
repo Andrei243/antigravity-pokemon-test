@@ -1,176 +1,53 @@
-# Eelektrik sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Eelektrik (No. 603) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/eelektrik.py -- <the export's Eelektrik.glb> <out.glb>
-#
-# From the references: a thick dark blue eel hanging in an S: its head end level at the top, facing forward, the body
-# running back along the top, down behind, forward and down again and back at the bottom to the tail; the head end is
-# cut flat, a broad pinkish-red rim round a flat face that is four white plates split by a black X (the pictures show
-# no fangs: they overrule the task's "sucker mouth with fangs"); a round white eye with a small black pupil high on
-# each side of the head, set in a yellow ring that runs back into a round lobe; round yellow spots along the upper
-# side of the back curve; a cream stripe down the inner side of the S (its belly); a cream paddle of a fin with ribs
-# standing up from the top behind the eye, and a cream paddle under the head on each side (a left and right pair: the
-# art and the 3D model each show one hanging below the head, the other hidden behind it); the tail ending in a curl
-# with a big red paddle of a fin with ribs.
-# The body is laid as dratini.py's Line (by sibling), its belly turned to one side of the S's plane all along. Written
-# to be grown from (eelektross.py imports it with sibling): colours, the belly's frame, the spots, the paddles and the
-# mouth's rim are functions taking their numbers.
-# The skeleton: head (0, -0.06, 0.434), body (0, 0, 0.294), tail (0, 0.17, 0.124).
+# From its two pictures: an eel with a drain for a mouth. A ring of red lips round a cross of teeth, a pale eye set in a yellow link,
+# fins like paddles above and below, and a long dark coil with a cream underside going down to a red fan. In the picture's
+# pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, slab, srgb, inside, unit, eye_look, polygon, args, outward, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-NAVY, CREAM, CREAM2, RED, RED2 = "#3C5487", "#EEE3A8", "#DCCF8E", "#DE6466", "#C9504F"
-YELLOW, WHITE, INK = "#F4D23A", "#F8F8F4", "#16161C"
-
-dr = sibling("dratini")
-
-# The line, the head first: along the top, down behind, forward, down and back to the tail's curl
-LINE = [(0.0, -0.13, 0.462), (0.0, -0.05, 0.482), (0.0, 0.04, 0.478), (0.0, 0.105, 0.44), (0.0, 0.118, 0.36),
-        (0.0, 0.07, 0.295), (0.0, 0.01, 0.245), (0.0, -0.025, 0.175), (0.0, -0.005, 0.11), (0.0, 0.07, 0.082),
-        (0.0, 0.145, 0.105), (0.0, 0.175, 0.14)]
-RADS = [0.083, 0.082, 0.073, 0.062, 0.056, 0.051, 0.047, 0.043, 0.039, 0.035, 0.03, 0.026]
-BONES = ["head", "head", "head", "body", "body", "body", "body", "body", "tail", "tail", "tail"]
-HC = np.array([0.0, -0.1, 0.466])           # the middle of the head's end
-HRAD = 0.083
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+BLUE, BLUELT, BLUEDK, CREAM, CREAMLT, CREAMDK, RED, REDDK, GOLD, GOLDDK, WHITE, INK = "#3E5C88", "#6E8CB8", "#243A5C", "#E8E0A8", "#FBF6D2", "#B0A668", "#D85C62", "#96343C", "#F4CC3A", "#BE9420", "#F6F6F2", "#17131A"
+B = L_.Short(262, 520, 0.00192, 0.88); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def side_belly(line, sign=1.0):
-    """Turn the line's belly to one side of the plane the body lies in (x = 0) all along: down where the body runs
-    back, to the front where it runs down, the inner side of each curve of the S."""
-    T = line.T
-    B = np.stack([np.zeros(len(T)), T[:, 2], -T[:, 1]], 1) * sign
-    line.bel = B / (np.linalg.norm(B, axis=1, keepdims=True) + 1e-9)
-
-
-def spot(k, line, s, side, r, color=YELLOW, up=0.55, eps=0.003):
-    """A round spot on the side `side` (+1 or -1) of the body at the line's parameter s, turned up off the side by up
-    (toward the back of the curve, away from the belly)."""
-    p, t, rad = line.at(s)
-    j = int(np.argmin(np.abs(line.S - s)))
-    away = -line.bel[j]
-    n = unit(*(np.array([side, 0.0, 0.0]) + away * up))
-    k.decal(p + n * rad, n, (r, r), color, eps=eps, rings=10, segs=40)
-
-
-def paddle(k, name, root, d, across, length, width, colours, bone, thick=0.016, turn=0.0, ribs=4):
-    """A paddle of a fin on a stalk, from root along d, its face across `across`, turned `turn` degrees about d toward
-    +X: wedges of the colours in turn fanning from the root, so the ribs are the seams between them."""
-    d = unit(*d)
-    a = np.array(across, float); a = a - d * (a @ d); a /= np.linalg.norm(a)
-    if turn:
-        x = np.array([1.0, 0, 0]) - d * d[0]
-        x /= np.linalg.norm(x)
-        t = math.radians(turn)
-        a = math.cos(t) * a + math.sin(t) * x
-        a = a - d * (a @ d); a /= np.linalg.norm(a)
-    c, rx, ry = 0.6 * length, 0.4 * length, width / 2
-    # the widest angle a ray from the root meets the paddle's oval
-    A = math.asin(min(0.999, ry / math.sqrt(c * c + ry * ry + 1e-12))) * 0.98
-
-    def far(ang):
-        ca, sa = math.cos(ang), math.sin(ang)
-        qa = (ca / rx) ** 2 + (sa / ry) ** 2
-        qb = -2 * c * ca / rx ** 2
-        qc = (c / rx) ** 2 - 1
-        disc = max(qb * qb - 4 * qa * qc, 0.0)
-        return (-qb + math.sqrt(disc)) / (2 * qa)
-
-    angs = np.linspace(-A, A, ribs + 1)
-    for i in range(ribs):
-        arc = [(far(a_) * math.cos(a_), far(a_) * math.sin(a_)) for a_ in np.linspace(angs[i], angs[i + 1], 7)]
-        pts = [(0.0, 0.0)] + arc
-        k.add(f"{name}{i}", slab(pts, root, d, a, thick + 0.002 * (i % 2)), colours[i % len(colours)], bone,
-              fuse=False, surface="scales")
-
-
-def flat_end(c, r, depth, d=(0, -1.0, 0)):
-    """The head's cut end: a ball flattened to a face across d."""
-    def f(V):
-        V = V.copy()
-        V[:, 1] = np.maximum(V[:, 1], -depth)
-        return V
-    return ell(c, r, deform=f)
+def soft(P, n=2):
+    """An outline with its corners rounded off."""
+    P = [np.array(p, float) for p in P]
+    for _ in range(n): P = [q for a, c in zip(P, P[1:] + P[:1]) for q in (a * 0.75 + c * 0.25, a * 0.25 + c * 0.75)]
+    return [tuple(p) for p in P]
 
 
 def eelektrik(src, out):
-    k = Kit(src, coat="scales")
-    line = dr.Line(LINE, RADS)
-    side_belly(line)
-    line.tubes(k, BONES, NAVY)
-
-    # --- the head's cut end: flat in front, a broad red rim, a white face of four plates split by a black X ---------
-    k.add("snout", flat_end((0.0, -0.13, 0.465), (0.085, 0.074, 0.084), 0.86), NAVY, "head")
-    front = -0.13 - 0.074 * 0.86
-    k.paint(lambda P: inside(P[:, 1] - (front + 0.038), 0.0022) * inside(np.abs(P[:, 2] - 0.465) - 0.11, 0.002),
-            RED)
-    W, K = srgb(WHITE), srgb(INK)
-
-    def face(u, v):
-        c = np.tile(W, (len(u), 1))
-        r = np.sqrt(u * u + v * v)
-        c[r > 0.86] = K
-        return c
-    fc = np.array([0.0, front, 0.465])
-    k.decal(fc, (0, -1, 0), (0.052, 0.052), face, eps=0.003, rings=16, segs=64)
-    X, w = [], 0.2
-    for i in range(4):
-        a = math.radians(45 + 90 * i)
-        ca, sa = math.cos(a), math.sin(a)
-        nx, ny = -sa, ca
-        X += [(0.9 * ca - w * nx, 0.9 * sa - w * ny), (0.9 * ca + w * nx, 0.9 * sa + w * ny)]
-        b = math.radians(90 + 90 * i)
-        X.append((w * 1.41 * math.cos(b), w * 1.41 * math.sin(b)))
-    # walk the outline round: tip pairs of each arm, then the notch between it and the next
-    k.decal(fc, (0, -1, 0), (0.052, 0.052), INK, eps=0.0045, outline=polygon(X), rings=12, segs=120)
-
-    # --- the yellow spots along the upper side of the back curve -------------------------------------------------------
-    for s in (1, -1):
-        for sv, r in ((2.0, 0.017), (2.75, 0.018), (3.35, 0.017), (3.95, 0.015)):
-            spot(k, line, sv, s, r)
-
-    # --- the eye's yellow ring and its lobe behind, in every state ----------------------------------------------------
-    for s in (1, -1):
-        d = unit(s * 0.74, -0.32, 0.6)
-        k.decal(HC + d * HRAD, d, (0.034, 0.034), YELLOW, eps=0.003, rings=12, segs=48)
-        d2 = unit(s * 0.8, 0.2, 0.56)
-        k.decal(HC + np.array([0, 0.035, 0.0]) + d2 * HRAD, d2, (0.021, 0.021), YELLOW, eps=0.003, rings=8, segs=40)
-
-    # --- the cream belly along the inner side of the S ---------------------------------------------------------------
-    k.paint(dr.belly(line, 1.6, 10.2, ground=0.3, risen=0.3, edge=0.003), CREAM, on=["seg"])
-
-    # --- fins: a paddle up from the top, a pair under the head, a red paddle at the tail -------------------------------
-    paddle(k, "dorsal", (0.0, 0.0, 0.53), (0, 0.5, 1.0), (0, 1.0, -0.5), 0.14, 0.092, [CREAM, CREAM2], "head",
-           turn=40)
-    for s, side in ((1, "R"), (-1, "L")):
-        paddle(k, "pec" + side, (s * 0.05, -0.06, 0.41), (s * 0.4, 0.3, -0.85), (0, 1.0, 0.35), 0.12, 0.072,
-               [CREAM, CREAM2], "head", ribs=3)
-    p, t, rad = line.at(len(LINE) - 1.0)
-    k.add("curl", tube([p - t * 0.01, p + t * 0.02, p + np.array([0, 0.035, 0.02])], [0.026, 0.026, 0.022]), NAVY,
-          "tail")
-    paddle(k, "tailfin", p + np.array([0.0, 0.03, 0.015]), (0, 1.0, 0.25), (0, -0.25, 1.0), 0.17, 0.135, [RED, RED2],
-           "tail", thick=0.018, turn=35, ribs=5)
-
-    k.build(voxel=0.0045, smooth=5, band=0.005)
-
-    # --- the eyes: round, white, a small black pupil, the yellow ring round them --------------------------------------
-    Y, L = srgb(YELLOW), srgb(YELLOW)
-
-    def eye(u, v):
-        c = np.tile(W, (len(u), 1))
-        r2 = u * u + v * v
-        c[r2 > 0.86 ** 2] = K
-        c[(u + 0.05) ** 2 + v * v < 0.42 ** 2] = K
-        return c
-
-    def eyes(state):
-        look = eye_look(state, eye, L, K, line=0.16)
-        for s in (1, -1):
-            lk = look if s > 0 else (lambda f: (lambda u, v: f(-u, v)))(look)
-            d = unit(s * 0.74, -0.32, 0.6)
-            k.decal(HC + d * HRAD, d, (0.022, 0.022), lk, eps=0.0045, rings=20, segs=56)
-
-    k.eye_states(eyes)
-    k.export(out)
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=BLUE: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    M = [(170, 250), (212, 226), (262, 212), (312, 216), (352, 240), (372, 282), (362, 332), (322, 384), (272, 428), (244, 466), (256, 498), (296, 506), (346, 482), (366, 472)]; R = [58, 63, 60, 52, 46, 42, 39, 36, 31, 25, 21, 17, 17, 13]; BN = "body"
+    A("front", T([(208, 229, 0.0)] + [(*p, 0.0) for p in M[2:4]], [57] + R[2:4], 40), "head"); A("coil", T([(*p, -0.004 * max(0, i - 4)) for i, p in enumerate(M[2:11])], R[2:11], 40)); A("end", T([(*p, -0.028) for p in M[9:]], R[9:], 30), "tail")
+    # lips like a hose's end, a cross of teeth within
+    c = np.array(at(150, 262, 0.0)); ax = unit(*(-E * 0.86 - UP * 0.22 + N * 0.46)); J("lips", lathe(c - ax * 34 * Q, ax, [(0, 0), (57 * Q, 0), (61 * Q, 22 * Q), (58 * Q, 48 * Q), (50 * Q, 60 * Q), (42 * Q, 58 * Q), (38 * Q, 48 * Q), (0, 48 * Q)], seg=48), "head", RED); J("maw", lathe(c + ax * 13 * Q, ax, [(0, 0), (39 * Q, 0), (39 * Q, 6 * Q), (0, 7 * Q)], seg=40), "head", WHITE, "shell"); s = unit(*np.cross(ax, UP)); u = np.cross(s, ax); u = u if u[2] > 0 else -u
+    for i, a in enumerate((0.72, -0.72)):
+        d = s * math.cos(a) + u * math.sin(a); e = np.cross(ax, d); J(f"cross{i}", hull([c + d * x * 37 * Q + e * y * 6.5 * Q + ax * z * Q for x in (-1, 1) for y in (-1, 1) for z in (17, 21.5)], merge=1), "head", INK, "shell")
+    [J(f"nostril{i}", ell(c + ax * 22 * Q + u * 47 * Q + s * x * Q, (4 * Q,) * 3, sub=3), "head", REDDK) for i, x in enumerate((-9, 9))]
+    # paddles, each ribbed
+    rib = lambda p, q, w=3: ([p, (q[0] - w, q[1]), (q[0] + w, q[1])], CREAMDK); pad(b, B, "crest", soft([(192, 166), (178, 126), (162, 82), (168, 54), (188, 42), (212, 40), (236, 50), (248, 72), (246, 104), (240, 162)]), 0.0, CREAM, "head", thick=0.026, fields=[rib((206, 164), (184, 46)), rib((224, 164), (222, 44))])
+    for s_, o in ((1, 0.108), (-1, -0.108)):
+        pad(b, B, f"paddle{s_}", soft([(232, 282), (256, 284), (272, 312), (278, 346), (266, 370), (236, 378), (214, 364), (210, 336), (218, 304)]), lambda x, y, s_=s_, o=o: o + s_ * 0.0008 * (y - 290), CREAM, "body", thick=0.024, fields=[rib((242, 284), (232, 374)), rib((250, 284), (260, 370))])
+    for j, (y0, lean) in enumerate(((-0.028, 0.0),)):
+        pad(b, B, "fan", soft([(346, 494), (322, 484), (316, 458), (326, 426), (352, 412), (392, 408), (430, 420), (460, 452), (448, 474), (420, 492), (380, 502)]), lambda x, y: -0.028 + 0.0004 * (x - 350), RED, "tail", thick=0.024, fields=[([(352, 472), (346, 412), (352, 411)], REDDK), ([(362, 470), (402, 410), (408, 412)], REDDK), ([(370, 474), (458, 448), (460, 454)], REDDK)])
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    # the underside: whatever faces the inside of its coil
+    S = np.array([[*p] for p in M], float); 
+    def under(P):
+        x = X(P); q = np.concatenate([S[i] + (S[i + 1] - S[i]) * f for i in range(len(S) - 1) for f in np.linspace(0, 1, 9)[:-1]]).reshape(-1, 2); i = np.argmin(((x[:, None] - q[None]) ** 2).sum(2), 1); t = np.gradient(q, axis=0); t = t / np.linalg.norm(t, axis=1)[:, None]; n = np.stack([-t[:, 1], t[:, 0]], 1); r = np.interp(np.arange(len(q)) / 8.0, np.arange(len(R)), R); return ((x - q[i]) * n[i]).sum(1) / r[i], i / 8.0
+    b.paint(lambda P: (lambda a: smoothstep(0.40, 0.46, a[0]) * smoothstep(1.2, 1.9, a[1]) * smoothstep(10.6, 10.0, a[1]))(under(P)), CREAM); b.paint(lambda P: (lambda a: 0.5 * smoothstep(0.75, 1.0, a[0]) * smoothstep(1.4, 2.0, a[1]) * smoothstep(10.6, 10.0, a[1]))(under(P)), CREAMDK)
+    [b.paint(lambda P, x=x, y=y, r=r: smoothstep(1.06, 0.94, np.hypot((X(P)[:, 0] - x) / r, (X(P)[:, 1] - y) / (r * 0.95))), GOLD) for x, y, r in ((327, 215, 15), (372, 246, 12.5), (377, 300, 13))]
+    b.paint(lambda P: smoothstep(1.2, -1.2, U.apart(X(P), [(184, 278), (190, 262), (200, 246), (198, 222), (210, 198), (232, 194), (248, 210), (262, 214), (264, 228), (250, 240), (242, 258), (222, 276), (206, 276), (196, 286)])), GOLD, on=["front", "coil"])
+    b.build(voxel=0.0066, smooth=4, band=0.003, wband=0.045)
+    EYE = [(math.cos(t), math.sin(t)) for t in np.linspace(0, 2 * math.pi, 25)[:-1]]
+    def look(u, v):
+        q = np.hypot(u, v); c = np.tile(srgb(WHITE), (len(u), 1)); c[np.hypot((u + 0.02) / 0.2, v / 0.24) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(226, 236, 0.0), N * 0.98 - E * 0.1), (at(226, 236, 0.0), -N * 0.98 - E * 0.1)], (0.030, 0.037), EYE, look, GOLD, rimwide=1.1, cut=(0.25, 0.4), shut=0.85, lw=0.22); k.export(out)
 
 
 if __name__ == "__main__":
