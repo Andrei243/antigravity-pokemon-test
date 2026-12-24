@@ -1,217 +1,81 @@
-# Ponyta-Galar sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Galarian Ponyta sculpted again from nothing, from its two pictures: a white foal under a great cloud of lilac mane, its
+# tail a second cloud going to mint, puffs at its hooves and one large dark eye.
+# Traced in its 3D picture's own pixels, 1120 to the side, each part with a depth toward the viewer.
 #   blender --background --factory-startup --python sculpts/ponytagalar.py -- <the export's Ponyta-Galar.glb> <out.glb>
-# Kin of ponyta.py (the same pony: barrel, neck, head and muzzle, pointed ears, eyes on the head's sides), its flames
-# turned into cotton candy. From the pictures: a white pony with a lavender shade under the chest; a short dark violet
-# horn with a white spiral band; pointed ears lined dark violet; big violet eyes under a dark lid with a white glint;
-# a fluffy mane of fused puffs over the crown and down the nape, lilac above and turquoise below with a periwinkle band
-# between, and turquoise hooked tufts curling out of it; a tail as large as the trunk, a cloud of the same colours;
-# lilac fluffy cuffs over dark violet hooves. Built to be grown from (rapidashgalar.py takes its frame through sibling).
-# The skeleton: body (0, 0.02, 0.5), head (0, -0.18, 0.6), ears (+-0.04, -0.27, 0.86), mane (0, -0.24, 0.82),
-# legs (+-0.07, -0.16, 0.42), hinds (+-0.07, 0.2, 0.42), tail (0, 0.24, 0.56).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, lathe, ring_band, lumpy, srgb, inside, smoothstep, unit, eye_look,
-                       outward, args)
+from sculptkit import Kit, ell, tube, hull, lathe, slab, ring_band, smoothstep, unit, outward, srgb, args, sibling
 
-WHITE, SHADE, NOSTRIL = "#F7F4FA", "#DCD4E6", "#B8A8C4"
-LILAC, PERI, TURQ = "#EBCBF3", "#B7B2EC", "#97E7D0"
-HOOF, HORN, BAND, EARIN = "#4A2864", "#4B2A6C", "#F4EEF8", "#56306F"
-IRIS, IRISD, PUPIL, LIDC = "#9A72E2", "#5E3AA8", "#2A1340", "#3A1E4E"
-
-H = np.array([0, -0.315, 0.81])             # the head's centre
-HR = np.array([0.104, 0.13, 0.1])            # a quarter larger than first measured (the game's shot)
-LEG_X, FORE_Y, HIND_Y = 0.084, -0.16, 0.205   # each leg's middle, a little outside its joint so the thick legs part
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, SHADE, LILAC, LILACDK, MINT, MINTDK, PUR, INK = "#F5F2F6", "#D2CAD6", "#E0C2EC", "#C2A2D2", "#90E8D8", "#6CC6B8", "#48126C", "#17131A"
+B = L_.Short(275, 549, 0.00180, 0.72); Q = B.q / 2; at = lambda x, y, d=0.0: B.at(x / 2, y / 2, d); E = unit(*B.E); DX = np.array(B.E) * Q; N = B.N; UP = np.array([0, 0, 1.0]); KX = float(np.linalg.norm(DX))
 
 
-# --- the trunk, neck and head (ponyta.py's, on this skeleton) -------------------------------------------------------
-def trunk(k, Z=0.485, chest=-0.135, rump=0.17, rx=0.14, rz=0.18, col=WHITE):
-    k.add("barrel", ell((0, 0.02, Z), (rx, 0.22, rz)), col, "body")
-    k.add("chest", ell((0, chest, Z + 0.012), (rx - 0.008, 0.1, rz + 0.004)), col, "body")
-    k.add("rump", ell((0, rump, Z + 0.01), (rx - 0.004, 0.105, rz - 0.008)), col, "body")
-
-
-def neck(k, pts, radii, col=WHITE):
-    k.add("neck", tube(pts, radii), col, "head")
-
-
-def head(k, h=H, hr=HR, muzzle=((0, -0.398, 0.772), (0.06, 0.074, 0.057)), rot=(0, 0, 0), col=WHITE):
-    k.add("head", ell(h, hr), col, "head")
-    k.add("muzzle", ell(muzzle[0], muzzle[1], rot=rot), col, "head")
-
-
-def ears(k, root, tip, radii=(0.034, 0.026, 0.004), col=WHITE):
-    root, tip = np.array(root, float), np.array(tip, float)
-    mid = root + (tip - root) * 0.5 + np.array([0.008, 0.004, 0])
-    k.add("ear", blade([root, mid, tip], list(radii), (0, 1, 0), 0.5), col, "ear{s}", mirror=True)
-
-
-def ear_linings(k, c, n, half, up, col=EARIN):
-    k.decal(c, n, half, col, up=up, eps=0.003, rings=6, segs=28, mirror=True)
-
-
-def horn(k, base, d, length, r0, bands=((0.42, 0.012),), col=HORN, band=BAND):
-    """A solid cone of a horn from the forehead (a lathe) with white spiral bands, each (place along it, width)."""
-    d = unit(*d)
-    prof = [(0, -0.01), (r0, -0.01), (r0 * 0.93, length * 0.15), (r0 * 0.7, length * 0.45), (r0 * 0.42, length * 0.75),
-            (r0 * 0.14, length * 0.95), (0, length)]
-    k.add("horn", lathe(base, d, prof, seg=36), col, "head", fuse=False, surface="shell")
-    for i, (t, w) in enumerate(bands):
-        r = np.interp(t * length, [p[1] for p in prof[1:-1]], [p[0] for p in prof[1:-1]])
-        c = np.array(base, float) + d * t * length
-        k.add(f"hornband{i}", ring_band(c, d, r + 0.003, w, thick=0.005), band, "head",
-              fuse=False, surface="shell")
-
-
-# --- legs that are no stilts: shoulders and thighs fused over the upper legs, cuffs of cotton over the hooves --------
-def legs(k, x=LEG_X, fore=FORE_Y, hind=HIND_Y, top=0.43, col=WHITE, r=(0.078, 0.06, 0.05, 0.048),
-         shoulder=(0.078, 0.095, 0.15), thigh=(0.085, 0.115, 0.16)):
-    k.add("shoulder", ell((x - 0.004, fore + 0.008, top + 0.01), shoulder), col, "leg{s}", mirror=True)
-    k.add("fore", tube([(x, fore, top), (x + 0.002, fore - 0.006, top * 0.6), (x + 0.002, fore, top * 0.3),
-                        (x + 0.002, fore - 0.003, 0.05)], list(r)), col, "leg{s}", mirror=True)
-    k.add("thigh", ell((x - 0.004, hind + 0.012, top + 0.02), thigh), col, "hind{s}", mirror=True)
-    k.add("hind", tube([(x, hind + 0.01, top), (x + 0.002, hind + 0.02, top * 0.6), (x + 0.002, hind + 0.004, top * 0.3),
-                        (x + 0.002, hind, 0.05)], list(r)), col, "hind{s}", mirror=True)
-
-
-def hooves(k, x=LEG_X, fore=FORE_Y, hind=HIND_Y, r=0.05, h=0.062, col=HOOF):
-    for name, y, bone in (("hoof", fore - 0.003, "leg{s}"), ("hhoof", hind, "hind{s}")):
-        k.add(name, lathe((x + 0.002, y - 0.006, 0.0), (0, 0, 1), [(0, 0.0), (r * 0.95, 0.0), (r, 0.006),
-                                                                   (r * 0.96, h * 0.7), (r * 0.85, h), (0, h)],
-                          seg=32), col, bone, fuse=False, mirror=True, surface="shell")
-
-
-def cuffs(k, x=LEG_X, fore=FORE_Y, hind=HIND_Y, z=0.108, ring=0.05, ball=0.055, n=7, col=LILAC, seed=3):
-    """
-    A round cloud of cotton round each leg over the hoof, about twice the leg's width over its lower fifth: a core
-    ball and balls fused round the leg, jittered so they don't read as petals.
-    """
-    rs = np.random.RandomState(seed)
-    for name, y, bone in (("cuff", fore - 0.003, "leg{s}"), ("cuffh", hind, "hind{s}")):
-        k.add(f"{name}core", ell((x + 0.002, y, z), (ring + ball * 0.5, ring + ball * 0.5, ball * 1.1),
-                                 deform=lumpy(4, 3, 0.06)), col, bone, mirror=True)
-        for i in range(n):
-            a = 2 * math.pi * (i + rs.rand() * 0.5) / n
-            c = (x + 0.002 + math.cos(a) * ring, y + math.sin(a) * ring, z + rs.uniform(-0.012, 0.018))
-            s = ball * rs.uniform(0.85, 1.12)
-            k.add(f"{name}{i}", ell(c, (s, s, s * 0.9), sub=3), col, bone, mirror=True)
-
-
-# --- cotton: a cloud of fused puffs; the lower part painted turquoise -----------------------------------------------
-def cloud(k, name, c, r, bone, seed, lumps=10, small=0.45, spread=0.75, zr=(-0.5, 0.75), col=LILAC):
-    c, r = np.array(c, float), np.array(r, float)
-    k.add(name, ell(c, r, deform=lumpy(5, 3, 0.06)), col, bone)
-    rs = np.random.RandomState(seed)
-    m = min(r)
-    for i in range(lumps):
-        a = 2 * math.pi * (i + rs.rand() * 0.6) / lumps
-        zz = rs.uniform(*zr)
-        d = np.array([math.cos(a) * math.sqrt(1 - zz * zz), math.sin(a) * math.sqrt(1 - zz * zz), zz])
-        s = m * small * rs.uniform(0.85, 1.2)
-        k.add(f"{name}{i}", ell(c + d * r * spread, (s, s, s * 0.95), sub=3), col, bone)
-
-
-def wisp(k, name, base, d, length, r0, bone, curl=(0, 0, 1), bend=0.35, col=TURQ):
-    """A hooked tuft of cotton curling out of a cloud: a thick tapering horn of fluff, its tip bent toward curl."""
-    d = unit(*d); cu = np.array(curl, float); cu = cu - d * (cu @ d); cu /= np.linalg.norm(cu)
-    b = np.array(base, float)
-    pts = [b, b + d * length * 0.45, b + d * length * 0.8 + cu * length * bend * 0.4, b + d * length * 0.95 + cu * length * bend]
-    k.add(name, outward(blade(pts, [r0, r0 * 0.78, r0 * 0.45, r0 * 0.12], np.cross(d, cu), 0.62)), col, bone,
-          fuse=False, surface="fur")
-
-
-def band_paint(k, on, lower, upper, wave=0.016, period=0.06, soft=0.008):
-    """Turquoise below the line z = lower, periwinkle between lower and upper; each line waves a little."""
-    def w(P):
-        return wave * np.sin(P[:, 0] / period * 2.1 + P[:, 1] / period * 1.3)
-    k.paint(lambda P: inside(P[:, 2] - upper - w(P), soft), PERI, on=on)
-    k.paint(lambda P: inside(P[:, 2] - lower - w(P), soft), TURQ, on=on)
-
-
-# --- the eyes: big and violet under a dark lid, a white glint high and to the front (u runs toward the back) --------
-def pony_eye(iris=IRIS, irisd=IRISD, pupil=PUPIL, lid=LIDC, white="#FBF8FF", lidw=0.17):
-    IR, ID, PU, LI, WH = srgb(iris), srgb(irisd), srgb(pupil), srgb(lid), srgb(white)
-    def look(u, v):
-        c = np.tile(WH, (len(u), 1))
-        ir = ((u + 0.14) / 0.68) ** 2 + ((v + 0.02) / 0.8) ** 2
-        c[ir < 1] = ID
-        c[(ir < 0.62) & (v < 0.25)] = IR
-        c[((u + 0.12) / 0.3) ** 2 + ((v + 0.02) / 0.38) ** 2 < 1] = PU
-        c[((u + 0.36) / 0.2) ** 2 + ((v - 0.34) / 0.22) ** 2 < 1] = (1, 1, 1)
-        c[((u + 0.0) / 0.12) ** 2 + ((v + 0.48) / 0.1) ** 2 < 1] = (0.85, 0.8, 1.0)
-        top = 0.74 + 0.08 * u - 0.12 * u * u
-        c[v > top - lidw] = LI
-        c[np.sqrt(u * u + v * v) > 0.93] = LI
-        return c
-    return look
-
-
-def nostrils(k, c, n, mouth_c, mouth_n, col=NOSTRIL):
-    k.decal(c, n, (0.009, 0.007), col, eps=0.003, rings=4, segs=20, mirror=True)
-    k.decal(mouth_c, mouth_n, (0.024, 0.0045), col, eps=0.003, rings=3, segs=20, mirror=True)
-
-
-def ponyta_galar(src, out):
-    k = Kit(src, coat="fur")
-    trunk(k)
-    neck(k, [(0, -0.15, 0.55), (0, -0.225, 0.66), (0, -0.28, 0.77)], [0.125, 0.108, 0.095])
-    head(k, muzzle=((0, -0.42, 0.765), (0.075, 0.09, 0.07)))
-    ears(k, (0.05, -0.29, 0.885), (0.132, -0.29, 1.0), radii=(0.042, 0.032, 0.005))
-    horn(k, (0, -0.388, 0.893), (0, -0.32, 1.0), 0.12, 0.03, bands=((0.4, 0.015),))
-    legs(k)
-    hooves(k)
-    cuffs(k)
-    # a lavender shade under the chest and belly
-    k.paint(lambda P: inside(P[:, 2] - 0.37, 0.03) * inside(np.abs(P[:, 1] - 0.02) - 0.3, 0.02), SHADE,
-            on=["barrel", "chest", "rump"])
-
-    # the mane: a cloud over the crown behind the horn, swelling down the nape to the withers
-    cloud(k, "mane", (0, -0.215, 0.9), (0.115, 0.125, 0.1), "mane", 11, lumps=9)
-    for i, (c, r) in enumerate((((0, -0.19, 0.79), (0.1, 0.095, 0.09)), ((0, -0.14, 0.69), (0.1, 0.09, 0.085)),
-                                ((0, -0.1, 0.62), (0.08, 0.075, 0.07)))):
-        cloud(k, f"manen{i}", c, r, "mane" if i == 0 else "head", 20 + i, lumps=7, spread=0.8)
-    # turquoise locks hanging down each side of the neck, toward the chest
-    for i, (c, r) in enumerate((((0.105, -0.21, 0.69), (0.05, 0.055, 0.075)), ((0.115, -0.16, 0.6), (0.045, 0.055, 0.065)))):
-        k.add(f"manelock{i}", ell(c, r, deform=lumpy(4, 3, 0.08)), LILAC, "head", mirror=True)
-    band_paint(k, ["mane"], 0.725, 0.75)
-
-    # the tail: as large as the trunk, a cloud streaming back and a little up from the rump
-    k.add("tailroot", tube([(0, 0.25, 0.57), (0, 0.32, 0.6), (0, 0.38, 0.63)], [0.055, 0.07, 0.09]), LILAC, "tail")
-    cloud(k, "tail", (0, 0.47, 0.67), (0.14, 0.17, 0.17), "tail", 31, lumps=12, small=0.5)
-    cloud(k, "tailb", (0, 0.5, 0.5), (0.11, 0.13, 0.1), "tail", 32, lumps=8, small=0.5, zr=(-0.7, 0.3))
-    band_paint(k, ["tail"], 0.585, 0.61)
-    # the cuffs periwinkle below
-    k.paint(lambda P: inside(P[:, 2] - 0.085, 0.005), PERI, on=["cuff"])
-
-    # turquoise hooked tufts curling out of the mane and the tail
-    for i, (b, d, L, cu) in enumerate((((0.0, -0.27, 0.94), (-0.1, -0.2, 1), 0.08, (0, -1, 0)),
-                                       ((0.05, -0.23, 0.92), (0.8, 0.1, 0.6), 0.07, (0, 0, 1)),
-                                       ((-0.05, -0.23, 0.92), (-0.8, 0.1, 0.6), 0.07, (0, 0, 1)),
-                                       ((0.05, -0.12, 0.74), (0.9, 0.3, 0.2), 0.065, (0, 0, 1)),
-                                       ((-0.05, -0.12, 0.74), (-0.9, 0.3, 0.2), 0.065, (0, 0, 1)))):
-        wisp(k, f"wispm{i}", b, d, L, 0.022, "mane" if i < 3 else "head", cu)
-    for i, (b, d, L, cu) in enumerate((((0.03, 0.43, 0.81), (0.15, -0.25, 1), 0.075, (0, -1, 0)),
-                                       ((-0.03, 0.52, 0.81), (-0.2, 0.3, 1), 0.07, (0, 1, 0)),
-                                       ((0.11, 0.52, 0.5), (1, 0.3, -0.3), 0.075, (0, 0, 1)),
-                                       ((-0.11, 0.52, 0.5), (-1, 0.3, -0.3), 0.075, (0, 0, 1)),
-                                       ((0.0, 0.62, 0.52), (0, 1, -0.2), 0.08, (0, 0, 1)))):
-        wisp(k, f"wispt{i}", b, d, L, 0.024, "tail", cu)
-
-    # the face: nostrils and a mouth, the ears' dark linings
-    nostrils(k, (0.028, -0.505, 0.78), unit(0.25, -1, 0.1), (0.042, -0.483, 0.733), unit(0.6, -1, -0.3))
-    ear_linings(k, (0.09, -0.307, 0.942), unit(0.35, -1, 0.1), (0.017, 0.04), unit(0.5, 0, 0.85))
-
-    k.build(voxel=0.0078, band=0.004)
-
-    de = unit(0.76, -0.56, 0.2)
-    E = H + de / np.linalg.norm(de / HR) + np.array([0, -0.008, 0.004])
-    look = pony_eye()
-    def eyes(state):
-        k.decal(E, de, (0.046, 0.054), eye_look(state, look, srgb(WHITE), srgb(LIDC)), eps=0.005, rings=20, segs=56,
-                mirror=True)
-    k.eye_states(eyes)
-    k.export(out)
+def ponytagalar(src, out_):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); SH = {}; X = lambda P: B.back(P)[0] * 2.0
+    def A(n, s, bone="body", c=MAIN): SH[n] = s; b.add(n, outward(s), c, bone)                                     # fused
+    def J(n, s, bone, c, m="skin"): SH[n] = s; b.add(n, outward(s), c, bone, fuse=False, surface=m)                  # loose
+    T = lambda L, R, sg=26: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); LIM = lambda n, L, R, bone="body", c=MAIN, sg=26: A(n, T(L, R, sg), bone, c); SP = lambda n, L, R, bone="body", c=MAIN, m="shell", sg=18: J(n, T(L, R, sg), bone, c, m)
+    def egg(x, y, d, rx, ry, rz, a=0, sub=5):                 # an ellipsoid in the picture's plane, turned by a degrees
+        V, F = ell((0, 0, 0), (1, 1, 1), sub=sub); a = math.radians(a); V = np.array(V); u, w, v = V[:, 0] * rx, V[:, 1] * rz * Q, V[:, 2] * ry; return np.array(at(x, y, d)) + np.outer(u * math.cos(a) + v * math.sin(a), DX) + np.outer(w, N) + np.outer(v * math.cos(a) - u * math.sin(a), UP * Q), F
+    EL = lambda n, x, y, d, rx, ry, rz, bone="body", c=MAIN, a=0, sub=5: A(n, egg(x, y, d, rx, ry, rz, a, sub), bone, c); EJ = lambda n, x, y, d, rx, ry, rz, bone, c, m="skin", a=0, sub=4: J(n, egg(x, y, d, rx, ry, rz, a, sub), bone, c, m)
+    H_ = lambda n, P, bone="body", c=MAIN, m=3, s="shell": J(n, hull([np.array(at(*p)) for p in P], merge=m), bone, c, s); RK = lambda n, x, y, d, rx, ry, rz, bone, c, m=14, s="shell": J(n, hull(list(egg(x, y, d, rx, ry, rz, 11, 1)[0]), merge=m), bone, c, s)
+    def tris(names):                                           # the triangles of parts, in pixels with their depth
+        R = []
+        for n in names:
+            V, F = SH[n]; V = np.array(V); p = np.column_stack([X(V), V @ N]); R += [p[[f[0], f[i], f[i + 1]]] for f in F for i in range(1, len(f) - 1)]
+        return np.array(R)
+    def over(W, P, miss):                                      # how far toward the viewer the parts reach at each point
+        a, e, f = W[:, 0], W[:, 1] - W[:, 0], W[:, 2] - W[:, 0]; den = e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]; den = np.where(abs(den) < 1e-9, 1e-9, den); R = []
+        for p in P:
+            q = p - a[:, :2]; s = (q[:, 0] * f[:, 1] - q[:, 1] * f[:, 0]) / den; t = (e[:, 0] * q[:, 1] - e[:, 1] * q[:, 0]) / den; ok = (s >= -1e-3) & (t >= -1e-3) & (s + t <= 1.001); R.append((a[:, 2] + s * e[:, 2] + t * f[:, 2])[ok].max() if ok.any() else np.nan)
+        R = np.array(R); return np.where(np.isnan(R), np.nanmin(R) if (~np.isnan(R)).any() else miss, R)
+    def mark(n, O, on, bone, c, lift=0.006, m="skin", rings=0, step=14.0, cut=2):   # a crisp mark laid on parts, from any outline that doesn't cross itself
+        from mathutils.geometry import tessellate_polygon
+        O = np.array(O, float); o = []; [o.extend(p + (q - p) * t for t in np.linspace(0, 1, max(1, int(np.linalg.norm(q - p) / (step * 2.4))) + 1)[:-1]) for p, q in zip(O, np.roll(O, -1, 0))]; P = [tuple(p) for p in o]; W = [list(t) for t in tessellate_polygon([[(x, y, 0.0) for x, y in P]])]
+        area = lambda t: (P[t[1]][0] - P[t[0]][0]) * (P[t[2]][1] - P[t[0]][1]) - (P[t[2]][0] - P[t[0]][0]) * (P[t[1]][1] - P[t[0]][1]); W = [t if area(t) > 0 else t[::-1] for t in W if abs(area(t)) > 1e-6]
+        for _ in range(cut):
+            M = {}; R = []
+            def half(i, j):
+                e = (min(i, j), max(i, j))
+                if e not in M: M[e] = len(P); P.append(tuple((np.array(P[i]) + np.array(P[j])) / 2))
+                return M[e]
+            for a, e, f in W: x, y, z = half(a, e), half(e, f), half(f, a); R += [[a, x, z], [x, e, y], [z, y, f], [x, y, z]]
+            W = R
+        z = over(tris(on), np.array(P), 0.0); K = len(P); edge = {}
+        for t in W:
+            for a, e in zip(t, t[1:] + t[:1]): edge[(a, e)] = 1
+        rim = [(a, e) for a, e in edge if (e, a) not in edge]; V = np.array([at(x, y, d + lift) for (x, y), d in zip(P, z)] + [at(x, y, d - 0.012) for (x, y), d in zip(P, z)])
+        J(n, (V, W + [[K + i for i in t[::-1]] for t in W] + [f for a, e in rim for f in ([e, a, K + a], [e, K + a, K + e])]), bone, c, m)
+    oval = lambda x, y, rx, ry, a=0, n=20: [(x + rx * math.cos(t) * math.cos(math.radians(a)) - ry * math.sin(t) * math.sin(math.radians(a)), y + rx * math.cos(t) * math.sin(math.radians(a)) + ry * math.sin(t) * math.cos(math.radians(a))) for t in np.linspace(0, 2 * math.pi, n + 1)[:-1]]
+    ribbon = lambda L, w: [(x + w * nx, y + w * ny) for (x, y), (nx, ny) in zip(L, nrm(L))] + [(x - w * nx, y - w * ny) for (x, y), (nx, ny) in list(zip(L, nrm(L)))[::-1]]
+    def nrm(L): P = np.array(L, float); t = np.gradient(P, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9; return np.column_stack([-t[:, 1], t[:, 0]])
+    sheet = lambda n, P, d, th, c, bone="body", m="skin": J(n, slab([((x - P[0][0]) * KX, (P[0][1] - y) * Q) for x, y in P], np.array(at(P[0][0], P[0][1], d)), unit(*DX), UP, th), bone, c, m)
+    def drum(n, x, y, d, o, rs, bone, m="metal", sg=28, cap=6):  # rings one on another, facing o: (radius, colour)
+        o = unit(*o); c_ = np.array(at(x, y, d)); [J(f"{n}{i}", lathe(c_ + o * i * 4 * Q, o, [(0, -14 * Q), (r * Q, -14 * Q), (r * Q, 2 * Q), (r * 0.86 * Q, cap * Q), (0, cap * Q)], seg=sg), bone, col, m) for i, (r, col) in enumerate(rs)]
+    band = lambda n, x, y, d, o, r, w, bone, c, m="skin", sg=30: J(n, lathe(np.array(at(x, y, d)), unit(*o), [(0, -w * Q), (r * 0.98 * Q, -w * Q), (r * Q, 0), (r * 0.96 * Q, w * Q), (0, w * Q)], seg=sg), bone, c, m)
+    P2 = lambda O, soft=2.4: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O))); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); shade = lambda on, c, f=0.45, z0=0.03, z1=-0.10: b.paint(lambda P: f * smoothstep(z0, z1, P @ N), c, on=on)
+    def face(places, half, out, look, lid, lids=None, **kw): b.build(voxel=0.0070, smooth=4, band=0.003, wband=0.034); L_.eyes(b, k, B, [(at(x, y, d), n) for x, y, d, n in places], half, out, look, lid, **{**dict(rimwide=1.18, cut=(0.12, 0.35), shut=1.0, lw=0.26), **kw}); k.export(out_)
+    def iris(white, col, pupil=INK, cx=0.0, cy=0.0, r=(0.46, 0.66), p=(0.18, 0.44)):
+        def look(u_, v): c = np.tile(srgb(white), (len(u_), 1)); c[np.hypot((u_ - cx) / r[0], (v - cy) / r[1]) < 1] = srgb(col); c[np.hypot((u_ - cx) / p[0], (v - cy) / p[1]) < 1] = srgb(pupil); return c
+        return look
+    LIM("trunk", [(330, 670, 0.0), (430, 688, 0.0), (545, 682, 0.0)], [86, 90, 88]); EL("chest", 318, 670, 0.0, 80, 112, 84); LIM("neck", [(318, 630, 0.0), (296, 545, 0.006), (276, 480, 0.010)], [74, 60, 60], "head"); EL("head", 246, 500, 0.020, 112, 92, 92, "head"); LIM("muz", [(176, 536, 0.034), (122, 556, 0.040)], [58, 44], "head"); mark("nos", oval(98, 575, 4, 10, 20, 10), ["muz"], "head", PUR, 0.006, step=6.0)
+    sheet("ear", [(252, 392), (330, 374), (446, 385), (354, 500), (286, 440)], 0.090, 0.026, MAIN, "earR"); sheet("earin", [(286, 431), (342, 408), (426, 403), (342, 489)], 0.106, 0.012, PUR, "earR"); LIM("earL", [(200, 420, -0.060), (226, 370, -0.080), (262, 330, -0.090)], [20, 18, 2], "earL")
+    # the cloud of the mane
+    for i, (x, y, d, rx, ry, rz) in enumerate(((318, 296, 0.0, 118, 78, 96), (228, 318, 0.020, 76, 58, 80), (420, 324, -0.010, 82, 80, 84), (436, 436, -0.020, 68, 92, 70), (196, 392, 0.040, 60, 44, 60), (380, 400, -0.030, 90, 90, 70), (300, 350, 0.040, 70, 50, 56))): EL(f"puff{i}", x, y, d, rx, ry, rz, "head", LILAC, 0, 4)
+    SP("lock", [(258, 384, 0.090), (222, 432, 0.126), (142, 462, 0.120)], [44, 36, 6], "head", LILAC, "fur"); SP("lock2", [(190, 400, 0.080), (142, 420, 0.090), (128, 456, 0.090)], [26, 18, 4], "head", LILAC, "fur"); SP("horn", [(170, 410, 0.110), (154, 368, 0.112), (136, 330, 0.112)], [23, 16, 1.4], "head", PUR); band("hr", 162, 384, 0.111, -DX / KX * 0.35 + UP * 0.93, 21, 5, "head", MAIN)
+    EL("mint1", 426, 556, -0.020, 50, 54, 50, "head", MINT); EL("mint2", 196, 680, -0.030, 62, 104, 56, "head", MINT); EL("mint3", 214, 790, -0.030, 50, 60, 44, "head", MINT); [LIM(f"mt{i}", [(x, y, d), ((x + u_) / 2, (y + v) / 2 + 6, d), (u_, v, d)], [r, r * 0.66, 1.5], "head", MINT) for i, (x, y, u_, v, r, d) in enumerate(((214, 268, 243, 197, 24, 0.0), (208, 330, 174, 252, 20, 0.020), (462, 344, 523, 299, 28, -0.010), (170, 790, 82, 772, 30, -0.030), (190, 830, 118, 874, 32, -0.030), (230, 810, 276, 882, 28, -0.030)))]
+    # legs in their puffs
+    for bn, L, R, p_, h in (("legR", [(332, 740, 0.060), (358, 850, 0.070), (366, 960, 0.070)], [66, 38, 27], ((345, 1006, 0.080, 66, 52, 62), (330, 964, 0.076, 36, 32, 44), (378, 966, 0.076, 34, 30, 42)), (320, 1078, 0.080)), ("legL", [(292, 760, -0.050), (302, 860, -0.050), (292, 936, -0.050)], [48, 31, 25], ((254, 984, -0.050, 54, 46, 52), (240, 940, -0.050, 32, 30, 38), (300, 942, -0.050, 32, 28, 38)), (244, 1046, -0.050)), ("hindR", [(580, 716, 0.050), (606, 810, 0.056), (652, 862, 0.056), (656, 940, 0.056)], [76, 50, 30, 25], ((652, 990, 0.060, 60, 50, 56), (628, 946, 0.060, 32, 30, 40), (684, 946, 0.060, 32, 30, 40)), (634, 1058, 0.060)), ("hindL", [(480, 770, -0.060), (494, 830, -0.060), (482, 910, -0.060)], [50, 29, 25], ((468, 964, -0.060, 54, 48, 50), (440, 924, -0.060, 30, 28, 36), (494, 922, -0.060, 30, 28, 36)), (448, 1026, -0.060))):
+        LIM("l" + bn, L, R, bn); [EL(f"p{bn}{i}", *q_, bn, LILAC, 0, 4) for i, q_ in enumerate(p_)]; x, y, z = h; band("h" + bn, x, y - 4, z, UP, 40, 24, bn, PUR, "shell"); x, y, z = p_[0][:3]; SP("tu" + bn, [(x + 44, y + 24, z), (x + 70, y + 26, z), (x + 88, y + 2, z)], [15, 10, 1], bn, LILAC, "fur")
+    # the cloud of the tail
+    for i, (x, y, d, rx, ry, rz, c_) in enumerate(((640, 530, -0.020, 84, 92, 84, LILAC), (730, 480, -0.020, 90, 76, 84, LILAC), (850, 498, -0.020, 90, 82, 84, LILAC), (930, 580, -0.020, 76, 76, 80, LILAC), (780, 610, -0.010, 110, 100, 90, LILAC), (884, 730, -0.010, 120, 90, 90, MINT), (790, 760, -0.010, 60, 60, 70, MINT), (980, 700, -0.020, 60, 74, 74, MINT), (890, 850, -0.010, 134, 90, 90, MINT), (950, 790, -0.020, 74, 80, 78, MINT))): EL(f"tl{i}", x, y, d, rx, ry, rz, "tail", c_, 0, 4)
+    [LIM(f"tt{i}", [(x, y, -0.010), ((x + u_) / 2, (y + v) / 2 + 6, -0.010), (u_, v, -0.010)], [r, r * 0.7, 1.5], "tail", MINT) for i, (x, y, u_, v, r) in enumerate(((730, 416, 676, 366, 26), (784, 418, 738, 353, 28), (970, 640, 1024, 576, 32), (790, 800, 720, 808, 28), (830, 910, 768, 926, 30), (880, 920, 972, 970, 40), (930, 890, 982, 896, 30), (860, 930, 918, 1010, 36)))]
+    shade(["trunk", "chest", "neck"], SHADE, 0.45); EYE = [(-0.92, -0.80), (-0.98, -0.30), (-0.92, 0.25), (-0.68, 0.68), (-0.30, 0.92), (0.15, 0.98), (0.60, 0.80), (0.92, 0.40), (0.98, 0.0), (0.80, -0.38), (0.45, -0.68), (0.0, -0.88), (-0.50, -0.96)]
+    def look(u_, v): c = np.tile(srgb(PUR), (len(u_), 1)); c[np.hypot((u_ + 0.42) / 0.30, (v - 0.34) / 0.42) < 1] = srgb("#FFFFFF"); c[(v < -0.44 + 0.35 * u_) & (v < -0.20)] = srgb(MINT); return c
+    face([(230, 510, 0.0, N * 0.99), (150, 500, -0.02, N * 0.30 - E * 0.94)], (0.0275, 0.0350), EYE, look, MAIN, lw=0.20)
 
 
 if __name__ == "__main__":
-    ponyta_galar(*args())
+    ponytagalar(*args())
