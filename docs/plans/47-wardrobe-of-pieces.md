@@ -623,6 +623,7 @@ the second is the two bags and the long skirt, **24 rows**.
 - [~] Decisions 3 and 4 answered 2026-12-01 at their defaults (the plain look unchanged until WD3's gate; the chibi player first). Decisions 1 and 2 answered and the face decided (2026-11-13: route b, everyone, a modelled face); 5 answered 2026-11-22 (all six new garments, no new slots, a lot more clothing); 3 and 4 open
 - [~] WD1 · The reader, the format and both kits' files built behind "no file, no change" (2026-11-13); the boards approved 2026-12-14; the files are built at release
 - [x] WD2 · Every garment of today as a piece (2026-12-22; "WD2 as built"; the boards wait for the user's eye with WD3's gate)
+- [x] The people's looks and motion (2026-12-24, on the user's word, "focus on their looks and their animations"; style guide, "Manners" and "Hair and clothes since 2026-12-24"): hair of clumps, tailored clothes, hands and shoes in both kits' files, a manner for each look, a new walk and run for the chibi kit, a guard on the battle's platform; every one of the table's 1,004 looks is made from the files, the largest mesh 46,855 vertices. Not touched: the faces (one shape and one resting look for all)
 - [ ] WD3 · The switch thrown
 - [~] WD4 · New shapes: the first session built (every top's shape and the boots, 73 of the 97 owed rows, 2026-12-24), **waiting for the user's look at its boards; nothing sells one**. The second session: the shoulder bag, the waist bag and tote, the long skirt (24 rows)
 - [ ] WD5 · The grown player

@@ -37,6 +37,9 @@ internal struct CharacterPose
 
     public Emote Emote;
 
+    /// <summary>On guard: a trainer on their platform before the send-out (style guide, "Characters", "Manners").</summary>
+    public bool Ready;
+
     /// <summary>Seconds since the emote began.</summary>
     public float EmoteTime;
 

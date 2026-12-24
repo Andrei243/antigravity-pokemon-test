@@ -263,7 +263,10 @@ static class Cli
             var images = new List<byte[]> { await File.ReadAllBytesAsync(drawn) };
             string? before = b.From == null ? null : Path.Combine(dir, (Briefs.Before(all, b)?.Slug ?? Briefs.SlugOf(b.From)) + ".jpg");
             if (before != null && File.Exists(before)) images.Add(await File.ReadAllBytesAsync(before));
-            Console.Write($"{b.Set}/{b.Slug} shiny ... ");
+            // One of ours that evolves from a Pokémon of the games is shown that Pokémon's own shiny (the references
+            // outside the repository, never committed)
+            else if (ForebearShiny(root, b) is { } official) images.Add(await File.ReadAllBytesAsync(official));
+            Console.Write($"{b.Set}/{b.Slug} shiny{(images.Count > 1 ? " with its family" : "")} ... ");
             var result = await Ask(http, model, size, b.ShinyPrompt(images.Count > 1), dir, images);
             if (result.Bytes == null)
             {
@@ -283,13 +286,36 @@ static class Cli
         return failed == 0 ? 0 : 1;
     }
 
+    /// <summary>
+    /// The shiny picture of the Pokémon one of ours evolves from, by our number (2000 and the species', or a region's
+    /// block and the species' for one that evolves from a regional form), or null.
+    /// </summary>
+    static string? ForebearShiny(string root, Brief b)
+    {
+        if (b.Set == "carpathia" || !int.TryParse(b.Slug.Split('-')[0], out int number) || number < 2000) return null;
+        int cut = root.Replace('\\', '/').IndexOf("/.claude/worktrees/", StringComparison.Ordinal);
+        string refs = Environment.GetEnvironmentVariable("REFERENCES") ?? Path.Combine(cut >= 0 ? root[..cut] : root, "..", "references");
+        string id = (number - 2000).ToString();
+        if (number >= 4000)
+        {
+            string region = (number / 1000) switch { 4 => "Alola", 5 => "Galar", 6 => "Hisui", _ => "Paldea" };
+            string plain = Path.Combine(refs, "pokemon");
+            string? species = Directory.Exists(plain) ? Directory.GetFiles(plain, $"{number % 1000}_*_3d.png").Select(f => Path.GetFileName(f).Split('_')[1]).OrderBy(n => n.Length).FirstOrDefault() : null;
+            string? form = species == null ? null : Directory.GetFiles(plain, $"*_{species}-{region}*_3d.png").Select(Path.GetFileName).FirstOrDefault();
+            if (form == null) return null;
+            id = form.Split('_')[0];
+        }
+        string path = Path.Combine(refs, "shiny", id + ".png");
+        return File.Exists(path) ? path : null;
+    }
+
     record Reply(byte[]? Bytes, string? Error, bool Fatal);
 
     static async Task<Reply> Ask(HttpClient http, string model, string size, string prompt, string dumpDir, IReadOnlyList<byte[]> images, string aspect = "1:1")
     {
         var input = new List<object> { new { type = "text", text = prompt } };
         foreach (var image in images)
-            input.Add(new { type = "image", data = Convert.ToBase64String(image), mime_type = "image/jpeg" });
+            input.Add(new { type = "image", data = Convert.ToBase64String(image), mime_type = image[0] == 0x89 ? "image/png" : "image/jpeg" });
         var body = JsonSerializer.Serialize(new
         {
             model,

@@ -181,6 +181,7 @@ if (mode == "boutique") h.BoutiqueMode();
 if (mode == "wardrobe") h.WardrobeMode();
 if (mode == "daycare") h.DayCareMode();
 if (mode == "cast") h.CastMode();
+if (mode == "motion") h.MotionMode();
 if (mode == "export") h.ExportMode();
 if (mode == "contests") h.SuperContestsMode();
 if (mode == "capsules") h.CapsulesMode();

@@ -116,6 +116,9 @@ internal sealed class CharacterStyle
     public HeldProp Holds;
     public Color? PropColor;
 
+    /// <summary>How they stand (style guide, "Characters", "Manners"); left out, the rule's (<see cref="Manners.Of"/>).</summary>
+    public Manner? Manner;
+
     /// <summary>Relative size: adults stand a little taller than the kids.</summary>
     public float Height = 1f;
 

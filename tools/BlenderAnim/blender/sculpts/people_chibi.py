@@ -21,6 +21,10 @@ EYE_Y = H[1] - f["EyeDrop"]; EYE_X = f["EyeHalf"]
 ADULT = build in ("Adult", "Elder")
 PALM = WR + (WR - EL) / np.linalg.norm(WR - EL) * 0.044
 MIR = np.array([-1.0, 1, 1])
+OFF = 0.014                      # how far a garment stands off the body
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import people_wear
+mk = people_wear.Wear(pp, dict(PALM=PALM, WR=WR, EL=EL, SH=SH, AN=AN, KN=KN, LT=LT, TW=TW, TD=TD, AR=AR, LR=LR, HIP=HIP, WAIST=WAIST, CHEST=CHEST, NECK=NECK, OFF=OFF, ADULT=ADULT))
 
 
 def want(name):
@@ -73,12 +77,11 @@ if want("body"):
     pp.add("upper", T([SH, EL], [AR * 0.92, AR * 0.86]), P, "upperArm.{s}", mirror=True)
     pp.add("fore", T([EL, WR], [AR * 0.86, AR * 0.8]), P, "foreArm.{s}", mirror=True)
     piece("body.arms", "skin")
-    pp.add("hand", E(PALM, (0.04, 0.046, 0.04)), P, "hand.{s}", mirror=True)
-    pp.add("thumb", E(PALM + (-0.012, -0.004, 0.034), (0.016, 0.022, 0.016)), P, "hand.{s}", mirror=True)
-    piece("body.hands", "skin")
+    mk.hand()
+    piece("body.hands", "skin", voxel=0.0048, smooth=2)
 
-    pp.add("thigh", T([LT, KN], [LR * 0.9, LR * 0.82]), P, "thigh.{s}", mirror=True)
-    pp.add("shin", T([KN, AN + (0, 0.01, 0)], [LR * 0.82, LR * 0.74]), P, "shin.{s}", mirror=True)
+    pp.add("thigh", T([LT, lerp(LT, KN, 0.5), KN], [LR * 0.98, LR * 0.92, LR * 0.76]), P, "thigh.{s}", mirror=True)
+    pp.add("shin", T([KN, lerp(KN, AN, 0.35) + (0, 0, -0.006), AN + (0, 0.01, 0)], [LR * 0.76, LR * 0.82, LR * 0.58]), P, "shin.{s}", mirror=True)
     piece("body.legs", "skin")
     pp.add("foot", E((AN[0], 0.034, 0.03), (0.046, 0.034, 0.08)), P, "foot.{s}", mirror=True)
     pp.add("ankle", T([AN + (0, 0.02, 0), (AN[0], 0.04, 0.0)], [LR * 0.72, 0.04]), P, "foot.{s}", mirror=True)
@@ -185,20 +188,10 @@ if want("face"):
     piece("face.Glasses", "glasses")
 
 # ---------------------------------------------------------------------------------------------------------------- hair
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import people_hair
+
 HC = H + (0, 0.02, -0.02)        # the hair's middle, a little up and back of the head's
-
-
-def hairline(low=0.5, wide=1.25, jaw=-0.42):
-    """A window in the hair's shell for the face: up to `low` of the radius above the middle, `wide` radians to each side."""
-    def cut(Q):
-        d = Q - H
-        az = np.abs(np.arctan2(d[:, 0], d[:, 2]))
-        el = d[:, 1] / R
-        face = (az < wide) & (el < low - 0.12 * (az / wide) ** 2)
-        under = (az < 2.2) & (el < jaw - 0.25 * np.clip((az - 1.2) / 1.0, 0, 1))
-        nape = el < -0.78
-        return (face | under | nape).astype(float)
-    return cut
 
 
 def cap(k=1.05, low=0.5, wide=1.25, ear=-0.12, nape=-0.62, top=None, c=None, r=None, name="shell"):
@@ -222,152 +215,16 @@ def cap(k=1.05, low=0.5, wide=1.25, ear=-0.12, nape=-0.62, top=None, c=None, r=N
     pp.add(name, E(HC if c is None else c, rr, deform=deform, sub=5), P, "head")
 
 
-def shell(k=1.05, **kw):
-    cap(k, **kw)
-
-
-def lock(a, b, ra, rb, bone="head", name="lock", mid=None, mirror=False):
-    """A lock of hair from a to b, bowed out through mid when given."""
-    pts = [a, b] if mid is None else [a, mid, b]
-    rs = [ra, rb] if mid is None else [ra, (ra + rb) * 0.55, rb]
-    pp.add(name, T(pts, rs, seg=10, per=3), P, bone, mirror=mirror)
-
-
-def fringe(spec, start=0.62, hatted=False):
-    """
-    Locks over the brow: (az, how low the tip comes as a share of the radius above the middle, lean) each. Under a hat
-    they lie closer, so none comes out through the crown's front.
-    """
-    root, bow, thick = (0.86, 1.0, 0.07) if hatted else (0.96, 1.09, 0.085)
-    for i, (az, low, lean) in enumerate(spec):
-        lock(on_head(az, math.asin(start), root), on_head(az + lean, math.asin(low), 1.06), thick, 0.02,
-             name=f"fringe{i}", mid=on_head(az + lean * 0.5, math.asin((start + low) / 2 + 0.06), bow))
-
-
-def sides_and_back(hatted):
-    """Locks down the sides and the back, to just under the ears."""
-    for i, (az, el0, el1, r) in enumerate([(1.45, 0.25, -0.38, 0.07), (2.0, 0.2, -0.5, 0.075), (2.6, 0.15, -0.6, 0.08)]):
-        lock(on_head(az, el0, 1.0), on_head(az, el1, 1.1), r, 0.03, name=f"side{i}", mirror=True)
-    lock(on_head(math.pi, 0.1, 1.0), on_head(math.pi, -0.66, 1.1), 0.085, 0.04, name="back")
-    # The mass the back's locks lie on: without it they hung apart and the nape's skin showed between them
-    pp.add("nape", E(H + (0, -R * 0.24, -R * 0.4), (R * 0.88, R * 0.6, R * 0.66), sub=4), P, "head")
-    if not hatted:
-        # Locks laid over the crown from its middle: they follow its round (straight ones made it a tent)
-        for i, az in enumerate((0.0, 0.9, -0.9, 2.2, -2.2)):
-            lock(HC + head_dir(az, 1.38) * R * 1.0, HC + head_dir(az, 0.62) * R * 1.04, 0.045, 0.045, name=f"top{i}", mid=HC + head_dir(az, 1.0) * R * 1.03)
-
-
-SHORT_FRINGE = [(-0.95, 0.02, -0.12), (-0.62, 0.2, -0.1), (-0.28, 0.3, -0.06), (0.06, 0.2, 0.05), (0.4, 0.3, 0.06), (0.7, 0.18, 0.1), (0.98, 0.02, 0.12)]
-
-
 def hair(cut, hatted):
-    # Under a hat the crown is the hat's: no locks over the top, and the fringe starts lower
-    start = 0.5 if hatted else 0.64
-    if cut == "Bald":
-        # A band of short hair round the back and the sides, the crown bare
-        cap(1.03, low=1.2, wide=1.5, ear=-0.2, nape=-0.6, top=0.38)
-        return None, None
-    if cut == "Bowl":
-        # One round mass cut straight across the brow, sloping down past the ears to the nape
-        cap(1.0, low=0.22, wide=1.5, ear=0.0, nape=-0.55, c=H + (0, 0.03, -0.015), r=(R * 1.13, R * 1.06, R * 1.12))
-        return None, None
-    if cut == "Afro" and hatted:
-        # What a hat leaves of it: a wide roll round the back and the sides, pressed down under the crown
-        c = H + (0, -R * 0.12, -R * 0.42)
-        rad = np.array([R * 1.22, R * 0.6, R * 0.98])
-        pp.add("mass", E(c, rad, sub=4), P, "head")
-        for i, deg in enumerate((75, 105, 135, 165, 195, 225, 255, 285)):
-            a = math.radians(deg)
-            for j, y in enumerate((0.12, -0.5)):
-                pp.add(f"curl{i}{j}", E(c + unit(math.sin(a), y, math.cos(a)) * rad * 0.92, (R * 0.24,) * 3, sub=2), P, "head")
-        shell(1.03, low=0.42, wide=1.2)
-        return None, None
-    if cut == "Afro":
-        c = H + (0, R * 0.4, -R * 0.2)
-        rad = np.array([R * 1.3, R * 0.95, R * 1.15])
-        pp.add("mass", E(c, rad, sub=4), P, "head")
-        dirs = [(0, 1, 0), (0, 0.75, 0.65), (0.5, 0.7, 0.5), (-0.5, 0.7, 0.5)]
-        for y in (0.6, 0.1):
-            for deg in (70, 115, 160, 200, 245, 290):
-                a = math.radians(deg)
-                dirs.append((math.sin(a), y, math.cos(a)))
-        for i, d in enumerate(dirs):
-            pp.add(f"curl{i}", E(c + unit(*d) * rad * 0.9, (R * 0.28,) * 3, sub=2), P, "head")
-        shell(1.03, low=0.42, wide=1.2)
-        return None, None
-    if cut == "Curls":
-        shell(1.02, low=0.4, wide=1.15)
-        dirs = [] if hatted else [(0, 1, 0)]
-        for y, count in ((0.75, 6), (0.4, 9), (0.02, 10), (-0.36, 8)):
-            if hatted and y > 0.3:
-                continue
-            for i in range(count):
-                a = (i + (0.5 if count % 2 == 0 else 0)) / count * 2 * math.pi
-                d = (math.sin(a), y, math.cos(a))
-                if d[2] > 0.3 and y < 0.38:
-                    continue
-                dirs.append(d)
-        for x in (-0.55, -0.18, 0.18, 0.55):
-            dirs.append((x, 0.5 + abs(x) * 0.15, 0.82))
-        for i, d in enumerate(dirs):
-            pp.add(f"curl{i}", E(HC + unit(*d) * R, (R * 0.21,) * 3, sub=2), P, "head")
-        return None, None
-    if cut == "Spiky":
-        shell(1.04)
-        spikes = [(0.0, 1.2, 0.0), (0.9, 0.95, 0.2), (-0.9, 0.95, 0.2), (2.0, 0.9, 0.1), (-2.0, 0.9, 0.1), (3.14, 0.8, 0.0),
-                  (1.5, 0.35, 0.0), (-1.5, 0.35, 0.0), (2.5, 0.2, 0.0), (-2.5, 0.2, 0.0), (3.14, 0.1, 0.0)]
-        for i, (az, el, _) in enumerate(spikes):
-            if hatted and el > 0.5:
-                continue
-            d = head_dir(az, el)
-            pp.add(f"spike{i}", cone(HC + d * R * 0.8, HC + d * R * 1.55 + (0, R * 0.08, 0), R * 0.3, 0.012), P, "head")
-        fringe([(-0.75, 0.26, -0.22), (-0.3, 0.16, -0.12), (0.2, 0.28, 0.14), (0.7, 0.2, 0.2)], start, hatted)
-        sides_and_back(True)
-        return None, None
-    if cut in ("Swept", "Bun"):
-        # Combed back off a high brow
-        shell(1.05, low=0.66, wide=1.1)
-        if not hatted:
-            # One full mass over the top, higher at the brow, with a few broad locks lying back over it
-            pp.add("pomp", E(H + (0, R * 0.7, R * 0.08), (R * 0.8, R * 0.4, R * 0.78), pitch=-0.22, sub=4), P, "head")
-        lock(H + (R * 0.8, R * 0.42, R * 0.45), H + (R * 0.62, -R * 0.25, -R * 0.75), 0.065, 0.045, name="sideA", mirror=True)
-        lock(H + (R * 0.92, R * 0.05, R * 0.35), H + (R * 0.7, -R * 0.45, -R * 0.55), 0.055, 0.04, name="sideB", mirror=True)
-        if cut == "Bun":
-            back = unit(0, -0.12, -1) if hatted else unit(0, 0.56, -0.83)      # low on the nape under a hat
-            pp.add("knot", E(H + back * R * 1.2, (R * 0.38,) * 3), P, "head")
-            pp.add("twist", torus(H + back * R * 1.0, R * 0.3, 0.022, pitch=math.atan2(back[2], back[1]), seg=16, ring=6), SHADE, "head")
-        return None, None
-    # Short, Long, Braids, Bunches, Ponytail: a fringe, locks down the sides and the back
-    shell(1.05)
-    fringe(SHORT_FRINGE, start, hatted)
-    sides_and_back(hatted)
-    if cut == "Long":
-        pp.add("fall", E(H + (0, -R * 0.75, -R * 0.5), (R * 0.98, R * 1.0, R * 0.5), sub=4), P, "hair")
-        for i, x in enumerate((-0.55, -0.18, 0.18, 0.55)):
-            lock(H + (x * R, -R * 0.2, -R * 0.82 + abs(x) * R * 0.25), H + (x * R * 1.12, -R * 1.65, -R * 0.6 + abs(x) * R * 0.2),
-                 0.1, 0.05, bone="hair", name=f"fall{i}")
-        lock(H + (R * 0.9, -R * 0.05, R * 0.18), H + (R * 0.92, -R * 1.05, R * 0.12), 0.065, 0.035, name="cheek", mirror=True)
-    if cut == "Braids":
+    if people_hair.make(cut, pp, H, R, hatted, NECK, K):
         root = H + (R * 0.88, -R * 0.42, -R * 0.02)
         sh = V((0.175, NECK + 0.025, 0.11)); end = V((0.165, CHEST - 0.045, TD + 0.045))
-        lock(root, sh, 0.05, 0.042, name="plait", mirror=True)
+        pp.add("plait", T([root, sh], [0.05, 0.042], seg=12), P * 0.6 + SHADE * 0.4, "head", fuse=False, mirror=True)
         for i in range(4):
             at = lerp(sh, end, (i + 0.5) / 4)
             pp.add(f"bead{i}", E(at, (0.04, np.linalg.norm(end - sh) / 4 * 0.62, 0.034)), P, "head", fuse=False, mirror=True)
-        pp.add("tie", E(end + (0, -0.012, 0), (0.024,) * 3, sub=2), W, "head", fuse=False, mirror=True)
+        pp.add("tie", E(end + (0, -0.012, 0), (0.026,) * 3, sub=3), W, "head", fuse=False, mirror=True)
         pp.add("tuft", cone(end + (0, -0.03, 0), end + (0, -0.07, 0), 0.026, 0.008), P, "head", fuse=False, mirror=True)
-    if cut == "Bunches":
-        tie = H + (R * 0.92, R * 0.3, -R * 0.15)
-        pp.add("bunch", T([tie, H + (R * 1.32, R * 0.42, -R * 0.22), H + (R * 1.4, -R * 0.3, -R * 0.16)], [R * 0.2, R * 0.18, R * 0.06]),
-               P, "hair", mirror=True)
-        pp.add("tie", E(tie + (R * 0.08, 0, 0), (R * 0.12,) * 3, sub=2), W, "hair", fuse=False, mirror=True)
-    if cut == "Ponytail":
-        back = unit(0, 0.05, -1) if hatted else unit(0, 0.45, -0.9)
-        tie = H + back * R * 1.1
-        pp.add("tail", T([tie, tie + (0, -R * 0.25, -R * 0.38), H + (0, -R * 1.45, -R * 1.2)], [R * 0.2, R * 0.19, R * 0.05]), P, "hair")
-        pp.add("tie", torus(tie + back * R * 0.06, R * 0.15, 0.02, pitch=math.atan2(back[2], back[1]), seg=14, ring=6), W, "hair", fuse=False)
-    return None, None
-
 
 CUTS = ["Short", "Spiky", "Long", "Swept", "Afro", "Bun", "Braids", "Bunches", "Bowl", "Ponytail", "Curls", "Bald"]
 for cut in CUTS:
@@ -377,15 +234,7 @@ for cut in CUTS:
         name = f"hair.{cut}" + (".hat" if hatted else "")
         if not want(name):
             continue
-        window, extra = hair(cut, hatted)
-
-        def both(Q, window=window, extra=extra):
-            m = np.zeros(len(Q))
-            if window is not None:
-                m = np.maximum(m, window(Q))
-            if extra is not None:
-                m = np.maximum(m, extra(Q))
-            return m
+        hair(cut, hatted)
         piece(name, "hair", voxel=0.012, smooth=7)
 
 # ---------------------------------------------------------------------------------------------------------------- hats
@@ -501,7 +350,6 @@ for kind in HATS:
         piece("hat." + kind, "hat", cut=hat(kind))
 
 # ---------------------------------------------------------------------------------------------------------------- tops
-OFF = 0.014                      # how far a garment stands off the body
 CH_C = V((0, lerp(WAIST, NECK, 0.52), 0)); CH_R = V((TW * 0.95, (NECK - WAIST) * 0.66, TD * 0.95))
 
 
@@ -520,8 +368,10 @@ def sleeves(to=1.0, r=1.14, name="sleeve"):
         end = lerp(SH, EL, to * 2 * 0.62)
         pp.add(name, T([SH, end], [AR * r, AR * r * 1.02]), P, "upperArm.{s}", mirror=True)
         return
-    pp.add(name + "U", T([SH, EL], [AR * r, AR * r * 0.95]), P, "upperArm.{s}", mirror=True)
-    pp.add(name + "F", T([EL, lerp(EL, WR, 0.93)], [AR * r * 0.95, AR * r * 0.92]), P, "foreArm.{s}", mirror=True)
+    # Only the shoulder is fused with the body: fused further down, a sleeve grew into the coat's side and tore out of it as the arm moved
+    pp.add(name + "U", T([SH, lerp(SH, EL, 0.55)], [AR * r, AR * r * 0.96]), P, "upperArm.{s}", mirror=True)
+    pp.add(name + "E", T([lerp(SH, EL, 0.2), lerp(SH, EL, 0.6), EL], [AR * r * 0.86, AR * r * 0.985, AR * r * 0.95], seg=20, per=4), P, "upperArm.{s}", mirror=True, fuse=False)
+    pp.add(name + "F", T([EL, lerp(EL, WR, 0.93)], [AR * r * 0.95, AR * r * 0.92], seg=20, per=4), P, "foreArm.{s}", mirror=True, fuse=False)
 
 
 def stripes_on(parts, period=0.062, lo=HIP, hi=NECK):
@@ -533,31 +383,28 @@ if want("top.Shirt"):
     torso_shell(HIP + 0.03)
     sleeves(1.0, 1.1)
     stripes_on(["bodychest", "bodywaist", "bodyhem", "sleeve"])
+    mk.hem(HIP + 0.037, h=0.009, t=0.004); mk.cuff(AR * 1.1 * 0.9, h=0.012, t=0.0065)
     piece("top.Shirt", "top", "torso,arms")
 if want("top.Tee"):
     torso_shell(HIP + 0.03)
     sleeves(0.5, 1.16)
     stripes_on(["bodychest", "bodywaist", "bodyhem", "sleeve"])
-    pp.paint(lambda Q: inside(np.hypot(Q[:, 0], (Q[:, 1] - NECK) * 1.2) - 0.056, 0.003), A, on=["bodychest"])     # the neckband
+    mk.neckband(A); mk.hem(HIP + 0.037, h=0.008, t=0.004)
+    e = lerp(SH, EL, 0.62); mk.loop(e, AR * 1.17, AR * 1.17, 0.008, 0.006, A, "upperArm.{s}", tilt=EL - SH, mirror=True, seg=22)
     piece("top.Tee", "top", "torso")
 if want("top.Jacket"):
     torso_shell(HIP + 0.015)
     sleeves(1.0, 1.2)
-    # A ribbed band at the hem and the cuffs, a zip down the front and two pocket flaps
-    pp.paint(lambda Q: inside(Q[:, 1] - (HIP + 0.045), 0.003), SHADE, on=["bodyhem", "bodywaist"])
-    cuff = lerp(EL, WR, 0.74)
-    pp.paint(lambda Q: inside(Q[:, 1] - cuff[1], 0.003) * (np.abs(Q[:, 0]) > TW + 0.02), SHADE, on=["sleeveF"])
-    pp.paint(lambda Q: inside(np.abs(Q[:, 0]) - 0.007, 0.002) * (Q[:, 2] > 0) * (Q[:, 1] < NECK - 0.02), A, on=["body"])
-    pp.paint(lambda Q: inside(np.maximum(np.abs(np.abs(Q[:, 0]) - TW * 0.55) - 0.03, np.abs(Q[:, 1] - (WAIST - 0.01)) - 0.006), 0.002) * (Q[:, 2] > 0),
-             SHADE, on=["body"])
+    # A ribbed band at the hem and the cuffs, a stand collar, a zip down the front with its pull and two slanted pockets
+    mk.hem(HIP + 0.036, h=0.021, t=0.009, n=30); mk.cuff(AR * 1.2 * 0.86, h=0.017, t=0.009, n=14); mk.loop((0, NECK - 0.003, 0.0), 0.073, 0.066, 0.02, 0.009, P, "spine", tilt=(0, 1, 0.16)); mk.loop((0, NECK + 0.013, 0.003), 0.0735, 0.0665, 0.005, 0.0098, A, "spine", tilt=(0, 1, 0.16))
+    ys = np.linspace(NECK - 0.03, HIP + 0.02, 9); mk.add(strip([(0, y, mk.front(0, y) + 0.0025) for y in ys], [0.0062] * 9, 0.007), A, "spine"); mk.add(E((0, CHEST + 0.004, mk.front(0, CHEST) + 0.006), (0.007, 0.014, 0.005), sub=2), W, "spine")
+    mk.plate([(TW * 0.44, WAIST + 0.016), (TW * 0.8, WAIST - 0.012), (TW * 0.8, WAIST - 0.026), (TW * 0.44, WAIST + 0.002)], 0.005, SHADE, "spine", mirror=True)
     piece("top.Jacket", "top", "torso,arms")
 if want("top.Hoodie"):
     # A pullover for a hood (extra.Hood): roomier than a shirt, a ribbed hem and cuffs, a pocket across the front
     torso_shell(HIP + 0.015)
     sleeves(1.0, 1.2)
-    pp.paint(lambda Q: inside(Q[:, 1] - (HIP + 0.042), 0.003), SHADE, on=["bodyhem", "bodywaist"])
-    cuff = lerp(EL, WR, 0.74)
-    pp.paint(lambda Q: inside(Q[:, 1] - cuff[1], 0.003) * (np.abs(Q[:, 0]) > TW + 0.02), SHADE, on=["sleeveF"])
+    mk.hem(HIP + 0.034, h=0.02, t=0.009, n=30); mk.cuff(AR * 1.2 * 0.86, h=0.017, t=0.009, n=14)
     pp.paint(lambda Q: pocket_edge(Q, WAIST - 0.012, TW * 0.62, 0.032, 0.0035), SHADE, on=["body"])
     piece("top.Hoodie", "top", "torso,arms")
 if want("top.ShortCoat"):
@@ -569,10 +416,7 @@ if want("top.ShortCoat"):
     sleeves(1.0, 1.24)
     pp.paint(lambda Q: inside(np.abs(Q[:, 0]) - 0.004, 0.002) * (Q[:, 2] > 0) * (Q[:, 1] < NECK - 0.03), SHADE, on=["body", "skirts"])
     pp.paint(lambda Q: inside(Q[:, 1] - (hem + 0.012), 0.003), SHADE, on=["skirts"])
-    cuff = lerp(EL, WR, 0.78)
-    pp.paint(lambda Q: inside(Q[:, 1] - cuff[1], 0.003) * (np.abs(Q[:, 0]) > TW + 0.02), SHADE, on=["sleeveF"])
-    pp.paint(lambda Q: inside(np.maximum(np.abs(np.abs(Q[:, 0]) - TW * 0.68) - 0.03, np.abs(Q[:, 1] - (HIP + 0.012)) - 0.007), 0.002) * (Q[:, 2] > 0),
-             SHADE, on=["body", "skirts"])
+    mk.cuff(AR * 1.24 * 0.95, h=0.019, t=0.0085, at=0.82); mk.pockets(TW * 0.68, HIP + 0.012, 0.03, 0.01, "hips"); mk.loop((0, NECK - 0.002, 0.0), 0.075, 0.067, 0.021, 0.010, SHADE, "spine", tilt=(0, 1, 0.18))
     piece("top.ShortCoat", "top", "torso,arms")
     pp.zip("top.ShortCoat", NECK - 0.03, hem + 0.008, 0.007, 0.005)
     piece("extra.Zip", "accent", surface="top.ShortCoat")
@@ -587,8 +431,8 @@ if want("top.Coat"):
     sleeves(1.0, 1.2)
     # The opening down the front, a dark line; the cuffs turned back
     pp.paint(lambda Q: inside(np.abs(Q[:, 0] - 0.004) - 0.004, 0.002) * (Q[:, 2] > 0) * (Q[:, 1] < NECK - 0.03), SHADE, on=["body", "skirts"])
-    cuff = lerp(EL, WR, 0.78)
-    pp.paint(lambda Q: inside(Q[:, 1] - cuff[1], 0.003) * (np.abs(Q[:, 0]) > TW + 0.02), SHADE, on=["sleeveF"])
+    mk.cuff(AR * 1.2 * 0.97, h=0.021, t=0.0085, at=0.82); mk.loop((0, hem + 0.012, 0), TW * 1.2 + OFF + 0.03, (TW * 1.2 + OFF + 0.03) * (TD + OFF + 0.012) / (TW + OFF), 0.008, 0.005, SHADE, "skirt")
+    mk.lapels(WAIST - 0.006); mk.pockets(TW * 0.72, HIP + 0.012, 0.03, 0.009, "hips")
     piece("top.Coat", "top", "torso,arms")
     # A coat worn open: the shirt in the accent colour between its two fronts, down to the waist
     low = WAIST - 0.02; mid = lerp(low, NECK - 0.012, 0.5); tall = (NECK - 0.012 - low) / 2
@@ -616,20 +460,20 @@ def seat(r=1.0):
 
 if want("bottoms.Trousers"):
     seat()
-    pp.add("thigh", T([LT, KN], [LR * 1.02, LR * 0.95]), P, "thigh.{s}", mirror=True)
-    pp.add("shin", T([KN, AN + (0, 0.025, 0)], [LR * 0.95, LR * 0.9]), P, "shin.{s}", mirror=True)
+    pp.add("thigh", T([LT, lerp(LT, KN, 0.5), KN], [LR * 1.12, LR * 1.06, LR * 0.96]), P, "thigh.{s}", mirror=True)
+    pp.add("shin", T([KN, lerp(KN, AN, 0.5), AN + (0, 0.022, 0)], [LR * 0.96, LR * 0.94, LR * 0.98]), P, "shin.{s}", mirror=True)
+    mk.loop(AN + (0, 0.028, 0), LR * 1.0, LR * 1.03, 0.014, 0.0065, SHADE, "shin.{s}", mirror=True, seg=22)          # the hem turned up
+    mk.loop((0, HIP + 0.092, 0.002), TW * 0.92, TD * 0.97, 0.011, 0.007, SHADE, "hips"); mk.add(E((0, HIP + 0.092, TD * 0.97 + 0.008), (0.015, 0.012, 0.006), sub=2), W, "hips")   # a belt and its buckle
     piece("bottoms.Trousers", "bottom", "legs")
 if want("bottoms.Shorts"):
     seat()
     pp.add("leg", T([LT, lerp(LT, KN, 0.7)], [LR * 1.08, LR * 1.1]), P, "thigh.{s}", mirror=True)
-    hem = lerp(LT, KN, 0.62)[1]
-    pp.paint(lambda Q: inside(Q[:, 1] - hem, 0.003), SHADE, on=["leg"])
+    e = lerp(LT, KN, 0.7); mk.loop(e + (0, 0.004, 0), LR * 1.13, LR * 1.15, 0.013, 0.0065, SHADE, "thigh.{s}", mirror=True, seg=22)
     piece("bottoms.Shorts", "bottom", "")
 if want("bottoms.Skirt"):
     hem = lerp(KN[1], HIP, 0.3)
-    pp.add("skirt", lathe((0, 0, 0), [(TW * 1.3 + 0.03, hem), (TW * 1.16 + 0.02, lerp(hem, HIP, 0.55)), (TW * 0.96 + 0.01, HIP + 0.05), (TW * 0.9, HIP + 0.085)],
-                          sz=0.84, seg=24), P, "skirt")
-    pp.paint(lambda Q: inside(Q[:, 1] - (hem + 0.016), 0.003), SHADE, on=["skirt"])
+    mk.pleats([(TW * 1.36 + 0.03, hem), (TW * 1.18 + 0.02, lerp(hem, HIP, 0.55)), (TW * 0.97 + 0.01, HIP + 0.05), (TW * 0.9, HIP + 0.085)], 0.84, P, "skirt")
+    mk.loop((0, HIP + 0.082, 0.0), TW * 0.94 + 0.004, (TW * 0.94 + 0.004) * 0.84, 0.011, 0.007, SHADE, "skirt")
     piece("bottoms.Skirt", "bottom", "")
 if want("bottoms.UnderSkirt"):
     # What shows of a skirt under a short coat (plan 47 · WD4): from inside the coat's hem down
@@ -647,9 +491,7 @@ if want("shoes"):
     def shoe(Vb):
         # Flat underneath
         Vb = Vb.copy(); Vb[:, 2] = np.maximum(Vb[:, 2], -0.75); return Vb
-    pp.add("shoe", E((AN[0], 0.044, 0.032), (0.058, 0.046, 0.098), deform=shoe), P, "foot.{s}", fuse=False, mirror=True)
-    pp.add("sole", E((AN[0], 0.014, 0.032), (0.061, 0.016, 0.101), deform=shoe), A, "foot.{s}", fuse=False, mirror=True)
-    pp.add("cuff", T([AN + (0, 0.0, 0), AN + (0, 0.014, 0)], [LR * 0.96, LR * 0.92], seg=10, per=1), P, "foot.{s}", fuse=False, mirror=True)
+    mk.stitched_sneaker()
     piece("shoes.Shoes", "shoes", "feet")
     # Tall boots: the same shoe, and a shaft over the trouser's leg to under the knee with a turned band round its top
     top = lerp(AN, KN, 0.72)[1]
@@ -659,17 +501,15 @@ if want("shoes"):
     pp.add("band", torus((lerp(AN, KN, 0.72)[0], top - 0.009, lerp(AN, KN, 0.72)[2]), LR * 0.93, 0.0125, seg=20, ring=8), SHADE, "shin.{s}", fuse=False, mirror=True)
     piece("shoes.Boots", "shoes", "feet")
 if want("bag"):
-    by = lerp(WAIST, CHEST, 0.6)
-    pp.add("bag", Box((0, by, -TD - 0.055), (0.085, 0.095, 0.05), n=4), P, "bag", fuse=False)
-    pp.add("flap", Box((0, by + 0.04, -TD - 0.075), (0.078, 0.048, 0.036), n=4), A, "bag", fuse=False)
-    pp.add("strap", T([(0.075, NECK - 0.02, -TD * 0.9), (0.08, NECK + 0.012, 0.02), (0.085, CHEST, TD + 0.016), (0.085, WAIST + 0.01, TD + 0.006)],
-                      [0.013, 0.013, 0.013, 0.013], seg=8, per=3), P, "spine", fuse=False, mirror=True)
+    mk.backpack()
     piece("bag.Bag", "bag")
 if want("extra"):
     # A scarf wound round the neck with an end hanging in front
     pp.add("wrap", torus((0, NECK + 0.012, 0.004), 0.07, 0.036, sx=1.1, sz=1.0, seg=20), P, "spine", fuse=False)
-    pp.add("tail", T([(0.045, NECK + 0.0, TD * 0.9), (0.05, NECK - 0.075, TD + 0.03), (0.046, NECK - 0.15, TD + 0.03)], [0.03, 0.028, 0.02], seg=10, per=3),
-           P, "spine", fuse=False)
+    pp.add("wrap2", torus((0.006, NECK + 0.03, 0.006), 0.062, 0.026, pitch=0.12, roll=0.14, sx=1.1, sz=1.0, seg=24), P * 0.7 + SHADE * 0.3, "spine", fuse=False)
+    tail = [(0.045, NECK + 0.012, TD * 0.8), (0.052, NECK - 0.05, TD + 0.034), (0.05, NECK - 0.11, TD + 0.036), (0.054, NECK - 0.168, TD + 0.03)]
+    pp.add("tail", strip(tail, [0.024, 0.031, 0.034, 0.036], 0.017), P, "spine", fuse=False)
+    for i in range(4): x = 0.054 - 0.025 + i * 0.0167; pp.add(f"tassel{i}", T([(x, NECK - 0.164, TD + 0.03), (x, NECK - 0.19, TD + 0.027)], [0.0072, 0.005], seg=6), SHADE, "spine", fuse=False)
     piece("extra.Scarf", "accent")
     pp.add("collar", torus((0, NECK - 0.012, 0.002), 0.062, 0.022, sx=1.15, seg=20, ring=6), P, "spine", fuse=False)
     piece("extra.Collar", "accent")

@@ -476,6 +476,7 @@ public sealed class BattleRenderer
             pose.WalkBlend = 1f;
             pose.Running = true;
         }
+        pose.Ready = exit < ThrowLeadIn;
         trainers.Add(new TrainerPlacement(type, Matrix4x4.CreateScale(scale) * Matrix4x4.CreateRotationY(yaw) * Matrix4x4.CreateTranslation(feet), pose));
     }
 

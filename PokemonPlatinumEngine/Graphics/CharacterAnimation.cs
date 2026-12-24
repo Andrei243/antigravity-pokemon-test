@@ -139,11 +139,11 @@ internal static class CharacterAnimation
             StanceClip(rig, p.Stance, p.Time, pose);
             return;
         }
+        Stand(rig, p, pose);
         if (p.WalkBlend > 0f)
         {
             walk.Reset();
-            if (p.Running) Run(p.Walk, walk);
-            else Walk(p.Walk, walk);
+            Gait(rig.Skeleton, p.Walk, p.Running, walk);
             pose.BlendToward(walk, Math.Clamp(p.WalkBlend, 0f, 1f));
         }
         if (p.Hop > 0f && p.Hop < 1f)
@@ -157,6 +157,7 @@ internal static class CharacterAnimation
         {
             extra.Reset();
             Idle(p.Time, extra);
+            Weight(rig, p, extra);
             EmoteClip(p.Emote, p.EmoteTime, extra);
             float t = p.EmoteTime;
             float envelope = Smooth(0f, 0.18f, t) * (1f - Smooth(duration - 0.22f, duration, t));
@@ -278,70 +279,114 @@ internal static class CharacterAnimation
         pose.Turn(HumanBones.Bag, -0.02f * breath);
     }
 
-    /// <summary>
-    /// One walk cycle per unit of <paramref name="cycle"/> (two steps). The hips drop as the legs spread so the
-    /// standing foot stays on the ground; arms swing against the legs; hair and bag bounce a beat behind.
-    /// </summary>
-    private static void Walk(float cycle, SkeletonPose pose)
+    /// <summary>Someone standing: the weight on one foot, the other set a little out, and the arms as the look's manner has them.</summary>
+    private static void Stand(CharacterRig rig, CharacterPose p, SkeletonPose pose)
     {
-        float th = cycle * Tau;
-        float s = MathF.Sin(th), c = MathF.Cos(th);
-        float bounce = MathF.Sin(2f * th - 1.1f);
-
-        Up(pose, HumanBones.Root, -0.022f * s * s);
-        pose.Turn(HumanBones.Hips, 0f, 0.08f * s, 0.025f * c);
-        pose.Turn(HumanBones.Spine, 0.04f, -0.1f * s);
-        pose.Turn(HumanBones.Head, -0.1f + 0.03f * MathF.Cos(2f * th), 0.03f * s);
-
-        // Left leg forward while sin > 0; a leg bends at the knee as it swings through
-        pose.Turn(HumanBones.ThighL, -0.42f * s);
-        pose.Turn(HumanBones.ThighR, 0.42f * s);
-        pose.Turn(HumanBones.ShinL, 0.08f + 0.55f * MathF.Max(0f, c));
-        pose.Turn(HumanBones.ShinR, 0.08f + 0.55f * MathF.Max(0f, -c));
-        pose.Turn(HumanBones.FootL, 0.28f * MathF.Max(0f, -s) - 0.16f * MathF.Max(0f, s) - 0.3f * MathF.Max(0f, c));
-        pose.Turn(HumanBones.FootR, 0.28f * MathF.Max(0f, s) - 0.16f * MathF.Max(0f, -s) - 0.3f * MathF.Max(0f, -c));
-
-        pose.Turn(HumanBones.UpperArmL, 0.32f * s, 0f, -0.2f);
-        pose.Turn(HumanBones.UpperArmR, -0.32f * s, 0f, 0.2f);
-        pose.Turn(HumanBones.ForeArmL, -0.25f - 0.25f * MathF.Max(0f, -s));
-        pose.Turn(HumanBones.ForeArmR, -0.25f - 0.25f * MathF.Max(0f, s));
-        pose.Turn(HumanBones.HandL, 0f, 0f, -0.08f);
-        pose.Turn(HumanBones.HandR, 0f, 0f, 0.08f);
-
-        pose.Turn(HumanBones.Hair, 0.05f + 0.07f * bounce);
-        pose.Turn(HumanBones.Bag, 0.06f * bounce);
-        Up(pose, HumanBones.Bag, 0.004f * bounce);
-        pose.Turn(HumanBones.Skirt, 0.03f, 0f, 0.06f * MathF.Sin(th - 0.7f));
+        Weight(rig, p, pose);
+        Manners.Arms(rig.Skeleton, Manners.Of(rig.Style), Manners.OnGuard(rig.Style, p.Ready), Manners.SideOf(rig.Style), MathF.Sin(p.Time * Tau / 3.4f), pose);
     }
 
-    /// <summary>The run: longer strides with a moment off the ground, a forward lean, elbows bent.</summary>
-    private static void Run(float cycle, SkeletonPose pose)
+    /// <summary>
+    /// The body's weight over its feet: on one foot with the hip out over it and the shoulders level against it, or low
+    /// between both feet with the left ahead on a trainer's guard. The feet are planted: the legs are solved to them.
+    /// </summary>
+    private static void Weight(CharacterRig rig, CharacterPose p, SkeletonPose pose)
     {
-        float th = cycle * Tau;
-        float s = MathF.Sin(th), c = MathF.Cos(th);
-        float bounce = MathF.Sin(2f * th - 1.1f);
+        var sk = rig.Skeleton;
+        var feet = GrownAnimation.RestFeet(sk);
+        float leg = feet.AnkleL.Y > 0f ? sk[HumanBones.ThighL].Joint.Y - feet.AnkleL.Y : 0.25f;
+        float side = Manners.SideOf(rig.Style), sway = MathF.Sin(p.Time * 0.55f);
+        if (Manners.OnGuard(rig.Style, p.Ready))
+        {
+            feet.AnkleL += new Vector3(0.11f, 0f, 0.2f) * leg;
+            feet.AnkleR -= new Vector3(0.11f, 0f, 0.14f) * leg;
+            pose.Offset[HumanBones.Root] += new Vector3(0f, -0.09f + 0.012f * MathF.Sin(p.Time * Tau / 1.7f), 0.03f) * leg;
+            pose.Turn(HumanBones.Hips, 0.04f, -0.2f);
+            pose.Scale[HumanBones.Skirt] = new Vector3(1.06f, 1f, 1.34f);          // over the knee that is ahead
+            pose.Turn(HumanBones.Spine, 0.09f, -0.08f);
+            pose.Turn(HumanBones.Head, -0.08f, 0.24f);
+        }
+        else
+        {
+            bool prim = Manners.Of(rig.Style) is Manner.Folded or Manner.Behind;
+            float apart = prim ? 0.02f : 0.075f, lean = prim ? 0.35f : 1f;
+            var ease = new Vector3(apart, 0f, prim ? 0f : 0.06f) * leg;
+            feet.AnkleL += side > 0f ? new Vector3(apart * 0.4f * leg, 0f, 0f) : ease;
+            feet.AnkleR += side > 0f ? ease with { X = -ease.X } : new Vector3(-apart * 0.4f * leg, 0f, 0f);
+            pose.Offset[HumanBones.Root] += new Vector3(side * lean * (0.05f + 0.008f * sway) * leg, 0f, 0f);
+            pose.Turn(HumanBones.Hips, 0f, 0.05f * side * lean, 0.045f * side * lean);
+            pose.Turn(HumanBones.Spine, 0f, -0.03f * side * lean, -0.075f * side * lean);
+            pose.Turn(HumanBones.Head, 0f, 0f, 0.035f * side * lean);
+        }
+        GrownAnimation.SolveLegs(sk, pose, feet);
+        // The toes turned a little out
+        pose.Turn(HumanBones.FootL, 0f, 0.16f);
+        pose.Turn(HumanBones.FootR, 0f, -0.16f);
+    }
 
-        Up(pose, HumanBones.Root, 0.022f * MathF.Cos(2f * th) - 0.012f);
-        pose.Turn(HumanBones.Hips, 0.1f, 0.1f * s, 0.03f * c);
-        pose.Turn(HumanBones.Spine, 0.18f, -0.14f * s);
-        pose.Turn(HumanBones.Head, -0.26f + 0.03f * MathF.Cos(2f * th), 0.04f * s);
+    /// <summary>
+    /// The walk and the run, one cycle (two steps) per unit of <paramref name="cycle"/>, the left foot furthest ahead at a
+    /// quarter. Each foot lands on its heel, goes back flat under the body, rolls off its ball and swings through with the
+    /// knee up; the body rises over the standing leg and sinks between steps (a run leaves the ground there instead), the
+    /// hips turn after the leg ahead and the shoulders against them, and the arms, hair, bag and skirt follow a beat behind.
+    /// </summary>
+    private static void Gait(Skeleton sk, float cycle, bool running, SkeletonPose pose)
+    {
+        float th = cycle * Tau, s = MathF.Sin(th), c = MathF.Cos(th), bounce = MathF.Sin(2f * th - 1.1f), run = running ? 1f : 0f;
+        // What lags the legs: the forearms and the hands by a tenth of the cycle
+        float late = MathF.Sin(th - 0.65f);
+        var feet = GrownAnimation.RestFeet(sk);
+        float leg = sk[HumanBones.ThighL].Joint.Y - feet.AnkleL.Y;
+        float phase = cycle - 0.25f;
+        (feet.AnkleL, feet.PitchL) = Step(feet.AnkleL, phase - MathF.Floor(phase), running, leg);
+        (feet.AnkleR, feet.PitchR) = Step(feet.AnkleR, phase + 0.5f - MathF.Floor(phase + 0.5f), running, leg);
 
-        pose.Turn(HumanBones.ThighL, -0.72f * s - 0.1f);
-        pose.Turn(HumanBones.ThighR, 0.72f * s - 0.1f);
-        pose.Turn(HumanBones.ShinL, 0.25f + 1.05f * MathF.Max(0f, c));
-        pose.Turn(HumanBones.ShinR, 0.25f + 1.05f * MathF.Max(0f, -c));
-        pose.Turn(HumanBones.FootL, 0.4f * MathF.Max(0f, -s) - 0.2f * MathF.Max(0f, s));
-        pose.Turn(HumanBones.FootR, 0.4f * MathF.Max(0f, s) - 0.2f * MathF.Max(0f, -s));
+        float up = running ? 0.10f * MathF.Cos(2f * th) - 0.045f : -0.035f - 0.035f * MathF.Cos(2f * th + MathF.PI);
+        pose.Offset[HumanBones.Root] += new Vector3((running ? 0.02f : 0.05f) * c, up, 0f) * leg;
+        pose.Turn(HumanBones.Hips, 0.03f + 0.09f * run, -(0.13f + 0.05f * run) * s, 0.045f * c);
+        pose.Turn(HumanBones.Spine, 0.03f + 0.17f * run, (0.24f + 0.1f * run) * s, -0.05f * c);
+        pose.Turn(HumanBones.Head, -0.1f - 0.2f * run + 0.035f * MathF.Cos(2f * th - 0.5f), -(0.1f + 0.04f * run) * s, 0.012f * c);
+        GrownAnimation.SolveLegs(sk, pose, feet);
 
-        pose.Turn(HumanBones.UpperArmL, 0.62f * s, 0f, -0.12f);
-        pose.Turn(HumanBones.UpperArmR, -0.62f * s, 0f, 0.12f);
-        pose.Turn(HumanBones.ForeArmL, -1.2f - 0.2f * MathF.Max(0f, -s));
-        pose.Turn(HumanBones.ForeArmR, -1.2f - 0.2f * MathF.Max(0f, s));
+        float swing = 0.44f + 0.4f * run, elbow = 0.3f + 1.05f * run;
+        pose.Turn(HumanBones.UpperArmL, swing * s - 0.05f, 0f, -0.2f + 0.1f * run);
+        pose.Turn(HumanBones.UpperArmR, -swing * s - 0.05f, 0f, 0.2f - 0.1f * run);
+        pose.Turn(HumanBones.ForeArmL, -elbow - (0.32f - 0.05f * run) * MathF.Max(0f, -late), 0f, 0.12f * run);
+        pose.Turn(HumanBones.ForeArmR, -elbow - (0.32f - 0.05f * run) * MathF.Max(0f, late), 0f, -0.12f * run);
+        pose.Turn(HumanBones.HandL, 0.16f * late, 0f, -0.08f);
+        pose.Turn(HumanBones.HandR, -0.16f * late, 0f, 0.08f);
 
-        pose.Turn(HumanBones.Hair, 0.16f + 0.1f * bounce);
-        pose.Turn(HumanBones.Bag, 0.12f * bounce + 0.04f);
-        Up(pose, HumanBones.Bag, 0.01f * bounce);
-        pose.Turn(HumanBones.Skirt, 0.08f, 0f, 0.08f * MathF.Sin(th - 0.7f));
+        pose.Turn(HumanBones.Hair, 0.05f + 0.11f * run + (0.07f + 0.03f * run) * bounce, 0f, 0.05f * late);
+        pose.Turn(HumanBones.Bag, (0.06f + 0.06f * run) * bounce + 0.04f * run, 0f, 0.03f * late);
+        Up(pose, HumanBones.Bag, (0.004f + 0.006f * run) * bounce);
+        pose.Turn(HumanBones.Skirt, 0.03f + 0.05f * run, 0.06f * late, (0.06f + 0.02f * run) * MathF.Sin(th - 0.7f));
+        // A skirt or a coat's foot opens fore and aft with the stride, so the leg ahead stays under it
+        float open = MathF.Abs(s);
+        pose.Scale[HumanBones.Skirt] = new Vector3(1f + 0.05f * open, 1f, 1f + (0.3f + 0.25f * run) * MathF.Max(open, 0.6f * run));
+    }
+
+    /// <summary>Where a foot is in its own cycle, from its heel's landing: its ankle, and its pitch (the heel up is above nought).</summary>
+    private static (Vector3 Ankle, float Pitch) Step(Vector3 rest, float phase, bool running, float leg)
+    {
+        float down = running ? 0.4f : 0.56f, half = (running ? 0.5f : 0.42f) * leg, off = running ? 0.95f : 0.6f, land = running ? -0.12f : -0.3f;
+        float toes = 0.24f * leg;                    // from the ankle to the ball the heel lifts about
+        float z, y, pitch;
+        if (phase < down)
+        {
+            float u = phase / down;
+            z = half * (1f - 2f * u);
+            float roll = Smooth(0.55f, 1f, u);
+            pitch = land * (1f - Smooth(0f, 0.22f, u)) + off * roll;
+            y = toes * MathF.Sin(off * roll);
+        }
+        else
+        {
+            float v = (phase - down) / (1f - down), over = Smooth(0f, 1f, v);
+            z = half * (2f * over - 1f);
+            pitch = off + (land - off) * Smooth(0f, 0.85f, v);
+            y = toes * MathF.Sin(off) * (1f - over) + (running ? 0.42f : 0.17f) * leg * MathF.Sin(v * MathF.PI);
+        }
+        return (rest + new Vector3(-MathF.Sign(rest.X) * 0.05f * leg, y, z), pitch);
     }
 
     /// <summary>Jumping down a ledge: knees tucked, arms up for balance, hair lifting.</summary>

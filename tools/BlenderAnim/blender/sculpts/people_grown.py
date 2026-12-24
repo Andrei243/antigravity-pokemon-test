@@ -290,6 +290,9 @@ if want("face"):
     piece("face.Glasses", "glasses")
 
 # ---------------------------------------------------------------------------------------------------------------- hair
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import people_hair
+
 def cap(k=1.0, low=0.36, wide=1.15, ear=-0.2, nape=-0.72, top=None, c=None, r=None, name="shell"):
     """The hair's cap over the skull, its points over the face, under the ears' line and above `top` drawn in under the skin."""
     def deform(Vb):
@@ -313,132 +316,17 @@ def lock(a, b, ra, rb, bone="head", name="lock", mid=None, mirror=False):
     pp.add(name, T(pts, rs, seg=10, per=3), P, bone, mirror=mirror)
 
 
-def fringe(spec, start=0.62):
-    for i, (az, low, lean) in enumerate(spec):
-        lock(on_head(az, math.asin(start), 0.98), on_head(az + lean, math.asin(low), 1.08), 0.075 * U, 0.02 * U,
-             name=f"fringe{i}", mid=on_head(az + lean * 0.5, math.asin((start + low) / 2 + 0.06), 1.1))
-
-
-def sides_and_back(hatted):
-    for i, (az, el0, el1, r) in enumerate([(1.45, 0.25, -0.3, 0.065), (2.0, 0.2, -0.5, 0.07), (2.6, 0.15, -0.66, 0.075)]):
-        lock(on_head(az, el0, 1.0), on_head(az, el1, 1.08), r * U, 0.03 * U, name=f"side{i}", mirror=True)
-    lock(on_head(math.pi, 0.1, 1.05), on_head(math.pi, -0.74, 1.12), 0.08 * U, 0.04 * U, name="back")
-    # The mass the back's locks lie on, so they don't hang apart over the nape
-    pp.add("nape", E(HH + (0, -RH * 0.22, -RH * 0.42), (RH * 0.8, RH * 0.6, RH * 0.66), sub=4), P, "head")
-    if not hatted:
-        # Locks laid over the crown from its middle: they follow its round (straight ones made it a tent)
-        for i, az in enumerate((0.0, 0.9, -0.9, 2.2, -2.2)):
-            lock(on_head(az, 1.38, 0.93), on_head(az, 0.62, 0.99), 0.045 * U, 0.045 * U, name=f"top{i}", mid=on_head(az, 1.0, 0.96))
-
-
-# Bangs end a little over the brows: a grown face's brows show
-BANGS = [(-0.9, 0.3, -0.12), (-0.55, 0.36, -0.1), (-0.2, 0.42, -0.06), (0.14, 0.36, 0.05), (0.5, 0.42, 0.06), (0.86, 0.3, 0.1)]
-SHOULDER_BACK = V((0, SHY - 0.08 * SZ, -CD - 0.03 * SZ))
-
-
 def hair(cut, hatted):
-    start = 0.52 if hatted else 0.66
-    if cut == "Bald":
-        cap(1.0, low=1.2, wide=1.5, ear=-0.25, nape=-0.7, top=0.3)
-        return
-    if cut == "Bowl":
-        cap(1.0, low=0.3, wide=1.5, ear=-0.05, nape=-0.6, c=HH + (0, 0.02 * R, 0), r=(RH * 1.1, RH * 1.06, RH * 1.2))
-        return
-    if cut == "Afro" and hatted:
-        # What a hat leaves of it: a wide roll round the back and the sides, pressed down under the crown
-        c = HH + (0, -RH * 0.16, -RH * 0.42)
-        rad = np.array([RH * 1.16, RH * 0.55, RH * 1.0])
-        pp.add("mass", E(c, rad, sub=4), P, "head")
-        for i, deg in enumerate((75, 105, 135, 165, 195, 225, 255, 285)):
-            a = math.radians(deg)
-            for j, y in enumerate((0.12, -0.5)):
-                pp.add(f"curl{i}{j}", E(c + unit(math.sin(a), y, math.cos(a)) * rad * 0.92, (RH * 0.24,) * 3, sub=2), P, "head")
-        cap(1.0, low=0.34, wide=1.15)
-        return
-    if cut == "Afro":
-        c = HH + (0, RH * 0.3, -RH * 0.1)
-        rad = np.array([RH * 1.3, RH * 1.0, RH * 1.25])
-        pp.add("mass", E(c, rad, sub=4), P, "head")
-        dirs = [(0, 1, 0), (0, 0.75, 0.65), (0.5, 0.7, 0.5), (-0.5, 0.7, 0.5)]
-        for y in (0.6, 0.1):
-            for deg in (70, 115, 160, 200, 245, 290):
-                a = math.radians(deg)
-                dirs.append((math.sin(a), y, math.cos(a)))
-        for i, d in enumerate(dirs):
-            pp.add(f"curl{i}", E(c + unit(*d) * rad * 0.9, (RH * 0.28,) * 3, sub=2), P, "head")
-        cap(1.0, low=0.34, wide=1.15)
-        return
-    if cut == "Curls":
-        cap(1.0, low=0.34, wide=1.1)
-        dirs = [] if hatted else [(0, 1, 0)]
-        for y, count in ((0.75, 6), (0.4, 9), (0.02, 10), (-0.4, 8)):
-            if hatted and y > 0.3:
-                continue
-            for i in range(count):
-                a = (i + (0.5 if count % 2 == 0 else 0)) / count * 2 * math.pi
-                d = (math.sin(a), y, math.cos(a))
-                if d[2] > 0.3 and y < 0.38:
-                    continue
-                dirs.append(d)
-        for x in (-0.55, -0.18, 0.18, 0.55):
-            dirs.append((x, 0.56 + abs(x) * 0.15, 0.8))
-        for i, d in enumerate(dirs):
-            pp.add(f"curl{i}", E(HH + unit(*d) * np.array([0.9 * R, 0.9 * R, 1.02 * R]), (RH * 0.22,) * 3, sub=2), P, "head")
-        return
-    if cut == "Spiky":
-        cap(1.0)
-        spikes = [(0.0, 1.2), (0.9, 0.95), (-0.9, 0.95), (2.0, 0.9), (-2.0, 0.9), (3.14, 0.8), (1.5, 0.35), (-1.5, 0.35), (2.5, 0.2), (-2.5, 0.2), (3.14, 0.1)]
-        for i, (az, el) in enumerate(spikes):
-            if hatted and el > 0.5:
-                continue
-            d = head_dir(az, el)
-            pp.add(f"spike{i}", cone(HH + d * RH * 0.8, HH + d * RH * 1.5 + (0, RH * 0.08, 0), RH * 0.3, 0.014 * U), P, "head")
-        fringe([(-0.75, 0.36, -0.22), (-0.3, 0.3, -0.12), (0.2, 0.38, 0.14), (0.7, 0.32, 0.2)], start)
-        sides_and_back(True)
-        return
-    if cut in ("Swept", "Bun"):
-        cap(1.0, low=0.5, wide=1.05)
-        if not hatted:
-            # The hair's body combed back: one smooth swell over the top, a shallow groove each side of its middle
-            pp.add("pomp", E(HH + (0, RH * 0.42, RH * 0.02), (RH * 0.82, RH * 0.72, RH * 1.02), pitch=-0.12, sub=4), P, "head")
-            for i, x in enumerate((-0.42, 0.42)):
-                lock(HH + (x * RH, RH * 0.72, RH * 0.7), HH + (x * RH * 1.15, RH * 0.45, -RH * 0.95), 0.06 * U, 0.05 * U, name=f"sweep{i}",
-                     mid=HH + (x * RH * 1.2, RH * 0.98, -RH * 0.1))
-        lock(HH + (RH * 0.78, RH * 0.4, RH * 0.5), HH + (RH * 0.62, -RH * 0.3, -RH * 0.85), 0.06 * U, 0.045 * U, name="sideA", mirror=True)
-        lock(HH + (RH * 0.9, RH * 0.02, RH * 0.3), HH + (RH * 0.7, -RH * 0.5, -RH * 0.6), 0.05 * U, 0.04 * U, name="sideB", mirror=True)
-        if cut == "Bun":
-            back = unit(0, -0.12, -1) if hatted else unit(0, 0.5, -0.87)       # low on the nape under a hat
-            pp.add("knot", E(HH + back * RH * 1.3, (RH * 0.38,) * 3), P, "head")
-        return
-    cap(1.0)
-    fringe(BANGS, start)
-    sides_and_back(hatted)
-    if cut == "Long":
-        pp.add("fall", E(HH + (0, -RH * 0.9, -RH * 0.7), (RH * 0.95, RH * 1.1, RH * 0.5), sub=4), P, "hair")
-        for i, x in enumerate((-0.55, -0.18, 0.18, 0.55)):
-            lock(HH + (x * RH, -RH * 0.2, -RH * 0.95 + abs(x) * RH * 0.25), SHOULDER_BACK + (x * RH * 1.3, -0.05 * SZ, -0.01 + abs(x) * 0.02), 0.1 * U, 0.06 * U,
-                 bone="hair", name=f"fall{i}", mid=HH + (x * RH * 1.1, -RH * 1.3, -RH * 1.0))
-        lock(HH + (RH * 0.88, -RH * 0.1, RH * 0.2), (CW * 0.75, SHY - 0.05 * SZ, CD * 0.7), 0.06 * U, 0.035 * U, name="cheek", mirror=True,
-             mid=HH + (RH * 0.95, -RH * 1.2, RH * 0.25))
-    if cut == "Braids":
+    # The chibi people's clumps, on a skull deeper than it is wide; long hair falls to the shoulder blades
+    if people_hair.make(cut, pp, HH - (0, 0.02, -0.02), RH * 0.99, hatted, NECKF, K, deep=1.12, long=1.75):
         root = HH + (RH * 0.85, -RH * 0.5, -RH * 0.05)
         sh = V((CW * 0.8, SHY + 0.0, CD * 0.9)); end = V((CW * 0.62, CHESTM - 0.02 * SZ, CD + 0.03 * SZ))
-        lock(root, sh, 0.05 * U, 0.042 * U, name="plait", mirror=True)
+        pp.add("plait", T([root, sh], [0.05 * U, 0.042 * U], seg=12), P * 0.6 + SHADE * 0.4, "head", fuse=False, mirror=True)
         for i in range(4):
             at = lerp(sh, end, (i + 0.5) / 4)
-            pp.add(f"bead{i}", E(at, (0.04 * U, np.linalg.norm(end - sh) / 4 * 0.62, 0.036 * U), sub=2), P, "chest", fuse=False, mirror=True)
+            pp.add(f"bead{i}", E(at, (0.04 * U, np.linalg.norm(end - sh) / 4 * 0.62, 0.036 * U), sub=3), P, "chest", fuse=False, mirror=True)
         pp.add("tie", E(end + (0, -0.012 * U, 0), (0.026 * U,) * 3, sub=2), W, "chest", fuse=False, mirror=True)
         pp.add("tuft", cone(end + (0, -0.03 * U, 0), end + (0, -0.08 * U, 0), 0.026 * U, 0.01 * U), P, "chest", fuse=False, mirror=True)
-    if cut == "Bunches":
-        tie = HH + (RH * 0.9, RH * 0.3, -RH * 0.15)
-        pp.add("bunch", T([tie, HH + (RH * 1.32, RH * 0.42, -RH * 0.22), HH + (RH * 1.45, -RH * 0.6, -RH * 0.16)], [RH * 0.2, RH * 0.18, RH * 0.07]),
-               P, "hair", mirror=True)
-        pp.add("tie", E(tie + (RH * 0.08, 0, 0), (RH * 0.13,) * 3, sub=2), W, "hair", fuse=False, mirror=True)
-    if cut == "Ponytail":
-        back = unit(0, 0.0, -1) if hatted else unit(0, 0.42, -0.9)
-        tie = HH + back * RH * 1.14
-        pp.add("tail", T([tie, tie + (0, -RH * 0.3, -RH * 0.42), SHOULDER_BACK + (0, 0.02, -0.02)], [RH * 0.2, RH * 0.19, RH * 0.06]), P, "hair")
-        pp.add("tie", torus(tie + back * RH * 0.06, RH * 0.16, 0.022 * U, pitch=math.atan2(back[2], back[1]), seg=14, ring=6), W, "hair", fuse=False)
 
 
 CUTS = ["Short", "Spiky", "Long", "Swept", "Afro", "Bun", "Braids", "Bunches", "Bowl", "Ponytail", "Curls", "Bald"]
@@ -567,13 +455,8 @@ HEM_Y = HIP + 0.06 * SZ
 
 
 def neck_cut(depth=0.0):
-    """Leaves a garment open round the neck's foot (and down the chest by `depth` in front)."""
-    def cut(Q):
-        d = np.hypot(Q[:, 0], (Q[:, 2] + 0.02 * SZ) * 1.0)
-        open_neck = (d < 0.062 * G * SZ + 0.006) & (Q[:, 1] > NECKF + np.where(Q[:, 2] > -0.02 * SZ, -0.02, 0.012) * SZ)      # higher behind, under the collar
-        vee = (np.abs(Q[:, 0]) < (Q[:, 1] - (NECKF - depth)) * 0.5) & (Q[:, 2] > 0) & (Q[:, 1] > NECKF - depth) if depth else False
-        return (open_neck | vee).astype(float)
-    return cut
+    """Nothing: a garment closes round the neck and its neckband lies over the line (a window cut there showed skin under the band)."""
+    return lambda Q: np.zeros(len(Q))
 
 
 def garment_body(extra=0.0, hem=None, flare=0.0):
@@ -583,6 +466,8 @@ def garment_body(extra=0.0, hem=None, flare=0.0):
     """
     g = OFF + extra
     torso_parts(g, "g")
+    # A yoke round the neck's foot, so that no skin shows between the neckband and the shoulders
+    pp.add("gyoke", E((0, NECKF - 0.012 * SZ, -0.02 * SZ + FWD * 0.3), (0.084 * G * SZ + extra, 0.03 * SZ, 0.08 * G * SZ + extra)), P, "chest")
     pp.k.parts = [p for p in pp.k.parts if p["name"] != "gpelvis"]
     hem = HEM_Y if hem is None else hem
     wide = PW + g if hem >= HIP + 0.03 * SZ else max(PW + g, LT[0] + TH0 + OFF * 0.9 + 0.012 * SZ)
@@ -622,23 +507,44 @@ def cuffs(on=("gfore",)):
     pp.paint(lambda Q: inside(Q[:, 1] - c[1], 0.002) * (np.abs(Q[:, 0]) > CW + 0.03 * SZ), SHADE, on=list(on))
 
 
+import people_wear
+mk = people_wear.Wear(pp, dict(PALM=PALM, WR=WR, EL=EL, SH=SH, AN=AN, KN=KN, LT=LT, BALL=BALL, TW=CW, TD=CD, SZ=SZ, OFF=OFF, WAIST=WAIST, CHEST=CHESTM, NECK=NECKF))
+NKB = V((0, NECKF + 0.006 * SZ, -0.02 * SZ + FWD * 0.3))
+
+
+def neckline(zone, h=0.008, t=0.0065, up=0.0, wide=0.071):
+    """A band round the neck's opening: it covers the opening's own edge."""
+    mk.loop(NKB + (0, (up + 0.009) * SZ, 0), wide * G * SZ * 1.06, wide * G * SZ * 0.98, h * SZ, t * SZ, zone, "chest", tilt=(0, 1, 0.12))
+
+
+def tailored(grow, hem=None, cuff=0.02, thick=0.0075, zone=SHADE, ribs=0, y=None, wide=None, deep=None, bone="hips"):
+    """The cuffs turned back and the hem's band, as pieces of their own."""
+    if cuff:
+        c = lerp(EL, WR, 0.88); mk.loop(c, AF1 + grow + 0.002 * SZ, AF1 + grow + 0.002 * SZ, cuff * SZ, thick * SZ, zone, "foreArm.{s}", tilt=WR - EL, mirror=True, seg=22, n=ribs // 2, wave=0.2 if ribs else 0)
+    if hem:
+        g = grow; mk.loop((0, HEM_Y + hem * SZ if y is None else y, 0), PW * 0.985 + g if wide is None else wide, (PD * 0.99 + g) if deep is None else deep, hem * SZ, thick * SZ * 0.8, zone, bone, seg=36, n=ribs, wave=0.2 if ribs else 0)
+
+
 if want("top.Shirt"):
     garment_body(); arm_parts(OFF * 0.8, "g", to=0.96)
     stripes_on(["gribs", "gwaist", "gpelvis", "gupper", "gfore", "gdelt", "gbust", "gtrap"])
     hem_band(HEM_Y, ["gpelvis", "gwaist"])
+    neckline(P); tailored(OFF * 0.8, 0.008, cuff=0.012, thick=0.006)
     piece("top.Shirt", "top", "torso,arms", voxel=0.0095, cut=cuts(neck_cut(), below(HEM_Y)))
 if want("top.Tee"):
     garment_body(); arm_parts(OFF * 0.9, "g", to=0.5)
     stripes_on(["gribs", "gwaist", "gpelvis", "gupper", "gdelt", "gbust", "gtrap"])
     hem_band(HEM_Y, ["gpelvis", "gwaist"])
     pp.paint(lambda Q: inside(np.hypot(Q[:, 0], Q[:, 2] + 0.02 * SZ) - (0.062 * G * SZ + 0.02 * SZ), 0.002) * (Q[:, 1] > NECKF - 0.04 * SZ), A, on=["gribs", "gtrap"])
+    neckline(A); tailored(OFF * 0.9, 0.007, cuff=0, thick=0.005)
+    e = lerp(SH, EL, 0.6); mk.loop(e, lerp(AU0, AU1, 0.62) + OFF * 1.2, lerp(AU0, AU1, 0.62) + OFF * 1.2, 0.007 * SZ, 0.005 * SZ, A, "upperArm.{s}", tilt=EL - SH, mirror=True, seg=22)
     piece("top.Tee", "top", "torso", voxel=0.0095, cut=cuts(neck_cut(), below(HEM_Y)))
 if want("top.Jacket"):
     garment_body(0.004 * SZ); arm_parts(OFF * 1.2, "g", to=0.96)
-    hem_band(HEM_Y, ["gpelvis", "gwaist"], depth=0.03); cuffs()
-    pp.paint(lambda Q: inside(np.abs(Q[:, 0]) - 0.005 * SZ, 0.0015) * (Q[:, 2] > 0) * (Q[:, 1] < NECKF - 0.03 * SZ), A, on=["gribs", "gwaist", "gpelvis"])
-    pp.paint(lambda Q: inside(np.maximum(np.abs(np.abs(Q[:, 0]) - WW * 0.55) - 0.028 * SZ, np.abs(Q[:, 1] - (WAIST - 0.02 * SZ)) - 0.005 * SZ), 0.0015) * (Q[:, 2] > 0),
-             SHADE, on=["gwaist", "gpelvis"])
+    neckline(P, h=0.02, t=0.008, up=0.008, wide=0.075); neckline(A, h=0.0045, t=0.0088, up=0.026, wide=0.0752)
+    tailored(OFF * 1.2, 0.02, cuff=0.019, thick=0.009, ribs=32)
+    ys = np.linspace(NECKF - 0.02 * SZ, HEM_Y + 0.006 * SZ, 11); mk.add(strip([(0, y, mk.front(0, y) + 0.002 * SZ) for y in ys], [0.0055 * SZ] * 11, 0.006 * SZ), A, "spine")
+    mk.plate([(WW * 0.42, WAIST + 0.012 * SZ), (WW * 0.8, WAIST - 0.022 * SZ), (WW * 0.8, WAIST - 0.036 * SZ), (WW * 0.42, WAIST - 0.002 * SZ)], 0.005 * SZ, SHADE, "spine", mirror=True)
     piece("top.Jacket", "top", "torso,arms", voxel=0.0095, cut=cuts(neck_cut(0.05 * SZ), below(HEM_Y)))
 def follow_thighs(most=0.85):
     """
@@ -665,7 +571,9 @@ if want("top.Coat"):
     # The back of the skirts on the coat's tail
     pp.add("gtail", E((0, lerp(hem, HIP, 0.55), -PD * 0.7), (PW * 0.7, (HIP - hem) * 0.4, 0.03 * SZ)), P, "coatTail")
     pp.paint(lambda Q: inside(np.abs(Q[:, 0] - 0.004 * SZ) - 0.004 * SZ, 0.0015) * (Q[:, 2] > 0) * (Q[:, 1] < NECKF - 0.05 * SZ), SHADE, on=["gribs", "gwaist", "gpelvis", "gskirts"])
-    cuffs(); hem_band(hem, ["gskirts"])
+    neckline(SHADE, h=0.018, t=0.009, up=0.004, wide=0.077); tailored(OFF * 1.3, cuff=0.024, thick=0.0085)
+    lo = WAIST - 0.02 * SZ; mk.plate([(0.01 * SZ, lo), (0.027 * SZ, lo + 0.012 * SZ), (0.07 * SZ, SHY - 0.075 * SZ), (0.05 * SZ, SHY - 0.066 * SZ), (0.064 * SZ, SHY - 0.03 * SZ), (0.052 * SZ, NECKF - 0.012 * SZ), (0.03 * SZ, NECKF - 0.03 * SZ)], 0.011 * SZ, SHADE, "chest", lift=0.012 * SZ, mirror=True)
+    mk.pockets(PW * 0.62, HIP + 0.015 * SZ, 0.034 * SZ, 0.009 * SZ, "skirt")
     follow_thighs()
     piece("top.Coat", "top", "torso,arms", voxel=0.011, cut=cuts(neck_cut(0.06 * SZ), below(hem)))
     # A coat worn open: the shirt in the accent colour between its two fronts, down to the waist
@@ -676,7 +584,7 @@ if want("top.Coat"):
 if want("top.Hoodie"):
     # A pullover for a hood (extra.Hood): roomier than a shirt, a ribbed hem and cuffs, a pocket across the front
     garment_body(0.004 * SZ); arm_parts(OFF * 1.25, "g", to=0.96)
-    hem_band(HEM_Y, ["gpelvis", "gwaist"], depth=0.026); cuffs()
+    neckline(P); tailored(OFF * 1.25, 0.02, cuff=0.019, thick=0.009, ribs=32)
     pp.paint(lambda Q: pocket_edge(Q, lerp(HEM_Y, WAIST, 0.75), 0.07 * SZ, 0.031 * SZ, 0.0028 * SZ), SHADE, on=["gwaist", "gribs", "gpelvis"])
     piece("top.Hoodie", "top", "torso,arms", voxel=0.0095, cut=cuts(neck_cut(), below(HEM_Y)))
 if want("top.ShortCoat"):
@@ -685,7 +593,7 @@ if want("top.ShortCoat"):
     garment_body(0.006 * SZ, hem=hem, flare=0.026 * SZ); arm_parts(OFF * 1.4, "g", to=0.96)
     pp.paint(lambda Q: inside(np.abs(Q[:, 0]) - 0.004 * SZ, 0.0015) * (Q[:, 2] > 0) * (Q[:, 1] < NECKF - 0.03 * SZ), SHADE, on=["gribs", "gwaist", "gpelvis", "gskirts"])
     pp.paint(lambda Q: inside(np.maximum(np.abs(np.abs(Q[:, 0]) - PW * 0.62) - 0.026 * SZ, np.abs(Q[:, 1] - (HIP + 0.01 * SZ)) - 0.006 * SZ), 0.0015) * (Q[:, 2] > 0), SHADE, on=["gpelvis", "gskirts"])
-    cuffs(); hem_band(hem, ["gskirts"])
+    neckline(SHADE, h=0.02, t=0.0095, up=0.006, wide=0.077); tailored(OFF * 1.4, cuff=0.022, thick=0.0085); mk.pockets(PW * 0.6, HIP + 0.012 * SZ, 0.033 * SZ, 0.0095 * SZ, "hips")
     follow_thighs(0.8)
     piece("top.ShortCoat", "top", "torso,arms", voxel=0.0105, cut=cuts(neck_cut(0.02 * SZ), below(hem)))
     pp.zip("top.ShortCoat", NECKF - 0.04 * SZ, hem + 0.006 * SZ, 0.0055 * SZ, 0.004 * SZ)
@@ -724,7 +632,8 @@ def trouser_top(grow=OFF * 0.7):
 
 if want("bottoms.Trousers"):
     trouser_top(); leg_parts(OFF * 0.6, "b", to=0.97)
-    hem_band(lerp(KN, AN, 0.97)[1], ["bshin"])
+    c = lerp(KN, AN, 0.93); mk.loop(c, SHN1 + OFF * 1.0 + 0.002, SHN1 + OFF * 1.0 + 0.002, 0.015 * SZ, 0.0065 * SZ, SHADE, "shin.{s}", mirror=True, seg=22)
+    mk.loop((0, HIP + 0.088 * SZ, 0), PW * 0.9 + OFF, PD * 0.93 + OFF, 0.012 * SZ, 0.006 * SZ, SHADE, "hips", seg=36); mk.add(E((0, HIP + 0.088 * SZ, PD * 0.93 + OFF + 0.007 * SZ), (0.016 * SZ, 0.0125 * SZ, 0.005 * SZ), sub=3), W, "hips")
     piece("bottoms.Trousers", "bottom", "legs", voxel=0.0095)
 if want("bottoms.Shorts"):
     # A leg of cloth of its own round each thigh (the C# kit's GrownShortsLeg, style guide, "Grown characters", "The
@@ -736,13 +645,12 @@ if want("bottoms.Shorts"):
     r = lerp(TH0, TH1, 0.22) + OFF * 0.9
     aside = np.array([lerp(TH0, TH1, 0.22) - lerp(TH0, TH1, 0.6), 0, 0.004 * SZ])
     pp.add("bthigh", T([top + aside * 0.5, hem + aside], [r, r]), P, "thigh.{s}", mirror=True)
-    hem_band(hem[1], ["bthigh"], depth=0.018)
+    mk.loop(hem + aside + (0, 0.006 * SZ, 0), r + 0.002, r + 0.002, 0.014 * SZ, 0.006 * SZ, SHADE, "thigh.{s}", mirror=True, seg=24)
     piece("bottoms.Shorts", "bottom", "")
 if want("bottoms.Skirt"):
     hem = lerp(KN[1], HIP, 0.3)
-    pp.add("skirt", lathe((0, 0, 0), [(PW * 1.35 + 0.03 * SZ, hem), (PW * 1.2 + 0.02 * SZ, lerp(hem, HIP, 0.55)), (PW + OFF, HIP + 0.05 * SZ), (PW * 0.96 + OFF, WAISTBAND + 0.01)],
-                          sz=0.82, seg=24), P, "skirt")
-    hem_band(hem, ["skirt"], depth=0.016)
+    mk.pleats([(PW * 1.42 + 0.03 * SZ, hem), (PW * 1.23 + 0.02 * SZ, lerp(hem, HIP, 0.55)), (max(PW + OFF, LT[0] + TH0 + 0.02 * SZ), HIP + 0.035 * SZ), (PW * 0.98 + OFF, WAISTBAND + 0.01)], 0.86, P, "skirt", n=18)
+    mk.loop((0, WAISTBAND, 0), PW * 0.99 + OFF + 0.002, (PW * 0.99 + OFF + 0.002) * 0.86, 0.013 * SZ, 0.006 * SZ, SHADE, "skirt", seg=36)
     piece("bottoms.Skirt", "bottom", "")
 if want("bottoms.UnderSkirt"):
     # What shows of a skirt under a short coat (plan 47 · WD4): from inside the coat's hem down
@@ -766,6 +674,7 @@ if want("shoes"):
     pp.add("instep", T([AN + (0, 0.012 * SZ, 0), (AN[0], 0.034 * SZ, BALL[2] - 0.02 * SZ)], [SHN1 + g, 0.034 * SZ + g], seg=10, per=2), P, "foot.{s}", mirror=True)
     pp.add("toes", E((BALL[0], 0.026 * SZ, BALL[2] + 0.02 * SZ), (0.044 * SZ + g, 0.026 * SZ + g * 0.5, 0.05 * SZ + g), deform=flat), P, "toe.{s}", mirror=True)
     pp.paint(lambda Q: inside(Q[:, 1] - 0.014 * SZ, 0.0015), A, on=["heel", "toes", "instep"])
+    mk.grown_shoe()
     piece("shoes.Shoes", "shoes", "feet", voxel=0.0075, wband=0.03)
     # Tall boots: the same foot, and a shaft over the trouser's leg to a hand under the knee with a band round its top
     top = lerp(AN, KN, 0.76)[1]
@@ -781,18 +690,19 @@ if want("shoes"):
     piece("shoes.Boots", "shoes", "feet", voxel=0.0075, wband=0.03)
 if want("bag"):
     by = lerp(WAIST, SHY, 0.45)
-    pp.add("bag", Box((0, by, -CD - 0.06 * SZ), (CW * 0.72, (SHY - WAIST) * 0.4, 0.05 * SZ), n=4), P, "bag", fuse=False)
-    pp.add("flap", Box((0, by + (SHY - WAIST) * 0.16, -CD - 0.085 * SZ), (CW * 0.66, (SHY - WAIST) * 0.2, 0.036 * SZ), n=4), A, "bag", fuse=False)
-    pp.add("strap", T([(CW * 0.62, SHY - 0.02 * SZ, -CD * 0.9), (CW * 0.66, slope_top(CW * 0.66, OFF + 0.004 * SZ) + 0.004 * SZ, 0.0), (CW * 0.7, CHESTM, CD + OFF + 0.012 * SZ), (CW * 0.66, WAIST + 0.02, WD + OFF + 0.006 * SZ),
-                       (CW * 0.6, by - (SHY - WAIST) * 0.3, -CD - 0.03 * SZ)], [0.012 * SZ] * 5, seg=8, per=3), P, "chest", fuse=False, mirror=True)
+    top = slope_top(CW * 0.6, OFF + 0.004 * SZ); fr = CD + OFF + 0.012 * SZ
+    mk.backpack(by + 0.01 * SZ, -CD - 0.056 * SZ, k=1.12 * SZ, bone="chest", straps=[(CW * 0.5, SHY - 0.02 * SZ, -CD * 1.02), (CW * 0.58, top + 0.002 * SZ, -0.01 * SZ), (CW * 0.6, SHY - 0.03 * SZ, CD * 0.8), (CW * 0.62, CHESTM - 0.005 * SZ, fr),
+        (CW * 0.7, lerp(WAIST, CHESTM, 0.35), CD * 0.86), (CW * 0.93, lerp(WAIST, CHESTM, 0.15), 0.0), (CW * 0.62, WAIST + 0.01 * SZ, -CD * 1.02)])
     piece("bag.Bag", "bag")
 if want("extra"):
     NK = V((0, NECKF + 0.02 * SZ, -0.02 * SZ + FWD * 0.3))
     pp.add("wrap", torus(NK, 0.058 * G * SZ, 0.03 * SZ, sx=1.1, seg=20), P, "neck", fuse=False)
-    pp.add("tail", T([NK + (0.035 * SZ, 0, CD * 0.6), (0.04 * SZ, SHY - 0.06 * SZ, CD + OFF + 0.02 * SZ), (0.038 * SZ, CHESTM - 0.06 * SZ, CD + OFF + 0.022 * SZ)],
-                     [0.026 * SZ, 0.024 * SZ, 0.018 * SZ], seg=10, per=3), P, "chest", fuse=False)
+    pp.add("wrap2", torus(NK + (0.004 * SZ, 0.021 * SZ, 0.002 * SZ), 0.052 * G * SZ, 0.022 * SZ, pitch=0.12, roll=0.14, sx=1.1, seg=24), P * 0.7 + SHADE * 0.3, "neck", fuse=False)
+    out_ = CD + OFF + (0.05 if CURVED else 0.024) * SZ
+    pp.add("tail", strip([NK + (0.035 * SZ, 0.004 * SZ, CD * 0.55), (0.044 * SZ, SHY - 0.06 * SZ, out_), (0.043 * SZ, CHESTM - 0.03 * SZ, out_ + 0.004 * SZ), (0.047 * SZ, CHESTM - 0.1 * SZ, out_)], [x * SZ for x in (0.02, 0.027, 0.03, 0.032)], 0.014 * SZ), P, "chest", fuse=False)
+    for i in range(4): x = (0.047 - 0.022 + i * 0.0147) * SZ; pp.add(f"tassel{i}", T([(x, CHESTM - 0.096 * SZ, out_), (x, CHESTM - 0.124 * SZ, out_ - 0.002 * SZ)], [0.006 * SZ, 0.0042 * SZ], seg=6), SHADE, "chest", fuse=False)
     piece("extra.Scarf", "accent")
-    pp.add("collar", torus(NK + (0, -0.014 * SZ, 0), 0.06 * G * SZ, 0.016 * SZ, sx=1.12, seg=20, ring=6), P, "chest", fuse=False)
+    neckline(P, h=0.012, t=0.0085, up=0.004, wide=0.074)
     piece("extra.Collar", "accent")
     # A hood lying down, for a hoodie or a parka (plan 47 · WD4)
     pp.hood(lambda a: NK + (math.sin(a) * 0.076 * G * SZ, (-0.026 + 0.018 * (0.5 - 0.5 * math.cos(a))) * SZ, (math.cos(a) * 0.068 * G - 0.02 * (0.5 - 0.5 * math.cos(a))) * SZ), "chest", thick=0.86 * SZ, pouch=0.98 * SZ)

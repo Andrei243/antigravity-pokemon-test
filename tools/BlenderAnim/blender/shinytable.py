@@ -1,6 +1,6 @@
 # shinytable.py: the shiny looks in the games' own colours, written as numbers into Data/shiny-colours.json.
 #
-#   blender --background --factory-startup --python tools/BlenderAnim/blender/shinytable.py -- [Name...] [--carpathia] [--part i/n]
+#   blender --background --factory-startup --python tools/BlenderAnim/blender/shinytable.py -- [Name...] [--carpathia] [--ours] [--part i/n]
 #
 # With names (after a species is sculpted again) only their rows are read anew; with none, every model's, some minutes in
 # one process: `--part 0/4` to `3/4` in four at once each write a part beside the file, and `--join` puts them in it.
@@ -16,7 +16,7 @@ TOP=main_checkout(ROOT); REF=os.environ.get("REFERENCES",os.path.join(TOP,"..","
 R=REF+"/pokemon/"; S=REF+"/shiny/"; M=os.path.join(TOP,"built","models").replace("\\","/")+"/"; DATA=os.path.join(ROOT,"PokemonPlatinumEngine","Data"); OUT=os.path.join(DATA,"shiny-colours.json")
 A=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []; JOIN="--join" in A; PART=None
 if "--part" in A: i=A.index("--part"); PART=tuple(int(x) for x in A[i+1].split("/")); del A[i:i+2]
-ONLY={a for a in A if not a.startswith("--")}; CARPATHIA="--carpathia" in A
+ONLY={a for a in A if not a.startswith("--")}; CARPATHIA="--carpathia" in A; OURS="--ours" in A
 def im(p): i=bpy.data.images.load(p); w,h=i.size; a=np.array(i.pixels[:],np.float32).reshape(-1,4); bpy.data.images.remove(i); return a
 AREA={}; KEEP=[]; BW=None
 def area(j,B,p,n):
@@ -48,7 +48,7 @@ def feat(c): c=c/255.0; v=c.max(1); mn=c.min(1); l=c.mean(1,keepdims=True); retu
 def hexof(c): return "%02X%02X%02X"%tuple(int(x) for x in c)
 # Written by hand: where a colour was paired wrongly, where the two pictures are not one pose, and where the games' shiny
 # changes so little that the reader passes it over
-HANDS={"Staryu":{"E5C14D":"D9C44F","D8AD3D":"C4AC3C"}}
+HANDS={"Staryu":{"E5C14D":"D9C44F","D8AD3D":"C4AC3C"},"Bascurage":{"3C594B":"7CC52A","4B6B55":"9ADB3C","334B3B":"5E9E22","263D3D":"2A3024","202F39":"22281E"},"Sandspire":{"BD9563":"BC5743","C6A375":"C9664F","9F7B51":"9E4434","D2B58B":"D67E63","A86541":"F0DFB4","8E7B69":"E6D8B4"},"Occulynx":{"2F3D79":"E2C48E","2A376D":"D8B984","23305F":"CBAA76","202A53":"BC9A68","1C2348":"A9885A","4B5687":"EED6A6","3F4A7F":"E8CC9A","4A516F":"D8BC8C","353D5F":"C7A672"}}
 HAND={"Floette-Eternal":{"406ACF":"E39AA2","2E51AF":"C57C88","4F71D0":"E3A0A8","7C90D5":"EAB6BA","95A3D8":"EEC6C8"},"Floette-Mega":{"3E77D7":"A6DCDC","406ACF":"E39AA2","2E51AF":"C57C88","4E71D0":"E3A0A8","617DD2":"B4D8DC","9CA9DB":"D3E8E8","A8B3DE":"D8EAEA"}}
 SMALL={"Zimbrel":{"E1BE84":"C4662F","ECCF99":"D67A3E","E3C593":"CB6E36","F0D6A5":"DE8A4C","C2A17D":"9C5730","D9B57E":"B85F2D","C9A272":"A85629","A77F50":"8A4724","D1AB78":"B05A2B"},
        "Meduzel":{"C3D5E7":"2F8E7C","DBE7F1":"45A58E","BEC9E4":"2F8E7C","CEDCEB":"3C9C86","ADC2DA":"277B6C","AAD8E4":"57B79A","94ADD1":"226D61","BCBCE2":"2C8575","A7B2D0":"277B6C","FBFEFF":"A9E2C4","C8B7CF":"E27C5E","A78FD7":"D9663F","B9AFDF":"EA8C68","9E95BF":"C96A4C"},
@@ -117,7 +117,7 @@ def row(name,num,f,note):
             if e<42: k=np.clip((lum(C[i])+12)/(lum(C[j])+12),.6,1.6); rows[i]=(C[i],C[i] if (rows[j][0]==rows[j][1]).all() else np.clip(rows[j][1]*k,0,255))
     if name in HANDS: rows=[(c,np.array([int(HANDS[name]["%02X%02X%02X"%tuple(c.astype(int))][q:q+2],16) for q in (0,2,4)],float)) if "%02X%02X%02X"%tuple(c.astype(int)) in HANDS[name] else (c,t) for c,t in rows]
     return " ".join("%02X%02X%02X%s"%(*c.astype(int),"" if (c==t).all() else ">%02X%02X%02X"%tuple(np.round(t).astype(int))) for c,t in rows)
-names={}
+names={}; OWN=set()
 for f in sorted(os.listdir(R)):
     m=re.match(r"^(\d+)_(.+)_3d\.png$",f)
     if m: names[{"Type Null":"Type: Null"}.get(m[2],m[2])]=(m[1],f)
@@ -127,6 +127,11 @@ CARP=os.path.join(ROOT,"docs","art","reference","gemini","carpathia")           
 for f in sorted(os.listdir(CARP)):
     m=re.match(r"^\d+-(Carpathian-)?(.+)\.jpg$",f)
     if m: names[m[2]+("-Carpathia" if m[1] else "")]=(os.path.join(CARP,"shiny",f),os.path.join(CARP,f))
+for d in ("kanto","johto","hoenn","sinnoh","unova","kalos","alola","galar","paldea"):       # the evolutions of our own past level 100, by region: Gemini's drawings the same way
+    D=os.path.join(os.path.dirname(CARP),d)
+    for f in sorted(os.listdir(D+"/shiny")) if os.path.isdir(D+"/shiny") else []:
+        m=re.match(r"^\d+-(.+)\.jpg$",f)
+        if m and os.path.exists(os.path.join(D,f)): names[m[1]]=(os.path.join(D,"shiny",f),os.path.join(D,f)); OWN.add(m[1])
 species=json.load(open(os.path.join(DATA,"species.json"),encoding="utf8")); num={}
 for s in species:
     num[s["name"]]=s["dexNumber"]
@@ -138,7 +143,7 @@ if JOIN:
         if os.path.exists(p): got.update(json.load(open(p,encoding="utf8"))); os.remove(p)
 else:
     for i,(n,(k,f)) in enumerate(names.items()):
-        if ONLY and n not in ONLY or CARPATHIA and not os.path.isabs(f) or PART and i%PART[1]!=PART[0]: continue
+        if ONLY and n not in ONLY or CARPATHIA and (not os.path.isabs(f) or n in OWN) or OURS and n not in OWN or PART and i%PART[1]!=PART[0]: continue
         r=row(n,k,f,note)
         if r: got[n]=r
 if PART: json.dump(got,open(OUT.replace(".json",f".part{PART[0]}.json"),"w",encoding="utf8"),ensure_ascii=False); print("SHINY part",PART,len(got),"rows; without:",note); sys.exit()

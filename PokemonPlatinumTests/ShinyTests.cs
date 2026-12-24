@@ -123,12 +123,13 @@ public class ShinyTests
                 Assert.True(Math.Abs(got.R - pair.To.R) + Math.Abs(got.G - pair.To.G) + Math.Abs(got.B - pair.To.B) <= 9, $"{name}: {pair.From} came out {got}, not {pair.To}");
             }
         }
-        // Every species of the games has a row, and so has every creature, form and Tale of Carpathia; ours past level 100 have none and go by the rule
+        // Every species of the games has a row, and so has every creature, form and Tale of Carpathia; so has every species of ours past level 100
         foreach (var species in PokemonDatabase.GetAll().Concat(PokemonDatabase.Everyone().Where(s => s.DexNumber is > 10000 and < 11000)))
             Assert.True(ShinyColours.RowOf(species.Name, species.Name) != null, species.Name);
         foreach (var form in names.Where(n => n.EndsWith("-Carpathia") || n.EndsWith("-Tale")))
             Assert.Contains(form, ShinyColours.Names);
-        Assert.Null(ShinyColours.RowOf("Aurasage", "Aurasage"));
+        foreach (var ours in PokemonDatabase.Ours())
+            Assert.True(ShinyColours.RowOf(ours.Name, ours.Name) != null, ours.Name);
         Assert.Equal(ShinyColours.RowOf("Pikachu", "Pikachu"), ShinyColours.RowOf("Pikachu-Original-Cap", "Pikachu"));
     }
 

@@ -58,7 +58,7 @@ internal static class GrownAnimation
     [ThreadStatic] private static SkeletonPose? gaitScratch, emoteScratch;
 
     /// <summary>Where each foot's ankle should be in model space, and how far each foot is pitched against the ground (positive lifts the heel).</summary>
-    private struct Feet
+    internal struct Feet
     {
         public Vector3 AnkleL, AnkleR;
         public float PitchL, PitchR;
@@ -77,6 +77,33 @@ internal static class GrownAnimation
         pose.Reset();
         Standing(p.Time, legs, pose);
         var rest = RestFeet(sk);
+        // A look's own manner, or a trainer's guard, while nothing else has the arms (a glide is the skater's own)
+        if (p.Riding == Riding.None && p.Stance == Overworld.Stance.Stand && !p.Gliding)
+        {
+            float weight = Manners.SideOf(rig.Style), S = legs.Size;
+            Manners.Arms(sk, Manners.Of(rig.Style), Manners.OnGuard(rig.Style, p.Ready), Manners.SideOf(rig.Style), MathF.Sin(p.Time * Tau / 3.6f), pose);
+            if (Manners.OnGuard(rig.Style, p.Ready))
+            {
+                rest.AnkleL += new Vector3(0.05f, 0f, 0.07f) * legs.Size;
+                rest.AnkleR -= new Vector3(0.05f, 0f, 0.05f) * legs.Size;
+                pose.Offset[HumanBones.Root] -= new Vector3(0f, 0.035f * legs.Size, 0f);
+                pose.Turn(HumanBones.Spine, 0.07f, -0.16f);
+                pose.Turn(HumanBones.Head, -0.05f, 0.14f);
+            }
+            else
+            {
+                // The weight on one foot: the hip out over it, the shoulders level against it, the other foot set out and ahead
+                float ease = Manners.Of(rig.Style) is Manner.Folded or Manner.Behind ? 0.35f : 1f;
+                var set = new Vector3(0.034f, 0f, 0.04f) * S * ease;
+                rest.AnkleL += weight > 0f ? new Vector3(0.008f * S, 0f, 0f) : set;
+                rest.AnkleR += weight > 0f ? set with { X = -set.X } : new Vector3(-0.008f * S, 0f, 0f);
+                pose.Offset[HumanBones.Root] += new Vector3(weight * ease * 0.03f * S, 0f, 0f);
+                pose.Turn(HumanBones.Hips, 0f, 0.05f * weight * ease, 0.06f * weight * ease);
+                pose.Turn(HumanBones.Spine, 0f, 0f, -0.05f * weight * ease);
+                pose.Turn(HumanBones.Chest, 0f, -0.04f * weight * ease, -0.045f * weight * ease);
+                pose.Turn(HumanBones.Head, 0f, 0f, 0.04f * weight * ease);
+            }
+        }
 
         if (p.Riding != Riding.None)
         {
@@ -201,7 +228,7 @@ internal static class GrownAnimation
     }
 
     /// <summary>The feet where they were sculpted, flat on the ground.</summary>
-    private static Feet RestFeet(Skeleton sk) => new()
+    internal static Feet RestFeet(Skeleton sk) => new()
     {
         AnkleL = sk[HumanBones.FootL].Joint, AnkleR = sk[HumanBones.FootR].Joint
     };
@@ -399,7 +426,7 @@ internal static class GrownAnimation
     /// knee bent until the hip reaches the ankle, the thigh turned onto it, the foot set at its pitch against the ground
     /// (not against the leg), the toes flat on the ground when the heel is lifted.
     /// </summary>
-    private static void SolveLegs(Skeleton sk, SkeletonPose pose, Feet feet)
+    internal static void SolveLegs(Skeleton sk, SkeletonPose pose, Feet feet)
     {
         var hips = Local(sk, pose, HumanBones.Hips) * Local(sk, pose, HumanBones.Root);
         // Where a lean, a sway or a turned pelvis has lifted a hip past where its leg reaches, the body sinks until it reaches
@@ -462,7 +489,8 @@ internal static class GrownAnimation
         pose.Rotation[shin] = knee;
         var chain = above * thighTurn * knee;
         pose.Rotation[foot] = Quaternion.Normalize(Quaternion.Inverse(chain) * Pitch(pitch));
-        pose.Rotation[toe] = pitch > 0f ? Pitch(-pitch) : Quaternion.Identity;
+        // The chibi kit has no toes of its own
+        if (toe < pose.Count) pose.Rotation[toe] = pitch > 0f ? Pitch(-pitch) : Quaternion.Identity;
     }
 
     /// <summary>The shortest turn that takes the way of <paramref name="from"/> to the way of <paramref name="to"/>.</summary>

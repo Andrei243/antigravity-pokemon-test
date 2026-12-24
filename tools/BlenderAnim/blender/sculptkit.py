@@ -309,10 +309,13 @@ class Kit:
             Vs.append(p["V"]); Fs.append([[i + off for i in f] for f in p["F"]]); Ms.append([p["surface"]] * len(p["F"]))
             if p["glow"]:
                 glowing.append((sum(len(fs) for fs in Fs[:-1]), len(p["F"]), p["glow"]))
-            Cs.append(np.tile(p["color"], (k, 1)))
+            Cs.append(np.asarray(p["color"], float) if np.ndim(p["color"]) == 2 else np.tile(p["color"], (k, 1)))      # one colour, or one a point
             if p["bone"] == "under":
                 # It lies on the piece named as the surface and goes as that does: the nearest point's own weights
                 w = np.array([under[2][np.argmin(((under[0] - v) ** 2).sum(1))] for v in p["V"]])
+            elif isinstance(p["bone"], tuple):
+                # Two bones and how far each point goes with the second: a lock that leaves the head and swings
+                w = np.zeros((k, nb)); w[:, bi[p["bone"][0]]] = 1 - p["bone"][2]; w[:, bi[p["bone"][1]]] += p["bone"][2]
             else:
                 w = np.zeros((k, nb)); w[:, bi[p["bone"]]] = 1
             Ws.append(w)

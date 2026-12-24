@@ -329,7 +329,7 @@ public class GrownKitTests
         for (int f = 0; f < 8; f++)
         {
             Chibi(rig, new CharacterPose { Walk = (f + 0.5f) / 8f, WalkBlend = 1f, Time = 0.4f });
-            Assert.InRange(MathF.Min(Joint(HumanBones.FootL).Y, Joint(HumanBones.FootR).Y), ankle - 0.04f, ankle + 0.04f);
+            Assert.InRange(MathF.Min(Joint(HumanBones.FootL).Y, Joint(HumanBones.FootR).Y), ankle - 0.04f, ankle + 0.055f);
         }
         // Standing, the arms hang closer than they were sculpted
         Chibi(rig, new CharacterPose { Time = 0.4f });

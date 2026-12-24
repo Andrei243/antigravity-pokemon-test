@@ -51,7 +51,9 @@ partial class Harness
             string name = $"56_cast_large_{look}";
             if (!Wanted(name)) continue;
             float[] round = Enumerable.Range(0, 8).Select(k => k * MathF.PI / 4f).ToArray();
-            var views = CharacterStudio.Turntable(context, look, round, 420, 640, pose, 1.25f, 0.62f);
+            // A grown body stands half as tall again
+            bool grown = CharacterStyle.For(look).Kit == PokemonPlatinumEngine.Data.CharacterKit.Grown;
+            var views = CharacterStudio.Turntable(context, look, round, 420, 640, pose, grown ? 1.95f : 1.25f, grown ? 0.94f : 0.62f);
             Save(views, name);
         }
 

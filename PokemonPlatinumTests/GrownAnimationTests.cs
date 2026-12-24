@@ -333,7 +333,14 @@ public class GrownAnimationTests
     {
         var rig = Rig(type);
         float ground = rig.Skeleton[HumanBones.ToeL].Joint.Y;
-        var rest = new[] { rig.Skeleton[HumanBones.ToeL].Joint, rig.Skeleton[HumanBones.ToeR].Joint };
+        // Where they stand: on the ground, a foot set a little out (style guide, "Characters", "Manners")
+        var first = Posed(rig, new CharacterPose { Time = 0.1f });
+        var rest = new[] { Joint(rig, first, HumanBones.ToeL), Joint(rig, first, HumanBones.ToeR) };
+        for (int i = 0; i < 2; i++)
+        {
+            var sculpted = rig.Skeleton[i == 0 ? HumanBones.ToeL : HumanBones.ToeR].Joint;
+            Assert.True(MathF.Abs(rest[i].Y - sculpted.Y) < 0.004f && Vector3.Distance(rest[i], sculpted) < 0.07f, $"{type}: a foot stands at {rest[i]}");
+        }
         foreach (float t in new[] { 0.4f, 1.3f, 2.9f })
             foreach (var pose in new[] { new CharacterPose { Time = t }, new CharacterPose { Time = t, Emote = Emote.Bow, EmoteTime = 0.6f }, new CharacterPose { Time = t, Talking = true } })
             {
