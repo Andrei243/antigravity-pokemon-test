@@ -71,6 +71,25 @@ The one change to the core: the part of `ExecuteMove` from "X used Y!" to what f
 - In the harness only, nothing of it in the game, as FM0 and OW0 were: a real-time battle on a widened stage with the era's Chikorita against a wild Pikachu, both driven by a first mind; three looks of a wind-up's shape on the ground (a flat band in the type's colour, a ring of marks, a glow that fills), the follow camera at two heights, the HUD's cooldown rings, the trainer hit; shots of each (`lb00` to `lb09`) and a headless run of a minute printing every tick's positions and the log.
 - **Done when** the user has looked at the shots and answered decisions 1 to 5 (and the look of the wind-up) from them. **Nothing after LB0 starts before the user's answer.**
 
+### LB0 as built (2026-12-24)
+
+The harness's `liveproto` mode (`tools/ShotHarness/Modes/LiveProto.cs`, `LiveProtoSim.cs`, `LiveProtoScene.cs`; nothing in the engine). `liveproto minute` is the run alone, with no window and no game made; `liveproto film` also writes the first half minute as two films, one to a camera height, the wind-up's look changing every ten seconds.
+
+- **The fight** (`LiveProtoSim`, GPU-free, whole centimetres, thirty ticks a second, one `BattleRandom`): Chikorita and a wild Pikachu at level 38 with four moves each, the trainer walked by a mind of its own, on a disc fourteen metres **across**. A seed is the whole minute (played twice, the same to the character). When one faints the next bout begins two and a half seconds later, so a minute is several short battles.
+- **A move's row** is worked out from its data by a first rule (contact a strike; one foe or both a line; a status move or one that never misses a circle; every other Pokémon a ring round the user), with one row by hand (Thunder). Cooldown: a second and a half and a thirtieth more a point of power; six seconds for a status move.
+- **Left out**: every effect of a move but its damage and Poison Powder's poison, abilities, items, switching, the bag, the Mega gauge. The damage is `DamageCalculator.Calculate` called straight, so **decision 2 is not tried by this**: taking `Resolve` out of the core is LB1's.
+- **The picture**: a square of the era's city all round the disc (the City stage has scenery on one side only, and a camera that turns sees all four), everybody at their own height, the moves' own effects started so that their impact is the landing. An effect never knows ahead whether it will hit: a burst or a puff is chosen at the landing tick, as the game would have to.
+
+The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 walked out of, the trainer hit 5 times and stunned once, five bouts of 7.5 to 11 s. What two hundred seeds say (`LIVEPROTO_SCAN=1`, 1,033 bouts):
+
+1. **A beat of 1.5 s is near a turn**: 0.77 moves of each Pokémon to a beat, where a turn has one. At these cooldowns a turn is about 1.9 s.
+2. **A battle is short**: 8.5 s on average (3.4 to 15.5), five or six beats. That is a turn-based battle's number of turns, over in under ten seconds; longer cooldowns or a share taken off the damage is what lengthens it, a number for LB2.
+3. **What bites on the beat bites fast in seconds**: poison takes an eighth each beat, so all of a Pokémon in twelve seconds.
+4. **A shape has to be read off the move's own look too**: the rule makes Thunderbolt a line, and its effect (plan 25) is a bolt falling out of the sky. LB2's hand rows are found by looking at each move beside its shape.
+5. **The wind-up's length and the shape do what accuracy did**: with no accuracy roll, Quick Attack (0.2 s) landed 98 times in a hundred, Discharge's wide ring 84, Tackle 83, Thunderbolt 79, Thunder and Poison Powder (over 1.3 s) 70, Razor Leaf 66 and Magical Leaf 63 (both at the quicker Pikachu). Magical Leaf, which never misses in a turn, is the one missed most: LB2 gives such moves a shape that follows.
+6. **From the low camera the trainer covers their own Pokémon** when they stand in a line, and a circle on the ground is a thin ellipse; from the high one both read, at the price of the sky and the city.
+7. **A Pikachu at its own 0.4 m is small** from either camera at six metres.
+
 ### LB1 · The driver and the resolution entry point
 - `Battle/Live/` (`LiveBattle`, `LiveArena`, `LiveInput`, `LiveRecord`), the beat, `BattleCore.Resolve` taken out of `ExecuteMove`, the clock's events at the end of `BattleLog.cs`.
 - Tests (`LiveBattleTests`): the same seed and ticks give the same log; the golden battles and both oracles unchanged; a move lands on who stands in its shape and on nobody who stepped out; a beat runs a turn's end (a burn bites, Reflect's five beats); a switch in the middle of a wind-up; a record played back to the same log.
@@ -115,7 +134,7 @@ The one change to the core: the part of `ExecuteMove` from "X used Y!" to what f
 
 ## Status
 
-- [ ] LB0 The prototype (the gate)
+- [ ] LB0 The prototype (the gate): *built 2026-12-24, waiting for the user's look and answers to decisions 1 to 5, the wind-up's look and the camera's height* ("LB0 as built")
 - [ ] LB1 The driver and the resolution entry point
 - [ ] LB2 The moves' live table, conditions and abilities on the clock
 - [ ] LB3 The mind
