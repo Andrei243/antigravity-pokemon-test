@@ -1,141 +1,78 @@
-# Alcremie (Vanilla Cream, Strawberry Sweet) sculpted from nothing on the skeleton and clips of the game's own export
-# of it (sculptkit.py):
+# Alcremie (No. 869) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/alcremie.py -- <the export's Alcremie.glb> <out.glb>
-#
-# Grown from Milcery's script (sibling("milcery")): the same cream, its ink and its way of laying the face. From the
-# references: a little lady of whipped vanilla cream with thin pink swirls running round every part. Her hair is the
-# largest mass: a crown of cream over her head rising into a tall soft-serve peak that curls over to the -X side (the
-# viewer's left), a great round puff of cream at each side of her head with a strawberry on its top, and from each
-# puff a thick lock hanging down beside her face and shoulders. A small face under a fringe: big red upright eyes with
-# a deep red pupil and a white glint, two small red dots on the brow, a tiny mouth. A short body flaring into a
-# gown of cream that spreads over the ground in a lobed puddle; small arms, the -X hand at her chest and the +X one
-# hanging forward at her side. (The task's text called the skirt the largest mass: in the pictures the hair, peak,
-# puffs and locks together are larger and wider than the gown, so they are made so.)
-# The skeleton: body (0, 0, 0.18), head (0, -0.02, 0.24).
+# From its two pictures: a lady whipped out of cream. A peak piped to a curl over a small worried face, a puff and a hanging lock each side with
+# a strawberry stuck in it, a gown of one more dollop melting at its hem, and a thin line of pink wound through all of it.
+# In the picture's pixels (560) on latias.py's shortened Board; the cream and the sweet are the caller's.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, eye_look, outward, lumpy, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-mi = sibling("milcery")
-
-CREAM, SHADE = "#F6EFD2", "#E8DDB4"
-SWIRL = "#F0A4C2"
-BERRY, BERRY_DEEP = "#E0414F", "#B82838"
-EYE_RED, EYE_DEEP, EYE_RIM = "#E8465E", "#9A1A32", "#76142A"
-WHITE = np.array([1.0, 1.0, 1.0])
-
-# --- the frame ----------------------------------------------------------------------------------------------------
-HEAD_C, HEAD_R = np.array([0.0, -0.036, 0.27]), np.array([0.078, 0.068, 0.068])
-EYE_X, EYE_Z, EYE_HALF = 0.033, 0.264, (0.019, 0.027)
-PUFF_C, PUFF_R = np.array([0.128, -0.004, 0.398]), np.array([0.086, 0.07, 0.06])
-GOWN_C, GOWN_R = np.array([0.0, 0.0, 0.118]), np.array([0.1, 0.094, 0.12])
-VOXEL = 0.0048
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+INK = "#17131A"
+#         cream      its shade  its swirl  the peak's tip, the locks' ends, the hem
+VANILLA = ("#FBF4D8", "#E6D8AC", "#F2A8C0", None, None, None)
+#         the eye's colour, its pupil, its rim, the marks on the brow
+STRAWBERRY = ("#E8505C", "#8E1C2A", "#5E1420", "#C03040")
+B = L_.Short(278, 548, 0.0020, 0.92); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
+SPOTS = (((171, 262, 0.095), -0.25), ((364, 236, 0.075), 0.30))
 
 
-def pear(V):
-    V = V.copy()
-    s = 1 + 0.22 * np.clip(-V[:, 2], 0, 1) - 0.3 * np.clip(V[:, 2], 0, 1) ** 1.3
-    V[:, 0] *= s; V[:, 1] *= s
-    return V
+def soft(P, n=2):
+    """An outline with its corners rounded off."""
+    P = [np.array(p, float) for p in P]
+    for _ in range(n): P = [q for a, c in zip(P, P[1:] + P[:1]) for q in (a * 0.75 + c * 0.25, a * 0.25 + c * 0.75)]
+    return [tuple(p) for p in P]
 
 
-def teardrop(V):
-    """Round below its widest, pointed on top: a strawberry."""
-    V = V.copy()
-    t = np.clip(V[:, 2], -1, 1)
-    w = np.sqrt(np.clip(1 + t, 0, None)) * np.clip(1 - t, 0, None) ** 0.45 / 1.15
-    V[:, 0] *= w; V[:, 1] *= w
-    return V
+def strk(P, pts, w, soft=1.1):
+    """How much of a drawn line lies on each point of the picture."""
+    m = np.full(len(P), 1e9)
+    for a, c in zip(pts, pts[1:]): a, c = np.array(a, float), np.array(c, float); f = np.clip(((P - a) @ (c - a)) / ((c - a) @ (c - a)), 0, 1); m = np.minimum(m, np.linalg.norm(P - a - f[:, None] * (c - a), axis=1))
+    return smoothstep(soft, -soft, m - w)
 
 
-def red_eye(u, v):
-    c = np.tile(srgb(EYE_RED), (len(u), 1))
-    c[(u / 0.34) ** 2 + ((v + 0.05) / 0.6) ** 2 < 1] = srgb(EYE_DEEP)
-    c[((u - 0.2) / 0.2) ** 2 + ((v - 0.36) / 0.22) ** 2 < 1] = WHITE
-    c[np.hypot(u, v) > 0.8] = srgb(EYE_RIM)
-    return c
+def strawberries(J):
+    for i, ((x, y, d), r) in enumerate(SPOTS):
+        t = unit(*(UP * 0.55 + E * r * 1.8 + N * 0.35)); c = np.array(at(x, y, d)) + t * 12 * Q; s = unit(*np.cross(t, N)); f = np.cross(s, t); J(f"berry{i}", tube([c - t * 30 * Q, c - t * 14 * Q, c + t * 8 * Q, c + t * 25 * Q, c + t * 33 * Q], [14 * Q, 30 * Q, 29 * Q, 17 * Q, 6 * Q], seg=30, per=8), "head", "#EC4A5E", "skin")
+        for j in range(9): a = j * 2.4; h = -16 + 4.6 * j; w = np.interp(h, [-30, -14, 8, 25], [15, 30.2, 29.2, 17.4]); p = c + t * h * Q + (s * math.cos(a) + f * math.sin(a)) * w * Q; J(f"seed{i}{j}", ell(p, (2.6 * Q, 2.6 * Q, 4 * Q), sub=2), "head", "#7E2A1E", "skin")
 
 
-def stripes(s, width):
-    """1 on thin stripes where a swirl's measure s is near a whole number."""
-    f = s - np.floor(s)
-    return inside((0.5 - width) - np.abs(f - 0.5), 0.015)
-
-
-# --- the parts ----------------------------------------------------------------------------------------------------
-def gown(k):
-    k.add("puddle", ell((0.0, -0.004, 0.012), (0.17, 0.152, 0.014), deform=lumpy(4, 1, 0.1)), CREAM, "body")
-    k.add("gown", ell(GOWN_C, GOWN_R, deform=pear), CREAM, "body")
-    k.add("torso", ell((0.0, -0.004, 0.205), (0.058, 0.052, 0.062)), CREAM, "body")
-    k.add("neck", ell((0.0, -0.014, 0.238), (0.04, 0.036, 0.03)), CREAM, "body")
-    # the -X hand at her chest, the +X one hanging forward at her side
-    k.add("armL", tube([(-0.05, -0.012, 0.226), (-0.064, -0.05, 0.196), (-0.03, -0.068, 0.2)], [0.022, 0.02, 0.019]),
-          CREAM, "body")
-    k.add("handL", ell((-0.018, -0.07, 0.204), (0.02, 0.016, 0.022)), CREAM, "body")
-    k.add("armR", tube([(0.05, -0.012, 0.226), (0.072, -0.044, 0.19), (0.076, -0.062, 0.162)], [0.022, 0.02, 0.019]),
-          CREAM, "body")
-    k.add("handR", ell((0.076, -0.066, 0.152), (0.019, 0.017, 0.022)), CREAM, "body")
-    az = lambda P: np.arctan2(P[:, 0], -P[:, 1])
-    # swirls round the gown, rising to the right
-    k.paint(lambda P: stripes(az(P) * 3 / (2 * math.pi) + P[:, 2] / 0.08, 0.09) * (P[:, 2] > 0.03) * (P[:, 2] < 0.19),
-            SWIRL, on=["gown"])
-    k.paint(lambda P: smoothstep(0.03, 0.0, P[:, 2]) * 0.6, SHADE, on=["puddle"])
-
-
-def hair(k):
-    k.add("head", ell(HEAD_C, HEAD_R), CREAM, "head")
-    # the crown of cream over the head and its soft-serve peak, curling over to -X
-    k.add("crown", ell((0.0, 0.004, 0.352), (0.1, 0.088, 0.072)), CREAM, "head")
-    k.add("peak", tube([(0.0, 0.01, 0.37), (0.012, 0.014, 0.44), (-0.006, 0.02, 0.5), (-0.04, 0.026, 0.552),
-                        (-0.082, 0.03, 0.582)], [0.098, 0.074, 0.048, 0.026, 0.011]), CREAM, "head")
-    # the fringe over the brow, one smooth roll of cream with a soft point at its middle
-    for j, (x, z, s) in enumerate(((0.0, 0.33, 0.074), (0.0, 0.316, 0.02))):
-        k.add(f"bang{j}", ell((x, -0.07 - 0.008 * j, z), (s, 0.03 - 0.012 * j, 0.026 - 0.004 * j)), CREAM, "head")
-    # the puffs at the sides of the head and the locks hanging from them
-    for side in (1, -1):
-        nm = "R" if side > 0 else "L"
-        m = np.array([side, 1, 1.0])
-        k.add("puff" + nm, ell(PUFF_C * m, PUFF_R), CREAM, "head")
-        k.add("lock" + nm, ell(np.array([0.148, 0.004, 0.27]) * m, (0.058, 0.058, 0.118)), CREAM, "head")
-        k.add("lockend" + nm, ell(np.array([0.152, -0.004, 0.17]) * m, (0.052, 0.056, 0.048)), CREAM, "head")
-        # a strawberry on the puff's top, leaning out
-        at = np.array([0.14 * side, -0.032, 0.462])
-        k.add("berry" + nm, outward(ell(at, (0.043, 0.038, 0.046), rot=(-8, 22 * side, 0), deform=teardrop)), BERRY,
-              "head", fuse=False, surface="skin")
-    az = lambda P: np.arctan2(P[:, 0], -P[:, 1])
-    # swirls: round the peak, curving round each puff, down each lock
-    k.paint(lambda P: stripes(az(P) * 2 / (2 * math.pi) + P[:, 2] / 0.07, 0.085) * (P[:, 2] > 0.36),
-            SWIRL, on=["peak", "crown"])
-    def puff_swirl(P):
-        X = np.abs(P[:, 0]) - PUFF_C[0]
-        ang = np.arctan2(P[:, 2] - PUFF_C[2], -(P[:, 1] - PUFF_C[1]))
-        return stripes(ang * 2 / (2 * math.pi) + X / 0.06, 0.09)
-    k.paint(puff_swirl, SWIRL, on=["puff"])
-    def lock_swirl(P):
-        X = np.abs(P[:, 0]) - 0.15
-        ang = np.arctan2(X, -P[:, 1])
-        return stripes(ang * 1 / (2 * math.pi) + P[:, 2] / 0.075, 0.1)
-    k.paint(lock_swirl, SWIRL, on=["lock"])
-
-
-def face(k):
-    mi.lay_mouth(k, HEAD_C, HEAD_R, 0.238, (0.006, 0.0035), ground=CREAM, ink=EYE_RIM)
-    # the two red dots on the brow, under the fringe
-    for s in (1, -1):
-        p, n = mi.on_ell(HEAD_C, HEAD_R, (0.27 * s, -1.0, 0.47))
-        k.decal(p, n, (0.0055, 0.0055), BERRY_DEEP, eps=0.0022, rings=6, segs=28)
-
-
-def alcremie(src, dst):
-    k = Kit(src, coat="fur")
-    gown(k)
-    hair(k)
-    face(k)
-    k.build(voxel=VOXEL, smooth=4, band=0.006, wband=0.06)
-    k.eye_states(lambda st: mi.lay_eyes(k, st, HEAD_C, HEAD_R, EYE_X, EYE_Z, EYE_HALF, lid=CREAM, ink=EYE_RIM,
-                                         look=red_eye))
-    k.export(dst)
+def alcremie(src, out, cream=VANILLA, sweet=STRAWBERRY, sweets=strawberries):
+    CREAM, SHADE, SWIRL, TIP, ENDS, HEM = cream; IRIS, DEEP, RIM, DOTS = sweet
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=CREAM: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("peak", T([(274, 262, -0.02), (270, 214, -0.01), (268, 176, 0.0), (244, 148, 0.0), (212, 136, 0.0), (178, 142, 0.0)], [82, 78, 54, 30, 15, 1.4], 44), "head"); A("face", ell(at(282, 328, 0.035), (50 * Q, 46 * Q, 48 * Q), sub=5), "head")
+    A("puffL", T([(222, 266, 0.03), (184, 278, 0.045)], [52, 53], 38), "head"); A("puffR", T([(326, 244, 0.02), (358, 252, 0.03)], [52, 50], 38), "head"); A("lockL", T([(196, 324, 0.0), (168, 376, 0.02), (166, 404, 0.025)], [40, 53, 42], 40), "head"); A("lockR", T([(356, 304, 0.0), (384, 352, 0.01), (394, 378, 0.015)], [40, 50, 41], 40), "head")
+    A("shoulder", T([(282, 368, 0.0), (280, 398, 0.0)], [44, 53], 38)); A("gown", ell(at(279, 470, 0.0), (87 * Q, 84 * Q, 66 * Q), sub=6)); c = np.array(at(264, 540, 0.0))
+    V = [c + UP * 13 * Q]; n_ = 60; rad = lambda a: (112 + 9 * math.sin(3 * a + 0.6) + 7 * math.sin(7 * a + 1.1)) * Q; [V.extend([c + (E * math.cos(a) + N * math.sin(a) * 0.92) * rad(a) * f + UP * z * Q for a in np.linspace(0, 2 * math.pi, n_ + 1)[:-1]]) for f, z in ((0.60, 12), (0.90, 7), (1.0, 0), (0.95, -6))]; V.append(c - UP * 7 * Q); m_ = len(V) - 1; F = [[0, 1 + j, 1 + (j + 1) % n_] for j in range(n_)] + [[1 + i * n_ + j, 1 + (i + 1) * n_ + j, 1 + (i + 1) * n_ + (j + 1) % n_, 1 + i * n_ + (j + 1) % n_] for i in range(3) for j in range(n_)] + [[m_, 1 + 3 * n_ + (j + 1) % n_, 1 + 3 * n_ + j] for j in range(n_)]; A("puddle", outward((np.array(V), F)))
+    # the fringe, the arms
+    for i, (x, y, u, v) in enumerate(((248, 298, 244, 318), (266, 296, 264, 322), (286, 294, 290, 324), (308, 292, 312, 312))): J(f"fringe{i}", T([(x, y - 12, 0.105), (x, y + 2, 0.132), (u, v, 0.134)], [12, 13, 1.4], 20), "head", CREAM, "skin")
+    J("armL", T([(232, 402, 0.045), (238, 424, 0.095), (262, 412, 0.125), (280, 402, 0.130)], [20, 18, 13, 15], 26), "body", CREAM, "skin"); [J(f"fingL{i}", T([(280, 402 + 7 * i, 0.130), (296, 396 + 10 * i, 0.128)], [8, 6], 16), "body", CREAM, "skin") for i in (-1, 0, 1)]; J("armR", T([(326, 408, 0.030), (346, 430, 0.055), (360, 450, 0.080), (364, 462, 0.085)], [18, 17, 13, 14], 26), "body", CREAM, "skin"); [J(f"fingR{i}", T([(364 + 7 * i, 462, 0.087), (366 + 9 * i, 480, 0.084)], [7.5, 5], 16), "body", CREAM, "skin") for i in (-1, 0, 1)]
+    sweets(J)
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    ez = lambda a, c, P: smoothstep(a, c, X(P)[:, 1])
+    if TIP: b.paint(lambda P: smoothstep(210, 160, X(P)[:, 1]), TIP, on=["peak"])
+    if ENDS: b.paint(lambda P: ez(346, 392, P), ENDS, on=["lock"])
+    if HEM: b.paint(lambda P: ez(470, 520, P), HEM, on=["gown", "puddle"])
+    if not HEM: b.paint(lambda P: 0.5 * ez(500, 548, P), SHADE, on=["puddle", "gown"])
+    bend = lambda pts: [tuple(np.interp(t, range(len(pts)), [p[j] for p in pts]) for j in (0, 1)) for t in np.linspace(0, len(pts) - 1, 24)]
+    def ease(pts):
+        Z_ = np.array(bend(pts))
+        for _ in range(14): Z_[1:-1] = (Z_[:-2] + 2 * Z_[1:-1] + Z_[2:]) / 4
+        return [tuple(p) for p in Z_]
+    W_ = lambda pts, w, on: b.paint(lambda P: strk(X(P), ease(pts), w), SWIRL, on=on)
+    for L, w in (([(214, 142), (238, 162), (244, 186), (238, 204)], 3.6), ([(284, 164), (306, 192), (304, 226), (286, 250)], 5.5), ([(334, 206), (330, 232), (318, 252)], 3.6), ([(204, 178), (206, 208), (196, 234)], 3.2)): W_(L, w, ["peak"])
+    for L, w in (([(140, 300), (170, 312), (202, 306), (226, 286)], 4), ([(228, 238), (240, 256), (238, 278)], 3.6), ([(310, 262), (344, 282), (384, 280), (400, 262)], 4), ([(312, 216), (302, 236), (308, 258)], 3.4)): W_(L, w, ["puff"])
+    for L, w in (([(214, 340), (212, 378), (190, 410), (172, 430)], 4.4), ([(130, 364), (150, 348), (184, 340)], 3.4), ([(344, 330), (348, 370), (368, 398), (392, 412)], 4.4), ([(366, 316), (402, 338), (426, 372)], 3.4)): W_(L, w, ["lock"])
+    for L, w in (([(326, 384), (312, 402), (278, 420), (248, 428)], 4), ([(304, 412), (270, 444), (252, 484), (252, 526)], 5), ([(222, 444), (204, 470), (200, 500)], 3.6), ([(354, 470), (350, 500), (330, 524)], 4)): W_(L, w, ["shoulder", "gown"])
+    from mathutils import Vector
+    tree = b.skin(0.007, 4); on = lambda x, y: (lambda h: 0.0 if h is None else 0.6 - (Vector(at(x, y, 0.6)) - h).length)(tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-N))[0]); Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at
+    for i, (x, y) in enumerate(((258, 318), (300, 312), (284, 364))): h = tree.ray_cast(Vector(np.array(at(x, y, 0.5))), Vector(-N))[0]; J(f"dot{i}", ell(np.array(h), (3.4 * Q, 3.4 * Q, 3.4 * Q), sub=3), "head", DOTS, "skin")
+    b.build(voxel=0.0072, smooth=5, band=0.003, wband=0.040)
+    EYE = [(math.cos(t), math.sin(t)) for t in np.linspace(0, 2 * math.pi, 25)[:-1]]
+    def look(u, v):
+        c = np.tile(srgb(IRIS), (len(u), 1)); c[np.hypot((u + 0.05) / 0.30, (v + 0.02) / 0.52) < 1] = srgb(DEEP); c[np.hypot((u + 0.05) / 0.36, (v - 0.56) / 0.26) < 1] = srgb("#FFFFFF"); return c
+    L_.eyes(b, k, B, [(at(306, 335, 0.1), N * 0.96 + E * 0.22), (at(252, 343, 0.1), N * 0.88 - E * 0.42)], (0.0235, 0.036), EYE, look, CREAM, rimwide=1.0, cut=(0.25, 0.4), shut=1.1, lw=0.22); k.export(out)
 
 
 if __name__ == "__main__":

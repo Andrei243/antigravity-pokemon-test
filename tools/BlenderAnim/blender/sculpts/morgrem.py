@@ -1,149 +1,55 @@
-# Morgrem sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), grown from
-# Impidimp's script (impidimp.py, imported as sibling("impidimp")): the same cupped ears lined red, the same fangs,
-# the same eyes (a white patch with its pupil as a patch of its own), the same navy of the hair and the tail.
+# Morgrem (No. 860) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/morgrem.py -- <the export's Morgrem.glb> <out.glb>
-#
-# From the references: a lanky magenta imp; a narrow face with a long pointed nose standing forward and up like a horn
-# between two slanting eyes (white, a small dark pupil); a wide open grin under it, dark inside, a white fang at each
-# corner; big cupped ears up and out, lined pink-red; long dark navy hair from the crown falling back and down the
-# sides behind the face to the shoulders; a thin magenta torso whose lower half is green, the green rising to a point
-# on the belly; thin green legs on green feet with three long toes; long thin magenta arms (one raised in the art,
-# both carried forward and down here) ending in three long hooked claws; a long dark tail ending in an anchor's
-# hooks. The pictures overrule the task's "pink-and-black goblin with a long black fringe of hair": the body is
-# magenta and green, the hair falls behind the face, not over it.
-#
-# Reference ratios (3D picture): head with hair height / total 0.28 (built 0.31), ear length / head height 0.6,
-# legs showing / total 0.4 (built 0.36, thighs fused into the hips), arm thickness / total 0.042 (built 0.043).
+# From its two pictures: an imp that means every bit of it. A nose like a stiletto pointed at the sky, one white eye out from under a curtain of
+# ink-blue hair, bat's ears lined in red, a fang, magenta skin over green legs, claws all at the ready and a barbed tail.
+# In the picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, hull, slab, outward, srgb, inside, unit, polygon, args, sibling)
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-imp = sibling("impidimp")
-on_head, ear, fang, claw = imp.on_head, imp.ear, imp.fang, imp.claw
-
-MAGENTA, HAIR, GREEN, LINING = "#D8346E", imp.FRINGE, "#3CC07E", "#F0506A"
-WHITE, PUPIL, MOUTH, FANG = imp.WHITE, imp.PUPIL, "#2A2050", imp.FANG
-LIDLINE = "#F8B8CC"
-
-H = np.array([0.0, -0.03, 0.5])               # the face's centre and radii (narrow, a little long)
-HR = np.array([0.068, 0.072, 0.082])
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+SKIN, SKINLT, SKINDK, HAIR, HAIRLT, GREEN, GREENLT, GREENDK, LINING, MOUTH, WHITE, SLIT, INK = "#E03078", "#F478A8", "#9A1E54", "#46407A", "#6C66A8", "#22C884", "#7CE8B4", "#148058", "#F0484E", "#322C58", "#FAFAF6", "#D8342E", "#17131A"
+B = L_.Short(280, 546, 0.00190, 0.88); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def morgrem(src, out_path):
-    k = Kit(src, coat="fur")
+def soft(P, n=2):
+    """An outline with its corners rounded off."""
+    P = [np.array(p, float) for p in P]
+    for _ in range(n): P = [q for a, c in zip(P, P[1:] + P[:1]) for q in (a * 0.75 + c * 0.25, a * 0.25 + c * 0.75)]
+    return [tuple(p) for p in P]
 
-    # --- the head: a narrow face, a long horn of a nose ----------------------------------------------------------
-    k.add("head", ell(H, HR), MAGENTA, "head")
-    k.add("jaw", ell(H + (0, -0.018, -0.045), (0.056, 0.06, 0.05)), MAGENTA, "head")
-    k.add("neck", tube([(0, 0.0, 0.36), (0, -0.012, 0.44)], [0.026, 0.028]), MAGENTA, "head")
-    np_, nn = on_head(0.0, 0.08, H, HR)
-    NB = np_ - nn * 0.02
-    k.add("nose", hull([NB + (0.024, 0.01, -0.02), NB + (-0.024, 0.01, -0.02), NB + (0, 0.012, 0.035),
-                        NB + (0.018, -0.02, 0.0), NB + (-0.018, -0.02, 0.0), NB + (0, -0.04, -0.01),
-                        NB + (0.008, -0.06, 0.04), NB + (-0.008, -0.06, 0.04), NB + (0, -0.09, 0.09)]),
-          MAGENTA, "head", fuse=False, surface="skin")
 
-    # --- the hair: a navy cap over the crown, falling back and down the sides behind the face to the shoulders ---
-    k.add("haircap", ell(H + (0, 0.022, 0.026), HR * (1.09, 1.0, 0.98)), HAIR, "head")
-    k.add("hairback", ell(H + (0, 0.05, -0.03), (0.072, 0.05, 0.088)), HAIR, "head")
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        pts = np.array([(0.058, 0.012, 0.53), (0.075, 0.018, 0.46), (0.082, 0.028, 0.4), (0.078, 0.04, 0.345)]) * m
-        k.add(f"lock{side}", blade(pts, [0.034, 0.03, 0.022, 0.012], (s * 0.6, 0.8, 0), 0.55), HAIR, "head")
-    k.add("lockback", blade([(0, 0.07, 0.48), (0, 0.085, 0.42), (0, 0.075, 0.36)], [0.05, 0.04, 0.016], (0, 1, 0), 0.5),
-          HAIR, "head")
-    # the hair stops at the brow: the face's front is skin
-    def face(P):
-        a, e = imp.head_angles(P, H, HR)
-        return (inside(np.abs(a) - 0.95, 0.006) * inside(e - (0.4 - 0.25 * a * a), 0.005) * inside(P[:, 1] - H[1] + 0.01, 0.006)
-                * inside(np.abs(P[:, 2] - H[2]) - 0.12, 0.01))
+def strk(P, pts, w, soft=1.1):
+    """How much of a drawn line lies on each point of the picture."""
+    m = np.full(len(P), 1e9)
+    for a, c in zip(pts, pts[1:]): a, c = np.array(a, float), np.array(c, float); f = np.clip(((P - a) @ (c - a)) / ((c - a) @ (c - a)), 0, 1); m = np.minimum(m, np.linalg.norm(P - a - f[:, None] * (c - a), axis=1))
+    return smoothstep(soft, -soft, m - w)
 
-    def crown(P):
-        # all of the head's top and back is hair first (the cap's and the head's colours blend where their
-        # surfaces nearly meet), then the face is painted back over it with a crisp edge
-        a, e = imp.head_angles(P, H, HR)
-        r = np.linalg.norm((P - H) / HR, axis=1)
-        return inside(r - 1.35, 0.01) * inside(-0.3 - e, 0.01)
-    k.paint(crown, HAIR, on=["haircap", "head", "hair"])
-    k.paint(face, MAGENTA, on=["haircap", "head", "jaw"])
 
-    # --- the body: a thin torso, magenta over green ---------------------------------------------------------------
-    k.add("chest", ell((0, 0.0, 0.335), (0.05, 0.038, 0.06)), MAGENTA, "body")
-    k.add("waist", ell((0, 0.004, 0.28), (0.042, 0.034, 0.045)), MAGENTA, "body")
-    k.add("hips", ell((0, 0.006, 0.23), (0.05, 0.038, 0.04)), GREEN, "body")
-    def green(P):
-        line = 0.245 + 0.05 * np.clip(1 - np.abs(P[:, 0]) / 0.03, 0, 1) * (P[:, 1] < 0)
-        return inside(P[:, 2] - line, 0.004) * inside(np.hypot(P[:, 0], P[:, 1]) - 0.07, 0.005)
-    k.paint(green, GREEN, on=["waist", "hips", "chest"])
-
-    # --- the legs: thin and green, the knees a little bent, long three-toed feet ----------------------------------
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        k.add(f"thigh{side}", tube(np.array([(0.035, 0.005, 0.235), (0.052, -0.022, 0.125)]) * m, [0.034, 0.025]),
-              GREEN, f"leg{side}")
-        k.add(f"shin{side}", tube(np.array([(0.052, -0.022, 0.125), (0.06, 0.004, 0.04)]) * m, [0.024, 0.02]),
-              GREEN, f"leg{side}")
-        FT = np.array([0.062, -0.022, 0.015])
-        k.add(f"foot{side}", ell(FT * m, (0.026, 0.036, 0.015)), GREEN, f"leg{side}")
-        for j, dx in enumerate((-0.022, 0.0, 0.022)):
-            a = FT + np.array([dx * 0.5, -0.025, 0.0])
-            b = a + np.array([dx, -0.04, -0.006])
-            k.add(f"toe{side}{j}", tube(np.array([a, b]) * m, [0.0105, 0.0095]), GREEN, f"leg{side}")
-            k.add(f"toeclaw{side}{j}", claw((b + np.array([dx * 0.1, -0.006, 0])) * m, np.array([dx, -1, -0.15]) * m,
-                                            0.022, 0.018, 0.012), GREEN, f"leg{side}", fuse=False, surface="shell")
-
-    # --- the arms: long and thin, forward and down, elbows bent; three long hooked claws ------------------------
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        SH, EL, WR = np.array([0.048, 0.0, 0.372]), np.array([0.092, -0.03, 0.3]), np.array([0.096, -0.095, 0.235])
-        k.add(f"upper{side}", tube(np.array([SH, EL]) * m, [0.0155, 0.014]), MAGENTA, f"arm{side}")
-        k.add(f"fore{side}", tube(np.array([EL, WR]) * m, [0.014, 0.0135]), MAGENTA, f"arm{side}")
-        PALM = WR + np.array([0.002, -0.014, -0.01])
-        k.add(f"palm{side}", ell(PALM * m, (0.02, 0.017, 0.016)), MAGENTA, f"arm{side}")
-        for j, dx in enumerate((-0.016, 0.0, 0.016)):
-            a = PALM + np.array([dx, -0.012, -0.008])
-            b = a + np.array([dx * 0.6, -0.022, -0.03])
-            c_ = b + np.array([dx * 0.3, -0.004, -0.028])
-            k.add(f"finger{side}{j}", tube(np.array([a, b, c_]) * m, [0.0105, 0.01, 0.0095]), MAGENTA, f"arm{side}")
-            k.add(f"fclaw{side}{j}", claw((c_ + np.array([0, 0.004, -0.004])) * m, np.array([dx * 0.4, 0.45, -1]) * m,
-                                          0.026, 0.018, 0.013, up=(0, -1, 0)), MAGENTA, f"arm{side}", fuse=False,
-                  surface="shell")
-
-    # --- the tail: long and dark, out behind to +X, ending in an anchor's hooks ------------------------------------
-    TP = [(0.0, 0.03, 0.225), (0.035, 0.085, 0.17), (0.09, 0.14, 0.12), (0.155, 0.18, 0.1)]
-    k.add("tail", tube(TP, [0.013, 0.012, 0.011, 0.0105]), HAIR, "tail")
-    ex = unit(0.62, 0.52, -0.05)
-    tip = np.array(TP[-1]) - ex * 0.006
-    anchor = [(0, -0.008), (0.032, -0.008), (0.024, -0.026), (-0.008, -0.034), (0.03, -0.044), (0.054, -0.014),
-              (0.088, 0.0), (0.054, 0.014), (0.03, 0.044), (-0.008, 0.034), (0.024, 0.026), (0.032, 0.008), (0, 0.008)]
-    k.add("anchor", slab(anchor, tip, ex, (0, 0, 1), 0.02), HAIR, "tail", fuse=False, surface="skin")
-
-    # --- the ears: big cups up and out from the head's upper sides, lined pink-red, their tips curled ----------
-    for s, side in ((1, "R"), (-1, "L")):
-        base, nrm = on_head(s * 1.25, 0.32, H, HR)
-        ear(k, f"ear{side}", base - nrm * 0.02, (s * 0.78, 0.08, 0.62), (s * 0.4, -0.92, 0.05), 0.15, 0.058, 0.013,
-            MAGENTA, LINING, "head", cup=0.5, curl=0.07)
-
-    # --- the mouth: a wide open grin under the nose, dark inside, a white fang at each corner --------------------
-    p, n = on_head(0.0, -0.42, H, HR)
-    k.decal(p, unit(0, -1, -0.25), (0.05, 0.026), srgb(MOUTH), eps=0.0025, rings=12, segs=72,
-            outline=polygon([(-1, 0.85), (-0.5, 0.5), (0, 0.42), (0.5, 0.5), (1, 0.85), (0.72, -0.1),
-                             (0.38, -0.65), (0, -0.85), (-0.38, -0.65), (-0.72, -0.1)]))
-    for s, side in ((1, "R"), (-1, "L")):
-        fp, fn = on_head(s * 0.5, -0.34, H, HR)
-        k.add(f"fang{side}", fang(fp + fn * 0.001, (s * 0.08, -0.45, -1), 0.04, 0.02, 0.012, toward=fn), FANG, "head",
-              fuse=False, surface="shell")
-
-    k.build(voxel=0.0055, smooth=4, band=0.006, wband=0.04)
-
-    # --- the eyes: almonds slanting down to the nose, a small dark pupil; the lid the face's magenta ------------
-    almond = [(1.0, 0.25), (0.6, 0.75), (0.0, 0.6), (-0.7, 0.15), (-1.0, -0.35), (-0.4, -0.75), (0.4, -0.85),
-              (0.95, -0.4)]
-    lay = imp.lay_eyes(k, H, HR, 0.47, 0.1, (0.026, 0.026), WHITE, PUPIL, MAGENTA, LIDLINE, pupil_r=0.34,
-                       pupil_dv=-0.1, outline=almond)
-    k.eye_states(lay)
-    k.export(out_path)
+def morgrem(src, out):
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=SKIN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("head", ell(at(272, 236, 0.02), (57 * Q, 52 * Q, 54 * Q), sub=6), "head"); A("chin", ell(at(270, 270, 0.05), (42 * Q, 34 * Q, 24 * Q), sub=5), "head"); A("nose", T([(258, 252, 0.10), (236, 236, 0.155), (224, 206, 0.18), (212, 158, 0.18)], [25, 22, 14, 1.2], 30), "head"); A("trunk", T([(290, 300, 0.0), (290, 334, 0.0), (290, 372, 0.0), (292, 400, 0.0)], [18, 36, 29, 27], 34))
+    for w, L, r in ((1, [(318, 250, 0.0), (358, 236, 0.0), (376, 196, 0.0), (350, 122, 0.0)], (16, 36, 34, 1.2)), (-1, [(228, 262, -0.01), (178, 264, -0.02), (156, 236, -0.02), (142, 186, -0.02)], (14, 34, 27, 1.2))):
+        G = np.array([at(*p) for p in L]); V, F = tube([p for p in G], [q * Q for q in r], seg=26, per=9); V = np.array(V); o = np.array(at(L[1][0], L[1][1], L[1][2])); V = V - N * ((V - o) @ N)[:, None] * 0.62; J(f"ear{w}", (V, F), "head", SKIN, "skin"); V, F = tube([p + N * 0.020 for p in (G[0] * 0.4 + G[1] * 0.6, G[1] * 0.75 + G[2] * 0.25, G[2] * 0.85 + G[3] * 0.15, G[2] * 0.5 + G[3] * 0.5)], [6 * Q, 21 * Q, 17 * Q, 1 * Q], seg=20, per=8); V = np.array(V); V = V - N * ((V - o - N * 0.020) @ N)[:, None] * 0.75; J(f"earin{w}", (V, F), "head", LINING, "skin")
+    # the hair: a cap, a curtain over one eye, locks down the back
+    J("cap", ell(at(276, 218, -0.012), (63 * Q, 60 * Q, 54 * Q), sub=6), "head", HAIR, "fur")
+    for i, (L, R) in enumerate((([(270, 176, 0.075), (232, 206, 0.105), (214, 262, 0.100), (214, 316, 0.095), (226, 344, 0.09), (218, 356, 0.09)], (12, 24, 23, 17, 9, 1)), ([(280, 172, 0.08), (312, 184, 0.09), (330, 214, 0.07), (334, 250, 0.055)], (10, 20, 16, 2)), ([(246, 180, 0.06), (212, 216, 0.05), (200, 270, 0.045), (204, 318, 0.04)], (12, 20, 18, 1)), ([(324, 230, -0.02), (344, 290, -0.02), (352, 340, -0.02), (362, 374, -0.02)], (20, 24, 17, 1)), ([(312, 250, -0.05), (326, 310, -0.06), (330, 360, -0.06), (344, 368, -0.06)], (26, 28, 15, 1)), ([(276, 240, -0.075), (278, 310, -0.085), (276, 370, -0.085), (268, 416, -0.08)], (40, 42, 28, 1)), ([(240, 250, -0.055), (238, 320, -0.06), (246, 380, -0.055), (244, 432, -0.05)], (30, 30, 16, 1)))): J(f"lock{i}", T(L, R, 24), "head", HAIR, "fur")
+    # a grin with a fang in it
+    J("fang", T([(300, 256, 0.110), (299, 270, 0.122), (296, 292, 0.118)], [8, 7, 0.9], 18), "head", WHITE, "shell")
+    # arms
+    A("armL", T([(258, 330, 0.0), (236, 366, 0.02), (206, 392, 0.05), (164, 396, 0.08), (134, 384, 0.10)], [15, 13, 14, 16, 15], 24), "armL"); A("armR", T([(322, 330, 0.0), (344, 368, 0.02), (376, 408, 0.05), (414, 430, 0.075), (436, 446, 0.085)], [15, 12, 12, 15, 14], 24), "armR")
+    for i, (L, bn) in enumerate((([(130, 380, 0.10), (108, 362, 0.115), (92, 366, 0.12)], "armL"), ([(134, 378, 0.105), (118, 352, 0.125), (112, 336, 0.125)], "armL"), ([(142, 378, 0.10), (138, 350, 0.12), (150, 328, 0.12)], "armL"), ([(150, 384, 0.085), (166, 366, 0.10), (164, 348, 0.10)], "armL"), ([(438, 448, 0.09), (464, 476, 0.10), (466, 526, 0.095)], "armR"), ([(434, 452, 0.10), (446, 484, 0.12), (440, 526, 0.115)], "armR"), ([(426, 450, 0.10), (424, 484, 0.12), (412, 512, 0.115)], "armR"))): A(f"finger{i}", T(L, [9.5, 9, 2.2], 16), bn)
+    # legs and feet
+    for t, L, fx, fy, d, dr in (("L", [(276, 398, 0.0), (254, 430, 0.02), (240, 466, 0.02), (234, 512, 0.02)], 216, 526, 0.04, -1), ("R", [(308, 398, 0.0), (330, 434, 0.02), (334, 470, 0.0), (328, 508, 0.0)], 352, 516, 0.03, 1)): A("leg" + t, T(L, [26, 20, 14, 15], 26), "leg" + t, GREEN); A("foot" + t, T([(L[3][0], fy - 8, d - 0.01), (fx, fy, d + 0.01)], [19, 18], 24), "leg" + t, GREEN); [A(f"toe{t}{i}", T([(fx, fy + 2, d + 0.01 + 0.012 * i), (fx + 22 * dr, fy + 6 + 2 * i, d + 0.03 + 0.024 * i), (fx + 46 * dr, fy + 9 + 3 * i, d + 0.04 + 0.034 * i)], [10, 9, 2.4], 16), "leg" + t, GREEN) for i in (-1, 0, 1)]
+    J("tail", T([(284, 396, -0.05), (262, 440, -0.08), (222, 478, -0.09), (170, 492, -0.09), (128, 490, -0.09), (92, 480, -0.09)], [8, 11, 14, 15, 10, 0.9], 24), "tail", HAIR, "skin"); [J(f"barb{i}", T(L, [11, 10, 8, 0.9], 20), "tail", HAIR, "skin") for i, L in enumerate(([(180, 492, -0.09), (176, 462, -0.09), (150, 438, -0.09), (128, 448, -0.09)], [(180, 492, -0.09), (180, 460, -0.09), (200, 434, -0.09), (226, 444, -0.09)]))]
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    P2 = lambda O, z=0.0: poly(O, z); b.paint(lambda P: smoothstep(-1.4, 1.4, X(P)[:, 1] - 368 - 0.95 * np.abs(X(P)[:, 0] - 290) * (P @ N > 0) + 14 * (P @ N <= 0)), GREEN, on=["trunk"]); b.paint(P2([(222, 262), (254, 268), (288, 260), (320, 236), (324, 252), (312, 276), (288, 296), (252, 299), (228, 288)]), LINING, on=["head", "chin", "nose"]); b.paint(P2([(232, 276), (260, 280), (290, 270), (312, 256), (300, 280), (282, 291), (254, 294), (236, 286)]), MOUTH, on=["head", "chin"]); b.paint(P2([(230, 208), (238, 222), (234, 234), (226, 230), (226, 218)], 0.05), LINING, on=["nose"])
+    b.build(voxel=0.0062, smooth=4, band=0.0026, wband=0.030)
+    EYE = [(-0.98, 0.15), (-0.5, 0.55), (0.2, 0.75), (0.95, 0.6), (0.98, 0.0), (0.6, -0.6), (0.0, -0.8), (-0.6, -0.55)]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); c[np.hypot((u + 0.15) / 0.15, (v + 0.1) / 0.46) < 1] = srgb(SLIT); return c
+    L_.eyes(b, k, B, [(at(296, 224, 0.10), N * 0.92 + E * 0.38)], (0.042, 0.033), EYE, look, SKIN, rimwide=1.05, cut=(0.15, 0.2), shut=0.9, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":
