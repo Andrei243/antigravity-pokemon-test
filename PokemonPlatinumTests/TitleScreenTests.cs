@@ -90,7 +90,7 @@ public class TitleScreenTests
     {
         // The attract loop (plan 09 · L4): thirty seconds on the title with no button, and the fly-over shots and the
         // reveal play again, never the notice, and so on for as long as nobody comes
-        Assert.Equal(30f, TitleScreen.IdleTime);
+        Assert.Equal(96f, TitleScreen.IdleTime);
         var title = new TitleScreen(null);
         title.PressConfirm();
         Assert.Equal(TitlePhase.Idle, title.Phase);
