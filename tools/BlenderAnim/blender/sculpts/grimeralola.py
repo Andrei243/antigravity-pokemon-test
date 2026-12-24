@@ -1,95 +1,45 @@
 # Grimer-Alola sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/grimeralola.py -- <the export's Grimer-Alola.glb> <out.glb>
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): green sludge that is delighted to
+# see you. It rises out of its own folds, wave over wave, with both arms thrown wide and dripping; round eyes with a dot in
+# each; and a mouth that is a sack, hung open to the waist on a yellow lip that runs like paint, with a blue tongue in it.
 #
-# From the references: Grimer's heap, puddle, column, head lump and arms, gone a deep green with darker green wavy
-# bands; the great open mouth edged all round in a thick yellow lip whose yellow runs down in a drip from the lower
-# lip; dark within, the lower part a broad blue tongue; two white crystal teeth hanging from the upper lip under the
-# eyes; round white eyes with small black pupils and a dark rim, on bumps at the head's front-top.
-# Grown from grimer.py (sibling("grimer_first")): its puddle, drips, hands, arms, bands, eye and two-cutter mouth; its main
-# block is copied here and changed, since it builds outside a function.
+# folds(...) serves mukalola.py's kin too: a band of sludge, a wavy ring round an upright body.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, unit, eye_look, hull, args, sibling
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-g = sibling("grimer_first")
-GREEN, STRIPE, MOUTH, TONGUE, LIP = "#4C8A6C", "#2C6448", "#1E1A24", "#3B7BDB", "#F2D33A"
-TOOTH = "#F4F4F8"
-g.PURPLE = GREEN                     # the line's makes colour by the module's own name
-
-HEAD, HEADR = g.HEAD, g.HEADR
-EYE = np.array([0.054, -0.098, 0.47])
-EYER = 0.038
-MOUTHC = np.array([0.0, -0.13, 0.295])
-MOUTHR = (0.078, 0.06, 0.095)
-FLOORC = np.array([0.0, -0.11, 0.258])
-FLOORR = (0.062, 0.05, 0.042)
-SHOULDER, ARM, HAND = g.SHOULDER, g.ARM, g.HAND
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, across, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.across, nf.sharp
+GREEN, GREENDK, GREENLT, YELLOW, YELLOWDK, BLUE, BLUEDK, MAW, WHITE, INK = "#589C86", "#336A5A", "#86CCB2", "#F2E23C", "#C0A420", "#48A8F4", "#2C74C4", "#24282A", "#F8F6FA", "#1A2624"
+q = 0.00137
 
 
-def lip(P):
-    """A thick yellow lip all round the mouth's opening, on the front."""
-    q = (P[:, 0] / MOUTHR[0]) ** 2 + ((P[:, 2] - MOUTHC[2]) / MOUTHR[2]) ** 2
-    return inside(np.sqrt(q) - 1.32, 0.0025) * (P[:, 1] < -0.07) * (P[:, 2] > 0.17)
-
-
-def mouth_box(P):
-    q = ((P[:, 0] / 0.13) ** 2 + ((P[:, 2] - MOUTHC[2]) / 0.15) ** 2)
-    return 1 - inside(q - 1, 0.1) * (P[:, 1] < -0.06)
+def grimeralola(src, out):
+    k = Kit(src, coat="skin"); b = lx.Beast(k); V = sibling("frogadier").pressed(170, 340, 0.84)(b, q, 268, 499, slope=-0.28)
+    V.lump("skull", "body", 216, 240, 14, (55, 41, 50), GREEN, -8, sub=5, fuse=True); face = b.skin(0.0062, 4); V.lump("lipu", "body", 206, 262, 36, (44, 18, 34), GREEN, -6, sub=4, fuse=True); V.flesh("hunch", "body", [(258, 262, -12, 40), (272, 304, -8, 52), (274, 340, -2, 62)], GREEN, seg=26)
+    V.flesh("belly", "body", [(228, 276, 6, 40), (226, 316, 8, 44), (240, 352, 6, 54)], GREEN, seg=24)
+    V.lump("fold0", "body", 272, 356, 0, (84, 34, 68), GREEN, 0, sub=5, fuse=True); V.lump("fold1", "body", 296, 404, -2, (108, 34, 86), GREEN, 0, sub=5, fuse=True); V.lump("fold2", "body", 300, 464, -2, (124, 34, 100), GREEN, 0, sub=5, fuse=True); V.flesh("trail", "body", [(380, 462, -10, 34), (424, 472, -16, 20), (453, 476, -20, 6)], GREEN, seg=18); V.flesh("lobe", "body", [(196, 462, 20, 28), (172, 470, 26, 18)], GREEN, seg=18)
+    for i in range(16):
+        a = 2 * math.pi * i / 16; V.lump(f"hem{i}", "body", 300 + 118 * math.sin(a), 484 + 4 * math.cos(a), 80 * math.cos(a), (22 + 5 * (i % 3), 15, 30), GREEN, 0, sub=3, fuse=True)
+    V.flesh("armL", "armL", [(206, 316, 6, 34), (166, 312, 14, 29), (132, 304, 18, 23), (106, 300, 20, 21)], GREEN, seg=22); V.flesh("armR", "armR", [(312, 324, 10, 48), (314, 276, 22, 36), (314, 240, 28, 31), (314, 222, 30, 29)], GREEN, seg=24)
+    for i, (bone, L) in enumerate((("armL", [(108, 290, 26, 13), (107, 279, 30, 11), (105, 272, 30, 11)]), ("armL", [(98, 290, 20, 12), (78, 287, 22, 10.5), (66, 287, 22, 11)]), ("armL", [(98, 308, 22, 12), (84, 315, 24, 11), (75, 322, 24, 11)]), ("armR", [(300, 222, 36, 15), (280, 208, 40, 14), (267, 201, 40, 13)]), ("armR", [(314, 212, 32, 16), (314, 192, 34, 15), (314, 182, 34, 14)]), ("armR", [(330, 222, 30, 14), (336, 208, 32, 13), (338, 202, 32, 13)]), ("armR", [(306, 254, 56, 12), (308, 278, 60, 5), (308, 300, 60, 4), (308, 311, 60, 4.4)]))):
+        V.flesh(f"digit{i}", bone, L, GREEN, seg=14)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; on = ["skull", "lipu", "hunch", "belly", "fold", "trail", "lobe", "hem", "arm", "digit"]
+    b.paint(lambda P: 0.45 * smoothstep(0, -70, D(P)), GREENDK, on=on)
+    wave = lambda P, y, a=4.0, w=70.0, h=9.0, t=0.0: smoothstep(h, h * 0.35, np.abs(Y(P) - y - a * np.sin(X(P) / w * 6.283 + t + D(P) / 30.0)))
+    for y, t, h in ((336, 0.0, 6), (388, 1.2, 7), (440, 0.4, 7), (478, 2.0, 5)):
+        b.paint(lambda P, y=y, t=t, h=h: 0.75 * wave(P, y, 5.0, 110.0, h, t), GREENDK, on=["fold", "hunch", "belly", "trail", "lobe", "hem"])
+    b.paint(lambda P: 0.75 * smoothstep(5, 1.6, np.abs(Y(P) - 256 - 3 * np.sin(X(P) / 14.0))), GREENDK, on=["skull"]); b.paint(lambda P: 0.7 * smoothstep(5, 2, np.abs(Y(P) - 244 - 5 * np.sin(X(P) / 12.0))), GREENDK, on=["armR"]); b.paint(lambda P: 0.7 * smoothstep(5, 2, np.abs(Y(P) - 288 - 5 * np.sin(X(P) / 14.0))), GREENDK, on=["armR"]); b.paint(lambda P: 0.7 * smoothstep(4.5, 2, np.abs(X(P) - 138 - 4 * np.sin(Y(P) / 9.0))), GREENDK, on=["armL"])
+    b.paint(lambda P: 0.7 * np.exp(-(((X(P) - 262) / 30) ** 2 + ((Y(P) - 412) / 12) ** 2)) * (D(P) > 0), GREENLT, on=["fold"]); b.paint(lambda P: 0.7 * np.exp(-(((X(P) - 270) / 34) ** 2 + ((Y(P) - 462) / 12) ** 2)) * (D(P) > 0), GREENLT, on=["fold"]); b.paint(lambda P: 0.6 * np.exp(-(((X(P) - 216) / 26) ** 2 + ((Y(P) - 222) / 12) ** 2)) * (D(P) > 0), GREENLT, on=["skull"])
+    V.lump("maw", "body", 216, 312, 44, (37, 48, 24), MAW, 6, sub=4, surface="skin"); V.lump("tongue", "body", 221, 318, 57, (30, 34, 17), BLUE, 8, sub=4, surface="skin")
+    V.roll("lip", "body", [(268, 250, 34, 5), (264, 268, 48, 9), (260, 292, 60, 8), (254, 326, 67, 7.4), (240, 352, 69, 8), (214, 358, 70, 7), (190, 350, 66, 6), (180, 328, 60, 5), (178, 300, 55, 4.6), (180, 278, 50, 4)], YELLOW, seg=14, surface="skin"); V.flesh("drip0", "body", [(236, 354, 72, 11), (236, 368, 76, 9.6), (236, 378, 78, 9.6)], YELLOW, seg=16, fuse=False, surface="skin"); V.flesh("drip1", "body", [(251, 336, 68, 6), (253, 350, 72, 4.4), (254, 361, 73, 4.6)], YELLOW, seg=12, fuse=False, surface="skin")
+    for i, (x, y, d, w) in enumerate(((240, 272, 66, 9), (181, 274, 58, 5), (192, 275, 62, 4))):
+        V.leaf(f"tooth{i}", "body", [(x, y - 6, d, w), (x, y + 2, d + 2, w * 0.95), (x, y + 10, d, w * 0.4)], WHITE, 0.8, seg=10, surface="shell")
+    b.build(voxel=0.0084, smooth=5, band=0.004, wband=0.035)
+    hy.gaze(b, face, eyes_at(V, face, ((241, 234, 0.22), (174, 240, -0.72))), (15.5 * q, 17 * q), so.oval(1.0, 1.0), [(None, WHITE, None), (so.oval(0.21, 0.19, (-0.30, 0.06)), INK, None)], INK, brow=(0.05, 0.4), rim=1.10, line=0.26, fine=0.0060, base=0.0018, head="body")
+    k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    k = Kit(src, coat="scales")
-
-    g.puddle(k, "puddle", (0, 0.01, 0.028), 0.25, 0.23, 0.04, "body")
-    k.add("mound", ell((0, 0.02, 0.105), (0.195, 0.175, 0.1)), GREEN, "body")
-    k.add("torso", ell((0, 0.0, 0.215), (0.158, 0.14, 0.13)), GREEN, "body")
-    k.add("upper", ell((0, -0.005, 0.32), (0.13, 0.118, 0.11)), GREEN, "body")
-    k.add("head", ell(HEAD, HEADR * (1.05, 1.05, 1.05)), GREEN, "body")
-    k.add("eyebump", ell(EYE, (EYER, EYER * 0.9, EYER)), GREEN, "body", mirror=True)
-    for i, (x, y, z, r) in enumerate([(0.15, -0.06, 0.12, 0.05), (-0.16, -0.04, 0.11, 0.055), (0.12, 0.12, 0.13, 0.055),
-                                      (-0.1, 0.13, 0.15, 0.05), (0.0, 0.15, 0.1, 0.06), (0.13, 0.02, 0.24, 0.045),
-                                      (-0.13, 0.03, 0.25, 0.045), (0.0, 0.1, 0.3, 0.05)]):
-        k.add(f"lump{i}", ell((x, y, z), (r, r, r * 0.85)), GREEN, "body")
-    for i, (x, y, z) in enumerate([(0.165, -0.05, 0.13), (-0.17, 0.0, 0.14), (0.1, 0.15, 0.15)]):
-        g.drip(k, f"sidedrip{i}", (x, y, z), 0.08, 0.022, "body", colour=GREEN)
-
-    for s in (1, -1):
-        b = "armR" if s > 0 else "armL"
-        g.arm(k, s, ARM, [0.058, 0.05, 0.046], b)
-        g.hand(k, s, HAND, 0.05, b, turn=g.ARM_TURN)
-        g.drip(k, f"armdrip{'R' if s > 0 else 'L'}", np.array(g.ARM_DRIP) * (s, 1, 1), 0.05, 0.017, b, colour=GREEN)
-
-    # The mouth: a tall oval, dark, a broad blue tongue in its lower part; the yellow lip round it, a yellow drip
-    k.add("mouth", ell(MOUTHC, MOUTHR, rot=(-14, 0, 0)), MOUTH, "body", carve=True)
-    k.add("floor", ell(FLOORC, FLOORR), TONGUE, "body", carve=True)
-    g.drip(k, "lipdrip", (0.035, -0.152, 0.205), 0.075, 0.019, "body", colour=LIP)
-    # Two white crystal teeth hanging from the upper lip, a little to -X as the art has them
-    for x in (-0.034, 0.018):
-        b = np.array([x, -0.158, 0.388])
-        k.add(f"tooth{x:+.2f}", hull([b + (-0.014, 0.004, 0.006), b + (0.014, 0.004, 0.006), b + (-0.012, -0.01, 0.0),
-                                       b + (0.012, -0.008, 0.002), b + (0.0, 0.012, 0.004), b + (-0.002, -0.004, -0.026),
-                                       b + (0.006, 0.0, -0.022)]), TOOTH, "body", fuse=False, surface="shell")
-
-    body = ["puddle", "mound", "torso", "upper", "head", "lump", "sidedrip"]
-    k.paint(g.bands([0.06, 0.13, 0.2, 0.275, 0.355], 0.012, 0.0085, keep=mouth_box), STRIPE, on=body)
-    k.paint(lambda P: inside(np.abs(P[:, 2] - (0.448 + 0.04 * (P[:, 1] + 0.03) / 0.1)) - 0.008, 0.003)
-            * (P[:, 1] > -0.05), STRIPE, on=["head"])
-    for s in (1, -1):
-        k.paint(g.arm_bands(s, SHOULDER, HAND, (0.35, 0.6, 0.85), 0.009, 0.075), STRIPE, on=["arm", "hand"])
-    k.paint(lip, LIP)
-
-    k.build(voxel=0.0055, smooth=3)
-
-    CL, CI = srgb(GREEN), srgb(g.INK)
-
-    def eyes(state):
-        for s in (1, -1):
-            n = unit(0.42 * s, -0.8, 0.42)
-            look = eye_look(state, g.eye_open, CL, CI, line=0.16)
-            lk = look if s > 0 else (lambda f: (lambda u, v: f(-u, v)))(look)
-            k.decal(EYE * (s, 1, 1) + n * EYER * 0.92, n, (0.036, 0.036), lk, eps=0.004, rings=20, segs=56)
-
-    k.eye_states(eyes)
-    k.export(out)
+    grimeralola(*args())

@@ -1,147 +1,44 @@
-# Persian-Alola sculpted from nothing on the skeleton and clips of the game's own export of the form (sculptkit.py),
-# grown from persian.py and meowth.py (imported: the body, the ears' way, the curled tail, the gem's way):
+# Persian-Alola sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/persianalola.py -- <the export's Persian-Alola.glb> <out.glb>
-#
-# From the references: Persian's sleek body in a cool lilac grey, on legs a little thicker, carrying a great round
-# face like a moon, half as wide again as the base's and wider than the shoulders, held low and forward; rounded ears
-# set on the head's upper sides and leaning well out (some 40 degrees off upright), slate outside and pale inside; a
-# small round blue gem on the brow; scowling white eyes, each cut by a dark lid sloping to the nose, under a lavender
-# shadow; a small dark nose, a little w of a mouth with two fangs; three long whiskers a side; the long tail curled.
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): a cat with a face like a cushion,
+# and quite aware that it is loved. The head is a great blue-grey round with a jewel in it; under heavy lilac lids it looks
+# down its nose at everyone; a small smug mouth, three whiskers to a side, ears hemmed in slate; and it comes on slowly,
+# shoulders low and hips high, one soft paw before the other, the tail rolled up at its end like a fern.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, srgb, unit, polygon, eye_look, args, sibling
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-p = sibling("persian_first")
-m = p.m
-
-COAT = "#BCBEDA"
-EAR, LINING = "#3C445E", "#D2D4E6"
-GEM, GEM_LIGHT = "#3FA6E0", "#BFE8FA"
-SHADOW = "#AAA3D4"
-EYE_W, PUPIL, INK = "#FFFFFF", "#1C1C26", "#262634"
-NOSE = "#323A52"
-WHISKER = "#ECEEF6"
-
-# --- the frame: the head the first mass, carried low and forward of its joint (0, -0.16, 0.38) ------------------------
-H = np.array([0, -0.245, 0.4])
-HR = np.array([0.178, 0.112, 0.152])
-LEG_X, FORE_Y, HIND_Y = p.LEG_X, p.FORE_Y, p.HIND_Y
-EAR_BASE = np.array([0.098, -0.225, 0.5])
-EAR_TIP = np.array([0.232, -0.21, 0.588])
-EAR_R = [0.068, 0.07, 0.05, 0.02]
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, across, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.across, nf.sharp
+FUR, FURDK, FURLT, SLATE, SLATELT, INNER, LID, GEM, GEMLT, WHITE, INK = "#B8C2DE", "#828CB2", "#DAE2F4", "#3C5060", "#5C7484", "#D4DCE2", "#9C9CD0", "#1C94D4", "#74DCF8", "#FCFCFC", "#121418"
+q = 0.00168
 
 
-def on_head(x, z, lift=0.0):
-    return m.on_head(x, z, lift, h=H, hr=HR)
-
-
-def add_head(k):
-    k.add("head", ell(H, HR), COAT, "head")
-    # Full cheeks: the face is a wide disc, broadest below the eyes
-    k.add("cheek", ell(H + (0.085, -0.025, -0.05), (0.1, 0.078, 0.085)), COAT, "head", mirror=True)
-    k.add("muzzle", ell(H + (0, -0.092, -0.052), (0.05, 0.036, 0.036)), COAT, "head")
-    k.add("neck", tube([(0, -0.09, 0.33), (0, -0.15, 0.37), (0, -0.2, 0.4)], [0.078, 0.074, 0.07]), COAT, "head")
-    # A deeper belly between the legs, so less daylight shows under it
-    k.add("belly", ell((0, 0.0, 0.27), (0.074, 0.15, 0.085)), COAT, "body")
-
-
-def add_legs(k):
-    """The base's legs, half as thick again in the lower leg: broad shoulders and thighs over tapering legs."""
-    k.add("shoulder", ell((LEG_X - 0.002, FORE_Y + 0.01, 0.25), (0.056, 0.066, 0.09)), COAT, "leg{s}", mirror=True)
-    k.add("leg", tube([(LEG_X, FORE_Y, 0.24), (LEG_X + 0.002, FORE_Y - 0.008, 0.13), (LEG_X + 0.004, FORE_Y - 0.016, 0.04)],
-                      [0.048, 0.038, 0.034]), COAT, "leg{s}", mirror=True)
-    k.add("paw", ell((LEG_X + 0.005, FORE_Y - 0.036, 0.024), (0.04, 0.052, 0.026)), COAT, "leg{s}", mirror=True)
-    k.add("thigh", ell((LEG_X, HIND_Y + 0.005, 0.25), (0.062, 0.084, 0.1)), COAT, "hind{s}", mirror=True)
-    k.add("hind", tube([(LEG_X + 0.002, HIND_Y + 0.02, 0.2), (LEG_X + 0.004, HIND_Y + 0.04, 0.11),
-                        (LEG_X + 0.004, HIND_Y + 0.012, 0.04)], [0.048, 0.037, 0.034]), COAT, "hind{s}", mirror=True)
-    k.add("hpaw", ell((LEG_X + 0.005, HIND_Y - 0.008, 0.024), (0.04, 0.052, 0.026)), COAT, "hind{s}", mirror=True)
-
-
-def add_gem(k, z=0.085, r=0.021):
-    """A small round blue jewel on the brow: a faceted dome, a loose piece."""
-    c, n = on_head(0.0, H[2] + z, 0.004)
-    up = np.array([0, 0, 1.0]) - n * n[2]; up /= np.linalg.norm(up)
-    side = np.cross(up, n)
-    pts = []
-    for i in range(10):
-        a = 2 * math.pi * (i + 0.5) / 10
-        pts.append(c + side * r * math.cos(a) + up * r * math.sin(a) - n * 0.004)
-        pts.append(c + side * r * 0.7 * math.cos(a) + up * r * 0.7 * math.sin(a) + n * r * 0.6)
-    pts.append(c + n * r * 0.85)
-    k.add("gem", hull(pts), GEM, "head", fuse=False, surface="metal")
-
-
-def add_whiskers(k):
-    side = [((0.12, -0.31, 0.375), (0.2, -0.315, 0.39), (0.275, -0.31, 0.415)),
-            ((0.125, -0.31, 0.358), (0.205, -0.31, 0.36), (0.285, -0.3, 0.362)),
-            ((0.12, -0.305, 0.341), (0.2, -0.3, 0.326), (0.27, -0.29, 0.31))]
-    for i, pts in enumerate(side):
-        k.add(f"whisker{i}", tube(pts, [0.0085, 0.0068, 0.0052], seg=8, per=6), WHISKER, "head",
-              fuse=False, mirror=True, surface="hair")
-
-
-def mouth(u, v):
-    """A little w under the nose."""
-    c = np.tile(srgb(COAT), (len(u), 1))
-    line = 1.6 * (np.abs(u) - 0.5) ** 2 - 0.1
-    c[(np.abs(v - line) < 0.3) & (np.abs(u) < 0.95)] = srgb(INK)
-    return c
-
-
-def add_face(k):
-    tip = H + np.array([0, -0.128, -0.04])
-    k.decal(tip, unit(0, -1, 0.3), (0.018, 0.013), NOSE, eps=0.003,
-            outline=polygon([(-1, 0.7), (1, 0.7), (0, -1)]), rings=6, segs=24)
-    mo = H + np.array([0, -0.126, -0.072])
-    k.decal(mo, unit(0, -1, -0.1), (0.042, 0.02), mouth, eps=0.003, rings=12, segs=56)
-    for s in (1, -1):
-        top = H + np.array([0.02 * s, -0.12, -0.078])
-        k.add(f"fang{'R' if s > 0 else 'L'}", hull([top + (0.007, 0.004, 0), top + (-0.007, 0.004, 0),
-                                                    top + (0, -0.004, 0), top + (0.0, 0.0, -0.018)]),
-              "#FFFFFF", "head", fuse=False, surface="shell")
-    # The lavender shadow over each eye, in every state
-    for s in (1, -1):
-        q, n = on_head(0.068 * s, H[2] + 0.018)
-        k.decal(q, n, (0.058, 0.042), SHADOW, eps=0.003, rings=12, segs=48, up=unit(0.25 * s, 0, 1))
-
-
-# --- the eyes: narrow and scowling, the top edge a straight dark lid sloping to the nose, white with a dark pupil ----
-OUTLINE = [(-1, -0.05), (-0.4, 0.3), (0.4, 0.62), (1, 0.7), (0.9, 0.05), (0.35, -0.55), (-0.35, -0.62), (-0.85, -0.38)]
-_RIM = polygon(OUTLINE)
-EYE_HALF = (0.047, 0.035)
-
-
-def eye(u, v):
-    c = np.tile(srgb(EYE_W), (len(u), 1))
-    c[np.hypot((u + 0.12) / 0.2, (v + 0.05) / 0.34) < 1] = srgb(PUPIL)
-    rr = np.hypot(u, v) / np.array([_RIM(t) for t in np.arctan2(v, u)])
-    c[(rr > 0.68) & (v > 0.0 + 0.35 * u)] = srgb(INK)
-    c[(rr > 0.84)] = srgb(INK)
-    return c
-
-
-def lay_eyes(k, state):
-    q, n = on_head(0.068, H[2] + 0.006)
-    look = eye_look(state, eye, srgb(SHADOW), srgb(INK))
-    k.decal(q, n, EYE_HALF, look, eps=0.005, outline=polygon(OUTLINE), rings=20, segs=56)
-    f = np.array([-1, 1, 1.0])
-    k.decal(q * f, n * f, EYE_HALF, lambda u, v: look(-u, v), eps=0.005,
-            outline=polygon([(-x, y) for x, y in OUTLINE]), rings=20, segs=56)
+def persianalola(src, out):
+    k = Kit(src, coat="fur"); b = lx.Beast(k); V = Low(b, q, 240, 500, slope=-0.42)
+    V.lump("skull", "head", 163, 278, 20, (91, 79, 72), FUR, 0, sub=5, fuse=True); V.lump("chopL", "head", 133, 309, 76, (20, 18, 20), FUR, 0, sub=4, fuse=True); V.lump("chopR", "head", 172, 314, 76, (21, 19, 20), FUR, 0, sub=4, fuse=True); face = b.skin(0.0075, 4)
+    V.flesh("trunk", "body", [(196, 262, -20, 58), (226, 220, -8, 62), (264, 190, 0, 66), (302, 192, 0, 60)], FUR, seg=28)
+    V.flesh("legL", "legL", [(172, 306, 0, 36), (160, 356, 16, 27), (162, 404, 26, 23), (168, 440, 34, 23), (172, 466, 42, 28)], FUR, seg=20); V.flesh("legR", "legR", [(240, 268, 6, 42), (246, 320, 8, 31), (240, 380, 8, 23), (234, 420, 8, 23), (222, 450, 16, 24)], FUR, seg=20)
+    V.flesh("hindR", "hindR", [(312, 208, 14, 50), (326, 262, 20, 38), (340, 310, 22, 25), (342, 350, 22, 21), (338, 380, 28, 25), (334, 396, 36, 25)], FUR, seg=22); V.flesh("hindL", "hindL", [(276, 250, -30, 40), (268, 320, -32, 24), (266, 366, -32, 13), (260, 392, -26, 11)], FUR, seg=18)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; on = ["skull", "chop", "trunk", "leg", "hind"]; b.paint(lambda P: 0.5 * smoothstep(0, -56, D(P)), FURDK, on=on); b.paint(lambda P: 0.55 * smoothstep(312, 352, Y(P)), FURDK, on=["skull"]); b.paint(lambda P: 0.55 * np.exp(-(((X(P) - 246) / 40) ** 2 + ((Y(P) - 330) / 60) ** 2)), FURDK, on=["trunk", "legR"]); b.paint(lambda P: 0.7 * np.exp(-(((X(P) - 150) / 40) ** 2 + ((Y(P) - 232) / 16) ** 2)) * (D(P) > 0), FURLT, on=["skull"]); b.paint(lambda P: 0.6 * np.exp(-(((X(P) - 270) / 34) ** 2 + ((Y(P) - 150) / 16) ** 2)) * (D(P) > -20), FURLT, on=["trunk"]); b.paint(lambda P: 0.5 * np.exp(-(((Y(P) - 440) / 16) ** 2)) * (D(P) > 0), FURLT, on=["legL"])
+    V.roll("tail", "tail", [(300, 152, -6, 15), (326, 134, -12, 11), (360, 128, -18, 10), (396, 137, -24, 10), (428, 160, -30, 11), (450, 194, -34, 12), (466, 226, -36, 13), (460, 250, -34, 13), (444, 252, -32, 13), (436, 236, -30, 12), (445, 224, -28, 9), (456, 231, -26, 6)], FUR, seg=16, surface="fur")
+    for t, s, O_, I in (("R", 1, [(190, 240), (212, 207), (238, 186), (262, 181), (281, 190), (287, 210), (277, 232), (250, 247), (222, 246)], [(222, 218), (246, 202), (268, 200), (279, 211), (270, 230), (249, 243), (228, 240)]), ("L", -1, [(137, 234), (126, 202), (108, 172), (90, 156), (74, 164), (69, 184), (78, 206), (96, 223), (116, 232)], [(76, 174), (90, 173), (104, 184), (118, 208), (112, 222), (96, 220), (82, 204), (75, 188)])):
+        V.sail("ear" + t, "head", O_, SLATE, lambda X_, Y_, s=s: (92 if s > 0 else 24) - 0.10 * np.abs(np.asarray(X_, float) - 163), 7, fine=11, smooth=3, surface="fur"); V.sail("earin" + t, "head", I, INNER, lambda X_, Y_, s=s: (99.5 if s > 0 else 31.5) - 0.10 * np.abs(np.asarray(X_, float) - 163), 1.6, fine=10, smooth=3, surface="fur"); V.sail("earb" + t, "head", [(x * 0.94 + (230 if s > 0 else 104) * 0.06, y * 0.94 + 210 * 0.06) for x, y in O_], FUR, lambda X_, Y_, s=s: (84 if s > 0 else 16) - 0.10 * np.abs(np.asarray(X_, float) - 163), 3, fine=11, smooth=3, surface="fur")
+    V.lump("gem", "head", 159, 255, 90, (13.5, 13, 8), GEM, 0, sub=4, surface="shell"); V.lump("gemlt", "head", 155, 250, 95, (7, 4.6, 4), GEMLT, 0, sub=3, surface="shell"); V.lump("nose", "head", 153, 302, 97, (13.5, 6, 6), SLATE, 0, sub=3, surface="shell")
+    M = lambda n, L, l=0.9: V.marks(n, "head", face, L, d=170, lift=l, fine=5); M("mouth", [(line((152, 306), (151, 318), (144, 327), (132, 328), w=1.3), INK), (line((151, 318), (158, 328), (172, 333), w=1.3), INK), (line((118, 300), (116, 312), (122, 322), w=1.2), INK), (line((187, 309), (190, 320), (183, 329), w=1.2), INK)])
+    F = lambda n, bone, L, c, f=0.9, s=8, **kw: V.leaf(n, bone, L, c, f, seg=s, **{"surface": "shell", **kw}); F("fang0", "head", [(130, 325, 92, 4), (129, 329, 92, 3), (129, 334, 91, 0.8)], WHITE); F("fang1", "head", [(172, 330, 92, 4), (172, 334, 92, 3), (171, 339, 91, 0.8)], WHITE)
+    for i, L in enumerate(([(90, 276, 56, 3), (66, 262, 62, 4), (46, 236, 60, 0.8)], [(90, 293, 58, 3), (62, 284, 66, 4), (37, 260, 64, 0.8)], [(92, 311, 56, 3), (62, 305, 64, 4), (39, 287, 62, 0.8)], [(218, 289, 60, 3), (256, 285, 68, 4), (289, 256, 66, 0.8)], [(220, 304, 58, 3), (254, 308, 66, 4), (288, 294, 64, 0.8)], [(218, 318, 54, 3), (250, 329, 62, 4), (286, 320, 60, 0.8)])):
+        F(f"whisker{i}", "head", L, FURLT, 0.8, 7, surface="fur")
+    for bone, C in (("legL", ((150, 474, 60), (174, 477, 66), (196, 472, 58))), ("hindR", ((315, 396, 50), (334, 400, 56), (354, 396, 50))), ("legR", ((208, 458, 34), (224, 462, 38), (240, 458, 32)))):
+        for i, (x, y, d) in enumerate(C):
+            V.lump(f"toe{bone}{i}", bone, x, y, d, (12.5, 17, 14), FUR, 0, sub=3, surface="fur")
+            if bone != "legR":
+                V.lump(f"nail{bone}{i}", bone, x, y + 15, d + 8, (5, 3.4, 4), WHITE, 0, sub=2, surface="shell")
+    b.build(voxel=0.0102, smooth=5, band=0.0045, wband=0.04)
+    lid = [(-1.2, -0.28), (1.2, 0.42), (1.2, 1.3), (-1.2, 1.3)]; bar = [(-1.2, -0.36), (1.2, 0.34), (1.2, 0.50), (-1.2, -0.20)]
+    hy.gaze(b, face, eyes_at(V, face, ((187, 284, 0.18), (126, 275, -0.28))), (19.5 * q, 19 * q), so.oval(1.0, 1.0), [(None, WHITE, None), (so.oval(0.09, 0.30, (-0.32, -0.24)), INK, None), (lid, LID, None), (bar, INK, None)], INK, brow=(0.05, 0.4), rim=1.07, line=0.28, fine=0.0088, base=0.0018)
+    k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    p.CREAM = COAT
-    k = Kit(src, coat="fur")
-    p.add_body(k)
-    add_legs(k)
-    add_head(k)
-    m.add_ears(k, base=EAR_BASE, tip=EAR_TIP, radii=EAR_R, outer=EAR, lining=LINING, inset=0.62, coat=COAT, root=0.28)
-    p.add_tail(k)
-    add_gem(k)
-    add_whiskers(k)
-    add_face(k)
-    k.build(voxel=0.0058, band=0.006)
-    k.eye_states(lambda s: lay_eyes(k, s))
-    k.export(out)
+    persianalola(*args())
