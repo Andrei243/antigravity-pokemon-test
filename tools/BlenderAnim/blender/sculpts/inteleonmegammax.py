@@ -192,5 +192,5 @@ def build(self, *a, **kw):
 
 Kit.build = build
 
-m = sibling("inteleonmega")
+m = sibling("inteleonmega_first")
 m.inteleon_mega(*args())

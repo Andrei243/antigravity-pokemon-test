@@ -143,7 +143,7 @@ def maxed(k, SM):
     clouds(k)
 
 
-SM = sibling("skeledirgemega")      # sets the base's Kit to the Mega's own (SM.MegaKit), whose build calls this one
+SM = sibling("skeledirgemega_first")      # sets the base's Kit to the Mega's own (SM.MegaKit), whose build calls this one
 _build, _laid = Kit.build, []
 
 

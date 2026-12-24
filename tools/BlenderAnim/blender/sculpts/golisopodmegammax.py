@@ -127,5 +127,5 @@ def build(self, *a, **kw):
     return _build(self, *a, **kw)
 Kit.build = build
 
-m = sibling("golisopodmega")
+m = sibling("golisopodmega_first")
 m.golisopodmega(*args())

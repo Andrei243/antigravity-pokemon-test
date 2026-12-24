@@ -140,5 +140,5 @@ def clearance(k, before):
 
 
 
-m = sibling("blastoisemega")
+m = sibling("blastoisemega_first")
 m.blastoisemega(*args())

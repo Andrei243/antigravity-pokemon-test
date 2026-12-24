@@ -177,5 +177,5 @@ def build(self, *a, **kw):
 
 Kit.build = build
 
-m = sibling("cinderacemega")
+m = sibling("cinderacemega_first")
 m.cinderace_mega(*args())

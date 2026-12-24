@@ -110,5 +110,5 @@ def build(self, *a, **kw):
     return _build(self, *a, **kw)
 Kit.build = build
 
-m = sibling("dragalgemega")
+m = sibling("dragalgemega_first")
 m.dragalge_mega(*args())

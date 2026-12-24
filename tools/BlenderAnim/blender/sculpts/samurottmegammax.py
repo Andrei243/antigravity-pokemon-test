@@ -1,5 +1,5 @@
 # Mega Dynamax Samurott (a form of our own, plan 06 · R20c) on the skeleton and clips of the game's own export of the
-# form (sculptkit.py): Samurott-Mega's own script, whole and unchanged (sibling("samurottmega")), with the form's
+# form (sculptkit.py): Samurott-Mega's own script, whole and unchanged (sibling("samurottmega_first")), with the form's
 # additions laid on its kit just before it is meshed:
 #   blender --background --factory-startup --python sculpts/samurottmegammax.py -- <the export's Samurott-Mega-Mmax.glb> <out.glb>
 # The design is docs/art/reference/gemini/megadynamax/Mega-Dynamax-Samurott.jpg: both seamitars blazing cyan along the
@@ -105,7 +105,7 @@ def maxed(k):
 
 from sculptkit import srgb as sculpt_srgb
 
-m = sibling("samurottmega")
+m = sibling("samurottmega_first")
 _build, _laid = Kit.build, []
 def build(self, *a, **kw):
     if not _laid:               # the first build is the body's; the kit builds the eyes' five states after it

@@ -160,5 +160,5 @@ def build(self, *a, **kw):
     return ob
 Kit.build = build
 
-m = sibling("salamencemega")
+m = sibling("salamencemega_first")
 m.salamence_mega(*args())

@@ -143,7 +143,7 @@ def maxed(k, m):
     clouds(k, places, 0.05)
 
 
-m = sibling("pyroarmega")
+m = sibling("pyroarmega_first")
 _build, _laid = Kit.build, []
 def build(self, *a, **kw):
     if not _laid:               # the first build is the body's; the eyes' five states build after it

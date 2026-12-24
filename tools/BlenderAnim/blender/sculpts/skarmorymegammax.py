@@ -17,7 +17,7 @@ CRIMSON, DEEPCRIMSON, VIOLET, DEEPVIOLET, CYAN = "#AC223E", "#701630", "#6C3EA0"
 RED, GOLDC = "#EE4058", "#F6CA4E"
 RING, DISC, STAR = "#F4C850", "#6EE6EE", "#FFE69A"
 
-m = sibling("skarmorymega")
+m = sibling("skarmorymega_first")
 
 
 def star4(c, d, r, thick):

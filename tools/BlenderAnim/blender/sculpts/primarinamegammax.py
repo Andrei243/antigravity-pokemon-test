@@ -158,5 +158,5 @@ def build(self, *a, **kw):
 
 Kit.build = build
 
-m = sibling("primarinamega")
+m = sibling("primarinamega_first")
 m.primarina_mega(*args())

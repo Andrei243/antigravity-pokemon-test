@@ -1,5 +1,5 @@
 # Mega Dynamax Decidueye (a form of our own, plan 06 · R20c) on the skeleton and clips of the game's own export of the
-# form (sculptkit.py): Decidueye-Mega's own script, whole and unchanged (sibling("decidueyemega")), with the form's
+# form (sculptkit.py): Decidueye-Mega's own script, whole and unchanged (sibling("decidueyemega_first")), with the form's
 # additions laid on its kit just before it is meshed:
 #   blender --background --factory-startup --python sculpts/decidueyemegammax.py -- <the export's Decidueye-Mega-Mmax.glb> <out.glb>
 # The design is docs/art/reference/gemini/megadynamax/Mega-Dynamax-Decidueye.jpg: a long arrow of teal light nocked and
@@ -136,7 +136,7 @@ def maxed(k):
               fuse=False)
 
 
-m = sibling("decidueyemega")
+m = sibling("decidueyemega_first")
 _build, _laid = Kit.build, []
 def build(self, *a, **kw):
     if not _laid:               # the first build is the body's; the kit builds the eyes' five states after it

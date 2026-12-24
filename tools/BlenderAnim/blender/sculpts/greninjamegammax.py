@@ -102,7 +102,7 @@ def maxed(k):
             k.add(f"wisp{'R' if s > 0 else 'L'}{j}", ell(p, (r, r, r * 0.85)), (CRIMSON, DEEPV, CRIMSON, DEEP, VIOLET)[j], "body")
 
 
-m = sibling("greninjamega")
+m = sibling("greninjamega_first")
 _build, _laid = Kit.build, []
 def build(self, *a, **kw):
     if not _laid:               # the first build is the body's; the eyes' five states build after it

@@ -141,7 +141,7 @@ def maxed(k, m):
              [0.05, 0.045, 0.038, 0.03, 0.032], (CRIMSON, DEEP, CRIMSON, DEEP, VIOLET), "body")
 
 
-m = sibling("chesnaughtmega")
+m = sibling("chesnaughtmega_first")
 _build, _laid = Kit.build, []
 def build(self, *a, **kw):
     if not _laid:               # the first build is the body's; the eyes' five states build after it

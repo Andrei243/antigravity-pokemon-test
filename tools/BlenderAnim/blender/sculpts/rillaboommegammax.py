@@ -189,5 +189,5 @@ def build(self, *a, **kw):
 
 Kit.build = build
 
-m = sibling("rillaboommega")
+m = sibling("rillaboommega_first")
 m.rillaboom_mega(*args())

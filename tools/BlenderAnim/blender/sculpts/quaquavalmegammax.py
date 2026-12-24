@@ -136,7 +136,7 @@ def maxed(k):
     clouds(k)
 
 
-QM = sibling("quaquavalmega")       # sets the base's Kit to the Mega's own (QM.MegaKit), whose build calls this one
+QM = sibling("quaquavalmega_first")       # sets the base's Kit to the Mega's own (QM.MegaKit), whose build calls this one
 _build, _laid = Kit.build, []
 
 

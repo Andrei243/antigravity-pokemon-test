@@ -105,5 +105,5 @@ def build(self, *a, **kw):
     return _build(self, *a, **kw)
 Kit.build = build
 
-m = sibling("glimmoramega")
+m = sibling("glimmoramega_first")
 m.glimmoramega(*args())

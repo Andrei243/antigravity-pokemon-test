@@ -161,5 +161,5 @@ def clearance(k, before):
 
 
 
-m = sibling("pidgeotmega")
+m = sibling("pidgeotmega_first")
 m.pidgeotmega(*args())

@@ -104,7 +104,7 @@ def maxed(k, m):
     k.add("emblemring", ring_band(c + d * 0.004, d, 0.038, 0.012, thick=0.011), RING, "body", fuse=False, glow=RING)
 
 
-m = sibling("meganiummega")
+m = sibling("meganiummega_first")
 _build, _laid = Kit.build, []
 def build(self, *a, **kw):
     if not _laid:               # the first build is the body's; the kit builds the eyes' five states after it
