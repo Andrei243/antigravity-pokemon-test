@@ -11,7 +11,7 @@
     { "name": "polar_gap", "at": [118, 14.18, -10], "yaw": 0 }
   ],
   "triggers": [
-    { "name": "crystal_terarium_snow_1", "cylinder": { "at": [80,-88], "radius": 1.5, "bottom": 1, "top": 40 }, "script": "CrystalTerariumSnow1" }
+    { "name": "crystal_terarium_snow_1", "cylinder": { "at": [84, -66], "radius": 1.5, "bottom": 1, "top": 40 }, "script": "CrystalTerariumSnow1" }
   ],
   "solids": [
     { "name": "a lamp of the snowfield 1", "min": [97.35, 16.28, -35.65], "max": [97.65, 19.28, -35.35] },

@@ -14634,7 +14634,7 @@ publicly described, in our own words, with our own places, teams and numbers. Ev
   hundred species and a camera, and gives each version three.
 - **Blueberry Points** (`Models/BlueberryPoints.cs`) are a variable of the story, counted from the day the player is entered in the League: 3 for a wild
   Pokémon felled in the Terarium, 10 for one caught, 15 for a student beaten, 40 for a Tera crystal; and 60 for each battle a day against Kieran and the
-  four, whose rematches bring the League's own teams. The original earns them by errands; there are no errands here. A toast tells them once the field is back.
+  four, whose rematches are teams of their own (`paldea_<who>_rematch`: the four's at 82 to 84 with one member changed, Kieran's at 85 to 88). The original earns them by errands; there are no errands here. A toast tells them once the field is back.
 - **The dues** are a hundred points a biome, paid on the club room's screen, and bring that biome six of the regions' first partners: all
   twenty-four of the academy's Pokédex, each in one biome (a zone of its own, `openedBy` its flag). The original's four are three thousand each.
 - **Snacksworth** stands on the plaza once Terapagos is home. A treat is fifty points, and the treats come in a fixed order: Articuno, Zapdos, Moltres; Raikou, Entei,

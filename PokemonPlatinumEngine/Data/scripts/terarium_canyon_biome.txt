@@ -46,7 +46,7 @@ label Beaten
   if flag FLAG_DAILY_PALDEA_BB_AMARYS end
   ask "I have made a new calculation. May I test it?"
   if no end
-  battle amarys_court as "paldea_amarys"
+  battle amarys_court as "paldea_amarys_rematch"
   setflag FLAG_DAILY_PALDEA_BB_AMARYS
   addvar VAR_PALDEA_BLUEBERRY_POINTS 60
   speaker "Amarys"

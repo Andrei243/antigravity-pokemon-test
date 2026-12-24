@@ -1,5 +1,25 @@
 {
   "people": {
+    "snack_rayquaza": {
+      "name": {
+        "en": [
+          "Rayquaza"
+        ],
+        "text": [
+          "Rayquaza"
+        ]
+      }
+    },
+    "snack_cobalion": {
+      "name": {
+        "en": [
+          "Cobalion"
+        ],
+        "text": [
+          "Cobalion"
+        ]
+      }
+    },
     "titan_klawf": {
       "name": {
         "en": [

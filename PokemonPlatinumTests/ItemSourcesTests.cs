@@ -70,11 +70,9 @@ public class ItemSourcesTests
     private const string Lumiose = "plan 23 · Z22: Lumiose's era, its Wild Zones, Rogue Megas and shops (Legends: Z-A's Mega Stones)";
     private const string MegaDimension = "plan 23 · Z24 (optional): the Mega Dimension (Legends: Z-A's own)";
     // (Galar's professor gives the Dynamax Band to a bag without one since plan 33 · GL1: the Wishing Stars at her lake)
-    private const string GalarCafes = "plan 33 · GL4: the cafés whose battles give the Sweets (or GL5's, the study's finding)";
     private const string Galar = "plan 33 · GL7: Galar's last session, after its Hall of Fame";
     private const string GalarStones = "plan 33 · GL7: Galar's Hall of Fame, its professor's gift once the bag holds a Key Stone (decisions/R20b-mega-proposals.md)";
     private const string Provinces = "plan 34 · PD3: the provinces' chests and roaming Gimmighoul (and PD6's)";
-    private const string IndigoDisk = "plan 34 · PD11 (optional): the Indigo Disk";
     private const string Carpathia = "plan 46 · CP18: Carpathia's file and first town, where the Sound type's items are first had (CP2 made them)";
 
     /// <summary>
@@ -106,8 +104,7 @@ public class ItemSourcesTests
         // Volcamel's, Gastromire's, Behemowdon's and Furnapede's rocks, Ossugard's club
         // (Hisui owes nothing since plan 23 · Z20: the Mirelands Camp's scout gives the Peat Block)
         // Galar, with the Isle of Armor and the Crown Tundra
-        (GalarCafes, new[] { "Strawberry Sweet", "Love Sweet", "Berry Sweet", "Clover Sweet", "Flower Sweet", "Star Sweet", "Ribbon Sweet" }),
-        (Galar, new[] { "Chipped Pot", "Rotom Catalog" }),
+        (Galar, new[] { "Rotom Catalog" }),
         (GalarStones, new[] { "Rillaboomite", "Cinderacite", "Inteleonite" }),
         // (the Isle of Armor owes nothing since plan 33 · GL8's second session: the weaver's Cuff and Wreath, the towers' scrolls, and
         // the two apples from the isle's Watt trader)
@@ -117,7 +114,7 @@ public class ItemSourcesTests
         // (the Armors and the Punching Glove are the Porto Marinada auctioneer's after the Hall of Fame, and the three partners' stones
         // Director Clavell's once the bag holds a Key Stone, since plan 34 · PD9)
         // (the Teal Mask owes nothing since plan 34 · PD10's second session: Mossui Town's apple stall and its potter)
-        (IndigoDisk, new[] { "Metal Alloy" }),
+        // (the Indigo Disk owes nothing since plan 34 · PD11: the Sweets, the pots and the Metal Alloy are the League Club's and its shop's)
         // Carpathia, the region of our own (plan 46): the Sound type's Gem and Z-Crystal
         (Carpathia, new[] { "Sound Gem", "Sonorium Z" }));
 

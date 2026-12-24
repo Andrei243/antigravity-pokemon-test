@@ -1,0 +1,153 @@
+{
+  "displayName": {
+    "en": [
+      "Area Zero Underdepths"
+    ],
+    "text": [
+      "Area Zero Underdepths"
+    ]
+  },
+  "people": {
+    "glimmora_wall": {
+      "name": {
+        "en": [
+          "Glimmora"
+        ],
+        "text": [
+          "Glimmora"
+        ]
+      }
+    },
+    "garganacl_wall": {
+      "name": {
+        "en": [
+          "Garganacl"
+        ],
+        "text": [
+          "Garganacl"
+        ]
+      }
+    },
+    "kieran_ud1": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      }
+    },
+    "carmine_ud1": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      }
+    },
+    "briar_ud1": {
+      "name": {
+        "en": [
+          "Briar"
+        ],
+        "text": [
+          "Briar"
+        ]
+      }
+    },
+    "kieran_ud2": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      }
+    },
+    "carmine_ud2": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      }
+    },
+    "briar_ud2": {
+      "name": {
+        "en": [
+          "Briar"
+        ],
+        "text": [
+          "Briar"
+        ]
+      }
+    },
+    "gouging_fire": {
+      "name": {
+        "en": [
+          "Gouging Fire"
+        ],
+        "text": [
+          "Gouging Fire"
+        ]
+      }
+    },
+    "raging_bolt": {
+      "name": {
+        "en": [
+          "Raging Bolt"
+        ],
+        "text": [
+          "Raging Bolt"
+        ]
+      }
+    },
+    "walking_wake": {
+      "name": {
+        "en": [
+          "Walking Wake"
+        ],
+        "text": [
+          "Walking Wake"
+        ]
+      }
+    },
+    "iron_crown": {
+      "name": {
+        "en": [
+          "Iron Crown"
+        ],
+        "text": [
+          "Iron Crown"
+        ]
+      }
+    },
+    "iron_boulder": {
+      "name": {
+        "en": [
+          "Iron Boulder"
+        ],
+        "text": [
+          "Iron Boulder"
+        ]
+      }
+    },
+    "iron_leaves": {
+      "name": {
+        "en": [
+          "Iron Leaves"
+        ],
+        "text": [
+          "Iron Leaves"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

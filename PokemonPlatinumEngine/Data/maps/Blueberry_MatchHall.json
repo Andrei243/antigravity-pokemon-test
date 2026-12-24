@@ -5,6 +5,7 @@
   "interior": "Gym",
   "trees": "Round",
   "battleArena": "League",
+  "arenaType": "Water",
   "width": 17,
   "height": 17,
   "ground": [
@@ -79,20 +80,6 @@
       "x": 8,
       "y": 2,
       "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Window",
-      "x": 3,
-      "y": 2,
-      "width": 2,
-      "depth": 1
-    },
-    {
-      "type": "Window",
-      "x": 12,
-      "y": 2,
-      "width": 2,
       "depth": 1
     }
   ],

@@ -879,6 +879,13 @@ One session in its own worktree beside others (nothing timed). The rulings' "The
   twenty-five, the six, the Underdepths walked wall by wall, the Pokédex and its species check).
 - **Shots**: the `paldea` mode's `PALDEA_ONLY=disk` (`Modes/PaldeaIndigoDisk.cs`, `pi00` to `pi63`).
 
-@@FINDINGS@@
+**Found on the shots and in the tests**: a raid boss that Terastallizes as the raid begins never reached a form its ability gives it on Terastallizing (Terapagos stood in the raid
+Terastal and not Stellar), so `BattleCore.BeginTheTeraRaid` runs `TeraOnEntry` first; the match hall was a sunlit parlour until it took a Water hall with no windows (the academy's three
+rooms of session one still have sunlit windows under the sea: a look for a later visual pass); the crystals of `ChargeStone` stood on a grey plaque and now stand in rubble, which changes
+Unova's Chargestone Cave and Area Zero too; the Terarium's snow crystal stood on its tarn's water and its savanna crystal in a rock's way, and both were moved; a battle lost to Kieran in the
+Crystal Hall left him where his next walk ran into a crystal, so the scene puts him back first. Not mended: the cave battles have the common cave stage, with nothing of the crystal; Terapagos
+asleep is a few pixels on the field, as small as it is; Levincia's guest by "the sea wall" stands on grass beside it. The League's four and Kieran have rematch teams of their own and rows in
+`RematchParityTests`, whose test had failed since session one for want of them.
+
 **Owed**: species of ours in the Terarium's zones; the plaza's and the caves' own songs; the new voices' designs and the three songs by ear; the playthrough bot's way
 through the academy; `profile` in the dome; errands as the original has them, if they are wanted; Pecharunt (PD12).

@@ -362,6 +362,134 @@ way -
   * endscene
   = VAR_PALDEA_ZERO 0 -> 3
   + seen AreaZero.Research Station Two
+=== AreaZero_CrystalHall.FriendsDeep
+from Briar at 9,7 of AreaZero_CrystalHall
+from Carmine at 9,9 of AreaZero_CrystalHall
+from Kieran at 5,8 of AreaZero_CrystalHall
+way -
+  > Nobody says anything. Nobody wants to be the one who wakes it.
+=== AreaZero_CrystalHall.Terapagos
+from Terapagos at 7,3 of AreaZero_CrystalHall
+way -
+  > It's asleep. The light comes and goes with its breath.
+=== AreaZero_Underdepths.BriarUnder
+from Briar at 8,17 of AreaZero_Underdepths
+from Briar at 9,27 of AreaZero_Underdepths
+way -
+  Briar> I've twelve pages already, and I've only described the floor. Let me see to your Pokémon while I sharpen this.
+  > Lucas's team was seen to, between two sentences.
+=== AreaZero_Underdepths.CarmineUnder
+from Carmine at 13,17 of AreaZero_Underdepths
+from Carmine at 13,26 of AreaZero_Underdepths
+way -
+  Carmine> He smiled just now. Don't look! I'm only telling you so somebody else knows.
+=== AreaZero_Underdepths.FirstWall
+from Glimmora at 11,19 of AreaZero_Underdepths
+way 0.0
+  > A Glimmora has grown into the crystal from one wall to the other. Its petals are shut, and light runs round their edges.
+  Glimmora> Wake it?
+  > The crystal cracked from top to bottom. The Glimmora shook itself loose, looked surprised, and drifted off into the dark.
+  Carmine> Go, go, go, before it changes its mind!
+  ? Wake it? = Yes
+  * scene AreaZero_Underdepths.The first wall
+  * cry Glimmora
+  * titanbattle Glimmora 74 SpDefense+1 Won
+  * endscene
+  + FLAG_PALDEA_UD_FIRST_WALL_OPEN
+  + FLAG_PALDEA_UD_FRIENDS_2
+  + seen AreaZero_Underdepths.The first wall
+way 0.1, from answer 2
+  * titanbattle Glimmora 74 SpDefense+1 Lost
+  * scene over, unseen
+way 1, from answer 1
+  ? Wake it? = No
+=== AreaZero_Underdepths.KieranUnder
+from Kieran at 9,16 of AreaZero_Underdepths
+from Kieran at 9,25 of AreaZero_Underdepths
+way -
+  Kieran> If you listen, it hums a note, and then it waits. As if it wanted somebody to hum it back.
+=== AreaZero_Underdepths.ParadoxGougingFire
+from Gouging Fire at 4,16 of AreaZero_Underdepths
+way 0
+  > It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows.
+  > It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep.
+  * cry Gouging Fire
+  * wildbattle Gouging Fire 75 Won
+  + FLAG_DAILY_PALDEA_UD_GOUGING_FIRE
+way 1, from answer 1
+  * wildbattle Gouging Fire 75 Lost
+=== AreaZero_Underdepths.ParadoxIronBoulder
+from Iron Boulder at 17,26 of AreaZero_Underdepths
+way 0
+  > It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows.
+  > It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep.
+  * cry Iron Boulder
+  * wildbattle Iron Boulder 75 Won
+  + FLAG_DAILY_PALDEA_UD_IRON_BOULDER
+way 1, from answer 1
+  * wildbattle Iron Boulder 75 Lost
+=== AreaZero_Underdepths.ParadoxIronCrown
+from Iron Crown at 5,21 of AreaZero_Underdepths
+way 0
+  > It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows.
+  > It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep.
+  * cry Iron Crown
+  * wildbattle Iron Crown 75 Won
+  + FLAG_DAILY_PALDEA_UD_IRON_CROWN
+way 1, from answer 1
+  * wildbattle Iron Crown 75 Lost
+=== AreaZero_Underdepths.ParadoxIronLeaves
+from Iron Leaves at 18,6 of AreaZero_Underdepths
+way 0
+  > It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows.
+  > It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep.
+  * cry Iron Leaves
+  * wildbattle Iron Leaves 75 Won
+  + FLAG_DAILY_PALDEA_UD_IRON_LEAVES
+way 1, from answer 1
+  * wildbattle Iron Leaves 75 Lost
+=== AreaZero_Underdepths.ParadoxRagingBolt
+from Raging Bolt at 18,14 of AreaZero_Underdepths
+way 0
+  > It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows.
+  > It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep.
+  * cry Raging Bolt
+  * wildbattle Raging Bolt 75 Won
+  + FLAG_DAILY_PALDEA_UD_RAGING_BOLT
+way 1, from answer 1
+  * wildbattle Raging Bolt 75 Lost
+=== AreaZero_Underdepths.ParadoxWalkingWake
+from Walking Wake at 6,6 of AreaZero_Underdepths
+way 0
+  > It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows.
+  > It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep.
+  * cry Walking Wake
+  * wildbattle Walking Wake 75 Won
+  + FLAG_DAILY_PALDEA_UD_WALKING_WAKE
+way 1, from answer 1
+  * wildbattle Walking Wake 75 Lost
+=== AreaZero_Underdepths.SecondWall
+from Garganacl at 11,9 of AreaZero_Underdepths
+way 0.0
+  > A Garganacl fills the passage. The crystal has climbed it to the shoulders, and it stands as if it had been told to.
+  Garganacl> Wake it?
+  > The crystal ran off it like sand. The Garganacl bowed, very slowly, and walked away into the wall. There must have been a way through.
+  Kieran> ...That was amazing. I mean. That was fine.
+  Kieran> It's brighter up there. I'll go first.
+  ? Wake it? = Yes
+  * scene AreaZero_Underdepths.The second wall
+  * cry Garganacl
+  * titanbattle Garganacl 75 Defense+1 Won
+  * endscene
+  + FLAG_PALDEA_UD_FRIENDS_3
+  + FLAG_PALDEA_UD_SECOND_WALL_OPEN
+  = VAR_PALDEA_BLUEBERRY 0 -> 9
+  + seen AreaZero_Underdepths.The second wall
+way 0.1, from answer 2
+  * titanbattle Garganacl 75 Defense+1 Lost
+  * scene over, unseen
+way 1, from answer 1
+  ? Wake it? = No
 === AreaZero_ZeroLab.Arven
 from Arven at 5,9 of AreaZero_ZeroLab
 way -
@@ -381,6 +509,12 @@ from Professor Sada at 7,5 of AreaZero_ZeroLab
 from Professor Turo at 7,5 of AreaZero_ZeroLab
 way -
   Professor Sada> Follow the stations down. I'll be waiting.
+=== AreaZero_ZeroLab.TheMachine
+from the tile read at 6,3 of AreaZero_ZeroLab
+from the tile read at 7,3 of AreaZero_ZeroLab
+from the tile read at 8,3 of AreaZero_ZeroLab
+way -
+  > The machine hums. Its panel shows one word over and over: OPEN.
 === ArmorStation.Attendant
 from Station Attendant at 7,4 of ArmorStation
 way 0
@@ -2431,6 +2565,11 @@ way 1, from answer 1
   Crasher Wake> "He'll douse every fire and wash you away! Crash! Crash! ...But lightning, he'd rather not say!" Thank you, thank you.
   ? What is there for a Trainer to do in a place like this? As far as I can see, nothing but battle! Well? = No
   + FLAG_MAP_LOCAL_BATTLEGROUND_DECLINED_WAKE
+=== Blueberry_EntranceHall.Briar
+from Briar at 6,8 of Blueberry_EntranceHall
+way -
+  Briar> The machine is at the bottom of the Great Crater, and they won't let me past the gate with a disk and a nice smile. I did try.
+  Briar> Your friends are going down there, aren't they? The four of you? Finish that first. The way will be open then, and I'll be here.
 === Blueberry_EntranceHall.Cyrano
 from Cyrano at 11,8 of Blueberry_EntranceHall
 way -
@@ -2448,6 +2587,14 @@ way 1, from answer 1
 from Carmine at 9,6 of Blueberry_LeagueClub
 way -
   Carmine> The savanna, the island, the mesa, the snow. Go on! I'll stay here and glare at his chair.
+=== Blueberry_LeagueClub.Kieran
+from Kieran at 7,4 of Blueberry_LeagueClub
+way -
+  Kieran> ...What?
+=== Blueberry_LeagueClub.TheBook
+from the tile read at 12,3 of Blueberry_LeagueClub
+way -
+  > The League's table on the screen: one name at the top, and a long gap under it.
 === Blueberry_LeagueClub.TheChair
 from the tile read at 11,7 of Blueberry_LeagueClub
 from the tile read at 11,8 of Blueberry_LeagueClub
@@ -22487,6 +22634,264 @@ way -
 === common.PaldeaShrineWoChien
 from a trainer with lines of their own
 way -
+=== common.PaldeaSnackArticuno
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Articuno
+  * wildbattle Articuno 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_ARTICUNO
+way 1, from answer 1
+  * wildbattle Articuno 70 Lost
+=== common.PaldeaSnackAway
+from a trainer with lines of their own
+way -
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+=== common.PaldeaSnackCobalion
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Cobalion
+  * wildbattle Cobalion 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_COBALION
+way 1, from answer 1
+  * wildbattle Cobalion 70 Lost
+=== common.PaldeaSnackEntei
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Entei
+  * wildbattle Entei 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_ENTEI
+way 1, from answer 1
+  * wildbattle Entei 70 Lost
+=== common.PaldeaSnackGlastrier
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Glastrier
+  * wildbattle Glastrier 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_GLASTRIER
+way 1, from answer 1
+  * wildbattle Glastrier 70 Lost
+=== common.PaldeaSnackGroudon
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Groudon
+  * wildbattle Groudon 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_GROUDON
+way 1, from answer 1
+  * wildbattle Groudon 70 Lost
+=== common.PaldeaSnackHoOh
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Ho-Oh
+  * wildbattle Ho-Oh 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_HO_OH
+way 1, from answer 1
+  * wildbattle Ho-Oh 70 Lost
+=== common.PaldeaSnackKubfu
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Kubfu
+  * wildbattle Kubfu 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_KUBFU
+way 1, from answer 1
+  * wildbattle Kubfu 70 Lost
+=== common.PaldeaSnackKyogre
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Kyogre
+  * wildbattle Kyogre 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_KYOGRE
+way 1, from answer 1
+  * wildbattle Kyogre 70 Lost
+=== common.PaldeaSnackKyurem
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Kyurem
+  * wildbattle Kyurem 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_KYUREM
+way 1, from answer 1
+  * wildbattle Kyurem 70 Lost
+=== common.PaldeaSnackLatias
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Latias
+  * wildbattle Latias 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_LATIAS
+way 1, from answer 1
+  * wildbattle Latias 70 Lost
+=== common.PaldeaSnackLatios
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Latios
+  * wildbattle Latios 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_LATIOS
+way 1, from answer 1
+  * wildbattle Latios 70 Lost
+=== common.PaldeaSnackLugia
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Lugia
+  * wildbattle Lugia 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_LUGIA
+way 1, from answer 1
+  * wildbattle Lugia 70 Lost
+=== common.PaldeaSnackLunala
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Lunala
+  * wildbattle Lunala 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_LUNALA
+way 1, from answer 1
+  * wildbattle Lunala 70 Lost
+=== common.PaldeaSnackMoltres
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Moltres
+  * wildbattle Moltres 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_MOLTRES
+way 1, from answer 1
+  * wildbattle Moltres 70 Lost
+=== common.PaldeaSnackNecrozma
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Necrozma
+  * wildbattle Necrozma 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_NECROZMA
+way 1, from answer 1
+  * wildbattle Necrozma 70 Lost
+=== common.PaldeaSnackRaikou
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Raikou
+  * wildbattle Raikou 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_RAIKOU
+way 1, from answer 1
+  * wildbattle Raikou 70 Lost
+=== common.PaldeaSnackRayquaza
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Rayquaza
+  * wildbattle Rayquaza 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_RAYQUAZA
+way 1, from answer 1
+  * wildbattle Rayquaza 70 Lost
+=== common.PaldeaSnackReshiram
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Reshiram
+  * wildbattle Reshiram 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_RESHIRAM
+way 1, from answer 1
+  * wildbattle Reshiram 70 Lost
+=== common.PaldeaSnackSolgaleo
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Solgaleo
+  * wildbattle Solgaleo 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_SOLGALEO
+way 1, from answer 1
+  * wildbattle Solgaleo 70 Lost
+=== common.PaldeaSnackSpectrier
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Spectrier
+  * wildbattle Spectrier 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_SPECTRIER
+way 1, from answer 1
+  * wildbattle Spectrier 70 Lost
+=== common.PaldeaSnackSuicune
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Suicune
+  * wildbattle Suicune 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_SUICUNE
+way 1, from answer 1
+  * wildbattle Suicune 70 Lost
+=== common.PaldeaSnackTerrakion
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Terrakion
+  * wildbattle Terrakion 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_TERRAKION
+way 1, from answer 1
+  * wildbattle Terrakion 70 Lost
+=== common.PaldeaSnackThere
+from a trainer with lines of their own
+way -
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+=== common.PaldeaSnackVirizion
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Virizion
+  * wildbattle Virizion 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_VIRIZION
+way 1, from answer 1
+  * wildbattle Virizion 70 Lost
+=== common.PaldeaSnackZapdos
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Zapdos
+  * wildbattle Zapdos 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_ZAPDOS
+way 1, from answer 1
+  * wildbattle Zapdos 70 Lost
+=== common.PaldeaSnackZekrom
+from a trainer with lines of their own
+way 0
+  > It has crumbs on its chin and nowhere else to be. It looks up.
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+  * cry Zekrom
+  * wildbattle Zekrom 70 Won
+  + FLAG_DAILY_PALDEA_SNACK_ZEKROM
+way 1, from answer 1
+  * wildbattle Zekrom 70 Lost
 === common.PaldeaStakeBlue1
 from a trainer with lines of their own
 way -

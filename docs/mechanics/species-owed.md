@@ -11,7 +11,7 @@ Written by `NationalSpeciesTests.TheReportOfWhatEachRegionOwesIsWhatTheChecksGiv
 | Unova | `updated-unova` | 301 | 283 | 18 |
 | Kalos | `kalos-central`, `kalos-coastal`, `kalos-mountain` | 457 | 457 | 0 |
 
-Sinnoh's Pokédex is had whole. What of Diamond's, Pearl's and Platinum's National Pokédex nothing else in Sinnoh gives (18 species, `SinnohSpeciesTests.OnlyInPalPark`) comes by Pal Park's Catching Show (plan 03 · D12a).
+Sinnoh's Pokédex is had whole. What of Diamond's, Pearl's and Platinum's National Pokédex nothing else in Sinnoh gives (8 species, `SinnohSpeciesTests.OnlyInPalPark`) comes by Pal Park's Catching Show (plan 03 · D12a).
 
 ## Kanto
 
@@ -45,10 +45,10 @@ The later generations, owed by their regions' plans until each plan's last sessi
 |---|---:|---:|---:|
 | plan 23: Kalos | 72 | 72 | 0 |
 | plan 23: Alola | 88 | 88 | 0 |
-| plan 33: Galar | 89 | 84 | 5 |
+| plan 33: Galar | 89 | 85 | 4 |
 | plan 23: Hisui | 7 | 7 | 0 |
-| plan 34: Paldea | 120 | 98 | 22 |
+| plan 34: Paldea | 120 | 106 | 14 |
 
-**plan 33: Galar**, not yet had: Alcremie, Dracozolt, Arctozolt, Dracovish, Arctovish.
+**plan 33: Galar**, not yet had: Dracozolt, Arctozolt, Dracovish, Arctovish.
 
-**plan 34: Paldea**, not yet had: Clodsire, Scream Tail, Brute Bonnet, Slither Wing, Sandy Shocks, Iron Bundle, Iron Hands, Iron Jugulis, Iron Thorns, Gimmighoul, Gholdengo, Roaring Moon, Iron Valiant, Walking Wake, Iron Leaves, Archaludon, Gouging Fire, Raging Bolt, Iron Boulder, Iron Crown, Terapagos, Pecharunt.
+**plan 34: Paldea**, not yet had: Clodsire, Scream Tail, Brute Bonnet, Slither Wing, Sandy Shocks, Iron Bundle, Iron Hands, Iron Jugulis, Iron Thorns, Gimmighoul, Gholdengo, Roaring Moon, Iron Valiant, Pecharunt.

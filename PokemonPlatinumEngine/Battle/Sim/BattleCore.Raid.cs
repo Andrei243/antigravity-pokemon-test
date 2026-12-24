@@ -177,6 +177,8 @@ public sealed partial class BattleCore
         var p = boss.Pokemon!;
         Say(Text.Of("battle.teraRaidBegins", ("pokemon", boss.Name)));
         p.TeraType = tera;
+        // (a Terapagos takes its Terastal Form before the light, so that the light finds its Stellar one: plan 34 · PD11)
+        TeraOnEntry(boss);
         if (Rules.Terastallization && !LaterMechanicsBarred) Terastallize(boss);
         int times = RaidRules.TeraHpTimes(Raid!.Stars);
         if (times > 1) p.TakeHp(p.MaxHP * times, p.CurrentHP * times);

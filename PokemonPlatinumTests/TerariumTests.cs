@@ -89,10 +89,12 @@ public class TerariumTests
     {
         var own = TrainerDatabase.OfRegion("paldea").Where(t => t.Id.StartsWith("paldea_bb_", StringComparison.Ordinal)
             || t.Id is "paldea_crispin" or "paldea_lacey_1" or "paldea_lacey_2" or "paldea_amarys" or "paldea_drayton"
-                or "paldea_kieran_champion" or "paldea_kieran_rematch").ToList();
-        Assert.Equal(24, own.Count);
+                or "paldea_kieran_champion" or "paldea_kieran_rematch" or "paldea_crispin_rematch" or "paldea_lacey_rematch"
+                or "paldea_amarys_rematch" or "paldea_drayton_rematch").ToList();
+        Assert.Equal(28, own.Count);
         Assert.All(own, t => Assert.True(t.DoubleBattle && t.Party.Count >= 2, t.Id));
-        foreach (string id in new[] { "paldea_crispin", "paldea_lacey_2", "paldea_amarys", "paldea_drayton", "paldea_kieran_champion", "paldea_kieran_rematch" })
+        foreach (string id in new[] { "paldea_crispin", "paldea_lacey_2", "paldea_amarys", "paldea_drayton", "paldea_kieran_champion", "paldea_kieran_rematch",
+            "paldea_crispin_rematch", "paldea_lacey_rematch", "paldea_amarys_rematch", "paldea_drayton_rematch" })
         {
             var four = own.Single(t => t.Id == id);
             Assert.Equal(6, four.Party.Count);

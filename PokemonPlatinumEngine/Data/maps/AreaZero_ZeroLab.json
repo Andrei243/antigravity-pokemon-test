@@ -165,22 +165,10 @@
       "script": "Penny"
     }
   ],
-  "wildEncounters": [],
   "tileScripts": [
-    {
-      "x": 6,
-      "y": 3,
-      "script": "TheMachine"
-    },
-    {
-      "x": 7,
-      "y": 3,
-      "script": "TheMachine"
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "script": "TheMachine"
-    }
-  ]
+    { "x": 6, "y": 3, "script": "TheMachine" },
+    { "x": 7, "y": 3, "script": "TheMachine" },
+    { "x": 8, "y": 3, "script": "TheMachine" }
+  ],
+  "wildEncounters": []
 }

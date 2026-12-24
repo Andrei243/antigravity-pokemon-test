@@ -9,6 +9,8 @@ script OnEnter
   if var VAR_PALDEA_BLUEBERRY == 10 goto Loose
   end
 label Asleep
+  # (where he came in, whichever telling this is: a battle lost here leaves him at the crystals)
+  place kieran_deep 5 8 right
   scene "What was under the floor"
   walk player up 3
   letterbox on

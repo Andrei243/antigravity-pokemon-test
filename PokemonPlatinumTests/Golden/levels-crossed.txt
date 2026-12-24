@@ -1670,6 +1670,7 @@ paldea_ai_sada_legend 260 (72) [Roaring Moon → Lunaroar]
 paldea_ai_turo 259 (67) [Iron Moth → Fusionmoth, Iron Bundle → Cryoparcel, Iron Hands → Gauntletron, Iron Jugulis → Hydrajet, Iron Thorns → Thornframe, Iron Valiant → Paladroid]
 paldea_ai_turo_legend 260 (72) [Iron Valiant → Paladroid]
 paldea_amarys 260 (79) [Skarmory → Rapierwing, Scizor → Guillotyne]
+paldea_amarys_rematch 260 (84) [Skarmory → Rapierwing, Duraludon → Archaludon, Scizor → Guillotyne]
 paldea_arven 258 (61) [Greedent → Larderous, Cloyster → Clamspire, Scovillain → Habanerogue, Toedscruel → Myceliarch, Mabosstiff → Mastiffdon]
 paldea_battle_girl_hana 259 (64) [Mienshao → Mienshifu]
 paldea_bb_alaric 260 (73) [Altaria → Nimbusong, Dodrio → Tripluma]
@@ -1699,7 +1700,9 @@ paldea_camper_shun 259 (64) [Sandslash → Sandspire, Mudsdale → Claysteed]
 paldea_carmine_1 259 (66) [Mightyena → Hyaenarch, Morpeko → Gorgehog, Ninetales → Kitsunox]
 paldea_carmine_2 260 (70) [Mightyena → Hyaenarch, Morpeko → Gorgehog, Mienshao → Mienshifu, Ninetales → Kitsunox, Sinistcha → Chagamage]
 paldea_crispin 260 (79) [Exeggutor → Palmagus, Camerupt → Volcamel]
+paldea_crispin_rematch 260 (84) [Camerupt → Volcamel]
 paldea_drayton 260 (80) [Altaria → Nimbusong]
+paldea_drayton_rematch 260 (84)
 paldea_geeta 258 (62) [Espathra → Mirastrich, Gogoat → Alpicorn, Veluza → Sashimaru, Avalugg → Glacitadel, Glimmora → Geodiadem]
 paldea_geeta_rematch 260 (74) [Espathra → Mirastrich, Gogoat → Alpicorn, Veluza → Sashimaru, Avalugg → Glacitadel, Glimmora → Geodiadem]
 paldea_grusha 254 (48) [Frosmoth → Auroramoth, Beartic → Beartundra, Cetitan → Cetiberg, Altaria → Nimbusong]
@@ -1724,6 +1727,9 @@ paldea_kieran_1 259 (66) [Furret → Ermilong, Yanmega → Meganeuron, Dipplin �
 paldea_kieran_2 259 (67) [Furret → Ermilong, Yanmega → Meganeuron, Gliscor → Fangliscor, Dipplin → Hydrapple]
 paldea_kieran_3 260 (68) [Yanmega → Meganeuron, Gliscor → Fangliscor, Probopass → Lodestarch, Dipplin → Hydrapple]
 paldea_kieran_4 260 (70) [Yanmega → Meganeuron, Probopass → Lodestarch, Gliscor → Fangliscor, Dipplin → Hydrapple]
+paldea_kieran_champion 260 (84) [Gliscor → Fangliscor, Yanmega → Meganeuron]
+paldea_kieran_rematch 260 (88) [Probopass → Lodestarch, Gliscor → Fangliscor, Yanmega → Meganeuron]
+paldea_kieran_terapagos 260 (80)
 paldea_kofu 249 (30) [Veluza → Sashimaru, Wugtrio → Wugsextet, Crabominable → Glacipincer]
 paldea_kofu_b0 245 (15) [Wugtrio → Wugsextet, Crabominable → Glacipincer]
 paldea_kofu_b1 246 (17) [Veluza → Sashimaru, Wugtrio → Wugsextet, Crabominable → Glacipincer]
@@ -1735,6 +1741,7 @@ paldea_kofu_b7 254 (48) [Veluza → Sashimaru, Wugtrio → Wugsextet, Crabominab
 paldea_kofu_rematch 260 (70) [Veluza → Sashimaru, Wugtrio → Wugsextet, Clawitzer → Salvoclaw, Pelipper → Pelicaptain, Crabominable → Glacipincer]
 paldea_lacey_1 260 (71) [Whimsicott → Cottonimbus, Granbull → Mastiffang, Slowbro → Slowmantle, Excadrill → Excavarch]
 paldea_lacey_2 260 (79) [Whimsicott → Cottonimbus, Granbull → Mastiffang, Slowbro → Slowmantle, Excadrill → Excavarch, Alcremie → Patisserene]
+paldea_lacey_rematch 260 (84) [Whimsicott → Cottonimbus, Slowbro → Slowmantle, Excadrill → Excavarch, Alcremie → Patisserene]
 paldea_larry 251 (36) [Komala → Somnikoala]
 paldea_larry_b0 245 (15) [Komala → Somnikoala]
 paldea_larry_b1 246 (17) [Komala → Somnikoala]
@@ -1761,6 +1768,9 @@ paldea_partner_miraidon 260 (68)
 paldea_picnicker_yui 258 (63) [Flapple → Pippinwyrm, Ribombee → Pollenoble]
 paldea_poppy 257 (59) [Copperajah → Verdigrand, Bronzong → Dotakuron]
 paldea_poppy_rematch 260 (72) [Copperajah → Verdigrand, Bronzong → Dotakuron]
+paldea_raid_briar 260 (80) [Farigiraf → Farigigiraf]
+paldea_raid_carmine 260 (82) [Sinistcha → Chagamage]
+paldea_raid_kieran 260 (84)
 paldea_rika 257 (58) [Whiscash → Namazuro, Camerupt → Volcamel, Donphan → Siegephant, Dugtrio → Molemount, Clodsire → Clodkaiser]
 paldea_rika_rematch 260 (72) [Whiscash → Namazuro, Camerupt → Volcamel, Donphan → Siegephant, Dugtrio → Molemount, Clodsire → Clodkaiser]
 paldea_ryme 253 (42) [Banette → Effigrim, Mimikyu → Masqueradoll, Houndstone → Barrowhound, Toxtricity → Amplipunk]
@@ -1955,6 +1965,9 @@ trainers 2, 197 (own 42-43): kalos_psychic_aurele 197 (43) [Duosion → Reuniclu
 === AreaZero
 Area Zero, Paldea
 grass 255-257 (own 52-57)
+=== AreaZero_Underdepths
+Area Zero Underdepths, Paldea
+grass 260 (own 70-75)
 === Artazon_GymTest
 Artazon Gym, Paldea
 trainers 1, 245 (own 15): paldea_gym_trainer_hedge 245 (15) [Hoppip → Jumpluff, Petilil → Ballerilly]

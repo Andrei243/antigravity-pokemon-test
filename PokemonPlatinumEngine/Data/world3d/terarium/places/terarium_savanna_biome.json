@@ -11,7 +11,7 @@
     { "name": "savanna_labyrinth_mouth", "at": [26, 12.2, 80], "yaw": 90 }
   ],
   "triggers": [
-    { "name": "crystal_terarium_savanna_1", "cylinder": { "at": [88,92], "radius": 1.5, "bottom": 1, "top": 40 }, "script": "CrystalTerariumSavanna1" },
+    { "name": "crystal_terarium_savanna_1", "cylinder": { "at": [88, 120], "radius": 1.5, "bottom": 1, "top": 40 }, "script": "CrystalTerariumSavanna1" },
     { "name": "a_red_pepper_bush", "cylinder": { "at": [52, 95], "radius": 2, "bottom": 10.2, "top": 15.7 }, "script": "SpiceOne", "var": "VAR_PALDEA_BB_CRISPIN", "value": 1 },
     { "name": "a_sour_berry_bush", "cylinder": { "at": [122, 52], "radius": 2, "bottom": 10.75, "top": 16.25 }, "script": "SpiceTwo", "var": "VAR_PALDEA_BB_CRISPIN", "value": 1 },
     { "name": "a_smoky_herb", "cylinder": { "at": [62, 128], "radius": 2.2, "bottom": 17, "top": 22.5 }, "script": "SpiceThree", "var": "VAR_PALDEA_BB_CRISPIN", "value": 1 }

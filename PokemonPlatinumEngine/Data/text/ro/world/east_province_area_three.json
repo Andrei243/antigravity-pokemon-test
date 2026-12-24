@@ -1,5 +1,25 @@
 {
   "people": {
+    "snack_entei": {
+      "name": {
+        "en": [
+          "Entei"
+        ],
+        "text": [
+          "Entei"
+        ]
+      }
+    },
+    "snack_zekrom": {
+      "name": {
+        "en": [
+          "Zekrom"
+        ],
+        "text": [
+          "Zekrom"
+        ]
+      }
+    },
     "parcel_ore_dust_trousers": {
       "name": {
         "en": [

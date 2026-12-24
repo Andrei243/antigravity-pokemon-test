@@ -1,0 +1,175 @@
+{
+  "displayName": {
+    "en": [
+      "Match Hall"
+    ],
+    "text": [
+      "Sala de meciuri"
+    ]
+  },
+  "people": {
+    "kieran_match": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "..."
+        ],
+        "text": [
+          "..."
+        ]
+      }
+    },
+    "cyrano_match": {
+      "name": {
+        "en": [
+          "Cyrano"
+        ],
+        "text": [
+          "Cyrano"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Both of you, a clean match! And do mind the floor. It's new."
+        ],
+        "text": [
+          "Un meci curat, amândoi! Și aveți grijă la podea. E nouă."
+        ]
+      }
+    },
+    "carmine_match": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I've bitten all my nails. I've started on Drayton's."
+        ],
+        "text": [
+          "Mi-am ros toate unghiile. Am trecut la ale lui Drayton."
+        ]
+      }
+    },
+    "briar_match": {
+      "name": {
+        "en": [
+          "Briar"
+        ],
+        "text": [
+          "Briar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'm only here to watch. ...Mostly."
+        ],
+        "text": [
+          "Am venit doar să mă uit. ...În mare parte."
+        ]
+      }
+    },
+    "crispin_match": {
+      "name": {
+        "en": [
+          "Crispin"
+        ],
+        "text": [
+          "Crispin"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I brought snacks! They're all on fire!"
+        ],
+        "text": [
+          "Am adus gustări! Toate au luat foc!"
+        ]
+      }
+    },
+    "lacey_match": {
+      "name": {
+        "en": [
+          "Lacey"
+        ],
+        "text": [
+          "Lacey"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I've prepared a score sheet. With colors."
+        ],
+        "text": [
+          "Am pregătit o foaie de punctaj. În culori."
+        ]
+      }
+    },
+    "amarys_match": {
+      "name": {
+        "en": [
+          "Amarys"
+        ],
+        "text": [
+          "Amarys"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I have not calculated the result. I wanted to see it."
+        ],
+        "text": [
+          "Nu am calculat rezultatul. Am vrut să-l văd."
+        ]
+      }
+    },
+    "drayton_match": {
+      "name": {
+        "en": [
+          "Drayton"
+        ],
+        "text": [
+          "Drayton"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'm standing up for this one. Tell people."
+        ],
+        "text": [
+          "La asta stau în picioare. Să afle lumea."
+        ]
+      }
+    },
+    "match_student": {
+      "name": {
+        "en": [
+          "Student"
+        ],
+        "text": [
+          "Student"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The whole school's out in the corridor. They couldn't all fit in."
+        ],
+        "text": [
+          "Toată școala e pe coridor. N-au încăput toți."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

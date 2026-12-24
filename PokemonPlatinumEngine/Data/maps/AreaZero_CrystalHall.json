@@ -28,7 +28,7 @@
   "solid": [
     "###############",
     "######...######",
-    "####.......####",
+    "####.#...#.####",
     "###.........###",
     "##..#.....#..##",
     "##...........##",
@@ -82,6 +82,20 @@
       "type": "ChargeStone",
       "x": 11,
       "y": 11,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 5,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 9,
+      "y": 2,
       "width": 1,
       "depth": 1
     }
@@ -140,6 +154,5 @@
       "shownBy": "FLAG_PALDEA_UD_FRIENDS_3"
     }
   ],
-  "tileScripts": [],
   "wildEncounters": []
 }

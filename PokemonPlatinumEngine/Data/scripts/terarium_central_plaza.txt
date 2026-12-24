@@ -122,7 +122,7 @@ label Moltres
 label Raikou
   setflag FLAG_PALDEA_SNACK_RAIKOU
   setvar VAR_PALDEA_SNACKS 4
-  say "Done. This one is for Raikou. It'll be waiting on Levincia's sea wall, where the lights are."
+  say "Done. This one is for Raikou. It'll be waiting by Levincia's sea wall, where the lights are."
   end
 label Entei
   setflag FLAG_PALDEA_SNACK_ENTEI

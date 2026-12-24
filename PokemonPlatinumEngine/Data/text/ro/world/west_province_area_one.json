@@ -1,5 +1,15 @@
 {
   "people": {
+    "snack_terrakion": {
+      "name": {
+        "en": [
+          "Terrakion"
+        ],
+        "text": [
+          "Terrakion"
+        ]
+      }
+    },
     "student_elena": {
       "dialog": {
         "en": [

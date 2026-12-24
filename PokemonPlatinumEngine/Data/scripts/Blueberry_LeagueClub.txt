@@ -159,7 +159,7 @@ label Snow
   setflag FLAG_PALDEA_BB_DUES_SNOW
 label Pay
   addvar VAR_PALDEA_BLUEBERRY_POINTS -100
-  sound "purchase"
+  sound "coin_land"
   text "One hundred points went across. Somewhere over the club room a lift started to move, full of small, excited Pokémon."
   end
 label Paid

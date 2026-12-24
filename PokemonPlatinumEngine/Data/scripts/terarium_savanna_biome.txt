@@ -51,7 +51,7 @@ label Beaten
   if flag FLAG_DAILY_PALDEA_BB_CRISPIN end
   ask "Second helping?"
   if no end
-  battle crispin_court as "paldea_crispin"
+  battle crispin_court as "paldea_crispin_rematch"
   setflag FLAG_DAILY_PALDEA_BB_CRISPIN
   addvar VAR_PALDEA_BLUEBERRY_POINTS 60
   speaker "Crispin"

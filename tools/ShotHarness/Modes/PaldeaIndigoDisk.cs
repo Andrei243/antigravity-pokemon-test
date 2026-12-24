@@ -49,10 +49,11 @@ partial class Harness
                     if (fight.EnemyPokemon is { } met) met.CurrentHP = Math.Min(met.CurrentHP, 1);
                     foreach (var mine in game.Party.Members) mine.CurrentHP = mine.MaxHP;
                     var lead = fight.PlayerPokemon;
+                    foreach (var own in fight.Core.PlayerSlots) if (own.Pokemon is { IsFainted: false } up) up.CurrentHP = up.MaxHP;
                     if (lead != null) lead.CurrentHP = lead.MaxHP;
                     fight.SelectMainMenuOption(0);
                     if (lead != null) foreach (var m in lead.Moves) m.CurrentPP = m.MaxPP;
-                    int hurts = lead == null ? 0 : lead.Moves.Select((m, i) => (m, i)).Where(p => p.m.Data.Category != MoveCategory.Status)
+                    int hurts = lead == null ? 0 : lead.Moves.Select((m, i) => (m, i)).Where(p => p.m.Data.Category != MoveCategory.Status && p.m.Data.Target == MoveTarget.Selected)
                         .OrderByDescending(p => p.m.Data.Power).Select(p => p.i).DefaultIfEmpty(0).First();
                     fight.SelectMove(hurts);
                     if (fight.HUD.MenuState == BattleMenuState.SelectTarget) fight.SelectTarget(0);
@@ -201,7 +202,7 @@ partial class Harness
         if (Any("pi5"))
         {
             After();
-            Room("AreaZero_Underdepths", 7, 16);
+            Room("AreaZero_Underdepths", 9, 16);
             Shot("pi50_gouging_fire");
             Room("AreaZero_Underdepths", 15, 13);
             Shot("pi51_raging_bolt");

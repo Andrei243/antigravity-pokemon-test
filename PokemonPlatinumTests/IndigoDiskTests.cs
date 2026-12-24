@@ -75,7 +75,7 @@ public class IndigoDiskTests
             foreach (int a in answers) host.Answers.Enqueue(a);
             var runner = new ScriptRunner(ScriptLibrary.Default, host);
             runner.Start(ScriptLibrary.Default.Find(script, file) ?? throw new InvalidOperationException($"no script {file}.{script}"),
-                self == null ? null : room!.Everyone.Single(n => n.Id == self));
+                self == null ? null : room != null ? room.Everyone.Single(n => n.Id == self) : new NPC { Id = self, Key = self, Name = self });
             runner.RunToEnd();
             Assert.Empty(host.Problems);
             return host;
@@ -251,8 +251,8 @@ public class IndigoDiskTests
     public void TheLeaguesFiveAreBattledAgainOnceADayForPoints()
     {
         var g = new Game(11);
-        foreach (var (file, script, id, open) in new[] { ("Blueberry_LeagueClub", "Kieran", "paldea_kieran_rematch", (string?)null), ("terarium_savanna_biome", "Crispin", "paldea_crispin", "Terarium"),
-            ("terarium_coastal_biome", "Lacey", "paldea_lacey_2", "Terarium"), ("terarium_canyon_biome", "Amarys", "paldea_amarys", "Terarium"), ("terarium_polar_biome", "Drayton", "paldea_drayton", "Terarium") })
+        foreach (var (file, script, id, open) in new[] { ("Blueberry_LeagueClub", "Kieran", "paldea_kieran_rematch", (string?)null), ("terarium_savanna_biome", "Crispin", "paldea_crispin_rematch", "Terarium"),
+            ("terarium_coastal_biome", "Lacey", "paldea_lacey_rematch", "Terarium"), ("terarium_canyon_biome", "Amarys", "paldea_amarys_rematch", "Terarium"), ("terarium_polar_biome", "Drayton", "paldea_drayton_rematch", "Terarium") })
         {
             if (open != null) g.Story.SetVar("VAR_PALDEA_BB_" + script.ToUpperInvariant(), 99);
             int before = g.Points;
@@ -286,11 +286,11 @@ public class IndigoDiskTests
         foreach (var guest in guests)
         {
             string who = guest.Species!, key = guest.ShownBy!["FLAG_PALDEA_SNACK_".Length..];
-            Assert.StartsWith($"wildbattle {who} 70", Assert.Single(Fights(g.Play("common", guest.Script!, open: "Paldea"))));
-            Assert.Empty(Fights(g.Play("common", guest.Script!, open: "Paldea")));
+            Assert.StartsWith($"wildbattle {who} 70", Assert.Single(Fights(g.Play("common", guest.Script!, self: guest.Key, open: "Paldea"))));
+            Assert.Empty(Fights(g.Play("common", guest.Script!, self: guest.Key, open: "Paldea")));
             Assert.Contains(guest.Key, g.There("Paldea"));
             g.Story.Unset("FLAG_DAILY_PALDEA_SNACK_" + key);
-            g.Play("common", guest.Script!, wild: BattleOutcome.Caught, open: "Paldea");
+            g.Play("common", guest.Script!, wild: BattleOutcome.Caught, self: guest.Key, open: "Paldea");
             Assert.DoesNotContain(guest.Key, g.There("Paldea"));
         }
     }

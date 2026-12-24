@@ -47,7 +47,7 @@ label Beaten
   if flag FLAG_DAILY_PALDEA_BB_DRAYTON end
   ask "Oh, go on. Once. Standing up and everything?"
   if no end
-  battle drayton_court as "paldea_drayton"
+  battle drayton_court as "paldea_drayton_rematch"
   setflag FLAG_DAILY_PALDEA_BB_DRAYTON
   addvar VAR_PALDEA_BLUEBERRY_POINTS 60
   speaker "Drayton"

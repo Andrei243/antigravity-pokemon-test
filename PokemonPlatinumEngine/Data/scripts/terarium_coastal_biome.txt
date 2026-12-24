@@ -50,7 +50,7 @@ label Beaten
   if flag FLAG_DAILY_PALDEA_BB_LACEY end
   ask "Shall we check your answers again?"
   if no end
-  battle lacey_court as "paldea_lacey_2"
+  battle lacey_court as "paldea_lacey_rematch"
   setflag FLAG_DAILY_PALDEA_BB_LACEY
   addvar VAR_PALDEA_BLUEBERRY_POINTS 60
   speaker "Lacey"
