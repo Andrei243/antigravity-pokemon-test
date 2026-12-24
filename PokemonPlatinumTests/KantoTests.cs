@@ -1007,7 +1007,7 @@ public class KantoTests
         // The rival as Champion is of the Champion's class: Kanto's own battle song answers him
         Assert.Equal(champion, PokemonPlatinumEngine.Audio.MusicDirector.BattleRoleOf("Champion"));
         Assert.Equal("kanto/battle_champion", PokemonPlatinumEngine.Audio.MusicDirector.Resolve(champion, RegionDatabase.Kanto, exists));
-        Assert.Equal("common/battle_champion", PokemonPlatinumEngine.Audio.MusicDirector.Resolve(champion, RegionDatabase.Sinnoh, exists));
+        Assert.Equal("sinnoh/battle_champion", PokemonPlatinumEngine.Audio.MusicDirector.Resolve(champion, RegionDatabase.Sinnoh, exists));
         // The credits and the Hall of Fame's ceremony have songs of Kanto's, and a region with none plays the role it did
         Assert.Equal("kanto/credits", PokemonPlatinumEngine.Audio.MusicDirector.SceneSong(RegionDatabase.Kanto, "credits", exists));
         Assert.Equal("kanto/hall_of_fame", PokemonPlatinumEngine.Audio.MusicDirector.SceneSong(RegionDatabase.Kanto, "hall_of_fame", exists));

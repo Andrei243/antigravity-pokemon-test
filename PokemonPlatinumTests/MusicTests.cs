@@ -99,8 +99,25 @@ public class MusicTests
     public void TestRegionsUseTheirOwnThemesBeforeTheSharedOnes()
     {
         Assert.Equal("kanto/battle_wild", MusicDirector.Resolve(MusicRole.BattleWild, RegionDatabase.Kanto, MusicLibrary.Exists));
-        Assert.Equal("common/battle_wild", MusicDirector.Resolve(MusicRole.BattleWild, RegionDatabase.Sinnoh, MusicLibrary.Exists));
+        Assert.Equal("sinnoh/battle_wild", MusicDirector.Resolve(MusicRole.BattleWild, RegionDatabase.Sinnoh, MusicLibrary.Exists));
         Assert.Equal("johto/battle_wild", MusicDirector.Resolve(MusicRole.BattleWild, RegionDatabase.Johto, MusicLibrary.Exists));
+        // A region with none of its own, and no region at all, the shared one
+        Assert.Equal("common/battle_wild", MusicDirector.Resolve(MusicRole.BattleWild, RegionDatabase.Hisui, MusicLibrary.Exists));
+        Assert.Equal("common/battle_wild", MusicDirector.Resolve(MusicRole.BattleWild, null, MusicLibrary.Exists));
+    }
+
+    [Fact]
+    public void TestSinnohsOwnBattleThemesAreHeardInSinnohAlone()
+    {
+        // Sinnoh's eight battle themes of its own (2026-12-24) stand before common's there; every other region's roles
+        // are what they are without them, its own or common's
+        foreach (var region in RegionDatabase.All.Select(r => r.Id).Where(r => r != RegionDatabase.Sinnoh).Append(null))
+            foreach (var role in Enum.GetValues<MusicRole>())
+                Assert.Equal(MusicDirector.Resolve(role, region, id => !id.StartsWith("sinnoh/") && MusicLibrary.Exists(id)),
+                    MusicDirector.Resolve(role, region, MusicLibrary.Exists));
+        foreach (var role in new[] { MusicRole.BattleWild, MusicRole.BattleTrainer, MusicRole.BattleGymLeader, MusicRole.BattleRival,
+                     MusicRole.BattleGalactic, MusicRole.BattleGalacticBoss, MusicRole.BattleEliteFour, MusicRole.BattleChampion })
+            Assert.Equal("sinnoh/" + MusicDirector.FileName(role), MusicDirector.Resolve(role, RegionDatabase.Sinnoh, MusicLibrary.Exists));
     }
 
     [Fact]
@@ -213,7 +230,8 @@ public class MusicTests
     [Fact]
     public void TestAFanfarePausesTheMusicAndLetsItResume()
     {
-        var twinleaf = MusicLibrary.Get("sinnoh/twinleaf")!;
+        // (a song of the DS sound, whose player is the one looked at)
+        var twinleaf = Fixtures.DsSong("sinnoh/twinleaf");
         var heal = MusicLibrary.Get("common/fanfare_heal")!;
         var mixer = new AudioMixer();
         var player = (SongPlayer)typeof(AudioMixer).GetField("music", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(mixer)!;
@@ -774,7 +792,7 @@ public class MusicTests
         Assert.Equal("common/legendary/dialga", MusicDirector.WildBattleTheme(dialga, RegionDatabase.Sinnoh, MusicLibrary.Exists));
         Assert.Equal("common/legendary/mew", MusicDirector.WildBattleTheme(PokemonDatabase.Get("Mew")!, RegionDatabase.Kanto, MusicLibrary.Exists));
         // Anyone else meets the wild battle theme (the region's own where it has one)
-        Assert.Equal("common/battle_wild", MusicDirector.WildBattleTheme(PokemonDatabase.Get("Bidoof")!, RegionDatabase.Sinnoh, MusicLibrary.Exists));
+        Assert.Equal("sinnoh/battle_wild", MusicDirector.WildBattleTheme(PokemonDatabase.Get("Bidoof")!, RegionDatabase.Sinnoh, MusicLibrary.Exists));
         Assert.Equal("kanto/battle_wild", MusicDirector.WildBattleTheme(PokemonDatabase.Get("Pidgey")!, RegionDatabase.Kanto, MusicLibrary.Exists));
         // A region's own version first; without any, the legendary battle theme, then the wild one
         Assert.Equal("sinnoh/legendary/dialga", MusicDirector.WildBattleTheme(dialga, RegionDatabase.Sinnoh,

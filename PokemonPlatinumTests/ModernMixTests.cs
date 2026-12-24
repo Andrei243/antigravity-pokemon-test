@@ -74,10 +74,10 @@ public class ModernMixTests
     }
 
     [Fact]
-    public void KalosAloneNamesASoundSoEveryOtherSongPlaysAsItDid()
+    public void TheLaterRegionsNameTheModernSoundAndEveryOtherSongPlaysAsItsHeaderSays()
     {
-        // Kalos's file says "sound": "modern" since MU3, and so its folder's songs play in the modern sound; every other
-        // region names none, and every song outside music/kalos/ is the DS sound as before the plan
+        // Kalos's file says "sound": "modern" since MU3, and so its folder's songs play in the modern sound; the first
+        // five regions name none, and a song of theirs is the DS sound unless its own header says otherwise
         foreach (var id in new[] { "Sinnoh", "Kanto", "Johto", "Hoenn", "Unova" })
             Assert.Null(RegionFiles.Load(id)?.MusicSound);
         Assert.Equal(SynthSound.Modern, RegionFiles.Load("Kalos")?.MusicSound);
@@ -85,8 +85,8 @@ public class ModernMixTests
         Assert.Equal(SynthSound.Modern, RegionFiles.Load("Galar")?.MusicSound);
         Assert.Equal(SynthSound.Modern, RegionFiles.Load("Paldea")?.MusicSound); // (plan 34 · PD1)
         Assert.Equal(SynthSound.Modern, RegionFiles.Load("Carpathia")?.MusicSound); // (plan 46 · CP18)
-        // The later legendaries' themes of common/legendary name the modern sound in their own headers (MU7), and the title's two songs
-        Assert.All(MusicLibrary.All, s => Assert.Equal(s.Id.StartsWith("kalos/") || s.Id.StartsWith("alola/") || s.Id.StartsWith("galar/") || s.Id.StartsWith("paldea/") || s.Id.StartsWith("carpathia/") || ModernMusicTests.IsLaterLegendary(s.Id) || ModernMusicTests.IsTheTitles(s.Id)
+        // The later legendaries' themes of common/legendary name the modern sound in their own headers (MU7), and so do the title's two songs and Sinnoh's remade ones
+        Assert.All(MusicLibrary.All, s => Assert.Equal(s.Id.StartsWith("kalos/") || s.Id.StartsWith("alola/") || s.Id.StartsWith("galar/") || s.Id.StartsWith("paldea/") || s.Id.StartsWith("carpathia/") || ModernMusicTests.IsLaterLegendary(s.Id) || ModernMusicTests.IsTheTitles(s.Id) || ModernMusicTests.IsSinnohsRemade(s.Id)
             ? SynthSound.Modern : SynthSound.Ds, s.PlaysIn));
         Assert.Contains(MusicLibrary.All, s => s.Id.StartsWith("kalos/"));
     }
@@ -150,7 +150,7 @@ public class ModernMixTests
     {
         Song Of(string sound, string role) => (sound, role) switch
         {
-            ("ds", "field") => MusicLibrary.Get("sinnoh/route201")!,
+            ("ds", "field") => Fixtures.DsSong("sinnoh/route201"),
             ("ds", _) => MusicLibrary.Get("common/battle_wild")!,
             (_, "field") => ModernRoute(),
             _ => ModernBattle(),
@@ -248,7 +248,7 @@ public class ModernMixTests
             MusicLibrary.SoundOfFolder("testland/fanfare_item", TestRegions));
         Assert.Equal(SynthSound.Modern, fanfare.PlaysIn);
         var mixer = new AudioMixer();
-        mixer.Play(MusicLibrary.Get("sinnoh/route201")!, night: false);
+        mixer.Play(Fixtures.DsSong("sinnoh/route201"), night: false);
         Render(mixer, 2);
         mixer.PlayFanfare(fanfare);
         Assert.True(mixer.FanfarePlaying);
@@ -298,7 +298,7 @@ public class ModernMixTests
     private static float[] DsScene(string name)
     {
         var mixer = new AudioMixer();
-        var twinleaf = MusicLibrary.Get("sinnoh/twinleaf")!;
+        var twinleaf = Fixtures.DsSong("sinnoh/twinleaf");
         switch (name)
         {
             case "music": mixer.Play(twinleaf, false); return Render(mixer, 4);
@@ -336,7 +336,7 @@ public class ModernMixTests
             {
                 mixer.Play(twinleaf, false);
                 var a = Render(mixer, 1.5);
-                mixer.Play(MusicLibrary.Get("sinnoh/route201")!, false);
+                mixer.Play(Fixtures.DsSong("sinnoh/route201"), false);
                 var b = Render(mixer, 2.5);
                 return [.. a, .. b];
             }
@@ -388,13 +388,13 @@ public class ModernMixTests
         // The modern players add nothing while no modern song plays: a DS scene renders the same with the modern sound
         // played and gone before it as with no modern sound ever played, once the modern song's last notes are out
         var plain = new AudioMixer();
-        plain.Play(MusicLibrary.Get("sinnoh/twinleaf")!, night: false, immediate: true);
+        plain.Play(Fixtures.DsSong("sinnoh/twinleaf"), night: false, immediate: true);
         var a = Render(plain, 3);
 
         var used = new AudioMixer();
         used.Play(ModernRoute(), night: false, immediate: true);
         Render(used, 1);
-        used.Play(MusicLibrary.Get("sinnoh/twinleaf")!, night: false, immediate: true);
+        used.Play(Fixtures.DsSong("sinnoh/twinleaf"), night: false, immediate: true);
         var b = Render(used, 3);
         Assert.Equal(SynthSound.Ds, used.MusicSound);
         // The modern song was cut on a chunk's edge, so what is still queued of it ends within a few ms; after that the

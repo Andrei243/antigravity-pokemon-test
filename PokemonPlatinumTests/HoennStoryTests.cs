@@ -368,13 +368,13 @@ public class HoennStoryTests
     }
 
     [Fact]
-    public void HoennsRolesHaveSongsOfTheirOwnAndSinnohsAreAsTheyWere()
+    public void HoennsRolesHaveSongsOfTheirOwnAndSinnohsAreSinnohs()
     {
         Assert.Equal("hoenn/battle_wild", MusicDirector.Resolve(MusicRole.BattleWild, "Hoenn", MusicLibrary.Exists));
         Assert.Equal("hoenn/battle_trainer", MusicDirector.Resolve(MusicRole.BattleTrainer, "Hoenn", MusicLibrary.Exists));
         Assert.Equal("hoenn/battle_rival", MusicDirector.Resolve(MusicRole.BattleRival, "Hoenn", MusicLibrary.Exists));
         Assert.Equal("hoenn/victory_trainer", MusicDirector.Resolve(MusicRole.VictoryTrainer, "Hoenn", MusicLibrary.Exists));
-        Assert.Equal("common/battle_wild", MusicDirector.Resolve(MusicRole.BattleWild, "Sinnoh", MusicLibrary.Exists));
+        Assert.Equal("sinnoh/battle_wild", MusicDirector.Resolve(MusicRole.BattleWild, "Sinnoh", MusicLibrary.Exists));
     }
 
     [Fact]

@@ -15182,3 +15182,23 @@ opening and one for the select screen; for the opening the first take is perfect
 - **The first start**: the opening's song begins again as CONTINUE leaves the options' page, since the notice begins then.
 - **In the jukebox** both are always unlocked: nobody gets there but through the title.
 - **How**: `TitleScreen` decides (`Song`, and `TakeSong`, which hands over a song to start once) and the engine plays it.
+
+## Sinnoh's songs remade (2026-12-24)
+
+Decided on the user's word of 2026-12-24: "remake the music for all regions in different styles ... start with sinnoh and the
+opening song", and, once the title's two were heard, "now continue with the rest of the songs for sinnoh". Sinnoh's style is
+the opening's: an orchestra, in the modern sound.
+
+- **What is new**: eight towns (Twinleaf, Sandgem, Jubilife, Oreburgh, Floaroma, Eterna, Hearthome, Solaceon) and eight
+  routes' songs (`route201`, `202`, `203`, `205`, `206`, `209`, `210`, `216`), each in its old song's place, so every place
+  plays the one it did; and eight battle themes of Sinnoh's own (`sinnoh/battle_wild`, `trainer`, `gym`, `rival`, `galactic`,
+  `galactic_boss`, `elite_four`, `champion`).
+- **What isn't yet**: the rest of Sinnoh's folder (the caves, the lakes, the later towns, the League's) and what every region
+  shares in `common` (the Pokémon Center, the eye themes, the victories, the fanfares) keep the DS sound.
+- **Sinnoh's battles sound in Sinnoh alone.** The shared themes of `common` are untouched: a region with a battle theme of its
+  own plays that, and one with none (Hisui, the hub, the Lumiose era, some of the later regions' roles) plays `common`'s, as
+  before. Wild legendaries keep the themes they had. `MusicTests.TestSinnohsOwnBattleThemesAreHeardInSinnohAlone` holds it.
+- **The sound is named by each song's header** (`sound modern`), not by Sinnoh's region file, since the folder's other songs
+  are written for the DS sound.
+- **The old songs of Twinleaf Town and Route 201** are kept by the tests alone (`PokemonPlatinumTests/Fixtures/songs`): the DS
+  sound's hashes were measured on them.

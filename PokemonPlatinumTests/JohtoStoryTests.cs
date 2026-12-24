@@ -368,7 +368,7 @@ public partial class JohtoStoryTests
     }
 
     [Fact]
-    public void JohtosRolesWithNoSongOfTheirOwnPlayJohtosAndSinnohsAreAsTheyWere()
+    public void JohtosRolesWithNoSongOfTheirOwnPlayJohtosAndSinnohsAreSinnohs()
     {
         Assert.Equal("johto/battle_wild", MusicDirector.Resolve(MusicRole.BattleWild, "Johto", MusicLibrary.Exists));
         Assert.Equal("johto/battle_rival", MusicDirector.Resolve(MusicRole.BattleRival, "Johto", MusicLibrary.Exists));
@@ -381,8 +381,8 @@ public partial class JohtoStoryTests
         Assert.Equal("johto/eye_fighter", MusicDirector.Resolve(MusicRole.EyeFighter, "Johto", MusicLibrary.Exists));
         Assert.Equal("johto/eye_fun", MusicDirector.Resolve(MusicRole.EyeFun, "Johto", MusicLibrary.Exists));
         Assert.Equal("common/eye_lady", MusicDirector.Resolve(MusicRole.EyeLady, "Sinnoh", MusicLibrary.Exists));
-        Assert.Equal("common/battle_galactic", MusicDirector.Resolve(MusicRole.BattleGalactic, "Sinnoh", MusicLibrary.Exists));
-        Assert.Equal("common/battle_wild", MusicDirector.Resolve(MusicRole.BattleWild, "Sinnoh", MusicLibrary.Exists));
+        Assert.Equal("sinnoh/battle_galactic", MusicDirector.Resolve(MusicRole.BattleGalactic, "Sinnoh", MusicLibrary.Exists));
+        Assert.Equal("sinnoh/battle_wild", MusicDirector.Resolve(MusicRole.BattleWild, "Sinnoh", MusicLibrary.Exists));
     }
 
     [Fact]

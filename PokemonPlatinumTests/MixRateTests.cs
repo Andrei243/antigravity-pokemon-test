@@ -34,7 +34,7 @@ public class MixRateTests
     /// <summary>A scene set going on <paramref name="mixer"/> and rendered in pieces, as the audio thread asks.</summary>
     private static float[] Scene(string name, AudioMixer mixer)
     {
-        var twinleaf = MusicLibrary.Get("sinnoh/twinleaf")!;
+        var twinleaf = Fixtures.DsSong("sinnoh/twinleaf");
         switch (name)
         {
             case "music":
@@ -203,7 +203,7 @@ public class MixRateTests
         // left is the last stage at another rate. Its 30 Hz high-pass loses 0.025 dB of everything above it at the DS's
         // rate and 0.017 dB at the mix's, a difference of 0.008 dB, which nulls to about −60 dB; anything that moved a
         // note or a sample would be far louder
-        var song = MusicLibrary.Get(id)!;
+        var song = id == "sinnoh/twinleaf" ? Fixtures.DsSong(id) : MusicLibrary.Get(id)!;
         var before = new AudioMixer(Synthesizer.DsRate);
         before.Play(song, night: false, immediate: true);
         var after = new AudioMixer();
