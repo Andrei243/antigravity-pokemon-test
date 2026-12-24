@@ -1,144 +1,60 @@
-# Mega Skeledirge (a Mega of our own, plan 06 · R20b) sculpted on the skeleton and clips of the game's own export of
-# the form (sculptkit.py):
+# Mega Skeledirge, grown from skeledirge.py through its own function: a great crown of fire on its skull in place of the two
+# side flames, its red gone maroon, its ribs in bone white down its back and a tail flame shaped as a guitar's head.
 #   blender --background --factory-startup --python sculpts/skeledirgemega.py -- <the export's Skeledirge-Mega.glb> <out.glb>
-# Grown from skeledirge.py through sibling: the base's own function builds the whole crocodile (its skull, jaws, teeth,
-# marks, legs, belly, eyes and the bird on its snout), and a Kit of this script's own changes the parts and paints it
-# was given just before the body is fused. What PokemonModels.Ours.Megas.cs's SkeledirgeMega says the Mega changes,
-# largest mass first:
-#   1. the bird of flame on its head grown into a great crown of fire: a wide orange brim on the skull's top, a yellow
-#      heart, ten tongues of flame round the brim leaning out, purple from the waist up and orange at the foot, three
-#      tall orange tongues in the middle (the middle one the tallest), and the bird's face at the crown's front (the
-#      base's two plumes off the sides of the head go, as the sculptor takes the old flames off the crown);
-#   2. its red darkened to maroon;
-#   3. the painted skull spread down its back as five ribs and a spine in bone white (the base's grey lattice and its
-#      black flank bands go, which the ribs take the place of);
-#   4. the wisp at its tail become a flame shaped like the head of a guitar: a lavender paddle with three white pegs on
-#      each edge, rising back and out from a white neck at the tail's end (the base's curled white tip goes).
-# No pictures of a Mega of our own exist: the export's own sheet is the design.
+# A Mega of our own: no picture of it exists but the game's own first sculptor's shape.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-import sculptkit
-from sculptkit import ell, tube, outward, srgb, inside, unit, args, sibling
+from sculptkit import ell, tube, hull, lathe, loop, unit, outward, srgb, args, sibling
 
-SK = sibling("skeledirge_first")
-F = SK.F
-MAROON = "#96282C"
-BONE = SK.BONE
-ORANGE, GLOW_ORANGE = SK.ORANGE, SK.GLOW_ORANGE
-GOLD, GLOW_GOLD = SK.GOLD, SK.GLOW_GOLD
-PURPLE, GLOW_PURPLE = "#A060E2", "#A060E2"
-LAVENDER, GLOW_LAVENDER = "#CEBAFA", "#CEBAFA"
-PEG = "#FFFFFF"
-
-BRIM = np.array([0.0, -0.235, 0.43])         # the crown's brim, on the skull's flat top
-TAIL_END = np.array([0.17, 0.53, 0.24])      # where the base's tail ends and its curled tip began
-TAIL_UP = sculptkit.unit(0.45, 0.55, 0.7)    # the guitar's neck: back, out to +X and up
+m = sibling("skeledirge"); V_ = m.Low(None, m.q, 250, 378, slope=-0.68); at, E, N, Q = V_.at, V_.E, V_.N, m.q; UP = np.array([0, 0, 1.0])
 
 
-def along(c, d, across, r, deform=None, sub=3):
-    """An ellipsoid laid along d: r is (half width across, half thickness, half length along d)."""
-    d = unit(*d)
-    a = np.array(across, float); a = a - d * (a @ d); a /= np.linalg.norm(a)
-    n = np.cross(d, a)
-    V, F_ = ell((0, 0, 0), r, deform=deform, sub=sub)
-    return outward((V @ np.stack([a, n, d]) + np.array(c, float), F_))
+def T(L, R, sg=24): return tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9)
 
 
-def tongue(root, tip, w, sub=3):
-    """A tongue of flame from its round foot at root to its point at tip."""
-    root, tip = np.array(root, float), np.array(tip, float)
-    d = tip - root
-    ln = np.linalg.norm(d)
-    return along((root + tip) / 2, d, np.cross(d, (0, -1.0, 0.0)) + np.array([1e-3, 0, 0]),
-                 (w, w * 0.8, ln / 2), deform=SK.teardrop, sub=sub)
+def grown(fn, own, skip=(), recolour={}):
+    """The base sculpted by its own function, without the parts whose names begin as skip says, own(b)'s laid on it last."""
+    Bird, Kit = m.lx.Beast if hasattr(m, "lx") else m.g.Bird, m.Kit; add, build, kadd = Bird.add, Bird.build, Kit.add; Bird.add = lambda s, n, *a, **kw: None if n.startswith(tuple(skip)) and not getattr(s, "own", 0) else add(s, n, *a, **kw)
+    Kit.add = lambda s, n, sh, c, *a, **kw: kadd(s, n, sh, recolour.get(c, c) if isinstance(c, str) else c, *a, **kw)
+
+    def last(s, *a, **kw):
+        if kw.get("name") and not kw["name"].startswith("eyes") and not any(p["fuse"] for p in s.k.parts): return None
+        if not kw.get("name") and not getattr(s, "own", 0): s.own = 1; own(s)
+        return build(s, *a, **kw)
+    Bird.build = last; getattr(m, fn)(*args())
 
 
-def crown(k):
-    """The crown of fire on the skull."""
-    k.add("brim", outward(ell(BRIM, (0.215, 0.155, 0.026), sub=4)), ORANGE, "head", fuse=False, glow=GLOW_ORANGE)
-    k.add("crownheart", outward(ell(BRIM + np.array([0, 0.0, 0.04]), (0.125, 0.092, 0.05), sub=3)), GOLD, "head",
-          fuse=False, glow=GLOW_GOLD)
-    purple, orange = [], []
+def piece(b, n, s, bone, c, sf="skin", glow=None): b.add(n, outward(s), c, bone, fuse=False, **(dict(glow=glow) if glow else dict(surface=sf)))
+
+
+def kite(a, z, w, F, th, wide=0.42):
+    """A leaf or a blade from a to z, w its half breadth, F the way its face looks, th half its thickness."""
+    a, z = np.array(a, float), np.array(z, float); d = z - a; s = unit(*np.cross(F, d)); F = unit(*np.cross(d, s)); c = a + d * wide
+    return hull([a + s * w * 0.3, a - s * w * 0.3, c + s * w, c - s * w, a + d * 0.72 + s * w * 0.72, a + d * 0.72 - s * w * 0.72, c + F * th, c - F * th, a + F * th * 0.6, a - F * th * 0.6, z], merge=4)
+
+
+FIRE, FIRELT, FIREDK, VIOLET, VIOLETDK, LAV, BONE = "#FA8420", "#FFD23C", "#E2501C", "#A238E0", "#6E22A4", "#C9A6F2", "#F4F2F0"
+
+
+def own(b):
+    c = np.array(at(170, 168, 2)); ring = lambda t, r: (E * math.cos(t) + N * math.sin(t)) * r * Q
+    piece(b, "brim", loop([c + ring(t, 38) for t in np.linspace(0, 2 * math.pi, 31)[:-1]], 10 * Q, seg=12, per=1), "head", FIRE, glow=FIRE); piece(b, "coal", ell(c + UP * 4 * Q, (34 * Q, 34 * Q, 20 * Q), sub=4), "head", FIRELT, glow=FIRELT)
     for i in range(10):
-        a = i * 2 * math.pi / 10 + math.pi / 10
-        out = np.array([math.sin(a), -math.cos(a), 0.0])
-        root = BRIM + np.array([out[0] * 0.145, out[1] * 0.105, 0.012])
-        tip = root + np.array([out[0] * 0.07, out[1] * 0.05, 0.17 + 0.05 * (i % 2)])
-        purple.append(tongue(root + (tip - root) * 0.05, tip, 0.036))
-        orange.append(tongue(root - np.array([0, 0, 0.01]), root + (tip - root) * 0.48, 0.04))
-    k.add("crownflames", F.join(*purple), PURPLE, "head", fuse=False, glow=GLOW_PURPLE)
-    k.add("crownfeet", F.join(*orange), ORANGE, "head", fuse=False, glow=GLOW_ORANGE)
-    middle = []
-    for x, h in ((-0.05, 0.2), (0.05, 0.2), (0.0, 0.27)):
-        root = BRIM + np.array([x, 0.02, 0.04])
-        middle.append(tongue(root, root + np.array([x * 0.5, 0.04, h]), 0.045))
-    k.add("crownmiddle", F.join(*middle), ORANGE, "head", fuse=False, glow=GLOW_ORANGE)
-    cores = []
-    for x, h in ((-0.05, 0.12), (0.05, 0.12), (0.0, 0.17)):
-        root = BRIM + np.array([x, 0.0, 0.05])
-        cores.append(tongue(root + np.array([0, -0.018, 0]), root + np.array([x * 0.4, 0.01, h]), 0.026))
-    k.add("crowncore", F.join(*cores), GOLD, "head", fuse=False, glow=GLOW_GOLD)
-    # the bird's face at the crown's front: a ball with its dark ringed eye, a beak and two wings of flame
-    at = BRIM + np.array([0.0, -0.12, 0.075])
-    SK.bird(k, at, 1.45)
-    k.add("crownbeak", tongue(at + np.array([0, -0.03, -0.015]), at + np.array([0, -0.075, -0.045]), 0.016), GOLD,
-          "head", fuse=False, glow=GLOW_GOLD)
-    for s in (1, -1):
-        root = at + np.array([0.03 * s, 0.0, 0.01])
-        k.add(f"crownwing{'R' if s > 0 else 'L'}", tongue(root, root + np.array([0.085 * s, 0.01, 0.05]), 0.022),
-              ORANGE, "head", fuse=False, glow=GLOW_ORANGE)
+        t = 2 * math.pi * i / 10 + 0.2; h = (74, 56)[i % 2]; p = c + ring(t, 37); piece(b, f"tongue{i}", tube([p, p + ring(t, 10) + UP * h * 0.36 * Q, p + ring(t, 13) + UP * h * 0.7 * Q, p + ring(t, 24) + UP * h * Q], [13 * Q, 14 * Q, 9 * Q, 0.8 * Q], seg=16, per=7), "head", VIOLET, glow=VIOLET); piece(b, f"tonguef{i}", tube([p + ring(t, 3) - UP * 2 * Q, p + ring(t, 15) + UP * h * 0.26 * Q, p + ring(t, 17) + UP * h * 0.52 * Q], [13 * Q, 11 * Q, 0.8 * Q], seg=14, per=7), "head", FIRE, glow=FIRE)
+    for i, (x, h, r) in enumerate(((0, 118, 19), (-19, 92, 15), (19, 88, 15))): p = c + E * x * Q; piece(b, f"spire{i}", tube([p, p + UP * h * 0.35 * Q + E * 4 * Q, p + UP * h * 0.7 * Q - E * 3 * Q, p + UP * h * Q + E * 5 * Q], [r * Q, r * 1.1 * Q, r * 0.6 * Q, 0.8 * Q], seg=18, per=8), "head", (FIRE, FIREDK, FIREDK)[i], glow=(FIRE, FIREDK, FIREDK)[i]); piece(b, f"spirec{i}", tube([p + N * 11 * Q, p + N * 13 * Q + UP * h * 0.3 * Q, p + N * 6 * Q + UP * h * 0.56 * Q], [r * 0.6 * Q, r * 0.7 * Q, 0.8 * Q], seg=14, per=7), "head", FIRELT, glow=FIRELT)
+    p = np.array(at(461, 190, -16)); u = unit(*(UP * 0.92 + E * 0.36)); s = unit(*np.cross(N, u)); w = lambda h, k, t: p + (u * h + s * k) * Q + N * t * Q
+    piece(b, "paddle", hull([w(h, k * e, t) for h, k, t in ((-6, 6, 6), (22, 13, 7), (30, 23, 6), (58, 24, 6), (86, 19, 6), (100, 9, 5), (108, 0, 4)) for e in (1, -1) for t in (t, -t)], merge=3), "tail", LAV, glow=LAV); piece(b, "paddlein", hull([w(h, k * e, t) for h, k in ((26, 9), (36, 14), (60, 15), (82, 11), (94, 0)) for e in (1, -1) for t in (8, -8)], merge=3), "tail", VIOLET, glow=VIOLET)
+    for i, h in enumerate((38, 58, 78)):
+        for e in (1, -1): piece(b, f"peg{i}{e}", tube([w(h, 18 * e, 0), w(h, 33 * e, 0), w(h, 38 * e, 0)], [4 * Q, 4 * Q, 7 * Q], seg=12, per=4), "tail", BONE, "shell")
+    X = lambda P: V_.pic(P)[0]; Y = lambda P: V_.pic(P)[1]; ss = m.smoothstep if hasattr(m, "smoothstep") else sibling("latias").smoothstep
+    for x in (236, 272, 308, 344, 380): b.paint(lambda P, x=x: ss(1.5, -1.5, np.abs(X(P) - x - 0.16 * (Y(P) - 250)) - np.interp(Y(P), [230, 300, 318], [8, 6, 0])) * (Y(P) < 320), BONE, on=["trunk"])
 
 
-def guitar(k):
-    """The tail's flame shaped like a guitar's head: a white neck, a lavender paddle, three pegs on each edge."""
-    d = TAIL_UP
-    side = np.cross(d, (0, 0, 1.0)); side /= np.linalg.norm(side)
-    neck_end = TAIL_END + d * 0.075
-    k.add("tailneck", tube([TAIL_END, TAIL_END + d * 0.04, neck_end], [0.036, 0.03, 0.026]), BONE, "tail")
-    mid = neck_end + d * 0.1
-    k.add("paddle", along(mid, d, side, (0.046, 0.02, 0.115)), LAVENDER, "tail", fuse=False, glow=GLOW_LAVENDER)
-    pegs = []
-    for t in (0.05, 0.1, 0.15):
-        for s in (1, -1):
-            w = 0.046 * math.sqrt(max(0.0, 1 - ((t - 0.1) / 0.115) ** 2))
-            pegs.append(outward(ell(neck_end + d * t + side * s * (w + 0.008), (0.014, 0.014, 0.014), sub=2)))
-    k.add("pegs", F.join(*pegs), PEG, "tail", fuse=False, glow="#FFFFFF")
-
-
-class MegaKit(sculptkit.Kit):
-    """The base's Kit, changed into the Mega's just before the body is fused (the base's own build call)."""
-
-    def build(self, *a, **kw):
-        if not getattr(self, "_mega", False) and kw.get("name") is None:
-            self._mega = True
-            red, maroon = srgb(SK.RED), srgb(MAROON)
-            for p in self.parts:
-                if np.allclose(p["color"], red):
-                    p["color"] = maroon
-            self.parts = [p for p in self.parts if p["name"] != "tailtip"]
-            self.paints = [(m, maroon if np.allclose(c, red) else c, on) for m, c, on in self.paints
-                           if m.__name__ not in ("lattice", "lattice_lines", "flank")]
-            body = ["torso", "chest", "rump", "neck"]
-
-            def ribs(P):
-                x, y, z = P[:, 0], P[:, 1], P[:, 2]
-                near = np.min(np.abs(y[:, None] - (0.075 - 0.075 * np.arange(-2, 3))[None]), axis=1)
-                return (inside(near - 0.017, 0.003) * inside(0.17 - z, 0.004) * inside(np.abs(x) - 0.2, 0.004))
-            self.paint(ribs, BONE, on=body)
-
-            def spine(P):
-                x, y, z = P[:, 0], P[:, 1], P[:, 2]
-                return inside(np.abs(x) - 0.024, 0.003) * inside(0.2 - z, 0.004) * inside(np.abs(y - 0.07) - 0.24, 0.004)
-            self.paint(spine, BONE, on=body)
-            crown(self)
-            guitar(self)
-        return super().build(*a, **kw)
-
-
-SK.Kit = MegaKit
-SK.plume = lambda *a, **kw: None             # the plumes off the head's sides go: the crown takes their fire
+def bird_only(b, V, fire=m.add_fire):
+    """The bird on its snout, without the two flames at the sides of its head."""
+    sail = V.sail; V.sail = lambda *a, **kw: None; fire(b, V); V.sail = sail
 
 
 if __name__ == "__main__":
-    SK.skeledirge(*args())
+    m.RED, m.REDDK, m.REDLT = "#94283A", "#5E1626", "#BC4A5A"; m.add_fire = bird_only; grown("skeledirge", own)
