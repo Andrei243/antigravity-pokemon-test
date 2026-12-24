@@ -1,229 +1,84 @@
-# Miraidon sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Miraidon (No. 1008) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/miraidon.py -- <the export's Miraidon.glb> <out.glb>
-#
-# From the references (the Ultimate Mode, as the game's own sculptor stands it): a violet machine of a dragon, rearing.
-# Its largest mass is a great rounded trunk of pale lilac swirled with white, a yellow band down its front from the
-# throat; under it a dark violet abdomen between two great round pods at the hips (its wheels,
-# folded), short dark legs ringed silver below them on white-clawed feet. Thick dark violet arms with silver elbows are
-# held forward and down to hands of great white claws. A long neck rises from the trunk's top and bends forward to a
-# helmeted head: a glossy black dome with a lilac stripe running back to a point, the face under it a white visor with
-# small green eyes. Two bolts of lightning, pale blue round a yellow core, rise and sweep back from the helmet. Two dark
-# feelers curl from the back of the neck's root, a dark blade stands off each shoulder blade, and a long tail, yellow on
-# top and lilac under, banded silver, curls out back and to the side to a lightning fin.
-# Bones: body (0, 0, 0.5); arms (+-0.1, -0.04, 0.66); neck (0, -0.04, 0.68); head (0, -0.08, 1.14);
-# ears (+-0.03, -0.12, 1.21); tail (0, 0.1, 0.46); legs (+-0.1, 0.04, 0.42).
+# From its two pictures: a dragon that is a machine, afloat in its Ultimate Mode. A lit throat like a sail with white
+# lightning across it and a yellow edge, a slender violet neck behind; a pale mask of a face under a black visor and
+# antlers that are bolts; thighs like two engines, thin jointed arms with folding claws, and a cable of a tail that
+# ends in a spark. In the picture's pixels (512) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, lathe, ring_band, srgb, inside, unit, polygon, eye_look, args
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-VIOLET = "#4636B0"
-DARK = "#2A2078"
-LILAC = "#B6B6F2"
-SWIRL = "#F0F2FF"
-BLUE = "#8CB4F6"
-YELLOW = "#F6EC7A"
-SILVER = "#C6C6D6"
-HELM = "#1C1830"
-VISOR = "#E8E8F2"
-CLAW = "#F4F4FA"
-BOLT = "#A8D6FA"
-BOLTCORE = "#FAF08A"
-GREEN = "#3EB888"
-INK = "#121020"
-
-HC = np.array([0.0, -0.185, 1.22])       # the helmet's middle
-HR = np.array([0.108, 0.165, 0.096])
-TORSO_C, TORSO_R = np.array([0.0, -0.01, 0.67]), np.array([0.19, 0.17, 0.215])
+L_ = sibling("latias"); U, C, D, g = L_.U, L_.C, L_.D, L_.g; squash = sibling("hydreigon").squash; blade = sibling("eternatus").blade
+VIOLET, VIOLETLT, VIOLETDK, LILAC, LILACDK, YELLOW, SKY, GLOW, STEEL, STEELDK, BLACK, BLACKLT, INK = "#46369A", "#6A58C4", "#2C2168", "#9C90DC", "#7266B8", "#F2E468", "#6CC4EC", "#F4FCFF", "#D2D0DC", "#9A98AC", "#26243A", "#444260", "#15131F"
+B = L_.Short(262, 508, 0.0021, 0.92); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def on_ell(c, r, d):
-    d = unit(*d)
-    t = 1.0 / math.sqrt(((d / np.array(r)) ** 2).sum())
-    return np.array(c, float) + d * t
+def bolt(b, name, L, W, d, bone, cols):
+    """Lightning: a flat crooked blade along L, a colour a stretch."""
+    P = [np.array(at(x, y, e)) for (x, y), e in zip(L, d if hasattr(d, "__len__") else [d] * len(L))]
+    for i in range(len(P) - 1):
+        a, c = P[i], P[i + 1]; dr = unit(*(c - a)); s = unit(*np.cross(dr, N)); w0, w1 = W[i] * Q, W[i + 1] * Q; e = dr * w0 * 0.35
+        for r, (g_, h, cc) in enumerate(((1.0, 0.0055, cols[i]), (1.45, 0.003, SKY))):
+            b.add(f"{name}{i}{r}", hull([a - e + s * w0 * g_ * u + N * h * v for u in (1, -1) for v in (1, -1)] + [c + dr * w1 * 0.3 + s * max(w1, 0.0006) * g_ * u + N * h * v for u in (1, -1) for v in (1, -1)], merge=1), cc, bone, fuse=False, surface="plastic")
 
 
-def kite(base, d, length, width, thick, up=(0, 0, 1), sink=0.015):
-    """A solid point: a kite in section, wide across up, thick across the other way (a claw, a blade)."""
-    base, d = np.array(base, float), unit(*d)
-    up = np.array(up, float); up = up - d * (up @ d); up /= np.linalg.norm(up)
-    side = np.cross(d, up)
-    b = base - d * sink
-    m = base + d * length * 0.45
-    return hull([b + up * width / 2, b - up * width / 2, b + side * thick / 2, b - side * thick / 2,
-                 m + up * width * 0.34, m - up * width * 0.34, m + side * thick * 0.34, m - side * thick * 0.34,
-                 base + d * length])
-
-
-BOLT_OUT = [(0.0, -0.034), (0.12, -0.054), (0.11, -0.016), (0.27, -0.04), (0.135, 0.04), (0.145, 0.006),
-            (0.0, 0.034)]
-
-
-def bolt(k, name, root, ex, n, bone, scale=1.0, mirror=False):
-    """A bolt of lightning: a pale blue plate with a thicker yellow core showing through both its faces."""
-    ex = unit(*ex); n = unit(*n)
-    ez = np.cross(n, ex)
-    out = [(a * scale, b * scale) for a, b in BOLT_OUT]
-    core = [(0.02 * scale + a * 0.8, b * 0.5) for a, b in out]
-    k.add(name, slab(out, root, ex, ez, 0.026 * scale), BOLT, bone, fuse=False, mirror=mirror, surface="metal")
-    k.add(name + "core", slab(core, root, ex, ez, 0.036 * scale), BOLTCORE, bone, fuse=False, mirror=mirror,
-          glow=BOLTCORE, surface="metal")
-
-
-# --- the trunk --------------------------------------------------------------------------------------------------------
-def trunk(k):
-    k.add("torso", ell(TORSO_C, TORSO_R, rot=(-14, 0, 0)), LILAC, "body")
-    k.add("abdomen", ell((0, 0.025, 0.44), (0.125, 0.115, 0.11)), DARK, "body")
-    k.add("neckroot", ell((0, -0.05, 0.84), (0.085, 0.08, 0.07)), VIOLET, "neck")
-    # the yellow band down the front from the throat
-    def band(P):
-        w = 0.042 + 0.02 * np.clip((0.82 - P[:, 2]) / 0.3, 0, 1)
-        return inside(np.abs(P[:, 0]) - w, 0.003) * inside(P[:, 1] + 0.06, 0.004) * inside(P[:, 2] - 0.9, 0.004) \
-            * inside(0.5 - P[:, 2], 0.004)
-    k.paint(band, YELLOW, on=["torso", "neckroot"])
-    # white swirls with blue beside them over the sides and back
-    def swirl(P, z0, slope, w):
-        return inside(np.abs(P[:, 2] - (z0 + slope * P[:, 1] + 0.9 * P[:, 0] ** 2)) - w, 0.003) \
-            * inside(0.065 - np.abs(P[:, 0]) - (P[:, 1] > -0.03) * 0.2, 0.004)
-    for z0, slope in ((0.585, -0.75), (0.745, -0.6)):
-        k.paint(lambda P, z0=z0, slope=slope: swirl(P, z0 - 0.038, slope, 0.016), BLUE, on=["torso"])
-        k.paint(lambda P, z0=z0, slope=slope: swirl(P, z0, slope, 0.022), SWIRL, on=["torso"])
-    # dark feelers curling from the back of the neck's root, a dark blade off each shoulder blade
-    k.add("feeler", tube([(0.05, 0.07, 0.86), (0.12, 0.15, 0.86), (0.19, 0.19, 0.8), (0.21, 0.16, 0.72),
-                          (0.18, 0.11, 0.69)], [0.03, 0.028, 0.026, 0.025, 0.024]), VIOLET, "neck", mirror=True)
-    k.add("backblade", kite((0.08, 0.12, 0.66), (0.45, 0.75, 0.5), 0.17, 0.06, 0.034, up=(0, -0.5, 1)), HELM, "body",
-          fuse=False, mirror=True, surface="metal")
-
-
-def pods(k):
-    """The wheels folded at the hips: great round dark pods, a silver hub on the outer face, short legs below."""
-    for s, sd in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        bone = f"leg{sd}"
-        k.add(f"pod{sd}", ell(np.array((0.16, 0.01, 0.33)) * m, (0.115, 0.135, 0.135)), VIOLET, bone)
-        k.add(f"hub{sd}", lathe(np.array((0.268, 0.01, 0.33)) * m, (s, 0, 0),
-                                [(0, -0.01), (0.04, -0.01), (0.048, 0.004), (0.035, 0.016), (0, 0.016)], seg=36),
-              SILVER, bone, fuse=False, surface="metal")
-        k.add(f"shin{sd}", tube(np.array([(0.16, 0.07, 0.22), (0.17, 0.06, 0.13), (0.17, 0.04, 0.07)]) * m,
-                                [0.045, 0.04, 0.038]), DARK, bone)
-        for z in (0.17, 0.1):
-            k.add(f"ring{sd}{z}", ring_band(np.array((0.168, 0.058 - (0.17 - z) * 0.2, z)) * m, (0, -0.15, 1),
-                                            0.042, 0.022, thick=0.01), SILVER, bone, fuse=False, surface="metal")
-        k.add(f"foot{sd}", ell(np.array((0.17, -0.02, 0.034)) * m, (0.055, 0.085, 0.034)), SILVER, bone)
-        for j, dx in enumerate((-0.03, 0.0, 0.03)):
-            k.add(f"toe{sd}{j}", kite(np.array((0.17 + dx, -0.09, 0.03)) * m, np.array((dx * 3, -1, -0.3)) * m, 0.05,
-                                      0.03, 0.022), CLAW, bone, fuse=False, surface="metal")
-
-
-def arms(k):
-    for s, sd in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        bone = f"arm{sd}"
-        k.add(f"shoulder{sd}", ell(np.array((0.175, -0.03, 0.72)) * m, (0.075, 0.075, 0.072)), VIOLET, bone)
-        k.add(f"upper{sd}", tube(np.array([(0.185, -0.03, 0.71), (0.24, -0.08, 0.62)]) * m, [0.052, 0.046]), VIOLET, bone)
-        k.add(f"elbow{sd}", ell(np.array((0.24, -0.085, 0.615)) * m, (0.044, 0.044, 0.044)), SILVER, bone,
-              fuse=False, surface="metal")
-        k.add(f"fore{sd}", tube(np.array([(0.235, -0.09, 0.61), (0.2, -0.19, 0.56), (0.162, -0.27, 0.535)]) * m,
-                                [0.046, 0.046, 0.05]), DARK, bone)
-        # great white claws, the two outer long and curved, a short inner one
-        for j, (dx, dz, L) in enumerate(((0.03, 0.01, 0.1), (-0.005, 0.02, 0.11), (-0.035, -0.01, 0.07))):
-            base = np.array((0.162 + dx, -0.305, 0.535 + dz))
-            d = unit(dx * 2, -1, -0.45)
-            k.add(f"claw{sd}{j}", hull([base + (0, 0, 0.018), base - (0, 0, 0.018), base + (0.016, 0, 0), base - (0.016, 0, 0),
-                                        base + d * L * 0.55 + (0, 0, 0.012), base + d * L * 0.55 - (0, 0, 0.004),
-                                        base + d * L + (0, 0.02, -0.03)] * m), CLAW, bone, fuse=False, surface="metal")
-
-
-NECK = np.array([(0, -0.06, 0.84), (0, -0.01, 0.96), (0, -0.06, 1.07), (0, -0.11, 1.14)])
-
-
-def neck(k):
-    k.add("neck", tube(NECK, [0.085, 0.074, 0.066, 0.062]), VIOLET, "neck")
-    k.paint(lambda P: inside(np.abs(P[:, 0]) - 0.022, 0.003) * inside(P[:, 1] - np.interp(P[:, 2], NECK[:, 2], NECK[:, 1])
-                                                                     + 0.035, 0.004) * inside(P[:, 2] - 1.1, 0.004),
-            YELLOW, on=["neck"])
-
-
-TAIL = np.array([(0, 0.1, 0.44), (0, 0.23, 0.32), (0.05, 0.35, 0.2), (0.13, 0.45, 0.13), (0.23, 0.52, 0.12),
-                 (0.31, 0.55, 0.16)])
-TAIL_R = [0.075, 0.062, 0.05, 0.04, 0.032, 0.025]
-
-
-def tail(k):
-    k.add("tail", tube(TAIL, TAIL_R), LILAC, "tail")
-    dense = np.vstack([TAIL[i] + (TAIL[i + 1] - TAIL[i]) * t for i in range(len(TAIL) - 1) for t in np.linspace(0, 1, 20)])
-    seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(dense, axis=0), axis=1))]
-    def nearest(P):
-        return np.argmin(((P[:, None, :] - dense[None]) ** 2).sum(2), axis=1)
-    def top(P):
-        i = nearest(P)
-        return inside(dense[i, 2] - P[:, 2] + 0.004, 0.004)
-    k.paint(top, YELLOW, on=["tail"])
-    def bands(P):
-        i = nearest(P)
-        t = seg[i]
-        return ((t > 0.18) & ((t / 0.075) % 1 < 0.28)).astype(float)
-    k.paint(bands, SILVER, on=["tail"])
-    # the lightning fin at its end
-    bolt(k, "tailfin", TAIL[-1] + (-0.01, -0.005, 0.0), (0.7, 0.35, 0.4), (-0.2, 0.75, -0.6), "tail", scale=0.85)
-
-
-# --- the head ---------------------------------------------------------------------------------------------------------
-def head(k):
-    k.add("helmet", ell(HC, HR, rot=(-12, 0, 0)), VISOR, "head")
-    k.add("chin", ell(HC + (0, -0.025, -0.068), (0.074, 0.11, 0.05), rot=(-10, 0, 0)), VISOR, "head")
-    k.add("helmback", kite(HC + (0, 0.11, 0.05), (0, 1, 0.45), 0.12, 0.085, 0.06, up=(1, 0, 0), sink=0.04), HELM, "head",
-          fuse=False, surface="metal")
-    def dome(P):
-        q = P - HC
-        return inside(-q[:, 2] + 0.012 + 0.22 * (-q[:, 1]), 0.003)
-    k.paint(dome, HELM, on=["helmet"])
-    def stripe(P):
-        q = P - HC
-        return inside(np.abs(q[:, 0]) - 0.016, 0.003) * inside(-q[:, 2] + 0.04 + 0.22 * (-q[:, 1]), 0.003)
-    k.paint(stripe, LILAC, on=["helmet"])
-    # the back of the head under the dome violet, running into the neck
-    k.paint(lambda P: inside(-(P[:, 1] - HC[1]) + 0.03, 0.006) * inside((P[:, 2] - HC[2]) - 0.012 - 0.22 * (HC[1] - P[:, 1]),
-                                                                        0.003), VIOLET, on=["helmet", "chin"])
-    # the bolts of lightning rising and sweeping back from the helmet's sides
-    bolt(k, "antenna", np.array((0.075, -0.14, 1.29)), (0.45, 0.6, 0.6), (0.3, -0.9, 0.3), "ear{s}", scale=1.2, mirror=True)
-
-
-EYE_OUT = polygon([(-1, -0.4), (-0.4, -0.85), (0.6, -0.75), (1.05, -0.05), (0.7, 0.6), (-0.1, 0.7), (-0.8, 0.35)])
-CGN, CK, CW, LID = srgb(GREEN), srgb(INK), srgb("#FFFFFF"), srgb(VISOR)
-
-
-def eye_open(u, v):
-    c = np.tile(CGN, (len(u), 1))
-    c[(u / 1.0) ** 2 + (v / 0.68) ** 2 > 0.7] = CK
-    c[((u + 0.05) / 0.28) ** 2 + ((v + 0.05) / 0.42) ** 2 < 1] = CK
-    c[(u - 0.3) ** 2 + (v - 0.25) ** 2 < 0.03] = CW
-    return c
-
-
-DE = unit(0.62, -0.72, -0.12)
-
-
-def eyes(k, state):
-    E = on_ell(HC, HR, DE) + np.array([0, -0.01, 0.0])
-    look = eye_look(state, eye_open, LID, CK, line=0.2)
-    m = np.array([-1, 1, 1.0])
-    k.decal(E, DE, (0.04, 0.03), look, eps=0.002, rings=20, segs=56, outline=EYE_OUT)
-    k.decal(E * m, DE * m, (0.04, 0.03), lambda u, v: look(-u, v), eps=0.002, rings=20, segs=56,
-            outline=lambda th: EYE_OUT(math.pi - th))
-
-
-def miraidon(src, out_path):
-    k = Kit(src, coat="metal")
-    trunk(k)
-    pods(k)
-    arms(k)
-    neck(k)
-    tail(k)
-    head(k)
-    k.build(voxel=0.0075, smooth=4, band=0.006)
-    k.eye_states(lambda state: eyes(k, state))
-    k.export(out_path)
+def miraidon(src, out):
+    k = Kit(src, coat="plastic"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=VIOLET: b.add(n, s, c, bone)
+    # the neck behind, the lit throat before it, the violet keel
+    A("neck", tube([at(286, 142, 0.0), at(306, 158, -0.006), at(310, 188, -0.014), at(298, 222, -0.018), at(282, 262, -0.012), at(268, 292, 0.0)], [17 * Q, 17 * Q, 19 * Q, 24 * Q, 28 * Q, 26 * Q], seg=26, per=9), "neck"); A("throat", tube([at(276, 176, 0.012), at(254, 196, 0.02), at(244, 234, 0.024), at(250, 272, 0.018), at(262, 300, 0.008)], [18 * Q, 34 * Q, 40 * Q, 31 * Q, 13 * Q], seg=34, per=10), c=LILAC); A("keel", tube([at(250, 280, 0.0), at(268, 306, -0.006), at(284, 322, -0.01)], [30 * Q, 26 * Q, 21 * Q], seg=26, per=8)); A("waist", tube([at(276, 314, -0.004), at(288, 338, -0.004), at(296, 352, -0.01)], [21 * Q, 24 * Q, 25 * Q], seg=24, per=7), c=STEEL)
+    # the thighs: engines, their pipes and their folded feet
+    for t, bn, c, r, ax, d in (("L", "legL", (242, 352), 41, (0.35, -1), 0.055), ("R", "legR", (350, 364), 45, (-0.25, -1), 0.035)):
+        a = unit(*(E * ax[0] + UP * ax[1])); m = np.array(at(*c, d)); A("thigh" + t, tube([m - a * 20 * Q, m, m + a * 24 * Q], [r * 0.86 * Q, r * Q, r * 0.72 * Q], seg=32, per=9), bn)
+        f = m + a * (r * 0.98) * Q; blade(b, "foot" + t, f - E * 14 * Q + N * 0.01, f + E * 26 * Q + N * 0.03 - UP * 2 * Q, 9 * Q, 10 * Q, UP, bn, STEEL, mid=0.4, blunt=0.3); blade(b, "footb" + t, f - E * 6 * Q - N * 0.01, f + E * 18 * Q - N * 0.02 - UP * 6 * Q, 8 * Q, 9 * Q, UP, bn, STEELDK, mid=0.4, blunt=0.3); b.add("hub" + t, lathe(m + E * (r * 0.62 if t == "R" else -r * 0.62) * Q + N * 0.02, unit(*(E * (1 if t == "R" else -1) + N * 0.6)), [(0, r * 0.52 * Q), (r * 0.34 * Q, r * 0.48 * Q), (r * 0.4 * Q, r * 0.3 * Q), (0, r * 0.2 * Q)], seg=28), VIOLETLT, bn, fuse=False, surface="metal")
+    bolt(b, "stripe", [(384, 334), (376, 356), (392, 378)], [3.5, 3.5, 2.5], 0.125, "legR", [GLOW, GLOW])
+    # the fins at its back
+    blade(b, "fin", at(326, 314, -0.03), at(358, 268, -0.045), 13 * Q, 8 * Q, E, "body", BLACK, mid=0.45); blade(b, "fin2", at(318, 308, -0.05), at(340, 262, -0.075), 12 * Q, 7 * Q, E, "body", BLACKLT, mid=0.45)
+    for s, d in ((1, 0.03), (-1, -0.055)):
+        P = [at(268, 292, d * 0.6), at(284, 262, d), at(306, 240, d), at(330, 238, d), at(340, 256, d), at(366, 270, d)]; b.add(f"scarf{s}", outward(squash(tube(P, [w * Q for w in (12, 15, 14, 11, 7, 1.5)], seg=16, per=9), P, 0.6)), VIOLET if s > 0 else VIOLETDK, "body", fuse=False, surface="plastic")
+        blade(b, f"wing{s}", at(278, 282, d * 1.2), at(312, 246, d * 1.35), 9 * Q, 5 * Q, UP, "body", SKY, mid=0.5)
+    # the arms: a lit upper joint, a violet sleeve, claws that fold
+    for t, bn, S, d in (("L", "armL", [(244, 284), (222, 298), (206, 316), (176, 320), (138, 314)], (0.05, 0.07, 0.08, 0.085, 0.085)), ("R", "armR", [(292, 280), (306, 296), (324, 322), (342, 336), (352, 338)], (0.075, 0.1, 0.12, 0.14, 0.15))):
+        A("upper" + t, tube([at(*p, e) for p, e in zip(S[:3], d)], [11 * Q, 13 * Q, 12 * Q], seg=18, per=8), bn, LILAC); A("sleeve" + t, tube([at(*p, e) for p, e in zip(S[2:], d[2:])], [13 * Q, 17 * Q, 15 * Q], seg=22, per=8), bn)
+    for i, (p, q, d, c, w) in enumerate((((144, 302), (94, 286), 0.09, STEEL, 9), ((144, 312), (98, 298), 0.105, STEEL, 9), ((142, 320), (106, 314), 0.098, STEEL, 8), ((140, 308), (112, 296), 0.115, BLACK, 5), ((140, 312), (118, 306), 0.07, STEELDK, 9))):
+        blade(b, f"clawL{i}", at(*p, d), at(*q, d + 0.004), w * Q, w * 0.8 * Q, UP, "armL", c, mid=0.4)
+    for i, (p, q, d, c, w) in enumerate((((346, 350), (356, 316), 0.165, STEEL, 9), ((358, 352), (372, 312), 0.17, STEEL, 9), ((370, 350), (384, 312), 0.16, STEEL, 9), ((344, 342), (340, 352), 0.175, STEEL, 10), ((352, 340), (366, 338), 0.182, BLACK, 6))):
+        blade(b, f"clawR{i}", at(*p, d), at(*q, d + 0.006), w * Q, w * 0.85 * Q, E, "armR", c, mid=0.4, blunt=0.35 if i < 3 else 0.0)
+    # the head: a pale mask, the black visor over it, a disc at its ear
+    A("mask", ell(at(290, 136, 0.006), (29 * Q, 25 * Q, 24 * Q), sub=5), "head", STEEL); A("snout", tube([at(280, 144, 0.008), at(266, 151, 0.012), at(256, 154, 0.014)], [20 * Q, 14 * Q, 9 * Q], seg=22, per=8), "head", STEEL)
+    P = [at(256, 138, 0.012), at(264, 114, 0.01), at(278, 86, 0.006), at(296, 60, 0.0), at(308, 52, -0.002)]; b.add("visor", outward(squash(tube(P, [w * Q for w in (6, 17, 21, 17, 8)], seg=24, per=9), P, 1.1)), BLACK, "head", fuse=False, surface="shell"); P = [at(270, 112, 0.044), at(284, 84, 0.044), at(298, 62, 0.034)]; b.add("shine", outward(squash(tube(P, [w * Q for w in (1, 4.5, 1)], seg=12, per=8), P, 0.5)), BLACKLT, "head", fuse=False, surface="shell")
+    for s in (1, -1):
+        b.add(f"ear{s}", lathe(at(314, 134, 0.006 + s * 0.026), N * s, [(0, -0.01), (12 * Q, -0.01), (12 * Q, 0.008), (8 * Q, 0.014), (0, 0.014)], seg=24), VIOLETLT, "head", fuse=False, surface="metal")
+    BC = [YELLOW, YELLOW, LILAC, GLOW, GLOW, GLOW]
+    for s, bn in ((1, "earR"), (-1, "earL")):
+        e = lambda *v: [s * x for x in v]
+        if s < 0:
+            bolt(b, "antA", [(272, 122), (250, 100), (257, 78), (243, 50), (250, 6)], [7, 7, 6, 4.5, 0.4], (0.02, 0.022, 0.024, 0.024, 0.024), bn, BC); bolt(b, "antB", [(270, 118), (262, 98), (272, 76), (276, 48)], [6, 5, 4, 0.4], (-0.006, -0.012, -0.02, -0.024), bn, [YELLOW, LILAC, GLOW])
+        else:
+            bolt(b, "antC", [(302, 124), (324, 94), (346, 76), (341, 54), (364, 38), (390, 10)], [8, 7.5, 6.5, 5.5, 4, 0.4], (0.0, -0.01, -0.016, -0.02, -0.024, -0.026), bn, BC); bolt(b, "antD", [(306, 128), (332, 112), (354, 100), (360, 82), (376, 66)], [7, 6, 5, 4, 0.4], (0.016, 0.02, 0.022, 0.022, 0.022), bn, [YELLOW, LILAC, GLOW, GLOW])
+    # the tail: a jointed cable, lit along its middle, a spark at its end
+    TL = [(334, 356, -0.02), (352, 392, -0.02), (342, 408, -0.02), (308, 412, -0.018), (268, 420, -0.014), (240, 440, -0.01), (230, 468, -0.006), (242, 490, -0.004), (274, 500, -0.002), (312, 500, 0.0)]; A("tail", tube([at(*p) for p in TL], [w * Q for w in (13, 11.5, 10, 9.5, 9.5, 9.5, 9, 7.5, 6, 4)], seg=20, per=10), "tail", STEEL); bolt(b, "spark", [(306, 502), (338, 480), (366, 482), (380, 462), (416, 458)], [9, 9, 7, 5, 0.4], 0.0, "tail", [YELLOW, LILAC, GLOW, GLOW])
+    # what is painted: the yellow edge, the lit stretch of the cable, the lightning over the throat
+    X = lambda P: B.back(P)[0]; poly = lambda O, front=0.0, soft=1.2: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.paint(poly([(288, 150), (304, 150), (318, 166), (316, 192), (304, 214), (288, 232), (276, 252), (270, 284), (252, 282), (256, 246), (264, 224), (280, 206), (296, 188), (298, 170)], -1), YELLOW, on=["neck", "throat"]); b.paint(poly([(342, 398), (342, 424), (300, 426), (268, 432), (250, 448), (242, 470), (216, 470), (222, 440), (246, 414), (290, 398)], -1), YELLOW, on=["tail"])
+    b.paint(lambda P: smoothstep(400, 394, X(P)[:, 1]), VIOLET, on=["tail"]); b.paint(lambda P: np.maximum(np.exp(-((X(P)[:, 1] - 338) / 1.6) ** 2), np.exp(-((X(P)[:, 1] - 372) / 1.6) ** 2)), VIOLETDK, on=["thigh"])
+    b.paint(lambda P: 0.45 * smoothstep(250, 214, X(P)[:, 0]), LILACDK, on=["throat"]); b.paint(lambda P: 0.5 * smoothstep(0.0, -0.08, P @ N), VIOLETDK, on=["neck", "keel", "thigh", "sleeve"]); b.paint(lambda P: smoothstep(1.0, 0.8, np.hypot((X(P)[:, 0] - 282) / 21, (X(P)[:, 1] - 141) / 9.5)) * (np.abs((P - np.array(at(282, 141, 0.006))) @ N) > 0.012), BLACK, on=["mask"])
+    tree = b.skin(0.0062, 4); Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at
+    ST = [[(296, 180), (276, 170), (256, 170), (236, 178)], [(276, 210), (268, 194), (248, 190), (222, 204)], [(262, 236), (246, 222), (226, 222), (212, 236)], [(258, 262), (244, 248), (226, 250), (214, 262)], [(260, 292), (244, 276), (232, 276)]]
+    n0 = len(ST); Z.seams(k, tree, [[(255, 157), (268, 159), (284, 156), (296, 148)]], 0, "head", 0.0016)
+    from mathutils import Vector
+    for i, L in enumerate(ST):
+        P = np.array(C.spline([(*p, 0) for p in L], per=10))[:, :2]
+        for s in (1, -1):
+            H = [tree.ray_cast(Vector(np.array(at(x, y, 0)) + N * s * 0.4), Vector(-N * s))[0] for x, y in P]; H = [np.array(h) + N * s * 0.0008 for h in H if h is not None]; m = len(H)
+            b.add(f"flash{i}{s}", outward(tube(H, [Q * (0.7 + 3.0 * math.sin(math.pi * min(1, (j + 0.6) / m)) ** 0.7) for j in range(m)], seg=8, per=1)), GLOW, "body", fuse=False, surface="plastic")
+    ob = b.build(voxel=0.0062, smooth=4, band=0.004, wband=0.034); C.share(ob, "tail", "body", 0.6)
+    for t in ("armR", "armL", "legR", "legL"):
+        C.share(ob, t, "body", 0.85)
+    EYE = [(-1.0, -0.3), (-0.3, 0.3), (0.5, 0.7), (1.0, 0.6), (0.8, -0.3), (0.0, -0.75), (-0.7, -0.7)]
+    def look(u, v):
+        c = np.tile(srgb("#F4F6EE"), (len(u), 1)); q = np.hypot((u + 0.05) / 0.42, v / 0.62); c[q < 1] = srgb("#B4D84C"); c[q < 0.5] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(283, 141, 0.006), N * s * 0.97 - E * 0.22) for s in (1, -1)], (0.027, 0.0185), EYE, look, STEEL, rimwide=1.2, cut=(0.12, 0.5), shut=1.0, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
