@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import tube, srgb, inside, unit, eye_look, polygon, sibling
 
-n9 = sibling("ninetales")
+n9 = sibling("ninetales_first")
 k = n9.k
 
 COAT = "#EEF4FA"

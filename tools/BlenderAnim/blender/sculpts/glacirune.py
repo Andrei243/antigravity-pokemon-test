@@ -16,7 +16,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from sculptkit import Kit, ell, tube, hull, sheet, srgb, inside, smoothstep, unit, frames, spline, on_ell, outward, sibling, args
 
-sp = sibling("spearow")                       # the bare foot
+sp = sibling("spearow_first")                       # the bare foot
 lock = sibling("lancerow").lock               # a short feather point
 shard = sibling("aurorelle").shard
 steady = sibling("tripluma").steady

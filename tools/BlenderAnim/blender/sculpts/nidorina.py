@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, srgb, inside, unit, polygon, eye_look, sibling, args
 
-nf = sibling("nidoranf")
+nf = sibling("nidoranf_first")
 on_ell, spine, claw, glint = nf.on_ell, nf.spine, nf.claw, nf.glint
 pointed_ear, bold_spine = nf.pointed_ear, nf.bold_spine
 

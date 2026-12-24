@@ -15,8 +15,8 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, blade, srgb, unit, eye_look, args, hull, outward, lumpy, inside, smoothstep, boxy,
                        lathe, loop, on_ell, max_cloud, MAX_RED, sibling)
 
-kr = sibling("krabby")
-kg = sibling("kingler")
+kr = sibling("krabby_first")
+kg = sibling("kingler_first")
 ORANGE, INK = kr.ORANGE, kr.INK
 BROWN, HOOD, PINK, CRYSTAL, LINE = "#7A3E22", "#6A3418", "#E8A8B8", "#F4F0EC", "#B4B0B4"
 DEEP = "#C86A86"

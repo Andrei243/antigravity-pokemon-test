@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, slab, srgb, inside, unit, lumpy, sibling, args
 
-sp = sibling("spearow")
+sp = sibling("spearow_first")
 
 BROWN, DARK, CREAM, COLLAR, RED = "#B4743E", "#8A5530", "#F1E0B8", "#E2D4B4", "#E0544A"
 BEAK = "#EDB6C2"

@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, slab, hull, ring_band, srgb, inside, unit, sibling, args
 
-sp = sibling("spearow")
+sp = sibling("spearow_first")
 sk = sibling("skarmory_first")
 
 GOLD, GOLD2, NAVY, NAVY2 = "#E2B232", "#C8992A", "#2C3768", "#212A56"

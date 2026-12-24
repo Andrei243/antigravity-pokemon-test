@@ -21,7 +21,7 @@ MOUTH = "#E27A7A"
 TOOTH = "#F4F3EE"
 INK = srgb("#17141A")
 
-_doduo = sibling("doduo")
+_doduo = sibling("doduo_first")
 spiky = _doduo.spiky
 
 

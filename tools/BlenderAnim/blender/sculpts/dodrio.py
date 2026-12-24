@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, slab, srgb, inside, tri, unit, eye_look, outward, sibling, args
 
-d = sibling("doduo")
+d = sibling("doduo_first")
 FUR, NECK, BLACK = d.FUR, d.NECK, "#2B2629"
 PINK, RED = "#EE9AA0", "#D5505C"
 

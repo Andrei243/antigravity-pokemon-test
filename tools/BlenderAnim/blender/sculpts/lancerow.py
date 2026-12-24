@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, slab, loop, torus, ribbon, srgb, inside, tri, unit, axes, on_ell, spline, outward, sibling, args
 
-sp = sibling("spearow")
+sp = sibling("spearow_first")
 
 TAN, LIGHT, BACK, CREAM = "#A98F64", "#C2AA84", "#85704C", "#E6DCB6"
 DARK, DARK2, BAR = "#3A342B", "#2F2A23", "#DDD2AC"

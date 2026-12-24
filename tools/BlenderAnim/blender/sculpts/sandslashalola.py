@@ -12,7 +12,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, unit, eye_look, args, sibling
 
 sh = sibling("sandshrew")
-ss = sibling("sandslash")
+ss = sibling("sandslash_first")
 sa = sibling("sandshrewalola")
 
 ICE, CLAW, INK = "#C8E2F6", "#DDE2F4", sa.INK

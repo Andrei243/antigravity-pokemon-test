@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, unit, sibling, args
 
-N = sibling("nidoranm")
+N = sibling("nidoranm_first")
 LILAC, SPOT = N.LILAC, N.SPOT
 
 L = SimpleNamespace(

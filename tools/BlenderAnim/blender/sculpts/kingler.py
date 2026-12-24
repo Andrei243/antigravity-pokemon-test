@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, tube, srgb, unit, eye_look, args, hull, polygon, sibling
 
-kr = sibling("krabby")
+kr = sibling("krabby_first")
 ORANGE, CREAM, INK = kr.ORANGE, kr.CREAM, kr.INK
 
 # The teeth of the jaw: (|x|, rise, half width) points along a line high across the front

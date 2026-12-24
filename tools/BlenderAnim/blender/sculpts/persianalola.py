@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, srgb, unit, polygon, eye_look, args, sibling
 
-p = sibling("persian")
+p = sibling("persian_first")
 m = p.m
 
 COAT = "#BCBEDA"

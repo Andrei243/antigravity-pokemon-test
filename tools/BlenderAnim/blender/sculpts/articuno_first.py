@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, slab, sheet, srgb, inside, smoothstep, unit, outward, sibling, args
 
-sp = sibling("spearow")          # the feather spike, the foot and the eye cut along a brow
+sp = sibling("spearow_first")          # the feather spike, the foot and the eye cut along a brow
 
 BLUE, WING, WING2, PALE = "#78BDEB", "#8ACAF2", "#73B4E4", "#CDE7F7"
 CREST, TAIL, STRIPE = "#2C6EBE", "#3A8CD6", "#2765AC"
