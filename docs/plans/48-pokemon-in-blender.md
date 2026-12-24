@@ -877,6 +877,9 @@ The user's ask of 2026-12-22, to go on beside the species of ours: "the update o
 - **Left behind by it**: the forms built after the old look (`lucariomega.py`, `lucariomegaz.py`, `infernapemega.py` and their Mega Dynamax forms so far) keep the old build and colours; each lot adds to this list, and they are done after the species.
 - **Lot sn2** (Dialga, Palkia, Giratina, Cresselia, Darkrai): finished on 2026-12-22 and left uncommitted; taken over, looked at again beside the old ones and merged on 2026-12-24. All five plainly better.
 - **From 2026-12-24** the user wants the rest of Sinnoh first ("do also sinnoh and prioritise it"), before the other regions' weakest: lots sn3 to sn15, then sn16 (Arceus with the plates).
+- **Finished on 2026-12-24**: all sixteen lots, 82 species with their females and Arceus's eighteen plates, each looked at in the game from both cameras and in its five eye states beside the old one, and all of them replaced. Not checked: their clips in a battle (the clips were looked at in Blender), and their shiny looks.
+- **What the last lots taught**: a figure that its pictures draw from the side is turned at rest (Froslass by 20 degrees, Arceus by 27), so that the game's front camera has the pictures' own view; a round body is one profile, not a tube of a few rings; a closed eye's lid takes the colour of the skin as painted there; colour fields are paint, never plates laid on the skin.
+- **Still in the old look**: the Megas, Mega Dynamax and Gigantamax forms and Carpathia's forms of the species made again; their borrowed scripts are kept as `<name>_first.py`.
 
 ### The weakest of every region made better (begun 2026-12-24)
 

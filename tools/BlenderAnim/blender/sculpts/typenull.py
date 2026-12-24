@@ -20,7 +20,7 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, hull, slab, lathe, outward, srgb, inside, tri, unit, axes, eye_look, boxy, lumpy,
                        args, sibling)
 
-r = sibling("raikou")
+r = sibling("raikou_first")
 
 # --- colours ------------------------------------------------------------------------------------------------------------
 DARK = "#3A3337"

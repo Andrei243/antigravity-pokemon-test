@@ -16,8 +16,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import (Kit, ell, tube, hull, lathe, outward, srgb, inside, unit, polygon, eye_look, args, sibling)
 
-r = sibling("raikou")
-sui = sibling("suicune")
+r = sibling("raikou_first")
+sui = sibling("suicune_first")
 
 GREY = "#B6BAC2"
 FACE = "#C2C6CD"

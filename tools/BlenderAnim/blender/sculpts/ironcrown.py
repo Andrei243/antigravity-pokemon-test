@@ -16,8 +16,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import (Kit, ell, tube, hull, slab, lathe, ring_band, outward, srgb, inside, unit, polygon, args, sibling)
 
-r = sibling("raikou")
-sui = sibling("suicune")
+r = sibling("raikou_first")
+sui = sibling("suicune_first")
 
 TEAL = "#2E9AAE"
 SILVER = "#C6CED6"

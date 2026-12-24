@@ -15,7 +15,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, slab, hull, ring_band, srgb, inside, unit, sibling, args
 
 sp = sibling("spearow")
-sk = sibling("skarmory")
+sk = sibling("skarmory_first")
 
 GOLD, GOLD2, NAVY, NAVY2 = "#E2B232", "#C8992A", "#2C3768", "#212A56"
 MOUTH, RED, PUPIL, INK = "#B8323A", "#D8283A", "#141018", "#1C2244"

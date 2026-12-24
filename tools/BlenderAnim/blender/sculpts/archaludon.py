@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, hull, srgb, unit, eye_look, args, polygon, outward, sibling
 
-sui = sibling("suicune")
+sui = sibling("suicune_first")
 
 WHITE, NAVY, RED, TIP, YELLOW, INK = "#DCDFE8", "#2C3B78", "#C2665C", "#EBCF7A", "#F3D23E", "#141830"
 GIRDER = "#EEF2F8"

@@ -1,7 +1,7 @@
 # Gouging Fire sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/gougingfire.py -- <the export's Gouging Fire.glb> <out.glb>
 #
-# Entei's ancient kin, built anew on raikou.py's plates and eyes (through sibling("raikou")). From the references: a
+# Entei's ancient kin, built anew on raikou.py's plates and eyes (through sibling("raikou_first")). From the references: a
 # heavy brown beast crouched low on four thick shaggy legs set wide, its belly near the ground, black shackles banded
 # grey round each leg, pale blue-grey paws with long grey claws striped red. A fluffy golden ruff round the neck and
 # shoulders. The head is carried low in front: a red plate over the face in a V to the nose, its corners swept out,
@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import (Kit, ell, tube, hull, lathe, outward, srgb, inside, tri, unit, lumpy, args, sibling)
 
-r = sibling("raikou")
+r = sibling("raikou_first")
 
 BROWN = "#9A5E30"
 DARK = "#6A3E22"

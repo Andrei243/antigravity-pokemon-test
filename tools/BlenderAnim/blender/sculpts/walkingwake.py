@@ -1,7 +1,7 @@
 # Walking Wake sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/walkingwake.py -- <the export's Walking Wake.glb> <out.glb>
 #
-# Suicune's ancient kin, built anew on raikou.py's eyes (through sibling("raikou")). From the references (which
+# Suicune's ancient kin, built anew on raikou.py's eyes (through sibling("raikou_first")). From the references (which
 # overrule the task's "two legs": it stands on four, the forelegs thinner and bent under the mane): a teal dinosaur
 # leaning forward. The design's largest mass is the great purple mane, a fused billowing mass over the shoulders, the
 # neck and the chest, trailing a lobe up behind; a row of flame-like spikes, pink at the root and orange at the tip,
@@ -22,7 +22,7 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, hull, outward, srgb, inside, smoothstep, tri, unit, polygon, lumpy, args,
                        sibling)
 
-r = sibling("raikou")
+r = sibling("raikou_first")
 
 TEAL = "#3FB0C0"
 DEEP = "#2C7E8E"

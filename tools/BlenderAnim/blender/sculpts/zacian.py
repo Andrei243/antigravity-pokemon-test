@@ -21,7 +21,7 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, blade, hull, outward, srgb, inside, unit, polygon, lumpy, args, sibling,
                        eye_look)
 
-R = sibling("raikou")
+R = sibling("raikou_first")
 RR = sibling("rockruff")
 
 # --- Zacian's colours -------------------------------------------------------------------------------------------------

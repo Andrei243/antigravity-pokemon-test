@@ -1,7 +1,7 @@
 # Raging Bolt sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/ragingbolt.py -- <the export's Raging Bolt.glb> <out.glb>
 #
-# Raikou's ancient kin, built anew on raikou.py's strokes and eyes (through sibling("raikou")). From the references: a
+# Raikou's ancient kin, built anew on raikou.py's strokes and eyes (through sibling("raikou_first")). From the references: a
 # yellow long-necked dinosaur on four short thick legs, white hooves with red and orange flames over them. The front
 # of the neck, the chest and the belly white, edged with a red line; black chevrons down the back of the neck, along
 # the back and on the flanks and thighs. On top of the neck a broad purple storm cloud lies like a disc, puffed round
@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import (Kit, ell, tube, hull, slab, outward, srgb, inside, smoothstep, tri, unit, lumpy, args, sibling)
 
-r = sibling("raikou")
+r = sibling("raikou_first")
 
 YELLOW = "#F4CE3E"
 WHITE = "#F2F2EC"

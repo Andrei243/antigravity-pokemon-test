@@ -18,7 +18,7 @@ from sculptkit import (Kit, ell, tube, hull, slab, lathe, outward, srgb, inside,
                        args, sibling)
 
 t = sibling("typenull")
-r = sibling("raikou")
+r = sibling("raikou_first")
 
 WHITE = "#ECEEF2"
 WHITE2 = "#D6D9E0"

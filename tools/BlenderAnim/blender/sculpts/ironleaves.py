@@ -1,7 +1,7 @@
 # Iron Leaves sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/ironleaves.py -- <the export's Iron Leaves.glb> <out.glb>
 #
-# Virizion's future kin, built anew (raikou.py's eyes through sibling("raikou")). From the references: a green machine
+# Virizion's future kin, built anew (raikou.py's eyes through sibling("raikou_first")). From the references: a green machine
 # of a deer standing level and wide on four legs. A deep barrel of a trunk, grey beneath and in a V on the chest; broad
 # leaf-shaped shields standing proud over each shoulder and hip; a fan of green blades rising up and back from the
 # back and a long blade pointing back for a tail. A thick neck of two green segments ringed grey leans forward to the
@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import (Kit, ell, tube, hull, slab, ring_band, outward, srgb, inside, unit, polygon, args, sibling)
 
-r = sibling("raikou")
+r = sibling("raikou_first")
 
 GREEN = "#46B04E"
 DARKG = "#2E8A3E"

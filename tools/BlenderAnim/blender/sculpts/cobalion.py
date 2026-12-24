@@ -1,7 +1,7 @@
 # Cobalion sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/cobalion.py -- <the export's Cobalion.glb> <out.glb>
 #
-# Built on raikou.py's frame (its trunk, legs and eyes, through sibling("raikou")), as the beasts of Johto were
+# Built on raikou.py's frame (its trunk, legs and eyes, through sibling("raikou_first")), as the beasts of Johto were
 # corrected to. From the references: a teal stag of steel on long legs, the shoulders and thighs broad masses fused
 # over the legs, the lower legs tapering into pale blue-grey boots with a black band at the top and black hooves. A
 # thick neck rising forward to a small head: a pale grey-blue face from the eyes down, a black cap across the brow
@@ -20,7 +20,7 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, blade, hull, slab, ring_band, outward, srgb, inside, tri, unit, polygon, lumpy,
                        args, sibling)
 
-r = sibling("raikou")
+r = sibling("raikou_first")
 
 TEAL = "#2E9CC4"
 PALE = "#BCD6E4"

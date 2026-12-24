@@ -1,7 +1,7 @@
 # Xerneas sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/xerneas.py -- <the export's Xerneas.glb> <out.glb>
 #
-# Built on raikou.py's frame (its trunk, legs and eyes, through sibling("raikou")), as Cobalion was. From the
+# Built on raikou.py's frame (its trunk, legs and eyes, through sibling("raikou_first")), as Cobalion was. From the
 # references (the 3D model is the Neutral Mode, the drawing the Active): a great stag, black behind and blue in front.
 # The trunk black, the chest, the shoulders' tops and the long upright neck royal blue, a pale V down the chest and two
 # sharp blue points flaring out sideways at the base of the neck. Long black legs that taper to pale pointed hooves,
@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import (Kit, ell, tube, blade, hull, slab, outward, srgb, inside, unit, polygon, lumpy, args, sibling)
 
-r = sibling("raikou")
+r = sibling("raikou_first")
 
 BLACK = "#2E303C"
 BLUE = "#2F5ED0"

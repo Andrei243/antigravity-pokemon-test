@@ -16,7 +16,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, hull, sheet, srgb, unit, inside, args, outward, sibling
 
 c = sibling("chikorita")
-m = sibling("meganium")
+m = sibling("meganium_first")
 
 GREEN = m.GREEN
 FOOT = "#4F9E45"

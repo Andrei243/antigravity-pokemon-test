@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, tri, unit, lumpy, args, sibling
 
-r = sibling("raikou")            # the point on an ellipsoid, the eyes cut by a brow
+r = sibling("raikou_first")            # the point on an ellipsoid, the eyes cut by a brow
 a = sibling("articuno_first")          # the wing's axes
 sp = sibling("spearow")          # the solid kite of a claw
 
