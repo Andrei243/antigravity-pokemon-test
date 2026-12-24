@@ -1,124 +1,75 @@
 # Tapu Fini sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
-#   blender --background --factory-startup --python sculpts/tapufini.py -- <the export's Tapu Fini.glb> <out.glb>
-#
-# The guardians' frame is tapukoko.py's (sibling). From the references, Tapu Fini: a slender dark figure with a white
-# arrow on its forehead and teal eyes; long pale blue hair falls from its head down each side to its hips, where it
-# ends in frilled fins; a purple piece like a heart at its chest; its arms forward and down, pale blue frills on the
-# forearms, black hands with purple claws; its body tapers below into a dark tail with pale blue fins at its end. The
-# shell stands behind it as two purple halves opened toward the front like a V, dark inside, black at the rims, white
-# and pale blue blocks on the outside; a long black swordfish's bill rises up and out from the top of the +X half and
-# a purple fin frilled pale blue from the top of the other.
-# The skeleton: root, body (0, 0, 0.472), head (0, -0.03, 0.512), armR/L (+-0.035, -0.03, 0.492).
+#   blender --background --factory-startup --python sculpts/tapufini.py -- "<the export's Tapu Fini.glb>" <out.glb>
+# From its 3D picture, laid out in its pixels, read in a mirror so that it faces as the others do, on the plane the game's front
+# camera sees (tapukoko.py's Easel and Shell): a lady of the sea standing in her own mask. It has come open behind her as
+# the two halves of a swordfish's head: a great purple visor swept back over her, painted in white and brown frets, a long
+# bill thrown up from its brow and a fin on its crown, and the lower jaw like a boat under her feet; between them, slim and
+# black, she holds out her webbed hands, and pale blue hair falls past her face and spreads in two fins at her sides.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, slab, leaf, hull, outward, srgb, unit, polygon, args, sibling)
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, spline, loop, hull, outward, args, sibling
 
-T = sibling("tapukoko_first")
-
-BODY, PURPLE, LINING, RIM = "#25242E", "#7A50C8", "#3E3066", "#1C1A24"
-FIN, WHITE, CLAW, TEAL = "#A8C8F0", "#EEF0F8", "#8C5CDA", "#40C6CE"
-
-FINI = dict(
-    body=BODY, coat="scales",
-    torso=[((0, -0.035, 0.47), (0.033, 0.028, 0.05)), ((0, -0.031, 0.418), (0.024, 0.022, 0.036))],
-    neck=((0, -0.035, 0.505), (0, -0.04, 0.53)), neck_r=0.018,
-    head_c=(0, -0.046, 0.562), head_r=(0.048, 0.044, 0.052),
-    arm=((0.035, -0.03, 0.492), (0.072, -0.06, 0.456), (0.082, -0.104, 0.414)), arm_r=0.012, hand_r=0.0145,
-    eye_c=(0.021, -0.088, 0.556), eye_n=unit(0.42, -0.9, 0.05), eye_half=(0.015, 0.014),
-)
-FINI_A = math.radians(40)
+tk = sibling("tapukoko"); hy, lx, lock, so, ball, Z, Head, laid, Flank, line, oval, Easel, Shell = tk.hy, tk.lx, tk.lock, tk.so, tk.ball, tk.Z, tk.Head, tk.laid, tk.Flank, tk.line, tk.oval, tk.Easel, tk.Shell
+lit = sibling("regirock").lit
+PURPLE, PURPLELT, PURPLEDK, BLACK, SLATE, BLUE, BLUELT, BLUEDK, WHITE, BROWN, TEAL, VIOLET, INK = "#7F4FD0", "#9566E4", "#4A2E92", "#272C2B", "#3F4644", "#A9CCF2", "#CDE8FB", "#86AEDD", "#F6F4F8", "#5B4350", "#35B7B0", "#8A5CE0", "#151918"
+q = 0.00152
 
 
-def on_ell(c, r, d):
-    d = np.array(d, float); d /= np.linalg.norm(d)
-    p = d / math.sqrt(((d / r) ** 2).sum())
-    n = p / r ** 2
-    return c + p, n / np.linalg.norm(n)
+def sharp(O_):
+    """An outline whose corners stay corners where laid would round them."""
+    return [tuple(np.array(p) * (1 - t) + np.array(e) * t) for p, e in zip(O_, O_[1:] + O_[:1]) for t in (0.0, 0.05, 0.95)]
 
 
-def fini_dome(s):
-    o = (s * math.sin(FINI_A), math.cos(FINI_A), 0)
-    f = (s * math.cos(FINI_A), -math.sin(FINI_A), 0)
-    return T.Dome((s * 0.075, 0.05, 0.46), o, f, (0, 0, 1), (0.1, 0.105, 0.27))
+def add_mask(b, V):
+    inner = lambda a, h: srgb(PURPLEDK) + (srgb(PURPLE) * 0.86 - srgb(PURPLEDK)) * smoothstep(25, 85, h)[:, None]; outer = lambda a, h: srgb(PURPLE) + (srgb(PURPLELT) - srgb(PURPLE)) * smoothstep(70, 10, h)[:, None]
+    A = Shell(V.at(247, 238, -8), V.way(0.73, 0.68, 0.0), V.way(-0.57, 0.6, -0.5), np.array((117, 94, 104)) * q, 6 * q); A.build(b, "visor", "body", outer, inner, INK, 4.4 * q, n=31)
+    C = Shell(V.at(252, 404, -4), V.way(0.87, -0.5, 0.0), V.way(-0.4, -0.66, -0.6), np.array((93, 68, 60)) * q, 6 * q); C.build(b, "keel", "body", outer, inner, INK, 4.2 * q, n=25)
+    # the frets, by each shell's own angles: a row standing on the rim, a few higher up
+    R = lambda c, h0, h1, w, col: [(sharp([(c - w, h0), (c + w, h0), (c + w * 0.92, h1), (c - w * 0.92, h1)]), BROWN), (sharp([(c - w + 5, h0 + 5.5), (c + w - 5, h0 + 5.5), (c + w * 0.92 - 5, h1 - 4), (c - w * 0.92 + 5, h1 - 4)]), col)]
+    A.lay(b, "fret", "body", sum([R(c, 50 if i % 2 else 57, 85, 17, WHITE) for i, c in enumerate(range(12, 372, 45))], []) + sum([R(c, 20, 43, 21, BLUE if c == 65 else WHITE) for c in (65, 185, 305)], []), 1.2 * q); C.lay(b, "fretj", "body", sum([R(c, 52, 85, 18, WHITE) for c in range(24, 384, 60)], []), 1.2 * q)
+    for i, (L, c) in enumerate((([(311, 134, 6), (302, 158, 12), (322, 156, 20), (328, 146, -8), (417, 41, 0)], (PURPLEDK, PURPLE, PURPLELT)), ([(303, 162, 12), (333, 168, 4), (322, 152, 20), (326, 150, -10), (418, 40, 0)], (INK, BLACK, SLATE)))):
+        W, F = hull([V.at(*p) for p in L], merge=3); b.add(f"sword{i}", (W, F), None, "body", tint=lit(W, F, c, i), fuse=False, surface="shell")
+    V.roll("crest", "body", [(262, 124, -44, 8), (246, 106, -48, 12), (222, 93, -50, 12), (192, 86, -50, 11.5), (166, 88, -50, 11), (147, 96, -50, 9)], PURPLE, seg=18); V.sail("web", "body", [(252, 118), (240, 104), (212, 94), (186, 93), (164, 99), (172, 106), (171, 117), (181, 113), (187, 121), (187, 134), (207, 130), (232, 124)], BLUE, -50, 2.4)
 
 
-def shell(k):
-    for s, side in ((1, "R"), (-1, "L")):
-        D = fini_dome(s)
-        T.half_shell(k, f"shell{side}", D, PURPLE, LINING, RIM, "body")
-        for j, (t0, t1, e0, e1, col) in enumerate([(0.55, 0.66, 0.2, 1.1, WHITE), (0.72, 0.82, 0.3, 1.25, FIN),
-                                                   (0.9, 1.0, 0.2, 1.1, WHITE), (1.08, 1.18, 0.35, 1.2, WHITE),
-                                                   (1.26, 1.36, 0.2, 1.0, FIN)]):
-            T.dome_patch(k, f"block{side}{j}", D, t0 * math.pi, t1 * math.pi, e0, e1, col, "body", lift=0.0035,
-                         nu=20)
-    # the bill: a long black point up and out from the +X half's top
-    k.add("bill", T.spike((0.07, 0.05, 0.71), (0.23, 0.05, 0.82), 0.032, n=6, flat=0.6), RIM, "body", fuse=False,
-          surface="shell")
-    # the fin on the other half's top: purple, frilled pale blue below its trailing edge
-    ex, ez, o = unit(-1, 0.4, 0), (0, 0, 1), np.array([-0.06, 0.08, 0.705])
-    k.add("dorsal", slab([(0, 0), (0.1, 0.0), (0.13, 0.075), (0.065, 0.038), (0.0, 0.036)], o, ex, ez, 0.02),
-          PURPLE, "body", fuse=False, surface="shell")
-    k.add("dorsalfrill", slab([(0.015, 0.004), (0.105, 0.004), (0.1, -0.028), (0.08, -0.012), (0.062, -0.034),
-                               (0.045, -0.012), (0.028, -0.028)], o, ex, ez, 0.016), FIN, "body", fuse=False)
+def add_body(b, V, H):
+    f = 26; b.add("skull", H.ball(0, 0, 0, np.array((31, 30, 33)) * q), BLACK, "head"); b.add("chin", H.ball(0, 8 * q, -16 * q, np.array((22, 20, 18)) * q), BLACK, "head")
+    V.flesh("neck", "head", [(246, 232, f, 8), (246, 246, f, 6.5), (247, 260, f, 9)], BLACK); V.flesh("trunk", "body", [(248, 260, f, 11), (249, 280, f, 18), (247, 302, f, 17), (246, 322, f, 19), (242, 350, f, 18.5), (240, 380, f, 15.5), (244, 406, f, 12.5), (250, 428, f, 9), (252, 442, f, 5)], BLACK); V.flesh("train", "body", [(238, 372, f - 4, 13), (222, 388, f - 6, 10), (206, 392, f - 8, 6), (188, 390, f - 8, 1.5)], BLACK)
+    V.flesh("armL", "armR", [(234, 280, f + 10, 8), (216, 292, f + 24, 6.5), (196, 306, f + 34, 6), (174, 312, f + 40, 6), (152, 317, f + 44, 8)], BLACK); V.flesh("armR", "armL", [(270, 280, f + 6, 7.5), (290, 298, f + 12, 6), (314, 310, f + 16, 5), (344, 316, f + 20, 6), (366, 320, f + 22, 7.5)], BLACK)
+    for n, a, root, T, d in (("L", "armR", (150, 318), ((132, 322, 124, 345), (142, 332, 121, 344), (160, 332, 152, 344)), f + 46), ("R", "armL", (368, 320), ((392, 322, 405, 330), (386, 334, 400, 342), (366, 336, 373, 349)), f + 22)):
+        for i, (X, Y, x, y) in enumerate(T):
+            if n == "L" and i == 0:
+                X, Y, x, y = 138, 318, 131, 330
+            V.flesh(f"finger{n}{i}", a, [(*root, d, 6.5), ((root[0] + X) / 2, (root[1] + Y) / 2, d + 4, 5), (X, Y, d + 4, 3.6)], BLACK, seg=12); V.roll(f"nail{n}{i}", a, [(X * 1.06 - root[0] * 0.06, Y * 1.06 - root[1] * 0.06, d + 4, 3.4), ((X + x) / 2, (Y + y) / 2, d + 5, 3.4), (x, y, d + 4, 0.6)], VIOLET, seg=10)
+        w = [(root[0], root[1] + 4), (T[0][0], T[0][1]), (T[1][0], T[1][1]), (T[2][0], T[2][1])]; V.sail("webbing" + n, a, w, BLACK, d + 2, 1.6)
+    b.paint(lambda P: 0.55 * np.exp(-(((np.stack(V.pic(P), 1) - (240, 340)) / (11, 40)) ** 2).sum(1)) * (P @ V.N > 0), SLATE, on=["trunk"])
+    # the wreath at her throat: four fat petals in a ring
+    for i, (X, Y, d, r, a) in enumerate(((229, 272, f + 14, (15, 27, 13), -32), (270, 272, f + 10, (15, 25, 13), 30), (249, 294, f + 18, (24, 9, 9), 4), (249, 262, f - 16, (26, 14, 11), 0))):
+        V.lump(f"petal{i}", "body", X, Y, d, r, PURPLELT if i < 2 else PURPLE, a)
+    V.marks("seam", "body", V.tree("petal"), [(line((216, 262), (228, 270), (240, 284), w=1.4), PURPLEDK), (line((262, 262), (272, 262), (284, 260), w=1.4), PURPLEDK)], d=60, lift=1.0, fine=5); V.leaf("pearl", "body", [(246, 272, f + 14, 3), (249, 284, f + 27, 7), (252, 296, f + 26, 1)], WHITE, 0.6)
+    V.sail("gown", "body", [(250, 350), (258, 363), (258, 376), (253, 387), (255, 400), (257, 407), (250, 418), (250, 430), (243, 437), (241, 414), (240, 398), (245, 372)], BLUE, f + 20, 2.2)
 
 
-def frill(origin, ex, ez, pts, thick):
-    return slab(pts, origin, ex, ez, thick)
+def add_hair(b, V):
+    tone = lambda X, Y: srgb(BLUELT) + (srgb(BLUEDK) - srgb(BLUELT)) * np.clip(0.9 * np.exp(-((np.asarray(X) - 262) / 60) ** 2) * smoothstep(330, 230, np.asarray(Y)), 0, 1)[:, None]
+    V.sail("hairL", "head", [(236, 196), (216, 222), (192, 248), (174, 264), (184, 284), (194, 304), (197, 322), (186, 330), (150, 336), (124, 334), (100, 326), (118, 336), (133, 345), (128, 357), (98, 362), (130, 367), (146, 374), (148, 386), (122, 398), (152, 397), (190, 382), (216, 362), (224, 342), (220, 322), (211, 298), (207, 270), (212, 246), (224, 224), (234, 212)], tone, 34, 3.0, smooth=2)
+    V.sail("hairR", "head", [(286, 172), (297, 190), (303, 216), (305, 244), (298, 276), (284, 304), (270, 326), (290, 334), (326, 337), (317, 350), (358, 357), (337, 368), (372, 378), (330, 380), (288, 371), (264, 356), (262, 334), (273, 306), (286, 276), (291, 240), (288, 208)], tone, 16, 3.0, smooth=2)
+    V.leaf("tressL", "head", [(250, 178, 36, 8), (232, 200, 44, 9), (216, 232, 42, 8), (208, 268, 40, 6.5), (214, 306, 40, 5), (222, 338, 40, 0.8)], BLUE, 0.6); V.leaf("tressR", "head", [(270, 176, 30, 8), (290, 194, 32, 8), (298, 228, 30, 7), (294, 268, 28, 6), (276, 306, 26, 5), (264, 338, 24, 0.8)], BLUEDK, 0.6)
+    V.leaf("cape", "head", [(256, 182, -8, 20), (252, 216, -14, 30), (250, 262, -14, 26), (250, 300, -10, 0.8)], BLUEDK, 0.5)
 
 
-def fini_extras(k, F):
-    # the tail
-    k.add("tail", tube([(0, -0.03, 0.4), (0, -0.022, 0.31), (0.008, -0.004, 0.22), (0.018, 0.012, 0.155)],
-                       [0.024, 0.02, 0.015, 0.012]), BODY, "body")
-    k.add("chest", ell((0.017, -0.058, 0.486), (0.021, 0.014, 0.021)), PURPLE, "body", mirror=True)
-    tip = np.array([0.018, 0.012, 0.15])
-    for j, (dx, L) in enumerate([(0.0, 0.07), (0.7, 0.06), (-0.7, 0.06)]):
-        k.add(f"tailfin{j}", outward(leaf(tip + np.array([dx * 0.01, 0, 0.012]), unit(dx, 0.1, -1), L, 0.02,
-                                          thick=0.01)), FIN, "body", fuse=False)
-    # the forehead's white arrow
-    p, n = on_ell(np.array(F["head_c"]), np.array(F["head_r"]), (0, -1, 0.55))
-    k.decal(p, n, (0.021, 0.02), WHITE, eps=0.0025, rings=10, segs=52,
-            outline=polygon([(-1, 1), (1, 1), (0.28, 0.15), (0.14, -1), (-0.14, -1), (-0.28, 0.15)]))
-    S, E, H = (np.array(p_, float) for p_ in F["arm"])
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        # the hair, flat from front to back, falling to the hips
-        lock = np.array([(0.03, -0.034, 0.572), (0.052, -0.038, 0.54), (0.058, -0.03, 0.48), (0.064, -0.022, 0.42),
-                         (0.07, -0.018, 0.375)]) * m
-        k.add(f"hair{side}", outward(blade(lock, [0.022, 0.024, 0.022, 0.019, 0.015], (0, 1, 0), 0.45)), FIN, "head",
-              fuse=False, surface="hair")
-        k.add(f"hipfin{side}", frill((0.062 * s, -0.018, 0.385), (s, 0, 0), (0, 0, 1),
-                                     [(0.0, 0.02), (0.05, 0.01), (0.088, -0.012), (0.06, -0.02), (0.078, -0.048),
-                                      (0.045, -0.04), (0.05, -0.074), (0.02, -0.052), (0.0, -0.03)], 0.02),
-              FIN, "body", fuse=False)
-        mid = ((S + E) * 0.25 + (E + H) * 0.25) * m
-        k.add(f"armfin{side}", frill(mid, (s, 0, 0), (0, 0, 1),
-                                     [(0, 0.004), (0.034, -0.008), (0.046, -0.036), (0.026, -0.03), (0.02, -0.052),
-                                      (0, -0.026)], 0.016), FIN, f"arm{side}", fuse=False)
-        h = H * m
-        for j, d in enumerate([(0.3, -0.6, -0.8), (0.0, -0.75, -0.75), (-0.3, -0.6, -0.8)]):
-            dd = np.array(d) * np.array([s, 1, 1])
-            k.add(f"claw{side}{j}", T.spike(h + dd * 0.01, h + unit(*dd) * 0.032 + np.array([0.004 * s, 0, 0]),
-                                            0.0075, n=5), CLAW, f"arm{side}", fuse=False, surface="shell")
-    shell(k)
-
-
-def fini_eyes(k, F):
-    IRIS, PUP = srgb(TEAL), srgb("#102428")
-
-    def open_eye(u, v):
-        c = np.tile(srgb(BODY), (len(u), 1))
-        r = (u / 0.96) ** 2 + (v / 0.9) ** 2
-        c[r < 1] = srgb(FIN)
-        c[r < 0.7] = IRIS
-        c[((u + 0.03) / 0.32) ** 2 + ((v + 0.05) / 0.42) ** 2 < 1] = PUP
-        c[((u + 0.24) / 0.14) ** 2 + ((v - 0.22) / 0.14) ** 2 < 1] = (1, 1, 1)
-        c[v > 0.3 + 0.45 * u] = srgb(BODY)
-        return c
-    return T.eye_lay(k, F, open_eye, BODY, FIN)
+def tapu_fini(src, out):
+    k = Kit(src, coat="skin"); b = lx.Beast(k); V = Easel(b, q, 250, 526, flip=True); H = Head(V, V.at(259, 208, 32), 10, 0); add_body(b, V, H); tree = b.skin(0.0046); add_mask(b, V); add_hair(b, V)
+    V.marks("blaze", "head", tree, [([(249, 193), (266, 195), (286, 192), (276, 200), (269, 204), (266, 227), (260, 204), (254, 199)], WHITE)], d=80, lift=1.0, fine=6)
+    b.build(voxel=0.0046, smooth=3, band=0.0024, wband=0.03); O = unit(*(V.N + 0.17 * Z)); E = []
+    for X, Y, a in ((242, 219, -0.3), (281, 219, 0.45)):          # her own left eye comes first: the picture is read in a mirror
+        h = tree.ray_cast(Vector(V.at(X, Y, 60) + 0.2 * O), Vector(-O)); n = unit(*(np.array(h[1]) + V.N * 0.9)); E.append((np.array(h[0]), n))
+    L = [(-0.95, -0.1), (-0.7, 0.5), (0.0, 0.85), (0.7, 0.9), (1.05, 0.75), (0.95, -0.1), (0.5, -0.8), (-0.1, -0.95), (-0.65, -0.7)]
+    hy.gaze(b, tree, E, (10.5 * q, 12.5 * q), L, [(None, WHITE, None), (so.oval(0.68, 0.82, (0.02, -0.04)), TEAL, None), (so.oval(0.42, 0.6, (0.02, 0.02)), INK, None), (so.oval(0.17, 0.17, (-0.2, 0.36)), "#FFFFFF", None), ([(-1.1, 0.42), (1.2, 0.62), (1.2, 1.2), (-1.1, 1.2)], BLUE, None)], INK, brow=(0.3, 0.3), rim=1.14, line=0.26, fine=0.006, base=0.0022, shut="#CFE0F5")
+    k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    T.guardian(src, out, FINI, fini_extras, fini_eyes, voxel=0.004)
+    tapu_fini(*args())
