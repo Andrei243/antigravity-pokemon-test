@@ -265,7 +265,7 @@ internal static class CharacterFiles
         // A coat is worn buttoned, or open over the shirt; it and a robe fall past a skirt's hem, which is left out under them
         if (top == "Coat") clothes.Add(s.Buttoned ? "extra.Buttons" : "extra.Front?");
         if (top == "ShortCoat") clothes.Add(s.Buttoned ? "extra.ShortButtons" : "extra.Zip");
-        if (!s.Skirt || top is not ("Coat" or "Robe")) clothes.Add("bottoms." + BottomsOf(s));
+        if (!s.Skirt || top is not ("Coat" or "Robe")) clothes.Add("bottoms." + (s.Skirt && top == "ShortCoat" ? "UnderSkirt" : BottomsOf(s)));
         clothes.Add(s.Boots ? "shoes.Boots" : "shoes.Shoes");
         if (!s.Swimsuit)
         {
@@ -306,12 +306,12 @@ internal static class CharacterFiles
     }
 
     /// <summary>
-    /// Whether a piece has an outline of its own: not what lies on the face, nor a tie (or a zip, or a hoodie's cords), which
+    /// Whether a piece has an outline of its own: not what lies on the face, nor a tie (or a zip, a hoodie's cords, a short coat's buttons), which
     /// lies so close on its garment that the garment hides all of the shell but a line round it, a gap away.
     /// </summary>
     public static bool HasRim(string name) => !name.StartsWith("face.", StringComparison.OrdinalIgnoreCase) && !LiesClose.Contains(name.TrimEnd('?'));
 
-    private static readonly HashSet<string> LiesClose = new(StringComparer.OrdinalIgnoreCase) { "extra.Tie", "extra.Zip", "extra.Cords" };
+    private static readonly HashSet<string> LiesClose = new(StringComparer.OrdinalIgnoreCase) { "extra.Tie", "extra.Zip", "extra.Cords", "extra.ShortButtons" };
 
     // ------------------------------------------------------------------ colours
 
@@ -343,7 +343,7 @@ internal static class CharacterFiles
             "shoes" => (s.Shoes, s.Sole ?? Shade(s.Shoes, 0.62f), Shade(s.Shoes, 0.8f)),
             "bag" => (s.Bag ?? s.Accent, Shade(s.Bag ?? s.Accent, 0.72f), accent),
             "apron" => (s.Apron ?? accent, Shade(s.Apron ?? accent, 0.8f), accent),
-            "vest" => (s.Vest ?? accent, Shade(s.Vest ?? accent, 0.8f), accent),
+            "vest" => (s.Vest ?? accent, Shade(s.Vest ?? accent, 0.8f), top),
             "glasses" => (s.Glasses ?? Ink, new Color(214, 232, 244, 255), Ink),
             "prop" => (s.PropColor ?? new Color(200, 70, 70, 255), new Color(150, 110, 70, 255), new Color(170, 176, 190, 255)),
             _ => (top, accent, Shade(top, 0.72f))

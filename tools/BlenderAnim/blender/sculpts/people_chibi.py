@@ -631,6 +631,12 @@ if want("bottoms.Skirt"):
                           sz=0.84, seg=24), P, "skirt")
     pp.paint(lambda Q: inside(Q[:, 1] - (hem + 0.016), 0.003), SHADE, on=["skirt"])
     piece("bottoms.Skirt", "bottom", "")
+if want("bottoms.UnderSkirt"):
+    # What shows of a skirt under a short coat (plan 47 · WD4): from inside the coat's hem down
+    hem, over = lerp(KN[1], HIP, 0.3), lerp(LT, KN, 0.36)[1] + 0.014
+    pp.add("skirt", lathe((0, 0, 0), [(TW * 1.3 + 0.028, hem), (TW * 1.22 + OFF + 0.006, over)], sz=0.84, seg=24), P, "skirt")
+    pp.paint(lambda Q: inside(Q[:, 1] - (hem + 0.016), 0.003), SHADE, on=["skirt"])
+    piece("bottoms.UnderSkirt", "bottom", "")
 if want("bottoms.Swim"):
     seat(1.0)
     pp.add("leg", T([LT, lerp(LT, KN, 0.3)], [LR * 1.03, LR * 1.03]), P, "thigh.{s}", mirror=True)
@@ -701,10 +707,18 @@ if want("extra"):
     pp.add("lap", Box((0, HIP - 0.01, zc + 0.012), (TW * 0.92, (WAIST - HIP) * 0.95, 0.012), n=5), P, "hips", fuse=False)
     pp.add("tie", torus((0, WAIST, 0.004), TW * 0.93 + OFF, 0.009, sz=(TD + OFF) / (TW + OFF), seg=20, ring=5), P, "spine", fuse=False)
     piece("extra.Apron", "apron")
-    # A vest open down the front over the top
-    pp.add("vest", E(CH_C + (0, -0.012, 0), CH_R * np.array([1, 0.92, 1]) + OFF + 0.008), P, "spine")
-    pp.add("vestw", E((0, WAIST, 0.004), (TW * 0.9 + OFF + 0.008, (WAIST - HIP) * 0.7, TD * 0.95 + OFF + 0.008)), P, "spine")
-    piece("extra.Vest", "vest", cut=lambda Q: ((np.abs(Q[:, 0]) < 0.022 + (Q[:, 1] - WAIST) * 0.28) & (Q[:, 2] > 0)).astype(float))
+    # A vest over the top, to its hem: the shirt shows in a wedge laid on it, as an open coat's does (a wedge cut out of it
+    # had a rim in steps), and its two fronts meet in a line below
+    g = OFF + 0.009
+    pp.add("vest", E(CH_C + (0, -0.006, 0), CH_R * np.array([1, 0.97, 1]) + g), P, "spine")
+    pp.add("vestw", E((0, WAIST - 0.01, 0.004), (TW * 0.9 + g, (WAIST - HIP) * 0.9, TD * 0.95 + g)), P, "spine")
+    pp.add("vesth", lathe((0, 0, 0), [(TW * 0.98 + g, HIP + 0.034), (TW * 0.96 + g, lerp(HIP + 0.034, WAIST, 0.5)), (TW * 0.9 + g, WAIST)], sz=(TD + g) / (TW + g), seg=20), P, "hips")
+    pp.paint(lambda Q: inside(np.abs(Q[:, 0]) - 0.003, 0.002) * (Q[:, 2] > 0) * (Q[:, 1] < WAIST + 0.02), SHADE, on=["vest"])
+    pp.paint(lambda Q: inside(Q[:, 1] - (HIP + 0.044), 0.003), SHADE, on=["vesth"])
+    low = WAIST + 0.0; mid = lerp(low, NECK - 0.012, 0.5); tall = (NECK - 0.012 - low) / 2
+    pp.decal((0, mid - 0.006, 0.5), (0, 0, 1), (0.056, tall + 0.008), SHADE, outline=opening, rings=8, segs=36, eps=0.002)
+    pp.decal((0, mid, 0.5), (0, 0, 1), (0.046, tall), THIRD, outline=opening, rings=8, segs=36, eps=0.004)
+    piece("extra.Vest", "vest")
     # Team Galactic's mark on the chest: our own, a yellow field with the mark's facets in ink
     pp.add("field", E((0, CHEST - 0.005, zc + 0.002), (0.036, 0.036, 0.008), sub=3), "#F2D23C", "spine", fuse=False)
     pp.add("facetA", Box((0, CHEST - 0.005, zc + 0.008), (0.02, 0.006, 0.004), roll=0.6, sub=2), "#2A2630", "spine", fuse=False)

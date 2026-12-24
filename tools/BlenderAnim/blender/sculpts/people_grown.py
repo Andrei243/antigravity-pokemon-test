@@ -677,7 +677,7 @@ if want("top.Hoodie"):
     # A pullover for a hood (extra.Hood): roomier than a shirt, a ribbed hem and cuffs, a pocket across the front
     garment_body(0.004 * SZ); arm_parts(OFF * 1.25, "g", to=0.96)
     hem_band(HEM_Y, ["gpelvis", "gwaist"], depth=0.026); cuffs()
-    pp.paint(lambda Q: pocket_edge(Q, WAIST - 0.03 * SZ, 0.074 * SZ, 0.036 * SZ, 0.0028 * SZ), SHADE, on=["gwaist", "gribs", "gpelvis"])
+    pp.paint(lambda Q: pocket_edge(Q, lerp(HEM_Y, WAIST, 0.75), 0.07 * SZ, 0.031 * SZ, 0.0028 * SZ), SHADE, on=["gwaist", "gribs", "gpelvis"])
     piece("top.Hoodie", "top", "torso,arms", voxel=0.0095, cut=cuts(neck_cut(), below(HEM_Y)))
 if want("top.ShortCoat"):
     # To the top of the thighs, wide enough at its hem for a skirt under it
@@ -686,7 +686,7 @@ if want("top.ShortCoat"):
     pp.paint(lambda Q: inside(np.abs(Q[:, 0]) - 0.004 * SZ, 0.0015) * (Q[:, 2] > 0) * (Q[:, 1] < NECKF - 0.03 * SZ), SHADE, on=["gribs", "gwaist", "gpelvis", "gskirts"])
     pp.paint(lambda Q: inside(np.maximum(np.abs(np.abs(Q[:, 0]) - PW * 0.62) - 0.026 * SZ, np.abs(Q[:, 1] - (HIP + 0.01 * SZ)) - 0.006 * SZ), 0.0015) * (Q[:, 2] > 0), SHADE, on=["gpelvis", "gskirts"])
     cuffs(); hem_band(hem, ["gskirts"])
-    follow_thighs(0.6)
+    follow_thighs(0.8)
     piece("top.ShortCoat", "top", "torso,arms", voxel=0.0105, cut=cuts(neck_cut(0.02 * SZ), below(hem)))
     pp.zip("top.ShortCoat", NECKF - 0.04 * SZ, hem + 0.006 * SZ, 0.0055 * SZ, 0.004 * SZ)
     piece("extra.Zip", "accent", surface="top.ShortCoat")
@@ -695,10 +695,13 @@ if want("top.ShortCoat"):
 if want("top.Robe"):
     hem = AN[1] + 0.03 * SZ
     torso_parts(OFF + 0.006 * SZ, "g")
-    pp.add("gskirts", lathe((0, 0, 0), [(PW * 1.25 + 0.03 * SZ, hem), (PW * 1.12 + 0.02 * SZ, lerp(hem, HIP, 0.5)), (PW + OFF + 0.006 * SZ, HIP + 0.05 * SZ)], sz=0.8, seg=22), P, "skirt")
+    # Over the trousers' hips, which stand out wider than the pelvis, as the coat goes
+    wide = max(PW + OFF + 0.006 * SZ, LT[0] + TH0 + OFF * 0.9 + 0.012 * SZ)
+    pp.add("gskirts", lathe((0, 0, 0), [(max(PW * 1.25 + 0.03 * SZ, wide), hem), (max(PW * 1.12 + 0.02 * SZ, wide), lerp(hem, HIP, 0.5)), (wide, HIP - 0.01 * SZ), (PW + OFF + 0.008 * SZ, HIP + 0.075 * SZ)], sz=0.8, seg=22), P, "skirt")
     arm_parts(OFF * 1.8, "g", to=0.96)
     pp.paint(lambda Q: inside(np.abs(Q[:, 0] - 0.004 * SZ) - 0.007 * SZ, 0.0015) * (Q[:, 2] > 0) * (Q[:, 1] < NECKF - 0.05 * SZ), A, on=["gribs", "gwaist", "gpelvis", "gskirts"])
     pp.paint(lambda Q: inside(np.abs(Q[:, 1] - WAIST) - 0.014 * SZ, 0.002), A, on=["gwaist", "gribs", "gpelvis"])
+    follow_thighs()
     piece("top.Robe", "top", "torso,arms,legs", voxel=0.013, cut=cuts(neck_cut(0.05 * SZ), below(hem)))
 if want("top.Swimsuit"):
     # A one-piece's top: the waist and the lower rib cage (and the bust), ending by its own shape under the collarbones
@@ -741,6 +744,15 @@ if want("bottoms.Skirt"):
                           sz=0.82, seg=24), P, "skirt")
     hem_band(hem, ["skirt"], depth=0.016)
     piece("bottoms.Skirt", "bottom", "")
+if want("bottoms.UnderSkirt"):
+    # What shows of a skirt under a short coat (plan 47 · WD4): from inside the coat's hem down
+    hem, over = lerp(KN[1], HIP, 0.3), lerp(LT, KN, 0.3)[1] + 0.014 * SZ
+    g = OFF + 0.006 * SZ
+    wide = max(PW + g, LT[0] + TH0 + OFF * 0.9 + 0.012 * SZ)
+    pp.add("skirt", lathe((0, 0, 0), [(PW * 1.35 + 0.03 * SZ, hem), (wide + 0.014 * SZ, over)], sz=min(0.82, (max(PD, WD) + g + 0.004 * SZ) / wide), seg=24), P, "skirt")
+    hem_band(hem, ["skirt"], depth=0.016)
+    follow_thighs(0.8)
+    piece("bottoms.UnderSkirt", "bottom", "")
 if want("bottoms.Swim"):
     trouser_top(0.004); leg_parts(0.004, "b", to=0.08)
     piece("bottoms.Swim", "bottom", "")
@@ -816,10 +828,17 @@ if want("extra"):
     pp.add("lap", Box((0, lerp(KN[1], HIP, 0.62), PD + OFF + 0.014 * SZ), (PW * 0.9, (HIP - KN[1]) * 0.36 + (WAIST - HIP) * 0.5, 0.012 * SZ), n=5), P, "skirt", fuse=False)
     pp.add("tie", torus((0, WAIST, 0.002), WW + OFF + 0.004, 0.008 * SZ, sz=(WD + OFF) / (WW + OFF), seg=20, ring=5), P, "spine", fuse=False)
     piece("extra.Apron", "apron")
-    torso_parts(OFF + 0.01 * SZ, "v", top=True)
-    piece("extra.Vest", "vest", cut=cuts(neck_cut(0.0), below(HEM_Y + 0.03 * SZ),
-          lambda Q: ((np.abs(Q[:, 0]) < 0.02 * SZ + (Q[:, 1] - WAIST) * 0.22) & (Q[:, 2] > 0)).astype(float),
-          lambda Q: (np.abs(Q[:, 0]) > CW * 1.02).astype(float)))
+    # A vest over the top, to its hem: the shirt shows in a wedge laid on it, as an open coat's does (a wedge cut out of it
+    # had a rim in steps), and its two fronts meet in a line below
+    # (ending under a skirt's waistband, whose sides and front it would come through lower down)
+    foot = WAISTBAND - 0.012 * SZ
+    garment_body(0.012 * SZ, hem=foot)
+    pp.paint(lambda Q: inside(np.abs(Q[:, 0]) - 0.003 * SZ, 0.0015) * (Q[:, 2] > 0) * (Q[:, 1] < WAIST + 0.03 * SZ), SHADE, on=["gribs", "gwaist", "gpelvis"])
+    hem_band(foot, ["gpelvis", "gwaist"])
+    low = WAIST + 0.0; top = NECKF + 0.01 * SZ; tall = (top - low) / 2
+    pp.decal((0, low + tall - 0.006 * SZ, 1.0), (0, 0, 1), (0.056 * SZ, tall + 0.008 * SZ), SHADE, outline=opening, rings=8, segs=36, eps=0.002)
+    pp.decal((0, low + tall, 1.0), (0, 0, 1), (0.047 * SZ, tall), THIRD, outline=opening, rings=8, segs=36, eps=0.004)
+    piece("extra.Vest", "vest", cut=cuts(neck_cut(0.0), lambda Q: (Q[:, 1] < foot - 0.003 * SZ).astype(float), lambda Q: (np.abs(Q[:, 0]) > CW * 1.02).astype(float)))
     mz = CD + OFF + 0.012 * SZ + (0.03 * SZ if CURVED else 0)
     pp.add("field", E((CW * 0.45, CHESTM + 0.03 * SZ, mz - 0.006 * SZ), (0.03 * SZ, 0.03 * SZ, 0.008 * SZ), sub=3), "#F2D23C", "chest", fuse=False)
     pp.add("facetA", Box((CW * 0.45, CHESTM + 0.03 * SZ, mz), (0.017 * SZ, 0.005 * SZ, 0.004 * SZ), roll=0.6, sub=2), "#2A2630", "chest", fuse=False)

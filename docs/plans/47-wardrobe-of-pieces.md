@@ -589,12 +589,20 @@ the second is the two bags and the long skirt, **24 rows**.
   (`hood`, `shortCoat`, `boots`: 45 rows), in both sculpting kits and both Blender scripts; a hood on a short coat is the
   parka, a short coat with buttons the tailored coat. Style guide, "The new shapes"; `docs/data-files.md`, "Clothes".
 - **The files' new pieces**: `top.Hoodie`, `top.ShortCoat`, `extra.Hood`, `extra.Cords`, `extra.Zip`, `extra.ShortButtons`,
-  `shoes.Boots`. Files built before this day lack them, so a look in one of these is sculpted by the kits until
+  `shoes.Boots` and `bottoms.UnderSkirt` (what shows of a skirt under a short coat). `extra.Vest` and the grown `top.Robe` are
+  made better for everyone who wears one: the vest's wedge is laid on it where it was cut out in steps, and it reaches the
+  shirt's hem; the robe clears the trousers' hips and goes with a raised knee. Files built before this day lack them, so a look in one of these is sculpted by the kits until
   `tools/dev/people.sh --here` is run again; every other look is made from them as before.
 - **Nothing sells one.** The 73 rows are `clothes.json`'s `proposed`, under the counter that would sell each, known by id
   and in no counter, script, set or wardrobe (`ClothingFloorTests.TheNewShapesWaitForTheUsersWord`). Their Romanian names
   come with the yes, as `RomanianLastNamesTests` asks of a garment that is sold.
 - **Rows sold today are what they were**: the Forest Hoodie is still a zipped jacket and the Black Boots still shoes.
+- **One picture of a sold row moves, in the sculpting kits only**: the wardrobe's jackets (Red, Black, the Forest Hoodie) worn
+  by the boy over a skirt end at the waist, where the jacket's lower half used to show through the skirt.
+- **Seen and left, in the sculpting kits** (the files are clean of all of it): in a run a grown thigh comes out through the
+  front of a parka, a long coat or a robe, as it did through the coats before; the vest is a painted panel, with a pale
+  spot behind the grown neck; the chibi boy's legs are bare under a long coat, whatever trousers he wears. In both, someone
+  sitting in a robe or a long coat is a barrel over the knees.
 - **The boards**: the harness's `wardrobe` mode, `wd16` to `wd21` on the chibi players and `wdg16` to `wdg21` on the grown
   (`WARDROBE_KIT=grown`), the row above as the kit sculpts it and the row under it as the files make it: each shape from
   four sides (`_16_shape_*`), a hood under long hair and a backpack (`_17_hoods_behind`), boots with shorts, trousers, a

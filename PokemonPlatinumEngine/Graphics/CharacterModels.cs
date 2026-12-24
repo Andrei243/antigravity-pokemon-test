@@ -560,6 +560,7 @@ internal static partial class CharacterModels
 
         // 4 to 7. The body, and its clothes as a layer of their own
         BuildBodyAndClothes(m, wear, s, f);
+        if (s.Boots) BuildBootShafts(wear, s, f);
         if (s.Blush)
         {
             var blush = PixelCanvas.Mix(skin, new Color(250, 120, 130, 255), 0.32f);
@@ -594,6 +595,7 @@ internal static partial class CharacterModels
         var lining = Shade(top, 0.62f);
         var band = Shade(top, 0.86f);
         bool coat = s.Coat || s.Robe;
+        bool overASkirt = s.Skirt && (s.Hoodie || s.TopPiece == "top.Jacket");
         // A swimsuit, or a top in the skin's own colour (a man bare-chested), is no garment over the body
         int dr = top.R - skin.R, dg = top.G - skin.G, db = top.B - skin.B;
         bool clothed = !s.Swimsuit && dr * dr + dg * dg + db * db > 8 * 8;
@@ -648,7 +650,6 @@ internal static partial class CharacterModels
                 m.Torus(ankle + new Vector3(0, 0.03f, 0), f.LegR * 0.7f + 0.004f, 0.011f, Shade(bottom, 0.86f), shinB, 0f, Cloth);
         }
         BuildHeld(m, s, f);
-        if (s.Boots) BuildBootShafts(w, s, f);
         if (!clothed)
         {
             // A clean waistline, painted once everything is joined on (joined after it, the arms and legs would blur it)
@@ -706,7 +707,7 @@ internal static partial class CharacterModels
             // A short coat (plan 47 · WD4) stands a little further off, flaring from the waist to the top of the thighs on
             // the skirt's bone; the cut keeps clear of the hands at the sides
             hemY = f.LegTop.Y - (f.LegTop.Y - f.Knee.Y) * 0.36f;
-            w.Capsule(new Vector3(0, f.HipY + 0.05f, 0), new Vector3(0, hemY + 0.02f, -0.004f), f.TorsoD * 1.08f + Off, f.TorsoW * (s.Skirt ? 1.3f : 1.12f) + Off, top, HumanBones.Skirt, 0.04f, Cloth);
+            w.Capsule(new Vector3(0, f.HipY + 0.05f, 0), new Vector3(0, hemY + 0.02f, -0.004f), f.TorsoD * 1.08f + Off, f.TorsoW * (s.Skirt ? 1.26f : 1.12f) + Off, top, HumanBones.Skirt, 0.04f, Cloth);
             w.Box(new Vector3(0, hemY - 0.3f, 0), new Vector3(0.185f, 0.3f, 0.3f), 0f, top, HumanBones.Skirt, 0f, op: SdfOp.Cut);
             hemBones = new[] { HumanBones.Skirt, HumanBones.Hips };
         }
@@ -714,14 +715,23 @@ internal static partial class CharacterModels
         {
             // A jacket ends just below the hips over the trousers, a shirt at the waistline over them (so shorts and a
             // skirt show whole); the cut keeps clear of the hands at the sides
-            hemY = s.Jacket || s.Hoodie ? f.HipY - 0.015f : f.HipY + 0.04f;
+            // (over a skirt a hoodie and a jacket of the wardrobe's end as a shirt does: lower, they showed through its front)
+            hemY = (s.Jacket || s.Hoodie) && !overASkirt ? f.HipY - 0.015f : f.HipY + 0.04f;
             w.Box(new Vector3(0, hemY - 0.3f, 0), new Vector3(0.175f, 0.3f, 0.175f), 0f, top, HumanBones.Hips, 0f, op: SdfOp.Cut);
             hemBones = new[] { HumanBones.Hips, HumanBones.Spine };
             if (s.Jacket || s.Hoodie)
                 w.Paint(w.Box(new Vector3(0, hemY + 0.017f, 0), new Vector3(0.2f, 0.012f, 0.2f), 0f, band, HumanBones.Hips), false, hemBones);
         }
         w.Paint(w.Box(new Vector3(0, hemY, 0), new Vector3(0.5f, 0.0055f, 0.5f), 0f, lining, HumanBones.Hips), false, hemBones);
-        if (s.Skirt && !coat)
+        if (s.Skirt && s.ShortCoat)
+        {
+            // What shows of a skirt under a short coat: a straight band from inside the coat's hem to its own, for the whole
+            // skirt, which is wider than the coat from the waist down, would come out through it
+            float skirtHem = f.Knee.Y + 0.065f, high = hemY + 0.02f;
+            w.Cylinder(new Vector3(0, (skirtHem + high) / 2f, -0.004f), f.TorsoW * 1.24f + Off, (high - skirtHem) / 2f, 0.004f, bottom, HumanBones.Skirt, 0f, Cloth);
+            w.Paint(w.Box(new Vector3(0, skirtHem, 0), new Vector3(0.5f, 0.0055f, 0.5f), 0f, Shade(bottom, 0.62f), HumanBones.Skirt), false, HumanBones.Skirt);
+        }
+        else if (s.Skirt && !coat)
         {
             float skirtHem = f.Knee.Y + 0.065f;
             w.Capsule(new Vector3(0, f.HipY - 0.01f, 0), new Vector3(0, skirtHem + 0.015f, -0.004f), f.TorsoD * 0.88f + Off, f.TorsoW * 1.55f + Off, bottom, HumanBones.Skirt, 0f, Cloth);
@@ -769,13 +779,10 @@ internal static partial class CharacterModels
         }
         if (s.Hoodie)
         {
-            // A pocket across the front, its edge a shade darker, slanting in to its top at both ends
-            float py = f.WaistY - 0.045f;
-            void Pocket(float half, float grow, Color colour)
-            {
-                w.Paint(w.Box(new Vector3(0, py, f.TorsoD + 0.05f), new Vector3(half * 0.68f + grow, 0.032f + grow, 0.07f), 0f, colour, HumanBones.Spine), false, HumanBones.Spine, HumanBones.Hips);
-                w.Paint(w.Box(new Vector3(0, py - 0.012f, f.TorsoD + 0.05f), new Vector3(half + grow, 0.02f + grow, 0.07f), 0f, colour, HumanBones.Spine), false, HumanBones.Spine, HumanBones.Hips);
-            }
+            // A pocket across the front, its edge a shade darker
+            float py = f.WaistY - (overASkirt ? 0.02f : 0.045f);
+            void Pocket(float half, float grow, Color colour) =>
+                w.Paint(w.Box(new Vector3(0, py, f.TorsoD + 0.05f), new Vector3(half + grow, 0.03f + grow, 0.07f), 0.012f, colour, HumanBones.Spine), false, HumanBones.Spine, HumanBones.Hips);
             Pocket(0.066f, 0.0065f, Shade(top, 0.68f));
             Pocket(0.066f, 0f, Shade(top, 0.93f));
         }
@@ -788,7 +795,7 @@ internal static partial class CharacterModels
             w.Box(Front(0, frontTop - 0.012f) + new Vector3(0, 0, 0.002f), new Vector3(0.008f, 0.012f, 0.004f), 0.003f, new Color(206, 210, 220, 255), HumanBones.Spine, 0f, SurfaceMaterial.Metal);
 
         // Two pocket flaps: on a jacket over the hips, on a coat lower down its tails
-        if (s.Jacket || s.ShortCoat || (coat && !s.Robe))
+        if ((s.Jacket && !overASkirt) || s.ShortCoat || (coat && !s.Robe))
         {
             float pocketY = coat ? f.HipY - 0.03f : f.HipY + (s.ShortCoat ? 0.004f : 0.03f);
             int pocketBone = coat || s.ShortCoat ? HumanBones.Skirt : HumanBones.Hips;
@@ -897,8 +904,8 @@ internal static partial class CharacterModels
 
     /// <summary>
     /// The shafts of a pair of tall boots (plan 47 · WD4; style guide, "The new shapes"), with the clothes, so they go over
-    /// the trousers' legs with an edge of their own: from the shoe up to a little under the knee, cut flat, a band a shade
-    /// darker round the top. Laid before anything else of the clothes, since their cut would carve it.
+    /// the trousers' legs with an edge of their own: from the shoe up to a little under the knee, flat at the top, a band a
+    /// shade darker round it. Laid after everything else of the clothes, since a garment's hem is a cut that would carve them.
     /// </summary>
     private static void BuildBootShafts(SdfModel w, CharacterStyle s, Frame f)
     {
@@ -908,10 +915,12 @@ internal static partial class CharacterModels
         {
             var knee = Side(f.Knee, side);
             var ankle = Side(f.Ankle, side);
-            w.Capsule(ankle + new Vector3(0, 0.02f, 0.002f), knee, r * 0.98f + 0.006f, r + 0.012f, s.Shoes, shin, 0f, Leather);
+            var along = Vector3.Normalize(knee - ankle);
+            var low = ankle + new Vector3(0, -0.012f, 0.002f);
+            float half = (top - low.Y) / 2f;
+            w.Cylinder(low + along * half, r + 0.009f, half, 0.003f, s.Shoes, shin, 0f, Leather, AlignY(along));
+            w.Cylinder(low + along * (2f * half - 0.012f), r + 0.013f, 0.012f, 0.004f, Shade(s.Shoes, 0.78f), shin, 0f, Leather, AlignY(along));
         }
-        w.Box(new Vector3(0, top + 0.1f, 0), new Vector3(0.3f, 0.1f, 0.3f), 0f, s.Shoes, HumanBones.Hips, 0f, op: SdfOp.Cut);
-        w.Paint(w.Box(new Vector3(0, top - 0.012f, 0), new Vector3(0.3f, 0.013f, 0.3f), 0f, Shade(s.Shoes, 0.78f), HumanBones.ShinL), false, HumanBones.ShinL, HumanBones.ShinR);
     }
 
     /// <summary>

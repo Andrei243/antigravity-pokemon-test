@@ -234,7 +234,8 @@ internal static partial class CharacterModels
         GrownSeat(m, f, s.Bottom, skin);
         GrownBaseLayer(m, f, s, upper, dress);
         GrownBlush(m, s, f);
-        if (dress.Wears(s) || s.Boots) GrownClothes(w, s, f, dress);
+        if (dress.Wears(s)) GrownClothes(w, s, f, dress);
+        if (s.Boots) GrownBootShafts(w, s, f);
 
         // The face's place: the surface between the eyes at the head's middle, the eyes a fifth of the head's width
         // apart, and the square the painted face covers

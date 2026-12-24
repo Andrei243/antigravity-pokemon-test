@@ -44,7 +44,9 @@ internal static partial class CharacterModels
         if (s.Robe) return f.Ankle.Y + 0.05f * sz;
         if (s.Coat) return f.Knee.Y - 0.05f * sz;
         if (s.ShortCoat) return f.HipY - 0.36f * (f.HipY - f.Knee.Y);
-        return s.Jacket || s.Hoodie ? f.HipY - 0.035f * sz : f.HipY + 0.05f * sz;
+        // (a jacket of the wardrobe's over a skirt ends as a shirt does: lower, it showed through the skirt's sides)
+        if (s.Hoodie) return f.HipY + (s.Skirt ? 0.05f : 0.018f) * sz;
+        return s.Jacket && !(s.Skirt && s.TopPiece == "top.Jacket") ? f.HipY - 0.035f * sz : f.HipY + 0.05f * sz;
     }
 
     /// <summary>Where a grown skirt's hem is: just above the knee.</summary>
@@ -69,7 +71,6 @@ internal static partial class CharacterModels
         var band = Shade(top, 0.86f);
         float cell = GrownMeshCell;
 
-        if (s.Boots) GrownBootShafts(w, s, f);
         if (dress.Clothed)
         {
             // ---- the sleeves, each cut flat at its hem: the cut face and a strip a cell wide above it a shade darker
@@ -131,7 +132,9 @@ internal static partial class CharacterModels
                 float hips = Math.Max(f.PelvisW * 0.98f, f.ThighOuter + 0.006f * sz) + Off;
                 var tail = w.Capsule(new Vector3(0, f.HipY + 0.04f * sz, -0.004f * sz), new Vector3(0, hemY + 0.01f * sz, -0.008f * sz), hips, hips * (s.Skirt ? 1.24f : 1.12f), top,
                     HumanBones.CoatTail, 0.03f * sz, Cloth);
-                tail.Stretch = new Vector3(1f, 1f, s.Skirt ? 0.82f : 0.74f);
+                tail.Stretch = new Vector3(1f, 1f, 0.8f);
+                // It shares the thighs' weight as a skirt does, or a knee that comes up stands out through its front
+                GrownSkirtOverTheThighs(w, f, hemY, hips, hips * (s.Skirt ? 1.24f : 1.12f), top);
                 w.Box(new Vector3(0, hemY - 0.3f, 0), new Vector3(0.24f * sz, 0.3f, 0.4f), 0f, top, HumanBones.CoatTail, 0f, op: SdfOp.Cut);
                 hemBones = new[] { HumanBones.CoatTail, HumanBones.Hips };
             }
@@ -145,7 +148,15 @@ internal static partial class CharacterModels
                     w.Paint(w.Box(new Vector3(0, hemY + 2.6f * cell, 0), new Vector3(0.25f * sz, 1.6f * cell, 0.25f * sz), 0f, band, HumanBones.Hips, GrownPaintEdge), false, hemBones);
             }
             w.Paint(w.Box(new Vector3(0, hemY, 0), new Vector3(0.6f, 0.9f * cell, 0.6f), 0f, lining, HumanBones.Hips, GrownPaintEdge), false, hemBones);
-            if (s.Skirt && !dress.Coat) GrownSkirt(w, s, f, Off);
+            if (s.Skirt && s.ShortCoat)
+            {
+                // What shows of a skirt under a short coat: a band from inside the coat's hem to its own (the whole skirt, as
+                // wide as the coat from the waist down, came out through it)
+                float hem = GrownSkirtHem(f), high = hemY + 0.02f * sz, r = (Math.Max(f.PelvisW * 0.98f, f.ThighOuter + 0.006f * sz) + Off) * 1.24f - 0.004f;
+                w.Cylinder(new Vector3(0, (hem + high) / 2f, -0.008f * sz), r, (high - hem) / 2f, 0.003f, s.Bottom, HumanBones.Skirt, 0f, Cloth).Stretch = new Vector3(1f, 1f, 0.8f);
+                w.Paint(w.Box(new Vector3(0, hem, 0), new Vector3(0.6f, 0.9f * cell, 0.6f), 0f, Shade(s.Bottom, 0.62f), HumanBones.Skirt, GrownPaintEdge), false, HumanBones.Skirt);
+            }
+            else if (s.Skirt && !dress.Coat) GrownSkirt(w, s, f, Off);
             GrownGarmentFront(w, s, f, dress, hemY, lining);
         }
         else if (s.Skirt && !s.Swimsuit)
@@ -325,14 +336,11 @@ internal static partial class CharacterModels
         }
         if (s.Hoodie)
         {
-            // A pocket across the front, its edge a shade darker, slanting in to its top at both ends
-            float py = f.WaistY - 0.035f * sz;
-            void Pocket(float grow, Color colour)
-            {
-                w.Paint(w.Box(new Vector3(0, py, frontZ), new Vector3(0.05f * sz + grow, 0.036f * sz + grow, 0.08f), 0f, colour, HumanBones.Spine, edge), false, HumanBones.Spine, HumanBones.Hips, HumanBones.Chest);
-                w.Paint(w.Box(new Vector3(0, py - 0.013f * sz, frontZ), new Vector3(0.072f * sz + grow, 0.023f * sz + grow, 0.08f), 0f, colour, HumanBones.Spine, edge), false, HumanBones.Spine, HumanBones.Hips,
+            // A pocket across the front, its edge a shade darker
+            float py = f.WaistY - (s.Skirt ? 0f : 0.018f * sz);
+            void Pocket(float grow, Color colour) =>
+                w.Paint(w.Box(new Vector3(0, py, frontZ), new Vector3(0.066f * sz + grow, 0.034f * sz + grow, 0.08f), 0.014f * sz, colour, HumanBones.Spine, edge), false, HumanBones.Spine, HumanBones.Hips,
                     HumanBones.Chest);
-            }
             Pocket(1.1f * cell, Shade(top, 0.68f));
             Pocket(0f, Shade(top, 0.93f));
         }
@@ -346,7 +354,7 @@ internal static partial class CharacterModels
                 HumanBones.Chest, 0f, SurfaceMaterial.Metal);
 
         // Two pocket flaps: on a jacket over the hips, on a coat lower down its tails
-        if (s.Jacket || s.ShortCoat || (dress.Coat && !s.Robe))
+        if ((s.Jacket && hemY < f.HipY) || s.ShortCoat || (dress.Coat && !s.Robe))
         {
             float pocketY = dress.Coat ? f.HipY - 0.06f * sz : f.HipY + (s.ShortCoat ? -0.015f : 0.005f) * sz;
             int pocketBone = dress.Coat || s.ShortCoat ? HumanBones.CoatTail : HumanBones.Hips;
@@ -471,24 +479,25 @@ internal static partial class CharacterModels
 
     /// <summary>
     /// The shafts of a pair of tall boots on grown legs (plan 47 · WD4; style guide, "The new shapes"): with the clothes,
-    /// over the trousers' legs, from the shoe up round the calf to a hand under the knee, cut flat, a band a shade darker
-    /// round the top. Laid before anything else of the clothes, since their cut would carve it.
+    /// over the trousers' legs, from the shoe up round the calf to a hand under the knee, flat at the top, a band a shade
+    /// darker round it. Laid after everything else of the clothes, since a garment's hem is a cut that would carve them.
     /// </summary>
     private static void GrownBootShafts(SdfModel w, CharacterStyle s, GrownFrame f)
     {
         const SurfaceMaterial Leather = SurfaceMaterial.Leather;
         float sz = f.Size, g = f.Girth, over = 0.008f;
-        float top = f.Ankle.Y + 0.76f * (f.Knee.Y - f.Ankle.Y);
         foreach (var (side, shin) in new[] { (1f, HumanBones.ShinL), (-1f, HumanBones.ShinR) })
         {
             var knee = Side(f.Knee, side);
             var ankle = Side(f.Ankle, side);
             var calf = Vector3.Lerp(knee, ankle, 0.3f) + new Vector3(side * 0.004f * g, 0, -0.012f * g);
-            w.Capsule(ankle + new Vector3(0, -0.006f * sz, 0), calf, 0.036f * g + over, 0.047f * g + over, s.Shoes, shin, 0.01f * sz, Leather);
-            w.Capsule(calf, knee, 0.047f * g + over, 0.049f * g + over, s.Shoes, shin, 0.01f * sz, Leather);
+            // (the last of the shaft is a flat-ended ring, and the tube under it ends inside that)
+            var high = Vector3.Lerp(ankle, knee, 0.76f) + new Vector3(side * 0.003f * g, 0, -0.008f * g);
+            var along = Vector3.Normalize(high - calf with { Y = Math.Min(calf.Y, high.Y - 0.05f * sz) });
+            w.Capsule(ankle + new Vector3(0, -0.006f * sz, 0), high - along * (0.062f * sz), 0.036f * g + over, 0.047f * g + over, s.Shoes, shin, 0f, Leather);
+            w.Cylinder(high - along * (0.03f * sz), 0.049f * g + over, 0.03f * sz, 0.003f * sz, s.Shoes, shin, 0.012f * sz, Leather, AlignY(along));
+            w.Cylinder(high - along * (0.01f * sz), 0.049f * g + over + 0.004f * sz, 0.0115f * sz, 0.003f * sz, Shade(s.Shoes, 0.78f), shin, 0f, Leather, AlignY(along));
         }
-        w.Box(new Vector3(0, top + 0.2f, 0), new Vector3(0.5f, 0.2f, 0.5f), 0f, s.Shoes, HumanBones.Hips, 0f, op: SdfOp.Cut);
-        w.Paint(w.Box(new Vector3(0, top - 0.012f * sz, 0), new Vector3(0.5f, 0.014f * sz, 0.5f), 0f, Shade(s.Shoes, 0.78f), HumanBones.ShinL, GrownPaintEdge), false, HumanBones.ShinL, HumanBones.ShinR);
     }
 
     /// <summary>
@@ -508,6 +517,9 @@ internal static partial class CharacterModels
         var middle = new Vector3(0, 0, -0.02f * sz + f.Forward * 0.3f);
         Vector3 Out(int i) => Vector3.Normalize(neckline[i] - middle with { Y = neckline[i].Y });
         Vector3 At(int i) => neckline[i % n] + Out(i % n) * (0.014f * sz * (0.4f + Behind(i % n))) + new Vector3(0, 0.2f * Thick(i % n), 0);
+        // The garment's own top climbs the back of the neck; the hood lies on the shoulders, only a little higher there than
+        // in front (along that climb it stood up to the jaw like a scarf)
+        neckline = neckline.Select((p, i) => p with { Y = neckline[0].Y + 0.026f * sz * (0.5f - 0.5f * MathF.Cos(i * MathF.Tau / n)) } + Vector3.Normalize(p - new Vector3(0, p.Y, -0.02f * sz + f.Forward * 0.3f)) * (0.018f * sz)).ToArray();
         var nape = neckline[n / 2];
         w.Ellipsoid(nape + new Vector3(0, -0.055f, -0.03f) * sz, new Vector3(0.085f, 0.075f, 0.036f) * sz, top, HumanBones.Chest, 0.02f * sz, Cloth, Pitch(0.15f));
         for (int i = 0; i < n; i++)

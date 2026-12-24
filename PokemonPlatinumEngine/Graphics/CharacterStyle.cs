@@ -247,7 +247,7 @@ internal sealed class CharacterStyle
                     // (and any of WD4's shapes puts it off too, or it would band their cuffs and flap their pockets)
                     if (g.PutsOffAJacket) s.Jacket = g.Jacket;
                     (s.Robe, s.Hood, s.ShortCoat) = (g.Robe, g.Hood, g.ShortCoat);
-                    if (g.Buttoned || g.ShortCoat) s.Buttoned = g.Buttoned;
+                    if (g.Buttoned || g.ShortCoat || g.Robe) s.Buttoned = g.Buttoned;
                     // A vest is the garment's colour, and the shirt under it the accent's
                     s.Vest = g.Vest ? s.Top : null;
                     if (g.Vest) s.Top = s.Accent;
