@@ -5,6 +5,7 @@ using System.Linq;
 using PokemonPlatinumEngine.Battle.Sim;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.Graphics;
 using PokemonPlatinumEngine.OpenWorld;
 using PokemonPlatinumEngine.Overworld;
 
@@ -160,6 +161,15 @@ public class OpenFishingTests
         });
     }
 
+    [Fact]
+    public void ThePlayersGrownLookHoldsTheRod()
+    {
+        var plain = CharacterStyle.For(CharacterStyle.InKit("DAWN", CharacterKit.Grown));
+        var holding = CharacterStyle.For(CharacterStyle.Holding(CharacterStyle.InKit("DAWN", CharacterKit.Grown), HeldProp.Rod));
+        Assert.Equal(HeldProp.Rod, holding.Holds);
+        Assert.Equal((CharacterKit.Grown, plain.Build, plain.Hair), (holding.Kit, holding.Build, holding.Hair));
+    }
+
     public static TheoryData<string> OpenRegionIds => new(RegionDatabase.All.Where(r => r.Field == FieldKind.Open).Select(r => r.Id));
 
     [Theory]
@@ -171,15 +181,18 @@ public class OpenFishingTests
             foreach (var zone in map.Zones.Where(z => z.Water))
             {
                 waters++;
+                // (its sea wall stands sixteen metres over it: rulings, "Fishing in the open maps")
+                if (zone.Name == "levincia_sea") { Assert.Empty(zone.Fishing); continue; }
                 Assert.True(zone.Fishing.Count > 0, $"{map.Name}'s {zone.Name} has nothing for a rod");
-                int low = zone.Slots.Concat(zone.Fishing.Where(s => !s.Ours)).Min(s => s.MinLevel);
+                int low = zone.Slots.Where(s => !s.Ours).Min(s => s.MinLevel) - 2, high = zone.Slots.Max(s => s.MaxLevel);
                 foreach (var slot in zone.Fishing)
                 {
                     var species = PokemonDatabase.Get(slot.Species) ?? PokemonDatabase.SpeciesOfForm(slot.Species);
                     Assert.True(species != null, slot.Species);
                     // Nothing with wings and no fins comes up on a line
                     Assert.DoesNotContain(species!.Name, new[] { "Wingull", "Pelipper", "Ducklett", "Swanna", "Cramorant", "Drifloon", "Cormoran" });
-                    Assert.InRange(slot.MinLevel, low, 72);
+                    Assert.InRange(slot.MinLevel, low, high);
+                    Assert.InRange(slot.MaxLevel, slot.MinLevel, high);
                 }
             }
         Assert.True(waters > 0, $"{region} has no water zone");

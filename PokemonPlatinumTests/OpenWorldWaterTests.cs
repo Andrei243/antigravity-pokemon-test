@@ -268,7 +268,34 @@ public class OpenWorldWaterTests
                     came |= field.Wild.All.Any(w => w.Zone == zone);
                 });
                 Assert.True(came, $"nobody came out in {zone.Name}");
+                // And it is fished from dry land somewhere (rulings, "Fishing in the open maps")
+                if (zone.Fishing.Count > 0) Assert.True(FishedFrom(map, zone, swum) != null, $"no line cast from dry land comes down in {zone.Name}");
             }
+    }
+
+    /// <summary>A dry walkable place within a cast of a zone's water that a line cast from comes down in it, and the way to face; null where there is none.</summary>
+    private static (OpenPos At, int Yaw)? FishedFrom(OpenMap map, OpenZone zone, List<OpenPos> swum)
+    {
+        foreach (var water in swum)
+            for (int way = 0; way < 8; way++)
+                for (double off = 1.5; off <= OpenFishing.Reach; off += 1)
+                {
+                    double x = water.MetresX - Math.Sin(way * Math.PI / 4) * off, z = water.MetresZ - Math.Cos(way * Math.PI / 4) * off;
+                    double surface = map.Ground.WaterAt(water.MetresX, water.MetresZ)!.Value;
+                    if (map.Ground.Footing(x, z, surface + OpenFishing.Drop, surface - 0.2, walkableOnly: true) is not { } ground) continue;
+                    if (map.Ground.WaterAt(x, z) is { } wet && wet > ground.Y) continue;
+                    var at = OpenPos.FromMetres(x, ground.Y, z);
+                    if (OpenFishing.Cast(map, at, way * OpenYaw.Turn / 8)?.Zone == zone) return (at, way * OpenYaw.Turn / 8);
+                }
+        return null;
+    }
+
+    [Fact]
+    public void ALineIsCastOffPescarusasQuayOverItsOwnEdge()
+    {
+        var map = OpenRegions.Load(RegionDatabase.Get(RegionDatabase.Carpathia)!).Single(m => m.Name == "Carpathia");
+        lock (OpenRegions.Reading)
+            Assert.Equal("pescarusa_sea", OpenFishing.Cast(map, OpenPos.FromMetres(1479.6, 4, 884), OpenYaw.East)?.Zone?.Name);
     }
 
     [Fact]

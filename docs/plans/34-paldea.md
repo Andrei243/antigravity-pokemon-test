@@ -861,3 +861,7 @@ One session, in its own worktree beside three others (nothing timed). The ruling
 **Findings, unchanged**: the canyon's rock is the grey every hill of the open world is, not red; a battle on bare stone or in a cave is fought in a cave's stage, as everywhere; the lagoon's Tentacool, Chinchou and Horsea and the tarn's Seel and Lapras come out on the shore (wild Pokémon that swim are another session's); the land beyond the wall is the horizon's hills and not the sea.
 
 **Left for session two**: the list under "PD11" above. Kieran's seat in the count is 6; `kieran_club` is off the map until his match; Cyrano says he will send word.
+
+**The water's own Pokémon and the rods (2026-12-24)**: zones of the water, each with a `fishing` table but Levincia's (its sea wall is too high to fish from), lie off Cabo Poco, Poco Path, the South
+Province's Area One, Porto Marinada and Levincia, in Cascarrafa's basin and Casseroya Lake (on the Town Map since), and in the Terarium's sea,
+waterhole and tarn, where only zones were added: the lagoon's and the tarn's fish on the shore's own land zones are still there.

@@ -124,7 +124,7 @@ public class PaldeaTests
             // and in its waters (rulings, "Wild Pokémon that swim in the open maps")
             "cabo_sea", "poco_sea", "area_one_sea", "marinada_sea", "levincia_sea", "cascarrafa_basin", "casseroya_lake" }.OrderBy(n => n), map.Zones.Select(z => z.Name).OrderBy(n => n));
         // (a row of our own species keeps its own levels after the Hall of Fame: plan 03 · D15, PaldeaPostgameTests)
-        foreach (var slot in map.Zones.SelectMany(z => z.Slots).Where(s => !s.Ours))
+        foreach (var slot in map.Zones.SelectMany(z => z.Slots.Concat(z.Fishing)).Where(s => !s.Ours))
         {
             Assert.NotNull(PokemonDatabase.Get(slot.Species));
             Assert.InRange(slot.MinLevel, 2, 48);

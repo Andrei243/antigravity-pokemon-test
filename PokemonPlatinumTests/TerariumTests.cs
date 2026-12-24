@@ -56,7 +56,7 @@ public class TerariumTests
         // What the second session brings is met nowhere yet: the regions' first partners, the paradox Pokémon, Terapagos, Pecharunt
         string[] later = RegionDatabase.All.SelectMany(r => r.Starters).Concat(new[] { "Gouging Fire", "Raging Bolt", "Iron Crown", "Iron Boulder", "Walking Wake",
             "Iron Leaves", "Terapagos", "Pecharunt", "Hydrapple", "Archaludon" }).ToArray();
-        foreach (var slot in map.Zones.SelectMany(z => z.Slots.Concat(z.Rustle)))
+        foreach (var slot in map.Zones.SelectMany(z => z.Slots.Concat(z.Rustle).Concat(z.Fishing)))
         {
             var species = PokemonDatabase.Get(slot.Species) ?? PokemonDatabase.SpeciesOfForm(slot.Species);
             Assert.True(species != null, slot.Species);

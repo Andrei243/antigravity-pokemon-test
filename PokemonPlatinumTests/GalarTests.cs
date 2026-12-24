@@ -142,7 +142,7 @@ public class GalarTests
         // Wild Pokémon live in the grass of the two routes and the Wild Area, every row a species of the data, the routes'
         // at their first levels (the Wild Area's are GalarWildAreaTests')
         Assert.Equal(new[] { "route1_west", "route1_east", "route2_south", "route2_north", "route2_lake" }, map.Zones.Where(z => z.Place is "galar_route_1" or "galar_route_2").Select(z => z.Name));
-        foreach (var slot in map.Zones.Where(z => z.Place is "galar_route_1" or "galar_route_2").SelectMany(z => z.Slots))
+        foreach (var slot in map.Zones.Where(z => z.Place is "galar_route_1" or "galar_route_2").SelectMany(z => z.Slots.Concat(z.Fishing)))
         {
             Assert.True(PokemonDatabase.Get(slot.Species) != null || PokemonDatabase.SpeciesOfForm(slot.Species) != null, slot.Species);
             Assert.InRange(slot.MinLevel, 2, 7);

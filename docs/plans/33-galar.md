@@ -389,3 +389,8 @@ In a worktree beside three other agents (nothing was timed). The rulings' "The C
 the voices designed by ear (Calyrex's above all); the Galarian Star Tournament; the bot's way and `profile` in the tundra; species of ours in its
 zones; the temples' doors drawn open and the wooden king drawn with his crown (both are told, and drawn as they were), and the two strips of turned earth drawn at all; the birds truly roaming; falls counted over a whole
 adventure, and the lair's berries and hikers on the way.
+
+**The water's own Pokémon and the rods (2026-12-24)**: zones of the water lie in Galar (Route 2's lake, Hulbury's harbour, Circhester Bay, the
+Lake of Outrage, Lake Miloch, Bridge Field's river), on the Isle of Armor and in the Crown Tundra, each with a `fishing` table; rulings, "Wild
+Pokémon that swim in the open maps" and "Fishing in the open maps". Lake Axewell and the Giant's Mirror are shallower than a body swims in, so
+they have none until their ground is lowered.

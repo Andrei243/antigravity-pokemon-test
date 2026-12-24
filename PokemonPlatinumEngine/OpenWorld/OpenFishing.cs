@@ -11,8 +11,8 @@ public sealed record OpenCast(OpenPos Float, OpenZone? Zone);
 
 /// <summary>
 /// The three rods in an open map (rulings, "Fishing in the open maps"): a cast flies straight ahead of whoever stands on
-/// the ground and comes down on the first water deep enough to be swum within <see cref="Reach"/>, over an edge no
-/// more than <see cref="Drop"/> high and with nothing between the eyes and the float; what bites is the
+/// the ground and comes down on the first water deep enough to be swum within <see cref="Reach"/> with nothing in the
+/// way of a line thrown out at the eyes' height and dropped (so over a quay's lip, and never through a wall or a deck), over an edge no more than <see cref="Drop"/> high; what bites is the
 /// <see cref="OpenZone.Fishing"/> table of the zone of the water there, one table for the three rods, of which each rod
 /// hooks its share (<see cref="Bites"/>). The cast itself (its stages, the bite's moment) is the grid's
 /// <see cref="FishingAttempt"/>. GPU-free; draws only from the generator it is handed.
@@ -65,10 +65,10 @@ public static class OpenFishing
             if (surface > feet.MetresY + Wade || surface < feet.MetresY - Drop) continue;
             if (OpenWildField.Afloat(map, null, at.X, at.Z) == null) continue;
             var float_ = at with { Y = OpenPos.Millimetres(surface) };
+            // Out level from the eyes, then down: something as high as the eyes stops every cast beyond it, a deck only what is under it
             var eyes = new OpenVec(feet.MetresX, feet.MetresY + Eyes, feet.MetresZ);
-            var line = OpenVec.Of(float_) - eyes;
-            double length = Math.Sqrt(line.X * line.X + line.Y * line.Y + line.Z * line.Z);
-            if (map.Ground.Raycast(eyes, line * (1 / length), length) is not null) return null;
+            if (map.Ground.Raycast(eyes, new OpenVec(wayX, 0, wayZ), ahead) is not null) return null;
+            if (map.Ground.Raycast(new OpenVec(at.MetresX, eyes.Y, at.MetresZ), new OpenVec(0, -1, 0), eyes.Y - surface) is not null) continue;
             // (the later of two zones over one another, as an area's is)
             return new OpenCast(float_, map.Zones.LastOrDefault(z => z.Water && z.HoldsWater(at.X, at.Z, float_.Y)));
         }

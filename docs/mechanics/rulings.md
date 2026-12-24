@@ -14981,8 +14981,9 @@ The three rods are used from the bag in an open map as on the grid, and what fol
 original's fishing task: the wait, the "!" and the rod's moment to press in, the timing assist, the words). Ours:
 
 - **Where a line goes.** Straight ahead of the way the player faces, onto the first water deep enough to swim (over 1.1 m)
-  between one and eight metres off, no more than six metres below the feet, with nothing standing between. Fished on foot:
-  whoever rides gets off, and nobody casts while swimming.
+  between one and eight metres off and no more than six metres below the feet. The line flies out level with the eyes and drops: it goes over
+  a quay's edge and a kerb, never through a wall or a deck. Fished on foot: whoever rides gets off, and nobody casts while
+  swimming. Levincia's sea has no table: its sea wall stands sixteen metres over it, so no line reaches it.
 - **What bites** is the `fishing` table of the zone of the water the float lies in: **one table for the three rods**, since
   Sword and Shield have one rod. The **Old Rod** hooks its commonest species alone, the **Good Rod** those that make fifteen
   in a hundred or more, the **Super Rod** every one. Whether anything bites at all is Platinum's chance: 25, 50 and 75 in a

@@ -22765,6 +22765,14 @@ way 1, from answer 1
 from an obstacle, with no field move and no badge
 way -
   > A steep, rough wall of rock. A Pokémon might be able to scale it.
+=== common.RodFisher
+from a trainer with lines of their own
+way -
+  Anyone> A line of its own.
+  Fisherman> No rod of your own? Have this old one. Stand on the bank, face the water and cast. It only brings up the commonest fish, but it's a start.
+  > Lucas received the Old Rod!
+  > Lucas put it away in the Key Items pocket.
+  * fanfare FanfareKeyItem
 === common.RoyaleChallenger
 from a trainer with lines of their own
 way 0
