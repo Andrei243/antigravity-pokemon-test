@@ -1,113 +1,84 @@
 # Mantine sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/mantine.py -- <the export's Mantine.glb> <out.glb>
-# Grown from mantyke.py: the same domed body with its face on the front, the wings laid on the fins the same way and
-# coloured by the same line along their middle, the eyes made the same way, smaller.
 #
-# From the references: a great manta. A round body, navy on top and pale lilac beneath, the lilac face up to a little
-# over the eyes; wide diamond wings swept back to pointed tips that lift a little, navy on top, lilac beneath, the
-# navy running over the leading edge onto the underside in a band of sawteeth; two navy head fins rising from the top
-# of the head like broad rounded paddles; small round black eyes with a white glint; a small cat's mouth; three gill
-# slits on each lower side; a long thin pale tail ending in a flat fin. The Remoraid often drawn under its wing is
-# left out.
+# Grown from mantyke.py (Ray: its body and its wings as one mass; its feelers, its marks). From the references: a great
+# ray, midnight blue above and pale lilac beneath, its body round as a pillow and its wings long, arched and swept, the
+# blue coming over their front edge in a row of points; two blunt feelers leaning forward from its brow; small round eyes
+# with a white middle, a small smile with two fangs drawn under it, two slits on each side; a pale blue ribbon of a tail;
+# and a small green Remoraid held under its +X wing.
+# It is banked and its nose is up: the front camera looks at its belly and the points along its wings, the back camera
+# down on the whole of its cape.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, unit, eye_look, tri, args
+from sculptkit import Kit, ell, inside, smoothstep, unit, spline, sibling, args
 
-src, out = args()
-k = Kit(src, coat="scales")
+my, fi = sibling("mantyke"), sibling("finneon")
+Swim, Ray, pad, loft, ramp, eyes_of, so, mark, feelers, fin_weights = fi.Swim, my.Ray, fi.pad, fi.loft, fi.ramp, fi.eyes_of, fi.so, my.mark, my.feelers, my.fin_weights
+vane = sibling("glacirune").vane
 
-NAVY, LILAC, TAIL, INK = "#2C3C6C", "#D8CCEA", "#B4C6EA", "#161A2C"
+NAVY, NAVY2, NAVY3, LILAC, LILAC2, LILAC3, INK = "#14365E", "#1D4C7C", "#0D2850", "#D6C5E4", "#E8DAF1", "#BFABD4", "#14141E"
+TAIL, TAIL2, GREEN, GREEN2, GREEN3 = "#A9CFEA", "#D2EAFA", "#9FC0B0", "#C6D8CA", "#7FA595"
 
-# ---- the body: a round dome, longer than wide, the face a big rounded front on it
-k.add("body", ell((0, 0.02, 0.115), (0.13, 0.17, 0.085)), NAVY, "body")
-k.add("face", ell((0, -0.085, 0.112), (0.118, 0.095, 0.082)), NAVY, "head")
+C = np.array([0, 0, 0.135])
+RAY = Ray([(0.04, -0.12, 0.13, 0.163, 0.046, 0.0), (0.125, -0.115, 0.135, 0.172, 0.036, 0.03), (0.2, -0.1, 0.115, 0.192, 0.0245, 0.075), (0.275, -0.07, 0.094, 0.207, 0.0195, 0.09), (0.35, -0.028, 0.088, 0.212, 0.017, 0.086), (0.415, 0.02, 0.094, 0.205, 0.0155, 0.066), (0.462, 0.058, 0.103, 0.193, 0.0135, 0.04), (0.48, 0.078, 0.1, 0.187, 0.008, 0.015)], thin=0.32)
+BODY, R = np.array([0, -0.005, 0.13]), np.array([0.163, 0.175, 0.111])
+BROW = ([0, 0.03, 0.066, 0.1, 0.135, 0.17, 0.2, 0.5], [0.188, 0.194, 0.21, 0.206, 0.186, 0.17, 0.165, 0.165])
+# the hem of the blue under each wing: how far behind the front edge it comes, in points
+TEETH = ([0.11, 0.185, 0.193, 0.238, 0.246, 0.292, 0.3, 0.345, 0.353, 0.395, 0.402, 0.5], [0.05, 0.12, 0.07, 0.108, 0.058, 0.092, 0.044, 0.07, 0.024, 0.046, 0.008, 0.005])
 
-# ---- the wings: wide diamonds from the body's sides, swept back to pointed tips that lift a little, thinning out
-WC, WR = np.array([0.29, 0.035, 0.115]), np.array([0.2, 0.15, 0.028])
-P_, RISE, ARCH, SWEEP = 1.3, -1.2, 6.0, 0.75
-def pitch(t):                       # the leading edge held high, so the lilac underside faces forward as in the art
-    return 2.6 * (0.6 + 0.8 * t)
-def diamond(V):
-    V = V.copy()
-    r2 = np.hypot(V[:, 0], V[:, 1])
-    rp = (np.abs(V[:, 0]) ** P_ + np.abs(V[:, 1]) ** P_) ** (1 / P_)
-    s = np.where(rp > 1e-6, r2 / np.maximum(rp, 1e-6), 1.0)
-    V[:, 0] *= s; V[:, 1] *= s
-    t = np.clip((V[:, 0] + 0.6) / 1.6, 0, 1)
-    V[:, 2] *= 1 - 0.4 * t
-    V[:, 2] += RISE * t * t + ARCH * t * (1 - t) - pitch(t) * V[:, 1]
-    V[:, 1] += SWEEP * t * t
-    return V
-k.add("wing", ell(WC, WR, deform=diamond, sub=5), NAVY, "fin{s}", mirror=True)
 
-def wing_t(ax):
-    return np.clip(((ax - WC[0]) / WR[0] + 0.6) / 1.6, 0, 1)
-def wing_mid(ax, y):
-    t = wing_t(ax)
-    yu = (y - WC[1]) / WR[1] - SWEEP * t * t
-    return WC[2] + WR[2] * (RISE * t * t + ARCH * t * (1 - t) - pitch(t) * yu)
-def wing_front(ax):
-    xu = np.clip((ax - WC[0]) / WR[0], -1, 1)
-    yu = -(1 - np.abs(xu) ** P_) ** (1 / P_)
-    return WC[1] + WR[1] * (yu + SWEEP * wing_t(ax) ** 2)
+def remoraid(k, at):
+    """The small fish that rides under the wing: a loose body with its fins, its eye a ring."""
+    b = Swim(k, at, yaw=48, pitch=-14, roll=0); kw = dict(fuse=False, surface="skin")
+    V, F = loft([(-0.05, 0.002, 0.004, 0.004), (-0.046, 0.002, 0.012, 0.011), (-0.03, 0.001, 0.0215, 0.018), (-0.005, 0, 0.0255, 0.0205), (0.02, 0, 0.019, 0.015), (0.042, 0.001, 0.0095, 0.008), (0.056, 0.001, 0.006, 0.005)], seg=20, n=20)
+    b.add("rem", (V + at, F), None, "body", tint=ramp((V[:, 2] / 0.025 + 1) / 2, [(0, GREEN2), (0.4, GREEN), (0.75, GREEN), (1, GREEN3)]), **kw)
+    for i, (r, e, w, t, n, m) in enumerate((((0, 0.05, 0.002), (0.006, 0.093, 0.03), 0.017, 0.004, (0.9, -0.3, 0), 0.7), ((0, 0.05, 0.0), (0.006, 0.088, -0.034), 0.017, 0.004, (0.9, -0.3, 0), 0.7), ((0, -0.012, 0.02), (0, 0.016, 0.043), 0.012, 0.004, (1, -0.2, 0), 0.6), ((0, 0.0, -0.02), (0.004, 0.026, -0.04), 0.011, 0.004, (1, -0.2, 0), 0.6))):
+        s, u = pad(at + r, at + e, w, t, n, most=m, sub=12, seg=10); b.add(f"remfin{i}", s, None, "body", tint=ramp(u, [(0, GREEN), (1, "#D2DCD2")]), **kw)
+    s, u = pad(at + (0.015, -0.015, -0.006), at + (0.045, 0.012, -0.012), 0.01, 0.004, (0.4, -0.8, 0.5), most=0.65, sub=12, seg=10)
+    b.add("remarm", s, None, "body", tint=ramp(u, [(0, GREEN), (1, "#D2DCD2")]), **kw)
+    for s in (1, -1):
+        for j, (r, c) in enumerate(((0.0088, INK), (0.0066, "#EEF2EE"), (0.0034, INK))):
+            b.add(f"remeye{s}{j}", ell(at + np.array([(0.0148 + 0.0011 * j) * s, -0.03, 0.0065]), (0.0035, r, r), sub=2), c, "body", **kw)
 
-# Lilac beneath the line along the wings' middle and over the face, a little above the eyes
-def lilac(P):
-    ax, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]
-    face = smoothstep(-0.03, -0.12, y) * (1 - smoothstep(0.1, 0.16, ax))
-    line = (wing_mid(ax, y) - 0.005) * (1 - face) + 0.172 * face
-    return inside(z - line, 0.003)
-k.paint(lilac, LILAC)
-# The navy running over each wing's leading edge onto the underside, its back edge cut into sawteeth
-def teeth(P):
-    ax, y = np.abs(P[:, 0]), P[:, 1]
-    xu = (ax - WC[0]) / WR[0]
-    depth = WR[1] * (0.32 + 0.2 * tri(xu * 2.6 + 0.25))
-    wing = smoothstep(0.13, 0.17, ax)
-    return inside(y - (wing_front(ax) + depth), 0.0025) * wing
-k.paint(teeth, NAVY)
 
-# ---- the head fins: broad rounded paddles rising from the top of the head, flat front to back
-FIN = [(0.04, -0.11, 0.175), (0.048, -0.112, 0.23), (0.057, -0.104, 0.275), (0.062, -0.09, 0.3)]
-k.add("headfin", blade(FIN, [0.017, 0.022, 0.024, 0.017], (0, 1, 0), 0.55), NAVY, "head", mirror=True)
+def mantine(src, out):
+    k = Kit(src, coat="skin"); b = Swim(k, C, yaw=13, pitch=-19, roll=10); level = Swim(k, C, yaw=13)
+    def belly(V):
+        V = V.copy(); f = np.clip(V[:, 1], 0, 1); V[:, 0] *= 1 - 0.16 * f ** 2; V[:, 2] *= 1 - 0.14 * f ** 2
+        return V
+    b.add("body", ell(BODY, R, deform=belly), LILAC, "body"); b.add("wing", RAY.wing(), LILAC, "fin{s}", mirror=True)
+    # over a place: the brow's line on the body, the wing's own middle beyond it; the blue comes under in points
+    def blue(P):
+        x = np.abs(P[:, 0]); w = smoothstep(0.155, 0.17, x); z = P[:, 2]
+        body = inside(np.interp(x, *BROW) - 0.05 * smoothstep(0.0, 0.14, P[:, 1]) - z, 0.004)
+        top = inside(RAY.mid(x, P[:, 1]) - z, 0.0035); under = inside(P[:, 1] - RAY.lead(x) - np.interp(x, *TEETH), 0.0035) * inside(RAY.mid(x, P[:, 1]) - z - 0.042, 0.004)
+        return body * (1 - w) + np.maximum(top, under) * w
+    b.paint(lambda P: 0.8 * smoothstep(0.1, 0.18, P[:, 2]) * smoothstep(0.02, -0.08, P[:, 1]), LILAC2); b.paint(lambda P: 0.7 * smoothstep(0.09, 0.035, P[:, 2]), LILAC3)
+    b.paint(blue, NAVY); b.paint(lambda P: 0.8 * blue(P) * smoothstep(0.05, -0.08, P[:, 1] - RAY.lead(P[:, 0]) - 0.02) * smoothstep(0.02, 0.05, P[:, 2] - RAY.mid(P[:, 0], P[:, 1]) + 0.03), NAVY2)
+    b.paint(lambda P: 0.6 * blue(P) * smoothstep(0.03, 0.12, P[:, 1]), NAVY3)
+    tree = b.skin(0.0056, 5)
+    root = level.back(b.out(np.array([0.064, -0.085, 0.205])))
+    feelers(level, root, [(0.066, root[1] - 0.008, root[2] + 0.055), (0.066, root[1] - 0.034, root[2] + 0.108), (0.064, root[1] - 0.07, root[2] + 0.148), (0.063, root[1] - 0.085, root[2] + 0.16)], [0.0175, 0.02, 0.0235, 0.0265, 0.0255], (NAVY3, NAVY, NAVY2))
+    # its small smile with the two fangs' lines, and the slits on each side
+    f = so.Face(tree, (0, -0.175, 0.153), (0, -1, 0.1))
+    mark(b, "smile", f, so.stroke([(-0.038, 0.004), (-0.02, -0.0045), (0, -0.0065), (0.02, -0.0045), (0.038, 0.004)], 0.0062), INK, "head")
+    for i, (u, v) in enumerate(((-0.019, -0.004), (0.019, -0.004))):
+        mark(b, f"fang{i}", f, so.stroke([(u, v), (u * 1.04, v - 0.0125)], 0.0052), INK, "head", 0.003)
+    for s in (1, -1):
+        f = so.Face(tree, (0.128, -0.1, 0.095), (0.82, -0.72, -0.3), s)
+        for i, u in enumerate((-0.0125, 0.0125)):
+            mark(b, f"slit{s}{i}", f, so.stroke([(u - 0.0125, -0.0165), (u + 0.002, -0.002), (u + 0.0115, 0.0165)], 0.0072), INK)
+    # the tail: a ribbon of pale blue that runs back and to +X
+    q = math.radians(48); a = level.back(b.out(np.array([0, 0.15, 0.1]))); d = np.array([math.sin(q), math.cos(q), 0]); L = spline([a + d * t + (0, 0, z) for t, z in ((-0.02, 0.01), (0.05, -0.018), (0.12, -0.024), (0.19, -0.008), (0.26, -0.03))], n=26)
+    w = np.interp(np.linspace(0, 1, 26), [0, 0.2, 0.42, 0.7, 0.9, 1], [0.008, 0.018, 0.024, 0.02, 0.009, 0.001]); s, t, u, _ = vane(L, w, w, (math.cos(q), -math.sin(q), 0.25), 0.016)
+    level.add("tail", s, None, "tail", tint=ramp((u + 1) / 2, [(0, TAIL), (0.5, TAIL2), (1, TAIL2)]), fuse=False, surface="skin")
+    remoraid(k, np.array([0.225, -0.005, 0.142]))
+    place, n = (0.09, -0.134, 0.178), (0.5, -0.85, 0.22)
+    k.weigh = fin_weights(b, 0.115, 0.21, head=(-0.03, -0.09), tail=(0.12, 0.17)); fi.build_worn(b, ("smile", "fang", "slit"), voxel=0.0056, smooth=5, band=0.004)
+    eyes_of(b, tree, place, n, (0.0205, 0.0205), so.oval(1, 1), [(None, INK, None), (so.oval(0.44, 0.44), "#FFFFFF", None)], INK, brow=(0.32, 0.45), line=0.26, fine=0.012, rim=1.0)
+    k.export(out)
 
-# ---- the tail: long and thin, pale, ending in a flat fin
-TL = [(0, 0.17, 0.1), (0.0, 0.26, 0.093), (0.02, 0.34, 0.085), (0.05, 0.41, 0.083)]
-k.add("tail", tube(TL, [0.016, 0.01, 0.007, 0.006]), TAIL, "tail", fuse=False, surface="skin")
-k.add("tailfin", blade([(0.045, 0.4, 0.083), (0.07, 0.45, 0.084), (0.1, 0.5, 0.086), (0.125, 0.535, 0.09)],
-                       [0.008, 0.022, 0.02, 0.004], (0, 0, 1), 0.3), TAIL, "tail", fuse=False, surface="skin")
 
-# ---- the mouth: a small cat's mouth, one ink line of two curves meeting in the middle
-CK, CL = srgb(INK), srgb(LILAC)
-def mouth(u, v):
-    c = np.tile(CL, (len(u), 1))
-    c[(np.abs(v - (0.55 * np.abs(np.abs(u) - 0.5) - 0.15)) < 0.2) & (np.abs(u) < 0.95)] = CK
-    return c
-k.decal((0, -0.18, 0.13), unit(0, -1, 0.15), (0.026, 0.014), mouth, eps=0.004, rings=12, segs=48)
-
-# ---- three gill slits on each lower side of the front
-def gills(u, v):
-    c = np.tile(CL, (len(u), 1))
-    for v0 in (-0.6, 0.0, 0.6):
-        c[(np.abs(v - v0 - 0.15 * u * u) < 0.16) & (np.abs(u) < 0.85)] = CK
-    return c
-k.decal((0.09, -0.125, 0.09), unit(0.6, -0.7, -0.35), (0.024, 0.02), gills, eps=0.004, rings=14, segs=48,
-        mirror=True)
-
-k.build(voxel=0.005, smooth=5)
-
-# ---- the eyes: small and round, black with a white glint toward the top inner side. u is outward on both.
-CW = np.array([1.0, 1.0, 1.0])
-def eye(u, v):
-    c = np.tile(CL, (len(u), 1))
-    c[np.sqrt(u * u + v * v) < 0.82] = CK
-    c[((u + 0.2) ** 2 + (v - 0.24) ** 2) < 0.28 ** 2] = CW
-    return c
-def eyes(state):
-    dn = unit(0.35, -0.9, 0.25)
-    k.decal((0.06, -0.165, 0.158), dn, (0.021, 0.022), eye_look(state, eye, CL, CK, line=0.17), eps=0.005,
-            rings=20, segs=56, mirror=True)
-
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    mantine(*args())
