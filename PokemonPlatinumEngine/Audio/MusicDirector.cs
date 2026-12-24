@@ -70,7 +70,9 @@ public enum MusicRole
     /// <summary>The World Tournament's hall, its battles and its wins (plan 14 · B11; songs of our own in <c>common/tournament</c>).</summary>
     Tournament, BattleTournament, VictoryTournament,
     /// <summary>A battle against Lockwork's agents and admins (plan 44 · SD3; a clipped march of our own in <c>common</c>, Team Galactic's while it is missing).</summary>
-    BattleLockwork
+    BattleLockwork,
+    /// <summary>The title's menu, once a button has opened it: the opening's song (<see cref="Title"/>) is the film's.</summary>
+    TitleMenu
 }
 
 /// <summary>
@@ -169,6 +171,7 @@ public static class MusicDirector
         MusicRole.BattleTournament => "tournament/battle",
         MusicRole.VictoryTournament => "tournament/victory",
         MusicRole.BattleLockwork => "battle_lockwork",
+        MusicRole.TitleMenu => "title_menu",
         _ => throw new ArgumentOutOfRangeException(nameof(role))
     };
 
@@ -197,6 +200,7 @@ public static class MusicDirector
         MusicRole.BattleTournament => MusicRole.BattleGymLeader,
         MusicRole.VictoryTournament => MusicRole.VictoryGymLeader,
         MusicRole.BattleLockwork => MusicRole.BattleGalactic,
+        MusicRole.TitleMenu => MusicRole.Title,
         _ => null
     };
 

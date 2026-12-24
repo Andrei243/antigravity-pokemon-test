@@ -60,7 +60,7 @@ public sealed class AudioMixer
         highPassCoef = 1f / (1f + MathF.Tau * 30f / rate);
     }
 
-    private const float FadeOutTime = 0.45f;
+    internal const float FadeOutTime = 0.45f;
     private const float FanfareDuckTime = 0.12f;
     private const float ResumeTime = 0.6f;
     private const float FanfareTail = 0.35f;
