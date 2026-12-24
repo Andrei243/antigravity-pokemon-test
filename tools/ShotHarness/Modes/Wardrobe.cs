@@ -199,10 +199,10 @@ partial class Harness
     /// <summary>What a row of WD4's is, in a word: the shapes the boards go through, in the rows' own order.</summary>
     private static string ShapeName(Garment g) => g.Boots ? "boots" : g.Robe ? "robe" : g.Vest ? "vest" : g.ShortCoat ? g.Hood ? "parka" : "short_coat" : g.Hood ? "hoodie" : g.Buttoned ? "buttoned_coat" : "jacket";
 
-    /// <summary>One row of each of WD4's shapes, proposed or sold.</summary>
+    /// <summary>One row of each of WD4's shapes, as sold.</summary>
     private static List<Garment> NewShapesOf() => NewRows().GroupBy(ShapeName).Select(s => s.First()).ToList();
 
-    private static IEnumerable<Garment> NewRows() => ClothingDatabase.Proposed.Values.SelectMany(p => p).Concat(ClothingDatabase.All)
+    private static IEnumerable<Garment> NewRows() => ClothingDatabase.All
         .Where(g => g.Boots || g.Robe || g.Vest || g.ShortCoat || g.Hood || g.Buttoned || g.Jacket);
 
     /// <summary>A garment with plain things round it: no hat, no bag, the boy in trousers and the girl in a skirt.</summary>
@@ -210,9 +210,9 @@ partial class Harness
         (Outfit.Own with { Hat = "no_hat", Bag = "no_bag", Top = "cable_jumper", Bottoms = look == "PLAYER" ? "denim_jeans" : "navy_skirt" }).With(g.Slot, g.Id);
 
     /// <summary>
-    /// The new shapes of plan 47 · WD4, for the user to look at before a counter sells one: each from four sides on both
+    /// The new shapes of plan 47 · WD4, for the user to look at as a counter sells them: each from four sides on both
     /// players in both makings (16), what a hood meets on a back (17), boots over what they are worn with (18), every
-    /// proposed row in its colours by its counter (19) and one of each in motion (20).
+    /// row of them in its colours by its counter (19) and one of each in motion (20).
     /// </summary>
     private static void NewShapes((string, string)[] both, (string Name, CharacterPose Pose)[] poses, WardrobeBoard board, Func<string, Outfit, string> named, (float View, float At) whole)
     {
@@ -229,7 +229,7 @@ partial class Harness
         board("18_boots_under", boots.SelectMany(g => new[] { ("PLAYER", "khaki_shorts", "cable_jumper"), ("DAWN", "denim_jeans", "cable_jumper"), ("DAWN", "navy_skirt", "winter_coat"), ("PLAYER", "denim_jeans", "winter_coat") }
                 .Select(o => (named(o.Item1, Dressing(o.Item1, g) with { Bottoms = o.Item2, Top = o.Item3 }), $"{g.Name}, {o.Item2}, {o.Item3}"))).ToList(),
             new[] { 0f, 0.9f, 2.6f }, 220, 360, whole.View, whole.At, 4);
-        foreach (var (counter, rows) in ClothingDatabase.Proposed)
+        foreach (var (counter, rows) in ClothingDatabase.Boutiques.Keys.Select(k => (k, ClothingDatabase.Stock(k).Where(NewRows().Contains).ToList())).Where(c => c.Item2.Count > 0))
             board("19_rows_" + counter, rows.Select((g, i) => (named(both[i % 2].Item1, Dressing(both[i % 2].Item1, g)), g.Name)).ToList(), new[] { 0.35f, 3.5f }, 200, 330, whole.View, whole.At, 5);
         foreach (var (name, pose) in poses)
             board("20_" + name, shapes.Select((g, i) => (named(both[i % 2].Item1, Dressing(both[i % 2].Item1, g)), g.Name)).ToList(), new[] { 0f, 0.9f, 2.5f }, 200, 330, whole.View, whole.At, 4, pose);

@@ -81,67 +81,27 @@ public class ClothingFloorTests
     // ------------------------------------------------------------------ the data
 
     [Theory]
-    [InlineData("veilstone", 20)]
-    [InlineData("celadon", 20)]
-    [InlineData("goldenrod", 19)]
-    [InlineData("lilycove", 22)]
-    [InlineData("mall_nine", 19)]
-    [InlineData("lumiose_couture", 19)]
+    [InlineData("veilstone", 33)]
+    [InlineData("celadon", 27)]
+    [InlineData("goldenrod", 29)]
+    [InlineData("lilycove", 27)]
+    [InlineData("mall_nine", 31)]
+    [InlineData("lumiose_couture", 25)]
     [InlineData("megamart_wear", 18)]
-    [InlineData("clothier", 14)]
-    [InlineData("motostoke", 24)]
-    [InlineData("mesagoza", 24)]
+    [InlineData("clothier", 19)]
+    [InlineData("motostoke", 33)]
+    [InlineData("mesagoza", 30)]
     public void AFloorSellsItsOwnRowsOfTodaysShapes(string floor, int rows)
     {
         var stock = ClothingDatabase.Stock(floor);
         Assert.Equal(rows, stock.Count);
         Assert.All(stock, g => Assert.Null(g.Found));
-        // The shapes of WD4 wait for the user's word (TheNewShapesWaitForTheUsersWord): nothing here asks for them
-        Assert.All(stock, g => Assert.False(g.Coat || g.Scarf, g.Id));
+        // No scarf, and no long coat but the buttoned one of WD4
+        Assert.All(stock, g => Assert.False((g.Coat && !g.Buttoned) || g.Scarf, g.Id));
         // Sold on this floor alone
         foreach (var (other, ids) in ClothingDatabase.Boutiques)
             if (other != floor) Assert.Empty(ids.Intersect(stock.Select(g => g.Id)));
     }
-
-    /// <summary>
-    /// WD4's shapes wait for the user's look at their boards (plan 47 · WD4, first session): their rows are known by id under
-    /// the counter that would sell each, and nothing sells, gives, finds or offers one until then.
-    /// </summary>
-    [Fact]
-    public void TheNewShapesWaitForTheUsersWord()
-    {
-        // How many of each counter's owed rows this session's shapes are (plan 47, "WD4 as built")
-        var counts = new Dictionary<string, int>
-        {
-            ["veilstone"] = 13, ["celadon"] = 7, ["goldenrod"] = 10, ["lilycove"] = 5, ["mall_nine"] = 12, ["lumiose_couture"] = 6, ["clothier"] = 5, ["motostoke"] = 9, ["mesagoza"] = 6
-        };
-        Assert.Equal(counts.OrderBy(c => c.Key), ClothingDatabase.Proposed.ToDictionary(p => p.Key, p => p.Value.Count).OrderBy(c => c.Key));
-        Assert.All(ClothingDatabase.Proposed.Keys, counter => Assert.True(ClothingDatabase.Boutiques.ContainsKey(counter), counter));
-        var proposed = ClothingDatabase.Proposed.Values.SelectMany(p => p).ToList();
-        var ids = proposed.Select(g => g.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        Assert.Equal(proposed.Count, ids.Count);
-        Assert.Equal(proposed.Count, proposed.Select(g => g.Name).Distinct().Count());
-        Assert.DoesNotContain(ClothingDatabase.All, g => ids.Contains(g.Id));
-        Assert.Empty(ClothingDatabase.Boutiques.Values.SelectMany(b => b).Intersect(ids));
-        Assert.Empty(ClothingDatabase.Boutiques.Keys.SelectMany(b => ClothingDatabase.Stock(b)).Select(g => g.Id).Intersect(ids));
-        Assert.Empty(ClothingDatabase.Sets.SelectMany(s => s.Garments).Intersect(ids));
-        Assert.Empty(ScriptLibrary.Default.All.SelectMany(s => s.Code.Where(i => i.Op == Op.Garment).Select(i => i.Other)).Intersect(ids));
-        Assert.Empty(proposed.Select(g => g.Name).Intersect(ClothingDatabase.All.Select(g => g.Name)));
-        // No row that is sold has one of the shapes either (the Forest Hoodie and the Black Boots are what they were)
-        Assert.DoesNotContain(ClothingDatabase.All, IsNew);
-        Assert.All(proposed, g =>
-        {
-            Assert.Same(g, ClothingDatabase.Get(g.Id));
-            Assert.Null(ClothingDatabase.HomeOf(g.Id));
-            Assert.True(IsNew(g), g.Id);
-            Assert.True(g.Price > 0 && g.Description.Length > 0, g.Id);
-            // A dyed one keeps its shape
-            var dyed = ClothingDatabase.Get(ClothingDatabase.DyedId(g.Id, "plum"))!;
-            Assert.Equal((g.Jacket, g.Buttoned, g.Vest, g.Robe, g.Hood, g.ShortCoat, g.Boots, g.Coat), (dyed.Jacket, dyed.Buttoned, dyed.Vest, dyed.Robe, dyed.Hood, dyed.ShortCoat, dyed.Boots, dyed.Coat));
-        });
-    }
-
-    private static bool IsNew(Garment g) => g.Jacket || g.Buttoned || g.Vest || g.Robe || g.Hood || g.ShortCoat || g.Boots;
 
     [Fact]
     public void EachLandHasFifteenGarmentsThatNoCounterSells()
