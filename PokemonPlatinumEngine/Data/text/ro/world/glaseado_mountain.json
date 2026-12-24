@@ -1,5 +1,25 @@
 {
   "people": {
+    "snack_articuno": {
+      "name": {
+        "en": [
+          "Articuno"
+        ],
+        "text": [
+          "Articuno"
+        ]
+      }
+    },
+    "snack_kyurem": {
+      "name": {
+        "en": [
+          "Kyurem"
+        ],
+        "text": [
+          "Kyurem"
+        ]
+      }
+    },
     "parcel_glacier_backpack": {
       "name": {
         "en": [

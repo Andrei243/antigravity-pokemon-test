@@ -16,14 +16,6 @@
         "text": [
           "Kieran"
         ]
-      },
-      "dialog": {
-        "en": [
-          "...What?"
-        ],
-        "text": [
-          "...Ce?"
-        ]
       }
     },
     "carmine_club": {
@@ -91,14 +83,5 @@
       }
     }
   },
-  "signs": {
-    "12,3": {
-      "en": [
-        "The League's table on the screen: one name at the top, and a long gap under it."
-      ],
-      "text": [
-        "Clasamentul Ligii pe ecran: un nume sus de tot și un gol lung sub el."
-      ]
-    }
-  }
+  "signs": {}
 }

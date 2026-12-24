@@ -111,6 +111,14 @@
       "text": [
         "Și acum, partea pentru care vin toți. Sus cu liftul, drept înainte, și nu atinge catargul. O iau eu înainte!"
       ]
+    },
+    {
+      "en": [
+        "An envelope with a pink ribbon hangs on the door: \"For the exchange student. DO NOT BEND. Lacey.\" The Blueberry Pokédex was added to {player}'s Pokédex!"
+      ],
+      "text": [
+        "De ușă atârnă un plic cu o fundă roz: „Pentru elevii din schimb. A NU SE ÎNDOI. Lacey.” Pokédexul Blueberry a fost adăugat în Pokédexul lui {player}!"
+      ]
     }
   ],
   "Cyrano": [
@@ -161,6 +169,70 @@
       "text": [
         "Te chem când e totul aranjat. Până atunci, bucură-te mai departe de savană."
       ]
+    },
+    {
+      "en": [
+        "The telephone on the counter rang. Cyrano listened, said \"Already?\", and put it down."
+      ],
+      "text": [
+        "A sunat telefonul de pe tejghea. Cyrano a ascultat, a zis „Deja?” și l-a pus jos."
+      ]
+    },
+    {
+      "en": [
+        "It seems they've been sitting in there since you beat Amarys. They've brought blankets. The hall is yours whenever you like!"
+      ],
+      "text": [
+        "Se pare că stau acolo de când ai învins-o pe Amarys. Și-au adus pături. Sala e a ta oricând dorești!"
+      ]
+    },
+    {
+      "en": [
+        "Go to the match hall and battle Kieran for the title of the BB League?"
+      ],
+      "text": [
+        "Mergi în sala de meciuri să lupți cu Kieran pentru titlul Ligii BB?"
+      ]
+    },
+    {
+      "en": [
+        "This way! Chin up. Not that far up, there's a pipe."
+      ],
+      "text": [
+        "Pe aici! Capul sus. Nu chiar atât de sus, e o țeavă."
+      ]
+    },
+    {
+      "en": [
+        "Then I'll tell them another story about the lift. They love the lift."
+      ],
+      "text": [
+        "Atunci le mai spun o poveste despre lift. Le place la nebunie liftul."
+      ]
+    },
+    {
+      "en": [
+        "Our own Champion! I've had your name put up over the canteen. It's spelled correctly, too. I checked it twice."
+      ],
+      "text": [
+        "Campionatul nostru are un nume nou! L-am pus să-l scrie deasupra cantinei. E scris și corect. Am verificat de două ori."
+      ]
+    },
+    {
+      "en": [
+        "Kieran said good morning to me today. To me! I had to go and sit in the lift for a minute."
+      ],
+      "text": [
+        "Kieran mi-a zis azi bună dimineața. Mie! A trebuit să mă duc să stau un minut în lift."
+      ]
+    },
+    {
+      "en": [
+        "Do look in on the Terarium. There's a gentleman on the plaza with a tray, and I can't get a word of sense out of him."
+      ],
+      "text": [
+        "Treci și prin Terarium. E un domn în piață, cu o tavă, și nu pot scoate de la el o vorbă cu sens."
+      ]
     }
   ],
   "FlightHome": [
@@ -186,6 +258,80 @@
       ],
       "text": [
         "Foarte înțelept. Sus plouă."
+      ]
+    }
+  ],
+  "Briar": [
+    {
+      "en": [
+        "Briar"
+      ],
+      "text": [
+        "Briar"
+      ]
+    },
+    {
+      "en": [
+        "I've packed a lamp, a rope, eleven pencils and a cake. Carmine has packed forty plasters. Kieran has packed nothing, and he's been at the door for an hour."
+      ],
+      "text": [
+        "Am luat o lampă, o frânghie, unsprezece creioane și un tort. Carmine a luat patruzeci de plasturi. Kieran n-a luat nimic și stă la ușă de o oră."
+      ]
+    },
+    {
+      "en": [
+        "Go down to the bottom of Area Zero with Briar, Carmine and Kieran?"
+      ],
+      "text": [
+        "Cobori la fundul Area Zero cu Briar, Carmine și Kieran?"
+      ]
+    },
+    {
+      "en": [
+        "Then off we go! Mind the disk. No, I've got it. I've got it. It's in the cake tin."
+      ],
+      "text": [
+        "Atunci la drum! Ai grijă la disc. Nu, e la mine. E la mine. E în cutia cu tort."
+      ]
+    },
+    {
+      "en": [
+        "A flight over the sea, the Zero Gate's lift, and four research stations in a row. Then Briar put the disk into the machine, and the floor went on down..."
+      ],
+      "text": [
+        "Un zbor peste mare, liftul de la Zero Gate și patru stații de cercetare la rând. Apoi Briar a pus discul în mașinărie, iar podeaua a coborât mai departe..."
+      ]
+    },
+    {
+      "en": [
+        "The machine is at the bottom of the Great Crater, and they won't let me past the gate with a disk and a nice smile. I did try."
+      ],
+      "text": [
+        "Mașinăria e pe fundul Marelui Crater, iar la poartă nu mă lasă să trec cu un disc și un zâmbet frumos. Am încercat."
+      ]
+    },
+    {
+      "en": [
+        "Your friends are going down there, aren't they? The four of you? Finish that first. The way will be open then, and I'll be here."
+      ],
+      "text": [
+        "Prietenii tăi coboară acolo, nu-i așa? Voi patru? Terminați întâi asta. Atunci drumul va fi deschis, iar eu voi fi aici."
+      ]
+    },
+    {
+      "en": [
+        "Of course. It's waited a hundred and sixty years. I can manage until after tea."
+      ],
+      "text": [
+        "Desigur. A așteptat o sută șaizeci de ani. Rezist și eu până după ceai."
+      ]
+    },
+    {
+      "en": [
+        "Chapter one: \"It was small.\" Chapter two is four hundred pages of footnotes. You're in most of them."
+      ],
+      "text": [
+        "Capitolul întâi: „Era mic.” Capitolul doi are patru sute de pagini de note de subsol. În cele mai multe apari tu."
       ]
     }
   ]

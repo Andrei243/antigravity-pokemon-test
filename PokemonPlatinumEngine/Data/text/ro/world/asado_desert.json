@@ -1,5 +1,25 @@
 {
   "people": {
+    "snack_moltres": {
+      "name": {
+        "en": [
+          "Moltres"
+        ],
+        "text": [
+          "Moltres"
+        ]
+      }
+    },
+    "snack_solgaleo": {
+      "name": {
+        "en": [
+          "Solgaleo"
+        ],
+        "text": [
+          "Solgaleo"
+        ]
+      }
+    },
     "parcel_mirage_sneakers": {
       "name": {
         "en": [

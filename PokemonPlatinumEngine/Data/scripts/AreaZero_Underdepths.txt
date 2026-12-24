@@ -1,0 +1,200 @@
+# Area Zero's Underdepths (plan 34 · PD11, its second session): the caves under the Zero Lab, opened by Briar's indigo disk. Two
+# Pokémon grown into the crystal stand in the two narrow places and are fought as Titans; then the way north is open to the
+# hall where Terapagos sleeps. Once it's caught six Pokémon of another time are met here, once a day each until caught.
+# VAR_PALDEA_BLUEBERRY is terarium_central_plaza.txt's count: 8 come down, 9 both walls open, 11 Terapagos caught. Our own
+# place and lines (docs/mechanics/rulings.md, "The Indigo Disk").
+
+
+script OnEnter
+  if var VAR_PALDEA_BLUEBERRY != 7 end
+  scene "Under the floor"
+  setvar VAR_PALDEA_BLUEBERRY 8
+  face briar_ud1 player
+  speaker "Briar"
+  say "It took the disk! It took it, and it hummed, and the whole floor went down. He was right. He was right about all of it!"
+  face carmine_ud1 player
+  speaker "Carmine"
+  say "Everything down here's looking at me. Even the walls. Is it warm, or is that me?"
+  face kieran_ud1 player
+  speaker "Kieran"
+  say "It's the crystal. It's humming. ...Look up there, where it gets narrow. There's something in the way."
+  say "It's a Glimmora, and it's grown right into the rock. You take that. I'll keep the rest of them off you."
+  endscene
+  end
+
+
+script FirstWall
+  text "A Glimmora has grown into the crystal from one wall to the other. Its petals are shut, and light runs round their edges."
+  ask "Wake it?"
+  if no end
+  scene "The first wall"
+  cry "Glimmora"
+  wildbattle "Glimmora" 74 titan spdefense
+  text "The crystal cracked from top to bottom. The Glimmora shook itself loose, looked surprised, and drifted off into the dark."
+  setflag FLAG_PALDEA_UD_FIRST_WALL_OPEN
+  hide glimmora_wall
+  clearflag FLAG_PALDEA_UD_FRIENDS_1
+  setflag FLAG_PALDEA_UD_FRIENDS_2
+  hide kieran_ud1
+  hide carmine_ud1
+  hide briar_ud1
+  show kieran_ud2
+  show carmine_ud2
+  show briar_ud2
+  speaker "Carmine"
+  say "Go, go, go, before it changes its mind!"
+  endscene
+  end
+
+
+script SecondWall
+  text "A Garganacl fills the passage. The crystal has climbed it to the shoulders, and it stands as if it had been told to."
+  ask "Wake it?"
+  if no end
+  scene "The second wall"
+  cry "Garganacl"
+  wildbattle "Garganacl" 75 titan defense
+  text "The crystal ran off it like sand. The Garganacl bowed, very slowly, and walked away into the wall. There must have been a way through."
+  setflag FLAG_PALDEA_UD_SECOND_WALL_OPEN
+  hide garganacl_wall
+  speaker "Kieran"
+  say "...That was amazing. I mean. That was fine."
+  say "It's brighter up there. I'll go first."
+  clearflag FLAG_PALDEA_UD_FRIENDS_2
+  setflag FLAG_PALDEA_UD_FRIENDS_3
+  hide kieran_ud2
+  hide carmine_ud2
+  hide briar_ud2
+  setvar VAR_PALDEA_BLUEBERRY 9
+  endscene
+  end
+
+
+script KieranUnder
+  face self player
+  speaker "Kieran"
+  say "If you listen, it hums a note, and then it waits. As if it wanted somebody to hum it back."
+  end
+
+
+script CarmineUnder
+  face self player
+  speaker "Carmine"
+  say "He smiled just now. Don't look! I'm only telling you so somebody else knows."
+  end
+
+
+script BriarUnder
+  face self player
+  speaker "Briar"
+  say "I've twelve pages already, and I've only described the floor. Let me see to your Pokémon while I sharpen this."
+  heal
+  text "{player}'s team was seen to, between two sentences."
+  end
+
+
+# The six of another time, each once a day until it's caught
+script ParadoxGougingFire
+  call ParadoxSeen
+  cry "Gouging Fire"
+  if flag FLAG_DAILY_PALDEA_UD_GOUGING_FIRE goto Rests
+  wildbattle "Gouging Fire" 75
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_UD_GOUGING_FIRE
+label Rests
+  call ParadoxRests
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_UD_GOUGING_FIRE
+  end
+
+
+script ParadoxRagingBolt
+  call ParadoxSeen
+  cry "Raging Bolt"
+  if flag FLAG_DAILY_PALDEA_UD_RAGING_BOLT goto Rests
+  wildbattle "Raging Bolt" 75
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_UD_RAGING_BOLT
+label Rests
+  call ParadoxRests
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_UD_RAGING_BOLT
+  end
+
+
+script ParadoxWalkingWake
+  call ParadoxSeen
+  cry "Walking Wake"
+  if flag FLAG_DAILY_PALDEA_UD_WALKING_WAKE goto Rests
+  wildbattle "Walking Wake" 75
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_UD_WALKING_WAKE
+label Rests
+  call ParadoxRests
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_UD_WALKING_WAKE
+  end
+
+
+script ParadoxIronCrown
+  call ParadoxSeen
+  cry "Iron Crown"
+  if flag FLAG_DAILY_PALDEA_UD_IRON_CROWN goto Rests
+  wildbattle "Iron Crown" 75
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_UD_IRON_CROWN
+label Rests
+  call ParadoxRests
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_UD_IRON_CROWN
+  end
+
+
+script ParadoxIronBoulder
+  call ParadoxSeen
+  cry "Iron Boulder"
+  if flag FLAG_DAILY_PALDEA_UD_IRON_BOULDER goto Rests
+  wildbattle "Iron Boulder" 75
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_UD_IRON_BOULDER
+label Rests
+  call ParadoxRests
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_UD_IRON_BOULDER
+  end
+
+
+script ParadoxIronLeaves
+  call ParadoxSeen
+  cry "Iron Leaves"
+  if flag FLAG_DAILY_PALDEA_UD_IRON_LEAVES goto Rests
+  wildbattle "Iron Leaves" 75
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_UD_IRON_LEAVES
+label Rests
+  call ParadoxRests
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_UD_IRON_LEAVES
+  end
+
+
+script ParadoxSeen
+  text "It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows."
+  return
+
+
+script ParadoxRests
+  text "It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep."
+  return

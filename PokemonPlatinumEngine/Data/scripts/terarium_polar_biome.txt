@@ -43,4 +43,20 @@ label Later
   end
 label Beaten
   say "Tell you a secret? I did try. Don't let it get about."
+  if var VAR_PALDEA_BLUEBERRY < 7 end
+  if flag FLAG_DAILY_PALDEA_BB_DRAYTON end
+  ask "Oh, go on. Once. Standing up and everything?"
+  if no end
+  battle drayton_court as "paldea_drayton_rematch"
+  setflag FLAG_DAILY_PALDEA_BB_DRAYTON
+  addvar VAR_PALDEA_BLUEBERRY_POINTS 60
+  speaker "Drayton"
+  say "That's me done until tomorrow. Sixty points. I'd say more, but it's a lot of zeros to write."
+  end
+
+
+# Its Tera crystal (plan 34 · PD7): what it holds today is drawn by the day (Models/Raids.cs), the raid is common.TeraCrystal
+script CrystalTerariumSnow1
+  raid crystal "terarium_snow_1"
+  call TeraCrystal
   end

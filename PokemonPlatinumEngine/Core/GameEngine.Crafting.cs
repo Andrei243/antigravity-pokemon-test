@@ -121,7 +121,7 @@ public partial class GameEngine
     }
 
     /// <summary>Forgets what was waiting to be told (a game begun or loaded).</summary>
-    private void ForgetWhatWasLeft() => leftBehindToTell = null;
+    private void ForgetWhatWasLeft() { leftBehindToTell = null; pointsToTell = 0; }
 
     // What the gathering spots on the map were last told: the kit's revision, the day, and the map (plan 39 · CR2)
     private int gatherRevision = -1, gatherDay = -1;

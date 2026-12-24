@@ -1,5 +1,15 @@
 {
   "people": {
+    "snack_kyogre": {
+      "name": {
+        "en": [
+          "Kyogre"
+        ],
+        "text": [
+          "Kyogre"
+        ]
+      }
+    },
     "porto_auctioneer": {
       "name": {
         "en": [

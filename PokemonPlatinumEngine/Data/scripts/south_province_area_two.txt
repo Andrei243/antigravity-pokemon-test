@@ -5,3 +5,20 @@ script CrystalAreaTwo1
   raid crystal "area_two_1"
   call TeraCrystal
   end
+
+# Snacksworth's guests here, once their treats have been put out (plan 34 · PD11; terarium_central_plaza.txt)
+
+script PaldeaSnackLatias
+  call PaldeaSnackThere
+  cry "Latias"
+  if flag FLAG_DAILY_PALDEA_SNACK_LATIAS goto Rests
+  wildbattle "Latias" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_LATIAS
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_LATIAS
+  end

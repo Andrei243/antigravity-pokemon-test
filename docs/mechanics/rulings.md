@@ -14609,6 +14609,44 @@ own places, teams and numbers. Plan 34's decisions stay at their recommendations
 - **The songs** are Paldea's own by what a place is (the academy's on the plaza, the provinces', Porto Marinada's and Glaseado's in the biomes) until
   the second session.
 
+## The Indigo Disk (2026-12-24, plan 34 · PD11, its second session)
+
+From the match agreed with Kieran to Terapagos and what comes after it, on the beats of Scarlet and Violet's Indigo Disk as they are
+publicly described, in our own words, with our own places, teams and numbers. Every choice here is **decided here, for the user to confirm**:
+
+- **One count.** `VAR_PALDEA_BLUEBERRY` goes on from 6 to 11 (`terarium_central_plaza.txt`'s header); a save of the first session stands at 6
+  or under and goes on by itself, with no story version: Cyrano has the hall arranged the first time he is asked. The objectives (886 to 889)
+  are read from the count and none is stored.
+- **The match** is in a hall of its own, come to only with Cyrano, two against two: Kieran's six at 81 to 84, his Hydrapple Terastallized to
+  Fighting. Lost, it is a loss as anywhere, and Cyrano is asked again. The six are ours, his Kitakami friends grown up beside new ones.
+- **The way down waits for the Way Home.** Briar's disk goes into the machine of the Zero Lab, so until the four friends have been to the bottom of
+  Area Zero (`VAR_PALDEA_ZERO` 8) she says so and waits: the academy opens at the Hall of Fame, which may come first. The disk is no item. The
+  first way down is one line over the dark; from then on the lab's machine is a lift both ways.
+- **The Underdepths** are two grid rooms, as all of Area Zero is (plan 34 · PD8): a cave of 23 by 32 tiles with wild Pokémon at 70 to 75, and the
+  Crystal Hall at its end. Two Pokémon grown into the crystal shut its narrow places, a Glimmora and a Garganacl, each fought as a Titan. The
+  original has the four friends free several Terastallized ones; a wild Pokémon can't open a battle Terastallized here outside a raid.
+- **Terapagos.** Kieran catches it asleep and battles with it alone, one against one (a loss begins the hall again). Then the ball cracks, and it is a Tera
+  Raid of five stars and the Stellar type beside Kieran, Carmine and Briar, which can't be lost (`raid boss … tera Stellar`, new). Felled, it is caught
+  in Kieran's own last ball, a Premier Ball put in the bag for it, and as with any felled Tera boss the ball never fails; a run that allows no catch leaves it asleep
+  in its hall. It is given at level 80, small, its Tera Type Stellar for good.
+- **The six of another time**: Gouging Fire, Raging Bolt, Walking Wake, Iron Crown, Iron Boulder and Iron Leaves stand in the Underdepths from then on,
+  level 75, once a day each until caught, **all six in either version**, since nothing here needs a second player or a second save. The original asks for two
+  hundred species and a camera, and gives each version three.
+- **Blueberry Points** (`Models/BlueberryPoints.cs`) are a variable of the story, counted from the day the player is entered in the League: 3 for a wild
+  Pokémon felled in the Terarium, 10 for one caught, 15 for a student beaten, 40 for a Tera crystal; and 60 for each battle a day against Kieran and the
+  four, whose rematches are teams of their own (`paldea_<who>_rematch`: the four's at 82 to 84 with one member changed (Infernape, Comfey, Duraludon, and Drayton's Dragonite, which is none of the academy's Pokédex), Kieran's at 85 to 88). The original earns them by errands; there are no errands here. A toast tells them once the field is back.
+- **The dues** are a hundred points a biome, paid on the club room's screen, and bring that biome six of the regions' first partners: all
+  twenty-four of the academy's Pokédex, each in one biome (a zone of its own, `openedBy` its flag). The original's four are three thousand each.
+- **Snacksworth** stands on the plaza once Terapagos is home. A treat is fifty points, and the treats come in a fixed order: Articuno, Zapdos, Moltres; Raikou, Entei,
+  Suicune; Lugia, Ho-Oh; Latias, Latios; Kyogre, Groudon, Rayquaza; Cobalion, Terrakion, Virizion; Reshiram, Zekrom, Kyurem; Solgaleo, Lunala, Necrozma;
+  Kubfu, Glastrier, Spectrier. Each then stands at its own place on Paldea's map, level 70, once a day until caught. The original gives a treat for ten errands and
+  keeps some for one version; these are all twenty-five. Several can be had in their own regions too: a second one is no harm.
+- **The academy's Pokédex** (243 species) hangs on the hall's door for whoever has been shown the Terarium (`FLAG_PALDEA_BLUEBERRY_POKEDEX`), an older save too, and
+  never comes by the crossing. Every one of the 243 can be had in Paldea but Pecharunt, which is PD12's; the school shop's second clerk sells what their
+  evolutions ask, the Metal Alloy among it.
+- **Four Tera crystals** of three stars and up stand in the biomes.
+- **The songs**: the biomes' own, the Underdepths' own, and a battle song for a Champion in Paldea, which **Geeta's battles play now too**. The plaza and the two caves keep Paldea's.
+
 ## The Isle of Armor's story (2026-12-22, plan 33 · GL8, its second session)
 
 On the beats of Sword and Shield's expansion as they are publicly described, in our own words, with our own rooms, teams and

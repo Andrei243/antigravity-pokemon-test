@@ -11346,6 +11346,10 @@
         "accent": "en-us"
       }
     },
+    "snacksworth": {
+      "note": "first spoken at terarium_central_plaza.txt(68)",
+      "provisional": true
+    },
     "socialite": {
       "note": "first spoken at FightAreaPokeMart.txt(9)",
       "brief": {
@@ -12763,6 +12767,7 @@
     "Skull Grunt": "skull_grunt",
     "Skyla": "skyla",
     "Slowbro": "slowbro",
+    "Snacksworth": "snacksworth",
     "Socialite": "socialite",
     "Sonia": "sonia",
     "Sophocles": "sophocles",

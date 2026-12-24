@@ -1424,6 +1424,7 @@ public partial class GameEngine
         KeepTheMedals(dt);
         KeepTheResearch();
         KeepWhatWasLeft();
+        TellTheBlueberryPoints();
         TellWornOff();
         KeepTheTimer(dt);
         KeepTheStream(dt);

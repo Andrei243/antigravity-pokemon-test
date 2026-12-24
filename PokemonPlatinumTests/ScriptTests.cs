@@ -271,6 +271,7 @@ public class ScriptTests
           raid catch "Poké Ball"
           raid wish
           raid boss "Eternatus-Eternamax" 60 stars 5 cannotfail with "galar_raid_hop_a" "galar_raid_zacian" "galar_raid_zamazenta"
+          raid boss "Terapagos" 80 stars 5 cannotfail tera Stellar with "paldea_raid_kieran" "paldea_raid_carmine" "paldea_raid_briar"
           treat can
           treat can mixed
           treat bake spicy

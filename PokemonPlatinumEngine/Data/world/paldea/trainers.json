@@ -5060,6 +5060,64 @@
     ]
   },
   {
+    "id": "paldea_crispin_rematch",
+    "name": "Crispin",
+    "class": "Elite Four",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 12600,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Talonflame",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 3547581707
+      },
+      {
+        "species": "Infernape",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 588627694
+      },
+      {
+        "species": "Camerupt",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 1406826869
+      },
+      {
+        "species": "Rotom",
+        "form": "Rotom-Heat",
+        "level": 83,
+        "ivScale": 30,
+        "personality": 1733868624
+      },
+      {
+        "species": "Magmortar",
+        "level": 83,
+        "ivScale": 30,
+        "personality": 986211183
+      },
+      {
+        "species": "Blaziken",
+        "level": 84,
+        "ivScale": 30,
+        "personality": 3323017730,
+        "teraType": "Fire"
+      }
+    ]
+  },
+  {
     "id": "paldea_lacey_2",
     "name": "Lacey",
     "class": "Elite Four",
@@ -5112,6 +5170,63 @@
         "level": 79,
         "ivScale": 30,
         "personality": 1828809358,
+        "teraType": "Fairy"
+      }
+    ]
+  },
+  {
+    "id": "paldea_lacey_rematch",
+    "name": "Lacey",
+    "class": "Elite Four",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 12600,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Whimsicott",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 4205609657
+      },
+      {
+        "species": "Comfey",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 2002275524
+      },
+      {
+        "species": "Slowbro",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 4188336467
+      },
+      {
+        "species": "Excadrill",
+        "level": 83,
+        "ivScale": 30,
+        "personality": 856770198
+      },
+      {
+        "species": "Alcremie",
+        "level": 83,
+        "ivScale": 30,
+        "personality": 2601864445
+      },
+      {
+        "species": "Primarina",
+        "level": 84,
+        "ivScale": 30,
+        "personality": 501590584,
         "teraType": "Fairy"
       }
     ]
@@ -5174,6 +5289,63 @@
     ]
   },
   {
+    "id": "paldea_amarys_rematch",
+    "name": "Amarys",
+    "class": "Elite Four",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 12600,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Skarmory",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 3656829688
+      },
+      {
+        "species": "Duraludon",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 1963856375
+      },
+      {
+        "species": "Magnezone",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 2322417386
+      },
+      {
+        "species": "Scizor",
+        "level": 83,
+        "ivScale": 30,
+        "personality": 3138832705
+      },
+      {
+        "species": "Empoleon",
+        "level": 83,
+        "ivScale": 30,
+        "personality": 2015367596
+      },
+      {
+        "species": "Metagross",
+        "level": 84,
+        "ivScale": 30,
+        "personality": 3605422363,
+        "teraType": "Steel"
+      }
+    ]
+  },
+  {
     "id": "paldea_drayton",
     "name": "Drayton",
     "class": "Elite Four",
@@ -5227,6 +5399,259 @@
         "ivScale": 30,
         "personality": 3040266738,
         "teraType": "Dragon"
+      }
+    ]
+  },
+  {
+    "id": "paldea_drayton_rematch",
+    "name": "Drayton",
+    "class": "Elite Four",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 12600,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Dragonite",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 1449082248
+      },
+      {
+        "species": "Flygon",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 2484159303
+      },
+      {
+        "species": "Kingdra",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 873244666
+      },
+      {
+        "species": "Sceptile",
+        "level": 83,
+        "ivScale": 30,
+        "personality": 1399527185
+      },
+      {
+        "species": "Haxorus",
+        "level": 83,
+        "ivScale": 30,
+        "personality": 1689838908
+      },
+      {
+        "species": "Archaludon",
+        "level": 84,
+        "ivScale": 30,
+        "personality": 1745125227,
+        "teraType": "Dragon"
+      }
+    ]
+  },
+  {
+    "id": "paldea_kieran_champion",
+    "name": "Kieran",
+    "class": "Champion",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 16800,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Politoed",
+        "level": 81,
+        "ivScale": 30,
+        "personality": 2013595506
+      },
+      {
+        "species": "Gliscor",
+        "level": 81,
+        "ivScale": 30,
+        "personality": 1452611523
+      },
+      {
+        "species": "Yanmega",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 780843072
+      },
+      {
+        "species": "Grimmsnarl",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 3602129785
+      },
+      {
+        "species": "Porygon-Z",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 1981294782
+      },
+      {
+        "species": "Hydrapple",
+        "level": 84,
+        "ivScale": 30,
+        "personality": 1705471263,
+        "teraType": "Fighting"
+      }
+    ]
+  },
+  {
+    "id": "paldea_kieran_terapagos",
+    "name": "Kieran",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 8000,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Terapagos",
+        "level": 80,
+        "ivScale": 30,
+        "personality": 2424510572,
+        "teraType": "Stellar"
+      }
+    ]
+  },
+  {
+    "id": "paldea_kieran_rematch",
+    "name": "Kieran",
+    "class": "Champion",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [
+      "Full Restore",
+      "Full Restore"
+    ],
+    "prizeMoney": 17600,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Politoed",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 3368713781
+      },
+      {
+        "species": "Probopass",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 1118442186
+      },
+      {
+        "species": "Gliscor",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 106937403
+      },
+      {
+        "species": "Yanmega",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 1925140312
+      },
+      {
+        "species": "Poliwrath",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 3685861553
+      },
+      {
+        "species": "Hydrapple",
+        "level": 88,
+        "ivScale": 30,
+        "personality": 3753808278,
+        "teraType": "Grass"
+      }
+    ]
+  },
+  {
+    "id": "paldea_raid_kieran",
+    "name": "Kieran",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Hydrapple",
+        "level": 84,
+        "ivScale": 30,
+        "personality": 75751703
+      }
+    ]
+  },
+  {
+    "id": "paldea_raid_carmine",
+    "name": "Carmine",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Sinistcha",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 159779076
+      }
+    ]
+  },
+  {
+    "id": "paldea_raid_briar",
+    "name": "Briar",
+    "class": "Teacher",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Farigiraf",
+        "level": 80,
+        "ivScale": 30,
+        "personality": 3790159597
       }
     ]
   }

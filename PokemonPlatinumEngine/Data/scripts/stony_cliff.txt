@@ -59,3 +59,34 @@ label Strength
   setvar VAR_PALDEA_LEGENDS 3
   endscene
   end
+
+# Snacksworth's guests here, once their treats have been put out (plan 34 · PD11; terarium_central_plaza.txt)
+
+script PaldeaSnackRayquaza
+  call PaldeaSnackThere
+  cry "Rayquaza"
+  if flag FLAG_DAILY_PALDEA_SNACK_RAYQUAZA goto Rests
+  wildbattle "Rayquaza" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_RAYQUAZA
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_RAYQUAZA
+  end
+script PaldeaSnackCobalion
+  call PaldeaSnackThere
+  cry "Cobalion"
+  if flag FLAG_DAILY_PALDEA_SNACK_COBALION goto Rests
+  wildbattle "Cobalion" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_COBALION
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_COBALION
+  end

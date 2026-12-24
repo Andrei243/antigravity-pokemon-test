@@ -338,5 +338,23 @@
         "Eu rămân chiar aici. Lângă ușă. În caz că trebuie să fugim. E un plan, nu?"
       ]
     }
+  ],
+  "TheMachine": [
+    {
+      "en": [
+        "The machine hums. Its panel shows one word over and over: OPEN."
+      ],
+      "text": [
+        "Mașinăria zumzăie. Pe panou apare mereu același cuvânt: DESCHIS."
+      ]
+    },
+    {
+      "en": [
+        "The indigo disk turns slowly in the machine. Take the floor down to the Underdepths?"
+      ],
+      "text": [
+        "Discul indigo se rotește încet în mașinărie. Cobori cu podeaua în Underdepths?"
+      ]
+    }
   ]
 }

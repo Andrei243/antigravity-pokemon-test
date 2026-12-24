@@ -9,6 +9,9 @@ trainers 2, 42-43: kalos_psychic_aurele 43, kalos_psychic_lucile 42
 === AreaZero
 Area Zero
 grass 52-57
+=== AreaZero_Underdepths
+Area Zero Underdepths
+grass 70-75
 === Artazon_GymTest
 Artazon Gym
 trainers 1, 15: paldea_gym_trainer_hedge 15

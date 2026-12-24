@@ -79,14 +79,5 @@
       }
     }
   },
-  "signs": {
-    "7,3": {
-      "en": [
-        "The machine hums. Its panel shows one word over and over: OPEN."
-      ],
-      "text": [
-        "Mașina zumzăie. Panoul ei arată același cuvânt iar și iar: DESCHIS."
-      ]
-    }
-  }
+  "signs": {}
 }

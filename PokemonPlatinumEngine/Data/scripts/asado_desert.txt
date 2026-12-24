@@ -12,3 +12,34 @@ script WardrobeFindMirageSneakers
   setflag FLAG_WD_FOUND_MIRAGE_SNEAKERS
   wardrobe find "mirage_sneakers"
   end
+
+# Snacksworth's guests here, once their treats have been put out (plan 34 · PD11; terarium_central_plaza.txt)
+
+script PaldeaSnackMoltres
+  call PaldeaSnackThere
+  cry "Moltres"
+  if flag FLAG_DAILY_PALDEA_SNACK_MOLTRES goto Rests
+  wildbattle "Moltres" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_MOLTRES
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_MOLTRES
+  end
+script PaldeaSnackSolgaleo
+  call PaldeaSnackThere
+  cry "Solgaleo"
+  if flag FLAG_DAILY_PALDEA_SNACK_SOLGALEO goto Rests
+  wildbattle "Solgaleo" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_SOLGALEO
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_SOLGALEO
+  end

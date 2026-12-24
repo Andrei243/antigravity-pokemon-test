@@ -41,6 +41,8 @@
     }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_latios", "at": [346, 12, -317], "yaw": 180, "species": "Latios", "displayName": "Latios", "script": "PaldeaSnackLatios", "shownBy": "FLAG_PALDEA_SNACK_LATIOS" },
     // A garment lying there in its ball (plan 47 · WD7c)
     {
       "name": "parcel_orchard_backpack", "at": [220, 12, -310], "look": "ItemBall", "displayName": "Parcel",

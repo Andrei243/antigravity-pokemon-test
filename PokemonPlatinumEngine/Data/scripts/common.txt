@@ -5575,3 +5575,15 @@ script SwordsParted
   setflag FLAG_GALAR_KELDEO_FOUND
   text "Somewhere to the north-east, over the water, something young and out of breath called after the three of them."
   return
+
+
+# ---------------------------------------------------------------- Snacksworth's guests (plan 34 · PD11, its second session)
+#
+# The twenty-five who come for a treat, each at its place on Paldea's own map (Data/world3d/paldea/places; its script in the place's own file, so that no other region counts it) once
+# FLAG_PALDEA_SNACK_<WHO> is set (terarium_central_plaza.txt, Snacksworth), level 70, once a day until caught.
+script PaldeaSnackThere
+  text "It has crumbs on its chin and nowhere else to be. It looks up."
+  return
+script PaldeaSnackAway
+  text "It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow."
+  return

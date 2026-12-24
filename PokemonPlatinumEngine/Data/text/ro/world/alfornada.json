@@ -1,5 +1,25 @@
 {
   "people": {
+    "snack_necrozma": {
+      "name": {
+        "en": [
+          "Necrozma"
+        ],
+        "text": [
+          "Necrozma"
+        ]
+      }
+    },
+    "snack_spectrier": {
+      "name": {
+        "en": [
+          "Spectrier"
+        ],
+        "text": [
+          "Spectrier"
+        ]
+      }
+    },
     "parcel_pillar_sandals": {
       "name": {
         "en": [

@@ -6,7 +6,9 @@
 
 script OnEnter
   if var VAR_PALDEA_BLUEBERRY == 1 goto Welcome
-  end
+  if var VAR_PALDEA_BLUEBERRY < 3 end
+  if flag FLAG_PALDEA_BLUEBERRY_POKEDEX end
+  goto ThePokedex
 label Welcome
   scene "Welcome under the sea"
   show lacey_hall
@@ -38,11 +40,19 @@ label Told
   setvar VAR_PALDEA_BLUEBERRY 2
   endscene
   end
+# The academy's own Pokédex, on whoever has been shown round the next time they come in (a save already past it too)
+label ThePokedex
+  setflag FLAG_PALDEA_BLUEBERRY_POKEDEX
+  fanfare keyitem
+  text "An envelope with a pink ribbon hangs on the door: \"For the exchange student. DO NOT BEND. Lacey.\" The Blueberry Pokédex was added to {player}'s Pokédex!"
+  end
 
 
 script Cyrano
   face cyrano_hall player
   speaker "Cyrano"
+  if var VAR_PALDEA_BLUEBERRY >= 11 goto Home
+  if var VAR_PALDEA_BLUEBERRY >= 7 goto Champion
   if var VAR_PALDEA_BLUEBERRY >= 6 goto Match
   if var VAR_PALDEA_BLUEBERRY >= 4 goto League
   if var VAR_PALDEA_BLUEBERRY >= 3 goto Club
@@ -55,8 +65,28 @@ label League
   say "The BB League! In my day we had a tennis court. Four of the Elite Four, in any order you like, each with a trial of their own making."
   end
 label Match
+  if flag FLAG_PALDEA_BB_MATCH_DAY goto Arranged
   say "A challenger for the Champion, and it's my exchange student! I have to book the hall, warn the canteen and find my good tie."
   say "I'll send for you when it's all arranged. Do go on enjoying the savanna meanwhile."
+  sound "phone_ring"
+  text "The telephone on the counter rang. Cyrano listened, said \"Already?\", and put it down."
+  say "It seems they've been sitting in there since you beat Amarys. They've brought blankets. The hall is yours whenever you like!"
+  setflag FLAG_PALDEA_BB_MATCH_DAY
+label Arranged
+  ask "Go to the match hall and battle Kieran for the title of the BB League?"
+  if no goto NotYet
+  say "This way! Chin up. Not that far up, there's a pipe."
+  warp "Blueberry_MatchHall" 8 14 up
+  end
+label NotYet
+  say "Then I'll tell them another story about the lift. They love the lift."
+  end
+label Champion
+  say "Our own Champion! I've had your name put up over the canteen. It's spelled correctly, too. I checked it twice."
+  end
+label Home
+  say "Kieran said good morning to me today. To me! I had to go and sit in the lift for a minute."
+  say "Do look in on the Terarium. There's a gentleman on the plaza with a tray, and I can't get a word of sense out of him."
   end
 
 
@@ -68,4 +98,33 @@ script FlightHome
   end
 label Later
   say "Very sensible. It's raining up there."
+  end
+
+
+# Briar, with her coat on: the way down to Area Zero, once the lab at its bottom has been come to with the friends (VAR_PALDEA_ZERO
+# 8), then her book
+script Briar
+  face briar_hall player
+  speaker "Briar"
+  if var VAR_PALDEA_BLUEBERRY >= 11 goto Book
+  if var VAR_PALDEA_ZERO < 8 goto Shut
+  say "I've packed a lamp, a rope, eleven pencils and a cake. Carmine has packed forty plasters. Kieran has packed nothing, and he's been at the door for an hour."
+  ask "Go down to the bottom of Area Zero with Briar, Carmine and Kieran?"
+  if no goto Later
+  say "Then off we go! Mind the disk. No, I've got it. I've got it. It's in the cake tin."
+  text "A flight over the sea, the Zero Gate's lift, and four research stations in a row. Then Briar put the disk into the machine, and the floor went on down..."
+  clearflag FLAG_PALDEA_BB_BRIAR_IN_HALL
+  clearflag FLAG_PALDEA_BB_CARMINE_IN_CLUB
+  setflag FLAG_PALDEA_UD_FRIENDS_1
+  warp "AreaZero_Underdepths" 11 27 up
+  end
+label Shut
+  say "The machine is at the bottom of the Great Crater, and they won't let me past the gate with a disk and a nice smile. I did try."
+  say "Your friends are going down there, aren't they? The four of you? Finish that first. The way will be open then, and I'll be here."
+  end
+label Later
+  say "Of course. It's waited a hundred and sixty years. I can manage until after tea."
+  end
+label Book
+  say "Chapter one: \"It was small.\" Chapter two is four hundred pages of footnotes. You're in most of them."
   end

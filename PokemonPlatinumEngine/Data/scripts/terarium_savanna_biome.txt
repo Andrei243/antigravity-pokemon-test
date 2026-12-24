@@ -47,6 +47,15 @@ label Later
   end
 label Beaten
   say "I'm working on a milder one. It only needs one bucket."
+  if var VAR_PALDEA_BLUEBERRY < 7 end
+  if flag FLAG_DAILY_PALDEA_BB_CRISPIN end
+  ask "Second helping?"
+  if no end
+  battle crispin_court as "paldea_crispin_rematch"
+  setflag FLAG_DAILY_PALDEA_BB_CRISPIN
+  addvar VAR_PALDEA_BLUEBERRY_POINTS 60
+  speaker "Crispin"
+  say "SEASONED! That was SEASONED! Sixty points!"
   end
 
 
@@ -71,4 +80,11 @@ script SpiceThree
   setflag FLAG_PALDEA_BB_SPICE_3
   sound "grotto_rustle"
   text "A grey herb that smells of last night's campfire. {player} picked a sprig. You can see the whole Terarium from up here."
+  end
+
+
+# Its Tera crystal (plan 34 · PD7): what it holds today is drawn by the day (Models/Raids.cs), the raid is common.TeraCrystal
+script CrystalTerariumSavanna1
+  raid crystal "terarium_savanna_1"
+  call TeraCrystal
   end

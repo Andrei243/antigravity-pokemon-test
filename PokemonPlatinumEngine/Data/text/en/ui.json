@@ -1099,6 +1099,10 @@
     "paldeaBlueberryClub": "See the League's club room: the door on the right in Blueberry Academy's hall.",
     "paldeaBlueberryFour": "Beat the BB League's four, in any order: Crispin in the savanna, Lacey on the coast's island, Amarys on the mesa, Drayton in the snow.",
     "paldeaBlueberryKieran": "Go back to the League's club room and tell the Champion.",
+    "paldeaBlueberryMatch": "The director has a hall to fill. Talk to Cyrano in Blueberry Academy's entrance hall.",
+    "paldeaBlueberryBriar": "Briar is waiting in Blueberry Academy's entrance hall with a disk nobody has played.",
+    "paldeaBlueberryUnderdepths": "Area Zero goes on down. Find a way through the crystal with Briar, Carmine and Kieran.",
+    "paldeaBlueberryTerapagos": "Something is asleep in the last hall of the Underdepths.",
     "paldeaFree": "Term begins. The treasure hunt is yours: Paldea's gyms, its Titans and more wait beyond Mesagoza.",
     "carpathiaDownstairs": "Go downstairs. Mom has something to tell you about tonight.",
     "carpathiaChest": "Cross the square to Bunica Floarea's house, the one with the porch, for the evening of tales.",
@@ -1605,8 +1609,8 @@
       "left": "Left {n}", "right": "Right {n}", "ready": "Press to hear", "sounding": "Sounding",
       "hint": "Press the confirm key to bend this cry."
     },
-    "mode": { "sinnoh": "SINNOH", "kanto": "KANTO", "updatedjohto": "JOHTO", "hoenn": "HOENN", "updatedunova": "UNOVA", "kaloscentral": "CENTRAL", "isleofarmor": "ISLE", "crowntundra": "TUNDRA", "kitakami": "KITAKAMI", "kaloscoastal": "COASTAL", "kalosmountain": "MOUNTAIN", "originalalola": "ALOLA", "originalmelemele": "MELEMELE", "originalakala": "AKALA", "originalulaula": "ULA'ULA", "originalponi": "PONI", "national": "NATIONAL", "ours": "OF OUR OWN", "carpathia": "CARPATHIA", "lumiosecity": "LUMIOSE" },
-    "modeName": { "sinnoh": "Sinnoh", "kanto": "Kanto", "updatedjohto": "Johto", "hoenn": "Hoenn", "updatedunova": "Unova", "kaloscentral": "Kalos Central", "isleofarmor": "Isle of Armor", "crowntundra": "Crown Tundra", "kitakami": "Kitakami", "kaloscoastal": "Kalos Coastal", "kalosmountain": "Kalos Mountain", "originalalola": "Alola", "originalmelemele": "Melemele", "originalakala": "Akala", "originalulaula": "Ula'ula", "originalponi": "Poni", "national": "National", "ours": "Of our own", "carpathia": "Carpathia", "lumiosecity": "Lumiose City" },
+    "mode": { "sinnoh": "SINNOH", "kanto": "KANTO", "updatedjohto": "JOHTO", "hoenn": "HOENN", "updatedunova": "UNOVA", "kaloscentral": "CENTRAL", "isleofarmor": "ISLE", "crowntundra": "TUNDRA", "kitakami": "KITAKAMI", "blueberry": "BLUEBERRY", "kaloscoastal": "COASTAL", "kalosmountain": "MOUNTAIN", "originalalola": "ALOLA", "originalmelemele": "MELEMELE", "originalakala": "AKALA", "originalulaula": "ULA'ULA", "originalponi": "PONI", "national": "NATIONAL", "ours": "OF OUR OWN", "carpathia": "CARPATHIA", "lumiosecity": "LUMIOSE" },
+    "modeName": { "sinnoh": "Sinnoh", "kanto": "Kanto", "updatedjohto": "Johto", "hoenn": "Hoenn", "updatedunova": "Unova", "kaloscentral": "Kalos Central", "isleofarmor": "Isle of Armor", "crowntundra": "Crown Tundra", "kitakami": "Kitakami", "blueberry": "Blueberry", "kaloscoastal": "Kalos Coastal", "kalosmountain": "Kalos Mountain", "originalalola": "Alola", "originalmelemele": "Melemele", "originalakala": "Akala", "originalulaula": "Ula'ula", "originalponi": "Poni", "national": "National", "ours": "Of our own", "carpathia": "Carpathia", "lumiosecity": "Lumiose City" },
     "oursMark": "OURS",
     "found": "FOUND",
     "order": "ORDER",
@@ -1686,6 +1690,7 @@
       "isleofarmor": "ISLE OF ARMOR POKÉDEX",
       "crowntundra": "CROWN TUNDRA POKÉDEX",
       "kitakami": "KITAKAMI POKÉDEX",
+      "blueberry": "BLUEBERRY POKÉDEX",
       "kaloscoastal": "COASTAL KALOS POKÉDEX",
       "kalosmountain": "MOUNTAIN KALOS POKÉDEX",
       "originalalola": "ALOLA POKÉDEX",
@@ -1709,6 +1714,7 @@
         "isleofarmor": "has seen every one of the {count} Pokémon of the Isle of Armor, from the Fields of Honor to the top of Challenge Road.",
         "crowntundra": "has seen every one of the {count} Pokémon of the Crown Tundra, from Slippery Slope to the king's own seat.",
         "kitakami": "has seen every one of the {count} Pokémon of the Kitakami Pokédex, from the orchards to the Crystal Pool, and the ogre too.",
+        "blueberry": "has seen every one of the {count} Pokémon of the Blueberry Pokédex, from the savanna to the snow, and one from under all of it.",
         "kaloscoastal": "has seen every one of the {count} Pokémon of the Coastal Kalos Pokédex, from the tide pools to the open sea.",
         "kalosmountain": "has seen every one of the {count} Pokémon of the Mountain Kalos Pokédex, from the high snow to the old stone.",
         "originalalola": "has seen every one of the {count} Pokémon of the Alola Pokédex, on all four islands from the beaches to the peaks.",
@@ -3672,6 +3678,10 @@
     "orderWorking": "{count} × {ball}, ready tomorrow.",
     "orderReady": "{count} × {ball}, ready at his house."
   },
+  "blueberry": {
+    "points": "+{n} Blueberry Points ({all} in all)"
+  },
+
   "crafting": {
     "cross": {
       "unknown": "?????",

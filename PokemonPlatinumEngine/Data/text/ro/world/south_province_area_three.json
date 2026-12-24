@@ -1,5 +1,15 @@
 {
   "people": {
+    "snack_latios": {
+      "name": {
+        "en": [
+          "Latios"
+        ],
+        "text": [
+          "Latios"
+        ]
+      }
+    },
     "parcel_orchard_backpack": {
       "name": {
         "en": [

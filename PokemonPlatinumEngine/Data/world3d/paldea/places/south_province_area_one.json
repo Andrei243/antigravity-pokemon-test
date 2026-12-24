@@ -61,6 +61,8 @@
     }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_virizion", "at": [17, 8, -214], "yaw": 270, "species": "Virizion", "displayName": "Virizion", "script": "PaldeaSnackVirizion", "shownBy": "FLAG_PALDEA_SNACK_VIRIZION" },
     // A garment lying there in its ball (plan 47 · WD7c)
     {
       "name": "parcel_windmill_tee", "at": [18, 8, -250], "look": "ItemBall", "displayName": "Parcel",

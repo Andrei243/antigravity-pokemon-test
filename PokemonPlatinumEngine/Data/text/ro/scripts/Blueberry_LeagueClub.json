@@ -241,6 +241,164 @@
       "text": [
         "Directorul a plecat să caute o cravată. Ar putea dura zile întregi. Du-te și antrenează-te, și să nu îndrăznești să-l cruți."
       ]
+    },
+    {
+      "en": [
+        "Forty plasters, a torch, a second torch, and socks. Go and tell Briar we're ready. I'm ready. Why wouldn't I be ready?"
+      ],
+      "text": [
+        "Patruzeci de plasturi, o lanternă, încă o lanternă și șosete. Du-te și spune-i lui Briar că suntem gata. Eu sunt gata. De ce n-aș fi gata?"
+      ]
+    },
+    {
+      "en": [
+        "He slept for eleven hours! He had seconds at lunch! He apologized to a door this morning, and I had to go and stand in the corridor."
+      ],
+      "text": [
+        "A dormit unsprezece ore! La prânz și-a mai luat o porție! Azi-dimineață și-a cerut scuze de la o ușă, și a trebuit să ies pe coridor."
+      ]
+    }
+  ],
+  "Kieran": [
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "{player}! I've got a new notebook. There's only one thing in it so far. It says \"ask {player} for a battle\"."
+      ],
+      "text": [
+        "{player}! Am un caiet nou. Deocamdată scrie un singur lucru în el: „să-i cer o luptă lui {player}”."
+      ]
+    },
+    {
+      "en": [
+        "Battle Kieran?"
+      ],
+      "text": [
+        "Lupți cu Kieran?"
+      ]
+    },
+    {
+      "en": [
+        "Wowzers! I mean, right! Let's go!"
+      ],
+      "text": [
+        "Măiculiță! Adică, bine! Hai!"
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "Ha! That was brilliant! I lost and it was brilliant! Is it always like that? Drayton's put sixty points down for you."
+      ],
+      "text": [
+        "Ha! A fost grozav! Am pierdut și a fost grozav! Mereu e așa? Drayton ți-a trecut șaizeci de puncte."
+      ]
+    },
+    {
+      "en": [
+        "...What?"
+      ],
+      "text": [
+        "...Ce?"
+      ]
+    },
+    {
+      "en": [
+        "Oh! Sure. I'll be here. I've got a film to watch. It's terrible. Drayton chose it."
+      ],
+      "text": [
+        "A! Sigur. Sunt aici. Am un film de văzut. E groaznic. L-a ales Drayton."
+      ]
+    },
+    {
+      "en": [
+        "Again tomorrow? I want to think about that thing you did. For fun, though. Not for page forty."
+      ],
+      "text": [
+        "Mâine din nou? Vreau să mă gândesc la chestia aia pe care ai făcut-o. Dar de plăcere. Nu pentru pagina patruzeci."
+      ]
+    }
+  ],
+  "TheBook": [
+    {
+      "en": [
+        "The League's table on the screen: one name at the top, and a long gap under it."
+      ],
+      "text": [
+        "Clasamentul Ligii pe ecran: un nume sus de tot și un gol lung sub el."
+      ]
+    },
+    {
+      "en": [
+        "The League's table on the screen, with {player} at the top of it. Blueberry Points: {var:VAR_PALDEA_BLUEBERRY_POINTS}."
+      ],
+      "text": [
+        "Clasamentul Ligii pe ecran, cu {player} pe primul loc. Puncte Blueberry: {var:VAR_PALDEA_BLUEBERRY_POINTS}."
+      ]
+    },
+    {
+      "en": [
+        "\"DUES. One hundred points, and we ask the regions' laboratories to send partners for a biome of your choice. Drayton\""
+      ],
+      "text": [
+        "„COTIZAȚII. O sută de puncte, și cerem laboratoarelor din regiuni să trimită parteneri pentru un biom la alegere. Drayton”"
+      ]
+    },
+    {
+      "en": [
+        "Which biome shall the points go to?",
+        "Savanna",
+        "Coast",
+        "Canyon",
+        "Snow",
+        "None"
+      ],
+      "text": [
+        "Către ce biom merg punctele?",
+        "Savana",
+        "Coasta",
+        "Canionul",
+        "Zăpada",
+        "Niciunul"
+      ]
+    },
+    {
+      "en": [
+        "One hundred points went across. Somewhere over the club room a lift started to move, full of small, excited Pokémon."
+      ],
+      "text": [
+        "O sută de puncte au fost transferate. Undeva deasupra sălii clubului a pornit un lift plin de Pokémoni mici și agitați."
+      ]
+    },
+    {
+      "en": [
+        "That biome's dues are paid. Its new partners are out in the grass."
+      ],
+      "text": [
+        "Cotizația acelui biom e plătită. Noii lui parteneri sunt afară, în iarbă."
+      ]
+    },
+    {
+      "en": [
+        "There aren't enough points for that. Catching, battling and Tera crystals in the Terarium all count, and the League's rematches most of all."
+      ],
+      "text": [
+        "Nu sunt destule puncte pentru asta. Se pun la socoteală prinderile, luptele și cristalele Tera din Terarium, iar revanșele Ligii mai mult ca toate."
+      ]
     }
   ],
   "TheChair": [

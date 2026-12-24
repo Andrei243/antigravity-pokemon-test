@@ -18,6 +18,8 @@
     { "name": "dondozo_shore", "cylinder": { "at": [54, -836], "radius": 7, "bottom": 9, "top": 16 }, "script": "Dondozo", "var": "VAR_PALDEA_LEGENDS", "value": 10 }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_lunala", "at": [48.7, 12, -860.5], "yaw": 202, "species": "Lunala", "displayName": "Lunala", "script": "PaldeaSnackLunala", "shownBy": "FLAG_PALDEA_SNACK_LUNALA" },
     // The Tatsugiri on the near shore, from the fourth Titan's herbs until it flees across the lake
     {
       "name": "titan_tatsugiri", "at": [-35, 12.0, -836], "yaw": 270, "species": "Tatsugiri", "size": 4, "displayName": "Tatsugiri",

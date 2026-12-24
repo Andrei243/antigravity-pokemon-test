@@ -83,7 +83,7 @@ internal static partial class Landmarks
     private static void ChargeStone(KitBuilder kit, int w, int d, MeshBuilder lamplight)
     {
         const float k = 1.8f;
-        kit.Sprite(kit.Face("chargestone2", (int)(40 * k), (int)(46 * k), c => PaintChargeStone(c, k)), w / 2f, d / 2f + 8);
+        kit.Sprite(kit.Face("chargestone3", (int)(40 * k), (int)(46 * k), c => PaintChargeStone(c, k)), w / 2f, d / 2f + 8);
         var foot = kit.Origin + new Vector3(w / 64f, 0.04f, d / 64f + 0.15f);
         const float pool = 1.6f, halo = 0.7f;
         var poolLevel = new Color(110, 120, 130, 255);
@@ -108,7 +108,15 @@ internal static partial class Landmarks
         Shard(12f * k, 44f * k, 7f * k, 22f * k, 6f * k);
         Shard(28f * k, 44f * k, 31f * k, 25f * k, 7f * k);
         Shard(20f * k, 44f * k, 20f * k, 3f * k, 8f * k);
-        c.Rect((int)(15 * k), (int)(38 * k), (int)(12 * k), (int)(6 * k), Rgb(96, 98, 110));
+        // Broken rock heaped about the foot, in place of a plain block across it
+        void Rubble(float cx, float half, float top)
+        {
+            c.Tri(cx - half, 44f * k, cx + half * 0.2f, 44f * k, cx - half * 0.2f, top, Rgb(112, 114, 128));
+            c.Tri(cx - half * 0.2f, 44f * k, cx + half, 44f * k, cx - half * 0.2f, top, Rgb(84, 86, 100));
+        }
+        Rubble(15f * k, 5f * k, 38f * k);
+        Rubble(25f * k, 5f * k, 37f * k);
+        Rubble(20f * k, 4f * k, 40f * k);
         c.Dot(20f * k, 24f * k, CrystalSpark);
         c.Dot(19f * k, 25f * k, CrystalSpark);
         c.Dot(20f * k, 26f * k, CrystalLight);

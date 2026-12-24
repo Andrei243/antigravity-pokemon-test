@@ -16,6 +16,8 @@
     { "name": "bombirdier_den", "cylinder": { "at": [-278, -674], "radius": 6, "bottom": 15, "top": 22 }, "script": "BombirdierDen", "var": "VAR_PALDEA_LEGENDS", "value": 4 }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_ho_oh", "at": [-282, 18, -665], "yaw": 180, "species": "Ho-Oh", "displayName": "Ho-Oh", "script": "PaldeaSnackHoOh", "shownBy": "FLAG_PALDEA_SNACK_HO_OH" },
     // The Titan in the gully, from the first Titan's herbs until it flees up the ramp
     {
       "name": "titan_bombirdier", "at": [-278, 12.0, -626], "yaw": 180, "species": "Bombirdier", "size": 3, "displayName": "Bombirdier",

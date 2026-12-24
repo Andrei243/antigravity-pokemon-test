@@ -42,6 +42,8 @@
     }
   ],
   "people": [
+    // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
+    { "name": "snack_latias", "at": [-346, 12, -315], "yaw": 180, "species": "Latias", "displayName": "Latias", "script": "PaldeaSnackLatias", "shownBy": "FLAG_PALDEA_SNACK_LATIAS" },
     {
       "name": "student_iris", "at": [-210, 12.0, -318], "yaw": 180, "trainer": "paldea_student_iris",
       "lines": ["Cortondo's just down this road! I'm warming up before I take on Katy's gym. You'll do nicely!", "Hmm. Maybe I'll warm up a bit longer."],

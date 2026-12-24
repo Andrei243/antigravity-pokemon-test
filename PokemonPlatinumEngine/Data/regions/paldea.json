@@ -8,9 +8,9 @@
   // grid overworld, so it names no "map"
   "field": "open",
   // Scarlet and Violet's own Paldea Pokédex; the Kitakami one is a further Pokédex the community centre's exercise hands
-  // over (plan 34 · PD10), as the Blueberry one will be (PD11)
+  // over (plan 34 · PD10), and the Blueberry one waits in the academy's hall once the Terarium has been shown (PD11)
   "dex": "paldea",
-  "laterDexes": [ { "dex": "kitakami", "flag": "FLAG_PALDEA_KITAKAMI_POKEDEX" } ],
+  "laterDexes": [ { "dex": "kitakami", "flag": "FLAG_PALDEA_KITAKAMI_POKEDEX" }, { "dex": "blueberry", "flag": "FLAG_PALDEA_BLUEBERRY_POKEDEX" } ],
   "nationalUnlock": "HallOfFame",
   // A new game begun here (--region Paldea) wakes in the player's room in Cabo Poco with nothing, and the academy's
   // director hands over the first Pokémon on the neighbours' terrace (plan 34 · PD1)

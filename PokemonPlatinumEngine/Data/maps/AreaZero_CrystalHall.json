@@ -1,0 +1,158 @@
+{
+  "name": "AreaZero_CrystalHall",
+  "displayName": "Crystal Hall",
+  "bgmTrack": "paldea/underdepths",
+  "interior": "None",
+  "trees": "Round",
+  "battleArena": "Cave",
+  "setting": "Cave",
+  "width": 15,
+  "height": 15,
+  "ground": [
+    "XXXXXXXXXXXXXXX",
+    "XXXXXXcccXXXXXX",
+    "XXXXcccccccXXXX",
+    "XXXcccccccccXXX",
+    "XXcccccccccccXX",
+    "XXcccccccccccXX",
+    "XcccccccccccccX",
+    "XcccccccccccccX",
+    "XcccccccccccccX",
+    "XXcccccccccccXX",
+    "XXcccccccccccXX",
+    "XXXcccccccccXXX",
+    "XXXXcccccccXXXX",
+    "XXXXXXcccXXXXXX",
+    "XXXXXXXcXXXXXXX"
+  ],
+  "solid": [
+    "###############",
+    "######...######",
+    "####.#...#.####",
+    "###.........###",
+    "##..#.....#..##",
+    "##...........##",
+    "#.............#",
+    "#.............#",
+    "#.#.........#.#",
+    "##...........##",
+    "##...........##",
+    "####.......####",
+    "####.......####",
+    "######...######",
+    "#######.#######"
+  ],
+  "props": [
+    {
+      "type": "ChargeStone",
+      "x": 4,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 10,
+      "y": 4,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 2,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 12,
+      "y": 8,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 3,
+      "y": 11,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 11,
+      "y": 11,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 5,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "ChargeStone",
+      "x": 9,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 7,
+      "sourceY": 14,
+      "targetMap": "AreaZero_Underdepths",
+      "targetX": 11,
+      "targetY": 2,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "terapagos",
+      "name": "Terapagos",
+      "npcType": "Pokemon",
+      "x": 7,
+      "y": 3,
+      "facing": "Down",
+      "script": "Terapagos",
+      "hiddenBy": "FLAG_PALDEA_UD_TERAPAGOS_GONE",
+      "species": "Terapagos"
+    },
+    {
+      "id": "kieran_deep",
+      "name": "Kieran",
+      "npcType": "kieran_champion",
+      "x": 5,
+      "y": 8,
+      "facing": "Right",
+      "script": "FriendsDeep",
+      "shownBy": "FLAG_PALDEA_UD_FRIENDS_3"
+    },
+    {
+      "id": "carmine_deep",
+      "name": "Carmine",
+      "npcType": "carmine",
+      "x": 9,
+      "y": 9,
+      "facing": "Up",
+      "script": "FriendsDeep",
+      "shownBy": "FLAG_PALDEA_UD_FRIENDS_3"
+    },
+    {
+      "id": "briar_deep",
+      "name": "Briar",
+      "npcType": "briar",
+      "x": 9,
+      "y": 7,
+      "facing": "Up",
+      "script": "FriendsDeep",
+      "shownBy": "FLAG_PALDEA_UD_FRIENDS_3"
+    }
+  ],
+  "wildEncounters": []
+}

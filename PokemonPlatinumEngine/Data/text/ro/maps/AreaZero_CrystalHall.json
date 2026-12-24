@@ -1,0 +1,53 @@
+{
+  "displayName": {
+    "en": [
+      "Crystal Hall"
+    ],
+    "text": [
+      "Sala de Cristal"
+    ]
+  },
+  "people": {
+    "terapagos": {
+      "name": {
+        "en": [
+          "Terapagos"
+        ],
+        "text": [
+          "Terapagos"
+        ]
+      }
+    },
+    "kieran_deep": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      }
+    },
+    "carmine_deep": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      }
+    },
+    "briar_deep": {
+      "name": {
+        "en": [
+          "Briar"
+        ],
+        "text": [
+          "Briar"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

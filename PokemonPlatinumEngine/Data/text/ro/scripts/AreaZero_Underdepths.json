@@ -1,0 +1,234 @@
+{
+  "OnEnter": [
+    {
+      "en": [
+        "Briar"
+      ],
+      "text": [
+        "Briar"
+      ]
+    },
+    {
+      "en": [
+        "It took the disk! It took it, and it hummed, and the whole floor went down. He was right. He was right about all of it!"
+      ],
+      "text": [
+        "A luat discul! L-a luat, a zumzăit, și toată podeaua a coborât. A avut dreptate. A avut dreptate în toate!"
+      ]
+    },
+    {
+      "en": [
+        "Carmine"
+      ],
+      "text": [
+        "Carmine"
+      ]
+    },
+    {
+      "en": [
+        "Everything down here's looking at me. Even the walls. Is it warm, or is that me?"
+      ],
+      "text": [
+        "Tot ce e aici jos se uită la mine. Până și pereții. E cald sau mi se pare?"
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "It's the crystal. It's humming. ...Look up there, where it gets narrow. There's something in the way."
+      ],
+      "text": [
+        "E cristalul. Zumzăie. ...Uite acolo sus, unde se îngustează. E ceva în drum."
+      ]
+    },
+    {
+      "en": [
+        "It's a Glimmora, and it's grown right into the rock. You take that. I'll keep the rest of them off you."
+      ],
+      "text": [
+        "E un Glimmora și a crescut direct în stâncă. Ocupă-te tu de el. Eu îi țin pe ceilalți departe de tine."
+      ]
+    }
+  ],
+  "FirstWall": [
+    {
+      "en": [
+        "A Glimmora has grown into the crystal from one wall to the other. Its petals are shut, and light runs round their edges."
+      ],
+      "text": [
+        "Un Glimmora a crescut în cristal de la un perete la celălalt. Petalele îi sunt închise, iar pe marginea lor aleargă lumina."
+      ]
+    },
+    {
+      "en": [
+        "Wake it?"
+      ],
+      "text": [
+        "Îl trezești?"
+      ]
+    },
+    {
+      "en": [
+        "The crystal cracked from top to bottom. The Glimmora shook itself loose, looked surprised, and drifted off into the dark."
+      ],
+      "text": [
+        "Cristalul a crăpat de sus până jos. Glimmora s-a scuturat, a părut mirat și a plutit în întuneric."
+      ]
+    },
+    {
+      "en": [
+        "Carmine"
+      ],
+      "text": [
+        "Carmine"
+      ]
+    },
+    {
+      "en": [
+        "Go, go, go, before it changes its mind!"
+      ],
+      "text": [
+        "Hai, hai, hai, până nu se răzgândește!"
+      ]
+    }
+  ],
+  "SecondWall": [
+    {
+      "en": [
+        "A Garganacl fills the passage. The crystal has climbed it to the shoulders, and it stands as if it had been told to."
+      ],
+      "text": [
+        "Un Garganacl umple trecerea. Cristalul i-a urcat până la umeri, iar el stă de parcă i s-ar fi spus să stea."
+      ]
+    },
+    {
+      "en": [
+        "Wake it?"
+      ],
+      "text": [
+        "Îl trezești?"
+      ]
+    },
+    {
+      "en": [
+        "The crystal ran off it like sand. The Garganacl bowed, very slowly, and walked away into the wall. There must have been a way through."
+      ],
+      "text": [
+        "Cristalul s-a scurs de pe el ca nisipul. Garganacl a făcut o plecăciune, foarte încet, și a intrat în perete. Trebuie să fi fost o trecere pe acolo."
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "...That was amazing. I mean. That was fine."
+      ],
+      "text": [
+        "...A fost uimitor. Adică. A fost bine."
+      ]
+    },
+    {
+      "en": [
+        "It's brighter up there. I'll go first."
+      ],
+      "text": [
+        "Acolo sus e mai multă lumină. Merg eu primul."
+      ]
+    }
+  ],
+  "KieranUnder": [
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "If you listen, it hums a note, and then it waits. As if it wanted somebody to hum it back."
+      ],
+      "text": [
+        "Dacă asculți, zumzăie o notă, apoi așteaptă. De parcă ar vrea să i-o cânte cineva înapoi."
+      ]
+    }
+  ],
+  "CarmineUnder": [
+    {
+      "en": [
+        "Carmine"
+      ],
+      "text": [
+        "Carmine"
+      ]
+    },
+    {
+      "en": [
+        "He smiled just now. Don't look! I'm only telling you so somebody else knows."
+      ],
+      "text": [
+        "Adineauri a zâmbit. Nu te uita! Îți spun doar ca să mai știe cineva."
+      ]
+    }
+  ],
+  "BriarUnder": [
+    {
+      "en": [
+        "Briar"
+      ],
+      "text": [
+        "Briar"
+      ]
+    },
+    {
+      "en": [
+        "I've twelve pages already, and I've only described the floor. Let me see to your Pokémon while I sharpen this."
+      ],
+      "text": [
+        "Am deja douăsprezece pagini și am descris doar podeaua. Lasă-mă să mă ocup de Pokémonii tăi cât îmi ascut creionul."
+      ]
+    },
+    {
+      "en": [
+        "{player}'s team was seen to, between two sentences."
+      ],
+      "text": [
+        "Echipa lui {player} a fost îngrijită între două propoziții."
+      ]
+    }
+  ],
+  "ParadoxSeen": [
+    {
+      "en": [
+        "It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows."
+      ],
+      "text": [
+        "Pare un Pokémon dintr-o poveste sau dintr-o schiță pentru una. Nu e din ziua de azi, și știe asta."
+      ]
+    }
+  ],
+  "ParadoxRests": [
+    {
+      "en": [
+        "It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep."
+      ],
+      "text": [
+        "Îi ajunge pe ziua de azi. Se culcă cu spatele la tine, iar cristalul îl adoarme zumzăind."
+      ]
+    }
+  ]
+}

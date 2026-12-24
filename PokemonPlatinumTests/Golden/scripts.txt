@@ -362,6 +362,134 @@ way -
   * endscene
   = VAR_PALDEA_ZERO 0 -> 3
   + seen AreaZero.Research Station Two
+=== AreaZero_CrystalHall.FriendsDeep
+from Briar at 9,7 of AreaZero_CrystalHall
+from Carmine at 9,9 of AreaZero_CrystalHall
+from Kieran at 5,8 of AreaZero_CrystalHall
+way -
+  > Nobody says anything. Nobody wants to be the one who wakes it.
+=== AreaZero_CrystalHall.Terapagos
+from Terapagos at 7,3 of AreaZero_CrystalHall
+way -
+  > It's asleep. The light comes and goes with its breath.
+=== AreaZero_Underdepths.BriarUnder
+from Briar at 8,17 of AreaZero_Underdepths
+from Briar at 9,27 of AreaZero_Underdepths
+way -
+  Briar> I've twelve pages already, and I've only described the floor. Let me see to your Pokémon while I sharpen this.
+  > Lucas's team was seen to, between two sentences.
+=== AreaZero_Underdepths.CarmineUnder
+from Carmine at 13,17 of AreaZero_Underdepths
+from Carmine at 13,26 of AreaZero_Underdepths
+way -
+  Carmine> He smiled just now. Don't look! I'm only telling you so somebody else knows.
+=== AreaZero_Underdepths.FirstWall
+from Glimmora at 11,19 of AreaZero_Underdepths
+way 0.0
+  > A Glimmora has grown into the crystal from one wall to the other. Its petals are shut, and light runs round their edges.
+  Glimmora> Wake it?
+  > The crystal cracked from top to bottom. The Glimmora shook itself loose, looked surprised, and drifted off into the dark.
+  Carmine> Go, go, go, before it changes its mind!
+  ? Wake it? = Yes
+  * scene AreaZero_Underdepths.The first wall
+  * cry Glimmora
+  * titanbattle Glimmora 74 SpDefense+1 Won
+  * endscene
+  + FLAG_PALDEA_UD_FIRST_WALL_OPEN
+  + FLAG_PALDEA_UD_FRIENDS_2
+  + seen AreaZero_Underdepths.The first wall
+way 0.1, from answer 2
+  * titanbattle Glimmora 74 SpDefense+1 Lost
+  * scene over, unseen
+way 1, from answer 1
+  ? Wake it? = No
+=== AreaZero_Underdepths.KieranUnder
+from Kieran at 9,16 of AreaZero_Underdepths
+from Kieran at 9,25 of AreaZero_Underdepths
+way -
+  Kieran> If you listen, it hums a note, and then it waits. As if it wanted somebody to hum it back.
+=== AreaZero_Underdepths.ParadoxGougingFire
+from Gouging Fire at 4,16 of AreaZero_Underdepths
+way 0
+  > It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows.
+  > It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep.
+  * cry Gouging Fire
+  * wildbattle Gouging Fire 75 Won
+  + FLAG_DAILY_PALDEA_UD_GOUGING_FIRE
+way 1, from answer 1
+  * wildbattle Gouging Fire 75 Lost
+=== AreaZero_Underdepths.ParadoxIronBoulder
+from Iron Boulder at 17,26 of AreaZero_Underdepths
+way 0
+  > It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows.
+  > It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep.
+  * cry Iron Boulder
+  * wildbattle Iron Boulder 75 Won
+  + FLAG_DAILY_PALDEA_UD_IRON_BOULDER
+way 1, from answer 1
+  * wildbattle Iron Boulder 75 Lost
+=== AreaZero_Underdepths.ParadoxIronCrown
+from Iron Crown at 5,21 of AreaZero_Underdepths
+way 0
+  > It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows.
+  > It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep.
+  * cry Iron Crown
+  * wildbattle Iron Crown 75 Won
+  + FLAG_DAILY_PALDEA_UD_IRON_CROWN
+way 1, from answer 1
+  * wildbattle Iron Crown 75 Lost
+=== AreaZero_Underdepths.ParadoxIronLeaves
+from Iron Leaves at 18,6 of AreaZero_Underdepths
+way 0
+  > It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows.
+  > It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep.
+  * cry Iron Leaves
+  * wildbattle Iron Leaves 75 Won
+  + FLAG_DAILY_PALDEA_UD_IRON_LEAVES
+way 1, from answer 1
+  * wildbattle Iron Leaves 75 Lost
+=== AreaZero_Underdepths.ParadoxRagingBolt
+from Raging Bolt at 18,14 of AreaZero_Underdepths
+way 0
+  > It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows.
+  > It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep.
+  * cry Raging Bolt
+  * wildbattle Raging Bolt 75 Won
+  + FLAG_DAILY_PALDEA_UD_RAGING_BOLT
+way 1, from answer 1
+  * wildbattle Raging Bolt 75 Lost
+=== AreaZero_Underdepths.ParadoxWalkingWake
+from Walking Wake at 6,6 of AreaZero_Underdepths
+way 0
+  > It looks like a Pokémon out of a story, or out of a plan for one. It doesn't belong to today, and it knows.
+  > It has had enough for one day. It lies down with its back to you, and the crystal hums it to sleep.
+  * cry Walking Wake
+  * wildbattle Walking Wake 75 Won
+  + FLAG_DAILY_PALDEA_UD_WALKING_WAKE
+way 1, from answer 1
+  * wildbattle Walking Wake 75 Lost
+=== AreaZero_Underdepths.SecondWall
+from Garganacl at 11,9 of AreaZero_Underdepths
+way 0.0
+  > A Garganacl fills the passage. The crystal has climbed it to the shoulders, and it stands as if it had been told to.
+  Garganacl> Wake it?
+  > The crystal ran off it like sand. The Garganacl bowed, very slowly, and walked away into the wall. There must have been a way through.
+  Kieran> ...That was amazing. I mean. That was fine.
+  Kieran> It's brighter up there. I'll go first.
+  ? Wake it? = Yes
+  * scene AreaZero_Underdepths.The second wall
+  * cry Garganacl
+  * titanbattle Garganacl 75 Defense+1 Won
+  * endscene
+  + FLAG_PALDEA_UD_FRIENDS_3
+  + FLAG_PALDEA_UD_SECOND_WALL_OPEN
+  = VAR_PALDEA_BLUEBERRY 0 -> 9
+  + seen AreaZero_Underdepths.The second wall
+way 0.1, from answer 2
+  * titanbattle Garganacl 75 Defense+1 Lost
+  * scene over, unseen
+way 1, from answer 1
+  ? Wake it? = No
 === AreaZero_ZeroLab.Arven
 from Arven at 5,9 of AreaZero_ZeroLab
 way -
@@ -381,6 +509,12 @@ from Professor Sada at 7,5 of AreaZero_ZeroLab
 from Professor Turo at 7,5 of AreaZero_ZeroLab
 way -
   Professor Sada> Follow the stations down. I'll be waiting.
+=== AreaZero_ZeroLab.TheMachine
+from the tile read at 6,3 of AreaZero_ZeroLab
+from the tile read at 7,3 of AreaZero_ZeroLab
+from the tile read at 8,3 of AreaZero_ZeroLab
+way -
+  > The machine hums. Its panel shows one word over and over: OPEN.
 === ArmorStation.Attendant
 from Station Attendant at 7,4 of ArmorStation
 way 0
@@ -2431,6 +2565,11 @@ way 1, from answer 1
   Crasher Wake> "He'll douse every fire and wash you away! Crash! Crash! ...But lightning, he'd rather not say!" Thank you, thank you.
   ? What is there for a Trainer to do in a place like this? As far as I can see, nothing but battle! Well? = No
   + FLAG_MAP_LOCAL_BATTLEGROUND_DECLINED_WAKE
+=== Blueberry_EntranceHall.Briar
+from Briar at 6,8 of Blueberry_EntranceHall
+way -
+  Briar> The machine is at the bottom of the Great Crater, and they won't let me past the gate with a disk and a nice smile. I did try.
+  Briar> Your friends are going down there, aren't they? The four of you? Finish that first. The way will be open then, and I'll be here.
 === Blueberry_EntranceHall.Cyrano
 from Cyrano at 11,8 of Blueberry_EntranceHall
 way -
@@ -2448,6 +2587,14 @@ way 1, from answer 1
 from Carmine at 9,6 of Blueberry_LeagueClub
 way -
   Carmine> The savanna, the island, the mesa, the snow. Go on! I'll stay here and glare at his chair.
+=== Blueberry_LeagueClub.Kieran
+from Kieran at 7,4 of Blueberry_LeagueClub
+way -
+  Kieran> ...What?
+=== Blueberry_LeagueClub.TheBook
+from the tile read at 12,3 of Blueberry_LeagueClub
+way -
+  > The League's table on the screen: one name at the top, and a long gap under it.
 === Blueberry_LeagueClub.TheChair
 from the tile read at 11,7 of Blueberry_LeagueClub
 from the tile read at 11,8 of Blueberry_LeagueClub
@@ -22487,6 +22634,14 @@ way -
 === common.PaldeaShrineWoChien
 from a trainer with lines of their own
 way -
+=== common.PaldeaSnackAway
+from a trainer with lines of their own
+way -
+  > It licks the paper the treat came in, and curls up where it is. It'll still be here tomorrow.
+=== common.PaldeaSnackThere
+from a trainer with lines of their own
+way -
+  > It has crumbs on its chin and nowhere else to be. It looks up.
 === common.PaldeaStakeBlue1
 from a trainer with lines of their own
 way -
