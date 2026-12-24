@@ -1,172 +1,46 @@
-# Mega Lopunny sculpted on the skeleton and clips of the game's own export of the form (sculptkit.py):
+# Lopunny-Mega sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/lopunnymega.py -- <the export's Lopunny-Mega.glb> <out.glb>
-# Lopunny's script (which builds as it is read) copied and changed where the pictures change it: the same head, eyes,
-# pink nose, brown arms and round brown tail. What the Mega changes, largest first: the long ears are its great mass,
-# each a chain of three thick brown lengths with a ring of cream fleece at each joint, flying out from the head's sides
-# and back to a point at hip height well away from the body; the ears' cream tops rise over the crown in a V tied in a
-# knot on the brow; the body from the bust down and the powerful legs are dark, as tights, with reddish-brown patches on
-# hips and knees; the wrists' fleece is smaller and the hands are fists with dark claws held up in a guard, the right a
-# little higher; the ankles' fleece is a ring over cream feet set a little apart. The head is Lopunny's a fifth larger.
-# The ears are a mirror pair (the art throws one ear out to the side and loops the other down).
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): a dancer in torn stockings, in the
+# middle of a kick. She stands on the point of one foot with the other drawn up; both fists are up in muffs of cream wool with three black
+# claws over the edge; her ears have become two chains, brown and tied in wool twice, that fly round her as she turns; and
+# two tall cream feathers stand on her brow.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, tri, unit, boxy, eye_look, polygon, args, outward, hull
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-src, out = args()
-k = Kit(src, coat="fur")
-
-BROWN, CREAM, PINK, INK = "#A5674A", "#F3DE98", "#E8909E", "#1A1414"
-TIGHTS, PATCH, CLAWC = "#3A2B29", "#B5604A", "#2A2020"
-H = np.array([0, -0.01, 0.83])           # the head's centre: Lopunny's head a fifth larger
-HR = np.array([0.11, 0.1, 0.104])
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, across, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.across, nf.sharp
+lm = sibling("lucariomega")
+BROWN, BROWNDK, BROWNLT, CREAM, CREAMDK, CREAMLT, BLACK, BLACKDK, BLACKLT, PINK, PINKDK, INK = "#8C4830", "#5C2A1A", "#B26648", "#F4DE92", "#CCAE5E", "#FCF2BE", "#343130", "#1E1C1C", "#54504E", "#E88CA8", "#B04C70", "#100C0E"
+q = 0.00228
 
 
-def puff(name, c, r, bone, n=8, tilt=0.0, squash=(1, 1, 1), col=CREAM):
-    """A cloud of fleece: a core and fused balls round it (Lopunny's)."""
-    c = np.array(c, float); sq = np.array(squash, float)
-    k.add(name, ell(c, np.array((r * 0.78, r * 0.74, r * 0.74)) * sq), col, bone)
-    g = math.pi * (3 - math.sqrt(5))
-    for i in range(n):
-        z = 1 - 2 * (i + 0.5) / n
-        rr = math.sqrt(1 - z * z)
-        a = g * i + tilt
-        d = np.array([rr * math.cos(a), rr * math.sin(a), z * 0.8]) * sq
-        k.add(f"{name}{i}", ell(c + d * r * 0.48, np.array((r * 0.5, r * 0.5, r * 0.48)) * sq), col, bone)
+def lopunnymega(src, out):
+    k = Kit(src, coat="fur"); b = lx.Beast(k); V = lm.drawn_in(95, 235, 0.84)(b, q, 178, 500, slope=-0.24)
+    V.lump("skull", "head", 146, 178, 0, (42, 41, 40), BROWN, 0, sub=5, fuse=True); V.flesh("muzzle", "head", [(142, 198, 14, 27), (134, 207, 24, 17), (129, 211, 30, 9)], BROWN, seg=22); face = b.skin(0.0085, 4)
+    V.flesh("neck", "body", [(162, 206, 0, 9), (168, 226, 0, 9.5), (176, 244, 0, 15), (188, 262, 0, 22), (197, 282, 0, 27)], BLACK, seg=22); V.flesh("legR", "legR", [(204, 276, 14, 25), (178, 272, 24, 20), (168, 280, 26, 18), (184, 300, 26, 14.5), (206, 320, 26, 12)], BLACK, seg=20); V.flesh("legL", "legL", [(192, 296, -8, 23), (176, 330, -10, 21), (172, 366, -10, 18), (184, 390, -8, 14), (193, 420, -8, 11.5), (192, 452, -6, 10)], BLACK, seg=20)
+    V.flesh("armL", "armL", [(172, 226, 8, 6), (152, 234, 16, 5.6), (124, 242, 24, 6)], BROWN, seg=12); V.flesh("armR", "armR", [(172, 228, 6, 6), (184, 222, 16, 5.6), (204, 212, 24, 6)], BROWN, seg=12); tree = b.skin(0.0085, 4)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; b.paint(lambda P: 0.5 * smoothstep(0, -36, D(P)), BROWNDK, on=["skull", "muzzle", "arm"]); b.paint(lambda P: 0.5 * smoothstep(0, -24, D(P)), BLACKDK, on=["neck", "leg"]); b.paint(lambda P: 0.55 * np.exp(-(((X(P) - 134) / 18) ** 2 + ((Y(P) - 186) / 10) ** 2)) * (D(P) > 0), BROWNLT, on=["skull", "muzzle"]); b.paint(lambda P: lx.poly_mask(X(P), Y(P), [(166, 232), (182, 234), (204, 256), (190, 262), (166, 262)], edge=1.8) * (D(P) > 0), BROWN, on=["neck"])
+    M = lambda n, bone, t, L, l=0.9, f=5.5: V.marks(n, bone, t, L, d=170, lift=l, fine=f); M("tearR", "legR", tree, [(oval(200, 268, 5.5, 14, -18), BROWN)]); M("tearL", "legL", tree, [(oval(170, 336, 9, 6.5, 0), BROWN), (oval(182, 364, 13, 7.5, 6), BROWN)])
+    V.lump("bun", "tail", 232, 268, -22, (22, 22, 22), BROWN, 0, sub=4, surface="fur")
+    puff = lambda n, bone, C: [V.lump(f"{n}{i}", bone, x, y, d, (r, r * 0.95, r * 0.95), CREAM if i % 2 else CREAMLT, 0, sub=4 if r > 17 else 3, surface="fur") for i, (x, y, d, r) in enumerate(C)]
+    puff("cuffR", "legR", ((206, 338, 26, 19), (226, 322, 22, 17), (230, 344, 24, 17), (214, 346, 36, 14))); V.flesh("footR", "legR", [(222, 346, 28, 13), (226, 362, 30, 13), (226, 366, 34, 11)], CREAM, seg=14, fuse=False); puff("cuffL", "legL", ((178, 466, -2, 18), (196, 454, -4, 19), (209, 436, -6, 13), (188, 462, 10, 15))); V.flesh("footL", "legL", [(190, 468, -4, 14), (188, 484, 2, 14), (186, 490, 8, 11)], CREAM, seg=14, fuse=False)
+    for i, (bone, L) in enumerate((("legR", ((218, 372, 44), (226, 375, 46), (234, 371, 42))), ("legL", ((179, 496, 17), (187, 499, 20), (195, 496, 16))))):
+        for j, (x, y, d) in enumerate(L):
+            V.lump(f"toe{i}{j}", bone, x, y - 3, d - 3, (5.5, 6, 6), CREAMLT, 0, sub=2, surface="fur")
+    for n, bone, x, y, d, C in (("L", "armL", 108, 244, 30, ((103, 250), (112, 243), (122, 239))), ("R", "armR", 214, 194, 32, ((182, 201), (192, 199), (203, 203)))):
+        V.lump("muff" + n, bone, x, y, d, (31, 30, 25), CREAM, 0, sub=5, surface="fur"); V.lump("paw" + n, bone, x + (3 if n == "L" else -10), y + 1, d + 13, (22, 22, 16), CREAMLT, 0, sub=4, surface="fur")
+        for i, (cx, cy) in enumerate(C):
+            V.leaf(f"claw{n}{i}", bone, [(cx, cy - 7, d + 28, 5), (cx, cy, d + 31, 5.6), (cx + (3 if n == "L" else -2), cy + 9, d + 29, 1.2)], BLACK, 0.8, seg=9, surface="shell")
+    S_ = lambda n, bone, L: V.roll(n, bone, L, BROWN, seg=18, per=5, surface="fur")
+    S_("chainL0", "earL", [(132, 146, -12, 8), (122, 90, -18, 20), (106, 84, -20, 23), (86, 118, -18, 25), (70, 152, -14, 22), (60, 180, -10, 13)]); puff("tieL0", "earL", ((36, 190, -8, 21), (56, 196, 0, 23), (76, 190, -6, 22), (56, 186, -20, 20))); S_("chainL1", "earL", [(56, 206, -8, 13), (54, 236, -8, 23), (57, 272, -8, 26), (61, 304, -8, 21), (62, 322, -8, 12)]); puff("tieL1", "earL", ((44, 338, -6, 21), (66, 340, 0, 21), (90, 326, -6, 21), (66, 330, -20, 19))); S_("chainL2", "earL", [(84, 342, -6, 12), (106, 362, -6, 21), (134, 386, -8, 22), (160, 400, -12, 13), (176, 403, -14, 3)])
+    S_("chainR0", "earR", [(150, 146, -20, 8), (144, 88, -30, 17), (172, 88, -36, 20), (204, 112, -38, 22), (226, 134, -38, 18), (242, 150, -36, 11)]); puff("tieR0", "earR", ((256, 168, -34, 21), (274, 146, -34, 21), (258, 152, -24, 19), (270, 160, -46, 18))); S_("chainR1", "earR", [(270, 168, -36, 12), (300, 176, -38, 21), (334, 192, -40, 21), (366, 212, -40, 11)]); puff("tieR1", "earR", ((386, 188, -40, 21), (388, 214, -32, 20), (384, 238, -40, 20), (392, 212, -50, 18))); S_("chainR2", "earR", [(404, 210, -42, 13), (434, 206, -44, 23), (468, 190, -46, 19), (490, 168, -48, 9), (497, 154, -48, 2.4)])
+    F = lambda n, L, c, f=0.55: V.leaf(n, "head", L, c, f, seg=14); F("plumeL", [(126, 148, 40, 7), (100, 112, 38, 20), (74, 72, 32, 18), (57, 42, 28, 5)], CREAM); F("plumeR", [(134, 148, 38, 7), (152, 108, 38, 22), (170, 62, 32, 20), (183, 23, 26, 6)], CREAM); F("browL", [(132, 146, 44, 8), (112, 156, 44, 14), (92, 172, 32, 8)], CREAMLT); F("browR", [(132, 146, 44, 8), (154, 154, 42, 15), (170, 168, 32, 10)], CREAMLT); V.lump("knot", "head", 131, 146, 42, (11, 9, 9), CREAMLT, 0, sub=3, surface="fur")
+    V.lump("nose", "head", 128, 209, 38, (4.6, 3.6, 3.4), PINK, 0, sub=2, surface="shell"); M("smile", "head", face, [(line((130, 215), (136, 222), (146, 220), (154, 213), w=1.1), INK)], 0.8, 4)
+    b.build(voxel=0.0105, smooth=4, band=0.0045, wband=0.035)
+    hy.gaze(b, face, eyes_at(V, face, ((164, 190, 0.40), (120, 190, -0.55))), (11 * q, 17.5 * q), [(-0.95, -0.95), (-0.85, 0.0), (-0.35, 0.62), (0.35, 0.92), (0.95, 1.02), (1.0, 0.0), (0.5, -0.86), (-0.2, -1.0)], [(None, INK, None), (so.oval(0.66, 0.70, (0.02, -0.10)), PINK, None), (so.oval(0.36, 0.52, (0.06, -0.10)), INK, None), (so.oval(0.26, 0.24, (-0.30, 0.34)), "#FFFFFF", None)], INK, brow=(0.05, 0.6), rim=1.06, line=0.30, fine=0.0080, base=0.0022)
+    k.export(out)
 
 
-def fleece_ring(name, c, axis, r, bone, n=9):
-    """A ring of cream fleece round a limb or an ear: a squat core and balls round the axis."""
-    c = np.array(c, float); a = np.array(axis, float); a /= np.linalg.norm(a)
-    e1 = np.cross(a, (0, 1.0, 0)) if abs(a[1]) < 0.9 else np.cross(a, (1.0, 0, 0))
-    e1 /= np.linalg.norm(e1); e2 = np.cross(a, e1)
-    for i in range(n):
-        t = 2 * math.pi * i / n
-        p = c + r * 0.78 * (math.cos(t) * e1 + math.sin(t) * e2) + a * r * 0.12 * ((i % 2) - 0.5)
-        k.add(f"{name}{i}", ell(p, (r * 0.46, r * 0.46, r * 0.46)), CREAM, bone)
-
-
-# The head: Lopunny's
-def chin(V):
-    V = boxy(2.2)(V)
-    V = V.copy()
-    V[:, 0] *= 1 - 0.14 * np.clip(-V[:, 2], 0, 1)
-    return V
-k.add("head", ell(H, HR, deform=chin), BROWN, "head")
-k.add("muzzle", ell((0, -0.06, 0.8), (0.06, 0.055, 0.042)), BROWN, "head")
-k.add("neck", tube([(0, 0.0, 0.66), (0, -0.004, 0.75)], [0.046, 0.042]), BROWN, "head")
-
-# The body: a brown bust, the rest in dark tights, a narrow waist and round hips
-k.add("chest", ell((0, 0.005, 0.625), (0.082, 0.064, 0.077)), BROWN, "body")
-k.add("waist", ell((0, 0.01, 0.54), (0.06, 0.052, 0.062)), TIGHTS, "body")
-k.add("hips", ell((0, 0.012, 0.465), (0.115, 0.082, 0.068)), TIGHTS, "body")
-# the tights come up to a line across the bust, dipping a little in the middle
-k.paint(lambda P: inside(P[:, 2] - (0.6 + 0.022 * np.abs(P[:, 0]) / 0.08), 0.0025) * inside(np.abs(P[:, 0]) - 0.1, 0.003)
-        * inside(P[:, 2] - 0.66, 0.003), TIGHTS, on=["chest"])
-
-# Powerful legs in tights, set a little apart for a fighter's stance: thighs as thick as the waist at the hip,
-# tapering to the knee, strong calves; a ring of cream fleece at each ankle low over pointed cream feet
-k.add("leg", tube([(0.075, 0.01, 0.47), (0.09, 0.0, 0.37), (0.1, -0.012, 0.275), (0.108, -0.004, 0.19),
-                   (0.112, 0.0, 0.115), (0.112, 0.0, 0.075)], [0.08, 0.072, 0.05, 0.054, 0.041, 0.037]),
-      TIGHTS, "leg{s}", mirror=True)
-for s, side in ((1, "R"), (-1, "L")):
-    fleece_ring(f"anklefleece{side}", (0.112 * s, 0.0, 0.082), (0, 0, 1), 0.062, f"leg{side}")
-def toe(V):
-    V = V.copy()
-    f = np.clip(-V[:, 1], 0, 1)
-    V[:, 0] *= 1 - 0.55 * f ** 1.5; V[:, 2] *= 1 - 0.4 * f ** 1.5
-    return V
-k.add("foot", ell((0.112, -0.045, 0.033), (0.044, 0.082, 0.036), deform=toe), CREAM, "leg{s}", mirror=True)
-# the reddish-brown patches on hips and knees
-for c, r in (((0.13, -0.02, 0.47), (0.045, 0.055, 0.04)), ((0.1, -0.055, 0.27), (0.036, 0.04, 0.032))):
-    cc, rr = np.array(c), np.array(r)
-    def spot(P, cc=cc, rr=rr):
-        Q = P.copy(); Q[:, 0] = np.abs(Q[:, 0])
-        return inside(np.linalg.norm((Q - cc) / rr, axis=1) - 1, 0.06)
-    k.paint(spot, PATCH, on=["leg", "hips", "waist"])
-
-# Arms bent to hold the fists before the chest, a smaller ring of fleece at each wrist
-# (the model's right fist, +X, held a little higher than the left: a fighter's guard)
-for s, side in ((1, "R"), (-1, "L")):
-    up = 0.04 if s > 0 else 0.0
-    M = np.array([s, 1, 1.0])
-    k.add(f"arm{side}", tube([np.array(p) * M for p in ((0.085, -0.005, 0.655), (0.115, -0.025, 0.6 + up * 0.4),
-                                                        (0.1, -0.06, 0.57 + up), (0.07, -0.095, 0.59 + up))],
-                             [0.031, 0.028, 0.026, 0.025]), BROWN, f"arm{side}")
-    puff(f"cuff{side}", (0.075 * s, -0.09, 0.585 + up), 0.046, f"arm{side}", n=8, tilt=0.4 * s)
-    # the fists: round and brown, three dark claws curled over the front
-    k.add(f"fist{side}", ell((0.05 * s, -0.135, 0.605 + up), (0.033, 0.03, 0.032)), BROWN, f"arm{side}", fuse=False)
-    for i, x in enumerate((0.03, 0.05, 0.07)):
-        root = np.array([x * s, -0.16, 0.618 + up])
-        k.add(f"claw{side}{i}", hull([root + (0.008, 0, 0), root - (0.008, 0, 0), root + (0, 0.008, 0.006),
-                                      root + (0, -0.004, -0.03)]), CLAWC, f"arm{side}", fuse=False, surface="shell")
-
-# A small round tail
-k.add("tail", ell((0, 0.095, 0.47), (0.042, 0.038, 0.038)), BROWN, "tail")
-
-# The ears' cream tops: two broad petals rising over the crown in a V, a knot of cream on the brow where they cross
-def petal(V):
-    V = V.copy()
-    t = (V[:, 2] + 1) / 2
-    V[:, 0] *= 0.55 + 0.75 * np.sin(np.pi * np.clip(t, 0, 1) ** 0.8)
-    return V
-k.add("petal", outward(ell((0.062, 0.005, 1.01), (0.046, 0.022, 0.105), rot=(-12, -26, 0), deform=petal)), CREAM,
-      "ear{s}", fuse=False, mirror=True)
-k.add("knot", outward(ell((0, -0.085, 0.905), (0.04, 0.024, 0.026), rot=(10, 0, 0))), CREAM, "head", fuse=False)
-k.add("knotside", outward(ell((0.04, -0.07, 0.912), (0.033, 0.022, 0.024), rot=(10, 0, -30))), CREAM, "head",
-      fuse=False, mirror=True)
-
-# The long ears fly out: each rises from the head's side, goes out and back at some 40 degrees from the body's side
-# and ends in a point at hip height a body's width out from the hips, behind the body's plane (so the arms and fists
-# stay in view and both cameras see daylight between ear and body); three thick brown lengths, flatter across the
-# ear's own plane, with a ring of fleece at each joint
-SEG1 = [(0.085, 0.02, 0.88), (0.14, 0.035, 0.94), (0.2, 0.055, 0.94), (0.245, 0.075, 0.895)]
-SEG2 = [(0.275, 0.09, 0.82), (0.31, 0.105, 0.74), (0.345, 0.12, 0.66), (0.37, 0.13, 0.6)]
-SEG3 = [(0.395, 0.14, 0.53), (0.415, 0.15, 0.48), (0.43, 0.155, 0.44), (0.44, 0.158, 0.41)]
-FLAT = unit(-0.25, 1, 0)                    # the ears are flattened across the plane they swing in
-k.add("ear1", blade(SEG1, [0.044, 0.056, 0.058, 0.05], FLAT, 0.62), BROWN, "ear{s}", mirror=True)
-k.add("ear2", blade(SEG2, [0.05, 0.07, 0.066, 0.048], FLAT, 0.62), BROWN, "ear{s}", mirror=True)
-k.add("ear3", blade(SEG3, [0.046, 0.05, 0.034, 0.006], FLAT, 0.62), BROWN, "ear{s}", mirror=True)
-for s, side in ((1, "R"), (-1, "L")):
-    fleece_ring(f"earfleeceA{side}", (0.26 * s, 0.082, 0.86), (0.5 * s, 0.2, -1), 0.074, f"ear{side}")
-    fleece_ring(f"earfleeceB{side}", (0.383 * s, 0.135, 0.565), (0.4 * s, 0.15, -1), 0.074, f"ear{side}")
-
-# A small pink nose and a small calm mouth (Lopunny's)
-NOSE = polygon([(-1, 0.7), (1, 0.7), (0, -1)])
-k.decal((0, -0.112, 0.81), unit(0, -1, -0.15), (0.011, 0.009), PINK, eps=0.004, outline=NOSE, rings=6, segs=24)
-CB, CI = srgb(BROWN), srgb(INK)
-CM = srgb("#4A2418")
-def mouth(u, v):
-    c = np.tile(CB, (len(u), 1))
-    c[(np.abs(v - (-0.1 + 0.45 * u * u)) < 0.22) & (np.abs(u) < 0.8)] = CM
-    return c
-k.decal((0, -0.11, 0.785), unit(0, -1, -0.35), (0.021, 0.013), mouth, eps=0.004, rings=8, segs=36)
-
-# The eyes: Lopunny's, pink-red under a dark lid with a flick at the outer corner, a little larger
-IRIS, IRISD, PUP, SCL = srgb("#E5506E"), srgb("#A02642"), srgb("#38101A"), srgb("#FBEFF0")
-def lidline(u):
-    return 0.3 - 0.32 * u * u
-def eye(u, v):
-    c = np.tile(CB, (len(u), 1))
-    e = (u / 0.64) ** 2 + ((v + 0.1) / 0.58) ** 2
-    inn = (e < 1) & (v < lidline(u))
-    c[inn] = SCL
-    ir = ((u + 0.03) / 0.5) ** 2 + ((v + 0.1) / 0.56) ** 2
-    c[inn & (ir < 1)] = IRISD
-    c[inn & (ir < 0.72)] = IRIS
-    c[inn & (((u + 0.03) / 0.17) ** 2 + ((v + 0.12) / 0.26) ** 2 < 1)] = PUP
-    c[inn & (((u + 0.2) / 0.13) ** 2 + ((v - 0.06) / 0.13) ** 2 < 1)] = (1, 1, 1)
-    c[(e < 1) & (e > 0.8) & (v < -0.1)] = CI
-    c[(np.abs(v - lidline(u) - 0.03) < 0.1) & (np.abs(u) < 0.64)] = CI
-    wing = (u > 0.5) & (u < 0.9)
-    t = (u - 0.5) / 0.4
-    c[wing & (np.abs(v - (lidline(0.5) + 0.04 + 0.16 * t)) < 0.07 * (1 - t) + 0.02)] = CI
-    return c
-de = unit(0.42, -0.9, 0.12)
-E = H + de * 0.1
-def eyes(state):
-    k.decal(E, de, (0.05, 0.05), eye_look(state, eye, CB, CI), eps=0.004, rings=20, segs=56, mirror=True)
-
-k.build(voxel=0.006)
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    lopunnymega(*args())
