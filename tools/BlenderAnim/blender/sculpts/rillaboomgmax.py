@@ -1,313 +1,70 @@
-# Rillaboom's Gigantamax form sculpted on the skeleton and clips of the game's own export of the form (sculptkit.py):
+# Gigantamax Rillaboom sculpted again from nothing, from its two pictures: a forest grown into a kit of drums, the great
+# drum in the middle with its rings and green heart, cymbals in the trees, arms of leaves with a stick each, and the
+# drummer himself small at the top of it all.
 #   blender --background --factory-startup --python sculpts/rillaboomgmax.py -- <the export's Rillaboom-Gmax.glb> <out.glb>
-#
-# The form's skeleton is Rillaboom's own, so the gorilla is rillaboom.py's at its size (sibling: its body with the
-# chest plate, legs, belt, face with the muzzle, black band and vine curl, and the same stern eyes), sitting behind
-# its drum kit: what the game's sculptor's comment calls a great stump on its side and a tree of drums at each side.
-# From the two pictures, largest mass first (shares of the height, the picture's then this build's; the build is
-# the picture laid on the gorilla's head, 1.08 of the picture's height to a unit):
-#   1. the bass drum in front, a stump on its side: its cream face 0.52 across (0.53) ringed in pale lines with a
-#      green middle, a dark rim, its wooden shell, roots under it;
-#   2. the two trees standing at the sides, rooted stumps with dark holes in them, from which trunks rise and fork to
-#      cymbals: on +X the great tree (0.86 tall; 0.86) holding the largest cymbal (0.33 across; 0.33) and a small one,
-#      a third disc low beside the head; on -X two cymbals, the outer low and far out (0.25 across), the inner high;
-#      drumsticks standing up out of the forks (the tallest thing, 1.0);
-#   3. the garlands: Rillaboom's mane run out as two vines of dark pointed leaves on each side, from the mane to the
-#      cymbals, one high and one low;
-#   4. three small drums with dark toothed bands before its chest, under its face;
-#   5. Rillaboom itself behind them, its head at 0.67 of the height (0.65), a smaller crown of dark leaves than the
-#      plain form's mane, its fists on the drum's top holding two sticks;
-#   6. three wisps of red cloud circling over its crown (the kit's, on the head bone).
-# The pictures overrule the sculptor's comment where it kept the plain form's whole mane and its fists on the ground.
-# The kit is on the body bone, as the game's sculptor has it. Built for the back camera: the drum's shell and roots,
-# the cymbals' dark undersides and the trees' trunks, which read from every side.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, hull, lathe, torus, ring_band, lumpy, outward, axes, srgb, unit, eye_look,
-                       polygon, spline, args, sibling, max_clouds, MAX_RED)
+from sculptkit import Kit, ell, tube, hull, lathe, slab, smoothstep, unit, outward, srgb, args, sibling
 
-r = sibling("rillaboom_first")
-g = sibling("grookey")
-BROWN, BLACK, IRIS, INK, TAN = r.BROWN, r.BLACK, r.IRIS, r.INK, r.TAN
-H, HR = r.H, r.HR
-spike = r.spike
-
-LEAF, LEAF_D = "#2E7444", "#1F5432"
-WOOD, WOOD_D, WOOD_L = "#9C7356", "#6A4A38", "#C29C78"
-HOLE = "#47332C"
-CREAM, CREAM_D, DRUMGREEN, DRUMGREEN_D = "#EADFB4", "#D3C38E", "#2E9862", "#1F6E45"
-CYMBAL, CYMBAL_U = "#D9A28E", "#87584A"
-STICK, STICKTIP = "#B08A64", "#E2C8A2"
-TEETH = "#4A3029"
-BONE = "body"
-
-DRUM_C = np.array([0.0, -0.36, 0.29])
-DRUM_D = unit(0, -1, 0.2)                    # its face looks to the front and a little up
-DRUM_R = 0.285
-
-
-def bass_drum(k):
-    c, d = DRUM_C, DRUM_D
-    k.add("drumshell", lathe(c, d, [(0.0, -0.12), (0.255, -0.12), (DRUM_R, -0.09), (DRUM_R, 0.1), (0.262, 0.118),
-                                    (0.0, 0.118)], seg=64), WOOD, BONE, fuse=False, surface="shell")
-    k.add("drumrim", torus(c + d * 0.112, d, 0.262, 0.026, seg=64), WOOD_D, BONE, fuse=False, surface="shell")
-    k.add("drumrimback", torus(c - d * 0.11, d, 0.262, 0.024, seg=64), WOOD_D, BONE, fuse=False, surface="shell")
-    k.add("drumface", lathe(c, d, [(0.0, 0.11), (0.248, 0.11), (0.248, 0.122), (0.0, 0.127)], seg=64), CREAM, BONE,
-          fuse=False, surface="shell")
-    for i, rr in enumerate((0.16, 0.205)):
-        k.add(f"drumline{i}", torus(c + d * 0.126, d, rr, 0.009, seg=64), CREAM_D, BONE, fuse=False, surface="shell")
-    k.add("drumeye", lathe(c, d, [(0.0, 0.124), (0.092, 0.124), (0.092, 0.132), (0.0, 0.136)], seg=48), DRUMGREEN,
-          BONE, fuse=False, surface="shell")
-    k.add("drumeyering", torus(c + d * 0.13, d, 0.097, 0.01, seg=48), DRUMGREEN_D, BONE, fuse=False, surface="shell")
-    # dark holes in the shell low down, and roots under it
-    a, b = axes(d)
-    for i, th in enumerate((-70, -105, -140, -35)):
-        t = math.radians(th)
-        o = math.cos(t) * a + math.sin(t) * b
-        p = c + o * (DRUM_R + 0.002) + d * (-0.02 + 0.05 * (i % 2))
-        k.add(f"drumhole{i}", outward(ell(p, (0.018, 0.018, 0.026))), HOLE, BONE, fuse=False, surface="shell")
-    for i, (x, y) in enumerate(((0.2, -0.46), (-0.2, -0.46), (0.24, -0.28), (-0.24, -0.28))):
-        top = np.array([x * 0.6, y, 0.11])
-        k.add(f"drumroot{i}", tube([top, (x * 0.85, y - 0.03, 0.05), (x * 1.1, y - 0.05, 0.02)], [0.05, 0.04, 0.03]),
-              WOOD, BONE, fuse=False, surface="shell")
-
-
-def stump(k, name, c, radius, height, holes):
-    """A tree stump that is a drum: its shell, a pale top, dark holes in its front, roots splayed at its foot."""
-    c = np.array(c, float)
-    k.add(name, lathe(c, (0, 0, 1), [(0.0, 0.0), (radius * 1.25, 0.0), (radius * 1.02, 0.08), (radius, height * 0.6),
-                                     (radius * 1.04, height - 0.02), (radius * 0.98, height), (0.0, height)], seg=40),
-          WOOD, BONE, fuse=False, surface="shell")
-    k.add(name + "top", lathe(c, (0, 0, 1), [(0.0, height - 0.01), (radius * 0.93, height - 0.01),
-                                             (radius * 0.93, height + 0.008), (0.0, height + 0.012)], seg=40),
-          WOOD_L, BONE, fuse=False, surface="shell")
-    for i, (th, z) in enumerate(holes):
-        t = math.radians(th)
-        o = np.array([math.cos(t), math.sin(t), 0.0])
-        k.add(f"{name}hole{i}", outward(ell(c + o * (radius * 1.01) + (0, 0, z), (0.02, 0.02, 0.032))), HOLE, BONE,
-              fuse=False, surface="shell")
-    for i in range(5):
-        t = math.radians(-90 + 72 * i + 20)
-        o = np.array([math.cos(t), math.sin(t), 0.0])
-        a = c + o * radius * 0.9 + (0, 0, 0.1)
-        k.add(f"{name}root{i}", tube([a, a + o * 0.07 + (0, 0, -0.06), a + o * 0.13 + (0, 0, -0.09)],
-                                     [0.045, 0.034, 0.024]), WOOD, BONE, fuse=False, surface="shell")
-
-
-def cymbal(k, name, c, radius, n):
-    n = unit(*n)
-    k.add(name, lathe(c, n, [(0.0, 0.032), (0.035, 0.03), (0.048, 0.016), (radius * 0.98, 0.002), (radius, -0.008),
-                             (radius * 0.9, -0.012), (0.0, -0.006)], seg=56), CYMBAL, BONE, fuse=False,
-          surface="metal")
-    k.add(name + "under", lathe(np.array(c) - n * 0.008, n, [(0.0, -0.006), (radius * 0.86, -0.008),
-                                                              (radius * 0.84, -0.02), (0.0, -0.022)], seg=56),
-          CYMBAL_U, BONE, fuse=False, surface="metal")
-
-
-def stick(k, name, a, b):
-    a, b = np.array(a, float), np.array(b, float)
-    k.add(name, tube([a, (a + b) / 2, b], [0.018, 0.017, 0.016]), STICK, BONE, fuse=False, surface="shell")
-    d = unit(*(b - a))
-    k.add(name + "tip", outward(ell(b + d * 0.015, (0.026, 0.026, 0.036))), STICKTIP, BONE, fuse=False,
-          surface="shell")
-
-
-def trees(k):
-    # -X: a stump drum forward, its trunk forking up and out to two cymbals
-    stump(k, "stumpL", (-0.39, -0.2, 0.0), 0.12, 0.46, [(-100, 0.24), (-70, 0.33), (-130, 0.14)])
-    L0, L1 = np.array([-0.43, -0.16, 0.42]), np.array([-0.5, -0.13, 0.6])
-    k.add("trunkL", tube([L0, (-0.47, -0.15, 0.52), L1], [0.07, 0.06, 0.05]), WOOD, BONE, fuse=False, surface="shell")
-    A, Bc = np.array([-0.67, -0.12, 0.67]), np.array([-0.36, -0.1, 0.78])
-    k.add("branchLa", tube([L1, (-0.6, -0.13, 0.63), A + (0, 0, -0.03)], [0.045, 0.036, 0.03]), WOOD, BONE, fuse=False,
-          surface="shell")
-    k.add("branchLb", tube([L1, (-0.43, -0.12, 0.7), Bc + (0, 0, -0.03)], [0.045, 0.036, 0.03]), WOOD, BONE,
-          fuse=False, surface="shell")
-    cymbal(k, "cymbalLa", A, 0.13, (-0.35, -0.45, 0.82))
-    cymbal(k, "cymbalLb", Bc, 0.12, (-0.2, -0.5, 0.84))
-    stick(k, "stickLa", L1 + (0, 0, 0.02), (-0.52, -0.12, 0.9))
-    stick(k, "stickLb", Bc + (0.04, 0.02, 0.0), (-0.24, -0.08, 1.02))
-    # +X: a stump drum beside the drum, and behind it the great tree with the largest cymbal, a small one and a low disc
-    stump(k, "stumpR", (0.35, -0.16, 0.0), 0.1, 0.42, [(-80, 0.22), (-50, 0.3), (-110, 0.12)])
-    T = [np.array(p) for p in ((0.6, 0.06, 0.13), (0.6, 0.06, 0.24), (0.57, 0.05, 0.45), (0.55, 0.04, 0.7),
-                               (0.56, 0.04, 0.86))]
-    k.add("trunkR", tube(T, [0.13, 0.1, 0.075, 0.06, 0.05]), WOOD, BONE, fuse=False, surface="shell")
-    for i in range(5):
-        t = math.radians(-90 + 72 * i + 10)
-        o = np.array([math.cos(t), math.sin(t), 0.0])
-        a = T[0] + (0, 0, 0.01) + o * 0.08
-        k.add(f"trunkRroot{i}", tube([a, a + o * 0.09 + (0, 0, -0.08), a + o * 0.17 + (0, 0, -0.125)],
-                                     [0.055, 0.04, 0.026]), WOOD, BONE, fuse=False, surface="shell")
-    Cc, Dc, Ec = np.array([0.5, 0.0, 0.9]), np.array([0.67, 0.06, 0.82]), np.array([0.28, -0.08, 0.66])
-    k.add("branchRc", tube([T[3], (0.52, 0.02, 0.8), Cc + (0, 0, -0.03)], [0.05, 0.04, 0.032]), WOOD, BONE,
-          fuse=False, surface="shell")
-    k.add("branchRd", tube([T[3], (0.63, 0.05, 0.76), Dc + (0, 0, -0.025)], [0.04, 0.032, 0.028]), WOOD, BONE,
-          fuse=False, surface="shell")
-    k.add("branchRe", tube([T[2], (0.4, -0.03, 0.55), Ec + (0, 0, -0.03)], [0.045, 0.036, 0.03]), WOOD, BONE,
-          fuse=False, surface="shell")
-    cymbal(k, "cymbalRc", Cc, 0.175, (0.25, -0.45, 0.86))
-    cymbal(k, "cymbalRd", Dc, 0.07, (0.4, -0.4, 0.82))
-    cymbal(k, "cymbalRe", Ec, 0.11, (0.2, -0.5, 0.84))
-    stick(k, "stickRa", T[4], (0.68, 0.04, 1.06))
-    stick(k, "stickRb", Ec + (0.0, 0.03, 0.02), (0.24, -0.04, 0.98))
-
-
-def garland(k, name, pts, n):
-    """A vine of dark pointed leaves, Rillaboom's mane run out to the trees."""
-    pts = np.array(pts, float)
-    k.add(name, tube(pts, [0.03] * len(pts)), LEAF_D, BONE, fuse=False, surface="leaf")
-    P = spline(pts, n=n)
-    rs = np.random.RandomState(len(name) * 31 + n)
-    m = 0
-    for i in range(n):
-        t = (P[min(i + 1, n - 1)] - P[max(i - 1, 0)]); t /= np.linalg.norm(t)
-        a, b = axes(t)
-        for j in range(4):
-            th = 2 * math.pi * (j + 0.5 * (i % 2)) / 4 + rs.rand() * 0.4
-            o = math.cos(th) * a + math.sin(th) * b
-            if o[2] < -0.75:
-                continue
-            d = unit(*(o + t * 0.35 + np.array([0, 0, 0.25])))
-            k.add(f"{name}leaf{m}", spike(P[i] + o * 0.02, d, 0.055 + 0.03 * rs.rand(), 0.03, 0.02, up=tuple(t)),
-                  LEAF if m % 2 else LEAF_D, BONE, fuse=False, surface="leaf")
-            m += 1
-
-
-def garlands(k):
-    garland(k, "vineLhi", [(-0.17, 0.03, 0.73), (-0.27, -0.04, 0.77), (-0.36, -0.1, 0.8), (-0.5, -0.12, 0.72),
-                           (-0.66, -0.12, 0.69)], 16)
-    garland(k, "vineLlo", [(-0.16, -0.08, 0.63), (-0.28, -0.18, 0.58), (-0.42, -0.2, 0.52), (-0.5, -0.15, 0.58)], 11)
-    garland(k, "vineRhi", [(0.17, 0.03, 0.73), (0.28, 0.0, 0.8), (0.4, 0.0, 0.82), (0.47, 0.02, 0.83)], 12)
-    garland(k, "vineRlo", [(0.16, -0.08, 0.63), (0.27, -0.1, 0.66), (0.4, -0.04, 0.7), (0.54, 0.03, 0.74)], 11)
-
-
-def small_drum(k, name, c, radius, height):
-    c = np.array(c, float)
-    k.add(name, lathe(c, (0, 0, 1), [(0.0, 0.0), (radius * 0.92, 0.0), (radius, height * 0.4), (radius * 1.02, height),
-                                     (0.0, height)], seg=40), WOOD, BONE, fuse=False, surface="shell")
-    k.add(name + "head", lathe(c, (0, 0, 1), [(0.0, height - 0.006), (radius * 0.95, height - 0.006),
-                                              (radius * 0.95, height + 0.008), (0.0, height + 0.012)], seg=40),
-          WOOD_L, BONE, fuse=False, surface="shell")
-    k.add(name + "band", ring_band(c + (0, 0, height * 0.62), (0, 0, 1), radius * 1.02 + 0.004, height * 0.42,
-                                   thick=0.008), TEETH, BONE, fuse=False, surface="shell")
-    teeth = 10
-    for i in range(teeth):
-        t0 = 2 * math.pi * i / teeth
-        dt = math.pi / teeth
-        pts = []
-        for rr in (radius * 1.02 + 0.008, radius * 1.02 + 0.016):
-            pts += [c + (rr * math.cos(t0 - dt), rr * math.sin(t0 - dt), height * 0.84),
-                    c + (rr * math.cos(t0 + dt), rr * math.sin(t0 + dt), height * 0.84),
-                    c + (rr * math.cos(t0), rr * math.sin(t0), height * 0.44)]
-        k.add(f"{name}tooth{i}", hull(pts), WOOD_L, BONE, fuse=False, surface="shell")
-
-
-def drums(k):
-    small_drum(k, "tomC", (-0.02, -0.32, 0.5), 0.07, 0.085)
-    small_drum(k, "tomL", (-0.2, -0.28, 0.51), 0.075, 0.09)
-    small_drum(k, "tomR", (0.23, -0.27, 0.5), 0.075, 0.09)
-
-
-def arms(k):
-    """Arms forward, fists on the drum's top holding up two sticks; a cuff of leaves on each forearm."""
-    S, E, W = np.array((0.2, -0.05, 0.6)), np.array((0.31, -0.15, 0.55)), np.array((0.33, -0.31, 0.6))
-    k.add("shoulder", ell(S + np.array([0.02, 0.0, -0.01]), (0.105, 0.11, 0.1)), BROWN, "arm{s}", mirror=True)
-    k.add("upper", tube([S, (S + E) / 2 + np.array([0.02, 0, 0]), E], [0.088, 0.08, 0.072]), BROWN, "arm{s}",
-          mirror=True)
-    k.add("fore", tube([E, W], [0.072, 0.066]), BROWN, "arm{s}", mirror=True)
-    d = unit(*(W - E))
-    k.add("cuff", tube([E + d * 0.06, W - d * 0.01], [0.08, 0.082]), r.GREEN, "arm{s}", mirror=True)
-    a, b = axes(d)
-    for i in range(8):
-        th = 2 * math.pi * (i + 0.5) / 8
-        o = math.cos(th) * a + math.sin(th) * b
-        base = W - d * 0.03 + o * 0.076
-        k.add(f"cufftip{i}", spike(base, d + o * 0.35, 0.05 + 0.012 * (i % 3), 0.026, 0.02, up=tuple(o)),
-              LEAF if i % 2 else LEAF_D, "arm{s}", fuse=False, mirror=True, surface="leaf")
-    P = W + d * 0.06
-    k.add("fist", ell(P, (0.074, 0.074, 0.064)), TAN, "arm{s}", mirror=True)
-    for i, dx in enumerate((-0.042, -0.014, 0.014, 0.042)):
-        k.add(f"knuckle{i}", ell(P + np.array([dx, -0.06, 0.0]), (0.021, 0.024, 0.026)), TAN, "arm{s}", mirror=True)
-    for s in (1, -1):
-        a0 = P * np.array([s, 1, 1]) + np.array([0, -0.01, 0.03])
-        a1 = a0 + np.array([0.13 * s, -0.05, 0.18])
-        k.add(f"held{'R' if s > 0 else 'L'}", tube([a0, a1], [0.018, 0.016]), STICK, f"arm{'R' if s > 0 else 'L'}",
-              fuse=False, surface="shell")
-        k.add(f"heldtip{'R' if s > 0 else 'L'}", outward(ell(a1 + unit(0.13 * s, -0.05, 0.18) * 0.015,
-                                                            (0.026, 0.026, 0.034))), STICKTIP,
-              f"arm{'R' if s > 0 else 'L'}", fuse=False, surface="shell")
-
-
-def mane(k):
-    """A crown of dark pointed leaves round the head, smaller than the plain form's mane: its vines run out to the
-    trees instead."""
-    M = np.array([0.0, -0.03, 0.765])
-    k.add("mane", ell(M, (0.2, 0.13, 0.125), deform=lumpy(7, 4, 0.08)), LEAF, "head")
-    k.add("maneback", ell(M + (0, 0.08, -0.05), (0.18, 0.11, 0.13), deform=lumpy(6, 4, 0.08)), LEAF, "body")
-    k.add("brow", ell(H + (0, 0.015, 0.095), (0.12, 0.09, 0.055)), LEAF, "head")
-    rs = np.random.RandomState(8120)
-    n = 0
-    for ring, (dy, scale, count) in enumerate(((-0.05, 1.0, 16), (0.06, 0.9, 13))):
-        for i in range(count):
-            th = 2 * math.pi * (i + 0.3 * ring) / count
-            if math.sin(th) < -0.6:
-                continue
-            o = np.array([math.cos(th) * 0.2 * scale, 0, math.sin(th) * 0.125 * scale])
-            base = M + np.array([o[0], dy, o[2] - (0.05 if math.sin(th) < 0 else 0.0)])
-            out_ = unit(math.cos(th), 0.25 * (ring - 0.5), math.sin(th) * 1.1 + 0.15)
-            L = (0.065 + 0.035 * rs.rand()) * scale * (0.6 if math.sin(th) > 0.6 else 1.0)
-            k.add(f"manetip{n}", spike(base, out_, L, 0.036, 0.022, up=(0, 1, 0)), LEAF if n % 2 else LEAF_D, "head",
-                  fuse=False, surface="leaf")
-            n += 1
-
-
-def clouds(k):
-    for i, sh in enumerate(max_clouds((0.0, -0.02, 1.0), 0.17, 0.046, n=3, arc=270, turn=35, rise=0.25)):
-        k.add(f"cloud{i}", sh, MAX_RED, "head", fuse=False, glow=MAX_RED)
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, BARKLT, BARKDK, SKIN_, SKINDK, HEART, LEAF, LEAFDK, HIDE, HIDEDK, STICK, FACE, CLOUD, INK = "#8E6A48", "#B08A60", "#5E442E", "#F2E6AE", "#CDBE84", "#1E9A50", "#1C7048", "#0E4230", "#E0B498", "#8C5E50", "#A85A5A", "#43323A", "#E22A5C", "#17131A"
+B = L_.Short(278, 546, 0.0017, 0.80); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
 def rillaboomgmax(src, out):
-    k = Kit(src, coat="fur")
-    r.body(k)
-    r.legs(k)
-    arms(k)
-    r.belt(k)
-    HEAD = ell(H, HR)
-    k.add("head", HEAD, BROWN, "head")
-    mane(k)
-    EZ = r.face(k, HEAD)
-    bass_drum(k)
-    trees(k)
-    garlands(k)
-    drums(k)
-    clouds(k)
-
-    # the plain form's eyes, as rillaboom.py lays them
-    OUT = [(-1.0, -0.1), (-0.6, -0.75), (0.2, -0.85), (0.85, -0.4), (1.0, 0.35), (0.3, 0.45), (-0.6, 0.05)]
-
-    def open_look(u, v):
-        c = np.tile(srgb(INK), (len(u), 1))
-        c[(u / 0.8) ** 2 + ((v + 0.15) / 0.6) ** 2 < 1] = srgb(IRIS)
-        c[((u + 0.1) / 0.3) ** 2 + ((v + 0.15) / 0.4) ** 2 < 1] = srgb(INK)
-        c[((u + 0.32) / 0.13) ** 2 + ((v - 0.05) / 0.13) ** 2 < 1] = np.array([1.0, 1.0, 1.0])
-        return c
-    de = unit(0.4, -0.91, 0.04)
-    E = g.on_ell(H, HR, de)
-    E[2] = EZ
-
-    def lay(state):
-        look = eye_look(state, open_look, srgb(BLACK), srgb("#B8A8A0"), line=0.2)
-        if state in ("Open", "Fierce"):
-            look = eye_look(state, open_look, srgb(BLACK), srgb(INK), line=0.2)
-        for s in (1, -1):
-            out_ = polygon(OUT if s > 0 else [(-a, b) for a, b in OUT])
-            col = look if s > 0 else (lambda u, v, look=look: look(-u, v))
-            k.decal(E * np.array([s, 1, 1]), de * np.array([s, 1, 1]), (0.04, 0.032), col, outline=out_,
-                    eps=0.002, rings=20, segs=56)
-
-    k.build(voxel=0.0088, smooth=4, band=0.006, wband=0.07)
-    k.eye_states(lay)
-    k.export(out)
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=MAIN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    X = lambda P: B.back(P)[0]; P2 = lambda O, soft=1.2: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)))
+    def plate(n, O, z, bone, col, th=0.012, m="metal", lean=None):
+        """A plate in the picture's plane, thick in its middle; z a depth, or a rule of X and Y."""
+        O = np.array(O, float); c = O.mean(0); d = z if callable(z) else (lambda x, y: z); R = []
+        for f, e in ((1.0, 0.0022), (0.55, th)):
+            for x, y in c + (O - c) * f: R += [np.array(at(x, y, d(x, y))) + N * e, np.array(at(x, y, d(x, y))) - N * e]
+        J(n, hull(R, merge=4), bone, col, m)
+    def tuft(n, x, y, u, v, d, r, bone, col, e=0.0): J(n, T([(x, y, d), ((x + u) / 2 + 2, (y + v) / 2, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 13), bone, col, "fur")
+    def flat(n, L, R, bone, col, f=0.35, m="metal", sg=18):
+        P = [at(*p) for p in L]; S = np.array(C.spline(P, per=14)); V, F = tube(P, [r * Q for r in R], seg=sg, per=9); V = np.array(V); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = (V - S[i]) @ N; J(n, (V - np.outer(o * (1 - f), N), F), bone, col, m)
+    LIM = lambda n, L, R, bone, c=None, sg=26: A(n, T(L, R, sg), bone, *(() if c is None else (c,)))
+    saw = lambda P, w=12, p=20, i=0: w * np.abs(((X(P)[:, i] / p) % 1) * 2 - 1); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); above = lambda y, k=0.0, x0=0.0, soft=1.5: (lambda P: smoothstep(soft, -soft, X(P)[:, 1] - y - k * (X(P)[:, 0] - x0) - saw(P)))
+    H_ = lambda n, P, bone="body", c=MAIN, m=3, s="shell": J(n, hull([np.array(at(*p)) for p in P], merge=m), bone, c, s); kx = float(np.linalg.norm(np.array(at(1, 0, 0)) - np.array(at(0, 0, 0)))); sheet = lambda n, P, th, c, bone="body", z=0.0, s="shell": J(n, slab([(x * kx, (-y) * Q) for x, y in P], np.array(at(0, 0, z)), B.E, UP, th), bone, c, s)
+    def edged(n, P, z, bone="body", c=None, r=None, th=0.012, inset=5):          # a plate with a rim of gold
+        c = c or MAIN; r = r or GOLD; m_ = np.mean(np.array(P, float), 0); sheet(n + "r", P, th, r, bone, z); sheet(n, [tuple(m_ + (np.array(p) - m_) * max(0.2, 1 - inset / max(1, np.linalg.norm(np.array(p) - m_)))) for p in P], th * 1.7, c, bone, z)
+    def puffs(n, P, bone="body", r0=9.0):              # the red cloud of a giant: a chain of puffs from large to small
+        L = np.array(C.spline([tuple(p) for p in P], per=4)); [J(f"{n}{i}", ell(at(p[0] + 0.30 * r0 * math.sin(i * 2.3), p[1] + 0.34 * r0 * math.cos(i * 1.9), p[2]), (r * Q, r * Q, r * Q), sub=3), bone, CLOUD, "skin") for i, p in enumerate(L[::1]) for r in (r0 * (1.12 - 0.80 * i / len(L)) * (1.0, 0.68, 0.86)[i % 3],)]
+    def drum(n, c, o, r, h, skin, side, rings=(), rim=None, taper=0.92):
+        c = np.array(at(*c)); o = unit(*o); q = Q; J(n, lathe(c, o, [(0, -h * q), (r * taper * q, -h * q), (r * 1.03 * q, -h * 0.4 * q), (r * q, 0), (0, 0)], seg=40), "body", side, "shell"); J(n + "s", lathe(c, o, [(0, -2 * q), (r * 0.97 * q, -2 * q), (r * 0.95 * q, 3 * q), (0, 5 * q)], seg=44), "body", skin, "shell")
+        if rim: J(n + "rim", tube([c + (unit(*np.cross(o, UP)) * math.cos(t) + np.cross(o, unit(*np.cross(o, UP))) * math.sin(t)) * r * q for t in np.linspace(0, 2 * math.pi, 37)], [rim[0] * q] * 37, seg=10, per=1), "body", rim[1], "shell")
+        for i, (f, col) in enumerate(rings): J(f"{n}r{i}", lathe(c + o * (4.4 + 1.4 * i) * q, o, [(0, -2 * q), (r * f * q, -2 * q), (r * f * 0.985 * q, 1.4 * q), (0, 2.2 * q)], seg=44), "body", col, "shell")
+    fw = N * 0.97 - E * 0.06 + UP * 0.10; drum("great", (274, 436, 0.130), fw, 84, 110, SKIN_, MAIN, ((0.84, "#E4D69A"), (0.79, SKIN_), (0.62, "#E4D69A"), (0.57, SKIN_), (0.39, HEART)), (5, SKINDK), 0.96)
+    for i, (x, bn, d) in enumerate(((222, "legL", 0.100), (326, "legR", 0.100), (240, "legL", -0.040), (316, "legR", -0.040))): s = -1 if x < 274 else 1; LIM(f"foot{i}", [(x - 4 * s, 494, d), (x + 14 * s, 520, d + 0.004), (x + 22 * s, 536, d + 0.006)], [24, 21, 24], bn)
+    def tom(n, x, y, z, r, h):                                    # a small drum with a zigzag of bark
+        drum(n, (x, y, z), UP * 0.80 + N * 0.60, r, h, HIDE, MAIN, (), (3.2, BARKDK)); c = np.array(at(x, y, z)); o = unit(*(UP * 0.80 + N * 0.60)); a_ = unit(*np.cross(o, N)); v = np.cross(o, a_); [J(f"{n}z{i}", hull([c + (a_ * math.cos(t + e) + v * math.sin(t + e)) * r * 1.05 * Q + o * hh * Q for e, hh in ((-0.24, -4), (0.24, -4), (0.0, -h * 0.55))] + [c + (a_ * math.cos(t) + v * math.sin(t)) * r * 0.9 * Q - o * 8 * Q], merge=1), "body", BARKDK, "shell") for i, t in enumerate(np.linspace(0, 2 * math.pi, 13)[:-1])]
+    for i, (x, y) in enumerate(((214, 350), (274, 344), (334, 350))): tom(f"tom{i}", x, y, 0.080, 27, 32)
+    # the stumps
+    for n, x, bn, z in (("sL", 156, "legL", -0.020), ("sR", 372, "legR", -0.050)):
+        LIM(n, [(x, 420, z), (x, 470, z), (x, 490, z)], [38, 40, 38], "body"); drum(n + "d", (x, 400, z + 0.010), UP * 0.88 + N * 0.44, 41, 24, LEAFDK, BARKDK, (), (4, "#5C5A34")); [J(f"{n}t{i}", T([(x - 26 + 26 * i, 410, z + 0.066 - 0.012 * abs(i - 1)), (x - 24 + 25 * i, 440, z + 0.072 - 0.012 * abs(i - 1))], [11, 1], 8), "body", "#5C5A34", "shell") for i in range(3)]
+        for i, dx in enumerate((-1, 1)): LIM(f"{n}l{i}", [(x + 18 * dx, 484, z), (x + 32 * dx, 520, z + 0.004), (x + 42 * dx, 536, z + 0.006)], [23, 17, 19], bn)
+        [J(f"{n}k{i}", ell(at(x + dx, y, z + 0.066), (5 * Q, 3.5 * Q, 9 * Q), sub=3), "body", BARKDK, "shell") for i, (dx, y) in enumerate(((-16, 456), (8, 466), (22, 448)))]
+    # the two trees and their cymbals
+    LIM("treeR", [(462, 214, -0.010), (466, 270, 0.0), (480, 330, 0.010), (478, 400, 0.020), (482, 460, 0.024)], [3, 17, 25, 33, 38], "body"); [LIM(f"rootR{i}", [(482, 452, 0.024), (x, 506, z), (u_, 536, z)], [36, 24, 14], "legR") for i, (x, u_, z) in enumerate(((452, 414, 0.050), (506, 534, 0.030), (484, 490, 0.080)))]; LIM("brR", [(478, 330, 0.010), (454, 306, 0.020), (440, 290, 0.030)], [15, 11, 9], "body"); LIM("treeL", [(70, 500, 0.0), (90, 462, 0.0), (92, 410, 0.0), (78, 370, 0.0)], [16, 19, 16, 13], "body"); LIM("brL", [(80, 384, 0.0), (52, 356, 0.006), (24, 348, 0.010)], [12, 9, 7], "body"); LIM("brLb", [(82, 384, 0.0), (104, 350, 0.006), (124, 320, 0.010)], [13, 10, 7], "body"); LIM("rootL", [(76, 490, 0.0), (96, 520, 0.0), (112, 538, 0.0)], [17, 14, 12], "legL"); LIM("twig", [(384, 440, -0.040), (412, 456, -0.040), (426, 420, -0.040)], [12, 10, 2], "body")
+    def cymbal(n, x, y, z, r, o): c = np.array(at(x, y, z)); o = unit(*o); J(n, lathe(c, o, [(0, -13 * Q), (r * 0.3 * Q, -12 * Q), (r * Q, -5 * Q), (r * 1.02 * Q, 0), (r * 0.96 * Q, 2 * Q), (0, 3 * Q)], seg=40), "body", HIDEDK, "shell"); J(n + "s", lathe(c + o * 1.8 * Q, o, [(0, 0), (r * 0.93 * Q, 0), (r * 0.90 * Q, 2 * Q), (0, 3 * Q)], seg=40), "body", HIDE, "shell")
+    cymbal("cy0", 426, 266, 0.060, 53, N * 0.90 - E * 0.30 + UP * 0.30); cymbal("cy1", 150, 300, 0.040, 40, N * 0.86 + E * 0.36 + UP * 0.34); cymbal("cy2", 50, 324, 0.030, 42, N * 0.60 + E * 0.26 + UP * 0.74); cymbal("cy3", 480, 268, 0.040, 25, N * 0.70 + UP * 0.70); cymbal("cy4", 40, 352, 0.020, 26, N * 0.50 + UP * 0.80)
+    # the arms of leaves, a stick in each hand
+    import random; rn = random.Random(7)
+    def foliage(n, L, R, bone, stick):
+        LIM(n, L, [r * 0.62 for r in R], bone, LEAFDK); S_ = np.array(C.spline([at(*p) for p in L], per=6)); m = len(S_); rr = np.interp(np.arange(m), np.linspace(0, m - 1, len(R)), R)
+        for i in range(m):
+            tn = unit(*(S_[min(i + 1, m - 1)] - S_[max(i - 1, 0)])); a_ = unit(*np.cross(tn, N)); v = np.cross(tn, a_)
+            for j in range(5): t = 2 * math.pi * j / 5 + i * 0.7; o = a_ * math.cos(t) + v * math.sin(t); p = S_[i] + o * rr[i] * 0.40 * Q; J(f"{n}f{i}{j}", hull([p + np.cross(o, tn) * e * rr[i] * 0.34 * Q for e in (1, -1)] + [p + tn * 0.25 * rr[i] * Q, p - tn * 0.25 * rr[i] * Q, p + o * rr[i] * rn.uniform(0.75, 1.05) * Q - tn * 0.3 * rr[i] * Q], merge=1), bone, LEAF if (i + j) % 3 else HEART, "leaf")
+        p, q = stick; J(n + "st", T([p, q], [4.4, 4.0], 10), bone, STICK, "shell"); J(n + "sth", ell(at(*q), (7.5 * Q, 7.5 * Q, 11 * Q), sub=3), bone, STICK, "shell")
+    foliage("arm0", [(300, 334, -0.020), (344, 310, -0.040), (362, 268, -0.050), (364, 224, -0.050)], [15, 19, 21, 27], "armR", ((360, 220, -0.050), (348, 170, -0.050))); foliage("arm1", [(312, 356, -0.050), (376, 356, -0.080), (440, 326, -0.090), (500, 276, -0.080), (512, 236, -0.070)], [15, 21, 23, 21, 25], "armR", ((514, 236, -0.070), (532, 190, -0.060))); foliage("arm2", [(246, 336, -0.020), (212, 334, -0.040), (184, 296, -0.050), (174, 252, -0.050)], [14, 17, 19, 26], "armL", ((178, 246, -0.050), (196, 196, -0.050))); foliage("arm3", [(236, 358, -0.050), (190, 392, -0.080), (134, 374, -0.090), (96, 330, -0.080), (96, 296, -0.070)], [15, 20, 22, 20, 24], "armL", ((100, 290, -0.070), (110, 236, -0.060)))
+    # the drummer
+    A("apeb", ell(at(274, 332, 0.020), (30 * Q, 26 * Q, 26 * Q), sub=5), "head", FACE); A("ape", ell(at(274, 306, 0.040), (25 * Q, 24 * Q, 24 * Q), sub=5), "head", FACE); A("muz", ell(at(272, 316, 0.072), (14 * Q, 10 * Q, 10 * Q), sub=4), "head", "#8A6A6A"); A("nosea", ell(at(272, 311, 0.082), (6 * Q, 5 * Q, 4 * Q), sub=3), "head", "#E8743C"); [J(f"mop{i}", hull([p0 + sd * e * 6.5 * Q for e in (1, -1)] + [p0 + o * 13 * Q + sd * e * 5 * Q + UP * 3 * Q for e in (1, -1)] + [p0 + o * 8 * Q + UP * 9 * Q, p0 + o * 27 * Q - UP * (5 if i % 2 else -4) * Q], merge=1), "head", LEAF if i % 3 else HEART, "leaf") for i in range(16) for t in (2 * math.pi * i / 16,) for o in (E * math.cos(t) + N * math.sin(t),) for sd in (E * -math.sin(t) + N * math.cos(t),) for p0 in (np.array(at(274, 291 - 5 * (i % 2), 0.036)) + o * 10 * Q,)]; A("cap", ell(at(274, 288, 0.034), (21 * Q, 20 * Q, 13 * Q), sub=4), "head", LEAFDK); J("sprig", T([(274, 282, 0.034), (282, 262, 0.034), (274, 250, 0.034)], [5, 4, 0.9], 8), "head", LEAF, "leaf"); [J(f"arma{s}", T([(274 + 20 * s, 328, 0.040), (274 + 40 * s, 334, 0.066), (274 + 52 * s, 322, 0.080)], [9, 8, 8], 12), "head", FACE) for s in (1, -1)]; [J(f"sticka{s}", T([(274 + 50 * s, 326, 0.084), (274 + 66 * s, 300, 0.090)], [3, 3], 8), "head", STICK, "shell") for s in (1, -1)]
+    puffs("cla", [(248, 250, 0.040), (266, 246, 0.040), (290, 250, 0.040), (304, 244, 0.040)][::-1], "head", 9)
+    b.build(voxel=0.0072, smooth=4, band=0.003, wband=0.034)
+    EYE = [(-1.0, -0.1), (-0.4, 0.2), (0.4, 0.55), (1.0, 0.75), (0.85, -0.2), (0.2, -0.7), (-0.6, -0.6)]
+    def look(u_, v): c = np.tile(srgb("#F2C040"), (len(u_), 1)); c[np.hypot(u_ / 0.42, v / 0.6) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(274 + 10 * s, 302, 0.040), N * 0.94 + E * 0.30 * s) for s in (-1, 1)], (0.0125, 0.0105), EYE, look, FACE, rimwide=1.15, cut=(0.12, 0.35), shut=1.0, lw=0.30); k.export(out)
 
 
 if __name__ == "__main__":

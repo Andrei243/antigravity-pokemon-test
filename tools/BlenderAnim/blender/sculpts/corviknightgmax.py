@@ -1,176 +1,66 @@
-# Gigantamax Corviknight sculpted from nothing on the skeleton and clips of the game's own export of the form
-# (sculptkit.py):
-#   blender --background --factory-startup --python sculpts/corviknightgmax.py -- <Corviknight-Gmax.glb> <out.glb>
-#
-# Corviknight's own body, head, helm, beak, eyes, tail and feet (sibling("corviknight_first"), which builds under
-# __main__): the form's skeleton is the base's. From the two pictures, the masses largest first: the two wings spread
-# wide and raised, each as long as the body is tall, a fan of long separate feathers of dark indigo steel, every one
-# with a long glowing red slit down its middle; then the body as the base's, its folded cape gone, the breast's blue
-# plates showing; the helm of a head; the red clouds over the head. The feathers drawn flying free round it (its
-# Feather Dance's blades) are left out.
+# Gigantamax Corviknight sculpted again from nothing, from its two pictures: a raven of blue steel with wings like a night
+# sky slashed with red, and the blades of its back flown off as small red birds of their own.
+#   blender --background --factory-startup --python sculpts/corviknightgmax.py -- <the export's Corviknight-Gmax.glb> <out.glb>
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, slab, hull, inside, unit, args, sibling, max_clouds, MAX_RED
+from sculptkit import Kit, ell, tube, hull, lathe, slab, smoothstep, unit, outward, srgb, args, sibling
 
-cvk = sibling("corviknight_first")
-r = cvk.r
-spike = r.spike
-NAVY, DEEP, SHEEN, VISOR = cvk.NAVY, cvk.DEEP, cvk.SHEEN, cvk.VISOR
-BEAKC, LEGC, TALON, RED, GLINT, LINE = cvk.BEAKC, cvk.LEGC, cvk.TALON, cvk.RED, cvk.GLINT, cvk.LINE
-FEATHER, FEATHER2, SLIT = "#2C2A50", "#353364", "#F0384E"
-BREAST = "#4F51A0"
-
-SHOULDER = np.array([0.125, 0.01, 0.6])     # the wing's root, by its joint (0.12, 0, 0.54)
-RISE = 42.0                                 # the wing's lift above level, degrees
-SWEEP = 22.0                                # and its sweep back
-ARM = 0.32                                  # shoulder to wrist
-WING_T = 0.03                               # a feather's thickness (0.03 of the height at its root)
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, NAVYLT, NAVYDK, STEEL, RED, REDLT, GREY, GREYDK, CLOUD, INK = "#26244E", "#4A4880", "#17152E", "#3E4C8E", "#EE4656", "#FC7A80", "#85848E", "#55545E", "#E22A5C", "#0F0D14"
+B = L_.Short(275, 482, 0.0017, 0.82); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def wing_frame():
-    """The wing's own axes on +X: o out along the arm, t toward the trailing edge in the wing's plane, n its face."""
-    e, w = math.radians(RISE), math.radians(SWEEP)
-    o = np.array([math.cos(e) * math.cos(w), math.cos(e) * math.sin(w), math.sin(e)])
-    n0 = np.array([0.0, -1.0, 0.15])
-    n = n0 - o * (o @ n0); n /= np.linalg.norm(n)
-    t = np.cross(n, o)
-    if t[2] > 0:
-        t = -t
-    return o, t, n
-
-
-def body(k, F):
-    """The base's body with its folded wing left out: the neck, the trunk, the chest, the head and the thighs."""
-    k.add("neck", ell(*F.NECK), NAVY, "head")
-    c, rr, rot = F.BODY
-    k.add("body", ell(c, rr, rot=rot), NAVY, "body")
-    k.add("chest", ell(*F.CHEST), NAVY, "body")
-    k.add("head", ell(F.H, F.HR), NAVY, "head")
-    for s, b in ((1, "legR"), (-1, "legL")):
-        k.add("thigh", ell((0.07 * s, 0.01, 0.285), (0.06, 0.07, 0.06)), NAVY, b)
-    k.add("shoulder", ell((0.12, 0.0, 0.575), (0.06, 0.07, 0.06)), NAVY, "wing{s}", mirror=True)
-
-
-def breast(k, F):
-    """The blue plates of the breast the spread wings bare: a broad shield of the sheen's colour cut into three by seams."""
-    def shield(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        top = 0.56 - 0.25 * x * x / 0.01
-        return (inside(z - top, 0.003) * inside(0.33 - z, 0.003) * inside(np.abs(x) - 0.12, 0.003)
-                * inside(y + 0.02, 0.004))
-    k.paint(shield, BREAST, on=["body", "chest"])
-    seam = lambda P: (inside(np.abs(P[:, 2] - 0.45) - 0.005, 0.002) + inside(np.abs(P[:, 0]) - 0.005, 0.002)
-                      * inside(P[:, 2] - 0.45, 0.003))
-    k.paint(lambda P: np.clip(seam(P), 0, 1) * inside(np.abs(P[:, 0]) - 0.12, 0.003) * inside(P[:, 1] + 0.02, 0.004)
-            * inside(P[:, 2] - 0.56, 0.003) * inside(0.33 - P[:, 2], 0.003), DEEP, on=["body", "chest"])
-
-
-def armour(k, F):
-    """The base's shoulder plates, the thighs' plates and the throat's ruff (its folded primaries are the wings now)."""
-    for s in (1, -1):
-        m = np.array([s, 1, 1.0])
-        k.add("pauldron", hull([p * m for p in ((0.08, -0.08, 0.57), (0.17, -0.06, 0.57), (0.17, 0.06, 0.57),
-                                                (0.08, 0.05, 0.59), (0.09, -0.07, 0.64), (0.16, -0.05, 0.64),
-                                                (0.16, 0.04, 0.63), (0.09, 0.04, 0.645))]),
-              NAVY, f"wing{'R' if s > 0 else 'L'}", fuse=False, surface="metal")
-        for b, t in (((0.07, -0.05, 0.36), (0.1, -0.07, 0.25)), ((0.1, 0.03, 0.36), (0.13, 0.03, 0.25))):
-            k.add("thighplate", spike(np.array(b) * m, np.array(t) * m, 0.08, 0.03, side=(0, 1, 0)), DEEP,
-                  f"leg{'R' if s > 0 else 'L'}", fuse=False, surface="metal")
-    for x, y, z, ln in ((0.0, -0.155, 0.6, 0.1), (0.06, -0.14, 0.59, 0.09), (-0.06, -0.14, 0.59, 0.09),
-                        (0.035, -0.18, 0.52, 0.08), (-0.035, -0.18, 0.52, 0.08)):
-        b = np.array([x, y, z])
-        k.add("ruff", spike(b, b + unit(x * 2, -0.35, -1) * ln, 0.06, 0.024, side=(1, 0, 0)), NAVY, "body",
-              fuse=False, surface="metal")
-
-
-def feather(root, d, side, length, width, k, name, bone, col, lift):
-    """One long feather: a pointed plate of the wing's steel, and its red slit thicker than it so both faces show it."""
-    half = [(0.0, width * 0.3), (length * 0.12, width * 0.5), (length * 0.72, width * 0.46), (length * 0.9, width * 0.3),
-            (length, 0.0)]
-    outline = half + [(a, -h) for a, h in half[::-1][1:-1]] + [(0.0, -width * 0.3)]
-    k.add(name, slab(outline, root, d, side, WING_T), col, bone, fuse=False, surface="metal")
-    slit = [(length * 0.2, 0.0), (length * 0.32, width * 0.12), (length * 0.7, width * 0.12), (length * 0.82, 0.0),
-            (length * 0.7, -width * 0.12), (length * 0.32, -width * 0.12)]
-    k.add(name + "slit", slab(slit, root + lift, d, side, WING_T + 0.012), SLIT, bone, fuse=False, glow=SLIT,
-          surface="metal")
-
-
-# (where along the arm it grows 0..1 and past to the tip, its angle from the trailing edge toward the arm, length)
-FEATHERS = [(0.08, 8, 0.28), (0.28, 20, 0.33), (0.48, 32, 0.37), (0.68, 44, 0.42), (0.86, 56, 0.46),
-            (1.0, 68, 0.5), (1.0, 80, 0.52), (1.0, 92, 0.5)]
-
-
-def wing(k, s):
-    """A spread wing on +X (s 1) or -X: the arm out and up, the fan of feathers from it, the shortest nearest the body."""
-    o, t, n = wing_frame()
-    m = np.array([s, 1, 1.0])
-    bone = f"wing{'R' if s > 0 else 'L'}"
-    k.add("arm" + bone[-1], tube([SHOULDER * m, (SHOULDER + o * ARM * 0.5 + n * 0.004) * m, (SHOULDER + o * ARM) * m],
-                                 [0.055, 0.045, 0.032]), NAVY, bone, fuse=False, surface="metal")
-    for i, (at, ang, ln) in enumerate(FEATHERS):
-        a = math.radians(ang)
-        d = t * math.cos(a) + o * math.sin(a)
-        side = np.cross(n, d)                       # across the feather, in the wing's plane
-        root = SHOULDER + o * (ARM * at) + n * (0.006 * (i % 2) - 0.003 * i * 0.2)
-        col = FEATHER if i % 2 == 0 else FEATHER2
-        lift = n * 0.0
-        # mirrored by hand: the points, d and side all flipped in x, which keeps the plate wound as it was (slab
-        # turns itself outward)
-        feather(root * m, d * m, side * m, ln, 0.085, k, f"feather{bone[-1]}{i}", bone, col, lift)
-    # the coverts over the feathers' roots, short and broad, on the wing's face
-    for i, at in enumerate((0.15, 0.45, 0.75)):
-        a = math.radians(30 + 20 * i)
-        d = t * math.cos(a) + o * math.sin(a)
-        side = np.cross(n, d)
-        root = SHOULDER + o * (ARM * at) - n * 0.02
-        half = [(0.0, 0.05), (0.08, 0.055), (0.13, 0.0)]
-        outline = half + [(a_, -h) for a_, h in half[::-1][1:]]
-        k.add(f"covert{bone[-1]}{i}", slab(outline, root * m, d * m, side * m, WING_T), DEEP, bone, fuse=False,
-              surface="metal")
-
-
-def legs_tucked(k):
-    """The legs drawn up under the belly as it flies: the thighs fused in, a short thick shank bent forward, three
-    toes forward and one back, the talons hanging just under the body (the legs some an eighth of the height)."""
-    for s, side in ((1, "R"), (-1, "L")):
-        x = 0.075 * s
-        knee, ank = np.array([x, -0.02, 0.27]), np.array([x * 1.08, -0.085, 0.2])
-        k.add(f"leg{side}", tube([knee, (knee + ank) / 2 + (0, -0.01, 0), ank], [0.036, 0.033, 0.03]), LEGC,
-              f"leg{side}", fuse=False, surface="scales")
-        for j, ang in enumerate((-30, 0, 30, 180)):
-            a = math.radians(ang)
-            d = np.array([math.sin(a) * s * 0.8, -math.cos(a), -0.75 if ang != 180 else -0.3])
-            d /= np.linalg.norm(d)
-            ln = 0.06 if ang != 180 else 0.035
-            tip = ank + d * ln
-            k.add(f"toe{side}{j}", tube([ank, tip], [0.019, 0.016]), LEGC, f"leg{side}", fuse=False, surface="scales")
-            cd = unit(d[0], d[1] * 0.4, -1)
-            k.add(f"claw{side}{j}", spike(tip, tip + cd * 0.045, 0.024, 0.02), TALON, f"leg{side}", fuse=False,
-                  surface="shell")
-
-
-def corviknightgmax(src, out_path):
-    F = cvk.frame()
-    k = Kit(src, coat="metal")
-    body(k, F)
-    cvk.coat(k, F)
-    breast(k, F)
-    cvk.helmet(k, F)
-    cvk.beak(k, F)
-    armour(k, F)
-    for s in (1, -1):
-        wing(k, s)
-    r.tail(k, F, [(12, 0.3, 0.09, NAVY), (0, 0.27, 0.08, DEEP), (26, 0.26, 0.08, DEEP)], pitch=-38, thick=0.02,
-           lean=30)
-    legs_tucked(k)
-    # the red clouds: two wisps over the crown, behind and to the sides, clear of the face (which is at 270)
-    for i, c in enumerate(max_clouds(F.H + np.array([0, 0.05, 0.17]), 0.16, 0.04, n=2, arc=180, turn=60, sweep=70)):
-        k.add(f"cloud{i}", c, MAX_RED, "head", fuse=False, glow=MAX_RED)
-    k.build(voxel=F.VOXEL, band=0.006, wband=0.06)
-    k.eye_states(r.eyes(k, F, r.iris_eye(VISOR, RED, GLINT, at=(-0.1, -0.05), r=0.55),
-                        lambda u: 0.35 + 0.4 * u, lambda u: 0.0 + 0.55 * u, lid=VISOR, ink=LINE))
-    k.export(out_path)
+def corviknightgmax(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=MAIN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    X = lambda P: B.back(P)[0]; P2 = lambda O, soft=1.2: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)))
+    def plate(n, O, z, bone, col, th=0.012, m="metal", lean=None):
+        """A plate in the picture's plane, thick in its middle; z a depth, or a rule of X and Y."""
+        O = np.array(O, float); c = O.mean(0); d = z if callable(z) else (lambda x, y: z); R = []
+        for f, e in ((1.0, 0.0022), (0.55, th)):
+            for x, y in c + (O - c) * f: R += [np.array(at(x, y, d(x, y))) + N * e, np.array(at(x, y, d(x, y))) - N * e]
+        J(n, hull(R, merge=4), bone, col, m)
+    def tuft(n, x, y, u, v, d, r, bone, col, e=0.0): J(n, T([(x, y, d), ((x + u) / 2 + 2, (y + v) / 2, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 13), bone, col, "fur")
+    def flat(n, L, R, bone, col, f=0.35, m="metal", sg=18):
+        P = [at(*p) for p in L]; S = np.array(C.spline(P, per=14)); V, F = tube(P, [r * Q for r in R], seg=sg, per=9); V = np.array(V); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = (V - S[i]) @ N; J(n, (V - np.outer(o * (1 - f), N), F), bone, col, m)
+    LIM = lambda n, L, R, bone, c=None, sg=26: A(n, T(L, R, sg), bone, *(() if c is None else (c,)))
+    saw = lambda P, w=12, p=20, i=0: w * np.abs(((X(P)[:, i] / p) % 1) * 2 - 1); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); above = lambda y, k=0.0, x0=0.0, soft=1.5: (lambda P: smoothstep(soft, -soft, X(P)[:, 1] - y - k * (X(P)[:, 0] - x0) - saw(P)))
+    H_ = lambda n, P, bone="body", c=MAIN, m=3, s="shell": J(n, hull([np.array(at(*p)) for p in P], merge=m), bone, c, s); kx = float(np.linalg.norm(np.array(at(1, 0, 0)) - np.array(at(0, 0, 0)))); sheet = lambda n, P, th, c, bone="body", z=0.0, s="shell": J(n, slab([(x * kx, (-y) * Q) for x, y in P], np.array(at(0, 0, z)), B.E, UP, th), bone, c, s)
+    def edged(n, P, z, bone="body", c=None, r=None, th=0.012, inset=5):          # a plate with a rim of gold
+        c = c or MAIN; r = r or GOLD; m_ = np.mean(np.array(P, float), 0); sheet(n + "r", P, th, r, bone, z); sheet(n, [tuple(m_ + (np.array(p) - m_) * max(0.2, 1 - inset / max(1, np.linalg.norm(np.array(p) - m_)))) for p in P], th * 1.7, c, bone, z)
+    def puffs(n, P, bone="body", r0=9.0):              # the red cloud of a giant: a chain of puffs from large to small
+        L = np.array(C.spline([tuple(p) for p in P], per=4)); [J(f"{n}{i}", ell(at(p[0] + 0.30 * r0 * math.sin(i * 2.3), p[1] + 0.34 * r0 * math.cos(i * 1.9), p[2]), (r * Q, r * Q, r * Q), sub=3), bone, CLOUD, "skin") for i, p in enumerate(L[::1]) for r in (r0 * (1.12 - 0.80 * i / len(L)) * (1.0, 0.68, 0.86)[i % 3],)]
+    LIM("body", [(200, 262, 0.020), (206, 316, 0.010), (222, 352, 0.0)], [44, 60, 50], "body"); LIM("neck", [(192, 236, 0.024), (200, 276, 0.020)], [38, 48], "head"); A("head", ell(at(188, 230, 0.030), (34 * Q, 29 * Q, 31 * Q), sub=5), "head"); LIM("beak", [(170, 238, 0.054), (144, 246, 0.076), (122, 264, 0.086)], [23, 15, 3], "head"); LIM("beakl", [(172, 254, 0.054), (146, 266, 0.074)], [18, 9], "head", GREY)
+    for i, (x, y, u_, v, r, z) in enumerate(((180, 212, 166, 188, 9, 0.030), (190, 208, 188, 180, 9, 0.026), (200, 210, 210, 184, 9, 0.020), (170, 216, 152, 200, 7, 0.036))): J(f"crest{i}", T([(x, y + 8, z), ((x + u_) / 2, (y + v) / 2, z), (u_, v, z)], [r * 1.3, r, 0.9], 12), "head", MAIN, "metal")
+    for i in range(16): a = 2 * math.pi * i / 16; o = E * math.cos(a) + N * math.sin(a); p = np.array(at(198, 272 + 10 * (i % 2), 0.016)); J(f"ruff{i}", tube([p + o * 42 * Q, p + o * 52 * Q - UP * 16 * Q, p + o * 54 * Q - UP * (36 + 8 * (i % 3)) * Q], [13 * Q, 11 * Q, 0.9 * Q], seg=12, per=5), "head", MAIN if i % 2 else NAVYLT, "metal")
+    # armour over breast and thighs
+    for i, (x, y, z, rx, ry, rz) in enumerate(((184, 336, 0.080, 24, 26, 20), (226, 330, 0.082, 26, 24, 22), (208, 366, 0.070, 30, 20, 26))): J(f"plate{i}", ell(at(x, y, z), (rx * Q, rz * Q, ry * Q), sub=4), "body", STEEL if i % 2 else NAVYLT, "metal")
+    for bn, x, y, z, u_ in (("legR", 250, 372, 0.060, 254), ("legL", 178, 376, -0.010, 190)):
+        A("thigh" + bn, ell(at(x, y, z), (27 * Q, 27 * Q, 38 * Q), sub=5), bn, STEEL); LIM("shin" + bn, [(x + 2, y + 28, z), (u_, y + 48, z + 0.006), (u_ - 4, y + 64, z + 0.006)], [12, 9, 11], bn, GREY); [J(f"tal{bn}{i}", T([(u_ - 4, y + 62, z + 0.008), (u_ - 4 + dx, y + 72, z + 0.020), (u_ - 4 + dx * 1.5, y + 94 - abs(dx) * 0.4, z + 0.020)], [9, 8, 0.9], 12), bn, NAVYLT, "metal") for i, dx in enumerate((-18, 0, 16))]; J("cap" + bn, T([(x - 4, y - 24, z + 0.040), (x - 2, y + 6, z + 0.052), (x + 2, y + 34, z + 0.030)], [6, 13, 1], 12), bn, "#4C64B4", "metal")
+    [flat(f"rect{i}", [(236, 372, -0.030), ((236 + u_) / 2, (372 + v) / 2, -0.036), (u_, v, -0.040)], [20, 15, 5], "tail", MAIN if i % 2 else NAVYLT, 0.3, "metal", 14) for i, (u_, v) in enumerate(((300, 384), (302, 402), (288, 418)))]
+    # a wing: an arm of steel and long quills, each with its slash of red on both faces
+    def quill(n, p, q, w, z0, z1, bone, red=True, bow=0.0):
+        p, q = np.array(p, float), np.array(q, float); d = q - p; l = np.linalg.norm(d); d /= l; s = np.array([-d[1], d[0]]); f = np.array([0, 0.10, 0.30, 0.55, 0.78, 0.92, 1.0]); W_ = np.array([0.55, 0.80, 1.0, 1.0, 0.82, 0.48, 0.03]) * w; m = lambda t: p + d * l * t + s * bow * l * math.sin(math.pi * t); O = [tuple(m(t) + s * v) for t, v in zip(f, W_)] + [tuple(m(t) - s * v) for t, v in list(zip(f, W_))[::-1]]
+        def bend(V): V = np.array(V); t = np.clip(((X(V) - p) @ d) / l, 0, 1); return V + np.outer(z0 + (z1 - z0) * t, N)
+        def lay(nn, O, th, c, tip=None):
+            V, F = slab([(x * kx, (-y) * Q) for x, y in O], np.array(at(0, 0, 0.0)), B.E, UP, th); V = bend(V); K = None
+            if tip: t = np.clip(((X(V) - p) @ d) / l, 0, 1); a = smoothstep(0.74, 0.80, t)[:, None]; K = srgb(c) * (1 - a) + srgb(tip) * a
+            b.add(nn, outward((V, F)), c if K is None else None, bone, fuse=False, surface="metal", **({} if K is None else {"tint": K}))
+        lay(n, O, 0.012, MAIN, NAVYLT)
+        if red: g0 = np.array([0.12, 0.26, 0.45, 0.62, 0.74]); w1 = np.array([0.03, 0.30, 0.36, 0.26, 0.03]) * w; lay(n + "r", [tuple(m(t) + s * v) for t, v in zip(g0, w1)] + [tuple(m(t) - s * v) for t, v in list(zip(g0, w1))[::-1]], 0.017, RED)
+    for i, (p, q, w, bow) in enumerate((((276, 188), (542, 84), 34, -0.10), ((272, 210), (532, 164), 27, -0.05), ((270, 226), (504, 236), 25, -0.03), ((264, 240), (464, 282), 23, 0.0), ((258, 250), (410, 308), 20, 0.0), ((250, 258), (358, 322), 17, 0.0), ((242, 264), (308, 326), 14, 0.0))): quill(f"qR{i}", p, q, w, -0.020 - 0.012 * i, -0.110 - 0.010 * i, "wingR", True, bow)
+    for i, (p, q, w) in enumerate((((140, 290), (12, 328), 19), ((144, 300), (30, 358), 16), ((148, 306), (58, 372), 15), ((152, 312), (84, 378), 14), ((156, 316), (110, 376), 13), ((160, 318), (134, 370), 11))): quill(f"qL{i}", p, q, w, -0.030 - 0.010 * i, -0.060 - 0.008 * i, "wingL", True, 0.06)
+    LIM("armR", [(228, 276, 0.0), (264, 214, -0.020), (310, 150, -0.040), (380, 114, -0.070)], [26, 25, 21, 9], "wingR"); LIM("armL", [(170, 296, -0.020), (140, 286, -0.030), (92, 286, -0.040), (62, 296, -0.046)], [22, 20, 14, 6], "wingL")
+    # the blades of its back, flown
+    def bird(n, x, y, r, a, z):
+        R = lambda px, py: (x + (px * math.cos(a) - py * math.sin(a)) * r, y + (px * math.sin(a) + py * math.cos(a)) * r); sl = lambda nn, O, th, c, dz=0.0: J(nn, slab([(R(*p)[0] * kx, -R(*p)[1] * Q) for p in O], np.array(at(0, 0, z + dz)), B.E, UP, th), "body", c, "metal")
+        sl(n + "b", [(0, -1.0), (0.16, -0.2), (0.12, 0.5), (0, 0.95), (-0.14, 0.4), (-0.16, -0.2)], 0.016, RED); sl(n + "wl", [(-0.08, 0.10), (-0.55, -0.12), (-1.15, -0.60), (-0.62, 0.18), (-0.06, 0.44)], 0.010, MAIN, -0.004); sl(n + "wr", [(0.08, 0.10), (0.55, -0.12), (1.15, -0.60), (0.62, 0.18), (0.06, 0.44)], 0.010, MAIN, -0.004); sl(n + "vl", [(-0.10, 0.16), (-0.52, 0.02), (-0.90, -0.30), (-0.50, 0.15)], 0.015, RED, -0.004); sl(n + "vr", [(0.10, 0.16), (0.52, 0.02), (0.90, -0.30), (0.50, 0.15)], 0.015, RED, -0.004)
+    bird("birdA", 402, 430, 44, 0.35, 0.090); bird("birdB", 396, 354, 24, 0.10, 0.050); bird("birdC", 82, 408, 26, 1.00, 0.070); bird("birdD", 112, 254, 13, 1.10, 0.050)
+    puffs("cla", [(184, 182, 0.020), (164, 184, 0.030), (152, 200, 0.036), (152, 212, 0.036)][::-1], r0=9); puffs("clb", [(222, 190, 0.010), (244, 196, 0.004), (252, 212, 0.004), (232, 226, 0.010)], r0=11)
+    b.build(voxel=0.0066, smooth=4, band=0.003, wband=0.034)
+    EYE = [(-1.0, -0.5), (-0.4, 0.05), (0.4, 0.5), (1.0, 0.8), (0.8, -0.1), (0.2, -0.6), (-0.5, -0.7)]
+    def look(u_, v): c = np.tile(srgb(RED), (len(u_), 1)); c[np.hypot(u_ + 0.05, v) < 0.26] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(186, 228, 0.030), N * s * 0.94 - E * 0.34) for s in (1, -1)], (0.0215, 0.0145), EYE, look, NAVYLT, rimwide=1.2, cut=(0.12, 0.35), shut=1.0, lw=0.26); k.export(out)
 
 
 if __name__ == "__main__":

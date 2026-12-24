@@ -1,188 +1,62 @@
-# Gigantamax Kingler sculpted on the skeleton and clips of the game's own export of the form (sculptkit.py):
+# Gigantamax Kingler sculpted again from nothing, from its two pictures: a crab grown grey and barnacled, foam pouring from
+# its mouth in a beard, one claw small on a long arm and the other a tower that hangs open over all the rest.
 #   blender --background --factory-startup --python sculpts/kinglergmax.py -- <the export's Kingler-Gmax.glb> <out.glb>
-#
-# Kingler's kin (kingler.py and krabby.py, by sibling): its narrowed eyes on orange bumps, its fan of crown spikes,
-# Krabby's knobbed pale legs and its pincer. From the two pictures the form is another body: the great claw has grown
-# taller than all the rest, standing on the right (+X) from the ground to the top: a dark brown hood above, its front
-# open on a pink grip lined with white crystal bars; an orange middle with a spike on its outer side; and a long cone
-# of white crystal tapering down below, ringed by grey lines. The crab itself is small and nearly lost in foam: a
-# grey ball of it banded with white, a white cone of it hanging to the ground, only the eyes' bumps and the brown
-# crown above it. The small pincer is raised high on the left on a thin grey thorny arm; a grey thorny stump rises
-# behind the great claw's top; the legs are long pale arches with orange tips. Two red wisps over the foam.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, srgb, unit, eye_look, args, hull, outward, lumpy, inside, smoothstep, boxy,
-                       lathe, loop, on_ell, max_cloud, MAX_RED, sibling)
+from sculptkit import Kit, ell, tube, hull, lathe, slab, smoothstep, unit, outward, srgb, args, sibling
 
-kr = sibling("krabby_first")
-kg = sibling("kingler_first")
-ORANGE, INK = kr.ORANGE, kr.INK
-BROWN, HOOD, PINK, CRYSTAL, LINE = "#7A3E22", "#6A3418", "#E8A8B8", "#F4F0EC", "#B4B0B4"
-DEEP = "#C86A86"
-FOAM, FOAMDARK, FOAMWHITE, THORN, LEG = "#8C8A90", "#6E6C72", "#F4F4F6", "#6C6866", "#E6DCCC"
-
-FC, FR = np.array([0.0, 0.01, 0.3]), np.array([0.14, 0.13, 0.12])          # the ball of foam
-BUMP_C, BUMP_R = np.array([0.056, -0.088, 0.372]), np.array([0.042, 0.036, 0.04])
-EYE_N = unit(0.32, -1, 0.5)
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, GREYLT, GREYDK, BROWN, BROWNDK, ORANGE, ORANGEDK, CREAM, CREAMDK, WHITE, SHADE, PINK, CLOUD, INK = "#7A7A78", "#9C9C98", "#54544F", "#6A3418", "#46210E", "#E07E32", "#B4581C", "#EAE0C8", "#C4B698", "#FBFBFA", "#D6D2DA", "#F06A98", "#E22A5C", "#17131A"
+B = L_.Short(300, 550, 0.0017, 0.84); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def join(*shapes):
-    V, F, off = [], [], 0
-    for v, f in shapes:
-        V.append(np.asarray(v)); F.extend([[i + off for i in q] for q in f]); off += len(v)
-    return np.vstack(V), F
-
-
-def foam(k):
-    """The crab under its foam: a lumpy grey ball banded white, a white cone hanging below, the eyes' bumps over it."""
-    k.add("foam", ell(FC, FR, deform=lumpy(4, 3, 0.07)), FOAM, "body")
-    k.add("foamcone", tube([(0, -0.0, 0.24), (0.008, -0.012, 0.15), (0.014, -0.02, 0.075), (0.016, -0.022, 0.035)],
-                           [0.105, 0.08, 0.042, 0.014]), FOAMWHITE, "body")
-    for i, (a, z, r) in enumerate([(200, 0.2, 0.05), (250, 0.17, 0.045), (300, 0.19, 0.05), (20, 0.18, 0.045),
-                                   (90, 0.2, 0.05), (140, 0.15, 0.04)]):
-        t = math.radians(a)
-        k.add(f"puff{i}", ell((math.cos(t) * 0.085, math.sin(t) * 0.08, z), (r, r, r * 0.9)), FOAMWHITE, "body")
-    k.add("bump", ell(BUMP_C, BUMP_R), ORANGE, "body", mirror=True)
-    # white bands round the ball, their edges wavy
-    def bands(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        a = np.arctan2(y, x)
-        w = 0.008 * np.sin(5 * a) + 0.005 * np.sin(11 * a + 1)
-        b1 = inside(np.abs(z - 0.315 - w) - 0.014, 0.003)
-        b2 = inside(np.abs(z - 0.258 + w) - 0.012, 0.003)
-        low = inside(z - 0.225 - w, 0.003)
-        return np.maximum(np.maximum(b1, b2), low)
-    k.paint(bands, FOAMWHITE, on=["foam"])
-    k.paint(lambda P: smoothstep(0.36, 0.42, P[:, 2]) * 0.6, FOAMDARK, on=["foam"])
-
-
-def crown(k, n=5):
-    base = np.array([0.0, -0.02, 0.385])
-    for i, a in enumerate(np.linspace(-50, 50, n)):
-        t = math.radians(a)
-        d = unit(math.sin(t), 0.2, math.cos(t))
-        L = 0.075 - 0.01 * abs(math.sin(t))
-        k.add(f"spike{i}", tube([base + d * 0.015, base + d * (0.015 + L * 0.55), base + d * (0.015 + L)],
-                                [0.016, 0.012, 0.006]), BROWN, "body")
-
-
-def great_claw(k):
-    """The great claw on armR, one tall pincer open to the front, all loose shell: the white lower jaw tapering to a
-    point, the orange shell, the brown upper jaw hooked over the tall pink slot of its grip."""
-    bone = "armR"
-    # the cone: crystal segments stacked down to a point, each a little wider at its top than the one under it
-    # ends, so the steps between them read as its grey lines
-    segs = [(0.47, 0.128, 0.37, 0.112), (0.37, 0.118, 0.285, 0.098), (0.285, 0.103, 0.205, 0.074),
-            (0.205, 0.078, 0.07, 0.01)]
-    for i, (z0, r0, z1, r1) in enumerate(segs):
-        x0, x1 = 0.2 - (0.47 - z0) * 0.06, 0.2 - (0.47 - z1) * 0.06
-        y0, y1 = -0.1 - (0.47 - z0) * 0.04, -0.1 - (0.47 - z1) * 0.04
-        prof = [(0.0, 0.0), (r0 * 0.9, 0.0), (r0, 0.008), (r1, z0 - z1)] if i < 3 else \
-            [(0.0, 0.0), (r0 * 0.9, 0.0), (r0, 0.008), (r0 * 0.55, (z0 - z1) * 0.6), (0.0, z0 - z1)]
-        if i < 3:
-            prof.append((0.0, z0 - z1))
-        d = np.array([x1 - x0, y1 - y0, z1 - z0])
-        k.add(f"clawcone{i}", lathe((x0, y0, z0), d, prof, seg=32), CRYSTAL if i % 2 == 0 else "#E6E2E6", bone,
-              fuse=False, surface="shell")
-    k.add("clawfleck", outward(ell((0.3, -0.145, 0.3), (0.012, 0.01, 0.026), rot=(0, 15, 0))), ORANGE, bone,
-          fuse=False, surface="shell")
-    # the shell: orange, tall, down both flanks of the grip to the hinge over the white lower jaw
-    k.add("clawmid", outward(ell((0.2, -0.08, 0.535), (0.155, 0.13, 0.2))), ORANGE, bone, fuse=False,
-          surface="shell")
-    # the grip: a tall open slot down the front between the jaws, pink inside and darker deep in
-    k.add("clawgrip", outward(ell((0.19, -0.2, 0.55), (0.068, 0.045, 0.135))), PINK, bone, fuse=False,
-          surface="skin")
-    k.add("clawdeep", outward(ell((0.19, -0.212, 0.53), (0.036, 0.035, 0.1))), DEEP, bone, fuse=False,
-          surface="skin")
-    # the upper jaw: a brown wedge that arches up from the back and hooks forward and down over the slot
-    jaw = [(0.24, 0.06, 0.57), (0.235, 0.01, 0.69), (0.19, -0.07, 0.75), (0.14, -0.165, 0.73), (0.115, -0.222, 0.668)]
-    k.add("clawjaw", outward(blade(jaw, [0.135, 0.14, 0.12, 0.075, 0.032], (1, 0, 0), 0.8)), HOOD, bone, fuse=False,
-          surface="shell")
-    # broad white crystal teeth along the slot's upper edge, pointing down into it
-    for i, (x, h) in enumerate(((0.15, 0.05), (0.19, 0.062), (0.23, 0.05))):
-        p = np.array([x, -0.243, 0.652])
-        k.add(f"clawtooth{i}", hull([p + (-0.021, 0, 0.012), p + (0.021, 0, 0.012), p + (-0.021, 0.03, 0.012),
-                                     p + (0.021, 0.03, 0.012), p + (0, 0.008, -h)]), CRYSTAL, bone, fuse=False,
-              surface="shell")
-    # the spike on the outer side
-    k.add("clawspike", hull([(0.33, -0.125, 0.52), (0.33, -0.06, 0.52), (0.33, -0.09, 0.46), (0.335, -0.09, 0.55),
-                             (0.45, -0.09, 0.49)]), ORANGE, bone, fuse=False, surface="shell")
-    # the stump behind the claw's top: short, thick and knobbed with thorns, rising up and back
-    st = [np.array(p) for p in [(0.27, 0.08, 0.66), (0.305, 0.11, 0.715), (0.33, 0.13, 0.76)]]
-    parts = [outward(tube(st, [0.05, 0.046, 0.038], seg=16, per=6))]
-    for i, (j, d) in enumerate(((1, (1, 0.3, 0.1)), (1, (-0.3, 1, 0.2)), (2, (0.8, 0.4, 0.6)), (2, (-0.6, 0.7, 0.3)),
-                                (0, (0.9, 0.6, -0.2)))):
-        d = unit(*d)
-        c = st[j] + d * 0.04
-        parts.append(outward(ell(c, (0.017, 0.017, 0.017), sub=2)))
-    k.add("clawstump", join(*parts), THORN, bone, fuse=False, surface="shell")
-
-
-def small_arm(k):
-    """The small pincer raised high on the left on a thin grey arm with thorns."""
-    pts = [np.array(p) for p in [(-0.1, -0.04, 0.3), (-0.155, -0.06, 0.38), (-0.17, -0.07, 0.45)]]
-    parts = [outward(tube(pts, [0.02, 0.018, 0.016], seg=14, per=6))]
-    parts.append(outward(ell(pts[1], (0.024, 0.024, 0.024), sub=2)))
-    for p, d in ((pts[0] * 0.5 + pts[1] * 0.5, (-1, -0.2, 0.3)), (pts[1] * 0.4 + pts[2] * 0.6, (-1, 0.1, 0.2)),
-                 (pts[1] * 0.7 + pts[2] * 0.3, (0.6, -0.5, 0.4))):
-        d = unit(*d)
-        a = np.cross(d, (0, 0, 1)); a /= np.linalg.norm(a); b = np.cross(d, a)
-        parts.append(hull([p + a * 0.01, p - a * 0.01, p + b * 0.01, p - b * 0.01, p + d * 0.034]))
-    k.add("armL", join(*parts), THORN, "armL", fuse=False, surface="shell")
-    kr.pincer(k, -1, centre=(0.175, -0.075, 0.51), rx=0.052, rz=0.058, r=0.036, gap=40.0, opening=205.0,
-              color=BROWN, inner="#4A3A36")
-
-
-LEGS = [  # hip, knee, toe for each side (x signed): long pale arches with orange tips
-    ("legfrontL", (-0.1, -0.03, 0.2), (-0.215, -0.065, 0.27), (-0.25, -0.095, 0.03)),
-    ("leghindL", (-0.1, 0.05, 0.18), (-0.21, 0.09, 0.24), (-0.235, 0.12, 0.03)),
-    ("legfrontR", (0.1, 0.05, 0.2), (0.38, 0.06, 0.37), (0.45, 0.07, 0.03)),
-    ("leghindR", (0.09, 0.09, 0.16), (0.27, 0.14, 0.25), (0.31, 0.16, 0.03)),
-]
-
-
-def legs(k):
-    for name, *pts in LEGS:
-        sn = name[-1]
-        P = [np.array(p) for p in pts]
-        kr.limb(k, name, P, (0.022, 0.019, 0.015), "leg" + sn, knobs=(1,), knob_r=0.024, color=LEG)
-        tip = P[-1] + np.array([0.004 * np.sign(P[-1][0]), -0.004, -0.028])
-        k.add(name + "tip", outward(tube([P[-1] + (P[-2] - P[-1]) * 0.22, P[-1], tip], [0.0185, 0.017, 0.004], seg=12, per=4)),
-              ORANGE, "leg" + sn, fuse=False, surface="shell")
-
-
-def clouds(k):
-    k.add("cloud0", max_cloud([(-0.15, 0.02, 0.5), (-0.1, 0.0, 0.52), (-0.05, 0.0, 0.535), (-0.01, 0.03, 0.55)],
-                              0.036), MAX_RED, "body", fuse=False, glow=MAX_RED)
-    k.add("cloud1", max_cloud([(0.04, 0.1, 0.49), (0.0, 0.12, 0.51), (-0.05, 0.13, 0.515), (-0.09, 0.11, 0.535)],
-                              0.034), MAX_RED, "body", fuse=False, glow=MAX_RED)
-
-
-def lay(k):
-    """Kingler's eyes (its own shape and states, kingler.py's), on the bumps over the foam."""
-    def eyes(state):
-        look = kg.eye if state == "Open" else eye_look(state, kg.eye, kg.CO, kg.CK, line=0.17)
-        c, n = on_ell(BUMP_C, BUMP_R, EYE_N)
-        M = np.array([-1.0, 1, 1])
-        k.decal(c, n, kg.EYE_HALF, look, eps=0.0035, rings=20, segs=56, outline=kg.OUT_R)
-        k.decal(c * M, n * M, kg.EYE_HALF, lambda u, v: look(-u, v), eps=0.0035, rings=20, segs=56, outline=kg.OUT_L)
-    return eyes
-
-
-def kingler_gmax(src, out):
-    k = Kit(src, coat="shell")
-    foam(k)
-    crown(k)
-    great_claw(k)
-    small_arm(k)
-    legs(k)
-    clouds(k)
-    k.build(voxel=0.0045, smooth=3, band=0.006)
-    k.eye_states(lay(k))
-    k.export(out)
+def kinglergmax(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=MAIN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    X = lambda P: B.back(P)[0]; P2 = lambda O, soft=1.2: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)))
+    def plate(n, O, z, bone, col, th=0.012, m="metal", lean=None):
+        """A plate in the picture's plane, thick in its middle; z a depth, or a rule of X and Y."""
+        O = np.array(O, float); c = O.mean(0); d = z if callable(z) else (lambda x, y: z); R = []
+        for f, e in ((1.0, 0.0022), (0.55, th)):
+            for x, y in c + (O - c) * f: R += [np.array(at(x, y, d(x, y))) + N * e, np.array(at(x, y, d(x, y))) - N * e]
+        J(n, hull(R, merge=4), bone, col, m)
+    def tuft(n, x, y, u, v, d, r, bone, col, e=0.0): J(n, T([(x, y, d), ((x + u) / 2 + 2, (y + v) / 2, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 13), bone, col, "fur")
+    def flat(n, L, R, bone, col, f=0.35, m="metal", sg=18):
+        P = [at(*p) for p in L]; S = np.array(C.spline(P, per=14)); V, F = tube(P, [r * Q for r in R], seg=sg, per=9); V = np.array(V); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = (V - S[i]) @ N; J(n, (V - np.outer(o * (1 - f), N), F), bone, col, m)
+    LIM = lambda n, L, R, bone, c=None, sg=26: A(n, T(L, R, sg), bone, *(() if c is None else (c,)))
+    saw = lambda P, w=12, p=20, i=0: w * np.abs(((X(P)[:, i] / p) % 1) * 2 - 1); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); above = lambda y, k=0.0, x0=0.0, soft=1.5: (lambda P: smoothstep(soft, -soft, X(P)[:, 1] - y - k * (X(P)[:, 0] - x0) - saw(P)))
+    H_ = lambda n, P, bone="body", c=MAIN, m=3, s="shell": J(n, hull([np.array(at(*p)) for p in P], merge=m), bone, c, s); kx = float(np.linalg.norm(np.array(at(1, 0, 0)) - np.array(at(0, 0, 0)))); sheet = lambda n, P, th, c, bone="body", z=0.0, s="shell": J(n, slab([(x * kx, (-y) * Q) for x, y in P], np.array(at(0, 0, z)), B.E, UP, th), bone, c, s)
+    def edged(n, P, z, bone="body", c=None, r=None, th=0.012, inset=5):          # a plate with a rim of gold
+        c = c or MAIN; r = r or GOLD; m_ = np.mean(np.array(P, float), 0); sheet(n + "r", P, th, r, bone, z); sheet(n, [tuple(m_ + (np.array(p) - m_) * max(0.2, 1 - inset / max(1, np.linalg.norm(np.array(p) - m_)))) for p in P], th * 1.7, c, bone, z)
+    def puffs(n, P, bone="body", r0=9.0):              # the red cloud of a giant: a chain of puffs from large to small
+        L = np.array(C.spline([tuple(p) for p in P], per=4)); [J(f"{n}{i}", ell(at(p[0] + 0.30 * r0 * math.sin(i * 2.3), p[1] + 0.34 * r0 * math.cos(i * 1.9), p[2]), (r * Q, r * Q, r * Q), sub=3), bone, CLOUD, "skin") for i, p in enumerate(L[::1]) for r in (r0 * (1.12 - 0.80 * i / len(L)) * (1.0, 0.68, 0.86)[i % 3],)]
+    A("body", ell(at(200, 350, 0.0), (76 * Q, 74 * Q, 50 * Q), sub=5), "body"); A("shoulder", ell(at(250, 310, -0.020), (52 * Q, 56 * Q, 50 * Q), sub=5), "body"); [A(f"barn{i}", ell(at(x, y, z), (r * Q,) * 3, sub=4), "body") for i, (x, y, z, r) in enumerate(((146, 330, 0.050, 22), (170, 318, 0.080, 20), (216, 308, 0.090, 22), (246, 330, 0.080, 20), (186, 304, -0.040, 24), (230, 288, 0.030, 24)))]
+    # foam: a beard of bubbles and two moustaches
+    import random; rn = random.Random(5)
+    for i in range(46): t = (i / 45.0) ** 0.8; y = 384 + 150 * t; w = 62 * (1 - t) ** 0.75 + 5; a = rn.uniform(0, 2 * math.pi); q = math.sqrt(rn.uniform(0.2, 1.0)); r = 20 * (1 - 0.55 * t) * rn.uniform(0.85, 1.2); A(f"foam{i}", ell(at(208 + w * q * math.cos(a), y, 0.030 + w * q * math.sin(a) * Q * 0.8), (r * Q,) * 3, sub=3), "body", WHITE)
+    LIM("foamc", [(208, 384, 0.030), (208, 440, 0.030), (207, 500, 0.030), (207, 536, 0.030)], [58, 44, 22, 8], "body", WHITE)
+    for i, L in enumerate((((124, 370), (146, 378), (168, 370)), ((188, 356), (214, 350), (240, 350), (262, 340)))): [A(f"mou{i}{j}", ell(at(x, y, 0.124 - 0.0000075 * (x - 204) ** 2), (13 * Q, 11 * Q, 9 * Q), sub=3), "body", WHITE) for j, (x, y) in enumerate(L)]
+    [J(f"crown{i}", T([(x, y, 0.040), ((x + u_) / 2, (y + v) / 2, 0.042), (u_, v, 0.040)], [10, 7.5, 1], 7), "body", BROWN, "shell") for i, (x, y, u_, v) in enumerate(((164, 312, 152, 282), (180, 306, 172, 262), (200, 302, 198, 248), (220, 300, 226, 254)))]; J("tongue", ell(at(212, 292, 0.056), (15 * Q, 12 * Q, 10 * Q), sub=3), "body", PINK, "skin"); J("tongueb", ell(at(162, 322, 0.076), (11 * Q, 8 * Q, 7 * Q), sub=3), "body", PINK, "skin")
+    # the great claw: a cowl of brown and orange over rows of teeth, and the white jaw it opens on
+    LIM("claw", [(232, 90, 0.060), (292, 130, 0.070), (342, 190, 0.070), (362, 250, 0.060)], [80, 98, 88, 66], "armR", BROWN); LIM("clawh", [(362, 250, 0.060), (400, 236, 0.050), (440, 246, 0.040), (476, 250, 0.036)], [58, 40, 22, 1.5], "armR", ORANGE); LIM("clawl", [(330, 220, 0.080), (300, 276, 0.080), (346, 282, 0.076)], [62, 38, 46], "armR", ORANGE)
+    fr = P2([(152, 168), (208, 92), (262, 76), (330, 104), (398, 190), (436, 240), (420, 300), (286, 306), (246, 240), (196, 190)], 2.4); b.paint(front(fr, 0.055), ORANGE, on=["claw", "clawl"])
+    A("gum", ell(at(280, 168, 0.176), (76 * Q, 34 * Q, 46 * Q), rot=(0, 42, 0), sub=5), "armR", SHADE); [J(f"tooth{i}", ell(at(236 + 27 * i, 128 + 27 * i, 0.206 - 0.003 * abs(i - 1.5)), (42 * Q, 21 * Q, 20 * Q), rot=(0, -44, 0), sub=4), "armR", WHITE if i % 2 else "#EFE6EC", "shell") for i in range(4)]
+    LIM("jaw", [(344, 286, 0.090), (330, 350, 0.090), (320, 420, 0.086), (310, 486, 0.080)], [64, 54, 34, 4], "armR", WHITE); [J(f"plate{i}", ell(at(316 - 3 * i, 300 + 34 * i, 0.190 - 0.010 * i), ((30 - 2 * i) * Q, 13 * Q, 15.5 * Q), sub=4), "armR", SHADE, "shell") for i in range(3)]; J("mark", T([(396, 312, 0.150), (386, 334, 0.156), (392, 350, 0.150), (380, 368, 0.146)], [5, 8, 7, 3], 10), "armR", ORANGE)
+    J("cap", hull([np.array(at(x, y, 0.060 + z)) for x, y in ((190, 18), (280, 18), (300, 34), (176, 34)) for z in (-0.060, 0.060)], merge=3), "armR", GREYDK, "shell"); LIM("root", [(300, 280, -0.010), (330, 250, 0.020)], [40, 40], "armR")
+    # the small claw on its long arm
+    LIM("armL", [(136, 362, 0.0), (84, 360, 0.0), (52, 336, 0.0), (44, 300, 0.0), (66, 272, 0.0), (80, 262, 0.0)], [18, 14, 14, 13, 12, 13], "armL", GREYDK); A("nip", ell(at(94, 232, 0.0), (32 * Q, 28 * Q, 36 * Q), sub=5), "armL", BROWN); A("nipo", ell(at(96, 246, 0.020), (22 * Q, 22 * Q, 22 * Q), sub=4), "armL", ORANGE); J("nipm", ell(at(90, 230, 0.044), (15 * Q, 8 * Q, 12 * Q), rot=(0, 20, 0), sub=4), "armL", GREYLT, "shell")
+    [J(f"thornL{i}", T([(x, y, 0.004), (u_, v, 0.004)], [6, 0.9], 8), "armL", GREYDK, "shell") for i, (x, y, u_, v) in enumerate(((110, 352, 106, 336), (72, 362, 60, 374), (42, 330, 28, 332), (34, 300, 24, 292)))]
+    LIM("back", [(396, 210, -0.080), (440, 176, -0.100), (486, 152, -0.110)], [27, 25, 29], "body", GREYDK); [J(f"thornB{i}", T([(x, y, -0.090), (u_, v, -0.090)], [9, 0.9], 8), "body", GREYDK, "shell") for i, (x, y, u_, v) in enumerate(((420, 172, 414, 144), (450, 196, 462, 222), (470, 136, 470, 118)))]
+    # the legs: cream, jointed, tipped in orange
+    for n, bn, L, R, tip in (("a", "legL", [(140, 382, 0.040), (92, 396, 0.070), (56, 402, 0.080), (46, 446, 0.084), (42, 478, 0.084)], [12, 11, 14, 12, 15], (56, 524)), ("b", "legL", [(160, 400, -0.060), (146, 440, -0.070), (152, 470, -0.070)], [11, 9, 11], (158, 500)), ("c", "legR", [(356, 390, -0.030), (378, 420, -0.030), (380, 462, -0.030), (382, 480, -0.030)], [14, 14, 11, 14], (384, 512)), ("d", "legR", [(436, 270, -0.020), (446, 330, 0.0), (474, 380, 0.010), (500, 420, 0.014)], [20, 25, 22, 26], (502, 540))):
+        LIM("leg" + n, L, R, bn, CREAM if n != "b" else GREYDK); e = L[-1]; J("tip" + n, T([(e[0], e[1] - 4, e[2]), ((e[0] + tip[0]) / 2 + (8 if n == "d" else 0), (e[1] + tip[1]) / 2, e[2] + 0.004), (tip[0], tip[1], e[2] + 0.002)], [R[-1] * 0.95, R[-1] * 0.72, 0.9], 14), bn, ORANGE if n != "b" else BROWNDK, "shell")
+        for j, (p, r) in enumerate(zip(L[1:-1], R[1:-1])): A(f"kn{n}{j}", ell(at(*p), (r * 1.25 * Q,) * 3, sub=4), bn, CREAM if n != "b" else GREYDK)
+    puffs("cla", [(192, 216, 0.060), (160, 220, 0.066), (142, 238, 0.070), (142, 256, 0.070)][::-1], r0=9); puffs("clb", [(222, 224, 0.060), (216, 264, 0.070), (196, 272, 0.076)], r0=11)
+    b.paint(lambda P: 0.5 * smoothstep(0.0, -0.12, P @ N), BROWNDK, on=["claw"]); b.build(voxel=0.0076, smooth=4, band=0.003, wband=0.036)
+    EYE = [(math.cos(t), 0.8 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 21)[:-1]]
+    def look(u_, v): c = np.tile(srgb(INK), (len(u_), 1)); c[np.hypot(u_ + 0.25, v - 0.3) < 0.24] = srgb(WHITE); return c
+    L_.eyes(b, k, B, [(at(158, 344, 0.0), N * 0.95 - E * 0.26), (at(232, 334, 0.0), N * 0.95 + E * 0.10)], (0.0175, 0.0150), EYE, look, GREYLT, rimwide=1.2, cut=(0.12, 0.35), shut=1.0, lw=0.28); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    kingler_gmax(src, out)
+    kinglergmax(*args())
