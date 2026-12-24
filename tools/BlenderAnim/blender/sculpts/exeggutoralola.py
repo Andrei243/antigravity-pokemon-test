@@ -1,282 +1,87 @@
-# Exeggutor-Alola sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Alolan Exeggutor sculpted again from nothing, from its two pictures: a palm tree with feet, its trunk ringed to the top,
+# three laughing heads under a burst of fronds and a fourth on its tail.
+# Traced in its 3D picture's own pixels, 1120 to the side, each part with a depth toward the viewer.
 #   blender --background --factory-startup --python sculpts/exeggutoralola.py -- <the export's Exeggutor-Alola.glb> <out.glb>
-#
-# The design, from the references: Exeggutor's pear-shaped ringed trunk on its two short legs with cream soles and
-# white claws, grown into a palm: out of the trunk's top a long ringed brown neck rises to three pale yellow heads side
-# by side under a crown of long green leaves: on the left one laughing with its eyes squeezed shut, in the middle one
-# with round open eyes and a wide open mouth, on the right one smirking under half-shut lids. A long tail curls out
-# behind to the +X side and up, ending in a fourth head, pale green, with two small leaves on top.
-# The neck is shortened (the brief's own ask): in the pictures it is half the height, which would leave the heads specks
-# in the game's cell. The heads, the crown and the leaves ride the neck's bone (its joint at the neck's root), since
-# the export's head and leaf joints stand where the long neck put them, far above the shortened top.
-# Built as exeggutor.py is (it builds as it is read, so its frame is copied here and changed): its trunk, grooves,
-# legs, soles, claws, leaf plates, sleepy eye, laugh and smile.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, sheet, srgb, inside, unit, eye_look, polygon, hull, ring_band, outward, args
+from sculptkit import Kit, ell, tube, hull, lathe, slab, ring_band, smoothstep, unit, outward, srgb, args, sibling
 
-BARK, GROOVE, CREAM, HEADH = "#B98A5E", "#7A5538", "#F1E6B4", "#F1E5A2"
-LEAF1, LEAF2, CROWN, CLAW = "#4CA23A", "#3B8F31", "#3D7F30", "#F4F2EC"
-TAILH = "#C4DE9A"
-INKH, MOUTHH, TONGUEH = "#2A1E24", "#8C2A36", "#EE8C92"
-INK, HEAD_, MOUTH, TONGUE = srgb(INKH), srgb(HEADH), srgb(MOUTHH), srgb(TONGUEH)
-TAIL_ = srgb(TAILH)
-WHITE = np.array([1.0, 1.0, 1.0])
-
-TRUNK_C, TRUNK_R = np.array([0.0, 0.01, 0.255]), np.array([0.168, 0.158, 0.215])
-GROOVES = [0.2, 0.27, 0.34, 0.405]
-NECK = [(0.0, 0.0, 0.4), (0.0, 0.0, 0.55), (0.0, -0.005, 0.7), (0.0, -0.01, 0.84)]
-NECK_R = [0.088, 0.066, 0.06, 0.06]
-NECK_RINGS = [0.52, 0.585, 0.65, 0.715, 0.78]
-HEADS = [  # centre, radius, the way its face looks (degrees round from the front), its mood
-    ((-0.128, -0.03, 0.905), 0.1, -32, "laugh"),
-    ((0.0, -0.07, 0.915), 0.106, 0, "shout"),
-    ((0.128, -0.03, 0.905), 0.1, 32, "smirk"),
-]
-CROWN_C = np.array([0.0, 0.035, 0.975])
-HIP, FOOT_C, FOOT_R = np.array([0.11, -0.03, 0.15]), np.array([0.175, -0.14, 0.062]), np.array([0.074, 0.064, 0.064])
-TAIL = [(0.0, 0.12, 0.2), (0.04, 0.25, 0.12), (0.14, 0.36, 0.12), (0.22, 0.43, 0.2)]
-TAIL_R = [0.06, 0.045, 0.037, 0.032]
-TAILHEAD_C, TAILHEAD_R = np.array([0.24, 0.445, 0.27]), 0.068
-TOP = "neck"
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, LINE, YELLOW, YELDK, LEAF, LEAFDK, GREEN, WHITE, MOUTH, TONGUE, INK = "#CB9368", "#8E5E3C", "#F3E07C", "#D4BC58", "#3E9A2C", "#2A7420", "#A8DC78", "#F8F8F4", "#7A2420", "#F07878", "#17131A"
+B = L_.Short(270, 549, 0.00356, 0.92); Q = B.q / 2; at = lambda x, y, d=0.0: B.at(x / 2, y / 2, d * 2.0); E = unit(*B.E); DX = np.array(B.E) * Q; N = B.N; UP = np.array([0, 0, 1.0]); KX = float(np.linalg.norm(DX))
 
 
-def pear(V):
-    V = V.copy()
-    s = 1 + 0.08 * np.clip(-V[:, 2], 0, 1) - 0.12 * np.clip(V[:, 2], 0, 1) ** 1.5
-    V[:, 0] *= s; V[:, 1] *= s
-    V[:, 2] = np.maximum(V[:, 2], -0.92)
-    return V
-
-
-def on_egg(c, r, az, el, lift=0.0):
-    a, e = math.radians(az), math.radians(el)
-    d = np.array([math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)])
-    r = np.array(r, float) * np.ones(3)
-    s = 1 / math.sqrt(((d / r) ** 2).sum())
-    p = np.array(c) + d * s
-    n = (p - c) / r ** 2
-    n /= np.linalg.norm(n)
-    return p + n * lift, n
-
-
-def trunk_radius(z):
-    t = (z - TRUNK_C[2]) / TRUNK_R[2]
-    s = 1 + 0.08 * max(-t, 0) - 0.12 * max(t, 0) ** 1.5
-    return TRUNK_R[0] * s * math.sqrt(max(0.0, 1 - t * t))
-
-
-def neck_radius(z):
-    zs = [p[2] for p in NECK]
-    return float(np.interp(z, zs, NECK_R))
-
-
-SOLE_N = unit(0.2, -1, 0.35)
-
-
-def sole(P):
-    m = np.zeros(len(P))
-    for s in (1, -1):
-        c = FOOT_C * np.array([s, 1, 1])
-        n = SOLE_N * np.array([s, 1, 1])
-        d = P - c
-        m = np.maximum(m, inside(0.042 - d @ n, 0.002) * inside(np.linalg.norm(d, axis=1) - 0.1, 0.002))
-    return m
-
-
-def leaf_plate(k, name, root, a, reach, rise, width, color, bone, thick=0.017, n=40):
-    """Exeggutor's leaf: its midline arching up and out from root toward azimuth a, its tip falling."""
-    ar = math.radians(a)
-    d = np.array([math.sin(ar), -math.cos(ar), 0.0])
-    tilt = math.radians(18 + 42 * abs(math.sin(ar)))
-    w0 = np.cross((0, 0, 1.0), d)
-    w = w0 * math.cos(tilt) + np.array([0, 0, 1.0]) * math.sin(tilt)
-    root = np.array(root, float) + d * 0.03 + np.array([0, 0, 0.02])
-
-    def at(u, v):
-        uu = 0.015 + 0.97 * u
-        h = rise * (2.4 * uu - 2.1 * uu * uu)
-        mid = root[None, None] + d[None, None] * (reach * uu)[..., None] + np.array([0, 0, 1.0])[None, None] * h[..., None]
-        wide = width * (np.clip(uu / 0.18, 0, 1) ** 0.6) * (1 - uu) ** 0.85 + 0.003
-        s = (v - 0.5) * 2 * wide
-        return mid + s[..., None] * w[None, None]
-
-    k.add(name, outward(sheet(at, n, 7, thick)), color, bone, fuse=False, surface="leaf")
-
-
-# --- the faces --------------------------------------------------------------------------------------------------------
-SLEEPY = [(-1.0, 0.05), (-0.45, 0.48), (0.45, 0.5), (1.0, 0.12), (0.5, -0.55), (-0.5, -0.6)]
-
-
-def outline_of(pts):
-    f = polygon(pts)
-    cache = {}
-    def r(th):
-        key = round(th, 6)
-        if key not in cache:
-            cache[key] = f(th)
-        return cache[key]
-    return r
-
-
-SLEEPY_O = outline_of(SLEEPY)
-
-
-def rim_share(o, u, v):
-    th = np.arctan2(v, u)
-    return np.hypot(u, v) / np.array([o(t) for t in th])
-
-
-def sleepy(u, v):
-    """Half-shut: the lid drooping over the top half, a heavy lid line, the pupil low (the base's)."""
-    c = np.tile(WHITE, (len(u), 1))
-    c[rim_share(SLEEPY_O, u, v) > 0.8] = INK
-    c[v > 0.06 - 0.12 * u] = HEAD_
-    c[np.abs(v - (0.06 - 0.12 * u)) < 0.17] = INK
-    c[(((u + 0.05) / 0.36) ** 2 + ((v + 0.2) / 0.34) ** 2 < 1) & (v < 0.06 - 0.12 * u)] = INK
-    return c
-
-
-def squeezed(u, v):
-    """Shut tight with laughing: a thick dark arch on the yellow."""
-    c = np.tile(HEAD_, (len(u), 1))
-    c[(np.abs(u) < 0.85) & (np.abs(v - (-0.35 + 0.6 * (1 - u * u))) < 0.22)] = INK
-    return c
-
-
-def round_eye(u, v):
-    """Wide open: a white disc ringed in ink, a dark pupil in the middle."""
-    c = np.tile(WHITE, (len(u), 1))
-    rr = np.hypot(u, v)
-    c[rr > 0.8] = INK
-    c[((u + 0.02) / 0.34) ** 2 + ((v + 0.04) / 0.4) ** 2 < 1] = INK
-    return c
-
-
-def tail_eye(u, v):
-    c = np.tile(TAIL_, (len(u), 1))
-    c[(np.abs(u) < 0.85) & (np.abs(v - (-0.1 - 0.35 * (1 - u * u))) < 0.24)] = INK
-    return c
-
-
-EYES = {"laugh": (squeezed, None), "shout": (round_eye, None), "smirk": (sleepy, SLEEPY_O)}
-
-
-def d_shape(th):
-    s = math.sin(th)
-    return min(1.0, 0.25 / s) if s > 0 else 1.0
-
-
-def laugh(u, v):
-    c = np.tile(MOUTH, (len(u), 1))
-    c[(u / 0.62) ** 2 + ((v + 0.72) / 0.5) ** 2 < 1] = TONGUE
-    c[np.hypot(u, v) > 0.88] = INK
-    return c
-
-
-def smirk(u, v):
-    """A sideways smile: a dark curve rising to the outer side, a little pink in its middle."""
-    c = np.tile(HEAD_, (len(u), 1))
-    curve = 0.1 * u - 0.35 * (1 - u * u) + 0.25
-    c[(np.abs(v - curve) < 0.26) & (u > -0.85) & (u < 0.9)] = INK
-    return c
-
-
-def flip(f):
-    return lambda u, v: f(-u, v)
-
-
-def flip_outline(o):
-    return lambda th: o(math.pi - th)
-
-
-def exeggutor_alola(src, out):
-    k = Kit(src, coat="leaf")
-
-    # The trunk, ringed, as Exeggutor's
-    k.add("trunk", ell(TRUNK_C, TRUNK_R, deform=pear), BARK, "body", surface="skin")
-    for i, z in enumerate(GROOVES):
-        k.add(f"groove{i}", ring_band((0, TRUNK_C[1], z), (0, 0, 1), trunk_radius(z) * 0.965 + 0.002, 0.011, thick=0.007),
-              GROOVE, "body", fuse=False, surface="skin")
-    # The neck: thick, ringed, rising from the trunk's top to the heads
-    k.add("neck", tube(NECK, NECK_R), BARK, "neck", surface="skin")
-    for i, z in enumerate(NECK_RINGS):
-        k.add(f"neckring{i}", ring_band((0, np.interp(z, [p[2] for p in NECK], [p[1] for p in NECK]), z), (0, 0, 1),
-                                        neck_radius(z) - 0.002, 0.009, thick=0.006),
-              GROOVE, "neck", fuse=False, surface="skin")
-
-    # The legs, the feet with their cream soles and three white claws, as Exeggutor's
-    k.add("thigh", tube([HIP, (0.15, -0.09, 0.1), FOOT_C + (0, 0.03, 0.01)], [0.075, 0.068, 0.06]), BARK, "leg{s}",
-          mirror=True, surface="skin")
-    k.add("foot", ell(FOOT_C, FOOT_R, rot=(-20, 0, 12)), BARK, "leg{s}", mirror=True, surface="skin")
-    k.paint(sole, CREAM)
-    for j, dx in enumerate((-0.036, 0.0, 0.036)):
-        b = FOOT_C + np.array([dx, -0.012, 0.05])
-        d = unit(dx * 5, -0.6, 1)
-        side = np.array([1.0, 0, 0]) * 0.015
-        fwd = unit(0, -1, 0.1) * 0.015
-        pts = [b - side, b + side, b - fwd * 0.6, b + fwd, b + d * 0.055]
-        k.add(f"claw{j}", hull(pts), CLAW, "leg{s}", fuse=False, mirror=True, surface="shell")
-
-    # The tail, curling back and out to +X and up, and its pale green head with two small leaves
-    k.add("tail", tube(TAIL, TAIL_R), BARK, "tail", surface="skin")
-    k.add("tailhead", ell(TAILHEAD_C, (TAILHEAD_R, TAILHEAD_R * 0.95, TAILHEAD_R * 0.92)), TAILH, "tail", surface="shell")
-    tip = TAILHEAD_C + np.array([0, 0, TAILHEAD_R * 0.85])
-    k.add("tailstem", tube([tip - (0, 0, 0.02), tip + (0, 0, 0.012)], [0.014, 0.012], seg=12), CROWN, "tail")
-    for i, a in enumerate((60, 200)):
-        leaf_plate(k, f"tailleaf{i}", tip - np.array([0, 0, 0.03]), a, 0.11, 0.045, 0.028, LEAF1, "tail",
-                   thick=0.012, n=20)
-    k.paint(lambda P: inside(np.linalg.norm(P - TAILHEAD_C, axis=1) - TAILHEAD_R * 1.02, 0.003), TAILH, on=["tailhead"])
-
-    # The heads, side by side on the neck's top, a crown behind them
-    for i, (c, r, look, mood) in enumerate(HEADS):
-        k.add(f"head{i}", ell(c, (r, r * 0.96, r * 0.97)), HEADH, TOP, surface="shell")
-    k.add("collar", ell((0.0, -0.005, 0.85), (0.09, 0.08, 0.05)), BARK, TOP, surface="skin")
-    k.add("crown", ell(CROWN_C, (0.075, 0.07, 0.055)), CROWN, TOP)
-    k.paint(lambda P: np.ones(len(P)), HEADH, on=["head"])
-
-    LEAVES = [  # azimuth, reach, rise, width
-        (-24, 0.24, 0.3, 0.054), (24, 0.24, 0.31, 0.054), (-60, 0.34, 0.25, 0.06), (60, 0.34, 0.26, 0.06),
-        (-98, 0.38, 0.2, 0.06), (98, 0.38, 0.2, 0.06), (-138, 0.34, 0.23, 0.058), (138, 0.34, 0.24, 0.058),
-        (180, 0.3, 0.27, 0.056), (-160, 0.28, 0.29, 0.054), (160, 0.28, 0.28, 0.054), (0, 0.14, 0.33, 0.05),
-    ]
-    for i, (a, reach, rise, width) in enumerate(LEAVES):
-        leaf_plate(k, f"leaf{i}", CROWN_C, a, reach, rise, width, LEAF1 if i % 2 else LEAF2, TOP)
-
-    # The mouths, before the body's build so they are in every eye state
-    for c, r, look, mood in HEADS:
-        if mood == "laugh":
-            p, n = on_egg(c, r, look, -28)
-            k.decal(p, n, (0.042, 0.036), laugh, eps=0.0034, outline=d_shape, rings=24, segs=64)
-        elif mood == "shout":
-            p, n = on_egg(c, r, look, -30)
-            k.decal(p, n, (0.05, 0.044), laugh, eps=0.0034, outline=d_shape, rings=24, segs=64)
-        else:
-            p, n = on_egg(c, r, look, -26)
-            k.decal(p, n, (0.04, 0.022), smirk, eps=0.0034, rings=24, segs=64)
-    p, n = on_egg(TAILHEAD_C, TAILHEAD_R, 105, -22)
-    k.decal(p, n, (0.016, 0.01), lambda u, v: np.tile(INK, (len(u), 1)), eps=0.003, rings=10, segs=40)
-
-    k.build(voxel=0.0065, smooth=4, band=0.006)
-
-    def eyes(state):
-        for c, r, look, mood in HEADS:
-            open_look, o = EYES[mood]
-            f = open_look if (state == "Fierce" and mood == "laugh") else eye_look(state, open_look, HEAD_, INK, line=0.2)
-            half = (r * 0.3, r * 0.27) if mood == "shout" else (r * 0.3, r * 0.22)
-            for s in (1, -1):
-                p, n = on_egg(c, r, look + s * 25, 14)
-                kw = dict(outline=(o if s > 0 else flip_outline(o))) if o is not None else {}
-                k.decal(p, n, half, f if s > 0 else flip(f), eps=0.004, rings=20, segs=56, **kw)
-        f = tail_eye if state == "Fierce" else eye_look(state, tail_eye, TAIL_, INK, line=0.2)
-        for s in (1, -1):
-            p, n = on_egg(TAILHEAD_C, TAILHEAD_R, 105 + s * 26, 12)
-            k.decal(p, n, (0.016, 0.012), f if s > 0 else flip(f), eps=0.003, rings=20, segs=56)
-
-    k.eye_states(eyes)
-    k.export(out)
+def exeggutoralola(src, out_):
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); SH = {}; X = lambda P: B.back(P)[0] * 2.0
+    def A(n, s, bone="body", c=MAIN): SH[n] = s; b.add(n, outward(s), c, bone)                                     # fused
+    def J(n, s, bone, c, m="skin"): SH[n] = s; b.add(n, outward(s), c, bone, fuse=False, surface=m)                  # loose
+    def T(L, R, sg=26):                                         # a tube whose girth eases from point to point as its path does
+        W = np.column_stack([np.array([at(*p) for p in L]), np.array(R, float) * Q]); W = np.vstack([2 * W[0] - W[1], W, 2 * W[-1] - W[-2]]); O = []; m_ = len(L)
+        for i in range(m_ - 1):
+            a, p, q, e = W[i:i + 4]; lo, hi = min(p[3], q[3]), max(p[3], q[3])
+            for t in np.linspace(0, 1, 5)[:-1]: v = 0.5 * (2 * p + (q - a) * t + (2 * a - 5 * p + 4 * q - e) * t * t + (3 * p - a - 3 * q + e) * t ** 3); v[3] = min(max(v[3], lo * 0.9), hi * 1.06); O.append(v)
+        O = np.array(O + [W[-2]]); return tube(list(O[:, :3]), list(O[:, 3]), seg=sg, per=3)
+    LIM = lambda n, L, R, bone="body", c=MAIN, sg=26: A(n, T(L, R, sg), bone, c); SP = lambda n, L, R, bone="body", c=MAIN, m="shell", sg=18: J(n, T(L, R, sg), bone, c, m)
+    def egg(x, y, d, rx, ry, rz, a=0, sub=5):                 # an ellipsoid in the picture's plane, turned by a degrees
+        V, F = ell((0, 0, 0), (1, 1, 1), sub=sub); a = math.radians(a); V = np.array(V); u, w, v = V[:, 0] * rx, V[:, 1] * rz * Q, V[:, 2] * ry; return np.array(at(x, y, d)) + np.outer(u * math.cos(a) + v * math.sin(a), DX) + np.outer(w, N) + np.outer(v * math.cos(a) - u * math.sin(a), UP * Q), F
+    EL = lambda n, x, y, d, rx, ry, rz, bone="body", c=MAIN, a=0, sub=5: A(n, egg(x, y, d, rx, ry, rz, a, sub), bone, c); EJ = lambda n, x, y, d, rx, ry, rz, bone, c, m="skin", a=0, sub=4: J(n, egg(x, y, d, rx, ry, rz, a, sub), bone, c, m)
+    H_ = lambda n, P, bone="body", c=MAIN, m=3, s="shell": J(n, hull([np.array(at(*p)) for p in P], merge=m), bone, c, s); RK = lambda n, x, y, d, rx, ry, rz, bone, c, m=14, s="shell": J(n, hull(list(egg(x, y, d, rx, ry, rz, 11, 1)[0]), merge=m), bone, c, s)
+    def tris(names):                                           # the triangles of parts, in pixels with their depth
+        R = []
+        for n in names:
+            V, F = SH[n]; V = np.array(V); p = np.column_stack([X(V), V @ N / 2.0]); R += [p[[f[0], f[i], f[i + 1]]] for f in F for i in range(1, len(f) - 1)]
+        return np.array(R)
+    def over(W, P, miss):                                      # how far toward the viewer the parts reach at each point
+        a, e, f = W[:, 0], W[:, 1] - W[:, 0], W[:, 2] - W[:, 0]; den = e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]; den = np.where(abs(den) < 1e-9, 1e-9, den); R = []
+        for p in P:
+            q = p - a[:, :2]; s = (q[:, 0] * f[:, 1] - q[:, 1] * f[:, 0]) / den; t = (e[:, 0] * q[:, 1] - e[:, 1] * q[:, 0]) / den; ok = (s >= -1e-3) & (t >= -1e-3) & (s + t <= 1.001); R.append((a[:, 2] + s * e[:, 2] + t * f[:, 2])[ok].max() if ok.any() else np.nan)
+        R = np.array(R); return np.where(np.isnan(R), np.nanmin(R) if (~np.isnan(R)).any() else miss, R)
+    def mark(n, O, on, bone, c, lift=0.006, m="skin", rings=0, step=14.0, cut=2):   # a crisp mark laid on parts, from any outline that doesn't cross itself
+        from mathutils.geometry import tessellate_polygon
+        O = np.array(O, float); o = []; [o.extend(p + (q - p) * t for t in np.linspace(0, 1, max(1, int(np.linalg.norm(q - p) / (step * 2.4))) + 1)[:-1]) for p, q in zip(O, np.roll(O, -1, 0))]; P = [tuple(p) for p in o]; W = [list(t) for t in tessellate_polygon([[(x, y, 0.0) for x, y in P]])]
+        area = lambda t: (P[t[1]][0] - P[t[0]][0]) * (P[t[2]][1] - P[t[0]][1]) - (P[t[2]][0] - P[t[0]][0]) * (P[t[1]][1] - P[t[0]][1]); W = [t if area(t) > 0 else t[::-1] for t in W if abs(area(t)) > 1e-6]
+        for _ in range(cut):
+            M = {}; R = []
+            def half(i, j):
+                e = (min(i, j), max(i, j))
+                if e not in M: M[e] = len(P); P.append(tuple((np.array(P[i]) + np.array(P[j])) / 2))
+                return M[e]
+            for a, e, f in W: x, y, z = half(a, e), half(e, f), half(f, a); R += [[a, x, z], [x, e, y], [z, y, f], [x, y, z]]
+            W = R
+        z = over(tris(on), np.array(P), 0.0); K = len(P); edge = {}
+        for t in W:
+            for a, e in zip(t, t[1:] + t[:1]): edge[(a, e)] = 1
+        rim = [(a, e) for a, e in edge if (e, a) not in edge]; V = np.array([at(x, y, d + lift) for (x, y), d in zip(P, z)] + [at(x, y, d - 0.012) for (x, y), d in zip(P, z)])
+        J(n, (V, W + [[K + i for i in t[::-1]] for t in W] + [f for a, e in rim for f in ([e, a, K + a], [e, K + a, K + e])]), bone, c, m)
+    oval = lambda x, y, rx, ry, a=0, n=20: [(x + rx * math.cos(t) * math.cos(math.radians(a)) - ry * math.sin(t) * math.sin(math.radians(a)), y + rx * math.cos(t) * math.sin(math.radians(a)) + ry * math.sin(t) * math.cos(math.radians(a))) for t in np.linspace(0, 2 * math.pi, n + 1)[:-1]]
+    ribbon = lambda L, w: [(x + w * nx, y + w * ny) for (x, y), (nx, ny) in zip(L, nrm(L))] + [(x - w * nx, y - w * ny) for (x, y), (nx, ny) in list(zip(L, nrm(L)))[::-1]]
+    def nrm(L): P = np.array(L, float); t = np.gradient(P, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9; return np.column_stack([-t[:, 1], t[:, 0]])
+    sheet = lambda n, P, d, th, c, bone="body", m="skin": J(n, slab([((x - P[0][0]) * KX, (P[0][1] - y) * Q) for x, y in P], np.array(at(P[0][0], P[0][1], d)), unit(*DX), UP, th), bone, c, m)
+    def drum(n, x, y, d, o, rs, bone, m="metal", sg=28, cap=6):  # rings one on another, facing o: (radius, colour)
+        o = unit(*o); c_ = np.array(at(x, y, d)); [J(f"{n}{i}", lathe(c_ + o * i * 4 * Q, o, [(0, -14 * Q), (r * Q, -14 * Q), (r * Q, 2 * Q), (r * 0.86 * Q, cap * Q), (0, cap * Q)], seg=sg), bone, col, m) for i, (r, col) in enumerate(rs)]
+    band = lambda n, x, y, d, o, r, w, bone, c, m="skin", sg=30: J(n, lathe(np.array(at(x, y, d)), unit(*o), [(0, -w * Q), (r * 0.98 * Q, -w * Q), (r * Q, 0), (r * 0.96 * Q, w * Q), (0, w * Q)], seg=sg), bone, c, m)
+    P2 = lambda O, soft=2.4: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O))); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); shade = lambda on, c, f=0.45, z0=0.03, z1=-0.10: b.paint(lambda P: f * smoothstep(z0, z1, P @ N), c, on=on)
+    def face(places, half, out, look, lid, lids=None, **kw): b.build(voxel=0.0128, smooth=4, band=0.003, wband=0.034); L_.eyes(b, k, B, [(at(x, y, d), n) for x, y, d, n in places], half, out, look, lid, **{**dict(rimwide=1.18, cut=(0.12, 0.35), shut=1.0, lw=0.26), **kw}); k.export(out_)
+    def iris(white, col, pupil=INK, cx=0.0, cy=0.0, r=(0.46, 0.66), p=(0.18, 0.44)):
+        def look(u_, v): c = np.tile(srgb(white), (len(u_), 1)); c[np.hypot((u_ - cx) / r[0], (v - cy) / r[1]) < 1] = srgb(col); c[np.hypot((u_ - cx) / p[0], (v - cy) / p[1]) < 1] = srgb(pupil); return c
+        return look
+    LIM("belly", [(530, 800, 0.0), (532, 870, 0.0), (536, 950, 0.0), (538, 990, 0.0)], [30, 62, 78, 74], "body", MAIN, 34); LIM("stem", [(532, 380, 0.0), (532, 560, 0.0), (530, 720, 0.0), (530, 820, 0.0)], [23, 21, 24, 30], "neck", MAIN, 30); LIM("cup", [(532, 390, 0.0), (532, 350, 0.0), (532, 318, 0.0)], [24, 40, 52], "head", MAIN, 30)
+    on = ["stem", "belly", "cup"]; [band(f"rg{i}", x, y, 0.0, UP, r + 2.2, 2.6, "neck", LINE, "skin", 26) for i, (x, y, r) in enumerate(((532, 372, 29), (532, 419, 22), (532, 463, 22), (532, 506, 21.5), (531, 546, 21), (531, 586, 21.5), (531, 627, 22), (530, 672, 23), (530, 722, 24), (530, 776, 27), (530, 824, 33)))]; [mark(f"bl{i}", ribbon([(530 - w, y + 8), (530 - w * 0.4, y), (530 + w * 0.4, y), (530 + w, y + 8)], 2.6), on, "body", LINE, 0.005) for i, (y, w) in enumerate(((908, 66), (956, 72)))]
+    # feet
+    for bn, x, d in (("legL", 484, 0.030), ("legR", 590, 0.030)): LIM(bn + "l", [(x + (10 if x < 530 else -6), 1000, d), (x + 2, 1050, d + 0.010)], [36, 31], bn); EL(bn + "f", x, 1076, d + 0.036, 38, 20, 50, bn); [SP(f"{bn}t{i}", [(x - 20 + 20 * i, 1080, d + 0.088), (x - 24 + 24 * i, 1094, d + 0.110)], [11, 2.5], bn, WHITE) for i in range(3)]
+    # the tail and its fourth head
+    LIM("tail", [(570, 990, -0.050), (650, 1004, -0.070), (720, 960, -0.080), (762, 898, -0.080)], [44, 29, 20, 13], "tail"); EJ("nut", 780, 918, -0.074, 32, 34, 32, "tail", GREEN, "leaf"); [SP(f"tr{i}", [(x - 5, y, -0.070), (x + 5, y - 2, -0.070)], [r, r], "tail", LINE, "skin") for i, (x, y, r) in enumerate(())]
+    def frond(n, x, y, d, u_, v, e, w, lift, bone):           # a frond: a keeled blade that arches out and hangs
+        p, q = np.array((x, y, d), float), np.array((u_, v, e), float); m1, m2 = p + (q - p) * 0.35 + (0, -lift, 0), p + (q - p) * 0.72 + (0, -lift * 0.8, 0); SP(n, [tuple(p), tuple(m1), tuple(m2), tuple(q)], [w * 0.5, w, w * 0.72, 1.2], bone, LEAF, "leaf", 5)
+    for i, (u_, v, e, w, lf) in enumerate(((372, 48, -0.040, 19, 30), (490, 34, -0.060, 14, 6), (606, 96, -0.030, 14, 8), (748, 102, -0.020, 19, 30), (702, 152, 0.040, 13, 14), (806, 218, 0.0, 22, 44), (300, 134, 0.0, 19, 40), (352, 194, 0.050, 13, 22), (282, 296, 0.020, 21, 52), (764, 324, 0.020, 21, 56), (342, 384, 0.050, 18, 54), (436, 388, 0.070, 15, 40), (636, 374, 0.070, 14, 40), (672, 352, 0.060, 15, 44), (420, 90, -0.120, 20, 20), (640, 80, -0.120, 20, 20), (330, 250, -0.130, 21, 44), (720, 250, -0.130, 21, 44), (530, 60, -0.130, 20, 10), (440, 330, -0.120, 20, 50), (640, 330, -0.120, 20, 50))): frond(f"fr{i}", 530 + (u_ - 530) * 0.08, 210, 0.0 if e > -0.1 else -0.030, u_, v, e, w * 1.15, lf, "leaves")
+    frond("tf1", 762, 888, -0.080, 698, 892, -0.070, 13, 24, "tail"); frond("tf2", 764, 888, -0.080, 840, 858, -0.080, 13, 18, "tail")
+    # the three heads
+    EL("hA", 466, 284, 0.030, 44, 45, 44, "head", YELLOW); EL("hC", 602, 284, 0.030, 44, 48, 44, "head", YELLOW); EL("hB", 526, 268, 0.056, 48, 51, 50, "head", YELLOW); hd = ["hA", "hB", "hC"]
+    mark("mB", [(494, 264), (526, 262), (556, 264), (550, 292), (536, 308), (514, 306), (498, 290)], hd, "head", MOUTH, 0.006, step=7.0); mark("tB", [(506, 278), (526, 270), (546, 278), (540, 302), (524, 306), (508, 298)], hd, "head", TONGUE, 0.010, step=7.0); mark("mA", [(428, 276), (464, 278), (470, 296), (458, 312), (440, 306), (430, 292)], hd, "head", MOUTH, 0.006, step=7.0); mark("tA", [(442, 290), (460, 284), (466, 298), (456, 311), (446, 306)], hd, "head", TONGUE, 0.010, step=7.0); mark("mC", [(596, 276), (612, 290), (636, 292), (630, 298), (610, 297), (598, 286)], hd, "head", TONGUE, 0.007, step=6.0)
+    [mark(f"tooth{i}", O, hd, "head", WHITE, 0.012, step=5.0) for i, O in enumerate(([(498, 263), (508, 263), (504, 274)], [(544, 263), (554, 263), (549, 274)], [(436, 276), (445, 277), (441, 287)]))]; [mark(f"ew{i}", O, hd, "head", WHITE, 0.007, step=5.0) for i, O in enumerate(([(454, 260), (470, 252), (482, 258), (468, 264)], [(594, 256), (608, 258), (606, 266), (592, 262)], [(620, 262), (638, 266), (634, 274), (620, 270)]))]; [mark(f"el{i}", ribbon(L, 1.8), hd, "head", INK, 0.012) for i, L in enumerate(([(452, 260), (468, 257), (484, 259)], [(588, 258), (600, 260), (610, 264)], [(616, 265), (628, 269), (640, 273)]))]
+    EYE = [(-1.0, 0.0), (-0.75, 0.62), (-0.1, 0.98), (0.6, 0.80), (1.0, 0.1), (0.75, -0.65), (0.1, -0.98), (-0.65, -0.72)]; face([(544, 240, 0.09, N * 0.96 + E * 0.24), (508, 240, 0.09, N * 0.96 - E * 0.22)], (0.0250, 0.0290), EYE, iris(WHITE, INK, INK, 0, 0, (0.20, 0.20), (0.1, 0.1)), YELLOW, lw=0.30, lift=0.012)
 
 
 if __name__ == "__main__":
-    exeggutor_alola(*args())
+    exeggutoralola(*args())
