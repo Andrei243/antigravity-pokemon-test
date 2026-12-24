@@ -593,10 +593,10 @@ the second is the two bags and the long skirt, **24 rows**.
   made better for everyone who wears one: the vest's wedge is laid on it where it was cut out in steps, and it reaches the
   shirt's hem; the robe clears the trousers' hips and goes with a raised knee. Files built before this day lack them, so a look in one of these is sculpted by the kits until
   `tools/dev/people.sh --here` is run again; every other look is made from them as before.
-- **Nothing sells one.** The 73 rows are `clothes.json`'s `proposed`, under the counter that would sell each, known by id
-  and in no counter, script, set or wardrobe (`ClothingFloorTests.TheNewShapesWaitForTheUsersWord`). Their Romanian names
-  come with the yes, as `RomanianLastNamesTests` asks of a garment that is sold.
-- **Rows sold today are what they were**: the Forest Hoodie is still a zipped jacket and the Black Boots still shoes.
+- **Sold since the user's yes to the boards** (2026-12-24): the 73 rows are in `clothes.json`'s `garments` and on their
+  counters, with their Romanian names, and the `proposed` list is gone. The rows left to build are the second session's
+  (the shoulder bag, the waist bag or tote and the long skirt).
+- **Rows sold before are what they were**: the Forest Hoodie is still a zipped jacket and the Black Boots still shoes.
 - **One picture of a sold row moves, in the sculpting kits only**: the wardrobe's jackets (Red, Black, the Forest Hoodie) worn
   by the boy over a skirt end at the waist, where the jacket's lower half used to show through the skirt.
 - **Seen and left, in the sculpting kits** (the files are clean of all of it): in a run a grown thigh comes out through the
