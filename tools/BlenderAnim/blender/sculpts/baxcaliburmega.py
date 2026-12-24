@@ -1,171 +1,59 @@
-# Baxcalibur-Mega sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Mega Baxcalibur sculpted again from nothing, from its two pictures: a blue dinosaur in ice from helm to hip, the blade on
+# its back grown into one great frosted broadsword set with black panes and violet thorns.
 #   blender --background --factory-startup --python sculpts/baxcaliburmega.py -- <the export's Baxcalibur-Mega.glb> <out.glb>
-#
-# Grown from Baxcalibur (sibling("baxcalibur_first"), and through it frigibax's shards, claws, hexagons and the yellow eye cut
-# by a brow): its navy, its masked head, its claws and red quills. From the references (they overrule the C#
-# sculptor's sword with a hilt and gem, which it says was a guess): the dragon no longer stands like a film monster
-# but leans far forward over its haunches, trunk near level, head carried low in front, a long heavy tail lying out
-# behind on the ground and curling at its end, a pale wavy ridge of ice along its top. The axe's blade on its back has
-# grown into the design's largest mass: a great plate of ice rising up and back over the body, as long as the body is
-# high, a pale frame with lavender spikes at its corners and edges round a black plate crossed by a pale bar. A pale
-# mantle of ice over the shoulders and back, its lower edge spiked; the mask's crest and beard tipped in lavender; a
-# lavender star of ice shards at each knee and a pale hexagon on each thigh; arms forward and down, red quills and pale
-# claws at the wrists.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, unit, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, slab, smoothstep, unit, outward, srgb, args, sibling
 
-bx = sibling("baxcalibur_first")
-fb, bg = bx.fb, bx.bg
-
-NAVY, ICE, BLACK, RED = "#2D5584", bx.ICE, bx.BLACK, bx.RED
-LAV, FRAME = "#A898E6", "#C4E5F1"
-CLAW, SOLE = bx.CLAW, bx.SOLE
-
-D = np.array([0.0, -0.26, -0.25])                                           # the head moved forward and down
-HC, HR = bx.HC + D, bx.HR * 1.12                                             # the skull, a tenth larger
-VOXEL = 0.0085
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, BLUELT, BLUEDK, ICE, ICELT, ICEDK, VIOLET, VIOLETLT, BLACK, RED, GREY, YEL, INK = "#2C5E8E", "#4A82B4", "#1C4066", "#C6E6F0", "#ECF8FC", "#8CBCD0", "#A898DC", "#CCC0F0", "#34343A", "#DC4438", "#C4D4DC", "#F2C22C", "#17131A"
+B = L_.Short(275, 550, 0.0018, 0.88); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0]); stone = sibling("calyrex").stone
 
 
-def head(k):
-    S = 1.12
-    def at(p):                       # the base's head points, moved and grown about its skull
-        return tuple(HC + (np.array(p, float) - bx.HC) * S)
-    k.add("neck", tube([(0, -0.17, 0.56), (0, -0.28, 0.6), at((0, -0.08, 0.88))], [0.13, 0.11, 0.09]), NAVY, "head")
-    k.add("skull", ell(HC, HR), NAVY, "head")
-    k.add("snout", ell(at((0, -0.215, 0.89)), np.array((0.078, 0.1, 0.064)) * S, rot=(10, 0, 0)), ICE, "head",
-          surface="shell")
-    k.add("jaw", ell(at((0, -0.19, 0.845)), np.array((0.07, 0.085, 0.035)) * S, rot=(14, 0, 0)), ICE, "head",
-          surface="shell")
-    k.add("crest", hull([at(p) for p in [(0, -0.33, 0.925), (0, -0.31, 0.9), (0.075, -0.2, 0.955), (-0.075, -0.2, 0.955),
-                                         (0.08, -0.22, 0.92), (-0.08, -0.22, 0.92), (0.06, -0.08, 1.0),
-                                         (-0.06, -0.08, 1.0), (0, -0.03, 1.03), (0, -0.14, 1.02), (0.035, -0.12, 0.93),
-                                         (-0.035, -0.12, 0.93)]]), ICE, "head", fuse=False, surface="shell")
-    # the mask grown jagged: lavender spikes standing on the snout and swept back over the crown
-    for s in (1, -1):
-        sd = "R" if s > 0 else "L"
-        k.add(f"nosespike{sd}", fb.shard(at((s * 0.035, -0.25, 0.93)), (s * 0.25, -0.1, 1), 0.08, 0.042, 0.022,
-                                         across=(0, 1, 0)), LAV, "head", fuse=False, surface="shell")
-        for j, (p, d, ln) in enumerate((((0.055, -0.1, 0.99), (0.45, 0.6, 0.5), 0.11), ((0.07, -0.02, 0.95), (0.5, 0.8, 0.1), 0.1))):
-            k.add(f"crown{sd}{j}", fb.shard(at((s * p[0], p[1], p[2])), (s * d[0], d[1], d[2]), ln, 0.045, 0.024,
-                                            across=(1, 0, 0)), LAV, "head", fuse=False, surface="shell")
-    beard = [(0.0, -0.25, 0.835, 0.11), (0.045, -0.23, 0.835, 0.1), (-0.045, -0.23, 0.835, 0.1),
-             (0.065, -0.17, 0.84, 0.085), (-0.065, -0.17, 0.84, 0.085), (0.0, -0.17, 0.83, 0.09)]
-    for i, (x, y, z, ln) in enumerate(beard):
-        k.add(f"beard{i}", fb.shard(at((x, y, z)), (x * 2, 0.15, -1), ln, 0.052, 0.022, across=(0, 1, 0)),
-              LAV if i in (0, 3, 4) else ICE, "head", fuse=False, surface="shell")
-
-
-def body(k):
-    # leaning far forward: a near-level trunk from the haunches to a chest carried low in front
-    k.add("trunk", ell((0, 0.05, 0.42), (0.22, 0.27, 0.21), rot=(-15, 0, 0)), NAVY, "body")
-    k.add("chest", ell((0, -0.18, 0.52), (0.17, 0.2, 0.15), rot=(-32, 0, 0)), NAVY, "body")
-    # the pale mantle of ice over the shoulders and back, its edge spiked
-    k.add("mantle", ell((0, -0.04, 0.57), (0.185, 0.25, 0.1), rot=(-25, 0, 0)), ICE, "body", surface="shell")
-    for s in (1, -1):
-        sd = "R" if s > 0 else "L"
-        for j, (y, z, ln) in enumerate(((-0.15, 0.54, 0.085), (-0.02, 0.52, 0.1), (0.12, 0.5, 0.085))):
-            k.add(f"mspike{sd}{j}", fb.shard((s * 0.17, y, z), (s * 0.8, 0.15, -0.55), ln, 0.06, 0.024,
-                                              across=(0, 0, 1)), ICE, "body", fuse=False, surface="shell")
-    # arms forward and down, claws and red quills at the wrists
-    k.add("arm", tube([(0.15, -0.16, 0.56), (0.21, -0.26, 0.46), (0.2, -0.38, 0.37)], [0.062, 0.052, 0.046]), NAVY,
-          "arm{s}", mirror=True)
-    k.add("hand", ell((0.195, -0.42, 0.345), (0.05, 0.052, 0.05)), NAVY, "arm{s}", mirror=True)
-    for s in (1, -1):
-        sd = "R" if s > 0 else "L"
-        for j, dx in enumerate((-0.028, 0.0, 0.028)):
-            k.add(f"hclaw{sd}{j}", fb.claw((s * (0.195 + dx), -0.45, 0.31), (s * dx * 3, -0.5, -0.85), 0.07, 0.034,
-                                           up=(0, 1, 0)), CLAW, f"arm{sd}", fuse=False, surface="shell")
-        for j, (d, ln) in enumerate([((0.35, 0.35, -0.85), 0.13), ((0.45, 0.6, -0.55), 0.12), ((0.4, 0.8, -0.2), 0.1)]):
-            k.add(f"quill{sd}{j}", fb.shard((s * 0.225, -0.35, 0.4), (d[0] * s, d[1], d[2]), ln, 0.055, 0.026,
-                                            across=(0, 0, 1) if j == 2 else (0, 1, 0)), RED, f"arm{sd}", fuse=False,
-                  surface="shell")
-    # thick legs: haunches fused into the hips, a short shin, wide feet of pale claws on pale soles
-    k.add("thigh", ell((0.15, 0.05, 0.27), (0.13, 0.16, 0.17)), NAVY, "leg{s}", mirror=True)
-    k.add("shin", tube([(0.16, 0.0, 0.15), (0.165, -0.02, 0.09)], [0.085, 0.075]), NAVY, "leg{s}", mirror=True)
-    k.add("foot", ell((0.165, -0.07, 0.038), (0.09, 0.125, 0.042)), NAVY, "leg{s}", mirror=True)
-    for s in (1, -1):
-        sd = "R" if s > 0 else "L"
-        for j, dx in enumerate((-0.05, -0.017, 0.017, 0.05)):
-            k.add(f"toe{sd}{j}", fb.claw((s * (0.165 + dx), -0.18, 0.042), (s * dx * 4, -1, -0.25), 0.06, 0.038),
-                  CLAW, f"leg{sd}", fuse=False, surface="shell")
-        # the lavender star of ice at the knee
-        knee = bg.on_ell((0.15 * s, 0.05, 0.27), (0.13, 0.16, 0.17), (0.35 * s, -1, -0.35))
-        for j, (a, ln) in enumerate(((90, 0.1), (160, 0.075), (230, 0.085), (300, 0.08), (20, 0.07))):
-            t = math.radians(a)
-            d = unit(math.cos(t) * s * 0.9 + 0.2 * s, -0.55, math.sin(t))
-            k.add(f"star{sd}{j}", fb.shard(knee + d * 0.01, d, ln, 0.045, 0.024, across=(0, 1, 0)), LAV, f"leg{sd}",
-                  fuse=False, surface="shell")
-    k.paint(lambda P: inside(P[:, 2] - 0.012, 0.004), SOLE, on=["foot"])
-    # the long heavy tail lying out behind, curling to +X at its end, a pale wavy ridge along its top
-    tp = np.array([(0, 0.22, 0.36), (0, 0.42, 0.2), (0.05, 0.62, 0.1), (0.15, 0.78, 0.075), (0.27, 0.86, 0.1)])
-    tr = np.array([0.15, 0.11, 0.08, 0.055, 0.03])
-    k.add("tail", tube(tp, tr), NAVY, "tail")
-    line = np.vstack([tp[i] + (tp[i + 1] - tp[i]) * t for i in range(len(tp) - 1) for t in np.linspace(0, 1, 25)])
-    rad = np.concatenate([tr[i] + (tr[i + 1] - tr[i]) * np.linspace(0, 1, 25) for i in range(len(tp) - 1)])
-    along = np.concatenate([i + np.linspace(0, 1, 25) for i in range(len(tp) - 1)])
-    def ridge(P):
-        j = np.argmin(((P[:, None, :] - line[None]) ** 2).sum(2), axis=1)
-        top = line[j, 2] + rad[j] * 0.6
-        return inside(top - P[:, 2], 0.004) * (along[j] > 0.35)
-    k.paint(ridge, ICE, on=["tail"])
-    # a pale hexagon on each thigh's outer side
-    for s in (1, -1):
-        d = unit(1.0 * s, -0.25, 0.1)
-        k.decal(bg.on_ell((0.15 * s, 0.05, 0.27), (0.13, 0.16, 0.17), d), d, (0.055, 0.05), ICE, eps=0.004,
-                outline=fb.hexagon(1.0), rings=10, segs=60)
-
-
-def blade(k):
-    """The great blade on the back: rising up and back at 55 degrees, its plane yawed 35 degrees out to +X so its face
-    shows to both of the game's cameras; a pale frame, lavender spikes, a black plate crossed by a pale bar."""
-    ex = unit(math.sin(math.radians(35)), math.cos(math.radians(35)), 0)       # back, and out to +X
-    ez = np.array([0, 0, 1.0])
-    root = np.array([0.0, 0.03, 0.64])
-    up = math.radians(57)
-    dirv, perp = np.array([math.cos(up), math.sin(up)]), np.array([-math.sin(up), math.cos(up)])
-    L = 0.68
-    def ab(u, w):                    # along the blade (0..1 of L), across it (+ toward the front)
-        p = dirv * (u * L) + perp * w
-        return (p[0], p[1])
-    FR = [ab(0.0, 0.08), ab(0.12, 0.13), ab(0.55, 0.17), ab(0.93, 0.2), ab(1.0, 0.185), ab(1.02, 0.0),
-          ab(1.0, -0.17), ab(0.93, -0.19), ab(0.5, -0.155), ab(0.1, -0.11), ab(0.0, -0.07)]
-    k.add("blade", slab(FR, root, ex, ez, 0.036), FRAME, "body", fuse=False, surface="shell")
-    BK = [ab(0.2, 0.1), ab(0.55, 0.125), ab(0.88, 0.155), ab(0.88, -0.145), ab(0.5, -0.12), ab(0.2, -0.075)]
-    k.add("blackplate", slab(BK, root, ex, ez, 0.048), BLACK, "body", fuse=False, surface="shell")
-    BAR = [ab(0.22, 0.018), ab(0.66, 0.02), ab(0.66, 0.135), ab(0.72, 0.145), ab(0.74, 0.02), ab(0.78, 0.0),
-           ab(0.74, -0.02), ab(0.72, -0.13), ab(0.66, -0.125), ab(0.66, -0.02), ab(0.22, -0.016)]
-    k.add("bar", slab(BAR, root, ex, ez, 0.06), FRAME, "body", fuse=False, surface="shell")
-    # lavender spikes at the corners and along the edges, in the blade's plane
-    n = np.cross(ex, ez)
-    def world(a, b):
-        return root + ex * a + ez * b
-    for i, (u, w, side, ln) in enumerate(((1.0, 0.185, 1, 0.12), (1.0, -0.17, -1, 0.11), (0.8, 0.19, 1, 0.09),
-                                          (0.75, -0.17, -1, 0.09), (0.45, 0.16, 1, 0.08), (1.02, 0.0, 0, 0.1))):
-        p = world(*ab(u, w))
-        out2 = perp * side + dirv * (0.6 if side else 1.0)
-        d = ex * out2[0] + ez * out2[1]
-        k.add(f"bspike{i}", fb.shard(p - d * 0.02, d, ln, 0.055, 0.034, across=n), LAV, "body", fuse=False,
-              surface="shell")
-    # the pale spike at the blade's root, pointing forward and up
-    p = world(*ab(0.12, 0.11))
-    d = ex * (-0.7) + ez * 0.7
-    k.add("rootspike", fb.shard(p, d, 0.13, 0.06, 0.03, across=n), FRAME, "body", fuse=False, surface="shell")
-    k.add("bladeroot", tube([(0, -0.04, 0.68), (0.03, 0.06, 0.7), (0.06, 0.14, 0.62)], [0.07, 0.075, 0.06]), NAVY, "body")
-
-
-def baxcaliburmega(src, out_path):
-    k = Kit(src, coat="scales")
-    body(k)
-    head(k)
-    blade(k)
-    k.build(voxel=VOXEL, smooth=3, band=0.007, wband=0.07)
-    cut, look = fb.yellow_eye(BA=0.3, BB=0.45, pupil_c=(-0.2, -0.08), pupil_r=0.48)
-    de = unit(0.8, -0.5, 0.25)
-    E = bg.on_ell(HC, HR, de)
-    k.eye_states(fb.eyes_under_brow(k, E, de, (0.036, 0.032), look, cut, srgb(NAVY), eps=0.004))
-    k.export(out_path)
+def baxcaliburmega(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=MAIN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    X = lambda P: B.back(P)[0]; P2 = lambda O, soft=1.2: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)))
+    def plate(n, O, z, bone, col, th=0.012, m="metal", lean=None):
+        """A plate in the picture's plane, thick in its middle; z a depth, or a rule of X and Y."""
+        O = np.array(O, float); c = O.mean(0); d = z if callable(z) else (lambda x, y: z); R = []
+        for f, e in ((1.0, 0.0022), (0.55, th)):
+            for x, y in c + (O - c) * f: R += [np.array(at(x, y, d(x, y))) + N * e, np.array(at(x, y, d(x, y))) - N * e]
+        J(n, hull(R, merge=4), bone, col, m)
+    def tuft(n, x, y, u, v, d, r, bone, col, e=0.0): J(n, T([(x, y, d), ((x + u) / 2 + 2, (y + v) / 2, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 13), bone, col, "fur")
+    def flat(n, L, R, bone, col, f=0.35, m="metal", sg=18):
+        P = [at(*p) for p in L]; S = np.array(C.spline(P, per=14)); V, F = tube(P, [r * Q for r in R], seg=sg, per=9); V = np.array(V); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = (V - S[i]) @ N; J(n, (V - np.outer(o * (1 - f), N), F), bone, col, m)
+    LIM = lambda n, L, R, bone, c=None, sg=26: A(n, T(L, R, sg), bone, *(() if c is None else (c,)))
+    saw = lambda P, w=12, p=20, i=0: w * np.abs(((X(P)[:, i] / p) % 1) * 2 - 1); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); above = lambda y, k=0.0, x0=0.0, soft=1.5: (lambda P: smoothstep(soft, -soft, X(P)[:, 1] - y - k * (X(P)[:, 0] - x0) - saw(P)))
+    rk = lambda n, P, bone, c=ICE, m=3: stone(b, n, [np.array(at(*p)) for p in P], bone, c, ICELT if c == ICE else VIOLETLT if c == VIOLET else c, ICEDK if c == ICE else "#7C6CB4" if c == VIOLET else c, m, "metal")
+    LIM("body", [(178, 310, 0.0), (224, 340, 0.0), (272, 378, 0.0), (318, 400, 0.0)], [50, 63, 66, 54], "body"); LIM("neck", [(180, 312, 0.0), (148, 292, 0.0), (120, 286, 0.0)], [48, 40, 32], "head"); LIM("tail", [(318, 398, 0.0), (384, 396, 0.0), (440, 418, 0.0), (478, 452, 0.0), (482, 484, 0.0), (456, 500, 0.0)], [54, 40, 30, 22, 13, 2], "tail"); A("head", ell(at(116, 288, 0.0), (36 * Q, 33 * Q, 32 * Q), sub=5), "head"); LIM("jaw", [(114, 306, 0.0), (94, 318, 0.0)], [22, 13], "head")
+    # the helm of ice
+    rk("helm", [(150, 240, 0.024), (150, 240, -0.024), (110, 244, 0.030), (110, 244, -0.030), (70, 286, 0.020), (70, 286, -0.020), (62, 304, 0.0), (76, 306, 0.022), (76, 306, -0.022), (158, 264, 0.052), (158, 264, -0.052), (150, 296, 0.054), (150, 296, -0.054), (112, 268, 0.056), (112, 268, -0.056)], "head"); rk("horn", [(84, 288, 0.012), (84, 288, -0.012), (68, 300, 0.010), (68, 300, -0.010), (62, 286, 0.0), (60, 284, 0.0)], "head", VIOLET, 2)
+    for s in (1, -1): rk(f"cheek{s}", [(138, 292, 0.054 * s), (120, 300, 0.060 * s), (150, 318, 0.048 * s), (128, 342, 0.036 * s), (114, 326, 0.050 * s), (134, 310, 0.066 * s), (132, 312, 0.034 * s)], "head"); rk(f"thornh{s}", [(130, 326, 0.044 * s), (142, 318, 0.046 * s), (136, 350, 0.040 * s), (132, 330, 0.056 * s)], "head", VIOLET, 1); rk(f"plate{s}", [(166, 246, 0.040 * s), (178, 264, 0.050 * s), (178, 286, 0.056 * s), (160, 294, 0.058 * s), (160, 262, 0.060 * s), (168, 270, 0.030 * s)], "head", ICE, 2)
+    rk("brow", [(106, 254, 0.014), (106, 254, -0.014), (124, 246, 0.0), (102, 236, 0.0)], "head", VIOLET, 1); J("maw", ell(at(98, 312, 0.0), (15 * Q, 27 * Q, 9 * Q), sub=3), "head", BLACK); rk("chin", [(84, 318, 0.026), (84, 318, -0.026), (78, 326, 0.0), (104, 334, 0.034), (104, 334, -0.034), (116, 322, 0.046), (116, 322, -0.046), (98, 340, 0.0)], "head")
+    # ice over the back and the breast
+    A("back", ell(at(250, 312, 0.0), (52 * Q, 40 * Q, 56 * Q), rot=(0, 0, 0), sub=5), "body"); rk("root", [(232, 270, 0.040), (232, 270, -0.040), (262, 300, 0.062), (262, 300, -0.062), (330, 318, 0.030), (330, 318, -0.030), (300, 344, 0.070), (300, 344, -0.070), (270, 262, 0.030), (270, 262, -0.030)], "body", ICE, 4)
+    for s in (1, -1): [rk(f"fringe{s}{i}", [(x - 14, y, 0.086 * s), (x + 14, y, 0.086 * s), (x, y - 14, 0.070 * s), (x + 4, y, 0.104 * s), (u_, v, 0.080 * s)], "body", ICE, 1) for i, (x, y, u_, v) in enumerate(((296, 330, 340, 304), (308, 348, 352, 340), (268, 290, 306, 262), (226, 276, 214, 240)))]
+    # the broadsword: a rim of ice, panes of black, thorns of violet
+    O = [(232, 268), (220, 236), (254, 224), (286, 176), (332, 86), (392, 70), (448, 44), (490, 14), (482, 80), (466, 176), (404, 226), (352, 306), (318, 316), (262, 312)]; kx = float(np.linalg.norm(np.array(at(1, 0, 0)) - np.array(at(0, 0, 0))))
+    def sheet(n, P, th, c, z=0.0, soft=0.0): a_ = np.array(at(0, 0, z)); J(n, slab([(x * kx, (-y) * Q) for x, y in P], a_, B.E, UP, th), "body", c, "metal")
+    sheet("swordrim", O, 0.050, ICE); inn = [(322, 212), (346, 172), (330, 160), (346, 98), (380, 92), (392, 108), (404, 86), (452, 66), (446, 118), (456, 128), (446, 164), (410, 186), (396, 172), (400, 196), (350, 256), (332, 282), (338, 246)]; sheet("panes", inn, 0.060, BLACK); sheet("paneb", [(276, 266), (296, 246), (318, 250), (302, 296), (284, 300)], 0.060, BLACK); sheet("spinev", [(360, 178), (352, 214), (326, 274), (312, 292), (308, 262), (286, 246), (322, 214)], 0.070, VIOLET); [J(f"edge{i}", T([(*a, 0.0), (*z, 0.0)], [15, 15], 8), "body", (ICELT, ICELT, VIOLET, VIOLET, VIOLET, VIOLET, ICELT, ICELT)[i], "metal") for i, (a, z) in enumerate(((O[2], O[3]), (O[3], O[4]), (O[4], O[5]), (O[5], O[6]), (O[6], O[7]), (O[7], O[8]), (O[9], O[10]), (O[10], O[11])))]
+    for i, (x, y, u_, v) in enumerate(((372, 78, 360, 36), (376, 84, 396, 108), (446, 52, 436, 14), (478, 60, 498, 48), (468, 128, 498, 126), (456, 134, 424, 126), (468, 146, 456, 172))): rk(f"thorn{i}", [(x - 9, y, 0.018), (x + 9, y, 0.018), (x - 9, y, -0.018), (x + 9, y, -0.018), (x, y - 9, 0.0), (x, y + 9, 0.0), (u_, v, 0.0)], "body", VIOLET, 1)
+    # arms with red claws at the back of the hand
+    LIM("armN", [(204, 332, 0.080), (206, 372, 0.126), (164, 396, 0.150), (132, 396, 0.160)], [40, 34, 24, 21], "armR"); LIM("armF", [(174, 296, -0.080), (196, 262, -0.110), (188, 250, -0.116)], [34, 23, 19], "armL")
+    for t, bn, c, RD, CL in (("N", "armR", (134, 394, 0.164), ((94, 378), (92, 390), (100, 372)), ((104, 404), (112, 412), (124, 416))), ("F", "armL", (186, 250, -0.110), ((172, 232), (176, 238), (194, 226)), ((162, 252), (164, 262), (172, 268)))): [J(f"red{t}{i}", T([c, ((c[0] + u_) / 2, (c[1] + v) / 2 - 3, c[2] + 0.020), (u_, v, c[2] + 0.016 * (i - 1) + 0.010)], [14, 10, 0.9], 14), bn, RED, "shell") for i, (u_, v) in enumerate(RD)]; [J(f"cl{t}{i}", T([c, ((c[0] + u_) / 2, (c[1] + v) / 2, c[2] + 0.012), (u_, v, c[2] + 0.012 * (i - 1) + 0.012)], [13, 9, 1.5], 14), bn, GREY, "shell") for i, (u_, v) in enumerate(CL)]
+    # legs, tail ice, the thorn at the hip
+    LIM("legN", [(278, 420, 0.060), (290, 470, 0.082), (296, 522, 0.082)], [58, 42, 38], "legR"); LIM("legF", [(222, 410, -0.060), (214, 450, -0.076), (212, 468, -0.076)], [46, 34, 29], "legL")
+    for bn, x, y, d, r in (("legR", 290, 532, 0.092, 37), ("legL", 200, 474, -0.066, 28)): A("foot" + bn, ell(at(x, y, d), (r * Q, r * 1.02 * Q, 17 * Q), sub=4), bn); [J(f"toe{bn}{i}", T([(x + i * r * 0.6, y - 4, d + r * 0.0014), (x - 2 + i * r * 0.64, y + 4, d + r * 0.0019), (x - 4 + i * r * 0.68, y + 13, d + r * 0.0021)], [r * 0.27, r * 0.24, 0.9], 12), bn, ICELT, "shell") for i in (-1, 0, 1)]
+    rk("knee", [(278, 450, 0.146), (302, 450, 0.146), (268, 466, 0.144), (312, 466, 0.142), (282, 484, 0.146), (300, 484, 0.146), (290, 466, 0.168), (290, 466, 0.120)], "legR", ICE, 2); [rk(f"scale{i}", [(x - 12, y, 0.108), (x + 12, y, 0.108), (x, y - 14, 0.106), (x, y + 14, 0.108), (x, y, 0.124), (x, y, 0.080)], "head" if i == 0 else "armR", ICE, 1) for i, (x, y) in enumerate(((174, 328), (184, 358)))]
+    for i in range(9): x = 336 + 16 * i; y = np.interp(x, [336, 384, 440, 478], [448, 434, 446, 474]); rk(f"tailice{i}", [(x - 12, y - 12, 0.030), (x + 12, y - 12, 0.030), (x - 12, y - 12, -0.030), (x + 12, y - 12, -0.030), (x, y - 6, 0.046), (x, y - 6, -0.046), (x + 2, y + 13, 0.0)], "tail", ICE, 1)
+    for i, (u_, v) in enumerate(((126, 440), (142, 472), (176, 484), (190, 452))): rk(f"hip{i}", [(196, 418, 0.040), (180, 430, 0.052), (196, 440, 0.040), (186, 430, 0.026), (u_, v, 0.040)], "body", VIOLET, 1)
+    ice = P2([(196, 276), (240, 262), (300, 318), (322, 352), (296, 366), (276, 384), (256, 408), (244, 446), (206, 442), (190, 404), (214, 384), (226, 350), (216, 312)]); b.paint(front(ice, -9), ICE, on=["body", "back"]); b.paint(lambda P: 0.45 * smoothstep(400, 440, X(P)[:, 1]) * (X(P)[:, 1] < 446) * (X(P)[:, 0] > 330), BLUEDK, on=["body", "tail"])
+    b.build(voxel=0.0072, smooth=4, band=0.003, wband=0.036)
+    EYE = [(-1.0, -0.4), (-0.4, 0.1), (0.4, 0.5), (1.0, 0.7), (0.8, -0.1), (0.2, -0.6), (-0.5, -0.7)]
+    def look(u_, v):
+        c = np.tile(srgb(YEL), (len(u_), 1)); c[np.hypot((u_ + 0.05) / 0.22, (v + 0.02) / 0.62) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(110, 282, 0.0), N * s - E * 0.36 + UP * 0.05) for s in (1, -1)], (0.0235, 0.0175), EYE, look, BLUELT, rimwide=1.22, cut=(0.12, 0.35), shut=1.0, lw=0.26); k.export(out)
 
 
 if __name__ == "__main__":

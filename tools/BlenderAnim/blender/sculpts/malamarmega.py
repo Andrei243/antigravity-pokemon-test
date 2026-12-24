@@ -1,196 +1,55 @@
-# Mega Malamar sculpted from nothing on the skeleton and clips of the game's own export of the form (sculptkit.py):
+# Mega Malamar sculpted again from nothing, from its two pictures: a squid turned upside down with a turban of dark coils
+# veined in cyan light, a tapering body that shines through every colour and two long arms ending in hooks of green and of
+# magenta light.
 #   blender --background --factory-startup --python sculpts/malamarmega.py -- <the export's Malamar-Mega.glb> <out.glb>
-#
-# From the references (10297): Malamar drawn out into a floating spear. The largest masses, in order: two great open
-# rings of light beside it (green on its left, pink on its right, each some 0.4 of the height across); a long body
-# tapering from broad shoulders down to a thin stalk and a white diamond spearhead, its front a rainbow (pink, yellow,
-# green, cyan, blue down its length) spotted pale yellow in two columns, its sides pale lavender-grey; two broad
-# manta flaps rising up and out from the neck, lavender on top and magenta underneath; a crown puffed into a ball of
-# fat curled navy tentacles striped cyan; a small face tucked under the crown's front with Malamar's narrow yellow eyes
-# and magenta beak; two thin navy arms reaching out to the rings and ending in pale fins.
-#
-# The game's sculptor names the rings, the rainbow and the point to float on; the pictures give the flaps, the
-# crown's ball, the spearhead's diamond and the thin arms, which it does not have.
-#
-# Grown from malamar.py (sibling): its eye (shape, open look, lid) and beak.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, unit, eye_look, args, hull, polygon, sibling, outward, \
-    slab, lumpy, tri
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-mal = sibling("malamar_first")
-
-NAVY, CYAN, VIOLET, LAVENDER, GREY, MAGENTA = "#3C4488", "#6EE2EE", "#5C5AA0", "#C6C6E6", "#A4A6CE", "#D43C7C"
-BACK, WHITE, SPOT = "#6E719E", "#E6E6F2", "#FFF4B4"
-RAINBOW = [(0.645, "#F066A6"), (0.565, "#F4E070"), (0.475, "#94E27E"), (0.39, "#6CD6EA"), (0.3, "#6E86E2")]
-PINK_RING, GREEN_RING = "#F07ACC", "#76E482"
-Z = np.array([0, 0, 1.0])
-
-MANTLE_C, MANTLE_R = np.array([0.0, 0.0, 0.47]), np.array([0.082, 0.058, 0.235])
-HEAD_C, HEAD_R = np.array([0.0, -0.034, 0.72]), np.array([0.056, 0.05, 0.052])
-CROWN_C, CROWN_R = np.array([0.0, 0.012, 0.8]), np.array([0.11, 0.092, 0.08])
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, GREYLT, GREYDK, CYAN, MAGENTA, PINKLT, GREEN, GREENLT, WHITE, YEL, RED, ORANGE, BEAK, INK = "#5E5C80", "#A4A0C0", "#3E3C58", "#5CE8F4", "#D850E0", "#F4C4F6", "#34DC58", "#C0F8CC", "#ECEAF0", "#F8E44A", "#F06080", "#FA9C4A", "#C83060", "#17131A"
+B = L_.Short(275, 552, 0.0017, 0.88); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def narrowing(t):
-    """The body's width at a height t of its unit sphere: broad at the shoulders, drawn to a stalk below."""
-    return 0.22 + 0.78 * np.clip((t + 1) / 2, 0, 1) ** 0.85
-
-
-def spindle(V):
-    V = V.copy()
-    V[:, :2] *= narrowing(V[:, 2])[:, None]
-    # the sphere's own rounding of the top is kept a little flatter: square shoulders under the collar
-    V[:, :2] *= (1 + 0.25 * np.clip(V[:, 2], 0, 1) ** 2)[:, None]
-    return V
-
-
-def half_width(z):
-    t = np.clip((z - MANTLE_C[2]) / MANTLE_R[2], -1, 1)
-    return MANTLE_R[0] * narrowing(t) * np.sqrt(np.clip(1 - t * t, 0.02, 1)) * (1 + 0.25 * np.clip(t, 0, 1) ** 2)
-
-
-def body(k):
-    k.add("mantle", ell(MANTLE_C, MANTLE_R, deform=spindle), GREY, "body")
-    k.add("stalk", tube([(0, 0.004, 0.33), (0, 0.004, 0.26), (0, 0.0, 0.2)], [0.024, 0.019, 0.016]), GREY, "body")
-    # the back darker toward the stalk
-    k.paint(lambda P: inside(-P[:, 1] + 0.01, 0.02) * inside(P[:, 2] - 0.55, 0.06), BACK, on=["mantle", "stalk"])
-    # the rainbow down the front: a band of the front's middle, each colour softly into the next
-    front = lambda P: inside(P[:, 1] + 0.012, 0.006) * inside(np.abs(P[:, 0]) - 0.62 * half_width(P[:, 2]), 0.004)
-    for i, (z, col) in enumerate(RAINBOW):
-        top = 9 if i == 0 else (RAINBOW[i - 1][0] + z) / 2
-        bot = -9 if i == len(RAINBOW) - 1 else (RAINBOW[i + 1][0] + z) / 2
-        k.paint(lambda P, top=top, bot=bot: front(P) * inside(P[:, 2] - top, 0.025) * inside(bot - P[:, 2], 0.025),
-                col, on=["mantle", "stalk"])
-    # the spearhead: a white diamond, flat across the front so both cameras see its face
-    k.add("spear", hull([(0, 0, 0.105), (0.052, 0.0, 0.2), (-0.052, 0.0, 0.2), (0, 0.0, 0.265),
-                         (0, -0.013, 0.2), (0, 0.013, 0.2), (0.02, 0, 0.245), (-0.02, 0, 0.245)]), WHITE, "body",
-          fuse=False, surface="shell")
-
-
-SPOTS = [(0.026, 0.6, 0.009, 0.014), (0.026, 0.53, 0.009, 0.014), (0.024, 0.46, 0.008, 0.013),
-         (0.021, 0.395, 0.007, 0.012), (0.016, 0.335, 0.006, 0.011)]
-
-
-def spots(k):
-    for x, z, a, b in SPOTS:
-        k.decal((x, -0.05, z), (0, -1, 0), (a, b), SPOT, eps=0.003, rings=10, segs=40, mirror=True)
-    # (the base's yellow crescent under the beak is left out: cast round the narrow neck it came out as shards)
-
-
-# ---- the collar: two manta flaps rising up and out -------------------------------------------------------------
-FLAP = [(0.0, 0.0), (0.08, 0.06), (0.17, 0.13), (0.27, 0.215), (0.285, 0.18), (0.23, 0.085), (0.16, 0.01),
-        (0.08, -0.045), (0.0, -0.065)]
-
-
-def flaps(k):
-    for s, side in ((1, "R"), (-1, "L")):
-        ex = unit(s, 0.18, 0)                  # out to the side, swept a little back
-        ez = unit(0, 0.25, 1)                  # up, leaning back
-        o = np.array([0.04 * s, 0.01, 0.665])
-        k.add(f"flap{side}", slab(FLAP, o, ex, ez, 0.022), LAVENDER, f"arm{side}", fuse=False, surface="scales")
-        under = [(a, b - 0.022) for a, b in FLAP]
-        k.add(f"flapu{side}", slab(under, o + np.array([0, 0.012, 0]), ex, ez, 0.02), MAGENTA, f"arm{side}",
-              fuse=False, surface="scales")
-    k.add("neck", ell((0, 0.005, 0.67), (0.07, 0.055, 0.04)), NAVY, "body")
-
-
-# ---- the head and its crown ------------------------------------------------------------------------------------
-def head(k):
-    k.add("head", ell(HEAD_C, HEAD_R), VIOLET, "head")
-    k.add("crown", ell(CROWN_C, CROWN_R * 0.85), NAVY, "head")
-    # fat tentacles rolled up and out from the crown's middle, each a lobe of the ball
-    for i, a in enumerate(LOBES):
-        r = math.radians(a)
-        d = np.array([math.sin(r), -math.cos(r) * 0.85, 0.0])
-        root = CROWN_C + d * 0.02 + np.array([0, 0, -0.01])
-        pts = [root, root + d * 0.05 + Z * 0.065, root + d * 0.095 + Z * 0.035, root + d * 0.105 - Z * 0.015]
-        k.add(f"crownlobe{i}", tube(pts, [0.04, 0.04, 0.034, 0.026]), NAVY, "head")
-    # the curls hanging at the crown's sides, rolled under like the picture's lowest tentacles
-    for s in (1, -1):
-        for j, (fx, fz, back) in enumerate(((0.09, 0.79, 0.01), (0.07, 0.76, 0.06))):
-            a = np.array([fx * s, back, fz])
-            pts = [a, a + np.array([0.04 * s, -0.01, -0.01]), a + np.array([0.055 * s, -0.012, -0.05]),
-                   a + np.array([0.035 * s, -0.01, -0.075])]
-            k.add(f"curl{j}{'R' if s > 0 else 'L'}", tube(pts, [0.036, 0.032, 0.026, 0.02]), NAVY, "head")
-    # cyan down the middle of each lobe: bands by angle round the crown's upright axis, above the face
-    k.paint(stripe_mask, CYAN, on=["crown", "curl"])
-
-
-LOBES = (-120, -82, -44, -14, 16, 46, 84, 122, 160, -160)
-
-
-def stripe_mask(P):
-    """A broad cyan stripe down the middle of each lobe, by angle round the crown's upright axis."""
-    d = P - CROWN_C
-    az = np.degrees(np.arctan2(d[:, 0], -d[:, 1] / 0.85))
-    near = np.min([np.abs((az - a + 180) % 360 - 180) for a in LOBES], axis=0)
-    return inside(near - 5.0, 1.2) * inside(0.765 - P[:, 2], 0.01)
-
-
-def beak(k):
-    f = HEAD_C[1] - HEAD_R[1]
-    zc = HEAD_C[2] - 0.012
-    pts = [(0, f + 0.012, zc + 0.02), (0.017, f + 0.004, zc), (-0.017, f + 0.004, zc), (0, f - 0.016, zc - 0.004),
-           (0, f - 0.006, zc - 0.052), (0, f + 0.014, zc - 0.025)]
-    k.add("beak", hull(pts), MAGENTA, "head", fuse=False)
-
-
-def eyes(k):
-    def lay(state):
-        for s in (1, -1):
-            n = unit(0.42 * s, -0.9, 0.06)
-            c = HEAD_C + np.array([0.035 * s, -HEAD_R[1] * 0.86, 0.012])
-            look = eye_look(state, mal.open_eye, srgb(VIOLET), srgb(mal.INK), line=0.17)
-            col = look if s > 0 else (lambda u, v, f=look: f(-u, v))
-            shape = mal.EYE_SHAPE if s > 0 else [(-u, v) for u, v in mal.EYE_SHAPE]
-            k.decal(c, n, (0.03, 0.02), col, outline=polygon(shape), eps=0.0035, rings=20, segs=56)
-    return lay
-
-
-# ---- the arms and the rings ------------------------------------------------------------------------------------
-RING_C, RING_R = np.array([0.28, -0.005, 0.605]), 0.118
-
-
-def arms(k):
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        pts = [np.array(p) * m for p in ((0.05, 0.0, 0.63), (0.13, -0.01, 0.605), (0.2, -0.02, 0.555),
-                                         (0.26, -0.022, 0.51), (0.315, -0.022, 0.49))]
-        k.add(f"arm{side}", tube(pts, [0.02, 0.016, 0.014, 0.014, 0.013]), NAVY, f"arm{side}")
-        e = pts[-1]
-        fin = [e + np.array(p) * m for p in ((-0.01, 0, 0.012), (0.0, 0, -0.012), (0.075, 0, -0.045),
-                                               (0.05, 0, 0.005), (0.02, -0.01, 0), (0.02, 0.01, 0))]
-        k.add(f"fin{side}", hull(fin), WHITE, f"arm{side}", fuse=False, surface="shell")
-
-
-def rings(k):
-    for s, side, col in ((1, "R", PINK_RING), (-1, "L", GREEN_RING)):
-        c = RING_C * np.array([s, 1, 1.0])
-        e1 = unit(s, -0.3, 0)                 # the ring's plane turned some 17 degrees toward the front
-        open_at = math.radians(-50)           # the gap faces down and out
-        th = open_at + np.linspace(math.radians(32), math.radians(328), 40)
-        pts = [c + RING_R * (math.cos(t) * e1 + math.sin(t) * Z) for t in th]
-        v = np.linspace(0, 1, len(pts))
-        rad = 0.008 + 0.018 * np.sin(math.pi * v) ** 0.6
-        k.add(f"ring{side}", outward(tube(pts, rad, seg=14, per=3)), col, f"arm{side}", fuse=False, glow=col,
-              surface="plastic")
-
-
-def malamar_mega(src, out):
-    k = Kit(src, coat="scales")
-    body(k)
-    flaps(k)
-    head(k)
-    arms(k)
-    rings(k)
-    beak(k)
-    spots(k)
-    k.build(voxel=0.0072, smooth=3, band=0.006)
-    k.eye_states(eyes(k))
-    k.export(out)
+def malamarmega(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=MAIN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    X = lambda P: B.back(P)[0]; P2 = lambda O, soft=1.2: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)))
+    def plate(n, O, z, bone, col, th=0.012, m="metal", lean=None):
+        """A plate in the picture's plane, thick in its middle; z a depth, or a rule of X and Y."""
+        O = np.array(O, float); c = O.mean(0); d = z if callable(z) else (lambda x, y: z); R = []
+        for f, e in ((1.0, 0.0022), (0.55, th)):
+            for x, y in c + (O - c) * f: R += [np.array(at(x, y, d(x, y))) + N * e, np.array(at(x, y, d(x, y))) - N * e]
+        J(n, hull(R, merge=4), bone, col, m)
+    def tuft(n, x, y, u, v, d, r, bone, col, e=0.0): J(n, T([(x, y, d), ((x + u) / 2 + 2, (y + v) / 2, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 13), bone, col, "fur")
+    def flat(n, L, R, bone, col, f=0.35, m="metal", sg=18):
+        P = [at(*p) for p in L]; S = np.array(C.spline(P, per=14)); V, F = tube(P, [r * Q for r in R], seg=sg, per=9); V = np.array(V); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = (V - S[i]) @ N; J(n, (V - np.outer(o * (1 - f), N), F), bone, col, m)
+    LIM = lambda n, L, R, bone, c=None, sg=26: A(n, T(L, R, sg), bone, *(() if c is None else (c,)))
+    saw = lambda P, w=12, p=20, i=0: w * np.abs(((X(P)[:, i] / p) % 1) * 2 - 1); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); above = lambda y, k=0.0, x0=0.0, soft=1.5: (lambda P: smoothstep(soft, -soft, X(P)[:, 1] - y - k * (X(P)[:, 0] - x0) - saw(P)))
+    # the glowing body
+    P0 = [at(*p) for p in ((258, 160, 0.0), (250, 200, 0.0), (244, 260, 0.0), (240, 330, 0.0), (244, 400, 0.0), (262, 462, 0.0))]; V, F = tube(P0, [r * Q for r in (46, 44, 36, 28, 19, 4)], seg=30, per=9); V = np.array(V); y = X(V)[:, 1]; st = [(150, MAIN), (178, MAIN), (196, "#B060C0"), (214, YEL), (246, RED), (276, ORANGE), (312, YEL), (352, "#58E070"), (396, CYAN), (440, "#7080F0"), (470, MAIN)]; K = np.stack([np.interp(y, [a for a, _ in st], [srgb(c)[i] for _, c in st]) for i in range(3)], 1); b.add("bodyg", outward((V, F)), None, "body", tint=K, fuse=False, surface="skin")
+    LIM("core", [(258, 150, 0.0), (250, 210, 0.0), (244, 280, 0.0)], [42, 40, 30], "body"); [J(f"spot{i}", ell(at(x, y_, z), (6.5 * Q, 4 * Q, 11 * Q), sub=3), "body", "#FFFBE0") for i, (x, y_, z) in enumerate(((240, 212, 0.078), (240, 246, 0.070), (240, 276, 0.062)))]
+    J("tailtip", hull([np.array(at(*p)) for p in ((262, 410, 0.0), (226, 434, 0.0), (300, 424, 0.0), (266, 550, 0.0), (258, 440, 0.020), (258, 440, -0.020), (264, 500, 0.010), (264, 500, -0.010))], merge=2), "body", WHITE, "shell")
+    # the head and its turban of coils
+    A("head", ell(at(234, 126, 0.030), (52 * Q, 48 * Q, 46 * Q), sub=5), "head"); A("dome", ell(at(238, 80, 0.0), (78 * Q, 70 * Q, 68 * Q), sub=5), "head"); c0 = np.array(at(240, 92, 0.0))
+    for i in range(12):
+        a = 2 * math.pi * i / 12 + 0.12; r_ = lambda k_, h: c0 + (E * math.cos(a) + N * math.sin(a)) * k_ * Q + UP * h * Q; J(f"coil{i}", tube([r_(16, 82), r_(56, 66), r_(80, 28), r_(74, -14), r_(48, -44), r_(34, -58)], [12 * Q, 20 * Q, 23 * Q, 20 * Q, 12 * Q, 1.2 * Q], seg=18, per=7), "head", (MAIN, GREYDK)[i % 2], "skin"); J(f"vein{i}", tube([r_(20, 90), r_(62, 78), r_(92, 34), r_(88, -8), r_(64, -36)], [2 * Q, 8 * Q, 11 * Q, 8 * Q, 0.9 * Q], seg=12, per=7), "head", CYAN)
+    for i, L in enumerate(([(176, 90, 0.020), (148, 82, 0.020), (142, 56, 0.020), (158, 30, 0.020)], [(178, 116, 0.030), (154, 112, 0.034), (144, 90, 0.034)])): J(f"lock{i}", T(L, [16, 14] + ([11, 0.9] if len(L) == 4 else [0.9]), 16), "head", MAIN); J(f"lockv{i}", T([(x - 2, y_ - 1, z + 0.016) for x, y_, z in L[:-1]] + [(L[-1][0], L[-1][1] + 6, L[-1][2] + 0.006)], [6, 6] + ([5, 0.9] if len(L) == 4 else [0.9]), 12), "head", CYAN)
+    J("beak", T([(232, 156, 0.090), (230, 172, 0.108), (236, 188, 0.106)], [15, 11, 1.0], 18), "head", BEAK, "shell")
+    # the two fins
+    for i, (L, R, d) in enumerate((([(272, 176), (312, 124), (362, 86), (436, 44)], [26, 38, 28, 1], 0.040), ([(214, 182), (174, 160), (132, 134), (92, 118)], [16, 24, 18, 1], -0.050))): flat(f"fin{i}", [(x, y_, d) for x, y_ in L], R, "body", GREYLT, 0.30, "skin", 18); flat(f"finr{i}", [(x + (-6 if i == 0 else 4), y_ - (13 if i == 0 else 9), d + 0.004) for x, y_ in L], [r * 0.62 for r in R[:-1]] + [1], "body", MAGENTA if i else "#C04080", 0.40, "skin", 16)
+    # the arms: long cables to a white blade and a hook of light
+    J("armL", T([(214, 194, 0.050), (230, 250, 0.076), (240, 316, 0.084), (214, 366, 0.086), (170, 354, 0.086), (154, 296, 0.086), (156, 236, 0.086), (134, 194, 0.086), (100, 200, 0.086)], [12, 10, 10, 10, 10, 9.5, 9, 8.5, 8], 16), "armL", MAIN); J("armR", T([(296, 180, -0.010), (292, 240, 0.010), (302, 306, 0.020), (344, 354, 0.024), (396, 350, 0.024), (420, 306, 0.024), (394, 236, 0.024), (380, 160, 0.024), (402, 106, 0.024), (450, 102, 0.024)], [14, 12, 11, 10.5, 10, 10, 9.5, 9, 8.5, 8], 16), "armR", MAIN)
+    J("plateL", hull([np.array(at(*p)) for p in ((112, 194, 0.086), (100, 204, 0.098), (80, 206, 0.086), (72, 234, 0.090), (128, 232, 0.086), (152, 192, 0.086), (108, 212, 0.074))], merge=2), "armL", WHITE, "shell"); J("plateR", hull([np.array(at(*p)) for p in ((410, 110, 0.024), (436, 100, 0.036), (486, 112, 0.024), (498, 166, 0.024), (462, 136, 0.030), (420, 176, 0.024), (436, 120, 0.012))], merge=2), "armR", WHITE, "shell")
+    def hook(n, L, R, bone, c0_, c1_):
+        P = [at(*p) for p in L]; S_ = np.array(C.spline(P, per=9)); V, F = tube(P, [r * Q for r in R], seg=18, per=9); V = np.array(V); j = np.argmin(((V[:, None] - S_[None]) ** 2).sum(2), 1) / len(S_); m = smoothstep(0.55, 1.0, j)[:, None]; b.add(n, outward((V, F)), None, bone, tint=srgb(c0_) * (1 - m) + srgb(c1_) * m, fuse=False, surface="skin")
+    hook("hookL", [(60, 296, 0.086), (84, 336, 0.090), (98, 326, 0.092), (90, 276, 0.092), (66, 226, 0.092), (42, 184, 0.092), (24, 178, 0.092), (22, 206, 0.092), (36, 240, 0.092)], [1.5, 11, 15, 17, 17, 16, 14, 11, 8], "armL", GREEN, GREENLT); hook("hookR", [(520, 262, 0.024), (498, 316, 0.030), (438, 328, 0.034), (376, 296, 0.036), (352, 222, 0.036), (376, 146, 0.036), (440, 108, 0.036), (506, 116, 0.036), (532, 156, 0.036), (514, 184, 0.036)], [1.5, 13, 20, 24, 25, 24, 21, 19, 17, 11], "armR", MAGENTA, PINKLT)
+    b.build(voxel=0.0070, smooth=4, band=0.003, wband=0.032)
+    EYE = [(-1.0, 0.7), (-0.2, 0.55), (0.6, 0.2), (1.0, -0.4), (0.3, -0.75), (-0.5, -0.6), (-0.9, 0.0)]
+    def look(u_, v):
+        c = np.tile(srgb(YEL), (len(u_), 1)); c[np.hypot((u_ + 0.05) / 0.24, (v + 0.0) / 0.5) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(254, 150, 0.030), N * 0.94 + E * 0.30), (at(208, 150, 0.030), N * 0.90 - E * 0.40)], (0.0225, 0.0165), EYE, look, GREYLT, rimwide=1.22, cut=(0.12, 0.35), shut=1.0, lw=0.26); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    malamar_mega(src, out)
+    malamarmega(*args())
