@@ -1,150 +1,75 @@
-# Cinderace sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Cinderace (No. 815) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/cinderace.py -- <the export's Cinderace.glb> <out.glb>
-# Grown from scorbunny.py (its ears, stripes, tufts, feet, eyes and tail, built by its functions).
-#
-# From the references (they overrule the brief, which spoke of red-tipped ears and a black-and-red top): a tall white
-# rabbit, its head white with a tall red flame of a crest rising from the brow between two long white ears that curve
-# up and out, each with a yellow stripe up its front; a gold band across the brow coming to a point between the eyes;
-# great white tufts flaring from the cheeks; sharp red eyes ringed dark; a small open mouth. A white chest under a navy
-# collar with pointed flaps; long white arms with white hands; red-orange shorts on full thighs, a yellow mark like a
-# spark on each, yellow tufts of fur at the knees; long navy shins; red-orange feet with yellow pads under them; a white
-# tuft of fur at the hips behind and a small white tail.
-# The export's joints: body (0, 0, 0.5), head (0, 0, 0.66), arms (+-0.06, 0, 0.62), legs (+-0.055, 0, 0.42), tail
-# (0, 0.05, 0.44). About 0.95 tall.
+# From its two pictures: a striker at the top of a kick. One long thin leg under it and the other thrown up sole first,
+# red shorts with gold cuffs, navy socks with gold studs; arms crossed for balance, a small fierce head with a gold brow
+# under two great white ears and a flame of a forelock. The pictures face right and are mirrored (M). On lugia.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, outward, polygon, srgb, inside, unit, boxy, lumpy, args, sibling
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, hull, smoothstep, unit, outward, srgb, args, sibling
 
-sc = sibling("scorbunny_first")
-WHITE, RED, YELLOW, GOLD = sc.WHITE, "#E0452A", "#F6C93A", "#F2B92E"
-NAVY, PINK, INK = "#1E2A52", "#E8828E", sc.INK3
-IRIS, PUPIL, SCL = srgb("#E8341E"), srgb("#1A1014"), srgb("#F8F4EE")
-
-H = np.array([0.0, -0.014, 0.745])           # the head's centre, a third over the measure
-HR = np.array([0.1, 0.093, 0.097])
-DE = unit(0.5, -0.85, 0.08)
-EYE_HALF = (0.031, 0.021)
-# a sharp eye: the top a line sloping down toward the nose, the bottom round (u outward)
-EYE_SHAPE = ([(u, 0.55 + 0.35 * u) for u in np.linspace(1.0, -1.0, 9)]
-             + [(u, -0.8 * math.sqrt(max(0.0, 1 - u * u)) + 0.1 * u) for u in np.linspace(-0.95, 0.95, 13)])
-EAR_LEN, EAR_W, EAR_T = 0.24, 0.042, 0.015
+L_ = sibling("latias"); U, C, D, g, painted = L_.U, L_.C, L_.D, L_.g, L_.painted; squash = sibling("hydreigon").squash
+WHITE, SHADE, SHADEDK, RED, REDLT, REDDK, GOLD, GOLDDK, NAVY, NAVYLT, NAVYDK, MOUTH, INK = "#F0F0F2", "#C6C8D2", "#9EA2B0", "#CC4428", "#E66C48", "#8E2A1C", "#F2C840", "#C0922A", "#26406E", "#40609A", "#182A4C", "#D8685C", "#1A1C24"
+B = U.Board(280, 552, 0.0014, 0.0); Q = B.q; at = lambda X, Y, d=0.0: B.at(560 - X, Y, d); E, N, UP = B.E, B.N, np.array([0, 0, 1.0])
 
 
-def cinderace(src, path):
-    k = Kit(src, coat="fur")
+def lock(k, name, L, R, d, bone, colour=WHITE, shade=SHADE, flat=0.6, surface="fur"):
+    sibling("hydreigon").B = B; P = [at(x, y, e) for (x, y), e in zip(L, d if hasattr(d, "__len__") else [d] * len(L))]; V, F = outward(squash(tube(P, [r * Q for r in R], seg=20, per=8), P, flat)); S = np.array(C.spline(P, per=16)); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = V - S[i]; o = o / np.maximum(1e-9, np.linalg.norm(o, axis=1))[:, None]; c = srgb(colour) + (srgb(shade) - srgb(colour)) * smoothstep(0.2, -0.9, o @ unit(*(N * 0.5 + UP * 0.8)))[:, None]; k.bird.add(name, (V, F), None, bone, tint=c, fuse=False, surface=surface)
 
-    # --- the head: white, a muzzle a little forward ---------------------------------------------------------------------
-    k.add("head", ell(H, HR, deform=boxy(2.2)), WHITE, "head")
-    k.add("snout", ell(H + (0, -0.07, -0.032), (0.048, 0.039, 0.039)), WHITE, "head")
-    k.add("cheek", ell(H + (0.053, -0.039, -0.039), (0.046, 0.044, 0.041)), WHITE, "head", mirror=True)
-    k.add("neck", tube([(0, 0.0, 0.62), (0, -0.006, 0.69)], [0.042, 0.04]), WHITE, "head")
 
-    # --- the gold band across the brow, coming to a point between the eyes ------------------------------------------
-    def tiara(P):
-        z = P[:, 2] - H[2]
-        x = np.abs(P[:, 0])
-        front = inside(P[:, 1] - (H[1] - 0.035), 0.002) * inside(x - 0.086, 0.002)
-        bandlo = 0.036 + 0.12 * x
-        point = 0.042 - 0.05 * np.clip(1 - x / 0.02, 0, 1)
-        lo = np.minimum(bandlo, point)
-        return front * inside(lo - z, 0.0018) * inside(z - (0.06 + 0.12 * x), 0.0018)
-    k.paint(tiara, GOLD, on=["head", "snout"])
-
-    # --- the crest: a tall red flame rising from the brow, a yellow streak in it ------------------------------------------
-    def flame(V):
-        V = V.copy()
-        t = (V[:, 2] + 1) / 2
-        w = np.where(t < 0.35, 0.45 + 0.55 * np.sin(0.5 * math.pi * t / 0.35),
-                     np.cos(0.5 * math.pi * (t - 0.35) / 0.65) ** 0.9)
-        V[:, 0] *= w; V[:, 1] *= 0.5 + 0.5 * w
-        return V
-    base = H + np.array([0, -0.07, 0.05])
-    d = unit(0, 0.2, 1)
-    k.add("crest", outward(ell(base + d * 0.11, (0.042, 0.02, 0.11), rot=(-11.3, 0, 0), deform=flame)), RED,
-          "head", fuse=False)
-    k.add("crestlight", outward(ell(base + d * 0.1 + (-0.016, -0.0, 0.0), (0.009, 0.022, 0.06),
-                                             rot=(-11.3, -12, 0), deform=flame)), YELLOW, "head", fuse=False)
-
-    # --- the ears: long, white, curving up and out, a yellow stripe up each front -------------------------------------
-    eb, em = sc.ear(k, H + (0.052, 0.012, 0.074), EAR_LEN, EAR_W, EAR_T, (-6, 26, 8), "head", WHITE, widest=0.45,
-                    root=0.55, tipr=0.15)
-    sc.ear_stripe(k, eb, em, EAR_LEN, EAR_W, EAR_T, 0.12, 0.62, 0.32, YELLOW)
-
-    # --- great white tufts flaring from the cheeks --------------------------------------------------------------------
-    sc.tuft(k, "cheektuft", H + (0.09, -0.01, -0.034), [(1, 0.15, 0.35), (1, 0.2, -0.05), (1, 0.1, -0.45)],
-            [0.07, 0.06, 0.045], 0.022, WHITE, "head", thick=0.016)
-
-    # --- a white chest, a narrow waist, a navy collar with pointed flaps --------------------------------------------------
-    k.add("chest", ell((0, -0.004, 0.565), (0.07, 0.058, 0.075)), WHITE, "body")
-    k.add("waist", ell((0, 0.004, 0.5), (0.056, 0.05, 0.05)), WHITE, "body")
-    k.add("collar", ell((0, 0.0, 0.628), (0.076, 0.066, 0.026)), NAVY, "body")
-    for i, (root, dd, L, w) in enumerate([((0.026, -0.058, 0.628), (0.35, -0.3, -0.88), 0.06, 0.022),
-                                           ((0.066, -0.03, 0.632), (0.9, -0.15, -0.35), 0.05, 0.02),
-                                           ((0.05, 0.045, 0.632), (0.5, 0.6, -0.4), 0.045, 0.02)]):
-        root = np.array(root, float); dd = unit(*dd)
-        a = np.cross(dd, (0, 0, 1.0)); a /= np.linalg.norm(a)
-        n = np.cross(a, dd)
-        k.add(f"flap{i}", hull([root + a * w, root - a * w, root + n * 0.011, root - n * 0.011,
-                                root + dd * L * 0.4 + a * w * 0.8, root + dd * L * 0.4 - a * w * 0.8, root + dd * L]),
-              NAVY, "body", fuse=False, mirror=True)
-
-    # --- long white arms bent forward, white hands before the belly ----------------------------------------------------
-    sh, el, wr = np.array([0.066, -0.002, 0.618]), np.array([0.104, -0.012, 0.532]), np.array([0.062, -0.078, 0.5])
-    k.add("arm", tube([sh, el, wr], [0.03, 0.026, 0.024]), WHITE, "arm{s}", mirror=True)
-    k.add("hand", ell(wr + (0.0, -0.022, -0.004), (0.028, 0.028, 0.03)), WHITE, "arm{s}", mirror=True)
-
-    # --- red-orange shorts on full thighs, a yellow spark on each; yellow tufts at the knees ---------------------------
-    k.add("hips", ell((0, 0.008, 0.45), (0.088, 0.07, 0.058)), RED, "body")
-    k.add("thigh", ell((0.062, -0.004, 0.37), (0.062, 0.066, 0.088)), RED, "leg{s}", mirror=True)
-    k.add("knee", ell((0.066, -0.01, 0.282), (0.05, 0.052, 0.03), deform=lumpy(7, 2, 0.22)), YELLOW, "leg{s}",
-          mirror=True)
-    # navy shins, long, a little thick; red-orange feet with yellow pads under them
-    k.add("shin", tube([(0.066, -0.008, 0.27), (0.068, 0.0, 0.16), (0.068, 0.004, 0.06)], [0.039, 0.034, 0.031]),
-          NAVY, "leg{s}", mirror=True)
-    sc.foot(k, (0.068, 0.002, 0.04), (0.042, 0.078, 0.036), RED, RED, pad=YELLOW)
-    k.paint(lambda P: inside(P[:, 2] - 0.065, 0.002) * inside(0.045 - P[:, 2], 0.002) * (np.abs(P[:, 0]) > 0.025)
-            * (P[:, 1] > -0.045), RED, on=["shin", "foot"])
-
-    # --- white fur at the hips behind, a small white tail ----------------------------------------------------------------
-    for i, (root, dd, L) in enumerate([((0.06, 0.045, 0.46), (0.75, 0.6, -0.3), 0.07),
-                                        ((0.03, 0.06, 0.45), (0.3, 0.9, -0.35), 0.06)]):
-        sc.tuft(k, f"hipfur{i}", root, [dd], [L], 0.024, WHITE, "body", thick=0.018)
-    sc.tail(k, (0, 0.074, 0.46), (0.03, 0.028, 0.03), WHITE, "tail")
-
-    # --- the face: a small open mouth, the sparks on the thighs --------------------------------------------------------
-    MO = polygon([(-1, 0.6), (1, 0.6), (0.7, -0.4), (0, -1), (-0.7, -0.4)])
-    CM, CT = srgb("#5A2238"), srgb(PINK)
-
-    def mouth(u, v):
-        c = np.tile(CM, (len(u), 1))
-        c[(u / 0.7) ** 2 + ((v + 0.8) / 0.6) ** 2 < 1] = CT
-        return c
-    k.decal(H + (0, -0.104, -0.058), unit(0, -1, -0.3), (0.016, 0.012), mouth, eps=0.002, outline=MO, rings=10, segs=48)
-    k.decal(sc.on_ell(H + (0, -0.07, -0.032), (0.048, 0.039, 0.039), (0, -1, 0.1)), unit(0, -1, 0.1),
-            (0.006, 0.0045), "#D06A78", eps=0.002, rings=6, segs=24)
-    SPARK = [(-1, -0.1), (-0.25, 0.5), (0.15, 0.12), (1, 0.45), (0.3, -0.5), (-0.1, -0.12)]
-    for side in (1, -1):
-        k.decal((0.074 * side, -0.066, 0.39), unit(0.35 * side, -1, 0.05), (0.034, 0.02), YELLOW, eps=0.002,
-                outline=polygon([(u * side, v) for u, v in SPARK]), rings=10, segs=48)
-
-    k.build(voxel=0.0075, band=0.006, wband=0.045)
-
-    E = sc.on_ell(H, HR, DE)
-    lid = srgb(WHITE)
-    NV = srgb(NAVY)
-
+def cinderace(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=WHITE: b.add(n, s, c, bone)
+    # the trunk: white above, a navy belt, the red shorts
+    A("chest", tube([at(286, 262, 0.0), at(280, 292, 0.0), at(278, 322, 0.0)], [18 * Q, 30 * Q, 26 * Q], seg=28, per=8)); A("belt", tube([at(278, 322, 0.0), at(279, 338, 0.0)], [26 * Q, 30 * Q], seg=26), c=NAVY); A("shorts", tube([at(279, 342, 0.0), at(282, 366, 0.0)], [33 * Q, 38 * Q], seg=30), c=RED)
+    # the leg that bears it
+    A("thighL", tube([at(287, 376, -0.012), at(290, 404, -0.014), at(288, 430, -0.014)], [30 * Q, 23 * Q, 19 * Q], seg=24, per=8), "legL", RED); A("sockL", tube([at(287, 436, -0.014), at(278, 472, -0.013), at(268, 500, -0.01), at(266, 524, -0.008)], [15 * Q, 12.5 * Q, 14 * Q, 13.5 * Q], seg=20, per=8), "legL", NAVY); A("footL", tube([at(266, 528, -0.006), at(276, 538, 0.012)], [16 * Q, 14.5 * Q], seg=20), "legL", RED)
+    for i, (x, y, d) in enumerate(((274, 543, 0.026), (286, 543, 0.02), (294, 540, 0.006))):
+        A(f"toeL{i}", ell(at(x, y, d), (9 * Q, 9 * Q, 8.5 * Q)), "legL", RED)
+    for i in range(9):
+        a = 2 * math.pi * i / 9; ca, sa = math.cos(a), math.sin(a); lock(k, f"cuffL{i}", [(287 + 15 * ca, 428, ), (286 + 22 * ca, 438), (286 + 25 * ca, 452 + 4 * (i % 2))], [11, 10, 1], [-0.014 + 15 * Q * sa, -0.014 + 21 * Q * sa, -0.014 + 24 * Q * sa], "legL", GOLD, GOLDDK, 1.0)
+    # the leg that kicks: out from the hip, back on itself, the sole to the sky
+    A("thighR", tube([at(294, 362, 0.035), at(312, 370, 0.058), at(328, 374, 0.066)], [34 * Q, 28 * Q, 23 * Q], seg=26, per=8), "legR", RED); A("sockR", tube([at(330, 376, 0.068), at(360, 382, 0.076), at(388, 388, 0.082), at(396, 366, 0.092), at(384, 334, 0.104)], [15 * Q, 15 * Q, 18 * Q, 25 * Q, 28 * Q], seg=26, per=8), "legR", NAVY); A("footR", tube([at(374, 306, 0.112), at(367, 288, 0.115), at(362, 276, 0.116)], [31 * Q, 34 * Q, 27 * Q], seg=28, per=8), "legR", RED)
+    for i, (x, y) in enumerate(((346, 276), (360, 268), (376, 272))):
+        A(f"toeR{i}", ell(at(x, y, 0.122), (14 * Q, 15 * Q, 14 * Q)), "legR", RED)
+    ax = unit(*(np.array(at(340, 377, 0.07)) - np.array(at(316, 371, 0.06)))); u = unit(*np.cross(ax, UP)); w = np.cross(ax, u)
+    for i in range(10):
+        a = 2 * math.pi * i / 10; v = u * math.cos(a) + w * math.sin(a); p = np.array(at(324, 373, 0.065)); L = [p + v * 17 * Q - ax * 5 * Q, p + v * 25 * Q + ax * 5 * Q, p + v * (29 + 3 * (i % 2)) * Q + ax * 21 * Q]; V, F = outward(tube(L, [12 * Q, 12 * Q, 1 * Q], seg=16, per=6)); b.add(f"cuffR{i}", (V, F), GOLD if i % 2 else "#E4B638", "legR", fuse=False, surface="fur")
+    for i, (x, y, rx, rz) in enumerate(((372, 344, 7, 8), (392, 338, 7, 8), (391, 374, 9, 13))):
+        k.add(f"stud{i}", ell(at(x, y, (0.142, 0.138, 0.112)[i]), (rx * Q, 5 * Q, rz * Q), rot=(0, 0, 31), sub=4), GOLD, "legR", fuse=False, surface="plastic")
+    # the arms: the near one across the breast, the far one thrown back
+    A("armR", tube([at(302, 284, 0.03), at(306, 310, 0.055), at(286, 318, 0.072), at(256, 296, 0.08), at(240, 284, 0.08)], [16 * Q, 15.5 * Q, 14 * Q, 12.5 * Q, 15 * Q], seg=20, per=8), "armR"); A("armL", tube([at(264, 282, -0.025), at(236, 262, -0.035), at(200, 244, -0.04), at(166, 236, -0.042)], [15 * Q, 13 * Q, 11.5 * Q, 14 * Q], seg=20, per=8), "armL")
+    for i, (x, y, d, bn) in enumerate(((232, 278, 0.086, "armR"), (230, 288, 0.09, "armR"), (236, 294, 0.092, "armR"), (156, 232, -0.036, "armL"), (156, 240, -0.032, "armL"))):
+        A(f"finger{i}", ell(at(x, y, d), (7 * Q, 7 * Q, 6 * Q)), bn)
+    # the head: small, wide at the cheeks, the brow and the forelock
+    A("skull", ell(at(284, 220, 0.012), (44 * Q, 38 * Q, 38 * Q), sub=5), "head"); A("muzzle", ell(at(300, 238, 0.036), (21 * Q, 19 * Q, 15 * Q), sub=4), "head")
+    ER = (("earA", [(246, 206), (212, 172), (192, 122), (187, 74)], [18, 30, 24, 1], 0.004), ("earB", [(302, 194), (322, 150), (308, 104), (256, 64)], [17, 27, 24, 1], -0.018))
+    for i, (n, L, R, d) in enumerate(ER):
+        lock(k, n, L, R, d, "head", WHITE, SHADE, 0.45); I = L[:3]; lock(k, n + "in", [(L[0][0] + (6 if i == 0 else 8), L[0][1] - 8), ((L[0][0] + L[1][0] * 2) / 3 + (6 if i == 0 else 0), (L[0][1] + L[1][1] * 2) / 3), (L[1][0] + (0 if i == 0 else 2), L[1][1] - 14)], [4, 9, 1], d + 0.0145 * 1.0, "head", GOLD, GOLDDK, 0.6, "skin")
+    lock(k, "flame", [(288, 214), (288, 184), (262, 154), (242, 118)], [13, 23, 17, 1], [0.05, 0.05, 0.036, 0.03], "head", RED, REDDK, 0.75)
+    for i, (L, R, d) in enumerate((([(252, 216), (228, 210), (204, 208)], [15, 12, 1], 0.03), ([(254, 230), (232, 230), (212, 236)], [15, 12, 1], 0.036), ([(258, 242), (240, 250), (224, 262)], [13, 10, 1], 0.036), ([(314, 212), (330, 206), (342, 196)], [13, 10, 1], -0.004), ([(316, 226), (334, 224), (348, 222)], [13, 10, 1], -0.002), ([(314, 238), (330, 242), (342, 246)], [12, 9, 1], 0.0), ([(250, 206), (232, 196), (216, 188)], [13, 10, 1], 0.014))):
+        lock(k, f"cheek{i}", L, R, d, "head")
+    f = unit(*(N * 0.9 - E * 0.42)); V = lambda P: hull([np.array(at(*p)) for p in P], merge=5); k.add("brow", V([(294, 226, 0.078), (292, 214, 0.076), (264, 205, 0.056), (256, 196, 0.05), (290, 208, 0.072), (319, 197, 0.04), (322, 204, 0.04), (294, 223, 0.082)]), GOLD, "head", fuse=False, surface="shell"); k.add("gem", hull([np.array(at(*p)) for p in ((291, 214, 0.076), (285, 198, 0.073), (290, 180, 0.072), (296, 198, 0.071), (291, 198, 0.081))], merge=4), GOLD, "head", fuse=False, surface="shell")
+    # the collar, the tail
+    for i, (L, R, d) in enumerate((([(290, 262), (276, 270), (262, 276)], [12, 11, 1], 0.03), ([(296, 262), (300, 276), (300, 290)], [12, 11, 1], 0.036), ([(300, 260), (316, 268), (328, 280)], [11, 10, 1], 0.016), ([(282, 262), (262, 262), (246, 268)], [11, 9, 1], -0.01), ([(298, 260), (316, 260), (330, 264)], [10, 8, 1], -0.018))):
+        lock(k, f"collar{i}", L, R, d, "body", NAVY, NAVYDK, 0.6, "cloth")
+    for i, (L, R) in enumerate((([(256, 330), (240, 316), (228, 300)], [13, 12, 1]), ([(256, 336), (236, 330), (220, 322)], [13, 12, 1]), ([(258, 342), (240, 344), (226, 346)], [11, 9, 1]))):
+        lock(k, f"tail{i}", L, R, -0.022 + 0.004 * i, "tail")
+    X = lambda P: np.stack([560 - B.back(P)[0][:, 0], B.back(P)[0][:, 1]], 1); b.paint(lambda P: 0.65 * smoothstep(0.0, -0.06, P @ N), SHADEDK, on=["chest", "arm", "skull"]); b.paint(lambda P: 0.55 * smoothstep(0.0, -0.06, P @ N), REDDK, on=["shorts", "thigh"]); b.paint(lambda P: 0.55 * np.exp(-((X(P)[:, 0] - 278) / 16) ** 2 - ((X(P)[:, 1] - 354) / 9) ** 2) * (P @ N > 0), REDLT, on=["shorts", "thighR"]); b.paint(lambda P: 0.5 * np.exp(-((X(P)[:, 0] - 372) / 10) ** 2) * (X(P)[:, 1] < 366), NAVYLT, on=["sockR"])
+    b.paint(lambda P: smoothstep(8.5, 7, np.abs(X(P)[:, 1] - 331)), NAVY, on=["chest", "belt", "shorts"])
+    b.paint(lambda P: smoothstep(1.1, 0.9, np.hypot((X(P)[:, 0] - 268) / 16, (X(P)[:, 1] - 358 + 0.1 * (X(P)[:, 0] - 268)) / 5.5)) * (P @ N > 0), GOLD, on=["shorts", "thighR"])
+    b.paint(lambda P: smoothstep(1.1, 0.9, np.hypot((X(P)[:, 0] - 303) / 9, (X(P)[:, 1] - 249) / 6)) * (P @ N > 0.02), MOUTH, on=["muzzle", "skull"]); k.add("nose", ell(at(306, 236, 0.056), (4 * Q, 4 * Q, 3 * Q), sub=3), "#8A6A70", "head", fuse=False)
+    ob = b.build(voxel=0.0054, smooth=4, band=0.004, wband=0.03)
+    for t in ("armR", "armL", "legR", "legL"):
+        C.share(ob, t, "body", 0.85)
+    VV, FF, _ = k.surfaces[k.name]; tree = BVHTree.FromPolygons(VV.tolist(), FF); where = []
+    for p, d in ((at(271, 230, 0.012), N * 0.98 + E * 0.05 + UP * 0.02), (at(307, 227, 0.02), N * 0.55 - E * 0.8 + UP * 0.05)):
+        d = unit(*d); where.append((np.array(tree.ray_cast(Vector(np.array(p) + d * 0.3), Vector(-d))[0]), d))
+    EYE = [(-1.0, -0.35), (-0.6, 0.15), (0.2, 0.6), (1.0, 0.95), (0.95, 0.0), (0.5, -0.75), (-0.4, -0.85)]
     def look(u, v):
-        c = np.tile(SCL, (len(u), 1))
-        c[(u + 0.1) ** 2 + (v + 0.1) ** 2 < 0.62 ** 2] = IRIS
-        c[((u + 0.1) / 0.24) ** 2 + ((v + 0.1) / 0.36) ** 2 < 1] = PUPIL
-        c[(u + 0.3) ** 2 + (v - 0.12) ** 2 < 0.13 ** 2] = sc.GLINT
-        top = 0.55 + 0.35 * u
-        c[v > top - 0.22] = NV                                   # the dark lid along the top
-        c[(u > 0.55) & (v > -0.2)] = NV                          # the dark ring at the outer corner
-        return c
-    k.eye_states(lambda state: sc.lay_eyes(k, state, E, DE, EYE_HALF, look, lid, INK, outline=EYE_SHAPE))
-    k.export(path)
+        c = np.tile(srgb("#F6F4F2"), (len(u), 1)); q = np.hypot((u - 0.0) / 0.5, (v + 0.06) / 0.78); c[q < 1] = srgb("#D8482C"); c[q < 0.44] = srgb(INK); c[np.hypot((u + 0.14) / 0.1, (v - 0.26) / 0.14) < 1] = 1.0; return c
+    D.eyes5(b, k.name, where, (0.0255, 0.0245), EYE, look, WHITE, NAVYDK, rim=NAVYDK, rimwide=1.14, cut=(0.12, 0.5), shut=1.0, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
