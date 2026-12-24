@@ -69,7 +69,7 @@ public sealed partial class BattleCore
     private bool EchoesLand()
     {
         if (echoes.Count == 0) return true;
-        foreach (var echo in echoes.Where(e => Turn > e.Turn).ToList())
+        foreach (var echo in echoes.Where(e => Turn > e.Turn && Due(Timed.Echo, e.Target)).ToList())
         {
             echoes.Remove(echo);
             var user = At(echo.User);

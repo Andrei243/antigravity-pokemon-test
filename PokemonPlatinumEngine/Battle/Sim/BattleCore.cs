@@ -290,7 +290,7 @@ public sealed partial class BattleCore : IBattleContext
 
     public BattleResult Result { get; private set; } = BattleResult.None;
 
-    /// <summary>Turns played to their end.</summary>
+    /// <summary>Turns played to their end; in a battle on the clock (plan 49 · LB1) the tick it stands at, which every rule reads through its own seconds (<see cref="FieldState.TurnsSince"/>).</summary>
     public int Turn { get; private set; }
 
     /// <summary>What the core waits for; null once the battle is over.</summary>
@@ -538,7 +538,7 @@ public sealed partial class BattleCore : IBattleContext
     /// <summary>Plays the opening, up to the first choice.</summary>
     public void Start()
     {
-        if (course != null) throw new InvalidOperationException("The battle has already started");
+        if (course != null || IsLive) throw new InvalidOperationException("The battle has already started");
         course = Course().GetEnumerator();
         Step();
     }
@@ -606,9 +606,9 @@ public sealed partial class BattleCore : IBattleContext
     /// <summary>
     /// The battle so far, small enough to keep or send: where its random numbers began and every answer it was
     /// given from outside. Null when its numbers aren't a <see cref="BattleRandom"/>'s: nothing else comes out
-    /// the same everywhere.
+    /// the same everywhere. Null for a battle on the clock too, whose record is its ticks' (<see cref="Live.LiveRecord"/>).
     /// </summary>
-    public BattleRecord? Record => startedFrom is uint seed ? new BattleRecord(seed, answers.ToList(), Inverse, OffersSwitch, Difficulty, RunLevelCap ?? 0, Format, CrossedExp, LaterMechanicsBarred, FriendPartner, InTheAir, Reclaimer, Styles,
+    public BattleRecord? Record => !IsLive && startedFrom is uint seed ? new BattleRecord(seed, answers.ToList(), Inverse, OffersSwitch, Difficulty, RunLevelCap ?? 0, Format, CrossedExp, LaterMechanicsBarred, FriendPartner, InTheAir, Reclaimer, Styles,
         learned.Count > 0 ? learned.ToList() : null) : null;
 
     // The moves taken in place of others while the battle was fought (LearnedMove), in the order they were taken
@@ -1259,7 +1259,7 @@ public sealed partial class BattleCore : IBattleContext
         if (hold == "DittoSpeedUp" && p.Species.Name == "Ditto") speed *= 2;
         if (ability == "Quick Feet" && p.Status != StatusCondition.None) speed = speed * 15 / 10;
         else if (p.Status == StatusCondition.Paralyze) speed /= Rules.ParalysisSpeedDivisor;
-        if (ability == "Slow Start" && Turn - b.Volatile.SlowStartTurn < 5) speed /= 2;
+        if (ability == "Slow Start" && Field.TurnsSince(b.Volatile.SlowStartTurn, Timed.SlowStart) < 5) speed /= 2;
         if (ability == "Unburden" && b.Volatile.CanUnburden && p.HeldItem == null) speed *= 2;
         if (Field.Side(b.Side).Tailwind) speed *= 2;
         // A swamp round its side quarters it (plan 06 · R25's leftovers; Showdown's grasspledge onModifySpe)
@@ -1286,7 +1286,7 @@ public sealed partial class BattleCore : IBattleContext
         // The catching lesson's ball and Pal Park's can't fail (BATTLE_TYPE_ALWAYS_CATCH); under the modern rules a throw
         // may be a critical capture, one shake check where a plain one is four (plan 40 · GE5)
         var thrown = Kind is BattleKind.CatchingLesson or BattleKind.PalPark ? new CatchCalculator.CatchResult { IsCaught = true, Shakes = 4 }
-            : CatchCalculator.Throw(foe, ball, rng, Turn, Conditions, SafariCatchStage, Rules, PlayerSlots.FirstOrDefault(b => b.IsActive)?.Pokemon,
+            : CatchCalculator.Throw(foe, ball, rng, Field.TurnsSince(0, Timed.BallTurn), Conditions, SafariCatchStage, Rules, PlayerSlots.FirstOrDefault(b => b.IsActive)?.Pokemon,
                 EmeraldSafari ? EmeraldSafariRate : null, heldDay: TaleHoldsTheDay);
         int shakes = thrown.Shakes;
         if (ball.Name == "Safari Ball" || ball.Name == Conditions.OnlyBall) SpecialBalls = Math.Max(0, SpecialBalls - 1);

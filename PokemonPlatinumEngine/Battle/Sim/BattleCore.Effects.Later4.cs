@@ -45,7 +45,7 @@ public sealed partial class BattleCore
         ["BoltBeak"] = new()
         {
             // Twice as strong against a target still to move this turn, or one that has just come in (basePowerCallback)
-            Power = (b, use, t) => !t.Turn.Acted || (t.Volatile.EnteredOnTurn == b.Turn && t.Volatile.FirstTurn > b.Turn) ? 20 : 10
+            Power = (b, use, t) => !t.Turn.Acted || (t.Volatile.EnteredOnTurn == b.Turn && t.Volatile.FirstTurn > b.Turn) || (b.IsLive && b.Field.CameInThisTurn(t)) ? 20 : 10
         },
         ["CourtChange"] = new() { Does = (b, use) => b.CourtChange(use) },
         ["ClangorousSoul"] = new() { Does = (b, use) => b.ClangorousSoul(use) },

@@ -17,6 +17,15 @@ namespace PokemonPlatinumTests.Probes.Battle.Sim
     }
 }
 
+namespace PokemonPlatinumTests.Probes.Battle.Live
+{
+    // A battle on the clock that reads another clock than its ticks (plan 49 · LB1)
+    internal static class Hurries
+    {
+        public static long Now() => System.Environment.TickCount64;
+    }
+}
+
 namespace PokemonPlatinumTests.Probes.Battle
 {
     internal static class Reads

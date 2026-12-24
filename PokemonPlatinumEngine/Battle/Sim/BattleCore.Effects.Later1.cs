@@ -66,9 +66,9 @@ public sealed partial class BattleCore
         ["Venoshock"] = new() { Power = (b, use, t) => t.Pokemon!.Status is StatusCondition.Poison or StatusCondition.Toxic ? 20 : 10 },
         ["Hex"] = new() { Power = (b, use, t) => t.Pokemon!.Status is not (StatusCondition.None or StatusCondition.Faint) ? 20 : 10 },
         ["Acrobatics"] = new() { Power = (b, use, t) => use.User.Pokemon!.HeldItem == null ? 20 : 10 },
-        ["Retaliate"] = new() { Power = (b, use, t) => b.faintedOnTurn[use.User.Side] == b.Turn - 1 ? 20 : 10 },
-        ["FusionFlare"] = new() { Power = (b, use, t) => b.landedLast == (b.Turn, "Fusion Bolt") ? 20 : 10 },
-        ["FusionBolt"] = new() { Power = (b, use, t) => b.landedLast == (b.Turn, "Fusion Flare") ? 20 : 10 },
+        ["Retaliate"] = new() { Power = (b, use, t) => b.Field.JustBefore(b.faintedOnTurn[use.User.Side], Timed.Fallen) ? 20 : 10 },
+        ["FusionFlare"] = new() { Power = (b, use, t) => b.landedLast.Move == "Fusion Bolt" && b.Field.JustNow(b.landedLast.Turn, Timed.Fusion) ? 20 : 10 },
+        ["FusionBolt"] = new() { Power = (b, use, t) => b.landedLast.Move == "Fusion Flare" && b.Field.JustNow(b.landedLast.Turn, Timed.Fusion) ? 20 : 10 },
         ["StoredPower"] = new() { BasePower = (b, use, t) => use.Data.Power + 20 * use.User.Pokemon!.StatStages.Values.Where(s => s > 0).Sum() },
         ["HeavySlam"] = new() { BasePower = (b, use, t) => HeavySlamPower(WeightOf(use.User), WeightOf(t)) },
         ["ElectroBall"] = new()
@@ -86,7 +86,7 @@ public sealed partial class BattleCore
             // Its field condition lasts two turns: used again on the next turn, by anyone, it grows by one, to five times
             Start = (b, use) =>
             {
-                if (b.echoedOnTurn == b.Turn - 1) b.echoMultiplier = Math.Min(5, b.echoMultiplier + 1);
+                if (b.Field.JustBefore(b.echoedOnTurn, Timed.EchoedVoice)) b.echoMultiplier = Math.Min(5, b.echoMultiplier + 1);
                 else if (b.echoedOnTurn != b.Turn) b.echoMultiplier = 1;
                 b.echoedOnTurn = b.Turn;
                 return true;

@@ -40,7 +40,7 @@ public sealed partial class BattleCore
 
     private readonly (int Turn, SideGuard Guards)[] guards = { (-1, SideGuard.None), (-1, SideGuard.None) };
 
-    private SideGuard GuardsOf(BattleSide side) => guards[(int)side].Turn == Turn ? guards[(int)side].Guards : SideGuard.None;
+    private SideGuard GuardsOf(BattleSide side) => Field.JustNow(guards[(int)side].Turn, Timed.SideGuard) ? guards[(int)side].Guards : SideGuard.None;
 
     /// <summary>The moves Instruct can't make a Pokémon use again (Showdown's <c>failinstruct</c>, and what holds its user to it).</summary>
     private static readonly HashSet<string> NotInstructed = new()
@@ -112,7 +112,7 @@ public sealed partial class BattleCore
                     b.Fails();
                     return;
                 }
-                b.fairyLockUntil = b.Turn + 1;
+                b.fairyLockUntil = b.Field.Ahead(1, Timed.FairyLock);
                 b.Say(Text.Of("battle.noOneCanRunAway"));
             }
         },
@@ -171,7 +171,7 @@ public sealed partial class BattleCore
 
         // ---- Generation 7
         ["ShoreUp"] = new() { Does = (b, use) => b.ShoreUp(use) },
-        ["FirstImpression"] = new() { Start = (b, use) => b.Turn == use.User.Volatile.FirstTurn || b.Fails() },
+        ["FirstImpression"] = new() { Start = (b, use) => b.Field.JustNow(use.User.Volatile.FirstTurn, Timed.FirstMoments) || b.Fails() },
         ["SpiritShackle"] = new() { Hit = (b, use, hit) => b.Shackle(use, hit) },
         ["SparklingAria"] = new() { Hit = (b, use, hit) => b.SparklingAria(use, hit) },
         ["FloralHealing"] = new() { Does = (b, use) => b.OnEach(use, t => b.FloralHealing(t)) },
@@ -181,7 +181,7 @@ public sealed partial class BattleCore
             Does = (b, use) =>
             {
                 use.Line.With(Shown(use.User, use.User, use.Move, null));
-                use.User.Volatile.LaserFocusUntil = b.Turn + 1;
+                use.User.Volatile.LaserFocusUntil = b.Field.Ahead(1, Timed.LaserFocus);
                 b.Say(Text.Of("battle.concentratedIntensely", ("user", use.User.Name)));
             }
         },
@@ -192,7 +192,7 @@ public sealed partial class BattleCore
             Hit = (b, use, hit) =>
             {
                 var t = hit.Target;
-                if (hit.Touched && t.IsActive && t.Volatile.ThroatChopUntil < b.Turn) t.Volatile.ThroatChopUntil = b.Turn + 1;
+                if (hit.Touched && t.IsActive && t.Volatile.ThroatChopUntil < b.Turn) t.Volatile.ThroatChopUntil = b.Field.Ahead(1, Timed.ThroatChop);
             }
         },
         ["PollenPuff"] = new() { Start = (b, use) => b.PollenPuff(use) },
@@ -241,7 +241,7 @@ public sealed partial class BattleCore
         ["StompingTantrum"] = new()
         {
             // Twice as strong when its user's move failed the turn before (moveLastTurnResult)
-            BasePower = (b, use, t) => b.failedOnTurn.TryGetValue(use.User.Pokemon!, out int turn) && turn == b.Turn - 1 ? use.Data.Power * 2 : use.Data.Power
+            BasePower = (b, use, t) => b.failedOnTurn.TryGetValue(use.User.Pokemon!, out int turn) && b.Field.JustBefore(turn, Timed.Failure) ? use.Data.Power * 2 : use.Data.Power
         },
         ["SpectralThief"] = new() { Reach = (b, use, t) => b.StealBoosts(use.User, t) },
         ["MindBlown"] = new()
@@ -353,7 +353,7 @@ public sealed partial class BattleCore
         var v = user.Volatile;
         use.Line.With(Shown(user, user, use.Move, null));
         bool othersToAct = waiting.Any(a => a.User.IsActive && a.User.Pokemon == a.Actor);
-        if (!othersToAct || (guard == SideGuard.MatBlock && Turn != v.FirstTurn))
+        if ((!othersToAct && !IsLive) || (guard == SideGuard.MatBlock && !Field.JustNow(v.FirstTurn, Timed.FirstMoments)))
         {
             Fails();
             return;
@@ -409,8 +409,8 @@ public sealed partial class BattleCore
     /// <summary>The rooms run down at the turn's end, with Trick Room (Showdown's residual order 27).</summary>
     private void RoomsRunDown()
     {
-        if (Field.WonderRoomTurns > 0 && --Field.WonderRoomTurns == 0) CloseRoom(FieldCondition.WonderRoom);
-        if (Field.MagicRoomTurns > 0 && --Field.MagicRoomTurns == 0) CloseRoom(FieldCondition.MagicRoom);
+        if (Due(Timed.WonderRoom) && Field.WonderRoomTurns > 0 && --Field.WonderRoomTurns == 0) CloseRoom(FieldCondition.WonderRoom);
+        if (Due(Timed.MagicRoom) && Field.MagicRoomTurns > 0 && --Field.MagicRoomTurns == 0) CloseRoom(FieldCondition.MagicRoom);
     }
 
     /// <summary>Ion Deluge (and Plasma Fists): every Normal move is Electric for the rest of the turn.</summary>
@@ -423,7 +423,7 @@ public sealed partial class BattleCore
     /// <summary>A move as Ion Deluge and Electrify leave it: Electric.</summary>
     private Move Electrified(Battler user, Move move)
     {
-        bool electric = user.Turn.Electrified || (ionDelugeTurn == Turn && move.Type == PokemonType.Normal);
+        bool electric = user.Turn.Electrified || (Field.JustNow(ionDelugeTurn, Timed.IonDeluge) && move.Type == PokemonType.Normal);
         return electric && move.Type != PokemonType.Electric ? new Move(move.Data.OfType(PokemonType.Electric), move.CurrentPP) : move;
     }
 

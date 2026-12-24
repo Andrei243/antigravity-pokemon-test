@@ -316,7 +316,7 @@ public sealed partial class BattleCore
         var user = use.User;
         use.Line.With(Shown(user, user, use.Move, null));
         bool othersToAct = waiting.Any(a => a.User.IsActive && a.User.Pokemon == a.Actor);
-        if (!othersToAct)
+        if (!othersToAct && !IsLive)
         {
             Fails();
             return;
@@ -765,7 +765,7 @@ public sealed partial class BattleCore
         // The ability it took on acts as if it had just come in (BtlCmd_Transform clears the announced flags),
         // Slow Start counts its five turns from the next, and Truant acts this turn
         v.Announced = EntryCheck.None;
-        v.SlowStartTurn = Turn + 1;
+        v.SlowStartTurn = IsLive ? Turn : Turn + 1;
         v.SlowStartEnded = false;
         v.TruantParity = Turn & 1;
         Say(Text.Of("battle.transformedInto", ("user", user.Name), ("target", t.Name))).With(Reshaping(user));
