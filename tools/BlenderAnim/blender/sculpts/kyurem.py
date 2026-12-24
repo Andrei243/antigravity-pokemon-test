@@ -1,199 +1,108 @@
-# Kyurem sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Kyurem (No. 646) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/kyurem.py -- <the export's Kyurem.glb> <out.glb>
-#
-# From the references: a grey dragon on four legs, hunched, its back high over the shoulders, grey hide in plates with
-# darker seams; a long neck reaching forward and down to a head sheathed in pale blue ice, the ice a helmet of facets
-# over the brow and the snout, its grey jaw under it with a row of white teeth, a yellow eye under the ice's brow, a
-# yellow crest along each side of the helmet rising back, shards of ice up off the crown; wings of jagged ice raised up
-# and back off the shoulders, each ending in two white cones with a yellow mark at their roots; ice over the shoulders
-# and along the spine; slim grey legs, the hind ones with heavy thighs, three white claws a foot; a short tail with
-# three shards of ice.
-# The export's joints: body (0, 0.02, 0.36), head (0, -0.2, 0.44), wings (+-0.07, -0.02, 0.44), tail (0, 0.25, 0.38),
-# legs (+-0.1, -0.16, 0.32), hinds (+-0.1, 0.18, 0.32).
+# From its two pictures: a hunched grey dragon half cased in ice. A long low neck thrust forward to a head of cut ice with a
+# yellow blade on its brow, a hollow eye and small teeth; two broken wings of ice, the near one great and flaring with two
+# clear cones at its edge; a collar of ice round the breast and a long shard before the shoulder; two legs that bear it, two
+# small arms, and a stump of a tail fanned in ice. Laid out in the picture's pixels on lugia.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, lathe, srgb, inside, unit, eye_look, polygon, boxy, args
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, hull, smoothstep, unit, outward, srgb, args, sibling
 
-GREY, DARK, ICE, ICE2 = "#7C818C", "#50545E", "#B4DCF0", "#93C4E0"
-YELLOW, CLAW, INKC, MOUTHC = "#F2D21C", "#ECEEF2", "#16171C", "#2A2C34"
+Z = sibling("zekrom"); L_, U, C, D, g, painted = Z.L_, Z.U, Z.C, Z.D, Z.g, Z.painted
+GREY, LIGHT, DARK, SEAM, CLAW = "#7C7E88", "#9A9CA6", "#56585F", "#3A3B42", "#E3E5EA"
+ICE, ICELT, ICEDK, YELLOW, CONE, INK, SOCKET = "#A9DDEA", "#D6F2F7", "#6FB4CC", "#F2D22E", "#EEF4F4", "#15161B", "#33383F"
+B = U.Board(270, 548, 0.00125, 0.0); Q = B.q; at = B.at
+Z.B, Z.Q, Z.at = B, Q, at                                                               # zekrom.py's seams on this board
 
-H = np.array([0.0, -0.405, 0.43])           # the head's middle
-HR = np.array([0.082, 0.097, 0.076])
-
-
-def on_ell(c, r, d):
-    d = unit(*d)
-    t = 1.0 / math.sqrt(((d / np.array(r)) ** 2).sum())
-    return np.array(c, float) + d * t
+FACE = [(14, 412, 0.09), (30, 386, 0.112), (30, 384, 0.066), (76, 338, 0.13), (76, 336, 0.045), (118, 330, 0.128), (120, 330, 0.05), (128, 372, 0.13), (128, 372, 0.05), (86, 398, 0.138), (86, 398, 0.045), (46, 404, 0.115), (46, 404, 0.066)]
 
 
-def spike(k, name, base, d, length, width, thick, bone, color=ICE, up=None, sink=0.02, mirror=False, surface="shell"):
-    """A solid pointed piece (a shard of ice, a claw): a kite in section, wide across up and thick along it."""
-    base, d = np.array(base, float), unit(*d)
-    if up is None:
-        up = np.cross(d, (0, 0, 1.0)) if abs(d[2]) < 0.9 else np.array([1.0, 0, 0])
-    up = np.array(up, float); up = up - d * (up @ d); up /= np.linalg.norm(up)
-    side = np.cross(d, up)
-    b = base - d * sink
-    pts = [b + up * width / 2, b - up * width / 2, b + side * thick / 2, b - side * thick / 2,
-           base + d * length * 0.45 + up * width * 0.32, base + d * length * 0.45 - up * width * 0.32,
-           base + d * length * 0.45 + side * thick * 0.32, base + d * length * 0.45 - side * thick * 0.32,
-           base + d * length]
-    k.add(name, hull(pts), color, bone, fuse=False, mirror=mirror, surface=surface)
+def ice(k, name, P, bone, merge=5.0, tone=1.0):
+    """A piece of cut ice, the hull of places (X, Y, depth), each face pale or deep by the light on it."""
+    V, F = hull([at(*p) for p in P], merge=merge); c = np.zeros((len(V), 3)); l = unit(-0.15, -0.55, 0.8)
+    for f in F:
+        n = unit(*np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]])); c[f] = D.ramp([n @ l], [(-0.7, ICEDK), (0.1, ICE), (0.85, ICELT)])[0] * tone
+    k.bird.add(name, (V, F), None, bone, tint=np.clip(c, 0, 1), fuse=False, surface="shell")
 
 
-def body(k):
-    k.add("torso", ell((0, 0.02, 0.385), (0.125, 0.2, 0.125)), GREY, "body")
-    k.add("shoulders", ell((0, -0.12, 0.44), (0.125, 0.11, 0.11)), GREY, "body")
-    k.add("hips", ell((0, 0.16, 0.4), (0.115, 0.1, 0.1)), GREY, "body")
-    k.add("neck", tube([(0, -0.16, 0.47), (0, -0.25, 0.47), (0, -0.33, 0.44)], [0.072, 0.06, 0.055]), GREY, "head")
-    # dark seams across the back between the plates
-    def seams(P):
-        m = np.zeros(len(P))
-        for y0 in (-0.08, 0.04, 0.14):
-            m = np.maximum(m, inside(np.abs(P[:, 1] - y0) - 0.005, 0.002) * (P[:, 2] > 0.42))
-        return m
-    k.paint(seams, DARK, on=["torso", "hips", "shoulders"])
-    # ice over the shoulders and along the spine
-    for s, sd in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        P = np.array([(0.08, -0.2, 0.5), (0.13, -0.14, 0.5), (0.14, -0.2, 0.42), (0.1, -0.24, 0.44),
-                      (0.11, -0.12, 0.42), (0.07, -0.15, 0.54), (0.15, -0.17, 0.47)]) * m
-        k.add(f"shoulderice{sd}", hull(P), ICE, "body", fuse=False, surface="shell")
-    for j, (y, z, L) in enumerate(((-0.02, 0.5, 0.1), (0.08, 0.49, 0.09), (0.17, 0.47, 0.08))):
-        spike(k, f"spine{j}", (0, y, z), (0, 0.55, 0.85), L, 0.06, 0.035, "body" if j < 2 else "tail", up=(0, 1, 0),
-              color=ICE if j % 2 == 0 else ICE2)
+def fan(k, name, O, ridge, d, bone, thick=20):
+    """A broad pane of ice from an outline, cut in facets that rise to a ridge point on both faces."""
+    O = [(x, y) for x, y in O]; n = len(O); e = d if callable(d) else (lambda x, y: d); t = thick * Q; V = [at(x, y, e(x, y) + t * 0.18) for x, y in O] + [at(x, y, e(x, y) - t * 0.18) for x, y in O] + [at(ridge[0], ridge[1], e(*ridge) + t * 0.5), at(ridge[0], ridge[1], e(*ridge) - t * 0.5)]
+    F = [[i, (i + 1) % n, 2 * n] for i in range(n)] + [[n + (i + 1) % n, n + i, 2 * n + 1] for i in range(n)] + [[(i + 1) % n, i, n + i, n + (i + 1) % n] for i in range(n)]; P, G, c = [], [], []; l = unit(-0.15, -0.55, 0.8); W = np.array(V); mid = W.mean(0)
+    W, F = outward((W, F))
+    for i, f in enumerate(F):
+        q = W[f]; m = unit(*np.cross(q[1] - q[0], q[2] - q[0])); G.append(list(range(len(P), len(P) + len(f)))); P += list(q); c += [D.ramp([m @ l + 0.12 * (i % 3 - 1)], [(-0.8, ICEDK), (0.1, ICE), (0.85, ICELT)])[0]] * len(f)
+    k.bird.add(name, (np.array(P), G), None, bone, tint=np.array(c), fuse=False, surface="shell")
 
 
-def claws(k, sd, c, bone, m):
-    for j, dx in enumerate((-0.025, 0.0, 0.025)):
-        spike(k, f"{bone}claw{j}", c + np.array((dx, -0.03, 0.0)) * m, np.array((dx * 1.2, -1, -0.5)) * m, 0.045,
-              0.03, 0.024, bone, color=CLAW, up=(0, 0, 1), sink=0.015)
-
-
-def legs(k):
-    for s, sd in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        # the forelegs: a broad shoulder, a slim leg, a small foot
-        bone = f"leg{sd}"
-        k.add(f"foreupper{sd}", ell(np.array((0.115, -0.15, 0.34)) * m, (0.072, 0.078, 0.1)), GREY, bone)
-        k.add(f"foreleg{sd}", tube(np.array([(0.125, -0.16, 0.3), (0.16, -0.2, 0.18), (0.14, -0.21, 0.05)]) * m,
-                                   [0.058, 0.047, 0.04]), GREY, bone)
-        k.add(f"forefoot{sd}", ell(np.array((0.14, -0.235, 0.025)) * m, (0.04, 0.055, 0.026)), GREY, bone)
-        claws(k, sd, np.array((0.14, -0.265, 0.022)) * m, bone, m)
-        # an ice cuff round the elbow
-        P = (np.array([(0.15, -0.2, 0.22), (0.17, -0.22, 0.18), (0.13, -0.25, 0.2), (0.16, -0.17, 0.2),
-                      (0.12, -0.23, 0.24), (0.165, -0.2, 0.25)]) + np.array((0.03, 0, 0))) * m
-        k.add(f"elbowice{sd}", hull(P), ICE2, bone, fuse=False, surface="shell")
-        # the hind legs: a heavy thigh fused into the hips, a lean shin to the hock, a foot
-        bone = f"hind{sd}"
-        k.add(f"thigh{sd}", ell(np.array((0.105, 0.17, 0.31)) * m, (0.075, 0.105, 0.115)), GREY, bone)
-        k.add(f"hindleg{sd}", tube(np.array([(0.12, 0.2, 0.25), (0.13, 0.24, 0.13), (0.13, 0.19, 0.045)]) * m,
-                                   [0.055, 0.042, 0.037]), GREY, bone)
-        k.add(f"hindfoot{sd}", ell(np.array((0.13, 0.155, 0.025)) * m, (0.042, 0.06, 0.026)), GREY, bone)
-        claws(k, sd, np.array((0.13, 0.12, 0.022)) * m, bone, m)
-
-
-def wings(k):
-    """Jagged plates of ice raised up and back off the shoulders, two white cones at their ends."""
-    for s, sd in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        bone = f"wing{sd}"
-        root = np.array((0.08, -0.05, 0.47))
-        tip = np.array((0.27, 0.12, 0.71))
-        # the main slab: broad at the root, thick, its faces turned up and out
-        P = [root + (0, -0.04, 0), root + (0.0, 0.08, 0.0), root + (0.03, 0.02, -0.03), root + (-0.01, 0.03, 0.04),
-             tip + (0.02, -0.05, 0.0), tip + (-0.03, 0.04, -0.02), tip + (0.0, 0.0, 0.04), tip + (0.04, 0.03, -0.03),
-             (root + tip) / 2 + (0.06, 0.04, -0.06), (root + tip) / 2 + (-0.04, -0.06, 0.05)]
-        k.add(f"wingice{sd}", hull(np.array(P) * m), ICE, bone, fuse=False, surface="shell")
-        # jagged shards off its trailing edge, down and back
-        for j, (t, d, L) in enumerate(((0.35, (0.3, 0.8, -0.3), 0.11), (0.65, (0.4, 0.8, -0.1), 0.12))):
-            b = root + (tip - root) * t + np.array((0.03, 0.03, -0.03))
-            spike(k, f"wingshard{sd}{j}", b * m, np.array(d) * m, L, 0.07, 0.035, bone, color=ICE2, sink=0.04)
-        # two white cones out of the end, a yellow mark at each root
-        for j, (off, d) in enumerate((((0.0, -0.02, 0.03), (0.75, -0.25, 0.55)), ((0.02, 0.04, -0.02), (0.8, 0.25, 0.25)))):
-            c = (tip + np.array(off)) * m
-            dd = unit(*(np.array(d) * m))
-            k.add(f"cone{sd}{j}", lathe(c, dd, [(0, -0.01), (0.03, -0.01), (0.026, 0.03), (0.0, 0.1)], seg=24),
-                  CLAW, bone, fuse=False, surface="shell")
-            k.add(f"conemark{sd}{j}", lathe(c - dd * 0.012, dd, [(0, -0.006), (0.036, -0.006), (0.036, 0.004),
-                                                                  (0, 0.004)], seg=24), YELLOW, bone, fuse=False,
-                  surface="shell")
-
-
-def tail(k):
-    T = [(0, 0.22, 0.4), (0, 0.31, 0.42), (0, 0.39, 0.4)]
-    k.add("tail", tube(T, [0.07, 0.05, 0.035]), GREY, "tail")
-    for j, (d, L) in enumerate((((0, 0.5, 0.85), 0.11), ((0.7, 0.6, 0.25), 0.09), ((-0.7, 0.6, 0.25), 0.09))):
-        spike(k, f"tailshard{j}", (0, 0.38, 0.41), d, L, 0.06, 0.035, "tail", color=ICE, sink=0.03)
-
-
-def head(k):
-    # the ice helmet is the head's top and snout; the grey jaw under it
-    k.add("skull", ell(H + (0, 0.01, 0.01), HR, deform=boxy(2.4)), ICE, "head", surface="shell")
-    k.add("snout", ell(H + (0, -0.075, -0.008), (0.064, 0.078, 0.054), deform=boxy(2.6)), ICE, "head", surface="shell")
-    k.add("jaw", ell(H + (0, -0.06, -0.055), (0.05, 0.08, 0.026), rot=(6, 0, 0)), GREY, "head")
-    k.add("mouth", ell(H + (0, -0.075, -0.04), (0.054, 0.085, 0.009), rot=(4, 0, 0)), MOUTHC, "head", carve=True)
-    for j, x in enumerate((0.05, -0.05)):
-        for i, y in enumerate((-0.07, -0.11)):
-            a = H + np.array((x * (1 - 0.3 * i), y, -0.038))
-            k.add(f"tooth{j}{i}", hull([a + (0.01, 0, 0), a - (0.01, 0, 0), a + (0, 0.01, 0), a - (0, 0.01, 0),
-                                        a + (0, 0, -0.02)]), CLAW, "head", fuse=False, surface="shell")
-    # a heavy brow of ice over each eye, and shards up and back off the crown
-    for s, sd in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        P = np.array([(0.04, -0.07, 0.055), (0.08, -0.03, 0.05), (0.07, -0.06, 0.03), (0.03, -0.1, 0.035),
-                      (0.05, 0.0, 0.07), (0.075, -0.02, 0.025)]) + H * np.array([0, 1, 1])
-        k.add(f"brow{sd}", hull(P * m), ICE2, "head", fuse=False, surface="shell")
-        # the yellow crest along the helmet's side, rising back
-        Y = np.array([(0.06, -0.07, 0.045), (0.078, -0.05, 0.035), (0.075, 0.07, 0.085), (0.058, 0.09, 0.1),
-                      (0.068, -0.03, 0.07), (0.05, -0.05, 0.065), (0.085, 0.03, 0.05)]) + H * np.array([0, 1, 1])
-        k.add(f"crest{sd}", hull(Y * m), YELLOW, "head", fuse=False, surface="shell")
-        spike(k, f"crown{sd}", (H + (0.035, 0.03, 0.05)) * m, np.array((0.35, 0.6, 0.75)) * m, 0.12, 0.06, 0.035, "head")
-        spike(k, f"cheek{sd}", (H + (0.065, 0.02, -0.01)) * m, np.array((0.7, 0.65, 0.1)) * m, 0.08, 0.05, 0.03, "head",
-              color=ICE2)
-    spike(k, "crownmid", H + (0, 0.04, 0.06), (0, 0.55, 0.85), 0.1, 0.06, 0.035, "head", up=(1, 0, 0))
-
-
-# --- the eyes: yellow, a black slit-round pupil, under the ice's brow ---------------------------------------------
-OUT = [(-1, -0.3), (-0.45, -0.75), (0.5, -0.7), (1.1, -0.1), (0.85, 0.3), (0.0, 0.35), (-0.7, 0.15)]
-EYE_OUT = polygon(OUT)
-CY, CK, CW, LID = srgb(YELLOW), srgb(INKC), srgb("#FFFFFF"), srgb(ICE)
-
-
-def eye_open(u, v):
-    c = np.tile(CY, (len(u), 1))
-    c[((u + 0.05) / 0.28) ** 2 + ((v + 0.15) / 0.42) ** 2 < 1] = CK
-    c[((u + 0.32) / 0.14) ** 2 + ((v - 0.02) / 0.14) ** 2 < 1] = CW
-    frac = np.array([math.hypot(a, b) / EYE_OUT(math.atan2(b, a)) for a, b in zip(u, v)])
-    c[frac > 0.84] = CK
-    return c
-
-
-DE = unit(0.75, -0.55, 0.2)
-
-
-def eyes(k, state):
-    E = on_ell(H + (0, 0.01, 0.01), HR * 1.0, DE) + np.array([-0.004, -0.012, -0.005])
-    look = eye_look(state, eye_open, LID, CK, line=0.2)
-    m = np.array([-1, 1, 1.0])
-    k.decal(E, DE, (0.037, 0.027), look, eps=0.005, rings=20, segs=56, outline=EYE_OUT)
-    k.decal(E * m, DE * m, (0.037, 0.027), lambda u, v: look(-u, v), eps=0.005, rings=20, segs=56,
-            outline=lambda th: EYE_OUT(math.pi - th))
+def cone(k, name, p, q, d, bone, r=11):
+    a, e = np.array(at(*p, d)), np.array(at(*q, d)); k.add(name, outward(tube([a, a + (e - a) * 0.5, e], [r * Q, r * 0.62 * Q, r * 0.06 * Q], seg=18, per=5)), CONE, bone, fuse=False, surface="shell"); k.add(name + "core", ell(a + (e - a) * 0.02, (r * 1.16 * Q,) * 3, sub=3), "#EBCB62", bone, fuse=False, surface="shell")
 
 
 def kyurem(src, out):
-    k = Kit(src, coat="shell")
-    body(k)
-    legs(k)
-    wings(k)
-    tail(k)
-    head(k)
-    k.build(voxel=0.0068, smooth=4, band=0.005)
-    k.eye_states(lambda state: eyes(k, state))
-    k.export(out)
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=GREY: b.add(n, s, c, bone)
+    A("trunk", tube([at(210, 322, 0.03), at(262, 324, 0.025), at(320, 334, 0.01), at(378, 352, -0.02), at(424, 338, -0.04)], [50 * Q, 80 * Q, 84 * Q, 74 * Q, 42 * Q], seg=38, per=8)); A("neck", tube([at(250, 306, 0.02), at(206, 300, 0.03), at(160, 322, 0.06), at(116, 356, 0.088)], [54 * Q, 43 * Q, 34 * Q, 22 * Q], seg=28, per=8))
+    # two legs that bear it, the near one forward of the far; two small arms
+    for t, L, R, d in (("hindR", [(392, 396), (408, 438), (392, 480), (398, 522)], [62, 38, 23, 25], 0.075), ("hindL", [(262, 396), (236, 430), (238, 466), (222, 502)], [50, 31, 19, 21], -0.03)):
+        A("leg" + t, tube([at(x, y, d) for x, y in L], [r * Q for r in R], seg=24, per=8), t); e = L[-1]
+        for i, (x, y, z) in enumerate((((-40, 14, 0.035), (-2, 20, 0.05), (32, 16, 0.02)) if t == "hindR" else ((-44, 6, 0.02), (-14, 14, 0.035), (22, 10, 0.02)))):
+            p, q = at(e[0] + x * 0.35, e[1] + y * 0.2, d + z * 0.5), at(e[0] + x, e[1] + y, d + z); A(f"toe{t}{i}", tube([at(*e, d), p, q], [18 * Q, 15 * Q, 11 * Q], seg=14, per=5), t); v = np.array(q) - np.array(p); k.add(f"claw{t}{i}", outward(tube([q, q + v * 0.55 + (0, 0, 0.004), q + v * 1.0 + (0, 0, -0.004)], [11.5 * Q, 8.5 * Q, 1 * Q], seg=14, per=5)), CLAW, t, fuse=False, surface="shell")
+    for t, L, d in (("legR", [(312, 352), (346, 388), (354, 420), (336, 452)], 0.135), ("legL", [(196, 356), (174, 380), (150, 402), (136, 424)], 0.05)):
+        A("arm" + t, tube([at(x, y, d) for x, y in L], [24 * Q, 15.5 * Q, 14.5 * Q, 14 * Q], seg=20, per=8), t); p = np.array(at(*L[-1], d)); v = unit(*(p - np.array(at(*L[-2], d))))
+        for i, a in enumerate((-0.45, 0.0, 0.45)):
+            w = np.cross(B.N, v); u = unit(*(v * math.cos(a) + w * math.sin(a))); k.add(f"nail{t}{i}", outward(tube([p, p + u * 0.03, p + u * 0.058], [9 * Q, 6.5 * Q, 0.8 * Q], seg=12, per=5)), CLAW, t, fuse=False, surface="shell")
+    V, F = hull([at(*p) for p in FACE], merge=5); shell = BVHTree.FromPolygons([tuple(v) for v in V], F); k.eyeat = []
+    for i, (x, y, s) in enumerate(((78, 376, 1), (66, 376, -1))):
+        d = unit(*(B.N * s - B.E * 0.25)); p, n, _, _ = shell.ray_cast(Vector(np.array(at(x, y, 0.09)) + d * 0.3), Vector(-d)); p, n = np.array(p), unit(*n)
+        u = unit(*np.cross((0, 0, 1.0), n)); w = np.cross(n, u); S = ell((0, 0, 0), (0.0275, 0.0195, 0.0105), sub=5); b.add(f"socket{i}", (p + S[0][:, :1] * u + S[0][:, 1:2] * w + S[0][:, 2:3] * n, S[1]), SOCKET, "body"); k.eyeat.append((p + n * 0.0105, n))
+    X = lambda P: B.back(P)[0]; b.paint(lambda P: 0.6 * smoothstep(0.02, -0.12, P @ B.N) + 0.4 * smoothstep(420, 520, X(P)[:, 1]), DARK, on=["trunk", "neck", "leg", "toe", "arm"]); b.paint(lambda P: 0.6 * np.exp(-((X(P)[:, 1] - 288) / 20) ** 2) * (X(P)[:, 0] < 340), LIGHT, on=["trunk", "neck"])
+    tree = b.skin(0.0068, 4); Z.seams(k, tree, [[(222, 280), (236, 312), (226, 350)], [(290, 272), (306, 330), (296, 388)], [(352, 292), (358, 340), (346, 400)], [(166, 292), (178, 320), (168, 352)]], 0, "body"); Z.seams(k, tree, [[(372, 336), (398, 372), (420, 420)], [(420, 372), (424, 410), (408, 450)]], 0, "hindR")
+    # the head of cut ice: the crown swept back, the long upper jaw, the under jaw, the yellow blade, teeth
+    ice(k, "face", FACE, "body")
+    ice(k, "jaw", [(26, 420, 0.095), (34, 414, 0.11), (34, 414, 0.075), (92, 402, 0.132), (92, 402, 0.05), (128, 372, 0.128), (130, 374, 0.052), (118, 414, 0.12), (118, 414, 0.06), (72, 426, 0.105), (72, 426, 0.08)], "body", tone=0.94)
+    ice(k, "horn", [(82, 344, 0.125), (84, 340, 0.05), (124, 330, 0.12), (126, 336, 0.05), (138, 362, 0.105), (138, 362, 0.055), (134, 272, 0.09), (158, 234, 0.078), (160, 240, 0.074), (152, 300, 0.08)], "body"); ice(k, "brow", [(12, 404, 0.095), (24, 390, 0.108), (22, 350, 0.095), (28, 318, 0.09), (30, 318, 0.084), (50, 362, 0.112), (48, 362, 0.065), (22, 390, 0.075)], "body")
+    V, F = hull([at(*p) for p in ((36, 380, 0.13), (44, 366, 0.142), (64, 352, 0.146), (62, 288, 0.1), (56, 286, 0.094), (40, 332, 0.11), (52, 372, 0.12), (60, 340, 0.08), (40, 370, 0.08))], merge=5); k.add("yellow", (V, F), YELLOW, "body", fuse=False, surface="shell")
+    for i, (x, y, L) in enumerate(((44, 402, 9), (54, 401, 12), (65, 400, 12), (76, 399, 9))):
+        p = np.array(at(x, y, 0.13 - 0.0004 * (76 - x))); k.add(f"tooth{i}", outward(tube([p + (0, 0, 0.005), p - (0, 0, L * 0.5 * Q), p - (0, 0, L * Q)], [4.5 * Q, 3.6 * Q, 0.4 * Q], seg=10)), "#F6F8F8", "body", fuse=False, surface="shell")
+    for i, (p, q, r) in enumerate((((132, 316), (140, 268), 13), ((164, 288), (170, 252), 12), ((188, 276), (200, 246), 12))):
+        ice(k, f"spine{i}", [(p[0] - r, p[1], 0.05), (p[0] + r, p[1], 0.05), (p[0], p[1] - 4, 0.075), (p[0], p[1] - 4, 0.02), (q[0], q[1], 0.045)], "body")
+    # the wings of broken ice: a flaring pane on a thick arm, clear cones at its edge; a smaller one behind the neck
+    ice(k, "armpane", [(258, 292, 0.07), (260, 288, 0.0), (306, 204, 0.06), (310, 202, 0.03), (330, 262, 0.085), (330, 262, 0.0), (314, 306, 0.095), (300, 306, 0.02), (352, 226, 0.06), (352, 226, 0.02)], "wingR")
+    fan(k, "paneR", [(306, 268), (336, 226), (352, 212), (376, 150), (396, 70), (406, 104), (436, 62), (470, 66), (496, 112), (512, 166), (500, 222), (460, 208), (424, 206), (372, 246), (336, 284)], (440, 142), lambda x, y: 0.05 - 0.00012 * (x - 306), "wingR", 34)
+    cone(k, "coneA", (474, 96), (524, 66), 0.03, "wingR"); cone(k, "coneB", (496, 180), (548, 156), 0.028, "wingR")
+    fan(k, "paneL", [(162, 172), (188, 154), (204, 192), (216, 172), (238, 226), (252, 262), (232, 276), (196, 262), (166, 218)], (200, 216), -0.075, "wingL", 24); cone(k, "coneC", (166, 188), (140, 178), -0.07, "wingL", 9)
+    # the shard before the shoulder, the collar round the breast, the ice of the tail
+    ice(k, "shard", [(282, 300, 0.12), (318, 300, 0.13), (318, 306, 0.095), (286, 300, 0.09), (304, 400, 0.138), (290, 432, 0.13), (276, 416, 0.128), (274, 356, 0.13), (300, 350, 0.145)], "body")
+    for i, L in enumerate(([(196, 330), (206, 366), (228, 396), (258, 412)], [(258, 412), (288, 408), (316, 392)], [(330, 296), (352, 322), (364, 356), (356, 392)])):
+        for j, (p, q) in enumerate(zip(L, L[1:])):
+            e = unit(q[0] - p[0], q[1] - p[1], 0)[:2]; o = np.array([-e[1], e[0]]) * 11; P = []
+            for c in (p, q):
+                for g_ in (-1, 1):
+                    h = tree.ray_cast(Vector(at(*(np.array(c) + o * g_), 0.8)), Vector(-B.N))[0]
+                    if h is not None:
+                        P += [np.array(h) + B.N * 0.014, np.array(h) - B.N * 0.02]
+            if len(P) > 5:
+                V, F = hull(P, merge=5); c = np.tile(srgb(ICELT if (i + j) % 2 else ICE), (len(V), 1)); b.add(f"collar{i}{j}", (V, F), None, "body", tint=c, fuse=False, surface="shell")
+    A("tail", tube([at(412, 330, -0.045), at(444, 308, -0.055), at(460, 296, -0.06)], [36 * Q, 27 * Q, 18 * Q], seg=20, per=6), "tail", DARK)
+    ice(k, "tailcap", [(438, 276, -0.02), (438, 280, -0.09), (478, 270, -0.03), (480, 274, -0.085), (492, 300, -0.055), (470, 334, -0.03), (468, 334, -0.085), (446, 322, -0.02)], "tail")
+    fan(k, "tailA", [(434, 270), (438, 238), (470, 246), (500, 228), (490, 262), (478, 292), (456, 288)], (466, 262), -0.05, "tail", 22); fan(k, "tailB", [(462, 314), (492, 306), (520, 288), (508, 328), (488, 362), (462, 374), (470, 344)], (490, 330), -0.045, "tail", 22)
+    ob = b.build(voxel=0.0066, smooth=4, band=0.004, wband=0.035)
+    for t in ("wingR", "wingL"):
+        C.share(ob, t, "body", 0.35)
+    C.share(ob, "tail", "body", 0.5); C.share(ob, "legR", "body", 0.75); C.share(ob, "legL", "body", 0.75)
+    return k, b, ob
+
+
+def eyes(k, b):
+    """The hollow eye set in the ice, on a small smooth plate before the facets."""
+    EYE = [(-1.0, -0.55), (-0.3, 0.05), (0.45, 0.6), (1.0, 0.85), (0.92, 0.0), (0.4, -0.6), (-0.4, -0.85)]
+    def look(u, v):
+        c = np.tile(srgb(INK), (len(u), 1)); q = np.hypot((u - 0.02) / 0.56, (v + 0.06) / 0.6); c[q < 1] = srgb("#F2C92C"); c[q < 0.42] = srgb(INK); return c
+    D.eyes5(b, k.name, k.eyeat, (0.0215, 0.0145), EYE, look, SOCKET, ICELT, rim=INK, rimwide=1.3, cut=(0.12, 0.5), shut=1.0, lw=0.24)
 
 
 if __name__ == "__main__":
-    kyurem(*args())
+    src, out = args(); k, b, ob = kyurem(src, out); eyes(k, b); k.export(out)
