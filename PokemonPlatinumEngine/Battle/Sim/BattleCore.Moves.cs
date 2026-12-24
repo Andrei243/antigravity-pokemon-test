@@ -169,6 +169,21 @@ public sealed partial class BattleCore
             move.CurrentPP = Math.Max(0, move.CurrentPP - pp);
             if (user.IsPlayerSide) Evolution.CountMoveUse(user.Pokemon!, move.Name);
         }
+        RememberTheMove(user, move, target);
+
+        // A move chosen as a Z-Move becomes it, now that it is paid for (plan 06 · R21)
+        if (act.Choice.ZMove && !goesOn) BecomeZMove(use, target);
+        // A Dynamaxed Pokémon's move becomes its Max Move (plan 06 · R22)
+        else if (v.Dynamaxed && !goesOn) BecomeMaxMove(use, target);
+        // A move chosen in a style is used in it, now that it is paid for (plan 23 · Z19)
+        else if (act.Choice.Style != MoveStyle.None && !goesOn) UseInStyle(use, act);
+        foreach (var request in Resolve(use, move, goesOn)) yield return request;
+    }
+
+    /// <summary>What a Pokémon remembers of the move it gets to use: a Choice item's lock, the last move and whom at, a Metronome's count, the moves Last Resort asks for.</summary>
+    private void RememberTheMove(Battler user, Move move, Battler? target)
+    {
+        var v = user.Volatile;
         if (BattleEffects.Of(user).Any(e => e.LocksMoveChoice) && user.Pokemon!.Moves.Contains(move) && !v.Dynamaxed) user.ChoiceLock = move;
         v.LastMove = move.Data == StruggleData ? null : move.Data;
         v.LastMoveTarget = target?.Place;
@@ -178,17 +193,22 @@ public sealed partial class BattleCore
         CountForMetronome(user, move);
         int slot = user.Pokemon!.Moves.IndexOf(move);
         if (slot >= 0 && move.Data.Effect != "FailIfNotUsedAllOtherMoves") v.UsedMoveSlots |= 1 << slot;
+    }
 
+    /// <summary>
+    /// A move carried out (plan 49 · LB1): from "X used Y!" (or its turn to get ready) to what follows its hits, whoever
+    /// leaves the field by it and the held items it sets off. The one way a move is resolved: a turn's course comes here
+    /// once what can stop the move, its PP and its targets are settled (<see cref="ExecuteMove"/>), and a battle on the
+    /// clock with the targets its shape found (<see cref="LiveUse"/>). <paramref name="chosen"/> is the move as it was
+    /// chosen, whatever the use has made of it since (a Z-Move, a Max Move).
+    /// </summary>
+    private IEnumerable<BattleRequest> Resolve(MoveUse use, Move chosen, bool goesOn)
+    {
+        var user = use.User;
         // What Copycat copies next is the move chosen, even one that went on to call another (the original's
         // UpdateMoveBuffers, once the move is done)
         // Whether the move failed, as Stomping Tantrum asks next turn (plan 06 · R25): a "But it failed!" said for
         // it, or every target missed, protected or immune (Showdown's moveThisTurnResult)
-        // A move chosen as a Z-Move becomes it, now that it is paid for (plan 06 · R21)
-        if (act.Choice.ZMove && !goesOn) BecomeZMove(use, target);
-        // A Dynamaxed Pokémon's move becomes its Max Move (plan 06 · R22)
-        else if (v.Dynamaxed && !goesOn) BecomeMaxMove(use, target);
-        // A move chosen in a style is used in it, now that it is paid for (plan 23 · Z19)
-        else if (act.Choice.Style != MoveStyle.None && !goesOn) UseInStyle(use, act);
         failedNow = false;
         exits.Clear();
         bool wentOn = Perform(use, goesOn);
@@ -199,7 +219,7 @@ public sealed partial class BattleCore
         // The Battle Arena's judge counts the move for Mind and how it came off for Skill (plan 14 · B9)
         JudgeTheMove(use, failed, wentOn);
         failedNow = false;
-        lastMoveShown = move.Data;
+        lastMoveShown = chosen.Data;
         if (!wentOn)
         {
             ForgetItemsAfterTheMove();
@@ -672,7 +692,8 @@ public sealed partial class BattleCore
     private static bool Has(Battler b, string ability) => b.Ability?.Name == ability;
 
     /// <summary><c>Battler_CheckTruant</c>: a Pokémon with Truant is loafing this turn. It then doesn't move, tighten its focus or pursue.</summary>
-    private bool Loafs(Battler b) => Has(b, "Truant") && (Turn & 1) != b.Volatile.TruantParity;
+    private bool Loafs(Battler b) => Has(b, "Truant") &&
+        (IsLive ? (Field.TurnsSince(b.Volatile.FirstTurn, Timed.Truant) & 1) == 1 : (Turn & 1) != b.Volatile.TruantParity);
 
     /// <summary>Snore and Sleep Talk are for a sleeping Pokémon to use.</summary>
     private static bool UsableAsleep(MoveData move) => move.Effect is "DamageWhileAsleep" or "UseRandomLearnedMoveSleep";
@@ -839,6 +860,12 @@ public sealed partial class BattleCore
     {
         var user = use.User;
         if (target == user) return true;
+        // On the clock a move reaches whoever stands in its shape as it lands, and nobody else (plan 49 · LB1)
+        if (outOfTheShape)
+        {
+            hit.OutOfReach = true;
+            return false;
+        }
 
         if (use.Effect.Decides != null)
         {
@@ -903,7 +930,8 @@ public sealed partial class BattleCore
     {
         var user = use.User;
         var move = use.Move;
-        if (move.Accuracy <= 0 || !use.Effect.RollsAccuracy) return true;
+        // On the clock there is no roll: standing in the shape is being hit (plan 49's decision 5)
+        if (IsLive || move.Accuracy <= 0 || !use.Effect.RollsAccuracy) return true;
         // Nothing misses in the catching lesson (BattleControllerPlayer_CheckMoveHitAccuracy)
         if (Kind == BattleKind.CatchingLesson) return true;
         // From Generation 6 a Poison type's Toxic can't miss

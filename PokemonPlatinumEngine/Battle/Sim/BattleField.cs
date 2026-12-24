@@ -242,6 +242,29 @@ public sealed class FieldState
     /// <summary>The turn being played, counted from 0 (Slow Start counts its five turns from the holder's first).</summary>
     internal Func<int> Turn = () => 0;
 
+    /// <summary>
+    /// In a battle on the clock (plan 49 · LB1), how many ticks stand for a turn of a rule: each rule has its own, and
+    /// what is noted with the turn it happened on is noted with its tick. Null in a battle of turns.
+    /// </summary>
+    internal Func<Timed, int>? LiveTicks;
+
+    /// <summary>How many of a rule's turns have gone by since something noted on a turn.</summary>
+    internal int TurnsSince(int noted, Timed rule) => LiveTicks is { } ticks ? (Turn() - noted) / ticks(rule) : Turn() - noted;
+
+    /// <summary>Whether something was noted this turn, or on the clock within the rule's own seconds.</summary>
+    internal bool JustNow(int noted, Timed rule) => LiveTicks != null ? Lately(noted, rule) : noted == Turn();
+
+    /// <summary>Whether something was noted on the turn before this one, or on the clock within the rule's own seconds.</summary>
+    internal bool JustBefore(int noted, Timed rule) => LiveTicks != null ? Lately(noted, rule) : noted == Turn() - 1;
+
+    private bool Lately(int noted, Timed rule) => noted >= 0 && Turn() - noted <= LiveTicks!(rule);
+
+    /// <summary>The last turn something set now holds through, so many turns ahead, or on the clock so many of the rule's.</summary>
+    internal int Ahead(int turns, Timed rule) => Turn() + (LiveTicks is { } ticks ? turns * ticks(rule) : turns);
+
+    /// <summary>Whether a Pokémon came in this turn (and so hasn't had one of its own yet), or on the clock is in its first moments out.</summary>
+    internal bool CameInThisTurn(Battler b) => LiveTicks != null ? Lately(b.Volatile.FirstTurn, Timed.FirstMoments) : b.Volatile.FirstTurn > Turn();
+
     /// <summary>Every place on the field with its Pokémon (Plus and Minus, Flower Gift ask after the holder's side).</summary>
     internal Func<IEnumerable<Battler>> Battlers = () => Array.Empty<Battler>();
 

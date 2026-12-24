@@ -86,7 +86,7 @@ public sealed partial class BattleCore
         ["TemperFlare"] = new()
         {
             // Twice as strong when its user's move failed the turn before (moveLastTurnResult, as Stomping Tantrum)
-            BasePower = (b, use, t) => b.failedOnTurn.TryGetValue(use.User.Pokemon!, out int turn) && turn == b.Turn - 1 ? use.Data.Power * 2 : use.Data.Power
+            BasePower = (b, use, t) => b.failedOnTurn.TryGetValue(use.User.Pokemon!, out int turn) && b.Field.JustBefore(turn, Timed.Failure) ? use.Data.Power * 2 : use.Data.Power
         },
         ["Psyblade"] = new() { Power = (b, use, t) => b.Field.Has(FieldCondition.ElectricTerrain) ? 15 : 10 },
         // Half as strong again against a target it does well against (onBasePower: chainModify(5461/4096))

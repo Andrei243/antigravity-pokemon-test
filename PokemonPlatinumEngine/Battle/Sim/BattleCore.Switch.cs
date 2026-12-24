@@ -47,7 +47,7 @@ public sealed partial class BattleCore
     {
         var v = place.Volatile;
         v.EnteredOnTurn = Turn;
-        v.FirstTurn = opening ? Turn : Turn + 1;
+        v.FirstTurn = opening || IsLive ? Turn : Turn + 1;
         v.SlowStartTurn = v.FirstTurn;
         v.TruantParity = v.FirstTurn & 1;
         v.CanUnburden = place.Pokemon?.HeldItem != null;
@@ -214,7 +214,7 @@ public sealed partial class BattleCore
                         v.Announced |= flag;
                         ability.Effect?.OnEntry(this, b);
                     }
-                    if (!v.SlowStartEnded && Turn - v.SlowStartTurn == 5)
+                    if (!v.SlowStartEnded && (IsLive ? Field.TurnsSince(v.SlowStartTurn, Timed.SlowStart) >= 5 : Turn - v.SlowStartTurn == 5))
                     {
                         v.SlowStartEnded = true;
                         Say(Text.Of("battle.finallyGotGoing", ("pokemon", b.Name)));
@@ -320,6 +320,8 @@ public sealed partial class BattleCore
     /// </summary>
     private bool Pursue(Battler leaving)
     {
+        // On the clock a Pursuit wound up lands where it was laid, like any move (plan 49 · LB1)
+        if (IsLive) return false;
         bool any = false;
         foreach (var act in waiting.ToList())
         {

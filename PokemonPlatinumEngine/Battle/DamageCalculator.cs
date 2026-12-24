@@ -297,7 +297,7 @@ public static partial class DamageCalculator
         if (attacker.Turn.HelpingHand) power = power * 15 / 10;
         if (mine == "Technician" && move.Data != BattleCore.StruggleData && power <= 60) power = power * 15 / 10;
         if (physical && mine is "Huge Power" or "Pure Power") attack *= 2;
-        if (physical && mine == "Slow Start" && field != null && field.Turn() - attacker.Volatile.SlowStartTurn < 5) attack /= 2;
+        if (physical && mine == "Slow Start" && field != null && field.TurnsSince(attacker.Volatile.SlowStartTurn, Timed.SlowStart) < 5) attack /= 2;
         // The items, in the original's block: a type's boost (the plates with it), a Choice Band or Specs, a
         // Soul Dew on either side, the items of one species (a transformed Pokémon counts as what it became, as the
         // original reads the species in battle), the orbs of the three, a Muscle Band or Wise Glasses

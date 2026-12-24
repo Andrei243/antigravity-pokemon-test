@@ -15076,3 +15076,88 @@ fighter's song. The files are `Data/music/paldea/<name>.mml`; until one is writt
   Arven and the professor share their classes with others. The songs are the region's own folder's, so the same trainer
   met in another region brings what their class brings there, and no other region changes. The song is the same when a
   lost battle is tried again, a battle put down is taken up, or a recording is watched.
+
+## Battles in real time (2026-12-24, plan 49 · LB1)
+
+A battle on the clock (`Battle/Live/LiveBattle.cs`) is ours: nothing of Legends: Z-A is read, no number and no line. It
+runs only where a session of plan 49 starts one (none does yet), under the modern rules, one against one, in no facility,
+link battle or staged battle. **There is no beat** (the user, 2026-12-24): each rule that counts in turns has seconds of its own,
+begun as the thing itself begins.
+
+**One way to carry out a move.** `BattleCore.Resolve` is the stretch of `ExecuteMove` from "X used Y!" to what follows its
+hits, taken out whole; a turn comes to it as it did, and a move that lands on the clock comes to it (`LiveUse`) with the
+target its shape found. So damage, effects, abilities and items are a turn's.
+
+**Where a move lands.** Its shape is laid on the ground as it is told and never moves after. Whoever has any of their
+circle in it as it lands is hit; there is no accuracy roll (decision 5), an attack sent ahead (Future Sight) included. Accuracy and evasion
+stages are the shape's width, by the original's own table, between half and half as much again. A target outside is a
+target out of reach: the move is told and shown missing, a High Jump Kick crashes, a Rollout ends (a rampage goes on, as in a turn). A move that is its user's or the field's
+needs nobody anywhere. The rule that gives a move its shape from its data is the prototype's (`LiveMove.Of`); LB2 writes the table.
+
+**A turn spent getting ready** (Solar Beam, Fly) is a wind-up a second and a third longer, and the move lands as the strike of its second turn;
+nobody goes out of sight, and what the first turn gives (Skull Bash's Defense) waits for LB2.
+
+**PP** is neither spent nor asked for. **The bag** stops the clock because there are no ticks while it is open; between two
+uses of the trainer's hands (an item, a ball, a try at running) pass three seconds, or an open bag would be any number of Potions at once.
+
+### The table of times
+
+In `LiveTimes.cs`, which changes with this table. What it was set against is LB0's prototype: a Pokémon gets a move off about every 1.9
+seconds and a bout lasts 8.5 (3.4 to 15.5), so a turn's worth is about two seconds, and one beat for everything
+made poison a knockout in twelve. A rule's seconds are those of **one of its counts**: what lasts longer for an item (a Light Clay's eight turns
+for five) or by a roll (a sleep) lasts as many times longer here, with nothing written for it.
+
+| What | Seconds a count | In all | Why |
+| --- | --- | --- | --- |
+| Poison, bad poison, Leech Seed, a nightmare, Bad Dreams | 3 | an eighth each: 24 for a whole Pokémon (bad poison 18) | Weighs in a fight of ten to twenty seconds and doesn't win it alone |
+| Burn; a binding move | 2 | a sixteenth each: 32; a binding 10 to 12 | A smaller bite comes oftener; a binding is over while it still matters |
+| Curse | 4 | 16 | A quarter each: the biggest bite is the seldomest |
+| A sandstorm's or hail's wear; a loose Pokémon's | 3 | with the sky | The pace of poison, half its bite |
+| The sea of fire, Salt Cure | 2.5 | 20 | An eighth with nothing to cure it: between poison and a burn |
+| Syrup Bomb; Octolock | 2; 3 | 8; while held | Stages, so no faster than a move could take them |
+| Grassy Terrain, a tale's forest, Ingrain, Aqua Ring, Leftovers, Black Sludge, the orbs, a Sticky Barb, affection's shaking off, shapes by HP | 3 | while there | What gives back goes at the pace of what bites, so they weigh against each other as in turns |
+| An ability of the turn's end (Speed Boost, Moody, Shed Skin, Harvest) | 4 | while there | Mostly stages for good: slower than any bite |
+| Sleep; Yawn | 1.5 | 3 to 6; 3 | What takes a Pokémon out of the fight is shortest: standing still is longest to whoever waits |
+| A freeze's roll of one in five | 1.5 | 7.5 on average | The same |
+| Confusion | 1.5 | 3 to 7.5 | The same |
+| Recharging | 2.5 | 2.5 | A little more than a move's worth: Hyper Beam's price |
+| Truant | 3 | three on, three off | Long enough for a move in each spell |
+| Slow Start | 4 | 20 | Most of a fight, as five turns are |
+| Taunt, Heal Block, Embargo, Magnet Rise, Telekinesis | 2.5 | 7.5 to 12.5 | Outlasts one cooldown, not three |
+| Encore, Disable | 2 | 6; 10 | The same, a tighter hold |
+| Lock-On, Charge | 2 | 4 | The next move told and landed |
+| A rampage; an uproar | 2 | 4 to 6; 6 | Two or three uses of the move, which has no cooldown meanwhile |
+| Perish Song | 5 | 20 | Time for both sides to switch or finish it |
+| Fairy Lock, Laser Focus; Throat Chop | 4; 5 | the same | The two turns each covers |
+| Reflect, Light Screen, Aurora Veil, Mist, Safeguard, Lucky Chant | 3 | 15; 24 with a Light Clay | Covers the most of a fight and can be waited out |
+| A rainbow, a sea of fire, a swamp | 3 | 12 | The same, their four turns |
+| Tailwind, Trick Room | 2.5 | 10; 12.5 | Changes who acts first, which on a clock is every second of it: shorter than a screen |
+| Gravity, Wonder Room, Magic Room | 3 | 15 | A screen's |
+| Weather, terrain, a tale told by an ability (Eclipse) | 4 | 20; 32 with a rock | The field's own, seen all the time: the longest of what is set; a tale goes with the sky it brought |
+| Wish; Future Sight and Doom Desire; Echo Pouch | 2.5; 2; 3 | 5; 6; 3 | Comes while it is still remembered |
+| Protect, Endure, a side's guard | 1.5 | 1.5 | Longer than a wind-up is late to read, shorter than two moves |
+| Magic Coat, Snatch, Roost's grounding, having acted (Payback), stages just moved, two Fusion moves together | 2 | 2 | A turn's worth |
+| What was just taken (Counter, Revenge, Assurance, Focus Punch), the last move's failing (Stomping Tantrum), Echoed Voice, Powder, Electrify, Ion Deluge | 3 | 3 | Time to see it and answer with a wind-up of half a second to a second. A new blow begins it again |
+| The first moments out (Fake Out, First Impression, Mat Block, Stakeout) | 3 | 3 | The strike has to be walked up to |
+| An ally just fallen (Retaliate) | 4 | 4 | Counted from the faint, and the next is a second and a half or more coming |
+| A turn to a ball that counts them (Timer Ball, Quick Ball) | 3 | a Quick Ball's first three | A fight's turns, a little slower than its moves |
+
+The clock's own: a Pokémon stands 0.33 s after its move lands; a flinch holds it 0.5; a side-step is 0.27 in which nothing hits, 2.5 to the next;
+a recall takes 0.5 and the next waits 2; a foe's trainer sends the next 1.5 after a faint; the player chooses for 5, then the next of the team's order goes;
+a move told and out of reach is forgotten after 4; a wild Pokémon met from behind does nothing for 2; three moves that take the trainer in within 6 stun
+their Pokémon for 1.5 (a wild Pokémon's only, and no harm to the trainer).
+
+### Readings
+
+- **"Still to act"** is winding up: a flinch catches only that, and breaks it (the move isn't spent); Sucker Punch works against an attack being wound up; Protect, Magic Coat and the guards never fail for want of anyone to act after them.
+- **Held to a move** (a rampage, an uproar, Rollout): that move alone may be told, at once each time. Rollout is held by its uses, not by seconds: its five, or a miss.
+- **Pursuit** wound up as its target is called back lands where it was laid: it catches nobody leaving.
+- **Whoever leaves by a move or an item** (U-turn, an Eject Button) is followed by the first of the team's order: the clock doesn't stop to ask.
+- **Speed** is how fast a Pokémon walks, from half to twice its own pace with what the battle makes of it; two moves landing in one tick go quicker first, the player's between equals.
+- **What stops a move in LB1** is sleep, a freeze (neither walks either), recharging, Truant and what refuses a move in a turn's menu.
+
+### What waits (LB2 unless said)
+
+Paralysis's fits, confusion's own harm, love, sleep as drowsiness, and what is used through a sleep or a freeze (Snore, a move that thaws its user) (decision 8); priority, a Quick Claw and Stall beyond a halved wind-up; the items and abilities of accuracy; Lock-On.
+Refused on the clock until a row is written: moves that use another (Metronome, Mirror Move, Sleep Talk, Assist, Copycat, Me First, Nature Power, Instruct), Bide, Sky Drop, Shell Trap and the one-hit knockouts.
+Disobedience, locked hearts and the Mega gauge are LB5's; none of the other later mechanics is offered (so the turn's end's steps for a Dynamax, its G-Max fields and the masks have no seconds).

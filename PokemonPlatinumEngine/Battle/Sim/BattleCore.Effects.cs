@@ -651,7 +651,7 @@ public sealed partial class BattleCore
         var rates = Rules.ProtectRates;
         bool rolled = rates[Math.Min(v.ProtectChain, rates.Count - 1)] >= rng.Roll(RollKind.Protect, 65536);
         bool othersToAct = waiting.Any(a => a.User.IsActive && a.User.Pokemon == a.Actor);
-        if (!rolled || !othersToAct)
+        if (!rolled || (!othersToAct && !IsLive))
         {
             v.ProtectChain = 0;
             Fails();

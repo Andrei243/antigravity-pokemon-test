@@ -366,9 +366,9 @@ public sealed partial class BattleCore
         foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy })
         {
             var state = Field.Side(side);
-            if (RunsOut(ref state.RainbowTurns)) Say(Text.Of("battle.rainbowDisappeared", ("team", TeamOf(side)))).With(Now(side, SideCondition.Rainbow));
-            if (RunsOut(ref state.SeaOfFireTurns)) Say(Text.Of("battle.seaOfFireDisappeared", ("team", TeamOf(side)))).With(Now(side, SideCondition.SeaOfFire));
-            if (RunsOut(ref state.SwampTurns)) Say(Text.Of("battle.swampDisappeared", ("team", TeamOf(side)))).With(Now(side, SideCondition.Swamp));
+            if (Due(Timed.Rainbow, side) && RunsOut(ref state.RainbowTurns)) Say(Text.Of("battle.rainbowDisappeared", ("team", TeamOf(side)))).With(Now(side, SideCondition.Rainbow));
+            if (Due(Timed.SeaOfFire, side) && RunsOut(ref state.SeaOfFireTurns)) Say(Text.Of("battle.seaOfFireDisappeared", ("team", TeamOf(side)))).With(Now(side, SideCondition.SeaOfFire));
+            if (Due(Timed.Swamp, side) && RunsOut(ref state.SwampTurns)) Say(Text.Of("battle.swampDisappeared", ("team", TeamOf(side)))).With(Now(side, SideCondition.Swamp));
         }
     }
 

@@ -193,7 +193,7 @@ public sealed partial class BattleCore
         ["AlwaysFlinchFirstTurnOnly"] = new()
         {
             // Fake Out: only on the first turn its user gets to act after coming in
-            Start = (b, use) => b.Turn == use.User.Volatile.FirstTurn || b.Fails(),
+            Start = (b, use) => b.Field.JustNow(use.User.Volatile.FirstTurn, Timed.FirstMoments) || b.Fails(),
             Hit = (b, use, hit) =>
             {
                 var t = hit.Target;

@@ -519,3 +519,39 @@ public sealed record MaskWorn(Place Place, string Mask) : BattleEvent;
 
 /// <summary>A move is used in Hisui's strong or agile style (plan 23 · Z19), on the line that says so.</summary>
 public sealed record StyleUsed(Place Place, MoveStyle Style) : BattleEvent;
+
+// ---------------------------------------------------------------- a battle on the clock (plan 49 · LB1)
+// What the clock adds to the log: where everyone stands, and a move from its wind-up to where it lands. They stand by
+// themselves, written at the tick they happen; a battle of turns writes none of them. Distances are whole centimetres on
+// the arena's plane, times ticks of a thirtieth of a second.
+
+/// <summary>Whoever stands on the arena of a battle on the clock.</summary>
+public enum LiveWho { Trainer, Mine, Foe }
+
+/// <summary>Someone stands here now, facing this way (in thousandths), every few ticks while they move.</summary>
+/// <param name="SideStepping">A Pokémon in the middle of a side-step, which nothing hits.</param>
+public sealed record Moved(LiveWho Who, int X, int Z, int FaceX, int FaceZ, bool SideStepping) : BattleEvent;
+
+/// <summary>
+/// A Pokémon winds a move up: the shape it will land in, laid on the ground at the tick it is told and never moved after.
+/// A strike and a line go from (<paramref name="X"/>, <paramref name="Z"/>) the way of (<paramref name="WayX"/>, <paramref name="WayZ"/>) in
+/// thousandths for <paramref name="Reach"/>, <paramref name="Half"/> to each side; a circle is round (<paramref name="X"/>,
+/// <paramref name="Z"/>), of a radius of <paramref name="Half"/>. It is let go after <paramref name="WindUp"/> and lands <paramref name="Travel"/> later.
+/// </summary>
+public sealed record WindingUp(Place Place, string Move, PokemonType Type, Live.LiveShape Shape, int X, int Z, int WayX, int WayZ,
+    int Reach, int Half, int WindUp, int Travel) : BattleEvent;
+
+/// <summary>A wind-up comes to nothing: its Pokémon flinched, fell, fell asleep or was called back.</summary>
+public sealed record WindUpBroken(Place Place, string Move) : BattleEvent;
+
+/// <summary>A move lands, and whom its shape has in it; what comes of it is the lines after.</summary>
+public sealed record Landed(Place Place, string Move, bool OnTheFoe, bool OnTheTrainer) : BattleEvent;
+
+/// <summary>A move aimed at the Pokémon in a place landed without it: it side-stepped, or had walked out of the shape.</summary>
+public sealed record Dodged(Place Place, string Move, bool SideStepped) : BattleEvent;
+
+/// <summary>The move in a slot of a Pokémon's is away for this long.</summary>
+public sealed record Cooldown(Place Place, int Slot, int Ticks) : BattleEvent;
+
+/// <summary>A wild Pokémon's move took the player's trainer in, for the so-manieth time lately; at the third their Pokémon is stunned.</summary>
+public sealed record TrainerStruck(int Lately, bool Stuns) : BattleEvent;

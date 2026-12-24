@@ -58,18 +58,20 @@ public class ArchitectureTests
 
     public static readonly Rule[] Rules =
     {
-        new("Logic stays free of the GPU: Battle.Sim, Battle.Effects, Story, Models and Data use no raylib type but a Color",
-            (root, u) => (In(root, u, "Battle.Sim") || In(root, u, "Battle.Effects") || In(root, u, "Story") || In(root, u, "Models") || In(root, u, "Data")) && Raylib(u)),
-        new("Logic stays free of the screen: Battle.Sim, Battle.Effects, Story, Models and Data use none of the input, sound or battle's face",
-            (root, u) => (In(root, u, "Battle.Sim") || In(root, u, "Battle.Effects") || In(root, u, "Story") || In(root, u, "Models") || In(root, u, "Data"))
+        new("Logic stays free of the GPU: Battle.Sim, Battle.Live, Battle.Effects, Story, Models and Data use no raylib type but a Color",
+            (root, u) => (In(root, u, "Battle.Sim") || In(root, u, "Battle.Live") || In(root, u, "Battle.Effects") || In(root, u, "Story") || In(root, u, "Models") || In(root, u, "Data")) && Raylib(u)),
+        new("Logic stays free of the screen: Battle.Sim, Battle.Live, Battle.Effects, Story, Models and Data use none of the input, sound or battle's face",
+            (root, u) => (In(root, u, "Battle.Sim") || In(root, u, "Battle.Live") || In(root, u, "Battle.Effects") || In(root, u, "Story") || In(root, u, "Models") || In(root, u, "Data"))
                 && u.TargetType.StartsWith(Engine + ".") && Presentation.Contains(u.TargetName)),
         new("The field's rules use no raylib type, but DialogueManager",
             (root, u) => In(root, u, "Overworld") && u.Caller != "DialogueManager" && Raylib(u)),
-        new("Nothing in a battle draws from anything but the battle's generator: Battle.Sim and Battle.Effects make no Random but a BattleRandom",
-            (root, u) => (In(root, u, "Battle.Sim") || In(root, u, "Battle.Effects")) && u.Constructs && u.TargetType == "System.Random"),
+        new("Nothing in a battle draws from anything but the battle's generator: Battle.Sim, Battle.Live and Battle.Effects make no Random but a BattleRandom",
+            (root, u) => (In(root, u, "Battle.Sim") || In(root, u, "Battle.Live") || In(root, u, "Battle.Effects")) && u.Constructs && u.TargetType == "System.Random"),
         new("A battle reads Dice only as it is made with no generator (BattleCore's constructor)",
-            (root, u) => (In(root, u, "Battle.Sim") || In(root, u, "Battle.Effects")) && u.TargetType == $"{Engine}.Core.Dice"
+            (root, u) => (In(root, u, "Battle.Sim") || In(root, u, "Battle.Live") || In(root, u, "Battle.Effects")) && u.TargetType == $"{Engine}.Core.Dice"
                 && !(u.Caller == "BattleCore" && u.Method == ".ctor")),
+        new("A battle on the clock keeps no time but its ticks (plan 49 · LB1): Battle.Live reads no clock and makes no unseeded Random",
+            (root, u) => In(root, u, "Battle.Live") && Clocks(u)),
         new("A sculptor draws from its GenomeRandom, never System.Random",
             (root, u) => In(root, u, "Graphics") && Sculptors.Contains(u.Caller) && u.TargetType == "System.Random"),
         new("Things are placed with Relief.At: Graphics asks Map.HeightAt only in Relief",

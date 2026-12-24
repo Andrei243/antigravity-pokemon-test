@@ -439,7 +439,7 @@ A seam is a piece several plans offer to write "if it hasn't been". Each has one
 | The Crown Tundra's tag tournament; Galar's cafés and the Sweets that Milcery needs | plan 33 · GL9; GL4 or GL5 |
 | Zygarde's cells and cores, the totem stickers, Lumiose's screws for Mega Stones, the Isle of Armor's lost Diglett | plan 23 · Z7 or Z8 and Z22; plan 33 · GL8 |
 | Unova's shaking grass, dust clouds, rippling water and bridge shadows, imported and never met | plan 10 · F12's rustle, then plan 38 · EX11 |
-| Battles in real time for Lumiose's era | plan 49 (written 2026-12-15 on the user's answer B2 of 2026-12-14), LB0 the gate first |
+| Battles in real time for Lumiose's era | plan 49 (written 2026-12-15 on the user's answer B2 of 2026-12-14); LB0, the gate, and LB1 done 2026-12-24, LB2 next |
 
 ## Hot files, and how to merge them
 

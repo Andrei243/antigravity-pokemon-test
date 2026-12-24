@@ -122,7 +122,7 @@ public static partial class DamageCalculator
             // Hustle is applied to the stat itself, before the chain
             if (physical && mine == "Hustle") attack = attack * 3 / 2;
             var at = new List<int>();
-            if (physical && mine == "Slow Start" && field != null && field.Turn() - attacker.Volatile.SlowStartTurn < 5) at.Add(2048);
+            if (physical && mine == "Slow Start" && field != null && field.TurnsSince(attacker.Volatile.SlowStartTurn, Timed.SlowStart) < 5) at.Add(2048);
             if (physical && weather == BattleWeather.Sun && SideHas(attacker, "Flower Gift")) at.Add(6144);
             if (physical && mine == "Guts" && atkPokemon.Status != StatusCondition.None) at.Add(6144);
             if (!physical && mine == "Solar Power" && weather == BattleWeather.Sun) at.Add(6144);

@@ -91,7 +91,7 @@ public static partial class DamageCalculator
         if (!physical && mine == "Hadron Engine" && attacker.Field?.Has(FieldCondition.ElectricTerrain) == true) at.Add(5461);
         if (LaterAbilities.ParadoxStat(attacker) == (physical ? StatType.Attack : StatType.SpAttack)) at.Add(5325);
         // Stakeout: twice as strong against a Pokémon that came in this turn
-        if (mine == "Stakeout" && defender.Field is { } field && defender.Volatile.FirstTurn > field.Turn()) at.Add(8192);
+        if (mine == "Stakeout" && defender.Field is { } field && field.CameInThisTurn(defender)) at.Add(8192);
         if (physical ? RuinedBy(attacker, "Tablets of Ruin") : RuinedBy(attacker, "Vessel of Ruin")) at.Add(3072);
     }
 
