@@ -1,141 +1,74 @@
-# Blacephalon sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Blacephalon (No. 806) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/blacephalon.py -- <the export's Blacephalon.glb> <out.glb>
-#
-# From the references: a clown from beyond with no face. Its largest mass is its head, a white ball dotted pink and
-# blue all over, with a jagged star on each side (blue, a pink star inside it, a yellow dot in the middle); the ball
-# floats a little over a broad white collar like a cloud, ruffled at its rim, with a dark hole in its top under the
-# ball. Under the collar a thin neck striped yellow and blue, then a round body like balloon trousers, striped
-# yellow, blue and pink on a slant, a white pompom at its side; thin arms, the one on its right (viewer's left, -X)
-# magenta, the other blue, ending in white puffed gloves (flung wide in the art; here forward and down); thin white
-# legs flaring into white boots with pointed toes curling up, a blue ball (on -X) and a pink ball (on +X) hanging at
-# the knees.
-# Skeleton: body (0, 0, 0.32), arms (+-0.05, 0, 0.38), head (0, 0, 0.53), legs (+-0.03, 0, 0.26).
+# From its two pictures: a clown whose head is a firework. A white ball studded with pink and blue, a star burst on each
+# side of it that serves it for eyes, floating over a great ruffled collar; striped motley on a wasp of a body with two
+# pompoms, one pink arm and one blue in frilled cuffs, legs like needles hung with balls, curled shoes. Laid out in the
+# picture's pixels on lugia.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, ring_band, srgb, inside, smoothstep, unit, eye_look, polygon, args
+from sculptkit import Kit, ell, tube, smoothstep, unit, outward, srgb, args, sibling
 
-WHITE, PINK, BLUE, YELLOW, HOLE = "#F4F3F1", "#E2449A", "#1F9DCB", "#F1E04A", "#3A3438"
-SHADE = "#D9D8D6"
-HC, HRAD = np.array([0.0, -0.005, 0.622]), 0.104   # the head ball, clear of the collar
-CC = np.array([0.0, 0.0, 0.47])                    # the collar
-BODY_C, BODY_R = np.array([0.0, 0.0, 0.33]), np.array([0.084, 0.072, 0.074])
-VOXEL = 0.0055
+L_ = sibling("latias"); U, C, D, g = L_.U, L_.C, L_.D, L_.g
+WHITE, SHADE, PINK, BLUE, YELLOW, GREY, INK = "#F1EFEF", "#B2ADB6", "#DE4AAE", "#2C9CC6", "#F2E22E", "#6A666C", "#26222A"
+B = U.Board(290, 552, 0.0014, 0.0); Q = B.q; at = B.at; E, N, UP = B.E, B.N, np.array([0, 0, 1.0])
 
 
-def collar_shape(V):
-    """A flat cloud: a disc whose rim is ruffled in lobes, drooping a little at the edge."""
-    V = V.copy()
-    th = np.arctan2(V[:, 1], V[:, 0])
-    rxy = np.hypot(V[:, 0], V[:, 1])
-    s = 1 + 0.1 * np.sin(7 * th + 0.3) + 0.04 * np.sin(13 * th)
-    V[:, 0] *= s; V[:, 1] *= s
-    V[:, 2] = V[:, 2] - 0.55 * rxy ** 3 + 0.25 * np.sin(7 * th + 1.2) * rxy ** 4
-    return V
-
-
-def head(k):
-    k.add("ball", ell(HC, (HRAD, HRAD, HRAD), sub=5), WHITE, "head")
-    k.add("collar", ell(CC, (0.185, 0.165, 0.03), deform=collar_shape, sub=5), WHITE, "head")
-    # the hole in the collar's top, just in front of the ball's foot (only its top side: z over the collar's middle)
-    k.paint(lambda P: inside(np.hypot(P[:, 0] / 0.03, (P[:, 1] + 0.122) / 0.016) - 1, 0.08)
-            * inside(CC[2] + 0.012 - P[:, 2], 0.003), HOLE, on=["collar"])
-
-
-def head_marks(k):
-    """Dots over the ball by a golden spiral, kept off the stars and the ball's underside."""
-    golden = math.pi * (3 - math.sqrt(5))
-    stars = [unit(s * 0.82, -0.42, 0.25) for s in (1, -1)]
-    n = 46
-    for i in range(n):
-        zz = 1 - 2 * (i + 0.5) / n
-        if zz < -0.18:
-            continue
-        r = math.sqrt(1 - zz * zz)
-        a = i * golden
-        d = np.array([r * math.cos(a), r * math.sin(a), zz])
-        if any(np.dot(d, s) > 0.8 for s in stars):
-            continue
-        k.decal(HC + d * HRAD, d, (0.011, 0.011), PINK if i % 2 else BLUE, eps=0.002, rings=5, segs=24)
-    for s, d in zip((1, -1), stars):
-        star = lambda r1, r2, m: [(r1 * math.cos(math.pi / 2 + j * math.pi / m) if j % 2 == 0 else
-                                   r2 * math.cos(math.pi / 2 + j * math.pi / m),
-                                   r1 * math.sin(math.pi / 2 + j * math.pi / m) if j % 2 == 0 else
-                                   r2 * math.sin(math.pi / 2 + j * math.pi / m)) for j in range(2 * m)]
-        c = HC + d * HRAD
-        k.decal(c, d, (0.045, 0.045), BLUE, eps=0.002, outline=polygon(star(1.0, 0.5, 6)), rings=10, segs=96)
-        k.decal(c, d, (0.03, 0.03), PINK, eps=0.003, outline=polygon(star(1.0, 0.5, 6)), rings=8, segs=96)
-        k.decal(c, d, (0.011, 0.011), YELLOW, eps=0.004, rings=5, segs=32)
-
-
-def body(k):
-    k.add("neck", tube([(0, 0.0, 0.47), (0, 0.0, 0.44), (0, 0.0, 0.39)], [0.024, 0.026, 0.034]), YELLOW, "body")
-    k.add("trunk", ell(BODY_C, BODY_R, rot=(0, 10, 0)), YELLOW, "body")
-    k.add("hip", ell((0, 0.0, 0.285), (0.074, 0.062, 0.048)), YELLOW, "body")
-    # the stripes, slanting
-    def band(lo, hi):
-        return lambda P: inside(lo - (P[:, 2] + 0.35 * P[:, 0]), 0.002) * inside((P[:, 2] + 0.35 * P[:, 0]) - hi, 0.002)
-    for lo, hi, col in ((0.43, 0.455, BLUE), (0.255, 0.283, BLUE), (0.0, 0.24, PINK)):
-        k.paint(band(lo, hi), col, on=["neck", "trunk", "hip"])
-    # the trunk's two broad stripes are loose rings on its slant, crisp where paint hatches
-    ax = unit(0.35, 0, 1)
-    for h, w, col in ((0.042, 0.028, BLUE), (-0.006, 0.03, PINK)):
-        rad = lambda v, h=h, w=w: BODY_R[0] * np.sqrt(np.clip(1 - ((h + (v - 0.5) * w) / BODY_R[2]) ** 2, 0.05, 1)) + 0.0035
-        V, F = ring_band(BODY_C + ax * h, ax, rad, w, thick=0.005)
-        V = BODY_C + (V - BODY_C) * np.array([1, BODY_R[1] / BODY_R[0], 1])
-        k.add(f"stripe{h}", (V, F), col, "body", fuse=False)
-    k.add("pompom", ell((-0.072, -0.03, 0.4), (0.03, 0.03, 0.03)), WHITE, "body")
-
-
-def arms(k):
-    for s, col in ((1, BLUE), (-1, PINK)):
-        sd = "R" if s > 0 else "L"
-        sh = np.array([0.03 * s, -0.005, 0.42])
-        el = np.array([0.085 * s, -0.05, 0.385])
-        wr = np.array([0.065 * s, -0.115, 0.34])
-        k.add("arm" + sd, tube([sh, el, wr], [0.014, 0.0125, 0.0125]), col, "arm" + sd)
-        # the glove: a puffed cuff and a soft hand of three lumps
-        k.add("cuff" + sd, ell(wr + (0.008 * s, -0.012, -0.004), (0.034, 0.03, 0.03)), WHITE, "arm" + sd)
-        for j, off in enumerate(((0.012, -0.045, -0.006), (-0.012, -0.042, 0.004), (0.022, -0.03, 0.016))):
-            k.add(f"glove{j}" + sd, ell(wr + np.array([off[0] * s, off[1], off[2]]), (0.022, 0.026, 0.02)), WHITE,
-                  "arm" + sd)
-
-
-def legs(k):
-    for s, col in ((1, PINK), (-1, BLUE)):
-        sd = "R" if s > 0 else "L"
-        bone = "leg" + sd
-        hip = np.array([0.03 * s, 0.0, 0.28])
-        knee = np.array([0.038 * s, 0.0, 0.17])
-        ankle = np.array([0.045 * s, 0.01, 0.06])
-        k.add("thigh" + sd, tube([hip, (hip + knee) / 2, knee], [0.02, 0.015, 0.0145]), WHITE, bone)
-        k.add("boot" + sd, tube([knee, (knee + ankle) / 2 + (0, 0, 0.005), ankle], [0.0145, 0.019, 0.026]), WHITE, bone)
-        k.add("foot" + sd, ell(ankle + (0.004 * s, -0.03, -0.035), (0.03, 0.045, 0.024)), WHITE, bone)
-        k.add("toe" + sd, tube([ankle + (0.004 * s, -0.06, -0.035), ankle + (0.006 * s, -0.095, -0.03),
-                                ankle + (0.006 * s, -0.112, -0.008)], [0.02, 0.013, 0.0105]), WHITE, bone)
-        # the ball at the knee, on a short white tie
-        ball = knee + (0.04 * s, -0.016, -0.004)
-        k.add("tie" + sd, tube([knee + (0.01 * s, 0, 0.0), ball], [0.0105, 0.0105]), WHITE, bone)
-        k.add("kneeball" + sd, ell(ball + (0.004 * s, -0.002, -0.004), (0.031, 0.031, 0.031)), col, bone,
-              fuse=False, surface="shell")
-
-
-def eyes(k, state):
-    """No face: the five states are patches of the ball's own white on its front, clear of the dots."""
-    look = eye_look(state, lambda u, v: np.tile(srgb(WHITE), (len(u), 1)), srgb(WHITE), srgb(WHITE))
+def frill(k, name, c, axis, long, short, waves, amp, bone, thick=0.008, tilt=None, dish=0.0):
+    """A ruffled disc about c: its edge waves in and out and up and down; long and short its half lengths."""
+    a = unit(*axis); x = unit(*(np.array(tilt) - a * (np.array(tilt) @ a))); y = np.cross(a, x); n, m = 72, 9; V, F, K = [], [], []
     for s in (1, -1):
-        d = unit(0.2 * s, -1, -0.35)
-        k.decal(HC + d * HRAD, d, (0.008, 0.008), look, eps=0.0012, rings=20, segs=56)
+        for j in range(m):
+            t = (j + 1) / m
+            for i in range(n):
+                p = 2 * math.pi * i / n; w = math.sin(waves * p) + 0.35 * math.sin((waves + 2) * p + 1.0); r = t * (1 + 0.07 * t * w); V.append(np.array(c) + x * math.cos(p) * long * r + y * math.sin(p) * short * r + a * (amp * t ** 2 * w - dish * t * t + s * thick * (0.5 - 0.3 * t))); K.append(srgb(WHITE) + (srgb(SHADE) - srgb(WHITE)) * (0.95 * max(0, -w) * t + (0.35 if s < 0 else 0) + 0.8 * max(0, 0.36 - t)))
+    for s in (0, 1):
+        o = s * n * m; V.append(np.array(c) + a * (1 - 2 * s) * thick * 0.5); K.append(srgb(SHADE))
+    for s in (0, 1):
+        o, cc = s * n * m, 2 * n * m + s
+        for i in range(n):
+            i2 = (i + 1) % n; f = [cc, o + i, o + i2]; F.append(f if s == 0 else f[::-1])
+            for j in range(m - 1):
+                f = [o + j * n + i, o + (j + 1) * n + i, o + (j + 1) * n + i2, o + j * n + i2]; F.append(f if s == 0 else f[::-1])
+    e = (m - 1) * n
+    for i in range(n):
+        i2 = (i + 1) % n; F.append([e + i, n * m + e + i, n * m + e + i2, e + i2])
+    k.bird.add(name, outward((np.array(V), F)), None, bone, tint=np.clip(np.array(K), 0, 1), fuse=False, surface="cloth")
+
+
+def blacephalon(src, out):
+    k = Kit(src, coat="cloth"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=WHITE: b.add(n, s, c, bone)
+    # the head: the ball and its studs
+    hc = np.array(at(272, 92, 0.012)); hr = 78 * Q; A("ball", ell(hc, (hr, hr, hr), sub=6), "head"); f1, f2 = unit(*(N * 0.72 + E * 0.68 + UP * -0.1)), unit(*(-E * 0.93 + N * 0.18 + UP * 0.16)); i_ = 0
+    for i in range(74):                                                            # studs spread evenly over the ball
+        z = 1 - 2 * (i + 0.5) / 74; r = math.sqrt(1 - z * z); p = i * 2.399963; v = np.array([r * math.cos(p), r * math.sin(p), z])
+        if v @ f1 > 0.80 or v @ f2 > 0.80:
+            continue
+        i_ += 1; k.add(f"stud{i}", ell(hc + v * hr, (6.6 * Q,) * 3, sub=2), PINK if i_ % 2 else BLUE, "head", fuse=False, surface="plastic")
+    # the collar, wide and tilted, its dark hole; the thin stalk of a neck
+    ax = unit(*(UP * 0.8 + E * 0.27 + N * 0.52)); lg = unit(*(E * 0.95 - UP * 0.32)); frill(k, "collar", at(238, 172, 0.0), ax, 158 * Q, 82 * Q, 8, 0.013, "body", 0.0085, lg, 0.012); V, F = ell((0, 0, 0), (1, 1, 1), sub=4); x = unit(*(lg - ax * (lg @ ax))); y = np.cross(ax, x); V = np.array(V); k.add("hole", (np.array(at(238, 172, 0.0)) + V[:, :1] * x * 17 * Q + V[:, 1:2] * y * 13 * Q + V[:, 2:3] * ax * 6 * Q, F), GREY, "body", fuse=False)
+    A("neck", tube([at(242, 186, -0.004), at(246, 232, 0.0), at(272, 268, 0.0), at(302, 292, 0.0)], [13 * Q, 16 * Q, 18 * Q, 28 * Q], seg=24, per=8)); A("motley", tube([at(300, 290, 0.0), at(330, 306, 0.0), at(332, 330, 0.0)], [30 * Q, 48 * Q, 46 * Q], seg=32, per=8)); A("trouL", tube([at(308, 326, 0.012), at(318, 354, 0.02), at(326, 384, 0.024)], [42 * Q, 24 * Q, 5 * Q], seg=26, per=8), "legL"); A("trouR", tube([at(350, 318, -0.008), at(368, 340, -0.012), at(382, 362, -0.014)], [36 * Q, 20 * Q, 5 * Q], seg=26, per=8), "legR")
+    k.add("pomA", ell(at(252, 270, 0.034), (27 * Q,) * 3, sub=5), WHITE, "body", fuse=False, surface="fur"); k.add("pomB", ell(at(316, 278, -0.05), (24 * Q,) * 3, sub=4), WHITE, "body", fuse=False, surface="fur")
+    # the legs: needles, a ball on each, shoes that curl
+    for n, L, d, BL, bc, T in (("legL", [(325, 376), (336, 424), (345, 462), (334, 496), (318, 520)], 0.024, (309, 438, 25), BLUE, [(318, 520), (296, 532), (276, 526), (270, 514)]), ("legR", [(381, 354), (376, 410), (372, 460), (374, 502), (378, 528)], -0.014, (386, 442, 26), PINK, [(376, 526), (392, 542), (410, 542), (414, 528)])):
+        A(n, tube([at(x, y, d) for x, y in L], [4.5 * Q, 8.5 * Q, 13 * Q, 15.5 * Q, 14 * Q], seg=20, per=8), n); A("shoe" + n, tube([at(x, y, d + 0.004 * i) for i, (x, y) in enumerate(T)], [15 * Q, 12.5 * Q, 7.5 * Q, 2 * Q], seg=20, per=8), n); A("heel" + n, ell(at(L[3][0] + (12 if n == "legL" else -12), L[3][1] - 4, d - 0.012), (9 * Q,) * 3), n); k.add("ball" + n, ell(at(BL[0], BL[1], d + 0.03), (BL[2] * Q,) * 3, sub=5), bc, n, fuse=False, surface="plastic")
+    # the arms, one pink and one blue, their cuffs and long curled hands
+    for n, L, d, col, cu, ca, H in (("armL", [(232, 196), (196, 196), (174, 244), (134, 232)], -0.02, PINK, (116, 214), unit(*(-E * 0.75 + UP * 0.62 + N * 0.2)), [(112, 208), (86, 196), (70, 172), (68, 146)]), ("armR", [(300, 222), (342, 260), (388, 270), (416, 264)], 0.02, BLUE, (424, 262), unit(*(E * 0.95 + UP * 0.2 + N * 0.24)), [(428, 262), (456, 250), (484, 246), (502, 226)])):
+        A(n, tube([at(x, y, d) for x, y in L], [8.5 * Q, 9 * Q, 9 * Q, 10 * Q], seg=18, per=8), n, col); frill(k, "cuff" + n, at(*cu, d), ca, 40 * Q, 40 * Q, 5, 0.006, n, 0.008, UP if n == "armR" else E, -0.006); A("hand" + n, tube([at(x, y, d) for x, y in H], [15 * Q, 18 * Q, 12.5 * Q, 1.5 * Q], seg=22, per=8), n)
+    # the motley's stripes, slanting round
+    X = lambda P: B.back(P)[0]
+    def stripe(P):
+        X_ = X(P); s = (X_[:, 1] + 0.28 * (X_[:, 0] - 300) + 260 * (P @ N) * 0.12 - 178) / 25.0; return s
+    for i, col in ((0, BLUE), (1, YELLOW), (2, PINK), (3, YELLOW)):
+        b.paint(lambda P, i=i: smoothstep(-0.05, 0.05, 0.5 - np.abs((stripe(P) - i + 1.5) % 4 - 1.5 - 0.0 + 0.0)), col, on=["neck", "motley", "trou"])
+    b.paint(lambda P: 0.6 * smoothstep(0.0, -0.05, P @ N), SHADE, on=["leg", "shoe", "hand", "heel"]); b.paint(lambda P: 0.45 * smoothstep(0.02, -0.09, P @ N) + 0.35 * smoothstep(130, 172, X(P)[:, 1]), SHADE, on=["ball"])
+    ob = b.build(voxel=0.0056, smooth=3, band=0.004, wband=0.03)
+    # the bursts: a star of points, blue behind pink, a yellow heart
+    n = 9; STAR = [((1.0 if i % 2 == 0 else 0.56) * math.cos(math.pi * i / n), (1.0 if i % 2 == 0 else 0.56) * math.sin(math.pi * i / n)) for i in range(2 * n)]
+    def look(u, v):
+        r, a = np.hypot(u, v), np.arctan2(v, u); t = np.abs(((a * n / math.pi) % 2) - 1); edge = 0.40 + 0.32 * t; c = np.tile(srgb(BLUE), (len(u), 1)); c[r < edge] = srgb(PINK); c[r < 0.27] = srgb(YELLOW); return c
+    D.eyes5(b, k.name, [(hc + f1 * hr, f1), (hc + f2 * hr, f2)], (0.056, 0.064), STAR, look, WHITE, PINK, rim=BLUE, rimwide=1.0, cut=(0.12, 0.35), shut=0.9, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":
-    src, dst = args()
-    k = Kit(src, coat="fur")
-    head(k)
-    head_marks(k)
-    body(k)
-    arms(k)
-    legs(k)
-    k.build(voxel=VOXEL, smooth=5, band=0.006, wband=0.04)
-    k.eye_states(lambda state: eyes(k, state))
-    k.export(dst)
+    blacephalon(*args())
