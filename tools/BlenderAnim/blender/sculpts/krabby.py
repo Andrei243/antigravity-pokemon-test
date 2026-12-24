@@ -1,157 +1,59 @@
-# Krabby sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Krabby (No. 98) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/krabby.py -- <the export's Krabby.glb> <out.glb>
-#
-# From the references: a small crab. A low round body, red-orange over the top and cream below, the line between them
-# across the front a little under the eyes with a small cream point rising into the orange on each side; two big white
-# eyes with small dark pupils, set on orange bumps at the top of the front; a little fork of two points on its crown.
-# Two big orange pincers held up high and out to the sides on thin pale arms, each a thick C opening in and down, dark
-# inside. Two thin pale legs a side, knobbed at the joints, splayed out to pointed feet.
-#
-# Written to be grown from (kingler.py imports it with sibling): the frame is in the constants and the functions that
-# take the kit; the build is under the main guard. Bones: root, body, arm{s}, leg{s}.
+# From its two pictures: a small crab with its fists up. Two hooked claws as big as its body held over it, dark inside;
+# an orange dome with two little horns over a pale jaw like a bowl, a fang at each side of it, and round staring eyes;
+# thin jointed legs. In the picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, unit, eye_look, args, outward, polygon
+from sculptkit import Kit, ell, tube, smoothstep, unit, outward, srgb, args, sibling
 
-ORANGE, CREAM, LIMB = "#E8703C", "#F2E8D8", "#DCD4CA"
-DARK, WHITE, INK, PUPIL = "#3A3A42", "#FAFAF6", "#2A1E1A", "#141014"
-
-X = np.array([1.0, 0, 0]); Z = np.array([0, 0, 1.0])
-
-# ---- the body: a low dome, wider than deep -------------------------------------------------------------------------
-BODY_C, BODY_R = np.array([0.0, 0.0, 0.135]), np.array([0.15, 0.122, 0.095])
-BUMP_C, BUMP_R = np.array([0.066, -0.07, 0.197]), np.array([0.05, 0.042, 0.046])
+L_ = sibling("latias"); U, C, D, g = L_.U, L_.C, L_.D, L_.g; squash = sibling("hydreigon").squash
+ORANGE, ORANGELT, ORANGEDK, CREAM, CREAMLT, CREAMDK, DARK, WHITE, INK = "#E8743C", "#F6A070", "#B04E22", "#E8D4B8", "#F6EADA", "#BCA284", "#46434A", "#F8F8F6", "#17131A"
+B = L_.Short(289, 548, 0.0019, 0.62); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def body(k, color=ORANGE):
-    k.add("body", ell(BODY_C, BODY_R), color, "body")
-    k.add("under", ell(BODY_C + (0, -0.01, -0.03), BODY_R * (0.94, 0.95, 0.7)), color, "body")
-    k.add("bump", ell(BUMP_C, BUMP_R), color, "body", mirror=True)
+def horn(b, name, L, R, d, bone, colour, shade, flat=0.75, surface="shell", light=None):
+    """A piece of claw or leg along L, lit from above; shared with kingler.py."""
+    sibling("hydreigon").B = B; P = [at(x, y, e) for (x, y), e in zip(L, d if hasattr(d, "__len__") else [d] * len(L))]; V, F = outward(squash(tube(P, [r * Q for r in R], seg=26, per=11), P, flat)); S = np.array(C.spline(P, per=14)); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = V - S[i]; o = o / np.maximum(1e-9, np.linalg.norm(o, axis=1))[:, None]; m = (0.75 * smoothstep(0.1, -0.9, o @ unit(*(N * 0.5 + UP * 0.8))))[:, None]; c = srgb(colour) * (1 - m) + srgb(shade) * m
+    if light:
+        h = (0.7 * smoothstep(0.72, 0.98, o @ unit(*(N * 0.6 + UP * 0.6 - E * 0.4))))[:, None]; c = c * (1 - h) + srgb(light) * h
+    b.add(name, (V, F), None, bone, tint=c, fuse=False, surface=surface)
 
 
-def cream_line(k, front=0.127, back=0.12, fangs=((0.075, 0.035, 0.018),), color=CREAM):
-    """The cream below a line round the body: low across the front, with points rising into the orange (|x|, rise,
-    half width each)."""
-    def mask(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        t = np.clip((y + 0.12) / 0.24, 0, 1)                      # 0 at the front, 1 at the back
-        line = front + (back - front) * t
-        frontness = np.clip(-y / 0.08, 0, 1)
-        for ax, rise, w in fangs:
-            line = line + rise * np.clip(1 - np.abs(np.abs(x) - ax) / w, 0, 1) * frontness
-        return inside(z - line, 0.0025)
-    k.paint(mask, color)
-
-
-def crown_fork(k, color=ORANGE):
-    """A little fork on the crown: a short stalk and two points leaning out."""
-    k.add("stalk", tube([(0, -0.035, 0.21), (0, -0.04, 0.247)], [0.026, 0.02]), color, "body")
-    k.add("prong", tube([(0.004, -0.04, 0.243), (0.02, -0.044, 0.275), (0.034, -0.046, 0.303)],
-                        [0.016, 0.012, 0.007]), color, "body", mirror=True)
-
-
-# ---- limbs: thin pale tubes with knobs at the joints (loose, so they keep their edges) -------------------------------
-def limb(k, name, pts, radii, bone, knobs=(), knob_r=0.019, color=LIMB):
-    k.add(name, outward(tube(pts, radii, seg=14, per=6)), color, bone, fuse=False, surface="shell")
-    for i in knobs:
-        k.add(f"{name}knob{i}", outward(ell(pts[i], (knob_r, knob_r, knob_r), sub=2)), color, bone, fuse=False,
-              surface="shell")
-
-
-LEGS = [  # hip at the body's side, knee, toe, for +X (y forward is -): short arches splayed out, two thick segments
-    ("legfront", (0.125, -0.045, 0.095), (0.185, -0.08, 0.13), (0.212, -0.105, 0.008)),
-    ("leghind", (0.125, 0.045, 0.095), (0.185, 0.075, 0.13), (0.212, 0.1, 0.008)),
-]
-
-
-def legs(k, legs=LEGS, r=(0.0225, 0.019, 0.015)):
-    for side, sn in ((1, "R"), (-1, "L")):
-        m = np.array([side, 1, 1.0])
-        for name, *pts in legs:
-            P = [np.array(p) * m for p in pts]
-            limb(k, name + sn, P, r, "leg" + sn, knobs=(1,), knob_r=0.024)
-            # a short toe forward at the foot
-            toe = P[-1] + np.array([0.014 * side, -0.02, 0.002])
-            k.add(name + sn + "toe", outward(tube([P[-2] * 0.2 + P[-1] * 0.8, toe], [0.013, 0.007], seg=10, per=4)),
-                  LIMB, "leg" + sn, fuse=False, surface="shell")
-
-
-# ---- the pincers: a thick C in the plane facing the front, opening in and down, dark inside, closed behind ---------
-def pincer(k, side, centre, rx, rz, r, opening=205.0, gap=32.0, color=ORANGE, inner=DARK, depth=None, name="claw"):
-    """side +1 on +X (armR), -1 on -X (armL). The C runs round from its lower finger's tip to its upper finger's,
-    away from the opening (degrees in its own plane: 0 out to the side, 90 up, 180 in toward the body)."""
-    sn = "R" if side > 0 else "L"
-    bone = "arm" + sn
-    out = X * side
-    c = np.array(centre, float) * np.array([side, 1, 1])
-    n = 15
-    ang = np.radians(opening + gap + np.linspace(0, 1, n) * (360 - 2 * gap))
-    P = [c + out * rx * math.cos(a) + Z * rz * math.sin(a) for a in ang]
-    t = np.linspace(0, 1, n)
-    # the lower finger short and thin, the upper one broad: the C thickest a little past its middle
-    R = r * np.clip(0.28 + 0.9 * np.sin(np.pi * np.clip(t * 0.96 + 0.02, 0, 1)) ** 0.7, 0, 1.0)
-    R[0] = r * 0.22; R[-1] = r * 0.26
-    R[-2] = r * 0.55
-    k.add(name + sn, outward(tube(P, R, seg=20, per=4)), color, bone, fuse=False, surface="shell")
-    d = depth or r
-    k.add(name + sn + "in", outward(ell(c + (0, -0.002, 0), (rx * 0.82, d * 0.6, rz * 0.82), sub=3)), inner, bone,
-          fuse=False, surface="shell")
-    k.add(name + sn + "back", outward(ell(c + (0, d * 0.62, 0), (rx * 0.9, d * 0.42, rz * 0.9), sub=3)), color, bone,
-          fuse=False, surface="shell")
-
-
-KRABBY_ARM = [(0.125, -0.04, 0.155), (0.2, -0.07, 0.2), (0.225, -0.085, 0.27)]
-KRABBY_CLAW = dict(centre=(0.21, -0.09, 0.36), rx=0.078, rz=0.092, r=0.05, gap=40.0)
-
-
-def arms_and_claws(k, arm=KRABBY_ARM, claws=(KRABBY_CLAW, KRABBY_CLAW)):
-    """claws: (+X's, -X's)."""
-    for side, spec in ((1, claws[0]), (-1, claws[1])):
-        sn = "R" if side > 0 else "L"
-        m = np.array([side, 1, 1.0])
-        a = arm if callable(arm) is False else arm(side)
-        limb(k, "arm" + sn, [np.array(p) * m for p in a], [0.017, 0.016, 0.015], "arm" + sn, knobs=(1,), knob_r=0.022)
-        pincer(k, side, **spec)
-
-
-# ---- the eyes: big white eyes with a thin dark rim and a small dark pupil, on the bumps ---------------------------
-CO, CW, CK, CP = srgb(ORANGE), srgb(WHITE), srgb(INK), srgb(PUPIL)
-EYE_N = unit(0.32, -1, 0.42)
-EYE_HALF = (0.031, 0.028)
-
-
-def krabby_eye(u, v):
-    c = np.tile(CK, (len(u), 1))
-    rr = np.sqrt(u * u + v * v)
-    c[rr < 0.84] = CW
-    c[((u + 0.1) / 0.36) ** 2 + ((v - 0.05) / 0.4) ** 2 < 1] = CP
-    return c
-
-
-def eye_centre():
-    return BUMP_C + EYE_N * np.array([BUMP_R[0], BUMP_R[1], BUMP_R[2]]) * 0.95
-
-
-def krabby_eyes(k):
-    def lay(state):
-        k.decal(eye_centre(), EYE_N, EYE_HALF, eye_look(state, krabby_eye, CO, CK, line=0.17), eps=0.005,
-                rings=20, segs=56, mirror=True)
-    return lay
+def seat(b):
+    """How far forward along the view the fused body stands at a point of the picture (krabby, kingler: fangs)."""
+    from mathutils import Vector
+    t = b.skin(0.0068, 4)
+    def d(x, y):
+        o = at(x, y, 0.6); h = t.ray_cast(Vector(o), Vector(-N))[0]; return 0.0 if h is None else 0.6 - (Vector(o) - h).length
+    return d
 
 
 def krabby(src, out):
-    k = Kit(src, coat="shell")
-    body(k)
-    cream_line(k)
-    crown_fork(k)
-    legs(k)
-    arms_and_claws(k)
-    k.build(voxel=0.0045, smooth=3, band=0.006)
-    k.eye_states(krabby_eyes(k))
-    k.export(out)
+    k = Kit(src, coat="shell"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=ORANGE: b.add(n, s, c, bone)
+    A("shell", ell(at(289, 446, 0.0), (104 * Q, 84 * Q, 48 * Q), sub=5)); A("jaw", ell(at(289, 476, 0.012), (100 * Q, 86 * Q, 41 * Q), sub=5), c=CREAM); A("lip", tube([at(196, 452, 0.05), at(240, 470, 0.15), at(289, 474, 0.17), at(338, 470, 0.15), at(382, 452, 0.05)], [12 * Q, 15 * Q, 16 * Q, 15 * Q, 12 * Q], seg=20, per=9), c=CREAM)
+    on = seat(b)
+    for i, x in enumerate((214, 364)):
+        s = -1 if i == 0 else 1; d = on(x, 456) - 0.012; A(f"fang{i}", tube([at(x - s * 6, 464, d), at(x + s * 1, 450, d + 0.004), at(x + s * 5, 431, d + 0.002)], [17 * Q, 12 * Q, 3 * Q], seg=16, per=8), c=CREAM); horn(b, f"spike{i}", [(289 + s * 22, 420), (289 + s * 22, 396), (289 + s * 18, 364)], [14, 11, 5], 0.02, "body", ORANGE, ORANGEDK, 1.0, light=ORANGELT)
+    M = lambda L, s: [(289 + s * (289 - x) if s > 0 else x, y) for x, y in L]
+    for t, bn, s, d in (("L", "armL", -1, 0.03), ("R", "armR", 1, 0.0)):
+        horn(b, "claw" + t, M([(176, 412), (138, 386), (126, 338), (150, 298), (196, 292), (236, 336)], s), [26, 35, 37, 32, 24, 1.5], d, bn, ORANGE, ORANGEDK, 0.85, light=ORANGELT); horn(b, "thumb" + t, M([(150, 396), (184, 404), (212, 392), (224, 364)], s), [27, 24, 17, 1.5], d, bn, ORANGE, ORANGEDK, 0.8, light=ORANGELT); horn(b, "palm" + t, M([(164, 384), (170, 350), (182, 324)], s), [24, 25, 16], d, bn, DARK, INK, 0.5)
+        for i, (L, R, dd) in enumerate((([(214, 462), (172, 470), (134, 466)], [11, 9, 11], (0.02, 0.04, 0.05)), ([(134, 468), (134, 440), (146, 414)], [11, 9, 13], (0.05, 0.044, 0.036)))):
+            horn(b, f"arm{t}{i}", M(L, s), R, [d + v for v in dd], bn, CREAM, CREAMDK, 1.0)
+        for j, (K, R, dd) in enumerate((([(210, 482), (164, 462), (132, 478)], [12, 10, 11], (0.06, 0.11, 0.13)), ([(212, 484), (160, 474), (120, 484)], [12, 10, 10], (-0.05, -0.1, -0.12)))):
+            e = K[2]; horn(b, f"thigh{t}{j}", M(K, s), R, dd, "leg" + t, CREAM, CREAMDK, 1.0); f = (100 - 8 * j, 532); horn(b, f"shin{t}{j}", M([e, ((e[0] + f[0]) / 2 - 3, (e[1] + f[1]) / 2), f], s), [12, 9, 9], [dd[2], dd[2] * 1.05, dd[2] * 1.08], "leg" + t, CREAM, CREAMDK, 1.0)
+            for m, (x, y) in enumerate(((70, 545), (84, 547))):
+                horn(b, f"toe{t}{j}{m}", M([f, ((f[0] + x) / 2, 537), (x, y)], s), [10, 8, 2], [dd[2] * 1.08, dd[2] * 1.1 + 0.01 * m, dd[2] * 1.1 + 0.016 * m], "leg" + t, CREAMLT, CREAMDK, 1.0)
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; rim = lambda P: 437 + 22 * np.exp(-((X(P)[:, 0] - 289) / 46) ** 2) * (dep(P) > 0); b.paint(lambda P: smoothstep(1.4, -1.4, X(P)[:, 1] - rim(P)), ORANGE, on=["shell", "jaw", "lip"]); b.paint(lambda P: smoothstep(-1.4, 1.4, X(P)[:, 1] - rim(P)), CREAM, on=["shell", "jaw", "lip"]); b.paint(lambda P: 0.55 * smoothstep(484, 520, X(P)[:, 1]), CREAMDK, on=["jaw", "shell"]); b.paint(lambda P: 0.5 * smoothstep(0.0, -0.13, dep(P)) * (X(P)[:, 1] < 446), ORANGEDK, on=["shell"]); b.paint(lambda P: 0.6 * np.exp(-((X(P)[:, 0] - 232) / 20) ** 2 - ((X(P)[:, 1] - 408) / 6) ** 2), ORANGELT, on=["shell"])
+    for s in (1, -1):
+        b.paint(lambda P, s=s: smoothstep(1.6, 0.8, np.abs(np.hypot((X(P)[:, 0] - 289 - s * 66) / 42, (X(P)[:, 1] - 516) / 26) - 1) * 26) * (dep(P) > 0), CREAMDK, on=["jaw"])
+    b.build(voxel=0.0062, smooth=4, band=0.004, wband=0.03)
+    EYE = [(-0.95, -0.55), (-1.0, 0.1), (-0.7, 0.75), (0.0, 1.0), (0.7, 0.75), (1.0, 0.1), (0.95, -0.55), (0.0, -0.7)]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); c[np.hypot(u + 0.12, v - 0.1) < 0.2] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(328, 424, 0.0), N * 0.95 + E * 0.18 + UP * 0.24), (at(250, 424, 0.0), N * 0.95 - E * 0.18 + UP * 0.24)], (0.0385, 0.036), EYE, look, ORANGE, rimwide=1.1, cut=(0.12, 0.5), shut=1.0, lw=0.22); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    krabby(src, out)
+    krabby(*args())

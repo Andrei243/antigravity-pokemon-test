@@ -1,164 +1,70 @@
-# Machoke sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Machoke (No. 67) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/machoke.py -- <the export's Machoke.glb> <out.glb>
-# Machop grown tall and heavy with muscle: the same blue-grey skin and red eyes, a long flat-topped head with a
-# jutting snout under one brown crest, red stripes on the forearms, black trunks and a champion's belt.
+# From its two pictures: a champion showing off his belt. A chest as broad as he is tall in the leg, shoulders like
+# melons, fists set on his hips and the elbows out; a small saurian head with a jaw full of trouble under a cropped tan
+# crest; thighs braced wide. In the picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, sheet, srgb, inside, smoothstep, unit, boxy, eye_look, args
+from sculptkit import Kit, ell, tube, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-src, out = args()
-k = Kit(src, coat="fur")
+L_ = sibling("latias"); U, C, D, g = L_.U, L_.C, L_.D, L_.g; blade = sibling("eternatus").blade
+SKIN, SKINLT, SKINDK, CREST, CRESTDK, BLACK, BELT, GOLD, GOLDDK, RED, MOUTH, WHITE, INK = "#A2A8C6", "#C2C8E0", "#767CA0", "#B8A47C", "#8A784E", "#26262E", "#34504C", "#F2CC3C", "#B8902A", "#D43A44", "#9A2C38", "#F6F4F0", "#17151C"
+B = L_.Short(275, 546, 0.0018, 0.84); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
-SKIN, CREST, INK, RED = "#A6B2CC", "#B0A080", "#26303C", "#E0454A"
-SHADOW, BLACK, BELT, GOLD, GOLDLINE = "#8592AE", "#26242C", "#2C4248", "#F0C840", "#B8902A"
-H = np.array([0, -0.02, 0.885])          # the head's centre
 
-# The body: a broad chest, swelling pecs, a narrower waist and hips
-k.add("chest", ell((0, 0.0, 0.66), (0.17, 0.12, 0.15)), SKIN, "body")
-k.add("pec", ell((0.07, -0.06, 0.675), (0.085, 0.065, 0.065), rot=(0, 0, -10)), SKIN, "body", mirror=True)
-k.add("waist", ell((0, 0.0, 0.53), (0.13, 0.1, 0.1)), SKIN, "body")
-k.add("hips", ell((0, 0.01, 0.44), (0.14, 0.11, 0.08)), SKIN, "body")
-# The great shoulders and the slope of muscle from the neck to them
-k.add("delt", ell((0.19, 0.0, 0.72), (0.085, 0.08, 0.075)), SKIN, "arm{s}", mirror=True)
-k.add("trap", ell((0.0, 0.02, 0.77), (0.13, 0.085, 0.06)), SKIN, "body")
+def machoke(src, out):
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=SKIN: b.add(n, s, c, bone); J = lambda n, s, bone, c, m="metal": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    # the trunk: a slab of a chest, a waist, the hips
+    A("chest", tube([at(204, 214, 0.012), at(276, 214, 0.0), at(350, 210, -0.012)], [46 * Q, 60 * Q, 48 * Q], seg=34, per=9)); A("pecL", ell(at(228, 232, 0.062), (47 * Q, 34 * Q, 37 * Q), sub=5)); A("pecR", ell(at(306, 232, 0.05), (47 * Q, 34 * Q, 37 * Q), sub=5)); A("core", tube([at(275, 232, 0.0), at(268, 284, 0.0), at(264, 322, 0.0)], [68 * Q, 58 * Q, 62 * Q], seg=34, per=9)); A("traps", tube([at(286, 188, -0.012), at(290, 150, 0.0)], [62 * Q, 42 * Q], seg=28, per=7)); A("hip", tube([at(236, 346, 0.0), at(300, 346, -0.004)], [42 * Q, 44 * Q], seg=26))
+    # the arms
+    for t, bn, L, R, D_ in (("L", "armL", [(190, 204), (156, 206), (118, 226), (100, 252), (106, 286), (118, 308)], (42, 42, 35, 32, 31, 27), (0.01, 0.012, 0.02, 0.034, 0.056, 0.07)), ("R", "armR", [(372, 200), (410, 202), (448, 226), (464, 256), (430, 284), (380, 304)], (45, 46, 39, 35, 34, 29), (-0.014, -0.012, 0.0, 0.016, 0.044, 0.07))):
+        A("arm" + t, tube([at(*p, d) for p, d in zip(L, D_)], [r * Q for r in R], seg=28, per=9), bn)
+    for t, bn, p, d, FG in (("L", "armL", (124, 324), 0.078, ((96, 346), (112, 354), (130, 356), (147, 350))), ("R", "armR", (346, 318), 0.086, ((314, 332), (326, 344), (342, 350), (358, 350)))):
+        A("fist" + t, ell(at(*p, d), (38 * Q, 32 * Q, 32 * Q), sub=5), bn)
+        for i, (x, y) in enumerate(FG):
+            A(f"knuckle{t}{i}", tube([at(x + (p[0] - x) * 0.45, y - 24, d + 0.026), at(x, y - 7, d + 0.032), at(x + 2, y + 3, d + 0.012)], [13 * Q, 13 * Q, 12 * Q], seg=16, per=7), bn)
+        A("thumb" + t, tube([at(p[0] + (24 if t == "L" else -16), p[1] - 14, d + 0.03), at(p[0] + (32 if t == "L" else -26), p[1] + 8, d + 0.036)], [12 * Q, 11.5 * Q], seg=16), bn)
+    # the legs, braced
+    for t, bn, L, R, D_ in (("L", "legL", [(228, 352), (188, 372), (146, 408), (146, 446), (156, 496), (152, 520)], (54, 57, 44, 40, 27, 26), (0.01, 0.03, 0.05, 0.04, 0.036, 0.036)), ("R", "legR", [(306, 352), (346, 380), (382, 424), (394, 460), (406, 500), (408, 522)], (56, 59, 45, 41, 28, 27), (-0.01, 0.0, 0.012, 0.004, 0.0, 0.0))):
+        A("leg" + t, tube([at(*p, d) for p, d in zip(L, D_)], [r * Q for r in R], seg=28, per=9), bn)
+    for t, bn, p, d, TO in (("L", "legL", (136, 526), 0.05, ((84, 533, 0.05), (94, 537, 0.074), (108, 540, 0.09), (124, 541, 0.1), (142, 540, 0.104))), ("R", "legR", (408, 530), 0.024, ((372, 540, 0.056), (388, 543, 0.066), (406, 544, 0.07), (424, 543, 0.066), (440, 540, 0.054)))):
+        A("foot" + t, ell(at(*p, d), ((44 if t == "L" else 36) * Q, 40 * Q, 18 * Q), sub=5), bn)
+        for i, (x, y, e) in enumerate(TO):
+            A(f"toe{t}{i}", ell(at(x, y, e), (10 * Q, 11 * Q, 9 * Q), sub=4), bn)
+    # the head
+    A("skull", tube([at(288, 140, 0.0), at(278, 110, 0.006), at(264, 104, 0.01)], [44 * Q, 41 * Q, 34 * Q], seg=30, per=9), "head"); A("muzzle", tube([at(262, 114, 0.01), at(228, 112, 0.018), at(202, 114, 0.024)], [30 * Q, 22 * Q, 15 * Q], seg=26, per=9), "head"); A("jaw", tube([at(280, 140, 0.004), at(242, 146, 0.016), at(210, 146, 0.022)], [28 * Q, 19 * Q, 12 * Q], seg=24, per=8), "head")
+    for i, (L, R) in enumerate((([(214, 96), (222, 78), (236, 72)], (6, 13, 13)), ([(230, 90), (240, 72), (256, 68)], (10, 15, 15)), ([(248, 86), (262, 70), (280, 68)], (14, 18, 17)), ([(268, 86), (286, 74), (306, 78)], (18, 21, 17)), ([(284, 96), (304, 92), (316, 104)], (17, 17, 9)))):
+        for s in (1, -1):
+            J(f"crest{i}{s}", tube([at(x, y, s * 0.012 + 0.006) for x, y in L], [r * Q for r in R], seg=20, per=8), "head", CREST if i % 2 == 0 else "#AC986E", "hair")
+    # the trunks, the belt, its buckle
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.4: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.paint(lambda P: 0.5 * smoothstep(0.0, -0.1, dep(P)), SKINDK, on=["chest", "core", "traps", "arm", "leg", "skull"])
+    cut = lambda P: np.interp(X(P)[:, 0], [180, 206, 262, 322, 352], [312, 330, 392, 338, 312]); b.paint(lambda P: smoothstep(1.4, -1.4, X(P)[:, 1] - cut(P)) * (X(P)[:, 1] > 290), BLACK, on=["core", "hip", "leg"])
+    c = np.array(at(266, 294, 0.0)); J("belt", lathe(c, unit(*(UP + E * 0.03)), [(0, -20 * Q), (62.5 * Q, -20 * Q), (65.5 * Q, -14 * Q), (65.5 * Q, 14 * Q), (62.5 * Q, 20 * Q), (0, 20 * Q)], seg=48), "body", BELT, "leather")
+    bd = unit(*(N * 0.94 - E * 0.34)); bc = c + bd * 66 * Q; ex = unit(*np.cross(UP, bd)); J("buckle", lathe(bc, bd, [(0, -0.01), (29 * Q, -0.01), (29 * Q, 0.004), (24 * Q, 0.008), (21 * Q, 0.005), (16 * Q, 0.005), (13 * Q, 0.0085), (0, 0.0085)], seg=36), "body", GOLD)
+    for i, a in enumerate((-0.98, 0.62, 1.05, 2.2, 3.1, -1.9)):
+        q = unit(*(N * math.cos(a) + E * math.sin(a))); J(f"stud{i}", lathe(c + q * 65.5 * Q, q, [(0, -0.004), (8.5 * Q, -0.004), (8 * Q, 0.003), (0, 0.0045)], seg=20), "body", GOLD)
+    J("p", tube([bc + bd * 0.0095 + ex * x * Q + UP * z * Q for x, z in ((-4, -2), (-4, 26), (6, 26), (7, 16), (-3, 14))], [2.6 * Q] * 5, seg=10, per=4), "body", RED)
+    # the veins that stand on his arms, the parting of the breast, the mouth
+    for O, on in (([(108, 214), (142, 190), (146, 194), (112, 219)], "armL"), ([(110, 230), (148, 206), (151, 211), (114, 235)], "armL"), ([(76, 246), (92, 226), (90, 262), (84, 280)], "armL"), ([(98, 246), (104, 246), (106, 282), (100, 284)], "armL"), ([(116, 246), (122, 244), (126, 272), (121, 276)], "armL"), ([(396, 226), (440, 230), (442, 236), (398, 233)], "armR"), ([(404, 246), (450, 230), (454, 236), (408, 252)], "armR"), ([(396, 266), (462, 236), (464, 243), (400, 273)], "armR"), ([(404, 280), (470, 250), (470, 258), (412, 286)], "armR"), ([(442, 198), (464, 218), (462, 224), (440, 204)], "armR")):
+        b.paint(poly(O, 0.0, 1.0), RED, on=[on])
+    b.paint(poly([(192, 126), (214, 130), (250, 130), (290, 134), (284, 142), (240, 146), (206, 142), (194, 138)], 0.0, 1.1), MOUTH, on=["skull", "muzzle", "jaw"])
+    for x, y, r in ((222, 204, 22), (322, 202, 22), (404, 180, 18), (152, 186, 15), (180, 350, 18), (346, 354, 18)):
+        b.paint(lambda P, x=x, y=y, r=r: 0.6 * np.exp(-((X(P)[:, 0] - x) / r) ** 2 - ((X(P)[:, 1] - y) / (r * 0.55)) ** 2) * (dep(P) > 0), SKINLT, on=["pec", "chest", "arm", "leg"])
+    from mathutils import Vector
+    tree = b.skin(0.0062, 4); hit = lambda x, y: np.array(tree.ray_cast(Vector(np.array(at(x, y, 0.0)) + N * 0.6), Vector(-N))[0])
+    for i, (x, y, L) in enumerate(((200, 127, 13), (222, 129, 17), (212, 143, -9), (204, 142, -8), (240, 130, 8))):
+        h = hit(x, y); blade(b, f"fang{i}", h - N * 0.004, h + N * 0.002 - UP * L * Q, 5 * Q, 4 * Q, E, "head", WHITE, mid=0.25)
+    Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at; Z.seams(k, tree, [[(266, 206), (267, 232), (266, 262)], [(188, 258), (222, 268), (258, 262)], [(276, 262), (312, 268), (346, 256)]], 0.0, "body", 0.0011); Z.seams(k, tree, [[(204, 104), (208, 107)]], 0.0, "head", 0.0022)
+    ob = b.build(voxel=0.0062, smooth=4, band=0.004, wband=0.036)
+    for t in ("armR", "armL", "legR", "legL"):
+        C.share(ob, t, "body", 0.8)
+    EYE = [(-1.0, -0.25), (0.0, 0.3), (1.0, 0.85), (0.95, 0.0), (0.6, -0.65), (-0.3, -0.75)]
+    def look(u, v):
+        cc = np.tile(srgb("#F8F6F4"), (len(u), 1)); q = np.hypot((u - 0.0) / 0.5, (v + 0.08) / 0.62); cc[q < 1] = srgb("#D8323C"); cc[np.hypot(u / 0.13, (v + 0.08) / 0.5) < 1] = srgb(INK); return cc
+    L_.eyes(b, k, B, [(at(254, 104, 0.01), N * 0.94 - E * 0.34), (at(254, 104, 0.0), -N * 0.94 - E * 0.34)], (0.0305, 0.0215), EYE, look, SKIN, rimwide=1.16, cut=(0.12, 0.5), shut=1.0, lw=0.24); k.export(out)
 
-# The head on a thick neck: long, flat on top, a heavy brow, a snout jutting forward like a crocodile's
-k.add("neck", ell((0, 0.0, 0.8), (0.08, 0.075, 0.06)), SKIN, "head")
-def flattop(V):
-    V = boxy(2.6)(V)
-    V[:, 2] = np.minimum(V[:, 2], 0.82)
-    return V
-k.add("head", ell(H, (0.1, 0.105, 0.095), deform=flattop), SKIN, "head")
-def snoutf(V):
-    V = boxy(2.4)(V)
-    V[:, 0] *= 1 + 0.18 * V[:, 1]            # narrower toward the front
-    return V
-k.add("snout", ell((0, -0.115, 0.845), (0.075, 0.085, 0.052), rot=(-6, 0, 0), deform=snoutf), SKIN, "head")
-k.add("jaw", ell((0, -0.085, 0.8), (0.068, 0.07, 0.035)), SKIN, "head")
-# A brow ridge over each eye
-k.add("brow", ell((0.052, -0.09, 0.917), (0.045, 0.028, 0.018), rot=(0, 0, -15)), SKIN, "head", mirror=True)
 
-# The crest: one broad plate of brown bone along the crown, flat-sided, its front a blunt edge over the brow
-def crestf(V):
-    V = boxy(3.0)(V)
-    V[:, 2] = np.maximum(V[:, 2], -0.4)
-    return V
-k.add("crest", ell((0, 0.005, 0.955), (0.065, 0.1, 0.05), rot=(-8, 0, 0), deform=crestf), CREST, "head",
-      surface="shell")
-
-# The arms: bulging upper arms, elbows out, heavy forearms down to big fists held in front of the hips
-SH = np.array([0.19, 0.0, 0.71]); EL = np.array([0.295, -0.02, 0.555]); WR = np.array([0.275, -0.095, 0.415])
-k.add("upper", tube([SH, (SH + EL) / 2 + [0.01, 0, 0], EL], [0.06, 0.068, 0.058]), SKIN, "arm{s}", mirror=True)
-k.add("biceps", ell((0.245, -0.045, 0.64), (0.055, 0.05, 0.065), rot=(0, 30, 0)), SKIN, "arm{s}", mirror=True)
-k.add("fore", tube([EL, EL + (WR - EL) * 0.4 + [0.012, 0, 0], WR], [0.06, 0.07, 0.055]), SKIN, "arm{s}", mirror=True)
-FC = np.array([0.27, -0.115, 0.36])
-k.add("fist", ell(FC, (0.07, 0.07, 0.068), deform=boxy(2.6)), SKIN, "arm{s}", mirror=True)
-k.add("thumb", ell((0.22, -0.16, 0.37), (0.022, 0.028, 0.03)), SKIN, "arm{s}", mirror=True)
-for i, x in enumerate((0.235, 0.265, 0.295)):
-    k.add(f"knuckle{i}", ell((x, -0.17, 0.345), (0.017, 0.02, 0.034)), SKIN, "arm{s}", mirror=True)
-
-# The legs: thick thighs, a bowed stance, heavy calves down to big flat feet with three toes
-HP = np.array([0.1, 0.0, 0.42]); KN = np.array([0.15, -0.03, 0.22]); AN = np.array([0.14, 0.0, 0.07])
-k.add("thigh", tube([HP, (HP + KN) / 2 + [0.01, 0, 0], KN], [0.08, 0.082, 0.062]), SKIN, "leg{s}", mirror=True)
-k.add("shin", tube([KN, (KN + AN) / 2 + [0, 0.015, 0], AN], [0.062, 0.062, 0.048]), SKIN, "leg{s}", mirror=True)
-k.add("foot", ell((0.145, -0.04, 0.035), (0.07, 0.11, 0.036)), SKIN, "leg{s}", mirror=True)
-for i, (x, y) in enumerate([(0.115, -0.135), (0.148, -0.145), (0.18, -0.13)]):
-    k.add(f"toe{i}", ell((x, y, 0.028), (0.02, 0.024, 0.024)), SKIN, "leg{s}", mirror=True)
-
-# The champion's belt: a loose band round the waist, the buckle a gold plate standing proud of the front
-def belt_at(u, v):
-    a = 2 * math.pi * u
-    rx, ry = 0.142, 0.115
-    return np.stack([np.cos(a) * rx, np.sin(a) * ry + 0.005, 0.483 + (v - 0.5) * 0.045 + 0 * u], -1)
-k.add("belt", sheet(belt_at, 97, 3, 0.012), BELT, "body", fuse=False, surface="leather")
-def plate(V):
-    return boxy(2.2)(V)
-k.add("buckle", ell((0, -0.112, 0.485), (0.052, 0.016, 0.038), deform=plate), GOLD, "body", surface="metal")
-
-# The trunks: black from the belt down over the hips, cut high on the thigh, painted with a crisp edge
-def trunks(P):
-    x, y, z = P[:, 0], P[:, 1], P[:, 2]
-    ax = np.abs(x)
-    leg_cut = 0.335 + 0.07 * np.clip((ax - 0.04) / 0.14, 0, 1)        # a little higher toward the outer thigh
-    m = inside(z - 0.485, 0.004) * inside(leg_cut - z, 0.007) * inside(ax - 0.205, 0.004)
-    return m
-k.paint(trunks, BLACK)
-# the buckle's gold back over it
-k.paint(lambda P: inside(np.abs(P[:, 0]) - 0.054, 0.0025) * inside(np.abs(P[:, 2] - 0.485) - 0.04, 0.0025)
-        * smoothstep(-0.105, -0.115, P[:, 1]), GOLD, on=["buckle"])
-
-# Muscle lines: a shallow shade down the middle of the chest, under the pecs and across the abs
-def lines(P):
-    x, y, z = P[:, 0], P[:, 1], P[:, 2]
-    front = smoothstep(-0.05, -0.09, y)
-    mid = inside(np.abs(x) - 0.005, 0.003) * inside(np.abs(z - 0.64) - 0.06, 0.004)
-    under = inside(np.abs(z - (0.61 + 0.25 * (np.abs(x) - 0.07) ** 2 * 10)) - 0.004, 0.003) * inside(np.abs(x) - 0.13, 0.004) * smoothstep(0.01, 0.02, np.abs(x))
-    abs_ = inside(np.abs(z - 0.545) - 0.003, 0.003) * inside(np.abs(x) - 0.06, 0.004)
-    return np.maximum(np.maximum(mid, under), abs_) * front * 0.75
-k.paint(lines, SHADOW, on=["chest", "pec", "waist"])
-
-# The red stripes round the outer forearms: three slanting bands on one patch an arm
-CS, CR = srgb(SKIN), srgb(RED)
-def stripes(u, v):
-    c = np.tile(CS, (len(u), 1))
-    for y in (0.55, 0.0, -0.55):
-        line = y + 0.55 * u
-        span = np.abs(u) < 0.85 - 0.25 * np.abs(y)
-        c[span & (np.abs(v - line) < 0.11)] = CR
-    return c
-SC = np.array([0.29, -0.06, 0.49])
-k.decal(SC + unit(1, -0.25, 0.1) * 0.06, unit(1, -0.25, 0.1), (0.045, 0.06), stripes, up=(-0.1, -0.35, 1),
-        eps=0.003, rings=24, segs=72, mirror=True)
-
-# The buckle's face: gold rings and a red mark in the middle
-CG, CL = srgb(GOLD), srgb(GOLDLINE)
-def buckle(u, v):
-    r = np.sqrt(u * u + v * v)
-    c = np.tile(CG, (len(u), 1))
-    c[np.abs(r - 0.85) < 0.06] = CL
-    c[np.abs(r - 0.55) < 0.05] = CL
-    c[r < 0.3] = srgb("#D8343A")
-    c[(r < 0.3) & (u > -0.05) & (u < 0.08) & (v < 0.2)] = CG          # a pale stroke through it
-    return c
-k.decal((0, -0.128, 0.485), (0, -1, 0), (0.034, 0.034), buckle, eps=0.003, rings=18, segs=60)
-
-# The mouth: a long hollow along the snout's front, a little open, red within; two fangs hang from its upper edge
-def grin(V):
-    V = V.copy()
-    V[:, 2] += 0.5 * V[:, 0] ** 2
-    return V
-k.add("mouth", ell((0, -0.185, 0.818), (0.06, 0.04, 0.012), rot=(-8, 0, 0), deform=grin), "#B8404C", "head",
-      carve=True)
-for s in (1, -1):
-    def fangf(V):
-        V = V.copy()
-        t = np.clip(-V[:, 2], 0, 1)                # drawn to a point downward
-        V[:, 0] *= 1 - 0.75 * t; V[:, 1] *= 1 - 0.6 * t
-        return V
-    k.add(f"fang{s}", ell((0.034 * s, -0.188, 0.816), (0.008, 0.006, 0.014), deform=fangf), "#F6F4EE", "head",
-          fuse=False)
-
-# The eyes: Machop's, a red iris in a dark rim and a dark pupil, the brow's line slanting down toward the inner
-# corner, smaller and narrower under the heavier brow
-WHITE, IRIS, RIM, DARK = np.array([1.0, 1.0, 1.0]), srgb(RED), srgb("#A8242E"), srgb("#1C1418")
-def eye(u, v):
-    r = (u / 0.95) ** 2 + (v / 0.8) ** 2
-    c = np.tile(CS, (len(u), 1))
-    c[r < 1] = srgb(INK)
-    c[r < 0.72] = RIM
-    c[r < 0.5] = IRIS
-    c[((u + 0.05) / 0.24) ** 2 + ((v + 0.02) / 0.3) ** 2 < 1] = DARK
-    c[((u + 0.22) / 0.12) ** 2 + ((v - 0.22) / 0.12) ** 2 < 1] = WHITE
-    brow = 0.45 + 0.3 * u                 # lower at the inner corner (u < 0)
-    c[(v > brow) & (r < 1.3)] = CS
-    c[(np.abs(v - brow) < 0.13) & (r < 1.15)] = srgb(INK)
-    return c
-de = unit(0.62, -0.77, 0.08)
-E = np.array([0.058, -0.088, 0.888])
-def eyes(state):
-    k.decal(E, de, (0.026, 0.026), eye_look(state, eye, CS, srgb(INK)), eps=0.007, rings=20, segs=56, mirror=True)
-
-k.build(voxel=0.0075)
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    machoke(*args())
