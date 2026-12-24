@@ -1,167 +1,47 @@
-# Galarian Zapdos sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Zapdos-Galar sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/zapdosgalar.py -- <the export's Zapdos-Galar.glb> <out.glb>
-# Zapdos's kin on zapdos.py's frame (its starburst wing over a black one behind, spikes for feathers, the black patch
-# round a fierce eye): a great orange running bird leaning forward, its body bristling with jagged feathers that hang
-# over black haunches, a long curving neck to a spiky head with a crest swept back, a long thin black beak held level,
-# yellow eyes in a black mark slanting toward the beak, jagged orange wings half raised with a black lightning bolt on
-# each, black spikes behind them and behind the tail's orange ones, and long thick black legs bent at the hock on great
-# black feet whose talons are yellow over a red band.
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): a road runner that kicks. It is
+# at full tilt, one black leg thrown out in front with a foot as big as its body and four yellow claws, the other going away
+# behind; orange feathers in points everywhere, laid over black ones; a bolt of black on the wing; a head
+# like a flame with a hard yellow eye, and a black beak as straight as a rapier.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, slab, lathe, srgb, inside, tri, unit, sibling, args
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-z = sibling("zapdos_first")
-a = z.a
-sp = a.sp
-
-ORANGE, ORANGE2, BLACK, GREY = "#EE6A34", "#E05A2A", "#2A2428", "#5E5460"
-BEAK, TALON, BAND = "#1E1A20", "#F6CC22", "#E24A26"
-YELLOW, PUPIL, WHITE = "#F8D828", "#16120E", "#FBFBF8"
-
-H = np.array([0, -0.255, 0.955])          # the head's centre, high and forward on its neck (the joint (0, -0.1, 0.8))
-HR = np.array([0.086, 0.094, 0.08])     # half as large again as the old sculpt's: a small head on a neck is lost
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, across, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.across, nf.sharp
+turned = sibling("celesteela").turned
+ORANGE, ORANGEDK, ORANGELT, BLACK, BLACKLT, BLACKDK, YELLOW, YELLOWDK, INK = "#F26A2C", "#B8431A", "#FF9A58", "#2C2826", "#4C4642", "#181412", "#F8DC22", "#C8A010", "#100C0C"
+q = 0.00238
 
 
-def spike(k, name, base, tip, w, t, colour, bone):
-    k.add(name, sp.spike(base, tip, w, t, up=(0, -1, 0) if abs(unit(*(np.array(tip) - base))[1]) < 0.9 else (0, 0, 1)),
-          colour, bone, fuse=False)
-
-
-ELEV, SWEEP = 26, 34
-WANG = [-35, -8, 20, 48, 76]
-WLEN = [0.36, 0.5, 0.47, 0.38, 0.27]
-WWID = [14, 15, 14, 13, 12]
-# a black lightning bolt across the wing's face, in (along the span, along the chord)
-BOLT = [(0.07, 0.035), (0.14, -0.005), (0.16, 0.045), (0.24, 0.0), (0.245, 0.045), (0.165, 0.095), (0.145, 0.045),
-        (0.075, 0.085)]
-
-
-def legs(k):
-    """Great black haunches fused into the hips, a thick shin down and back to the hock, the foot's bone forward and
-    down to great black toes, each with a yellow talon over a red band."""
-    for s, n in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        bone = f"leg{n}"
-        hip = np.array([0.095, 0.0, 0.55]) * m
-        hock = np.array([0.115, 0.12, 0.26]) * m
-        foot = np.array([0.11, -0.03, 0.055]) * m
-        k.add(f"haunch{n}", ell(hip + np.array([0.0, 0.02, -0.075]), (0.098, 0.12, 0.15), rot=(18, 0, 0)), BLACK, bone)
-        k.add(f"shin{n}", tube([hip + (0, 0.01, -0.08), (hip + hock) / 2 + (0.005 * s, 0.02, 0), hock],
-                               [0.078, 0.06, 0.046]), BLACK, bone)
-        k.add(f"tarsus{n}", tube([hock, (hock + foot) / 2, foot], [0.046, 0.04, 0.038]), BLACK, bone)
-        k.add(f"ball{n}", ell(foot + (0, 0, 0.0), (0.045, 0.05, 0.035)), BLACK, bone)
-        for j, (ang, L) in enumerate(((-34, 0.1), (0, 0.12), (34, 0.1), (180, 0.07))):
-            r = math.radians(ang)
-            d = np.array([math.sin(r) * s, -math.cos(r), 0])
-            tip = foot + d * L + (0, 0, -0.025)
-            k.add(f"toe{n}{j}", tube([foot, foot + d * L * 0.55 + (0, 0, 0.006), tip], [0.026, 0.024, 0.021]), BLACK,
-                  bone)
-            cd = unit(*(d + (0, 0, -0.7)))
-            k.add(f"band{n}{j}", lathe(tip - cd * 0.006, cd, [(0, 0), (0.022, 0), (0.022, 0.014), (0, 0.014)], seg=20),
-                  BAND, bone, fuse=False, surface="shell")
-            k.add(f"talon{n}{j}", lathe(tip + cd * 0.008, cd, [(0, 0), (0.02, 0), (0.014, 0.022), (0.006, 0.04),
-                                                                (0, 0.05)], seg=20), TALON, bone, fuse=False,
-                  surface="shell")
-        # a light zigzag down the haunch's outer side
-        c = hip + np.array([0.0, 0.0, -0.03])
-        k.paint((lambda c, s: lambda P: inside(np.abs((P[:, 1] - c[1]) - 0.02 * tri((P[:, 2] - c[2]) / 0.05)) - 0.006,
-                                                  0.0025)
-                 * inside(np.abs(P[:, 2] - c[2]) - 0.075, 0.004) * (s * P[:, 0] > abs(c[0]) + 0.04))(c, s), GREY,
-                on=[f"haunch{n}"])
-
-
-def galar(src, out):
-    k = Kit(src, coat="fur")
-
-    # The trunk leaning forward, its chest up into the neck; the long neck curving up to the head
-    k.add("body", ell((0, 0.02, 0.645), (0.155, 0.185, 0.145), rot=(-10, 0, 0)), ORANGE, "body")
-    k.add("chest", ell((0, -0.13, 0.72), (0.115, 0.1, 0.115)), ORANGE, "body")
-    k.add("neck", tube([(0, -0.14, 0.78), (0, -0.2, 0.86), H + (0, 0.035, -0.04)], [0.07, 0.058, 0.056]), ORANGE,
-          "head")
-    k.add("head", ell(H, HR), ORANGE, "head")
-    # the black under the trunk, between the haunches
-    k.paint(lambda P: inside(P[:, 2] - 0.56, 0.006) * inside(np.abs(P[:, 0]) - 0.12, 0.01), BLACK, on=["body"])
-
-    # The crest: jagged spikes swept back and up off the crown and down the nape, short ones under the jaw
-    for i, (d, L, w) in enumerate([((0, 0.8, 0.7), 0.17, 0.06), ((0.45, 0.85, 0.5), 0.15, 0.055),
-                                   ((-0.45, 0.85, 0.5), 0.15, 0.055), ((0.0, 0.5, 1.0), 0.13, 0.055),
-                                   ((0.7, 0.7, 0.05), 0.12, 0.05), ((-0.7, 0.7, 0.05), 0.12, 0.05),
-                                   ((0.5, 0.6, -0.6), 0.1, 0.045), ((-0.5, 0.6, -0.6), 0.1, 0.045),
-                                   ((0.0, 0.2, -1.0), 0.09, 0.045)]):
-        dd = unit(*d)
-        base = H + dd * HR * 0.55 + (0, 0.02, 0)
-        spike(k, f"crest{i}", base, base + dd * (L + 0.04), w, 0.02, ORANGE, "head")
-
-    # The long thin black beak, held level and a little up
-    B = H + (0, -0.085, -0.012)
-    D = unit(0, -1, 0.12)
-    k.add("beak", tube([B, B + D * 0.08, B + D * 0.17, B + D * 0.235], [0.024, 0.015, 0.008, 0.002], seg=20), BEAK,
-          "head", fuse=False, surface="shell")
-
-    # Feathers bristling over the trunk and hanging over the haunches, black ones behind between them
-    for i, (d, L, w) in enumerate([((0.95, -0.2, -0.5), 0.16, 0.07), ((-0.95, -0.2, -0.5), 0.16, 0.07),
-                                   ((0.8, 0.35, -0.65), 0.16, 0.07), ((-0.8, 0.35, -0.65), 0.16, 0.07),
-                                   ((0.45, -0.8, -0.55), 0.13, 0.065), ((-0.45, -0.8, -0.55), 0.13, 0.065),
-                                   ((0.0, -0.85, -0.6), 0.12, 0.06), ((0.9, 0.1, 0.25), 0.12, 0.06),
-                                   ((-0.9, 0.1, 0.25), 0.12, 0.06), ((0.5, -0.75, 0.1), 0.11, 0.055),
-                                   ((-0.5, -0.75, 0.1), 0.11, 0.055)]):
-        dd = unit(*d)
-        base = np.array([0, -0.03, 0.65]) + dd * np.array([0.13, 0.16, 0.12])
-        spike(k, f"plume{i}", base, base + dd * L * 1.25 + (0, 0, -0.05), w, 0.022, ORANGE if i % 3 else ORANGE2, "body")
-    for i, (d, L) in enumerate([((0.85, 0.1, -0.55), 0.15), ((-0.85, 0.1, -0.55), 0.15), ((0.6, -0.6, -0.55), 0.12),
-                                ((-0.6, -0.6, -0.55), 0.12)]):
-        dd = unit(*d)
-        base = np.array([0, -0.03, 0.63]) + dd * np.array([0.11, 0.14, 0.1])
-        spike(k, f"plumeblack{i}", base, base + dd * L + (0, 0, -0.02), 0.045, 0.018, BLACK, "body")
-
-    # The jagged wings half raised and swept back: an orange starburst, a black one behind, a black bolt on the face
-    ex, ez = a.wing_axes(ELEV, SWEEP, (0.3, 0.12, -1.0))
-    n = np.cross(ex, ez)
-    if n[1] < 0:
-        n = -n
-    root = np.array([0.12, -0.02, 0.75])
-    k.add("wing", slab(z.star(WANG, WLEN, WWID, root=0.24, inner=0.12), root, ex, ez, 0.034), ORANGE, "wing{s}", fuse=False,
-          mirror=True)
-    k.add("wingblack", slab(z.star([w + 14 for w in WANG[:4]], [l * 0.82 for l in WLEN[:4]], [8] * 4, root=0.14,
-                                   start=-25, end=90), root + n * 0.022, ex, ez, 0.02), BLACK, "wing{s}", fuse=False,
-          mirror=True)
-    k.add("bolt", slab([(p * 0.85 + 0.02, q * 0.85 + 0.005) for p, q in BOLT], root, ex, ez, 0.046), BLACK, "wing{s}", fuse=False, mirror=True)
-    k.add("shoulder", ell(root + ex * 0.02, (0.055, 0.06, 0.055)), ORANGE, "wing{s}", mirror=True)
-
-    # The tail: orange spikes back and down, black ones between
-    TB = np.array([0, 0.17, 0.66])
-    for i, (d, L) in enumerate([((0, 1, -0.25), 0.24), ((0.4, 1, -0.1), 0.2), ((-0.4, 1, -0.1), 0.2),
-                                ((0.35, 0.9, -0.6), 0.17), ((-0.35, 0.9, -0.6), 0.17)]):
-        dd = unit(*d)
-        spike(k, f"tail{i}", TB, TB + dd * L, 0.07, 0.022, ORANGE, "tail")
-    for i, (d, L) in enumerate([((0.2, 1, -0.45), 0.2), ((-0.2, 1, -0.45), 0.2)]):
-        dd = unit(*d)
-        spike(k, f"tailblack{i}", TB + (0, 0.02, 0), TB + dd * L, 0.045, 0.018, BLACK, "tail")
-    k.add("rump", ell(TB + (0, -0.03, 0.0), (0.07, 0.06, 0.06)), ORANGE, "tail")
-
-    legs(k)
-
-    # The eyes: yellow under a fierce brow in a black mark that runs forward toward the beak
-    de = unit(0.55, -0.8, 0.15)
-    E = a.eye_at(H, HR, de)
-    for s in (1, -1):
-        m = np.array([s, 1, 1.0])
-        k.decal(E * m + (0, -0.004, -0.002), de * m, (0.05, 0.03), BLACK, up=unit(-0.4 * s, 0, 1), eps=0.004, rings=8,
-                segs=40)
-
-    def look(u, v):
-        c = np.tile(srgb(YELLOW), (len(u), 1))
-        c[((u + 0.25) / 0.3) ** 2 + ((v + 0.1) / 0.45) ** 2 < 1] = srgb(PUPIL)
-        return c
-    def eyes(state):
-        sp.lay_eyes(k, state, E, de, (0.032, 0.024), look, lambda u: 0.2 + 0.45 * u, lambda u: -0.1 + 0.6 * u,
-                    srgb(BLACK), srgb(YELLOW))
-
-    k.build(voxel=0.0072, band=0.006)
-    k.eye_states(eyes)
+def zapdosgalar(src, out):
+    k = Kit(src, coat="fur"); b = lx.Beast(k); V = Low(b, q, 265, 486, flip=True, slope=0.42)
+    V.lump("trunk", "body", 268, 226, 0, (64, 58, 52), ORANGE, 0, sub=5, fuse=True); V.flesh("rump", "body", [(232, 236, 0, 52), (200, 262, 0, 40), (176, 288, 0, 22)], ORANGE, seg=24); V.flesh("neck", "head", [(300, 200, 0, 36), (330, 172, 0, 25), (350, 142, 0, 18), (364, 112, 0, 20)], ORANGE, seg=22); V.lump("skull", "head", 378, 88, 0, (37, 28, 30), ORANGE, 4, sub=4, fuse=True); V.flesh("bill", "head", [(396, 88, 0, 16), (412, 90, 0, 10), (424, 90, 0, 7)], ORANGE, seg=18); face = b.skin(0.0105, 4)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; on = ["trunk", "rump", "neck", "skull"]; b.paint(lambda P: 0.55 * smoothstep(0, -48, D(P)), ORANGEDK, on=on); b.paint(lambda P: 0.55 * smoothstep(250, 296, Y(P)), ORANGEDK, on=["trunk", "rump"]); b.paint(lambda P: 0.5 * np.exp(-(((X(P) - 270) / 34) ** 2 + ((Y(P) - 200) / 16) ** 2)) * (D(P) > 0), ORANGELT, on=["trunk"]); b.paint(lambda P: 0.45 * smoothstep(120, 150, Y(P)) * smoothstep(200, 180, Y(P)), ORANGEDK, on=["neck"])
+    b.paint(lambda P: np.maximum(smoothstep(-2, 2, X(P) - 402), smoothstep(-1.5, 1.5, X(P) - 384) * smoothstep(-1.5, 1.5, Y(P) - np.interp(X(P), [384, 396, 420], [98, 86, 84]))), BLACK, on=["bill", "skull"])
+    F = lambda n, bone, L, c, f=0.45, s=10, **kw: V.leaf(n, bone, L, c, f, seg=s, **kw)
+    V.roll("beak", "head", [(412, 88, 0, 9), (434, 84, 0, 6.4), (462, 79, 0, 4.4), (488, 74, 0, 3.4), (491, 74, 0, 2)], BLACK, seg=16); V.roll("beaklow", "head", [(386, 97, 0, 14), (402, 101, 0, 10), (418, 96, 0, 4), (432, 90, 0, 1)], BLACKLT, seg=14)
+    for i, (x0, y0, d0, w, x, y, d) in enumerate(((352, 76, 4, 20, 267, 21, -6), (362, 70, 12, 15, 330, 20, 8), (380, 68, 8, 12, 372, 26, 4), (394, 72, 6, 11, 384, 21, 0), (348, 92, 12, 17, 255, 107, 4), (344, 102, -8, 13, 282, 118, -14), (346, 110, -14, 12, 295, 139, -26), (356, 104, 18, 16, 301, 151, 20), (378, 106, 20, 12, 360, 142, 24), (402, 100, -12, 11, 399, 158, -14), (396, 102, 10, 9, 396, 144, 6), (352, 80, -18, 18, 290, 50, -34), (358, 96, -22, 16, 306, 118, -40), (372, 72, -14, 13, 350, 34, -26))):
+        F(f"tuft{i}", "head", [(x0, y0, d0, w), (x0 * 0.55 + x * 0.45, y0 * 0.55 + y * 0.45, d0 * 0.5 + d * 0.5 + 2, w * 0.74), (x, y, d, 0.9)], ORANGE if i % 3 else "#F87E3E", 0.6)
+    M = lambda n, bone, t, L, l=0.9, f=8.0, d=190: V.marks(n, bone, t, L, d=d, lift=l, fine=f); M("flash", "head", face, [([(340, 68), (366, 72), (396, 78), (412, 84), (398, 90), (382, 90), (374, 104), (376, 92), (366, 94), (352, 105), (364, 88), (372, 84), (362, 76)], BLACK)])
+    wing = [(240, 196), (237, 176), (212, 140), (184, 107), (188, 133), (146, 110), (104, 86), (119, 127), (74, 122), (36, 120), (66, 142), (93, 161), (50, 172), (11, 186), (46, 194), (80, 203), (58, 214), (19, 218), (42, 231), (17, 251), (62, 250), (106, 247), (74, 275), (150, 254), (206, 235), (230, 218)]
+    V.sail("wingR", "wingR", wing, lambda X_, Y_: srgb(ORANGE) + (srgb(ORANGELT) - srgb(ORANGE)) * (0.45 * smoothstep(120, 230, np.asarray(X_)) * smoothstep(230, 150, np.asarray(Y_)))[:, None], lambda X_, Y_: 52 + 0.10 * np.maximum(240 - np.asarray(X_, float), 0), 6, fine=13, surface="fur"); V.lump("shoulder", "wingR", 216, 190, 46, (26, 32, 14), ORANGE, -20, sub=4, surface="fur")
+    V.sail("bolt", "wingR", [(157, 134), (186, 162), (210, 186), (180, 184), (202, 201), (168, 208), (133, 223), (162, 195), (108, 163), (170, 169)], BLACK, lambda X_, Y_: 58 + 0.10 * np.maximum(240 - np.asarray(X_, float), 0), 6, fine=10, surface="fur")
+    V.sail("wingLb", "wingL", [(298, 186), (282, 150), (262, 116), (244, 94), (250, 118), (255, 141), (196, 100), (132, 62), (162, 96), (190, 130), (214, 176), (250, 196)], BLACK, lambda X_, Y_: -48 - 0.10 * np.maximum(290 - np.asarray(X_, float), 0), 6, fine=13, surface="fur"); V.sail("wingLo", "wingL", [(330, 170), (350, 192), (366, 222), (372, 264), (367, 312), (360, 294), (354, 272), (340, 294), (322, 250), (306, 206), (300, 170), (284, 152), (312, 158)], ORANGEDK, lambda X_, Y_: -46 + 0 * np.asarray(X_, float), 6, fine=12, surface="fur")
+    V.sail("tail0", "tail", [(250, 262), (246, 300), (232, 340), (210, 382), (209, 345), (182, 372), (149, 401), (158, 370), (166, 341), (142, 352), (117, 369), (118, 346), (134, 304), (76, 307), (15, 301), (62, 276), (110, 256), (180, 236)], lambda X_, Y_: srgb(ORANGE) + (srgb(ORANGEDK) - srgb(ORANGE)) * (0.6 * smoothstep(240, 330, np.asarray(Y_)))[:, None], 0, 7, fine=13, surface="fur"); V.sail("tail1", "tail", [(200, 280), (222, 320), (212, 352), (180, 385), (186, 356), (160, 362), (121, 386), (126, 350), (110, 336), (44, 334), (70, 310), (60, 272), (17, 258), (60, 248), (130, 246)], BLACK, -16, 6, fine=13, surface="fur"); V.sail("tail2", "tail", [(230, 256), (214, 316), (176, 380), (180, 336), (128, 360), (142, 316), (60, 296), (130, 262)], ORANGEDK, -30, 6, fine=13, surface="fur")
+    for i, L in enumerate(([(272, 262, 34, 22), (270, 312, 30, 16), (268, 368, 22, 1)], [(296, 252, 30, 20), (298, 286, 28, 12), (297, 317, 24, 1)], [(316, 232, 22, 20), (322, 258, 20, 11), (326, 280, 18, 1)], [(250, 268, 20, 24), (248, 304, 14, 16), (244, 336, 6, 1)], [(290, 260, -30, 24), (286, 308, -30, 14), (284, 346, -28, 1)])):
+        F(f"apron{i}", "body", L, ORANGE if i % 2 == 0 else "#E86226", 0.5)
+    V.flesh("thighR", "legR", [(196, 252, 40, 40), (172, 268, 46, 37), (146, 284, 46, 26), (124, 304, 42, 19), (104, 324, 38, 18), (94, 344, 36, 18)], BLACK, seg=22, fuse=False, surface="skin"); V.flesh("thighL", "legL", [(320, 228, -30, 32), (324, 262, -28, 34), (314, 304, -26, 26), (298, 340, -24, 17), (290, 366, -22, 14), (312, 376, -16, 13), (346, 382, -8, 16), (374, 388, 0, 22)], BLACK, seg=22, fuse=False, surface="skin")
+    for i, (bone, L) in enumerate((("legR", [(98, 334, 36, 14), (92, 318, 26, 11), (90, 310, 20, 11)]), ("legR", [(92, 340, 38, 15), (66, 362, 46, 13), (48, 380, 50, 14)]), ("legR", [(94, 344, 40, 15), (84, 374, 52, 13), (78, 396, 56, 14)]), ("legR", [(98, 342, 36, 15), (106, 370, 40, 13), (108, 392, 42, 14)]), ("legL", [(368, 388, 4, 22), (388, 364, 12, 19), (400, 340, 18, 18)]), ("legL", [(376, 392, 6, 23), (424, 374, 20, 20), (450, 342, 28, 19)]), ("legL", [(374, 398, 6, 22), (430, 392, 26, 18), (470, 388, 40, 17)]), ("legL", [(362, 398, -2, 21), (344, 418, -8, 17), (324, 438, -12, 16)]))):
+        V.roll(f"toe{i}", bone, L, BLACK, seg=16, per=5, surface="skin")
+    for i, (bone, L) in enumerate((("legR", [(88, 312, 12, 10), (80, 312, 6, 8), (74, 318, 2, 1)]), ("legR", [(42, 376, 54, 9), (34, 372, 56, 7), (30, 363, 56, 1)]), ("legR", [(70, 398, 60, 9), (64, 396, 64, 7), (59, 388, 64, 1)]), ("legR", [(100, 398, 48, 8), (96, 396, 52, 6), (93, 390, 52, 1)]), ("legL", [(402, 336, 32, 15), (412, 352, 40, 12), (413, 380, 42, 1)]), ("legL", [(460, 336, 42, 16), (474, 352, 48, 12), (479, 378, 48, 1)]), ("legL", [(484, 390, 48, 17), (498, 406, 54, 12), (497, 434, 54, 1)]), ("legL", [(320, 450, -8, 14), (318, 468, -4, 11), (322, 492, -4, 1)]))):
+        F(f"claw{i}", bone, L, YELLOW, 0.9, 12, surface="shell"); p, u = np.array(L[0][:3], float), np.array(L[1][:3], float) - np.array(L[0][:3], float); u /= np.linalg.norm(u); turned(V, f"cuff{i}", bone, p, u, [(-4, L[0][3] * 0.9), (-3, L[0][3] * 1.12), (1.5, L[0][3] * 1.12), (3, L[0][3] * 0.9)], ORANGE, 16, "skin")
+    tr = V.tree("thigh"); zig = lambda x, y, s, n=4: tuple((x + s * 14 * i, y + (12 if i % 2 else -2) * 1.0) for i in range(n)); M("zigR", "legR", tr, [(line((156, 262), (144, 268), (150, 288), (158, 280), (162, 296), (176, 284), (182, 296), (194, 290), w=1.4), BLACKDK)], 0.8, 9); M("zigL", "legL", tr, [(line((306, 298), (318, 274), (326, 298), (340, 274), w=1.4), BLACKDK), (line((292, 324), (300, 306), (314, 326), (330, 306), w=1.4), BLACKDK)], 0.8, 9)
+    b.build(voxel=0.0135, smooth=4, band=0.0055, wband=0.05); face2 = face
+    hy.gaze(b, face, eyes_at(V, face, ((390, 80, 0.05),)) + [across(V, face, 392, 80, tip=0.8, turn=0.5)], (15 * q, 7 * q), [(-1.0, -0.35), (-0.2, 0.35), (0.6, 0.85), (1.0, 1.0), (0.80, -0.85), (0.0, -0.80), (-0.7, -0.75)], [(None, YELLOW, None), (so.oval(0.13, 0.55, (-0.25, -0.25)), INK, None)], INK, brow=(0.05, 0.4), rim=1.10, line=0.5, fine=0.0110, base=0.0040)
     k.export(out)
 
 
 if __name__ == "__main__":
-    galar(*args())
+    zapdosgalar(*args())
