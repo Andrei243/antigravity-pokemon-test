@@ -1,6 +1,6 @@
 # Golisopod-Mega sculpted on the skeleton and clips of the game's own export of the form (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/golisopodmega.py -- <the export's Golisopod-Mega.glb> <out.glb>
-# Grown from golisopod.py (sibling("golisopod")): its horn chains, triangle marks and the way its gauntlets are rings of
+# Grown from golisopod.py (sibling("golisopod_first")): its horn chains, triangle marks and the way its gauntlets are rings of
 # plate round a forearm; the plates gone gunmetal, the purple X of the face become lightning.
 #
 # From the references (10316): a crab-like knight in gunmetal armour, crouched low on FOUR grey legs (two in front, two
@@ -22,7 +22,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, lathe, boxy, srgb, inside, unit, eye_look, outward, polygon, \
     sibling, args
 
-G = sibling("golisopod")
+G = sibling("golisopod_first")
 on_ell, frame = G.on_ell, G.frame
 
 PLATE, PLATE_DK = "#7E8188", "#62656C"
