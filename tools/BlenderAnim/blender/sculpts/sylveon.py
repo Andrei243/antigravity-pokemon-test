@@ -1,240 +1,61 @@
 # Sylveon sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/sylveon.py -- <the export's Sylveon.glb> <out.glb>
-# Grown from eevee.py's frame as espeon.py is (its named trunk, shoulders, thighs, neck and head, its way of making the
-# eyes and mouth), refitted to Sylveon's skeleton. From the references: a slender white fox-cat; the top and back of
-# its head pink down to a fringe between the eyes, with small pink tufts at its cheeks; large pink ears lined with a
-# dark-blue strip; big round sky-blue eyes with a deep-blue pupil and two glints and a little open smile; a white
-# bow with a pink knot at the base of its right ear (the viewer's right) and a pink bow at its throat; from each bow
-# two long white ribbons ending in a pink band, a blue band and a forked pale-blue tip (one of the ear's arching over
-# the head, the other streaming back to the side; the throat's two swept back along the flanks); pink socks on its
-# feet, a blue ring on each hind leg; and a flat pink tail curving up behind.
-#
-# The ribbons are loose flat bands (a sheet along a curve, some 0.4 as thick as wide) carried clear of the body, so
-# their faces show to both of the game's cameras; the throat's pair is a mirror pair, the ear's two spring from one
-# side as the design has them.
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (skeledirge.py's Low): a gift that wrapped itself. A
+# big soft head on a slight white body, sky-blue eyes, ears as tall as it is; a bow at the ear and one at the throat, and from
+# each two ribbons that float as they please, over the brow, out behind, across the back and round the forelegs, every one
+# ending in pink, blue and a pale blue swallowtail.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, sheet, ring_band, srgb, inside, unit, eye_look, polygon, args,
-                       outward)
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-# --- colours ----------------------------------------------------------------------------------------------------------
-WHITE = "#F7F2F5"          # the coat: a warm white
-PINK = "#F29DBA"
-PINK_D = "#E07197"         # the knots, the socks' darker toes
-LINING = "#3F64B4"         # the strip inside the ears
-BLUE, PALE = "#4F86D8", "#9AD2F4"     # the ribbons' band and their forked tips
-EYE, PUPIL, RIM = "#86CCF4", "#2E62B6", "#2A4A86"
-INK = "#3A2E44"
-
-# --- the frame (the skeleton's joints: body (0, 0.02, 0.2), head (0, -0.06, 0.28), ears (+-0.035, -0.08, 0.385),
-#     forelegs (+-0.04, -0.07, 0.17), hind legs (+-0.04, 0.09, 0.17), tail (0, 0.11, 0.22)) --------------------------
-# Measured on the drawing (reference / this sculpt): the head's height (chin to the top of the skull) against the
-# height to the ears' tips 0.31 / 0.31; the head's width against the chest's 1.45 / 1.5; legs under the belly against
-# the height 0.24 / 0.23.
-H = np.array([0, -0.092, 0.31])
-HR = np.array([0.088, 0.08, 0.08])
-LEG_X = 0.042
-FORE_Y, HIND_Y = -0.07, 0.092
-BODY_Z = 0.185
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, across, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.across, nf.sharp
+from sculptkit import outward, spline
+WHITE, WHITEDK, PINK, PINKDK, PINKLT, BLUE, SKY, EYE, EYEDK, INK = "#F8F4F4", "#D2C6CC", "#F09AAE", "#C66E86", "#F8BCC8", "#3E8ADC", "#8CCAF0", "#8CD0F0", "#2C5C80", "#22242C"
+q = 0.00105
 
 
-def frame(c, a1, a2):
-    """A right-handed frame (a1, a2, a1 x a2) as a matrix of columns."""
-    a1 = unit(*a1); a2 = np.array(a2, float); a2 = a2 - a1 * (a2 @ a1); a2 /= np.linalg.norm(a2)
-    return np.stack([a1, a2, np.cross(a1, a2)], axis=1)
-
-
-def ell_in(c, r, M, sub=3):
-    V, F = ell((0, 0, 0), r, sub=sub)
-    return outward((V @ M.T + np.array(c, float), F))
-
-
-def along(P, pts, n=200):
-    """Nearest place on a polyline (|x| taken, so a mirrored part's both sides): its share of the length and the offset."""
-    pts = np.array(pts, float)
-    seg = np.linalg.norm(np.diff(pts, axis=0), axis=1)
-    cum = np.concatenate([[0], np.cumsum(seg)]); L = cum[-1]
-    s = np.linspace(0, L, n)
-    line = np.stack([np.interp(s, cum, pts[:, i]) for i in range(3)], axis=1)
-    Q = P.copy(); Q[:, 0] = np.abs(Q[:, 0])
-    j = np.concatenate([((Q[a:a + 4000, None, :] - line[None]) ** 2).sum(2).argmin(1) for a in range(0, len(Q), 4000)])
-    return s[j] / L, Q - line[j]
-
-
-def add_body(k):
-    k.add("chest", ell((0, -0.048, BODY_Z + 0.012), (0.058, 0.066, 0.074)), WHITE, "body")
-    k.add("middle", ell((0, 0.02, BODY_Z), (0.052, 0.086, 0.062)), WHITE, "body")
-    k.add("rump", ell((0, 0.088, BODY_Z - 0.004), (0.056, 0.058, 0.068)), WHITE, "body")
-
-
-def add_legs(k):
-    # Broad shoulders and full thighs over the top of each leg; the lower legs taper to small round paws
-    k.add("shoulder", ell((LEG_X - 0.004, FORE_Y + 0.004, 0.15), (0.031, 0.037, 0.058)), WHITE, "leg{s}", mirror=True)
-    k.add("leg", tube([(LEG_X - 0.002, FORE_Y + 0.005, 0.16), (LEG_X, FORE_Y, 0.08), (LEG_X + 0.002, FORE_Y - 0.003, 0.022)],
-                      [0.028, 0.023, 0.021]), WHITE, "leg{s}", mirror=True)
-    k.add("paw", ell((LEG_X + 0.002, FORE_Y - 0.012, 0.015), (0.023, 0.029, 0.016)), WHITE, "leg{s}", mirror=True)
-    k.add("thigh", ell((LEG_X - 0.003, HIND_Y + 0.005, 0.15), (0.035, 0.048, 0.064)), WHITE, "hind{s}", mirror=True)
-    k.add("hind", tube([(LEG_X, HIND_Y + 0.01, 0.13), (LEG_X + 0.002, HIND_Y + 0.008, 0.07),
-                        (LEG_X + 0.002, HIND_Y - 0.002, 0.022)], [0.027, 0.022, 0.021]), WHITE, "hind{s}", mirror=True)
-    k.add("hpaw", ell((LEG_X + 0.002, HIND_Y - 0.012, 0.015), (0.023, 0.029, 0.016)), WHITE, "hind{s}", mirror=True)
-    # Pink socks, darker at the toes
-    k.paint(lambda P: inside(P[:, 2] - 0.062, 0.002) * (np.abs(P[:, 0]) > 0.015), PINK)
-    k.paint(lambda P: inside(P[:, 2] - 0.02, 0.0015) * (np.abs(P[:, 0]) > 0.015), PINK_D)
-    # A blue ring round each hind leg just over its sock
-    k.add("ring", ring_band((LEG_X + 0.0015, HIND_Y + 0.004, 0.069), unit(0.02, -0.03, 1), 0.0215, 0.011, thick=0.006),
-          BLUE, "hind{s}", fuse=False, mirror=True)
-
-
-def add_head(k):
-    k.add("head", ell(H, HR), WHITE, "head")
-    k.add("muzzle", ell(H + (0, -0.064, -0.03), (0.034, 0.028, 0.025)), WHITE, "head")
-    k.add("neck", tube([(0, -0.045, 0.21), (0, -0.068, 0.25), (0, -0.085, 0.285)], [0.05, 0.047, 0.046]), WHITE, "head")
-    # Small pink tufts at the sides of the head under the ears, pointing out and back
-    for i, (z, d) in enumerate(((0.33, unit(1, 0.35, 0.3)), (0.305, unit(1, 0.4, -0.2)))):
-        base = H + (0.07, -0.01, z - H[2])
-        k.add(f"cheek{i}", blade([base, base + d * 0.02, base + d * 0.036], [0.017, 0.011, 0.003], (0, 0, 1), 0.5),
-              PINK, "head", mirror=True)
-    # The pink cap: the top and back of the head, its front edge over the eyes with a fringe of three points dipping
-    # between them; the back of the head pink down to the neck
-    def cap(P):
-        q = (P - H) / (HR * 1.35)
-        near = np.linalg.norm(q, axis=1) < 1
-        f = np.clip(-(P[:, 1] - H[1]) / HR[1], 0, 1)
-        x = np.abs(P[:, 0])
-        fringe = 0.024 * np.clip(1 - x / 0.022, 0, 1) + 0.012 * np.clip(1 - np.abs(x - 0.026) / 0.008, 0, 1) * 0
-        edge = H[2] + 0.03 - 0.075 * (1 - f) ** 1.5 - fringe * f
-        return inside(edge - P[:, 2], 0.0018) * near
-    k.paint(cap, PINK)
-
-
-EAR = [(0.034, -0.098, 0.37), (0.063, -0.093, 0.42), (0.092, -0.087, 0.47), (0.116, -0.081, 0.515)]
-EAR_R = [0.043, 0.043, 0.029, 0.004]
-
-
-def add_ears(k):
-    k.add("ear", blade(EAR, EAR_R, (0, 1, 0), 0.32), PINK, "ear{s}", mirror=True)
-    d = unit(*(np.array(EAR[-1]) - np.array(EAR[0])))
-    across = np.cross(d, (0, 1.0, 0)); across /= np.linalg.norm(across)
-    def lining(P):
-        t, off = along(P, EAR)
-        half = 0.013 * np.sin(np.pi * np.clip((t + 0.1) / 0.95, 0, 1)) ** 0.6
-        w = off @ across
-        return (inside(np.abs(w) - half, 0.002) * inside(off[:, 1] + 0.002, 0.002) * inside(t - 0.82, 0.008)
-                * inside(-t + 0.06, 0.008) * (P[:, 2] > 0.36))
-    k.paint(lining, LINING, on=["ear"])
-
-
-def add_tail(k):
-    # Flat and pink, rising from the rump in a curve, its plane turned back and some 35 degrees out to +X
-    TAIL = [(0.0, 0.11, 0.215), (0.03, 0.16, 0.25), (0.065, 0.19, 0.3), (0.085, 0.195, 0.36), (0.09, 0.185, 0.41)]
-    k.add("tail", blade(TAIL, [0.022, 0.03, 0.03, 0.022, 0.005], unit(0.82, -0.57, 0), 0.38), PINK, "tail")
-
-
-def bow(k, name, c, face, across, loop, loop_col, knot_col, bone):
-    """A bow: two flattened loops either side of a round knot, laid in the plane square to face."""
-    M = frame(c, across, np.cross(face, across))           # columns: across, up in the bow's plane, face
-    for side in (1, -1):
-        cc = np.array(c, float) + M[:, 0] * side * loop[0] * 0.95
-        Ml = frame(cc, M[:, 0] * side + M[:, 1] * 0.15, M[:, 1])
-        k.add(f"{name}loop{'R' if side > 0 else 'L'}", ell_in(cc, (loop[0], loop[1], loop[2]), Ml), loop_col, bone,
-              fuse=False)
-    k.add(f"{name}knot", ell_in(c, (loop[1] * 1.5, loop[1] * 1.5, loop[1] * 1.3), M), knot_col, bone, fuse=False)
-
-
-def catmull(pts, n):
-    pts = np.array(pts, float)
-    ext = np.vstack([2 * pts[0] - pts[1], pts, 2 * pts[-1] - pts[-2]])
-    P = []
-    for i in range(len(pts) - 1):
-        p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
-        for t in np.linspace(0, 1, n, endpoint=False):
-            P.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
-                            + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
-    P.append(pts[-1])
-    return np.array(P)
-
-
-RIBBON_BANDS = ((0.0, 0.7, WHITE), (0.7, 0.79, PINK), (0.79, 0.86, BLUE), (0.86, 1.0, PALE))
-
-
-def ribbon(k, name, pts, face, bone, width=0.034, thick=0.013, mirror=False):
-    """A long flat ribbon through pts, its face turned toward face, ending in its bands and a forked pale tip."""
-    C = catmull(pts, 16)
-    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]); s /= s[-1]
-    T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
-    face = np.array(face, float)
-    Wd = np.cross(T, face); Wd /= np.linalg.norm(Wd, axis=1, keepdims=True)
-    def place(q, v):
-        idx = np.clip(np.interp(q, s, np.arange(len(s))), 0, len(s) - 1.0001)
-        i0 = np.floor(idx).astype(int); f = (idx - i0)[..., None]
-        p = C[i0] * (1 - f) + C[i0 + 1] * f
-        w = Wd[i0] * (1 - f) + Wd[i0 + 1] * f
-        w /= np.linalg.norm(w, axis=-1, keepdims=True)
-        return p + w * ((v - 0.5) * width)[..., None]
-    for j, (a, b, col) in enumerate(RIBBON_BANDS):
-        last = j == len(RIBBON_BANDS) - 1
-        def at(u, v, a=a, b=b, last=last):
-            vv = 0.015 + 0.97 * v
-            end = b - (0.07 * (1 - np.abs(2 * vv - 1)) if last else 0)       # a V cut into the tip: forked
-            return place(a + u * (end - a), vv)
-        k.add(f"{name}{j}", outward(sheet(at, 14 if not last else 8, 5, thick)), col, bone, fuse=False, mirror=mirror)
-
-
-def sylveon(src, dest):
-    k = Kit(src, coat="fur")
-    add_body(k)
-    add_legs(k)
-    add_head(k)
-    add_ears(k)
-    add_tail(k)
-
-    # The ear's bow, at the base of the right ear (+X, the viewer's right), white with a pink knot, and its two ribbons:
-    # one arching up over the head to the other side, one streaming back and out
-    B1 = np.array((0.076, -0.112, 0.36))
-    F1 = unit(0.45, -0.85, 0.25)
-    bow(k, "earbow", B1, F1, unit(*np.cross(F1, (0, 0, 1.0))) * -1, (0.027, 0.01, 0.019), WHITE, PINK_D, "head")
-    ribbon(k, "ribbonA", [B1 + (0.004, 0.006, 0.01), (0.075, -0.1, 0.42), (0.045, -0.085, 0.47), (-0.01, -0.07, 0.49),
-                          (-0.065, -0.06, 0.475), (-0.1, -0.05, 0.44), (-0.12, -0.04, 0.4)], (0, -1, 0.15), "head")
-    ribbon(k, "ribbonB", [B1 + (0.008, 0.008, -0.004), (0.12, -0.07, 0.355), (0.16, -0.01, 0.365), (0.19, 0.05, 0.38),
-                          (0.205, 0.11, 0.4)], unit(-0.5, -0.45, 0.75), "head")
-
-    # The throat's bow, pink with a darker knot, and its two ribbons swept back along the flanks, clear of them
-    B2 = np.array((0.0, -0.14, 0.235))
-    bow(k, "neckbow", B2, unit(0, -1, 0.25), (1, 0, 0), (0.026, 0.011, 0.019), PINK, PINK_D, "body")
-    ribbon(k, "ribbonC", [(0.022, -0.136, 0.226), (0.07, -0.11, 0.2), (0.088, -0.05, 0.2), (0.092, 0.03, 0.21),
-                          (0.095, 0.11, 0.185), (0.1, 0.17, 0.13)], (1, 0, 0.1), "body", mirror=True)
-
-    # The mouth: a little open smile under the muzzle
-    CW, CI, CT = srgb(WHITE), srgb(INK), srgb("#D9637E")
-    def mouth(u, v):
-        c = np.tile(CW, (len(u), 1))
-        curve = 0.35 - 0.9 * u * u
-        inner = (v < curve) & (v > curve - 0.55 * (1 - np.abs(u) / 0.7)) & (np.abs(u) < 0.7)
-        c[inner] = CI
-        c[inner & (v < curve - 0.3)] = CT
-        return c
-    k.decal(H + (0, -0.088, -0.048), unit(0, -1, -0.25), (0.013, 0.009), mouth, eps=0.002, rings=10, segs=48)
-
-    k.build(voxel=0.0042, band=0.005, wband=0.035)
-
-    # The eyes: big round sky-blue eyes, a deep-blue pupil, a dark rim and two white glints; the lid is the white face
-    ce, cp, cr = srgb(EYE), srgb(PUPIL), srgb(RIM)
-    def eye(u, v):
-        c = np.tile(ce, (len(u), 1))
-        c[np.hypot(u, v) > 0.86] = cr
-        c[np.hypot((u + 0.02) / 0.5, (v + 0.05) / 0.62) < 1] = cp
-        c[np.hypot((u - 0.22) / 0.2, (v - 0.32) / 0.2) < 1] = (1, 1, 1)
-        c[np.hypot((u + 0.22) / 0.11, (v + 0.3) / 0.11) < 1] = (1, 1, 1)
-        return c
-    de = unit(0.47, -0.88, -0.02)
-    E = H + de * HR[0] * 0.9 + np.array([0, 0, -0.008])
-    def eyes(state):
-        k.decal(E, de, (0.025, 0.029), eye_look(state, eye, CW, CI), eps=0.002, rings=20, segs=56, mirror=True)
-    k.eye_states(eyes)
-    k.export(dest)
+def sylveon(src, out):
+    k = Kit(src, coat="fur"); b = lx.Beast(k); V = Low(b, q, 205, 492, slope=-0.40)
+    V.lump("skull", "head", 168, 268, 12, (53, 48, 47), WHITE, 0, sub=5, fuse=True); V.lump("cheeks", "head", 168, 286, 18, (49, 33, 42), WHITE, 0, sub=4, fuse=True); face = b.skin(0.0046, 4); V.flesh("neck", "head", [(172, 306, 0, 25), (174, 330, 0, 25)], WHITE, seg=20)
+    V.flesh("trunk", "body", [(176, 342, 0, 30), (186, 366, 0, 37), (222, 364, 0, 35), (258, 362, 0, 37), (282, 366, 0, 36)], WHITE, seg=28)
+    LEGS = {"legR": [(186, 380, 14, 25), (174, 420, 20, 15.5), (162, 454, 24, 12.5), (152, 480, 28, 12), (146, 490, 34, 11)], "legL": [(188, 384, -16, 21), (190, 426, -22, 13), (190, 460, -22, 11.5), (188, 480, -20, 11), (184, 486, -14, 10.5)], "hindR": [(284, 378, 12, 34), (304, 416, 20, 19), (310, 450, 22, 12.5), (306, 478, 24, 12), (301, 490, 32, 11)], "hindL": [(264, 384, -16, 28), (274, 424, -24, 14), (270, 456, -24, 11.5), (264, 478, -22, 11), (260, 484, -16, 10.5)]}
+    for n, L in LEGS.items():
+        V.flesh(n, n, L, WHITE, seg=20)
+    V.flesh("tail", "tail", [(286, 338, 0, 14), (316, 334, -10, 15), (340, 306, -18, 16), (354, 270, -22, 10), (352, 239, -24, 1.4)], PINK, seg=18); V.flesh("tuft", "tail", [(306, 336, 2, 12), (330, 328, 2, 9), (351, 313, 0, 1.2)], PINK, seg=14)
+    X, Y, D = lambda P: V.pic(P)[0], lambda P: V.pic(P)[1], V.deep; b.paint(lambda P: 0.55 * smoothstep(0, -34, D(P)), WHITEDK, on=["trunk", "leg", "hind", "skull", "cheeks", "neck"]); b.paint(lambda P: 0.5 * smoothstep(376, 402, Y(P)), WHITEDK, on=["trunk"]); b.paint(lambda P: 0.45 * smoothstep(306, 322, Y(P)), WHITEDK, on=["cheeks", "neck"]); b.paint(lambda P: 0.5 * smoothstep(-4, -30, D(P)), PINKDK, on=["tail"])
+    b.paint(lambda P: np.maximum(smoothstep(1.8, -1.8, Y(P) - np.interp(X(P), [112, 127, 146, 160, 171, 186, 206, 222, 240], [252, 244, 239, 256, 277, 259, 251, 262, 270])), smoothstep(-6, -12, D(P) - 6) * smoothstep(300, 294, Y(P))), PINK, on=["skull", "cheeks"])
+    for n, A_, B_ in (("legR", [140, 178], [462, 451]), ("legL", [176, 204], [448, 440]), ("hindR", [296, 326], [452, 428]), ("hindL", [256, 288], [447, 426])):
+        b.paint(lambda P, A_=A_, B_=B_: smoothstep(-1.6, 1.6, Y(P) - np.interp(X(P), A_, B_)), PINK, on=[n])
+    F = lambda n, bone, L, c, f=0.4: V.leaf(n, bone, L, c, f, seg=16)
+    F("earL", "head", [(154, 226, 8, 14), (146, 184, 2, 25), (146, 128, -4, 28), (148, 82, -8, 16), (147, 60, -9, 3)], PINK, 0.36); F("earLin", "head", [(151, 217, 20, 1.5), (149, 196, 15, 7.5), (149, 164, 11, 9), (150, 130, 6, 6), (150, 112, 2, 1)], BLUE, 0.35); F("earR", "head", [(208, 226, 6, 14), (232, 196, 2, 25), (268, 160, -4, 28), (302, 134, -8, 16), (322, 123, -10, 2.5)], PINK, 0.36); F("earRin", "head", [(216, 226, 19, 1.5), (230, 211, 17, 7), (250, 192, 13, 8.5), (266, 178, 9, 5), (276, 169, 6, 1)], BLUE, 0.35); F("earRt", "head", [(262, 188, 2, 14), (284, 180, 0, 9), (304, 170, -3, 1)], PINK, 0.4)
+    for i, (x0, y0, x, y) in enumerate(((140, 226, 117, 208), (138, 234, 117, 231), (142, 222, 130, 204))):
+        F(f"tuftc{i}", "head", [(x0, y0, 14, 10), ((x0 + x) / 2, (y0 + y) / 2, 16, 7.5), (x, y, 14, 0.8)], PINK if i % 2 else PINKLT, 0.6)
+    def bow(n, L):
+        for i, (x, y, d, r, c, t) in enumerate(L):
+            V.lump(f"{n}{i}", "head", x, y, d, r, c, t, sub=4 if c == WHITE else 3)
+    bow("bow", [(196, 214, 50, (17, 38, 11), WHITE, -8), (246, 246, 50, (31, 19, 11), WHITE, -34), (210, 228, 58, (11, 20, 8), PINKLT, -4), (230, 238, 58, (17, 14, 8), PINKLT, -20), (216, 240, 60, (8, 8, 7), PINK, 0)]); bow("tie", [(139, 330, 52, (17, 28, 11), WHITE, -14), (176, 332, 50, (16, 28, 11), WHITE, 12), (145, 333, 60, (10, 15.5, 7), PINKLT, -8), (164, 333, 60, (9.5, 15.5, 7), PINKLT, 8), (154, 333, 64, (5.5, 7, 5), PINK, 0)])
+    def ribbon(n, bone, L, w, tips):
+        """A band w wide along L: white, then a cuff of pink and one of blue, and a swallowtail to the two tips."""
+        A = np.array(L, float); W = spline(A, n=44); S = np.linspace(0, 1, 44)
+        def strip(m, a, z, colour, grow=1.0, thick=2.0):
+            idx = np.linspace(a, z, max(5, int((z - a) * 44))); P = np.stack([np.interp(idx, S, W[:, j]) for j in range(3)], 1); T = np.gradient(P, axis=0); Q, F_ = [], []
+            for p, t in zip(P, T):
+                c = V.at(*p); tw = V.at(*(p + t * 0.5)) - V.at(*(p - t * 0.5)); tw /= np.linalg.norm(tw) + 1e-9; side = np.cross(tw, V.N * 0.92 + Z * 0.25); side /= np.linalg.norm(side) + 1e-9; nn = np.cross(side, tw); Q += [c + side * w * grow * V.q + nn * thick * V.q, c - side * w * grow * V.q + nn * thick * V.q, c - side * w * grow * V.q - nn * thick * V.q, c + side * w * grow * V.q - nn * thick * V.q]
+            m_ = len(P)
+            for i in range(m_ - 1):
+                F_ += [(4 * i + j, 4 * i + (j + 1) % 4, 4 * i + 4 + (j + 1) % 4, 4 * i + 4 + j) for j in range(4)]
+            F_ += [(3, 2, 1, 0), tuple(4 * (m_ - 1) + j for j in range(4))]; b.add(m, outward((np.array(Q), [list(f) for f in F_])), colour, bone, fuse=False, surface="fur")
+        strip(n + "w", 0.0, 0.84, WHITE); strip(n + "p", 0.835, 0.92, PINK, 1.04, 2.4); strip(n + "b", 0.915, 1.0, BLUE, 1.08, 2.8); e = A[-1]; pe = A[-2]; u = (e - pe) / (np.linalg.norm(e - pe) + 1e-9)
+        for i, t in enumerate(tips):
+            t = np.array(t, float); F(f"{n}t{i}", bone, [(*(e - u * 3), w * 0.55), (*((e + t) / 2), w * 0.60), (*t, 1.2)], SKY, 0.35)
+    ribbon("rib0", "head", [(196, 214, 30), (172, 196, -14), (136, 200, -34), (106, 186, -30), (95, 158, -8), (106, 138, 22), (128, 124, 36), (148, 114, 42)], 12, ((160, 90, 44), (175, 104, 46))); ribbon("rib1", "head", [(244, 256, 34), (284, 262, 26), (318, 252, 16), (346, 226, 8), (368, 206, 4), (390, 192, 2)], 12.5, ((414, 170, 0), (423, 189, 0)))
+    ribbon("rib2", "body", [(180, 338, 42), (214, 338, 50), (248, 322, 46), (282, 302, 22), (306, 310, -30), (322, 340, -48), (324, 372, -46), (323, 398, -40)], 11.5, ((330, 416, -38), (317, 416, -38))); ribbon("rib3", "body", [(142, 344, 44), (124, 364, 40), (118, 392, 30), (142, 412, 44), (182, 416, 56), (204, 436, 44), (190, 460, 38), (160, 470, 34)], 11, ((124, 451, 26), (121, 469, 30)))
+    M = lambda n, L, l=0.9: V.marks(n, "head", face, L, d=130, lift=l, fine=4); M("nose", [(oval(169, 290, 3, 1.6, 10), INK)]); M("smile", [(line((156, 300), (162, 305), (170, 306), (178, 304), w=1.3), INK)])
+    b.build(voxel=0.0058, smooth=4, band=0.0032, wband=0.028)
+    hy.gaze(b, face, eyes_at(V, face, ((199, 279, 0.38), (143, 270, -0.42))), (15 * q, 19 * q), [(-0.94, -0.2), (-0.7, 0.55), (-0.1, 1.0), (0.6, 0.86), (0.96, 0.2), (0.9, -0.45), (0.3, -1.0), (-0.45, -0.88)], [(None, EYE, None), (so.oval(0.36, 0.42, (-0.05, 0.02)), EYEDK, None), (so.oval(0.30, 0.40, (-0.22, 0.44)), "#FFFFFF", None), (so.oval(0.46, 0.22, (0.05, -0.64)), "#C4ECFB", None)], EYEDK, brow=(0.05, 0.6), rim=1.08, line=0.26, fine=0.0056, base=0.0012, shut=INK)
+    k.export(out)
 
 
 if __name__ == "__main__":
-    src, dest = args()
-    sylveon(src, dest)
+    sylveon(*args())
