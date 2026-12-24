@@ -1,238 +1,100 @@
 # Skeledirge sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/skeledirge.py -- <the export's Skeledirge.glb> <out.glb>
-# Fuecoco and Crocalor grown into a great red crocodile carried level on four short splayed legs (built by
-# fuecoco.py's functions: the line's red and cream, its dome and jaws, claws and limbs): a huge white head like a skull
-# leaning forward and low, its long snout shut, a red stripe down the snout's top set with purple marks, the jaw's line
-# a zigzag of red teeth over a purple band; yellow eyes with black slits in black sockets at the back of the head, a
-# red point over each and a purple band over the crown; two great plumes of orange flame with yellow blobs off the
-# sides of the head behind the eyes; a small yellow bird of flame with a dark ringed eye perched on the snout's tip;
-# a long red body with a pale ribbed belly, a black band along each flank and a pale grey lattice over the back; white
-# bands round the legs, black claws; a long thick tail sweeping back and out to +X and rising to a white curled tip.
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (tapukoko.py's Easel, sheared: Low): a long
+# red crocodile come to sing at a funeral. It wears a white skull as long as its shoulders are from its hips, tiled in
+# violet, red and orange, violet teeth between the jaws; behind it stand two banks of flame like a mane, and on the end of the
+# nose sits the little bird of fire that sings with it. White belly plates, black at the flank, a tail curled up and white.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from types import SimpleNamespace
 import numpy as np
-from sculptkit import (Kit, ell, tube, hull, lathe, ring_band, srgb, inside, smoothstep, unit, polygon, eye_look, tri,
-                       args, sibling)
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-F = sibling("fuecoco")
-RED, BONE = "#D8432F", "#F2EEEA"
-PURPLE = "#7A3C9A"
-BLACK = "#24222A"
-BELLY, RIB = "#E9E6E6", "#BDB7BC"
-LATTICE, LATTICE_LINE = "#E4DEE2", "#B8B0B6"
-ORANGE, GLOW_ORANGE = "#F7862A", "#FF8A2A"
-GOLD, GLOW_GOLD = "#FFD640", "#FFD640"
-EYE_YELLOW = srgb("#F2D23A")
-VOXEL = 0.0068
-
-L = SimpleNamespace(**vars(F.L))
-# The skull is half the creature: long, deep, flat-topped, as wide as the body, carried low and level
-L.H, L.HR, L.dome_box = np.array([0.0, -0.22, 0.28]), np.array([0.18, 0.16, 0.14]), 2.6
-L.dome_col = BONE
-L.hinge = (0.0, -0.3, 0.175)
-L.gape_up, L.gape_down = 1, 2
-L.upper_len, L.upper_r, L.upper_tip, L.upper_col, L.jaw_box = 0.45, (0.165, 0, 0.08), 0.8, BONE, 3.0
-L.lower_len, L.lower_r, L.lower_tip, L.lower_col = 0.41, (0.145, 0, 0.052), 0.8, BONE
-L.open = False
-L.eye_dir, L.eye_shift, L.eye_h = (0.8, -0.34, 0.46), (0, -0.004, 0), (0.043, 0.04)
-L.lid, L.glint = BLACK, (-0.25, 0.35, 0.22)
+tk = sibling("tapukoko"); hy, lx, so, Z, flat, oval, line, Easel = tk.hy, tk.lx, tk.so, tk.Z, tk.flat, tk.oval, tk.line, tk.Easel
+sb = sibling("scorbunny"); sharp, eyes_at = sb.sharp, sb.eyes_at
+hold = sibling("dragapult").hold
+RED, REDDK, REDLT, WHITE, SHADE, BLACK, COAL, VIOLET, VIOLETDK, ORANGE, ORANGELT, YELLOW, INK = "#DE4030", "#A82A1E", "#F0604C", "#F2F1F1", "#C2C2C6", "#2A2A2A", "#403E3E", "#9A2FD8", "#6A2098", "#FC8C14", "#FDA63A", "#FCEB14", "#120E0C"
+q = 0.00186
 
 
-def eye_open():
-    """The open eye: yellow with an upright black slit, a dark rim."""
-    def look(u, v):
-        r = np.sqrt(u * u + v * v)
-        c = np.tile(EYE_YELLOW, (len(u), 1))
-        c[np.abs(u + 0.05) < 0.2 * np.sqrt(np.clip(1 - v * v, 0, 1))] = F.INK
-        c[r >= 0.84] = F.INK
-        return c
-    return look
+class Low(Easel):
+    """An Easel for a long body on the ground: it goes away from the viewer to the right, and the picture's ground stays level."""
+
+    def at(V, X, Y, d=0.0):
+        return V(X, Y + 0.17 * float(V.K(X)), (float(V.K(X)) + d) * V.q)
+
+    def on(V, d=0.0):
+        return lambda X, Y, l: flat(V, X, np.asarray(Y, float) + 0.17 * V.K(X), (V.K(X) + (d(np.asarray(X, float), np.asarray(Y, float)) if callable(d) else d)) * V.q + np.asarray(l))
+
+    def pic(V, P):
+        X, Y = hy.View.pic(V, P); return X, Y - 0.17 * V.K(X)
+
+    def deep(V, P):
+        """How far a place is before the body's own plane, in pixels."""
+        return P @ V.N / V.q - V.K(hy.View.pic(V, P)[0])
 
 
-L.eye_look = eye_open()
+def add_body(b, V):
+    V.flesh("trunk", "body", [(196, 268, 0, 40), (232, 284, 0, 56), (280, 288, 0, 58), (330, 292, 0, 53), (384, 294, 0, 51), (432, 296, 0, 46)], RED, seg=30); V.flesh("tail", "tail", [(410, 292, 0, 46), (450, 296, 0, 42), (484, 292, -4, 34), (498, 268, -10, 26), (484, 246, -14, 18), (462, 233, -16, 13), (446, 219, -16, 11.5), (441, 205, -16, 10), (449, 196, -16, 8), (461, 193, -16, 4)], RED, seg=22)
+    X = lambda P: V.pic(P)[0]; Y = lambda P: V.pic(P)[1]; D = V.deep; fall = lambda L, e=1.6: (lambda P: smoothstep(-e, e, Y(P) - np.interp(X(P), [p[0] for p in L], [p[1] for p in L])))
+    b.paint(fall([(180, 230), (270, 262), (284, 288), (330, 318), (384, 330), (440, 344)]), WHITE, on=["trunk"]); b.paint(lambda P: 0.7 * fall([(180, 300), (240, 312), (320, 330), (440, 346)], 9)(P) * smoothstep(420, 380, X(P)), SHADE, on=["trunk"]); b.paint(lambda P: lx.poly_mask(X(P), Y(P), [(420, 150), (495, 150), (480, 228), (456, 246), (420, 242)], edge=1.6), WHITE, on=["tail"])
+    # down the spine a white strip
+    b.paint(lambda P: smoothstep(1.4, -1.4, np.abs(D(P)) - np.interp(X(P), [290, 330, 400, 424], [20, 17, 11, 0])) * (Y(P) < 285) * (X(P) > 280) * (X(P) < 424), WHITE, on=["trunk", "tail"]); b.paint(lambda P: 0.6 * smoothstep(300, 345, Y(P)) * (X(P) > 380), REDDK, on=["trunk", "tail"]); b.paint(lambda P: 0.45 * smoothstep(-10, -50, D(P)), REDDK, on=["tail"])
+    # the legs
+    V.flesh("legR", "legR", [(326, 276, 34, 30), (346, 296, 54, 25), (344, 318, 62, 20), (332, 338, 64, 18), (326, 352, 66, 18)], RED, seg=20); V.flesh("legL", "legL", [(182, 296, -14, 24), (160, 316, -22, 20), (146, 336, -24, 17), (138, 354, -20, 17)], WHITE, seg=20); V.flesh("hindR", "hindR", [(402, 294, 28, 38), (424, 314, 46, 34), (442, 336, 52, 22), (436, 352, 56, 18)], RED, seg=22); V.flesh("hindL", "hindL", [(372, 312, -36, 30), (352, 334, -56, 21), (342, 352, -60, 17)], RED, seg=18)
+    b.paint(fall([(120, 344), (140, 347), (160, 352)]), RED, on=["legL"]); b.paint(lambda P: lx.poly_mask(X(P), Y(P), [(126, 340), (156, 300), (172, 298), (146, 340)], edge=1.5), RED, on=["legL"])
+    for t, X0, Y0, d, S in (("legR", 326, 356, 76, ((-18, 22), (-3, 26), (18, 20))), ("legL", 138, 358, -12, ((-34, 14), (-16, 20), (8, 22))), ("hindR", 434, 356, 66, ((-30, 13), (-16, 17), (4, 18))), ("hindL", 340, 356, -52, ((-28, 13), (-12, 15), (4, 16)))):
+        for i, (x, y) in enumerate(S):
+            V.leaf(f"claw{t}{i}", t, [(X0 + x * 0.3, Y0 - 3, d, 8), (X0 + x * 0.75, Y0 + y * 0.3, d + 8, 8), (X0 + x * 1.25, Y0 + y * 0.85, d + 12, 0.9)], BLACK, 0.85, seg=12)
 
 
-def teardrop(V):
-    """The unit sphere made a flame's tongue: round below, pointed on top (local +z)."""
-    V = V.copy()
-    t = np.clip(V[:, 2], -1, 1)
-    w = np.sqrt(np.clip(1 + t, 0, None)) * np.clip(1 - t, 0, None) ** 1.2 / 1.16
-    V[:, 0] *= w; V[:, 1] *= w
-    return V
+def add_marks(b, V, tree):
+    M = lambda n, L, l=1.4, f=7.0: V.marks(n, "under", tree, L, d=150, lift=l, fine=f)
+    M("flank", [(sharp([(267, 291), (281, 275), (308, 294), (316, 300), (330, 318), (316, 322), (300, 320)]), BLACK)], 2.0, 9)
+    M("band", [(sharp(BANDS), WHITE), (sharp([(322, 330), (331, 318), (346, 323), (359, 331), (351, 344), (337, 334)]), WHITE), (sharp([(374, 302), (381, 279), (402, 266), (424, 278), (401, 281), (386, 299)]), WHITE)], 2.4, 8)
+    for i, L in enumerate(([(204, 316), (209, 334), (214, 344)], [(224, 314), (234, 332), (244, 343)], [(246, 308), (260, 326), (276, 340)])):
+        M(f"rib{i}", [(line(*L, w=1.8), "#8E8E92")], 1.4, 5)
 
 
-def billow(V):
-    """The unit sphere made a billow of flame: full and round, drawn to a soft point on top (local +z)."""
-    V = V.copy()
-    t = np.clip(V[:, 2], -1, 1)
-    w = 1 - 0.55 * np.clip(t, 0, 1) ** 2
-    V[:, 0] *= w; V[:, 1] *= w
-    V[:, 2] = np.where(t > 0, t * (1 + 0.25 * t), t)
-    return V
+BANDS = [(306, 286), (311, 262), (330, 249), (344, 254), (352, 269), (336, 268), (325, 278), (337, 290), (354, 304), (341, 320), (318, 300)]          # on the near shoulder
+UPPER = [(20, 330), (40, 327), (58, 320), (72, 325), (83, 330), (87, 315), (90, 304), (102, 307), (114, 310), (116, 296), (118, 284), (132, 288), (145, 292), (147, 278), (148, 265), (162, 269), (175, 272), (178, 258), (180, 246), (200, 243)]
+LOWER = [(56, 328), (63, 338), (70, 347), (75, 338), (81, 347), (87, 355), (90, 344), (92, 335), (104, 345), (106, 333), (108, 322), (124, 327), (125, 313), (126, 300), (146, 308), (147, 295), (148, 282), (170, 286), (171, 275), (172, 265), (198, 267)]
 
 
-def plume(k, side, s, root, sc=1.0):
-    """A plume of flame off the side of the head: tongues rising up and out and back from a round foot, yellow blobs
-    standing out of its faces."""
-    root = np.array(root, float)
-    m = np.array([s, 1, 1.0])
-    # A broad billow: a round foot and four thick rounded lobes leaning back and out, each only a little pointed
-    tongues = [((0.0, 0.0, 0.0), (0.085, 0.08, 0.075), (0, 0, 0), False),
-               ((0.03, 0.04, 0.09), (0.068, 0.06, 0.085), (-35, 30, 0), True),
-               ((0.09, 0.0, 0.05), (0.06, 0.055, 0.075), (-15, 60, 0), True),
-               ((-0.01, 0.1, 0.06), (0.062, 0.056, 0.075), (-65, 20, 0), True),
-               ((0.08, 0.09, 0.1), (0.05, 0.046, 0.065), (-45, 50, 0), True)]
-    shapes = []
-    for (o, r, rot, pointed) in tongues:
-        c = (root + np.array(o) * sc) * m
-        shapes.append(ell(c, np.array(r) * sc, rot=(rot[0], rot[1] * s, 0), deform=billow if pointed else None, sub=3))
-    k.add(f"plume{side}", F.join(*shapes), ORANGE, "head", fuse=False, glow=GLOW_ORANGE)
-    blobs = []
-    for o, r in [((0.07, -0.03, 0.02), 0.04), ((0.035, 0.05, 0.11), 0.034), ((0.1, 0.04, 0.07), 0.03),
-                 ((0.0, 0.11, 0.08), 0.03)]:
-        c = (root + np.array(o) * sc) * m
-        blobs.append(ell(c, (r * sc, r * sc * 0.8, r * sc), sub=2))
-    k.add(f"plumegold{side}", F.join(*blobs), GOLD, "head", fuse=False, glow=GLOW_GOLD)
+def add_head(b, V):
+    V.flesh("skull", "head", [(178, 196, 0, 41), (150, 208, 0, 44), (120, 236, 0, 39), (88, 264, 0, 32), (56, 288, 0, 25), (30, 306, 0, 19), (16, 306, 0, 10)], RED, seg=30, per=8); V.lump("crown", "head", 172, 192, 2, (46, 36, 46), WHITE, 6, sub=4, fuse=True); V.lump("browR", "head", 184, 192, 28, (26, 14, 16), WHITE, -10, sub=3, fuse=True); V.lump("browL", "head", 130, 190, -28, (18, 14, 16), WHITE, 0, sub=3, fuse=True)
+    V.flesh("jaw", "head", [(204, 272, 0, 42), (168, 292, 0, 36), (132, 314, 0, 31), (104, 332, 0, 27), (82, 341, 0, 22), (70, 340, 0, 14)], WHITE, seg=26, per=8)
+    TOP = [(0, 298), (25, 285), (40, 262), (60, 240), (85, 220), (110, 200), (118, 170), (150, 140), (240, 140), (240, 200), (210, 212), (192, 223), (160, 226), (140, 236), (110, 260), (78, 287), (46, 314), (25, 337), (8, 330)]
+    X = lambda P: V.pic(P)[0]; Y = lambda P: V.pic(P)[1]; D = V.deep; T = lambda P: lx.poly_mask(X(P), Y(P), TOP, edge=1.6); b.paint(lambda P: np.maximum(T(P) * (D(P) > -4), smoothstep(-8, -2, 0 * X(P) + np.interp(X(P), [0, 60, 120, 200], [298, 262, 214, 200]) - Y(P)) * (D(P) <= -4)), WHITE, on=["skull"]); b.paint(lambda P: (1 - T(P)) * (Y(P) > 206) * (D(P) > -4), RED, on=["crown"]); b.paint(lambda P: 0.6 * smoothstep(330, 368, Y(P)), SHADE, on=["jaw"])
+    # what is between the jaws
+    for s, d in (("R", 1), ("L", -1)):
+        g = lambda k: (lambda X, Y: d * (np.interp(X, [16, 40, 80, 120, 160, 204], [6, 15, 22, 28, 32, 36]) + k)); V.sail("teeth" + s, "head", sharp(UPPER + [(p[0], p[1]) for p in LOWER[::-1]]), lambda X, Y: srgb(VIOLET) + (srgb(VIOLETDK) - srgb(VIOLET)) * smoothstep(90, 180, X)[:, None], g(0.0), 3.0, fine=13)
+        V.sail("lip" + s, "head", sharp(UPPER + [(200, 226), (160, 232), (118, 262), (80, 292), (46, 316)]), RED, g(3.0), 3.0, fine=15); V.sail("gum" + s, "head", sharp(LOWER + [(200, 296), (160, 318), (130, 334), (104, 350), (84, 360), (66, 352)]), WHITE, g(1.5), 3.0, fine=15)
 
 
-def bird(k, at, sc=2.0):
-    """The small bird of flame on the snout: a yellow ball, a dark ring of an eye on its front, a tuft of flame."""
-    at = np.array(at, float)
-    q = sc
-    k.add("bird", ell(at, (0.03 * q, 0.028 * q, 0.03 * q), sub=3), GOLD, "head", fuse=False, glow=GLOW_GOLD)
-    d = unit(0.3, -1, 0.15)
-    k.add("birdring", lathe(at + d * 0.026 * q, d, [(0.0, -0.004 * q), (0.017 * q, -0.004 * q), (0.017 * q, 0.004 * q),
-                                                   (0.0, 0.004 * q)]), BLACK, "head", fuse=False)
-    k.add("birdeye", lathe(at + d * 0.03 * q, d, [(0.0, -0.003 * q), (0.0095 * q, -0.003 * q), (0.0095 * q, 0.003 * q),
-                                                 (0.0, 0.003 * q)]), GOLD, "head", fuse=False, glow=GLOW_GOLD)
-    tuft = F.join(ell(at + np.array((0.0, 0.01, 0.045)) * q, np.array((0.016, 0.014, 0.03)) * q, rot=(-20, 0, 0),
-                      deform=teardrop, sub=3),
-                  ell(at + np.array((0.0, 0.03, 0.03)) * q, np.array((0.012, 0.011, 0.024)) * q, rot=(-55, 0, 0),
-                      deform=teardrop, sub=3))
-    k.add("birdflame", tuft, ORANGE, "head", fuse=False, glow=GLOW_ORANGE)
+def add_tiles(b, V, tree):
+    M = lambda n, L, l=1.6, f=6.0: V.marks(n, "head", tree, [(sharp(o), c) for o, c in L], d=150, lift=l, fine=f)
+    M("tile", [([(83, 236), (95, 223), (110, 221), (99, 236)], VIOLET), ([(106, 239), (121, 224), (141, 227), (125, 245)], VIOLET), ([(57, 258), (72, 243), (86, 242), (72, 257)], RED), ([(80, 256), (95, 245), (113, 249), (95, 266)], RED), ([(52, 283), (68, 268), (86, 270), (72, 279)], ORANGE), ([(28, 328), (28, 304), (46, 304), (33, 322)], YELLOW), ([(9, 302), (16, 303), (16, 320)], YELLOW), ([(38, 278), (52, 264), (57, 266), (46, 275)], ORANGE)])
+    M("tilet", [([(145, 169), (156, 159), (187, 162), (173, 170)], VIOLET), ([(184, 175), (200, 165), (203, 181), (194, 181)], RED), ([(208, 186), (218, 188), (210, 203)], RED), ([(110, 190), (122, 176), (126, 178), (124, 202), (117, 192)], RED)]); M("lid", [([(156, 206), (168, 193), (182, 184), (206, 192), (196, 200), (180, 202)], RED)], 3.0)
+    for i, L in enumerate(([(134, 180), (131, 190), (130, 200)], [(158, 184), (153, 194), (152, 206)])):
+        V.marks(f"fold{i}", "head", tree, [(line(*L, w=1.3), "#A8A8AC")], d=150, lift=1.4, fine=4)
+    hold(b, "cheekR", [V.at(*p) for p in ((166, 227, 36), (206, 214, 42), (234, 214, 34), (236, 196, 30), (248, 188, 26), (234, 178, 24), (206, 166, 20), (214, 192, 46), (200, 210, 46), (212, 190, 4), (200, 222, 8))], (INK, BLACK, COAL), 3); hold(b, "cheekL", [V.at(*p) for p in ((110, 212, -34), (96, 208, -44), (92, 196, -46), (106, 184, -40), (128, 178, -32), (190, 180, -44), (196, 210, -44), (150, 214, -30))], (INK, BLACK, COAL), 4)
+
+
+def add_fire(b, V):
+    S = lambda n, L, c, d, th, f=17, bone="head": V.sail(n, bone, L, c, d, th, fine=f, smooth=2, glow=ORANGE if callable(c) else c)
+    NEAR = [(204, 186), (212, 166), (222, 151), (238, 152), (252, 158), (274, 138), (292, 144), (303, 136), (313, 145), (304, 152), (288, 157), (304, 171), (318, 166), (330, 152), (350, 152), (350, 167), (333, 168), (326, 180), (311, 186), (310, 202), (328, 190), (346, 198), (343, 212), (327, 212), (312, 222), (303, 235), (301, 250), (284, 255), (262, 268), (232, 268), (206, 258), (204, 232), (208, 206)]
+    d = lambda X, Y: 34 + 12 * smoothstep(200, 260, X); hot = lambda X, Y: (lambda t: srgb("#F0700E") * (1 - t) + srgb(ORANGELT) * t)(np.clip((205 - Y) / 50, 0, 1)[:, None]); S("mane", NEAR, hot, d, 13); S("mane1", [(188, 256), (206, 246), (208, 230), (224, 223), (240, 226), (247, 210), (264, 211), (268, 228), (258, 240), (270, 242), (272, 258), (256, 267), (240, 276), (226, 264), (212, 266)], YELLOW, lambda X, Y: d(X, Y) + 13, 6)
+    FAR = [(94, 238), (72, 230), (66, 212), (50, 202), (50, 184), (58, 184), (67, 200), (68, 166), (78, 158), (95, 163), (97, 140), (112, 128), (125, 134), (108, 146), (110, 153), (128, 145), (152, 148), (158, 133), (170, 137), (160, 154), (180, 166), (200, 180), (190, 214), (140, 226)]; S("maneb", FAR, hot, -44, 11); S("maneb1", [(80, 232), (72, 226), (78, 212), (77, 196), (82, 186), (94, 188), (96, 200), (90, 214), (94, 230)], YELLOW, -36, 7)
+    for i, (x, y, w, a, dd) in enumerate(((282, 181, 11, 20, 47), (286, 230, 11, -30, 47), (302, 144, 8, 10, 47), (340, 160, 9, 0, 47), (120, 158, 10, -16, -32), (163, 142, 8, 30, -32), (78, 180, 6, -40, -32))):
+        c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); S(f"ember{i}", [(x + u * w * c - v * w * s, y + u * w * s + v * w * c) for u, v in ((-1, -0.7), (1, -0.6), (0.9, 0.7), (-0.8, 0.6))], YELLOW, dd, 7, 9)
+    # the bird on its nose
+    V.lump("bird", "head", 26, 262, 0, (18, 20, 18), YELLOW, 0, sub=3, glow=YELLOW); V.lump("birdb", "head", 34, 262, -6, (17, 21, 18), ORANGE, 0, sub=3, glow=ORANGE); V.leaf("birdc", "head", [(29, 248, -2, 9), (25, 232, -2, 8), (30, 215, -2, 0.8)], ORANGE, 0.7, glow=ORANGE); V.leaf("birdt", "head", [(40, 270, -8, 7), (50, 268, -10, 6), (60, 262, -12, 0.8)], ORANGE, 0.5, glow=ORANGE); V.leaf("beak", "head", [(24, 276, 12, 5), (25, 284, 14, 3), (25, 290, 14, 0.7)], ORANGE, 0.8); V.lump("eyeb", "head", 28, 262, 16.5, (4.0, 5.6, 2.4), "#FFFFFF", 0, sub=2)
 
 
 def skeledirge(src, out):
-    k = Kit(src, coat="scales")
-
-    # The body: long and level, low over the legs, a thick neck into the head
-    # (a low wedge behind the great head: deepest at the shoulders, falling toward the rump)
-    k.add("torso", ell((0, 0.08, 0.17), (0.18, 0.22, 0.108)), RED, "body")
-    k.add("chest", ell((0, -0.06, 0.185), (0.175, 0.12, 0.118)), RED, "body")
-    k.add("neck", ell((0, -0.13, 0.21), (0.165, 0.11, 0.12)), RED, "head")
-    k.add("rump", ell((0, 0.24, 0.155), (0.15, 0.1, 0.095)), RED, "body")
-
-    # The legs: short, splayed, haunches fused into the flanks; broad feet with four black claws; a white band
-    claws = [(-0.036, 0.024, 0.016, (-0.3, -1, -0.25)), (-0.012, 0.026, 0.017, (-0.1, -1, -0.25)),
-             (0.012, 0.026, 0.017, (0.1, -1, -0.25)), (0.036, 0.024, 0.016, (0.3, -1, -0.25))]
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        for name, y, bone in (("fore", -0.06, f"leg{side}"), ("hind", 0.2, f"hind{side}")):
-            k.add(f"{name}haunch{side}", ell(np.array((0.15, y, 0.125)) * m, (0.085, 0.09, 0.075)), RED, bone)
-            k.add(f"{name}shin{side}", tube(np.array([(0.18, y, 0.11), (0.235, y - 0.01, 0.07), (0.25, y - 0.02, 0.05)]) * m,
-                                            [0.058, 0.052, 0.044]), RED, bone)
-            k.add(f"{name}foot{side}", ell(np.array((0.255, y - 0.04, 0.019)) * m, (0.056, 0.068, 0.021)), RED, bone)
-            for j, (dx, ln, w, d) in enumerate(claws):
-                base = np.array((0.255 + dx, y - 0.04 - 0.056, 0.019))
-                k.add(f"{name}claw{side}{j}", F.fang(base * m, np.array(unit(*d)) * m, ln, w, w * 0.8), BLACK, bone,
-                      fuse=False, surface="shell")
-            k.add(f"{name}band{side}", ring_band(np.array((0.212, y - 0.006, 0.087)) * m,
-                                                 np.array((0.055, -0.01, -0.04)) * m, 0.054, 0.024), BONE, bone,
-                  fuse=False, surface="scales")
-
-    # The tail: thick at the rump, back and out to +X, rising to a white curled tip
-    TAIL = np.array([(0, 0.28, 0.16), (0.04, 0.39, 0.12), (0.1, 0.47, 0.12), (0.15, 0.52, 0.17), (0.17, 0.53, 0.25)])
-    TAIL_R = [0.1, 0.078, 0.06, 0.046, 0.036]
-    k.add("tail", tube(TAIL, TAIL_R), RED, "tail")
-    k.add("tailtip", tube([(0.17, 0.53, 0.24), (0.17, 0.53, 0.32), (0.148, 0.52, 0.38), (0.115, 0.505, 0.4)],
-                          [0.034, 0.026, 0.018, 0.012]), BONE, "tail")
-
-    # The pale ribbed belly, the black band along each flank, the lattice over the back
-    def belly(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        return inside(z - 0.115, 0.003) * inside(y - 0.3, 0.004) * inside(-0.17 - y, 0.004)
-    k.paint(belly, BELLY, on=["torso", "chest", "rump"])
-    def ribs(P):
-        y = P[:, 1]
-        return belly(P) * inside(np.abs(((y + 0.2) % 0.06) - 0.03) - 0.0035, 0.002)
-    k.paint(ribs, RIB, on=["torso", "chest", "rump"])
-    def flank(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        return inside(np.abs(z - 0.14) - 0.02, 0.003) * inside(np.abs(y - 0.06) - 0.1, 0.004) * (np.abs(x) > 0.08)
-    k.paint(flank, BLACK, on=["torso", "chest"])
-    def lattice(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        return inside(0.235 - z, 0.003) * inside(np.abs(y - 0.08) - 0.15, 0.004)
-    k.paint(lattice, LATTICE, on=["torso"])
-    def lattice_lines(P):
-        x, y = P[:, 0], P[:, 1]
-        a = inside(np.abs(((y + x * 0.9) % 0.07) - 0.035) - 0.0035, 0.002)
-        b = inside(np.abs(((y - x * 0.9) % 0.07) - 0.035) - 0.0035, 0.002)
-        return lattice(P) * np.maximum(a, b)
-    k.paint(lattice_lines, LATTICE_LINE, on=["torso"])
-
-    # The head: a white skull, the long snout shut
-    J = F.head(k, L)
-    hinge = J.hinge
-
-    def mouthline(P):
-        rel = P - hinge
-        return -rel[:, 1], rel[:, 2]                 # forward of the hinge, height over the jaw's line
-    def onhead(P):
-        return inside(np.abs(P[:, 0]) - 0.21, 0.004)
-    # The purple band along the jaw's line and red teeth biting down into it in a zigzag
-    def jawband(P):
-        fwd, dz = mouthline(P)
-        return onhead(P) * inside(np.abs(dz + 0.008) - 0.032, 0.0025) * (fwd > -0.02) * (np.abs(P[:, 0]) > 0.03)
-    k.paint(jawband, PURPLE, on=["upperjaw", "lowerjaw", "dome"])
-    def redteeth(P):
-        fwd, dz = mouthline(P)
-        edge = 0.0 + 0.036 * (0.5 + 0.5 * tri(fwd / 0.08))
-        return onhead(P) * inside(-0.008 + edge - dz, 0.002) * inside(dz - 0.058, 0.0025) * (fwd > -0.02) \
-            * (np.abs(P[:, 0]) > 0.025)
-    k.paint(redteeth, RED, on=["upperjaw", "lowerjaw", "dome"])
-    # The red stripe down the snout's top, with purple marks along it
-    def stripe(P):
-        fwd, dz = mouthline(P)
-        return inside(np.abs(P[:, 0]) - (0.05 - 0.012 * fwd), 0.002) * inside(0.07 - dz, 0.003) * (fwd > 0.04) \
-            * (fwd < 0.42)
-    k.paint(stripe, RED, on=["upperjaw"])
-    def marks(P):
-        fwd, dz = mouthline(P)
-        t = (fwd - 0.08) / 0.08
-        return stripe(P) * inside(np.abs(t - np.round(t)) * 0.08 - 0.018, 0.002) * (fwd < 0.36) \
-            * inside(np.abs(P[:, 0]) - 0.03, 0.002)
-    k.paint(marks, PURPLE, on=["upperjaw"])
-    # The purple band over the crown
-    def crownband(P):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        return inside(np.abs(x) - 0.06, 0.002) * inside(np.abs(y + 0.22) - 0.12, 0.003) * inside(0.38 - z, 0.003)
-    k.paint(crownband, PURPLE, on=["dome"])
-
-    # The black sockets, and a red point over each eye
-    E, de, right, up = F.eye_frame(L)
-    k.decal(E + up * 0.002, de, (0.071, 0.065), BLACK, eps=0.0012, rings=12, segs=48, mirror=True)
-    k.decal(E + up * 0.085, de + np.array([0, 0, 0.5]), (0.04, 0.04), RED, eps=0.0012, rings=8, segs=40,
-            mirror=True, outline=polygon([(-0.9, -0.8), (0.9, -0.8), (0.0, 1.0)]))
-
-    # The plumes of flame off the sides of the head, broad billows leaning back and out; the bird on the snout's tip
-    for s, side in ((1, "R"), (-1, "L")):
-        plume(k, side, s, (0.175, -0.1, 0.32), 1.28)
-    tip = J.hinge + J.du * L.upper_len * 0.86 + J.upu * L.upper_r[2] * 1.05
-    bird(k, tip + np.array([0, 0, 0.055]), 2.0)
-
-    # The eyes: as the line's, but a shut eye's line is pale, since the lid is the black socket
-    lid, pale = srgb(L.lid), srgb("#E6DCD6")
-    def lay(state):
-        fn = eye_look(state, L.eye_look, lid, F.INK if state in ("Open", "Fierce") else pale, line=0.17)
-        k.decal(E, de, L.eye_h, fn, eps=0.0018, rings=20, segs=56, mirror=True)
-        if state == "Open":
-            g = E + right * L.glint[0] * L.eye_h[0] + up * L.glint[1] * L.eye_h[1]
-            k.decal(g, de, (L.eye_h[0] * L.glint[2], L.eye_h[0] * L.glint[2]), "#FFFFFF", eps=0.0032, rings=5,
-                    segs=20, mirror=True)
-    k.build(voxel=VOXEL, smooth=4, band=0.006, wband=0.06)
-    k.eye_states(lay)
+    k = Kit(src, coat="scales"); b = lx.Beast(k); V = Low(b, q, 250, 378, slope=-0.68); add_head(b, V); face = b.skin(0.0090, 3); add_body(b, V); tree = b.skin(0.0104, 3); add_marks(b, V, tree); add_tiles(b, V, face); add_fire(b, V); b.build(voxel=0.0104, smooth=3, band=0.004, wband=0.05)
+    p = eyes_at(V, face, ((181, 207, 0.55),))[0]; o = V.at(118, 200, 0); w = -V.N; h = face.ray_cast(tuple(o + w * 0.3), tuple(-w)); m = (np.array(h[0]), unit(*(-V.N * 0.55 - V.E * 0.8)))
+    hy.gaze(b, face, [p, m], (20 * q, 11.5 * q), [(-1.0, -0.1), (-0.4, 0.45), (0.4, 0.75), (1.0, 0.7), (0.9, -0.2), (0.4, -0.85), (-0.3, -0.95), (-0.8, -0.6)], [(None, BLACK, None), (so.oval(0.46, 0.92, (0.05, -0.05)), YELLOW, None), (so.oval(0.10, 0.6, (0.02, 0.0)), INK, None), (so.oval(0.1, 0.16, (-0.2, 0.36)), "#FFFFFF", None)], INK, brow=(0.1, 0.7), rim=1.1, line=0.35, fine=0.0125, base=0.0042)
     k.export(out)
 
 

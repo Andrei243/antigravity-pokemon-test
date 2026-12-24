@@ -1,172 +1,88 @@
 # Ceruledge sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/ceruledge.py -- <the export's Ceruledge.glb> <out.glb>
-# Grown from charcadet.py (sibling): its flames (glowing tongues gathered a bone and a colour), its black thighs, its
-# way of laying an eye on the head's ellipsoid; Armarouge's helm drawn to a chin, in dark violet.
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (tapukoko.py's Easel): a phantom knight,
+# all edges. Violet plate as thin as a blade: a helm like a cut stone with pink lights in its visor, a waist one could close a
+# hand round, great spearheads of greaves that stand on their points. Its arms are held away from it, and out of each gauntlet
+# comes the sword that is its hand, pale fire edged in blue that turns rose toward the point. A plume of the same fire.
 #
-# The design, from the references: a swordsman in dark blue-violet armour. Its largest masses are two long blades of
-# ghostly fire running down and out from its forearms, blue at the hilt going to lilac and pink at the point, a guard
-# of blue flame licking up round each wrist; and two great angular greaves from the knee to the ground, pointed at
-# the toe, each with a guard rising over the knee. A narrow violet helm drawn to a chin, a dark visor with two pink
-# eyes, the one on +X the larger; a pale spike out of each side of the helm, the +X one long and level, the -X one short
-# and rising; a plume of blue fire rising from the back of the helm and curling to +X. An angular violet chest with a
-# blue line of fire down it, pointed shoulder plates, a dark waist, plates over the hips; short black thighs.
-# Skeleton: body (0, 0, 0.68), head (0, -0.01, 0.83), flame (0, 0, 0.96), arms (+-0.07, 0, 0.77), legs (+-0.05, 0,
-# 0.55).
+# WRITTEN TO BE GROWN FROM: plate (a solid with flat faces from its corners in pixels) and fire (a flat flame and the paler one inside
+# it, coloured by a function of the pixels, giving their own light) serve the lot's others.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, boxy, srgb, inside, smoothstep, unit, eye_look, polygon, tri, args, sibling
+from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
-cd = sibling("charcadet")
-COAL, INK = cd.COAL, cd.INK
-NAVY, VIOLET, DARK, VISOR = "#2E2A6A", "#4A3E98", "#1C1A40", "#151330"
-GREAVE, FOOT, LINE, SPIKE = "#3A347E", "#28245C", "#6A9CF8", "#C8C8F2"
-BLADE, LILAC, PINK, FIRE = "#A4C8FA", "#C0A0F4", "#EC7CE0", "#5A80F4"
-LIGHT, UPPER = "#6E60CC", "#5048A6"         # lighter violet on the armour's upper planes
-EYE, PUPIL = "#F276D6", "#3A1440"
-
-HC, HR = np.array([0.0, -0.02, 0.93]), np.array([0.128, 0.132, 0.162])
-SHO, ELB, HAND = np.array([0.085, 0.0, 0.775]), np.array([0.155, -0.03, 0.7]), np.array([0.19, -0.085, 0.62])
-TIP = np.array([0.45, -0.18, 0.08])
+tk = sibling("tapukoko"); hy, lx, so, Z, Easel = tk.hy, tk.lx, tk.so, tk.Z, tk.Easel
+sb = sibling("scorbunny"); sharp, eyes_at = sb.sharp, sb.eyes_at
+hold = sibling("dragapult").hold
+VIOLET, VIOLETDK, VIOLETLT, STEEL, STEELDK, STEELLT, COAL, COALDK, BLUE, BLUELT, PALE, ROSE, PINK, LILAC, WHITE, INK = "#2C1D5E", "#180E3A", "#43318A", "#2F5596", "#213C70", "#4A78C4", "#2B2A28", "#1B1A1A", "#4F7CF4", "#7EA6FA", "#CFE4FC", "#F083F4", "#F9A8FA", "#9A6CF6", "#F7F5FC", "#0B0814"
+PLATE, BLUES = (VIOLETDK, VIOLET, VIOLETLT), (STEELDK, STEEL, STEELLT)
+q = 0.00212
 
 
-def blade_frame(s):
-    """The blade's line from the hand to its point, its face turned to the front and out, its width across."""
-    h, t = HAND * np.array([s, 1, 1.0]), TIP * np.array([s, 1, 1.0])
-    d = t - h; L = np.linalg.norm(d); d /= L
-    fn = unit(0.12 * s, -1, 0.0); fn = fn - d * (fn @ d); fn /= np.linalg.norm(fn)
-    w = np.cross(d, fn)
-    return h, d, L, fn, w
+def plate(b, V, n, bone, P, tones=PLATE, seed=1, merge=3):
+    hold(b, n, [V.at(*p) for p in P], tones, seed, bone, merge)
+
+
+def fire(b, V, n, bone, outer, inner, out_, in_, d, thick=(2.6, 5.0), fine=13.0):
+    """A flat flame: its outline and the paler one inside it, seen from both sides; out_ and in_ colour them by (X, Y)."""
+    V.sail(n, bone, sharp(outer), out_, d, thick[0], fine=fine, glow=BLUELT); V.sail(n + "i", bone, sharp(inner), in_, d + thick[1] * 0.5, thick[1] * 0.6, fine=fine, glow=BLUELT); V.sail(n + "j", bone, sharp(inner), in_, d - thick[1] * 0.5, thick[1] * 0.6, fine=fine, glow=BLUELT)
+
+
+def mix(a, c, t):
+    t = np.clip(t, 0, 1)[:, None]; return srgb(a) * (1 - t) + srgb(c) * t
+
+
+def add_swords(b, V):
+    L = [(29, 387), (45, 350), (65, 325), (92, 298), (125, 283), (143, 266), (149, 245), (163, 244), (163, 232), (148, 226), (149, 213), (162, 206), (172, 211), (178, 199), (184, 212), (178, 224), (184, 236), (190, 250), (208, 258), (204, 272), (188, 285), (166, 291), (146, 306), (131, 333), (95, 360), (60, 378)]
+    LI = [(45, 374), (60, 350), (78, 328), (100, 304), (128, 291), (146, 276), (156, 262), (156, 250), (171, 247), (170, 228), (158, 222), (156, 214), (165, 213), (173, 223), (179, 240), (194, 258), (199, 266), (184, 277), (160, 284), (142, 298), (126, 326), (94, 350)]
+    R = [(482, 431), (470, 395), (448, 362), (425, 335), (412, 315), (390, 300), (370, 278), (364, 255), (353, 246), (356, 240), (366, 240), (372, 230), (362, 215), (354, 214), (352, 222), (346, 215), (345, 206), (338, 215), (341, 232), (344, 245), (330, 256), (318, 247), (300, 240), (289, 238), (283, 228), (274, 223), (277, 235), (273, 245), (280, 258), (297, 261), (302, 253), (316, 258), (320, 270), (345, 285), (360, 305), (370, 330), (395, 358), (430, 392), (460, 418)]
+    RI = [(466, 408), (455, 388), (435, 362), (412, 330), (396, 312), (370, 294), (360, 270), (351, 250), (350, 236), (362, 232), (358, 222), (350, 229), (346, 240), (346, 252), (334, 262), (312, 246), (297, 245), (286, 243), (284, 250), (296, 254), (306, 247), (322, 258), (326, 267), (350, 280), (366, 300), (374, 325), (398, 352), (432, 386)]
+    for t, bone, o, i, a, z, d in (("L", "armL", L, LI, (150, 262), (36, 380), 32), ("R", "armR", R, RI, (352, 268), (474, 420), 26)):
+        a, z = np.array(a, float), np.array(z, float); u = (z - a) / ((z - a) @ (z - a)); s = lambda X, Y, a=a, u=u: (np.stack([X, Y], 1) - a) @ u
+        fire(b, V, "sword" + t, bone, o, i, lambda X, Y, s=s: mix(BLUE, LILAC, (s(X, Y) - 0.25) / 0.45) * (1 - np.clip((s(X, Y) - 0.8) / 0.2, 0, 1))[:, None] + srgb(ROSE) * np.clip((s(X, Y) - 0.8) / 0.2, 0, 1)[:, None], lambda X, Y, s=s: mix(PALE, PINK, (s(X, Y) - 0.15) / 0.75), d)
+
+
+def add_body(b, V):
+    P = lambda n, L, bone="body", tones=PLATE, seed=1: plate(b, V, n, bone, L, tones, seed)
+    V.flesh("spine", "body", [(252, 158, -4, 12), (248, 180, 0, 20), (246, 205, 0, 16), (246, 228, 0, 17), (246, 250, 0, 18)], COAL); V.flesh("neck", "body", [(248, 138, 0, 10), (250, 162, 0, 12)], COALDK)
+    P("chest", [(232, 162, 16), (262, 156, 14), (280, 176, 10), (277, 192, 8), (262, 212, 8), (231, 214, 14), (215, 190, 14), (246, 190, 42), (240, 174, 40), (264, 180, 32), (246, 162, -30), (272, 180, -32), (224, 185, -26), (250, 210, -26)], seed=2); P("waist", [(229, 210, 14), (262, 212, 8), (268, 226, 4), (262, 236, 6), (228, 244, 18), (222, 236, 14), (242, 224, 32), (240, 212, -24), (264, 228, -22), (226, 234, -18), (250, 244, -22)], seed=3)
+    P("shoulderR", [(268, 158, 4), (285, 152, -10), (300, 153, -8), (309, 170, 0), (308, 182, 8), (290, 184, 26), (268, 178, 30), (262, 168, 24), (286, 168, -34), (302, 176, -30), (272, 182, -28)], seed=4); P("shoulderL", [(230, 164, 10), (218, 167, 0), (210, 180, 6), (212, 194, 12), (226, 188, 28), (238, 172, 30), (220, 174, -26), (212, 188, -22), (232, 184, -24)], seed=5)
+    P("gorget", [(232, 160, 22), (238, 155, 16), (262, 152, 10), (276, 156, 0), (262, 172, 26), (240, 172, 34), (250, 156, -24), (272, 164, -22)], seed=6); P("spur", [(266, 156, -8), (289, 141, -18), (282, 156, -14), (270, 160, -4), (276, 156, -22)], tones=BLUES)
+    P("flapR", [(282, 184, 24), (303, 178, 16), (319, 203, 8), (302, 206, 14), (281, 211, 24), (298, 188, -8), (312, 200, -4)], "armR", seed=7); P("flapRb", [(304, 178, 2), (318, 190, 0), (328, 206, 2), (318, 204, 6), (308, 186, -14)], "armR", BLUES); P("flapL", [(212, 188, 16), (222, 192, 20), (204, 206, 16), (212, 210, 18), (214, 198, -8)], "armL", seed=8)
+    P("tabard", [(222, 240, 24), (250, 226, 30), (246, 248, 34), (243, 276, 38), (238, 305, 40), (215, 283, 36), (217, 256, 30), (236, 250, 40), (240, 246, 16), (222, 256, 16), (236, 290, 30)], seed=9); P("tassetL", [(214, 256, 12), (224, 240, 14), (220, 282, 18), (191, 300, 10), (200, 282, 8), (212, 264, -8), (200, 290, 0)], seed=10); P("tassetB", [(264, 232, -16), (230, 240, -22), (262, 268, -34), (228, 264, -34), (246, 292, -40), (248, 236, -26)], seed=11); P("beltR", [(246, 250, 26), (268, 228, 8), (269, 247, 6), (258, 236, 20), (264, 234, -12), (266, 246, -10)], tones=(STEEL, STEELLT, BLUELT))
+    T = V.tree("chest", "waist", "tabard", "gorget"); V.marks("seam", "body", T, [(sharp([(248, 171), (264, 168), (259, 178), (266, 186), (262, 197), (246, 207), (238, 217), (230, 227), (229, 238), (223, 246), (224, 227), (228, 215), (240, 204), (254, 192), (258, 185), (254, 176)]), BLUE)], d=120, lift=2.0, fine=6)
+
+
+def add_limbs(b, V):
+    P = lambda n, L, bone, tones=PLATE, seed=1: plate(b, V, n, bone, L, tones, seed)
+    V.flesh("armL", "armL", [(220, 186, 0, 10), (215, 204, 4, 8.5), (209, 224, 10, 9)], STEEL); V.flesh("armR", "armR", [(294, 184, -2, 10), (302, 202, 2, 8.5), (312, 220, 8, 9)], STEEL)
+    P("vambraceL", [(198, 208, 12), (215, 220, 6), (213, 232, 6), (196, 262, 20), (170, 277, 34), (158, 284, 38), (150, 280, 36), (152, 270, 34), (168, 250, 28), (180, 230, 22), (192, 236, 36), (176, 262, 46), (196, 236, -4), (178, 256, 14)], "armL", seed=12); P("vambraceR", [(285, 222, 14), (310, 202, 6), (332, 210, 4), (346, 236, 12), (362, 266, 22), (366, 282, 28), (356, 286, 32), (340, 272, 32), (318, 248, 26), (322, 232, 34), (342, 260, 42), (326, 228, -8), (346, 256, 4)], "armR", seed=13)
+    V.flesh("thighL", "legL", [(238, 248, 0, 18), (228, 280, 2, 17), (214, 312, 6, 16), (206, 340, 6, 14)], COAL); V.flesh("thighR", "legR", [(256, 246, 0, 18), (266, 280, 0, 17), (276, 312, 0, 16), (284, 340, 0, 14)], COAL)
+    y = lambda P_, L: V.pic(P_)[1] - np.interp(V.pic(P_)[0], [p[0] for p in L], [p[1] for p in L]); b.paint(lambda p: smoothstep(-1.5, 1.5, y(p, [(190, 296), (206, 288), (222, 304), (236, 312)])), STEEL, on=["thighL"]); b.paint(lambda p: smoothstep(-1.5, 1.5, y(p, [(246, 300), (258, 286), (276, 292), (290, 304)])), STEEL, on=["thighR"])
+    P("greaveL", [(160, 294, 22), (190, 312, 34), (204, 330, 34), (222, 330, 22), (238, 347, 8), (226, 378, 10), (208, 404, 14), (161, 406, 16), (154, 352, 10), (194, 366, 48), (182, 326, -26), (218, 348, -26), (196, 400, -18), (164, 360, -20)], "legL", seed=14); P("shinL", [(160, 402, 16), (213, 414, 10), (206, 402, 14), (200, 430, 10), (180, 492, 12), (158, 507, 18), (162, 452, 12), (186, 420, 38), (172, 502, 26), (186, 416, -20), (172, 492, -10), (198, 424, -14)], "legL", seed=15)
+    P("greaveR", [(262, 299, 26), (306, 325, 22), (318, 320, 6), (337, 337, 4), (332, 362, 4), (328, 400, 6), (281, 417, 14), (264, 395, 14), (248, 365, 12), (250, 340, 10), (286, 352, 48), (302, 402, 40), (290, 328, -28), (324, 350, -28), (270, 360, -24), (310, 402, -20)], "legR", seed=16); P("shinR", [(280, 412, 14), (326, 396, 6), (338, 412, 4), (335, 440, 4), (341, 500, 6), (329, 510, 20), (318, 504, 22), (312, 480, 20), (300, 447, 18), (282, 428, 12), (306, 426, 40), (316, 416, -20), (334, 494, -8), (300, 428, -16)], "legR", seed=17)
+    V.marks("tipL", "legL", V.tree("shinL"), [(sharp([(168, 436), (175, 458), (174, 492), (162, 501), (164, 466)]), BLUE)], d=110, lift=1.8, fine=7); V.marks("tipR", "legR", V.tree("shinR"), [(sharp([(313, 454), (325, 478), (337, 498), (329, 507), (320, 502), (315, 480)]), BLUE)], d=110, lift=1.8, fine=7)
+
+
+def add_head(b, V):
+    P = lambda n, L, tones=PLATE, seed=1: plate(b, V, n, "head", L, tones, seed)
+    P("helm", [(196, 110, 12), (201, 90, 12), (226, 72, 2), (252, 80, -8), (268, 100, -12), (270, 122, -8), (260, 140, 4), (234, 154, 26), (217, 150, 38), (201, 136, 34), (195, 120, 26), (224, 94, 46), (214, 112, 54), (238, 90, 38), (242, 122, 42), (256, 114, 28), (250, 138, 24), (242, 92, -42), (262, 106, -38), (224, 108, -40), (240, 138, -30), (206, 106, -24), (212, 130, -20)], seed=20)
+    P("crown", [(204, 88, 14), (228, 69, 2), (256, 78, -10), (272, 100, -14), (274, 122, -8), (262, 118, 28), (256, 98, 32), (240, 83, 36), (221, 81, 34), (246, 90, -44), (266, 106, -40), (222, 92, -34), (264, 126, -26)], BLUES, 21); P("cowl", [(254, 82, -14), (275, 86, -20), (283, 104, -22), (281, 118, -18), (264, 112, 4), (262, 96, -46), (276, 110, -44)], (STEEL, BLUE, BLUELT), 22); P("jaw", [(234, 157, 24), (252, 146, 22), (264, 138, 16), (278, 128, -4), (270, 120, 10), (256, 128, 26), (266, 140, -18), (244, 152, -8)], (STEEL, BLUE, BLUELT), 23)
+    V.roll("hornR", "head", [(260, 138, 8, 10), (276, 131, 0, 9), (298, 121, -10, 5), (320, 109, -20, 0.8)], PALE, seg=12); V.roll("hornL", "head", [(206, 128, -20, 8), (196, 118, -30, 6), (185, 106, -38, 0.8)], PALE, seg=12)
+    T = V.tree("helm", "crown"); M = lambda n, L, l=1.6, f=5.0: V.marks(n, "head", T, L, d=120, lift=l, fine=f)
+    M("visor", [(sharp([(222, 146), (228, 134), (238, 122), (250, 122), (257, 130), (252, 140), (242, 149), (232, 155)]), INK)], 1.8); M("slit", [(sharp([(214, 134), (209, 124), (212, 117), (217, 122), (232, 104), (252, 87), (256, 91), (238, 107), (226, 120), (238, 116), (228, 126), (217, 130)]), INK)], 1.8)
+    for i, L in enumerate(([(211, 107), (214.5, 112), (212, 119), (208, 114)], [(200, 126), (204, 128), (204, 133), (201, 131)], [(219, 131), (225, 125), (227, 128), (222, 133)])):
+        c = np.mean(L, 0); M(f"lampb{i}", [(sharp([tuple(c + (np.array(p) - c) * 1.9) for p in L]), INK)], 2.6, 4); M(f"lamp{i}", [(sharp(L), PINK)], 3.8, 3)
+    M("wisp", [([(241, 128), (239, 121), (241, 116), (238, 112), (241, 106), (243, 113), (246, 118), (243, 122), (244, 129)], WHITE)], 3.2, 3.5)
+    OUT = [(272, 96), (268, 82), (270, 66), (264, 58), (256, 63), (246, 50), (248, 36), (244, 20), (243, 1), (254, 13), (268, 18), (274, 27), (266, 28), (270, 40), (295, 42), (306, 36), (306, 48), (312, 62), (312, 76), (302, 90), (293, 94), (288, 104), (284, 94)]; IN = [(272, 90), (273, 66), (264, 55), (255, 55), (250, 47), (253, 36), (249, 20), (247, 10), (257, 22), (260, 36), (262, 50), (276, 52), (283, 60), (292, 54), (290, 70), (290, 82), (281, 89)]
+    top = lambda X, Y: np.clip((46 - Y) / 22, 0, 1) * (X < 278); fire(b, V, "plume", "flame", OUT, IN, lambda X, Y: mix(BLUE, LILAC, top(X, Y)), lambda X, Y: mix(PALE, PINK, top(X, Y)), -14, (5, 9), 11)
+    return T
 
 
 def ceruledge(src, out):
-    k = Kit(src, coat="metal")
-    flames = cd.Flames()
-
-    # --- the helm: Armarouge's egg drawn down to a chin, dark violet with a dark visor ---------------------------
-    def helm(V):
-        V = V.copy()
-        lo = np.clip(-V[:, 2], 0, 1)
-        V[:, 0] *= 1 - 0.5 * lo ** 1.3
-        V[:, 1] *= 1 - 0.35 * lo ** 1.3
-        V[:, 1] -= 0.26 * lo ** 2
-        V[:, 2] -= 0.12 * lo ** 2
-        return V
-    k.add("head", ell(HC, HR, deform=helm), NAVY, "head")
-    k.add("neck", tube([(0, 0.0, 0.79), (0, -0.006, 0.86)], [0.04, 0.038]), DARK, "head")
-    def visor(P):
-        rel = P - HC
-        a = cd.azimuth(P, HC)
-        return (inside(np.abs(a) - 52, 2.0) * inside(rel[:, 2] - 0.038 + 0.025 * np.abs(a) / 52, 0.003)
-                * inside(-0.105 - rel[:, 2], 0.003) * inside(rel[:, 1] + 0.01, 0.004))
-    k.paint(visor, VISOR, on=["head"])
-    # the brow's ridge down the middle of the helm, lighter violet
-    k.paint(lambda P: inside(np.abs(P[:, 0]) - 0.016, 0.002) * inside(HC[2] + 0.038 - P[:, 2], 0.003)
-            * inside(P[:, 1] - HC[1] + 0.02, 0.004), VIOLET, on=["head"])
-    # a pale spike out of each side: the +X one long and level, the -X one short and rising
-    for s, tip, rootz in ((1, (0.29, -0.04, 0.96), 0.905), (-1, (-0.18, -0.01, 1.11), 0.96)):
-        b = np.array([0.104 * s, -0.014, rootz + 0.01])
-        side = "R" if s > 0 else "L"
-        k.add(f"spike{side}", hull([b + (0, 0.02, 0.018), b + (0, -0.02, 0.018), b + (0, 0.02, -0.018),
-                                    b + (0, -0.02, -0.018), b + (-0.02 * s, 0, 0), tip]), SPIKE, "head", fuse=False)
-    # the plume: blue fire rising from the back of the helm, curling to +X, a pink tip
-    top = np.array([0.0, 0.05, 1.04])
-    flames.add(cd.tongue(top, unit(0.45, 0.4, 1), 0.36, 0.1, side=(1, 0, 0), flick=0.35, thick=0.7, root=0.9,
-                         sub=4), FIRE, "flame", FIRE)
-    flames.add(cd.tongue(top + (0.05, 0.03, 0.08), unit(1, 0.3, 0.15), 0.2, 0.055, side=(0, 0, 1), flick=0.35,
-                         thick=0.7), FIRE, "flame", FIRE)
-    flames.add(cd.tongue(top + (-0.03, 0.03, 0.06), unit(-0.6, 0.4, 0.8), 0.13, 0.035, side=(0, 0, 1), flick=0.3,
-                         thick=0.7), FIRE, "flame", FIRE)
-    flames.add(cd.tongue(top + (0.09, 0.08, 0.24), unit(0.4, 0.3, 1), 0.11, 0.032, side=(1, 0, 0), flick=0.35,
-                         thick=0.7), PINK, "flame", PINK)
-
-    # --- the trunk: an angular violet chest with a line of blue fire, a dark waist, plates at the hips ----------------
-    k.add("chest", ell((0, -0.004, 0.745), (0.1, 0.066, 0.088), deform=boxy(2.6)), VIOLET, "body")
-    # the chest's upper planes lighter, so the dark figure has form
-    k.paint(lambda P: inside(0.775 - P[:, 2], 0.004) * inside(np.abs(P[:, 0]) - 0.11, 0.003), UPPER, on=["chest"])
-    k.add("waist", ell((0, 0.0, 0.65), (0.05, 0.042, 0.05)), DARK, "body")
-    k.add("pelvis", ell((0, 0.0, 0.585), (0.068, 0.052, 0.045)), NAVY, "body")
-    k.paint(lambda P: inside(np.abs(P[:, 0] - 0.014 * tri((P[:, 2] - 0.62) / 0.07)) - 0.0065, 0.0015)
-            * inside(P[:, 2] - 0.8, 0.002) * inside(0.62 - P[:, 2], 0.002) * inside(P[:, 1] + 0.02, 0.003), LINE,
-            on=["chest", "waist"])
-    for s in (1, -1):
-        side = "R" if s > 0 else "L"
-        m = np.array([s, 1, 1.0])
-        # a pointed shoulder plate, up and out
-        sp = [(0.06, 0.04, 0.81), (0.06, -0.055, 0.81), (0.12, 0.045, 0.75), (0.12, -0.06, 0.75), (0.08, 0.035, 0.85),
-              (0.08, -0.05, 0.85), (0.205, -0.01, 0.88), (0.18, 0.0, 0.74)]
-        k.add(f"shoulder{side}", hull([np.array(p) * m for p in sp]), LIGHT, f"arm{side}", fuse=False)
-        # a plate over the hip
-        hp = [(0.045, 0.04, 0.62), (0.045, -0.05, 0.62), (0.085, 0.04, 0.6), (0.085, -0.05, 0.6),
-              (0.06, 0.03, 0.53), (0.06, -0.05, 0.53), (0.09, -0.01, 0.51)]
-        k.add(f"hipplate{side}", hull([np.array(p) * m for p in hp]), NAVY, "body", fuse=False)
-
-    # --- the arms: dark upper arms, armoured forearms held forward and down, the blades running on from the hands ------
-    k.add("upperarm", tube([SHO, ELB], [0.032, 0.03]), NAVY, "arm{s}", mirror=True)
-    k.add("forearm", tube([ELB, HAND], [0.04, 0.04]), VIOLET, "arm{s}", mirror=True)
-    k.add("fist", ell(HAND + (0.0, -0.012, -0.012), (0.036, 0.038, 0.036)), NAVY, "arm{s}", mirror=True)
-    for s in (1, -1):
-        side = "R" if s > 0 else "L"
-        h, d, L, fn, w = blade_frame(s)
-        def section(t):
-            half = np.interp(t, [0, 0.12, 0.42, 0.75, 1.0], [0.036, 0.058, 0.074, 0.05, 0.0])
-            th = np.interp(t, [0, 0.5, 1.0], [0.02, 0.017, 0.005])
-            c = h + d * L * t
-            return [c + w * half, c - w * half, c + fn * th, c - fn * th]
-        for name, (t0, t1), col in (("blade", (0.02, 0.5), BLADE), ("blademid", (0.5, 0.78), LILAC),
-                                    ("bladetip", (0.78, 1.0), PINK)):
-            ts = np.linspace(t0, t1, 4)
-            k.add(f"{name}{side}", hull([p for t in ts for p in section(t)]), col, f"arm{side}", fuse=False, glow=col)
-        # the guard: blue flame licking up and out round the wrist
-        for dv, ln, wd in ((unit(0.45 * s, -0.2, 1), 0.14, 0.032), (unit(1 * s, -0.3, 0.4), 0.13, 0.03),
-                           (unit(-0.4 * s, -0.5, 0.8), 0.09, 0.024)):
-            flames.add(cd.tongue(h + d * 0.02, dv, ln, wd, side=(0, 1, 0), flick=0.3 * s, thick=0.7), FIRE, f"arm{side}",
-                       FIRE)
-
-    # --- the legs: short black thighs, great angular greaves to the ground -------------------------------------------
-    k.add("thigh", tube([(0.055, 0.0, 0.57), (0.1, -0.008, 0.45)], [0.04, 0.038]), COAL, "leg{s}", mirror=True,
-          surface="fur")
-    for s in (1, -1):
-        side = "R" if s > 0 else "L"
-        m = np.array([s, 1, 1.0])
-        x = 0.118
-        # widest at the calf, drawn in to the knee and the ankle, a ridge down the front; the upper half lighter,
-        # a guard rising over the knee
-        upper = [(x - 0.05, 0.04, 0.5), (x + 0.05, 0.04, 0.5), (x - 0.05, -0.055, 0.5), (x + 0.05, -0.055, 0.5),
-                 (x - 0.095, 0.06, 0.33), (x + 0.095, 0.06, 0.33), (x - 0.092, -0.08, 0.33), (x + 0.094, -0.08, 0.33),
-                 (x, -0.105, 0.34)]
-        k.add(f"greave{side}", hull([np.array(p) * m for p in upper]), UPPER, f"leg{side}", fuse=False)
-        lower = [(x - 0.094, 0.058, 0.335), (x + 0.094, 0.058, 0.335), (x - 0.09, -0.078, 0.335),
-                 (x + 0.092, -0.078, 0.335), (x, -0.1, 0.335),
-                 (x - 0.055, 0.04, 0.14), (x + 0.055, 0.04, 0.14), (x - 0.055, -0.055, 0.14), (x + 0.055, -0.055, 0.14)]
-        k.add(f"shin{side}", hull([np.array(p) * m for p in lower]), GREAVE, f"leg{side}", fuse=False)
-        guard = [(x + 0.02, 0.01, 0.48), (x + 0.06, 0.01, 0.48), (x + 0.02, -0.06, 0.49), (x + 0.06, -0.05, 0.48),
-                 (x + 0.07, -0.035, 0.6), (x + 0.04, -0.05, 0.56)]
-        k.add(f"kneeguard{side}", hull([np.array(p) * m for p in guard]), LIGHT, f"leg{side}", fuse=False)
-        ft = [(x - 0.052, 0.035, 0.15), (x + 0.052, 0.035, 0.15), (x - 0.052, -0.05, 0.15), (x + 0.052, -0.05, 0.15),
-              (x - 0.06, 0.06, 0.0), (x + 0.06, 0.06, 0.0), (x - 0.055, -0.08, 0.0), (x + 0.055, -0.08, 0.0),
-              (x, -0.18, 0.0), (x, -0.15, 0.04)]
-        k.add(f"foot{side}", hull([np.array(p) * m for p in ft]), FOOT, f"leg{side}", fuse=False)
-
-    flames.put(k)
-    k.build(voxel=0.0062, smooth=4, band=0.008, wband=0.06)
-
-    # The eyes: pink on the dark visor, the +X one the larger; closed, a pink line
-    def open_eye(u, v):
-        c = np.tile(srgb(EYE), (len(u), 1))
-        c[((u + 0.15) / 0.36) ** 2 + ((v + 0.12) / 0.48) ** 2 < 1] = srgb(PUPIL)
-        c[((u - 0.25) / 0.2) ** 2 + ((v - 0.3) / 0.2) ** 2 < 1] = (0.97, 0.94, 0.97)
-        return c
-    shape = [(-1.0, -0.2), (-0.6, -0.8), (0.3, -0.9), (0.95, -0.4), (1.0, 0.5), (0.3, 0.55), (-0.6, 0.35)]
-    def lay(state):
-        ink = INK if state in ("Open", "Fierce") else EYE
-        look = eye_look(state, open_eye, srgb(VISOR), srgb(ink), line=0.2)
-        for s, half in ((1, (0.05, 0.035)), (-1, (0.04, 0.028))):
-            p, n = cd.on_ell(HC, HR, cd.az_dir(27 * s, -0.12))
-            col = look if s == 1 else (lambda a, b, f=look: f(-a, b))
-            o = shape if s == 1 else [(-a, b) for a, b in shape]
-            k.decal(p, n, half, col, eps=0.0018, rings=20, segs=56, outline=polygon(o))
-    k.eye_states(lay)
+    k = Kit(src, coat="metal"); b = lx.Beast(k); V = Easel(b, q, 252, 505); T = add_head(b, V); add_body(b, V); add_limbs(b, V); add_swords(b, V); b.build(voxel=0.0085, smooth=3, band=0.003, wband=0.03)
+    hy.gaze(b, T, eyes_at(V, T, ((242, 135, 0.5), (209, 136, -0.85))), (8.4 * q, 6.8 * q), [(-1.0, -0.6), (-0.3, 0.3), (0.5, 0.9), (1.0, 0.7), (0.9, -0.3), (0.2, -0.9), (-0.5, -0.9)], [(None, WHITE, None), (so.oval(0.52, 0.78, (0.35, 0.05)), ROSE, ROSE), (so.oval(0.16, 0.3, (0.32, 0.2)), "#FFFFFF", None)], INK, brow=(0.1, 0.4), rim=1.3, line=0.55, fine=0.0072, base=0.0052, shut=PINK)
     k.export(out)
 
 
