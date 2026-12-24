@@ -1,175 +1,50 @@
-# Manectric-Mega sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Mega Manectric sculpted again from nothing, from its two pictures: a hound nearly hidden in a mane that has become one
+# jagged bolt of lightning, its blades swept over the back, two tall horns of it over the brow and cuffs of it at the paws.
 #   blender --background --factory-startup --python sculpts/manectricmega.py -- <the export's Manectric-Mega.glb> <out.glb>
-#
-# Grown from manectric.py (copied: its function takes no arguments that reach what changes; its helpers, colours,
-# eye and painted zag through sibling). From the references: the yellow of the head and mane grown into a fan of great
-# flat lightning blades, the design's largest mass by far: on each side one sweeping forward along the head past the
-# muzzle, two rising up and back high over the body and one lower behind them. The head is carried low and forward,
-# yellow on top with a horn rising from the crown and a lower point behind on each side, the muzzle and jaw blue, the
-# eyes red. The body blue, the haunches no longer yellow but bristling with blue points; a shaggy blue ruff under the
-# throat; long legs, a yellow cuff on each foreleg with a yellow point running back from it; red claws.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, hull, srgb, inside, unit, eye_look, polygon, boxy, sibling, args
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-e = sibling("electrike_first")
-mn = sibling("manectric_first")
-spike, almond, poly_mask = e.spike, e.almond, e.poly_mask
-
-BLUE, YELLOW, NAVY = mn.BLUE, mn.YELLOW, mn.NAVY
-EYEWHITE, IRIS, PUPIL, INK, MARK = mn.EYEWHITE, mn.IRIS, mn.PUPIL, mn.INK, mn.MARK
-CLAW = "#E4323C"
-
-HC, HS = np.array((0, -0.19, 0.515)), 1.25      # manectric.py's head centre and scale
-OFF = np.array((0.0, -0.05, -0.09))              # the head carried low and forward
-
-
-def S(p):
-    return HC + (np.array(p, float) - HC) * HS + OFF
-
-
-def bolt_blade(base, d, length, width, thick, normal):
-    """A flat lightning blade: broad a third of the way along, its leading edge bulging, pointed at the tip; its
-    faces turned to `normal` (a solid hull, thick at the root)."""
-    base, d = np.array(base, float), unit(*d)
-    n = np.array(normal, float); n = n - d * (n @ d); n /= np.linalg.norm(n)
-    a = np.cross(n, d)
-    pts = [base + a * width * 0.32, base - a * width * 0.32, base + n * thick / 2, base - n * thick / 2]
-    m = base + d * length * 0.33
-    pts += [m + a * width * 0.55, m - a * width * 0.3, m + n * thick * 0.35, m - n * thick * 0.35]
-    q = base + d * length * 0.66
-    pts += [q + a * width * 0.22, q - a * width * 0.12, q + n * thick * 0.2, q - n * thick * 0.2]
-    pts.append(base + d * length)
-    return hull(pts)
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, BLUEDK, YEL, YELLT, YELDK, RED, WHITE, INK = "#3E92B4", "#275E78", "#F6EA62", "#FDF7B4", "#C9B934", "#E0403A", "#FAFAF6", "#17131A"
+B = L_.Short(275, 548, 0.0018, 0.82); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
 def manectricmega(src, out):
-    k = Kit(src, coat="fur")
-
-    # --- trunk ---------------------------------------------------------------------------------------------------
-    k.add("chest", ell((0, -0.1, 0.32), (0.095, 0.115, 0.125)), BLUE, "body")
-    k.add("middle", ell((0, 0.02, 0.32), (0.085, 0.12, 0.105)), BLUE, "body")
-    k.add("rump", ell((0, 0.13, 0.33), (0.092, 0.09, 0.105)), BLUE, "body")
-
-    # --- legs, as manectric.py's, the forepaws' claws red ---------------------------------------------------------
-    k.add("shoulder", ell((0.068, -0.115, 0.255), (0.058, 0.07, 0.11)), BLUE, "leg{s}", mirror=True)
-    k.add("leg", tube([(0.068, -0.12, 0.26), (0.072, -0.13, 0.15), (0.075, -0.14, 0.04)], [0.056, 0.043, 0.04]),
-          BLUE, "leg{s}", mirror=True)
-    k.add("paw", ell((0.076, -0.162, 0.023), (0.042, 0.054, 0.025)), BLUE, "leg{s}", mirror=True)
-    k.add("cuff", ell((0.075, -0.142, 0.07), (0.054, 0.056, 0.036)), YELLOW, "leg{s}", mirror=True)
-    # the yellow point running back from each cuff
-    k.add("cuffbolt", spike((0.08, -0.11, 0.075), (0.1, 0.03, 0.05), 0.03, 0.022), YELLOW, "leg{s}", fuse=False,
-          mirror=True)
-    for i, dx in enumerate((-0.02, 0.0, 0.02)):
-        base = np.array((0.076 + dx * 1.2, -0.208, 0.016))
-        k.add(f"claw{i}", spike(base, base + np.array((0, -0.03, -0.01)), 0.01, 0.008), CLAW, "leg{s}",
-              fuse=False, mirror=True, surface="shell")
-
-    k.add("thigh", ell((0.07, 0.145, 0.27), (0.066, 0.088, 0.118)), BLUE, "hind{s}", mirror=True)
-    k.add("hind", tube([(0.07, 0.15, 0.24), (0.072, 0.175, 0.12), (0.072, 0.155, 0.04)], [0.053, 0.04, 0.039]), BLUE,
-          "hind{s}", mirror=True)
-    k.add("hpaw", ell((0.073, 0.132, 0.023), (0.042, 0.054, 0.025)), BLUE, "hind{s}", mirror=True)
-    k.add("hock", spike((0.072, 0.2, 0.12), (0.074, 0.25, 0.09), 0.02, 0.018), BLUE, "hind{s}", fuse=False,
-          mirror=True)
-    for i, dx in enumerate((-0.016, 0.016)):
-        base = np.array((0.073 + dx * 1.2, 0.082, 0.015))
-        k.add(f"hclaw{i}", spike(base, base + np.array((0, -0.026, -0.01)), 0.01, 0.008), CLAW, "hind{s}",
-              fuse=False, mirror=True, surface="shell")
-    # the haunches bristling with blue points, back and out and up
-    for i, (a, b, w) in enumerate((((0.085, 0.16, 0.39), (0.12, 0.27, 0.5), 0.03),
-                                   ((0.1, 0.19, 0.34), (0.15, 0.3, 0.36), 0.03),
-                                   ((0.1, 0.19, 0.28), (0.15, 0.29, 0.24), 0.028),
-                                   ((0.09, 0.18, 0.22), (0.12, 0.25, 0.14), 0.024),
-                                   ((0.06, 0.12, 0.42), (0.09, 0.2, 0.53), 0.028))):
-        k.add(f"bristle{i}", spike(a, b, w, w * 1.1), BLUE, "hind{s}", fuse=False, mirror=True)
-
-    # --- neck and head: manectric.py's head carried lower and forward -----------------------------------------------
-    k.add("neck", tube([(0, -0.1, 0.36), S((0, -0.155, 0.44)) * 0.5 + np.array((0, -0.13, 0.4)) * 0.5,
-                        S((0, -0.18, 0.5))], [0.088, 0.085, 0.082]), YELLOW, "head")
-    k.add("head", ell(S((0, -0.19, 0.515)), HS * np.array((0.088, 0.092, 0.087)), deform=boxy(2.3)), YELLOW, "head")
-    def taper(V):
-        V = V.copy(); t = np.clip((-V[:, 1] + 1) / 2, 0, 1)
-        V[:, 0] *= 1 - 0.3 * t; V[:, 2] *= 1 - 0.2 * t
-        return V
-    k.add("muzzle", ell(S((0, -0.29, 0.468)), HS * np.array((0.047, 0.08, 0.042)), deform=taper), YELLOW, "head")
-    k.add("jaw", ell(S((0, -0.26, 0.43)), HS * np.array((0.045, 0.07, 0.028))), BLUE, "head")
-    k.add("nose", ell(S((0, -0.368, 0.474)), HS * np.array((0.017, 0.012, 0.013))), NAVY, "head", fuse=False,
-          surface="skin")
-    # the horn from the crown, up and a little back, and a lower point behind on each side
-    k.add("crest", blade([S(p) for p in ((0, -0.185, 0.53), (0, -0.17, 0.6), (0, -0.145, 0.655), (0, -0.12, 0.7))],
-                         [HS * r for r in (0.072, 0.05, 0.026, 0.004)], (1, 0, 0), 0.72), YELLOW, "head")
-    k.add("horn", blade([S(p) for p in ((0.04, -0.13, 0.54), (0.06, -0.09, 0.59), (0.08, -0.05, 0.62))],
-                        [HS * r for r in (0.04, 0.024, 0.004)], (1, 0, 0), 0.6), YELLOW, "head", mirror=True)
-
-    # --- the ruff under the throat ------------------------------------------------------------------------------
-    RUFF = (((0.0, -0.225, 0.33, (0, -0.45, -1), 0.1), (0.05, -0.215, 0.34, (0.5, -0.45, -1), 0.095),
-             (0.085, -0.18, 0.36, (0.95, -0.25, -0.6), 0.085), (0.03, -0.235, 0.28, (0.3, -0.55, -1), 0.09),
-             (0.075, -0.205, 0.29, (0.75, -0.4, -1), 0.08)))
-    for i, (x, y, z, d, ln) in enumerate(RUFF):
-        base = np.array((x, y, z))
-        k.add(f"ruff{i}", blade([base, base + unit(*d) * ln * 0.5, base + unit(*d) * ln], [0.042, 0.028, 0.003],
-                                (0, 1, 0) if x < 0.04 else (1, 0, 0), 0.5), BLUE, "body", mirror=x > 0)
-    k.add("ruffmass", ell((0, -0.19, 0.35), (0.095, 0.07, 0.08)), BLUE, "body")
-
-    # --- the tail: manectric.py's blue bolt, a little shorter ---------------------------------------------------
-    k.add("tailroot", ell((0, 0.19, 0.35), (0.035, 0.04, 0.04)), BLUE, "tail")
-    k.add("tail", spike((0, 0.19, 0.355), (0.01, 0.3, 0.52), 0.03, 0.036), BLUE, "tail", fuse=False)
-    k.add("tailspur", spike((0.004, 0.24, 0.43), (0.01, 0.33, 0.4), 0.018, 0.022), BLUE, "tail", fuse=False)
-
-    # --- THE BLADES: the yellow fan, each a mirror pair, faces out and up toward the cameras ----------------------
-    BLADES = (
-        # root, direction, length, width, thickness, bone
-        ((0.09, -0.1, 0.5), (0.3, -0.92, -0.1), 0.4, 0.2, 0.05, "head"),    # forward along the head's side
-        ((0.05, -0.08, 0.45), (0.18, 0.5, 0.85), 0.54, 0.26, 0.055, "body"),      # up and back, the highest
-        ((0.07, -0.01, 0.44), (0.3, 0.78, 0.55), 0.56, 0.26, 0.055, "body"),      # back and up, the longest
-        ((0.08, 0.07, 0.41), (0.42, 0.86, 0.22), 0.4, 0.2, 0.05, "body"),       # back and out, low
-    )
-    for i, (root, d, ln, w, th, bone) in enumerate(BLADES):
-        k.add(f"blade{i}", bolt_blade(root, d, ln, w, th, (1, 0, 0.45)), YELLOW, bone, fuse=False, mirror=True,
-              surface="fur")
-    # one on the midline behind the crest, leaning back, its face turned 40 degrees to +X
-    k.add("bladeM", bolt_blade((0, -0.05, 0.44), (0.05, 0.62, 0.78), 0.44, 0.22, 0.05, (0.77, 0, 0.64)), YELLOW,
-          "body", fuse=False, surface="fur")
-
-    # --- the blue under the muzzle with its zag, the black mark behind the eye -------------------------------------
-    ZAG = [(-0.4, 0.4), (-0.39, 0.462), (-0.28, 0.462), (-0.236, 0.505), (-0.236, 0.47), (-0.175, 0.485),
-           (-0.19, 0.43), (-0.21, 0.4)]
-    def zag(P):
-        Q = HC + (P - OFF - HC) / HS
-        return poly_mask(Q[:, 1], Q[:, 2], ZAG, 0.0025 / HS) * (Q[:, 2] < 0.5) * (Q[:, 1] < -0.15)
-    k.paint(zag, BLUE)
-    # the mega's whole muzzle is blue up to a line under the eyes, rising toward the back
-    def snout(P):
-        Q = HC + (P - OFF - HC) / HS
-        line = 0.488 + 0.15 * (Q[:, 1] + 0.3)
-        return (inside(Q[:, 2] - line, 0.0025) * inside(Q[:, 1] + 0.21, 0.0025) * (np.abs(Q[:, 0]) < 0.13)
-                * (Q[:, 2] > 0.37))
-    k.paint(snout, BLUE)
-    k.decal(S((0.085, -0.16, 0.52)), unit(1, -0.1, 0.05), (0.018, 0.03), MARK, up=unit(0, 0.35, 1), eps=0.003,
-            outline=polygon([(0, 1), (0.5, 0.2), (0.85, -0.45), (0.5, -0.9), (0, -1), (-0.5, -0.9), (-0.85, -0.45),
-                             (-0.5, 0.2)]), rings=12, segs=48, mirror=True)
-
-    # --- fierce red eyes ------------------------------------------------------------------------------------------
-    W, R, P_, I, Y = srgb(EYEWHITE), srgb(IRIS), srgb(PUPIL), srgb(INK), srgb(YELLOW)
-    top = lambda u: 0.36 + 0.36 * u
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=MAIN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    X = lambda P: B.back(P)[0]; P2 = lambda O, soft=1.2: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)))
+    def plate(n, O, z, bone, col, th=0.012, m="metal", lean=None):
+        """A plate in the picture's plane, thick in its middle; z a depth, or a rule of X and Y."""
+        O = np.array(O, float); c = O.mean(0); d = z if callable(z) else (lambda x, y: z); R = []
+        for f, e in ((1.0, 0.0022), (0.55, th)):
+            for x, y in c + (O - c) * f: R += [np.array(at(x, y, d(x, y))) + N * e, np.array(at(x, y, d(x, y))) - N * e]
+        J(n, hull(R, merge=4), bone, col, m)
+    def tuft(n, x, y, u, v, d, r, bone, col, e=0.0): J(n, T([(x, y, d), ((x + u) / 2 + 2, (y + v) / 2, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 13), bone, col, "fur")
+    def flat(n, L, R, bone, col, f=0.35, m="metal", sg=18):
+        P = [at(*p) for p in L]; S = np.array(C.spline(P, per=14)); V, F = tube(P, [r * Q for r in R], seg=sg, per=9); V = np.array(V); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = (V - S[i]) @ N; J(n, (V - np.outer(o * (1 - f), N), F), bone, col, m)
+    LIM = lambda n, L, R, bone, c=None, sg=26: A(n, T(L, R, sg), bone, *(() if c is None else (c,)))
+    saw = lambda P, w=12, p=20, i=0: w * np.abs(((X(P)[:, i] / p) % 1) * 2 - 1); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); above = lambda y, k=0.0, x0=0.0, soft=1.5: (lambda P: smoothstep(soft, -soft, X(P)[:, 1] - y - k * (X(P)[:, 0] - x0) - saw(P)))
+    LIM("body", [(214, 372, 0.0), (270, 386, 0.0), (330, 392, 0.0), (392, 392, 0.0)], [52, 54, 42, 48], "body"); LIM("neck", [(220, 366, 0.0), (176, 370, 0.0), (148, 372, 0.0)], [50, 44, 36], "head"); LIM("head", [(150, 370, 0.0), (120, 384, 0.0), (94, 394, 0.0)], [34, 23, 14], "head")
+    J("mouth", T([(88, 396, 0.018), (112, 400, 0.036), (134, 396, 0.046)], [0.8, 1.8, 0.8], 8), "head", INK)
+    # the bolt: great kites from the spine, a pair to a side, ridge to ridge
+    def bolt(n, a, m_, z, w, s, bone="body", c=YEL, th=20):
+        a, m_, z = (np.array(at(*p)) for p in (a, m_, z)); d = unit(*(z - a)); x = unit(*np.cross(N, d)); J(n, hull([a + x * w * 0.7 * Q, a - x * w * 0.7 * Q, a + N * th * Q * s, a - N * 5 * Q * s, m_ + x * w * Q, m_ - x * w * Q, m_ + N * th * 0.9 * Q * s, m_ - N * 5 * Q * s, z], merge=5), bone, c, "shell")
+    for s in (1, -1):
+        bolt(f"visor{s}", (212, 318, 0.034 * s), (130, 336, 0.044 * s), (18, 386, 0.004 * s), 42, s, "head"); bolt(f"cheek{s}", (206, 318, 0.060 * s), (196, 400, 0.080 * s), (180, 486, 0.070 * s), 46, s, "head"); bolt(f"cheekb{s}", (190, 330, 0.060 * s), (170, 356, 0.070 * s), (112, 402, 0.050 * s), 30, s, "head")
+        bolt(f"bladeA{s}", (166, 316, 0.030 * s), (196, 236, 0.034 * s), (246, 128, 0.024 * s), 40, s, "head"); bolt(f"bladeB{s}", (220, 326, 0.052 * s), (312, 224, 0.050 * s), (438, 86, 0.030 * s), 56, s); bolt(f"bladeC{s}", (262, 368, 0.066 * s), (392, 254, 0.066 * s), (544, 116, 0.040 * s), 50, s); bolt(f"bladeD{s}", (270, 350, 0.074 * s), (276, 400, 0.084 * s), (296, 452, 0.074 * s), 34, s)
+        J(f"horn{s}", T([(212, 322, 0.076 * s), (170, 272, 0.106 * s), (134, 196, 0.104 * s)], [36, 23, 1.0], 26), "head", YEL, "shell"); bolt(f"hornb{s}", (196, 326, 0.080 * s), (214, 318, 0.116 * s), (244, 312, 0.104 * s), 20, s, "head", th=10)
+    # legs
+    for t, L, R, bn, f in (("N", [(290, 410, 0.050), (318, 456, 0.070), (282, 496, 0.076), (256, 520, 0.076)], [36, 23, 16, 15], "legR", (236, 534)), ("F", [(214, 408, -0.040), (170, 452, -0.060), (118, 484, -0.060), (92, 498, -0.060)], [34, 23, 15, 14], "legL", (76, 508)), ("hN", [(404, 398, 0.046), (424, 434, 0.064), (448, 470, 0.064), (438, 512, 0.064)], [58, 32, 17, 15], "hindR", (424, 526)), ("hF", [(370, 404, -0.050), (344, 444, -0.066), (300, 466, -0.066), (262, 484, -0.066)], [48, 28, 16, 14], "hindL", (246, 490))):
+        LIM("limb" + t, L, R, bn); x, y, d = L[-1]; A("paw" + t, T([(x, y, d), (f[0] + 6, f[1] - 2, d)], [R[-1], 15], 20), bn); [J(f"claw{t}{i}", T([(f[0] + 6, f[1] - 2, d + 0.016 * i), (f[0] - 8, f[1] + 1, d + 0.020 * i), (f[0] - 22, f[1] + 8, d + 0.022 * i)], [9, 8, 0.9], 14), bn, RED, "shell") for i in (-1, 0, 1)]
+    for i, (x, y, d, bn, tips) in enumerate(((270, 506, 0.076, "legR", ((344, 494), (322, 520), (330, 476))), (112, 486, -0.060, "legL", ((186, 478), (166, 500), (170, 462))))): J(f"cuff{i}", ell(at(x, y, d), (19 * Q, 20 * Q, 18 * Q), sub=4), bn, YEL, "fur"); [J(f"cuffp{i}{j}", T([(x + 6, y, d), (x + (u - x) * 0.45, y + (v - y) * 0.4, d + 0.016 * (j - 1)), (u, v, d + 0.018 * (j - 1))], [14, 11, 0.9], 14), bn, YEL, "fur") for j, (u, v) in enumerate(tips)]
+    for i, (x, y, u, v, d, r) in enumerate(((388, 372, 386, 284, 0.060, 26), (406, 372, 432, 278, 0.056, 28), (420, 384, 448, 326, 0.050, 24), (436, 416, 448, 372, 0.050, 20), (440, 440, 446, 400, 0.054, 14), (322, 440, 338, 432, 0.070, 13), (388, 372, 392, 290, -0.056, 26), (408, 378, 438, 300, -0.050, 26))): tuft(f"shag{i}", x, y, u, v, d, r, "hindR" if d > 0 else "hindL", MAIN)
+    bolt("tail", (404, 372, 0.0), (460, 326, 0.0), (518, 268, 0.0), 20, 1, "tail"); b.paint(lambda P: 0.5 * smoothstep(400, 440, X(P)[:, 1]), BLUEDK, on=["body"])
+    b.build(voxel=0.0070, smooth=4, band=0.003, wband=0.034)
+    EYE = [(-1.0, -0.5), (-0.3, 0.05), (0.5, 0.5), (1.0, 0.8), (0.9, 0.0), (0.4, -0.6), (-0.4, -0.75)]
     def look(u, v):
-        c = np.tile(W, (len(u), 1))
-        c[((u + 0.12) / 0.55) ** 2 + ((v + 0.05) / 0.7) ** 2 < 1] = R
-        c[((u + 0.14) / 0.2) ** 2 + ((v + 0.05) / 0.36) ** 2 < 1] = P_
-        c[((u + 0.02) / 0.12) ** 2 + ((v - 0.22) / 0.13) ** 2 < 1] = (1, 1, 1)
-        c[v > top(u)] = I
-        return c
-    de = unit(0.64, -0.74, 0.12)
-    E = S((0.062, -0.262, 0.528))
-    def eyes(state):
-        f = e.fierce(look, Y, I, top) if state == "Fierce" else eye_look(state, look, Y, I)
-        k.decal(E, de, (0.032, 0.023), f, up=unit(0.3, 0, 1), eps=0.004, outline=almond, rings=20, segs=56,
-                mirror=True)
-
-    k.build(voxel=0.0058, band=0.005)
-    k.eye_states(eyes)
-    k.export(out)
+        c = np.tile(srgb(WHITE), (len(u), 1)); q = np.hypot((u + 0.05) / 0.46, (v + 0.02) / 0.6); c[q < 1] = srgb(RED); c[q < 0.4] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(136, 368, 0.0), N * s - E * 0.34) for s in (1, -1)], (0.027, 0.019), EYE, look, MAIN, rimwide=1.2, cut=(0.12, 0.35), shut=1.0, lw=0.26); k.export(out)
 
 
 if __name__ == "__main__":

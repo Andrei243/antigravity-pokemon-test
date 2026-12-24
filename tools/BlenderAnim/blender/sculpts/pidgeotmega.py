@@ -1,144 +1,58 @@
-# Pidgeot-Mega sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Mega Pidgeot sculpted again from nothing, from its two pictures: a great bird stooping with its wings flung up, cream
+# feathers tipped in blue, a yellow crest swept back over red plumes and long red streamers at brow and wing.
 #   blender --background --factory-startup --python sculpts/pidgeotmega.py -- <the export's Pidgeot-Mega.glb> <out.glb>
-#
-# Grown from pidgeot.py (sibling: its frame, and through it pidgeotto.py's and pidgey.py's body, face, beak, black
-# wedge, almond eye, tail, thighs and legs). From the two pictures, what the Mega changes, largest mass first: the
-# wings grown great, cream, their long primaries parted like fingers and tipped in blue, a bright orange band along
-# the leading edge and over the shoulder; the crest a big sheaf of yellow plumes swept up and back, red-pink quills
-# rising behind it, one long pink streamer trailing back from the crown and one hanging forward past the beak; the
-# tail long feathers of red-pink tipped in blue; the back, crown and brow orange where Pidgeot's are brown.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, sibling, slab, srgb, unit, tube, args
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-pg = sibling("pidgeot_first")
-o, p = pg.o, pg.p
-ORANGE, CREAM, GOLD = "#E8893C", "#F6E6B2", "#F6D650"
-PINK, PINKTIP, BLUE = "#E2466A", "#C9304E", "#1E98D8"
-SHIFT = np.array([0, -0.02, 0.008])                  # the Mega's head joint against Pidgeot's
-
-
-def frame():
-    F = pg.frame()
-    F.H = F.H + SHIFT
-    F.BEAK = tuple(np.array(F.BEAK[0]) + SHIFT for _ in (0,)) + (F.BEAK[1],)
-    F.BEAKLOW = tuple(np.array(F.BEAKLOW[0]) + SHIFT for _ in (0,)) + (F.BEAKLOW[1],)
-    F.NECK = (tuple(np.array(F.NECK[0]) + SHIFT * 0.5), F.NECK[1])
-    F.TAILBASE = F.TAILBASE + np.array([0, 0, 0.014])
-    F.SHOULDER = np.array([0.155, -0.02, 0.48])
-    F.EYE = (F.EYE[0] * 1.25, F.EYE[1] * 1.25)
-    F.HR = F.HR * 1.06                              # a tenth larger for the face at the game's size, less the crest
-    return F
-
-
-def crest(k, F):
-    H = F.H
-    # the crown painted gold from the forehead back
-    k.paint(lambda P: p.inside(H[2] + 0.05 + 0.25 * (P[:, 1] - H[1]) - P[:, 2], 0.003) * (P[:, 1] < H[1] + 0.08)
-            * (P[:, 2] > H[2]), GOLD, on=["head", "neck"])
-    # red-pink quills rising behind the gold
-    for x, t, w in [(0.04, (0.08, 0.24, 0.3), 0.06), (-0.04, (-0.08, 0.24, 0.3), 0.06), (0.0, (0.0, 0.3, 0.36), 0.065)]:
-        k.add("plume", p.spike(H + (x * 0.5, -0.02, 0.07), H + t, w, 0.03, side=(1, 0, 0), at=0.3), PINK, "plume",
-              fuse=False)
-    # the long streamer trailing back from the crown, lifting at its end
-    k.add("streamer", tube([H + (0.0, 0.02, 0.1), H + (0.02, 0.25, 0.2), H + (0.04, 0.5, 0.22), H + (0.05, 0.66, 0.26),
-                            H + (0.05, 0.73, 0.34)], [0.022, 0.02, 0.018, 0.016, 0.014]), PINK, "plume", fuse=False)
-    # the one hanging forward past the beak
-    k.add("forelock", tube([H + (0.0, -0.08, 0.12), H + (0.02, -0.22, 0.15), H + (0.035, -0.34, 0.1),
-                            H + (0.035, -0.4, 0.0), H + (0.025, -0.37, -0.08)], [0.02, 0.019, 0.017, 0.016, 0.015]),
-          PINK, "plume", fuse=False)
-    # the gold sheaf swept up and back over them
-    for x, z0, t, w in [(0.0, 0.08, (0.0, 0.34, 0.22), 0.11), (0.05, 0.065, (0.09, 0.3, 0.17), 0.09),
-                        (-0.05, 0.065, (-0.09, 0.3, 0.17), 0.09), (0.0, 0.1, (0.0, 0.18, 0.28), 0.08)]:
-        k.add("plume", p.spike(H + (x * 0.6, -0.085, z0), H + t, w, 0.034, side=(1, 0, 0), at=0.35), GOLD, "plume",
-              fuse=False)
-
-
-ELEV, SWEEP = 57, 18
-PLATE = [(0.0, -0.02), (0.14, -0.04), (0.3, -0.045), (0.44, -0.03), (0.47, 0.03), (0.42, 0.12), (0.3, 0.2),
-         (0.16, 0.23), (0.05, 0.21), (0.0, 0.16)]
-BAND = [(0.0, -0.026), (0.14, -0.046), (0.3, -0.05), (0.44, -0.035), (0.46, 0.01), (0.34, 0.04), (0.18, 0.07),
-        (0.06, 0.1), (0.0, 0.12)]
-# the parted feathers: (root along, root across, angle from the span toward the chord, length, width)
-FEATHERS = [(0.4, 0.0, 2, 0.4, 0.09), (0.38, 0.06, 12, 0.39, 0.09), (0.35, 0.11, 22, 0.37, 0.088),
-            (0.3, 0.16, 33, 0.34, 0.086), (0.23, 0.2, 45, 0.3, 0.084)]
-
-
-def feather_outline(L, w):
-    return [(0.0, -w / 2), (L * 0.82, -w / 2), (L, -w * 0.15), (L, w * 0.15), (L * 0.82, w / 2), (0.0, w / 2)]
-
-
-def wings(k, F):
-    e, s = math.radians(ELEV), math.radians(SWEEP)
-    d = np.array([math.cos(e) * math.cos(s), math.cos(e) * math.sin(s), math.sin(e)])
-    c0 = np.array([0.35, 0.3, -0.9])
-    c = c0 - d * (d @ c0); c /= np.linalg.norm(c)
-    root = F.SHOULDER - d * 0.04
-    k.add("wing", slab(PLATE, root, d, c, 0.024), CREAM, "wing{s}", fuse=False, mirror=True)
-    k.add("wingband", slab(BAND, root, d, c, 0.032), ORANGE, "wing{s}", fuse=False, mirror=True)
-    for i, (a, b, ang, L, w) in enumerate(FEATHERS):
-        r = math.radians(ang)
-        fd = d * math.cos(r) + c * math.sin(r)
-        fc = -d * math.sin(r) + c * math.cos(r)
-        o0 = root + d * a + c * b
-        k.add(f"feather{i}", slab(feather_outline(L, w), o0, fd, fc, 0.02), CREAM, "wing{s}", fuse=False, mirror=True)
-        k.add(f"feathertip{i}", slab(feather_outline(L * 0.3, w * 1.04), o0 + fd * L * 0.7, fd, fc, 0.026), BLUE,
-              "wing{s}", fuse=False, mirror=True)
-    k.add("shoulder", p.ell(F.SHOULDER + np.array([-0.02, 0.0, -0.01]), (0.065, 0.075, 0.065)), ORANGE, "wing{s}",
-          mirror=True)
-
-
-def tail(k, F):
-    """Long tail feathers, red-pink tipped in blue: Pidgeot's fan made longer, each tip a thicker blue plate."""
-    p.tail(k, F, [(0, 0.34, 0.08, PINK, None), (12, 0.31, 0.074, PINKTIP, None), (-12, 0.31, 0.074, PINKTIP, None),
-                  (24, 0.28, 0.07, PINK, None), (-24, 0.28, 0.07, PINK, None)], thick=0.022)
-    base = F.TAILBASE
-    pt = math.radians(-10)
-    for i, (yaw, ln, w) in enumerate([(0, 0.34, 0.08), (12, 0.31, 0.074), (-12, 0.31, 0.074), (24, 0.28, 0.07),
-                                      (-24, 0.28, 0.07)]):
-        y = math.radians(yaw)
-        dd = np.array([math.sin(y) * math.cos(pt), math.cos(y) * math.cos(pt), math.sin(pt)])
-        side = np.array([math.cos(y), -math.sin(y), 0])
-        rr = math.radians(1.5 * yaw)
-        side = side * math.cos(rr) - np.array([0, 0, 1.0]) * math.sin(rr)
-        bb = base + np.array([math.sin(y) * 0.02, 0, -0.012 * abs(yaw) / 20])
-        half = [(a * ln, h * w / 2 * 1.03) for a, h in p.FEATHER if a >= 0.6]
-        outline = [(0.68 * ln, half[0][1])] + half[1:] + [(a, -h) for a, h in half[::-1][1:-1]] + [(0.68 * ln, -half[0][1])]
-        k.add(f"tailtip{i}", slab(outline, bb, dd, side, 0.03), BLUE, "tail", fuse=False)
-
-
-def eyes(k, F):
-    LID = srgb(CREAM)
-    CB = srgb(ORANGE)
-    E = p.eye_centre(F)
-    m = np.array([-1, 1, 1.0])
-    def lay(state):
-        base = p.eye_look(state, p.eye_open, LID, p.INK, line=0.17)
-        def look(u, v):
-            col = base(u, v)
-            col[v > 0.32 + 0.38 * u] = CB
-            return col
-        k.decal(E, F.EYEDIR, F.EYE, look, eps=0.006, outline=p.polygon(p.ALMOND), rings=20, segs=56)
-        k.decal(E * m, F.EYEDIR * m, F.EYE, lambda u, v: look(-u, v), eps=0.006,
-                outline=p.polygon([(-a, b) for a, b in p.ALMOND]), rings=20, segs=56)
-    return lay
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, CREAMDK, ORANGE, ORANGEDK, YEL, RED, REDDK, BLUE, BLUELT, BLACK, BEAK, GREY, WHITE, INK = "#F3EAC6", "#CFC49A", "#F0902E", "#BC6418", "#F8DC3C", "#DE3A58", "#A62240", "#2A98DC", "#6CC0F0", "#2C2A2E", "#F0B8A4", "#8C8488", "#FAFAF6", "#17131A"
+B = L_.Short(280, 500, 0.0018, 0.84); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
 def pidgeotmega(src, out):
-    F = frame()
-    k = Kit(src, coat="fur")
-    p.body(k, F, back=ORANGE)
-    p.face(k, F, cream=CREAM)
-    p.beak(k, F)
-    crest(k, F)
-    wings(k, F)
-    tail(k, F)
-    o.thighs(k, F, colour=CREAM, size=(0.058, 0.066, 0.072))
-    p.legs(k, F)
-    k.build(voxel=F.VOXEL)
-    k.eye_states(eyes(k, F))
-    k.export(out)
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=MAIN: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    X = lambda P: B.back(P)[0]; P2 = lambda O, soft=1.2: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)))
+    def plate(n, O, z, bone, col, th=0.012, m="metal", lean=None):
+        """A plate in the picture's plane, thick in its middle; z a depth, or a rule of X and Y."""
+        O = np.array(O, float); c = O.mean(0); d = z if callable(z) else (lambda x, y: z); R = []
+        for f, e in ((1.0, 0.0022), (0.55, th)):
+            for x, y in c + (O - c) * f: R += [np.array(at(x, y, d(x, y))) + N * e, np.array(at(x, y, d(x, y))) - N * e]
+        J(n, hull(R, merge=4), bone, col, m)
+    def tuft(n, x, y, u, v, d, r, bone, col, e=0.0): J(n, T([(x, y, d), ((x + u) / 2 + 2, (y + v) / 2, d + 0.010 + e / 2), (u, v, d + e)], [r, r * 0.72, 0.9], 13), bone, col, "fur")
+    def flat(n, L, R, bone, col, f=0.35, m="metal", sg=18):
+        P = [at(*p) for p in L]; S = np.array(C.spline(P, per=14)); V, F = tube(P, [r * Q for r in R], seg=sg, per=9); V = np.array(V); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = (V - S[i]) @ N; J(n, (V - np.outer(o * (1 - f), N), F), bone, col, m)
+    LIM = lambda n, L, R, bone, c=None, sg=26: A(n, T(L, R, sg), bone, *(() if c is None else (c,)))
+    saw = lambda P, w=12, p=20, i=0: w * np.abs(((X(P)[:, i] / p) % 1) * 2 - 1); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); above = lambda y, k=0.0, x0=0.0, soft=1.5: (lambda P: smoothstep(soft, -soft, X(P)[:, 1] - y - k * (X(P)[:, 0] - x0) - saw(P)))
+    LIM("body", [(110, 402, 0.0), (160, 402, 0.0), (222, 386, 0.0), (282, 352, 0.0)], [38, 56, 50, 24], "body"); A("head", ell(at(82, 398, 0.0), (34 * Q, 34 * Q, 33 * Q), sub=5), "head"); LIM("throat", [(86, 402, 0.0), (120, 402, 0.0)], [32, 42], "head"); J("beak", T([(66, 414, 0.0), (52, 424, 0.0), (52, 438, 0.0)], [15, 11, 1.2], 20), "head", BEAK, "shell"); J("beakb", T([(74, 428, 0.0), (66, 440, 0.0), (60, 444, 0.0)], [10, 6, 1.0], 16), "head", BEAK, "shell")
+    fl = lambda n, L, R, bone, c, f=0.26, z=None: flat(n, L, R, bone, c, f, "fur", 14)
+    # crest and streamers
+    for i, (L, r, c_) in enumerate((([(76, 380, 0.0), (72, 330, 0.0), (50, 286, 0.0)], 24, YEL), ([(82, 378, 0.0), (92, 334, 0.0), (128, 318, 0.0)], 24, YEL), ([(72, 382, 0.014), (58, 344, 0.014), (62, 306, 0.010)], 16, YEL), ([(72, 382, -0.014), (62, 340, -0.016), (80, 300, -0.012)], 18, YEL))): J(f"crest{i}", T(L, [r * 0.8, r, 0.9], 20), "head", c_, "fur")
+    for s in (1, -1): J(f"plume{s}", T([(72, 398, 0.034 * s), (96, 372, 0.052 * s), (118, 340, 0.054 * s), (146, 308, 0.050 * s)], [9, 15, 13, 0.9], 18), "head", RED, "fur"); J(f"whisk{s}", T([(62, 402, 0.026 * s), (30, 418, 0.040 * s), (18, 446, 0.044 * s), (18, 494, 0.044 * s)], [4, 6, 6, 0.9], 12), "head", RED, "fur"); J(f"mask{s}", hull([np.array(at(x, y, z * s)) for x, y, z in ((84, 404, 0.056), (104, 400, 0.062), (122, 410, 0.070), (108, 428, 0.066), (92, 424, 0.062), (100, 414, 0.076), (98, 412, 0.040))], merge=2), "head", BLACK, "fur")
+    J("tailhair", T([(98, 330, 0.0), (126, 262, -0.010), (168, 206, -0.014), (200, 178, -0.016), (258, 160, -0.020)], [8, 17, 24, 18, 0.9], 20), "head", RED, "fur"); J("tailhairb", T([(150, 226, -0.012), (186, 178, -0.016), (194, 124, -0.020)], [18, 16, 0.9], 18), "head", RED, "fur"); J("tailhairc", T([(170, 206, -0.012), (216, 170, -0.014), (248, 130, -0.016)], [18, 13, 0.9], 16), "head", RED, "fur")
+    # the wings: an orange arm, long feathers with blue ends, two shorter rows over their roots
+    def feather(n, a, z, w, bone, tip=0.0, c=MAIN):
+        a, z = np.array(a), np.array(z); L = [tuple(a), tuple(a * 0.55 + z * 0.45), tuple(a * 0.14 + z * 0.86), tuple(z)]; fl(n, L, [w * 0.7, w, w * 0.8, 1.5], bone, c)
+        if tip: p = a * tip + z * (1 - tip); fl(n + "t", [tuple(p), tuple(p * 0.45 + z * 0.55), tuple(z + (z - a) * 0.012)], [w * 1.05, w * 0.96, 1.6], bone, BLUE, 0.34)
+    for i, (z, t) in enumerate((((398, 70), 0.24), ((468, 62), 0.26), ((500, 98), 0.26), ((488, 148), 0.22))): feather(f"primN{i}", (236 + 8 * i, 214 + 16 * i, 0.100 + 0.006 * i), (*z, 0.150 + 0.008 * i), 24, "wingR", t)
+    for i, z in enumerate(((420, 204), (378, 240), (352, 274), (324, 310), (290, 338), (252, 362))): feather(f"secN{i}", (230 - 4 * i, 214 + 24 * i, 0.108), (*z, 0.140 - 0.008 * i), 25, "wingR")
+    for i, z in enumerate(((318, 176), (322, 206), (312, 236), (296, 262), (272, 292), (246, 320))): feather(f"covN{i}", (226 - 5 * i, 206 + 22 * i, 0.124), (*z, 0.140 - 0.004 * i), 18, "wingR", c="#FBF5DC")
+    LIM("armN", [(160, 382, 0.060), (184, 330, 0.086), (192, 262, 0.106), (228, 206, 0.116)], [30, 21, 17, 9], "wingR", ORANGE); J("armNe", T([(152, 376, 0.080), (178, 322, 0.104), (188, 256, 0.120), (240, 190, 0.124)], [12, 13, 11, 0.9], 18), "wingR", ORANGE, "fur")
+    for i, z in enumerate(((22, 104), (54, 92), (90, 96), (120, 134))): feather(f"primF{i}", (62 + 8 * i, 262, -0.090), (*z, -0.130), 23, "wingL", 0.30)
+    for i, z in enumerate(((104, 190), (120, 230), (126, 270), (124, 306))): feather(f"secF{i}", (74 + 8 * i, 268 + 10 * i, -0.080), (*z, -0.110), 21, "wingL")
+    LIM("armF", [(130, 372, -0.050), (100, 324, -0.070), (60, 270, -0.084), (26, 214, -0.094)], [28, 21, 22, 10], "wingL", ORANGE); [fl(f"armFe{i}", [(30 + 18 * i, 252, -0.076), (34 + 20 * i, 226, -0.080), (24 + 24 * i, 200 + 6 * i, -0.082)], [12, 13, 0.9], "wingL", ORANGE, 0.5) for i in range(4)]
+    J("streamN", T([(372, 206, 0.146), (430, 218, 0.150), (492, 204, 0.152), (530, 160, 0.154), (528, 114, 0.154), (520, 78, 0.154)], [3, 4, 6, 9, 8, 0.9], 14), "wingR", RED, "fur")
+    # tail and tucked feet
+    for i, (z, d) in enumerate((((430, 298), 0.030), ((438, 316), 0.0), ((420, 334), -0.030), ((400, 296), 0.050), ((400, 338), -0.050))): p0 = np.array((280, 350, d * 0.4)); z = np.array((*z, d)); fl(f"tail{i}", [tuple(p0), tuple(p0 * 0.5 + z * 0.5), tuple(z)], [14, 19, 4], "tail", RED, 0.3); q0 = p0 * 0.34 + z * 0.66; fl(f"tailt{i}", [tuple(q0), tuple(q0 * 0.5 + z * 0.5), tuple(z + (z - p0) * 0.03)], [19, 17.5, 3], "tail", (BLUE, BLUELT)[i % 2], 0.36)
+    J("rump", T([(262, 360, 0.0), (300, 346, 0.0), (336, 336, 0.0)], [28, 20, 1], 20), "tail", ORANGE, "fur")
+    for s, bn in ((1, "legR"), (-1, "legL")): J(f"foot{s}", T([(262, 384, 0.030 * s), (284, 388, 0.034 * s), (300, 382, 0.036 * s)], [13, 10, 6], 16), bn, GREY, "shell"); [J(f"toe{s}{i}", T([(290, 386, 0.034 * s), (300 + 4 * i, 392 - 9 * i, (0.040 + 0.008 * i) * s)], [5, 2], 10), bn, GREY, "shell") for i in range(3)]
+    b.paint(lambda P: smoothstep(1.6, -1.6, X(P)[:, 1] - np.interp(X(P)[:, 0], [96, 130, 180, 240, 300], [398, 400, 392, 366, 344])) * (X(P)[:, 0] > 96), ORANGE, on=["body", "throat"]); b.paint(front(P2([(60, 376), (104, 372), (110, 396), (92, 402), (76, 400), (62, 404), (50, 396)], 2.0), -9), YEL, on=["head"]); b.paint(lambda P: 0.4 * smoothstep(420, 452, X(P)[:, 1]), CREAMDK, on=["body"])
+    b.build(voxel=0.0068, smooth=4, band=0.003, wband=0.032)
+    EYE = [(-1.0, -0.4), (-0.4, 0.1), (0.4, 0.5), (1.0, 0.7), (0.8, -0.1), (0.2, -0.6), (-0.5, -0.7)]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); q = np.hypot((u + 0.05) / 0.44, (v + 0.02) / 0.6); c[q < 1] = srgb("#D84060"); c[q < 0.42] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(78, 404, 0.0), N * s - E * 0.40) for s in (1, -1)], (0.024, 0.018), EYE, look, YEL, rimwide=1.22, cut=(0.12, 0.35), shut=1.0, lw=0.26); k.export(out)
 
 
 if __name__ == "__main__":
