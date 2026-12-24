@@ -1,161 +1,56 @@
-# Exploud sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), grown from
-# Loudred's script (loudred.py, through sibling): the same periwinkle blue and cream-yellow, the same way of carving
-# a great mouth and lining it, of laying the eyes, of white pegs for teeth and claws.
+# Exploud (No. 295) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/exploud.py -- <the export's Exploud.glb> <out.glb>
-#
-# The design, from the references: a big hunched periwinkle beast, its head carried low and forward on the chest; a
-# blunt snout over a gaping mouth that runs from under the snout down to the chest, dark red inside with lines, a big
-# pink tongue on its floor and a dark throat; two square white front teeth under the snout's middle and two white pegs
-# standing on the lower jaw; small angry pink eyes under a heavy brow; tubes like organ pipes grow from it, blue with
-# cream-yellow ends: a crown of four on the head, rising up and back; one on each side of the head with a yellow ring
-# round an open bore, one more at each corner of the jaw; two great barrels behind the shoulders; the thick tail rising
-# behind ends in a yellow barrel. Thick arms with round fists carried forward and down, grooves across the forearms;
-# thick legs fused into the body, a dark hole on each thigh, big feet with three white claws each.
+# From its two pictures: a mouth with an organ on its back. The jaw drops to its feet and one could walk in; pipes stand
+# out of its skull, its cheeks and its two tails, brass at the lip and black within. In the picture's pixels (560) on
+# latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, lathe, outward, srgb, inside, unit, boxy, eye_look, polygon, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-L = sibling("loudred")
-W = L.W
-
-BLUE, CREAM, WHITE, INK, MOUTH, THROAT, TONGUE = L.BLUE, L.CREAM, L.WHITE, L.INK, L.MOUTH, L.THROAT, L.TONGUE
-EYE = "#E87C9A"
-BORE = "#24202C"
-
-# --- the frame (the skeleton's joints: body (0, 0, 0.42), head (0, -0.06, 0.56), arms (+-0.13, -0.02, 0.48),
-#     legs (+-0.1, 0.03, 0.24), tail (0, 0.13, 0.3)) ------------------------------------------------------------------
-B = np.array([0.0, 0.07, 0.43])            # the trunk's middle
-BR = np.array([0.22, 0.2, 0.25])
-SK = np.array([0.0, -0.1, 0.68])           # the skull's middle
-SKR = np.array([0.165, 0.165, 0.12])
-SN = np.array([0.0, -0.215, 0.645])        # the snout over the mouth
-SNR = np.array([0.115, 0.085, 0.072])
-JW = np.array([0.0, -0.13, 0.37])          # the lower jaw and chest under the mouth
-JWR = np.array([0.175, 0.15, 0.16])
-MC = np.array([0.0, -0.26, 0.47])           # the mouth's cutter: middle and half sizes
-MR = np.array([0.122, 0.15, 0.142])
-EYE_AT = np.array([0.098, -0.2, 0.7])
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+PURPLE, PURPLELT, PURPLEDK, BRASS, BRASSDK, MOUTH, THROAT, TONGUE, PINK, WHITE, INK = "#7A78C2", "#A6A4E0", "#4C4A8C", "#F0CC5C", "#C49A34", "#9C2A40", "#3A1420", "#F08088", "#F07C96", "#F6F4F0", "#17131A"
+B = L_.Short(280, 548, 0.0018, 0.86); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def barrel(c, d, radius, length, bore=None):
-    """A yellow end of a pipe: a short solid of turning along d from c, its outer end open in a dark bore when
-    `bore` is a depth."""
-    if bore:
-        prof = [(0, 0), (radius, 0), (radius, length), (radius * 0.55, length), (radius * 0.55, length - bore),
-                (0, length - bore)]
-    else:
-        prof = [(0, 0), (radius, 0), (radius, length * 0.82), (radius * 0.82, length), (0, length)]
-    return lathe(c, d, prof, seg=36)
-
-
-def pipe(k, name, root, d, length, radius, end, bone, bore=None, mirror=True):
-    """A pipe: a blue tube fused out of the body along d, its last `end` a yellow barrel (loose, crisp), and in an
-    open pipe a dark disc at the bottom of the bore."""
-    root = np.array(root, float); d = unit(*d)
-    tip = root + d * (length - end)
-    k.add(name, tube([root, root + d * (length - end) * 0.5, tip - d * radius * 0.85], [radius, radius * 0.97, radius * 0.94]),
-          BLUE, bone, mirror=mirror)
-    k.add(name + "end", barrel(tip - d * 0.006, d, radius * 1.08, end + 0.006, bore), CREAM, bone, fuse=False,
-          mirror=mirror, surface="plastic")
-    if bore:
-        floor = tip + d * (end - bore + 0.0005)
-        k.add(name + "bore", lathe(floor, d, [(0, 0), (radius * 0.6, 0), (radius * 0.6, 0.002), (0, 0.002)], seg=24),
-              BORE, bone, fuse=False, mirror=mirror, surface="plastic")
-
-
-def add_mouth(k):
-    """The gaping mouth: carved from under the snout down to the chest, lined dark red, the throat darker at its back,
-    a big pink tongue on its floor; two square front teeth under the snout, two pegs on the lower jaw."""
-    k.add("mouth", ell(MC, MR, deform=boxy(3.0)), MOUTH, "head", carve=True)
-
-    def lining(P):
-        q = (P - MC) / (MR * np.array([1.06, 1.0, 1.08]))
-        return inside(np.abs(q[:, 0]) - 1, 0.003) * inside(np.abs(q[:, 2]) - 1, 0.003) \
-            * (1 - inside(P[:, 1] + 0.215, 0.003)) * inside(P[:, 1] + 0.06, 0.003)
-    k.paint(lining, MOUTH)
-    k.paint(lambda P: inside(np.hypot(P[:, 0] / 0.06, (P[:, 2] - MC[2] - 0.02) / 0.05) - 1, 0.004)
-            * (1 - inside(P[:, 1] + 0.16, 0.004)) * inside(P[:, 1] + 0.06, 0.003), THROAT)
-    k.add("tongue", ell((0, -0.2, MC[2] - MR[2] + 0.045), (0.1, 0.09, 0.045)), TONGUE, "head", fuse=False, surface="skin")
-    for x in (-0.022, 0.022):
-        k.add(f"incisor{x > 0}", ell((x, -0.268, MC[2] + MR[2] - 0.012), (0.019, 0.012, 0.026), deform=boxy(3)),
-              WHITE, "head", fuse=False, surface="shell")
-    k.add("peg", ell((0.075, -0.275, MC[2] - MR[2] + 0.012), (0.017, 0.013, 0.026), deform=boxy(2.6)), WHITE,
-          "body", fuse=False, mirror=True, surface="shell")
-
-
-# --- eyes: small, pink with a dark pupil, angry: the top edge slanting down to the nose under a brow ---------------
-CB, CE, CI = srgb(BLUE), srgb(EYE), srgb(INK)
-EYE_OUTLINE = polygon([(1.0, 0.45), (0.3, 0.2), (-0.4, -0.15), (-1.0, -0.35), (-0.7, -0.8), (0.1, -0.9),
-                       (0.8, -0.5)])
-
-
-def eye(u, v):
-    c = np.tile(CE, (len(u), 1))
-    c[np.hypot((u + 0.05) / 0.3, (v + 0.3) / 0.42) < 1] = CI
-    return c
-
-
-def lay_eyes(k, state):
-    n = unit(0.55, -0.78, 0.25)
-    look = eye_look(state, eye, CB, CI, line=0.2)
-    if state == "Open":
-        k.decal(EYE_AT, n, (0.042, 0.036), look, eps=0.004, rings=20, segs=56, mirror=True, outline=EYE_OUTLINE)
-    else:
-        k.decal(EYE_AT + (0, 0, -0.006), n, (0.042, 0.026), look, eps=0.004, rings=20, segs=56, mirror=True)
+def pipe(b, n, p, q, r, bone, brass=0.42):
+    """An organ pipe from p to q: skin, then a brass collar with a dark bore."""
+    p, q = np.array(p), np.array(q); d = q - p; L = np.linalg.norm(d); d = d / L; m = p + d * L * (1 - brass); r = r * Q; b.add(n, outward(tube([p, (p + m) / 2, m - d * r * 0.75], [r * 1.12, r * 0.98, r * 0.96], seg=26, per=8)), PURPLE, bone, fuse=False, surface="skin")
+    b.add(n + "b", lathe(m, d, [(0, 0), (r * 1.02, 0), (r * 1.08, L * brass * 0.5), (r * 1.05, L * brass * 0.94), (r * 0.98, L * brass), (r * 0.6, L * brass), (r * 0.56, L * brass * 0.8), (0, L * brass * 0.8)], seg=36), BRASS, bone, fuse=False, surface="metal"); b.add(n + "c", lathe(m + d * L * brass * 0.8, d, [(0, 0), (r * 0.55, 0), (r * 0.55, 0.0016), (0, 0.0016)], seg=30), INK, bone, fuse=False, surface="skin")
 
 
 def exploud(src, out):
-    k = Kit(src, coat="fur")
-    # The trunk, the skull and snout, the jaw and chest: one mass, the head low and forward
-    k.add("body", ell(B, BR, deform=L.pear), BLUE, "body")
-    k.add("hump", ell((0, 0.06, 0.6), (0.19, 0.17, 0.13)), BLUE, "body")
-    k.add("skull", ell(SK, SKR, deform=boxy(2.3)), BLUE, "head")
-    k.add("snout", ell(SN, SNR, deform=boxy(2.4)), BLUE, "head")
-    k.add("jaw", ell(JW, JWR, deform=boxy(2.3)), BLUE, "body")
-    k.add("brow", ell((0.09, -0.205, 0.735), (0.05, 0.03, 0.022), rot=(0, -18, 0)), BLUE, "head", mirror=True)
-    k.add("nostril", ell((0.035, -0.295, 0.67), (0.014, 0.012, 0.011)), BLUE, "head", mirror=True)
-    add_mouth(k)
-    # The crown of four pipes, rising up and back from the skull
-    pipe(k, "crownin", (0.04, -0.08, 0.76), (0.18, 0.45, 1.0), 0.2, 0.07, 0.04, "head")
-    pipe(k, "crownout", (0.11, -0.06, 0.73), (0.65, 0.45, 0.75), 0.17, 0.06, 0.037, "head")
-    # Open pipes on the sides of the head and at the jaw's corners
-    pipe(k, "cheek", (0.13, -0.08, 0.66), (1.0, 0.05, 0.3), 0.13, 0.05, 0.038, "head", bore=0.03)
-    pipe(k, "jawpipe", (0.14, -0.15, 0.44), (1.0, -0.2, 0.05), 0.11, 0.05, 0.036, "body", bore=0.03)
-    # Two great barrels behind the shoulders
-    pipe(k, "back", (0.11, 0.12, 0.6), (0.55, 0.45, 0.7), 0.18, 0.085, 0.052, "body")
-    # The thick tail, rising behind and out to the +X side, ending in a yellow barrel
-    TP = [(0.0, 0.2, 0.3), (0.02, 0.32, 0.32), (0.04, 0.41, 0.42), (0.055, 0.45, 0.54)]
-    k.add("tail", tube(TP[:-1] + [np.array(TP[-1]) - unit(*(np.array(TP[-1]) - np.array(TP[-2]))) * 0.065], [0.1, 0.09, 0.08, 0.075]), BLUE, "tail")
-    td = unit(*(np.array(TP[-1]) - np.array(TP[-2])))
-    k.add("tailend", barrel(np.array(TP[-1]) - td * 0.01, td, 0.082, 0.12), CREAM, "tail", fuse=False,
-          surface="plastic")
-    # Arms: thick, from the shoulders forward and down, round fists, grooves across the forearm
-    k.add("arm", tube([(0.17, -0.02, 0.55), (0.25, -0.08, 0.47), (0.28, -0.17, 0.36)], [0.085, 0.075, 0.068]), BLUE,
-          "arm{s}", mirror=True)
-    k.add("fist", ell((0.285, -0.2, 0.315), (0.075, 0.07, 0.07), deform=boxy(2.4)), BLUE, "arm{s}", mirror=True)
-    a, b = np.array((0.25, -0.08, 0.47)), np.array((0.28, -0.17, 0.36))
-    for t in (0.3, 0.5, 0.7):
-        p = a + (b - a) * t
-
-        def groove(P, p=p):
-            """A short dark line across the forearm's outer side, square to its length."""
-            x = np.abs(P[:, 0])
-            across = (P[:, 2] - p[2]) + 0.8 * (P[:, 1] - p[1])
-            return inside(np.abs(across) - 0.004, 0.0015) * inside(np.hypot(P[:, 1] - p[1], P[:, 2] - p[2]) - 0.04,
-                                                                    0.003) * (x > p[0] + 0.03)
-        k.paint(groove, INK, on=["arm"])
-    # Legs: fat thighs fused into the body, a dark hole on each, short shins, big feet with three white claws
-    k.add("thigh", ell((0.15, 0.04, 0.2), (0.12, 0.13, 0.13)), BLUE, "leg{s}", mirror=True)
-    k.add("foot", ell((0.17, -0.06, 0.04), (0.095, 0.13, 0.045), rot=(0, 0, -12)), BLUE, "leg{s}", mirror=True)
-    for i, dx in enumerate((-0.05, 0.0, 0.05)):
-        cx, y = 0.18 + dx, -0.18 + abs(dx) * 0.4
-        k.add(f"claw{i}", ell((cx, y, 0.022), (0.019, 0.026, 0.022), deform=boxy(2.6)), WHITE, "leg{s}", fuse=False,
-              mirror=True, surface="shell")
-    k.decal((0.265, 0.0, 0.2), unit(1, -0.25, 0.1), (0.028, 0.022), BORE, eps=0.004, rings=8, segs=40, mirror=True)
-    k.build(voxel=0.008, band=0.005)
-    k.eye_states(lambda s: lay_eyes(k, s))
-    k.export(out)
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=PURPLE: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("skull", ell(at(182, 222, 0.03), (104 * Q, 94 * Q, 58 * Q), sub=5), "head"); A("brow", T([(110, 226, 0.09), (160, 214, 0.125), (214, 210, 0.115), (250, 220, 0.07)], [28, 32, 32, 26]), "head"); A("nose", T([(112, 248, 0.11), (96, 262, 0.13)], [30, 22]), "head"); A("maw", T([(184, 270, 0.03), (184, 340, 0.045), (178, 400, 0.05), (172, 436, 0.05)], [80, 78, 74, 56], 40), "head")
+    A("trunk", T([(240, 250, -0.03), (288, 320, -0.03), (312, 390, -0.02)], [92, 104, 84], 40)); A("belly", ell(at(270, 412, 0.0), (92 * Q, 86 * Q, 62 * Q), sub=5))
+    A("thighR", T([(332, 420, 0.03), (348, 470, 0.06)], [58, 42]), "legR"); A("footR", T([(350, 492, 0.06), (358, 518, 0.10)], [44, 34]), "legR"); A("thighL", T([(200, 440, -0.02), (160, 480, -0.02), (124, 494, 0.0)], [50, 36, 28]), "legL")
+    for t, L, bn in (("R", ((332, 534, 0.135), (360, 536, 0.145), (387, 532, 0.135)), "legR"), ("L", ((92, 502, 0.02), (112, 512, 0.035), (134, 514, 0.045)), "legL")):
+        for i, (x, y, d) in enumerate(L):
+            J(f"nail{t}{i}", ell(at(x, y, d), (13 * Q, 15 * Q, 18 * Q)), bn, WHITE, "shell")
+    A("armR", T([(312, 262, 0.05), (350, 266, 0.10), (376, 296, 0.13), (368, 346, 0.15), (356, 384, 0.155)], [32, 30, 28, 26, 26]), "armR"); A("fistR", ell(at(348, 404, 0.16), (37 * Q, 33 * Q, 30 * Q), sub=5), "armR"); A("armL", T([(120, 300, -0.07), (92, 330, -0.07), (76, 372, -0.06)], [30, 26, 25]), "armL"); A("fistL", ell(at(72, 404, -0.055), (35 * Q, 32 * Q, 30 * Q), sub=5), "armL")
+    # two tails, brass at the end like the rest
+    for n, L, R, a in (("tail", [(330, 400, -0.06), (396, 350, -0.09), (438, 296, -0.11), (484, 244, -0.12)], [72, 56, 48, 50], 0.62), ("tail2", [(290, 330, -0.13), (318, 280, -0.17), (346, 232, -0.19)], [56, 44, 44], 0.55)):
+        P = [at(*p) for p in L]; V, F = outward(tube(P, [r * Q for r in R], seg=36, per=9)); S = np.array(C.spline(P, per=14)); t = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1) / (len(S) - 1); w = smoothstep(a - 0.01, a + 0.01, t)[:, None]; b.add(n, (V, F), None, "tail", tint=srgb(PURPLE) * (1 - w) + srgb(BRASS) * w, fuse=False, surface="skin")
+    for i, (p, q, r) in enumerate((((178, 196, 0.03), (180, 84, 0.035), 29), ((214, 200, 0.02), (262, 98, 0.02), 27), ((150, 200, -0.05), (138, 112, -0.06), 21), ((236, 224, 0.05), (308, 186, 0.10), 23), ((112, 214, -0.03), (80, 182, -0.05), 18), ((246, 300, 0.05), (306, 296, 0.165), 21), ((120, 306, -0.05), (78, 306, -0.10), 17))):
+        pipe(b, f"pipe{i}", at(*p), at(*q), r, "head", 0.4 if i < 3 else 0.5)
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    OP = [(120, 278), (146, 272), (180, 268), (222, 266), (246, 276), (252, 316), (249, 372), (242, 424), (236, 454), (204, 466), (160, 470), (116, 466), (112, 440), (118, 384), (122, 330)]; HD = ["maw", "skull", "brow", "nose", "trunk", "belly"]
+    b.paint(lambda P: 0.45 * smoothstep(0.0, -0.18, dep(P)), PURPLEDK); b.paint(lambda P: 0.5 * np.exp(-((X(P)[:, 0] - 190) / 44) ** 2 - ((X(P)[:, 1] - 186) / 12) ** 2) * (dep(P) > 0.03), PURPLELT, on=["brow", "skull"]); b.paint(poly(OP, 0.06), MOUTH, on=HD); b.paint(poly([(180, 280), (222, 276), (240, 290), (242, 330), (226, 352), (196, 344), (182, 318)], 0.06, 14), THROAT, on=HD)
+    from mathutils import Vector
+    tree = b.skin(0.0072, 4); on = lambda x, y: (lambda h: 0.0 if h is None else 0.6 - (Vector(at(x, y, 0.6)) - h).length)(tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-N))[0]); lip = lambda x, y: on(184 + (x - 184) * 1.04, 370 + (y - 370) * 1.02)
+    D0 = [max(lip(x, y), 0.10) for x, y in OP]; D0 = [(D0[i - 1] + D0[i] + D0[(i + 1) % len(D0)]) / 3 for i in range(len(D0))]; J("lip", tube([at(x, y, d + 0.004) for (x, y), d in zip(OP + OP[:2], D0 + D0[:2])], [10.5 * Q] * (len(OP) + 2), seg=16, per=6), "head", PURPLE)
+    J("tongue", ell(np.array(at(184, 420, on(184, 420) - 0.03)), (54 * Q, 44 * Q, 48 * Q), sub=5), "head", TONGUE)
+    for i, (x, y, r, s) in enumerate(((170, 272, 11, 1), (98, 284, 9, 1), (120, 462, 11, -1), (212, 460, 12, -1))):
+        d = max(on(x, y + 6 * s), 0.10) + 0.012; J(f"tooth{i}", T([(x, y, d), (x, y + 12 * s, d + 0.004), (x, y + 24 * s, d + 0.002)], [r, r * 0.95, r * 0.7], 16), "head", WHITE, "shell")
+    Z = sibling("zekrom"); Z.B, Z.Q, Z.at = B, Q, at
+    for y in (326, 344, 362):
+        Z.seams(k, tree, [[(362, y), (378, y + 5), (392, y + 4)]], 0.0, "armR", 0.0028)
+    J("bore", ell(at(346, 470, on(346, 470)), (15 * Q, 5 * Q, 8 * Q)), "legR", INK)
+    b.build(voxel=0.0072, smooth=4, band=0.004, wband=0.036)
+    EYE = [(-1.0, -0.35), (-0.4, 0.2), (0.4, 0.75), (1.0, 0.9), (0.95, 0.0), (0.4, -0.75), (-0.5, -0.8)]
+    def look(u, v):
+        c = np.tile(srgb(PINK), (len(u), 1)); c[np.hypot((u + 0.08) / 0.15, v / 0.42) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(158, 236, 0.0), N * 0.97 + E * 0.05 + UP * 0.2), (at(92, 236, 0.0), N * 0.62 - E * 0.75 + UP * 0.2)], (0.044, 0.031), EYE, look, PURPLE, rimwide=1.1, cut=(0.18, 0.5), shut=0.9, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":
