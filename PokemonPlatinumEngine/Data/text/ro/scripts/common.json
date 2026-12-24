@@ -5674,5 +5674,55 @@
         "Undeva la nord-est, peste apă, ceva tânăr și cu sufletul la gură a strigat după cei trei."
       ]
     }
+  ],
+  "RodFisher": [
+    {
+      "en": [
+        "Fisherman"
+      ],
+      "text": [
+        "Pescarul"
+      ]
+    },
+    {
+      "en": [
+        "No rod of your own? Have this old one. Stand on the bank, face the water and cast. It only brings up the commonest fish, but it's a start."
+      ],
+      "text": [
+        "N-ai undiță? Ia-o pe asta veche. Stai pe mal, cu fața la apă, și aruncă. Scoate doar peștii cei mai obișnuiți, dar e un început."
+      ]
+    },
+    {
+      "en": [
+        "Still casting that Old Rod? Come back with three badges of this region and I'll find you something better."
+      ],
+      "text": [
+        "Tot cu Undița Veche pescuiești? Întoarce-te cu trei insigne din regiunea asta și îți găsesc ceva mai bun."
+      ]
+    },
+    {
+      "en": [
+        "Three badges already! Then you've earned a better line. The Old Rod never sees half of what swims here. This one does."
+      ],
+      "text": [
+        "Trei insigne deja! Atunci meriți o undiță mai bună. Undița Veche nu vede nici jumătate din ce înoată pe aici. Asta vede."
+      ]
+    },
+    {
+      "en": [
+        "The rare ones only take a Super Rod. Six badges, and mine's yours."
+      ],
+      "text": [
+        "Cei rari mușcă doar la o Superundiță. Șase insigne, și a mea e a ta."
+      ]
+    },
+    {
+      "en": [
+        "Six badges! A promise is a promise. Take my Super Rod. There's nothing in any water it can't bring up."
+      ],
+      "text": [
+        "Șase insigne! Promisiunea e promisiune. Ia Superundița mea. Nu e apă din care să nu poată scoate ceva."
+      ]
+    }
   ]
 }

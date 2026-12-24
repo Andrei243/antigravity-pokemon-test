@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1971 | 1907 | 64 | 1 | 0 |
-| Scripts (`script:`) | 15872 | 15256 | 616 | 18 | 36 |
+| Scripts (`script:`) | 15877 | 15261 | 616 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 26305 | 25583 | 722 | 23 | 36 |
+| **All** | 26310 | 25588 | 722 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -70,10 +70,10 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:woman (any)` | 138 | 14 |
 | `class:black_belt (any)` | 132 | 0 |
 | `class:team_rocket (any)` | 132 | 0 |
+| `look:fisherman (any)` | 131 | 4 |
 | `class:psychic (any)` | 130 | 0 |
 | `look:boy (any)` | 128 | 4 |
 | `class:swimmer_m (any)` | 126 | 0 |
-| `look:fisherman (any)` | 126 | 4 |
 | `assistant` | 122 | 3 |
 | `look:guard (any)` | 121 | 0 |
 | `look:old_woman (any)` | 121 | 5 |
