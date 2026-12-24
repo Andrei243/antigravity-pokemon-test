@@ -1,203 +1,64 @@
-# Xerneas sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Xerneas (No. 716) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/xerneas.py -- <the export's Xerneas.glb> <out.glb>
-#
-# Built on raikou.py's frame (its trunk, legs and eyes, through sibling("raikou_first")), as Cobalion was. From the
-# references (the 3D model is the Neutral Mode, the drawing the Active): a great stag, black behind and blue in front.
-# The trunk black, the chest, the shoulders' tops and the long upright neck royal blue, a pale V down the chest and two
-# sharp blue points flaring out sideways at the base of the neck. Long black legs that taper to pale pointed hooves,
-# the shoulders and thighs broad masses fused over the upper half of each leg, a pale stripe down the front of each
-# foreleg and the back of each hind leg. A small blue head, the snout forward and down, a black mask through the eyes,
-# blue points of a crest at the back of the head. The antlers its largest mass: two thick beams spreading up and out
-# from the crown, each with five tines rising, pale blue (the Neutral Mode; ACTIVE sets a coloured light in each tine,
-# as the drawing shows). A dark grey brush of a tail, ragged points fanned up and back.
-# Bones: body (0, 0.01, 0.48); head (0, -0.2, 0.75); legs (+-0.06, -0.14, 0.38); hind legs (+-0.06, 0.16, 0.38);
-# tail (0, 0.18, 0.49).
+# From its two pictures, at rest as the 3D one shows it: a tall stag, slender as a drawing. A long blue neck over a collar
+# that turns up in two horns, a fine blue head, and antlers that sweep out in seven long pale branches; a narrow dark
+# body on four thin legs edged in light, one of them lifted; a plume of a tail. The pictures face right and are mirrored (M).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, blade, hull, slab, outward, srgb, inside, unit, polygon, lumpy, args, sibling)
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, hull, smoothstep, unit, outward, srgb, args, sibling
 
-r = sibling("raikou_first")
-
-BLACK = "#2E303C"
-BLUE = "#2F5ED0"
-PALE = "#D4EAF8"
-ANTLER = "#C2E0F4"
-ANTLER2 = "#A6CCEA"
-TAIL = "#464856"
-MASK = "#16181F"
-EYE, IRIS, PUPIL = "#EEF6FC", "#2CA6E8", "#0E1420"
-LIGHTS = ["#F05050", "#F6A03C", "#FAD850", "#6CC86C", "#58A0F0", "#B46CDC"]
-
-LEG_X = 0.065
-FORE_Y, HIND_Y = -0.14, 0.16
-LEG_TOP = 0.38
-BODY_Z = 0.47
-H = np.array([0.0, -0.24, 0.79])
-HR = np.array([0.064, 0.077, 0.063])
-EYE_DIR = unit(0.72, -0.6, 0.2)
-EYE_R = 0.023
+L_ = sibling("latias"); U, C, D, g, painted = L_.U, L_.C, L_.D, L_.g, L_.painted; squash = sibling("hydreigon").squash
+BLUE, BLUELT, BLUEDK, DARK, DARKLT, BLACK, PALE, PALELT, INK = "#3558B8", "#5B80DC", "#223A80", "#3E424E", "#5C616E", "#282B34", "#BFE2F2", "#E6F6FC", "#141722"
+B = U.Board(290, 545, 0.0014, 0.0); Q = B.q; M = lambda X: 560 - X; at = lambda X, Y, d=0.0: B.at(M(X), Y, d)
 
 
-def add_body(k):
-    r.add_trunk(k, BLACK, z=BODY_Z, w=0.1, deep=0.11, front=-0.12, back=0.17)
-    r.add_legs(k, BLACK, LEG_X, FORE_Y, HIND_Y, LEG_TOP, r=(0.046, 0.034, 0.028), shoulder=(0.05, 0.066, 0.11),
-               thigh=(0.058, 0.076, 0.12), paw=(0.024, 0.03, 0.03), bend=0.03, ankle=0.022)
-    # The hooves: pale and pointed
-    k.paint(lambda P: inside(P[:, 2] - 0.05, 0.003) * (P[:, 2] < 0.12), PALE)
-    # The long neck rising from the chest, a little forward, to the head
-    for i, (c, rr) in enumerate((((0, -0.17, 0.55), (0.072, 0.07, 0.09)), ((0, -0.205, 0.64), (0.054, 0.054, 0.08)),
-                                 ((0, -0.225, 0.72), (0.046, 0.048, 0.06)))):
-        k.add(f"neck{i}", ell(c, rr), BLUE, "body" if i == 0 else "head")
-    # Blue over the chest, the shoulders' tops and the neck, its edge slanting back and up across the shoulder
-    k.paint(lambda P: inside(P[:, 1] - (-0.07 + 0.9 * (P[:, 2] - 0.47)), 0.003) * (P[:, 2] > 0.39), BLUE)
-    # A little blue on the rump's top where the tail springs from
-    k.paint(lambda P: inside(np.linalg.norm((P - (0, 0.21, 0.56)) / (0.06, 0.06, 0.04), axis=1) - 1, 0.04), BLUE)
+def horn(k, name, L, R, d, colour=PALE, bone="head", seg=14):
+    P = [at(x, y, e) for (x, y), e in zip(L, d)]; V, F = outward(tube(P, [r * Q for r in R], seg=seg, per=8)); S = np.array(C.spline(P, per=20)); i = np.argmin(((np.array(V)[:, None] - S[None]) ** 2).sum(2), 1) / (len(S) - 1); c = srgb(colour) + (srgb(PALELT) - srgb(colour)) * smoothstep(0.35, 0.95, i)[:, None]; k.bird.add(name, (V, F), None, bone, tint=c, fuse=False, surface="shell")
 
 
-def add_points(k):
-    """The two sharp blue points flaring out sideways at the base of the neck."""
-    a = np.array((0.075, -0.17, 0.48))
-    tip = np.array((0.2, -0.21, 0.55))
-    d = unit(*(tip - a))
-    pts = [a + (0, 0.035, 0.03), a + (0, -0.03, 0.03), a + (0, 0.03, -0.035), a + (0, -0.03, -0.03),
-           a + d * 0.07 + (0, 0, 0.018), a + d * 0.07 + (0, 0, -0.012), tip]
-    k.add("point", hull(pts), BLUE, "body", fuse=False, mirror=True, surface="fur")
-
-
-def add_marks(k):
-    """The pale V down the chest and the stripes down the legs."""
-    V = polygon([(-1.0, 1.0), (-0.55, 1.0), (0.0, 0.3), (0.55, 1.0), (1.0, 1.0), (0.12, -1.0), (-0.12, -1.0)])
-    k.decal((0, -0.235, 0.5), unit(0, -1, 0.15), (0.05, 0.06), PALE, eps=0.003, outline=V, rings=14, segs=60)
-
-    def near_line(P, pts, w):
-        pts = np.array(pts, float)
-        d = np.full(len(P), 9.0)
-        for a, b in zip(pts, pts[1:]):
-            e = b - a
-            t = np.clip(((P - a) @ e) / (e @ e), 0, 1)
-            d = np.minimum(d, np.linalg.norm(P - (a + t[:, None] * e), axis=1))
-        return d - w
-
-    def stripes(P):
-        """A strip down the middle of each foreleg's front and each hind leg's back, from the elbow and the hock to
-        the hoof: points of the leg's own surface on that side of its axis, within a narrow band of x."""
-        band = inside(np.abs(np.abs(P[:, 0]) - LEG_X) - 0.011, 0.003)
-        z = P[:, 2]
-        low = (z > 0.05) & (z < 0.3)
-        T = LEG_TOP
-        fz = [0.055, 0.11, T * 0.3, T * 0.6, T]                          # raikou.add_legs' own points, from below
-        fy = [FORE_Y - 0.016, FORE_Y - 0.012, FORE_Y - 0.004, FORE_Y + 0.03, FORE_Y]
-        hy = [HIND_Y - 0.004, HIND_Y + 0.008, HIND_Y + 0.042, HIND_Y - 0.02, HIND_Y + 0.01]
-        fore = (np.abs(P[:, 1] - FORE_Y) < 0.07) & (P[:, 1] < np.interp(z, fz, fy) - 0.01)
-        hind = (np.abs(P[:, 1] - HIND_Y) < 0.08) & (P[:, 1] > np.interp(z, fz, hy) + 0.01)
-        return band * low * (fore | hind)
-    k.paint(stripes, PALE)
-
-
-def eye_point():
-    return r.on_ell(H, HR, EYE_DIR)
-
-
-def add_head(k):
-    k.add("head", ell(H, HR), BLUE, "head")
-    # the snout forward and down, narrowing
-    k.add("snout", ell(H + (0, -0.08, -0.032), (0.04, 0.064, 0.036), rot=(-18, 0, 0)), BLUE, "head")
-    k.add("jaw", ell(H + (0, -0.044, -0.054), (0.044, 0.054, 0.028)), BLUE, "head")
-    # The black mask: a long pointed lens round each eye, drawn forward toward the snout and back along the head
-    e, n = eye_point()
-    for s in (1, -1):
-        m = np.array((s, 1, 1.0))
-        out_ = polygon([(s * a, b) for a, b in [(-1.0, 0.1), (-0.5, 0.75), (0.45, 0.85), (1.0, 0.25), (0.55, -0.7),
-                                                 (-0.45, -0.55)]])
-        k.decal(e * m, n * m, (EYE_R * 1.75, EYE_R * 1.25), MASK, eps=0.002, outline=out_, rings=12, segs=60)
-    # the crest's blue points at the back of the head, laid back and up
-    for j, (dx, dz, L) in enumerate(((0.03, 0.04, 0.09), (0.045, 0.0, 0.08))):
-        a = H + np.array((dx, 0.03, dz))
-        d = unit(0.35, 0.8, 0.6)
-        k.add(f"crest{j}", outward(blade([a, a + d * L * 0.5, a + d * L], [0.024, 0.017, 0.006], (0, -0.6, 0.8), 0.55)),
-              BLUE, "head", fuse=False, mirror=True, surface="fur")
-
-
-# --- the antlers: a beam each side from the crown up and out, five tines rising from it -------------------------------
-BEAM = [(0.02, -0.235, 0.83), (0.07, -0.23, 0.88), (0.15, -0.21, 0.94), (0.24, -0.19, 1.0), (0.33, -0.17, 1.05),
-        (0.4, -0.16, 1.08)]
-BEAM_R = [0.03, 0.027, 0.024, 0.021, 0.018, 0.015]
-# (where along the beam, direction, length)
-TINES = [(0.1, (0.08, 0.05, 1.0), 0.2), (0.32, (0.05, 0.15, 1.0), 0.17), (0.55, (0.25, 0.1, 1.0), 0.15),
-         (0.75, (0.4, 0.15, 1.0), 0.12), (0.35, (0.2, -0.6, 0.6), 0.11)]
-
-
-def along(pts, t):
-    P = np.array(pts, float)
-    s = t * (len(P) - 1)
-    j = min(int(s), len(P) - 2)
-    f = s - j
-    return P[j] + (P[j + 1] - P[j]) * f, np.interp(s, range(len(BEAM_R)), BEAM_R)
-
-
-def add_antlers(k, active=False):
-    k.add("beam", outward(blade(BEAM, BEAM_R, (0, 1, 0), 0.8)), ANTLER, "head", fuse=False, mirror=True,
-          surface="shell")
-    n = 0
-    for j, (t, d, L) in enumerate(TINES):
-        a, rr = along(BEAM, t)
-        d = unit(*d)
-        mid = a + d * L * 0.55 + np.array((0.012, 0, 0))
-        tip = a + d * L
-        k.add(f"tine{j}", outward(blade([a, mid, tip], [rr * 0.85, rr * 0.75, 0.014], (0, 1, 0), 0.8)),
-              ANTLER2 if j % 2 else ANTLER, "head", fuse=False, mirror=True, surface="shell")
-        if active:
-            # a coloured light near the tine's tip: a long gem round it
-            g = a + d * L * 0.78
-            gd = d * 0.045
-            pts = [g - gd, g + gd] + [g + 0.02 * np.array(v) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0))]
-            k.add(f"light{j}", hull(pts), LIGHTS[n % len(LIGHTS)], "head", fuse=False, mirror=True, surface="shell",
-                  glow=LIGHTS[n % len(LIGHTS)])
-            n += 1
-
-
-def add_tail(k):
-    """The brush: ragged dark points fanned up and back from the rump, the fan turned out toward +X."""
-    base = np.array((0.0, 0.22, 0.55))
-    k.add("tailroot", ell(base + (0, 0.01, 0.0), (0.045, 0.05, 0.045)), BLACK, "tail")
-    # the fan's plane: its middle up and back, spread across a line turned 35 degrees from +X toward the back
-    mid = unit(0.25, 0.7, 0.67)
-    lat = unit(0.82, -0.25, 0.1)
-    lat = unit(*(lat - mid * (lat @ mid)))
-    face = np.cross(lat, mid)
-    for j, (ang, L, w) in enumerate(((-60, 0.17, 0.08), (-30, 0.25, 0.09), (0, 0.28, 0.095), (30, 0.24, 0.09),
-                                     (58, 0.17, 0.08), (-12, 0.2, 0.08), (15, 0.21, 0.08))):
-        t = math.radians(ang)
-        d = unit(*(mid * math.cos(t) + lat * math.sin(t)))
-        across = np.cross(face, d)
-        tip = base + d * L
-        pts = [base + face * 0.022, base - face * 0.022, base + across * w * 0.5, base - across * w * 0.5,
-               base + d * L * 0.5 + across * w * 0.55 + face * 0.015,
-               base + d * L * 0.5 - across * w * 0.35 - face * 0.015, tip]
-        k.add(f"brush{j}", hull(pts), TAIL if j % 2 else BLACK, "tail", fuse=False, surface="fur")
-
-
-def eye_top(u):
-    return 0.42 + 0.3 * u
-
-
-def eyes(k, state):
-    p, n = eye_point()
-    r.lay_eyes(k, state, p, n, EYE_R, r.eye_open(EYE, IRIS, PUPIL, iris_r=(0.68, 0.84)), MASK, "#C8D6E4", eye_top)
-
-
-def xerneas(src, out, active=False):
-    k = Kit(src, coat="fur")
-    add_body(k)
-    add_head(k)
-    add_marks(k)
-    add_points(k)
-    add_antlers(k, active)
-    add_tail(k)
-    k.build(voxel=0.007, band=0.004)
-    k.eye_states(lambda s: eyes(k, s))
-    k.export(out)
+def xerneas(src, out):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=DARK: b.add(n, s, c, bone)
+    A("trunk", tube([at(210, 322, -0.01), at(262, 326, 0.0), at(312, 314, 0.0)], [34 * Q, 32 * Q, 37 * Q], seg=30, per=8)); A("neck", tube([at(318, 308, 0.0), at(318, 264, 0.0), at(310, 222, 0.0), at(302, 190, 0.0)], [37 * Q, 24 * Q, 18.5 * Q, 19 * Q], seg=26, per=8), c=BLUE)
+    # the legs: long thighs, thin shins, small pointed hooves; the far fore leg lifted
+    LG = (("legR", [(300, 330), (298, 372), (304, 408), (318, 474), (330, 528)], [27, 17, 11.5, 9.5, 9], [0.03, 0.045, 0.05, 0.055, 0.06]), ("legL", [(330, 326), (366, 336), (394, 344), (380, 392), (352, 436)], [23, 14, 11, 8.5, 7.5], [-0.03, -0.035, -0.035, -0.03, -0.025]), ("hindR", [(214, 326), (206, 372), (192, 412), (190, 462), (188, 500)], [35, 21, 11, 9, 8.5], [0.025, 0.04, 0.045, 0.045, 0.045]), ("hindL", [(232, 326), (240, 376), (246, 418), (260, 456), (271, 486)], [30, 18, 11, 8.5, 8], [-0.03, -0.045, -0.05, -0.05, -0.05]))
+    for n, L, R, d in LG:
+        P = [np.array(at(x, y, e)) for (x, y), e in zip(L, d)]; A(n, tube(P, [r * Q for r in R], seg=22, per=8), n); v = unit(*(P[-1] - P[-2])); e = P[-1]
+        k.add("hoof" + n, outward(tube([e - v * 0.012, e + v * 0.004, e + v * 0.017, e + v * 0.026], [R[-1] * 1.05 * Q, R[-1] * 1.4 * Q, R[-1] * 1.05 * Q, 2.0 * Q], seg=16, per=5)), BLACK, n, fuse=False, surface="shell")
+    # the head: a fine wedge, a pale brow line, two ears laid back under the antlers
+    A("skull", ell(at(296, 184, 0.006), (27 * Q, 21 * Q, 20 * Q), rot=(0, 0, 0), sub=5), "head", BLUE); A("muzzle", tube([at(304, 188, 0.008), at(326, 192, 0.012), at(341, 196, 0.014)], [17 * Q, 10 * Q, 5 * Q], seg=20, per=8), "head", BLUE)
+    for i, d in enumerate((0.03, -0.022)):
+        A(f"ear{i}", tube([at(284, 178, d), at(262, 170, d * 1.3), at(242, 158, d * 1.5)], [11 * Q, 9 * Q, 1.2 * Q], seg=16, per=6), "head", BLUE)
+    # the antlers
+    S1, S2 = 0.03, -0.022
+    HO = (([(290, 172), (246, 156), (204, 132), (150, 94), (80, 34)], [10, 11, 10, 8.5, 1], [S1, 0.05, 0.065, 0.075, 0.08]), ([(226, 146), (178, 136), (136, 112), (96, 40)], [9, 8.5, 8, 1], [0.055, 0.075, 0.085, 0.085]), ([(214, 138), (190, 104), (182, 82), (168, 52)], [9, 8, 7, 1], [0.06, 0.055, 0.05, 0.045]),
+          ([(300, 168), (288, 132), (290, 104), (316, 54)], [9, 8.5, 8, 1], [S1, 0.03, 0.03, 0.035]), ([(306, 168), (312, 126), (340, 84), (362, 32)], [10, 10, 9, 1], [0.0, -0.01, -0.02, -0.025]), ([(308, 168), (334, 128), (386, 82), (432, 32)], [10, 11, 9.5, 1], [S2, -0.035, -0.05, -0.055]), ([(312, 172), (350, 138), (416, 96), (482, 46)], [10, 11, 9.5, 1], [S2, -0.05, -0.075, -0.085]))
+    for i, (L, R, d) in enumerate(HO):
+        horn(k, f"antler{i}", L, R, d)
+    for i, (p, q, r, d) in enumerate((((288, 164), (286, 126), 9, 0.045), ((302, 166), (312, 128), 9, 0.025), ((314, 166), (334, 132), 9, 0.005))):
+        A(f"crest{i}", tube([at(*p, d), at((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, d), at(*q, d)], [r * Q, r * 0.95 * Q, 1.2 * Q], seg=14, per=6), "head", BLUEDK)
+    # the collar, turned up in two horns, a pale blaze down it
+    for i, L in enumerate(([(322, 306, 0.03), (284, 318, 0.055), (258, 304, 0.06), (250, 276, 0.055)], [(322, 306, 0.015), (356, 316, 0.0), (378, 304, -0.01), (383, 280, -0.012)])):
+        A(f"collar{i}", tube([at(*p) for p in L], [30 * Q, 23 * Q, 13 * Q, 1.2 * Q], seg=20, per=8), "body", BLUE)
+    A("bib", tube([at(320, 300, 0.024), at(316, 344, 0.03)], [25 * Q, 9 * Q], seg=20), "body", BLUE)
+    # the tail, a plume of four ragged feathers
+    for i, (L, R, d) in enumerate((([(222, 306), (186, 288), (156, 246), (142, 208)], [13, 22, 18, 1], -0.01), ([(214, 308), (176, 298), (142, 270), (122, 242)], [13, 23, 17, 1], 0.006), ([(212, 312), (170, 312), (142, 300), (122, 280)], [12, 19, 14, 1], 0.012), ([(224, 304), (202, 280), (184, 248), (176, 226)], [11, 15, 11, 1], -0.018))):
+        P = [at(x, y, d) for x, y in L]; k.add(f"plume{i}", outward(squash(tube(P, [r * Q for r in R], seg=18, per=7), P, 0.55)), DARK if i % 2 == 0 else BLACK, "tail", fuse=False, surface="fur")
+    X = lambda P: np.stack([560 - B.back(P)[0][:, 0], B.back(P)[0][:, 1]], 1); b.paint(lambda P: 0.55 * smoothstep(0.0, -0.08, P @ B.N), BLACK, on=["trunk", "leg", "hind"]); b.paint(lambda P: 0.6 * smoothstep(0.0, -0.07, P @ B.N), BLUEDK, on=["neck", "collar", "skull"]); b.paint(lambda P: 0.55 * np.exp(-((X(P)[:, 0] - 306) / 7) ** 2) * (P @ B.N > 0), BLUELT, on=["neck"]); b.paint(lambda P: 0.6 * np.exp(-((X(P)[:, 1] - 306) / 12) ** 2), DARKLT, on=["trunk"])
+    tree = b.skin(0.0062, 4)                                                       # the light that edges it: cords laid on its near side
+    for i, (L, bone, r) in enumerate((([(318, 296), (314, 318), (310, 350)], "body", 5.0), ([(322, 300), (326, 322), (322, 342)], "body", 3.4), ([(290, 340), (290, 380), (298, 410), (312, 474), (324, 522)], "legR", 3.4), ([(200, 350), (188, 404), (186, 460), (184, 498)], "hindR", 3.0))):
+        S = np.array(C.spline([(*p, 0) for p in L], per=8))[:, :2]; H = [tree.ray_cast(Vector(at(x, y, 0.6)), Vector(-B.N))[0] for x, y in S]; H = [np.array(p) for p in H if p is not None]; n = len(H); k.add(f"light{i}", outward(tube(H, [r * Q * min(1, 0.2 + 5 * min(j, n - 1 - j) / n) for j in range(n)], seg=10, per=1)), PALE, bone, fuse=False)
+    for i, (L, bone, d) in enumerate((([(364, 326), (398, 334), (400, 350), (386, 394), (358, 438)], "legL", (-0.022, -0.024, -0.024, -0.02, -0.016)),)):
+        k.add(f"edge{i}", outward(tube([at(x, y, e) for (x, y), e in zip(L, d)], [1 * Q, 4.5 * Q, 4.5 * Q, 3.6 * Q, 1.5 * Q], seg=12, per=8)), PALE, bone, fuse=False)
+    horn(k, "browline", [(276, 170), (300, 180), (322, 190)], [4, 4.5, 0.8], [0.032, 0.0335, 0.022])
+    ob = b.build(voxel=0.0055, smooth=4, band=0.004, wband=0.03)
+    for t in ("legR", "legL", "hindR", "hindL"):
+        C.share(ob, t, "body", 0.85)
+    C.share(ob, "head", "body", 0.7); EYE = [(-1.0, -0.5), (-0.4, 0.0), (0.3, 0.45), (1.0, 0.8), (0.9, 0.0), (0.4, -0.6), (-0.4, -0.8)]
+    def look(u, v):
+        c = np.tile(srgb("#F0F6FA"), (len(u), 1)); q = np.hypot((u - 0.0) / 0.46, (v + 0.08) / 0.66); c[q < 1] = srgb("#62B4E4"); c[np.hypot(u / 0.44, (v + 0.08) / 0.16) < 1] = srgb(INK); c[np.hypot(u / 0.14, (v + 0.08) / 0.6) < 1] = srgb(INK); return c
+    L_.eyes(b, k, B, [(at(304, 187, 0.006), B.N * s - B.E * 0.34 + np.array([0, 0, 0.08])) for s in (1, -1)], (0.0215, 0.0135), EYE, look, BLUE, rimwide=1.14, cut=(0.12, 0.5), shut=1.0, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":

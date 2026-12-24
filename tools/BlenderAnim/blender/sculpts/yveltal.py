@@ -1,189 +1,66 @@
-# Yveltal sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Yveltal (No. 717) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/yveltal.py -- <the export's Yveltal.glb> <out.glb>
-#
-# From the references: a great bird of destruction hovering in the shape of a Y. Its two wings, raised in a V, are
-# broad red blades widening to their ends, cracked with black lines, each ending in a hand of five long black claws;
-# its tail hangs below as the Y's stem, a red blade of its own ending in five black claws. A slim red body, black down
-# the back where curved black spines hang like a cape; a grey ruff of smoke rising behind the neck. A small black head
-# with a red lower face, a short dark hooked beak, a crest of black spikes swept back, a cyan eye under a scowl. Short
-# red legs tucked under the body with grey talons.
-# Bones: body (0, 0, 0.536); wings (+-0.06, 0.02, 0.576); head (0, -0.12, 0.796); legs (+-0.04, 0, 0.456).
+# From its two pictures: a crimson bird of ruin whose every end is a hand. Two wings and a tail, each a red palm that
+# breaks into long black claws, the near wing curled round like a fist and the far one flung wide; a hooked head between
+# black feathers, a grey mane that rises like smoke, two small grey talons, black veins over the red. Laid out in the
+# picture's pixels on latias.py's foreshortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, tri, unit, lumpy, args, sibling
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, smoothstep, unit, outward, srgb, args, sibling
 
-r = sibling("raikou_first")            # the point on an ellipsoid, the eyes cut by a brow
-a = sibling("articuno_first")          # the wing's axes
-sp = sibling("spearow")          # the solid kite of a claw
-
-RED = "#D21E32"
-BLACK = "#25222B"
-CRACK = "#1A171E"
-GREY = "#9C9AA4"
-BEAK = "#3A3640"
-TALON = "#B8B6BE"
-EYE, IRIS, PUPIL = "#E6F8FF", "#30BEF2", "#0C1622"
-
-H = np.array([0.0, -0.155, 0.81])
-HR = np.array([0.058, 0.078, 0.055])
-EYE_DIR = unit(0.6, -0.74, 0.2)
-EYE_R = 0.018
+Z = sibling("zekrom"); L_, U, C, D, g = Z.L_, Z.U, Z.C, Z.D, Z.g; squash = sibling("hydreigon").squash
+RED, REDLT, REDDK, BLACK, BLACKLT, GREY, GREYLT, GREYDK, INK = "#C6242E", "#E8565A", "#86161F", "#2C2A33", "#4A4753", "#8E8D98", "#B4B3BC", "#63626D", "#17161B"
+B = L_.Short(284, 530, 0.00135, 0.9); Q = B.q; at = B.at
+Z.B, Z.Q, Z.at = B, Q, at; sibling("hydreigon").B = B
 
 
-def plane(root, ex, ez):
-    root, ex, ez = np.array(root, float), np.array(ex, float), np.array(ez, float)
-    return lambda p, q: root + ex * p + ez * q
-
-
-def cracks(k, name, lines, origin, ex, ez, thick, bone, w=0.026):
-    """Black cracks across a red blade: each segment of each line a strip thicker than the blade, so it shows on
-    both faces."""
-    n = 0
-    for line in lines:
-        for p, q in zip(line, line[1:]):
-            p, q = np.array(p, float), np.array(q, float)
-            d = (q - p) / np.linalg.norm(q - p)
-            nn = np.array((-d[1], d[0]))
-            p0, q0 = p - d * w * 0.4, q + d * w * 0.4
-            out_ = [p0 + nn * w / 2, q0 + nn * w / 2, q0 - nn * w / 2, p0 - nn * w / 2]
-            k.add(f"{name}{n}", slab(out_, origin, ex, ez, thick), CRACK, bone, fuse=False, mirror=(bone != "body"))
-            n += 1
-
-
-def claws(k, name, at, nrm, bases, dirs, lengths, curl, bone, mirror, w=0.05, t=0.026):
-    """A hand of black claws: solid kites from points of a blade's edge, each curling a little toward curl."""
-    for j, (b, d, L) in enumerate(zip(bases, dirs, lengths)):
-        base = at(*b)
-        d = unit(*d)
-        tip = base + d * L + np.array(curl) * L * 0.25
-        k.add(f"{name}{j}", sp.spike(base - d * 0.02, tip, w, t, up=nrm), BLACK, bone, fuse=False, mirror=mirror,
-              surface="shell")
-
-
-# --- the wings: raised in a V, broad red blades widening to a hand of five black claws -------------------------------
-ELEV, SWEEP = 40, 14
-ROOT = np.array([0.075, 0.02, 0.625])
-WING = [(0.0, -0.035), (0.16, -0.04), (0.3, -0.05), (0.375, -0.025), (0.39, 0.08), (0.36, 0.17), (0.27, 0.15),
-        (0.13, 0.08), (0.0, 0.045)]
-WING_CRACKS = [[(0.04, 0.0), (0.1, 0.03), (0.16, 0.0), (0.22, 0.04), (0.29, 0.015), (0.35, 0.06)],
-               [(0.2, 0.075), (0.26, 0.1), (0.33, 0.13)]]
-FINGERS = [((0.365, -0.03), -4, 0.19), ((0.38, 0.015), 18, 0.2), ((0.385, 0.065), 40, 0.19), ((0.37, 0.115), 62, 0.17),
-           ((0.34, 0.16), 84, 0.15)]
-
-
-def wings(k):
-    ex, ez = a.wing_axes(ELEV, SWEEP, (0.1, 0.35, -1.0))
-    n = np.cross(ex, ez)
-    k.add("shoulder", ell(ROOT - ex * 0.01, (0.055, 0.055, 0.055)), RED, "wing{s}", mirror=True)
-    k.add("arm", tube([ROOT - ex * 0.04, ROOT + ex * 0.05, ROOT + ex * 0.1], [0.05, 0.044, 0.04]), RED, "wing{s}",
-          mirror=True)
-    k.add("blade", slab(WING, ROOT, ex, ez, 0.038), RED, "wing{s}", fuse=False, mirror=True, surface="skin")
-    cracks(k, "wcrack", WING_CRACKS, ROOT, ex, ez, 0.05, "wing{s}")
-    at = plane(ROOT, ex, ez)
-    dirs = [ex * math.cos(math.radians(g)) + ez * math.sin(math.radians(g)) for _, g, _ in FINGERS]
-    claws(k, "claw", at, n, [b for b, _, _ in FINGERS], dirs, [L for _, _, L in FINGERS], ez, "wing{s}", True,
-          w=0.042, t=0.026)
-
-
-# --- the tail: the Y's stem, a red blade hanging below, five black claws at its end ----------------------------------
-TAIL_O = np.array([0.0, 0.06, 0.37])
-TAIL_EZ = unit(0, 0.3, -1.0)
-TAIL = [(-0.035, 0.0), (0.035, 0.0), (0.05, 0.1), (0.09, 0.18), (0.08, 0.23), (-0.08, 0.23), (-0.09, 0.18),
-        (-0.05, 0.1)]
-
-
-def tail(k):
-    k.add("tail", tube([(0, 0.02, 0.45), (0, 0.04, 0.4), (0, 0.055, 0.37)], [0.055, 0.045, 0.036]), RED, "body")
-    ex = np.array((1.0, 0, 0))
-    n = np.cross(ex, TAIL_EZ)
-    k.add("tblade", slab(TAIL, TAIL_O, ex, TAIL_EZ, 0.036), RED, "body", fuse=False, surface="skin")
-    cracks(k, "tcrack", [[(0.0, 0.02), (0.025, 0.07), (-0.01, 0.12), (0.025, 0.17), (-0.005, 0.21)]], TAIL_O, ex,
-           TAIL_EZ, 0.048, "body")
-    at = plane(TAIL_O, ex, TAIL_EZ)
-    bases, dirs, lens = [], [], []
-    for j, g in enumerate((-48, -24, 0, 24, 48)):
-        t = math.radians(g)
-        bases.append((0.075 * math.sin(t) * 1.3, 0.215))
-        dirs.append(ex * math.sin(t) + TAIL_EZ * math.cos(t))
-        lens.append(0.13 - 0.01 * abs(j - 2))
-    claws(k, "tclaw", at, n, bases, dirs, lens, np.array((0, 0.4, 0)), "body", False, w=0.04, t=0.024)
-
-
-def body(k):
-    k.add("torso", ell((0, 0.015, 0.53), (0.075, 0.08, 0.13)), RED, "body")
-    k.add("chest", ell((0, -0.03, 0.63), (0.07, 0.068, 0.075)), RED, "body")
-    k.add("hips", ell((0, 0.02, 0.43), (0.058, 0.062, 0.07)), RED, "body")
-    k.add("neck", tube([(0, -0.03, 0.66), (0, -0.085, 0.74), (0, -0.125, 0.785)], [0.05, 0.043, 0.038]), RED, "head")
-    # black down the back
-    k.paint(lambda P: inside(0.03 - P[:, 1], 0.004) * (P[:, 2] > 0.33) * (P[:, 2] < 0.7), BLACK,
-            on=["torso", "chest", "hips", "tail"])
-    # black cracks down the red front
-    def crack(P):
-        zig = 0.018 * tri(P[:, 2] / 0.07)
-        return inside(np.abs(P[:, 0] - 0.012 - zig) - 0.007, 0.002) * (P[:, 1] < -0.03) * (P[:, 2] > 0.42) \
-            * (P[:, 2] < 0.66)
-    k.paint(crack, CRACK, on=["torso", "chest", "hips"])
-    # the ruff of grey smoke rising behind the neck
-    for i, (c, rr) in enumerate((((0, 0.06, 0.7), (0.07, 0.06, 0.08)), ((0, 0.085, 0.8), (0.055, 0.05, 0.075)),
-                                 ((0.025, 0.09, 0.88), (0.042, 0.04, 0.045)))):
-        k.add(f"ruff{i}", ell(c, rr, deform=lumpy(4, 3, 0.08)), GREY, "head" if i else "body")
-    # billows to the sides, so the smoke reads as a cloud and not a post
-    k.add("puff", ell((0.055, 0.075, 0.76), (0.042, 0.042, 0.048), deform=lumpy(3, 2, 0.1)), GREY, "head", mirror=True)
-    k.add("puffhi", ell((-0.03, 0.08, 0.84), (0.035, 0.035, 0.04)), GREY, "head")
-    # the black spines hanging down the back like a cape
-    for j, (x, y, z, d, L) in enumerate(((0.0, 0.07, 0.62, (0, 0.75, -0.55), 0.17), (0.0, 0.085, 0.52, (0, 0.8, -0.6), 0.16),
-                                         (0.0, 0.075, 0.43, (0, 0.7, -0.7), 0.13), (0.05, 0.06, 0.58, (0.4, 0.7, -0.6), 0.14),
-                                         (-0.05, 0.06, 0.58, (-0.4, 0.7, -0.6), 0.14))):
-        base = np.array((x, y, z))
-        k.add(f"spine{j}", sp.spike(base, base + unit(*d) * L, 0.06, 0.026, up=(1, 0, 0)), BLACK, "body", fuse=False,
-              surface="shell")
-
-
-def legs(k):
-    k.add("thigh", ell((0.045, -0.03, 0.43), (0.036, 0.042, 0.045)), RED, "leg{s}", mirror=True)
-    k.add("shin", tube([(0.05, -0.045, 0.41), (0.056, -0.07, 0.36)], [0.026, 0.02]), RED, "leg{s}", mirror=True)
-    for j, dx in enumerate((-0.016, 0.0, 0.016)):
-        base = np.array((0.056 + dx, -0.075, 0.36))
-        k.add(f"talon{j}", sp.spike(base, base + np.array((dx * 0.8, -0.04, -0.045)), 0.02, 0.014, up=(0, 0, 1)), TALON,
-              "leg{s}", fuse=False, mirror=True, surface="shell")
-
-
-def head(k):
-    k.add("head", ell(H, HR), BLACK, "head")
-    k.add("cheek", ell(H + (0, -0.03, -0.022), (0.044, 0.05, 0.032)), RED, "head")
-    # the red lower face, its edge crisp under the eyes
-    k.paint(lambda P: inside(P[:, 2] - (H[2] - 0.018 + 0.2 * (P[:, 1] - H[1])), 0.003) * (P[:, 1] < H[1] + 0.025)
-            * (np.linalg.norm((P - H) / (0.08, 0.11, 0.08), axis=1) < 1), RED)
-    k.add("beak", tube([H + (0, -0.055, -0.012), H + (0, -0.1, -0.022), H + (0, -0.118, -0.048)], [0.022, 0.015, 0.009],
-                       seg=20), BEAK, "head", fuse=False, surface="shell")
-    # the crest of black spikes swept back
-    for j, (b, t, w) in enumerate((((0, 0.0, 0.04), (0, 0.14, 0.1), 0.05), ((0.03, 0.02, 0.03), (0.085, 0.14, 0.06), 0.045),
-                                   ((-0.03, 0.02, 0.03), (-0.085, 0.14, 0.06), 0.045),
-                                   ((0.04, 0.03, 0.0), (0.105, 0.11, -0.015), 0.04),
-                                   ((-0.04, 0.03, 0.0), (-0.105, 0.11, -0.015), 0.04))):
-        k.add(f"crest{j}", sp.spike(H + b, H + t, w, 0.022, up=(0, 0, 1)), BLACK, "head", fuse=False, surface="shell")
-
-
-def eye_top(u):
-    return 0.22 + 0.5 * u
-
-
-def eyes(k, state):
-    p, n = r.on_ell(H, HR, EYE_DIR)
-    r.lay_eyes(k, state, p, n, EYE_R, r.eye_open(EYE, IRIS, PUPIL, iris_r=(0.72, 0.86)), BLACK, "#C4C2CC", eye_top)
+def claw(k, name, L, R, d, bone, colour=BLACK, flat=0.72, surface="shell"):
+    """A long bent claw or a feather: a tube to a point, a lighter ridge along its upper side."""
+    P = [at(x, y, e) for (x, y), e in zip(L, d if hasattr(d, "__len__") else [d] * len(L))]; V, F = outward(squash(tube(P, [r * Q for r in R], seg=20, per=8), P, flat)); S = np.array(C.spline(P, per=20)); i = np.argmin(((V[:, None] - S[None]) ** 2).sum(2), 1); o = V - S[i]; o = o / np.maximum(1e-9, np.linalg.norm(o, axis=1))[:, None]; lt = {BLACK: BLACKLT, GREY: GREYLT, RED: REDLT}.get(colour, colour)
+    c = srgb(colour) + (srgb(lt) - srgb(colour)) * smoothstep(0.25, 0.9, o @ unit(*(B.N * 0.55 + np.array([0, 0, 0.8]))))[:, None]; k.bird.add(name, (V, F), None, bone, tint=c, fuse=False, surface=surface)
 
 
 def yveltal(src, out):
-    k = Kit(src, coat="fur")
-    body(k)
-    head(k)
-    legs(k)
-    wings(k)
-    tail(k)
-    k.build(voxel=0.0065, band=0.004)
-    k.eye_states(lambda s: eyes(k, s))
-    k.export(out)
+    k = Kit(src, coat="skin"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=RED: b.add(n, s, c, bone)
+    # the body: a breast, and the long curve of it down into the tail's palm
+    A("breast", tube([at(352, 214, 0.02), at(404, 226, 0.0), at(434, 268, -0.01)], [32 * Q, 47 * Q, 44 * Q], seg=30, per=8)); A("spine", tube([at(430, 256, -0.01), at(442, 306, -0.01), at(418, 358, 0.0), at(366, 404, 0.01), at(322, 422, 0.02)], [45 * Q, 34 * Q, 29 * Q, 32 * Q, 40 * Q], seg=30, per=8)); A("palmT", B.flat(tube([at(340, 414, 0.02), at(284, 424, 0.03), at(246, 420, 0.035)], [42 * Q, 54 * Q, 42 * Q], seg=30, per=8), 0.03, 0.62))
+    # the far wing, flung wide; the near one curled
+    A("armL", tube([at(376, 212, -0.03), at(310, 196, -0.05), at(246, 176, -0.05), at(196, 158, -0.045)], [34 * Q, 27 * Q, 27 * Q, 36 * Q], seg=26, per=8), "wingL"); A("palmL", B.flat(tube([at(206, 160, -0.045), at(164, 146, -0.04), at(136, 140, -0.035)], [40 * Q, 48 * Q, 38 * Q], seg=28, per=8), -0.04, 0.6), "wingL")
+    A("armR", tube([at(406, 222, 0.045), at(456, 196, 0.08), at(500, 192, 0.09)], [36 * Q, 31 * Q, 33 * Q], seg=26, per=8), "wingR")
+    # the head: a hooked wedge, thrust forward
+    A("skull", ell(at(326, 204, 0.055), (40 * Q, 30 * Q, 29 * Q), rot=(0, -18, 0), sub=5), "head"); A("beak", tube([at(316, 208, 0.062), at(290, 224, 0.074), at(272, 240, 0.078)], [23 * Q, 13 * Q, 2.5 * Q], seg=22, per=8), "head"); A("jaw", tube([at(330, 226, 0.05), at(304, 238, 0.06), at(288, 246, 0.064)], [16 * Q, 10 * Q, 2.5 * Q], seg=18, per=6), "head")
+    # the hands of claws: the tail's, the far wing's, the near wing's
+    for i, (L, R, d) in enumerate((([(272, 392), (238, 362), (206, 356), (166, 342)], [23, 20, 15, 1], [0.045, 0.06, 0.065, 0.06]), ([(248, 402), (200, 392), (158, 392), (106, 366)], [23, 21, 17, 1], [0.045, 0.055, 0.055, 0.05]), ([(244, 424), (196, 434), (164, 432), (116, 422)], [22, 20, 15, 1], 0.045), ([(254, 440), (216, 458), (186, 464), (146, 470)], [21, 19, 14, 1], 0.035), ([(274, 452), (246, 486), (232, 500), (214, 522)], [22, 20, 15, 1], 0.03), ([(306, 446), (300, 464), (292, 478)], [18, 13, 1], 0.05))):
+        claw(k, f"tail{i}", L, R, d, "body")
+    for i, (L, R, d) in enumerate((([(156, 126), (136, 104), (108, 62)], [23, 18, 1], -0.03), ([(134, 128), (92, 120), (62, 112), (30, 106)], [20, 17, 13, 1], [-0.03, -0.02, -0.02, -0.025]), ([(122, 140), (76, 138), (46, 146), (12, 168)], [20, 17, 13, 1], [-0.03, -0.02, -0.02, -0.025]), ([(126, 156), (90, 160), (68, 176), (50, 206)], [19, 16, 12, 1], -0.03), ([(148, 172), (122, 182), (106, 200), (94, 230)], [19, 16, 12, 1], -0.035))):
+        claw(k, f"far{i}", L, R, d, "wingL")
+    for i, (L, R, d) in enumerate((([(500, 170), (482, 138), (470, 112), (452, 78)], [27, 25, 17, 1], [0.09, 0.085, 0.08, 0.07]), ([(520, 178), (486, 158), (442, 152), (396, 156)], [25, 24, 17, 1], [0.1, 0.125, 0.135, 0.135]), ([(530, 196), (548, 232), (540, 284), (506, 342)], [28, 28, 21, 1], [0.08, 0.075, 0.08, 0.085]), ([(520, 200), (506, 236), (478, 258), (432, 288)], [26, 24, 18, 1], [0.105, 0.13, 0.14, 0.14]), ([(518, 186), (482, 196), (450, 210), (410, 238)], [24, 22, 16, 1], [0.115, 0.14, 0.15, 0.15]))):
+        claw(k, f"near{i}", L, R, d, "wingR")
+    k.add("knuckle", ell(at(520, 192, 0.082), (35 * Q, 30 * Q, 38 * Q), sub=4), BLACK, "wingR", fuse=False, surface="shell")
+    # black feathers about the head, the grey mane, red tatters under the wings
+    for i, (L, R, d) in enumerate((([(314, 186), (298, 164), (286, 136)], [15, 13, 1], 0.075), ([(334, 184), (330, 160), (344, 132)], [15, 13, 1], 0.08), ([(350, 190), (362, 166), (384, 142)], [15, 13, 1], 0.082), ([(316, 188), (300, 178), (280, 160)], [12, 10, 1], 0.03), ([(344, 194), (352, 170), (356, 146)], [13, 11, 1], 0.03))):
+        claw(k, f"crest{i}", L, R, d, "head", surface="fur")
+    claw(k, "mane0", [(404, 246), (392, 190), (382, 150), (408, 100), (436, 78), (478, 38)], [18, 33, 40, 32, 20, 1], [0.05, 0.05, 0.015, 0.0, 0.0, 0.0], "body", GREY, 0.75, "fur"); claw(k, "mane1", [(396, 170), (354, 148), (328, 132), (318, 108)], [32, 26, 16, 1], [0.0, -0.005, -0.01, -0.01], "body", GREY, 0.75, "fur"); claw(k, "mane2", [(396, 210), (416, 240), (408, 272)], [26, 18, 1], [0.055, 0.06, 0.062], "body", GREY, 0.7, "fur")
+    for i, (p, q, r, d) in enumerate((((296, 222), (292, 262), 12, 0.03), ((324, 232), (332, 268), 13, 0.03), ((352, 240), (366, 276), 13, 0.025), ((470, 222), (474, 262), 14, 0.075))):
+        claw(k, f"rag{i}", [p, ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), q], [r, r * 0.8, 1], d, "head" if i < 2 else "body", RED, 0.6, "fur")
+    # the two talons
+    for n, L, d, T in (("legL", [(410, 312), (366, 318), (330, 302), (312, 294)], [0.02, 0.04, 0.05, 0.055], ((-28, -14), (-32, 6), (-10, 32))), ("legR", [(438, 302), (450, 330), (444, 352)], [0.03, 0.05, 0.06], ((-24, 14), (-8, 28), (14, 22)))):
+        A(n, tube([at(x, y, e) for (x, y), e in zip(L, d)], [r * Q for r in ([20, 16, 13, 16] if n == "legL" else [22, 16, 14])], seg=20, per=8), n)
+        for i, (x, y) in enumerate(T):
+            p, z = L[-1], d[-1]; claw(k, f"talon{n}{i}", [p, (p[0] + x * 0.65, p[1] + y * 0.5 - 4), (p[0] + x, p[1] + y)], [11, 9, 0.8], [z, z + 0.016, z + 0.02], n, GREY, 0.9)
+    # black veins over the red
+    X = lambda P: B.back(P)[0]; b.paint(lambda P: 0.55 * smoothstep(0.0, -0.09, P @ B.N), REDDK); b.paint(lambda P: 0.55 * np.exp(-((X(P)[:, 0] - 288) / 40) ** 2 - ((X(P)[:, 1] - 416) / 22) ** 2), REDLT, on=["palmT"]); b.paint(lambda P: 0.55 * np.exp(-((X(P)[:, 0] - 176) / 30) ** 2 - ((X(P)[:, 1] - 142) / 18) ** 2), REDLT, on=["palmL"])
+    tree = b.skin(0.0066, 4)
+    Z.seams(k, tree, [[(434, 312), (404, 360), (356, 392), (300, 404), (276, 396)], [(412, 366), (372, 412), (318, 434), (290, 450)], [(352, 396), (330, 416), (276, 420), (246, 412)], [(446, 262), (452, 304), (432, 344)]], 0, "body", 0.0048); Z.seams(k, tree, [[(300, 196), (258, 184), (232, 170), (196, 166), (160, 166)], [(258, 184), (240, 158), (206, 144), (158, 130)]], 0, "wingL", 0.0046); Z.seams(k, tree, [[(410, 208), (446, 192), (480, 196)], [(432, 222), (462, 214), (486, 216)]], 0, "wingR", 0.0044); Z.seams(k, tree, [[(284, 230), (306, 208), (334, 196), (360, 196)], [(300, 238), (322, 224), (352, 218)]], 0, "head", 0.0034)
+    ob = b.build(voxel=0.0062, smooth=4, band=0.004, wband=0.035)
+    for t in ("wingR", "wingL"):
+        C.share(ob, t, "body", 0.5)
+    C.share(ob, "head", "body", 0.75); EYE = [(-1.0, -0.65), (-0.3, -0.05), (0.4, 0.5), (1.0, 0.9), (0.85, 0.0), (0.35, -0.6), (-0.4, -0.85)]
+    def look(u, v):
+        c = np.tile(srgb("#4FD0E0"), (len(u), 1)); c[np.hypot((u - 0.02) / 0.2, (v + 0.1) / 0.55) < 1] = srgb(INK); c[np.hypot((u + 0.12) / 0.1, (v - 0.12) / 0.16) < 1] = 1.0; return c
+    L_.eyes(b, k, B, [(at(306, 212, 0.055), B.N - unit(*B.E) * 0.32 + np.array([0, 0, 0.12])), (at(304, 216, 0.05), -B.N * 0.8 - unit(*B.E) * 0.3 - np.array([0, 0, 0.55]))], (0.0245, 0.0155), EYE, look, RED, rimwide=1.22, cut=(0.12, 0.5), shut=1.0, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
