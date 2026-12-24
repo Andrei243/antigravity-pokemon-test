@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, sheet, lathe, slab, tri, srgb, unit, eye_look, args, hull, outward, axes, sibling
 
-D = sibling("diancie")
+D = sibling("diancie_first")
 C, R = D.C, D.R
 
 GREY, WHITE, CREAM, GOLD = D.GREY, D.WHITE, D.CREAM, "#E8C25C"

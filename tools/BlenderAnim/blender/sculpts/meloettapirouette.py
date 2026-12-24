@@ -1,7 +1,7 @@
 # Meloetta in its Pirouette Forme, sculpted on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/meloettapirouette.py -- <Meloetta-Pirouette.glb> <out.glb>
 #
-# The base with changes: Meloetta's own body, head, arms, legs and way of making its eyes (sibling("meloetta"): its
+# The base with changes: Meloetta's own body, head, arms, legs and way of making its eyes (sibling("meloetta_first"): its
 # head's frame H, HR and on_head, its white and its grey, its eye's frame; the rest copied here, since the base's
 # functions take nothing that reaches what changes). From the pictures: the long green hair is wound up into a tall
 # orange turban over the crown, leaning out to +X and back, striped round with darker lines; the headset's prongs
@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import (Kit, ell, tube, blade, lathe, outward, srgb, inside, unit, eye_look, axes, args, sibling)
 
-mel = sibling("meloetta")
+mel = sibling("meloetta_first")
 WHITE, GREY = mel.WHITE, mel.GREY
 H, HR = mel.H, mel.HR
 ORANGE, STRIPE, BAND = "#F0834E", "#C8502E", "#F0834E"

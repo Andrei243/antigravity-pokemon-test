@@ -16,7 +16,7 @@ import numpy as np
 from sculptkit import (Kit, ell, tube, blade, hull, lathe, outward, srgb, inside, unit, polygon, args, sibling)
 
 r = sibling("raikou_first")
-c = sibling("cobalion")
+c = sibling("cobalion_first")
 sui = sibling("suicune_first")
 
 GREY = "#9EA2A8"

@@ -1,5 +1,5 @@
 # Archeops sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), grown from
-# Archen's script (sibling("archen"): its colours, eyes, fangs, wings, tail fan and feet):
+# Archen's script (sibling("archen_first"): its colours, eyes, fangs, wings, tail fan and feet):
 #   blender --background --factory-startup --python sculpts/archeops.py -- <the export's Archeops.glb> <out.glb>
 #
 # From the references: a feathered bird-lizard in flight. A long head carried forward on a red S of a neck: a teal
@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, unit, args, sibling
 
-ar = sibling("archen")
+ar = sibling("archen_first")
 tc = ar.tc
 RED, BLUE, YELLOW, WHITE, INK, CLAW = ar.RED, ar.BLUE, ar.YELLOW, ar.WHITE, ar.INK, ar.CLAW
 TEAL, BAND, GREEN, MOUTH = "#2BA89C", "#1E7C78", "#2A9C78", "#E77C88"

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, srgb, inside, unit, polygon, args, sibling
 
-py = sibling("pyroar")
+py = sibling("pyroar_first")
 RED, GOLD = "#DC2A24", "#F8CF40"
 TAN, DARK = py.TAN, py.DARK
 MOUTH, TONGUE, FANG = "#7A1C22", "#E87A86", "#FAF6EE"

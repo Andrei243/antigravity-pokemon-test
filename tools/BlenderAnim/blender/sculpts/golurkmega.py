@@ -21,7 +21,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, srgb, unit, inside, args, boxy, hull, slab, lathe, tri, sibling, blade, \
     outward, sheet
 
-gk = sibling("golurk")
+gk = sibling("golurk_first")
 go = gk.go
 stone, spiral_panel = go.stone, go.spiral_panel
 DEEP, ROCK, ROCKSHADE, STRAP = gk.DEEP, gk.ROCK, gk.ROCKSHADE, gk.STRAP

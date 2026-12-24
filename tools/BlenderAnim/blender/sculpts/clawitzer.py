@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, unit, eye_look, args, outward, hull, sibling
 
-c0 = sibling("clauncher")
+c0 = sibling("clauncher_first")
 PALE, CANNON, KNOB, BAND, YELLOW = "#74C4EC", "#2E62C4", "#4A86DC", "#46484F", "#F2C232"
 MOUTH = "#141A30"
 CANNON_LIFT = 0.04

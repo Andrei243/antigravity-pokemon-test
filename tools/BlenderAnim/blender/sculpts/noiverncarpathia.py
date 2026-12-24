@@ -1,7 +1,7 @@
 # Noivern-Carpathia (plan 46's Carpathian form, the cave thunder) on the skeleton and clips of the game's own export of
 # the form (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/noiverncarpathia.py -- <the export's Noivern-Carpathia.glb> <out.glb>
-# Grown from Noivern's script (sibling("noivern")), whose wyvern it keeps whole: the same crouch, chest, ruff, wings,
+# Grown from Noivern's script (sibling("noivern_first")), whose wyvern it keeps whole: the same crouch, chest, ruff, wings,
 # tail, the two dishes on the brow and the small eyes under them. What the form changes, from its picture
 # (docs/art/reference/gemini/carpathia/11715-Carpathian-Noivern.jpg) and its brief (CP-dex-5-forms.md, 253):
 # - dark brown for the black, an amber-brown belly, a dark brown ruff, bronze claws, amber eyes;
@@ -23,7 +23,7 @@ FOLK, FOLKLIGHT = "#5A3822", "#E0AC62"
 WOOD, BARK, BORE, BOREDARK = "#C08A55", "#3E271B", "#D8A048", "#7A4A22"
 EYE = "#EC8C1C"
 
-nv = sibling("noivern")
+nv = sibling("noivern_first")
 nv.BLACK, nv.PURPLE, nv.TEAL, nv.WHITE, nv.RED = BROWN, BELLY, DISHAMBER, RUFF, SNOUT
 nv.RING, nv.CLAWRED = RING, CLAW
 

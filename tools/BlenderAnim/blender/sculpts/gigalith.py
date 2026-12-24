@@ -14,7 +14,7 @@ import numpy as np
 from sculptkit import Kit, ell, unit, args, hull, sibling
 
 r = sibling("roggenrola")
-b = sibling("boldore")
+b = sibling("boldore_first")
 
 HEAD_C, HEAD_R = np.array([0.0, -0.118, 0.425]), (0.102, 0.09, 0.094)
 EYE_N, EYE_D = unit(0.36, -1, 0.06), 0.86

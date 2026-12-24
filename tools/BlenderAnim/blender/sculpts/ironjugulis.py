@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import (Kit, ell, tube, blade, hull, srgb, inside, unit, eye_look, outward, args, sibling)
 
-dn = sibling("deino")
+dn = sibling("deino_first")
 
 BLUE, BLUE_L, DARK, BLACK = "#4F7FC4", "#6E9AD6", "#34363F", "#1E1E25"
 MAGENTA, RIB = "#E2369C", "#24252C"

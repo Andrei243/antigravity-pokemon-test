@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, slab, srgb, inside, tri, unit, eye_look, polygon, args, sibling
 
-fi = sibling("fletchinder")
+fi = sibling("fletchinder_first")
 f_ = fi.f_
 g = fi.g
 RED, GREY, BLACK, YELLOW, BEAK = "#E44A26", "#9C9CA8", "#26262C", "#F4C21E", "#3E3E48"

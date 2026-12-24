@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, slab, srgb, inside, unit, args, sibling
 
-d = sibling("deino")
+d = sibling("deino_first")
 BLUE, MOP, SPOT, TOOTH = d.BLUE, d.MOP, d.SPOT, d.TOOTH
 BELLY = "#8E1E44"
 CLAW = "#EEEDEA"

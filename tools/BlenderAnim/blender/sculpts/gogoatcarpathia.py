@@ -1,5 +1,5 @@
 # Gogoat-Carpathia (the capra of the New Year's goat dance), grown from Gogoat's script (gogoat.py, imported as
-# sibling("gogoat")) and its line's form (skiddocarpathia.py, sibling("skiddocarpathia")): Gogoat's body, legs, head,
+# sibling("gogoat_first")) and its line's form (skiddocarpathia.py, sibling("skiddocarpathia")): Gogoat's body, legs, head,
 # face, eye cut by its brow, beard, horns and fringe are built by a copy of gogoat() below with only what the form
 # changes changed; the collar, the bells, the blanket of ribbons, the ribbon tail and the ribbon knots are Skiddo-
 # Carpathia's own pieces, so the two read as one family.
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, lathe, ring_band, outward, srgb, inside, unit, lumpy, axes, args, sibling
 
-go = sibling("gogoat")
+go = sibling("gogoat_first")
 sc = sibling("skiddocarpathia")
 sk, t, dl, lv = go.sk, go.t, go.dl, go.lv
 

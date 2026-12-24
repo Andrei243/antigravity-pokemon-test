@@ -103,7 +103,7 @@ def beak(k, F):
 
 def wings(k, F, scale=0.64):
     """Raised in a V as a mirror pair: the dark of the whole wing, the blue over its inner part thicker than it."""
-    tf = sibling("talonflame")
+    tf = sibling("talonflame_first")
     tf.ELEV, tf.SWEEP = 42, 24
     d, c = tf.wing_axes()
     root = F.SH - d * 0.02

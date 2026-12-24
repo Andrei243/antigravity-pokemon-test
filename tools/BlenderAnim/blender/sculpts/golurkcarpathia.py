@@ -1,7 +1,7 @@
 # Golurk-Carpathia (plan 48, for plan 46) on the skeleton and clips of the game's own export of the form:
 #   blender --background --factory-startup --python sculpts/golurkcarpathia.py -- <the export's Golurk-Carpathia.glb> <out.glb>
 #
-# Grown from Golurk's script (sibling("golurk")) and from Golett-Carpathia's (sibling("golettcarpathia")): Golurk's
+# Grown from Golurk's script (sibling("golurk_first")) and from Golett-Carpathia's (sibling("golettcarpathia")): Golurk's
 # frame, head, skirt, legs, faceted shoulders, forearms and fists; Golett-Carpathia's grey stone, moss and pale gold.
 # The form, from its picture and brief ("265. Carpathian Golurk: the giant of the mountain"): one of the uriasi, the
 # giants of the old tales, with the same tall golem body and proportions as Golurk, of weathered grey mountain stone.
@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, unit, inside, args, boxy, hull, lathe, sheet, tri, outward, sibling
 
-gu = sibling("golurk")
+gu = sibling("golurk_first")
 gc = sibling("golettcarpathia")
 go = gu.go
 stone = go.stone

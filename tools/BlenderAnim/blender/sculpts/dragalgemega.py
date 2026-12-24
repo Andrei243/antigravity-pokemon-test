@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, unit, eye_look, args, slab, hull, sibling, sheet, outward
 
-dg = sibling("dragalge")
+dg = sibling("dragalge_first")
 sk = dg.s
 
 PURPLE, LINE, CHEST = "#8C4CC2", "#5E2E8E", "#C23A6E"

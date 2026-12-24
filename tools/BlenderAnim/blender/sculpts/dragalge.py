@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, srgb, inside, unit, eye_look, args, slab, hull, sibling
 
-s = sibling("skrelp")
+s = sibling("skrelp_first")
 LILAC, LINE, BROWN = "#CE9AD4", "#9A6A9E", "#8E5E3C"
 RED, VEIN, OLIVE = "#D8303C", "#962032", "#8E9A42"
 EYE_RED, EYE_DEEP = "#E02A34", "#8A1424"

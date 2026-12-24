@@ -19,7 +19,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, blade, srgb, inside, unit, eye_look, args, hull, polygon, sibling, outward, \
     slab, lumpy, tri
 
-mal = sibling("malamar")
+mal = sibling("malamar_first")
 
 NAVY, CYAN, VIOLET, LAVENDER, GREY, MAGENTA = "#3C4488", "#6EE2EE", "#5C5AA0", "#C6C6E6", "#A4A6CE", "#D43C7C"
 BACK, WHITE, SPOT = "#6E719E", "#E6E6F2", "#FFF4B4"
