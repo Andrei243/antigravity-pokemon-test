@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, lathe, ring_band, blade, srgb, unit, on_ell, sibling, args
 
-ky = sibling("kyurem")
+ky = sibling("kyurem_first")
 ICE, ICE2, YELLOW, CLAWC = ky.ICE, ky.ICE2, ky.YELLOW, ky.CLAW
 
 # White's own colours
@@ -129,7 +129,7 @@ def gauntlet(k, a, b, r, bone="armR"):
 
 # --- Kyurem-White ---------------------------------------------------------------------------------------------------------
 def white_body(k):
-    rs = sibling("reshiram")
+    rs = sibling("reshiram_first")
     lower = {"hips": GREYW, "thigh": GREYW, "shin": GREYW, "foot": GREYW}
     k.run(rs.body, swap={rs.WHITE: WHITE}, names=lower, skip=("band", "hipfeather"))
     k.run(rs.legs, swap={rs.WHITE: WHITE, rs.CLAW: ICE2}, names=lower, skip=("shinfeather",))
@@ -193,7 +193,7 @@ def white_mane(k):
 
 # --- Kyurem-Black ---------------------------------------------------------------------------------------------------------
 def black_body(k):
-    zk = sibling("zekrom")
+    zk = sibling("zekrom_first")
     ice = {zk.BLUE: ICE2}
     sw = {zk.GREY: BGREY, "#5E616C": BPALE, **ice}
     k.run(zk.body, swap=sw)
