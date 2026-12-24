@@ -1,132 +1,102 @@
-# Skarmory sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Skarmory (No. 227) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/skarmory.py -- <the export's Skarmory.glb> <out.glb>
-#
-# From the references: a bird of silver-grey steel. An egg of a body, plated; a long neck of dark grey-blue segments
-# rising forward to a large helmet of a head: a long pointed beak hanging open, red within, a crest swept back off the
-# crown to a point and a second point behind; small yellow eyes with black pupils under a sharp brow. Wings raised and
-# swept back: a long grey blade along the leading edge, and under it a fan of long red blade feathers sheathed in grey
-# at their roots, their points trailing back. A dark grey tail curving down behind into a hook. Thin dark grey legs
-# under steel thighs, three claws. (Wing, tail and neck from the pictures; spearow.py's spike, foot and eye cut.)
-# The skeleton: body (0, 0, 0.414), wingR/L (+-0.06, -0.02, 0.484), tail (0, 0.08, 0.324), head (0, -0.07, 0.524),
-# legR/L (+-0.04, 0.02, 0.324).
+# From its two pictures: a bird of steel. A helmet of a head that runs into a long hooked beak, open on small teeth, yellow
+# eyes under its brow, a horn on the crown and a fan of blades behind it; a neck of dark rings; a smooth plated body on small
+# dark clawed feet; on each side a wing of one long steel blade over three red ones; and a dark hooked tail.
+# Laid out in the picture's own pixels (lugia.py's Board), its blades are hooh.py's plumes drawn to points.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, slab, hull, ring_band, srgb, inside, smoothstep, unit, sibling, args
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, slab, smoothstep, unit, spline, outward, srgb, inside, args, sibling
 
-sp = sibling("spearow")
-
-STEEL, STEEL2, PALE = "#C4CCDD", "#AEB8CE", "#DCE2EE"
-DARK, DARK2 = "#4E5674", "#3C4360"
-RED, RED2 = "#C0343C", "#A82A34"
-MOUTH, YELLOW, PUPIL, INK = "#E2666C", "#F2CC3A", "#141018", "#20243A"
-
-H = np.array([0.0, -0.17, 0.74])          # the head's centre
-HR = np.array([0.072, 0.097, 0.068])
-ELEV, SWEEP = 46, 40
-ROOT = np.array([0.075, 0.0, 0.5])
+U = sibling("lugia"); D = U.D; C = U.C; g = D.g
+STEEL, STEELLT, STEELDK, DARK, DARKLT, DARKDK = "#B4C0D4", "#D5DEEB", "#8593AE", "#5F6D8D", "#7D8BAA", "#414D69"
+RED, REDLT, REDDK, MOUTH, TONGUE, INK = "#B8383F", "#D0555A", "#822329", "#A83C46", "#DD7F86", "#1B1D26"
+B = U.Board(214, 398, 0.0024, 0.0); Q = B.q
 
 
-def wing_axes():
-    e, s = math.radians(ELEV), math.radians(SWEEP)
-    ex = np.array([math.cos(e) * math.cos(s), math.cos(e) * math.sin(s), math.sin(e)])
-    ez = np.array([0.25, 0.55, -0.8])
-    ez = ez - ex * (ez @ ex)
-    return ex, ez / np.linalg.norm(ez)
+def blade(b, name, L, wide, stops, bone, d=0.0, thick=0.011, peak=0.5, surface="metal", n=30, m=7, edge=None):
+    """A long blade on the picture's plane through the pixels L, its broadest half width in pixels at peak, both ends drawn
+    in, the far one to a point; a ridge down both faces; edge: the colour of its rim."""
+    if bone.startswith("wing"):                                                        # the span drawn in, to stand in the cell
+        L = [(190 + (p[0] - 190) * 0.72, *p[1:]) for p in L]
+    P = np.array([B.at(p[0], p[1], (p[2] if len(p) > 2 else 0.0) + d) for p in L]); S = np.array(spline([tuple(p) for p in P], per=12)); s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(S, axis=0), axis=1))]); s /= s[-1]; t = np.linspace(0, 1, n); S = np.stack([np.interp(t, s, S[:, i]) for i in range(3)], 1)
+    T = np.gradient(S, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; W = np.cross(T, B.N); W /= np.linalg.norm(W, axis=1)[:, None]; w = wide * Q * np.where(t < peak, 0.3 + 0.7 * np.sin(t / peak * math.pi / 2), np.cos((t - peak) / (1 - peak) * math.pi / 2) ** 0.8); w[-1] = 0.0004; v = np.linspace(-1, 1, m); V, K = [], []; col = D.ramp(t, stops)
+    for side in (1, -1):
+        for i in range(n):
+            V.append(S[i] + np.outer(v * w[i], W[i]) + np.outer(side * thick * (1 - np.abs(v)) ** 0.8 * min(1, (1 - t[i]) * 5 + 0.05), B.N)); c = np.tile(col[i], (m, 1)) * (1.05 - 0.13 * (v[:, None] > 0.05)); K.append(np.clip(c, 0, 1))
+    V, K = np.concatenate(V), np.concatenate(K); I = lambda k, i, j: k * n * m + i * m + j; F = [[I(k, i, j), I(k, i, j + 1), I(k, i + 1, j + 1), I(k, i + 1, j)][::1 if k else -1] for k in (0, 1) for i in range(n - 1) for j in range(m - 1)]
+    for i in range(n - 1):
+        for j in (0, m - 1):
+            F.append([I(0, i, j), I(0, i + 1, j), I(1, i + 1, j), I(1, i, j)][::1 if j else -1])
+    for i in (0, n - 1):
+        for j in range(m - 1):
+            F.append([I(0, i, j), I(0, i, j + 1), I(1, i, j + 1), I(1, i, j)][::-1 if i else 1])
+    b.add(name, outward((V, F)), None, bone, tint=K, fuse=False, surface=surface)
 
 
-def blade_outline(a0, b0, ang, length, width):
-    """A long pointed blade in the wing's plane from (a0, b0), turned ang degrees from the span toward the chord."""
-    t = math.radians(ang)
-    d = np.array([math.cos(t), math.sin(t)]); s = np.array([-d[1], d[0]])
-    r = np.array([a0, b0])
-    pts = [r - s * width * 0.5, r + d * length * 0.5 - s * width * 0.55, r + d * length * 0.82 - s * width * 0.3,
-           r + d * length, r + d * length * 0.8 + s * width * 0.32, r + d * length * 0.5 + s * width * 0.55,
-           r + s * width * 0.5]
-    return [tuple(p) for p in pts]
+def hd(X, Y, d=0.0):
+    """A place on the head, drawn 1.2 times its size about the neck's upper end."""
+    return B.at(128 + (X - 128) * 1.2, 190 + (Y - 190) * 1.2, 0.05 + d)
 
 
-def wing(k):
-    ex, ez = wing_axes()
-    n = np.cross(ex, ez)
-    # the red blades, fanned from the span toward the trailing edge, each a hair off its neighbour's plane
-    for j in range(4):
-        off = ROOT + n * (0.004 if j % 2 else -0.004) + n * 0.006
-        k.add(f"blade{j}", slab(blade_outline(0.03 + 0.04 * j, 0.03 + 0.03 * j, 9 + 8 * j, 0.37 - 0.045 * j, 0.06),
-                                off, ex, ez, 0.026), RED if j % 2 == 0 else RED2, "wing{s}", fuse=False, mirror=True,
-              surface="shell")
-        # its grey sheath over the root
-        k.add(f"sheath{j}", slab(blade_outline(0.03 + 0.04 * j, 0.03 + 0.03 * j, 9 + 8 * j, 0.15, 0.068),
-                                 off, ex, ez, 0.034), STEEL2, "wing{s}", fuse=False, mirror=True)
-    # the long grey blade along the leading edge, over the red ones
-    plate = [(0.0, -0.035), (0.2, -0.05), (0.44, -0.03), (0.32, 0.03), (0.1, 0.06), (0.0, 0.05)]
-    k.add("plate", slab(plate, ROOT - n * 0.012, ex, ez, 0.032), STEEL, "wing{s}", fuse=False, mirror=True)
-    k.add("shoulder", ell(ROOT + ex * 0.03, (0.05, 0.06, 0.05)), STEEL, "wing{s}", mirror=True)
+def wings(b):
+    st, rd = [(0, STEELDK), (0.25, STEEL), (1, STEELLT)], [(0, REDDK), (0.3, RED), (1, REDLT)]
+    # the near one (+X): a great steel blade over three red ones, all from one root on the shoulder
+    for i, (m, e, w) in enumerate((((300, 192), (446, 176), 13), ((306, 212), (446, 212), 13), ((300, 230), (424, 246), 12))):
+        blade(b, f"redR{i}", [(196, 254), ((196 + m[0]) / 2, (254 + m[1]) / 2 + 2), m, e], w, rd, "wingR", d=0.105 - 0.008 * i, peak=0.55)
+    blade(b, "steelR", [(182, 246), (232, 178), (308, 132), (434, 110)], 24, st, "wingR", d=0.122, thick=0.016, peak=0.42)
+    # the far one, swept back beside it and lifted higher
+    for i, (m, e, w) in enumerate((((262, 148), (372, 116), 11), ((272, 172), (384, 150), 11), ((268, 198), (368, 186), 10.5))):
+        blade(b, f"redL{i}", [(180, 246), ((180 + m[0]) / 2, (246 + m[1]) / 2 + 2), m, e], w, rd, "wingL", d=-0.135 - 0.008 * i, peak=0.55)
+    blade(b, "steelL", [(178, 244), (206, 158), (262, 98), (366, 62)], 21, st, "wingL", d=-0.125, thick=0.015, peak=0.42)
 
 
 def skarmory(src, out):
-    k = Kit(src, coat="metal")
-
-    # An egg of a body, leaning into its flight, its breast full
-    k.add("body", ell((0, 0.03, 0.405), (0.115, 0.16, 0.14), rot=(-14, 0, 0)), STEEL, "body")
-    k.add("breast", ell((0, -0.06, 0.45), (0.098, 0.09, 0.11)), STEEL, "body")
-    # plate seams across the breast and belly
-    for z0 in (0.35, 0.44):
-        k.paint(lambda P, z0=z0: inside(np.abs(P[:, 2] - z0 - 0.25 * (P[:, 1] + 0.05)) - 0.004, 0.002)
-                * (P[:, 1] < 0.0), STEEL2, on=["body", "breast"])
-
-    # The neck: thick, dark, in segments, rising forward to the head
-    NECK = [(0, -0.07, 0.5), (0, -0.115, 0.58), (0, -0.145, 0.66), H + (0, 0.03, -0.035)]
-    k.add("neck", tube(NECK, [0.062, 0.052, 0.047, 0.046]), DARK, "head")
-    for t, r in ((0.2, 0.061), (0.45, 0.055), (0.7, 0.051)):
-        a = np.array(NECK[0]) * (1 - t) + np.array(NECK[3]) * t
-        d = np.array(NECK[3]) - np.array(NECK[0])
-        k.add(f"segment{t}", ring_band(a, d, r, 0.03, thick=0.008), STEEL2, "head", fuse=False)
-
-    # The helmet of a head, a long open beak, a crest swept back and a point behind
-    k.add("head", ell(H, HR), STEEL, "head")
-    k.add("cheek", ell(H + (0, -0.04, -0.015), (0.055, 0.06, 0.045)), STEEL, "head")
-    B = H + np.array([0, -0.07, 0.012])
-    k.add("beak", hull([B + (0.035, 0.0, 0.02), B + (-0.035, 0.0, 0.02), B + (0.03, 0.01, -0.025), B + (-0.03, 0.01, -0.025),
-                        B + (0.012, -0.12, -0.01), B + (-0.012, -0.12, -0.01), B + (0, -0.2, -0.045)]),
-          STEEL, "head", fuse=False)
-    k.add("jaw", hull([B + (0.03, 0.01, -0.04), B + (-0.03, 0.01, -0.04), B + (0.02, 0.0, -0.065), B + (-0.02, 0.0, -0.065),
-                       B + (0, -0.12, -0.075), B + (0.005, -0.1, -0.06), B + (-0.005, -0.1, -0.06)]),
-          STEEL2, "head", fuse=False)
-    k.add("mouth", hull([B + (0.022, 0.0, -0.025), B + (-0.022, 0.0, -0.025), B + (0.02, 0.0, -0.045),
-                         B + (-0.02, 0.0, -0.045), B + (0, -0.13, -0.045), B + (0.008, -0.1, -0.03),
-                         B + (-0.008, -0.1, -0.03)]), MOUTH, "head", fuse=False)
-    k.add("crest", sp.spike(H + (0, 0.0, 0.04), H + (0, 0.17, 0.12), 0.06, 0.02, up=(0, 0, 1)), STEEL, "head",
-          fuse=False)
-    k.add("crest2", sp.spike(H + (0, 0.04, 0.0), H + (0, 0.15, -0.02), 0.04, 0.018, up=(0, 0, 1)), STEEL2, "head",
-          fuse=False)
-    k.add("ridge", sp.spike(H + (0, -0.09, 0.03), H + (0, 0.04, 0.07), 0.04, 0.016, up=(0, 0, 1)), STEEL, "head",
-          fuse=False)
-
-    wing(k)
-
-    # The tail: dark, running back level and out to +X, a blade at its end
-    k.add("tail", tube([(0, 0.13, 0.39), (0.04, 0.25, 0.385), (0.1, 0.33, 0.38), (0.16, 0.39, 0.38)],
-                       [0.042, 0.034, 0.028, 0.022]), DARK, "tail", fuse=False)
-    k.add("tailfin", sp.spike((0.14, 0.37, 0.38), (0.22, 0.46, 0.39), 0.06, 0.02, up=(0, 0, 1)), DARK, "tail",
-          fuse=False)
-    k.add("rump", ell((0, 0.14, 0.39), (0.05, 0.05, 0.045)), STEEL, "tail")
-
-    # Thighs of steel, short thick dark legs hanging tucked, three claws and one behind
-    k.add("thigh", ell((0.06, 0.025, 0.29), (0.05, 0.055, 0.05)), STEEL, "leg{s}", mirror=True)
-    for side in ((1, "R"), (-1, "L")):
-        sp.foot(k, side, (0.062, 0.02, 0.27), (0.066, 0.0, 0.215), 0.05, DARK, DARK2, r=0.022)
-
-    look = sp.bird_eye(srgb(YELLOW), srgb(PUPIL))
-    de = unit(0.62, -0.72, 0.22)
-    E = H + de / np.linalg.norm(de / HR)
-
-    def eyes(state):
-        sp.lay_eyes(k, state, E, de, (0.03, 0.026), look, lambda u: 0.3 + 0.35 * u, lambda u: -0.05 + 0.6 * u,
-                    srgb(STEEL), srgb(INK))
-
-    k.build(voxel=0.0065)
-    k.eye_states(eyes)
+    k = Kit(src, coat="metal"); b = g.Bird(k)
+    b.add("trunk", tube([B.at(158, 236), B.at(184, 262), B.at(220, 290), B.at(262, 306)], [34 * Q, 47 * Q, 52 * Q, 26 * Q], seg=34, per=8), STEEL, "body"); b.add("breast", ell(B.at(176, 262, 0.015), (0.1, 0.1, 0.112)), STEEL, "body")
+    for t, c, r in (("R", (236, 316, 0.06), 0.085), ("L", (190, 312, -0.03), 0.075)):
+        b.add("thigh" + t, ell(B.at(*c), (r, r, r * 0.86)), STEEL, "leg" + t)
+    # the neck: dark rings, each a little wider than the one over it
+    N = [(158, 238, 0.0), (143, 218, 0.018), (131, 200, 0.034), (124, 184, 0.045)]; b.add("neck", tube([B.at(*p) for p in N], [30 * Q, 22 * Q, 17 * Q, 16 * Q], seg=26, per=8), DARK, "body")
+    S = np.array(spline([tuple(B.at(*p)) for p in N], per=10))
+    for i, f in enumerate((0.2, 0.42, 0.64, 0.86)):
+        j = int(f * (len(S) - 1)); d = unit(*(S[j + 1] - S[j - 1])); r = np.interp(f, [0, 0.33, 0.66, 1], [30, 22, 17, 16]) * Q; b.add(f"ring{i}", U.sibling("arceus").torus(S[j], d, r * 1.0, 0.0068, seg=44, rseg=8), DARKDK if i % 2 else DARKLT, "body", fuse=False, surface="metal")
+    # feet: a dark shank, three toes forward and one back, pale claws
+    for t, L, dp in (("R", [(240, 338), (246, 356), (242, 374)], 0.065), ("L", [(190, 336), (186, 350), (180, 364)], -0.01)):
+        P = [B.at(x, y, dp) for x, y in L]; b.add("shank" + t, tube(P, [0.042, 0.021, 0.0185], seg=16), DARK, "leg" + t); e = P[-1]
+        for i, (u, v) in enumerate(((-1, -0.25), (-0.72, 0.7), (-0.2, 1.0), (0.9, 0.15))):
+            q = unit(*(B.E * u + B.N * v)); V, F = outward(tube([e, e + q * 0.04 + np.array([0, 0, -0.004]), e + q * 0.07 + np.array([0, 0, -0.014]), e + q * 0.092 + np.array([0, 0, -0.036])], [0.0165, 0.015, 0.012, 0.0015], seg=12, per=6)); h = (V - e) @ q / 0.092; b.add(f"toe{t}{i}", (V, F), None, "leg" + t, tint=np.where((h > 0.68)[:, None], srgb("#E6EBF2")[None], srgb(DARK)[None]), fuse=False, surface="metal")
+    wings(b)
+    # the tail: a dark blade with a hook
+    b.add("tailroot", tube([B.at(256, 304, -0.02), B.at(286, 290, -0.04)], [0.05, 0.034], seg=18), STEEL, "tail")
+    O = [(-0.035, -0.04), (0.02, -0.035), (0.045, -0.055), (0.07, -0.05), (0.05, -0.022), (0.058, 0.01), (0.09, 0.05), (0.135, 0.13), (0.085, 0.105), (0.03, 0.062), (-0.02, 0.03)]; b.add("tail", slab(O, B.at(296, 292, -0.045), B.E, (0, 0, 1), 0.026), DARK, "tail", fuse=False, surface="metal")
+    # the head: a helmet that runs into the upper beak, the lower beak open, a horn and the fan behind
+    b.add("skull", tube([hd(134, 166), hd(108, 146), hd(80, 148), hd(52, 168), hd(37, 187)], [0.062, 0.066, 0.05, 0.028, 0.003], seg=30, per=8), STEEL, "head"); b.add("jaw", tube([hd(118, 184), hd(106, 202), hd(92, 216), hd(75, 229)], [0.04, 0.032, 0.023, 0.003], seg=20, per=7), STEEL, "head")
+    b.add("cheek", ell(hd(118, 172), (0.05, 0.05, 0.05)), STEEL, "head"); M = [(-0.036, 0.006), (0.0, 0.036), (0.02, 0.04), (0.05, 0.0), (0.014, -0.06), (-0.016, -0.09), (-0.022, -0.05)]; b.add("maw", slab(M, hd(92, 184), B.E, (0, 0, 1), 0.04), MOUTH, "head", fuse=False)
+    b.add("tongue", outward(U.B.flat(tube([hd(106, 188), hd(96, 196), hd(84, 206)], [0.013, 0.0125, 0.003], seg=12), 0.05, 1.9)), TONGUE, "head", fuse=False)
+    for i, (x, y) in enumerate(((97, 201), (88, 210), (79, 219))):
+        for s in (1, -1):
+            p = hd(x, y, 0.0225 * s); b.add(f"tooth{i}{s}", outward(tube([p - (0, 0, 0.012), p + (0, 0, 0.004), p + (0, 0, 0.022)], [0.009, 0.007, 0.001], seg=8)), "#F0F3F7", "head", fuse=False, surface="metal")
+    blade(b, "horn", [tuple(q) for q in ((112, 148, 0.06), (112, 116, 0.06), (120, 82, 0.06))], 13, [(0, STEEL), (1, STEELLT)], "head", thick=0.026, peak=0.25)
+    for i, (m, e, w) in enumerate((((146, 104), (138, 64), 12), ((166, 116), (170, 78), 11), ((178, 138), (192, 108), 9.5))):
+        blade(b, f"fan{i}", [(136, 172, 0.03), m, e], w, [(0, STEELDK), (0.35, STEEL), (1, STEELLT)], "head", d=0.0 - 0.011 * i, thick=0.012, peak=0.5)
+    b.paint(lambda P: 0.55 * smoothstep(0.3, 0.12, P[:, 2]) + 0.35 * smoothstep(0.02, -0.12, P @ B.N), STEELDK, on=["trunk", "breast", "thigh"]); b.paint(lambda P: 0.6 * np.exp(-((B.back(P)[0] - np.array([190, 246])) ** 2).sum(1) / 900) * (P @ B.N > 0), STEELLT, on=["trunk", "breast"])
+    # the seams of the plates: round each thigh, down the breast
+    for c, r in (((236, 314), (46, 30)), ):
+        def seam(P, c=c, r=r):
+            x, d = B.back(P); return inside(np.abs(np.hypot((x[:, 0] - c[0]) / r[0], (x[:, 1] - c[1]) / r[1]) - 1) - 0.022, 0.035) * (d > 0) * (x[:, 1] < c[1] + 12)
+        b.paint(seam, DARKLT, on=["trunk", "thigh", "breast"])
+    b.build(voxel=0.0072, smooth=9, band=0.005, wband=0.035)
+    V, F, _ = k.surfaces[k.name]; tree = BVHTree.FromPolygons(V.tolist(), F); EYE = [(-1.0, -0.55), (-0.3, 0.05), (0.45, 0.6), (1.0, 0.8), (0.9, -0.1), (0.4, -0.7), (-0.4, -0.85)]
+    def look(u, v):
+        c = np.tile(srgb("#F2CB2E"), (len(u), 1)); c[np.hypot((u + 0.02) / 0.3, (v + 0.15) / 0.44) < 1] = srgb(INK); return c
+    E = []
+    for s in (1, -1):
+        n = unit(*(B.N * s - B.E * 0.34 + np.array([0, 0, 0.05]))); E.append((np.array(tree.ray_cast(Vector(hd(91, 158) + n * 0.3), Vector(-n))[0]), n))
+    D.eyes5(b, k.name, E, (0.029, 0.021), EYE, look, STEEL, INK, rim=INK, rimwide=1.2, cut=(0.12, 0.5), shut=1.0, lw=0.22)
     k.export(out)
 
 

@@ -1,168 +1,123 @@
-# Lugia sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Lugia (No. 249) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/lugia.py -- <the export's Lugia.glb> <out.glb>
-# From the references: a great white dragon-bird hovering upright, a heavy pear of a body with a big pale blue belly, a
-# long thick neck carrying a smooth pointed head forward, the eyes in dark blue plates that sweep back past the head
-# into points, the mouth open (red inside); great wings like arms raised in a V and swept back, each ending in a hand of
-# five broad rounded finger feathers; a row of dark blue plates down the back, a long tapering tail with two dark blue
-# fins at its end, and short heavy legs, thighs fused into the body, three blunt toes a foot.
-# The export's joints: body (0, 0, 0.381), head (0, -0.04, 0.521), wings (+-0.09, 0, 0.481), tail (0, 0.08, 0.241),
-# legs (+-0.06, -0.03, 0.261).
+# From its two pictures: in flight. A white body heavy at the hips with a blue shield of a belly, a long neck thrust forward
+# to a beaked head with its mouth open and a blue blade over each eye, wings that are two great hands (one swept low before
+# it, one raised behind), a row of dark blue plates down the back, short thick legs that trail and a long tail with two spikes.
+# It is laid out in the picture's own pixels: Board turns a place on the 3D picture and a depth into the model, on the plane
+# the game's front camera sees.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, unit, eye_look, sibling, args
+from sculptkit import Kit, ell, tube, slab, inside, smoothstep, unit, spline, outward, args, sibling
 
-a = sibling("articuno_first")          # the wing's axes and the round-ended feather outline
-sp = a.sp                        # the solid kite of a spike
-
-WHITE, SHADE, BELLY, NAVY = "#F2F3FA", "#DDE2F0", "#6A9CE0", "#24398E"
-MOUTH, THROAT, EYEW, PUPIL = "#E46E72", "#9A2C3C", "#FBFBFF", "#121428"
-
-H = np.array([0.0, -0.18, 0.79])           # the head's centre, carried forward and up on the long neck
-HR = np.array([0.08, 0.102, 0.082])
+C = sibling("clefairy"); D = sibling("rhydon"); g = D.g
+WHITE, SHADE, BLUE, BLUEDK, NAVY, NAVYLT = "#E6EAF1", "#B9C2D3", "#4796DC", "#3277BE", "#1F2C8C", "#3446AE"
+MOUTH, TONGUE, INK = "#B8434F", "#E98A92", "#151A33"
 
 
-def taper_back(V):
-    """An ellipsoid drawn to a point toward +y (the back of the head)."""
-    V = V.copy()
-    t = np.clip(V[:, 1], 0, 1)
-    V[:, 0] *= 1 - 0.75 * t ** 1.4
-    V[:, 2] *= 1 - 0.7 * t ** 1.4
-    return V
+class Board:
+    """The picture's plane as the front camera sees it: at(X, Y, d) in pixels and a depth toward the viewer in metres."""
+    E, N = np.array([0.853, 0.522, 0]), np.array([0.522, -0.853, 0])
+
+    def __init__(s, X0, ground, q, z0=0.0):
+        s.X0, s.ground, s.q, s.z0 = X0, ground, q, z0
+
+    def at(s, X, Y, d=0.0):
+        return (X - s.X0) * s.q * s.E + d * s.N + np.array([0, 0, (s.ground - Y) * s.q + s.z0])
+
+    def line(s, L):
+        return [s.at(*p) for p in L]
+
+    def back(s, P):
+        """The pixels and the depth of points of the model."""
+        return np.stack([P @ s.E / s.q + s.X0, s.ground - (P[:, 2] - s.z0) / s.q], 1), P @ s.N
+
+    def flat(s, shape, c, k):
+        """A shape pressed to the share k of its depth about the depth c."""
+        V, F = shape; d = V @ s.N; return V + np.outer((c + (d - c) * k) - d, s.N), F
 
 
-def snout_taper(V):
-    """Narrowing toward -y (the snout's tip)."""
-    V = V.copy()
-    t = np.clip(-V[:, 1], 0, 1)
-    V[:, 0] *= 1 - 0.45 * t
-    V[:, 2] *= 1 - 0.3 * t
-    return V
+def apart(Q, poly):
+    """The signed distance of the points Q from a closed outline, below nought inside."""
+    O = np.array(poly, float); A, B = O, np.roll(O, -1, 0); e = B - A; w = Q[:, None] - A[None]; t = np.clip((w * e).sum(2) / (e * e).sum(1), 0, 1); d = np.sqrt(((w - t[..., None] * e) ** 2).sum(2).min(1))
+    y, x = Q[:, None, 1], Q[:, None, 0]; c = ((A[:, 1] > y) != (B[:, 1] > y)) & (x < e[:, 0] * (y - A[:, 1]) / np.where(e[:, 1] == 0, 1e-9, e[:, 1]) + A[:, 0]); return np.where(c.sum(1) % 2 == 1, -d, d)
 
 
-# --- the wings: a thick arm and a hand of five broad finger feathers -----------------------------------------------------
-ELEV, SWEEP = 40, 26
-ROOT = np.array([0.11, 0.02, 0.53])
-ARM = 0.25
-FINGERS = [(-6, 0.17, 0.064), (18, 0.185, 0.066), (42, 0.18, 0.064), (66, 0.165, 0.06), (90, 0.14, 0.056)]
+B = Board(249, 418, 0.00215, 0.02); Q = B.q
 
 
-def wings(k):
-    ex, ez = a.wing_axes(ELEV, SWEEP, (0.25, 0.55, -0.8))
-    n = np.cross(ex, ez)
-    wrist = ROOT + ex * ARM
-    # the arm: thick, fused into the shoulder
-    k.add("arm", tube([ROOT - ex * 0.03, ROOT + ex * ARM * 0.5, wrist], [0.07, 0.058, 0.05]), WHITE, "wing{s}",
-          mirror=True)
-    k.add("shoulder", ell(ROOT + ex * 0.01, (0.07, 0.075, 0.075)), WHITE, "wing{s}", mirror=True)
-    # the palm, a thick rounded plate about the wrist
-    palm = [(0.11 * math.cos(t), 0.075 * math.sin(t) + 0.03) for t in np.linspace(0, 2 * math.pi, 18, endpoint=False)]
-    k.add("palm", slab(palm, wrist - ex * 0.02, ex, ez, 0.042), WHITE, "wing{s}", fuse=False, mirror=True)
-    # five broad round-ended fingers fanned from along the span (up and out) round to the trailing edge
-    for j, (ang, L, w) in enumerate(FINGERS):
-        off = wrist + n * (0.005 if j % 2 else -0.005)
-        k.add(f"finger{j}", slab(a.feather_outline(0.02, 0.02, 90 - ang, L, w, seg=11), off, ex, ez, 0.034),
-              WHITE if j % 2 else SHADE, "wing{s}", fuse=False, mirror=True)
-    # a fold of skin along the arm's trailing edge, thick
-    fold = [(-0.02, 0.0), (ARM * 0.55, 0.0), (ARM, 0.03), (ARM * 0.7, 0.09), (0.05, 0.1)]
-    k.add("fold", slab(fold, ROOT, ex, ez, 0.034), WHITE, "wing{s}", fuse=False, mirror=True)
+def hd(X, Y, d=0.0):
+    """A place on the head, which is drawn 1.4 times its size about the neck's end."""
+    return B.at(150 + (X - 150) * 1.4, 178 + (Y - 178) * 1.4, 0.05 + d)
+
+
+def add_body(k):
+    A = lambda n, s, bone="body", c=WHITE, **kw: k.add(n, s, c, bone, **kw)
+    A("trunk", tube(B.line([(240, 226), (262, 262), (286, 303), (320, 342)]), [36 * Q, 58 * Q, 66 * Q, 44 * Q], seg=34, per=8)); A("breast", ell(B.at(250, 246, 0.02), (0.1, 0.1, 0.1)))
+    A("neck", tube(B.line([(256, 240, 0.0), (216, 206, 0.02), (182, 190, 0.035), (152, 178, 0.05)]), [50 * Q, 30 * Q, 23 * Q, 22 * Q], seg=26, per=8))
+    A("tail", tube(B.line([(318, 336, -0.03), (362, 362, -0.06), (412, 377, -0.08), (442, 372, -0.09), (460, 356, -0.09)]), [36 * Q, 23 * Q, 14 * Q, 8 * Q, 1.5 * Q], seg=22, per=8), "tail")
+    # legs that trail: a round thigh, a short shank and a foot of three toes; the near one is the figure's left (+X)
+    for t, th, L, d in (("R", (330, 306, 0.075), [(338, 335, 0.075), (358, 362, 0.075), (372, 380, 0.08)], (0.62, -0.78)), ("L", (243, 330, 0.03), [(256, 345, 0.04), (276, 370, 0.05), (286, 388, 0.055)], (0.3, -0.95))):
+        A("thigh" + t, ell(B.at(*th), (0.083 if t == "R" else 0.07, 0.085 if t == "R" else 0.07, 0.115 if t == "R" else 0.085), rot=(0, 18, 0)), "leg" + t); A("shank" + t, tube(B.line(L), [0.056, 0.036, 0.034], seg=20), "leg" + t)
+        e = B.at(*L[-1]); f = unit(*(B.E * d[0] + np.array([0, 0, d[1]])))
+        for i, a in enumerate((-1, 0, 1)):
+            w = unit(*np.cross(f, B.N)); A(f"toe{t}{i}", tube([e + w * 0.016 * a, e + f * 0.036 + w * 0.032 * a, e + f * 0.074 + w * 0.042 * a], [0.022, 0.0185, 0.0125], seg=14), "leg" + t)
+
+
+def add_wings(k):
+    """Two hands: a thick arm, a broad palm pressed flat and blunt fingers."""
+    A = lambda n, s, bone, c: k.add(n, B.flat(s, c, 0.62), WHITE, bone); near = lambda X: 150 - (150 - X) * 0.84
+    # the one swept low before it
+    c = 0.1; A("armL", tube(B.line([(238, 246, 0.02), (196, 256, 0.06), (150, 272, 0.09), (108, 286, c)]), [38 * Q, 22 * Q, 21 * Q, 30 * Q], seg=24, per=8), "wingL", c * 0.6)
+    A("palmL", ell(B.at(near(76), 292, c), (43 * Q, 43 * Q, 40 * Q), sub=5), "wingL", c)
+    for i, (b, e, r) in enumerate((((96, 262), (80, 236), 16), ((62, 270), (22, 255), 16), ((54, 293), (16, 293), 16.5), ((60, 314), (28, 332), 16), ((92, 322), (86, 344), 15.5))):
+        b, e = (near(b[0]), b[1]), (near(e[0]), e[1])
+        A(f"fingerL{i}", tube(B.line([(*b, c), ((b[0] + e[0]) / 2, (b[1] + e[1]) / 2, c), (*e, c)]), [r * 1.1 * Q, r * Q, r * 0.92 * Q], seg=18, per=6), "wingL", c)
+    # the one raised behind it
+    c = -0.09; A("armR", tube(B.line([(262, 232, -0.02), (300, 194, -0.05), (342, 172, -0.08), (384, 168, c)]), [40 * Q, 27 * Q, 25 * Q, 36 * Q], seg=24, per=8), "wingR", c * 0.6)
+    A("palmR", ell(B.at(402, 158, c), (39 * Q, 39 * Q, 68 * Q), sub=5), "wingR", c)
+    for i, (L, r) in enumerate((([(420, 112), (412, 82), (386, 66)], 17), ([(396, 112), (376, 98), (350, 94)], 16.5), ([(386, 140), (364, 136), (340, 136)], 16.5), ([(388, 192), (372, 194), (358, 190)], 16))):
+        A(f"fingerR{i}", tube(B.line([(*p, c + 0.02 * (i > 0)) for p in L]), [r * 1.15 * Q, r * Q, r * 0.9 * Q], seg=18, per=6), "wingR", c)
+
+
+def add_plates(k):
+    """The dark plates down the back and the two spikes of the tail, blunt blades that both cameras see broad."""
+    for i, (a, e, w) in enumerate((((282, 214), (293, 172), 11), ((306, 240), (352, 230), 10), ((316, 266), (366, 268), 10.5), ((322, 292), (372, 302), 10.5), ((330, 318), (372, 334), 9.5))):
+        V, F = tube(B.line([(*a, -0.07), ((a[0] + e[0]) / 2, (a[1] + e[1]) / 2, -0.085), (*e, -0.1)]), [w * 0.8 * Q, w * 1.05 * Q, w * 0.95 * Q], seg=18, per=6); k.add(f"plate{i}", outward(B.flat((V, F), -0.085, 0.55)), NAVY, "body", fuse=False, surface="shell")
+    for i, (a, m, e) in enumerate((((410, 370), (402, 358), (384, 354)), ((444, 368), (446, 348), (456, 330)))):
+        k.add(f"spike{i}", outward(B.flat(tube(B.line([(*p, -0.09) for p in (a, m, e)]), [9 * Q, 6 * Q, 0.6 * Q], seg=14, per=6), -0.09, 0.7)), NAVY, "tail", fuse=False, surface="shell")
+
+
+def add_head(k):
+    A = lambda n, s, c=WHITE, **kw: k.add(n, s, c, "head", **kw)
+    A("skull", tube([hd(158, 176), hd(136, 164), hd(114, 166), hd(99, 178)], [0.05, 0.049, 0.031, 0.004], seg=26, per=8)); A("jaw", tube([hd(152, 182), hd(147, 194), hd(140, 203), hd(131, 208)], [0.038, 0.028, 0.02, 0.004], seg=20, per=6))
+    A("nape", tube([hd(140, 158), hd(160, 144), hd(184, 137)], [0.036, 0.022, 0.0015], seg=18, per=6))
+    O = [(-0.066, 0.026), (0.03, 0.024), (0.036, -0.018), (-0.002, -0.068), (-0.026, -0.036), (-0.044, -0.002)]; k.add("maw", slab(O, hd(137, 181), B.E, (0, 0, 1), 0.042), MOUTH, "head", fuse=False)
+    k.add("tongue", outward(B.flat(tube([hd(147, 187), hd(140, 189), hd(133, 186), hd(128, 182)], [0.009, 0.0125, 0.011, 0.004], seg=16, per=6), 0.05, 2.3)), TONGUE, "head", fuse=False)
+    for s in (1, -1):                                                                  # a blue blade over each eye, swept up and back
+        V, F = tube([hd(110, 168, 0.026 * s), hd(124, 154, 0.041 * s), hd(142, 138, 0.04 * s), hd(163, 119, 0.034 * s)], [0.004, 0.0205, 0.0175, 0.001], seg=16, per=8); k.add(f"blade{s}", outward(B.flat((V, F), 0.05 + 0.036 * s, 0.6)), NAVY, "head", fuse=False, surface="shell")
+
+
+BELLY = [(216, 248), (240, 243), (264, 250), (288, 264), (297, 294), (306, 324), (326, 348), (302, 362), (264, 353), (232, 332), (214, 294)]
+BELLY = [tuple(p[:2]) for p in spline([(*p, 0) for p in BELLY[1:]], per=5, closed=True)]
 
 
 def lugia(src, out):
-    k = Kit(src, coat="fur")
-
-    # The body: a heavy pear, widest low, leaning back a little; the chest narrower where the neck rises
-    k.add("body", ell((0, 0.02, 0.38), (0.155, 0.16, 0.19), rot=(-8, 0, 0)), WHITE, "body")
-    k.add("chest", ell((0, -0.02, 0.52), (0.115, 0.11, 0.1)), WHITE, "body")
-    # the long thick neck, out forward and up, under the head
-    k.add("neck", tube([(0, -0.02, 0.55), (0, -0.06, 0.64), (0, -0.1, 0.72), H + (0, 0.04, -0.035)],
-                       [0.088, 0.072, 0.064, 0.06]), WHITE, "head")
-
-    # The head: smooth, a long snout drawn forward, the skull drawn back to a point
-    k.add("skull", ell(H, HR), WHITE, "head")
-    k.add("snout", ell(H + (0, -0.085, -0.018), (0.058, 0.09, 0.052), deform=snout_taper), WHITE, "head")
-    k.add("occiput", ell(H + (0, 0.07, 0.018), (0.05, 0.1, 0.048), deform=taper_back), WHITE, "head")
-
-    # The dark blue plates over the eyes: a mask painted round each eye, and a solid plate on it sweeping back and up
-    # past the head into a point
-    de = unit(0.62, -0.62, 0.32)
-    E = H + de * HR * np.array([1.0, 1.0, 1.0]) + (0, -0.005, 0)
-    def mask(P):
-        q = P - H
-        m = np.zeros(len(P))
-        for s in (1, -1):
-            d = ((q[:, 0] - s * 0.05) / 0.045) ** 2 + ((q[:, 1] + 0.045) / 0.075) ** 2 + ((q[:, 2] - 0.025) / 0.038) ** 2
-            m = np.maximum(m, inside(d - 1, 0.05) * (s * q[:, 0] > 0.018))
-        return m * (q[:, 2] > -0.01)
-    k.paint(mask, NAVY)
-    for s, nm in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        pts = [H + np.array(p) * m for p in ((0.055, -0.065, 0.045), (0.07, -0.02, 0.05), (0.045, -0.045, 0.072),
-                                             (0.03, 0.0, 0.07), (0.05, 0.03, 0.055), (0.035, 0.175, 0.05),
-                                             (0.06, 0.02, 0.035), (0.035, 0.03, 0.04))]
-        k.add(f"plate{nm}", hull(pts), NAVY, "head", fuse=False, surface="shell")
-
-    # The mouth, open: a red wedge from the snout's tip back along each side, a dark throat at its corner
-    W, M, T = srgb(WHITE), srgb(MOUTH), srgb(THROAT)
-    def mouth(u, v):
-        c = np.tile(W, (len(u), 1))
-        t = (u + 1) / 2                      # 0 at the tip (front), 1 at the corner
-        half = 0.2 + 0.6 * t
-        ok = (np.abs(v + 0.1) < half) & (u > -0.92) & (u < 0.85)
-        c[ok] = M
-        c[ok & (u > 0.35) & (np.abs(v + 0.1) < half * 0.55)] = T
-        return c
-    MC = H + (0.046, -0.105, -0.043)
-    k.decal(MC, unit(1, -0.25, -0.35), (0.062, 0.032), mouth, up=unit(0, 0, 1), eps=0.004, rings=12, segs=56,
-            mirror=True)
-    k.decal(H + (0, -0.172, -0.045), unit(0, -1, -0.15), (0.03, 0.016), MOUTH, eps=0.004, rings=8, segs=40)
-
-    # The belly: a great pale blue oval from the chest to between the legs
-    k.decal((0, -0.13, 0.36), unit(0, -1, 0.05), (0.125, 0.165), BELLY, eps=0.003, rings=26, segs=80)
-
-    # The plates down the back: dark blue, solid, laid back
-    for j, (y, z, L, w) in enumerate([(0.09, 0.56, 0.1, 0.07), (0.13, 0.49, 0.12, 0.08), (0.155, 0.42, 0.12, 0.08),
-                                      (0.165, 0.35, 0.11, 0.075), (0.155, 0.28, 0.1, 0.07)]):
-        base = np.array([0, y, z])
-        d = unit(0, 0.85, 0.55 - 0.1 * j)
-        k.add(f"back{j}", sp.spike(base, base + d * L, w, 0.022, up=(1, 0, 0)), NAVY, "body" if j < 3 else "tail",
-              fuse=False, surface="shell")
-
-    wings(k)
-
-    # The tail: long and tapering, out back from the rump and a little down, two dark fins at its end
-    TAIL = [(0, 0.1, 0.27), (0, 0.26, 0.2), (0, 0.42, 0.17), (0, 0.56, 0.2)]
-    k.add("tail", tube(TAIL, [0.1, 0.07, 0.045, 0.022]), WHITE, "tail")
-    for j, (y, z, L, w) in enumerate([(0.36, 0.2, 0.065, 0.045), (0.45, 0.19, 0.06, 0.04)]):
-        base = np.array([0, y, z])
-        k.add(f"tailspine{j}", sp.spike(base, base + unit(0, 0.6, 0.8) * L, w, 0.02, up=(1, 0, 0)), NAVY, "tail",
-              fuse=False, surface="shell")
-    for s, nm in ((1, "R"), (-1, "L")):
-        base = np.array([0.0, 0.53, 0.2])
-        k.add(f"fin{nm}", sp.spike(base, base + unit(0.5 * s, 0.6, 0.62) * 0.14, 0.045, 0.02, up=(0, 1, 0)), NAVY,
-              "tail", fuse=False, surface="shell")
-
-    # The legs: heavy thighs fused into the lower body, short shins, broad feet with three blunt toes
-    k.add("thigh", ell((0.09, -0.02, 0.22), (0.08, 0.09, 0.1), rot=(-12, 0, 0)), WHITE, "leg{s}", mirror=True)
-    k.add("shin", tube([(0.1, -0.04, 0.15), (0.105, -0.05, 0.06)], [0.058, 0.048]), WHITE, "leg{s}", mirror=True)
-    k.add("foot", ell((0.105, -0.08, 0.03), (0.055, 0.07, 0.032)), WHITE, "leg{s}", mirror=True)
-    for j, dx in enumerate((-0.03, 0.0, 0.03)):
-        k.add(f"toe{j}", ell((0.105 + dx * 1.1, -0.14, 0.024), (0.02, 0.032, 0.022)), SHADE if j == 1 else WHITE,
-              "leg{s}", mirror=True)
-
-    # The eyes: small and dark in the blue plates, a glint up and out
-    EW, EP, NV = srgb(EYEW), srgb(PUPIL), srgb(NAVY)
-    def eye(u, v):
-        c = np.tile(EP, (len(u), 1))
-        c[(u > 0.35) & (u * 0.6 + np.abs(v) < 0.85)] = EW
-        c[((u - 0.05) / 0.22) ** 2 + ((v - 0.3) / 0.22) ** 2 < 1] = EW
-        return c
-    def eyes(state):
-        k.decal(E, de, (0.025, 0.018), eye_look(state, eye, NV, srgb("#C8D4F2"), line=0.18), eps=0.005, rings=20,
-                segs=56, mirror=True)
-
-    k.build(voxel=0.0072, smooth=4)
-    k.eye_states(eyes)
+    k = Kit(src, coat="skin"); add_body(k); add_wings(k); add_plates(k); add_head(k)
+    k.paint(lambda P: 0.5 * smoothstep(0.02, -0.12, P @ B.N), SHADE); k.paint(lambda P: 0.45 * smoothstep(0.3, 0.12, P[:, 2]), SHADE, on=["trunk", "thigh", "shank", "toe", "tail"])
+    def belly(P):
+        X, d = B.back(P); return inside(apart(X, BELLY) * Q, 0.003) * (d > 0)
+    k.paint(belly, BLUE, on=["trunk", "breast"]); k.paint(lambda P: 0.55 * belly(P) * smoothstep(0.26, 0.14, P[:, 2]), BLUEDK, on=["trunk", "breast"])
+    ob = k.build(voxel=0.0075, smooth=7, band=0.004, wband=0.035)
+    for t in "LR":
+        C.share(ob, "wing" + t, "body", 0.4)
+    E = [(hd(125, 158, 0.12 * s), B.N * s + B.E * -0.35 + np.array([0, 0, 0.1])) for s in (1, -1)]
+    from mathutils.bvhtree import BVHTree
+    from mathutils import Vector
+    V, F, _ = k.surfaces[k.name]; tree = BVHTree.FromPolygons(V.tolist(), F); P = [(np.array(tree.ray_cast(Vector(p), Vector(unit(*-n)))[0]), n) for p, n in E]
+    def look(u, v):
+        c = np.tile(D.srgb("#F3F4F8"), (len(u), 1)); c[np.hypot((u + 0.25) / 0.36, (v + 0.1) / 0.55) < 1] = D.srgb(INK); return c
+    D.eyes5(g.Bird(k), k.name, P, (0.028, 0.0205), D.EYE, look, WHITE, INK, rim=INK, rimwide=1.14, cut=(0.12, 0.5), shut=1.0, lw=0.24)
     k.export(out)
 
 
