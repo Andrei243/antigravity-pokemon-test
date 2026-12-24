@@ -80,6 +80,9 @@ if (mode == "crop") { Compare.Crop(args, startDir); return; }
 if (mode == "diff") { Compare.Diff(args, outDir, startDir); return; }
 if (mode == "ab") { Timings.Ab(args, startDir); return; }
 
+// Plan 49 · LB0: the prototype fight's minute alone, with no window and no game
+if (mode == "liveproto" && args.Contains("minute")) { Harness.LiveMinute(outDir); return; }
+
 // Whatever the game writes (a slot's save, the options, a crash's files) goes into the output folder and nowhere
 // else (plan 12 · Q2). The folder is named outright; a portable.txt in it says the same to anything that asks the
 // machine; and before a game is made the game's own rules are asked where they would keep the saves of a game
@@ -255,6 +258,8 @@ if (mode == "freemove") h.FreeMoveMode();
 // Plan 30's free movement and grown kit (FM4's turntables first)
 if (mode == "freewalk") h.FreeWalkMode();
 if (mode == "openproto") h.OpenPrototypeMode();
+// Plan 49 · LB0: the prototype of battles in real time, nothing of it in the game (not part of all)
+if (mode == "liveproto") h.LiveProtoMode();
 // Plan 32 · OW8: the open world's renderer I, the game's own, on the open test world
 if (mode == "open") h.OpenMode();
 // Plan 46 · CP17: Carpathia's seven ways of building and the castle on its crag, on a lab world of their own (not part of all)
