@@ -1,7 +1,7 @@
 # Slither Wing sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/slitherwing.py -- <the export's Slither Wing.glb> <out.glb>
 # A paradox of Volcarona's line: larvesta.py's white fluff (sibling("larvesta")) and volcarona.py's flame-shaped wing
-# plates (sibling("volcarona")) are borrowed; the body is built anew.
+# plates (sibling("volcarona_first")) are borrowed; the body is built anew.
 #
 # From the references: a great white shaggy body crouched low and long, jagged tufts all over, its belly on the
 # ground; short furry legs with dark navy pointed claws peeping out under the fur. The head is carried low in front:
@@ -19,7 +19,7 @@ import numpy as np
 from sculptkit import Kit, ell, tube, hull, slab, outward, srgb, inside, unit, eye_look, args, sibling
 
 lv = sibling("larvesta")
-vc = sibling("volcarona")
+vc = sibling("volcarona_first")
 
 WHITE, NAVY, HOOD = "#F1F0EC", "#2A3366", "#E2462E"
 RED, ORANGE, AMBER, LIME = "#DD3E28", "#EE7A2A", "#F3C24A", "#CFE668"
