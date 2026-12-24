@@ -1,255 +1,167 @@
-# Electivire sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Electivire (No. 466) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/electivire.py -- <the export's Electivire.glb> <out.glb>
-#
-# Electabuzz grown (its frame and Elekid's: the line's yellow and dark, loose dark rings for the bands, convex
-# patches for the marks, the scowling eye laid one side at a time, white claws): far heavier, a great round dome of a
-# head sunk in a shaggy ruff of yellow fur round the shoulders; a dark band across the brow with a dark dot over it;
-# red eyes under it; a small yellow snout over a wide grin of white teeth; the two feelers with round yellow tips on
-# top of the dome; a barrel of a body with a dark stripe down its middle and jagged dark marks either side; huge
-# arms, tufted at the shoulder, the forearms with two broad dark bands, dark hands with thick fingers; short thick
-# legs banded dark with a tuft at the ankle over dark feet with white claws; two long dark cables out of the back,
-# curling up and out to each side, red at their ends.
+# From its two pictures: a yeti of yellow fur, wider at the arms than it is tall. A domed head set low before the shoulders,
+# a black mask right round it with two orange eyes, a yellow nose let down into it, a grin of square teeth, two balls on
+# stalks; a mane that falls from the mask in broad points over shoulders and breast; a barrel of a body with one black
+# stripe down it and a torn black field at each side; forearms as thick as its thighs, black fingers, the left hand held
+# out open; bowed legs with black rings, shaggy cuffs and white claws; and two black cables that rise from its back.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, sheet, srgb, inside, smoothstep, unit, boxy, eye_look, polygon, args
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, blade, inside, smoothstep, unit, tri, srgb, spline, outward, args, sibling
 
-# --- the line's colours (Elekid's), and Electivire's red ------------------------------------------------------------
-YELLOW, INK, CLAW = "#F6D232", "#33363C", "#F2F2F0"
-WHITE, PUPIL, MOUTH = "#FAFAF6", "#1E1E24", "#3A2228"
-RED, IRIS = "#E8452C", "#E0471E"
-CY, CI, CW, CP, CM = srgb(YELLOW), srgb(INK), srgb(WHITE), srgb(PUPIL), srgb(MOUTH)
+g = sibling("glacirune"); ramp = g.ramp
+eyes5 = sibling("pharaurum").eyes5; poly = sibling("voltcourser").poly; ease = sibling("aurelias").ease
 
-
-def ring_band(c, axis, radius, length, thick=0.006, nu=73):
-    """Elekid's loose ring round a limb (a stripe that keeps its edges), its seam behind."""
-    a = unit(*axis)
-    ref = np.array([0, 0, 1.0]) if abs(a[2]) < 0.9 else np.array([0, 1.0, 0])
-    e1 = np.cross(a, ref); e1 /= np.linalg.norm(e1)
-    e2 = np.cross(a, e1)
-    back = np.array([0, 1.0, 0]) - a * a[1]
-    phase = math.atan2(np.dot(back, e2), np.dot(back, e1)) if np.linalg.norm(back) > 1e-6 else 0.0
-    def at(u, v):
-        th = phase + 2 * math.pi * u
-        r = radius(v)
-        off = (v - 0.5) * length
-        return (np.asarray(c)[None, None, :] + a[None, None, :] * off[..., None]
-                + r[..., None] * (np.cos(th)[..., None] * e1[None, None, :] + np.sin(th)[..., None] * e2[None, None, :]))
-    return sheet(at, nu, 3, thick)
+YELLOW, YELLOWDK, YELLOWLT = "#E0B92C", "#B88F1E", "#EBCB4C"
+BLACK, BLACKLT, WHITE, INK = "#34393D", "#4A5156", "#D9DADB", "#151517"
+ORANGE, RED = "#EE6A22", "#D9482A"
 
 
-def body_ring(z0, width, rx, ry, cy=0.0, lift=0.004, thick=0.006):
-    """Elekid's loose band round a body whose cross-section at height z is an ellipse rx(z), ry(z) about (0, cy)."""
-    def at(u, v):
-        th = 2 * math.pi * u + math.pi / 2
-        z = z0 + (v - 0.5) * width
-        return np.stack([np.cos(th) * (rx(z) + lift), cy + np.sin(th) * (ry(z) + lift), z], -1)
-    return sheet(at, 97, 3, thick)
+def field(O, edge=0.003, front=0.0):
+    """A field of colour as it is seen from straight ahead: its outline in x and height, on what faces forward of front."""
+    m = poly(O, lambda x, z: (x, z), edge)
+    return lambda P: m(np.stack([P[:, 1], P[:, 0], P[:, 2]], 1)) * (P[:, 1] < front)
 
 
-def ell_radius(c, r):
-    def rx(z):
-        return r[0] * np.sqrt(np.clip(1 - ((z - c[2]) / r[2]) ** 2, 0.02, 1))
-    def ry(z):
-        return r[1] * np.sqrt(np.clip(1 - ((z - c[2]) / r[2]) ** 2, 0.02, 1))
-    return rx, ry
+def ring(p, d, half, jag=0.0, n=7, edge=0.003, reach=0.2):
+    """A band of colour square to a limb: p a place on its line, d the way the limb runs."""
+    p, d = np.array(p, float), unit(*d); a = unit(*np.cross(d, (0.3, 0.2, 1.0))); c = np.cross(d, a)
+    def m(P):
+        q = P - p; t = q @ d; w = half + (jag * tri(np.arctan2(q @ a, q @ c) / (2 * math.pi) * n) if jag else 0)
+        return inside(np.abs(t) - w, edge) * inside(np.linalg.norm(q - np.outer(t, d), axis=1) - reach, 0.01)
+    return m
 
 
-def convex_patch(k, pts, centre, normal, color, up=(0, 0, 1), eps=0.004, segs=96, rings=12):
-    """Elekid's crisp mark of corners on the fused surface: pts in metres in the patch's own plane."""
-    pts = np.array(pts, float)
-    mid = pts.mean(axis=0)
-    rel = pts - mid
-    hx, hy = np.abs(rel[:, 0]).max(), np.abs(rel[:, 1]).max()
-    n = unit(*normal)
-    right = np.cross(np.array(up, float), n); right /= np.linalg.norm(right)
-    upv = np.cross(n, right)
-    c = np.array(centre, float) + right * mid[0] + upv * mid[1]
-    k.decal(c, n, (hx, hy), color, up=up, eps=eps, outline=polygon(rel / np.array([hx, hy])), rings=rings, segs=segs)
+def claw(b, name, bone, p, d, L, r, stops=((0, "#B9BCC0"), (0.4, WHITE), (1, "#E6E7E8")), droop=0.2, mirror=False, seg=10):
+    """A claw: round at its root, bent down to a point."""
+    p, d = np.array(p, float), unit(*d); z = np.array([0, 0, 1.0])
+    V, F = outward(tube([p - d * L * 0.3, p + d * L * 0.25 + z * L * 0.04, p + d * L * 0.65, p + d * L - z * L * droop], [r, r, r * 0.68, 0.0015], seg=seg, per=4)); t = np.clip((V - p) @ d / L, 0, 1)
+    b.add(name, (V, F), None, bone, tint=ramp(t, list(stops)), fuse=False, mirror=mirror, surface="shell")
 
 
-SCOWL = [(-1.0, 0.02), (-0.4, 0.42), (0.3, 0.76), (1.0, 0.98), (0.98, 0.3), (0.72, -0.4), (0.22, -0.72),
-         (-0.38, -0.68), (-0.82, -0.36)]
+HC, HR = np.array([0, -0.155, 0.605]), np.array([0.182, 0.157, 0.136])
 
 
-def scowl_outline(flip=False):
-    return polygon([(-u, v) for u, v in SCOWL] if flip else SCOWL)
+def add_body(b):
+    A = lambda n, s, c=YELLOW, bone="body", **kw: b.add(n, s, c, bone, **kw)
+    A("belly", ell((0, 0.0, 0.33), (0.186, 0.158, 0.145)))
+    A("breast", ell((0, 0.01, 0.45), (0.19, 0.15, 0.14)))
+    A("hump", ell((0, 0.05, 0.52), (0.185, 0.125, 0.105)))
+    for s, tag, y in ((1, "R", 0.01), (-1, "L", -0.03)):
+        P = [(0.105 * s, y, 0.26), (0.158 * s, y - 0.025, 0.2), (0.178 * s, y - 0.018, 0.13), (0.186 * s, y - 0.01, 0.07)]
+        A("leg" + tag, tube(P, [0.088, 0.083, 0.075, 0.074], seg=20), bone="leg" + tag)
+        A("foot" + tag, ell((0.2 * s, y - 0.052, 0.036), (0.083, 0.108, 0.045)), BLACK, "leg" + tag)
+        # the shaggy cuff over the foot
+        for i in range(11):
+            a = 2 * math.pi * i / 11 + 0.2; d = np.array([math.cos(a), math.sin(a), 0]); p = np.array([0.188 * s, y - 0.014, 0.088]) + d * 0.06
+            A(f"cuff{tag}{i}", tube([p, p + d * 0.022 - (0, 0, 0.018), p + d * 0.036 - (0, 0, 0.048)], [0.027, 0.02, 0.003], seg=10), bone="leg" + tag)
+        d = unit(0.02 * s, 0.008, -0.07); b.paint(ring((0.18 * s, y - 0.016, 0.13), d, 0.02, reach=0.11), BLACK, on=["leg" + tag])
+        b.paint(lambda P, s=s, y=y: ring((0.126 * s, y - 0.02, 0.222), (0.62 * s, -0.12, -0.75), 0.0165, reach=0.12)(P) * (P[:, 1] < y + 0.02) * inside(0.108 - P[:, 0] * s, 0.004), BLACK, on=["leg" + tag])
+        for i, q in enumerate((-0.05, 0.0, 0.05)):
+            claw(b, f"toe{tag}{i}", "leg" + tag, (0.202 * s + q, y - 0.135 + abs(q) * 0.45, 0.033), (q * 5 + 0.1 * s, -1, -0.05), 0.07, 0.0235)
+    # the stripe down the middle and the torn fields at its sides
+    b.paint(field([(-0.034, 0.52), (0.034, 0.52), (0.04, 0.35), (0.04, 0.17), (-0.04, 0.17), (-0.04, 0.35)], front=-0.02), BLACK, on=["belly", "breast"])
+    for s in (1, -1):
+        O = [(0.225, 0.52), (0.082, 0.52), (0.098, 0.44), (0.06, 0.382), (0.108, 0.385), (0.082, 0.332), (0.118, 0.342), (0.128, 0.318), (0.148, 0.338), (0.165, 0.32), (0.225, 0.36)]
+        b.paint(field([(x * s, z) for x, z in O], front=0.03), BLACK, on=["belly", "breast"])
+    # two bars across its back
+    for z, w, h in ((0.44, 0.13, 0.021), (0.35, 0.11, 0.019)):
+        b.paint(lambda P, z=z, w=w, h=h: inside(np.abs(P[:, 2] - z - 0.12 * np.abs(P[:, 0])) - h * np.clip(1 - np.abs(P[:, 0]) / w, 0, 1) ** 0.6, 0.003) * (P[:, 1] > 0.05), BLACK, on=["belly", "breast", "hump"])
 
 
-def pair_of_eyes(k, E, de, half, look, eps=0.005):
-    """Elekid's two eyes laid one at a time, +u outward on both."""
-    k.decal(E, de, half, look, eps=eps, outline=scowl_outline(), rings=20, segs=56)
-    m = np.array([-1, 1, 1.0])
-    k.decal(np.array(E) * m, np.array(de) * m, half, lambda u, v: look(-u, v), eps=eps,
-            outline=scowl_outline(flip=True), rings=20, segs=56)
+def add_head(b):
+    A = lambda n, s, c=YELLOW, bone="head", **kw: b.add(n, s, c, bone, **kw)
+    A("skull", ell(HC, HR))
+    A("jaw", ell(HC + (0, -0.03, -0.06), (0.128, 0.115, 0.07)))
+    A("nose", ell(HC + (0, -0.147, -0.043), (0.031, 0.024, 0.026)))
+    # the mask right round it: lower in front, a notch let down for the nose
+    def mask(P):
+        x, y, z = P[:, 0], P[:, 1] - HC[1], P[:, 2] - HC[2]; a = np.arctan2(np.abs(x), -y); f = np.cos(np.clip(a, 0, math.pi))
+        mid = 0.028 - 0.058 * f; top = 0.034 - 0.008 * np.clip(1 - a / 0.5, 0, 1); low = 0.036
+        k = inside(z - mid - top, 0.0042) * inside(mid - low - z, 0.0042)
+        return k * (1 - inside(np.abs(x) - 0.02 - 0.55 * np.clip(-0.012 - z, 0, 0.02) + 0.35 * np.clip(-0.045 - z, 0, 1), 0.003) * inside(z + 0.022 - 0.0, 0.003) * (y < 0)) * inside(np.linalg.norm((P - HC) / (HR * 1.12), axis=1) - 1, 0.03)
+    b.paint(mask, BLACK, on=["skull", "jaw", "nose"])
+    b.k.decal(HC + (0, -0.135, 0.066), unit(0, -1, 0.5), (0.0205, 0.0205), BLACK, eps=0.003, rings=5, segs=40)
+    for s, tag in ((1, "R"), (-1, "L")):
+        A("stalk" + tag, tube([HC + (0.076 * s, 0.01, 0.108), HC + (0.096 * s, 0.002, 0.15), HC + (0.112 * s, 0.0, 0.17)], [0.021, 0.015, 0.015]))
+        A("ball" + tag, ell(HC + (0.122 * s, 0.0, 0.184), (0.0365, 0.0365, 0.0365), sub=3), fuse=False, surface="fur")
+        A("nostril" + tag, ell(HC + (0.0095 * s, -0.1695, -0.038), (0.0028, 0.0024, 0.0032), sub=2), INK, fuse=False)
+    # the mane: broad points that hang from the mask's edge, one mass with the head
+    rows = ((0.15, -0.012, [(98, 0.03, 0.15), (116, 0.03, 0.165), (136, 0.03, 0.15), (158, 0.03, 0.13), (180, 0.03, 0.12)], 0.55, 0.0), (0.135, -0.078, [(50, 0.0, 0.1), (66, 0.0, 0.15), (82, 0.0, 0.185), (100, 0.0, 0.185), (118, 0.0, 0.17), (140, 0.0, 0.15), (165, 0.0, 0.14)], 0.82, 0.4))
+    for i, (r, dz, L, fall, off) in enumerate(rows):
+        for j, (a, _, long) in enumerate(L):
+            for s in ((1, -1) if a < 180 else (1,)):
+                q = math.radians(a) * s; o = np.array([math.sin(q), -math.cos(q), 0]); p = HC + o * r * (1.0, 0.9, 1) + (0, 0, dz); k = long * (1.3 if s > 0 else 1.22); d = unit(*(o - (0, 0, fall)))
+                A(f"mane{i}{j}{s}", blade([p - o * 0.03, p + d * k * 0.35 + (0, 0, 0.012), p + d * k * 0.72, p + d * k - (0, 0, k * 0.22)], [0.05, 0.047, 0.032, 0.003], unit(o[0] * fall, o[1] * fall, 1), 0.55), bone="head" if i == 0 else "body")
+    b.paint(lambda P: 0.55 * inside(P[:, 2] - 0.455 + 0.0 * P[:, 0], 0.03), YELLOWDK, on=["mane1"])
+    b.paint(lambda P: 0.5 * smoothstep(0.3, 0.18, P[:, 2]) * (P[:, 2] > 0.17), YELLOWDK, on=["belly"])
 
 
-def scowl_top(u):
-    return np.interp(u, [-1.0, -0.4, 0.3, 1.0], [0.02, 0.42, 0.76, 0.98])
+def add_mouth(b):
+    """A grin: one band of teeth round the muzzle, a dark line over and under it and between the teeth."""
+    tree = b.skin(0.0095, 3)
+    def at(x, z):
+        d = unit(x * 5.0, -1, 0); h = tree.ray_cast(Vector(HC + (0, -0.02, z) + d * 0.4), Vector(-d)); return np.array(h[0]), d
+    X = np.linspace(-0.08, 0.08, 23); zc = lambda x: -0.092 + 1.9 * x * x + 0.05 * x; hh = lambda x: 0.0145 * np.clip(1 - (np.abs(x) / 0.086) ** 4, 0.03, 1)
+    M = [at(x, zc(x)) for x in X]; V = np.array([[p + d * 0.0035 + (0, 0, hh(x)), p + d * 0.0075, p + d * 0.0035 - (0, 0, hh(x)), p - d * 0.012] for (p, d), x in zip(M, X)]); n = len(X)
+    F = [[i * 4 + j, i * 4 + (j + 1) % 4, i * 4 + 4 + (j + 1) % 4, i * 4 + 4 + j] for i in range(n - 1) for j in range(4)] + [[3, 2, 1, 0], [n * 4 - 4 + j for j in range(4)]]
+    b.add("teeth", outward((V.reshape(-1, 3), F)), WHITE, "head", fuse=False, surface="shell")
+    for i, k in enumerate((1, -1)):
+        b.add(f"lip{i}", outward(tube([p + d * 0.004 + (0, 0, k * hh(x)) for (p, d), x in zip(M, X)], [0.0033] * n, seg=6, per=1)), INK, "head", fuse=False)
+    for i, x in enumerate((-0.05, -0.017, 0.017, 0.05)):
+        p, d = at(x, zc(x)); b.add(f"gap{i}", outward(tube([p + d * 0.0062 + (0, 0, 0.012), p + d * 0.009, p + d * 0.0062 - (0, 0, 0.012)], [0.0017] * 3, seg=6, per=2)), INK, "head", fuse=False)
 
 
-def scowl_eye(pupil_at=(-0.26, -0.1), pupil_r=(0.4, 0.48), brow=0.2, iris=None, iris_r=None):
-    """Elekid's angry eye: white, a solid pupil toward the inner corner (here in a red iris), a heavy top line."""
-    def eye(u, v):
-        c = np.tile(CW, (len(u), 1))
-        if iris is not None:
-            c[((u - pupil_at[0]) / iris_r[0]) ** 2 + ((v - pupil_at[1]) / iris_r[1]) ** 2 < 1] = iris
-        c[((u - pupil_at[0]) / pupil_r[0]) ** 2 + ((v - pupil_at[1]) / pupil_r[1]) ** 2 < 1] = CP
-        c[v > scowl_top(u) - brow] = CI
-        return c
-    return eye
+ARMS = {"L": [(-0.165, 0.0, 0.515), (-0.265, -0.01, 0.445), (-0.31, -0.03, 0.35), (-0.335, -0.06, 0.255)], "R": [(0.165, 0.0, 0.515), (0.265, -0.03, 0.475), (0.335, -0.1, 0.43), (0.375, -0.185, 0.39)]}
 
 
-def claws(k, F, D, r, bone, n=3, length=0.045, base_r=0.014):
-    """Elekid's white claws: n pointed tubes along D from a rounded end of radius r at F."""
-    D = unit(*D)
-    side = np.cross(D, (0, 0, 1.0))
-    if np.linalg.norm(side) < 1e-3:
-        side = np.array([1.0, 0, 0])
-    side /= np.linalg.norm(side)
-    upv = np.cross(side, D)
-    spots = [(0.0, 0.55), (0.55, -0.35), (-0.55, -0.35)] if n == 3 else [(a, -0.2) for a in np.linspace(-0.7, 0.7, n)]
-    for i, (a, b) in enumerate(spots):
-        o = (side * a + upv * b) * r * 0.62
-        base = F + o + D * r * 0.55
-        k.add(f"claw{i}", tube([base, base + D * length * 0.6 + o * 0.15, base + D * length],
-                               [base_r, base_r * 0.68, 0.002]), CLAW, bone, fuse=False, mirror=True, surface="shell")
+def add_arms(b):
+    A = lambda n, s, bone, c=YELLOW, **kw: b.add(n, s, c, bone, **kw)
+    for tag, P in ARMS.items():
+        s = 1 if tag == "R" else -1; bone = "arm" + tag; P = [np.array(p) for p in P]; d = unit(*(P[-1] - P[-2]))
+        A("arm" + tag, tube(P, [0.082, 0.082, 0.096, 0.088], seg=22), bone)
+        A("fist" + tag, ell(P[-1] + d * 0.02, (0.088, 0.085, 0.07)), bone)
+        q = (P[1] * 0.35 + P[2] * 0.65); b.paint(ring(q, P[2] - P[1], 0.0245, reach=0.14), BLACK, on=["arm" + tag])
+        for i, (o, k) in enumerate(((-0.02, 1.0), (0.03, 0.72))):
+            p = np.array([0.225 * s, 0.01 + o, 0.525]); A(f"tuft{tag}{i}", tube([p - (0, 0, 0.03), p + (0.02 * s, 0, 0.03 * k), p + (0.028 * s, 0.006, 0.085 * k)], [0.042, 0.028, 0.003], seg=12), bone)
+        # black fingers: the right hand's curl to the ground, the left one's are spread to the front
+        if tag == "L":
+            H = P[-1] + d * 0.055; F = [((-0.045, -0.035, 0.0), (-0.05, -0.2, -1), 0.082), ((-0.005, -0.055, 0.0), (0.05, -0.3, -1), 0.088), ((0.04, -0.035, 0.0), (0.2, -0.15, -1), 0.08), ((0.062, 0.02, 0.02), (0.5, 0.0, -0.9), 0.062)]
+        else:
+            H = P[-1] + d * 0.06; F = [((0.05, -0.005, 0.052), (0.62, -0.55, 0.55), 0.098), ((0.066, -0.01, 0.012), (0.8, -0.55, 0.12), 0.106), ((0.058, -0.012, -0.03), (0.75, -0.5, -0.4), 0.098), ((-0.055, -0.03, -0.028), (-0.2, -0.75, -0.55), 0.075)]
+        for i, (o, e, L) in enumerate(F):
+            p, e = H + np.array(o), unit(*e); c = p + e * L; bend = np.array([0, -0.012, 0]) if tag == "L" else np.array([-0.006, -0.012, 0.0])
+            V, G_ = outward(tube([p - e * 0.02, p + e * L * 0.5 - bend * 0.4, c + bend], [0.0215, 0.0225, 0.0225], seg=14, per=5)); t = np.clip((V - p) @ e / L, 0, 1)
+            b.add(f"finger{tag}{i}", (V, G_), None, bone, tint=ramp(t, [(0, BLACK), (1, BLACKLT)]), fuse=False, surface="skin")
 
 
-def along(pts, t):
-    pts = np.array(pts, float)
-    seg = np.linalg.norm(np.diff(pts, axis=0), axis=1)
-    s = np.concatenate([[0], np.cumsum(seg)]) / seg.sum()
-    i = min(np.searchsorted(s, t, side="right") - 1, len(seg) - 1)
-    f = (t - s[i]) / (s[i + 1] - s[i])
-    return pts[i] + (pts[i + 1] - pts[i]) * f, unit(*(pts[i + 1] - pts[i]))
+def add_cables(b):
+    for s, tag, P in ((1, "R", [(0.06, 0.13, 0.5), (0.13, 0.2, 0.53), (0.25, 0.19, 0.585), (0.36, 0.13, 0.65), (0.41, 0.09, 0.735)]), (-1, "L", [(-0.06, 0.13, 0.5), (-0.14, 0.19, 0.5), (-0.27, 0.17, 0.525), (-0.375, 0.12, 0.6), (-0.4, 0.09, 0.725)])):
+        L = spline(P, n=40); C = ramp(np.linspace(0, 1, 40), [(0, BLACK), (1, BLACKLT)]); V, F = tube(L, [0.0205] * 40, seg=14, per=1)
+        b.add("cable" + tag, outward((V, F)), BLACK, "cable" + tag, fuse=False, surface="plastic")
+        d = unit(*(L[-1] - L[-3])); b.add("tip" + tag, outward(tube([L[-1] - d * 0.006, L[-1] + d * 0.022, L[-1] + d * 0.034], [0.0235, 0.0235, 0.017], seg=14, per=3)), RED, "cable" + tag, fuse=False, surface="glow")
 
 
-def striped_limb(k, name, pts, radii, bands, bone, mirror=True, width=0.03, lift=0.004):
-    """Electabuzz's yellow tube with Elekid's loose dark rings at shares of its length."""
-    k.add(name, tube(pts, radii), YELLOW, bone, mirror=mirror)
-    for i, t in enumerate(bands):
-        c, d = along(pts, t)
-        r = np.interp(t, np.linspace(0, 1, len(radii)), radii)
-        k.add(f"{name}band{i}", ring_band(c, d, lambda v, r=r: np.full_like(v, r + lift), width), INK, bone,
-              fuse=False, mirror=mirror)
+EYE = [tuple(p[:2]) for p in spline(np.array([(-1.0, -0.2, 0), (-0.6, 0.24, 0), (0.0, 0.62, 0), (0.62, 0.86, 0), (1.0, 0.45, 0), (0.98, -0.3, 0), (0.55, -0.86, 0), (-0.1, -0.98, 0), (-0.72, -0.74, 0)], float), per=4, closed=True)]
 
 
-def shag(k, name, centre, radii, n, length, bone, z_drop=0.6, mirror=False, start=0.0, span=2 * math.pi, r0=0.034):
-    """A shaggy ring of fur: n chunky jags round an ellipse (rx, ry) at centre, pointing out and down."""
-    for i in range(n):
-        a = start + span * (i + 0.5) / n
-        d = np.array([math.cos(a), math.sin(a), 0.0])
-        root = np.array(centre) + d * np.array([radii[0], radii[1], 0]) * 0.86
-        ln = length * (0.85 + 0.3 * ((i * 7) % 5) / 4)
-        tip = root + unit(d[0], d[1], -z_drop) * ln
-        k.add(f"{name}{i}", blade([root, (root + tip) / 2, tip], [r0, r0 * 0.6, 0.004], (0, 0, 1), 0.55), YELLOW,
-              bone, mirror=mirror)
-
-
-# --- Electivire's own frame -----------------------------------------------------------------------------------------
-BODY_C, BODY_R = np.array([0, 0.0, 0.43]), np.array([0.2, 0.16, 0.2])
-H, HR = np.array([0, -0.06, 0.7]), np.array([0.16, 0.15, 0.15])
-SHOULDER = np.array([0.24, -0.01, 0.56])
-ELBOW = np.array([0.33, -0.05, 0.43])
-WRIST = np.array([0.37, -0.11, 0.29])
-HAND = np.array([0.385, -0.13, 0.24])
-HIP = np.array([0.11, 0.0, 0.22])
-BAND_Z = 0.765
-
-
-def on_head(d, lift=0.0):
-    d = unit(*d)
-    s = 1 / math.sqrt(((d / HR) ** 2).sum())
-    return H + d * (s + lift)
-
-
-src, out = args()
-k = Kit(src, coat="fur")
-
-# The barrel of a body and the dome of a head sunk into it, the ruff between
-k.add("body", ell(BODY_C, BODY_R), YELLOW, "body")
-k.add("hips", ell((0, 0.01, 0.31), (0.19, 0.15, 0.1)), YELLOW, "body")
-k.add("collar", ell((0, -0.02, 0.6), (0.21, 0.17, 0.08)), YELLOW, "body")
-k.add("head", ell(H, HR), YELLOW, "head")
-k.add("snout", ell((0, -0.2, 0.675), (0.04, 0.034, 0.026), rot=(-15, 0, 0)), YELLOW, "head")
-shag(k, "ruff", (0, -0.02, 0.62), (0.22, 0.18), 18, 0.085, "body", z_drop=0.55)
-
-# The feelers on top of the dome, round yellow tips
-k.add("feeler", tube([(0.05, -0.07, 0.83), (0.065, -0.08, 0.88), (0.075, -0.085, 0.91)], [0.013, 0.011, 0.011]),
-      YELLOW, "head", mirror=True)
-k.add("feelertip", ell((0.078, -0.086, 0.922), (0.03, 0.03, 0.03)), YELLOW, "head", mirror=True)
-
-# The arms: a tufted shoulder, a thick upper arm, a wide forearm with two broad dark bands, a dark hand
-k.add("shoulder", ell(SHOULDER, (0.095, 0.09, 0.09)), YELLOW, "arm{s}", mirror=True)
-for i, (dx, dy) in enumerate([(-0.02, 0.02), (0.03, -0.01), (0.07, 0.03)]):
-    b = SHOULDER + np.array([dx, dy, 0.06])
-    k.add(f"shtuft{i}", blade([b, b + (0.01, 0.01, 0.04), b + (0.02 + 0.01 * i, 0.02, 0.075)], [0.028, 0.016, 0.003],
-                              (0, 1, 0), 0.55), YELLOW, "arm{s}", mirror=True)
-striped_limb(k, "arm", [SHOULDER, ELBOW, (ELBOW + WRIST) / 2, WRIST], [0.075, 0.074, 0.082, 0.072], (0.55, 0.85),
-             "arm{s}", width=0.05)
-k.add("hand", ell(HAND, (0.05, 0.045, 0.045), deform=boxy(2.4)), INK, "arm{s}", mirror=True, surface="skin")
-for j, (dx, dy) in enumerate([(-0.03, -0.02), (-0.005, -0.03), (0.02, -0.025), (0.04, -0.005)]):
-    b = HAND + np.array([dx, dy, -0.02])
-    k.add(f"finger{j}", tube([b, b + (dx * 0.4, dy * 0.6 - 0.01, -0.04), b + (dx * 0.6, dy * 0.6 - 0.025, -0.075)],
-                             [0.02, 0.019, 0.017]), INK, "arm{s}", mirror=True, surface="skin")
-k.add("thumb", tube([HAND + (-0.04, -0.02, 0.0), HAND + (-0.07, -0.05, -0.02), HAND + (-0.08, -0.07, -0.05)],
-                    [0.02, 0.018, 0.016]), INK, "arm{s}", mirror=True, surface="skin")
-
-# The legs: short thick thighs, a dark band, a tuft at the ankle, dark feet with white claws
-k.add("thigh", ell((0.12, 0.0, 0.22), (0.095, 0.095, 0.1)), YELLOW, "leg{s}", mirror=True)
-striped_limb(k, "shin", [(0.125, 0.0, 0.18), (0.13, -0.005, 0.1)], [0.075, 0.066], (0.45,), "leg{s}", width=0.04)
-shag(k, "ankle", (0.13, -0.01, 0.085), (0.06, 0.06), 8, 0.045, "leg{s}", z_drop=0.9, mirror=True, r0=0.022)
-k.add("foot", ell((0.13, -0.04, 0.035), (0.07, 0.09, 0.036)), INK, "leg{s}", mirror=True, surface="skin")
-claws(k, np.array([0.13, -0.1, 0.03]), (0, -1, -0.15), 0.06, "leg{s}", n=4, length=0.045, base_r=0.013)
-
-# The two cables out of the back, up and out to each side so both show from the front and from behind, red tips
-CABLE = [(0.06, 0.12, 0.52), (0.13, 0.2, 0.63), (0.25, 0.23, 0.7), (0.36, 0.19, 0.72), (0.42, 0.14, 0.79)]
-k.add("cable", tube(CABLE, [0.03, 0.026, 0.024, 0.023, 0.022]), INK, "cable{s}", fuse=False, mirror=True,
-      surface="skin")
-tip_d = unit(*(np.array(CABLE[-1]) - np.array(CABLE[-2])))
-k.add("cabletip", tube([np.array(CABLE[-1]) - tip_d * 0.005, np.array(CABLE[-1]) + tip_d * 0.04],
-                       [0.026, 0.024]), RED, "cable{s}", fuse=False, mirror=True, surface="skin")
-k.add("cableroot", ell((0.06, 0.14, 0.52), (0.042, 0.03, 0.042)), INK, "body", fuse=False, mirror=True,
-      surface="skin")
-
-# The marks on the body: a dark stripe down the middle, jagged dark teeth either side, stripes across the back
-FRONT = (0, -1, -0.02)
-convex_patch(k, [(-0.02, 0.56), (0.02, 0.56), (0.022, 0.3), (-0.022, 0.3)], (0, -0.2, 0.0), FRONT, INK)
-for s in (1, -1):
-    for zc, ln in ((0.5, 0.075), (0.43, 0.085), (0.36, 0.07)):
-        pts = [(0.075 * s, zc + 0.03), (0.075 * s, zc - 0.03), ((0.075 + ln) * s, zc - 0.045)]
-        convex_patch(k, pts, (0, -0.2, 0.0), unit(0.35 * s, -1, 0), INK, segs=96)
-LENS = polygon([(-1, 0), (-0.8, 0.45), (-0.4, 0.82), (0, 1), (0.4, 0.82), (0.8, 0.45), (1, 0),
-                (0.8, -0.45), (0.4, -0.82), (0, -1), (-0.4, -0.82), (-0.8, -0.45)])
-for zc, hw in ((0.45, 0.15), (0.36, 0.15)):
-    k.decal((0, 0.17, zc), unit(0, 1, 0.05), (hw, 0.024), INK, eps=0.003, outline=LENS, rings=10, segs=64)
-
-# The head's band across the brow, round the dome, and the dot over it
-rx, ry = ell_radius(H, HR)
-k.add("browband", body_ring(BAND_Z, 0.04, rx, ry, cy=H[1], lift=0.003), INK, "head", fuse=False)
-dd = unit(0, -1, 1.15)
-k.decal(on_head(dd), dd, (0.02, 0.02), INK, eps=0.004, rings=10, segs=48)
-
-# The grin: a wide band of white teeth in a dark rim, a line between upper and lower
-def grin(u, v):
-    c = np.tile(CI, (len(u), 1))
-    teeth = (np.abs(u) < 0.9) & (np.abs(v) < 0.62)
-    c[teeth] = CW
-    c[teeth & (np.abs(v - 0.0) < 0.1)] = CI
+def look(u, v):
+    c = np.tile(srgb(ORANGE), (len(u), 1)); d = np.hypot(u - 0.02, v + 0.08)
+    c[d < 0.5] = srgb("#2A2226"); c[np.hypot((u + 0.3) / 0.19, (v - 0.16) / 0.19) < 1] = 1.0
     return c
-GRIN = polygon([(-1, 0.3), (-0.6, 0.85), (0, 0.9), (0.6, 0.85), (1, 0.3), (0.9, -0.55), (0.4, -0.95), (-0.4, -0.95),
-                (-0.9, -0.55)])
-dm = unit(0, -1, -0.35)
-k.decal(on_head(dm) + np.array([0, 0, 0.004]), dm, (0.07, 0.024), grin, eps=0.004, outline=GRIN, rings=16, segs=72)
 
-# The eyes: Elekid's scowl with a red iris, just under the band
-de = unit(0.45, -0.89, 0.12)
-E = on_head(de)
-def eyes(state):
-    pair_of_eyes(k, E, de, (0.034, 0.026),
-                 eye_look(state, scowl_eye(iris=srgb(IRIS), iris_r=(0.56, 0.62), pupil_r=(0.26, 0.32)), CY, CI))
 
-k.build(voxel=0.008, band=0.004)          # the dark hands keep their edge at the wrist
-k.eye_states(eyes)
-k.export(out)
+def electivire(src, out):
+    k = Kit(src, coat="fur"); b = g.Bird(k)
+    add_body(b); add_head(b); add_mouth(b); add_cables(b)
+    b.build(voxel=0.0079, smooth=4, band=0.005, wband=0.032)
+    p, n = HC + (0.066, -0.14, -0.022), unit(0.42, -1, 0.0)
+    eyes5(b, k.name, [(p * (s, 1, 1), n * (s, 1, 1)) for s in (1, -1)], (0.027, 0.026), EYE, look, BLACK, ORANGE, rim=INK, rimwide=1.14, cut=(0.12, 0.6), shut=0.95, lw=0.2)
+    add_arms(b); arms = b.build(voxel=0.0084, smooth=4, band=0.005, wband=0.03, name="arms"); ease(arms, {"arm": 0.8})
+    k.export(out)
+
+
+if __name__ == "__main__":
+    electivire(*args())

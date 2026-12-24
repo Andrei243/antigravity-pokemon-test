@@ -1,323 +1,147 @@
-# Magmortar sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py), grown from
-# Magmar's script (magmar.py), which was grown from Magby's: the same red and yellow, the same eye with its solid
-# pupil under a heavy lid, the same white cone claws and red feet, flame marks painted the same way round the body,
-# and Ponyta's ragged tongues of flame gathered a bone and a colour to a piece.
+# Magmortar (No. 467) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/magmortar.py -- <the export's Magmortar.glb> <out.glb>
-#
-# The design, from the references: a great round body, red with wavy yellow bands of flame round it; pink thighs,
-# dark grey shins, red feet with white claws; a small red head sunk between two great red shoulder puffs, each
-# crowned with flames; a crest of flame on the head, half yellow and half red; a pink muzzle of thick lips under
-# narrow eyes; a wide dark grey collar; arms that are cannons, a dark grey sleeve and a yellow barrel flaring to a
-# rim of five petals round a dark bore; a pink tail ending in a flame.
+# From its two pictures: an egg of fire as wide as it is high. A red hood low between two balls of shoulders that burn, a
+# yellow streak and a yellow knot of flame on it, hard eyes in a dark band over a heavy pink mouth, a broad grey collar;
+# red and yellow running into one another round the body; pink balls for thighs on short dark legs, red feet; the left arm
+# a cannon, its yellow petals open round a black bore, the right one hanging shut; a pink spike and a burning tail behind.
+# Fields of colour are the picture's outlines, laid on the body along the front camera's line (seen).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, unit, eye_look, polygon, tri, boxy, args
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, sheet, lathe, axes, inside, smoothstep, unit, srgb, spline, outward, args, sibling
 
-src, out = args()
-k = Kit(src, coat="fur")
+el = sibling("electivire"); g = el.g; ramp = el.ramp; eyes5 = el.eyes5; claw = el.claw; ease = el.ease; poly = el.poly
+Flame = sibling("ponyta").Flame
 
-# The line's colours, Magby's unchanged, Magmar's flames, and Magmortar's own pink and grey
-RED, YELLOW, BAND, CLAW, INK, MOUTH = "#EC4A44", "#F8D650", "#2B2528", "#F4F1E8", "#1C1416", "#A8384A"
-ORANGE, DEEP, FLAMEY = "#FF7A22", "#E8442A", "#FFD23A"
-PINK, GREY, PETAL, BORE, LIP = "#F2A8BA", "#4C4548", "#F2BE2E", "#221C1C", "#B85A72"
-
-B = np.array([0, 0.0, 0.43])             # the body's middle
-BR = np.array([0.215, 0.185, 0.2])
-H = np.array([0, -0.085, 0.665])         # the head's middle, sunk forward between the shoulders
-HR = np.array([0.078, 0.074, 0.074])
+RED, REDDK, YELLOW, YELLOWDK, YELLOWLT = "#D43C2A", "#A32A20", "#E0B02A", "#B4861C", "#EBC64A"
+PINK, PINKDK, GREY, GREYDK, INK = "#E09AA8", "#B96F80", "#4A4B50", "#303136", "#18131A"
+Q = 0.00197
+R_, A_ = np.array([0.853, 0.522, 0]), np.array([-0.522, 0.853, 0])
 
 
-# --- Magby's helpers ---------------------------------------------------------------------------------------------
-def volume(V, F):
-    V = np.asarray(V, float)
-    s = 0.0
-    for f in F:
-        for i in range(1, len(f) - 1):
-            s += np.dot(V[f[0]], np.cross(V[f[i]], V[f[i + 1]]))
-    return s / 6
+def seen(O, edge=0.003, near=None):
+    """A field of colour whose outline is the picture's, right through the body, so that its back wears it turned over."""
+    m = poly(O, lambda X, Y: ((X - 210) * Q, (503 - Y) * Q), edge)
+    return lambda P: m(np.stack([P[:, 1], P @ R_, P[:, 2]], 1)) * (1 if near is None else (P @ A_ < near))
 
 
-def outward(name, shape):
-    if volume(*shape) <= 0:
-        print("KIT: !! piece", name, "is wound inside out")
-    return shape
+BANDS = ([(150, 226), (158, 262), (180, 263), (191, 267), (172, 271), (157, 264), (155, 283), (141, 290), (132, 309), (136, 288), (126, 300), (112, 324), (100, 310), (110, 270), (130, 236)],
+         [(243, 225), (247, 250), (245, 280), (231, 302), (215, 297), (201, 299), (200, 307), (208, 319), (205, 335), (190, 343), (160, 344), (147, 352), (146, 361), (157, 373), (157, 388), (150, 393), (143, 392), (162, 406), (186, 411), (189, 399), (180, 385), (180, 371), (191, 366), (210, 374), (222, 381), (229, 371), (226, 355), (240, 325), (265, 308), (300, 304), (310, 285), (300, 250), (285, 225)])
+HC = np.array([0, -0.12, 0.634])
 
 
-def plate(c, n, r, t):
-    a_, b_ = (r, r) if np.isscalar(r) else r
-    V, F = ell((0, 0, 0), (a_, b_, t), sub=3)
-    n = unit(*n)
-    a = np.cross(n, (0, 0, 1.0))
-    if np.linalg.norm(a) < 1e-3:
-        a = np.array([1.0, 0, 0])
-    a /= np.linalg.norm(a)
-    b = np.cross(n, a)
-    return V @ np.stack([a, b, n], axis=1).T + np.array(c, float), F
+def add_body(b):
+    A = lambda n, s, c=RED, bone="body", **kw: b.add(n, s, c, bone, **kw)
+    A("egg", ell((0, 0.0, 0.35), (0.193, 0.178, 0.178)))
+    A("chest", ell((0, 0.004, 0.46), (0.16, 0.142, 0.12)))
+    A("neck", tube([(0, -0.02, 0.5), (0, -0.09, 0.6)], [0.09, 0.062]), GREY, "head")
+    for O in BANDS:
+        b.paint(seen(O), YELLOW, on=["egg", "chest"])
+    b.paint(lambda P: 0.45 * inside(P[:, 2] - 0.215, 0.05), REDDK, on=["egg"])
+    # the collar: a thick roll of grey, low in front
+    t = np.linspace(0, 2 * math.pi, 49); L = [(0.1 * math.sin(q), -0.055 - 0.092 * math.cos(q), 0.548 - 0.018 * math.cos(q)) for q in t]
+    A("collar", outward(tube(L, [0.036] * 49, seg=14, per=1)), GREY, "body", fuse=False, surface="leather")
+    for s, tag, y in ((1, "R", -0.012), (-1, "L", -0.05)):
+        A("thigh" + tag, ell((0.158 * s, y - 0.028, 0.262), (0.096, 0.1, 0.103), sub=4), PINK, "leg" + tag, fuse=False, surface="skin")
+        A("shin" + tag, tube([(0.168 * s, y - 0.018, 0.19), (0.182 * s, y - 0.01, 0.12), (0.188 * s, y - 0.012, 0.075)], [0.038, 0.036, 0.04], seg=18), GREY, "leg" + tag, fuse=False, surface="leather")
+        A("foot" + tag, ell((0.194 * s, y - 0.042, 0.043), (0.063, 0.08, 0.048)), RED, "leg" + tag)
+        for i, q in enumerate((-0.028, 0.032)):
+            A(f"toe{tag}{i}", ell((0.196 * s + q, y - 0.092, 0.032), (0.032, 0.04, 0.032)), RED, "leg" + tag); claw(b, f"toeclaw{tag}{i}", "leg" + tag, (0.196 * s + q * 1.05, y - 0.113, 0.036), (q * 6 + 0.12 * s, -1, -0.02), 0.08, 0.02, droop=0.34)
+        A("ball" + tag, ell((0.172 * s, -0.002, 0.592), (0.094, 0.094, 0.094), sub=4), RED, "body", fuse=False, surface="skin")
+    d = unit(0.6, 0.74, 0.42); p = np.array([0.045, 0.12, 0.42]); W, F = outward(tube([p - d * 0.03, p + d * 0.08, p + d * 0.185], [0.05, 0.034, 0.002], seg=16, per=5)); A("spike", (W, F), None, tint=ramp((W - p) @ d / 0.185, [(0, PINKDK), (0.6, PINK), (1, PINK)]), fuse=False, surface="skin")
+    A("tail", tube([(0, 0.1, 0.27), (0.05, 0.185, 0.25), (0.12, 0.235, 0.262)], [0.075, 0.06, 0.045], seg=18), RED, "tail")
 
 
-def ring(c, R, r, seg=40):
-    a = np.linspace(0, 2 * math.pi, seg + 2) + math.pi / 2
-    pts = [(c[0] + R * math.cos(t), c[1] + R * math.sin(t), c[2]) for t in a]
-    return tube(pts, [r] * len(pts), seg=12, per=2)
+def add_head(b):
+    A = lambda n, s, c=PINK, **kw: b.add(n, s, c, "head", **kw)
+    A("face", ell(HC + (0, -0.008, -0.03), (0.082, 0.084, 0.064)))
+    A("lipup", tube([HC + (-0.066, -0.052, -0.046), HC + (-0.036, -0.096, -0.047), HC + (0, -0.108, -0.043), HC + (0.036, -0.096, -0.047), HC + (0.066, -0.052, -0.046)], [0.014, 0.021, 0.022, 0.021, 0.014]))
+    A("liplow", tube([HC + (-0.062, -0.05, -0.066), HC + (-0.034, -0.088, -0.076), HC + (0, -0.099, -0.076), HC + (0.034, -0.088, -0.076), HC + (0.062, -0.05, -0.066)], [0.013, 0.019, 0.021, 0.019, 0.013]))
+    b.paint(lambda P: inside(np.abs(P[:, 2] - HC[2] + 0.006) - 0.02, 0.003) * (P[:, 1] < HC[1]), GREYDK, on=["face", "lipup"])
+    # the hood: a shell of red over brow and crown, its rim low over the eyes; a point of it stands behind
+    W, F = ell((0, 0, 0), (1, 1, 1), sub=5); a = np.arctan2(W[:, 0], -W[:, 1]); rim = np.interp(np.abs(a), [0, 0.35, 0.9, 1.5, math.pi], [-0.18, -0.1, 0.0, -0.5, -0.75]); z = np.where(W[:, 2] < rim, rim + (W[:, 2] - rim) * 0.12, W[:, 2]); k = np.where(W[:, 2] < rim, 0.93, 1.0)
+    P = np.stack([W[:, 0] * 0.1 * k, W[:, 1] * 0.103 * k, z * 0.092], 1) + HC + (0, 0.0, 0.016)
+    C = np.tile(srgb(RED), (len(P), 1)); m = seen([(176, 112), (208, 118), (201, 146), (184, 170), (166, 194), (154, 180), (147, 162), (152, 142)], 0.0035)(P)[:, None]; m = m * (P @ A_ < HC @ A_ + 0.02)[:, None]
+    A("hood", outward((P, F)), None, tint=C * (1 - m) + srgb(YELLOW) * m, fuse=False, surface="skin")
+    for s in (1, -1):
+        A(f"hoodpoint{s}", tube([HC + (0.075 * s, 0.045, 0.02), HC + (0.1 * s, 0.062, 0.075), HC + (0.107 * s, 0.07, 0.125)], [0.036, 0.021, 0.002], seg=12), RED, fuse=False, surface="skin")
 
 
-def cone(base, d, length, r0, r1=0.0015):
-    d = unit(*d)
-    b = np.array(base, float)
-    return tube([b, b + d * length * 0.5, b + d * length], [r0, r0 * 0.6, r1], seg=12, per=4)
+def add_mouth(b):
+    tree = b.skin(0.007, 3); L = []
+    for x, z in ((-0.062, -0.055), (-0.036, -0.0605), (0.0, -0.0585), (0.036, -0.0605), (0.062, -0.055)):
+        d = unit(x * 9, -1, 0); h = tree.ray_cast(Vector(HC + (0, -0.03, z) + d * 0.3), Vector(-d)); L.append(np.array(h[0]) + d * 0.0012)
+    b.add("mouth", outward(tube(L, [0.0008, 0.0034, 0.0034, 0.0034, 0.0008], seg=6, per=5)), "#6E3240", "head", fuse=False)
 
 
-def in_poly(x, y, pts):
-    pts = np.array(pts, float)
-    res = np.zeros(len(x), bool)
-    for (x1, y1), (x2, y2) in zip(pts, np.roll(pts, -1, axis=0)):
-        res ^= ((y1 > y) != (y2 > y)) & (x < (x2 - x1) * (y - y1) / (y2 - y1 + 1e-12) + x1)
-    return res
+def petal(b, name, bone, o, d, x, y, a, L0, L1, r0, r1, wide, thick=0.013):
+    """One plate of the cannon's mouth: it lies along the barrel, then opens; amber without, paler within."""
+    def at(u, v):
+        w = a + (2 * u - 1) * wide * (1 - 0.18 * v ** 2); r = r0 + (r1 - r0) * v ** 1.6; l = L0 + (L1 - L0) * v - 0.012 * (2 * u - 1) ** 2 * v
+        return o + d * l[..., None] + x * (np.cos(w) * r)[..., None] + y * (np.sin(w) * r)[..., None]
+    V, F = sheet(at, 11, 10, thick); q = V - o; q = np.linalg.norm(q - np.outer(q @ d, d), axis=1); n = 110; inner = (q[:n].mean() < q[n:].mean()); v = np.tile(np.tile(np.linspace(0, 1, 10), 11), 2)
+    C = np.concatenate([ramp(v[:n], [(0, YELLOWLT), (1, YELLOWLT)] if inner else [(0, YELLOW), (1, YELLOW)]), ramp(v[:n], [(0, YELLOW), (1, YELLOW)] if inner else [(0, YELLOWLT), (1, YELLOWLT)])]); b.add(name, outward((V, F)), None, bone, tint=C, fuse=False, surface="shell")
 
 
-def poly_mask(x, y, pts, edge=0.0035):
-    pts = np.array(pts, float)
-    d = np.full(len(x), 9.0)
-    for (x1, y1), (x2, y2) in zip(pts, np.roll(pts, -1, axis=0)):
-        ex, ey = x2 - x1, y2 - y1
-        t = np.clip(((x - x1) * ex + (y - y1) * ey) / (ex * ex + ey * ey + 1e-12), 0, 1)
-        d = np.minimum(d, np.hypot(x - x1 - t * ex, y - y1 - t * ey))
-    return inside(np.where(in_poly(x, y, pts), -d, d), edge)
+def add_arms(b):
+    A = lambda n, s, bone, c, **kw: b.add(n, s, c, bone, fuse=False, **kw)
+    # the left one: levelled, its petals open round the bore
+    o, d = np.array([0.205, -0.03, 0.592]), unit(0.93, -0.36, -0.01); x, y = axes(d)[:2]; bone = "armR"
+    A("stub", outward(tube([o, o + d * 0.075], [0.056, 0.056], seg=20, per=4)), bone, YELLOW, surface="skin")
+    A("cuff", lathe(o, d, [(0, 0.04), (0.06, 0.04), (0.067, 0.05), (0.069, 0.092), (0.062, 0.104), (0, 0.104)], seg=32), bone, GREY, surface="leather")
+    A("barrel", lathe(o, d, [(0, 0.09), (0.056, 0.09), (0.06, 0.12), (0.07, 0.2), (0.069, 0.215), (0, 0.215)], seg=32), bone, YELLOW, surface="shell")
+    A("bore", lathe(o, d, [(0, 0.2), (0.061, 0.2), (0.063, 0.223), (0.058, 0.226), (0.0, 0.219)], seg=32), bone, "#1D1917", surface="shell")
+    for i in range(5):
+        petal(b, f"petal{i}", bone, o, d, x, y, 2 * math.pi * (i + 0.25) / 5, 0.17, 0.29, 0.071, 0.112, 0.5)
+    # the right one: hanging, shut to a blunt end with the points of its claws
+    o, d = np.array([-0.205, -0.018, 0.53]), unit(-0.4, -0.2, -0.9); x, y = axes(d)[:2]; bone = "armL"
+    A("stubL", outward(tube([o - d * 0.02, o + d * 0.06], [0.048, 0.044], seg=18, per=4)), bone, YELLOW, surface="skin")
+    A("cuffL", lathe(o, d, [(0, 0.02), (0.05, 0.02), (0.056, 0.03), (0.057, 0.072), (0.052, 0.082), (0, 0.082)], seg=30), bone, GREY, surface="leather")
+    A("barrelL", lathe(o, d, [(0, 0.07), (0.045, 0.07), (0.05, 0.11), (0.062, 0.18), (0.066, 0.235), (0.058, 0.252), (0, 0.252)], seg=30), bone, YELLOW, surface="shell")
+    for i in range(5):
+        a = 2 * math.pi * (i + 0.25) / 5; petal(b, f"petalL{i}", bone, o, d, x, y, a, 0.1, 0.272, 0.052, 0.071, 0.5, thick=0.011)
+        q = x * math.cos(a) + y * math.sin(a); claw(b, f"clawL{i}", bone, o + d * 0.252 + q * 0.05, d + q * 0.1, 0.05, 0.0125, droop=0.0)
 
 
-def round_about(P, c, r):
-    return np.arctan2(P[:, 0] - c[0], -(P[:, 1] - c[1])) * r, P[:, 2]
+def add_fires(b):
+    """Meshes of their own: the shoulders' flames, the knot on the hood, the tail's."""
+    f = Flame(b, "shoulderfire", (0.45, -0.88, 0.1), 0.62)
+    for s in (1, -1):
+        B = np.array([0.185 * s, 0.0, 0.64]); u = lambda a, z, o=0.0, s=s, B=B: B + np.array([0.94 * s, 0.3 if s > 0 else -0.1, 0]) * a + np.array([0, o, z])
+        f.lick([u(0, 0), u(0.022, 0.06), u(0.062, 0.105), u(0.088, 0.15), u(0.082, 0.19), u(0.058, 0.232)], [0.07, 0.066, 0.056, 0.038, 0.022, 0.0015], "body", (1.05, 0.42))
+        f.lick([u(-0.015, 0.03), u(-0.02, 0.085), u(-0.034, 0.112), u(-0.075, 0.13)], [0.055, 0.038, 0.021, 0.0015], "body", (1.0, 0.6))
+        f.lick([u(0.05, 0.06), u(0.1, 0.08), u(0.125, 0.115), u(0.118, 0.155)], [0.045, 0.031, 0.018, 0.0015], "body", (0.95, 0.5))
+        f.lick([u(0.03, 0.09), u(0.03, 0.135), u(0.042, 0.162), u(0.028, 0.195)], [0.04, 0.026, 0.0155, 0.0015], "body", (0.85, 0.45))
+    f.build(voxel=0.0085)
+    f = Flame(b, "knot", (0.5, -0.86, 0.1), 0.8); B = HC + np.array([-0.004, -0.012, 0.094]); u = lambda a, z: B + R_ * a + np.array([0, 0, z])
+    f.lick([u(0.0, -0.012), u(0.006, 0.02), u(0.004, 0.042), u(0.006, 0.07), u(0.006, 0.092), u(-0.012, 0.112), u(-0.042, 0.122)], [0.034, 0.046, 0.042, 0.023, 0.02, 0.0125, 0.0015], "head", (0.1, -0.1))
+    f.lick([u(0.012, 0.012), u(0.042, 0.03), u(0.052, 0.052), u(0.034, 0.07)], [0.034, 0.024, 0.014, 0.0015], "head", (0.7, 0.55))
+    f.build(voxel=0.007)
+    f = Flame(b, "tailfire", (0.45, -0.88, 0.1), 0.6); B = np.array([0.115, 0.232, 0.262]); u = lambda a, z: B + R_ * a + np.array([0, 0, z])
+    f.lick([u(-0.02, 0), u(0.05, -0.012), u(0.11, 0.03), u(0.13, 0.095), u(0.17, 0.142), u(0.226, 0.156)], [0.05, 0.066, 0.064, 0.046, 0.027, 0.0015], "tail", (1.05, 0.5))
+    f.lick([u(0.07, -0.02), u(0.125, -0.012), u(0.162, 0.016), u(0.176, 0.055)], [0.048, 0.035, 0.02, 0.0015], "tail", (1.0, 0.6))
+    f.lick([u(0.09, 0.05), u(0.08, 0.1), u(0.098, 0.14), u(0.09, 0.18)], [0.042, 0.031, 0.0175, 0.0015], "tail", (0.9, 0.5))
+    f.build(voxel=0.0085)
 
 
-def axes(d):
-    """Two directions square to d and to each other: a frame round an axis, right-handed (a, b, d)."""
-    d = unit(*d)
-    a = np.cross(d, (0, 0, 1.0))
-    if np.linalg.norm(a) < 1e-3:
-        a = np.array([1.0, 0, 0])
-    a /= np.linalg.norm(a)
-    return a, np.cross(d, a)
+EYE = [tuple(p[:2]) for p in spline(np.array([(-1.0, -0.42, 0), (-0.4, -0.02, 0), (0.3, 0.45, 0), (0.95, 0.95, 0), (1.0, 0.3, 0), (0.75, -0.45, 0), (0.15, -0.85, 0), (-0.55, -0.8, 0)], float), per=4, closed=True)]
 
 
-def lathe(c, d, profile, seg=40):
-    """
-    A closed solid of turning: profile is (radius, distance along d) from the axis round to the axis again; the
-    piece is wound outward whichever way the profile runs.
-    """
-    a, b = axes(d)
-    d = unit(*d)
-    c = np.array(c, float)
-    V, F = [], []
-    ang = np.linspace(0, 2 * math.pi, seg, endpoint=False)
-    rows = []
-    for r, s in profile:
-        if r < 1e-9:
-            rows.append([len(V)]); V.append(c + d * s)
-        else:
-            rows.append(list(range(len(V), len(V) + seg)))
-            V.extend(c + d * s + r * (math.cos(t) * a + math.sin(t) * b) for t in ang)
-    for r0, r1 in zip(rows, rows[1:]):
-        for j in range(seg):
-            if len(r0) == 1:
-                F.append([r0[0], r1[(j + 1) % seg], r1[j]])
-            elif len(r1) == 1:
-                F.append([r0[j], r0[(j + 1) % seg], r1[0]])
-            else:
-                F.append([r0[j], r0[(j + 1) % seg], r1[(j + 1) % seg], r1[j]])
-    V = np.array(V)
-    if volume(V, F) < 0:
-        F = [f[::-1] for f in F]
-    return V, F
-
-
-# --- Ponyta's flames, as Magmar has them ----------------------------------------------------------------------------
-def fframe(d, side):
-    d = np.array(d, float); d /= np.linalg.norm(d)
-    s = np.array(side, float); s -= d * np.dot(s, d); s /= np.linalg.norm(s)
-    return np.stack([s, np.cross(d, s), d], axis=1)
-count = [0]
-def tongue(base, d, length, width, side=(0, 1, 0), flick=0.35, thick=0.38, rag=0.24, waves=1.6, root=0.5, sub=None):
-    count[0] += 1
-    ph = 2.3 * count[0]
-    def shape(V):
-        V = V.copy()
-        t = np.clip((V[:, 2] + 1) / 2, 0, 1)
-        w = (1 - t ** 1.1) ** 1.15 * (root + (1.55 - root) * np.sqrt(t))
-        s = np.where(V[:, 0] >= 0, 1.0, -1.0)
-        edge = 1 + rag * np.sin(2 * math.pi * waves * t + ph + s * 2.1) * smoothstep(0.1, 0.35, t)
-        V[:, 0] *= w * edge; V[:, 1] *= w
-        V[:, 0] += flick * (2.1 * t ** 2.4 - 0.55 * np.sin(math.pi * t))
-        return V
-    V, F = ell((0, 0, 0), (width, width * thick, length / 2), deform=shape, sub=sub or (4 if length > 0.13 else 3))
-    return V @ fframe(d, side).T + np.array(base, float) + fframe(d, side)[:, 2] * length / 2, F
-FULL = 1.35
-groups = {}
-def gather(shape, color, bone, glow):
-    groups.setdefault((bone, color, glow), []).append(shape)
-def flame(base, d, length, width, bone, side=(0, 1, 0), flick=0.35, heart=True, color=ORANGE, glow="#FF7A2A",
-          lick=True, thick=0.38):
-    width = width * FULL
-    b = np.array(base, float); dd = np.array(d, float) / np.linalg.norm(d)
-    gather(tongue(b, dd, length, width, side, flick, thick=thick), color, bone, glow)
-    if lick and length >= 0.09:
-        su = fframe(dd, side)[:, 0]
-        dl = dd - 0.75 * su; dl /= np.linalg.norm(dl)
-        gather(tongue(b + dd * length * 0.32 - su * width * 0.35, dl, length * 0.42, width * 0.42, -su, flick * 0.8,
-                      thick=thick, sub=3), color, bone, glow)
-    if heart:
-        ny = fframe(dd, side)[:, 1]
-        for sg in (1, -1):
-            gather(tongue(b + dd * 0.004 + ny * sg * width * thick * 0.6, dd, length * 0.6, width * 0.56, side,
-                          flick * 0.5, thick=0.3, rag=0.16, root=0.2, sub=3), FLAMEY, bone, "#FFD860")
-def back(base, d, length, width, bone, side, flick=0.45):
-    flame(base, d, length, width, bone, side, flick, heart=False, color=DEEP, glow="#FF5A22")
-def gather_all():
-    for i, ((bone, color, glow), shapes) in enumerate(groups.items()):
-        V, F, off = [], [], 0
-        for sv, sf in shapes:
-            V.append(sv); F.extend([[j + off for j in f] for f in sf]); off += len(sv)
-        k.add(f"flame{i}", (np.vstack(V), F), color, bone, fuse=False, glow=glow)
-
-
-# --- the great round body, red with wavy yellow bands of flame round it ---------------------------------------------
-def ball(V):
-    V = V.copy()
-    s = 1 + 0.05 * np.clip(-V[:, 2], 0, 1) - 0.06 * np.clip(V[:, 2], 0, 1) ** 2
-    V[:, 0] *= s; V[:, 1] *= s
-    return V
-k.add("body", ell(B, BR, deform=ball), RED, "body")
-k.add("neck", ell((0, -0.05, 0.605), (0.08, 0.072, 0.045)), RED, "head")
-k.add("collar", outward("collar", ring((0, -0.05, 0.61), 0.078, 0.022)), GREY, "body", fuse=False,
-      surface="leather")
-
-
-def bands(P):
-    """Two bands of flame round the body, each edge a wave in arc length round its axis."""
-    s = np.arctan2(P[:, 0] - B[0], -(P[:, 1] - B[1])) * BR[0]
-    z = P[:, 2]
-    def tongues(x, ph):
-        """Flame tongues of uneven sizes: rounded humps drawn to points, with a smaller wave over them."""
-        return np.maximum(np.sin(x + ph), 0) ** 1.6 + 0.4 * np.maximum(np.sin(2.3 * x + 2 * ph), 0) ** 1.8
-    up1 = 0.6
-    lo1 = 0.565 - 0.075 * tongues(s / 0.05, 0.4)                        # the upper band's tongues licking down
-    lo2 = 0.345 + 0.012 * np.sin(s / 0.05)
-    up2 = 0.37 + 0.085 * tongues(s / 0.055, 1.7)                       # the lower band's tongues licking up
-    e = 0.0035
-    return np.maximum(inside(z - up1, e) * inside(lo1 - z, e), inside(z - up2, e) * inside(lo2 - z, e)) * \
-        (np.abs(P[:, 0]) < 0.24)
-k.paint(lambda P: bands(P) * (P[:, 2] > 0.3) * (P[:, 2] < 0.6) * (np.hypot(P[:, 0], P[:, 1] - B[1]) > 0.1), YELLOW)
-
-# Two great red shoulder puffs either side of the head, each crowned with flames
-PUFF = np.array([0.185, 0.01, 0.6])
-k.add("puff", ell(PUFF, (0.105, 0.1, 0.095)), RED, "body", mirror=True)
-for s in (1, -1):
-    top = PUFF * (s, 1, 1) + (0.01 * s, 0.01, 0.08)
-    back(top + (0, 0.01, -0.01), (0.25 * s, 0.25, 1), 0.17, 0.06, "body", (s, 0.4, 0), flick=0.4)
-    flame(top, (0.35 * s, 0.1, 1), 0.15, 0.05, "body", side=(s, 0.4, 0), flick=0.4, color=DEEP, glow="#FF5A22")
-    flame(top + (0.04 * s, 0.0, -0.02), (0.8 * s, 0.2, 0.6), 0.11, 0.04, "body", side=(s, 0.4, 0), flick=0.35)
-
-# --- legs: pink thighs, dark grey shins, Magmar's red feet with three white claws ----------------------------------
-THIGH = np.array([0.135, -0.04, 0.25])
-k.add("thigh", ell(THIGH, (0.1, 0.105, 0.095)), PINK, "leg{s}", mirror=True)
-k.add("shin", tube([(0.13, -0.03, 0.18), (0.135, -0.035, 0.1), (0.137, -0.04, 0.05)], [0.052, 0.046, 0.044]), GREY,
-      "leg{s}", mirror=True)
-FOOT = np.array([0.14, -0.07, 0.034])
-k.add("foot", ell(FOOT, (0.066, 0.095, 0.034)), RED, "leg{s}", mirror=True)
-for i, a in enumerate((-30, 0, 30)):
-    d = unit(math.sin(math.radians(a)), -math.cos(math.radians(a)), -0.12)
-    k.add(f"toe{i}", cone(FOOT + d * 0.07 + (0, 0, -0.006), d, 0.048, 0.016), CLAW, "leg{s}", fuse=False,
-          mirror=True, surface="shell")
-# the colours meet crisply where thigh, shin and body join
-k.paint(lambda P: inside(P[:, 2] - 0.172, 0.0035) * (P[:, 2] > 0.08) * (np.abs(P[:, 0]) > 0.07), GREY,
-        on=["shin", "thigh"])
-
-# --- the cannons: a dark grey sleeve out of the shoulder, a yellow barrel flaring to five petals round a dark bore --
-CB = np.array([0.2, -0.07, 0.53])        # the barrel's root, inside the shoulder puff
-CD = unit(0.22, -1, -0.3)                # forward, a little out and down, so that both show from the front
-CL = 0.26                                 # the barrel's length
-R0, R1, RI, DEPTH = 0.06, 0.075, 0.05, 0.03
-k.add("sleeve", outward("sleeve", lathe(CB, CD, [(0, 0.0), (0.068, 0.0), (0.072, 0.03), (0.072, 0.075),
-                                                 (0.066, 0.1), (0, 0.1)])), GREY, "arm{s}", fuse=False,
-      mirror=True, surface="metal")
-k.add("barrel", outward("barrel", lathe(CB, CD, [(0, 0.08), (R0, 0.08), (R0, 0.15), (R1, CL - 0.01), (R1, CL),
-                                                 (RI, CL), (RI, CL - DEPTH), (0, CL - DEPTH)])), YELLOW,
-      "arm{s}", fuse=False, mirror=True, surface="metal")
-k.add("bore", outward("bore", plate(CB + CD * (CL - DEPTH + 0.003), CD, RI * 0.99, 0.004)), BORE, "arm{s}",
-      fuse=False, mirror=True, surface="metal")
-ca, cb = axes(CD)
-for i in range(5):
-    t = 2 * math.pi * (i + 0.25) / 5
-    o = ca * math.cos(t) + cb * math.sin(t)
-    tg = np.cross(CD, o)                                  # along the rim
-    dd = unit(*(CD * 0.9 + o * 0.45))                     # flaring forward and out from the barrel's end
-    nn = np.cross(tg, dd)                                 # the petal's face: (tg, dd, nn) right-handed
-    def squared(V):
-        V = boxy(3.5)(V); t = np.clip((V[:, 1] + 1) / 2, 0, 1)
-        V[:, 0] *= 0.85 + 0.2 * t                         # a little wider at its free end, a squared flap
-        V[:, 2] -= 0.9 * V[:, 0] ** 2                     # curved round the barrel's axis
-        return V
-    PV, PF = ell((0, 0, 0), (0.042, 0.056, 0.016), deform=squared, sub=3)
-    PV = PV @ np.stack([tg, dd, nn], axis=1).T + CB + CD * (CL - 0.06) + o * (R1 + 0.002) + dd * 0.045
-    k.add(f"petal{i}", outward("petal", (PV, PF)), PETAL,
-          "arm{s}", fuse=False, mirror=True, surface="metal")
-
-# --- the tail: pink, thick, back and out to +X, ending in a flame ---------------------------------------------------
-TAIL = [(0.0, 0.14, 0.32), (0.04, 0.26, 0.24), (0.11, 0.35, 0.22), (0.16, 0.4, 0.28)]
-k.add("tail", tube(TAIL, [0.075, 0.06, 0.045, 0.03]), PINK, "tail")
-TIP = np.array(TAIL[-1])
-back(TIP + (0, 0.01, 0.0), (0.45, 0.35, 1), 0.2, 0.065, "tail", (0, 1, 0), flick=0.5)
-for d, L, w in [((0.35, 0.2, 1), 0.17, 0.055), ((0.7, 0.4, 0.6), 0.13, 0.045)]:
-    flame(TIP, d, L, w, "tail", side=(0.5, 1, 0), flick=0.45, color=DEEP, glow="#FF5A22")
-
-# --- the head: small and sunk between the shoulders, a pink muzzle, a crest of flame half yellow, half red ---------
-k.add("head", ell(H, HR), RED, "head")
-k.add("brow", ell(H + (0, -0.02, 0.035), (0.07, 0.06, 0.045)), RED, "head")
-MUZ = np.array([0, -0.14, 0.632])
-k.add("muzzle", ell(MUZ, (0.055, 0.035, 0.04)), PINK, "head")
-# the face pink below the eyes, crisp under them
-k.paint(lambda P: inside(P[:, 2] - (0.655 + 0.12 * np.abs(P[:, 0])), 0.0035) * (P[:, 1] < H[1] - 0.02)
-        * (np.linalg.norm(P - H, axis=1) < 0.13) * (P[:, 2] > 0.6), PINK)
-# the crest: a red tongue and a yellow one beside it, swept back, with volume so it reads from the front
-CREST = H + (0, 0.01, 0.06)
-for s, col, glow, L in ((1, DEEP, "#FF5A22", 0.17), (-1, FLAMEY, "#FFD860", 0.15)):
-    gather(tongue(CREST + (0.006 * s, 0, 0), unit(0.03 * s, 0.5, 1), L, 0.032 * FULL, side=(0, 1, 0), flick=0.45,
-                  thick=0.9), col, "head", glow)
-
-# The thick lips: a dark line across the pink muzzle, wavering
-CL_, CLIP = srgb(LIP), srgb(PINK)
-def mouth(u, v):
-    c = np.tile(CLIP, (len(u), 1))
-    c[np.abs(v - 0.25 * np.cos(u * math.pi * 1.2)) < 0.42] = CL_
+def look(u, v):
+    c = np.tile(srgb("#E9EAEE"), (len(u), 1)); c[np.hypot((u + 0.05) / 0.2, (v + 0.2) / 0.44) < 1] = srgb("#17131A"); c[v > 0.16 + 0.62 * u] = srgb("#17131A")
     return c
-k.decal(MUZ + (0, -0.035, -0.004), (0, -1, 0.05), (0.04, 0.008), mouth, eps=0.003, rings=6, segs=60)
 
-# --- the eyes: Magmar's, narrower and fiercer under the red brow --------------------------------------------------
-HE = (0.023, 0.022)
-def eye_top(u):
-    return 0.1 + 0.32 * u                 # sloping down toward the nose: a glare
-EYE = [(u, eye_top(u)) for u in np.linspace(1, -1, 9)] + \
-      [(0.98 * math.cos(t), 0.98 * math.sin(t)) for t in np.linspace(math.pi * 1.06, math.pi * 1.94, 15)]
-de = unit(0.5, -0.85, 0.12)
-E = H + de * HR * 1.02 + (0, 0, 0.004)
-WHITE, CI, LID = np.array([1.0, 1.0, 1.0]), srgb(INK), srgb(RED)
-PUPIL = (-0.15, -0.35, 0.48, 0.55)
-def eye_open(u, v, pupil=PUPIL, top=eye_top):
-    c = np.tile(WHITE, (len(u), 1))
-    pu, pv, pa, pb = pupil
-    c[((u - pu) / pa) ** 2 + ((v - pv) / pb) ** 2 < 1] = CI
-    c[v > top(u) - 0.26] = CI
-    c[np.hypot(u, v) > 0.84] = CI
-    return c
-def eyes(state):
-    for side in (1, -1):
-        m = np.array([side, 1, 1.0])
-        c, n = E * m, de * m
-        flip = (lambda f: f) if side == 1 else (lambda f: (lambda u, v: f(-u, v)))
-        out_ = polygon([(side * u, v) for u, v in (EYE if side == 1 else EYE[::-1])])
-        k.decal(c, n, HE, flip(eye_look(state, eye_open, LID, CI)), eps=0.006, outline=out_, rings=20, segs=56)
 
-gather_all()
-k.build(voxel=0.0075, band=0.006)
-k.eye_states(eyes)
-k.export(out)
+def magmortar(src, out):
+    k = Kit(src, coat="skin"); b = g.Bird(k)
+    add_body(b); add_head(b); add_mouth(b); add_arms(b)
+    ob = b.build(voxel=0.0076, smooth=4, band=0.005, wband=0.03); ease(ob, {"arm": 0.7})
+    p, n = HC + (0.042, -0.083, -0.003), unit(0.42, -1, 0.0)
+    eyes5(b, k.name, [(p * (s, 1, 1), n * (s, 1, 1)) for s in (1, -1)], (0.031, 0.0235), EYE, look, GREYDK, "#E6E7EC", rim=INK, rimwide=1.13, cut=(0.12, 0.6), shut=0.9, lw=0.22)
+    add_fires(b)
+    k.export(out)
+
+
+if __name__ == "__main__":
+    magmortar(*args())
