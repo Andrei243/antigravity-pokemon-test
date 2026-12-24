@@ -15076,3 +15076,24 @@ fighter's song. The files are `Data/music/paldea/<name>.mml`; until one is writt
   Arven and the professor share their classes with others. The songs are the region's own folder's, so the same trainer
   met in another region brings what their class brings there, and no other region changes. The song is the same when a
   lost battle is tried again, a battle put down is taken up, or a recording is watched.
+
+## The title's two songs (2026-12-24)
+
+Decided on the user's word of 2026-12-24, after three takes of a new opening song: "There should be two songs, one for the
+opening and one for the select screen; for the opening the first take is perfect, make something new for the select screen."
+
+- **The opening** (`common/title`, "Title Opening"): the first take, note for note. It plays through the notice, the
+  fly-over shots, Giratina's reveal and the title waiting for a button. It is written to that film: its theme arrives with
+  the light on the lettering, 15.5 s after the notice begins.
+- **The select screen** is taken to be the title's menu: the saves' cards, NEW GAME and its questions, and whatever opens
+  from it. Its song (`common/title_menu`, "Title Menu") starts from its top with the button that leaves the title, over
+  the notices told before the menu too, once the opening's has faded (0.45 s: the mixer has no crossfade).
+- **What keeps the menu's song**: the options, the credits, MIGRATE, HOME, the gallery, the first look at the battle room,
+  and B out of the menu to the title. The jukebox, VERSUS and the battle room's battles bring it back when they are done.
+- **The loop**: the title left alone plays its opening again with the opening's song from the top, whichever song was
+  playing. The replay has no notice, so the song begins that much before the first shot and still meets the light.
+  The title waits thirty seconds, so the loop cuts the song some 44 s in; whoever wants the rest finds it in the jukebox.
+- **A new game** goes to the professor's song and a save to its place's, as before.
+- **The first start**: the opening's song begins again as CONTINUE leaves the options' page, since the notice begins then.
+- **In the jukebox** both are always unlocked: nobody gets there but through the title.
+- **How**: `TitleScreen` decides (`Song`, and `TakeSong`, which hands over a song to start once) and the engine plays it.

@@ -381,7 +381,7 @@ public partial class GameEngine
     {
         flow.Battle = null;
         PokemonModels.Trim(PokemonModels.ShownAtOnce);
-        AudioManager.PlayMusic(MusicRole.Title);
+        AudioManager.PlayMusic(flow.TitleScreen.Song);
         tell();
     }
 

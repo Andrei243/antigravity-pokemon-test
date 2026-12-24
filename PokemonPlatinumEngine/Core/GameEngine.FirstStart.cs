@@ -1,3 +1,4 @@
+using PokemonPlatinumEngine.Audio;
 using PokemonPlatinumEngine.Core.Diagnostics;
 using PokemonPlatinumEngine.UI;
 
@@ -42,6 +43,8 @@ public partial class GameEngine
         flow.FirstStartScreen.Close();
         Settings.Save();
         flow.State = GameState.Title;
+        // The opening's song is timed from the notice, which begins now
+        StartTheTitlesSong(MusicRole.Title);
     }
 
     internal sealed partial class Driver

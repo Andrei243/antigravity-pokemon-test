@@ -21,6 +21,8 @@ public partial class GameEngine
         flow.JukeboxReturn = returnTo;
         jukeboxResumeMusic = AudioManager.CurrentMusic;
         var heard = new HashSet<string>(AudioManager.Heard, StringComparer.Ordinal);
+        // Nobody comes here but through the title: its two songs have been heard, whatever an older save remembers
+        heard.UnionWith(JukeboxScreen.TitlesSongs());
         if (returnTo == GameState.Title)
             foreach (var slot in titleSlots)
                 if (slot.Save?.Heard is { } kept) heard.UnionWith(kept);

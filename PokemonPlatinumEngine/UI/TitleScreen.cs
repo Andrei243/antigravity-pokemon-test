@@ -163,6 +163,41 @@ public sealed class TitleScreen
     public TitlePhase Phase { get; private set; } = TitlePhase.Notice;
 
     /// <summary>
+    /// The title's song now: the opening's (<see cref="MusicRole.Title"/>), which the game starts with the notice and
+    /// which is timed to it (its theme arrives with the light on the lettering), and the menu's
+    /// (<see cref="MusicRole.TitleMenu"/>) from the button that opens the menu, or the notices before it, on. The menu
+    /// put away keeps its song until the opening plays again.
+    /// </summary>
+    public MusicRole Song { get; private set; } = MusicRole.Title;
+
+    // A song to start from its top, until the game takes it
+    private MusicRole? songAsked;
+
+    /// <summary>The song to start now, from its top, once; null while the one playing plays on.</summary>
+    public MusicRole? TakeSong()
+    {
+        var asked = songAsked;
+        songAsked = null;
+        return asked;
+    }
+
+    private void AskSong(MusicRole song)
+    {
+        Song = song;
+        songAsked = song;
+    }
+
+    /// <summary>
+    /// How long after the title falls idle the opening's song begins again (<see cref="SongFade"/> being the old one's
+    /// way out): so far before the fly-over shots as the notice is long, since the replay has no notice and the song is
+    /// timed with one.
+    /// </summary>
+    internal const float SongAgainAt = IdleTime - NoticeTime - SongFade;
+
+    /// <summary>What the mixer takes to fade a song out before the next one starts.</summary>
+    internal const float SongFade = AudioMixer.FadeOutTime;
+
+    /// <summary>
     /// Whether the notice stays whatever time and buttons say (plan 16 · T23): while the first run measures which preset
     /// the machine keeps, behind it. The engine sets it and clears it.
     /// </summary>
@@ -277,6 +312,7 @@ public sealed class TitleScreen
         Phase = phase;
         phaseTime = 0f;
         readyForTheLoop = false;
+        songForTheLoop = false;
         DeleteHold.Stop();
     }
 
@@ -291,7 +327,7 @@ public sealed class TitleScreen
 
     // How long before the opening plays again its first shot's ground is asked for, and whether it has been
     private const float AheadOfTheLoop = 3f;
-    private bool readyForTheLoop;
+    private bool readyForTheLoop, songForTheLoop;
 
     /// <summary>Moves the opening forward in time.</summary>
     public void Advance(float dt)
@@ -310,6 +346,13 @@ public sealed class TitleScreen
             case TitlePhase.Reveal when phaseTime >= RevealTime: Enter(TitlePhase.Idle); break;
             // Left alone, the title plays its opening again: the attract loop (the menu and its prompts wait for good)
             case TitlePhase.Idle when phaseTime >= IdleTime: Enter(TitlePhase.Journey); break;
+        }
+
+        // Its song begins again ahead of the film, so that the two meet as they did the first time
+        if (Phase == TitlePhase.Idle && phaseTime >= SongAgainAt && !songForTheLoop)
+        {
+            songForTheLoop = true;
+            AskSong(MusicRole.Title);
         }
     }
 
@@ -331,6 +374,8 @@ public sealed class TitleScreen
                 // What the player must know comes before the menu, as Platinum tells of a damaged save
                 Enter(notices.Count > 0 ? TitlePhase.Warning : TitlePhase.Menu);
                 SelectedIndex = 0;
+                // (opened again from a title that kept the menu's song, it plays on)
+                if (Song != MusicRole.TitleMenu) AskSong(MusicRole.TitleMenu);
                 AudioManager.PlaySound("select");
                 // As in the original, Giratina answers the button
                 if (PokemonDatabase.Get("Giratina") is { } giratina) AudioManager.PlayCry(giratina);

@@ -87,6 +87,10 @@ public class JukeboxScreen
             return new JukeboxEntry(song.Id, unlocked, how);
         }).ToList();
 
+    /// <summary>The title's two songs, the opening's and the menu's: every player has heard them on the way in, so they are never locked.</summary>
+    public static IEnumerable<string> TitlesSongs() =>
+        new[] { MusicRole.Title, MusicRole.TitleMenu }.Select(r => MusicDirector.Resolve(r, null, MusicLibrary.Exists)).OfType<string>();
+
     /// <summary>Every sound effect of the bank, in the order its document lists them.</summary>
     public static List<JukeboxEntry> Sounds() =>
         SoundBank.Names.Select(n => new JukeboxEntry(n, true, Array.Empty<JukeboxArrangement>())).ToList();
