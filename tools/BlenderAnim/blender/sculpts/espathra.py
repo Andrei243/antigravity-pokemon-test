@@ -1,191 +1,60 @@
-# Espathra sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Espathra (No. 956) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/espathra.py -- <the export's Espathra.glb> <out.glb>
-#
-# The design, from the references: a tall ostrich. Its largest mass is a great orange dome of a back over a white
-# underbody that fluffs out into a spiky white fringe at the chest; a row of pale triangles stands along the dome's rear
-# edge. Behind it hangs a train of feather frills, yellow over white, trailing nearly to the ground. A thick S of a
-# neck rises from the chest, banded orange and lilac, to a small head under a white hood of feathers with a jagged
-# rim like a broken eggshell; a lilac beak juts from under the hood and a ringed cyan eye sits on each side of it.
-# Long white legs with lilac bands, fat thighs hidden in the white underbody, lilac feet with pale claws.
-#
-# Grown from Flittle (sibling("flittle")): its colours, its frill (the skirt became the train and the fringe), its
-# spikes (the crown became the triangles) and its way of laying eyes on an ellipsoid.
+# From its two pictures: an ostrich that tells fortunes. A white cloth over its head to the eyes, a neck ringed in orange and violet, a great
+# round orange back with a scalloped edge, and behind it skirt after skirt of yellow and white. In the picture's pixels
+# (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, sheet, slab, hull, outward, srgb, inside, unit, eye_look, args, sibling)
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-FL = sibling("flittle")
-
-ORANGE, ORANGE_DK = "#F4A84A", "#E08E34"
-YELLOW, WHITE, CREAM = "#F4E66A", FL.WHITE, "#F2E6C4"
-LILAC, LILAC_DK = "#AE96DE", "#8E78C4"
-CYAN, CYAN_DK = "#5EE0E6", "#1E8C9C"
-INK = FL.INK
-
-# --- the frame ----------------------------------------------------------------------------------------------------
-BACK_C, BACK_R = np.array([0.0, 0.09, 0.71]), np.array([0.2, 0.25, 0.175])      # the orange dome
-BELLY_C, BELLY_R = np.array([0.0, 0.02, 0.62]), np.array([0.175, 0.205, 0.14])   # the white underbody
-HEAD_C, HEAD_R = np.array([0.0, -0.31, 0.975]), np.array([0.08, 0.097, 0.082])   # the hooded head
-NECK = [(0.0, -0.13, 0.61), (0.0, -0.26, 0.68), (0.0, -0.3, 0.79), (0.0, -0.26, 0.87), (0.0, -0.29, 0.93)]
-NECK_R = [0.054, 0.044, 0.04, 0.04, 0.044]
-EYE_DIR = unit(0.78, -0.55, 0.12)
-EYE_HALF = (0.031, 0.031)
-VOXEL = 0.0085
-
-
-def curve(pts, n=200):
-    """A Catmull-Rom curve through pts, sampled: (points, the share along it of each)."""
-    p = np.array(pts, float)
-    ext = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
-    P = []
-    for i in range(len(p) - 1):
-        p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
-        for t in np.linspace(0, 1, n // (len(p) - 1), endpoint=False):
-            P.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
-                            + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
-    P.append(p[-1])
-    P = np.array(P)
-    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
-    return P, s / s[-1]
-
-
-def neck_bands(P, pts=NECK, bands=((0.08, 0.27), (0.42, 0.6), (0.76, 0.93))):
-    """1 on the neck where its share along the curve falls in one of the lilac bands."""
-    C, t = curve(pts)
-    d = np.linalg.norm(P[:, None, :] - C[None], axis=2)
-    j = d.argmin(1)
-    near = d.min(1) < 0.065
-    share = t[j]
-    m = np.zeros(len(P))
-    for a, b in bands:
-        m = np.maximum(m, FL.inside(a - share, 0.004) * FL.inside(share - b, 0.004))
-    return m * near * (P[:, 2] > 0.6)
-
-
-def ring_eye(u, v):
-    """A ringed eye: a dark rim, a broad cyan ring, a white middle round a dark pupil, a glint."""
-    r = np.hypot(u, v)
-    c = np.tile(np.array([1.0, 1.0, 1.0]), (len(u), 1))
-    c[r > 0.42] = srgb(CYAN)
-    c[r > 0.84] = srgb(CYAN_DK)
-    c[np.hypot(u + 0.02, v) < 0.24] = srgb("#16303A")
-    c[np.hypot(u + 0.12, v - 0.12) < 0.08] = 1.0
-    return c
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+ORANGE, ORANGELT, ORANGEDK, WHITE, WHITEDK, YEL, YELLT, YELDK, VIOLET, VIOLETLT, VIOLETDK, CYAN, INK = "#F2A040", "#FAC884", "#C07420", "#F4F0F2", "#C8C2CC", "#EEE448", "#F8F29A", "#C2B828", "#B294CC", "#D8C2EA", "#7E60A0", "#38D0E0", "#17131A"
+B = L_.Short(262, 548, 0.00174, 0.82); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
 def espathra(src, out):
-    k = Kit(src, coat="fur")
-
-    # --- the body: an orange dome over a white underbody ---------------------------------------------------------------
-    k.add("back", ell(BACK_C, BACK_R), ORANGE, "body")
-    k.add("belly", ell(BELLY_C, BELLY_R), WHITE, "body")
-    k.add("chest", ell((0.0, -0.13, 0.6), (0.13, 0.11, 0.12)), WHITE, "body")
-    # the dome's edge: orange above a line lower at the back, white below
-    k.paint(lambda P: FL.inside(0.655 + 0.11 * np.clip(-P[:, 1], 0, 1) - 0.05 * np.clip(P[:, 1], 0, 1) - P[:, 2],
-                                0.004) * (P[:, 2] < 0.95), ORANGE)
-    k.paint(lambda P: FL.inside(P[:, 2] - (0.655 + 0.11 * np.clip(-P[:, 1], 0, 1) - 0.05 * np.clip(P[:, 1], 0, 1)),
-                                0.004) * (P[:, 2] > 0.4) * (P[:, 2] < 0.75) * (np.hypot(P[:, 0], P[:, 1] + 0.05) > 0.0),
-            WHITE, on=["back", "belly", "chest"])
-
-    # --- the neck: a thick S banded orange and lilac -------------------------------------------------------------------
-    k.add("neck", tube(NECK, NECK_R, seg=20, per=10), ORANGE, "head")
-    k.paint(neck_bands, LILAC, on=["neck"])
-
-    # --- the head: white above, lilac face below, a lilac beak ---------------------------------------------------------
-    k.add("skull", ell(HEAD_C, HEAD_R), WHITE, "head")
-    k.add("face", ell(HEAD_C + np.array([0, -0.035, -0.03]), (0.048, 0.06, 0.042)), LILAC, "head")
-    k.paint(lambda P: FL.inside(P[:, 2] - (HEAD_C[2] - 0.022 + 0.25 * (P[:, 1] - HEAD_C[1] + 0.02)), 0.003)
-            * (P[:, 2] > 0.9), LILAC, on=["skull", "face", "neck"])
-    k.add("beak", outward(tube([HEAD_C + (0, -0.07, -0.024), HEAD_C + (0, -0.14, -0.04), HEAD_C + (0, -0.19, -0.07)],
-                               [0.034, 0.023, 0.008], seg=20)), LILAC, "head", fuse=False, surface="shell")
-    k.add("beakline", outward(tube([HEAD_C + (0, -0.085, -0.04), HEAD_C + (0, -0.16, -0.058)],
-                                   [0.012, 0.006], seg=12)), LILAC_DK, "head", fuse=False, surface="shell")
-
-    # the hood's jagged rim: a short white skirt round the back and sides of the head, flaring a little
-    def hood(u, v):
-        t = -0.29 + 0.58 * u                                  # from the left side round the back to the right
-        th = 2 * math.pi * t + math.pi / 2
-        jag = np.abs(((u * 9) % 1.0) - 0.5) * 2              # points along the rim
-        r = HEAD_R[0] * 1.06 + 0.014 * v
-        z = 0.0 - (0.05 + 0.02 * jag) * v
-        return np.stack([HEAD_C[0] + r * np.cos(th) * 1.0, HEAD_C[1] + 0.006 + r * 1.15 * np.sin(th),
-                         HEAD_C[2] + z], axis=-1)
-    k.add("hood", outward(sheet(hood, 91, 6, 0.011)), WHITE, "head", fuse=False, surface="fur")
-    # a few feather points over the crown, laid back
-    for x, y in ((-0.03, 0.01), (0.03, 0.01), (0.0, 0.04)):
-        b = HEAD_C + np.array([x, y, HEAD_R[2] * 0.85])
-        k.add(f"plume{x}{y}", FL.spike(b, unit(x * 6, 1.0, 0.7), 0.045, 0.016), WHITE, "head", fuse=False,
-              surface="fur")
-
-    # --- the chest's spiky white fringe where the neck comes in -------------------------------------------------------
-    for i, a in enumerate(np.linspace(-150, -30, 6)):
-        r = math.radians(a)
-        d = unit(math.cos(r), math.sin(r) * 0.7, -0.35)
-        base = np.array([0.0, -0.13, 0.6]) + np.array([0.12 * math.cos(r), 0.1 * math.sin(r), -0.01])
-        k.add(f"fringe{i}", FL.spike(base - d * 0.02, d, 0.07, 0.022), WHITE, "body", fuse=False, surface="fur")
-
-    # --- the pale triangles along the dome's rear edge ---------------------------------------------------------------
-    for i, a in enumerate((-42, -21, 0, 21, 42)):
-        r = math.radians(a)
-        dirn = np.array([math.sin(r), math.cos(r), 0.0])
-        q = np.array([BACK_R[0] * dirn[0], BACK_R[1] * dirn[1], 0.03])
-        base = BACK_C + q * 0.95
-        nrm = (base - BACK_C) / BACK_R ** 2; nrm /= np.linalg.norm(nrm)
-        down = np.array([0, 0, -1.0]) - nrm * (-nrm[2]); down /= np.linalg.norm(down)
-        across = np.cross(nrm, down)
-        tri = slab([(-0.02, -0.042), (-0.02, 0.042), (0.075, 0.0)], base + nrm * 0.006, down, across, 0.03)
-        k.add(f"tri{i}", tri, CREAM, "body", fuse=False, surface="shell")
-
-    # --- the train: frills of yellow over white hanging behind, nearly to the ground ---------------------------------
-    TC = np.array([0.0, 0.08, 0.62])
-    k.add("trainy", FL.frill(TC, 0.17, 0.27, 0.02, 0.13, lobes=9, wave=0.02, arc=(-0.27, 0.27), thick=0.016),
-          YELLOW, "body", fuse=False, surface="fur")
-    k.add("trainw", FL.frill(TC, 0.16, 0.29, -0.06, 0.2, lobes=9, wave=0.022, phase=1.5, arc=(-0.24, 0.24),
-                             thick=0.016), WHITE, "body", fuse=False, surface="fur")
-    k.add("trainw2", FL.frill(TC, 0.14, 0.27, -0.12, 0.25, lobes=7, wave=0.022, phase=0.6, arc=(-0.2, 0.2),
-                              thick=0.016), WHITE, "body", fuse=False, surface="fur")
-    # the long plume falling behind, turned out to +X so its face shows
-    for name, col, off, ln, wd, th in (("plumey", YELLOW, 0.0, 0.42, 0.13, 0.018), ("plumew", WHITE, -0.012, 0.36,
-                                                                                      0.1, 0.022)):
-        root = np.array([0.03, 0.24, 0.56 + off])
-        d = unit(0.25, 0.45, -1.0)
-        w = unit(0.8, -0.55, 0.0)
-        outline = [(0, -0.3 * wd), (0.4 * ln, -0.5 * wd), (0.85 * ln, -0.4 * wd), (ln, 0.0), (0.85 * ln, 0.4 * wd),
-                   (0.4 * ln, 0.5 * wd), (0, 0.3 * wd)]
-        k.add(name, slab(outline, root, d, w, th), col, "body", fuse=False, surface="fur")
-
-    # --- the legs: fat white thighs in the underbody, tapering banded shins, lilac feet --------------------------------
-    for s in (1, -1):
-        side = "R" if s > 0 else "L"
-        k.add(f"thigh{side}", ell((0.075 * s, 0.03, 0.47), (0.07, 0.085, 0.1)), WHITE, f"leg{side}")
-        k.add(f"shin{side}", tube([(0.08 * s, 0.02, 0.42), (0.082 * s, -0.045, 0.27), (0.08 * s, 0.015, 0.075)],
-                                  [0.04, 0.028, 0.024], seg=16), WHITE, f"leg{side}")
-        k.add(f"foot{side}", ell((0.08 * s, -0.025, 0.035), (0.04, 0.06, 0.03)), LILAC, f"leg{side}")
-        for j, a in enumerate((-28, 0, 28)):
-            r = math.radians(a)
-            d = unit(math.sin(r) * s, -math.cos(r), -0.35)
-            base = np.array([0.08 * s, -0.06, 0.03]) + np.array([math.sin(r) * 0.028 * s, -0.012, 0.0])
-            k.add(f"claw{side}{j}", FL.spike(base, d, 0.04, 0.012), CREAM, f"leg{side}", fuse=False, surface="shell")
-    # two lilac bands on each shin, and the ankle lilac
-    for lo, hi in ((0.3, 0.345), (0.16, 0.205), (0.04, 0.09)):
-        k.paint(lambda P, lo=lo, hi=hi: FL.inside(lo - P[:, 2], 0.003) * FL.inside(P[:, 2] - hi, 0.003)
-                * (np.abs(P[:, 0]) > 0.035), LILAC, on=["shin", "foot"])
-
-    k.build(voxel=VOXEL, smooth=4, band=0.008, wband=0.05)
-
-    # --- the eyes: ringed cyan, one on each side of the hood ------------------------------------------------------------
-    lid = srgb(WHITE)
-
-    def eyes(state):
-        lk = eye_look(state, ring_eye, lid, INK, line=0.14)
-        for s in (1, -1):
-            de = EYE_DIR * np.array([s, 1, 1])
-            p = HEAD_C + de / np.linalg.norm(de / HEAD_R)
-            k.decal(p, de, EYE_HALF, (lambda u, v, s=s: lk(s * u, v)), eps=0.003, rings=20, segs=56)
-
-    k.eye_states(eyes)
-    k.export(out)
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=ORANGE: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("back", ell(at(296, 196, 0.0), (120 * Q, 100 * Q, 94 * Q), sub=6)); A("belly", ell(at(262, 256, 0.0), (106 * Q, 88 * Q, 76 * Q), sub=6), "body", WHITE)
+    # the neck in rings, the head, the cloth
+    G = np.array([at(*p) for p in ((178, 256, 0.0), (140, 246, 0.0), (106, 214, 0.0), (94, 166, 0.0), (102, 118, 0.0), (112, 72, 0.0))]); f = np.linspace(0, 5, 110); C = np.stack([np.interp(f, range(6), G[:, j]) for j in range(3)], 1)
+    for _ in range(40): C[1:-1] = (C[:-2] + 2 * C[1:-1] + C[2:]) / 4
+    for i, (a_, z_, c) in enumerate(((0, 12, VIOLET), (12, 40, ORANGE), (40, 58, VIOLET), (58, 86, ORANGE), (86, 97, VIOLET), (97, 110, ORANGE))): J(f"ring{i}", tube([C[j] for j in range(a_, min(z_ + 1, 110), 2)], [(24 - 8 * min(1, j / 60)) * Q for j in range(a_, min(z_ + 1, 110), 2)], seg=26, per=1), "head", c, "fur")
+    A("head", ell(at(98, 56, 0.0), (37 * Q, 32 * Q, 33 * Q), sub=5), "head", VIOLET); A("beak", T([(80, 64, 0.0), (58, 78, 0.0), (36, 94, 0.0)], [23, 14, 1.4], 26), "head", VIOLET)
+    c = np.array(at(106, 46, 0.0)); n_ = 72; V, F = [], []; edge = lambda a: 62 + 9 * math.cos(a) + 5 * math.sin(7 * a) if math.cos(a) > 0.02 else 62
+    for sh in (1.0, 0.90):
+        for i in range(15):
+            for j in range(n_): a = j * 2 * math.pi / n_; f_ = i / 14; f_ = f_ if math.cos(a) > 0.02 or f_ < 0.44 else 0.44 + (f_ - 0.44) * 0.03; dn = edge(a); r = 48 * math.sin(min(1.0, f_ * 1.7) * math.pi / 2) + 14 * max(0, f_ - 0.5) + 3.2 * math.sin(7 * a) * f_; z = 42 * math.cos(min(1.0, f_ * 1.7) * math.pi / 2) - max(0, f_ - 0.58) / 0.42 * dn; V.append(c + (E * math.cos(a) * r * 1.12 + N * math.sin(a) * r * 0.92) * Q * sh + UP * (z - (1 - sh) * 30 * (1 - f_)) * Q)
+    id_ = lambda s, i, j: s * 15 * n_ + i * n_ + j % n_
+    for i in range(14):
+        for j in range(n_): F += [[id_(0, i, j), id_(0, i + 1, j), id_(0, i + 1, j + 1), id_(0, i, j + 1)], [id_(1, i, j), id_(1, i, j + 1), id_(1, i + 1, j + 1), id_(1, i + 1, j)]]
+    F += [[id_(0, 14, j), id_(1, 14, j), id_(1, 14, j + 1), id_(0, 14, j + 1)] for j in range(n_)]; F += [[id_(0, 0, j + 1), id_(1, 0, j + 1), id_(1, 0, j), id_(0, 0, j)][::1] for j in range(n_)]; J("cloth", (np.array(V), F), "head", WHITE, "fur")
+    # ruff, scallops, skirts
+    for i in range(10): a = i * 2 * math.pi / 10; v = UP * math.cos(a) + N * math.sin(a); o = np.array(at(182, 258, 0.0)); J(f"ruff{i}", tube([o + v * 16 * Q, o + v * 30 * Q - E * 4 * Q, o + v * 48 * Q - E * 14 * Q], [13 * Q, 10 * Q, 0.9 * Q], seg=12, per=5), "body", WHITE, "fur")
+    def frill(n, x, y, r0, r1, ln, col, a0, a1, lobes, tilt, bone="body", dz=0.0):
+        """A skirt: a fan of cloth from a ring behind the body, its edge in soft lobes."""
+        o = np.array(at(x, y, dz)); ax_ = unit(*(E * math.cos(tilt) - UP * math.sin(tilt))); up_ = unit(*(UP * math.cos(tilt) + E * math.sin(tilt))); m_ = lobes * 10 + 1; V, F = [], []
+        for sh in (0, 1):
+            for i in range(8):
+                for j in range(m_): g_ = j / (m_ - 1); a = a0 + (a1 - a0) * g_; q = i / 7; w = math.sin(g_ * lobes * 2 * math.pi - math.pi / 2); r = r0 + (r1 - r0) * q ** 1.15 + 4.5 * w * q; l_ = ln * q * (0.955 + 0.045 * w); V.append(o + ax_ * (l_ - sh * 5) * Q + (up_ * math.cos(a) + N * math.sin(a)) * (r - sh * 3) * Q)
+        ix = lambda s, i, j: s * 8 * m_ + i * m_ + j
+        for i in range(7):
+            for j in range(m_ - 1): F += [[ix(0, i, j), ix(0, i + 1, j), ix(0, i + 1, j + 1), ix(0, i, j + 1)], [ix(1, i, j), ix(1, i, j + 1), ix(1, i + 1, j + 1), ix(1, i + 1, j)]]
+            F += [[ix(0, i, 0), ix(1, i, 0), ix(1, i + 1, 0), ix(0, i + 1, 0)], [ix(0, i, m_ - 1), ix(0, i + 1, m_ - 1), ix(1, i + 1, m_ - 1), ix(1, i, m_ - 1)]]
+        F += [[ix(0, 7, j), ix(1, 7, j), ix(1, 7, j + 1), ix(0, 7, j + 1)] for j in range(m_ - 1)] + [[ix(0, 0, j), ix(0, 0, j + 1), ix(1, 0, j + 1), ix(1, 0, j)] for j in range(m_ - 1)]; J(n, (np.array(V), F), bone, col, "fur")
+    frill("skY1", 320, 214, 74, 100, 118, YEL, -2.5, 2.5, 7, 0.62); frill("skW1", 332, 226, 66, 94, 164, WHITE, -2.3, 2.3, 6, 0.72); frill("skW2", 330, 244, 58, 80, 212, WHITE, -1.9, 1.9, 4, 0.98); frill("skY2", 316, 262, 48, 66, 208, YEL, -1.7, 1.7, 3, 1.12)
+    for i in range(11): a = -2.2 + 4.4 * i / 10; tl = 0.50; ax_ = unit(*(E * math.cos(tl) - UP * math.sin(tl))); up_ = unit(*(UP * math.cos(tl) + E * math.sin(tl))); o = np.array(at(296, 196, 0.0)); v = up_ * math.cos(a) * 1.02 + N * math.sin(a) * 1.02; J(f"lobe{i}", ell(o + ax_ * 76 * Q + v * 70 * Q, (27 * Q, 27 * Q, 24 * Q), sub=4), "body", ORANGE, "fur"); d_ = unit(*(ax_ * 0.72 + v * 0.7)); s_ = unit(*np.cross(d_, v)); p = o + ax_ * 72 * Q + v * 78 * Q + unit(*v) * 10 * Q; J(f"mark{i}", hull([p + d_ * 22 * Q + s_ * 13 * Q, p + d_ * 22 * Q - s_ * 13 * Q, p - d_ * 8 * Q] + [q_ + unit(*(v + ax_ * 0.4)) * 13 * Q for q_ in (p + d_ * 18 * Q + s_ * 9 * Q, p + d_ * 18 * Q - s_ * 9 * Q, p - d_ * 2 * Q)], merge=1), "body", ORANGELT, "fur")
+    # striped legs
+    for t, L, d, bn, K_ in (("L", [(300, 326, 0.050), (322, 372, 0.060), (312, 430, 0.065), (296, 486, 0.070)], 0.07, "legL", ((0, 0.16, VIOLET), (0.16, 0.46, WHITE), (0.46, 0.68, VIOLET), (0.68, 1, WHITE))), ("R", [(294, 330, -0.050), (276, 366, -0.060), (236, 392, -0.065), (208, 412, -0.065)], -0.065, "legR", ((0, 0.40, WHITE), (0.40, 0.62, VIOLET), (0.62, 1, WHITE)))):
+        P = np.array([at(*p) for p in L]); g_ = lambda s: np.array([np.interp(s * 3, range(4), P[:, j]) for j in range(3)]); [J(f"leg{t}{i}", tube([g_(s) for s in np.linspace(a_, z_, 7)], [(17 - 3 * a_) * Q] * 7, seg=20, per=2), bn, c, "fur") for i, (a_, z_, c) in enumerate(K_)]
+        x, y, _z = L[3]; J("foot" + t, T([(x, y, d), (x - 14, y + 24, d + 0.006), (x - 26, y + 40, d + 0.008)], [17, 19, 13], 24), bn, VIOLET, "fur"); [J(f"toe{t}{i}", T([(x - 20 + 12 * i, y + 32, d + 0.012 * i), (x - 36 + 12 * i, y + 50, d + 0.02 * i), (x - 48 + 14 * i, y + 58, d + 0.024 * i)], [10, 9.5, 3], 16), bn, WHITE, "shell") for i in (-1, 0.6)]
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.paint(lambda P: smoothstep(-1.4, 1.4, X(P)[:, 1] - 250 - 0.16 * (X(P)[:, 0] - 200) + 0.0022 * (X(P)[:, 0] - 260) ** 2 * (X(P)[:, 0] < 260)), WHITE, on=["back"]); b.paint(lambda P: smoothstep(1.4, -1.4, X(P)[:, 1] - 236 - 0.2 * (X(P)[:, 0] - 200)), ORANGE, on=["belly"]); b.paint(lambda P: 0.4 * smoothstep(280, 330, X(P)[:, 1]), WHITEDK, on=["belly"])
+    b.build(voxel=0.0072, smooth=4, band=0.003, wband=0.036)
+    EYE = [(math.cos(t), math.sin(t)) for t in np.linspace(0, 2 * math.pi, 25)[:-1]]
+    def look(u, v):
+        q = np.hypot(u, v); c = np.tile(srgb(WHITE), (len(u), 1)); c[q < 0.70] = srgb(CYAN); c[(q < 0.70) & (q > 0.52)] = srgb("#1C6E94"); c[q < 0.20] = srgb("#FFFFFF"); return c
+    L_.eyes(b, k, B, [(at(80, 50, 0.0), N * 0.94 - E * 0.34), (at(80, 50, 0.0), -N * 0.94 - E * 0.34)], (0.023, 0.025), EYE, look, VIOLETLT, rimwide=1.1, cut=(0.25, 0.3), shut=0.95, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
