@@ -1,151 +1,76 @@
-# Coalossal sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Coalossal (No. 839) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/coalossal.py -- <the export's Coalossal.glb> <out.glb>
-# Grown from rolycoly.py and carkol.py (sibling): the line's coal, its faceted stones and its heap of coals red-hot in
-# the cracks; Carkol's slanting white eyes and orange mouth grown into a furnace's jaw.
-#
-# The design, from the references: a giant of dark grey faceted stone standing upright. Its body a broad pear, the belly
-# in large plates, coming down between two great round thighs; short thick shins and wide feet with three claws. Arms
-# of faceted boulders, bent, the fists forward and down. The head low in front of the shoulders, a block with a flat
-# face: two white eyes under heavy brows slanting to the nose, a wide jaw glowing orange with jagged teeth; a round
-# stone like an ear on each side of the head. Out of the top of the head the heap of coal, red-hot in its cracks, a
-# tall cone (a third of the height). A tall pointed pillar of rock rises out of the back behind its left shoulder.
-# The body is the largest mass (the pictures overrule the brief's "the hump the largest mass").
-# The skeleton: body (0, 0, 0.45), arms (+-0.19, 0, 0.56), head (0, 0.02, 0.636), legs (+-0.1, 0, 0.24).
+# From its two pictures: a walking coal seam. Black rock in slabs at chest and thigh, a stub of a square jaw with the furnace showing behind
+# broken teeth, a long shard at one shoulder, and on its back a burning heap of coal piled to a point. In the picture's
+# pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, hull, slab, srgb, unit, eye_look, polygon, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-ro = sibling("rolycoly")
-rg = ro.rg
-
-GREY, GREY_LT, GREY_DK = "#4E4C52", "#5E5C64", "#3E3C42"
-EYE_W, EYE_INK, PUPIL = "#F4F2EE", "#1C1A20", "#2A2830"
-JAW, JAW_HI, JAW_RIM = "#FF7A1E", "#FFC23C", "#9A2A16"
-
-HEAD_C, HEAD_R = np.array([0.0, -0.1, 0.625]), (0.135, 0.125, 0.11)
-FRONT_N, FRONT_D = unit(0, -1, 0.04), 0.86
-FACE_HALF = (0.112, 0.08)
-EYE_OFF = np.array([0.05, 0.0, 0.032])
-EYE_HALF = (0.035, 0.025)
-EYE_PTS = [(1.0, 0.7), (-1.0, 0.1), (-0.9, -0.45), (-0.35, -0.9), (0.4, -0.88), (0.92, -0.35)]
-JAW_OFF = np.array([0.0, 0.0, -0.034])
-JAW_HALF = (0.08, 0.036)
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+ROCK_, ROCKLT, ROCKDK, COAL, COALLT, COALDK, FIRE, FIRELT, EMBER, WHITE, RED, INK = "#54504E", "#827C78", "#2E2B2B", "#3A3030", "#6A4A44", "#221B1C", "#F0421C", "#FFB02E", "#8E1C18", "#FAFAF6", "#D83A2A", "#17131A"
+B = L_.Short(276, 546, 0.00178, 0.88); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def stone(c, r, seed):
-    rs = np.random.RandomState(seed)
-    pl = rg.ball_planes(seed, jitter=0.04, turn=tuple(rs.rand(3) * 90))
-    return rg.stone(c, r, pl)
+def stone(b, n, P, bone, base, light, dark, merge=3, surface="shell"):
+    """A block with flat faces from its corners, each face shaded by the way it looks."""
+    V, F = hull(P, merge=merge); V = np.array(V); K = np.zeros((len(V), 3)); L = unit(*(N * 0.55 - E * 0.25 + UP * 0.6))
+    for f in F:
+        q = V[list(f)]; m = np.cross(q[1] - q[0], q[2] - q[0]); a = float(np.clip((m / max(1e-12, np.linalg.norm(m))) @ L, -1, 1)); K[list(f)] = srgb(base) * (1 - abs(a)) + srgb(light if a > 0 else dark) * abs(a)
+    b.add(n, (V, F), None, bone, tint=K, fuse=False, surface=surface)
 
 
-def eye_open(u, v):
-    out_r = polygon(EYE_PTS)
-    rr = np.sqrt(u * u + v * v)
-    lim = np.array([out_r(math.atan2(b, a)) for a, b in zip(u, v)])
-    c = np.tile(srgb(EYE_W), (len(u), 1))
-    c[((u + 0.28) / 0.3) ** 2 + ((v + 0.12) / 0.42) ** 2 < 1] = srgb(PUPIL)
-    c[rr > lim * 0.8] = srgb(EYE_INK)
-    return c
+def sharp(P, f=0.12):
+    """A line's corners kept: each is two points close by."""
+    P = [np.array(p, float) for p in P]; O = [P[0]]
+    for a, p, c in zip(P, P[1:], P[2:]): O += [p + (a - p) * f, p + (c - p) * f]
+    return O + [P[-1]]
 
 
-def jaw(u, v):
-    r = np.sqrt(u * u + v * v)
-    c = np.tile(srgb(JAW), (len(u), 1))
-    c[(u / 0.62) ** 2 + ((v + 0.05) / 0.55) ** 2 < 1] = srgb(JAW_HI)
-    c[r > 0.84] = srgb(JAW_RIM)
-    return c
+def ringed(c, rs, zs, n=10, q=0.2, sq=1.0):
+    return [np.array(c) + (E * math.cos(a) + N * math.sin(a) * sq) * r * Q - UP * z * Q for r, z in zip(rs, zs) for a in np.linspace(0, 2 * math.pi, n + 1)[:-1] + q]
+
+
+def rock(J, n, c, r, bone, base, light, dark, seed, count=15, up=1.0):
+    """A boulder: a hull of points scattered on an ellipsoid, each face in its own light."""
+    rs = np.random.RandomState(seed); i = np.arange(count) + 0.5; h = 1 - 2 * i / count; a = i * 2.39996 + rs.rand() * 6; s = np.sqrt(1 - h * h); D = np.stack([s * np.cos(a), s * np.sin(a), h], 1) + rs.normal(0, 0.13, (count, 3)); D = D / np.linalg.norm(D, axis=1)[:, None]
+    stone(J, n, [np.array(c) + E * d[0] * r[0] * Q + N * d[1] * r[1] * Q + UP * d[2] * r[2] * Q for d in D], bone, base, light, dark, 6)
 
 
 def coalossal(src, out):
-    k = Kit(src, coat="shell")
-    lot = ro.Lot()
-    # legs: great round thighs fused into the hips, short thick shins, wide feet with three claws
-    for s, bone in ((1, "legR"), (-1, "legL")):
-        lot.put(stone((s * 0.135, -0.005, 0.25), (0.135, 0.135, 0.145), 11 + (s > 0)), GREY, bone)
-        lot.put(stone((s * 0.13, -0.01, 0.1), (0.078, 0.08, 0.075), 21 + (s > 0)), GREY_DK, bone)
-        lot.put(rg.chunk((s * 0.135, -0.035, 0.032), (0.085, 0.1, 0.034), 31 + (s > 0), n=6, squash_bottom=0.0),
-                GREY_LT, bone)
-        for j, dx in enumerate((-0.05, 0.0, 0.05)):
-            b = np.array([s * 0.135 + dx * 1.1, -0.12, 0.02])
-            lot.put(hull([b + (-0.022, 0.03, -0.02), b + (0.022, 0.03, -0.02), b + (-0.02, 0.03, 0.022),
-                          b + (0.02, 0.03, 0.022), b + (0.0, -0.035, -0.012), b + (0.0, -0.02, 0.008)]),
-                    GREY_DK, bone)
-    # the body: a broad pear, the belly coming down between the thighs, its front in large lighter plates
-    lot.put(stone((0, 0.005, 0.37), (0.215, 0.185, 0.2), 41), GREY, "body")
-    lot.put(stone((0, 0.02, 0.56), (0.215, 0.165, 0.13), 42), GREY, "body")
-    for (x, z, r, t) in ((-0.075, 0.44, 0.07, 10), (0.075, 0.44, 0.07, 35), (-0.07, 0.31, 0.068, 20),
-                         (0.07, 0.31, 0.068, 5), (0.0, 0.22, 0.06, 15), (0.0, 0.52, 0.06, 0)):
-        p = np.array([x, 0.0, z])
-        # the belly's surface ahead of the point, as the pear's ellipsoid has it
-        y = -0.185 * math.sqrt(max(0.05, 1 - (x / 0.215) ** 2 - ((z - 0.37) / 0.2) ** 2)) + 0.005
-        n = unit(x / 0.215 ** 2, y / 0.185 ** 2, (z - 0.37) / 0.2 ** 2)
-        lot.put(ro.plate(np.array([x, y + 0.004, z]), n, r, 0.016, t), GREY_LT, "body")
-    # the arms: boulders, bent, the fists forward and down in front of the belly
-    for s, bone in ((1, "armR"), (-1, "armL")):
-        lot.put(stone((s * 0.2, 0.0, 0.6), (0.095, 0.09, 0.09), 51 + (s > 0)), GREY, bone)
-        lot.put(stone((s * 0.265, -0.06, 0.5), (0.072, 0.075, 0.08), 53 + (s > 0)), GREY_DK, bone)
-        lot.put(stone((s * 0.255, -0.15, 0.43), (0.068, 0.08, 0.066), 55 + (s > 0)), GREY, bone)
-        lot.put(stone((s * 0.24, -0.215, 0.39), (0.072, 0.066, 0.07), 57 + (s > 0)), GREY_LT, bone)
-        for j, dx in enumerate((-0.035, 0.0, 0.035)):
-            lot.put(stone((s * (0.24 + dx), -0.27, 0.37 + 0.006 * j), (0.026, 0.026, 0.028), 60 + j + 3 * (s > 0)),
-                    GREY_DK, bone)
-    # the pillar of rock out of the back behind the left shoulder, leaning back and out
-    b0, b1 = np.array([-0.07, 0.12, 0.5]), np.array([-0.14, 0.27, 0.9])
-    rs = np.random.RandomState(7)
-    pts = []
-    for t, hw in ((0.0, 0.07), (0.45, 0.058), (0.85, 0.034)):
-        c = b0 * (1 - t) + b1 * t
-        for i in range(5):
-            th = 2 * math.pi * i / 5 + 0.3 * t
-            pts.append(c + hw * (0.85 + 0.3 * rs.rand()) * np.array([math.cos(th), math.sin(th), 0]))
-    pts.append(b1)
-    lot.put(hull(pts), GREY, "body")
-    # the head: a faceted block with a flat face, a round stone like an ear on each side
-    planes = rg.ball_planes(71, jitter=0.035, turn=(9, 27, 14), keep_off=(FRONT_N, 34))
-    planes.append((FRONT_N, FRONT_D))
-    lot.put(rg.stone(HEAD_C, HEAD_R, planes), GREY, "head")
-    for s in (1, -1):
-        lot.put(stone((s * 0.125, -0.05, 0.705), (0.05, 0.05, 0.058), 75 + (s > 0)), GREY, "head")
-        # the brow: a heavy block over the eye, sloping down to the nose
-        e = HEAD_C + np.array([s * 0.05, -0.12, 0.068])
-        lot.put(hull([e + (s * 0.04, 0.03, 0.018), e + (s * 0.04, -0.01, 0.018), e + (s * 0.04, -0.012, -0.004),
-                       e + (-s * 0.036, 0.03, -0.004), e + (-s * 0.036, -0.012, -0.016),
-                       e + (-s * 0.036, -0.012, 0.004), e + (s * 0.04, 0.03, -0.01), e + (-s * 0.036, 0.03, -0.022)]),
-                GREY_DK, "head")
-    # the heap of red-hot coal out of the top of the head
-    ro.heap(k, lot, (0.0, -0.04, 0.715), 0.128, (0.0, -0.01, 0.99), 58, 0.03, 23, "head", fat=1.0, shrink=0.45)
-    lot.flush(k, "coal")
-    # a thin fused plate on the face's facet for the eyes and the jaw
-    sc, sn = rg.plane_world(HEAD_C, HEAD_R, FRONT_N, FRONT_D)
-    up = np.array([0, 0, 1.0]) - sn * sn[2]; up /= np.linalg.norm(up)
-    ex = np.cross(up, sn)
-    outline = [(FACE_HALF[0] * math.cos(a) / max(abs(math.cos(a)), abs(math.sin(a))) ** 0.25,
-                FACE_HALF[1] * math.sin(a) / max(abs(math.cos(a)), abs(math.sin(a))) ** 0.25)
-               for a in np.linspace(0, 2 * math.pi, 24, endpoint=False)]
-    k.add("face", slab(outline, sc - sn * 0.004, ex, up, 0.012), GREY, "head", surface="shell")
-    front = sc + sn * 0.002
-    # the jaw glowing orange, its teeth hanging from its top edge (in every state)
-    jc = front + ex * JAW_OFF[0] + up * JAW_OFF[2]
-    k.decal(jc, sn, JAW_HALF, jaw, up=up, eps=0.002, rings=14, segs=64)
-    for j, du in enumerate((-0.56, -0.19, 0.19, 0.56)):
-        tc = jc + ex * du * JAW_HALF[0] + up * 0.62 * JAW_HALF[1]
-        k.decal(tc, sn, (0.014, 0.016), GREY, up=up, eps=0.0035, rings=6, segs=24,
-                outline=polygon([(-1, 1), (1, 1), (0, -1)]))
-    k.build(voxel=0.004, smooth=2)
-    def lay(state):
-        look = eye_look(state, eye_open, srgb(GREY), srgb(EYE_INK))
-        for s in (1, -1):
-            c = front + ex * s * EYE_OFF[0] + up * EYE_OFF[2]
-            if s > 0:
-                k.decal(c, sn, EYE_HALF, look, up=up, eps=0.0022, rings=20, segs=56, outline=polygon(EYE_PTS))
-            else:
-                k.decal(c, sn, EYE_HALF, lambda u, v: look(-u, v), up=up, eps=0.0022, rings=20, segs=56,
-                        outline=polygon([(-a, b) for a, b in EYE_PTS]))
-    k.eye_states(lay)
-    k.export(out)
+    k = Kit(src, coat="shell"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=ROCK_: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    P3 = lambda G: [np.array(at(*p)) for p in G]; R_ = lambda n, x, y, d, rx, ry, rd, bone, seed, count=15: rock(b, n, at(x, y, d), (rx, rd, ry), bone, ROCK_, ROCKLT, ROCKDK, seed, count)
+    A("body", ell(at(258, 350, -0.02), (112 * Q, 96 * Q, 124 * Q), sub=5), "body", ROCKDK); A("jawb", ell(at(218, 210, 0.07), (42 * Q, 34 * Q, 34 * Q), sub=4), "head", ROCKDK)
+    # slabs of the trunk
+    for i, (G, d) in enumerate((([(176, 278), (236, 266), (244, 330), (232, 366), (180, 364), (166, 320)], 0.135), ([(246, 266), (312, 262), (330, 300), (314, 358), (250, 366), (244, 320)], 0.135), ([(204, 382), (270, 372), (312, 380), (318, 420), (296, 462), (232, 466), (200, 430)], 0.15), ([(150, 300), (176, 300), (180, 372), (200, 392), (190, 440), (150, 410), (140, 350)], 0.075), ([(326, 280), (356, 290), (362, 360), (330, 392), (314, 370), (330, 320)], 0.075))): m_ = np.mean(G, axis=0); stone(b, f"slab{i}", P3([(x, y, d) for x, y in G] + [(x + (x - m_[0]) * 0.10, y + (y - m_[1]) * 0.10, d - 0.10) for x, y in G] + [(m_[0] - 8, m_[1] - 10, d + 0.030)]), "body", ROCK_, ROCKLT, ROCKDK, 3)
+    R_("back", 262, 330, -0.10, 104, 112, 70, "body", 5, 20); R_("rump", 262, 440, -0.05, 104, 56, 92, "body", 9, 18)
+    R_("ribR", 338, 322, 0.045, 38, 60, 60, "body", 8); R_("ribL", 170, 330, 0.03, 36, 56, 60, "body", 7); R_("mid", 246, 370, 0.075, 40, 30, 36, "body", 12)
+    # shoulders with their shards, the arms
+    R_("shR", 392, 214, 0.0, 56, 58, 54, "body", 3, 17); R_("shR2", 356, 236, 0.03, 40, 40, 46, "body", 14); stone(b, "shard", P3([(370, 200, 0.055), (426, 198, 0.050), (372, 196, -0.05), (424, 190, -0.05), (404, 100, 0.030), (438, 96, 0.026), (406, 100, -0.03), (436, 96, -0.03), (420, 54, 0.012), (434, 58, 0.010), (424, 54, -0.012), (396, 130, 0.045)]), "body", ROCK_, ROCKLT, ROCKDK, 3)
+    R_("shL", 164, 246, -0.01, 34, 50, 50, "body", 21); stone(b, "earL", P3([(146, 226, 0.04), (190, 226, 0.03), (146, 226, -0.06), (190, 226, -0.06), (150, 146, 0.02), (186, 150, 0.02), (152, 146, -0.05), (184, 150, -0.05), (142, 190, 0.0), (194, 190, 0.0)]), "body", ROCK_, ROCKLT, ROCKDK, 3)
+    R_("upR", 424, 250, 0.03, 34, 34, 34, "armR", 31); R_("foreR", 450, 278, 0.06, 40, 36, 38, "armR", 32); [R_(f"finR{i}", x, y, d, 15, 19, 14, "armR", 40 + i, 11) for i, (x, y, d) in enumerate(((478, 306, 0.075), (462, 316, 0.095), (440, 318, 0.10), (424, 300, 0.10)))]; R_("upL", 142, 284, 0.03, 32, 34, 34, "armL", 33); R_("foreL", 114, 306, 0.06, 40, 36, 38, "armL", 34); [R_(f"finL{i}", x, y, d, 15, 18, 14, "armL", 50 + i, 11) for i, (x, y, d) in enumerate(((84, 324, 0.07), (96, 338, 0.09), (116, 342, 0.10), (136, 326, 0.10)))]
+    # legs
+    R_("thR", 386, 398, 0.05, 66, 76, 62, "legR", 61, 20); R_("shinR", 384, 470, 0.05, 44, 36, 44, "legR", 62); R_("thL", 168, 416, 0.03, 50, 66, 56, "legL", 63, 20); R_("shinL", 178, 474, 0.035, 38, 34, 40, "legL", 64)
+    for t, x, y, d in (("R", 384, 510, 0.06), ("L", 172, 500, 0.045)): R_("foot" + t, x, y, d, 54, 24, 46, "leg" + t, 70, 17); [R_(f"toe{t}{i}", x - 44 + 29 * i, y + 16, d + 0.070 - 0.006 * abs(i - 1.5), 17, 14, 17, "leg" + t, 74 + i, 11) for i in range(4)]
+    # the head: a brow and a jaw with the furnace between
+    stone(b, "brow", P3([(168, 188, 0.12), (184, 152, 0.10), (236, 138, 0.09), (262, 156, 0.075), (268, 206, 0.07), (178, 206, 0.185), (232, 208, 0.185), (184, 164, 0.17), (236, 156, 0.165), (172, 196, 0.17), (244, 196, 0.175), (258, 176, 0.13), (190, 150, 0.02), (250, 150, 0.0)]), "head", ROCK_, ROCKLT, ROCKDK, 2); stone(b, "jaw", P3([(178, 246, 0.17), (184, 262, 0.15), (236, 262, 0.15), (250, 236, 0.17), (180, 240, 0.195), (240, 240, 0.195), (270, 214, 0.08), (262, 250, 0.06), (180, 250, 0.09), (200, 264, 0.18), (228, 264, 0.18)]), "head", ROCK_, ROCKLT, ROCKDK, 2); R_("cheek", 264, 210, 0.075, 24, 38, 36, "head", 90)
+    J("maw", ell(at(212, 224, 0.126), (42 * Q, 32 * Q, 19 * Q), sub=4), "head", FIRELT, "skin"); [J(f"tooth{i}", hull(P3([(x - w, y, 0.196), (x + w, y, 0.196), (x + 1, y + h, 0.190), (x - w, y, 0.170), (x + w, y, 0.170)]), merge=1), "head", ROCKDK, "shell") for i, (x, y, w, h) in enumerate(((190, 206, 6, 14), (208, 207, 6, 9), (226, 208, 6, 15), (198, 242, 6, -14), (218, 242, 6, -10), (234, 240, 5, -13)))]
+    # the burning heap
+    for i, (y, r) in enumerate(((190, 66), (150, 56), (110, 40), (72, 24), (44, 12))): J(f"fire{i}", ell(at(290 + i, y, -0.055), (r * Q, r * Q, 30 * Q), sub=4), "body", FIRE if i < 3 else EMBER, "skin")
+    rs = np.random.RandomState(4); lev = 13
+    for j in range(lev):
+        y = 206 - j * 14.6; r = 80 * (1 - j / (lev - 0.4)) ** 0.82; n_ = max(1, int(r * 6.28 / 23)); 
+        for i in range(n_):
+            a = (i + 0.5 * (j % 2) + 0.25 * rs.rand()) * 2 * math.pi / n_; w = 10.5 + 4 * rs.rand(); hot = rs.rand() < 0.26 - 0.015 * j; c = np.array(at(290 + j * 0.3, y + 4 * rs.rand(), -0.055)) + (E * math.cos(a) + N * math.sin(a)) * r * Q; rock(b, f"coal{j}_{i}", c, (w, w, w * 0.92), "body", EMBER if hot else COAL, FIRE if hot else COALLT, "#5A1414" if hot else COALDK, 100 + 31 * j + i, 9)
+    A("eyeR", ell(at(228, 178, 0.172), (19 * Q, 11 * Q, 15 * Q), sub=4), "head", ROCK_); A("eyeL", ell(at(186, 180, 0.172), (15 * Q, 11 * Q, 14 * Q), sub=4), "head", ROCK_)
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    b.build(voxel=0.0080, smooth=4, band=0.0035, wband=0.034)
+    EYE = [(-0.98, -0.30), (-0.2, 0.15), (0.6, 0.62), (0.98, 0.70), (0.85, -0.45), (0.1, -0.72), (-0.7, -0.68)]
+    def look(u, v):
+        c = np.tile(srgb(WHITE), (len(u), 1)); c[np.hypot((u + 0.25) / 0.36, (v + 0.2) / 0.5) < 1] = srgb(INK); c[u > 0.62] = srgb(RED); return c
+    L_.eyes(b, k, B, [(at(228, 178, 0.17), N * 0.97 + E * 0.1), (at(186, 180, 0.17), N * 0.97 - E * 0.24)], (0.024, 0.021), EYE, look, ROCKLT, rimwide=1.1, cut=(0.2, 0.25), shut=0.9, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    coalossal(src, out)
+    coalossal(*args())
