@@ -1,150 +1,61 @@
-# Calyrex sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Calyrex (No. 898) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/calyrex.py -- <the export's Calyrex.glb> <out.glb>
-#
-# From the references: a small pale king floating in the air under a great dark green bulb of a head, wider than it
-# is tall and the largest mass by far, a pale lavender cap on its top with notches round its edge. Four pale sepals
-# hold the bulb as a calyx holds a bud: a pair rising from the brow up the bulb's front nearly to its top, a pair from
-# under its sides curving out and up. Under the bulb's front a small pale face with a long muzzle and narrow blue eyes
-# under a level lid. A collar of dark green beads round the neck, each with a blue diamond and a white heart, its end
-# rolled up behind the left cheek. A small pale body, a skirt of pointed leaves round the waist (dark green with
-# lavender middles), short pale arms with small hands held forward, and two long thin pale legs ending in points.
-# Masses ranked from the pictures: the bulb, the skirt, the collar, the body, the face, the legs.
-# Ratios (3D picture, the sepals included): bulb width / height 0.64 (built 0.6), bulb height / height 0.44 (0.43),
-# legs below the skirt / height 0.26 (0.27), face height / height 0.13 (0.14).
-# Bones: body (0, 0, 0.525); head (0, 0, 0.625); arms (+-0.05, 0, 0.575); legs (+-0.025, 0, 0.435).
+# From its two pictures: a small tired king under a very great crown. A bulb of deep green twice its own height, cleft and starred with lilac,
+# held in four white antlers; a fine sheep's face looking down its nose, a ruff of green beads with blue facets, a skirt of
+# petals and two thin legs. In the picture's pixels (560) on latias.py's shortened Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, hull, slab, outward, srgb, inside, unit, polygon, eye_look, args, axes, \
-    sibling
+from sculptkit import Kit, ell, tube, hull, lathe, smoothstep, unit, outward, srgb, args, sibling
 
-lv = sibling("larvitar")              # the eye cut by a lid
-
-BULB, CAP, PALE, SHADE = "#215E4C", "#A9AEE2", "#EDEBE4", "#D8D6D0"
-BEAD, DIAMOND, HEART = "#1E5446", "#3C5EC2", "#EEF0F8"
-LEAF, LEAFMID = "#1E5A48", "#9AA4DE"
-IRIS = srgb("#4C78D8")
-
-BC, BR = np.array([0.0, 0.02, 0.84]), np.array([0.272, 0.222, 0.19])      # the bulb
-H, HR = np.array([0.0, -0.1, 0.6]), np.array([0.064, 0.068, 0.057])       # the face's skull
-NECK_C, RING_R = np.array([0.0, -0.015, 0.548]), 0.072                    # the collar's ring
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+GREEN, GREENLT, GREENDK, CREAM, CREAMDK, WHITE, LILAC, LILACDK, BLUE, BLUELT, GEM, INK = "#0E6A50", "#3E9478", "#08402F", "#F0EADC", "#C2B8A4", "#FAF8F4", "#B4B2E0", "#8682BE", "#1E4A9C", "#6E9AE0", "#A8C4F0", "#17131A"
+B = L_.Short(278, 492, 0.0021, 0.94); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def join(*shapes):
-    V, F, off = [], [], 0
-    for sv, sf in shapes:
-        V.append(sv); F.extend([[i + off for i in f] for f in sf]); off += len(sv)
-    return np.vstack(V), F
+def stone(b, n, P, bone, base, light, dark, merge=3, surface="shell"):
+    """A block with flat faces from its corners, each face shaded by the way it looks."""
+    V, F = hull(P, merge=merge); V = np.array(V); K = np.zeros((len(V), 3)); L = unit(*(N * 0.55 - E * 0.25 + UP * 0.6))
+    for f in F:
+        q = V[list(f)]; m = np.cross(q[1] - q[0], q[2] - q[0]); a = float(np.clip((m / max(1e-12, np.linalg.norm(m))) @ L, -1, 1)); K[list(f)] = srgb(base) * (1 - abs(a)) + srgb(light if a > 0 else dark) * abs(a)
+    b.add(n, (V, F), None, bone, tint=K, fuse=False, surface=surface)
 
 
-def bead(k, name, c, r, out_dir):
-    """A bead of the collar: a dark green ball, a blue diamond on its outer face and a white heart in it."""
-    k.add(name, ell(c, (r, r, r), sub=3), BEAD, "body", fuse=False, surface="shell")
-    n = unit(*out_dir)
-    a, b = axes(n)                              # a level, b up across the face
-    up = np.array([0, 0, 1.0]) - n * n[2]; up /= np.linalg.norm(up)
-    side = np.cross(n, up)
-    for nm, colour, s, lift, t in (("dia", DIAMOND, 0.72, 0.0, 0.007), ("heart", HEART, 0.34, 0.004, 0.006)):
-        p0 = c + n * (r * 0.9 + lift)
-        pts = []
-        for dx, dz in ((0, 1), (1, 0), (0, -1), (-1, 0)):
-            q = p0 + side * dx * r * s * 0.75 + up * dz * r * s
-            pts += [q - n * t / 2, q + n * t / 2]
-        k.add(name + nm, hull(pts), colour, "body", fuse=False, surface="shell")
+def sharp(P, f=0.12):
+    """A line's corners kept: each is two points close by."""
+    P = [np.array(p, float) for p in P]; O = [P[0]]
+    for a, p, c in zip(P, P[1:], P[2:]): O += [p + (a - p) * f, p + (c - p) * f]
+    return O + [P[-1]]
 
 
-def leaf_outline(L, W, n=12):
-    t = np.linspace(0, 1, n)
-    w = W * np.sin(np.pi * np.clip(t * 0.92 + 0.04, 0, 1)) ** 0.7 * (1 - 0.35 * t)
-    return [(L * a, b) for a, b in zip(t, w)] + [(L * a, -b) for a, b in zip(t[::-1][1:-1], w[::-1][1:-1])]
+def ringed(c, rs, zs, n=10, q=0.2, sq=1.0):
+    return [np.array(c) + (E * math.cos(a) + N * math.sin(a) * sq) * r * Q - UP * z * Q for r, z in zip(rs, zs) for a in np.linspace(0, 2 * math.pi, n + 1)[:-1] + q]
 
 
 def calyrex(src, out):
-    k = Kit(src, coat="leaf")
-
-    # --- the bulb: the great dark green head, a pale lavender cap with notches -------------------------------------
-    k.add("bulb", ell(BC, BR), BULB, "head", surface="leaf")
-    def cap_outline(th):
-        return 1.0 - 0.22 * abs(math.sin(2.5 * th)) ** 2
-    k.decal(BC + (0, 0, BR[2]), (0, 0, 1), (0.135, 0.12), CAP, up=(0, -1, 0), eps=0.003, rings=12, segs=80,
-            outline=cap_outline, surface="leaf")
-
-    # --- the face under the bulb's front: a small skull, a long muzzle forward and down ---------------------------
-    k.add("skull", ell(H, HR), PALE, "head", surface="skin")
-    def taper(V):
-        V = V.copy()
-        t = np.clip(-V[:, 1], 0, 1)
-        V[:, 0] *= 1 - 0.45 * t; V[:, 2] *= 1 - 0.4 * t
-        return V
-    k.add("muzzle", ell((0, -0.168, 0.578), (0.04, 0.06, 0.035), rot=(-12, 0, 0), deform=taper), PALE, "head",
-          surface="skin")
-    k.add("neck", tube([(0, -0.03, 0.52), (0, -0.06, 0.575)], [0.034, 0.034]), PALE, "head", surface="skin")
-
-    # --- the body, small and pale --------------------------------------------------------------------------------
-    k.add("chest", ell((0, -0.01, 0.48), (0.064, 0.058, 0.08)), PALE, "body", surface="skin")
-    k.add("hips", ell((0, 0.0, 0.415), (0.046, 0.044, 0.045)), PALE, "body", surface="skin")
-    # short arms forward and down, small round hands in front of the belly
-    for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0])
-        k.add("arm" + side, tube([np.array((0.05, -0.0, 0.565)) * m, np.array((0.085, -0.035, 0.52)) * m,
-                                  np.array((0.08, -0.08, 0.485)) * m], [0.021, 0.02, 0.019]), PALE, "arm" + side,
-              surface="skin")
-        k.add("hand" + side, ell(np.array((0.078, -0.093, 0.478)) * m, (0.022, 0.022, 0.02)), PALE, "arm" + side,
-              surface="skin")
-    # two long thin legs ending in points
-    k.add("leg", tube([(0.026, 0.0, 0.43), (0.03, -0.004, 0.3), (0.03, -0.008, 0.162)], [0.023, 0.02, 0.018]),
-          PALE, "leg{s}", mirror=True, surface="skin")
-
-    # --- the four sepals: a pair up the bulb's front from the brow, a pair out from under its sides ---------------
-    k.add("sepal", outward(blade([(0.04, -0.13, 0.64), (0.056, -0.2, 0.72), (0.066, -0.232, 0.82),
-                                  (0.064, -0.212, 0.92), (0.052, -0.155, 0.99)],
-                                 [0.017, 0.021, 0.021, 0.016, 0.004], (0, 1, 0), 0.6)),
-          PALE, "head", fuse=False, mirror=True, surface="leaf")
-    k.add("sidesepal", outward(blade([(0.18, 0.0, 0.66), (0.25, -0.02, 0.69), (0.3, -0.03, 0.77),
-                                      (0.322, -0.032, 0.87)], [0.02, 0.025, 0.019, 0.004], (0, 1, 0), 0.55)),
-          PALE, "head", fuse=False, mirror=True, surface="leaf")
-
-    # --- the skirt: pointed leaves round the waist, out and down, dark green with lavender middles ----------------
-    for i, az in enumerate((32, 72, 115, 158, -32, -72, -115, -158)):
-        a = math.radians(az)
-        o = np.array([math.sin(a), -math.cos(a), 0.0])
-        d = unit(*(o * 0.88 + np.array([0, 0, -0.48])))
-        tang = np.cross((0, 0, 1.0), o)
-        root = np.array([0, -0.005, 0.475]) + o * 0.05
-        ez = tang
-        k.add(f"leaf{i}", slab(leaf_outline(0.13, 0.034), root, d, ez, 0.012), LEAF, "body", fuse=False,
-              surface="leaf")
-        k.add(f"leafmid{i}", slab(leaf_outline(0.095, 0.02), root + d * 0.016, d, ez, 0.018), LEAFMID, "body",
-              fuse=False, surface="leaf")
-
-    # --- the collar: a ring of beads round the neck, its end rolled up behind the left cheek ----------------------
-    n = 0
-    for j in range(10):
-        a = 2 * math.pi * j / 10 + math.pi / 10
-        o = np.array([math.sin(a), -math.cos(a), 0.0])
-        c = NECK_C + o * RING_R + np.array([0, 0, 0.008 * math.cos(a)])
-        bead(k, f"bead{n}", c, 0.03, o + np.array([0, 0, 0.25])); n += 1
-    for c, r in (((-0.098, 0.025, 0.592), 0.024), ((-0.09, 0.04, 0.628), 0.018)):
-        bead(k, f"bead{n}", np.array(c), r, (-1, -0.3, 0.3)); n += 1
-
-    k.build(voxel=0.0055, smooth=4, band=0.005)
-
-    # --- the eyes: narrow, blue, under a level pale lid --------------------------------------------------------
-    de = unit(0.6, -0.76, 0.06)
-    E = lv.on_ell(H, HR, de)
-    cut = lv.brow_cut(0.18, 0.22)
-    look = lv.angry_eye(cut, iris=IRIS, rim=0.82, iris_c=(-0.15, -0.12), iris_r=0.55, pupil_r=0.24)
-    m = np.array([-1, 1, 1.0])
-    LID, INK = srgb(PALE), lv.INK
-
-    def eyes(state):
-        lk = eye_look(state, look, LID, INK, line=0.17)
-        k.decal(E, de, (0.026, 0.02), lk, eps=0.002, rings=20, segs=56, outline=cut)
-        k.decal(E * m, de * m, (0.026, 0.02), lambda u, v: lk(-u, v), eps=0.002, rings=20, segs=56,
-                outline=lambda th: cut(math.pi - th))
-
-    k.eye_states(eyes)
-    k.export(out)
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=CREAM: b.add(n, s, c, bone); T = lambda L, R, sg=28: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9); J = lambda n, s, bone, c, m="skin": b.add(n, outward(s), c, bone, fuse=False, surface=m)
+    A("bulbA", ell(at(238, 168, 0.0), (94 * Q, 104 * Q, 95 * Q), sub=6), "head", GREEN); A("bulbB", ell(at(316, 166, 0.0), (92 * Q, 104 * Q, 95 * Q), sub=6), "head", GREEN)
+    A("head", ell(at(280, 286, 0.0), (34 * Q, 33 * Q, 31 * Q), sub=5), "head"); A("snout", T([(268, 286, 0.035), (246, 292, 0.055), (236, 295, 0.066)], [20, 12, 7], 26), "head"); J("nose", ell(at(233, 292, 0.072), (4.5 * Q, 4 * Q, 3.6 * Q), sub=3), "head", BLUE, "skin"); A("neck", T([(280, 300, 0.0), (280, 340, 0.0)], [16, 20], 24)); A("body", ell(at(280, 350, 0.0), (29 * Q, 28 * Q, 27 * Q), sub=5))
+    # antlers
+    for i, (L, r) in enumerate((([(262, 264, 0.04), (220, 250, 0.08), (164, 212, 0.10), (142, 180, 0.09), (131, 148, 0.08)], 10), ([(286, 262, 0.05), (308, 238, 0.13), (326, 190, 0.215), (336, 148, 0.225), (341, 106, 0.205)], 12), ([(296, 264, -0.02), (340, 250, -0.02), (392, 210, -0.02), (416, 180, -0.02), (430, 146, -0.02)], 10), ([(274, 264, -0.05), (250, 238, -0.13), (232, 190, -0.215), (222, 150, -0.225), (216, 110, -0.205)], 12))): J(f"antler{i}", T(L, [r * 0.8, r * 1.1, r * 1.1, r * 0.95, 0.9], 24), "head", CREAM, "shell"); J(f"tip{i}", T([L[3], ((L[3][0] + L[4][0]) / 2, (L[3][1] + L[4][1]) / 2, (L[3][2] + L[4][2]) / 2 + 0.001), L[4]], [r * 0.99, r * 0.60, 0.95], 22), "head", WHITE, "shell")
+    # the ruff of beads, each with its blue facets
+    n_ = 11; c = np.array(at(282, 306, 0.0))
+    for i in range(n_):
+        a = i * 2 * math.pi / n_ + 0.18; v = E * math.cos(a) + N * math.sin(a); p = c + v * 39 * Q + UP * (0.36 * (v @ E) * 38 - 15) * Q; r = (16.5 + 2.5 * (v @ E)) * Q; J(f"bead{i}", ell(p, (r, r, r), sub=4), "body", GREEN, "shell"); t = unit(*np.cross(UP, v)); o = p + v * r * 0.42 
+        stone(b, f"gem{i}", [o + (t * math.cos(h) + UP * math.sin(h)) * r * 0.98 for h in (math.pi / 2, math.pi / 2 + 2.094, math.pi / 2 + 4.189)] + [o + v * r * 0.78], "body", BLUE, GEM, BLUE, 1)
+    # arms, skirt, legs
+    J("armL", T([(258, 326, 0.04), (246, 344, 0.05), (247, 366, 0.055)], [10, 11, 9], 20), "armL", GREEN, "fur"); J("handL", ell(at(248, 370, 0.056), (7 * Q, 7 * Q, 8 * Q), sub=3), "armL", WHITE, "fur"); J("armR", T([(302, 322, 0.02), (322, 324, 0.03), (340, 324, 0.03)], [10, 11, 9], 20), "armR", GREEN, "fur"); J("handR", ell(at(344, 324, 0.03), (8 * Q, 7 * Q, 7 * Q), sub=3), "armR", WHITE, "fur")
+    for i in range(8):
+        a = i * 2 * math.pi / 8 + 0.36; v = E * math.cos(a) + N * math.sin(a); t = unit(*np.cross(UP, v)); d_ = unit(*(v * 0.80 - UP * (0.62 if i % 2 else 0.32))); f = unit(*np.cross(t, d_)); o = np.array(at(280, 338, 0.0)) + v * 16 * Q; ln = 74 * Q
+        for nm, w, lo, hi, z, col in (("rim", 17, 0.0, 1.0, 0.0, BLUE), ("petal", 12.5, 0.06, 0.86, 0.0022, LILAC), ("vein", 5, 0.10, 0.62, 0.0040, WHITE)): O = [(0.0, lo), (0.7, lo + 0.28 * (hi - lo)), (1.0, lo + 0.55 * (hi - lo)), (0.62, lo + 0.80 * (hi - lo)), (0.0, hi), (-0.62, lo + 0.80 * (hi - lo)), (-1.0, lo + 0.55 * (hi - lo)), (-0.7, lo + 0.28 * (hi - lo))]; J(f"{nm}{i}", hull([o + t * x * w * Q + d_ * y * ln + f * (z + 0.0045) * g_ for x, y in O for g_ in (-1, 1)], merge=1), "body", col, "leaf")
+    for s, x, u in (("L", 267, 264), ("R", 293, 291)): A("leg" + s, T([(x, 366, 0.0), (x, 420, 0.0), (u, 486, 0.004)], [10, 7.5, 7], 20), "leg" + s, WHITE)
+    X = lambda P: B.back(P)[0]; dep = lambda P: P @ N; poly = lambda O, front=0.0, soft=1.3: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O)) * (P @ N > front))
+    ax = lambda P: np.stack([(P - np.array(at(277, 74, 0.0))) @ E, (P - np.array(at(277, 74, 0.0))) @ N], 1) / Q; an = lambda P: np.arctan2(ax(P)[:, 1], ax(P)[:, 0]); st = lambda P, r0: np.hypot(*ax(P).T) - r0 - 20 * np.cos(an(P) * 4 + 0.6); top = lambda P: (X(P)[:, 1] < 130); b.paint(lambda P: smoothstep(1.4, -1.4, st(P, 56)) * top(P), BLUE, on=["bulb"]); b.paint(lambda P: smoothstep(1.4, -1.4, st(P, 50)) * top(P), LILAC, on=["bulb"]); b.paint(lambda P: 0.5 * smoothstep(190, 256, X(P)[:, 1]), GREENDK, on=["bulb"]); b.paint(lambda P: 0.45 * smoothstep(352, 378, X(P)[:, 1]), CREAMDK, on=["body"]); b.paint(poly([(238, 292), (262, 280), (276, 292), (272, 312), (250, 312), (238, 306)], -9), WHITE, on=["head", "snout"])
+    b.build(voxel=0.0062, smooth=4, band=0.0028, wband=0.030)
+    EYE = [(-0.95, -0.2), (-0.3, 0.45), (0.5, 0.6), (0.98, 0.35), (0.6, -0.35), (-0.2, -0.6)]
+    def look(u, v):
+        q = np.hypot((u + 0.08) / 0.5, v / 0.62); c = np.tile(srgb(WHITE), (len(u), 1)); c[q < 1] = srgb("#3C68C4"); c[q < 0.5] = srgb("#16285C"); return c
+    L_.eyes(b, k, B, [(at(277, 281, 0.05), N * 0.95 + E * 0.05), (at(248, 282, 0.03), N * 0.45 - E * 0.9)], (0.027, 0.020), EYE, look, CREAM, rimwide=1.08, cut=(0.2, 0.25), shut=0.95, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":
