@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, hull, loop, srgb, unit, spline, smoothstep, outward, boxy, sibling, args
 
+import sculptkit; sculptkit.share_siblings()          # the long line it borrows from is read once
 tr = sibling("treadnought"); cr = sibling("cryoparcel"); hy = sibling("hydrajet")
 Bird, ramp, cutout, tone, cut, metal, net, turned, bolts, prism_, eyes5 = tr.Bird, tr.ramp, tr.cutout, tr.tone, tr.cut, tr.metal, tr.net, tr.turned, tr.bolts, tr.prism_, tr.eyes5
 follow, coil = cr.follow, hy.coil

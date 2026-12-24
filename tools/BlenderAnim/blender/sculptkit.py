@@ -883,17 +883,34 @@ def lathe(c, d, profile, seg=40):
     return outward((np.array(V), F))
 
 
+_SIBLINGS = None
+
+
+def share_siblings():
+    """
+    From here on this build reads each sibling once and hands the same module out again. Read afresh at every asking,
+    which is what a sibling is without this, a long line of borrowers (Mega Lucario's thirty-one) is read thousands of
+    times over: 6.5 GB and over a minute for what then takes six seconds. A script asks for it only when nothing it
+    borrows, however far down, writes into a sibling from outside (`ty.RIB = ...`), which everyone would then see;
+    whoever adds it to a script proves the file built is the one built without.
+    """
+    global _SIBLINGS
+    if _SIBLINGS is None: _SIBLINGS = {}
+
+
 def sibling(name):
     """
     Another sculpt's script as a module ("unown" is sculpts/unown.py), for a form or an evolution that is built by
     the same functions: `u = sibling("unown"); u.unown(src, out, UNOWN_B)`. The script asked for must do its own
     building under `if __name__ == "__main__":`, or it builds itself as it is read.
     """
+    if _SIBLINGS is not None and name in _SIBLINGS: return _SIBLINGS[name]
     import importlib.util, os
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sculpts", name + ".py")
     spec = importlib.util.spec_from_file_location("sculpt_" + name, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    if _SIBLINGS is not None: _SIBLINGS[name] = module
     return module
 
 

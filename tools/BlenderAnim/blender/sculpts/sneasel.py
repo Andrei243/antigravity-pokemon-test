@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
+import sculptkit; sculptkit.share_siblings()          # the long line it borrows from is read once
 nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.sharp; depth = sibling("feraligatr").depth
 SLATE, SLATEDK, SLATELT, RED, REDDK, GOLD, GOLDLT, WHITE, GREY, MOUTH, TONGUE, IRIS, INK = "#426C8A", "#25435A", "#6E9CBA", "#EE4258", "#B02440", "#F0C030", "#FBE48C", "#F5F6F8", "#C6CCD4", "#7A2028", "#D06468", "#D82440", "#0E0E14"
 q = 0.00214

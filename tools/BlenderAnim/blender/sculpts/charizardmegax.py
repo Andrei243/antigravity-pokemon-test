@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, srgb, smoothstep, unit, args, sibling
 
+import sculptkit; sculptkit.share_siblings()          # the long line it borrows from is read once
 nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, across, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.across, nf.sharp
 lm = sibling("lucariomega"); strand = sibling("zoroarkhisui").strand
 SLATE, SLATEDK, SLATELT, SKY, SKYDK, SKYLT, WING, WINGDK, CYAN, PALE, MAW, TONGUE, WHITE, RED, INK = "#4C4F56", "#2C2E34", "#6E727A", "#82BEEA", "#5088B4", "#A6EEF0", "#1468B0", "#0C4478", "#18CCF8", "#D2ECF8", "#9A2830", "#E88478", "#F6F6F8", "#C81848", "#121318"
