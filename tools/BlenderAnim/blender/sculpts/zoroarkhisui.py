@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sculptkit import Kit, ell, tube, blade, hull, srgb, inside, smoothstep, unit, lumpy, args, sibling
 
-zo = sibling("zoroark")
+zo = sibling("zoroark_first")
 zh = sibling("zoruahisui")
 z_ = zo.z_
 
