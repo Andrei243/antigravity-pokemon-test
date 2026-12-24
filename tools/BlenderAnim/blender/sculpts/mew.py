@@ -1,121 +1,50 @@
 # Mew sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/mew.py -- <the export's Mew.glb> <out.glb>
-#
-# The design, from the references: a small pink cat-like creature that floats; a big round head, wide at the cheeks,
-# with a short soft muzzle and two small triangular ears at the top of its sides; large eyes, white with a big blue
-# iris and a dark pupil; a small body, narrow at the chest and fuller low down; short arms with little three-fingered
-# paws held forward; long hind legs ending in big oval feet, hanging; a very long thin tail curling up round behind
-# and to one side, ending in a long teardrop.
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (tapukoko.py's Easel): something newly born
+# that has never touched the ground. The head is tipped to one side, wide at the ears and small at the chin; tall eyes set
+# apart, white with a blue that looks up; a pear of a body with hands too small to hold with and long rabbit's feet hanging,
+# and round all of it, in one line no thicker than a finger, the tail, out behind, across and up again to its long bud.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, unit, eye_look, args
+from sculptkit import Kit, tube, srgb, smoothstep, unit, spline, outward, args, sibling
 
-src, out = args()
-k = Kit(src, coat="fur")
-
-PINK, INKH, BLUE, BLUEDK = "#F4B4CA", "#3A2434", "#3C8CDC", "#1E4A9C"
-H = np.array([0.0, -0.016, 0.576])          # the head's middle (head bone 0, -0.01, 0.501)
-HR = np.array([0.108, 0.096, 0.092])
+tk = sibling("tapukoko"); hy, lx, so, Z, oval, line, Easel = tk.hy, tk.lx, tk.so, tk.Z, tk.oval, tk.line, tk.Easel
+eyes_at = sibling("scorbunny").eyes_at
+PINK, PINKDK, PINKLT, ROSE, BLUE, BLUEDK, WHITE, INK = "#F3C6D2", "#CE93A6", "#FBE2E9", "#B87A8E", "#2A9BE0", "#125C9C", "#FCFCFD", "#4A3440"
+q = 0.00192
 
 
-def pear(V):
-    """Narrow at the chest, fuller low down."""
-    V = V.copy()
-    s = 1 + 0.1 * np.clip(-V[:, 2], 0, 1) - 0.25 * np.clip(V[:, 2], 0, 1)
-    V[:, 0] *= s; V[:, 1] *= s
-    return V
+def add_body(b, V):
+    V.flesh("trunk", "body", [(240, 212, 0, 19), (246, 232, 0, 24), (258, 260, 0, 36), (270, 290, 0, 47), (276, 306, 0, 47)], PINK, seg=28); V.lump("belly", "body", 264, 306, 12, (41, 38, 38), PINK, 0, sub=4, fuse=True); V.lump("hip", "body", 312, 306, 4, (34, 35, 38), PINK, -10, sub=4, fuse=True)
+    V.flesh("legL", "legL", [(254, 332, 8, 18), (254, 358, 12, 16.5), (261, 382, 18, 17.5), (267, 396, 22, 14)], PINK); V.flesh("legR", "legR", [(334, 318, 6, 19), (350, 346, 10, 17.5), (363, 382, 16, 19), (373, 416, 22, 21), (377, 430, 24, 17)], PINK)
+    V.flesh("armL", "armL", [(232, 232, 12, 11), (212, 238, 18, 10), (197, 250, 24, 8), (189, 260, 28, 6)], PINK, seg=16); V.flesh("armR", "armR", [(256, 216, 14, 12), (280, 221, 20, 11), (300, 225, 26, 8.5), (311, 227, 29, 6)], PINK, seg=16)
+    for t, bone, r, S in (("L", "armL", (190, 258, 28), ((180, 262, 30), (183, 269, 32), (190, 270, 32))), ("R", "armR", (310, 227, 29), ((321, 224, 30), (320, 230, 33), (312, 236, 33)))):
+        for i, e in enumerate(S):
+            V.roll(f"finger{t}{i}", bone, [(*r, 3.6), (*((np.array(r) + e) / 2), 3.2), (*e, 2.2)], PINK, seg=10, surface="skin")
+    b.paint(lambda P: 0.55 * smoothstep(2 * q, -40 * q, P @ V.N), PINKDK, on=["trunk", "belly", "hip"]); b.paint(lambda P: 0.45 * smoothstep(318, 340, V.pic(P)[1]) * smoothstep(384, 344, V.pic(P)[1]), PINKDK, on=["belly", "hip", "legL"]); b.paint(lambda P: 0.5 * smoothstep(236, 218, V.pic(P)[1]), PINKDK, on=["trunk"]); b.paint(lambda P: 0.6 * np.exp(-(((np.stack(V.pic(P), 1) - (258, 282)) / (22, 28)) ** 2).sum(1)) * (P @ V.N > 0), PINKLT, on=["trunk", "belly"])
 
 
-def cheeks(V):
-    """A head wider low at the cheeks, a little flatter on top."""
-    V = V.copy()
-    V[:, 0] *= 1 + 0.08 * np.clip(-V[:, 2] + 0.2, 0, 1)
-    V[:, 2] = np.where(V[:, 2] > 0, V[:, 2] * 0.94, V[:, 2])
-    return V
+def add_tail(b, V):
+    L = [(322, 304, -20, 8), (352, 288, -38, 6.4), (396, 262, -62, 6), (430, 230, -78, 6), (447, 205, -84, 6), (436, 188, -86, 6), (396, 181, -84, 6), (340, 189, -76, 6), (282, 204, -66, 6), (224, 224, -58, 6), (164, 244, -46, 6), (106, 254, -32, 6), (78, 244, -22, 6), (67, 222, -14, 6), (74, 194, -10, 6), (94, 166, -10, 6.4), (108, 151, -12, 8), (122, 138, -14, 12), (136, 126, -16, 16.5), (150, 114, -18, 20), (164, 103, -20, 22), (178, 93, -21, 22), (192, 84, -22, 19), (204, 76, -22.5, 13.5), (214, 69, -23, 7), (223, 63, -24, 1)]
+    W, F = tube([V.at(*p[:3]) for p in L], np.array([p[3] for p in L]) * q, seg=20, per=6); W = np.array(W, float); n = W[:, 2]; C = spline(np.array([V.at(*p[:3]) for p in L]), n=300); i = ((W[:, None] - C[None]) ** 2).sum(2).argmin(1); k = np.clip((C[i][:, 2] - n) / (12 * q) + 0.25, 0, 1)[:, None] * 0.6; e = smoothstep(0.62, 0.95, i / len(C))[:, None] * 0.6 * (1 - k); b.add("tail", outward((W, F)), None, "tail", tint=(srgb(PINK) * (1 - k) + srgb(PINKDK) * k) * (1 - e) + srgb(PINKLT) * e, fuse=False, surface="skin")
 
 
-def drop(V):
-    """A teardrop along +z: a point at -z, round at +z."""
-    V = V.copy()
-    t = (V[:, 2] + 1) / 2
-    w = 0.6 + 0.4 * np.clip(t, 0, 1) ** 0.7
-    V[:, 0] *= w; V[:, 1] *= w
-    return V
+def add_head(b, V):
+    V.lump("skull", "head", 226, 156, 4, (66, 47, 56), PINK, -13, sub=5, fuse=True); V.lump("cheeks", "head", 224, 180, 12, (54, 38, 48), PINK, -13, sub=4, fuse=True); V.lump("muzzle", "head", 214, 203, 34, (27, 21, 27), PINK, -10, sub=4, fuse=True)
+    V.flesh("earR", "head", [(254, 130, -2, 25), (263, 114, -4, 16), (270, 101, -6, 5)], PINK); V.flesh("earL", "head", [(178, 150, -4, 23), (163, 141, -6, 15), (152, 135, -8, 5)], PINK)
+    b.paint(lambda P: 0.55 * smoothstep(6 * q, -46 * q, P @ V.N), PINKDK, on=["skull", "cheeks", "ear"]); b.paint(lambda P: 0.7 * np.exp(-(((np.stack(V.pic(P), 1) - (212, 148)) / (34, 26)) ** 2).sum(1)) * (P @ V.N > 0), PINKLT, on=["skull", "cheeks"]); b.paint(lambda P: 0.6 * np.exp(-(((np.stack(V.pic(P), 1) - (212, 200)) / (16, 12)) ** 2).sum(1)) * (P @ V.N > 0), PINKLT, on=["muzzle", "cheeks"]); b.paint(lambda P: 0.5 * smoothstep(210, 228, V.pic(P)[1]), PINKDK, on=["muzzle", "cheeks"])
 
 
-# --- the body: a small pear tilted forward under the head ------------------------------------------------------------
-k.add("body", ell((0, -0.012, 0.41), (0.062, 0.058, 0.078), rot=(15, 0, 0), deform=pear), PINK, "body")
-k.add("neck", tube([(0, -0.012, 0.46), (0, -0.014, 0.5)], [0.036, 0.04]), PINK, "body")
-
-# --- the head: big and round, a short muzzle, small low rounded ears --------------------------------------------------
-k.add("head", ell(H, HR, deform=cheeks), PINK, "head")
-k.add("muzzle", ell((0, -0.088, 0.543), (0.044, 0.036, 0.032)), PINK, "head")
-k.add("ear", blade([(0.058, 0.006, 0.64), (0.074, 0.01, 0.655), (0.086, 0.014, 0.663)], [0.033, 0.023, 0.014],
-                   unit(0.35, 1, 0), 0.5), PINK, "head", mirror=True)
-
-# --- the arms: short, forward, tiny paws ------------------------------------------------------------------------------
-PAW = np.array([0.086, -0.064, 0.436])
-k.add("arm", tube([(0.05, -0.02, 0.458), (0.072, -0.044, 0.445), PAW], [0.017, 0.015, 0.013]), PINK, "arm{s}",
-      mirror=True)
-k.add("paw", ell(PAW, (0.015, 0.014, 0.013)), PINK, "arm{s}", mirror=True)
-for i, d in enumerate(((0.008, -0.01, 0.007), (0.011, -0.012, -0.003), (0.003, -0.013, -0.01))):
-    k.add(f"finger{i}", tube([PAW, PAW + np.array(d)], [0.007, 0.0055]), PINK, "arm{s}", mirror=True)
-
-# --- the legs: short, tucked up and forward, very large oval feet hanging ---------------------------------------------
-k.add("thigh", ell((0.047, -0.03, 0.352), (0.042, 0.05, 0.046), rot=(-20, 0, -6)), PINK, "leg{s}", mirror=True)
-k.add("shin", tube([(0.05, -0.05, 0.338), (0.055, -0.072, 0.31)], [0.03, 0.027]), PINK, "leg{s}", mirror=True)
-k.add("foot", ell((0.058, -0.088, 0.276), (0.034, 0.062, 0.028), rot=(55, 0, 0)), PINK, "leg{s}", mirror=True)
-
-# --- the tail: long and thin, out to the model's right, up and over in one loop, ending in a large teardrop ---------
-TAIL = [(0, 0.05, 0.37), (0.02, 0.13, 0.33), (0.1, 0.19, 0.3), (0.2, 0.19, 0.33), (0.27, 0.13, 0.41),
-        (0.3, 0.07, 0.5), (0.295, 0.05, 0.58), (0.265, 0.05, 0.64), (0.21, 0.07, 0.665)]
-k.add("tail", tube(TAIL, np.linspace(0.03, 0.018, len(TAIL))), PINK, "tail")
-d = unit(-0.85, 0.3, 0.1)
-end = np.array(TAIL[-1])
-V, F = ell((0, 0, 0), (0.04, 0.03, 0.075), deform=drop, sub=4)
-a = unit(*np.cross(d, (0, 0, 1.0)))
-b = np.cross(d, a)
-k.add("tailtip", (V @ np.stack([a, b, d], axis=1).T + end + d * 0.05, F), PINK, "tail")
-
-# --- the mouth: a small soft smile under the muzzle -------------------------------------------------------------------
-INK, CP = srgb(INKH), srgb(PINK)
+def mew(src, out):
+    k = Kit(src, coat="skin"); b = lx.Beast(k); V = Easel(b, q, 246, 494); add_head(b, V); face = b.skin(0.0080, 4); add_body(b, V); tree = b.skin(0.0080, 4)
+    M = lambda n, L, l=0.8, f=4.0, t=face, bone="head": V.marks(n, bone, t, L, d=110, lift=l, fine=f)
+    M("tick", [(line((234, 157), (232, 164), (233, 173), w=1.5), ROSE), (line((187, 172), (192, 178), (195, 186), w=1.5), ROSE)]); M("smile", [(line((201, 214), (209, 218), (218, 217), (226, 212), w=1.2), ROSE)])
+    M("toeL", [(line((258, 391), (260, 399), (263, 406), w=1.4), ROSE), (line((268, 388), (271, 396), (273, 404), w=1.4), ROSE)], t=tree, bone="legL"); M("toeR", [(line((366, 418), (368, 430), (371, 441), w=1.6), ROSE), (line((377, 417), (380, 430), (382, 440), w=1.6), ROSE)], t=tree, bone="legR")
+    add_tail(b, V); b.build(voxel=0.0080, smooth=5, band=0.005, wband=0.05)
+    hy.gaze(b, face, eyes_at(V, face, ((257, 170, 0.36), (184, 189, -0.44))), (13.5 * q, 20 * q), [(-0.86, -0.55), (-0.82, 0.15), (-0.45, 0.8), (0.1, 1.0), (0.62, 0.72), (0.95, 0.0), (0.9, -0.62), (0.3, -0.86), (-0.4, -0.95)], [(None, WHITE, None), (so.oval(0.60, 0.86, (0.02, -0.04)), BLUEDK, None), (so.oval(0.51, 0.77, (0.02, -0.05)), BLUE, None), (so.oval(0.22, 0.24, (-0.06, 0.42)), "#FFFFFF", None)], INK, brow=(0.25, 0.4), rim=1.07, line=0.16, fine=0.0095, base=0.0018)
+    k.export(out)
 
 
-def mouth(u, v):
-    c = np.tile(CP, (len(u), 1))
-    c[(np.abs(v - 0.35 * (u * u - 0.5)) < 0.3) & (np.abs(u) < 0.9)] = INK
-    return c
-
-
-k.decal((0, -0.124, 0.532), unit(0, -1, -0.3), (0.013, 0.006), mouth, eps=0.003, rings=10, segs=48)
-
-# --- the eyes: large, white with a big blue iris, a dark pupil and a glint ------------------------------------------
-CW, CB, CD, CK = np.array([1.0, 1.0, 1.0]), srgb(BLUE), srgb(BLUEDK), srgb("#14142A")
-
-
-def eye(u, v):
-    c = np.tile(CW, (len(u), 1))
-    r = u ** 2 + v ** 2
-    # a big blue iris on the inner side, the white showing outward; a dark pupil and a glint
-    ir = ((u + 0.2) / 0.68) ** 2 + ((v + 0.08) / 0.84) ** 2
-    c[ir < 1] = CD
-    c[ir < 0.66] = CB
-    c[((u + 0.24) / 0.28) ** 2 + ((v + 0.02) / 0.44) ** 2 < 1] = CK
-    c[((u + 0.1) / 0.16) ** 2 + ((v - 0.34) / 0.18) ** 2 < 1] = CW
-    # the outline: a sixth of the eye at the sides and bottom, heavier along the top (the lid's lashes)
-    c[(r > 0.7) | ((r > 0.5) & (v > 0.45))] = INK
-    return c
-
-
-de = unit(0.37, -0.92, 0.06)
-E = H + np.array([0, 0, 0.004]) + de * HR
-
-
-def eyes(state):
-    k.decal(E, de, (0.031, 0.044), eye_look(state, eye, CP, INK, line=0.16), eps=0.004, rings=20, segs=56, mirror=True)
-
-
-k.build(voxel=0.0045, band=0.006)
-k.eye_states(eyes)
-k.export(out)
+if __name__ == "__main__":
+    mew(*args())

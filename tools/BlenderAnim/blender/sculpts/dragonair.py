@@ -1,134 +1,68 @@
 # Dragonair sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/dragonair.py -- <the export's Dragonair.glb> <out.glb>
-# Dratini grown long and graceful: a bright blue serpent lying in a sweep, the white underside along the lower flank and
-# up the front of a long slim neck; a slim head with a smooth tapering snout (no white bulb now), a short white horn on
-# the forehead, small dark eyes with a magenta iris and a glint, and for ears small white wings of three feathers rising
-# from a white disc on each side of the head; a dark blue orb on the throat under the chin, and the tail rising behind
-# at the left to two dark blue orbs and a thin spike.
-# Built by Dratini's functions (sibling("dratini")): the line, its tubes, the belly and the eye's way.
-# The export's chain: tail and body (-0.34, 0.44, 0.07) behind on the left, seg1 to seg6 round the sweep on the ground,
-# seg7 to seg11 up the neck, head (0.02, -0.08, 0.72), ears (-0.03 and 0.07, -0.08, 0.8): the head stands at x 0.02,
-# so its pairs are mirrored about that by hand.
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (tapukoko.py's Easel): a river that has stood
+# up. One line all the way: from a whip with two crystals on it the body comes forward along the ground, goes round in one wide
+# bend thicker than itself, and rises before you in a long swan's neck, white breast forward and a blue back behind it, to a
+# small gentle head bent down. A white horn, a crystal at the throat, and for ears a pair of white wings.
+#
+# WRITTEN TO BE GROWN FROM: river (a body along a line in two colours, its belly turning as it goes, the edge between them clean) and
+# crystal (a dark glass ball with its light in it) serve its kin.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, unit, eye_look, args, outward, sibling
+from sculptkit import Kit, tube, srgb, smoothstep, unit, spline, outward, args, sibling
 
-dr = sibling("dratini")
-BLUE, WHITE, INK = "#3D98E4", dr.WHITE, dr.INK
-ORB, ORB_GLOW = "#2B3A9E", "#3E52C8"
-IRIS = "#B8336E"
-
-LINE = [(-0.465, 0.465, 0.36), (-0.44, 0.46, 0.25), (-0.4, 0.452, 0.15), (-0.34, 0.44, 0.07),
-        (-0.22, 0.419, 0.05), (-0.045, 0.376, 0.05), (0.14, 0.3, 0.056), (0.217, 0.139, 0.06), (0.19, -0.004, 0.062),
-        (0.08, -0.1, 0.07), (-0.025, -0.123, 0.131), (-0.066, -0.11, 0.246), (-0.04, -0.08, 0.4),
-        (-0.013, -0.063, 0.54), (0.009, -0.064, 0.65), (0.02, -0.075, 0.72)]
-RADS = [0.01, 0.015, 0.024, 0.034, 0.044, 0.052, 0.058, 0.062, 0.064, 0.064, 0.062, 0.057, 0.05, 0.044, 0.04,
-        0.04]
-BONES = ["tail", "tail", "tail", "body", "seg1", "seg2", "seg3", "seg4", "seg5", "seg6", "seg7", "seg8", "seg9",
-         "seg10", "seg11"]
-LINE = [(x, y, max(z, r + 0.003)) for (x, y, z), r in zip(LINE, RADS)]          # nothing under the ground
-X0 = 0.02                                       # the head's middle line
-H = np.array([X0, -0.105, 0.775])                 # the head's middle
-HR = np.array([0.086, 0.096, 0.081])
+tk = sibling("tapukoko"); hy, lx, so, ball, Z, oval, line, Easel = tk.hy, tk.lx, tk.so, tk.ball, tk.Z, tk.oval, tk.line, tk.Easel
+eyes_at = sibling("scorbunny").eyes_at
+BLUE, BLUEDK, BLUELT, WHITE, SHADE, INDIGO, INDIGODK, PEARL, INK, WINE = "#2B9BE4", "#1A6CB4", "#6CC4F6", "#F6F7FA", "#C3CCDA", "#4A55B8", "#242C80", "#E4E8FF", "#120F1A", "#8E2A5C"
+q = 0.00205
+G = 500
+# (right in the picture, near, height, half width, all in pixels; the bone; which way its belly looks: right, up, near; half of the white in degrees)
+PATH = [(88, -22, 212, 1.4, "body", (0, -1, 0), 40), (78, -22, 194, 4, "body", (0, -1, 0), 40), (69, -24, 168, 6.5, "body", (-0.6, -0.8, 0), 40), (64, -28, 134, 8, "body", (-0.8, -0.6, 0), 42), (72, -36, 100, 10, "body", (-0.6, -0.8, 0), 44), (96, -48, 66, 13, "body", (-0.3, -1, 0), 46), (136, -64, 40, 18, "body", (0, -1, 0), 50), (186, -84, 28, 23, "body", (0, -1, -0.1), 52), (244, -104, 30, 28, "seg1", (0, -1, -0.2), 54), (304, -114, 33, 32, "seg2", (0.1, -1, -0.3), 56), (360, -104, 36, 35, "seg3", (0.4, -1, -0.3), 58),
+        (404, -68, 38, 37, "seg3", (0.9, -0.9, 0), 60), (424, -20, 39, 38, "seg4", (1, -0.9, 0.3), 60), (408, 28, 40, 39, "seg5", (0.7, -0.9, 0.7), 60), (364, 62, 41, 40, "seg5", (0.2, -0.9, 1), 61), (308, 78, 42, 41, "seg6", (0, -0.9, 1), 62), (254, 74, 46, 42, "seg6", (-0.3, -0.8, 1), 63), (216, 56, 66, 42, "seg7", (-0.8, -0.5, 1), 64), (203, 40, 102, 38.5, "seg8", (-1, -0.1, 0.9), 64), (207, 30, 144, 33, "seg8", (-1, 0.1, 0.8), 63), (219, 26, 188, 27, "seg9", (-1, 0.1, 0.75), 62), (235, 26, 228, 21.5, "seg10", (-1, 0.1, 0.75), 58), (252, 28, 264, 17, "seg10", (-1, 0, 0.75), 34), (267, 30, 298, 15, "seg11", (-1, 0, 0.75), 4), (277, 32, 330, 15, "seg11", (-1, 0, 0.75), 4)]
 
 
-def side(p, s):
-    """A point given for the +X side about the head's middle line, on side s."""
-    p = np.array(p, float)
-    return np.array([X0 + s * (p[0] - X0), p[1], p[2]])
+def river(b, V, name, path, at, seg=36, per=7, k0=13):
+    """The body along path. Under it lies a thinner one that carries the bones; k0 of each ring's columns are the belly's, so
+    that the two colours meet along the columns and never across them."""
+    C = np.array([at(*p[:3]) for p in path]); r = np.array([p[3] for p in path]) * V.q
+    for i in range(len(path) - 1):
+        b.add(f"core{i}", tube(np.array([C[i], (C[i] + C[i + 1]) / 2, C[i + 1]]), np.array([r[i], (r[i] + r[i + 1]) / 2, r[i + 1]]) * (0.55 if i < 5 else 0.70), seg=14, per=3), BLUE, path[i][4])
+    n = (len(path) - 1) * per + 1; t = np.linspace(0, len(path) - 1, n); I = np.arange(len(path)); c = spline(C, n=n); u = np.linspace(0, len(path) - 1, len(c)); R = np.interp(u, np.linspace(0, len(path) - 1, len(spline([(i, w, 0) for i, w in zip(I, r)], n=n))), spline([(i, w, 0) for i, w in zip(I, r)], n=n)[:, 1]); B = np.array([V.m * p[5][0] * V.E + p[5][1] * Z + p[5][2] * V.N for p in path]); H = np.radians([p[6] for p in path])
+    m = len(c); T = np.gradient(c, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); W, K = [], []; A0 = np.linspace(-1, 1, k0); A1 = np.linspace(0, 1, seg - k0 + 2)
+    for i in range(m):
+        f = np.array([np.interp(u[i], I, B[:, j]) for j in range(3)]); f = unit(*(f - T[i] * (f @ T[i]))); s = np.cross(T[i], f); h = np.interp(u[i], I, H); a = np.concatenate([A0 * h, h + A1 * (2 * math.pi - 2 * h)])
+        for j, x in enumerate(a):
+            o = f * math.cos(x) + s * math.sin(x); W.append(c[i] + o * max(R[i], 0.0008))
+            if j < k0:
+                w = np.clip(0.75 * np.clip(-(o @ Z) - 0.15, 0, 1), 0, 1); K.append(srgb(WHITE) * (1 - w) + srgb(SHADE) * w)
+            else:
+                w = np.clip(0.55 * np.clip(-(o @ V.N) - 0.1, 0, 1) + 0.35 * np.clip(-(o @ Z), 0, 1), 0, 0.9); l = 0.45 * np.clip(o @ unit(*(Z + V.N * 0.6)), 0, 1) ** 3; K.append((srgb(BLUE) * (1 - w) + srgb(BLUEDK) * w) * (1 - l) + srgb(BLUELT) * l)
+    L = k0 + len(A1); F = [[i * L + j, i * L + (j + 1) % L, (i + 1) * L + (j + 1) % L, (i + 1) * L + j] for i in range(m - 1) for j in range(L) if j not in (k0 - 1, L - 1)] + [list(range(L))[::-1], [(m - 1) * L + j for j in range(L)]]
+    b.add(name, outward((np.array(W), F)), None, "under", tint=np.array(K), fuse=False, surface="scales")
 
 
-def vec(d, s):
-    d = np.array(d, float)
-    return np.array([s * d[0], d[1], d[2]])
+def crystal(b, V, n, bone, c, r):
+    """A ball of dark glass with the light held in the middle of it."""
+    W, F = ball(c, np.array((r, r, r)) * V.q, V.E, Z, sub=4); W = np.array(W, float); d = (W - c) / (r * V.q); g = d @ unit(*(V.N * 0.9 + Z * 0.35 - V.E * 0.2)); a, k = np.clip((g - 0.1) / 0.55, 0, 1)[:, None], np.clip((g - 0.62) / 0.34, 0, 1)[:, None]; b.add(n, (W, F), None, bone, tint=(srgb(INDIGODK) * (1 - a) + srgb(INDIGO) * a) * (1 - k) + srgb(PEARL) * k, fuse=False, surface="shell")
 
 
-def cone(base, d, length, r, n=8):
-    """A short solid spike: a ring of points round base and a point along d."""
-    a = np.cross(d, (0, 1.0, 0)); a /= np.linalg.norm(a); b = np.cross(d, a)
-    ring = [base + r * (math.cos(t) * a + math.sin(t) * b) for t in np.linspace(0, 2 * math.pi, n, endpoint=False)]
-    return hull(ring + [base + d * length])
-
-
-def lens(a0, a1, width, n=12):
-    """A feather's outline from a0 to a1 in its plane, widest a little past its middle."""
-    a0, a1 = np.array(a0, float), np.array(a1, float)
-    d = a1 - a0; L = np.linalg.norm(d); d /= L
-    sd = np.array([-d[1], d[0]])
-    top = [a0 + d * L * t + sd * width * math.sin(math.pi * t ** 0.8) for t in np.linspace(0, 1, n)]
-    bot = [a0 + d * L * t - sd * width * math.sin(math.pi * t ** 0.8) for t in np.linspace(1, 0, n)[1:-1]]
-    return [tuple(p) for p in top + bot]
-
-
-def magenta_eye(u, v):
-    K, I, G = srgb(INK), srgb(IRIS), srgb("#FFFFFF")
-    c = np.tile(K, (len(u), 1))
-    c[u * u + v * v < 0.82 ** 2] = I
-    c[(u / 0.4) ** 2 + ((v - 0.08) / 0.52) ** 2 < 1] = K
-    c[((u - 0.28) / 0.24) ** 2 + ((v - 0.36) / 0.26) ** 2 < 1] = G
-    return c
+def add_head(b, V):
+    V.flesh("nape", "head", [(281, 178, 32, 18), (274, 162, 34, 27)], BLUE); V.lump("skull", "head", 264, 154, 36, (37, 37, 37), BLUE, 0, sub=5, fuse=True); V.flesh("snout", "head", [(260, 176, 44, 30), (253, 194, 58, 23), (248, 204, 68, 18.5), (246, 207, 72, 15)], BLUE, seg=22)
+    b.paint(lambda P: 0.6 * np.exp(-(((np.stack(V.pic(P), 1) - (258, 138)) / (20, 14)) ** 2).sum(1)) * (P @ V.N > 30 * q), BLUELT, on=["skull"]); b.paint(lambda P: 0.55 * smoothstep(30 * q, -4 * q, P @ V.N), BLUEDK, on=["skull", "nape"]); b.paint(lambda P: 0.55 * smoothstep(204, 222, V.pic(P)[1]), BLUEDK, on=["snout"])
+    V.roll("horn", "head", [(250, 158, 66, 8.5), (240, 159, 82, 6.2), (227, 160, 98, 0.8)], WHITE, seg=16, surface="shell")
+    for t, bone, S in (("R", "earR", ([(300, 152, 28, 17), (308, 124, 24, 17), (320, 92, 18, 11), (328, 62, 12, 0.8)], [(306, 150, 24, 13), (320, 120, 19, 12), (330, 100, 14, 7), (334, 84, 10, 0.8)], [(310, 152, 21, 11), (324, 130, 16, 10), (333, 116, 12, 6), (337, 103, 9, 0.8)], [(310, 156, 18, 10), (323, 144, 13, 8), (331, 134, 10, 5), (335, 124, 8, 0.8)])), ("L", "earL", ([(236, 146, 10, 13), (228, 122, 4, 13), (216, 102, -2, 9), (204, 82, -8, 0.8)], [(234, 146, 6, 10), (224, 126, 0, 9), (216, 114, -4, 6), (209, 101, -8, 0.8)], [(233, 148, 3, 9), (224, 136, -3, 7), (218, 126, -7, 4.5), (213, 116, -9, 0.8)]))):
+        for i, L in enumerate(S):
+            V.leaf(f"wing{t}{i}", bone, L, WHITE if i % 2 == 0 else "#E7EBF2", 0.42, seg=14, surface="skin")
+    V.lump("rootR", "earR", 304, 154, 30, (17, 18, 13), WHITE, 0, sub=3); V.lump("rootL", "earL", 234, 144, 10, (11, 12, 9), WHITE, 0, sub=3)
+    V.marks("curl", "earR", V.tree("rootR"), [(line((299, 150), (304, 143), (312, 146), (315, 154), w=1.5), "#93A2A8"), (line((299, 150), (304, 158), (311, 163), w=1.5), "#93A2A8")], d=100, lift=0.9, fine=4)
 
 
 def dragonair(src, out):
-    k = Kit(src, coat="scales")
-    line = dr.Line(LINE, RADS)
-    line.tubes(k, BONES, BLUE)
-    k.paint(dr.belly(line, 3.0, 14.8), WHITE, on=["seg"])
-
-    # The head: slim, a smooth snout tapering forward and a little down
-    k.add("nape", tube([LINE[-2], LINE[-1], H + (0, 0.03, -0.02)], [0.04, 0.041, 0.05]), BLUE, "head")
-    k.add("skull", ell(H, HR), BLUE, "head")
-    def taper(V):
-        V = V.copy()
-        t = np.clip(-V[:, 1], 0, 1)
-        V[:, 0] *= 1 - 0.25 * t
-        V[:, 2] *= 1 - 0.2 * t
-        return V
-    k.add("snout", ell(H + (0, -0.085, -0.028), (0.058, 0.088, 0.05), rot=(8, 0, 0), deform=taper), BLUE, "head")
-
-    # The horn: short and white, up and a little forward from the forehead
-    hd = unit(0, -0.4, 1)
-    k.add("horn", cone(H + (0, -0.06, 0.05), hd, 0.06, 0.016), WHITE, "head", fuse=False, surface="shell")
-
-    # The ears: a white disc on each side of the head, and three white feathers rising from it, up, out and back
-    for s, bone in ((1, "earR"), (-1, "earL")):
-        disc = side((X0 + 0.074, -0.09, 0.8), s)
-        k.add(f"disc{bone[-1]}", outward(ell(disc, (0.014, 0.026, 0.026), rot=(0, 0, 10 * s), sub=3)), WHITE, bone,
-              fuse=False)
-        along = unit(0.25 * s, 0.35, 1.0)
-        face = vec(unit(0.6, -0.8, 0.05), s)
-        ex, ez = dr.ear_frame(along, face)
-        ez = -ez if ez @ vec((1, 0.6, 0), s) < 0 else ez          # b out and back
-        for j, (tip, w) in enumerate([((0.155, 0.024), 0.023), ((0.125, 0.06), 0.02), ((0.086, 0.082), 0.018)]):
-            o = disc + vec((0.004, 0.004, 0.0), s) + (ex * 0.004 + ez * 0.002) * j
-            k.add(f"feather{bone[-1]}{j}", slab(lens((0.0, 0.0), tip, w), o, ex, ez, 0.016 - 0.002 * j), WHITE,
-                  bone, fuse=False)
-
-    # The orb on the throat under the chin, and the two on the tail with the spike above them
-    c, t, r = line.at(13.6)
-    j = line.near(c[None])[0]
-    k.add("orbneck", ell(c + line.bel[j] * (r + 0.002), (0.03, 0.03, 0.03), sub=3), ORB, "seg10", fuse=False,
-          glow=ORB_GLOW)
-    for n_, (s_, rr) in enumerate([(1.05, 0.031), (0.4, 0.027)]):
-        c, t, r = line.at(s_)
-        k.add(f"orbtail{n_}", ell(c, (rr, rr, rr * 0.92), sub=3), ORB, "tail", fuse=False, glow=ORB_GLOW)
-    tip = np.array(LINE[0])
-    k.add("spike", cone(tip - (0, 0, 0.01), unit(-0.1, 0.05, 1), 0.07, 0.008), BLUE, "tail", fuse=False)
-
-    # The eyes: small and dark, a magenta iris, set on the sides of the head looking forward
-    de = unit(0.62, -0.72, 0.22)
-    lid, ink = srgb(BLUE), srgb(INK)
-    for_eye = H + np.array([0.0, -0.012, 0.0])
-    def eyes(state):
-        look = eye_look(state, magenta_eye, lid, ink, line=0.17)
-        for s in (1, -1):
-            d = vec(de, s)
-            E = for_eye + d * HR
-            k.decal(E, d, (0.028, 0.034), (lambda u, v, s=s: look(s * u, v)), eps=0.005, rings=20, segs=56)
-
-    k.build(voxel=0.0055, smooth=5)
-    k.eye_states(eyes)
+    k = Kit(src, coat="scales"); b = lx.Beast(k); V = Easel(b, q, 258, G); add_head(b, V); face = b.skin(0.0070, 4); at = lambda x, d, z: V.at(x, G - z + 0.17 * d, d); river(b, V, "river", PATH, at)
+    crystal(b, V, "throat", "seg10", at(240, 43, 262), 13); crystal(b, V, "bead0", "body", at(68, -23, 172), 14.5); crystal(b, V, "bead1", "body", at(75, -22, 193), 10.5)
+    V.marks("mouth", "head", face, [(line((236, 206), (246, 212), (260, 210), (274, 200), w=1.3), "#12568E")], d=130, lift=0.9, fine=4); b.build(voxel=0.0100, smooth=2, band=0.004, wband=0.07)
+    hy.gaze(b, face, eyes_at(V, face, ((275, 172, 0.42), (237, 171, -0.80))), (9.6 * q, 18 * q), [(-0.9, -0.7), (-1.0, 0.1), (-0.6, 0.8), (0.0, 1.0), (0.6, 0.72), (1.0, -0.1), (0.8, -0.68), (0.0, -1.0), (-0.5, -1.0)], [(None, INK, None), (so.oval(0.62, 0.40, (0.05, -0.42)), WINE, None), (so.oval(0.42, 0.32, (-0.12, 0.36)), "#FFFFFF", None)], INK, brow=(0.3, 0.3), rim=1.08, line=0.2, fine=0.0066, base=0.0018)
     k.export(out)
 
 

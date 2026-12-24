@@ -1,243 +1,69 @@
 # Ninetales sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/ninetales.py -- <the export's Ninetales.glb> <out.glb>
-# Grown from vulpix.py (its frame of trunk, legs, head, eyes, nose and mouth, and its curling lobes for the tails),
-# refitted to Ninetales' tall skeleton: a slender fox in a pale golden coat, standing on long legs with broad shoulders
-# and thighs; a long narrow head with pointed upright ears, narrow red almond eyes slanting to the nose, a black nose;
-# a long crest of pointed locks swept up and back from the head; a fluffy paler ruff on the chest; nine long tails
-# rising behind in a fan and sweeping back, each tapering to an orange tip.
+# From its 3D picture, laid out in its pixels, read in a mirror so that it stands as its bones do, on the plane the game's front camera sees (tapukoko.py's Easel): a fox that has sat down
+# to be looked at. It sits upright on narrow forelegs, a deep breast with a ragged bib, and looks back over its own tails: a long
+# fine muzzle, a red slit of an eye, a crest blown back in five locks. The tails are nine, each by itself: they leave one place
+# as thin as a wrist and swell and roll over like waves, five standing, two rolled on the ground and two laid round in front,
+# and every one of them ends in a flame.
+#
+# WRITTEN TO BE GROWN FROM: brush (one such tail from its line, with its shades and its burning tip) serves its kin.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, srgb, inside, smoothstep, tri, unit, eye_look, polygon, lumpy, args
+from sculptkit import Kit, tube, srgb, smoothstep, unit, spline, outward, args, sibling
 
-src, out = args()
-k = Kit(src, coat="fur")
-
-# --- colours ----------------------------------------------------------------------------------------------------------
-COAT = "#F0DF94"           # pale gold: between the drawing's cream-yellow and the 3D model's yellow
-RUFF = "#F6EAB4"           # the chest's ruff, paler
-TIP = "#EE7428"            # the tails' tips
-EYE, PUPIL = "#D42638", "#3A0A10"   # red eyes with a dark middle
-NOSE, INK = "#2A1A14", "#3A2A18"
-LINE = "#8A7442"           # the closed eyes' line, a darker gold
-
-# --- the frame (the skeleton's joints: body (0, 0.04, 0.34), head (0, -0.16, 0.56), ears (+-0.045, -0.14, 0.67),
-#     crest (0, -0.15, 0.67), forelegs (+-0.08, -0.12, 0.28), hind legs (+-0.08, 0.2, 0.28), tail (0, 0.22, 0.4)) -------
-# Vulpix's frame on legs nearly twice as long: a broad shoulder and thigh fused over the top half of each leg, the
-# trunk as deep as the leg showing under it, a short thick neck, the head longer and narrower.
-H = np.array([0, -0.215, 0.625])         # the head's centre, over and in front of its joint
-HR = np.array([0.114, 0.119, 0.106])      # its radii: a tenth over the first round's, as the game's shot asked
-LEG_X = 0.074
-FORE_Y, HIND_Y = -0.12, 0.2
-BODY_Z = 0.325                            # stood a little lower than the joints: the legs show shorter
-LEG_TOP = 0.32
+tk = sibling("tapukoko"); hy, lx, so, Z, oval, line, Easel = tk.hy, tk.lx, tk.so, tk.Z, tk.oval, tk.line, tk.Easel
+sb = sibling("scorbunny"); sharp, eyes_at = sb.sharp, sb.eyes_at
+across = sibling("tinglu").across
+CREAM, CREAMDK, CREAMLT, FLAME, FLAMELT, RED, INK, INNER = "#EFE08A", "#C3AC55", "#FBF3B4", "#E8641A", "#F59A3C", "#D8142C", "#1D1512", "#B99C62"
+q = 0.00190
 
 
-def head_shape(V):
-    V = V.copy()
-    V[:, 0] *= 1 + 0.08 * np.clip(-V[:, 2], 0, 1) * (1 - np.clip(-V[:, 2], 0, 1))
-    return V
+def brush(b, V, n, bone, L, tip=0.84, seg=24, per=11, f=1.0):
+    """A tail along (X, Y, depth, half width in pixels): dark where it begins, light along its back; from the share tip of its
+    length on it burns, in tongues."""
+    A = np.array(L, float); W, F = tube([V.at(*p[:3]) for p in L], A[:, 3] * V.q, seg=seg, per=per); W = np.array(W, float); C = spline(np.array([V.at(*p[:3]) for p in L]), n=260); D = ((W[:, None] - C[None]) ** 2).sum(2); i = D.argmin(1); s = i / (len(C) - 1); o = W - C[i]; o /= np.linalg.norm(o, axis=1, keepdims=True) + 1e-9
+    k = np.clip(0.62 * (1 - smoothstep(0.0, 0.42, s)) + 0.34 * np.clip(-(o @ Z) * 0.8 - (o @ V.N) * 0.12, 0, 1), 0, 0.8)[:, None]; l = (np.clip(o @ unit(*(Z * 0.8 + V.N * 0.5)), 0, 1) ** 2 * smoothstep(0.2, 0.55, s) * 0.6)[:, None]; C_ = srgb(CREAM) * (1 - k) + srgb(CREAMDK) * k; C_ = C_ * (1 - l) + srgb(CREAMLT) * l
+    a = np.arctan2(o @ V.N, o @ Z); g = smoothstep(tip - 0.018, tip + 0.018, s + 0.05 * np.sin(a * 4 + 0.7))[:, None]; h = smoothstep(tip + 0.12, tip, s)[:, None]; T = srgb(FLAME) * (1 - 0.5 * h) + srgb(FLAMELT) * 0.5 * h
+    b.add(n, outward((W, F)), None, bone, tint=C_ * (1 - g) + T * g, fuse=False, surface="fur")
 
 
-def add_head(color=COAT):
-    k.add("head", ell(H, HR, deform=head_shape), color, "head")
-    # A longer, narrower fox's muzzle than Vulpix's, standing forward and a little down
-    k.add("muzzle", ell(H + (0, -0.125, -0.04), (0.054, 0.092, 0.044), rot=(-6, 0, 0)), color, "head")
-    # A short thick neck from the chest up into the head
-    k.add("neck", tube([(0, -0.11, 0.4), (0, -0.155, 0.49), (0, -0.19, 0.57)], [0.095, 0.085, 0.078]), color, "head")
+def add_tails(b, V):
+    T = lambda i, L, bone="tail", tip=0.84: brush(b, V, f"tail{i}", bone, L, tip)
+    T(0, [(232, 380, -34, 7), (258, 328, -44, 15), (290, 262, -56, 24), (306, 205, -64, 28), (298, 168, -68, 25), (278, 160, -84, 16), (268, 180, -96, 8), (270, 200, -100, 0.8)])
+    T(1, [(231, 380, -30, 7), (246, 326, -38, 16), (266, 256, -48, 29), (274, 192, -54, 36), (258, 148, -58, 34), (230, 142, -76, 21), (222, 166, -90, 10), (228, 190, -96, 0.8)])
+    T(2, [(230, 380, -24, 7), (228, 326, -28, 17), (236, 250, -34, 32), (242, 178, -38, 43), (216, 131, -42, 43), (180, 134, -58, 29), (168, 164, -74, 14), (178, 192, -82, 0.8)])
+    T(3, [(228, 380, -17, 7), (208, 330, -18, 18), (196, 262, -20, 34), (186, 196, -23, 46), (150, 162, -28, 45), (108, 170, -44, 28), (92, 204, -62, 15), (102, 236, -72, 0.8)])
+    T(4, [(227, 381, -9, 7), (190, 345, -8, 18), (154, 292, -7, 34), (128, 240, -7, 47), (92, 216, -12, 44), (60, 246, -26, 28), (60, 288, -42, 14), (82, 316, -52, 0.8)])
+    T(5, [(226, 384, 0, 7), (178, 364, 3, 17), (126, 346, 5, 26), (80, 350, 6, 33), (66, 382, 8, 29), (92, 408, 2, 18), (124, 412, -8, 10), (146, 402, -14, 0.8)]); T(6, [(226, 386, 10, 7), (180, 382, 20, 19), (138, 384, 28, 31), (112, 412, 34, 34), (130, 444, 30, 24), (164, 448, 18, 11), (188, 440, 10, 0.8)])
+    T(7, [(224, 390, 22, 7), (188, 394, 40, 20), (160, 420, 56, 37), (196, 441, 66, 39), (246, 444, 72, 35), (294, 456, 76, 25), (326, 470, 78, 14), (354, 486, 80, 0.8)], "body", 0.86); T(8, [(214, 398, 34, 6), (250, 404, 52, 17), (300, 401, 64, 20.5), (350, 391, 67, 19), (388, 392, 64, 17), (416, 408, 60, 11), (438, 439, 58, 0.8)], "body", 0.86)
 
 
-def add_body(color=COAT):
-    # A deep trunk, its belly low enough that the legs show no longer than it is deep
-    k.add("chest", ell((0, -0.1, BODY_Z + 0.01), (0.112, 0.115, 0.15)), color, "body")
-    k.add("middle", ell((0, 0.04, BODY_Z), (0.102, 0.135, 0.132)), color, "body")
-    k.add("rump", ell((0, 0.19, BODY_Z), (0.108, 0.1, 0.14)), color, "body")
+def add_body(b, V):
+    V.flesh("breast", "body", [(354, 196, 0, 29), (352, 228, 2, 37), (346, 268, 4, 48), (338, 308, 2, 52), (324, 344, 0, 48)], CREAM, seg=28); V.flesh("back", "body", [(330, 270, -8, 40), (306, 318, -14, 46), (278, 358, -16, 46), (256, 388, -14, 38)], CREAM, seg=26); V.flesh("belly", "body", [(330, 340, 0, 42), (300, 380, 2, 38), (276, 408, 0, 30)], CREAM)
+    V.lump("haunchR", "hindR", 262, 392, 26, (38, 40, 30), CREAM, 6, sub=4, fuse=True); V.lump("haunchL", "hindL", 284, 396, -36, (36, 38, 26), CREAM, 0, sub=4, fuse=True); V.flesh("shankR", "hindR", [(258, 420, 38, 20), (282, 446, 46, 13), (304, 456, 52, 12)], CREAM); V.flesh("shankL", "hindL", [(286, 424, -36, 18), (310, 446, -34, 12), (330, 452, -32, 11)], CREAM)
+    V.flesh("legA", "legR", [(320, 336, 22, 27), (314, 376, 28, 17), (309, 416, 30, 12.5), (308, 446, 32, 12)], CREAM); V.lump("pawA", "legR", 314, 460, 42, (15, 10.5, 18), CREAM, 0, sub=3, fuse=True); V.flesh("legB", "legL", [(352, 326, 10, 28), (351, 372, 14, 17), (347, 414, 14, 12.5), (346, 444, 16, 12)], CREAM); V.lump("pawB", "legL", 354, 457, 26, (16, 10.5, 18), CREAM, 0, sub=3, fuse=True)
+    X = lambda P: V.pic(P)[0]; Y = lambda P: V.pic(P)[1]; b.paint(lambda P: 0.32 * smoothstep(2 * q, -40 * q, P @ V.N), CREAMDK, on=["breast", "back", "belly", "haunch"]); b.paint(lambda P: 0.6 * smoothstep(352, 402, Y(P)), CREAMDK, on=["belly", "leg"]); b.paint(lambda P: 0.6 * np.exp(-(((np.stack(V.pic(P), 1) - (346, 250)) / (20, 44)) ** 2).sum(1)) * (P @ V.N > 0), CREAMLT, on=["breast"]); b.paint(lambda P: 0.5 * np.exp(-(((np.stack(V.pic(P), 1) - (258, 372)) / (20, 16)) ** 2).sum(1)) * (P @ V.N > 0), CREAMLT, on=["haunchR"])
+    for i, (x, y, d, X_, Y_, w) in enumerate(((306, 292, 34, 300, 330, 12), (318, 302, 44, 314, 344, 13), (332, 308, 50, 331, 356, 14), (347, 308, 50, 348, 364, 14), (362, 302, 46, 364, 350, 13), (376, 290, 38, 382, 332, 12), (388, 272, 24, 398, 306, 11), (392, 280, 4, 402, 316, 11), (326, 276, 46, 322, 316, 11), (356, 278, 50, 358, 322, 12))):
+        V.leaf(f"bib{i}", "body", [(x, y - 14, d - 11, w * 0.8), (x, y + 6, d - 4, w), ((x + X_) / 2, (y + Y_) / 2 + 6, d - 5, w * 0.75), (X_, Y_, d - 6, 0.8)], CREAM, 0.5, seg=12)
 
 
-def add_legs(color=COAT):
-    # Broad shoulder and thigh masses fused over the upper half of each leg, the lower leg tapering to a clear paw
-    k.add("shoulder", ell((LEG_X - 0.002, FORE_Y + 0.006, 0.24), (0.07, 0.08, 0.13)), color, "leg{s}", mirror=True)
-    k.add("leg", tube([(LEG_X - 0.003, FORE_Y + 0.006, LEG_TOP), (LEG_X, FORE_Y, 0.16), (LEG_X + 0.002, FORE_Y - 0.004, 0.045)],
-                      [0.06, 0.052, 0.048]), color, "leg{s}", mirror=True)
-    k.add("paw", ell((LEG_X + 0.002, FORE_Y - 0.02, 0.03), (0.052, 0.064, 0.03)), color, "leg{s}", mirror=True)
-    k.add("thigh", ell((LEG_X - 0.002, HIND_Y + 0.006, 0.25), (0.078, 0.098, 0.14)), color, "hind{s}", mirror=True)
-    k.add("hind", tube([(LEG_X, HIND_Y + 0.015, LEG_TOP - 0.02), (LEG_X + 0.002, HIND_Y + 0.035, 0.16),
-                        (LEG_X + 0.002, HIND_Y + 0.012, 0.085), (LEG_X + 0.002, HIND_Y - 0.002, 0.045)],
-                       [0.062, 0.053, 0.049, 0.048]), color, "hind{s}", mirror=True)
-    k.add("hpaw", ell((LEG_X + 0.002, HIND_Y - 0.018, 0.03), (0.052, 0.064, 0.03)), color, "hind{s}", mirror=True)
+def add_head(b, V):
+    V.flesh("throat", "head", [(354, 206, 0, 30), (351, 184, 0, 31)], CREAM); V.lump("skull", "head", 344, 166, 0, (34, 29, 28), CREAM, 8, sub=4, fuse=True); V.flesh("muzzle", "head", [(336, 172, 0, 26), (314, 177, 0, 19), (292, 182, 0, 12.5), (277, 183, 0, 9)], CREAM, seg=22); V.flesh("chin", "head", [(330, 188, 0, 15), (304, 193, 0, 9), (288, 194, 0, 6.5)], CREAM); V.lump("nose", "head", 272, 179, 0, (5, 4.6, 6.5), INK, sub=3)
+    b.paint(lambda P: 0.55 * smoothstep(188, 208, V.pic(P)[1]), CREAMDK, on=["chin", "skull", "throat"]); b.paint(lambda P: 0.3 * smoothstep(-2 * q, -28 * q, P @ V.N), CREAMDK, on=["skull", "throat"])
+    for s, bone, L, I in (("R", "head", [(348, 156, 14, 15), (344, 138, 14, 13), (340, 122, 13, 8), (336, 105, 12, 0.8)], [(343, 150, 24, 8), (340, 134, 22, 6.5), (337, 112, 16, 0.7)]), ("L", "head", [(322, 152, -16, 13), (314, 142, -19, 11), (305, 135, -21, 7), (293, 127, -23, 0.8)], [(318, 152, -10, 6), (310, 143, -12, 5), (298, 131, -18, 0.6)])):
+        V.leaf("ear" + s, bone, L, CREAM, 0.55, seg=14); V.leaf("inner" + s, bone, I, INNER, 0.35, seg=10)
+    for i, (L, c) in enumerate((([(326, 134, 0, 13), (344, 108, -2, 23), (370, 92, -3, 15), (395, 75, -4, 0.8)], CREAM), ([(334, 132, -8, 18), (364, 108, -10, 24), (406, 101, -12, 15), (436, 90, -14, 0.8)], "#E6D47C"), ([(342, 134, -4, 20), (388, 118, -4, 24), (428, 128, -5, 20), (452, 146, -6, 11), (463, 170, -6, 0.8)], CREAM), ([(346, 142, 8, 16), (386, 138, 10, 19), (416, 154, 10, 12), (435, 177, 9, 0.8)], CREAMLT), ([(352, 152, 0, 17), (388, 158, 0, 20), (411, 180, 0, 16), (416, 204, 0, 9), (407, 227, 0, 0.8)], "#E9D981"))):
+        V.leaf(f"lock{i}", "head", L, c, 0.62, seg=16)
 
 
-def add_ruff(color=RUFF):
-    """A full fused mane round the neck and over the chest, paler than the coat, in pointed tufts along its edge."""
-    c = np.array([0, -0.2, 0.46])
-    k.add("ruff", ell(c, (0.112, 0.085, 0.13), deform=lumpy(5, 3, 0.06)), color, "body")
-    k.add("ruffcollar", ell((0, -0.14, 0.53), (0.105, 0.085, 0.085), deform=lumpy(4, 2, 0.06)), color, "body")
-    for i, a in enumerate(np.linspace(-1.2, 1.2, 6)):
-        base = np.array((0.09 * math.sin(a), c[1] + 0.01 - 0.06 * math.cos(a), 0.37))
-        d = unit(0.4 * math.sin(a), -0.35 * math.cos(a), -1.0)
-        ln = 0.085 - 0.015 * abs(a)
-        k.add(f"rufftuft{i}", blade([base, base + d * ln * 0.55, base + d * ln], [0.04, 0.024, 0.003],
-                                    (math.sin(a), -math.cos(a), 0.0), 0.5), color, "body")
-    for j, (z, d) in enumerate(((0.08, unit(1, -0.05, 0.25)), (0.0, unit(1, -0.1, -0.25)), (-0.08, unit(1, -0.1, -0.7)))):
-        base = c + (0.1, 0.02, z)
-        k.add(f"ruffside{j}", blade([base, base + d * 0.035, base + d * 0.065], [0.04, 0.025, 0.003], (0, 1, 0), 0.5),
-              color, "body", mirror=True)
-
-
-def along(P, pts, n=200, mirror=True):
-    """Nearest place on a polyline (|x| taken for a mirrored part's both sides): its share of the length and the offset."""
-    pts = np.array(pts, float)
-    seg = np.linalg.norm(np.diff(pts, axis=0), axis=1)
-    cum = np.concatenate([[0], np.cumsum(seg)]); L = cum[-1]
-    s = np.linspace(0, L, n)
-    line = np.stack([np.interp(s, cum, pts[:, i]) for i in range(3)], axis=1)
-    Q = P.copy()
-    if mirror:
-        Q[:, 0] = np.abs(Q[:, 0])
-    j = np.concatenate([((Q[a:a + 4000, None, :] - line[None]) ** 2).sum(2).argmin(1) for a in range(0, len(Q), 4000)])
-    return s[j] / L, Q - line[j]
-
-
-# --- the ears: tall, pointed and upright, leaning a little out and back; no dark lining (the pictures show a faint
-#     shade only) -------------------------------------------------------------------------------------------------------
-EAR = [(0.055, -0.205, 0.695), (0.07, -0.197, 0.755), (0.084, -0.187, 0.81), (0.094, -0.18, 0.85)]
-EAR_R = [0.05, 0.043, 0.024, 0.003]
-
-
-def add_ears(color=COAT):
-    k.add("ear", blade(EAR, EAR_R, (0, 1, 0), 0.34), color, "ear{s}", mirror=True)
-
-
-# --- curls (Vulpix's): a lobe running out along d and turning toward e; here with a long gentle arc, tapering to a
-#     point, for the tails and the crest's locks -----------------------------------------------------------------------
-def curl(base, d, e, straight, R, r_root, r_mid, turns=1.15, n=26, taper=0.82, shrink=0.62, at=0.35, hold=1.1):
-    """Points and radii of a curling lobe: straight along d, then a shrinking spiral (or arc) turning toward e."""
-    d = unit(*d); e = np.array(e, float); e = e - d * (e @ d); e /= np.linalg.norm(e)
-    pts, rad = [], []
-    for i in range(n):
-        t = i / (n - 1)
-        if t < at:
-            s = t / at
-            a, b = straight * s, 0.0
-            r = r_root + (r_mid - r_root) * smoothstep(0, 1, s)
-        else:
-            s = (t - at) / (1 - at)
-            phi = s * turns * 2 * math.pi
-            rr = R * (1 - shrink * s)
-            a, b = straight + rr * math.sin(phi), -R + rr * math.cos(phi)
-            r = r_mid * (1 - taper * s ** hold)
-        pts.append(np.array(base, float) + a * d - b * e)
-        rad.append(r)
-    return pts, rad
-
-
-# --- the tails: nine fat plumes from the rump, fanned up and back behind the hindquarters like a peacock's train,
-#     standing larger than the body from the front three-quarter; each fat in its middle third and tapering to an
-#     orange tip that curls up and a little forward ------------------------------------------------------------------
-TAIL_ROOT = np.array([0, 0.25, 0.4])      # at the rump, just behind the tail bone's joint (0, 0.22, 0.4)
-# Laid by hand: nine roots at the rump, fanned like a peacock's train behind and above the hindquarters. Seen from
-# behind each leaves the rump at its angle from straight up (through 140 degrees); every one leans back by BACK, so the
-# middle one rises some 58 degrees above the level and the outer ones some 18. (angle, length before the curl, the
-# curl's radius, the thickness in the middle third)
-TAIL_FAN = [(-70, 0.3, 0.09, 0.072), (-52, 0.33, 0.1, 0.075), (-35, 0.36, 0.1, 0.077), (-17, 0.38, 0.1, 0.078),
-            (0, 0.39, 0.1, 0.08), (17, 0.38, 0.1, 0.078), (35, 0.36, 0.1, 0.077), (52, 0.33, 0.1, 0.075),
-            (70, 0.3, 0.09, 0.072)]
-BACK = 0.62
-TAIL_LINES = []
-
-
-def add_tails(color=COAT, tip=TIP):
-    back, up, side = np.array([0, 1.0, 0]), np.array([0, 0, 1.0]), np.array([1.0, 0, 0])
-    for i, (ang, ln, R, th) in enumerate(TAIL_FAN):
-        a = math.radians(ang)
-        d = unit(*(back * BACK + up * math.cos(a) + side * math.sin(a)))
-        # The tip curls up and a little forward, over the tail's own length
-        e = up * 1.0 - back * 0.15 + side * math.sin(a) * 0.6
-        base = TAIL_ROOT + d * 0.02
-        # Fat in the middle third, tapering to the tip
-        pts, rad = curl(base, d, e, ln, R, 0.035, th, turns=0.26, taper=0.92, shrink=0.3, at=0.55, hold=1.6)
-        k.add(f"tail{i}", tube(pts, rad), color, "tail")
-        TAIL_LINES.append(pts)
-    k.add("tailroot", ell(TAIL_ROOT + (0, 0.005, 0.005), (0.055, 0.05, 0.05)), color, "tail")
-    for i, pts in enumerate(TAIL_LINES):
-        def tipmask(P, pts=pts):
-            t, off = along(P, pts, mirror=False)
-            return inside(0.8 - t, 0.004) * (np.linalg.norm(off, axis=1) < 0.1)
-        k.paint(tipmask, tip, on=[f"tail{i}"])
-
-
-# --- the crest: long pointed locks swept up and back from the top of the head, fanning a little apart -------------------
-def add_crest(color=COAT):
-    top = H + (0, 0.02, HR[2] * 0.7)
-    # Four thick locks rising from the crown and sweeping back, the middle ones longest and highest
-    for i, (x, d, ln, r) in enumerate(((0.022, (0.12, 0.5, 0.86), 0.26, 0.062), (-0.022, (-0.12, 0.5, 0.86), 0.26, 0.062),
-                                       (0.035, (0.4, 0.75, 0.52), 0.21, 0.054), (-0.035, (-0.4, 0.75, 0.52), 0.21, 0.054))):
-        d = unit(*d)
-        base = top + (x, 0, 0)
-        mid = base + d * ln * 0.5
-        end = base + d * ln + np.array([0, 0.07, -0.04])          # the end swept back and drooping
-        k.add(f"crest{i}", blade([base, mid, mid + (end - mid) * 0.6, end], [r, r * 0.8, r * 0.45, 0.003],
-                                 np.cross(d, (1.0, 0, 0)) if abs(d[0]) < 0.9 else (0, 0, 1), 0.68), color, "crest")
-
-
-# --- the face: patches on the fused head, laid before the body's build ---------------------------------------------------
-CB, CI = srgb(COAT), srgb(INK)
-
-
-def add_nose(at=H + (0, -0.215, -0.028), half=(0.017, 0.012), color=NOSE):
-    k.decal(at, unit(0, -1, 0.25), half, color, eps=0.003, outline=polygon([(-1, 0.6), (1, 0.6), (0.3, -0.9), (-0.3, -0.9)]),
-            rings=6, segs=28)
-
-
-def mouth(u, v):
-    """A closed mouth: one clean line along the muzzle's side, turning up at the corners (a calm fox's smile)."""
-    c = np.tile(CB, (len(u), 1))
-    c[(np.abs(v - (-0.1 + 0.9 * (np.abs(u) - 0.3) ** 2)) < 0.22) & (np.abs(u) < 0.9)] = CI
-    return c
-
-
-def add_mouth(at=H + (0, -0.196, -0.064), half=(0.032, 0.014), look=mouth):
-    k.decal(at, unit(0, -1, -0.3), half, look, eps=0.003, rings=14, segs=64)
-
-
-# The eyes: Vulpix's way, narrowed into red almonds slanting down to the nose with a dark slit of a pupil and a small
-# white glint; no rim. Laid by hand, a side each (u toward +X on both).
-EYE_DIR = unit(0.55, -0.82, 0.12)
-EYE_HALF = (0.044, 0.027)
-EYE_OUTLINE = [(-1.0, -0.35), (-0.55, 0.2), (0.1, 0.62), (0.7, 0.95), (1.0, 0.75), (0.85, 0.05), (0.4, -0.55),
-               (-0.2, -0.75), (-0.7, -0.62)]
-CE, CP = srgb(EYE), srgb(PUPIL)
-
-
-def eye(u, v):
-    c = np.tile(CE, (len(u), 1))
-    c[((u - 0.05) / 0.3) ** 2 + ((v + 0.0) / 0.82) ** 2 < 1] = CP
-    c[((u - 0.4) / 0.2) ** 2 + ((v - 0.4) / 0.3) ** 2 < 1] = (1, 1, 1)
-    return c
-
-
-E = H + EYE_DIR * HR[0] * 1.0 + np.array([0, 0, 0.004])
-
-
-def eyes(state):
-    look = eye_look(state, eye, CB, srgb(LINE))
-    k.decal(E, EYE_DIR, EYE_HALF, look, eps=0.004, rings=20, segs=56, outline=polygon(EYE_OUTLINE))
-    m = np.array([-1, 1, 1.0])
-    k.decal(E * m, EYE_DIR * m, EYE_HALF, lambda u, v: look(-u, v), eps=0.004, rings=20, segs=56,
-            outline=polygon([(-x, y) for x, y in EYE_OUTLINE]))
+def ninetales(src, out):
+    k = Kit(src, coat="fur"); b = lx.Beast(k); V = Easel(b, q, 262, 470, flip=True); add_head(b, V); face = b.skin(0.0072, 3); add_body(b, V)
+    M = lambda n, L, l=0.9, f=4.0: V.marks(n, "head", face, L, d=90, lift=l, fine=f); M("mouth", [(line((281, 192), (292, 190), (304, 188), (317, 183), w=1.5), "#8A7434")])
+    b.build(voxel=0.0084, smooth=4, band=0.005, wband=0.045); add_tails(b, V); b.build(name="tails", surface="Ninetales")
+    hy.gaze(b, face, eyes_at(V, face, ((320, 163, -0.30),)) + [across(V, face, 326, 164, tip=0.8, turn=-0.4)], (7.6 * q, 4.4 * q), [(1.0, -0.8), (0.5, 0.1), (-0.2, 0.75), (-1.0, 1.0), (-0.7, 0.1), (0.0, -0.75), (0.6, -1.0)][::-1], [(None, RED, None), (so.oval(0.16, 0.5, (0.0, 0.0)), "#7A0818", None), (so.oval(0.14, 0.2, (-0.36, 0.42)), "#FFFFFF", None)], INK, brow=(1.15, -0.55), rim=1.16, line=0.4, fine=0.0044, base=0.0024)
+    k.export(out)
 
 
 if __name__ == "__main__":
-    add_body()
-    add_legs()
-    add_head()
-    add_ears()
-    add_ruff()
-    add_crest()
-    add_tails()
-    add_nose()
-    add_mouth()
-
-    k.build(voxel=0.0078, band=0.004)
-    k.eye_states(eyes)
-    k.export(out)
+    ninetales(*args())
