@@ -1,188 +1,112 @@
-# Steelix sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Steelix (No. 208) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/steelix.py -- <the export's Steelix.glb> <out.glb>
-# Grown from Onix's script: the same chain of loose flat-faced pieces a joint and a fused head with eyes under a
-# brow, now cut steel: each piece an eight-sided drum along the chain, blades of hexagonal steel jutting out at the
-# sides of every other one, a pointed tail, and a massive head whose lower jaw juts forward like a shovel under a row
-# of square teeth.
+# From its two pictures: a serpent of steel that rears up in one great curve. A head as long as half of it: a lower jaw like the
+# hull of a ship, its ridge run up from the prow to the hinge, a low brow over a long red eye, a crest, square teeth; behind it
+# links of cut rock, each apart from the next, the second and the fifth with two long blunt spikes; a point of a tail.
+# Laid out in the 3D picture's own pixels on the plane the front camera sees (lugia.py's Board), the head come round to it.
+# steelix(src, out, points=2): the points on the jaw's ridge under the eye; the female has one (steelixf.py).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import bmesh
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, boxy, eye_look, args
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, hull, inside, smoothstep, unit, srgb, spline, outward, args, sibling
 
-src, out = args()
-k = Kit(src, coat="metal")
-
-STEEL, SEAM, GUM, TOOTH = "#A2B1CD", "#6C7894", "#262A36", "#EEEEE8"
-
-
-def shade(h, f):
-    """A colour a little lighter or darker (f above or below 1), still written as on screen."""
-    c = np.clip(np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) * f, 0, 255).astype(int)
-    return "#%02X%02X%02X" % tuple(c)
+lu = sibling("lugia"); nk = sibling("nidoking"); ramp = nk.ramp
+STEEL, STEELLT, STEELDK, SEAM, TOOTH, INK, GUM = "#96A6C0", "#B4C2D8", "#66748E", "#4B566C", "#E6E8EA", "#15161B", "#2A2E3A"
+B = lu.Board(276, 462, 0.00212, 0.012); Q = B.q; TURN = 0.62
+HEAD = "seg6"           # the attack clips add up every joint's turn, which threw so great a head right over: it hangs half way up
+AX = unit(*(-B.E + TURN * B.N)); SIDE = unit(*np.cross(AX, (0, 0, 1.0))); SIDE = SIDE * np.sign(SIDE @ B.N); FORE = float(AX @ -B.E); O = B.at(300, 0, 0.02) * (1, 1, 0)
 
 
-def hull(V, lift=True):
-    """Points made into a solid: their convex hull with the faces lying in one plane merged, so each is flat."""
-    bm = bmesh.new()
-    for v in np.asarray(V).tolist():
-        bm.verts.new(v)
-    h = bmesh.ops.convex_hull(bm, input=bm.verts[:])
-    bmesh.ops.delete(bm, geom=list({g for g in h["geom_interior"] + h["geom_unused"] if isinstance(g, bmesh.types.BMVert)}), context="VERTS")
-    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(3), verts=bm.verts[:], edges=bm.edges[:])
-    bm.verts.index_update()
-    out = (np.array([v.co[:] for v in bm.verts]), [[v.index for v in f.verts] for f in bm.faces])
-    bm.free()
-    if lift:
-        out[0][:, 2] += max(0.0, -out[0][:, 2].min())       # nothing of the tail goes under the ground
-    return out
+def hd(X, Y, w=0.0):
+    """A place on the head by the pixels its middle plane has in the picture, and w to its side."""
+    return O + AX * ((300 - X) * Q / FORE * 0.79) + SIDE * w + np.array([0, 0, (B.ground - Y) * Q + B.z0])
 
 
-def frame(t):
-    """Two directions square to t: the first as near the world's x as can be (the serpent's side), the second up."""
-    t = t / np.linalg.norm(t)
-    side = np.array([1.0, 0, 0]) - t * t[0]
-    if np.linalg.norm(side) < 1e-3:
-        side = np.cross(t, (0, 0, 1.0))
-    side /= np.linalg.norm(side)
-    return side, np.cross(t, side)
+def cut(V, F, light=(0.15, -0.35, 0.92)):
+    """A colour a flat face, by how it looks to the light from above."""
+    C = np.zeros((len(V), 3)); l = unit(*light)
+    for f in F:
+        n = unit(*np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]])); C[f] = ramp([n @ l], [(-0.75, STEELDK), (0.1, STEEL), (0.95, STEELLT)])[0]
+    return C
 
 
-def drum(at, t, r, length, turn):
-    """An eight-sided drum of steel along t, its ends bevelled: the corners of a cut-steel segment."""
-    t = np.asarray(t, float); t /= np.linalg.norm(t)
-    a, b = frame(t)
-    pts = []
-    for z, rr in ((-length / 2 - 0.18 * r, 0.72), (-length / 2, 1.0), (length / 2, 1.0), (length / 2 + 0.18 * r, 0.72)):
-        for j in range(8):
-            th = turn + j * math.pi / 4
-            pts.append(at + t * z + (a * math.cos(th) + b * math.sin(th)) * r * rr)
-    return hull(pts)
-
-
-def spike(base, tip, r, flat, axis, sides=6):
-    """A hexagonal steel spike from base to tip, squashed along axis by flat (1 round): a blade or a tail's point."""
-    base, tip = np.asarray(base, float), np.asarray(tip, float)
-    t = tip - base; L = np.linalg.norm(t); t /= L
-    ax = np.asarray(axis, float); ax = ax - t * np.dot(ax, t); ax /= np.linalg.norm(ax)
-    bx = np.cross(t, ax)
-    pts = [tip]
-    for s, rr in ((-0.25 * r / L, 0.75), (0.0, 1.0), (0.35, 0.82)):
+def link(b, i, c, along, r, long, bone, sides=8, seed=0):
+    """A boulder of steel cut into flat faces round the way the body runs."""
+    c, a = np.array(c), unit(*along); x = unit(*np.cross(a, B.N + 0.1)); y = np.cross(a, x); R = np.random.RandomState(seed); P = []
+    for t, k, tw in ((-1, 0.58, 0.0), (-0.55, 0.95, 0.5), (0.45, 1.0, 0.0), (1, 0.62, 0.5)):
         for j in range(sides):
-            th = (j + 0.5) * 2 * math.pi / sides
-            pts.append(base + t * L * s + (ax * math.cos(th) * flat + bx * math.sin(th)) * r * rr)
-    return hull(pts, lift=False)
+            w = 2 * math.pi * (j + tw) / sides + R.uniform(-0.12, 0.12); q = r * k * (1 + R.uniform(-0.06, 0.06)); P.append(c + a * long * t + (x * math.cos(w) + y * math.sin(w)) * q)
+    V, F = hull(P, merge=9); b.add(f"link{i}", (V, F), None, bone, tint=cut(V, F), fuse=False, surface="metal")
 
 
-FLAT = []           # loose pieces drawn flat-faced
+def spike(b, name, p, e, r0, r1, bone, sides=6):
+    """A long blunt spike of steel out of a link."""
+    p, e = np.array(p), np.array(e); d = unit(*(e - p)); x = unit(*np.cross(d, B.N + np.array([0, 0, 0.2]))); y = np.cross(d, x); w = np.linspace(0, 2 * math.pi, sides, endpoint=False) + 0.3
+    V, F = hull([q + (x * math.cos(t) + y * math.sin(t)) * r for q, r in ((p, r0), (p + (e - p) * 0.35, r0 * 0.72), (e, r1)) for t in w], merge=5); b.add(name, (V, F), None, bone, tint=cut(V, F), fuse=False, surface="metal")
 
 
-def loose(name, shape, color, bone):
-    k.add(name, shape, color, bone, fuse=False)
-    FLAT.append(name)
+def add_links(b):
+    # pixel, depth, radius and half length in pixels, the bone it hangs on
+    K = [((322, 172, 0.0), 47, 38, "seg5"), ((368, 212, -0.055), 57, 45, "seg5"), ((424, 268, -0.085), 45, 38, "seg4"), ((452, 322, -0.05), 43, 34, "seg3"), ((447, 376, 0.02), 33, 21, "seg2"), ((426, 414, 0.075), 31, 22, "seg1"), ((388, 432, 0.12), 27, 21, "body")]
+    P = [B.at(*c) for c, *_ in K]; ends = [hd(290, 150)] + P + [B.at(340, 440, 0.16)]
+    for i, (c, r, l, bone) in enumerate(K):
+        link(b, i, P[i], ends[i + 2] - ends[i], r * Q, l * Q, bone, seed=i + 3)
+    T = [B.at(366, 428, 0.13), B.at(346, 434, 0.15), B.at(278, 460, 0.2)]; a = unit(*(T[2] - T[0])); x = unit(*np.cross(a, B.N)); y = np.cross(a, x); w = np.linspace(0, 2 * math.pi, 6, endpoint=False)
+    V, F = hull([T[0] + (x * math.cos(t) + y * math.sin(t)) * 11 * Q for t in w] + [T[1] + (x * math.cos(t) + y * math.sin(t)) * 21 * Q for t in w] + [T[2] + (0, 0, 0.004)], merge=4); b.add("point", (V, F), None, "tail", tint=cut(V, F), fuse=False, surface="metal")
+    for n, i, p, e, r0, r1 in (("a", 1, (392, 192, -0.07), (482, 118, -0.13), 27, 8), ("b", 1, (330, 236, 0.02), (262, 290, 0.13), 24, 7), ("c", 3, (470, 298, -0.07), (486, 240, -0.14), 19, 6), ("d", 3, (430, 336, 0.03), (394, 412, 0.17), 21, 7), ("e", 5, (414, 424, 0.12), (366, 458, 0.23), 13, 4), ("f", 5, (444, 402, 0.02), (484, 358, -0.08), 14, 4)):
+        spike(b, "spike" + n, B.at(*p), B.at(*e), r0 * Q, r1 * Q, K[i][3])
 
 
-# The chain: a drum a joint, growing from the tail to the neck, each along the way the chain runs there
-JOINTS = [("body", (0.3, -0.08, 0.05), 0.064), ("seg1", (0.33, -0.01, 0.06), 0.078),
-          ("seg2", (0.355, 0.125, 0.085), 0.09), ("seg3", (0.325, 0.235, 0.14), 0.1),
-          ("seg4", (0.275, 0.295, 0.25), 0.11), ("seg5", (0.225, 0.29, 0.4), 0.125),
-          ("seg6", (0.175, 0.235, 0.56), 0.135), ("seg7", (0.12, 0.155, 0.705), 0.13),
-          ("seg8", (0.06, 0.065, 0.81), 0.115)]
-P = [np.array(at) for _, at, _ in JOINTS] + [np.array((0.0, -0.07, 0.9))]
-for i, (bone, at, r) in enumerate(JOINTS):
-    at = np.array(at)
-    t = P[i + 1] - (P[i - 1] if i else at + (at - P[i + 1]))
-    length = np.linalg.norm(P[i + 1] - at) * 0.78
-    loose(f"drum{i}", drum(at, t, r * 1.1, length, 0.2 * i), shade(STEEL, 0.93 + (0.05 if i % 2 else 0.0)), bone)
+def add_head(b, points):
+    A = lambda n, s, c=STEEL, bone=HEAD: b.add(n, s, c, bone); S = lambda X, Y, w: [hd(X, Y, w), hd(X, Y, -w)]
+    # the jaw, a hull: the ridge from the prow to the hinge, the keel under it
+    A("hull", hull(S(10, 216, 0.004) + S(36, 196, 0.062) + S(80, 185, 0.12) + S(160, 169, 0.168) + S(244, 151, 0.182) + S(318, 135, 0.155) + S(44, 230, 0.036) + S(90, 240, 0.082) + S(170, 240, 0.112) + S(230, 222, 0.112) + S(284, 212, 0.09) + S(330, 176, 0.09), merge=2))
+    # the skull, let down into it, the crest and the brows
+    A("skull", hull(S(46, 176, 0.034) + S(46, 158, 0.036) + S(58, 134, 0.05) + S(92, 108, 0.076) + S(140, 88, 0.092) + S(204, 80, 0.092) + S(290, 113, 0.1) + S(318, 116, 0.11) + S(320, 142, 0.13) + S(200, 164, 0.138) + S(110, 184, 0.085), merge=2))
+    A("crest", hull(S(186, 84, 0.07) + S(204, 62, 0.036) + S(244, 52, 0.034) + S(262, 82, 0.05) + S(292, 114, 0.075) + S(220, 110, 0.095), merge=2))
+    for s, t in ((1, "R"), (-1, "L")):
+        W = lambda X, Y, w: hd(X, Y, w * s); A("brow" + t, hull([W(66, 142, 0.05), W(74, 128, 0.066), W(100, 112, 0.092), W(146, 98, 0.114), W(180, 110, 0.124), W(150, 88, 0.092), W(96, 104, 0.07), W(176, 96, 0.1), W(146, 104, 0.105)], merge=2))
+        for i, (X, Y, r) in enumerate(((101, 138, 27), (150, 125, 25))[:points]):
+            A(f"tooth{t}{i}", hull([W(X - r, 183 - 0.12 * (X - 80) , 0.114 + 0.0005 * (X - 80)), W(X + r, 181 - 0.12 * (X - 80), 0.136 + 0.0005 * (X - 80)), W(X, Y, 0.108 + 0.0005 * (X - 80)), W(X - r * 0.8, 186 - 0.12 * (X - 80), 0.05), W(X + r * 0.8, 184 - 0.12 * (X - 80), 0.06), W(X + 3, Y + 8, 0.06)], merge=2))
+        for i, (X, Y, w) in enumerate(((132, 246, 0.05), (188, 236, 0.06))):
+            A(f"lug{t}{i}", hull([W(X + a * 20, Y + c * 8, w + e * 0.034) for a in (-1, 1) for c in (-1, 1) for e in (-1, 1)] + [W(X - 26, Y - 12, w)], merge=2))
+    A("hinge", hull(S(286, 120, 0.12) + S(322, 118, 0.118) + S(325, 144, 0.15) + S(290, 152, 0.168) + S(282, 208, 0.1) + S(306, 172, 0.13), merge=2))
 
-# Blades: a pair at the sides of every other drum, longest at the neck, jutting out and a little up
-for i, length in ((3, 0.17), (5, 0.24), (7, 0.27)):
-    bone, at, r = JOINTS[i]
-    at = np.array(at)
-    t = P[i + 1] - P[i - 1]; t /= np.linalg.norm(t)
-    side, up = frame(t)
-    for s, nm in ((1, "R"), (-1, "L")):
-        d = unit(*(side * s + up * 0.45 + t * 0.15))
-        base = at + d * r * 0.6
-        loose(f"blade{i}{nm}", spike(base, base + d * (length + r * 0.6), r * 0.5, 0.5, t), shade(STEEL, 1.04), bone)
 
-# The tail: small drums curling away from the smallest, ending in a long point, a spur on its back
-TAIL = [((0.265, -0.13, 0.045), 0.045), ((0.225, -0.17, 0.035), 0.036), ((0.185, -0.188, 0.028), 0.028)]
-prev = np.array(JOINTS[0][1])
-for i, (at, r) in enumerate(TAIL):
-    at = np.array(at)
-    nxt = np.array(TAIL[i + 1][0]) if i + 1 < len(TAIL) else at + (at - prev)
-    loose(f"tail{i}", drum(at, nxt - prev, r, np.linalg.norm(nxt - at) * 0.9, 0.4 * i), shade(STEEL, 0.9), "tail")
-    prev = at
-loose("tailtip", spike((0.17, -0.19, 0.028), (0.05, -0.17, 0.03), 0.026, 0.8, (0, 0, 1)), shade(STEEL, 0.95), "tail")
-loose("tailspur", spike((0.24, -0.15, 0.06), (0.25, -0.16, 0.16), 0.022, 0.6, (1, 0, 0)), shade(STEEL, 1.02), "tail")
+def add_mouth(b, tree):
+    """Square teeth round the snout, dark between them, and the prow's two small fangs."""
+    R = [(98, 0.0935), (84, 0.081), (70, 0.068), (57, 0.054), (47, 0.034), (43, 0.0)]; L = [hd(X, 0, w) for X, w in R] + [hd(X, 0, -w) for X, w in R[-2::-1]]; P = np.array(L)[:, :2]; P = np.array(spline([(*p, 0) for p in P], n=81))[:, :2]; mid = np.array(hd(110, 0))[:2]
+    z = lambda t: (B.ground - np.interp(abs(t - 0.5) * 2, [0, 0.35, 1], [173, 175, 170])) * Q + B.z0
+    def bar(t0, t1, lo, hi, out_, thick):
+        V = []
+        for t in (t0, (t0 + t1) / 2, t1):
+            p = np.array([np.interp(t * 80, np.arange(81), P[:, i]) for i in (0, 1)]); n = p - mid; n /= np.linalg.norm(n); V += [np.array([*(p + n * (out_ + e)), z(t) + h]) for e in (0, -thick) for h in (lo, hi)]
+        return hull(V, merge=4)
+    for i in range(12):
+        b.add(f"gum{i}", bar(i / 12, (i + 1) / 12, -0.024, 0.026, -0.004, 0.03), GUM, HEAD, fuse=False)
+    for i in range(10):
+        b.add(f"square{i}", bar((i + 0.08) / 10, (i + 0.92) / 10, -0.02, 0.0205, 0.0025, 0.02), TOOTH, HEAD, fuse=False, surface="shell")
 
-# The head, fused so that its eyes lie on it: a long block cut flat on top and on the sides, narrowing to a blunt
-# front, a heavy brow over each eye
-HC = np.array([0.0, -0.21, 0.955])
-HEAD_PLANES = [((0, 0, 1), 0.84), ((1, 0, 0.15), 0.88), ((-1, 0, 0.15), 0.88), ((0, -0.7, 1), 0.86),
-               ((0.8, -0.8, 0.1), 0.94), ((-0.8, -0.8, 0.1), 0.94), ((0.7, 0.6, 0.6), 0.86), ((-0.7, 0.6, 0.6), 0.86),
-               ((0, 0, -1), 0.86), ((0, 1, 0), 0.9), ((0, -1, 0), 0.94)]
-HN = np.array([unit(*n) for n, _ in HEAD_PLANES]); HD = np.array([d for _, d in HEAD_PLANES])
-def block(V):
-    V = boxy(3.0)(V)
-    V[:, 0] *= 1 + 0.16 * V[:, 1]
-    return V / np.maximum((V @ HN.T / HD[None]).max(1), 0.3)[:, None]
-k.add("skull", ell(HC, (0.165, 0.26, 0.11), deform=block), STEEL, "head")
-k.add("brow", ell((0.075, -0.25, 1.0), (0.07, 0.07, 0.028), rot=(-10, -16, 8), deform=boxy(4.0)), STEEL, "head",
-      mirror=True)
-# The back of the head rising into a blunt crest
-k.add("crest", ell((0, -0.09, 1.005), (0.11, 0.12, 0.045), rot=(10, 0, 0), deform=boxy(3.0)), STEEL, "head")
 
-# The lower jaw: a great shovel of steel on the jaw bone, flat on top, jutting past the snout and coming to a blunt
-# point, its underside swelling down
-JAW = [(0.16, -0.06, 0.85), (-0.16, -0.06, 0.85), (0.12, -0.42, 0.85), (-0.12, -0.42, 0.85), (0.05, -0.53, 0.845),
-       (-0.05, -0.53, 0.845), (0.0, -0.56, 0.84),
-       (0.14, -0.03, 0.77), (-0.14, -0.03, 0.77), (0.165, -0.2, 0.74), (-0.165, -0.2, 0.74), (0.11, -0.4, 0.76),
-       (-0.11, -0.4, 0.76), (0.03, -0.53, 0.815), (-0.03, -0.53, 0.815), (0.0, -0.3, 0.715)]
-loose("jaw", hull(JAW, lift=False), shade(STEEL, 1.02), "jaw")
-# The mouth's line: a dark filling between the jaw and the head, showing where their edges part
-k.add("gum", ell((0, -0.22, 0.857), (0.13, 0.2, 0.014)), GUM, "head", fuse=False)
+EYE = [(-1.0, -0.78), (-0.3, 0.12), (0.2, 0.6), (0.8, 1.0), (1.0, 0.86), (0.66, -0.2), (0.0, -0.42), (-0.5, -0.6)]
 
-# The teeth: square, white, in a row round the front of the upper jaw, between it and the shovel
-TEETH = [(0.02, -0.43, 0), (0.06, -0.422, 6), (0.097, -0.403, 20), (0.124, -0.37, 40), (0.137, -0.325, 62), (0.142, -0.275, 80)]
-for i, (x, y, turn) in enumerate(TEETH):
-    for s, nm in ((1, "R"), (-1, "L")):
-        k.add(f"tooth{i}{nm}", ell((x * s, y, 0.852), (0.019, 0.013, 0.02), rot=(0, 0, turn * s), deform=boxy(6)),
-              TOOTH, "head", fuse=False, surface="shell")
 
-# The crease under the brow, darker
-k.paint(lambda P: inside(np.abs(P[:, 2] - 0.968) - 0.008, 0.005) * smoothstep(-0.18, -0.22, P[:, 1]) *
-        smoothstep(0.03, 0.06, np.abs(P[:, 0])), SEAM, on=["skull", "brow"])
+def look(u, v):
+    c = np.tile(srgb(INK), (len(u), 1)); c[u < 0.24 + 0.25 * v] = srgb("#EEF0F2"); c[u < -0.34 + 0.1 * v] = srgb("#D2242E"); return c
 
-# Small fierce eyes under the brow: a white wedge with its point toward the back, a red iris to the front with a
-# black pupil, ringed in black, the lid slanting down toward the snout
-SCLERA, IRIS, PUPIL, LID, INK = srgb("#F2F2EE"), srgb("#D4262E"), srgb("#141216"), srgb(STEEL), srgb("#1C1E26")
-def eye(u, v):
-    c = np.tile(SCLERA, (len(u), 1))
-    c[((u + 0.35) / 0.42) ** 2 + ((v + 0.1) / 0.75) ** 2 < 1] = IRIS
-    c[((u + 0.4) / 0.18) ** 2 + ((v + 0.1) / 0.4) ** 2 < 1] = PUPIL
-    c[u * u + v * v > 0.78] = INK
-    edge = 0.25 + 0.45 * u
-    c[v > edge + 0.12] = LID
-    c[np.abs(v - edge) <= 0.12] = INK
-    return c
-de = unit(0.62, -0.76, 0.05)
-def eyes(state):
-    k.decal((0.112, -0.262, 0.952), de, (0.04, 0.026), eye_look(state, eye, LID, INK), eps=0.006, rings=20, segs=56,
-            mirror=True)
 
-# The steel's faces are drawn flat, so each plane reads as cut metal with a hard edge: the loose pieces come after the
-# fused head in the body's faces, in the order they were added, and this build lays no patch
-loose_parts = [(p["name"], len(p["F"])) for p in k.parts if not p["fuse"] and not p["carve"]]
-body = k.build(voxel=0.006, smooth=1)
-me = body.data
-smooth = np.ones(len(me.polygons), bool)
-end = len(me.polygons)
-for name, count in reversed(loose_parts):
-    if name in FLAT:
-        smooth[end - count:end] = False
-    end -= count
-me.polygons.foreach_set("use_smooth", smooth.tolist())
-k.eye_states(eyes)
-k.export(out)
+def steelix(src, out, points=2):
+    k = Kit(src, coat="metal"); b = nk.Titan(k); b.hide = STEEL; add_links(b); add_head(b, points)
+    ridge = lambda P: 0.0; b.paint(lambda P: 0.75 * smoothstep(0.0, 0.05, np.interp((P - O) @ AX, [-0.1, 0.0, 0.3, 0.62], [0.74, 0.705, 0.635, 0.55]) - P[:, 2]), STEELDK); b.paint(lambda P: 0.55 * smoothstep(0.72, 0.86, P[:, 2]), STEELLT)
+    tree = nk.head_tree(b); add_mouth(b, tree)
+    b.build(voxel=0.0078, smooth=2, band=0.005, wband=0.02)
+    V, F, _ = k.surfaces[k.name]; T = BVHTree.FromPolygons(V.tolist(), F); E = []
+    for s in (1, -1):
+        n = unit(*(SIDE * s * 0.86 + AX * 0.42 + np.array([0, 0, 0.3]))); p = nk.hit(T, hd(112, 126, 0.08 * s) + n * 0.5, -n)[0]; E.append((p, n))
+    nk.eyes5(b, k.name, E, (0.093, 0.041), EYE, look, STEEL, INK, rim=INK, rimwide=1.08, cut=(0.3, 0.5), shut=0.75, lw=0.2)
+    k.export(out)
+
+
+if __name__ == "__main__":
+    steelix(*args())

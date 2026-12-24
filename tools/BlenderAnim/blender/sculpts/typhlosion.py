@@ -1,117 +1,95 @@
-# Typhlosion sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Typhlosion (No. 157) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/typhlosion.py -- <the export's Typhlosion.glb> <out.glb>
-# Quilava grown into a great upright beast: a huge cream pear of a body, heaviest at the hips where the thighs are
-# fused in, the belly low over short legs and broad clawed feet; short thick arms carried forward and a little down,
-# three small claws a hand; a thick neck carrying the head forward. The head has a broad blunt snout and an open grin
-# (dark red, a pink tongue), narrow red eyes under a heavy brow. The dark blue-green is only a stripe now, from the back
-# of the head down the spine to a short pointed tail. Round the neck a great ruff of fire, thick tongues bursting up
-# and out at the sides and behind, orange-red with a yellow heart. Built by Cyndaquil's flames and claws and Quilava's
-# eyes under a brow.
+# From its two pictures: a great badger of fire reared up to roar. A body like a bell, widest at the haunches and drawn up without
+# a break into the neck; tiny feet, short arms held out from it; a long flat head flung back with its jaws wide open; a
+# dark blue mantle from the brow down the whole back, ragged at its edge, to a tuft of a tail; and round the neck a great
+# collar of fire in long torn tongues.
+# Turned at rest toward the front camera (charizard.py's Turn), which so sees it as the pictures do.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, hull, srgb, inside, smoothstep, unit, polygon, args, sibling
+from sculptkit import Kit, ell, tube, hull, blade, boxy, inside, smoothstep, unit, srgb, outward, args, sibling
 
-cq = sibling("cyndaquil")
-ql = sibling("quilava")
-NAVY, CREAM = "#24505E", "#F5E09A"
-MOUTH, TONGUE = srgb("#7E2228"), srgb("#E58C98")
+cz = sibling("charizard"); nk = cz.nk; ramp = nk.ramp
+CREAM, CREAMLT, CREAMDK = "#EFD58C", "#F8E6A8", "#C9A658"
+NAVY, NAVYLT, MOUTH, TONGUE, INK = "#27465A", "#375E75", "#7A2430", "#E4857F", "#17161C"
+FLAME, FLAMEMID, FLAMECORE = "#E93A22", "#F58B26", "#FBC93C"
 
-H, HR = np.array([0.0, -0.08, 0.75]), np.array([0.112, 0.114, 0.1])
-SNOUT = [(0, -0.13, 0.73), (0, -0.2, 0.712), (0, -0.25, 0.7)]
+
+class Volcano(cz.Turn):
+    hide = CREAM; about = 14.0
+
+
+HC = np.array([0, -0.085, 0.745]); HY, HZ, OPEN = HC[1] + 0.0, HC[2] - 0.022, 0.86
+
+
+def add_body(b):
+    A = lambda n, s, bone="body", c=CREAM, **kw: b.add(n, s, c, bone, **kw)
+    A("bell", tube([(0, 0.0, 0.205), (0, 0.0, 0.265), (0, 0.002, 0.35), (0, 0.004, 0.45), (0, 0.0, 0.56), (0, -0.015, 0.66), (0, -0.045, 0.73)], [0.2, 0.197, 0.18, 0.152, 0.124, 0.104, 0.088], seg=40, per=8))
+    A("haunch", ell((0.155, -0.035, 0.155), (0.105, 0.145, 0.135), rot=(0, -10, -10)), bone="leg{s}", mirror=True)
+    A("foot", tube([(0.17, -0.09, 0.06), (0.195, -0.155, 0.033), (0.21, -0.205, 0.022)], [0.056, 0.036, 0.026], seg=18), bone="leg{s}", mirror=True)
+    A("arm", tube([(0.11, -0.02, 0.515), (0.175, -0.045, 0.475), (0.24, -0.085, 0.43), (0.29, -0.12, 0.395)], [0.068, 0.058, 0.044, 0.031], seg=22), bone="arm{s}", mirror=True)
+    for i, q in enumerate((-0.021, 0.0, 0.021)):
+        A(f"toe{i}", tube([(0.208 + q * 0.6, -0.2, 0.021), (0.218 + q * 1.3, -0.236 + abs(q) * 0.5, 0.014), (0.222 + q * 1.5, -0.252 + abs(q) * 0.5, 0.008)], [0.0125, 0.0095, 0.003], seg=10), bone="leg{s}", mirror=True)
+        A(f"finger{i}", tube([(0.288, -0.12 + q * 0.7, 0.395 - abs(q) * 0.1), (0.32, -0.142 + q * 1.3, 0.371), (0.338, -0.153 + q * 1.5, 0.351)], [0.0135, 0.0105, 0.003], seg=10), bone="arm{s}", mirror=True)
+    A("thumb", tube([(0.272, -0.115, 0.385), (0.28, -0.135, 0.355), (0.283, -0.14, 0.338)], [0.0125, 0.009, 0.003], seg=10), bone="arm{s}", mirror=True)
+
+
+def mantle(P):
+    """How far forward the dark back reaches: a strip, ragged with teeth that point down, broad over the crown."""
+    z = P[:, 2]; a = np.degrees(np.arctan2(np.abs(P[:, 0]), P[:, 1] + 0.02 + 0.06 * smoothstep(0.62, 0.74, z)))
+    saw = 10 * (((z * 9.0) % 1.0) - 0.5); w = np.interp(z, [0.08, 0.2, 0.45, 0.6, 0.7, 0.78], [44, 50, 48, 50, 58, 64]) + saw * smoothstep(0.62, 0.5, z); return inside((a - w) * 0.0028, 0.0045) * (P[:, 1] > -0.05)
+
+
+def add_head(b):
+    A = lambda n, s, c=CREAM, **kw: b.add(n, s, c, "head", **kw)
+    b.look((0, -0.03, 0.7), yaw=-26, pitch=-31, size=1.2)
+    A("skull", ell(HC + (0, 0.012, 0.004), (0.078, 0.092, 0.066), deform=boxy(2.15))); A("snout", tube([HC + (0, -0.03, 0.002), HC + (0, -0.1, -0.002), HC + (0, -0.158, -0.008)], [0.064, 0.048, 0.028], seg=22))
+    A("jaw", tube([HC + (0, 0.015, -0.075), HC + (0, -0.05, -0.122), HC + (0, -0.098, -0.158)], [0.07, 0.05, 0.03], seg=22)); A("cheek", ell(HC + (0.05, 0.01, -0.04), (0.034, 0.062, 0.055)), mirror=True)
+    A("lock", blade([HC + (0.05, 0.05, 0.035), HC + (0.07, 0.11, 0.045), HC + (0.082, 0.175, 0.03)], [0.034, 0.025, 0.003], (0.6, -0.2, 0.8), 0.5), mirror=True)
+    crown = lambda P: inside(np.abs(P[:, 0]) - np.interp(P[:, 1] - HC[1], [-0.11, -0.05, 0.0, 0.05], [0.0, 0.03, 0.052, 0.1]), 0.0045) * (P[:, 2] > HC[2] + np.interp(P[:, 1] - HC[1], [0.0, 0.06, 0.1], [0.0, -0.02, -0.12]))
+    b.paint(crown, NAVY, on=["skull", "snout", "lock"]); b.paint(lambda P: (P[:, 1] > HC[1] + 0.052) * (np.abs(P[:, 0]) > 0.03) * (P[:, 2] > HC[2] - 0.0), NAVY, on=["lock"])
+    w, f = 0.105, 0.24; b.gape("gape", hull([(s * w, HY + 0.003, HZ + z) for s in (1, -1) for z in (0.005, -0.005)] + [(s * w, HY - f, HZ + z) for s in (1, -1) for z in (0.0, -f * OPEN)]), MOUTH)
+    b.ahead()
+
+
+def add_mouth(b, tree):
+    b.add("tongue", ell(HC + (0, -0.052, -0.088), (0.034, 0.06, 0.016), rot=(41, 0, 0), sub=3), TONGUE, "head", fuse=False, surface="skin")
+    low = lambda y: HZ - (HY - y) * OPEN; high = lambda y: HZ
+    nk.teeth(b, tree, "low", low, (-24, 24), (0, HC[1] - 0.04), 1, lambda a: (0.021, 0.0075), inset=0.005); nk.teeth(b, tree, "high", high, (-24, 24), (0, HC[1] - 0.06), -1, lambda a: (0.026, 0.0085), inset=0.004)
+    for s in (1, -1):
+        p, n = nk.hit(tree, HC + (0.012 * s, -0.5, 0.006), (0, 1, 0)); b.add(f"nostril{s}", ell(p, (0.005, 0.004, 0.004), sub=2), INK, "head", fuse=False)
+
+
+# the collar's right half as the picture has it, from the neck's foot round to over the nape: its tongues, and the paler fire in it
+FAN = [(268, 214), (338, 189), (313, 184), (387, 160), (334, 160), (398, 122), (352, 130), (388, 108), (338, 124), (360, 91), (318, 112), (338, 90), (301, 113), (313, 69), (288, 106), (275, 76), (262, 102), (256, 112), (242, 60), (232, 100), (228, 130), (240, 180)]
+MID = [(266, 206), (322, 178), (300, 174), (346, 156), (312, 154), (356, 128), (320, 136), (340, 116), (312, 126), (324, 104), (298, 124), (302, 98), (284, 118), (274, 100), (262, 118), (250, 100), (240, 120), (240, 176)]
+CORE = [(262, 196), (300, 176), (284, 168), (316, 154), (292, 150), (314, 132), (290, 138), (290, 118), (274, 134), (262, 120), (250, 136), (244, 172)]
+
+
+def add_collar(b):
+    q = 0.00212
+    for i, (y, lean, s_, big) in enumerate(((0.012, 0.18, 0.012, 1.0), (0.045, 0.85, 0.045, 0.8))):
+        for s in (1, -1):
+            x = np.array([s * math.cos(lean), math.sin(lean), 0]); n = np.array([math.sin(lean) * s, -math.cos(lean), 0]); o = np.array([s_ * s, y, 0.585])
+            at = lambda u, v, l, x=x, n=n, o=o, big=big: o + np.outer((np.ravel(u) - 236) * q * big, x) - np.outer((np.ravel(v) - 200) * q * big, (0, 0.12, 1.0)) + np.outer(np.broadcast_to(l, np.shape(u)).ravel(), n)
+            (V, F), C = nk.fr.cushion(at, FAN, FLAME, fields=[(MID, FLAMEMID), (CORE, FLAMECORE)], thick=0.014, edge=0.0, round_=14.0, step=6.0); b.add(f"fan{i}{s}", outward((V, F)), None, "flame", tint=C, fuse=False, glow=(0.45, 0.14, 0.03), surface="skin")
+
+
+def add_tail(b):
+    for i, (d, L, r) in enumerate((((0.95, 0.3, 0.02), 0.27, 0.05), ((0.9, 0.42, -0.24), 0.23, 0.045), ((0.8, 0.6, -0.3), 0.18, 0.042), ((0.7, 0.68, 0.25), 0.17, 0.045))):
+        o, d = np.array([0.09, 0.15, 0.17]), unit(*d); b.add(f"tuft{i}", blade([o - d * 0.03, o + d * L * 0.45, o + d * L], [r, r * 0.75, 0.002], (0, 0, 1), 0.6), NAVY, "tail")
+
+
+EYE = [(-1.0, -0.5), (-0.5, 0.05), (0.2, 0.36), (1.0, 0.62), (0.92, -0.05), (0.5, -0.62), (-0.1, -0.86), (-0.65, -0.84)]
 
 
 def typhlosion(src, out):
-    k = Kit(src, coat="fur")
-
-    # The body: a huge pear leaning a little forward, the hips widest and low, the belly near the ground
-    k.add("hips", ell((0, 0.02, 0.27), (0.215, 0.19, 0.19)), CREAM, "body")
-    k.add("belly", ell((0, -0.015, 0.42), (0.19, 0.175, 0.23), rot=(-8, 0, 0)), CREAM, "body")
-    k.add("chest", ell((0, -0.035, 0.54), (0.145, 0.13, 0.12), rot=(-10, 0, 0)), CREAM, "body")
-    k.add("neck", tube([(0, -0.03, 0.56), (0, -0.05, 0.64), (0, -0.07, 0.7)], [0.11, 0.095, 0.085]), CREAM, "head")
-
-    # The head carried forward: a crown, a broad blunt snout
-    k.add("head", ell(H, HR), CREAM, "head")
-    k.add("snout", tube(SNOUT, [0.078, 0.065, 0.052]), CREAM, "head")
-    k.add("jaw", ell((0, -0.13, 0.695), (0.075, 0.09, 0.05)), CREAM, "head")
-
-    # The arms: short and thick, carried forward and a little down, three small claws a hand
-    k.add("arm", tube([(0.13, -0.04, 0.53), (0.19, -0.09, 0.49), (0.205, -0.16, 0.45)], [0.058, 0.05, 0.045]),
-          CREAM, "arm{s}", mirror=True)
-    HC = np.array([0.208, -0.19, 0.44])
-    k.add("hand", ell(HC, (0.045, 0.04, 0.04)), CREAM, "arm{s}", mirror=True)
-    for j, (dx, dz) in enumerate([(0.022, 0.006), (0.0, -0.004), (-0.022, 0.006)]):
-        b = HC + np.array((dx, -0.032, -0.006 + dz))
-        k.add(f"claw{j}", cq.claw(b, (dx * 1.2, -1, -0.6), 0.032, 0.02, 0.016, up=(0, 1, 0)), cq.CLAW, "arm{s}",
-              fuse=False, mirror=True, surface="shell")
-
-    # The legs: heavy thighs fused into the hips, a stub of shin, broad feet with three claws
-    k.add("thigh", ell((0.13, -0.02, 0.17), (0.11, 0.13, 0.13)), CREAM, "leg{s}", mirror=True)
-    k.add("shin", tube([(0.135, -0.04, 0.1), (0.14, -0.05, 0.068)], [0.072, 0.065]), CREAM, "leg{s}", mirror=True)
-    k.add("foot", ell((0.142, -0.085, 0.028), (0.07, 0.1, 0.03)), CREAM, "leg{s}", mirror=True)
-    for j, dx in enumerate((-0.03, 0.0, 0.03)):
-        k.add(f"toe{j}", cq.claw((0.142 + dx, -0.175, 0.026), (dx * 0.6, -1, -0.15), 0.034, 0.024, 0.018), cq.CLAW,
-              "leg{s}", fuse=False, mirror=True, surface="shell")
-
-    # The tail: short, pointed, dark, running back and down and a little out to the +X side
-    k.add("tail", blade([(0, 0.17, 0.25), (0.04, 0.27, 0.17), (0.08, 0.35, 0.1)], [0.06, 0.035, 0.008],
-                        (0.6, 0, 0.8), 0.6), NAVY, "tail")
-
-    # The dark: a stripe from the tail up the spine, and over the head a hood from the nape over the crown down to a
-    # point between the eyes, as Quilava's; cream everywhere else
-    stripe_ys = ([0.1, 0.2, 0.3, 0.4, 0.5, 0.58, 0.66, 0.76, 0.86], [0.14, 0.16, 0.165, 0.15, 0.11, 0.06, 0.02, -0.05, -0.08])
-    back = ql.back_mask(*stripe_ys, 0.86)
-    narrow = lambda P: inside(np.abs(P[:, 0]) - (0.075 + 0.04 * smoothstep(0.7, 0.8, P[:, 2])), 0.0035)
-    crown = cq.hood([-0.4, -0.2, -0.17, -0.15, -0.08, 0.0, 0.05, 0.1, 0.4],
-                    [0.758, 0.758, 0.765, 0.77, 0.79, 0.75, 0.69, 0.65, 0.65], below=0.64)
-    point = lambda P: inside(np.abs(P[:, 0]) - np.interp(P[:, 1], [-0.235, -0.2, -0.17, -0.12, 0.2],
-                                                        [0.0, 0.045, 0.12, 0.2, 0.3]), 0.0035)
-    dark = lambda P: np.maximum(back(P) * narrow(P), crown(P) * point(P))
-    k.paint(dark, NAVY)
-    k.paint(lambda P: 1 - dark(P), CREAM, on=["hips", "belly", "chest", "neck", "head", "snout", "jaw", "arm",
-                                              "hand", "thigh", "shin", "foot"])
-
-    # Small dark ears, nubs laid back at the crown's sides
-    for s in (1, -1):
-        b = np.array([0.075 * s, -0.035, 0.825])
-        tip = b + np.array([0.035 * s, 0.05, 0.06])
-        k.add(f"ear{s}", hull([b + (0.025, 0, 0), b - (0.025, 0, 0), b + (0, 0.025, 0), b - (0, 0.025, 0),
-                               b - (0, 0, 0.02), tip]), NAVY, "head", fuse=False, surface="fur")
-
-    # The ruff of fire round the neck: thick tongues bursting up and out at the sides and behind
-    f = cq.Flames()
-    for ang, L, w, up in [(90, 0.22, 0.075, 0.8), (115, 0.26, 0.08, 1.0), (140, 0.29, 0.085, 1.2),
-                          (165, 0.3, 0.09, 1.4), (180, 0.3, 0.09, 1.6)]:
-        for s in ((1, -1) if ang != 180 else (1,)):
-            a = math.radians(ang)
-            o = np.array([s * math.sin(a), -math.cos(a), 0.0])
-            root = np.array([0, -0.03, 0.62]) + o * np.array([0.1, 0.09, 0]) + (0, 0, 0)
-            d = o + np.array([0, 0, up])
-            side = np.cross(unit(*d), (0, 0, 1.0))
-            if np.linalg.norm(side) < 1e-3:
-                side = np.array([1.0, 0, 0])
-            f.flame(root, d, L * 1.25, w * 1.1, "flame", side, flick=0.3)
-    f.add(k)
-
-    # The mouth: a grin open under the snout's tip, dark red with a pink tongue low in it
-    def mouth(u, v):
-        c = np.tile(MOUTH, (len(u), 1))
-        c[(u / 0.6) ** 2 + ((v + 0.65) / 0.5) ** 2 < 1] = TONGUE
-        return c
-    k.decal((0, -0.248, 0.668), unit(0, -0.8, -0.55), (0.048, 0.024), mouth, eps=0.004,
-            outline=polygon([(-1, 0.6), (-0.5, 0.25), (0.5, 0.25), (1, 0.6), (0.7, -0.4), (0, -0.85), (-0.7, -0.4)]),
-            rings=12, segs=56)
-    k.decal((0, -0.29, 0.71), (0, -1, 0.2), (0.013, 0.01), cq.NOSE, eps=0.003, rings=4, segs=20)
-
-    # The eyes: narrow and red under a heavy brow sloping down to the snout
-    cut = ql.brow_cut(0.22, 0.42)
-    de = unit(0.6, -0.74, 0.18)
-    E = cq.on_ell(H + (0, -0.01, 0.0), HR, de)
-    eyes = ql.eyes_under_brow(k, E, de, (0.045, 0.045), ql.fierce_eye(ql.RED, cut, iris_c=(-0.15, -0.18),
-                                                                      iris_r=0.56, pupil_r=0.28, rim=0.8), cut, srgb(CREAM), line=0.22)
-
-    k.build(voxel=0.0075, smooth=4, band=0.006)
-    k.eye_states(eyes)
+    k = Kit(src, coat="fur"); b = Volcano(k); add_body(b); add_head(b); add_tail(b); add_collar(b)
+    b.paint(lambda P: 0.5 * smoothstep(0.2, 0.02, P[:, 2]), CREAMDK); b.paint(lambda P: 0.55 * np.exp(-(P[:, 0] / 0.11) ** 2 - ((P[:, 2] - 0.3) / 0.16) ** 2) * (P[:, 1] < 0), CREAMLT, on=["bell"])
+    b.paint(mantle, NAVY, on=["bell"]); b.paint(lambda P: 0.45 * mantle(P) * smoothstep(0.3, 0.6, P[:, 2]), NAVYLT, on=["bell"])
+    b.again(); add_mouth(b, nk.head_tree(b)); b.ahead(); b.form(voxel=0.0085, smooth=4, band=0.006, wband=0.04)
+    b.again(); b.eyes(HC + (0.062, -0.058, 0.02), unit(0.85, -0.6, 0.2), (0.0275, 0.0185), EYE, nk.fierce("#C9242C", r=(0.36, 0.62), at=(-0.2, -0.12), core=0.45), CREAM, cut=(0.1, 0.45), shut=1.0, lw=0.24, rimwide=1.17)
     k.export(out)
 
 
