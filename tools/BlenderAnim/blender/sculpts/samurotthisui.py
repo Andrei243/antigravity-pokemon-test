@@ -1,227 +1,87 @@
-# Samurott-Hisui sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Hisuian Samurott sculpted again from nothing, from its two pictures: head high under a dark shell helmet with a jagged
+# horn, white whiskers streaming, armour of navy and red on its legs.
+# Traced in its 3D picture's own pixels, 1120 to the side, each part with a depth toward the viewer.
 #   blender --background --factory-startup --python sculpts/samurotthisui.py -- <the export's Samurott-Hisui.glb> <out.glb>
-#
-# Grown from samurott.py (copied here: its build function takes no arguments that reach what changes) and through it
-# from oshawott.py (sibling("oshawott")): the same sea lion on four splayed legs, the same eyes as patches under the
-# helmet's rim, the same nose standing proud and the same three-banded helmet over the nape. From the references: the
-# coat a deeper blue; the helmet navy, its bands curled and edged in red, a row of small red spikes over the nape; the
-# horn a navy blade rising from the brow straight UP in a zigzag like a bolt of lightning, with short prongs at its
-# kinks (no forward horn); small red eyes; a red nose; a great white beard flowing down the chest and swept out to both
-# sides in points, and long white whiskers from the snout sweeping out and down; navy armour plates, each with a red
-# blade along its middle, stacked down the outside of all four legs; red pointed claws; the pale grey-blue patch down
-# the chest and belly; the tail raised behind, its fin of two lobes, a navy zigzag spike on its back.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, hull, srgb, inside, smoothstep, unit, eye_look, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, slab, ring_band, smoothstep, unit, outward, srgb, args, sibling
 
-o = sibling("oshawott")
-BLUE, PALE, NAVY, RED, WHITE, NOSE = "#2F5FAE", "#A7B6CE", "#272B55", "#B42A40", "#F1F3F7", "#6E1C2E"
-CLAW, MOUTH, EYERED, INK = "#A8243A", "#7A1E2E", "#E0402E", o.INK
-
-
-def eye(u, v):
-    """A small red eye with a round black pupil toward the front and a white glint (u outward, v up)."""
-    c = np.tile(srgb(EYERED), (len(u), 1))
-    c[((u + 0.12) / 0.42) ** 2 + ((v + 0.02) / 0.55) ** 2 < 1] = srgb(INK)
-    c[((u - 0.05) / 0.2) ** 2 + ((v - 0.35) / 0.2) ** 2 < 1] = (1.0, 1.0, 1.0)
-    c[u * u + v * v > 0.8] = srgb(INK)
-    edge = 0.45 + 0.4 * u                 # the helmet's rim cuts it, lower toward the snout
-    c[v > edge] = srgb(BLUE)
-    return c
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, NAVY, RED, WHITE, WHITE2, PALE, INK = "#04528F", "#2B315A", "#9C3A4A", "#EAF1FB", "#A9BAD9", "#7C9CB4", "#17131A"
+B = L_.Short(280, 549, 0.00180, 0.76); Q = B.q / 2; at = lambda x, y, d=0.0: B.at(x / 2, y / 2, d); E = unit(*B.E); DX = np.array(B.E) * Q; N = B.N; UP = np.array([0, 0, 1.0]); KX = float(np.linalg.norm(DX))
 
 
-def plate(k, name, c, d, out_dir, r, length, spike, bone, span=70, lift=0.014, color=NAVY):
-    """A pointed armour plate wrapped round the outer side of a limb (axis d through c, radius r): a flat-faced hull."""
-    d = unit(*d); w = np.array(out_dir, float); w = w - d * (w @ d); w /= np.linalg.norm(w)
-    s = np.cross(d, w)
-    pts = []
-    for a in np.linspace(-span, span, 5):
-        t = math.radians(a)
-        rad = w * math.cos(t) + s * math.sin(t)
-        for along in (-length / 2, length / 2):
-            for rr in (r * 0.8, r + lift):
-                pts.append(np.array(c) + d * along + rad * rr)
-    pts.append(np.array(c) + w * (r + spike) + d * (length * 0.5 + spike * 0.6))
-    k.add(name, hull(pts), color, bone, fuse=False, surface="shell")
-
-
-def armour(k, name, c, d, out_dir, r, length, spike, bone):
-    """A navy plate with a red blade standing along its middle, as each plate of the references has."""
-    plate(k, name, c, d, out_dir, r, length, spike, bone)
-    plate(k, name + "red", c, d, out_dir, r + 0.006, length * 0.85, spike * 0.9, bone, span=22, lift=0.016, color=RED)
-
-
-def claws(k, foot, fwd, bone, n=3):
-    fwd = unit(*fwd); side = unit(*np.cross(fwd, (0, 0, 1)))
-    for i in range(n):
-        off = (i - (n - 1) / 2) * 0.026
-        root = np.array(foot) + fwd * 0.028 + side * off
-        tip = root + fwd * 0.04 + np.array([0, 0, -0.012])
-        pts = [root + side * 0.012 + (0, 0, 0.016), root - side * 0.012 + (0, 0, 0.016), root + side * 0.012 - (0, 0, 0.008),
-               root - side * 0.012 - (0, 0, 0.008), tip + (0, 0, -0.006)]
-        k.add(f"claw{bone}{i}", hull(pts), CLAW, bone, fuse=False, surface="shell")
-
-
-def bolt(k, name, pts, widths, bone, color, across, prongs=()):
-    """A zigzag blade along points (a hull a stretch, a kite in section, its flat face across `across`)."""
-    pts = [np.array(p, float) for p in pts]
-    for i in range(len(pts) - 1):
-        a, b = pts[i], pts[i + 1]
-        d = unit(*(b - a))
-        w = np.array(across, float); w = w - d * (w @ d); w /= np.linalg.norm(w)
-        t = np.cross(d, w)
-        wa, wb = widths[i], widths[i + 1]
-        P = [a + w * wa, a - w * wa, a + t * wa * 0.55, a - t * wa * 0.55]
-        P += [b + w * wb, b - w * wb, b + t * wb * 0.55, b - t * wb * 0.55] if wb > 0.002 else [b]
-        P += [a - d * wa * 0.5]                 # each stretch reaches back into the last, so the joints are closed
-        k.add(f"{name}{i}", hull(P), color, bone, fuse=False, surface="shell")
-    for j, (at, to, wr) in enumerate(prongs):
-        at, to = np.array(at, float), np.array(to, float)
-        d = unit(*(to - at))
-        w = np.array(across, float); w = w - d * (w @ d); w /= np.linalg.norm(w)
-        t = np.cross(d, w)
-        k.add(f"{name}p{j}", hull([at + w * wr, at - w * wr, at + t * wr * 0.6, at - t * wr * 0.6, to]), color, bone,
-              fuse=False, surface="shell")
-
-
-def samurott_hisui(src, out):
-    k = Kit(src, coat="fur")
-    # The body: low behind, the chest lifted in front, a thick neck carrying the head forward and a little higher
-    k.add("body", ell((0, 0.04, 0.24), (0.13, 0.2, 0.12)), BLUE, "body")
-    k.add("chest", ell((0, -0.1, 0.315), (0.122, 0.12, 0.14)), BLUE, "body")
-    k.add("neck", tube([(0, -0.12, 0.36), (0, -0.165, 0.43), (0, -0.19, 0.48)], [0.1, 0.085, 0.075]), BLUE, "head")
-    J, G = np.array([0, -0.17, 0.4]), 1.18
-    def g(p):
-        return J + (np.asarray(p, float) - J) * G
-    H = np.array([0, -0.21, 0.51])
-    HR = np.array([0.078, 0.085, 0.07])
-    k.add("head", ell(H, HR), BLUE, "head")
-    # a long snout of the body's blue pushing forward and a little down from under the helmet
-    k.add("snout", ell(H + (0, -0.1, -0.04), (0.054, 0.1, 0.046), rot=(15, 0, 0)), BLUE, "head")
-    k.add("jaw", ell(H + (0, -0.085, -0.078), (0.046, 0.08, 0.03), rot=(-6, 0, 0)), BLUE, "head")
-
-    # The helmet: navy, three bands sloping back over the nape, each edged in red where it curls; its front band
-    # set back and up off the brow, so the face shows under it
-    segs = [((0, -0.205, 0.568), (0.082, 0.07, 0.05)), ((0, -0.165, 0.575), (0.094, 0.075, 0.065)),
-            ((0, -0.095, 0.555), (0.09, 0.075, 0.065)), ((0, -0.035, 0.51), (0.08, 0.065, 0.06))]
-    for i, (c, r) in enumerate(segs):
-        k.add(f"helm{i}", ell(c, r, rot=(-10 * i, 0, 0)), NAVY, "head", surface="shell")
-    # the curls at the helmet's sides: a knob a side, each band's edge red
-    for y, z in ((-0.15, 0.53), (-0.075, 0.51)):
-        k.add(f"curl{y:.2f}", ell((0.085, y, z), (0.035, 0.04, 0.04)), NAVY, "head", mirror=True, surface="shell")
-    for y in (-0.2, -0.13, -0.065):
-        k.paint(lambda P, y=y: (lambda Q: inside(np.abs(Q[:, 1] - y + 0.3 * (Q[:, 2] - 0.56)) - 0.007, 0.002)
-                                * (Q[:, 2] > 0.47))(J + (P - J) / G), RED, on=["helm", "curl"])
-    # the horn: a navy bolt rising from the brow, its zigzag turned on the diagonal so both cameras see its kinks
-    zx, zy = 0.7, 0.7
-    def zz(base, a, z):
-        return np.array(base, float) + np.array([zx * a, -zy * a * 0.6, z])
-    hb = (0, -0.25, 0.57)
-    hp = [zz(hb, 0, 0), zz(hb, 0.02, 0.07), zz(hb, -0.035, 0.12), zz(hb, 0.0, 0.2), zz(hb, -0.04, 0.25),
-          zz(hb, -0.02, 0.32)]
-    bolt(k, "horn", hp, [0.042, 0.038, 0.033, 0.027, 0.02, 0.0], "head", NAVY, (zx, -zy, 0),
-         prongs=[(hp[2], hp[2] + np.array([-0.06, 0.03, 0.03]), 0.017), (hp[3], hp[3] + np.array([0.055, -0.02, 0.025]), 0.015)])
-    # small red spikes in a row over the nape
-    for c, h in (((0, -0.165, 0.625), 0.05), ((0, -0.095, 0.61), 0.055), ((0, -0.03, 0.565), 0.05)):
-        c = np.array(c)
-        k.add(f"spike{c[1]:.2f}", hull([c + (0.016, 0.016, -0.02), c + (-0.016, 0.016, -0.02), c + (0.014, -0.018, -0.02),
-                                        c + (-0.014, -0.018, -0.02), c + (0, 0.035, h)]), RED, "head", fuse=False,
-              surface="shell")
-    for sx in (1, -1):
-        c = np.array((0.105 * sx, -0.12, 0.555))
-        k.add(f"sidespike{'RL'[sx < 0]}", hull([c + (0, 0.016, -0.016), c + (0, -0.016, -0.016), c + (0, 0.014, 0.016),
-                                               c + (-0.012 * sx, 0, 0), c + (0.04 * sx, 0.025, 0.03)]), RED, "head",
-              fuse=False, surface="shell")
-
-    # The moustache: two long white locks from the snout's sides near its tip, sweeping back and down along the neck
-    # to pointed ends that curl up, each a tapering flattened blade whose face looks out to its side
-    for sx in (1, -1):
-        sd = "RL"[sx < 0]
-        m = np.array([sx, 1, 1])
-        k.add(f"tache{sd}", blade([np.array(p) * m for p in ((0.035, -0.37, 0.475), (0.075, -0.345, 0.46),
-                                                              (0.12, -0.29, 0.425), (0.15, -0.22, 0.375),
-                                                              (0.16, -0.15, 0.335), (0.15, -0.1, 0.35),
-                                                              (0.135, -0.085, 0.38))],
-                                  [0.02, 0.032, 0.036, 0.033, 0.024, 0.013, 0.004], (sx * 0.85, -0.25, 0.45), 0.5),
-              WHITE, "head", fuse=False, surface="fur")
-    # the beard: a white tuft under the chin
-    k.add("beard", blade([(0, -0.3, 0.44), (0, -0.295, 0.395), (0, -0.28, 0.345), (0, -0.265, 0.31)],
-                         [0.036, 0.04, 0.026, 0.005], (0, 1, 0), 0.55), WHITE, "head", fuse=False, surface="fur")
-    # the nose at the snout's tip, dark
-    nd = unit(0, -1, 0.1)
-    o.nose(k, H + (0, -0.19, -0.05), nd, (0.019, 0.013, 0.015), NOSE, "head")
-
-    # Forelegs splayed out and forward, thick at the shoulder, armour down their outer side
-    k.add("shoulder", ell((0.1, -0.13, 0.24), (0.085, 0.09, 0.11)), BLUE, "leg{s}", mirror=True)
-    FL = [(0.11, -0.15, 0.22), (0.165, -0.235, 0.11), (0.195, -0.28, 0.035)]
-    k.add("foreleg", tube(FL, [0.07, 0.054, 0.044]), BLUE, "leg{s}", mirror=True)
-    k.add("forepaw", ell((0.2, -0.3, 0.025), (0.042, 0.05, 0.025), rot=(0, 0, -30)), BLUE, "leg{s}", mirror=True)
-    # Hind legs: haunches fused into the rump, shins out and back
-    k.add("haunch", ell((0.1, 0.14, 0.21), (0.09, 0.105, 0.11)), BLUE, "hind{s}", mirror=True)
-    HL = [(0.12, 0.16, 0.18), (0.165, 0.235, 0.085), (0.185, 0.265, 0.03)]
-    k.add("hindleg", tube(HL, [0.068, 0.053, 0.044]), BLUE, "hind{s}", mirror=True)
-    k.add("hindpaw", ell((0.19, 0.25, 0.025), (0.042, 0.05, 0.025), rot=(0, 0, 30)), BLUE, "hind{s}", mirror=True)
-
-    for sx in (1, -1):
-        side = "RL"[sx < 0]
-        m = np.array([sx, 1, 1])
-        a, b = np.array(FL[0]) * m, np.array(FL[2]) * m
-        d = unit(*(a - b))                     # up the leg
-        for i, t in enumerate((0.25, 0.48, 0.7)):
-            c = b + (a - b) * t
-            armour(k, f"armour{side}{i}", c, d, (sx, 0.15, 0.25), 0.05 + 0.03 * t, 0.06, 0.065, f"leg{side}")
-        a, b = np.array(HL[0]) * m, np.array(HL[2]) * m
-        d = unit(*(a - b))
-        for i, t in enumerate((0.35, 0.65)):
-            c = b + (a - b) * t
-            armour(k, f"harmour{side}{i}", c, d, (sx, 0.2, 0.3), 0.05 + 0.03 * t, 0.06, 0.045, f"hind{side}")
-        claws(k, np.array((0.2, -0.3, 0.02)) * m, (0.4 * sx, -1, 0), f"leg{side}")
-        claws(k, np.array((0.19, 0.25, 0.02)) * m, (0.3 * sx, -1, 0), f"hind{side}")
-
-    # The tail raised behind, a fin of two lobes at its end, turned out to +X so both cameras see its faces
-    TT = np.array([0.04, 0.4, 0.46])
-    k.add("tail", tube([(0, 0.18, 0.3), (0, 0.3, 0.37), (0.02, 0.37, 0.43), TT], [0.075, 0.055, 0.042, 0.034]), BLUE,
-          "tail")
-    fd = unit(0.55, 0.8, 0.25)
-    s, n, _ = o.frame(fd, roll=-30)
-    for j, lobe in enumerate((unit(*(fd + n * 0.75)), unit(*(fd - n * 0.6)))):
-        c = TT + lobe * 0.075
-        V, F = ell((0, 0, 0), (0.016, 0.085, 0.04))
-        ls = np.cross(lobe, s); ls /= np.linalg.norm(ls)
-        V = V @ np.stack([s, lobe, ls]) + c
-        k.add(f"fin{j}", (V, F), BLUE, "tail")
-    k.paint(lambda P: inside(np.linalg.norm(P - (TT + fd * 0.1), axis=1) - 0.06, 0.004) * (
-        ((P - TT) @ s) < 0.004), PALE, on=["fin"])
-    # a navy zigzag spike on the tail's back
-    tb = np.array([0.0, 0.3, 0.4])
-    bolt(k, "tailspike", [tb, tb + (0.015, 0.03, 0.05), tb + (-0.01, 0.0, 0.09), tb + (0.02, 0.04, 0.14)],
-         [0.022, 0.018, 0.013, 0.0], "tail", NAVY, (1, 0, 0))
-
-    # The pale patch down the chest and belly, its top a V
-    def belly(P):
-        top = 0.37 - 0.9 * np.abs(P[:, 0])
-        front = smoothstep(-0.02, -0.08, P[:, 1] + 0.25 * (P[:, 2] - 0.2))
-        return inside(P[:, 2] - top, 0.004) * inside(np.abs(P[:, 0]) - 0.085, 0.004) * front * (P[:, 2] > 0.12)
-    k.paint(belly, PALE, on=["chest", "body"])
-    # the mouth: a small dark smile under the nose
-    INKC, BL = srgb(MOUTH), srgb(BLUE)
-    def mouth(u, v):
-        c = np.tile(BL, (len(u), 1))
-        c[(v < 0.35 - 0.3 * u * u) & (u * u + v * v < 0.85)] = INKC
-        return c
-    md = unit(0, -0.75, -0.65)
-    k.decal(g(H + (0, -0.16, -0.085)), md, (0.03, 0.02), mouth, eps=0.003, rings=16, segs=56)
-
-    # the head and all it wears grown about the neck, as the game wants a face to read
-    for p in k.parts:
-        if p["bone"] == "head" and p["name"] != "neck":
-            p["V"] = J + (np.asarray(p["V"]) - J) * G
-    k.build(voxel=0.006, smooth=4, band=0.004)
-    E = [(g(o.at_surface(H, HR, d)), d, sx) for sx in (1, -1) for d in [unit(0.6 * sx, -0.79, 0.06)]]
-    k.eye_states(lambda st: o.eyes(k, E, (0.024, 0.018), st, BLUE, open_look=eye))
-    k.export(out)
+def samurotthisui(src, out_):
+    k = Kit(src, coat="fur"); b = k.bird = g.Bird(k); SH = {}; X = lambda P: B.back(P)[0] * 2.0
+    def A(n, s, bone="body", c=MAIN): SH[n] = s; b.add(n, outward(s), c, bone)                                     # fused
+    def J(n, s, bone, c, m="skin"): SH[n] = s; b.add(n, outward(s), c, bone, fuse=False, surface=m)                  # loose
+    def T(L, R, sg=26):                                         # a tube whose girth eases from point to point as its path does
+        W = np.column_stack([np.array([at(*p) for p in L]), np.array(R, float) * Q]); W = np.vstack([2 * W[0] - W[1], W, 2 * W[-1] - W[-2]]); O = []; m_ = len(L)
+        for i in range(m_ - 1):
+            a, p, q, e = W[i:i + 4]; lo, hi = min(p[3], q[3]), max(p[3], q[3])
+            for t in np.linspace(0, 1, 5)[:-1]: v = 0.5 * (2 * p + (q - a) * t + (2 * a - 5 * p + 4 * q - e) * t * t + (3 * p - a - 3 * q + e) * t ** 3); v[3] = min(max(v[3], lo * 0.9), hi * 1.06); O.append(v)
+        O = np.array(O + [W[-2]]); return tube(list(O[:, :3]), list(O[:, 3]), seg=sg, per=3)
+    LIM = lambda n, L, R, bone="body", c=MAIN, sg=26: A(n, T(L, R, sg), bone, c); SP = lambda n, L, R, bone="body", c=MAIN, m="shell", sg=18: J(n, T(L, R, sg), bone, c, m)
+    def egg(x, y, d, rx, ry, rz, a=0, sub=5):                 # an ellipsoid in the picture's plane, turned by a degrees
+        V, F = ell((0, 0, 0), (1, 1, 1), sub=sub); a = math.radians(a); V = np.array(V); u, w, v = V[:, 0] * rx, V[:, 1] * rz * Q, V[:, 2] * ry; return np.array(at(x, y, d)) + np.outer(u * math.cos(a) + v * math.sin(a), DX) + np.outer(w, N) + np.outer(v * math.cos(a) - u * math.sin(a), UP * Q), F
+    EL = lambda n, x, y, d, rx, ry, rz, bone="body", c=MAIN, a=0, sub=5: A(n, egg(x, y, d, rx, ry, rz, a, sub), bone, c); EJ = lambda n, x, y, d, rx, ry, rz, bone, c, m="skin", a=0, sub=4: J(n, egg(x, y, d, rx, ry, rz, a, sub), bone, c, m)
+    H_ = lambda n, P, bone="body", c=MAIN, m=3, s="shell": J(n, hull([np.array(at(*p)) for p in P], merge=m), bone, c, s); RK = lambda n, x, y, d, rx, ry, rz, bone, c, m=14, s="shell": J(n, hull(list(egg(x, y, d, rx, ry, rz, 11, 1)[0]), merge=m), bone, c, s)
+    def tris(names):                                           # the triangles of parts, in pixels with their depth
+        R = []
+        for n in names:
+            V, F = SH[n]; V = np.array(V); p = np.column_stack([X(V), V @ N]); R += [p[[f[0], f[i], f[i + 1]]] for f in F for i in range(1, len(f) - 1)]
+        return np.array(R)
+    def over(W, P, miss):                                      # how far toward the viewer the parts reach at each point
+        a, e, f = W[:, 0], W[:, 1] - W[:, 0], W[:, 2] - W[:, 0]; den = e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]; den = np.where(abs(den) < 1e-9, 1e-9, den); R = []
+        for p in P:
+            q = p - a[:, :2]; s = (q[:, 0] * f[:, 1] - q[:, 1] * f[:, 0]) / den; t = (e[:, 0] * q[:, 1] - e[:, 1] * q[:, 0]) / den; ok = (s >= -1e-3) & (t >= -1e-3) & (s + t <= 1.001); R.append((a[:, 2] + s * e[:, 2] + t * f[:, 2])[ok].max() if ok.any() else np.nan)
+        R = np.array(R); return np.where(np.isnan(R), np.nanmin(R) if (~np.isnan(R)).any() else miss, R)
+    def mark(n, O, on, bone, c, lift=0.006, m="skin", rings=0, step=14.0, cut=2):   # a crisp mark laid on parts, from any outline that doesn't cross itself
+        from mathutils.geometry import tessellate_polygon
+        O = np.array(O, float); o = []; [o.extend(p + (q - p) * t for t in np.linspace(0, 1, max(1, int(np.linalg.norm(q - p) / (step * 2.4))) + 1)[:-1]) for p, q in zip(O, np.roll(O, -1, 0))]; P = [tuple(p) for p in o]; W = [list(t) for t in tessellate_polygon([[(x, y, 0.0) for x, y in P]])]
+        area = lambda t: (P[t[1]][0] - P[t[0]][0]) * (P[t[2]][1] - P[t[0]][1]) - (P[t[2]][0] - P[t[0]][0]) * (P[t[1]][1] - P[t[0]][1]); W = [t if area(t) > 0 else t[::-1] for t in W if abs(area(t)) > 1e-6]
+        for _ in range(cut):
+            M = {}; R = []
+            def half(i, j):
+                e = (min(i, j), max(i, j))
+                if e not in M: M[e] = len(P); P.append(tuple((np.array(P[i]) + np.array(P[j])) / 2))
+                return M[e]
+            for a, e, f in W: x, y, z = half(a, e), half(e, f), half(f, a); R += [[a, x, z], [x, e, y], [z, y, f], [x, y, z]]
+            W = R
+        z = over(tris(on), np.array(P), 0.0); K = len(P); edge = {}
+        for t in W:
+            for a, e in zip(t, t[1:] + t[:1]): edge[(a, e)] = 1
+        rim = [(a, e) for a, e in edge if (e, a) not in edge]; V = np.array([at(x, y, d + lift) for (x, y), d in zip(P, z)] + [at(x, y, d - 0.012) for (x, y), d in zip(P, z)])
+        J(n, (V, W + [[K + i for i in t[::-1]] for t in W] + [f for a, e in rim for f in ([e, a, K + a], [e, K + a, K + e])]), bone, c, m)
+    oval = lambda x, y, rx, ry, a=0, n=20: [(x + rx * math.cos(t) * math.cos(math.radians(a)) - ry * math.sin(t) * math.sin(math.radians(a)), y + rx * math.cos(t) * math.sin(math.radians(a)) + ry * math.sin(t) * math.cos(math.radians(a))) for t in np.linspace(0, 2 * math.pi, n + 1)[:-1]]
+    ribbon = lambda L, w: [(x + w * nx, y + w * ny) for (x, y), (nx, ny) in zip(L, nrm(L))] + [(x - w * nx, y - w * ny) for (x, y), (nx, ny) in list(zip(L, nrm(L)))[::-1]]
+    def nrm(L): P = np.array(L, float); t = np.gradient(P, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9; return np.column_stack([-t[:, 1], t[:, 0]])
+    sheet = lambda n, P, d, th, c, bone="body", m="skin": J(n, slab([((x - P[0][0]) * KX, (P[0][1] - y) * Q) for x, y in P], np.array(at(P[0][0], P[0][1], d)), unit(*DX), UP, th), bone, c, m)
+    def drum(n, x, y, d, o, rs, bone, m="metal", sg=28, cap=6):  # rings one on another, facing o: (radius, colour)
+        o = unit(*o); c_ = np.array(at(x, y, d)); [J(f"{n}{i}", lathe(c_ + o * i * 4 * Q, o, [(0, -14 * Q), (r * Q, -14 * Q), (r * Q, 2 * Q), (r * 0.86 * Q, cap * Q), (0, cap * Q)], seg=sg), bone, col, m) for i, (r, col) in enumerate(rs)]
+    band = lambda n, x, y, d, o, r, w, bone, c, m="skin", sg=30: J(n, lathe(np.array(at(x, y, d)), unit(*o), [(0, -w * Q), (r * 0.98 * Q, -w * Q), (r * Q, 0), (r * 0.96 * Q, w * Q), (0, w * Q)], seg=sg), bone, c, m)
+    P2 = lambda O, soft=2.4: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O))); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); shade = lambda on, c, f=0.45, z0=0.03, z1=-0.10: b.paint(lambda P: f * smoothstep(z0, z1, P @ N), c, on=on)
+    def face(places, half, out, look, lid, lids=None, **kw): b.build(voxel=0.0070, smooth=4, band=0.003, wband=0.034); L_.eyes(b, k, B, [(at(x, y, d), n) for x, y, d, n in places], half, out, look, lid, **{**dict(rimwide=1.18, cut=(0.12, 0.35), shut=1.0, lw=0.26), **kw}); k.export(out_)
+    def iris(white, col, pupil=INK, cx=0.0, cy=0.0, r=(0.46, 0.66), p=(0.18, 0.44)):
+        def look(u_, v): c = np.tile(srgb(white), (len(u_), 1)); c[np.hypot((u_ - cx) / r[0], (v - cy) / r[1]) < 1] = srgb(col); c[np.hypot((u_ - cx) / p[0], (v - cy) / p[1]) < 1] = srgb(pupil); return c
+        return look
+    LIM("trunk", [(452, 640, 0.0), (468, 740, 0.0), (590, 800, -0.010), (740, 812, -0.020)], [80, 106, 96, 84], "body", MAIN, 32); on = ["trunk"]; mark("bly", [(384, 740), (430, 778), (487, 735), (515, 765), (520, 846), (536, 890), (450, 862), (390, 806)], on, "body", PALE, 0.007, cut=3); LIM("neck", [(396, 500, 0.0), (430, 600, 0.0), (450, 660, 0.0)], [44, 66, 76], "head")
+    EL("skull", 380, 446, 0.0, 66, 56, 56, "head"); LIM("snt", [(346, 456, 0.0), (300, 434, 0.0), (276, 412, 0.0)], [50, 32, 15], "head"); EJ("nos", 273, 422, 0.0, 11, 10, 13, "head", "#F03048")
+    # helmet, spiral shell and horn
+    EL("helm", 418, 424, 0.0, 82, 52, 68, "head", NAVY, 10); SP("brm", [(265, 397, 0.0), (320, 408, 0.0), (400, 396, 0.0)], [7, 21, 36], "head", NAVY); SP("rim", [(300, 402, 0.030), (400, 374, 0.040), (476, 388, 0.040)], [4, 9, 7], "head", RED); EJ("shl", 548, 478, -0.020, 104, 92, 84, "head", NAVY, "shell"); EJ("shl2", 602, 506, -0.030, 56, 62, 60, "head", NAVY, "shell"); sh = ["helm", "shl", "shl2"]
+    [mark(f"sw{i}", O, sh, "head", RED, 0.008, step=8.0) for i, O in enumerate(([(404, 456), (416, 426), (442, 420), (426, 446), (430, 476), (456, 490), (482, 482), (452, 502), (420, 488)], [(470, 384), (530, 398), (566, 440), (530, 440), (518, 480), (540, 520), (548, 568), (522, 550), (512, 500), (500, 440)]))]; [SP(f"sk{i}", L, R, "head", c, "shell", 8) for i, (L, R, c) in enumerate((([(512, 400, 0.0), (532, 326, 0.0)], [24, 1.8], RED), ([(586, 450, 0.0), (638, 402, 0.0)], [24, 1.8], RED), ([(610, 490, 0.0), (669, 457, 0.0)], [28, 1.8], NAVY), ([(600, 556, -0.010), (644, 540, -0.010), (656, 496, -0.010)], [26, 18, 1.8], NAVY)))]
+    SP("hrn", [(372, 392, 0.0), (340, 334, 0.0), (344, 286, 0.0), (302, 232, 0.0), (329, 131, 0.0)], [36, 27, 24, 19, 1.8], "head", NAVY, "shell", 8); SP("hn1", [(340, 304, 0.0), (432, 286, 0.0)], [20, 1.8], "head", NAVY, "shell", 8); SP("hn2", [(316, 244, 0.0), (255, 249, 0.0)], [14, 1.8], "head", NAVY, "shell", 8)
+    # whiskers and beard
+    [SP(f"wh{i}", L, R, "head", c, "fur") for i, (L, R, c) in enumerate((([(330, 462, 0.066), (376, 494, 0.080), (436, 512, 0.080), (482, 480, 0.080)], [6, 19, 21, 1.8], WHITE), ([(404, 514, 0.076), (476, 534, 0.080)], [19, 1.8], WHITE), ([(362, 520, 0.050), (430, 588, 0.090), (560, 612, 0.110), (670, 634, 0.110), (731, 577, 0.110)], [20, 38, 44, 26, 1.8], WHITE), ([(430, 606, 0.090), (516, 668, 0.110)], [26, 1.8], WHITE), ([(556, 630, 0.110), (634, 686, 0.110)], [30, 1.8], WHITE), ([(334, 512, 0.040), (326, 546, 0.050), (314, 584, 0.050)], [32, 24, 1.8], WHITE), ([(290, 456, -0.040), (232, 484, -0.060), (187, 422, -0.060)], [10, 18, 1.8], WHITE2), ([(330, 550, -0.040), (256, 562, -0.070), (230, 609, -0.070)], [18, 22, 1.8], WHITE2), ([(360, 570, -0.050), (310, 600, -0.060), (346, 650, -0.060)], [28, 24, 1.8], WHITE2)))]; SP("fg", [(312, 474, 0.050), (313, 488, 0.054)], [4, 1], "head", WHITE)
+    # legs in their armour
+    LIM("fL", [(410, 770, 0.0), (356, 880, 0.0), (322, 980, 0.0), (318, 1036, 0.0)], [66, 56, 34, 29], "legL"); LIM("fR", [(580, 780, 0.050), (606, 890, 0.070), (640, 990, 0.080), (642, 1036, 0.080)], [70, 58, 44, 40], "legR"); LIM("hR", [(748, 820, 0.030), (796, 920, 0.040), (850, 1002, 0.050)], [84, 56, 31], "hindR"); LIM("hL", [(690, 840, -0.110), (690, 940, -0.140), (724, 1024, -0.140)], [66, 46, 30], "hindL")
+    sheet("rmL", [(342, 738), (346, 800), (316, 900), (298, 992), (279, 940), (292, 820)], 0.044, 0.030, NAVY, "legL", "shell"); sheet("rmR", [(548, 775), (600, 818), (598, 703), (630, 760), (648, 806), (668, 744), (684, 850), (680, 1000), (656, 1024), (608, 976), (590, 930), (600, 930), (570, 860), (580, 860)], 0.128, 0.034, NAVY, "legR", "shell"); mark("rrR", [(578, 830), (620, 854), (622, 768), (640, 836), (668, 806), (658, 890), (656, 950), (669, 956), (662, 1012), (636, 940), (640, 894)], ["rmR"], "legR", RED, 0.006, step=8.0); sheet("rmH", [(757, 853), (800, 866), (818, 816), (850, 900), (852, 980), (800, 952), (784, 916)], 0.090, 0.030, NAVY, "hindR", "shell"); mark("rrH", [(806, 858), (826, 850), (836, 906), (848, 962), (822, 920)], ["rmH"], "hindR", RED, 0.006, step=8.0)
+    [SP(f"to{i}", [(x, y, d), (u_, v, d + e)], [r, 2], bn, RED, "shell") for i, (x, y, d, u_, v, e, r, bn) in enumerate(((306, 1034, 0.010, 239, 1049, 0.0, 20, "legL"), (322, 1034, 0.030, 334, 1072, 0.020, 20, "legL"), (612, 1040, 0.080, 568, 1082, 0.020, 22, "legR"), (656, 1046, 0.100, 707, 1102, 0.020, 34, "legR"), (858, 1002, 0.050, 915, 1033, 0.0, 26, "hindR"), (726, 1024, -0.130, 756, 1066, 0.0, 26, "hindL")))]
+    # tail: two fins and the seamitar between
+    SP("tf0", [(724, 768, -0.030), (708, 712, -0.030), (704, 666, -0.030)], [32, 25, 4], "tail", MAIN); SP("tf1", [(756, 768, 0.0), (850, 728, 0.0), (936, 696, 0.0)], [28, 27, 4], "tail", MAIN); sheet("tp", [(738, 758), (745, 690), (838, 700), (790, 748)], -0.010, 0.020, PALE, "tail"); sheet("swd", [(757, 738), (766, 666), (820, 640), (838, 600), (888, 591), (862, 626), (848, 672), (806, 698)], 0.020, 0.024, NAVY, "tail", "shell")
+    EYE = [(-1.0, 0.1), (-0.2, 0.6), (0.9, 0.9), (0.9, 0.0), (0.3, -0.7), (-0.5, -0.7)]; face([(366, 448, 0.066, N * 0.98 - E * 0.10)], (0.0205, 0.0105), EYE, iris("#F6F2F4", "#E82838", INK, 0.05, 0.0, (0.36, 0.9), (0.12, 0.34)), NAVY, lw=0.30, lift=0.010)
 
 
 if __name__ == "__main__":
-    samurott_hisui(*args())
+    samurotthisui(*args())

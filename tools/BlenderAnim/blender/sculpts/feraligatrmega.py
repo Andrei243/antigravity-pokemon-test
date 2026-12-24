@@ -1,176 +1,88 @@
-# Mega Feraligatr sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Mega Feraligatr sculpted again from nothing, from its two pictures: the great jaw agape, a vast spiked fan rising
+# from its back, red spikes on brow and cuffs, a yellow and slate breastplate.
+# Traced in its 3D picture's own pixels, 1120 to the side, each part with a depth toward the viewer.
 #   blender --background --factory-startup --python sculpts/feraligatrmega.py -- <the export's Feraligatr-Mega.glb> <out.glb>
-# Feraligatr (feraligatr.py, whose function takes no arguments, so its frame is copied here and changed) grown into its
-# Mega Evolution, from the references: the design's largest mass is a great red sail rising from the back of the head
-# and running down the neck to the shoulders, taller than the whole head and body above the hips, its rim cut into
-# spiky points and a darker red in its middle; the chest yellow from the jaw down to a V at the belly, a dark blue
-# band in a V under it; the lower jaw yellow; red cuffs with spikes on the forearms and a red band with a spike on
-# each upper arm; dark blue pads on the knees; three red spines along the tail. The rest is Feraligatr's: the open
-# jaws, fangs, small fierce eyes with a yellow iris, the red crests off the head, the arms forward and down, the legs.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from types import SimpleNamespace
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, ring_band, srgb, inside, unit, args, sibling
+from sculptkit import Kit, ell, tube, hull, lathe, slab, ring_band, smoothstep, unit, outward, srgb, args, sibling
 
-T = sibling("totodile")
-BLUE, RED = T.BLUE, T.RED
-YELLOW = "#F2D27A"
-NAVY = "#2D6488"
-DARKRED = "#96203A"
-RIDGE = "#2F7FA8"
-SEAM = "#C9AE5E"
-IRIS = srgb("#F2C230")
-VOXEL = 0.008
-
-L = SimpleNamespace(**vars(T.L))
-L.H, L.HR = np.array([0.0, -0.1, 0.805]), np.array([0.15, 0.14, 0.12])
-L.cheek_at, L.cheek_r = np.array([0.0, -0.06, -0.08]), (0.15, 0.13, 0.105)
-L.hinge = (0.0, -0.15, 0.75)
-L.gape_up, L.gape_down = 16, 22
-L.upper_len, L.upper_r, L.upper_tip = 0.3, (0.112, 0, 0.058), 0.72
-L.lower_len, L.lower_r, L.lower_tip, L.lower_colour = 0.29, (0.124, 0, 0.06), 0.74, YELLOW
-L.maw_w, L.crease, L.lip, L.tongue_drop = 0.085, 0.02, 0.008, 0.008
-L.upper_teeth = [(0.8, 0.042, 0.055, 0.032), (0.56, 0.066, 0.045, 0.028)]
-L.lower_teeth = [(0.78, 0.046, 0.045, 0.028), (0.55, 0.072, 0.038, 0.026)]
-L.tooth_seat = 0.014
-L.nostril_x, L.nostril_r = 0.032, 0.011
-L.eye_dir, L.eye_shift, L.eye_h = (0.72, -0.45, 0.45), (0, 0, 0), (0.036, 0.032)
-L.eye_outline = T.brow_cut(0.5, 0.45)
-L.eye_look = T.lidded_eye(IRIS, L.eye_outline, band=0.22, iris_r=0.56, pupil_r=0.26)
-L.lid, L.glint = BLUE, False
-
-# The sail: its outline in its own plane, along the back (a) and up (b), from a root inside the back of the head.
-# It stands along the midline as the pictures draw it: the game's two cameras, 31.5 degrees off the front and off
-# the back, see its face (two halves splayed apart in a V were tried: they read as two ears from both cameras).
-SAIL_AT = np.array([0.0, -0.005, 0.85])
-SAIL_BACK = unit(0, 1, 0.0)
-SAIL_SCALE = (1.25, 0.88)                  # along the back, up: the pictures draw it nearly as long as tall
-SAIL = [(-0.1, 0.02), (-0.135, 0.16), (-0.075, 0.17), (-0.105, 0.32), (-0.035, 0.32), (-0.045, 0.48), (0.035, 0.46),
-        (0.055, 0.63), (0.125, 0.55), (0.2, 0.68), (0.25, 0.56), (0.335, 0.6), (0.355, 0.47), (0.45, 0.45),
-        (0.42, 0.34), (0.5, 0.27), (0.43, 0.2), (0.46, 0.1), (0.38, 0.06), (0.36, -0.05), (0.28, -0.09),
-        (0.2, -0.17), (0.15, -0.29), (0.1, -0.18), (0.03, -0.08), (-0.04, -0.04)]
+L_ = sibling("latias"); U, C, D, g, pad = L_.U, L_.C, L_.D, L_.g, L_.pad
+MAIN, YELLOW, SLATE, RED, REDDK, MOUTH, TONGUE, WHITE, GOLD, INK = "#0CB0EC", "#ECCB62", "#456A80", "#E83C5A", "#B82844", "#6E1E26", "#E88274", "#FBFBF8", "#F0A820", "#17131A"
+B = L_.Short(295, 549, 0.00190, 0.80); Q = B.q / 2; at = lambda x, y, d=0.0: B.at(x / 2, y / 2, d); E = unit(*B.E); DX = np.array(B.E) * Q; N = B.N; UP = np.array([0, 0, 1.0]); KX = float(np.linalg.norm(DX))
 
 
-def sail(k):
-    """The great red sail, a thick plate with a darker red middle that shows on both of its faces."""
-    outline = [(a * SAIL_SCALE[0], b * SAIL_SCALE[1]) for a, b in SAIL]
-    mid = np.array([0.2, 0.3]) * SAIL_SCALE
-    inner = [tuple(mid + (np.array(p) - mid) * 0.64) for p in outline]
-    up = np.array([0, 0, 1.0])
-    k.add("sail", slab(outline, SAIL_AT, SAIL_BACK, up, 0.055), RED, "head", fuse=False, surface="scales")
-    k.add("sailheart", slab(inner, SAIL_AT, SAIL_BACK, up, 0.062), DARKRED, "head", fuse=False, surface="scales")
-    # a hump of the neck behind the head, where the sail's root stands
-    k.add("hump", ell((0, 0.05, 0.72), (0.11, 0.12, 0.11)), BLUE, "body")
-
-
-def feraligatr_mega(src, out):
-    k = Kit(src, coat="scales")
-
-    # The body: a great pear widest at the belly, low over the legs, a chest under a thick neck
-    def pear(V):
-        V = V.copy()
-        low = np.clip(-V[:, 2], 0, 1)
-        V[:, :2] *= (1 + 0.14 * low)[:, None]
-        return V
-    k.add("torso", ell((0, 0.02, 0.4), (0.25, 0.22, 0.27), deform=pear), BLUE, "body")
-    k.add("hips", ell((0, 0.035, 0.22), (0.24, 0.2, 0.14)), BLUE, "body")
-    k.add("chest", ell((0, -0.02, 0.58), (0.2, 0.17, 0.13)), BLUE, "body")
-    k.add("neck", tube([(0, 0.0, 0.6), (0, -0.06, 0.69), (0, -0.11, 0.75)], [0.15, 0.135, 0.125]), BLUE, "head")
-
-    # The yellow chest down to a V, a dark blue V band under it, a seam down the yellow
-    yellow = T.chevron(0.7, 0.36, 0.2, 0.85, cy=0.02, reach=0.28)
-    k.paint(yellow, YELLOW)
-    k.paint(lambda P: yellow(P) * inside(np.abs(P[:, 0]) - 0.0045, 0.002), SEAM)
-    k.paint(T.chevron(0.7, 0.24, 0.235, 0.85, cy=0.02, reach=0.29, bottom=0.36), NAVY)
-
-    # The legs: thick thighs fused into the hips, short shins ringed by ridges, three white claws a foot
-    for s, side in ((1, "R"), (-1, "L")):
-        T.leg(k, side, s, (0.17, -0.01, 0.2), (0.13, 0.15, 0.14),
-              [(0.18, -0.03, 0.12), (0.185, -0.04, 0.055)], [0.088, 0.082],
-              (0.185, -0.085, 0.03), (0.09, 0.12, 0.034),
-              [(0.185 + dx, -0.18, 0.026) for dx in (-0.048, 0.0, 0.048)], (0.026, 0.032, 0.024),
-              claws=(0.05, 0.03))
-        m = np.array([s, 1, 1.0])
-        for j, z in enumerate((0.1, 0.07)):
-            k.add(f"shinridge{side}{j}", ring_band(np.array((0.182, -0.035, z)) * m, (0, 0.05, 1), 0.088, 0.016),
-                  NAVY, f"leg{side}", fuse=False, surface="scales")
-    # dark blue pads on the knees
-    def knees(P):
-        d = ((np.abs(P[:, 0]) - 0.18) / 0.055) ** 2 + ((P[:, 1] + 0.15) / 0.05) ** 2 + ((P[:, 2] - 0.21) / 0.042) ** 2
-        return inside(d - 1, 0.08) * (P[:, 1] < -0.08) * inside(P[:, 2] - 0.29)
-    k.paint(knees, NAVY)
-
-    # The arms: big, forward and down, a red cuff with two spikes on each forearm, a red band and a spike above
-    for s, side in ((1, "R"), (-1, "L")):
-        sh, el, wr = np.array((0.148, -0.037, 0.52)), np.array((0.255, -0.11, 0.47)), np.array((0.28, -0.24, 0.41))
-        T.hand(k, side, s, tuple(sh), tuple(el), tuple(wr), [0.082, 0.072, 0.064], (0.064, 0.058, 0.058),
-               [(0.5, -1, 0.0), (0.18, -1, -0.15), (-0.12, -1, -0.25), (-0.45, -0.9, -0.3)], 0.034, 0.02,
-               claws=(0.045, 0.026))
-        m = np.array([s, 1, 1.0])
-        ax = wr - el
-        cuff = el + ax * 0.42
-        k.add(f"cuff{side}", ring_band(cuff * m, ax * m, 0.072, 0.075, thick=0.01), RED, f"arm{side}", fuse=False,
-              surface="scales")
-        for j, (t, d, ln) in enumerate(((0.3, (1, 0.25, 0.65), 0.1), (0.55, (1, 0.1, 0.25), 0.085))):
-            base = el + ax * t + np.array([0.058, 0.0, 0.025])
-            T.spine(k, f"armspike{side}{j}", tuple(base * m), (d[0] * s, d[1], d[2]), ln, 0.07, 0.04, f"arm{side}",
-                    across=(0, 1, 0))
-        ua = el - sh
-        k.add(f"shoulderband{side}", ring_band((sh + ua * 0.55) * m, ua * m, 0.081, 0.03), RED, f"arm{side}",
-              fuse=False, surface="scales")
-        base = sh + ua * 0.6 + np.array([0.03, 0.02, 0.06])
-        T.spine(k, f"shoulderspike{side}", tuple(base * m), (0.6 * s, 0.4, 1.0), 0.09, 0.065, 0.04, f"arm{side}",
-                across=(0, 1, 0))
-
-    # The tail: thick at the hips, back low and out to the +X side, three red spines along it
-    TAIL = np.array([(0, 0.16, 0.27), (0.03, 0.33, 0.17), (0.12, 0.47, 0.12), (0.25, 0.56, 0.11)])
-    TAIL_R = [0.14, 0.1, 0.065, 0.032]
-    k.add("tail", tube(TAIL, TAIL_R), BLUE, "tail")
-    for j, (t, ln, w) in enumerate(((0.75, 0.12, 0.09), (1.4, 0.1, 0.08), (2.1, 0.075, 0.06))):
-        i = int(t); f = t - i
-        c = TAIL[i] * (1 - f) + TAIL[i + 1] * f
-        r = TAIL_R[i] * (1 - f) + TAIL_R[i + 1] * f
-        a = TAIL[i + 1] - TAIL[i]
-        T.spine(k, f"tailspine{j}", c + np.array([0, 0, r * 0.75]),
-                unit(*(a / np.linalg.norm(a) * 0.7 + np.array([0.15, 0, 1.0]))), ln, w, 0.045, "tail",
-                across=tuple(np.cross(a, (0, 0, 1))))
-    # Red spines down the lower back, under the sail
-    for j, (y, z, ln, lean) in enumerate([(0.24, 0.42, 0.12, 1), (0.23, 0.31, 0.1, -1)]):
-        T.spine(k, f"spine{j}", (0.0, y, z), (0.12 * lean, 0.9, 0.55), ln, 0.1, 0.05, "body")
-
-    # The head: the jaws open wide, a lip along the lower one, the teeth, the nostrils, a brow over each eye
-    J = T.jaws(k, L)
-    hinge = J.hinge
-    mid = math.radians((L.gape_up - L.gape_down) / 2)
-    half = math.radians((L.gape_up + L.gape_down) / 2)
-    def lip(P):
-        rel = P - hinge
-        fwd = -rel[:, 1]
-        dz = rel[:, 2] - fwd * math.tan(mid)
-        gap = np.maximum(fwd * math.tan(half), L.crease) - L.lip
-        return inside(-dz - gap - 0.03, 0.0025) * inside(gap - 0.002 + dz, 0.0025) * (fwd > 0.03) \
-            * inside(np.abs(P[:, 0]) - 0.13, 0.003)
-    k.paint(lip, YELLOW)
-    T.teeth(k, L, J)
-    T.nostrils(k, L, J)
-    k.add("brow", ell(L.H + (0.075, -0.075, 0.05), (0.06, 0.06, 0.03), rot=(-10, 0, -15)), BLUE, "head",
-          mirror=True)
-
-    # The crests: two red fans of three points each, off the top of the head in a V, laid back into the sail
-    H = L.H
-    for s, side in ((1, "R"), (-1, "L")):
-        for j, (y, ln, w, back) in enumerate([(-0.05, 0.17, 0.09, 0.55), (0.03, 0.2, 0.095, 0.8),
-                                              (0.1, 0.13, 0.08, 1.1)]):
-            base = H + np.array([0.05 * s, y, 0.095 - 0.02 * j])
-            T.spine(k, f"crest{side}{j}", base, (0.4 * s, back * 1.2, 1.0), ln, w, 0.05, "head", across=(1, 0, 0.3 * s))
-    sail(k)
-
-    lay, E, de = T.eyes(k, L)
-    k.build(voxel=VOXEL, smooth=4, band=0.005)
-    k.eye_states(lay)
-    k.export(out)
+def feraligatrmega(src, out_):
+    k = Kit(src, coat="scales"); b = k.bird = g.Bird(k); SH = {}; X = lambda P: B.back(P)[0] * 2.0
+    def A(n, s, bone="body", c=MAIN): SH[n] = s; b.add(n, outward(s), c, bone)                                     # fused
+    def J(n, s, bone, c, m="skin"): SH[n] = s; b.add(n, outward(s), c, bone, fuse=False, surface=m)                  # loose
+    def T(L, R, sg=26):                                         # a tube whose girth eases from point to point as its path does
+        W = np.column_stack([np.array([at(*p) for p in L]), np.array(R, float) * Q]); W = np.vstack([2 * W[0] - W[1], W, 2 * W[-1] - W[-2]]); O = []; m_ = len(L)
+        for i in range(m_ - 1):
+            a, p, q, e = W[i:i + 4]; lo, hi = min(p[3], q[3]), max(p[3], q[3])
+            for t in np.linspace(0, 1, 5)[:-1]: v = 0.5 * (2 * p + (q - a) * t + (2 * a - 5 * p + 4 * q - e) * t * t + (3 * p - a - 3 * q + e) * t ** 3); v[3] = min(max(v[3], lo * 0.9), hi * 1.06); O.append(v)
+        O = np.array(O + [W[-2]]); return tube(list(O[:, :3]), list(O[:, 3]), seg=sg, per=3)
+    LIM = lambda n, L, R, bone="body", c=MAIN, sg=26: A(n, T(L, R, sg), bone, c); SP = lambda n, L, R, bone="body", c=MAIN, m="shell", sg=18: J(n, T(L, R, sg), bone, c, m)
+    def egg(x, y, d, rx, ry, rz, a=0, sub=5):                 # an ellipsoid in the picture's plane, turned by a degrees
+        V, F = ell((0, 0, 0), (1, 1, 1), sub=sub); a = math.radians(a); V = np.array(V); u, w, v = V[:, 0] * rx, V[:, 1] * rz * Q, V[:, 2] * ry; return np.array(at(x, y, d)) + np.outer(u * math.cos(a) + v * math.sin(a), DX) + np.outer(w, N) + np.outer(v * math.cos(a) - u * math.sin(a), UP * Q), F
+    EL = lambda n, x, y, d, rx, ry, rz, bone="body", c=MAIN, a=0, sub=5: A(n, egg(x, y, d, rx, ry, rz, a, sub), bone, c); EJ = lambda n, x, y, d, rx, ry, rz, bone, c, m="skin", a=0, sub=4: J(n, egg(x, y, d, rx, ry, rz, a, sub), bone, c, m)
+    H_ = lambda n, P, bone="body", c=MAIN, m=3, s="shell": J(n, hull([np.array(at(*p)) for p in P], merge=m), bone, c, s); RK = lambda n, x, y, d, rx, ry, rz, bone, c, m=14, s="shell": J(n, hull(list(egg(x, y, d, rx, ry, rz, 11, 1)[0]), merge=m), bone, c, s)
+    def tris(names):                                           # the triangles of parts, in pixels with their depth
+        R = []
+        for n in names:
+            V, F = SH[n]; V = np.array(V); p = np.column_stack([X(V), V @ N]); R += [p[[f[0], f[i], f[i + 1]]] for f in F for i in range(1, len(f) - 1)]
+        return np.array(R)
+    def over(W, P, miss):                                      # how far toward the viewer the parts reach at each point
+        a, e, f = W[:, 0], W[:, 1] - W[:, 0], W[:, 2] - W[:, 0]; den = e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]; den = np.where(abs(den) < 1e-9, 1e-9, den); R = []
+        for p in P:
+            q = p - a[:, :2]; s = (q[:, 0] * f[:, 1] - q[:, 1] * f[:, 0]) / den; t = (e[:, 0] * q[:, 1] - e[:, 1] * q[:, 0]) / den; ok = (s >= -1e-3) & (t >= -1e-3) & (s + t <= 1.001); R.append((a[:, 2] + s * e[:, 2] + t * f[:, 2])[ok].max() if ok.any() else np.nan)
+        R = np.array(R); return np.where(np.isnan(R), np.nanmin(R) if (~np.isnan(R)).any() else miss, R)
+    def mark(n, O, on, bone, c, lift=0.006, m="skin", rings=0, step=14.0, cut=2):   # a crisp mark laid on parts, from any outline that doesn't cross itself
+        from mathutils.geometry import tessellate_polygon
+        O = np.array(O, float); o = []; [o.extend(p + (q - p) * t for t in np.linspace(0, 1, max(1, int(np.linalg.norm(q - p) / (step * 2.4))) + 1)[:-1]) for p, q in zip(O, np.roll(O, -1, 0))]; P = [tuple(p) for p in o]; W = [list(t) for t in tessellate_polygon([[(x, y, 0.0) for x, y in P]])]
+        area = lambda t: (P[t[1]][0] - P[t[0]][0]) * (P[t[2]][1] - P[t[0]][1]) - (P[t[2]][0] - P[t[0]][0]) * (P[t[1]][1] - P[t[0]][1]); W = [t if area(t) > 0 else t[::-1] for t in W if abs(area(t)) > 1e-6]
+        for _ in range(cut):
+            M = {}; R = []
+            def half(i, j):
+                e = (min(i, j), max(i, j))
+                if e not in M: M[e] = len(P); P.append(tuple((np.array(P[i]) + np.array(P[j])) / 2))
+                return M[e]
+            for a, e, f in W: x, y, z = half(a, e), half(e, f), half(f, a); R += [[a, x, z], [x, e, y], [z, y, f], [x, y, z]]
+            W = R
+        z = over(tris(on), np.array(P), 0.0); K = len(P); edge = {}
+        for t in W:
+            for a, e in zip(t, t[1:] + t[:1]): edge[(a, e)] = 1
+        rim = [(a, e) for a, e in edge if (e, a) not in edge]; V = np.array([at(x, y, d + lift) for (x, y), d in zip(P, z)] + [at(x, y, d - 0.012) for (x, y), d in zip(P, z)])
+        J(n, (V, W + [[K + i for i in t[::-1]] for t in W] + [f for a, e in rim for f in ([e, a, K + a], [e, K + a, K + e])]), bone, c, m)
+    oval = lambda x, y, rx, ry, a=0, n=20: [(x + rx * math.cos(t) * math.cos(math.radians(a)) - ry * math.sin(t) * math.sin(math.radians(a)), y + rx * math.cos(t) * math.sin(math.radians(a)) + ry * math.sin(t) * math.cos(math.radians(a))) for t in np.linspace(0, 2 * math.pi, n + 1)[:-1]]
+    ribbon = lambda L, w: [(x + w * nx, y + w * ny) for (x, y), (nx, ny) in zip(L, nrm(L))] + [(x - w * nx, y - w * ny) for (x, y), (nx, ny) in list(zip(L, nrm(L)))[::-1]]
+    def nrm(L): P = np.array(L, float); t = np.gradient(P, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9; return np.column_stack([-t[:, 1], t[:, 0]])
+    sheet = lambda n, P, d, th, c, bone="body", m="skin": J(n, slab([((x - P[0][0]) * KX, (P[0][1] - y) * Q) for x, y in P], np.array(at(P[0][0], P[0][1], d)), unit(*DX), UP, th), bone, c, m)
+    def drum(n, x, y, d, o, rs, bone, m="metal", sg=28, cap=6):  # rings one on another, facing o: (radius, colour)
+        o = unit(*o); c_ = np.array(at(x, y, d)); [J(f"{n}{i}", lathe(c_ + o * i * 4 * Q, o, [(0, -14 * Q), (r * Q, -14 * Q), (r * Q, 2 * Q), (r * 0.86 * Q, cap * Q), (0, cap * Q)], seg=sg), bone, col, m) for i, (r, col) in enumerate(rs)]
+    band = lambda n, x, y, d, o, r, w, bone, c, m="skin", sg=30: J(n, lathe(np.array(at(x, y, d)), unit(*o), [(0, -w * Q), (r * 0.98 * Q, -w * Q), (r * Q, 0), (r * 0.96 * Q, w * Q), (0, w * Q)], seg=sg), bone, c, m)
+    P2 = lambda O, soft=2.4: (lambda P: smoothstep(soft, -soft, U.apart(X(P), O))); front = lambda f, z=0.0: (lambda P: f(P) * (P @ N > z)); shade = lambda on, c, f=0.45, z0=0.03, z1=-0.10: b.paint(lambda P: f * smoothstep(z0, z1, P @ N), c, on=on)
+    def face(places, half, out, look, lid, lids=None, **kw): b.build(voxel=0.0074, smooth=4, band=0.003, wband=0.034); L_.eyes(b, k, B, [(at(x, y, d), n) for x, y, d, n in places], half, out, look, lid, **{**dict(rimwide=1.18, cut=(0.12, 0.35), shut=1.0, lw=0.26), **kw}); k.export(out_)
+    def iris(white, col, pupil=INK, cx=0.0, cy=0.0, r=(0.46, 0.66), p=(0.18, 0.44)):
+        def look(u_, v): c = np.tile(srgb(white), (len(u_), 1)); c[np.hypot((u_ - cx) / r[0], (v - cy) / r[1]) < 1] = srgb(col); c[np.hypot((u_ - cx) / p[0], (v - cy) / p[1]) < 1] = srgb(pupil); return c
+        return look
+    LIM("trunk", [(585, 560, 0.0), (600, 680, 0.0), (605, 790, 0.0), (605, 880, 0.0), (600, 930, 0.0)], [76, 106, 128, 138, 110], "body", MAIN, 34); on = ["trunk"]; mark("slt", [(500, 805), (555, 885), (700, 775), (690, 868), (585, 956), (500, 884)], on, "body", SLATE, 0.007, cut=3); mark("ylw", [(505, 738), (548, 776), (660, 685), (702, 786), (556, 893), (504, 818)], on, "body", YELLOW, 0.013, cut=3); mark("sm", ribbon([(548, 780), (551, 840), (556, 888)], 1.6), on, "body", "#A88C3C", 0.017)
+    # head, open jaw
+    LIM("neck", [(596, 620, 0.0), (520, 575, 0.050)], [92, 78], "head"); EL("skull", 474, 536, 0.080, 74, 62, 68, "head"); LIM("snt", [(452, 576, 0.110), (396, 612, 0.140), (352, 636, 0.150)], [50, 36, 25], "head"); EL("gum", 452, 646, 0.100, 60, 52, 48, "head", MOUTH); LIM("jaw", [(538, 600, 0.080), (526, 660, 0.090), (480, 702, 0.110), (430, 706, 0.130)], [38, 34, 24, 15], "head", YELLOW); EJ("tng", 444, 664, 0.146, 22, 40, 20, "head", TONGUE, a=18)
+    [SP(f"th{i}", [(x, y, d), (u_, v, d + 0.004)], [10, 1.6], "head", WHITE) for i, (x, y, d, u_, v) in enumerate(((446, 612, 0.160, 448, 640), (484, 596, 0.150, 482, 616), (396, 636, 0.166, 396, 658), (396, 706, 0.144, 390, 684), (452, 702, 0.156, 460, 676), (474, 694, 0.150, 478, 668)))]; mark("nos", oval(366, 634, 5, 9, 30), ["snt"], "head", INK, 0.006, step=5.0)
+    [SP(f"br{i}", [(x, y, d), ((x + u_) / 2, (y + v) / 2, d), (u_, v, d)], [r, r * 0.74, 1.6], "head", RED, "shell", 8) for i, (x, y, d, u_, v, r) in enumerate(((392, 560, 0.120, 358, 440, 26), (436, 500, 0.090, 410, 350, 42), (480, 490, 0.060, 487, 412, 26), (350, 610, 0.0, 349, 528, 20)))]
+    # the fan
+    sheet("fan", [(660, 560), (560, 500), (470, 470), (388, 378), (420, 360), (478, 353), (432, 232), (545, 234), (540, 180), (548, 116), (612, 124), (680, 152), (735, 85), (795, 28), (814, 100), (818, 150), (920, 143), (838, 252), (908, 282), (830, 358), (834, 420), (810, 520), (760, 548)], -0.110, 0.040, RED); sheet("fan2", [(640, 545), (540, 470), (500, 420), (560, 380), (700, 380), (800, 440), (780, 500), (720, 546)], -0.080, 0.030, REDDK); [SP(f"rb{i}", [(640, 520, -0.086), ((640 + u_) / 2, (520 + v) / 2, -0.084), (u_, v, -0.090)], [16, 13, 3], "body", REDDK, "shell", 8) for i, (u_, v) in enumerate(((480, 280), (570, 170), (770, 90), (870, 170), (850, 300)))]
+    sheet("bk", [(690, 700), (750, 660), (786, 640), (790, 700), (726, 762), (694, 740)], -0.050, 0.030, REDDK); [SP(f"bs{i}", [(x, y, -0.150), (u_, v, -0.250)], [36, 2], "body", RED, "shell", 8) for i, (x, y, u_, v) in enumerate(((620, 640, 640, 600), (610, 760, 630, 730)))]
+    # arms
+    LIM("aR", [(660, 596, 0.0), (770, 586, 0.0), (836, 600, 0.0), (852, 670, 0.0), (850, 742, 0.010)], [48, 36, 34, 42, 50], "armR"); EJ("cfR", 832, 636, 0.0, 56, 36, 50, "armR", RED, "scales"); [SP(f"sR{i}", [(x, y, d), (u_, v, d)], [r, 1.6], "armR", RED, "shell", 8) for i, (x, y, d, u_, v, r) in enumerate(((722, 596, 0.0, 722, 510, 32), (800, 626, 0.020, 834, 554, 24), (848, 640, 0.0, 868, 580, 22), (870, 666, 0.0, 888, 676, 20)))]; band("bnR", 680, 594, 0.0, E, 45, 16, "armR", SLATE); [SP(f"cR{i}", [(x, y, d), (u_, v, d + 0.006)], [12, 2], "armR", SLATE) for i, (x, y, d, u_, v) in enumerate(((806, 776, 0.030, 798, 808), (834, 786, 0.044, 834, 814), (862, 784, 0.034, 864, 810), (886, 772, 0.010, 890, 804)))]
+    LIM("aL", [(480, 620, -0.040), (340, 600, -0.040), (300, 652, -0.020), (242, 716, 0.0), (196, 742, 0.010)], [44, 32, 34, 40, 34], "armL"); EJ("cfL", 272, 662, -0.010, 54, 32, 48, "armL", RED, "scales", 38); [SP(f"sL{i}", [(x, y, d), (u_, v, d)], [r, 1.6], "armL", RED, "shell", 8) for i, (x, y, d, u_, v, r) in enumerate(((246, 660, 0.010, 226, 606, 24), (286, 640, 0.0, 263, 582, 24), (306, 640, -0.020, 312, 608, 18)))]; [SP(f"cL{i}", [(x, y, d), (u_, v, d)], [12, 2], "armL", SLATE) for i, (x, y, d, u_, v) in enumerate(((168, 744, 0.030, 136, 767), (184, 764, 0.040, 170, 794), (206, 766, 0.030, 192, 797), (262, 740, 0.010, 240, 786)))]
+    # legs and tail
+    EL("thL", 468, 880, 0.040, 72, 96, 78, "legL"); LIM("shL", [(490, 950, 0.050), (540, 996, 0.060), (456, 1020, 0.100)], [54, 40, 28], "legL"); EL("thR", 762, 888, 0.020, 76, 102, 84, "legR"); LIM("shR", [(776, 960, 0.030), (786, 1024, 0.040), (770, 1052, 0.070)], [58, 40, 38], "legR"); LIM("kn", [(540, 940, 0.0), (680, 940, 0.0)], [70, 70])
+    mark("kL", [(405, 902), (480, 914), (480, 958), (420, 950), (406, 930)], ["thL", "shL"], "legL", SLATE, 0.012); mark("kR", [(694, 926), (800, 900), (808, 950), (706, 980)], ["thR", "shR"], "legR", SLATE, 0.012); [SP(f"tc{i}", [(x, y, d), (u_, v, d + 0.030)], [15, 2], bn, SLATE) for i, (x, y, d, u_, v, bn) in enumerate(((430, 1022, 0.110, 392, 1040, "legL"), (446, 1032, 0.124, 410, 1057, "legL"), (478, 1036, 0.130, 444, 1063, "legL"), (740, 1062, 0.100, 710, 1092, "legR"), (770, 1070, 0.110, 756, 1099, "legR"), (804, 1064, 0.090, 806, 1094, "legR")))]
+    LIM("tail", [(740, 920, -0.080), (830, 916, -0.120), (900, 886, -0.130), (956, 845, -0.130)], [84, 58, 38, 4], "tail"); SP("ts0", [(860, 880, -0.126), (858, 784, -0.126)], [34, 2], "tail", SLATE, "shell", 8); SP("ts1", [(906, 868, -0.130), (906, 798, -0.130)], [20, 2], "tail", RED, "shell", 8)
+    shade(["trunk", "thL", "thR", "tail"], "#0878B4", 0.4); EYE = [(-1.0, -0.95), (-0.95, -0.2), (-0.5, 0.65), (0.2, 1.0), (0.9, 0.75), (0.95, 0.1), (0.4, -0.5), (-0.4, -0.8)]; face([(470, 537, 0.140, N * 0.99 + E * 0.10)], (0.0265, 0.0330), EYE, iris(WHITE, GOLD, INK, -0.38, -0.22, (0.26, 0.42), (0.10, 0.22)), MAIN, lw=0.30)
 
 
 if __name__ == "__main__":
-    feraligatr_mega(*args())
+    feraligatrmega(*args())
