@@ -424,6 +424,102 @@
     { "id": "night_class_shirt", "name": "Night Class Shirt", "slot": "Top", "price": 3400, "tie": true, "color": "#444656", "accent": "#e0b448", "description": "A charcoal shirt with a golden tie, for whoever studies by lamplight." },
     { "id": "exam_day_shirt", "name": "Exam Day Shirt", "slot": "Top", "price": 3400, "tie": true, "color": "#d2c2e8", "accent": "#66347c", "description": "A lilac shirt with a plum tie. Said to be worth two marks." }
   ],
+  // Rows of shapes the user has not approved yet (plan 47 · WD4, "board first"), under the counter that would sell each:
+  // known by id and in nothing a counter, a script, the introduction or a wardrobe is made from. A yes moves a row to
+  // "garments" and its id to its counter's list.
+  "proposed": {
+    "veilstone": [
+      { "id": "snowpoint_hoodie", "name": "Snowpoint Hoodie", "slot": "Top", "price": 3000, "hood": true, "color": "#dfe6f0", "accent": "#4a6ea8", "description": "A frost-white hoodie. The hood is deep enough for a blizzard." },
+      { "id": "meteor_hoodie", "name": "Meteor Hoodie", "slot": "Top", "price": 3000, "hood": true, "color": "#3d3a52", "accent": "#e0884c", "description": "A night-grey hoodie with ember-orange cords, for watching the sky over Veilstone." },
+      { "id": "marsh_hoodie", "name": "Marsh Hoodie", "slot": "Top", "price": 3000, "hood": true, "color": "#5f7a52", "accent": "#e6dcae", "description": "A reed-green hoodie that forgives mud." },
+      { "id": "route_217_parka", "name": "Route 217 Parka", "slot": "Top", "price": 4800, "shortCoat": true, "hood": true, "color": "#c8483e", "accent": "#f2ece0", "description": "A red parka with a pale trim, easy to find in deep snow." },
+      { "id": "acuity_parka", "name": "Acuity Parka", "slot": "Top", "price": 4800, "shortCoat": true, "hood": true, "color": "#3c5c92", "accent": "#eef0f4", "description": "A lake-blue parka with a white trim." },
+      { "id": "coronet_parka", "name": "Coronet Parka", "slot": "Top", "price": 4800, "shortCoat": true, "hood": true, "color": "#6c7078", "accent": "#e8dcc0", "description": "A slate parka for the cold side of the mountain." },
+      { "id": "snowfield_boots", "name": "Snowfield Boots", "slot": "Shoes", "price": 3200, "boots": true, "color": "#e6e0d2", "accent": "#8a7258", "description": "Pale tall boots, warm to the knee." },
+      { "id": "marsh_boots", "name": "Marsh Boots", "slot": "Shoes", "price": 2800, "boots": true, "color": "#4c6440", "accent": "#2c3428", "description": "Tall green boots. The Great Marsh has tried them and lost." },
+      { "id": "coronet_boots", "name": "Coronet Boots", "slot": "Shoes", "price": 3200, "boots": true, "color": "#6e4a34", "accent": "#33281f", "description": "Tall brown boots with soles made for scree." },
+      { "id": "contest_coat", "name": "Contest Coat", "slot": "Top", "price": 4600, "coat": true, "buttoned": true, "color": "#8c2f56", "accent": "#f0cc62", "description": "A wine-red coat with gold buttons, for a night in the Contest Hall." },
+      { "id": "encore_coat", "name": "Encore Coat", "slot": "Top", "price": 4600, "coat": true, "buttoned": true, "color": "#2d3560", "accent": "#dfe3ee", "description": "A midnight coat with silver buttons, for a second bow." },
+      { "id": "hikers_vest", "name": "Hiker's Vest", "slot": "Top", "price": 2600, "vest": true, "color": "#a8582e", "accent": "#ece4d2", "description": "A rust-coloured vest over an oat shirt, with a pocket for a map." },
+      { "id": "pine_vest", "name": "Pine Vest", "slot": "Top", "price": 2600, "vest": true, "color": "#3a5c48", "accent": "#d8dfe2", "description": "A pine-green vest over a pale grey shirt." }
+    ],
+    "celadon": [
+      { "id": "celadon_hoodie", "name": "Celadon Hoodie", "slot": "Top", "price": 3400, "hood": true, "color": "#8fc0a4", "accent": "#f4f6f0", "description": "A soft green hoodie in the city's own colour." },
+      { "id": "lavender_hoodie", "name": "Lavender Hoodie", "slot": "Top", "price": 3400, "hood": true, "color": "#a693c6", "accent": "#544474", "description": "A quiet purple hoodie. It suits a quiet town." },
+      { "id": "cinnabar_hoodie", "name": "Cinnabar Hoodie", "slot": "Top", "price": 3400, "hood": true, "color": "#b8412e", "accent": "#f0c452", "description": "A lava-red hoodie with golden cords." },
+      { "id": "cycling_road_boots", "name": "Cycling Road Boots", "slot": "Shoes", "price": 3600, "boots": true, "color": "#2c2c34", "accent": "#d84a3c", "description": "Tall black boots with red soles, for the long way down." },
+      { "id": "safari_boots", "name": "Safari Boots", "slot": "Shoes", "price": 3600, "boots": true, "color": "#8c7044", "accent": "#4a3a26", "description": "Tall sand-brown boots for tall grass." },
+      { "id": "fuchsia_jacket", "name": "Fuchsia Jacket", "slot": "Top", "price": 3800, "jacket": true, "color": "#b8407c", "accent": "#f4eef2", "description": "A bright pink zip-up with ribbed cuffs." },
+      { "id": "pewter_jacket", "name": "Pewter Jacket", "slot": "Top", "price": 3800, "jacket": true, "color": "#7c8490", "accent": "#2f3640", "description": "A stone-grey zip-up, as steady as the city." }
+    ],
+    "goldenrod": [
+      { "id": "radio_hoodie", "name": "Radio Hoodie", "slot": "Top", "price": 3600, "hood": true, "color": "#e0a83a", "accent": "#3a3040", "description": "A goldenrod hoodie for late-night listeners." },
+      { "id": "magnet_hoodie", "name": "Magnet Hoodie", "slot": "Top", "price": 3600, "hood": true, "color": "#46546c", "accent": "#e2574a", "description": "A steel-blue hoodie with red cords, as fast as the train." },
+      { "id": "ilex_hoodie", "name": "Ilex Hoodie", "slot": "Top", "price": 3600, "hood": true, "color": "#4e6a3e", "accent": "#d8c890", "description": "A deep green hoodie, dim as the forest path." },
+      { "id": "ranch_boots", "name": "Ranch Boots", "slot": "Shoes", "price": 4000, "boots": true, "color": "#7a4e2e", "accent": "#3c2a1e", "description": "Tall leather boots that smell a little of hay." },
+      { "id": "rainy_day_boots", "name": "Rainy Day Boots", "slot": "Shoes", "price": 3800, "boots": true, "color": "#d8b030", "accent": "#5a4a2c", "description": "Tall yellow boots. Puddles are now the plan." },
+      { "id": "festival_robe", "name": "Festival Robe", "slot": "Top", "price": 5600, "robe": true, "color": "#2f4478", "accent": "#e8e2d0", "description": "An indigo robe with a pale sash, for lantern nights." },
+      { "id": "maple_robe", "name": "Maple Robe", "slot": "Top", "price": 5600, "robe": true, "color": "#a83c2a", "accent": "#e6b850", "description": "A maple-red robe with a golden sash." },
+      { "id": "bamboo_robe", "name": "Bamboo Robe", "slot": "Top", "price": 5600, "robe": true, "color": "#6f8c58", "accent": "#f0ead6", "description": "A bamboo-green robe, light on a warm evening." },
+      { "id": "dance_hall_vest", "name": "Dance Hall Vest", "slot": "Top", "price": 3200, "vest": true, "color": "#5e2f52", "accent": "#f2f0f4", "description": "A plum vest over a white shirt, brushed and ready." },
+      { "id": "tin_tower_vest", "name": "Tin Tower Vest", "slot": "Top", "price": 3200, "vest": true, "color": "#8a6430", "accent": "#26303e", "description": "A bronze vest over a dark shirt." }
+    ],
+    "lilycove": [
+      { "id": "lilycove_hoodie", "name": "Lilycove Hoodie", "slot": "Top", "price": 4200, "hood": true, "color": "#e4e8ec", "accent": "#e06a74", "description": "A shell-white hoodie with coral cords, for the walk home from the beach." },
+      { "id": "harbour_hoodie", "name": "Harbour Hoodie", "slot": "Top", "price": 4200, "hood": true, "color": "#2f6684", "accent": "#eef0ea", "description": "A sea-blue hoodie that keeps out the spray." },
+      { "id": "squall_parka", "name": "Squall Parka", "slot": "Top", "price": 6000, "shortCoat": true, "hood": true, "color": "#e8b832", "accent": "#2f4c6e", "description": "A yellow parka with a navy trim, for Route 119's weather." },
+      { "id": "deckhand_vest", "name": "Deckhand Vest", "slot": "Top", "price": 3600, "vest": true, "color": "#2c4a74", "accent": "#f0f2f4", "description": "A navy vest over a white shirt, neat on any quay." },
+      { "id": "ash_vest", "name": "Ash Vest", "slot": "Top", "price": 3600, "vest": true, "color": "#77706c", "accent": "#c8584a", "description": "A volcanic-grey vest over an ember-red shirt." }
+    ],
+    "mall_nine": [
+      { "id": "skyarrow_hoodie", "name": "Skyarrow Hoodie", "slot": "Top", "price": 5200, "hood": true, "color": "#c8ced8", "accent": "#2f5fa8", "description": "A bridge-grey hoodie with blue cords." },
+      { "id": "neon_hoodie", "name": "Neon Hoodie", "slot": "Top", "price": 5200, "hood": true, "color": "#2e2c3a", "accent": "#58d8b8", "description": "A black hoodie whose cords glow like Nimbasa at midnight." },
+      { "id": "pinwheel_hoodie", "name": "Pinwheel Hoodie", "slot": "Top", "price": 5200, "hood": true, "color": "#58804c", "accent": "#f0e2b0", "description": "A leafy green hoodie for a slow walk under tall trees." },
+      { "id": "relic_hoodie", "name": "Relic Hoodie", "slot": "Top", "price": 5200, "hood": true, "color": "#b07a3c", "accent": "#40506e", "description": "A desert-gold hoodie with night-blue cords." },
+      { "id": "avenue_coat", "name": "Avenue Coat", "slot": "Top", "price": 8200, "coat": true, "buttoned": true, "color": "#3a3a44", "accent": "#c8ccd6", "description": "A charcoal coat with steel buttons, for walking quickly." },
+      { "id": "matinee_coat", "name": "Matinee Coat", "slot": "Top", "price": 8200, "coat": true, "buttoned": true, "color": "#8e2c38", "accent": "#f0dca8", "description": "A curtain-red coat with cream buttons." },
+      { "id": "subway_coat", "name": "Subway Coat", "slot": "Top", "price": 8200, "coat": true, "buttoned": true, "color": "#4c5c50", "accent": "#e2c874", "description": "A dark green coat with brass buttons, always on time." },
+      { "id": "winter_avenue_coat", "name": "Winter Avenue Coat", "slot": "Top", "price": 8600, "coat": true, "buttoned": true, "color": "#dfe2ea", "accent": "#5a6484", "description": "A snow-white coat with blue-grey buttons." },
+      { "id": "runway_boots", "name": "Runway Boots", "slot": "Shoes", "price": 6000, "boots": true, "color": "#26242c", "accent": "#b0b4c0", "description": "Tall black boots that make every street a runway." },
+      { "id": "castelia_boots", "name": "Castelia Boots", "slot": "Shoes", "price": 6000, "boots": true, "color": "#7c4636", "accent": "#30221e", "description": "Tall chestnut boots, polished for the business district." },
+      { "id": "desert_boots", "name": "Desert Boots", "slot": "Shoes", "price": 6000, "boots": true, "color": "#9a7a4a", "accent": "#5c4630", "description": "Tall boots with sand still in the seams." },
+      { "id": "festival_boots", "name": "Festival Boots", "slot": "Shoes", "price": 6000, "boots": true, "color": "#8a3a78", "accent": "#f0e8f0", "description": "Tall plum boots with white soles, for the front row." }
+    ],
+    "lumiose_couture": [
+      { "id": "boulevard_jacket", "name": "Boulevard Jacket", "slot": "Top", "price": 11000, "shortCoat": true, "buttoned": true, "color": "#e8e0cc", "accent": "#8c6a34", "description": "A short cream coat with golden buttons, cut close at the waist." },
+      { "id": "midnight_jacket", "name": "Midnight Jacket", "slot": "Top", "price": 11000, "shortCoat": true, "buttoned": true, "color": "#262c4a", "accent": "#d8dce8", "description": "A short navy coat with silver buttons." },
+      { "id": "rouge_jacket", "name": "Rouge Jacket", "slot": "Top", "price": 11000, "shortCoat": true, "buttoned": true, "color": "#a82c40", "accent": "#f0dca0", "description": "A short rouge coat. Heads turn; that is the idea." },
+      { "id": "noir_jacket", "name": "Noir Jacket", "slot": "Top", "price": 12000, "shortCoat": true, "buttoned": true, "color": "#24222a", "accent": "#e8e4dc", "description": "A short black coat with pearl buttons." },
+      { "id": "orangerie_jacket", "name": "Orangerie Jacket", "slot": "Top", "price": 11000, "shortCoat": true, "buttoned": true, "color": "#5c7a5c", "accent": "#f0e6c4", "description": "A short sage-green coat for a stroll under glass." },
+      { "id": "parfum_jacket", "name": "Parfum Jacket", "slot": "Top", "price": 11000, "shortCoat": true, "buttoned": true, "color": "#b88ab0", "accent": "#5a3a60", "description": "A short mauve coat with dark plum buttons." }
+    ],
+    "clothier": [
+      { "id": "survey_robe", "name": "Survey Robe", "slot": "Top", "price": 2600, "robe": true, "color": "#4a5a7a", "accent": "#d8c8a0", "description": "A slate-blue robe tied with a straw-coloured sash." },
+      { "id": "madder_robe", "name": "Madder Robe", "slot": "Top", "price": 2600, "robe": true, "color": "#9c4236", "accent": "#3a2e34", "description": "A robe dyed with madder root, with a dark sash." },
+      { "id": "indigo_robe", "name": "Indigo Robe", "slot": "Top", "price": 2600, "robe": true, "color": "#2e3c66", "accent": "#c8503e", "description": "A deep indigo robe with a red sash." },
+      { "id": "moss_robe", "name": "Moss Robe", "slot": "Top", "price": 2600, "robe": true, "color": "#66744a", "accent": "#e4dcc0", "description": "A moss-green robe, plain and warm." },
+      { "id": "ashen_robe", "name": "Ashen Robe", "slot": "Top", "price": 2800, "robe": true, "color": "#a8a29a", "accent": "#4c3c5c", "description": "A grey robe with a purple sash, for evenings by the fire." }
+    ],
+    "motostoke": [
+      { "id": "kickoff_hoodie", "name": "Kickoff Hoodie", "slot": "Top", "price": 5400, "hood": true, "color": "#d8dce2", "accent": "#b8303c", "description": "A pale grey hoodie with red cords, for a cold front row." },
+      { "id": "boiler_room_hoodie", "name": "Boiler Room Hoodie", "slot": "Top", "price": 5400, "hood": true, "color": "#4a4642", "accent": "#e08a34", "description": "A soot-dark hoodie with ember cords." },
+      { "id": "bridge_field_parka", "name": "Bridge Field Parka", "slot": "Top", "price": 7600, "shortCoat": true, "hood": true, "color": "#4c6a44", "accent": "#ece2c8", "description": "A field-green parka with a woolly trim." },
+      { "id": "hammerlocke_parka", "name": "Hammerlocke Parka", "slot": "Top", "price": 7600, "shortCoat": true, "hood": true, "color": "#5a3c6c", "accent": "#dcd4e4", "description": "A purple parka with a pale trim, fit for a castle wall." },
+      { "id": "moorland_boots", "name": "Moorland Boots", "slot": "Shoes", "price": 5600, "boots": true, "color": "#5c4632", "accent": "#2c241c", "description": "Tall peat-brown boots for wet heather." },
+      { "id": "engineers_boots", "name": "Engineer's Boots", "slot": "Shoes", "price": 5600, "boots": true, "color": "#34363e", "accent": "#a8703c", "description": "Tall black boots with copper soles." },
+      { "id": "lamplighter_coat", "name": "Lamplighter Coat", "slot": "Top", "price": 7800, "coat": true, "buttoned": true, "color": "#3c4a44", "accent": "#e0b04c", "description": "A dark green coat with brass buttons." },
+      { "id": "redbrick_coat", "name": "Redbrick Coat", "slot": "Top", "price": 7800, "coat": true, "buttoned": true, "color": "#94442f", "accent": "#e8dcc8", "description": "A brick-red coat with bone buttons." },
+      { "id": "fog_coat", "name": "Fog Coat", "slot": "Top", "price": 7800, "coat": true, "buttoned": true, "color": "#8c94a0", "accent": "#2e3440", "description": "A fog-grey coat with dark buttons." }
+    ],
+    "mesagoza": [
+      { "id": "trailhead_boots", "name": "Trailhead Boots", "slot": "Shoes", "price": 5400, "boots": true, "color": "#8c5430", "accent": "#3c2a20", "description": "Tall leather boots for a treasure hunt with no map." },
+      { "id": "plaza_boots", "name": "Plaza Boots", "slot": "Shoes", "price": 5600, "boots": true, "color": "#7c2c34", "accent": "#2c2024", "description": "Tall wine-red boots with a click to them." },
+      { "id": "olive_grove_boots", "name": "Olive Grove Boots", "slot": "Shoes", "price": 5400, "boots": true, "color": "#5e6640", "accent": "#38301f", "description": "Tall olive boots, dusty by noon." },
+      { "id": "library_vest", "name": "Library Vest", "slot": "Top", "price": 4600, "vest": true, "color": "#2f3f6c", "accent": "#f2f2f6", "description": "A knitted navy vest over a white shirt." },
+      { "id": "saffron_vest", "name": "Saffron Vest", "slot": "Top", "price": 4600, "vest": true, "color": "#d0982e", "accent": "#5c3a2c", "description": "A knitted saffron vest over a brown shirt." },
+      { "id": "orchard_vest", "name": "Orchard Vest", "slot": "Top", "price": 4600, "vest": true, "color": "#7a2f3a", "accent": "#e4e0cc", "description": "A knitted cherry vest over a cream shirt." }
+    ]
+  },
   "boutiques": {
     // The clothing floors of the big stores (plan 47 · WD7a): Veilstone, Celadon, Goldenrod and Lilycove
     "veilstone": [ "snowpoint_beanie", "coronet_beanie", "cobalt_beanie", "marsh_visor", "teal_cap", "white_cap", "orange_cap", "meteorite_tee", "floaroma_tee", "coronet_trousers", "mist_trousers", "chestnut_trousers", "pine_skirt", "wine_skirt", "navy_shorts", "olive_shorts", "sky_sneakers", "charcoal_sneakers", "plum_sneakers", "brown_backpack" ],

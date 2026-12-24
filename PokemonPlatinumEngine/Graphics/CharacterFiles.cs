@@ -223,7 +223,7 @@ internal static class CharacterFiles
     /// </summary>
     public static string TopOf(CharacterStyle s) =>
         s.Swimsuit ? "Swimsuit" : s.TopPiece is { } chosen ? chosen["top.".Length..]
-            : s.Robe ? "Robe" : s.Coat ? "Coat" : s.Jacket ? "Jacket" : s.ShortSleeves ? "Tee" : "Shirt";
+            : s.Robe ? "Robe" : s.Coat ? "Coat" : s.ShortCoat ? "ShortCoat" : s.Hood ? "Hoodie" : s.Jacket ? "Jacket" : s.ShortSleeves ? "Tee" : "Shirt";
 
     /// <summary>
     /// The piece a garment of <c>clothes.json</c> is worn as (plan 47 · WD2): the shape its row names (<c>piece</c>) or
@@ -235,9 +235,9 @@ internal static class CharacterFiles
         return g.Slot switch
         {
             Core.ClothingSlot.Hat => "hat." + (g.Piece ?? g.Hat),
-            Core.ClothingSlot.Top => "top." + (g.Piece ?? (g.Coat ? "Coat" : g.ShortSleeves ? "Tee" : "Shirt")),
+            Core.ClothingSlot.Top => "top." + (g.Piece ?? (g.Robe ? "Robe" : g.Coat ? "Coat" : g.ShortCoat ? "ShortCoat" : g.Hood ? "Hoodie" : g.Jacket ? "Jacket" : g.ShortSleeves ? "Tee" : "Shirt")),
             Core.ClothingSlot.Bottoms => "bottoms." + (g.Piece ?? (g.Skirt ? "Skirt" : g.Shorts ? "Shorts" : "Trousers")),
-            Core.ClothingSlot.Shoes => "shoes." + (g.Piece ?? "Shoes"),
+            Core.ClothingSlot.Shoes => "shoes." + (g.Piece ?? (g.Boots ? "Boots" : "Shoes")),
             _ => BagSlot + "." + (g.Piece ?? "Bag")
         };
     }
@@ -264,11 +264,13 @@ internal static class CharacterFiles
         clothes.Add("top." + top);
         // A coat is worn buttoned, or open over the shirt; it and a robe fall past a skirt's hem, which is left out under them
         if (top == "Coat") clothes.Add(s.Buttoned ? "extra.Buttons" : "extra.Front?");
-        if (!s.Skirt || top is not ("Coat" or "Robe")) clothes.Add("bottoms." + BottomsOf(s));
-        clothes.Add("shoes.Shoes");
+        if (top == "ShortCoat") clothes.Add(s.Buttoned ? "extra.ShortButtons" : "extra.Zip");
+        if (!s.Skirt || top is not ("Coat" or "Robe")) clothes.Add("bottoms." + (s.Skirt && top == "ShortCoat" ? "UnderSkirt" : BottomsOf(s)));
+        clothes.Add(s.Boots ? "shoes.Boots" : "shoes.Shoes");
         if (!s.Swimsuit)
         {
-            clothes.Add(s.Scarf ? "extra.Scarf" : s.Tie ? "extra.Tie" : "extra.Collar?");
+            clothes.Add(s.Scarf ? "extra.Scarf" : s.Tie ? "extra.Tie" : s.Hood ? "extra.Hood" : "extra.Collar?");
+            if (top == "Hoodie") clothes.Add("extra.Cords");
             if (s.Overalls) clothes.Add("extra.Overalls");
             if (s.Apron != null) clothes.Add("extra.Apron");
             if (s.Vest != null) clothes.Add("extra.Vest");
@@ -304,10 +306,12 @@ internal static class CharacterFiles
     }
 
     /// <summary>
-    /// Whether a piece has an outline of its own: not what lies on the face, nor a tie, which lies so close on its shirt
-    /// that the shirt hides all of the shell but a line round it, a gap away.
+    /// Whether a piece has an outline of its own: not what lies on the face, nor a tie (or a zip, a hoodie's cords, a short coat's buttons), which
+    /// lies so close on its garment that the garment hides all of the shell but a line round it, a gap away.
     /// </summary>
-    public static bool HasRim(string name) => !name.StartsWith("face.", StringComparison.OrdinalIgnoreCase) && !name.StartsWith("extra.Tie", StringComparison.OrdinalIgnoreCase);
+    public static bool HasRim(string name) => !name.StartsWith("face.", StringComparison.OrdinalIgnoreCase) && !LiesClose.Contains(name.TrimEnd('?'));
+
+    private static readonly HashSet<string> LiesClose = new(StringComparer.OrdinalIgnoreCase) { "extra.Tie", "extra.Zip", "extra.Cords", "extra.ShortButtons" };
 
     // ------------------------------------------------------------------ colours
 
@@ -339,7 +343,7 @@ internal static class CharacterFiles
             "shoes" => (s.Shoes, s.Sole ?? Shade(s.Shoes, 0.62f), Shade(s.Shoes, 0.8f)),
             "bag" => (s.Bag ?? s.Accent, Shade(s.Bag ?? s.Accent, 0.72f), accent),
             "apron" => (s.Apron ?? accent, Shade(s.Apron ?? accent, 0.8f), accent),
-            "vest" => (s.Vest ?? accent, Shade(s.Vest ?? accent, 0.8f), accent),
+            "vest" => (s.Vest ?? accent, Shade(s.Vest ?? accent, 0.8f), top),
             "glasses" => (s.Glasses ?? Ink, new Color(214, 232, 244, 255), Ink),
             "prop" => (s.PropColor ?? new Color(200, 70, 70, 255), new Color(150, 110, 70, 255), new Color(170, 176, 190, 255)),
             _ => (top, accent, Shade(top, 0.72f))
