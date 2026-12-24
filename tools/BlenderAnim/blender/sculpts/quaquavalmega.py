@@ -1,105 +1,48 @@
-# Mega Quaquaval (a Mega of our own, plan 06 · R20b) sculpted on the skeleton and clips of the game's own export of
-# the form (sculptkit.py):
+# Mega Quaquaval, grown from quaquaval.py through its own function: its crest fanned into nine great plumes round the
+# back of its head, blue and teal by turns with an orange eye in each, a skirt of long feathers about its hips and two
+# streamers of water beads from its wrists to the ground.
 #   blender --background --factory-startup --python sculpts/quaquavalmega.py -- <the export's Quaquaval-Mega.glb> <out.glb>
-# Grown from quaquaval.py through sibling: the base's own function builds the whole dancer (its white face and neck,
-# red-orange mask and its flared ends, beak, eyes, collar of points, wings held forward and down, bell-bottomed legs and
-# feet), and a Kit of this script's own changes the parts it was given just before the body is fused. What
-# PokemonModels.Ours.Megas.cs's QuaquavalMega says the Mega changes, largest mass first:
-#   1. its crest of plumes fanned into a crescent headdress: nine broad plumes standing round the back of the head in
-#      a half circle facing the front, blue and teal by turns, an orange spot near each one's end on both faces (the
-#      base's teardrop crest and its swept-back hair plumes go into it);
-#   2. two long streamers of water beads trailing from its wrists out and back to the ground (the base's boa of drops
-#      at its right side goes: the streamers are the Mega's water now, and two would cross);
-#   3. a skirt of twelve blue and teal feathers fanned all round its hips over the thighs.
-# The export raises its right wing in a T to start the right streamer at the shoulder; here both wings stay the
-# base's, forward and down, and each streamer starts at its wrist (the sculptor's words: "from its wrists").
-# No pictures of a Mega of our own exist: the export's own sheet is the design.
+# A Mega of our own: no picture of it exists but the game's own first sculptor's shape.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-import sculptkit
-from sculptkit import ell, outward, unit, args, sibling
+from sculptkit import ell, tube, hull, lathe, unit, outward, srgb, args, sibling
 
-QV = sibling("quaquaval_first")
-Q = QV.Q
-BLUE, TEAL = "#3454BE", "#46AAC8"
-SPOT = "#F27034"
-BEAD, GLOW_BEAD = "#96D4F4", "#96D4F4"
-
-FAN_ROOT = np.array([0.0, 0.035, 0.82])        # behind the crown
+m = sibling("quaquaval"); L_ = sibling("latias"); B, Q, at, E, N, UP = m.B, m.Q, m.at, unit(*m.E), m.N, m.UP
 
 
-def headdress(k):
+def T(L, R, sg=24): return tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=9)
+
+
+def grown(fn, own=None, skip=()):
+    """The base sculpted by its own function, without the parts whose names begin as skip says, own(k)'s laid on it last."""
+    Bird = m.g.Bird; add, build = Bird.add, Bird.build; Bird.add = lambda s, n, *a, **kw: None if n.startswith(tuple(skip)) and not getattr(s, "own", 0) else add(s, n, *a, **kw)
+
+    def last(s, *a, **kw):
+        if own and not kw.get("name"): s.own = 1; own(s.k)
+        return build(s, *a, **kw)
+    Bird.build = last; getattr(m, fn)(*args())
+
+
+def piece(k, n, s, bone, c, sf="skin", glow=None): k.bird.add(n, outward(s), c, bone, fuse=False, surface=None if glow else sf, glow=glow)
+
+
+TEAL, TEALDK, EYE = "#2FA8B4", "#1E7482", "#F0742C"
+
+
+def own(k):
+    b = k.bird; c = np.array(at(252, 96, -0.012)); F = unit(*(N * 0.80 + E * 0.42)); u = unit(*np.cross(UP, F)); w = np.cross(F, u)
     for i in range(9):
-        a = math.radians(-84 + 21 * i)
-        d = unit(math.sin(a), 0.4, math.cos(a))
-        ln = 0.235 - 0.04 * abs(math.sin(a))
-        across = np.cross(d, (0, 1.0, 0))
-        k.add(f"fan{i}", Q.plume(FAN_ROOT + d * 0.01, d, ln, 0.062, 0.028, across=across, root=0.55),
-              BLUE if i % 2 == 0 else TEAL, "head", fuse=False, surface="hair")
-        n = np.cross(across / np.linalg.norm(across), d)
-        n /= np.linalg.norm(n)
-        a_ = across / np.linalg.norm(across)
-        V, F_ = ell((0, 0, 0), (0.026, 0.021, 0.025), sub=2)
-        spot = outward((V @ np.stack([a_, n, d]) + FAN_ROOT + d * ln * 0.74, F_))
-        k.add(f"fanspot{i}", spot, SPOT, "head", fuse=False, surface="hair")
-
-
-def streamers(k):
-    path = np.array([(0.128, -0.105, 0.425), (0.19, -0.095, 0.33), (0.255, -0.02, 0.2), (0.29, 0.07, 0.09),
-                     (0.3, 0.12, 0.02)])
-    # walk the path's polyline at a bead's spacing
-    seg = np.linalg.norm(np.diff(path, axis=0), axis=1)
-    total = seg.sum()
-    n = int(total / 0.026)
-    for s, side in ((1, "R"), (-1, "L")):
-        beads = []
-        for j in range(n + 1):
-            t = j * total / n
-            i = min(np.searchsorted(np.cumsum(seg), t), len(seg) - 1)
-            f = (t - (np.cumsum(seg)[i] - seg[i])) / seg[i]
-            p = path[i] + (path[i + 1] - path[i]) * f
-            r = 0.026 - 0.006 * j / n
-            p = p * np.array([s, 1, 1.0])
-            p[2] = max(p[2], r)
-            beads.append(outward(ell(p, (r, r, r), sub=2)))
-        k.add(f"streamer{side}", Q_join(*beads), BEAD, f"wing{side}", fuse=False, glow=GLOW_BEAD, surface="hair")
-
-
-def Q_join(*shapes):
-    V, F_, off = [], [], 0
-    for v, f in shapes:
-        V.append(v); F_.extend([[i + off for i in q] for q in f]); off += len(v)
-    return np.vstack(V), F_
-
-
-def skirt(k):
+        a = math.radians(-12 + 204 * i / 8); v = u * math.cos(a) + w * math.sin(a); s = np.cross(F, v); ln = (96 + 14 * math.sin(math.radians(204 * i / 8))) * Q; back = -F * (0.010 + 0.006 * (i % 2)); col = (m.BLUE, TEAL)[i % 2]
+        out = lambda f, z, wd: [c + back + v * ln * x * f + s * y * wd * Q + F * (z - 0.020 * x) for x, y in ((0.12, 0.35), (0.12, -0.35), (0.6, 0.8), (0.6, -0.8), (0.86, 1.0), (0.86, -1.0), (1.02, 0.62), (1.02, -0.62), (1.10, 0.0))]
+        piece(k, f"fanplume{i}", hull(out(1.0, 0.005, 20) + out(1.0, -0.005, 20), merge=2), "head", col, "fur"); piece(k, f"fanvein{i}", hull(out(0.80, 0.0085, 9) + out(0.80, -0.0085, 9), merge=2), "head", (m.BLUELT, m.SKY)[i % 2], "fur"); piece(k, f"faneye{i}", ell(c + back + v * ln * 0.88 - F * 0.0176, (11 * Q, 11 * Q, 11 * Q), sub=3), "head", EYE); piece(k, f"fanpupil{i}", ell(c + back + v * ln * 0.88 - F * 0.0176 + F * 6 * Q, (6.5 * Q,) * 3, sub=3), "head", m.BLUEDK)
+    h = np.array(at(222, 262, -0.004))
     for i in range(12):
-        a = (i + 0.5) * 2 * math.pi / 12
-        out = np.array([math.sin(a), -math.cos(a) * 0.85, 0.0])
-        hip = np.array([0.07 * math.sin(a), 0.02 - 0.062 * math.cos(a), 0.47])
-        d = unit(out[0] * 0.75, out[1] * 0.75, -1)
-        across = np.array([math.cos(a), math.sin(a), 0.0])
-        k.add(f"skirt{i}", Q.plume(hip, d, 0.17 if i % 2 else 0.15, 0.058, 0.024, across=across, root=0.7),
-              BLUE if i % 2 == 0 else TEAL, "body", fuse=False, surface="hair")
-
-
-class MegaKit(sculptkit.Kit):
-    """The base's Kit, changed into the Mega's just before the body is fused (the base's own build call)."""
-
-    def build(self, *a, **kw):
-        if not getattr(self, "_mega", False) and kw.get("name") is None:
-            self._mega = True
-            gone = ("crest", "plume", "boastem", "rosette", "bead")
-            self.parts = [p for p in self.parts if not p["name"].startswith(gone)]
-            headdress(self)
-            streamers(self)
-            skirt(self)
-        return super().build(*a, **kw)
-
-
-QV.Kit = MegaKit
+        a = 2 * math.pi * i / 12; v = E * math.cos(a) + N * math.sin(a); P = [h + v * 34 * Q + UP * 8 * Q, h + v * 58 * Q - UP * 22 * Q, h + v * 72 * Q - UP * 66 * Q, h + v * 76 * Q - UP * (112 + 10 * (i % 2)) * Q]; piece(k, f"skirt{i}", tube(P, [10 * Q, 16 * Q, 17 * Q, 0.9 * Q], seg=18, per=8), "body", (m.BLUE, TEAL)[i % 2], "fur"); piece(k, f"skirteye{i}", ell(P[2] + v * 14 * Q - UP * 14 * Q, (6 * Q, 6 * Q, 8 * Q), sub=3), "body", EYE if i % 2 else m.SKY)
+    for t, bn, L in (("R", "wingR", [(352, 218, 0.090), (396, 262, 0.110), (406, 326, 0.116), (384, 388, 0.108), (404, 448, 0.100), (438, 486, 0.096)]), ("L", "wingL", [(334, 278, -0.030), (352, 330, -0.060), (336, 384, -0.080), (352, 436, -0.090), (386, 478, -0.092)])):
+        S = np.array(m.C.spline(L, per=12)); g = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(S[:, :2], axis=0), axis=1))]); n = int(g[-1] / 17)
+        for i in range(n): p = [np.interp(g[-1] * i / (n - 1), g, S[:, j]) for j in range(3)]; r = 11.5 - 4.5 * i / n + (2 if i % 2 else 0); piece(k, f"bead{t}{i}", ell(at(*p), (r * Q,) * 3, sub=3), bn, (m.SKY, "#D6F6FC")[i % 2], "plastic")
 
 
 if __name__ == "__main__":
-    QV.quaquaval(*args())
+    grown("quaquaval", own, ("wave", "plume", "fan", "trail"))
