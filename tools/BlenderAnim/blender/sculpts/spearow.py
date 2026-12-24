@@ -1,178 +1,61 @@
 # Spearow sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/spearow.py -- <the export's Spearow.glb> <out.glb>
-# A small scruffy bird: a big brown head with a shock of ragged feathers sweeping back off the crown and cheeks, the
-# brown coming down over the cream breast in points, a short hooked pink beak, a fierce eye under a brow, rose-red
-# wings folded at the sides with pale tips, a short fan of brown tail feathers and long pink legs with white claws.
-# Fearow (fearow.py) grows from its functions.
+# From its 3D picture, laid out in its pixels, read in a mirror so that it stands as its bones do, on the plane the game's front
+# camera sees (skeledirge.py's Low): a small bird that picks quarrels. It stands square on long pink feet with its breast out, one
+# wing flung up like a mitten, rose with white fingers, and screams back over its shoulder; the head is a soft orange mane
+# with every feather on end, from the crest down to the points that hang on its cream breast, round two white glaring eyes.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, hull, srgb, inside, tri, unit, eye_look, outward, args
+from sculptkit import Kit, outward, srgb, smoothstep, unit, args, sibling
 
-BROWN, DARK, CREAM, RED, PALE = "#A86A3E", "#7A4A2C", "#F1DEB8", "#D85F68", "#EFA2A8"
-BEAK, LEG, CLAW = "#ECB4AA", "#E0A196", "#F6F4F0"
-WHITE, PUPIL, INK = "#FAFAF6", "#16100C", "#2A1A12"
-
-
-# --- the line's own parts, shared with Fearow -------------------------------------------------------------------------
-def spike(base, tip, w, t, up=(0, 0, 1)):
-    """A solid feather point: a flat-faced kite from a base w wide and t thick to its tip (a loose piece)."""
-    base = np.array(base, float); tip = np.array(tip, float)
-    d = unit(*(tip - base))
-    a = np.cross(d, up)
-    if np.linalg.norm(a) < 1e-3:
-        a = np.cross(d, (0, 1.0, 0))
-    a /= np.linalg.norm(a)
-    b = np.cross(a, d)
-    mid = base + (tip - base) * 0.35
-    return hull([base - d * t, base + a * w * 0.6, base - a * w * 0.6, mid + a * w, mid - a * w, base + b * t, base - b * t,
-                 mid + b * t * 0.8, mid - b * t * 0.8, tip])
+nf = sibling("nidoranf"); Low, hy, lx, so, Z, oval, line, eyes_at, sharp = nf.Low, nf.hy, nf.lx, nf.so, nf.Z, nf.oval, nf.line, nf.eyes_at, nf.sharp; ball = sibling("riolu").ball
+RUST, RUSTDK, RUSTLT, CREAM, CREAMDK, ROSE, ROSEDK, ROSELT, PALE, SKIN, SKINDK, MOUTH, WHITE, INK = "#D9822A", "#A0560F", "#F0A24A", "#F2E2BE", "#C8B088", "#E0686C", "#AE4450", "#F29A98", "#FBE6EE", "#EDB8A8", "#C48A7C", "#C8485A", "#FAFAFA", "#15100E"
+q = 0.00166
 
 
-def feather(k, name, base, tip, w, t, color, bone, up=(0, 0, 1), mirror=False):
-    k.add(name, spike(base, tip, w, t, up), color, bone, fuse=False, mirror=mirror)
+def add_body(b, V):
+    V.flesh("trunk", "body", [(306, 292, 0, 56), (290, 326, 2, 72), (268, 350, 0, 70), (236, 370, -4, 54), (204, 384, -6, 36)], CREAM, seg=30); V.lump("belly", "body", 278, 356, 4, (74, 56, 62), CREAM, 0, sub=4, fuse=True); V.flesh("back", "body", [(300, 280, -20, 48), (250, 320, -26, 50), (196, 352, -20, 36), (170, 356, -14, 22)], RUST, seg=24)
+    V.flesh("thighR", "legR", [(218, 386, 20, 32), (208, 406, 26, 20), (204, 418, 28, 14)], CREAM); V.flesh("thighL", "legL", [(292, 390, -22, 32), (300, 408, -24, 20), (304, 420, -24, 14)], CREAM)
+    Y, D = lambda P: V.pic(P)[1], V.deep; b.paint(lambda P: 0.6 * smoothstep(376, 412, Y(P)), CREAMDK, on=["trunk", "belly"]); b.paint(lambda P: 0.5 * smoothstep(0, -50, D(P)), CREAMDK, on=["trunk", "belly"])
+    for t, bone, X0, d, S in (("R", "legR", 200, 30, ((-1, 0.9), (1, 0.9), (0.45, -0.8))), ("L", "legL", 306, -22, ((0.95, 1.0), (1.45, 0.35), (-0.85, -0.55)))):
+        g = 500 + 0.17 * d; V.flesh("shin" + t, bone, [(X0 + 4, 408, d, 9.5), (X0 + 1, 436, d, 8), (X0, g - 34, d, 9), (X0, g - 14, d, 12)], SKIN, seg=16)
+        for i, (x, n) in enumerate(S):
+            f = np.array((x * 46, 0, n * 26)) if i < 2 else np.array((x * 26, 0, n * 24)); p = lambda u, h: (X0 + f[0] * u, g - h + 0.17 * f[2] * u, d + f[2] * u); V.flesh(f"toe{t}{i}", bone, [(*p(0.1, 13), 9.5), (*p(0.55, 9), 8), (*p(0.95, 7.5), 7.5)], SKIN, seg=14)
+            if i < 2:
+                V.leaf(f"nail{t}{i}", bone, [(*p(0.92, 10), 7), (*p(1.15, 8), 6.4), (*p(1.42, 1), 0.9)], WHITE, 0.85, seg=12)
+    for i, (x, y, X_, Y_, d) in enumerate(((198, 402, 193, 421, 34), (206, 404, 209, 427, 38), (214, 400, 217, 421, 32), (292, 406, 289, 422, -14), (302, 406, 303, 424, -12), (308, 402, 309, 417, -16))):
+        V.leaf(f"cuff{i}", "legR" if i < 3 else "legL", [(x, y - 6, d - 6, 8), (x, y + 4, d - 3, 7.5), (X_, Y_, d, 0.8)], CREAM, 0.5, seg=10)
+    for i, (O_, d) in enumerate((([(186, 338), (150, 328), (104, 314), (60, 306), (70, 326), (84, 348), (130, 351), (186, 358)], -10), ([(190, 352), (150, 360), (104, 370), (102, 377), (108, 386), (120, 391), (150, 380), (190, 366)], 4))):
+        V.sail(f"tail{i}", "tail", sharp(O_), RUST if i == 0 else "#C87424", d, 6, fine=13, surface="fur")
 
 
-def hooked_beak(k, pts, radii, color, bone="head"):
-    k.add("beak", tube(pts, radii, seg=20), color, bone, fuse=False, surface="shell")
+def add_wings(b, V):
+    """The near wing flung up: a rose palm and four white fingers. The other folded at its far side."""
+    a = math.radians(38); e = V.m * V.E; W, F_ = ball(V.at(192, 288, 66), np.array((98, 20, 56)) * V.q, e * math.cos(a) - Z * math.sin(a), Z * math.cos(a) + e * math.sin(a), sub=4); W = np.array(W, float); X, Y = V.pic(W); lit = (0.75 * np.exp(-((X - 196) / 70) ** 2 - ((Y - 262) / 40) ** 2))[:, None]; low = (0.6 * smoothstep(290, 350, Y))[:, None]
+    V.b.add("palm", outward((W, F_)), None, "wingR", tint=(srgb(ROSE) * (1 - low) + srgb(ROSEDK) * low) * (1 - lit) + srgb(ROSELT) * lit, fuse=False, surface="fur")
+    F = ([(150, 240, 68, 17), (118, 208, 69, 20), (96, 192, 70, 14), (76, 186, 71, 4)], [(178, 232, 67, 14), (148, 208, 68, 18), (124, 196, 69, 12), (104, 189, 70, 3)], [(202, 232, 65, 10), (180, 213, 66, 14), (156, 202, 67, 10), (134, 195, 68, 2)], [(134, 262, 68, 16), (106, 238, 69, 18), (86, 222, 70, 12), (69, 213, 71, 3)], [(134, 284, 67, 12), (111, 265, 68, 14), (93, 250, 69, 9), (81, 238, 70, 2)], [(144, 300, 65, 9), (124, 289, 66, 12), (111, 280, 67, 7), (103, 268, 68, 2)])
+    for i, L in enumerate(F):
+        V.leaf(f"finger{i}", "wingR", L, PALE if i % 2 == 0 else "#F4D6E2", 0.85, seg=12)
+    V.lump("fold", "wingL", 344, 326, -34, (28, 56, 38), ROSE, 6, sub=4); V.leaf("foldt", "wingL", [(352, 340, -40, 26), (344, 362, -44, 17), (330, 382, -46, 1.5)], ROSEDK, 0.7, seg=14)
 
 
-def foot(k, side, top, base, length, leg, claw, r=0.016, bone_fmt="leg{s}"):
-    """A long bare leg, three toes forward and one back, white claws (laid by hand a side)."""
-    s, n = side
-    x = np.array([s, 1, 1.0])
-    top = np.array(top, float) * x; base = np.array(base, float) * x
-    bone = bone_fmt.format(s=n)
-    k.add(f"leg{n}", tube([top, (top + base) / 2 + (0, -0.004, 0), base + (0, 0, 0.01)], [r * 1.15, r, r * 0.95]), leg, bone,
-          fuse=False, surface="scales")
-    for j, ang in enumerate((-30, 0, 30, 180)):
-        rr = math.radians(ang)
-        d = np.array([math.sin(rr) * s, -math.cos(rr), 0])
-        tip = base + d * (length if ang != 180 else length * 0.55) + (0, 0, -0.008)
-        k.add(f"toe{n}{j}", tube([base, (base + tip) / 2 + (0, 0, 0.004), tip], [r * 0.95, r * 0.8, r * 0.7]), leg, bone,
-              fuse=False, surface="scales")
-        k.add(f"claw{n}{j}", tube([tip, tip + (d + (0, 0, -0.6)) * length * 0.35], [r * 0.6, r * 0.1]), claw, bone,
-              fuse=False, surface="shell")
-
-
-def eye_outline(top, side, n=72):
-    """The eye's outline in the patch's u, v (u outward): its unit circle cut along the top by the brow's line."""
-    pts = []
-    for th in np.linspace(0, 2 * math.pi, n, endpoint=False):
-        u, v = math.cos(th), math.sin(th)
-        if v > top(u):
-            lo, hi = 0.0, 1.0
-            for _ in range(30):
-                t = (lo + hi) / 2
-                if t * v > top(t * u):
-                    hi = t
-                else:
-                    lo = t
-            u, v = lo * u, lo * v
-        pts.append((side * u, v))
-    pts = np.array(pts)
-    a = np.arctan2(pts[:, 1], pts[:, 0]); d = np.hypot(pts[:, 0], pts[:, 1]); o = np.argsort(a)
-    return lambda th: float(np.interp((th + math.pi) % (2 * math.pi) - math.pi, a[o], d[o], period=2 * math.pi))
-
-
-def lay_eyes(k, state, E, de, half, open_look, top, fierce_top, lid, ink):
-    """Both eyes laid by hand, cut along the top by a brow slanting down toward the beak; u outward on both."""
-    for side in (1, -1):
-        m = np.array([side, 1, 1.0])
-        if state in ("Open", "Fierce"):
-            t, look = (top if state == "Open" else fierce_top), open_look
-        else:
-            t, look = (lambda u: top(u) - 0.04), eye_look(state, open_look, lid, ink, line=0.16)
-        col = look if side > 0 else (lambda f: (lambda u, v: f(-u, v)))(look)
-        k.decal(E * m, de * m, half, col, eps=0.006, outline=eye_outline(t, side), rings=20, segs=56)
-
-
-def bird_eye(white, pupil):
-    def look(u, v):
-        c = np.tile(white, (len(u), 1))
-        c[((u + 0.22) / 0.52) ** 2 + ((v + 0.12) / 0.62) ** 2 < 1] = pupil
-        c[((u + 0.12) / 0.14) ** 2 + ((v - 0.06) / 0.14) ** 2 < 1] = white
-        return c
-    return look
-
-
-# --- Spearow ---------------------------------------------------------------------------------------------------------
-H = np.array([0, -0.08, 0.455])           # the head's centre
-HR = np.array([0.122, 0.118, 0.118])
+def add_head(b, V):
+    V.lump("skull", "head", 318, 202, 6, (58, 54, 52), RUST, 0, sub=5, fuse=True); V.lump("mane", "head", 324, 246, 6, (54, 50, 52), RUST, 0, sub=4, fuse=True); b.paint(lambda P: 0.55 * smoothstep(222, 282, V.pic(P)[1]), RUSTDK, on=["mane", "skull"]); b.paint(lambda P: 0.45 * smoothstep(0, -40, V.deep(P)), RUSTDK, on=["mane", "skull"]); b.paint(lambda P: 0.6 * np.exp(-(((np.stack(V.pic(P), 1) - (308, 166)) / (30, 12)) ** 2).sum(1)), RUSTLT, on=["skull"])
+    c = np.array((320.0, 218.0)); T = [(278, 124, 14), (288, 130, 10), (306, 112, 14), (316, 112, 0), (342, 128, 8), (365, 119, -4), (386, 120, 6), (387, 142, 10), (450, 164, 0), (428, 186, 12), (410, 213, 16), (403, 248, 14), (400, 262, 6), (375, 285, 20), (357, 300, 28), (339, 312, 36), (324, 319, 42), (309, 317, 46), (291, 333, 48), (281, 316, 46), (273, 310, 38), (266, 294, 32), (261, 272, 26), (268, 146, 20)]
+    for i, (x, y, d) in enumerate(T):
+        t = np.array((x, y), float); u = t - c; L = np.hypot(*u); r = c + u * (0.42 if L < 105 else 0.30); w = 19 if L < 105 else 25; V.leaf(f"spike{i}", "head", [(*r, d * 0.6, w * 0.85), (*(r + (t - r) * 0.45), d * 0.9 + 4, w), (*(r + (t - r) * 0.75), d, w * 0.55), (*t, d - 2, 0.8)], (RUST, "#C9751F", RUSTLT if y < 170 else RUST)[i % 3], 0.62, seg=12)
+    for i, (x, y, d) in enumerate(((300, 124, -34), (344, 122, -38), (384, 140, -36), (414, 176, -40), (408, 220, -42), (392, 262, -40), (362, 294, -36), (326, 312, -30), (290, 306, -20), (270, 270, -24), (350, 180, -62), (366, 226, -62), (330, 270, -56), (306, 220, -58))):          # and round the back of its head
+        t = c + (np.array((x, y), float) - c) * 1.1 + (0, 26); r = c + (t - c) * 0.38 - (0, 10); V.leaf(f"nape{i}", "head", [(*r, d * 0.75, 17), (*(r + (t - r) * 0.45), d * 1.2 - 4, 19), (*t, d * 1.5 - 8, 0.8)], (RUSTDK, "#BC6A1C")[i % 2], 0.6, seg=12)
+    b_ = lambda n, X, Y, d, r, c_, t: V.lump(n, "head", X, Y, d, r, c_, t, sub=4, surface="shell"); b_("beak", 283, 215, 62, (32, 19, 24), SKIN, 8); V.leaf("hook", "head", [(272, 214, 72, 18), (260, 228, 80, 15), (256, 242, 82, 9), (259, 254, 82, 1.2)], SKIN, 0.9, seg=16, surface="shell")
+    V.lump("gape", "head", 287, 244, 58, (17, 15, 18), MOUTH, 24, sub=3, surface="skin"); V.leaf("under", "head", [(308, 240, 46, 10), (296, 260, 60, 13), (281, 266, 72, 9), (269, 265, 78, 1.5)], SKIN, 0.75, seg=14, surface="shell")
 
 
 def spearow(src, out):
-    k = Kit(src, coat="fur")
-
-    k.add("body", ell((0, 0.02, 0.27), (0.13, 0.135, 0.14)), BROWN, "body")
-    k.add("head", ell(H, HR), BROWN, "head")
-    k.add("nape", ell((0, -0.02, 0.38), (0.11, 0.1, 0.08)), BROWN, "head")
-    k.add("thigh", ell((0.06, 0.0, 0.17), (0.045, 0.05, 0.05)), CREAM, "leg{s}", mirror=True)
-    # The cream breast and belly, the brown of the head coming down over its top in ragged points
-    def breast(P):
-        th = np.arctan2(P[:, 0], -(P[:, 1] - 0.03))
-        line = 0.335 + 0.03 * tri(th * 9 / (2 * math.pi))
-        return inside(P[:, 2] - line, 0.003) * inside(np.abs(th) - 1.75, 0.02)
-    k.paint(breast, CREAM, on=["body", "thigh"])
-
-    # The shock of ragged feathers: points off the crown, the back of the head and the cheeks, sweeping back
-    # long and thick, so the head's outline is spiky from every side and wider than the body
-    C = H
-    MANE = 1.6
-    for i, (d, L, w) in enumerate([((0.0, 0.4, 1.0), 0.12, 0.05), ((0.0, 0.85, 0.65), 0.15, 0.055),
-                                   ((0.0, 1.0, 0.1), 0.14, 0.055), ((0.0, 0.9, -0.35), 0.1, 0.05),
-                                   ((0.35, 0.6, 0.75), 0.12, 0.05), ((-0.35, 0.6, 0.75), 0.12, 0.05),
-                                   ((0.5, 0.8, 0.35), 0.12, 0.05), ((-0.5, 0.8, 0.35), 0.12, 0.05),
-                                   ((0.45, 0.85, -0.2), 0.1, 0.045), ((-0.45, 0.85, -0.2), 0.1, 0.045),
-                                   ((0.0, -0.05, 1.0), 0.07, 0.045), ((0.15, 0.1, 1.0), 0.08, 0.045)]):
-        dd = unit(*d)
-        base = C + dd * np.array([0.1, 0.1, 0.1])
-        feather(k, f"crown{i}", base, base + dd * L * MANE, w * 1.4, 0.024, BROWN, "head")
-    # the ruff at the cheeks and throat, standing out sideways and back
-    for i, (d, L) in enumerate([((1, 0.45, 0.1), 0.08), ((1, 0.35, -0.3), 0.085), ((0.8, 0.2, -0.65), 0.075),
-                                ((0.4, -0.1, -0.95), 0.06)]):
-        dd = unit(*d)
-        base = H + dd * np.array([0.1, 0.1, 0.1])
-        feather(k, f"ruff{i}", base, base + dd * L * MANE, 0.055, 0.02, BROWN, "head", mirror=True)
-
-    # The short hooked beak, and its lower half under the open mouth
-    hooked_beak(k, [(0, -0.17, 0.445), (0, -0.215, 0.44), (0, -0.25, 0.425), (0, -0.262, 0.4), (0, -0.255, 0.383)],
-                [0.042, 0.032, 0.021, 0.011, 0.003], BEAK)
-    k.add("jaw", ell((0, -0.205, 0.398), (0.026, 0.035, 0.012), rot=(12, 0, 0)), BEAK, "head", fuse=False, surface="shell")
-
-    # Wings folded at the sides, rose-red, pale feather tips at their backs
-    # as large as the body: grown by WS about the shoulder
-    WS, SH = 1.3, np.array([0.108, -0.05, 0.35])
-    WP = [SH + (np.array(p) - SH) * WS for p in [(0.108, -0.05, 0.35), (0.13, 0.03, 0.315), (0.127, 0.12, 0.26),
-                                                 (0.1, 0.19, 0.21)]]
-    k.add("wing", outward(blade(WP, [0.06 * WS, 0.078 * WS, 0.064 * WS, 0.03 * WS], (1, 0, 0), 0.38)), RED, "wing{s}",
-          fuse=False, mirror=True)
-    # the pale ends of the long feathers, fanned off the wing's back end, clear of it
-    for i, (z, L) in enumerate([(0.25, 0.08), (0.225, 0.09), (0.2, 0.08)]):
-        b = SH + (np.array([0.112, 0.17, z]) - SH) * WS
-        feather(k, f"wingtip{i}", b, b + unit(-0.2, 0.75, -0.5 - 0.15 * i) * L * WS, 0.05, 0.022, PALE, "wing{s}",
-                up=(1, 0, 0), mirror=True)
-
-    # A short fan of brown tail feathers, the middle one dark
-    for i, a in enumerate((-0.45, 0, 0.45)):
-        b = np.array([a * 0.05, 0.12, 0.25])
-        d = unit(a * 0.6, 1, -0.3)
-        feather(k, f"tail{i}", b, b + d * 0.19, 0.06, 0.013, BROWN if i != 1 else DARK, "tail", up=(0, 0, 1))
-
-    # Long pink legs, white claws
-    for side in ((1, "R"), (-1, "L")):
-        foot(k, side, (0.06, -0.01, 0.17), (0.065, -0.03, 0.02), 0.055, LEG, CLAW)
-
-    # The eyes: white with a big black pupil toward the beak, cut by a brow slanting down to it
-    look = bird_eye(srgb(WHITE), srgb(PUPIL))
-    de = unit(0.55, -0.8, 0.18)
-    E = H + de / np.linalg.norm(de / HR)
-    def eyes(state):
-        lay_eyes(k, state, E, de, (0.031, 0.031), look, lambda u: 0.14 + 0.6 * u, lambda u: -0.1 + 0.65 * u,
-                 srgb(BROWN), srgb(INK))
-
-    k.build(voxel=0.006)
-    k.eye_states(eyes)
+    k = Kit(src, coat="fur"); b = lx.Beast(k); V = Low(b, q, 262, 500, flip=True, slope=0.20); add_head(b, V); face = b.skin(0.0074, 4); add_body(b, V); tree = b.skin(0.0084, 4)
+    V.marks("breast", "body", tree, [(line((254, 357), (276, 372), (306, 378), (338, 368), w=1.6), "#A08A66"), (line((224, 366), (242, 390), (268, 404), (300, 404), w=1.6), "#A08A66")], d=140, lift=0.9, fine=6)
+    add_wings(b, V); b.build(voxel=0.0094, smooth=4, band=0.0045, wband=0.04)
+    hy.gaze(b, face, eyes_at(V, face, ((279, 194, 0.62), (307, 193, -0.10))), (16 * q, 15 * q), [(-1.0, -0.28), (-0.2, 0.42), (0.96, 1.05), (0.92, 0.0), (0.52, -0.86), (-0.62, -0.92)], [(None, WHITE, None), (so.oval(0.30, 0.95, (-0.34, -0.2)), INK, None), (so.oval(0.12, 0.34, (-0.36, -0.1)), "#F8D8DC", None)], INK, brow=(0.05, 0.8), rim=1.14, line=0.45, fine=0.0085, base=0.0022)
     k.export(out)
 
 
