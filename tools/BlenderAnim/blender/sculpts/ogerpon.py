@@ -15,7 +15,9 @@ GREEN, GREENLT, GREENDK, COAT, COATDK, PALE, HOOD, HOODLT, HOODDK, FACE, FACEDK,
 B = L_.Short(262, 508, 0.0016, 0.85); Q = B.q; at = B.at; E, N, UP = unit(*B.E), B.N, np.array([0, 0, 1.0])
 
 
-def ogerpon(src, out):
+def ogerpon(src, out, mask=None):
+    """mask: another mask's coat, (coat, its outer cloth, its pale edge, its shade), and what lays the mask itself, for its forms."""
+    COAT_, OUT_, PALE_, CUFF_, COATDK_ = (COAT, GREEN, PALE, GREENLT, COATDK) if mask is None else mask[0]
     k = Kit(src, coat="cloth"); b = k.bird = g.Bird(k); A = lambda n, s, bone="body", c=GREEN: b.add(n, s, c, bone); J = lambda n, s, bone="body", c=GREEN, m="cloth": b.add(n, outward(s), c, bone, fuse=False, surface=m)
     # the strawberry of a body, its frill
     A("berry", tube([at(276, 222, 0.0), at(284, 262, 0.0), at(290, 296, 0.0)], [42 * Q, 59 * Q, 55 * Q], seg=36, per=9))
@@ -31,8 +33,8 @@ def ogerpon(src, out):
     for i, (p, d, bn) in enumerate((((112, 344, 0.105), E * -0.7 + UP * 0.9, "legL"), ((112, 350, 0.108), E * 0.25 + UP * 1, "legL"), ((258, 480, 0.07), E * -1 + UP * 0.25, "legR"), ((264, 480, 0.072), E * 1 - UP * 0.05, "legR"))):
         leaf(b, f"sprig{i}", at(*p), d, N + UP * 0.5, 27 * Q, 8 * Q, bn, GREENLT)
     # the coat: the back of it and the two sleeves that fly
-    A("sleeveR", tube([at(326, 210, -0.02), at(366, 206, -0.03), at(404, 200, -0.034)], [44 * Q, 56 * Q, 62 * Q], seg=30, per=9), "armR", COAT); A("sleeveR2", tube([at(400, 190, -0.034), at(436, 176, -0.034), at(462, 160, -0.032)], [62 * Q, 62 * Q, 42 * Q], seg=30, per=9), "armR", GREEN); A("sleeveR3", tube([at(396, 252, -0.032), at(426, 262, -0.032), at(446, 266, -0.032)], [38 * Q, 36 * Q, 24 * Q], seg=26, per=8), "armR", PALE); A("coat", tube([at(300, 176, -0.05), at(292, 228, -0.062), at(296, 272, -0.066)], [58 * Q, 62 * Q, 48 * Q], seg=30, per=9), "body", COAT)
-    A("sleeveL", tube([at(238, 230, 0.0), at(204, 252, 0.012), at(178, 268, 0.02)], [30 * Q, 35 * Q, 36 * Q], seg=26, per=9), "armL", COAT); A("sleeveL2", tube([at(172, 262, 0.02), at(158, 270, 0.024)], [33 * Q, 26 * Q], seg=24), "armL", GREENLT); A("arm", tube([at(196, 244, 0.05), at(172, 220, 0.07), at(154, 196, 0.08)], [13 * Q, 12 * Q, 12 * Q], seg=18, per=8), "armL", HOOD)
+    A("sleeveR", tube([at(326, 210, -0.02), at(366, 206, -0.03), at(404, 200, -0.034)], [44 * Q, 56 * Q, 62 * Q], seg=30, per=9), "armR", COAT_); A("sleeveR2", tube([at(400, 190, -0.034), at(436, 176, -0.034), at(462, 160, -0.032)], [62 * Q, 62 * Q, 42 * Q], seg=30, per=9), "armR", OUT_); A("sleeveR3", tube([at(396, 252, -0.032), at(426, 262, -0.032), at(446, 266, -0.032)], [38 * Q, 36 * Q, 24 * Q], seg=26, per=8), "armR", PALE_); A("coat", tube([at(300, 176, -0.05), at(292, 228, -0.062), at(296, 272, -0.066)], [58 * Q, 62 * Q, 48 * Q], seg=30, per=9), "body", COAT_)
+    A("sleeveL", tube([at(238, 230, 0.0), at(204, 252, 0.012), at(178, 268, 0.02)], [30 * Q, 35 * Q, 36 * Q], seg=26, per=9), "armL", COAT_); A("sleeveL2", tube([at(172, 262, 0.02), at(158, 270, 0.024)], [33 * Q, 26 * Q], seg=24), "armL", CUFF_); A("arm", tube([at(196, 244, 0.05), at(172, 220, 0.07), at(154, 196, 0.08)], [13 * Q, 12 * Q, 12 * Q], seg=18, per=8), "armL", HOOD)
     # the head: the hood round the face, one horn, two little ones, the bud on top
     A("hood", ell(at(286, 150, 0.0), (66 * Q, 64 * Q, 66 * Q), sub=5), "head", HOOD); A("drapeL", tube([at(240, 162, 0.03), at(230, 204, 0.052), at(236, 246, 0.06)], [22 * Q, 17 * Q, 5 * Q], seg=20, per=8), "head", HOOD); A("drapeR", tube([at(328, 162, 0.016), at(338, 210, 0.034), at(342, 256, 0.042)], [24 * Q, 20 * Q, 6 * Q], seg=20, per=8), "head", HOOD); A("cape", tube([at(290, 170, -0.045), at(292, 214, -0.08), at(294, 246, -0.09)], [54 * Q, 44 * Q, 12 * Q], seg=26, per=8), "head", HOOD)
     A("face", ell(at(264, 172, 0.052), (45 * Q, 40 * Q, 40 * Q), sub=5), "head", FACE)
@@ -42,22 +44,25 @@ def ogerpon(src, out):
         leaf(b, f"brow{i}", at(*p), d, N + UP * 0.6, 34 * Q, 11 * Q, "head", GREEN)
     # the mask, held out: the tan face, the teal crown, the beard of leaves
     mb = "armL"; md = 0.13; A2 = lambda n, O, d, c, th, m="shell": pad(b, B, n, O, d, c, mb, thick=th)
-    FO = [(76, 112), (100, 106), (124, 112), (152, 100), (158, 120), (150, 150), (134, 178), (112, 190), (92, 182), (78, 152)]; A2("mface", FO, md, TAN, 0.05); A2("mback", [(68, 78), (120, 74), (172, 74), (168, 140), (140, 186), (104, 200), (76, 170), (64, 130)], md - 0.026, TEALDK, 0.022)
-    J("mbeard", tube([at(84, 186, md), at(78, 206, md + 0.004), at(90, 230, md + 0.004), at(108, 238, md)], [12 * Q, 13 * Q, 9 * Q, 1 * Q], seg=18, per=8), mb, TAN, "shell"); J("mnose", tube([at(110, 128, md + 0.048), at(104, 142, md + 0.064), at(106, 150, md + 0.05)], [6 * Q, 7.5 * Q, 5 * Q], seg=16, per=7), mb, TANDK, "shell")
-    CR = [(60, 40), (92, 50), (116, 46), (134, 6), (158, 30), (188, 46), (228, 28), (214, 68), (240, 98), (206, 98), (170, 90), (126, 98), (74, 96), (70, 78), (84, 72)]; A2("crown", CR, md + 0.004, TEAL, 0.05); A2("brim", [(66, 84), (124, 90), (172, 78), (222, 88), (198, 98), (164, 98), (126, 106), (72, 102)], md + 0.012, TEALLT, 0.05)
-    S = [(130 + (22 if i % 2 == 0 else 8.5) * math.sin(math.pi * i / 5), 66 - (22 if i % 2 == 0 else 8.5) * math.cos(math.pi * i / 5)) for i in range(10)]; px = lambda O: [((x - B.X0) * Q * B.k, (B.ground - y) * Q) for x, y in O]; b.add("star", slab(px(S), N * (md + 0.054), unit(*B.E), UP, 0.016), ICE, mb, fuse=False, surface="metal")
-    for i, (L, r) in enumerate((([(168, 62), (184, 78), (204, 74)], 3.5), ([(96, 66), (84, 84), (90, 98)], 3), ([(160, 84), (176, 94), (196, 88)], 2.5))):
-        J(f"curl{i}", tube([at(x, y, md + 0.056) for x, y in L], [r * Q, r * 1.2 * Q, r * 0.5 * Q], seg=10, per=8), mb, TEALLT, "metal")
-    for i, (r, tip, w, c) in enumerate((((80, 156), (26, 108), 17, GREEN), ((78, 172), (2, 184), 18, GREENLT), ((82, 182), (30, 248), 19, GREEN), ((92, 188), (88, 236), 14, GREENDK), ((148, 150), (222, 144), 19, GREENLT), ((146, 164), (214, 200), 20, GREEN), ((140, 176), (212, 252), 21, GREENLT), ((132, 184), (140, 246), 18, GREEN), ((150, 142), (206, 122), 15, GREENDK))):
-        p, q = np.array(at(*r, md + 0.012 - 0.002 * i)), np.array(at(*tip, md + 0.004)); leaf(b, f"mleaf{i}", p, q - p, N + UP * 0.2, float(np.linalg.norm(q - p)), w * Q, mb, c)
-        if i in (0, 1, 5, 6):
-            d_ = unit(*(q - p)); J(f"mvein{i}", tube([p + (q - p) * 0.45 + N * 0.0135, p + (q - p) * 0.62 + N * 0.011, p + (q - p) * 0.8 + N * 0.006], [2 * Q, 4.5 * Q, 0.8 * Q], seg=10, per=7), mb, ICE, "metal")
-    for i, L in enumerate(([(84, 134), (92, 124), (102, 128)], [(118, 124), (132, 114), (146, 118)])):
-        J(f"meye{i}", tube([at(x, y, md + 0.05) for x, y in L], [2.5 * Q, 5.5 * Q, 2 * Q], seg=12, per=8), mb, INK, "shell"); J(f"meyew{i}", tube([at(x, y + 1, md + 0.057) for x, y in L], [1 * Q, 2.6 * Q, 0.8 * Q], seg=10, per=8), mb, WHITE, "shell")
-    M = [(80, 152), (90, 146), (98, 152), (110, 146), (122, 150), (134, 142), (150, 146), (138, 158), (130, 168), (120, 160), (110, 172), (100, 162), (90, 170), (84, 162)]; b.add("mgrin", slab(px(M), N * (md + 0.05), unit(*B.E), UP, 0.007), INK, mb, fuse=False, surface="shell")
+    px = lambda O: [((x - B.X0) * Q * B.k, (B.ground - y) * Q) for x, y in O]
+    if mask is not None: mask[1](b, J, A2, px, md)
+    else:
+        FO = [(76, 112), (100, 106), (124, 112), (152, 100), (158, 120), (150, 150), (134, 178), (112, 190), (92, 182), (78, 152)]; A2("mface", FO, md, TAN, 0.05); A2("mback", [(68, 78), (120, 74), (172, 74), (168, 140), (140, 186), (104, 200), (76, 170), (64, 130)], md - 0.026, TEALDK, 0.022)
+        J("mbeard", tube([at(84, 186, md), at(78, 206, md + 0.004), at(90, 230, md + 0.004), at(108, 238, md)], [12 * Q, 13 * Q, 9 * Q, 1 * Q], seg=18, per=8), mb, TAN, "shell"); J("mnose", tube([at(110, 128, md + 0.048), at(104, 142, md + 0.064), at(106, 150, md + 0.05)], [6 * Q, 7.5 * Q, 5 * Q], seg=16, per=7), mb, TANDK, "shell")
+        CR = [(60, 40), (92, 50), (116, 46), (134, 6), (158, 30), (188, 46), (228, 28), (214, 68), (240, 98), (206, 98), (170, 90), (126, 98), (74, 96), (70, 78), (84, 72)]; A2("crown", CR, md + 0.004, TEAL, 0.05); A2("brim", [(66, 84), (124, 90), (172, 78), (222, 88), (198, 98), (164, 98), (126, 106), (72, 102)], md + 0.012, TEALLT, 0.05)
+        S = [(130 + (22 if i % 2 == 0 else 8.5) * math.sin(math.pi * i / 5), 66 - (22 if i % 2 == 0 else 8.5) * math.cos(math.pi * i / 5)) for i in range(10)]; px = lambda O: [((x - B.X0) * Q * B.k, (B.ground - y) * Q) for x, y in O]; b.add("star", slab(px(S), N * (md + 0.054), unit(*B.E), UP, 0.016), ICE, mb, fuse=False, surface="metal")
+        for i, (L, r) in enumerate((([(168, 62), (184, 78), (204, 74)], 3.5), ([(96, 66), (84, 84), (90, 98)], 3), ([(160, 84), (176, 94), (196, 88)], 2.5))):
+            J(f"curl{i}", tube([at(x, y, md + 0.056) for x, y in L], [r * Q, r * 1.2 * Q, r * 0.5 * Q], seg=10, per=8), mb, TEALLT, "metal")
+        for i, (r, tip, w, c) in enumerate((((80, 156), (26, 108), 17, GREEN), ((78, 172), (2, 184), 18, GREENLT), ((82, 182), (30, 248), 19, GREEN), ((92, 188), (88, 236), 14, GREENDK), ((148, 150), (222, 144), 19, GREENLT), ((146, 164), (214, 200), 20, GREEN), ((140, 176), (212, 252), 21, GREENLT), ((132, 184), (140, 246), 18, GREEN), ((150, 142), (206, 122), 15, GREENDK))):
+            p, q = np.array(at(*r, md + 0.012 - 0.002 * i)), np.array(at(*tip, md + 0.004)); leaf(b, f"mleaf{i}", p, q - p, N + UP * 0.2, float(np.linalg.norm(q - p)), w * Q, mb, c)
+            if i in (0, 1, 5, 6):
+                d_ = unit(*(q - p)); J(f"mvein{i}", tube([p + (q - p) * 0.45 + N * 0.0135, p + (q - p) * 0.62 + N * 0.011, p + (q - p) * 0.8 + N * 0.006], [2 * Q, 4.5 * Q, 0.8 * Q], seg=10, per=7), mb, ICE, "metal")
+        for i, L in enumerate(([(84, 134), (92, 124), (102, 128)], [(118, 124), (132, 114), (146, 118)])):
+            J(f"meye{i}", tube([at(x, y, md + 0.05) for x, y in L], [2.5 * Q, 5.5 * Q, 2 * Q], seg=12, per=8), mb, INK, "shell"); J(f"meyew{i}", tube([at(x, y + 1, md + 0.057) for x, y in L], [1 * Q, 2.6 * Q, 0.8 * Q], seg=10, per=8), mb, WHITE, "shell")
+        M = [(80, 152), (90, 146), (98, 152), (110, 146), (122, 150), (134, 142), (150, 146), (138, 158), (130, 168), (120, 160), (110, 172), (100, 162), (90, 170), (84, 162)]; b.add("mgrin", slab(px(M), N * (md + 0.05), unit(*B.E), UP, 0.007), INK, mb, fuse=False, surface="shell")
     # painted: the seeds and the flower, the bands of the sleeve, the face
     X = lambda P: B.back(P)[0]; dep = lambda P: P @ N
-    b.paint(lambda P: 0.5 * smoothstep(0.0, -0.08, dep(P)), GREENDK, on=["berry"]); b.paint(lambda P: 0.5 * smoothstep(-0.02, -0.12, dep(P)), COATDK, on=["coat"]); b.paint(lambda P: 0.45 * smoothstep(0.0, -0.08, dep(P)), HOODDK, on=["hood", "leg", "cape"]); b.paint(lambda P: smoothstep(396, 402, X(P)[:, 0] - 0.12 * (X(P)[:, 1] - 190)) * (X(P)[:, 1] < 236 + 0.1 * (X(P)[:, 0] - 400)), GREEN, on=["sleeveR"])
+    b.paint(lambda P: 0.5 * smoothstep(0.0, -0.08, dep(P)), GREENDK, on=["berry"]); b.paint(lambda P: 0.5 * smoothstep(-0.02, -0.12, dep(P)), COATDK_, on=["coat"]); b.paint(lambda P: 0.45 * smoothstep(0.0, -0.08, dep(P)), HOODDK, on=["hood", "leg", "cape"]); b.paint(lambda P: smoothstep(396, 402, X(P)[:, 0] - 0.12 * (X(P)[:, 1] - 190)) * (X(P)[:, 1] < 236 + 0.1 * (X(P)[:, 0] - 400)), OUT_, on=["sleeveR"])
     b.paint(lambda P: 0.5 * np.exp(-((X(P)[:, 0] - 330) / 26) ** 2 - ((X(P)[:, 1] - 126) / 10) ** 2) * (dep(P) > 0), HOODLT, on=["hood"])
     from mathutils import Vector
     tree = b.skin(0.0062, 4); hit = lambda x, y: np.array(tree.ray_cast(Vector(np.array(at(x, y, 0.0)) + N * 0.5), Vector(-N))[0])

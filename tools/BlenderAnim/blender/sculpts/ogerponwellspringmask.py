@@ -1,230 +1,61 @@
-# Ogerpon in the Wellspring Mask, grown from ogerpon.py (the Teal Mask) by the kit's variant(): the base's body,
-# face, eyes, arms and legs to the vertex, its flaps in the mask's colours, its own mask left out and this form's
-# held up in its place (sculptkit.py):
+# Ogerpon in the Wellspring Mask, and the three masks its forms hold (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/ogerponwellspringmask.py -- <Ogerpon-Wellspring-Mask.glb> <out.glb>
-# The three masks share this script: ogerpon_mask(src, out, mask) with mask "wellspring", "hearthflame" or
-# "cornerstone" (ogerponhearthflamemask.py and ogerponcornerstonemask.py are a line each).
-# From the pictures (both of each mask): the body is the Teal Mask's, tunic still green; the two great flaps take the
-# mask's colours in three tones (a root, an outer end, a pale band along the lower edge), and the face has a green
-# patch over its upper left in all three. The masks, held up beside the head on its left as the base holds its own:
-#   Wellspring: two rounded light-blue lobes over a deep blue hood that runs down to a point below, a light-blue rim
-#     round a white face with closed eyes curving down, a rainbow tear under each, a small mouth.
-#   Hearthflame: a red ogre's face with swirled brows over white sparkling eyes, red cheeks and chin, a turquoise lip
-#     with two white fangs, a white star on the brow, and golden petals round it (a crown, two at the sides, two low).
-#   Cornerstone: a grey block of stone with a crown of stone pillars, glowing cyan bands over the eyes, a nose ridge,
-#     a black open mouth with a row of grey teeth and a tusk at each corner, a heavy jaw.
+# ogerpon.py's own sculpt to the vertex, its coat in the mask's cloth and the mask itself in the hand that held the
+# Teal Mask; from the two pictures of each. Wellspring: a white face asleep in a deep blue hood under two pale blue
+# lobes, a tear of every colour under each eye. Hearthflame: a red ogre with curled brows, a turquoise lip and golden
+# petals for a crown. Cornerstone: blocks of grey stone, two cyan bands, amber eyes in rings and a black jaw with tusks.
+# ogerponhearthflamemask.py and ogerponcornerstonemask.py are a line each.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (ell, tube, hull, slab, outward, srgb, inside, unit, polygon, scroll, flame, args, sibling,
-                       variant)
+from sculptkit import ell, tube, hull, unit, args, sibling
 
-og = sibling("ogerpon_first")
-
-GREEN = og.GREEN
-U = np.array((0.0, 0.0, 1.0))
-FWD = np.array(og.MN, float)                       # the way the mask looks
-ACROSS = np.cross(U, FWD); ACROSS /= np.linalg.norm(ACROSS)
-BACK = -FWD
-LIFT = np.array((0.0, 0.0, 0.02))                  # held a little higher than the Teal Mask, clear of the hand
-# the mask's own space: x across it (the viewer's right), y back into it (its front is -y), z up; right-handed
+O_ = sibling("ogerpon"); B = O_.B; E, N, UP = O_.E, O_.N, O_.UP; K = 0.914; Q = B.q * K; at = lambda x, y, d: B.at(K * x + 24, K * y, d); M = lambda P: [(K * x + 24, K * y) for x, y in P]; mb = "armL"
+T = lambda L, R, sg=16: tube([at(*p) for p in L], [r * Q for r in R], seg=sg, per=8)
 
 
-def W(p):
-    p = np.asarray(p, float)
-    return og.MASK + LIFT + p[..., 0, None] * ACROSS + p[..., 1, None] * BACK + p[..., 2, None] * U
+def wellspring(b, J, A2, px, md):
+    DEEP, PALE, FACE, INK = "#1C6CD2", "#3CC2E6", "#EAF1FC", "#1A1718"
+    A2("mhood", M([(26, 116), (46, 66), (90, 52), (126, 56), (176, 44), (222, 74), (234, 122), (206, 178), (152, 212), (112, 238), (68, 266), (52, 224), (28, 176)]), md - 0.022, DEEP, 0.050)
+    J("lobeR", ell(at(172, 108, md - 0.006), (54 * Q, 40 * Q, 64 * Q), rot=(0, 12, 0), sub=5), mb, PALE, "shell"); J("lobeL", ell(at(52, 104, md - 0.004), (28 * Q, 34 * Q, 44 * Q), rot=(0, 14, 0), sub=5), mb, PALE, "shell")
+    for n, L in (("a", [(110, 46, md + 0.020), (152, 86, md + 0.044), (154, 142, md + 0.048), (120, 206, md + 0.042), (70, 262, md + 0.010)]), ("b", [(110, 46, md + 0.020), (64, 66, md + 0.040), (30, 122, md + 0.042), (30, 186, md + 0.038), (68, 262, md + 0.010)])): J("rim" + n, T(L, [10, 15, 14, 13, 2], 18), mb, DEEP, "shell")
+    A2("mface", M([(56, 88), (84, 66), (118, 82), (138, 128), (128, 172), (92, 200), (72, 224), (56, 194), (46, 150), (46, 116)]), md + 0.026, FACE, 0.040); J("drop", T([(110, 62, md + 0.056), (106, 84, md + 0.066), (100, 98, md + 0.060)], [8, 11, 1.5]), mb, PALE, "shell")
+    for i, (x, w) in enumerate(((62, 1.0), (106, 1.1))):
+        J(f"lid{i}", T([(x - 16 * w, 122, md + 0.0710), (x, 131, md + 0.0740), (x + 17 * w, 121, md + 0.0710)], [1.6, 4.2, 1.6], 10), mb, INK, "shell")
+        for j, (dx, dy, c) in enumerate(((0, 154, "#A8E0E8"), (-4, 148, "#F0B8D8"), (5, 158, "#C8E8A0"), (-3, 164, "#B8B4F0"))): J(f"tear{i}{j}", ell(at(x + dx, dy, md + 0.0665 + 0.0012 * (j > 0)), ((11 if j == 0 else 4.5) * Q, 3.5 * Q, (15 if j == 0 else 5.5) * Q), sub=4), mb, c, "metal")
+    J("mouth", T([(74, 178, md + 0.0690), (84, 176, md + 0.0710), (92, 178, md + 0.0690)], [2.4, 3.4, 2.4], 10), mb, INK, "shell")
 
 
-def Wd(d):
-    d = np.asarray(d, float)
-    return d[0] * ACROSS + d[1] * BACK + d[2] * U
+def hearthflame(b, J, A2, px, md):
+    REDC, DARKR, GOLD, LIP, WHITE, INK = "#E2382E", "#A81A20", "#F2B83A", "#3AC0D6", "#F8F6F0", "#1A1718"; leaf = O_.leaf
+    for i, (p, q, w, d) in enumerate((((150, 100), (192, 2), 34, -0.012), ((160, 122), (262, 34), 33, -0.018), ((166, 158), (218, 170), 20, 0.0), ((84, 104), (88, 34), 26, -0.012), ((56, 160), (4, 160), 20, 0.0), ((60, 178), (18, 192), 14, 0.0), ((160, 176), (214, 208), 16, -0.004))):
+        a, z = np.array(at(*p, md + d)), np.array(at(*q, md + d - 0.010)); leaf(b, f"petal{i}", a, z - a, N + UP * 0.1, float(np.linalg.norm(z - a)), w * Q, mb, GOLD)
+    A2("mface", M([(58, 108), (100, 96), (146, 108), (180, 156), (172, 202), (146, 240), (108, 256), (70, 252), (38, 232), (28, 186), (42, 146)]), md, REDC, 0.056); J("crest", T([(104, 116, md + 0.030), (116, 72, md + 0.018), (138, 30, md)], [24, 19, 1.0], 18), mb, REDC, "shell")
+    for i, (x, s) in enumerate(((72, -1), (122, 1))):
+        J(f"brow{i}", ell(at(x, 134, md + 0.048), (26 * Q, 20 * Q, 21 * Q), sub=4), mb, REDC, "shell"); L = [(x + s * (12 - 9 * t) * math.cos(5.2 * t) , 126 + (12 - 9 * t) * math.sin(5.2 * t), md + 0.070 + 0.004 * t) for t in np.linspace(0, 1, 9)]; J(f"curl{i}", T(L, [4.4] * 8 + [2]), mb, DARKR, "shell")
+        J(f"white{i}", ell(at(x + 2 * s, 164, md + 0.049), (17 * Q, 6 * Q, 9 * Q), rot=(0, -10 * s, 0), sub=4), mb, WHITE, "shell"); J(f"pupil{i}", ell(at(x + 2 * s, 164, md + 0.055), (5.5 * Q, 3 * Q, 6.5 * Q), sub=3), mb, INK, "shell"); J(f"lid{i}", T([(x - 18 * s, 164, md + 0.054), (x, 153, md + 0.060), (x + 20 * s, 152, md + 0.052)], [3, 5, 2], 10), mb, DARKR, "shell"); J(f"cheek{i}", ell(at(x - 1, 232, md + 0.030), (30 * Q, 24 * Q, 24 * Q), sub=4), mb, REDC, "shell")
+    J("nose", ell(at(92, 178, md + 0.062), (13 * Q, 10 * Q, 10 * Q), sub=4), mb, LIP, "shell"); J("lip", T([(50, 212, md + 0.050), (68, 194, md + 0.062), (94, 190, md + 0.066), (118, 196, md + 0.062), (140, 214, md + 0.050)], [4, 8.5, 9.5, 8.5, 4], 14), mb, LIP, "shell"); J("maw", T([(62, 212, md + 0.046), (94, 206, md + 0.052), (128, 212, md + 0.046)], [5, 8, 5], 12), mb, INK, "shell")
+    for i, (x, u) in enumerate(((48, 42), (142, 148))): J(f"tusk{i}", T([(x, 210, md + 0.052), ((x + u) / 2, 196, md + 0.060), (u, 180, md + 0.058)], [6, 5, 0.8], 12), mb, WHITE, "shell")
+    S = [(112 + (15 if i % 2 == 0 else 6) * math.sin(math.pi * i / 5), 92 - (18 if i % 2 == 0 else 7) * math.cos(math.pi * i / 5)) for i in range(10)]; A2("mstar", M(S), md + 0.044, WHITE, 0.010)
 
 
-def place(shape):
-    V, F = shape
-    return W(np.asarray(V, float)), F
+def cornerstone(b, J, A2, px, md):
+    GREY, GREYLT, GREYDK, CYAN, BLACK, AMBER, WHITE = "#868C90", "#A6ACB0", "#5C6266", "#30C8E4", "#26262A", "#F2A23A", "#F2F2EE"
+    def block(n, P, z, th, c, bev=0.86): m = np.mean(np.array(P, float), 0); J(n, hull([np.array(at(*(m + (np.array(p) - m) * f), z + e * th)) for p in P for f, e in ((1.0, 0.55), (bev, 1.0), (1.0, -1.0))], merge=3), mb, c, "shell")
+    block("slab", [(54, 92), (96, 58), (192, 40), (232, 60), (222, 120), (192, 158), (60, 160), (46, 130)], md, 0.036, GREY)
+    for i, (P, z, c) in enumerate((([(72, 92), (74, 30), (100, 24), (116, 60), (116, 100)], 0.0, GREYLT), ([(112, 96), (130, 26), (162, 14), (172, 90)], 0.010, GREY), ([(160, 90), (176, 6), (204, 0), (212, 80)], -0.004, GREYLT), ([(200, 100), (208, 24), (244, 40), (228, 110)], -0.014, GREY), ([(100, 146), (104, 92), (128, 88), (132, 146)], 0.030, GREYLT))): block(f"pillar{i}", P, md + z, 0.030, c, 0.80)
+    block("lipu", [(34, 156), (90, 146), (196, 148), (206, 168), (40, 174)], md + 0.018, 0.034, GREYDK); block("maw", [(48, 164), (190, 160), (186, 188), (56, 190)], md + 0.024, 0.026, BLACK, 0.94); block("jaw", [(24, 186), (70, 196), (120, 192), (196, 182), (200, 214), (170, 238), (108, 256), (48, 242), (26, 216)], md + 0.012, 0.044, GREYLT)
+    for i in range(5): x = 82 + 17 * i; J(f"tooth{i}", hull([np.array(at(x + a, y, md + z)) for a in (-7, 7) for y in (180, 196) for z in (0.040, 0.057)], merge=1), mb, WHITE, "shell")
+    for i, (x, r) in enumerate(((84, 17), (146, 18))): J(f"ring{i}", ell(at(x, 128, md + 0.030), ((r + 8) * Q, 13 * Q, (r + 9) * Q), sub=4), mb, GREYDK, "shell"); J(f"eye{i}", ell(at(x, 130, md + 0.043), (r * 0.80 * Q, 8 * Q, r * 0.84 * Q), sub=4), mb, AMBER, "metal"); J(f"shine{i}", ell(at(x, 130, md + 0.053), (r * 0.36 * Q, 3 * Q, r * 0.42 * Q), sub=3), mb, "#E8F8F4", "metal")
+    for i, L in enumerate(([(52, 78), (44, 104), (52, 134), (76, 154)], [(224, 84), (214, 112), (190, 138), (158, 154)])): J(f"band{i}", T([(x, y, md + 0.040) for x, y in L], [9, 9, 9, 6], 4), mb, CYAN, "metal")
+    for i, L in enumerate(([(34, 134), (38, 162), (54, 192)], [(188, 130), (178, 164), (160, 194)])): J(f"tusk{i}", T([(x, y, md + 0.060) for x, y in L], [3, 11, 10], 6), mb, BLACK, "shell")
 
 
-def front(x, z, c, r):
-    """The point of an ellipsoid of the mask's space (centre c, half sizes r) seen from the front at x, z."""
-    q = 1 - ((x - c[0]) / r[0]) ** 2 - ((z - c[2]) / r[2]) ** 2
-    return np.array((x, c[1] - r[1] * math.sqrt(max(q, 0.0)), z))
+CLOTH = {"Wellspring": (("#1E70D4", "#3CC4E4", "#CCDCF2", "#CCDCF2", "#134C9A"), wellspring), "Hearthflame": (("#E0382E", "#8E1824", "#EAC044", "#EAC044", "#9C1C20"), hearthflame), "Cornerstone": (("#5E6E7C", "#2E2E32", "#949CA2", "#3A3A3E", "#3E4A56"), cornerstone)}
 
 
-def box(c, h, ch):
-    """A box with chamfered edges as a hull: centre c, half sizes h, chamfer ch."""
-    c, h = np.array(c, float), np.array(h, float)
-    pts = []
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            for sz in (-1, 1):
-                s = np.array((sx, sy, sz))
-                for i in range(3):
-                    p = h.copy(); p[i] -= ch
-                    pts.append(c + s * p)
-    return hull(pts)
-
-
-TABLES = {
-    "wellspring": dict(flap="#2068C0", tip="#44AEEA", low="#DCEAF4"),
-    "hearthflame": dict(flap="#BE2A2A", tip="#8C1C22", low="#F0BE3E"),
-    "cornerstone": dict(flap="#5E6670", tip="#2E3034", low="#8A9098"),
-}
-
-
-# --- the masks ----------------------------------------------------------------------------------------------------------
-def wellspring(k):
-    DEEP, LOBE, RIM, FACEW, INKB = "#2068C0", "#44AEEA", "#90D2F2", "#F0F4F8", "#2E3E58"
-    k.add("wshell", place(ell((0, 0.012, -0.01), (0.105, 0.036, 0.12))), DEEP, "armL", surface="shell")
-    for s in (1, -1):
-        k.add(f"wlobe{s}", place(ell((0.052 * s, -0.004, 0.068), (0.066, 0.042, 0.062))), LOBE, "armL",
-              surface="shell")
-    k.add("wpoint", place(tube([(0, 0.0, -0.08), (0, -0.008, -0.13), (0, -0.014, -0.172)], [0.055, 0.032, 0.012])),
-          DEEP, "armL", surface="shell")
-    k.add("wrim", place(ell((0, -0.022, -0.03), (0.07, 0.024, 0.086))), RIM, "armL", surface="shell")
-    FC, FRR = (0, -0.03, -0.03), (0.06, 0.022, 0.074)
-    k.add("wface", place(ell(FC, FRR)), FACEW, "armL", surface="shell")
-    CF, CK = srgb(FACEW), srgb(INKB)
-    def shut(u, v):
-        c = np.tile(CF, (len(u), 1))
-        c[(np.abs(v - (0.3 - 0.9 * u ** 2)) < 0.24) & (np.abs(u) < 0.92)] = CK
-        return c
-    CT, CP, CM, CH = srgb("#6CCCF2"), srgb("#F48EC4"), srgb("#7EE2A8"), srgb("#FFFFFF")
-    def tear(u, v):
-        t = np.clip((v + 1) / 2, 0, 1)[:, None]
-        c = CM[None] * (1 - t) + CP[None] * np.clip(1 - np.abs(t - 0.5) * 2, 0, 1) + CT[None] * t
-        c[(np.hypot(u + 0.3, v - 0.1) < 0.28)] = CH
-        return c
-    drop = polygon([(0, 1), (0.45, 0.25), (0.75, -0.35), (0.55, -0.8), (0, -1), (-0.55, -0.8), (-0.75, -0.35),
-                    (-0.45, 0.25)])
-    for s in (1, -1):
-        p = front(0.028 * s, 0.002, FC, FRR)
-        k.decal(W(p), Wd((0.25 * s, -1, 0.1)), (0.024, 0.016), shut, eps=0.0016, rings=8, segs=40, up=U)
-        p = front(0.03 * s, -0.03, FC, FRR)
-        k.decal(W(p), Wd((0.25 * s, -1, 0.0)), (0.013, 0.019), tear, eps=0.0018, outline=drop, rings=8, segs=40,
-                up=U)
-    p = front(0.0, -0.062, FC, FRR)
-    k.decal(W(p), Wd((0, -1, -0.15)), (0.015, 0.005), CK, eps=0.0016, rings=6, segs=32, up=U)
-
-
-def hearthflame(k):
-    RED, DEEPRED, GOLD, LIP, WHITE = "#C42A26", "#8E1C1E", "#EEB23A", "#3EB8D0", "#F6F6F2"
-    MC, MR = (0, 0.0, 0.0), (0.09, 0.045, 0.1)
-    k.add("hface", place(ell(MC, MR)), RED, "armL", surface="shell")
-    for s in (1, -1):
-        k.add(f"hcheek{s}", place(ell((0.05 * s, -0.022, -0.045), (0.042, 0.034, 0.042))), RED, "armL",
-              surface="shell")
-        k.add(f"hbrow{s}", place(ell((0.036 * s, -0.03, 0.045), (0.036, 0.024, 0.018), rot=(0, 18 * s, 0))),
-              DEEPRED, "armL", surface="shell")
-    k.add("hchin", place(ell((0, -0.006, -0.095), (0.07, 0.036, 0.034))), DEEPRED, "armL", surface="shell")
-    # the swirled brows: a curl standing proud on each ridge
-    for s in (1, -1):
-        c = front(0.036 * s, 0.052, MC, MR) + (0, -0.02, 0)
-        k.add(f"hcurl{s}", place(outward(scroll(c, (0, -1, 0), (s, 0, 0.4), 0.006, 0.024, 0.65, (0.008, 0.011),
-                                                hand=s))), DEEPRED, "armL", fuse=False, surface="shell")
-    # the turquoise lip and its two fangs
-    lip = [(-0.054, -0.05), (-0.036, -0.036), (-0.014, -0.031), (0.0, -0.038), (0.014, -0.031), (0.036, -0.036),
-           (0.054, -0.05)]
-    pts = [front(x, z, MC, MR) + (0, -0.018, 0) for x, z in lip]
-    k.add("hlip", place(tube(pts, [0.011, 0.013, 0.013, 0.013, 0.013, 0.013, 0.011])), LIP, "armL", fuse=False,
-          surface="shell")
-    for s in (1, -1):
-        b = front(0.013 * s, -0.035, MC, MR) + (0, -0.024, 0)
-        k.add(f"hfang{s}", place(hull([b + (-0.012, 0, 0), b + (0.012, 0, 0), b + (0, 0.01, 0), b + (0, -0.009, 0),
-                                       b + (0.003 * s, -0.006, 0.032)])), WHITE, "armL", fuse=False,
-              surface="shell")
-    # the white star on the brow
-    star = [(math.cos(math.pi / 2 + i * math.pi / 5) * (1 if i % 2 == 0 else 0.45),
-             math.sin(math.pi / 2 + i * math.pi / 5) * (1 if i % 2 == 0 else 0.45)) for i in range(10)]
-    sc = front(0.0, 0.075, MC, MR) + (0, -0.004, 0)
-    k.add("hstar", place(slab([(x * 0.022, y * 0.022) for x, y in star], sc, (1, 0, 0), (0, 0.3, 1), 0.01)), WHITE,
-          "armL", fuse=False, surface="shell")
-    # the golden petals: a crown of five, a great one at each side, a small pair beside the chin
-    petals = [((x, 0.01, 0.085), (math.sin(a), 0.1, math.cos(a)), 0.075 - 0.012 * abs(i - 2), 0.05)
-              for i, (x, a) in enumerate(zip((-0.06, -0.03, 0.0, 0.03, 0.06), np.radians((-55, -25, 0, 25, 55))))]
-    petals += [((-0.085, 0.01, 0.01), (-1, 0.1, 0.3), 0.09, 0.064), ((0.085, 0.015, 0.01), (1, 0.2, 0.3), 0.06, 0.05),
-               ((-0.06, 0.01, -0.09), (-0.8, 0.1, -0.55), 0.055, 0.042), ((0.06, 0.01, -0.09), (0.8, 0.1, -0.55),
-                                                                           0.05, 0.04)]
-    for i, (b, d, ln, wd) in enumerate(petals):
-        k.add(f"hpetal{i}", place(flame(b, d, ln, wd, thick=0.022, lean=0.15 * (1 if d[0] >= 0 else -1),
-                                        face=(0, -1, 0.15))), GOLD, "armL", fuse=False, surface="shell")
-    # white sparkling eyes under the brows, cut by them along the top
-    CW, CR, CS = srgb("#F8F8F4"), srgb("#4A0E12"), srgb("#C8E4F4")
-    def eye(u, v):
-        c = np.tile(CW, (len(u), 1))
-        r = np.hypot(u, v)
-        c[((np.abs(u) < 0.13) | (np.abs(v) < 0.13)) & (r < 0.5)] = CS
-        c[r > 0.82] = CR
-        return c
-    # the cut runs down toward the nose: a glare (+u is toward the mask's own right, the viewer's)
-    outer_right = [(1, 0.0), (0.6, 0.75), (-0.2, 0.45), (-1, 0.1), (-0.85, -0.6), (0, -1), (0.85, -0.6)]
-    for s in (1, -1):
-        p = front(0.034 * s, 0.014, MC, MR)
-        shape = outer_right if s > 0 else [(-x, y) for x, y in outer_right]
-        k.decal(W(p), Wd((0.3 * s, -1, 0.1)), (0.026, 0.023), eye if s > 0 else (lambda u, v: eye(-u, v)),
-                eps=0.0016, outline=polygon(shape), rings=8, segs=44, up=U)
-
-
-def cornerstone(k):
-    STONE, DARK, LIGHT, BLACK, TOOTH, CYAN, EYE = "#8C9096", "#6C7076", "#A2A6AC", "#18181C", "#C8CCD0", "#3CC8F0", \
-        "#F4EAA6"
-    k.add("cblock", place(box((0, 0.005, 0), (0.085, 0.04, 0.1), 0.014)), STONE, "armL", fuse=False, surface="shell")
-    k.add("cjaw", place(box((0, -0.012, -0.096), (0.074, 0.045, 0.024), 0.01)), DARK, "armL", fuse=False,
-          surface="shell")
-    for i, (c, h, col) in enumerate((((-0.042, 0.004, 0.125), (0.027, 0.03, 0.035), LIGHT),
-                                     ((0.0, 0.01, 0.138), (0.025, 0.03, 0.045), STONE),
-                                     ((0.043, 0.004, 0.12), (0.023, 0.028, 0.03), LIGHT))):
-        k.add(f"cpillar{i}", place(box(c, h, 0.007)), col, "armL", fuse=False, surface="shell")
-    k.add("cnose", place(box((0, -0.044, 0.0), (0.013, 0.012, 0.036), 0.005)), DARK, "armL", fuse=False,
-          surface="shell")
-    k.add("cmouth", place(box((0, -0.037, -0.052), (0.062, 0.006, 0.026), 0.003)), BLACK, "armL", fuse=False,
-          surface="shell")
-    for i, x in enumerate((-0.038, -0.013, 0.013, 0.038)):
-        k.add(f"ctooth{i}", place(box((x, -0.042, -0.036), (0.01, 0.007, 0.009), 0.003)), TOOTH, "armL", fuse=False,
-              surface="shell")
-    for s in (1, -1):
-        k.add(f"ctusk{s}", place(box((0.066 * s, -0.044, -0.05), (0.013, 0.012, 0.032), 0.004)), DARK, "armL",
-              fuse=False, surface="shell")
-        k.add(f"csocket{s}", place(outward(ell((0.038 * s, -0.035, 0.02), (0.024, 0.004, 0.021), sub=3))), BLACK,
-              "armL", fuse=False, surface="shell")
-        k.add(f"ceye{s}", place(outward(ell((0.038 * s, -0.038, 0.02), (0.018, 0.005, 0.016), sub=3))), EYE, "armL",
-              fuse=False, surface="shell", glow=EYE)
-        k.add(f"cglint{s}", place(outward(ell((0.034 * s, -0.0425, 0.025), (0.006, 0.002, 0.006), sub=2))),
-              "#FFFFFF", "armL", fuse=False, surface="shell")
-        band = [(0.074 * s, -0.04, -0.004), (0.072 * s, -0.042, 0.036), (0.05 * s, -0.043, 0.05),
-                (0.02 * s, -0.043, 0.047)]
-        k.add(f"cband{s}", place(tube(band, [0.011, 0.012, 0.012, 0.01])), CYAN, "armL", fuse=False,
-              surface="shell", glow=CYAN)
-
-
-MASKS = {"wellspring": wellspring, "hearthflame": hearthflame, "cornerstone": cornerstone}
-
-
-def own(k, mask):
-    t = TABLES[mask]
-    MASKS[mask](k)
-    # the green patch over the face's upper left, which the pictures of every other mask show
-    def leafy(P):
-        x, z = P[:, 0], P[:, 2]
-        return inside(0.47 + 0.96 * (x + 0.074) - z, 0.003)
-    k.paint(leafy, GREEN, on=["face"])
-    # the flaps' outer ends in the mask's third tone, the pale band below left as it is
-    def tip(P):
-        x, z = np.abs(P[:, 0]), P[:, 2]
-        pale = inside(z - (0.405 - 0.35 * (x - 0.14)), 0.003)
-        return inside(0.235 + 1.5 * (z - 0.48) ** 2 - x, 0.008) * (1 - pale)
-    k.paint(tip, t["tip"], on=["flap"])
-
-
-def nothing(k):
-    pass
-
-
-def ogerpon_mask(src, out_path, mask):
-    t = TABLES[mask]
-    return variant("ogerpon_first", "ogerpon", src, out_path, recolor={og.FLAP: t["flap"], og.FLAPLIGHT: t["low"]},
-                   own=lambda k: own(k, mask), mask=nothing, face=nothing)
+def masked(src, out, name): O_.ogerpon(src, out, CLOTH[name])
 
 
 if __name__ == "__main__":
-    ogerpon_mask(*args(), "wellspring")
+    masked(*args(), "Wellspring")
