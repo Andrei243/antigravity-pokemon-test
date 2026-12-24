@@ -1,226 +1,76 @@
 # Iron Leaves sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
-#   blender --background --factory-startup --python sculpts/ironleaves.py -- <the export's Iron Leaves.glb> <out.glb>
-#
-# Virizion's future kin, built anew (raikou.py's eyes through sibling("raikou_first")). From the references: a green machine
-# of a deer standing level and wide on four legs. A deep barrel of a trunk, grey beneath and in a V on the chest; broad
-# leaf-shaped shields standing proud over each shoulder and hip; a fan of green blades rising up and back from the
-# back and a long blade pointing back for a tail. A thick neck of two green segments ringed grey leans forward to the
-# head: green above and behind, a pink band over the forehead dotted white, a dark grey face with red eyes. From the
-# head a thick green prong rises and curls forward, and the design's signature, a flat green sword as long as the
-# body, sweeps back and up from the brow, turned out to +X so both of the game's cameras see its face. A pink leaf
-# dotted white stands out from each side under the head. Each leg is green, bent a little at the knee, a glowing pink
-# cuff over a green boot ending in a black pointed hoof.
-# Reference ratios (3D picture, hoof to horn 1.0): the head alone 0.14 (built 0.2), the neck 0.086 across (built
-# 0.13), the trunk 0.29 deep (built 0.33), the legs 0.27 showing under it (built 0.22), the blade 0.56 long (built
-# 0.7); the whole about 0.45 of its height wide (after the game's first shot: a narrow post on stilts).
-# Bones: body (0, 0, 0.5); neck (0, -0.16, 0.57); head (0, -0.2, 0.79); legs (+-0.08, -0.14, 0.46);
-# hind legs (+-0.08, 0.14, 0.46); tail (0, 0.17, 0.55).
+#   blender --background --factory-startup --python sculpts/ironleaves.py -- "<the export's Iron Leaves.glb>" <out.glb>
+# From its 3D picture, laid out in its pixels on the plane the game's front camera sees (tapukoko.py's Easel): a stag that somebody
+# built. A neck of three rings on a grey pipe carries a small white face under two green blades that sweep back like antlers, a
+# rose dome between them full of sparks; rose leaves at the throat, polished shells at shoulder and haunch, and below them legs no
+# thicker than they must be, each with a rose cuff and a black hoof it stands on the point of. Grey shows wherever shells part.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import (Kit, ell, tube, hull, slab, ring_band, outward, srgb, inside, unit, polygon, args, sibling)
+from sculptkit import Kit, srgb, smoothstep, unit, outward, loop, args, sibling
 
-r = sibling("raikou_first")
-
-GREEN = "#46B04E"
-DARKG = "#2E8A3E"
-GREY = "#B4B8BE"
-VISOR = "#4A4E58"
-PINK = "#EC5C78"
-DOT = "#F6F2F4"
-HOOF = "#26262C"
-EYE, IRIS, PUPIL = "#F04A5A", "#A01830", "#180A10"
-
-LEG_X = 0.11
-FORE_Y, HIND_Y = -0.2, 0.2
-BODY_Z = 0.41                              # the trunk's middle: its belly at 0.24
-H = np.array([0.0, -0.33, 0.78])
-HR = np.array([0.107, 0.125, 0.105])
-EYE_DIR = unit(0.55, -0.8, 0.0)
-EYE_R = 0.034
+tk = sibling("tapukoko"); hy, lx, so, ball, Z, oval, line, Easel = tk.hy, tk.lx, tk.so, tk.ball, tk.Z, tk.oval, tk.line, tk.Easel
+sb = sibling("scorbunny"); sharp, eyes_at = sb.sharp, sb.eyes_at
+GREEN, GREENDK, GREENLT, ROSE, ROSEDK, GREY, GREYDK, GREYLT, BLACK, WHITE, INK = "#3E9E42", "#28702E", "#66C662", "#F2436E", "#C22A54", "#B4B6BC", "#85888F", "#D6D8DC", "#343638", "#FBF8FA", "#1C1A1E"
+q = 0.00202
 
 
-def kite(base, d, length, width, flat=0.55, up=(0, 0, 1.0), mid=0.45):
-    b = np.array(base, float)
-    d = unit(*d)
-    a = np.cross(d, up)
-    if np.linalg.norm(a) < 1e-3:
-        a = np.cross(d, (1.0, 0, 0))
-    a /= np.linalg.norm(a)
-    n = np.cross(a, d)
-    w = width
-    m = b + d * length * mid
-    pts = [b + a * w, b - a * w, b + n * w * flat, b - n * w * flat,
-           m + a * w * 0.62, m - a * w * 0.62, m + n * w * flat * 0.6, m - n * w * flat * 0.6, b + d * length]
-    return hull(pts)
+def drum(b, n, bone, A, B, ra, rb, colour, seg=30, lip=0.10):
+    """A tapering barrel from A to B with its edges eased."""
+    A, B = np.array(A), np.array(B); a = unit(*(B - A)); x = unit(*np.cross(a, (0.3, 0.9, 0.2))); y = np.cross(a, x); T = np.linspace(0, 2 * math.pi, seg, endpoint=False); L = np.linalg.norm(B - A); e = lip * min(ra, rb); R = [(0, ra - e), (e, ra), (L * 0.5, (ra + rb) / 2), (L - e, rb), (L, rb - e)]
+    W = [A + a * h + (x * math.cos(t) + y * math.sin(t)) * r for h, r in R for t in T]; F = [[i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j] for i in range(4) for j in range(seg)] + [list(range(seg))[::-1], [4 * seg + j for j in range(seg)]]; b.add(n, outward((np.array(W), F)), colour, bone, fuse=False, surface="metal")
 
 
-def leaf_outline(length, width, n=14):
-    """A leaf's outline along a from 0 to length, widest a third along, pointed at the far end."""
-    top, bot = [], []
-    for t in np.linspace(0, 1, n):
-        w = width * (math.sin(math.pi * min(1.0, t * 1.5) / 2) if t < 0.33 else (1 - (t - 0.33) / 0.67) ** 0.8)
-        w = max(w, 0.006) if 0 < t < 1 else 0.0
-        top.append((t * length, w)); bot.append((t * length, -w))
-    pts = top + bot[::-1][1:-1]
-    return pts
+def add_body(b, V):
+    V.flesh("chest", "body", [(190, 216, 4, 30), (188, 240, 10, 41), (188, 268, 12, 44), (194, 292, 6, 34)], GREEN, seg=28); V.flesh("barrel", "body", [(208, 246, 0, 38), (246, 252, 0, 37), (284, 254, 0, 36), (314, 260, 0, 34), (334, 268, 0, 26)], GREEN, seg=26); V.lump("rump", "body", 300, 240, 0, (32, 27, 34), GREEN, 0, sub=4, fuse=True)
+    n = lambda P: V.pic(P); b.paint(lambda P: 0.6 * smoothstep(262, 296, n(P)[1]) * (n(P)[0] > 215), GREENDK, on=["barrel"]); b.paint(lambda P: 0.55 * np.exp(-(((np.stack(n(P), 1) - (208, 226)) / (16, 22)) ** 2).sum(1)), GREENLT, on=["chest"]); b.paint(lambda P: 0.45 * smoothstep(222, 208, n(P)[1]), GREENLT, on=["barrel", "rump"])
+    # the rings of the neck on their pipe
+    V.roll("pipe", "neck", [(194, 216, 6, 15), (192, 170, 6, 14), (191, 112, 6, 13)], GREYDK, seg=18, per=4); D = lambda n, y0, y1, r0, r1, c=GREEN, bone="neck": drum(b, n, bone, V.at(194 - (205 - y0) * 0.02, y0, 6), V.at(194 - (205 - y1) * 0.02, y1, 6), r0 * q, r1 * q, c); D("collar0", 211, 202, 24, 22, GREYLT, "body"); D("ring0", 203, 177, 24.5, 20.5); D("gap0", 177, 173, 18, 18, GREYLT); D("ring1", 173, 151, 20.5, 18.5); D("gap1", 151, 146, 16, 16, GREYLT); D("ring2", 146, 118, 17.5, 16)
+    for i, (P, w) in enumerate((([(280, 208, -6), (292, 176, -22), (307, 141, -30)], 12), ([(296, 208, 4), (310, 174, -2), (324, 137, -8)], 15), ([(308, 220, 16), (328, 190, 18), (351, 149, 16)], 15))):
+        (x0, y0, d0), (x1, y1, d1), (x2, y2, d2) = P; V.leaf(f"plume{i}", "tail", [(x0, y0, d0, w * 0.75), (x1, y1, d1, w), ((x1 + x2) / 2, (y1 + y2) / 2 + 2, (d1 + d2) / 2, w * 0.95), (x2, y2, d2, 1.2)], (GREENDK, GREEN, "#48AC4A")[i], 0.32, seg=14, surface="metal")
+    for s, d in (("R", 24), ("L", -26)):
+        e = 1 if s == "R" else -1; V.roll("spine" + s, "body", [(306, 246, d, 14), (322, 242, d + 8 * e, 19), (350, 232, d + 14 * e, 14), (398, 214, d + 22 * e, 0.8)], GREEN, seg=16, surface="metal")
+        for i in range(3):
+            V.leaf(f"slat{s}{i}", "body", [(318 - i * 6, 256 + i * 18, d + 8 * e, 9), (290 - i * 3, 266 + i * 19, d + 16 * e, 11), (252, 278 + i * 20, d + 18 * e, 9)], (GREENLT, GREEN, GREENDK)[i], 0.36, seg=12, surface="metal")
+    for s, o in (("R", 1), ("L", -1)):          # the leaves at the throat
+        r, m, e = ((200, 156, 16), (246, 132, 18), (300, 104, 6)) if o > 0 else ((178, 152, 0), (160, 134, -14), (141, 110, -22)); k = 1.0 if o > 0 else 0.62; g = lambda a, c, t: tuple(np.array(a) * (1 - t) + np.array(c) * t)
+        V.leaf("rose" + s, "neck", [(*r, 4 * k), (*g(r, m, 0.7), 14 * k), (*m, 18 * k), (*g(m, e, 0.45), 14 * k), (*e, 0.8)], ROSE, 0.42, seg=14, surface="metal"); V.leaf("sheath" + s, "neck", [(*r, 6 * k), (*g(r, m, 0.45), 15.5 * k), (*g(r, m, 0.9), 16.5 * k), (*g(m, e, 0.16), 3 * k)], GREENLT, 0.62, seg=14, surface="metal")
 
 
-def add_trunk(k):
-    k.add("chest", ell((0, -0.17, BODY_Z + 0.01), (0.13, 0.14, 0.165)), GREEN, "body")
-    k.add("middle", ell((0, 0.0, BODY_Z), (0.125, 0.22, 0.165)), GREEN, "body")
-    k.add("rump", ell((0, 0.19, BODY_Z + 0.01), (0.125, 0.13, 0.155)), GREEN, "body")
-    # Grey beneath and a V up the chest
-    def grey(P):
-        belly = inside(P[:, 2] - (BODY_Z - 0.09), 0.003) * (P[:, 1] > -0.26)
-        v = inside(P[:, 2] - (BODY_Z + 0.04 - 1.4 * np.abs(P[:, 0])), 0.003) * inside(P[:, 1] + 0.22, 0.004)
-        return np.maximum(belly, v) * (P[:, 2] > 0.2) * (P[:, 2] < 0.6)
-    k.paint(grey, GREY, on=["chest", "middle", "rump"])
+def add_legs(b, V):
+    F = lambda n, bone, L, c=GREEN, sg=20: V.flesh(n, bone, L, c, seg=sg)
+    G = lambda n, bone, L: V.roll(n, bone, L, GREEN, seg=24, per=8, surface="metal"); G("shR", "legR", [(240, 256, 30, 20), (242, 278, 36, 26), (238, 306, 40, 24), (228, 332, 42, 19), (218, 354, 40, 15), (208, 360, 40, 7)]); G("shL", "legL", [(160, 246, -14, 19), (150, 264, -12, 21), (156, 290, -10, 17), (170, 312, -6, 13.5), (166, 332, -2, 10), (160, 339, 0, 5)])
+    F("haR", "hindR", [(338, 268, 22, 28), (340, 294, 26, 25), (346, 316, 26, 18), (352, 332, 26, 12)]); F("haL", "hindL", [(296, 276, -30, 26), (300, 298, -30, 21), (306, 314, -30, 14)])
+    b.paint(lambda P: 0.55 * smoothstep(300, 350, V.pic(P)[1]) * (V.pic(P)[1] < 366), GREENDK, on=["haR", "haL"])
+    # below the joint each leg is a sleeve, a rose cuff that rises behind, a shaft and a hoof
+    for t, bone, J, S, w, H in (("R", "legR", (231, 352, 42), (233, 382, 42), 1.0, [(236, 408, 42, 17), (232, 440, 42, 15.5), (226, 470, 44, 13), (217, 492, 48, 10.5), (204, 507, 54, 4)]), ("L", "legL", (184, 326, -4, ), (194, 352, -4), 0.86, [(202, 376, -4, 17), (205, 414, -4, 15), (204, 450, -2, 12.5), (199, 478, 2, 10), (188, 496, 6, 4)]), ("HR", "hindR", (354, 330, 26), (357, 346, 26), 0.9, [(357, 362, 26, 17), (352, 400, 26, 15), (344, 436, 28, 12.5), (334, 466, 32, 10), (320, 482, 38, 4)]), ("HL", "hindL", (308, 312, -30), (309, 326, -30), 0.8, [(309, 342, -30, 17), (307, 384, -30, 15), (302, 422, -28, 12.5), (294, 452, -24, 10), (281, 468, -18, 4)])):
+        drum(b, "pin" + t, bone, V.at(*J), V.at(*S), 12 * w * q, 11 * w * q, GREYLT if t[0] == "H" else GREENDK, seg=20); V.flesh("shaft" + t, bone, [(S[0], S[1] - 2, S[2], 15 * w)] + [(x, y, d, r * w) for x, y, d, r in H], GREEN, seg=18)
+        m = H[len(H) - 3]; b.paint(lambda P, m=m, H=H: (lambda x, y: smoothstep(-1.5, 1.5, y - (m[1] - 14 + 1.55 * np.abs(x - np.interp(y, [h[1] for h in H], [h[0] for h in H]) + 5))))(*V.pic(P)), BLACK, on=["shaft" + t])
+        c = V.at(H[0][0], H[0][1] - 4, H[0][2]); r = H[0][3] * w * 1.10 * q; hi = (18 if t[0] != "H" else 13) * q; T = np.linspace(0, 2 * math.pi, 30, endpoint=False); f, s = unit(*(-V.E * 0.72 + V.N * 0.70)), None; f = unit(*(f * (1, 1, 0))); s = np.cross(Z, f)
+        b.add("cuff" + t, outward(loop([c + (f * math.cos(a) + s * math.sin(a)) * r * (1 + 0.10 * (1 - math.cos(a)) / 2) - Z * hi * math.cos(a) for a in T], 4.6 * w * q, seg=10, per=2)), ROSE, bone, fuse=False, surface="metal")
+        for i, a in enumerate((0.5, -0.9, 2.2)):
+            p = c + (f * math.cos(a) + s * math.sin(a)) * r * 1.06 - Z * hi * math.cos(a) + (f * math.cos(a) + s * math.sin(a)) * 4.0 * w * q; b.add(f"spark{t}{i}", outward(ball(p, np.array((1.7, 1.7, 1.7)) * q, V.E, Z, sub=1)), WHITE, bone, fuse=False, surface="skin")
 
 
-def add_plates(k):
-    """Broad leaf-shaped shields standing proud over each shoulder and hip, pointing back and up, a darker vein."""
-    for s in (1, -1):
-        sd = "R" if s > 0 else "L"
-        for name, bone, at, ln, wd in (("pad", f"leg{sd}", (0.14, -0.26, 0.37), 0.33, 0.12),
-                                       ("hipplate", f"hind{sd}", (0.135, 0.09, 0.39), 0.28, 0.1)):
-            o = np.array((at[0] * s, at[1], at[2]))
-            ex = unit(0.4 * s, 1, 0.4)                     # along the leaf: back, up and out
-            ez = np.array((0.0, -0.3, 1.0))                # across it
-            k.add(f"{name}{sd}", slab(leaf_outline(ln, wd), o, ex, ez, 0.05), GREEN, bone, fuse=False,
-                  surface="metal")
-            nrm = np.cross(ex, ez - ex * (ez @ ex)); nrm /= np.linalg.norm(nrm)
-            nrm *= np.sign(nrm[0] * s)
-            k.add(f"{name}vein{sd}", slab(leaf_outline(ln * 0.8, wd * 0.18), o + nrm * 0.027 + ex * 0.03, ex, ez, 0.012),
-                  DARKG, bone, fuse=False, surface="metal")
+def add_head(b, V):
+    V.lump("face", "head", 184, 87, 13, (29, 21, 28), GREYLT, 8, sub=4, fuse=True); V.lump("nape", "head", 200, 82, -4, (31, 27, 30), GREEN, 0, sub=4, fuse=True); V.flesh("throat", "head", [(192, 122, 6, 16), (194, 104, 4, 18), (204, 84, -4, 24), (222, 70, -10, 18), (244, 58, -14, 10)], GREENDK); b.paint(lambda P: 0.6 * smoothstep(92, 108, V.pic(P)[1]), GREYDK, on=["face"])
+    V.lump("dome", "head", 189, 57, 0, (37, 31, 31), ROSE, -14, sub=5)
+    for i, (x, y, w) in enumerate(((206, 27, 3.0), (212, 33, 2.0), (175, 39, 2.2), (173, 70, 3.2), (159, 80, 2.4), (190, 48, 1.8), (222, 42, 2.0), (182, 56, 1.6))):
+        h = V.tree("dome").ray_cast(tuple(V.at(x, y + 2, 80)), tuple(-unit(*(V.N + 0.17 * Z)))); b.add(f"glint{i}", outward(ball(np.array(h[0]), np.array((w, w, w)) * 0.8 * q, V.E, Z, sub=1)), WHITE, "head", fuse=False, surface="skin") if h[0] is not None else None
+    S = lambda n, A, C, d, c=GREEN, th=4.4: V.fin(n, "head", A, C, c, d, th, n=60, m=11, back=GREENDK, surface="metal")
+    look = lambda X, Y: srgb(GREEN) + (srgb("#52B252") - srgb(GREEN)) * smoothstep(60, 24, Y)[:, None]; dr = lambda X, Y: np.interp(X, [150, 176, 206, 240, 290, 345, 386], [44, 47, 44, 32, 6, -18, -32]); S("bladeR", [(151, 97), (166, 82), (188, 64), (212, 48), (238, 36), (290, 31), (334, 27), (344, 18), (364, 14), (380, 17), (386, 22)], [(151, 99), (170, 90), (192, 78), (214, 70), (250, 61), (290, 54), (330, 46), (352, 41), (370, 34), (380, 28), (386, 23)], dr, look)
+    dl = lambda X, Y: np.interp(Y, [0, 16, 40, 70, 98], [-34, -30, -8, 24, 44]); S("bladeL", [(150, 99), (144, 76), (136, 50), (124, 28), (113, 11), (116, 4)], [(152, 97), (157, 74), (168, 48), (160, 27), (141, 15), (147, 7)], dl, look); V.leaf("tipL", "head", [(116, 9, -34, 4), (130, 6, -34, 7), (147, 7, -33, 3)], GREEN, 0.6)
 
 
-def add_legs(k):
-    for bone, y, back in (("leg{s}", FORE_Y, -1), ("hind{s}", HIND_Y, 1)):
-        x = LEG_X
-        k.add(bone[:3] + "top", ell((x - 0.01, y, 0.33), (0.07, 0.085, 0.12)), GREEN, bone, mirror=True)
-        # knees bent a little: the fore knee forward, the hind hock back
-        k.add(bone[:3] + "leg", tube([(x, y, 0.38), (x + 0.005, y - 0.022 * back, 0.24), (x + 0.008, y + 0.01 * back, 0.13),
-                                      (x + 0.008, y + 0.004 * back, 0.07)],
-                                     [0.064, 0.054, 0.05, 0.048]), GREEN, bone, mirror=True)
-        k.add(bone[:3] + "boot", ell((x + 0.008, y + 0.008 * back, 0.13), (0.056, 0.06, 0.075)), GREEN, bone,
-              mirror=True)
-    # the hoof: the leg's foot black, with a pointed tip below
-    k.paint(lambda P: inside(P[:, 2] - 0.075, 0.003), HOOF, on=["leg", "hin", "boot"])
-    for s in (1, -1):
-        sd = "R" if s > 0 else "L"
-        for bone, y, back in ((f"leg{sd}", FORE_Y, -1), (f"hind{sd}", HIND_Y, 1)):
-            x = (LEG_X + 0.007) * s
-            k.add(f"cuff{bone}", ring_band((x, y + 0.004 * back, 0.205), (0, 0.25 * back, 1), 0.064, 0.05, thick=0.018),
-                  PINK, bone, fuse=False, glow=PINK, surface="metal")
-            k.add(f"hoof{bone}", kite((x, y + 0.004 * back, 0.1), (0, -0.25, -1), 0.105, 0.058, flat=0.9,
-                                      up=(0, 1.0, 0)), HOOF, bone, fuse=False, surface="shell")
-
-
-def add_neck(k):
-    k.add("neckbase", ell((0, -0.24, 0.53), (0.095, 0.095, 0.095)), GREEN, "body")
-    k.add("neck", tube([(0, -0.25, 0.55), (0, -0.29, 0.63), (0, -0.32, 0.7)], [0.068, 0.065, 0.062]), GREEN, "neck")
-    for j, (c, rr) in enumerate((((0, -0.262, 0.585), 0.067), ((0, -0.3, 0.66), 0.064))):
-        k.add(f"neckring{j}", ring_band(c, (0, -0.42, 1), rr - 0.002, 0.024, thick=0.014), GREY, "neck", fuse=False,
-              surface="metal")
-
-
-def add_head(k):
-    k.add("head", ell(H, HR), GREEN, "head")
-    k.add("snout", ell(H + (0, -0.07, -0.035), (0.062, 0.062, 0.056)), VISOR, "head")
-    near = lambda P: np.linalg.norm((P - H) / (0.16, 0.19, 0.16), axis=1) < 1
-    # The dark face below a line across the eyes' tops, the pink band above it over the forehead
-    def face(P):
-        return inside(P[:, 2] - (H[2] + 0.015), 0.0025) * inside(P[:, 1] - (H[1] - 0.025), 0.004) * near(P)
-    def band(P):
-        return inside(P[:, 2] - (H[2] + 0.075), 0.003) * inside(P[:, 1] - H[1], 0.003) \
-            * (P[:, 2] > H[2] + 0.015) * near(P)
-    k.paint(band, PINK)
-    k.paint(face, VISOR)
-    for j, (dx, dz) in enumerate(((0.0, 0.045), (0.03, 0.035), (-0.03, 0.04), (0.045, 0.02), (-0.045, 0.025))):
-        d = unit(dx * 10, -0.8, dz * 12)
-        p, n = r.on_ell(H, HR, d)
-        k.decal(p, n, (0.008, 0.008), DOT, eps=0.0035, rings=4, segs=16)
-
-
-def add_horn(k):
-    """A thick green prong rising and curling forward, and the long flat sword swept back and up from the brow."""
-    prong = [H + (0, -0.01, 0.08), H + (0, -0.025, 0.17), H + (0, -0.05, 0.26), H + (0, -0.1, 0.29)]
-    k.add("prong", outward(tube(prong, [0.042, 0.036, 0.032, 0.028])), GREEN, "head", fuse=False, surface="metal")
-    k.add("curl", outward(ell(prong[-1] + (0, -0.02, -0.006), (0.026, 0.042, 0.028), rot=(30, 0, 0), sub=3)), GREEN,
-          "head", fuse=False, surface="metal")
-    # The sword: back and up, turned 30 degrees out to +X; its broad face square to the horizontal across it
-    root = H + (0, 0.01, 0.085)
-    d = unit(math.sin(math.radians(30)), math.cos(math.radians(30)), 0.22)
-    a = np.cross(d, (0, 0, 1.0)); a /= np.linalg.norm(a)      # the thickness's way (its face looks along it)
-    n = np.cross(a, d)                                          # across the blade, up
-    L = 0.7
-    pts = []
-    for t, w, th in ((0.0, 0.085, 0.034), (0.25, 0.075, 0.03), (0.6, 0.055, 0.024), (0.88, 0.032, 0.018),
-                     (1.0, 0.012, 0.014)):
-        c = root + d * L * t
-        for sa in (1, -1):
-            pts.append(c + n * w + a * sa * th / 2)
-            pts.append(c - n * w * 0.55 + a * sa * th / 2)
-    k.add("blade", hull(pts), GREEN, "head", fuse=False, surface="metal")
-    tip = root + d * L
-    k.add("hook", kite(tip - d * 0.03, (d[0] * 0.3, d[1] * 0.3, 1), 0.08, 0.03, flat=0.7, up=tuple(d)), GREEN,
-          "head", fuse=False, surface="metal")
-    # Pink beneath the sword's root
-    k.add("bladepink", hull([root + a * 0.02 - n * 0.01, root - a * 0.02 - n * 0.01,
-                             root + d * 0.2 + a * 0.018 - n * 0.02, root + d * 0.2 - a * 0.018 - n * 0.02,
-                             root + d * 0.08 - n * 0.06, root + d * 0.02 + n * 0.02]),
-          PINK, "head", fuse=False, surface="metal")
-
-
-def add_ears(k):
-    """The pink leaf on each side under the head, pointing out and up, a green root."""
-    for s in (1, -1):
-        sd = "R" if s > 0 else "L"
-        b = np.array((0.05 * s, -0.31, 0.7))
-        d = unit(0.85 * s, 0.1, 0.45)
-        k.add(f"ear{sd}", kite(b, d, 0.21, 0.052, flat=0.5, up=(0, 1.0, 0)), PINK, "head", fuse=False, surface="metal")
-        k.add(f"earroot{sd}", kite(b - d * 0.01, d, 0.07, 0.042, flat=0.7, up=(0, 1.0, 0)), GREEN, "head", fuse=False,
-              surface="metal")
-        for t in (0.45, 0.7):
-            k.add(f"eardot{sd}{t}", outward(ell(b + d * 0.21 * t + (0, -0.02, 0.0), (0.009, 0.009, 0.009), sub=2)),
-                  DOT, "head", fuse=False, surface="metal")
-
-
-def add_back(k):
-    """A fan of green blades rising up and back from the back, and the long blade of the tail."""
-    top = BODY_Z + 0.15
-    for j, (x, y, d, ln) in enumerate(((0.0, 0.08, (0, 0.55, 1), 0.3), (0.065, 0.1, (0.4, 0.65, 0.8), 0.25),
-                                       (-0.065, 0.1, (-0.4, 0.65, 0.8), 0.25), (0.0, 0.15, (0, 0.9, 0.55), 0.25))):
-        k.add(f"fan{j}", kite((x, y, top), d, ln, 0.05, flat=0.5, up=(1.0, 0, 0)), DARKG if j == 3 else GREEN,
-              "body", fuse=False, surface="metal")
-    k.add("tailblade", kite((0, 0.28, BODY_Z + 0.05), (0.35, 0.92, 0.2), 0.26, 0.05, flat=0.55, up=(0, 0, 1.0)), GREEN,
-          "tail", fuse=False, surface="metal")
-
-
-SHUT_LINE = "#F04A5A"
-
-
-def eye_top(u):
-    return 0.35 + 0.4 * u
-
-
-def eyes(k, state):
-    p, n = r.on_ell(H + (0, -0.01, 0.0), HR, EYE_DIR)
-    r.lay_eyes(k, state, p, n, EYE_R, r.eye_open(EYE, IRIS, PUPIL, iris_r=(0.6, 0.78)), VISOR, SHUT_LINE, eye_top)
+def ironleaves(src, out):
+    k = Kit(src, coat="metal"); b = lx.Beast(k); V = Easel(b, q, 240, 496, slope=-0.72); add_head(b, V); face = b.skin(0.0072, 3); add_body(b, V); chest = b.skin(0.0090, 3)
+    V.marks("breast", "body", chest, [(sharp([(184, 232), (191, 250), (201, 270), (211, 286), (208, 300), (196, 306), (182, 302), (168, 290), (157, 272), (153, 252), (156, 240), (160, 262), (167, 279), (175, 254)]), GREYLT)], d=110, lift=2.4, fine=8); V.marks("seam", "body", chest, [(line((195, 268), (187, 282), (189, 302), w=1.8), GREYDK), (line((166, 281), (172, 292), (182, 301), w=1.8), GREYDK)], d=110, lift=4.2, fine=5)
+    V.marks("strip", "head", face, [(sharp([(180, 88), (184, 80), (196, 73), (212, 70), (208, 80), (196, 86)]), INK)], d=100, lift=1.2, fine=5); add_legs(b, V); tree = b.skin(0.0090, 3)
+    V.marks("haunch", "under", tree, [(sharp([(320, 262), (336, 256), (349, 262), (350, 284), (340, 304), (326, 312), (316, 296), (314, 276)]), GREYLT)], d=110, lift=1.8, fine=8); V.marks("ribs", "under", tree, [(line((316, 270), (332, 266), (344, 258), w=1.6), GREYDK), (line((321, 304), (338, 298), (349, 282), w=1.6), GREYDK)], d=110, lift=3.4, fine=5)
+    b.build(voxel=0.0090, smooth=3, band=0.003, wband=0.028)
+    hy.gaze(b, face, eyes_at(V, face, ((193, 80, 0.45), (163, 90, -0.75))), (13.5 * q, 7.0 * q), [(-1.0, -0.8), (-0.3, 0.1), (0.4, 0.65), (1.0, 1.0), (0.95, 0.2), (0.5, -0.5), (-0.3, -0.95)], [(None, INK, None), (so.oval(0.30, 0.62, (0.05, 0.0)), ROSE, ROSE), (so.oval(0.10, 0.30, (0.05, 0.05)), INK, None)], INK, brow=(0.05, 0.6), rim=1.12, line=0.5, fine=0.0076, base=0.0040, shut=ROSE)
+    k.export(out)
 
 
 if __name__ == "__main__":
-    src, dst = args()
-    k = Kit(src, coat="metal")
-    add_trunk(k)
-    add_legs(k)
-    add_neck(k)
-    add_head(k)
-    add_plates(k)
-    add_horn(k)
-    add_ears(k)
-    add_back(k)
-    k.build(voxel=0.007, band=0.004)
-    k.eye_states(lambda s: eyes(k, s))
-    k.export(dst)
+    ironleaves(*args())
