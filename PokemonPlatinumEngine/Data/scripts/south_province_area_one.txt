@@ -18,3 +18,20 @@ script WardrobeFindWindmillTee
   setflag FLAG_WD_FOUND_WINDMILL_TEE
   wardrobe find "windmill_tee"
   end
+
+# Snacksworth's guests here, once their treats have been put out (plan 34 · PD11; terarium_central_plaza.txt)
+
+script PaldeaSnackVirizion
+  call PaldeaSnackThere
+  cry "Virizion"
+  if flag FLAG_DAILY_PALDEA_SNACK_VIRIZION goto Rests
+  wildbattle "Virizion" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_VIRIZION
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_VIRIZION
+  end

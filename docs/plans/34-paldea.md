@@ -871,7 +871,7 @@ One session in its own worktree beside others (nothing timed). The rulings' "The
 - **`raid boss … tera <type>`** (`docs/scripts.md`): a Tera Raid the story brings, whose catch never fails as a crystal's doesn't.
 - **Afterwards**: the lab's machine as a lift; the six of another time in the Underdepths; Kieran in the club room and the four at their courts for a battle a day; Blueberry
   Points (`Models/BlueberryPoints.cs`, `Core/GameEngine.Blueberry.cs`); the dues on the club room's screen and the four `*_partners` zones; Snacksworth, and his guests as people of
-  the mainland's places (`common.txt`, `PaldeaSnack…`); four Tera crystals (`crystals.json`'s `terarium_*`); the school shop's second clerk (`marts.json`'s `blueberry_curios`).
+  the mainland's places (`PaldeaSnack…` in each place's own script file: in `common.txt` Sinnoh's species check counted them for Sinnoh); four Tera crystals (`crystals.json`'s `terarium_*`); the school shop's second clerk (`marts.json`'s `blueberry_curios`).
 - **The Pokédex**: `laterDexes` of Paldea's file, its words and diploma, its species check with Pecharunt alone owed.
 - **Songs**: `paldea/terarium`, `underdepths`, `battle_champion`.
 - **No bake moved** but the Terarium's `index.json`, with its areas' songs: no solid was added anywhere.

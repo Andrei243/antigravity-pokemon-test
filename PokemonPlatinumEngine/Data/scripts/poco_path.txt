@@ -111,3 +111,34 @@ script WardrobeFindBeachcomberShorts
   setflag FLAG_WD_FOUND_BEACHCOMBER_SHORTS
   wardrobe find "beachcomber_shorts"
   end
+
+# Snacksworth's guests here, once their treats have been put out (plan 34 · PD11; terarium_central_plaza.txt)
+
+script PaldeaSnackSuicune
+  call PaldeaSnackThere
+  cry "Suicune"
+  if flag FLAG_DAILY_PALDEA_SNACK_SUICUNE goto Rests
+  wildbattle "Suicune" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_SUICUNE
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_SUICUNE
+  end
+script PaldeaSnackLugia
+  call PaldeaSnackThere
+  cry "Lugia"
+  if flag FLAG_DAILY_PALDEA_SNACK_LUGIA goto Rests
+  wildbattle "Lugia" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_LUGIA
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_LUGIA
+  end

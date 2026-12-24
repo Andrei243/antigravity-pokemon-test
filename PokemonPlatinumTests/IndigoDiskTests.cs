@@ -286,11 +286,11 @@ public class IndigoDiskTests
         foreach (var guest in guests)
         {
             string who = guest.Species!, key = guest.ShownBy!["FLAG_PALDEA_SNACK_".Length..];
-            Assert.StartsWith($"wildbattle {who} 70", Assert.Single(Fights(g.Play("common", guest.Script!, self: guest.Key, open: "Paldea"))));
-            Assert.Empty(Fights(g.Play("common", guest.Script!, self: guest.Key, open: "Paldea")));
+            Assert.StartsWith($"wildbattle {who} 70", Assert.Single(Fights(g.Play(guest.Place, guest.Script!, self: guest.Key, open: "Paldea"))));
+            Assert.Empty(Fights(g.Play(guest.Place, guest.Script!, self: guest.Key, open: "Paldea")));
             Assert.Contains(guest.Key, g.There("Paldea"));
             g.Story.Unset("FLAG_DAILY_PALDEA_SNACK_" + key);
-            g.Play("common", guest.Script!, wild: BattleOutcome.Caught, self: guest.Key, open: "Paldea");
+            g.Play(guest.Place, guest.Script!, wild: BattleOutcome.Caught, self: guest.Key, open: "Paldea");
             Assert.DoesNotContain(guest.Key, g.There("Paldea"));
         }
     }

@@ -3,3 +3,34 @@ script WardrobeFindPillarSandals
   setflag FLAG_WD_FOUND_PILLAR_SANDALS
   wardrobe find "pillar_sandals"
   end
+
+# Snacksworth's guests here, once their treats have been put out (plan 34 · PD11; terarium_central_plaza.txt)
+
+script PaldeaSnackNecrozma
+  call PaldeaSnackThere
+  cry "Necrozma"
+  if flag FLAG_DAILY_PALDEA_SNACK_NECROZMA goto Rests
+  wildbattle "Necrozma" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_NECROZMA
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_NECROZMA
+  end
+script PaldeaSnackSpectrier
+  call PaldeaSnackThere
+  cry "Spectrier"
+  if flag FLAG_DAILY_PALDEA_SNACK_SPECTRIER goto Rests
+  wildbattle "Spectrier" 70
+  if result == 3 goto Caught
+  setflag FLAG_DAILY_PALDEA_SNACK_SPECTRIER
+label Rests
+  call PaldeaSnackAway
+  end
+label Caught
+  hide self
+  clearflag FLAG_PALDEA_SNACK_SPECTRIER
+  end
