@@ -1,230 +1,101 @@
-# Rayquaza sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Rayquaza (No. 384) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/rayquaza.py -- <the export's Rayquaza.glb> <out.glb>
-#
-# From the references: a long green serpent dragon coiled in the air, its thick body rising from a looped tail in an S
-# to the head; yellow oval rings along its sides and black lines between its segments; flat fins out of its sides,
-# green with red rims, and a red-rimmed fin of three points at the tail's end; small arms under the neck with white
-# claws; a long head with a pointed snout, the jaws open (pink within, small white fangs), yellow lines along the
-# snout, a small yellow eye with a black pupil, a long pointed horn swept back off each side of the crown and a
-# shorter one off each cheek.
-#
-# The body follows the skeleton's chain (tail, body, seg1 to seg10, head), a tube a span on its bone; the coil keeps
-# the model compact, not long and thin.
+# From its two pictures: an emerald serpent of the sky lying in one great coil with its head reared over it. The body is a
+# chain of lengths parted by black seams, marked with yellow rings and lines; plates edged in red stand from it; the head is
+# a long wedge with its jaws open, two great blade horns and two shorter ones along the jaw; two small arms with white claws
+# hang below the neck, and the tail ends in a fan edged in red. Laid out in the picture's pixels on lugia.py's Board.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, ring_band, srgb, inside, smoothstep, unit, eye_look, polygon, args
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, slab, smoothstep, inside, unit, spline, frames, outward, srgb, args, sibling
 
-GREEN, YELLOW, RED, INKC = "#2E9A50", "#F2D838", "#E04858", "#14201A"
-PINK, WHITE, DARK = "#E88E98", "#F4F4F0", "#1F6E3A"
-
-TIP = np.array([0.2, 0.7, 0.06])
-P = np.array([TIP, (0.12, 0.54, 0.075), (0.08, 0.42, 0.103), (0.142, 0.32, 0.176), (0.149, 0.281, 0.277),
-              (0.08, 0.3, 0.383), (-0.05, 0.214, 0.439), (-0.119, 0.105, 0.42), (-0.1, 0.0, 0.343),
-              (-0.003, -0.056, 0.287), (0.059, -0.108, 0.315), (0.06, -0.16, 0.423), (0.019, -0.191, 0.527),
-              (0.0, -0.215, 0.575)])
-R = np.array([0.02, 0.04, 0.052, 0.062, 0.068, 0.07, 0.07, 0.07, 0.068, 0.066, 0.062, 0.058, 0.052, 0.05])
-BONES = ["tail", "tail", "body", "seg1", "seg2", "seg3", "seg4", "seg5", "seg6", "seg7", "seg8", "seg9", "seg10"]
-
-
-def spline(pts, per=12):
-    pts = np.array(pts, float)
-    ext = np.vstack([2 * pts[0] - pts[1], pts, 2 * pts[-1] - pts[-2]])
-    C, S = [], []
-    for i in range(len(pts) - 1):
-        p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
-        for j in range(per):
-            t = j / per
-            C.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
-                            + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
-            S.append(i + t)
-    C.append(pts[-1]); S.append(len(pts) - 1)
-    return np.array(C), np.array(S)
+U = sibling("lugia"); D = U.D; C = U.C; g = D.g; S_ = sibling("skarmory")
+GREEN, GREENLT, GREENDK, YELLOW, BLACK, RED, REDDK = "#2E9E5B", "#4FC07C", "#1B6E3E", "#F0D23C", "#16201B", "#E2475A", "#B02C3E"
+MOUTH, TONGUE, WHITE, INK = "#C24A5E", "#EE8FA0", "#EEF1EE", "#131715"
+B = U.Board(152, 446, 0.002, 0.0); Q = B.q; at = B.at
+S_.B, S_.Q = B, Q                                                                     # skarmory.py's blades on this board
+# the body from the tail's root round the coil to the head: pixels, depth, radius in pixels
+PATH = [(392, 342, -0.2, 11), (338, 300, -0.205, 15), (272, 266, -0.19, 19), (196, 254, -0.165, 22), (112, 262, -0.115, 25), (52, 288, -0.045, 28), (24, 330, 0.035, 30), (48, 374, 0.115, 32), (112, 392, 0.155, 33), (176, 374, 0.15, 33), (218, 330, 0.115, 33), (238, 278, 0.08, 34), (240, 226, 0.045, 34), (214, 182, 0.03, 32), (164, 158, 0.045, 30), (120, 160, 0.06, 29)]
 
 
-CRV, SEG = spline(P, per=14)
-RAD = np.interp(SEG, np.arange(len(P)), R)
-FC, FS = spline(P, per=60)
-TAN = np.gradient(FC, axis=0); TAN /= np.linalg.norm(TAN, axis=1, keepdims=True)
+def serpent(b, n=390, seg=56):
+    """The body as one tube: its skin, its seams and its marks are colours of its own points."""
+    P = [at(x, y, d) for x, y, d, r in PATH]; L = np.array(spline([tuple(p) for p in P], per=60)); s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]); T = s[-1]; k = np.linspace(0, T, n); L = np.stack([np.interp(k, s, L[:, i]) for i in range(3)], 1)
+    kn = [s[min(i * 60, len(s) - 1)] for i in range(len(PATH))]; R = np.interp(k, kn, [p[3] for p in PATH]) * Q * 1.04; t = k / T; cuts = np.array([0.085, 0.175, 0.27, 0.36, 0.455, 0.55, 0.645, 0.735, 0.82, 0.9])
+    TT, X, Y = frames(L); up = np.array([0, 0, 1.0]); V, K = [], []; G_, H_, LT, DK, Y_, BK = [srgb(c) for c in (GREEN, GREENLT, GREENLT, GREENDK, YELLOW, BLACK)]
+    for i in range(n):
+        w = T_ = TT[i]; o = up - w * (up @ w); o /= np.linalg.norm(o) + 1e-9; q = np.cross(w, o); a = np.linspace(0, 2 * math.pi, seg, endpoint=False); j = np.abs(cuts - t[i]).min(); r = R[i] * (1 - 0.09 * np.exp(-(j / 0.0032) ** 2) + 0.022 * np.exp(-((j - 0.011) / 0.005) ** 2)); V.append(L[i] + r * (np.outer(np.cos(a), o) + np.outer(np.sin(a), q)))
+        c = np.tile(G_, (seg, 1)); m = np.clip(np.cos(a), 0, 1)[:, None] * 0.35; c = c * (1 - m) + H_ * m; m = np.clip(-np.cos(a), 0, 1)[:, None] * 0.55; c = c * (1 - m) + DK * m
+        # between two seams: a yellow ring on each flank, a pair of lines on the lengths of the neck
+        e = np.searchsorted(cuts, t[i]); lo, hi = (cuts[e - 1] if e else 0.0), (cuts[e] if e < len(cuts) else 1.0); f = (t[i] - lo) / (hi - lo)
+        for side in (1, -1):
+            v = (np.angle(np.exp(1j * (a - side * 1.12)))) * R[i]
+            if e % 2 == 0 and 0 < e < len(cuts) - 1:
+                h = np.hypot((f - 0.5) * (hi - lo) * T / (0.3 * (hi - lo) * T), v / (0.62 * R[i])); y = np.exp(-((h - 1) / 0.17) ** 4)
+            else:
+                y = np.exp(-((np.abs(v) - 0.2 * R[i] * (1 + 0.7 * math.sin(f * math.pi))) / (0.085 * R[i])) ** 4) * float(smoothstep(0.06, 0.12, np.array(f)) * smoothstep(0.94, 0.88, np.array(f)))
+            y = np.asarray(y)[:, None]; c = c * (1 - y) + Y_ * y
+        m = math.exp(-(j / 0.0042) ** 4); c = c * (1 - m) + BK * m; K.append(c)
+    V.append(L[:1] - TT[0] * R[0] * 0.5); V.append(L[-1:] + TT[-1] * R[-1] * 0.4); K += [K[0][:1], K[-1][:1]]; F = [[i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j] for i in range(n - 1) for j in range(seg)] + [[n * seg, (j + 1) % seg, j] for j in range(seg)] + [[n * seg + 1, (n - 1) * seg + j, (n - 1) * seg + (j + 1) % seg] for j in range(seg)]
+    return outward((np.concatenate(V), F)), np.clip(np.concatenate(K), 0, 1), L, R
 
 
-def at(s):
-    i = int(np.argmin(np.abs(FS - s)))
-    t = TAN[i]
-    side = np.cross(t, (0, 0, 1.0))
-    if np.linalg.norm(side) < 0.2:
-        side = np.cross(t, (0, -1.0, 0))
-    side /= np.linalg.norm(side)
-    up = np.cross(side, t)
-    return FC[i], t, side, up, float(np.interp(s, np.arange(len(P)), R))
-
-
-CUM = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(FC, axis=0), axis=1))])
-SIDE = np.cross(TAN, (0, 0, 1.0))
-SIDE /= np.maximum(np.linalg.norm(SIDE, axis=1, keepdims=True), 1e-6)
-UPV = np.cross(SIDE, TAN)
-RINGS = (1.6, 3.3, 4.8, 6.3, 7.8, 9.3)
-
-
-def rings(Q):
-    j = np.concatenate([((Q[a:a + 3000, None, :] - FC[None]) ** 2).sum(2).argmin(1) for a in range(0, len(Q), 3000)])
-    rad = Q - FC[j]
-    r = np.linalg.norm(rad, axis=1) + 1e-9
-    m = np.zeros(len(Q))
-    for s in RINGS:
-        i0 = int(np.argmin(np.abs(FS - s)))
-        rr = float(np.interp(s, np.arange(len(P)), R))
-        along = CUM[j] - CUM[i0]
-        for sd in (1, -1):
-            ang = np.arctan2((rad * UPV[j]).sum(1), (rad * SIDE[j]).sum(1) * sd)
-            q = np.sqrt((along / (0.75 * rr)) ** 2 + (ang * r / (0.62 * rr)) ** 2)
-            m = np.maximum(m, inside(np.abs(q - 0.8) - 0.17, 0.04))
-    return m * (FS[j] < 10.5)
-
-
-def body(k):
-    for i, bone in enumerate(BONES):
-        sel = (SEG >= i - 0.15) & (SEG <= i + 1.15)
-        k.add(f"seg{i:02d}", tube(CRV[sel][::2], RAD[sel][::2], seg=24, per=5), GREEN, bone)
-    # Black lines round the body between its segments
-    for j, s in enumerate((2.5, 4.0, 5.5, 7.0, 8.5, 10.0)):
-        c, t, side, up, r = at(s)
-        k.add(f"band{j}", ring_band(c, t, r - 0.001, 0.008, thick=0.006), INKC, BONES[int(s)], fuse=False)
-    # Yellow oval rings on both sides along the body, painted in the body's own frame (patches cast on a coil slip
-    # past its sides and streak onto the next stretch)
-    k.paint(rings, YELLOW, on=["seg"])
-
-
-FIN = [(0.0, -0.05), (0.07, -0.06), (0.13, -0.035), (0.13, 0.035), (0.07, 0.06), (0.0, 0.05)]
-
-
-def fins(k):
-    # Flat fins out of the body's sides, green with a red rim, banked so that their faces show
-    for j, (s, size) in enumerate(((3.0, 0.9), (6.0, 1.05), (9.0, 0.85))):
-        c, t, side, up, r = at(s)
-        for sd in (1, -1):
-            out = side * sd
-            ex = unit(*(out * 0.9 + up * 0.35))
-            ez = t
-            o = c + out * r * 0.6
-            k.add(f"fin{j}{'R' if sd > 0 else 'L'}", slab(np.array(FIN) * size, o, ex, ez, 0.024), RED,
-                  BONES[int(s)], fuse=False, surface="scales")
-            inner = np.array(FIN) * size * np.array([0.82, 0.72]) + np.array([0.004, 0.0])
-            k.add(f"finin{j}{'R' if sd > 0 else 'L'}", slab(inner, o, ex, ez, 0.032), GREEN, BONES[int(s)],
-                  fuse=False, surface="scales")
-    # The tail's fin of three points, red-rimmed, flat and turned to face up and back
-    c, t, side, up, r = at(0.05)
-    d = -t
-    TF = [(0.0, -0.03), (0.06, -0.09), (0.05, -0.03), (0.13, 0.0), (0.05, 0.03), (0.06, 0.09), (0.0, 0.03)]
-    ez = unit(*(side * 0.8 + up * 0.6))
-    k.add("tailfin", slab(TF, TIP - d * 0.02, d, ez, 0.024), RED, "tail", fuse=False, surface="scales")
-    inner = [(0.012, -0.018), (0.05, -0.06), (0.045, -0.02), (0.1, 0.0), (0.045, 0.02), (0.05, 0.06), (0.012, 0.018)]
-    k.add("tailfinin", slab(inner, TIP - d * 0.02, d, ez, 0.032), GREEN, "tail", fuse=False, surface="scales")
-
-
-AC = np.array([0.06, -0.16, 0.42])          # the arms' joint
-
-
-def arms(k):
-    for s, sd in ((1, "R"), (-1, "L")):
-        sh = AC + np.array([0.05 * s, -0.01, 0.0])
-        el = AC + np.array([0.1 * s, -0.04, -0.03])
-        hd = AC + np.array([0.11 * s, -0.09, -0.01])
-        k.add(f"arm{sd}", tube([sh, el, hd], [0.024, 0.02, 0.02]), GREEN, f"arm{sd}")
-        k.add(f"hand{sd}", ell(hd + np.array([0, -0.01, 0]), (0.024, 0.024, 0.02)), GREEN, f"arm{sd}")
-        for j, dx in enumerate((-0.014, 0.0, 0.014)):
-            b = hd + np.array([dx * s, -0.028, -0.008 + abs(dx) * 0.3])
-            dd = unit(dx * 2 * s, -1, -0.6)
-            sideways = np.array([1.0, 0, 0])
-            w, th, ln = 0.012, 0.011, 0.035
-            k.add(f"claw{sd}{j}", hull([b + sideways * w, b - sideways * w, b + (0, 0, th), b - (0, 0, th),
-                                        b + dd * ln]), WHITE, f"arm{sd}", fuse=False, surface="shell")
-
-
-HJ = np.array([0.0, -0.215, 0.575])          # the head's joint
-H, HR = np.array([0.0, -0.255, 0.6]), np.array([0.062, 0.085, 0.055])
-HS = 1.25                                     # the head grown about its joint
-HG, HRG = HJ + (H - HJ) * HS, HR * HS
-
-
-def head(k):
-    k.add("skull", ell(H, HR), GREEN, "head")
-    k.add("snout", ell((0, -0.345, 0.6), (0.046, 0.1, 0.032), rot=(-4, 0, 0)), GREEN, "head")
-    k.add("brow", ell((0.034, -0.3, 0.628), (0.026, 0.05, 0.016), rot=(-12, 0, -15)), GREEN, "head", mirror=True)
-    # The jaws open: the lower jaw dropped, pink within
-    k.add("jaw", ell((0, -0.32, 0.535), (0.04, 0.09, 0.02), rot=(24, 0, 0)), GREEN, "head")
-    k.add("maw", ell((0, -0.31, 0.56), (0.036, 0.075, 0.026), rot=(12, 0, 0)), PINK, "head")
-    # Yellow lines along the snout's sides, and the mouth's rim in red under them
-    def lines(Q):
-        Q = HJ + (Q - HJ) / HS                 # the head is grown after it is laid out
-        y, z, x = Q[:, 1], Q[:, 2], np.abs(Q[:, 0])
-        top = inside(np.abs(z - (0.603 + 0.12 * (y + 0.3))) - 0.0045, 0.0015) * (y < -0.27) * (y > -0.42) * (x > 0.02)
-        return top * (z > 0.575)
-    k.paint(lines, YELLOW, on=["snout", "skull"])
-    # Small white fangs from the upper jaw's sides
-    for s in (1, -1):
-        a = np.array((0.028 * s, -0.4, 0.58))
-        k.add(f"fang{s}", hull([a + (0.008, 0, 0), a - (0.008, 0, 0), a + (0, 0.01, 0), a - (0, 0.006, 0),
-                                a + (0.002 * s, -0.004, -0.03)]), WHITE, "head", fuse=False, surface="shell")
-    # The horns: a long pointed one swept back off each side of the crown, a shorter one off each cheek
-    for s, sd in ((1, "R"), (-1, "L")):
-        for name, b, d, ln, w, th, col in (("horn", (0.03, -0.24, 0.64), (0.35, 0.82, 0.45), 0.25, 0.045, 0.03, GREEN),
-                                           ("cheek", (0.05, -0.23, 0.585), (0.75, 0.62, 0.05), 0.15, 0.036, 0.026,
-                                            GREEN)):
-            b = np.array(b) * np.array([s, 1, 1.0]); d = unit(*(np.array(d) * np.array([s, 1, 1.0])))
-            side = np.cross(d, (0, 0, 1.0)); side /= np.linalg.norm(side)
-            upv = np.cross(side, d)
-            P_ = [b - d * 0.03 + upv * w / 2, b - d * 0.03 - upv * w / 2, b + side * th / 2, b - side * th / 2,
-                  b + d * ln * 0.45 + upv * w * 0.35, b + d * ln * 0.45 - upv * w * 0.25,
-                  b + d * ln * 0.45 + side * th * 0.35, b + d * ln * 0.45 - side * th * 0.35, b + d * ln]
-            k.add(f"{name}{sd}", hull(P_), col, "head", fuse=False, surface="scales")
-
-
-CG, CK, CY = srgb(GREEN), srgb(INKC), srgb(YELLOW)
-DE = unit(0.6, -0.72, 0.32)
-BA, BB = 0.34, 0.45
-
-
-def cut(th):
-    s = math.sin(th) - BB * math.cos(th)
-    return min(1.0, BA / s) if s > 1e-6 else 1.0
-
-
-def eye_open(u, v):
-    c = np.tile(CY, (len(u), 1))
-    c[((u + 0.05) / 0.3) ** 2 + (v / 0.4) ** 2 < 1] = CK
-    r = np.sqrt(u * u + v * v)
-    c[r > 0.86] = CK
-    return c
-
-
-def on_ell(c, r, d):
-    d = unit(*d)
-    t = 1.0 / math.sqrt(((d / np.array(r)) ** 2).sum())
-    return np.array(c, float) + d * t
-
-
-def eyes(k, state):
-    E = on_ell(HG, HRG, DE) + np.array([0, -0.005, 0])
-    look = eye_look(state, eye_open, CG, CK, line=0.2)
-    m = np.array([-1, 1, 1.0])
-    k.decal(E, DE, (0.024 * HS, 0.02 * HS), look, eps=0.004, rings=20, segs=56, outline=cut)
-    k.decal(E * m, DE * m, (0.024 * HS, 0.02 * HS), lambda u, v: look(-u, v), eps=0.004, rings=20, segs=56,
-            outline=lambda th: cut(math.pi - th))
+def edged(b, name, O, d, bone, thick=0.014, rim=5.5):
+    """A plate on the picture's plane from its outline in pixels, edged in red."""
+    c = np.mean(O, 0); P = lambda o: [((x - c[0]) * Q, (c[1] - y) * Q) for x, y in o]; E = np.array(O, float) - c; I = [tuple(c + e * max(0.1, 1 - rim / np.linalg.norm(e))) for e in E]
+    b.add(name + "rim", slab(P(O), at(c[0], c[1], d), B.E, (0, 0, 1), thick), RED, bone, fuse=False, surface="scales"); b.add(name, slab(P(I), at(c[0], c[1], d), B.E, (0, 0, 1), thick * 1.7), GREEN, bone, fuse=False, surface="scales")
 
 
 def rayquaza(src, out):
-    k = Kit(src, coat="scales")
-    body(k)
-    fins(k)
-    arms(k)
-    n0 = len(k.parts)
-    head(k)
-    for p in k.parts[n0:]:
-        p["V"] = HJ + (p["V"] - HJ) * HS
-    k.build(voxel=0.0055, smooth=4, band=0.004)
-    k.eye_states(lambda state: eyes(k, state))
-    k.export(out)
+    k = Kit(src, coat="scales"); b = g.Bird(k); (V, F), K, L, R = serpent(b)
+    b.add("serpent", (V, F), None, "body", tint=K, fuse=False, surface="scales")
+    edged(b, "plate0", [(58, 352), (66, 326), (122, 326), (132, 368), (62, 372)], 0.12, "body"); edged(b, "plate1", [(38, 398), (112, 404), (122, 420), (106, 446), (44, 432)], 0.145, "body")
+    edged(b, "plate2", [(60, 224), (110, 220), (124, 250), (118, 274), (46, 268)], -0.135, "body"); edged(b, "plate3", [(228, 176), (246, 198), (296, 206), (294, 276), (262, 292), (244, 240)], 0.0, "body")
+    edged(b, "fan0", [(388, 330), (470, 380), (424, 384), (398, 352)], -0.2, "tail", rim=5); edged(b, "fan1", [(384, 340), (400, 350), (436, 404), (404, 410)], -0.19, "tail", rim=5)
+    # the arms: a small shoulder, a bent arm and a hand of three claws
+    for t, P in (("R", [(246, 244, 0.13), (272, 276, 0.15), (258, 304, 0.18), (226, 310, 0.2)]), ("L", [(206, 240, 0.12), (186, 268, 0.15), (166, 282, 0.18), (142, 284, 0.2)])):
+        P = [at(*p) for p in P]; b.add("arm" + t, outward(tube(P, [0.03, 0.0235, 0.02, 0.0225], seg=18, per=8)), GREEN, "arm" + t, fuse=False, surface="scales"); b.add("shoulder" + t, ell(P[0], (0.034, 0.034, 0.034), sub=3), GREENLT, "arm" + t, fuse=False, surface="scales"); e = P[-1]; d = unit(*(e - P[-2]))
+        for i, (u, z) in enumerate(((0.75, -0.55), (0.0, -0.45), (-0.8, -0.2))):
+            q = unit(*(d * 0.8 + B.N * u * 0.7 + np.array([0, 0, z]))); b.add(f"claw{t}{i}", outward(tube([e, e + q * 0.03, e + q * 0.056, e + q * 0.078], [0.017, 0.016, 0.012, 0.0015], seg=12, per=5)), WHITE, "arm" + t, fuse=False, surface="shell")
+    add_head(b)
+    CHAIN = ["body", "seg2", "seg4", "seg6", "seg8", "seg10", "head"]
+    def along(V):
+        """The coil lies still on the body; from its last quarter the neck goes over to the head bone by bone, the tail to its own."""
+        def place(v):                                                                  # the share of the way along the line, between its points too
+            i = np.clip(((v[:, None] - L[None]) ** 2).sum(2).argmin(1), 1, len(L) - 2); e = L[i + 1] - L[i - 1]; return (i + np.clip(((v - L[i]) * e).sum(1) / (e * e).sum(1) * 2, -1, 1)) / (len(L) - 1)
+        t = np.concatenate([place(v) for v in np.array_split(V, 40)]); f = np.clip((t - 0.7) / 0.27, 0, 1) * (len(CHAIN) - 1); w = {n: np.clip(1 - np.abs(f - i), 0, 1) for i, n in enumerate(CHAIN)}; q = 0.8 * smoothstep(0.2, 0.05, t); w["body"] = w["body"] * (1 - q); w["tail"] = q; return w
+    root = lambda t: lambda V: {**{n: w * 0.8 for n, w in along(V).items()}, "arm" + t: 0.2}
+    sibling("froslass").rig(b, {"serpent": along, "plate3": along, "armR": root("R"), "armL": root("L"), "shoulderR": root("R"), "shoulderL": root("L"), "clawR": root("R"), "clawL": root("L")}, voxel=0.0062, smooth=4, band=0.004, wband=0.03)
+    V, F, _ = k.surfaces[k.name]; tree = BVHTree.FromPolygons(V.tolist(), F); EYE = [(-1.0, -0.65), (-0.35, 0.0), (0.4, 0.5), (1.0, 0.75), (0.85, -0.1), (0.4, -0.7), (-0.4, -0.9)]; E = []
+    def look(u, v):
+        c = np.tile(srgb(YELLOW), (len(u), 1)); c[np.hypot((u - 0.05) / 0.26, (v + 0.12) / 0.4) < 1] = srgb(INK); return c
+    for s in (1, -1):
+        m = unit(*(B.N * s - B.E * 0.3 + np.array([0, 0, 0.35]))); E.append((np.array(tree.ray_cast(Vector(hd(62, 176) + m * 0.4), Vector(-m))[0]), m))
+    D.eyes5(b, k.name, E, (0.03, 0.02), EYE, look, GREEN, INK, rim=INK, rimwide=1.42, cut=(0.12, 0.5), shut=1.0, lw=0.24); k.export(out)
+
+
+def hd(X, Y, d=0.0):
+    """A place on the head, drawn 1.15 times its size about the neck's end."""
+    return at(118 + (X - 118) * 1.15, 160 + (Y - 160) * 1.15, 0.06 + d)
+
+
+def add_head(b):
+    A = lambda n, s, c=GREEN, **kw: b.add(n, s, c, "head", **kw)
+    A("skull", tube([hd(124, 160), hd(96, 156), hd(64, 172), hd(34, 188), hd(12, 199)], [0.062, 0.066, 0.05, 0.032, 0.007], seg=30, per=8)); A("jaw", tube([hd(112, 172), hd(96, 192), hd(78, 214), hd(66, 226)], [0.046, 0.034, 0.024, 0.006], seg=22, per=8))
+    b.paint(lambda P: 0.45 * smoothstep(hd(60, 180)[2], hd(60, 215)[2], P[:, 2]), GREENDK, on=["skull", "jaw"]); b.paint(lambda P: 0.6 * np.exp(-((B.back(P)[0] - np.array([80, 140])) ** 2).sum(1) / 700), GREENLT, on=["skull"])
+    o = hd(74, 194); W = [(-0.1, 0.0), (-0.03, 0.034), (0.052, 0.046), (0.062, 0.004), (0.018, -0.046), (-0.006, -0.078), (-0.03, -0.044)]; b.add("maw", slab(W, o, B.E, (0, 0, 1), 0.052), MOUTH, "head", fuse=False)
+    b.add("tongue", outward(B.flat(tube([hd(98, 190), hd(84, 202), hd(72, 214)], [0.0145, 0.0155, 0.004], seg=14, per=6), 0.06, 2.0)), TONGUE, "head", fuse=False)
+    for s in (1, -1):
+        for i, (x, y, L) in enumerate(((18, 204, 0.034), (40, 196, 0.022), (74, 222, -0.024))):
+            p = hd(x, y, 0.02 * s); b.add(f"fang{i}{s}", outward(tube([p + (0, 0, L * 0.35), p - (0, 0, L * 0.2), p - (0, 0, L)], [0.0085, 0.007, 0.001], seg=10)), WHITE, "head", fuse=False, surface="shell")
+    # two great blades of horns, a pair of shorter ones along the jaw, the yellow line of the brow
+    st = [(0, GREEN), (0.5, GREENLT), (1, GREEN)]
+    for n, P, w, d in (("hornL", [(82, 146), (70, 104), (48, 58), (28, 20)], 17, -0.045), ("hornR", [(110, 142), (160, 112), (206, 82), (262, 50)], 17, 0.055), ("spurR", [(116, 170), (134, 196), (158, 246)], 11, 0.085), ("spurL", [(100, 172), (112, 190), (122, 214)], 8, -0.03)):
+        S_.blade(b, n, [(118 + (x - 118) * 1.0, y, 0.06 + d) for x, y in P], w, st, "head", thick=0.017, peak=0.55, surface="scales")
+    for s in (1, -1):
+        b.add(f"line{s}", outward(tube([hd(112, 128, 0.02 * s), hd(84, 128, 0.024 * s), hd(56, 152, 0.022 * s)], [0.003, 0.0055, 0.0025], seg=8, per=8)), YELLOW, "head", fuse=False, surface="scales")
 
 
 if __name__ == "__main__":

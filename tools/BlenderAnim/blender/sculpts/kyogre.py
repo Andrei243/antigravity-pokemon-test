@@ -1,211 +1,58 @@
-# Kyogre sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Kyogre (No. 382) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/kyogre.py -- <the export's Kyogre.glb> <out.glb>
-#
-# From the references: a great deep-blue whale floating level, a bulbous rounded head with a white lower jaw under a
-# red lip line, small yellow eyes ringed in red low on the head's sides, two white ovals on each side of the crown
-# (a large one in front, a smaller one behind), a small swept dorsal fin edged in red, three white gill bars on each
-# side under it framed by a red line, red lines along the back; two huge flat pectoral fins, rounded rectangles each
-# with four white fingers at its outer end and a red pattern on it (a ring with a three-spoked mark in it and lines
-# running back to the root); a tapering tail ending in four long trailing fins.
-#
-# The fins droop outward some 30 degrees so that each of the game's two cameras sees one fin's face; the dorsal fin
-# leans to +X; the trailing fins are banked so their faces show from behind.
-import os, sys, math
+# From its two pictures: a great blue whale of the deep. A blunt head with a white jaw under a red line that runs through
+# small yellow eyes, a white oval on the brow, two broad square-ended fins with red rings and lines and four white nails
+# each, a pair of red-edged fins on the back, white bars on the flank and a tail of four long torn ribbons.
+# Laid out in the picture's pixels, drawn together along their breadth (latias.py's Short).
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, ring_band, srgb, inside, smoothstep, unit, eye_look, polygon, args
+from mathutils import Vector
+from sculptkit import Kit, ell, tube, smoothstep, unit, outward, srgb, args, sibling
 
-BLUE, WHITE, RED, INKC = "#2457B4", "#EEF2F6", "#E3263A", "#14161E"
-YELLOW = "#F6D02A"
-
-H, HR = np.array([0.0, -0.27, 0.205]), np.array([0.15, 0.17, 0.135])     # the head's mass
-
-
-def on_ell(c, r, d):
-    d = unit(*d)
-    t = 1.0 / math.sqrt(((d / np.array(r)) ** 2).sum())
-    return np.array(c, float) + d * t
+L_ = sibling("latias"); U, C, D, g, pad, painted = L_.U, L_.C, L_.D, L_.g, L_.pad, L_.painted; fr = L_.fr
+BLUE, BLUELT, BLUEDK, WHITE, SHADE, RED, INK = "#2A5CB8", "#4A80D6", "#1D4188", "#ECEFF4", "#BEC6D6", "#E0394A", "#14161E"
 
 
-def seg_dist(P2, a, b):
-    """Distance of 2D points from the segment a..b."""
-    a, b = np.array(a, float), np.array(b, float)
-    ab = b - a
-    t = np.clip(((P2 - a) @ ab) / (ab @ ab), 0, 1)
-    return np.linalg.norm(P2 - (a + t[:, None] * ab), axis=1)
-
-
-def poly_dist(P2, pts):
-    return np.min([seg_dist(P2, pts[i], pts[i + 1]) for i in range(len(pts) - 1)], axis=0)
-
-
-def mouth_z(y):
-    """The mouth's line on the head's side: low at the nose, rising a little toward its corner under the eye."""
-    return 0.148 + 0.03 * np.clip((y + 0.43) / 0.2, 0, 1) ** 1.3
-
-
-def body(k):
-    # The head: a broad rounded dome, wider than tall
-    k.add("head", ell(H, HR), BLUE, "head")
-    k.add("snout", ell((0, -0.355, 0.19), (0.12, 0.1, 0.105)), BLUE, "head")
-    # The jaw: white, under the head's front, a little flattened
-    k.add("jaw", ell((0, -0.32, 0.145), (0.118, 0.115, 0.06)), WHITE, "head")
-    # The trunk: a thick body tapering to the tail
-    V, F = tube([(0, -0.2, 0.215), (0, -0.06, 0.218), (0, 0.08, 0.212), (0, 0.2, 0.2)],
-                [0.155, 0.152, 0.13, 0.095], seg=40)
-    V = V.copy(); V[:, 0] *= 1.08
-    k.add("trunk", (V, F), BLUE, "body")
-    k.add("tailroot", tube([(0, 0.16, 0.203), (0, 0.29, 0.192), (0, 0.38, 0.188), (0, 0.43, 0.188)],
-                           [0.1, 0.07, 0.045, 0.034]), BLUE, "tail")
-
-    # The white jaw's edge is crisp: below the mouth line white, above it blue, with a red lip between
-    def lip(P):
-        d = P[:, 2] - mouth_z(P[:, 1])
-        return inside(np.abs(d) - 0.007, 0.002) * (P[:, 1] < -0.2) * (P[:, 2] < 0.2)
-
-    def under(P):
-        return inside(P[:, 2] - mouth_z(P[:, 1]), 0.002) * (P[:, 1] < -0.205)
-
-    def over(P):
-        return inside(mouth_z(P[:, 1]) - P[:, 2], 0.002) * (P[:, 1] < -0.18) * (P[:, 1] > -0.5)
-    k.paint(over, BLUE)
-    k.paint(under, WHITE)
-    k.paint(lip, RED)
-
-    # Red lines on the sides: one from the dorsal fin's root down round the gills to the fin's root, one along the
-    # back from the dorsal fin toward the tail
-    side_line = [(-0.02, 0.345), (0.03, 0.3), (0.035, 0.24), (0.0, 0.2), (-0.055, 0.175)]
-    back_line = [(0.1, 0.33), (0.2, 0.29), (0.3, 0.245), (0.4, 0.22)]
-
-    def lines(P):
-        P2 = P[:, 1:3]
-        m = inside(poly_dist(P2, side_line) - 0.0065, 0.002) * (np.abs(P[:, 0]) > 0.06)
-        m = np.maximum(m, inside(poly_dist(P2, back_line) - 0.0065, 0.002) * (np.abs(P[:, 0]) > 0.03))
-        return m
-    k.paint(lines, RED)
-
-    # The white ovals on the crown's sides, the large one in front and a smaller one behind
-    for c, n, half in (((0.105, -0.315, 0.29), (0.55, -0.35, 0.75), (0.062, 0.034)),
-                       ((0.12, -0.19, 0.31), (0.5, -0.1, 0.85), (0.036, 0.022))):
-        cc = np.array(c); nn = unit(*n)
-        k.decal(cc, nn, half, WHITE, up=unit(0, -1, 0.35), eps=0.004, rings=12, segs=48, mirror=True)
-    # Three white gill bars on each side, behind the red line
-    for j, y in enumerate((0.055, 0.085, 0.115)):
-        k.decal((0.16, y, 0.245 - 0.008 * j), unit(1, 0, 0.25), (0.009, 0.03), WHITE, eps=0.004, rings=6, segs=40,
-                outline=polygon([(-1, -1), (1, -1), (1, 1), (-1, 1)]), mirror=True)
-
-
-FIN_T = 0.032
-FIN = [(0.0, -0.11), (0.12, -0.14), (0.24, -0.142), (0.31, -0.115), (0.335, -0.04), (0.335, 0.07), (0.315, 0.155),
-       (0.25, 0.195), (0.12, 0.2), (0.0, 0.15)]
-
-
-def fin_frame():
-    o = np.array([0.125, -0.06, 0.18])
-    ex = unit(0.9, 0.08, -0.42)                # outward, a little back, drooping 25 degrees
-    ez = np.array([0.0, 1.0, 0.0])             # back along the body
-    ez = ez - ex * (ez @ ex); ez /= np.linalg.norm(ez)
-    n = np.cross(ex, ez)
-    if n[2] < 0:
-        n = -n
-    return o, ex, ez, n
-
-
-def fins(k):
-    o, ex, ez, n = fin_frame()
-    o2 = o - n * 0.004
-    k.add("fin", slab(FIN, o2, ex, ez, FIN_T), BLUE, "fin{s}", fuse=False, mirror=True, surface="scales")
-    # The four white fingers at the outer end, pointing outward and a little back
-    for j, b in enumerate((-0.095, -0.025, 0.045, 0.115)):
-        a0 = 0.315 if abs(b) < 0.08 else 0.3
-        base = o2 + ex * a0 + ez * b
-        tip = base + ex * 0.06 + ez * 0.012
-        w, t = 0.022, 0.026
-        pts = [base + ez * w + n * t / 2, base - ez * w + n * t / 2, base + ez * w - n * t / 2, base - ez * w - n * t / 2,
-               tip + ez * w * 0.85 + n * t * 0.4, tip - ez * w * 0.85 + n * t * 0.4, tip + ez * w * 0.85 - n * t * 0.4,
-               tip - ez * w * 0.85 - n * t * 0.4]
-        k.add(f"finger{j}", hull(pts), WHITE, "fin{s}", fuse=False, mirror=True, surface="shell")
-    # The red pattern: a ring on the outer half with a three-spoked mark in it, two lines back to the root
-    W, TT = 0.012, FIN_T + 0.008
-    rc = np.array([0.215, 0.03])
-    k.add("finring", ring_band(o2 + ex * rc[0] + ez * rc[1], n, 0.074, TT, thick=W), RED, "fin{s}", fuse=False,
-          mirror=True, surface="scales")
-
-    def strip(name, a, b):
-        a, b = np.array(a, float), np.array(b, float)
-        d = (b - a) / np.linalg.norm(b - a); s = np.array([-d[1], d[0]]) * W / 2
-        pts = [a + s, b + s, b - s, a - s]
-        k.add(name, slab(pts, o2, ex, ez, TT), RED, "fin{s}", fuse=False, mirror=True, surface="scales")
-    strip("spoke0", rc, rc + (0.0, -0.07))
-    strip("spoke1", rc, rc + (0.06, 0.036))
-    strip("spoke2", rc, rc + (-0.06, 0.036))
-    strip("root0", (0.143, 0.0), (0.02, -0.06))
-    strip("root1", (0.16, 0.075), (0.02, 0.12))
-    strip("edge", (0.289, 0.03), (0.325, 0.03))
-
-
-DORSAL = [(-0.08, -0.03), (0.09, -0.03), (0.08, 0.02), (0.13, 0.125), (0.0, 0.04)]
-
-
-def dorsal(k):
-    o = np.array([0.0, -0.02, 0.345])
-    ex, ez = np.array([0.0, 1.0, 0.0]), unit(0.55, 0.0, 0.84)          # leaning some 33 degrees to +X
-    k.add("dorsal", slab(DORSAL, o, ex, ez, 0.034), BLUE, "body", fuse=False, surface="scales")
-    # The red edge along its leading edge, a strip a little thicker than the fin
-    a, b = np.array(DORSAL[4]), np.array(DORSAL[3])
-    a0 = np.array(DORSAL[0])
-    pts = [a0 + (0.0, 0.006), b + (0.0, 0.008), b + (-0.01, -0.012), a0 + (0.025, -0.012)]
-    # leading edge from the front root to the tip, a band some 0.014 wide
-    d = (b - a0) / np.linalg.norm(b - a0); s = np.array([d[1], -d[0]]) * 0.013
-    k.add("dorsaledge", slab([a0, b, b + s, a0 + s], o, ex, ez, 0.04), RED, "body", fuse=False, surface="scales")
-
-
-FROND = [(0.0, -0.03), (0.09, -0.045), (0.2, -0.04), (0.26, -0.02), (0.31, 0.0), (0.23, 0.018), (0.17, 0.04),
-         (0.09, 0.035), (0.0, 0.03)]
-
-
-def fronds(k):
-    o = np.array([0.0, 0.425, 0.19])
-    for j, (dx, dz, bank, size) in enumerate(((0.32, 0.32, 40, 1.0), (0.55, -0.05, 35, 0.9))):
-        for s in (1, -1):
-            d = unit(dx * s, 1.0, dz)
-            lat = np.cross(d, (0, 0, 1.0)); lat /= np.linalg.norm(lat)
-            up = np.cross(lat, d)
-            a = math.radians(bank) * s
-            ez = lat * math.cos(a) + up * math.sin(a)
-            k.add(f"frond{j}{'R' if s > 0 else 'L'}", slab(np.array(FROND) * size, o + d * 0.01, d, ez, 0.026),
-                  BLUE, "tail", fuse=False, surface="scales")
-
-
-CB, CK, CW, CR, CY = srgb(BLUE), srgb(INKC), srgb(WHITE), srgb(RED), srgb(YELLOW)
-
-
-def eye_open(u, v):
-    r = np.sqrt(u * u + v * v)
-    c = np.tile(CR, (len(u), 1))
-    c[r < 0.72] = CY
-    c[((u + 0.05) / 0.3) ** 2 + (v / 0.34) ** 2 < 1] = CK
-    return c
-
-
-DE = unit(0.66, -0.72, -0.1)
-
-
-def eyes(k, state):
-    look = eye_look(state, eye_open, CB, CK, line=0.2)
-    E = on_ell(H, HR, DE)
-    k.decal(E, DE, (0.026, 0.024), look, eps=0.004, rings=20, segs=56, mirror=True)
+def ringed(b, B, name, outline, d, bone, thick, strokes, nails):
+    """A broad fin as one pad with red lines drawn on it, and its white nails."""
+    dep = d if callable(d) else (lambda u, v: np.full(np.shape(u), float(d)))
+    def at(u, v, l):
+        u, v, l = (np.ravel(a) for a in np.broadcast_arrays(u, v, l)); return B.at(0, 0, 0) + np.outer(u * B.q, B.E) - np.outer(v * B.q, [0, 0, 1.0]) + np.outer(dep(u, v) + l, B.N)
+    O = [tuple(p[:2]) for p in C.spline([(*p, 0) for p in outline], per=3, closed=True)]
+    (V, F), K = fr.cushion(at, O, BLUE, lines=[(tuple(map(tuple, np.array(C.spline([(*p, 0) for p in l], per=6))[:, :2])), w, RED) for l, w in strokes], thick=thick, step=5.0); b.add(name, outward((V, F)), None, bone, tint=np.array(K), fuse=False, surface="skin")
+    for i, (p, q, w) in enumerate(nails):
+        n = np.array([q[1] - p[1], p[0] - q[0]], float); n *= w / np.linalg.norm(n); p, q = np.array(p, float), np.array(q, float); p = p - (q - p) * 0.55; pad(b, B, f"{name}nail{i}", [tuple(p + n * 0.8), tuple(q + n), tuple(q - n), tuple(p - n * 0.8)], d, WHITE, bone, thick=thick * 1.12, step=4.0)
 
 
 def kyogre(src, out):
-    k = Kit(src, coat="scales")
-    body(k)
-    fins(k)
-    dorsal(k)
-    fronds(k)
-    k.build(voxel=0.0065, smooth=4, band=0.004)
-    k.eye_states(lambda state: eyes(k, state))
-    k.export(out)
+    B = L_.Short(200, 352, 0.00205, 0.76); Q = B.q; at = B.at; k = Kit(src, coat="skin"); b = g.Bird(k); A = lambda n, s, c=BLUE, bone="body": b.add(n, s, c, bone)
+    A("trunk", tube([at(74, 262, 0.1), at(112, 252, 0.09), at(164, 238, 0.06), at(222, 218, 0.0), at(276, 198, -0.06), at(322, 186, -0.1), at(354, 180, -0.12)], [27 * Q, 46 * Q, 62 * Q, 61 * Q, 42 * Q, 21 * Q, 5 * Q], seg=40, per=8)); A("jaw", tube([at(76, 276, 0.115), at(116, 280, 0.115), at(166, 274, 0.09)], [23 * Q, 33 * Q, 34 * Q], seg=28, per=8))
+    X = lambda P: B.back(P)[0]; b.paint(lambda P: 0.55 * smoothstep(0.0, -0.13, P @ B.N) + 0.45 * smoothstep(262, 306, X(P)[:, 1]) * smoothstep(180, 220, X(P)[:, 0]), BLUEDK, on=["trunk"])
+    LINE = [(48, 262), (72, 262), (96, 264), (118, 272), (140, 276), (164, 270), (180, 262), (194, 254)]; lx, ly = np.array(LINE, float).T
+    b.paint(lambda P: smoothstep(-1.2, 1.2, X(P)[:, 1] - np.interp(X(P)[:, 0], lx, ly)) * smoothstep(196, 186, X(P)[:, 0]) * smoothstep(-0.05, -0.03, P @ B.N), WHITE, on=["trunk", "jaw"]); b.paint(lambda P: 0.5 * smoothstep(284, 312, X(P)[:, 1]) * smoothstep(196, 186, X(P)[:, 0]), SHADE, on=["trunk", "jaw"])
+    b.paint(painted(B, [(108, 240), (124, 218), (156, 212), (170, 222), (158, 244), (126, 256)]), WHITE, on=["trunk"]); b.paint(painted(B, [(178, 226), (194, 222), (200, 232), (186, 242)]), WHITE, on=["trunk"])
+    for q in ([(262, 224), (272, 220), (276, 238), (264, 244)], [(280, 214), (290, 209), (294, 226), (284, 232)]):
+        b.paint(painted(B, q, ease=False), WHITE, on=["trunk"])
+    tree = b.skin(0.007, 4); L = [np.array(tree.ray_cast(Vector(at(x, y, 0.8)), Vector(-B.N))[0]) for x, y in [(np.interp(t, [0, 1], [56, 192]), np.interp(np.interp(t, [0, 1], [56, 192]), lx, ly)) for t in np.linspace(0, 1, 36)]]; b.add("line", outward(tube(L, np.interp(np.linspace(0, 1, 36), [0, 0.1, 0.92, 1], [0.004, 0.0075, 0.0075, 0.002]), seg=10, per=1)), RED, "body", fuse=False)
+    # the great fins, the near one toward us and the far one behind the head
+    near = lambda u, v: 0.13 + 0.09 * np.clip((u - 215) / 180, 0, 1); far = lambda u, v: -0.02 - 0.04 * np.clip((150 - u) / 120, 0, 1)
+    ringed(b, B, "finR", [(206, 246), (250, 234), (310, 242), (372, 254), (378, 282), (352, 316), (312, 334), (270, 322), (232, 294)], near, "finR", 0.026, [([(258, 252), (292, 254), (306, 270), (290, 288), (258, 286), (244, 270), (258, 252)], 7), ([(302, 262), (336, 264), (368, 262)], 6), ([(304, 276), (334, 288), (354, 304)], 6), ([(288, 290), (306, 308), (318, 326)], 6), ([(334, 264), (330, 286), (312, 302)], 5), ([(246, 262), (226, 256)], 5)], [((374, 262), (396, 262), 10), ((368, 292), (388, 302), 10), ((342, 316), (358, 334), 10), ((308, 328), (314, 350), 10)])
+    ringed(b, B, "finL", [(156, 206), (146, 172), (118, 152), (72, 152), (38, 166), (54, 186), (92, 204)], far, "finL", 0.02, [([(96, 166), (118, 168), (126, 180), (110, 192), (90, 188), (82, 176), (96, 166)], 5.5), ([(84, 174), (62, 168), (48, 170)], 5), ([(100, 166), (98, 156)], 4.5)], [((46, 164), (26, 172), 8), ((62, 156), (46, 142), 8), ((84, 153), (78, 135), 8), ((108, 154), (110, 135), 8)])
+    # the fins of the back, edged in red, the small spines and the ribbons of the tail
+    for n, O, d in (("backL", [(176, 186), (194, 158), (226, 146), (228, 176), (222, 190)], -0.03), ("backR", [(206, 206), (224, 182), (250, 166), (288, 156), (276, 182), (268, 212), (222, 232)], 0.105)):
+        O = [tuple(p[:2]) for p in C.spline([(*p, 0) for p in O], per=4, closed=True)]; c = np.mean(O, 0); pad(b, B, n, O, d, RED, "body", thick=0.02, fields=[([tuple(c + (np.array(p) - c) * (1 - 7 / max(10, np.linalg.norm(np.array(p) - c)))) for p in O], BLUE)], step=4.5)
+    pad(b, B, "spine", [(286, 180), (300, 152), (322, 128), (318, 160), (320, 188)], -0.05, BLUE, "body", thick=0.02)
+    for i, (L, r, d) in enumerate((([(322, 188), (366, 202), (404, 188), (430, 184)], 11, -0.1), ([(326, 184), (374, 180), (408, 172), (428, 163)], 9, -0.12), ([(318, 178), (296, 150), (316, 128), (346, 124)], 9, -0.17), ([(322, 176), (322, 152), (338, 142), (358, 138)], 7.5, -0.15))):
+        S = np.array(C.spline([(*p, 0) for p in L], per=5))[:, :2]; t = np.linspace(0, 1, len(S)); T = np.gradient(S, axis=0); N = np.stack([T[:, 1], -T[:, 0]], 1) / np.linalg.norm(T, axis=1)[:, None]; w = (r * np.interp(t, [0, 0.2, 0.6, 1], [0.7, 1, 0.92, 0.32]))[:, None]; O = np.concatenate([S + N * w, (S - N * w)[::-1]]); pad(b, B, f"ribbon{i}", [tuple(p) for p in O], d, BLUE if i % 2 == 0 else BLUELT, "tail", thick=0.016, step=5.0)
+    ob = b.build(voxel=0.007, smooth=5, band=0.004, wband=0.035)
+    for t in "LR":
+        C.share(ob, "fin" + t, "body", 0.3)
+    EYE = [(-1.0, -0.1), (-0.4, 0.55), (0.4, 0.6), (1.0, 0.1), (0.5, -0.5), (-0.4, -0.6)]
+    def look(u, v):
+        c = np.tile(srgb(INK), (len(u), 1)); q = np.hypot((u + 0.02) / 0.52, (v - 0.02) / 0.52); c[q < 1] = srgb("#F2C52E"); c[q < 0.42] = srgb(INK); return c
+    V = B.N * 0.8 - B.E * 0.4
+    L_.eyes(b, k, B, [(at(104, 263, 0.1), V + np.array([0, 0, 0.12])), (at(70, 258, 0.05), -B.N * 0.55 - B.E * 1.1 + np.array([0, 0, 0.12]))], (0.027, 0.0155), EYE, look, BLUE, rimwide=1.3, cut=(0.14, 0.35), shut=1.0, lw=0.24); k.export(out)
 
 
 if __name__ == "__main__":

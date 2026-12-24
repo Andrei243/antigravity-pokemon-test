@@ -1,203 +1,85 @@
-# Latias sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
+# Latias (No. 380) sculpted again from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/latias.py -- <the export's Latias.glb> <out.glb>
-#
-# From the references: a jet of a dragon floating level. A plump teardrop of a body, red below and behind, drawn out
-# into a short tail ending in a flat fin of three points; a long thick neck rising forward from the chest to a smooth
-# head shaped like a jet's nose, white, with a red band crossing over the top of the head through both eyes (the eye
-# sits in the band: yellow, a black pupil, a glint); two white fins sweeping back and up from the back of the skull;
-# the neck and the chest white down to the arms; a blue triangle, hollow, on the red lower belly; two short red arms
-# folded forward with three white claws each; long swept-back jet wings, raised in a V, serrated near their tips.
-# Latios (latios.py) is built by lati() with its own colours and measures.
-# Bones: root 0; body (0, 0, 0.186); head (0, -0.101, 0.186); armR (0.06, -0.1, 0.146); wingR (0.06, 0, 0.246);
-# tail (0, 0.18, 0.126).
+# From its two pictures: a small red jet of a dragon rearing up in the air. A broad white neck runs down into a red body with
+# a blue triangle on its breast; the white head has a red mask with a pale lozenge on the brow, large yellow eyes and two
+# notched white ears; two long narrow wings, one straight up and one out; small red arms held away on thin joints, and two
+# red fins below. Laid out in the picture's pixels on lugia.py's Board; latios.py grows from it.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, srgb, inside, unit, eye_look, polygon, args, outward, hull, slab
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, smoothstep, inside, unit, outward, srgb, args, sibling
 
-LATIAS = dict(
-    MAIN="#DD4553", WHITE="#F1F2F8", MARK="#3F95DA", IRIS="#F4C21E", IRIS_DEEP="#C78A10",
-    GROW=1.0,
-    # the white: above a level just over the arms and forward of a line rising back up the neck (body measure)
-    WHITE_Z=0.0, WHITE_Y0=-0.075, WHITE_SLOPE=0.5,
-    LATIOS_FACE=False,
-    WING=[(0, -0.08), (0.14, 0.02), (0.24, 0.13), (0.285, 0.205), (0.248, 0.2), (0.252, 0.228), (0.205, 0.215),
-          (0.15, 0.225), (0.0, 0.175)],
-    WING_TURN_R=(-12, 0.05), WING_TURN_L=(-12, 0.05),      # (dihedral in degrees, the chord's rise behind)
-    FIN_LEN=1.0, TAIL_FIN=[(0, -0.03), (0.055, 0.03), (0.075, 0.1), (0.032, 0.06), (0, 0.11), (-0.032, 0.06),
-                           (-0.075, 0.1), (-0.055, 0.03)],
-    FLANK_SPIKES=False, LIFT=0.0,
-)
-
-INKH = "#16121A"
+U = sibling("lugia"); D = U.D; C = U.C; g = D.g; fr = sibling("froslass")
+RED, REDLT, REDDK, WHITE, SHADE, BLUE, INK = "#E23A3E", "#F0605E", "#B4242C", "#ECEEF4", "#BFC5D4", "#3E9FD6", "#1A171C"
 
 
-def on_ell(c, r, d):
-    d = unit(*d)
-    s = 1 / math.sqrt(((d / np.array(r)) ** 2).sum())
-    p = np.array(c) + d * s
-    n = (p - c) / np.array(r) ** 2
-    return p, n / np.linalg.norm(n)
+class Short(U.Board):
+    """The picture's plane drawn together along its breadth by the share k: for a flyer too long for its cell."""
+    def __init__(s, X0, ground, q, k):
+        super().__init__(X0, ground, q); s.E = U.Board.E * k; s.k = k
+
+    def back(s, P):
+        X, d = super().back(P); X[:, 0] = s.X0 + (X[:, 0] - s.X0) / s.k ** 2; return X, d
 
 
-def kite(root, tip, chord, normal, width, thick, tip_thick=0.4):
-    """A solid fin: a flat-faced hull from a root edge (width along chord) to a tip, thick across normal."""
-    root, tip = np.array(root, float), np.array(tip, float)
-    c = unit(*chord); n = unit(*normal)
-    pts = []
-    for a in (-0.5, 0.5):
-        for b in (-0.5, 0.5):
-            pts.append(root + c * a * width + n * b * thick)
-    mid = root + (tip - root) * 0.45
-    for b in (-0.5, 0.5):
-        pts.append(mid + c * 0.15 * width + n * b * thick * 0.8)
-        pts.append(tip + n * b * thick * tip_thick)
-    return hull(pts)
+def pad(b, B, name, outline, d, colour, bone, thick=0.02, back=None, fields=(), step=6.0, lean=None):
+    """A smooth pad on the picture's plane from its outline in pixels, d its depth or a rule of X and Y; fields: (outline, colour)."""
+    dep = d if callable(d) else (lambda u, v: np.full(np.shape(u), float(d)))
+    def at(u, v, l):
+        u, v, l = (np.ravel(a) for a in np.broadcast_arrays(u, v, l)); return B.at(0, 0, 0) + np.outer(u * B.q, B.E) - np.outer(v * B.q, [0, 0, 1.0]) + np.outer(dep(u, v) + l, B.N)
+    (V, F), K = fr.cushion(at, [tuple(map(float, p)) for p in outline], colour, fields=fields, thick=thick, step=step); b.add(name, outward((V, F)), None, bone, tint=np.array(K), fuse=False, surface="skin")
 
 
-def lati(src, out, P):
-    k = Kit(src, coat="fur")
-    G = P["GROW"]
-    B = np.array(k.arm.data.bones["body"].head_local) + np.array([0, 0, P["LIFT"]])
-    MAIN, WHITE, MARK = P["MAIN"], P["WHITE"], P["MARK"]
+def painted(B, poly, soft=1.5, front=True, ease=True):
+    """A mask from an outline in the picture's pixels, on the side the viewer sees."""
+    O = [tuple(p[:2]) for p in C.spline([(*p, 0) for p in poly], per=5, closed=True)] if ease else poly
+    def f(P):
+        X, d = B.back(P); return smoothstep(soft, -soft, U.apart(X, O)) * (smoothstep(-0.005, 0.012, d) if front else 1.0)
+    return f
 
-    def at(*o):
-        return B + G * np.array(o, float)
 
-    # --- the body: a plump teardrop narrowing behind ----------------------------------------------------------------
-    BODY_C, BODY_R = at(0, 0.03, -0.01), G * np.array([0.09, 0.15, 0.096])
+def claws(b, B, name, e, d, n, L, r, bone, spread=0.7, white="#F2F3F6"):
+    for i in range(n):
+        a = (i - (n - 1) / 2) * spread; w = np.cross(B.N, d); q = unit(*(d * math.cos(a) + w * math.sin(a) + B.N * 0.15)); b.add(f"{name}{i}", outward(tube([e, e + q * L * 0.45, e + q * L], [r, r * 0.75, r * 0.08], seg=10, per=5)), white, bone, fuse=False, surface="shell")
 
-    def teardrop(V):
-        V = V.copy()
-        t = np.clip(V[:, 1], 0, 1)
-        s = 1 - 0.38 * t ** 1.3
-        V[:, 0] *= s; V[:, 2] *= s
-        V[:, 2] -= 0.1 * (1 - V[:, 1] ** 2) * (V[:, 2] < 0)        # a fuller belly
-        return V
 
-    k.add("body", ell(BODY_C, BODY_R, deform=teardrop, sub=5), MAIN, "body")
-    k.add("chest", ell(at(0, -0.08, 0.015), G * np.array([0.075, 0.075, 0.08])), MAIN, "body")
-    TAIL = [at(0, 0.11, -0.01), at(0, 0.2, -0.045), at(0, 0.29, -0.08)]
-    k.add("tail", tube(TAIL, [G * 0.07, G * 0.042, G * 0.022]), MAIN, "tail")
+def eyes(b, k, B, places, half, outline, look, lid, **kw):
+    V, F, _ = k.surfaces[k.name]; tree = BVHTree.FromPolygons(V.tolist(), F); E = []
+    for p, n in places:
+        n = unit(*n); E.append((np.array(tree.ray_cast(Vector(np.array(p) + n * 0.4), Vector(-n))[0]), n))
+    D.eyes5(b, k.name, E, half, outline, look, lid, INK, rim=INK, **kw)
 
-    # --- the neck and the head --------------------------------------------------------------------------------------
-    H, HR = at(0, -0.25, 0.168), G * np.array([0.074, 0.11, 0.074])
 
-    def nose(V):
-        V = V.copy()
-        s = 1 - 0.28 * np.clip(-V[:, 1], 0, 1) ** 1.6
-        V[:, 0] *= s; V[:, 2] *= s
-        V[:, 2] += 0.12 * np.clip(-V[:, 1], 0, 1) ** 2 * 0      # level snout
-        return V
-
-    k.add("neck", tube([at(0, -0.09, 0.02), at(0, -0.16, 0.095), H + G * np.array([0, 0.055, -0.02])],
-                       [G * 0.072, G * 0.057, G * 0.052]), WHITE, "head")
-    k.add("head", ell(H, HR, deform=nose, sub=5), WHITE, "head")
-
-    # the head's fins: two solid white fins sweeping back and up from the back of the skull
-    fl = P["FIN_LEN"]
-    k.add("earfin", kite(H + G * np.array([0.032, 0.045, 0.03]), H + G * np.array([0.06, 0.06 + 0.12 * fl, 0.06 * fl]),
-                         (0, 1, -0.3), (1, 0, -0.3), G * 0.08, G * 0.032), WHITE, "head", fuse=False, mirror=True)
-
-    # --- the arms: short, folded forward, three white claws ----------------------------------------------------------
-    S, M, HD = at(0.064, -0.11, -0.02), at(0.078, -0.155, -0.03), at(0.072, -0.195, -0.036)
-    k.add("arm", tube([S, M, HD], [G * 0.034, G * 0.03, G * 0.029]), MAIN, "arm{s}", mirror=True)
-    k.add("hand", ell(HD + G * np.array([0, -0.008, -0.004]), G * np.array([0.032, 0.03, 0.026])), MAIN, "arm{s}",
-          mirror=True)
-    for i, dx in enumerate((-0.018, 0.0, 0.018)):
-        base = HD + G * np.array([dx, -0.03, -0.012])
-        tip = HD + G * np.array([dx * 1.2, -0.058, -0.026])
-        k.add(f"claw{i}", kite(base, tip, (1, 0, 0), (0, 0.3, 1), G * 0.016, G * 0.012), WHITE, "arm{s}", fuse=False,
-              mirror=True)
-
-    # Latios's sharper flanks: two jagged fins low on each side of the hind body
-    if P["FLANK_SPIKES"]:
-        for i, (y, z, ln) in enumerate(((0.06, -0.06, 0.07), (0.12, -0.05, 0.06))):
-            k.add(f"flank{i}", kite(at(0.07, y, z), at(0.115, y + ln * 0.8, z - 0.035),
-                                    (0, 1, 0), (1, 0, 0.6), G * 0.05, G * 0.02), MAIN, "body", fuse=False, mirror=True)
-
-    # --- the wings: broad swept-back jet blades, nearly level, the tips a little down ---------------------------------
-    # A mirror pair (the field and the battle see the model from every side): tips a little down, the trailing edge
-    # raised a little so the upper faces tilt toward the front
-    W = [(a * G, b * G) for a, b in P["WING"]]
-    for side, (deg, back) in ((1, P["WING_TURN_R"]), (-1, P["WING_TURN_L"])):
-        dih = math.radians(deg)
-        ex = np.array([side * math.cos(dih), 0.0, math.sin(dih)])
-        k.add(f"wing{'R' if side > 0 else 'L'}", slab(W, at(0.05 * side, 0.0, 0.045), ex, unit(0, 1, back), G * 0.032),
-              MAIN, f"wing{'R' if side > 0 else 'L'}", fuse=False)
-
-    # --- the tail's fin: three points, banked 35 degrees so its face shows from behind --------------------------------
-    td = unit(*(TAIL[-1] - TAIL[-2]))
-    x0 = np.array([1.0, 0, 0]); x0 = x0 - td * (x0 @ td); x0 /= np.linalg.norm(x0)
-    bank = math.radians(35)
-    fx = math.cos(bank) * x0 + math.sin(bank) * np.cross(td, x0)
-    TF = [(a * G, b * G) for a, b in P["TAIL_FIN"]]
-    k.add("tailfin", slab(TF, TAIL[-1] - td * G * 0.01, fx, td, G * 0.022), MAIN, "tail", fuse=False)
-
-    # --- colour: the white neck and chest, the arms red again ---------------------------------------------------------
-    WZ, WY, WS = B[2] + G * P["WHITE_Z"], B[1] + G * P["WHITE_Y0"], P["WHITE_SLOPE"]
-    k.paint(lambda Q: inside(WZ - Q[:, 2], 0.004) * inside(Q[:, 1] - (WY + WS * (Q[:, 2] - WZ)), 0.004), WHITE)
-    k.paint(lambda Q: np.ones(len(Q)), MAIN, on=["arm", "hand"])
-    k.paint(lambda Q: inside(np.linalg.norm((Q - H) / HR, axis=1) - 1.05, 0.004), WHITE)   # the head whole again
-
-    # the eye's place
-    E, EN = on_ell(H, HR, (0.78, -0.5, 0.2))
-    E = E - EN * 0.004
-    if not P["LATIOS_FACE"]:
-        # Latias: a red band over the top of the head through both eyes
-        d = unit(0, 0.3, 0.95); n = unit(0, -0.95, 0.3)
-        Ec = E + n * G * 0.006
-        k.paint(lambda Q: inside(np.abs((Q - Ec) @ n) - G * 0.0275, 0.002) * inside(-((Q - E) @ d) - G * 0.032, 0.0015)
-                * inside(np.linalg.norm(Q - H, axis=1) - G * 0.13, 0.003), MAIN)
-        lid = MAIN
-    else:
-        # Latios: a blue cap and nose, a white oval round each eye
-        def cap(Q):
-            # the front of the head blue as far back as just behind the eye, its edge sloping back up over the top
-            front = inside(Q[:, 1] - (E[1] + G * 0.014 + 0.35 * (Q[:, 2] - E[2])), 0.002)
-            oval = inside(((Q[:, 1] - E[1] + G * 0.006) / (G * 0.04)) ** 2 + ((Q[:, 2] - E[2]) / (G * 0.029)) ** 2 - 1,
-                          0.06) * inside(G * 0.03 - np.abs(Q[:, 0]), 0.003)
-            near = inside(np.linalg.norm(Q - H, axis=1) - G * 0.14, 0.003)
-            return np.clip(front - oval, 0, 1) * near
-        k.paint(cap, MAIN)
-        lid = WHITE
-
-    # --- the triangle on the lower belly: hollow, the mark's colour round the ground's ------------------------------
-    TP, TN = on_ell(at(0, -0.08, 0.015), G * np.array([0.075, 0.075, 0.08]), (0, -0.9, -0.42))
-    TP = TP + np.array([0, 0, 0.0])
-    TRI = polygon([(-1, 0.75), (1, 0.75), (0, -1)])
-    k.decal(TP, TN, (G * 0.036, G * 0.037), MARK, eps=0.004, outline=TRI, rings=10, segs=60, up=(0, 0, 1))
-    inner = MAIN
-    k.decal(TP + TN * 0.0, TN, (G * 0.018, G * 0.019), inner, eps=0.0065, outline=TRI, rings=8, segs=60, up=(0, 0, 1))
-
-    # --- the mouth: a small open mouth under the nose's tip ----------------------------------------------------------
-    MP, MN = on_ell(H, HR, (0, -0.86, -0.5))
-    k.decal(MP, MN, (G * 0.018, G * 0.008), "#B8505E", eps=0.003, rings=10, segs=48,
-            outline=polygon([(-1, 0.6), (1, 0.6), (0.45, -0.7), (-0.45, -0.7)]))
-
-    k.build(voxel=0.0055, smooth=4, band=0.005)
-
-    # --- the eyes: round, a bold iris, a black pupil, a glint ------------------------------------------------------
-    LID, INK = srgb(lid), srgb(INKH)
-    IRIS, DEEP, GLINT = srgb(P["IRIS"]), srgb(P["IRIS_DEEP"]), srgb("#FFFFFF")
-
-    def eye(u, v):
-        r = np.sqrt(u * u + v * v)
-        c = np.tile(IRIS, (len(u), 1))
-        c[v < -0.25 - 0.1 * u] = DEEP
-        c[(u / 0.42) ** 2 + ((v + 0.02) / 0.55) ** 2 < 1] = INK
-        c[((u - 0.2) / 0.2) ** 2 + ((v - 0.3) / 0.2) ** 2 < 1] = GLINT
-        c[r > 0.83] = INK
-        return c
-
-    def eyes(state):
-        k.decal(E, EN, (G * 0.0275, G * 0.0255), eye_look(state, eye, LID, INK, line=0.18), eps=0.005, up=(0, 0, 1),
-                rings=20, segs=56, mirror=True)
-
-    k.eye_states(eyes)
-    k.export(out)
+def latias(src, out):
+    B = U.Board(210, 440, 0.00155, 0.0); Q = B.q; at = B.at; k = Kit(src, coat="skin"); b = g.Bird(k); A = lambda n, s, c=WHITE, bone="body": b.add(n, s, c, bone)
+    # one long body from the brow to the hips
+    A("neck", tube([at(76, 122, 0.05), at(108, 172, 0.045), at(140, 214, 0.03), at(176, 262, 0.0)], [38 * Q, 34 * Q, 44 * Q, 62 * Q], seg=34, per=8)); A("trunk", tube([at(168, 250, 0.0), at(196, 288, -0.005), at(222, 322, -0.02), at(238, 352, -0.03)], [58 * Q, 63 * Q, 48 * Q, 26 * Q], seg=34, per=8), RED)
+    A("head", ell(at(76, 106, 0.06), (49 * Q, 48 * Q, 43 * Q), sub=5)); A("snout", tube([at(66, 112, 0.075), at(42, 112, 0.095), at(23, 110, 0.105)], [32 * Q, 21 * Q, 9 * Q], seg=24, per=8))
+    for i, (L, d) in enumerate((([(88, 84), (112, 62), (142, 46)], 0.02), ([(104, 100), (146, 92), (188, 86)], 0.09))):
+        A(f"ear{i}", B.flat(tube([at(x, y, d) for x, y in L], [25 * Q, 16 * Q, 1.5 * Q], seg=18, per=8), d, 0.6)); A(f"notch{i}", B.flat(tube([at(L[1][0], L[1][1] + 2, d), at(L[2][0] - 14, L[2][1] + (22 if i == 0 else 17), d)], [11 * Q, 1.5 * Q], seg=14), d, 0.6))
+    A("shoulder", ell(at(204, 262, 0.07), (0.043, 0.043, 0.055)))
+    # paint: the red of the flanks round the white throat, the mask, the lozenge, the mark
+    X = lambda P: B.back(P)[0]; b.paint(lambda P: 0.5 * smoothstep(0.02, -0.08, P @ B.N), SHADE, on=["neck", "head", "ear"]); white = painted(B, [(110, 176), (150, 196), (196, 226), (228, 262), (240, 292), (228, 300), (214, 312), (190, 302), (166, 282), (142, 264), (122, 246), (106, 214)])
+    b.paint(lambda P: smoothstep(232, 246, X(P)[:, 1] + 0.3 * (X(P)[:, 0] - 150)) * (1 - white(P)), RED, on=["neck", "trunk"]); b.paint(white, WHITE, on=["neck", "trunk", "shoulder"]); b.paint(lambda P: 0.5 * smoothstep(300, 350, X(P)[:, 1]) + 0.35 * smoothstep(0.0, -0.08, P @ B.N), REDDK, on=["trunk"])
+    b.paint(painted(B, [(16, 104), (30, 92), (54, 78), (76, 68), (92, 78), (95, 112), (86, 128), (66, 133), (50, 124), (40, 110), (24, 112)], ease=False), RED, on=["head", "snout", "neck"]); b.paint(painted(B, [(30, 96), (46, 84), (64, 80), (68, 92), (50, 98), (36, 102)]), WHITE, on=["head", "snout"])
+    b.paint(painted(B, [(116, 268), (136, 272), (158, 310), (142, 318), (120, 296)], ease=False), BLUE, on=["trunk", "neck"]); b.paint(painted(B, [(127, 284), (134, 286), (143, 304), (132, 302)], ease=False), RED, on=["trunk", "neck"])
+    # the wings, the arms and the fins below
+    pad(b, B, "wingL", [(198, 244), (182, 200), (184, 110), (188, 58), (198, 78), (196, 88), (204, 92), (198, 102), (202, 132), (210, 188), (232, 236)], lambda u, v: -0.045 - 0.03 * (240 - v) / 180, RED, "wingL", thick=0.03); pad(b, B, "wingR", [(222, 248), (262, 246), (322, 254), (378, 259), (438, 267), (422, 274), (411, 272), (407, 286), (392, 275), (330, 288), (272, 300), (240, 318)], lambda u, v: 0.01 + 0.06 * (u - 222) / 250, RED, "wingR", thick=0.03)
+    for t, j, L, d in (("L", [(116, 258, -0.01), (88, 258, 0.02)], [(80, 258), (54, 259), (24, 262)], 0.03), ("R", [(196, 300, 0.09), (184, 322, 0.115)], [(204, 330), (178, 338), (152, 346)], 0.13)):
+        b.add("joint" + t, outward(tube([at(*p) for p in j], [0.0125, 0.0125], seg=12)), "#C9CCD6", "arm" + t, fuse=False, surface="skin"); P = [at(x, y, d) for x, y in L]; b.add("arm" + t, outward(tube(P, [0.0165, 0.0235, 0.0155], seg=18, per=8)), RED, "arm" + t, fuse=False, surface="skin"); claws(b, B, "claw" + t, P[-1], unit(*(P[-1] - P[-2])), 3, 0.024, 0.009, "arm" + t)
+    pad(b, B, "finR", [(222, 336), (252, 332), (262, 366), (282, 420), (262, 410), (256, 428), (246, 410), (232, 432), (226, 400)], -0.01, RED, "tail", thick=0.026); pad(b, B, "finL", [(160, 322), (178, 336), (168, 350), (156, 344), (146, 352), (138, 342), (114, 340)], -0.05, REDDK, "tail", thick=0.02); pad(b, B, "hip", [(236, 300), (258, 316), (258, 362), (240, 350)], -0.035, REDDK, "tail", thick=0.024)
+    tree = b.skin(0.0062, 4); L = [np.array(tree.ray_cast(Vector(at(x, y, 0.5)), Vector(-B.N))[0]) for x, y in ((33, 125), (39, 131), (46, 133), (53, 131))]; b.add("smile", outward(tube(L, [0.0015, 0.0045, 0.0055, 0.0015], seg=10, per=6)), "#A83244", "body", fuse=False)
+    ob = b.build(voxel=0.0062, smooth=5, band=0.004, wband=0.035)
+    for t in "LR":
+        C.share(ob, "wing" + t, "body", 0.3); C.share(ob, "arm" + t, "body", 0.35)
+    C.share(ob, "tail", "body", 0.4)
+    EYE = [(-1.0, -0.2), (-0.6, 0.45), (0.1, 0.8), (0.8, 0.7), (1.0, 0.0), (0.6, -0.7), (-0.1, -0.85), (-0.7, -0.65)]
+    def look(u, v):
+        c = np.tile(srgb("#F4F2EC"), (len(u), 1)); q = np.hypot((u + 0.22) / 0.58, (v - 0.02) / 0.74); c[q < 1] = srgb("#F2C32E"); c[np.hypot((u + 0.26) / 0.2, (v - 0.04) / 0.46) < 1] = srgb(INK); c[np.hypot((u + 0.12) / 0.1, (v - 0.34) / 0.13) < 1] = 1.0; return c
+    eyes(b, k, B, [(at(64, 112, 0.06), B.N * s - B.E * 0.35 + np.array([0, 0, 0.1])) for s in (1, -1)], (0.0265, 0.0245), EYE, look, RED, rimwide=1.14, cut=(0.14, 0.45), shut=0.95, lw=0.2); k.export(out)
 
 
 if __name__ == "__main__":
-    src, out = args()
-    lati(src, out, LATIAS)
+    latias(*args())
