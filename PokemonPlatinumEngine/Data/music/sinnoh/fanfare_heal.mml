@@ -1,0 +1,32 @@
+# A team healed in Sinnoh: the shared chime (common/fanfare_heal) on celesta and glockenspiel over a harp, with a breath of flute and strings under it.
+# Plays once, then the music comes back. Original composition for this game.
+title Pokémon Healed (Sinnoh)
+tempo 116
+meter 4/4
+sound modern
+reverb 0.34
+room hall 1.4
+
+# The chime
+track chime celesta vol=0.74 rev=0.36
+  v104 o6 c8 e8 g8 e8 f8 a8 g4 | e8 c8 d8 o5 g8 o6 c4 r4 |
+
+track glock glockenspiel vol=0.27 pan=0.3 rev=0.4
+  v84 o5 c8 r8 g8 r8 f8 r8 g4 | e8 r8 d8 r8 c4 r4 |
+
+track flute flute vol=0.41 pan=0.22 rev=0.36
+  v84 q8 o5 g2 a4 g4 | v80 g4 b4 o6 c4 r4 |
+
+# A harp under it
+track harp harp vol=0.59 pan=-0.34 rev=0.34
+  v88 o3 c8 g8 o4 c8 e8 o3 f8 o4 c8 e8 g8 | o3 g8 o4 d8 g8 b8 v80 c16 e16 g16 o5 c16 e8 r8 |
+
+# The strings hold the chords, and ring on
+track strings orchestra vol=0.40 pan=-0.05 rev=0.38 width=1
+  v76 q8 o4 (c e g)2 (c f a)4 (c e g)4 | o3 (b > d g)2 v72 o4 (c e g)4 r4 |
+
+track horn horn vol=0.31 pan=0.2 rev=0.36
+  v72 q8 o4 g2 a4 g4 | g2 e4 r4 |
+
+track bass contrabass vol=0.50 rev=0.14
+  v84 q8 o3 c2 f4 c4 | g2 c4 r4 |

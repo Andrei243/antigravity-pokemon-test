@@ -66,7 +66,7 @@ public class BattleSongTests
     public void ASongByIdIsTheRegionsOwnAndNoOtherRegionChanges()
     {
         // Met anywhere else, the class decides as it always did
-        Assert.Equal("common/battle_champion", Song("Sinnoh", "paldea_geeta"));
+        Assert.Equal("sinnoh/battle_champion", Song("Sinnoh", "paldea_geeta"));
         Assert.Equal("kalos/battle_elite_four", Song("Kalos", "paldea_rika"));
         Assert.Empty(SoundMap.BattleSongsOf("champion_cynthia"));
         Assert.Empty(SoundMap.BattleSongsOf(null));

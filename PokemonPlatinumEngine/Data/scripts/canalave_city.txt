@@ -47,7 +47,7 @@ label OutsideTheGym
   if var PLAYER_X != 39 goto ToTheLibraryQuietly
   if var PLAYER_Y != 732 goto ToTheLibraryQuietly
   scene "The rival outside the Gym"
-  music "common/rival"
+  music "sinnoh/rival"
   speaker "{rival}"
   say "{player}! Took you long enough! So you got Byron's Badge too, huh?"
   say "Listen, the old professor's in town. He wants us at the library, and you know he hates waiting. Come on!"
@@ -122,7 +122,7 @@ script RivalOnTheBridge
   show rival_bridge
   walk rival_bridge right 4 fast
   emote rival_bridge exclaim
-  music "common/rival"
+  music "sinnoh/rival"
   walk rival_bridge right 4 fast
   face player left
   speaker "{rival}"

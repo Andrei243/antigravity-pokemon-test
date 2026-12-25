@@ -1542,6 +1542,8 @@ public partial class GameEngine
                         newGamePlus = flow.TitleScreen.ChosenPlus;
                         flow.State = GameState.Intro;
                         flow.IntroScreen.Open(GameSettings.CharactersPerSecond(Settings.TextSpeed), NewGameRegionRecord);
+                        // The welcome of the region the game begins in: no map has said which yet (Sinnoh has a song of its own)
+                        AudioManager.Region = NewGameRegionRecord.Id;
                         AudioManager.PlayMusic(MusicRole.Introduction);
                         break;
                     case TitleChoice.Migrate:

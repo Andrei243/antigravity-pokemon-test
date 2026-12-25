@@ -130,7 +130,9 @@ public class MedalTests
     [Fact]
     public void TheMedalsFanfareIsOurOwnSong()
     {
-        Assert.Equal("common/fanfare_medal", MusicDirector.Resolve(MusicRole.FanfareMedal, "Sinnoh", MusicLibrary.Exists));
+        Assert.Equal("common/fanfare_medal", MusicDirector.Resolve(MusicRole.FanfareMedal, "Kanto", MusicLibrary.Exists));
+        // Sinnoh's own version of it (2026-12-25)
+        Assert.Equal("sinnoh/fanfare_medal", MusicDirector.Resolve(MusicRole.FanfareMedal, "Sinnoh", MusicLibrary.Exists));
     }
 
     [Fact]

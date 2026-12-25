@@ -5,7 +5,7 @@
 # The way up to the lake (the original's trigger 3).
 script IntoTheLake
   face rival player
-  music "common/rival"
+  music "sinnoh/rival"
   speaker "{rival}"
   say "There you are! This is it: Lake Verity. Even the sign says a Pokémon lives in it!"
   say "Come on, let's go and find it!"

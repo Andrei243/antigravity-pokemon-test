@@ -1,0 +1,54 @@
+# A curious trainer's eyes meet the player's, in Sinnoh: the hushed, questioning tune of common/eye_mystery on a vibraphone, over strings that
+# shiver without moving, a low clarinet thinking aloud and a harp turning pages. Original composition for this game.
+title Eyes Meet! Mystery (Sinnoh)
+tempo 104
+meter 4/4
+sound modern
+reverb 0.44
+room hall 2.2
+
+# The vibraphone asks
+track lead vibraphone vol=0.74 pan=-0.08 rev=0.42
+  L v104 q8 o5 d4 f4 a4 f4 | v104 q8 o5 f4 d4 o4 b-2 | v104 q8 o5 g4 b-4 o6 d2 | v104 q8 o6 c+4 e4 o5 a2 | v104 q8 o6 d4 c4 o5 a4 f4 |
+  v104 q8 o5 b-4 f4 d4 f4 | v104 q8 o5 g4 b-4 o6 d4 o5 b-4 | v104 q8 o5 a2 o6 c+4 e4 |
+
+# A celesta rings with it the second time
+track glint celesta vol=0.317 pan=0.3 rev=0.5
+  L r1 | r1 | r1 | r1 | v80 q8 o7 d4 c4 o6 a4 f4 | v80 q8 o6 b-4 f4 d4 f4 | v80 q8 o6 g4 b-4 o7 d4 o6 b-4 | v80 q8 o6 a2 o7 c+4 e4 |
+
+# The strings, quite still
+track strings orchestra vol=0.335 pan=0.1 rev=0.46 width=1
+  L v84 q8 o4 (d f a)1 | v84 q8 o4 (d f b-)1 | v84 q8 o4 (d g b-)1 | v84 q8 o4 (c+ e a)1 | v84 q8 o4 (d f a)1 | v84 q8 o4 (d f b-)1 |
+  v84 q8 o4 (d g b-)1 | v84 q8 o4 (c+ e a)1 |
+
+# The violins shiver
+track shiver fiddle vol=0.352 pan=-0.4 rev=0.4
+  L q7 o4 v44 a16 a16 a16 a16 v56 a16 a16 a16 a16 v68 a16 a16 a16 a16 v54 a16 a16 a16 a16 |
+  q7 o4 v44 b-16 b-16 b-16 b-16 v56 b-16 b-16 b-16 b-16 v68 b-16 b-16 b-16 b-16 v54 b-16 b-16 b-16 b-16 |
+  q7 o4 v44 b-16 b-16 b-16 b-16 v56 b-16 b-16 b-16 b-16 v68 b-16 b-16 b-16 b-16 v54 b-16 b-16 b-16 b-16 |
+  q7 o4 v44 a16 a16 a16 a16 v56 a16 a16 a16 a16 v68 a16 a16 a16 a16 v54 a16 a16 a16 a16 |
+  q7 o4 v44 a16 a16 a16 a16 v56 a16 a16 a16 a16 v68 a16 a16 a16 a16 v54 a16 a16 a16 a16 |
+  q7 o4 v44 b-16 b-16 b-16 b-16 v56 b-16 b-16 b-16 b-16 v68 b-16 b-16 b-16 b-16 v54 b-16 b-16 b-16 b-16 |
+  q7 o4 v44 b-16 b-16 b-16 b-16 v56 b-16 b-16 b-16 b-16 v68 b-16 b-16 b-16 b-16 v54 b-16 b-16 b-16 b-16 |
+  q7 o4 v44 a16 a16 a16 a16 v56 a16 a16 a16 a16 v68 a16 a16 a16 a16 v54 a16 a16 a16 a16 |
+
+# The low clarinet thinks aloud
+track reed clarinet vol=0.405 pan=0.24 rev=0.36
+  L r2 v86 q8 o3 a4 o4 d4 | r4 v86 q8 o4 f4. e8 d4 | r2 v86 q8 o3 b-4 g4 | r4 v86 q8 o3 a4. b8 o4 c+4 | r2 v90 q8 o4 d4. e8 | v90 q8 o4 f2 d2 |
+  v90 q8 o4 g2 d2 | v90 q8 o4 e2 c+4 o3 a4 |
+
+# The harp turns a page
+track page harp vol=0.335 pan=0.42 rev=0.46
+  L v80 q8 r2 o5 a8 f8 d8 o4 a8 | v80 q8 r2 o5 f8 d8 o4 b-8 f8 | v80 q8 r2 o5 g8 d8 o4 b-8 g8 | v80 q8 r2 o5 e8 c+8 o4 a8 e8 |
+  v80 q8 r2 o5 a8 f8 d8 o4 a8 | v80 q8 r2 o5 f8 d8 o4 b-8 f8 | v80 q8 r2 o5 g8 d8 o4 b-8 g8 | v80 q8 r2 o4 a8 o5 c+8 e8 a8 |
+
+# The basses, on tiptoe
+track bass pizzicato vol=0.546 rev=0.2
+  L v92 o3 d4 r4 a4 r4 | v92 o3 b-4 r4 f4 r4 | v92 o3 g4 r4 d4 r4 | v92 o3 a4 r4 e4 r4 | v92 o3 d4 r4 a4 r4 | v92 o3 b-4 r4 f4 r4 | v92 o3 g4 r4 d4 r4 |
+  v92 o3 a4 r4 e4 r4 |
+
+# A bass drum far off, a clock's tick
+track drums kit vol=0.282 rev=0.3
+  L v64 b4 v50 w8 v38 k8 r4 v50 w8 v38 k8 | v64 b4 v50 w8 v38 k8 r4 v50 w8 v38 k8 | v64 b4 v50 w8 v38 k8 r4 v50 w8 v38 k8 |
+  v64 b4 v50 w8 v38 k8 r4 v50 w8 v38 k8 | v64 b4 v50 w8 v38 k8 r4 v50 w8 v38 k8 | v64 b4 v50 w8 v38 k8 r4 v50 w8 v38 k8 |
+  v64 b4 v50 w8 v38 k8 r4 v50 w8 v38 k8 | v64 b4 v50 w8 v38 k8 r4 v50 w8 v38 k8 |

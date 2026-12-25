@@ -12150,7 +12150,7 @@ way -
   Barry> Right! We're going to see Professor Rowan! I'll wait for you outside. If you're late, that's a ten-million fine!
   * scene PlayerHouse2F.The rival bursts in
   * sound stairs
-  * music common/rival
+  * music sinnoh/rival
   * emote {rival} Exclaim
   * emote {rival} Exclaim
   * sound stairs
@@ -12217,7 +12217,7 @@ way 0
   Aaron> I lost, with the toughest and most beautiful Bug Pokémon there are... We aren't perfect yet, it seems.
   Aaron> That was a wonderful battle, though. The door is open. Go on to the next room!
   * scene PokemonLeagueAaronRoom.Aaron
-  * music common/eye_elite_four
+  * music sinnoh/eye_elite_four
   * battle elite_four_aaron Won
   * sound lift_stop
   * endscene
@@ -12237,7 +12237,7 @@ way 0
   Bertha> Well, I never! You and your Pokémon are quite something, dear. I'm glad I lived to see it.
   Bertha> Off you go, then. The next one burns a good deal hotter than I do.
   * scene PokemonLeagueBerthaRoom.Bertha
-  * music common/eye_elite_four
+  * music sinnoh/eye_elite_four
   * battle elite_four_bertha Won
   * sound lift_stop
   * endscene
@@ -12283,7 +12283,7 @@ way 0
   Flint> ...Whew. Burned right down to the ashes. And it feels great!
   Flint> I can see what Volkner saw in you. Go on! One more of us, and then the Champion.
   * scene PokemonLeagueFlintRoom.Flint
-  * music common/eye_elite_four
+  * music sinnoh/eye_elite_four
   * emote Flint Exclaim
   * battle elite_four_flint Won
   * sound lift_stop
@@ -12304,7 +12304,7 @@ way 0
   Lucian> I see. So that is how it ends. Congratulations: you have beaten all four of us.
   Lucian> But there is one more room. The Champion is far stronger than any of us. Rest your mind a moment, then go through that door.
   * scene PokemonLeagueLucianRoom.Lucian
-  * music common/eye_elite_four
+  * music sinnoh/eye_elite_four
   * battle elite_four_lucian Won
   * sound lift_stop
   * endscene
@@ -12331,7 +12331,7 @@ way 0
   Barry> The Champion is the toughest Trainer there is, and that's going to be me!
   Barry> So don't you dare lose to anybody in there before I've had my turn, Lucas!
   * scene PokemonLeagueNorthPokemonCenter.The rival before the door
-  * music common/rival
+  * music sinnoh/rival
   * battle rival_pokemon_league_piplup Won
   * sound stairs
   * music area
@@ -13094,7 +13094,7 @@ way 0
   Barry> I'm off to Veilstone City. There's a Gym there with a Leader who fights hand to hand with her Pokémon. See ya!
   * scene Route209GateToHearthomeCity.The rival in Hearthome
   * emote {rival} Exclaim
-  * music common/rival
+  * music sinnoh/rival
   * battle rival_route_209_piplup Won
   * sound stairs
   * music area
@@ -18417,7 +18417,7 @@ way 0
   Barry> Anyway, you should head over to Iron Island and toughen up some more. That's where I trained before the Gym!
   * scene canalave_city.The rival on the bridge
   * emote {rival} Exclaim
-  * music common/rival
+  * music sinnoh/rival
   * battle rival_canalave_city_piplup Won
   * music area
   * endscene
@@ -26840,7 +26840,7 @@ way -
   Barry> Unbeatable, that's what I'll be! Anyway, take a good look at the statue. Catch you later!
   * scene eterna_city.The rival and Cyrus
   * sound bump
-  * music common/rival
+  * music sinnoh/rival
   * music area
   * camera Pan 327 525
   * camera Release
@@ -27369,7 +27369,7 @@ way 0.0
   Buck> Whoa, that was something! You're pretty good, you know that? The name's Buck.
   Buck> I've a place up in the Survival Area. If you're passing that way, come and look me up!
   ? They say they'll take on anybody, two at a time. So how about it, Lucas? You and me, together! = Yes
-  * music common/rival
+  * music sinnoh/rival
   * fade out
   * fade in
   * music area
@@ -31004,7 +31004,7 @@ way 0
   ? Looker! Surely the name is known to you? = Yes
   * scene jubilife_city.Looker in Jubilife City
   * emote {assistant} Exclaim
-  * music common/assistant
+  * music sinnoh/assistant
   * emote Looker Exclaim
   * fanfare FanfareKeyItem
   * music area
@@ -31104,7 +31104,7 @@ way 0
   TV Producer> Dress your Pokémon up with what's inside. One day you'll want to, believe me. Hearthome City has a hall just for it!
   * scene jubilife_city.Team Galactic at the north gate
   * battle galactic_grunt_jubilife_city_1 and galactic_grunt_jubilife_city_2 with dawn_jubilife_city_turtwig Won
-  * music common/rowan
+  * music sinnoh/rowan
   * music area
   * fanfare FanfareKeyItem
   * endscene
@@ -36622,7 +36622,7 @@ way -
   Barry> Got the Coal Badge? Me too! Roark was tough, but me and my team were tougher. Obviously.
   Barry> Next stop: Eterna City and its Gym Badge. Out through Jubilife, then north. Bet I get there first!
   * scene oreburgh_city.The rival on the way out
-  * music common/rival
+  * music sinnoh/rival
   * emote {rival} Exclaim
   * music area
   * endscene
@@ -36641,7 +36641,7 @@ way -
   Boy> This is the Oreburgh Gym! The Leader, Roark, is really strong. ...Huh? There's someone at the door.
   * scene oreburgh_city.To the Gym
   * emote Boy Exclaim
-  * music common/assistant
+  * music sinnoh/assistant
   * fade out
   * fade in
   * music area
@@ -37063,7 +37063,7 @@ way 0
   Barry> Oh, big news: Mr. Wake's taking me on as his apprentice! Someday I'll have a theme tune all my own!
   * scene pastoria_city.The rival's battle in Pastoria
   * emote {rival} Exclaim
-  * music common/rival
+  * music sinnoh/rival
   * battle rival_pastoria_city_piplup Won
   * music area
   * endscene
@@ -40935,7 +40935,7 @@ way -
   Barry> But first! You know the lake past the western end of this road? They say a legendary Pokémon lives in it!
   Barry> If we caught it, the professor would be so impressed! Race you there!
   * scene route_201.Off to the lake
-  * music common/rival
+  * music sinnoh/rival
   * music area
   * endscene
   + FLAG_HIDE_ROUTE_201_RIVAL
@@ -40975,9 +40975,9 @@ way 0.0
   ? Tell me truthfully. Do you love Pokémon? = Yes
   ? Right? = Yes
   * scene route_201.The professor
-  * music common/rival
-  * music common/rowan
-  * music common/assistant
+  * music sinnoh/rival
+  * music sinnoh/rowan
+  * music sinnoh/assistant
   * music area
   * endscene
   = VAR_FOLLOWER_RIVAL_STATE 0 -> 1
@@ -40998,7 +40998,7 @@ way 0.1.0.0, from answer 2
   ? Right? = No
   ? Tell me truthfully. Do you love Pokémon? = Yes
   ? Right? = Yes
-  * music common/assistant
+  * music sinnoh/assistant
   * music area
   * endscene
   = VAR_FOLLOWER_RIVAL_STATE 0 -> 1
@@ -41019,7 +41019,7 @@ way 1.0.0, from answer 1
   ? Tell me truthfully. Do you love Pokémon? = No
   ? Tell me truthfully. Do you love Pokémon? = Yes
   ? Right? = Yes
-  * music common/assistant
+  * music sinnoh/assistant
   * music area
   * endscene
   = VAR_FOLLOWER_RIVAL_STATE 0 -> 1
@@ -41040,7 +41040,7 @@ way 1.0.1.0.0, from answer 3
   ? Right? = No
   ? Tell me truthfully. Do you love Pokémon? = Yes
   ? Right? = Yes
-  * music common/assistant
+  * music sinnoh/assistant
   * music area
   * endscene
   = VAR_FOLLOWER_RIVAL_STATE 0 -> 1
@@ -41063,7 +41063,7 @@ way 0
   Barry> Gah! What was that?! ...Fine, whatever. The real test is the Oreburgh Gym!
   Barry> Through Oreburgh Gate and you're there. I'll be the first to get the Badge, you'll see!
   * scene route_203.The rival on Route 203
-  * music common/rival
+  * music sinnoh/rival
   * emote {rival} Exclaim
   * battle rival_route_203_piplup Won
   * music area
@@ -41127,7 +41127,7 @@ way 0
   ? Here's a game first. Which hand do you think it's in? = Right
   * scene route_207.The assistant on Route 207
   * emote {assistant} Exclaim
-  * music common/assistant
+  * music sinnoh/assistant
   * fanfare FanfareKeyItem
   * fanfare FanfareKeyItem
   * music area
@@ -43134,15 +43134,15 @@ way -
   Barry> Anyway, I'm off. Later!
   Dawn> Was that your friend? He's in a real hurry, isn't he? ...Well, in we go!
   * scene sandgem_town.The assistant
-  * music common/assistant
+  * music sinnoh/assistant
   * emote {assistant} Exclaim
   * fade out
   * fade in
   * sound door_open
   * sound bump
   * emote player Exclaim
-  * music common/rival
-  * music common/assistant
+  * music sinnoh/rival
+  * music sinnoh/assistant
   * music area
   * warp RowanLab 7 15
   * endscene
@@ -44395,7 +44395,7 @@ way -
   Barry> Anyway, we'll battle another time. See you!
   * scene solaceon_town.The rival in Solaceon
   * emote player Exclaim
-  * music common/rival
+  * music sinnoh/rival
   * emote {rival} Exclaim
   * music area
   * endscene
@@ -44788,7 +44788,7 @@ way 0
   Cyrus> It changes nothing! I hold the power of Dialga and of Palkia. Whatever you are, you cannot...
   > The shadow closed over Cyrus and sank into the floor. Where it went down, the stone of Spear Pillar is gone.
   * scene spear_pillar.Spear Pillar
-  * music common/rival
+  * music sinnoh/rival
   * battle commander_mars_spear_pillar and commander_jupiter_spear_pillar with rival_spear_pillar_turtwig Won
   * fanfare FanfareHeal
   * music area
@@ -46225,7 +46225,7 @@ way -
   * sound bump
   * camera Shake
   * emote player Exclaim
-  * music common/rival
+  * music sinnoh/rival
   * emote {rival} Exclaim
   * sound door_close
   * music area
@@ -48407,7 +48407,7 @@ way -
   Dawn> Anyway... you'll do great at the Gym, Lucas!
   * scene veilstone_city.Crasher Wake in Veilstone
   * emote {assistant} Exclaim
-  * music common/assistant
+  * music sinnoh/assistant
   * music area
   * sound door_open
   * emote Crasher Wake Exclaim
@@ -48684,7 +48684,7 @@ from the trigger at 80,844 of Sinnoh
 way -
   Barry> There you are! This is it: Lake Verity. Even the sign says a Pokémon lives in it!
   Barry> Come on, let's go and find it!
-  * music common/rival
+  * music sinnoh/rival
   * warp LakeVerity 46 53
   = VAR_VERITY_LAKEFRONT_STATE 0 -> 1
 === vermilion.EusineByTheHarbour

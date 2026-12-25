@@ -1,4 +1,5 @@
 using System.Text.Json;
+using PokemonPlatinumEngine.Audio;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Overworld;
 
@@ -20,6 +21,17 @@ internal static class Fixtures
     {
         string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "maps", name + ".json");
         return JsonSerializer.Deserialize<MapFile>(File.ReadAllText(path), GameDataFiles.Json)!.ToMap();
+    }
+
+    /// <summary>
+    /// A song of Sinnoh's as it was in the DS sound before Sinnoh's were remade for the orchestra (2026-12-24), under
+    /// the id it had: <c>sinnoh/twinleaf</c> and <c>sinnoh/route201</c>, kept in <c>Fixtures/songs</c>. The hashes of the
+    /// DS sound and of the mixer were measured on them, so the engine goes on being held to the sample by them.
+    /// </summary>
+    public static Song DsSong(string id)
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "songs", id[(id.LastIndexOf('/') + 1)..] + ".mml");
+        return Mml.Parse(id, File.ReadAllText(path));
     }
 
     /// <summary>A map by name: one of the old maps if it names one, the game's own otherwise.</summary>

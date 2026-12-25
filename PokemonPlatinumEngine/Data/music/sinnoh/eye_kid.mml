@@ -1,0 +1,47 @@
+# A kid's eyes meet the player's, in Sinnoh: the bouncing skip of common/eye_kid on a xylophone, over plucked strings and a bassoon's
+# waddle (a low clarinet), with a muted trumpet that sticks its tongue out at the ends of the lines. Original composition for this game.
+title Eyes Meet! Kid (Sinnoh)
+tempo 160
+meter 4/4
+sound modern
+reverb 0.24
+room chamber 1
+
+# The xylophone
+track lead marimba vol=0.652 pan=0 rev=0.22
+  L v104 q7 o5 c8 e8 g8 e8 c8 e8 g4 | v104 q7 o5 a8 o6 c8 o5 a8 f8 a4 r4 | v104 q7 o5 g8 b8 o6 d8 o5 b8 g8 f8 e8 d8 | v104 q7 o5 c4 e4 c2 |
+  v104 q7 o5 e8 g8 o6 c8 o5 g8 e8 g8 o6 c4 | v104 q7 o6 c8 o5 a8 f8 a8 o6 c4 o5 a4 | v104 q7 o5 g8 a8 b8 o6 d8 o5 b8 g8 a8 b8 |
+  v104 q7 o6 c4 o5 g4 o6 c2 |
+
+# The piccolo runs along from the second half
+track fife piccolo vol=0.458 pan=0.3 rev=0.28
+  L r1 | r1 | r1 | r2. v84 q6 o4 g16 a16 b16 o5 c16 | v88 q5 o4 e8 g8 o5 c8 o4 g8 e8 g8 o5 c4 | v88 q5 o5 c8 o4 a8 f8 a8 o5 c4 o4 a4 |
+  v88 q5 o4 g8 a8 b8 o5 d8 o4 b8 g8 a8 b8 | v88 q5 o5 c4 o4 g4 o5 c2 |
+
+# The muted trumpet makes faces
+track cheek mutedtrumpet vol=0.581 pan=-0.28 rev=0.24
+  L r1 | r2. v98 q5 o5 c8 o4 a8 | r1 | r4. v98 q5 o4 g8 o5 c8 o4 g8 o5 e4 | r1 | r2. v98 q5 o5 f8 c8 | r1 | r4. v98 q5 o4 g8 o5 c8 e8 g4 |
+
+# Plucked strings off the beat
+track pluck pizzicato vol=0.352 pan=0.24 rev=0.2
+  L v92 r8 o4 (c e g)8 r8 o4 (c e g)8 r8 o4 (c e g)8 r8 o4 (c e g)8 | v92 r8 o4 (c f a)8 r8 o4 (c f a)8 r8 o4 (c f a)8 r8 o4 (c f a)8 |
+  v92 r8 o4 (d g b)8 r8 o4 (d g b)8 r8 o4 (d g b)8 r8 o4 (d g b)8 | v92 r8 o4 (c e g)8 r8 o4 (c e g)8 r8 o4 (c e g)8 r8 o4 (c e g)8 |
+  v92 r8 o4 (c e g)8 r8 o4 (c e g)8 r8 o4 (c e g)8 r8 o4 (c e g)8 | v92 r8 o4 (c f a)8 r8 o4 (c f a)8 r8 o4 (c f a)8 r8 o4 (c f a)8 |
+  v92 r8 o4 (d g b)8 r8 o4 (d g b)8 r8 o4 (d g b)8 r8 o4 (d g b)8 | v92 r8 o4 (c e g)8 r8 o4 (c e g)8 r8 o4 (c e g)8 r4 |
+
+# The bassoon waddles
+track waddle clarinet vol=0.441 pan=-0.14 rev=0.16
+  L v96 q4 o3 c4 g4 c4 g4 | v96 q4 o3 f4 c4 f4 c4 | v96 q4 o3 g4 d4 g4 d4 | v96 q4 o3 c4 g4 c4 g8 e8 | v96 q4 o3 c4 g4 c4 g4 | v96 q4 o3 f4 c4 f4 a4 |
+  v96 q4 o3 g4 d4 g4 b4 | v96 q4 o4 c4 o3 g4 c2 |
+
+# The basses pluck with it
+track bass pizzicato vol=0.546 pan=0 rev=0.1
+  L v96 o3 c4 g4 c4 g4 | v96 o3 f4 c4 f4 c4 | v96 o3 g4 d4 g4 d4 | v96 o3 c4 g4 c2 | v96 o3 c4 g4 c4 g4 | v96 o3 f4 c4 f4 a4 | v96 o3 g4 d4 g4 b4 |
+  v96 o3 c4 g4 c2 |
+
+# A toy drum and a woodblock
+track drums kit vol=0.405 rev=0.12
+  L v98 b8 v70 w8 v92 s8 v70 w8 v98 b8 b8 v92 s8 v70 w8 | v98 b8 v70 w8 v92 s8 v70 w8 v98 b8 v70 w8 v92 s8 v98 w8 |
+  v98 b8 v70 w8 v92 s8 v70 w8 v98 b8 b8 v92 s8 v70 w8 | v98 b8 v70 w8 v92 s8 v70 w8 v98 b8 v70 w8 v92 s8 v98 w8 |
+  v98 b8 v70 w8 v92 s8 v70 w8 v98 b8 b8 v92 s8 v70 w8 | v98 b8 v70 w8 v92 s8 v70 w8 v98 b8 v70 w8 v92 s8 v98 w8 |
+  v98 b8 v70 w8 v92 s8 v70 w8 v98 b8 b8 v92 s8 v70 w8 | v98 b8 v70 w8 v92 s8 v70 w8 v98 b8 v84 s16 s16 v100 (s b)8 r8 |

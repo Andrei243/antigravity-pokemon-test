@@ -30,7 +30,7 @@ script RivalRushesIn
   scene "The rival bursts in"
   sound "stairs"
   show rival
-  music "common/rival"
+  music "sinnoh/rival"
   emote rival exclaim
   speaker "{rival}"
   say "{player}! Did you see it? On TV, just now? The special on Professor Rowan!"

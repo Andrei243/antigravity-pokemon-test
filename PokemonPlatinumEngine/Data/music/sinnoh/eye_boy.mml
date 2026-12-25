@@ -1,0 +1,53 @@
+# A boy trainer's eyes meet the player's, in Sinnoh: the brisk, cheeky little march of common/eye_boy played by toy soldiers, a trumpet at
+# the head of a side drum, with a piccolo that has an answer for every rest. Original composition for this game.
+title Eyes Meet! Boy (Sinnoh)
+tempo 150
+meter 4/4
+sound modern
+reverb 0.24
+room chamber 1.1
+
+# The trumpet at the head of the column
+track lead trumpet vol=0.592 pan=0 rev=0.24
+  L v104 q6 o5 g8 g8 r8 g8 a8 b8 r4 | v104 q6 o6 d4 c8 o5 b8 a4 g4 | v104 q6 o5 e8 e8 r8 e8 f+8 g8 r4 | v104 q6 o5 a4 b8 a8 g2 |
+  v104 q6 o5 g8 g8 r8 g8 a8 b8 r4 | v104 q6 o6 d4 e8 d8 c4 o5 b4 | v104 q6 o5 a8 a8 r8 a8 b8 o6 c8 r4 | v104 q6 o6 d4 o5 b8 g8 g2 |
+
+# The piccolo: a cheeky answer in each rest, then the tune over the trumpet
+track fife piccolo vol=0.303 pan=0.3 rev=0.28
+  L v96 q6 r2. o5 d16 g16 b16 g16 | r1 | v96 q6 r2. o4 b16 o5 e16 g16 e16 | v96 q6 r2 o5 d16 e16 f+16 g16 a16 b16 o6 c16 d16 |
+  v92 q6 o4 g8 g8 r8 g8 a8 b8 o5 d16 g16 b16 g16 | v92 q6 o5 d4 e8 d8 c4 o4 b4 | v92 q6 o4 a8 a8 r8 a8 b8 o5 c8 o5 c16 e16 a16 o6 c16 |
+  v92 q6 o5 d4 o4 b8 g8 g2 |
+
+# A clarinet a third under, where the tune comes round again
+track second clarinet vol=0.319 pan=-0.3 rev=0.25
+  L r1 | v88 q6 o5 g4 e8 g8 f+4 d4 | r1 | v88 q6 o5 f+4 g8 f+8 d2 | v92 q6 o5 d8 d8 r8 d8 f+8 g8 r4 | v92 q6 o5 b4 o6 c8 o5 b8 g4 g4 |
+  v92 q6 o5 f+8 f+8 r8 f+8 g8 a8 r4 | v92 q6 o5 a4 g8 d8 d2 |
+
+# Horns under the second half
+track horns horn vol=0.303 pan=-0.18 rev=0.32
+  L r1 | r1 | r2 v84 q8 o4 b2 | v84 q8 o4 a2 g2 | v90 q8 o4 (d g)1 | v90 q8 o4 g4 (e g)4 (e g)4 (d g)4 | v90 q8 o4 (d f+)2 (e a)2 |
+  v96 q8 o4 (f+ a)4 (d g)2. |
+
+# Plucked strings off the beat
+track pluck pizzicato vol=0.319 pan=0.22 rev=0.22
+  L r8 o4 (d g b)8 r8 o4 (d g b)8 r8 o4 (d g b)8 r8 o4 (d g b)8 | r8 o4 (d g b)8 r8 o4 (d g b)8 r8 o4 (d f+ a)8 r8 o4 (d g b)8 |
+  r8 o4 (e g >c)8 r8 o4 (e g >c)8 r8 o4 (d g b)8 r8 o4 (d g b)8 | r8 o4 (d f+ a)8 r8 o4 (d f+ a)8 r8 o4 (d g b)8 r8 o4 (d g b)8 |
+  r8 o4 (d g b)8 r8 o4 (d g b)8 r8 o4 (d g b)8 r8 o4 (d g b)8 | r8 o4 (d g b)8 r8 o4 (e g >c)8 r8 o4 (e g >c)8 r8 o4 (d g b)8 |
+  r8 o4 (d f+ a)8 r8 o4 (d f+ a)8 r8 o4 (e a >c)8 r8 o4 (e a >c)8 | r8 o4 (d f+ a)8 r8 o4 (d g b)8 r8 o4 (d g b)8 r8 o4 (d g b)8 |
+
+# The basses mark time
+track bass contrabass vol=0.501 pan=-0.05 rev=0.1
+  L v100 q4 o3 g4 o3 g8 r8 o3 g4 o3 g8 r8 | v100 q4 o3 g4 o3 g8 r8 o4 d4 o3 g8 r8 | v100 q4 o4 c4 o4 c8 r8 o3 g4 o3 g8 r8 |
+  v100 q4 o4 d4 o4 d8 r8 o3 g4 o3 g8 r8 | v100 q4 o3 g4 o3 g8 r8 o3 g4 o3 g8 r8 | v100 q4 o3 g4 o4 c8 r8 o4 c4 o3 g8 r8 |
+  v100 q4 o4 d4 o4 d8 r8 o3 a4 o3 a8 r8 | v100 q4 o4 d4 o3 g8 r8 o3 g4 o3 g8 r8 |
+
+# The tuba on the same steps
+track tuba tuba double=bass beats=2 vol=0.303 pan=0.1 rev=0.1
+
+# Side drum, bass drum and a cymbal at the head of each half
+track drums kit vol=0.425 rev=0.14
+  L v104 (b c)8 v64 s16 s16 v96 s8 v64 s8 v100 (b s)8 v96 s8 v64 s16 s16 s16 s16 |
+  v100 b8 v64 s16 s16 v96 s8 v64 s8 v100 (b s)8 v96 s8 v64 s16 s16 s16 s16 | v100 b8 v64 s16 s16 v96 s8 v64 s8 v100 (b s)8 v96 s8 v64 s16 s16 s16 s16 |
+  v100 b8 v64 s16 s16 v96 s8 v64 s8 v100 (b s)8 v96 s8 v104 (b s)8 s8 | v104 (b c)8 v64 s16 s16 v96 s8 v64 s8 v100 (b s)8 v96 s8 v64 s16 s16 s16 s16 |
+  v100 b8 v64 s16 s16 v96 s8 v64 s8 v100 (b s)8 v96 s8 v64 s16 s16 s16 s16 | v100 b8 v64 s16 s16 v96 s8 v64 s8 v100 (b s)8 v96 s8 v64 s16 s16 s16 s16 |
+  v100 b8 v64 s16 s16 v96 s8 v64 s8 v104 (b s)8 v70 s16 s16 v84 s16 s16 v100 s16 s16 |

@@ -1,0 +1,55 @@
+# The Champion turns to face the player, in Sinnoh: the sweeping piano line of common/eye_champion, alone at first with a cello under it, then
+# the violins take it from the piano's hands and the horns, the choir and the drums rise behind them. Original composition for this game.
+title Eyes Meet! Champion (Sinnoh)
+tempo 104
+meter 4/4
+sound modern
+reverb 0.4
+room hall 2.4
+
+# The piano
+track lead piano vol=0.775 pan=-0.04 rev=0.36
+  L v106 q8 o5 e8 g8 b8 o6 e8 d8 o5 b8 g8 b8 | v106 q8 o6 c8 e8 g8 e8 d8 c8 o5 g8 o6 c8 | v106 q8 o6 c8 e8 a8 e8 c8 e8 o5 a8 o6 c8 |
+  v106 q8 o5 b8 o6 d+8 f+8 d+8 o5 b8 o6 d+8 f+8 a8 | v106 q8 o6 g4 e8 f+8 g4 b4 | v106 q8 o6 g4 e4 c4 e4 | v106 q8 o6 f+4 a4 d4 f+4 |
+  v106 q8 o6 f+2 d+2 |
+
+# The violins take the tune
+track violins orchestra vol=0.683 pan=-0.18 rev=0.4 width=1
+  L r1 | r1 | r1 | r2 v78 q8 o5 b2 | v104 q8 o6 g4 e8 f+8 g4 b4 | v104 q8 o6 g4 e4 c4 e4 | v104 q8 o6 f+4 a4 d4 f+4 | v104 q8 o6 f+2 d+2 |
+
+# The piano's left hand, once the tune broadens
+track left piano vol=0.406 pan=0.06 rev=0.34
+  L r1 | r1 | r1 | r1 | v92 q8 o3 e8 b8 o4 e8 g8 o3 e8 b8 o4 e8 g8 | v92 q8 o3 c8 g8 o4 c8 e8 o3 c8 g8 o4 c8 e8 |
+  v92 q8 o3 d8 a8 o4 d8 f+8 o3 d8 a8 o4 d8 f+8 | v92 q8 o3 b8 o4 f+8 b8 f+8 o3 b8 o4 f+8 b8 f+8 |
+
+# The cello, a line of its own
+track cello cello vol=0.554 pan=0.28 rev=0.36
+  L v98 q8 o4 g2. e4 | v98 q8 o4 e2 g2 | v98 q8 o4 a2. g4 | v98 q8 o4 f+2 d+4 f+4 | v98 q8 o4 g2 b2 | v98 q8 o5 c2 o4 g2 | v98 q8 o4 a2 f+2 |
+  v98 q8 o4 b2 o4 a4 f+4 |
+
+# The strings beneath
+track strings strings vol=0.351 pan=0.16 rev=0.44 width=1
+  L v84 q8 o4 (e g b)1 | v84 q8 o4 (e g >c)1 | v84 q8 o4 (e a >c)1 | v84 q8 o4 (d+ f+ b)1 | v94 q8 o4 (e g b)1 | v94 q8 o4 (e g >c)1 |
+  v94 q8 o4 (d f+ a)1 | v94 q8 o4 (d+ f+ b)1 |
+
+# The horns rise
+track horns horn vol=0.498 pan=-0.3 rev=0.4
+  L r1 | r1 | r1 | r2 v90 q8 o4 b4 a4 | v100 q8 o4 (e b)2 (g b)2 | v100 q8 o4 (g >c)2 (e g)2 | v100 q8 o4 (f+ a)2 (d a)2 | v104 q8 o4 (f+ b)2 (d+ f+)2 |
+
+# The choir
+track choir choir vol=0.369 pan=0.05 rev=0.48 width=1
+  L r1 | r1 | r1 | r1 | v94 q8 o4 (e b)1 | v94 q8 o4 (g >c)1 | v94 q8 o4 (f+ a)1 | v94 q8 o4 (f+ b)1 |
+
+# The basses
+track bass contrabass vol=0.572 rev=0.18
+  L v94 q8 o3 e1 | v94 q8 o3 c1 | v94 q8 o3 a1 | v94 q8 o3 b1 | v104 q8 o3 e2 e2 | v104 q8 o3 c2 c2 | v104 q8 o3 d2 d2 | v104 q8 o3 b2 b2 |
+
+# Timpani
+track timpani timpani vol=0.406 rev=0.34
+  L v92 o3 e4 r2. | v92 o3 c4 r2. | v92 o3 a4 r2. | v92 o3 b4 b8 b8 v60 b16 b16 v72 b16 b16 v86 b16 b16 v102 b16 b16 | v106 o3 e4 r4 r8 e8 e4 |
+  v106 o3 c4 r4 r8 c8 c4 | v106 o3 d4 r4 r8 d8 d4 | v106 o3 b4 b8 b8 b4 b4 |
+
+# A cymbal as the orchestra enters
+track cymbal kit vol=0.314 rev=0.36
+  L r1 | r1 | r1 | r2 v40 k16 k16 v50 k16 k16 v60 k16 k16 v72 k16 k16 | v96 (b c)4 r4 v84 b4 r4 | v84 b4 r4 b4 r4 | v90 b4 r4 b4 r4 |
+  v90 b4 r4 v96 b4 b4 |

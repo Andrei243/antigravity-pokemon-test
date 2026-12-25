@@ -1,7 +1,7 @@
 {
   "name": "PastoriaPokeMart",
   "displayName": "Poké Mart",
-  "bgmTrack": "common/pokemart",
+  "bgmTrack": "sinnoh/pokemart",
   "interior": "PokeMart",
   "trees": "Round",
   "width": 12,

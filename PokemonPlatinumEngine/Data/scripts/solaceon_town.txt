@@ -10,7 +10,7 @@
 script RivalInTown
   scene "The rival in Solaceon"
   emote player exclaim
-  music "common/rival"
+  music "sinnoh/rival"
   clearflag FLAG_HIDE_SOLACEON_TOWN_RIVAL
   if var PLAYER_X == 557 place rival 557 661 down
   if var PLAYER_X == 558 place rival 558 661 down

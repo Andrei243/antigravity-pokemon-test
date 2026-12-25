@@ -215,7 +215,7 @@ public class VictoryRoadAndTheHallOfFameTests
 
         game.Facing = Direction.Up;
         var scene = StepOnto(game, x, 4, "RivalBeforeTheDoor");
-        Assert.Contains("music common/rival", scene.Log);
+        Assert.Contains("music sinnoh/rival", scene.Log);
         // He battles with the team that goes with the player's starter
         Assert.Contains($"battle rival_pokemon_league_{StoryState.Starters[starter].ToLowerInvariant()} Won", scene.Log);
         Assert.Contains(scene.Transcript, l => l.Speaker == OpeningTests.Game.Rival && l.Text.Contains("Elite Four"));

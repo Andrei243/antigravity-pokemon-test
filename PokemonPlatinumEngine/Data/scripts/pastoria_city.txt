@@ -32,7 +32,7 @@ label WakeComesOut
   place player 589 828 down
   place rival 595 819 down
   show rival
-  music "common/rival"
+  music "sinnoh/rival"
   walk rival down 9 left 5 fast
   face player right
   speaker "{rival}"
@@ -107,7 +107,7 @@ script RivalBattle
   walk rival down 9 fast
   face rival left
   emote rival exclaim
-  music "common/rival"
+  music "sinnoh/rival"
   walk rival left 4 fast
   face player right
   speaker "{rival}"

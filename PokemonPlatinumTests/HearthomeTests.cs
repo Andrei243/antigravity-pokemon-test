@@ -67,7 +67,7 @@ public class HearthomeTests
         Assert.Contains(scene.Asked, a => a.Question.Contains("Which hand"));
         Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("Vs. Seeker")!));
         Assert.Contains(PoketchApp.DowsingMachine, scene.Poketch.Apps);
-        Assert.Contains("music common/assistant", scene.Log);
+        Assert.Contains("music sinnoh/assistant", scene.Log);
         Assert.Equal(1, game.Story.Var("VAR_ROUTE_207_COUNTERPART_TRIGGER_STATE"));
         Assert.Null(game.Present("counterpart", "route_207"));
         Assert.False(game.Fires("Assistant"));

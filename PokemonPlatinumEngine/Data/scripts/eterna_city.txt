@@ -114,7 +114,7 @@ script Bump
   walk rival right 1 fast
   sound "bump"
   text "Thud!!"
-  music "common/rival"
+  music "sinnoh/rival"
   speaker "{rival}"
   say "Ow! Oh, it's you, {player}! You've come to see the Pokémon statue too, right? Come on, I'll show you the way!"
   return

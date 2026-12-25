@@ -1,0 +1,116 @@
+# Victory over a trainer in Sinnoh: the shared proud fanfare and bouncing tune (common/victory_trainer) as a parade home, the brass on the tune, the violins
+# running and the field drum turning under it, and eight new bars in B flat for the horns and the cellos. Original composition for this game.
+title Victory! Trainer (Sinnoh)
+tempo 150
+meter 4/4
+sound modern
+reverb 0.24
+room hall 1.5
+
+# The brass carries the tune
+track lead brass vol=0.66 pan=0.04 rev=0.24
+  v110 q7 o5 c8 r16 c16 c8 r8 f4 a4 | v110 q7 o6 c2. r4 | 
+  L v100 q7 o5 a4 f8 a8 o6 c4 o5 b-8 a8 | v100 q7 o5 f4. d8 a2 | v100 q7 o5 b-4 o6 d8 f8 d4 o5 b-4 | v100 q7 o6 c2 o5 g4 e4 | v100 q7 o5 a4 o6 c8 f8 a4 f4 | 
+  v100 q7 o6 f4 e8 d8 o5 a4 o6 d4 | v100 q7 o6 d4 c8 o5 b-8 g4 f4 | v100 q7 o5 e4 g4 b-4 o6 c4 | v104 q7 o6 d2 f2 | v104 q7 o6 e2 c4 o5 g4 | 
+  v104 q7 o5 a4 o6 c4 e4 o5 a4 | v104 q7 o6 d2. f4 | v104 q7 o6 g4 f8 d8 o5 b-4 g4 | v104 q7 o6 e4. d8 c4 o5 g4 | v104 q7 o6 f2 c4 o5 a4 | v104 q7 o5 g4 b-4 o6 c4 e4 | 
+  [ r1 | ]8 
+
+# The trumpets call back
+track trumpets trumpet vol=0.45 pan=0.3 rev=0.24
+  v104 q7 o5 g8 r16 g16 g8 r8 a4 o6 c4 | v104 q7 o6 f2. r4 | 
+  L r2. v88 q5 o5 f16 f16 a8 | r2. v88 q5 o5 d16 d16 f8 | r2. v88 q5 o5 f16 f16 b-8 | r2. v88 q5 o5 g16 g16 o6 c8 | r2. v88 q5 o5 a16 a16 o6 c8 | 
+  r2. v88 q5 o5 f16 f16 a8 | r2. v88 q5 o5 g16 g16 b-8 | r2 r8 v88 q5 o5 e8 g8 b-8 | v90 q8 o5 b-2 f2 | v90 q8 o5 g2 e2 | v90 q8 o5 e2 c2 | v90 q8 o5 f2 a2 | 
+  v90 q8 o5 g2 d2 | v90 q8 o5 g2 e2 | v98 q8 o5 a2 o6 c2 | v98 q8 o6 b-2 g2 | [ r1 | ]8 
+
+# The violins
+track violins orchestra vol=0.46 pan=-0.24 rev=0.32 width=1
+  v96 q7 o5 c8 r16 c16 c8 r8 f4 a4 | v96 q7 o6 c2. r4 | 
+  L v78 q7 o5 a4 f8 a8 o6 c4 o5 b-8 a8 | v78 q7 o5 f4. d8 a2 | v78 q7 o5 b-4 o6 d8 f8 d4 o5 b-4 | v78 q7 o6 c2 o5 g4 e4 | v78 q7 o5 a4 o6 c8 f8 a4 f4 | 
+  v78 q7 o6 f4 e8 d8 o5 a4 o6 d4 | v78 q7 o6 d4 c8 o5 b-8 g4 f4 | v78 q7 o5 e4 g4 b-4 o6 c4 | v92 q7 o7 d2 f2 | v92 q7 o7 e2 c4 o6 g4 | v92 q7 o6 a4 o7 c4 e4 o6 a4 | 
+  v92 q7 o7 d2. f4 | v92 q7 o7 g4 f8 d8 o6 b-4 g4 | v92 q7 o7 e4. d8 c4 o6 g4 | v92 q7 o7 f2 c4 o6 a4 | v92 q7 o6 g4 b-4 o7 c4 e4 | v74 q8 o5 f2 b-2 | v74 q8 o5 a2 f2 | 
+  v74 q8 o5 g2 b-2 | v74 q8 o5 a2 f2 | v86 q8 o5 b-2 g2 | v86 q8 o5 f2 b-2 | v96 q8 o5 b-2 o6 d2 | v96 q8 o6 c4 o5 b-4 g8 a8 b-8 o6 c8 | 
+
+# The horns, who have the new bars
+track horns horn vol=0.68 pan=-0.32 rev=0.32
+  v100 q7 o4 e8 r16 e16 e8 r8 a4 a4 | v100 q8 o4 a2. r4 | 
+  L [ r1 | ]16 v104 q8 o4 d4 f4 b-4 o5 d4 | v104 q8 o5 c2 o4 a4 f4 | v104 q8 o4 b-4. o5 c8 d4 g4 | v104 q8 o5 f2 d4 o4 a4 | v104 q8 o5 e-4. f8 g4 e-4 | 
+  v104 q8 o5 d4 f4 b-2 | v104 q8 o5 g4 b-4 a4 g4 | v104 q8 o5 e2 c4 r4 | 
+
+track hornsunder horn vol=0.44 pan=-0.36 rev=0.3
+  [ r1 | ]2 
+  L v84 q8 o4 c2 o3 a2 | v84 q8 o3 a2 a2 | v84 q8 o3 b-2 o4 d2 | v84 q8 o4 e2 g2 | v84 q8 o4 a2 a2 | v84 q8 o4 a2 f2 | v84 q8 o4 g2 d2 | v84 q8 o4 e2 g2 | 
+  v84 q8 o4 f2 d2 | v84 q8 o4 e2 e2 | v84 q8 o4 e2 c2 | v84 q8 o3 a2 a2 | v84 q8 o3 b-2 o4 d2 | v84 q8 o4 e2 e2 | v84 q8 o4 f2 f2 | v84 q8 o4 e2 g2 | [ r1 | ]8 
+
+track celli cello vol=0.52 pan=0.3 rev=0.26
+  [ r1 | ]2 
+  L [ r1 | ]16 v104 q8 o3 d4 f4 b-4 o4 d4 | v104 q8 o4 c2 o3 a4 f4 | v104 q8 o3 b-4. o4 c8 d4 g4 | v104 q8 o4 f2 d4 o3 a4 | v104 q8 o4 e-4. f8 g4 e-4 | 
+  v104 q8 o4 d4 f4 b-2 | v104 q8 o4 g4 b-4 a4 g4 | v104 q8 o4 e2 c4 r4 | 
+
+# Short bows, running
+track runs fiddle vol=0.52 pan=-0.44 rev=0.18
+  [ r1 | ]2 
+  L v92 q5 o4 f16 v76 o5 c16 o4 a16 o5 c16 v92 f16 v76 c16 o4 a16 o5 c16 v92 o4 f16 v76 o5 c16 o4 a16 o5 c16 v92 f16 v76 c16 o4 a16 o5 c16 | 
+  v92 q5 o4 d16 v76 a16 f16 a16 v92 o5 d16 v76 o4 a16 f16 a16 v92 d16 v76 a16 f16 a16 v92 o5 d16 v76 o4 a16 f16 a16 | 
+  v92 q5 o3 b-16 v76 o4 f16 d16 f16 v92 b-16 v76 f16 d16 f16 v92 o3 b-16 v76 o4 f16 d16 f16 v92 b-16 v76 f16 d16 f16 | 
+  v92 q5 o4 c16 v76 g16 e16 g16 v92 o5 c16 v76 o4 g16 e16 g16 v92 c16 v76 g16 e16 g16 v92 o5 c16 v76 o4 g16 e16 g16 | 
+  v92 q5 o4 f16 v76 o5 c16 o4 a16 o5 c16 v92 f16 v76 c16 o4 a16 o5 c16 v92 o4 f16 v76 o5 c16 o4 a16 o5 c16 v92 f16 v76 c16 o4 a16 o5 c16 | 
+  v92 q5 o4 d16 v76 a16 f16 a16 v92 o5 d16 v76 o4 a16 f16 a16 v92 d16 v76 a16 f16 a16 v92 o5 d16 v76 o4 a16 f16 a16 | 
+  v92 q5 o4 g16 v76 o5 d16 o4 b-16 o5 d16 v92 g16 v76 d16 o4 b-16 o5 d16 v92 o4 g16 v76 o5 d16 o4 b-16 o5 d16 v92 g16 v76 d16 o4 b-16 o5 d16 | 
+  v92 q5 o4 c16 v76 g16 e16 g16 v92 o5 c16 v76 o4 g16 e16 g16 v92 c16 v76 g16 e16 g16 v92 o5 c16 v76 o4 g16 e16 g16 | 
+  v96 q5 o3 b-16 v80 o4 d16 f16 b-16 o5 d16 o4 b-16 f16 d16 v96 o3 b-16 v80 o4 d16 f16 b-16 f16 d16 f16 d16 | 
+  v96 q5 o4 c16 v80 e16 g16 o5 c16 e16 c16 o4 g16 e16 v96 c16 v80 e16 g16 o5 c16 o4 g16 e16 g16 e16 | 
+  v96 q5 o3 a16 v80 o4 c16 e16 a16 o5 c16 o4 a16 e16 c16 v96 o3 a16 v80 o4 c16 e16 a16 e16 c16 e16 c16 | 
+  v96 q5 o4 d16 v80 f16 a16 o5 d16 f16 d16 o4 a16 f16 v96 d16 v80 f16 a16 o5 d16 o4 a16 f16 a16 f16 | 
+  v96 q5 o4 g16 v80 b-16 o5 d16 g16 b-16 g16 d16 o4 b-16 v96 g16 v80 b-16 o5 d16 g16 d16 o4 b-16 o5 d16 o4 b-16 | 
+  v96 q5 o4 c16 v80 e16 g16 o5 c16 e16 c16 o4 g16 e16 v96 c16 v80 e16 g16 o5 c16 o4 g16 e16 g16 e16 | 
+  v96 q5 o4 f16 v80 a16 o5 c16 f16 a16 f16 c16 o4 a16 v96 f16 v80 a16 o5 c16 f16 c16 o4 a16 o5 c16 o4 a16 | 
+  v96 q5 o4 c16 v80 e16 g16 o5 c16 e16 c16 o4 g16 e16 v96 c16 v80 e16 g16 o5 c16 o4 g16 e16 g16 e16 | [ r1 | ]8 
+
+track clarinets clarinet vol=0.59 pan=0.34 rev=0.28
+  [ r1 | ]2 
+  L [ r1 | ]16 v84 q6 o3 b-8 o4 d8 f8 b-8 o5 d8 o4 b-8 f8 d8 | v84 q6 o4 f8 a8 o5 c8 f8 a8 f8 c8 o4 a8 | v84 q6 o4 g8 b-8 o5 d8 g8 b-8 g8 d8 o4 b-8 | 
+  v84 q6 o4 d8 f8 a8 o5 d8 f8 d8 o4 a8 f8 | v84 q6 o4 e-8 g8 b-8 o5 e-8 g8 e-8 o4 b-8 g8 | v84 q6 o3 b-8 o4 d8 f8 b-8 o5 d8 o4 b-8 f8 d8 | 
+  v84 q6 o4 g8 b-8 o5 d8 g8 r8 g8 d8 o4 b-8 | v84 q6 o4 c8 e8 g8 o5 c8 e8 c8 o4 g8 e8 | 
+
+track stabs brass vol=0.42 pan=-0.18 rev=0.2
+  v104 q5 o4 (c e)8 r16 (c e)16 (c e)8 r8 (c f)4 (f a)4 | v104 q8 o4 (f a)2. r4 | 
+  L r8 v90 q4 o4 (c f)8 r8 (c f)8 (c f)8 r4. | [ r8 v90 q4 o4 (d f)8 r8 (d f)8 (d f)8 r4. | ]2 r8 v90 q4 o4 (c e)8 r8 (c e)8 (c e)8 r4. | 
+  r8 v90 q4 o4 (c f)8 r8 (c f)8 (c f)8 r4. | r8 v90 q4 o4 (d f)8 r8 (d f)8 (d f)8 r4. | r8 v90 q4 o3 (b- > d)8 r8 (b- > d)8 (b- > d)8 r4. | 
+  r8 v90 q4 o3 (b- > e)8 r8 (b- > e)8 (b- > e)8 r4. | r8 v94 q4 o4 (d f)8 r8 (d f)8 (d f)8 r4. | [ r8 v94 q4 o4 (c e)8 r8 (c e)8 (c e)8 r4. | ]2 
+  r8 v94 q4 o4 (d f)8 r8 (d f)8 (d f)8 r4. | r8 v94 q4 o3 (b- > d)8 r8 (b- > d)8 (b- > d)8 r4. | r8 v94 q4 o4 (c e)8 r8 (c e)8 (c e)8 r4. | 
+  r8 v94 q4 o4 (c f)8 r8 (c f)8 (c f)8 r4. | r8 v94 q4 o3 (b- > e)8 r8 (b- > e)8 (b- > e)8 r4. | [ r1 | ]8 
+
+track strings orchestra vol=0.28 pan=0.05 rev=0.34 width=1
+  v90 q8 o4 (c e g)2 (c f a)2 | v90 q8 o4 (c f a)2. r4 | 
+  L v82 q8 o3 (a > c)1 | v82 q8 o3 (a > d)1 | v82 q8 o3 (b- > d)1 | v82 q8 o4 (c e)1 | v82 q8 o3 (a > c)1 | v82 q8 o3 (a > d)1 | v82 q8 o3 (b- > d)1 | 
+  v82 q8 o3 (b- > e)1 | v88 q8 o3 (f b- > d)1 | v88 q8 o3 (g > c e)1 | v88 q8 o3 (a > c e)1 | v88 q8 o3 (f a > d)1 | v88 q8 o3 (g b- > d)1 | v88 q8 o3 (g > c e)1 | 
+  v88 q8 o3 (f a > c)1 | v88 q8 o3 (g b- > e)1 | v82 q8 o3 (b- > d)1 | v82 q8 o3 (a > c)1 | v82 q8 o3 (b- > d)1 | v82 q8 o3 (a > d)1 | v82 q8 o3 (b- > e-)1 | 
+  [ v82 q8 o3 (b- > d)1 | ]2 v82 q8 o3 (b- > e)1 | 
+
+track bass contrabass vol=0.7 rev=0.12
+  v106 q6 o3 c8 r16 c16 c8 r8 f4 c4 | v106 q8 o3 f2. r4 | 
+  L v96 q6 o2 f4 o3 c4 o2 f4 o3 c4 | v96 q6 o3 d4 a4 d4 a4 | v96 q6 o2 b-4 o3 f4 o2 b-4 o3 f4 | v96 q6 o3 c4 g4 c4 g4 | v96 q6 o2 f4 o3 c4 o2 f4 o3 c4 | 
+  v96 q6 o3 d4 a4 d4 a4 | v96 q6 o2 g4 o3 d4 o2 g4 o3 d4 | v96 q6 o3 c4 g4 c4 g4 | v100 q6 o2 b-4 o3 f4 o2 b-4 o3 f4 | v100 q6 o3 c4 g4 c4 g4 | 
+  v100 q6 o2 a4 o3 e4 o2 a4 o3 e4 | v100 q6 o3 d4 a4 d4 a4 | v100 q6 o2 g4 o3 d4 o2 g4 o3 d4 | v100 q6 o3 c4 g4 c4 g4 | v100 q6 o2 f4 o3 c4 o2 f4 o3 c4 | 
+  v100 q6 o3 c4 g4 c4 g4 | v88 q7 o2 b-2 o3 f2 | v88 q7 o2 a2 o3 c2 | v88 q7 o2 g2 o3 d2 | v88 q7 o3 d2 a2 | v88 q7 o3 e-2 b-2 | v88 q7 o3 d2 f2 | v88 q7 o2 g2 o3 d2 | 
+  v88 q7 o3 c2 g2 | 
+
+track timpani timpani vol=0.46 rev=0.22
+  v106 q7 o4 c8 r16 c16 c8 r8 o3 f4 o4 c4 | v106 q7 o3 f4 r2 v88 o4 c8 c8 | 
+  L v100 q7 o3 f4 r2. | v100 q7 o3 d4 r2. | v100 q7 o3 b-4 r2. | v100 q7 o4 c4 r4 c4 r4 | v100 q7 o3 f4 r2. | v100 q7 o3 d4 r2. | v100 q7 o3 g4 r2. | 
+  v100 q7 o4 c4 r4 c8 c8 c4 | v102 q7 o3 b-4 r2. | v102 q7 o4 c4 r2. | v102 q7 o3 a4 r2. | v102 q7 o3 d4 r2. | v102 q7 o3 g4 r2. | v102 q7 o4 c4 r2. | 
+  v102 q7 o3 f4 r4 o4 c4 r4 | v102 q7 o4 c4 c4 c8 c8 c8 c8 | [ r1 | ]4 v92 q7 o4 e-4 r2. | v92 q7 o4 d4 r2. | v92 q7 o3 g4 r4 g4 r4 | 
+  v92 q7 o4 c4 r4 v84 c16 c16 c16 c16 v104 c16 c16 c16 c16 | 
+
+# A field drum
+track drums kit vol=0.46 rev=0.16
+  v106 q7 b8 v90 s16 s16 v102 s8 r8 b4 b4 | v112 q7 (b c)2 r8 v80 s16 s16 s8 s8 | 
+  L 
+  [ v106 q7 (b c)4 v96 s8 v74 s16 s16 v98 b8 b8 v96 s8 v74 s16 s16 | v98 q7 b8 v74 s16 s16 v96 s8 v74 s16 s16 v98 b8 v74 s16 s16 v96 s8 s8 | v98 q7 b8 v74 s16 s16 v96 s8 v74 s16 s16 v98 b8 b8 v96 s8 v74 s16 s16 | v98 q7 b8 v74 s16 s16 v96 s8 v74 s16 s16 v98 b8 v74 s16 s16 v96 s8 s8 | v98 q7 b8 v74 s16 s16 v96 s8 v74 s16 s16 v98 b8 b8 v96 s8 v74 s16 s16 | v98 q7 b8 v74 s16 s16 v96 s8 v74 s16 s16 v98 b8 v74 s16 s16 v96 s8 s8 | v98 q7 b8 v74 s16 s16 v96 s8 v74 s16 s16 v98 b8 b8 v96 s8 v74 s16 s16 | v70 q7 s16 s16 s16 s16 v82 s16 s16 s16 s16 v94 s16 s16 s16 s16 v106 s16 s16 s16 s16 | ]2 
+  [ v84 q7 b8 v56 s16 s16 s8 s8 v80 b8 v56 s8 s8 s8 | ]4 [ v98 q7 b8 v74 s16 s16 v96 s8 v74 s16 s16 v98 b8 v74 s16 s16 v96 s8 s8 | ]3 
+  v64 q7 s32 s32 s32 s32 s32 s32 s32 s32 v76 s32 s32 s32 s32 s32 s32 s32 s32 v90 s32 s32 s32 s32 s32 s32 s32 s32 v104 s32 s32 s32 s32 s32 s32 s32 s32 | 
+
+track glock glockenspiel vol=0.29 pan=0.4 rev=0.34
+  r2 v90 q7 o5 a4 o6 c4 | v90 q7 o6 f4 c4 o5 a4 r4 | 
+  L [ r1 | ]8 v84 q7 o6 d2 f2 | v84 q7 o6 e2 c4 o5 g4 | v84 q7 o5 a4 o6 c4 e4 o5 a4 | v84 q7 o6 d2. f4 | v84 q7 o6 g4 f8 d8 o5 b-4 g4 | v84 q7 o6 e4. d8 c4 o5 g4 | 
+  v84 q7 o6 f2 c4 o5 a4 | v84 q7 o5 g4 b-4 o6 c4 e4 | [ r1 | ]8 

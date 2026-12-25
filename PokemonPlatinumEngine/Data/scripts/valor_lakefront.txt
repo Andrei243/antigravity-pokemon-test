@@ -80,7 +80,7 @@ label Gone
   if facing right place rival 723 779 up
   clearflag FLAG_HIDE_VALOR_LAKEFRONT_RIVAL
   show rival
-  music "common/rival"
+  music "sinnoh/rival"
   walk rival up 10 fast
   if facing left face rival right
   if not facing left face rival left

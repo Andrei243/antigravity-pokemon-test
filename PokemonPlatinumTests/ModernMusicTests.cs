@@ -21,7 +21,7 @@ public class ModernMusicTests
     private static string DsHash(string id, bool night = false, bool lowHp = false)
     {
         var player = new SongPlayer { Agitated = lowHp };
-        player.Start(MusicLibrary.Get(id)!, night);
+        player.Start(id == "sinnoh/twinleaf" ? Fixtures.DsSong(id) : MusicLibrary.Get(id)!, night);
         var buffer = new float[Synthesizer.DsRate * 2 * 6];
         for (int done = 0; done < buffer.Length; done += 2048) player.Render(buffer.AsSpan(done, Math.Min(2048, buffer.Length - done)), 1f);
         return Hash(buffer);
@@ -92,7 +92,7 @@ public class ModernMusicTests
         Assert.Equal(new[] { Drum.HighConga, Drum.LowConga, Drum.Bongo, Drum.WoodBlock }, made.Tracks[1].Notes.Select(n => (Drum)n.Key));
 
         // A song that names neither is today's: no sound, no room, every track at full width
-        var plain = MusicLibrary.Get("sinnoh/twinleaf")!;
+        var plain = Fixtures.DsSong("sinnoh/twinleaf");
         Assert.Null(plain.Sound);
         Assert.Null(plain.Room);
         Assert.All(plain.Tracks, t => Assert.Equal(1f, t.Width));
@@ -104,11 +104,15 @@ public class ModernMusicTests
     }
 
     [Fact]
-    public void TestOnlyTheLaterLegendariesAndTheTitleNameASoundInTheirHeader()
+    public void TestOnlyTheLaterLegendariesTheTitleAndSinnohsRemadeSongsNameASoundInTheirHeader()
     {
         // MU0 to MU6 named no sound in a song's header (a region's file names its folder's); MU7's later legendaries,
-        // which live in common/legendary, name the modern sound in their own, and so do the title's two (2026-12-24); no other song does
-        Assert.All(MusicLibrary.All, s => Assert.Equal(IsLaterLegendary(s.Id) || IsTheTitles(s.Id) ? SynthSound.Modern : (SynthSound?)null, s.Sound));
+        // which live in common/legendary, name the modern sound in their own, and so do the title's two and Sinnoh's
+        // remade ones (2026-12-24); no other song does
+        Assert.All(MusicLibrary.All, s => Assert.Equal(IsLaterLegendary(s.Id) || IsTheTitles(s.Id) || IsSinnohsRemade(s.Id) ? SynthSound.Modern : (SynthSound?)null, s.Sound));
+        Assert.All(SinnohsRemade, id => Assert.True(MusicLibrary.Exists(id), id));
+        // and Sinnoh's folder holds no other song of notes
+        Assert.Equal(SinnohsRemade.Order(), MusicLibrary.Ids.Where(id => id.StartsWith("sinnoh/") && MusicLibrary.Get(id) != null).Order());
     }
 
     /// <summary>
@@ -128,6 +132,43 @@ public class ModernMusicTests
 
     /// <summary>The title's two songs, the opening's and the menu's: the game's own front, no region's, in the modern sound since 2026-12-24.</summary>
     public static bool IsTheTitles(string id) => id is "common/title" or "common/title_menu";
+
+    /// <summary>
+    /// Sinnoh's songs remade for an orchestra on 2026-12-24 and 25, in the modern sound by their own header: every town, route
+    /// and place of its folder, its own nine battle themes, its own versions of ten of the everyday songs, of every eye theme,
+    /// victory and fanfare, and the themes of its fourteen legendary and mythical Pokémon.
+    /// </summary>
+    public static readonly string[] SinnohsRemade =
+        new[]
+        {
+            "twinleaf", "sandgem", "jubilife", "oreburgh", "floaroma", "eterna", "hearthome", "solaceon",
+            "route201", "route202", "route203", "route205", "route206", "route209", "route210", "route216",
+            "battle_wild", "battle_trainer", "battle_gym", "battle_rival", "battle_galactic", "battle_galactic_boss",
+            "battle_elite_four", "battle_champion",
+            "canalave", "celestic", "pastoria", "snowpoint", "sunyshore", "veilstone", "amity_square", "lab", "lake", "valor",
+            "cave", "forest", "mine", "mt_coronet", "great_marsh", "distortion_world", "turnback_cave", "spear_pillar",
+            "victory_road", "pokemon_league",
+            "pokecenter", "pokemart", "gym", "surf", "bicycle", "evolution", "rowan", "intro", "assistant", "rival",
+            "eye_boy", "eye_girl", "eye_kid", "eye_lady", "eye_rich", "eye_mountain", "eye_fighter", "eye_sport", "eye_fun",
+            "eye_mystery", "eye_sailor", "eye_galactic", "eye_ace", "eye_elite_four", "eye_champion",
+            "victory_wild", "victory_trainer", "victory_gym", "victory_galactic", "victory_galactic_boss", "victory_elite_four",
+            "victory_champion",
+            "fanfare_heal", "fanfare_item", "fanfare_levelup", "fanfare_pokemon", "fanfare_evolution", "fanfare_badge",
+            "fanfare_tm", "fanfare_keyitem", "fanfare_medal",
+            "battle_legendary", "legendary/uxie", "legendary/mesprit", "legendary/azelf", "legendary/dialga", "legendary/palkia",
+            "legendary/heatran", "legendary/regigigas", "legendary/giratina", "legendary/cresselia", "legendary/phione",
+            "legendary/manaphy", "legendary/darkrai", "legendary/shaymin", "legendary/arceus",
+        }.Select(name => "sinnoh/" + name).ToArray();
+
+    public static bool IsSinnohsRemade(string id) => SinnohsRemade.Contains(id);
+
+    /// <summary>The battle themes of Sinnoh's legendary and mythical Pokémon, and its legendary battle's.</summary>
+    public static IEnumerable<object[]> SinnohsLegends() =>
+        SinnohsRemade.Where(id => id.StartsWith("sinnoh/legendary/") || id == "sinnoh/battle_legendary").Select(id => new object[] { id });
+
+    [Theory]
+    [MemberData(nameof(SinnohsLegends))]
+    public void TestEachOfSinnohsLegendsRendersCleanlyInEveryArrangement(string id) => AssertCleanInEveryArrangement(id, battle: true);
 
     public static bool IsLaterLegendary(string id) =>
         id.StartsWith("common/legendary/") && LaterLegendaryKeys.Contains(id["common/legendary/".Length..]);

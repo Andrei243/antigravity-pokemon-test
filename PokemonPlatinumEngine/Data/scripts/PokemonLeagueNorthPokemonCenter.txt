@@ -78,7 +78,7 @@ label Short
 script RivalBeforeTheDoor
   scene "The rival before the door"
   show rival
-  music "common/rival"
+  music "sinnoh/rival"
   if var PLAYER_X == 10 walk rival up 4 left 1 up 3 fast
   if var PLAYER_X == 11 walk rival up 7 fast
   if var PLAYER_X == 12 walk rival up 4 right 1 up 3 fast

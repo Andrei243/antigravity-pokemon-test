@@ -19,7 +19,7 @@ script ToTheGym
   speaker "Boy"
   say "Hey! You're a Trainer, right? You've come for the Gym? I knew it!"
   say "I'll show you the way. Follow me!"
-  music "common/assistant"
+  music "sinnoh/assistant"
   fade out
   place youngster 281 759 up
   place player 282 759 up
@@ -57,7 +57,7 @@ script RivalOnTheWayOut
   if var PLAYER_Y == 750 place rival 258 750 right
   if var PLAYER_Y == 751 place rival 258 751 right
   show rival
-  music "common/rival"
+  music "sinnoh/rival"
   walk rival right 3 fast
   emote rival exclaim
   face player rival
