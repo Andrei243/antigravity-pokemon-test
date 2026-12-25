@@ -1,5 +1,95 @@
 {
   "people": {
+    "levincia_town_1": {
+      "name": {
+        "en": [
+          "Streamer"
+        ],
+        "text": [
+          "Streamer"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Eleven people watched my last battle. Ten of them were my cousin."
+        ],
+        "text": [
+          "Ultima mea luptă a fost urmărită de unsprezece oameni. Zece erau vărul meu."
+        ]
+      }
+    },
+    "levincia_town_2": {
+      "name": {
+        "en": [
+          "Fan"
+        ],
+        "text": [
+          "Fană"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Iono waved at me! Well, at the building behind me. I live there, so it counts!"
+        ],
+        "text": [
+          "Iono mi-a făcut cu mâna! Mă rog, clădirii din spatele meu. Eu locuiesc acolo, deci se pune!"
+        ]
+      }
+    },
+    "levincia_town_3": {
+      "name": {
+        "en": [
+          "Engineer"
+        ],
+        "text": [
+          "Inginer"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The whole seafront runs on the wind offshore. When it's calm, we ask the Bellibolt nicely."
+        ],
+        "text": [
+          "Toată faleza merge cu vântul din larg. Când nu bate, îi rugăm frumos pe Bellibolt."
+        ]
+      }
+    },
+    "levincia_town_4": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Clientă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I came for socks. I've been here three days."
+        ],
+        "text": [
+          "Am venit după șosete. Sunt aici de trei zile."
+        ]
+      }
+    },
+    "levincia_town_5": {
+      "name": {
+        "en": [
+          "Fisherman"
+        ],
+        "text": [
+          "Pescar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "At night the signs light up the water and the Finizen come to look. Best fishing there is, if you don't mind an audience."
+        ],
+        "text": [
+          "Noaptea, reclamele luminează apa și Finizen vin să se uite. Cel mai bun pescuit, dacă nu te deranjează publicul."
+        ]
+      }
+    },
     "snack_raikou": {
       "name": {
         "en": [

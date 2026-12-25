@@ -51,6 +51,30 @@
     { "name": "rose_tower_shut", "box": { "min": [92, 23, -1693], "max": [100, 30, -1691] }, "script": "TowerShut" }
   ],
   "solids": [
+    // The town filled out (2026-12-25)
+    {"name": "a tenement of the town, 1", "min": [-77.0, 25.5, -1670.0], "max": [-61.0, 41.0, -1658.0], "building": {"kind": "apartments", "town": "boulevard", "storeys": 4, "faces": "up"}},
+    {"name": "a tenement of the town, 2", "min": [-66.0, 25.5, -1693.0], "max": [-54.0, 41.0, -1677.0], "building": {"kind": "apartments", "town": "townhouse", "storeys": 4, "faces": "left"}},
+    {"name": "the tailor shop of the town, 3", "min": [-104.0, 25.5, -1694.0], "max": [-94.0, 35.0, -1682.0], "building": {"kind": "shop", "town": "boulevard", "storeys": 2, "sign": "TAILOR", "faces": "right"}},
+    {"name": "an office of the town, 4", "min": [-98.0, 25.5, -1712.5], "max": [-82.0, 44.0, -1699.5], "building": {"kind": "office", "town": "city", "storeys": 5}},
+    {"name": "a tenement of the town, 5", "min": [-123.5, 25.5, -1692.0], "max": [-110.5, 41.0, -1678.0], "building": {"kind": "apartments", "town": "brick", "storeys": 4, "faces": "right"}},
+    {"name": "the museum shop of the town, 6", "min": [-33.5, 25.5, -1686.0], "max": [-20.5, 38.0, -1666.0], "building": {"kind": "museum", "town": "boulevard", "storeys": 3, "sign": "MUSEUM", "faces": "left"}},
+    {"name": "the sweets shop of the town, 7", "min": [-114.5, 25.5, -1708.0], "max": [-101.5, 35.0, -1698.0], "building": {"kind": "shop", "town": "townhouse", "storeys": 2, "sign": "SWEETS"}},
+    {"name": "a house of the town, 8", "min": [-50.0, 25.5, -1702.0], "max": [-40.0, 38.0, -1692.0], "building": {"kind": "house", "town": "townhouse", "storeys": 3, "faces": "left"}},
+    {"name": "the tailor shop of the town, 9", "min": [-78.0, 25.5, -1711.0], "max": [-66.0, 35.0, -1701.0], "building": {"kind": "shop", "town": "boulevard", "storeys": 2, "sign": "TAILOR", "faces": "up"}},
+    {"name": "the town clock 1", "min": [-91.75, 26.0, -1681.0], "max": [-90.65, 30.55, -1679.9]},
+    {"name": "a stall 2", "min": [-55.78, 26.0, -1669.72], "max": [-51.78, 28.95, -1666.62]},
+    {"name": "a stall 3", "min": [-90.9, 26.0, -1667.19], "max": [-87.8, 28.95, -1663.19]},
+    {"name": "a stall 4", "min": [-58.14, 26.0, -1660.59], "max": [-55.04, 28.95, -1656.59]},
+    {"name": "a stall 5", "min": [-51.04, 26.0, -1680.73], "max": [-47.94, 28.95, -1676.73]},
+    {"name": "a bench 6", "min": [-88.65, 26.0, -1679.69], "max": [-86.75, 26.95, -1679.19]},
+    {"name": "a bench 7", "min": [-71.03, 26.0, -1675.47], "max": [-69.13, 26.95, -1674.97]},
+    {"name": "a bench 8", "min": [-69.1, 26.0, -1689.29], "max": [-68.6, 26.95, -1687.39]},
+    {"name": "a bench 9", "min": [-80.88, 26.0, -1663.98], "max": [-78.98, 26.95, -1663.48]},
+    {"name": "a bench 10", "min": [-79.45, 26.0, -1670.54], "max": [-78.95, 26.95, -1668.64]},
+    {"name": "a planter 11", "min": [-95.52, 26.0, -1677.64], "max": [-94.02, 27.95, -1676.14]},
+    {"name": "a planter 12", "min": [-87.64, 26.0, -1672.46], "max": [-86.14, 27.95, -1670.96]},
+    {"name": "a planter 13", "min": [-71.83, 26.0, -1678.45], "max": [-70.33, 27.95, -1676.95]},
+    {"name": "a planter 14", "min": [-76.38, 26.0, -1656.68], "max": [-74.88, 27.95, -1655.18]},
     { "name": "Wyndon Stadium", "min": [-34, 25.4, -1720], "max": [34, 46, -1690], "building": { "kind": "hall", "town": "galar", "sign": "WYNDON STADIUM" } },
     { "name": "Rose Tower", "min": [86, 25.4, -1718], "max": [106, 72, -1694], "building": { "kind": "tower", "town": "galar", "sign": "ROSE TOWER" } },
     { "name": "Wyndon's Pokémon Center", "min": [-86, 25.4, -1696], "max": [-72, 32, -1682], "building": { "kind": "pokemonCenter", "town": "galar" } },
@@ -61,6 +85,13 @@
     { "name": "a house by the tower", "min": [120, 25.4, -1708], "max": [140, 34, -1692], "building": { "kind": "house", "town": "galar", "storeys": 3 } }
   ],
   "people": [
+    // The town filled out (2026-12-25)
+    {"name": "wyndon_town_1", "at": [-59.83, 26.0, -1673.37], "yaw": 257, "look": "gentleman", "displayName": "Commuter", "lines": ["Mind the doors, mind the gap, mind the Yamper. It's a very mindful city."], "moves": "wander", "radius": 2},
+    {"name": "wyndon_town_2", "at": [-88.73, 26.0, -1683.83], "yaw": 59, "look": "beauty", "displayName": "Shopper", "lines": ["I only came to look at the tower. Then I looked at the shops. Then I looked at my purse."]},
+    {"name": "wyndon_town_3", "at": [-84.46, 26.0, -1668.92], "yaw": 148, "look": "gentleman", "displayName": "Gentleman", "lines": ["I've had the same seat at the stadium since the year Leon first won. It has a dent in it. The dent is mine."]},
+    {"name": "wyndon_town_4", "at": [-73.95, 26.0, -1649.8], "yaw": 191, "look": "youngster", "displayName": "Youngster", "lines": ["One day I'll walk out of that tunnel and the whole stadium will go quiet. And then really loud."], "moves": "wander", "radius": 2},
+    {"name": "wyndon_town_5", "at": [-68.27, 26.0, -1697.25], "yaw": 331, "look": "lass", "displayName": "Lass", "lines": ["The balloons go right over our roof! Yesterday someone dropped a glove. I'm keeping it safe for them."], "moves": "wander", "radius": 2},
+    {"name": "wyndon_town_6", "at": [-106.89, 26.0, -1682.76], "yaw": 80, "look": "middle_aged_woman", "displayName": "Flower Seller", "lines": ["Yellow for luck, red for courage. Most Challengers buy both."]},
     {
       "name": "wyndon_station_staff", "at": [-120, 26.3, -1658], "yaw": 270, "look": "clerk", "displayName": "Station Staff",
       "script": "TrainBack"
@@ -101,5 +132,25 @@
     { "at": [50, -1712], "kind": "round", "size": 1.0 },
     { "at": [146, -1716], "kind": "round", "size": 0.9 },
     { "at": [146, -1646], "kind": "round", "size": 1.0 }
+  ],
+  "monuments": [
+    // The town filled out (2026-12-25)
+    {"name": "the town clock 1", "kind": "stationClock", "min": [-91.8, 26.0, -1681.05], "max": [-90.6, 30.6, -1679.85], "faces": "left"},
+    {"name": "a stall 2", "kind": "marketStall", "min": [-55.83, 26.0, -1669.77], "max": [-51.73, 29.0, -1666.57], "faces": "up"},
+    {"name": "a stall 3", "kind": "marketStall", "min": [-90.95, 26.0, -1667.24], "max": [-87.75, 29.0, -1663.14], "faces": "right"},
+    {"name": "a stall 4", "kind": "marketStall", "min": [-58.19, 26.0, -1660.64], "max": [-54.99, 29.0, -1656.54], "faces": "left"},
+    {"name": "a stall 5", "kind": "marketStall", "min": [-51.09, 26.0, -1680.78], "max": [-47.89, 29.0, -1676.68], "faces": "right"},
+    {"name": "a bench 6", "kind": "bench", "min": [-88.7, 26.0, -1679.74], "max": [-86.7, 27.0, -1679.14], "faces": "up"},
+    {"name": "a bench 7", "kind": "bench", "min": [-71.08, 26.0, -1675.52], "max": [-69.08, 27.0, -1674.92]},
+    {"name": "a bench 8", "kind": "bench", "min": [-69.15, 26.0, -1689.34], "max": [-68.55, 27.0, -1687.34], "faces": "right"},
+    {"name": "a bench 9", "kind": "bench", "min": [-80.93, 26.0, -1664.03], "max": [-78.93, 27.0, -1663.43]},
+    {"name": "a bench 10", "kind": "bench", "min": [-79.5, 26.0, -1670.59], "max": [-78.9, 27.0, -1668.59], "faces": "left"},
+    {"name": "a planter 11", "kind": "planter", "min": [-95.57, 26.0, -1677.69], "max": [-93.97, 28.0, -1676.09]},
+    {"name": "a planter 12", "kind": "planter", "min": [-87.69, 26.0, -1672.51], "max": [-86.09, 28.0, -1670.91]},
+    {"name": "a planter 13", "kind": "planter", "min": [-71.88, 26.0, -1678.5], "max": [-70.28, 28.0, -1676.9]},
+    {"name": "a planter 14", "kind": "planter", "min": [-76.43, 26.0, -1656.73], "max": [-74.83, 28.0, -1655.13]},
+    {"name": "a flower bed 15", "kind": "flowerBed", "min": [-105.8, 26.0, -1680.54], "max": [-101.8, 26.8, -1676.54]},
+    {"name": "a flower bed 16", "kind": "flowerBed", "min": [-91.28, 26.0, -1694.09], "max": [-87.28, 26.8, -1690.09]},
+    {"name": "a flower bed 17", "kind": "flowerBed", "min": [-96.58, 26.0, -1668.48], "max": [-92.58, 26.8, -1664.48]}
   ]
 }

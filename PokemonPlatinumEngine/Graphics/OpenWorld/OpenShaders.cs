@@ -16,6 +16,9 @@ internal sealed class OpenShaders
     public Shader Water { get; private set; }
     public Shader Sky { get; private set; }
 
+    /// <summary>A waterfall's running sheet and the froth at its foot (<see cref="OpenFalls"/>), lit as the water is.</summary>
+    public Shader Fall { get; private set; }
+
     /// <summary>What stands on the ground, drawn as it was built (plan 32 · OW9): the buildings, lit through the three maps, its lit glass glowing after dark.</summary>
     public Shader Scenery { get; private set; }
 
@@ -518,6 +521,74 @@ void main()
     finalColor = vec4(ApplyFog(color, fragWorld), 1.0);
 }";
 
+    // ------------------------------------------------------------------ the falls
+
+    private const string FallVertex = @"#version 330
+in vec3 vertexPosition;
+in vec2 vertexTexCoord;
+in vec3 vertexNormal;
+uniform mat4 mvp;
+uniform mat4 matModel;
+out vec3 fragWorld;
+out vec2 fragAcross;
+out vec3 fragNormal;
+void main()
+{
+    fragWorld = (matModel * vec4(vertexPosition, 1.0)).xyz;
+    fragAcross = vertexTexCoord;
+    fragNormal = vertexNormal;
+    gl_Position = mvp * vec4(vertexPosition, 1.0);
+}";
+
+    // The sheet: threads of white over blue running down faster the further they have fallen, torn at its two sides and
+    // breaking up toward the foot; the froth: rings of foam running out over the pool and thinning to nothing
+    private const string FallFragment = @"#version 330
+in vec3 fragWorld;
+in vec2 fragAcross;
+in vec3 fragNormal;
+uniform sampler2D texture0;
+uniform vec3 sunDir;
+uniform vec3 sunColor;
+uniform vec3 skyAmbient;
+uniform float time;
+out vec4 finalColor;
+" + Shared + CascadeFunctions + @"
+const vec3 deep = vec3(84.0, 150.0, 212.0) / 255.0;
+const vec3 thin = vec3(168.0, 212.0, 240.0) / 255.0;
+const vec3 foam = vec3(238.0, 247.0, 255.0) / 255.0;
+
+void main()
+{
+    vec3 color;
+    if (fragAcross.x > 10.0)
+    {
+        vec2 q = fragAcross - vec2(20.0, 0.0);
+        float r = length(q);
+        float n = texture(texture0, q * 0.35 - q / max(r, 0.05) * time * 0.12).r * 0.6 + texture(texture0, q * 0.9 + vec2(time * 0.05, 0.0)).g * 0.4;
+        if (n < 0.28 + 0.5 * r * r) discard;
+        color = mix(thin, foam, smoothstep(0.0, 0.2, n - 0.28 - 0.5 * r * r));
+    }
+    else
+    {
+        float u = fragAcross.x, down = max(fragAcross.y, 0.0);
+        // How far it has run: the square root of the fall, so the threads draw out as they gain speed
+        float run = sqrt(down + 1.0) * 1.9 + min(fragAcross.y, 0.0) * 0.5;
+        float a = texture(texture0, vec2(u * 0.55, run * 0.11 - time * 0.23)).r;
+        float b = texture(texture0, vec2(u * 1.35 + 0.37, run * 0.17 - time * 0.36)).g;
+        float c = texture(texture0, vec2(u * 3.1 + 0.11, run * 0.26 - time * 0.52)).b;
+        float threads = a * 0.45 + b * 0.35 + c * 0.2;
+        // Torn sides, more so the further down
+        float edge = 1.0 - abs(u - 0.5) * 2.0;
+        if (edge < 0.05 + (0.22 + min(down, 20.0) * 0.008) * a) discard;
+        float white = smoothstep(0.42, 0.62, threads) + 0.35 * smoothstep(0.25, 0.0, edge) + 0.5 * smoothstep(1.2, 0.0, abs(down - 0.4));
+        color = mix(mix(deep, thin, smoothstep(0.25, 0.5, threads)), foam, clamp(white, 0.0, 1.0));
+    }
+    vec3 n3 = normalize(fragNormal);
+    float sun = (0.35 + 0.65 * max(dot(n3, sunDir), 0.0)) * CascadeShadow(fragWorld, n3) * CloudLight(fragWorld);
+    color *= skyAmbient * 1.05 + sunColor * sun * 0.85 + Lamp(fragWorld, n3);
+    finalColor = vec4(ApplyFog(color, fragWorld), 1.0);
+}";
+
     // ------------------------------------------------------------------ the sky
 
     private const string SkyVertex = @"#version 330
@@ -844,7 +915,8 @@ void main()
         Instanced = Gpu.ShaderFrom(InstancedOf(SceneryVertex), Shadowed(SceneryFragment).Replace("#version 330", "#version 330\n#define LEAVES"), "shader");
         InstancedDepth = Gpu.ShaderFrom(InstancedOf(SceneryVertex), DepthFragment, "shader");
         Impostor = Gpu.ShaderFrom(ImpostorVertex, ImpostorFragment, "shader");
-        foreach (var shader in new[] { Terrain, Water, Scenery, Instanced })
+        Fall = Gpu.ShaderFrom(FallVertex, Shadowed(FallFragment), "shader");
+        foreach (var shader in new[] { Terrain, Water, Fall, Scenery, Instanced })
             for (int i = 0; i < OpenCascades.Count; i++) SetInt(shader, $"shadow{i}", OpenCascades.Slots[i]);
         // The covers' colours, which the ground's program keeps (changed only with a season, plan 46 · CP16)
         coversOf = null;
@@ -882,6 +954,7 @@ void main()
         Gpu.Unload(Terrain);
         Gpu.Unload(Water);
         Gpu.Unload(Sky);
+        Gpu.Unload(Fall);
         Gpu.Unload(Scenery);
         Gpu.Unload(Instanced);
         Gpu.Unload(InstancedDepth);
@@ -890,7 +963,7 @@ void main()
         coversSet = false;
     }
 
-    private Shader[] Lit => new[] { Terrain, Water, Scenery, Instanced, Impostor };
+    private Shader[] Lit => new[] { Terrain, Water, Fall, Scenery, Instanced, Impostor };
 
     /// <summary>What sways and parts (plan 32 · OW9): the time, the wind, the options' REDUCE MOTION and up to eight walkers' feet.</summary>
     public void SetMotion(float time, float wind, bool still, System.Collections.Generic.IReadOnlyList<Vector3> walkers)
@@ -955,6 +1028,7 @@ void main()
             Set(shader, "cloudTime", time);
         }
         Set(Water, "time", time);
+        Set(Fall, "time", time);
     }
 
     /// <summary>The three maps' cameras, their slices' ends, their offsets and biases in their own depth, their texels, and the preset's taps.</summary>

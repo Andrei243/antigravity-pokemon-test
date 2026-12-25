@@ -360,6 +360,9 @@ internal static class OpenLife
                 case OpenAirKind.Steam when away < SteamReach && Faces(air, at.X, at.Z):
                     Vent(air, at, spot.Size, h, Shown(away, SteamReach, 40f) * open, dots);
                     break;
+                case OpenAirKind.Waterfall when away < SprayReach && Faces(air, at.X, at.Z, 30f):
+                    Spray(air, at, spot.Size, h, Shown(away, SprayReach, 60f) * open, dots);
+                    break;
                 case OpenAirKind.Vultures when day > 0.01f && away < VultureReach && Faces(air, at.X, at.Z, FlockKeptNear):
                     VulturesRound(air, at, spot.Size, h, Shown(away, VultureReach, 80f) * day, lit);
                     break;
@@ -367,6 +370,27 @@ internal static class OpenLife
                     MorningOn(air, at, spot.Size, h, Shown(away, MorningReach, 60f) * morning, glow);
                     break;
             }
+        }
+    }
+
+    /// <summary>How far off a waterfall's spray is seen, metres; how many puffs of it hang at once and how long each lasts, seconds.</summary>
+    public const float SprayReach = 260f;
+    public const int SprayPuffs = 14;
+    private const float SprayLife = 3.2f;
+    private static readonly Color SprayColour = new(240, 248, 255, 105);
+
+    /// <summary>The spray at a fall's foot: soft puffs thrown up off the pool, spreading as they sink away from it.</summary>
+    private static void Spray(in OpenAir air, Vector3 at, float size, uint h, float shown, List<WeatherPiece> into)
+    {
+        for (int p = 0; p < SprayPuffs; p++)
+        {
+            double t = air.Time + Unit(h, 8) * SprayLife + p * (SprayLife / SprayPuffs);
+            float age = (float)(t % SprayLife), share = age / SprayLife;
+            uint g = SplitMix.Mix(h, (uint)p, (uint)(long)(t / SprayLife));
+            float way = Unit(g, 0) * MathF.Tau, off = (0.8f + 2.6f * Unit(g, 8)) * (0.6f + share);
+            var puff = at + new Vector3(MathF.Cos(way) * off, 0.3f + (1.6f + 1.5f * Unit(g, 16)) * share * (1.6f - share), MathF.Sin(way) * off) * size;
+            float strength = Smooth(age / 0.5f) * (1f - share) * shown;
+            if (strength > 0.01f) into.Add(Dot(puff, (1.4f + 2.6f * share) * size, Faded(SprayColour, strength)));
         }
     }
 

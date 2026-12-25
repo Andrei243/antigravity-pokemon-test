@@ -1,5 +1,77 @@
 {
   "people": {
+    "circhester_town_1": {
+      "name": {
+        "en": [
+          "Steak Cook"
+        ],
+        "text": [
+          "Bucătar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A steak should be served so hot it argues with the snow."
+        ],
+        "text": [
+          "O friptură trebuie servită atât de fierbinte încât să se certe cu zăpada."
+        ]
+      }
+    },
+    "circhester_town_2": {
+      "name": {
+        "en": [
+          "Bather"
+        ],
+        "text": [
+          "Om la băi"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The Hero's Bath heals anything, they say. I came with a cold and left with a cold and three new friends."
+        ],
+        "text": [
+          "Baia Eroului vindecă orice, se zice. Am venit cu o răceală și am plecat cu o răceală și trei prieteni noi."
+        ]
+      }
+    },
+    "circhester_town_3": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I built a snowman and a Snom moved in. Now I pay it a visit every day."
+        ],
+        "text": [
+          "Am făcut un om de zăpadă și s-a mutat în el un Snom. Acum îl vizitez în fiecare zi."
+        ]
+      }
+    },
+    "circhester_town_4": {
+      "name": {
+        "en": [
+          "Climber"
+        ],
+        "text": [
+          "Alpinistă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "From the ridge up there you can see all the way to Wyndon's tower. I waved. Nobody waved back."
+        ],
+        "text": [
+          "De pe creasta aia se vede până la turnul din Wyndon. Am făcut cu mâna. Nu mi-a răspuns nimeni."
+        ]
+      }
+    },
     "hop_circhester": {
       "name": {
         "en": [

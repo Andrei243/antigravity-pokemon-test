@@ -10,6 +10,8 @@
   "region": "Galar",
   "chunks": [-5, -54, 4, 1],
   "baseHeight": 0.4,
+  // The hills nobody climbs are made wild by the baker's rule: gullies in their faces, ridges over their backs
+  "wilds": { "rise": 26, "gullies": 4.5, "outsideAreas": true },
   "cover": { "shore": 0.6 },
   "areas": [
     { "key": "postwick", "name": "Postwick", "polygon": [[-55, -24], [69, -24], [69, 58], [-55, 58]], "music": "galar/postwick" },

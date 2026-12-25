@@ -1,5 +1,77 @@
 {
   "people": {
+    "turffield_town_1": {
+      "name": {
+        "en": [
+          "Farmer"
+        ],
+        "text": [
+          "Fermier"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "That's not a field, that's a view with turnips in it."
+        ],
+        "text": [
+          "Ăsta nu e câmp, e o priveliște cu napi în ea."
+        ]
+      }
+    },
+    "turffield_town_2": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Our Wooloo rolled all the way to the falls and came back clean. We didn't even have to wash it."
+        ],
+        "text": [
+          "Wooloo al nostru s-a rostogolit până la cascadă și s-a întors curat. Nici n-a mai trebuit spălat."
+        ]
+      }
+    },
+    "turffield_town_3": {
+      "name": {
+        "en": [
+          "Old Woman"
+        ],
+        "text": [
+          "Bătrână"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The standing stones hum before rain. Milo says it's the wind. Milo is a sweet boy."
+        ],
+        "text": [
+          "Pietrele în picioare zumzăie înainte de ploaie. Milo zice că e vântul. Milo e un băiat dulce."
+        ]
+      }
+    },
+    "turffield_town_4": {
+      "name": {
+        "en": [
+          "Youngster"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I counted Wooloo to get to sleep and one of them counted me back."
+        ],
+        "text": [
+          "Număram Wooloo ca să adorm și unul dintre ei m-a numărat înapoi."
+        ]
+      }
+    },
     "turffield_farmer": {
       "name": {
         "en": [

@@ -1,5 +1,95 @@
 {
   "people": {
+    "motostoke_town_1": {
+      "name": {
+        "en": [
+          "Fitter"
+        ],
+        "text": [
+          "Mecanic"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The big lift's older than my gran and complains half as much."
+        ],
+        "text": [
+          "Liftul cel mare e mai bătrân decât bunica și se plânge pe jumătate."
+        ]
+      }
+    },
+    "motostoke_town_2": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "You can tell the time here by the steam. Big puff, noon. Small puff, someone's dropped something."
+        ],
+        "text": [
+          "Aici afli ora după abur. Pufăit mare, e prânz. Pufăit mic, a scăpat cineva ceva."
+        ]
+      }
+    },
+    "motostoke_town_3": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Domn"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "They opened the sluice and now we've a waterfall in the lower town. Best thing to happen to my view in forty years."
+        ],
+        "text": [
+          "Au deschis stăvilarul și acum avem cascadă în orașul de jos. Cel mai bun lucru pățit de priveliștea mea în patruzeci de ani."
+        ]
+      }
+    },
+    "motostoke_town_4": {
+      "name": {
+        "en": [
+          "Stoker's Wife"
+        ],
+        "text": [
+          "Nevastă de fochist"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "White washing in Motostoke. I've given up. We wear grey."
+        ],
+        "text": [
+          "Rufe albe în Motostoke. M-am lăsat păgubașă. Purtăm gri."
+        ]
+      }
+    },
+    "motostoke_town_5": {
+      "name": {
+        "en": [
+          "Youngster"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "When the League opens, all the Challengers walk right past our house. I waved at every single one."
+        ],
+        "text": [
+          "Când se deschide Liga, toți concurenții trec chiar prin fața casei noastre. Le-am făcut cu mâna tuturor."
+        ]
+      }
+    },
     "mine_2_staffer_south": {
       "name": {
         "en": [

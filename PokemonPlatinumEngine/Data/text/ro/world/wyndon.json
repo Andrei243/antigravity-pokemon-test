@@ -1,5 +1,113 @@
 {
   "people": {
+    "wyndon_town_1": {
+      "name": {
+        "en": [
+          "Commuter"
+        ],
+        "text": [
+          "Navetist"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mind the doors, mind the gap, mind the Yamper. It's a very mindful city."
+        ],
+        "text": [
+          "Atenție la uși, atenție la peron, atenție la Yamper. E un oraș foarte atent."
+        ]
+      }
+    },
+    "wyndon_town_2": {
+      "name": {
+        "en": [
+          "Shopper"
+        ],
+        "text": [
+          "Clientă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I only came to look at the tower. Then I looked at the shops. Then I looked at my purse."
+        ],
+        "text": [
+          "Am venit doar să văd turnul. Apoi am văzut magazinele. Apoi mi-am văzut portofelul."
+        ]
+      }
+    },
+    "wyndon_town_3": {
+      "name": {
+        "en": [
+          "Gentleman"
+        ],
+        "text": [
+          "Domn"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I've had the same seat at the stadium since the year Leon first won. It has a dent in it. The dent is mine."
+        ],
+        "text": [
+          "Am același loc pe stadion din anul în care a câștigat Leon prima oară. Are o adâncitură. Adâncitura e a mea."
+        ]
+      }
+    },
+    "wyndon_town_4": {
+      "name": {
+        "en": [
+          "Youngster"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "One day I'll walk out of that tunnel and the whole stadium will go quiet. And then really loud."
+        ],
+        "text": [
+          "Într-o zi o să ies din tunelul ăla și tot stadionul o să amuțească. Și apoi o să urle."
+        ]
+      }
+    },
+    "wyndon_town_5": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The balloons go right over our roof! Yesterday someone dropped a glove. I'm keeping it safe for them."
+        ],
+        "text": [
+          "Baloanele trec chiar peste acoperișul nostru! Ieri cineva a scăpat o mănușă. I-o păstrez."
+        ]
+      }
+    },
+    "wyndon_town_6": {
+      "name": {
+        "en": [
+          "Flower Seller"
+        ],
+        "text": [
+          "Florăreasă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Yellow for luck, red for courage. Most Challengers buy both."
+        ],
+        "text": [
+          "Galben pentru noroc, roșu pentru curaj. Cei mai mulți concurenți iau din amândouă."
+        ]
+      }
+    },
     "wyndon_station_staff": {
       "name": {
         "en": [

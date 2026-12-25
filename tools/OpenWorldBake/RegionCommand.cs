@@ -41,6 +41,7 @@ public static class RegionCommand
         string region = args[0];
         string? folder = null, outFolder = null, planDir = null, planArea = null, sectionDir = null, sectionArea = null;
         (int X, int Z)? onlyChunk = null;
+        string? wildsDir = null;
         bool check = false, seams = false, swim = false, ride = false;
         string? walkDir = null, navDir = null, navArea = null;
         var navPaths = new List<((double X, double? Y, double Z) From, (double X, double? Y, double Z) To)>();
@@ -53,6 +54,7 @@ public static class RegionCommand
                 case "--world": folder = args[++i]; break;
                 case "--out": outFolder = args[++i]; break;
                 case "--check": check = true; break;
+                case "--wilds": wildsDir = args[++i]; break;
                 case "--seams": seams = true; break;
                 case "--chunk":
                     var c = args[++i].Split(',');
@@ -115,6 +117,22 @@ public static class RegionCommand
         }
 
         if (navDir != null && only != null) { Console.Error.WriteLine("--nav: the navigation mesh is the whole region's, not a chunk's"); return 2; }
+        if (wildsDir != null)
+        {
+            // What the wild rule leaves alone and what it works, from above, with nothing baked
+            description.ProposeSites = true;
+            var wildLand = description.Land();
+            if (wildLand.Wilds is not { } wilds) { Console.Error.WriteLine("--wilds: the region's world.json asks for none"); return 2; }
+            string picture = Path.Combine(wildsDir, $"wilds_{region}.png");
+            File.WriteAllText(Path.Combine(wildsDir, $"sites_{region}.txt"), wilds.Proposed);
+            wilds.WriteGround(wildLand, Path.Combine(wildsDir, $"ground_{region}.bin"));
+            var (shown, lost) = wilds.Judge(wildLand, description.World.Mount);
+            Pictures.Save(shown, picture);
+            foreach (var (lx, lz) in lost.Take(12)) Console.WriteLine($"a way is shut: {lx:0}, {lz:0} was come to and is not");
+            Console.WriteLine($"{lost.Count} places cut off");
+            Console.WriteLine($"{wilds.Reached} columns of a metre come to, {wilds.Columns - wilds.Reached} never; wrote {picture}");
+            return lost.Count > 0 ? 1 : 0;
+        }
         var navReport = new NavReport();
         var files = RegionBake.Files(description, only, navReport);
         if (check)

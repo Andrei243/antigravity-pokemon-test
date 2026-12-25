@@ -32,6 +32,38 @@
     }
   ],
   "solids": [
+    // The town filled out (2026-12-25)
+    {"name": "a house of the town, 1", "min": [-622.5, 11.5, -351.5], "max": [-609.5, 18.0, -340.5], "building": {"kind": "house", "town": "plaster", "storeys": 1}},
+    {"name": "a house of the town, 2", "min": [-627.0, 11.5, -312.0], "max": [-617.0, 21.0, -302.0], "building": {"kind": "house", "town": "paldea", "storeys": 2, "faces": "up"}},
+    {"name": "the pottery shop of the town, 3", "min": [-604.0, 11.5, -357.0], "max": [-592.0, 18.0, -347.0], "building": {"kind": "shop", "town": "plaster", "storeys": 1, "sign": "POTTERY"}},
+    {"name": "a house of the town, 4", "min": [-585.5, 11.5, -360.0], "max": [-574.5, 18.0, -350.0], "building": {"kind": "house", "town": "isle", "storeys": 1}},
+    {"name": "a house of the town, 5", "min": [-657.5, 11.5, -325.5], "max": [-646.5, 21.0, -312.5], "building": {"kind": "house", "town": "plaster", "storeys": 2, "faces": "right"}},
+    {"name": "a storehouse of the town, 6", "min": [-632.5, 11.5, -294.5], "max": [-617.5, 18.0, -283.5], "building": {"kind": "warehouse", "town": "plaster", "storeys": 1, "faces": "up"}},
+    {"name": "a house of the town, 7", "min": [-591.5, 11.5, -330.0], "max": [-580.5, 18.0, -320.0], "building": {"kind": "house", "town": "paldea", "storeys": 1, "faces": "up"}},
+    {"name": "a house of the town, 8", "min": [-657.5, 11.5, -343.0], "max": [-646.5, 18.0, -331.0], "building": {"kind": "house", "town": "plaster", "storeys": 1, "faces": "right"}},
+    {"name": "a house of the town, 9", "min": [-675.0, 11.5, -336.0], "max": [-665.0, 21.0, -326.0], "building": {"kind": "house", "town": "paldea", "storeys": 2, "faces": "right"}},
+    {"name": "the fountain 1", "min": [-614.23, 12.0, -308.7], "max": [-607.33, 16.95, -301.8]},
+    {"name": "a stall 2", "min": [-623.24, 12.0, -338.67], "max": [-619.24, 14.95, -335.57]},
+    {"name": "a stall 3", "min": [-596.48, 12.0, -322.61], "max": [-593.38, 14.95, -318.61]},
+    {"name": "a stall 4", "min": [-623.85, 12.0, -333.29], "max": [-619.85, 14.95, -330.19]},
+    {"name": "a lamp 5", "min": [-601.88, 12.0, -335.09], "max": [-601.18, 16.55, -334.39]},
+    {"name": "a lamp 6", "min": [-584.5, 12.0, -340.24], "max": [-583.8, 16.55, -339.54]},
+    {"name": "a lamp 7", "min": [-631.92, 12.0, -324.41], "max": [-631.22, 16.55, -323.71]},
+    {"name": "a lamp 8", "min": [-637.35, 12.0, -317.56], "max": [-636.65, 16.55, -316.86]},
+    {"name": "a lamp 9", "min": [-592.86, 12.0, -338.63], "max": [-592.16, 16.55, -337.93]},
+    {"name": "a lamp 10", "min": [-576.26, 12.0, -341.83], "max": [-575.56, 16.55, -341.13]},
+    {"name": "a lamp 11", "min": [-609.03, 12.0, -329.24], "max": [-608.33, 16.55, -328.54]},
+    {"name": "a bench 12", "min": [-606.1, 12.0, -304.69], "max": [-604.2, 12.95, -304.19]},
+    {"name": "a bench 13", "min": [-627.16, 12.0, -339.77], "max": [-625.26, 12.95, -339.27]},
+    {"name": "a bench 14", "min": [-630.39, 12.0, -306.61], "max": [-628.49, 12.95, -306.11]},
+    {"name": "a bench 15", "min": [-597.59, 12.0, -317.06], "max": [-597.09, 12.95, -315.16]},
+    {"name": "a bench 16", "min": [-602.55, 12.0, -321.21], "max": [-602.05, 12.95, -319.31]},
+    {"name": "a planter 17", "min": [-634.97, 12.0, -332.93], "max": [-633.47, 13.95, -331.43]},
+    {"name": "a planter 18", "min": [-615.06, 12.0, -313.49], "max": [-613.56, 13.95, -311.99]},
+    {"name": "a planter 19", "min": [-590.12, 12.0, -338.21], "max": [-588.62, 13.95, -336.71]},
+    {"name": "a planter 20", "min": [-609.25, 12.0, -319.39], "max": [-607.75, 13.95, -317.89]},
+    {"name": "a planter 21", "min": [-607.28, 12.0, -341.22], "max": [-605.78, 13.95, -339.72]},
+    {"name": "a cart 24", "min": [-633.11, 12.0, -328.29], "max": [-628.81, 13.75, -325.79]},
     { "name": "Alfornada Gym", "min": [-660, 11, -378], "max": [-620, 20, -358], "building": { "kind": "gym", "town": "paldea", "sign": "GYM" } },
     { "name": "Alfornada's Pokémon Center", "min": [-596, 11, -316], "max": [-582, 17.5, -302], "building": { "kind": "pokemonCenter", "town": "paldea" } },
     { "name": "the house on the square", "min": [-612, 11, -298], "max": [-600, 16.5, -286], "building": { "kind": "house", "town": "paldea", "storeys": 1 } }
@@ -58,6 +90,11 @@
     }
   ],
   "people": [
+    // The town filled out (2026-12-25)
+    {"name": "alfornada_town_1", "at": [-630.84, 12.0, -301.03], "yaw": 157, "look": "middle_aged_woman", "displayName": "Potter", "lines": ["A pot remembers how you were feeling. This one's grumpy. I was hungry."]},
+    {"name": "alfornada_town_2", "at": [-632.33, 12.0, -350.03], "yaw": 20, "look": "old_woman", "displayName": "Old Woman", "lines": ["Tulip's salon opens at six in the morning and there's a queue at five. For this village, that's a festival."]},
+    {"name": "alfornada_town_3", "at": [-600.55, 12.0, -302.22], "yaw": 228, "look": "youngster", "displayName": "Youngster", "lines": ["The kiln's so warm that Capsakid sleep on the roof of it in winter."], "moves": "wander", "radius": 2},
+    {"name": "alfornada_town_4", "at": [-638.83, 12.0, -324.76], "yaw": 80, "look": "artist", "displayName": "Painter", "lines": ["White walls, blue sky. Two tubes of paint and I could stay here forever."]},
     // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
     { "name": "snack_necrozma", "at": [-562, 12, -338], "yaw": 180, "species": "Necrozma", "displayName": "Necrozma", "script": "PaldeaSnackNecrozma", "shownBy": "FLAG_PALDEA_SNACK_NECROZMA" },
     { "name": "snack_spectrier", "at": [-644, 12, -291], "yaw": 180, "species": "Spectrier", "displayName": "Spectrier", "script": "PaldeaSnackSpectrier", "shownBy": "FLAG_PALDEA_SNACK_SPECTRIER" },
@@ -77,8 +114,45 @@
     }
   ],
   "trees": [
+    // The town filled out (2026-12-25)
+    {"at": [-575.62, -328.04], "kind": "round", "size": 0.92},
+    {"at": [-597.52, -327.93], "kind": "round", "size": 1.08},
+    {"at": [-573.62, -336.58], "kind": "round", "size": 0.8},
+    {"at": [-637.39, -312.31], "kind": "round", "size": 0.85},
+    {"at": [-635.05, -337.72], "kind": "round", "size": 0.78},
     { "at": [-672, -340], "kind": "round", "size": 0.9 },
     { "at": [-566, -370], "kind": "round" },
     { "at": [-676, -282], "kind": "pine" }
+  ],
+  // A waterfall down the cliff behind its pool
+  "air": [
+    {"name": "fall_8", "kind": "Waterfall", "at": [-566, 11.82, -322], "size": 1.12}
+  ],
+  "monuments": [
+    // The town filled out (2026-12-25)
+    {"name": "the fountain 1", "kind": "fountain", "min": [-614.28, 12.0, -308.75], "max": [-607.28, 17.0, -301.75]},
+    {"name": "a stall 2", "kind": "marketStall", "min": [-623.29, 12.0, -338.72], "max": [-619.19, 15.0, -335.52]},
+    {"name": "a stall 3", "kind": "marketStall", "min": [-596.53, 12.0, -322.66], "max": [-593.33, 15.0, -318.56], "faces": "left"},
+    {"name": "a stall 4", "kind": "marketStall", "min": [-623.9, 12.0, -333.34], "max": [-619.8, 15.0, -330.14]},
+    {"name": "a lamp 5", "kind": "lamp", "min": [-601.93, 12.0, -335.14], "max": [-601.13, 16.6, -334.34]},
+    {"name": "a lamp 6", "kind": "lamp", "min": [-584.55, 12.0, -340.29], "max": [-583.75, 16.6, -339.49]},
+    {"name": "a lamp 7", "kind": "lamp", "min": [-631.97, 12.0, -324.46], "max": [-631.17, 16.6, -323.66]},
+    {"name": "a lamp 8", "kind": "lamp", "min": [-637.4, 12.0, -317.61], "max": [-636.6, 16.6, -316.81]},
+    {"name": "a lamp 9", "kind": "lamp", "min": [-592.91, 12.0, -338.68], "max": [-592.11, 16.6, -337.88]},
+    {"name": "a lamp 10", "kind": "lamp", "min": [-576.31, 12.0, -341.88], "max": [-575.51, 16.6, -341.08]},
+    {"name": "a lamp 11", "kind": "lamp", "min": [-609.08, 12.0, -329.29], "max": [-608.28, 16.6, -328.49]},
+    {"name": "a bench 12", "kind": "bench", "min": [-606.15, 12.0, -304.74], "max": [-604.15, 13.0, -304.14], "faces": "up"},
+    {"name": "a bench 13", "kind": "bench", "min": [-627.21, 12.0, -339.82], "max": [-625.21, 13.0, -339.22], "faces": "up"},
+    {"name": "a bench 14", "kind": "bench", "min": [-630.44, 12.0, -306.66], "max": [-628.44, 13.0, -306.06], "faces": "up"},
+    {"name": "a bench 15", "kind": "bench", "min": [-597.64, 12.0, -317.11], "max": [-597.04, 13.0, -315.11], "faces": "left"},
+    {"name": "a bench 16", "kind": "bench", "min": [-602.6, 12.0, -321.26], "max": [-602.0, 13.0, -319.26], "faces": "left"},
+    {"name": "a planter 17", "kind": "planter", "min": [-635.02, 12.0, -332.98], "max": [-633.42, 14.0, -331.38]},
+    {"name": "a planter 18", "kind": "planter", "min": [-615.11, 12.0, -313.54], "max": [-613.51, 14.0, -311.94]},
+    {"name": "a planter 19", "kind": "planter", "min": [-590.17, 12.0, -338.26], "max": [-588.57, 14.0, -336.66]},
+    {"name": "a planter 20", "kind": "planter", "min": [-609.3, 12.0, -319.44], "max": [-607.7, 14.0, -317.84]},
+    {"name": "a planter 21", "kind": "planter", "min": [-607.33, 12.0, -341.27], "max": [-605.73, 14.0, -339.67]},
+    {"name": "a flower bed 22", "kind": "flowerBed", "min": [-590.56, 12.0, -350.31], "max": [-586.56, 12.8, -346.31]},
+    {"name": "a flower bed 23", "kind": "flowerBed", "min": [-617.77, 12.0, -336.85], "max": [-613.77, 12.8, -332.85]},
+    {"name": "a cart 24", "kind": "cart", "min": [-633.16, 12.0, -328.34], "max": [-628.76, 13.8, -325.74], "faces": "left"}
   ]
 }

@@ -1,5 +1,77 @@
 {
   "people": {
+    "cortondo_town_1": {
+      "name": {
+        "en": [
+          "Olive Presser"
+        ],
+        "text": [
+          "Presoare de măsline"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "First press of the year goes to the gym, second to the bakery, and the third we fight over."
+        ],
+        "text": [
+          "Prima presare a anului merge la sală, a doua la brutărie, iar pentru a treia ne certăm."
+        ]
+      }
+    },
+    "cortondo_town_2": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Katy's cakes have little sugar Teddiursa on top. I eat the ears first."
+        ],
+        "text": [
+          "Prăjiturile lui Katy au deasupra Teddiursa mici din zahăr. Eu mănânc întâi urechile."
+        ]
+      }
+    },
+    "cortondo_town_3": {
+      "name": {
+        "en": [
+          "Old Woman"
+        ],
+        "text": [
+          "Bătrână"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I was born in the house with the blue door. It has been red, green and yellow since. It is still the house with the blue door."
+        ],
+        "text": [
+          "M-am născut în casa cu ușa albastră. De atunci a fost roșie, verde și galbenă. Tot casa cu ușa albastră este."
+        ]
+      }
+    },
+    "cortondo_town_4": {
+      "name": {
+        "en": [
+          "Youngster"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I tried to climb the cliff behind the grove. A Nymble laughed at me. I didn't know they could laugh."
+        ],
+        "text": [
+          "Am încercat să urc stânca din spatele livezii. Un Nymble a râs de mine. Nu știam că pot să râdă."
+        ]
+      }
+    },
     "cortondo_farmer": {
       "name": {
         "en": [

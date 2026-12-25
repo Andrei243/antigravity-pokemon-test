@@ -78,8 +78,8 @@ internal static class OpenClutter
                 if (cover is not (OpenCover.Rock or OpenCover.RockDark)) continue;
                 var n = cross / (2f * area);
                 float outward = MathF.Atan2(n.X, n.Z);
-                if (roll < 0.011f) pieces.Add(new OpenClutterPiece(at - n * 0.25f, OpenClutterKind.Crag, yaw, 0.7f + 1.7f * share * share));
-                else if (roll < 0.011f + 0.020f * (Thick(at, 0x77u) ? 1.6f : 0.3f)) pieces.Add(new OpenClutterPiece(at + n * 0.05f, OpenClutterKind.Ivy, outward, 0.9f + 0.9f * share));
+                if (roll < 0.0016f) pieces.Add(new OpenClutterPiece(at - n * 0.5f, OpenClutterKind.Crag, yaw, 0.7f + 1.1f * share));
+                else if (roll < 0.0016f + 0.020f * (Thick(at, 0x77u) ? 1.6f : 0.3f)) pieces.Add(new OpenClutterPiece(at + n * 0.05f, OpenClutterKind.Ivy, outward, 0.9f + 0.9f * share));
                 continue;
             }
             if (up < 0.80f) continue;

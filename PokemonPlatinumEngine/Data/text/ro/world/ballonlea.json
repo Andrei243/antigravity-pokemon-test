@@ -1,5 +1,77 @@
 {
   "people": {
+    "ballonlea_town_1": {
+      "name": {
+        "en": [
+          "Old Woman"
+        ],
+        "text": [
+          "Bătrână"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Opal asked me what her favourite colour was. I said pink. She said I'd be amazed how many get it wrong."
+        ],
+        "text": [
+          "Opal m-a întrebat care e culoarea ei preferată. Am zis roz. A zis că m-aș mira câți greșesc."
+        ]
+      }
+    },
+    "ballonlea_town_2": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The mushrooms glow brighter if you say something nice to them. Your hat's lovely! Not you. The mushroom."
+        ],
+        "text": [
+          "Ciupercile luminează mai tare dacă le spui ceva frumos. Ce pălărie minunată ai! Nu tu. Ciuperca."
+        ]
+      }
+    },
+    "ballonlea_town_3": {
+      "name": {
+        "en": [
+          "Youngster"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I heard giggling behind the waterfall. It was Impidimp. They had my other shoe."
+        ],
+        "text": [
+          "Am auzit chicoteli în spatele cascadei. Erau niște Impidimp. Aveau celălalt pantof al meu."
+        ]
+      }
+    },
+    "ballonlea_town_4": {
+      "name": {
+        "en": [
+          "Playwright"
+        ],
+        "text": [
+          "Dramaturg"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My new play has no ending yet. The Morelull walked out in the second act."
+        ],
+        "text": [
+          "Piesa mea cea nouă n-are încă final. Morelull au plecat în actul al doilea."
+        ]
+      }
+    },
     "ballonlea_lady": {
       "name": {
         "en": [

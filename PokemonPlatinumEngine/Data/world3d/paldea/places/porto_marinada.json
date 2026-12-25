@@ -21,6 +21,38 @@
     }
   ],
   "solids": [
+    // The town filled out (2026-12-25)
+    {"name": "a house of the town, 1", "min": [-686.5, 3.5, -631.5], "max": [-673.5, 13.0, -620.5], "building": {"kind": "house", "town": "wharf", "storeys": 2, "faces": "up"}},
+    {"name": "a storehouse of the town, 2", "min": [-714.5, 3.5, -631.5], "max": [-699.5, 10.0, -620.5], "building": {"kind": "warehouse", "town": "wharf", "storeys": 1, "faces": "up"}},
+    {"name": "the fish shop of the town, 3", "min": [-676.0, 3.5, -647.0], "max": [-666.0, 10.0, -635.0], "building": {"kind": "shop", "town": "seaport", "storeys": 1, "sign": "FISH", "faces": "left"}},
+    {"name": "a house of the town, 4", "min": [-661.0, 3.5, -661.0], "max": [-651.0, 13.0, -651.0], "building": {"kind": "house", "town": "seaport", "storeys": 2, "faces": "up"}},
+    {"name": "a house of the town, 5", "min": [-659.5, 3.5, -685.5], "max": [-646.5, 10.0, -674.5], "building": {"kind": "house", "town": "wharf", "storeys": 1}},
+    {"name": "the ropes shop of the town, 6", "min": [-677.5, 3.5, -691.0], "max": [-664.5, 10.0, -681.0], "building": {"kind": "shop", "town": "wharf", "storeys": 1, "sign": "ROPES"}},
+    {"name": "a house of the town, 7", "min": [-694.5, 3.5, -700.0], "max": [-683.5, 10.0, -690.0], "building": {"kind": "house", "town": "seaport", "storeys": 1}},
+    {"name": "a stall 1", "min": [-692.63, 4.0, -623.42], "max": [-688.63, 6.95, -620.32]},
+    {"name": "a stall 2", "min": [-697.51, 4.0, -624.62], "max": [-694.41, 6.95, -620.62]},
+    {"name": "a stall 3", "min": [-715.12, 4.0, -654.93], "max": [-712.02, 6.95, -650.93]},
+    {"name": "a stall 4", "min": [-707.27, 4.0, -641.99], "max": [-703.27, 6.95, -638.89]},
+    {"name": "a stall 5", "min": [-719.79, 4.0, -631.18], "max": [-716.69, 6.95, -627.18]},
+    {"name": "a stall 6", "min": [-670.88, 4.0, -624.66], "max": [-666.88, 6.95, -621.56]},
+    {"name": "a stall 7", "min": [-699.34, 40.0, -618.82], "max": [-696.24, 42.95, -614.82]},
+    {"name": "a stall 8", "min": [-722.25, 4.0, -622.78], "max": [-718.25, 6.95, -619.68]},
+    {"name": "a lamp 9", "min": [-697.98, 4.0, -671.45], "max": [-697.28, 8.55, -670.75]},
+    {"name": "a lamp 10", "min": [-677.43, 4.0, -671.45], "max": [-676.73, 8.55, -670.75]},
+    {"name": "a lamp 11", "min": [-686.35, 4.0, -665.25], "max": [-685.65, 8.55, -664.55]},
+    {"name": "a lamp 12", "min": [-689.96, 4.0, -671.45], "max": [-689.26, 8.55, -670.75]},
+    {"name": "a lamp 13", "min": [-671.39, 4.0, -665.25], "max": [-670.69, 8.55, -664.55]},
+    {"name": "a bench 14", "min": [-672.41, 4.0, -627.74], "max": [-671.91, 4.95, -625.84]},
+    {"name": "a bench 15", "min": [-675.17, 4.0, -616.12], "max": [-674.67, 4.95, -614.22]},
+    {"name": "a bench 16", "min": [-713.12, 40.0, -619.12], "max": [-711.22, 40.95, -618.62]},
+    {"name": "a bench 17", "min": [-696.83, 40.0, -613.68], "max": [-694.93, 40.95, -613.18]},
+    {"name": "a bench 18", "min": [-703.39, 4.0, -636.27], "max": [-702.89, 4.95, -634.37]},
+    {"name": "a planter 19", "min": [-691.48, 4.0, -626.96], "max": [-689.98, 5.95, -625.46]},
+    {"name": "a planter 20", "min": [-681.52, 4.0, -641.38], "max": [-680.02, 5.95, -639.88]},
+    {"name": "a planter 21", "min": [-684.02, 4.0, -664.25], "max": [-682.52, 5.95, -662.75]},
+    {"name": "a planter 22", "min": [-694.85, 4.0, -673.25], "max": [-693.35, 5.95, -671.75]},
+    {"name": "a cart 24", "min": [-648.24, 4.0, -664.15], "max": [-645.74, 5.75, -659.85]},
+    {"name": "a cart 25", "min": [-690.32, 4.0, -675.25], "max": [-686.02, 5.75, -672.75]},
     { "name": "Porto Marinada's Pokémon Center", "min": [-700, 3, -650], "max": [-686, 9.5, -636], "building": { "kind": "pokemonCenter", "town": "paldea" } },
     { "name": "the auction house", "min": [-722, 3, -716], "max": [-700, 9, -700], "building": { "kind": "shop", "town": "paldea" } },
     { "name": "the warehouse by the ramp", "min": [-668, 3, -716], "max": [-650, 10, -700], "building": { "kind": "house", "town": "paldea", "storeys": 2 } },
@@ -62,6 +94,11 @@
     }
   ],
   "people": [
+    // The town filled out (2026-12-25)
+    {"name": "porto_marinada_town_1", "at": [-652.75, 4.0, -663.4], "yaw": 308, "look": "fisherman", "displayName": "Auctioneer", "lines": ["Going once! Going twice! ...Sorry, I do that even when I'm asked the time."]},
+    {"name": "porto_marinada_town_2", "at": [-663.4, 4.0, -632.66], "yaw": 270, "look": "middle_aged_woman", "displayName": "Fishmonger", "lines": ["Fresh this morning, fresh this evening, and if you come back tomorrow, fresh again. I never sleep."]},
+    {"name": "porto_marinada_town_3", "at": [-680.9, 4.0, -654.12], "yaw": 331, "look": "sailor", "displayName": "Sailor", "lines": ["The falls over there are how we find the harbour in fog. You hear them before you see a thing."]},
+    {"name": "porto_marinada_town_4", "at": [-680.83, 4.0, -672.6], "yaw": 343, "look": "lass", "displayName": "Lass", "lines": ["A Wingull stole my sandwich and then came back for the napkin."], "moves": "wander", "radius": 2},
     // Snacksworth's guests, each once its treat is baked (plan 34 · PD11; common.txt, PaldeaSnack…)
     { "name": "snack_kyogre", "at": [-716, 4, -661], "yaw": 180, "species": "Kyogre", "displayName": "Kyogre", "script": "PaldeaSnackKyogre", "shownBy": "FLAG_PALDEA_SNACK_KYOGRE" },
     // The auctioneer before the auction house's doors: Kofu's errand (Cascarrafa_GymTest.txt sends the player here)
@@ -84,7 +121,47 @@
     }
   ],
   "trees": [
+    // The town filled out (2026-12-25)
+    {"at": [-688.67, -657.21], "kind": "round", "size": 0.83},
+    {"at": [-699.34, -683.07], "kind": "round", "size": 1.11},
+    {"at": [-644.14, -653.73], "kind": "round", "size": 0.79},
+    {"at": [-687.33, -684.37], "kind": "round", "size": 1.02},
+    {"at": [-669.5, -651.77], "kind": "round", "size": 0.78},
+    {"at": [-670.07, -675.66], "kind": "round", "size": 0.82},
+    {"at": [-666.15, -659.42], "kind": "round", "size": 1.08},
     { "at": [-660, -630], "kind": "round", "size": 0.9 },
     { "at": [-650, -690], "kind": "round" }
+  ],
+  // A waterfall down the cliff behind its pool
+  "air": [
+    {"name": "fall_4", "kind": "Waterfall", "at": [-642, 3.82, -644], "size": 1.14}
+  ],
+  "monuments": [
+    // The town filled out (2026-12-25)
+    {"name": "a stall 1", "kind": "marketStall", "min": [-692.68, 4.0, -623.47], "max": [-688.58, 7.0, -620.27], "faces": "up"},
+    {"name": "a stall 2", "kind": "marketStall", "min": [-697.56, 4.0, -624.67], "max": [-694.36, 7.0, -620.57], "faces": "left"},
+    {"name": "a stall 3", "kind": "marketStall", "min": [-715.17, 4.0, -654.98], "max": [-711.97, 7.0, -650.88], "faces": "left"},
+    {"name": "a stall 4", "kind": "marketStall", "min": [-707.32, 4.0, -642.04], "max": [-703.22, 7.0, -638.84]},
+    {"name": "a stall 5", "kind": "marketStall", "min": [-719.84, 4.0, -631.23], "max": [-716.64, 7.0, -627.13], "faces": "left"},
+    {"name": "a stall 6", "kind": "marketStall", "min": [-670.93, 4.0, -624.71], "max": [-666.83, 7.0, -621.51], "faces": "up"},
+    {"name": "a stall 7", "kind": "marketStall", "min": [-699.39, 40.0, -618.87], "max": [-696.19, 43.0, -614.77], "faces": "right"},
+    {"name": "a stall 8", "kind": "marketStall", "min": [-722.3, 4.0, -622.83], "max": [-718.2, 7.0, -619.63], "faces": "up"},
+    {"name": "a lamp 9", "kind": "lamp", "min": [-698.03, 4.0, -671.5], "max": [-697.23, 8.6, -670.7]},
+    {"name": "a lamp 10", "kind": "lamp", "min": [-677.48, 4.0, -671.5], "max": [-676.68, 8.6, -670.7]},
+    {"name": "a lamp 11", "kind": "lamp", "min": [-686.4, 4.0, -665.3], "max": [-685.6, 8.6, -664.5]},
+    {"name": "a lamp 12", "kind": "lamp", "min": [-690.01, 4.0, -671.5], "max": [-689.21, 8.6, -670.7]},
+    {"name": "a lamp 13", "kind": "lamp", "min": [-671.44, 4.0, -665.3], "max": [-670.64, 8.6, -664.5]},
+    {"name": "a bench 14", "kind": "bench", "min": [-672.46, 4.0, -627.79], "max": [-671.86, 5.0, -625.79], "faces": "right"},
+    {"name": "a bench 15", "kind": "bench", "min": [-675.22, 4.0, -616.17], "max": [-674.62, 5.0, -614.17], "faces": "right"},
+    {"name": "a bench 16", "kind": "bench", "min": [-713.17, 40.0, -619.17], "max": [-711.17, 41.0, -618.57]},
+    {"name": "a bench 17", "kind": "bench", "min": [-696.88, 40.0, -613.73], "max": [-694.88, 41.0, -613.13]},
+    {"name": "a bench 18", "kind": "bench", "min": [-703.44, 4.0, -636.32], "max": [-702.84, 5.0, -634.32], "faces": "left"},
+    {"name": "a planter 19", "kind": "planter", "min": [-691.53, 4.0, -627.01], "max": [-689.93, 6.0, -625.41]},
+    {"name": "a planter 20", "kind": "planter", "min": [-681.57, 4.0, -641.43], "max": [-679.97, 6.0, -639.83]},
+    {"name": "a planter 21", "kind": "planter", "min": [-684.07, 4.0, -664.3], "max": [-682.47, 6.0, -662.7]},
+    {"name": "a planter 22", "kind": "planter", "min": [-694.9, 4.0, -673.3], "max": [-693.3, 6.0, -671.7]},
+    {"name": "a flower bed 23", "kind": "flowerBed", "min": [-682.73, 4.0, -619.03], "max": [-678.73, 4.8, -615.03]},
+    {"name": "a cart 24", "kind": "cart", "min": [-648.29, 4.0, -664.2], "max": [-645.69, 5.8, -659.8]},
+    {"name": "a cart 25", "kind": "cart", "min": [-690.37, 4.0, -675.3], "max": [-685.97, 5.8, -672.7], "faces": "left"}
   ]
 }

@@ -1,5 +1,77 @@
 {
   "people": {
+    "cascarrafa_town_1": {
+      "name": {
+        "en": [
+          "Waterkeeper"
+        ],
+        "text": [
+          "Paznicul apelor"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Desert on three sides and we have fountains on every corner. My grandfather dug the first channel with a spoon. So he said."
+        ],
+        "text": [
+          "Deșert din trei părți și avem fântâni la fiecare colț. Bunicul a săpat primul canal cu lingura. Așa zicea el."
+        ]
+      }
+    },
+    "cascarrafa_town_2": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "If you put your ear on the wall of the gym you can hear the pipes. It sounds like a Wailord snoring."
+        ],
+        "text": [
+          "Dacă pui urechea pe zidul sălii, auzi țevile. Parcă ar sforăi un Wailord."
+        ]
+      }
+    },
+    "cascarrafa_town_3": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrân"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I moved here for my knees. The baths fixed them. Now I have no excuse not to walk."
+        ],
+        "text": [
+          "M-am mutat aici pentru genunchi. Băile i-au vindecat. Acum n-am nicio scuză să nu merg pe jos."
+        ]
+      }
+    },
+    "cascarrafa_town_4": {
+      "name": {
+        "en": [
+          "Youngster"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Kofu lost his wallet again. That's the fourth time this week. I'm keeping a list."
+        ],
+        "text": [
+          "Kofu și-a pierdut iar portofelul. E a patra oară săptămâna asta. Țin o listă."
+        ]
+      }
+    },
     "cascarrafa_fisherman": {
       "name": {
         "en": [

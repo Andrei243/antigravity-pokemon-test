@@ -922,7 +922,8 @@
             "enum": [
               "Steam",
               "Vultures",
-              "MorningLight"
+              "MorningLight",
+              "Waterfall"
             ]
           },
           "at": {

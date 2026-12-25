@@ -12,6 +12,8 @@
   // touches and the ring of chunks round it, so the hills between the places and the sea beyond them are never baked
   "bakeRing": 1,
   "baseHeight": 1.2,
+  // The hills nobody climbs are made wild by the baker's rule: gullies in their faces, ridges over their backs
+  "wilds": { "rise": 26, "gullies": 4.5 },
   // Ridden (plan 34 · PD2): its navigation mesh holds the mount's hops, high jumps, climbs and glides
   "mount": true,
   "cover": { "shore": 0.6 },

@@ -290,7 +290,9 @@ public enum OpenAirKind
     /// <summary>Vultures circling a spot by day.</summary>
     Vultures,
     /// <summary>The early sun on a cliff: gold light on the spot in the first hours of the morning.</summary>
-    MorningLight
+    MorningLight,
+    /// <summary>A waterfall down the cliff nearest the spot, which is the middle of the pool at its foot: the sheet (<c>OpenFalls</c>) and its spray, at every hour.</summary>
+    Waterfall
 }
 
 /// <summary>

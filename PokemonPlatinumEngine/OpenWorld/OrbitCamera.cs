@@ -389,9 +389,23 @@ public sealed class OpenUnderRock
         Share = Under ? 1 : 0;
     }
 
-    /// <summary>Whether a ray straight up from a point meets the land within <see cref="Reach"/>.</summary>
-    public static bool Overhead(OpenGround? ground, OpenVec point) =>
-        ground != null && ground.HasAnything && ground.Raycast(point, new OpenVec(0, 1, 0), Reach) != null;
+    /// <summary>How far to each side the sky is asked after, in metres: under an arch or a leaning crag it is open on two sides or more.</summary>
+    public const double Aside = 7;
+
+    /// <summary>
+    /// Whether a point is under rock: a ray straight up from it meets the land within <see cref="Reach"/>, and so do the
+    /// rays <see cref="Aside"/> metres to three of its four sides at least. A rock arch over a road is no cave.
+    /// </summary>
+    public static bool Overhead(OpenGround? ground, OpenVec point)
+    {
+        if (ground == null || !ground.HasAnything) return false;
+        bool Roofed(double dx, double dz) => ground.Raycast(new OpenVec(point.X + dx, point.Y, point.Z + dz), new OpenVec(0, 1, 0), Reach) != null;
+        if (!Roofed(0, 0)) return false;
+        int open = 0;
+        foreach (var (dx, dz) in new[] { (Aside, 0.0), (-Aside, 0.0), (0.0, Aside), (0.0, -Aside) })
+            if (!Roofed(dx, dz) && ++open > 1) return false;
+        return true;
+    }
 }
 
 /// <summary>

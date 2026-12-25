@@ -17,6 +17,20 @@
     }
   ],
   "solids": [
+    // The town filled out (2026-12-25)
+    {"name": "a tenement of the town, 1", "min": [-133.5, 25.5, -1493.0], "max": [-118.5, 38.0, -1481.0], "building": {"kind": "apartments", "town": "brick", "storeys": 3}},
+    {"name": "the records shop of the town, 2", "min": [-150.5, 25.5, -1498.0], "max": [-137.5, 35.0, -1488.0], "building": {"kind": "shop", "town": "brick", "storeys": 2, "sign": "RECORDS"}},
+    {"name": "a house of the town, 3", "min": [-122.0, 25.5, -1438.5], "max": [-112.0, 35.0, -1427.5], "building": {"kind": "house", "town": "townhouse", "storeys": 2, "faces": "left"}},
+    {"name": "a stall 1", "min": [-116.83, 26.0, -1492.87], "max": [-112.83, 28.95, -1489.77]},
+    {"name": "a lamp 2", "min": [-119.9, 26.0, -1472.48], "max": [-119.2, 30.55, -1471.78]},
+    {"name": "a bench 3", "min": [-151.79, 26.0, -1486.25], "max": [-149.89, 26.95, -1485.75]},
+    {"name": "a bench 4", "min": [-111.48, 26.0, -1479.55], "max": [-110.98, 26.95, -1477.65]},
+    {"name": "a bench 5", "min": [-131.21, 26.0, -1498.47], "max": [-129.31, 26.95, -1497.97]},
+    {"name": "a bench 6", "min": [-141.75, 26.0, -1463.1], "max": [-139.85, 26.95, -1462.6]},
+    {"name": "a bench 7", "min": [-141.92, 26.0, -1484.15], "max": [-140.02, 26.95, -1483.65]},
+    {"name": "a planter 8", "min": [-138.37, 26.0, -1457.51], "max": [-136.87, 27.95, -1456.01]},
+    {"name": "a planter 9", "min": [-137.17, 26.0, -1462.91], "max": [-135.67, 27.95, -1461.41]},
+    {"name": "a planter 10", "min": [-137.76, 26.0, -1460.23], "max": [-136.26, 27.95, -1458.73]},
     { "name": "Spikemuth's Pokémon Center", "min": [-152, 25.4, -1482], "max": [-138, 32, -1466], "building": { "kind": "pokemonCenter", "town": "galar", "faces": "right" } },
     { "name": "the stage's back wall", "min": [-146, 25.4, -1424], "max": [-122, 34, -1418], "building": { "kind": "hall", "town": "galar", "sign": "SPIKEMUTH" } },
     { "name": "a house on the street, west", "min": [-154, 25.4, -1460], "max": [-140, 34, -1440], "building": { "kind": "house", "town": "galar", "storeys": 3 } },
@@ -24,6 +38,10 @@
     { "name": "a shuttered shop", "min": [-150, 25.4, -1526], "max": [-130, 32, -1504], "building": { "kind": "shop", "town": "galar", "sign": "CLOSED" } }
   ],
   "people": [
+    // The town filled out (2026-12-25)
+    {"name": "spikemuth_town_1", "at": [-107.95, 26.0, -1472.62], "yaw": 267, "look": "roughneck", "displayName": "Team Yell Fan", "lines": ["We've got one street, one shutter and one singer. What else does a town need?"]},
+    {"name": "spikemuth_town_2", "at": [-116.7, 26.0, -1484.57], "yaw": 302, "look": "lass", "displayName": "Punk Girl", "lines": ["Piers played for four people last night. Loudest four people in Galar."]},
+    {"name": "spikemuth_town_3", "at": [-110.91, 26.0, -1486.09], "yaw": 298, "look": "old_man", "displayName": "Old Man", "lines": ["The neon used to spell the town's name. Now it spells 'I MUTH'. I've grown fond of it."]},
     {
       "name": "piers", "at": [-134, 26.3, -1428], "yaw": 0, "look": "piers", "displayName": "Piers",
       "script": "Piers"
@@ -47,5 +65,23 @@
       "name": "spikemuth_old_lady", "at": [-120, 26.3, -1500], "yaw": 90, "look": "lady", "displayName": "Old Lady", "script": "WardrobeGiftBackAlleyTee",
       "lines": ["The town hasn't a Power Spot, so the stadiums passed us by. The young ones stay for Piers's music."]
     }
+  ],
+  "monuments": [
+    // The town filled out (2026-12-25)
+    {"name": "a stall 1", "kind": "marketStall", "min": [-116.88, 26.0, -1492.92], "max": [-112.78, 29.0, -1489.72], "faces": "up"},
+    {"name": "a lamp 2", "kind": "lamp", "min": [-119.95, 26.0, -1472.53], "max": [-119.15, 30.6, -1471.73]},
+    {"name": "a bench 3", "kind": "bench", "min": [-151.84, 26.0, -1486.3], "max": [-149.84, 27.0, -1485.7], "faces": "up"},
+    {"name": "a bench 4", "kind": "bench", "min": [-111.53, 26.0, -1479.6], "max": [-110.93, 27.0, -1477.6], "faces": "left"},
+    {"name": "a bench 5", "kind": "bench", "min": [-131.26, 26.0, -1498.52], "max": [-129.26, 27.0, -1497.92], "faces": "up"},
+    {"name": "a bench 6", "kind": "bench", "min": [-141.8, 26.0, -1463.15], "max": [-139.8, 27.0, -1462.55], "faces": "up"},
+    {"name": "a bench 7", "kind": "bench", "min": [-141.97, 26.0, -1484.2], "max": [-139.97, 27.0, -1483.6], "faces": "up"},
+    {"name": "a planter 8", "kind": "planter", "min": [-138.42, 26.0, -1457.56], "max": [-136.82, 28.0, -1455.96]},
+    {"name": "a planter 9", "kind": "planter", "min": [-137.22, 26.0, -1462.96], "max": [-135.62, 28.0, -1461.36]},
+    {"name": "a planter 10", "kind": "planter", "min": [-137.81, 26.0, -1460.28], "max": [-136.21, 28.0, -1458.68]}
+  ],
+  "trees": [
+    // The town filled out (2026-12-25)
+    {"at": [-150.57, -1433.39], "kind": "round", "size": 0.95},
+    {"at": [-141.86, -1430.96], "kind": "round", "size": 0.88}
   ]
 }

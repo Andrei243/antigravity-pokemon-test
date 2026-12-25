@@ -73,7 +73,8 @@ internal sealed class OpenRenderer
     public int HorizonTriangles { get; private set; }
     public int HorizonTrees { get; private set; }
     private Texture2D atlas;
-    private Material terrain, water, depth;
+    private Material terrain, water, depth, fall;
+    private readonly OpenFalls falls = new();
     private bool resources;
     private Mesh horizon;
     private bool horizonLoaded;
@@ -138,6 +139,7 @@ internal sealed class OpenRenderer
         atlas = OpenGroundArt.Upload();
         terrain = RenderContext.MaterialFor(shaders.Terrain, atlas);
         water = RenderContext.MaterialFor(shaders.Water, atlas);
+        fall = RenderContext.MaterialFor(shaders.Fall, atlas);
         depth = context.Depth;
         resources = true;
     }
@@ -246,7 +248,7 @@ internal sealed class OpenRenderer
         Raylib.BeginMode3D(camera);
         cascades.Bind();
         // What stands on the ground first, so the ground is not shaded where it stands
-        buildings.Draw();
+        buildings.Draw(view.Sees);
         foliage.Draw();
         FrameProfiler.Lap(FrameSection.Foliage);
         DrawLand(view, scene);
@@ -254,6 +256,7 @@ internal sealed class OpenRenderer
         foliage.DrawImpostors(shaders, scene.Eye);
         figureDraw.DrawImpostors(shaders, scene.Eye);
         DrawWater(view);
+        falls.Draw(view, scene.Eye, fall);
         FrameProfiler.Lap(FrameSection.Water);
         if (rigModel != null)
         {
@@ -375,6 +378,15 @@ internal sealed class OpenRenderer
     private readonly float[] sliceRadius = new float[OpenCascades.Count];
     private readonly double[] sliceRange = new double[OpenCascades.Count];
 
+    /// <summary>How many frames the farthest shadow map is kept, and how far its slice may have moved meanwhile, metres (under the 3% it is drawn wider).</summary>
+    public const int FarFrames = 4;
+    private const float FarSlack = 2.5f;
+    private OpenMap? farOf;
+    private uint farTarget;
+    private float farRadius;
+    private Vector3 farCentre, farSun;
+    private int farAge;
+
     private void RenderShadows(OpenScene scene, LightRig rig, OpenView view, CharacterRig? rigModel, Matrix4x4 root)
     {
         float aspect = (float)context.PartWidth / context.PartHeight;
@@ -384,6 +396,17 @@ internal sealed class OpenRenderer
             float near = i == 0 ? (float)OrbitCamera.Near : OpenCascades.Ends[i - 1] * (1f - OpenCascades.Blend);
             var (centre, radius) = OpenCascades.Slice(scene.Eye, view.Forward, Canvas2D.Layout.FovYFor(scene.Lens), aspect, near, OpenCascades.Ends[i]);
             int size = cascades.SizeOf(i);
+            // The farthest map holds hills, houses and trees alone, and is most of the pass's triangles: it is kept a few
+            // frames (its own matrix with it, so what it says stays true) and drawn again at once when the view, the sun
+            // or the map has moved on
+            if (i == OpenCascades.Count - 1)
+            {
+                radius *= 1.03f;
+                bool same = ReferenceEquals(farOf, scene.Map) && farTarget == cascades.Target(i).Id && farRadius == radius
+                    && Vector3.DistanceSquared(centre, farCentre) < FarSlack * FarSlack && Vector3.Dot(sun, farSun) > 0.999995f;
+                if (same && ++farAge < FarFrames) continue;
+                (farOf, farTarget, farRadius, farCentre, farSun, farAge) = (scene.Map, cascades.Target(i).Id, radius, centre, sun, 0);
+            }
             var (camera, clipNear, clipFar) = OpenCascades.Fit(centre, radius, sun, size);
             sliceRadius[i] = radius;
             sliceRange[i] = clipFar - clipNear;
@@ -408,8 +431,8 @@ internal sealed class OpenRenderer
             }
             MeshRuns.Draw(run, depth);
             // The buildings and the near trees cast into every map (plan 32 · OW9), the people and Pokémon into the first two, as the player
-            ShadowTriangles[i] += buildings.DrawDepth();
             var lightCentre = camera.Target;
+            ShadowTriangles[i] += buildings.DrawDepth((min, max) => InLightBox(min, max, lightCentre, right, up, forward, radius, back));
             ShadowTriangles[i] += foliage.DrawDepth((min, max) => InLightBox(min, max, lightCentre, right, up, forward, radius, back));
             if (rigModel != null && i < 2) CharacterRenderer.Draw(context, rigModel, scene.Pose, root, CharacterPass.Depth);
             if (i < 2) DrawMount(scene, CharacterPass.Depth);
@@ -501,7 +524,7 @@ internal sealed class OpenRenderer
             if (view.Sees(chunk.Min, chunk.Max) && chunk.Max.Y > plane) run.Add(chunk.Surface);
         MeshRuns.Draw(run, terrain);
         // What stands over the water is mirrored too (plan 32 · OW9): the buildings, the near trees and the live figures
-        buildings.Draw();
+        buildings.Draw(view.Sees);
         foliage.Draw();
         // A rider stands over the water even while the mount swims (plan 30 · FM13): the clip plane takes what is under it
         if (rigModel != null && (!scene.Swimming || scene.Mount != null || scene.Bike != null))
@@ -625,6 +648,7 @@ internal sealed class OpenRenderer
         HorizonTrees = land.Trees.Count;
         horizonLoaded = true;
         horizonMap = map;
+        falls.Use(map);
         foliage.Use(map, land.Trees);
     }
 
@@ -942,6 +966,8 @@ internal sealed class OpenRenderer
         stream.Use(null);
         buildings.Use(null, context, shaders);
         foliage.Use(null, null);
+        falls.Use(null);
+        farOf = null;
         // The land beyond is made again with the trees, whatever map comes next
         horizonMap = null;
     }
@@ -957,6 +983,7 @@ internal sealed class OpenRenderer
         if (resources) Gpu.Unload(atlas);
         resources = false;
         buildings.Unload();
+        falls.Unload();
         foliage.Unload();
         figureDraw.Unload();
         shaders.Unload();

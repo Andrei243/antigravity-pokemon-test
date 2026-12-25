@@ -41,5 +41,9 @@
     { "at": [470, -420], "kind": "pine" },
     { "at": [466, -500], "kind": "pine", "size": 1.1 },
     { "at": [470, -580], "kind": "pine" }
+  ],
+  // A waterfall down the cliff behind its pool
+  "air": [
+    {"name": "fall_6", "kind": "Waterfall", "at": [474, 11.82, -530], "size": 1.17}
   ]
 }

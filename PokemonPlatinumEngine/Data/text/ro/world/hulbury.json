@@ -1,5 +1,77 @@
 {
   "people": {
+    "hulbury_town_1": {
+      "name": {
+        "en": [
+          "Fisherman"
+        ],
+        "text": [
+          "Pescar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Nessa surfed past my boat, turned round and told me my net was in backwards. It was."
+        ],
+        "text": [
+          "Nessa a trecut pe valuri pe lângă barca mea, s-a întors și mi-a zis că am pus plasa pe dos. Așa era."
+        ]
+      }
+    },
+    "hulbury_town_2": {
+      "name": {
+        "en": [
+          "Stallholder"
+        ],
+        "text": [
+          "Vânzătoare"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Salt and vinegar? You're not from inland, are you?"
+        ],
+        "text": [
+          "Sare și oțet? Nu cumva ești de prin interior?"
+        ]
+      }
+    },
+    "hulbury_town_3": {
+      "name": {
+        "en": [
+          "Sailor"
+        ],
+        "text": [
+          "Marinar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The lighthouse keeper plays the fiddle on foggy nights. The Lapras answer. I've heard it."
+        ],
+        "text": [
+          "Paznicul farului cântă la vioară în nopțile cu ceață. Lapras îi răspund. I-am auzit."
+        ]
+      }
+    },
+    "hulbury_town_4": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I keep a jar of sea glass for every summer. This is my ninth jar."
+        ],
+        "text": [
+          "Păstrez câte un borcan de cioburi de mare pentru fiecare vară. Ăsta e al nouălea."
+        ]
+      }
+    },
     "mine_2_staffer": {
       "name": {
         "en": [

@@ -198,8 +198,11 @@ public sealed class TerrainWorld
     {
         double h = BaseAt(x, z);
         foreach (var road in GradedRoads) h = road.Grade(x, z, h);
-        return h;
+        return Wilds?.Apply(x, z, h) ?? h;
     }
+
+    /// <summary>What makes the land nobody comes to wild (the region's <c>wilds</c>); null for a region that asks for none.</summary>
+    public Wilds? Wilds { get; set; }
 
     /// <summary>The height at a column and what turns the height's difference into a distance (one over the slope's cosine).</summary>
     public (double Height, double Norm) Column(double x, double z)
@@ -248,7 +251,12 @@ public sealed class TerrainWorld
             return walkable ? Cover.CaveFloor : (n.Y < -0.2 ? Cover.RockDark : Cover.Rock);
         }
         foreach (var paint in Paint)
-            if (paint.Holds(p, walkable)) return paint.Cover;
+            if (paint.Holds(p, walkable))
+            {
+                // In wild land a painted floor stops at the foot of a face: no cliff of sand, grass or paving
+                if (Wilds != null && !walkable && (n.Y < 0.55 || paint.Cover != Cover.Snow) && paint.Cover is not (Cover.ClimbableRock or Cover.Rock or Cover.RockDark)) break;
+                return paint.Cover;
+            }
         if (!walkable) return n.Y < 0.45 ? Cover.RockDark : Cover.Rock;
         foreach (var road in Roads)
             if (road.DistanceXZ(p.X, p.Z) < road.HalfWidth) return Cover.Path;

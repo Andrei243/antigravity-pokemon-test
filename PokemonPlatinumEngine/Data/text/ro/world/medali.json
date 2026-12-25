@@ -1,5 +1,77 @@
 {
   "people": {
+    "medali_town_1": {
+      "name": {
+        "en": [
+          "Gourmet"
+        ],
+        "text": [
+          "Gurmand"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Four restaurants in one evening. I regret nothing. I can't move, but I regret nothing."
+        ],
+        "text": [
+          "Patru restaurante într-o seară. Nu regret nimic. Nu mă pot mișca, dar nu regret nimic."
+        ]
+      }
+    },
+    "medali_town_2": {
+      "name": {
+        "en": [
+          "Waitress"
+        ],
+        "text": [
+          "Chelneriță"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Table six ordered a grilled rice ball with lemon and extra-crispy scorching. What does that even mean?"
+        ],
+        "text": [
+          "Masa șase a cerut o chiftea de orez la grătar, cu lămâie și pârjolită foarte crocant. Ce-o mai fi însemnând?"
+        ]
+      }
+    },
+    "medali_town_3": {
+      "name": {
+        "en": [
+          "Office Worker"
+        ],
+        "text": [
+          "Funcționar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Larry eats lunch alone at the counter every day. He looked almost happy once. It was dumpling day."
+        ],
+        "text": [
+          "Larry mănâncă singur la tejghea în fiecare zi. O dată a părut aproape fericit. Era ziua găluștelor."
+        ]
+      }
+    },
+    "medali_town_4": {
+      "name": {
+        "en": [
+          "Youngster"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'm saving up for the biggest sandwich in Medali. I have enough for the pickle."
+        ],
+        "text": [
+          "Strâng bani pentru cel mai mare sandviș din Medali. Am destui pentru castravete."
+        ]
+      }
+    },
     "snack_kubfu": {
       "name": {
         "en": [

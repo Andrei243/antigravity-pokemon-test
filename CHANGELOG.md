@@ -4,6 +4,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Galar and Paldea have real mountains now: winding valleys, crags and ridges in place of square cliffs, with waterfalls, rock arches over the roads and stands of stone spires.
+- Eighteen towns of Galar and Paldea have grown: over 150 new houses and shops, market stalls, fountains, lamps and gardens, and more than 70 new people to talk to.
 - Houses, shops and halls in Galar, Paldea and Carpathia are real rooms now: you walk through them with the camera behind you, between full walls and under a ceiling. Every region's homes have walls of their own: glazed tiles in Paldea, oak panels and sprigged paper in Galar, whitewash and red cross-stitch in Carpathia.
 - The open regions are livelier: bushes, ferns, mushrooms, fallen logs, reeds and rocks grow where they should, ivy and moss hang down weathered cliffs, Galar's towns are cobbled, and on fine days hot-air balloons drift over the land.
 - Everyone looks and moves better. Hair is cut in real locks, hands have fingers, and clothes are properly made: cuffs, collars, lapels, pockets, belts, pleats, laced trainers. People stand with their weight on one foot, each in their own way (Cyrus with his hands behind his back, Gardenia with hers on her hips), walk and run with knees, heels and shoulders, and trainers wait on guard with a hand ready before they throw.

@@ -1,5 +1,59 @@
 {
   "people": {
+    "los_platos_town_1": {
+      "name": {
+        "en": [
+          "Baker"
+        ],
+        "text": [
+          "Brutăreasă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I bake for everyone who sets off to the academy. Nobody walks up that hill on an empty stomach, not past my door."
+        ],
+        "text": [
+          "Coc pâine pentru toți cei care pornesc spre academie. Nimeni nu urcă dealul cu burta goală, nu dacă trece pe la ușa mea."
+        ]
+      }
+    },
+    "los_platos_town_2": {
+      "name": {
+        "en": [
+          "Youngster"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "On a clear day you can count the balloons over Mesagoza from here. My best is nine."
+        ],
+        "text": [
+          "Într-o zi senină poți număra de aici baloanele de deasupra Mesagozei. Recordul meu e nouă."
+        ]
+      }
+    },
+    "los_platos_town_3": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrân"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "They say the rocks east of the village used to be one great arch. Then a Tyranitar leaned on it."
+        ],
+        "text": [
+          "Se zice că stâncile de la răsărit de sat au fost cândva un singur arc uriaș. Apoi un Tyranitar s-a sprijinit de el."
+        ]
+      }
+    },
     "los_platos_girl": {
       "name": {
         "en": [

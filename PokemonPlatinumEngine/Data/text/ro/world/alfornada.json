@@ -1,5 +1,77 @@
 {
   "people": {
+    "alfornada_town_1": {
+      "name": {
+        "en": [
+          "Potter"
+        ],
+        "text": [
+          "Olăreasă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A pot remembers how you were feeling. This one's grumpy. I was hungry."
+        ],
+        "text": [
+          "O oală ține minte cum te simțeai. Asta e morocănoasă. Îmi era foame."
+        ]
+      }
+    },
+    "alfornada_town_2": {
+      "name": {
+        "en": [
+          "Old Woman"
+        ],
+        "text": [
+          "Bătrână"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Tulip's salon opens at six in the morning and there's a queue at five. For this village, that's a festival."
+        ],
+        "text": [
+          "Salonul lui Tulip se deschide la șase dimineața și la cinci e coadă. Pentru satul ăsta, asta e o sărbătoare."
+        ]
+      }
+    },
+    "alfornada_town_3": {
+      "name": {
+        "en": [
+          "Youngster"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The kiln's so warm that Capsakid sleep on the roof of it in winter."
+        ],
+        "text": [
+          "Cuptorul e atât de cald că iarna Capsakid dorm pe acoperișul lui."
+        ]
+      }
+    },
+    "alfornada_town_4": {
+      "name": {
+        "en": [
+          "Painter"
+        ],
+        "text": [
+          "Pictor"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "White walls, blue sky. Two tubes of paint and I could stay here forever."
+        ],
+        "text": [
+          "Ziduri albe, cer albastru. Două tuburi de vopsea și aș putea rămâne aici pe veci."
+        ]
+      }
+    },
     "snack_necrozma": {
       "name": {
         "en": [

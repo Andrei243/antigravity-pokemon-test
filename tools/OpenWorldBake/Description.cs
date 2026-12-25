@@ -42,6 +42,12 @@ public sealed class OpenWorldFile
     /// </summary>
     public int? BakeRing { get; set; }
 
+    /// <summary>
+    /// The land nobody comes to made wild (<see cref="Wilds"/>): gullies in the hills' faces and ridges over their backs,
+    /// laid by rule. Left out, the hills are as their brushes draw them.
+    /// </summary>
+    public WildsFile? Wilds { get; set; }
+
     /// <summary>The cover's rules, where the region wants other heights than the defaults.</summary>
     public CoverRulesFile? Cover { get; set; }
 
@@ -58,6 +64,19 @@ public sealed class OpenWorldFile
     /// Left out, as every region before it, nothing of the bake changes.
     /// </summary>
     public Dictionary<string, OpenSeasonFile>? Seasons { get; set; }
+}
+
+/// <summary>How wild the land nobody comes to is made, metres.</summary>
+public sealed class WildsFile
+{
+    /// <summary>How high the ridges rise over a hill's back, at most.</summary>
+    public double Rise { get; set; } = 14;
+
+    /// <summary>How far a gully stands back into a hill's face, at most.</summary>
+    public double Gullies { get; set; } = 4.5;
+
+    /// <summary>Whether nobody comes outside the areas' polygons: for a region whose areas are its floors to the edge, and whose hills begin level with something that stands on them.</summary>
+    public bool OutsideAreas { get; set; }
 }
 
 /// <summary>A season's cover (plan 46 · CP16): the rules' heights it moves, and its paint, which wins over the year's.</summary>
@@ -401,6 +420,8 @@ public sealed class RegionDescription
                 if (p.At != null) { Point(p.At, 2, "world.json", at + ".at"); Positive(p.Radius, "world.json", at + ".radius"); }
             }
         }
+        if (w.Wilds is { } wild && (wild.Rise is < 0 or > 60 || wild.Gullies is < 0 or > 6))
+            Fail("world.json", "$.wilds", "the ridges rise 0 to 60 m and the gullies stand back 0 to 6");
         var keys = new HashSet<string>(StringComparer.Ordinal);
         for (int i = 0; i < w.Areas.Count; i++)
         {
@@ -554,8 +575,15 @@ public sealed class RegionDescription
             foreach (var lake in water.Lakes) land.Water.Add(new Lake(lake.Name, Ground(lake.Polygon), lake.Level, lake.Cave));
             foreach (var river in water.Rivers) land.Water.Add(new River(river.Name, Ground(river.Points), river.Points.Select(p => p[1]).ToList(), river.Width));
         }
+        // The same for every season's land, whose shape is the year's
+        if (w.Wilds is { } wild) land.Wilds = wilds ??= new Wilds(land, this, wild.Rise, wild.Gullies, ProposeSites);
         return land;
     }
+
+    /// <summary>Whether the wild rule also looks for places a landmark could stand (the command's --wilds).</summary>
+    public bool ProposeSites { get; set; }
+
+    Wilds? wilds;
 
     static ICarve Shape(ShapeFile shape) => shape switch
     {

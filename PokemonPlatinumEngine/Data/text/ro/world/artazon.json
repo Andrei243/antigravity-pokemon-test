@@ -1,5 +1,77 @@
 {
   "people": {
+    "artazon_town_1": {
+      "name": {
+        "en": [
+          "Sculptor"
+        ],
+        "text": [
+          "Sculptor"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I've been carving the same Sunflora for eleven years. She keeps turning her head."
+        ],
+        "text": [
+          "Cioplesc aceeași Sunflora de unsprezece ani. Tot întoarce capul."
+        ]
+      }
+    },
+    "artazon_town_2": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Every house here has to have flowers. Ours has cactuses. Mom says it's a statement."
+        ],
+        "text": [
+          "Fiecare casă de aici trebuie să aibă flori. A noastră are cactuși. Mama zice că e o declarație."
+        ]
+      }
+    },
+    "artazon_town_3": {
+      "name": {
+        "en": [
+          "Gardener"
+        ],
+        "text": [
+          "Grădinar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Water in the morning, never at noon. And tell the Sunkern they're doing well. It helps."
+        ],
+        "text": [
+          "Udă dimineața, niciodată la prânz. Și spune-le micilor Sunkern că se descurcă bine. Ajută."
+        ]
+      }
+    },
+    "artazon_town_4": {
+      "name": {
+        "en": [
+          "Painter"
+        ],
+        "text": [
+          "Pictoriță"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The falls by the road are the hardest blue I ever tried to mix."
+        ],
+        "text": [
+          "Cascada de lângă drum are cel mai greu albastru pe care am încercat vreodată să-l amestec."
+        ]
+      }
+    },
     "hidden_sunflora_1": {
       "name": {
         "en": [

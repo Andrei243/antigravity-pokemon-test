@@ -1,5 +1,77 @@
 {
   "people": {
+    "porto_marinada_town_1": {
+      "name": {
+        "en": [
+          "Auctioneer"
+        ],
+        "text": [
+          "Licitator"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Going once! Going twice! ...Sorry, I do that even when I'm asked the time."
+        ],
+        "text": [
+          "O dată! De două ori! ...Iertare, fac asta și când mă întreabă cineva cât e ceasul."
+        ]
+      }
+    },
+    "porto_marinada_town_2": {
+      "name": {
+        "en": [
+          "Fishmonger"
+        ],
+        "text": [
+          "Pescăreasă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Fresh this morning, fresh this evening, and if you come back tomorrow, fresh again. I never sleep."
+        ],
+        "text": [
+          "Proaspăt azi-dimineață, proaspăt diseară, iar dacă vii mâine, iar proaspăt. Nu dorm niciodată."
+        ]
+      }
+    },
+    "porto_marinada_town_3": {
+      "name": {
+        "en": [
+          "Sailor"
+        ],
+        "text": [
+          "Marinar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The falls over there are how we find the harbour in fog. You hear them before you see a thing."
+        ],
+        "text": [
+          "După cascada de colo găsim portul pe ceață. O auzi înainte să vezi ceva."
+        ]
+      }
+    },
+    "porto_marinada_town_4": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "A Wingull stole my sandwich and then came back for the napkin."
+        ],
+        "text": [
+          "Un Wingull mi-a furat sandvișul și apoi s-a întors după șervețel."
+        ]
+      }
+    },
     "snack_kyogre": {
       "name": {
         "en": [

@@ -1,5 +1,77 @@
 {
   "people": {
+    "stow_on_side_town_1": {
+      "name": {
+        "en": [
+          "Bargain Hunter"
+        ],
+        "text": [
+          "Vânător de chilipiruri"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The trick is to look bored. If you look bored, the price falls. I've been so bored today I bought a wardrobe."
+        ],
+        "text": [
+          "Șmecheria e să pari plictisit. Dacă pari plictisit, prețul scade. Azi am fost atât de plictisit că am cumpărat un dulap."
+        ]
+      }
+    },
+    "stow_on_side_town_2": {
+      "name": {
+        "en": [
+          "Antique Seller"
+        ],
+        "text": [
+          "Anticară"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Genuinely ancient. I know because I've had it since I was a girl."
+        ],
+        "text": [
+          "Cu adevărat străvechi. Știu, că îl am de când eram fetiță."
+        ]
+      }
+    },
+    "stow_on_side_town_3": {
+      "name": {
+        "en": [
+          "Archaeologist"
+        ],
+        "text": [
+          "Arheolog"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The spires past the town were carved by wind. The wind had excellent taste."
+        ],
+        "text": [
+          "Coloanele de piatră de dincolo de oraș le-a cioplit vântul. Vântul avea gusturi alese."
+        ]
+      }
+    },
+    "stow_on_side_town_4": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I swapped a button for a spoon, the spoon for a kettle and the kettle for a kite. Tomorrow I'm going for a bicycle."
+        ],
+        "text": [
+          "Am dat un nasture pe o lingură, lingura pe un ceainic și ceainicul pe un zmeu. Mâine țintesc o bicicletă."
+        ]
+      }
+    },
     "bede_stow": {
       "name": {
         "en": [

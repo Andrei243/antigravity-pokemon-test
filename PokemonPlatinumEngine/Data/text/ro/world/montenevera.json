@@ -1,5 +1,77 @@
 {
   "people": {
+    "montenevera_town_1": {
+      "name": {
+        "en": [
+          "Snow Clearer"
+        ],
+        "text": [
+          "Om cu lopata"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I shovel it, it snows. I shovel it, it snows. We have an understanding."
+        ],
+        "text": [
+          "Eu dau zăpada, ea ninge. Eu dau zăpada, ea ninge. Ne-am înțeles."
+        ]
+      }
+    },
+    "montenevera_town_2": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Ryme's concerts are so loud that the snow slides off all the roofs at once. It's the best part."
+        ],
+        "text": [
+          "Concertele lui Ryme sunt atât de tari că zăpada cade de pe toate acoperișurile deodată. E partea cea mai frumoasă."
+        ]
+      }
+    },
+    "montenevera_town_3": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrân"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Under the stone arch the wind plays one long note. My wife says it's a low F."
+        ],
+        "text": [
+          "Sub arcul de piatră vântul cântă o singură notă lungă. Nevasta zice că e un fa de jos."
+        ]
+      }
+    },
+    "montenevera_town_4": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeață"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The peaks went pink at sunrise this morning. I forgot my camera, so you'll have to take my word."
+        ],
+        "text": [
+          "Azi la răsărit vârfurile s-au făcut roz. Mi-am uitat aparatul, așa că va trebui să mă crezi pe cuvânt."
+        ]
+      }
+    },
     "snack_glastrier": {
       "name": {
         "en": [

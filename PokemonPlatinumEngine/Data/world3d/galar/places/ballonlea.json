@@ -28,12 +28,46 @@
     }
   ],
   "solids": [
+    // The town filled out (2026-12-25)
+    {"name": "a house of the town, 1", "min": [24.5, 25.5, -1334.0], "max": [35.5, 35.0, -1324.0], "building": {"kind": "house", "town": "wildwood", "storeys": 2, "faces": "up"}},
+    {"name": "a house of the town, 2", "min": [41.5, 25.5, -1343.5], "max": [54.5, 32.0, -1332.5], "building": {"kind": "house", "town": "woodland", "storeys": 1, "faces": "up"}},
+    {"name": "the tea shop shop of the town, 3", "min": [0.0, 25.5, -1346.0], "max": [12.0, 32.0, -1336.0], "building": {"kind": "shop", "town": "wildwood", "storeys": 1, "sign": "TEA SHOP"}},
+    {"name": "a house of the town, 4", "min": [31.0, 25.5, -1364.0], "max": [41.0, 32.0, -1354.0], "building": {"kind": "house", "town": "cottage", "storeys": 1}},
+    {"name": "a house of the town, 5", "min": [15.5, 25.5, -1358.0], "max": [26.5, 35.0, -1348.0], "building": {"kind": "house", "town": "woodland", "storeys": 2}},
+    {"name": "a house of the town, 6", "min": [58.0, 25.5, -1346.0], "max": [68.0, 32.0, -1336.0], "building": {"kind": "house", "town": "wildwood", "storeys": 1, "faces": "up"}},
+    {"name": "a house of the town, 7", "min": [-18.0, 25.5, -1349.5], "max": [-6.0, 35.0, -1338.5], "building": {"kind": "house", "town": "wildwood", "storeys": 2}},
+    {"name": "a house of the town, 8", "min": [72.5, 25.5, -1356.0], "max": [83.5, 32.0, -1344.0], "building": {"kind": "house", "town": "woodland", "storeys": 1, "faces": "left"}},
+    {"name": "the tea shop shop of the town, 9", "min": [0.0, 25.5, -1364.0], "max": [12.0, 32.0, -1354.0], "building": {"kind": "shop", "town": "wildwood", "storeys": 1, "sign": "TEA SHOP"}},
+    {"name": "a stall 1", "min": [-14.58, 26.0, -1310.89], "max": [-11.48, 28.95, -1306.89]},
+    {"name": "a stall 2", "min": [17.05, 26.0, -1306.43], "max": [20.15, 28.95, -1302.43]},
+    {"name": "a lamp 6", "min": [-16.95, 26.0, -1324.23], "max": [-16.25, 30.55, -1323.53]},
+    {"name": "a lamp 7", "min": [-7.24, 26.0, -1321.98], "max": [-6.54, 30.55, -1321.28]},
+    {"name": "a lamp 8", "min": [-2.61, 26.0, -1329.01], "max": [-1.91, 30.55, -1328.31]},
+    {"name": "a lamp 9", "min": [9.45, 26.0, -1327.54], "max": [10.15, 30.55, -1326.84]},
+    {"name": "a lamp 10", "min": [22.3, 26.0, -1341.91], "max": [23.0, 30.55, -1341.21]},
+    {"name": "a lamp 11", "min": [33.17, 26.0, -1342.91], "max": [33.87, 30.55, -1342.21]},
+    {"name": "a bench 12", "min": [17.34, 26.0, -1321.06], "max": [17.84, 26.95, -1319.16]},
+    {"name": "a bench 13", "min": [-1.9, 26.0, -1301.09], "max": [-1.4, 26.95, -1299.19]},
+    {"name": "a bench 14", "min": [24.59, 26.0, -1321.9], "max": [26.49, 26.95, -1321.4]},
+    {"name": "a bench 15", "min": [22.98, 26.0, -1323.22], "max": [23.48, 26.95, -1321.32]},
+    {"name": "a bench 16", "min": [23.54, 26.0, -1302.09], "max": [24.04, 26.95, -1300.19]},
+    {"name": "a planter 17", "min": [-12.54, 26.0, -1304.24], "max": [-11.04, 27.95, -1302.74]},
+    {"name": "a planter 18", "min": [10.93, 26.0, -1322.73], "max": [12.43, 27.95, -1321.23]},
+    {"name": "a planter 19", "min": [16.88, 26.0, -1340.65], "max": [18.38, 27.95, -1339.15]},
+    {"name": "a planter 20", "min": [7.81, 26.0, -1334.6], "max": [9.31, 27.95, -1333.1]},
+    {"name": "a planter 21", "min": [-8.82, 26.0, -1311.83], "max": [-7.32, 27.95, -1310.33]},
+    {"name": "a planter 22", "min": [11.44, 26.0, -1297.99], "max": [12.94, 27.95, -1296.49]},
     { "name": "Ballonlea Stadium", "min": [50, 25.4, -1396], "max": [90, 38, -1366], "building": { "kind": "hall", "town": "galar", "sign": "BALLONLEA STADIUM" } },
     { "name": "Ballonlea's Pokémon Center", "min": [0, 25.4, -1320], "max": [14, 32, -1308], "building": { "kind": "pokemonCenter", "town": "galar" } },
     { "name": "a cottage in the glade, west", "min": [-20, 25.4, -1380], "max": [-6, 32, -1368], "building": { "kind": "house", "town": "galar", "storeys": 2 } },
     { "name": "a cottage in the glade, east", "min": [24, 25.4, -1318], "max": [38, 32, -1306], "building": { "kind": "house", "town": "galar", "storeys": 2 } }
   ],
   "people": [
+    // The town filled out (2026-12-25)
+    {"name": "ballonlea_town_1", "at": [51.77, 26.0, -1355.19], "yaw": 319, "look": "old_woman", "displayName": "Old Woman", "lines": ["Opal asked me what her favourite colour was. I said pink. She said I'd be amazed how many get it wrong."]},
+    {"name": "ballonlea_town_2", "at": [18.9, 26.0, -1331.01], "yaw": 337, "look": "lass", "displayName": "Lass", "lines": ["The mushrooms glow brighter if you say something nice to them. Your hat's lovely! Not you. The mushroom."], "moves": "wander", "radius": 2},
+    {"name": "ballonlea_town_3", "at": [-4.6, 26.0, -1304.11], "yaw": 89, "look": "youngster", "displayName": "Youngster", "lines": ["I heard giggling behind the waterfall. It was Impidimp. They had my other shoe."], "moves": "wander", "radius": 2},
+    {"name": "ballonlea_town_4", "at": [0.48, 26.0, -1300.64], "yaw": 117, "look": "artist", "displayName": "Playwright", "lines": ["My new play has no ending yet. The Morelull walked out in the second act."]},
     {
       "name": "ballonlea_lady", "at": [30, 26.3, -1340], "yaw": 180, "look": "lady", "displayName": "Lady", "script": "WardrobeGiftToadstoolSkirt",
       "lines": ["The glow in the woods comes from the mushrooms. On a dark night the whole glade shines pink and blue."]
@@ -45,11 +79,48 @@
     }
   ],
   "trees": [
+    // The town filled out (2026-12-25)
+    {"at": [60.82, -1359.85], "kind": "round", "size": 0.79},
+    {"at": [44.65, -1367.25], "kind": "round", "size": 1.13},
     { "at": [-24, -1300], "kind": "round", "size": 1.2 },
     { "at": [-18, -1396], "kind": "round", "size": 1.3 },
     { "at": [44, -1300], "kind": "round", "size": 1.1 },
     { "at": [96, -1300], "kind": "round", "size": 1.2 },
     { "at": [96, -1340], "kind": "round", "size": 1.1 },
     { "at": [40, -1394], "kind": "round", "size": 1.3 }
+  ],
+  // A waterfall down the cliff behind its pool
+  "air": [
+    {"name": "fall_4", "kind": "Waterfall", "at": [-22, 25.82, -1298], "size": 0.88}
+  ],
+  "monuments": [
+    // The town filled out (2026-12-25)
+    {"name": "a stall 1", "kind": "marketStall", "min": [-14.63, 26.0, -1310.94], "max": [-11.43, 29.0, -1306.84], "faces": "right"},
+    {"name": "a stall 2", "kind": "marketStall", "min": [17.0, 26.0, -1306.48], "max": [20.2, 29.0, -1302.38], "faces": "right"},
+    {"name": "a fairy ring 3", "kind": "fairyRing", "min": [51.67, 26.0, -1361.78], "max": [55.67, 27.2, -1357.78]},
+    {"name": "a fairy ring 4", "kind": "fairyRing", "min": [16.51, 26.0, -1327.46], "max": [20.51, 27.2, -1323.46]},
+    {"name": "a fairy ring 5", "kind": "fairyRing", "min": [44.44, 26.0, -1361.12], "max": [48.44, 27.2, -1357.12]},
+    {"name": "a lamp 6", "kind": "lamp", "min": [-17.0, 26.0, -1324.28], "max": [-16.2, 30.6, -1323.48]},
+    {"name": "a lamp 7", "kind": "lamp", "min": [-7.29, 26.0, -1322.03], "max": [-6.49, 30.6, -1321.23]},
+    {"name": "a lamp 8", "kind": "lamp", "min": [-2.66, 26.0, -1329.06], "max": [-1.86, 30.6, -1328.26]},
+    {"name": "a lamp 9", "kind": "lamp", "min": [9.4, 26.0, -1327.59], "max": [10.2, 30.6, -1326.79]},
+    {"name": "a lamp 10", "kind": "lamp", "min": [22.25, 26.0, -1341.96], "max": [23.05, 30.6, -1341.16]},
+    {"name": "a lamp 11", "kind": "lamp", "min": [33.12, 26.0, -1342.96], "max": [33.92, 30.6, -1342.16]},
+    {"name": "a bench 12", "kind": "bench", "min": [17.29, 26.0, -1321.11], "max": [17.89, 27.0, -1319.11], "faces": "right"},
+    {"name": "a bench 13", "kind": "bench", "min": [-1.95, 26.0, -1301.14], "max": [-1.35, 27.0, -1299.14], "faces": "left"},
+    {"name": "a bench 14", "kind": "bench", "min": [24.54, 26.0, -1321.95], "max": [26.54, 27.0, -1321.35]},
+    {"name": "a bench 15", "kind": "bench", "min": [22.93, 26.0, -1323.27], "max": [23.53, 27.0, -1321.27], "faces": "right"},
+    {"name": "a bench 16", "kind": "bench", "min": [23.49, 26.0, -1302.14], "max": [24.09, 27.0, -1300.14], "faces": "left"},
+    {"name": "a planter 17", "kind": "planter", "min": [-12.59, 26.0, -1304.29], "max": [-10.99, 28.0, -1302.69]},
+    {"name": "a planter 18", "kind": "planter", "min": [10.88, 26.0, -1322.78], "max": [12.48, 28.0, -1321.18]},
+    {"name": "a planter 19", "kind": "planter", "min": [16.83, 26.0, -1340.7], "max": [18.43, 28.0, -1339.1]},
+    {"name": "a planter 20", "kind": "planter", "min": [7.76, 26.0, -1334.65], "max": [9.36, 28.0, -1333.05]},
+    {"name": "a planter 21", "kind": "planter", "min": [-8.87, 26.0, -1311.88], "max": [-7.27, 28.0, -1310.28]},
+    {"name": "a planter 22", "kind": "planter", "min": [11.39, 26.0, -1298.04], "max": [12.99, 28.0, -1296.44]},
+    {"name": "a flower bed 23", "kind": "flowerBed", "min": [-2.39, 26.0, -1334.33], "max": [1.61, 26.8, -1330.33]},
+    {"name": "a flower bed 24", "kind": "flowerBed", "min": [28.19, 26.0, -1352.07], "max": [32.19, 26.8, -1348.07]},
+    {"name": "a flower bed 25", "kind": "flowerBed", "min": [-15.26, 26.0, -1318.45], "max": [-11.26, 26.8, -1314.45]},
+    {"name": "a flower bed 26", "kind": "flowerBed", "min": [35.25, 26.0, -1343.55], "max": [39.25, 26.8, -1339.55]},
+    {"name": "a flower bed 27", "kind": "flowerBed", "min": [-14.17, 26.0, -1301.5], "max": [-10.17, 26.8, -1297.5]}
   ]
 }

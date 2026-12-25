@@ -1,5 +1,95 @@
 {
   "people": {
+    "hammerlocke_town_1": {
+      "name": {
+        "en": [
+          "Scholar"
+        ],
+        "text": [
+          "Cărturar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The vault holds four tapestries and one very long argument about what they show."
+        ],
+        "text": [
+          "Tezaurul are patru tapiserii și o ceartă foarte lungă despre ce arată ele."
+        ]
+      }
+    },
+    "hammerlocke_town_2": {
+      "name": {
+        "en": [
+          "Guide"
+        ],
+        "text": [
+          "Ghidă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "These walls kept out three kings and a Dragapult. The Dragapult was the difficult one."
+        ],
+        "text": [
+          "Zidurile astea au ținut piept la trei regi și unui Dragapult. Cu Dragapult a fost mai greu."
+        ]
+      }
+    },
+    "hammerlocke_town_3": {
+      "name": {
+        "en": [
+          "Youngster"
+        ],
+        "text": [
+          "Băiat"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Raihan took a photo with me! He took eleven, actually. He kept the one where I was blinking."
+        ],
+        "text": [
+          "Raihan și-a făcut o poză cu mine! De fapt a făcut unsprezece. A păstrat-o pe cea în care clipeam."
+        ]
+      }
+    },
+    "hammerlocke_town_4": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrân"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "My bench faces the falls. Forty years I've sat here and I've never once seen the same water."
+        ],
+        "text": [
+          "Banca mea e cu fața spre cascadă. De patruzeci de ani stau aici și n-am văzut niciodată aceeași apă de două ori."
+        ]
+      }
+    },
+    "hammerlocke_town_5": {
+      "name": {
+        "en": [
+          "Lass"
+        ],
+        "text": [
+          "Fată"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'm going to be a knight when I grow up. The Honedge says I have the grip for it."
+        ],
+        "text": [
+          "Când o să fiu mare mă fac cavaler. Honedge zice că am strânsoarea potrivită."
+        ]
+      }
+    },
     "leon_hammerlocke": {
       "name": {
         "en": [

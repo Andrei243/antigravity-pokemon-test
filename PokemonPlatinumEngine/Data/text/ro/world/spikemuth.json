@@ -1,5 +1,59 @@
 {
   "people": {
+    "spikemuth_town_1": {
+      "name": {
+        "en": [
+          "Team Yell Fan"
+        ],
+        "text": [
+          "Fan Team Yell"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "We've got one street, one shutter and one singer. What else does a town need?"
+        ],
+        "text": [
+          "Avem o stradă, un oblon și un cântăreț. Ce-i mai trebuie unui oraș?"
+        ]
+      }
+    },
+    "spikemuth_town_2": {
+      "name": {
+        "en": [
+          "Punk Girl"
+        ],
+        "text": [
+          "Punkistă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Piers played for four people last night. Loudest four people in Galar."
+        ],
+        "text": [
+          "Aseară Piers a cântat pentru patru oameni. Cei mai gălăgioși patru oameni din Galar."
+        ]
+      }
+    },
+    "spikemuth_town_3": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Bătrân"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The neon used to spell the town's name. Now it spells 'I MUTH'. I've grown fond of it."
+        ],
+        "text": [
+          "Neonul scria cândva numele orașului. Acum scrie „I MUTH”. Am prins drag de el."
+        ]
+      }
+    },
     "piers": {
       "name": {
         "en": [

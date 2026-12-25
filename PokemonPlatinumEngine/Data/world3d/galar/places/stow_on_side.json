@@ -39,6 +39,39 @@
     { "name": "glimwood_shut", "box": { "min": [-50, 23, -1344], "max": [-45, 30, -1332] }, "script": "GlimwoodShut" }
   ],
   "solids": [
+    // The town filled out (2026-12-25)
+    {"name": "a house of the town, 1", "min": [-120.0, 25.5, -1313.5], "max": [-108.0, 32.0, -1302.5], "building": {"kind": "house", "town": "stone", "storeys": 1, "faces": "up"}},
+    {"name": "a house of the town, 2", "min": [-146.0, 25.5, -1325.0], "max": [-136.0, 32.0, -1315.0], "building": {"kind": "house", "town": "cottage", "storeys": 1, "faces": "right"}},
+    {"name": "the antiques shop of the town, 3", "min": [-77.0, 25.5, -1314.5], "max": [-67.0, 32.0, -1301.5], "building": {"kind": "shop", "town": "stone", "storeys": 1, "sign": "ANTIQUES", "faces": "left"}},
+    {"name": "a house of the town, 4", "min": [-96.0, 25.5, -1385.5], "max": [-84.0, 35.0, -1374.5], "building": {"kind": "house", "town": "stone", "storeys": 2}},
+    {"name": "a stall 1", "min": [-125.73, 26.0, -1314.12], "max": [-121.73, 28.95, -1311.02]},
+    {"name": "a stall 2", "min": [-132.48, 26.0, -1336.97], "max": [-129.38, 28.95, -1332.97]},
+    {"name": "a stall 3", "min": [-130.56, 26.0, -1305.19], "max": [-126.56, 28.95, -1302.09]},
+    {"name": "a stall 4", "min": [-137.42, 26.0, -1339.51], "max": [-134.32, 28.95, -1335.51]},
+    {"name": "a stall 5", "min": [-122.25, 26.0, -1335.77], "max": [-119.15, 28.95, -1331.77]},
+    {"name": "a stall 6", "min": [-126.81, 26.0, -1345.43], "max": [-123.71, 28.95, -1341.43]},
+    {"name": "a stall 7", "min": [-134.84, 26.0, -1313.47], "max": [-130.84, 28.95, -1310.37]},
+    {"name": "a stall 8", "min": [-118.18, 26.0, -1348.49], "max": [-114.18, 28.95, -1345.39]},
+    {"name": "a stall 9", "min": [-139.87, 26.0, -1332.51], "max": [-135.87, 28.95, -1329.41]},
+    {"name": "a lamp 10", "min": [-85.69, 26.0, -1356.1], "max": [-84.99, 30.55, -1355.4]},
+    {"name": "a lamp 11", "min": [-92.75, 26.0, -1334.49], "max": [-92.05, 30.55, -1333.79]},
+    {"name": "a lamp 12", "min": [-64.54, 26.0, -1355.84], "max": [-63.84, 30.55, -1355.14]},
+    {"name": "a lamp 13", "min": [-93.67, 26.0, -1348.12], "max": [-92.97, 30.55, -1347.42]},
+    {"name": "a lamp 14", "min": [-74.73, 26.0, -1353.8], "max": [-74.03, 30.55, -1353.1]},
+    {"name": "a lamp 15", "min": [-79.46, 26.0, -1360.2], "max": [-78.76, 30.55, -1359.5]},
+    {"name": "a lamp 16", "min": [-92.75, 26.0, -1315.6], "max": [-92.05, 30.55, -1314.9]},
+    {"name": "a lamp 17", "min": [-72.3, 26.0, -1361.63], "max": [-71.6, 30.55, -1360.93]},
+    {"name": "a lamp 18", "min": [-92.75, 26.0, -1327.09], "max": [-92.05, 30.55, -1326.39]},
+    {"name": "a bench 19", "min": [-106.92, 26.0, -1312.07], "max": [-106.42, 26.95, -1310.17]},
+    {"name": "a bench 20", "min": [-90.6, 26.0, -1334.51], "max": [-90.1, 26.95, -1332.61]},
+    {"name": "a bench 21", "min": [-104.2, 26.0, -1322.39], "max": [-103.7, 26.95, -1320.49]},
+    {"name": "a bench 22", "min": [-115.25, 26.0, -1338.61], "max": [-114.75, 26.95, -1336.71]},
+    {"name": "a bench 23", "min": [-102.42, 26.0, -1317.96], "max": [-101.92, 26.95, -1316.06]},
+    {"name": "a planter 24", "min": [-129.56, 26.0, -1314.81], "max": [-128.06, 27.95, -1313.31]},
+    {"name": "a planter 25", "min": [-84.33, 26.0, -1360.24], "max": [-82.83, 27.95, -1358.74]},
+    {"name": "a planter 26", "min": [-75.94, 26.0, -1362.81], "max": [-74.44, 27.95, -1361.31]},
+    {"name": "a planter 27", "min": [-67.08, 26.0, -1354.38], "max": [-65.58, 27.95, -1352.88]},
+    {"name": "a cart 28", "min": [-89.98, 26.0, -1358.61], "max": [-87.48, 27.75, -1354.31]},
     { "name": "Stow-on-Side Stadium", "min": [-80, 25.4, -1400], "max": [-48, 38, -1370], "building": { "kind": "hall", "town": "galar", "sign": "STOW-ON-SIDE STADIUM" } },
     { "name": "Stow-on-Side's Pokémon Center", "min": [-130, 25.4, -1330], "max": [-116, 32, -1318], "building": { "kind": "pokemonCenter", "town": "galar", "faces": "right" } },
     { "name": "a market stall, south", "min": [-112, 25.4, -1350], "max": [-104, 29, -1344], "building": { "kind": "shop", "town": "galar", "sign": "MARKET" } },
@@ -48,6 +81,11 @@
     { "name": "the mural", "min": [-140, 25.4, -1382], "max": [-124, 37, -1376], "building": { "kind": "shrine", "town": "galar", "sign": "THE MURAL" } }
   ],
   "people": [
+    // The town filled out (2026-12-25)
+    {"name": "stow_on_side_town_1", "at": [-90.31, 26.0, -1321.26], "yaw": 263, "look": "middle_aged_man", "displayName": "Bargain Hunter", "lines": ["The trick is to look bored. If you look bored, the price falls. I've been so bored today I bought a wardrobe."], "moves": "wander", "radius": 2},
+    {"name": "stow_on_side_town_2", "at": [-101.1, 26.0, -1330.98], "yaw": 303, "look": "old_woman", "displayName": "Antique Seller", "lines": ["Genuinely ancient. I know because I've had it since I was a girl."]},
+    {"name": "stow_on_side_town_3", "at": [-77.73, 26.0, -1351.06], "yaw": 309, "look": "gentleman", "displayName": "Archaeologist", "lines": ["The spires past the town were carved by wind. The wind had excellent taste."]},
+    {"name": "stow_on_side_town_4", "at": [-98.94, 26.0, -1345.86], "yaw": 330, "look": "lass", "displayName": "Lass", "lines": ["I swapped a button for a spoon, the spoon for a kettle and the kettle for a kite. Tomorrow I'm going for a bicycle."], "moves": "wander", "radius": 2},
     {
       "name": "bede_stow", "at": [-130, 26.3, -1372], "yaw": 180, "look": "bede", "displayName": "Bede",
       "lines": ["Don't interrupt. The chairman wants wishing stars, and there are wishing stars in this wall."],
@@ -68,7 +106,44 @@
     }
   ],
   "trees": [
+    // The town filled out (2026-12-25)
+    {"at": [-70.13, -1339.96], "kind": "round", "size": 1.07},
+    {"at": [-82.83, -1318.77], "kind": "round", "size": 0.79},
+    {"at": [-65.08, -1347.01], "kind": "round", "size": 0.78},
+    {"at": [-85.35, -1302.96], "kind": "round", "size": 0.78},
+    {"at": [-96.99, -1364.86], "kind": "round", "size": 0.91},
     { "at": [-148, -1312], "kind": "pine", "size": 0.9 },
     { "at": [-52, -1312], "kind": "pine" }
+  ],
+  "monuments": [
+    // The town filled out (2026-12-25)
+    {"name": "a stall 1", "kind": "marketStall", "min": [-125.78, 26.0, -1314.17], "max": [-121.68, 29.0, -1310.97]},
+    {"name": "a stall 2", "kind": "marketStall", "min": [-132.53, 26.0, -1337.02], "max": [-129.33, 29.0, -1332.92], "faces": "right"},
+    {"name": "a stall 3", "kind": "marketStall", "min": [-130.61, 26.0, -1305.24], "max": [-126.51, 29.0, -1302.04]},
+    {"name": "a stall 4", "kind": "marketStall", "min": [-137.47, 26.0, -1339.56], "max": [-134.27, 29.0, -1335.46], "faces": "right"},
+    {"name": "a stall 5", "kind": "marketStall", "min": [-122.3, 26.0, -1335.82], "max": [-119.1, 29.0, -1331.72], "faces": "left"},
+    {"name": "a stall 6", "kind": "marketStall", "min": [-126.86, 26.0, -1345.48], "max": [-123.66, 29.0, -1341.38], "faces": "left"},
+    {"name": "a stall 7", "kind": "marketStall", "min": [-134.89, 26.0, -1313.52], "max": [-130.79, 29.0, -1310.32], "faces": "up"},
+    {"name": "a stall 8", "kind": "marketStall", "min": [-118.23, 26.0, -1348.54], "max": [-114.13, 29.0, -1345.34]},
+    {"name": "a stall 9", "kind": "marketStall", "min": [-139.92, 26.0, -1332.56], "max": [-135.82, 29.0, -1329.36], "faces": "up"},
+    {"name": "a lamp 10", "kind": "lamp", "min": [-85.74, 26.0, -1356.15], "max": [-84.94, 30.6, -1355.35]},
+    {"name": "a lamp 11", "kind": "lamp", "min": [-92.8, 26.0, -1334.54], "max": [-92.0, 30.6, -1333.74]},
+    {"name": "a lamp 12", "kind": "lamp", "min": [-64.59, 26.0, -1355.89], "max": [-63.79, 30.6, -1355.09]},
+    {"name": "a lamp 13", "kind": "lamp", "min": [-93.72, 26.0, -1348.17], "max": [-92.92, 30.6, -1347.37]},
+    {"name": "a lamp 14", "kind": "lamp", "min": [-74.78, 26.0, -1353.85], "max": [-73.98, 30.6, -1353.05]},
+    {"name": "a lamp 15", "kind": "lamp", "min": [-79.51, 26.0, -1360.25], "max": [-78.71, 30.6, -1359.45]},
+    {"name": "a lamp 16", "kind": "lamp", "min": [-92.8, 26.0, -1315.65], "max": [-92.0, 30.6, -1314.85]},
+    {"name": "a lamp 17", "kind": "lamp", "min": [-72.35, 26.0, -1361.68], "max": [-71.55, 30.6, -1360.88]},
+    {"name": "a lamp 18", "kind": "lamp", "min": [-92.8, 26.0, -1327.14], "max": [-92.0, 30.6, -1326.34]},
+    {"name": "a bench 19", "kind": "bench", "min": [-106.97, 26.0, -1312.12], "max": [-106.37, 27.0, -1310.12], "faces": "left"},
+    {"name": "a bench 20", "kind": "bench", "min": [-90.65, 26.0, -1334.56], "max": [-90.05, 27.0, -1332.56], "faces": "left"},
+    {"name": "a bench 21", "kind": "bench", "min": [-104.25, 26.0, -1322.44], "max": [-103.65, 27.0, -1320.44], "faces": "left"},
+    {"name": "a bench 22", "kind": "bench", "min": [-115.3, 26.0, -1338.66], "max": [-114.7, 27.0, -1336.66], "faces": "right"},
+    {"name": "a bench 23", "kind": "bench", "min": [-102.47, 26.0, -1318.01], "max": [-101.87, 27.0, -1316.01], "faces": "left"},
+    {"name": "a planter 24", "kind": "planter", "min": [-129.61, 26.0, -1314.86], "max": [-128.01, 28.0, -1313.26]},
+    {"name": "a planter 25", "kind": "planter", "min": [-84.38, 26.0, -1360.29], "max": [-82.78, 28.0, -1358.69]},
+    {"name": "a planter 26", "kind": "planter", "min": [-75.99, 26.0, -1362.86], "max": [-74.39, 28.0, -1361.26]},
+    {"name": "a planter 27", "kind": "planter", "min": [-67.13, 26.0, -1354.43], "max": [-65.53, 28.0, -1352.83]},
+    {"name": "a cart 28", "kind": "cart", "min": [-90.03, 26.0, -1358.66], "max": [-87.43, 27.8, -1354.26]}
   ]
 }

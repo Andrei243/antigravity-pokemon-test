@@ -1,0 +1,13 @@
+{
+  // Landmarks of the wild land (the baker's --wilds proposed the places): a pool under each waterfall
+  "brushes": [
+    {"kind": "crater", "name": "the pool under fall 1", "at": [186, -302], "radius": 6.5, "depth": 1.15},
+    {"kind": "crater", "name": "the pool under fall 2", "at": [-66, -884], "radius": 6.5, "depth": 1.15},
+    {"kind": "crater", "name": "the pool under fall 3", "at": [426, -854], "radius": 6.5, "depth": 1.15},
+    {"kind": "crater", "name": "the pool under fall 4", "at": [-642, -644], "radius": 6.5, "depth": 1.15},
+    {"kind": "crater", "name": "the pool under fall 5", "at": [-246, -594], "radius": 6.5, "depth": 1.15},
+    {"kind": "crater", "name": "the pool under fall 6", "at": [474, -530], "radius": 6.5, "depth": 1.15},
+    {"kind": "crater", "name": "the pool under fall 7", "at": [276, -906], "radius": 6.5, "depth": 1.15},
+    {"kind": "crater", "name": "the pool under fall 8", "at": [-566, -322], "radius": 6.5, "depth": 1.15}
+  ]
+}

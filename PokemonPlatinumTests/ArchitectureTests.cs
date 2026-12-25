@@ -134,8 +134,9 @@ public class ArchitectureTests
             (root, u) => InBaker(root, u) && u.Caller != "Pictures" && Raylib(u)),
         new("A bake is the same on any machine: OpenWorldBake reads no clock and makes no unseeded Random",
             (root, u) => InBaker(root, u) && Clocks(u)),
-        new("A chunk is baked on one thread: in OpenWorldBake only RegionBake bakes side by side (Parallel, Task, Thread)",
-            (root, u) => InBaker(root, u) && u.Caller != "RegionBake" && Threads(u))
+        // (the wild rule's maps too are worked out side by side, a row or a column to a turn: each writes its own columns alone and reads what was finished before)
+        new("A chunk is baked on one thread: in OpenWorldBake only RegionBake bakes side by side, and Wilds its maps (Parallel, Task, Thread)",
+            (root, u) => InBaker(root, u) && u.Caller is not ("RegionBake" or "Wilds") && Threads(u))
     };
 
     private static bool InBaker(string root, Use use) => use.Namespace == root || use.Namespace.StartsWith(root + ".");
