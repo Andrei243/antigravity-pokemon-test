@@ -433,7 +433,7 @@ internal sealed class OpenRenderer
             MeshRuns.Draw(run, depth);
             // The buildings and the near trees cast into every map (plan 32 · OW9), the people and Pokémon into the first two, as the player
             var lightCentre = camera.Target;
-            ShadowTriangles[i] += buildings.DrawDepth((min, max) => InLightBox(min, max, lightCentre, right, up, forward, radius, back));
+            ShadowTriangles[i] += buildings.DrawDepth((min, max) => InLightBox(min, max, lightCentre, right, up, forward, radius, back), fine: i == 0);
             ShadowTriangles[i] += foliage.DrawDepth((min, max) => InLightBox(min, max, lightCentre, right, up, forward, radius, back));
             if (rigModel != null && i < 2) CharacterRenderer.Draw(context, rigModel, scene.Pose, root, CharacterPass.Depth);
             if (i < 2) DrawMount(scene, CharacterPass.Depth);

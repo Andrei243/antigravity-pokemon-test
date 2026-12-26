@@ -141,6 +141,12 @@ internal sealed class CharacterStyle
     /// <summary>How they stand (style guide, "Characters", "Manners"); left out, the rule's (<see cref="Manners.Of"/>).</summary>
     public Manner? Manner;
 
+    /// <summary>What kind of face a grown body has (style guide, "Faces of their own"); left out, one worked out from the look's name.</summary>
+    public FaceKind? Face;
+
+    /// <summary>The face itself, worked out as the look is asked for (<see cref="For"/>); null for the file's own.</summary>
+    internal FaceShape? Shape;
+
     /// <summary>Relative size: adults stand a little taller than the kids.</summary>
     public float Height = 1f;
 
@@ -155,11 +161,12 @@ internal sealed class CharacterStyle
         // other kit (plan 30 · FM4): the player crossed into Kalos is "PLAYER~Teen"
         var (character, outfit, held, build) = Parse(npcType);
         // Asked in the grown kit, a look is the table's grown look of that name where it has one
-        var look = build is { } asked ? Data.CharacterStyles.Default.Get(character, KitOf(asked)) : Data.CharacterStyles.Default.Get(character);
+        var look = Passersby.Of(character) ?? (build is { } asked ? Data.CharacterStyles.Default.Get(character, KitOf(asked)) : Data.CharacterStyles.Default.Get(character));
         var style = outfit == null ? look : Dressed(look, outfit);
         if (held is { } h) style.Holds = h;
         if (build is { } b) (style.Kit, style.Build) = (KitOf(b), b);
         style.Build = BuildIn(style.Build, style.Kit);
+        if (style.Kit == Data.CharacterKit.Grown) style.Shape = FaceShape.Of(character, style);
         return style;
     }
 

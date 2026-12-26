@@ -63,6 +63,33 @@ internal sealed class ArtSheet
         return art;
     }
 
+    private readonly Dictionary<string, int> fineByKey = new();
+    private readonly List<FineFace> fine = new();
+
+    /// <summary>
+    /// The façade called <paramref name="key"/> as its pieces (<see cref="BuildingArt.InRelief"/>), or its picture where
+    /// it has none. A façade's art is no place in the sheet: its x is under nought and says which it is
+    /// (<see cref="FineOf"/>), so a part of it is asked for as of any art.
+    /// </summary>
+    public Art PaintFine(string key, int width, int height, Action<PixelCanvas> paint)
+    {
+        if (fineByKey.TryGetValue(key, out int found)) return new Art(-1 - found, 0, width, height);
+        if (byKey.TryGetValue(key, out var plain)) return plain;
+        var (painted, pieces) = BuildingArt.InRelief(width, height, paint);
+        if (pieces.Count == 0)
+            return Paint(key, width, height, c => { for (int y = 0; y < height; y++) for (int x = 0; x < width; x++) c.SetRaw(x, y, painted.Get(x, y)); });
+        Art? art = null;
+        var finer = FineFacade.Finer(painted);
+        if (finer is { } f)
+            art = Paint(key + ".painted", f.Canvas.Width, f.Canvas.Height, c => { for (int y = 0; y < c.Height; y++) for (int x = 0; x < c.Width; x++) c.SetRaw(x, y, f.Canvas.Get(x, y)); });
+        fine.Add(new FineFace(width, height, pieces, art, finer?.X ?? 0, finer?.Y ?? 0, finer?.W ?? 0, finer?.H ?? 0));
+        fineByKey[key] = fine.Count - 1;
+        return new Art(-fine.Count, 0, width, height);
+    }
+
+    /// <summary>The façade an art stands for, or null for a picture of the sheet.</summary>
+    public FineFace? FineOf(Art art) => art.X < 0 ? fine[-1 - art.X] : null;
+
     /// <summary>The faces that move: each with all its frames (the first is what the sheet holds) and how many it shows a second.</summary>
     public IReadOnlyList<(string Key, Art Region, PixelCanvas[] Frames, float Rate)> Moving => moving;
 

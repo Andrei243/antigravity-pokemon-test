@@ -37,7 +37,7 @@ internal sealed class OpenBuildingKit
     private static Tone BlockStone => BuildingArt.StepStone;
 
     // (a flagged monument's part names it, and is left out while the map says it doesn't stand: plan 46 · CP23)
-    private sealed record Part(Mesh Mesh, Material Main, Material Depth, bool Culled = false, string? Monument = null, Vector3? Small = null, Vector3 Min = default, Vector3 Max = default);
+    private sealed record Part(Mesh Mesh, Material Main, Material Depth, bool Culled = false, string? Monument = null, Vector3? Small = null, Vector3 Min = default, Vector3 Max = default, bool Detail = false, bool Casts = true, bool Seen = true);
 
     /// <summary>How wide a neighbourhood is, metres: its buildings, blocks and monuments share a sheet and their meshes, and are left out of a picture together.</summary>
     public const float Neighbourhood = 128f;
@@ -49,7 +49,8 @@ internal sealed class OpenBuildingKit
     private sealed class Lot
     {
         public readonly ArtSheet Art = new();
-        public readonly MeshBuilder Solid = new(), Monuments = new();
+        public readonly MeshBuilder Solid = new(), Monuments = new(), Detail = new(), Caster = new(), Relief = new();
+        public readonly MeshBatches Walls = new();
         public readonly MeshBatches Roofs = new();
         public readonly List<(string Name, MeshBuilder Mesh, Vector3? Small)> Flagged = new();
     }
@@ -61,6 +62,31 @@ internal sealed class OpenBuildingKit
 
     /// <summary>How far from the eye something small to be picked up is drawn (plan 47 · WD7c), in metres: a ball beyond it is a pixel or two, and costs its draws nowhere.</summary>
     public const float SmallReach = 70f;
+
+    /// <summary>How far from the eye a neighbourhood's sills, shutters and mouldings are drawn (style guide, "Façades in relief"), and how far off they cast their shadows, metres to its box.</summary>
+    public const float DetailReach = 75f, DetailShadowReach = 18f;
+
+    private static readonly Dictionary<string, Texture2D> materials = new();
+
+    /// <summary>One of the buildings' fine materials: a repeating texture with its smaller sizes, made the first time it is asked for and kept.</summary>
+    private static Texture2D Material(string key, Func<PixelCanvas> make)
+    {
+        if (materials.TryGetValue(key, out var kept)) return kept;
+        var texture = make().ToTexture(1, "openmaterial");
+        Raylib.GenTextureMipmaps(ref texture);
+        Raylib.SetTextureWrap(texture, TextureWrap.Repeat);
+        Raylib.SetTextureFilter(texture, TextureFilter.Trilinear);
+        Raylib.SetTextureFilter(texture, TextureFilter.Anisotropic8X);
+        return materials[key] = texture;
+    }
+
+    private static Texture2D WallMaterial(WallKind kind, Color? tint) =>
+        Material($"wall.{kind}.{(kind == WallKind.Painted ? tint : null)}", () => BuildingArt.FineWall(kind, tint));
+
+    private static Texture2D RoofMaterial(Color colour) => Material($"roof.{colour}", () => BuildingArt.FineRoof(colour));
+
+    /// <summary>How far the eye is from a part's box.</summary>
+    private float Away(Part part) => Vector3.Distance(Eye, Vector3.Clamp(Eye, part.Min, part.Max));
 
     /// <summary>Where the camera stands this frame: set before the passes, so that what is small and far is left out of them.</summary>
     public Vector3 Eye { get; set; }
@@ -168,12 +194,12 @@ internal sealed class OpenBuildingKit
             foreach (var corner in Corners(b)) if (HeightAt(ground, corner, b) is { } y) lowest = MathF.Min(lowest, y);
 
             var lot = LotOf(b.Box);
-            var kit = new KitBuilder(lot.Art, 1f);
-            var own = new MeshBatches();
+            MeshBatches own = new(), walls = new();
+            var kit = new KitBuilder(lot.Art, 1f) { FineWalls = (wall, tint) => walls.For(WallMaterial(wall, tint)) };
             var lit = new MeshBatches();
             var targets = new BuildingTargets
             {
-                RoofTiles = color => own.For(SceneTextures.RoofTiles(color)),
+                RoofTiles = color => own.For(RoofMaterial(color)),
                 PublicLight = lit.For(SceneTextures.LightPool, MeshPass.Light),
                 HomeLight = lit.For(SceneTextures.LightPool, MeshPass.HomeLight)
             };
@@ -189,8 +215,12 @@ internal sealed class OpenBuildingKit
                 * Matrix4x4.CreateScale(MetresPerTile)
                 * Matrix4x4.CreateRotationY(plan.Turn)
                 * Matrix4x4.CreateTranslation(plan.FrontMiddle.X, baseY, plan.FrontMiddle.Y);
-            lot.Solid.Append(kit.Solid, toWorld);
-            lot.Solid.Append(kit.Flat, toWorld);
+            // (a façade in relief casts its shadow by a plain mesh of its own)
+            lot.Relief.Append(kit.Solid, toWorld);
+            lot.Relief.Append(kit.Flat, toWorld);
+            lot.Caster.Append(kit.Caster, toWorld);
+            foreach (var (tex, pass, _, builder) in walls.All) lot.Walls.For(tex, pass).Append(builder, toWorld);
+            lot.Detail.Append(kit.Detail, toWorld);
             foreach (var mark in kit.Marks) chimneys.Add(Vector3.Transform(mark, toWorld));
             foreach (var (tex, pass, _, builder) in own.All) lot.Roofs.For(tex, pass).Append(builder, toWorld);
             foreach (var (tex, pass, _, builder) in lit.All) pools.For(tex, pass).Append(builder, toWorld);
@@ -241,19 +271,23 @@ internal sealed class OpenBuildingKit
         Triangles = 0;
         foreach (var lot in lots)
         {
-            if (lot.Solid.VertexCount > 0 || lot.Monuments.VertexCount > 0 || lot.Flagged.Count > 0)
+            if (lot.Solid.VertexCount > 0 || lot.Relief.VertexCount > 0 || lot.Monuments.VertexCount > 0 || lot.Flagged.Count > 0)
             {
-                foreach (var mesh in lot.Flagged.Select(f => f.Mesh).Append(lot.Solid).Append(lot.Monuments)) mesh.ScaleUVs(1f / ArtSheet.Width, 1f / lot.Art.Height);
+                foreach (var mesh in lot.Flagged.Select(f => f.Mesh).Append(lot.Solid).Append(lot.Monuments).Append(lot.Detail).Append(lot.Relief).Append(lot.Caster)) mesh.ScaleUVs(1f / ArtSheet.Width, 1f / lot.Art.Height);
                 var sheet = lot.Art.ToCanvas().ToTexture(1, "openbuilding");
                 Raylib.SetTextureWrap(sheet, TextureWrap.Clamp);
                 // (blended between its texels: a face's edge texels are repeated once round it, so nothing bleeds)
                 Raylib.SetTextureFilter(sheet, TextureFilter.Bilinear);
                 sheets.Add(sheet);
                 Add(lot.Solid, sheet, shaders, fs);
+                Add(lot.Relief, sheet, shaders, fs, casts: false);
+                Add(lot.Caster, sheet, shaders, fs, seen: false);
+                Add(lot.Detail, sheet, shaders, fs, detail: true);
                 Add(lot.Monuments, sheet, shaders, fs, culled: true);
                 foreach (var (name, mesh, small) in lot.Flagged) Add(mesh, sheet, shaders, fs, culled: true, monument: name, small: small);
             }
             foreach (var (tex, _, _, builder) in lot.Roofs.All) Add(builder, tex, shaders, fs);
+            foreach (var (tex, _, _, builder) in lot.Walls.All) Add(builder, tex, shaders, fs, casts: false);
         }
         if (HasAny(pools))
         {
@@ -265,6 +299,7 @@ internal sealed class OpenBuildingKit
 
     /// <summary>Whether a part is a flagged monument the map says doesn't stand as the story is, or something small too far off to be seen.</summary>
     private bool Absent(Part part) => part.Small is { } at && Vector3.DistanceSquared(at, Eye) > SmallReach * SmallReach
+        || part.Detail && Away(part) > DetailReach
         || part.Monument != null && map != null && map.AbsentMonuments.Contains(part.Monument);
 
     /// <summary>
@@ -296,7 +331,7 @@ internal sealed class OpenBuildingKit
         return false;
     }
 
-    private void Add(MeshBuilder builder, Texture2D texture, OpenShaders shaders, FieldShaders fs, bool culled = false, string? monument = null, Vector3? small = null)
+    private void Add(MeshBuilder builder, Texture2D texture, OpenShaders shaders, FieldShaders fs, bool culled = false, string? monument = null, Vector3? small = null, bool detail = false, bool casts = true, bool seen = true)
     {
         if (builder.VertexCount == 0) return;
         var mesh = builder.Upload("openbuilding");
@@ -304,8 +339,8 @@ internal sealed class OpenBuildingKit
         var main = RenderContext.MaterialFor(shaders.Scenery, texture);
         // (the noise sheet its grain is read from, as the program's second texture)
         Raylib.SetMaterialTexture(ref main, MaterialMapIndex.Metalness, Grain);
-        parts.Add(new Part(mesh, main, RenderContext.MaterialFor(fs.Depth, texture), culled, monument, small, bounds.Min, bounds.Max));
-        Triangles += mesh.TriangleCount;
+        parts.Add(new Part(mesh, main, RenderContext.MaterialFor(fs.Depth, texture), culled, monument, small, bounds.Min, bounds.Max, detail, casts, seen));
+        if (seen) Triangles += mesh.TriangleCount;
     }
 
     /// <summary>The ground's height at a point near a building: the highest ground facing up there, no higher than a metre over its box's bottom's top.</summary>
@@ -325,12 +360,12 @@ internal sealed class OpenBuildingKit
     }
 
     /// <summary>The buildings into a shadow map (from either side, as the shadow pass draws everything).</summary>
-    public int DrawDepth(Func<Vector3, Vector3, bool>? casts = null)
+    public int DrawDepth(Func<Vector3, Vector3, bool>? casts = null, bool fine = true)
     {
         int triangles = 0;
         foreach (var part in parts)
         {
-            if (Absent(part) || casts != null && !casts(part.Min, part.Max)) continue;
+            if (!part.Casts || Absent(part) || part.Detail && (!fine || Away(part) > DetailShadowReach) || casts != null && !casts(part.Min, part.Max)) continue;
             Raylib.DrawMesh(part.Mesh, part.Depth, Matrix4x4.Identity);
             triangles += part.Mesh.TriangleCount;
         }
@@ -348,7 +383,7 @@ internal sealed class OpenBuildingKit
         Rlgl.DisableBackfaceCulling();
         foreach (var part in parts)
         {
-            if (part.Culled || Absent(part) || sees != null && !sees(part.Min, part.Max)) continue;
+            if (!part.Seen || part.Culled || Absent(part) || sees != null && !sees(part.Min, part.Max)) continue;
             Raylib.DrawMesh(part.Mesh, part.Main, Matrix4x4.Identity);
             FrameProfiler.Count(part.Mesh.TriangleCount);
         }

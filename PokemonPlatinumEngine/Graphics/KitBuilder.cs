@@ -54,7 +54,29 @@ internal sealed class KitBuilder
         VS = vs;
     }
 
-    public Art Face(string key, int width, int height, Action<PixelCanvas> paint) => Sheet.Paint(key, width, height, paint);
+    /// <summary>
+    /// Where a wall's fine material is drawn, for a kit that builds its façades in relief (the open world's:
+    /// <see cref="FineFacade"/>); null, as every other kit has it, and a façade is its picture.
+    /// </summary>
+    public Func<WallKind, Color?, MeshBuilder>? FineWalls { get; init; }
+
+    /// <summary>What stands on the walls in relief and is left out far off.</summary>
+    public MeshBuilder Detail { get; } = new();
+
+    /// <summary>
+    /// What casts a building's shadow where its façades are in relief: every face whole, a façade one flat piece, so the
+    /// shadow maps draw a tenth of the triangles.
+    /// </summary>
+    public MeshBuilder Caster { get; } = new();
+
+    /// <summary>Whether its shop windows have awnings over them (a shop's do; a Pokémon Center's glass is bare).</summary>
+    public bool FineAwnings { get; set; }
+
+    /// <summary>The building's own colour, which its awnings wear.</summary>
+    public Color FineAccent { get; set; } = new(178, 58, 52, 255);
+
+    public Art Face(string key, int width, int height, Action<PixelCanvas> paint) =>
+        FineWalls == null ? Sheet.Paint(key, width, height, paint) : Sheet.PaintFine(key, width, height, paint);
 
     /// <summary>A face that moves, painted in frames of which <paramref name="rate"/> are shown a second (<see cref="ArtSheet.PaintFrames"/>).</summary>
     public Art Frames(string key, int width, int height, int frames, float rate, Action<PixelCanvas, int> paint) =>
@@ -70,14 +92,34 @@ internal sealed class KitBuilder
     /// <summary>A quad showing <paramref name="art"/>, its corners named as seen from its front.</summary>
     public void Quad(Vector3 bottomLeft, Vector3 bottomRight, Vector3 topRight, Vector3 topLeft, Art art, Vector3 normal, MeshBuilder? into = null)
     {
+        if (Sheet.FineOf(art) is { } fine)
+        {
+            Cast(bottomLeft, bottomRight, topRight, topLeft, FineFacade.Solid(Sheet), normal);
+            FineFacade.Quad(this, fine, bottomLeft, bottomRight, topLeft, art.Y);
+            return;
+        }
+        if (FineWalls != null && into == null) Cast(bottomLeft, bottomRight, topRight, topLeft, art, normal);
         (into ?? Solid).Quad(bottomLeft, bottomRight, topRight, topLeft,
             new(art.X, art.Y + art.Height), new(art.X + art.Width, art.Y + art.Height), new(art.X + art.Width, art.Y), new(art.X, art.Y),
             Color.White, normal);
     }
 
+    private void Cast(Vector3 bottomLeft, Vector3 bottomRight, Vector3 topRight, Vector3 topLeft, Art art, Vector3 normal) =>
+        Caster.Quad(bottomLeft, bottomRight, topRight, topLeft,
+            new(art.X, art.Y + art.Height), new(art.X + art.Width, art.Y + art.Height), new(art.X + art.Width, art.Y), new(art.X, art.Y), Color.White, normal);
+
     /// <summary>A triangle of <paramref name="art"/>: each corner names its place in the art in texels from the top left.</summary>
     public void Tri(Vector3 a, Vector3 b, Vector3 c, Art art, Vector2 ta, Vector2 tb, Vector2 tc, Vector3 normal, MeshBuilder? into = null)
     {
+        if (Sheet.FineOf(art) is { } fine)
+        {
+            // (a gable: its foot's two ends and its top, the only triangle a façade is cut to)
+            var opaque = FineFacade.Solid(Sheet);
+            var at = new Vector2(opaque.X + opaque.Width / 2f, opaque.Y + opaque.Height / 2f);
+            Caster.Tri(a, b, c, at, at, at, normal, normal, normal, Color.White, Color.White, Color.White);
+            FineFacade.Gable(this, fine, a, b, c, (int)ta.Y);
+            return;
+        }
         var o = new Vector2(art.X, art.Y);
         (into ?? Solid).Tri(a, b, c, o + ta, o + tb, o + tc, normal, normal, normal, Color.White, Color.White, Color.White);
     }

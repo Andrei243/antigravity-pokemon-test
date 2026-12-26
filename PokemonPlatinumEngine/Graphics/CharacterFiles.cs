@@ -454,18 +454,24 @@ internal static class CharacterFiles
             BoneIndices = new byte[count * 4], BoneWeights = new float[count * 4], Indices = new int[pieces.Sum(p => p.Mesh.Indices.Length)]
         };
         int at = 0, index = 0;
+        // A grown person's own face: the head and all that lies on it bent alike, and living skin on it
+        var shape = s.Kit == Data.CharacterKit.Grown ? s.Shape : null;
+        var frame = shape == null ? null : CharacterModels.GrownFrameOf(s.Build, s.CurvedFigure());
         foreach (var piece in pieces)
         {
             var m = piece.Mesh;
             int n = m.VertexCount;
             var palette = Palette(piece.Tint, s);
             byte surface = (byte)((int)SurfaceOf(piece.Tint) | (int)FabricOf(piece.Tint, s) << FabricShift);
+            bool bent = shape != null && FaceShape.Bends(piece.Name), skin = shape != null && piece.Name.Equals("body.head", StringComparison.OrdinalIgnoreCase);
             for (int v = 0; v < n; v++)
             {
-                mesh.Positions[at + v] = m.Positions[v] + m.Normals[v] * lift;
-                mesh.Normals[at + v] = m.Normals[v];
+                var (place, normal) = bent ? shape!.Place(frame!, m.Positions[v], m.Normals[v]) : (m.Positions[v], m.Normals[v]);
+                mesh.Positions[at + v] = place + normal * lift;
+                mesh.Normals[at + v] = normal;
                 var raw = piece.Raw[v];
                 mesh.Colors[at + v] = piece.Zones ? Fill(raw, palette) : new Color(Srgb(raw.X), Srgb(raw.Y), Srgb(raw.Z), (byte)255);
+                if (skin) mesh.Colors[at + v] = shape!.Skin(frame!, m.Positions[v], m.Normals[v], mesh.Colors[at + v], s.HairColor);
                 mesh.Materials[at + v] = surface;
             }
             Array.Copy(m.BoneIndices, 0, mesh.BoneIndices, at * 4, n * 4);

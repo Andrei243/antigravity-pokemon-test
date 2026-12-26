@@ -424,8 +424,11 @@ internal static partial class BuildingArt
         if (s.Pitched)
         {
             var plain = s with { Shutters = false, FlowerBoxes = false };
+            // (one window to a side as the field has it; in relief, where one walks round the house, one to every two bays)
+            int across = relief == null ? 1 : Math.Max(1, (w - 24) / 56);
             for (int k = 0; k < s.Storeys; k++)
-                if (k > 0 || !HasDoor(w / 2)) Window(c, w / 2, h - 17 - (k == 0 ? s.SillRise : s.GroundLift + k * UpperStorey), plain, light);
+                for (int i = 0; i < across; i++)
+                if (k > 0 || !HasDoor(w * (2 * i + 1) / (2 * across))) Window(c, w * (2 * i + 1) / (2 * across), h - 17 - (k == 0 ? s.SillRise : s.GroundLift + k * UpperStorey), plain, light);
             if (gable >= 16) AtticWindow(c, w / 2 - 5, gable - 12, light);
             if (s.Roof == RoofShape.Hip) EaveShade(c, 0, w);
             return;
@@ -485,6 +488,11 @@ internal static partial class BuildingArt
 
     private static void Wall(PixelCanvas c, WallKind kind, int x, int y, int w, int h, int seed, Color? tint = null)
     {
+        if (relief != null && HasFineWall(kind))
+        {
+            Say(ReliefKind.Wall, x, y, w, h, colour: tint ?? (kind == WallKind.Painted ? PaintedTints[((seed % 5) + 5) % 5] : default), wall: kind);
+            return;
+        }
         // Carpathia's walls are painted as wholes: their plaster's colour, a fallen patch, a register of figures
         if (kind >= WallKind.Painted)
         {
@@ -559,6 +567,7 @@ internal static partial class BuildingArt
     /// <summary>The base course: stone blocks under timber and plaster, a granite plinth under city blocks.</summary>
     private static void Base(PixelCanvas c, BuildingStyle s, int x, int y, int w)
     {
+        if (Say(ReliefKind.Base, x, y, w, BaseHeight, wall: s.Wall)) return;
         bool city = s.Wall is WallKind.Panel or WallKind.Brick or WallKind.Stone or WallKind.OldStone or WallKind.PaleStone or WallKind.Metal or WallKind.DarkPanel
             or WallKind.Render or WallKind.Fresco or WallKind.Ornate;
         for (int bx = 0; bx < w; bx += 16)
@@ -570,6 +579,7 @@ internal static partial class BuildingArt
 
     private static void Post(PixelCanvas c, int x, int y, int h)
     {
+        if (Say(ReliefKind.Post, x, y, 4, h)) return;
         c.Rect(x, y, 4, h, Timber.Base);
         c.VLine(x, y, h, Timber.Light);
         c.VLine(x + 3, y, h, Timber.Dark);
@@ -578,6 +588,7 @@ internal static partial class BuildingArt
     /// <summary>The wall just under an eave sits in its shadow: two flat steps.</summary>
     private static void EaveShade(PixelCanvas c, int x, int w)
     {
+        if (relief != null) return;
         Pix.Shade(c, x, 0, w, 14, 0.3f);
         Pix.Shade(c, x, 14, w, 4, 0.15f);
     }
@@ -598,6 +609,7 @@ internal static partial class BuildingArt
             WallKind.Stucco or WallKind.Plaster => Stucco,
             _ => Panel
         };
+        Say(ReliefKind.Cornice, x, y, w, TopBand, colour: cap.Base, wall: s.Wall, rich: s.Sign != SignKind.None);
         c.HLine(x, y, w, cap.Light);
         c.HLine(x, y + 1, w, cap.Base);
         Pix.Raised(c, x, y + 2, w, TopBand - 4, s.Sign != SignKind.None ? Tone.Of(s.Accent) : cap);
@@ -618,6 +630,7 @@ internal static partial class BuildingArt
             WallKind.Stucco or WallKind.Plaster => Stucco,
             _ => Panel
         };
+        if (Say(ReliefKind.StoreyLine, 0, y, w, 2, colour: tone.Base)) return;
         c.HLine(0, y, w, tone.Light);
         c.HLine(0, y + 1, w, tone.Dark);
     }
@@ -684,6 +697,12 @@ internal static partial class BuildingArt
             Shutter(c, x0 - 4, y0, Tone.Of(PixelCanvas.Shadow(s.Accent, 0.12f)));
             Shutter(c, x0 + 20, y0, Tone.Of(PixelCanvas.Shadow(s.Accent, 0.12f)));
         }
+        if (Say(ReliefKind.Window, x0, y0, 20, 22, light, rich: !s.Shutters, wall: s.Wall))
+        {
+            Say(ReliefKind.Sill, x0 - 2, sillY, 24, 2);
+            if (s.FlowerBoxes) FlowerBox(c, x0, sillY + 2, 20);
+            return;
+        }
         c.Rect(x0, y0, 20, 22, Frame);
         c.HLine(x0, y0 + 21, 20, FrameShade);
         c.VLine(x0 + 19, y0, 22, FrameShade);
@@ -698,6 +717,7 @@ internal static partial class BuildingArt
 
     private static void Sill(PixelCanvas c, int x, int y, int w)
     {
+        if (Say(ReliefKind.Sill, x, y, w, 2)) return;
         c.HLine(x, y, w, Frame);
         c.HLine(x, y + 1, w, FrameShade);
         Pix.Shade(c, x + 1, y + 2, w - 1, 1, 0.3f);
@@ -705,6 +725,7 @@ internal static partial class BuildingArt
 
     private static void Shutter(PixelCanvas c, int x, int y, Tone t)
     {
+        if (Say(ReliefKind.Shutter, x, y, 4, 22, colour: t.Base)) return;
         Pix.Raised(c, x, y, 4, 22, t);
         for (int r = 3; r < 20; r += 3) c.HLine(x + 1, y + r, 2, t.Dark);
     }
@@ -712,6 +733,7 @@ internal static partial class BuildingArt
     /// <summary>A wooden box hung under a window, with leaves and blossoms showing over its rim.</summary>
     private static void FlowerBox(PixelCanvas c, int x, int y, int w)
     {
+        if (Say(ReliefKind.FlowerBox, x, y + 2, w, 5)) return;
         Pix.Raised(c, x, y + 2, w, 5, DoorWood);
         c.HLine(x + 1, y + 1, w - 2, Leaf);
         Color[] blossoms = { Rgb(236, 84, 96), Rgb(252, 252, 252), Rgb(250, 210, 76) };
@@ -727,6 +749,7 @@ internal static partial class BuildingArt
     private static void ShopWindow(PixelCanvas c, int cx, int sillY, byte light)
     {
         int x0 = cx - 13, y0 = sillY - 22;
+        if (Say(ReliefKind.Shop, x0, y0, 26, 22, light)) { Sill(c, x0 - 1, sillY, 28); return; }
         c.Rect(x0, y0, 26, 22, Frame);
         c.HLine(x0, y0 + 21, 26, FrameShade);
         c.VLine(x0 + 25, y0, 22, FrameShade);
@@ -740,6 +763,7 @@ internal static partial class BuildingArt
     private static void Sash(PixelCanvas c, int cx, int sillY, byte light)
     {
         int x0 = cx - 8, y0 = sillY - 22;
+        if (Say(ReliefKind.Sash, x0, y0, 16, 22, light)) { Sill(c, x0 - 1, sillY, 18); return; }
         Pix.Raised(c, x0 - 1, y0 - 3, 18, 3, StoneAlt);
         c.Rect(x0, y0, 16, 22, Frame);
         c.HLine(x0, y0 + 21, 16, FrameShade);
@@ -753,6 +777,7 @@ internal static partial class BuildingArt
     /// <summary>A band of glass running the width of a storey, with a mullion every half bay.</summary>
     private static void Ribbon(PixelCanvas c, int x, int y, int w, int h, byte light)
     {
+        if (Say(ReliefKind.Ribbon, x, y, w, h, light)) return;
         Pix.Raised(c, x, y, w, h, Steel);
         for (int px = 2; px < w - 2; px += 16)
         {
@@ -764,6 +789,7 @@ internal static partial class BuildingArt
 
     private static void Balcony(PixelCanvas c, int cx, int y)
     {
+        if (Say(ReliefKind.Balcony, cx - 11, y, 22, 8)) return;
         int x0 = cx - 11;
         c.HLine(x0, y, 22, Iron.Light);
         c.HLine(x0, y + 1, 22, Iron.Base);
@@ -775,6 +801,7 @@ internal static partial class BuildingArt
     /// <summary>A small round window in a gable end.</summary>
     private static void AtticWindow(PixelCanvas c, int x, int y, byte light)
     {
+        if (Say(ReliefKind.Attic, x, y, 10, 10, light)) return;
         Pix.Disc(c, x, y, 10, Frame);
         for (int py = 0; py < 6; py++)
             for (int px = 0; px < 6; px++)
@@ -850,6 +877,13 @@ internal static partial class BuildingArt
 
     private static void Door(PixelCanvas c, int cx, int groundY, BuildingStyle s, byte light)
     {
+        if (relief != null && !s.SlidingDoor)
+        {
+            var (kind, wide, tall) = s.GlassDoor ? (ReliefKind.GlassDoor, 36, 40) : s.Portal > 0 ? (ReliefKind.DoubleDoor, 40, 39) : (ReliefKind.WoodDoor, 22, 39);
+            tall += s.DoorRise;
+            Say(kind, cx - wide / 2, groundY - tall, wide, tall, light);
+            return;
+        }
         if (s.Grown)
         {
             StretchedDoor(c, groundY, s, (g, y) => Door(g, cx, y, s with { Grown = false }, light));
@@ -979,6 +1013,7 @@ internal static partial class BuildingArt
     /// <summary>A wall lantern beside a door, 5 by 9; its glass burns all night.</summary>
     private static void Lantern(PixelCanvas c, int x, int y)
     {
+        if (Say(ReliefKind.Lantern, x, y, 5, 9, ArtSheet.PublicLight)) return;
         c.Rect(x, y, 5, 2, Iron.Base);
         c.HLine(x + 1, y - 1, 3, Iron.Dark);
         c.Rect(x + 1, y + 2, 3, 5, LanternGlass);

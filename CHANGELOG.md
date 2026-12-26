@@ -4,6 +4,10 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Buildings in Galar, Paldea, Carpathia and the expansions are built in detail: bricks, stones and planks you can count, windows set into the walls with sills and shutters, flower boxes, balconies, awnings, panelled doors, gutters and chimney pots.
+- Towns in the open regions are full of life: people stroll the streets alone, in pairs or with a Pokémon, stand talking in groups, and birds take off as you come near.
+- No two faces are alike: people have round, long, square or pointed faces, with cheeks that flush and stubble on some chins.
+- Heads look right at last: eyes set properly apart, foreheads you can see under parted hair, narrower jaws, ears in their place, level brows, and shirt collars that show over a waistcoat.
 - Shoulder bags, waist bags, totes and long skirts are sold: 24 new rows on the clothing floors.
 - Kanto's music is all new, in soul-jazz and funk: its towns, routes, caves, islands, battles and scenes.
 - People have new bodies and faces, built like real ones: hands with proper fingers, ears, cheekbones and shoulders, with collars, aprons, ties, boots and beards that fit them.

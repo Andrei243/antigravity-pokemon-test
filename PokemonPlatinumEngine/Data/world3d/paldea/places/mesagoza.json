@@ -74,6 +74,10 @@
     { "name": "the bench by the plane tree", "min": [-17, 12, -335.6], "max": [-15, 13, -335] }
   ],
   "monuments": [
+    { "name": "the city wall, west", "kind": "curtainWall", "min": [-88, 10.5, -302], "max": [-10, 15.5, -300] },
+    { "name": "the city wall, east", "kind": "curtainWall", "min": [10, 10.5, -302], "max": [88, 15.5, -300] },
+    { "name": "the gate's tower, west", "kind": "castleTower", "min": [-11.5, 10.5, -304.2], "max": [-7.2, 19.5, -299.8] },
+    { "name": "the gate's tower, east", "kind": "castleTower", "min": [7.2, 10.5, -304.2], "max": [11.5, 19.5, -299.8] },
     // The plaza (style guide, "Monuments", "Town pieces")
     { "name": "the plaza's fountain", "kind": "fountain", "min": [-17.5, 12, -316.5], "max": [-10.5, 17, -309.5] },
     { "name": "the bench south of the fountain", "kind": "bench", "min": [-15, 12, -306.8], "max": [-13, 13, -306.2], "faces": "up" },
@@ -161,9 +165,7 @@
     { "at": [22, -312], "kind": "round" },
     { "at": [-10, -344], "kind": "round", "size": 0.9 },
     { "at": [10, -344], "kind": "round", "size": 0.9 },
-    // The city made fuller: a tree in each planter at the stairs' foot, and plane trees along the avenues
-    { "at": [-7, -321], "kind": "round", "size": 0.55 },
-    { "at": [7, -321], "kind": "round", "size": 0.55 },
+    // The city made fuller: plane trees along the avenues
     { "at": [-36, -306], "kind": "round", "size": 0.85 },
     { "at": [36, -306], "kind": "round", "size": 0.85 },
     { "at": [-64, -328.5], "kind": "round", "size": 0.75 },

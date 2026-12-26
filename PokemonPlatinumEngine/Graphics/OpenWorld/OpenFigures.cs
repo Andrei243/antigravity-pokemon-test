@@ -39,6 +39,9 @@ internal readonly record struct OpenFigure(OpenFigureKind Kind, string Key, stri
     public float GestureAge { get; init; }
     public Mood Mood { get; init; }
 
+    /// <summary>Someone who only passes by (<see cref="OpenTownsfolk"/>): of the picture alone.</summary>
+    public bool Passing { get; init; }
+
     /// <summary>How a script has set them, sitting on the ground or lying (<c>pose</c>); null for standing as they please.</summary>
     public Overworld.Stance? Posed { get; init; }
 }
@@ -71,6 +74,9 @@ internal static class OpenFigures
     /// <summary>How near the eye a figure is drawn live, and with its outline's shell, in metres.</summary>
     public const float LiveReach = 45f, OutlineReach = 26f;
 
+    /// <summary>How near the eye a passer-by is drawn live, in metres: they are the picture's alone and many, so they give way to an impostor sooner than anyone one can speak to.</summary>
+    public const float PassingLiveReach = 20f;
+
     /// <summary>How near the eye a figure is drawn at all, in metres: past the fog's near edge, where an impostor is a few pixels.</summary>
     public const float DrawReach = 240f;
 
@@ -87,7 +93,7 @@ internal static class OpenFigures
         {
             float d = Vector3.Distance(figures[i].Feet, eye);
             if (d > DrawReach) continue;
-            if (d <= LiveReach) near.Add((d, i));
+            if (d <= (figures[i].Passing ? PassingLiveReach : LiveReach)) near.Add((d, i));
             else far.Add(i);
         }
         near.Sort((a, b) => a.D != b.D ? a.D.CompareTo(b.D) : a.I.CompareTo(b.I));

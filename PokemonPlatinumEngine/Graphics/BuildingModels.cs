@@ -63,6 +63,8 @@ internal static partial class BuildingModels
     public static void Add(KitBuilder kit, BuildingInfo b, BuildingStyle s, BuildingTargets targets, float baseY = 0f, bool allSides = false)
     {
         kit.Origin = new Vector3(b.X0, baseY, b.Y0);
+        kit.FineAccent = s.Accent;
+        kit.FineAwnings = b.Width <= 12 && b.Kind is not (BuildingKind.PokemonCenter or BuildingKind.Gym or BuildingKind.School or BuildingKind.Lab);
         string id = $"b{b.X0}_{b.Y0}";
         if (b.Forecourt)
         {
@@ -106,6 +108,7 @@ internal static partial class BuildingModels
         if (gable > 0)
         {
             float apex = gable - (ridgeY - h);
+            // (a façade in relief takes its corners from the left as seen from outside, which these are)
             kit.Tri(kit.At(x0, h, zB), kit.At(x0, h, zF), kit.At(x0, ridgeY, zB + half), west,
                 new(0, gable), new(depth, gable), new(depth / 2f, apex), -Vector3.UnitX);
             kit.Tri(kit.At(x1, h, zF), kit.At(x1, h, zB), kit.At(x1, ridgeY, zB + half), east,
@@ -614,6 +617,11 @@ internal static partial class BuildingModels
             }
         }
 
+        if (kit.FineWalls != null)
+        {
+            Eaves(kit, s, rx0, rx1, zF + Eave, zF, eaveY, p.Tan / vs, true);
+            Eaves(kit, s, rx0, rx1, zB - BackEave, zB, backY, p.Tan / vs, true);
+        }
         if (s.Chimney) Chimney(kit, x0 + 20, zMid + 5, h, ridgeY, allSides);
         if (s.Gear.HasFlag(RoofGear.Spire))
             kit.Sprite(kit.Face("spire", 16, 44, BuildingArt.PaintSpire), cx, zMid + 1, ridgeY - 3);
@@ -622,6 +630,36 @@ internal static partial class BuildingModels
         if (s.Gear.HasFlag(RoofGear.Eyes))
             RoofEyes(kit, s, rx0, rx1, p, (eaveY, zF + Eave), (backY, zB - BackEave), ridgeY, zMid, half, Eave, southN, northN, allSides);
         if (s.Gear.HasFlag(RoofGear.Needle)) Belfry(kit, s, targets, x0, zMid, h, ridgeY);
+    }
+
+    /// <summary>
+    /// What an eave has when one stands under it (the open world's): a gutter along its edge, and the rafters' ends
+    /// between it and the wall. Along x (<paramref name="alongX"/>) or along z, its edge at <paramref name="edge"/> and
+    /// the wall at <paramref name="wall"/>.
+    /// </summary>
+    private static void Eaves(KitBuilder kit, BuildingStyle s, float from, float to, float edge, float wall, float eaveY, float rise, bool alongX)
+    {
+        float way = MathF.Sign(edge - wall), reach = MathF.Abs(edge - wall);
+        void Bar(string key, Tone tone, float a0, float a1, float b0, float b1, float y0, float y1)
+        {
+            // Into the detail's mesh: left out far off
+            var art = kit.Face(key, 16, 4, c => Pix.Raised(c, 0, 0, 16, 4, tone));
+            (float lo, float hi) = (MathF.Min(b0, b1), MathF.Max(b0, b1));
+            Vector3 P(float a, float b, float y) => alongX ? kit.At(a, y, b) : kit.At(b, y, a);
+            Vector3 outA = alongX ? Vector3.UnitX : Vector3.UnitZ, outB = alongX ? Vector3.UnitZ : Vector3.UnitX;
+            kit.Quad(P(a0, hi, y0), P(a1, hi, y0), P(a1, hi, y1), P(a0, hi, y1), art, outB, kit.Detail);
+            kit.Quad(P(a1, lo, y0), P(a0, lo, y0), P(a0, lo, y1), P(a1, lo, y1), art, -outB, kit.Detail);
+            kit.Quad(P(a0, lo, y0), P(a0, hi, y0), P(a0, hi, y1), P(a0, lo, y1), art, -outA, kit.Detail);
+            kit.Quad(P(a1, hi, y0), P(a1, lo, y0), P(a1, lo, y1), P(a1, hi, y1), art, outA, kit.Detail);
+            kit.Quad(P(a0, hi, y1), P(a1, hi, y1), P(a1, lo, y1), P(a0, lo, y1), art, Vector3.UnitY, kit.Detail);
+            kit.Quad(P(a0, lo, y0), P(a1, lo, y0), P(a1, hi, y0), P(a0, hi, y0), art, -Vector3.UnitY, kit.Detail);
+        }
+        bool timber = s.Wall is WallKind.Planks or WallKind.Boards or WallKind.Log or WallKind.DarkLog or WallKind.HalfTimber;
+        var gutter = timber ? BuildingArt.BeamTone : Tone.Of(126, 118, 108);
+        Bar($"fine.gutter.{timber}", gutter, from, to, edge, edge + way * 2.4f, eaveY - Fascia + 0.2f, eaveY - 0.4f);
+        if (reach < 3f) return;
+        for (float a = from + 6f; a < to - 4f; a += 10f)
+            Bar("fine.rafter", BuildingArt.BeamTone, a, a + 2.4f, wall, edge - way * 1.2f, eaveY - Fascia - 1.2f, eaveY - Fascia + 1.4f);
     }
 
     /// <summary>A solar panel lying on a roof's south slope, a third of the way up it.</summary>
@@ -677,6 +715,13 @@ internal static partial class BuildingModels
         kit.Box(rx0, rx1, rz0, rz1, eaveY - Fascia, eaveY, south: front, west: flank, east: flank, north: allSides ? front : null);
         if (s.Gear.HasFlag(RoofGear.Solar) && ex1 - ex0 >= 40)
             SolarPanel(kit, cx, eaveY, rz1, ridgeY, zMid, Vector3.Normalize(new Vector3(0, p.Run, rise)));
+        if (kit.FineWalls != null)
+        {
+            Eaves(kit, s, rx0, rx1, rz1, zF, eaveY, p.Tan / vs, true);
+            Eaves(kit, s, rx0, rx1, rz0, zB, eaveY, p.Tan / vs, true);
+            Eaves(kit, s, rz0, rz1, rx1, x1, eaveY, p.Tan / vs, false);
+            Eaves(kit, s, rz0, rz1, rx0, x0, eaveY, p.Tan / vs, false);
+        }
         // The painted church's drum tower on the middle of its ridge (plan 46 · CP17)
         if (s.Gear.HasFlag(RoofGear.Drum)) DrumTower(kit, s, targets, cx, zMid, h, ridgeY);
     }
@@ -782,6 +827,22 @@ internal static partial class BuildingModels
         var side = kit.Face($"chimney.{height}", 12, height, c => BuildingArt.PaintChimney(c, top: false));
         var top = kit.Face("chimney.top", 12, 12, c => BuildingArt.PaintChimney(c, top: true));
         kit.Box(x, x + 12, z, z + 12, wallTop, wallTop + height, top, side, side, side, allSides ? side : null);
+        if (kit.FineWalls != null)
+        {
+            // A cap of two courses and two clay pots
+            var stone = BuildingArt.TrimOf(WallKind.Stone);
+            kit.Block("fine.chimney.cap", stone, x - 1.5f, x + 13.5f, z - 1.5f, z + 13.5f, wallTop + height - 4f, wallTop + height - 1.5f);
+            var clay = Tone.Of(176, 98, 70);
+            foreach (float px in new[] { x + 3.4f, x + 8.6f })
+                for (int i = 0; i < 8; i++)
+                {
+                    float a = i * MathF.Tau / 8f, c = a + MathF.Tau / 8f;
+                    Vector3 At(float t, float r, float up) => kit.At(px + MathF.Sin(t) * r, wallTop + height + up, z + 6f + MathF.Cos(t) * r);
+                    var way = Vector3.Normalize(new Vector3(MathF.Sin((a + c) / 2f), 0f, MathF.Cos((a + c) / 2f)));
+                    var art = kit.Face("fine.pot", 4, 8, p => Pix.Raised(p, 0, 0, 4, 8, clay));
+                    kit.Quad(At(a, 2.3f, 0), At(c, 2.3f, 0), At(c, 1.9f, 8f), At(a, 1.9f, 8f), art, way, kit.Detail);
+                }
+        }
         // Its top's middle, for whoever lets smoke rise from it (the open world's)
         kit.Mark(x + 6, wallTop + height, z + 6);
     }

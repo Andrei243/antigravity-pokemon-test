@@ -800,7 +800,7 @@ void main()
     vec4 wear = texture(texture1, fragWorld.xz * 0.06) * gw.y + texture(texture1, vec2(fragWorld.z * 0.7, fragWorld.y * 0.045)) * gw.x + texture(texture1, vec2(fragWorld.x * 0.7, fragWorld.y * 0.045)) * gw.z;
     albedo *= (0.89 + 0.14 * grit.r + 0.07 * (1.0 - grit.b)) * (0.93 + 0.12 * wear.g);
     albedo = mix(albedo, albedo * vec3(0.72, 0.70, 0.66), smoothstep(0.70, 0.95, wear.a) * (1.0 - gw.y) * 0.22);
-    float gh = grit.r * 0.6 + (1.0 - grit.b) * 0.4;
+    float gh = grit.r * 0.6 + (1.0 - grit.b) * 0.4 + dot(texel.rgb, vec3(0.3, 0.5, 0.2)) * 0.45;
     vec3 gsx = dFdx(fragWorld), gsy = dFdy(fragWorld);
     vec3 gr1 = cross(gsy, n), gr2 = cross(n, gsx);
     float gdet = dot(gsx, gr1);

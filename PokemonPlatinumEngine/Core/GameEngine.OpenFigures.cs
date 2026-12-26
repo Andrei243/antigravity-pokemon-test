@@ -90,6 +90,8 @@ public partial class GameEngine
         }
         // A raid's crew round its yard, and a Let's Go under way (plan 34 · PD5)
         GatherLetsGoFigures(field);
+        // Whoever passes by (style guide, "Open world", "Townsfolk"): the picture's alone
+        GatherTownsfolk(field, player);
         // A tool's figures put in by hand (the harness's crowd, standing about the village)
         if (OpenFiguresByHand is { } byHand) openFigures.AddRange(byHand);
         return openFigures;

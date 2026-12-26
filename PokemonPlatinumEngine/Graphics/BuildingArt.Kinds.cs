@@ -116,6 +116,7 @@ internal static partial class BuildingArt
     private static void SlitWindow(PixelCanvas c, int cx, int sillY, byte light, bool teal)
     {
         int x0 = cx - 3, y0 = sillY - 20;
+        if (Say(ReliefKind.Slit, x0, y0, 6, 20, light == 255 && teal ? ArtSheet.PublicLight : light, teal ? SlitGlass : default)) return;
         c.Rect(x0, y0, 6, 20, Iron.Base);
         c.VLine(x0, y0, 20, Iron.Light);
         c.VLine(x0 + 5, y0, 20, Iron.Dark);
@@ -132,6 +133,7 @@ internal static partial class BuildingArt
     private static void ArchedWindow(PixelCanvas c, int cx, int sillY, byte light)
     {
         int x0 = cx - 8, y0 = sillY - 26;
+        if (Say(ReliefKind.Arched, x0, y0, 16, 26, light)) { Sill(c, x0 - 1, sillY, 18); return; }
         // The surround narrows by a texel at each of its top two rows
         Pix.Raised(c, x0, y0 + 3, 16, 23, StoneAlt);
         c.Rect(x0 + 1, y0 + 1, 14, 2, StoneAlt.Base);
