@@ -1,0 +1,46 @@
+{
+  "TheCutting": [
+    {
+      "en": [
+        "Road Mender"
+      ],
+      "text": [
+        "Drumarul"
+      ]
+    },
+    {
+      "en": [
+        "Hold on there! The cutting's half full of stones from the last rain, and I've only the one barrow."
+      ],
+      "text": [
+        "Stai pe loc! Șanțul e pe jumătate plin de pietre de la ultima ploaie, iar eu am o singură roabă."
+      ]
+    },
+    {
+      "en": [
+        "Come back in a day or two. By then I'll have it cleared, and the road's yours all the way to the capital."
+      ],
+      "text": [
+        "Vino peste o zi-două. Până atunci îl curăț, și drumul e al tău până în capitală."
+      ]
+    }
+  ],
+  "RoadMender": [
+    {
+      "en": [
+        "Road Mender"
+      ],
+      "text": [
+        "Drumarul"
+      ]
+    },
+    {
+      "en": [
+        "One barrow, one shovel, one road. I'll have it clear before you know it. Mind the ford on your way back, the stones are slippery."
+      ],
+      "text": [
+        "O roabă, o lopată, un drum. Îl curăț cât ai zice pește. Ai grijă la vad la întoarcere, pietrele alunecă."
+      ]
+    }
+  ]
+}

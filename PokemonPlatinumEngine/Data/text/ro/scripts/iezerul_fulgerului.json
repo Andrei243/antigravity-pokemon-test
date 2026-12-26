@@ -1,0 +1,230 @@
+{
+  "StormOnTheCrest": [
+    {
+      "en": [
+        "Thunder rolls down the tunnel from the far end, and stones rattle out of the dark onto the road."
+      ],
+      "text": [
+        "Tunetul vine din capătul tunelului, iar pietrele cad zornăind din întuneric pe drum."
+      ]
+    },
+    {
+      "en": [
+        "Ranger"
+      ],
+      "text": [
+        "Rangerul"
+      ]
+    },
+    {
+      "en": [
+        "Hey! Back out of there! The storm's been throwing rocks down the far side for a week. Nobody goes through today."
+      ],
+      "text": [
+        "Hei! Ieși de acolo! Furtuna aruncă pietre pe partea cealaltă de o săptămână. Azi nu trece nimeni."
+      ]
+    },
+    {
+      "en": [
+        "Zamfira"
+      ],
+      "text": [
+        "Zamfira"
+      ]
+    },
+    {
+      "en": [
+        "Stop there. No, I mean it this time. Not for him. For you. You don't want to see what's at the other end."
+      ],
+      "text": [
+        "Stai acolo. Nu, de data asta vorbesc serios. Nu pentru el. Pentru tine. Nu vrei să vezi ce e la capătul celălalt."
+      ]
+    },
+    {
+      "en": [
+        "Still here? Of course. You never once listened in the salt mine either. Fine. My best, then. My last."
+      ],
+      "text": [
+        "Tot aici? Sigur. N-ai ascultat nici în salină. Bine. Cea mai bună luptă a mea, atunci. Ultima."
+      ]
+    },
+    {
+      "en": [
+        "Zamfira"
+      ],
+      "text": [
+        "Zamfira"
+      ]
+    },
+    {
+      "en": [
+        "...The chains are on it now. Lightning braided into iron. Nobody can take them off. Not even him."
+      ],
+      "text": [
+        "...Lanțurile sunt pe el acum. Fulger împletit în fier. Nimeni nu le mai poate scoate. Nici măcar el."
+      ]
+    },
+    {
+      "en": [
+        "We're leaving. All of us. Down the road, tonight, while there's still a road. Do what you like up there."
+      ],
+      "text": [
+        "Plecăm. Toți. Pe drum, în noaptea asta, cât mai există drum. Faceți ce vreți acolo sus."
+      ]
+    },
+    {
+      "en": [
+        "The Stillers run past, down toward the lake. Behind the player, a long low note of a bucium carries up the road."
+      ],
+      "text": [
+        "Stillerii trec în fugă în jos, spre lac. În urma ta, o notă lungă și joasă de bucium urcă pe drum."
+      ]
+    },
+    {
+      "en": [
+        "Ruxandra"
+      ],
+      "text": [
+        "Ruxandra"
+      ]
+    },
+    {
+      "en": [
+        "I heard the thunder from the pass. And then I heard nothing, which was worse. Are you hurt? No. Good."
+      ],
+      "text": [
+        "Am auzit tunetul din trecătoare. Apoi n-am mai auzit nimic, și a fost mai rău. Ai pățit ceva? Nu. Bine."
+      ]
+    },
+    {
+      "en": [
+        "Listen. They're running down in the dark, the storm is throwing rocks onto the bends, and your friend and the pony are on that road."
+      ],
+      "text": [
+        "Ascultă. Ei fug în jos pe întuneric, furtuna aruncă pietre pe coturi, iar cineva drag ție și poneiul sunt pe drumul ăla."
+      ]
+    },
+    {
+      "en": [
+        "Someone has to hold the road and get everyone down alive. That is my work tonight, not yours."
+      ],
+      "text": [
+        "Cineva trebuie să țină drumul și să-i coboare pe toți teferi. Asta e treaba mea în noaptea asta, nu a ta."
+      ]
+    },
+    {
+      "en": [
+        "It is your Book they need up there, not my horn. Go."
+      ],
+      "text": [
+        "Acolo sus au nevoie de Cartea ta, nu de buciumul meu. Du-te."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "I'm staying with her. Someone should be here to remember it. ...Go on, {player}. I'll be right here."
+      ],
+      "text": [
+        "Rămân cu ea. Cineva trebuie să fie aici ca să țină minte. ...Du-te, {player}. Sunt chiar aici."
+      ]
+    },
+    {
+      "en": [
+        "The three of you come out of the tunnel's mouth. The storm is gone. The lake lies still, and the sky over it is greying."
+      ],
+      "text": [
+        "Voi trei ieșiți din gura tunelului. Furtuna a trecut. Lacul e nemișcat, iar cerul de deasupra se face cenușiu."
+      ]
+    },
+    {
+      "en": [
+        "On the far shore, out of the first light, something pale steps down to the water's edge."
+      ],
+      "text": [
+        "Pe malul celălalt, din prima lumină, ceva palid coboară la marginea apei."
+      ]
+    },
+    {
+      "en": [
+        "A rose-gold creature like a young deer, with branches of light and a small star between them. It looks at Ruxandra."
+      ],
+      "text": [
+        "O făptură roz-aurie ca un ied de căprioară, cu ramuri de lumină și o stea mică între ele. Se uită la Ruxandra."
+      ]
+    },
+    {
+      "en": [
+        "Ruxandra looks back at it. Neither of them moves. Her fingers find the red-and-white cord in her braid."
+      ],
+      "text": [
+        "Ruxandra se uită la ea. Niciuna nu se mișcă. Degetele îi găsesc șnurul alb-roșu din coadă."
+      ]
+    },
+    {
+      "en": [
+        "Then it is gone, and it is morning."
+      ],
+      "text": [
+        "Apoi dispare, și e dimineață."
+      ]
+    }
+  ],
+  "Ranger": [
+    {
+      "en": [
+        "Ranger"
+      ],
+      "text": [
+        "Rangerul"
+      ]
+    },
+    {
+      "en": [
+        "That's no ordinary storm up there. It sits on the crest and doesn't move, day or night. It's too high for anyone."
+      ],
+      "text": [
+        "Nu e o furtună obișnuită acolo sus. Stă pe creastă și nu se mișcă, zi și noapte. E prea sus pentru oricine."
+      ]
+    },
+    {
+      "en": [
+        "I've kept this road for twenty years. Lightning goes up, not down, under that cloud. Stay on this side of it."
+      ],
+      "text": [
+        "Țin drumul ăsta de douăzeci de ani. Sub norul ăla fulgerul urcă, nu coboară. Rămâi de partea asta a lui."
+      ]
+    },
+    {
+      "en": [
+        "Seven badges, and still the storm's too high. Whatever is up there isn't waiting on badges. I'm sorry."
+      ],
+      "text": [
+        "Șapte insigne, și furtuna tot e prea sus. Ce e acolo nu așteaptă insigne. Îmi pare rău."
+      ]
+    },
+    {
+      "en": [
+        "The Champion says you're going through. I don't like it. I'll be here when you come back. Come back."
+      ],
+      "text": [
+        "Campionul zice că treci. Nu-mi place. Voi fi aici când te întorci. Să te întorci."
+      ]
+    },
+    {
+      "en": [
+        "The crest's clear for the first time in a week. I went up at sunrise. Nothing up there but a frame and a cold lantern."
+      ],
+      "text": [
+        "Creasta e limpede pentru prima oară într-o săptămână. Am urcat în zori. Sus nu e decât un cadru și un felinar rece."
+      ]
+    }
+  ]
+}

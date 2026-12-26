@@ -1,0 +1,69 @@
+{
+  "displayName": {
+    "en": [
+      "Colțul Vântului Pokémon Center"
+    ],
+    "text": [
+      "Centrul Pokémon din Colțul Vântului"
+    ]
+  },
+  "people": {
+    "nurse": {
+      "name": {
+        "en": [
+          "Nurse Joy"
+        ],
+        "text": [
+          "Asistenta Joy"
+        ]
+      }
+    },
+    "12,3": {
+      "name": {
+        "en": [
+          "PC Terminal"
+        ],
+        "text": [
+          "Terminal PC"
+        ]
+      }
+    },
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Clerk: Welcome! Up on the pass the shop counter is in the Pokémon Center too. The carts only come up twice a week."
+        ],
+        "text": [
+          "Vânzător: Bun venit! Sus în trecătoare, tejgheaua magazinului e tot în Centrul Pokémon. Căruțele urcă doar de două ori pe săptămână."
+        ]
+      }
+    },
+    "carter_center": {
+      "name": {
+        "en": [
+          "Carter"
+        ],
+        "text": [
+          "Căruțașul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I bring the post up the bends on my cart. When the storm sits on the crest, the letters for the far side wait here with me."
+        ],
+        "text": [
+          "Duc poșta pe coturi cu căruța. Când furtuna stă pe creastă, scrisorile pentru partea cealaltă așteaptă aici, cu mine."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

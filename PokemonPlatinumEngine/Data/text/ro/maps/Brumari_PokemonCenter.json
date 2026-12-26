@@ -1,0 +1,69 @@
+{
+  "displayName": {
+    "en": [
+      "Brumari Pokémon Center"
+    ],
+    "text": [
+      "Centrul Pokémon din Brumari"
+    ]
+  },
+  "people": {
+    "nurse": {
+      "name": {
+        "en": [
+          "Nurse Joy"
+        ],
+        "text": [
+          "Asistenta Joy"
+        ]
+      }
+    },
+    "12,3": {
+      "name": {
+        "en": [
+          "PC Terminal"
+        ],
+        "text": [
+          "Terminal PC"
+        ]
+      }
+    },
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Clerk: Welcome to Brumari! Take something warm with you if you're going down into the doline. The ice cave keeps its winter all year."
+        ],
+        "text": [
+          "Vânzător: Bun venit la Brumari! Ia ceva cald la tine dacă cobori în dolină. Peștera de gheață ține iarna tot anul."
+        ]
+      }
+    },
+    "guide_center": {
+      "name": {
+        "en": [
+          "Cave Guide"
+        ],
+        "text": [
+          "Ghidul peșterii"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I take visitors down to the ice cave in summer. The ice in there is older than the village. Older than the church, Viorica says."
+        ],
+        "text": [
+          "Vara îi duc pe vizitatori jos, în peștera de gheață. Gheața de acolo e mai veche decât satul. Mai veche decât biserica, zice Viorica."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

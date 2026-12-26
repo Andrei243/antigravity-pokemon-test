@@ -1,0 +1,85 @@
+{
+  "displayName": {
+    "en": [
+      "Șindrilești Gym"
+    ],
+    "text": [
+      "Arena din Șindrilești"
+    ]
+  },
+  "people": {
+    "carpathia_gym_trainer_mihaela": {
+      "name": {
+        "en": [
+          "Mihaela"
+        ],
+        "text": [
+          "Mihaela"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Mihaela: Toma says a good trainer is like good oak. It takes forty years. I've done two. Battle!"
+        ],
+        "text": [
+          "Antrenor de Sală Mihaela: Toma zice că un antrenor bun e ca stejarul bun. Îi trebuie patruzeci de ani. Eu am doi. La luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Mihaela: Thirty-eight to go. Go on, he's at the back."
+        ],
+        "text": [
+          "Antrenor de Sală Mihaela: Mai sunt treizeci și opt. Du-te, e în fund."
+        ]
+      }
+    },
+    "carpathia_gym_trainer_grigore": {
+      "name": {
+        "en": [
+          "Grigore"
+        ],
+        "text": [
+          "Grigore"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Grigore: I cut the shingles for the church roof. Twenty thousand of them, one by one. Let's see your shingles!"
+        ],
+        "text": [
+          "Antrenor de Sală Grigore: Tai șindrile pentru acoperișul bisericii. Douăzeci de mii, una câte una. Să-ți vedem șindrilele!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Grigore: Split clean down the grain. The leader's at the far end."
+        ],
+        "text": [
+          "Antrenor de Sală Grigore: Despicată curat pe fibră. Liderul e în capăt."
+        ]
+      }
+    },
+    "gym_guide": {
+      "name": {
+        "en": [
+          "Gym Guide"
+        ],
+        "text": [
+          "Ghidul Arenei"
+        ]
+      }
+    },
+    "lemnaru": {
+      "name": {
+        "en": [
+          "Toma"
+        ],
+        "text": [
+          "Toma"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

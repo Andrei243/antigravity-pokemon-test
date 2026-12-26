@@ -1,0 +1,85 @@
+{
+  "displayName": {
+    "en": [
+      "Brumari Gym"
+    ],
+    "text": [
+      "Arena din Brumari"
+    ]
+  },
+  "people": {
+    "carpathia_gym_trainer_ilinca": {
+      "name": {
+        "en": [
+          "Ilinca"
+        ],
+        "text": [
+          "Ilinca"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Ilinca: Viorica sledges the ice cave's halls every winter morning. We all have to keep up. Battle!"
+        ],
+        "text": [
+          "Antrenor de Sală Ilinca: Viorica sparge cu barosul sălile peșterii de gheață în fiecare dimineață de iarnă. Trebuie să ținem pasul. La luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Ilinca: You'd keep up. Go on, mind the cold."
+        ],
+        "text": [
+          "Antrenor de Sală Ilinca: Ai ține pasul și tu. Hai, mergi, ferește-te de frig."
+        ]
+      }
+    },
+    "carpathia_gym_trainer_toma": {
+      "name": {
+        "en": [
+          "Toma"
+        ],
+        "text": [
+          "Toma"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Toma: I measure the ice down in the cave for her. It grows a finger a year. Let's see how you measure up!"
+        ],
+        "text": [
+          "Antrenor de Sală Toma: Măsor pentru ea gheața din peșteră. Crește cu un deget pe an. Să vedem cât ești de tare!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Toma: A finger a year, and you went right through. Viorica's at the far end."
+        ],
+        "text": [
+          "Antrenor de Sală Toma: Un deget pe an, și ai trecut fără să clipești. Viorica e în capăt."
+        ]
+      }
+    },
+    "gym_guide": {
+      "name": {
+        "en": [
+          "Gym Guide"
+        ],
+        "text": [
+          "Ghidul Arenei"
+        ]
+      }
+    },
+    "ghetaru": {
+      "name": {
+        "en": [
+          "Viorica"
+        ],
+        "text": [
+          "Viorica"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

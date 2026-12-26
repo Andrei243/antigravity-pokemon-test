@@ -1,0 +1,123 @@
+{
+  "displayName": {
+    "en": [
+      "Creasta Furtunii"
+    ],
+    "text": [
+      "Creasta Furtunii"
+    ]
+  },
+  "people": {
+    "furtunaur": {
+      "name": {
+        "en": [
+          "Furtunaur"
+        ],
+        "text": [
+          "Furtunaur"
+        ]
+      }
+    },
+    "furtunaur_lying": {
+      "name": {
+        "en": [
+          "Furtunaur"
+        ],
+        "text": [
+          "Furtunaur"
+        ]
+      }
+    },
+    "ilie_crest": {
+      "name": {
+        "en": [
+          "Professor Sorescu"
+        ],
+        "text": [
+          "Profesorul Sorescu"
+        ]
+      }
+    },
+    "doina_crest": {
+      "name": {
+        "en": [
+          "Professor Lupescu"
+        ],
+        "text": [
+          "Profesoara Lupescu"
+        ]
+      }
+    },
+    "solzmeu_crest": {
+      "name": {
+        "en": [
+          "Solzmeu"
+        ],
+        "text": [
+          "Solzmeu"
+        ]
+      }
+    },
+    "lunacolac_crest": {
+      "name": {
+        "en": [
+          "Lunacolac"
+        ],
+        "text": [
+          "Lunacolac"
+        ]
+      }
+    },
+    "ruxandra_crest": {
+      "name": {
+        "en": [
+          "Ruxandra"
+        ],
+        "text": [
+          "Ruxandra"
+        ]
+      }
+    },
+    "rival_crest": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      }
+    },
+    "zorila_dawn": {
+      "name": {
+        "en": [
+          "Zorilă"
+        ],
+        "text": [
+          "Zorilă"
+        ]
+      }
+    },
+    "ruxandra_dawn": {
+      "name": {
+        "en": [
+          "Ruxandra"
+        ],
+        "text": [
+          "Ruxandra"
+        ]
+      }
+    },
+    "ursimora_dusk": {
+      "name": {
+        "en": [
+          "Ursimora"
+        ],
+        "text": [
+          "Ursimora"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

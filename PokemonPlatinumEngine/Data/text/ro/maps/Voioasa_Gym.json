@@ -1,0 +1,85 @@
+{
+  "displayName": {
+    "en": [
+      "Voioasa Gym"
+    ],
+    "text": [
+      "Arena din Voioasa"
+    ]
+  },
+  "people": {
+    "carpathia_gym_trainer_aurelia": {
+      "name": {
+        "en": [
+          "Aurelia"
+        ],
+        "text": [
+          "Aurelia"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Aurelia: I sing second soprano in Lavinia's chorus. You're late for rehearsal, but you're just in time for me!"
+        ],
+        "text": [
+          "Antrenor de Sală Aurelia: Cânt soprana a doua în corul Laviniei. Ai întârziat la repetiție, dar ai picat tocmai bine pentru mine!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Aurelia: Flat. I went flat. Go on, she's on the stage."
+        ],
+        "text": [
+          "Antrenor de Sală Aurelia: Fals. Am cântat fals. Hai, e pe scenă."
+        ]
+      }
+    },
+    "carpathia_gym_trainer_matei": {
+      "name": {
+        "en": [
+          "Matei"
+        ],
+        "text": [
+          "Matei"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Matei: I play the drum in the pit. Nobody looks at the drummer until he stops. Battle!"
+        ],
+        "text": [
+          "Antrenor de Sală Matei: Bat toba în fosă. Nimeni nu se uită la toboșar până nu se oprește. La luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Matei: And that's the rest. A whole bar of it."
+        ],
+        "text": [
+          "Antrenor de Sală Matei: Și asta a fost pauza. O măsură întreagă."
+        ]
+      }
+    },
+    "gym_guide": {
+      "name": {
+        "en": [
+          "Gym Guide"
+        ],
+        "text": [
+          "Ghidul Arenei"
+        ]
+      }
+    },
+    "cantarescu": {
+      "name": {
+        "en": [
+          "Lavinia"
+        ],
+        "text": [
+          "Lavinia"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}
