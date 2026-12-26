@@ -102,6 +102,9 @@ internal sealed class OpenStream
     /// <summary>The region's chunks' extent, in chunks (west, north, east, south), once a map is in use.</summary>
     public (int X0, int Z0, int X1, int Z1) Bounds => bounds;
 
+    /// <summary>Whether the map in use has a chunk baked (a region's hills between its places may not be).</summary>
+    public bool Has(int x, int z) => map?.Land?.Has(x, z) ?? false;
+
     /// <summary>The season whose covers the chunks are read with (plan 46 · CP16), null where the map's region has none.</summary>
     public Core.Season? Season => season;
 

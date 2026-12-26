@@ -49,6 +49,9 @@ internal sealed class OpenTownsfolk
         public required double Offset;
         public required Walker[] Walkers;
         public int Rank;
+
+        /// <summary>Whether the points have been laid on the ground itself (<see cref="LayOnGround"/>).</summary>
+        public bool Laid;
         public float Length => Along[^1];
         public double Turn => Length / Pace + Stops.Sum(s => (double)s.Seconds);
     }
@@ -104,6 +107,7 @@ internal sealed class OpenTownsfolk
         if (!ReferenceEquals(map, of)) Begin(of, pokemon());
         Shown = 0;
         float about = About(hour, falling);
+        bool laidOne = false;
         foreach (var folk in folks)
         {
             if (Vector2.Distance(new Vector2(folk.Middle.X, folk.Middle.Z), new Vector2(player.X, player.Z)) > folk.Radius + Reach) continue;
@@ -119,13 +123,20 @@ internal sealed class OpenTownsfolk
             {
                 bool person = !round.Walkers[0].Pokemon;
                 if (person && (!people || round.Rank >= MathF.Ceiling(about * rounds.Count))) continue;
+                // (a round a frame: it asks the ground some hundreds of times)
+                if (!round.Laid && !laidOne) { LayOnGround(round, ground); laidOne = true; }
                 foreach (var w in round.Walkers)
                 {
-                    var (at, yaw) = Where(round, w, time);
+                    var (at, yaw, way) = Where(round, w, time);
                     if (Vector3.DistanceSquared(at, player) > Reach * Reach) continue;
-                    at = Clear(at, player, ClearOfPlayer);
-                    foreach (var p in standing) if (MathF.Abs(p.X - at.X) < 2f && MathF.Abs(p.Z - at.Z) < 2f) at = Clear(at, p, ClearOfPeople);
-                    if (Vector3.DistanceSquared(at, player) < 60f * 60f && ground(at.X, at.Z, at.Y) is { } y) at.Y = y;
+                    {
+                        // (the side they pass the player on is kept until they are by, however the player moves meanwhile)
+                        float side = asides.GetValueOrDefault(w.Key);
+                        at = GoRound(at, way, player, ClearOfPlayer, ref side);
+                        asides[w.Key] = side;
+                    }
+                    foreach (var p in standing) if (MathF.Abs(p.X - at.X) < 3f && MathF.Abs(p.Z - at.Z) < 3f) { float side = 0f; at = GoRound(at, way, p, ClearOfPeople, ref side); }
+                    if (Vector3.DistanceSquared(at, player) < 60f * 60f) at.Y = Underfoot(at, way, ground);
                     into.Add(new OpenFigure(w.Pokemon ? OpenFigureKind.Pokemon : OpenFigureKind.Person, w.Key, w.Look, at, yaw, Height: w.Height) { Passing = true });
                     Shown++;
                 }
@@ -148,6 +159,56 @@ internal sealed class OpenTownsfolk
         }
     }
 
+    /// <summary>
+    /// A round's points put at the ground's own height, each looked for from the one before. The navigation mesh's way goes
+    /// straight from corner to corner, up to a metre under or over a flight of deep steps, and a walker on it was drawn now
+    /// on the way and now on the step that came within reach.
+    /// </summary>
+    internal static void LayOnGround(Round r, Func<float, float, float, float?> ground)
+    {
+        float y = r.Points[0].Y;
+        for (int i = 0; i < r.Points.Length; i++)
+        {
+            var p = r.Points[i];
+            if ((ground(p.X, p.Z, y) ?? ground(p.X, p.Z, p.Y)) is { } on) y = on; else y = p.Y;
+            r.Points[i] = p with { Y = y };
+        }
+        r.Laid = true;
+    }
+
+    /// <summary>
+    /// The ground a walker is drawn on: the mean of it over a pace of their way, so that a flight of deep steps is gone up
+    /// and down as a slope and not half a metre in a frame.
+    /// </summary>
+    private static float Underfoot(Vector3 at, float way, Func<float, float, float, float?> ground)
+    {
+        float sum = 0f;
+        int count = 0;
+        for (int i = -2; i <= 2; i++)
+            if (ground(at.X + MathF.Sin(way) * 0.3f * i, at.Z + MathF.Cos(way) * 0.3f * i, at.Y) is { } y) { sum += y; count++; }
+        return count > 0 ? sum / count : at.Y;
+    }
+
+    private readonly Dictionary<string, float> asides = new();
+
+    /// <summary>
+    /// A walker's place as they go round someone in their way: to the side they pass on already, by a swell that comes and
+    /// goes over twice the distance kept. (Pushed straight away from them, a walker who met them head on swung round
+    /// them in a frame or two.)
+    /// </summary>
+    internal static Vector3 GoRound(Vector3 at, float yaw, Vector3 from, float reach, ref float side)
+    {
+        if (MathF.Abs(at.Y - from.Y) > 2f) { side = 0f; return at; }
+        float sin = MathF.Sin(yaw), cos = MathF.Cos(yaw), dx = at.X - from.X, dz = at.Z - from.Z;
+        float along = (dx * sin + dz * cos) / (2.4f * reach), aside = dx * cos - dz * sin;
+        if (along * along >= 1f) { side = 0f; return at; }
+        if (side == 0f) side = aside < -0.15f * reach ? -1f : 1f;
+        if (aside * side >= reach) return at;
+        float swell = (1f - along * along) * (1f - along * along);
+        float move = (side * reach - aside) * swell;
+        return new Vector3(at.X + cos * move, at.Y, at.Z - sin * move);
+    }
+
     /// <summary>A place kept at least so far from another along the ground.</summary>
     private static Vector3 Clear(Vector3 at, Vector3 from, float reach)
     {
@@ -160,8 +221,8 @@ internal sealed class OpenTownsfolk
 
     // ------------------------------------------------------------------ where they are
 
-    /// <summary>Where a walker of a round is at a time and the way they face (radians, nought south).</summary>
-    internal static (Vector3 At, float Yaw) Where(Round r, Walker w, double time)
+    /// <summary>Where a walker of a round is at a time, the way they face (radians, nought south) and the way the round goes there, which a stop doesn't turn.</summary>
+    internal static (Vector3 At, float Yaw, float Way) Where(Round r, Walker w, double time)
     {
         double t = (time + r.Offset) % r.Turn;
         if (t < 0) t += r.Turn;
@@ -183,10 +244,11 @@ internal sealed class OpenTownsfolk
         var here = Point(r, s);
         var ahead = Point(r, s + 0.6f) - Point(r, s - 0.6f);
         float yaw = ahead.X * ahead.X + ahead.Z * ahead.Z > 1e-6f ? MathF.Atan2(ahead.X, ahead.Z) : 0f;
+        float way = yaw;
         if (w.Aside != 0f) here += new Vector3(MathF.Cos(yaw), 0, -MathF.Sin(yaw)) * w.Aside;
         // Standing, they turn to what they came to see; two together turn half to one another
         if (stood is { } at) yaw = w.Aside != 0f ? at.Yaw + MathF.Sign(w.Aside) * -1.35f : r.Walkers.Length > 1 && !r.Walkers[1].Pokemon ? at.Yaw + 1.35f * MathF.Sign(r.Walkers[1].Aside) : at.Yaw;
-        return (here, yaw);
+        return (here, yaw, way);
     }
 
     /// <summary>A place along a round, its corners rounded off.</summary>

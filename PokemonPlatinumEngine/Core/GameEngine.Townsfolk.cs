@@ -28,7 +28,7 @@ public partial class GameEngine
         townsfolk.Gather(field.Map, player, openStanding, FrameClock.Now, world.HeldHour ?? GameClock.Hour, OpenWeatherFx.CountOf(OpenWeatherHere(field)) > 0,
             // (a passer-by is made from the people's files in a moment; sculpted by the kit, each would take seconds)
             CharacterModels.ComesFromAFile(Passersby.Name(1)), () => TownPokemonOf(field.Map),
-            (x, z, y) => ground.Footing(x, z, y + 0.6, y - 0.6, walkableOnly: true) is { } on ? (float)on.Y : null, FrameClock.Fixed != null, openFigures);
+            (x, z, y) => ground.Footing(x, z, y + 0.9, y - 0.9, walkableOnly: true) is { } on ? (float)on.Y : null, FrameClock.Fixed != null, openFigures);
     }
 
     /// <summary>Whether a tool wants the streets empty (a shot of the land alone, a run compared with one from before them).</summary>

@@ -568,6 +568,12 @@ internal sealed class OpenRenderer
             ChunksDrawn++;
         }
         if (horizonLoaded) { run.Add(horizon); FrameProfiler.Count(horizon.TriangleCount); }
+        foreach (var tile in between)
+        {
+            if (!view.Sees(tile.Min, tile.Max)) continue;
+            run.Add(tile.Land);
+            FrameProfiler.Count(tile.Land.TriangleCount);
+        }
         MeshRuns.Draw(run, terrain);
         if (!DrawSkirts) return;
         // The skirts hang under the borders: drawn from either side, cast nothing
@@ -596,6 +602,12 @@ internal sealed class OpenRenderer
             FrameProfiler.Count(chunk.WaterTriangles);
             WaterTriangles += chunk.WaterTriangles;
         }
+        foreach (var tile in between)
+        {
+            if (tile.Sea is not { } sheet || !view.Sees(tile.Min, tile.Max)) continue;
+            run.Add(sheet);
+            FrameProfiler.Count(sheet.TriangleCount);
+        }
         if (horizonSeaLoaded)
         {
             run.Add(horizonSea);
@@ -605,8 +617,17 @@ internal sealed class OpenRenderer
         MeshRuns.Draw(run, water);
     }
 
+    // The land between the places, which the baker left out (OpenBetween), a tile to a square of eight chunks
+    private readonly List<(Mesh Land, Mesh? Sea, Vector3 Min, Vector3 Max)> between = new();
+
     private void UnloadHorizonSea()
     {
+        foreach (var tile in between)
+        {
+            Gpu.Unload(tile.Land);
+            if (tile.Sea is { } sheet) Gpu.Unload(sheet);
+        }
+        between.Clear();
         if (horizonSeaLoaded) Gpu.Unload(horizonSea);
         horizonSeaLoaded = false;
         HorizonSeaTriangles = 0;
@@ -633,9 +654,31 @@ internal sealed class OpenRenderer
         var ground = map.Ground;
         // The rings to the horizon (plan 32 · OW9), their hills the map's own by its name, and their far forests; where
         // a long run of the border is under water, the sea beyond it (plan 34 · PD1's second session)
-        var land = OpenHorizon.Of(bounds, (x, z) => ground.Footing(x, z, 2000, -2000)?.Y is { } y ? (float)y : null, Core.SplitMix.Fnv(map.Name),
-            waterAt: (x, z) => ground.WaterAt(x, z) is { } w ? (float)w : null,
-            snowAt: (x, z) => ground.CoverUnder(x, z, 2000, -2000) == OpenCover.Snow);
+        float? HeightAt(float x, float z) => ground.Footing(x, z, 2000, -2000, boxes: false)?.Y is { } y ? (float)y : null;
+        float? WaterAt(float x, float z) => ground.WaterAt(x, z) is { } w ? (float)w : null;
+        bool SnowAt(float x, float z) => ground.CoverUnder(x, z, 2000, -2000) == OpenCover.Snow;
+        // Whatever chunk of the region's rectangle was never baked is given land first, and the rings begin from that too
+        var filled = OpenBetween.Of(bounds, stream.Has, HeightAt, WaterAt, Core.SplitMix.Fnv(map.Name), SnowAt);
+        bool Between(float x, float z) => filled != null && filled.Holds((int)MathF.Floor(x / 32f), (int)MathF.Floor(z / 32f));
+        var land = OpenHorizon.Of(bounds, (x, z) => Between(x, z) ? filled!.HeightAt(x, z) : HeightAt(x, z), Core.SplitMix.Fnv(map.Name),
+            waterAt: (x, z) => Between(x, z) ? filled!.WaterAt(x, z) : WaterAt(x, z), snowAt: SnowAt, counts: (x, z) => !Between(x, z));
+        if (filled != null)
+        {
+            foreach (var tile in filled.Tiles)
+            {
+                var mesh = tile.Land.Pack();
+                Gpu.Upload(ref mesh, "openchunk");
+                Mesh? sheet = null;
+                if (tile.Sea.Count > 0)
+                {
+                    var packed = tile.Sea.Pack();
+                    Gpu.Upload(ref packed, "openchunk");
+                    sheet = packed;
+                }
+                between.Add((mesh, sheet, tile.Min, tile.Max));
+            }
+            land.Trees.AddRange(filled.Trees);
+        }
         horizon = land.Mesh.Pack();
         Gpu.Upload(ref horizon, "openchunk");
         HorizonTriangles = land.Mesh.Triangles;

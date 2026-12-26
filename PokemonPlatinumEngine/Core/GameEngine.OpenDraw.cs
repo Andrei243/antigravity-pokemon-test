@@ -157,6 +157,9 @@ public partial class GameEngine
         return OpenWeather.At(open.Map, open.Player.Pos, GameClock.Today);
     }
 
+    /// <summary>The open scene of the last frame drawn (a tool's, which measures how steadily it moves).</summary>
+    internal OpenScene? OpenSceneShown { get; private set; }
+
     /// <summary>The open frame's scene: the camera placed by its arm, the cave's share, the hour, the weather and the player's pose.</summary>
     private OpenScene OpenSceneNow(OpenField open)
     {
@@ -210,7 +213,7 @@ public partial class GameEngine
         // A script's zoom (`camera zoom`) is the grid's rig's, which runs beside the orbit camera: its lens, not its arm;
         // riding widens it by the mount's share (nothing of it on foot)
         // (a script's `lighting` holds the open map's light as the grid's, plan 46 · CP24: the capital's false dawn and its midnight)
-        return new OpenScene(open.Map, V(feet), yaw, pose, look,
+        return OpenSceneShown = new OpenScene(open.Map, V(feet), yaw, pose, look,
             V(eye), V(target), world.HeldHour ?? GameClock.Hour, OpenWeatherHere(open), (float)openUnderRock.Share, FrameClock.Now,
             body.Stance == OpenStance.Swimming, (float)openCamera.RideLens(OrbitCamera.LensFor(world.Camera.Lens)), figures, OpenWalkersOf(open, figures),
             mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike, OpenEffectsNow(), OpenBiteAge);

@@ -63,10 +63,14 @@ internal static class GrownAnimation
         public Vector3 AnkleL, AnkleR;
         public float PitchL, PitchR;
 
+        /// <summary>How far the feet are a gait's, whose root has been worked out for them (<see cref="RootOf"/>): the body doesn't sink to reach them.</summary>
+        public float Loose;
+
         public static Feet Lerp(Feet a, Feet b, float t) => new()
         {
             AnkleL = Vector3.Lerp(a.AnkleL, b.AnkleL, t), AnkleR = Vector3.Lerp(a.AnkleR, b.AnkleR, t),
-            PitchL = a.PitchL + (b.PitchL - a.PitchL) * t, PitchR = a.PitchR + (b.PitchR - a.PitchR) * t
+            PitchL = a.PitchL + (b.PitchL - a.PitchL) * t, PitchR = a.PitchR + (b.PitchR - a.PitchR) * t,
+            Loose = a.Loose + (b.Loose - a.Loose) * t
         };
     }
 
@@ -277,25 +281,7 @@ internal static class GrownAnimation
         float other = cycle + 0.5f;
         var (ankleR, pitchR, forwardR) = Foot(sk, HumanBones.FootR, HumanBones.ToeR, other - MathF.Floor(other), share, half, stride, run, L);
 
-        // The root: running it rises between steps; it drops wherever a leg wouldn't otherwise reach its foot
-        // (a leg a hundredth and a half short of straight is a knee bent 20°: walking it is half a hundredth, about 11°)
-        float reach = (0.995f + (0.95f - 0.995f) * run) * (legs.Thigh + legs.Shin);
-        float flight = (share + 0.5f) / 2f;
-        float bob = run * L * (0.03f * MathF.Cos(2f * Tau * (cycle - flight)) - 0.045f);
-        // A foot in the air holds the body down only as it comes to land (so the root meets the stance's without a jump);
-        // as it lifts behind it is let go, and the leg reaches as far as it can
-        float Holds(float phase, Vector3 hip, Vector3 ankle)
-        {
-            float needed = Needed(hip, ankle, reach);
-            if (phase < share) return needed;
-            float landing = Smooth(0.7f, 1f, (phase - share) / (1f - share));
-            return needed + (1f - landing) * 0.25f * L;
-        }
-        float otherPhase = other - MathF.Floor(other);
-        // (the lowest of the three, its corners rounded: the body fell and rose with a knock where one leg took over from the other)
-        float round = 0.012f * L;
-        float Lower(float a, float b) { float h = Math.Clamp(0.5f + (b - a) / (2f * round), 0f, 1f); return b + (a - b) * h - round * h * (1f - h); }
-        float root = Lower(bob, Lower(Holds(cycle, sk[HumanBones.ThighL].Joint, ankleL), Holds(otherPhase, sk[HumanBones.ThighR].Joint, ankleR)));
+        float root = RootOf(sk, legs, share, half, stride, run, cycle);
 
         // What the body does over its feet goes by one smooth swing, the left foot's furthest ahead at its landing, each
         // part a beat behind the one that carries it. Going by the feet themselves, which turn about at once as they
@@ -332,15 +318,50 @@ internal static class GrownAnimation
         // forward and flares, so the thigh coming up under it stays under it (the skirt's share of each thigh, sculpted, does
         // the rest)
         float footUp = MathF.Max(ankleL.Y, ankleR.Y) - sk[HumanBones.FootL].Joint.Y;
-        float kneeUp = run * Math.Clamp(footUp / (0.3f * L), 0f, 1f);
-        pose.Turn(HumanBones.Skirt, 0.03f + 0.05f * run - 0.45f * kneeUp, 0f, 0.04f * MathF.Sin(Tau * cycle - 0.7f));
+        float kneeUp = (0.6f + 0.4f * run) * Math.Clamp(footUp / (0.3f * L), 0f, 1f);
+        pose.Turn(HumanBones.Skirt, 0.03f + 0.05f * run - 0.5f * kneeUp, 0f, 0.04f * MathF.Sin(Tau * cycle - 0.7f));
         // A skirt flares fore and aft with the stride, a run's the more, so a leg forward stays under it
-        pose.Scale[HumanBones.Skirt] = new Vector3(1f + 0.03f * (1f - run) + (0.12f + 0.04f * run) * spread + 0.08f * kneeUp, 1f, 1f + (0.42f + 0.2f * run) * spread + 0.4f * kneeUp);
+        pose.Scale[HumanBones.Skirt] = new Vector3(1f + 0.03f * (1f - run) + (0.12f + 0.04f * run) * spread + 0.12f * kneeUp, 1f, 1f + (0.42f + 0.2f * run) * spread + 0.62f * kneeUp);
         pose.Turn(HumanBones.Hair, 0.04f + 0.12f * run + (0.05f + 0.04f * run) * bounce);
         pose.Turn(HumanBones.Bag, (0.05f + 0.06f * run) * bounce + 0.03f * run);
         pose.Offset[HumanBones.Bag] += new Vector3(0, (0.003f + 0.006f * run) * legs.Size * bounce, 0);
 
-        return new Feet { AnkleL = ankleL, AnkleR = ankleR, PitchL = pitchL, PitchR = pitchR };
+        return new Feet { AnkleL = ankleL, AnkleR = ankleR, PitchL = pitchL, PitchR = pitchR, Loose = 1f };
+    }
+
+    /// <summary>
+    /// How high the root goes through the gait: what the legs that are down ask of it (each must reach its foot) and a
+    /// run's own rise between steps, sampled round half a cycle (the other half is the same with the feet changed over),
+    /// and of that only its mean and its two slowest waves. Asked of the legs themselves at each moment, the body fell
+    /// four to six centimetres in one frame at every step as the foot in front came down, which is what trembled
+    /// (2026-12-26). It lies as low as the legs on the ground need, so no foot that is down leaves it.
+    /// </summary>
+    private static float RootOf(Skeleton sk, Legs legs, float share, float half, float stride, float run, float cycle)
+    {
+        const int samples = 16;
+        float L = legs.Length;
+        // (a walker's leg may come all but straight; a run's knee stays bent)
+        float reach = (0.9985f + (0.99f - 0.9985f) * run) * (legs.Thigh + legs.Shin);
+        float flight = (share + 0.5f) / 2f;
+        Span<float> held = stackalloc float[samples];
+        float mean = 0f, c1 = 0f, s1 = 0f, c2 = 0f, s2 = 0f;
+        for (int i = 0; i < samples; i++)
+        {
+            float at = 0.5f * i / samples;
+            float needed = 0f;
+            if (at < share) needed = Needed(sk[HumanBones.ThighL].Joint, Foot(sk, HumanBones.FootL, HumanBones.ToeL, at, share, half, stride, run, L).Ankle, reach);
+            if (at + 0.5f < share) needed = MathF.Min(needed, Needed(sk[HumanBones.ThighR].Joint, Foot(sk, HumanBones.FootR, HumanBones.ToeR, at + 0.5f, share, half, stride, run, L).Ankle, reach));
+            held[i] = needed;
+            float bob = run * L * (0.03f * MathF.Cos(2f * Tau * (at - flight)) - 0.02f), y = MathF.Min(needed, bob), a = Tau * i / samples;
+            mean += y / samples;
+            c1 += 2f * y * MathF.Cos(a) / samples; s1 += 2f * y * MathF.Sin(a) / samples;
+            c2 += 2f * y * MathF.Cos(2f * a) / samples; s2 += 2f * y * MathF.Sin(2f * a) / samples;
+        }
+        // (a run's second wave at half its height: whole, it is a second nod in every step)
+        float Wave(float a) => mean + c1 * MathF.Cos(a) + s1 * MathF.Sin(a) + (1f - 0.5f * run) * (c2 * MathF.Cos(2f * a) + s2 * MathF.Sin(2f * a));
+        float over = 0f;
+        for (int i = 0; i < samples; i++) over = MathF.Max(over, Wave(Tau * i / samples) - held[i]);
+        return Wave(2f * Tau * cycle) - over;
     }
 
     // ------------------------------------------------------------------ skating
@@ -465,6 +486,9 @@ internal static class GrownAnimation
         var hips = Local(sk, pose, HumanBones.Hips) * Local(sk, pose, HumanBones.Root);
         // Where a lean, a sway or a turned pelvis has lifted a hip past where its leg reaches, the body sinks until it reaches
         float sink = MathF.Max(Sink(sk, hips, HumanBones.ThighL, HumanBones.FootL, feet.AnkleL), Sink(sk, hips, HumanBones.ThighR, HumanBones.FootR, feet.AnkleR));
+        // (a walker's root has been brought to where the legs that are down reach, and a leg in the air is let trail: sunk
+        // to it as well, the body fell at every step)
+        sink *= 1f - feet.Loose;
         if (sink > 0f)
         {
             pose.Offset[HumanBones.Root] -= new Vector3(0, sink, 0);

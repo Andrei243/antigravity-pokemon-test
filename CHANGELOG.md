@@ -4,6 +4,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- In the open regions people no longer jolt at every step: walking and running are smooth, and runners stand taller.
+- Paldea's and Carpathia's far mountains stand on the land: hills, woods and sea fill what was an empty white gap below them.
 - Buildings in Galar, Paldea, Carpathia and the expansions are built in detail: bricks, stones and planks you can count, windows set into the walls with sills and shutters, flower boxes, balconies, awnings, panelled doors, gutters and chimney pots.
 - Towns in the open regions are full of life: people stroll the streets alone, in pairs or with a Pokémon, stand talking in groups, and birds take off as you come near.
 - No two faces are alike: people have round, long, square or pointed faces, with cheeks that flush and stubble on some chins.

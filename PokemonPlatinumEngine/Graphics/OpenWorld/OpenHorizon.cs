@@ -79,7 +79,7 @@ internal static class OpenHorizon
     /// ring of mountains), the land beyond is snow country: snow wherever it would be grass, and its forests all pines.
     /// </summary>
     public static Land Of((int X0, int Z0, int X1, int Z1) bounds, Func<float, float, float?> heightAt, uint seed, bool trees = true,
-        Func<float, float, float?>? waterAt = null, Func<float, float, bool>? snowAt = null)
+        Func<float, float, float?>? waterAt = null, Func<float, float, bool>? snowAt = null, Func<float, float, bool>? counts = null)
     {
         float side = OpenMap.ChunkSide / (float)OpenPos.PerMetre;
         var rect = (X0: bounds.X0 * side, Z0: bounds.Z0 * side, X1: (bounds.X1 + 1) * side, Z1: (bounds.Z1 + 1) * side);
@@ -95,7 +95,8 @@ internal static class OpenHorizon
             float? h = heightAt(edge.X, edge.Y), hi = heightAt(inner.X, inner.Y);
             float best = h is { } a && hi is { } b ? MathF.Min(a, b) : h ?? hi ?? float.NaN;
             own[p.U] = best;
-            if (!float.IsNaN(best)) all.Add(best);
+            // (the median is the baked border's own: the land between's hills are no part of it)
+            if (!float.IsNaN(best) && (counts == null || counts(inner.X, inner.Y))) all.Add(best);
         }
         all.Sort();
         float median = all.Count > 0 ? all[all.Count / 2] : 0f;
@@ -462,7 +463,7 @@ internal static class OpenHorizon
     /// seed's own numbers, shaped so that there are valleys between the hills, 0 to 1. Single precision and the four
     /// operations alone, the same on any machine.
     /// </summary>
-    private sealed class Hills
+    internal sealed class Hills
     {
         private readonly uint seed;
         public Hills(uint seed) => this.seed = seed;

@@ -55,6 +55,53 @@ public class SteadyWalkTests
         Assert.True(blendStep < 0.02f, $"the run's blend jumps by {blendStep:0.000}");
     }
 
+    /// <summary>
+    /// No part of the body jumps from one frame to the next (2026-12-26, the second time the user saw it tremble: the root
+    /// fell four to six centimetres in one frame as each foot came down). Every joint of a walk and a run is held to the
+    /// curve through its neighbours in time, and a foot that is down stays on the ground.
+    /// </summary>
+    [Theory]
+    [InlineData("PLAYER~Teen", 0.6f)]
+    [InlineData("PLAYER~Teen", 1f)]
+    [InlineData("PLAYER~Teen", 1.5f)]
+    [InlineData("PLAYER~Teen", 2.4f)]
+    [InlineData("PLAYER~GrownBroad", 1f)]
+    [InlineData("PLAYER~GrownBroad", 2.2f)]
+    [InlineData("DAWN~Child", 1f)]
+    [InlineData("DAWN~Child", 2.2f)]
+    public void NoPartOfAWalkingOrRunningBodyJumps(string look, float pace)
+    {
+        var rig = CharacterModels.Build(look);
+        var motion = GrownMotion.For(rig);
+        float speed = pace * motion.WalkPace, size = motion.Leg, worst = 0f, off = 0f;
+        var pose = new SkeletonPose(rig.Skeleton.Count);
+        var skin = new Matrix4x4[rig.Skeleton.Count];
+        int[] bones = { HumanBones.Root, HumanBones.Hips, HumanBones.Chest, HumanBones.Head, HumanBones.HandL, HumanBones.HandR };
+        var seen = new List<Vector3[]>();
+        for (int frame = 0; frame < 60 * 4; frame++)
+        {
+            motion.Step(1f / 60f, new Vector2(0f, speed));
+            if (frame < 90) continue;
+            var p = new CharacterPose { Time = frame / 60f };
+            motion.Fill(ref p);
+            CharacterAnimation.Apply(rig, p, pose);
+            rig.Skeleton.Evaluate(pose, skin);
+            seen.Add(bones.Select(b => Vector3.Transform(rig.Skeleton[b].Joint, skin[b])).ToArray());
+            // The ball of whichever foot is down by the gait, on the ground
+            float share = GrownAnimation.WalkStance + (GrownAnimation.RunStance - GrownAnimation.WalkStance) * motion.RunBlend;
+            foreach (var (toe, phase) in new[] { (HumanBones.ToeL, motion.Cycle), (HumanBones.ToeR, (motion.Cycle + 0.5f) % 1f) })
+                if (phase > 0.02f && phase < share - 0.02f)
+                    off = Math.Max(off, Vector3.Transform(rig.Skeleton[toe].Joint, skin[rig.Skeleton[toe].Parent]).Y - rig.Skeleton[toe].Joint.Y);
+        }
+        for (int k = 2; k + 2 < seen.Count; k++)
+            for (int b = 0; b < bones.Length; b++)
+                // (the fourth difference: nought for anything that goes by a smooth curve, and six times a jump of one frame)
+                worst = Math.Max(worst, (seen[k - 2][b] - 4f * seen[k - 1][b] + 6f * seen[k][b] - 4f * seen[k + 1][b] + seen[k + 2][b]).Length() / 6f);
+        output.WriteLine($"{look} at {pace:0.0} of walking pace: the worst jump {worst / size:0.0000} of a leg, a foot that is down {off / size:0.0000} off the ground");
+        Assert.True(worst / size < 0.006f, $"a joint jumps by {worst / size:0.0000} of a leg in a frame");
+        Assert.True(off / size < 0.02f, $"a foot that is down hangs {off / size:0.0000} of a leg over the ground");
+    }
+
     [Fact]
     public void SomeonePutDownElsewhereIsThereAtOnce()
     {
