@@ -1,18 +1,75 @@
-# Mt. Pyre's halls of graves: a slow, hushed hymn in E minor, a choir holding each chord while a bell lets fall a few
-# notes, over a deep bass, the same by day and night. Original composition for this game (plan 21 · H7).
+# Mt. Pyre's halls of graves: no beat at all, only its memory: a sub bass that breathes where a kick would be. A choir holds each
+# chord, a bell lets its notes fall one by one in E minor, and a cello says the rest. The same by day and night.
+# Original composition for this game (Hoenn remade in tropical house and drum and bass, 2026-12-27).
 title Mt. Pyre
 tempo 66
 meter 4/4
-reverb 0.52
 night none
+reverb 0.52
+room hall 4
+sound modern
 
-track air choir vol=0.7 pan=-0.1 rev=0.5
-  L o4 (e g b)1 | (c e g)1 | (a >c e)1 | (b >d+ f+)1 |
-  (e g b)1 | (c e a)1 | (f+ a >c)1 | (b >d+ f+)1 |
+track lead bell vol=0.919 pan=0.22 rev=0.6
+  q8 v96 o5 b3^8 r24 v98 o5 g3^8 r24 | v94 o5 e2^6^48 r4 r16 |
+  L v90 o4 b3^96 r32 o5 e12^32 r96 v88 o5 g3^8 r24 | v91 o5 f+6^16 r48 v89 o5 e6^16 r48 v90 o4 b3^8 r24 | v92 o5 d3^96 r32 v86 o4 b12^32 r96 v91 o4 g3^8 r24 | v89 o4 a2^6^48 r4 r16 |
+  v90 o5 c3^96 r32 o5 e12^32 r96 v97 o5 b3^8 r24 | v91 o5 g6^16 r48 v89 o5 f+6^16 r48 v90 o5 e3^8 r24 | v92 o5 c3^8 r24 v88 o4 b6^16 r48 v91 o4 g6^16 r48 | v89 o4 a2^6^48 r4 r16 |
+  r1 | r2 r4 v82 o5 f+12^32 r96 o5 a12^32 r96 | v80 o5 b6^16 r2 r4 r48 | r1 |
+  r2 r4 v83 o5 e12^32 r96 v79 o5 a12^32 r96 | v82 o5 b6^16 r2 r4 r48 | r2 r4 v84 o4 b12^32 r96 v78 o5 e12^32 r96 | v83 o5 f+3^8 r2 r24 |
+  v82 o4 b3^8 r24 v84 o4 g3^8 r24 | v80 o4 e2^6^48 r4 r16 |
 
-track toll bell vol=0.66 pan=0.25 rev=0.56
-  L o5 b4 r4 g4 r4 | o5 e2 r2 | o5 a4 r4 o6 c4 r4 | o5 b2. r4 |
-  o5 b4 r4 o6 e4 r4 | o6 c2 o5 a2 | o5 a4 r4 f+4 r4 | o5 d+2. r4 |
+track cello cello vol=0.797 pan=-0.12 rev=0.46
+  q8 r1 | r1 |
+  L r1 | r1 | v82 o4 g2^6^16^192 r64 v84 o4 b6^16^64 r192 | v80 o4 a3^8^32 r96 v83 o4 f+3^8^32 r96 |
+  v81 o4 e2^3^8^48 r48 | r1 | v82 o4 c3^8^32 r96 v84 o4 e3^8^32 r96 | v80 o4 e3^8^32 r96 v83 o4 f+3^8^32 r96 |
+  v94 o4 g3^8^32 r96 v96 o4 e3^8^32 r96 | v92 o4 f+2^6^16^192 r64 v95 o4 a6^16^64 r192 | v93 o4 b3^8^32 r96 v94 o4 g3^8^32 r96 | v96 o5 d3^8^32 r96 v92 o4 b3^8^32 r96 |
+  v104 o5 c3^8^32 r96 v93 o4 b6^16^64 r192 v94 o4 a6^16^64 r192 | v96 o4 g2^6^16^192 r64 v92 o4 e6^16^64 r192 | v95 o4 f+3^8^32 r96 v93 o4 e3^8^32 r96 | v94 o4 d2^6^16^192 r4 r64 |
+  r1 | r1 |
 
-track drone contrabass vol=0.95 rev=0.32
-  L o2 e1 | c1 | a1 | b1 | e1 | c1 | f+1 | b1 |
+track choir choir vol=0.469 pan=0 rev=0.6 width=1
+  q8 v88 o3 (e g b)2^3^8^32 r96 | o3 (e g b > e)2^3^8^32 r96 |
+  L v78 o3 (e g b)2^3^8^32 r96 | o3 (e g b > e)2^3^8^32 r96 | o3 (g a b > d)2^3^8^32 r96 | o3 (f+ a > d f+)2^3^8^32 r96 |
+  o3 (e a > c)2^3^8^32 r96 | o3 (e g b)2^3^8^32 r96 | o3 (e g > e)2^3^8^32 r96 | o3 (e f+ b > e)2^3^8^32 r96 |
+  o3 (e g b > e)2^3^8^32 r96 | o3 (f+ a > d f+)2^3^8^32 r96 | o3 (e g b)2^3^8^32 r96 | o3 (g a b > d)2^3^8^32 r96 |
+  o3 (e a > c)2^3^8^32 r96 | o3 (e g b > e)2^3^8^32 r96 | o3 (e f+ b > e)2^3^8^32 r96 | o3 (f+ b > d f+)2^3^8^32 r96 |
+  o3 (e g b)2^3^8^32 r96 | o3 (e g b > e)2^3^8^32 r96 |
+
+track pad warmpad vol=0.338 pan=0 rev=0.54 width=1
+  q8 v80 o3 (b > e g)2^3^8^32 r96 | o3 (b > e g)2^3^8^32 r96 |
+  L v70 o3 (b > e g)2^3^8^32 r96 | o3 (b > e g)2^3^8^32 r96 | o3 (b > d g)2^3^8^32 r96 | o4 (d f+ a)2^3^8^32 r96 |
+  o4 (c e a)2^3^8^32 r96 | o3 (b > e g)2^3^8^32 r96 | o4 (e g)2^3^8^32 r96 | o3 (b > e f+)2^3^8^32 r96 |
+  o3 (b > e g)2^3^8^32 r96 | o4 (d f+ a)2^3^8^32 r96 | o3 (b > e g)2^3^8^32 r96 | o3 (b > d g)2^3^8^32 r96 |
+  o4 (c e a)2^3^8^32 r96 | o3 (b > e g)2^3^8^32 r96 | o3 (b > e f+)2^3^8^32 r96 | o3 (b > d f+)2^3^8^32 r96 |
+  o3 (b > e g)2^3^8^32 r96 | o3 (b > e g)2^3^8^32 r96 |
+
+track harp harp vol=0.375 pan=0.34 rev=0.56
+  q8 r1 | r1 |
+  L v68 o4 g4^16 r16 v57 o5 e4^16 o4 b4^16 | r8 o5 e4^16 r16 v68 o5 b4^16 r6 r48 | o4 b4^16 r16 v57 o5 g4^16 o5 d4^16 | r8 o5 f+4^16 r16 v68 o6 d4^16 r6 r48 |
+  r3 r24 v57 o5 e4^16 o5 c4^16 | r8 o4 b4^16 r16 v68 o5 f+4^16 r6 r48 | r3 r24 v57 o5 g4^16 o5 e4^16 | r8 o5 e4^16 r16 v68 o5 b4^16 r6 r48 |
+  o4 b4^16 r16 v57 o5 g4^16 o5 e4^16 | r8 o5 f+4^16 r16 v68 o6 d4^16 r6 r48 | o4 g4^16 r16 v57 o5 e4^16 o4 b4^16 | r8 o5 d4^16 r16 v68 o5 a4^16 r6 r48 |
+  r3 r24 v57 o5 e4^16 r4 r16 | r8 o5 e4^16 r16 v68 o5 b4^16 r6 r48 | o4 b4^16 r16 v57 o5 f+4^16 o5 e4^16 | r8 o5 f+4^16 r16 v68 o6 d4^16 r6 r48 |
+  o4 g4^16 r16 v57 o5 e4^16 o4 b4^16 | r8 o5 e4^16 r16 v68 o5 b4^16 r6 r48 |
+
+track drone bass vol=0.797 pan=0 rev=0.1
+  q8 v106 o2 e3^12^48 r16 v102 o2 e3^12^48 r16 | v106 o3 c3^12^48 r16 v102 o3 g3^12^48 r16 |
+  L v96 o2 e3^12^48 r16 v92 o2 e3^12^48 r16 | v96 o3 c3^12^48 r16 v92 o3 g3^12^48 r16 | v96 o2 g3^12^48 r16 v92 o2 g3^12^48 r16 | v96 o3 d3^12^48 r16 v92 o3 a3^12^48 r16 |
+  v96 o2 a3^12^48 r16 v92 o2 a3^12^48 r16 | v96 o2 e3^12^48 r16 v92 o2 b3^12^48 r16 | v96 o3 c3^12^48 r16 v92 o3 c3^12^48 r16 | v96 o2 b3^12^48 r16 v92 o3 f+3^12^48 r16 |
+  v96 o3 c3^12^48 r16 v92 o3 c3^12^48 r16 | v96 o3 d3^12^48 r16 v92 o3 a3^12^48 r16 | v96 o2 e3^12^48 r16 v92 o2 e3^12^48 r16 | v96 o2 g3^12^48 r16 v92 o3 d3^12^48 r16 |
+  v96 o2 a3^12^48 r16 v92 o2 a3^12^48 r16 | v96 o3 c3^12^48 r16 v92 o3 g3^12^48 r16 | v96 o2 b3^12^48 r16 v92 o2 b3^12^48 r16 | v96 o2 b3^12^48 r16 v92 o3 f+3^12^48 r16 |
+  v96 o2 e3^12^48 r16 v92 o2 e3^12^48 r16 | v96 o3 c3^12^48 r16 v92 o3 g3^12^48 r16 |
+
+track hat kit vol=0.319 pan=0.22 rev=0.06
+  q8 r1 | r1 |
+  L v29 k32 r3 r8 r96 v24 k32 r3 r8 r96 | v26 k32 r3 r8 r96 v28 k32 r3 r8 r96 | v27 k32 r3 r8 r96 v28 k32 r3 r8 r96 | v27 k32 r3 r8 r96 v25 k32 r3 r8 r96 |
+  v23 k32 r3 r8 r96 v26 k32 r3 r8 r96 | v24 k32 r3 r8 r96 k32 r3 r8 r96 | v27 k32 r3 r8 r96 v23 k32 r3 r8 r96 | v29 k32 r3 r8 r96 v28 k32 r3 r8 r96 |
+  v27 k32 r3 r8 r96 v24 k32 r3 r8 r96 | v27 k32 r3 r8 r96 v24 k32 r3 r8 r96 | k32 r3 r8 r96 v27 k32 r3 r8 r96 | v26 k32 r3 r8 r96 v24 k32 r3 r8 r96 |
+  v28 k32 r3 r8 r96 v27 k32 r3 r8 r96 | v25 k32 r3 r8 r96 v24 k32 r3 r8 r96 | v28 k32 r3 r8 r96 v25 k32 r3 r8 r96 | v24 k32 r3 r8 r96 v25 k32 r3 r8 r96 |
+  v27 k32 r3 r8 r96 k32 r3 r8 r96 | v26 k32 r3 r8 r96 k32 r3 r8 r96 |
+
+track prc kit vol=0.263 pan=-0.3 rev=0.16
+  q8 r1 | r1 |
+  L v46 d32 r2 r3 r8 r96 | d32 r2 r3 r8 r96 | v44 d32 r2 r3 r8 r96 | v49 d32 r2 r3 r8 r96 |
+  d32 r2 r3 r8 r96 | v46 d32 r2 r3 r8 r96 | v50 d32 r2 r3 r8 r96 | v45 d32 r2 r3 r8 r96 |
+  d32 r2 r3 r8 r96 | v48 d32 r2 r3 r8 r96 | v45 d32 r2 r3 r8 r96 | v48 d32 r2 r3 r8 r96 |
+  v47 d32 r2 r3 r8 r96 | v48 d32 r2 r3 r8 r96 | v50 d32 r2 r3 r8 r96 | v45 d32 r2 r3 r8 r96 |
+  v48 d32 r2 r3 r8 r96 | d32 r2 r3 r8 r96 |
+

@@ -1,23 +1,59 @@
-# Rayquaza comes down over Sootopolis (Emerald's MUS_RAYQUAZA_APPEARS role): a sky opening. Over a held low E-flat and a
-# shimmer of high strings, the horns call a rising fourth twice, the brass answers with a climbing line, and the whole
-# swells to a bright chord in E-flat major as the storm breaks. Plays once, under the scene that calls it; the scene then
-# brings back the music of the place. Original composition for this game (plan 21 · H8, part c).
+# Rayquaza comes down over Sootopolis: the sky opening. Strings shimmer on a held E-flat, horns call up a fifth and then an octave,
+# the brass runs up to meet them, a break rolls in underneath and everything arrives on one bright chord as the storm breaks.
+# Plays once, under the scene that calls it; the scene then brings back the music of the place.
+# Original composition for this game (Hoenn remade in tropical house and drum and bass, 2026-12-27).
 title Rayquaza Appears
-tempo 84
+tempo 100
 meter 4/4
-reverb 0.52
+reverb 0.46
+room hall 3.2
+sound modern
 
-track horn horn vol=0.58 pan=-0.2 rev=0.5
-  o4 b-2 >e-2 | o5 e-1 | o4 b-2 >f2 | o5 f1 | o5 g2 a-4 b-4 | o6 e-1 |
+track horn horn vol=0.731 pan=-0.2 rev=0.44
+  q8 v96 o4 d+6^16^64 r192 v107 o4 a+2^6^16^192 r64 | v94 o4 d+6^16^64 r192 v106 o5 d+2^6^16^192 r64 | v95 o4 g+6^16^64 r192 v96 o5 c+2^6^16^192 r64 | v98 o5 c6^16^64 r192 v103 o5 d+2^6^16^192 r64 |
+  v97 o4 b3^8^32 r96 v95 o5 c+3^8^32 r96 | v105 o4 a+2^3^8^48 r48 | v98 o4 a+2^12^32 r3 r24 r96 |
 
-track brass brass vol=0.58 pan=0.15 rev=0.44
-  r1 | o4 e-4 f4 g4 a-4 | o4 b-1 | o4 a-4 b-4 >c4 d4 | o5 e-2 d2 | o5 e-1 |
+track brass brass vol=0.621 pan=0.14 rev=0.38 width=1
+  q8 r1 | r2 v96 o4 d+12^32 r96 o4 f12^32 r96 v94 o4 g12^32 r96 v95 o4 a+12^32 r96 | o4 g+3^8 r6 v94 o4 f12^32 r96 v98 o4 g+12^32 r96 v92 o4 a+12^32 r96 | v106 o5 c3^8 r24 v95 o4 g+12^32 r96 v94 o4 a+12^32 r96 v98 o5 c12^32 r96 v92 o5 d+12^32 r96 |
+  v97 o5 d+3^8 r24 v95 o5 f3^8 r24 | v105 o5 g2^3^12^192 r16 r64 | v98 o5 g2^16^96 r3 r12 r96 |
 
-track strings strings vol=0.36 pan=0.3 rev=0.62
-  o5 (e- g)1 | o5 (e- g)1 | o5 (d f)1 | o5 (d f)1 | o5 (e- g)2 (f b-)2 | o5 (g b- >e-)1 |
+track trumpet trumpet vol=0.566 pan=0 rev=0.38
+  q8 r1 | r1 | r1 | r2 v98 o5 d+12^32^192 r192 o5 f12^32^192 r192 v96 o5 g12^32^192 r192 v97 o5 g+12^32^192 r192 |
+  o5 f+6^16^96 r96 v98 o5 d+6^16^96 r96 v100 o5 g+6^16^96 r96 v96 o5 f6^16^96 r96 | v108 o5 a+2^3^8 r24 | v97 o5 a+2^12^64 r3 r16 r192 |
 
-track choir choir vol=0.34 pan=-0.3 rev=0.6
-  o3 (e- b-)1 | o3 (e- b-)1 | o3 (b- >f)1 | o3 (b- >f)1 | o3 (a- >e-)2 (b- >d)2 | o3 (e- b- >g)1 |
+track shimmer harp vol=0.548 pan=0.3 rev=0.5
+  q8 v74 o4 g8 v63 o5 d+8 v69 o4 a+8 v63 o5 f8 v74 o5 d+8 v63 o5 g8 v69 o5 f8 v63 o5 f8 | v74 o4 g8 v63 o4 a+8 v69 o5 d+8 v63 o5 f8 v74 o5 g8 v63 o5 f8 v69 o5 d+8 v63 o4 a+8 | v74 o4 g+8 v63 o5 f8 v69 o5 c+8 v63 o5 g+8 v74 o5 f8 v63 o6 c+8 v69 o5 g+8 v63 o5 g+8 | v74 o4 g+8 v63 o4 a+8 v69 o5 c8 v63 o5 d+8 v74 o5 g+8 v63 o5 d+8 v69 o5 c8 v63 o4 a+8 |
+  v74 o4 b8 v63 o5 f+8 v69 o5 d+8 v63 o5 b8 v74 o5 f8 v63 o6 c+8 v69 o5 g+8 v63 o5 g+8 | v74 o4 g8 v63 o4 a+8 v69 o5 d+8 v63 o5 f8 v74 o5 g8 v63 o5 f8 v69 o5 d+8 v63 o4 a+8 | r1 |
 
-track rumble timpani vol=0.7 rev=0.3
-  o2 e-1 | o2 e-8 e-8 e-8 e-8 e-4 e-4 | o2 b-1 | o2 b-8 b-8 b-8 b-8 b-4 b-4 | o2 a-4 a-4 b-4 b-4 | o2 e-16 e-16 e-16 e-16 e-16 e-16 e-16 e-16 e-2 |
+track shimmer2 harp vol=0.548 pan=0.3 rev=0.5
+  q8 r16 v63 o4 a+8 o5 f8 o5 d+8 o5 g8 o5 f8 o5 a+8 o5 g8 o4 a+16 | r16 o5 d+8 o5 f8 o5 g8 o5 a+8 o5 d+8 o4 a+8 o4 g8 o5 f16 | r16 o5 c+8 o5 g+8 o5 f8 o6 c+8 o5 g+8 o6 f8 o6 c+8 o5 c+16 | r16 o5 c8 o5 d+8 o5 g+8 o5 a+8 o5 c8 o4 a+8 o4 g+8 o5 d+16 |
+  r16 o5 d+8 o5 b8 o5 f+8 o6 d+16 r16 o5 g+8 o6 f8 o6 c+8 o5 c+16 | r16 o5 d+8 o5 f8 o5 g8 o5 a+8 o5 d+8 o4 a+8 o4 g8 o5 f16 | r1 |
+
+track strings orchestra vol=0.548 pan=0 rev=0.5 width=1
+  q8 v82 o4 (d+ f g a+)2^3^8^32 r96 | o4 (d+ f g a+)2^3^8^32 r96 | o4 (f g+ > c+ f)2^3^8^32 r96 | o4 (d+ g+ a+)2^3^8^32 r96 |
+  o4 (d+ f+ b > d+)3^8^32 r96 o4 (f g+ > c+ f)3^8^32 r96 | o4 (d+ f g a+)2^3^8^32 r96 | o4 (d+ f g a+)2^3^8^32 r96 |
+
+track choir choir vol=0.457 pan=0 rev=0.56 width=1
+  q8 v84 o3 (g a+ > d+ f)2^3^8^32 r96 | o3 (g a+ > d+ f)2^3^8^32 r96 | o3 (g+ > c+ f g+)2^3^8^32 r96 | o3 (g+ a+ > d+)2^3^8^32 r96 |
+  o3 (b > d+ f+ b)3^8^32 r96 o3 (g+ > c+ f g+)3^8^32 r96 | o3 (g a+ > d+ f)2^3^8^32 r96 | o3 (g a+ > d+ f)2^3^8^32 r96 |
+
+track sub bass vol=0.840 pan=0 rev=0.03
+  q8 v96 o3 d+2^3^12^96 r16 r96 | o3 d+2^3^12^96 r16 r96 | o3 c+2^3^12^96 r16 r96 | o2 g+2^3^12^96 r16 r96 |
+  o2 b3^12^32^192 r24 r192 v92 o3 c+3^12^32^192 r24 r192 | v96 o3 d+2^3^12^96 r16 r96 | o3 d+2^12^96 r3 r16 r96 |
+
+track timpani timpani vol=0.548 pan=0 rev=0.3
+  q8 v96 o3 d+6^16^96 r2 r4 r96 | r2 v92 o3 d+12^32^192 r192 v87 o3 d+12^32^192 r192 v92 o3 d+24^64 r192 v87 o3 d+24^64 r192 o3 d+24^64 r192 o3 d+24^64 r192 | v96 o3 c+6^16^96 r2 r4 r96 | r2 v92 o2 g+12^32^192 r192 v87 o2 g+12^32^192 r192 v92 o2 g+24^64 r192 v87 o2 g+24^64 r192 o2 g+24^64 r192 o2 g+24^64 r192 |
+  v96 o2 b6^96 r16 r96 v92 o2 b6^96 r16 r96 o3 c+6^96 r16 r96 o3 c+24^64 r192 v87 o3 c+24^64 r192 o3 c+24^64 r192 o3 c+24^64 r192 | v114 o3 d+2^6^24^192 r4 r32 r192 | r1 |
+
+track kick kit vol=0.840 rev=0.03
+  q8 v86 b32 r2 r12 r96 v68 b32 r3 r96 | v83 b32 r2 r12 r96 v66 b32 r3 r96 | v85 b32 r2 r12 r96 v63 b32 r3 r96 | v92 b32 r6 r24 r96 v90 b32 r6 r24 r96 v91 b32 r6 r24 r96 v90 b32 r6 r24 r96 |
+  v98 b32 r6 r24 r96 v97 b32 r6 r24 r96 v98 b32 r12 r96 v100 b32 r12 r96 v99 b32 r32 b32 r32 v100 b32 r32 v99 b32 r32 | v112 b32 r2 r3 r8 r96 | r1 |
+
+track snr kit vol=0.868 pan=0.04 rev=0.2
+  q8 v63 c32 r2 r3 r8 r96 | r1 | r1 | r2 v60 s32 r12 r96 v55 s32 r12 r96 v59 s32 r32 v56 s32 r32 v57 s32 r32 v55 s32 r32 |
+  v69 s32 r12 r96 v67 s32 r12 r96 v70 s32 r32 v71 s32 r32 v67 s32 r32 v66 s32 r32 v72 s32 r32 v67 s32 r32 v71 s32 r32 v72 s32 r32 v90 s32 r32 v85 s32 r32 s32 r32 v89 s32 r32 | v98 c32 r2 r3 r8 r96 | r1 |
+
+track hat kit vol=0.776 pan=0.22 rev=0.06
+  q8 r1 | r1 | v51 h32 r12 r96 h32 r12 r96 v54 h32 r12 r96 v53 h32 r12 r96 v49 h32 r12 r96 v51 h32 r12 r96 h32 r12 r96 h32 r12 r96 | v49 h32 r12 r96 v51 h32 r12 r96 v50 h32 r12 r96 v49 h32 r12 r96 v50 h32 r12 r96 v54 h32 r12 r96 v52 h32 r12 r96 v49 h32 r12 r96 |
+  v53 h32 r12 r96 v51 h32 r12 r96 v53 h32 r12 r96 v49 h32 r12 r96 v51 h32 r12 r96 v49 h32 r12 r96 v53 h32 r12 r96 h32 r12 r96 | r1 | r1 |
+

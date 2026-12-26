@@ -1,34 +1,128 @@
-# Route 113: the road where the volcano's ash falls like snow, a hushed flute tune in A major over a slow harp and soft
-# strings, with a light brushed beat, grey and gentle. Original composition for this game (plan 21 · H4, part a).
+# Route 113: ash falling like snow. A half-speed beat with felt on its hammers, a celesta in F-sharp minor letting single notes
+# drop, a muted trumpet far down the road and a warm pad for the grey light.
+# Original composition for this game (Hoenn remade in tropical house and drum and bass, 2026-12-27).
 title Route 113
-tempo 100
+tempo 86
 meter 4/4
-reverb 0.38
 nighttempo 0.92
+reverb 0.4
+room hall 2.2
+sound modern
 
-track lead flute night=celesta vol=0.64 pan=0.05 rev=0.38
-  L o5 a4 c+8 e8 a4 e4 | o5 f+4 a8 f+8 e2 | o5 d4 f+8 a8 o6 c+4 o5 b4 | o5 a2. r4 |
-  o5 c+4 e8 a8 g+4 e4 | o5 f+4 e8 d8 c+2 | o5 b4 g+8 e8 g+4 b4 | o5 e2. r4 |
-  o5 a4 b8 o6 c+8 e4 c+4 | o5 b4 g+8 e8 f+2 | o5 d4 f+8 a8 g+4 e4 | o5 a2. r4 |
-  o5 f+4 a8 o6 d8 c+4 o5 a4 | o5 b4 g+8 e8 f+4 g+4 | o5 a4 e8 c+8 d4 o4 b4 | o5 a2. r4 |
+track lead celesta night=glockenspiel vol=1.268 pan=0.1 rev=0.46
+  q8 r1 | r1 | r1 | r1 |
+  L v92 o5 c+6^16^64 r192 v103 o5 f+3^8^48^192 r64 v90 o5 e6^16^64 r192 | v93 o5 c+6^16^64 r192 v91 o4 a6^16^64 r2 r192 | v92 o4 a6^16^64 r192 v103 o5 c+3^8^48^192 r64 v90 o5 e6^16^64 r192 | v93 o4 b6^16^64 r192 v91 o4 g+6^16^64 r2 r192 |
+  v92 o5 c+6^16^64 r192 v103 o5 f+3^8^48^192 r64 v90 o5 g+6^16^64 r192 | v93 o5 a6^16^64 r192 v91 o5 f+6^16^64 r2 r192 | v92 o5 f+6^16^64 r192 v94 o5 e6^16^64 r192 v90 o5 d6^16^64 r192 v93 o4 b6^16^64 r192 | v91 o5 c+2^6^16 r4 r48 |
+  r1 | r1 | r1 | r1 |
+  r1 | r1 | r1 | r1 |
+  v92 o5 c+6^16^64 r192 v103 o5 f+3^8^48^192 r64 v90 o5 e6^16^64 r192 | v93 o5 c+6^16^64 r192 v91 o4 a6^16^64 r2 r192 | v92 o4 a6^16^64 r192 v103 o5 c+3^8^48^192 r64 v90 o5 e6^16^64 r192 | v93 o4 b6^16^64 r192 v91 o4 g+6^16^64 r2 r192 |
+  v92 o5 f+6^16^64 r192 v103 o5 a3^8^48^192 r64 v90 o5 f+6^16^64 r192 | v93 o5 g+6^16^64 r192 v91 o5 e6^16^64 r2 r192 | v92 o5 c+2^3^8^96 r32 | r1 |
 
-track arp harp night=glockenspiel vol=0.36 pan=-0.3 rev=0.4
-  L o4 a8 o5 c+8 e8 c+8 o4 a8 o5 c+8 e8 c+8 | o4 d8 f+8 a8 f+8 d8 f+8 a8 f+8 | o4 d8 f+8 a8 f+8 d8 f+8 a8 f+8 | o4 a8 o5 c+8 e8 c+8 o4 a8 o5 c+8 e8 c+8 |
-  o4 a8 o5 c+8 e8 c+8 o4 a8 o5 c+8 e8 c+8 | o4 f+8 a8 o5 c+8 o4 a8 f+8 a8 o5 c+8 o4 a8 | o4 e8 g+8 b8 g+8 e8 g+8 b8 g+8 | o4 e8 g+8 b8 g+8 e8 g+8 b8 g+8 |
-  o4 a8 o5 c+8 e8 c+8 o4 a8 o5 c+8 e8 c+8 | o4 e8 g+8 b8 g+8 e8 g+8 b8 g+8 | o4 d8 f+8 a8 f+8 d8 f+8 a8 f+8 | o4 a8 o5 c+8 e8 c+8 o4 a8 o5 c+8 e8 c+8 |
-  o4 d8 f+8 a8 f+8 d8 f+8 a8 f+8 | o4 e8 g+8 b8 g+8 e8 g+8 b8 g+8 | o4 d8 f+8 a8 f+8 d8 f+8 a8 f+8 | o4 a8 o5 c+8 e8 c+8 o4 a2 |
+track trumpet mutedtrumpet night=bambooflute vol=1.004 pan=-0.12 rev=0.44
+  q8 r1 | r1 | r1 | r1 |
+  L r1 | r2 v76 o4 d12^32^192 r192 o4 f+12^32^192 r192 v74 o4 a6^16^64 r192 | r1 | r2 v77 o4 c+12^32^192 r192 v73 o4 e12^32^192 r192 v76 o4 g+6^16^64 r192 |
+  r1 | r2 v78 o4 f+12^32^192 r192 v72 o4 a12^32^192 r192 v77 o5 c+6^16^64 r192 | r1 | r1 |
+  v90 o4 a3^8^32 r96 v92 o5 c+3^32^192 r192 v86 o5 d8 | v91 o4 b2^6^16^192 r4 r64 | v89 o4 a3^8^32 r96 v90 o5 c+6^16^64 r192 v92 o5 e6^16^64 r192 | v88 o5 c+2^6^16^192 r4 r64 |
+  v91 o5 d3^32^192 r192 v87 o5 c+8 v90 o4 a3^8^32 r96 | v92 o4 b3^32^192 r192 v86 o5 c+8 v100 o5 e3^8^32 r96 | v89 o5 d3^32^192 r192 v88 o4 b8 v92 o4 f+3^8^32 r96 | v88 o4 g+3^8^32 r96 v91 o5 c+6^16^64 r4 r192 |
+  v80 o4 f+2^3^8^48 r48 | v82 o4 f+3^8^32 r96 v78 o4 a3^8^32 r96 | v81 o5 c+2^3^8^48 r48 | v79 o4 b3^8^32 r96 v80 o4 g+3^8^32 r96 |
+  v82 o4 a2^3^8^48 r48 | v78 o4 b3^8^32 r96 v81 o4 g+3^8^32 r96 | v79 o4 f+2^3^8^48 r48 | r1 |
 
-track pad strings night=pad vol=0.24 pan=0.25 rev=0.48
-  L o4 (a >c+ e)1 | (d f+ a)1 | (d f+ a)1 | (a >c+ e)1 |
-  (a >c+ e)1 | (f+ a >c+)1 | (e g+ b)1 | (e g+ b)1 |
-  (a >c+ e)1 | (e g+ b)1 | (d f+ a)1 | (a >c+ e)1 |
-  (d f+ a)1 | (e g+ b)1 | (d f+ a)1 | (a >c+ e)1 |
+track ash harp night=celesta vol=0.634 pan=-0.32 rev=0.44
+  q8 v94 o5 c+6^32 r24 r96 v89 o4 g+6^32 r24 r96 v94 o4 a8 v83 o4 g+6^32 r24 r96 o4 e8 | v94 o5 a6^32 r24 r96 v89 o5 c+6^32 r24 r96 v94 o5 f+6^32 r24 r96 v89 o4 a6^32 r24 r96 | v94 o5 c+6^32 r24 r96 v89 o4 g+6^32 r24 r96 v94 o4 a8 v83 o4 g+6^32 r24 r96 o4 e8 | v94 o5 a6^32 r24 r96 v89 o5 c+6^32 r24 r96 v94 o5 f+6^32 r24 r96 v89 o4 a6^32 r24 r96 |
+  L v72 o5 c+6^32 r24 r96 v67 o4 g+6^32 r24 r96 v72 o4 a8 v61 o4 g+6^32 r24 r96 o4 e8 | v72 o5 a6^32 r24 r96 v67 o5 c+6^32 r24 r96 v72 o5 f+6^32 r24 r96 v67 o4 a6^32 r24 r96 | v72 o5 e6^32 r24 r96 v67 o4 b6^32 r24 r96 v72 o5 c+6^32 r24 r96 v67 o4 a6^32 r24 r96 | v72 o5 b6^32 r24 r96 v67 o5 e6^32 r24 r96 v72 o5 g+6^32 r24 r96 v67 o4 b6^32 r24 r96 |
+  v72 o5 c+6^32 r24 r96 v67 o4 g+6^32 r24 r96 v72 o4 a8 v61 o4 g+6^32 r24 r96 o4 e8 | v72 o5 a6^32 r24 r96 v67 o5 c+6^32 r24 r96 v72 o5 f+6^32 r24 r96 v67 o4 a6^32 r24 r96 | v72 o5 f+6^32 r24 r96 v67 o4 b6^32 r24 r96 v72 o5 d6^32 r24 r96 v67 o4 a6^32 r24 r96 | v72 o5 e6^32 r24 r96 v67 o4 b6^32 r24 r96 v72 o5 c+6^32 r24 r96 v67 o4 g+6^32 r24 r96 |
+  v72 o5 a6^32 r24 r96 v67 o5 c+6^32 r24 r96 v72 o5 f+6^32 r24 r96 v67 o4 a6^32 r24 r96 | v72 o5 b6^32 r24 r96 v67 o5 e6^32 r24 r96 v72 o5 g+6^32 r24 r96 v67 o4 b6^32 r24 r96 | v72 o5 e6^32 r24 r96 v67 o4 a6^32 r24 r96 v72 o5 c+6^32 r24 r96 v67 o4 f+6^32 r24 r96 | v72 o5 e6^32 r24 r96 v67 o4 b6^32 r24 r96 v72 o5 c+6^32 r24 r96 v67 o4 a6^32 r24 r96 |
+  v72 o5 a6^32 r6 r96 v61 o4 a6^32 r24 r96 o5 c+6^32 r24 r96 o4 f+8 | v72 o5 b6^32 r24 r96 v67 o5 e6^32 r24 r96 v72 o5 g+6^32 r24 r96 v67 o4 b6^32 r24 r96 | v72 o5 f+6^32 r24 r96 v67 o4 b6^32 r24 r96 v72 o5 d6^32 r24 r96 v67 o4 a6^32 r24 r96 | v72 o5 e6^32 r24 r96 v67 o4 b6^32 r24 r96 v72 o5 c+6^32 r24 r96 v67 o4 g+6^32 r24 r96 |
+  v72 o5 c+6^32 r24 r96 v67 o4 g+6^32 r24 r96 v72 o4 a8 v61 o4 g+6^32 r24 r96 o4 e8 | v72 o5 a6^32 r24 r96 v67 o5 c+6^32 r24 r96 v72 o5 f+6^32 r24 r96 v67 o4 a6^32 r24 r96 | v72 o5 e6^32 r24 r96 v67 o4 b6^32 r24 r96 v72 o5 c+6^32 r24 r96 v67 o4 a6^32 r24 r96 | v72 o5 b6^32 r24 r96 v67 o5 e6^32 r24 r96 v72 o5 g+6^32 r24 r96 v67 o4 b6^32 r24 r96 |
+  v72 o5 a6^32 r24 r96 v67 o5 c+6^32 r24 r96 v72 o5 f+6^32 r24 r96 v67 o4 a6^32 r24 r96 | v72 o5 b6^32 r24 r96 v67 o5 e6^32 r24 r96 v72 o5 g+6^32 r24 r96 v67 o4 b6^32 r24 r96 | v72 o5 c+6^32 r24 r96 v67 o4 g+6^32 r24 r96 v72 o4 a8 v61 o4 g+6^32 r24 r96 o4 e8 | v72 o5 c+6^32 r24 r96 v67 o4 g+6^32 r24 r96 v72 o4 a8 v61 o4 g+6^32 r24 r96 o4 e8 |
 
-track bass bass vol=0.6 rev=0.12
-  L o2 a2 e2 | o2 d2 a2 | o2 d2 a2 | o2 a2 e2 |
-  o2 a2 e2 | o2 f+2 o3 c+2 | o2 e2 b2 | o2 e2 b2 |
-  o2 a2 e2 | o2 e2 b2 | o2 d2 a2 | o2 a2 e2 |
-  o2 d2 a2 | o2 e2 b2 | o2 d2 a2 | o2 a1 |
+track ash2 harp night=celesta vol=0.634 pan=-0.32 rev=0.44
+  q8 r8 v83 o4 a8 r8 o4 f+6^32 r6 r96 v89 o4 f+6^32 r24 r96 | r8 v83 o5 f+6^32 r24 r96 o4 a6^32 r24 r96 o5 c+6^32 r24 r96 o4 f+8 | r8 o4 a8 r8 o4 f+6^32 r6 r96 v89 o4 f+6^32 r24 r96 | r8 v83 o5 f+6^32 r24 r96 o4 a6^32 r24 r96 o5 c+6^32 r24 r96 o4 f+8 |
+  L r8 v61 o4 a8 r8 o4 f+6^32 r6 r96 v67 o4 f+6^32 r24 r96 | r8 v61 o5 f+6^32 r24 r96 o4 a6^32 r24 r96 o5 c+6^32 r24 r96 o4 f+8 | r8 o5 c+6^32 r24 r96 o4 a6^32 r24 r96 o4 b6^32 r24 r96 o4 e8 | r8 o5 g+6^32 r24 r96 o4 b6^32 r24 r96 o5 e6^32 r24 r96 o4 g+8 |
+  r8 o4 a8 r8 o4 f+6^32 r6 r96 v67 o4 f+6^32 r24 r96 | r8 v61 o5 f+6^32 r24 r96 o4 a6^32 r24 r96 o5 c+6^32 r24 r96 o4 f+8 | r8 o5 d6^32 r24 r96 o4 a6^32 r24 r96 o4 b6^32 r24 r96 o4 f+8 | r8 o5 c+6^32 r24 r96 o4 g+6^32 r24 r96 o4 b6^32 r24 r96 o4 e8 |
+  r8 o5 f+6^32 r24 r96 o4 a6^32 r24 r96 o5 c+6^32 r24 r96 o4 f+8 | r8 o5 g+6^32 r24 r96 o4 b6^32 r24 r96 o5 e6^32 r24 r96 o4 g+8 | r8 o5 c+6^32 r24 r96 o4 f+6^32 r24 r96 o4 a6^32 r24 r96 o4 e8 | r8 o5 c+6^32 r24 r96 o4 a6^32 r24 r96 o4 b6^32 r24 r96 o4 e8 |
+  r8 o5 f+6^32 r6 r96 v72 o5 f+6^32 r24 r96 v67 o4 a6^32 r24 r96 | r8 v61 o5 g+6^32 r24 r96 o4 b6^32 r24 r96 o5 e6^32 r24 r96 o4 g+8 | r8 o5 d6^32 r24 r96 o4 a6^32 r24 r96 o4 b6^32 r24 r96 o4 f+8 | r8 o5 c+6^32 r24 r96 o4 g+6^32 r24 r96 o4 b6^32 r24 r96 o4 e8 |
+  r8 o4 a8 r8 o4 f+6^32 r6 r96 v67 o4 f+6^32 r24 r96 | r8 v61 o5 f+6^32 r24 r96 o4 a6^32 r24 r96 o5 c+6^32 r24 r96 o4 f+8 | r8 o5 c+6^32 r24 r96 o4 a6^32 r24 r96 o4 b6^32 r24 r96 o4 e8 | r8 o5 g+6^32 r24 r96 o4 b6^32 r24 r96 o5 e6^32 r24 r96 o4 g+8 |
+  r8 o5 f+6^32 r24 r96 o4 a6^32 r24 r96 o5 c+6^32 r24 r96 o4 f+8 | r8 o5 g+6^32 r24 r96 o4 b6^32 r24 r96 o5 e6^32 r24 r96 o4 g+8 | r8 o4 a8 r8 o4 f+6^32 r6 r96 v67 o4 f+6^32 r24 r96 | r8 v61 o4 a8 r8 o4 f+6^32 r6 r96 v67 o4 f+6^32 r24 r96 |
 
-track drums kit vol=0.26 rev=0.2
-  v68 L [ [ b4 h8 h8 s4 h8 h8 | ]7 b4 h8 h8 s8 s8 h4 | ]2
+track keys epiano vol=0.581 pan=0.24 rev=0.28
+  q8 r1 | r1 | r1 | r1 |
+  L v76 o3 (a > c+ e)3^12^48 r6 r48 o3 (a > c+ e)4^16 r16 | o3 (a > c+ f+ a)3^12^48 r6 r48 o3 (a > c+ f+ a)4^16 r16 | o3 (a b > c+ e)3^12^48 r6 r48 o3 (a b > c+ e)4^16 r16 | o3 (b > e g+ b)3^12^48 r6 r48 o3 (b > e g+ b)4^16 r16 |
+  o3 (a > c+ e)3^12^48 r6 r48 o3 (a > c+ e)4^16 r16 | o3 (a > c+ f+ a)3^12^48 r6 r48 o3 (a > c+ f+ a)4^16 r16 | o3 (a b > d f+)3^12^48 r6 r48 o3 (a b > d f+)4^16 r16 | o3 (b > c+ e g+)3^12^48 r6 r48 o3 (b > c+ e g+)4^16 r16 |
+  o3 (a > c+ f+ a)3^12^48 r6 r48 o3 (a > f+ a)4^16 r16 | o3 (b > e g+ b)3^12^48 r6 r48 o3 (b > e g+ b)4^16 r16 | o3 (a > c+ e f+)3^12^48 r6 r48 o3 (a > c+ e f+)4^16 r16 | o3 (a b > c+ e)3^12^48 r6 r48 o3 (a b > c+ e)4^16 r16 |
+  o3 (a > f+ a)3^12^48 r6 r48 o3 (a > c+ f+ a)4^16 r16 | o3 (b > e g+ b)3^12^48 r6 r48 o3 (b > e g+ b)4^16 r16 | o3 (a b > d f+)3^12^48 r6 r48 o3 (a b > d f+)4^16 r16 | o3 (b > c+ e g+)3^12^48 r6 r48 o3 (b > c+ e g+)4^16 r16 |
+  o3 (a > c+ e)3^12^48 r6 r48 o3 (a > c+ e)4^16 r16 | o3 (a > c+ f+ a)3^12^48 r6 r48 o3 (a > c+ f+ a)4^16 r16 | o3 (a b > c+ e)3^12^48 r6 r48 o3 (a b > c+ e)4^16 r16 | o3 (b > e g+ b)3^12^48 r6 r48 o3 (b > e g+ b)4^16 r16 |
+  o3 (a > c+ f+)3^12^48 r6 r48 o3 (a > c+ f+ a)4^16 r16 | o3 (b > e g+ b)3^12^48 r6 r48 o3 (b > e g+ b)4^16 r16 | o3 (a > c+ e)3^12^48 r6 r48 o3 (a > c+ e)4^16 r16 | o3 (a > c+ e)3^12^48 r6 r48 o3 (a > c+ e)4^16 r16 |
+
+track pad warmpad vol=0.380 pan=0 rev=0.5 width=1
+  q8 v92 o4 (c+ e f+)2^3^8^32 r96 | o4 (c+ f+ a)2^3^8^32 r96 | o4 (c+ e f+)2^3^8^32 r96 | o4 (c+ f+ a)2^3^8^32 r96 |
+  L v70 o4 (c+ e f+)2^3^8^32 r96 | o4 (f+ a)2^3^8^32 r96 | o3 (b > c+ e)2^3^8^32 r96 | o3 (b > e g+)2^3^8^32 r96 |
+  o4 (c+ e f+)2^3^8^32 r96 | o4 (c+ f+ a)2^3^8^32 r96 | o3 (b > d f+)2^3^8^32 r96 | o3 (b > c+ e)2^3^8^32 r96 |
+  o4 (f+ a)2^3^8^32 r96 | o3 (b > e g+)2^3^8^32 r96 | o4 (c+ e f+)2^3^8^32 r96 | o3 (b > c+ e)2^3^8^32 r96 |
+  o4 (f+ a)2^3^8^32 r96 | o3 (b > e g+)2^3^8^32 r96 | o3 (b > d f+)2^3^8^32 r96 | o3 (b > c+ e)2^3^8^32 r96 |
+  o4 (c+ e f+)2^3^8^32 r96 | o4 (c+ f+ a)2^3^8^32 r96 | o3 (b > c+ e)2^3^8^32 r96 | o3 (b > e g+)2^3^8^32 r96 |
+  o4 (c+ f+)2^3^8^32 r96 | o3 (b > e g+)2^3^8^32 r96 | o4 (c+ e f+)2^3^8^32 r96 | o4 (c+ e f+)2^3^8^32 r96 |
+
+track bass bass vol=0.898 pan=0 rev=0.03
+  q8 v118 o2 f+3^48 r12 v109 o2 f+12^32^192 r16 r192 o3 c+4^24^192 r16 r64 | v118 o3 d2^32^192 r6 r24 r192 v114 o2 e6^24^192 r32 r192 | v118 o2 f+3^48 r12 v109 o2 f+12^32^192 r16 r192 o3 c+4^24^192 r16 r64 | v118 o3 d2^32^192 r6 r24 r192 v114 o2 e6^24^192 r32 r192 |
+  L v96 o2 f+3^48 r12 v87 o2 f+12^32^192 r16 r192 o3 c+4^24^192 r16 r64 | v96 o3 d2^32^192 r6 r24 r192 v92 o2 g+6^24^192 r32 r192 | v96 o2 a3^48 r12 v87 o2 a12^32^192 r16 r192 o3 e4^24^192 r16 r64 | v96 o2 e2^32^192 r6 r24 r192 v92 o2 e6^24^192 r32 r192 |
+  v96 o2 f+3^48 r12 v87 o2 f+12^32^192 r16 r192 o3 c+4^24^192 r16 r64 | v96 o3 d2^32^192 r6 r24 r192 v92 o2 a6^24^192 r32 r192 | v96 o2 b3^48 r12 v87 o2 b12^32^192 r16 r192 o3 f+4^24^192 r16 r64 | v96 o3 c+2^32^192 r6 r24 r192 v92 o3 c+6^24^192 r32 r192 |
+  v96 o3 d3^48 r12 v87 o3 d12^32^192 r16 r192 o3 a4^24^192 r16 r64 | v96 o2 e2^32^192 r6 r24 r192 v92 o2 e6^24^192 r32 r192 | v96 o2 f+3^48 r12 v87 o2 f+12^32^192 r16 r192 o3 c+4^24^192 r16 r64 | v96 o2 a2^32^192 r6 r24 r192 v92 o3 c+6^24^192 r32 r192 |
+  v96 o3 d3^48 r12 v87 o3 d12^32^192 r16 r192 o3 a4^24^192 r16 r64 | v96 o2 e2^32^192 r6 r24 r192 v92 o2 a6^24^192 r32 r192 | v96 o2 b3^48 r12 v87 o2 b12^32^192 r16 r192 o3 f+4^24^192 r16 r64 | v96 o3 c+2^32^192 r6 r24 r192 v92 o2 e6^24^192 r32 r192 |
+  v96 o2 f+3^48 r12 v87 o2 f+12^32^192 r16 r192 o3 c+4^24^192 r16 r64 | v96 o3 d2^32^192 r6 r24 r192 v92 o2 g+6^24^192 r32 r192 | v96 o2 a3^48 r12 v87 o2 a12^32^192 r16 r192 o3 e4^24^192 r16 r64 | v96 o2 e2^32^192 r6 r24 r192 v92 o3 c+6^24^192 r32 r192 |
+  v96 o3 d3^48 r12 v87 o3 d12^32^192 r16 r192 o3 a4^24^192 r16 r64 | v96 o2 e2^32^192 r6 r24 r192 v92 o2 e6^24^192 r32 r192 | v96 o2 f+3^48 r12 v87 o2 f+12^32^192 r16 r192 o3 c+4^24^192 r16 r64 | v96 o2 f+2^32^192 r6 r24 r192 v92 o2 e6^24^192 r32 r192 |
+
+track kick kit vol=0.972 rev=0.03
+  q8 r1 | r1 | v96 b32 r3 r8 r96 b32 r3 r8 r96 | v99 b32 r3 r8 r96 v100 b32 r3 r8 r96 |
+  L v81 b32 r3 r16 r96 v59 b32 r8 r32 v79 b32 r3 r96 | v81 b32 r3 r16 r96 v61 b32 r8 r32 v76 b32 r8 r32 v63 b32 r8 r32 | v77 b32 r3 r16 r96 v62 b32 r8 r32 v75 b32 r3 r96 | v76 b32 r3 r16 r96 v63 b32 r8 r32 v81 b32 r8 r32 v63 b32 r8 r32 |
+  v79 b32 r3 r16 r96 v59 b32 r8 r32 v81 b32 r3 r96 | v78 b32 r3 r16 r96 v62 b32 r8 r32 v80 b32 r8 r32 v63 b32 r8 r32 | v78 b32 r3 r16 r96 v59 b32 r8 r32 v78 b32 r3 r96 | v80 b32 r3 r16 r96 v59 b32 r8 r32 v80 b32 r8 r32 v60 b32 r8 r32 |
+  v77 b32 r3 r16 r96 v61 b32 r8 r32 v80 b32 r3 r96 | b32 r3 r16 r96 v60 b32 r8 r32 v78 b32 r8 r32 v60 b32 r8 r32 | v77 b32 r3 r16 r96 v62 b32 r8 r32 v81 b32 r3 r96 | v80 b32 r3 r16 r96 v62 b32 r8 r32 v79 b32 r8 r32 v62 b32 r8 r32 |
+  v77 b32 r3 r16 r96 v62 b32 r8 r32 v76 b32 r3 r96 | v79 b32 r3 r16 r96 v61 b32 r8 r32 v79 b32 r8 r32 v60 b32 r8 r32 | v77 b32 r3 r16 r96 v62 b32 r8 r32 v76 b32 r3 r96 | v79 b32 r3 r16 r96 v60 b32 r8 r32 v78 b32 r8 r32 v60 b32 r8 r32 |
+  v77 b32 r3 r16 r96 v59 b32 r8 r32 v80 b32 r3 r96 | v76 b32 r3 r16 r96 v63 b32 r8 r32 v77 b32 r8 r32 v62 b32 r8 r32 | v76 b32 r3 r16 r96 v64 b32 r8 r32 v77 b32 r3 r96 | v79 b32 r3 r16 r96 v62 b32 r8 r32 v79 b32 r8 r32 v58 b32 r8 r32 |
+  v76 b32 r3 r16 r96 v61 b32 r8 r32 v80 b32 r3 r96 | b32 r3 r16 r96 v60 b32 r8 r32 v77 b32 r8 r32 v63 b32 r8 r32 | v80 b32 r3 r16 r96 v63 b32 r8 r32 v81 b32 r3 r96 | r1 |
+
+track snr kit vol=0.602 pan=0.04 rev=0.2
+  q8 r1 | r1 | r1 | r1 |
+  L r2 v72 s32 r3 r8 r96 | r2 v71 s32 r3 r8 r96 | r2 v72 s32 r3 r8 r96 | r2 v74 s32 r3 r8 r96 |
+  r2 v73 s32 r3 r8 r96 | r2 v76 s32 r3 r8 r96 | r2 v71 s32 r3 r8 r96 | r2 s32 r3 r8 r96 |
+  v50 c32 r3 r8 r96 v72 s32 r3 r8 r96 | r2 s32 r3 r8 r96 | r2 v71 s32 r3 r8 r96 | r2 v76 s32 r3 r8 r96 |
+  r2 v75 s32 r3 r8 r96 | r2 s32 r3 r8 r96 | r2 v71 s32 r3 r8 r96 | r2 v72 s32 r3 r8 r96 |
+  r2 v71 s32 r3 r8 r96 | r2 v75 s32 r3 r8 r96 | r2 v73 s32 r3 r8 r96 | r2 v75 s32 r3 r8 r96 |
+  r2 v74 s32 r3 r8 r96 | r2 v76 s32 r3 r8 r96 | r2 v74 s32 r3 r8 r96 | r1 |
+
+track snr2 kit vol=0.602 pan=0.04 rev=0.2
+  q8 r1 | r1 | r1 | r1 |
+  L r2 v57 x32 r3 r8 r96 | r2 v59 x32 r3 r8 r96 | r2 v54 x32 r3 r8 r96 | r2 v57 x32 r3 r8 r96 |
+  r2 v58 x32 r3 r8 r96 | r2 v57 x32 r3 r8 r96 | r2 v58 x32 r3 r8 r96 | r2 v59 x32 r3 r8 r96 |
+  r2 v56 x32 r3 r8 r96 | r2 v60 x32 r3 r8 r96 | r2 x32 r3 r8 r96 | r2 v59 x32 r3 r8 r96 |
+  r2 v56 x32 r3 r8 r96 | r2 v60 x32 r3 r8 r96 | r2 v57 x32 r3 r8 r96 | r2 v59 x32 r3 r8 r96 |
+  r2 x32 r3 r8 r96 | r2 v58 x32 r3 r8 r96 | r2 v56 x32 r3 r8 r96 | r2 v58 x32 r3 r8 r96 |
+  r2 v60 x32 r3 r8 r96 | r2 v58 x32 r3 r8 r96 | r2 v56 x32 r3 r8 r96 | r1 |
+
+track hat kit vol=0.623 pan=0.22 rev=0.06
+  q8 r1 | r1 | v59 k32 r6 r24 r96 k32 r6 r24 r96 v60 k32 r6 r24 r96 v56 k32 r6 r24 r96 | k32 r6 r24 r96 v55 k32 r6 r24 r96 v60 k32 r6 r24 r96 v55 k32 r6 r24 r96 |
+  L v45 h32 r12 r96 v31 k32 r12 r96 v41 h32 r12 r96 v27 (h k)32 r12 r96 v41 h32 r12 r96 v27 (h k)32 r12 r96 v39 h32 r12 r96 v31 h32 r24 v26 h32 r48 | v44 h32 r12 r96 v31 k32 r12 r96 v40 h32 r12 r96 v31 k32 r12 r96 v40 h32 r12 r96 v28 k32 r12 r96 v40 h32 r12 r96 v30 h32 r24 v31 h32 r48 | v42 h32 r12 r96 v31 h32 r12 r96 v40 h32 r12 r96 v29 h32 r12 r96 v45 h32 r12 r96 v27 k32 r12 r96 v45 h32 r12 r96 v27 (h k)32 r24 h32 r48 | v41 h32 r12 r96 v30 h32 r12 r96 v43 h32 r12 r96 v28 k32 r12 r96 v43 h32 r12 r96 v26 (h k)32 r12 r96 v43 h32 r12 r96 v31 h32 r24 v29 h32 r48 |
+  v44 h32 r12 r96 v29 h32 r12 r96 v42 h32 r12 r96 v31 h32 r12 r96 v40 h32 r12 r96 v31 h32 r12 r96 v42 h32 r12 r96 v28 k32 r24 v26 h32 r48 | v42 h32 r12 r96 v29 k32 r12 r96 v41 h32 r12 r96 v28 (h k)32 r12 r96 v43 h32 r12 r96 v28 k32 r12 r96 v42 h32 r12 r96 v26 (h k)32 r24 v28 h32 r48 | v44 h32 r12 r96 v27 (h k)32 r12 r96 v42 h32 r12 r96 v29 h32 r12 r96 v41 h32 r12 r96 v27 k32 r12 r96 v43 h32 r12 r96 v28 h32 r24 v31 h32 r48 | v41 h32 r12 r96 v29 h32 r12 r96 v45 h32 r12 r96 v27 h32 r12 r96 v39 h32 r12 r96 v31 k32 r12 r96 v45 h32 r12 r96 v31 h32 r24 v27 h32 r48 |
+  v42 h32 r12 r96 v31 (h k)32 r12 r96 v40 h32 r12 r96 v30 k32 r12 r96 v41 h32 r12 r96 v30 h32 r12 r96 v41 h32 r12 r96 v30 k32 r24 v28 h32 r48 | v43 h32 r12 r96 v27 h32 r12 r96 v42 h32 r12 r96 v29 k32 r12 r96 v40 h32 r12 r96 v28 (h k)32 r12 r96 v41 h32 r12 r96 v31 k32 r24 v26 h32 r48 | v44 h32 r12 r96 v30 k32 r12 r96 v44 h32 r12 r96 v31 h32 r12 r96 v41 h32 r12 r96 v30 k32 r12 r96 v40 h32 r12 r96 v31 h32 r24 v27 h32 r48 | v45 h32 r12 r96 v28 k32 r12 r96 v45 h32 r12 r96 v27 h32 r12 r96 v41 h32 r12 r96 v31 h32 r12 r96 v44 h32 r12 r96 v26 (h k)32 r24 v27 h32 r48 |
+  v39 h32 r12 r96 v28 h32 r12 r96 v40 h32 r12 r96 v30 (h k)32 r12 r96 v43 h32 r12 r96 v29 k32 r12 r96 v45 h32 r12 r96 v30 k32 r24 h32 r48 | v45 h32 r12 r96 v28 h32 r12 r96 v40 h32 r12 r96 v29 h32 r12 r96 v40 h32 r12 r96 v29 k32 r12 r96 v45 h32 r12 r96 v30 k32 r24 v27 h32 r48 | v43 h32 r12 r96 v28 (h k)32 r12 r96 v40 h32 r12 r96 v31 h32 r12 r96 v42 h32 r12 r96 v26 (h k)32 r12 r96 v43 h32 r12 r96 v30 h32 r24 v31 h32 r48 | v42 h32 r12 r96 v27 h32 r12 r96 v45 h32 r12 r96 v31 k32 r12 r96 v44 h32 r12 r96 v28 h32 r12 r96 v42 h32 r12 r96 v28 k32 r24 v26 h32 r48 |
+  v45 h32 r12 r96 v28 h32 r12 r96 v43 h32 r12 r96 v27 (h k)32 r12 r96 v42 h32 r12 r96 v31 h32 r12 r96 v44 h32 r12 r96 v30 h32 r24 v27 h32 r48 | v41 h32 r12 r96 v27 k32 r12 r96 v41 h32 r12 r96 v31 h32 r12 r96 v45 h32 r12 r96 v30 k32 r12 r96 v44 h32 r12 r96 v27 h32 r24 v28 h32 r48 | v42 h32 r12 r96 v30 k32 r12 r96 v43 h32 r12 r96 v28 h32 r12 r96 v40 h32 r12 r96 v26 (h k)32 r12 r96 v40 h32 r12 r96 v26 (h k)32 r24 h32 r48 | v41 h32 r12 r96 v30 (h k)32 r12 r96 v44 h32 r12 r96 v28 k32 r12 r96 v44 h32 r12 r96 v27 k32 r12 r96 v42 h32 r12 r96 v30 h32 r24 v29 h32 r48 |
+  v45 h32 r12 r96 v31 k32 r12 r96 v43 h32 r12 r96 v27 (h k)32 r12 r96 v43 h32 r12 r96 v30 k32 r12 r96 v41 h32 r12 r96 v30 h32 r24 v28 h32 r48 | v41 h32 r12 r96 v28 h32 r12 r96 v44 h32 r12 r96 v26 (h k)32 r12 r96 v42 h32 r12 r96 v28 k32 r12 r96 v43 h32 r12 r96 v31 k32 r24 v27 h32 r48 | v43 h32 r12 r96 v30 k32 r12 r96 v43 h32 r12 r96 v29 k32 r12 r96 v41 h32 r12 r96 v30 k32 r12 r96 v43 h32 r12 r96 v30 k32 r24 v27 h32 r48 | r1 |
+
+track hat2 kit vol=0.623 pan=0.22 rev=0.06
+  q8 r1 | r1 | r1 | r1 |
+  L r8 v26 h32 r2 r6 r24 r96 v30 k32 r12 r96 | r8 v26 h32 r6 r24 r96 h32 r6 r24 r96 h32 r6 r24 r96 v29 k32 r12 r96 | r8 v27 k32 r6 r24 r96 v26 k32 r6 r24 r96 v25 h32 r3 r96 | r8 v28 k32 r6 r24 r96 v26 h32 r3 r8 r96 v27 k32 r12 r96 |
+  r8 v26 k32 r6 r24 r96 k32 r6 r24 r96 v28 k32 r6 r24 r96 v26 h32 r12 r96 | r8 h32 r3 r8 r96 v27 h32 r3 r96 | r3 r24 v26 k32 r6 r24 r96 h32 r6 r24 r96 v27 k32 r12 r96 | r8 k32 r6 r24 r96 v26 k32 r6 r24 r96 v27 h32 r6 r24 r96 v30 k32 r12 r96 |
+  r3 r24 v27 h32 r6 r24 r96 k32 r6 r24 r96 v29 h32 r12 r96 | r8 v26 k32 r6 r24 r96 v25 h32 r3 r8 r96 v26 h32 r12 r96 | r8 v29 h32 r6 r24 r96 v30 k32 r6 r24 r96 v26 h32 r6 r24 r96 v25 k32 r12 r96 | r8 v27 h32 r6 r24 r96 v26 k32 r6 r24 r96 v28 k32 r3 r96 |
+  r8 v26 k32 r3 r8 r96 v27 h32 r6 r24 r96 v25 h32 r12 r96 | r8 v26 k32 r6 r24 r96 v28 k32 r6 r24 r96 v27 h32 r6 r24 r96 v26 h32 r12 r96 | r3 r24 v29 k32 r3 r8 r96 v28 k32 r12 r96 | r8 v26 k32 r6 r24 r96 h32 r6 r24 r96 v27 k32 r6 r24 r96 h32 r12 r96 |
+  r8 v25 k32 r3 r8 r96 v27 k32 r6 r24 r96 k32 r12 r96 | r8 v25 h32 r6 r24 r96 v30 k32 r6 r24 r96 v29 h32 r6 r24 r96 v26 k32 r12 r96 | r8 v28 h32 r6 r24 r96 v26 k32 r2 r12 r96 | r3 r24 v27 h32 r6 r24 r96 v26 h32 r6 r24 r96 v28 k32 r12 r96 |
+  r8 v25 h32 r3 r8 r96 v27 h32 r6 r24 r96 v29 k32 r12 r96 | r8 v27 k32 r3 r8 r96 v26 h32 r6 r24 r96 v27 h32 r12 r96 | r8 h32 r6 r24 r96 v28 h32 r6 r24 r96 v25 h32 r6 r24 r96 v27 h32 r12 r96 | r1 |
+
+track prc kit vol=0.349 pan=-0.3 rev=0.16
+  q8 r1 | r1 | r3 r24 v87 w32 r3 r12 v66 w32 r8 r48 | r3 r24 v82 w32 r3 r12 v62 w32 r8 r48 |
+  L r6 r32 v50 g32 r8 r48 v51 d32 r6 r24 r96 v52 g32 r6 v51 g32 r8 r48 | r6 r32 v48 g32 r8 r48 d32 r6 r24 r96 v50 g32 r6 v51 g32 r8 r48 | r6 r32 v52 g32 r8 r48 d32 r6 r24 r96 v50 g32 r6 v51 g32 r8 r48 | r6 r32 g32 r8 r48 v49 d32 r6 r24 r96 v50 g32 r6 v47 g32 r8 r48 |
+  r6 r32 g32 r8 r48 v53 d32 r6 r24 r96 v48 g32 r6 v47 g32 r8 r48 | r6 r32 v50 g32 r8 r48 v48 d32 r6 r24 r96 v53 g32 r6 v48 g32 r8 r48 | r6 r32 v47 g32 r8 r48 v51 d32 r6 r24 r96 v50 g32 r6 g32 r8 r48 | r6 r32 v52 g32 r8 r48 d32 r6 r24 r96 v49 g32 r6 v47 g32 r8 r48 |
+  r6 r32 v49 g32 r8 r48 v51 d32 r6 r24 r96 g32 r6 v52 g32 r8 r48 | r6 r32 v48 g32 r8 r48 v53 d32 r6 r24 r96 v48 g32 r6 v51 g32 r8 r48 | r6 r32 v47 g32 r8 r48 v52 d32 r6 r24 r96 v49 g32 r6 v52 g32 r8 r48 | r6 r32 v53 g32 r8 r48 v51 d32 r6 r24 r96 v49 g32 r6 v51 g32 r8 r48 |
+  r6 r32 g32 r8 r48 v52 d32 r6 r24 r96 v53 g32 r6 v49 g32 r8 r48 | r6 r32 v50 g32 r8 r48 v47 d32 r6 r24 r96 v50 g32 r6 v52 g32 r8 r48 | r6 r32 v49 g32 r8 r48 v50 d32 r6 r24 r96 v48 g32 r6 v49 g32 r8 r48 | r6 r32 v48 g32 r8 r48 v47 d32 r6 r24 r96 v48 g32 r6 v52 g32 r8 r48 |
+  r6 r32 v50 g32 r8 r48 v53 d32 r6 r24 r96 v52 g32 r6 v47 g32 r8 r48 | r6 r32 v50 g32 r8 r48 v51 d32 r6 r24 r96 v47 g32 r6 v48 g32 r8 r48 | r6 r32 g32 r8 r48 v52 d32 r6 r24 r96 v48 g32 r6 v50 g32 r8 r48 | r6 r32 v52 g32 r8 r48 v47 d32 r6 r24 r96 g32 r6 v52 g32 r8 r48 |
+  r6 r32 v48 g32 r8 r48 v50 d32 r6 r24 r96 v51 g32 r6 v49 g32 r8 r48 | r6 r32 v50 g32 r8 r48 v52 d32 r6 r24 r96 v51 g32 r6 g32 r8 r48 | r6 r32 g32 r8 r48 v48 d32 r6 r24 r96 v52 g32 r6 v49 g32 r8 r48 | r1 |
+
