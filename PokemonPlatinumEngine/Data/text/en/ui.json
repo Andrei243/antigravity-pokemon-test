@@ -4798,6 +4798,7 @@
     "becameTheCenterOf": "{user} became the center of attention!",
     "isReadyToHelp": "{user} is ready to help {partner}!",
     "itReducedThePp": "It reduced the PP of {target}'s {move} by {taken}!",
+    "takesLongerToComeBack": "{target}'s {move} will take longer to come back!",
     "turnedInto": "{move} turned into {newMove}!",
     "madeUseless": "{pokemon}'s {ability} made {move} useless!",
     "restoredItsHp": "{pokemon}'s {ability} restored its HP!",

@@ -6,7 +6,7 @@ namespace PokemonPlatinumEngine.Battle.Sim;
 /// turns it is only a name, everything being due as the turn ends; in a battle on the clock each has seconds of its own,
 /// with no beat they share (<see cref="Live.LiveTimes"/>, the user's ruling of 2026-12-24). A new rule that counts in
 /// turns is a value at the end of its group, its seconds there and, if it is there for as long as something lasts, a
-/// line of <see cref="BattleCore.Running"/>.
+/// line of <see cref="BattleCore.RunningNow"/>.
 /// </summary>
 public enum Timed
 {
@@ -25,6 +25,9 @@ public enum Timed
 
     // ---- how long "this turn" and "the turn before" are
     Guard, SideGuard, Coat, Mark, IonDeluge, Roost, Blow, Acted, StagesMoved, HeadsUsed, FirstMoments, Failure, Fallen, EchoedVoice, Fusion,
+
+    // ---- what comes over a Pokémon now and then, a roll to each of its times (plan 49 · LB2: in turns, one to each move)
+    Fit, Love,
 
     // ---- how long a turn is to a ball that goes by them (Timer Ball, Quick Ball)
     BallTurn

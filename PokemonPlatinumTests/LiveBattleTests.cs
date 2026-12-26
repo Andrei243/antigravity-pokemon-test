@@ -17,7 +17,7 @@ namespace PokemonPlatinumTests;
 /// the core's and tested there; here is where it lands and on whom, what each rule's own seconds are, coming and going,
 /// and that a seed and the ticks are the whole battle. The bodies are put where a test needs them.
 /// </summary>
-public class LiveBattleTests
+public partial class LiveBattleTests
 {
     /// <summary>A second, in ticks.</summary>
     private const int S = LiveTimes.TicksPerSecond;
@@ -178,10 +178,10 @@ public class LiveBattleTests
     [Fact]
     public void AnyPokemonWithAnyMovesAbilityAndItemFightsOnTheClock()
     {
-        // Two hundred battles of three against three drawn from the whole of the modern data: nothing the rules do in a
+        // Two hundred battles of three against three drawn from the whole of the modern data, the moves from the clock's table: nothing the rules do in a
         // turn stops the clock, and everyone stays whole and on the disc
         var species = PokemonDatabase.Everyone().Where(s => s.DexNumber >= 1).OrderBy(s => s.DexNumber).Select(s => s.Under(Ruleset.Modern)).ToList();
-        var moves = MoveDatabase.GetAll().Where(m => m.Kind == MoveKind.Standard && MoveDatabase.Runs(m.Name)).OrderBy(m => m.Name, StringComparer.Ordinal).Select(m => m.Under(Ruleset.Modern)).ToList();
+        var moves = MoveDatabase.GetAll().Where(LiveMoves.Has).OrderBy(m => m.Name, StringComparer.Ordinal).Select(m => m.Under(Ruleset.Modern)).ToList();
         var items = ItemDatabase.GetAll().Where(i => i.HoldEffect != null).OrderBy(i => i.Name, StringComparer.Ordinal).ToList();
         var abilities = AbilityDatabase.GetAll().Select(a => a.Name).OrderBy(n => n, StringComparer.Ordinal).ToList();
         int landed = 0, ended = 0;
@@ -531,17 +531,13 @@ public class LiveBattleTests
     }
 
     [Fact]
-    public void ASleeperWakesByItsOwnSecondsAndUsesNothingMeanwhile()
+    public void ASleeperWakesByItsOwnSeconds()
     {
         var mine = Modern("Meganium", 50, "Tackle");
         mine.Status = StatusCondition.Sleep;
         mine.SleepTurns = 3;
         var b = Live(mine, Modern("Snorlax", 50));
-        Assert.Equal(LiveRefusal.Asleep, b.WhyNot(LiveBattle.Mine, 0));
-        var stood = b.MyBody.At;
-        b.Step(new() { StickX = 100, Move = 1 });
-        Assert.Equal(3 * 45 - 1, Until(b, () => mine.Status == StatusCondition.None));
-        Assert.Equal(stood, b.MyBody.At);
+        Assert.Equal(3 * LiveTimes.Default.Of(Timed.Sleep), Until(b, () => mine.Status == StatusCondition.None));
     }
 
     [Fact]
@@ -555,7 +551,7 @@ public class LiveBattleTests
 
         // And while it holds it stops a move as it does in a turn
         b = Live(mine, Modern("Snorlax", 50, "Swift"), mind: new Told(b => new(Move: b.Tick == 20 ? 1 : 0)));
-        Run(b, 21);
+        Until(b, () => b.FoeBody.Act != null);
         int lands = b.FoeBody.Act!.LandsAt;
         Until(b, () => b.Tick == lands - 20);
         Tell(b);
@@ -605,7 +601,7 @@ public class LiveBattleTests
         b.FoeBody.At = b.MyBody.At.Along(new(0, -1000), 150);
         b.Step();
         // A turn of getting ready is a long wind-up
-        Assert.True(b.FoeBody.Act!.Shape.WindUp > LiveMove.GetsReady);
+        Assert.True(b.FoeBody.Act!.Shape.Gathers > S);
         Tell(b);
         Until(b, () => b.MyBody.Act == null);
         Assert.Null(b.FoeBody.Act);
@@ -657,13 +653,14 @@ public class LiveBattleTests
     }
 
     [Fact]
-    public void AMoveThatWouldUseAnotherWaits()
+    public void AMoveTheEraDoesntLearnIsRefused()
     {
-        var b = Live(Modern("Clefable", 50, "Metronome", "Fissure", "Tackle"), Modern("Golem", 50));
+        var b = Live(Modern("Clefable", 50, "Instruct", "Tackle"), Modern("Golem", 50));
         Assert.Equal(LiveRefusal.NotOnTheClock, b.WhyNot(LiveBattle.Mine, 0));
-        Assert.Equal(LiveRefusal.NotOnTheClock, b.WhyNot(LiveBattle.Mine, 1));
-        Assert.Equal(LiveRefusal.None, b.WhyNot(LiveBattle.Mine, 2));
-        foreach (string effect in BattleCore.NotOnTheClock) Assert.True(BattleCore.HasMoveEffect(effect), effect);
+        Assert.Equal(LiveRefusal.None, b.WhyNot(LiveBattle.Mine, 1));
+        b.Step(new() { Move = 1 });
+        Run(b, 10);
+        Assert.Null(b.MyBody.Act);
     }
 
     [Fact]

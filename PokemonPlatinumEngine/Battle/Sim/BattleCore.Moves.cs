@@ -507,47 +507,7 @@ public sealed partial class BattleCore
             return Lost(user);
         }
 
-        if (v.Disabled != null && v.Disabled == move.Data)
-        {
-            Say(Text.Of("battle.isDisabled", ("pokemon", user.Name), ("move", move.DisplayName)));
-            Unlock(user);
-            return Lost(user);
-        }
-
-        if (v.TauntTurns > 0 && move.Category == MoveCategory.Status)
-        {
-            Say(Text.Of("battle.cantUseAfterThe", ("pokemon", user.Name), ("move", move.DisplayName)));
-            Unlock(user);
-            return Lost(user);
-        }
-
-        // Throat Chop keeps a sound move from it for two turns (plan 06 · R25)
-        if (ThroatChopped(user, move.Data))
-        {
-            Say(Text.Of("battle.cantUseBecauseOfThroatChop", ("pokemon", user.Name), ("move", move.DisplayName)));
-            Unlock(user);
-            return Lost(user);
-        }
-
-        if (IsSealed(user, move.Data))
-        {
-            Say(Text.Of("battle.cantUseTheSealed", ("pokemon", user.Name), ("move", move.DisplayName)));
-            Unlock(user);
-            return Lost(user);
-        }
-
-        if (Field.Gravity && FailsUnderGravity(move.Data))
-        {
-            Say(Text.Of("battle.cantUseBecauseOf", ("pokemon", user.Name), ("move", move.DisplayName)));
-            return Lost(user);
-        }
-
-        // (a move used as a Z-Move or a Max Move is let through: plan 06 · R21, R22)
-        if (v.HealBlockTurns > 0 && !asZMove && !v.Dynamaxed && HealBlockStops(move.Data))
-        {
-            Say(Text.Of("battle.cantUseWhileIt", ("pokemon", user.Name), ("move", move.DisplayName)));
-            return false;
-        }
+        if (KeptBack(user, move, asZMove)) return false;
 
         if (user.IsConfused)
         {
@@ -591,6 +551,63 @@ public sealed partial class BattleCore
             }
         }
         return true;
+    }
+
+    /// <summary>
+    /// What stops one move and not another, told as it does: Disable, a Taunt, Throat Chop, Imprison, Gravity, a Heal
+    /// Block. In a turn it is asked as the Pokémon comes to move; on the clock whenever something has come over a
+    /// Pokémon that is winding one up (plan 49 · LB2).
+    /// </summary>
+    private bool KeptBack(Battler user, Move move, bool asZMove)
+    {
+        var v = user.Volatile;
+        if (v.Disabled != null && v.Disabled == move.Data)
+        {
+            Say(Text.Of("battle.isDisabled", ("pokemon", user.Name), ("move", move.DisplayName)));
+            Unlock(user);
+            Lost(user);
+            return true;
+        }
+
+        if (v.TauntTurns > 0 && move.Category == MoveCategory.Status)
+        {
+            Say(Text.Of("battle.cantUseAfterThe", ("pokemon", user.Name), ("move", move.DisplayName)));
+            Unlock(user);
+            Lost(user);
+            return true;
+        }
+
+        // Throat Chop keeps a sound move from it for two turns (plan 06 · R25)
+        if (ThroatChopped(user, move.Data))
+        {
+            Say(Text.Of("battle.cantUseBecauseOfThroatChop", ("pokemon", user.Name), ("move", move.DisplayName)));
+            Unlock(user);
+            Lost(user);
+            return true;
+        }
+
+        if (IsSealed(user, move.Data))
+        {
+            Say(Text.Of("battle.cantUseTheSealed", ("pokemon", user.Name), ("move", move.DisplayName)));
+            Unlock(user);
+            Lost(user);
+            return true;
+        }
+
+        if (Field.Gravity && FailsUnderGravity(move.Data))
+        {
+            Say(Text.Of("battle.cantUseBecauseOf", ("pokemon", user.Name), ("move", move.DisplayName)));
+            Lost(user);
+            return true;
+        }
+
+        // (a move used as a Z-Move or a Max Move is let through: plan 06 · R21, R22)
+        if (v.HealBlockTurns > 0 && !asZMove && !v.Dynamaxed && HealBlockStops(move.Data))
+        {
+            Say(Text.Of("battle.cantUseWhileIt", ("pokemon", user.Name), ("move", move.DisplayName)));
+            return true;
+        }
+        return false;
     }
 
     /// <summary>
@@ -905,9 +922,7 @@ public sealed partial class BattleCore
         }
 
         // Telekinesis holds its target where every move finds it (plan 06 · R25; a one-hit knockout decided above)
-        bool aimed = (target.Volatile.LockOnTurns > 0 && target.Volatile.LockedOnBy == user.Place) || target.Volatile.TelekinesisTurns > 0 || target.Volatile.GlaiveRush;
-        if (aimed || BattleEffects.Of(user).Concat(BattleEffects.Of(target, includeAbility: !BattleEffects.Of(user).Any(e => e.IgnoresTargetAbility))).Any(e => e.MovesNeverMiss))
-            return true;
+        if (CannotMiss(user, target)) return true;
 
         if (use.Effect.SureUnder(Field.WeatherInEffect)) missed = false;
 
@@ -921,10 +936,14 @@ public sealed partial class BattleCore
         return !missed;
     }
 
+    /// <summary>Something makes a hit of anything from one Pokémon at another: a Lock-On, Telekinesis, a Glaive Rush just made, No Guard on either.</summary>
+    private static bool CannotMiss(Battler user, Battler target) =>
+        (target.Volatile.LockOnTurns > 0 && target.Volatile.LockedOnBy == user.Place) || target.Volatile.TelekinesisTurns > 0 || target.Volatile.GlaiveRush
+        || BattleEffects.Of(user).Concat(BattleEffects.Of(target, includeAbility: !BattleEffects.Of(user).Any(e => e.IgnoresTargetAbility))).Any(e => e.MovesNeverMiss);
+
     /// <summary>
-    /// The accuracy roll (<c>BattleControllerPlayer_CheckMoveHitAccuracy</c>): the move's accuracy by the stages,
-    /// then by the user's ability, the weather over the target's ability, the fog, the target's item, the user's
-    /// item and Gravity, each rounded down in turn; it hits when a roll of 100 comes out below the result.
+    /// The accuracy roll (<c>BattleControllerPlayer_CheckMoveHitAccuracy</c>): it hits when a roll of 100 comes out below
+    /// what <see cref="HitRateOf"/> gives.
     /// </summary>
     private bool Hits(MoveUse use, Battler target)
     {
@@ -936,6 +955,29 @@ public sealed partial class BattleCore
         if (Kind == BattleKind.CatchingLesson) return true;
         // From Generation 6 a Poison type's Toxic can't miss
         if (Rules.PoisonTypesNeverMissToxic && move.Category == MoveCategory.Status && move.Data.InflictStatus == StatusCondition.Toxic && user.HasType(PokemonType.Poison)) return true;
+        int rate = HitRateOf(use, target, use.Effect.AccuracyUnder(Field.WeatherInEffect, move.Accuracy));
+        user.Volatile.MicleBerry = false;
+
+        if (rng.Roll(RollKind.Accuracy, 100) >= rate) return false;
+        // A Pokémon of the player's devoted to it may dodge what would have hit (plan 10 · F7); rolled only where it can
+        int dodge = Models.Affection.DodgeChance(Models.Affection.In(target, Rules));
+        if (dodge > 0 && target != user && rng.Roll(RollKind.Affection, 100) < dodge)
+        {
+            Say(Text.Of("battle.affectionDodged", ("pokemon", target.Name)));
+            return false;
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// A move's chance to hit in hundredths: <paramref name="own"/> by the stages, then by the user's ability, the weather
+    /// over the target's ability, the fog, the target's item, the user's item and Gravity, each rounded down in turn. It rolls
+    /// nothing and uses nothing up. On the clock it is how wide the move's shape is (<see cref="LiveAimOf"/>).
+    /// </summary>
+    private int HitRateOf(MoveUse use, Battler target, int own)
+    {
+        var user = use.User;
+        var move = use.Move;
         var weather = Field.WeatherInEffect;
         var userEffects = BattleEffects.Of(user).ToList();
         bool breaks = userEffects.Any(e => e.IgnoresTargetAbility);
@@ -955,7 +997,7 @@ public sealed partial class BattleCore
         // A target that has been identified can't hide behind raised evasion
         if ((target.Volatile.Identified || target.Volatile.MiracleEye) && evasion > 0) evasion = 0;
         // Wonder Skin sets a status move's accuracy to 50 before anything else has its say (BattleCore.Abilities.cs)
-        int own = WonderSkinHolds(use, target) ? 50 : use.Effect.AccuracyUnder(weather, move.Accuracy);
+        if (WonderSkinHolds(use, target)) own = 50;
         int rate = Formulas.HitRate(own, accuracy, evasion);
 
         var userAbility = user.Ability?.Effect;
@@ -970,25 +1012,11 @@ public sealed partial class BattleCore
         if (theirHold == "AccReduce") rate = rate * (100 - BattleEffects.HoldParamOf(target)) / 100;
         if (myHold == "AccuracyUp") rate = rate * (100 + BattleEffects.HoldParamOf(user)) / 100;
         if (myHold == "AccuracyUpSlower" && target.MovedThisTurn) rate = rate * (100 + BattleEffects.HoldParamOf(user)) / 100;
-        if (user.Volatile.MicleBerry)
-        {
-            user.Volatile.MicleBerry = false;
-            rate = rate * 120 / 100;
-        }
+        if (user.Volatile.MicleBerry) rate = rate * 120 / 100;
         if (Field.Gravity) rate = rate * 10 / 6;
         rate = LaterAccuracy(use, target, rate);
         // The tale over the field (plan 46 · CP11: the Vârcolac's eclipse)
-        rate = TaleAccuracy(rate);
-
-        if (rng.Roll(RollKind.Accuracy, 100) >= rate) return false;
-        // A Pokémon of the player's devoted to it may dodge what would have hit (plan 10 · F7); rolled only where it can
-        int dodge = Models.Affection.DodgeChance(Models.Affection.In(target, Rules));
-        if (dodge > 0 && target != user && rng.Roll(RollKind.Affection, 100) < dodge)
-        {
-            Say(Text.Of("battle.affectionDodged", ("pokemon", target.Name)));
-            return false;
-        }
-        return true;
+        return TaleAccuracy(rate);
     }
 
     /// <summary>The held item's effect, unless an Embargo or Klutz has put it out of use.</summary>
@@ -1070,7 +1098,8 @@ public sealed partial class BattleCore
                 if (n > 1)
                 {
                     // The hits stop once the target is down or their user has been put to sleep (Effect Spore); Triple Kick rolls each kick
-                    if (!t.IsActive || user.Pokemon!.Status == StatusCondition.Sleep) break;
+                    // (on the clock a sleeper is only drowsy: plan 49 · LB2)
+                    if (!t.IsActive || (user.Pokemon!.Status == StatusCondition.Sleep && !IsLive)) break;
                     if (effect.EachHitRollsAccuracy && RollsEachHit(use) && !Hits(use, t))
                     {
                         hit.Disrupted = true;
@@ -1231,7 +1260,7 @@ public sealed partial class BattleCore
         if (hit.IntoSubstitute) SubstituteLines(hit);
         if (hit.IntoSubstitute) PopUnderTheDoll(hit);
         if (hit.LastCritical) Say(use.Hits.Count > 1 ? Text.Of("battle.aCriticalHitOn", ("target", t.Name)) : Text.Of("battle.aCriticalHit"));
-        if (lastPlanned || !t.IsActive || use.User.Pokemon!.Status == StatusCondition.Sleep)
+        if (lastPlanned || !t.IsActive || (use.User.Pokemon!.Status == StatusCondition.Sleep && !IsLive))
         {
             EffectivenessLine(use, hit);
             hit.MessagesTold = true;

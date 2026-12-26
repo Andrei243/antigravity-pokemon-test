@@ -66,6 +66,8 @@ A trainer's cone that sees nothing waits for plan 32 · OW6's trainers, and a pl
 
 **Every translated line** (plan 17 · N6; `Translations.cs`: a language's `text/<tag>/scripts`, `world` and `maps` files) is held to the same three rules as the English one it stands for: a line to the text box, with its speaker dropped as the language names them (the `speaker` line's own translation, or the person's `name`); an answer to its panel; a name to the faces. A script's entry that is stale (its `en` no longer the game's English) is passed over, since the game shows the English, which is held already.
 
+**The clock's table of moves** (plan 49 · LB2; `LiveMoveFiles.cs`: `live-moves.json`): a row to every move the Pokémon of the era's two Pokédexes can know and to no other, once each and in the names' order; a shape, times and a cooldown a battle can be fought by; time to get ready where the move's effect takes a turn for it and nowhere else; and a row that says why it was written by hand exactly where it isn't the rule's.
+
 ## When it finds something
 
 Fix the file. A finding is a mistake of the data unless the check is wrong, and then the check is what to fix; `ContentTests` has a world to break for it.
@@ -90,6 +92,7 @@ A room is drawn whole. An open area is drawn from its own chunks, never from the
 | `Checks.cs` | Everything in order (`Checks.All`), the game's own findings (`Checks.OfTheGame`), the flags something sets, and what people and rooms share |
 | `Overlays.cs`, `Rooms.cs`, `Scripts.cs` | The checks of each |
 | `GameContent.Open.cs`, `OpenWorlds.cs` | The open regions (plan 32 · OW5): read as the baker and the game read them, and their rules |
+| `LiveMoveFiles.cs` | The moves of a battle on the clock (plan 49 · LB2) |
 | `Lines.cs` | A line against the text box, and its characters |
 | `JsonShape.cs` | Fields a file's format doesn't have |
 | `Plans.cs` | The plans and their lettering |
