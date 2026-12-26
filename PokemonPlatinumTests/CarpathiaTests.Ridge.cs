@@ -66,6 +66,7 @@ public partial class CarpathiaTests
         Assert.False(story.Has("FLAG_CARPATHIA_RIVAL_ROAD_2"));
 
         // The Rock gym first: the badge, and Vasile gone up to Baba Dochia's rock to tell her tale
+        BringTheFlockHome(story);
         Play(CoastHost(story, "ColtulVantului_Gym"), "ColtulVantului_Gym", "Leader", "stancu");
         Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Rock"));
         Assert.True(story.Has("FLAG_CARPATHIA_STANCU_AT_ROCK"));

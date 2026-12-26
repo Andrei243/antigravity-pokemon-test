@@ -21,7 +21,9 @@ internal sealed record OpenScene(
     string? Mood = null, float MoodShare = 0f, Core.Season? Season = null, OpenBikeDraw? Bike = null,
     IReadOnlyList<SceneQuad>? Effects = null,
     // The "!" over the player, by how long it has stood (a bite on the rod), or null for none
-    float? PlayerBubble = null);
+    float? PlayerBubble = null,
+    // The things that move about the map and are nobody (plan 46 · CP21: carts), or null for none
+    IReadOnlyList<OpenThingDraw>? Things = null);
 
 /// <summary>
 /// The mount as a frame draws it (plan 30 · FM13; style guide, "Open world", "The mount"): its ride form's model, its
@@ -294,6 +296,8 @@ internal sealed class OpenRenderer
         DrawMount(scene, CharacterPass.Outline);
         DrawBike(scene, CharacterPass.Color);
         DrawBike(scene, CharacterPass.Outline);
+        DrawThings(scene, CharacterPass.Color);
+        DrawThings(scene, CharacterPass.Outline);
         // (those wholly outside the view passed over: here only, never in a shadow map or the mirror)
         figureDraw.DrawLive(context, CharacterPass.Color, scene.Time, view: view);
         figureDraw.DrawLive(context, CharacterPass.Outline, scene.Time, view: view);
@@ -464,6 +468,7 @@ internal sealed class OpenRenderer
             if (rigModel != null && i < 2) CharacterRenderer.Draw(context, rigModel, scene.Pose, root, CharacterPass.Depth);
             if (i < 2) DrawMount(scene, CharacterPass.Depth);
             if (i < 2) DrawBike(scene, CharacterPass.Depth);
+            if (i < 2) DrawThings(scene, CharacterPass.Depth);
             if (i < 2) figureDraw.DrawLive(context, CharacterPass.Depth, scene.Time, centre, radius);
             Rlgl.EnableBackfaceCulling();
             Raylib.EndMode3D();
@@ -514,6 +519,12 @@ internal sealed class OpenRenderer
         RotomBikeArt.Draw(context, bike, pass);
     }
 
+    /// <summary>The frame's moving things in a pass (style guide, "Open world", "Things that move").</summary>
+    private void DrawThings(OpenScene scene, CharacterPass pass)
+    {
+        if (scene.Things is { } things) OpenThings.Draw(context, things, pass);
+    }
+
     // ------------------------------------------------------------------ the mirror
 
     /// <summary>
@@ -561,6 +572,7 @@ internal sealed class OpenRenderer
         }
         DrawMount(scene, CharacterPass.Color);
         DrawBike(scene, CharacterPass.Color);
+        DrawThings(scene, CharacterPass.Color);
         figureDraw.DrawLive(context, CharacterPass.Color, scene.Time);
         shaders.SetMirrorClip(false, 0f);
         Raylib.EndMode3D();

@@ -72,5 +72,81 @@
         "Poneiul bate din copită și suflă. Deasupra orașului, primul cot al drumului se luminează de fulger și iar se întunecă."
       ]
     }
+  ],
+  "FlockHome": [
+    {
+      "en": [
+        "The last lamb trots in after the others. Behind it, the first drops of rain are drawing dark spots on the road."
+      ],
+      "text": [
+        "Ultimul miel intră la trap după ceilalți. În urma lui, primii stropi de ploaie lasă pete închise pe drum."
+      ]
+    },
+    {
+      "en": [
+        "Vasile"
+      ],
+      "text": [
+        "Vasile"
+      ]
+    },
+    {
+      "en": [
+        "Eight. I counted them from the door, and then I counted them again. That's not doubt, that's habit."
+      ],
+      "text": [
+        "Opt. I-am numărat din ușă, și pe urmă i-am mai numărat o dată. Nu de neîncredere, din obișnuință."
+      ]
+    },
+    {
+      "en": [
+        "You'd be surprised who can't do that. Champions, some of them. They shout. You can't shout at a lamb, or at a mountain."
+      ],
+      "text": [
+        "Te-ai mira câți nu-s în stare. Unii, chiar Campioni. Strigă. La un miel nu poți să strigi, și nici la un munte."
+      ]
+    },
+    {
+      "en": [
+        "Right. The stones have waited long enough. Whenever you're ready."
+      ],
+      "text": [
+        "Așa. Pietrele au așteptat destul. Când ești gata."
+      ]
+    }
+  ],
+  "FlockRainedOn": [
+    {
+      "en": [
+        "The rain comes over the crest all at once, and every lamb still out turns round and runs for the meadow it knows."
+      ],
+      "text": [
+        "Ploaia trece creasta dintr-odată, și toți mieii rămași pe drum se întorc și fug spre pajiștea pe care o știu."
+      ]
+    },
+    {
+      "en": [
+        "Vasile"
+      ],
+      "text": [
+        "Vasile"
+      ]
+    },
+    {
+      "en": [
+        "They've gone home without you. No harm done. A wet lamb is only a lamb that knows about rain."
+      ],
+      "text": [
+        "S-au dus acasă fără tine. Nu-i nicio pagubă. Un miel ud e doar un miel care știe ce-i ploaia."
+      ]
+    },
+    {
+      "en": [
+        "It'll blow over, it always does. When you want to try again, say so."
+      ],
+      "text": [
+        "O să treacă, trece mereu. Când vrei să mai încerci, zi-mi."
+      ]
+    }
   ]
 }

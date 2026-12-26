@@ -218,7 +218,7 @@ public partial class GameEngine
         return OpenSceneShown = new OpenScene(open.Map, V(feet), yaw, pose, look,
             V(eye), V(target), world.HeldHour ?? GameClock.Hour, OpenWeatherHere(open), (float)openUnderRock.Share, FrameClock.Now,
             body.Stance == OpenStance.Swimming, (float)openCamera.RideLens(OrbitCamera.LensFor(world.Camera.Lens)), figures, OpenWalkersOf(open, figures),
-            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike, OpenEffectsNow(), OpenBiteAge);
+            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike, OpenEffectsNow(), OpenBiteAge, OpenThingsNow());
     }
 
     private readonly List<Graphics.SceneQuad> openEffects = new();

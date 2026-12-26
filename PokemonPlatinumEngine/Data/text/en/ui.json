@@ -2223,6 +2223,7 @@
     "hooks": "HOOKS",
     "steps": "STEPS",
     "starRaid": { "felled": "FELLED", "count": "{felled}/{goal}", "clock": "TIME" },
+    "trial": { "fold": "IN THE FOLD" },
     "royale": { "rank": "RANK", "points": "POINTS", "count": "{points}/{threshold}", "tonight": "TONIGHT'S CARD",
       "card": { "onetype": "One type", "nohit": "No hit taken", "threeturns": "In three turns" } }
   },

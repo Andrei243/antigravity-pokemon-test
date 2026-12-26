@@ -539,13 +539,20 @@ internal static partial class ModernUi
     /// A raid on a Team Star base's gate (plan 34 · PD5; style guide, "Field menus and notices"), at the top right as the
     /// Safari Game's count is: the crew felled of the goal, and the clock's minutes and seconds, red in its last thirty.
     /// </summary>
-    public static void StarRaidCount(int sw, int felled, int goal, int secondsLeft)
+    public static void StarRaidCount(int sw, int felled, int goal, int secondsLeft) =>
+        CountAndClock(sw, Text.Of("field.starRaid.felled"), felled, goal, secondsLeft);
+
+    /// <summary>A Leader's trial in Carpathia's open field (plan 46 · CP21; style guide, "Field menus and notices"): the raid's panel, with what is counted named over the count.</summary>
+    public static void TrialCount(int sw, string counted, int count, int goal, int secondsLeft) =>
+        CountAndClock(sw, counted, count, goal, secondsLeft);
+
+    private static void CountAndClock(int sw, string counted, int count, int goal, int secondsLeft)
     {
         const float width = 340;
         var r = new Rectangle(sw - 32 - width, 32, width, 96);
         Panel(r, 24);
-        Label(Text.Of("field.starRaid.felled"), r.X + 28, r.Y + 18);
-        UiFonts.Draw(Text.Of("field.starRaid.count", ("felled", felled), ("goal", goal)), r.X + 28, r.Y + 44, 36, felled >= goal ? Green : Ink, UiWeight.Black);
+        Label(counted, r.X + 28, r.Y + 18);
+        UiFonts.Draw(Text.Of("field.starRaid.count", ("felled", count), ("goal", goal)), r.X + 28, r.Y + 44, 36, count >= goal ? Green : Ink, UiWeight.Black);
         Label(Text.Of("field.starRaid.clock"), r.X + 196, r.Y + 18);
         UiFonts.Draw($"{secondsLeft / 60}:{secondsLeft % 60:00}", r.X + 196, r.Y + 44, 36, secondsLeft <= 30 ? Red : Ink, UiWeight.Black);
     }

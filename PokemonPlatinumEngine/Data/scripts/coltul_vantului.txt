@@ -40,3 +40,30 @@ label Fought
   text "The pony stamps and blows. Above the town, the first bend of the road is lit white by the lightning, and dark again."
   endscene
   end
+
+
+# Vasile's round-up (ColtulVantului_Gym.Flock; OpenWorld/FlockDrive.cs), its two ends, which the game starts: every lamb in
+# the fold before the rain
+script FlockHome
+  scene "The lambs in the fold"
+  setvar VAR_CARPATHIA_FLOCK 2
+  fanfare keyitem
+  text "The last lamb trots in after the others. Behind it, the first drops of rain are drawing dark spots on the road."
+  warp "ColtulVantului_Gym" 7 4 up
+  speaker "Vasile"
+  say "Eight. I counted them from the door, and then I counted them again. That's not doubt, that's habit."
+  say "You'd be surprised who can't do that. Champions, some of them. They shout. You can't shout at a lamb, or at a mountain."
+  say "Right. The stones have waited long enough. Whenever you're ready."
+  endscene
+  end
+
+
+# The rain first, or the drive given up
+script FlockRainedOn
+  setvar VAR_CARPATHIA_FLOCK 0
+  text "The rain comes over the crest all at once, and every lamb still out turns round and runs for the meadow it knows."
+  warp "ColtulVantului_Gym" 7 4 up
+  speaker "Vasile"
+  say "They've gone home without you. No harm done. A wet lamb is only a lamb that knows about rain."
+  say "It'll blow over, it always does. When you want to try again, say so."
+  end
