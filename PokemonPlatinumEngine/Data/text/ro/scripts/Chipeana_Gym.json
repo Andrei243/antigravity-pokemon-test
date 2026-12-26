@@ -98,5 +98,71 @@
         "Fețele și-au ținut iar gândurile pentru ele. Vino mâine și întreabă-le."
       ]
     }
+  ],
+  "Faces": [
+    {
+      "en": [
+        "Octavian"
+      ],
+      "text": [
+        "Octavian"
+      ]
+    },
+    {
+      "en": [
+        "A lesson first. Six stone faces stand on the plateau over this village, and no two of them are looking at the same thing."
+      ],
+      "text": [
+        "Mai întâi, o lecție. Pe platoul de deasupra satului stau șase chipuri de piatră, și nu e unul care să privească același lucru ca altul."
+      ]
+    },
+    {
+      "en": [
+        "I've chalked four riddles on this slate. Each one means one face. Go and stand before it, and I'll know you've read it."
+      ],
+      "text": [
+        "Am scris cu creta patru ghicitori pe tăblița asta. Fiecare vorbește despre un chip. Du-te și stai în fața lui, și o să știu că l-ai citit."
+      ]
+    },
+    {
+      "en": [
+        "It's up the ramp east of the square, and there's no bell to hurry you. Will you take the slate?"
+      ],
+      "text": [
+        "Se urcă pe rampa de la răsărit de piață, și nu te zorește niciun clopoțel. Iei tăblița?"
+      ]
+    },
+    {
+      "en": [
+        "{player} took Octavian's slate. The first riddle is written on it in a neat round hand."
+      ],
+      "text": [
+        "{player} a luat tăblița lui Octavian. Prima ghicitoare e scrisă pe ea cu litere rotunde și îngrijite."
+      ]
+    },
+    {
+      "en": [
+        "Look at where each one stands, and at what it's looking at. That's all that reading is."
+      ],
+      "text": [
+        "Uită-te unde stă fiecare și la ce se uită. Asta înseamnă să citești, nimic mai mult."
+      ]
+    },
+    {
+      "en": [
+        "Still at your lesson? The answers are all up there, and they haven't moved in ten thousand years. Take the ramp."
+      ],
+      "text": [
+        "Tot la lecție? Răspunsurile sunt toate sus, și nu s-au mișcat de zece mii de ani. Ia-o pe rampă."
+      ]
+    },
+    {
+      "en": [
+        "The faces will still be there tomorrow. It's what they're best at."
+      ],
+      "text": [
+        "Chipurile or să fie tot acolo și mâine. La asta se pricep cel mai bine."
+      ]
+    }
   ]
 }

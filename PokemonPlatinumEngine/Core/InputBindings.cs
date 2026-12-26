@@ -163,6 +163,17 @@ public sealed class InputBindings
         (GameAction.Item, GameAction.Mount)
     };
 
+    /// <summary>A battle's in real time (plan 49 · LB4).</summary>
+    private static bool IsLive(GameAction action) => action is >= GameAction.LiveTarget and <= GameAction.LiveDodge;
+
+    /// <summary>What such a battle reads beside its own: the steps, the shoulders that turn its camera and the menu.</summary>
+    private static bool IsReadInALiveBattle(GameAction action) => action is GameAction.Up or GameAction.Down or GameAction.Left or GameAction.Right
+        or GameAction.PageLeft or GameAction.PageRight or GameAction.Menu;
+
+    /// <summary>Whether two actions may do with one input: the pairs above, and a battle's in real time with whatever isn't read in one.</summary>
+    private static bool MayBeShared(GameAction a, GameAction b) => MayShare.Any(p => p == (a, b) || p == (b, a))
+        || IsLive(a) && !IsLive(b) && !IsReadInALiveBattle(b) || IsLive(b) && !IsLive(a) && !IsReadInALiveBattle(a);
+
     private static ActionInputs Of(KeyboardKey[] keys, params GamepadButton[] pad) => new(keys, pad);
 
     private static KeyboardKey[] K(params KeyboardKey[] keys) => keys;
@@ -193,6 +204,13 @@ public sealed class InputBindings
         Set(GameAction.Photo, Of(K(KeyboardKey.F9), GamepadButton.MiddleLeft));
         Set(GameAction.Mount, Of(K(KeyboardKey.C), GamepadButton.RightFaceLeft));
         Set(GameAction.LetsGo, Of(K(KeyboardKey.R), GamepadButton.RightTrigger2));
+        // A battle in real time (plan 49 · LB4): the moves on the face buttons, as they lie round the button on screen
+        Set(GameAction.LiveTarget, Of(K(KeyboardKey.F), GamepadButton.LeftTrigger2));
+        Set(GameAction.LiveMove1, Of(K(KeyboardKey.One), GamepadButton.RightFaceDown));
+        Set(GameAction.LiveMove2, Of(K(KeyboardKey.Two), GamepadButton.RightFaceRight));
+        Set(GameAction.LiveMove3, Of(K(KeyboardKey.Three), GamepadButton.RightFaceLeft));
+        Set(GameAction.LiveMove4, Of(K(KeyboardKey.Four), GamepadButton.RightFaceUp));
+        Set(GameAction.LiveDodge, Of(K(KeyboardKey.Space), GamepadButton.RightTrigger2));
         return table;
     }
 
@@ -207,12 +225,15 @@ public sealed class InputBindings
                 table[(int)GameAction.Menu] = table[(int)GameAction.Menu] with { Pad = new[] { GamepadButton.RightFaceLeft } };
                 table[(int)GameAction.Item] = table[(int)GameAction.Item] with { Pad = new[] { GamepadButton.MiddleRight } };
                 table[(int)GameAction.Mount] = table[(int)GameAction.Mount] with { Pad = new[] { GamepadButton.MiddleRight } };
+                table[(int)GameAction.LiveMove3] = table[(int)GameAction.LiveMove3] with { Pad = new[] { GamepadButton.MiddleRight } };
                 break;
             case ButtonMode.LIsA:
                 // L answers as A does; the Pokétch's touch gives up its button (it keeps I), and the left page moves to the second trigger
                 table[(int)GameAction.Confirm] = table[(int)GameAction.Confirm] with { Pad = new[] { GamepadButton.RightFaceDown, GamepadButton.LeftTrigger1 } };
                 table[(int)GameAction.PoketchTouch] = table[(int)GameAction.PoketchTouch] with { Pad = Array.Empty<GamepadButton>() };
                 table[(int)GameAction.PageLeft] = table[(int)GameAction.PageLeft] with { Pad = new[] { GamepadButton.LeftTrigger2 } };
+                // (the trigger turns a live battle's camera there, so its foe is held with L)
+                table[(int)GameAction.LiveTarget] = table[(int)GameAction.LiveTarget] with { Pad = new[] { GamepadButton.LeftTrigger1 } };
                 break;
         }
         return new InputBindings(table);
@@ -269,7 +290,7 @@ public sealed class InputBindings
             for (int j = i + 1; j < actions.Length; j++)
             {
                 var (a, b) = (actions[i], actions[j]);
-                if (MayShare.Any(p => p == (a, b) || p == (b, a))) continue;
+                if (MayBeShared(a, b)) continue;
                 foreach (var key in this[a].Keys.Intersect(this[b].Keys)) found.Add(new BindingConflict(a, b, key.ToString()));
                 foreach (var button in this[a].Pad.Intersect(this[b].Pad)) found.Add(new BindingConflict(a, b, button.ToString()));
             }

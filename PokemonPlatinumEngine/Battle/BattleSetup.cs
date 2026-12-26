@@ -407,6 +407,12 @@ public sealed class BattleSetup
     public int WatchTurns { get; init; }
     public int FleeAfterTurns { get; init; }
 
+    /// <summary>
+    /// A battle in real time (plan 49 · LB4): fought on a clock (<see cref="Live.LiveBattle"/>) and shown on the wide arena.
+    /// Null, a battle of turns, unless given, and nothing of the game gives it yet (plan 49 · LB5 does, for the Lumiose era).
+    /// </summary>
+    public LiveTerms? Live { get; init; }
+
     /// <summary>The trainer's first Pokémon when it isn't the first in their party (the old constructor's foe argument).</summary>
     internal Pokemon? FirstTrainerPokemon { get; init; }
 
@@ -469,7 +475,18 @@ public sealed class BattleSetup
         EndAfterTurns = EndAfterTurns,
         WatchTurns = WatchTurns,
         FleeAfterTurns = FleeAfterTurns,
+        Live = Live,
         // (a film's take is never fought again: its director has been used, and a take is a Frontier battle, which no retry takes)
         FirstTrainerPokemon = first
     };
+}
+
+/// <summary>
+/// What a battle in real time is fought on and by (plan 49 · LB4): its arena (the plain disc unless given), whoever thinks
+/// for the other side (the game's mind unless given; <see cref="Alone"/> for nobody, a tool's), and the table of times.
+/// </summary>
+public sealed record LiveTerms(Live.LiveArena? Arena = null, Live.ILiveMind? Mind = null, Live.LiveTimes? Times = null)
+{
+    /// <summary>The other side stands still (the harness's boards of moves).</summary>
+    public bool Alone { get; init; }
 }

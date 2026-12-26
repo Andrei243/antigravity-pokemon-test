@@ -14385,6 +14385,27 @@ Our own; no game of the series sells or hides any of these garments.
 - **The carved gate** is a monument of its own over the first sitting's collision box: oak posts, a beam, carved
   openings, shut leaves and a shingle roof.
 
+## Carpathia's trials that are walked (2026-12-26, plan 46 · CP20 and CP25, their owed trials)
+
+Our own, on the chapters' section 4. Each comes before its Leader's battle, is asked for by talking to the Leader, may be tried
+again at once, and once done is never asked again; a save that holds the badge already is never asked.
+
+- **The candle walk** (Ecaterina Umbrescu; `Overworld/CandleWalk.cs`). She hands over a candle and sends the player into the
+  castle's halls (`CetateaCorbului_Halls`, three of them one after another, dark), to the altar at the far end. **Everything goes by
+  the player's steps and nothing by the clock or by chance**: a flame is 60; a step takes 1 at a walk and 4 at a run; six of the
+  dead each float to and fro on a line of their own, a tile to every step the player takes, so standing still stops them; one that
+  comes beside the candle (a tile any way) takes 20, and the halls are then empty for eight steps. Beside either of the two iron
+  candle-trees the flame is whole again and nobody breathes on it. At nought the flame is out and the player is back before
+  Ecaterina, who gives another when asked. Going back out by the halls' door gives the walk up.
+- **What it remembers** is three story variables (`VAR_CARPATHIA_CANDLE`, `_STEPS`, `_EMPTY`), so a game saved in the halls is taken
+  up as it stood, and one flag (`FLAG_CARPATHIA_CANDLE_CARRIED`). The dead stand at a `level` a step doesn't reach, so nobody is
+  ever shut in by one, and can't be spoken to.
+- **The riddles of the faces** (Octavian Chipescu; `platoul_chipurilor.txt`). He gives a slate of four riddles; each means one of the
+  plateau's six faces by where it stands and what it looks at (the one turned to the evening, the small one in the grass, the one
+  turned to the morning, the great one over the roofs; the two others mean nothing). Coming before a face with the slate asks
+  whether it is the one; a no, or a wrong yes, loses nothing. `VAR_CARPATHIA_FACES` counts them (0 not asked, 1 to 4 the riddle
+  being looked for, 5 all read). A pupil at the head of the ramp says how to look.
+
 ## Carpathia's capital (2026-12-12, plan 46 · CP24, its first sitting)
 
 - **Where the capital stands.** About 200 m east and 640 m south of the middle (x 44 to 344 along z 640), nearer the

@@ -181,7 +181,7 @@ public class ControlsPageTests
             var page = Page(new GameSettings(), GameAction.Mute);
             var settings = new GameSettings();
             Assert.Equal(GameAction.Mute, page.SelectedAction);
-            Assert.Equal(Enum.GetValues<GameAction>(), ControlsScreen.Actions);
+            Assert.Equal(Enum.GetValues<GameAction>().Where(a => !InputManager.NotReadYet.Contains(a)), ControlsScreen.Actions);
 
             page.Confirm();
             Assert.Equal(ControlsPhase.Capturing, page.Phase);

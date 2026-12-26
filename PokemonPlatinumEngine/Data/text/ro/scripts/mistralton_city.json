@@ -93,7 +93,7 @@
         "{player}, this is Skyla. She's Mistralton City's Gym Leader."
       ],
       "text": [
-        "{player}, ea e Skyla. Este Liderul de Gym din Mistralton City."
+        "{player}, ea e Skyla. Este Liderul de Arenă din Mistralton City."
       ]
     },
     {
@@ -181,7 +181,7 @@
         "So you're {player}? I'm Skyla, Mistralton's Gym Leader, and a pilot besides. Nice to meet you!"
       ],
       "text": [
-        "Deci tu ești {player}? Eu sunt Skyla, Liderul de Gym din Mistralton și pilot pe deasupra. Încântată!"
+        "Deci tu ești {player}? Eu sunt Skyla, Liderul de Arenă din Mistralton și pilot pe deasupra. Încântată!"
       ]
     },
     {
@@ -189,7 +189,7 @@
         "What's next? Will you come to my Gym and challenge me? Or will you follow the professor to the Celestial Tower and train a little?"
       ],
       "text": [
-        "Și acum? Vii la Gym-ul meu să mă provoci? Sau o urmezi pe profesoară la Turnul Celest să te antrenezi puțin?"
+        "Și acum? Vii la Arena mea să mă provoci? Sau o urmezi pe profesoară la Turnul Celest să te antrenezi puțin?"
       ]
     },
     {
@@ -215,7 +215,7 @@
         "Are you coming to my Gym? Or to the Celestial Tower? Either is fine by me!"
       ],
       "text": [
-        "Vii la Gym-ul meu? Sau la Turnul Celest? Oricare e bun pentru mine!"
+        "Vii la Arena mea? Sau la Turnul Celest? Oricare e bun pentru mine!"
       ]
     }
   ],

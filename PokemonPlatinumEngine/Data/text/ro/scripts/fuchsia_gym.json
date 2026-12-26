@@ -13,7 +13,7 @@
         "So you found the real me. Not bad! My father taught me every trick a ninja knows, and now this Gym is mine."
       ],
       "text": [
-        "Deci ai găsit-o pe adevărata eu. Nu-i rău! Tata m-a învățat toate trucurile unui ninja, iar acum Gymul ăsta e al meu."
+        "Deci ai găsit-o pe adevărata eu. Nu-i rău! Tata m-a învățat toate trucurile unui ninja, iar acum Arena asta e a mea."
       ]
     },
     {
@@ -255,7 +255,7 @@
         "Welcome to my Gym, challenger. ...Hmm, my voice gives me away, doesn't it?"
       ],
       "text": [
-        "Bun venit în Gymul meu, provocatorule. ...Hmm, vocea mă dă de gol, nu?"
+        "Bun venit în Arena mea, provocatorule. ...Hmm, vocea mă dă de gol, nu?"
       ]
     },
     {
@@ -331,7 +331,7 @@
         "You've reached the end of the Gym. Prepare to face Janine! ...Gotcha!"
       ],
       "text": [
-        "Ai ajuns la capătul Gymului. Pregătește-te s-o înfrunți pe Janine! ...Te-am prins!"
+        "Ai ajuns la capătul Arenei. Pregătește-te s-o înfrunți pe Janine! ...Te-am prins!"
       ]
     },
     {
@@ -433,7 +433,7 @@
         "Fuchsia City Pokémon Gym\nLeader: Janine"
       ],
       "text": [
-        "Gymul Pokémon din Fuchsia City\nLider: Janine"
+        "Arena Pokémon din Fuchsia City\nLider: Janine"
       ]
     },
     {
@@ -441,7 +441,7 @@
         "Fuchsia City Pokémon Gym\nLeader: Janine\nWinning trainers: {player}"
       ],
       "text": [
-        "Gymul Pokémon din Fuchsia City\nLider: Janine\nAntrenori câștigători: {player}"
+        "Arena Pokémon din Fuchsia City\nLider: Janine\nAntrenori câștigători: {player}"
       ]
     }
   ]

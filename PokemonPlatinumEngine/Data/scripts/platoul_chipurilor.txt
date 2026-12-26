@@ -3,7 +3,9 @@
 # cliff's edge: the chapters' I-3, where Ruxandra shows the zburător's way off the heights at two badges (her flag,
 # FLAG_CARPATHIA_RUXANDRA_AT_FACES, set by the market's scene in ochisoara.txt; VAR_CARPATHIA_ZBURATOR: 0 not yet, 1
 # shown), and Octavian Chipescu's Zmeu's tale after his badge (FLAG_CARPATHIA_CHIPESCU_AT_FACES, set in
-# Chipeana_Gym.txt). The glide itself is FLAG_CARPATHIA_GLIDE, which OpenWorld/OpenGrants.cs reads. The lines are our own.
+# Chipeana_Gym.txt). Before his badge the faces
+# are his trial: the riddles of his slate (VAR_CARPATHIA_FACES, Chipeana_Gym.txt's header), each read by standing before
+# the face it means, in the ring of ground before each of the six. The glide itself is FLAG_CARPATHIA_GLIDE, which OpenWorld/OpenGrants.cs reads. The lines are our own.
 
 
 # I-3: in before the great face with two badges and Ruxandra waiting
@@ -59,4 +61,115 @@ script ZmeuTale
   clearflag FLAG_CARPATHIA_CHIPESCU_AT_FACES
   hide chipescu_faces
   endscene
+  end
+
+
+# Octavian's trial, the riddles of the faces. The riddle the slate is at, read out
+script ReadTheSlate
+  if var VAR_CARPATHIA_FACES == 1 goto First
+  if var VAR_CARPATHIA_FACES == 2 goto Second
+  if var VAR_CARPATHIA_FACES == 3 goto Third
+  text "The slate says: I count the chimneys of the village every night, and nobody down there has ever seen the back of my head."
+  return
+label First
+  text "The slate says: I have watched every evening there ever was, and I have never once seen a morning."
+  return
+label Second
+  text "The slate says: I am the smallest of my family, and I have been up to my chin in grass since spring."
+  return
+label Third
+  text "The slate says: I turned my back on the others, so that I would be the first to wish the sun good morning."
+  return
+
+
+# Before any of the faces with the slate in hand: its riddle, and whether this is the one; anything but a yes ends the talk
+script AskTheFace
+  if var VAR_CARPATHIA_FACES == 0 end
+  if var VAR_CARPATHIA_FACES >= 5 end
+  call ReadTheSlate
+  speaker none
+  ask "Is this the face it means?"
+  if no end
+  return
+
+
+# A face the riddle doesn't mean
+script WrongFace
+  text "You hold the slate up to the stone. The stone looks past it, at something else entirely. It isn't this one."
+  end
+
+# The face in the middle of the terrace, turned to the west: the first riddle's
+script FaceOfTheEvening
+  call AskTheFace
+  if var VAR_CARPATHIA_FACES == 1 goto Right
+  call WrongFace
+label Right
+  text "Chalked behind the stone's ear, where only someone standing here would look: 'Good. It never turns round. Next!'"
+  setvar VAR_CARPATHIA_FACES 2
+  sound use_ember
+  call ReadTheSlate
+  end
+
+# The small one by the long grass: the second's
+script FaceInTheGrass
+  call AskTheFace
+  if var VAR_CARPATHIA_FACES == 2 goto Right
+  call WrongFace
+label Right
+  text "Chalked under the stone's chin, down among the grass: 'Good. Mind the Babut. Next!'"
+  setvar VAR_CARPATHIA_FACES 3
+  sound use_ember
+  call ReadTheSlate
+  end
+
+# The one in the south, turned to the east: the third's
+script FaceOfTheMorning
+  call AskTheFace
+  if var VAR_CARPATHIA_FACES == 3 goto Right
+  call WrongFace
+label Right
+  text "Chalked along the stone's cheek, where the sun comes first: 'Good. One more, and it's the one you should know best.'"
+  setvar VAR_CARPATHIA_FACES 4
+  sound use_ember
+  call ReadTheSlate
+  end
+
+# The great face at the cliff's edge, from behind it: the fourth's
+script FaceOverTheRoofs
+  call AskTheFace
+  if var VAR_CARPATHIA_FACES == 4 goto Right
+  call WrongFace
+label Right
+  fanfare keyitem
+  text "Chalked low on the great face's neck: 'Well read. Now come down, and we'll see what they saw in you.'"
+  setvar VAR_CARPATHIA_FACES 5
+  text "{player} has read all four of Octavian's faces! He's waiting down in his gym."
+  end
+
+# The one in the west, which looks north with its brothers: no riddle's
+script FaceOfTheWest
+  call AskTheFace
+  call WrongFace
+  end
+
+# The one in the east, the same: no riddle's
+script FaceOfTheEast
+  call AskTheFace
+  call WrongFace
+  end
+
+
+# One of Octavian's pupils at the head of the ramp, who has done the lesson herself
+script Pupil
+  face pupil_faces player
+  speaker "Schoolgirl"
+  if var VAR_CARPATHIA_FACES >= 5 goto Read
+  if var VAR_CARPATHIA_FACES >= 1 goto Reading
+  say "Mr. Chipescu makes us all read the faces before he'll teach us anything else. I got the grass one wrong twice."
+  end
+label Reading
+  say "You've got the slate! Don't guess. Go round the front of each one, turn your back to it, and see what it sees."
+  end
+label Read
+  say "You read all four? Then you're ready for him. He gives a gold star for it, but only if you ask."
   end

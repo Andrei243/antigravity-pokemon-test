@@ -34,7 +34,7 @@ internal readonly record struct ArenaSpec(BattleArena Kind, PokemonType? Theme =
 /// mountains, dunes and mesas, a room, a gym or League hall themed on its type, or the sea floor's kelp and rock. All of it is static geometry
 /// in the smooth battle style: vertex gradients and soft textures, GPU-free until it is uploaded.
 /// </summary>
-internal static class BattleArenas
+internal static partial class BattleArenas
 {
     private static readonly Vector3 Enemy = BattleStage.EnemySpot, Player = BattleStage.PlayerSpot;
     private const float EnemyRadius = BattleStage.EnemyPlatformRadius, PlayerRadius = BattleStage.PlayerPlatformRadius;

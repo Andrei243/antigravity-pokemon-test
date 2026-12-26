@@ -1930,6 +1930,20 @@ A Pokémon that has put a winter mask on (CP13's `MaskWorn`; the screen's `Pokem
 - **Drawn** in the same three passes as its wearer, right after it and under the same flash: a send-out's light, a silhouette and a condition's cast colour the mask too. Its outline is a shell of its own (0.022 *W* out), so it is about as thick as the body's on a head of middling size. It is not drawn while the masks are still being made (a worker makes the four as a battle is prepared, from the cache after the first time).
 - **Nothing in battle plays** as a mask goes on beyond CP13's sound: it is there from the line that says so.
 
+### A battle in real time (plan 49 · LB4)
+
+The Lumiose era's battles on a clock. Everything is told by `LiveView` (GPU-free) and drawn by `BattleRenderer.Live.cs`, `LiveArenas.cs`, `LiveShapes.cs` and `ModernUi.Live.cs`; a battle of turns uses none of it.
+
+- **Scale**: one unit is a metre. A Pokémon stands at its own height, never under half a metre, and past two metres each further metre counts 0.3, up to 3.6. People are the grown kit at their own size. Bodies stand between the clock's last two ticks, so nobody jumps from frame to frame; one set down elsewhere at once slides there with a half-life of 45 ms.
+- **The arena**: a disc fourteen metres across on the place's own ground, with a floor of its own inside a low kerb with a stud every fifteen degrees. The kind's scenery stands on all four sides, from 7.2 m past the kerb, so that the camera never stands in it. No platforms.
+- **The camera** is high (the user's choice of 2026-12-24): 3.9 m behind the trainer, half a metre to their right and 4.7 m up, a lens of 46°, looking half way to the foe and never nearer than 2.5 m ahead. It goes back and up for a foe further than seven metres or taller than 1.6. While the foe is held it turns to it (half-life 0.14 s); let go, the shoulders turn it, 100° a second.
+- **The filling glow** (the user's choice of 2026-12-24) is a move's shape on the ground: an outline in its type's dark tone and a glow that fills it from its user outward, its bright front reaching the far edge as the move lands. Under the outline lies a wider line, pale round the player's own and red round the foe's. While its user only gets ready the outline alone is there, dashed and running. It fades in 0.2 s after the landing, 0.12 s when it comes to nothing. A shape is drawn exactly where it hits. A move for its user alone lays none.
+- **A move's effect** (plan 25's) begins 0.35 s before the landing, so that it lands with it, and goes from its user to the shape. Whether it hits is known only then: on bare ground it is a puff. A body carried by its move is seen going over the last quarter of a second. One that is struck is lit white in turns and never flickers out of sight.
+- **What lies on a side** (hazards, screens, terrains) goes with that side's Pokémon, on ground a metre and a half round; weather fills the arena.
+- **The HUD**: the four moves round the side-step's button at the lower right, placed as a pad's face buttons, in their type's colours, each with its key on a cap. A move away is dark with its seconds and a ring that closes as it comes back; the one under way has a gold ring; one the rules refuse is dark with an empty ring. The foe's name, level and HP are over its head, edged in gold while it is held. The player's Pokémon is in a box at the lower left, against a wild Pokémon with three rings for the trainer's hits, or STUNNED.
+- **The feed**: no text box. The log's lines stand over the player's box, three at most, each up for 3.6 s and fading over its last 0.6. Nothing waits for a press; a move that doesn't fit is asked about once the battle is over.
+- **The trainer hit**: the picture's edge reddens and clears in 0.8 s (a quarter as strong under REDUCE FLASHES).
+
 ### Light, shadow and grading (day)
 
 | Setting | Value |
@@ -2627,6 +2641,15 @@ Plan 46 · CP23, its second sitting (`Models/CalusDance.cs`, `UI/CalusScreen.cs`
 - **The card**: top left, a panel 460 by 110 with THE CĂLUȘ in Black 34 and STEPS with the steps danced over those wanted, Green once enough.
 - **The brief**: the floor dimmed (alpha 120), a panel 1120 by 500 with the title in Black 44, the four steps' arrows on red discs of 40 and three lines of how in Bold 30, Muted.
 - **The end**: the floor dimmed, a panel 900 by 260 with its top 330 over the screen's bottom edge, DANCED! in Green or OUT OF STEP in Muted at Black 56, the steps danced in Bold 30, and the hint once it has stood 0.6 s.
+
+### The candle walk
+
+Plan 46 · CP25, Ecaterina Umbrescu's trial (`Overworld/CandleWalk.cs`, `Core/GameEngine.CandleWalk.cs`, `ModernUi.CandleInHand`). The castle's halls, walked in the field.
+
+- **The dark** is a cave's (`Darkness`), its reach the flame's: 4.4 tiles by a whole flame down to 1.6 by the last of one, eased at 4 tiles a second; Flash doesn't lift it. The altar's candles do: from the player outward at 12 tiles a second.
+- **In a room stood in** ("Rooms in the round") the light is a round one about the player's middle, four fifths as tall as it is wide: the circle of the floor every other dark place shows lies there as a flat band across their knees.
+- **The candle in the corner**: a dark disc of 56 at the bottom left, its middle 84 in and up, ringed 3 wide in (255, 206, 96), and in (232, 96, 72) from a third of the flame down; on it a cream candle on a brass dish, 36 tall when whole and 10 at the last, with an orange flame that sways and shrinks with it.
+- **The halls** wear the Ghost gym's room; the two iron candle-trees that light the flame again are the palace's (`candles`). The dead are Strigoion.
 
 ### The choir
 

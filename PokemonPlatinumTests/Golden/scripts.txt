@@ -3304,38 +3304,19 @@ way -
 === CetateaCorbului_Gym.Leader
 from Ecaterina at 7,3 of CetateaCorbului_Gym
 way 0
-  Ecaterina> Shh. Listen. Every hall in this castle has a draught, and every draught has a voice. Tonight they're all talking about you.
-  Ecaterina> I'm Ecaterina Umbrescu. I keep the chapel, and the candles, and whatever comes to warm its hands at them.
-  Ecaterina> Professor Lupescu taught me to write down what the old ones say. She never said anything about battling them. Let's see how it goes.
-  Ecaterina> The candles are all leaning toward you. That only happens when they've made up their minds.
-  > Lucas received the Ghost Badge from Ecaterina!
-  > Ecaterina pinches out the candles one by one until only the chapel's high window is bright. The moon is coming up over the crag.
-  Ecaterina> There's a land, the old women say, where there's no sun at all, only a dark sky and the dogs of the dark that live under it.
-  Ecaterina> The king of that land sends his vârcolaci up to eat the moon. They bite, and the moon goes red and thin, and everyone below bangs on pots.
-  Ecaterina> But the moon is too hot to hold, or too cold. They always let go. It always comes back whole. That's the part the old women like best.
-  Ecaterina> Tell it in a battle and the light goes out of the field. The dark ones fight harder for it, and nobody can quite see where to strike.
-  > Lucas learned the tale of the Vârcolac!
-  > It was written into the Book of Tales.
-  Ecaterina> I see the lights in the keep upstairs at all hours. Zenith says it's restoration. Nobody restores a castle at three in the morning.
-  * scene CetateaCorbului_Gym.Ecaterina
-  * battle carpathia_umbrescu_b0 Won
-  * fanfare FanfareBadge
-  * defeat carpathia_gym_trainer_veta
-  * defeat carpathia_gym_trainer_iacob
-  * endscene
-  * scene CetateaCorbului_Gym.The Varcolacs tale
-  * fanfare FanfareKeyItem
-  * endscene
-  + FLAG_TALE_VARCOLAC
-  + beaten carpathia_gym_trainer_iacob
-  + beaten carpathia_gym_trainer_veta
-  + beaten carpathia_umbrescu_b0
-  = badges Carpathia 0 -> 100000
-  + seen CetateaCorbului_Gym.Ecaterina
-  + seen CetateaCorbului_Gym.The Varcolacs tale
+  Ecaterina> Before anyone battles me, the old ones want a look at them. There's a door behind the altar, and halls behind the door.
+  Ecaterina> Carry a candle through the halls to the far altar. The dead will come to blow it out. It's the only game they have left.
+  Ecaterina> Walk, don't run: a flame hates hurry. The iron candle-trees will light it again, and nobody breathes on it beside one.
+  Ecaterina> They drift a step when you take a step, and stop when you stop. Will you take the candle?
+  ? They drift a step when you take a step, and stop when you stop. Will you take the candle? = Yes
+  * warp CetateaCorbului_Halls 8 24
+  = VAR_CARPATHIA_CANDLE 0 -> 60
 way 1, from answer 1
-  * battle carpathia_umbrescu_b0 Lost
-  * scene over, unseen
+  Ecaterina> Wise, some would say. The candle's on the ledge there. It isn't going anywhere, and neither are they.
+  ? They drift a step when you take a step, and stop when you stop. Will you take the candle? = No
+=== CetateaCorbului_Halls.Altar
+from the trigger at 6,3 of CetateaCorbului_Halls
+way -
 === CetateaCorbului_Keep1F.Rival
 from {rival} at 8,9 of CetateaCorbului_Keep1F
 way -
@@ -3359,26 +3340,16 @@ way -
 === Chipeana_Gym.Leader
 from Octavian at 7,3 of Chipeana_Gym
 way 0
-  Octavian> Good morning. I teach Chipeana's children to read, and I argue with Ilie Sorescu about the sky. He's wrong, mostly.
-  Octavian> The faces have been looking down at this village for longer than there have been clocks. Let's see what they see in you!
-  Octavian> Well read. You saw the end of the lesson before I did. That's the Psychic Badge, fairly won.
-  > Lucas received the Psychic Badge from Octavian!
-  Octavian> Every leader keeps a tale. Mine is told under the great face on the plateau. Take the ramp from the square. I'll be there.
-  * scene Chipeana_Gym.Octavian
-  * battle carpathia_chipescu_b0 Won
-  * fanfare FanfareBadge
-  * defeat carpathia_gym_trainer_sorin
-  * defeat carpathia_gym_trainer_ileana
-  * endscene
-  + FLAG_CARPATHIA_CHIPESCU_AT_FACES
-  + beaten carpathia_chipescu_b0
-  + beaten carpathia_gym_trainer_ileana
-  + beaten carpathia_gym_trainer_sorin
-  = badges Carpathia 0 -> 1000000
-  + seen Chipeana_Gym.Octavian
+  Octavian> A lesson first. Six stone faces stand on the plateau over this village, and no two of them are looking at the same thing.
+  Octavian> I've chalked four riddles on this slate. Each one means one face. Go and stand before it, and I'll know you've read it.
+  Octavian> It's up the ramp east of the square, and there's no bell to hurry you. Will you take the slate?
+  > Lucas took Octavian's slate. The first riddle is written on it in a neat round hand.
+  Octavian> Look at where each one stands, and at what it's looking at. That's all that reading is.
+  ? It's up the ramp east of the square, and there's no bell to hurry you. Will you take the slate? = Yes
+  = VAR_CARPATHIA_FACES 0 -> 1
 way 1, from answer 1
-  * battle carpathia_chipescu_b0 Lost
-  * scene over, unseen
+  Octavian> The faces will still be there tomorrow. It's what they're best at.
+  ? It's up the ramp east of the square, and there's no bell to hurry you. Will you take the slate? = No
 === Circhester_Stadium.GymGuide
 from Gym Guide at 2,7 of Circhester_Stadium
 way -

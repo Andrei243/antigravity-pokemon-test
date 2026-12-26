@@ -47,6 +47,7 @@
 //   dotnet run --project tools/ShotHarness -- <output dir> ways               the ways to play (plan 13): the level cap and the line a battle says when it holds a Pokémon back, Roark under Normal and under Challenge
 //   dotnet run --project tools/ShotHarness -- <output dir> fulldex            the game with every species in it: the start's steps, the National Pokédex walked whole, the boxes full, a save of it all, forty battles, with the memory and what is held after each
 //   dotnet run --project tools/ShotHarness -- <output dir> stage              plan 42 · PS1: props worn on a species of each body plan (sh04_body_<plan>); not part of `all`
+//   dotnet run --project tools/ShotHarness -- <output dir> live [moves [move ...]]   plan 49 · LB4: a battle in real time through the game's own face, its arenas, and boards of the era's moves from its camera; not part of `all`
 //   dotnet run --project tools/ShotHarness -- <output dir> skips              no shots: four of the story's scenes played and then skipped by the hold (plan 12 · Q20), with what each way left told side by side
 //   dotnet run --project tools/ShotHarness -- <output dir> play [minutes] [seed] [--keys] [--past-opening]   the playthrough bot (plan 16 · T7) from the bedroom, a shot at each first arrival and play.md; --keys the key fuzzer
 //   dotnet run --project tools/ShotHarness -- <output dir> run <file.scn> [...]   scenarios (plan 16 · T17), each a written file of lines played on a game afresh; serve keeps the engine warm and plays every file written into <output dir>/inbox; scenarios plays the kept ones
@@ -262,6 +263,8 @@ if (mode == "freewalk") h.FreeWalkMode();
 if (mode == "openproto") h.OpenPrototypeMode();
 // Plan 49 · LB0: the prototype of battles in real time, nothing of it in the game (not part of all)
 if (mode == "liveproto") h.LiveProtoMode();
+// Plan 49 · LB4: a battle in real time through the game's own face, its arenas and boards of moves from its camera (not part of all)
+if (mode == "live") h.LiveMode();
 // Plan 32 · OW8: the open world's renderer I, the game's own, on the open test world
 if (mode == "open") h.OpenMode();
 // Plan 46 · CP17: Carpathia's seven ways of building and the castle on its crag, on a lab world of their own (not part of all)

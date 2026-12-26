@@ -146,5 +146,55 @@
         "Bătrânii sunt mulțumiți. Vino mâine seară, o să vrea s-o mai vadă."
       ]
     }
+  ],
+  "Candle": [
+    {
+      "en": [
+        "Ecaterina"
+      ],
+      "text": [
+        "Ecaterina"
+      ]
+    },
+    {
+      "en": [
+        "Before anyone battles me, the old ones want a look at them. There's a door behind the altar, and halls behind the door."
+      ],
+      "text": [
+        "Înainte să se lupte cineva cu mine, bătrânii vor să-l vadă la față. În spatele altarului e o ușă, iar în spatele ușii sunt sălile."
+      ]
+    },
+    {
+      "en": [
+        "Carry a candle through the halls to the far altar. The dead will come to blow it out. It's the only game they have left."
+      ],
+      "text": [
+        "Du o lumânare prin săli până la altarul din capăt. Morții or să vină să ți-o stingă. E singurul joc care le-a mai rămas."
+      ]
+    },
+    {
+      "en": [
+        "Walk, don't run: a flame hates hurry. The iron candle-trees will light it again, and nobody breathes on it beside one."
+      ],
+      "text": [
+        "Mergi, nu alerga: flăcării nu-i place graba. Sfeșnicele de fier ți-o aprind la loc, și lângă ele nu suflă nimeni în ea."
+      ]
+    },
+    {
+      "en": [
+        "They drift a step when you take a step, and stop when you stop. Will you take the candle?"
+      ],
+      "text": [
+        "Ei plutesc un pas când faci tu un pas și se opresc când te oprești. Iei lumânarea?"
+      ]
+    },
+    {
+      "en": [
+        "Wise, some would say. The candle's on the ledge there. It isn't going anywhere, and neither are they."
+      ],
+      "text": [
+        "Înțelept, ar zice unii. Lumânarea e acolo, pe pervaz. Nu pleacă nicăieri, și nici ei."
+      ]
+    }
   ]
 }
