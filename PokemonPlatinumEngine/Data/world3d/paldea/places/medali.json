@@ -35,6 +35,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the great coin", "min": [-156.24, 12.0, -687.01], "max": [-150.94, 18.5, -685.31]},
     // The town filled out (2026-12-25)
     {"name": "a tenement of the town, 1", "min": [-172.0, 11.5, -692.5], "max": [-158.0, 24.0, -679.5], "building": {"kind": "apartments", "town": "townhouse", "storeys": 3}},
     {"name": "the treasure eatery shop of the town, 2", "min": [-203.0, 11.5, -674.0], "max": [-193.0, 21.0, -662.0], "building": {"kind": "shop", "town": "paldea", "storeys": 2, "sign": "TREASURE EATERY", "faces": "right"}},
@@ -125,6 +127,8 @@
     { "at": [-110, -700], "kind": "pine" }
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the great coin", "kind": "greatCoin", "min": [-156.59, 12.0, -687.36], "max": [-150.59, 18.6, -684.96]},
     // The town filled out (2026-12-25)
     {"name": "the fountain 1", "kind": "fountain", "min": [-161.19, 12.0, -671.68], "max": [-154.19, 17.0, -664.68]},
     {"name": "a stall 2", "kind": "marketStall", "min": [-154.32, 12.0, -683.53], "max": [-150.22, 15.0, -680.33], "faces": "up"},

@@ -28,6 +28,8 @@
     { "name": "nemona_at_the_gate", "box": { "min": [-12, 10, -306], "max": [12, 16, -300] }, "script": "NemonaAtTheGate", "var": "VAR_PALDEA_STORY", "value": 5 }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bandstand, red", "min": [-39.91, 12.0, -350.98], "max": [-32.61, 19.3, -343.68]},
     { "name": "the academy", "min": [-20, 21.5, -376], "max": [20, 34, -359], "building": { "kind": "hall", "town": "paldea", "sign": "ACADEMY", "storeys": 3 } },
     { "name": "the Pokémon Center by the plaza", "min": [30, 11.5, -342], "max": [44, 18, -328], "building": { "kind": "pokemonCenter", "town": "paldea" } },
     { "name": "the boutique by the plaza", "min": [-44, 11.5, -342], "max": [-30, 18, -328], "building": { "kind": "shop", "town": "paldea", "sign": "BOUTIQUE" } },
@@ -74,6 +76,8 @@
     { "name": "the bench by the plane tree", "min": [-17, 12, -335.6], "max": [-15, 13, -335] }
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bandstand, red", "kind": "bandstand", "min": [-40.26, 12.0, -351.33], "max": [-32.26, 19.4, -343.33]},
     // Over the academy's own hall (whose solid it doesn't hold, so the hall is drawn behind it)
     { "name": "the academy's front", "kind": "academyFront", "min": [-21, 21.5, -364.6], "max": [21, 50, -358.4] },
     { "name": "the city wall, west", "kind": "curtainWall", "min": [-88, 10.5, -302], "max": [-10, 15.5, -300] },

@@ -88,6 +88,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bandstand, copper", "min": [201.99, 4.0, 611.58], "max": [209.29, 11.3, 618.88]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a stall, 1 by the way", "min": [242.08, 4.01, 754.51], "max": [246.08, 6.95, 757.61]},
     {"name": "a stall, 2 by the way", "min": [274.87, 4.01, 670.21], "max": [277.97, 6.95, 674.21]},
@@ -229,6 +231,8 @@
   // Monuments (plan 46 · CP24, the capital's looks; style guide, "Open world", "Monuments"): drawn only, each over the
   // solids that are its collision
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bandstand, copper", "kind": "bandstand", "min": [201.64, 4.0, 611.23], "max": [209.64, 11.4, 619.23]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a stall, 1 by the way", "kind": "marketStall", "min": [242.03, 4.0, 754.46], "max": [246.13, 7.0, 757.66], "faces": "up"},
     {"name": "a stall, 2 by the way", "kind": "marketStall", "min": [274.82, 4.0, 670.16], "max": [278.02, 7.0, 674.26], "faces": "left"},

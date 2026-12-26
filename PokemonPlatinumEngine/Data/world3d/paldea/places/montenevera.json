@@ -30,6 +30,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bandstand, snow", "min": [332.09, 12.0, -929.22], "max": [339.39, 19.3, -921.92]},
     // The town filled out (2026-12-25)
     {"name": "a house of the town, 1", "min": [305.5, 11.5, -962.5], "max": [318.5, 21.0, -951.5], "building": {"kind": "house", "town": "snow", "storeys": 2}},
     {"name": "a house of the town, 2", "min": [319.0, 11.5, -941.0], "max": [329.0, 18.0, -931.0], "building": {"kind": "house", "town": "snow", "storeys": 1, "faces": "up"}},
@@ -108,6 +110,8 @@
     {"name": "fall_7", "kind": "Waterfall", "at": [276, 11.82, -906], "size": 1.24}
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bandstand, snow", "kind": "bandstand", "min": [331.74, 12.0, -929.57], "max": [339.74, 19.4, -921.57]},
     // The town filled out (2026-12-25)
     {"name": "a stall 1", "kind": "marketStall", "min": [312.51, 12.0, -969.65], "max": [316.61, 15.0, -966.45], "faces": "up"},
     {"name": "a stall 2", "kind": "marketStall", "min": [334.93, 12.0, -958.36], "max": [339.03, 15.0, -955.16], "faces": "up"},

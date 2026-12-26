@@ -32,6 +32,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the anchor", "min": [1354.36, 4.0, 883.18], "max": [1358.06, 9.5, 885.08]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a bench, 3 by the way", "min": [1416.59, 4.01, 871.76], "max": [1418.49, 4.95, 872.36]},
     {"name": "a bench, 4 by the way", "min": [1377.1, 4.01, 811.8], "max": [1377.7, 4.95, 813.7]},
@@ -55,6 +57,8 @@
   // (plan 46, the CP fixes) the old casino in the capital's limestone (style guide, "The coast and the delta"), and the
   // harbour: a quay wall standing in the deepened basin, a jetty out into it, bollards on the quay, fishing boats moored
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the anchor", "kind": "anchorStone", "min": [1354.01, 4.0, 882.83], "max": [1358.41, 9.6, 885.43]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a washing line, 1 by the way", "kind": "washingLine", "min": [1299.67, 4.0, 878.37], "max": [1304.67, 6.1, 879.17], "faces": "up"},
     {"name": "a washing line, 2 by the way", "kind": "washingLine", "min": [1388.42, 4.0, 864.1], "max": [1393.42, 6.1, 864.9]},

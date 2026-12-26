@@ -27,6 +27,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bandstand, red", "min": [-320.36, 52.0, -591.21], "max": [-313.06, 59.3, -583.91]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a house of the village, 1", "min": [-337.95, 50.78, -525.96], "max": [-328.95, 58.78, -515.96], "building": {"kind": "house", "town": "wooden", "faces": "left"}},
     {"name": "a house of the village, 2", "min": [-370.8, 50.89, -530.01], "max": [-360.8, 58.89, -520.01], "building": {"kind": "house", "town": "wooden", "faces": "right"}},
@@ -112,6 +114,8 @@
     { "name": "the pines north of the gym", "polygon": [[-300, -616], [-282, -606], [-276, -636], [-300, -642]], "spacing": 6, "fill": 0.6, "pines": 0.9, "seed": 815 }
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bandstand, red", "kind": "bandstand", "min": [-320.71, 52.0, -591.56], "max": [-312.71, 59.4, -583.56]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a well, 1 by the way", "kind": "well", "min": [-354.91, 51.61, -522.97], "max": [-352.51, 54.51, -520.57], "faces": "right"},
     {"name": "a fence, 2 by the way", "kind": "fence", "min": [-348.74, 52.0, -546.29], "max": [-348.24, 53.2, -542.29], "faces": "right"},

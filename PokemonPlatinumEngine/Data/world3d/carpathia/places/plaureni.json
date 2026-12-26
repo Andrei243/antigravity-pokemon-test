@@ -18,6 +18,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the old anchor", "min": [1317.24, 1.22, 596.76], "max": [1320.54, 6.12, 598.46]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a house of the village, 1", "min": [1293.99, 0.03, 553.52], "max": [1302.99, 5.63, 560.52], "building": {"kind": "house", "town": "delta"}},
     {"name": "a house of the village, 2", "min": [1307.46, 0.2, 551.55], "max": [1316.46, 5.8, 558.55], "building": {"kind": "house", "town": "delta"}},
@@ -112,6 +114,8 @@
     { "at": [1300, 528], "kind": "round", "size": 0.8 }
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the old anchor", "kind": "anchorStone", "min": [1316.89, 1.22, 596.41], "max": [1320.89, 6.22, 598.81]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a washing line, 1 by the way", "kind": "washingLine", "min": [1344.54, 1.2, 593.95], "max": [1345.34, 3.3, 598.95], "faces": "left"},
     {"name": "a washing line, 2 by the way", "kind": "washingLine", "min": [1348.58, 1.2, 593.61], "max": [1349.38, 3.3, 598.61], "faces": "left"},

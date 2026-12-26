@@ -46,6 +46,8 @@
     { "name": "hammerlocke_stadium_shut", "box": { "min": [60, 23, -1239], "max": [68, 30, -1237] }, "script": "StadiumShut" }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bronze knight", "min": [35.66, 26.0, -1195.06], "max": [38.56, 33.5, -1192.16]},
     // The town filled out (2026-12-25)
     {"name": "a house of the town, 1", "min": [25.0, 25.5, -1244.0], "max": [35.0, 35.0, -1234.0], "building": {"kind": "house", "town": "halfTimber", "storeys": 2}},
     {"name": "a house of the town, 2", "min": [6.0, 25.5, -1232.5], "max": [18.0, 35.0, -1221.5], "building": {"kind": "house", "town": "stone", "storeys": 2}},
@@ -148,6 +150,8 @@
     {"name": "fall_3", "kind": "Waterfall", "at": [36, 25.82, -1164], "size": 1.1}
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bronze knight", "kind": "knightStatue", "min": [35.31, 26.0, -1195.41], "max": [38.91, 33.6, -1191.81]},
     // The town filled out (2026-12-25)
     {"name": "a stall 1", "kind": "marketStall", "min": [37.37, 26.0, -1200.95], "max": [40.57, 29.0, -1196.85], "faces": "left"},
     {"name": "a stall 2", "kind": "marketStall", "min": [35.62, 26.0, -1189.12], "max": [39.72, 29.0, -1185.92], "faces": "up"},

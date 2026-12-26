@@ -31,6 +31,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the stair of basins", "min": [-450.72, 12.0, -701.66], "max": [-441.92, 18.3, -692.86]},
     // The town filled out (2026-12-25)
     {"name": "a house of the town, 1", "min": [-443.0, 11.5, -663.0], "max": [-433.0, 21.0, -653.0], "building": {"kind": "house", "town": "paldea", "storeys": 2, "faces": "up"}},
     {"name": "a tenement of the town, 2", "min": [-454.5, 11.5, -691.0], "max": [-439.5, 24.0, -679.0], "building": {"kind": "apartments", "town": "plaster", "storeys": 3}},
@@ -132,6 +134,8 @@
     { "at": [-360, -700], "kind": "round", "size": 1.1 }
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the stair of basins", "kind": "waterStair", "min": [-451.07, 12.0, -702.01], "max": [-441.57, 18.4, -692.51]},
     // The town filled out (2026-12-25)
     {"name": "the fountain 1", "kind": "fountain", "min": [-469.73, 12.0, -666.62], "max": [-462.73, 17.0, -659.62]},
     {"name": "a stall 2", "kind": "marketStall", "min": [-463.22, 12.0, -686.94], "max": [-459.12, 15.0, -683.74], "faces": "up"},

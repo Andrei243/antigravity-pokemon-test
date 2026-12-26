@@ -138,8 +138,14 @@ internal static class HumanBones
     public const int Hair = 16, Bag = 17, Skirt = 18;
     public const int Count = 19;
 
+    /// <summary>What a rig's skeleton holds once its elbows and knees stand between its limbs' bones (<c>CharacterModels.AddJoints</c>).</summary>
+    public const int RigCount = Count + 4;
+
     public const int Neck = 19, Chest = 20, ClavicleL = 21, ClavicleR = 22, ToeL = 23, ToeR = 24, CoatTail = 25;
     public const int GrownCount = 26;
+
+    /// <summary>The same of a grown rig.</summary>
+    public const int GrownRigCount = GrownCount + 4;
 }
 
 /// <summary>
@@ -390,6 +396,7 @@ internal static partial class CharacterModels
             rig.ClothesShell = SdfCache.Get(wear, ClothesCell * 1.25f, OutlineThickness);
         }
         if (kind == RigKind.Humanoid) ExtractFacePatch(rig);
+        if (kind == RigKind.Humanoid) AddJoints(rig, 0.9f * FrameOf(rig.Style.Build).ArmR, 0.85f * FrameOf(rig.Style.Build).LegR, 0.2f);
         rig.PrepareScratch();
         return rig;
     }

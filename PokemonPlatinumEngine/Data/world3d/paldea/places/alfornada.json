@@ -32,6 +32,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bottle kiln", "min": [-615.17, 12.0, -359.57], "max": [-609.47, 22.4, -353.87]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a row of vines, 1 by the way", "min": [-580.06, 12.01, -313.07], "max": [-572.16, 13.75, -312.27]},
     {"name": "a row of vines, 2 by the way", "min": [-571.46, 12.01, -313.07], "max": [-563.56, 13.75, -312.27]},
@@ -155,6 +157,8 @@
     {"name": "fall_8", "kind": "Waterfall", "at": [-566, 11.82, -322], "size": 1.12}
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bottle kiln", "kind": "bottleKiln", "min": [-615.52, 12.0, -359.92], "max": [-609.12, 22.5, -353.52]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a row of vines, 1 by the way", "kind": "vineRow", "min": [-580.11, 12.0, -313.12], "max": [-572.11, 13.8, -312.22]},
     {"name": "a row of vines, 2 by the way", "kind": "vineRow", "min": [-571.51, 12.0, -313.12], "max": [-563.51, 13.8, -312.22]},

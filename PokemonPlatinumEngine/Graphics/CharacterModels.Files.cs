@@ -98,6 +98,8 @@ internal static partial class CharacterModels
             var anchor = CharacterFiles.Hit(head, new Vector3(0, eyeY, cf.HeadC.Z + 1f), -Vector3.UnitZ) ?? cf.HeadC + new Vector3(0, -cf.EyeDrop, cf.HeadR);
             rig.Face = new FaceLayout(anchor, cf.EyeHalf, new Vector3(0, eyeY - 0.03f, anchor.Z), cf.HeadR * 0.82f);
         }
+        if (grown) AddJoints(rig, 0.036f * gf!.Size, 0.052f * gf.Size, 0.47f);
+        else AddJoints(rig, 0.9f * cf!.ArmR, 0.85f * cf.LegR, 0.2f);
         rig.PrepareScratch();
         return true;
     }

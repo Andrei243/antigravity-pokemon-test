@@ -141,6 +141,21 @@ internal static partial class OpenMonumentArt
             case OpenMonumentKind.Beehives: mason.Beehives(SeedOf(x0, z0)); break;
             case OpenMonumentKind.WoodPile: mason.WoodPile(SeedOf(x0, z0)); break;
             case OpenMonumentKind.Scarecrow: mason.Scarecrow(); break;
+            case OpenMonumentKind.BellTower: mason.BellTower(); break;
+            case OpenMonumentKind.GreatOlive: mason.GreatOlive(); break;
+            case OpenMonumentKind.SunflowerStatue: mason.SunflowerStatue(); break;
+            case OpenMonumentKind.SignalTower: mason.SignalTower(); break;
+            case OpenMonumentKind.WaterStair: mason.WaterStair(); break;
+            case OpenMonumentKind.AnchorStone: mason.AnchorStone(); break;
+            case OpenMonumentKind.GreatCoin: mason.GreatCoin(); break;
+            case OpenMonumentKind.BottleKiln: mason.BottleKiln(); break;
+            case OpenMonumentKind.Bandstand: mason.Bandstand(StripeOf(m.Name)); break;
+            case OpenMonumentKind.GearTower: mason.GearTower(); break;
+            case OpenMonumentKind.KnightStatue: mason.KnightStatue("THE HERO"); break;
+            case OpenMonumentKind.MarketCross: mason.MarketCross(); break;
+            case OpenMonumentKind.GreatMushrooms: mason.GreatMushrooms(); break;
+            case OpenMonumentKind.ClockTower: mason.ClockTower(StripeOf(m.Name)); break;
+            case OpenMonumentKind.Headframe: mason.Headframe(); break;
         }
         var toWorld = Matrix4x4.CreateRotationY(turn) * Matrix4x4.CreateTranslation((x0 + x1) / 2f, footY, (z0 + z1) / 2f);
         into.Append(mason.Mesh, toWorld);
