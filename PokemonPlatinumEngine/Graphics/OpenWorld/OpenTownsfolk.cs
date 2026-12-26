@@ -59,8 +59,18 @@ internal sealed class OpenTownsfolk
     /// <summary>Two to four who have met on a square and stand talking: where, and who.</summary>
     internal sealed record Knot(Vector3 At, string Key, string[] Who, float Turned, int Rank);
 
+    /// <summary>
+    /// Someone who stays a while: on a bench (<paramref name="Seat"/>, its height in metres), behind a stall or before one, or
+    /// looking up at a town's landmark. <paramref name="On"/> is the place beside them whose ground they are at.
+    /// </summary>
+    internal sealed record Idler(string Key, string Look, Vector3 At, float Yaw, float Seat, Vector3 On, int Rank);
+
+    /// <summary>The most who stay in one town, and a bench's seat over the ground as <c>OpenMonumentArt</c> builds it.</summary>
+    public const int MostIdlers = 18;
+    public const float BenchSeat = 0.465f;
+
     /// <summary>What an area's plan comes to.</summary>
-    internal sealed record Plans(List<Round> Rounds, List<Flock> Flocks, List<Knot> Knots);
+    internal sealed record Plans(List<Round> Rounds, List<Flock> Flocks, List<Knot> Knots, List<Idler> Idlers);
 
     /// <summary>A flock's place and its birds.</summary>
     internal sealed class Flock
@@ -118,7 +128,7 @@ internal sealed class OpenTownsfolk
                 if (wait) folk.Planned.Wait();
             }
             if (!folk.Planned.IsCompletedSuccessfully) continue;
-            var (rounds, flocks, knots) = folk.Planned.Result;
+            var (rounds, flocks, knots, idlers) = folk.Planned.Result;
             foreach (var round in rounds)
             {
                 bool person = !round.Walkers[0].Pokemon;
@@ -154,6 +164,18 @@ internal sealed class OpenTownsfolk
                         into.Add(new OpenFigure(OpenFigureKind.Person, $"{knot.Key}/{i}", knot.Who[i], at, MathF.Atan2(knot.At.X - at.X, knot.At.Z - at.Z)) { Passing = true });
                         Shown++;
                     }
+                }
+            if (people)
+                foreach (var who in idlers)
+                {
+                    if (who.Rank >= MathF.Ceiling(about * idlers.Count) || Vector3.DistanceSquared(who.At, player) > Reach * Reach) continue;
+                    bool sits = who.Seat > 0f;
+                    // (one of the map's own people may stand there: the place is theirs)
+                    if (standing.Any(p => Vector3.DistanceSquared(p, who.At) < (sits ? 0.8f : 1.5f))) continue;
+                    var at = sits ? who.At : Clear(who.At, player, ClearOfPlayer);
+                    if (ground(who.On.X, who.On.Z, who.On.Y) is { } y) at.Y = y;
+                    into.Add(new OpenFigure(OpenFigureKind.Person, who.Key, who.Look, at, who.Yaw) { Passing = true, Posed = sits ? Overworld.Stance.Sit : null, Seat = who.Seat });
+                    Shown++;
                 }
             if (about > 0.5f) foreach (var flock in flocks) Birds(flock, player, time, into);
         }
@@ -352,7 +374,8 @@ internal sealed class OpenTownsfolk
         var rounds = new List<Round>();
         var flocks = new List<Flock>();
         var knots = new List<Knot>();
-        if (map.Land?.Nav is not { } mesh) return new Plans(rounds, flocks, knots);
+        var idlers = new List<Idler>();
+        if (map.Land?.Nav is not { } mesh) return new Plans(rounds, flocks, knots, idlers);
         var inTheWay = InTheWay(map, folk);
         var d = new SplitMix(SplitMix.Fnv(map.Name + "/" + folk.Area.Key));
         var stops = new List<(OpenPos At, float Yaw)>();
@@ -367,7 +390,7 @@ internal sealed class OpenTownsfolk
             if (folk.Area.Contains(m.Pos)) stops.Add((m.Pos, (float)OpenYaw.Radians(m.Yaw)));
         stops = stops.Where(s => mesh.Nearest(s.At, 2.0) is { } on && !mesh.Polygons[on.Polygon].Swim).Select(s => (mesh.Nearest(s.At, 2.0)!.Value.Point, s.Yaw)).ToList();
         stops = stops.Where(s => !Blocked(inTheWay, new Vector3((float)s.At.MetresX, 0, (float)s.At.MetresZ), 0.3f)).ToList();
-        if (stops.Count < 3) return new Plans(rounds, flocks, knots);
+        if (stops.Count < 3) return new Plans(rounds, flocks, knots, idlers);
         var grounded = species.Where(s => !s.Flies && s.Height <= 1f).ToList();
         var flying = species.Where(s => s.Flies && s.Height <= 0.7f).ToList();
         int walkers = folk.Town ? Math.Clamp(4 + buildings * 2 / 5, 6, MostInATown) : 2;
@@ -441,7 +464,82 @@ internal sealed class OpenTownsfolk
                     break;
                 }
             }
-        return new Plans(rounds, flocks, knots);
+        if (folk.Town) Stay(map, folk, mesh, inTheWay, d, idlers);
+        return new Plans(rounds, flocks, knots, idlers);
+    }
+
+    /// <summary>Whether a monument is one that people stop to look at.</summary>
+    private static bool Admired(OpenMonumentKind kind) => kind is OpenMonumentKind.Fountain or OpenMonumentKind.StationClock or OpenMonumentKind.TriumphalArch or >= OpenMonumentKind.BellTower and <= OpenMonumentKind.Headframe;
+
+    /// <summary>
+    /// Those who stay (2026-12-27): on the benches, one or two together; a seller behind each stall and now and then someone
+    /// choosing before it; and one or two before the town's landmarks and fountains. No children sit alone, and the benches are
+    /// shared among a few of the town's looks, whose sitting impostors the atlas has room for.
+    /// </summary>
+    private static void Stay(OpenMap map, Folk folk, OpenNavMesh mesh, List<(float X0, float Z0, float X1, float Z1)> inTheWay, SplitMix d, List<Idler> into)
+    {
+        int region = (int)(SplitMix.Fnv(map.Region) % 5000u) * 100, first = d.Int(Looks);
+        var grown = Enumerable.Range(0, Looks).Select(i => Passersby.Name(region + (first + i) % Looks)).Where(l => Passersby.Of(l)!.Build != BodyBuild.Child).ToList();
+        if (grown.Count < 2) return;
+        var sitters = grown.Take(6).ToList();
+        var found = new List<(Vector3 At, float Yaw, float Seat, Vector3 On, string Look, int Kind)>();
+        foreach (var m in map.Monuments)
+        {
+            bool bench = m.Kind == OpenMonumentKind.Bench, stall = m.Kind == OpenMonumentKind.MarketStall, admired = Admired(m.Kind);
+            if (!bench && !stall && !admired || m.Flagged) continue;
+            var middle = new OpenPos((m.Box.Min.X + m.Box.Max.X) / 2, m.Box.Min.Y + 300, (m.Box.Min.Z + m.Box.Max.Z) / 2);
+            if (!OpenPolygons.Holds(folk.Area.Polygon, middle.X, middle.Z)) continue;
+            bool sideways = m.Faces is PokemonPlatinumEngine.Data.Direction.Left or PokemonPlatinumEngine.Data.Direction.Right;
+            float wide = (sideways ? m.Box.Max.Z - m.Box.Min.Z : m.Box.Max.X - m.Box.Min.X) / 1000f, deep = (sideways ? m.Box.Max.X - m.Box.Min.X : m.Box.Max.Z - m.Box.Min.Z) / 1000f;
+            float turn = m.Faces switch { PokemonPlatinumEngine.Data.Direction.Up => MathF.PI, PokemonPlatinumEngine.Data.Direction.Right => MathF.PI / 2f, PokemonPlatinumEngine.Data.Direction.Left => -MathF.PI / 2f, _ => 0f };
+            float cos = MathF.Cos(turn), sin = MathF.Sin(turn), x = middle.X / 1000f, z = middle.Z / 1000f, y = m.Box.Min.Y / 1000f;
+            // A place of the thing's own: across it, and out from its front
+            Vector3 At(float across, float ahead) => new(x + across * cos + ahead * sin, y, z - across * sin + ahead * cos);
+            string Anyone() => Passersby.Name(region + d.Int(Looks));
+            if (bench)
+            {
+                float who = d.Float();
+                // (the walked ground begins a body's width off the bench's box)
+                var feet = At(0f, deep / 2f + 0.85f);
+                if (who > 0.6f || !Open(mesh, new OpenPos((int)(feet.X * 1000f), middle.Y, (int)(feet.Z * 1000f)), 0.2f, out float land)) continue;
+                // (a box may begin under the ground its bench stands on)
+                y = land;
+                int one = d.Int(sitters.Count);
+                bool two = who < 0.26f && wide >= 1.7f;
+                float side = two ? 0.42f : d.Range(-0.35f, 0.35f);
+                found.Add((At(side, -0.06f), turn, BenchSeat, At(side, 0.9f), sitters[one], 0));
+                if (two) found.Add((At(-side, -0.06f), turn, BenchSeat, At(-side, 0.9f), sitters[(one + 1 + d.Int(sitters.Count - 1)) % sitters.Count], 0));
+            }
+            else if (stall)
+            {
+                float hd = MathF.Min(deep / 2f, 1.3f) - 0.1f;
+                var front = At(0f, deep / 2f + 0.85f);
+                if (Open(mesh, new OpenPos((int)(front.X * 1000f), middle.Y, (int)(front.Z * 1000f)), 0.2f, out float land)) y = land;
+                found.Add((At(d.Range(-0.4f, 0.4f), -hd - 0.05f), turn, 0f, At(0f, -hd - 0.05f), grown[d.Int(grown.Count)], 1));
+                if (d.Float() < 0.6f)
+                {
+                    float across = d.Range(-0.3f, 0.3f) * wide;
+                    var before = At(across, hd + 0.55f);
+                    if (Open(mesh, new OpenPos((int)(before.X * 1000f), middle.Y, (int)(before.Z * 1000f)), 0.25f, out _)) found.Add((before, turn + MathF.PI + d.Range(-0.3f, 0.3f), 0f, before, Anyone(), 2));
+                }
+            }
+            else
+                for (int n = 0, wanted = d.Pick(1, 1, 2); n < 14 && wanted > 0; n++)
+                {
+                    float a = d.Range(0f, MathF.Tau), far = d.Range(1.7f, 4f);
+                    var way = new Vector2(MathF.Sin(a), MathF.Cos(a));
+                    // (from the box's own edge out, along the way)
+                    float edge = MathF.Min((m.Box.Max.X - m.Box.Min.X) / 2000f / MathF.Max(1e-3f, MathF.Abs(way.X)), (m.Box.Max.Z - m.Box.Min.Z) / 2000f / MathF.Max(1e-3f, MathF.Abs(way.Y)));
+                    var place = new Vector3(x + way.X * (edge + far), y, z + way.Y * (edge + far));
+                    if (!Open(mesh, new OpenPos((int)(place.X * 1000f), middle.Y, (int)(place.Z * 1000f)), 0.4f, out float on) || Blocked(inTheWay, place, 0.5f)) continue;
+                    if (found.Any(f => Vector3.DistanceSquared(f.At, place) < 1.4f)) continue;
+                    found.Add((place with { Y = on }, a + MathF.PI, 0f, place with { Y = on }, Anyone(), 3));
+                    wanted--;
+                }
+        }
+        // Who goes home last is by chance, but every kind of them has its share where the town has more than are shown
+        var order = found.Select((f, i) => (f, i, By: SplitMix.Fnv($"{folk.Area.Key}:{i}"))).OrderBy(e => e.By).Take(MostIdlers).ToList();
+        foreach (var (f, i, _) in order) into.Add(new Idler($"stays:{folk.Area.Key}:{i}", f.Look, f.At, f.Yaw, f.Seat, f.On, into.Count));
     }
 
     /// <summary>What stands about an area that the mesh knows nothing of (a flower bed, a bench, a tree's trunk), as boxes on the ground in metres.</summary>

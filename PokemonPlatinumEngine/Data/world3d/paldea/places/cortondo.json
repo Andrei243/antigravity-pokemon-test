@@ -28,6 +28,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the great olive", "min": [-396.53, 12.0, -344.99], "max": [-390.73, 18.4, -339.19]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a row of vines, 1 by the way", "min": [-391.12, 12.01, -285.56], "max": [-383.22, 13.75, -284.76]},
     {"name": "a row of vines, 2 by the way", "min": [-382.52, 12.01, -285.56], "max": [-374.62, 13.75, -284.76]},
@@ -128,6 +130,8 @@
     { "name": "the olive grove by the hills", "polygon": [[-392, -384], [-360, -384], [-360, -356], [-392, -356]], "spacing": 5, "fill": 0.7, "pines": 0, "seed": 3402 }
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the great olive", "kind": "greatOlive", "min": [-396.88, 12.0, -345.34], "max": [-390.38, 18.5, -338.84]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a row of vines, 1 by the way", "kind": "vineRow", "min": [-391.17, 12.0, -285.61], "max": [-383.17, 13.8, -284.71]},
     {"name": "a row of vines, 2 by the way", "kind": "vineRow", "min": [-382.57, 12.0, -285.61], "max": [-374.57, 13.8, -284.71]},

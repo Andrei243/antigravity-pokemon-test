@@ -89,7 +89,7 @@ public sealed record OpenGrove(string Name, IReadOnlyList<(int X, int Z)> Polygo
 /// name over its door. It stands over the box the capsule collides with (<see cref="Box"/>), drawn at the kit's
 /// <c>OpenBuildingKit.MetresPerTile</c>. Drawing only; GPU-free.
 /// </summary>
-public sealed record OpenBuilding(OpenBox Box, BuildingKind Kind, Architecture Town, int Storeys, Direction Faces, string? Sign = null);
+public sealed record OpenBuilding(OpenBox Box, BuildingKind Kind, Architecture Town, int Storeys, Direction Faces, string? Sign = null, string? Name = null);
 
 /// <summary>The kinds of monument (plan 46 · CP24; style guide, "Open world", "Monuments"): new ones at the end.</summary>
 public enum OpenMonumentKind
@@ -276,7 +276,38 @@ public enum OpenMonumentKind
     /// <summary>Split logs stacked under a lean of shingles.</summary>
     WoodPile,
     /// <summary>A scarecrow in an old coat.</summary>
-    Scarecrow
+    Scarecrow,
+    // (2026-12-27: the towns' own landmarks; style guide, "Open world", "Landmarks")
+    /// <summary>A whitewashed belfry with three bells and a dome of blue tiles.</summary>
+    BellTower,
+    /// <summary>A giant olive on a cradle of oak (Cortondo's).</summary>
+    GreatOlive,
+    /// <summary>A sunflower of iron and coloured glass with two little ones (Artazon's).</summary>
+    SunflowerStatue,
+    /// <summary>A white mast with screens and rings of light (Levincia's).</summary>
+    SignalTower,
+    /// <summary>Basins one under another, tiled, with a jar at their head (Cascarrafa's).</summary>
+    WaterStair,
+    /// <summary>A ship's anchor on a plinth, its chain round it.</summary>
+    AnchorStone,
+    /// <summary>A gold coin stood on edge (Medali's).</summary>
+    GreatCoin,
+    /// <summary>A potter's kiln of brick, its door aglow (Alfornada's).</summary>
+    BottleKiln,
+    /// <summary>An eight-sided bandstand, its roof striped in a colour of its place's own.</summary>
+    Bandstand,
+    /// <summary>A brick tower with brass wheels meshing on its front (Motostoke's).</summary>
+    GearTower,
+    /// <summary>A knight in bronze on a tall plinth.</summary>
+    KnightStatue,
+    /// <summary>A market cross: steps, eight arches and a crown of stone.</summary>
+    MarketCross,
+    /// <summary>Five great mushrooms grown together, alight after dark (Ballonlea's).</summary>
+    GreatMushrooms,
+    /// <summary>A tall clock tower with four lit dials and a spire.</summary>
+    ClockTower,
+    /// <summary>A mine's headframe with its winding wheels and cage (Ocna Adâncă's).</summary>
+    Headframe
 }
 
 /// <summary>

@@ -164,7 +164,7 @@ public class WardrobeTests
         var mesh = rig.Mesh;
         output.WriteLine($"{type}: {mesh.VertexCount} vertices");
         Assert.InRange(mesh.VertexCount, 4000, ushort.MaxValue);
-        Assert.Equal(HumanBones.Count, rig.Skeleton.Count);
+        Assert.Equal(HumanBones.RigCount, rig.Skeleton.Count);
         var min = new System.Numerics.Vector3(float.MaxValue);
         var max = new System.Numerics.Vector3(float.MinValue);
         foreach (var p in mesh.Positions) { min = System.Numerics.Vector3.Min(min, p); max = System.Numerics.Vector3.Max(max, p); }

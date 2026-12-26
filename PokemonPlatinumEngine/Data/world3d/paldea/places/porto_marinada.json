@@ -21,6 +21,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the anchor", "min": [-684.3, 4.0, -636.68], "max": [-680.6, 9.5, -634.78]},
     // The town filled out (2026-12-25)
     {"name": "a house of the town, 1", "min": [-686.5, 3.5, -631.5], "max": [-673.5, 13.0, -620.5], "building": {"kind": "house", "town": "wharf", "storeys": 2, "faces": "up"}},
     {"name": "a storehouse of the town, 2", "min": [-714.5, 3.5, -631.5], "max": [-699.5, 10.0, -620.5], "building": {"kind": "warehouse", "town": "wharf", "storeys": 1, "faces": "up"}},
@@ -137,6 +139,8 @@
     {"name": "fall_4", "kind": "Waterfall", "at": [-642, 3.82, -644], "size": 1.14}
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the anchor", "kind": "anchorStone", "min": [-684.65, 4.0, -637.03], "max": [-680.25, 9.6, -634.43]},
     // The town filled out (2026-12-25)
     {"name": "a stall 1", "kind": "marketStall", "min": [-692.68, 4.0, -623.47], "max": [-688.58, 7.0, -620.27], "faces": "up"},
     {"name": "a stall 2", "kind": "marketStall", "min": [-697.56, 4.0, -624.67], "max": [-694.36, 7.0, -620.57], "faces": "left"},

@@ -61,6 +61,8 @@
     { "name": "galar_mine_2_shut_south", "box": { "min": [102, 14, -684], "max": [107.5, 20, -676] }, "script": "MineTwoShut" }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the gear tower", "min": [48.18, 16.0, -661.13], "max": [54.98, 36.9, -654.33]},
     // The town filled out (2026-12-25)
     {"name": "a works of the town, 1", "min": [32.0, 15.5, -677.0], "max": [54.0, 25.0, -663.0], "building": {"kind": "factory", "town": "galar", "storeys": 2, "faces": "up"}},
     {"name": "a tenement of the town, 2", "min": [50.5, 15.5, -703.0], "max": [65.5, 28.0, -691.0], "building": {"kind": "apartments", "town": "brick", "storeys": 3}},
@@ -178,6 +180,8 @@
     {"name": "fall_2", "kind": "Waterfall", "at": [-104, 15.82, -702], "size": 1.09}
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the gear tower", "kind": "gearTower", "min": [47.83, 16.0, -661.48], "max": [55.33, 37.0, -653.98]},
     // The town filled out (2026-12-25)
     {"name": "the town clock 1", "kind": "stationClock", "min": [27.85, 16.0, -672.41], "max": [29.05, 20.6, -671.21]},
     {"name": "a stall 2", "kind": "marketStall", "min": [35.79, 16.0, -706.87], "max": [38.99, 19.0, -702.77], "faces": "left"},

@@ -58,7 +58,7 @@ public class CharacterKitTests
         var mesh = rig.Mesh;
 
         Assert.InRange(mesh.VertexCount, 4000, ushort.MaxValue);
-        Assert.Equal(HumanBones.Count, rig.Skeleton.Count);
+        Assert.Equal(HumanBones.RigCount, rig.Skeleton.Count);
 
         // Every vertex is bound to real bones with weights that add up to one
         for (int v = 0; v < mesh.VertexCount; v++)
@@ -67,7 +67,7 @@ public class CharacterKitTests
             for (int k = 0; k < 4; k++)
             {
                 sum += mesh.BoneWeights[v * 4 + k];
-                Assert.True(mesh.BoneIndices[v * 4 + k] < HumanBones.Count);
+                Assert.True(mesh.BoneIndices[v * 4 + k] < HumanBones.RigCount);
             }
             Assert.Equal(1f, sum, 3);
         }

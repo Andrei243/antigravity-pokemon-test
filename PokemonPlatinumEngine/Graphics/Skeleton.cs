@@ -77,6 +77,23 @@ internal sealed class Skeleton
         return result.ToArray();
     }
 
+    // The bones that stand between a limb's two at its joint, which no pose turns itself
+    private readonly record struct Between(int Bone, int Of, Vector3 Along, float Push);
+    private List<Between>? between;
+
+    /// <summary>
+    /// Adds a bone at the joint of <paramref name="of"/> that takes half of its turn (style guide, "Grown animation",
+    /// "Elbows and knees"): skin that follows it keeps a joint's thickness, where skin shared between the limb's two bones alone
+    /// is drawn through the bend and folds like a hose. <paramref name="along"/> is the way the limb runs on from the joint, and
+    /// the bone moves out on the bend's outer side as it folds, by up to <paramref name="push"/>: the point of an elbow, a kneecap.
+    /// </summary>
+    public int AddBetween(string name, int of, Vector3 along, float push)
+    {
+        int b = Add(name, bones[of].Parent, bones[of].Joint);
+        (between ??= new()).Add(new Between(b, of, Vector3.Normalize(along), push));
+        return b;
+    }
+
     public int Find(string name) => byName.TryGetValue(name, out int i) ? i : -1;
 
     /// <summary>Moves the joints of every bone from <paramref name="first"/> on (a sculpt shifted after it was built).</summary>
@@ -101,6 +118,20 @@ internal sealed class Skeleton
             for (int b = 0; b < bones.Count; b++) Pose(b, pose, skin);
         else
             foreach (int b in order) Pose(b, pose, skin);
+        if (between == null) return;
+        foreach (var j in between)
+        {
+            var joint = bones[j.Bone].Joint;
+            var turn = pose.Rotation[j.Of];
+            // (twice the sine of half the bend, toward its outer side)
+            var outer = j.Along - Vector3.Transform(j.Along, turn);
+            var local = Matrix4x4.CreateTranslation(-joint)
+                * Matrix4x4.CreateScale((Vector3.One + pose.Scale[j.Of]) * 0.5f)
+                * Matrix4x4.CreateFromQuaternion(Quaternion.Slerp(Quaternion.Identity, turn, 0.5f))
+                * Matrix4x4.CreateTranslation(joint + pose.Offset[j.Of] * 0.5f + outer * (0.5f * j.Push));
+            int parent = bones[j.Bone].Parent;
+            skin[j.Bone] = parent < 0 ? local : local * skin[parent];
+        }
     }
 
     private void Pose(int b, SkeletonPose pose, Span<Matrix4x4> skin)

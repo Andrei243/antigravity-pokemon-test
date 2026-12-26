@@ -150,6 +150,7 @@ internal static partial class CharacterModels
             rig.HeldShell = SdfCache.Get(held, GrownMeshCell * 1.25f, GrownOutlineThickness);
         }
         ExtractGrownFacePatch(rig, f);
+        AddJoints(rig, 0.036f * f.Size, 0.052f * f.Size, 0.47f);
         rig.PrepareScratch();
         return rig;
     }

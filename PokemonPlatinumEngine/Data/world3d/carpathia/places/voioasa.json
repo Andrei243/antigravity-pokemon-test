@@ -88,6 +88,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bandstand, copper", "min": [201.99, 4.0, 611.58], "max": [209.29, 11.3, 618.88]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a stall, 1 by the way", "min": [242.08, 4.01, 754.51], "max": [246.08, 6.95, 757.61]},
     {"name": "a stall, 2 by the way", "min": [274.87, 4.01, 670.21], "max": [277.97, 6.95, 674.21]},
@@ -128,8 +130,8 @@
     { "name": "a bench east of the fountain", "min": [204.2, 3, 652.4], "max": [204.8, 4.8, 654.6] },
     // The park's bandstand by the lake, its benches and lamps (plan 46 · CP24)
     { "name": "the park's bandstand", "min": [225.5, 3, 703.5], "max": [232.5, 9, 710.5] },
-    { "name": "a bench by the lake, west", "min": [242.8, 3, 705.7], "max": [245.2, 4.8, 706.3] },
-    { "name": "a bench by the lake, east", "min": [254.8, 3, 705.7], "max": [257.2, 4.8, 706.3] },
+    { "name": "a bench by the lake, west", "min": [242.8, 3, 699.3], "max": [245.2, 4.8, 699.9] },
+    { "name": "a bench by the lake, east", "min": [254.8, 3, 699.3], "max": [257.2, 4.8, 699.9] },
     { "name": "a lamp by the lake, west", "min": [237.8, 3, 701.8], "max": [238.2, 7.6, 702.2] },
     { "name": "a lamp by the lake, east", "min": [261.8, 3, 701.8], "max": [262.2, 7.6, 702.2] },
     { "name": "the arch's north pier", "min": [105, 3, 625], "max": [115, 17, 633] },
@@ -229,6 +231,8 @@
   // Monuments (plan 46 · CP24, the capital's looks; style guide, "Open world", "Monuments"): drawn only, each over the
   // solids that are its collision
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bandstand, copper", "kind": "bandstand", "min": [201.64, 4.0, 611.23], "max": [209.64, 11.4, 619.23]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a stall, 1 by the way", "kind": "marketStall", "min": [242.03, 4.0, 754.46], "max": [246.13, 7.0, 757.66], "faces": "up"},
     {"name": "a stall, 2 by the way", "kind": "marketStall", "min": [274.82, 4.0, 670.16], "max": [278.02, 7.0, 674.26], "faces": "left"},
@@ -252,8 +256,8 @@
     { "name": "a bench west of the fountain", "kind": "bench", "min": [187, 3, 652.3], "max": [188, 4.8, 654.7], "faces": "right" },
     { "name": "a bench east of the fountain", "kind": "bench", "min": [204, 3, 652.3], "max": [205, 4.8, 654.7], "faces": "left" },
     { "name": "the park's bandstand", "kind": "kiosk", "min": [225, 3, 703], "max": [233, 9, 711] },
-    { "name": "a bench by the lake, west", "kind": "bench", "min": [242.7, 3, 705.5], "max": [245.3, 4.8, 706.5] },
-    { "name": "a bench by the lake, east", "kind": "bench", "min": [254.7, 3, 705.5], "max": [257.3, 4.8, 706.5] },
+    { "name": "a bench by the lake, west", "kind": "bench", "min": [242.7, 3, 699.1], "max": [245.3, 4.8, 700.1] },
+    { "name": "a bench by the lake, east", "kind": "bench", "min": [254.7, 3, 699.1], "max": [257.3, 4.8, 700.1] },
     { "name": "a lamp by the lake, west", "kind": "lamp", "min": [237.6, 3, 701.6], "max": [238.4, 7.6, 702.4] },
     { "name": "a lamp by the lake, east", "kind": "lamp", "min": [261.6, 3, 701.6], "max": [262.4, 7.6, 702.4], "faces": "up" }
   ]

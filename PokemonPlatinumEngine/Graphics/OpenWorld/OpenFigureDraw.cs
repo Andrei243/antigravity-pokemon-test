@@ -23,7 +23,7 @@ internal sealed class OpenFigureDraw
     /// An impostor's view, in texels (square: the people framed 2 m tall, a Pokémon a little over its height; a figure
     /// past the live reach stands under fifty pixels of the 1080p scene), the views across and the looks the atlas holds.
     /// </summary>
-    public const int Cell = 96, Views = 8, MostLooks = 32;
+    public const int Cell = 96, Views = 8, MostLooks = 48;
 
     /// <summary>How tall a person's impostor is framed, in metres.</summary>
     public const float PersonFrame = 2.0f;
@@ -125,7 +125,8 @@ internal sealed class OpenFigureDraw
         foreach (int i in far)
         {
             var f = list[i];
-            if (rows.ContainsKey(f.Look)) { rows[f.Look] = rows[f.Look] with { Used = time }; continue; }
+            string known = f.Impostor;
+            if (rows.TryGetValue(known, out var kept)) { rows[known] = kept with { Used = time }; continue; }
             if (!Ready(context, f)) { Waiting++; continue; }
             if (bakedOne) { Pending++; continue; }
             Bake(context, f, time);
@@ -156,6 +157,22 @@ internal sealed class OpenFigureDraw
     {
         var f = list[n];
         float seed = SeedOf(f.Key);
+        // (two on a bench turn to one another for a while and take turns speaking; one alone looks about)
+        if (f.Passing && f.Posed == Overworld.Stance.Sit)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                var o = list[i];
+                if (i == n || !o.Passing || o.Posed != Overworld.Stance.Sit || Vector3.DistanceSquared(o.Feet, f.Feet) > 1.3f * 1.3f) continue;
+                bool first = string.CompareOrdinal(f.Key, o.Key) < 0;
+                double turn = time / 4.7 + SeedOf(first ? f.Key : o.Key) * 5.0, part = turn - Math.Floor(turn);
+                if (((long)Math.Floor(turn) & 3) == 3) break;
+                float to = MathF.IEEERemainder(MathF.Atan2(o.Feet.X - f.Feet.X, o.Feet.Z - f.Feet.Z) - yaw, MathF.Tau);
+                return (new Vector2(Math.Clamp(to, -0.95f, 0.95f), 0.04f), ((long)Math.Floor(turn) & 1) == (first ? 0 : 1) && part < 0.8);
+            }
+            if (Player is { } by && Vector3.DistanceSquared(by, f.Feet) < NoticeReach * NoticeReach && IdleActs.Toward(f.Feet, yaw, by) is { } up) return (up, false);
+            return (IdleActs.Glance(seed, time), false);
+        }
         // (someone dancing, sitting or lying turns their head to nobody)
         if (f.Dancing || f.Posed is not (null or Overworld.Stance.Stand)) return (Vector2.Zero, f.Saying);
         if (f.Saying || f.Gesture != null) return (Player is { } at ? IdleActs.Toward(f.Feet, yaw, at) ?? Vector2.Zero : Vector2.Zero, f.Saying);
@@ -205,6 +222,7 @@ internal sealed class OpenFigureDraw
         if (f.Posed is { } posed && posed != Overworld.Stance.Stand)
         {
             person.Stance = posed;
+            person.Seat = f.Seat;
             return;
         }
         if (f.Dancing && f.Gesture == null)
@@ -333,7 +351,7 @@ internal sealed class OpenFigureDraw
         {
             if (n == MostImpostors) break;
             var f = figures[i];
-            if (!rows.TryGetValue(f.Look, out var row)) continue;
+            if (!rows.TryGetValue(f.Impostor, out var row)) continue;
             // The figure's way as the colour's alpha, a whole turn in 255ths (a tree's 255 is as good as nought)
             float turns = f.Yaw / MathF.Tau;
             byte way = (byte)((int)MathF.Round((turns - MathF.Floor(turns)) * 255f) % 255);
@@ -457,8 +475,9 @@ internal sealed class OpenFigureDraw
             context.BindShadowMap();
             if (rig != null)
             {
-                CharacterRenderer.Draw(context, rig, new CharacterPose { Time = 0.4f }, RootOf(still), CharacterPass.Color);
-                CharacterRenderer.Draw(context, rig, new CharacterPose { Time = 0.4f }, RootOf(still), CharacterPass.Outline);
+                var set = new CharacterPose { Time = 0.4f, Stance = f.Posed ?? Overworld.Stance.Stand, Seat = f.Seat };
+                CharacterRenderer.Draw(context, rig, set, RootOf(still), CharacterPass.Color);
+                CharacterRenderer.Draw(context, rig, set, RootOf(still), CharacterPass.Outline);
             }
             else if (model != null)
             {
@@ -482,7 +501,7 @@ internal sealed class OpenFigureDraw
             Raylib.UpdateTextureRec(atlas, new Rectangle(0, row * Cell, Cell * Views, Cell), rowImage.Data);
         }
         Raylib.UnloadImage(rowImage);
-        rows[f.Look] = (row, frame, time);
+        rows[f.Impostor] = (row, frame, time);
     }
 
     public unsafe void Unload()

@@ -28,6 +28,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the signal tower", "min": [554.19, 12.0, -665.11], "max": [560.49, 37.9, -658.81]},
     // The town filled out (2026-12-25)
     {"name": "a tenement of the town, 1", "min": [516.5, 11.5, -679.0], "max": [531.5, 27.0, -667.0], "building": {"kind": "apartments", "town": "seaport", "storeys": 4, "faces": "up"}},
     {"name": "a tenement of the town, 2", "min": [537.5, 11.5, -670.0], "max": [552.5, 27.0, -658.0], "building": {"kind": "apartments", "town": "townhouse", "storeys": 4, "faces": "up"}},
@@ -140,6 +142,8 @@
     { "at": [470, -730], "kind": "round", "size": 0.9 }
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the signal tower", "kind": "signalTower", "min": [553.84, 12.0, -665.46], "max": [560.84, 38.0, -658.46]},
     // The town filled out (2026-12-25)
     {"name": "the fountain 1", "kind": "fountain", "min": [516.52, 12.0, -690.4], "max": [523.52, 17.0, -683.4]},
     {"name": "a stall 2", "kind": "marketStall", "min": [563.79, 12.0, -689.29], "max": [567.89, 15.0, -686.09]},

@@ -4,6 +4,11 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Elbows and knees bend like real ones, in every region: arms no longer fold flat, and walkers and runners swing their arms close to their sides.
+- Towns in Paldea, Galar and Carpathia each have a landmark of their own: Cortondo's giant olive, Artazon's glass sunflower, Levincia's tower of lights, Motostoke's gear tower, Ballonlea's great mushrooms, belfries, clock towers, a mine's headframe and more, many of them lit at night.
+- People sit on the benches and chat, sellers stand behind their market stalls, shoppers choose, and visitors look up at the landmarks.
+- Pokémon Centers, Gyms and Galar's stadiums are built whole: a glazed red roof with a Poké Ball over the doors, portals with columns and banners in the Leader's colour, great bowls of brick and glass.
+- Shop signs in the open regions are smoothly lettered, and windows, enamel and steel mirror the sky.
 - Sinnoh, Kanto, Johto, Hoenn and Unova are far livelier. The wind crosses the grass in waves, tall grass grows in drifts with flowers in it, no two trees are the same size, and woods, cliffs, beaches, marshes and pavements are drawn in more detail.
 - Small Pokémon stand about in the old regions' fields, streets, beaches and snow, and run or fly off as you come near; flocks cross the sky with their shadows under them, fish leap, and butterflies, dragonflies, fireflies, pollen and falling petals drift by.
 - Sunbeams fall between the trees of the great forests in the morning, lighthouses sweep their beams over the sea at night, some places have cherry blossom, maples or golden ginkgos of their own, and the northern lights hang over the snow.

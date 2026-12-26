@@ -22,6 +22,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bandstand, green", "min": [72.61, 26.26, -894.81], "max": [79.91, 33.56, -887.51]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a dry-stone wall, 1 by the way", "min": [42.22, 25.93, -947.87], "max": [42.82, 26.87, -943.97]},
     {"name": "a dry-stone wall, 2 by the way", "min": [42.22, 25.93, -951.87], "max": [42.82, 26.87, -947.97]},
@@ -124,6 +126,8 @@
     {"name": "fall_1", "kind": "Waterfall", "at": [18, 24.85, -942], "size": 1.21}
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bandstand, green", "kind": "bandstand", "min": [72.26, 26.26, -895.16], "max": [80.26, 33.66, -887.16]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a dry-stone wall, 1 by the way", "kind": "stoneWall", "min": [42.17, 25.92, -947.92], "max": [42.87, 26.92, -943.92], "faces": "right"},
     {"name": "a dry-stone wall, 2 by the way", "kind": "stoneWall", "min": [42.17, 25.92, -951.92], "max": [42.87, 26.92, -947.92], "faces": "right"},

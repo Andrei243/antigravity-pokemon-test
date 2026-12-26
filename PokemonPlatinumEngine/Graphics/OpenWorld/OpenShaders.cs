@@ -832,6 +832,9 @@ void main()
     if (!gl_FrontFacing) n = -n;
 #endif
 #ifdef GRAIN
+    // Glass (what is lit after dark is glass or a sign) and enamel are smooth: marked in the art's alpha
+    float smoothed = texel.a < 0.95 ? 1.0 : texel.a < 0.985 ? 0.75 : 0.0;
+    vec3 worn = albedo;
     // A built surface is no flat paint: the grain of its stone, plaster or tiles from the noise sheet laid by the
     // face's own axes, rain's streaks down a wall, and that grain felt by the light
     vec3 gw = pow(abs(n), vec3(4.0));
@@ -840,13 +843,14 @@ void main()
     vec4 wear = texture(texture1, fragWorld.xz * 0.06) * gw.y + texture(texture1, vec2(fragWorld.z * 0.7, fragWorld.y * 0.045)) * gw.x + texture(texture1, vec2(fragWorld.x * 0.7, fragWorld.y * 0.045)) * gw.z;
     albedo *= (0.89 + 0.14 * grit.r + 0.07 * (1.0 - grit.b)) * (0.93 + 0.12 * wear.g);
     albedo = mix(albedo, albedo * vec3(0.72, 0.70, 0.66), smoothstep(0.70, 0.95, wear.a) * (1.0 - gw.y) * 0.22);
+    albedo = mix(albedo, worn, smoothed);
     float gh = grit.r * 0.6 + (1.0 - grit.b) * 0.4 + dot(texel.rgb, vec3(0.3, 0.5, 0.2)) * 0.45;
     vec3 gsx = dFdx(fragWorld), gsy = dFdy(fragWorld);
     vec3 gr1 = cross(gsy, n), gr2 = cross(n, gsx);
     float gdet = dot(gsx, gr1);
     // (a facet seen edge on has next to no area across the picture, and the sum can come to nothing: its normal is kept
     // then, or the pixel is black, as dashes down a round shaft's silhouette)
-    vec3 gn = abs(gdet) * n - sign(gdet) * (dFdx(gh) * gr1 + dFdy(gh) * gr2) * 0.035;
+    vec3 gn = abs(gdet) * n - sign(gdet) * (dFdx(gh) * gr1 + dFdy(gh) * gr2) * 0.035 * (1.0 - smoothed);
     n = dot(gn, gn) > 1e-20 ? normalize(gn) : n;
 #endif
     float ndl = dot(n, sunDir);
@@ -860,6 +864,20 @@ void main()
     shadow = mix(0.42, 1.0, CascadeShadow(fragWorld, n));
 #endif
     vec3 color = albedo * (ambient + sunColor * diffuse * shadow * CloudLight(fragWorld) + Lamp(fragWorld, n));
+#ifdef GRAIN
+    if (smoothed > 0.0)
+    {
+        // What it mirrors: the sky by how far up it looks, the land under it, and the sun's own glint
+        vec3 eye = normalize(viewPos - fragWorld), back = reflect(-eye, n);
+        float edge = pow(1.0 - clamp(dot(n, eye), 0.0, 1.0), 4.0);
+        float cloud = smoothstep(0.35, 0.75, texture(texture1, back.xz / (abs(back.y) + 0.35) * 0.11 + vec2(0.13, 0.4)).r);
+        vec3 sky = mix(fogColor, skyAmbient * 1.25, smoothstep(0.0, 0.55, back.y)) + sunColor * 0.16 * cloud * smoothstep(0.02, 0.3, back.y);
+        sky = mix(groundAmbient * 0.75, sky, smoothstep(-0.12, 0.05, back.y));
+        bool glass = texel.a < 0.95;
+        color = mix(color, sky, glass ? 0.20 + 0.55 * edge : 0.05 + 0.40 * edge);
+        color += sunColor * shadow * pow(max(dot(back, sunDir), 0.0), glass ? 220.0 : 60.0) * (glass ? 0.9 : 0.32);
+    }
+#endif
     if (texel.a < 0.95)
     {
         float amount = texel.a > 0.7 ? glowPublic : glowHome;

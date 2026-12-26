@@ -29,6 +29,8 @@
     { "name": "circhester_arrival", "box": { "min": [122, 23, -1432], "max": [140, 30, -1420] }, "script": "HerosBath", "var": "VAR_GALAR_STORY", "value": 30 }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bronze hero", "min": [50.99, 26.0, -1435.05], "max": [53.89, 33.5, -1432.15]},
     // The town filled out (2026-12-25)
     {"name": "a house of the town, 1", "min": [98.0, 25.5, -1432.5], "max": [110.0, 35.0, -1421.5], "building": {"kind": "house", "town": "granite", "storeys": 2, "faces": "up"}},
     {"name": "a house of the town, 2", "min": [42.0, 25.5, -1447.0], "max": [52.0, 35.0, -1437.0], "building": {"kind": "house", "town": "snow", "storeys": 2, "faces": "right"}},
@@ -114,6 +116,8 @@
     { "at": [70, -1526], "kind": "pine", "size": 1.0 }
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the bronze hero", "kind": "knightStatue", "min": [50.64, 26.0, -1435.4], "max": [54.24, 33.6, -1431.8]},
     // The town filled out (2026-12-25)
     {"name": "a stall 1", "kind": "marketStall", "min": [74.05, 26.0, -1442.96], "max": [78.15, 29.0, -1439.76], "faces": "up"},
     {"name": "a stall 2", "kind": "marketStall", "min": [43.39, 26.0, -1434.18], "max": [47.49, 29.0, -1430.98]},

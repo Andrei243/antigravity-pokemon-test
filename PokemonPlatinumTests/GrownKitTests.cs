@@ -74,7 +74,7 @@ public class GrownKitTests
             $"{frame.Crown / (2f * frame.HeadR):0.00} heads");
 
         Assert.Equal((CharacterKit.Grown, build), (rig.Style.Kit, rig.Style.Build));
-        Assert.Equal(HumanBones.GrownCount, rig.Skeleton.Count);
+        Assert.Equal(HumanBones.GrownRigCount, rig.Skeleton.Count);
         Assert.True(rig.Skeleton.Count <= SkinnedModel.MaxBones);
 
         // Every vertex bound to real bones with weights that add up to one
@@ -154,8 +154,8 @@ public class GrownKitTests
             if (sk[b].Parent >= 0) Assert.True(order.IndexOf(sk[b].Parent) < order.IndexOf(b), $"{sk[b].Name} is posed before its parent");
 
         // The chibi kit's skeleton is posed in the order it was made, as it always was
-        Assert.Equal(HumanBones.Count, chibi.Count);
-        Assert.Equal(Enumerable.Range(0, HumanBones.Count), chibi.Order);
+        Assert.Equal(HumanBones.RigCount, chibi.Count);
+        Assert.Equal(Enumerable.Range(0, HumanBones.RigCount), chibi.Order);
     }
 
     [Fact]

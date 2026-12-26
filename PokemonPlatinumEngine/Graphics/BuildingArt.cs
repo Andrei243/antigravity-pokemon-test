@@ -1046,6 +1046,15 @@ internal static partial class BuildingArt
         if (kind == SignKind.Text && text == null) return;
         if (text != null)
         {
+            // (the open world's signs are written smooth: Lettering)
+            if (relief != null)
+            {
+                float tall = MathF.Min(bandHeight - 2f, 15f);
+                if (Lettering.Width(text) * tall > room - 2) tall = (room - 2) / Lettering.Width(text);
+                int wide = (int)MathF.Round(Lettering.Width(text) * tall), high = (int)MathF.Round(tall);
+                if (high >= 4) Say(ReliefKind.Lettering, cx - wide / 2, y + (bandHeight - high) / 2, wide, high, ArtSheet.PublicLight, PixelCanvas.Shadow(s.Accent, 0.5f), text: text);
+                return;
+            }
             int scale = bandHeight >= 14 && Pix.TextWidth(text, 2) <= room ? 2 : 1;
             if (Pix.TextWidth(text, scale) > room) return;
             int tw = Pix.TextWidth(text, scale), tx = cx - tw / 2, ty = y + (bandHeight - Pix.TextHeight * scale) / 2;

@@ -17,7 +17,11 @@ namespace PokemonPlatinumEngine.Graphics.OpenWorld;
 /// footprint as it always has (so the footprint is a tile deeper than the walls). Its front wall stands on the box's
 /// front and its door in the bay of the map's door nearest the front. GPU-free.
 /// </summary>
-internal readonly record struct OpenBuildingPlan(int Width, int Depth, int DoorBay, float Turn, Vector2 FrontMiddle, Vector2 Out, Vector2 Along);
+internal readonly record struct OpenBuildingPlan(int Width, int Depth, int DoorBay, float Turn, Vector2 FrontMiddle, Vector2 Out, Vector2 Along)
+{
+    /// <summary>How far along the front from its middle the door's own middle is, metres.</summary>
+    public float DoorAt { get; init; }
+}
 
 /// <summary>
 /// The open world's buildings and solids (plan 32 · OW9): each building of the map is the kit's (<see cref="BuildingModels"/>,
@@ -126,7 +130,7 @@ internal sealed class OpenBuildingKit
         int w = Math.Max(2, (int)MathF.Round(width / MetresPerTile));
         int d = Math.Max(2, (int)MathF.Round(depth / MetresPerTile)) + 1;
         int bay = -1;
-        float best = 3f;
+        float best = 3f, at = 0f;
         foreach (var door in doors)
         {
             var mid = new Vector2((door.Shape.Min.X + door.Shape.Max.X) / 2f / OpenPos.PerMetre, (door.Shape.Min.Z + door.Shape.Max.Z) / 2f / OpenPos.PerMetre);
@@ -134,9 +138,10 @@ internal sealed class OpenBuildingKit
             float side = Vector2.Dot(mid - front, along);
             if (off >= best || MathF.Abs(side) > w * MetresPerTile / 2f) continue;
             best = off;
+            at = side;
             bay = Math.Clamp((int)MathF.Floor(side / MetresPerTile + w / 2f), 0, w - 1);
         }
-        return new OpenBuildingPlan(w, d, bay, turn, front, outward, along);
+        return new OpenBuildingPlan(w, d, bay, turn, front, outward, along) { DoorAt = at };
     }
 
     /// <summary>The map's buildings and blocks made and put on the card (once a map; the window's thread, which the roofs' shared textures need).</summary>
@@ -192,6 +197,24 @@ internal sealed class OpenBuildingKit
             var (baseY, lowest) = FootingOf(ground, b, plan);
 
             var lot = LotOf(b.Box);
+            // A Pokémon Center, a Gym and a stadium are modelled whole (style guide, "Open world", "Centers, Gyms and stadiums")
+            if (OpenMonumentArt.IsCivic(b))
+            {
+                var shapes = new KitBuilder(lot.Art, 1f);
+                float across = plan.Along.X != 0 ? b.Box.Max.X - b.Box.Min.X : b.Box.Max.Z - b.Box.Min.Z, back = plan.Along.X != 0 ? b.Box.Max.Z - b.Box.Min.Z : b.Box.Max.X - b.Box.Min.X;
+                back /= OpenPos.PerMetre;
+                var middle = plan.FrontMiddle - plan.Out * back / 2f;
+                var stands = Matrix4x4.CreateRotationY(plan.Turn) * Matrix4x4.CreateTranslation(middle.X, baseY, middle.Y);
+                MeshBatches faces = new(), tiles = new(), pool = new();
+                var built = OpenMonumentArt.BuildCivic(b, plan, shapes, across / OpenPos.PerMetre, back, b.Box.Max.Y / (float)OpenPos.PerMetre - baseY, baseY - lowest,
+                    (wall, tint) => faces.For(WallMaterial(wall, tint)), colour => tiles.For(RoofMaterial(colour)), pool.For(SceneTextures.LightPool, MeshPass.Light));
+                lot.Monuments.Append(built, stands);
+                foreach (var (tex, pass, _, builder) in faces.All) lot.Roofs.For(tex, pass).Append(builder, stands);
+                foreach (var (tex, pass, _, builder) in tiles.All) lot.Roofs.For(tex, pass).Append(builder, stands);
+                foreach (var (tex, pass, _, builder) in pool.All) pools.For(tex, pass).Append(builder, stands);
+                Buildings++;
+                continue;
+            }
             MeshBatches own = new(), walls = new();
             var kit = new KitBuilder(lot.Art, 1f) { FineWalls = (wall, tint) => walls.For(WallMaterial(wall, tint)) };
             var lit = new MeshBatches();

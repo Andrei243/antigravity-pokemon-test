@@ -17,6 +17,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the headframe", "min": [-683.96, 64.0, -163.16], "max": [-677.16, 76.9, -157.36]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a house of the village, 1", "min": [-677.3, 63.0, -128.56], "max": [-668.3, 71.0, -118.56], "building": {"kind": "house", "town": "wooden", "faces": "right"}},
     {"name": "a house of the village, 2", "min": [-758.04, 63.0, -150.65], "max": [-747.04, 71.0, -141.65], "building": {"kind": "house", "town": "wooden", "faces": "up"}},
@@ -73,6 +75,8 @@
     { "at": [-728, -160], "kind": "pine", "size": 1.0, "trunk": true }
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the headframe", "kind": "headframe", "min": [-684.31, 64.0, -163.51], "max": [-676.81, 77.0, -157.01]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a well, 1 by the way", "kind": "well", "min": [-657.5, 64.0, -144.06], "max": [-655.1, 66.9, -141.66], "faces": "left"},
     {"name": "a woodpile, 2 by the way", "kind": "woodPile", "min": [-666.75, 64.0, -150.17], "max": [-663.55, 65.9, -148.97], "faces": "up"},

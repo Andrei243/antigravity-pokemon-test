@@ -39,6 +39,8 @@
     { "name": "glimwood_shut", "box": { "min": [-50, 23, -1344], "max": [-45, 30, -1332] }, "script": "GlimwoodShut" }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the market cross", "min": [-145.21, 26.0, -1340.25], "max": [-138.91, 35.9, -1333.95]},
     // The town filled out (2026-12-25)
     {"name": "a house of the town, 1", "min": [-120.0, 25.5, -1313.5], "max": [-108.0, 32.0, -1302.5], "building": {"kind": "house", "town": "stone", "storeys": 1, "faces": "up"}},
     {"name": "a house of the town, 2", "min": [-146.0, 25.5, -1325.0], "max": [-136.0, 32.0, -1315.0], "building": {"kind": "house", "town": "cottage", "storeys": 1, "faces": "right"}},
@@ -116,6 +118,8 @@
     { "at": [-52, -1312], "kind": "pine" }
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the market cross", "kind": "marketCross", "min": [-145.56, 26.0, -1340.6], "max": [-138.56, 36.0, -1333.6]},
     // The town filled out (2026-12-25)
     {"name": "a stall 1", "kind": "marketStall", "min": [-125.78, 26.0, -1314.17], "max": [-121.68, 29.0, -1310.97]},
     {"name": "a stall 2", "kind": "marketStall", "min": [-132.53, 26.0, -1337.02], "max": [-129.33, 29.0, -1332.92], "faces": "right"},

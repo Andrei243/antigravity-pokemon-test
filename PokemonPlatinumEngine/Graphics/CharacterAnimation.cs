@@ -405,12 +405,10 @@ internal static class CharacterAnimation
         GrownAnimation.SolveLegs(sk, pose, feet);
 
         float swing = 0.44f + 0.4f * run, elbow = 0.3f + 1.05f * run;
-        pose.Turn(HumanBones.UpperArmL, swing * s - 0.05f, 0f, -0.2f + 0.1f * run);
-        pose.Turn(HumanBones.UpperArmR, -swing * s - 0.05f, 0f, 0.2f - 0.1f * run);
-        pose.Turn(HumanBones.ForeArmL, -elbow - (0.32f - 0.05f * run) * MathF.Max(0f, -late), 0f, 0.12f * run);
-        pose.Turn(HumanBones.ForeArmR, -elbow - (0.32f - 0.05f * run) * MathF.Max(0f, late), 0f, -0.12f * run);
-        pose.Turn(HumanBones.HandL, 0.16f * late, 0f, -0.08f);
-        pose.Turn(HumanBones.HandR, -0.16f * late, 0f, 0.08f);
+        // (each forearm folds about the elbow's own hinge, and the hand turns in only as the arm comes forward: GrownAnimation.SwingArm)
+        float close = 0.24f - 0.06f * run, inward = 0.2f + 0.25f * run, aheadL = 0.5f - 0.5f * late, aheadR = 0.5f + 0.5f * late;
+        GrownAnimation.SwingArm(sk, pose, true, swing * s, close, elbow + (0.32f - 0.05f * run) * aheadL, inward * aheadL, 0.16f * late);
+        GrownAnimation.SwingArm(sk, pose, false, -swing * s, close, elbow + (0.32f - 0.05f * run) * aheadR, inward * aheadR, -0.16f * late);
 
         pose.Turn(HumanBones.Hair, 0.05f + 0.11f * run + (0.07f + 0.03f * run) * bounce, 0f, 0.05f * late);
         pose.Turn(HumanBones.Bag, (0.06f + 0.06f * run) * bounce + 0.04f * run, 0f, 0.03f * late);

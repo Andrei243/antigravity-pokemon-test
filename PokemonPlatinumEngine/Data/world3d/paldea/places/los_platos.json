@@ -19,6 +19,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the village's belfry", "min": [17.56, 8.0, -169.28], "max": [21.86, 22.9, -164.98]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a row of vines, 1 by the way", "min": [49.26, 8.01, -205.66], "max": [50.06, 9.75, -197.76]},
     {"name": "a row of vines, 2 by the way", "min": [49.26, 8.01, -197.06], "max": [50.06, 9.75, -189.16]},
@@ -97,6 +99,8 @@
     { "at": [52, -180], "kind": "pine" }
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the village's belfry", "kind": "bellTower", "min": [17.21, 8.0, -169.63], "max": [22.21, 23.0, -164.63]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a row of vines, 1 by the way", "kind": "vineRow", "min": [49.21, 8.0, -205.71], "max": [50.11, 9.8, -197.71], "faces": "right"},
     {"name": "a row of vines, 2 by the way", "kind": "vineRow", "min": [49.21, 8.0, -197.11], "max": [50.11, 9.8, -189.11], "faces": "right"},

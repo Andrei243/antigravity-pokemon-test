@@ -20,6 +20,9 @@ internal sealed class ArtSheet
     /// <summary>Alpha of a texel that is lit from inside after dark and stays lit all night (lamps, shops, signs).</summary>
     public const byte PublicLight = 204;
 
+    /// <summary>Alpha of a texel that is smooth and catches the light (enamel, steel, a glazed roof) where the open world draws it: opaque everywhere else.</summary>
+    public const byte Sheen = 246;
+
     /// <summary>Alpha of a texel lit in the evening but dark late at night (the windows of homes).</summary>
     public const byte HomeLight = 153;
 

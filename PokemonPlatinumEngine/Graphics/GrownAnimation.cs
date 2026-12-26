@@ -117,6 +117,8 @@ internal static class GrownAnimation
         if (p.Stance != Overworld.Stance.Stand)
         {
             StanceClip(sk, p, legs, pose);
+            // (someone on a bench looks about, and at whoever sits beside them)
+            if (p.Stance == Overworld.Stance.Sit) LookAt(p.Gaze, pose);
             return;
         }
 
@@ -195,12 +197,7 @@ internal static class GrownAnimation
             pose.BlendToward(saying, speaks);
         }
         // Where they look: the head most of the way, the neck and a little of the chest after it
-        if (p.Gaze != Vector2.Zero)
-        {
-            pose.Turn(HumanBones.Chest, 0f, 0.12f * p.Gaze.X);
-            pose.Turn(HumanBones.Neck, 0.35f * p.Gaze.Y, 0.33f * p.Gaze.X);
-            pose.Turn(HumanBones.Head, 0.65f * p.Gaze.Y, 0.55f * p.Gaze.X);
-        }
+        LookAt(p.Gaze, pose);
 
         float duration = CharacterAnimation.Duration(p.Emote);
         if (p.Emote != Emote.None && p.EmoteTime < duration)
@@ -214,6 +211,14 @@ internal static class GrownAnimation
             float envelope = Smooth(0f, 0.18f, t) * (1f - Smooth(duration - 0.22f, duration, t));
             pose.BlendToward(extra, envelope);
         }
+    }
+
+    private static void LookAt(Vector2 gaze, SkeletonPose pose)
+    {
+        if (gaze == Vector2.Zero) return;
+        pose.Turn(HumanBones.Chest, 0f, 0.12f * gaze.X);
+        pose.Turn(HumanBones.Neck, 0.35f * gaze.Y, 0.33f * gaze.X);
+        pose.Turn(HumanBones.Head, 0.65f * gaze.Y, 0.55f * gaze.X);
     }
 
     private static SkeletonPose Scratch(ref SkeletonPose? scratch, int count) =>
@@ -301,13 +306,13 @@ internal static class GrownAnimation
         pose.Turn(HumanBones.Head, -0.03f - 0.1f * run + 0.012f * MathF.Cos(2f * Tau * (cycle - 0.05f)), -0.04f * arms);
 
         // The arms against the legs, the elbows bending as the run comes in, the forward arm bent more
-        float swing = 0.28f + 0.27f * run, elbow = 0.2f + 1.15f * run;
-        pose.Turn(HumanBones.UpperArmL, swing * arms, 0f, 0.06f * run);
-        pose.Turn(HumanBones.UpperArmR, -swing * arms, 0f, -0.06f * run);
-        pose.Turn(HumanBones.ForeArmL, -elbow - 0.20f * (0.5f - 0.5f * hands));
-        pose.Turn(HumanBones.HandL, 0.12f * hands);
-        pose.Turn(HumanBones.ForeArmR, -elbow - 0.20f * (0.5f + 0.5f * hands));
-        pose.Turn(HumanBones.HandR, -0.12f * hands);
+        // (a walker's hands hang at their sides and turn in a little; a runner's elbows stay by the ribs and drive back, the hands
+        // coming up before the chest)
+        float swing = 0.32f + 0.26f * run, elbow = 0.26f + 1.24f * run, more = 0.30f + 0.12f * run, close = 0.27f - 0.10f * run, inward = 0.18f + 0.20f * run, back = 0.03f + 0.10f * run;
+        // (an arm is forward by this much of its swing: only then does the hand turn in, or it would go through the hip behind)
+        float aheadL = 0.5f - 0.5f * hands, aheadR = 0.5f + 0.5f * hands;
+        SwingArm(sk, pose, true, back + swing * arms, close, elbow + more * aheadL, inward * aheadL, 0.12f * (1f - run) + 0.1f * hands);
+        SwingArm(sk, pose, false, back - swing * arms, close, elbow + more * aheadR, inward * aheadR, 0.12f * (1f - run) - 0.1f * hands);
         pose.Offset[HumanBones.ClavicleL] += new Vector3(0, -0.004f * legs.Size * arms, 0);
         pose.Offset[HumanBones.ClavicleR] += new Vector3(0, 0.004f * legs.Size * arms, 0);
 
@@ -327,6 +332,24 @@ internal static class GrownAnimation
         pose.Offset[HumanBones.Bag] += new Vector3(0, (0.003f + 0.006f * run) * legs.Size * bounce, 0);
 
         return new Feet { AnkleL = ankleL, AnkleR = ankleR, PitchL = pitchL, PitchR = pitchR, Loose = 1f };
+    }
+
+    /// <summary>
+    /// One arm of a stride, set outright: the upper arm brought in to the side by <paramref name="close"/> from the A-pose it was
+    /// sculpted in and swung (positive back), and the forearm folded by <paramref name="bend"/> about the elbow's own hinge, which lies
+    /// square to the arm. Folded about the body's width instead, an arm sculpted a little out to the side kept its forearm out to
+    /// the side, and a runner's hands flew apart (2026-12-27). <paramref name="inward"/> turns the arm about its own length, so
+    /// the hand comes before the body; <paramref name="droop"/> lets the hand hang.
+    /// </summary>
+    internal static void SwingArm(Skeleton sk, SkeletonPose pose, bool left, float swing, float close, float bend, float inward, float droop)
+    {
+        float side = left ? 1f : -1f;
+        var along = Vector3.Normalize((sk[left ? HumanBones.ForeArmL : HumanBones.ForeArmR].Joint - sk[left ? HumanBones.UpperArmL : HumanBones.UpperArmR].Joint) with { Z = 0f });
+        var hinge = new Vector3(-along.Y, along.X, 0f);
+        pose.Rotation[left ? HumanBones.UpperArmL : HumanBones.UpperArmR] = Quaternion.Normalize(
+            Pitch(swing) * Quaternion.CreateFromAxisAngle(Vector3.UnitZ, -side * close) * Quaternion.CreateFromAxisAngle(along, side * inward));
+        pose.Rotation[left ? HumanBones.ForeArmL : HumanBones.ForeArmR] = Quaternion.CreateFromAxisAngle(hinge, -bend);
+        pose.Rotation[left ? HumanBones.HandL : HumanBones.HandR] = Quaternion.CreateFromAxisAngle(hinge, droop);
     }
 
     /// <summary>
@@ -630,7 +653,7 @@ internal static class GrownAnimation
             case IdleAct.Chin:
                 // Thinking: a hand to the chin, the other arm across under its elbow
                 Manners.Reach(sk, pose, false, At(-0.16f, 1.06f + 0.01f * breath, 0.34f), new Vector3(-0.6f, -1f, 0.2f), 0f);
-                Manners.Reach(sk, pose, true, At(-0.30f, 0.56f, 0.36f), new Vector3(1f, -0.6f, -0.1f), 0f);
+                Manners.Reach(sk, pose, true, At(-0.24f, 0.36f, 0.30f), new Vector3(1f, -0.6f, -0.1f), 0f);
                 pose.Turn(HumanBones.Head, 0.10f, 0.06f * slow, 0.06f);
                 break;
             case IdleAct.Watch:
@@ -687,7 +710,7 @@ internal static class GrownAnimation
             {
                 // The hip joints a little over the seat, the pelvis back 0.3 and the spine forward as much, so the thigh turns
                 // about 70° at the hip; the shins down to the feet on the floor under the knees
-                float seat = SeatShare * legs.HipY + 0.075f * legs.Size;
+                float seat = (p.Seat > 0f ? p.Seat : SeatShare * legs.HipY) + 0.075f * legs.Size;
                 pose.Offset[HumanBones.Root] += new Vector3(0, seat - hip, 0);
                 pose.Turn(HumanBones.Hips, -0.3f);
                 pose.Turn(HumanBones.Spine, 0.32f);

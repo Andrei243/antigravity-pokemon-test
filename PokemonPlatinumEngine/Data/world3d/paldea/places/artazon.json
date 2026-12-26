@@ -30,6 +30,8 @@
     }
   ],
   "solids": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the glass sunflower", "min": [393.26, 12.0, -320.64], "max": [398.06, 21.9, -315.84]},
     // Along the road and in the yards (2026-12-26)
     {"name": "beehives, 17 by the way", "min": [430.78, 12.01, -354.46], "max": [431.58, 13.15, -350.76]},
     // The town filled out (2026-12-25)
@@ -112,6 +114,8 @@
     { "at": [470, -276], "kind": "round", "size": 1.1 }
   ],
   "monuments": [
+    // The town's own landmark (2026-12-27)
+    {"name": "the glass sunflower", "kind": "sunflowerStatue", "min": [392.91, 12.0, -320.99], "max": [398.41, 22.0, -315.49]},
     // Along the road and in the yards (2026-12-26)
     {"name": "sunflowers, 1 by the way", "kind": "sunflowers", "min": [360.47, 12.0, -295.02], "max": [365.67, 14.0, -289.82], "faces": "up"},
     {"name": "sunflowers, 2 by the way", "kind": "sunflowers", "min": [360.47, 12.0, -289.82], "max": [365.67, 14.0, -284.62], "faces": "up"},
