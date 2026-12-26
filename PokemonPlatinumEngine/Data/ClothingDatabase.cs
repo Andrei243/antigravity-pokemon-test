@@ -77,8 +77,18 @@ public sealed class Garment
     public string? Piece { get; set; }
 
     // The bottoms' shape: trousers unless one of these
+    /// <summary>A pleated skirt to over the knee, or with <see cref="LongSkirt"/> one to the ankles.</summary>
     public bool Skirt { get; set; }
+
+    /// <summary>A skirt to the ankles in soft folds (plan 47 · WD4), in place of the pleated one: a skirt by itself, whether the row says so or not.</summary>
+    public bool LongSkirt { get; set; }
     public bool Shorts { get; set; }
+
+    /// <summary>
+    /// A bag's kind, a <c>BagKind</c> by name (plan 47 · WD4: <c>Shoulder</c>, <c>Waist</c>, <c>Tote</c>), whose strap or belt is in the
+    /// accent colour; left out, the backpack, which wears no accent.
+    /// </summary>
+    public string? Bag { get; set; }
 
     /// <summary>
     /// For a garment scattered through a land (plan 47 · WD7a): the region it is given or found in. No counter sells
@@ -145,6 +155,13 @@ public sealed class ClothingData
 {
     public List<Garment> Garments { get; set; } = new();
 
+    /// <summary>
+    /// Garments of a shape the user hasn't approved yet (plan 47 · WD4, "board first"), by the counter that would sell
+    /// them: known by id, so the harness can dress a player in one, but in no list a counter, a script, the introduction
+    /// or a wardrobe is made from.
+    /// </summary>
+    public Dictionary<string, List<Garment>> Proposed { get; set; } = new();
+
     public Dictionary<string, List<string>> Boutiques { get; set; } = new();
     public List<OutfitSet> Sets { get; set; } = new();
 
@@ -200,9 +217,12 @@ public static class ClothingDatabase
     public const string FileName = "clothes.json";
 
     private static readonly ClothingData Data = GameDataFiles.Load<ClothingData>(FileName);
-    private static readonly Dictionary<string, Garment> ById = Data.Garments.ToDictionary(g => g.Id, StringComparer.OrdinalIgnoreCase);
+    private static readonly Dictionary<string, Garment> ById = Data.Garments.Concat(Data.Proposed.Values.SelectMany(p => p)).ToDictionary(g => g.Id, StringComparer.OrdinalIgnoreCase);
 
     public static IReadOnlyList<Garment> All => Data.Garments;
+
+    /// <summary>The garments that wait for the user's word on their shape, by the counter that would sell them (<see cref="ClothingData.Proposed"/>): never among <see cref="All"/>.</summary>
+    public static IReadOnlyDictionary<string, List<Garment>> Proposed => Data.Proposed;
 
     public static IReadOnlyDictionary<string, List<string>> Boutiques => Data.Boutiques;
 
@@ -221,7 +241,7 @@ public static class ClothingDatabase
             Id = plain.Id + DyeMark + dye.Id, Name = Text.Of("salon.dyedName", ("garment", plain.Name), ("dye", Text.Of($"salon.dye.{dye.Id}"))),
             Slot = plain.Slot, Price = plain.Price, Description = plain.Description, Found = plain.Found,
             Color = dye.Color, Accent = dye.Accent, Hat = plain.Hat, Coat = plain.Coat, ShortSleeves = plain.ShortSleeves,
-            Stripes = plain.Stripes, Scarf = plain.Scarf, Tie = plain.Tie, Skirt = plain.Skirt, Shorts = plain.Shorts,
+            Stripes = plain.Stripes, Scarf = plain.Scarf, Tie = plain.Tie, Skirt = plain.Skirt, LongSkirt = plain.LongSkirt, Shorts = plain.Shorts, Bag = plain.Bag,
             Jacket = plain.Jacket, Buttoned = plain.Buttoned, Vest = plain.Vest, Robe = plain.Robe, Hood = plain.Hood, ShortCoat = plain.ShortCoat, Boots = plain.Boots,
             Piece = plain.Piece, Plain = plain
         };

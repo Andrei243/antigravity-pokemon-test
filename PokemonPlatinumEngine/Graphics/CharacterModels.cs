@@ -604,7 +604,7 @@ internal static partial class CharacterModels
         var lining = Shade(top, 0.62f);
         var band = Shade(top, 0.86f);
         bool coat = s.Coat || s.Robe;
-        bool overASkirt = s.Skirt && (s.Hoodie || s.TopPiece == "top.Jacket");
+        bool overASkirt = s.Skirt && (s.Hoodie || s.TopPiece == "top.Jacket" || (s.LongSkirt && s.Jacket));
         // A swimsuit, or a top in the skin's own colour (a man bare-chested), is no garment over the body
         int dr = top.R - skin.R, dg = top.G - skin.G, db = top.B - skin.B;
         bool clothed = !s.Swimsuit && dr * dr + dg * dg + db * db > 8 * 8;
@@ -644,8 +644,10 @@ internal static partial class CharacterModels
             var hip = Side(f.LegTop, side);
             var knee = Side(f.Knee, side);
             var ankle = Side(f.Ankle, side);
-            bool bare = s.Skirt || s.Shorts || s.Swimsuit || coat;
-            bool bareThigh = s.Skirt || s.Swimsuit || coat;
+            // (a long skirt's legs are in its own colour: a knee that comes through it in a stride is then more of the skirt)
+            bool swathed = s.LongSkirt && !s.Robe;
+            bool bare = (s.Skirt && !swathed) || s.Shorts || s.Swimsuit || (coat && !swathed);
+            bool bareThigh = (s.Skirt && !swathed) || s.Swimsuit || (coat && !swathed);
             m.Capsule(hip + new Vector3(0, 0.03f, 0), knee, f.LegR, f.LegR * 0.84f, bareThigh ? skin : bottom, thighB, 0.04f, bareThigh ? Skin : Cloth);
             m.Capsule(knee, ankle + new Vector3(0, 0.01f, 0), f.LegR * 0.84f, f.LegR * 0.7f, bare ? skin : bottom, shinB, 0.02f, bare ? Skin : Cloth);
             if (s.Shorts && !bareThigh)
@@ -655,7 +657,7 @@ internal static partial class CharacterModels
             m.Box(shoe, new Vector3(0.05f, 0.044f, 0.086f), 0.04f, s.Shoes, footB, bare ? 0.02f : 0f, SurfaceMaterial.Leather);
             m.Paint(m.Box(new Vector3(shoe.X, 0.008f, shoe.Z), new Vector3(0.07f, 0.018f, 0.12f), 0f, sole, footB), true, footB).Material = SurfaceMaterial.Plastic;
             // (a boot's shaft, laid with the clothes, goes over the trouser's leg and its cuff)
-            if (!bare && !s.Boots)
+            if (!bare && !s.Boots && !swathed)
                 m.Torus(ankle + new Vector3(0, 0.03f, 0), f.LegR * 0.7f + 0.004f, 0.011f, Shade(bottom, 0.86f), shinB, 0f, Cloth);
         }
         BuildHeld(m, s, f);
@@ -732,7 +734,20 @@ internal static partial class CharacterModels
                 w.Paint(w.Box(new Vector3(0, hemY + 0.017f, 0), new Vector3(0.2f, 0.012f, 0.2f), 0f, band, HumanBones.Hips), false, hemBones);
         }
         w.Paint(w.Box(new Vector3(0, hemY, 0), new Vector3(0.5f, 0.0055f, 0.5f), 0f, lining, HumanBones.Hips), false, hemBones);
-        if (s.Skirt && s.ShortCoat)
+        if (s.LongSkirt && !s.Robe)
+        {
+            // To the ankles (plan 47 · WD4); under a coat only from inside its hem down
+            float skirtHem = f.Ankle.Y + 0.032f;
+            float high = coat || s.ShortCoat ? hemY + 0.03f : f.HipY - 0.01f;
+            float narrow = coat ? f.TorsoW * 1.18f + Off : s.ShortCoat ? f.TorsoW * 1.1f + Off : f.TorsoD * 0.95f + Off;
+            w.Capsule(new Vector3(0, high, 0), new Vector3(0, skirtHem + 0.015f, -0.004f), narrow, f.TorsoW * 1.55f + Off, bottom, HumanBones.Skirt, 0f, Cloth);
+            // Over the hips, where the cone is still narrow
+            if (!coat && !s.ShortCoat)
+                w.Ellipsoid(new Vector3(0, f.HipY - 0.012f, 0), new Vector3(f.TorsoW * 1.04f + Off + 0.004f, 0.075f, f.TorsoD * 1.06f + Off + 0.004f), bottom, HumanBones.Skirt, 0.02f, Cloth);
+            w.Box(new Vector3(0, skirtHem - 0.3f, 0), new Vector3(0.5f, 0.3f, 0.5f), 0f, bottom, HumanBones.Skirt, 0f, op: SdfOp.Cut);
+            w.Paint(w.Box(new Vector3(0, skirtHem, 0), new Vector3(0.5f, 0.0055f, 0.5f), 0f, Shade(bottom, 0.62f), HumanBones.Skirt), false, HumanBones.Skirt);
+        }
+        else if (s.Skirt && s.ShortCoat)
         {
             // What shows of a skirt under a short coat: a straight band from inside the coat's hem to its own, for the whole
             // skirt, which is wider than the coat from the waist down, would come out through it
@@ -871,7 +886,10 @@ internal static partial class CharacterModels
         }
 
         // The bag's straps over the shoulders (laid before the collar and the scarf go on), the bag on the back
-        if (s.Bag is Color bag)
+        if (s.Bag is Color slung && s.BagKind != BagKind.Backpack)
+            BuildSlungBag(w, s, slung, new BagFit(new(0.078f, f.NeckY), new(f.TorsoW * 0.95f, f.HipY + 0.055f), f.WaistY - 0.004f, f.HipY + 0.022f, f.HipY + 0.03f, 1f,
+                HumanBones.Spine, HumanBones.Hips, 0.006f, f.TorsoW + 0.028f));
+        else if (s.Bag is Color bag)
         {
             foreach (float side in new[] { 1f, -1f })
             {

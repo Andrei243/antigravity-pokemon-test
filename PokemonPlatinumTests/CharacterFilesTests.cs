@@ -185,12 +185,12 @@ public class CharacterFilesTests
         foreach (string script in new[] { "people_chibi.py", "people_grown.py" })
         {
             var made = PiecesOf(script);
-            foreach (var g in PokemonPlatinumEngine.Data.ClothingDatabase.All)
+            foreach (var g in PokemonPlatinumEngine.Data.ClothingDatabase.All.Concat(Proposed))
                 if (CharacterFiles.PieceOf(g) is { } piece) Assert.True(made.ContainsKey(piece), $"{script} makes no {piece} for {g.Id}");
                 else Assert.True(g.IsNothing, g.Id);
             // And everything else an outfit on either player may ask for
             foreach (string look in Players)
-                foreach (var g in PokemonPlatinumEngine.Data.ClothingDatabase.All)
+                foreach (var g in PokemonPlatinumEngine.Data.ClothingDatabase.All.Concat(Proposed))
                     foreach (string piece in CharacterFiles.Wanted(Worn(look, g.Id)).Clothes)
                         Assert.True(made.ContainsKey(piece.TrimEnd('?')), $"{script} makes no {piece} for {look} in {g.Id}");
             foreach (var (piece, hides) in made)
@@ -321,6 +321,88 @@ public class CharacterFilesTests
         Assert.True(mesh.Positions.Min(p => p.Y) > -0.001f);
     }
 
+    private static System.Collections.Generic.IEnumerable<PokemonPlatinumEngine.Data.Garment> Proposed => PokemonPlatinumEngine.Data.ClothingDatabase.Proposed.Values.SelectMany(p => p);
+
+    [Theory]
+    [InlineData("coronet_satchel", "bag.Shoulder")]
+    [InlineData("neon_waist_bag", "bag.Waist")]
+    [InlineData("woven_tote", "bag.Tote")]
+    [InlineData("blue_backpack", "bag.Bag")]
+    [InlineData("castelia_satchel", "bag.Bag")]
+    [InlineData("no_bag", null)]
+    public void ABagIsOnePieceOnBothPlayersWithItsStrapInTheAccent(string id, string? expected)
+    {
+        var garment = PokemonPlatinumEngine.Data.ClothingDatabase.Get(id)!;
+        foreach (string look in Players)
+        {
+            var worn = Worn(look, id);
+            Assert.Equal(expected == null ? System.Array.Empty<string>() : new[] { expected }, CharacterFiles.Wanted(worn).Clothes.Where(p => p.StartsWith("bag.")));
+            // A backpack's row may name an accent, but wears none
+            Assert.Equal(expected is null or "bag.Bag", worn.BagTrim == null);
+            if (worn.BagTrim is not { } trim) continue;
+            var (r, g, b) = PokemonPlatinumEngine.Data.Garment.Rgb(garment.Accent!);
+            Assert.Equal(new Color(r, g, b, (byte)255), trim);
+            Assert.Equal(trim, CharacterFiles.Palette("bag", worn).Accent);
+        }
+    }
+
+    [Theory]
+    [InlineData("cable_jumper", "bottoms.LongSkirt")]
+    [InlineData("snowpoint_hoodie", "bottoms.LongSkirt")]
+    [InlineData("coronet_parka", "bottoms.UnderLongSkirt")]
+    [InlineData("winter_coat", "bottoms.UnderLongSkirt")]
+    [InlineData("contest_coat", "bottoms.UnderLongSkirt")]
+    [InlineData("maple_robe", null)]
+    public void ALongSkirtShowsUnderEveryTopButARobe(string top, string? expected)
+    {
+        // (what shows under a coat is asked for by two garments together, so by no one row)
+        if (expected != null) Assert.All(new[] { "people_chibi.py", "people_grown.py" }, script => Assert.Contains(expected, PiecesOf(script).Keys));
+        foreach (string look in Players)
+        {
+            var worn = Worn(look, top, "tide_long_skirt");
+            Assert.True(worn.Skirt && worn.LongSkirt && !worn.Shorts);
+            Assert.Equal(expected == null ? System.Array.Empty<string>() : new[] { expected }, CharacterFiles.Wanted(worn).Clothes.Where(p => p.StartsWith("bottoms.")));
+            Assert.False(Worn(look, "tide_long_skirt", "navy_skirt").LongSkirt);
+            Assert.False(Worn(look, "tide_long_skirt", "denim_jeans").Skirt);
+        }
+    }
+
+    /// <summary>
+    /// What the sculpting kits make of them: a bag's strap goes over the shoulder on the other side and its bag hangs at the left
+    /// hip; a waist bag stands out in front of the waist; a tote is on its own shoulder's side alone; a long skirt goes to the ankles.
+    /// </summary>
+    [Theory]
+    [InlineData("PLAYER", CharacterKitOf.Chibi)]
+    [InlineData("DAWN", CharacterKitOf.Chibi)]
+    [InlineData("PLAYER", CharacterKitOf.Grown)]
+    [InlineData("DAWN", CharacterKitOf.Grown)]
+    public void TheKitsHangEachBagInItsPlaceAndDropTheLongSkirtToTheAnkles(string look, CharacterKitOf kit)
+    {
+        CharacterRig Rig(string bag, string bottoms) => CharacterModels.Build(CharacterStyle.InKit(PokemonPlatinumEngine.Core.Outfit.Dress(look,
+                PokemonPlatinumEngine.Core.Outfit.Own with { Top = "cable_jumper", Bottoms = bottoms, Bag = bag }),
+            kit == CharacterKitOf.Grown ? PokemonPlatinumEngine.Data.CharacterKit.Grown : PokemonPlatinumEngine.Data.CharacterKit.Chibi));
+        static bool Near(Color a, Color b) => Math.Abs(a.R - b.R) + Math.Abs(a.G - b.G) + Math.Abs(a.B - b.B) < 40;
+        static System.Numerics.Vector3[] Of(CharacterRig r, Color c) => r.Clothes!.Positions.Where((_, v) => Near(r.Clothes!.Colors[v], c)).ToArray();
+        foreach (var (id, across, front) in new[] { ("marsh_satchel", true, false), ("neon_waist_bag", true, true), ("hibiscus_tote", false, false) })
+        {
+            var rig = Rig(id, "tide_long_skirt");
+            float hip = rig.Skeleton[HumanBones.Hips].Joint.Y, shoulder = rig.Skeleton[HumanBones.UpperArmL].Joint.Y;
+            var bag = Of(rig, rig.Style.Bag!.Value);
+            var strap = Of(rig, rig.Style.BagTrim!.Value);
+            Assert.True(bag.Length > 60 && strap.Length > 60, $"{id}: {bag.Length} of the bag and {strap.Length} of its strap show");
+            Assert.Equal(across, strap.Any(p => p.X < -0.05f));
+            Assert.InRange(bag.Average(p => p.Y), hip - 0.12f, shoulder);
+            if (front) Assert.True(bag.Average(p => p.Z) > 0.05f);
+            else
+            {
+                Assert.True(bag.Average(p => p.X) > 0.05f && bag.Average(p => p.Z) < 0f, $"{id} hangs at {bag.Average(p => p.X):0.00}, {bag.Average(p => p.Z):0.00}");
+                Assert.True(strap.Max(p => p.Y) > shoulder - 0.02f);
+            }
+            float ankle = rig.Skeleton[HumanBones.FootL].Joint.Y, knee = rig.Skeleton[HumanBones.ShinL].Joint.Y;
+            Assert.InRange(Of(rig, rig.Style.Bottom).Min(p => p.Y), ankle - 0.01f, ankle + 0.25f * (knee - ankle));
+        }
+    }
+
     public enum CharacterKitOf { Chibi, Grown }
 
     private static CharacterStyle Worn(string look, params string[] garments) =>
@@ -375,7 +457,7 @@ public class CharacterFilesTests
     {
         string? folder = Environment.GetEnvironmentVariable("CHARACTER_FILES");
         if (string.IsNullOrEmpty(folder)) return;
-        var outfits = PokemonPlatinumEngine.Data.ClothingDatabase.All.Select(g => PokemonPlatinumEngine.Core.Outfit.Own.With(g.Slot, g.Id))
+        var outfits = PokemonPlatinumEngine.Data.ClothingDatabase.All.Concat(Proposed).Select(g => PokemonPlatinumEngine.Core.Outfit.Own.With(g.Slot, g.Id))
             .Concat(PokemonPlatinumEngine.Data.ClothingDatabase.Cuts.SelectMany(cut => new[] { "no_hat", "red_cap", "silk_bow" }
                 .Select(hat => PokemonPlatinumEngine.Core.Outfit.Own with { Hair = cut, Hat = hat }))).ToList();
         foreach (string look in Players)

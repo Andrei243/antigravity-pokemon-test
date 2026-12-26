@@ -498,6 +498,48 @@
       { "id": "saffron_vest", "name": "Saffron Vest", "slot": "Top", "price": 4600, "vest": true, "color": "#d0982e", "accent": "#5c3a2c", "description": "A knitted saffron vest over a brown shirt." },
       { "id": "orchard_vest", "name": "Orchard Vest", "slot": "Top", "price": 4600, "vest": true, "color": "#7a2f3a", "accent": "#e4e0cc", "description": "A knitted cherry vest over a cream shirt." }
   ],
+  // The bags and the long skirt of WD4's second session (plan 47), by the counter that would sell each: they wait for the
+  // user's look at their boards, and nothing sells, gives or offers one until then
+  "proposed": {
+    "veilstone": [
+      { "id": "coronet_satchel", "name": "Coronet Satchel", "slot": "Bag", "price": 2600, "bag": "Shoulder", "color": "#6c7484", "accent": "#d8a850", "description": "A slate-grey satchel for maps, ropes and a packed lunch." },
+      { "id": "marsh_satchel", "name": "Marsh Satchel", "slot": "Bag", "price": 2600, "bag": "Shoulder", "color": "#5c7a4c", "accent": "#d8c890", "description": "A waxed green satchel that keeps the marsh out." },
+      { "id": "snowpoint_satchel", "name": "Snowpoint Satchel", "slot": "Bag", "price": 2800, "bag": "Shoulder", "color": "#dfe8f2", "accent": "#4a74b4", "description": "A white satchel on a blue strap, warm from the ferry's cabin." }
+    ],
+    "celadon": [
+      { "id": "cycling_waist_bag", "name": "Cycling Waist Bag", "slot": "Bag", "price": 2400, "bag": "Waist", "color": "#d0383c", "accent": "#2c2c38", "description": "A red waist bag that stays put at full speed." },
+      { "id": "neon_waist_bag", "name": "Neon Waist Bag", "slot": "Bag", "price": 2600, "bag": "Waist", "color": "#7a48c4", "accent": "#f0cc44", "description": "A violet waist bag as loud as the Game Corner's sign." },
+      { "id": "celadon_satchel", "name": "Celadon Satchel", "slot": "Bag", "price": 3200, "bag": "Shoulder", "color": "#4c9c74", "accent": "#f0e4c0", "description": "A green satchel on a cream strap." }
+    ],
+    "goldenrod": [
+      { "id": "radio_satchel", "name": "Radio Satchel", "slot": "Bag", "price": 3600, "bag": "Shoulder", "color": "#d8a030", "accent": "#3c3450", "description": "A golden satchel with room for a Pokégear and its charger." }
+    ],
+    "lilycove": [
+      { "id": "tide_long_skirt", "name": "Tide Long Skirt", "slot": "Bottoms", "price": 3800, "longSkirt": true, "color": "#3c84b4", "description": "A long blue skirt that moves like the bay at noon." },
+      { "id": "dusk_long_skirt", "name": "Dusk Long Skirt", "slot": "Bottoms", "price": 3800, "longSkirt": true, "color": "#dc7858", "description": "A long skirt the colour of the sun going down behind the harbour." },
+      { "id": "sailcloth_satchel", "name": "Sailcloth Satchel", "slot": "Bag", "price": 4200, "bag": "Shoulder", "color": "#e8e0cc", "accent": "#2c5c94", "description": "A satchel sewn from an old sail." }
+    ],
+    "lumiose_couture": [
+      { "id": "noir_long_skirt", "name": "Noir Long Skirt", "slot": "Bottoms", "price": 8400, "longSkirt": true, "color": "#24242e", "description": "A long black skirt. The boulevards step aside for it." },
+      { "id": "cream_long_skirt", "name": "Cream Long Skirt", "slot": "Bottoms", "price": 8400, "longSkirt": true, "color": "#e8dcc4", "description": "A long cream skirt that falls in soft folds." },
+      { "id": "rouge_long_skirt", "name": "Rouge Long Skirt", "slot": "Bottoms", "price": 8600, "longSkirt": true, "color": "#a42c3c", "description": "A long skirt in the deep red of a theatre curtain." },
+      { "id": "midnight_long_skirt", "name": "Midnight Long Skirt", "slot": "Bottoms", "price": 8600, "longSkirt": true, "color": "#2c3a68", "description": "A long navy skirt for an evening at the Prism Tower's foot." },
+      { "id": "parterre_long_skirt", "name": "Parterre Long Skirt", "slot": "Bottoms", "price": 8400, "longSkirt": true, "color": "#6c8c64", "description": "A long skirt in the soft green of the palace's hedges." }
+    ],
+    "megamart_wear": [
+      { "id": "lagoon_tote", "name": "Lagoon Tote", "slot": "Bag", "price": 2200, "bag": "Tote", "color": "#44aac0", "accent": "#c07c3c", "description": "A turquoise tote with room for a towel and two malasadas." },
+      { "id": "hibiscus_tote", "name": "Hibiscus Tote", "slot": "Bag", "price": 2200, "bag": "Tote", "color": "#dc4c68", "accent": "#f8dca0", "description": "A bright red tote for the market." },
+      { "id": "woven_tote", "name": "Woven Tote", "slot": "Bag", "price": 2400, "bag": "Tote", "color": "#d8b878", "accent": "#9c5c34", "description": "A straw-coloured tote on brown handles." },
+      { "id": "sunset_waist_bag", "name": "Sunset Waist Bag", "slot": "Bag", "price": 1800, "bag": "Waist", "color": "#f08444", "accent": "#8c3c6c", "description": "An orange waist bag that keeps your hands free for shaved ice." },
+      { "id": "reef_waist_bag", "name": "Reef Waist Bag", "slot": "Bag", "price": 1800, "bag": "Waist", "color": "#3c8cc0", "accent": "#f0dc70", "description": "A blue waist bag that doesn't mind a splash." },
+      { "id": "palm_waist_bag", "name": "Palm Waist Bag", "slot": "Bag", "price": 1800, "bag": "Waist", "color": "#54985c", "accent": "#f0e8d0", "description": "A green waist bag for the way up to the ruins." }
+    ],
+    "mesagoza": [
+      { "id": "academy_satchel", "name": "Academy Satchel", "slot": "Bag", "price": 4400, "bag": "Shoulder", "color": "#7c402c", "accent": "#e0b860", "description": "A brown leather satchel, sized for one very thick textbook." },
+      { "id": "plaza_satchel", "name": "Plaza Satchel", "slot": "Bag", "price": 4400, "bag": "Shoulder", "color": "#d07840", "accent": "#f0e4d0", "description": "A terracotta satchel for a stroll round the plaza." },
+      { "id": "vineyard_satchel", "name": "Vineyard Satchel", "slot": "Bag", "price": 4600, "bag": "Shoulder", "color": "#6c3054", "accent": "#d8b878", "description": "A grape-purple satchel with a buckle of old brass." }
+    ]
+  },
   "boutiques": {
     // The clothing floors of the big stores (plan 47 · WD7a): Veilstone, Celadon, Goldenrod and Lilycove
     "veilstone": [ "snowpoint_beanie", "coronet_beanie", "cobalt_beanie", "marsh_visor", "teal_cap", "white_cap", "orange_cap", "meteorite_tee", "floaroma_tee", "coronet_trousers", "mist_trousers", "chestnut_trousers", "pine_skirt", "wine_skirt", "navy_shorts", "olive_shorts", "sky_sneakers", "charcoal_sneakers", "plum_sneakers", "brown_backpack", "snowpoint_hoodie", "meteor_hoodie", "marsh_hoodie", "route_217_parka", "acuity_parka", "coronet_parka", "snowfield_boots", "marsh_boots", "coronet_boots", "contest_coat", "encore_coat", "hikers_vest", "pine_vest" ],

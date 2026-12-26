@@ -34,7 +34,7 @@ public class RomanianLastNamesTests
         yield return ("ribbons", RibbonDatabase.All.Select(r => r.Name).Distinct());
         yield return ("decorations", DecorationDatabase.All.Select(d => d.Name));
         // The player's clothes (plan 47 · WD7c)
-        yield return ("clothes", ClothingDatabase.All.Select(g => g.Name));
+        yield return ("clothes", ClothingDatabase.All.Concat(ClothingDatabase.Proposed.Values.SelectMany(p => p)).Select(g => g.Name));
     }
 
     [Fact]
@@ -139,8 +139,9 @@ public class RomanianLastNamesTests
         Assert.Equal((cap.Name, cap.Description), (cap.DisplayName, cap.DisplayDescription));
         Assert.Equal("Striped Tee (Mint)", ClothingDatabase.Get("striped_tee~mint")!.DisplayName);
         var lines = LocalNames.Section(Romanian, "descriptions.clothes");
-        Assert.All(ClothingDatabase.All, g => Assert.False(string.IsNullOrWhiteSpace(lines.GetValueOrDefault(g.Name)), g.Name));
-        Assert.Equal(ClothingDatabase.All.Count, lines.Count);
+        var all = ClothingDatabase.All.Concat(ClothingDatabase.Proposed.Values.SelectMany(p => p)).ToList();
+        Assert.All(all, g => Assert.False(string.IsNullOrWhiteSpace(lines.GetValueOrDefault(g.Name)), g.Name));
+        Assert.Equal(all.Count, lines.Count);
         Assert.All(lines.Values, l => Assert.True(!TextMetrics.Undrawable(l, UiWeight.Bold).Any() && !l.Contains('ş') && !l.Contains('ţ'), l));
         try
         {
