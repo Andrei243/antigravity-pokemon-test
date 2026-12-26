@@ -129,6 +129,7 @@ partial class Harness
         }
 
         NewShapes(both, poses, Board, Named, whole);
+        BagsAndLongSkirts(both, poses, Board, Named, whole);
 
         // The two regional shapes (plan 47 · WD7c, second sitting): each close up in both
         // makings on both players, then every row in its colours, a uniform in motion, and both as the field shows them
@@ -192,6 +193,31 @@ partial class Harness
                 CharacterFiles.Enabled = true;
                 Save(sheet, mark + "21_field_" + (files ? "files" : "kits"));
             }
+
+        // The bags and the long skirt as the field shows them, at 4x
+        if (Wanted(mark + "27_field"))
+        {
+            var kinds = BagsAndSkirtRows().GroupBy(g => g.Bag ?? "").Select(s => s.First()).ToList();
+            foreach (bool files in new[] { false, true })
+            {
+                CharacterFiles.Enabled = files;
+                var worn = both.SelectMany(p => kinds.Select(g => Named(p.Item1, Dressing(p.Item1, g)))).ToList();
+                var sheet = Raylib.GenImageColor(worn.Count * 160, 4 * 232, new Color(206, 218, 232, 255));
+                for (int i = 0; i < worn.Count; i++)
+                {
+                    CharacterModels.Forget(worn[i]);
+                    for (int facing = 0; facing < 4; facing++)
+                    {
+                        var cell = CharacterSprites.Sheet(context, worn[i], facing, SpriteAnim.Idle, 1, 4);
+                        Raylib.ImageDraw(ref sheet, cell, new Rectangle(0, 0, cell.Width, cell.Height), new Rectangle(i * 160, facing * 232, cell.Width, cell.Height), Color.White);
+                        Raylib.UnloadImage(cell);
+                    }
+                    CharacterModels.Forget(worn[i]);
+                }
+                CharacterFiles.Enabled = true;
+                Save(sheet, mark + "27_field_" + (files ? "files" : "kits"));
+            }
+        }
     }
 
     private delegate void WardrobeBoard(string name, IReadOnlyList<(string Type, string Text)> looks, float[] round, int w, int h, float view, float at, int perRow, CharacterPose? pose = null, bool kits = true);
@@ -204,6 +230,39 @@ partial class Harness
 
     private static IEnumerable<Garment> NewRows() => ClothingDatabase.All
         .Where(g => g.Boots || g.Robe || g.Vest || g.ShortCoat || g.Hood || g.Buttoned || g.Jacket);
+
+    /// <summary>The rows of WD4's second session, waiting or sold: the bags on a strap, a belt or handles, and the long skirts.</summary>
+    private static List<Garment> BagsAndSkirtRows() => ClothingDatabase.Proposed.Values.SelectMany(p => p).Concat(ClothingDatabase.All).Where(g => g.Bag != null || g.LongSkirt).ToList();
+
+    /// <summary>
+    /// The bags and the long skirt of plan 47 · WD4's second session: each from four sides on both players in both makings
+    /// (22), each bag over what is thick under it (23), the long skirt under each kind of top and over boots (24), every row in
+    /// its colours by its counter (25) and one of each in motion (26).
+    /// </summary>
+    private static void BagsAndLongSkirts((string, string)[] both, (string Name, CharacterPose Pose)[] poses, WardrobeBoard board, Func<string, Outfit, string> named, (float View, float At) whole)
+    {
+        var rows = BagsAndSkirtRows();
+        if (rows.Count == 0) return;
+        var shapes = rows.GroupBy(g => g.Bag ?? "").Select(s => s.First()).ToList();
+        // Her long hair would hide a bag from behind: it is up in a bun, but where what is worn under a bag is looked at
+        Outfit On(string look, Garment g) => Dressing(look, g) with { Hair = g.Bag != null && look == "DAWN" ? "Bun" : null };
+        string Kind(Garment g) => g.Bag?.ToLowerInvariant() ?? "long_skirt";
+        foreach (var g in shapes)
+            board("22_shape_" + Kind(g), both.Select(p => (named(p.Item1, On(p.Item1, g)), $"{g.Name}, the {p.Item2}")).ToList(),
+                new[] { 0f, 0.8f, 2.2f, MathF.PI }, 270, 420, whole.View * 0.92f, whole.At, 2);
+        foreach (var g in shapes.Where(g => g.Bag != null))
+            board("23_over_" + Kind(g), new[] { ("PLAYER", "snowpoint_hoodie", "denim_jeans"), ("DAWN", "coronet_parka", "navy_skirt"), ("PLAYER", "winter_coat", "denim_jeans"), ("DAWN", "maple_robe", "navy_skirt"), ("PLAYER", "pine_vest", "khaki_shorts"), ("DAWN", "sunny_tee", "tide_long_skirt") }
+                .Select(o => (named(o.Item1, Dressing(o.Item1, g) with { Top = o.Item2, Bottoms = o.Item3, Hair = o.Item1 == "DAWN" ? "Long" : null }), $"{o.Item2}")).ToList(), new[] { 0.3f, 1.6f, 2.8f }, 220, 360, whole.View, whole.At, 3);
+        var skirt = shapes.FirstOrDefault(g => g.LongSkirt);
+        if (skirt != null)
+            board("24_long_skirt_under", new[] { ("DAWN", "snowpoint_hoodie", "red_sneakers"), ("PLAYER", "coronet_parka", "red_sneakers"), ("DAWN", "winter_coat", "marsh_boots"), ("DAWN", "noir_jacket", "red_sneakers"), ("DAWN", "pine_vest", "marsh_boots"), ("PLAYER", "contest_coat", "red_sneakers") }
+                .Select(o => (named(o.Item1, Dressing(o.Item1, skirt) with { Top = o.Item2, Shoes = o.Item3 }), $"{o.Item2}, {o.Item3}")).ToList(), new[] { 0f, 0.9f, 2.6f }, 220, 360, whole.View, whole.At, 3);
+        var counters = ClothingDatabase.Proposed.Select(p => (p.Key, Rows: p.Value)).Concat(ClothingDatabase.Boutiques.Keys.Select(k => (k, ClothingDatabase.Stock(k)))).Select(c => (c.Item1, Rows: c.Item2.Where(rows.Contains).ToList())).Where(c => c.Rows.Count > 0);
+        foreach (var (counter, sold) in counters)
+            board("25_rows_" + counter, sold.Select((g, i) => (named(both[i % 2].Item1, On(both[i % 2].Item1, g)), g.Name)).ToList(), new[] { 0.5f, 2.7f }, 200, 330, whole.View, whole.At, 6);
+        foreach (var (name, pose) in poses)
+            board("26_" + name, shapes.SelectMany(g => both.Select(p => (named(p.Item1, On(p.Item1, g)), g.Name))).ToList(), new[] { 0f, 1.2f, 2.5f }, 200, 330, whole.View, whole.At, 4, pose);
+    }
 
     /// <summary>A garment with plain things round it: no hat, no bag, the boy in trousers and the girl in a skirt.</summary>
     private static Outfit Dressing(string look, Garment g) =>

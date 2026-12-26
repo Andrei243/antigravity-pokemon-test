@@ -103,6 +103,38 @@ public class ClothingFloorTests
             if (other != floor) Assert.Empty(ids.Intersect(stock.Select(g => g.Id)));
     }
 
+    /// <summary>
+    /// The bags and the long skirt of WD4's second session wait for the user's look at their boards (plan 47): their rows are
+    /// known by id under the counter that would sell each, and nothing sells, gives, finds or offers one until then.
+    /// </summary>
+    [Fact]
+    public void TheBagsAndTheLongSkirtsWaitForTheUsersWord()
+    {
+        var counts = new Dictionary<string, int> { ["veilstone"] = 3, ["celadon"] = 3, ["goldenrod"] = 1, ["lilycove"] = 3, ["lumiose_couture"] = 5, ["megamart_wear"] = 6, ["mesagoza"] = 3 };
+        Assert.Equal(counts.OrderBy(c => c.Key), ClothingDatabase.Proposed.ToDictionary(p => p.Key, p => p.Value.Count).OrderBy(c => c.Key));
+        Assert.All(ClothingDatabase.Proposed.Keys, counter => Assert.True(ClothingDatabase.Boutiques.ContainsKey(counter), counter));
+        var proposed = ClothingDatabase.Proposed.Values.SelectMany(p => p).ToList();
+        var ids = proposed.Select(g => g.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        Assert.Equal(24, ids.Count);
+        Assert.Equal(24, proposed.Select(g => g.Name).Distinct().Count());
+        Assert.DoesNotContain(ClothingDatabase.All, g => ids.Contains(g.Id));
+        Assert.Empty(ClothingDatabase.Boutiques.Values.SelectMany(b => b).Intersect(ids));
+        Assert.Empty(ClothingDatabase.Sets.SelectMany(s => s.Garments).Intersect(ids));
+        Assert.Empty(ScriptLibrary.Default.All.SelectMany(s => s.Code.Where(i => i.Op == Op.Garment).Select(i => i.Other)).Intersect(ids));
+        Assert.Empty(proposed.Select(g => g.Name).Intersect(ClothingDatabase.All.Select(g => g.Name)));
+        Assert.DoesNotContain(ClothingDatabase.All, g => g.Bag != null || g.LongSkirt);
+        Assert.All(proposed, g =>
+        {
+            Assert.Same(g, ClothingDatabase.Get(g.Id));
+            Assert.Null(ClothingDatabase.HomeOf(g.Id));
+            Assert.True(g.Slot == ClothingSlot.Bag ? g.Bag is "Shoulder" or "Waist" or "Tote" && g.Accent != null : g.Slot == ClothingSlot.Bottoms && g.LongSkirt, g.Id);
+            Assert.True(g.Price > 0 && g.Description.Length > 0, g.Id);
+            // A dyed one keeps its shape
+            var dyed = ClothingDatabase.Get(ClothingDatabase.DyedId(g.Id, "plum"))!;
+            Assert.Equal((g.Bag, g.LongSkirt), (dyed.Bag, dyed.LongSkirt));
+        });
+    }
+
     [Fact]
     public void EachLandHasFifteenGarmentsThatNoCounterSells()
     {

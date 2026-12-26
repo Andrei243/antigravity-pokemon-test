@@ -313,6 +313,9 @@ class Kit:
             if p["bone"] == "under":
                 # It lies on the piece named as the surface and goes as that does: the nearest point's own weights
                 w = np.array([under[2][np.argmin(((under[0] - v) ** 2).sum(1))] for v in p["V"]])
+            elif callable(p["bone"]):
+                # Its own say, as a fused piece has by weigh: its points and the bones' numbers by name give the weights
+                w = p["bone"](np.asarray(p["V"], float), nb, bi)
             elif isinstance(p["bone"], tuple):
                 # Two bones and how far each point goes with the second: a lock that leaves the head and swings
                 w = np.zeros((k, nb)); w[:, bi[p["bone"][0]]] = 1 - p["bone"][2]; w[:, bi[p["bone"][1]]] += p["bone"][2]

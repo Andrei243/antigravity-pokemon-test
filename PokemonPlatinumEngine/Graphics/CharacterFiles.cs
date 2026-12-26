@@ -236,14 +236,16 @@ internal static class CharacterFiles
         {
             Core.ClothingSlot.Hat => "hat." + (g.Piece ?? g.Hat),
             Core.ClothingSlot.Top => "top." + (g.Piece ?? (g.Robe ? "Robe" : g.Coat ? "Coat" : g.ShortCoat ? "ShortCoat" : g.Hood ? "Hoodie" : g.Jacket ? "Jacket" : g.ShortSleeves ? "Tee" : "Shirt")),
-            Core.ClothingSlot.Bottoms => "bottoms." + (g.Piece ?? (g.Skirt ? "Skirt" : g.Shorts ? "Shorts" : "Trousers")),
+            Core.ClothingSlot.Bottoms => "bottoms." + (g.Piece ?? (g.LongSkirt ? "LongSkirt" : g.Skirt ? "Skirt" : g.Shorts ? "Shorts" : "Trousers")),
             Core.ClothingSlot.Shoes => "shoes." + (g.Piece ?? (g.Boots ? "Boots" : "Shoes")),
-            _ => BagSlot + "." + (g.Piece ?? "Bag")
+            _ => BagPiece(Enum.TryParse<BagKind>(g.Bag, true, out var kind) ? kind : BagKind.Backpack)
         };
     }
 
+    private static string BagPiece(BagKind kind) => BagSlot + "." + (kind == BagKind.Backpack ? "Bag" : kind.ToString());
+
     /// <summary>What it wears below.</summary>
-    public static string BottomsOf(CharacterStyle s) => s.Swimsuit ? "Swim" : s.Skirt ? "Skirt" : s.Shorts ? "Shorts" : "Trousers";
+    public static string BottomsOf(CharacterStyle s) => s.Swimsuit ? "Swim" : s.LongSkirt ? "LongSkirt" : s.Skirt ? "Skirt" : s.Shorts ? "Shorts" : "Trousers";
 
     /// <summary>
     /// The pieces a look is made of but its changing face, in three layers: the body with its hair and what grows on
@@ -265,7 +267,9 @@ internal static class CharacterFiles
         // A coat is worn buttoned, or open over the shirt; it and a robe fall past a skirt's hem, which is left out under them
         if (top == "Coat") clothes.Add(s.Buttoned ? "extra.Buttons" : "extra.Front?");
         if (top == "ShortCoat") clothes.Add(s.Buttoned ? "extra.ShortButtons" : "extra.Zip");
-        if (!s.Skirt || top is not ("Coat" or "Robe")) clothes.Add("bottoms." + (s.Skirt && top == "ShortCoat" ? "UnderSkirt" : BottomsOf(s)));
+        // but a long one's foot, which shows under any coat (a robe goes as low as it does)
+        if (s.LongSkirt && top is ("Coat" or "ShortCoat")) clothes.Add("bottoms.UnderLongSkirt");
+        else if (!s.Skirt || top is not ("Coat" or "Robe")) clothes.Add("bottoms." + (s.Skirt && top == "ShortCoat" ? "UnderSkirt" : BottomsOf(s)));
         clothes.Add(s.Boots ? "shoes.Boots" : "shoes.Shoes");
         if (!s.Swimsuit)
         {
@@ -277,7 +281,7 @@ internal static class CharacterFiles
             if (s.GalacticMark) clothes.Add("extra.GalacticMark");
         }
         // Written apart: "bag" is also a section of the words on screen, whose keys a test looks for in quotes
-        if (s.Bag != null) clothes.Add(BagSlot + ".Bag");
+        if (s.Bag != null) clothes.Add(BagPiece(s.BagKind));
         if (s.Glasses != null) clothes.Add("face.Glasses");
 
         var held = new List<string>();
@@ -341,7 +345,7 @@ internal static class CharacterFiles
             "accent" => (accent, Shade(accent, 0.8f), top),
             "bottom" => (s.Bottom, Shade(s.Bottom, 0.78f), accent),
             "shoes" => (s.Shoes, s.Sole ?? Shade(s.Shoes, 0.62f), Shade(s.Shoes, 0.8f)),
-            "bag" => (s.Bag ?? s.Accent, Shade(s.Bag ?? s.Accent, 0.72f), accent),
+            "bag" => (s.Bag ?? s.Accent, s.BagTrim ?? Shade(s.Bag ?? s.Accent, 0.72f), accent),
             "apron" => (s.Apron ?? accent, Shade(s.Apron ?? accent, 0.8f), accent),
             "vest" => (s.Vest ?? accent, Shade(s.Vest ?? accent, 0.8f), top),
             "glasses" => (s.Glasses ?? Ink, new Color(214, 232, 244, 255), Ink),

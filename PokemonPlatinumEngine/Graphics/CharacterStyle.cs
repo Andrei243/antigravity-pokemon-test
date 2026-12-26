@@ -21,6 +21,9 @@ internal enum BodyBuild { Kid, Adult, Little, Elder, Teen, Grown, GrownBroad, Ch
 /// <summary>Something a person holds (plan 11 · C3; style guide, "Characters", "The second trainers' parts").</summary>
 internal enum HeldProp { None, Rod, Parasol, Guitar, Net, Pickaxe, FloatRing, Camera }
 
+/// <summary>What someone carries their things in (plan 47 · WD4): on the back, on a strap across the body, on a belt or over one shoulder.</summary>
+internal enum BagKind { Backpack, Shoulder, Waist, Tote }
+
 /// <summary>
 /// Outfit and colouring for one kind of character, shared by the 3D field models and the 2D trainer card art. Each
 /// look is one of these written as values in <c>Data/characters.json</c>, under the fields' own names (plan 11 · C1).
@@ -40,6 +43,16 @@ internal sealed class CharacterStyle
     public Color Eyes = new(40, 36, 60, 255);
     public bool Skirt, Shorts, Mustache, Stripes, Coat, ShortSleeves;
     public Color? Bag;
+
+    /// <summary>
+    /// What the bag is (plan 47 · WD4; style guide, "The new shapes"): the backpack, or a kind whose strap, belt or handles
+    /// are in a colour of their own (<see cref="BagTrim"/>; a shade of the bag's where there is none).
+    /// </summary>
+    public BagKind BagKind;
+    public Color? BagTrim;
+
+    /// <summary>The skirt goes to the ankles in soft folds (plan 47 · WD4); <see cref="Skirt"/> is set beside it.</summary>
+    public bool LongSkirt;
 
     /// <summary>
     /// The piece a chosen top is worn as in the people's files (<c>top.Tee</c>, plan 47 · WD2); null for a look's own
@@ -258,7 +271,7 @@ internal sealed class CharacterStyle
                     break;
                 case Core.ClothingSlot.Bottoms:
                     s.Bottom = ColorOf(g.Color ?? "#40404c");
-                    (s.Skirt, s.Shorts) = (g.Skirt, g.Shorts && !g.Skirt);
+                    (s.Skirt, s.LongSkirt, s.Shorts) = (g.Skirt || g.LongSkirt, g.LongSkirt, g.Shorts && !g.Skirt && !g.LongSkirt);
                     break;
                 case Core.ClothingSlot.Shoes:
                     s.Shoes = ColorOf(g.Color ?? "#404040");
@@ -267,6 +280,9 @@ internal sealed class CharacterStyle
                     break;
                 case Core.ClothingSlot.Bag:
                     s.Bag = g.IsNothing ? null : ColorOf(g.Color!);
+                    s.BagKind = Enum.TryParse<BagKind>(g.Bag, true, out var kind) ? kind : BagKind.Backpack;
+                    // (a backpack's row may name an accent, which it has never worn)
+                    s.BagTrim = s.BagKind != BagKind.Backpack && g.Accent != null ? ColorOf(g.Accent) : null;
                     break;
             }
         }

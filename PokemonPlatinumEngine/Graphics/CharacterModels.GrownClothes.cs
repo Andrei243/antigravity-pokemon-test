@@ -12,15 +12,15 @@ internal readonly record struct GrownDress(bool Clothed, bool Sleeves, bool Long
 {
     /// <summary>
     /// A look's dress: a top in the skin's own colour is a bare chest and a swimsuit the body's own, with nothing over
-    /// them; under a skirt, shorts or a swimsuit the legs are bare (shorts painted on the thighs), under a coat or a robe
-    /// without a skirt they are in trousers.
+    /// them; under a short skirt, shorts or a swimsuit the legs are bare (shorts painted on the thighs), under a coat or a robe
+    /// without a skirt they are in trousers, as they are, in its colour, under a long skirt.
     /// </summary>
     public static GrownDress Of(CharacterStyle s)
     {
         int dr = s.Top.R - s.Skin.R, dg = s.Top.G - s.Skin.G, db = s.Top.B - s.Skin.B;
         bool clothed = !s.Swimsuit && dr * dr + dg * dg + db * db > 8 * 8;
         bool coat = clothed && (s.Coat || s.Robe);
-        bool bareThighs = s.Swimsuit || (s.Skirt && !s.Robe);
+        bool bareThighs = s.Swimsuit || (s.Skirt && !s.LongSkirt && !s.Robe);
         bool bareShins = bareThighs || s.Shorts;
         return new GrownDress(clothed, clothed, clothed && !s.ShortSleeves, coat, bareThighs, bareShins);
     }
@@ -46,7 +46,7 @@ internal static partial class CharacterModels
         if (s.ShortCoat) return f.HipY - 0.36f * (f.HipY - f.Knee.Y);
         // (a jacket of the wardrobe's over a skirt ends as a shirt does: lower, it showed through the skirt's sides)
         if (s.Hoodie) return f.HipY + (s.Skirt ? 0.05f : 0.018f) * sz;
-        return s.Jacket && !(s.Skirt && s.TopPiece == "top.Jacket") ? f.HipY - 0.035f * sz : f.HipY + 0.05f * sz;
+        return s.Jacket && !(s.Skirt && (s.TopPiece == "top.Jacket" || s.LongSkirt)) ? f.HipY - 0.035f * sz : f.HipY + 0.05f * sz;
     }
 
     /// <summary>Where a grown skirt's hem is: just above the knee.</summary>
@@ -148,7 +148,12 @@ internal static partial class CharacterModels
                     w.Paint(w.Box(new Vector3(0, hemY + 2.6f * cell, 0), new Vector3(0.25f * sz, 1.6f * cell, 0.25f * sz), 0f, band, HumanBones.Hips, GrownPaintEdge), false, hemBones);
             }
             w.Paint(w.Box(new Vector3(0, hemY, 0), new Vector3(0.6f, 0.9f * cell, 0.6f), 0f, lining, HumanBones.Hips, GrownPaintEdge), false, hemBones);
-            if (s.Skirt && s.ShortCoat)
+            if (s.LongSkirt && (dress.Coat || s.ShortCoat))
+            {
+                // What shows of a long skirt under a coat (plan 47 · WD4): from inside the coat's hem to the ankles
+                if (!s.Robe) GrownLongSkirt(w, s, f, hemY + 0.03f * sz, (Math.Max(f.PelvisW * 0.98f, f.ThighOuter + 0.006f * sz) + Off) * (dress.Coat ? 1.05f : 1f));
+            }
+            else if (s.Skirt && s.ShortCoat)
             {
                 // What shows of a skirt under a short coat: a band from inside the coat's hem to its own (the whole skirt, as
                 // wide as the coat from the waist down, came out through it)
@@ -205,6 +210,13 @@ internal static partial class CharacterModels
     private static void GrownSkirt(SdfModel w, CharacterStyle s, GrownFrame f, float off)
     {
         float sz = f.Size;
+        if (s.LongSkirt)
+        {
+            GrownLongSkirt(w, s, f, f.WaistY - 0.01f * sz, Math.Max(f.WaistW, f.PelvisW * 0.92f) + off);
+            w.Ellipsoid(new Vector3(0, f.HipY + 0.005f * sz, -0.004f * sz), new Vector3(f.ThighOuter + 0.004f * sz + off, 0.08f * sz, f.PelvisD * 1.02f + off), s.Bottom, HumanBones.Skirt,
+                0.03f * sz, SurfaceMaterial.Cloth);
+            return;
+        }
         float hem = GrownSkirtHem(f);
         var bottom = s.Bottom;
         var skirt = w.Capsule(new Vector3(0, f.WaistY - 0.01f * sz, 0.002f * sz), new Vector3(0, hem + 0.012f * sz, -0.006f * sz),
@@ -216,6 +228,16 @@ internal static partial class CharacterModels
         GrownSkirtOverTheThighs(w, f, hem, Math.Max(f.WaistW, f.PelvisW * 0.92f) + off, Math.Max(f.PelvisW * 1.5f, f.ThighOuter * 1.25f) + off, bottom);
         w.Box(new Vector3(0, hem - 0.3f, 0), new Vector3(0.6f, 0.3f, 0.6f), 0f, bottom, HumanBones.Skirt, 0f, op: SdfOp.Cut);
         w.Paint(w.Box(new Vector3(0, hem, 0), new Vector3(0.6f, 0.9f * GrownMeshCell, 0.6f), 0f, Shade(bottom, 0.62f), HumanBones.Skirt, GrownPaintEdge), false, HumanBones.Skirt);
+    }
+
+    /// <summary>A grown skirt to the ankles (plan 47 · WD4) on the skirt's bone, from a height and a half width there, with the thighs' share a short one has.</summary>
+    private static void GrownLongSkirt(SdfModel w, CharacterStyle s, GrownFrame f, float high, float narrow)
+    {
+        float sz = f.Size, hem = f.Ankle.Y + 0.036f * sz, wide = Math.Max(f.PelvisW * 1.72f, f.ThighOuter * 1.35f) + 0.02f * sz;
+        w.Capsule(new Vector3(0, high, 0), new Vector3(0, hem + 0.012f * sz, -0.006f * sz), narrow, wide, s.Bottom, HumanBones.Skirt, 0f, SurfaceMaterial.Cloth).Stretch = new Vector3(1f, 1f, 0.8f);
+        if (high > f.HipY) GrownSkirtOverTheThighs(w, f, f.Knee.Y, narrow, float.Lerp(narrow, wide, (high - f.Knee.Y) / (high - hem)), s.Bottom);
+        w.Box(new Vector3(0, hem - 0.3f, 0), new Vector3(0.6f, 0.3f, 0.6f), 0f, s.Bottom, HumanBones.Skirt, 0f, op: SdfOp.Cut);
+        w.Paint(w.Box(new Vector3(0, hem, 0), new Vector3(0.6f, 0.9f * GrownMeshCell, 0.6f), 0f, Shade(s.Bottom, 0.62f), HumanBones.Skirt, GrownPaintEdge), false, HumanBones.Skirt);
     }
 
     /// <summary>
@@ -421,7 +443,10 @@ internal static partial class CharacterModels
         }
 
         // The bag's straps over the shoulders (laid before the collar and the scarf go on), the bag on the back
-        if (s.Bag is Color bag)
+        if (s.Bag is Color slung && s.BagKind != BagKind.Backpack)
+            BuildSlungBag(w, s, slung, new BagFit(new(f.ChestW * 0.56f, f.ShoulderY + 0.02f * sz), new(f.PelvisW * 1.05f, f.HipY + 0.06f * sz), f.WaistY - 0.03f * sz, f.HipY + 0.012f * sz,
+                f.HipY + 0.04f * sz, 1.2f * sz, HumanBones.Chest, HumanBones.Hips, GrownLeastRadius, Math.Max(f.PelvisW, f.ThighOuter) + 0.03f * sz));
+        else if (s.Bag is Color bag)
         {
             foreach (float side in new[] { 1f, -1f })
             {

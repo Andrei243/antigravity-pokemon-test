@@ -661,6 +661,19 @@ if want("bottoms.UnderSkirt"):
     hem_band(hem, ["skirt"], depth=0.016)
     follow_thighs(0.8)
     piece("bottoms.UnderSkirt", "bottom", "")
+if want("bottoms.LongSkirt"):
+    # To the ankles in soft folds (plan 47 · WD4); the legs are left out under it, as under a robe
+    hem = AN[1] + 0.036 * SZ
+    mk.long_skirt([(PW * 1.72 + 0.03 * SZ, hem), (PW * 1.42 + 0.028 * SZ, lerp(hem, HIP, 0.55)), (max(PW + OFF, LT[0] + TH0 + 0.02 * SZ), HIP + 0.02 * SZ), (PW * 0.98 + OFF, WAISTBAND + 0.01)], 0.86, HIP + 0.02 * SZ, n=16)
+    mk.loop((0, WAISTBAND, 0), PW * 0.99 + OFF + 0.002, (PW * 0.99 + OFF + 0.002) * 0.86, 0.013 * SZ, 0.006 * SZ, SHADE, "hips", seg=36)
+    piece("bottoms.LongSkirt", "bottom", "legs")
+if want("bottoms.UnderLongSkirt"):
+    # What shows of a long skirt under a coat of either length: within the short one's hem, and within the long one's to over the knee
+    hem, over = AN[1] + 0.036 * SZ, lerp(LT, KN, 0.3)[1] + 0.02 * SZ
+    g = OFF + 0.006 * SZ
+    wide = max(PW + g, LT[0] + TH0 + OFF * 0.9 + 0.012 * SZ)
+    mk.long_skirt([(PW * 1.62 + 0.03 * SZ, hem), (wide + 0.022 * SZ, KN[1] - 0.05 * SZ), (wide - 0.006 * SZ, over)], min(0.82, (max(PD, WD) + g + 0.004 * SZ) / wide), HIP + 0.02 * SZ, n=16, over=lambda z: 0.83 * smoothstep(-0.03 * SZ, 0.05 * SZ, z))
+    piece("bottoms.UnderLongSkirt", "bottom", "legs")
 if want("bottoms.Swim"):
     trouser_top(0.004); leg_parts(0.004, "b", to=0.08)
     piece("bottoms.Swim", "bottom", "")
@@ -694,6 +707,16 @@ if want("bag"):
     mk.backpack(by + 0.01 * SZ, -CD - 0.056 * SZ, k=1.12 * SZ, bone="chest", straps=[(CW * 0.5, SHY - 0.02 * SZ, -CD * 1.02), (CW * 0.58, top + 0.002 * SZ, -0.01 * SZ), (CW * 0.6, SHY - 0.03 * SZ, CD * 0.8), (CW * 0.62, CHESTM - 0.005 * SZ, fr),
         (CW * 0.7, lerp(WAIST, CHESTM, 0.35), CD * 0.86), (CW * 0.93, lerp(WAIST, CHESTM, 0.15), 0.0), (CW * 0.62, WAIST + 0.01 * SZ, -CD * 1.02)])
     piece("bag.Bag", "bag")
+    # The bags on a strap, a belt and two handles (plan 47 · WD4), laid round the thickest things they are worn over: a vest,
+    # and at the hips a coat's skirts
+    mk.under(lambda: garment_body(0.012 * SZ, hem=lerp(LT, KN, 0.3)[1], flare=0.026 * SZ))
+    k = 1.2 * SZ
+    mk.shoulder_bag((CW * 0.56, SHY + 0.01 * SZ), (PW * 1.05, HIP + 0.06 * SZ), HIP + 0.012 * SZ, k, up="chest")
+    piece("bag.Shoulder", "bag")
+    mk.waist_bag(WAIST - 0.03 * SZ, k)
+    piece("bag.Waist", "bag")
+    mk.tote((CW * 0.62, SHY + 0.01 * SZ), (PW * 1.08, HIP + 0.1 * SZ), HIP + 0.04 * SZ, k * 1.08, up="chest")
+    piece("bag.Tote", "bag")
 if want("extra"):
     NK = V((0, NECKF + 0.02 * SZ, -0.02 * SZ + FWD * 0.3))
     pp.add("wrap", torus(NK, 0.058 * G * SZ, 0.03 * SZ, sx=1.1, seg=20), P, "neck", fuse=False)

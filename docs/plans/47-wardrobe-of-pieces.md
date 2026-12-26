@@ -618,6 +618,49 @@ the second is the two bags and the long skirt, **24 rows**.
 4. **The Forest Hoodie** (sold since the first boutique, and in the introduction's Trail Set) and the **Black Boots**: do they
    take the new shapes on the same yes, or stay as they are?
 
+## WD4, second session: the bags and the long skirt, for the user to look at (2026-12-26)
+
+- **Four shapes**, in both sculpting kits and both Blender scripts: the **shoulder bag**, the **waist bag**, the **tote** (the table's
+  "totes and waist bags" are two things, so they are two shapes) and the **long skirt**. Style guide, "The bags and the long
+  skirt"; `docs/data-files.md`, "Clothes".
+- **The data**: a bag's row names its kind (`bag`: `Shoulder`, `Waist`, `Tote`; `BagKind`), as a hat's does, and its strap, belt or
+  handles are its `accent` (`BagTrim`); a backpack's row may still name an accent, which it has never worn. A skirt's row says
+  `longSkirt`, which is a skirt to everything that asks after one.
+- **The files' new pieces**: `bag.Shoulder`, `bag.Waist`, `bag.Tote`, `bottoms.LongSkirt` and `bottoms.UnderLongSkirt` (what shows of
+  one under a coat of either length). One strap must lie well over everything it is worn with, so it is drawn tight round the
+  thickest of them (`people_wear.py`, `under`, `round`, `tape`, `hung`: what a later strap or belt is made with). The long
+  skirt's cloth goes with the thighs above the knee and the shins below it, so a stride and a seat carry it, and the legs are left
+  out under it as under a robe. Files built before this day lack the five pieces, so a look in one of them is sculpted by the kits
+  until `tools/dev/people.sh --here` is run again; every other look is made from them as before.
+- **The 24 rows are written and wait**: `clothes.json`'s `proposed` again, a list known by id and in nothing a counter, a script,
+  the introduction or a wardrobe is made from (`ClothingFloorTests.TheBagsAndTheLongSkirtsWaitForTheUsersWord`), with their Romanian
+  names and lines beside the rest already.
+
+| Counter | Rows |
+|---|---|
+| Veilstone | Coronet, Marsh and Snowpoint Satchel (2,600 to 2,800) |
+| Celadon | Cycling and Neon Waist Bag (2,400, 2,600), Celadon Satchel (3,200) |
+| Goldenrod | Radio Satchel (3,600) |
+| Lilycove | Tide and Dusk Long Skirt (3,800), Sailcloth Satchel (4,200) |
+| Couture | Noir, Cream, Rouge, Midnight and Parterre Long Skirt (8,400 to 8,600) |
+| Island Wear | Lagoon, Hibiscus and Woven Tote (2,200 to 2,400), Sunset, Reef and Palm Waist Bag (1,800) |
+| Mesagoza | Academy, Plaza and Vineyard Satchel (4,400 to 4,600) |
+
+- **Rows sold before are what they were**: the Castelia Satchel, the Bundle Wrap and the Letter Bag are still backpacks.
+@SEEN@
+- **The boards**: the harness's `wardrobe` mode, `wd22` to `wd27` on the chibi players and `wdg22` to `wdg27` on the grown
+  (`WARDROBE_KIT=grown`), the row above as the kit sculpts it and the row under it as the files make it: each shape from four sides
+  (`_22_shape_*`), each bag over what is thick under it (`_23_over_*`), the long skirt under each kind of top (`_24_long_skirt_under`),
+  the 24 rows in their colours by counter (`_25_rows_*`), in motion (`_26_*`) and as the field's sprites (`_27_field_*`).
+
+**The questions for the user** (looking at those boards):
+
+1. **Each shape, yes or what to change**: the shoulder bag, the waist bag, the tote, the long skirt.
+2. **The bags hang behind the left hip**, clear of the arm, so from the front the strap is most of what shows: right?
+3. **The 24 rows' names, colours and prices**: yes, or which to change?
+4. **The Castelia Satchel, the Bundle Wrap and the Letter Bag** (sold and given since WD7): do they take the shoulder bag's shape on
+   the same yes, or stay backpacks?
+
 ## Status
 
 - [~] Decisions 3 and 4 answered 2026-12-01 at their defaults (the plain look unchanged until WD3's gate; the chibi player first). Decisions 1 and 2 answered and the face decided (2026-11-13: route b, everyone, a modelled face); 5 answered 2026-11-22 (all six new garments, no new slots, a lot more clothing); 3 and 4 open
@@ -625,7 +668,7 @@ the second is the two bags and the long skirt, **24 rows**.
 - [x] WD2 · Every garment of today as a piece (2026-12-22; "WD2 as built"; the boards wait for the user's eye with WD3's gate)
 - [x] The people's looks and motion (2026-12-24, on the user's word, "focus on their looks and their animations"; style guide, "Manners" and "Hair and clothes since 2026-12-24"): hair of clumps, tailored clothes, hands and shoes in both kits' files, a manner for each look, a new walk and run for the chibi kit, a guard on the battle's platform; every one of the table's 1,004 looks is made from the files, the largest mesh 46,855 vertices. Not touched: the faces (one shape and one resting look for all)
 - [ ] WD3 · The switch thrown
-- [~] WD4 · New shapes: the first session built (every top's shape and the boots, 73 of the 97 owed rows, 2026-12-24), **waiting for the user's look at its boards; nothing sells one**. The second session: the shoulder bag, the waist bag and tote, the long skirt (24 rows)
+- [~] WD4 · New shapes: the first session built (every top's shape and the boots, 73 of the 97 owed rows, 2026-12-24, sold since the user's yes). The second session built (the shoulder bag, the waist bag, the tote and the long skirt, the last 24 rows, 2026-12-26), **waiting for the user's look at its boards; nothing sells one**
 - [ ] WD5 · The grown player
 - [ ] WD6 · Optional
 - [~] WD7 · The clothing floors: **WD7a built** (the grid stores, 2026-12-06; the floors made each their own in a second sitting, 2026-12-16; its 60 placements wait for the user), **WD7b built** (the drawn stores and the mall, 2026-12-06; its 60 placements wait for the user), **WD7c's first sitting built** (Motostoke's and Mesagoza's boutiques, the thirty garments over Galar and Paldea, the garments' names in Romanian, 2026-12-23; its 30 placements wait for the user), **WD7c's second sitting built** (the flat cap and the uniform shirt with its tie, sold in Motostoke and Mesagoza since the user's yes of 2026-12-23) (**answered 2026-12-01**: the eleven questions at their defaults, and about 15 more garments to every region scattered in its land as gifts and finds, [ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md); proposal written 2026-11-22, [WD-clothing-floors.md](decisions/WD-clothing-floors.md); its questions answered)
