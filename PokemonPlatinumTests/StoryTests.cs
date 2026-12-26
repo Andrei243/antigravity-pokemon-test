@@ -757,6 +757,8 @@ public class StoryTests
         started.UnionWith(Enum.GetValues<FieldMove>().Select(FieldScripts.FromMenu).OfType<string>());
         // The Battle Pyramid's floor: a wild Pokémon met, its trainers and its finds, on a map laid as the round goes (plan 14 · B10)
         started.UnionWith(PokemonPlatinumEngine.Core.GameEngine.PyramidScripts);
+        // Ecaterina's candle blown out in the castle's halls, which the game starts on the step it goes out (plan 46 · CP25)
+        started.Add($"{CandleWalk.MapName}.{CandleWalk.OutScript}");
         // The Laurel Gallery's plinths, each read on a tile the game furnishes as the story stands (plan 41 · EG2)
         started.UnionWith(PokemonPlatinumEngine.Models.LaurelGallery.EveryPlace().Select(p => Scripts.Find(p.Script, PokemonPlatinumEngine.Models.LaurelGallery.Map)!.FullName));
         // A raid on a Team Star base's gate, won or lost, which the game starts as it ends (plan 34 · PD5)

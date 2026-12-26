@@ -18,6 +18,7 @@ What changes from one release to the next, for players. Every session's close-ou
 - Shoulder bags, waist bags, totes and long skirts are sold: 24 new rows on the clothing floors.
 - Kanto's music is all new, in soul-jazz and funk: its towns, routes, caves, islands, battles and scenes.
 - Johto's music is all new too, for a Japanese chamber ensemble: koto, bamboo flute, shamisen and taiko.
+- Two of Carpathia's Gym Leaders set you a trial before they battle. Ecaterina hands you a candle to carry through the castle's dark halls while the dead drift up to blow it out, and Octavian sends you up to the stone faces over Chipeana with a slate of riddles, each about one of them.
 - People have new bodies and faces, built like real ones: hands with proper fingers, ears, cheekbones and shoulders, with collars, aprons, ties, boots and beards that fit them.
 - Everyone of note in Paldea, Kitakami and Blueberry Academy has a look of their own now: Nemona's tie, Arven's great backpack, Larry's waistcoat, Katy's apron, Iono's bright hoodie, and thirty-one people in all.
 - People in Galar, Paldea, Carpathia, Kalos and Alola live a little: they look at you as you come near, glance about, stretch, check their watch or rub their neck, and speak with their hands. Two who stand together talk to one another.

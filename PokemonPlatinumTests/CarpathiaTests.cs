@@ -29,7 +29,7 @@ public partial class CarpathiaTests
     });
 
     // The keep's upper floors, come to by its stair from the hall below (plan 46 · CP25)
-    private static readonly string[] Upstairs = { "CetateaCorbului_Keep2F", "CetateaCorbului_Keep3F", "CetateaCorbului_KeepRoof",
+    private static readonly string[] Upstairs = { "CetateaCorbului_Halls", "CetateaCorbului_Keep2F", "CetateaCorbului_Keep3F", "CetateaCorbului_KeepRoof",
         // The palace's League (plan 46 · CP26): come to from its hall, room after room
         "Voioasa_PalaceNightRoom", "Voioasa_PalaceCalusRoom", "Voioasa_PalaceMeadowRoom", "Voioasa_PalaceMudRoom", "Voioasa_PalaceThroneRoom", "Voioasa_PalaceHallOfFame" };
 

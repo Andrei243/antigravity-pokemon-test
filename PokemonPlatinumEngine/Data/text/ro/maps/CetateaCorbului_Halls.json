@@ -1,0 +1,73 @@
+{
+  "displayName": {
+    "en": [
+      "Cetatea Corbului Halls"
+    ],
+    "text": [
+      "Sălile din Cetatea Corbului"
+    ]
+  },
+  "people": {
+    "dead_door": {
+      "name": {
+        "en": [
+          "Strigoion"
+        ],
+        "text": [
+          "Strigoion"
+        ]
+      }
+    },
+    "dead_wall": {
+      "name": {
+        "en": [
+          "Strigoion"
+        ],
+        "text": [
+          "Strigoion"
+        ]
+      }
+    },
+    "dead_hall": {
+      "name": {
+        "en": [
+          "Strigoion"
+        ],
+        "text": [
+          "Strigoion"
+        ]
+      }
+    },
+    "dead_arch": {
+      "name": {
+        "en": [
+          "Strigoion"
+        ],
+        "text": [
+          "Strigoion"
+        ]
+      }
+    },
+    "dead_chapel": {
+      "name": {
+        "en": [
+          "Strigoion"
+        ],
+        "text": [
+          "Strigoion"
+        ]
+      }
+    },
+    "dead_altar": {
+      "name": {
+        "en": [
+          "Strigoion"
+        ],
+        "text": [
+          "Strigoion"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

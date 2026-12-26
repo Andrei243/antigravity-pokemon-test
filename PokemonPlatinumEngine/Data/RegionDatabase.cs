@@ -1360,6 +1360,8 @@ public static class RegionDatabase
             // three floors and roof
             "CetateaCorbului_PokemonCenter", "CetateaCorbului_Gym", "CetateaCorbului_Keep1F", "CetateaCorbului_Keep2F",
             "CetateaCorbului_Keep3F", "CetateaCorbului_KeepRoof",
+            // the castle's dark halls, where Ecaterina's candle is carried
+            "CetateaCorbului_Halls",
             // (CP25b) the crest of the ridge, beyond the tunnel's bore
             "CreastaFurtunii",
             // (CP26) the League in Voioasa's palace: its hall, the Elite Four's four rooms one after another, the throne

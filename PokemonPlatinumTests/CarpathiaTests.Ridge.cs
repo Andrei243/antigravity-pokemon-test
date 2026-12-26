@@ -83,6 +83,7 @@ public partial class CarpathiaTests
         // I-4 waits for two badges, then leaves its flag for I-4b
         Play(CoastHost(story, null), "carpathia_route_4", "RivalOnTheRoad");
         Assert.False(story.Has("FLAG_CARPATHIA_RIVAL_ROAD_2"));
+        ReadTheFaces(story);
         Play(CoastHost(story, "Chipeana_Gym"), "Chipeana_Gym", "Leader", "chipescu");
         var road = CoastHost(story, null);
         road.Party.Add(new Pokemon(PokemonDatabase.Get("Lynkit")!, 25, new Random(0)));

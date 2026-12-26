@@ -2599,6 +2599,15 @@ Plan 46 · CP23, its second sitting (`Models/CalusDance.cs`, `UI/CalusScreen.cs`
 - **The brief**: the floor dimmed (alpha 120), a panel 1120 by 500 with the title in Black 44, the four steps' arrows on red discs of 40 and three lines of how in Bold 30, Muted.
 - **The end**: the floor dimmed, a panel 900 by 260 with its top 330 over the screen's bottom edge, DANCED! in Green or OUT OF STEP in Muted at Black 56, the steps danced in Bold 30, and the hint once it has stood 0.6 s.
 
+### The candle walk
+
+Plan 46 · CP25, Ecaterina Umbrescu's trial (`Overworld/CandleWalk.cs`, `Core/GameEngine.CandleWalk.cs`, `ModernUi.CandleInHand`). The castle's halls, walked in the field.
+
+- **The dark** is a cave's (`Darkness`), its reach the flame's: 4.4 tiles by a whole flame down to 1.6 by the last of one, eased at 4 tiles a second; Flash doesn't lift it. The altar's candles do: from the player outward at 12 tiles a second.
+- **In a room stood in** ("Rooms in the round") the light is a round one about the player's middle, four fifths as tall as it is wide: the circle of the floor every other dark place shows lies there as a flat band across their knees.
+- **The candle in the corner**: a dark disc of 56 at the bottom left, its middle 84 in and up, ringed 3 wide in (255, 206, 96), and in (232, 96, 72) from a third of the flame down; on it a cream candle on a brass dish, 36 tall when whole and 10 at the last, with an orange flame that sways and shrinks with it.
+- **The halls** wear the Ghost gym's room; the two iron candle-trees that light the flame again are the palace's (`candles`). The dead are Strigoion.
+
 ### The choir
 
 Plan 46 · CP24, its second sitting (`Models/ChoirSong.cs`, `UI/ChoirScreen.cs`, `ModernUi.Choir.cs`). Lavinia Cântărescu's trial: a screen of its own, flat, as the căluș's is. Our own design (a chorus led through a song by its three voices; no game's rhythm screen copied).
