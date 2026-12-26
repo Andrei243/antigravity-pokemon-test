@@ -6,6 +6,7 @@
 script OnEnter
   if var VAR_PALDEA_KITAKAMI == 8 goto Morning
   if var VAR_PALDEA_KITAKAMI == 10 goto Mending
+  if var VAR_PALDEA_MOCHI == 4 goto Guests
   end
 label Morning
   scene "What is under the paint"
@@ -61,6 +62,48 @@ label Mending
   clearflag FLAG_PALDEA_CARMINE_AT_HOUSE
   setflag FLAG_PALDEA_KIERAN_AT_STONES
   setvar VAR_PALDEA_KITAKAMI 11
+  endscene
+  end
+# (plan 34 · PD12; VAR_PALDEA_MOCHI is Kitakami_Shop.txt's count)
+label Guests
+  scene "After the kettle"
+  walk player up 1
+  face kieran_guests player
+  speaker "Kieran"
+  say "{player}! You came! You all came. I had something ready to say, and I've lost it."
+  face kieran_guests nemona_guests
+  say "Um. Hi. I'm Kieran. I was horrible for a while. I'm better now."
+  face nemona_guests kieran_guests
+  speaker "Nemona"
+  say "Hi! I'm Nemona! You're a Champion! I'm a Champion! Do you see where I'm going with this?"
+  emote kieran_guests sweat
+  speaker "Kieran"
+  say "N-now? I've only just put the kettle on."
+  speaker "Nemona"
+  say "After the kettle!"
+  text "It was not after the kettle."
+  face kitakami_grandmother player
+  speaker kitakami_grandmother "Grandmother"
+  say "Out, out, out of my kitchen. The mochi isn't ready to be looked at."
+  text "Something stood by the sink under a cloth. It was a very small cloth for so much smell."
+  face arven_guests kitakami_grandmother
+  speaker "Arven"
+  say "That's where it's coming from! Could I ask for the recipe?"
+  speaker kitakami_grandmother "Grandmother"
+  say "It came to me."
+  face kitakami_grandfather player
+  speaker kitakami_grandfather "Grandfather"
+  say "She won't let me try one. Fifty years, and she's never once not let me try one."
+  speaker "Kieran"
+  say "Carmine? She's out. She's been going out a lot. Come and watch us, in the square? It'd be nice if somebody was on my side."
+  walk nemona_guests down 1 left 1 fast
+  hide nemona_guests
+  hide kieran_guests
+  hide arven_guests
+  hide penny_guests
+  clearflag FLAG_PALDEA_MOCHI_AT_HOUSE
+  setflag FLAG_PALDEA_MOCHI_IN_SQUARE
+  setvar VAR_PALDEA_MOCHI 5
   endscene
   end
 

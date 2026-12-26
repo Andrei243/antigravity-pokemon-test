@@ -1,0 +1,54 @@
+# Mossui Town's shop (plan 34 · PD12): the plush nobody brought, where the last tale of the valley begins. Our own words on
+# the beats of Scarlet and Violet's Mochi Mayhem as they are publicly described (docs/mechanics/rulings.md, "Mochi Mayhem").
+#
+# VAR_PALDEA_MOCHI, the epilogue's own count beside the valley's and the academy's:
+#   0  not begun: once Ogerpon is caught and Terapagos's tale is told, something new sits in this shop
+#   1  the plush looked at and gone, Arven on the phone: home to Cabo Poco
+#   2  Kieran's letter read; the friends wait at the table until the player says it's time to go
+#   3  off the bus, the caretaker at the stop (played as it is come to)
+#   4  Kieran, at his grandparents' house
+#   5  the square: Kieran's and Nemona's battle, and Carmine dancing
+#   6  the community center, at night, and 7 its remote control to be found
+#   8  out of its door with Kieran: Nemona hasn't come back. Two villagers, side by side
+#   9  Kitakami Hall: the grandparents
+#   10 the square again: Arven, Penny and what sits by the well
+#   11 Loyalty Plaza: Nemona, 12 Pecharunt itself
+#   13 the morning after, in the community center
+#   14 everybody home; the friends come to the League's club room (Blueberry_LeagueClub.txt)
+# FLAG_PALDEA_MOCHI_ON holds from the bus to the morning and FLAG_PALDEA_MOCHI_NIGHT from the community center's door to
+# Pecharunt: whoever of the valley is elsewhere, abed or dancing meanwhile is hidden by one of the two.
+
+
+# What the count needs is asked here and not where the older tales end, so that a save already past both finds it
+script OnEnter
+  if var VAR_PALDEA_MOCHI >= 1 end
+  if var VAR_PALDEA_BLUEBERRY < 11 end
+  if not flag FLAG_PALDEA_OGERPON_CAUGHT end
+  setflag FLAG_PALDEA_MOCHI_PLUSH
+  end
+
+
+script ThePlush
+  scene "Something between the shelves"
+  face player mochi_plush
+  text "On the floor between the shelves sat a plush toy the size of two fists: a dark peach, not quite shut. There was no price on it."
+  face clerk player
+  speaker "Clerk"
+  say "That? I thought you'd brought it. It was here when I opened up. It's been in three different places since."
+  shake mochi_plush 4
+  text "The plush moved. It was very small, and it may have been the light."
+  sound "phone_ring"
+  text "{player}'s phone rings. It's Arven."
+  face player down
+  speaker "Arven"
+  say "It's me. Are you near home? I've got a picnic for two and nobody to eat the other half."
+  say "Your place, then. I'll knock. Nicely. Your mom likes me."
+  hide mochi_plush
+  clearflag FLAG_PALDEA_MOCHI_PLUSH
+  setflag FLAG_PALDEA_MOCHI_AT_HOME
+  setvar VAR_PALDEA_MOCHI 1
+  face player up
+  emote player question
+  text "When {player} turned back, there was only a round place in the dust."
+  endscene
+  end

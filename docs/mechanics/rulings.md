@@ -14651,6 +14651,36 @@ important battles**, in the spirit of the battle with Penny in Scarlet and Viole
 - **Four Tera crystals** of three stars and up stand in the biomes.
 - **The songs**: the biomes' own, the Underdepths' own, and a battle song for a Champion in Paldea, which **Geeta's battles play now too**. The plaza and the two caves keep Paldea's.
 
+## Mochi Mayhem (2026-12-26, plan 34 · PD12)
+
+Paldea's epilogue in Kitakami, on the beats of Scarlet and Violet's Mochi Mayhem as they are publicly described, in our own words, with our own
+teams and numbers. Every choice here is **decided here, for the user to confirm**:
+
+- **How it begins.** The original asks for an item given out over the internet (a Mythical Pecha Berry) and for the Ace Tournament. Ours asks for the two tales
+  it follows, Ogerpon caught and Terapagos's told, and nothing else: the plush then sits between the shelves of Mossui Town's shop. The room's own arrival
+  looks for both, so an older save finds it with no story version.
+- **One count**, `VAR_PALDEA_MOCHI` (0 to 14, `Kitakami_Shop.txt`'s header), each battle a step of its own, so that one lost is asked again and nothing before
+  it. The objectives (890 to 898) are read from the count and none is stored.
+- **The friends' visit.** Mom's table, Kieran's letter, and the player says when to go; the journey is one line over the dark, as every trip to the valley. Kieran and
+  Carmine leave Blueberry's club room for as long as it lasts, and the valley's daily battle with Carmine waits.
+- **Nemona beats Kieran** off the field, as in the original; the player comes as it ends.
+- **The remote control** is looked for in the community center's own furniture, and is in the fridge. It is the evening's one errand.
+- **The night** is held by the picture's light alone (`lighting 21`, given back by the morning, and since this chapter a battle begun under a held light is lit by it too): what is met in the grass goes by the clock as ever. Whoever of the
+  town, the road, the plaza and the hall would be about is abed or dancing (`FLAG_PALDEA_MOCHI_NIGHT`).
+- **The battles.** Tatsu and Mina, two trainers the valley has had since PD10, stand where the original has two villagers of its own; then the grandparents; then
+  Arven and Penny. Each pair is fought in a tag battle **beside Kieran**, whose team is of two and then of three; then Nemona alone, six at 85 to 87 by the
+  starter she knows. The grandparents pay no money. A loss is a loss as anywhere and wakes the player in the community center.
+- **Pecharunt**, level 88, is a wild battle that can't be run from; the player's team is healed first, since nobody can rest between Nemona and it. It may be
+  caught in the player's own ball; beaten, it **goes with the player of its own accord**, since the original's catch can't fail. The original gives it twice its HP; ours has its own. A run that allows
+  no catch lets it roll away. Ogerpon and the Loyal Three, on the team, each have a line of their own.
+- **What it was all for** is told in the morning, from a picture book: an old couple, a peach that wanted to be loved, three friends sent for the loveliest masks
+  in the world. It puts the last piece to the Teal Mask's tale and changes nothing said there.
+- **Afterwards** Nemona, Arven and Penny are guests of the League's club room, a battle a day each, two against two, for sixty Blueberry Points. The
+  original invites any of its cast there for points; trades with them are left out.
+- **Dancing** is the picture's (`"moves": "dance"`): to the rules a dancer stands still. Everyone is on one beat.
+- **The song** is the night's own, `paldea/battle_mochi`, techno as the user asked of Paldea's important battles, for every battle of the night but Pecharunt's, which has
+  had its theme since plan 31. The guests play `final_nemona` and `battle_star_rave`. The dancing is to the Festival of Masks' tune.
+
 ## The Isle of Armor's story (2026-12-22, plan 33 · GL8, its second session)
 
 On the beats of Sword and Shield's expansion as they are publicly described, in our own words, with our own rooms, teams and
@@ -15069,7 +15099,7 @@ fighter's song. The files are `Data/music/paldea/<name>.mml`; until one is writt
   at the lighthouse.
 - **What stays**: the Gym Leaders, everyone else of the region, the wild Pokémon, the Titans among them, and the
   legendaries, each of which has a theme of its own (Terapagos's plays in the raid of the four). Lacey's first battle, in
-  the academy's hall, is a student's. Penny has no battle in the game. The songs of victory stay the class's. The
+  the academy's hall, is a student's. Penny had no battle in the game until plan 34 · PD12's (rulings, "Mochi Mayhem"). The songs of victory stay the class's. The
   Champion's theme Paldea had (`paldea/battle_champion`) stays the region's for a Champion with no song of their own, and
   today nobody there is one.
 - **How**: by the trainer's id, in the sound map's `battleSongs` (a list, the first song there is), since Kieran, Nemona,

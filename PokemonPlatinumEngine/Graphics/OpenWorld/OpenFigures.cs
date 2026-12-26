@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using PokemonPlatinumEngine.OpenWorld;
+using PokemonPlatinumEngine.Overworld;
 
 namespace PokemonPlatinumEngine.Graphics.OpenWorld;
 
@@ -19,7 +21,23 @@ internal enum OpenFigureKind
 /// <c>characters.json</c> in the grown kit, or a Pokémon's look name), where its feet are and the way it faces (radians,
 /// nought south), whether the "!" is over it, and for a Pokémon its height in metres. GPU-free.
 /// </summary>
-internal readonly record struct OpenFigure(OpenFigureKind Kind, string Key, string Look, Vector3 Feet, float Yaw, bool Exclaiming = false, float Height = 0f);
+internal readonly record struct OpenFigure(OpenFigureKind Kind, string Key, string Look, Vector3 Feet, float Yaw, bool Exclaiming = false, float Height = 0f)
+{
+    /// <summary>Whether they dance on the spot (<see cref="OpenPersonMoves.Dance"/>).</summary>
+    public bool Dancing { get; init; }
+
+    /// <summary>The bubble a script has put over their head and how long it has stood there (<c>emote</c>); none for most.</summary>
+    public EmoteBubble Bubble { get; init; }
+    public float BubbleAge { get; init; }
+
+    /// <summary>The gesture a script has given them and how old it is (<c>act</c>), and the face it has them hold.</summary>
+    public Gesture? Gesture { get; init; }
+    public float GestureAge { get; init; }
+    public Mood Mood { get; init; }
+
+    /// <summary>How a script has set them, sitting on the ground or lying (<c>pose</c>); null for standing as they please.</summary>
+    public Overworld.Stance? Posed { get; init; }
+}
 
 /// <summary>
 /// Which of the figures in view are drawn as themselves and which as their impostors (plan 32 · OW9's levels of detail,

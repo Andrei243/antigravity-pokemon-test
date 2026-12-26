@@ -58,12 +58,12 @@
     }
   ],
   "people": [
-    { "name": "mask_seller", "at": [92, 4.82, 42.8], "yaw": 0, "look": "beauty", "displayName": "Mask Seller", "lines": ["Every mask in the valley has a face from the old tale. The green one? We don't make the green one, love. It wouldn't sell."] },
-    { "name": "road_sweeper", "at": [68, 4.61, 46.4], "yaw": 160, "look": "old_man", "displayName": "Lantern Keeper", "lines": ["I light them at dusk and put them out at dawn. In between I'm told I snore."] },
+    { "name": "mask_seller", "at": [92, 4.82, 42.8], "yaw": 0, "look": "beauty", "displayName": "Mask Seller", "lines": ["Every mask in the valley has a face from the old tale. The green one? We don't make the green one, love. It wouldn't sell."], "hiddenBy": "FLAG_PALDEA_MOCHI_NIGHT" },
+    { "name": "road_sweeper", "at": [68, 4.61, 46.4], "yaw": 160, "look": "old_man", "displayName": "Lantern Keeper", "lines": ["I light them at dusk and put them out at dawn. In between I'm told I snore."], "hiddenBy": "FLAG_PALDEA_MOCHI_NIGHT" },
     { "name": "kitakami_sota", "at": [54, 4.31, 38.5], "yaw": 60, "trainer": "paldea_hiker_sota", "sight": {"length": 8, "angle": 50}, "lines": ["I walk this road twice a day for my knees. Today my knees want a battle!", "My knees withdraw the request."] },
-    { "name": "kitakami_mina", "at": [88, 4.5, 20], "yaw": 200, "trainer": "paldea_lass_mina", "sight": {"length": 8, "angle": 50}, "lines": ["Are you the student everyone's staring at? Come on, give them something to stare at!", "Well, they stared."] },
-    { "name": "festival_couple", "at": [96, 4.67, 47.5], "yaw": 200, "look": "beauty", "displayName": "Woman in a Mask", "shownBy": "FLAG_PALDEA_FESTIVAL_ON", "lines": ["We met on this road, both in the same mask. I've never told him I'd meant to dance with somebody else."] },
-    { "name": "festival_grandad", "at": [101, 4.68, 51], "yaw": 0, "look": "old_man", "displayName": "Old Man", "shownBy": "FLAG_PALDEA_FESTIVAL_ON", "lines": ["Every year the steps get steeper. The lanterns are the same. I check."] }
+    { "name": "kitakami_mina", "at": [88, 4.5, 20], "yaw": 200, "trainer": "paldea_lass_mina", "sight": {"length": 8, "angle": 50}, "lines": ["Are you the student everyone's staring at? Come on, give them something to stare at!", "Well, they stared."], "hiddenBy": "FLAG_PALDEA_MOCHI_NIGHT" },
+    { "name": "festival_couple", "at": [96, 4.67, 47.5], "yaw": 200, "look": "beauty", "displayName": "Woman in a Mask", "shownBy": "FLAG_PALDEA_FESTIVAL_ON", "lines": ["We met on this road, both in the same mask. I've never told him I'd meant to dance with somebody else."], "hiddenBy": "FLAG_PALDEA_MOCHI_NIGHT" },
+    { "name": "festival_grandad", "at": [101, 4.68, 51], "yaw": 0, "look": "old_man", "displayName": "Old Man", "shownBy": "FLAG_PALDEA_FESTIVAL_ON", "lines": ["Every year the steps get steeper. The lanterns are the same. I check."], "hiddenBy": "FLAG_PALDEA_MOCHI_NIGHT" }
   ],
   "trees": [
     { "at": [56, 30], "kind": "round", "size": 1.0 },

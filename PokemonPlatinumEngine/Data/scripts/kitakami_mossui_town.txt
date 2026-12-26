@@ -139,3 +139,193 @@ label Shop
   if no end
   shop "mossui_apples"
   end
+
+
+# ------------------------------------------------------------------ Mochi Mayhem (plan 34 · PD12)
+#
+# VAR_PALDEA_MOCHI is Kitakami_Shop.txt's count. Come to off the bus, or out of a door: the arrival, the first of the night
+# outside the community center, and the night's own light as long as it lasts
+script OnEnter
+  if var VAR_PALDEA_MOCHI == 3 goto OffTheBus
+  if var VAR_PALDEA_MOCHI == 8 goto TwoLeftFeet
+  if var VAR_PALDEA_MOCHI == 10 goto BackAtTheWell
+  if flag FLAG_PALDEA_MOCHI_NIGHT lighting 21
+  end
+label OffTheBus
+  scene "Four beds"
+  faceto player caretaker_stop
+  speaker kitakami_caretaker "Caretaker"
+  say "Here you all are! I've aired four beds. The one by the window creaks. The one by the door creaks more."
+  speaker "Arven"
+  say "Smell that? Apples. Woodsmoke. And something else, something sweet... What is that?"
+  speaker "Nemona"
+  say "Where does he live? Is it that house? Is it that one? Is it the one with the chimney?"
+  speaker kitakami_caretaker "Caretaker"
+  say "His grandparents' house, on this side of the square. They've been baking since dawn, which isn't like them."
+  walkto nemona_stop mossui_square fast
+  hide nemona_stop
+  speaker "Penny"
+  say "...She's gone. We've been here for one minute and she's gone. Come on."
+  walkto penny_stop mossui_square
+  hide penny_stop
+  hide arven_stop
+  hide caretaker_stop
+  clearflag FLAG_PALDEA_MOCHI_AT_STOP
+  setflag FLAG_PALDEA_MOCHI_AT_HOUSE
+  setvar VAR_PALDEA_MOCHI 4
+  endscene
+  end
+label TwoLeftFeet
+  lighting 21
+  scene "Two left feet"
+  music "paldea/kitakami_festival"
+  # (where he comes out, whichever telling this is: a battle lost brings the player back to the door)
+  placeat kieran_mochi mochi_door_kieran
+  show kieran_mochi
+  speaker "Kieran"
+  say "It's quiet. It's never this quiet. You can't even hear the frogs."
+  camera look mochi_door_pair 1
+  say "Oh, it's Tatsu and Mina! Hey! Has a girl gone past? Loud? Big bag?"
+  faceto tatsu_night player
+  speaker "Tatsu"
+  say "Mochi, mochi."
+  faceto mina_night player
+  speaker "Mina"
+  say "Mochi, mochi!"
+  text "Left foot, right foot, elbows out. There was something purple and sticky at the corners of their mouths."
+  camera release 0.5
+  speaker "Kieran"
+  say "N-no, thank you, we've eaten. {player}, those are Poké Balls. Both of them at once. Like at school!"
+  battle tatsu_night as "paldea_mochi_tatsu" and mina_night as "paldea_mochi_mina" with "paldea_mochi_kieran_1"
+  pose tatsu_night sitground
+  pose mina_night sitground
+  text "Tatsu and Mina sat down where they stood, and were asleep before they had finished sitting."
+  speaker "Kieran"
+  say "They're breathing. They're... snoring. All right. Arven! Penny! We need blankets out here!"
+  camera look mochi_nemona 1
+  emote kieran_mochi exclaim
+  say "There, in the square, that's Nemona! Nemona! ...She's not listening. She's going up to the hall. And she's dancing!"
+  walkto nemona_dancing mossui_north
+  hide nemona_dancing
+  camera release 0.5
+  walkto kieran_mochi mossui_square fast
+  hide kieran_mochi
+  fade out 0.4
+  hide tatsu_night
+  hide mina_night
+  clearflag FLAG_PALDEA_MOCHI_DANCERS
+  fade in 0.4
+  setflag FLAG_PALDEA_MOCHI_AT_HALL
+  setvar VAR_PALDEA_MOCHI 9
+  endscene
+  end
+# (out of a door, or flown down from the hall: from the square's middle, as whoever walks into it)
+label BackAtTheWell
+  fade out 0.1
+  placeat player mochi_player
+  fade in 0.3
+  call FourMochi
+  end
+
+
+# The square by day (5): one Champion and another, and Carmine, who never dances
+script TwoChampions
+  scene "One Champion and another"
+  walkto player mochi_player
+  faceto player nemona_square
+  text "The battle was over. It had taken eleven minutes, and the whole square had given up pretending to buy apples."
+  speaker "Nemona"
+  say "That was AMAZING! When your Hydrapple did the thing, with all the heads! Again? Again! Now!"
+  faceto kieran_mochi nemona_square
+  speaker "Kieran"
+  say "I lost. I lost, and... huh. It was still fun. I wasn't sure it would be."
+  speaker "Arven"
+  say "You get used to it. We all did."
+  placeat carmine_mochi mossui_north
+  show carmine_mochi
+  music "paldea/kitakami_festival"
+  walkto carmine_mochi mochi_well
+  camera look mochi_well 0.8
+  speaker "Carmine"
+  say "Mochi, mochi. Mochi, mochi. Left foot, right foot. Mochi!"
+  text "Carmine danced once round the well with her elbows out, like a wound-up toy, and looked at nobody."
+  emote kieran_mochi question
+  speaker "Kieran"
+  say "Sis? ...Sis, stop, people are looking. You hate people looking!"
+  speaker "Penny"
+  say "Her eyes are purple. Is that normal? For her?"
+  walkto carmine_mochi mossui_north
+  hide carmine_mochi
+  music area
+  camera release 0.6
+  speaker "Kieran"
+  say "No. She's been like it since yesterday, on and off. So has the farmer. So has the man with the pickles."
+  say "They're saying it's a curse. We don't have curses here! We had one, and we apologized to it."
+  say "It'll be dark soon. Let's get inside, to the community center. I've got a film. It's terrible."
+  walkto nemona_square mochi_door_kieran fast
+  hide nemona_square
+  hide kieran_mochi
+  hide arven_square
+  hide penny_square
+  clearflag FLAG_PALDEA_MOCHI_IN_SQUARE
+  setflag FLAG_PALDEA_MOCHI_IN_CENTER
+  setflag FLAG_PALDEA_MOCHI_NEMONA_IN_CENTER
+  setflag FLAG_PALDEA_MOCHI_KIERAN_IN_CENTER
+  setvar VAR_PALDEA_MOCHI 6
+  endscene
+  end
+
+
+# Back down from the hall (10): what came out of the well, and who ate it
+script FourMochi
+  lighting 21
+  scene "Four mochi"
+  music "paldea/kitakami_festival"
+  placeat kieran_mochi mochi_kieran
+  show kieran_mochi
+  walkto player mochi_player fast
+  faceto player pecharunt_well
+  faceto kieran_mochi pecharunt_well
+  speaker "Arven"
+  say "There you are! Look at it! It climbed up out of the well all by itself. It's holding out its little arms."
+  speaker "Penny"
+  say "I told him not to feed it. He's fed it."
+  camera look mochi_well 1
+  cry "Pecharunt"
+  text "The plush opened, like a peach coming off its stone. Inside sat somebody small and purple with a very big smile."
+  text "It threw four mochi. It had a very good arm."
+  text "Arven caught his in his mouth, out of habit. Penny was saying no, and hers went in on the \"o\"."
+  shake player 2
+  text "Kieran dropped flat and pulled {player} down by the sleeve. Two mochi went over their heads and stuck to the well."
+  camera release 0.5
+  faceto arven_well player
+  speaker "Arven"
+  say "...Mochi, mochi."
+  faceto penny_well player
+  speaker "Penny"
+  say "Mochi, mochi. ...Mochi."
+  speaker "Kieran"
+  say "Not them too! That's everybody. That's everybody there is! ...No. There's me. I'm still here."
+  battle arven_well as "paldea_mochi_arven" and penny_well as "paldea_mochi_penny" with "paldea_mochi_kieran_2"
+  pose arven_well lie
+  pose penny_well lie
+  text "Arven lay down with the biscuit tin under his head. Penny lay down beside him, and was asleep first."
+  camera look mochi_well 0.8
+  cry "Pecharunt"
+  text "The little Pokémon had stopped smiling. It looked at its hands, as if they had promised it something. Then it shut itself up, and rolled."
+  camera release 0.4
+  speaker "Kieran"
+  say "Hey! Come back here! It's off to the stones. Everything always goes to the stones!"
+  walkto pecharunt_well mossui_north fast
+  hide pecharunt_well
+  walkto kieran_mochi mossui_north fast
+  hide kieran_mochi
+  fade out 0.4
+  hide arven_well
+  hide penny_well
+  clearflag FLAG_PALDEA_MOCHI_AT_WELL
+  fade in 0.4
+  setflag FLAG_PALDEA_MOCHI_AT_PLAZA
+  setvar VAR_PALDEA_MOCHI 11
+  endscene
+  end

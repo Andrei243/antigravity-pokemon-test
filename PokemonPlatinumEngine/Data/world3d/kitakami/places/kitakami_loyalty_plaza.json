@@ -5,12 +5,16 @@
   "markers": [
     { "name": "loyalty_plaza", "at": [-4, 4.61, 50.5], "yaw": 180 },
     { "name": "plaza_stones", "at": [-5, 4.6, 45], "yaw": 0 },
+    { "name": "plaza_near", "at": [-2.6, 4.6, 48.2], "yaw": 200 },
+    { "name": "plaza_beside", "at": [0.4, 4.6, 49], "yaw": 210 },
     { "name": "plaza_west", "at": [-24, 4.5, 50], "yaw": 270 },
     { "name": "plaza_east", "at": [22, 4.24, 48], "yaw": 90 }
   ],
   "triggers": [
     { "name": "tale_board_plaza", "cylinder": {"at": [-10.9, 51.4], "radius": 1.5, "bottom": 3.6, "top": 8.6}, "script": "TaleBoard" },
-    { "name": "the_three_stones", "cylinder": {"at": [-4, 49], "radius": 10, "bottom": 2.6, "top": 9.6}, "script": "TheStones", "var": "VAR_PALDEA_KITAKAMI", "value": 11 }
+    { "name": "the_three_stones", "cylinder": {"at": [-4, 49], "radius": 10, "bottom": 2.6, "top": 9.6}, "script": "TheStones", "var": "VAR_PALDEA_KITAKAMI", "value": 11 },
+    { "name": "the_last_one_awake", "cylinder": {"at": [-4, 49], "radius": 10, "bottom": 2.6, "top": 9.6}, "script": "TheLastOneAwake", "var": "VAR_PALDEA_MOCHI", "value": 11 },
+    { "name": "the_peach_by_itself", "cylinder": {"at": [-4, 49], "radius": 10, "bottom": 2.6, "top": 9.6}, "script": "TheLastOneAwake", "var": "VAR_PALDEA_MOCHI", "value": 12 }
   ],
   "solids": [
     { "name": "the friends' stone 1", "min": [-9.65, 4.6, 41.35], "max": [-8.35, 6.4, 42.65] },
@@ -52,13 +56,24 @@
     }
   ],
   "people": [
-    { "name": "plaza_woman", "at": [0, 4.6, 56], "yaw": 150, "look": "old_woman", "displayName": "Woman", "lines": ["We bring them an apple each at the new moon. By morning they're always gone. My husband says it's the Greedent. I say thank you all the same."] },
-    { "name": "kitakami_tatsu", "at": [-22, 4.57, 50.4], "yaw": 90, "trainer": "paldea_black_belt_tatsu", "sight": {"length": 8, "angle": 50}, "lines": ["I bow to the three stones, then I battle whoever's behind me. That's you!", "I shall bow lower next time."] },
+    { "name": "plaza_woman", "at": [0, 4.6, 56], "yaw": 150, "look": "old_woman", "displayName": "Woman", "lines": ["We bring them an apple each at the new moon. By morning they're always gone. My husband says it's the Greedent. I say thank you all the same."], "hiddenBy": "FLAG_PALDEA_MOCHI_NIGHT" },
+    { "name": "kitakami_tatsu", "at": [-22, 4.57, 50.4], "yaw": 90, "trainer": "paldea_black_belt_tatsu", "sight": {"length": 8, "angle": 50}, "lines": ["I bow to the three stones, then I battle whoever's behind me. That's you!", "I shall bow lower next time."], "hiddenBy": "FLAG_PALDEA_MOCHI_NIGHT" },
     { "name": "kieran_plaza", "at": [-8.6, 4.62, 53.6], "yaw": 220, "look": "kieran", "displayName": "Kieran", "shownBy": "FLAG_PALDEA_KIERAN_AT_PLAZA", "lines": ["It's this board here. Go on, read it out!"] },
     { "name": "kieran_stones", "at": [-5, 4.6, 47], "yaw": 0, "look": "kieran", "displayName": "Kieran", "shownBy": "FLAG_PALDEA_KIERAN_AT_STONES", "lines": ["...Go away."] },
     { "name": "okidogi_plaza", "at": [-11, 4.6, 45], "yaw": 30, "species": "Okidogi", "displayName": "Okidogi", "shownBy": "FLAG_PALDEA_LOYAL_THREE_AT_PLAZA", "lines": ["It looks straight through you."] },
     { "name": "munkidori_plaza", "at": [-5, 4.6, 43], "yaw": 0, "species": "Munkidori", "displayName": "Munkidori", "shownBy": "FLAG_PALDEA_LOYAL_THREE_AT_PLAZA", "lines": ["It looks straight through you."] },
-    { "name": "fezandipiti_plaza", "at": [1, 4.6, 45], "yaw": 330, "species": "Fezandipiti", "displayName": "Fezandipiti", "shownBy": "FLAG_PALDEA_LOYAL_THREE_AT_PLAZA", "lines": ["It looks straight through you."] }
+    { "name": "fezandipiti_plaza", "at": [1, 4.6, 45], "yaw": 330, "species": "Fezandipiti", "displayName": "Fezandipiti", "shownBy": "FLAG_PALDEA_LOYAL_THREE_AT_PLAZA", "lines": ["It looks straight through you."] },
+    { "name": "nemona_plaza", "at": [-5, 4.6, 46.6], "yaw": 0, "look": "nemona", "displayName": "Nemona", "shownBy": "FLAG_PALDEA_MOCHI_AT_PLAZA", "moves": "dance", "lines": ["Mochi, mochi. Mochi, mochi!"] },
+    { "name": "kieran_mochi_plaza", "at": [-23, 4.5, 50], "yaw": 90, "look": "kieran", "displayName": "Kieran", "shownBy": "FLAG_PALDEA_MOCHI_AT_PLAZA", "lines": ["She's in the middle of them. Come on!"] },
+    { "name": "pecharunt_plaza", "at": [-5, 4.6, 43.4], "yaw": 0, "species": "Pecharunt", "size": 1.7, "displayName": "Pecharunt", "shownBy": "FLAG_PALDEA_MOCHI_AT_PLAZA", "lines": ["It holds out one last mochi, in both hands."] },
+    { "name": "carmine_plaza", "at": [-9.6, 4.6, 46.2], "yaw": 20, "look": "carmine", "displayName": "Carmine", "shownBy": "FLAG_PALDEA_MOCHI_AT_PLAZA", "moves": "dance", "lines": ["Mochi, mochi. Mochi, mochi!"] },
+    { "name": "keeper_plaza", "at": [-12, 4.6, 43.6], "yaw": 60, "look": "sage", "displayName": "Hall Keeper", "shownBy": "FLAG_PALDEA_MOCHI_AT_PLAZA", "moves": "dance", "lines": ["Mochi, mochi. Mochi, mochi!"] },
+    { "name": "mask_seller_plaza", "at": [2, 4.6, 43.8], "yaw": 300, "look": "beauty", "displayName": "Mask Seller", "shownBy": "FLAG_PALDEA_MOCHI_AT_PLAZA", "moves": "dance", "lines": ["Mochi, mochi. Mochi, mochi!"] },
+    { "name": "old_man_plaza", "at": [-10.4, 4.6, 38.8], "yaw": 120, "look": "old_man", "displayName": "Old Man", "shownBy": "FLAG_PALDEA_MOCHI_AT_PLAZA", "moves": "dance", "lines": ["Mochi, mochi. Mochi, mochi!"] },
+    { "name": "stallholder_plaza", "at": [0.6, 4.6, 38.8], "yaw": 230, "look": "lady", "displayName": "Stallholder", "shownBy": "FLAG_PALDEA_MOCHI_AT_PLAZA", "moves": "dance", "lines": ["Mochi, mochi. Mochi, mochi!"] },
+    { "name": "farmer_plaza", "at": [2.2, 4.6, 48.6], "yaw": 300, "look": "worker", "displayName": "Farmer", "shownBy": "FLAG_PALDEA_MOCHI_AT_PLAZA", "moves": "dance", "lines": ["Mochi, mochi. Mochi, mochi!"] },
+    { "name": "old_woman_plaza", "at": [-7.6, 4.6, 36.8], "yaw": 150, "look": "old_woman", "displayName": "Woman", "shownBy": "FLAG_PALDEA_MOCHI_AT_PLAZA", "moves": "dance", "lines": ["Mochi, mochi. Mochi, mochi!"] },
+    { "name": "child_plaza", "at": [-2.4, 4.6, 37], "yaw": 200, "look": "school_kid_f", "displayName": "Girl", "shownBy": "FLAG_PALDEA_MOCHI_AT_PLAZA", "moves": "dance", "lines": ["Mochi, mochi. Mochi, mochi!"] }
   ],
   "trees": [
     { "at": [-20, 34], "kind": "round", "size": 1.1 },

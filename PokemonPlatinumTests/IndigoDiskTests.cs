@@ -376,7 +376,7 @@ public class IndigoDiskTests
     {
         var sources = SpeciesSources.Of(RegionDatabase.Paldea);
         var all = Pokedex.Entries("blueberry").Select(e => e.Species.Name).ToList();
-        var owed = new Dictionary<string, string> { ["Pecharunt"] = "plan 34 · PD12: Mochi Mayhem" };
+        var owed = new Dictionary<string, string>(); // (Pecharunt, the last of them, is plan 34 · PD12's: MochiMayhemTests)
         // The lagoon's fish come with the water zones of the Terarium's own sea (plan 32 · OW7's, a session beside this one):
         // owed only while no zone has them, so either session may be merged first
         foreach (string fish in new[] { "Bruxish", "Luvdisc", "Finneon", "Lumineon", "Alomomola" }) if (!sources.Has(fish)) owed[fish] = "plan 32 · OW7: the lagoon's water zone";

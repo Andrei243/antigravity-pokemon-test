@@ -10,7 +10,13 @@
     { "name": "mossui_centre_door", "at": [26, 3.4, 100], "yaw": 0 },
     { "name": "mossui_shop_door", "at": [-26, 3.4, 99.5], "yaw": 0 },
     { "name": "mossui_house_door", "at": [26, 3.4, 105.5], "yaw": 180 },
-    { "name": "mossui_north", "at": [0, 3.53, 76], "yaw": 180 }
+    { "name": "mossui_north", "at": [0, 3.53, 76], "yaw": 180 },
+    { "name": "mochi_well", "at": [-4.4, 3.4, 104.6], "yaw": 90 },
+    { "name": "mochi_player", "at": [3.4, 3.4, 105.6], "yaw": 270 },
+    { "name": "mochi_door_kieran", "at": [27.6, 3.4, 100.2], "yaw": 250 },
+    { "name": "mochi_nemona", "at": [3.6, 3.4, 98.6], "yaw": 90 },
+    { "name": "mochi_kieran", "at": [3.2, 3.4, 102.6], "yaw": 290 },
+    { "name": "mochi_door_pair", "at": [25, 3.4, 103.4], "yaw": 0 }
   ],
   "doors": [
     { "name": "mossui_centre_door", "box": {"min": [25.0, 2.9, 97], "max": [27.0, 6.4, 98]}, "room": "Kitakami_CommunityCenter", "at": [7, 9], "facing": "up", "out": "mossui_centre_door" },
@@ -18,7 +24,9 @@
     { "name": "mossui_house_door", "box": {"min": [25.0, 2.9, 108], "max": [27.0, 6.4, 109]}, "room": "Kitakami_GrandparentsHouse", "at": [5, 8], "facing": "up", "out": "mossui_house_door" }
   ],
   "triggers": [
-    { "name": "the_sister_at_the_gate", "box": {"min": [-7, 2, 121], "max": [8, 8, 125]}, "script": "TheSister", "var": "VAR_PALDEA_KITAKAMI", "value": 1 }
+    { "name": "the_sister_at_the_gate", "box": {"min": [-7, 2, 121], "max": [8, 8, 125]}, "script": "TheSister", "var": "VAR_PALDEA_KITAKAMI", "value": 1 },
+    { "name": "two_champions", "box": {"min": [-14, 2, 93], "max": [14, 8, 113]}, "script": "TwoChampions", "var": "VAR_PALDEA_MOCHI", "value": 5 },
+    { "name": "four_mochi", "box": {"min": [-14, 2, 93], "max": [14, 8, 113]}, "script": "FourMochi", "var": "VAR_PALDEA_MOCHI", "value": 10 }
   ],
   "solids": [
     { "name": "Mossui Town's community centre", "min": [18, 3.1, 84], "max": [34, 10.4, 97], "building": {"kind": "hall", "town": "heritage", "sign": "COMMUNITY CENTER"} },
@@ -74,12 +82,27 @@
     { "name": "kieran_gate", "at": [4, 3.4, 115.4], "yaw": 340, "look": "kieran", "displayName": "Kieran", "shownBy": "FLAG_PALDEA_CARMINE_AT_GATE", "lines": ["Um... my sister wants to talk to you first. Sorry. She always does."] },
     { "name": "kieran_square", "at": [1, 3.4, 107], "yaw": 0, "look": "kieran", "displayName": "Kieran", "script": "KieranSquare", "shownBy": "FLAG_PALDEA_KIERAN_IN_SQUARE" },
     { "name": "kitakami_driver", "at": [3.4, 3.4, 140.5], "yaw": 270, "look": "worker", "displayName": "Bus Driver", "script": "Driver" },
-    { "name": "mossui_apple_seller", "at": [9.5, 3.4, 88.8], "yaw": 0, "look": "lady", "displayName": "Stallholder", "script": "AppleSeller", "lines": ["Three kinds of apple in this valley, and every family swears by a different one. Don't ask in the square unless you've an hour."] },
-    { "name": "mossui_old_man", "at": [-10, 3.4, 103.6], "yaw": 40, "look": "old_man", "displayName": "Old Man", "lines": ["When I was small we wore the masks every festival night. So the ogre would take us for friends, my gran said. I never slept in mine."] },
-    { "name": "mossui_child", "at": [5, 3.4, 101], "yaw": 270, "look": "school_kid_f", "displayName": "Girl", "moves": "wander", "radius": 3, "lines": ["I saw a green face up by the mountain once! Nobody believes me. Well, one boy does."] },
-    { "name": "mossui_farmer", "at": [-16, 3.4, 113], "yaw": 120, "look": "worker", "displayName": "Farmer", "lines": ["The bus comes twice a week if the tunnel's dry. We get letters, tea, and now and then a student with too many bags."] },
+    { "name": "mossui_apple_seller", "at": [9.5, 3.4, 88.8], "yaw": 0, "look": "lady", "displayName": "Stallholder", "script": "AppleSeller", "lines": ["Three kinds of apple in this valley, and every family swears by a different one. Don't ask in the square unless you've an hour."], "hiddenBy": "FLAG_PALDEA_MOCHI_NIGHT" },
+    { "name": "mossui_old_man", "at": [-10, 3.4, 103.6], "yaw": 40, "look": "old_man", "displayName": "Old Man", "lines": ["When I was small we wore the masks every festival night. So the ogre would take us for friends, my gran said. I never slept in mine."], "hiddenBy": "FLAG_PALDEA_MOCHI_NIGHT" },
+    { "name": "mossui_child", "at": [5, 3.4, 101], "yaw": 270, "look": "school_kid_f", "displayName": "Girl", "moves": "wander", "radius": 3, "lines": ["I saw a green face up by the mountain once! Nobody believes me. Well, one boy does."], "hiddenBy": "FLAG_PALDEA_MOCHI_ON" },
+    { "name": "mossui_farmer", "at": [-16, 3.4, 113], "yaw": 120, "look": "worker", "displayName": "Farmer", "lines": ["The bus comes twice a week if the tunnel's dry. We get letters, tea, and now and then a student with too many bags."], "hiddenBy": "FLAG_PALDEA_MOCHI_NIGHT" },
     { "name": "mossui_dog", "at": [-13, 3.4, 113.6], "yaw": 60, "species": "Poochyena", "displayName": "Poochyena", "lines": ["Poochyena wags its tail at your bag. It can smell the sandwich."] },
-    { "name": "carmine_square", "at": [1, 3.4, 107], "yaw": 0, "look": "carmine", "displayName": "Carmine", "script": "CarmineSquare", "shownBy": "FLAG_PALDEA_CARMINE_IN_SQUARE" }
+    { "name": "carmine_square", "at": [1, 3.4, 107], "yaw": 0, "look": "carmine", "displayName": "Carmine", "script": "CarmineSquare", "shownBy": "FLAG_PALDEA_CARMINE_IN_SQUARE", "hiddenBy": "FLAG_PALDEA_MOCHI_ON" },
+    { "name": "caretaker_stop", "at": [0.5, 3.4, 131.6], "yaw": 0, "look": "gentleman", "displayName": "Caretaker", "shownBy": "FLAG_PALDEA_MOCHI_AT_STOP", "lines": ["Boots by the door, bags anywhere!"] },
+    { "name": "nemona_stop", "at": [-1.8, 3.4, 133.8], "yaw": 150, "look": "nemona", "displayName": "Nemona", "shownBy": "FLAG_PALDEA_MOCHI_AT_STOP", "lines": ["This is so exciting! Is that a well? They've got a well!"] },
+    { "name": "arven_stop", "at": [2.6, 3.4, 134.2], "yaw": 210, "look": "arven", "displayName": "Arven", "shownBy": "FLAG_PALDEA_MOCHI_AT_STOP", "lines": ["I'm going to follow that smell."] },
+    { "name": "penny_stop", "at": [2.2, 3.4, 137.4], "yaw": 200, "look": "penny", "displayName": "Penny", "shownBy": "FLAG_PALDEA_MOCHI_AT_STOP", "lines": ["One bar. No. No bars."] },
+    { "name": "nemona_square", "at": [-2, 3.4, 102.4], "yaw": 90, "look": "nemona", "displayName": "Nemona", "shownBy": "FLAG_PALDEA_MOCHI_IN_SQUARE", "lines": ["Again! Best of three! Best of ELEVEN!"] },
+    { "name": "kieran_mochi", "at": [3.6, 3.4, 102.4], "yaw": 270, "look": "kieran", "displayName": "Kieran", "shownBy": "FLAG_PALDEA_MOCHI_IN_SQUARE", "lines": ["I really lost. And I don't mind. Is that strange?"] },
+    { "name": "arven_square", "at": [-0.4, 3.4, 98.4], "yaw": 0, "look": "arven", "displayName": "Arven", "shownBy": "FLAG_PALDEA_MOCHI_IN_SQUARE", "lines": ["I'd have brought sandwiches if I'd known it'd go on this long."] },
+    { "name": "penny_square", "at": [2, 3.4, 98.4], "yaw": 0, "look": "penny", "displayName": "Penny", "shownBy": "FLAG_PALDEA_MOCHI_IN_SQUARE", "lines": ["She did tell him she'd go easy on him. She always says that."] },
+    { "name": "carmine_mochi", "at": [0, 3.53, 77.5], "yaw": 0, "look": "carmine", "displayName": "Carmine", "shownBy": "FLAG_PALDEA_MOCHI_IN_SQUARE", "moves": "dance", "lines": ["Mochi, mochi. Mochi, mochi!"] },
+    { "name": "tatsu_night", "at": [23.8, 3.4, 103.8], "yaw": 180, "look": "black_belt", "displayName": "Tatsu", "shownBy": "FLAG_PALDEA_MOCHI_DANCERS", "moves": "dance", "lines": ["Mochi, mochi. Mochi, mochi!"] },
+    { "name": "mina_night", "at": [25.4, 3.4, 103], "yaw": 180, "look": "lass", "displayName": "Mina", "shownBy": "FLAG_PALDEA_MOCHI_DANCERS", "moves": "dance", "lines": ["Mochi, mochi. Mochi, mochi!"] },
+    { "name": "nemona_dancing", "at": [3.6, 3.4, 98.6], "yaw": 60, "look": "nemona", "displayName": "Nemona", "shownBy": "FLAG_PALDEA_MOCHI_DANCERS", "moves": "dance", "lines": ["Mochi, mochi. Mochi, mochi!"] },
+    { "name": "arven_well", "at": [-2.2, 3.4, 102.8], "yaw": 250, "look": "arven", "displayName": "Arven", "shownBy": "FLAG_PALDEA_MOCHI_AT_WELL", "lines": ["Come and look! It's tiny!"] },
+    { "name": "penny_well", "at": [-1.8, 3.4, 106], "yaw": 290, "look": "penny", "displayName": "Penny", "shownBy": "FLAG_PALDEA_MOCHI_AT_WELL", "lines": ["I'm not touching it. I'm just not letting HIM touch it."] },
+    { "name": "pecharunt_well", "at": [-4.8, 3.4, 104.6], "yaw": 90, "species": "Pecharunt", "size": 1.7, "displayName": "Pecharunt", "shownBy": "FLAG_PALDEA_MOCHI_AT_WELL", "lines": ["It holds out its little arms."] }
   ],
   "trees": [
     { "at": [-38, 108], "kind": "round", "size": 1.0 },

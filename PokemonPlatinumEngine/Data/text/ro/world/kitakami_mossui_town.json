@@ -147,6 +147,276 @@
           "Carmine"
         ]
       }
+    },
+    "caretaker_stop": {
+      "name": {
+        "en": [
+          "Caretaker"
+        ],
+        "text": [
+          "Îngrijitorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Boots by the door, bags anywhere!"
+        ],
+        "text": [
+          "Ghetele la ușă, bagajele oriunde!"
+        ]
+      }
+    },
+    "nemona_stop": {
+      "name": {
+        "en": [
+          "Nemona"
+        ],
+        "text": [
+          "Nemona"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "This is so exciting! Is that a well? They've got a well!"
+        ],
+        "text": [
+          "Ce palpitant! Aia e o fântână? Au fântână!"
+        ]
+      }
+    },
+    "arven_stop": {
+      "name": {
+        "en": [
+          "Arven"
+        ],
+        "text": [
+          "Arven"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'm going to follow that smell."
+        ],
+        "text": [
+          "Eu mă iau după mirosul ăla."
+        ]
+      }
+    },
+    "penny_stop": {
+      "name": {
+        "en": [
+          "Penny"
+        ],
+        "text": [
+          "Penny"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "One bar. No. No bars."
+        ],
+        "text": [
+          "O liniuță. Nu. Nicio liniuță."
+        ]
+      }
+    },
+    "nemona_square": {
+      "name": {
+        "en": [
+          "Nemona"
+        ],
+        "text": [
+          "Nemona"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Again! Best of three! Best of ELEVEN!"
+        ],
+        "text": [
+          "Încă o dată! Cel mai bun din trei! Din UNSPREZECE!"
+        ]
+      }
+    },
+    "kieran_mochi": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I really lost. And I don't mind. Is that strange?"
+        ],
+        "text": [
+          "Chiar am pierdut. Și nu mă supără. E ciudat?"
+        ]
+      }
+    },
+    "arven_square": {
+      "name": {
+        "en": [
+          "Arven"
+        ],
+        "text": [
+          "Arven"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'd have brought sandwiches if I'd known it'd go on this long."
+        ],
+        "text": [
+          "Aduceam sendvișuri dacă știam că durează atât."
+        ]
+      }
+    },
+    "penny_square": {
+      "name": {
+        "en": [
+          "Penny"
+        ],
+        "text": [
+          "Penny"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "She did tell him she'd go easy on him. She always says that."
+        ],
+        "text": [
+          "I-a zis că o s-o lase mai moale. Așa zice mereu."
+        ]
+      }
+    },
+    "carmine_mochi": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mochi, mochi. Mochi, mochi!"
+        ],
+        "text": [
+          "Mochi, mochi. Mochi, mochi!"
+        ]
+      }
+    },
+    "tatsu_night": {
+      "name": {
+        "en": [
+          "Tatsu"
+        ],
+        "text": [
+          "Tatsu"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mochi, mochi. Mochi, mochi!"
+        ],
+        "text": [
+          "Mochi, mochi. Mochi, mochi!"
+        ]
+      }
+    },
+    "mina_night": {
+      "name": {
+        "en": [
+          "Mina"
+        ],
+        "text": [
+          "Mina"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mochi, mochi. Mochi, mochi!"
+        ],
+        "text": [
+          "Mochi, mochi. Mochi, mochi!"
+        ]
+      }
+    },
+    "nemona_dancing": {
+      "name": {
+        "en": [
+          "Nemona"
+        ],
+        "text": [
+          "Nemona"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mochi, mochi. Mochi, mochi!"
+        ],
+        "text": [
+          "Mochi, mochi. Mochi, mochi!"
+        ]
+      }
+    },
+    "arven_well": {
+      "name": {
+        "en": [
+          "Arven"
+        ],
+        "text": [
+          "Arven"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Come and look! It's tiny!"
+        ],
+        "text": [
+          "Vino să vezi! E micuț!"
+        ]
+      }
+    },
+    "penny_well": {
+      "name": {
+        "en": [
+          "Penny"
+        ],
+        "text": [
+          "Penny"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I'm not touching it. I'm just not letting HIM touch it."
+        ],
+        "text": [
+          "Eu nu-l ating. Doar că nu-l las pe EL să-l atingă."
+        ]
+      }
+    },
+    "pecharunt_well": {
+      "name": {
+        "en": [
+          "Pecharunt"
+        ],
+        "text": [
+          "Pecharunt"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It holds out its little arms."
+        ],
+        "text": [
+          "Întinde brațele lui mici."
+        ]
+      }
     }
   },
   "signs": {}

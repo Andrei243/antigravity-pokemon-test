@@ -160,7 +160,7 @@ Each session: the places built as plan 32's data and baked, their rooms as grid 
 - [x] PD9 After the Hall of Fame (2026-11-28, one session: the Academy Ace Tournament on the academy's battle court in three rounds as Galar's Cup is, the gym leaders' daily rematches, the black crystals of six and seven stars, the four shrines of the Treasures of Ruin behind their 32 stakes, the partners' Mega Stones from Clavell and the auction's armours and glove (plan 40 · GE11), and Paldea's 50 species of ours in the open map's zones after the Hall of Fame (plan 03 · D15); "PD9 as built", below. **Waits for the user**: the tournament without a drawn bracket, four shrines for the plan's eight, the stakes' and shrines' places, the rematch teams, the black crystals' look. **Owed**: the stakes and shrines drawn, the bracket drawn. Shot and looked at 2026-11-28, and the black crystal fixed, as built below)
 - [x] PD10 The Teal Mask (optional no longer: **wanted by the user, 2026-12-01**; **its first session built, 2026-12-22**: Kitakami as Paldea's second open map in a folder and a bake of its own, its thirteen places, the school trip from the academy, Carmine, the community centre and Kieran; "PD10 as built", below; **its second session built, 2026-12-23**: the tale from the boards to Ogerpon's catch, the festival, the Loyal Three, the bloodmoon bear, the Kitakami Pokédex, the AREA page, Town Map and Fly; "PD10, second session", below. **The valley's look: the user saw its shots on 2026-12-23 and called it good enough for now**, with a later pass to make it more spectacular. **Waits for the user**: what the rulings' "Kitakami" and "Kitakami's tale" decided. **Owed**: what "PD10, second session" lists)
 - [x] PD11 The Indigo Disk (optional no longer: **wanted by the user, 2026-12-01**; **its first session built, 2026-12-23**: Cyrano's invitation, Blueberry Academy's three rooms, the Terarium as Paldea's third open map in a folder and a bake of its own, its four biomes and two caves with their Pokémon and fourteen students, Lacey's battle and tour, Kieran as Champion, and the BB League's four with their trials in any order; "PD11 as built", below. **its second session built, 2026-12-24**: the match for the title, Briar's disk, the Underdepths and Terapagos's raid and catch, the six of another time, Blueberry Points with the biomes' partners and the rematches, Snacksworth's twenty-five, the Blueberry Pokédex; "PD11, second session", below. **Waits for the user**: the dome's look, and what the rulings' "The Terarium" and "The Indigo Disk" decided. **Owed**: what "PD11, second session" lists)
-- [ ] PD12 Mochi Mayhem (optional no longer: **wanted by the user, 2026-12-01**, read as part of "the extra regions"; say if it is not)
+- [x] PD12 Mochi Mayhem (optional no longer: **wanted by the user, 2026-12-01**; **built 2026-12-26, one session**: the plush in Mossui Town's shop, Kieran's letter, the friends' visit, the night the whole village danced, five battles beside Kieran and against Nemona, Pecharunt, the morning after, and three guests for Blueberry's club room; "PD12 as built", below. **Waits for the user**: what the rulings' "Mochi Mayhem" decided. **Owed**: what "PD12 as built" lists)
 
 ## PD3 as built (2026-11-14, its first session)
 
@@ -893,3 +893,29 @@ through the academy; `profile` in the dome; errands as the original has them, if
 **The water's own Pokémon and the rods (2026-12-24)**: zones of the water, each with a `fishing` table but Levincia's (its sea wall is too high to fish from), lie off Cabo Poco, Poco Path, the South
 Province's Area One, Porto Marinada and Levincia, in Cascarrafa's basin and Casseroya Lake (on the Town Map since), and in the Terarium's sea,
 waterhole and tarn, where only zones were added: the lagoon's and the tarn's fish on the shore's own land zones are still there.
+
+## PD12 as built (2026-12-26)
+
+One session in its own worktree beside others (nothing timed). The rulings' "Mochi Mayhem" has each decision.
+
+- **The chapter**, `VAR_PALDEA_MOCHI` 0 to 14, objectives 890 to 898, English and Romanian: `Kitakami_Shop`'s plush, `CaboPoco_PlayersHouse_1F`'s table and letter, the
+  bus stop, `Kitakami_GrandparentsHouse`, the square, `Kitakami_CommunityCenter`'s film night (a television stands in it now) and its morning, the hall, the
+  well, Loyalty Plaza. Every scene stands on markers, people and triggers of the valley's places: no solid was added and **no bake moved**.
+- **Trainers**: `paldea_mochi_*` (eleven) and `paldea_guest_*` (five). **Song**: `paldea/battle_mochi`.
+- **The scripts**: `battle a as "x" and b as "y"` (`docs/scripts.md`): the second of two may battle as somebody of the data too.
+- **The open world's people**: `"moves": "dance"`; and **what scripts tell them is drawn at last**. A bubble (`emote`), a gesture (`act`), a mood and a `pose` given to someone of
+  an open map were kept and never shown, and an `act` there would have waited for good, since no clock of theirs ran. Every bubble the open regions' scenes
+  already asked for (Galar's, Paldea's, Carpathia's) is seen from now on.
+- **Tests**: `MochiMayhemTests` (the plush's conditions, the night played with each of the three starters and with every battle lost first, a run that catches nothing,
+  who knows whom, seven open scenes played and skipped, the guests, the dance, the second `as`).
+- **Shots**: the `paldea` mode's `PALDEA_ONLY=mochi` (`Modes/PaldeaMochi.cs`, `pm00` to `pm92`), looked at. Mended on them: a battle begun under a held light was fought by the
+  clock's, in broad day in the middle of the night (`BattleRenderer.HeldHour`); Pecharunt, 0.3 m tall, stood too far off and too small to be seen (drawn at 1.7 times its size on the
+  map, the player walked up to it); Mina danced in a bush; the grandparents stood behind the hall's lanterns; a Titan's words ("huge and furious") for a peach the size of two fists, so
+  it is a plain battle.
+
+**Findings, unchanged**: Kitakami's rooms wear Paldea's tiles; Blueberry's club room has sunlit windows under the sea; Carmine's daily battle in Mossui Town goes on while she stands in the club room (since
+PD11), and only the epilogue hides it; there is no face for whoever has eaten the mochi, only the words for the purple.
+
+**Owed**: the new lines' voices, the grandmother's design among them (her voice and the club room guests' lines are in the catalogue, provisional); `battle_mochi` by ear; a violet look about the
+eyes of the dancers; the friends walking beside the player (an open map has no companion who battles); trades with the club room's guests, as the original has; the playthrough bot's way
+through the epilogue; what PD10 and PD11 still list.

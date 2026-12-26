@@ -410,5 +410,179 @@
         "Un scaun mare, rotativ, cu o pernă care are forma nimănui. Pe el e un caiet deschis: lupte, scrise mărunt, atent și obosit."
       ]
     }
+  ],
+  "NemonaGuest": [
+    {
+      "en": [
+        "Nemona"
+      ],
+      "text": [
+        "Nemona"
+      ]
+    },
+    {
+      "en": [
+        "{player}! Did you know that everyone here battles with TWO Pokémon? At once? Why did nobody tell me?"
+      ],
+      "text": [
+        "{player}! Știai că aici toată lumea luptă cu DOI Pokémon? Deodată? De ce nu mi-a spus nimeni?"
+      ]
+    },
+    {
+      "en": [
+        "Battle Nemona?"
+      ],
+      "text": [
+        "Te lupți cu Nemona?"
+      ]
+    },
+    {
+      "en": [
+        "Nemona"
+      ],
+      "text": [
+        "Nemona"
+      ]
+    },
+    {
+      "en": [
+        "Twice the Pokémon and twice as good! Sixty points for you. Again tomorrow? Say yes. Say it now."
+      ],
+      "text": [
+        "De două ori mai mulți Pokémon și de două ori mai bine! Șaizeci de puncte pentru tine. Și mâine? Zi da. Zi acum."
+      ]
+    },
+    {
+      "en": [
+        "That's fine! I'll battle Kieran. Then Carmine. Then I'll come back and ask you again."
+      ],
+      "text": [
+        "Nu-i nimic! Mă lupt cu Kieran. Apoi cu Carmine. Apoi vin și te întreb din nou."
+      ]
+    },
+    {
+      "en": [
+        "Is it tomorrow yet? No? I'll go and look at the clock."
+      ],
+      "text": [
+        "E mâine deja? Nu? Mă duc să mă uit la ceas."
+      ]
+    }
+  ],
+  "ArvenGuest": [
+    {
+      "en": [
+        "Arven"
+      ],
+      "text": [
+        "Arven"
+      ]
+    },
+    {
+      "en": [
+        "Have you SEEN what they put in the sandwiches down here? I've had words with the canteen. Good words."
+      ],
+      "text": [
+        "Ai VĂZUT ce pun ăștia în sendvișuri? Am stat de vorbă cu cantina. O vorbă bună."
+      ]
+    },
+    {
+      "en": [
+        "Battle Arven?"
+      ],
+      "text": [
+        "Te lupți cu Arven?"
+      ]
+    },
+    {
+      "en": [
+        "Arven"
+      ],
+      "text": [
+        "Arven"
+      ]
+    },
+    {
+      "en": [
+        "The old dog's having the time of his life. That's sixty points for you, and a sandwich for him."
+      ],
+      "text": [
+        "Bătrânul meu câine se distrează de minune. Șaizeci de puncte pentru tine și un sendviș pentru el."
+      ]
+    },
+    {
+      "en": [
+        "Sure. Eat something first. Not from here."
+      ],
+      "text": [
+        "Sigur. Mănâncă ceva mai întâi. Nu de aici."
+      ]
+    },
+    {
+      "en": [
+        "Come back tomorrow. I'm teaching a boy from the savanna about salt."
+      ],
+      "text": [
+        "Vino mâine. Îl învăț pe un băiat din savană despre sare."
+      ]
+    }
+  ],
+  "PennyGuest": [
+    {
+      "en": [
+        "Penny"
+      ],
+      "text": [
+        "Penny"
+      ]
+    },
+    {
+      "en": [
+        "They've got their own servers. At the bottom of the sea. I'm never going home."
+      ],
+      "text": [
+        "Au serverele lor. Pe fundul mării. Nu mai plec acasă niciodată."
+      ]
+    },
+    {
+      "en": [
+        "Battle Penny?"
+      ],
+      "text": [
+        "Te lupți cu Penny?"
+      ]
+    },
+    {
+      "en": [
+        "Penny"
+      ],
+      "text": [
+        "Penny"
+      ]
+    },
+    {
+      "en": [
+        "Sixty points. I could make it six hundred. I won't. I'm just saying I could."
+      ],
+      "text": [
+        "Șaizeci de puncte. Aș putea să fac șase sute. N-o să fac. Zic doar că aș putea."
+      ]
+    },
+    {
+      "en": [
+        "Good. I was hoping you'd say that. I've got eleven windows open."
+      ],
+      "text": [
+        "Bine. Speram să zici asta. Am unsprezece ferestre deschise."
+      ]
+    },
+    {
+      "en": [
+        "Tomorrow. My Eevee family's asleep on the keyboard, and I'm not moving them."
+      ],
+      "text": [
+        "Mâine. Familia mea de Eevee doarme pe tastatură și nu-i mut de acolo."
+      ]
+    }
   ]
 }

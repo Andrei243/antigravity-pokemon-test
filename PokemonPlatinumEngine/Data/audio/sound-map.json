@@ -315,6 +315,9 @@
     "paldea_kieran_rematch": ["bb_kieran", "battle_zero_hour"],
     "paldea_kieran_terapagos": ["climax_terapagos", "battle_zero_hour"],
     "paldea_kieran_3": ["battle_zero_hour"],
-    "paldea_kieran_4": ["battle_star_rave"]
+    "paldea_kieran_4": ["battle_star_rave"],
+    "paldea_mochi_*": ["battle_mochi", "battle_star_rave"],
+    "paldea_guest_nemona*": ["final_nemona", "battle_zero_hour"],
+    "paldea_guest_*": ["battle_star_rave"]
   }
 }

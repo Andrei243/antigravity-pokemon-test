@@ -6062,6 +6062,10 @@
       "note": "first spoken at Kitakami_GrandparentsHouse.txt: Carmine and Kieran's grandfather, a mask maker's descendant, old and unhurried",
       "provisional": true
     },
+    "kitakami_grandmother": {
+      "note": "first spoken at Kitakami_GrandparentsHouse.txt: Carmine and Kieran's grandmother, old, brisk and fond",
+      "provisional": true
+    },
     "kitakami_hall_keeper": {
       "note": "first spoken at kitakami_hall.txt: the keeper of Kitakami Hall, breathless",
       "provisional": true
@@ -9741,6 +9745,10 @@
       "note": "first spoken at Motostoke_StadiumPitch.txt(15)",
       "provisional": true
     },
+    "mina": {
+      "note": "first spoken at kitakami_mossui_town.txt(193)",
+      "provisional": true
+    },
     "mira": {
       "note": "first spoken at Battleground.txt(821)",
       "brief": {
@@ -11498,6 +11506,10 @@
       "note": "first spoken at PoniGauntlet_BattleTreeHall.txt(407)",
       "provisional": true
     },
+    "tatsu": {
+      "note": "first spoken at kitakami_mossui_town.txt(190)",
+      "provisional": true
+    },
     "teala": {
       "note": "first spoken at BattleTower.txt(288)",
       "brief": {
@@ -12570,6 +12582,7 @@
     "Miki": "miki",
     "Milliner": "milliner",
     "Milo": "milo",
+    "Mina": "mina",
     "Mira": "mira",
     "Mirabelle": "mirabelle",
     "Mirelle": "mirelle",
@@ -12793,6 +12806,7 @@
     "Tabitha": "tabitha",
     "Tate": "tate",
     "Tate & Liza": "tate_liza",
+    "Tatsu": "tatsu",
     "Teala": "teala",
     "Team Aqua Grunt": "look:aqua_grunt",
     "Team Magma Grunt": "look:magma_grunt",

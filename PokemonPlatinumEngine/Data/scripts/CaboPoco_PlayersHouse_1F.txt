@@ -6,6 +6,7 @@
 # Coming down on the first morning (or in through the door from Galar): Mom, and the academy's director come to call
 script OnEnter
   if var VAR_PALDEA_STORY == 0 goto Morning
+  if var VAR_PALDEA_MOCHI == 1 goto FullTable
   end
 label Morning
   scene "The director comes to call"
@@ -27,6 +28,36 @@ label Morning
   objective paldeaTerrace
   endscene
   end
+# (plan 34 · PD12: the way to Kitakami with three friends; VAR_PALDEA_MOCHI is Kitakami_Shop.txt's count)
+label FullTable
+  scene "A picnic for two"
+  face mom player
+  speaker "Mom"
+  say "There you are! Your friends have been here for an hour, and they've eaten everything I own. Sit, sit!"
+  face arven_home player
+  speaker "Arven"
+  say "I packed for two. Two! Then I got to your door, and it was a queue."
+  face nemona_home player
+  speaker "Nemona"
+  say "I heard somebody say \"picnic\". I was on the beach! It's a very small town."
+  face penny_home player
+  speaker "Penny"
+  say "I wasn't listening in. My phone was. That's different."
+  speaker "Mom"
+  say "And this came for you, sweetheart. Four stamps on it, and one of them's a drawing."
+  text "A letter, in small, careful handwriting that had been started three times."
+  text "\"Hi, {player}. It's Kieran. We're home in Kitakami for the holidays. Carmine says hello. She's reading over my shoulder.\""
+  text "\"Would you come and stay? And bring your friends, the ones you told me about. I'd like to meet them. I've asked, and there are beds.\""
+  emote nemona_home exclaim
+  speaker "Nemona"
+  say "Kieran? The Champion of Blueberry Academy, that Kieran? And he wants to MEET us?"
+  speaker "Penny"
+  say "A valley with two buses a week and no signal. I'll have to ask my dad. ...He's said yes. He said yes before I'd finished typing."
+  speaker "Arven"
+  say "They've got apples there you can't buy anywhere. I'll need the big pan. And the other big pan."
+  setvar VAR_PALDEA_MOCHI 2
+  endscene
+  end
 
 
 # Mom: a rest whenever the team has one
@@ -40,4 +71,29 @@ label Rest
   heal
   fanfare heal
   call NextHint
+  end
+
+
+# Any of the three at the table, with a bag each (VAR_PALDEA_MOCHI 2): off to Kitakami whenever the player says so
+script FriendsAtTheTable
+  face self player
+  speaker "Nemona"
+  if var VAR_PALDEA_MOCHI != 2 goto Eating
+  ask "Bags packed! Mine's been packed since breakfast. Shall we go to Kitakami?"
+  if no goto Later
+  say "YES! Race you to the airport!"
+  text "A flight over the sea, a train up the coast, and a small teal bus with a hard seat. Nemona waved at every tunnel."
+  clearflag FLAG_PALDEA_MOCHI_AT_HOME
+  clearflag FLAG_PALDEA_BB_KIERAN_IN_CLUB
+  clearflag FLAG_PALDEA_BB_CARMINE_IN_CLUB
+  setflag FLAG_PALDEA_MOCHI_ON
+  setflag FLAG_PALDEA_MOCHI_AT_STOP
+  setvar VAR_PALDEA_MOCHI 3
+  warpto "Kitakami" kitakami_bus_stop
+  end
+label Later
+  say "Take your time! I'll do some stretches. I'll do ALL the stretches."
+  end
+label Eating
+  say "Mmf! Your mom's sandwiches are amazing!"
   end
