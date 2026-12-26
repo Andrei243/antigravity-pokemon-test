@@ -1,0 +1,53 @@
+{
+  "displayName": {
+    "en": [
+      "The Raven's Keep, the roof"
+    ],
+    "text": [
+      "Donjonul Corbului, acoperișul"
+    ]
+  },
+  "people": {
+    "grigore": {
+      "name": {
+        "en": [
+          "Grigore"
+        ],
+        "text": [
+          "Grigore"
+        ]
+      }
+    },
+    "murgila": {
+      "name": {
+        "en": [
+          "Murgilă"
+        ],
+        "text": [
+          "Murgilă"
+        ]
+      }
+    },
+    "ruxandra_roof": {
+      "name": {
+        "en": [
+          "Ruxandra"
+        ],
+        "text": [
+          "Ruxandra"
+        ]
+      }
+    },
+    "murgila_dusk": {
+      "name": {
+        "en": [
+          "Murgilă"
+        ],
+        "text": [
+          "Murgilă"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

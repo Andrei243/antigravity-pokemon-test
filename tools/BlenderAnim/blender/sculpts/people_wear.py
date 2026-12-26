@@ -2,8 +2,9 @@
 # pleats, pockets, all loose pieces laid on a garment already shaped, in the garment's own zones.
 import math
 import numpy as np
+from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-from peoplekit import B, E, T, V, P, A, W, K, SHADE, torus, strip, unit
+from peoplekit import B, Box, E, T, V, P, A, W, K, SHADE, torus, strip, unit, smoothstep
 from sculptkit import outward, hull
 
 
@@ -20,7 +21,7 @@ class Wear:
             z = V(B(unit(*tilt))); x = np.cross((0, 1.0, 0), z); x /= np.linalg.norm(x); y = np.cross(z, x); X = X[:, :1] * x + X[:, 1:2] * y + X[:, 2:] * z
         s.add(outward((X + V(B(c)), F)), zone, bone, mirror)
 
-    def reach(s, x, y, side):
+    def depth(s, x, y, side):
         """How far the parts so far stand to the front (side 1) or the back (-1) at a place, measured by a ray at each, or None where none is met."""
         found = []
         for p in s.pp.k.parts:
@@ -33,7 +34,7 @@ class Wear:
 
     def front(s, x, y, on=None, half=0.012):
         """How far forward the clothes stand at a place."""
-        z = s.reach(x, y, 1)
+        z = s.depth(x, y, 1)
         if z is not None: return max(z, 0.0)
         z = 0.0
         for p in s.pp.k.parts:
@@ -91,6 +92,125 @@ class Wear:
         m = len(fine); F = [[i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j] for i in range(m - 1) for j in range(seg)] + [[(m - 1) * seg + j for j in range(seg)], [j for j in range(seg)][::-1]]
         s.n += 1; s.pp.k.add(f"make{s.n}", outward((np.array(rows, float), F)), np.array(C), bone, fuse=False)
 
+    # ---- the bags on a strap and the long skirt (plan 47 · WD4; style guide, "The bags and the long skirt")
+    def under(s, *lay):
+        """What a strap lies on: the shapes each of these lays down, taken off the piece again."""
+        at = len(s.pp.k.parts)
+        for fn in lay: fn()
+        s.trees = [BVHTree.FromPolygons(np.asarray(p["V"], float).tolist(), p["F"]) for p in s.pp.k.parts[at:]]
+        del s.pp.k.parts[at:]
+
+    def reach(s, c, d):
+        """How far out from a point within the clothes their surface is, along a direction (the game's axes)."""
+        o, v, far = Vector(B(c)), Vector(B(d)).normalized(), 0.0
+        for t in s.trees:
+            hit = t.ray_cast(o + v, -v)
+            if hit[0] is not None: far = max(far, 1.0 - hit[3])
+        return far
+
+    def round(s, high, low, off, n=64):
+        """
+        A band drawn tight round the body in the plane through two places of the front view (its highest and its lowest) and
+        the way to the front: its points, and the way out at each. It lies on what stands out and spans what lies between, and
+        goes no lower than its lowest place, which is put outside the clothes there.
+        """
+        if low[0] > 0.05: low = (max(low[0], s.reach((0, low[1], 0), (1, 0, 0)) + 0.004), low[1])
+        c = (V((*high, 0)) + V((*low, 0))) / 2; d = V(unit(*(V((*low, 0)) - V((*high, 0))))); z = V((0, 0, 1.0))
+        ang = np.linspace(0, 2 * math.pi, 180, endpoint=False)
+        Q = np.array([(math.cos(a), math.sin(a)) for a in ang]) * np.array([s.reach(c, d * math.cos(a) + z * math.sin(a)) for a in ang])[:, None]
+        if low[0] > 0.05: Q[:, 0] = np.minimum(Q[:, 0], np.linalg.norm(V(low) - V(high)) / 2)
+        # Tight: the hull of the section, and its points at even steps along it
+        order = sorted(map(tuple, Q))
+        def chain(pts):
+            h = []
+            for p in pts:
+                while len(h) > 1 and (h[-1][0] - h[-2][0]) * (p[1] - h[-2][1]) - (h[-1][1] - h[-2][1]) * (p[0] - h[-2][0]) <= 0: h.pop()
+                h.append(p)
+            return h[:-1]
+        H = np.array(chain(order) + chain(order[::-1])); L = np.append(0, np.cumsum(np.linalg.norm(np.roll(H, -1, 0) - H, axis=1))); H2 = np.vstack([H, H[:1]])
+        U = np.stack([np.interp(np.linspace(0, L[-1], n, endpoint=False), L, H2[:, i]) for i in (0, 1)], 1)
+        for _ in range(3): U = (np.roll(U, 1, 0) + 2 * U + np.roll(U, -1, 0)) / 4
+        t = np.roll(U, -1, 0) - np.roll(U, 1, 0); N = np.stack([t[:, 1], -t[:, 0]], 1); N /= np.linalg.norm(N, axis=1, keepdims=True)
+        U = U + N * off
+        return [c + d * u + z * v for u, v in U], [d * u + z * v for u, v in N], np.cross(d, z)
+
+    def tape(s, pts, out, across, wide, thick, zone, bone, side=0.0):
+        """A flat band closed round the points of round(), `wide` half across, pushed aside in its own plane by `side`."""
+        seg, rows = 10, []
+        for p, o in zip(pts, out):
+            for a in np.linspace(0, 2 * math.pi, seg, endpoint=False):
+                cs, sn = math.cos(a), math.sin(a); rows.append(B(p + across * (side + np.sign(cs) * abs(cs) ** 0.6 * wide) + o * (np.sign(sn) * abs(sn) ** 0.6 * thick)))
+        n = len(pts); F = [[i * seg + j, i * seg + (j + 1) % seg, (i + 1) % n * seg + (j + 1) % seg, (i + 1) % n * seg + j] for i in range(n) for j in range(seg)]
+        s.add(outward((np.array(rows, float), F)), zone, bone)
+
+    def hung(s, turn, y, tall, thick):
+        """Where a bag hangs against the hips: its middle at a height and a turn round from the front, clear of what is worn over all its height, and a way to lay boxes on it."""
+        n = V((math.sin(turn), 0, math.cos(turn))); far = max(s.reach((0, h, 0), n) for h in np.linspace(y - tall * 0.4, y + tall, 5)); c = V((0, y, 0)) + n * (far + thick); r = V((math.cos(turn), 0, -math.sin(turn)))
+        def box(at, half, zone, bone, m=4, deform=None):
+            q = c + r * at[0] + V((0, at[1], 0)) + n * at[2]
+            s.add(Box(q, half, yaw=turn, n=m) if deform is None else E(q, half, yaw=turn, deform=deform), zone, bone)
+        return box
+
+    def along(s, up, down, high, low):
+        """Weights that go from one bone below to another above, between two heights."""
+        def w(Pb, nb, bi):
+            t = smoothstep(low, high, Pb[:, 2]); X = np.zeros((len(Pb), nb)); X[:, bi[down]] = 1 - t; X[:, bi[up]] += t; return X
+        return w
+
+    def shoulder_bag(s, neck, hip, y, k, up="spine", low="hips", turn=2.4):
+        pts, out, across = s.round((-neck[0], neck[1]), hip, 0.004 * k)
+        s.tape(pts, out, across, 0.0125 * k, 0.0045 * k, A, s.along(up, low, s.CHEST, hip[1]))
+        b = s.hung(turn, y, 0.05 * k, 0.027 * k)
+        b((0, -0.004 * k, 0), (0.068 * k, 0.05 * k, 0.025 * k), P, low); b((0, 0.021 * k, 0.003 * k), (0.071 * k, 0.03 * k, 0.027 * k), P, low); b((0, -0.006 * k, 0.0045 * k), (0.0715 * k, 0.0055 * k, 0.027 * k), SHADE, low)
+        b((0, -0.004 * k, 0.031 * k), (0.012 * k, 0.017 * k, 0.005 * k), A, low); b((0, -0.013 * k, 0.034 * k), (0.015 * k, 0.009 * k, 0.005 * k), W * 0.86, low)
+
+    def waist_bag(s, y, k, bone="spine", turn=0.32):
+        pts, out, across = s.round((-0.02, y), (0.02, y), 0.004 * k)
+        s.tape(pts, out, across, 0.012 * k, 0.0045 * k, A, bone)
+        b = s.hung(turn, y - 0.004 * k, 0.03 * k, 0.018 * k)
+        def pouch(Vb): Vb = Vb.copy(); Vb[:, 0] = np.sign(Vb[:, 0]) * np.abs(Vb[:, 0]) ** 0.8; Vb[:, 0] *= 1 - 0.16 * np.clip(-Vb[:, 2], 0, 1); return Vb
+        b((0, -0.004 * k, 0), (0.064 * k, 0.036 * k, 0.028 * k), P, bone, deform=pouch); b((0, -0.013 * k, 0.012 * k), (0.045 * k, 0.019 * k, 0.021 * k), SHADE, bone, deform=pouch)
+        b((0, 0.013 * k, 0.0205 * k), (0.043 * k, 0.0035 * k, 0.005 * k), A, bone); b((0.038 * k, 0.007 * k, 0.022 * k), (0.0045 * k, 0.009 * k, 0.004 * k), W * 0.86, bone)
+        q = s.hung(math.pi, y, 0.01 * k, 0.006 * k); q((0, 0, 0), (0.017 * k, 0.0145 * k, 0.005 * k), W * 0.86, bone)
+
+    def tote(s, neck, hip, y, k, up="spine", low="hips", turn=2.4):
+        pts, out, across = s.round(neck, hip, 0.004 * k)
+        for side in (1, -1): s.tape(pts, out, across, 0.0062 * k, 0.0045 * k, A, s.along(up, low, s.CHEST, hip[1]), side=side * 0.0125 * k)
+        b = s.hung(turn, y, 0.075 * k, 0.03 * k)
+        def sack(Vb):
+            # Squared, flat above and below, narrower at its foot
+            Vb = np.sign(Vb) * np.abs(Vb) ** 0.45; Vb /= np.abs(Vb).max(0); Vb[:, 0] *= 1 - 0.14 * (0.5 - 0.5 * Vb[:, 2]); Vb[:, 1] *= 1 - 0.1 * np.clip(Vb[:, 2], 0, 1); return Vb
+        b((0, 0, 0), (0.07 * k, 0.076 * k, 0.029 * k), P, low, deform=sack)
+        b((0, -0.056 * k, 0), (0.0635 * k, 0.021 * k, 0.0305 * k), A, low); b((0, 0.067 * k, 0), (0.0715 * k, 0.0075 * k, 0.029 * k), SHADE, low)
+        b((0, 0.0735 * k, 0), (0.06 * k, 0.0035 * k, 0.018 * k), P * 0.3, low)
+
+    def long_skirt(s, profile, sz, top_y, n=14, deep=0.035, over=None):
+        """
+        A skirt to the ankles in soft folds: its profile (radius, height) from the hem up. Above the knee its cloth goes with the
+        thighs and below it with the shins, the left half with the left leg; about the hips it is the skirt's own, and over them (top_y) the hips', or its top would swing out through a shirt.
+        Under a coat (over: how much of the coat goes with the thigh at a depth z) all above the knee goes as the coat does.
+        """
+        seg = n * 6; fine = []
+        for (r0, y0), (r1, y1) in zip(profile, profile[1:]): fine += [(r0 + (r1 - r0) * t, y0 + (y1 - y0) * t) for t in np.linspace(0, 1, 7)[:-1]]
+        fine.append(profile[-1]); fine = [(fine[0][0] - 0.012, fine[0][1] + 0.004)] + fine; rows, C = [], []
+        lo, hi = profile[0][1], profile[-1][1]
+        for i, (r, y) in enumerate(fine):
+            f = 1 - (y - lo) / (hi - lo)
+            for j in range(seg):
+                a = 2 * math.pi * j / seg; fold = 0.5 + 0.5 * math.cos(a * n); rr = r * (1 - deep * min(1.0, 1.6 * f) * (1 - fold)); rows.append(B((math.sin(a) * rr, y, math.cos(a) * rr * sz)))
+                q = 0.5 * (1 - fold) ** 2 * min(1.0, 2 * f); C.append(SHADE if y < lo + 0.012 * (hi - lo) / 0.36 else P * (1 - q) + SHADE * q)
+        m = len(fine); F = [[i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j] for i in range(m - 1) for j in range(seg)] + [[(m - 1) * seg + j for j in range(seg)], [j for j in range(seg)][::-1]]
+        KN, LT = s.KN, s.LT; wide = LT[0] * 0.8
+        def weights(Pb, nb, bi):
+            x, y = Pb[:, 0], Pb[:, 2]; X = np.zeros((len(Pb), nb)); legs = 0.88 * (1 - smoothstep(LT[1] - 0.35 * (LT[1] - KN[1]), top_y, y)); left = smoothstep(-wide, wide, x); shin = 0.85 * (1 - smoothstep(KN[1] - 0.3 * (LT[1] - KN[1]), KN[1] + 0.3 * (LT[1] - KN[1]), y))
+            if over is not None:
+                low = 1 - smoothstep(KN[1] - 0.45 * (LT[1] - KN[1]), KN[1] + 0.05 * (LT[1] - KN[1]), y); legs = over(-Pb[:, 1]) * (1 - low) + 0.7 * low; shin = 0.85 * low
+            high = smoothstep(top_y - 0.05 * (LT[1] - KN[1]), top_y + 0.12 * (LT[1] - KN[1]), y)
+            X[:, bi["skirt"]] = (1 - legs) * (1 - high); X[:, bi["hips"]] = (1 - legs) * high
+            for side, share in (("L", left), ("R", 1 - left)): X[:, bi["thigh." + side]] += legs * share * (1 - shin); X[:, bi["shin." + side]] += legs * share * shin
+            return X
+        s.n += 1; s.pp.k.add(f"make{s.n}", outward((np.array(rows, float), F)), np.array(C), weights, fuse=False)
+
     def grown_shoe(s):
         """A trainer over a grown foot (heel and instep on the foot, the front on the toes): a sole, a cap, a padded collar and laces."""
         SZ, AN, BALL = s.SZ, s.AN, s.BALL; k = SZ
@@ -125,7 +245,7 @@ class Wear:
                 nrm = unit(x * 3.2, 0.0, side); s.pp.decal((x + nrm[0] * 0.5, y, nrm[2] * 0.5), tuple(nrm), (r, L / n * 0.54), SHADE, up=up, mirror=mirror and abs(x) > 1e-6, rings=2, segs=8, eps=0.0016)
 
     def behind(s, x, y):
-        z = s.reach(x, y, -1)
+        z = s.depth(x, y, -1)
         if z is not None: return min(z, 0.0)
         z = 0.0
         for p in s.pp.k.parts:

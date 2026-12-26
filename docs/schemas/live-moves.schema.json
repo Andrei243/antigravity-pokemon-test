@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The moves of a battle in real time: shapes and times (Data/live-moves.json, plan 49 · LB2)",
+  "description": "Written by SchemaTests (plan 24 · X4) from the records the game reads the file into; don't edit by hand. The game reads the file strictly: a key no field has stops it.",
+  "type": [
+    "object",
+    "null"
+  ],
+  "properties": {
+    "moves": {
+      "type": "array",
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "move": {
+            "type": "string"
+          },
+          "shape": {
+            "enum": [
+              "Strike",
+              "Line",
+              "Circle",
+              "Round",
+              "Self"
+            ]
+          },
+          "reach": {
+            "type": "integer"
+          },
+          "half": {
+            "type": "integer"
+          },
+          "gathers": {
+            "type": "number"
+          },
+          "windUp": {
+            "type": "number"
+          },
+          "travel": {
+            "type": "number"
+          },
+          "cooldown": {
+            "type": "number"
+          },
+          "follows": {
+            "type": "boolean"
+          },
+          "carries": {
+            "type": "boolean"
+          },
+          "why": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "move",
+          "shape",
+          "windUp",
+          "cooldown"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "moves"
+  ],
+  "additionalProperties": false
+}

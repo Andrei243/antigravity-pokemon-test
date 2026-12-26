@@ -115,6 +115,17 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 - `Data/live-moves.json` (strict, with its schema) for every move the era's species learn, the rule that writes a first row and the hand rows; conditions on the clock (decision 8); abilities and items by the table's seconds with the rulings' list of exceptions; `ContentCheck` holding the table (a move of the era's learnsets with no row is a finding).
 - Tests: every move of the era's learnsets has a row; each shape's reach and each condition's rule; a sample of abilities (Speed Boost by its seconds, Intimidate on entry, Levitate against a Ground circle).
 
+### LB2 as built (2026-12-26)
+
+- **The table**: `Data/live-moves.json`, 717 rows (`LiveMoves`): the rule's, and 253 by hand, each with its `why`. `LiveMovesTests` rewrites the rule's under `GOLDEN=accept` and leaves the hand's; `ContentCheck` names a move of the era with no row. A row has three things decision 4 didn't: `gathers` (a turn spent getting ready, before the shape is laid), `follows` and `carries`.
+- **LB0's findings met**: 4, the hand rows for what falls or rises were found by reading where each move's effect is drawn before it lands (its quads between user and target, over the target, or round the user) beside the rule's shape; 5, what never misses goes after its target; the wind-up is still what accuracy was.
+- **Conditions** are decision 8's: drowsy, fits (paralysis and love, `Timed.Fit` and `Timed.Love`), a freeze that thawing moves go through, confusion that sends a move astray. Sleep's seconds went from 1.5 to 3 a count, since it no longer stops anything.
+- **What stood for a roll or the order**: `HitRateOf` (taken out of `Hits`) is the shape's width, `CannotMiss` makes it follow, `LiveHaste` is the wind-up; Pressure, Spite and a Grudge are cooldowns. What stops a move already chosen is `KeptBack` (taken out of `CanMove`) and breaks the wind-up. The golden battles and both oracles didn't move.
+- **Every move of the era works**: those that call another settle it as they are told, Bide and Sky Drop have clock forms, the knockouts cost time in place of a roll. Only moves with no row are refused.
+- **The numbers to judge** are all in `LiveTimes.cs` (`LiveTimes`, `LiveNumbers`); `LiveNumbers.CooldownShare` alone lengthens or shortens every battle. The rulings list them.
+- **How long a battle is with this table**, by the tests' stand-in minds (a ready move drawn at random, two of the city's Pokémon with what they know by level, two hundred battles a level): on average 9.1 s at level 15, 8.6 at 30, 8.5 at 50 and 6.6 at 80, one in ten over in 2 to 3 s and one in ten past 13.5 to 17.6, with some eleven landings a battle, half to three quarters of them on the foe. That is LB0's finding still (8.5 s); whether it is too short is for the user on LB3's battles, and `CooldownShare` is the first thing to move.
+- **Owed**: to LB3, whole battles by two minds to judge them by (nothing here was tuned on one), and a mind that reads `Gathers`, `Follows` and a knockout's four seconds; to LB4, each move looked at from its camera beside its shape, the body of whoever a move `carries` drawn going, a shape that follows drawn following (`WindingUp.Follows`, `Laid`).
+
 ### LB3 · The mind
 - `LiveMind` for wild Pokémon, alphas and trainers (decision 2's AI reuse); its dodges and switches; a wild Pokémon's flight.
 - Tests: two minds fight a hundred seeded battles headless and every battle ends; an alpha dodges more than a level-5 Pokémon; a trainer switches out of a bad matchup.
@@ -152,7 +163,7 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 
 - [x] LB0 The prototype (the gate): built and answered 2026-12-24 ("LB0 as built"; "Decisions for the user")
 - [x] LB1 The driver and the resolution entry point (2026-12-24, "LB1 as built")
-- [ ] LB2 The moves' live table, conditions and abilities on the clock
+- [x] LB2 The moves' live table, conditions and abilities on the clock (2026-12-26, "LB2 as built"; owed: the numbers judged on LB3's battles, the shapes on LB4's camera)
 - [ ] LB3 The mind
 - [ ] LB4 The face (2 sessions)
 - [ ] LB5 Into the era

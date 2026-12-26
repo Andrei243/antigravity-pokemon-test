@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokemonPlatinumEngine.Battle.Effects;
+using PokemonPlatinumEngine.Battle.Live;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
@@ -1439,8 +1440,13 @@ public sealed partial class BattleCore : IBattleContext
                 }
                 else if (down.Volatile.Grudge && by.Data != StruggleData && foe.Pokemon!.Moves.FirstOrDefault(m => m.Name == by.Move.Name) is { } used)
                 {
-                    used.CurrentPP = 0;
-                    Say(Text.Of("battle.lostAllItsPp", ("foe", foe.Name), ("move", used.DisplayName)));
+                    // (no PP is spent on the clock: the move is longer away, plan 49 · LB2)
+                    if (IsLive) SetBack(foe, used, LiveNumbers.Grudge);
+                    else
+                    {
+                        used.CurrentPP = 0;
+                        Say(Text.Of("battle.lostAllItsPp", ("foe", foe.Name), ("move", used.DisplayName)));
+                    }
                 }
             }
             Faint(down);

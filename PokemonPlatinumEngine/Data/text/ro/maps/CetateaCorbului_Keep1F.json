@@ -1,0 +1,85 @@
+{
+  "displayName": {
+    "en": [
+      "The Raven's Keep"
+    ],
+    "text": [
+      "Donjonul Corbului"
+    ]
+  },
+  "people": {
+    "ruxandra_keep": {
+      "name": {
+        "en": [
+          "Ruxandra"
+        ],
+        "text": [
+          "Ruxandra"
+        ]
+      }
+    },
+    "rival_keep": {
+      "name": {
+        "en": [
+          "{rival}"
+        ],
+        "text": [
+          "{rival}"
+        ]
+      }
+    },
+    "stiller_gate_1": {
+      "name": {
+        "en": [
+          "Stiller"
+        ],
+        "text": [
+          "Stiller"
+        ]
+      },
+      "before": {
+        "en": [
+          "Stiller: The keep is closed for restoration. Permanently, if you ask me."
+        ],
+        "text": [
+          "Stiller: Donjonul e închis pentru restaurare. Pe veci, dacă mă întrebi pe mine."
+        ]
+      },
+      "after": {
+        "en": [
+          "Stiller: Restoration's over, I suppose."
+        ],
+        "text": [
+          "Stiller: Restaurarea s-a terminat, presupun."
+        ]
+      }
+    },
+    "stiller_gate_2": {
+      "name": {
+        "en": [
+          "Stiller"
+        ],
+        "text": [
+          "Stiller"
+        ]
+      },
+      "before": {
+        "en": [
+          "Stiller: Two of you? The brochure didn't say anything about two of you."
+        ],
+        "text": [
+          "Stiller: Doi? Broșura nu zicea nimic de doi."
+        ]
+      },
+      "after": {
+        "en": [
+          "Stiller: I'll write a complaint about the brochure."
+        ],
+        "text": [
+          "Stiller: Am să scriu o reclamație despre broșură."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

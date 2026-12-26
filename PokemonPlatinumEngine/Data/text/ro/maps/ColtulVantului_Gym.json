@@ -1,0 +1,85 @@
+{
+  "displayName": {
+    "en": [
+      "Colțul Vântului Gym"
+    ],
+    "text": [
+      "Arena din Colțul Vântului"
+    ]
+  },
+  "people": {
+    "carpathia_gym_trainer_petru": {
+      "name": {
+        "en": [
+          "Petru"
+        ],
+        "text": [
+          "Petru"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Petru: Vasile says a flock goes up a mountain one stone at a time. So do challengers. Battle!"
+        ],
+        "text": [
+          "Antrenor de Sală Petru: Vasile zice că o turmă urcă muntele câte o piatră. La fel și cei care provoacă. La luptă!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Petru: That was a whole bend at once. Go on up."
+        ],
+        "text": [
+          "Antrenor de Sală Petru: Ăsta a fost un cot întreg dintr-odată. Urcă."
+        ]
+      }
+    },
+    "carpathia_gym_trainer_sanda": {
+      "name": {
+        "en": [
+          "Sanda"
+        ],
+        "text": [
+          "Sanda"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Sanda: I drove my first flock up the three bends when I was nine. You don't look harder than sheep!"
+        ],
+        "text": [
+          "Antrenor de Sală Sanda: Mi-am mânat prima turmă pe cele trei coturi la nouă ani. Nu pari să dai mai mult de furcă decât oile!"
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Sanda: Harder than sheep. Vasile's at the far end, by the stones."
+        ],
+        "text": [
+          "Antrenor de Sală Sanda: Dai mai mult de furcă decât oile. Vasile e în capăt, lângă pietre."
+        ]
+      }
+    },
+    "gym_guide": {
+      "name": {
+        "en": [
+          "Gym Guide"
+        ],
+        "text": [
+          "Ghidul Arenei"
+        ]
+      }
+    },
+    "stancu": {
+      "name": {
+        "en": [
+          "Vasile"
+        ],
+        "text": [
+          "Vasile"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

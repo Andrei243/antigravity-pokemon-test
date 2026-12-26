@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokemonPlatinumEngine.Battle.Effects;
+using PokemonPlatinumEngine.Battle.Live;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
 
@@ -159,19 +160,19 @@ public sealed partial class BattleCore
     {
         var user = use.User;
         use.Line.With(Shown(user, user, use.Move, null));
-        MoveData? pick = null;
-        for (int tries = 0; tries < 1000 && pick == null; tries++)
+        if (PickForMetronome(user) is { } pick) CallMove(use, pick, null);
+        else Fails();
+    }
+
+    private MoveData? PickForMetronome(Battler user)
+    {
+        for (int tries = 0; tries < 1000; tries++)
         {
             var drawn = PlatinumMoves[rng.Roll(RollKind.Pick, PlatinumMoves.Length)];
             if (user.Pokemon!.Moves.Any(m => m.Data == drawn) || !CanBeCalled(user, drawn)) continue;
-            pick = drawn;
+            return drawn;
         }
-        if (pick == null)
-        {
-            Fails();
-            return;
-        }
-        CallMove(use, pick, null);
+        return null;
     }
 
     /// <summary><c>BtlCmd_SetMirrorMove</c>: the last move aimed at its user, unless it is one Encore couldn't hold either.</summary>
@@ -179,35 +180,30 @@ public sealed partial class BattleCore
     {
         var user = use.User;
         use.Line.With(Shown(user, user, use.Move, null));
-        var copied = user.Volatile.MirrorMove;
-        if (copied == null || NotMirrored.Contains(copied.Effect ?? ""))
-        {
-            Fails();
-            return;
-        }
-        CallMove(use, copied, null);
+        if (PickForMirrorMove(user) is { } copied) CallMove(use, copied, null);
+        else Fails();
     }
+
+    private static MoveData? PickForMirrorMove(Battler user) =>
+        user.Volatile.MirrorMove is { } copied && !NotMirrored.Contains(copied.Effect ?? "") ? copied : null;
 
     /// <summary><c>BtlCmd_TrySleepTalk</c>: one of its user's own moves it could use now but for the PP, drawn evenly; only while asleep.</summary>
     private void SleepTalk(MoveUse use)
     {
         var user = use.User;
         use.Line.With(Shown(user, user, use.Move, null));
-        if (user.Pokemon!.Status != StatusCondition.Sleep)
-        {
-            Fails();
-            return;
-        }
+        if (PickForSleepTalk(user) is { } talked) CallMove(use, talked, null);
+        else Fails();
+    }
+
+    private MoveData? PickForSleepTalk(Battler user)
+    {
+        if (user.Pokemon!.Status != StatusCondition.Sleep) return null;
         var usable = user.Pokemon.Moves
             .Where(m => !Invokers.Contains(m.Name) && m.Name is not ("Focus Punch" or "Uproar" or "Chatter") && !MultiTurn.Contains(m.Data.Effect ?? "")
                         && WhyNotMove(user, m, ignorePp: true, heedHealBlock: !Rules.HealBlockStopsEveryHeal) == null)
             .ToList();
-        if (usable.Count == 0)
-        {
-            Fails();
-            return;
-        }
-        CallMove(use, usable[rng.Roll(RollKind.Pick, usable.Count)].Data, null);
+        return usable.Count == 0 ? null : usable[rng.Roll(RollKind.Pick, usable.Count)].Data;
     }
 
     /// <summary><c>BtlCmd_TryAssist</c>: a move of the rest of the party, drawn evenly from all of theirs that may be called.</summary>
@@ -215,15 +211,16 @@ public sealed partial class BattleCore
     {
         var user = use.User;
         use.Line.With(Shown(user, user, use.Move, null));
+        if (PickForAssist(user) is { } theirs) CallMove(use, theirs, null);
+        else Fails();
+    }
+
+    private MoveData? PickForAssist(Battler user)
+    {
         var party = user.Roster?.Members ?? new List<Pokemon>();
         var pool = party.Where(p => p != user.Pokemon).SelectMany(p => p.Moves).Select(m => m.Data)
             .Where(d => !Invokers.Contains(d.Name) && CanBeCalled(user, d)).ToList();
-        if (pool.Count == 0)
-        {
-            Fails();
-            return;
-        }
-        CallMove(use, pool[rng.Roll(RollKind.Pick, pool.Count)], null);
+        return pool.Count == 0 ? null : pool[rng.Roll(RollKind.Pick, pool.Count)];
     }
 
     /// <summary><c>BtlCmd_TryCopycat</c>: the last move anyone got to use, unless it called another or can't be called.</summary>
@@ -231,13 +228,12 @@ public sealed partial class BattleCore
     {
         var user = use.User;
         use.Line.With(Shown(user, user, use.Move, null));
-        if (lastMoveShown is not { } last || Invokers.Contains(last.Name) || !CanBeCalled(user, last))
-        {
-            Fails();
-            return;
-        }
-        CallMove(use, last, null);
+        if (PickForCopycat(user) is { } last) CallMove(use, last, null);
+        else Fails();
     }
+
+    private MoveData? PickForCopycat(Battler user) =>
+        lastMoveShown is { } last && !Invokers.Contains(last.Name) && CanBeCalled(user, last) ? last : null;
 
     /// <summary>
     /// <c>BtlCmd_TryMeFirst</c>: the damaging move its target is about to use, half as strong again, unless the
@@ -249,19 +245,15 @@ public sealed partial class BattleCore
         var t = use.Targets[0];
         use.Line.With(Shown(user, t, use.Move, null));
         var pending = waiting.FirstOrDefault(a => a.User == t && a.Actor == t.Pokemon);
-        if (pending == null || pending.Choice.Kind != ChoiceKind.Fight || pending.Move == null)
-        {
-            Fails();
-            return;
-        }
-        var chosen = pending.Move;
+        if (pending is { Choice.Kind: ChoiceKind.Fight, Move: { } about } && PickForMeFirst(t, about) is { } first) CallMove(use, first, t, damageTenths: 15);
+        else Fails();
+    }
+
+    /// <summary>What Me First makes of the move its target is about to use, or null.</summary>
+    private static MoveData? PickForMeFirst(Battler t, Move chosen)
+    {
         if (t.Volatile.Encored is { } encored && t.Pokemon!.Moves.FirstOrDefault(m => m.Data == encored) is { } instead) chosen = instead;
-        if (chosen.Data == StruggleData || chosen.Category == MoveCategory.Status || NotMeFirst.Contains(chosen.Data.Effect ?? ""))
-        {
-            Fails();
-            return;
-        }
-        CallMove(use, chosen.Data, t, damageTenths: 15);
+        return chosen.Data == StruggleData || chosen.Category == MoveCategory.Status || NotMeFirst.Contains(chosen.Data.Effect ?? "") ? null : chosen.Data;
     }
 
     /// <summary>
@@ -910,6 +902,12 @@ public sealed partial class BattleCore
         var last = t.Volatile.LastMove;
         var move = last == null ? null : t.Pokemon!.Moves.FirstOrDefault(m => m.Data == last);
         if (move == null || move.CurrentPP == 0) return Fails();
+        // (no PP is spent on the clock: the move is longer away, plan 49 · LB2)
+        if (IsLive)
+        {
+            SetBack(t, move, LiveNumbers.Spite);
+            return true;
+        }
         int taken = Math.Min(4, move.CurrentPP);
         move.CurrentPP -= taken;
         Say(Text.Of("battle.itReducedThePp", ("target", t.Name), ("move", move.DisplayName), ("taken", taken)));

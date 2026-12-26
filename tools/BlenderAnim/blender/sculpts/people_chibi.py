@@ -486,6 +486,16 @@ if want("bottoms.UnderSkirt"):
     pp.add("skirt", lathe((0, 0, 0), [(TW * 1.3 + 0.028, hem), (TW * 1.22 + OFF + 0.006, over)], sz=0.84, seg=24), P, "skirt")
     pp.paint(lambda Q: inside(Q[:, 1] - (hem + 0.016), 0.003), SHADE, on=["skirt"])
     piece("bottoms.UnderSkirt", "bottom", "")
+if want("bottoms.LongSkirt"):
+    # To the ankles in soft folds (plan 47 · WD4); the legs are left out under it, as under a robe
+    hem = AN[1] + 0.032
+    mk.long_skirt([(TW * 1.42 + 0.03, hem), (TW * 1.24 + 0.024, lerp(hem, HIP, 0.55)), (TW * 1.02 + 0.012, HIP + 0.004), (TW * 0.95 + 0.006, HIP + 0.034), (TW * 0.88, HIP + 0.085)], 0.84, HIP + 0.02)
+    piece("bottoms.LongSkirt", "bottom", "legs")
+if want("bottoms.UnderLongSkirt"):
+    # What shows of a long skirt under a coat of either length: within the short one's hem, and within the long one's to over the knee
+    hem = AN[1] + 0.032
+    mk.long_skirt([(TW * 1.36 + 0.03, hem), (TW * 1.16 + OFF + 0.014, KN[1] + 0.03), (TW * 1.1 + OFF + 0.004, lerp(LT, KN, 0.36)[1] + 0.02)], 0.8, HIP + 0.02, over=lambda z: 0 * z)
+    piece("bottoms.UnderLongSkirt", "bottom", "legs")
 if want("bottoms.Swim"):
     seat(1.0)
     pp.add("leg", T([LT, lerp(LT, KN, 0.3)], [LR * 1.03, LR * 1.03]), P, "thigh.{s}", mirror=True)
@@ -508,6 +518,21 @@ if want("shoes"):
 if want("bag"):
     mk.backpack()
     piece("bag.Bag", "bag")
+    # The bags on a strap, a belt and two handles (plan 47 · WD4), laid round the thickest things they are worn over: a coat
+    # and a vest, and at the hips a coat's skirts and a pleated skirt
+    def worn():
+        torso_shell(HIP, flare=0.012, name="under")
+        g = OFF + 0.009
+        pp.add("underchest", E(CH_C + (0, -0.006, 0), CH_R * np.array([1, 0.97, 1]) + g), P, "spine")
+        pp.add("underwaist", E((0, WAIST - 0.01, 0.004), (TW * 0.9 + g, (WAIST - HIP) * 0.9, TD * 0.95 + g)), P, "spine")
+        pp.add("undercoat", lathe((0, 0, 0), [(TW * 1.24 + OFF + 0.018, lerp(LT, KN, 0.36)[1]), (TW * 0.98 + OFF + 0.012, HIP + 0.04)], sz=(TD + OFF + 0.012) / (TW + OFF), seg=36), P, "skirt")
+    mk.under(worn)
+    mk.shoulder_bag((0.078, NECK), (TW * 0.95, HIP + 0.05), HIP + 0.022, 1.0)
+    piece("bag.Shoulder", "bag")
+    mk.waist_bag(WAIST - 0.004, 1.0)            # over a skirt's waistband, which swings wider than it in a run
+    piece("bag.Waist", "bag")
+    mk.tote((0.078, NECK), (TW * 0.98, HIP + 0.07), HIP + 0.03, 1.0)
+    piece("bag.Tote", "bag")
 if want("extra"):
     # A scarf wound round the neck with an end hanging in front
     pp.add("wrap", torus((0, NECK + 0.012, 0.004), 0.07, 0.036, sx=1.1, sz=1.0, seg=20), P, "spine", fuse=False)

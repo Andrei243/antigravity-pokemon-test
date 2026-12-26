@@ -1,0 +1,69 @@
+{
+  "displayName": {
+    "en": [
+      "Ocna Adâncă Pokémon Center"
+    ],
+    "text": [
+      "Centrul Pokémon din Ocna Adâncă"
+    ]
+  },
+  "people": {
+    "nurse": {
+      "name": {
+        "en": [
+          "Nurse Joy"
+        ],
+        "text": [
+          "Asistenta Joy"
+        ]
+      }
+    },
+    "12,3": {
+      "name": {
+        "en": [
+          "PC Terminal"
+        ],
+        "text": [
+          "Terminal PC"
+        ]
+      }
+    },
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Clerk: Welcome! Salt's cheap in Ocna Adâncă. Everything else comes over the rim on Route 6, so the shop counter's in here."
+        ],
+        "text": [
+          "Vânzător: Bun venit! La Ocna Adâncă sarea e ieftină. Restul vine peste margine, pe Drumul 6, așa că tejgheaua e aici."
+        ]
+      }
+    },
+    "miner_center": {
+      "name": {
+        "en": [
+          "Miner"
+        ],
+        "text": [
+          "Miner"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The mine's been shut a month. The men in grey say it's for repairs. Repairs don't need a forge's fire at night."
+        ],
+        "text": [
+          "Mina e închisă de o lună. Oamenii în gri zic că sunt reparații. Reparațiile n-au nevoie noaptea de focul unei forje."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}
