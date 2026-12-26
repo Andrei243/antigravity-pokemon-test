@@ -3618,5 +3618,63 @@
         "Profesorul mi-a zis să sun să întreb dacă mănânci cum trebuie. O să nege. Mănânci?"
       ]
     }
+  ],
+  "CarpathiaHunches": [
+    {
+      "en": [
+        "Professor Lupescu"
+      ],
+      "text": [
+        "Profesoara Lupescu"
+      ]
+    },
+    {
+      "en": [
+        "{player}, it's Doina. I won't keep you. I've been reading the old notebooks all night, and I have a feeling about these Stillers."
+      ],
+      "text": [
+        "{player}, sunt Doina. Nu te țin mult. Am citit toată noaptea caietele vechi și am o presimțire despre Stillerii ăștia."
+      ]
+    },
+    {
+      "en": [
+        "They aren't stealing pictures off a wall for the paint. Someone wants the tales gone, so that nobody can tell them back. Be careful."
+      ],
+      "text": [
+        "Nu fură pictură de pe un zid pentru vopsea. Cineva vrea ca basmele să dispară, să nu mai aibă cine să le spună. Ai grijă."
+      ]
+    },
+    {
+      "en": [
+        "The phone rings again."
+      ],
+      "text": [
+        "Telefonul sună din nou."
+      ]
+    },
+    {
+      "en": [
+        "Professor Sorescu"
+      ],
+      "text": [
+        "Profesorul Sorescu"
+      ]
+    },
+    {
+      "en": [
+        "Sorescu. Listen. Every clock the Stillers buy, they take the hands off. Every one. I've been counting."
+      ],
+      "text": [
+        "Sorescu. Ascultă. La fiecare ceas pe care-l cumpără, Stillerii scot acele. La fiecare. Am numărat."
+      ]
+    },
+    {
+      "en": [
+        "A clock without hands can't say it's evening. I don't like where that leads. That's all. Goodbye."
+      ],
+      "text": [
+        "Un ceas fără ace nu poate spune că e seară. Nu-mi place unde duce asta. Atât. La revedere."
+      ]
+    }
   ]
 }

@@ -1,0 +1,65 @@
+{
+  "displayName": {
+    "en": [
+      "The Raven's Keep"
+    ],
+    "text": [
+      "Donjonul Corbului"
+    ]
+  },
+  "people": {
+    "stiller_keep_3": {
+      "name": {
+        "en": [
+          "Stiller"
+        ],
+        "text": [
+          "Stiller"
+        ]
+      },
+      "before": {
+        "en": [
+          "Stiller: The executive is up on the roof with the machine. Nobody goes up. Especially not you."
+        ],
+        "text": [
+          "Stiller: Executivul e sus, pe acoperiș, cu mașinăria. Nimeni nu urcă. Mai ales tu."
+        ]
+      },
+      "after": {
+        "en": [
+          "Stiller: Fine. Go up. Tell him I said nobody goes up."
+        ],
+        "text": [
+          "Stiller: Bine. Urcă. Spune-i că eu am zis că nu urcă nimeni."
+        ]
+      }
+    },
+    "stiller_keep_4": {
+      "name": {
+        "en": [
+          "Stiller"
+        ],
+        "text": [
+          "Stiller"
+        ]
+      },
+      "before": {
+        "en": [
+          "Stiller: Noon for ever, and warm winters. What's so wrong with that?"
+        ],
+        "text": [
+          "Stiller: Amiază pe veci și ierni calde. Ce-i rău în asta?"
+        ]
+      },
+      "after": {
+        "en": [
+          "Stiller: Maybe the winters were the point. I'll think about it."
+        ],
+        "text": [
+          "Stiller: Poate iernile erau tot rostul. O să mă gândesc."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

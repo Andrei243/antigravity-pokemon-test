@@ -1,0 +1,85 @@
+{
+  "displayName": {
+    "en": [
+      "Cetatea Corbului Gym"
+    ],
+    "text": [
+      "Arena din Cetatea Corbului"
+    ]
+  },
+  "people": {
+    "carpathia_gym_trainer_veta": {
+      "name": {
+        "en": [
+          "Veta"
+        ],
+        "text": [
+          "Veta"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Veta: Mind the candles. They go out when someone new walks in, and they don't like to."
+        ],
+        "text": [
+          "Antrenor de Sală Veta: Ai grijă la lumânări. Se sting când intră cineva nou, și nu le place."
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Veta: There, they're lit again. They've decided you can stay."
+        ],
+        "text": [
+          "Antrenor de Sală Veta: Gata, s-au aprins iar. Au hotărât că poți rămâne."
+        ]
+      }
+    },
+    "carpathia_gym_trainer_iacob": {
+      "name": {
+        "en": [
+          "Iacob"
+        ],
+        "text": [
+          "Iacob"
+        ]
+      },
+      "before": {
+        "en": [
+          "Gym Trainer Iacob: I keep the chapel's keys. All of them, except the one to the keep. Nobody gives me that one."
+        ],
+        "text": [
+          "Antrenor de Sală Iacob: Țin cheile paraclisului. Pe toate, în afară de cea de la donjon. Pe aia nu mi-o dă nimeni."
+        ]
+      },
+      "after": {
+        "en": [
+          "Gym Trainer Iacob: Go on, then. She's by the altar, with her back to you. She always knows anyway."
+        ],
+        "text": [
+          "Antrenor de Sală Iacob: Hai, du-te. E lângă altar, cu spatele la tine. Oricum știe mereu."
+        ]
+      }
+    },
+    "gym_guide": {
+      "name": {
+        "en": [
+          "Gym Guide"
+        ],
+        "text": [
+          "Ghidul Arenei"
+        ]
+      }
+    },
+    "umbrescu": {
+      "name": {
+        "en": [
+          "Ecaterina"
+        ],
+        "text": [
+          "Ecaterina"
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

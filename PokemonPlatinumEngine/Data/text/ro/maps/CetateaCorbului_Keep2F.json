@@ -1,0 +1,65 @@
+{
+  "displayName": {
+    "en": [
+      "The Raven's Keep"
+    ],
+    "text": [
+      "Donjonul Corbului"
+    ]
+  },
+  "people": {
+    "stiller_keep_1": {
+      "name": {
+        "en": [
+          "Stiller"
+        ],
+        "text": [
+          "Stiller"
+        ]
+      },
+      "before": {
+        "en": [
+          "Stiller: Every clock in the keep has had its hands taken off. Yours next."
+        ],
+        "text": [
+          "Stiller: Toate ceasurile din donjon au rămas fără ace. Urmează al tău."
+        ]
+      },
+      "after": {
+        "en": [
+          "Stiller: My watch says it's still the moment before I lost."
+        ],
+        "text": [
+          "Stiller: Ceasul meu zice că e încă clipa dinainte să pierd."
+        ]
+      }
+    },
+    "stiller_keep_2": {
+      "name": {
+        "en": [
+          "Stiller"
+        ],
+        "text": [
+          "Stiller"
+        ]
+      },
+      "before": {
+        "en": [
+          "Stiller: The second floor is the quiet floor. Battle quietly."
+        ],
+        "text": [
+          "Stiller: Etajul al doilea e etajul liniștit. Luptă încet."
+        ]
+      },
+      "after": {
+        "en": [
+          "Stiller: That was not quiet."
+        ],
+        "text": [
+          "Stiller: N-a fost deloc încet."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}

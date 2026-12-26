@@ -1,0 +1,69 @@
+{
+  "displayName": {
+    "en": [
+      "Cetatea Corbului Pokémon Center"
+    ],
+    "text": [
+      "Centrul Pokémon din Cetatea Corbului"
+    ]
+  },
+  "people": {
+    "nurse": {
+      "name": {
+        "en": [
+          "Nurse Joy"
+        ],
+        "text": [
+          "Asistenta Joy"
+        ]
+      }
+    },
+    "12,3": {
+      "name": {
+        "en": [
+          "PC Terminal"
+        ],
+        "text": [
+          "Terminal PC"
+        ]
+      }
+    },
+    "clerk": {
+      "name": {
+        "en": [
+          "Clerk"
+        ],
+        "text": [
+          "Vânzător"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Clerk: Welcome to Cetatea Corbului! Candles are on the bottom shelf. The chapel goes through a box a week."
+        ],
+        "text": [
+          "Vânzător: Bun venit la Cetatea Corbului! Lumânările sunt pe raftul de jos. Paraclisul consumă o cutie pe săptămână."
+        ]
+      }
+    },
+    "hamlet_woman_center": {
+      "name": {
+        "en": [
+          "Woman"
+        ],
+        "text": [
+          "Femeia"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The ravens nest in the keep's roof every spring. This year they left in a hurry. Nobody's seen them since the men in white coats came."
+        ],
+        "text": [
+          "Corbii își fac cuib pe acoperișul donjonului în fiecare primăvară. Anul ăsta au plecat în grabă. Nu i-a mai văzut nimeni de când au venit oamenii în halate albe."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}
