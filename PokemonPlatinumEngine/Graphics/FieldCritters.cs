@@ -25,12 +25,15 @@ internal sealed class FieldCritters
     /// <summary>How near someone comes before they are off, how long a bird is in sight after that and a runner, and when a group may be back.</summary>
     public const float StartleTiles = 3.1f, FlightSeconds = 1.7f, RunSeconds = 0.75f, BackAfter = 25f, BackBeyond = 15f;
 
-    private enum Home { None, Green, City, Beach, Snow, Marsh }
+    /// <summary>How low a swimmer lies in the water, in tiles of its height.</summary>
+    public const float SwimSunk = 0.55f;
+
+    private enum Home { None, Green, City, Beach, Snow, Marsh, Cave }
 
     /// <summary>A species that stands about somewhere, whether it flies off, and its colour on the wing.</summary>
     internal readonly record struct Kin(string Species, bool Flies = false, uint Wing = 0xB09C8C);
 
-    private sealed record Folk(Kin[] Day, Kin[] Night, Kin[] City, Kin[] Beach, Kin[] Snow, Kin[] Marsh, string[] Fish);
+    private sealed record Folk(Kin[] Day, Kin[] Night, Kin[] City, Kin[] Beach, Kin[] Snow, Kin[] Marsh, string[] Fish, string[] Swim);
 
     private static readonly Kin Starly = new("Starly", true, 0xB4A8A2), Wingull = new("Wingull", true, 0xF2F6FC), Pidgey = new("Pidgey", true, 0xDCB284),
         Hoothoot = new("Hoothoot", true, 0xC09468), Taillow = new("Taillow", true, 0x7488D0), Pidove = new("Pidove", true, 0xB0B4BE);
@@ -39,16 +42,34 @@ internal sealed class FieldCritters
     private static readonly Dictionary<string, Folk> Regions = new(StringComparer.OrdinalIgnoreCase)
     {
         ["Sinnoh"] = new(new[] { Starly, new("Bidoof"), Starly, new("Buneary") }, new Kin[] { Hoothoot, new("Kricketot") }, new[] { Starly }, new[] { Wingull, new("Shellos") },
-            new Kin[] { new("Swinub"), new("Snover") }, new Kin[] { new("Wooper") }, new[] { "Magikarp", "Finneon" }),
+            new Kin[] { new("Swinub"), new("Snover") }, new Kin[] { new("Wooper") }, new[] { "Magikarp", "Finneon" }, new[] { "Tentacool", "Buizel", "Mantyke", "Remoraid" }),
         ["Kanto"] = new(new[] { Pidgey, new("Rattata"), Pidgey, new("Jigglypuff") }, new Kin[] { new("Oddish"), new("Rattata") }, new[] { Pidgey }, new Kin[] { new("Krabby") },
-            Array.Empty<Kin>(), new Kin[] { new("Psyduck") }, new[] { "Magikarp", "Goldeen" }),
+            Array.Empty<Kin>(), new Kin[] { new("Psyduck") }, new[] { "Magikarp", "Goldeen" }, new[] { "Tentacool", "Horsea", "Seel", "Staryu" }),
         ["Johto"] = new(new[] { Pidgey, new("Sentret"), Pidgey, new("Hoppip") }, new Kin[] { Hoothoot }, new[] { Pidgey }, new Kin[] { new("Krabby"), Wingull },
-            new Kin[] { new("Swinub") }, new Kin[] { new("Wooper") }, new[] { "Magikarp", "Goldeen" }),
+            new Kin[] { new("Swinub") }, new Kin[] { new("Wooper") }, new[] { "Magikarp", "Goldeen" }, new[] { "Tentacool", "Chinchou", "Mantyke", "Horsea" }),
         ["Hoenn"] = new(new[] { Taillow, new("Zigzagoon") }, new Kin[] { new("Poochyena"), new("Oddish") }, new[] { Taillow }, new[] { Wingull },
-            Array.Empty<Kin>(), new Kin[] { new("Lotad") }, new[] { "Magikarp", "Goldeen" }),
+            Array.Empty<Kin>(), new Kin[] { new("Lotad") }, new[] { "Magikarp", "Goldeen" }, new[] { "Wailmer", "Tentacool", "Spheal", "Luvdisc" }),
         ["Unova"] = new(new[] { Pidove, new("Patrat"), Pidove, new("Minccino") }, new Kin[] { new("Purrloin"), new("Patrat") }, new[] { Pidove }, new[] { Wingull },
-            new Kin[] { new("Cubchoo") }, new Kin[] { new("Tympole") }, new[] { "Magikarp", "Basculin" })
+            new Kin[] { new("Cubchoo") }, new Kin[] { new("Tympole") }, new[] { "Magikarp", "Basculin" }, new[] { "Ducklett", "Frillish", "Alomomola" })
     };
+
+    // Who stands about in a region's caves, by what the cave is cut into; a kind not named has the plain stone's
+    private static readonly Dictionary<string, Dictionary<CaveKind, Kin[]>> Caves = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Sinnoh"] = Dwell((CaveKind.Stone, "Geodude Bronzor"), (CaveKind.Earth, "Geodude Machop"), (CaveKind.Crystal, "Cleffa Chingling Geodude"), (CaveKind.Ice, "Swinub Snorunt"),
+            (CaveKind.Sea, "Wooper Shellos"), (CaveKind.Fire, "Magby Geodude"), (CaveKind.Hall, "Machop Gible"), (CaveKind.Ruin, "Unown Bronzor")),
+        ["Kanto"] = Dwell((CaveKind.Stone, "Geodude Cubone"), (CaveKind.Earth, "Diglett Sandshrew"), (CaveKind.Crystal, "Clefairy Paras"), (CaveKind.Ice, "Seel Swinub"),
+            (CaveKind.Sea, "Psyduck Krabby"), (CaveKind.Fire, "Slugma Geodude"), (CaveKind.Hall, "Machop Cubone"), (CaveKind.Moss, "Paras"), (CaveKind.Ruin, "Unown")),
+        ["Johto"] = Dwell((CaveKind.Stone, "Geodude Dunsparce Teddiursa"), (CaveKind.Earth, "Geodude Diglett"), (CaveKind.Crystal, "Clefairy Teddiursa"), (CaveKind.Ice, "Swinub"),
+            (CaveKind.Sea, "Krabby Slowpoke Wooper"), (CaveKind.Fire, "Slugma"), (CaveKind.Hall, "Geodude Sandshrew"), (CaveKind.Moss, "Sandshrew Paras"), (CaveKind.Ruin, "Unown"), (CaveKind.Timber, "Gastly Rattata")),
+        ["Hoenn"] = Dwell((CaveKind.Stone, "Makuhita Aron Sableye"), (CaveKind.Earth, "Whismur"), (CaveKind.Crystal, "Solrock Lunatone"), (CaveKind.Ice, "Spheal Snorunt"),
+            (CaveKind.Sea, "Corphish Spheal"), (CaveKind.Fire, "Slugma Numel"), (CaveKind.Hall, "Aron Whismur Makuhita"), (CaveKind.Ruin, "Baltoy Sandshrew")),
+        ["Unova"] = Dwell((CaveKind.Stone, "Roggenrola Timburr"), (CaveKind.Earth, "Drilbur Roggenrola"), (CaveKind.Crystal, "Joltik Ferroseed"), (CaveKind.Ice, "Cubchoo Vanillite"),
+            (CaveKind.Sea, "Tympole Dwebble"), (CaveKind.Fire, "Roggenrola Dwebble"), (CaveKind.Moss, "Axew Roggenrola"), (CaveKind.Ruin, "Yamask Sandile"))
+    };
+
+    private static Dictionary<CaveKind, Kin[]> Dwell(params (CaveKind Kind, string Species)[] who) =>
+        who.ToDictionary(w => w.Kind, w => w.Species.Split(' ').Select(name => new Kin(name)).ToArray());
 
     /// <summary>Every species that may stand about or leap in a region, for a test to hold against the data.</summary>
     internal static IEnumerable<(string Region, string Species)> Everyone()
@@ -56,7 +77,8 @@ internal sealed class FieldCritters
         foreach (var (region, folk) in Regions)
         {
             foreach (var kin in new[] { folk.Day, folk.Night, folk.City, folk.Beach, folk.Snow, folk.Marsh }.SelectMany(k => k)) yield return (region, kin.Species);
-            foreach (var fish in folk.Fish) yield return (region, fish);
+            foreach (var fish in folk.Fish.Concat(folk.Swim)) yield return (region, fish);
+            foreach (var kin in Caves[region].Values.SelectMany(k => k)) yield return (region, kin.Species);
         }
     }
 
@@ -72,6 +94,7 @@ internal sealed class FieldCritters
         TileType.Sand => Home.Beach,
         TileType.Snow => Home.Snow,
         TileType.Marsh => Home.Marsh,
+        TileType.CaveFloor => Home.Cave,
         _ => Home.None
     };
 
@@ -86,7 +109,7 @@ internal sealed class FieldCritters
         _ => Array.Empty<Kin>()
     };
 
-    private sealed record Group(Kin Kin, float X, float Z, (int X, int Z)[] Members);
+    private sealed record Group(Kin Kin, float X, float Z, (int X, int Z)[] Members, bool Swims = false);
 
     private readonly Dictionary<(int X, int Z), Group?> groups = new();
     private readonly Dictionary<(int X, int Z), (double At, float Way)> startled = new();
@@ -102,15 +125,26 @@ internal sealed class FieldCritters
     }
 
     // The group of a stretch of land: its species by the ground it falls on, and a tile to each of them
-    private static Group? Settle(Map map, Folk folk, int gx, int gz, bool night)
+    private static Group? Settle(Map map, Folk folk, Kin[] dwellers, int gx, int gz, bool night)
     {
         if (Rand(gx, gz, 601) > Share) return null;
         for (int attempt = 0; attempt < 4; attempt++)
         {
             int x = gx * Wide + (int)(Rand(gx, gz, 602 + attempt) * Wide), z = gz * Deep + (int)(Rand(gx, gz, 607 + attempt) * Deep);
+            if (AllWater(map, x, z))
+            {
+                // Swimmers, a few tiles apart, where the water is wide
+                var school = new List<(int X, int Z)> { (x, z) };
+                for (int i = 0; i < 12 && school.Count < 3; i++)
+                {
+                    int mx = x + (int)(Rand(gx * 7 + i, gz, 613) * 7) - 3, mz = z + (int)(Rand(gx, gz * 7 + i, 614) * 5) - 2;
+                    if (school.All(m => Math.Abs(m.X - mx) + Math.Abs(m.Z - mz) >= 2) && AllWater(map, mx, mz)) school.Add((mx, mz));
+                }
+                return new Group(new Kin(folk.Swim[(int)(Rand(gx, gz, 615) * folk.Swim.Length)]), x + 0.5f, z + 0.5f, school.ToArray(), Swims: true);
+            }
             if (!Free(map, x, z)) continue;
             var home = HomeOf(map.GetGroundTile(x, z));
-            var kin = Of(folk, home, night);
+            var kin = home == Home.Cave ? dwellers : map.IsCave ? Array.Empty<Kin>() : Of(folk, home, night);
             if (kin.Length == 0) continue;
             var members = new List<(int X, int Z)> { (x, z) };
             int wanted = 2 + (int)(Rand(gx, gz, 612) * 3);
@@ -124,6 +158,16 @@ internal sealed class FieldCritters
             return new Group(kin[(int)(Rand(gx, gz, 615) * kin.Length)], x + 0.5f, z + 0.5f, members.ToArray());
         }
         return null;
+    }
+
+    // Open water with water all round it, nobody near and no deck over it
+    private static bool AllWater(Map map, int x, int z)
+    {
+        if (map.IsCave) return false;
+        for (int dz = -1; dz <= 1; dz++)
+            for (int dx = -1; dx <= 1; dx++)
+                if (!map.InBounds(x + dx, z + dz) || map.GetGroundTile(x + dx, z + dz) != TileType.Water || map.IsSolid(x + dx, z + dz) || map.DeckAt(x + dx, z + dz) != null) return false;
+        return map.NPCs.Near(x, z, 2).Count == 0;
     }
 
     // Open ground clear of people, signs, doors and whatever stands there
@@ -140,13 +184,20 @@ internal sealed class FieldCritters
 
     /// <summary>
     /// Everyone about round the player at a moment, and the birds on the wing and the dust of whoever has just run
-    /// (<paramref name="quads"/>). Nothing in a region with nobody named, indoors, in a cave, or in weather that isn't fair.
+    /// (<paramref name="quads"/>). Nothing in a region with nobody named, indoors, in a cave that is built, or in weather that isn't fair.
     /// </summary>
     public void Gather(in WildMoment at, string region, List<Critter> into, List<WildQuad> quads)
     {
         var map = at.Map;
-        if (!Regions.TryGetValue(region, out var folk) || map.IsIndoors || map.IsCave || map.IsVoid || map.IsUnderwater) return;
-        if (at.Weather is not (FieldWeather.Clear or FieldWeather.Cloudy or FieldWeather.Snow)) return;
+        if (!Regions.TryGetValue(region, out var folk) || map.IsIndoors || map.IsVoid || map.IsUnderwater) return;
+        var dwellers = Array.Empty<Kin>();
+        if (map.IsCave)
+        {
+            if (map.CaveLook != CaveLook.Rock) return;
+            var living = Caves[region];
+            dwellers = living.TryGetValue(CaveKinds.Of(map), out var own) ? own : living[CaveKind.Stone];
+        }
+        else if (at.Weather is not (FieldWeather.Clear or FieldWeather.Cloudy or FieldWeather.Snow)) return;
         bool night = FieldWildlife.IsNight(at.Hour), arrived = of != map || atNight != night;
         if (arrived) { Clear(); of = map; atNight = night; }
 
@@ -158,7 +209,7 @@ internal sealed class FieldCritters
                 var key = (gx, gz);
                 if (!groups.TryGetValue(key, out var group))
                 {
-                    groups[key] = group = Settle(map, folk, gx, gz, night);
+                    groups[key] = group = Settle(map, folk, dwellers, gx, gz, night);
                     // Whoever would stand where the player arrives has gone before they come
                     if (group != null && Distance(group, at) < StartleTiles + 1.5f) startled[key] = (at.Now - 100.0, 1f);
                 }
@@ -173,6 +224,22 @@ internal sealed class FieldCritters
                 {
                     startled[key] = (at.Now, group.X >= at.X ? 1f : -1f);
                     Leaving(at, group, gx, gz, 0f, group.X >= at.X ? 1f : -1f, into, quads);
+                    continue;
+                }
+                if (group.Swims)
+                {
+                    for (int i = 0; i < group.Members.Length; i++)
+                    {
+                        // Round and about its own spot on a slow loop, low in the water, a ring behind it now and then
+                        double turn = at.Now * (0.22 + 0.1 * Rand(gx * 31 + i, gz, 631)) + Rand(gx, gz * 31 + i, 632) * Math.Tau;
+                        float x = group.Members[i].X + 0.5f + 0.75f * (float)Math.Cos(turn), z = group.Members[i].Z + 0.5f + 0.45f * (float)Math.Sin(turn), water = at.Ground(x, z);
+                        float going = (float)-Math.Sin(turn), down = (float)Math.Cos(turn);
+                        var way = MathF.Abs(going) > MathF.Abs(down) * 0.7f ? going > 0f ? Direction.Right : Direction.Left : down > 0f ? Direction.Down : Direction.Up;
+                        into.Add(new Critter(new Vector3(x, water - SwimSunk + 0.04f * MathF.Sin((float)(at.Now % 3600.0) * 2.1f + i), z), group.Kin.Species, CharacterSprites.FacingIndex(Player.YawOf(way)),
+                            FieldSprites.FrameAt((float)(at.Now % 3600.0) + i * 0.7f), false, float.NaN));
+                        float ring = (float)((at.Now * 0.45 + Rand(gx, gz + i, 633)) % 1.0);
+                        if (ring < 0.75f) quads.Add(new WildQuad(new Vector3(x, water + 0.03f, z + 0.06f), WildlifeArt.Ring + (int)(ring * 4f), new Color(218, 240, 255, (int)(170f * (1f - ring))), Flat: true));
+                    }
                     continue;
                 }
                 for (int i = 0; i < group.Members.Length; i++)
@@ -234,6 +301,18 @@ internal sealed class FieldCritters
     private static void Leaving(in WildMoment at, Group group, int gx, int gz, float age, float way, List<Critter> into, List<WildQuad> quads)
     {
         if (age > FlightSeconds + 0.6f) return;
+        if (group.Swims)
+        {
+            // Under with a splash, and rings where it was
+            for (int i = 0; i < group.Members.Length; i++)
+            {
+                float t = age - 0.09f * i, x = group.Members[i].X + 0.5f, z = group.Members[i].Z + 0.5f, water = at.Ground(x, z);
+                if (t < 0.3f) into.Add(new Critter(new Vector3(x, water - SwimSunk - MathF.Max(0f, t) * 3.2f, z), group.Kin.Species, CharacterSprites.FacingIndex(Player.YawOf(way > 0f ? Direction.Right : Direction.Left)), 1, false, float.NaN));
+                if (t is >= 0.05f and < 0.4f) quads.Add(new WildQuad(new Vector3(x, water, z + 0.05f), WildlifeArt.Splash + (t < 0.2f ? 0 : 1), new Color(236, 246, 255, 255)));
+                if (t is >= 0.15f and < 1.4f) quads.Add(new WildQuad(new Vector3(x, water + 0.03f, z), WildlifeArt.Ring + Math.Min(2, (int)((t - 0.15f) / 0.42f)), new Color(214, 238, 255, (int)(210f * (1f - t / 1.4f))), Flat: true));
+            }
+            return;
+        }
         for (int i = 0; i < group.Members.Length; i++)
         {
             float t = age - 0.03f - 0.07f * i;

@@ -47,7 +47,7 @@ public class LivelierLandTests
     }
 
     [Fact]
-    public void AMomentIsTheSameHoweverOftenItIsAskedAndNothingLivesInARoomOrACavesAir()
+    public void AMomentIsTheSameHoweverOftenItIsAskedAndNothingOfTheOpenLivesInARoomOrACavesAir()
     {
         var (map, x, z) = Middle("Sinnoh", "route_201");
         List<WildQuad> first = new(), again = new();
@@ -58,7 +58,9 @@ public class LivelierLandTests
 
         var cave = new List<WildQuad>();
         FieldWildlife.Quads(At(MapDatabase.Get("OreburghGate1F"), 16, 22, 50), cave);
-        Assert.All(cave, q => Assert.Equal(WildlifeArt.Mote, q.Cell));   // dust, and nothing else
+        // A cave's own life (CaveLife) and nothing of the open's: no butterfly, bird, petal or fish
+        Assert.NotEmpty(cave);
+        Assert.All(cave, q => Assert.DoesNotContain(q.Cell, new[] { WildlifeArt.Butterfly, WildlifeArt.Dragonfly, WildlifeArt.Petal, WildlifeArt.Bird, WildlifeArt.Leaf, WildlifeArt.Deep }));
 
         var room = new List<WildQuad>();
         FieldWildlife.Quads(At(MapDatabase.Get("PlayerHouse"), 5, 5, 50), room);
@@ -197,7 +199,7 @@ public class LivelierLandTests
     public void TheAtlasDrawsEveryCellInsideItsSquare()
     {
         var atlas = WildlifeArt.Atlas();
-        for (int cell = 0; cell <= WildlifeArt.Puff + 1; cell++)
+        for (int cell = 0; cell < WildlifeArt.Cells; cell++)
         {
             int ox = cell % WildlifeArt.Columns * WildlifeArt.Cell, oy = cell / WildlifeArt.Columns * WildlifeArt.Cell, painted = 0;
             for (int y = 0; y < WildlifeArt.Cell; y++)

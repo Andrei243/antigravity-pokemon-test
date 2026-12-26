@@ -113,7 +113,7 @@ internal static class PropModels
             case PropType.Computer: BuildPc(kit, p.X, p.Y, IsTerminal(map, p.X, p.Y)); break;
             case PropType.LabMachine: LabMachine(kit, d, facesEast: p.X <= map.RoomCorner().Left, facesWest: p.X + p.Width >= map.Width - 1); break;
             case PropType.Rug: Rug(kit, w, d, map.Interior == InteriorStyle.PokemonCenter); break;
-            case PropType.Window: Window(kit, w); break;
+            case PropType.Window: Window(kit, w, HouseLooks.Of(map)); break;
             // A winner's painting hung in the Lilycove Museum's gallery (plan 21 · H11, part f) is the contest's own
             case PropType.Painting when p.Model.StartsWith("contest:", StringComparison.Ordinal): HoennArt.ContestPainting(kit, p.Model); break;
             case PropType.Painting: kit.Card(3, 29, 32.5f, 40, 60, kit.Face("painting", 26, 20, PaintPainting)); break;
@@ -938,6 +938,55 @@ internal static class PropModels
 
     // ------------------------------------------------------------------ living room
 
+    /// <summary>Frames of a television's programmes, two a second: the hillside, the sea, the weather.</summary>
+    public const int TelevisionFrames = 12;
+
+    /// <summary>
+    /// A television's front, 22 by 20, playing (style guide, "Rooms", "Houses of their own"): something yellow hopping over a
+    /// sunny hillside, a sail crossing the sea at dusk, and a map with the weather going over it, two seconds of each.
+    /// </summary>
+    public static void PaintTelevision(PixelCanvas c, int frame)
+    {
+        Pix.Raised(c, 0, 0, 22, 20, Dark);
+        int at = frame % 4;
+        switch (frame / 4)
+        {
+            case 0:
+            {
+                int x = 4 + at * 3, up = at % 2 * 2;
+                c.Rect(2, 2, 18, 8, Rgb(128, 196, 250));
+                c.Rect(2, 10, 18, 5, Rgb(98, 184, 110));
+                Pix.Disc(c, x, 7 - up, 6, Rgb(250, 214, 76));
+                c.Rect(x, 5 - up, 2, 3, Rgb(250, 214, 76));
+                c.Rect(x + 4, 5 - up, 2, 3, Rgb(250, 214, 76));
+                break;
+            }
+            case 1:
+            {
+                int x = 13 - at * 3;
+                c.Rect(2, 2, 18, 7, Rgb(250, 190, 140));
+                c.Rect(2, 9, 18, 6, Rgb(66, 116, 176));
+                c.Rect(2, 9, 18, 1, Rgb(250, 224, 176));
+                for (int i = 0; i < 4; i++) c.Rect(x + 2, 4 + i, 1 + i, 1, Rgb(250, 248, 240));
+                c.Rect(x, 8, 6, 2, Rgb(130, 66, 56));
+                break;
+            }
+            default:
+            {
+                int x = 3 + at * 2;
+                c.Rect(2, 2, 18, 13, Rgb(120, 176, 206));
+                c.Rect(6, 5, 10, 8, Rgb(126, 190, 116));
+                c.Rect(4, 8, 6, 5, Rgb(126, 190, 116));
+                c.Rect(x, 4, 8, 3, Rgb(250, 250, 252));
+                c.Rect(x + 2, 3, 4, 1, Rgb(250, 250, 252));
+                for (int i = 0; i < 3; i++) c.Rect(x + 1 + i * 3, 8 + at % 2, 1, 2, Rgb(66, 100, 196));
+                break;
+            }
+        }
+        c.Rect(16, 17, 2, 1, Rgb(98, 220, 120));
+        c.Rect(12, 17, 2, 1, Dark.Light);
+    }
+
     private static void Television(KitBuilder kit)
     {
         var stand = kit.Face("tv.stand", 26, 14, c =>
@@ -950,18 +999,7 @@ internal static class PropModels
         var standSide = kit.Face("tv.stand.side", 16, 14, c => Pix.Raised(c, 0, 0, 16, 14, WoodDark));
         kit.Box(3, 29, 2, 18, 0, 14, standTop, stand, standSide, standSide);
 
-        var screen = kit.Face("tv.front", 22, 20, c =>
-        {
-            Pix.Raised(c, 0, 0, 22, 20, Dark);
-            // A sunny hillside with something yellow sitting on it
-            c.Rect(2, 2, 18, 8, Rgb(128, 196, 250));
-            c.Rect(2, 10, 18, 5, Rgb(98, 184, 110));
-            Pix.Disc(c, 8, 6, 6, Rgb(250, 214, 76));
-            c.Rect(8, 4, 2, 3, Rgb(250, 214, 76));
-            c.Rect(12, 4, 2, 3, Rgb(250, 214, 76));
-            c.Rect(16, 17, 2, 1, Rgb(98, 220, 120));
-            c.Rect(12, 17, 2, 1, Dark.Light);
-        });
+        var screen = kit.Frames("tv.front", 22, 20, TelevisionFrames, 2f, PaintTelevision);
         var setTop = kit.Face("tv.top", 22, 10, c => TopFace(c, Dark));
         var setSide = kit.Face("tv.side", 10, 20, c => Pix.Raised(c, 0, 0, 10, 20, Dark));
         kit.Box(5, 27, 4, 14, 14, 34, setTop, screen, setSide, setSide);
@@ -1548,10 +1586,10 @@ internal static class PropModels
     /// A window in the back wall: two panes that show the sky (and turn to its colour as the day goes), curtains
     /// tied back at the sides, a rod above and a sill below.
     /// </summary>
-    private static void Window(KitBuilder kit, int w)
+    private static void Window(KitBuilder kit, int w, HouseLook? house)
     {
         int fw = w - 12;
-        var art = kit.Face($"window.{fw}", fw, 38, c =>
+        var art = kit.Face(house == null ? $"window.{fw}" : $"window.{fw}.{house.Name}", fw, 38, c =>
         {
             var frame = Rgb(250, 248, 240);
             var shade = Rgb(206, 206, 216);
@@ -1572,7 +1610,7 @@ internal static class PropModels
             }
 
             // Curtains gathered to each side, and the rod they hang from
-            var cloth = Tone.Of(236, 208, 168);
+            var cloth = house != null ? Tone.Of(house.Curtain) : Tone.Of(236, 208, 168);
             for (int py = 0; py < 31; py++)
             {
                 int span = py < 20 ? 9 - py / 4 : 4 + (py - 20) / 3;

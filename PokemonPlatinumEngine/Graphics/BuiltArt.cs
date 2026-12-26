@@ -122,6 +122,37 @@ internal static class BuiltArt
             }
     }
 
+    /// <summary>
+    /// One tile of a timber tower's floor (style guide, "Caves", "Kinds of cave": the Bell Tower): boards eight texels deep running
+    /// east and west with staggered joints, dark where the floor is plain and lacquered a warm red-gold where the original lays pale tiles.
+    /// </summary>
+    public static void PaintBoards(PixelCanvas c, int ox, int oy, int sx, int sy, bool polished)
+    {
+        for (int y = 0; y < T; y++)
+            for (int x = 0; x < T; x++)
+            {
+                int gx = sx * T + x, gy = sy * T + y, row = gy / 8, ly = gy % 8, along = gx + (row * 23 & 63), board = along / 64;
+                float pick = GroundBaker.Rand01(board, row, 657);
+                Color wood = polished ? pick < 0.33f ? Rgb(186, 104, 60) : pick < 0.66f ? Rgb(198, 114, 66) : Rgb(208, 124, 72)
+                    : pick < 0.33f ? Rgb(104, 66, 44) : pick < 0.66f ? Rgb(114, 74, 48) : Rgb(124, 82, 53);
+                c.SetRaw(ox + x, oy + y, ly == 7 || along % 64 == 63 ? (polished ? Rgb(128, 66, 42) : Rgb(70, 43, 31)) : ly == 0 && polished ? PixelCanvas.Light1(wood, 0.16f) : wood);
+            }
+    }
+
+    /// <summary>One tile of a natural cave's laid floor: worn flags of its own stone, a tile and a half by one, each course half a flag along from the last.</summary>
+    public static void PaintFlags(PixelCanvas c, int ox, int oy, int sx, int sy, CaveStone stone)
+    {
+        for (int y = 0; y < T; y++)
+            for (int x = 0; x < T; x++)
+            {
+                int gx = sx * T + x, gy = sy * T + y, row = Math.DivRem(gy, 24, out int ly), along = gx + (row & 1) * 24, flag = Math.DivRem(along, 48, out int lx);
+                float pick = GroundBaker.Rand01(flag, row, 659);
+                var body = PixelCanvas.Mix(stone.Patch, stone.FaceLit, pick < 0.3f ? 0.12f : pick < 0.7f ? 0.24f : 0.34f);
+                Color col = lx == 47 || ly == 23 ? stone.Rim : lx == 0 || ly == 0 ? PixelCanvas.Light1(body, 0.22f) : lx == 46 || ly == 22 ? PixelCanvas.Shadow(body, 0.14f) : body;
+                c.SetRaw(ox + x, oy + y, col);
+            }
+    }
+
     // ------------------------------------------------------------------ caves that are built
 
     /// <summary>

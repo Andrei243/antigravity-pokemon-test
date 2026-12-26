@@ -91,8 +91,21 @@ internal static class PixelGround
         (5, new(92, 84, 86, 255), new(70, 102, 62, 255)), (11, new(62, 56, 64, 255), new(52, 78, 50, 255)), (18, new(40, 35, 44, 255), new(42, 56, 38, 255))
     };
 
-    // The floor of a cave: what lies under its rock and its ways out where neither covers a texel
-    private static readonly Color CaveFloorBase = Kinds.First(k => k.Type == TileType.CaveFloor).Base;
+    // A cave's floor and the top of its rock in the shades of what it is cut into (style guide, "Caves", "Kinds of cave")
+    private static readonly Dictionary<CaveKind, Kind[]> CaveGrounds = Enum.GetValues<CaveKind>().ToDictionary(kind => kind, kind =>
+    {
+        var s = CaveKinds.StoneOf(kind);
+        return Kinds.Select(k => k.Type switch
+        {
+            TileType.CaveFloor => k with { Base = s.Floor, Patch = s.Patch, Rim = s.Rim, Mark = s.Mark },
+            TileType.CaveWall => k with { Base = s.Top, Patch = s.TopPatch, Rim = s.TopRim, Mark = s.TopMark },
+            _ => k
+        }).ToArray();
+    });
+
+    // Standing water on a cave's floor, the sky's light gone from it; and the glow in the cracks of a cave of fire
+    private static readonly Color CavePool = new(70, 92, 120, 255), CavePoolLight = new(98, 124, 152, 255), Ember = new(255, 132, 48, 204), EmberEdge = new(150, 62, 44, 255);
+    private static readonly Color RockMoss = new(52, 78, 52, 255), RockMossLight = new(70, 102, 60, 255), Rime = new(96, 124, 170, 255), RimeLight = new(132, 164, 208, 255), Ore = new(206, 152, 78, 255), GemLight = new(140, 164, 246, 255);
 
     // The ice of the Snowpoint Gym's floor, which is what lies under its snow and the hall's tiles (plan 01 · M9, part 2b)
     private static readonly Color IceBase = Kinds.First(k => k.Type == TileType.Ice).Base;
@@ -161,6 +174,11 @@ internal static class PixelGround
         // In a cave a ledge is a ridge of rock on the cave's floor, not of lawn. In the Distortion World the void is
         // never seen, so the islands' stone runs on into it, and their edges are where the undersides hang
         bool cave = map.IsCave, nothing = map.IsVoid;
+        // What a natural cave is cut into gives its floor and its rock their shades
+        CaveKind? hewn = cave && !map.IsIndoors && map.CaveLook == CaveLook.Rock ? CaveKinds.Of(map) : null;
+        var Kinds = hewn is { } hewnOf ? CaveGrounds[hewnOf] : PixelGround.Kinds;
+        var CaveFloorBase = Kinds[KindOf(TileType.CaveFloor)].Base;
+        bool damp = hewn is CaveKind.Sea or CaveKind.Moss, fiery = hewn == CaveKind.Fire;
         // A Gym floored with ice (the Snowpoint Gym's) has ice under everything, as a cave has its floor
         bool icy = map.Interior == InteriorStyle.Gym && map.ArenaType == Data.PokemonType.Ice;
         // And a hall floored with sand (Bertha's room of the League) has sand under everything: no lawn shows where the
@@ -248,6 +266,20 @@ internal static class PixelGround
             if (used) kindMasks[k] = Mask(tw, th, (x, y) => Bare(x, y) || type is TileType.Sand or TileType.Dirt or TileType.Snow or TileType.Rock && RunsUnder(x, y, Bare), blur: 5);
         }
 
+        // The edges of the open country's ground wander (style guide, "Livelier land", "Crags and the edges of woods"): a path's, a
+        // beach's, a patch of earth's or snow's, the tall grass's and a wood's, by a few texels either way
+        if (open)
+        {
+            Wander(path, w, h, seedX, seedY, 871);
+            Wander(forest, w, h, seedX, seedY, 873);
+            Wander(tall, w, h, seedX, seedY, 875);
+            for (int k = 0; k < Kinds.Length; k++)
+                if (Kinds[k].Type is TileType.Sand or TileType.Dirt or TileType.Snow or TileType.Marsh) Wander(kindMasks[k], w, h, seedX, seedY, 877);
+        }
+        // Turf on the tops of rock nobody walks on
+        var turf = open && !palette.Snow && kindMasks[KindOf(TileType.Rock)] != null
+            ? Mask(tw, th, (x, y) => Crags.IsTop(map, x + originX, y + originY) && Crags.Grows(map.AreaAt(x + originX, y + originY)), blur: 7) : null;
+
         // Moss grows on rock in the open, near what is green (style guide, "Livelier land"): not in a cave, nor where
         // snow lies or a place's air is ash, heat or frost
         bool rocky = kindMasks[KindOf(TileType.Rock)] != null;
@@ -294,18 +326,37 @@ internal static class PixelGround
                 float wall = walls != null ? walls[i] : 0f;
                 if (wall > 0.02f && wall < 0.5f) col = PixelCanvas.Mix(col, new Color(30, 70, 50, 255), wall > 0.2f ? 0.28f : 0.14f);
 
+                // Two bare grounds that meet and have both wandered off from one another leave no lawn between them: the one
+                // there is more of goes on to the other (-1 the path, -2 no such gap)
+                int gap = -2;
+                if (open)
+                {
+                    float most = path != null ? path[i] : 0f, all = most;
+                    int lead = -1;
+                    for (int k = 0; k < Kinds.Length; k++)
+                        if (kindMasks[k] is { } m && m[i] > 0f) { all += m[i]; if (m[i] > most) (most, lead) = (m[i], k); }
+                    if (most is > 0.12f and < 0.5f && all > 0.5f && all - most > 0.08f) gap = lead;
+                }
+
                 bool sandy = false;
                 for (int k = 0; k < Kinds.Length; k++)
                 {
                     var mask = kindMasks[k];
                     if (mask == null) continue;
                     if (Kinds[k].Type == TileType.Sand && mask[i] > 0.25f) sandy = true;
+                    if (gap == k) { col = Kinds[k].Base; continue; }
                     if (mask[i] < 0.5f) continue;
                     // (sand has no rim against a path either)
                     bool rim = (Kinds[k].RimWidth > 1 ? Edge2(mask, x, y) : Edge(mask, x, y)) && !(open && Kinds[k].Type == TileType.Sand && path != null && path[i] > 0.25f);
                     col = rim ? Kinds[k].Rim
                         : patches[k].At(gx / 3f, gy / 3f) > 0.58f ? Kinds[k].Patch : Kinds[k].Base;
                     if (rim) continue;
+                    if (Kinds[k].Type == TileType.Rock && turf != null && turf[i] > 0.55f)
+                    {
+                        float lies = pool.At(gx / 2.6f, gy / 2.6f) + (SoftCanvas.Noise(gx * 2.6f, gy * 2.6f, 881) - 0.5f) * 0.18f
+                            + (GroundBaker.Rand01((x + seedX * T) / 2, (y + seedY * T) / 2, 883) - 0.5f) * 0.022f - (1f - MathF.Min(1f, turf[i])) * 0.5f;
+                        if (lies > 0.57f) col = lies > 0.7f ? palette.GrassLight : lies > 0.592f ? PixelCanvas.Mix(palette.Grass, palette.Forest, 0.18f) : PixelCanvas.Mix(palette.Forest, col, 0.4f);
+                    }
                     if (Kinds[k].Type == TileType.Rock && green != null && green[i] > 0.02f)
                     {
                         float grown = moss.At(gx / 1.8f, gy / 1.8f) + 0.3f * MathF.Min(1f, green[i] * 2f);
@@ -317,6 +368,35 @@ internal static class PixelGround
                         float soaked = pool.At(gx / 2.1f, gy / 2.1f);
                         if (soaked > 0.6f) col = soaked > 0.7f ? PoolSky : soaked > 0.625f ? Pool : PoolRim;
                     }
+                    else if (hewn is { } within && Kinds[k].Type == TileType.CaveWall && mask[i] > 0.9f)
+                    {
+                        // What grows or shines on the dark of the rock: moss, rime, veins of fire, gems and ore two texels across
+                        // (what grows has a ragged edge: each two texels of it a little sooner or later than its neighbours)
+                        int ax = x + seedX * T, ay = y + seedY * T;
+                        float lies = pool.At(gx / 2.1f, gy / 2.1f);
+                        if (within is CaveKind.Moss or CaveKind.Ice) lies += (GroundBaker.Rand01(ax / 2, ay / 2, 689) - 0.5f) * 0.07f + (SoftCanvas.Noise(gx * 2.6f, gy * 2.6f, 691) - 0.5f) * 0.16f;
+                        if (within == CaveKind.Moss) { if (lies > 0.6f) col = lies > 0.7f ? RockMossLight : lies > 0.62f ? RockMoss : Kinds[k].Mark; }
+                        else if (within == CaveKind.Ice) { if (lies > 0.6f) col = lies > 0.7f ? RimeLight : Rime; }
+                        else if (fiery)
+                        {
+                            // Veins that open and close along their way, dark for long stretches between
+                            float vein = MathF.Abs(lies - 0.5f), open1 = (moss.At(gx / 3.4f, gy / 3.4f) - 0.5f) * 0.09f;
+                            if (vein < MathF.Min(0.006f, open1)) col = Ember; else if (vein < MathF.Min(0.016f, open1 * 2.2f)) col = EmberEdge;
+                        }
+                        else if (within is CaveKind.Crystal or CaveKind.Earth && GroundBaker.Rand01(ax / 2, ay / 2, 687) < (lies - 0.52f) * 0.14f)
+                            col = within == CaveKind.Earth ? Ore : GemLight;
+                    }
+                    else if ((damp || fiery) && Kinds[k].Type == TileType.CaveFloor && mask[i] > 0.85f)
+                    {
+                        float soaked = pool.At(gx / 2.1f, gy / 2.1f);
+                        if (damp && soaked > 0.64f) col = soaked > 0.72f ? CavePoolLight : soaked > 0.655f ? CavePool : Kinds[k].Rim;
+                        // The cracks of a cave of fire glow from beneath: a line where the noise is at its middle, broken along its way
+                        if (fiery && moss.At(gx / 2.6f, gy / 2.6f) > 0.46f)
+                        {
+                            float vein = MathF.Abs(soaked - 0.5f);
+                            if (vein < 0.006f) col = Ember; else if (vein < 0.018f) col = EmberEdge;
+                        }
+                    }
                     else if (mouths != null && Kinds[k].Type is TileType.CaveMouth or TileType.ForestMouth)
                     {
                         int depth = MouthDepth(mouths, tw, x, y);
@@ -325,7 +405,8 @@ internal static class PixelGround
                     }
                 }
 
-                if (path != null && path[i] >= 0.5f)
+                if (gap == -1) col = Path;
+                else if (path != null && path[i] >= 0.5f)
                 {
                     // Rounded path with a one-texel rim, a light inner line on the lit (north/west) side and flat shade patches
                     col = worn.At(gx / 2.6f, gy / 2.6f) > 0.62f ? PathWorn : Path;
@@ -366,6 +447,20 @@ internal static class PixelGround
                 }
                 ShoreStones(c, water, w, ox, oy, sx, sy);
             }
+
+        // Round a cave's water the stones are the cave's own
+        if (hewn is { } round && water != null)
+        {
+            var s = CaveKinds.StoneOf(round);
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    if (water[y * w + x] <= 0f) continue;
+                    var old = c.Get(x, y);
+                    if (SameColor(old, Stone)) c.SetRaw(x, y, s.Patch);
+                    else if (SameColor(old, StoneLight)) c.SetRaw(x, y, s.FaceLit);
+                }
+        }
 
         // (Without water there is only the canvas's own outermost texel to paint, which a chunk's border cuts off)
         waterMask = water != null || pad == 0 ? PaintWater(c, map, originX, originY, water ?? new float[w * h], w, h) : null;
@@ -433,6 +528,17 @@ internal static class PixelGround
                 for (int tx = 0; tx < tw; tx++)
                     if (GroundAt(tx, ty) is TileType built && built is TileType.CaveFloor or TileType.Paving or TileType.CaveWall)
                         BuiltArt.PaintGround(c, tx * T, ty * T, tx + originX, ty + originY, map.CaveLook, built);
+        // The floors of ruins are flagstones and a timber tower's are boards, tile for tile (style guide, "Caves", "Kinds of cave")
+        // and what the original lays in tiles in any other is flagged in the cave's own stone
+        if (hewn is { } floors)
+            for (int ty = 0; ty < th; ty++)
+                for (int tx = 0; tx < tw; tx++)
+                    if (GroundAt(tx, ty) is TileType laid && (laid == TileType.Paving || laid == TileType.CaveFloor && floors is CaveKind.Ruin or CaveKind.Timber))
+                    {
+                        if (floors is not (CaveKind.Ruin or CaveKind.Timber)) BuiltArt.PaintFlags(c, tx * T, ty * T, tx + originX, ty + originY, CaveKinds.StoneOf(floors));
+                        else if (hewn == CaveKind.Ruin) BuiltArt.PaintGround(c, tx * T, ty * T, tx + originX, ty + originY, CaveLook.Ruins, laid);
+                        else BuiltArt.PaintBoards(c, tx * T, ty * T, tx + originX, ty + originY, laid == TileType.Paving);
+                    }
         // A GBA spin's arrows and stops, painted on the floor (plan 19 · K7; style guide, "Rooms", "Spin arrows")
         if (map.HasSpinStops)
             for (int ty = 0; ty < th; ty++)
@@ -709,6 +815,7 @@ internal static class PixelGround
     {
         var surface = new bool[w * h];
         bool any = false;
+        var shoreLight = map.IsCave && !map.IsIndoors && map.CaveLook == CaveLook.Rock ? CaveKinds.StoneOf(CaveKinds.Of(map)).FaceLit : StoneLight;
         bool IsWater(int x, int y) => x < 0 || y < 0 || x >= w || y >= h || water[y * w + x] >= 0.5f;
 
         for (int y = 0; y < h; y++)
@@ -719,7 +826,7 @@ internal static class PixelGround
                 {
                     // The last texel of land before the water catches the light
                     if (IsWater(x, y + 1) || IsWater(x, y - 1) || IsWater(x - 1, y) || IsWater(x + 1, y))
-                        c.SetRaw(x, y, SameColor(c.Get(x, y), Sand) || SameColor(c.Get(x, y), SandWet) ? SandLight : StoneLight);
+                        c.SetRaw(x, y, SameColor(c.Get(x, y), Sand) || SameColor(c.Get(x, y), SandWet) ? SandLight : shoreLight);
                     continue;
                 }
 
@@ -1181,6 +1288,29 @@ internal static class PixelGround
             BoxBlur(tmp, m, w, h, blur, horizontal: false);
         }
         return m;
+    }
+
+    /// <summary>
+    /// Makes a mask's edge wander: where it is neither in nor out, a noise of the place moves it up to some three texels either
+    /// way, so that what it bounds has a natural edge. Whole tiles inside and outside stay as they are.
+    /// </summary>
+    private static void Wander(float[]? mask, int w, int h, int seedX, int seedY, int salt)
+    {
+        if (mask == null) return;
+        for (int y = 0; y < h; y++)
+        {
+            float gy = y / (float)T + seedY;
+            int row = y * w;
+            for (int x = 0; x < w; x++)
+            {
+                float at = mask[row + x];
+                if (at is < 0.12f or > 0.88f) continue;
+                float gx = x / (float)T + seedX;
+                float noise = SoftCanvas.Noise(gx * 1.6f, gy * 1.6f, salt) * 0.6f + SoftCanvas.Noise(gx * 4.3f, gy * 4.3f, salt + 1) * 0.4f;
+                // (none at the middle of the slope's ends, or a break would show there)
+                mask[row + x] = at + (noise - 0.5f) * 1.15f * MathF.Min(1f, (0.5f - MathF.Abs(at - 0.5f)) * 5f);
+            }
+        }
     }
 
     [ThreadStatic] private static float[]? blurScratch;

@@ -612,12 +612,12 @@ public class BuildingTests
     {
         MapDatabase.Initialize();
         var planks = GroundBaker.BakeInterior(MapDatabase.Get("PlayerHouse"));
-        // (down a column of open floor from the room's second row: its first lies in the back wall's shade)
-        var groove = planks.Get(132, 7 + 128);
+        // (down a column of open floor from the room's second row: its first lies in the back wall's shade; clear of the rug round the table)
+        var groove = planks.Get(260, 7 + 128);
         // A groove every eight texels, right across the room
         for (int y = 128 + 7; y < planks.Height - 40; y += 8)
-            Assert.Equal(groove, planks.Get(132, y));
-        Assert.NotEqual(groove, planks.Get(132, 128 + 3));
+            Assert.Equal(groove, planks.Get(260, y));
+        Assert.NotEqual(groove, planks.Get(260, 128 + 3));
         Assert.True(Cleanliness(planks).Colours <= 32, $"{Cleanliness(planks).Colours} colours in a plank floor");
 
         // The floor by the back wall is shaded in two flat steps, never a gradient

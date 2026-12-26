@@ -7,7 +7,7 @@ using PokemonPlatinumEngine.Overworld;
 namespace PokemonPlatinumEngine.Graphics;
 
 /// <summary>One piece of the field's wildlife to draw: a cell of <see cref="WildlifeArt"/>'s atlas a tile square, standing up or lying on the ground.</summary>
-internal readonly record struct WildQuad(Vector3 At, int Cell, Color Tint, bool Flat = false, bool Mirrored = false, bool Glows = false);
+internal readonly record struct WildQuad(Vector3 At, int Cell, Color Tint, bool Flat = false, bool Mirrored = false, bool Glows = false, float Size = 1f);
 
 /// <summary>What the wildlife is asked about: the map, the player's place on it, the hour, the weather, the season and the field's clock.</summary>
 internal readonly record struct WildMoment(Map Map, float X, float Z, float Hour, FieldWeather Weather, double Now, Core.Season? Season, Func<float, float, float> Ground);
@@ -53,7 +53,7 @@ internal static class FieldWildlife
     {
         var map = at.Map;
         if (map.IsIndoors || map.IsVoid || map.IsUnderwater) return;
-        if (map.IsCave) { Dust(at, into); return; }
+        if (map.IsCave) { CaveLife.Quads(at, into); return; }
         bool fair = at.Weather is FieldWeather.Clear or FieldWeather.Cloudy, day = IsDay(at.Hour), night = IsNight(at.Hour), winter = at.Season == Core.Season.Winter;
         var here = map.AreaAt((int)MathF.Floor(at.X), (int)MathF.Floor(at.Z));
         bool snowy = winter || here?.Snowbound == true;
@@ -63,12 +63,13 @@ internal static class FieldWildlife
         if (at.Weather is FieldWeather.Clear or FieldWeather.Cloudy or FieldWeather.Ash) Drifting(at, here, into);
         if (fair && day) Flocks(at, into);
         Fish(at, into);
+        if (!Core.Accessibility.ReduceMotion) TheDeep(at, into);
     }
 
     // ------------------------------------------------------------------ by day
 
     // The squares of land round the player, each with a hash of its own to choose by
-    private static IEnumerable<(int X, int Z)> Squares(WildMoment at, int size)
+    internal static IEnumerable<(int X, int Z)> Squares(WildMoment at, int size)
     {
         int x0 = (int)MathF.Floor((at.X - ReachX) / size), x1 = (int)MathF.Floor((at.X + ReachX) / size);
         int z0 = (int)MathF.Floor((at.Z - ReachNorth) / size), z1 = (int)MathF.Floor((at.Z + ReachSouth) / size);
@@ -139,7 +140,7 @@ internal static class FieldWildlife
     /// A piece that hangs or drifts in a box of air anchored to the land: the same piece stands where it is as the player
     /// walks through it, and one that leaves the box on one side has come in on the other.
     /// </summary>
-    private static (float X, float Z) Anchored(in WildMoment at, double x, double z, float wide, float deep)
+    internal static (float X, float Z) Anchored(in WildMoment at, double x, double z, float wide, float deep)
     {
         x += Math.Round((at.X - x) / wide) * wide;
         double middle = at.Z - 1.5;
@@ -198,17 +199,6 @@ internal static class FieldWildlife
                 float px = x + Rand(x, z, 544), pz = z + Rand(x, z, 545);
                 into.Add(new WildQuad(new Vector3(px, at.Ground(px, pz) - 0.3f, pz), beat is > 0.1 and < 0.26 ? WildlifeArt.Spark : WildlifeArt.Mote, Rgb(255, 255, 255, 230)));
             }
-    }
-
-    private static void Dust(in WildMoment at, List<WildQuad> into)
-    {
-        for (int i = 0; i < 12; i++)
-        {
-            var (x, z) = Anchored(at, Rand(i, 1, 551) * BoxWide + at.Now * 0.09, Rand(i, 2, 551) * BoxDeep, BoxWide, BoxDeep);
-            float y = at.Ground(x, z) + 1.9f - (float)((Rand(i, 3, 551) * 1.8 + at.Now * 0.07) % 1.8);
-            float pulse = 0.5f + 0.5f * MathF.Sin((float)(at.Now % 3600.0) * 0.7f + i * 2.1f);
-            into.Add(new WildQuad(new Vector3(x, y, z), WildlifeArt.Mote, Rgb(214, 204, 196, (int)(110f * pulse))));
-        }
     }
 
     // ------------------------------------------------------------------ what drifts through a place's air
@@ -332,6 +322,51 @@ internal static class FieldWildlife
         }
     }
 
+    /// <summary>A stretch of open sea this wide and deep has something large passing under it about once in so many seconds.</summary>
+    public const int DeepWide = 22, DeepDeep = 14;
+    public const float DeepEvery = 21f, DeepPace = 1.7f, DeepRun = 24f;
+
+    // Something large under the open sea: its shadow, two tiles long and more, gliding by; and now and then a fin that cuts the surface
+    private static void TheDeep(in WildMoment at, List<WildQuad> into)
+    {
+        var map = at.Map;
+        bool Open(float x, float z, int round)
+        {
+            int tx = (int)MathF.Floor(x), tz = (int)MathF.Floor(z);
+            for (int dz = -round; dz <= round; dz++)
+                for (int dx = -round; dx <= round; dx++)
+                    if (!map.InBounds(tx + dx, tz + dz) || map.GetGroundTile(tx + dx, tz + dz) != TileType.Water || map.DeckAt(tx + dx, tz + dz) != null) return false;
+            return true;
+        }
+        int cx = (int)MathF.Floor(at.X / DeepWide), cz = (int)MathF.Floor(at.Z / DeepDeep);
+        for (int z = cz - 1; z <= cz + 1; z++)
+            for (int x = cx - 1; x <= cx + 1; x++)
+            {
+                double clock = at.Now / DeepEvery + Rand(x, z, 891);
+                int n = (int)(Math.Floor(clock) % 100000), key = x * 131 + z;
+                float t = (float)((clock - Math.Floor(clock)) * DeepEvery);
+                if (Rand(n, key, 892) > 0.75f || t > DeepRun / DeepPace) continue;
+                bool west = Rand(n, key, 893) < 0.5f, fin = Rand(n, key, 894) < 0.35f;
+                float way = west ? -1f : 1f, px = x * DeepWide + DeepWide / 2f + way * (t * DeepPace * (fin ? 1.5f : 1f) - DeepRun / 2f);
+                float pz = z * DeepDeep + Rand(n, key, 895) * DeepDeep + 0.7f * MathF.Sin(t * 0.7f);
+                if (MathF.Abs(px - at.X) > ReachX + 3 || pz < at.Z - ReachNorth - 4 || pz > at.Z + ReachSouth + 4) continue;
+                // It comes up out of the dark and goes down into it where the water opens and closes
+                float shown = Open(px, pz, 2) ? 1f : Open(px, pz, 1) ? 0.45f : 0f;
+                shown *= MathF.Min(1f, MathF.Min(t, DeepRun / DeepPace - t) / 1.2f);
+                if (shown <= 0.05f) continue;
+                float water = at.Ground(px, pz);
+                if (!fin)
+                    into.Add(new WildQuad(new Vector3(px, water + 0.025f, pz), WildlifeArt.Deep, Rgb(10, 34, 96, (int)(120f * shown)), Flat: true, Mirrored: west, Size: 2.2f + 0.8f * Rand(n, key, 896)));
+                else if (shown > 0.9f)
+                {
+                    float bob = 0.05f * MathF.Sin(t * 3f);
+                    into.Add(new WildQuad(new Vector3(px, water - 0.06f + bob, pz), WildlifeArt.Fin, Rgb(255, 255, 255), Mirrored: west));
+                    int frame = (int)(t * 5f) % 3;
+                    into.Add(new WildQuad(new Vector3(px - way * 0.45f, water + 0.03f, pz + 0.05f), WildlifeArt.Ring + frame, Rgb(224, 242, 255, 150 - frame * 40), Flat: true));
+                }
+            }
+    }
+
     private static void Fish(WildMoment at, List<WildQuad> into)
     {
         foreach (var rise in Rises(at))
@@ -362,9 +397,10 @@ internal static class FieldWildlife
 /// </summary>
 internal static class WildlifeArt
 {
-    public const int Cell = 32, Columns = 8, Rows = 3;
+    public const int Cell = 32, Columns = 8, Rows = 4;
 
-    public const int Butterfly = 0, Dragonfly = 3, Petal = 5, Mote = 7, Bird = 8, Leaf = 12, Halo = 14, Spark = 15, Ring = 16, Splash = 19, Puff = 21, Cabin = 23;
+    public const int Butterfly = 0, Dragonfly = 3, Petal = 5, Mote = 7, Bird = 8, Leaf = 12, Halo = 14, Spark = 15, Ring = 16, Splash = 19, Puff = 21, Cabin = 23,
+        Flame = 24, Bat = 27, Drop = 29, Deep = 30, Fin = 31, Cells = 32;
 
     private static Color Grey(int v, int a = 255) => new(v, v, v, a);
 
@@ -487,6 +523,67 @@ internal static class WildlifeArt
             Pix.Disc(c, ox + (Cell - size) / 2, oy + Cell - size - 1, size, Grey(206));
             Pix.Disc(c, ox + (Cell - size) / 2, oy + Cell - size - 1, size - 3, Grey(255));
         }
+
+        // A torch's flame in three frames, in its own colours: a tongue that leans and splits, yellow in it and white at its foot
+        for (int f = 0; f < 3; f++)
+        {
+            var (ox, oy) = At(Flame + f);
+            int tall = f == 1 ? 18 : 15;
+            for (int up = 0; up < tall; up++)
+            {
+                float t = up / (float)tall, half = 4.6f * MathF.Sqrt(MathF.Max(0f, MathF.Sin(MathF.PI * (0.22f + 0.78f * t)))) * (1f - 0.35f * t);
+                float middle = 15.5f + (f - 1) * 2.4f * t * t + 0.8f * MathF.Sin(up * 0.7f + f * 2f) * t;
+                for (int x = (int)MathF.Ceiling(middle - half); x <= middle + half; x++)
+                {
+                    float u = MathF.Abs(x - middle) / MathF.Max(0.6f, half);
+                    var col = u < 0.4f && t < 0.42f ? new Color(255, 250, 214, 255) : u < 0.62f && t < 0.72f ? new Color(255, 214, 96, 255) : new Color(250, 136, 48, 255);
+                    c.SetRaw(ox + x, oy + Cell - 1 - up, col);
+                }
+            }
+            // A spark torn off its tip
+            c.SetRaw(ox + 13 + f * 3, oy + 8 + f, new Color(255, 190, 84, 255));
+        }
+
+        // A bat heading right, its wings up and down: a round body with two ears, each wing an arm and three scallops
+        for (int f = 0; f < 2; f++)
+        {
+            int cell = Bat + f, way = f == 0 ? -1 : 1;
+            for (int i = 0; i < 10; i++)
+            {
+                // How deep the wing hangs under its arm: scalloped, nothing at the tip
+                int deep = Math.Max(1, (int)(6f * (1f - i / 10f)) + (i % 4 == 1 ? 2 : i % 4 == 2 ? 1 : 0)), arm = 16 + way * (i < 6 ? i : 6 + (i - 6) / 2) - (f == 0 ? 0 : 2);
+                for (int d = 0; d < deep; d++) { Dot(cell, 13 - i, arm + d, d == 0 ? 236 : 176); Dot(cell, 19 + i, arm + d, d == 0 ? 255 : 196); }
+            }
+            Row(cell, 14, 13, 5, 230); Row(cell, 13, 14, 7, 255); Row(cell, 13, 15, 7, 246); Row(cell, 13, 16, 7, 226); Row(cell, 13, 17, 7, 206); Row(cell, 14, 18, 5, 186);
+            Dot(cell, 14, 12, 230); Dot(cell, 18, 12, 230); Dot(cell, 14, 11, 206); Dot(cell, 18, 11, 206);
+            Dot(cell, 17, 15, 48); Dot(cell, 19, 15, 48);
+            Outline(cell);
+        }
+
+        // Something large seen from above through the water, heading right: a long body, two flippers, a fluke behind, soft at its rim
+        {
+            var (ox, oy) = At(Deep);
+            for (int y = 0; y < Cell; y++)
+                for (int x = 0; x < Cell; x++)
+                {
+                    float u = (x + 0.5f - 18f) / 12f, v = (y + 0.5f - 16f) / (4.6f - 1.6f * MathF.Max(0f, -u)), body1 = u * u + v * v;
+                    float fin1 = MathF.Abs((x + 0.5f - 19f + MathF.Abs(y - 15.5f) * 0.55f) / 2.6f), out1 = MathF.Abs(y - 15.5f);
+                    float tail = MathF.Abs(x + 0.5f - 4.5f + out1 * 0.5f) / 2.2f;
+                    bool on = body1 < 1f || fin1 < 1f && out1 < 9.5f || tail < 1f && out1 < 6.5f;
+                    if (on) c.SetRaw(ox + x, oy + y, Grey(255, body1 is < 1f and > 0.72f ? 200 : 255));
+                }
+        }
+
+        // A fin over the surface, leaning back as it goes right, a line of foam at its foot
+        for (int up = 0; up < 13; up++)
+        {
+            int from = 12 + (int)(up * 0.15f), to = 21 - (int)(up * 0.72f) + (up > 9 ? 0 : 0);
+            for (int x = from; x <= Math.Max(from + 1, to); x++) { var (ox, oy) = At(Fin); c.SetRaw(ox + x, oy + 29 - up, x == from ? new Color(140, 170, 206, 255) : x >= to - 1 ? new Color(52, 78, 128, 255) : new Color(86, 116, 168, 255)); }
+        }
+        Row(Fin, 8, 30, 17, 255); Row(Fin, 10, 31, 12, 226); Row(Fin, 5, 31, 3, 255);
+
+        // A drop falling: a thin tail and a round foot
+        Dot(Drop, 15, 25, 200); Dot(Drop, 15, 26, 230); Row(Drop, 15, 27, 2, 236); Row(Drop, 15, 28, 2, 255); Row(Drop, 15, 29, 2, 255);
         return c;
     }
 }

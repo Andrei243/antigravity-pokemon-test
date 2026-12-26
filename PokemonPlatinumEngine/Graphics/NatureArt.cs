@@ -323,14 +323,17 @@ internal static class NatureArt
     /// A ledge's face in a cave: 32x12, in the rock face's shades. A light edge, a bed lit along its top, a
     /// broken line of shade under it, and a dark base.
     /// </summary>
-    public static PixelCanvas RockLedgeFace()
+    public static PixelCanvas RockLedgeFace() => RockLedgeFace(null);
+
+    /// <summary>The same in a kind of cave's own stone (style guide, "Caves", "Kinds of cave").</summary>
+    public static PixelCanvas RockLedgeFace(CaveStone? stone)
     {
         var c = new PixelCanvas(32, 12);
-        var edge = Rgb(196, 192, 190);
-        var lit = Rgb(176, 170, 166);
-        var bed = Rgb(150, 146, 150);
-        var shade = Rgb(104, 100, 112);
-        var dark = Rgb(74, 70, 86);
+        var edge = stone?.FaceTop ?? Rgb(196, 192, 190);
+        var lit = stone?.FaceLit ?? Rgb(176, 170, 166);
+        var bed = stone?.Face ?? Rgb(150, 146, 150);
+        var shade = stone?.FaceDeep ?? Rgb(104, 100, 112);
+        var dark = stone?.FaceCrack ?? Rgb(74, 70, 86);
         for (int x = 0; x < 32; x++)
             for (int y = 0; y < 12; y++)
             {

@@ -23,7 +23,7 @@ internal readonly record struct FieldView(float PitchDeg, float FovYDeg, float D
 /// result on the thread that owns the window.
 /// </para>
 /// </summary>
-internal sealed class MapScene
+internal sealed partial class MapScene
 {
     // Field camera from Pokémon Platinum (pret/pokeplatinum, src/overlay005/field_camera.c):
     // CAMERA_TYPE_DEFAULT is a perspective camera 666.9 units away, pitched -59.05°, with an 8.09° half FOV.
@@ -369,6 +369,8 @@ internal sealed class MapScene
             scene.AddTallGrass(batches.For(SceneTextures.TallGrassIn(scene.Season), MeshPass.Ground));
             if (map.IsUnderwater) scene.AddKelp(batches.For(SceneTextures.Kelp, MeshPass.Ground));
             scene.AddLawnDetail(batches);
+            if (map.IsCave) scene.AddCaveThings(batches);
+            else if (!map.IsVoid && !map.IsUnderwater) scene.AddCrags(batches);
             scene.AddLedges(batches);
 
             var targets = new BuildingTargets
@@ -663,7 +665,11 @@ internal sealed class MapScene
         if (!Map.HasRelief) return;
         var earth = batches.For(SceneTextures.BankFace);
         // A cave that is a building stands its levels on its own faces: dressed stone, charred planks (plan 20, wave 77)
-        var rock = batches.For(Map.CaveLook == CaveLook.Rock ? SceneTextures.RockFace : SceneTextures.CaveFace(Map.CaveLook));
+        // and every other cave in its own kind of rock (style guide, "Caves", "Kinds of cave")
+        CaveKind? kind = Map.IsCave && !Map.IsIndoors && Map.CaveLook == CaveLook.Rock ? CaveKinds.Of(Map) : null;
+        // and the open country's cliffs in crags ("Livelier land", "Crags and the edges of woods")
+        var rock = batches.For(kind is { } cut ? SceneTextures.CaveRock(cut) : Map.CaveLook != CaveLook.Rock ? SceneTextures.CaveFace(Map.CaveLook)
+            : Map.IsIndoors || Map.IsVoid || Map.IsUnderwater ? SceneTextures.RockFace : SceneTextures.CragFace);
         var beams = batches.For(SceneTextures.White);
         var beam = new Color(104, 74, 54, 255);
         var legs = new List<DeckLeg>();
@@ -696,10 +702,12 @@ internal sealed class MapScene
                 // (a wooden tower's floors stand on timber and a built cave's on its own face, whatever ground each tile is)
                 var face = Map.CaveLook != CaveLook.Rock ? rock
                     : Map.Interior is InteriorStyle.Tower or InteriorStyle.Aerie ? hall!
-                    : IsRocky(Map.GetGroundTile(tx, ty)) ? rock : hall ?? earth;
+                    : IsRocky(Map.GetGroundTile(tx, ty)) ? rock
+                    // (nothing in a cave is earth under grass: whatever its ground, it stands on the cave's rock)
+                    : hall ?? (kind != null ? rock : earth);
 
                 // Each edge against the matching edge of the tile beyond it; a face that would look north is never seen
-                float wide = face == rock && Map.CaveLook == CaveLook.Rock ? NatureArt.RockFaceTiles : 1f;
+                float wide = face == rock && Map.CaveLook == CaveLook.Rock && kind is not (CaveKind.Ruin or CaveKind.Timber) ? NatureArt.RockFaceTiles : 1f;
                 bool island = under != null && TypeAt(tx, ty) != TileType.Void;
                 if (Map.InBounds(tx, ty + 1) && Drawn(tx, ty + 1))
                 {
@@ -1157,8 +1165,10 @@ internal sealed class MapScene
         // In a cave the ridge is the floor's own rock (style guide, "Caves"), and in the Distortion World its islands' stone
         var lawn = Map.IsVoid ? new Color(136, 126, 152, 255) : Map.IsCave ? new Color(130, 118, 120, 255) : new Color(104, 190, 98, 255);
         var dirt = Map.IsVoid ? new Color(84, 74, 100, 255) : Map.IsCave ? new Color(82, 72, 84, 255) : new Color(146, 108, 72, 255);
+        CaveKind? kind = Map.IsCave && !Map.IsVoid && Map.CaveLook == CaveLook.Rock ? CaveKinds.Of(Map) : null;
+        if (kind is { } cut) (lawn, dirt) = (CaveKinds.StoneOf(cut).Patch, CaveKinds.StoneOf(cut).Mark);
         var flat = batches.For(SceneTextures.White);
-        var face = batches.For(Map.IsCave || Map.IsVoid ? SceneTextures.RockLedgeFace : SceneTextures.LedgeFace);
+        var face = batches.For(kind is { } hewn ? SceneTextures.CaveLedge(hewn) : Map.IsCave || Map.IsVoid ? SceneTextures.RockLedgeFace : SceneTextures.LedgeFace);
         for (int ty = content.Y; ty < content.Bottom; ty++)
         {
             for (int tx = content.X; tx < content.Right; tx++)
@@ -1214,7 +1224,8 @@ internal sealed class MapScene
         var outward = westward ? -Vector3.UnitX : Vector3.UnitX;
         var slope = Vector3.Normalize(new Vector3(westward ? 0.7f : -0.7f, 1, 0));
         // (in the Distortion World a paler line of its stone)
-        var lip = Map.IsVoid ? new Color(170, 160, 190, 255) : new Color(160, 222, 122, 255);
+        var lip = Map.IsVoid ? new Color(170, 160, 190, 255) : !Map.IsCave ? new Color(160, 222, 122, 255)
+            : Map.CaveLook == CaveLook.Rock ? CaveKinds.StoneOf(CaveKinds.Of(Map)).FaceTop : new Color(196, 192, 190, 255);
 
         flat.Quad(new(xBack, g, z1), new(xTop, top, z1), new(xTop, top, z0), new(xBack, g, z0), default, default, default, default, lawn, slope);
         flat.Quad(new(xTop, top, z1), new(xFront, top, z1), new(xFront, top, z0), new(xTop, top, z0), default, default, default, default, lawn, Up);
@@ -1257,11 +1268,13 @@ internal sealed class MapScene
         var theme = Map.ArenaType;
         var look = Map.Hall;
         string? house = RoomInTheRound.HouseOf(Map);
+        // A house of the grid's regions in its own look (style guide, "Rooms", "Houses of their own")
+        var dressed = HouseLooks.Of(Map);
         void PaintWhole(PixelCanvas c)
         {
             if (house != null) RoomInTheRound.PaintHouse(c, house);
             else if (round) RoomInTheRound.PaintWall(c, low => GroundBaker.PaintWall(low, style, 0, theme, look));
-            else GroundBaker.PaintWall(c, style, 0, theme, look);
+            else GroundBaker.PaintWall(c, style, 0, theme, look, dressed);
         }
 
         // A room with relief (plan 01 · M9: the Oreburgh Gym's tiers) has its walls standing on its highest ground,
@@ -1418,6 +1431,8 @@ internal sealed class MapScene
         const int innerH = PropModels.InnerWallHeight;
         bool Floor(int x, int y) => x >= lx && x < w - 1 && y >= by && y < h - 1 && Map.GetGroundTile(x, y) != TileType.Wall;
         Art? inner = null, jog = null;
+        // (what an import knows only as blocked tiles stands as furniture in a house, not as wall)
+        var blocks = dressed != null ? HouseLooks.BlocksOf(Map) : new List<Prop>();
         bool Jog(int x, int y) => BackWallJog(Map, x, y);
         // (a wall with nothing beyond it to the south is the room's front there: the front wall's kerb)
         bool Low(int x, int y) => x >= lx && x < w - 1 && y >= by && y < h - 2 && Map.GetGroundTile(x, y) == TileType.Wall && Nothing(x, y + 1) && !Jog(x, y);
@@ -1426,6 +1441,7 @@ internal sealed class MapScene
             for (int tx = lx; tx < w - 1; tx++)
             {
                 if (Map.GetGroundTile(tx, ty) != TileType.Wall) continue;
+                if (blocks.Exists(b => b.Covers(tx, ty))) continue;
                 if (Low(tx, ty))
                 {
                     int end = tx;
@@ -1463,7 +1479,7 @@ internal sealed class MapScene
                 if (Jog(tx, ty))
                 {
                     jog ??= kit.Face("wall.jog", T, wallH, PaintWhole);
-                    var jogTop = kit.Face($"wall.top.jog.{(s ? "s" : "")}{(wst ? "w" : "")}{(e ? "e" : "")}", T, T, c => GroundBaker.PaintJogTop(c, style, theme, look, s, wst, e));
+                    var jogTop = kit.Face($"wall.top.jog.{(s ? "s" : "")}{(wst ? "w" : "")}{(e ? "e" : "")}", T, T, c => GroundBaker.PaintJogTop(c, style, theme, look, s, wst, e, dressed));
                     // Beside a lower wall its side shows too, above that wall's top
                     bool west = wst || tx - 1 >= lx && Map.GetGroundTile(tx - 1, ty) == TileType.Wall && !Jog(tx - 1, ty), east = e || tx + 1 < w - 1 && Map.GetGroundTile(tx + 1, ty) == TileType.Wall && !Jog(tx + 1, ty);
                     bool south = s || ty + 1 < h - 1 && Map.GetGroundTile(tx, ty + 1) == TileType.Wall && !Jog(tx, ty + 1);
@@ -1487,9 +1503,9 @@ internal sealed class MapScene
                     OpenWorld.OpenMonumentArt.BuildInnerCap(kit, Map, tx, ty);
                     continue;
                 }
-                inner ??= kit.Face("wall.inner", T, innerH, c => GroundBaker.PaintWall(c, style, PropModels.WallHeight - innerH, theme, look));
+                inner ??= kit.Face("wall.inner", T, innerH, c => GroundBaker.PaintWall(c, style, PropModels.WallHeight - innerH, theme, look, dressed));
                 var top = kit.Face($"wall.top.inner.{(n ? "n" : "")}{(s ? "s" : "")}{(wst ? "w" : "")}{(e ? "e" : "")}", T, T,
-                    c => GroundBaker.PaintInnerWallTop(c, style, theme, look, n, s, wst, e));
+                    c => GroundBaker.PaintInnerWallTop(c, style, theme, look, n, s, wst, e, dressed));
                 // With relief a wall stands on the highest floor beside it (the Pastoria Gym's wings by its entrance)
                 kit.Origin = new Vector3(0f, Map.HasRelief ? InnerWallFoot(tx, ty) : 0f, 0f);
                 kit.Box(tx * T, tx * T + T, ty * T, ty * T + T, 0, innerH, top, s ? inner : null, wst ? inner : null, e ? inner : null);
@@ -1503,7 +1519,15 @@ internal sealed class MapScene
         // Rails of timber along a wooden tower's and the Violet Gym's floors where they end over the dark (plan 20, wave 77)
         if (style is InteriorStyle.Tower or InteriorStyle.Aerie) Rails(kit, lx, by);
 
-        foreach (var prop in Map.Props)
+        var furnishings = Map.Props;
+        if (dressed != null)
+        {
+            HouseLooks.HangOnTheWalls(kit, Map, dressed);
+            foreach (var (what, wx, wide) in HouseLooks.OnTheWalls(Map, dressed))
+                if (what == HouseLooks.Hung.Window) furnishings = furnishings.Append(new Prop { Type = PropType.Window, X = wx, Y = by - 1, Width = wide, Depth = 1 }).ToList();
+            foreach (var block in blocks) furnishings = furnishings.Append(block).ToList();
+        }
+        foreach (var prop in furnishings)
         {
             // Sprout Tower's pillar is no columns standing still: it sways, drawn apart (GymPieces)
             if (style == InteriorStyle.Tower && prop.Type == PropType.Column) continue;

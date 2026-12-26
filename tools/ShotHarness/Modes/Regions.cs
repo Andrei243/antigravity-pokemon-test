@@ -23,12 +23,23 @@ partial class Harness
         engine.Settings.TimeOfDay = hours[hour];
         engine.ApplySettings(window: false);
 
-        bool caves = Environment.GetEnvironmentVariable("REGIONS_CAVES") == "1";
+        // REGIONS_CAVES=1 adds the caves, =only shoots them alone; REGIONS_ROOMS=1 shoots the region's rooms instead of its
+        // open country, one to a plan (rooms of the same size, people and furniture are shot once)
+        string caveWish = Environment.GetEnvironmentVariable("REGIONS_CAVES") ?? "";
+        bool caves = caveWish is "1" or "only", rooms = Environment.GetEnvironmentVariable("REGIONS_ROOMS") == "1";
         bool strip = Environment.GetEnvironmentVariable("REGIONS_STRIP") == "1", times = Environment.GetEnvironmentVariable("REGIONS_TIMES") == "1";
         var places = new List<(string Key, Map Map)>();
+        var plans = new HashSet<string>();
         foreach (var name in MapDatabase.MapNames)
         {
             var map = MapDatabase.Get(name);
+            if (rooms)
+            {
+                if (!map.IsIndoors || !string.Equals(RegionDatabase.RegionOfMap(name)?.Id, region, StringComparison.OrdinalIgnoreCase)) continue;
+                if (rest.Count > 0 ? rest.Contains(name) : plans.Add($"{map.Width}x{map.Height} {map.Interior} {string.Join(',', map.Props.Take(12).Select(p => $"{p.Type}{p.X - map.Props[0].X}"))}")) places.Add(("", map));
+                continue;
+            }
+            if (caveWish == "only" && !map.IsCave) continue;
             if (map.IsIndoors || map.IsVoid || map.IsCave && !caves || map.IsUnderwater || !map.IsStreamed) continue;
             if (!string.Equals(RegionDatabase.RegionOfMap(name)?.Id, region, StringComparison.OrdinalIgnoreCase)) continue;
             foreach (var area in map.Areas)
@@ -40,7 +51,7 @@ partial class Harness
             var (key, map) = places[i];
             if (SpotIn(map, key) is not { } at) { Console.WriteLine($"  {key}: no open ground"); continue; }
             At(map.Name, at.X, at.Y, Direction.Down);
-            string shot = $"{region.ToLowerInvariant()}_{key}{(hour == "day" ? "" : "_" + hour)}";
+            string shot = $"{region.ToLowerInvariant()}_{(key.Length > 0 ? key : map.Name)}{(hour == "day" ? "" : "_" + hour)}";
             if (times)
             {
                 Timing(shot, 120);
@@ -58,12 +69,13 @@ partial class Harness
     // The open tile nearest the middle of an area's open ground on one map; null where it has none
     static (int X, int Y)? SpotIn(Map map, string key)
     {
-        if (map.AreaBounds(key) is not { } b) return null;
-        var area = map.FindArea(key);
+        // (a room is looked for whole)
+        if ((key.Length == 0 ? (0, 0, map.Width, map.Height) : map.AreaBounds(key)) is not (int X, int Y, int Width, int Height) b) return null;
+        var area = key.Length == 0 ? null : map.FindArea(key);
         var open = new List<(int X, int Y)>();
         for (int y = b.Y; y < b.Y + b.Height; y++)
             for (int x = b.X; x < b.X + b.Width; x++)
-                if (map.AreaAt(x, y) == area && map.IsWalkable(x, y)) open.Add((x, y));
+                if ((area == null || map.AreaAt(x, y) == area) && map.IsWalkable(x, y)) open.Add((x, y));
         if (open.Count == 0) return null;
         double cx = open.Average(t => t.X), cy = open.Average(t => t.Y);
         return open.MinBy(t => (t.X - cx) * (t.X - cx) + (t.Y - cy) * (t.Y - cy));

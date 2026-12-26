@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using Raylib_cs;
 using PokemonPlatinumEngine.Data;
@@ -71,10 +72,11 @@ public sealed partial class WorldRenderer
             Rlgl.SetTexture(atlas.Id);
             Rlgl.Begin(DrawMode.Quads);
             Rlgl.Color4ub(tint.R, tint.G, tint.B, tint.A);
-            Rlgl.TexCoord2f(u0, v1); Rlgl.Vertex3f(cx - 0.5f, q.At.Y, q.At.Z + 0.5f);
-            Rlgl.TexCoord2f(u1, v1); Rlgl.Vertex3f(cx + 0.5f, q.At.Y, q.At.Z + 0.5f);
-            Rlgl.TexCoord2f(u1, v0); Rlgl.Vertex3f(cx + 0.5f, q.At.Y, q.At.Z - 0.5f);
-            Rlgl.TexCoord2f(u0, v0); Rlgl.Vertex3f(cx - 0.5f, q.At.Y, q.At.Z - 0.5f);
+            float half = q.Size / 2f;
+            Rlgl.TexCoord2f(u0, v1); Rlgl.Vertex3f(cx - half, q.At.Y, q.At.Z + half);
+            Rlgl.TexCoord2f(u1, v1); Rlgl.Vertex3f(cx + half, q.At.Y, q.At.Z + half);
+            Rlgl.TexCoord2f(u1, v0); Rlgl.Vertex3f(cx + half, q.At.Y, q.At.Z - half);
+            Rlgl.TexCoord2f(u0, v0); Rlgl.Vertex3f(cx - half, q.At.Y, q.At.Z - half);
             Rlgl.End();
         }
         Rlgl.SetTexture(0);
@@ -127,14 +129,17 @@ public sealed partial class WorldRenderer
 
     private void DrawShapedLight(Map map, Camera3D camera, float px, float pz)
     {
-        if (!livedIn || map.IsCave) return;
+        if (!livedIn) return;
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map);
-        var (colour, strength) = ShaftLight(hourNow);
+        bool cave = map.IsCave;
+        var (colour, strength) = cave ? CaveLife.OutsideLight(hourNow) : ShaftLight(hourNow);
         shafts.Clear();
-        if (strength > 0f && weather == FieldWeather.Clear && !Core.Accessibility.ReduceMotion) ShaftsIn(map, px, pz, Life.Now, shafts);
+        if (cave) CaveLife.Skylights(map, CaveKinds.Of(map), px, pz, Core.Accessibility.ReduceMotion ? 0.0 : Life.Now, shafts);
+        else if (strength > 0f && weather == FieldWeather.Clear && !Core.Accessibility.ReduceMotion) ShaftsIn(map, px, pz, Life.Now, shafts);
         FindBeacons(map);
-        bool beams = FieldWildlife.IsNight(hourNow) && beacons.Count > 0;
-        if (shafts.Count == 0 && !beams) return;
+        FindMouths(map);
+        bool beams = !cave && FieldWildlife.IsNight(hourNow) && beacons.Count > 0;
+        if (shafts.Count == 0 && !beams && mouths.Count == 0) return;
 
         Rlgl.DrawRenderBatchActive();
         Rlgl.DisableDepthMask();
@@ -145,9 +150,43 @@ public sealed partial class WorldRenderer
             Rlgl.Color4ub((byte)(c.X * 255f), (byte)(c.Y * 255f), (byte)(c.Z * 255f), (byte)(Math.Clamp(a, 0f, 1f) * 255f));
             Rlgl.Vertex3f(Straighten(camera, pitchDeg, x, y, z), y, z);
         }
+        // Daylight in at a cave's mouths: a fan over the floor, bright at the mouth and gone six tiles in
+        foreach (var m in mouths)
+        {
+            if (MathF.Abs(m.X - px) > 24f || MathF.Abs(m.Z - pz) > 20f) continue;
+            (float In, float Half, float Share)[] steps = { (0.4f, 0.55f, 1f), (2.2f, 1.1f, 0.62f), (6f, 2.3f, 0f) };
+            for (int step = 0; step < 2; step++)
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    void Falls(float along, float across, float share)
+                    {
+                        float x = m.X + m.InX * along + m.InZ * across, z = m.Z + m.InZ * along + m.InX * across;
+                        Corner(x, Relief.At(map, m.X + m.InX * 0.9f, m.Z + m.InZ * 0.9f) + 0.04f, z, colour, share * strength * 1.7f);
+                    }
+                    Rlgl.CheckRenderBatchLimit(4);
+                    Rlgl.Begin(DrawMode.Quads);
+                    Falls(steps[step].In, 0f, steps[step].Share);
+                    Falls(steps[step].In, side * steps[step].Half, 0f);
+                    Falls(steps[step + 1].In, side * steps[step + 1].Half, 0f);
+                    Falls(steps[step + 1].In, 0f, steps[step + 1].Share);
+                    Rlgl.End();
+                }
+        }
         foreach (var s in shafts)
         {
             float ground = Relief.At(map, s.X, s.Z), a = strength * s.Strength;
+            // (in a cave it lies on the floor in a round pool)
+            if (cave)
+                for (int k = 0; k < 16; k++)
+                {
+                    float from = k / 16f * MathF.Tau, to = (k + 1) / 16f * MathF.Tau, wide = s.Wide * 0.62f;
+                    Rlgl.CheckRenderBatchLimit(4);
+                    Rlgl.Begin(DrawMode.Triangles);
+                    Corner(s.X, ground + 0.04f, s.Z, colour, a * 1.5f);
+                    Corner(s.X + MathF.Cos(to) * wide, ground + 0.04f, s.Z + MathF.Sin(to) * wide * 0.8f, colour, 0f);
+                    Corner(s.X + MathF.Cos(from) * wide, ground + 0.04f, s.Z + MathF.Sin(from) * wide * 0.8f, colour, 0f);
+                    Rlgl.End();
+                }
             // Leaning from the upper left, brightest a third of the way up, gone at both ends and at both sides
             (float Up, float Share)[] rows = { (0f, 0.55f), (1.3f * vs / 1.945f, 1f), (4.2f * vs / 1.945f, 0f) };
             for (int r = 0; r < 2; r++)
@@ -197,6 +236,20 @@ public sealed partial class WorldRenderer
         Rlgl.DrawRenderBatchActive();
         Raylib.EndBlendMode();
         Rlgl.EnableDepthMask();
+    }
+
+    private Map? mouthsOf;
+    private int mouthsAt;
+    private List<CaveLife.Mouth> mouths = new();
+
+    // The ways out of a cave into the open: looked for once a map, and again when the story opens or shuts one
+    private void FindMouths(Map map)
+    {
+        if (!map.IsCave) { mouths.Clear(); mouthsOf = null; return; }
+        int at = Warp.Moves + map.Warps.Count(w => w.Shut);
+        if (mouthsOf == map && mouthsAt == at) return;
+        (mouthsOf, mouthsAt) = (map, at);
+        mouths = CaveLife.MouthsOf(map);
     }
 
     // Where each lighthouse of the map has its lamp: looked for once a map, by the height its building is given (BuildingModels.Stages)

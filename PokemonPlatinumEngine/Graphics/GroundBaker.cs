@@ -71,9 +71,11 @@ internal static class GroundBaker
         else
         {
             c = new PixelCanvas(map.Width * ArtTile, map.Height * ArtTile);
+            // A house's floor is laid in its own look, its rug on it (style guide, "Rooms", "Houses of their own")
+            var house = HouseLooks.Of(map);
             for (int y = 0; y < c.Height; y++)
                 for (int x = 0; x < c.Width; x++)
-                    c.SetRaw(x, y, StoreArt.IsStore(map.Hall) ? StoreArt.FloorTexel(map.Hall!.Value, x, y) : FloorTexel(map.Interior, x, y));
+                    c.SetRaw(x, y, house != null ? HouseLooks.FloorTexel(house, x, y) : StoreArt.IsStore(map.Hall) ? StoreArt.FloorTexel(map.Hall!.Value, x, y) : FloorTexel(map.Interior, x, y));
             // A room with ice on its floor (the Trick House's eighth puzzle, whose floor slides) shows the ice where it is,
             // the field's own, over the room's floor: planks under a slide read as a floor that is walked
             if (HasIce(map))
@@ -88,6 +90,7 @@ internal static class GroundBaker
                                 c.SetRaw(tx * ArtTile + x, ty * ArtTile + y, ground.Get(tx * ArtTile + x, ty * ArtTile + y));
                     }
             }
+            else if (house != null) HouseLooks.PaintRug(c, map, house);
         }
 
         // The walls shade the floor beside them: two flat steps
@@ -369,9 +372,9 @@ internal static class GroundBaker
     public static void PaintWall(PixelCanvas c, InteriorStyle style, int from, PokemonType? theme) => PaintWall(c, style, from, theme, null);
 
     /// <summary>The same for a hall with a look of its own and no type (<paramref name="hall"/>: a room of the League; style guide, "The League's rooms").</summary>
-    public static void PaintWall(PixelCanvas c, InteriorStyle style, int from, PokemonType? theme, HallStyle? hall)
+    public static void PaintWall(PixelCanvas c, InteriorStyle style, int from, PokemonType? theme, HallStyle? hall, HouseLook? house = null)
     {
-        var (paper, motif, wainscot, trim, skirting) = WallColours(style, theme, hall);
+        var (paper, motif, wainscot, trim, skirting) = WallColours(style, theme, hall, house);
 
         const int crown = 6, rail = 48, panels = 52, skirt = 74;
         int w = c.Width, h = c.Height;
@@ -385,7 +388,9 @@ internal static class GroundBaker
                 {
                     // Wallpaper: a four-texel motif on a grid 16 by 14, every other row of them half a step along
                     int row = (y - crown) / 14, my = (y - crown) % 14, mx = (x + row % 2 * 8) % 16;
-                    if (PalaceArt.IsPalace(hall))
+                    if (house != null)
+                        col = HouseLooks.PaperTexel(house, x, y - crown);
+                    else if (PalaceArt.IsPalace(hall))
                         // Voioasa's palace: a paper of each room's own (plan 46 · CP26)
                         col = PalaceArt.PaperTexel(hall!.Value, x, y - crown);
                     else if (style == InteriorStyle.Tower)
@@ -440,9 +445,9 @@ internal static class GroundBaker
     /// floor, so a wall of many tiles reads as one ledge. The frame's dark top inside the room read as navy furniture.
     /// </summary>
     public static void PaintInnerWallTop(PixelCanvas c, InteriorStyle style, PokemonType? theme, HallStyle? hall,
-        bool north, bool south, bool west, bool east)
+        bool north, bool south, bool west, bool east, HouseLook? house = null)
     {
-        var (_, _, wainscot, trim, _) = WallColours(style, theme, hall);
+        var (_, _, wainscot, trim, _) = WallColours(style, theme, hall, house);
         PaintCap(c, PixelCanvas.Shadow(wainscot.Base, 0.2f), trim, north, south, west, east);
     }
 
@@ -452,9 +457,9 @@ internal static class GroundBaker
     /// onto the floor.
     /// </summary>
     public static void PaintJogTop(PixelCanvas c, InteriorStyle style, PokemonType? theme, HallStyle? hall,
-        bool south, bool west, bool east)
+        bool south, bool west, bool east, HouseLook? house = null)
     {
-        var (paper, _, _, trim, _) = WallColours(style, theme, hall);
+        var (paper, _, _, trim, _) = WallColours(style, theme, hall, house);
         PaintCap(c, PixelCanvas.Shadow(paper, 0.33f), trim, false, south, west, east);
     }
 
@@ -470,8 +475,8 @@ internal static class GroundBaker
     }
 
     /// <summary>A room's wall colours by its look: the paper, its motif, the wainscot, the trim (crown and chair rail) and the skirting.</summary>
-    private static (Color Paper, Color Motif, Tone Wainscot, Tone Trim, Tone Skirting) WallColours(InteriorStyle style, PokemonType? theme, HallStyle? hall) =>
-        style == InteriorStyle.Gym ? GymWall(theme, hall) : StoreArt.IsStore(hall) ? StoreArt.WallColours(hall!.Value) : style switch
+    private static (Color Paper, Color Motif, Tone Wainscot, Tone Trim, Tone Skirting) WallColours(InteriorStyle style, PokemonType? theme, HallStyle? hall, HouseLook? house = null) =>
+        house != null ? (house.Paper, house.Motif, house.Wainscot, house.Trim, house.Skirting) : style == InteriorStyle.Gym ? GymWall(theme, hall) : StoreArt.IsStore(hall) ? StoreArt.WallColours(hall!.Value) : style switch
         {
             InteriorStyle.PokemonCenter => (Rgb(250, 242, 240), Rgb(242, 214, 216), Tone.Of(232, 108, 116), Tone.Of(248, 248, 250), Tone.Of(150, 70, 84)),
             InteriorStyle.PokeMart => (Rgb(234, 242, 250), Rgb(214, 226, 242), Tone.Of(76, 128, 216), Tone.Of(248, 248, 250), Tone.Of(52, 84, 150)),
