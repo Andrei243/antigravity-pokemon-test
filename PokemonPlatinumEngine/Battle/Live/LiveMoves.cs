@@ -119,7 +119,10 @@ public static class LiveMoves
     }
 
     /// <summary>What a move's cooldown goes by: its power, of all its hits together, and a middling one where its power is worked out as it lands.</summary>
-    private static int PowerOf(MoveData move) => move.Power == 0 ? LiveNumbers.PowerUnknown : move.Power * move.Effect switch
+    private static int PowerOf(MoveData move) => move.Power == 0 ? LiveNumbers.PowerUnknown : move.Power * HitsOf(move);
+
+    /// <summary>How many times over a move's power counts, by the hits it lands on average.</summary>
+    internal static int HitsOf(MoveData move) => move.Effect switch
     {
         "HitTwice" or "PoisonMultiHit" => 2,
         "MultiHit" or "ScaleShot" or "WaterShuriken" => 3,

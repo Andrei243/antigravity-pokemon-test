@@ -178,4 +178,40 @@ public static class LiveNumbers
 
     /// <summary>What Spite and a Grudge put on the cooldown of the move they take from, in seconds.</summary>
     public const double Spite = 6, Grudge = 15;
+
+    // ---------------------------------------------------------------- the minds (LB3, LiveMind)
+
+    /// <summary>
+    /// The four ways a Pokémon is led: the ticks until it reads a wind-up; what is added to its share of those it gets out
+    /// of; how far each move's worth is clouded as it picks; the least and the most ticks it waits between two moves.
+    /// </summary>
+    public static readonly (int Notices, int Evades, int Clouded, int Least, int Most) WildsMind = (9, 0, 60, 15, 45), AlphasMind = (7, 30, 40, 8, 25),
+        TrainersMind = (7, 20, 30, 8, 25), MastersMind = (5, 35, 15, 4, 14);
+
+    /// <summary>What everyone gets out of, in a hundred wind-ups read while standing in them: five, one more every four levels, and never more than so many.</summary>
+    public const int EvadesBase = 5, LevelsPerEvade = 4, EvadesMost = 75;
+
+    /// <summary>A shy wild Pokémon hit and under so many hundredths of its HP makes off so many times in a hundred, and is gone at so many centimetres from the edge.</summary>
+    public const int FleesUnder = 40, FleesOdds = 50, EdgeOfTheArena = 15;
+
+    /// <summary>With nothing worth using back, the ticks until it looks again; and the least it goes round one way.</summary>
+    public const int LooksAgain = 10, TurnsRoundLeast = 30;
+
+    /// <summary>How near and how far it keeps with every move away, in centimetres, and its pace going round, in hundredths.</summary>
+    public const int StandsLeast = 180, StandsMost = 480, Strolls = 33;
+
+    /// <summary>A trainer whose Pokémon hasn't brought its foe any lower for so many ticks sends another.</summary>
+    public const int Patience = 600;
+
+    /// <summary>A move that gives something and came to nothing is left alone for so many ticks.</summary>
+    public const int LeavesAFailure = 450;
+
+    /// <summary>How likely a mind takes a move to land, in hundredths: at once, less for each second it is there to be read, never less than so much; and one that goes after its target.</summary>
+    public const int LandsAtOnce = 95, LandsLessASecond = 24, LandsLeast = 10, LandsFollowing = 85;
+
+    /// <summary>What a move is worth to a mind, in hundredths of what the foe has left: a knockout; a condition given; health, of a hundred missing, and from how much missing; a guard with something coming; anything else a move gives, and how much less for each stage it has already.</summary>
+    public const int WorthAKnockout = 150, WorthOfACondition = 24, WorthOfHealth = 60, HealsFrom = 35, WorthOfAGuard = 40, WorthOfAGift = 14, WorthLessAStage = 4;
+
+    /// <summary>What each point the trainer AI's routines put on a move is worth, and the mark-down from which it would fail.</summary>
+    public const int WorthOfASay = 3, WouldFail = -8;
 }

@@ -483,6 +483,20 @@ public sealed class TrainerAi : IBattleController
         return false;
     }
 
+    /// <summary>
+    /// The turn-based AI's switching routine asked on the clock (plan 49 · LB3), where a switch goes at once: the member to
+    /// send in, by position, or −1 to stay. Nothing is left decided for later, which there is a turn's and here would be the next faint's.
+    /// </summary>
+    internal static int SwitchOnTheClock(BattleCore battle, Battler mine)
+    {
+        var memory = battle.AiMemory;
+        memory.CatchUp(battle);
+        memory.SwitchedTo.Remove(mine.Place);
+        int slot = ShouldSwitch(battle, mine) ? SwitchTarget(battle, mine) : -1;
+        memory.SwitchedTo.Remove(mine.Place);
+        return slot;
+    }
+
     /// <summary>The party slots a switch may go to: able to fight, not out, and not already picked by its partner.</summary>
     private static IEnumerable<int> Bench(BattleCore battle, Battler mine)
     {

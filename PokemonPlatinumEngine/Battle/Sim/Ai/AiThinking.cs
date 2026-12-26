@@ -126,7 +126,8 @@ internal sealed partial class AiThinking
 
         // TrainerAI_Init: every move 100 (or nothing), a move that can't be used 0, and a damage roll for each slot
         var moves = attacker.Pokemon!.Moves;
-        var usable = battle.UsableMoves(attacker);
+        // (no PP is spent or asked for on the clock: plan 49)
+        var usable = battle.IsLive ? moves.Where(m => battle.WhyNotMove(attacker, m, ignorePp: true) == null).ToList() : battle.UsableMoves(attacker);
         for (int i = 0; i < 4; i++)
         {
             Scores[i] = initialScores ? 100 : 0;
@@ -147,7 +148,7 @@ internal sealed partial class AiThinking
             for (Slot = 0; Slot < 4; Slot++)
             {
                 var moves = Attacker.Pokemon!.Moves;
-                move = Slot < moves.Count && moves[Slot].CurrentPP > 0 ? moves[Slot].Data : null;
+                move = Slot < moves.Count && (moves[Slot].CurrentPP > 0 || Battle.IsLive) ? moves[Slot].Data : null;
                 if (move == null)
                 {
                     Scores[Slot] = 0;
@@ -444,14 +445,15 @@ internal sealed partial class AiThinking
 
     // ---------------------------------------------------------------- the turn
 
+    // (On the clock, where Turn is the tick, a turn's worth of the table of times: plan 49 · LB3)
     /// <summary><c>LoadTurnCount</c>: turns played to their end.</summary>
-    public int TurnCount => Battle.Turn;
+    public int TurnCount => Battle.Field.TurnsSince(0, Timed.Acted);
 
     /// <summary><c>LoadIsFirstTurnInBattle</c>: this is its first turn on the field.</summary>
-    public bool FirstTurnIn(Who who) => Of(who) is { } b && b.Volatile.FirstTurn >= Battle.Turn;
+    public bool FirstTurnIn(Who who) => Of(who) is { } b && (Battle.IsLive ? Battle.Field.JustNow(b.Volatile.FirstTurn, Timed.FirstMoments) : b.Volatile.FirstTurn >= Battle.Turn);
 
     /// <summary><c>LoadBattlerTurnCount</c>: turns since its first on the field.</summary>
-    public int TurnsIn(Who who) => Of(who) is { } b ? Battle.Turn - b.Volatile.FirstTurn : Battle.Turn;
+    public int TurnsIn(Who who) => Of(who) is { } b ? Battle.Field.TurnsSince(b.Volatile.FirstTurn, Timed.Acted) : TurnCount;
 
     /// <summary><c>LoadCurrentWeather</c>.</summary>
     // (The later weathers as the ones they are kin to: snow is hail to the AI, the harsh sun the sun; plan 06 · R19b)
@@ -912,6 +914,18 @@ internal sealed partial class AiThinking
             damage = result.Damage;
         }
         return Formulas.Divide(damage * variance, 100);
+    }
+
+    /// <summary>
+    /// What a move would do to the defender at a middling roll, for a mind on the clock (plan 49 · LB3): <see cref="DamageOf"/>, and a
+    /// middling power for one worked out as it lands that the original's AI has no sum for (Flail).
+    /// </summary>
+    internal int DamageOnTheClock(MoveData data)
+    {
+        const int middling = 93;
+        if (data.Power > 0 || AltPower.Contains(data.EffectId) || Defender.Pokemon == null) return DamageOf(Attacker, data, middling);
+        var result = DamageCalculator.Calculate(Attacker, Defender, new Move(data), NoDraws, spread: false, rules: Battle.Rules, noCrit: true, noVariance: true, basePower: Live.LiveNumbers.PowerUnknown);
+        return result.IsImmune ? 0 : Formulas.Divide(result.Damage * middling, 100);
     }
 
     /// <summary>The damage worked out for the AI draws nothing (no critical hit, no roll): this stands in for a generator it never asks.</summary>
