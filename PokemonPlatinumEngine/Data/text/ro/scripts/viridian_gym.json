@@ -129,7 +129,7 @@
         "Viridian City Pokémon Gym\nLeader: Blue"
       ],
       "text": [
-        "Gymul Pokémon din Viridian City\nLider: Blue"
+        "Arena Pokémon din Viridian City\nLider: Blue"
       ]
     },
     {
@@ -137,7 +137,7 @@
         "Viridian City Pokémon Gym\nLeader: Blue\nWinning trainers: {player}"
       ],
       "text": [
-        "Gymul Pokémon din Viridian City\nLider: Blue\nAntrenori câștigători: {player}"
+        "Arena Pokémon din Viridian City\nLider: Blue\nAntrenori câștigători: {player}"
       ]
     }
   ]
