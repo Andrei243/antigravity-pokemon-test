@@ -4865,6 +4865,7 @@
     "becameTheCenterOf": "{user} a devenit centrul atenției!",
     "isReadyToHelp": "{user} e gata să-l ajute pe {partner}!",
     "itReducedThePp": "PP-ul mișcării {move} a lui {target} a scăzut cu {taken}!",
+    "takesLongerToComeBack": "Mișcării {move} a lui {target} îi va lua mai mult să revină!",
     "turnedInto": "{move} a devenit {newMove}!",
     "madeUseless": "Abilitatea {ability} a lui {pokemon} a făcut {move} inutilă!",
     "restoredItsHp": "Abilitatea {ability} i-a refăcut HP-ul lui {pokemon}!",

@@ -44,6 +44,7 @@ public static class Checks
         CraftingFiles.Check(content, found);
         // The Tales (plan 46 · CP11)
         TaleFiles.Check(content, found);
+        LiveMoveFiles.Check(content, found);
         OutbreakFiles.Check(content, found);
         RoyaleTableCheck(found);
         flags.Stale(found);

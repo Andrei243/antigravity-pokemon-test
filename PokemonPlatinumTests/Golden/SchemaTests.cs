@@ -34,6 +34,8 @@ public class SchemaTests
         ("model-options.schema.json", typeof(ImportOptions), "A model file's options (overrides/models/<model>.json)"),
         ("materials.schema.json", typeof(MaterialsFile), "The crafting kit's materials (Data/materials.json)"),
         ("tales.schema.json", typeof(TalesFile), "The Tales' rules (Data/tales.json, plan 46 · CP11)"),
+        // Plan 49 · LB2: the moves of a battle on the clock
+        ("live-moves.schema.json", typeof(PokemonPlatinumEngine.Battle.Live.LiveMovesFile), "The moves of a battle in real time: shapes and times (Data/live-moves.json, plan 49 · LB2)"),
         ("statues.schema.json", typeof(StatueFile), "The hideaways' statues (Data/statues.json)"),
         ("skyplaces.schema.json", typeof(PokemonPlatinumEngine.Overworld.SkyPlacesFile), "The places of the day's tables and finds (Data/skyplaces.json, plan 38 · EX7)"),
         ("recipes.schema.json", typeof(RecipesFile), "The crafting kit's recipes (Data/recipes.json)"),

@@ -53,11 +53,15 @@ public sealed class LiveTimes
         // An ability of the turn's end changes stages for good (Speed Boost, Moody): slower than any bite
         Timed.Ability => 4,
 
-        // What takes a Pokémon out of the fight is the shortest: nobody watches theirs stand still for five seconds more
-        Timed.Sleep or Timed.Freeze or Timed.Confusion or Timed.Yawn => 1.5,
+        // What takes a Pokémon out of the fight is the shortest: nobody watches theirs stand still for five seconds more.
+        // A sleeper is only drowsy (LB2) and a hit wakes it, so its sleep is twice that
+        Timed.Freeze or Timed.Confusion or Timed.Yawn => 1.5,
+        Timed.Sleep => 3,
         Timed.Recharge => 2.5,
         Timed.Truant => 3,
         Timed.SlowStart => 4,
+        // Paralysis's fit and love's are a roll about as often as a Pokémon gets a move off (every two seconds), a little seldomer
+        Timed.Fit or Timed.Love => 3,
 
         // What holds back moves: a cooldown or two of them each
         Timed.Taunt or Timed.HealBlock or Timed.Embargo or Timed.MagnetRise or Timed.Telekinesis => 2.5,
@@ -116,4 +120,62 @@ public sealed class LiveTimes
 
     /// <summary>A wild Pokémon met from behind does nothing for two seconds.</summary>
     public const int OffGuard = 60;
+
+    /// <summary>A Pokémon taken by a fit of its paralysis, or by love, stands a second.</summary>
+    public const int Seized = 30;
+}
+
+/// <summary>
+/// The other numbers of a battle on the clock (plan 49 · LB2), to be judged with the table above once two minds fight
+/// (LB3) and changed here alone: the rule a move's row is written by (<see cref="LiveMoves.ByTheRule"/>; the rows written by
+/// hand hold their own), what lengthens or shortens every battle, and what conditions, abilities and items come to where a
+/// roll or a turn's order was their whole effect. Shares are in hundredths. <c>docs/mechanics/rulings.md</c> has them too.
+/// </summary>
+public static class LiveNumbers
+{
+    // ---------------------------------------------------------------- the rule of a move's row
+
+    /// <summary>A shape's reach past its user, half its width, its wind-up and its way there in seconds.</summary>
+    public static readonly (int Reach, int Half, double WindUp, double Travel) Strike = (120, 55, 0.4, 0), Line = (850, 45, 0.6, 0.33), Fan = (600, 110, 0.65, 0.33),
+        Circle = (700, 130, 0.73, 0.33), Round = (0, 300, 0.67, 0.13), Self = (0, 0, 0.33, 0);
+
+    /// <summary>What each point of accuracy under a hundred puts on the wind-up, in seconds: Thunder's seventy a third of a second.</summary>
+    public const double WindUpPerMiss = 0.011;
+
+    /// <summary>The wind-up of a move that goes first in a turn, and of one that goes last.</summary>
+    public const int QuickShare = 50, SlowShare = 150;
+
+    /// <summary>What a turn spent getting ready comes to, in seconds, before the wind-up.</summary>
+    public const double Gathers = 1.33;
+
+    /// <summary>A second and a half away and a thirtieth more for every point of power; six seconds for a move that only gives something.</summary>
+    public const double CooldownBase = 1.5, CooldownPerPower = 1.0 / 30, StatusCooldown = 6;
+
+    /// <summary>What a power worked out as the move lands counts as (Grass Knot, Flail).</summary>
+    public const int PowerUnknown = 70;
+
+    // ---------------------------------------------------------------- how long a battle is
+
+    /// <summary>Every cooldown, the hand rows' too: above a hundred makes every battle longer.</summary>
+    public const int CooldownShare = 100;
+
+    // ---------------------------------------------------------------- what stood for a roll or the turn's order
+
+    /// <summary>The least and the most a shape's width comes to by accuracy, evasion and all that touches them.</summary>
+    public const int Narrowest = 50, Widest = 150;
+
+    /// <summary>The wind-up of a move its user's ability or item puts first (Prankster, a Quick Claw), and of one they put last (Stall, a Lagging Tail).</summary>
+    public const int Hastened = 50, Lagged = 150;
+
+    /// <summary>How far a confused Pokémon's move goes astray, as the sine and cosine of sixty degrees in thousandths.</summary>
+    public const int StraySine = 866, StrayCosine = 500;
+
+    /// <summary>A drowsy Pokémon's pace, and what its cooldowns come to.</summary>
+    public const int DrowsyPace = 60, DrowsyCooldown = 150;
+
+    /// <summary>What a foe's Pressure puts on the cooldown of a move aimed at it, for each PP it would take.</summary>
+    public const int PressureShare = 25;
+
+    /// <summary>What Spite and a Grudge put on the cooldown of the move they take from, in seconds.</summary>
+    public const double Spite = 6, Grudge = 15;
 }

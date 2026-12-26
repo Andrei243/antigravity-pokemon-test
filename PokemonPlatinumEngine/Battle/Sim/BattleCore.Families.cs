@@ -209,7 +209,8 @@ public sealed partial class BattleCore
             // Focus Punch: the focus is lost once anything hurts its user this turn
             Start = (b, use) =>
             {
-                if (use.User.Turn.PhysicalTaken == 0 && use.User.Turn.SpecialTaken == 0) return true;
+                // (on the clock, since the move was told)
+                if (b.IsLive ? b.struckAt[(int)use.User.Side] < b.liveTold : use.User.Turn.PhysicalTaken == 0 && use.User.Turn.SpecialTaken == 0) return true;
                 b.Say(Text.Of("battle.lostItsFocusAnd", ("user", use.User.Name)));
                 return false;
             }
@@ -376,7 +377,8 @@ public sealed partial class BattleCore
         }
         int mine = user.Pokemon!.Level, theirs = target.Pokemon!.Level;
         bool sure = (target.Volatile.LockOnTurns > 0 && target.Volatile.LockedOnBy == user.Place) || Has(user, "No Guard") || Has(target, "No Guard");
-        bool lands = sure && mine >= theirs || (rng.Roll(RollKind.Accuracy, 100) < use.Move.Accuracy + (mine - theirs) && mine >= theirs);
+        // (on the clock nothing is rolled for it: its price is its wind-up and its time away, plan 49 · LB2)
+        bool lands = (sure || IsLive) && mine >= theirs || (rng.Roll(RollKind.Accuracy, 100) < use.Move.Accuracy + (mine - theirs) && mine >= theirs);
         if (lands)
         {
             hit.OneHitKo = true;

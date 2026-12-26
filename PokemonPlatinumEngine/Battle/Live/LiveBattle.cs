@@ -17,17 +17,24 @@ public sealed class LiveAct
     /// <summary>The move's slot of its user's; −1 for Struggle.</summary>
     public required int Slot { get; init; }
 
-    /// <summary>Its shape as laid: half its width is its user's accuracy's and its target's evasion's by then.</summary>
+    /// <summary>The move of its user's that came to this one (Metronome), and what it multiplies its damage by in tenths.</summary>
+    public Move? Caller { get; init; }
+    public int Tenths { get; init; } = 10;
+
+    /// <summary>Its shape as laid: its width is its user's accuracy's and its target's evasion's by then, its wind-up what hastens or holds it up.</summary>
     public required LiveMove Shape { get; init; }
 
     /// <summary>Where it was told from (a strike's, a line's and a ring's middle), the way it goes, and the spot a circle is round.</summary>
     public required LivePoint From { get; init; }
-    public required LivePoint Way { get; init; }
-    public required LivePoint Spot { get; init; }
+    public required LivePoint Way { get; set; }
+    public required LivePoint Spot { get; set; }
     public required int UserRadius { get; init; }
     public required int Told { get; init; }
 
-    public int LandsAt => Told + Shape.WindUp + Shape.Travel;
+    /// <summary>The tick until which its shape goes after its target: the one it was told at, the one it is ready at, or the one it lands at.</summary>
+    public required int AimsUntil { get; init; }
+
+    public int LandsAt => Told + Shape.Gathers + Shape.WindUp + Shape.Travel;
 
     /// <summary>Whether a body standing at a point has any of itself in the shape.</summary>
     public bool Holds(LivePoint at, int radius)
@@ -135,6 +142,9 @@ public sealed class LiveBattle
     /// <summary>The tick each move of each Pokémon is back at: a Pokémon called back keeps its own, running on.</summary>
     private readonly Dictionary<Pokemon, int[]> ready = new(ReferenceEqualityComparer.Instance);
 
+    /// <summary>Whoever is drowsy, asleep as the rules have it: their cooldowns are longer until they wake.</summary>
+    private readonly HashSet<Pokemon> drowsy = new(ReferenceEqualityComparer.Instance);
+
     /// <summary>When each thing that goes by a rule's time comes to it next, whose it was and how much of it there was when last looked at.</summary>
     private readonly Dictionary<(Timed, Place), (int At, object? Whose, int Count)> timers = new();
 
@@ -152,8 +162,7 @@ public sealed class LiveBattle
         Put(MyBody, new(0, Arena.Radius * 3 / 7), new(0, -1000));
         Put(FoeBody, new(0, -Arena.Radius * 3 / 7), new(0, 1000));
         Core.OpenLive(Times);
-        SeeWhoIsOut(Mine);
-        SeeWhoIsOut(Foe);
+        SeeWhatBecame();
         if (Core.Conditions.Surprised && Core.Rules.BackStrikes) FoeBody.HeldUntil = LiveTimes.OffGuard;
         KeepTheTimers();
         TellWhereTheyStand(always: true);
@@ -194,6 +203,7 @@ public sealed class LiveBattle
             var places = Core.At(Foe).IsActive && Core.At(Mine).IsActive && Core.EffectiveSpeed(Core.At(Foe)) > Core.EffectiveSpeed(Core.At(Mine)) ? new[] { Foe, Mine } : new[] { Mine, Foe };
             foreach (var place in places) Move(place, place == Mine ? Beside() : order.Walk);
             foreach (var place in places) if (!IsOver) CallBack(place);
+            foreach (var place in places) if (!IsOver && BodyOf(place).Act is { } aims) Aim(aims);
             foreach (var place in places) if (!IsOver && BodyOf(place).Act is { } act && act.LandsAt <= Tick) Land(act);
         }
         if (!IsOver) RunTheTimers();
@@ -218,11 +228,11 @@ public sealed class LiveBattle
         return !b.IsHeldToItsMove && ReadyAt(b.Pokemon!, slot) > Tick ? LiveRefusal.Cooldown : LiveRefusal.None;
     }
 
-    /// <summary>A move of a Pokémon's on the clock, as it would be laid now, before anyone's accuracy and evasion.</summary>
+    /// <summary>A move of a Pokémon's on the clock, its row of the table, before anyone's accuracy and evasion. One that isn't meant for the foe as its user makes it needs nobody anywhere (a Curse of anyone's but a Ghost's).</summary>
     public LiveMove ShapeOf(Place place, Move move)
     {
-        var (target, getsReady) = Core.LiveAim(place, move);
-        return LiveMove.Of(move.Data, move.Category, move.Power, target, getsReady);
+        var row = LiveMoves.For(move.Data);
+        return row.Shape == LiveShape.Self || Core.LiveIsAimed(place, move) ? row : row with { Shape = LiveShape.Self, Reach = 0, Half = 0, Travel = 0, Follows = false, Carries = false };
     }
 
     private static Move MoveOf(Pokemon pokemon, int slot) => slot >= 0 && slot < pokemon.Moves.Count ? pokemon.Moves[slot] : new Move(BattleCore.StruggleData);
@@ -280,7 +290,7 @@ public sealed class LiveBattle
             body.CalledAt = Tick;
             return;
         }
-        if (order.Dodge is { } way && way != default && body.Act == null && Tick >= body.HeldUntil && Tick >= body.DodgeReady && CanStir(b))
+        if (order.Dodge is { } way && way != default && body.Act == null && Tick >= body.HeldUntil && Tick >= body.DodgeReady && !IsFrozen(b) && !IsDrowsy(b))
         {
             body.DodgeWay = way;
             body.DodgesUntil = Tick + LiveTimes.Dodge;
@@ -294,8 +304,11 @@ public sealed class LiveBattle
         }
     }
 
-    /// <summary>Awake and not frozen: able to walk at all.</summary>
-    private static bool CanStir(Battler b) => b.Pokemon!.Status is not (StatusCondition.Sleep or StatusCondition.Freeze);
+    /// <summary>A frozen Pokémon doesn't walk or side-step at all, and uses only what thaws it, from where it stands.</summary>
+    private static bool IsFrozen(Battler b) => b.Pokemon!.Status == StatusCondition.Freeze;
+
+    /// <summary>What sleep is here (decision 8): slower, its cooldowns longer, no side-step, until its time is up or a hit wakes it.</summary>
+    private static bool IsDrowsy(Battler b) => b.Pokemon!.Status == StatusCondition.Sleep;
 
     /// <summary>A Pokémon's tick on its feet: a side-step, the way to the reach of the move it was told, or where it would walk by itself.</summary>
     private void Move(Place place, LivePoint walk)
@@ -308,12 +321,14 @@ public sealed class LiveBattle
             Shift(body, body.DodgeWay, 22);
             return;
         }
-        if (body.Act != null || body.Calling >= 0 || Tick < body.HeldUntil || !CanStir(b)) return;
+        if (body.Act != null || body.Calling >= 0 || Tick < body.HeldUntil) return;
 
         var foe = Across(place);
         bool held = Core.At(foe).IsActive && (place != Mine || Locked);
         var toFoe = body.At.WayTo(BodyOf(foe).At, body.Facing);
-        if (held) body.Facing = toFoe;
+        bool stuck = IsFrozen(b);
+        // (what a frozen Pokémon tells goes the foe's way all the same)
+        if (held && (!stuck || body.Ordered > 0)) body.Facing = toFoe;
         int pace = Pace(b);
         if (body.Ordered > 0)
         {
@@ -325,12 +340,12 @@ public sealed class LiveBattle
                 var move = MoveOf(b.Pokemon!, slot);
                 var shape = ShapeOf(place, move);
                 int near = shape.From(body.Radius, BodyOf(foe).Radius), gap = body.At.DistanceTo(BodyOf(foe).At);
-                if (!held || gap <= near) Tell(place, slot, move, shape, held);
+                if (!held || stuck || gap <= near) Tell(place, slot, move, shape, held);
                 else Shift(body, toFoe, Math.Min(pace, gap - near + 1));
                 return;
             }
         }
-        if (walk == default) return;
+        if (walk == default || stuck) return;
         if (!held) body.Facing = walk;
         Shift(body, walk, pace);
     }
@@ -341,11 +356,15 @@ public sealed class LiveBattle
 
     /// <summary>
     /// How far a Pokémon walks in a tick: 1.8 metres a second and 2.4 centimetres a second more for each point of base
-    /// Speed, times what the battle has made of its Speed (stages, paralysis, a tailwind), from a half to twice.
+    /// Speed, times what the battle has made of its Speed (stages, paralysis, a tailwind), from a half to twice. In a Trick
+    /// Room each walks at the other's pace; the drowsy are slower than either.
     /// </summary>
     private int Pace(Battler b)
     {
+        var walker = b;
+        if (Core.Field.TrickRoom && Core.At(Across(b.Place)) is { IsActive: true } other) b = other;
         int plain = 600 + b.Pokemon!.Species.BaseSpeed * 8, share = Math.Clamp(Core.EffectiveSpeed(b) * 1000 / Math.Max(1, b.Pokemon.Speed), 500, 2000);
+        if (IsDrowsy(walker)) share = share * LiveNumbers.DrowsyPace / 100;
         return Math.Max(1, (int)((long)plain * share / 100_000));
     }
 
@@ -364,22 +383,75 @@ public sealed class LiveBattle
 
     // ---------------------------------------------------------------- moves
 
-    /// <summary>A move is told: its shape is laid on the ground, and there it will land.</summary>
+    /// <summary>
+    /// A move is told: its shape is laid on the ground, and there it will land. One that gets ready first does so now, its
+    /// shape following the foe meanwhile; one that can't miss follows until it lands; one that comes to another (Metronome)
+    /// is the other from here on.
+    /// </summary>
     private void Tell(Place place, int slot, Move move, LiveMove shape, bool held)
     {
         var body = BodyOf(place);
-        var (me, target) = (Core.At(place), Core.At(Across(place)));
-        // Accuracy and evasion are the shape's width (decision 5), by the stages' own table, from half to half as much again
-        if (shape.Half > 0 && target.IsActive)
-            shape = shape with { Half = shape.Half * Math.Clamp(Formulas.HitRate(100, me.Pokemon!.StatStages.GetValueOrDefault(StatType.Accuracy), target.Pokemon!.StatStages.GetValueOrDefault(StatType.Evasion)), 50, 150) / 100 };
+        var user = Core.At(place).Pokemon!;
+        body.Ordered = 0;
+
+        Move? caller = null;
+        int tenths = 10;
+        // (a Metronome may come to a Nature Power, which comes to another again)
+        while (BattleCore.LiveCalls(move.Data))
+        {
+            if (Core.LiveCall(place, move, BodyOf(Across(place)).Act?.Move) is not { } called)
+            {
+                body.HeldUntil = Tick + LiveTimes.Recovers;
+                PutAway(place, user, slot, shape.Cooldown);
+                return;
+            }
+            var before = shape;
+            (caller, move, tenths) = (caller ?? move, new Move(called.Move), called.Tenths);
+            shape = ShapeOf(place, move);
+            // Nobody walked up to the foe for it, so a strike goes as far as it must
+            if (shape.Shape == LiveShape.Strike) shape = shape with { Reach = Math.Max(shape.Reach, body.At.DistanceTo(BodyOf(Across(place)).At)), Carries = true };
+            shape = shape with { WindUp = before.WindUp + shape.WindUp, Cooldown = Math.Max(before.Cooldown, shape.Cooldown) };
+        }
+
+        // Accuracy and evasion are the shape's width (decision 5), and what can't miss goes after its target
+        if (shape.Shape != LiveShape.Self)
+        {
+            var (width, sure) = Core.LiveAimOf(place, move, BodyOf(Across(place)).Act != null);
+            shape = shape with { Half = shape.Half * width / 100, Follows = shape.Follows || sure };
+        }
+        shape = shape with { WindUp = Math.Max(1, shape.WindUp * Core.LiveHaste(place, caller ?? move) / 100) };
+
+        // Confusion sends it off to one side of where it was meant to go, and there it stays
+        var way = body.Facing;
+        int off = held ? body.At.DistanceTo(BodyOf(Across(place)).At) : shape.Reach / 2;
+        int astray = shape.Shape is LiveShape.Strike or LiveShape.Line or LiveShape.Circle ? Core.LiveStrays(place) : 0;
+        if (astray != 0) way = body.Facing = new((way.X * LiveNumbers.StrayCosine - way.Z * LiveNumbers.StraySine * astray) / 1000, (way.X * LiveNumbers.StraySine * astray + way.Z * LiveNumbers.StrayCosine) / 1000);
+
+        if (!Core.LiveGathers(place, move)) shape = shape with { Gathers = 0 };
         var act = new LiveAct
         {
-            Who = place, User = me.Pokemon!, Move = move, Slot = slot, Shape = shape, From = body.At, Way = body.Facing, UserRadius = body.Radius, Told = Tick,
-            Spot = shape.Shape != LiveShape.Circle ? body.At : held ? BodyOf(Across(place)).At : body.At.Along(body.Facing, shape.Reach / 2)
+            Who = place, User = user, Move = move, Slot = slot, Caller = caller, Tenths = tenths, Shape = shape, From = body.At, Way = way, UserRadius = body.Radius, Told = Tick,
+            Spot = shape.Shape != LiveShape.Circle ? body.At : body.At.Along(way, Math.Min(off, shape.Reach)),
+            AimsUntil = !held || astray != 0 || shape.Shape is LiveShape.Self or LiveShape.Round ? Tick
+                : shape.Follows ? Tick + shape.Gathers + shape.WindUp + shape.Travel : Tick + shape.Gathers
         };
         body.Act = act;
-        body.Ordered = 0;
-        Core.Note(new WindingUp(place, move.Data.Name, move.Type, shape.Shape, act.Spot.X, act.Spot.Z, act.Way.X, act.Way.Z, shape.Reach, shape.Half, shape.WindUp, shape.Travel));
+        Core.Note(new WindingUp(place, move.Data.Name, move.Type, shape.Shape, act.Spot.X, act.Spot.Z, act.Way.X, act.Way.Z, shape.Reach, shape.Half, shape.WindUp, shape.Travel, shape.Gathers, act.AimsUntil == act.LandsAt && shape.Follows));
+        SeeWhatBecame();
+    }
+
+    /// <summary>A shape that still goes after its target is brought to where it stands now, as far as the move reaches.</summary>
+    private void Aim(LiveAct act)
+    {
+        if (act.AimsUntil <= act.Told || Tick > act.AimsUntil) return;
+        var body = BodyOf(act.Who);
+        if (Core.At(Across(act.Who)).IsActive)
+        {
+            var target = BodyOf(Across(act.Who)).At;
+            act.Way = body.Facing = act.From.WayTo(target, act.Way);
+            if (act.Shape.Shape == LiveShape.Circle) act.Spot = act.From.Along(act.Way, Math.Min(act.Shape.Reach, act.From.DistanceTo(target)));
+        }
+        if (Tick == act.AimsUntil && Tick < act.LandsAt) Core.Note(new Laid(act.Who, act.Spot.X, act.Spot.Z, act.Way.X, act.Way.Z));
     }
 
     private void Land(LiveAct act)
@@ -391,22 +463,63 @@ public sealed class LiveBattle
         body.HeldUntil = Tick + LiveTimes.Recovers;
 
         bool aimed = act.Shape.Shape != LiveShape.Self, there = Core.At(other).IsActive;
-        bool under = aimed && there && act.Holds(theirs.At, theirs.Radius), stepping = Tick < theirs.DodgesUntil;
+        // Whoever is up in the air or underground is under no shape but a move's that goes there after them
+        bool under = aimed && there && act.Holds(theirs.At, theirs.Radius) && !Core.LiveIsAway(other, act.Move), stepping = Tick < theirs.DodgesUntil;
         bool reaches = under && !stepping;
         // The trainer is in a wild Pokémon's way as well (decision 7), and never comes to harm by it
         bool trainer = aimed && act.Who == Foe && !Core.IsTrainerBattle && act.Holds(Trainer.At, Trainer.Radius);
         Core.Note(new Landed(act.Who, act.Move.Data.Name, reaches, trainer));
         if (aimed && there && !reaches) Core.Note(new Dodged(other, act.Move.Data.Name, theirs.DodgesUntil > act.Told));
-        if (act.Slot >= 0)
-        {
-            if (!ready.TryGetValue(act.User, out var back) || back.Length <= act.Slot) ready[act.User] = back = Grown(back, act.Slot + 1);
-            back[act.Slot] = Tick + act.Shape.Cooldown;
-            Core.Note(new Cooldown(act.Who, act.Slot, act.Shape.Cooldown));
-        }
+        PutAway(act.Who, act.User, act.Slot, act.Shape.Cooldown * (100 + (aimed ? Core.LivePressure(other) * LiveNumbers.PressureShare : 0)) / 100);
         if (trainer) StrikeTheTrainer();
-        // Aimed at a place nobody stands in, it is only spent
-        if (!aimed || there) Core.LiveUse(act.Who, act.Move, reaches, theirs.Act?.Move);
+        if (act.Shape.Carries) Carry(act);
+        // Meant for somebody and nobody stands there any more, it is only spent, whatever its shape (a Psych Up looks at the foe)
+        if (there || !Core.LiveIsAimed(act.Who, act.Move)) Core.LiveUse(act.Who, act.Move, reaches || !aimed, theirs.Act?.Move, act.Told, act.Caller, act.Tenths);
+        else Core.LiveSpent(act.Who);
         SeeWhatBecame();
+    }
+
+    /// <summary>Its user goes with a move that carries it: to the circle, or down the band as far as whoever is in its way.</summary>
+    private void Carry(LiveAct act)
+    {
+        var body = BodyOf(act.Who);
+        var goal = act.Shape.Shape == LiveShape.Circle ? act.Spot : act.From.Along(act.Way, act.Shape.Reach);
+        int far = body.At.DistanceTo(goal);
+        var way = body.At.WayTo(goal, act.Way);
+        // A stride at a time, so that it stops where it runs into someone and isn't set down past them
+        for (int gone = 0; gone < far; gone += 20)
+        {
+            var was = body.At;
+            Shift(body, way, Math.Min(20, far - gone));
+            if (body.At.DistanceTo(was) < 10) break;
+        }
+    }
+
+    /// <summary>A Pokémon's move is away for so long from now; longer while it is drowsy.</summary>
+    private void PutAway(Place who, Pokemon user, int slot, int ticks)
+    {
+        if (slot < 0) return;
+        if (drowsy.Contains(user)) ticks = ticks * LiveNumbers.DrowsyCooldown / 100;
+        BackAt(user, slot + 1)[slot] = Tick + ticks;
+        Core.Note(new Cooldown(who, slot, ticks));
+    }
+
+    private int[] BackAt(Pokemon pokemon, int slots)
+    {
+        if (!ready.TryGetValue(pokemon, out var back) || back.Length < slots) ready[pokemon] = back = Grown(back, slots);
+        return back;
+    }
+
+    /// <summary>Whoever has just fallen asleep, or woken, has what is left of each cooldown drawn out, or in again.</summary>
+    private void Stretch(Place who, Pokemon pokemon, int by, int over)
+    {
+        var back = BackAt(pokemon, 0);
+        for (int slot = 0; slot < Math.Min(back.Length, pokemon.Moves.Count); slot++)
+        {
+            if (back[slot] <= Tick) continue;
+            back[slot] = Tick + Math.Max(1, (back[slot] - Tick) * by / over);
+            Core.Note(new Cooldown(who, slot, back[slot] - Tick));
+        }
     }
 
     private static int[] Grown(int[]? was, int length)
@@ -438,9 +551,19 @@ public sealed class LiveBattle
         if (Core.At(place).Pokemon == act.User && Core.At(place).IsActive) Core.LiveBroken(place);
     }
 
-    /// <summary>After anything the rules carried out: whoever flinched, fell, fell asleep or left has lost what they were getting ready.</summary>
+    /// <summary>
+    /// After anything the rules carried out: whoever flinched, was taken by a fit, fell, fell asleep, was frozen, was kept
+    /// from their move (a Taunt) or left has lost what they were getting ready.
+    /// </summary>
     private void SeeWhatBecame()
     {
+        foreach (var (who, move, ticks) in Core.LiveSetBacks())
+        {
+            if (Core.At(who).Pokemon is not { } theirs || theirs.Moves.FindIndex(m => m.Data == move) is not (>= 0 and var slot)) continue;
+            int from = Math.Max(Tick, ReadyAt(theirs, slot));
+            BackAt(theirs, slot + 1)[slot] = from + ticks;
+            Core.Note(new Cooldown(who, slot, from + ticks - Tick));
+        }
         if (IsOver) return;
         foreach (var place in new[] { Mine, Foe })
         {
@@ -451,7 +574,23 @@ public sealed class LiveBattle
                 Break(place);
                 body.HeldUntil = Math.Max(body.HeldUntil, Tick + LiveTimes.Flinch);
             }
-            if (body.Act is { } act && (!b.IsActive || b.Pokemon != act.User || Core.LiveRefusalOf(place, act.Move) is LiveRefusal.Asleep or LiveRefusal.Frozen)) Break(place);
+            if (Core.LiveSeized(place) && b.IsActive)
+            {
+                Break(place);
+                body.HeldUntil = Math.Max(body.HeldUntil, Tick + LiveTimes.Seized);
+            }
+            if (b.IsActive && b.Pokemon is { } p && IsDrowsy(b) != drowsy.Contains(p))
+            {
+                if (drowsy.Remove(p)) Stretch(place, p, 100, LiveNumbers.DrowsyCooldown);
+                else
+                {
+                    drowsy.Add(p);
+                    Stretch(place, p, LiveNumbers.DrowsyCooldown, 100);
+                    // Falling asleep breaks the wind-up it catches; what a sleeper tells afterwards goes on
+                    if (body.Act?.User == p) Break(place);
+                }
+            }
+            if (body.Act is { } act && (!b.IsActive || b.Pokemon != act.User || IsFrozen(b) && !act.Move.Data.ThawsUser || Core.LiveStopped(place, act.Caller ?? act.Move))) Break(place);
             SeeWhoIsOut(place);
         }
     }
