@@ -399,7 +399,8 @@ internal sealed class MapScene
             return packed;
         }
 
-        if (round) ground = FineArt.Upscale(ground, ground.Width * ground.Height <= 600_000 ? 4 : 2);
+        // (under a floor of the room's own make the baked one is never seen)
+        if (round && (map.HasRelief || !OpenWorld.OpenMonumentArt.HasShell(map))) ground = FineArt.Upscale(ground, ground.Width * ground.Height <= 600_000 ? 4 : 2);
         prepared.Own.Add((ground.ToImage(), false, Packed((groundMesh, MeshPass.Ground))));
         if (waterMask != null && waterMesh.VertexCount > 0)
             prepared.Own.Add((waterMask.ToImage(), false, Packed((waterMesh, MeshPass.Water))));

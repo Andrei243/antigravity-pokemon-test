@@ -67,6 +67,15 @@ internal sealed class ArtSheet
         if (width % 4 != 0 || height % 4 != 0) throw new ArgumentException($"Art '{key}' is {width}x{height}; a fine face's sides are multiples of four.");
         var canvas = new PixelCanvas(width, height);
         paint(canvas);
+        return LayFine(key, canvas);
+    }
+
+    /// <summary>A fine face painted already, by whoever keeps it for more than one sheet: it is read from here on, never written.</summary>
+    public Art LayFine(string key, PixelCanvas canvas)
+    {
+        if (byKey.TryGetValue(key, out var found)) return found;
+        int width = canvas.Width, height = canvas.Height;
+        if (width % 4 != 0 || height % 4 != 0) throw new ArgumentException($"Art '{key}' is {width}x{height}; a fine face's sides are multiples of four.");
         if (FineBy == 4) return Place(key, width / 4, height / 4, canvas);
         return Place(key, width, height, canvas);
     }

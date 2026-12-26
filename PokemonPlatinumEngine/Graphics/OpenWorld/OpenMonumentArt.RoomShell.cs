@@ -164,8 +164,21 @@ internal static partial class OpenMonumentArt
 
         private static Color Tint(Color c, float f) => f <= 1f ? new((byte)(c.R * f), (byte)(c.G * f), (byte)(c.B * f), c.A) : PixelCanvas.Mix(c, Hue(255, 250, 238), Math.Clamp(f - 1f, 0f, 1f));
 
-        private Art Lay(string key, int width, int height, Func<int, int, Color> at) => kit.Sheet.PaintAt("room." + key, width, height, c =>
-            System.Threading.Tasks.Parallel.For(0, c.Height, y => { for (int x = 0; x < c.Width; x++) c.SetRaw(x, y, at(x, y)); }));
+        // What the rooms' surfaces are painted with, kept from room to room: a room's door opens on them ready
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, PixelCanvas> painted = new();
+        private const int MostPainted = 260;
+
+        private Art Lay(string key, int width, int height, Func<int, int, Color> at)
+        {
+            if (!painted.TryGetValue(key, out var canvas))
+            {
+                var fresh = new PixelCanvas(width, height);
+                System.Threading.Tasks.Parallel.For(0, height, y => { for (int x = 0; x < width; x++) fresh.SetRaw(x, y, at(x, y)); });
+                if (painted.Count >= MostPainted) painted.Clear();
+                painted[key] = canvas = fresh;
+            }
+            return kit.Sheet.LayFine("room." + key, canvas);
+        }
 
         private Art Plain() => Lay("plain", 16, 16, (_, _) => White);
 
