@@ -4177,7 +4177,8 @@
     "action": {
       "Up": "Sus", "Down": "Jos", "Left": "Stânga", "Right": "Dreapta", "Confirm": "Confirmă, vorbește, citește", "Cancel": "Înapoi", "Menu": "Meniu",
       "Run": "Fugă (ținut apăsat)", "Item": "Obiect înregistrat", "Poketch": "Scoate sau ascunde Pokétch-ul", "PoketchApp": "Următoarea aplicație Pokétch",
-      "PoketchTouch": "Atinge Pokétch-ul", "PageLeft": "Pagina înapoi", "PageRight": "Pagina înainte", "Fullscreen": "Ecran complet", "Mute": "Sunet pornit sau oprit", "Screenshot": "Fă o captură de ecran", "Report": "Scrie un raport de reluat", "Photo": "Modul foto", "Mount": "Urcă sau coboară", "LetsGo": "Hai, la luptă, sau aruncă o minge"
+      "PoketchTouch": "Atinge Pokétch-ul", "PageLeft": "Pagina înapoi", "PageRight": "Pagina înainte", "Fullscreen": "Ecran complet", "Mute": "Sunet pornit sau oprit", "Screenshot": "Fă o captură de ecran", "Report": "Scrie un raport de reluat", "Photo": "Modul foto", "Mount": "Urcă sau coboară", "LetsGo": "Hai, la luptă, sau aruncă o minge",
+      "LiveTarget": "Ține adversarul în vizor sau dă-i drumul", "LiveMove1": "Prima mișcare, în timp real", "LiveMove2": "A doua mișcare, în timp real", "LiveMove3": "A treia mișcare, în timp real", "LiveMove4": "A patra mișcare, în timp real", "LiveDodge": "Pas în lateral, în timp real"
     },
     "page": {
       "title": "COMENZI",
@@ -7016,6 +7017,9 @@
       "stepPuddle": "Un plescăit sub picior",
       "stepShallows": "Apa clipocește",
       "stepMud": "Plescăie noroiul",
+      "liveDodge": "Un pas în lateral",
+      "liveReady": "O mișcare a revenit",
+      "liveTrainerHit": "Antrenorul e lovit",
       "doorOpen": "Se deschide o ușă",
       "doorClose": "Se închide o ușă",
       "doorSlide": "Ușile de sticlă se deschid",
@@ -8916,6 +8920,14 @@
       "later": "Ceva mai târziu...",
       "against": "Lupta lui {player} cu {foe}"
     }
+  },
+  "liveBattle": {
+    "dodge": "EVITĂ",
+    "stunned": "AMEȚIT",
+    "trainer": "ANTRENOR LOVIT",
+    "hold": "ȚINE ADVERSARUL",
+    "letGo": "DĂ-I DRUMUL",
+    "speaks": "{speaker}: {line}"
   },
   "voiceWords": {
     "rivalOfPattern": "lui {rival}",

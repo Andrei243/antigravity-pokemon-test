@@ -50,6 +50,9 @@ public static partial class SoundBank
     /// <summary>Every sound the bank makes, by name: what <c>AudioManager.PlaySound</c> and a script's <c>sound</c> may ask for.</summary>
     public static readonly string[] Names = Entries.Select(e => e.Name).ToArray();
 
+    /// <summary>Sounds nothing in the game plays yet, which the jukebox leaves out: a battle's in real time, until plan 49 · LB5 starts one (it empties this).</summary>
+    public static readonly IReadOnlySet<string> NotHeardYet = new HashSet<string> { "live_dodge", "live_ready", "live_trainer_hit" };
+
     private static readonly ConcurrentDictionary<string, SoundSample> Made = new(StringComparer.OrdinalIgnoreCase);
 
     public static bool Exists(string name) => Array.FindIndex(Names, n => n.Equals(name, StringComparison.OrdinalIgnoreCase)) >= 0;

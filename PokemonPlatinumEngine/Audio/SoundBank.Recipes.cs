@@ -106,6 +106,9 @@ public static partial class SoundBank
         Add("ball_click", SoundGroup.Battle, "SEQ_SE_DP_GETTING", "The ball clicks shut: caught.");
         Add("ball_break", SoundGroup.Battle, null, "The ball bursts open: the Pokémon broke free.");
         Add("ball_critical", SoundGroup.Battle, null, "A critical capture (plan 40 · GE5): the ball rattles in the air as it shuts, with a bright metal ring.");
+        Add("live_dodge", SoundGroup.Battle, null, "A battle in real time (plan 49 · LB4): a Pokémon side-steps, with a short whoosh.");
+        Add("live_ready", SoundGroup.Battle, null, "A battle in real time: a move of the player's Pokémon has come back.");
+        Add("live_trainer_hit", SoundGroup.Battle, null, "A battle in real time: a wild Pokémon's move takes the player's trainer in.");
         Add("hit_normal", SoundGroup.Battle, "SEQ_SE_DP_KOUKA_M", "A hit lands.");
         Add("hit_super", SoundGroup.Battle, "SEQ_SE_DP_KOUKA_H", "A super-effective hit lands.");
         Add("hit_weak", SoundGroup.Battle, "SEQ_SE_DP_KOUKA_L", "A not very effective hit lands.");
@@ -759,6 +762,25 @@ public static partial class SoundBank
                 d.Bell(0.3f, 0.3f, N(100), 3.5f, 1.4f, 0.3f);
                 d.Bell(0.34f, 0.26f, N(107), 3.5f, 1.4f, 0.18f);
                 return Finish(d.S, 0.42f);
+            case "live_dodge":
+                // A body gone past: air rushing by, up and away, over a soft push of the feet
+                d = new SoundDesign(0.26f, 0x1D0Du);
+                d.Noise(0, 0.22f, Filter.Band, 700f, 2600f, 0.75f, 1.4f, 0.35f, 1.8f);
+                d.Tone(0, 0.05f, Wave.Sine, 150f, 90f, 0.35f, 0.02f, 3f);
+                return Finish(d.S, 0.3f);
+            case "live_ready":
+                // A tick and a small bright note: it can be told again
+                d = new SoundDesign(0.16f, 0x4EADu);
+                d.Noise(0, 0.01f, Filter.Band, 3800f, 3800f, 0.5f, 6f, 0.1f, 2f);
+                d.Bell(0.005f, 0.15f, N(93), 2.01f, 0.8f, 0.3f);
+                return Finish(d.S, 0.36f);
+            case "live_trainer_hit":
+                // A dull knock with the breath gone out of it: a person's, not a Pokémon's
+                d = new SoundDesign(0.24f, 0x7A17u);
+                d.Tone(0, 0.2f, Wave.Sine, 130f, 48f, 0.85f, 0.02f, 2f);
+                d.Noise(0, 0.08f, Filter.Low, 1400f, 500f, 0.6f, 0.8f, 0.02f, 2.5f);
+                d.Noise(0.06f, 0.14f, Filter.Band, 1100f, 700f, 0.25f, 1.2f, 0.2f, 2f);
+                return Finish(d.S, 0.45f);
             case "hit_normal":
                 // A blow: a low body dropping and a slap of noise
                 d = new SoundDesign(0.17f, 0xA511E9B3u);

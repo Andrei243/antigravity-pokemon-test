@@ -27,7 +27,7 @@ public class JukeboxTests
     public void EverySongSoundCryModeAndBedIsListed()
     {
         Assert.Equal(MusicLibrary.Ids.OrderBy(i => i, StringComparer.Ordinal), JukeboxScreen.Songs(Nothing).Select(e => e.Id));
-        Assert.Equal(SoundBank.Names, JukeboxScreen.Sounds().Select(e => e.Id));
+        Assert.Equal(SoundBank.Names.Where(n => !SoundBank.NotHeardYet.Contains(n)), JukeboxScreen.Sounds().Select(e => e.Id));
         Assert.Equal(Enum.GetNames<CryMode>(), JukeboxScreen.Cries().Select(e => e.Id));
         Assert.Equal(Enum.GetNames<AmbienceBed>(), JukeboxScreen.Beds().Select(e => e.Id));
         Assert.All(JukeboxScreen.Sounds().Concat(JukeboxScreen.Cries()).Concat(JukeboxScreen.Beds()), e => Assert.True(e.Unlocked));
