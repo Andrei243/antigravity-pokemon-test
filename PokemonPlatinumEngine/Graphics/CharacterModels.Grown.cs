@@ -52,7 +52,7 @@ internal static partial class CharacterModels
     public const float GrownMeshCell = 1f / 144f;
 
     /// <summary>How far out a grown body's outline shell stands, in model units.</summary>
-    public const float GrownOutlineThickness = 0.008f;
+    public const float GrownOutlineThickness = 0.0042f;
 
     /// <summary>Over how far a grown body's bone weights blend round a joint.</summary>
     public const float GrownWeightBlend = 0.03f;

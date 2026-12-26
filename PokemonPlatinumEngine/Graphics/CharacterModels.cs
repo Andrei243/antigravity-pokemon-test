@@ -242,7 +242,7 @@ internal sealed class CharacterRig
 internal static partial class CharacterModels
 {
     /// <summary>Outline of the 3D characters in battle, in model units.</summary>
-    public const float OutlineThickness = 0.009f;
+    public const float OutlineThickness = 0.0065f;
 
     /// <summary>Mesh cell size: about a hundredth of a character's height.</summary>
     public const float MeshCell = 1f / 112f;

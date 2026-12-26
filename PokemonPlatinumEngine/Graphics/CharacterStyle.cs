@@ -18,6 +18,12 @@ internal enum HairCut { Short, Spiky, Long, Swept, Afro, Bun, Braids, Bunches, B
 /// </summary>
 internal enum BodyBuild { Kid, Adult, Little, Elder, Teen, Grown, GrownBroad, Child, GrownElder }
 
+/// <summary>
+/// What a garment from a file is woven or printed as (style guide, "Characters from files", "Fabrics"): drawn by the
+/// people's shader over the garment's own colour. At most eight, since a vertex keeps it in three bits.
+/// </summary>
+internal enum Fabric { Plain, Pinstripe, Check, Knit, Denim, Tweed, Print, Herringbone }
+
 /// <summary>Something a person holds (plan 11 · C3; style guide, "Characters", "The second trainers' parts").</summary>
 internal enum HeldProp { None, Rod, Parasol, Guitar, Net, Pickaxe, FloatRing, Camera }
 
@@ -115,6 +121,9 @@ internal sealed class CharacterStyle
     /// <summary>What the person holds (plan 11 · C3), in its own colour or the thing's.</summary>
     public HeldProp Holds;
     public Color? PropColor;
+
+    /// <summary>What the top and what is worn below are made of (style guide, "Characters from files", "Fabrics"); left out, the garment's own (<see cref="CharacterFiles.FabricOf"/>).</summary>
+    public Fabric? TopFabric, BottomFabric;
 
     /// <summary>How they stand (style guide, "Characters", "Manners"); left out, the rule's (<see cref="Manners.Of"/>).</summary>
     public Manner? Manner;

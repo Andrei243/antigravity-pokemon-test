@@ -119,57 +119,62 @@ def arc(x, y, w, h, thick, zone, steps=5, both=True, eps=0.005):
         patch(x + tm * w, y + h * (1 - tm * tm), (seg, thick), zone, turn=turn, both=both, rings=2, segs=10, eps=eps)
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import people_eyes
+from sculptkit import polygon
+
+
 def eye_open(wide=False):
-    def colour(u, v):
-        c = np.tile(K, (len(u), 1))                                               # the lid's dark rim, heavier above
-        c[(u / 0.9) ** 2 + ((v + 0.12) / 0.8) ** 2 < 1] = W                       # the white
-        c[(u / 0.8) ** 2 + ((v + 0.1) / 0.8) ** 2 < 1] = P                        # the iris
-        c[((u / 0.8) ** 2 + ((v + 0.1) / 0.8) ** 2 < 1) & (v < -0.56)] = A        # lighter below
-        c[(u / 0.36) ** 2 + ((v - 0.02) / 0.44) ** 2 < 1] = THIRD                 # the pupil
-        c[((u / 0.8) ** 2 + ((v + 0.1) / 0.8) ** 2 < 1) & (v > 0.46)] = THIRD     # the lid's shade on the iris
-        c[((u + 0.34) / 0.28) ** 2 + ((v - 0.36) / 0.26) ** 2 < 1] = W            # two highlights
-        c[((u - 0.34) / 0.14) ** 2 + ((v + 0.44) / 0.13) ** 2 < 1] = W
-        return c
-    k = 1.12 if wide else 1.0
-    patch(EYE_X, EYE_Y, (EW * k, EH * k), colour, rings=10, segs=28)
+    """An eye a side (people_eyes): a chibi face's are tall, the iris most of them."""
+    k = 1.1 if wide else 1.0
+    shape = dict(up=0.86 if wide else 0.76, low=0.86, lift=0.05, square=2.3)
+    for side in (1, -1):
+        colour, ring = people_eyes.eye(side, shape, iris=(0.66, 0.74) if wide else (0.74, 0.80), at=(-0.03, 0.0), lash=(0.12, 0.09), wing=(1.1, 0.34),
+                                       light=((-0.27, 0.30, 0.21, 0.19), (0.26, -0.34, 0.1, 0.09)))
+        patch(side * EYE_X, EYE_Y, (EW * k * 1.12, EH * k * 1.02), colour, both=False, rings=30, segs=96, outline=ring)
+
+
+def tapered(x, y, half, zone, turn, **kw):
+    """A stroke that is full at its inner end and runs out to a point at its outer."""
+    patch(x, y, half, zone, turn=turn, outline=polygon([(-1, -0.35), (-0.94, 0.55), (-0.5, 0.9), (0.15, 0.85), (1, 0.05), (0.1, -0.15), (-0.5, -0.5)]), mirror_outline=True, rings=4, segs=40, **kw)
 
 
 if want("face"):
     S = "body.head"
     eye_open(); piece("face.eyes.open", "eyes", surface=S)
     eye_open(True); piece("face.eyes.wide", "eyes", surface=S)
-    arc(EYE_X, EYE_Y - EH * 0.35, EW * 1.05, EH * 0.42, 0.0055, K, steps=5)       # shut: a lid curving down
+    arc(EYE_X, EYE_Y - EH * 0.2, EW * 1.0, -EH * 0.34, 0.0052, K, steps=9)       # shut: the lid down, its line curving under
     piece("face.eyes.shut", "eyes", surface=S)
 
     # Lashes, for the looks that have them: two ticks at each eye's outer corner
     for nm, k, dy in (("open", 1.0, 0.0), ("wide", 1.12, 0.0), ("shut", 1.0, -EH * 0.5)):
-        patch(EYE_X + EW * k * 0.95, EYE_Y + EH * k * 0.5 + dy, (0.014, 0.005), K, turn=0.6, rings=2, segs=10, eps=0.006)
-        patch(EYE_X + EW * k * 1.05, EYE_Y + EH * k * 0.2 + dy, (0.012, 0.0045), K, turn=0.3, rings=2, segs=10, eps=0.006)
+        tapered(EYE_X + EW * k * 1.16, EYE_Y + EH * k * 0.46 + dy, (0.015, 0.005), K, 0.55, eps=0.006)
+        tapered(EYE_X + EW * k * 1.02, EYE_Y + EH * k * 0.70 + dy, (0.013, 0.0045), K, 0.85, eps=0.006)
         piece("face.lashes." + nm, "eyes", surface=S)
 
     BY = EYE_Y + EH + 0.022
-    brows = {"Neutral": (0.0, 0.0), "Happy": (0.006, 0.05), "Surprised": (0.016, 0.0), "Sad": (0.0, -0.32), "Angry": (-0.006, 0.38)}
+    brows = {"Neutral": (0.0, -0.06), "Happy": (0.006, 0.05), "Surprised": (0.016, 0.0), "Sad": (0.0, -0.32), "Angry": (-0.006, 0.38)}
     for nm, (lift, turn) in brows.items():
-        patch(EYE_X, BY + lift, (EW * 0.95, 0.0065), P, turn=turn, rings=2, segs=12, eps=0.005)
+        tapered(EYE_X + 0.004, BY + lift, (EW * 1.05, 0.0078), P * 0.7 + SHADE * 0.3, turn, eps=0.005)
         piece("face.brows." + nm, "brows", surface=S)
 
     MY = EYE_Y - EH - 0.036
     LIP, DARK_MOUTH, TONGUE = "#96404A", "#5A2630", "#E88A8E"
-    arc(0, MY - 0.004, 0.022, -0.006, 0.0042, LIP, steps=3, both=False)
+    arc(0, MY - 0.004, 0.022, -0.006, 0.0032, LIP, steps=7, both=False)
     piece("face.mouth.Neutral", "", colours="true", surface=S)
-    arc(0, MY + 0.004, 0.034, -0.016, 0.0048, LIP, steps=5, both=False)
+    arc(0, MY + 0.004, 0.034, -0.016, 0.0036, LIP, steps=9, both=False)
     piece("face.mouth.Happy", "", colours="true", surface=S)
     patch(0, MY - 0.004, (0.014, 0.017), DARK_MOUTH, both=False, rings=4, segs=16)
     piece("face.mouth.Surprised", "", colours="true", surface=S)
-    arc(0, MY - 0.012, 0.024, 0.01, 0.0042, LIP, steps=4, both=False)
+    arc(0, MY - 0.012, 0.024, 0.01, 0.0034, LIP, steps=7, both=False)
     piece("face.mouth.Sad", "", colours="true", surface=S)
-    arc(0, MY - 0.01, 0.02, 0.005, 0.0048, LIP, steps=3, both=False)
+    arc(0, MY - 0.01, 0.02, 0.005, 0.0036, LIP, steps=7, both=False)
     piece("face.mouth.Angry", "", colours="true", surface=S)
     patch(0, MY - 0.004, (0.024, 0.02), DARK_MOUTH, both=False, rings=5, segs=18)
     patch(0, MY - 0.014, (0.014, 0.008), TONGUE, both=False, rings=3, segs=12, eps=0.007)
     piece("face.mouth.open", "", colours="true", surface=S)
 
-    patch(EYE_X + 0.05, EYE_Y - EH * 0.95, (0.038, 0.021), P, rings=4, segs=18, eps=0.003)
+    patch(EYE_X + 0.05, EYE_Y - EH * 0.95, (0.034, 0.016), P, rings=4, segs=18, eps=0.003)
     piece("face.Blush", "blush", surface=S)
 
     # What grows on the face, in the hair's colour

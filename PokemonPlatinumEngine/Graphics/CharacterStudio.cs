@@ -62,6 +62,18 @@ internal static class CharacterStudio
         return (tall * 1.12f, tall * 0.48f);
     }
 
+    /// <summary>
+    /// A person whole, in the grown kit wherever their look is a person's (the introduction, the Hall of Fame: style
+    /// guide, "Grown characters", "On a stage"), framed as <see cref="FigureOf"/> says.
+    /// </summary>
+    public static void RenderFigure(RenderContext context, string npcType, RenderTexture2D target, CharacterPose pose, float yaw = 0f)
+    {
+        context.EnsureLoaded();
+        string look = CharacterModels.KindOf(npcType) == RigKind.Humanoid ? CharacterStyle.InKit(npcType, Data.CharacterKit.Grown) : npcType;
+        var (view, middle) = FigureOf(CharacterModels.Get(look, context.Shaders));
+        Render(context, look, target, pose, yaw, view, middle);
+    }
+
     /// <summary>How much of a figure a bust shows, in model units, and how far over the point between the eyes its middle lies.</summary>
     public const float BustHeight = 0.84f, BustLift = 0.04f;
 

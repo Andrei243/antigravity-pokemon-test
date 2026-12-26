@@ -606,9 +606,9 @@ public partial class GameEngine
             partner.Look ??= (this.partner is { } beside && beside.TrainerId == partner.Id ? beside.Who : flow.Map.Everyone.FirstOrDefault(n => n.TrainerData == partner))?.NpcType;
         CharacterModels.Preload(trainers.Concat(partner == null ? Enumerable.Empty<Trainer>() : new[] { partner })
             .Select(t => CharacterStyles.Default.InBattle(t)));
-        // In a region whose people are grown, each look in the grown kit too, and the player's, which the battle draws
+        // Each look in the grown kit too, and the player's, which the battle draws
         // (plan 30 · FM6); the chibi looks stand in until they are made
-        if (KitHere == Data.CharacterKit.Grown)
+        if (StageKit == Data.CharacterKit.Grown)
             CharacterModels.Preload(trainers.Concat(partner == null ? Enumerable.Empty<Trainer>() : new[] { partner })
                 .Select(t => CharacterStyles.Default.InBattle(t)).Append(PlayerIdentity.Character)
                 .Where(l => CharacterModels.KindOf(l) == RigKind.Humanoid).Select(l => CharacterStyle.InKit(l, Data.CharacterKit.Grown)));
@@ -756,11 +756,11 @@ public partial class GameEngine
     }
 
     /// <summary>
-    /// A look as the region the player is in draws it (plan 30 · FM6): in the grown kit where the region's people are
-    /// grown and the look is a person, and as it is everywhere else (the band's portraits).
+    /// A look as a battle, a portrait or a call draws it (<see cref="StageKit"/>): in the grown kit where the look is a
+    /// person, and as it is otherwise.
     /// </summary>
     internal string InTheKitHere(string look) =>
-        KitHere == Data.CharacterKit.Grown && CharacterModels.KindOf(look) == RigKind.Humanoid ? CharacterStyle.InKit(look, Data.CharacterKit.Grown) : look;
+        StageKit == Data.CharacterKit.Grown && CharacterModels.KindOf(look) == RigKind.Humanoid ? CharacterStyle.InKit(look, Data.CharacterKit.Grown) : look;
 
     /// <summary>Whether the move cards say how a move will do: the option, with Rules following the game's own rules (plan 12 · Q10).</summary>
     private bool MoveHintsOn => Settings.MoveHints.Holds(Ruleset.Current.Preset);

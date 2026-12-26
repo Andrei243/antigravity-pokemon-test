@@ -31,6 +31,18 @@ internal readonly record struct OpenFigure(OpenFigureKind Kind, string Key, stri
 /// </summary>
 internal static class OpenFigures
 {
+    /// <summary>How quickly a figure's drawn place comes to its own, a second, and the way it is put there at once from, in metres.</summary>
+    public const float EaseRate = 18f, EaseReach = 2f;
+
+    /// <summary>
+    /// Where a figure is drawn this frame, from where it was drawn last and where the field has it: the field moves
+    /// everyone by whole ticks and a frame holds one, two or three of them, so drawn at the ticks' own places a walker
+    /// trembled. Someone put down elsewhere is there at once.
+    /// </summary>
+    public static Vector3 Eased(Vector3 shown, Vector3 at, float dt) =>
+        dt <= 0f || Vector3.DistanceSquared(shown, at) > EaseReach * EaseReach ? at
+            : Vector3.DistanceSquared(shown, at) < 1e-7f ? at : Vector3.Lerp(shown, at, 1f - MathF.Exp(-EaseRate * dt));
+
     /// <summary>How many figures are drawn live at most.</summary>
     public const int MostLive = 12;
 

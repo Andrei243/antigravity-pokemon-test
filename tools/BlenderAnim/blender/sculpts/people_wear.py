@@ -88,6 +88,66 @@ class Wear:
         a, b = V((AN[0], 0.088 * k, AN[2] + 0.034 * k)), V((AN[0], 0.066 * k, BALL[2] - 0.012 * k))
         for i in range(4): c = a + (b - a) * (i / 3); s.add(T([c + V((-0.021 * k, -0.007 * k, 0)), c + V((0, 0.0015 * k, 0.003 * k)), c + V((0.021 * k, -0.007 * k, 0))], [0.0036 * k] * 3, seg=6, per=3), W, "foot.{s}", True)
 
+    def button(s, x, y, r, bone, zone=SHADE):
+        """A button sewn flat on the front, with a dished middle."""
+        z = s.front(x, y); s.add(E((x, y, z + r * 0.12), (r, r, r * 0.42), sub=3), zone, bone); s.add(E((x, y, z + r * 0.42), (r * 0.52, r * 0.52, r * 0.2), sub=2), K * 0.5 + zone * 0.5, bone)
+
+    def flap(s, x, y, w, h, bone, pocket=0.0, zone=P):
+        """A pocket's flap that hangs from y, a side each, on a pocket laid under it."""
+        if pocket: s.plate([(x - w * 0.94, y - 0.004), (x + w * 0.94, y - 0.004), (x + w * 0.94, y - pocket * 0.86), (x + w * 0.7, y - pocket), (x - w * 0.7, y - pocket), (x - w * 0.94, y - pocket * 0.86)], 0.004, zone, bone, lift=0.002, mirror=True)
+        s.plate([(x - w, y), (x + w, y + 0.003), (x + w, y - h * 0.8), (x + w * 0.8, y - h), (x - w * 0.8, y - h * 1.04), (x - w, y - h * 0.84)], 0.0055, SHADE, bone, lift=0.005, mirror=True)
+
+    def welt(s, x, y, w, h, bone):
+        """A breast pocket's edge, on the left alone."""
+        s.plate([(x - w, y - h * 0.4), (x + w, y + h * 0.9), (x + w, y - h * 1.1), (x - w, y - h * 2.2)], 0.004, SHADE, bone, lift=0.003)
+
+    def seam(s, pts, bone=None, mirror=True, r=0.0016, back=False):
+        """A sewn line over the garment through places (x, y), laid on it as thin patches once it is fused (a thread of its own had an outline three times its breadth)."""
+        side = -1.0 if back else 1.0
+        for a, b in zip(pts, pts[1:]):
+            L = math.hypot(b[0] - a[0], b[1] - a[1]); n = max(1, int(L / 0.022))
+            for i in range(n):
+                x, y = a[0] + (b[0] - a[0]) * (i + 0.5) / n, a[1] + (b[1] - a[1]) * (i + 0.5) / n; up = ((b[0] - a[0]) / L, (b[1] - a[1]) / L, 0)
+                nrm = unit(x * 3.2, 0.0, side); s.pp.decal((x + nrm[0] * 0.5, y, nrm[2] * 0.5), tuple(nrm), (r, L / n * 0.54), SHADE, up=up, mirror=mirror and abs(x) > 1e-6, rings=2, segs=8, eps=0.0016)
+
+    def behind(s, x, y):
+        z = 0.0
+        for p in s.pp.k.parts:
+            if p["carve"]: continue
+            Q = np.asarray(p["V"]); m = (np.abs(Q[:, 0] - x) < 0.024) & (np.abs(Q[:, 2] - y) < 0.022)
+            if m.any(): z = min(z, float((-Q[m, 1]).min()))
+        return z
+
+    def back_seam(s, top, low, r=0.0013):
+        s.seam([(0.0, top), (0.0, low)], mirror=False, back=True)
+
+    def half_belt(s, y, wide):
+        """A coat's half belt across the small of the back, a button at each end."""
+        xs = np.linspace(-wide * 0.55, wide * 0.55, 9); k = s.SZ
+        s.add(T([(x, y, s.behind(x, y) + 0.001 * k) for x in xs], [0.0095 * k] * 9, seg=10, per=2), SHADE, "spine")
+        for sd in (1, -1): s.add(E((sd * wide * 0.5, y, s.behind(wide * 0.5, y) - 0.009 * k), (0.007 * k, 0.007 * k, 0.004 * k), sub=2), K * 0.5 + SHADE * 0.5, "spine")
+
+    def sleeve_buttons(s, r):
+        """Three small buttons up the outer side of each cuff."""
+        d = unit(*(s.WR - s.EL)); out = unit(*(V((1.0, 0.3, -0.25)) - d * (V((1.0, 0.3, -0.25)) @ d))); k = s.SZ
+        for t in (0.86, 0.80, 0.74): s.add(E(s.EL + (s.WR - s.EL) * t + out * (r + 0.004 * k), (0.0055 * k,) * 3, sub=2), K * 0.5 + SHADE * 0.5, "foreArm.{s}", True)
+
+    def collar_points(s, long, zone=P):
+        """A shirt's or a jacket's collar turned down to two points."""
+        N, k = s.NECK, s.SZ
+        s.plate([(0.006 * k, N + 0.004 * k), (0.052 * k, N + 0.006 * k), (0.060 * k, N - 0.02 * k), (0.047 * k, N - long * 0.86), (0.036 * k, N - long * 0.74)], 0.0085 * k, zone, "chest", lift=0.012 * k, mirror=True)
+
+    def trouser_make(s, y, wide, deep):
+        """What makes trousers of two tubes: a belt's loops and buckle, the fly, slanting side pockets, two pockets behind, a crease down each leg's seam."""
+        k = s.SZ
+        for a in (0.62, 1.35, 2.3): s.add(E((math.sin(a) * (wide + 0.003 * k), y, math.cos(a) * (deep + 0.004 * k)), (0.0045 * k, 0.017 * k, 0.0045 * k), yaw=a, sub=2), P, "hips", True)
+        z = deep + 0.0082 * k; b = [(-0.021, 0.0145), (0.021, 0.0145), (0.021, -0.0145), (-0.021, -0.0145), (-0.021, 0.0145)]
+        s.add(T([(u * k, y + v * k, z) for u, v in b], [0.0026 * k] * 5, seg=6, per=1), W * 0.85, "hips")
+        s.seam([(0.004 * k, y - 0.016 * k), (0.004 * k, y - 0.07 * k), (0.0, y - 0.088 * k)], "hips", mirror=False)
+        s.seam([(wide * 0.52, y - 0.016 * k), (wide * 0.66, y - 0.05 * k), (wide * 0.80, y - 0.066 * k)], "hips", r=0.0018)
+        for sd in (1, -1):
+            x = wide * 0.46; s.add(T([(sd * (x - 0.026 * k), y - 0.045 * k, s.behind(x - 0.026 * k, y - 0.045 * k)), (sd * (x + 0.026 * k), y - 0.045 * k, s.behind(x + 0.026 * k, y - 0.045 * k))], [0.0034 * k] * 2, seg=6, per=3), SHADE, "hips")
+
     def lapels(s, low, zone=SHADE, wide=0.052, bone="spine"):
         """A coat's collar turned down into two lapels, from the neck to where it closes."""
         N = s.NECK; s.plate([(0.012, low), (0.03, low + 0.012), (wide + 0.012, N - 0.066), (wide - 0.008, N - 0.058), (wide + 0.004, N - 0.03), (0.034, N - 0.006), (0.022, N - 0.03)], 0.012, zone, bone, lift=0.014, mirror=True)

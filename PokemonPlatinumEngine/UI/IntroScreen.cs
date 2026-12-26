@@ -577,7 +577,7 @@ public class IntroScreen
             var pose = new CharacterPose { Time = time, Blink = blink, MouthOpen = talk.Voice.MouthOpen };
             if (Phase == IntroPhase.Greeting && phaseTime < CharacterAnimation.Duration(Emote.Wave)) (pose.Emote, pose.EmoteTime) = (Emote.Wave, phaseTime);
             else if (Phase == IntroPhase.Farewell && phaseTime < CharacterAnimation.Duration(Emote.Nod)) (pose.Emote, pose.EmoteTime) = (Emote.Nod, phaseTime);
-            CharacterStudio.Render(context, ProfessorLook, professorPicture, pose, yaw: look.ProfessorShift * -0.35f);
+            CharacterStudio.RenderFigure(context, ProfessorLook, professorPicture, pose, yaw: look.ProfessorShift * -0.35f);
         }
         if (Phase == IntroPhase.ChooseOutfit)
         {
@@ -596,7 +596,7 @@ public class IntroScreen
                 var pose = new CharacterPose { Time = time, Blink = (time + 0.5f) % 3.3f < 0.12f };
                 (pose.Emote, pose.EmoteTime) = (Emote.Wave, phaseTime % (wave + 1.6f));
                 if (pose.EmoteTime >= wave) pose.Emote = Emote.None;
-                CharacterStudio.Render(context, shownOutfit, Look == PlayerLook.Girl ? girlPicture : boyPicture, pose);
+                CharacterStudio.RenderFigure(context, shownOutfit, Look == PlayerLook.Girl ? girlPicture : boyPicture, pose);
             }
         }
         else if (look.Choice > 0.01f)
@@ -611,7 +611,7 @@ public class IntroScreen
                     (pose.Emote, pose.EmoteTime) = (Emote.Wave, phaseTime % (wave + 0.6f));
                     if (pose.EmoteTime >= wave) pose.Emote = Emote.None;
                 }
-                CharacterStudio.Render(context, PlayerIdentity.CharacterOf(which), picture, pose);
+                CharacterStudio.RenderFigure(context, PlayerIdentity.CharacterOf(which), picture, pose);
             }
         }
         if (look.Friend > 0.01f)
@@ -619,7 +619,7 @@ public class IntroScreen
             // He can't keep still: a wave as soon as he's shown
             var pose = new CharacterPose { Time = time + 0.4f, Blink = (time + 0.7f) % 3.1f < 0.12f };
             if (phaseTime < CharacterAnimation.Duration(Emote.Wave)) (pose.Emote, pose.EmoteTime) = (Emote.Wave, phaseTime);
-            CharacterStudio.Render(context, Rival, friendPicture, pose, yaw: 0.3f);
+            CharacterStudio.RenderFigure(context, Rival, friendPicture, pose, yaw: 0.3f);
         }
         if (look.Pokemon > 0.01f)
             PokemonSprites.Render(context, PokemonModels.Get(ShownSpecies), SpriteView.Front, new PokePose { Time = time }, pokemonPicture);

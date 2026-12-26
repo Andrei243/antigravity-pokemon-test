@@ -31,6 +31,8 @@
   // Only the land the areas hold is baked, with the ring of chunks round it (plan 34 · PD3's rule)
   "bakeRing": 1,
   "baseHeight": 4,
+  // The hills nobody climbs are made wild by the baker's rule (style guide, "Wild land")
+  "wilds": { "rise": 26, "gullies": 4.5, "outsideAreas": true },
   // The plateau stands at 32 m and Plaiul Soarelui's pasture at 70 m, both grass; open ground over 80 m (the ridge's
   // tops where they are walkable at all) is highland
   "cover": { "shore": 0.6, "highland": 80 },

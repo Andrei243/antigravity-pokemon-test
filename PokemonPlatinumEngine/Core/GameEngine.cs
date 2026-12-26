@@ -385,6 +385,13 @@ public partial class GameEngine
     /// </summary>
     public Data.CharacterKit KitHere => RegionKitOverride ?? Here.Kit;
 
+    /// <summary>
+    /// The body kit a battle, a band's portrait, a call and the Trainer Card draw people in (2026-12-25, the user's word:
+    /// people more real): the grown kit in every region, as Platinum itself shows small figures in the field and trainers
+    /// of full proportions in battle. <see cref="KitHere"/> stays the field's.
+    /// </summary>
+    public Data.CharacterKit StageKit => RegionKitOverride ?? Data.CharacterKit.Grown;
+
     /// <summary>A test region's body kit in place of the region's own (plan 30 · FM3): what a test or a tool lays to see a place's people grown. Null in the game.</summary>
     internal Data.CharacterKit? RegionKitOverride { get; set; }
 
@@ -3816,7 +3823,7 @@ public partial class GameEngine
             // The manner the battle is filmed in, from the options' BATTLE CAMERA row and the region's file (plan 45 · BC1)
             battleRenderer.Manner = FixedCameraManner ?? CameraManners.For(Settings.BattleCamera, Here.BattleCamera);
             // A grown region's trainers are their looks in the grown kit (plan 30 · FM6); everywhere else as they were handed
-            battleRenderer.GrownTrainers = KitHere == Data.CharacterKit.Grown;
+            battleRenderer.GrownTrainers = StageKit == Data.CharacterKit.Grown;
             battleRenderer.Render(flow.Battle!);
         }
         else if (showTitle && !MeasuringQuality)

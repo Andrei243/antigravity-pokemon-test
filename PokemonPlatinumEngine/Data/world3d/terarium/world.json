@@ -9,6 +9,8 @@
   "region": "Paldea",
   "chunks": [-6, -6, 5, 5],
   "baseHeight": 50,
+  // The hills nobody climbs are made wild by the baker's rule (style guide, "Wild land")
+  "wilds": { "rise": 12, "gullies": 3.0, "outsideAreas": true },
   "mount": true,
   "cover": { "shore": 0.7 },
   "areas": [

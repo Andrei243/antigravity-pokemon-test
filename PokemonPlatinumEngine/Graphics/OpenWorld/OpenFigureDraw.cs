@@ -35,6 +35,9 @@ internal sealed class OpenFigureDraw
     private readonly Dictionary<string, (Vector3 Last, float Walk, float Speed, double Exclaimed)> motion = new();
     // Each person's grown motion (plan 30 · FM6): its gait, yaw, lean and turns from how fast its feet moved over the ground
     private readonly Dictionary<string, GrownMotion> grownMotion = new();
+
+    // The frame's figures as they are drawn: each at its eased place
+    private readonly List<OpenFigure> own = new();
     private Texture2D atlas;
     private RenderTexture2D bakeTarget;
     private Mesh cards;
@@ -76,19 +79,24 @@ internal sealed class OpenFigureDraw
     /// by how far each came since the last frame, the looks not made yet asked for, and one impostor's look baked where
     /// one is wanted (outside any texture mode: the bake has a target of its own).
     /// </summary>
-    public void Prepare(RenderContext context, OpenShaders shaders, IReadOnlyList<OpenFigure> list, Vector3 eye, double time)
+    public void Prepare(RenderContext context, OpenShaders shaders, IReadOnlyList<OpenFigure> given, Vector3 eye, double time)
     {
         Ensure(shaders);
+        var list = own;
+        list.Clear();
+        list.AddRange(given);
         figures = list;
         float dt = double.IsNaN(lastTime) ? 0f : (float)Math.Clamp(time - lastTime, 0, 0.25);
         lastTime = time;
         OpenFigures.Choose(list, eye, live, far);
         Exclaiming = 0;
         var seen = new HashSet<string>();
-        foreach (var f in list)
+        for (int n = 0; n < list.Count; n++)
         {
+            var f = list[n];
             seen.Add(f.Key);
             if (!motion.TryGetValue(f.Key, out var m)) m = (f.Feet, 0f, 0f, f.Exclaiming ? time : double.NaN);
+            else list[n] = f = f with { Feet = OpenFigures.Eased(m.Last, f.Feet, dt) };
             float moved = new Vector2(f.Feet.X - m.Last.X, f.Feet.Z - m.Last.Z).Length();
             if (moved > 2f) moved = 0f;
             float speed = dt > 0 ? moved / dt : m.Speed;

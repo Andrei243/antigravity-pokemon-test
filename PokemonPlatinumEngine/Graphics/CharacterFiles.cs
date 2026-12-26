@@ -266,6 +266,7 @@ internal static class CharacterFiles
         if (top == "Coat") clothes.Add(s.Buttoned ? "extra.Buttons" : "extra.Front?");
         if (top == "ShortCoat") clothes.Add(s.Buttoned ? "extra.ShortButtons" : "extra.Zip");
         if (!s.Skirt || top is not ("Coat" or "Robe")) clothes.Add("bottoms." + (s.Skirt && top == "ShortCoat" ? "UnderSkirt" : BottomsOf(s)));
+        if (s.Kit == Data.CharacterKit.Grown && BottomsOf(s) == "Trousers" && top is not ("Coat" or "ShortCoat" or "Robe") && !s.Overalls && s.Apron == null) clothes.Add("extra.Belt?");
         clothes.Add(s.Boots ? "shoes.Boots" : "shoes.Shoes");
         if (!s.Swimsuit)
         {
@@ -327,6 +328,8 @@ internal static class CharacterFiles
         {
             "skin" => (s.Skin, Shade(s.Skin, 0.86f), new Color(250, 250, 252, 255)),
             "blush" => (PixelCanvas.Mix(s.Skin, new Color(250, 120, 130, 255), 0.32f), s.Skin, s.Skin),
+            // Lips a little redder than the skin (a woman's more so), the shade of a line in the face, and the dark of an open mouth
+            "lips" => (PixelCanvas.Mix(s.Skin, new Color(176, 58, 70, 255), s.Lashes ? 0.52f : 0.24f), PixelCanvas.Mix(Shade(s.Skin, 0.8f), new Color(150, 70, 56, 255), 0.16f), new Color(122, 44, 52, 255)),
             "parasol" => (s.PropColor ?? top, accent, Ink),
             "guitar" => (s.PropColor ?? new Color(196, 120, 58, 255), new Color(84, 56, 40, 255), Ink),
             "camera" => (s.PropColor ?? new Color(58, 60, 70, 255), new Color(28, 30, 36, 255), Ink),
@@ -354,7 +357,7 @@ internal static class CharacterFiles
     /// <summary>The surface a tint's piece is shaded as.</summary>
     public static SurfaceMaterial SurfaceOf(string tint) => tint.ToLowerInvariant() switch
     {
-        "skin" or "blush" => SurfaceMaterial.Skin,
+        "skin" or "blush" or "lips" => SurfaceMaterial.Skin,
         "parasol" => SurfaceMaterial.Cloth,
         "guitar" => SurfaceMaterial.Leather,
         "camera" or "float" => SurfaceMaterial.Plastic,
@@ -365,6 +368,25 @@ internal static class CharacterFiles
         "" => SurfaceMaterial.Default,
         _ => SurfaceMaterial.Cloth
     };
+
+    /// <summary>A vertex's material byte holds its surface in the low bits and its fabric in the three over them.</summary>
+    public const int SurfaceMask = 31, FabricShift = 5;
+
+    /// <summary>What a tint's piece is woven as: the look's own word for its top and its bottoms, else what such a garment is usually made of.</summary>
+    public static Fabric FabricOf(string tint, CharacterStyle s)
+    {
+        bool formal = s.Vest != null || s.Tie || s.Coat;
+        return tint.ToLowerInvariant() switch
+        {
+            "top" or "lining" => s.TopFabric ?? (s.Swimsuit || s.Stripes || s.Vest != null || s.Tie ? Fabric.Plain : s.Robe ? Fabric.Print
+                : s.Coat ? Fabric.Herringbone : s.ShortCoat ? Fabric.Tweed : s.Jacket ? Fabric.Denim : s.ShortSleeves ? Fabric.Plain : Fabric.Knit),
+            "bottom" => s.BottomFabric ?? (s.Swimsuit ? Fabric.Plain : s.Skirt ? Fabric.Check : formal ? Fabric.Pinstripe : Fabric.Denim),
+            "vest" => Fabric.Pinstripe,
+            "accent" => s.Scarf ? Fabric.Knit : Fabric.Plain,
+            "hat" => s.Hat is Headwear.Beanie ? Fabric.Knit : s.Hat is Headwear.Beret or Headwear.FlatCap or Headwear.Fedora ? Fabric.Tweed : Fabric.Plain,
+            _ => Fabric.Plain
+        };
+    }
 
     /// <summary>
     /// A zone colour (style guide, "Characters from files", "Zones"): red is the share of the primary colour, green of
@@ -430,7 +452,7 @@ internal static class CharacterFiles
             var m = piece.Mesh;
             int n = m.VertexCount;
             var palette = Palette(piece.Tint, s);
-            byte surface = (byte)SurfaceOf(piece.Tint);
+            byte surface = (byte)((int)SurfaceOf(piece.Tint) | (int)FabricOf(piece.Tint, s) << FabricShift);
             for (int v = 0; v < n; v++)
             {
                 mesh.Positions[at + v] = m.Positions[v] + m.Normals[v] * lift;

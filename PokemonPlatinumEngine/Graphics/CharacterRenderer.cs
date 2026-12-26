@@ -27,6 +27,7 @@ internal static class CharacterRenderer
                 rig.HeldBody?.Draw(context.DepthSkinned, rig.Skin, model);
                 break;
             case CharacterPass.Color:
+                context.Shaders.SetPeople(true);
                 rig.Body.Draw(context.ToonSkinned, rig.Skin, model);
                 // A layered look's clothes, a mesh of their own over the body, and what a grown look holds, another
                 rig.ClothesBody?.Draw(context.ToonSkinned, rig.Skin, model);
@@ -35,6 +36,7 @@ internal static class CharacterRenderer
                     rig.FaceState(CharacterAnimation.ExpressionOf(pose), pose.Blink, pose.MouthOpen)?.Draw(context.ToonSkinned, rig.Skin, model);
                 else if (drawFace && rig.FaceModel != null && rig.FaceMaterials.Length > 0)
                     rig.FaceModel.Draw(rig.FaceMaterial(CharacterAnimation.ExpressionOf(pose), pose.Blink, pose.MouthOpen), rig.Skin, model);
+                context.Shaders.SetPeople(false);
                 break;
             case CharacterPass.Outline:
                 // A shell round the body, showing only its inside: a rim round the silhouette

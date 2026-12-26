@@ -68,6 +68,7 @@ out vec3 fragNormal;
 out vec3 fragWorld;
 out vec4 fragLight;
 out vec2 fragMaterial;
+out vec3 fragRest;
 
 // The same vertex must land on exactly the same depth in every program: foliage is drawn twice (depth, then colour)
 invariant gl_Position;
@@ -128,6 +129,7 @@ void main()
     fragTexCoord = vertexTexCoord;
     fragColor = vec4(vertexColor.rgb, 1.0);
     fragMaterial = vertexTexCoord2;
+    fragRest = vertexPosition;
     fragNormal = n;
     fragWorld = world + sway;
     // Offsetting along the normal before projecting into light space avoids shadow acne
@@ -210,6 +212,7 @@ out vec3 fragNormal;
 out vec3 fragWorld;
 out vec4 fragLight;
 out vec2 fragMaterial;
+out vec3 fragRest;
 
 void main()
 {
@@ -220,6 +223,7 @@ void main()
     fragTexCoord = vertexTexCoord;
     fragColor = vec4(vertexColor.rgb, 1.0);
     fragMaterial = vertexTexCoord2;
+    fragRest = vertexPosition;
     fragNormal = wn;
     fragWorld = world;
     fragLight = lightVP * vec4(world + wn * 0.035, 1.0);
@@ -522,6 +526,86 @@ bool UnderDeck(vec3 p)
         && (p.y - deckSpan.z) * deckLine.z < deckOver.z - deckSpan.z;
 }";
 
+    // People alone (style guide, "People's materials"; `people`, nought for a Pokémon, whose light is as it was): what a
+    // look is made of, drawn over the cel light rather than in place of it. Everything is worked out from where a point
+    // stands on the body at rest, so it moves with the body, and fades out before it is finer than the picture.
+    private const string PeopleFunctions = @"
+uniform float people;
+in vec3 fragRest;
+
+float Hash3(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float Noise3(vec3 p)
+{
+    vec3 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(Hash3(i), Hash3(i + vec3(1, 0, 0)), f.x), mix(Hash3(i + vec3(0, 1, 0)), Hash3(i + vec3(1, 1, 0)), f.x), f.y),
+               mix(mix(Hash3(i + vec3(0, 0, 1)), Hash3(i + vec3(1, 0, 1)), f.x), mix(Hash3(i + vec3(0, 1, 1)), Hash3(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+
+// The normal of a surface raised by h, from how h changes across the picture
+vec3 Raised(vec3 n, float h)
+{
+    vec3 px = dFdx(fragWorld), py = dFdy(fragWorld);
+    vec3 r1 = cross(py, n), r2 = cross(n, px);
+    float det = dot(px, r1);
+    vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+    return normalize(abs(det) * n - g);
+}
+
+// How fine a texel of the picture is on the body: details smaller than a few of them are left out
+float Fine(float size) { return 1.0 - smoothstep(0.22, 0.6, length(fwidth(fragRest)) / size); }
+
+// Cloth: creases, broad and shallow, and the weave seen from near
+float Creases(vec3 p)
+{
+    float a = Noise3(p * vec3(9.0, 11.0, 9.0) + 3.7), b = Noise3(p * vec3(26.0, 9.0, 26.0) + 11.3);
+    a = 1.0 - abs(2.0 * a - 1.0);
+    return a * a * 0.72 + b * 0.28;
+}
+float Weave(vec3 p) { return sin(p.x * 1500.0 + p.z * 1500.0) * sin(p.y * 1500.0); }
+
+// A line of width w (in the pattern's own units) at every whole number of x, as soft as the picture is coarse
+float Lines(float x, float w) { float d = abs(fract(x + 0.5) - 0.5), f = max(fwidth(x), 0.0001); return smoothstep(w * 0.5 + f, w * 0.5 - f * 0.2, d) * clamp(w / max(f, w), 0.0, 1.0); }
+
+// What a garment is woven or printed as (Fabric): x how light the thread is against the cloth's own colour (0 none),
+// y how far it stands out. The cloth lies flat on whichever side of the body it covers
+vec2 FabricAt(int f, vec3 p)
+{
+    vec3 g = abs(cross(dFdx(p), dFdy(p)));
+    vec2 q = g.x > g.z * 1.25 ? p.zy : p.xy;
+    if (f == 1) { float l = Lines(q.x / 0.021, 0.085) * Fine(0.012); return vec2(l * 0.26 - 0.03, 0.0); }                   // pinstripe
+    if (f == 2)                                                                                                      // a check
+    {
+        vec2 c = q / 0.052;
+        float a = smoothstep(0.24, 0.27, abs(fract(c.x) - 0.5)), b = smoothstep(0.24, 0.27, abs(fract(c.y) - 0.5));
+        float fine = max(Lines(c.x, 0.05), Lines(c.y, 0.05));
+        return vec2(((a + b) * 0.5 - 0.5) * -0.24 + fine * 0.26, 0.0) * Fine(0.02);
+    }
+    if (f == 3)                                                                                                      // a knit: columns of stitches
+    {
+        float k = fract(q.x / 0.0105), side = abs(k - 0.5) * 2.0;
+        float row = fract(q.y / 0.0085 + side * 0.55);
+        float near = Fine(0.0085);
+        return vec2((sin(row * 6.2832) * 0.05 - pow(side, 6.0) * 0.16) * near, ((1.0 - side * side) * 0.0011 + sin(row * 6.2832) * 0.0003) * near);
+    }
+    if (f == 4) { float t = Noise3(p * vec3(420.0, 60.0, 420.0)), w = Noise3(p * 7.0); return vec2((sin((q.x + q.y) * 1900.0) * 0.05 * Fine(0.0033) + (t - 0.5) * 0.16 * Fine(0.006)) + (w - 0.5) * 0.10, 0.0); }   // denim, worn paler in places
+    if (f == 5) { float t = Noise3(p * 330.0), u = Noise3(p * 170.0 + 9.0); return vec2((t - 0.5) * 0.24 * Fine(0.0065) + (smoothstep(0.72, 0.8, u) * 0.2 - 0.03) * Fine(0.01), (t - 0.5) * 0.0006 * Fine(0.0065)); }  // tweed
+    if (f == 6)                                                                                                      // a print: leaves crossing in a lattice, a four-pointed star between them
+    {
+        vec2 c = q / 0.085; c.x += 0.5 * floor(c.y); vec2 d = fract(c) - 0.5;
+        vec2 r = vec2(d.x + d.y, d.x - d.y) * 0.7071;
+        float leaf = min(abs(length(vec2(r.x, abs(r.y) + 0.34)) - 0.47), abs(length(vec2(r.y, abs(r.x) + 0.34)) - 0.47));
+        vec2 s = abs(fract(c + 0.5) - 0.5);
+        float star = pow(s.x, 0.62) + pow(s.y, 0.62), e = max(fwidth(leaf), 0.004), h = max(fwidth(star), 0.006);
+        return vec2(max(smoothstep(0.026 + e, 0.026 - e, leaf), smoothstep(0.42 + h, 0.42 - h, star)) * 0.30 - 0.05, 0.0) * Fine(0.03);
+    }
+    // herringbone: slanting threads that turn at every column
+    float col = q.x / 0.017, lean = abs(fract(col * 0.5) - 0.5) * 2.0;
+    float near = Fine(0.0062);
+    return vec2(sin((lean * 0.017 + q.y) / 0.0062 * 6.2832) * 0.075 * near, 0.0);
+}
+";
+
     // Characters and Pokémon: two-tone cel shading with a soft terminator, plus a rim light so they stand out.
     // shadowStrength 0 skips the shadow map (for models rendered outside a scene, e.g. sprite bakes). Each
     // surface material (SurfaceMaterials) sets how soft the terminator is, a crisp highlight band, light of its
@@ -545,7 +629,7 @@ uniform float shadowStrength;
 uniform float rimStrength;
 uniform vec4 flash;
 out vec4 finalColor;
-" + ShadowFunctions + FogFunctions + CloudFunctions + MirrorFunctions + DeckFunctions + @"
+" + ShadowFunctions + FogFunctions + CloudFunctions + MirrorFunctions + DeckFunctions + PeopleFunctions + @"
 void main()
 {
     MirrorClip(fragWorld);
@@ -557,14 +641,71 @@ void main()
     vec4 ml = materialLight[m];   // terminator width, highlight strength, highlight sharpness, own light
     vec4 ms = materialShade[m];   // shade tint, rim
     vec3 n = normalize(fragNormal);
+    bool person = people > 0.5;
+    float crease = 0.0;
+    vec2 cloth = vec2(0.0);
+    if (person && m == 2)
+    {
+        int fabric = int(fragMaterial.y + 0.5);
+        if (fabric > 0) cloth = FabricAt(fabric, fragRest);
+        float near = Fine(0.05);
+        if (near > 0.0)
+        {
+            crease = Creases(fragRest);
+            float weave = Fine(0.0042);
+            n = Raised(n, (crease * 0.011 + (weave > 0.0 ? Weave(fragRest) * 0.00016 * weave : 0.0) + cloth.y) * near);
+        }
+    }
+    else if (person && m == 4) n = Raised(n, Noise3(fragRest * 190.0) * 0.0007 * Fine(0.0053));
+    albedo = cloth.x > 0.0 ? mix(albedo, vec3(0.93, 0.93, 0.96), cloth.x) : albedo * (1.0 + cloth.x);
     float ndl = dot(n, sunDir);
     float lit = smoothstep(0.0, ml.x, ndl);
-    if (shadowStrength > 0.0) lit *= mix(1.0, Shadow(fragLight), shadowStrength);
+    float cast = shadowStrength > 0.0 ? mix(1.0, Shadow(fragLight), shadowStrength) : 1.0;
+    // A person's light turns round the body: the cel edge kept, with a slower fall under it
+    if (person && m > 0 && m < 5) lit = mix(lit, smoothstep(-0.25, 0.85, ndl), m == 3 ? 0.35 : 0.5);
+    lit *= cast;
     vec3 ambient = mix(groundAmbient, skyAmbient, n.y * 0.5 + 0.5) * mix(ms.rgb, vec3(1.0), lit);
     vec3 sun = sunColor * lit * CloudLight(fragWorld);
     vec3 color = albedo * (ambient * 1.08 + sun);
     vec3 v = normalize(viewPos - fragWorld);
-    if (ml.y > 0.0)
+    if (person)
+    {
+        float nv = max(dot(n, v), 0.0);
+        vec3 h = normalize(sunDir + v);
+        float sunny = cast * smoothstep(-0.1, 0.3, ndl);
+        if (m == 1)
+        {
+            // Skin: blood under it where the light turns to shade, a soft sheen, and a bloom at its edge
+            float turn = smoothstep(-0.35, 0.05, ndl) * (1.0 - smoothstep(0.05, 0.55, ndl));
+            color += albedo * vec3(0.22, 0.04, 0.015) * turn * sunColor * (0.35 + 0.65 * cast);
+            color += sun * (pow(max(dot(n, h), 0.0), 14.0) * 0.10 + pow(max(dot(n, h), 0.0), 60.0) * 0.07);
+            color += vec3(1.0, 0.72, 0.62) * pow(1.0 - nv, 3.5) * 0.10 * (skyAmbient + sun * 0.5);
+        }
+        else if (m == 2)
+        {
+            // Cloth: darker down in a crease, a fuzz of light at its edge
+            color *= 0.90 + 0.16 * mix(0.6, crease, Fine(0.05));
+            color += albedo * pow(1.0 - nv, 3.0) * 0.45 * (skyAmbient + sun * 0.4);
+        }
+        else if (m == 3)
+        {
+            // Hair: fine strands down each lock, and two lights that run across them as a ring does round a head:
+            // a pale one, and a wider one of the hair's own colour a little lower
+            vec3 along = normalize(vec3(0.0, -1.0, 0.0) + n * n.y + vec3(0.0001, 0.0, 0.0));
+            float about = atan(fragRest.x, fragRest.z);
+            float strand = Noise3(vec3(about * 46.0, fragRest.y * 5.0, 3.0)) * 0.6 + Noise3(vec3(about * 120.0, fragRest.y * 9.0, 7.0)) * 0.4;
+            float fine = Fine(0.012);
+            strand = mix(0.5, strand, fine);
+            color *= 0.80 + 0.40 * strand;
+            float shift = (strand - 0.5) * 0.34;
+            float t1 = dot(normalize(along + n * (0.10 + shift)), h), t2 = dot(normalize(along + n * (-0.16 + shift)), h);
+            float s1 = pow(max(1.0 - t1 * t1, 0.0), 90.0), s2 = pow(max(1.0 - t2 * t2, 0.0), 22.0);
+            color += (mix(albedo, vec3(1.0), 0.6) * s1 * 0.42 + albedo * s2 * 0.38) * (sun * 0.8 + skyAmbient * 0.25) * sunny;
+            color += albedo * pow(1.0 - nv, 2.5) * 0.5 * skyAmbient;
+        }
+        else if (m == 4) color += sun * pow(max(dot(n, h), 0.0), 9.0) * 0.12;
+    }
+    if (ml.y > 0.0 && !(person && m == 3))
     {
         // A toon highlight: one crisp band where the half vector meets the normal
         float spec = pow(max(dot(n, normalize(sunDir + v)), 0.0), ml.z);
@@ -1075,6 +1216,12 @@ void main()
     }
 
     /// <summary>How strongly characters receive scene shadows, and how bright their rim light is.</summary>
+    /// <summary>Whether what is drawn next is a person, whose skin, cloth, hair and leather have a light of their own (style guide, "People's materials"): put back to false after.</summary>
+    public void SetPeople(bool on)
+    {
+        foreach (var shader in CharacterPrograms) Set(shader, "people", on ? 1f : 0f);
+    }
+
     public void SetCharacterStyle(float shadowStrength, float rimStrength)
     {
         foreach (var shader in CharacterPrograms)

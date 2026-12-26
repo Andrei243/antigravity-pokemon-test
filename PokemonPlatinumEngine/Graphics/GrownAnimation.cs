@@ -269,27 +269,38 @@ internal static class GrownAnimation
             return needed + (1f - landing) * 0.25f * L;
         }
         float otherPhase = other - MathF.Floor(other);
-        float root = MathF.Min(bob, MathF.Min(Holds(cycle, sk[HumanBones.ThighL].Joint, ankleL), Holds(otherPhase, sk[HumanBones.ThighR].Joint, ankleR)));
-        pose.Offset[HumanBones.Root] += new Vector3(0, root, 0);
+        // (the lowest of the three, its corners rounded: the body fell and rose with a knock where one leg took over from the other)
+        float round = 0.012f * L;
+        float Lower(float a, float b) { float h = Math.Clamp(0.5f + (b - a) / (2f * round), 0f, 1f); return b + (a - b) * h - round * h * (1f - h); }
+        float root = Lower(bob, Lower(Holds(cycle, sk[HumanBones.ThighL].Joint, ankleL), Holds(otherPhase, sk[HumanBones.ThighR].Joint, ankleR)));
+
+        // What the body does over its feet goes by one smooth swing, the left foot's furthest ahead at its landing, each
+        // part a beat behind the one that carries it. Going by the feet themselves, which turn about at once as they
+        // land, the arms and the hips jerked at every step
+        float Swing(float behind) => MathF.Cos(Tau * (cycle - behind));
+        float hips = Swing(0.02f), arms = Swing(0.05f), hands = Swing(0.12f);
+        pose.Offset[HumanBones.Root] += new Vector3(0.012f * L * (1f - 0.5f * run) * MathF.Sin(Tau * (cycle - 0.02f)), root, 0);
 
         float bounce = MathF.Sin(2f * Tau * cycle - 1.1f);
         float spread = MathF.Abs(forwardL - forwardR) / 2f;
 
         // The hips turn after the leg forward, the chest against them, the head looks ahead
-        pose.Turn(HumanBones.Hips, 0.04f * run, -0.07f * forwardL);
+        pose.Turn(HumanBones.Hips, 0.04f * run, -0.09f * hips, 0.012f * (1f - run) * MathF.Sin(Tau * (cycle - 0.02f)));
         pose.Turn(HumanBones.Spine, 0.04f + 0.16f * run);
-        pose.Turn(HumanBones.Chest, 0.02f * run, 0.09f * forwardL);
+        pose.Turn(HumanBones.Chest, 0.02f * run, 0.12f * arms);
         pose.Turn(HumanBones.Neck, -0.02f - 0.06f * run);
-        pose.Turn(HumanBones.Head, -0.03f - 0.1f * run + 0.02f * MathF.Cos(2f * Tau * cycle), -0.03f * forwardL);
+        pose.Turn(HumanBones.Head, -0.03f - 0.1f * run + 0.012f * MathF.Cos(2f * Tau * (cycle - 0.05f)), -0.04f * arms);
 
         // The arms against the legs, the elbows bending as the run comes in, the forward arm bent more
         float swing = 0.28f + 0.27f * run, elbow = 0.2f + 1.15f * run;
-        pose.Turn(HumanBones.UpperArmL, swing * forwardL, 0f, 0.06f * run);
-        pose.Turn(HumanBones.UpperArmR, swing * forwardR, 0f, -0.06f * run);
-        pose.Turn(HumanBones.ForeArmL, -elbow - 0.18f * MathF.Max(0f, -forwardL));
-        pose.Turn(HumanBones.ForeArmR, -elbow - 0.18f * MathF.Max(0f, -forwardR));
-        pose.Offset[HumanBones.ClavicleL] += new Vector3(0, -0.004f * legs.Size * forwardL, 0);
-        pose.Offset[HumanBones.ClavicleR] += new Vector3(0, -0.004f * legs.Size * forwardR, 0);
+        pose.Turn(HumanBones.UpperArmL, swing * arms, 0f, 0.06f * run);
+        pose.Turn(HumanBones.UpperArmR, -swing * arms, 0f, -0.06f * run);
+        pose.Turn(HumanBones.ForeArmL, -elbow - 0.20f * (0.5f - 0.5f * hands));
+        pose.Turn(HumanBones.HandL, 0.12f * hands);
+        pose.Turn(HumanBones.ForeArmR, -elbow - 0.20f * (0.5f + 0.5f * hands));
+        pose.Turn(HumanBones.HandR, -0.12f * hands);
+        pose.Offset[HumanBones.ClavicleL] += new Vector3(0, -0.004f * legs.Size * arms, 0);
+        pose.Offset[HumanBones.ClavicleR] += new Vector3(0, 0.004f * legs.Size * arms, 0);
 
         // What follows through: the coat's tails back and apart, a skirt's flare, the hair and the bag a beat behind
         pose.Turn(HumanBones.CoatTail, 0.06f + 0.12f * spread + 0.22f * run);
@@ -301,7 +312,7 @@ internal static class GrownAnimation
         float kneeUp = run * Math.Clamp(footUp / (0.3f * L), 0f, 1f);
         pose.Turn(HumanBones.Skirt, 0.03f + 0.05f * run - 0.45f * kneeUp, 0f, 0.04f * MathF.Sin(Tau * cycle - 0.7f));
         // A skirt flares fore and aft with the stride, a run's the more, so a leg forward stays under it
-        pose.Scale[HumanBones.Skirt] = new Vector3(1f + (0.12f + 0.04f * run) * spread + 0.08f * kneeUp, 1f, 1f + (0.42f + 0.2f * run) * spread + 0.4f * kneeUp);
+        pose.Scale[HumanBones.Skirt] = new Vector3(1f + 0.03f * (1f - run) + (0.12f + 0.04f * run) * spread + 0.08f * kneeUp, 1f, 1f + (0.42f + 0.2f * run) * spread + 0.4f * kneeUp);
         pose.Turn(HumanBones.Hair, 0.04f + 0.12f * run + (0.05f + 0.04f * run) * bounce);
         pose.Turn(HumanBones.Bag, (0.05f + 0.06f * run) * bounce + 0.03f * run);
         pose.Offset[HumanBones.Bag] += new Vector3(0, (0.003f + 0.006f * run) * legs.Size * bounce, 0);

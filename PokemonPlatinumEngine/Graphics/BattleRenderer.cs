@@ -454,6 +454,12 @@ public sealed class BattleRenderer
     /// <summary>A trainer drawn this frame: their rig's type, where they stand and their pose.</summary>
     private readonly record struct TrainerPlacement(string Type, Matrix4x4 Root, CharacterPose Pose);
 
+    /// <summary>
+    /// The walks' cycles (two steps each) a second in a battle: a couple of long strides in and out. At 2.6, the chibi
+    /// sprite's, a full-grown body shuffled five steps a second.
+    /// </summary>
+    internal const float StepsPace = 1.5f;
+
     private const float PlayerTrainerScale = 1.15f;
 
     /// <summary>A trainer on their platform throws a ball out, then runs off (<paramref name="exit"/> seconds since the send-out).</summary>
@@ -472,7 +478,7 @@ public sealed class BattleRenderer
             float p = Math.Clamp((exit - ThrowLeadIn) / (BattleAnimator.TrainerExitTime - ThrowLeadIn), 0f, 1f);
             feet.X += direction * p * p * 9f * scale;
             yaw = direction > 0 ? MathF.PI / 2f : -MathF.PI / 2f;
-            pose.Walk = exit * 2.6f;
+            pose.Walk = exit * StepsPace;
             pose.WalkBlend = 1f;
             pose.Running = true;
         }
@@ -597,7 +603,7 @@ public sealed class BattleRenderer
             float off = 1f - Math.Clamp(age / StandInWalk, 0f, 1f);
             feet.X += off * off * from;
             yaw = from < 0f ? MathF.PI / 2f : -MathF.PI / 2f;
-            pose.Walk = age * 2.6f;
+            pose.Walk = age * StepsPace;
             pose.WalkBlend = Math.Clamp(off * 3f + 0.3f, 0f, 1f);
         }
         return new TrainerPlacement(look, Matrix4x4.CreateScale(scale) * Matrix4x4.CreateRotationY(yaw) * Matrix4x4.CreateTranslation(feet), pose);
@@ -623,7 +629,7 @@ public sealed class BattleRenderer
         {
             float off = 1f - Math.Clamp(age / WinnerWalk, 0f, 1f);
             feet.X -= off * off * WinnerFrom;
-            pose.Walk = age * 2.6f;
+            pose.Walk = age * StepsPace;
             pose.WalkBlend = Math.Clamp(off * 3f + 0.3f, 0f, 1f);
             return (feet, MathF.PI / 2f, PlayerTrainerScale, pose);
         }
@@ -667,7 +673,7 @@ public sealed class BattleRenderer
             off = age < walk ? off * off : off * off;
             feet.X += direction * off * from;
             yaw = (age < walk ? -direction : direction) * MathF.PI / 2f;
-            pose.Walk = age * 2.6f;
+            pose.Walk = age * StepsPace;
             pose.WalkBlend = Math.Clamp(age < walk ? off * 3f + 0.4f : 1f, 0f, 1f);
             return (feet, yaw, scale, pose);
         }
@@ -715,7 +721,7 @@ public sealed class BattleRenderer
             float off = 1f - back;
             feet.X += direction * off * off * BattleStage.SpeakerFrom;
             yaw = (speaking.LeaveAge >= 0f ? direction : -direction) * MathF.PI / 2f;
-            pose.Walk = (speaking.LeaveAge >= 0f ? speaking.LeaveAge : speaking.Age) * 2.6f;
+            pose.Walk = (speaking.LeaveAge >= 0f ? speaking.LeaveAge : speaking.Age) * StepsPace;
             pose.WalkBlend = Math.Clamp(off * 3f, 0f, 1f);
         }
         else if (speaking.Gesture is { } gesture && speaking.GestureAge >= 0f && speaking.GestureAge < Acting.Length(gesture))
@@ -746,7 +752,7 @@ public sealed class BattleRenderer
             float p = age / RunInTime;
             feet.X -= (1f - p) * (1f - p) * 7f;
             yaw = MathF.PI / 2f;
-            pose.Walk = age * 2.6f;
+            pose.Walk = age * StepsPace;
             pose.WalkBlend = 1f - Math.Clamp((p - 0.8f) / 0.2f, 0f, 1f);
             pose.Running = true;
         }
@@ -760,7 +766,7 @@ public sealed class BattleRenderer
             float p = (age - RunOffAt) / (CaptureThrowerGone - RunOffAt);
             feet.X -= p * p * 7f;
             yaw = -MathF.PI / 2f;
-            pose.Walk = age * 2.6f;
+            pose.Walk = age * StepsPace;
             pose.WalkBlend = 1f;
             pose.Running = true;
         }
@@ -801,6 +807,8 @@ public sealed class BattleRenderer
         {
             if (!grownLooks.TryGetValue(type, out var grown)) grownLooks[type] = grown = CharacterStyle.InKit(type, Data.CharacterKit.Grown);
             if (CharacterModels.TryGet(grown, context.Shaders) is { } ready) return ready;
+            // (one made from a file is waited for, a moment behind the fade the battle opens from, or a doll would turn into a person)
+            if (CharacterModels.ComesFromAFile(grown)) return CharacterModels.Get(grown, context.Shaders);
         }
         return CharacterModels.Get(type, context.Shaders);
     }

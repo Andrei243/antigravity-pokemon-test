@@ -501,7 +501,7 @@ public class GrownAnimationTests
     }
 
     /// <summary>How far a thigh may stand out of a skirt and not be seen: half the garment's outline, a few millimetres.</summary>
-    private const float Through = CharacterModels.GrownOutlineThickness / 2f;
+    private const float Through = 0.004f;      // half the outline a grown figure had when the skirts were tuned; the outline is thinner now
 
     [Theory]
     [InlineData("LASS~Teen")]

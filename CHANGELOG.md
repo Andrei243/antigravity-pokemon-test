@@ -4,6 +4,10 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- People look far more lifelike: faces with cheekbones, lips and ears, eyes with depth, hair that catches the light, and clothes in pinstripe, tweed, denim, knit and print with real lapels, buttons, pockets and belts. In battles, on calls and cards, in the introduction and in the Hall of Fame, everyone now stands at full height in every region.
+- People and Pokémon in the open regions no longer tremble as they walk, and everyone walks and runs with a smooth, natural swing; trainers stride into battle where they used to shuffle.
+- Carpathia, the Isle of Armor, the Crown Tundra, Kitakami and the Terarium have wild land too: jagged ridges, gullies and broken crags where there were plain hills.
+- Everyone in the game has a voice in English now: nearly 8,900 more lines are spoken.
 - Galar and Paldea have real mountains now: winding valleys, crags and ridges in place of square cliffs, with waterfalls, rock arches over the roads and stands of stone spires.
 - Eighteen towns of Galar and Paldea have grown: over 150 new houses and shops, market stalls, fountains, lamps and gardens, and more than 70 new people to talk to.
 - Houses, shops and halls in Galar, Paldea and Carpathia are real rooms now: you walk through them with the camera behind you, between full walls and under a ceiling. Every region's homes have walls of their own: glazed tiles in Paldea, oak panels and sprigged paper in Galar, whitewash and red cross-stitch in Carpathia.

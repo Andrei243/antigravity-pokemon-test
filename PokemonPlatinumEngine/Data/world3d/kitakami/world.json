@@ -10,6 +10,8 @@
   "mount": true,
   "chunks": [-6, -6, 5, 5],
   "baseHeight": 28,
+  // The hills nobody climbs are made wild by the baker's rule (style guide, "Wild land")
+  "wilds": { "rise": 22, "gullies": 4.0, "outsideAreas": true },
   "cover": { "shore": 0.5, "highland": 20 },
   "areas": [
     { "key": "kitakami_mossui_town", "name": "Mossui Town", "polygon": [[-58, 66], [59, 64], [60, 192], [-57, 192]], "music": "paldea/kitakami_town" },

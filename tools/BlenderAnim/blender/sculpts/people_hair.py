@@ -16,7 +16,7 @@ class Hair:
 
     def dir(s, az, el): return V((math.sin(az) * math.cos(el), math.sin(el), math.cos(az) * math.cos(el)))
 
-    def clump(s, pts, w, t, shade=0.0, bone="head", root=0.55, fat=0.36, swing=None, up=None):
+    def clump(s, pts, w, t, shade=0.0, bone="head", root=0.55, fat=0.36, swing=None, up=None, run=1.45):
         pts = [(p[0], p[1], s.C[2] + (p[2] - s.C[2]) * s.deep) for p in pts]
         """A clump through points (in the game's axes): w half its breadth, t its depth; root its share of the breadth where it starts; swing(point) how far it goes with the hair's own bone."""
         C = np.array(spline([list(p) for p in pts], n=13), float); m = len(C); u = np.linspace(0, 1, m)
@@ -24,7 +24,7 @@ class Hair:
         N = C - s.C; N[:, 1] *= np.clip(1 + (C[:, 1] - s.H[1]) / s.R * 0.9 + 0.35, 0.05, 1)          # away from the head; below it, away from the back
         if up is not None: N = N * 0.3 + np.asarray(up) * s.R
         N -= (N * T_).sum(1, keepdims=True) * T_; N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9; S = np.cross(T_, N)
-        g = np.clip(u / fat, 0, 1); g = g * g * (3 - 2 * g); q = np.clip((u - fat) / (1 - fat), 0, 1); p = np.where(u < fat, root + (1 - root) * g, (1 - q ** 1.75) ** 0.86)
+        g = np.clip(u / fat, 0, 1); g = g * g * (3 - 2 * g); q = np.clip((u - fat) / (1 - fat), 0, 1); p = np.where(u < fat, root + (1 - root) * g, (1 - q ** run) ** 0.95)
         ring = [(-1, 0), (-0.66, 0.52), (-0.2, 0.94), (0.06, 1.0), (0.62, 0.6), (1, 0), (0.5, -0.45), (-0.5, -0.45)]; k = len(ring); Vs, col = [], []
         for i in range(m - 1):
             for x, h in ring:
@@ -55,14 +55,20 @@ class Hair:
         s.pp.add("cap", E(s.C, (s.R * k, s.R * k * 0.97, s.R * k * s.deep), deform=deform, sub=5), P * 0.45 + SHADE * 0.55, "head", fuse=False)
 
     def fringe(s, spec, w=0.2, **kw):
-        for i, (az, el, *more) in enumerate(spec): s.over((az, el), more[0] if more else w, start=(az * 0.45, 0.98 if not s.hat else 0.52), base=1.0, lift=0.11, flick=0.03, **kw)
+        """The hair over the brow: each lock of the spec a broad one and two finer ones that part from it, no two of a length, all swept a little to one side, so its edge is hair's and not a row of teeth."""
+        for i, (az, el, *more) in enumerate(spec):
+            wide = more[0] if more else w; g = lambda k: ((i * 37 + k * 53) % 17) / 16 - 0.5; side = 0.075 * math.cos(az * 0.8)
+            top = 0.98 if not s.hat else 0.52
+            s.over((az + side * 1.5 + 0.06 * g(1), el - 0.03 + 0.10 * g(2)), wide * 1.28, t=0.034, start=(az * 0.42 - side * 0.8, top), base=1.0, lift=0.13, flick=0.05, fat=0.34, run=1.3, **kw)
+            for k, (off, less) in enumerate(((0.75, 0.06),)):
+                s.over((az + off * wide * 1.15 + side * 2.2 + 0.06 * g(3 + k), el - less + 0.16 * g(5 + k)), wide * (0.55 + 0.12 * g(7 + k)), t=0.026, start=(az * 0.42 + off * wide * 0.4, top), base=1.015, lift=0.14, flick=0.07, fat=0.32, run=1.25, shade=0.14, **kw)
 
     def mass(s, spec, w=0.27, shade=0.0, **kw):
         for az, el, *more in spec:
             for sd in ((1, -1) if 0.05 < az < 3.1 else (1,)): s.over((az * sd, el), more[0] if more else w, shade=shade, **kw)
 
 
-SHORT = [(-1.12, -0.24, 0.17), (1.12, -0.24, 0.17), (-0.92, 0.0, 0.19), (-0.6, 0.16, 0.2), (-0.26, 0.05, 0.21), (0.1, 0.2, 0.18), (0.44, 0.06, 0.21), (0.8, 0.04, 0.2)]
+SHORT = [(-1.16, -0.3, 0.17), (1.1, -0.3, 0.17), (-0.86, -0.02, 0.2), (-0.46, 0.14, 0.22), (-0.04, 0.03, 0.23), (0.4, 0.18, 0.2), (0.76, 0.0, 0.2)]
 
 
 def crown(s):
@@ -117,10 +123,15 @@ def make(cut, pp, H, R, hatted, neck, ink, deep=1.0, long=1.0):
     elif cut in ("Swept", "Bun"):
         # Combed back off a high brow: the clumps start at the hairline and run back over the head
         s.cap(1.02, hairline=0.6, wide=0.78)
-        for az, el0, end in ((0.0, 0.74, (3.14, 0.62)), (0.34, 0.72, (2.75, 0.55)), (0.7, 0.6, (2.35, 0.36)), (1.02, 0.36, (2.1, 0.08)), (1.22, 0.08, (1.95, -0.26)), (1.3, -0.2, (1.8, -0.52))):
-            for sd in ((1, -1) if az else (1,)):
+        rows = ((0.0, 0.74, 3.14, 0.62), (0.34, 0.72, 2.75, 0.55), (0.7, 0.6, 2.35, 0.36), (1.02, 0.36, 2.1, 0.08), (1.22, 0.08, 1.95, -0.26), (1.3, -0.2, 1.8, -0.52))
+        # Broad locks that lie over one another like a combed head's, no two alike, with a few fine ones let loose on them
+        for k, (at, w, up, sh) in enumerate(((5.0, 0.24, 0.0, 0.3), (4.2, 0.27, 0.01, 0.0), (3.3, 0.27, 0.05, 0.14), (2.5, 0.28, 0.03, 0.0), (1.65, 0.27, 0.07, 0.12), (0.8, 0.28, 0.05, 0.0), (0.0, 0.2, 0.09, 0.0),
+                                             (3.8, 0.075, 0.075, 0.0), (2.1, 0.08, 0.11, 0.0), (1.2, 0.07, 0.13, 0.12))):
+            i = min(int(at), len(rows) - 2); q = at - i; az, el0, ea, ee = (np.array(rows[i]) * (1 - q) + np.array(rows[i + 1]) * q)
+            for sd in ((1, -1) if az > 0.02 else (1,)):
                 if hatted and el0 > 0.5: continue
-                s.over((end[0] * sd, end[1]), 0.27, start=(az * sd, el0), lift=0.17 if az < 0.8 else 0.06, base=1.035, flick=0.03, root=0.7, fat=0.3)
+                g = (0.5 if k % 2 else -0.4) * sd
+                s.over((ea * sd + 0.05 * g, ee + 0.06 * g), w * (1 + 0.12 * g), t=0.036 if w > 0.1 else 0.02, start=(az * sd, el0 - 0.03 + 0.03 * g), lift=(0.15 if az < 0.8 else 0.07) + up, base=1.03, flick=0.05, root=0.62, fat=0.3, run=1.3, shade=sh)
         s.mass([(1.7, -0.36), (2.2, -0.5), (2.7, -0.58), (3.14, -0.56)], shade=0.45, start=None, flick=0.04, lift=0.03)
         if cut == "Bun":
             back = unit(0, -0.12, -1) if hatted else unit(0, 0.56, -0.83); K = H + back * R * 1.22; side = V((1, 0, 0)); uu = np.cross(back, side)

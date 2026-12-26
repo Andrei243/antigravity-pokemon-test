@@ -29,6 +29,14 @@ internal static partial class CharacterModels
         return skeleton;
     }
 
+    /// <summary>Whether a look's body comes from a file and so is made in a moment, never sculpted for seconds.</summary>
+    public static bool ComesFromAFile(string npcType)
+    {
+        if (!CharacterFiles.Enabled || KindOf(npcType) != RigKind.Humanoid) return false;
+        var s = CharacterStyle.For(npcType);
+        return CharacterFiles.For(s.Build, s.Kit == Data.CharacterKit.Grown && s.CurvedFigure(), SkeletonOf(s)) != null;
+    }
+
     private static bool BuildFromFile(CharacterRig rig)
     {
         if (!CharacterFiles.Enabled) return false;

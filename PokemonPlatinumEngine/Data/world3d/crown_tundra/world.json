@@ -10,6 +10,8 @@
   "region": "Galar",
   "chunks": [-6, -6, 5, 5],
   "baseHeight": 40,
+  // The hills nobody climbs are made wild by the baker's rule (style guide, "Wild land")
+  "wilds": { "rise": 26, "gullies": 4.5, "outsideAreas": true },
   "cover": { "shore": 0.5, "highland": 9.9, "snow": 10.4 },
   "areas": [
     { "key": "tundra_slippery_slope", "name": "Slippery Slope", "polygon": [[-192,103], [-16,103], [-16,192], [-192,192]], "music": "galar/route1" },

@@ -6,7 +6,7 @@ namespace PokemonPlatinumTests;
 
 /// <summary>
 /// The Trainer Card's portrait in a grown region (plan 30): the plate takes the player's grown bust, rendered offscreen
-/// with a window alone and never waited for, in place of a field sprite; a chibi region's card is what it always was.
+/// with a window alone and never waited for, in place of a field sprite; so does a chibi region's, whose field alone is chibi.
 /// With no window the card opens and draws nothing of the GPU (the key fuzzer once crashed on the card's portrait).
 /// </summary>
 [Collection("Shared clocks and dice")]
@@ -43,7 +43,7 @@ public class GrownCardPortraitTests
     }
 
     [Fact]
-    public void AGrownRegionsCardAsksForABustAndAChibiRegionsDoesNot()
+    public void EveryRegionsCardAsksForAGrownBust()
     {
         Play(RegionDatabase.Kalos, engine =>
         {
@@ -55,7 +55,8 @@ public class GrownCardPortraitTests
         Play(RegionDatabase.First.Id, engine =>
         {
             var card = engine.Drive.CardNow;
-            Assert.False(card.Grown);
+            // Off the field everyone is drawn full grown, a chibi region's too (GameEngine.StageKit)
+            Assert.True(card.Grown);
             Assert.Null(card.Bust);
         });
     }

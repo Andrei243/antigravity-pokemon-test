@@ -97,7 +97,7 @@ internal sealed class SkinnedModel
             nor[i] = source.Normals[i];
             col[i] = recolor != null ? recolor(source.Colors[i]) : source.Colors[i];
             uv[i] = uvs != null ? uvs[i] : Vector2.Zero;
-            uv2[i] = new Vector2(source.Materials[i], 0f);
+            uv2[i] = new Vector2(source.Materials[i] & CharacterFiles.SurfaceMask, source.Materials[i] >> CharacterFiles.FabricShift);
         }
         for (int i = 0; i < n * 4; i++)
         {

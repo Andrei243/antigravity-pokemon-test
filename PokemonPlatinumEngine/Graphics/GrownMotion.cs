@@ -38,6 +38,12 @@ internal sealed class GrownMotion
     /// <summary>Under this share of walking pace the body stands; the walk blends in fully by <see cref="WalkFullAt"/>.</summary>
     public const float StandBelow = 0.05f, WalkFullAt = 0.12f;
 
+    /// <summary>How quickly the body's own velocity comes to the feet', a second.</summary>
+    public const float EaseRate = 16f;
+
+    /// <summary>A walker whose feet stay where they are for less than this, in seconds, has only been drawn between two ticks.</summary>
+    public const float OneFrame = 0.012f;
+
     public readonly float Leg;
 
     public float WalkPace => WalkPacePerLeg * Leg;
@@ -45,7 +51,8 @@ internal sealed class GrownMotion
     public float Yaw, Cycle, Speed, WalkBlend, RunBlend, Lean, Stride;
 
     private float startAge = -1f, stopAge = -1f, turnAge = -1f, turnFrom, turnAngle;
-    private Vector2 lastVelocity;
+    private Vector2 lastVelocity, eased;
+    private float stillFor;
     private bool moving;
 
     public GrownMotion(float leg, float yaw = 0f)
@@ -79,12 +86,21 @@ internal sealed class GrownMotion
     public void Step(float dt, Vector2 velocity, float? face = null)
     {
         if (dt <= 0f) return;
-        float speed = velocity.Length();
-        var accel = (velocity - lastVelocity) / dt;
-        lastVelocity = velocity;
+        // The feet are moved by the field's ticks and drawn by the frame, which is never quite even: a velocity read
+        // between two frames jumps from one to the next, and a body that followed it leant and changed its step sixty
+        // times a second (it trembled). The cycle goes on by the way really covered and the way faced by the way gone;
+        // the pace, the run and the lean go by an eased velocity, and one frame without a tick is no stop
+        float covered = velocity.Length();
+        bool still = covered <= StandBelow * WalkPace;
+        stillFor = still ? stillFor + dt : 0f;
+        bool nowMoving = !still || moving && stillFor < OneFrame;
+        eased = nowMoving ? moving ? eased + (velocity - eased) * (1f - MathF.Exp(-EaseRate * dt)) : velocity : Vector2.Zero;
+        float speed = eased.Length();
+        var accel = moving && nowMoving ? (eased - lastVelocity) / dt : Vector2.Zero;
+        lastVelocity = eased;
+        if (still) velocity = eased;
         Speed = speed;
 
-        bool nowMoving = speed > StandBelow * WalkPace;
         if (nowMoving && !moving) { startAge = 0f; stopAge = -1f; turnAge = -1f; }
         else if (!nowMoving && moving && WalkBlend > 0.5f) { stopAge = 0f; startAge = -1f; }
         moving = nowMoving;
@@ -99,7 +115,7 @@ internal sealed class GrownMotion
         if (nowMoving)
         {
             Stride = StrideAt(speed);
-            Cycle += speed * dt / Stride;
+            Cycle += covered * dt / Stride;
             Cycle -= MathF.Floor(Cycle);
         }
 
@@ -131,7 +147,7 @@ internal sealed class GrownMotion
         // The lean: into the turn by the sideways acceleration against gravity, at most 8°
         var left = new Vector2(MathF.Cos(Yaw), -MathF.Sin(Yaw));
         float leanWanted = nowMoving ? Math.Clamp(MathF.Atan(Vector2.Dot(accel, left) / Gravity), -MaxLean, MaxLean) : 0f;
-        Lean = Math.Clamp(Lean + (leanWanted - Lean) * (1f - MathF.Exp(-10f * dt)), -MaxLean, MaxLean);
+        Lean = Math.Clamp(Lean + (leanWanted - Lean) * (1f - MathF.Exp(-7f * dt)), -MaxLean, MaxLean);
     }
 
     /// <summary>Hands the clips what this frame's motion is.</summary>

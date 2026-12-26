@@ -254,7 +254,7 @@ public sealed class HallOfFameCeremony
         if (together)
         {
             var pose = new CharacterPose { Time = time, Blink = (time + 0.9f) % 3.4f < 0.12f };
-            CharacterStudio.Render(renderContext, character, figure, pose);
+            CharacterStudio.RenderFigure(renderContext, character, figure, pose);
             figureRendered = true;
         }
     }

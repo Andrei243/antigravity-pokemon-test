@@ -9,6 +9,8 @@
   "region": "Galar",
   "chunks": [-6, -6, 5, 5],
   "baseHeight": -4.5,
+  // The hills nobody climbs are made wild by the baker's rule (style guide, "Wild land")
+  "wilds": { "rise": 14, "gullies": 3.5, "outsideAreas": true },
   "cover": { "shore": 0.8, "highland": 8.4 },
   "areas": [
     // The sea first: every place on the isle listed after it is the place's own
