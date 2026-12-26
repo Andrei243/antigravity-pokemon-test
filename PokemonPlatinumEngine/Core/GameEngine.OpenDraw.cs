@@ -79,9 +79,7 @@ public partial class GameEngine
         {
             double turn = (InputManager.IsActionDown(GameAction.PageRight) ? 1 : 0) - (InputManager.IsActionDown(GameAction.PageLeft) ? 1 : 0);
             openCamera.Turn(turn, dt);
-            DragTheOpenCamera();
         }
-        else openMouseWas = null;
         // Where the stick steers by the camera the camera stays where it is turned: eased behind the walker, it would turn
         // the way the stick goes with it, and a walk held to the side would run in circles (plan 32's decision 17)
         openCamera.FollowsPlayer = !SteersByTheCamera;
@@ -106,7 +104,7 @@ public partial class GameEngine
 
     /// <summary>
     /// Whether an open map is steered by the camera (plan 32's decision 17, the user's answer of 2026-12-14: up goes the
-    /// way the camera looks), the camera turned by the mouse (dragged with the left button held) and left where it is
+    /// way the camera looks), the camera turned by the mouse (<see cref="ByTheWindow"/>) and left where it is
     /// turned: set by <c>Program.Main</c> for the game's own window. The engine never turns the stick itself: the window
     /// turns it by <see cref="OpenStickYaw"/> as it is read (<see cref="CameraSteering"/>), before the frame is recorded,
     /// so a recording keeps the world's ways and plays back on an engine with no camera to steer by. A tool's or a
@@ -125,23 +123,6 @@ public partial class GameEngine
             // A battle in real time walks its trainer by its own camera (plan 49 · LB4)
             : flow.State == GameState.Battle ? flow.Battle?.LiveStickYaw
             : null;
-
-    private Vector2? openMouseWas;
-
-    /// <summary>The mouse turns the open camera while the left button is held over the picture: right and down by how far it moved.</summary>
-    private void DragTheOpenCamera()
-    {
-        if (!SteersByTheCamera) return;
-        var pointer = InputManager.Pointer;
-        if (!pointer.Held || !pointer.Inside) { openMouseWas = null; return; }
-        if (openMouseWas is { } was)
-        {
-            var moved = pointer.At - was;
-            const double PerUnit = 0.0035; // radians a layout unit (1,920 across the picture)
-            openCamera.Look(moved.X * PerUnit, moved.Y * PerUnit);
-        }
-        openMouseWas = pointer.At;
-    }
 
     /// <summary>Where the player's feet are drawn: between the field's last two ticks, by how far the next has come.</summary>
     private static OpenVec DrawnFeet(OpenField open)

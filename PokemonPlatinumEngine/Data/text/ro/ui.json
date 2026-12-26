@@ -283,6 +283,11 @@
         "LIsA": "Butonul de umăr din stânga confirmă ca A. Atingerea Pokétch-ului rămâne atunci doar pe tastatură (I)."
       }
     },
+    "mouseCamera": {
+      "label": "Viteza camerei cu mouse-ul",
+      "value": "{n} din 10",
+      "help": "Cât de repede rotește mouse-ul camera în Galar, Paldea și Carpathia. Rotița o apropie sau o depărtează, butonul stâng vorbește și ridică obiecte, cel drept deschide meniul."
+    },
     "stickDeadZone": {
       "label": "Zona moartă a manetei",
       "value": "{n}%",

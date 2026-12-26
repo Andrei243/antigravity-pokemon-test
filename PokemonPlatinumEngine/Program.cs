@@ -237,8 +237,9 @@ public static class Program
                 float dt = Raylib.GetFrameTime();
                 if (dt > 0.1f) dt = 0.1f; // Prevent spiral of death on lag spike
 
-                // The stick turned by the open camera where it steers (plan 32's decision 17): the frame kept is in the world's ways
-                recorder.Step(engine, CameraSteering.Turn(live.Next(dt)!.Value, engine.OpenStickYaw));
+                // The open camera turned by the mouse, and the stick turned by the camera where it steers (plan 32's decision
+                // 17), before the frame is kept: it is in the world's ways and holds nothing of the mouse there
+                recorder.Step(engine, engine.ByTheWindow(live.Next(dt)!.Value));
                 engine.Draw();
 
                 // --crash-after: the crash handler seen at work on the real game
@@ -249,6 +250,7 @@ public static class Program
         finally
         {
             Movie.Release();
+            InputManager.CaptureMouse(false);
             if (launch.RecordPath is { } path)
             {
                 try

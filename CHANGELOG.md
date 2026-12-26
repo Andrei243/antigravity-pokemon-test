@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- In Galar, Paldea and Carpathia the mouse turns the camera all the time, with no button held and no arrow on the picture. You can look up at towers and mountains, the wheel brings the camera nearer or farther, the left button talks and picks things up, the right opens the menu, and a controller's right stick turns the camera too. OPTIONS, CONTROLS has the speed.
 - Elbows and knees bend like real ones, in every region: arms no longer fold flat, and walkers and runners swing their arms close to their sides.
 - Towns in Paldea, Galar and Carpathia each have a landmark of their own: Cortondo's giant olive, Artazon's glass sunflower, Levincia's tower of lights, Motostoke's gear tower, Ballonlea's great mushrooms, belfries, clock towers, a mine's headframe and more, many of them lit at night.
 - People sit on the benches and chat, sellers stand behind their market stalls, shoppers choose, and visitors look up at the landmarks.

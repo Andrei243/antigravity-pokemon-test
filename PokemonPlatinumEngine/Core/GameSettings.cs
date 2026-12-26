@@ -173,6 +173,9 @@ public sealed class GameSettings
     /// </summary>
     public ButtonMode ButtonMode { get; set; } = ButtonMode.Normal;
 
+    /// <summary>How fast the mouse turns the camera of the open regions, 1 to 10 (<see cref="GameEngine.MouseTurn"/>): 5 unless chosen.</summary>
+    public int MouseCamera { get; set; } = 5;
+
     /// <summary>How far the pad's left stick must be pushed before it walks or moves a cursor, in percent (<see cref="StickDeadZones"/>): 35 unless chosen.</summary>
     public int StickDeadZone { get; set; } = 35;
 

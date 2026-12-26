@@ -52,6 +52,7 @@ public enum OptionRow
     BattleCamera,
     Care,
     ItemGlints,
+    MouseCamera,
     Resolution,
     Help,
     ResetDefaults
@@ -124,7 +125,7 @@ public class OptionsScreen
             or OptionRow.DynamicResolution or OptionRow.FocusPause or OptionRow.Frame or OptionRow.Resolution => OptionCategory.Display,
         OptionRow.Sound or OptionRow.MusicVolume or OptionRow.SoundVolume or OptionRow.CryVolume or OptionRow.AmbienceVolume
             or OptionRow.Speakers or OptionRow.Voices or OptionRow.VoiceVolume or OptionRow.LetVoicesFinish or OptionRow.EnglishVoices => OptionCategory.Sound,
-        OptionRow.ButtonMode or OptionRow.StickDeadZone or OptionRow.Gamepad or OptionRow.Rumble or OptionRow.Controls => OptionCategory.Controls,
+        OptionRow.ButtonMode or OptionRow.StickDeadZone or OptionRow.Gamepad or OptionRow.Rumble or OptionRow.MouseCamera or OptionRow.Controls => OptionCategory.Controls,
         OptionRow.TextSize or OptionRow.ColourVision or OptionRow.HighContrast or OptionRow.ReduceFlashes or OptionRow.ReduceMotion
             or OptionRow.Captions or OptionRow.HoldToConfirm or OptionRow.TimingAssist => OptionCategory.Access,
         OptionRow.RunTimer or OptionRow.StreamFeed or OptionRow.StreamSafe or OptionRow.Jukebox or OptionRow.Packs
@@ -549,6 +550,9 @@ public class OptionsScreen
                 if (zone < 0) zone = Array.IndexOf(zones, zones.OrderBy(z => Math.Abs(z - s.StickDeadZone)).First());
                 s.StickDeadZone = zones[Math.Clamp(zone + step, 0, zones.Length - 1)];
                 break;
+            case OptionRow.MouseCamera:
+                s.MouseCamera = Math.Clamp(Math.Clamp(s.MouseCamera, 1, 10) + step, 1, 10);
+                break;
             case OptionRow.Gamepad:
                 // Pad 1 to 4, and round again
                 s.GamepadIndex = Wrap(Math.Clamp(s.GamepadIndex, 0, 3) + step, 4);
@@ -771,6 +775,7 @@ public class OptionsScreen
         OptionRow.Frame => (Text.Of("options.frame.label"), Text.Of($"options.frame.value.{s.Frame}"), Text.Of("options.frame.help")),
         OptionRow.ButtonMode => (Text.Of("options.buttonMode.label"), Text.Of($"options.buttonMode.value.{s.ButtonMode}"), Text.Of($"options.buttonMode.help.{s.ButtonMode}")),
         OptionRow.StickDeadZone => (Text.Of("options.stickDeadZone.label"), Text.Of("options.stickDeadZone.value", ("n", s.StickDeadZone)), Text.Of("options.stickDeadZone.help")),
+        OptionRow.MouseCamera => (Text.Of("options.mouseCamera.label"), Text.Of("options.mouseCamera.value", ("n", Math.Clamp(s.MouseCamera, 1, 10))), Text.Of("options.mouseCamera.help")),
         OptionRow.Gamepad => (Text.Of("options.gamepad.label"), Text.Of("options.gamepad.value", ("n", Math.Clamp(s.GamepadIndex, 0, 3) + 1)), Text.Of("options.gamepad.help")),
         OptionRow.RecordBattles => (Text.Of("options.recordBattles.label"), OnOff(s.RecordBattles), Text.Of(s.RecordBattles ? "options.recordBattles.help.on" : "options.recordBattles.help.off")),
         OptionRow.SlotTwo => (Text.Of("options.slotTwo.label"), Text.Of($"options.slotTwo.value.{s.SlotTwo}"),

@@ -117,8 +117,25 @@ public sealed class OrbitCamera
     /// </summary>
     public bool FollowsPlayer { get; set; } = true;
 
-    /// <summary>The steepest and shallowest the mouse tips the camera down, in radians.</summary>
-    public const double MouseHighestPitch = 75 * Math.PI / 180, MouseLowestPitch = 3 * Math.PI / 180;
+    /// <summary>The steepest the mouse tips the camera down, and how far up it may look (the camera low behind the player, held off the ground), in radians.</summary>
+    public const double MouseHighestPitch = 75 * Math.PI / 180, MouseLowestPitch = -22 * Math.PI / 180;
+
+    /// <summary>The nearest and the farthest the wheel brings the camera, as shares of the arm's own length, and what one notch of it does.</summary>
+    public const double NearestShare = 0.4, FarthestShare = 1.7, Notch = 0.88;
+
+    /// <summary>The half-life of the way to the length the wheel asks for, in seconds.</summary>
+    public const double ZoomHalfLife = 0.07;
+
+    private double zoomed = 1, zoomWanted = 1;
+
+    /// <summary>How long the arm is beside its own length, by the wheel: 1 until it is turned, and kept from place to place.</summary>
+    public double Zoomed => zoomed;
+
+    /// <summary>The wheel turned by <paramref name="notches"/>: forward brings the camera nearer.</summary>
+    public void Zoom(double notches)
+    {
+        if (notches != 0) zoomWanted = Math.Clamp(zoomWanted * Math.Pow(Notch, notches), NearestShare, FarthestShare);
+    }
 
     /// <summary>Turned by the mouse: <paramref name="yaw"/> radians to the right (negative to the left) and <paramref name="pitch"/> radians down.</summary>
     public void Look(double yaw, double pitch)
@@ -203,6 +220,11 @@ public sealed class OrbitCamera
     {
         if (seconds <= 0) return;
         sinceTurned += seconds;
+        if (zoomed != zoomWanted)
+        {
+            zoomed += (zoomWanted - zoomed) * (1 - Math.Pow(0.5, seconds / ZoomHalfLife));
+            if (Math.Abs(zoomWanted - zoomed) < 1e-4) zoomed = zoomWanted;
+        }
         if (lookPoint != null)
         {
             lookShare = Math.Clamp(lookShare + lookSpeed * seconds, 0, 1);
@@ -231,12 +253,12 @@ public sealed class OrbitCamera
         double ride = RideShare;
         var head = feet + new OpenVec(0, ride == 0 ? Above : Above + (rideAbove - Above) * ride, 0);
         var back = BackWay;
-        double length = Length;
+        double length = Length * zoomed;
         if (ride != 0)
         {
             double pitch = Pitch + (ridePitch - PitchDegrees) * Math.PI / 180 * ride;
             back = new OpenVec(-Math.Sin(Yaw) * Math.Cos(pitch), Math.Sin(pitch), -Math.Cos(Yaw) * Math.Cos(pitch));
-            length = Math.Max(Shortest, Length + (rideArm - Back) * ride);
+            length = Math.Max(Shortest, (Length + (rideArm - Back) * ride) * zoomed);
             head += new OpenVec(Math.Sin(Yaw), 0, Math.Cos(Yaw)) * (rideLead * ride);
         }
         double allowed = length;

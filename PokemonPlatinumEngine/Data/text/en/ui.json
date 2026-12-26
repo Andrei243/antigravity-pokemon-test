@@ -391,6 +391,11 @@
         "LIsA": "The left shoulder button confirms as A does. The Pokétch's touch is then on the keyboard (I) alone."
       }
     },
+    "mouseCamera": {
+      "label": "Mouse camera speed",
+      "value": "{n} of 10",
+      "help": "How fast the mouse turns the camera in Galar, Paldea and Carpathia. The wheel brings it nearer or farther, the left button talks and picks up, the right opens the menu."
+    },
     "stickDeadZone": {
       "label": "Stick dead zone",
       "value": "{n}%",
