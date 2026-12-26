@@ -1168,6 +1168,8 @@ public sealed partial class BattleCore
             // A Z-Move through a protection does a quarter (plan 06 · R21)
             if (zUses.Count > 0) result = ThroughProtection(use, t, result);
         }
+        // A battle on the clock has everything that hurts at a share (plan 49), so that whatever reads the hit from here on reads that
+        if (IsLive && !effect.WholeOnTheClock) result.Damage = OnTheClock(result.Damage);
         bool critical = result.IsCritical || use.StrikeCritical;
         use.StrikeCritical = false;
         hit.Damage = result;
@@ -1444,7 +1446,7 @@ public sealed partial class BattleCore
                 int amount = Formulas.Divide(total * data.DrainPercent, 100);
                 amount = amount * userEffects.Select(e => e.DrainHundredths).DefaultIfEmpty(100).Max() / 100;
                 bool ooze = landed.Any(h => BattleEffects.Of(h.Target).Any(e => e.HurtsDrainers));
-                if (ooze) LoseHp(user, amount, Text.Of("battle.suckedUpTheLiquid", ("user", user.Name)));
+                if (ooze) LoseHp(user, amount, Text.Of("battle.suckedUpTheLiquid", ("user", user.Name)), direct: false, counted: true);
                 else if (user.Volatile.HealBlockTurns > 0) Say(Text.Of("battle.wasKeptFromHealing", ("user", user.Name)));
                 else RestoreHp(user, amount, Text.Of("battle.hadItsEnergyDrained", ("target", landed[0].Target.Name)));
             }
@@ -1453,7 +1455,7 @@ public sealed partial class BattleCore
             int beforeRecoil = user.Pokemon!.CurrentHP;
             if (data == StruggleData) LoseHp(user, Formulas.Divide(user.Pokemon!.MaxHP, 4), Text.Of("battle.isHitWithRecoil", ("user", user.Name)), direct: true);
             else if (data.RecoilPercent > 0 && total > 0 && !userEffects.Any(e => e.PreventsRecoil))
-                LoseHp(user, RecoilFor(total, data.RecoilPercent), Text.Of("battle.isHitWithRecoil", ("user", user.Name)));
+                LoseHp(user, RecoilFor(total, data.RecoilPercent), Text.Of("battle.isHitWithRecoil", ("user", user.Name)), direct: false, counted: true);
             if (user.IsPlayerSide) Evolution.CountRecoil(user.Pokemon!, beforeRecoil - user.Pokemon!.CurrentHP);
 
             // Changes to the user's own stats (Close Combat)

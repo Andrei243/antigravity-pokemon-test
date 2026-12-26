@@ -35,6 +35,9 @@ public sealed partial class BattleRenderer
     /// <summary>The light a battle in real time was last drawn in, its flash aside (for the harness).</summary>
     internal Camera3D LiveLens { get; private set; }
 
+    /// <summary>The shot a battle in real time was last drawn from, which a photo of it begins at.</summary>
+    internal CameraShot LiveShot { get; private set; }
+
     private static Vector3 Way(float yaw) => new(MathF.Sin(yaw), 0f, MathF.Cos(yaw));
 
     private static float LiveHeight(Pokemon p) => LiveView.DrawnHeight(p.Height * p.Scale);
@@ -62,10 +65,11 @@ public sealed partial class BattleRenderer
         Split = null;
         context.FreeSplit();
 
-        var rig = ArtLook.ArenaRig(Arena, HeldHour ?? GameClock.Hour);
+        var rig = ArtLook.ArenaRig(Arena, Photo?.Hour ?? HeldHour ?? GameClock.Hour);
         bool night = Arena.Outdoors && rig.Sky.Stars > 0f;
         rig = ArtLook.InBattleWeather(ArtLook.InBattleWeather(rig, anim.FadingWeather, anim.FadingStrength), anim.Weather, anim.WeatherStrength);
         rig = ArtLook.UnderGravity(rig, anim.FieldLook.Of(FieldCondition.Gravity).Presence);
+        if (Photo != null) rig = PhotoFilters.Filtered(rig, Photo.Filter);
 
         // Where everybody stands, for the effects
         foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy })
@@ -81,10 +85,12 @@ public sealed partial class BattleRenderer
             for (int slot = 0; slot < BattleAnimator.MostSlots; slot++) places.Set(side, slot, view.At(who), height, half);
         }
 
-        var lens = new Camera3D(view.Camera.Eye, view.Camera.Target, Vector3.UnitY, Canvas2D.Layout.FovYFor(LiveCamera.Lens), CameraProjection.Perspective);
+        LiveShot = Photo?.Shot ?? new CameraShot(view.Camera.Eye, view.Camera.Target, LiveCamera.Lens);
+        var lens = new Camera3D(LiveShot.Position, LiveShot.Target, Vector3.UnitY, Canvas2D.Layout.FovYFor(LiveShot.Fov), CameraProjection.Perspective);
+        camera = lens;
         fx.Clear();
         LiveEffects(battle, view, anim, night);
-        if (anim.ShakeAge >= 0f || fx.Shake > 0f)
+        if (Photo == null && (anim.ShakeAge >= 0f || fx.Shake > 0f))
         {
             // A hit's tremble, a third of a battle of turns': the same lens is nearer here
             float shake = ((anim.ShakeAge >= 0f ? (1f - anim.ShakeAge / 0.4f) * anim.ShakeStrength : 0f) + fx.Shake) * 0.03f * Accessibility.Motion;
@@ -141,8 +147,9 @@ public sealed partial class BattleRenderer
         stage.Draw();
         stage.DrawLights(rig.LampGlow * stageLight.LightsLeft, 0f, Arena.Kind == BattleArena.Indoors ? rig.GlowColor : Vector3.One);
         shaders.SetStageWash(StageLight.None);
-        // The shapes lie on the ground under everybody
-        foreach (var shape in view.Shapes()) LiveShapes.Draw(shape, anim.Time);
+        // The shapes lie on the ground under everybody; a foe in a ball has none
+        foreach (var shape in view.Shapes())
+            if (anim[shape.Act.Who.Side, 0].CaptureAge < 0f && (anim.Ball == null || shape.Act.Who.Side == BattleSide.Player)) LiveShapes.Draw(shape, anim.Time);
         LiveFigures(view, anim, CharacterPass.Color);
         Rlgl.EnableBackfaceCulling();
         LiveFigures(view, anim, CharacterPass.Outline);
@@ -187,23 +194,28 @@ public sealed partial class BattleRenderer
                 CarrySky();
                 continue;
             }
-            if (battle.LiveActOf(cue) is not { } act || act.Shape.Shape is LiveShape.Self or LiveShape.Round)
+            // A mark on one body, which goes nowhere, is seen as the camera sees it
+            if (cue.Kind != CueKind.Move && cue.FromSide == cue.ToSide)
             {
-                MoveFx.Play(cue, places, fx);
+                StandApart();
+                MoveFx.Play(cue, cuePlaces, aside);
+                CarryMarks(view);
                 continue;
             }
+            var act = battle.LiveActOf(cue);
+            var other = cue.FromSide == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player;
+            // One that takes its user along goes from where it set off, whoever's feet are where by now
+            var from = act is { Shape.Carries: true } ? LiveView.Metres(act.From) : places.Feet(cue.FromSide, 0);
+            var to = places.Feet(other, 0);
             // Before it lands nothing knows whether anyone will be there: it goes where it was laid. Landed on somebody, it is theirs
-            bool on = cue.Landed && cue.Age >= BattleAnimator.ImpactTime;
-            float reach = places.Height(cue.ToSide, 0);
-            for (int slot = 0; slot < BattleAnimator.MostSlots; slot++)
-            {
-                cuePlaces.Set(cue.FromSide, slot, places.Feet(cue.FromSide, 0), places.Height(cue.FromSide, 0), places.HalfWidth(cue.FromSide, 0));
-                cuePlaces.Set(cue.ToSide, slot, on ? places.Feet(cue.ToSide, 0) : view.SpotOf(act), reach, places.HalfWidth(cue.ToSide, 0));
-            }
-            MoveFx.Play(cue, cuePlaces, fx);
+            if (act is { Shape.Shape: not (LiveShape.Self or LiveShape.Round) } && !(cue.Landed && cue.Age >= BattleAnimator.ImpactTime)) to = view.SpotOf(act);
+            PlayAlong(cue, from, to, other, act != null ? new Vector3(act.Way.X, 0f, act.Way.Z) : Way(view.YawOf(cue.FromSide == BattleSide.Player ? LiveWho.Mine : LiveWho.Foe)));
+            if (cue.Kind == CueKind.Move && cue.ToSide == other) StruckMark(cue, other, anim);
         }
-        MoveFx.Conditions(anim, places, fx);
-        MoveFx.Totems(anim, places, fx);
+        StandApart();
+        MoveFx.Conditions(anim, cuePlaces, aside);
+        MoveFx.Totems(anim, cuePlaces, aside);
+        CarryMarks(view);
 
         aside.Clear();
         ArenaFx.Emit(Arena, anim.Time, night, aside, Math.Max(anim.WeatherStrength, anim.FadingStrength));
@@ -234,6 +246,104 @@ public sealed partial class BattleRenderer
             var v = anim[side, 0];
             var who = side == BattleSide.Player ? LiveWho.Mine : LiveWho.Foe;
             if (v.Substitute != null && v.FaintAge < 0f) SubstituteDoll.Effects(v.Substitute, view.At(who) + Way(view.YawOf(who)) * 0.2f, 0.8f, fx);
+        }
+    }
+
+    private static Vector3 SpotOnStage(BattleSide side) => side == BattleSide.Player ? BattleStage.PlayerSpot : BattleStage.EnemySpot;
+
+    private static float YawOf(Vector3 way) => MathF.Atan2(way.X, way.Z);
+
+    /// <summary>
+    /// A move's effect, from its user to where it goes. The recipes were made for a battle of turns' stage: what gathers
+    /// "before" its user or falls "this side" of a target is written there along the stage's own ways, which on the arena
+    /// point anywhere. So each is played as if its user stood on its platform with the other as far off as it is here, on
+    /// the line to the other platform, and what it draws is brought over and turned to the line it has here.
+    /// </summary>
+    private void PlayAlong(EffectCue cue, Vector3 from, Vector3 to, BattleSide other, Vector3 facing)
+    {
+        var line = to - from;
+        line.Y = 0f;
+        float apart = line.Length();
+        if (apart < 0.15f) (line, apart) = (facing, 0.15f);
+        var there = SpotOnStage(cue.FromSide);
+        var over = HeldBefore.Contains(cue.Move) ? Vector3.UnitX : SpotOnStage(other) - there;
+        // One its user turns on itself has no line to keep to: what faced the stage's camera faces this one, the other standing where that leaves them
+        if (cue.ToSide == cue.FromSide && !HeldBefore.Contains(cue.Move)) over = Way(YawOf(line) - YawOf(camera.Position - from) + YawOf(BattleStage.CameraPosition - there));
+        for (int slot = 0; slot < BattleAnimator.MostSlots; slot++)
+        {
+            cuePlaces.Set(cue.FromSide, slot, there, places.Height(cue.FromSide, 0), places.HalfWidth(cue.FromSide, 0));
+            cuePlaces.Set(other, slot, there + Vector3.Normalize(over) * apart, places.Height(other, 0), places.HalfWidth(other, 0));
+        }
+        aside.Clear();
+        MoveFx.Play(cue, cuePlaces, aside);
+        // What dips under a platform's edge there would lie well short of the foe from this high up: nothing goes under the ground
+        for (int i = 0; i < aside.Quads.Count; i++)
+            if (aside.Quads[i] is var q && q.Center.Y < q.Size * 0.4f && q.Normal == Vector3.Zero)
+            {
+                q.Center.Y = MathF.Max(q.Center.Y, MathF.Min(q.Size * 0.4f, 0.4f));
+                aside.Quads[i] = q;
+            }
+        Carry(there, from, YawOf(line) - YawOf(over), 1f, null);
+    }
+
+    /// <summary>
+    /// A blow that lands leaves the same mark whatever the move, so that it reads on pale ground and on a body lit white: a
+    /// ring in its type's dark tone (its light one on a darkened stage) running out over the ground from the struck Pokémon's feet, and six sparks thrown off it.
+    /// </summary>
+    private void StruckMark(EffectCue cue, BattleSide struck, BattleAnimator battleAnim)
+    {
+        const float time = 0.4f;
+        float k = (cue.Age - BattleAnimator.ImpactTime) / time;
+        if (k is < 0f or >= 1f || !cue.Landed || cue.Category == MoveCategory.Status) return;
+        var (feet, h, wide) = (places.Feet(struck, 0), places.Height(struck, 0), places.HalfWidth(struck, 0));
+        // (on a stage its move has darkened a dark ring would be lost)
+        var (col, stage) = (MoveFx.ColorsOf(cue.Type), StageLights.Of(battleAnim));
+        var ink = stage.Amount > 0.3f && stage.Color.X + stage.Color.Y + stage.Color.Z < 0.9f ? col.Light : col.Dark;
+        float outward = Fx.EaseOut(k);
+        fx.Flat(FxShape.Ring, feet + Vector3.UnitY * 0.05f, Vector3.UnitY, wide * (1.2f + 1.6f * outward), Fx.Fade(ink, 0.9f * (1f - k)), FxBlend.Alpha, depth: true);
+        for (int i = 0; i < 6; i++)
+        {
+            float a = MathF.Tau * (i + Fx.Rand(cue.Seed, i, 901) * 0.6f) / 6f, r = wide * (0.9f + 1.1f * outward);
+            var way = new Vector3(MathF.Sin(a), 0.25f + 0.6f * Fx.Rand(cue.Seed, i, 902), MathF.Cos(a));
+            fx.Streak(FxShape.Streak, feet + Vector3.UnitY * h * 0.5f + way * r, way, h * 0.045f, 4f * (1f - k) + 0.5f, Fx.Fade(ink, 1f - k), FxBlend.Alpha);
+        }
+    }
+
+    /// <summary>
+    /// Moves that hold something before their user (a ball that swells, a pane, a blade), which their recipes write as so
+    /// far along the stage's x: to the right on the picture there, where the foe is. Seen from behind it would hang at the
+    /// user's side, so for these the line to the other is that x itself.
+    /// </summary>
+    private static readonly HashSet<string> HeldBefore = new()
+    {
+        "Aura Sphere", "Barb Barrage", "Beak Blast", "Bolt Beak", "Chloroblast", "Energy Ball", "Eternabeam", "Fickle Beam", "Fleur Cannon", "Freezing Glare", "Hyper Voice",
+        "Luster Purge", "Matcha Gotcha", "Mirror Coat", "Mist Ball", "Moongeist Beam", "Multi-Attack", "Natural Gift", "Order Up", "Power Gem", "Prismatic Laser", "Psyblade",
+        "Rock Wrecker", "Shell Side Arm", "Solar Blade", "Spicy Extract", "Spike Cannon", "Tera Blast", "Torch Song", "Trailblaze",
+        // (and what is put up before it, or swung there)
+        "Barrier", "Coaching", "Gyro Ball", "Kinesis", "Laser Focus", "Metronome", "Steel Roller", "Tearful Look"
+    };
+
+    /// <summary>How far from one another two bodies stand for what is drawn about each alone, so that whose each piece is can be told by where it is.</summary>
+    private const float Apart = 1000f;
+
+    private static Vector3 AloneAt(BattleSide side) => SpotOnStage(side) + new Vector3(side == BattleSide.Player ? 0f : Apart, 0f, 0f);
+
+    /// <summary>Both bodies on a battle of turns' stage by themselves, for the marks about each.</summary>
+    private void StandApart()
+    {
+        aside.Clear();
+        foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy })
+            for (int slot = 0; slot < BattleAnimator.MostSlots; slot++) cuePlaces.Set(side, slot, AloneAt(side), places.Height(side, 0), places.HalfWidth(side, 0));
+    }
+
+    /// <summary>The marks about each body brought over to it, turned so that what faced the stage's camera faces this one.</summary>
+    private void CarryMarks(LiveView view)
+    {
+        foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy })
+        {
+            var feet = view.At(side == BattleSide.Player ? LiveWho.Mine : LiveWho.Foe);
+            var (toOurs, toTheirs) = (camera.Position - feet, BattleStage.CameraPosition - SpotOnStage(side));
+            Carry(AloneAt(side), feet, YawOf(toOurs) - YawOf(toTheirs), 1f, Apart / 2f);
         }
     }
 
@@ -272,6 +382,7 @@ public sealed partial class BattleRenderer
         }
         fx.ScreenFlash(aside.FlashColor, aside.Flash);
         aside.Flash = 0f;
+        fx.Shake = Math.Max(fx.Shake, aside.Shake);
     }
 
     // ------------------------------------------------------------------ the trainers and their balls
@@ -297,6 +408,12 @@ public sealed partial class BattleRenderer
         liveWalk.Fill(ref pose);
         if (view.TrainerHitAge is >= 0f and < 0.9f) pose.Expression = Expression.Surprised;
         LiveThrow(ref pose, anim[BattleSide.Player, 0]);
+        if (anim.Ball is { } ball && ball.Age - BattleAnimator.BallReleaseTime + CharacterAnimation.ThrowRelease is >= 0f and < 0.9f and var arm)
+        {
+            pose.Ready = false;
+            pose.Emote = Emote.Throw;
+            pose.EmoteTime = arm;
+        }
         if (view.TrainerHitAge is >= 0f and < 0.35f) feet.X += MathF.Sin(view.TrainerHitAge * 60f) * 0.05f * (1f - view.TrainerHitAge / 0.35f);
         trainers.Add(new TrainerPlacement(mine, Matrix4x4.CreateRotationY(liveWalk.Yaw) * Matrix4x4.CreateTranslation(feet), pose));
 
@@ -317,22 +434,39 @@ public sealed partial class BattleRenderer
         pose.EmoteTime = v.SendOutAge + EmoteSkip;
     }
 
-    private Vector3 LiveHand(BattleSide side)
+    private Vector3 LiveHand(BattleSide side, Func<CharacterPose, CharacterPose>? posed = null)
     {
         int index = side == BattleSide.Player ? 0 : 1;
         if (index >= trainers.Count) return places.Feet(side, 0) + new Vector3(0f, 1.2f, side == BattleSide.Player ? 3f : -3f);
         var t = trainers[index];
         var rig = CharacterModels.Get(t.Type, context.Shaders);
-        rig.Animate(t.Pose);
+        rig.Animate(posed == null ? t.Pose : posed(t.Pose));
         return Vector3.Transform(rig.Skeleton[HumanBones.HandR].Joint, rig.Skin[HumanBones.HandR] * Matrix4x4.CreateScale(rig.Scale) * t.Root);
     }
 
-    private const float LiveBall = 0.22f, LiveHandBall = 0.14f;
+    private const float LiveBall = 0.22f, LiveHandBall = 0.14f, LiveCaughtBall = 0.26f;
+
+    /// <summary>The ball thrown at a wild Pokémon: from the trainer's hand to over the foe, and down before its feet on the camera's side.</summary>
+    private void LiveCapture(LiveView view, BattleAnimator anim, BallThrowView ball)
+    {
+        var feet = view.At(LiveWho.Foe);
+        float h = places.Height(BattleSide.Enemy, 0);
+        var toCamera = camera.Position - feet;
+        toCamera.Y = 0f;
+        toCamera = Vector3.Normalize(toCamera);
+        var open = places.Body(BattleSide.Enemy, 0) + Vector3.UnitY * MathF.Max(0.25f, h * 0.35f) + toCamera * h * 0.25f;
+        var rest = feet + toCamera * 0.25f + Vector3.UnitY * LiveCaughtBall * 0.5f;
+        // Let go at the arm's own moment, wherever the arm is by now
+        Vector3 HandAt(float age) => age < BattleAnimator.BallReleaseTime ? LiveHand(BattleSide.Player)
+            : LiveHand(BattleSide.Player, pose => pose with { Ready = false, Emote = Emote.Throw, EmoteTime = CharacterAnimation.ThrowRelease });
+        CaptureBall(anim, ball, h, toCamera, open, rest, MathF.Atan2(toCamera.X, toCamera.Z), LiveCaughtBall, LiveHandBall, 1.1f, HandAt);
+    }
 
     /// <summary>The balls Pokémon come out of and go back into, between their trainer's hand and where they stand.</summary>
     private void LiveBalls(LiveView view, BattleAnimator anim)
     {
         balls.Clear();
+        if (anim.Ball is { } thrown) LiveCapture(view, anim, thrown);
         foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy })
         {
             var v = anim[side, 0];
@@ -341,7 +475,8 @@ public sealed partial class BattleRenderer
             float h = LiveHeight(shown), facing = MathF.Atan2(camera.Position.X - view.At(who).X, camera.Position.Z - view.At(who).Z);
             var open = view.At(who) + Vector3.UnitY * MathF.Max(0.35f, h * 0.45f);
             var model = BattleBall.Get(v.Ball);
-            float age = v.SendOutAge;
+            // (one that breaks out of the ball thrown at it comes out of that)
+            float age = side == BattleSide.Enemy && anim.Ball != null ? -1f : v.SendOutAge;
             if (age is >= 0f and < BattleAnimator.SendOutBallTime)
             {
                 float t = Math.Clamp((age - SendOutRelease) / (BattleAnimator.SendOutBallTime - SendOutRelease), 0f, 1f);
@@ -402,8 +537,8 @@ public sealed partial class BattleRenderer
         float gathered = act == null || v.AttackAge >= 0f ? 0f : Math.Clamp((anim.Time - LiveToldAt(view, act, anim)) / 0.4f, 0f, 1f);
         var pose = new PokePose
         {
-            Time = anim.Time + phase,
-            Blink = (anim.Time + phase * 3f) % 3.3f < 0.12f ? 1f : 0f,
+            Time = Photo?.PoseTime(anim.Time, phase) ?? anim.Time + phase,
+            Blink = (anim.Time + (Photo?.PoseStep ?? 0f) + phase * 3f) % 3.3f < 0.12f ? 1f : 0f,
             Walk = view.Walked(who) / stride % 1f,
             Moving = Math.Clamp(view.Pace(who) / 0.6f, 0f, 1f),
             Attack = Math.Max(0f, BattleAnimator.Progress(v.AttackAge, BattleAnimator.AttackTime)),

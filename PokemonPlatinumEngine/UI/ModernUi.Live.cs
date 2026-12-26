@@ -40,9 +40,29 @@ internal static partial class ModernUi
     {
         RedEdge(sw, sh, view);
         FoeTag(sw, sh, battle, view);
+        // A menu over it all, the picture and the clock standing under it
+        if (battle.LiveMenuUp)
+        {
+            if (battle.HUD.MenuState == BattleMenuState.Main) Dim(sw, sh, 90);
+            BattleMenu(battle.HUD, sw, sh, battle, "", battle.Anim);
+            LiveRefused(sw, view);
+            return;
+        }
         OwnBox(battle, view);
         LiveFeed(view);
-        if (battle.LiveFighting) LiveMoves(battle, view);
+        // (nothing can be told while a ball is out)
+        if (battle.LiveFighting && battle.Anim.Ball == null) LiveMoves(battle, view);
+        LiveRefused(sw, view);
+    }
+
+    /// <summary>Why something can't be done now, over the top of the picture.</summary>
+    private static void LiveRefused(int sw, LiveView view)
+    {
+        if (view.Refused is not { } line) return;
+        float shows = Math.Clamp((LiveView.LineStays - line.Age) / LiveView.LineFades, 0f, 1f), wide = UiFonts.Measure(line.Text.Replace('\n', ' '), 30, UiWeight.Black);
+        var r = new Rectangle((sw - wide) / 2f - 32, 40, wide + 64, 64);
+        UiShapes.Fill(r, 32, LiveBack with { A = (byte)(235 * shows) });
+        UiFonts.DrawCentered(line.Text.Replace('\n', ' '), r.X + 32, r.Y + 32, 30, new Color(255, 255, 255, (int)(255 * shows)), UiWeight.Black);
     }
 
     /// <summary>The trainer hit: the picture's edge reddens and clears in most of a second (held to a quarter under REDUCE FLASHES).</summary>
@@ -64,7 +84,7 @@ internal static partial class ModernUi
     private static void FoeTag(int sw, int sh, BattleEngine battle, LiveView view)
     {
         var shown = battle.Anim[BattleSide.Enemy, 0];
-        if (shown.Shown is not { } foe || !shown.Present || shown.SendOutAge is >= 0f and < BattleAnimator.SendOutBallTime) return;
+        if (shown.Shown is not { } foe || !shown.Present || shown.CaptureAge >= 0f && shown.CaptureDelay <= 0f || shown.SendOutAge is >= 0f and < BattleAnimator.SendOutBallTime) return;
         if (view.Camera.OnPicture(view.At(LiveWho.Foe) + Vector3.UnitY * (LiveView.DrawnHeight(foe.Height * foe.Scale) + 0.28f), sw, sh) is not { } head) return;
         bool held = battle.Clock!.Locked;
         string name = foe.DisplayName;
@@ -133,24 +153,48 @@ internal static partial class ModernUi
         UiShapes.Circle(LiveHub, 36, back >= 1f ? new Color(58, 92, 128, 240) : new Color(44, 50, 66, 235));
         LiveWord(Text.Of("liveBattle.dodge"), LiveHub, 60, 16, back >= 1f ? Color.White : LiveQuiet);
         LiveKey(LiveHub + new Vector2(0, 46), GameAction.LiveDodge);
-        // The foe held in sight, or let go
-        var hold = new Vector2(LiveHub.X - LiveSpread - 30, LiveHub.Y + LiveSpread + 46);
-        string word = Text.Of(battle.Clock!.Locked ? "liveBattle.letGo" : "liveBattle.hold");
-        float wide = UiFonts.Measure(word, 18, UiWeight.Black);
-        UiShapes.Fill(new Rectangle(hold.X - wide - 28, hold.Y - 18, wide + 60, 36), 18, LiveBack);
-        UiFonts.DrawCentered(word, hold.X - wide - 14, hold.Y, 18, Color.White, UiWeight.Black);
-        LiveKey(hold + new Vector2(12, 0), GameAction.LiveTarget);
+        // The foe held in sight, or let go; and what stops the clock: the team, the bag, and the panel with all of it and running
+        float right = LiveHub.X - LiveSpread + 14, busy = view.HandsBusy;
+        right = LiveChip(right, Text.Of(battle.Clock!.Locked ? "liveBattle.letGo" : "liveBattle.hold"), GameAction.LiveTarget, Color.White);
+        right = LiveChip(right, Text.Of("liveBattle.team"), GameAction.LiveTeam, Color.White);
+        right = LiveChip(right, busy > 0f ? $"{Text.Of("liveBattle.bag")} {Tenths(busy)}" : Text.Of("liveBattle.bag"), GameAction.LiveBag, busy > 0f ? LiveQuiet : Color.White);
+        LiveChip(right, Text.Of("liveBattle.menu"), GameAction.Menu, Color.White);
+        // Nobody out: how long is left to say who comes in
+        if (view.ChoosesFor is not (>= 0f and var chooses)) return;
+        string ask = Text.Of("liveBattle.choose", ("seconds", Tenths(chooses)));
+        float wide = UiFonts.Measure(ask, 30, UiWeight.Black);
+        var r = new Rectangle((Core.GameEngine.VirtualWidth - wide) / 2f - 32, 500, wide + 104, 64);
+        UiShapes.Shape(r, 32, LiveBack, LiveBack, Seen(LiveTold), 3);
+        UiFonts.DrawCentered(ask, r.X + 28, r.Y + 32, 30, Color.White, UiWeight.Black);
+        LiveKey(new Vector2(r.X + r.Width - 40, r.Y + 32), GameAction.LiveTeam);
+    }
+
+    private static string Tenths(float seconds) => (MathF.Ceiling(seconds * 10f) / 10f).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+
+    /// <summary>A word and its key on a dark pill that ends at <paramref name="right"/>, on the row under the moves.</summary>
+    /// <returns>Where the next one to its left ends.</returns>
+    private static float LiveChip(float right, string word, GameAction action, Color ink)
+    {
+        const float high = 36, gap = 14;
+        float y = LiveHub.Y + LiveSpread + 46, wide = UiFonts.Measure(word, 18, UiWeight.Black), cap = Math.Max(28, UiFonts.Measure(Prompts.NameOf(action), 17, UiWeight.Black) + 16);
+        float left = right - wide - cap - 26;
+        UiShapes.Fill(new Rectangle(left, y - high / 2f, right - left, high), 18, LiveBack);
+        UiFonts.DrawCentered(word, left + 14, y, 18, ink, UiWeight.Black);
+        LiveKey(new Vector2(right - 4 - cap / 2f, y), action);
+        return left - gap;
     }
 
     private static void LiveMove(BattleEngine battle, LiveView view, Pokemon own, int slot)
     {
-        var move = own.Moves[slot];
+        // Left to struggle, every button does that and says so
+        bool struggles = battle.Clock!.Struggles(LiveBattle.Mine);
+        var move = struggles ? new Move(BattleCore.StruggleData) : own.Moves[slot];
         var c = LiveMoveAt(slot);
         var colour = Seen(Palette.GetTypeColor(move.Type.ToString()));
         var act = view.ActOf(LiveWho.Mine);
-        bool told = act != null && act.Slot == slot;
-        var (back, left) = view.CooldownOf(slot);
-        var refused = battle.Clock!.WhyNot(LiveBattle.Mine, slot);
+        bool told = act != null && act.Slot == (struggles ? -1 : slot);
+        var (back, left) = struggles ? (1f, 0f) : view.CooldownOf(slot);
+        var refused = battle.Clock!.WhyNot(LiveBattle.Mine, struggles ? -1 : slot);
         bool barred = refused is not (LiveRefusal.None or LiveRefusal.Busy or LiveRefusal.Cooldown or LiveRefusal.Down);
         bool ready = back >= 1f && !barred;
         UiShapes.Shadow(new Rectangle(c.X - 66, c.Y - 66, 132, 132), 66, 14, new Vector2(0, 5), ShadowColor);
@@ -161,7 +205,7 @@ internal static partial class ModernUi
         var ink = ready || told ? Color.White : LiveQuiet;
         if (!ready && !told && !barred)
         {
-            LiveWord((MathF.Ceiling(left * 10f) / 10f).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture), c + new Vector2(0, -12), 100, 34, Color.White);
+            LiveWord(Tenths(left), c + new Vector2(0, -12), 100, 34, Color.White);
             LiveWord(move.DisplayName, c + new Vector2(0, 22), 104, 18, ink);
         }
         else

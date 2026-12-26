@@ -53,6 +53,12 @@ internal static class PadGlyphArt
                 UiShapes.Fill(Around(c, 56, 30, scale), 13 * scale, Dark);
                 Letter(PadGlyphs.Name(glyph), c, 19 * scale, Color.White);
                 break;
+            case PadGlyph.LS or PadGlyph.RS:
+                // A stick pressed in: its cap from above, the ring its edge
+                UiShapes.Circle(c, 18 * scale, Dark);
+                UiShapes.Ring(c, 18 * scale, 3 * scale, Slab);
+                Letter(PadGlyphs.Name(glyph), c, 17 * scale, Color.White);
+                break;
             case PadGlyph.Start:
                 UiShapes.Fill(Around(c, 58, 26, scale), 13 * scale, Dark);
                 for (int i = -1; i <= 1; i++)

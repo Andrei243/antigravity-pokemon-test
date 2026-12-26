@@ -45,6 +45,13 @@ public partial class BattleEngine
     private readonly HashSet<int> away = new();
     private readonly int[] sideStepUntil = new int[2];
 
+    /// <summary>What the last ticks wrote and hasn't been shown yet: all of it is shown at once, but for what follows a ball thrown, which waits for it to come to rest.</summary>
+    private readonly Queue<BattleEvent> toTell = new();
+    private bool ruled;
+
+    /// <summary>Whether each side's Pokémon is on its way back into sight, ahead of the rules, which have it back as its move lands.</summary>
+    private readonly bool[] surfacing = new bool[2];
+
     /// <summary>What a battle in real time looks like now; null for a battle of turns.</summary>
     public LiveView? Live { get; private set; }
 
@@ -54,14 +61,17 @@ public partial class BattleEngine
     /// <summary>A battle in real time from its opening until its last picture: it has no menu and no line to read on.</summary>
     public bool OnTheClock => clocked != null && !liveClosed;
 
-    /// <summary>The player can act: the opening is over and the battle isn't.</summary>
-    public bool LiveFighting => OnTheClock && liveWaits <= 0f && !clocked!.IsOver;
+    /// <summary>The player can act: the opening is over and the battle isn't, as far as anything has shown it.</summary>
+    public bool LiveFighting => OnTheClock && liveWaits <= 0f && (!clocked!.IsOver || toTell.Count > 0);
+
+    /// <summary>A ball is on its way or rocking, and everything waits for it.</summary>
+    private bool AwaitsTheBall => messageWaitTimer > 0f;
 
     /// <summary>Whoever plays the player's hands in place of the keys (the harness's pilot, a test's): asked once a tick.</summary>
     public Func<LiveBattle, LiveInput>? LiveHands { get; set; }
 
     /// <summary>The way the camera looks while the player walks by it (<see cref="CameraSteering"/>), radians; null when nobody does.</summary>
-    public double? LiveStickYaw => LiveFighting ? Live!.Camera.Yaw : null;
+    public double? LiveStickYaw => LiveFighting && !LiveMenuUp ? Live!.Camera.Yaw : null;
 
     private BattleCore StartTheClock(CoreSetup rules, LiveTerms terms)
     {
@@ -80,11 +90,29 @@ public partial class BattleEngine
     private void ClockFrame(float dt)
     {
         var view = Live!;
+        // A menu open: the clock and the picture stand, and a press is the menu's
+        if (LiveMenuUp)
+        {
+            view.Stand(dt);
+            LiveMenuFrame();
+            return;
+        }
         Anim.Update(dt, (side, slot) => SlotsOf(side).ElementAtOrDefault(slot)?.Pokemon);
         UpdatePendingEffects(dt);
         Voice.Advance(dt);
         float shoulders = (InputManager.IsActionDown(GameAction.PageRight) ? 1f : 0f) - (InputManager.IsActionDown(GameAction.PageLeft) ? 1f : 0f);
 
+        // A ball thrown is watched to its rest with the clock still, and what came of it is told then
+        if (AwaitsTheBall)
+        {
+            messageWaitTimer = Math.Max(0f, messageWaitTimer - dt);
+            view.WatchesTheFoe = true;
+            view.UpClose = Anim.Ball is { } ball && ball.Age > BattleAnimator.BallArriveTime - 0.2f && ball.Age < BattleAnimator.BallSettleTime(ball.Shakes, ball.Critical) + (ball.Caught ? 9f : 0.25f);
+            view.Advance(dt, liveOwed / TickTime, shoulders);
+            if (!AwaitsTheBall) TellOn();
+            return;
+        }
+        view.WatchesTheFoe = view.UpClose = Anim.Ball is { Caught: true };
         if (clocked!.IsOver)
         {
             view.Advance(dt, 1f, shoulders);
@@ -99,13 +127,17 @@ public partial class BattleEngine
             return;
         }
         ReadTheHands();
-        // A ball thrown is watched to its end with the clock still
-        if (Anim.Ball == null) liveOwed = Math.Min(liveOwed + dt, TickTime * LiveMostTicks);
+        if (LiveMenuUp) return;
+        liveOwed = Math.Min(liveOwed + dt, TickTime * LiveMostTicks);
         // (the ticks are told by a sum of frames: a hair under a tick is a tick)
-        while (liveOwed >= TickTime - 1e-5f && !clocked.IsOver && Anim.Ball == null)
+        while (liveOwed >= TickTime - 1e-5f && !clocked.IsOver && !AwaitsTheBall)
         {
             liveOwed = Math.Max(0f, liveOwed - TickTime);
-            clocked.Step(LiveHands?.Invoke(clocked) ?? held);
+            var plays = LiveHands?.Invoke(clocked) ?? held;
+            // (what a menu chose goes with whoever plays the rest)
+            if (LiveHands != null) plays = plays with { Switch = held.Switch > 0 ? held.Switch : plays.Switch, Item = held.Item ?? plays.Item, ItemOn = held.Item != null ? held.ItemOn : plays.ItemOn, Run = plays.Run || held.Run };
+            clocked.Step(plays);
+            SeeWhatTheHandsDid(plays);
             // A press is one tick's; the stick stays where it is
             held = new LiveInput { StickX = held.StickX, StickZ = held.StickZ };
             TellTheTick();
@@ -117,6 +149,9 @@ public partial class BattleEngine
     private void ReadTheHands()
     {
         if (LiveHands != null) return;
+        if (InputManager.IsActionPressed(GameAction.Menu) && OpenLiveMenu(BattleMenuState.Main)) return;
+        if (InputManager.IsActionPressed(GameAction.LiveTeam) && OpenLiveMenu(BattleMenuState.SwitchPokemon)) return;
+        if (InputManager.IsActionPressed(GameAction.LiveBag) && OpenLiveMenu(BattleMenuState.SelectBagPocket)) return;
         var stick = InputManager.GetStick();
         int told = held.Move;
         for (int slot = 0; slot < 4; slot++) if (InputManager.IsActionPressed(GameAction.LiveMove1 + slot)) told = slot + 1;
@@ -130,13 +165,124 @@ public partial class BattleEngine
         };
     }
 
+    // ---------------------------------------------------------------- the menus
+
+    /// <summary>A menu is open over the battle, with the clock standing: the commands, the team or the bag, which are a battle of turns' own.</summary>
+    public bool LiveMenuUp => OnTheClock && HUD.MenuState != BattleMenuState.Message;
+
+    /// <summary>The menu was opened by a key of its own: backing out of it goes back to the fight, not to the commands.</summary>
+    private bool menuAlone;
+
+    /// <summary>
+    /// Opens the commands (<see cref="BattleMenuState.Main"/>), the team (<see cref="BattleMenuState.SwitchPokemon"/>) or the
+    /// bag (<see cref="BattleMenuState.SelectBagPocket"/>) over a battle in real time, whose clock stands while it is open.
+    /// False, with a word of why, when it can't be opened now.
+    /// </summary>
+    public bool OpenLiveMenu(BattleMenuState menu)
+    {
+        if (!LiveFighting || AwaitsTheBall || LiveMenuUp) return false;
+        if (menu == BattleMenuState.SelectBagPocket && WhyNotTheHands() is { } why)
+        {
+            Refuse(why, BattleMenuState.Message);
+            return false;
+        }
+        menuAlone = menu != BattleMenuState.Main;
+        // With nobody out the next one is what the commands are opened for
+        HUD.MainMenuIndex = core.At(LiveBattle.Mine).IsActive ? 0 : 2;
+        HUD.SwitchMenuIndex = 0;
+        HUD.MenuState = menu;
+        AudioManager.PlaySound("select");
+        return true;
+    }
+
+    /// <summary>The menu put away, and the clock goes on with nothing pressed.</summary>
+    private void CloseLiveMenu()
+    {
+        HUD.MenuState = BattleMenuState.Message;
+        held = held with { StickX = 0, StickZ = 0 };
+    }
+
+    private void LiveMenuFrame()
+    {
+        if (HUD.MenuState == BattleMenuState.Main && (InputManager.IsActionPressed(GameAction.Cancel) || InputManager.IsActionPressed(GameAction.Menu)))
+        {
+            AudioManager.PlaySound("cancel");
+            CloseLiveMenu();
+            return;
+        }
+        HandleMenuInput();
+        if (menuAlone && HUD.MenuState == BattleMenuState.Main) CloseLiveMenu();
+    }
+
+    /// <summary>Why nothing can be done with the hands now, bag or run; null when it can.</summary>
+    private string? WhyNotTheHands() =>
+        !core.At(LiveBattle.Mine).IsActive ? Text.Of("liveBattle.nobodyOut")
+        : clocked!.Tick < clocked.HandsFreeAt || clocked.MyBody.Calling >= 0 ? Text.Of("liveBattle.handsBusy")
+        : null;
+
+    /// <summary>The same, for whoever draws the commands.</summary>
+    internal string? LiveHandsRefused => WhyNotTheHands();
+
+    /// <summary>One of the four commands on the clock: back to the fight, the bag, the team, or a try at running.</summary>
+    private void SelectLiveCommand(int index)
+    {
+        switch (index)
+        {
+            case 0:
+                CloseLiveMenu();
+                return;
+            case 2:
+                HUD.MenuState = BattleMenuState.SwitchPokemon;
+                HUD.SwitchMenuIndex = 0;
+                return;
+        }
+        string? why = WhyNotTheHands() ?? (index == 3 ? IsTrainerBattle ? Text.Of("battle.noThereNoRunning") : core.WhyNot(BattleChoice.Run(LiveBattle.Mine)) : null);
+        if (why != null) Refuse(why, BattleMenuState.Main);
+        else if (index == 1) HUD.MenuState = BattleMenuState.SelectBagPocket;
+        else CommitLive(BattleChoice.Run(LiveBattle.Mine));
+    }
+
+    /// <summary>Why one of the team can't be called for now.</summary>
+    private string? WhyNotCall(int member) =>
+        !core.At(LiveBattle.Mine).IsActive ? core.CanSendIn(core.At(LiveBattle.Mine), member) ? null : Text.Of("battle.thatPokemonCantBe")
+        : core.WhyNot(BattleChoice.Switch(LiveBattle.Mine, member)) ?? (clocked!.Tick < clocked.MyBody.SwitchReady || clocked.MyBody.Calling >= 0 ? Text.Of("liveBattle.switchSoon") : null);
+
+    /// <summary>What a menu chose is the next tick's, and the clock goes on.</summary>
+    private void CommitLive(BattleChoice choice)
+    {
+        held = choice.Kind switch
+        {
+            ChoiceKind.Switch => held with { Switch = choice.SwitchTo + 1 },
+            ChoiceKind.Item => held with { Item = choice.Item, ItemOn = choice.SwitchTo + 1 },
+            _ => held with { Run = true }
+        };
+        CloseLiveMenu();
+    }
+
+    /// <summary>What refused something of the hands' is told, and a thing that wasn't used is back in the bag.</summary>
+    private void SeeWhatTheHandsDid(LiveInput did)
+    {
+        if (did.Item == null && !did.Run || clocked!.Refusal is not { } why) return;
+        if (did.Item is { } item && item == held.Item && ItemDatabase.Get(item) is { } data) PlayerInventory.AddItem(data, 1);
+        Live!.Refuse(Narration.For(why, BattleSide.Player));
+        AudioManager.PlaySound("error");
+    }
+
+    // ---------------------------------------------------------------- the log
+
     /// <summary>What a tick wrote into the log is shown at once, and what is about to land begins its effect.</summary>
     private void TellTheTick()
     {
-        var events = core.TakeLog();
-        bool ruled = false;
-        foreach (var happening in events)
+        foreach (var happening in core.TakeLog()) toTell.Enqueue(happening);
+        TellOn();
+    }
+
+    /// <summary>Shows what there is to show; a ball thrown keeps the rest back until it has come to rest.</summary>
+    private void TellOn()
+    {
+        while (toTell.Count > 0 && !AwaitsTheBall)
         {
+            var happening = toTell.Dequeue();
             Live!.Tell(happening);
             ruled |= !IsTheClocks(happening);
             if (happening is Said said)
@@ -156,8 +302,17 @@ public partial class BattleEngine
                     Voice.Start(line.Voice);
                 }
         }
+        if (AwaitsTheBall) HoldTheMoves();
+        if (toTell.Count > 0) return;
         Live!.Read();
         if (ruled) SyncFromCore();
+        ruled = false;
+        // (the rules have a Pokémon out of sight until its move lands: seen coming down, it is in sight)
+        for (int side = 0; side < 2; side++)
+        {
+            surfacing[side] &= core.At(new Place((BattleSide)side, 0)).IsElsewhere;
+            if (surfacing[side]) Anim[(BattleSide)side, 0].Away = false;
+        }
         foreach (var place in new[] { LiveBattle.Mine, LiveBattle.Foe })
         {
             LetTheMoveGo(place);
@@ -166,6 +321,18 @@ public partial class BattleEngine
         HearTheHands();
         // The player's loss is cheered by the other side, as in a battle of turns
         if (Result == BattleResult.PlayerDefeat && Scene) Anim.Cheer(BattleSide.Enemy);
+    }
+
+    /// <summary>The clock standing for a ball, a move's effect that has set off waits too: it is begun again as the clock goes on.</summary>
+    private void HoldTheMoves()
+    {
+        for (int side = 0; side < 2; side++)
+        {
+            if (letGo[side] is not { Act: { } act, Told: false } let || act.LandsAt <= clocked!.Tick) continue;
+            if (let.Cue is { } cue) Anim.Drop(cue);
+            Anim[(BattleSide)side, 0].AttackAge = -1f;
+            letGo[side] = default;
+        }
     }
 
     private static bool IsTheClocks(BattleEvent e) => e is Moved or WindingUp or Laid or WindUpBroken or Landed or Sim.Dodged or Cooldown or TrainerStruck;
@@ -188,6 +355,12 @@ public partial class BattleEngine
         let = (act, null, false);
         MoveHeard(act.Move.Data.Name, act.Move.Type, place);
         if (!Scene) return;
+        // Whoever went up, under or out of sight for it is seen coming back as it comes down on its mark
+        if (Anim[place.Side, place.Slot].Away)
+        {
+            Anim.ComeBack(place.Side, place.Slot);
+            surfacing[(int)place.Side] = true;
+        }
         Anim.Attack(place.Side, place.Slot, act.Move.Category);
         Anim[place.Side, place.Slot].AttackAge = age;
         Anim.SubstituteAside(place.Side, place.Slot);

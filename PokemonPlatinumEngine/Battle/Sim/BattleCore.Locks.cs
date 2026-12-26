@@ -125,7 +125,7 @@ public sealed partial class BattleCore
         foreach (var b in speedOrder)
         {
             if (!b.IsActive || !b.Volatile.Loose || !LockedOfMine(b)) continue;
-            LoseHp(b, Formulas.Divide(b.Pokemon!.MaxHP, 16), Text.Of("battle.looseHurts", ("pokemon", b.Name)), direct: true);
+            LoseHp(b, OnTheClock(Formulas.Divide(b.Pokemon!.MaxHP, 16)), Text.Of("battle.looseHurts", ("pokemon", b.Name)), direct: true);
         }
         if (Result == BattleResult.None) ResolveFaints();
     }

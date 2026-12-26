@@ -255,9 +255,11 @@ public sealed partial class BattleCore
 
     public void LoseHp(Battler target, int amount, string message) => LoseHp(target, amount, message, direct: false);
 
-    /// <param name="direct">Damage Magic Guard doesn't stop (Struggle's recoil, a Curse's price).</param>
-    private void LoseHp(Battler target, int amount, string message, bool direct)
+    /// <param name="direct">Damage Magic Guard doesn't stop (Struggle's recoil, a Curse's price): what a Pokémon pays, whole on the clock too.</param>
+    /// <param name="counted">An amount worked out from a hit the clock has had its share of already (recoil).</param>
+    private void LoseHp(Battler target, int amount, string message, bool direct, bool counted = false)
     {
+        if (!direct && !counted) amount = OnTheClock(amount);
         // (and a staged battle's untouchable side loses nothing by the weather or anything else: BattleCore.Staged.cs)
         if (!target.IsActive || (!direct && BattleEffects.Of(target).Any(e => e.PreventsIndirectDamage)) || (Untouchable && target.Side == BattleSide.Enemy))
         {

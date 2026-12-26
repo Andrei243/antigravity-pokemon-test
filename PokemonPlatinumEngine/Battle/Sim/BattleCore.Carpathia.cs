@@ -45,7 +45,7 @@ public sealed partial class BattleCore
         if (t == user || !t.IsActive || user.Pokemon is not { IsFainted: false } || t.HasSubstitute) return;
         if (DamageCalculator.Effectiveness(user, t, use.Move, Rules) == 0f) return;
         var result = DamageCalculator.Calculate(user, t, use.Move, rng, spread: false, rules: Rules, noCrit: true);
-        LoseHp(t, Math.Max(1, result.Damage / 4), Text.Of("battle.anvilGlances", ("pokemon", user.Name), ("ability", AbilityOf(user)), ("target", t.Name)), direct: true);
+        LoseHp(t, OnTheClock(Math.Max(1, result.Damage / 4)), Text.Of("battle.anvilGlances", ("pokemon", user.Name), ("ability", AbilityOf(user)), ("target", t.Name)), direct: true);
     }
 
     // ---------------------------------------------------------------- Echo Pouch
@@ -78,7 +78,7 @@ public sealed partial class BattleCore
             if (DamageCalculator.Effectiveness(user, t, echo.Move, Rules) == 0f) continue;
             var line = Text.Of("battle.echoLands", ("move", echo.Move.DisplayName), ("target", t.Name));
             var result = DamageCalculator.Calculate(user, t, echo.Move, rng, spread: false, rules: Rules, powerTenths: 5, noCrit: true);
-            int damage = Math.Max(1, result.Damage);
+            int damage = OnTheClock(Math.Max(1, result.Damage));
             if (t.HasSubstitute)
             {
                 int taken = Math.Min(t.Volatile.SubstituteHp, damage);

@@ -4106,7 +4106,7 @@
       "Up": "Up", "Down": "Down", "Left": "Left", "Right": "Right", "Confirm": "Confirm, talk, read", "Cancel": "Back", "Menu": "Menu",
       "Run": "Run (held)", "Item": "Registered item", "Poketch": "Pokétch out or away", "PoketchApp": "Next Pokétch app",
       "PoketchTouch": "Touch the Pokétch", "PageLeft": "Page back", "PageRight": "Page on", "Fullscreen": "Full screen", "Mute": "Sound on or off", "Screenshot": "Take a screenshot", "Report": "Write a report to replay", "Photo": "Photo mode", "Mount": "Ride or get off", "LetsGo": "Let's Go, or throw a ball",
-      "LiveTarget": "Hold the foe in sight, or let go", "LiveMove1": "First move, in real time", "LiveMove2": "Second move, in real time", "LiveMove3": "Third move, in real time", "LiveMove4": "Fourth move, in real time", "LiveDodge": "Side-step, in real time"
+      "LiveTarget": "Hold the foe in sight, or let go", "LiveMove1": "First move, in real time", "LiveMove2": "Second move, in real time", "LiveMove3": "Third move, in real time", "LiveMove4": "Fourth move, in real time", "LiveDodge": "Side-step, in real time", "LiveTeam": "Call a Pokémon back, in real time", "LiveBag": "Open the bag, in real time"
     },
     "page": {
       "title": "CONTROLS",
@@ -4148,7 +4148,7 @@
   },
   "padButtons": {
     "bottom": "A", "right": "B", "left": "X", "top": "Y", "start": "Start", "select": "Select",
-    "l1": "L", "r1": "R", "l2": "ZL", "r2": "ZR", "dpad": "D-pad",
+    "l1": "L", "r1": "R", "l2": "ZL", "r2": "ZR", "l3": "LS", "r3": "RS", "dpad": "D-pad",
     "dpadUp": "D-pad up", "dpadDown": "D-pad down", "dpadLeft": "D-pad left", "dpadRight": "D-pad right"
   },
   "found": {
@@ -4872,6 +4872,7 @@
     "giveUpOnLearning": "Give up on learning {move}?",
     "didNotLearn": "{pokemon} did not learn {move}.",
     "hasNoMovesLeft": "{pokemon} has no moves left!",
+    "neitherCanHurtTheOther": "Neither can hurt the other! Both can only struggle!",
     "anEggCantBattle": "An Egg can't battle!",
     "isAlreadyInBattle": "{pokemon} is already in battle!",
     "hasNoEnergyLeft": "{pokemon} has no energy left to battle!",
@@ -8579,7 +8580,16 @@
     "trainer": "TRAINER HIT",
     "hold": "HOLD THE FOE",
     "letGo": "LET GO",
-    "speaks": "{speaker}: {line}"
+    "speaks": "{speaker}: {line}",
+    "goOn": "FIGHT ON",
+    "menu": "MENU",
+    "team": "SWITCH",
+    "bag": "BAG",
+    "choose": "WHO GOES NEXT? {seconds}",
+    "handsBusy": "Your hands are full for a moment longer!",
+    "nobodyOut": "Send out a Pokémon first!",
+    "switchSoon": "It has only just come out!",
+    "noPpHere": "No PP is spent here: it would do nothing!"
   },
   "voiceWords": {
     "rivalOfPattern": "{rival}'s",

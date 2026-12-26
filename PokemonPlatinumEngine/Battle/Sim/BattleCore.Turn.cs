@@ -228,10 +228,10 @@ public sealed partial class BattleCore
             if (b.IsActive && Due(Timed.LeechSeed, b) && v.SeededBy is { } to && At(to).IsActive && !guarded)
             {
                 var taker = At(to);
-                int taken = Math.Min(p.CurrentHP, Formulas.Divide(p.MaxHP, 8));
-                LoseHp(Marked(b, BattleMoment.LeechSeed, taker), taken, Text.Of("battle.healthIsSappedBy", ("pokemon", b.Name)));
+                int taken = Math.Min(p.CurrentHP, OnTheClock(Formulas.Divide(p.MaxHP, 8)));
+                LoseHp(Marked(b, BattleMoment.LeechSeed, taker), taken, Text.Of("battle.healthIsSappedBy", ("pokemon", b.Name)), direct: false, counted: true);
                 int given = taken * BattleEffects.Of(taker).Select(e => e.DrainHundredths).DefaultIfEmpty(100).Max() / 100;
-                if (BattleEffects.Of(b).Any(e => e.HurtsDrainers)) LoseHp(taker, given, Text.Of("battle.suckedUpTheLiquid", ("user", taker.Name)));
+                if (BattleEffects.Of(b).Any(e => e.HurtsDrainers)) LoseHp(taker, given, Text.Of("battle.suckedUpTheLiquid", ("user", taker.Name)), direct: false, counted: true);
                 else if (taker.Volatile.HealBlockTurns == 0 && taker.Pokemon!.CurrentHP < taker.Pokemon.MaxHP)
                     RestoreHp(taker, given, Text.Of("battle.tookInTheSapped", ("pokemon", taker.Name)));
             }
@@ -429,6 +429,7 @@ public sealed partial class BattleCore
     {
         var v = b.Volatile;
         var p = b.Pokemon!;
+        damage = OnTheClock(damage);
         if (b.HasSubstitute)
         {
             v.SubstituteHp = Math.Max(0, v.SubstituteHp - damage);
