@@ -1,6 +1,8 @@
 # Chipeana Gym (plan 46 · CP20): Octavian Chipescu's, the Psychic gym under the plateau of stone faces, a schoolmaster who
-# reads the faces' weathering like a book and keeps the village's clocks wound for nothing. His trial in the open world,
-# a riddle walk among the faces, is owed (the chapters' section 4); his battle is here. The gyms are taken in any order
+# reads the faces' weathering like a book and keeps the village's clocks wound for nothing. His trial in the open world
+# (the chapters' section 4) is a slate of four riddles, each naming one of the six faces on the plateau, read by standing
+# before it (platoul_chipurilor.txt; VAR_CARPATHIA_FACES: 0 not asked, 1 to 4 the riddle being looked for, 5 all read), before
+# he battles; his battle is here. The gyms are taken in any order
 # (decision 8): his team is scaled to the badges the challenger holds, the first three won at 15, 22 and 29 and the
 # fourth to the eighth at 35 to 57 (Data/world/carpathia/trainers.json: carpathia_chipescu_b0 to _b7). After the badge
 # he goes up to the great face, the tale's site, to tell the Zmeu's tale (platoul_chipurilor.txt). The lines are our own.
@@ -20,6 +22,7 @@ script Leader
   face chipescu player
   speaker "Octavian"
   if badge psychic goto Won
+  call Faces
   scene "Octavian"
   say "Good morning. I teach Chipeana's children to read, and I argue with Ilie Sorescu about the sky. He's wrong, mostly."
   say "The faces have been looking down at this village for longer than there have been clocks. Let's see what they see in you!"
@@ -76,3 +79,26 @@ label Rematch
   say "The faces kept their thoughts to themselves again. Come back tomorrow and ask them."
   setflag FLAG_DAILY_CARPATHIA_CHIPESCU_REMATCH
   end
+
+
+# Octavian's trial: the faces read before he battles. Until they are, each talk ends here (`end` ends the Leader's script too)
+script Faces
+  if var VAR_CARPATHIA_FACES >= 5 goto Done
+  speaker "Octavian"
+  if var VAR_CARPATHIA_FACES >= 1 goto Reading
+  say "A lesson first. Six stone faces stand on the plateau over this village, and no two of them are looking at the same thing."
+  say "I've chalked four riddles on this slate. Each one means one face. Go and stand before it, and I'll know you've read it."
+  ask "It's up the ramp east of the square, and there's no bell to hurry you. Will you take the slate?"
+  if no goto Refused
+  setvar VAR_CARPATHIA_FACES 1
+  text "{player} took Octavian's slate. The first riddle is written on it in a neat round hand."
+  say "Look at where each one stands, and at what it's looking at. That's all that reading is."
+  end
+label Reading
+  say "Still at your lesson? The answers are all up there, and they haven't moved in ten thousand years. Take the ramp."
+  end
+label Refused
+  say "The faces will still be there tomorrow. It's what they're best at."
+  end
+label Done
+  return

@@ -1,0 +1,78 @@
+{
+  "BlownOut": [
+    {
+      "en": [
+        "A cold breath goes by your cheek, and the flame is gone. In the dark, something very old laughs, not unkindly."
+      ],
+      "text": [
+        "O suflare rece îți trece pe lângă obraz, și flacăra nu mai e. În întuneric râde ceva foarte bătrân, dar fără răutate."
+      ]
+    },
+    {
+      "en": [
+        "Ecaterina"
+      ],
+      "text": [
+        "Ecaterina"
+      ]
+    },
+    {
+      "en": [
+        "I heard them laughing from here. They like you, you know. They only blow out the candles of people they'd like to see again."
+      ],
+      "text": [
+        "I-am auzit râzând până aici. Să știi că le placi. Sting numai lumânările celor pe care ar vrea să-i mai vadă."
+      ]
+    },
+    {
+      "en": [
+        "Take your breath. When you want to try again, ask me for another candle."
+      ],
+      "text": [
+        "Trage-ți sufletul. Când vrei să mai încerci, cere-mi altă lumânare."
+      ]
+    }
+  ],
+  "Altar": [
+    {
+      "en": [
+        "{player} sets the candle on the altar."
+      ],
+      "text": [
+        "{player} pune lumânarea pe altar."
+      ]
+    },
+    {
+      "en": [
+        "One after another the old candles take from it, all down the halls. The dead stop where they are, and look, and are quiet."
+      ],
+      "text": [
+        "Una după alta, lumânările vechi iau lumină din ea, de-a lungul sălilor. Morții se opresc unde sunt, privesc și tac."
+      ]
+    },
+    {
+      "en": [
+        "Ecaterina"
+      ],
+      "text": [
+        "Ecaterina"
+      ]
+    },
+    {
+      "en": [
+        "All the way to the altar, and still burning. They haven't let anyone do that since Professor Lupescu was my age."
+      ],
+      "text": [
+        "Până la altar, și încă arde. N-au mai lăsat pe nimeni să facă asta de când profesoara Lupescu era de vârsta mea."
+      ]
+    },
+    {
+      "en": [
+        "Then I can't very well say no, can I? Whenever you're ready, we'll battle."
+      ],
+      "text": [
+        "Atunci nu prea pot să zic nu, așa-i? Când ești gata, ne luptăm."
+      ]
+    }
+  ]
+}

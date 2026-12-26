@@ -1,0 +1,34 @@
+# The castle's dark halls (plan 46 · CP25, its candle walk): where Ecaterina Umbrescu has a challenger carry a candle, from
+# the door past the dead to the altar at the far end. The walk itself is Overworld/CandleWalk.cs's, by the player's steps
+# (VAR_CARPATHIA_CANDLE what is left of the flame, _STEPS the steps taken, _EMPTY the step the halls are empty until);
+# CetateaCorbului_Gym.Candle hands the candle over and warps here. Its two ends are told here. The lines are our own.
+
+
+# The flame is out: the game starts this on the step it goes out. The halls send whoever carried it back to the chapel
+script BlownOut
+  setvar VAR_CARPATHIA_CANDLE 0
+  text "A cold breath goes by your cheek, and the flame is gone. In the dark, something very old laughs, not unkindly."
+  warp "CetateaCorbului_Gym" 7 4 up
+  speaker umbrescu "Ecaterina"
+  say "I heard them laughing from here. They like you, you know. They only blow out the candles of people they'd like to see again."
+  say "Take your breath. When you want to try again, ask me for another candle."
+  end
+
+
+# The candle reaches the altar: every candle of the chapel takes from it, and the dead leave the dark to the living
+script Altar
+  if flag FLAG_CARPATHIA_CANDLE_CARRIED end
+  if var VAR_CARPATHIA_CANDLE == 0 end
+  scene "The candle on the altar"
+  text "{player} sets the candle on the altar."
+  setflag FLAG_CARPATHIA_CANDLE_CARRIED
+  setvar VAR_CARPATHIA_CANDLE 0
+  sound use_ember
+  wait 1.6
+  text "One after another the old candles take from it, all down the halls. The dead stop where they are, and look, and are quiet."
+  warp "CetateaCorbului_Gym" 7 4 up
+  speaker umbrescu "Ecaterina"
+  say "All the way to the altar, and still burning. They haven't let anyone do that since Professor Lupescu was my age."
+  say "Then I can't very well say no, can I? Whenever you're ready, we'll battle."
+  endscene
+  end

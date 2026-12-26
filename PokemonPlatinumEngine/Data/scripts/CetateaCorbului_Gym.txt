@@ -1,6 +1,8 @@
 # Cetatea Corbului Gym (plan 46 · CP25): Ecaterina Umbrescu's, the Ghost gym in the castle's lower halls and chapel on
 # the crag, open from the start (the keep above is Team Zenith's). She was Doina's student and keeps the old ones' candles;
-# her trial, a candle walk through the halls at night, is owed (the chapters' section 4); her battle is here. The gyms are
+# her trial (the chapters' section 4) is a candle carried through the castle's dark halls to the altar and never let go out,
+# before she battles (CetateaCorbului_Halls.txt, Overworld/CandleWalk.cs): carried once it is never asked again
+# (FLAG_CARPATHIA_CANDLE_CARRIED), and one blown out may be tried again at once by speaking to her; her battle is here. The gyms are
 # taken in any order (decision 8): her team is scaled to the badges the challenger holds, the first three won at 15, 22
 # and 29 and the fourth to the eighth at 35 to 57 (Data/world/carpathia/trainers.json: carpathia_umbrescu_b0 to _b7),
 # Cetatoare her ace from the sixth. After the badge she tells the Vârcolac's tale by the chapel's window as the moon
@@ -22,6 +24,7 @@ script Leader
   face umbrescu player
   speaker umbrescu "Ecaterina"
   if badge ghost goto Won
+  call Candle
   scene "Ecaterina"
   say "Shh. Listen. Every hall in this castle has a draught, and every draught has a voice. Tonight they're all talking about you."
   say "I'm Ecaterina Umbrescu. I keep the chapel, and the candles, and whatever comes to warm its hands at them."
@@ -85,4 +88,26 @@ label Rematch
   battle self as "carpathia_umbrescu_rematch"
   say "The old ones approve. Come back tomorrow night, they'll want to see it again."
   setflag FLAG_DAILY_CARPATHIA_UMBRESCU_REMATCH
+  end
+
+
+# Ecaterina's trial: the candle carried through the halls before she battles. One turned down ends the talk (`end` ends the
+# Leader's script too), and so does one taken, which goes on in the halls; speaking to her again asks again
+script Candle
+  if flag FLAG_CARPATHIA_CANDLE_CARRIED goto Done
+  speaker umbrescu "Ecaterina"
+  say "Before anyone battles me, the old ones want a look at them. There's a door behind the altar, and halls behind the door."
+  say "Carry a candle through the halls to the far altar. The dead will come to blow it out. It's the only game they have left."
+  say "Walk, don't run: a flame hates hurry. The iron candle-trees will light it again, and nobody breathes on it beside one."
+  ask "They drift a step when you take a step, and stop when you stop. Will you take the candle?"
+  if no goto Refused
+  setvar VAR_CARPATHIA_CANDLE 60
+  setvar VAR_CARPATHIA_CANDLE_STEPS 0
+  setvar VAR_CARPATHIA_CANDLE_EMPTY 0
+  warp "CetateaCorbului_Halls" 8 24 up
+  end
+label Done
+  return
+label Refused
+  say "Wise, some would say. The candle's on the ledge there. It isn't going anywhere, and neither are they."
   end

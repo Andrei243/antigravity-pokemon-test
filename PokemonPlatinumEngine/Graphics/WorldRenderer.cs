@@ -732,6 +732,13 @@ public sealed partial class WorldRenderer
             // Round the player's middle, not their feet
             darkAt = new Vector2(at.X / width, (at.Y - 0.5f * (south.Y - at.Y)) / height);
             darkTile = new Vector2((east.X - at.X) / width, (south.Y - at.Y) / height);
+            // A room stood in is seen from low behind, where a circle of the floor is a flat band that cuts the player off
+            // at the knees and hides the walls: the light there is the candle's, a round one about their middle
+            if (map.IsIndoors && RoomInTheRound.Is(map))
+            {
+                darkTile.Y = darkTile.X * width / height * 0.8f;
+                darkAt.Y = at.Y / height - darkTile.Y * 0.9f;
+            }
         }
         // On the sea floor, where the floor's origin would be on the picture: the waves' light is pinned to it (plan 21 · H5)
         underwater = player != null && map.IsUnderwater;

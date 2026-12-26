@@ -1,0 +1,254 @@
+{
+  "name": "CetateaCorbului_Halls",
+  "displayName": "Cetatea Corbului Halls",
+  "bgmTrack": "common/gym",
+  "interior": "Gym",
+  "trees": "Round",
+  "battleArena": "Gym",
+  "arenaType": "Ghost",
+  "noBoxLink": true,
+  "width": 17,
+  "height": 26,
+  "ground": [
+    "#################",
+    "#################",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#############___#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#___#############",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "#_______________#",
+    "########D########"
+  ],
+  "solid": [
+    "#################",
+    "#################",
+    "#......###......#",
+    "#...#.......#...#",
+    "#...............#",
+    "#..............##",
+    "##..............#",
+    "#...............#",
+    "#...............#",
+    "#.............#.#",
+    "#...............#",
+    "#############...#",
+    "##..............#",
+    "#...............#",
+    "#...............#",
+    "#.#.............#",
+    "#..............##",
+    "#...............#",
+    "#...#############",
+    "#..............##",
+    "#...............#",
+    "#...............#",
+    "#...............#",
+    "##.............##",
+    "#...............#",
+    "########.########"
+  ],
+  "props": [
+    {
+      "type": "PalacePiece",
+      "x": 2,
+      "y": 15,
+      "width": 1,
+      "depth": 1,
+      "model": "candles"
+    },
+    {
+      "type": "PalacePiece",
+      "x": 14,
+      "y": 9,
+      "width": 1,
+      "depth": 1,
+      "model": "candles"
+    },
+    {
+      "type": "Headstone",
+      "x": 1,
+      "y": 23,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Headstone",
+      "x": 15,
+      "y": 23,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Headstone",
+      "x": 15,
+      "y": 19,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Headstone",
+      "x": 15,
+      "y": 16,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Headstone",
+      "x": 1,
+      "y": 12,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Headstone",
+      "x": 1,
+      "y": 6,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Headstone",
+      "x": 15,
+      "y": 5,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Statue",
+      "x": 7,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Statue",
+      "x": 9,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "PalacePiece",
+      "x": 8,
+      "y": 2,
+      "width": 1,
+      "depth": 1,
+      "model": "candles"
+    },
+    {
+      "type": "Column",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Column",
+      "x": 12,
+      "y": 3,
+      "width": 1,
+      "depth": 1
+    }
+  ],
+  "warps": [
+    {
+      "sourceX": 8,
+      "sourceY": 25,
+      "targetMap": "CetateaCorbului_Gym",
+      "targetX": 7,
+      "targetY": 4,
+      "targetFacing": "Down"
+    }
+  ],
+  "signboards": [],
+  "npcs": [
+    {
+      "id": "dead_door",
+      "name": "Strigoion",
+      "npcType": "Pokemon",
+      "x": 13,
+      "y": 21,
+      "facing": "Left",
+      "species": "Strigoion",
+      "level": 1.5
+    },
+    {
+      "id": "dead_wall",
+      "name": "Strigoion",
+      "npcType": "Pokemon",
+      "x": 5,
+      "y": 19,
+      "facing": "Down",
+      "species": "Strigoion",
+      "level": 1.5
+    },
+    {
+      "id": "dead_hall",
+      "name": "Strigoion",
+      "npcType": "Pokemon",
+      "x": 3,
+      "y": 14,
+      "facing": "Right",
+      "species": "Strigoion",
+      "level": 1.5
+    },
+    {
+      "id": "dead_arch",
+      "name": "Strigoion",
+      "npcType": "Pokemon",
+      "x": 10,
+      "y": 12,
+      "facing": "Down",
+      "species": "Strigoion",
+      "level": 1.5
+    },
+    {
+      "id": "dead_chapel",
+      "name": "Strigoion",
+      "npcType": "Pokemon",
+      "x": 13,
+      "y": 7,
+      "facing": "Left",
+      "species": "Strigoion",
+      "level": 1.5
+    },
+    {
+      "id": "dead_altar",
+      "name": "Strigoion",
+      "npcType": "Pokemon",
+      "x": 6,
+      "y": 4,
+      "facing": "Down",
+      "species": "Strigoion",
+      "level": 1.5
+    }
+  ],
+  "triggers": [
+    {
+      "x": 6,
+      "y": 3,
+      "width": 5,
+      "depth": 1,
+      "script": "Altar"
+    }
+  ],
+  "wildEncounters": []
+}

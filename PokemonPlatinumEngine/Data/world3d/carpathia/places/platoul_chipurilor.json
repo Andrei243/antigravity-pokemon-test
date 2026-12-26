@@ -8,11 +8,25 @@
   "markers": [
     { "name": "plateau_top", "at": [350, 64, 190], "yaw": 270 },
     { "name": "great_face", "at": [250, 64, 124], "yaw": 0 },
-    { "name": "plateau_edge", "at": [280, 64, 100], "yaw": 180 }
+    { "name": "plateau_edge", "at": [280, 64, 100], "yaw": 180 },
+    // Before each of the faces Octavian's riddles mean (plan 46 · CP20, his trial), looking at it
+    { "name": "face_evening", "at": [252, 64, 162], "yaw": 90 },
+    { "name": "face_grass", "at": [300, 64, 197], "yaw": 0 },
+    { "name": "face_morning", "at": [224, 64, 196], "yaw": 270 },
+    { "name": "face_roofs", "at": [250, 64, 114], "yaw": 180 },
+    { "name": "face_west", "at": [186, 64, 136], "yaw": 0 },
+    { "name": "face_east", "at": [322, 64, 126], "yaw": 0 }
   ],
   "triggers": [
     // I-3: before the great face at two badges, Ruxandra and the zburător's way
-    { "name": "the_zburators_way", "cylinder": { "at": [250, 126], "radius": 9, "bottom": 60, "top": 70 }, "script": "ZburatorsWay", "var": "VAR_CARPATHIA_ZBURATOR", "value": 0 }
+    { "name": "the_zburators_way", "cylinder": { "at": [250, 126], "radius": 9, "bottom": 60, "top": 70 }, "script": "ZburatorsWay", "var": "VAR_CARPATHIA_ZBURATOR", "value": 0 },
+    // Octavian's trial: the ground before each face, where the slate's riddle is asked (nothing without the slate)
+    { "name": "before_the_evening", "cylinder": { "at": [253.5, 162], "radius": 5, "bottom": 60, "top": 70 }, "script": "FaceOfTheEvening" },
+    { "name": "before_the_small_one", "cylinder": { "at": [300, 199], "radius": 3.6, "bottom": 60, "top": 70 }, "script": "FaceInTheGrass" },
+    { "name": "before_the_morning", "cylinder": { "at": [222.5, 196], "radius": 5, "bottom": 60, "top": 70 }, "script": "FaceOfTheMorning" },
+    { "name": "behind_the_great_face", "cylinder": { "at": [250, 113.5], "radius": 3.2, "bottom": 60, "top": 70 }, "script": "FaceOverTheRoofs" },
+    { "name": "before_the_west", "cylinder": { "at": [186, 138], "radius": 5, "bottom": 60, "top": 70 }, "script": "FaceOfTheWest" },
+    { "name": "before_the_east", "cylinder": { "at": [322, 128], "radius": 5, "bottom": 60, "top": 70 }, "script": "FaceOfTheEast" }
   ],
   "zones": [
     {
@@ -37,6 +51,9 @@
     {
       "name": "chipescu_faces", "at": [242, 64, 120], "yaw": 180, "look": "chipescu", "displayName": "Octavian",
       "script": "ZmeuTale", "shownBy": "FLAG_CARPATHIA_CHIPESCU_AT_FACES"
+    },
+    {
+      "name": "pupil_faces", "at": [342, 64, 192], "yaw": 90, "look": "school_kid_f", "displayName": "Schoolgirl", "script": "Pupil"
     },
     {
       "name": "shepherd_plateau", "at": [300, 64, 170], "yaw": 270, "look": "shepherd", "displayName": "Shepherd",

@@ -264,6 +264,29 @@ internal static partial class ModernUi
     }
 
     /// <summary>Where the autosave's disc stands (plan 12 · Q3; style guide, "Field menus and notices", "Autosave"): its distance from the left and bottom edges, to its middle, and its radius.</summary>
+    public const float CandleMargin = 64f, CandleHeight = 96f;
+
+    /// <summary>
+    /// The candle carried through Cetatea Corbului's halls (plan 46 · CP25; style guide, "The candle walk"): a dark disc at
+    /// the bottom left with a candle on it, whose wax and flame are what is left of the light (<paramref name="left"/>, 0 to 1).
+    /// </summary>
+    public static void CandleInHand(int sh, float left, float time)
+    {
+        left = Math.Clamp(left, 0f, 1f);
+        var middle = new Vector2(CandleMargin + 20f, sh - CandleMargin - 20f);
+        UiShapes.Circle(middle, 56f, new Color(36, 44, 68, 215));
+        UiShapes.Ring(middle, 56f, 3f, left > 0.34f ? new Color(255, 206, 96, 255) : new Color(232, 96, 72, 255));
+        float foot = middle.Y + 36f, tall = 10f + 26f * left;
+        UiShapes.Fill(new Rectangle(middle.X - 22f, foot - 4f, 44f, 8f), 4f, new Color(150, 122, 84, 255));
+        UiShapes.Fill(new Rectangle(middle.X - 9f, foot - 4f - tall, 18f, tall), 4f, new Color(246, 236, 212, 255));
+        float size = 7f + 5f * left, sway = MathF.Sin(time * 7f) * 1.5f;
+        var flame = new Vector2(middle.X, foot - 6f - tall - size);
+        UiShapes.Glow(flame, size * 3f, size * 3f, new Color(255, 190, 90, 110));
+        UiShapes.Circle(flame, size, new Color(248, 156, 56, 255));
+        UiShapes.Triangle(flame + new Vector2(-size * 0.85f, -size * 0.4f), flame + new Vector2(size * 0.85f, -size * 0.4f), flame + new Vector2(sway, -size * 2.2f), new Color(248, 156, 56, 255));
+        UiShapes.Circle(flame + new Vector2(0f, size * 0.2f), size * 0.5f, new Color(255, 236, 170, 255));
+    }
+
     public const float AutosaveDiscMargin = 64f, AutosaveDiscRadius = 26f;
 
     /// <summary>
