@@ -4,7 +4,7 @@
       "Medali Gym"
     ],
     "text": [
-      "Sala din Medali"
+      "Arena din Medali"
     ]
   },
   "people": {
@@ -22,7 +22,7 @@
           "Gym Trainer Dina: You ordered the secret menu? Then you can handle a perfectly normal battle."
         ],
         "text": [
-          "Antrenoarea de sală Dina: Ai comandat meniul secret? Atunci te descurci și cu o luptă perfect normală."
+          "Antrenoarea de Arenă Dina: Ai comandat meniul secret? Atunci te descurci și cu o luptă perfect normală."
         ]
       },
       "after": {
@@ -30,7 +30,7 @@
           "Gym Trainer Dina: Nothing normal about that. Larry's at the far desk."
         ],
         "text": [
-          "Antrenoarea de sală Dina: Nimic normal în asta. Larry e la biroul din capăt."
+          "Antrenoarea de Arenă Dina: Nimic normal în asta. Larry e la biroul din capăt."
         ]
       }
     },
