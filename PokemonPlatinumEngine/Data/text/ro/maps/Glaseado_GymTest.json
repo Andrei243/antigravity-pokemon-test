@@ -4,7 +4,7 @@
       "Glaseado Gym"
     ],
     "text": [
-      "Sala din Glaseado"
+      "Arena din Glaseado"
     ]
   },
   "people": {
@@ -22,7 +22,7 @@
           "Gym Trainer Yuki: You finished the run? Then you're warmed up. Let's keep it that way!"
         ],
         "text": [
-          "Antrenoarea de sală Yuki: Ai terminat coborârea? Atunci te-ai încălzit. Hai să rămână așa!"
+          "Antrenoarea de Arenă Yuki: Ai terminat coborârea? Atunci te-ai încălzit. Hai să rămână așa!"
         ]
       },
       "after": {
@@ -30,7 +30,7 @@
           "Gym Trainer Yuki: Cool head, cold hands, good battle. Grusha's at the far end."
         ],
         "text": [
-          "Antrenoarea de sală Yuki: Cap limpede, mâini reci, luptă bună. Grusha e în capăt."
+          "Antrenoarea de Arenă Yuki: Cap limpede, mâini reci, luptă bună. Grusha e în capăt."
         ]
       }
     },

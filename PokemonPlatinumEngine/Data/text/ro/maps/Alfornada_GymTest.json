@@ -4,7 +4,7 @@
       "Alfornada Gym"
     ],
     "text": [
-      "Sala din Alfornada"
+      "Arena din Alfornada"
     ]
   },
   "people": {
@@ -22,7 +22,7 @@
           "Gym Trainer Bruno: Hold that pose! No, wait, that's my job. Battle first, portraits later!"
         ],
         "text": [
-          "Antrenorul de sală Bruno: Rămâi așa! Stai, asta e treaba mea. Întâi lupta, portretele mai târziu!"
+          "Antrenorul de Arenă Bruno: Rămâi așa! Stai, asta e treaba mea. Întâi lupta, portretele mai târziu!"
         ]
       },
       "after": {
@@ -30,7 +30,7 @@
           "Gym Trainer Bruno: Your best angle is winning, apparently. Tulip's at the back."
         ],
         "text": [
-          "Antrenorul de sală Bruno: Se pare că cel mai bun unghi al tău e victoria. Tulip e în spate."
+          "Antrenorul de Arenă Bruno: Se pare că cel mai bun unghi al tău e victoria. Tulip e în spate."
         ]
       }
     },

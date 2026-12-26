@@ -4,7 +4,7 @@
       "Cascarrafa Gym"
     ],
     "text": [
-      "Sala din Cascarrafa"
+      "Arena din Cascarrafa"
     ]
   },
   "people": {
@@ -22,7 +22,7 @@
           "Gym Trainer Marisa: Kofu's got you running errands too? Let's see if your legs are as quick as your team!"
         ],
         "text": [
-          "Antrenoarea de sală Marisa: Și pe tine te-a pus Kofu să-i faci comisioane? Să vedem dacă picioarele tale sunt la fel de iuți ca echipa!"
+          "Antrenoarea de Arenă Marisa: Și pe tine te-a pus Kofu să-i faci comisioane? Să vedem dacă picioarele tale sunt la fel de iuți ca echipa!"
         ]
       },
       "after": {
@@ -30,7 +30,7 @@
           "Gym Trainer Marisa: Washed out! Kofu's waiting at the far end, by the pot."
         ],
         "text": [
-          "Antrenoarea de sală Marisa: M-a luat apa! Kofu te așteaptă în capăt, lângă oală."
+          "Antrenoarea de Arenă Marisa: M-a luat apa! Kofu te așteaptă în capăt, lângă oală."
         ]
       }
     },
