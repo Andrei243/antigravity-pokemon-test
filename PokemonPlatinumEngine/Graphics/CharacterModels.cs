@@ -51,6 +51,9 @@ internal struct CharacterPose
     /// <summary>How they are set (plan 11 · C7): standing, sitting on a seat or on the ground, or lying; nobody walks, hops or plays a gesture but standing.</summary>
     public Overworld.Stance Stance;
 
+    /// <summary>How high the seat is that a grown figure sits on, in its own units; nought for one made to its measure (<see cref="GrownAnimation.SeatShare"/>).</summary>
+    public float Seat;
+
     /// <summary>Which bicycle is ridden while <see cref="Riding"/> is <see cref="Riding.Bicycle"/>, on the grid (<see cref="BicycleArt"/>); <see cref="Walk"/> is then the crank's turn and <see cref="Running"/> a rider bent low.</summary>
     public Overworld.BikeKind Bike;
 

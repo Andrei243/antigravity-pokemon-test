@@ -44,6 +44,12 @@ internal readonly record struct OpenFigure(OpenFigureKind Kind, string Key, stri
 
     /// <summary>How a script has set them, sitting on the ground or lying (<c>pose</c>); null for standing as they please.</summary>
     public Overworld.Stance? Posed { get; init; }
+
+    /// <summary>How high the seat is they sit on, in metres; nought for one of their own measure.</summary>
+    public float Seat { get; init; }
+
+    /// <summary>What their impostor is known by: their look, and how they sit where they do.</summary>
+    public string Impostor => Posed is null or Overworld.Stance.Stand ? Look : $"{Look}/{Posed}";
 }
 
 /// <summary>

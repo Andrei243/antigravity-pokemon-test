@@ -117,6 +117,8 @@ internal static class GrownAnimation
         if (p.Stance != Overworld.Stance.Stand)
         {
             StanceClip(sk, p, legs, pose);
+            // (someone on a bench looks about, and at whoever sits beside them)
+            if (p.Stance == Overworld.Stance.Sit) LookAt(p.Gaze, pose);
             return;
         }
 
@@ -195,12 +197,7 @@ internal static class GrownAnimation
             pose.BlendToward(saying, speaks);
         }
         // Where they look: the head most of the way, the neck and a little of the chest after it
-        if (p.Gaze != Vector2.Zero)
-        {
-            pose.Turn(HumanBones.Chest, 0f, 0.12f * p.Gaze.X);
-            pose.Turn(HumanBones.Neck, 0.35f * p.Gaze.Y, 0.33f * p.Gaze.X);
-            pose.Turn(HumanBones.Head, 0.65f * p.Gaze.Y, 0.55f * p.Gaze.X);
-        }
+        LookAt(p.Gaze, pose);
 
         float duration = CharacterAnimation.Duration(p.Emote);
         if (p.Emote != Emote.None && p.EmoteTime < duration)
@@ -214,6 +211,14 @@ internal static class GrownAnimation
             float envelope = Smooth(0f, 0.18f, t) * (1f - Smooth(duration - 0.22f, duration, t));
             pose.BlendToward(extra, envelope);
         }
+    }
+
+    private static void LookAt(Vector2 gaze, SkeletonPose pose)
+    {
+        if (gaze == Vector2.Zero) return;
+        pose.Turn(HumanBones.Chest, 0f, 0.12f * gaze.X);
+        pose.Turn(HumanBones.Neck, 0.35f * gaze.Y, 0.33f * gaze.X);
+        pose.Turn(HumanBones.Head, 0.65f * gaze.Y, 0.55f * gaze.X);
     }
 
     private static SkeletonPose Scratch(ref SkeletonPose? scratch, int count) =>
@@ -705,7 +710,7 @@ internal static class GrownAnimation
             {
                 // The hip joints a little over the seat, the pelvis back 0.3 and the spine forward as much, so the thigh turns
                 // about 70° at the hip; the shins down to the feet on the floor under the knees
-                float seat = SeatShare * legs.HipY + 0.075f * legs.Size;
+                float seat = (p.Seat > 0f ? p.Seat : SeatShare * legs.HipY) + 0.075f * legs.Size;
                 pose.Offset[HumanBones.Root] += new Vector3(0, seat - hip, 0);
                 pose.Turn(HumanBones.Hips, -0.3f);
                 pose.Turn(HumanBones.Spine, 0.32f);

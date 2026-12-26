@@ -4,6 +4,11 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Elbows and knees bend like real ones, in every region: arms no longer fold flat, and walkers and runners swing their arms close to their sides.
+- Towns in Paldea, Galar and Carpathia each have a landmark of their own: Cortondo's giant olive, Artazon's glass sunflower, Levincia's tower of lights, Motostoke's gear tower, Ballonlea's great mushrooms, belfries, clock towers, a mine's headframe and more, many of them lit at night.
+- People sit on the benches and chat, sellers stand behind their market stalls, shoppers choose, and visitors look up at the landmarks.
+- Pokémon Centers, Gyms and Galar's stadiums are built whole: a glazed red roof with a Poké Ball over the doors, portals with columns and banners in the Leader's colour, great bowls of brick and glass.
+- Shop signs in the open regions are smoothly lettered, and windows, enamel and steel mirror the sky.
 - Homes, shops, Pokémon Centers and laboratories in Paldea, Galar and Carpathia are modelled inside, no longer pixel art: turned table legs, plump sofas, shelves of real books, curtains, staircases with banisters, carpets and tiles in each region's own patterns.
 - The roads of Paldea, Galar and Carpathia have come to life: windmills, vineyards, fields of sunflowers, old watchtowers, wind turbines, dry-stone walls, fences, picnic tables, beehives and wayside shrines, over a thousand things in all.
 - Carpathia's villages have grown: forty-odd new houses, wells, woodpiles, haystacks, washing lines and lamps.
