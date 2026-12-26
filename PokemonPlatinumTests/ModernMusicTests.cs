@@ -130,8 +130,8 @@ public class ModernMusicTests
         "terapagos", "pecharunt",
     };
 
-    /// <summary>Kanto's songs, all remade in soul-jazz and funk, and Johto's for a Japanese chamber ensemble (2026-12-26): in the modern sound by their own header.</summary>
-    public static bool IsKantos(string id) => id.StartsWith("kanto/") || id.StartsWith("johto/");
+    /// <summary>Kanto's songs, all remade in soul-jazz and funk, Johto's for a Japanese chamber ensemble and Hoenn's in tropical house and drum and bass (2026-12-26): in the modern sound by their own header.</summary>
+    public static bool IsKantos(string id) => id.StartsWith("kanto/") || id.StartsWith("johto/") || id.StartsWith("hoenn/");
 
     /// <summary>The title's two songs, the opening's and the menu's: the game's own front, no region's, in the modern sound since 2026-12-24.</summary>
     public static bool IsTheTitles(string id) => id is "common/title" or "common/title_menu";
