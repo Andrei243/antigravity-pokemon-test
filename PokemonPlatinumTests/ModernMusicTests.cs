@@ -104,12 +104,12 @@ public class ModernMusicTests
     }
 
     [Fact]
-    public void TestOnlyTheLaterLegendariesTheTitleAndSinnohsRemadeSongsNameASoundInTheirHeader()
+    public void TestOnlyTheLaterLegendariesTheTitleAndTheRemadeRegionsSongsNameASoundInTheirHeader()
     {
         // MU0 to MU6 named no sound in a song's header (a region's file names its folder's); MU7's later legendaries,
         // which live in common/legendary, name the modern sound in their own, and so do the title's two and Sinnoh's
-        // remade ones (2026-12-24); no other song does
-        Assert.All(MusicLibrary.All, s => Assert.Equal(IsLaterLegendary(s.Id) || IsTheTitles(s.Id) || IsSinnohsRemade(s.Id) ? SynthSound.Modern : (SynthSound?)null, s.Sound));
+        // remade ones (2026-12-24), and all of Kanto's (2026-12-26); no other song does
+        Assert.All(MusicLibrary.All, s => Assert.Equal(IsLaterLegendary(s.Id) || IsTheTitles(s.Id) || IsSinnohsRemade(s.Id) || IsKantos(s.Id) ? SynthSound.Modern : (SynthSound?)null, s.Sound));
         Assert.All(SinnohsRemade, id => Assert.True(MusicLibrary.Exists(id), id));
         // and Sinnoh's folder holds no other song of notes
         Assert.Equal(SinnohsRemade.Order(), MusicLibrary.Ids.Where(id => id.StartsWith("sinnoh/") && MusicLibrary.Get(id) != null).Order());
@@ -129,6 +129,9 @@ public class ModernMusicTests
         "wo_chien", "chien_pao", "ting_lu", "chi_yu", "koraidon", "miraidon", "okidogi", "munkidori", "fezandipiti", "ogerpon",
         "terapagos", "pecharunt",
     };
+
+    /// <summary>Kanto's songs, all remade in soul-jazz and funk (2026-12-26) and in the modern sound by their own header.</summary>
+    public static bool IsKantos(string id) => id.StartsWith("kanto/");
 
     /// <summary>The title's two songs, the opening's and the menu's: the game's own front, no region's, in the modern sound since 2026-12-24.</summary>
     public static bool IsTheTitles(string id) => id is "common/title" or "common/title_menu";

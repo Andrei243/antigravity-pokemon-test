@@ -1,33 +1,74 @@
-# The ruins of the far Sevii Islands (FireRed's dungeon theme of Dotted Hole, Tanoby Key and the Tanoby Chambers): a
-# slow, hushed air in A minor, a bell's few notes over a choir's long chords, a drone of deep bass and drops of
-# glockenspiel, for old stone rooms that nobody has walked in for a long time. The same by day and night, as the
-# islands' caves. Original composition for this game (plan 19 · K9, part b).
+# The ruins of the far Sevii Islands, Dotted Hole, Tanoby Key and the Tanoby Chambers: a slow, hushed meditation in F sharp minor for old
+# stone rooms that nobody has walked in for a long time: a vibraphone's few notes over a choir's long chords, a bamboo flute further in,
+# a bowed bass, drops of celesta and a drum somewhere under the floor. The same by day and night, as the islands' caves. Original
+# composition for this game.
 title Sevii Ruins
-tempo 76
+tempo 63
 meter 4/4
-reverb 0.5
 night none
+sound modern
+reverb 0.46
+room hall 3.4
 
-track lead bell vol=0.76 pan=0 rev=0.55
-  L o5 e2 a4 r4 | o5 c2. r4 | o5 f2 a4 r4 | o5 g+2. r4 |
-  o5 a2 e4 r4 | o5 d2 f4 r4 | o5 e2 g+4 b4 | o5 b2. r4 |
-  o5 a2 o6 c4 r4 | o5 b2 o6 d4 r4 | o6 c2. r4 | o5 b2 g+4 r4 |
-  o5 a2 f4 r4 | o5 g+2 e4 r4 | o5 e2 c4 r4 | o5 a2. r4 |
+track vibes vibraphone vol=1.000 pan=.1 rev=.55
+  q8 r1 | r1 | L v95 o6 c+2 v94 o5 a4 o5 g+4 | v93 o5 f+2^4 r4 | 
+  r4 v92 o5 d4 v93 o5 f+4 v95 o6 c+4 | o5 b4 v94 o5 g+4 v93 o5 f3^24 r8 | v95 o6 c+3^24 v94 o6 e12^32^192 r192 o5 a2 | v93 o5 f+4 v94 o5 a4 v96 o6 d2 | 
+  o6 e3^24 v94 o6 d12^32^192 r192 v95 o5 b2 | o6 c+2^4 r4 | r1 | r1 | 
+  r1 | r1 | r8 v71 o5 f+12^32^192 r192 v75 o5 b4 v76 o6 d4 o6 e4 | o6 d3^24 v73 o5 b12^32^192 r192 v74 o5 g+2 | 
+  v73 o5 f4 v74 o5 g+4 v75 o5 b4 v76 o6 d4 | v75 o6 c+2^4 r4 |
 
-track drops glockenspiel vol=0.2 pan=-0.35 rev=0.65
-  L [ r2 o5 e8 r8 r4 | r4 r8 o5 a8 r2 | ]8
+track bamboo bambooflute vol=0.900 pan=-.08 rev=.55
+  q8 r1 | r1 | L r1 | r1 | 
+  r1 | r1 | r1 | r1 | 
+  r1 | r1 | r8 v91 o5 f+12^32 r96 v95 o5 b6^16^96 r96 v96 o6 d3^8^64 r48 r192 | v95 o5 b3^48 r48 v92 o5 a12^32 r96 v93 o5 f+3^8^64 r48 r192 | 
+  v89 o5 e12^32 r96 v92 o5 a12^32 r96 v95 o6 c+6^16^96 r96 v96 o6 e3^8^64 r48 r192 | v97 o6 f+3^48 r48 v94 o6 e12^32 r96 v95 o6 c+6^16^96 r96 v94 o5 a6^16^96 r96 | r8 v91 o5 f+12^32 r96 v95 o5 b6^16^96 r96 v96 o6 d6^16^96 r96 o6 e6^16^96 r96 | o6 d3^48 r48 v93 o5 b12^32 r96 v94 o5 g+3^8^64 r48 r192 | 
+  v93 o5 f6^16^96 r96 v94 o5 g+6^16^96 r96 v95 o5 b6^16^96 r96 v96 o6 d6^16^96 r96 | v95 o6 c+2^6^24^192 r4 r32 r192 |
 
-track pad choir vol=0.44 pan=0.25 rev=0.6
-  L o4 (a >c e)1 | (a >c e)1 | (f a >c)1 | (e g+ b)1 |
-  (a >c e)1 | (d f a)1 | (e g+ b)1 | (e g+ b)1 |
-  (f a >c)1 | (g b >d)1 | (a >c e)1 | (e g+ b)1 |
-  (d f a)1 | (e g+ b)1 | (a >c e)1 | (a >c e)1 |
+track drops celesta vol=0.500 pan=.4 rev=.65
+  q8 r3 r24 v74 o6 e12^32^192 r4 r192 v71 o6 c+12^32^192 r192 v72 o5 a12^32^192 r192 | r2 r8 v75 o6 g+12^32^192 r192 v72 o6 e12^32^192 r192 v73 o6 c+12^32^192 r192 | L r1 | r2 r8 v62 o5 a8 v56 o5 f+8 v52 o4 a8 | 
+  r1 | r2 r8 v62 o6 d8 v56 o5 b8 v52 o5 d8 | r1 | r2 r8 v62 o5 a8 v56 o5 f+8 v52 o4 a8 | 
+  r1 | r2 r8 v62 o5 a8 v56 o5 g+8 v52 o4 f+8 | r1 | r2 r8 v62 o5 a8 v56 o5 f+8 v52 o4 a8 | 
+  r1 | r2 r8 v62 o5 a8 v56 o5 f+8 v52 o4 a8 | r1 | r2 r8 v62 o5 b8 v56 o5 f+8 v52 o4 b8 | 
+  r1 | r2 r8 v62 o5 a8 v56 o5 g+8 v52 o4 f+8 |
 
-track bass contrabass vol=0.74 rev=0.3
-  L o2 a1 | a1 | f1 | e1 |
-  a1 | d1 | e1 | e1 |
-  f1 | g1 | a1 | e1 |
-  d1 | e1 | a1 | a1 |
+track choir choir vol=0.500 pan=0 rev=.6 width=1
+  q8 v66 o4 e1 | o4 e1 | L o4 e1 | o4 (c+ f+)1 | 
+  o3 a1 | o3 (b > f)1 | o4 e1 | o4 (c+ f+)1 | 
+  o3 (a > d)1 | o4 e1 | o3 a1 | o3 (a > d)1 | 
+  o4 c+1 | o4 (c+ f+)1 | o3 a1 | o3 (b > d)1 | 
+  o3 (b > f)1 | o4 e1 |
 
-track drums kit vol=0.2 rev=0.4
-  v45 L [ b4 r4 r2 | r2 b8 r8 r4 | ]8
+track pad warmpad vol=0.420 pan=0 rev=.5 width=1
+  q8 v64 o3 (e g+ a)1 | o3 (e g+ a)1 | L o3 (e g+ a)1 | o3 (f+ a)1 | 
+  o3 (c+ d a)1 | o3 (f b)1 | o3 (e g+ a)1 | o3 (f+ a)1 | 
+  o3 (d f+ a)1 | o3 (e g+ a)1 | o3 (c+ d a)1 | o3 (d f+ a)1 | 
+  o3 (c+ e)1 | o3 (f+ a)1 | o3 (c+ d a)1 | o3 (d f+ b)1 | 
+  o3 (f b)1 | o3 (e g+ a)1 |
+
+track keys epiano vol=0.620 pan=-.3 rev=.45
+  q8 v66 o3 c+8 v58 o3 e8 v62 o3 f+8 v68 o3 f+2^8 | v62 o3 e4 v56 o3 f+4 v60 o3 f+2 | L v66 o3 c+8 v58 o3 e8 v62 o3 f+8 v68 o3 f+2^8 | v62 o3 f+4 v56 o3 f+4 v60 o3 a2 | 
+  v66 o2 b8 v58 o2 b8 v62 o3 f+8 v68 o3 a2^8 | v62 o3 f4 v56 o3 g+4 v60 o3 b2 | v66 o3 c+8 v58 o3 e8 v62 o3 f+8 v68 o3 f+2^8 | v62 o3 f+4 v56 o3 f+4 v60 o3 a2 | 
+  v66 o3 d8 v58 o3 f+8 v62 o3 a8 v68 o3 b2^8 | v62 o3 e4 v56 o3 f+4 v60 o3 f+2 | v66 o2 b8 v58 o2 b8 v62 o3 f+8 v68 o3 a2^8 | v62 o3 f+4 v56 o3 a4 v60 o3 b2 | 
+  v66 o3 c+8 v58 o3 e8 v62 o3 e8 v68 o4 c+2^8 | v62 o3 f+4 v56 o3 f+4 v60 o3 a2 | v66 o2 b8 v58 o2 b8 v62 o3 f+8 v68 o3 a2^8 | v62 o3 f+4 v56 o3 g+4 v60 o3 b2 | 
+  v66 o2 b8 v58 o3 f8 v62 o3 g+8 v68 o3 b2^8 | v62 o3 e4 v56 o3 f+4 v60 o3 f+2 |
+
+track contrabass contrabass vol=1.000 rev=.2
+  q8 v92 o3 f+3^16 r12 r48 v72 o4 c+4^16^64 r24 r192 v60 o3 f+12^48^192 r64 | v90 o3 f+3^12^48 r16 v74 o4 f+3^12^48 r16 | L v92 o3 f+3^16 r12 r48 v72 o4 c+4^16^64 r24 r192 v60 o3 f+12^48^192 r64 | v90 o3 d3^12^48 r16 v74 o4 d3^12^48 r16 | 
+  v92 o2 b3^16 r12 r48 v72 o3 f+4^16^64 r24 r192 v60 o2 b12^48^192 r64 | v90 o3 c+3^12^48 r16 v74 o4 c+3^12^48 r16 | v92 o3 f+3^16 r12 r48 v72 o4 c+4^16^64 r24 r192 v60 o3 f+12^48^192 r64 | v90 o3 d3^12^48 r16 v74 o4 d3^12^48 r16 | 
+  v92 o3 e3^16 r12 r48 v72 o3 b4^16^64 r24 r192 v60 o3 e12^48^192 r64 | v90 o3 f+3^12^48 r16 v74 o4 f+3^12^48 r16 | v92 o2 b3^16 r12 r48 v72 o3 f+4^16^64 r24 r192 v60 o2 b12^48^192 r64 | v90 o3 e3^12^48 r16 v74 o4 e3^12^48 r16 | 
+  v92 o3 a3^16 r12 r48 v72 o4 e4^16^64 r24 r192 v60 o3 a12^48^192 r64 | v90 o3 d3^12^48 r16 v74 o4 d3^12^48 r16 | v92 o2 b3^16 r12 r48 v72 o3 f+4^16^64 r24 r192 v60 o2 b12^48^192 r64 | v90 o3 g+3^12^48 r16 v74 o4 g+3^12^48 r16 | 
+  v92 o3 c+3^16 r12 r48 v72 o3 g+4^16^64 r24 r192 v60 o3 c+12^48^192 r64 | v90 o3 f+3^12^48 r16 v74 o4 f+3^12^48 r16 |
+
+track bow cello vol=0.500 pan=.2 rev=.45
+  q8 v66 o3 f+1 | o3 f+1 | L o3 f+1 | o3 d1 | 
+  o2 b1 | o3 c+1 | o3 f+1 | o3 d1 | 
+  o3 e1 | o3 f+1 | o2 b1 | o3 e1 | 
+  o3 a1 | o3 d1 | o2 b1 | o3 g+1 | 
+  o3 c+1 | o3 f+1 |
+
+track drum kit vol=0.500 rev=.6
+  v65 f32 r6 r24 r96 v19 k32 r12 r96 v28 d32 r3 r96 v37 (d k)32 r6 r24 r96 | v56 f32 r6 r24 r96 v19 k32 r6 r24 r96 v28 g32 r6 r24 r96 (f k)32 r6 r24 r96 | L v65 f32 r6 r24 r96 v19 k32 r12 r96 v28 d32 r3 r96 v37 (d k)32 r6 r24 r96 | v56 f32 r6 r24 r96 v19 k32 r6 r24 r96 v28 g32 r6 r24 r96 (f k)32 r6 r24 r96 | 
+  v65 f32 r6 r24 r96 v19 k32 r12 r96 v28 d32 r3 r96 v37 (d k)32 r6 r24 r96 | v56 f32 r6 r24 r96 v19 k32 r6 r24 r96 v28 g32 r6 r24 r96 (f k)32 r6 r24 r96 | v65 f32 r6 r24 r96 v19 k32 r12 r96 v28 d32 r3 r96 v37 (d k)32 r6 r24 r96 | v56 f32 r6 r24 r96 v19 k32 r6 r24 r96 v28 g32 r6 r24 r96 (f k)32 r6 r24 r96 | 
+  v65 f32 r6 r24 r96 v19 k32 r12 r96 v28 d32 r3 r96 v37 (d k)32 r6 r24 r96 | v56 f32 r6 r24 r96 v19 k32 r6 r24 r96 v28 g32 r6 r24 r96 (f k)32 r6 r24 r96 | v65 f32 r6 r24 r96 v19 k32 r12 r96 v28 d32 r3 r96 v37 (d k)32 r6 r24 r96 | v56 f32 r6 r24 r96 v19 k32 r6 r24 r96 v28 g32 r6 r24 r96 (f k)32 r6 r24 r96 | 
+  v65 f32 r6 r24 r96 v19 k32 r12 r96 v28 d32 r3 r96 v37 (d k)32 r6 r24 r96 | v56 f32 r6 r24 r96 v19 k32 r6 r24 r96 v28 g32 r6 r24 r96 (f k)32 r6 r24 r96 | v65 f32 r6 r24 r96 v19 k32 r12 r96 v28 d32 r3 r96 v37 (d k)32 r6 r24 r96 | v56 f32 r6 r24 r96 v19 k32 r6 r24 r96 v28 g32 r6 r24 r96 (f k)32 r6 r24 r96 | 
+  v65 f32 r6 r24 r96 v19 k32 r12 r96 v28 d32 r3 r96 v37 (d k)32 r6 r24 r96 | v56 f32 r6 r24 r96 v19 k32 r6 r24 r96 v28 g32 r6 r24 r96 (f k)32 r6 r24 r96 |

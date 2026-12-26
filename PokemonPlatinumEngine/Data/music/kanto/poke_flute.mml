@@ -1,17 +1,22 @@
-# The Poké Flute (FireRed's MUS_POKE_FLUTE): the tune the flute plays to wake a sleeping Pokémon, four bars in G of a
-# soft flute over a harp, which a script plays while the Pokémon stirs and then takes back for the place's own song.
-# Original composition for this game (plan 19 · K5).
+# The Poké Flute: the tune the flute plays to wake a sleeping Pokémon, four bars in D of a soul-jazz lullaby turned round, a warm
+# flute over a harp and a hushed electric piano, which a script plays while the Pokémon stirs and then takes back for the place's own
+# song. Original composition for this game.
 title Poké Flute
-tempo 96
+tempo 92
 meter 3/4
-reverb 0.45
 night none
+sound modern
+reverb 0.4
+room chamber 1.6
 
-track lead flute vol=0.7 pan=0 rev=0.45
-  L o5 d4 g4 b4 | o5 a4 f+4 d4 | o5 e4 g4 o6 c4 | o5 b2. |
+track flute flute vol=1.000 pan=0 rev=.45
+  q8 L v101 o5 f+6^16^96 r96 v98 o5 a12^32^192 r64 v106 o6 d6^16^96 r96 v101 o6 c+12^48 r96 | v103 o5 b3^32 r48 v100 o5 a12^48 r96 v101 o5 f+6^16^96 r96 | o5 g6^16^96 r96 v99 o5 b12^32^192 r64 v106 o6 e6^16^96 r96 v102 o6 d12^48 r96 | o5 a2^24 r6 r24 |
 
-track harp harp vol=0.38 pan=0.3 rev=0.5
-  L o4 g8 b8 o5 d8 g8 d8 o4 b8 | o4 d8 f+8 a8 o5 d8 o4 a8 f+8 | o4 c8 e8 g8 o5 c8 o4 g8 e8 | o4 g8 b8 o5 d8 g8 d8 o4 b8 |
+track harp harp vol=0.500 pan=.3 rev=.5
+  q8 L v64 o3 a8^96 v60 o4 c+12^32 v64 o4 f+8^96 v70 o4 a12^32 v62 o4 f+8^96 v58 o4 c+12^32 | v64 o3 a8^96 v60 o4 d12^32 v64 o4 f+8^96 v70 o4 a12^32 v62 o4 f+8^96 v58 o4 d12^32 | v64 o3 b8^96 v60 o4 d12^32 v64 o4 g8^96 v70 o4 b12^32 v62 o4 g8^96 v58 o4 c+12^32 | v62 o3 a8^96 v58 o3 b12^32 v60 o4 f+8^96 v62 o4 a12^32 r4 |
 
-track pad strings vol=0.2 pan=-0.3 rev=0.45
-  L o4 (g b >d)2. | (d f+ a)2. | (c e g)2. | (g b >d)2. |
+track keys epiano vol=0.550 pan=-.25 rev=.4
+  q8 L v66 o3 (f+ a > c+)3^12^48^192 r24 r64 v58 o3 (f+ a > c+)4 | v66 o3 (f+ a > d)3^12^48^192 r24 r64 v58 o3 (f+ a > d)4 | v66 o3 (g b > d)3^12^48^192 r24 r64 v58 o3 (g b > c+)4 | v62 o3 (f+ a b)2 r4 |
+
+track upright contrabass vol=0.600 rev=.15
+  q8 L v84 o3 d3^12^48 r16 v66 o3 a6^24^96 r32 | v84 o2 b3^12^48 r16 v66 o3 f+6^24^96 r32 | v84 o3 e3^12^48 r16 v66 o4 e6^24^96 r32 | v80 o3 d3^12^48 r4 r16 |

@@ -1,18 +1,44 @@
-# A boy trainer of Kanto spots the player (FireRed's MUS_ENCOUNTER_BOY: Youngsters, Bug Catchers, Campers): a
-# jaunty two-bar riff in D that loops until the battle cuts in. Original composition for this game (plan 19 · K4).
+# A boy trainer of Kanto spots the player (FireRed's MUS_ENCOUNTER_BOY: Youngsters, Bug Catchers, Campers): a cocky four-bar funk
+# riff in D for trumpet and piccolo over a clavinet, looping until the battle cuts in. Original composition for this game.
 title Eyes Meet! Boy (Kanto)
-tempo 156
+tempo 120
 meter 4/4
 reverb 0.2
+room room 0.6
+sound modern
 
-track lead square vol=0.78 pan=0 rev=0.2
-  L o5 d8 d8 r8 f+8 a8 r8 b8 a8 | o5 g8 f+8 e8 d8 e4 r4 | o5 d8 d8 r8 f+8 a8 r8 o6 d8 c+8 | o5 b8 a8 g8 e8 d4 r4 |
+track lead trumpet vol=0.812 pan=0.02 rev=0.16
+  q8 v94 o4 a24^96 r48 v98 o5 d32^192 r64 o5 e24^96 r48 v99 o5 f+12^96 r32 v98 o5 d32^192 r12 r192 v100 o5 a12^96 r32 v99 o5 f+32^192 r64 v98 o5 e12^96 r32 v96 o5 d12^96 r8 r32 | L r8 v101 o6 c24^96 r48 o5 b32^192 r64 v98 o5 a12^96 r32 v99 o5 f+24^96 r48 v98 o5 e32^192 r64 v96 o5 d12^96 r32 v97 o4 b12^96 r4 r32 | v95 o4 b24^96 r48 v98 o5 d32^192 r64 o5 e24^96 r48 v99 o5 f12^96 r32 v98 o5 d32^192 r12 r192 v101 o5 b12^96 r32 v100 o5 a32^192 r64 v99 o5 g12^96 r32 v97 o5 f12^96 r8 r32 | v96 o5 e24^96 r48 v99 o5 g32^192 r64 v100 o5 a12^96 r12 r48 v101 o6 c+32^192 r64 o5 b24^96 r48 v100 o5 a32^192 r64 v97 o5 g12^96 r32 v98 o5 e12^96 r32 v95 o5 c+12^96 r32 v98 o5 e12^96 r32 | 
+  v94 o4 a24^96 r48 v98 o5 d32^192 r64 o5 e24^96 r48 v99 o5 f+12^96 r32 v98 o5 d32^192 r12 r192 v100 o5 a12^96 r32 v99 o5 f+32^192 r64 v98 o5 e12^96 r32 v96 o5 d12^96 r8 r32 |
 
-track answer pulse vol=0.38 pan=0.3 rev=0.2
-  L o4 r2 a8 r8 a8 r8 | r2 c+8 r8 c+8 r8 | r2 a8 r8 a8 r8 | r2 f+8 r8 f+8 r8 |
+track piccolo piccolo vol=0.437 pan=0.24 rev=0.2
+  q8 v74 o4 a24^96 r48 v78 o5 d32^192 r64 o5 e24^96 r48 v79 o5 f+12^96 r32 v78 o5 d32^192 r12 r192 v80 o5 a12^96 r32 v79 o5 f+32^192 r64 v78 o5 e12^96 r32 v76 o5 d12^96 r8 r32 | L r8 v81 o6 c24^96 r48 o5 b32^192 r64 v78 o5 a12^96 r32 v79 o5 f+24^96 r48 v78 o5 e32^192 r64 v76 o5 d12^96 r32 v77 o4 b12^96 r4 r32 | v75 o4 b24^96 r48 v78 o5 d32^192 r64 o5 e24^96 r48 v79 o5 f12^96 r32 v78 o5 d32^192 r12 r192 v81 o5 b12^96 r32 v80 o5 a32^192 r64 v79 o5 g12^96 r32 v77 o5 f12^96 r8 r32 | v76 o5 e24^96 r48 v79 o5 g32^192 r64 v80 o5 a12^96 r12 r48 v81 o6 c+32^192 r64 o5 b24^96 r48 v80 o5 a32^192 r64 v77 o5 g12^96 r32 v78 o5 e12^96 r32 v75 o5 c+12^96 r32 v78 o5 e12^96 r32 | 
+  v74 o4 a24^96 r48 v78 o5 d32^192 r64 o5 e24^96 r48 v79 o5 f+12^96 r32 v78 o5 d32^192 r12 r192 v80 o5 a12^96 r32 v79 o5 f+32^192 r64 v78 o5 e12^96 r32 v76 o5 d12^96 r8 r32 |
 
-track bass synthbass vol=0.7 rev=0.05
-  L o4 d8 r8 d8 r8 a8 r8 a8 r8 | e8 r8 e8 r8 a8 r8 a8 r8 | d8 r8 d8 r8 a8 r8 a8 r8 | g8 r8 a8 r8 d8 r8 d8 r8 |
+track clavinet harpsichord vol=0.645 pan=-0.44 rev=0.06
+  q8 v94 o3 e24 r12 v80 o3 f+24 r32 v88 o4 c32 r8 r48 v90 o3 e24 r32 v60 o3 f+32 r12 r96 v84 o4 c32 r48 v88 o3 e24 r12 v70 o3 f+24 r12 v92 o4 c24 r32 v60 o3 f+32 r48 | L v94 o3 e24 r12 v80 o3 f+24 r32 v88 o4 c32 r8 r48 v90 o3 e24 r32 v60 o3 f+32 r12 r96 v84 o4 c32 r48 v88 o3 e24 r12 v70 o3 f+24 r12 v92 o4 c24 r32 v60 o3 f+32 r48 | v94 o3 f24 r12 v80 o3 a24 r32 v88 o3 b32 r8 r48 v90 o3 f24 r32 v60 o3 a32 r12 r96 v84 o3 b32 r48 v88 o3 f24 r12 v70 o3 a24 r12 v92 o3 b24 r32 v60 o3 a32 r48 | v94 o3 e24 r12 v80 o3 g24 r32 v88 o4 c+32 r8 r48 v90 o3 e24 r32 v60 o3 g32 r12 r96 v84 o4 c+32 r48 v88 o3 e24 r12 v70 o3 g24 r12 v92 o4 c+24 r32 v60 o3 g32 r48 | 
+  v94 o3 e24 r12 v80 o3 f+24 r32 v88 o4 c32 r8 r48 v90 o3 e24 r32 v60 o3 f+32 r12 r96 v84 o4 c32 r48 v88 o3 e24 r12 v70 o3 f+24 r12 v92 o4 c24 r32 v60 o3 f+32 r48 |
 
-track drums kit vol=0.56 rev=0.1
-  v100 L [ b8 h8 s8 h8 b8 h8 s8 h8 | b8 h8 s8 h8 b8 b8 s8 s8 | ]2
+track horns brass vol=0.562 pan=0.3 rev=0.14
+  q8 r2 r3 r24 v90 o4 (c e f+)16^64 r24 r192 | L r2 r4 v84 o4 (c e f+)16 r96 v78 o4 (c e f+)24^192 r192 v94 o4 (c e f+)16^64 r24 r192 | v84 o3 (a b > f)16 r2 r4 r16 v90 o3 (a b > f)16^64 r24 r192 | o3 (g > c+ e)16 r6 r48 v84 o3 (g > c+ e)16 r2 r96 o3 (g > c+ e)24^192 r192 v94 o3 (g > c+ e)16^64 r24 r192 | 
+  r2 r3 r24 v90 o4 (c e f+)16^64 r24 r192 |
+
+track guitar guitar vol=0.479 pan=0.5 rev=0.1
+  q8 r8 v88 o4 (e f+ > c)32 r24 v50 o4 (e f+ > c)48 r8 r32 v88 o4 (e f+ > c)32 r6 r24 r96 o4 (e f+ > c)32 r24 v50 o4 (e f+ > c)48 r8 r32 v90 o4 (e f+ > c)32 r12 r96 | L r8 v88 o4 (e f+ > c)32 r24 v50 o4 (e f+ > c)48 r8 r32 v88 o4 (e f+ > c)32 r6 r24 r96 o4 (e f+ > c)32 r24 v50 o4 (e f+ > c)48 r8 r32 v90 o4 (e f+ > c)32 r12 r96 | r8 v88 o4 (f a b)32 r24 v50 o4 (f a b)48 r8 r32 v88 o4 (f a b)32 r6 r24 r96 o4 (f a b)32 r24 v50 o4 (f a b)48 r8 r32 v90 o4 (f a b)32 r12 r96 | r8 v88 o4 (e g > c+)32 r24 v50 o4 (e g > c+)48 r8 r32 v88 o4 (e g > c+)32 r6 r24 r96 o4 (e g > c+)32 r24 v50 o4 (e g > c+)48 r8 r32 v90 o4 (e g > c+)32 r12 r96 | 
+  r8 v88 o4 (e f+ > c)32 r24 v50 o4 (e f+ > c)48 r8 r32 v88 o4 (e f+ > c)32 r6 r24 r96 o4 (e f+ > c)32 r24 v50 o4 (e f+ > c)48 r8 r32 v90 o4 (e f+ > c)32 r12 r96 |
+
+track bass bass vol=1.041 rev=0.03
+  q8 v106 o3 d24^64 r64 v86 o3 d24 r12 o4 d24 r96 v95 o4 c24^64 r64 v81 o3 a24 r12 v86 o3 d24 r12 o3 d24 r96 v87 o3 a24^64 r64 v81 o4 c24 r96 v100 o4 d24^64 r64 v81 o3 a24 r96 v87 o3 e24^64 r64 v81 o3 d+24 r96 | L v106 o3 d24^64 r64 v86 o3 d24 r12 o4 d24 r96 v95 o4 c24^64 r64 v81 o3 a24 r12 v86 o3 d24 r12 o3 d24 r96 v87 o3 a24^64 r64 v81 o4 c24 r96 v100 o4 d24^64 r64 v81 o3 a24 r96 v87 o2 a24^64 r64 v81 o2 g+24 r96 | v106 o2 g24^64 r64 v86 o2 g24 r12 o3 g24 r96 v95 o3 f24^64 r64 v81 o3 d24 r12 v86 o2 g24 r12 o2 g24 r96 v87 o3 d24^64 r64 v81 o3 f24 r96 v100 o3 g24^64 r64 v81 o3 d24 r96 v87 o2 g24^64 r64 v81 o2 g+24 r96 | v106 o2 a24^64 r64 v86 o2 a24 r12 o3 a24 r96 v95 o3 g24^64 r64 v81 o3 e24 r12 v86 o2 a24 r12 o2 a24 r96 v87 o3 e24^64 r64 v81 o3 g24 r96 v100 o3 a24^64 r64 v81 o3 e24 r96 v87 o3 c24^64 r64 v81 o3 c+24 r96 | 
+  v106 o3 d24^64 r64 v86 o3 d24 r12 o4 d24 r96 v95 o4 c24^64 r64 v81 o3 a24 r12 v86 o3 d24 r12 o3 d24 r96 v87 o3 a24^64 r64 v81 o4 c24 r96 v100 o4 d24^64 r64 v81 o3 a24 r96 v87 o3 e24^64 r64 v81 o3 d+24 r96 |
+
+track slap synthbass vol=0.395 rev=0.02
+  q8 v102 o3 d24 r6 r24 v91 o4 c24 r3 r8 v96 o4 d24 r6 r24 | L v102 o3 d24 r6 r24 v91 o4 c24 r3 r8 v96 o4 d24 r6 r24 | v102 o2 g24 r6 r24 v91 o3 f24 r3 r8 v96 o3 g24 r6 r24 | v102 o2 a24 r6 r24 v91 o3 g24 r3 r8 v96 o3 a24 r6 r24 | 
+  v102 o3 d24 r6 r24 v91 o4 c24 r3 r8 v96 o4 d24 r6 r24 |
+
+track kit kit vol=0.770 rev=0.07
+  v108 b32 r12 r96 v96 b32 r12 r96 v108 s32 r6 v84 (b s)32 r12 r96 v36 s32 r48 v96 b32 r12 r96 v108 s32 r6 v36 s32 r48 | L v108 b32 r12 r96 v96 b32 r12 r96 v108 s32 r12 r96 v84 b32 r24 v36 s32 r8 r48 v108 b32 r12 r96 s32 r24 v84 b32 r48 v60 s32 r24 s32 r48 | v108 b32 r12 r96 v96 b32 r12 r96 v108 s32 r6 v84 (b s)32 r12 r96 v36 s32 r48 v96 b32 r12 r96 v108 s32 r6 v36 s32 r48 | v108 b32 r12 r96 v96 b32 r12 r96 v108 s32 r12 r96 v84 b32 r24 v36 s32 r8 r48 v108 b32 r12 r96 s32 r24 v84 b32 r48 v60 s32 r24 s32 r48 | 
+  v108 b32 r12 r96 v96 b32 r12 r96 v108 s32 r6 v84 (b s)32 r12 r96 v36 s32 r48 v96 b32 r12 r96 v108 s32 r6 v36 s32 r48 |
+
+track hats kit vol=0.749 pan=0.2 rev=0.04
+  v82 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v72 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v82 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v72 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 | L v82 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v72 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v82 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v72 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 | v82 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v72 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v82 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v72 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 | v82 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v72 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v82 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v72 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 | 
+  v82 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v72 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v82 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 v72 h32 r24 v41 k32 r48 v61 h32 r24 v41 k32 r48 |

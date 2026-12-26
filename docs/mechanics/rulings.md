@@ -14673,6 +14673,7 @@ teams and numbers. Every choice here is **decided here, for the user to confirm*
 - **Pecharunt**, level 88, is a wild battle that can't be run from; the player's team is healed first, since nobody can rest between Nemona and it. It may be
   caught in the player's own ball; beaten, it **goes with the player of its own accord**, since the original's catch can't fail. The original gives it twice its HP; ours has its own. A run that allows
   no catch lets it roll away. Ogerpon and the Loyal Three, on the team, each have a line of their own.
+  **Confirmed by the user, 2026-12-26**: no running, it joins even if knocked out, drawn at 1.7 times its size, the team healed first.
 - **What it was all for** is told in the morning, from a picture book: an old couple, a peach that wanted to be loved, three friends sent for the loveliest masks
   in the world. It puts the last piece to the Teal Mask's tale and changes nothing said there.
 - **Afterwards** Nemona, Arven and Penny are guests of the League's club room, a battle a day each, two against two, for sixty Blueberry Points. The

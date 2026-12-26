@@ -1,19 +1,45 @@
-# Team Rocket spots the player (FireRed's MUS_ENCOUNTER_ROCKET, under Sinnoh's role name for the villains: in Kanto
-# the job is Team Rocket's, plan 19's "Music"): a menacing, stomping figure in E minor, brass stabs over a chromatic
-# bass that creeps up and falls back. Original composition for this game (plan 19 · K4).
+# Team Rocket spots the player (FireRed's MUS_ENCOUNTER_ROCKET, under Sinnoh's role name for the villains: in Kanto the job is Team
+# Rocket's, plan 19's "Music"): a prowling four bars in E minor, a muted trumpet sneering over horns and bass that creep through the
+# blue note together, a wood block ticking. Original composition for this game.
 title Eyes Meet! Team Rocket
-tempo 140
+tempo 104
 meter 4/4
 reverb 0.2
+room room 0.8
+sound modern
 
-track lead brass vol=0.7 pan=0 rev=0.2
-  L o4 e8 r8 e8 r8 g8 r8 f+8 r8 | o4 e8 r8 e8 r8 b8 r8 a+8 r8 | o4 e8 r8 e8 r8 g8 r8 f+8 r8 | o5 c4 o4 b4 a+4 b4 |
+track lead mutedtrumpet vol=0.861 pan=0.06 rev=0.2
+  q8 v96 o5 e12^64 r12 r48 v97 o4 b32^192 r96 v94 o4 a+12^64 r48 r192 v97 o4 b12^64 r48 r192 v96 o5 e16 r64 v99 o5 g32^192 r96 o5 f+12^64 r48 r192 v100 o5 e6^24 r24 | L r8 v99 o5 g16 r64 v100 o5 a32^192 r96 v98 o5 a+12^64 r48 r192 v100 o5 a16 r64 v99 o5 g32^192 r96 v96 o5 e12^64 r48 r192 v98 o5 d12^64 r48 r192 v99 o4 b6^24 r24 | v98 o5 a12^64 r12 r48 o5 d+32^192 r96 v97 o5 f12^64 r48 r192 v100 o5 a12^64 r48 r192 v97 o5 g12^64 r48 r192 v99 o5 f12^64 r48 r192 v100 o5 d+6^24 r24 | v96 o5 d+12^64 r48 r192 v99 o5 f+12^64 r48 r192 v98 o5 a12^64 r48 r192 v101 o5 b12^64 r48 r192 v98 o5 a16 r64 v99 o5 f+32^192 r96 v98 o5 d+12^64 r48 r192 v99 o4 b6^24 r24 | 
+  v96 o5 e12^64 r12 r48 v97 o4 b32^192 r96 v94 o4 a+12^64 r48 r192 v97 o4 b12^64 r48 r192 v96 o5 e16 r64 v99 o5 g32^192 r96 o5 f+12^64 r48 r192 v100 o5 e6^24 r24 |
 
-track stab sawlead vol=0.36 pan=0.3 rev=0.18
-  L o5 r4 e8 r8 r4 e8 r8 | r4 e8 r8 r4 e8 r8 | r4 e8 r8 r4 e8 r8 | r4 d+8 r8 r4 d+8 r8 |
+track low brass vol=0.693 pan=-0.16 rev=0.12
+  q8 v102 o3 e24^64 r16 r192 v104 o3 e24^64 r48 v105 o3 g32 r8 r64 v106 o3 a24^64 r48 o3 a+32 r64 v104 o3 b24^64 r16 r192 v106 o3 a+24^64 r48 o3 a32 r64 v103 o3 g12^192 r32 r192 v104 o3 e12^192 r32 r192 | L v102 o3 e24^64 r16 r192 v104 o3 e24^64 r48 v105 o3 g32 r8 r64 v106 o3 a24^64 r48 o3 a+32 r64 v104 o3 b24^64 r16 r192 v107 o4 d24^64 r48 v106 o3 b32 r64 v104 o3 a12^192 r32 r192 v105 o3 g12^192 r32 r192 | v102 o3 f24^64 r16 r192 v104 o3 f24^64 r48 v106 o3 a32 r8 r64 v107 o4 c24^64 r48 v108 o4 d+32 r64 v106 o4 f24^64 r16 r192 v108 o4 d+24^64 r48 v107 o4 c32 r64 v104 o3 a12^192 r32 r192 o3 f12^192 r32 r192 | o3 b24^64 r16 r192 v106 o3 b24^64 r48 v108 o4 d+32 r8 r64 v105 o3 f+24^64 r48 v106 o3 a32 r64 v104 o3 b12^192 r32 r192 v106 o3 a12^192 r32 r192 v103 o3 f+12^192 r32 r192 v104 o3 d+12^192 r32 r192 | 
+  v102 o3 e24^64 r16 r192 v104 o3 e24^64 r48 v105 o3 g32 r8 r64 v106 o3 a24^64 r48 o3 a+32 r64 v104 o3 b24^64 r16 r192 v106 o3 a+24^64 r48 o3 a32 r64 v103 o3 g12^192 r32 r192 v104 o3 e12^192 r32 r192 |
 
-track bass synthbass vol=0.72 rev=0.05
-  L o3 e8 e8 e8 e8 f8 f8 f8 f8 | f+8 f+8 f+8 f+8 g8 g8 g8 g8 | e8 e8 e8 e8 f8 f8 f8 f8 | c8 c8 b8 b8 a+8 a+8 b8 b8 |
+track bass bass vol=0.917 rev=0.03
+  q8 v112 o3 e24^64 r16 r192 v114 o3 e24^64 r48 v115 o3 g32^192 r8 r96 v116 o3 a24^64 r48 o3 a+32^192 r96 v114 o3 b24^64 r16 r192 v116 o3 a+24^64 r48 o3 a32^192 r96 v113 o3 g12^96 r32 v114 o3 e12^96 r32 | L v112 o3 e24^64 r16 r192 v114 o3 e24^64 r48 v115 o3 g32^192 r8 r96 v116 o3 a24^64 r48 o3 a+32^192 r96 v114 o3 b24^64 r16 r192 v117 o4 d24^64 r48 v116 o3 b32^192 r96 v114 o3 a12^96 r32 v115 o3 g12^96 r32 | v112 o3 f24^64 r16 r192 v114 o3 f24^64 r48 v116 o3 a32^192 r8 r96 v117 o4 c24^64 r48 v118 o4 d+32^192 r96 v116 o4 f24^64 r16 r192 v118 o4 d+24^64 r48 v117 o4 c32^192 r96 v114 o3 a12^96 r32 o3 f12^96 r32 | o3 b24^64 r16 r192 v116 o3 b24^64 r48 v118 o4 d+32^192 r8 r96 v115 o3 f+24^64 r48 v116 o3 a32^192 r96 v114 o3 b12^96 r32 v116 o3 a12^96 r32 v113 o3 f+12^96 r32 v114 o3 d+12^96 r32 | 
+  v112 o3 e24^64 r16 r192 v114 o3 e24^64 r48 v115 o3 g32^192 r8 r96 v116 o3 a24^64 r48 o3 a+32^192 r96 v114 o3 b24^64 r16 r192 v116 o3 a+24^64 r48 o3 a32^192 r96 v113 o3 g12^96 r32 v114 o3 e12^96 r32 |
 
-track drums kit vol=0.58 rev=0.08
-  v100 L [ b8 h8 s8 h8 b8 b8 s8 h8 | ]4
+track slap synthbass vol=0.412 rev=0.02
+  q8 v108 o3 e24^96 r16 r96 v110 o3 e24^96 r48 r192 v111 o3 g32 r8 r64 v112 o3 a24^96 r48 r192 o3 a+32 r64 v110 o3 b24^96 r16 r96 v112 o3 a+24^96 r48 r192 o3 a32 r64 v109 o3 g16^64 r24 r192 v110 o3 e16^64 r24 r192 | L v108 o3 e24^96 r16 r96 v110 o3 e24^96 r48 r192 v111 o3 g32 r8 r64 v112 o3 a24^96 r48 r192 o3 a+32 r64 v110 o3 b24^96 r16 r96 v113 o4 d24^96 r48 r192 v112 o3 b32 r64 v110 o3 a16^64 r24 r192 v111 o3 g16^64 r24 r192 | v108 o3 f24^96 r16 r96 v110 o3 f24^96 r48 r192 v112 o3 a32 r8 r64 v113 o4 c24^96 r48 r192 v114 o4 d+32 r64 v112 o4 f24^96 r16 r96 v114 o4 d+24^96 r48 r192 v113 o4 c32 r64 v110 o3 a16^64 r24 r192 o3 f16^64 r24 r192 | o3 b24^96 r16 r96 v112 o3 b24^96 r48 r192 v114 o4 d+32 r8 r64 v111 o3 f+24^96 r48 r192 v112 o3 a32 r64 v110 o3 b16^64 r24 r192 v112 o3 a16^64 r24 r192 v109 o3 f+16^64 r24 r192 v110 o3 d+16^64 r24 r192 | 
+  v108 o3 e24^96 r16 r96 v110 o3 e24^96 r48 r192 v111 o3 g32 r8 r64 v112 o3 a24^96 r48 r192 o3 a+32 r64 v110 o3 b24^96 r16 r96 v112 o3 a+24^96 r48 r192 o3 a32 r64 v109 o3 g16^64 r24 r192 v110 o3 e16^64 r24 r192 |
+
+track stabs brass vol=0.468 pan=0.34 rev=0.16
+  q8 r4 v86 o3 (b > d g)16^192 r96 v76 o3 (b > d g)24 r2 r8 r192 | L r4 v86 o3 (b > d g)16^192 r96 v76 o3 (b > d g)24 r2 r12 v90 o3 (b > d g)24 r192 | r4 v86 o3 (a > c d+)16^192 r96 v76 o3 (a > c d+)24 r2 r8 r192 | r4 v86 o3 (a > d+ f+)16^192 r96 v76 o3 (a > d+ f+)24 r2 r12 v90 o3 (a > d+ f+)24 r192 | 
+  r4 v86 o3 (b > d g)16^192 r96 v76 o3 (b > d g)24 r2 r8 r192 |
+
+track organ organ vol=0.393 pan=-0.3 rev=0.18
+  q8 v74 o4 (d g)2^3^8^48 r48 | L o3 (b > d g)2^3^8^48 r48 | o3 (a > c d+)2^3^8^48 r48 | o3 (a > d+ f+)2^3^8^48 r48 | 
+  o4 (d g)2^3^8^48 r48 |
+
+track guitar guitar vol=0.468 pan=0.5 rev=0.1
+  q8 r8 v88 o4 (d g b)32 r24 r192 v56 o4 (d g b)48 r8 r48 r192 v90 o4 (d g b)32 r24 r192 v52 o4 (d g b)48 r48 r192 v48 o4 (d g b)32 r12 r96 v88 o4 (d g b)32 r24 r192 v56 o4 (d g b)48 r8 r48 r192 v90 o4 (d g b)32 r12 r96 | L r8 v88 o4 (d g b)32 r24 r192 v56 o4 (d g b)48 r8 r48 r192 v90 o4 (d g b)32 r24 r192 v52 o4 (d g b)48 r48 r192 v48 o4 (d g b)32 r12 r96 v88 o4 (d g b)32 r24 r192 v56 o4 (d g b)48 r8 r48 r192 v90 o4 (d g b)32 r12 r96 | r8 v88 o4 (d+ a > c)32 r24 r192 v56 o4 (d+ a > c)48 r8 r48 r192 v90 o4 (d+ a > c)32 r24 r192 v52 o4 (d+ a > c)48 r48 r192 v48 o4 (d+ a > c)32 r12 r96 v88 o4 (d+ a > c)32 r24 r192 v56 o4 (d+ a > c)48 r8 r48 r192 v90 o4 (d+ a > c)32 r12 r96 | r8 v88 o4 (d+ f+ a)32 r24 r192 v56 o4 (d+ f+ a)48 r8 r48 r192 v90 o4 (d+ f+ a)32 r24 r192 v52 o4 (d+ f+ a)48 r48 r192 v48 o4 (d+ f+ a)32 r12 r96 v88 o4 (d+ f+ a)32 r24 r192 v56 o4 (d+ f+ a)48 r8 r48 r192 v90 o4 (d+ f+ a)32 r12 r96 | 
+  r8 v88 o4 (d g b)32 r24 r192 v56 o4 (d g b)48 r8 r48 r192 v90 o4 (d g b)32 r24 r192 v52 o4 (d g b)48 r48 r192 v48 o4 (d g b)32 r12 r96 v88 o4 (d g b)32 r24 r192 v56 o4 (d g b)48 r8 r48 r192 v90 o4 (d g b)32 r12 r96 |
+
+track kit kit vol=0.711 rev=0.08
+  v110 b32 r6 r192 v98 b32 r64 v110 s32 r12 r96 v86 b32 r6 r24 r96 v110 b32 r12 r96 s32 r6 r192 v37 s32 r64 | L v110 b32 r6 r192 v98 b32 r64 v110 s32 r12 r96 v86 b32 r24 r192 v37 s32 r8 r64 v110 b32 r12 r96 s32 r24 r192 v86 b32 r64 v73 s32 r12 r96 | v110 b32 r6 r192 v98 b32 r64 v110 s32 r12 r96 v86 b32 r6 r24 r96 v110 b32 r12 r96 s32 r6 r192 v37 s32 r64 | v110 b32 r6 r192 v98 b32 r64 v110 s32 r12 r96 v86 b32 r24 r192 v37 s32 r8 r64 v110 b32 r12 r96 s32 r24 r192 v86 b32 r64 v73 s32 r12 r96 | 
+  v110 b32 r6 r192 v98 b32 r64 v110 s32 r12 r96 v86 b32 r6 r24 r96 v110 b32 r12 r96 s32 r6 r192 v37 s32 r64 |
+
+track hats kit vol=0.655 pan=0.2 rev=0.04
+  v80 h32 r12 r96 v50 (h w)32 r12 r96 v70 h32 r24 r192 v50 w32 r64 h32 r12 r96 v80 h32 r12 r96 v50 (h w)32 r12 r96 v70 h32 r24 r192 v50 w32 r64 h32 r12 r96 | L v80 h32 r12 r96 v50 (h w)32 r12 r96 v70 h32 r24 r192 v50 w32 r64 h32 r12 r96 v80 h32 r12 r96 v50 (h w)32 r12 r96 v70 h32 r24 r192 v50 w32 r64 h32 r12 r96 | v80 h32 r12 r96 v50 (h w)32 r12 r96 v70 h32 r24 r192 v50 w32 r64 h32 r12 r96 v80 h32 r12 r96 v50 (h w)32 r12 r96 v70 h32 r24 r192 v50 w32 r64 h32 r12 r96 | v80 h32 r12 r96 v50 (h w)32 r12 r96 v70 h32 r24 r192 v50 w32 r64 h32 r12 r96 v80 h32 r12 r96 v50 (h w)32 r12 r96 v70 h32 r24 r192 v50 w32 r64 h32 r12 r96 | 
+  v80 h32 r12 r96 v50 (h w)32 r12 r96 v70 h32 r24 r192 v50 w32 r64 h32 r12 r96 v80 h32 r12 r96 v50 (h w)32 r12 r96 v70 h32 r24 r192 v50 w32 r64 h32 r12 r96 |
