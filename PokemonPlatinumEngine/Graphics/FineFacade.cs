@@ -433,6 +433,14 @@ internal sealed class FineFacade
                 Box(x0 + 0.9f, x1 - 0.9f, y0 + 2.2f, y1 - 1f, 1.7f, 4.7f, Plain(new Color(255, 226, 150, (int)ArtSheet.PublicLight)));
                 Box(x0 + 0.6f, x1 - 0.6f, y1 - 1f, y1, 1.4f, 5f, iron);
                 break;
+            case ReliefKind.Lettering:
+            {
+                var art = kit.Sheet.Paint($"fine.sign.{p.Text}.{p.H}.{p.Colour.R}.{p.Colour.G}.{p.Colour.B}", Math.Min(ArtSheet.Width - 2, p.W * 7), p.H * 7,
+                    c => Lettering.Paint(c, p.Text!, new Color(255, 250, 236, (int)p.Light), p.Colour));
+                float o = walled ? 3.1f : 0.5f;
+                Face(kit.Solid, P(x0, y1, o), P(x1, y1, o), P(x1, y0, o), P(x0, y0, o), art);
+                break;
+            }
         }
     }
 

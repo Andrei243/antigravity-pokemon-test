@@ -89,7 +89,7 @@ public sealed record OpenGrove(string Name, IReadOnlyList<(int X, int Z)> Polygo
 /// name over its door. It stands over the box the capsule collides with (<see cref="Box"/>), drawn at the kit's
 /// <c>OpenBuildingKit.MetresPerTile</c>. Drawing only; GPU-free.
 /// </summary>
-public sealed record OpenBuilding(OpenBox Box, BuildingKind Kind, Architecture Town, int Storeys, Direction Faces, string? Sign = null);
+public sealed record OpenBuilding(OpenBox Box, BuildingKind Kind, Architecture Town, int Storeys, Direction Faces, string? Sign = null, string? Name = null);
 
 /// <summary>The kinds of monument (plan 46 · CP24; style guide, "Open world", "Monuments"): new ones at the end.</summary>
 public enum OpenMonumentKind

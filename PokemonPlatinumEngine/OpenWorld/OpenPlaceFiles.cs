@@ -376,7 +376,7 @@ public static class OpenPlaceFiles
         {
             var box = OpenBox.Metres(s.Name, s.Min[0], s.Min[1], s.Min[2], s.Max[0], s.Max[1], s.Max[2]);
             map.Add(box);
-            if (s.Building is { } b) map.Add(new OpenBuilding(box, b.Kind, b.Town, b.Storeys, b.Faces, b.Sign));
+            if (s.Building is { } b) map.Add(new OpenBuilding(box, b.Kind, b.Town, b.Storeys, b.Faces, b.Sign, s.Name));
         }
         foreach (var p in place.People) map.Add(PersonOf(key, p));
         // What lies in a ball (plan 47 · WD7c): a person of the map to the scripts, as the grid's is, drawn as a monument

@@ -8,11 +8,11 @@ namespace PokemonPlatinumEngine.Graphics;
 /// <summary>What a piece of a façade is, where the open world builds it as a thing of its own (style guide, "Open world", "Façades in relief").</summary>
 internal enum ReliefKind
 {
-    Wall, Base, Post, Cornice, StoreyLine, Window, Sash, Shop, Ribbon, Arched, Slit, Attic, Shutter, FlowerBox, Sill, Balcony, WoodDoor, DoubleDoor, GlassDoor, Lantern
+    Wall, Base, Post, Cornice, StoreyLine, Window, Sash, Shop, Ribbon, Arched, Slit, Attic, Shutter, FlowerBox, Sill, Balcony, WoodDoor, DoubleDoor, GlassDoor, Lantern, Lettering
 }
 
 /// <summary>A piece of a façade in texels of its canvas (x from its left, y down from its top), with the light its glass has after dark.</summary>
-internal readonly record struct ReliefPiece(ReliefKind Kind, int X, int Y, int W, int H, byte Light = 255, Color Colour = default, WallKind Wall = WallKind.Plaster, bool Rich = false);
+internal readonly record struct ReliefPiece(ReliefKind Kind, int X, int Y, int W, int H, byte Light = 255, Color Colour = default, WallKind Wall = WallKind.Plaster, bool Rich = false, string? Text = null);
 
 /// <summary>
 /// The painters as the open world has them (style guide, "Open world", "Façades in relief"): while a list is laid for
@@ -36,10 +36,10 @@ internal static partial class BuildingArt
         return (canvas, pieces);
     }
 
-    private static bool Say(ReliefKind kind, int x, int y, int w, int h, byte light = 255, Color colour = default, WallKind wall = WallKind.Plaster, bool rich = false)
+    private static bool Say(ReliefKind kind, int x, int y, int w, int h, byte light = 255, Color colour = default, WallKind wall = WallKind.Plaster, bool rich = false, string? text = null)
     {
         if (relief == null) return false;
-        relief.Add(new ReliefPiece(kind, x, y, w, h, light, colour, wall, rich));
+        relief.Add(new ReliefPiece(kind, x, y, w, h, light, colour, wall, rich, text));
         return true;
     }
 
