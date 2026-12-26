@@ -1,15 +1,80 @@
-# The strange signal in the Ruins of Alph's halls (plan 20 · J3): no tune, only a slow choir and bells that answer one
-# another out of time, as if something were calling. Original composition for this game.
+# The strange signal in the Ruins of Alph's halls (plan 20 · J3): no tune, only a mouth organ breathing one still pile of notes into the next
+# over far voices, and bells, a bowl and a string that call at periods of their own, eleven, thirteen, seventeen and nineteen, so that no
+# two ever answer in time, as if something were calling. Original composition for this game (the ensemble 2026-12-26).
 title Unown Signal
 tempo 60
 meter 4/4
-reverb 0.6
+sound modern
+reverb 0.5
+room hall 3.4
 
-track choir choir vol=0.75 pan=0 rev=0.7
-  L o4 (d a)1 | (e b)1 | (d a)1 | (c g)1 |
+track sho musette vol=1.215 pan=0.08 rev=0.7 width=1
+  q8 v44 o4 (d a)4 v66 o4 (d a > e)1^8 v50 o4 (a > e)2^8 | v44 o4 (d e)4 v66 o4 (d e a b)1^8 v50 o4 (e a b)2^8 | 
+  L v44 o4 (e a)4 v66 o4 (e a b)1^8 v50 o4 (a b)2^8 | v44 o4 (g a)4 v66 o4 (g a > d e)1^8 v50 o4 (a > d e)2^8 | 
+  v44 o4 (d g)4 v66 o4 (d g a > e)1^8 v50 o4 (g a > e)2^8 | v44 o4 (e b)4 v66 o4 (e b > e a)1^8 v50 o4 (b > e a)2^8 | 
+  v44 o4 (d a)4 v66 o4 (d a > e)1^8 v50 o4 (a > e)2^8 | v44 o4 (d e)4 v66 o4 (d e a b)1^8 v50 o4 (e a b)2^8 | 
+  v44 o4 (e a)4 v66 o4 (e a b)1^8 v50 o4 (a b)2^8 | v44 o4 (g a)4 v66 o4 (g a > d e)1^8 v50 o4 (a > d e)2^8 | 
+  v44 o4 (d g)4 v66 o4 (d g a > e)1^8 v50 o4 (g a > e)2^8 | v44 o4 (e b)4 v66 o4 (e b > e a)1^8 v50 o4 (b > e a)2^8 | 
+  v44 o4 (d a)4 v66 o4 (d a > e)1^8 v50 o4 (a > e)2^8 | v44 o4 (d e)4 v66 o4 (d e a b)1^8 v50 o4 (e a b)2^8 |
 
-track bell bell vol=0.66 pan=-0.4 rev=0.7
-  L o5 a4 r2. | r2 e4 r4 | o6 d4 r2. | r4 o5 g4 r2 |
+track voices choir vol=1.443 pan=-0.05 rev=0.7 width=1
+  q8 v72 o3 (d a)1^1^1 | o3 (d a)1 | 
+  L r1 | r1 | o3 (e a)1^1^1 | o3 (a > e)1^1^1 | 
+  o3 (g > d)1^1^1 | o3 (e b)1^1^1 | o3 (d a)1^1^1 | o3 (d a)1^1^1 | 
+  o3 (e a)1^1^1 | o3 (a > e)1 |
 
-track bell2 glockenspiel vol=0.36 pan=0.4 rev=0.75
-  L r2. o5 d4 | r1 | r4 b4 r2 | r2. a4 |
+track glass warmpad vol=0.911 pan=0 rev=0.6 width=1
+  q8 v62 o4 (d a)1^1^1^1 | 
+  L o4 (e b)1^1^1^1 | 
+  o4 (g > d)1^1^1^1 | 
+  o4 (a > e)1^1^1^1 | 
+  o4 (e a)1^1^1^1 | 
+  o4 (d a)1^1^1^1 | 
+  o4 (d a)1^1^1^1 |
+
+track bell bell vol=1.443 pan=-0.44 rev=0.7
+  q8 r8 v80 o4 a1^8 r4 v74 o5 e1^8 r4 v86 o5 d1^8 | 
+  L r4 v80 o4 a1^8 r4 v74 o5 e1^8 r4 | v86 o5 d1^8 r4 v80 o4 a1^8 r4 v74 o5 e1^8 r8 | r8 v86 o5 d1^8 r4 v80 o4 a1^8 r4 v74 o5 e1^8 | r4 v86 o5 d1^8 r4 v80 o4 a1^8 r4 | v74 o5 e1^8 r4 v86 o5 d1^8 r4 v80 o4 a1^8 r8 | r8 v74 o5 e1^8 r4 v86 o5 d1^8 r4 v80 o4 a1^8 | r4 v74 o5 e1^8 r2 r8 |
+
+track smallbell glockenspiel vol=0.987 pan=0.46 rev=0.75
+  q8 r2 v72 o5 d1^4 r4 | r8 v66 o5 a1^4 r3 r24 v78 o5 e4 | 
+  L r1 | r3 r24 v72 o5 b1^4 r3 r24 | v66 o5 d1^4 r3 r24 v78 o5 a1^4 r8 | r4 v72 o5 e1^4 r3 r24 v66 o5 b1^4 r3 r24 v78 o5 d1^4 r4 | r8 v72 o5 a1^4 r3 r24 v66 o5 e1^4 | r3 r24 v78 o5 b1^4 r3 r24 | 
+  v72 o5 d1^4 r3 r24 v66 o5 a1^4 r8 | r4 v78 o5 e1^4 r3 r24 v72 o5 b1^4 r3 r24 v66 o5 d1^4 r4 |
+
+track bowl vibraphone vol=1.063 pan=0.18 rev=0.7
+  q8 r4 v76 o4 e1^2^4 | r3 r24 v70 o4 a1^2^8 | 
+  L r2 v82 o4 b1^2^4 r3 r24 v76 o4 e1^2^4 r3 r24 v70 o4 a1^2^4 r3 r24 v82 o4 b1^2^4 r3 r24 | v76 o4 e1^2^4 r4 | r8 v70 o4 a1^2^4 r8 | r4 v82 o4 b1^2^4 | r3 r24 v76 o4 e1^2^4 r3 r24 v70 o4 a1^2^4 r3 r24 v82 o4 b1^2^4 r3 r24 v76 o4 e1^2^4 r2 |
+
+track koto flamencoguitar vol=0.972 pan=-0.2 rev=0.5
+  q8 r2 r3 r24 v78 o5 a2^4 r3 r24 | r1 | r4 v72 o4 b2^4 | 
+  L r1 | r2 r8 v84 o5 e2^4 r2 r8 | r1 | 
+  v78 o5 a2^4 r4 | r1 | r3 r24 v72 o4 b2^4 r2 r3 r24 | 
+  r2 r4 v84 o5 e2^4 r2 | r1 | r8 v78 o5 a2^4 r8 | 
+  r1 | r2 v72 o4 b2^4 r2 r4 | r2 r3 r24 v84 o5 e2^4 r3 r24 | r1 | r4 v78 o5 a2^4 | r1 | 
+  r2 r8 v72 o4 b2^4 r2 r8 | r1 | v84 o5 e2^4 r4 |
+
+track knock kit vol=1.215 pan=0.3 rev=0.6
+  r1 | r1 | r1 | r2 r8 v26 w96 r6 r48 r192 v31 w96 r8 r32 v35 w192 | 
+  L r8 r96 v40 w96 r12 r48 r192 v44 w96 r12 r192 v49 w96 r16 r96 v53 w96 r16 v58 w96 r24 r192 v62 w96 r24 v67 w96 r32 v71 w96 r48 r192 v76 w96 r64 v80 w96 r4 r64 | r1 | r1 | r1 | 
+  r1 | r1 | r3 r24 v26 w96 r8 r32 v31 w96 r8 v37 w96 r12 r48 v42 w96 r12 r192 v48 w96 r16 r96 v53 w96 r64 | r24 v58 w96 r24 r192 v64 w96 r32 r192 v69 w96 r32 v75 w96 r48 v80 w96 r2 r4 r48 | 
+  r1 | r1 | r1 | r1 | 
+  r1 | r2 v26 w96 r6 r24 r64 v29 w96 r6 r64 v33 w96 r16 | r12 r192 v36 w96 r8 r192 v40 w96 r12 r48 v43 w96 r12 r192 v46 w96 r16 r192 v50 w96 r24 r64 v53 w96 r24 r192 v56 w96 r24 v60 w96 r48 r192 v63 w96 r48 r192 v67 w96 r48 v70 w96 r96 v73 w96 r96 v77 w96 r192 v80 w96 r8 r192 | r1 | 
+  r1 | r1 | r1 | r1 | 
+  r1 | r1 | r1 | r1 |
+
+track taiko bodhran vol=0.851 rev=0.6
+  q8 v76 o2 d2^4 r4 | r1 | r1 | r1 | 
+  L r1 | o2 d2^4 r4 | r1 | r1 | 
+  r1 | o2 d2^4 r4 | r1 | r1 | 
+  r1 | r1 | r1 | o2 d2^4 r4 | 
+  r1 | r1 | r1 | r1 | 
+  o2 d2^4 r4 | r1 | r1 | r1 | 
+  r1 | r1 | r1 | r1 |
+
+track breath bambooflute vol=1.367 pan=-0.5 rev=0.75 width=0.3
+  q8 r1 | r1 | r2 r8 v62 o4 e16 v74 o4 a2^8 r2 r6 r48 | 
+  L r1 | r1 | r1 | r2 r8 v62 o4 e16 v74 o4 a2^8 r2 r6 r48 | r1 | r1 | r1 | 
+  r2 r8 v62 o4 b16 v74 o5 e2^8 r2 r6 r48 | r1 | r1 | 
+  r2 r8 v62 o4 e16 v74 o4 a2^8 r2 r6 r48 | r1 | r1 | 
+  r1 | r2 r8 v62 o4 a16 v74 o5 d2^8 r2 r6 r48 | r1 | 
+  r1 | r1 | r1 | r1 |

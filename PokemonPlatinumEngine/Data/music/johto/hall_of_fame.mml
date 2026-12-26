@@ -1,39 +1,114 @@
-# Johto's Hall of Fame (HeartGold's ceremony): a proud, unhurried hymn in D major, a horn's broad phrases answered by a
-# trumpet an octave up, over strings held in whole bars, a walking bass and the timpani on the first beat of each bar,
-# for the ceremony in which Johto's new Champion's team is recorded. A place indoors plays the same by day and night.
-# Original composition for this game (plan 20 · J12; found by MusicDirector.SceneSong before the common song).
+# Johto's Hall of Fame (HeartGold's ceremony), for the ceremony in which Johto's new Champion's team is recorded: a hymn under a cedar
+# roof in D, a horn opening on the first steps of New Bark Town's tune over a koto, held strings and a mouth organ, the shakuhachi and
+# the violins lifting it an octave for the second half with a choir, a temple bell and the timpani. A place indoors plays the same by
+# day and night. Original composition for this game (found by MusicDirector.SceneSong before the common song).
 title Hall of Fame (Johto)
-tempo 80
+tempo 72
 meter 4/4
-reverb 0.44
+reverb 0.4
+room hall 2.4
 night none
+sound modern
 
-track lead horn vol=0.7 pan=-0.1 rev=0.42
-  L o4 d4. f+8 a2 | o4 b4. a8 g2 | o4 a4. o5 c+8 e4 c+4 | o4 a1 |
-  o4 f+4. a8 o5 d2 | o5 e4. d8 c+4 o4 b4 | o4 a4. g8 f+4 e4 | o4 d1 |
-  r1 | r1 | r1 | r1 |
-  o4 b4. o5 d8 f+2 | o5 e4. d8 c+4 o4 a4 | o4 g4 b4 o5 e4 c+4 | o5 d1 |
+track lead horn vol=0.808 pan=-0.08 rev=0.4
+  q8 v88 o4 a12^32 r96 v91 o4 b12^32 r96 v94 o5 d3^8^48^192 r64 o5 e6^16^64 r192 | L v90 o5 d12^32 r96 v91 o4 b12^32 r96 v92 o4 a3^8^48^192 r64 v93 o4 b6^16^64 r192 | v94 o5 d3^32 r96 v92 o5 e12^32 r96 v95 o5 g6^16^64 r192 v94 o5 e6^16^64 r192 | o5 e2^6^16 r4 r48 | 
+  v95 o5 f+3^32 r96 v92 o5 e12^32 r96 v94 o5 d6^16^64 r192 v93 o4 b6^16^64 r192 | v89 o4 b12^32 r96 v92 o5 d12^32 r96 v94 o5 e6^16^64 r192 v95 o5 f+6^16^64 r192 v96 o5 a6^16^64 r192 | v95 o5 g3^32 r96 v92 o5 e12^32 r96 v93 o4 b6^16^64 r192 v94 o5 d6^16^64 r192 | o5 e2^6^16 r4 r48 | 
+  v81 o4 f+3^8^96 r32 v82 o4 a3^8^96 r32 | v83 o4 b3^8^96 r32 v81 o4 g3^8^96 r32 | v82 o4 a3^8^96 r32 v83 o5 c+3^8^96 r32 | o4 b3^8^96 r32 v84 o5 d3^8^96 r32 | 
+  o5 d3^8^96 r32 v83 o4 b3^8^96 r32 | o5 c+3^8^96 r32 v82 o4 a3^8^96 r32 | v83 o4 b3^8^96 r32 v82 o4 a3^8^96 r32 | o4 a2^3^12^48 r16 | 
+  v88 o4 a12^32 r96 v91 o4 b12^32 r96 v94 o5 d3^8^48^192 r64 o5 e6^16^64 r192 |
 
-track answer trumpet vol=0.6 pan=0.15 rev=0.4
-  L r1 | r1 | r1 | r1 |
-  r1 | r1 | r1 | r1 |
-  o5 d4. f+8 a2 | o5 b4. a8 g2 | o5 a4. o6 c+8 e4 d4 | o5 a1 |
-  o5 g2 f+2 | o5 e2 a2 | o5 b4 a4 g4 e4 | o5 f+1 |
+track shakuhachi bambooflute vol=0.637 pan=0.1 rev=0.44 width=0.5
+  q8 r1 | L r1 | r1 | r4 v82 o5 a12^32^192 r192 v85 o5 b12^32^192 r192 v86 o5 a2 | 
+  r1 | r1 | r1 | r4 v80 o5 e12^32^192 r192 v83 o5 g12^32^192 r192 v86 o5 a2 | 
+  v94 o5 a12^32 r96 v97 o5 b12^32 r96 v100 o6 d3^8^48^192 r64 o6 e6^16^64 r192 | v96 o6 d12^32 r96 v97 o5 b12^32 r96 v98 o5 a3^8^48^192 r64 v99 o5 b6^16^64 r192 | o6 c+3^32 r96 v97 o5 b12^32 r96 v98 o5 a6^16^64 r192 v97 o5 f+6^16^64 r192 | v99 o5 b3^32 r96 v98 o6 d12^32 r96 v97 o5 f+3^8^48^192 r64 | 
+  v95 o5 b12^32 r96 v98 o6 d12^32 r96 v100 o6 e6^16^64 r192 v101 o6 f+6^16^64 r192 v100 o6 d6^16^64 r192 | o6 e3^32 r96 v97 o6 c+12^32 r96 v98 o5 a3^8^48^192 r64 | v97 o5 g6^16^64 r192 v99 o5 b6^16^64 r192 v98 o5 a6^16^64 r192 v96 o5 e6^16^64 r192 | o5 d2^3^8^96 r32 | 
+  r1 |
 
-track pad strings vol=0.34 pan=-0.3 rev=0.48
-  L o4 (d f+ a)1 | (d g b)1 | (c+ e a)1 | (c+ e a)1 |
-  (d f+ a)1 | (c+ e a)1 | (<b d g)1 | (d f+ a)1 |
-  (d f+ a)1 | (d g b)1 | (c+ e a)1 | (c+ e a)1 |
-  (d g b)1 | (c+ e a)1 | (<b e g)1 | (d f+ a)1 |
+track violins orchestra vol=0.453 pan=-0.26 rev=0.46 width=1
+  q8 r1 | L r1 | r1 | r1 | 
+  r1 | r1 | r1 | r1 | 
+  v88 o5 a12^32 r96 v91 o5 b12^32 r96 v94 o6 d3^8^32 r96 o6 e6^16^64 r192 | v90 o6 d12^32 r96 v91 o5 b12^32 r96 v92 o5 a3^8^32 r96 v93 o5 b6^16^64 r192 | o6 c+3^32^192 r192 v91 o5 b12^32 r96 v92 o5 a6^16^64 r192 v91 o5 f+6^16^64 r192 | v93 o5 b3^32^192 r192 v92 o6 d12^32 r96 v91 o5 f+3^8^32 r96 | 
+  v89 o5 b12^32 r96 v92 o6 d12^32 r96 v94 o6 e6^16^64 r192 v95 o6 f+6^16^64 r192 v94 o6 d6^16^64 r192 | o6 e3^32^192 r192 v91 o6 c+12^32 r96 v92 o5 a3^8^32 r96 | v91 o5 g6^16^64 r192 v93 o5 b6^16^64 r192 v92 o5 a6^16^64 r192 v90 o5 e6^16^64 r192 | o5 d2^3^8^48 r48 | 
+  r1 |
 
-track bass contrabass vol=0.64 rev=0.3
-  L o3 d2 a2 | g2 d2 | a2 e2 | a2 c+2 |
-  d2 f+2 | a2 e2 | g2 a2 | d1 |
-  d2 a2 | g2 d2 | a2 e2 | a2 c+2 |
-  g2 d2 | a2 e2 | e2 a2 | d1 |
+track trumpets trumpet vol=0.403 pan=0.2 rev=0.4
+  q8 r1 | L r1 | r1 | r1 | 
+  r1 | r1 | r1 | r1 | 
+  r1 | r1 | r1 | r1 | 
+  v83 o5 b12^32 r96 v86 o6 d12^32 r96 v88 o6 e6^16^96 r96 v89 o6 f+6^16^96 r96 v88 o6 d6^16^96 r96 | o6 e3^48^192 r64 v85 o6 c+12^32 r96 v86 o5 a3^8^48 r48 | v85 o5 g6^16^96 r96 v87 o5 b6^16^96 r96 v86 o5 a6^16^96 r96 v84 o5 e6^16^96 r96 | o5 d2^3^8 r24 | 
+  r1 |
 
-track drums timpani vol=0.4 rev=0.3
-  L o2 d4 r2. | g4 r2. | a4 r2. | a4 r4 a4 r4 |
-  d4 r2. | a4 r2. | g4 r4 a4 r4 | d2 r2 |
-  d4 r2. | g4 r2. | a4 r2. | a4 r4 a4 r4 |
-  g4 r2. | a4 r2. | e4 r4 a4 r4 | d2 r2 |
+track cello cello vol=0.665 pan=-0.18 rev=0.38
+  q8 v71 o3 d2 v74 o3 a2 | L v73 o3 g2 v74 o3 b2 | v72 o3 e2 v74 o3 a2 | v75 o4 c+2 v74 o3 a2 | 
+  o3 b2 v73 o3 f+2 | o3 g2 v75 o4 d2 | v73 o3 g2 v72 o3 e2 | v74 o3 a1 | 
+  v75 o4 d2 v74 o3 a2 | o3 b2 v73 o3 g2 | v75 o4 c+2 v74 o3 a2 | v75 o4 d2 v74 o3 b2 | 
+  o3 b2 v75 o4 d2 | o4 c+2 v76 o4 e2 | v73 o3 g2 v74 o3 a2 | v73 o3 f+1 | 
+  v71 o3 d2 v74 o3 a2 |
+
+track strings strings vol=0.424 pan=-0.34 rev=0.46 width=1
+  q8 v66 o4 (d e a)1 | L o3 (b > d a)1 | o4 (d e g)1 | o4 (c+ e a)1 | 
+  o4 (d f+ a)1 | o3 (b > d f+)1 | o3 (b > d g)1 | o4 (d e g)1 | 
+  o4 (d e a)1 | o3 (b > d a)1 | o4 (c+ e a)1 | o4 (d f+ a)1 | 
+  o3 (b > d f+)1 | o4 (c+ e a)1 | o3 (b > d g)2 o4 (d e g)2 | o4 (d e a)1 | 
+  o4 (d e a)1 |
+
+track sho musette vol=0.314 pan=0.12 rev=0.6 width=1
+  q8 v58 o5 (d e a)1 | L o4 (b > d a)1 | o5 (d e g)1 | o5 (c+ e a)1 | 
+  o5 (d f+ a)1 | o4 (b > d f+)1 | o4 (b > d g)1 | o5 (d e g)1 | 
+  o5 (d e a)1 | o4 (b > d a)1 | o5 (c+ e a)1 | o5 (d f+ a)1 | 
+  o4 (b > d f+)1 | o5 (c+ e a)1 | o4 (b > d g)2 o5 (d e g)2 | o5 (d e a)1 | 
+  o5 (d e a)1 |
+
+track shouts choir vol=0.284 pan=0 rev=0.5 width=1
+  q8 r1 | L r1 | r1 | r1 | 
+  r1 | r1 | r1 | r1 | 
+  v72 o3 (a > d e)1 | o3 (a b > d)1 | o3 (a > c+ e)1 | o3 (a > d f+)1 | 
+  o3 (b > d f+)1 | o3 (a > c+ e)1 | o3 (b > d g)2 o4 (d e g)2 | o3 (a > d e)1 | 
+  r1 |
+
+track koto flamencoguitar vol=0.449 pan=0.3 rev=0.32
+  q8 v82 o3 a8 v68 o4 d8 v74 o4 e8 v78 o4 a8 v84 o5 d8 v70 o4 a8 v74 o4 e8 v66 o4 d8 | L v82 o3 a8 v68 o3 b8 v74 o4 d8 v78 o4 a8 v84 o4 b8 v70 o4 a8 v74 o4 d8 v66 o3 b8 | v82 o3 g8 v68 o4 d8 v74 o4 e8 v78 o4 g8 v84 o5 d8 v70 o4 g8 v74 o4 e4 | v82 o3 a8 v68 o4 c+8 v74 o4 e8 v78 o4 a8 v84 o5 c+8 v70 o4 a8 v74 o4 e4 | 
+  v82 o3 f+8 v68 o3 a8 v74 o4 d8 v78 o4 f+8 v84 o4 a8 v70 o4 f+8 v74 o4 d8 v66 o3 a4 v68 o3 b8 v74 o4 d8 v78 o4 f+8 v84 o4 b8 v70 o4 f+8 v74 o4 d8 v66 o3 b8 | v82 o3 g8 v68 o3 b8 v74 o4 d8 v78 o4 g8 v84 o4 b8 v70 o4 g8 v74 o4 d8 v66 o3 b8 | v82 o3 g8 v68 o4 d8 v74 o4 e8 v78 o4 g8 v84 o5 d8 v70 o4 g8 v74 o4 e8 v66 o4 d8 | 
+  v82 o3 a8 v68 o4 d8 v74 o4 e8 v78 o4 a8 v84 o5 d8 v70 o4 a8 v74 o4 e8 v66 o4 d8 | v82 o3 a8 v68 o3 b8 v74 o4 d8 v78 o4 a8 v84 o4 b8 v70 o4 a8 v74 o4 d8 v66 o3 b8 | v82 o3 a8 v68 o4 c+8 v74 o4 e8 v78 o4 a8 v84 o5 c+8 v70 o4 a8 v74 o4 e4 | v82 o3 f+8 v68 o3 a8 v74 o4 d8 v78 o4 f+8 v84 o4 a8 v70 o4 f+8 v74 o4 d8 v66 o3 a8 | 
+  v82 o3 f+8 v68 o3 b8 v74 o4 d8 v78 o4 f+8 v84 o4 b8 v70 o4 f+8 v74 o4 d8 v66 o3 b8 | v82 o3 a8 v68 o4 c+8 v74 o4 e8 v78 o4 a8 v84 o5 c+8 v70 o4 a8 v74 o4 e4 | v82 o3 g8 v68 o3 b8 v74 o4 d8 v78 o4 g8 v84 o5 d8 v70 o4 g8 v74 o4 e8 v66 o4 d8 | v82 o3 a8 v68 o4 d8 v74 o4 e8 v78 o4 a8 v84 o5 d8 v70 o4 a8 v74 o4 e8 v66 o4 d8 | 
+  v82 o3 a8 v68 o4 d8 v74 o4 e8 v78 o4 a8 v84 o5 d8 v70 o4 a8 v74 o4 e8 v66 o4 d8 |
+
+track cascade cimbalom vol=0.515 pan=0.34 rev=0.42
+  q8 r1 | L r1 | r1 | r2 v80 o6 e16 r16 v77 o5 b16 v76 o5 a16 v74 o5 g16 v73 o5 e16 r8 | 
+  r1 | r1 | r1 | r2 v82 o5 d16 v84 o5 e16 v85 o5 g16 v87 o5 a16 v88 o5 b16 v90 o6 d16 v91 o6 e16 v93 o6 g6^48 r2 r3 r24 | r1 | r1 | r2 v80 o6 e16 v79 o6 d16 v77 o5 b16 v76 o5 a16 r16 v73 o5 e16 v71 o5 d16 v70 o4 b6^48 r2 r3 r24 | r1 | r1 | r1 | 
+  r1 |
+
+track bass contrabass vol=0.653 rev=0.24
+  q8 v98 o3 d4^16^96 r24 r96 v79 o3 a12^48^192 r64 v98 o4 d6^24^192 r32 r192 v87 o3 a6^24^192 r32 r192 | L v98 o2 g4^16^96 r24 r96 v79 o3 d12^48^192 r64 v98 o3 g6^24^192 r32 r192 v87 o3 d6^24^192 r32 r192 | v98 o2 a4^16^96 r24 r96 v79 o3 e12^48^192 r64 v98 o3 a6^24^192 r32 r192 v87 o3 e6^24^192 r32 r192 | v98 o2 a4^16^96 r24 r96 v79 o3 e12^48^192 r64 v98 o3 a6^24^192 r32 r192 v87 o3 e6^24^192 r32 r192 | 
+  v98 o2 b4^16^96 r24 r96 v79 o3 f+12^48^192 r64 v98 o3 b6^24^192 r32 r192 v87 o3 f+6^24^192 r32 r192 | v98 o2 g4^16^96 r24 r96 v79 o3 d12^48^192 r64 v98 o3 g6^24^192 r32 r192 v87 o3 d6^24^192 r32 r192 | v98 o3 e4^16^96 r24 r96 v79 o3 b12^48^192 r64 v98 o4 e6^24^192 r32 r192 v87 o3 b6^24^192 r32 r192 | v98 o2 a4^16^96 r24 r96 v79 o3 e12^48^192 r64 v98 o3 a6^24^192 r32 r192 v87 o3 e6^24^192 r32 r192 | 
+  v98 o3 d4^16^96 r24 r96 v79 o3 a12^48^192 r64 v98 o4 d6^24^192 r32 r192 v87 o3 a6^24^192 r32 r192 | v98 o2 g4^16^96 r24 r96 v79 o3 d12^48^192 r64 v98 o3 g6^24^192 r32 r192 v87 o3 d6^24^192 r32 r192 | v98 o3 f+4^16^96 r24 r96 v79 o4 c+12^48^192 r64 v98 o4 f+6^24^192 r32 r192 v87 o4 c+6^24^192 r32 r192 | v98 o2 b4^16^96 r24 r96 v79 o3 f+12^48^192 r64 v98 o3 b6^24^192 r32 r192 v87 o3 f+6^24^192 r32 r192 | 
+  v98 o2 g4^16^96 r24 r96 v79 o3 d12^48^192 r64 v98 o3 g6^24^192 r32 r192 v87 o3 d6^24^192 r32 r192 | v98 o2 a4^16^96 r24 r96 v79 o3 e12^48^192 r64 v98 o3 a6^24^192 r32 r192 v87 o3 e6^24^192 r32 r192 | v98 o3 e4^16^96 r24 r96 v79 o3 b12^48^192 r64 v98 o3 a6^24^192 r32 r192 v87 o3 e6^24^192 r32 r192 | v98 o3 d4^16^96 r24 r96 v79 o3 a12^48^192 r64 v98 o4 d6^24^192 r32 r192 v87 o3 a6^24^192 r32 r192 | 
+  v98 o3 d4^16^96 r24 r96 v79 o3 a12^48^192 r64 v98 o4 d6^24^192 r32 r192 v87 o3 a6^24^192 r32 r192 |
+
+track basskoto nylonguitar vol=0.609 pan=-0.18 rev=0.24
+  q8 v94 o3 d32^192 r3 r8 r192 o4 d32^192 r6 r24 r192 v83 o3 a32^192 r6 r24 r192 | L v94 o2 g32^192 r3 r8 r192 o3 g32^192 r6 r24 r192 v83 o3 d32^192 r6 r24 r192 | v94 o2 a32^192 r3 r8 r192 o3 a32^192 r6 r24 r192 v83 o3 e32^192 r6 r24 r192 | v94 o2 a32^192 r3 r8 r192 o3 a32^192 r6 r24 r192 v83 o3 e32^192 r6 r24 r192 | 
+  v94 o2 b32^192 r3 r8 r192 o3 b32^192 r6 r24 r192 v83 o3 f+32^192 r6 r24 r192 | v94 o2 g32^192 r3 r8 r192 o3 g32^192 r6 r24 r192 v83 o3 d32^192 r6 r24 r192 | v94 o3 e32^192 r3 r8 r192 o4 e32^192 r6 r24 r192 v83 o3 b32^192 r6 r24 r192 | v94 o2 a32^192 r3 r8 r192 o3 a32^192 r6 r24 r192 v83 o3 e32^192 r6 r24 r192 | 
+  v94 o3 d32^192 r3 r8 r192 o4 d32^192 r6 r24 r192 v83 o3 a32^192 r6 r24 r192 | v94 o2 g32^192 r3 r8 r192 o3 g32^192 r6 r24 r192 v83 o3 d32^192 r6 r24 r192 | v94 o3 f+32^192 r3 r8 r192 o4 f+32^192 r6 r24 r192 v83 o4 c+32^192 r6 r24 r192 | v94 o2 b32^192 r3 r8 r192 o3 b32^192 r6 r24 r192 v83 o3 f+32^192 r6 r24 r192 | 
+  v94 o2 g32^192 r3 r8 r192 o3 g32^192 r6 r24 r192 v83 o3 d32^192 r6 r24 r192 | v94 o2 a32^192 r3 r8 r192 o3 a32^192 r6 r24 r192 v83 o3 e32^192 r6 r24 r192 | v94 o3 e32^192 r3 r8 r192 o3 a32^192 r6 r24 r192 v83 o3 e32^192 r6 r24 r192 | v94 o3 d32^192 r3 r8 r192 o4 d32^192 r6 r24 r192 v83 o3 a32^192 r6 r24 r192 | 
+  v94 o3 d32^192 r3 r8 r192 o4 d32^192 r6 r24 r192 v83 o3 a32^192 r6 r24 r192 |
+
+track timpani timpani vol=0.673 rev=0.34
+  q8 v92 o3 d4 r2 r4 | L o3 g4 r2 r4 | o2 a4 r2 r4 | o2 a4 r2 v74 o2 a8 v86 o2 a8 | 
+  v92 o2 b4 r2 r4 | o3 g4 r2 r4 | o3 e4 r2 r4 | o2 a4 r2 v74 o2 a8 v86 o2 a8 | 
+  v92 o3 d4 r2 r4 | o3 g4 r2 r4 | o3 f+4 r2 r4 | o2 b4 r2 v74 o2 b8 v86 o2 b8 | 
+  v92 o3 g4 r2 r4 | o2 a4 r2 r4 | o3 e4 r2 r4 | o3 d4 r2 v74 o3 d8 v86 o3 d8 | 
+  v92 o3 d4 r2 r4 |
+
+track taiko bodhran vol=0.643 rev=0.36
+  q8 v104 o2 d16 r3 r12 r48 v69 o2 d16 r3 r12 r48 | L v104 o2 g16 r3 r12 r48 v69 o2 g16 r16 v58 o2 g16 r16 v69 o2 g16 r16 v81 o2 g16 r16 | v104 o2 a16 r3 r12 r48 v69 o2 a16 r3 r12 r48 | v104 o2 a16 r3 r12 r48 v69 o2 a16 r16 v58 o2 a16 r16 v69 o2 a16 r16 v81 o2 a16 r16 | 
+  v104 o1 b16 r3 r12 r48 v69 o1 b16 r3 r12 r48 | v104 o2 g16 r3 r12 r48 v69 o2 g16 r16 v58 o2 g16 r16 v69 o2 g16 r16 v81 o2 g16 r16 | v104 o2 e16 r3 r12 r48 v69 o2 e16 r3 r12 r48 | v104 o2 a16 r3 r12 r48 v69 o2 a16 r16 v58 o2 a16 r16 v69 o2 a16 r16 v81 o2 a16 r16 | 
+  v104 o2 d16 r3 r12 r48 v69 o2 d16 r3 r12 r48 | v104 o2 g16 r3 r12 r48 v69 o2 g16 r16 v58 o2 g16 r16 v69 o2 g16 r16 v81 o2 g16 r16 | v104 o2 f+16 r3 r12 r48 v69 o2 f+16 r3 r12 r48 | v104 o1 b16 r3 r12 r48 v69 o1 b16 r16 v58 o1 b16 r16 v69 o1 b16 r16 v81 o1 b16 r16 | 
+  v104 o2 g16 r3 r12 r48 v69 o2 g16 r3 r12 r48 | v104 o2 a16 r3 r12 r48 v69 o2 a16 r16 v58 o2 a16 r16 v69 o2 a16 r16 v81 o2 a16 r16 | v104 o2 e16 r3 r12 r48 v69 o2 a16 r3 r12 r48 | v104 o2 d16 r3 r12 r48 v69 o2 d16 r16 v58 o2 d16 r16 v69 o2 d16 r16 v81 o2 d16 r16 | 
+  v104 o2 d16 r3 r12 r48 v69 o2 d16 r3 r12 r48 |
+
+track bell bell vol=0.644 pan=-0.36 rev=0.6
+  q8 v82 o4 d1 | L r1 | r1 | r1 | 
+  r1 | r1 | r1 | r1 | 
+  o4 d1 | r1 | r1 | r1 | 
+  o4 d1 | r1 | r1 | r1 | 
+  o4 d1 |
