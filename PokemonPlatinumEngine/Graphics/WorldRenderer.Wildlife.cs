@@ -37,12 +37,16 @@ public sealed partial class WorldRenderer
         wild.Clear();
         hourNow = hour;
         livedIn = !map.IsIndoors && !map.IsVoid && !map.IsUnderwater && !dark;
+        // A room has an air of its own (style guide, "Rooms", "The air of a room")
+        if (map.IsIndoors && !dark) RoomLife.Quads(new WildMoment(map, px, pz, hour, weather, Life.Now, null, (x, z) => Relief.At(map, x, z)), wild);
         if (!livedIn) return;
         if (map != regionOf) (regionOf, regionId) = (map, RegionDatabase.RegionOfMap(map.Name)?.Id ?? "");
         var moment = new WildMoment(map, px, pz, hour, weather, Life.Now, SeasonOf(map), (x, z) => Relief.At(map, x, z));
         FieldWildlife.Quads(moment, wild);
+        if (FieldWildlife.IsNight(hour)) { FindLamps(map); FieldWildlife.Moths(moment, lampPosts, wild); }
         if (player == null || GrownField) return;
         critters.Gather(moment, regionId, about, wild);
+        FieldCritters.Floaters(moment, regionId, about, wild);
         foreach (var c in about) pokemon.Add((c.At, c.Species, c.Facing, c.Frame, c.Moving, 1f, false, float.IsNaN(c.Floor) ? c.At.Y : c.Floor, null));
     }
 
@@ -62,11 +66,12 @@ public sealed partial class WorldRenderer
             if (q.Mirrored) { src.X += cell; src.Width = -cell; }
             if (!flat)
             {
-                DrawUpright(atlas, src, SnapToTexel(q.At.X), q.At.Z, q.At.Y, 1f, vs, tint, camera, pitchDeg);
+                // (a room isn't straightened as the open is)
+                DrawUpright(atlas, src, SnapToTexel(q.At.X), q.At.Z, q.At.Y, q.Size, vs * q.Size, tint, map.IsIndoors ? null : camera, pitchDeg);
                 continue;
             }
             float cx = q.At.X;
-            if (MathF.Abs(q.At.Y - StraightGround) > 0.05f) cx = Straighten(camera, pitchDeg, cx, q.At.Y, q.At.Z);
+            if (!map.IsIndoors && MathF.Abs(q.At.Y - StraightGround) > 0.05f) cx = Straighten(camera, pitchDeg, cx, q.At.Y, q.At.Z);
             float u0 = src.X / atlas.Width, u1 = (src.X + src.Width) / atlas.Width, v0 = src.Y / atlas.Height, v1 = (src.Y + src.Height) / atlas.Height;
             Rlgl.CheckRenderBatchLimit(4);
             Rlgl.SetTexture(atlas.Id);
@@ -129,6 +134,7 @@ public sealed partial class WorldRenderer
 
     private void DrawShapedLight(Map map, Camera3D camera, float px, float pz)
     {
+        if (map.IsIndoors) { DrawGymLights(map); return; }
         if (!livedIn) return;
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map);
         bool cave = map.IsCave;
@@ -236,6 +242,72 @@ public sealed partial class WorldRenderer
         Rlgl.DrawRenderBatchActive();
         Raylib.EndBlendMode();
         Rlgl.EnableDepthMask();
+    }
+
+    private readonly List<RoomLife.Spot> spots = new();
+
+    // A Gym's lights over its floor: a pool each in the type's colour, and the faint beam it falls by
+    private void DrawGymLights(Map map)
+    {
+        spots.Clear();
+        if (dark) return;
+        RoomLife.Spots(map, Life.Now, spots);
+        if (spots.Count == 0) return;
+        var tint = RoomLife.LightOf(map.ArenaType);
+        float vs = MapScene.VerticalScaleOf(map);
+        // (a pale floor takes less of it, or it burns out)
+        var tile = GroundBaker.HallTone(map.ArenaType);
+        float lit = Math.Clamp(1.35f - (0.3f * tile.R + 0.59f * tile.G + 0.11f * tile.B) / 255f, 0.42f, 1f);
+        Rlgl.DrawRenderBatchActive();
+        Rlgl.DisableDepthMask();
+        Raylib.BeginBlendMode(BlendMode.Additive);
+        Rlgl.SetTexture(Rlgl.GetTextureIdDefault());
+        void Corner(float x, float y, float z, float a)
+        {
+            Rlgl.Color4ub(tint.R, tint.G, tint.B, (byte)(Math.Clamp(a * lit, 0f, 1f) * 255f));
+            Rlgl.Vertex3f(x, y, z);
+        }
+        foreach (var s in spots)
+        {
+            float floor = Relief.At(map, s.X, s.Z) + 0.035f, high = floor + 3.4f * vs;
+            const int sides = 20;
+            for (int k = 0; k < sides; k++)
+            {
+                float from = k * MathF.Tau / sides, to = (k + 1) * MathF.Tau / sides;
+                Rlgl.CheckRenderBatchLimit(4);
+                Rlgl.Begin(DrawMode.Triangles);
+                Corner(s.X, floor, s.Z, 0.34f);
+                Corner(s.X + MathF.Cos(to) * s.Wide, floor, s.Z + MathF.Sin(to) * s.Wide, 0.1f);
+                Corner(s.X + MathF.Cos(from) * s.Wide, floor, s.Z + MathF.Sin(from) * s.Wide, 0.1f);
+                Rlgl.End();
+            }
+            // The beam: from a narrow lamp over the picture down to the pool's sides, bright along its middle
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Rlgl.CheckRenderBatchLimit(4);
+                Rlgl.Begin(DrawMode.Quads);
+                Corner(s.X, floor, s.Z, 0.11f);
+                Corner(s.X + side * s.Wide, floor, s.Z, 0f);
+                Corner(s.FromX + side * 0.18f, high, s.Z, 0f);
+                Corner(s.FromX, high, s.Z, 0.02f);
+                Rlgl.End();
+            }
+        }
+        Rlgl.DrawRenderBatchActive();
+        Raylib.EndBlendMode();
+        Rlgl.EnableDepthMask();
+    }
+
+    private Map? lampsOf;
+    private readonly List<(float X, float Z)> lampPosts = new();
+
+    // The street lamps of a map, looked for once
+    private void FindLamps(Map map)
+    {
+        if (lampsOf == map) return;
+        lampsOf = map;
+        lampPosts.Clear();
+        foreach (var p in map.Props) if (p.Type == PropType.LampPost) lampPosts.Add((p.X + 0.5f, p.Y + 0.5f));
     }
 
     private Map? mouthsOf;

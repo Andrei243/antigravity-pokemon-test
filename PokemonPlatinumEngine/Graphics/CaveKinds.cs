@@ -48,6 +48,10 @@ internal static class CaveKinds
         // Moss and roots
         ("union_cave", CaveKind.Moss), ("altering_cave", CaveKind.Moss), ("artisan_cave", CaveKind.Moss), ("lost_cave", CaveKind.Moss), ("southern_island", CaveKind.Moss),
         ("viridian_forest", CaveKind.Moss), ("dreamyard", CaveKind.Moss), ("guidance_chamber", CaveKind.Moss), ("mistralton_cave", CaveKind.Moss),
+        // Kalos's and Alola's
+        ("reflection_cave", CaveKind.Crystal), ("glittering_cave", CaveKind.Crystal), ("ten_carat_hill", CaveKind.Crystal), ("frost_cavern", CaveKind.Ice), ("mount_lanakila", CaveKind.Ice),
+        ("seaward_cave", CaveKind.Sea), ("sea_spirits_den", CaveKind.Sea), ("verdant_cavern", CaveKind.Moss), ("terminus_cave", CaveKind.Earth), ("vast_poni_canyon", CaveKind.Earth), ("sandy_cave", CaveKind.Earth),
+        ("ancient_poni_path", CaveKind.Ruin), ("chamber_of_emptiness", CaveKind.Ruin),
         // Halls before a League
         ("victory_road", CaveKind.Hall),
         // Earth and ore

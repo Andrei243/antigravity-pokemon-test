@@ -33,7 +33,14 @@ internal sealed class FieldCritters
     /// <summary>A species that stands about somewhere, whether it flies off, and its colour on the wing.</summary>
     internal readonly record struct Kin(string Species, bool Flies = false, uint Wing = 0xB09C8C);
 
-    private sealed record Folk(Kin[] Day, Kin[] Night, Kin[] City, Kin[] Beach, Kin[] Snow, Kin[] Marsh, string[] Fish, string[] Swim);
+    private sealed record Folk(Kin[] Day, Kin[] Night, Kin[] City, Kin[] Beach, Kin[] Snow, Kin[] Marsh, string[] Fish, string[] Swim)
+    {
+        /// <summary>The cats and dogs of its towns after dark.</summary>
+        public Kin[] Strays { get; init; } = Array.Empty<Kin>();
+
+        /// <summary>Who drifts by overhead, and from which hour to which.</summary>
+        public (string Species, float From, float Until)? Floats { get; init; }
+    }
 
     private static readonly Kin Starly = new("Starly", true, 0xB4A8A2), Wingull = new("Wingull", true, 0xF2F6FC), Pidgey = new("Pidgey", true, 0xDCB284),
         Hoothoot = new("Hoothoot", true, 0xC09468), Taillow = new("Taillow", true, 0x7488D0), Pidove = new("Pidove", true, 0xB0B4BE);
@@ -42,15 +49,15 @@ internal sealed class FieldCritters
     private static readonly Dictionary<string, Folk> Regions = new(StringComparer.OrdinalIgnoreCase)
     {
         ["Sinnoh"] = new(new[] { Starly, new("Bidoof"), Starly, new("Buneary") }, new Kin[] { Hoothoot, new("Kricketot") }, new[] { Starly }, new[] { Wingull, new("Shellos") },
-            new Kin[] { new("Swinub"), new("Snover") }, new Kin[] { new("Wooper") }, new[] { "Magikarp", "Finneon" }, new[] { "Tentacool", "Buizel", "Mantyke", "Remoraid" }),
+            new Kin[] { new("Swinub"), new("Snover") }, new Kin[] { new("Wooper") }, new[] { "Magikarp", "Finneon" }, new[] { "Tentacool", "Buizel", "Mantyke", "Remoraid" }) { Strays = new Kin[] { new("Glameow"), new("Stunky") }, Floats = ("Drifloon", 16.5f, 22f) },
         ["Kanto"] = new(new[] { Pidgey, new("Rattata"), Pidgey, new("Jigglypuff") }, new Kin[] { new("Oddish"), new("Rattata") }, new[] { Pidgey }, new Kin[] { new("Krabby") },
-            Array.Empty<Kin>(), new Kin[] { new("Psyduck") }, new[] { "Magikarp", "Goldeen" }, new[] { "Tentacool", "Horsea", "Seel", "Staryu" }),
+            Array.Empty<Kin>(), new Kin[] { new("Psyduck") }, new[] { "Magikarp", "Goldeen" }, new[] { "Tentacool", "Horsea", "Seel", "Staryu" }) { Strays = new Kin[] { new("Meowth"), new("Growlithe") }, Floats = ("Butterfree", 9f, 17f) },
         ["Johto"] = new(new[] { Pidgey, new("Sentret"), Pidgey, new("Hoppip") }, new Kin[] { Hoothoot }, new[] { Pidgey }, new Kin[] { new("Krabby"), Wingull },
-            new Kin[] { new("Swinub") }, new Kin[] { new("Wooper") }, new[] { "Magikarp", "Goldeen" }, new[] { "Tentacool", "Chinchou", "Mantyke", "Horsea" }),
+            new Kin[] { new("Swinub") }, new Kin[] { new("Wooper") }, new[] { "Magikarp", "Goldeen" }, new[] { "Tentacool", "Chinchou", "Mantyke", "Horsea" }) { Strays = new Kin[] { new("Meowth"), new("Houndour") }, Floats = ("Hoppip", 8f, 17.5f) },
         ["Hoenn"] = new(new[] { Taillow, new("Zigzagoon") }, new Kin[] { new("Poochyena"), new("Oddish") }, new[] { Taillow }, new[] { Wingull },
-            Array.Empty<Kin>(), new Kin[] { new("Lotad") }, new[] { "Magikarp", "Goldeen" }, new[] { "Wailmer", "Tentacool", "Spheal", "Luvdisc" }),
+            Array.Empty<Kin>(), new Kin[] { new("Lotad") }, new[] { "Magikarp", "Goldeen" }, new[] { "Wailmer", "Tentacool", "Spheal", "Luvdisc" }) { Strays = new Kin[] { new("Skitty"), new("Electrike") }, Floats = ("Swablu", 8f, 18f) },
         ["Unova"] = new(new[] { Pidove, new("Patrat"), Pidove, new("Minccino") }, new Kin[] { new("Purrloin"), new("Patrat") }, new[] { Pidove }, new[] { Wingull },
-            new Kin[] { new("Cubchoo") }, new Kin[] { new("Tympole") }, new[] { "Magikarp", "Basculin" }, new[] { "Ducklett", "Frillish", "Alomomola" })
+            new Kin[] { new("Cubchoo") }, new Kin[] { new("Tympole") }, new[] { "Magikarp", "Basculin" }, new[] { "Ducklett", "Frillish", "Alomomola" }) { Strays = new Kin[] { new("Purrloin"), new("Lillipup") }, Floats = ("Emolga", 8f, 18f) }
     };
 
     // Who stands about in a region's caves, by what the cave is cut into; a kind not named has the plain stone's
@@ -76,7 +83,8 @@ internal sealed class FieldCritters
     {
         foreach (var (region, folk) in Regions)
         {
-            foreach (var kin in new[] { folk.Day, folk.Night, folk.City, folk.Beach, folk.Snow, folk.Marsh }.SelectMany(k => k)) yield return (region, kin.Species);
+            foreach (var kin in new[] { folk.Day, folk.Night, folk.City, folk.Beach, folk.Snow, folk.Marsh, folk.Strays }.SelectMany(k => k)) yield return (region, kin.Species);
+            if (folk.Floats is { } floats) yield return (region, floats.Species);
             foreach (var fish in folk.Fish.Concat(folk.Swim)) yield return (region, fish);
             foreach (var kin in Caves[region].Values.SelectMany(k => k)) yield return (region, kin.Species);
         }
@@ -102,7 +110,8 @@ internal sealed class FieldCritters
     {
         Home.Green => night ? folk.Night : folk.Day,
         // (nobody is about in a town after dark, nor on a beach)
-        Home.City => night ? Array.Empty<Kin>() : folk.City,
+        // (after dark a town belongs to its strays)
+        Home.City => night ? folk.Strays : folk.City,
         Home.Beach => night ? Array.Empty<Kin>() : folk.Beach,
         Home.Snow => night ? Array.Empty<Kin>() : folk.Snow,
         Home.Marsh => folk.Marsh,
@@ -259,6 +268,39 @@ internal sealed class FieldCritters
             float water = at.Ground(x, rise.Z), up = FieldWildlife.LeapHeight * 4f * u * (1f - u);
             into.Add(new Critter(new Vector3(x, water + up - 0.35f, rise.Z), fish, CharacterSprites.FacingIndex(Player.YawOf(rise.West ? Direction.Left : Direction.Right)), u < 0.5f ? 0 : 1, false, float.NaN));
         }
+    }
+
+    /// <summary>
+    /// Someone drifting by overhead (style guide, "Livelier land"): one to three of a region's floaters cross a stretch of
+    /// land at their hours in fair weather, three tiles up, swaying, their shadows under them. They keep to the air and heed nobody.
+    /// </summary>
+    public static void Floaters(in WildMoment at, string region, List<Critter> into, List<WildQuad> quads)
+    {
+        const int wide = 40, deep = 22;
+        const float every = 34f, pace = 1.5f, run = 34f, high = 3.1f;
+        if (!Regions.TryGetValue(region, out var folk) || folk.Floats is not { } floats || at.Hour < floats.From || at.Hour >= floats.Until) return;
+        if (at.Map.IsCave || at.Weather is not (FieldWeather.Clear or FieldWeather.Cloudy) || Core.Accessibility.ReduceMotion) return;
+        int cx = (int)MathF.Floor(at.X / wide), cz = (int)MathF.Floor(at.Z / deep);
+        for (int z = cz - 1; z <= cz + 1; z++)
+            for (int x = cx - 1; x <= cx + 1; x++)
+            {
+                double clock = at.Now / every + Rand(x, z, 661);
+                int n = (int)(Math.Floor(clock) % 100000), key = x * 131 + z;
+                float t = (float)((clock - Math.Floor(clock)) * every);
+                if (Rand(n, key, 662) > 0.6f || t > run / pace) continue;
+                bool west = Rand(n, key, 663) < 0.5f;
+                float way = west ? -1f : 1f;
+                int many = 1 + (int)(Rand(n, key, 664) * 3);
+                for (int i = 0; i < many; i++)
+                {
+                    float own = Rand(n * 5 + i, key, 665), fx = x * wide + wide / 2f + way * (t * pace - run / 2f - i * 1.6f), fz = z * deep + Rand(n, key, 666) * deep + (i - 1) * 1.3f + 0.5f * MathF.Sin(t * 0.6f + own * 6f);
+                    if (MathF.Abs(fx - at.X) > FieldWildlife.ReachX + 2 || fz < at.Z - FieldWildlife.ReachNorth - 3 || fz > at.Z + FieldWildlife.ReachSouth + 5) continue;
+                    float ground = at.Ground(at.X, at.Z), up = high + 0.3f * own + 0.22f * MathF.Sin(t * 1.3f + own * 9f);
+                    into.Add(new Critter(new Vector3(fx, ground + up, fz), floats.Species, CharacterSprites.FacingIndex(Player.YawOf(west ? Direction.Left : Direction.Right)), FieldSprites.FrameAt(t + own), false, float.NaN));
+                    float sx = fx + up * 0.75f, sz = fz - up * 0.52f;
+                    quads.Add(new WildQuad(new Vector3(sx, at.Ground(sx, sz) + 0.03f, sz), WildlifeArt.Mist, new Color(22, 30, 62, 110), Flat: true, Size: 0.8f));
+                }
+            }
     }
 
     // How near the player is to the nearest of them

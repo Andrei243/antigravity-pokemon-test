@@ -63,6 +63,7 @@ internal static class FieldWildlife
         if (at.Weather is FieldWeather.Clear or FieldWeather.Cloudy or FieldWeather.Ash) Drifting(at, here, into);
         if (fair && day) Flocks(at, into);
         Fish(at, into);
+        if (fair && at.Hour is >= 4f and < 8.5f) Mist(at, into);
         if (!Core.Accessibility.ReduceMotion) TheDeep(at, into);
     }
 
@@ -322,6 +323,43 @@ internal static class FieldWildlife
         }
     }
 
+    /// <summary>Two or three moths round each street lamp in sight, after dark in fair weather.</summary>
+    public static void Moths(in WildMoment at, IReadOnlyList<(float X, float Z)> lamps, List<WildQuad> into)
+    {
+        if (at.Weather is not (FieldWeather.Clear or FieldWeather.Cloudy) || at.Season == Core.Season.Winter) return;
+        float vs = MapScene.VerticalScaleOf(at.Map);
+        foreach (var (x, z) in lamps)
+        {
+            if (MathF.Abs(x - at.X) > ReachX || z < at.Z - ReachNorth || z > at.Z + ReachSouth + 2) continue;
+            int own = (int)x * 131 + (int)z;
+            float lantern = at.Ground(x, z) + (OutdoorProps.LampHeight - 12) / 32f * vs;
+            for (int i = 0; i < 2 + own % 2; i++)
+            {
+                double turn = at.Now * (2.1 + 0.9 * Rand(own, i, 901)) * (i % 2 == 0 ? 1 : -1) + Rand(own, i, 902) * Math.Tau;
+                float round = 0.26f + 0.12f * MathF.Sin((float)(at.Now % 3600.0) * 1.7f + i * 2f);
+                float mx = x + round * (float)Math.Cos(turn), my = lantern + 0.22f * vs * (float)Math.Sin(turn * 0.73 + i);
+                into.Add(new WildQuad(new Vector3(mx, my - 5f / 32f * vs, z + 0.05f), WildlifeArt.Moth + (int)((at.Now * 11.0 + i) % 2.0), Rgb(255, 244, 214, 230), Glows: true));
+            }
+        }
+    }
+
+    // Mist lying on the water at dawn: soft shapes three tiles across and more, drifting east, thinning as the sun climbs
+    private static void Mist(in WildMoment at, List<WildQuad> into)
+    {
+        float show = MathF.Min(1f, MathF.Min(at.Hour - 4f, 8.5f - at.Hour) / 1f);
+        const int square = 4;
+        foreach (var (sx, sz) in Squares(at, square))
+        {
+            if (Rand(sx, sz, 905) > 0.62f) continue;
+            double drift = (at.Now * 0.05 + Rand(sx, sz, 906)) % 1.0;
+            float x = sx * square + (float)drift * square * 1.6f, z = sz * square + Rand(sx, sz, 907) * square;
+            int tx = (int)MathF.Floor(x), tz = (int)MathF.Floor(z);
+            if (!at.Map.InBounds(tx, tz) || at.Map.GetGroundTile(tx, tz) != TileType.Water || at.Map.DeckAt(tx, tz) != null) continue;
+            float breath = MathF.Sin((float)drift * MathF.PI);
+            into.Add(new WildQuad(new Vector3(x, at.Ground(x, z) + 0.09f, z), WildlifeArt.Mist, Rgb(244, 248, 255, (int)(84f * show * breath)), Flat: true, Size: 3.2f + 1.6f * Rand(sx, sz, 908)));
+        }
+    }
+
     /// <summary>A stretch of open sea this wide and deep has something large passing under it about once in so many seconds.</summary>
     public const int DeepWide = 22, DeepDeep = 14;
     public const float DeepEvery = 21f, DeepPace = 1.7f, DeepRun = 24f;
@@ -397,10 +435,11 @@ internal static class FieldWildlife
 /// </summary>
 internal static class WildlifeArt
 {
-    public const int Cell = 32, Columns = 8, Rows = 4;
+    public const int Cell = 32, Columns = 8, Rows = 5;
 
     public const int Butterfly = 0, Dragonfly = 3, Petal = 5, Mote = 7, Bird = 8, Leaf = 12, Halo = 14, Spark = 15, Ring = 16, Splash = 19, Puff = 21, Cabin = 23,
-        Flame = 24, Bat = 27, Drop = 29, Deep = 30, Fin = 31, Cells = 32;
+        Flame = 24, Bat = 27, Drop = 29, Deep = 30, Fin = 31,
+        Bolt = 32, Bubble = 34, Flake = 35, Feather = 36, Moth = 37, Mist = 39, Cells = 40;
 
     private static Color Grey(int v, int a = 255) => new(v, v, v, a);
 
@@ -581,6 +620,48 @@ internal static class WildlifeArt
             for (int x = from; x <= Math.Max(from + 1, to); x++) { var (ox, oy) = At(Fin); c.SetRaw(ox + x, oy + 29 - up, x == from ? new Color(140, 170, 206, 255) : x >= to - 1 ? new Color(52, 78, 128, 255) : new Color(86, 116, 168, 255)); }
         }
         Row(Fin, 8, 30, 17, 255); Row(Fin, 10, 31, 12, 226); Row(Fin, 5, 31, 3, 255);
+
+        // A spark's two frames, in its own colours: a bent line white at its heart
+        foreach (var (f, points) in new[] { (0, new[] { (9, 9), (14, 14), (11, 17), (18, 23) }), (1, new[] { (20, 8), (16, 13), (20, 16), (13, 24) }) })
+        {
+            var (ox, oy) = At(Bolt + f);
+            for (int i = 0; i + 1 < points.Length; i++)
+            {
+                var (x0, y0) = points[i];
+                var (x1, y1) = points[i + 1];
+                int steps = Math.Max(Math.Abs(x1 - x0), Math.Abs(y1 - y0));
+                for (int s = 0; s <= steps; s++)
+                {
+                    int x = x0 + (x1 - x0) * s / steps, y = y0 + (y1 - y0) * s / steps;
+                    c.SetRaw(ox + x - 1, oy + y, new Color(255, 214, 74, 255)); c.SetRaw(ox + x + 1, oy + y, new Color(255, 214, 74, 255)); c.SetRaw(ox + x, oy + y, new Color(255, 254, 226, 255));
+                }
+            }
+        }
+        // A bubble: a rim, a glint, next to nothing inside; a flake: six short arms; a feather: a curved quill with its vanes
+        {
+            var (ox, oy) = At(Bubble);
+            for (int y = 0; y < 9; y++)
+                for (int x = 0; x < 9; x++)
+                {
+                    float d = MathF.Sqrt((x - 4f) * (x - 4f) + (y - 4f) * (y - 4f));
+                    if (d < 4.4f) c.SetRaw(ox + 12 + x, oy + 20 + y, Grey(255, d > 3.2f ? 255 : 60));
+                }
+            Row(Bubble, 14, 22, 2, 255); Row(Bubble, 14, 23, 1, 255);
+        }
+        Row(Flake, 13, 27, 5, 255); foreach (var (x, y) in new[] { (15, 25), (15, 26), (15, 28), (15, 29), (13, 25), (17, 25), (13, 29), (17, 29) }) Dot(Flake, x, y, 255);
+        for (int i = 0; i < 11; i++) { int y = 28 - i / 2 - (i > 7 ? 1 : 0); Dot(Feather, 10 + i, y, 180); Dot(Feather, 10 + i, y - 1, 255); if (i is > 1 and < 10) Dot(Feather, 10 + i, y - 2, 255); if (i is > 2 and < 9) Dot(Feather, 10 + i, y + 1, 214); }
+        // A moth's two frames; a breath of mist: three soft steps
+        Row(Moth, 12, 26, 3, 255); Row(Moth, 17, 26, 3, 255); Row(Moth, 13, 27, 2, 226); Row(Moth, 17, 27, 2, 226); Dot(Moth, 15, 26, 150); Dot(Moth, 16, 26, 150); Dot(Moth, 15, 27, 120); Dot(Moth, 16, 27, 120);
+        Row(Moth + 1, 13, 25, 2, 255); Row(Moth + 1, 17, 25, 2, 255); Dot(Moth + 1, 14, 26, 226); Dot(Moth + 1, 17, 26, 226); Dot(Moth + 1, 15, 26, 150); Dot(Moth + 1, 16, 26, 150); Dot(Moth + 1, 15, 27, 120); Dot(Moth + 1, 16, 27, 120);
+        {
+            var (ox, oy) = At(Mist);
+            for (int y = 0; y < Cell; y++)
+                for (int x = 0; x < Cell; x++)
+                {
+                    float u = (x - 15.5f) / 14f, v = (y - 15.5f) / 7.5f, d = MathF.Sqrt(u * u + v * v);
+                    if (d < 1f) c.SetRaw(ox + x, oy + y, Grey(255, d < 0.5f ? 200 : d < 0.78f ? 130 : 60));
+                }
+        }
 
         // A drop falling: a thin tail and a round foot
         Dot(Drop, 15, 25, 200); Dot(Drop, 15, 26, 230); Row(Drop, 15, 27, 2, 236); Row(Drop, 15, 28, 2, 255); Row(Drop, 15, 29, 2, 255);

@@ -25,8 +25,12 @@ internal static class GroundBaker
     private static readonly Color PlankGroove = Rgb(156, 112, 76);
 
     /// <summary>Paints a room's floor into one texture laid over the 3D floor.</summary>
-    public static PixelCanvas BakeInterior(Map map)
+    public static PixelCanvas BakeInterior(Map map) => BakeInterior(map, out _);
+
+    /// <summary>The same, and the mask of the water on it: a Gym's pools move as the field's water does (none where its puzzle draws its own).</summary>
+    public static PixelCanvas BakeInterior(Map map, out PixelCanvas? water)
     {
+        water = null;
         PixelCanvas c;
         if (map.Interior == InteriorStyle.Street)
         {
@@ -47,16 +51,30 @@ internal static class GroundBaker
             // A Gym's floor is the ground its tiles say, as the field's is (lawn, flowers, paths, earth), and its hall's
             // own tiles where its tiles are floor, wall or door (a wall's shows at the foot of an inner wall with no face
             // to the south, a door's round the exit mat; style guide, "Gyms")
-            c = PixelGround.Bake(map, new TileWindow(0, 0, map.Width, map.Height), pad: 0, worldSeeds: false, out _);
+            c = PixelGround.Bake(map, new TileWindow(0, 0, map.Width, map.Height), pad: 0, worldSeeds: false, out water);
+            if (map.Puzzle is PastoriaWater || RoomInTheRound.Is(map)) water = null;
             var hall = HallTiles(map.ArenaType, map.Hall);
+            // (an imported Gym's paving and lawn are its import's word for "floor", but in a greenhouse; its ledges are a step in
+            // the hall's own tiles)
+            bool Laid(TileType t) => t is TileType.Floor or TileType.Wall or TileType.Door || map.IsStreamed && map.ArenaType != null
+                && (t is TileType.Paving or TileType.LedgeDown || t is TileType.Grass or TileType.FlowerGrass && map.ArenaType is not (PokemonType.Grass or PokemonType.Bug));
             for (int ty = 0; ty < map.Height; ty++)
                 for (int tx = 0; tx < map.Width; tx++)
                 {
-                    if (map.GetGroundTile(tx, ty) is not (TileType.Floor or TileType.Wall or TileType.Door)) continue;
+                    if (!Laid(map.GetGroundTile(tx, ty))) continue;
                     for (int y = 0; y < ArtTile; y++)
                         for (int x = 0; x < ArtTile; x++)
                             c.SetRaw(tx * ArtTile + x, ty * ArtTile + y, PalaceArt.IsPalace(map.Hall) ? PalaceArt.FloorTexel(map.Hall!.Value, tx * ArtTile + x, ty * ArtTile + y) : HallTexel(hall, tx * ArtTile + x, ty * ArtTile + y));
                 }
+            for (int ty = 0; ty < map.Height; ty++)
+                for (int tx = 0; tx < map.Width; tx++)
+                    if (map.IsStreamed && map.ArenaType != null && map.GetGroundTile(tx, ty) == TileType.LedgeDown)
+                    {
+                        // The step's lip catches the light, and its face under it is in shade
+                        c.Rect(tx * ArtTile, ty * ArtTile + 14, ArtTile, 3, PixelCanvas.Light1(hall.A, 0.6f));
+                        c.Rect(tx * ArtTile, ty * ArtTile + 17, ArtTile, 9, PixelCanvas.Shadow(hall.Grout, 0.1f));
+                        c.Rect(tx * ArtTile, ty * ArtTile + 26, ArtTile, 3, PixelCanvas.Shadow(hall.Grout, 0.35f));
+                    }
             // What is laid into the floors of Voioasa's palace, and the runners over them (plan 46 · CP26)
             if (PalaceArt.IsPalace(map.Hall)) PalaceArt.PaintInlays(c, map);
             // A slope of ice is streaked down its fall, so a ramp reads as one (the Snowpoint Gym's bowl)
@@ -73,9 +91,10 @@ internal static class GroundBaker
             c = new PixelCanvas(map.Width * ArtTile, map.Height * ArtTile);
             // A house's floor is laid in its own look, its rug on it (style guide, "Rooms", "Houses of their own")
             var house = HouseLooks.Of(map);
+            var tiles = PublicFloors.TilesOf(map);
             for (int y = 0; y < c.Height; y++)
                 for (int x = 0; x < c.Width; x++)
-                    c.SetRaw(x, y, house != null ? HouseLooks.FloorTexel(house, x, y) : StoreArt.IsStore(map.Hall) ? StoreArt.FloorTexel(map.Hall!.Value, x, y) : FloorTexel(map.Interior, x, y));
+                    c.SetRaw(x, y, house != null ? HouseLooks.FloorTexel(house, x, y) : tiles is { } own ? PublicFloors.FloorTexel(own, x, y) : StoreArt.IsStore(map.Hall) ? StoreArt.FloorTexel(map.Hall!.Value, x, y) : FloorTexel(map.Interior, x, y));
             // A room with ice on its floor (the Trick House's eighth puzzle, whose floor slides) shows the ice where it is,
             // the field's own, over the room's floor: planks under a slide read as a floor that is walked
             if (HasIce(map))
@@ -92,6 +111,8 @@ internal static class GroundBaker
             }
             else if (house != null) HouseLooks.PaintRug(c, map, house);
         }
+
+        PublicFloors.PaintInlays(c, map);
 
         // The walls shade the floor beside them: two flat steps
         var (lx, by) = map.RoomCorner();
@@ -260,6 +281,14 @@ internal static class GroundBaker
         PokemonType.Ice => (Rgb(222, 234, 246), Rgb(206, 222, 240), Rgb(150, 176, 212)),
         // The Sunyshore Gym's: plates of steel, a power station's floor
         PokemonType.Electric => (Rgb(150, 160, 182), Rgb(138, 148, 170), Rgb(92, 100, 124)),
+        // The Gyms of the later regions (style guide, "Rooms", "Public rooms"): a poisoner's plum, a dragon's lapis, a flier's sky,
+        // a fairy's rose, a dark hall's slate, a greenhouse's moss
+        PokemonType.Poison => (Rgb(184, 158, 196), Rgb(170, 142, 184), Rgb(118, 92, 134)),
+        PokemonType.Dragon => (Rgb(134, 148, 196), Rgb(120, 134, 184), Rgb(76, 86, 136)),
+        PokemonType.Flying => (Rgb(226, 238, 248), Rgb(208, 226, 242), Rgb(154, 182, 212)),
+        PokemonType.Fairy => (Rgb(248, 226, 236), Rgb(240, 208, 224), Rgb(204, 156, 180)),
+        PokemonType.Dark => (Rgb(116, 112, 128), Rgb(104, 100, 116), Rgb(66, 62, 78)),
+        PokemonType.Grass => (Rgb(196, 208, 166), Rgb(182, 196, 152), Rgb(126, 142, 100)),
         _ => (Rgb(236, 232, 214), Rgb(222, 216, 196), Rgb(172, 164, 140))
     };
 
@@ -534,8 +563,24 @@ internal static class GroundBaker
         PokemonType.Ice => (Rgb(226, 236, 248), Rgb(204, 220, 242), Tone.Of(92, 142, 204), Tone.Of(244, 248, 254), Tone.Of(56, 92, 150)),
         // Sunyshore's: night blue with a motif and a rail of electric yellow, over a wainscot of steel
         PokemonType.Electric => (Rgb(54, 64, 104), Rgb(236, 206, 84), Tone.Of(118, 126, 148), Tone.Of(236, 206, 84), Tone.Of(40, 46, 70)),
+        PokemonType.Poison => (Rgb(224, 208, 234), Rgb(204, 180, 220), Tone.Of(132, 86, 156), Tone.Of(246, 238, 250), Tone.Of(84, 52, 104)),
+        PokemonType.Dragon => (Rgb(74, 88, 146), Rgb(214, 180, 96), Tone.Of(54, 62, 112), Tone.Of(214, 180, 96), Tone.Of(32, 36, 70)),
+        PokemonType.Flying => (Rgb(206, 228, 246), Rgb(244, 250, 255), Tone.Of(126, 168, 214), Tone.Of(250, 252, 255), Tone.Of(80, 114, 164)),
+        PokemonType.Fairy => (Rgb(252, 226, 238), Rgb(244, 192, 216), Tone.Of(226, 136, 176), Tone.Of(255, 250, 252), Tone.Of(162, 84, 124)),
+        PokemonType.Dark => (Rgb(92, 88, 108), Rgb(116, 110, 134), Tone.Of(62, 58, 76), Tone.Of(196, 72, 82), Tone.Of(36, 34, 46)),
         _ => (Rgb(238, 240, 244), Rgb(224, 228, 236), Tone.Of(150, 160, 186), Tone.Of(250, 250, 252), Tone.Of(96, 104, 128))
     };
+
+    /// <summary>The lighter of a Gym hall's two tiles.</summary>
+    internal static Color HallTone(PokemonType? theme) => HallTiles(theme).A;
+
+    /// <summary>What a Gym's court is lined in: its trim, or its wainscot where the trim is as light as the floor.</summary>
+    internal static Color CourtLine(PokemonType? theme)
+    {
+        static float Light(Color c) => 0.3f * c.R + 0.59f * c.G + 0.11f * c.B;
+        var (_, _, wainscot, trim, _) = GymWall(theme);
+        return MathF.Abs(Light(trim.Base) - Light(HallTiles(theme).A)) > 34f ? trim.Base : wainscot.Base;
+    }
 
     /// <summary>The dark top of a cut-away wall, with a paler line along its inner edge.</summary>
     public static void PaintWallTop(PixelCanvas c)

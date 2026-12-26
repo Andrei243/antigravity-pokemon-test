@@ -260,7 +260,7 @@ internal static class HouseLooks
     /// </summary>
     public static (int X, int Y, int Width, int Height)? RugOf(Map map, HouseLook look)
     {
-        if (look.Weave == RugWeave.None || !IsLevel(map)) return null;
+        if (look.Weave == RugWeave.None || !IsLevel(map) || map.Name.EndsWith("_Gym", StringComparison.Ordinal)) return null;
         var (left, back) = map.RoomCorner();
         int right = map.Width - 1, front = map.Height - 1;
         // (one that has a rug of its own keeps to it)

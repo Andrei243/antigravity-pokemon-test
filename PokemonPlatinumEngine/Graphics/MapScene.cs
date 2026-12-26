@@ -343,8 +343,11 @@ internal sealed partial class MapScene
         // A room of several chunks (plan 22, wave 48: the Nimbasa Gym, Join Avenue) is drawn a chunk at a time, and each
         // chunk's floor takes its own part of the room's floor: its texture coordinates run over the chunk alone
         if (map.IsIndoors && chunk is { } part)
-            ground = GroundBaker.BakeInterior(map).Crop(part.X * GroundBaker.ArtTile, part.Y * GroundBaker.ArtTile, part.Width * GroundBaker.ArtTile, part.Height * GroundBaker.ArtTile);
-        else if (map.IsIndoors) ground = GroundBaker.BakeInterior(map);
+        {
+            ground = GroundBaker.BakeInterior(map, out var pools).Crop(part.X * GroundBaker.ArtTile, part.Y * GroundBaker.ArtTile, part.Width * GroundBaker.ArtTile, part.Height * GroundBaker.ArtTile);
+            waterMask = pools?.Crop(part.X * GroundBaker.ArtTile, part.Y * GroundBaker.ArtTile, part.Width * GroundBaker.ArtTile, part.Height * GroundBaker.ArtTile);
+        }
+        else if (map.IsIndoors) ground = GroundBaker.BakeInterior(map, out waterMask);
         else if (chunk is { } window) ground = PixelGround.Bake(map, window, PixelGround.ChunkPad, worldSeeds: true, scene.Season, out waterMask);
         else ground = PixelGround.Bake(map, scene.Margin, MapStructures.BuildingsOf(map), out waterMask);
 
@@ -359,6 +362,7 @@ internal sealed partial class MapScene
         if (map.IsIndoors)
         {
             scene.AddInterior(batches, kit);
+            if (waterMask != null) scene.AddWater(waterMesh, batches);
             scene.AddFaces(batches);
         }
         else
@@ -989,7 +993,8 @@ internal sealed partial class MapScene
                 float cz = ty + 0.5f + (Rand(tx, ty, 2) - 0.5f) * 0.34f;
                 // Deep in a wood the trees are of every size; at its edge they keep nearer the plain one (style guide, "Livelier land")
                 float size = Wooded(tx - 1, ty) && Wooded(tx + 1, ty) && Wooded(tx, ty - 1) && Wooded(tx, ty + 1)
-                    ? 0.95f + 0.2f * Rand(tx, ty, 9) : 0.98f + 0.02f * Rand(tx, ty, 9);
+                    // (and one in nine stands a head over the rest)
+                    ? Rand(tx, ty, 10) < 0.11f ? 1.3f + 0.22f * Rand(tx, ty, 9) : 0.88f + 0.28f * Rand(tx, ty, 9) : 0.98f + 0.02f * Rand(tx, ty, 9);
                 // Trees are most of a map's geometry, so they are kept in chunks and only those in view are drawn
                 batches.Chunk = MeshBatches.ChunkOf(tx, ty);
                 var area = Map.AreaAt(tx, ty);
@@ -1504,7 +1509,11 @@ internal sealed partial class MapScene
                     continue;
                 }
                 inner ??= kit.Face("wall.inner", T, innerH, c => GroundBaker.PaintWall(c, style, PropModels.WallHeight - innerH, theme, look, dressed));
-                var top = kit.Face($"wall.top.inner.{(n ? "n" : "")}{(s ? "s" : "")}{(wst ? "w" : "")}{(e ? "e" : "")}", T, T,
+                // (deep in an import's block of wall, with no floor within two tiles, is the solid between its rooms: its cap in deep shade,
+                // where a whole hall of it lay in the Gym's brightest colour)
+                bool deep = Map.IsStreamed;
+                for (int oy = -2; oy <= 2 && deep; oy++) for (int ox = -2; ox <= 2 && deep; ox++) deep = !Floor(tx + ox, ty + oy);
+                var top = deep ? kit.Face("wall.top.deep", T, T, c => { GroundBaker.PaintInnerWallTop(c, style, theme, look, false, false, false, false, dressed); Pix.Shade(c, 0, 0, T, T, 0.62f); }) : kit.Face($"wall.top.inner.{(n ? "n" : "")}{(s ? "s" : "")}{(wst ? "w" : "")}{(e ? "e" : "")}", T, T,
                     c => GroundBaker.PaintInnerWallTop(c, style, theme, look, n, s, wst, e, dressed));
                 // With relief a wall stands on the highest floor beside it (the Pastoria Gym's wings by its entrance)
                 kit.Origin = new Vector3(0f, Map.HasRelief ? InnerWallFoot(tx, ty) : 0f, 0f);
@@ -1691,6 +1700,15 @@ internal sealed partial class MapScene
         if (Map.Hall != null) return batches.For(SceneTextures.LeagueFace(LeagueArt.Stone.Slate));
         if (Map.Arena == BattleArena.League && Map.ArenaType == Data.PokemonType.Fire) return batches.For(SceneTextures.LeagueFace(LeagueArt.Stone.Basalt));
         if (Map.Arena == BattleArena.League && Map.ArenaType == Data.PokemonType.Ground) return batches.For(SceneTextures.LeagueFace(LeagueArt.Stone.Sandstone));
+        // An imported Gym's tiers stand on dressed stone in its hall's tone, never on earth under grass (but a greenhouse's)
+        if (Map.IsStreamed && Map.ArenaType is { } type and not (Data.PokemonType.Grass or Data.PokemonType.Bug))
+            return batches.For(SceneTextures.LeagueFace(type switch
+            {
+                Data.PokemonType.Fire or Data.PokemonType.Dark => LeagueArt.Stone.Basalt,
+                Data.PokemonType.Ground or Data.PokemonType.Rock or Data.PokemonType.Fighting => LeagueArt.Stone.Sandstone,
+                Data.PokemonType.Dragon or Data.PokemonType.Ghost or Data.PokemonType.Steel => LeagueArt.Stone.Slate,
+                _ => LeagueArt.Stone.Marble
+            }));
         return null;
     }
 

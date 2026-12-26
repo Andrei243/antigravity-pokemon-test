@@ -230,6 +230,22 @@ internal static class PixelGround
             return paths >= 2;
         }
 
+        bool SoftShore(int tx, int ty)
+        {
+            float? level = null;
+            for (int dy = -1; dy <= 1; dy++)
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    int x = tx + dx + originX, y = ty + dy + originY;
+                    if (!map.InBounds(x, y) || IsBuilding(tx + dx, ty + dy) || map.DeckAt(x, y) != null || map.BehaviourAt(x, y) == TileBehavior.Waterfall) return false;
+                    if (TypeAt(tx + dx, ty + dy) is not (TileType.Water or TileType.Grass or TileType.FlowerGrass or TileType.TallGrass or TileType.Sand or TileType.Dirt or TileType.Snow or TileType.Marsh or TileType.Path or TileType.Tree)) return false;
+                    float at = Relief.At(map, x + 0.5f, y + 0.5f);
+                    if (level is { } first && MathF.Abs(at - first) > 0.2f) return false;
+                    level ??= at;
+                }
+            return true;
+        }
+
         var path = Mask(tw, th, (x, y) => IsPath(x, y) || RunsUnder(x, y, IsPath), blur: 5);
         var water = Mask(tw, th, (x, y) => GroundBaker.IsWaterAt(map, x + originX, y + originY), blur: 8);
         var forest = nothing ? null : Mask(tw, th, (x, y) => TypeAt(x, y) is TileType.Tree or TileType.TreeTrunk, blur: 10);
@@ -271,6 +287,9 @@ internal static class PixelGround
         if (open)
         {
             Wander(path, w, h, seedX, seedY, 871);
+            // A shore wanders where soft ground meets the water at its level, never at the foot of a cliff, a wall or a jetty
+            if (water != null)
+                Wander(water, w, h, seedX, seedY, 879, Mask(tw, th, (x, y) => SoftShore(x, y), blur: 6));
             Wander(forest, w, h, seedX, seedY, 873);
             Wander(tall, w, h, seedX, seedY, 875);
             for (int k = 0; k < Kinds.Length; k++)
@@ -335,7 +354,9 @@ internal static class PixelGround
                     int lead = -1;
                     for (int k = 0; k < Kinds.Length; k++)
                         if (kindMasks[k] is { } m && m[i] > 0f) { all += m[i]; if (m[i] > most) (most, lead) = (m[i], k); }
-                    if (most is > 0.12f and < 0.5f && all > 0.5f && all - most > 0.08f) gap = lead;
+                    // (and a beach runs on to the water that has drawn back from it)
+                    if (water != null) all += water[i];
+                    if (most is > 0.05f and < 0.5f && all > 0.5f && all - most > 0.08f) gap = lead;
                 }
 
                 bool sandy = false;
@@ -1294,9 +1315,12 @@ internal static class PixelGround
     /// Makes a mask's edge wander: where it is neither in nor out, a noise of the place moves it up to some three texels either
     /// way, so that what it bounds has a natural edge. Whole tiles inside and outside stay as they are.
     /// </summary>
-    private static void Wander(float[]? mask, int w, int h, int seedX, int seedY, int salt)
+    private static void Wander(float[]? mask, int w, int h, int seedX, int seedY, int salt) => Wander(mask, w, h, seedX, seedY, salt, null, all: true);
+
+    /// <summary>The same only where another mask allows it, by how far it does.</summary>
+    private static void Wander(float[]? mask, int w, int h, int seedX, int seedY, int salt, float[]? where, bool all = false)
     {
-        if (mask == null) return;
+        if (mask == null || !all && where == null) return;
         for (int y = 0; y < h; y++)
         {
             float gy = y / (float)T + seedY;
@@ -1304,11 +1328,12 @@ internal static class PixelGround
             for (int x = 0; x < w; x++)
             {
                 float at = mask[row + x];
-                if (at is < 0.12f or > 0.88f) continue;
+                if (at is < 0.02f or > 0.98f) continue;
                 float gx = x / (float)T + seedX;
                 float noise = SoftCanvas.Noise(gx * 1.6f, gy * 1.6f, salt) * 0.6f + SoftCanvas.Noise(gx * 4.3f, gy * 4.3f, salt + 1) * 0.4f;
                 // (none at the middle of the slope's ends, or a break would show there)
-                mask[row + x] = at + (noise - 0.5f) * 1.15f * MathF.Min(1f, (0.5f - MathF.Abs(at - 0.5f)) * 5f);
+                float share = where == null ? 1f : MathF.Max(0f, where[row + x] * 2f - 1f);
+                mask[row + x] = at + (noise - 0.5f) * 1.15f * share * MathF.Min(1f, (0.5f - MathF.Abs(at - 0.5f)) * 5f);
             }
         }
     }
