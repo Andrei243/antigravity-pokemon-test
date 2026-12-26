@@ -132,3 +132,5 @@ Decided 2026-10-01 and changed on 2026-10-12 (plan 18 · W10): the game grows in
 - [studies/](studies/): research written to inform a decision (W4 level-curve study; the study of what else to add, 2026-11-07, which led to plans 35 to 44).
 
 When a plan's last session is ticked, move it to finished/ and fix its links.
+
+**Proposed, not yet approved:** [51 · Pontica, the Carpathia DLC](51-pontica-dlc.md) (written in Romanian for the user, 2026-12-26).
