@@ -647,7 +647,11 @@ the second is the two bags and the long skirt, **24 rows**.
 | Mesagoza | Academy, Plaza and Vineyard Satchel (4,400 to 4,600) |
 
 - **Rows sold before are what they were**: the Castelia Satchel, the Bundle Wrap and the Letter Bag are still backpacks.
-@SEEN@
+- **Seen and left, in the sculpting kits** (the files have none of it): someone sitting in a long skirt is a barrel over the
+  knees, as in a robe; a grown leg comes out through a long coat over one, in the skirt's own colour (its legs are, so that a knee that
+  comes through the skirt is more of it); the boy's own jacket ends at the waist over one. In the chibi files a run lifts a long skirt's
+  side a little over a shirt's hem and leaves a crease in its front. In both: a girl's long hair hides a bag from
+  behind, as it does a backpack's upper half.
 - **The boards**: the harness's `wardrobe` mode, `wd22` to `wd27` on the chibi players and `wdg22` to `wdg27` on the grown
   (`WARDROBE_KIT=grown`), the row above as the kit sculpts it and the row under it as the files make it: each shape from four sides
   (`_22_shape_*`), each bag over what is thick under it (`_23_over_*`), the long skirt under each kind of top (`_24_long_skirt_under`),

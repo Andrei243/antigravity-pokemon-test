@@ -524,7 +524,7 @@ if want("bag"):
     mk.under(worn)
     mk.shoulder_bag((0.078, NECK), (TW * 0.95, HIP + 0.05), HIP + 0.022, 1.0)
     piece("bag.Shoulder", "bag")
-    mk.waist_bag(WAIST - 0.024, 1.0)
+    mk.waist_bag(WAIST - 0.004, 1.0)            # over a skirt's waistband, which swings wider than it in a run
     piece("bag.Waist", "bag")
     mk.tote((0.078, NECK), (TW * 0.98, HIP + 0.07), HIP + 0.03, 1.0)
     piece("bag.Tote", "bag")

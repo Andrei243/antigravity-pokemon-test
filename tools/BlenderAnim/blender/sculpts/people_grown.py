@@ -713,7 +713,7 @@ if want("bag"):
     k = 1.2 * SZ
     mk.shoulder_bag((CW * 0.56, SHY + 0.01 * SZ), (PW * 1.05, HIP + 0.06 * SZ), HIP + 0.012 * SZ, k, up="chest")
     piece("bag.Shoulder", "bag")
-    mk.waist_bag(WAIST - 0.03 * SZ, k)
+    mk.waist_bag(WAIST - 0.002 * SZ, k)           # over a skirt's waistband, which swings wider than it in a run
     piece("bag.Waist", "bag")
     mk.tote((CW * 0.62, SHY + 0.01 * SZ), (PW * 1.08, HIP + 0.1 * SZ), HIP + 0.04 * SZ, k * 1.08, up="chest")
     piece("bag.Tote", "bag")

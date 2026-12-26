@@ -444,7 +444,7 @@ internal static partial class CharacterModels
 
         // The bag's straps over the shoulders (laid before the collar and the scarf go on), the bag on the back
         if (s.Bag is Color slung && s.BagKind != BagKind.Backpack)
-            BuildSlungBag(w, s, slung, new BagFit(new(f.ChestW * 0.56f, f.ShoulderY + 0.02f * sz), new(f.PelvisW * 1.05f, f.HipY + 0.06f * sz), f.WaistY - 0.03f * sz, f.HipY + 0.012f * sz,
+            BuildSlungBag(w, s, slung, new BagFit(new(f.ChestW * 0.56f, f.ShoulderY + 0.02f * sz), new(f.PelvisW * 1.05f, f.HipY + 0.06f * sz), f.WaistY - 0.002f * sz, f.HipY + 0.012f * sz,
                 f.HipY + 0.04f * sz, 1.2f * sz, HumanBones.Chest, HumanBones.Hips, GrownLeastRadius, Math.Max(f.PelvisW, f.ThighOuter) + 0.03f * sz));
         else if (s.Bag is Color bag)
         {
