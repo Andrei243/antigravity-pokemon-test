@@ -25,9 +25,9 @@ partial class Harness
     /// <summary>
     /// Plan 50 · IP0 (not part of <c>all</c>; nothing of it is in the game, whose open renderer has no guest): battles
     /// drawn on Paldea's own land, on a meadow, a hillside, by water and at night. <c>landproto</c> shoots the sizes
-    /// (<c>ip01</c>), the trainer (<c>ip02</c>), the way in (<c>ip03</c>), who else is about (<c>ip04</c>), the cameras
+    /// (<c>ip01</c>), the trainer (<c>ip02</c>), who else is about (<c>ip04</c>), the cameras
     /// (<c>ip05</c>), today's stage beside it (<c>ip06</c>) and the twelve moves (<c>ip10</c> to <c>ip22</c>, four moments
-    /// to a sheet); <c>landproto film</c> also makes the half-minute film (<c>ip_film.mp4</c>), <c>landproto film only</c>
+    /// to a sheet); <c>landproto film</c> also makes the half-minute film (<c>ip_film.mp4</c>, decision 4's way in), <c>landproto film only</c>
     /// that alone. No timings.
     /// </summary>
     public void LandProtoMode()

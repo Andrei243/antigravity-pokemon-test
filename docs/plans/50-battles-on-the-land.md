@@ -108,10 +108,29 @@ IP1 needs nothing and can start at once. IP2 waits for plan 49 · LB4 to be merg
 - **The camera against a wall.** The finder asks for the camera's room too, and there is always the next shot.
 - **It must not become the only way.** The stage stays whole for rooms, for other regions, for link battles and for the option.
 
+## IP0 as built (2026-12-27)
+
+The harness's mode `landproto` (`Modes/LandProto.cs`, `LandProtoStage.cs`, `LandProtoActs.cs`, `LandProtoFilm.cs`; not part of `all`). The one thing in the engine is `OpenRenderer.Guest` (`Graphics/OpenWorld/OpenGuest.cs`): whoever is put there is drawn in the first two shadow maps, the mirror and the scene, and adds effects and a light of its own; it is null in every game. The land, its light, its water, the player's rig, the Pokémon's models, the moves' recipes, the battle's engine and its boxes are the game's own, unchanged. Four places of Paldea are searched for by what they ask of the ground, never typed.
+
+What it shows (`ip01` the sizes, `ip02` the trainer and the boxes, `ip04` who else is about, `ip05` the cameras, `ip06` today's stage beside it, `ip10` to `ip22` the twelve moves and Earthquake at four moments each, `ip23` a Tackle only carried over from the stage, `ip_film.mp4` a battle of the real engine from the walk to the walk).
+
+What it found, for the sessions after it:
+
+- **The frame is enough for the effects.** All thirteen recipes run unchanged through `LandGround` and land where they should, on the flat and on a slope of 20 in 100. It needs no scale: the recipes work from the bodies' places and sizes, so the battle's own space is in metres, turned and laid on the land. A point under 1.4 m follows the ground, a point above it the straight line between the two, or a beam bends over every hump. A flat ring is bent to the land.
+- **The frame is not enough for the bodies.** `ip23` beside `ip10` is the plan's heart in one pair: carried over as it is, a Tackle bursts on the foe with its user six metres away. Of the twelve, only Swords Dance would pass without a body that moves.
+- **The battle's clock needs a lead.** A blow lands 0.35 s into its cue; a run takes 1.0 to 1.2 s, and a move on the land is over in 1.6 to 2.9 s where the stage's takes 1.3. The prototype holds `BattleEngine.Update` while a body is on its way and nothing else changes: lines, HP and sounds then land with the body. IP4 builds that wait in; the options' battle speed must shorten it.
+- **Streams thin out.** Flamethrower's flames are enough for the stage's short way and part into single sparks over eight metres: a stream's count goes with the distance. And Surf's little wave had to give way to one that comes over the land. Both are a family's fault, mended once for the family.
+- **What the finder (IP1) must ask beside the slope**: crops, which are monuments with no solid (the first meadow found was a field of sunflowers higher than anyone); room for the camera on at least one side of the line (a cliff ten metres off pulled the side shot in until the attacker was outside it; the shot then looks from the other side); and by preference sun rather than a cliff's shadow.
+- **The undergrowth hides small Pokémon**: a bush is taller than a Lechonk. It is the picture's alone, so none is drawn within 4.5 m of the line while a battle is there.
+- **Distance**: 7 m is too far for two of 0.6 m; the line here is 6 m for the smallest and grows with the two.
+- **The trainer** stands beside their Pokémon, half a step back: further behind, the message box covers them. In the film the player walks to that very spot, so nobody walks backwards.
+
+Not shown: a Leader's band over the land, a double, a battle afloat, snow. Not measured: the frame at 4K.
+
 ## Status
 
 - [ ] The user's answers to decisions 1 to 10 (IP0 makes the pictures for 2, 3, 4 and 6)
-- [ ] IP0 The prototype (the gate)
+- [x] IP0 The prototype (the gate; built 2026-12-27, "IP0 as built"; the frame's time at 4K is still owed)
 - [ ] IP1 The ground a battle stands on
 - [ ] IP2 The battle on the land's picture
 - [ ] IP3 The camera and the ways in and out
