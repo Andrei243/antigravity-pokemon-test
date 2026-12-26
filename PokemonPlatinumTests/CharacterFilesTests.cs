@@ -185,12 +185,12 @@ public class CharacterFilesTests
         foreach (string script in new[] { "people_chibi.py", "people_grown.py" })
         {
             var made = PiecesOf(script);
-            foreach (var g in PokemonPlatinumEngine.Data.ClothingDatabase.All.Concat(Proposed))
+            foreach (var g in PokemonPlatinumEngine.Data.ClothingDatabase.All)
                 if (CharacterFiles.PieceOf(g) is { } piece) Assert.True(made.ContainsKey(piece), $"{script} makes no {piece} for {g.Id}");
                 else Assert.True(g.IsNothing, g.Id);
             // And everything else an outfit on either player may ask for
             foreach (string look in Players)
-                foreach (var g in PokemonPlatinumEngine.Data.ClothingDatabase.All.Concat(Proposed))
+                foreach (var g in PokemonPlatinumEngine.Data.ClothingDatabase.All)
                     foreach (string piece in CharacterFiles.Wanted(Worn(look, g.Id)).Clothes)
                         Assert.True(made.ContainsKey(piece.TrimEnd('?')), $"{script} makes no {piece} for {look} in {g.Id}");
             foreach (var (piece, hides) in made)
@@ -321,7 +321,6 @@ public class CharacterFilesTests
         Assert.True(mesh.Positions.Min(p => p.Y) > -0.001f);
     }
 
-    private static System.Collections.Generic.IEnumerable<PokemonPlatinumEngine.Data.Garment> Proposed => PokemonPlatinumEngine.Data.ClothingDatabase.Proposed.Values.SelectMany(p => p);
 
     [Theory]
     [InlineData("coronet_satchel", "bag.Shoulder")]
@@ -457,7 +456,7 @@ public class CharacterFilesTests
     {
         string? folder = Environment.GetEnvironmentVariable("CHARACTER_FILES");
         if (string.IsNullOrEmpty(folder)) return;
-        var outfits = PokemonPlatinumEngine.Data.ClothingDatabase.All.Concat(Proposed).Select(g => PokemonPlatinumEngine.Core.Outfit.Own.With(g.Slot, g.Id))
+        var outfits = PokemonPlatinumEngine.Data.ClothingDatabase.All.Select(g => PokemonPlatinumEngine.Core.Outfit.Own.With(g.Slot, g.Id))
             .Concat(PokemonPlatinumEngine.Data.ClothingDatabase.Cuts.SelectMany(cut => new[] { "no_hat", "red_cap", "silk_bow" }
                 .Select(hat => PokemonPlatinumEngine.Core.Outfit.Own with { Hair = cut, Hat = hat }))).ToList();
         foreach (string look in Players)

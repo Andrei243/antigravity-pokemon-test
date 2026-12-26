@@ -103,7 +103,7 @@ public class WardrobeTests
     }
 
     public static IEnumerable<object[]> EveryGarment =>
-        ClothingDatabase.All.Concat(ClothingDatabase.Proposed.Values.SelectMany(p => p)).SelectMany(g => new[] { new object[] { "PLAYER", g.Id }, new object[] { "DAWN", g.Id } });
+        ClothingDatabase.All.SelectMany(g => new[] { new object[] { "PLAYER", g.Id }, new object[] { "DAWN", g.Id } });
 
     [Theory]
     [MemberData(nameof(EveryGarment))]
@@ -138,7 +138,7 @@ public class WardrobeTests
     /// One garment of every shape: colourways share their shape's mesh (plan 47 · WD7a), so a body is sculpted for each
     /// shape rather than for each row.
     /// </summary>
-    private static IEnumerable<Garment> EveryShape => ClothingDatabase.All.Concat(ClothingDatabase.Proposed.Values.SelectMany(p => p))
+    private static IEnumerable<Garment> EveryShape => ClothingDatabase.All
         .GroupBy(g => (g.Slot, g.IsNothing, g.Hat, g.Coat, g.ShortSleeves, g.Stripes, g.Scarf, g.Tie, g.Skirt, g.Shorts, (g.Jacket, g.Buttoned, g.Vest, g.Robe, g.Hood, g.ShortCoat, g.Boots, g.LongSkirt, g.Bag))).Select(shape => shape.First());
 
     /// <summary>Outfits that between them wear every shape of garment, on both looks: each must still make a sound body.</summary>

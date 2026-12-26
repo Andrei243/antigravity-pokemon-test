@@ -232,7 +232,7 @@ partial class Harness
         .Where(g => g.Boots || g.Robe || g.Vest || g.ShortCoat || g.Hood || g.Buttoned || g.Jacket);
 
     /// <summary>The rows of WD4's second session, waiting or sold: the bags on a strap, a belt or handles, and the long skirts.</summary>
-    private static List<Garment> BagsAndSkirtRows() => ClothingDatabase.Proposed.Values.SelectMany(p => p).Concat(ClothingDatabase.All).Where(g => g.Bag != null || g.LongSkirt).ToList();
+    private static List<Garment> BagsAndSkirtRows() => ClothingDatabase.All.Where(g => g.Bag != null || g.LongSkirt).ToList();
 
     /// <summary>
     /// The bags and the long skirt of plan 47 · WD4's second session: each from four sides on both players in both makings
@@ -257,7 +257,7 @@ partial class Harness
         if (skirt != null)
             board("24_long_skirt_under", new[] { ("DAWN", "snowpoint_hoodie", "red_sneakers"), ("PLAYER", "coronet_parka", "red_sneakers"), ("DAWN", "winter_coat", "marsh_boots"), ("DAWN", "noir_jacket", "red_sneakers"), ("DAWN", "pine_vest", "marsh_boots"), ("PLAYER", "contest_coat", "red_sneakers") }
                 .Select(o => (named(o.Item1, Dressing(o.Item1, skirt) with { Top = o.Item2, Shoes = o.Item3 }), $"{o.Item2}, {o.Item3}")).ToList(), new[] { 0f, 0.9f, 2.6f }, 220, 360, whole.View, whole.At, 3);
-        var counters = ClothingDatabase.Proposed.Select(p => (p.Key, Rows: p.Value)).Concat(ClothingDatabase.Boutiques.Keys.Select(k => (k, ClothingDatabase.Stock(k)))).Select(c => (c.Item1, Rows: c.Item2.Where(rows.Contains).ToList())).Where(c => c.Rows.Count > 0);
+        var counters = ClothingDatabase.Boutiques.Keys.Select(k => (k, ClothingDatabase.Stock(k))).Select(c => (c.Item1, Rows: c.Item2.Where(rows.Contains).ToList())).Where(c => c.Rows.Count > 0);
         foreach (var (counter, sold) in counters)
             board("25_rows_" + counter, sold.Select((g, i) => (named(both[i % 2].Item1, On(both[i % 2].Item1, g)), g.Name)).ToList(), new[] { 0.5f, 2.7f }, 200, 330, whole.View, whole.At, 6);
         foreach (var (name, pose) in poses)

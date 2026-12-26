@@ -665,6 +665,10 @@ the second is the two bags and the long skirt, **24 rows**.
 4. **The Castelia Satchel, the Bundle Wrap and the Letter Bag** (sold and given since WD7): do they take the shoulder bag's shape on
    the same yes, or stay backpacks?
 
+**Answered 2026-12-26: yes, sell them** (the recommendation, with the bags' place as it is). The 24 rows are in `garments` and on
+their counters, and the `proposed` list is gone. The Castelia Satchel, the Bundle Wrap and the Letter Bag stay backpacks:
+that question was put with no recommendation, so it is still open.
+
 ## Status
 
 - [~] Decisions 3 and 4 answered 2026-12-01 at their defaults (the plain look unchanged until WD3's gate; the chibi player first). Decisions 1 and 2 answered and the face decided (2026-11-13: route b, everyone, a modelled face); 5 answered 2026-11-22 (all six new garments, no new slots, a lot more clothing); 3 and 4 open
