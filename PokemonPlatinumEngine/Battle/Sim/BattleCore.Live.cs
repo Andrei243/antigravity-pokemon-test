@@ -275,8 +275,8 @@ public sealed partial class BattleCore
         if (Loafs(b)) return LiveRefusal.Loafing;
         if (b.IsHeldToItsMove) return v.LockedMove == move.Data ? LiveRefusal.None : LiveRefusal.Held;
         if (!LiveMoves.Has(move.Data)) return LiveRefusal.NotOnTheClock;
-        // No PP is spent on the clock and none is asked for (plan 49's decision 6)
-        if (move.Data == StruggleData) return b.Pokemon.Moves.Any(m => WhyNotMove(b, m, ignorePp: true) == null) ? LiveRefusal.ByTheRules : LiveRefusal.None;
+        // No PP is spent on the clock and none is asked for (plan 49's decision 6); one that knows nothing the clock has struggles
+        if (move.Data == StruggleData) return b.Pokemon.Moves.Any(m => LiveMoves.Has(m.Data) && WhyNotMove(b, m, ignorePp: true) == null) ? LiveRefusal.ByTheRules : LiveRefusal.None;
         return WhyNotMove(b, move, ignorePp: true) == null ? LiveRefusal.None : LiveRefusal.ByTheRules;
     }
 

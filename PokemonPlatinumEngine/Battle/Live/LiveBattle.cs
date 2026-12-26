@@ -396,7 +396,8 @@ public sealed class LiveBattle
 
         Move? caller = null;
         int tenths = 10;
-        if (BattleCore.LiveCalls(move.Data))
+        // (a Metronome may come to a Nature Power, which comes to another again)
+        while (BattleCore.LiveCalls(move.Data))
         {
             if (Core.LiveCall(place, move, BodyOf(Across(place)).Act?.Move) is not { } called)
             {
@@ -405,7 +406,7 @@ public sealed class LiveBattle
                 return;
             }
             var before = shape;
-            (caller, move, tenths) = (move, new Move(called.Move), called.Tenths);
+            (caller, move, tenths) = (caller ?? move, new Move(called.Move), called.Tenths);
             shape = ShapeOf(place, move);
             // Nobody walked up to the foe for it, so a strike goes as far as it must
             if (shape.Shape == LiveShape.Strike) shape = shape with { Reach = Math.Max(shape.Reach, body.At.DistanceTo(BodyOf(Across(place)).At)), Carries = true };
@@ -472,8 +473,8 @@ public sealed class LiveBattle
         PutAway(act.Who, act.User, act.Slot, act.Shape.Cooldown * (100 + (aimed ? Core.LivePressure(other) * LiveNumbers.PressureShare : 0)) / 100);
         if (trainer) StrikeTheTrainer();
         if (act.Shape.Carries) Carry(act);
-        // Aimed at a place nobody stands in, it is only spent
-        if (!aimed || there) Core.LiveUse(act.Who, act.Move, reaches || !aimed, theirs.Act?.Move, act.Told, act.Caller, act.Tenths);
+        // Meant for somebody and nobody stands there any more, it is only spent, whatever its shape (a Psych Up looks at the foe)
+        if (there || !Core.LiveIsAimed(act.Who, act.Move)) Core.LiveUse(act.Who, act.Move, reaches || !aimed, theirs.Act?.Move, act.Told, act.Caller, act.Tenths);
         else Core.LiveSpent(act.Who);
         SeeWhatBecame();
     }

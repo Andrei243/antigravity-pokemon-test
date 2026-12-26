@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
-using System.Text;
 using PokemonPlatinumEngine.Battle.Sim;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
@@ -134,36 +132,4 @@ public static class LiveMoves
     /// <summary>Whether two rows come to the same, whatever either says of why.</summary>
     public static bool Same(LiveMoveRow a, LiveMoveRow b) => (a.Move, a.Shape, a.Reach, a.Half, a.Gathers, a.WindUp, a.Travel, a.Cooldown, a.Follows, a.Carries)
         == (b.Move, b.Shape, b.Reach, b.Half, b.Gathers, b.WindUp, b.Travel, b.Cooldown, b.Follows, b.Carries);
-
-    // ---------------------------------------------------------------- the file
-
-    /// <summary>
-    /// The file as it should stand: the rows written by hand as they are, the rule's worked out again, one for each move of
-    /// the era and none for another, in the names' order, a line to a row.
-    /// </summary>
-    public static string Written(IEnumerable<LiveMoveRow> rows)
-    {
-        var byHand = rows.Where(r => r.Why != null).ToDictionary(r => r.Move, StringComparer.OrdinalIgnoreCase);
-        var lines = OfTheEra().Select(m => "    " + Line(byHand.TryGetValue(m.Name, out var row) ? row : ByTheRule(m)));
-        return "{\n  \"moves\": [\n" + string.Join(",\n", lines) + "\n  ]\n}\n";
-    }
-
-    private static string Line(LiveMoveRow row)
-    {
-        var text = new StringBuilder($"{{ \"move\": \"{row.Move}\", \"shape\": \"{row.Shape}\"");
-        void Number(string key, double value)
-        {
-            if (value != 0) text.Append($", \"{key}\": {value.ToString("0.##", CultureInfo.InvariantCulture)}");
-        }
-        Number("reach", row.Reach);
-        Number("half", row.Half);
-        Number("gathers", row.Gathers);
-        Number("windUp", row.WindUp);
-        Number("travel", row.Travel);
-        Number("cooldown", row.Cooldown);
-        if (row.Follows) text.Append(", \"follows\": true");
-        if (row.Carries) text.Append(", \"carries\": true");
-        if (row.Why != null) text.Append($", \"why\": \"{row.Why}\"");
-        return text.Append(" }").ToString();
-    }
 }

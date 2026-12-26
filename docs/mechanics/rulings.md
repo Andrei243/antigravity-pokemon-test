@@ -15215,7 +15215,7 @@ Flying type isn't hurt by it.
 ### What does nothing here
 
 As in any battle of one against one, whatever is for a partner: Follow Me, Rage Powder, Helping Hand, Ally Switch, Coaching, Aromatic Mist, After You and Quash; Healer, Friend Guard, Telepathy, Symbiosis, Costar, Plus and Minus.
-On the clock alone: a Leppa Berry (no PP is spent; Trump Card is as strong as the PP its user came with make it); an affectionate Pokémon's dodge; Pursuit against one called back. Run Away's holder gets away, as ever.
+On the clock alone: a Leppa Berry (no PP is spent); an affectionate Pokémon's dodge; Pursuit against one called back. Run Away's holder gets away, as ever.
 
 ### What waits
 

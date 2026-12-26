@@ -456,6 +456,48 @@ public partial class LiveBattleTests
         }
     }
 
+    [Fact]
+    public void ACallerMayComeToACaller()
+    {
+        // A Mirror Move of a Nature Power is the Earthquake that comes to, wound up with its own ring
+        var b = Live(Modern("Pidgeot", 50, "Mirror Move"), Modern("Snorlax", 50));
+        b.Core.At(LiveBattle.Mine).Volatile.MirrorMove = MoveDatabase.Get("Nature Power");
+        Tell(b);
+        Assert.Equal("Earthquake", b.MyBody.Act!.Move.Data.Name);
+        Assert.Equal("Mirror Move", b.MyBody.Act.Caller!.Data.Name);
+        Assert.Equal(LiveShape.Round, b.MyBody.Act.Shape.Shape);
+    }
+
+    [Fact]
+    public void OneThatKnowsNothingOfTheErasStruggles()
+    {
+        var foe = Modern("Snorlax", 50);
+        var b = Live(Modern("Oranguru", 50, "Instruct"), foe);
+        Assert.Equal(LiveRefusal.NotOnTheClock, b.WhyNot(LiveBattle.Mine, 0));
+        Assert.Equal(LiveRefusal.None, b.WhyNot(LiveBattle.Mine, -1));
+        Tell(b);
+        Assert.Equal(-1, b.MyBody.Act!.Slot);
+        Until(b, () => b.MyBody.Act == null);
+        Assert.True(foe.CurrentHP < foe.MaxHP);
+        // With one move of the era's left it, it doesn't
+        b = Live(Modern("Oranguru", 50, "Instruct", "Tackle"), Modern("Snorlax", 50));
+        Assert.Equal(LiveRefusal.ByTheRules, b.WhyNot(LiveBattle.Mine, -1));
+    }
+
+    [Fact]
+    public void WhatLooksAtTheFoeIsSpentWithNobodyThere()
+    {
+        // The foe falls while a Psych Up is told; its trainer's next is a second and a half away
+        var foes = new[] { Modern("Starly", 5), Modern("Snorlax", 50) };
+        var b = Live(new[] { Modern("Meganium", 50, "Psych Up") }, foes, trainer: true);
+        Tell(b);
+        foes[0].CurrentHP = 0;
+        Until(b, () => b.MyBody.Act == null);
+        Assert.Single(Of<Landed>(b));
+        Assert.DoesNotContain(Lines(b.Core.Log), l => l.Contains("Psych Up"));
+        Assert.Single(Of<Cooldown>(b));
+    }
+
     private static LiveRefusal WhenFree(LiveBattle b)
     {
         Run(b, LiveTimes.Recovers + 1);
