@@ -42,7 +42,7 @@ Plus marea din jur, de traversat și de scufundat.
 - **House of Chaos:** ultima casă care refuză. **Storm Chaos**, mama casei, a lucrat cândva la Unison și a scris prima versiune a algoritmului. Asta se află pe la mijloc.
 - **Jucătorul** ajunge în oraș fără nimic, e luat în casă și își câștigă numele de scenă (Chaos + un nume ales de jucător).
 - **În loc de săli:** **balurile**, câte unul în fiecare cartier, cu categorii. Fiecare are o luptă și o prestație (ținută din garderoba din joc, plus momentul pe scenă din concursuri).
-- **Copiii casei** (propuneri): **Vex Chaos**, regina-comediantă (Lider de tip Zână), **Nova Chaos**, programatoare trans (Electric și Oțel), **Bass Chaos**, regina de cabaret (Sunet), **Ash**, rivalul nonbinar, care visează să aibă propria casă.
+- **Copiii casei** (propuneri): **Vex Chaos**, regina-comediantă (Lider de tip Zână), **Luna Chaos**, programatoare trans (Electric și Oțel), **Bass Chaos**, regina de cabaret (Sunet), **Ash**, rivalul nonbinar, care visează să aibă propria casă.
 - **Casa rivală:** House of Mirage, care acceptă Netezirea pentru contracte și faimă, apoi trebuie salvată.
 - **Capitole:** 0 sosirea; 1 casa; 2 până la 6 balurile și ce face Unison în fiecare cartier; 7 trecutul lui Storm și ruptura din casă; 8 Turnul Unison; 9 Marele Bal, pe Plaja Pride.
 - **Ton:** strălucitor și amuzant, cu miză reală dedesubt. Nu e o poveste despre suferință. Toate personajele sunt originale.
