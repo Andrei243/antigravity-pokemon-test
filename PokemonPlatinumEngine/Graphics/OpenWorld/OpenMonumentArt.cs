@@ -130,6 +130,17 @@ internal static partial class OpenMonumentArt
             case OpenMonumentKind.Torch: mason.Torch(); break;
             case OpenMonumentKind.ChargedStone: mason.ChargedStone(); break;
             case OpenMonumentKind.AcademyFront: mason.AcademyFront(); break;
+            case OpenMonumentKind.Windmill: mason.Windmill(m.Name.Contains("wooden")); break;
+            case OpenMonumentKind.WindTurbine: mason.WindTurbine(); break;
+            case OpenMonumentKind.OldTower: mason.OldTower(SeedOf(x0, z0)); break;
+            case OpenMonumentKind.WayShrine: mason.WayShrine(); break;
+            case OpenMonumentKind.VineRow: mason.VineRow(SeedOf(x0, z0)); break;
+            case OpenMonumentKind.Sunflowers: mason.Sunflowers(SeedOf(x0, z0)); break;
+            case OpenMonumentKind.HayBale: mason.HayBale(); break;
+            case OpenMonumentKind.PicnicTable: mason.PicnicTable(); break;
+            case OpenMonumentKind.Beehives: mason.Beehives(SeedOf(x0, z0)); break;
+            case OpenMonumentKind.WoodPile: mason.WoodPile(SeedOf(x0, z0)); break;
+            case OpenMonumentKind.Scarecrow: mason.Scarecrow(); break;
         }
         var toWorld = Matrix4x4.CreateRotationY(turn) * Matrix4x4.CreateTranslation((x0 + x1) / 2f, footY, (z0 + z1) / 2f);
         into.Append(mason.Mesh, toWorld);

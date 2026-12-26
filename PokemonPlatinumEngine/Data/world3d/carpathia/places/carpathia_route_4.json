@@ -60,5 +60,21 @@
   "groves": [
     { "name": "the pines on the lower meadow's south wall", "polygon": [[-70, 18], [-46, 16], [-30, 30], [-50, 26]], "spacing": 7, "fill": 0.6, "pines": 0.95, "seed": 2101 },
     { "name": "the pines on the upper meadow's east bank", "polygon": [[6, 48], [18, 52], [18, 96], [8, 100]], "spacing": 7, "fill": 0.5, "pines": 0.95, "seed": 2103 }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a haystack, 1 by the way", "min": [-0.93, 83.01, 58.17], "max": [1.67, 86.35, 60.77]},
+    {"name": "a haystack, 2 by the way", "min": [-48.69, 72.01, 34.38], "max": [-46.09, 75.35, 36.98]},
+    {"name": "a haystack, 3 by the way", "min": [-10.32, 83.01, 41.85], "max": [-7.72, 86.35, 44.45]},
+    {"name": "a wayside shrine, 4 by the way", "min": [-57.0, 71.85, 52.15], "max": [-55.8, 75.19, 53.35]},
+    {"name": "a woodpile, 5 by the way", "min": [-59.41, 72.01, 45.87], "max": [-56.31, 73.85, 46.97]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a haystack, 1 by the way", "kind": "haystack", "min": [-1.13, 83.0, 57.97], "max": [1.87, 86.4, 60.97]},
+    {"name": "a haystack, 2 by the way", "kind": "haystack", "min": [-48.89, 72.0, 34.18], "max": [-45.89, 75.4, 37.18]},
+    {"name": "a haystack, 3 by the way", "kind": "haystack", "min": [-10.52, 83.0, 41.65], "max": [-7.52, 86.4, 44.65]},
+    {"name": "a wayside shrine, 4 by the way", "kind": "wayShrine", "min": [-57.05, 71.84, 52.1], "max": [-55.75, 75.24, 53.4]},
+    {"name": "a woodpile, 5 by the way", "kind": "woodPile", "min": [-59.46, 72.0, 45.82], "max": [-56.26, 73.9, 47.02]}
   ]
 }

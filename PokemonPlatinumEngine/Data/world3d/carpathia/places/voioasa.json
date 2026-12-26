@@ -88,6 +88,9 @@
     }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a stall, 1 by the way", "min": [242.08, 4.01, 754.51], "max": [246.08, 6.95, 757.61]},
+    {"name": "a stall, 2 by the way", "min": [274.87, 4.01, 670.21], "max": [277.97, 6.95, 674.21]},
     // The opera, its front on the square (Lavinia's gym), and the palace north of the square, too big for it
     // (both drawn by the monuments of the same names, plan 46 · CP24)
     { "name": "Voioasa's opera", "min": [176, 3, 668], "max": [216, 22, 694] },
@@ -226,6 +229,9 @@
   // Monuments (plan 46 · CP24, the capital's looks; style guide, "Open world", "Monuments"): drawn only, each over the
   // solids that are its collision
   "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a stall, 1 by the way", "kind": "marketStall", "min": [242.03, 4.0, 754.46], "max": [246.13, 7.0, 757.66], "faces": "up"},
+    {"name": "a stall, 2 by the way", "kind": "marketStall", "min": [274.82, 4.0, 670.16], "max": [278.02, 7.0, 674.26], "faces": "left"},
     { "name": "the triumphal arch", "kind": "triumphalArch", "min": [105, 3, 625], "max": [115, 24.5, 655], "faces": "right" },
     { "name": "the opera", "kind": "opera", "min": [176, 3, 668], "max": [216, 22, 694], "faces": "up" },
     { "name": "the palace", "kind": "palace", "min": [164, 3, 546], "max": [228, 22, 574] },

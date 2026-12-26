@@ -32,5 +32,15 @@
       "lines": ["Every stone out here was a Pokémon's bed once. Or still is. Let's battle!", "I'll sleep on that one."],
       "sight": { "length": 9, "angle": 50 }
     }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "min": [-71.87, 26.01, -1137.3], "max": [-64.77, 32.5, -1130.2]},
+    {"name": "a fingerpost, 2 by the way", "min": [-52.91, 26.01, -1104.4], "max": [-52.71, 28.65, -1104.2]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "kind": "oldTower", "min": [-72.82, 26.0, -1138.25], "max": [-63.82, 32.55, -1129.25]},
+    {"name": "a fingerpost, 2 by the way", "kind": "signpost", "min": [-53.26, 26.0, -1104.75], "max": [-52.36, 28.7, -1103.85]}
   ]
 }

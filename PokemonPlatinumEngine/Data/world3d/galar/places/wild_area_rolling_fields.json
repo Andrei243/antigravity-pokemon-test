@@ -55,5 +55,21 @@
   "markers": [
     { "name": "zapdos_second", "at": [-110, 3.32, -350], "yaw": 90 },
     { "name": "zapdos_third", "at": [-124, 3.63, -324], "yaw": 90 }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a wind turbine, 1 by the way", "min": [-102.05, 3.09, -346.83], "max": [-99.55, 40.06, -344.33]},
+    {"name": "a wind turbine, 2 by the way", "min": [-89.56, 3.7, -371.49], "max": [-87.06, 42.35, -368.99]},
+    {"name": "a picnic table, 3 by the way", "min": [-81.99, 3.99, -372.19], "max": [-79.99, 4.88, -370.49]},
+    {"name": "a picnic table, 4 by the way", "min": [-78.59, 3.99, -372.19], "max": [-76.59, 4.88, -370.49]},
+    {"name": "a fingerpost, 5 by the way", "min": [-46.79, 4.99, -363.63], "max": [-46.59, 7.63, -363.43]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a wind turbine, 1 by the way", "kind": "windTurbine", "min": [-102.3, 3.08, -347.08], "max": [-99.3, 40.11, -344.08]},
+    {"name": "a wind turbine, 2 by the way", "kind": "windTurbine", "min": [-89.81, 3.69, -371.74], "max": [-86.81, 42.4, -368.74]},
+    {"name": "a picnic table, 3 by the way", "kind": "picnicTable", "min": [-82.04, 3.98, -372.24], "max": [-79.94, 4.93, -370.44]},
+    {"name": "a picnic table, 4 by the way", "kind": "picnicTable", "min": [-78.64, 3.98, -372.24], "max": [-76.54, 4.93, -370.44]},
+    {"name": "a fingerpost, 5 by the way", "kind": "signpost", "min": [-47.14, 4.98, -363.98], "max": [-46.24, 7.68, -363.08]}
   ]
 }

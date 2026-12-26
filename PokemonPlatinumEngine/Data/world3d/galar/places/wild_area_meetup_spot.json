@@ -26,6 +26,18 @@
     }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a picnic table, 1 by the way", "min": [18.02, 2.71, -357.09], "max": [20.02, 3.6, -355.39]},
+    {"name": "a picnic table, 2 by the way", "min": [21.42, 2.71, -357.09], "max": [23.42, 3.6, -355.39]},
+    {"name": "a picnic table, 3 by the way", "min": [-0.97, 3.07, -355.69], "max": [1.03, 3.96, -353.99]},
+    {"name": "a picnic table, 4 by the way", "min": [2.43, 3.07, -355.69], "max": [4.43, 3.96, -353.99]},
+    {"name": "a fingerpost, 5 by the way", "min": [17.03, 2.71, -344.4], "max": [17.23, 5.35, -344.2]},
+    {"name": "a bench, 6 by the way", "min": [28.89, 2.63, -350.83], "max": [30.79, 3.57, -350.23]},
+    {"name": "a bench, 7 by the way", "min": [-6.5, 3.12, -343.35], "max": [-5.9, 4.06, -341.45]},
+    {"name": "a bench, 8 by the way", "min": [-6.68, 2.98, -336.27], "max": [-6.08, 3.92, -334.37]},
+    {"name": "a lamp, 9 by the way", "min": [37.59, 2.42, -350.9], "max": [38.29, 6.06, -349.8]},
+    {"name": "a lamp, 10 by the way", "min": [-10.66, 3.41, -355.93], "max": [-9.56, 7.05, -355.23]},
+    {"name": "a lamp, 11 by the way", "min": [-4.29, 2.84, -322.49], "max": [-3.19, 6.48, -321.79]},
     { "name": "the Wild Area's station", "min": [-12, 2, -312], "max": [12, 8, -304], "building": { "kind": "terminal", "town": "galar", "sign": "WILD AREA STATION" } }
   ],
   "people": [
@@ -50,5 +62,19 @@
   "trees": [
     { "at": [-30, -312], "kind": "round" },
     { "at": [32, -314], "kind": "round", "size": 1.1 }
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a picnic table, 1 by the way", "kind": "picnicTable", "min": [17.97, 2.7, -357.14], "max": [20.07, 3.65, -355.34]},
+    {"name": "a picnic table, 2 by the way", "kind": "picnicTable", "min": [21.37, 2.7, -357.14], "max": [23.47, 3.65, -355.34]},
+    {"name": "a picnic table, 3 by the way", "kind": "picnicTable", "min": [-1.02, 3.06, -355.74], "max": [1.08, 4.01, -353.94]},
+    {"name": "a picnic table, 4 by the way", "kind": "picnicTable", "min": [2.38, 3.06, -355.74], "max": [4.48, 4.01, -353.94]},
+    {"name": "a fingerpost, 5 by the way", "kind": "signpost", "min": [16.68, 2.7, -344.75], "max": [17.58, 5.4, -343.85], "faces": "up"},
+    {"name": "a bench, 6 by the way", "kind": "bench", "min": [28.84, 2.62, -350.88], "max": [30.84, 3.62, -350.18]},
+    {"name": "a bench, 7 by the way", "kind": "bench", "min": [-6.55, 3.11, -343.4], "max": [-5.85, 4.11, -341.4], "faces": "right"},
+    {"name": "a bench, 8 by the way", "kind": "bench", "min": [-6.73, 2.97, -336.32], "max": [-6.03, 3.97, -334.32], "faces": "right"},
+    {"name": "a lamp, 9 by the way", "kind": "lamp", "min": [37.54, 2.41, -350.95], "max": [38.34, 6.11, -349.75]},
+    {"name": "a lamp, 10 by the way", "kind": "lamp", "min": [-10.71, 3.4, -355.98], "max": [-9.51, 7.1, -355.18], "faces": "right"},
+    {"name": "a lamp, 11 by the way", "kind": "lamp", "min": [-4.34, 2.83, -322.54], "max": [-3.14, 6.53, -321.74], "faces": "right"}
   ]
 }

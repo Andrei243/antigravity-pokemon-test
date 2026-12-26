@@ -738,21 +738,6 @@ internal static partial class OpenMonumentArt
             }
         });
 
-        /// <summary>A run of post-and-rail fence along the box's width: posts every two metres or so, two rails.</summary>
-        public void Fence()
-        {
-            float hw = w / 2f;
-            var wood = CTimberArt();
-            int posts = Math.Max(2, (int)MathF.Round(w / 2f) + 1);
-            for (int i = 0; i < posts; i++)
-            {
-                float x = -hw + 0.07f + i * (w - 0.14f) / (posts - 1);
-                Box(x - 0.07f, x + 0.07f, -0.2f, 1.15f, -0.07f, 0.07f, wood, wood, wood, White);
-            }
-            foreach (float y in new[] { 0.45f, 0.9f })
-                Box(-hw, hw, y, y + 0.1f, -0.03f, 0.03f, wood, wood, wood, White, bottom: true);
-        }
-
         /// <summary>A haystack round its pole: a rounded cone of hay, the pole's end standing out of its top.</summary>
         public void Haystack()
         {

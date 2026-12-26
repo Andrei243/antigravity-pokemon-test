@@ -94,6 +94,39 @@ public class OpenMonumentFlagTests
     }
 
     [Theory]
+    [InlineData(OpenMonumentKind.Windmill, "the windmill", 7, 14, 7)]
+    [InlineData(OpenMonumentKind.Windmill, "the wooden windmill", 7, 12, 7)]
+    [InlineData(OpenMonumentKind.WindTurbine, "the turbine", 3, 36, 3)]
+    [InlineData(OpenMonumentKind.OldTower, "the old tower", 6, 9, 6)]
+    [InlineData(OpenMonumentKind.WayShrine, "the shrine", 1.4, 3.2, 1.4)]
+    [InlineData(OpenMonumentKind.VineRow, "a row of vines", 12, 1.8, 0.9)]
+    [InlineData(OpenMonumentKind.Sunflowers, "the sunflowers", 5.2, 2, 5.2)]
+    [InlineData(OpenMonumentKind.HayBale, "a bale", 1.5, 1.4, 1.3)]
+    [InlineData(OpenMonumentKind.PicnicTable, "the table", 2.2, 0.8, 1.8)]
+    [InlineData(OpenMonumentKind.Beehives, "the hives", 4, 1.3, 1)]
+    [InlineData(OpenMonumentKind.WoodPile, "the woodpile", 3, 1.6, 1.1)]
+    [InlineData(OpenMonumentKind.Scarecrow, "the scarecrow", 1.6, 2.2, 0.6)]
+    [InlineData(OpenMonumentKind.StoneWall, "a wall", 4, 1.1, 0.7)]
+    [InlineData(OpenMonumentKind.Fence, "a fence", 4, 1.1, 0.4)]
+    [InlineData(OpenMonumentKind.Signpost, "a fingerpost", 1.2, 2.6, 1.2)]
+    public void WhatStandsAlongTheRoadsBuildsTheSameEveryTimeAndStaysLight(OpenMonumentKind kind, string name, double wide, double high, double deep)
+    {
+        MeshBuilder Built()
+        {
+            var mesh = new MeshBuilder();
+            OpenMonumentArt.Build(new OpenMonument(name, kind, OpenBox.Metres(name, 0, 0, 0, wide, high, deep), PokemonPlatinumEngine.Data.Direction.Down), new KitBuilder(new ArtSheet(), 1f), mesh, 0f);
+            return mesh;
+        }
+        var first = Built();
+        Assert.True(first.VertexCount > 0);
+        Assert.Equal(first.Vertices, Built().Vertices);
+        Assert.All(first.Vertices, v => Assert.True(float.IsFinite(v.X + v.Y + v.Z)));
+        // There are a thousand of them in the three regions: a sunflower patch, the heaviest, stays under a house's own count
+        Assert.True(first.VertexCount < 12000, $"{kind}: {first.VertexCount} vertices");
+        Assert.True(first.Vertices.Max(v => v.Y) > 0.4f, $"{kind} lies flat");
+    }
+
+    [Theory]
     [InlineData("the old forest's scene", 0)]
     [InlineData("the ploughman's scene", 1)]
     [InlineData("the ploughman's scene, blank", 1)]

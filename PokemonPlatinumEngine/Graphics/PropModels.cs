@@ -45,6 +45,8 @@ internal static class PropModels
     {
         kit.Origin = new Vector3(p.X, Relief.At(map, p.X + p.Width / 2f, p.Y + p.Depth / 2f), p.Y);
         int w = p.Width * 32, d = p.Depth * 32;
+        // A room that is stood in has its furniture modelled (style guide, "Rooms in the round")
+        if (kit.Sheet.FineBy > 1 && OpenWorld.OpenMonumentArt.BuildRoomPiece(kit, p, map)) return;
         // The museum's cases, the Game Corner's machines and the Villa's own pieces (plan 06 · R16b)
         if (PastimeArt.Builds(p))
         {

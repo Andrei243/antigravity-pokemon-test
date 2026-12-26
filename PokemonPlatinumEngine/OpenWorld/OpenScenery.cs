@@ -254,7 +254,29 @@ public enum OpenMonumentKind
     /// <summary>Blue crystals full of electricity, lit from inside.</summary>
     ChargedStone,
     /// <summary>The front of Mesagoza's academy, laid over the hall's façade: a gate tower with a deep arch, a round window and a clock under a glazed dome, a round tower at each end of the box, banners between.</summary>
-    AcademyFront
+    AcademyFront,
+    /// <summary>A windmill of four sails on its front, whitewashed, or of dark boards where its name says "wooden".</summary>
+    Windmill,
+    /// <summary>A white wind turbine, its tower as tall as its box but for thirteen metres of blade.</summary>
+    WindTurbine,
+    /// <summary>An old round watchtower fallen in on one side, its doorway in its front.</summary>
+    OldTower,
+    /// <summary>A wayside shrine: a carved oak post under a little roof, a sun on its board, a lantern.</summary>
+    WayShrine,
+    /// <summary>A row of vines on wires along the box's width.</summary>
+    VineRow,
+    /// <summary>A patch of sunflowers over the whole box, their heads turned the way it faces.</summary>
+    Sunflowers,
+    /// <summary>A round bale of straw on its side.</summary>
+    HayBale,
+    /// <summary>A picnic table with its benches, a cloth and a lunch.</summary>
+    PicnicTable,
+    /// <summary>A row of painted beehives on a stand.</summary>
+    Beehives,
+    /// <summary>Split logs stacked under a lean of shingles.</summary>
+    WoodPile,
+    /// <summary>A scarecrow in an old coat.</summary>
+    Scarecrow
 }
 
 /// <summary>

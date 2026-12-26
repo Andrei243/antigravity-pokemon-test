@@ -46,6 +46,12 @@
     }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a fingerpost, 1 by the way", "min": [-60.57, 12.01, -911.98], "max": [-60.37, 14.65, -911.78]},
+    {"name": "a woodpile, 2 by the way", "min": [186.75, 12.01, -927.56], "max": [189.85, 13.85, -926.46]},
+    {"name": "a woodpile, 3 by the way", "min": [220.07, 12.01, -930.44], "max": [223.17, 13.85, -929.34]},
+    {"name": "a bench, 4 by the way", "min": [-81.35, 12.01, -905.24], "max": [-79.45, 12.95, -904.64]},
+    {"name": "a bench, 5 by the way", "min": [-77.85, 12.01, -903.35], "max": [-75.95, 12.95, -902.75]},
     { "name": "Glaseado Gym", "min": [8, 51, -1112], "max": [40, 60, -1096], "building": { "kind": "gym", "town": "paldea", "sign": "GYM" } },
     { "name": "Glaseado's Pokémon Center", "min": [74, 51, -1110], "max": [88, 57.5, -1096], "building": { "kind": "pokemonCenter", "town": "paldea" } }
   ],
@@ -131,5 +137,13 @@
     { "at": [-60, -938], "kind": "pine" },
     { "at": [140, -938], "kind": "pine" },
     { "at": [220, -936], "kind": "pine", "size": 1.2 }
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a fingerpost, 1 by the way", "kind": "signpost", "min": [-60.92, 12.0, -912.33], "max": [-60.02, 14.7, -911.43]},
+    {"name": "a woodpile, 2 by the way", "kind": "woodPile", "min": [186.7, 12.0, -927.61], "max": [189.9, 13.9, -926.41]},
+    {"name": "a woodpile, 3 by the way", "kind": "woodPile", "min": [220.02, 12.0, -930.49], "max": [223.22, 13.9, -929.29]},
+    {"name": "a bench, 4 by the way", "kind": "bench", "min": [-81.4, 12.0, -905.29], "max": [-79.4, 13.0, -904.59], "faces": "up"},
+    {"name": "a bench, 5 by the way", "kind": "bench", "min": [-77.9, 12.0, -903.4], "max": [-75.9, 13.0, -902.7], "faces": "up"}
   ]
 }

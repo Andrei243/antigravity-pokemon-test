@@ -30,6 +30,12 @@ internal sealed class ArtSheet
 
     public int Height => Math.Max(4, shelfY + shelfHeight);
 
+    /// <summary>How many of its own texels the sheet lays down for one it is asked for: 1, or 4 in a room that is stood in, where whatever was painted at the field's size is drawn again with rounded outlines (<see cref="FineArt"/>).</summary>
+    public int FineBy { get; init; } = 1;
+
+    /// <summary>The sheet's width in the texels it is asked for.</summary>
+    public int Span { get; init; } = Width;
+
     /// <summary>Every painted face with its key, in the order they were painted.</summary>
     public IEnumerable<(string Key, PixelCanvas Canvas)> Faces
     {
@@ -43,13 +49,31 @@ internal sealed class ArtSheet
     public Art Paint(string key, int width, int height, Action<PixelCanvas> paint)
     {
         if (byKey.TryGetValue(key, out var found)) return found;
-        if (width < 1 || height < 1 || width + 2 > Width)
-            throw new ArgumentException($"Art '{key}' is {width}x{height}; a face must be 1 to {Width - 2} texels wide.");
+        if (width < 1 || height < 1 || width + 2 > Span)
+            throw new ArgumentException($"Art '{key}' is {width}x{height}; a face must be 1 to {Span - 2} texels wide.");
 
         var canvas = new PixelCanvas(width, height);
         paint(canvas);
+        return Place(key, width, height, canvas);
+    }
 
-        if (cursorX + width + 2 > Width)
+    /// <summary>
+    /// A face painted at the sheet's own fineness: <paramref name="width"/> and <paramref name="height"/> are what the sheet
+    /// lays down (both a multiple of four), a quarter of it what it is known by. On a plain sheet it is a face like any other.
+    /// </summary>
+    public Art PaintAt(string key, int width, int height, Action<PixelCanvas> paint)
+    {
+        if (byKey.TryGetValue(key, out var found)) return found;
+        if (width % 4 != 0 || height % 4 != 0) throw new ArgumentException($"Art '{key}' is {width}x{height}; a fine face's sides are multiples of four.");
+        var canvas = new PixelCanvas(width, height);
+        paint(canvas);
+        if (FineBy == 4) return Place(key, width / 4, height / 4, canvas);
+        return Place(key, width, height, canvas);
+    }
+
+    private Art Place(string key, int width, int height, PixelCanvas canvas)
+    {
+        if (cursorX + width + 2 > Span)
         {
             shelfY += shelfHeight;
             shelfHeight = 0;
@@ -129,6 +153,19 @@ internal sealed class ArtSheet
     /// <summary>The whole sheet: every face in its place, its edge texels repeated once all round.</summary>
     public PixelCanvas ToCanvas()
     {
+        if (FineBy > 1)
+        {
+            var big = new PixelCanvas(Span * FineBy, Height * FineBy);
+            System.Threading.Tasks.Parallel.ForEach(faces, face =>
+            {
+                var (_, r, c) = face;
+                if (c.Width == r.Width) c = FineArt.Upscale(c, FineBy);
+                for (int y = -FineBy; y < c.Height + FineBy; y++)
+                    for (int x = -FineBy; x < c.Width + FineBy; x++)
+                        big.SetRaw(r.X * FineBy + x, r.Y * FineBy + y, c.Get(Math.Clamp(x, 0, c.Width - 1), Math.Clamp(y, 0, c.Height - 1)));
+            });
+            return big;
+        }
         var sheet = new PixelCanvas(Width, Height);
         foreach (var (_, r, c) in faces)
             for (int y = -1; y <= r.Height; y++)

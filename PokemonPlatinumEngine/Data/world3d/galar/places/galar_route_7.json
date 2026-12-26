@@ -40,5 +40,31 @@
   "trees": [
     { "at": [152, -1164], "kind": "round", "size": 1.0 },
     { "at": [110, -1278], "kind": "round", "size": 1.1 }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a dry-stone wall, 1 by the way", "min": [127.04, 26.01, -1247.7], "max": [127.64, 26.95, -1243.8]},
+    {"name": "a dry-stone wall, 2 by the way", "min": [127.04, 26.01, -1251.7], "max": [127.64, 26.95, -1247.8]},
+    {"name": "a dry-stone wall, 3 by the way", "min": [127.04, 26.01, -1255.7], "max": [127.64, 26.95, -1251.8]},
+    {"name": "a dry-stone wall, 4 by the way", "min": [127.04, 26.01, -1259.7], "max": [127.64, 26.95, -1255.8]},
+    {"name": "a dry-stone wall, 5 by the way", "min": [127.04, 26.01, -1263.7], "max": [127.64, 26.95, -1259.8]},
+    {"name": "a dry-stone wall, 6 by the way", "min": [133.11, 26.01, -1270.52], "max": [133.71, 26.95, -1266.62]},
+    {"name": "a dry-stone wall, 7 by the way", "min": [133.11, 26.01, -1274.52], "max": [133.71, 26.95, -1270.62]},
+    {"name": "a dry-stone wall, 8 by the way", "min": [133.11, 26.01, -1278.52], "max": [133.71, 26.95, -1274.62]},
+    {"name": "a fingerpost, 9 by the way", "min": [127.21, 26.01, -1272.86], "max": [127.41, 28.65, -1272.66]},
+    {"name": "an old watchtower, 10 by the way", "min": [110.03, 26.01, -1261.86], "max": [117.13, 33.27, -1254.76]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a dry-stone wall, 1 by the way", "kind": "stoneWall", "min": [126.99, 26.0, -1247.75], "max": [127.69, 27.0, -1243.75], "faces": "right"},
+    {"name": "a dry-stone wall, 2 by the way", "kind": "stoneWall", "min": [126.99, 26.0, -1251.75], "max": [127.69, 27.0, -1247.75], "faces": "right"},
+    {"name": "a dry-stone wall, 3 by the way", "kind": "stoneWall", "min": [126.99, 26.0, -1255.75], "max": [127.69, 27.0, -1251.75], "faces": "right"},
+    {"name": "a dry-stone wall, 4 by the way", "kind": "stoneWall", "min": [126.99, 26.0, -1259.75], "max": [127.69, 27.0, -1255.75], "faces": "right"},
+    {"name": "a dry-stone wall, 5 by the way", "kind": "stoneWall", "min": [126.99, 26.0, -1263.75], "max": [127.69, 27.0, -1259.75], "faces": "right"},
+    {"name": "a dry-stone wall, 6 by the way", "kind": "stoneWall", "min": [133.06, 26.0, -1270.57], "max": [133.76, 27.0, -1266.57], "faces": "right"},
+    {"name": "a dry-stone wall, 7 by the way", "kind": "stoneWall", "min": [133.06, 26.0, -1274.57], "max": [133.76, 27.0, -1270.57], "faces": "right"},
+    {"name": "a dry-stone wall, 8 by the way", "kind": "stoneWall", "min": [133.06, 26.0, -1278.57], "max": [133.76, 27.0, -1274.57], "faces": "right"},
+    {"name": "a fingerpost, 9 by the way", "kind": "signpost", "min": [126.86, 26.0, -1273.21], "max": [127.76, 28.7, -1272.31], "faces": "right"},
+    {"name": "an old watchtower, 10 by the way", "kind": "oldTower", "min": [109.08, 26.0, -1262.81], "max": [118.08, 33.32, -1253.81], "faces": "right"}
   ]
 }

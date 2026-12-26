@@ -42,5 +42,15 @@
   "trees": [
     { "at": [-302, -604], "kind": "pine", "size": 0.9 },
     { "at": [-254, -606], "kind": "pine" }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "min": [-264.73, 18.01, -674.36], "max": [-257.63, 25.85, -667.26]},
+    {"name": "a fingerpost, 2 by the way", "min": [-293.92, 18.01, -686.28], "max": [-293.72, 20.65, -686.08]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "kind": "oldTower", "min": [-265.68, 18.0, -675.31], "max": [-256.68, 25.9, -666.31]},
+    {"name": "a fingerpost, 2 by the way", "kind": "signpost", "min": [-294.27, 18.0, -686.63], "max": [-293.37, 20.7, -685.73]}
   ]
 }

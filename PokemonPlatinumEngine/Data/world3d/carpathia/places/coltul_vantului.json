@@ -28,6 +28,27 @@
     }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a well, 1 by the way", "min": [-2.07, 95.93, 118.94], "max": [0.03, 98.77, 121.04]},
+    {"name": "a woodpile, 2 by the way", "min": [7.71, 95.67, 106.69], "max": [8.81, 97.51, 109.79]},
+    {"name": "a woodpile, 3 by the way", "min": [19.42, 96.01, 125.16], "max": [20.52, 97.85, 128.26]},
+    {"name": "a woodpile, 4 by the way", "min": [17.19, 96.01, 120.13], "max": [18.29, 97.85, 123.23]},
+    {"name": "a woodpile, 5 by the way", "min": [21.67, 96.01, 121.08], "max": [22.77, 97.85, 124.18]},
+    {"name": "a haystack, 6 by the way", "min": [-12.61, 95.61, 108.92], "max": [-10.01, 98.95, 111.52]},
+    {"name": "a haystack, 7 by the way", "min": [40.05, 96.01, 133.22], "max": [42.65, 99.35, 135.82]},
+    {"name": "a haystack, 8 by the way", "min": [38.76, 96.01, 137.46], "max": [41.36, 99.35, 140.06]},
+    {"name": "a fence, 9 by the way", "min": [9.32, 95.96, 116.1], "max": [9.72, 97.1, 120.0]},
+    {"name": "a fence, 10 by the way", "min": [10.42, 96.01, 119.95], "max": [10.82, 97.15, 123.85]},
+    {"name": "a fence, 11 by the way", "min": [11.52, 96.01, 123.79], "max": [11.92, 97.15, 127.69]},
+    {"name": "a fence, 12 by the way", "min": [5.23, 95.35, 106.13], "max": [5.63, 96.49, 110.03]},
+    {"name": "a fence, 13 by the way", "min": [7.02, 95.66, 109.7], "max": [7.42, 96.8, 113.6]},
+    {"name": "a fence, 14 by the way", "min": [8.81, 95.89, 113.28], "max": [9.21, 97.03, 117.18]},
+    {"name": "a lamp, 15 by the way", "min": [21.69, 102.97, 162.07], "max": [22.79, 106.61, 162.77]},
+    {"name": "a bench, 16 by the way", "min": [27.92, 96.01, 132.91], "max": [29.82, 96.95, 133.51]},
+    {"name": "a bench, 17 by the way", "min": [1.19, 95.98, 119.21], "max": [1.79, 96.92, 121.11]},
+    {"name": "a bench, 18 by the way", "min": [3.19, 96.01, 120.75], "max": [3.79, 96.95, 122.65]},
+    {"name": "a stall, 19 by the way", "min": [19.82, 96.01, 130.93], "max": [23.82, 98.95, 134.03]},
+    {"name": "a wayside shrine, 20 by the way", "min": [2.16, 96.01, 124.47], "max": [3.36, 99.35, 125.67]},
     { "name": "Colțul Vântului's Pokémon Center", "min": [-18, 95, 126], "max": [-6, 103, 140], "building": { "kind": "pokemoncenter", "town": "wooden" } },
     { "name": "Colțul Vântului Gym", "min": [28, 95, 114], "max": [42, 106, 132], "building": { "kind": "gym", "town": "wooden" } },
     { "name": "a log house west of the road", "min": [-14, 95, 113], "max": [-4, 102, 122], "building": { "kind": "house", "town": "wooden" } },
@@ -55,5 +76,29 @@
   "trees": [
     { "at": [-2, 130], "kind": "pine", "size": 0.9, "trunk": true },
     { "at": [24, 128], "kind": "pine", "size": 1.0, "trunk": true }
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a well, 1 by the way", "kind": "well", "min": [-2.22, 95.92, 118.79], "max": [0.18, 98.82, 121.19], "faces": "right"},
+    {"name": "a woodpile, 2 by the way", "kind": "woodPile", "min": [7.66, 95.66, 106.64], "max": [8.86, 97.56, 109.84], "faces": "left"},
+    {"name": "a woodpile, 3 by the way", "kind": "woodPile", "min": [19.37, 96.0, 125.11], "max": [20.57, 97.9, 128.31], "faces": "left"},
+    {"name": "a woodpile, 4 by the way", "kind": "woodPile", "min": [17.14, 96.0, 120.08], "max": [18.34, 97.9, 123.28], "faces": "left"},
+    {"name": "a woodpile, 5 by the way", "kind": "woodPile", "min": [21.62, 96.0, 121.03], "max": [22.82, 97.9, 124.23], "faces": "left"},
+    {"name": "a haystack, 6 by the way", "kind": "haystack", "min": [-12.81, 95.6, 108.72], "max": [-9.81, 99.0, 111.72], "faces": "right"},
+    {"name": "a haystack, 7 by the way", "kind": "haystack", "min": [39.85, 96.0, 133.02], "max": [42.85, 99.4, 136.02], "faces": "left"},
+    {"name": "a haystack, 8 by the way", "kind": "haystack", "min": [38.56, 96.0, 137.26], "max": [41.56, 99.4, 140.26], "faces": "left"},
+    {"name": "a fence, 9 by the way", "kind": "fence", "min": [9.27, 95.95, 116.05], "max": [9.77, 97.15, 120.05], "faces": "right"},
+    {"name": "a fence, 10 by the way", "kind": "fence", "min": [10.37, 96.0, 119.9], "max": [10.87, 97.2, 123.9], "faces": "right"},
+    {"name": "a fence, 11 by the way", "kind": "fence", "min": [11.47, 96.0, 123.74], "max": [11.97, 97.2, 127.74], "faces": "right"},
+    {"name": "a fence, 12 by the way", "kind": "fence", "min": [5.18, 95.34, 106.08], "max": [5.68, 96.54, 110.08], "faces": "right"},
+    {"name": "a fence, 13 by the way", "kind": "fence", "min": [6.97, 95.65, 109.65], "max": [7.47, 96.85, 113.65], "faces": "right"},
+    {"name": "a fence, 14 by the way", "kind": "fence", "min": [8.76, 95.88, 113.23], "max": [9.26, 97.08, 117.23], "faces": "right"},
+    {"name": "a lamp, 15 by the way", "kind": "lamp", "min": [21.64, 102.96, 162.02], "max": [22.84, 106.66, 162.82], "faces": "left"},
+    {"name": "a bench, 16 by the way", "kind": "bench", "min": [27.87, 96.0, 132.86], "max": [29.87, 97.0, 133.56]},
+    {"name": "a bench, 17 by the way", "kind": "bench", "min": [1.14, 95.97, 119.16], "max": [1.84, 96.97, 121.16], "faces": "right"},
+    {"name": "a bench, 18 by the way", "kind": "bench", "min": [3.14, 96.0, 120.7], "max": [3.84, 97.0, 122.7], "faces": "right"},
+    {"name": "a stall, 19 by the way", "kind": "marketStall", "min": [19.77, 96.0, 130.88], "max": [23.87, 99.0, 134.08]},
+    {"name": "a wayside shrine, 20 by the way", "kind": "wayShrine", "min": [2.11, 96.0, 124.42], "max": [3.41, 99.4, 125.72], "faces": "right"},
+    {"name": "a washing line, 21 by the way", "kind": "washingLine", "min": [32.7, 96.0, 142.8], "max": [37.7, 98.1, 143.6], "faces": "up"}
   ]
 }

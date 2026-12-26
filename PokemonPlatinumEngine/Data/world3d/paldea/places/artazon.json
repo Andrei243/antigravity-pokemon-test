@@ -30,6 +30,8 @@
     }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "beehives, 17 by the way", "min": [430.78, 12.01, -354.46], "max": [431.58, 13.15, -350.76]},
     // The town filled out (2026-12-25)
     {"name": "a house of the town, 1", "min": [414.0, 11.5, -313.0], "max": [424.0, 21.0, -303.0], "building": {"kind": "house", "town": "plaster", "storeys": 2, "faces": "up"}},
     {"name": "a house of the town, 2", "min": [399.0, 11.5, -340.0], "max": [409.0, 18.0, -330.0], "building": {"kind": "house", "town": "parkside", "storeys": 1}},
@@ -110,6 +112,24 @@
     { "at": [470, -276], "kind": "round", "size": 1.1 }
   ],
   "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "sunflowers, 1 by the way", "kind": "sunflowers", "min": [360.47, 12.0, -295.02], "max": [365.67, 14.0, -289.82], "faces": "up"},
+    {"name": "sunflowers, 2 by the way", "kind": "sunflowers", "min": [360.47, 12.0, -289.82], "max": [365.67, 14.0, -284.62], "faces": "up"},
+    {"name": "sunflowers, 3 by the way", "kind": "sunflowers", "min": [365.67, 12.0, -295.02], "max": [370.87, 14.0, -289.82], "faces": "up"},
+    {"name": "sunflowers, 4 by the way", "kind": "sunflowers", "min": [365.67, 12.0, -289.82], "max": [370.87, 14.0, -284.62], "faces": "up"},
+    {"name": "sunflowers, 5 by the way", "kind": "sunflowers", "min": [370.87, 12.0, -295.02], "max": [376.07, 14.0, -289.82], "faces": "up"},
+    {"name": "sunflowers, 6 by the way", "kind": "sunflowers", "min": [370.87, 12.0, -289.82], "max": [376.07, 14.0, -284.62], "faces": "up"},
+    {"name": "sunflowers, 7 by the way", "kind": "sunflowers", "min": [365.61, 12.0, -307.11], "max": [370.81, 14.0, -301.91], "faces": "up"},
+    {"name": "sunflowers, 8 by the way", "kind": "sunflowers", "min": [365.61, 12.0, -301.91], "max": [370.81, 14.0, -296.71], "faces": "up"},
+    {"name": "sunflowers, 9 by the way", "kind": "sunflowers", "min": [370.81, 12.0, -307.11], "max": [376.01, 14.0, -301.91], "faces": "up"},
+    {"name": "sunflowers, 10 by the way", "kind": "sunflowers", "min": [370.81, 12.0, -301.91], "max": [376.01, 14.0, -296.71], "faces": "up"},
+    {"name": "sunflowers, 11 by the way", "kind": "sunflowers", "min": [376.01, 12.0, -307.11], "max": [381.21, 14.0, -301.91], "faces": "up"},
+    {"name": "sunflowers, 12 by the way", "kind": "sunflowers", "min": [376.01, 12.0, -301.91], "max": [381.21, 14.0, -296.71], "faces": "up"},
+    {"name": "sunflowers, 13 by the way", "kind": "sunflowers", "min": [434.42, 12.0, -296.36], "max": [439.62, 14.0, -291.16], "faces": "up"},
+    {"name": "sunflowers, 14 by the way", "kind": "sunflowers", "min": [434.42, 12.0, -291.16], "max": [439.62, 14.0, -285.96], "faces": "up"},
+    {"name": "sunflowers, 15 by the way", "kind": "sunflowers", "min": [439.62, 12.2, -296.36], "max": [444.82, 14.2, -291.16], "faces": "up"},
+    {"name": "sunflowers, 16 by the way", "kind": "sunflowers", "min": [439.62, 12.0, -291.16], "max": [444.82, 14.0, -285.96], "faces": "up"},
+    {"name": "beehives, 17 by the way", "kind": "beehives", "min": [430.73, 12.0, -354.51], "max": [431.63, 13.2, -350.71], "faces": "right"},
     // The town filled out (2026-12-25)
     {"name": "the fountain 1", "kind": "fountain", "min": [395.9, 12.0, -314.79], "max": [402.9, 17.0, -307.79]},
     {"name": "a stall 2", "kind": "marketStall", "min": [430.93, 12.0, -343.29], "max": [435.03, 15.0, -340.09]},

@@ -259,7 +259,8 @@ internal static class CharacterFiles
         if (s.Mustache) body.Add("face.Mustache");
         if (s.Beard) body.Add("face.Beard");
         if (s.BushyBrows) body.Add("face.BushyBrows");
-        if (s.Blush) body.Add("face.Blush");
+        // (a grown face blushes in its own skin, FaceShape.Flush)
+        if (s.Blush && s.Kit != Data.CharacterKit.Grown) body.Add("face.Blush");
 
         var clothes = new List<string>();
         if (s.Hat != Headwear.None) clothes.Add("hat." + s.Hat);

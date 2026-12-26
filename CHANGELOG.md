@@ -4,6 +4,11 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Homes, shops, Pokémon Centers and laboratories in Paldea, Galar and Carpathia are modelled inside, no longer pixel art: turned table legs, plump sofas, shelves of real books, curtains, staircases with banisters, carpets and tiles in each region's own patterns.
+- The roads of Paldea, Galar and Carpathia have come to life: windmills, vineyards, fields of sunflowers, old watchtowers, wind turbines, dry-stone walls, fences, picnic tables, beehives and wayside shrines, over a thousand things in all.
+- Carpathia's villages have grown: forty-odd new houses, wells, woodpiles, haystacks, washing lines and lamps.
+- Paths, beaches and snowfields in the open regions end in natural, wandering edges instead of ruled lines; bushes grow in thickets, ivy hangs in ragged drapes, and the grass is a warmer green.
+- Faces are softer: cheeks blush in the skin itself, brows are fuller, mouths cleaner; rucksack straps lie flat over the clothes.
 - The picture is sharp on large screens: dynamic resolution no longer halves the picture for no reason, and the open regions are drawn in up to 2560×1440 and enlarged cleanly (they could be as low as 960×540 on a 4K screen).
 - Mesagoza's academy looks the part: a gate tower with a clock and a glazed dome, corner towers and banners.
 - Town squares are paved with stones of many sizes and tones, fountains really pour, and planters, flower beds, lamps, benches and market stalls are made anew.

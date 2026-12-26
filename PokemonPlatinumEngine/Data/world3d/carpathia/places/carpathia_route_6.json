@@ -31,5 +31,19 @@
       "lines": ["My little ones were born in the snow on the west side. They're tougher than they look!", "Tougher than they look, and softer than you. I'll get them a blanket."],
       "sight": { "length": 9, "angle": 50 }
     }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "min": [-597.73, 62.92, -43.28], "max": [-590.63, 68.97, -36.18]},
+    {"name": "a wayside shrine, 2 by the way", "min": [-634.53, 64.01, -110.84], "max": [-633.33, 67.35, -109.64]},
+    {"name": "a fingerpost, 3 by the way", "min": [-627.72, 63.96, -100.74], "max": [-627.52, 66.6, -100.54]},
+    {"name": "a woodpile, 4 by the way", "min": [-653.59, 64.01, -110.26], "max": [-652.49, 65.85, -107.16]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "kind": "oldTower", "min": [-598.68, 62.91, -44.23], "max": [-589.68, 69.02, -35.23], "faces": "up"},
+    {"name": "a wayside shrine, 2 by the way", "kind": "wayShrine", "min": [-634.58, 64.0, -110.89], "max": [-633.28, 67.4, -109.59], "faces": "left"},
+    {"name": "a fingerpost, 3 by the way", "kind": "signpost", "min": [-628.07, 63.95, -101.09], "max": [-627.17, 66.65, -100.19], "faces": "left"},
+    {"name": "a woodpile, 4 by the way", "kind": "woodPile", "min": [-653.64, 64.0, -110.31], "max": [-652.44, 65.9, -107.11], "faces": "right"}
   ]
 }

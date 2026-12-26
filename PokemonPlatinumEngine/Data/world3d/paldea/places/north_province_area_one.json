@@ -24,6 +24,23 @@
   ],
   // The Zero Gate's hall, built against the hills that wall the Great Crater off from the valley's east side
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "min": [-88.57, 12.01, -815.72], "max": [-81.47, 20.05, -808.62]},
+    {"name": "a dry-stone wall, 2 by the way", "min": [-107.69, 12.01, -852.15], "max": [-107.09, 12.95, -848.25]},
+    {"name": "a dry-stone wall, 3 by the way", "min": [-107.37, 12.01, -856.14], "max": [-106.77, 12.95, -852.24]},
+    {"name": "a dry-stone wall, 4 by the way", "min": [-107.05, 12.01, -860.13], "max": [-106.45, 12.95, -856.23]},
+    {"name": "a dry-stone wall, 5 by the way", "min": [-106.73, 12.01, -864.11], "max": [-106.13, 12.95, -860.21]},
+    {"name": "a dry-stone wall, 6 by the way", "min": [-106.42, 12.01, -868.1], "max": [-105.82, 12.95, -864.2]},
+    {"name": "a dry-stone wall, 7 by the way", "min": [-106.1, 12.01, -872.09], "max": [-105.5, 12.95, -868.19]},
+    {"name": "a dry-stone wall, 8 by the way", "min": [-105.78, 12.01, -876.07], "max": [-105.18, 12.95, -872.17]},
+    {"name": "a dry-stone wall, 9 by the way", "min": [-105.46, 12.01, -880.06], "max": [-104.86, 12.95, -876.16]},
+    {"name": "a dry-stone wall, 10 by the way", "min": [-97.94, 12.01, -794.8], "max": [-97.34, 12.95, -790.9]},
+    {"name": "a dry-stone wall, 11 by the way", "min": [-98.21, 12.01, -798.79], "max": [-97.61, 12.95, -794.89]},
+    {"name": "a dry-stone wall, 12 by the way", "min": [-98.47, 12.01, -802.78], "max": [-97.87, 12.95, -798.88]},
+    {"name": "a fingerpost, 13 by the way", "min": [-97.01, 12.01, -746.09], "max": [-96.81, 14.65, -745.89]},
+    {"name": "a woodpile, 14 by the way", "min": [-91.1, 12.01, -787.7], "max": [-90.0, 13.85, -784.6]},
+    {"name": "a picnic table, 15 by the way", "min": [-114.44, 12.01, -784.48], "max": [-112.74, 12.9, -782.48]},
+    {"name": "a picnic table, 16 by the way", "min": [-114.44, 12.01, -781.08], "max": [-112.74, 12.9, -779.08]},
     { "name": "the Zero Gate", "min": [-75, 11.5, -788], "max": [-61, 21, -770], "building": { "kind": "hall", "town": "paldea", "sign": "ZERO GATE", "storeys": 2 } }
   ],
   // Its Tera crystal (plan 34 · PD7): stepping to it looks in; a lit crystal's boss may be raided
@@ -95,5 +112,24 @@
   // A waterfall down the cliff behind its pool
   "air": [
     {"name": "fall_2", "kind": "Waterfall", "at": [-66, 11.82, -884], "size": 1.02}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "kind": "oldTower", "min": [-89.52, 12.0, -816.67], "max": [-80.52, 20.1, -807.67], "faces": "left"},
+    {"name": "a dry-stone wall, 2 by the way", "kind": "stoneWall", "min": [-107.74, 12.0, -852.2], "max": [-107.04, 13.0, -848.2], "faces": "right"},
+    {"name": "a dry-stone wall, 3 by the way", "kind": "stoneWall", "min": [-107.42, 12.0, -856.19], "max": [-106.72, 13.0, -852.19], "faces": "right"},
+    {"name": "a dry-stone wall, 4 by the way", "kind": "stoneWall", "min": [-107.1, 12.0, -860.18], "max": [-106.4, 13.0, -856.18], "faces": "right"},
+    {"name": "a dry-stone wall, 5 by the way", "kind": "stoneWall", "min": [-106.78, 12.0, -864.16], "max": [-106.08, 13.0, -860.16], "faces": "right"},
+    {"name": "a dry-stone wall, 6 by the way", "kind": "stoneWall", "min": [-106.47, 12.0, -868.15], "max": [-105.77, 13.0, -864.15], "faces": "right"},
+    {"name": "a dry-stone wall, 7 by the way", "kind": "stoneWall", "min": [-106.15, 12.0, -872.14], "max": [-105.45, 13.0, -868.14], "faces": "right"},
+    {"name": "a dry-stone wall, 8 by the way", "kind": "stoneWall", "min": [-105.83, 12.0, -876.12], "max": [-105.13, 13.0, -872.12], "faces": "right"},
+    {"name": "a dry-stone wall, 9 by the way", "kind": "stoneWall", "min": [-105.51, 12.0, -880.11], "max": [-104.81, 13.0, -876.11], "faces": "right"},
+    {"name": "a dry-stone wall, 10 by the way", "kind": "stoneWall", "min": [-97.99, 12.0, -794.85], "max": [-97.29, 13.0, -790.85], "faces": "right"},
+    {"name": "a dry-stone wall, 11 by the way", "kind": "stoneWall", "min": [-98.26, 12.0, -798.84], "max": [-97.56, 13.0, -794.84], "faces": "right"},
+    {"name": "a dry-stone wall, 12 by the way", "kind": "stoneWall", "min": [-98.52, 12.0, -802.83], "max": [-97.82, 13.0, -798.83], "faces": "right"},
+    {"name": "a fingerpost, 13 by the way", "kind": "signpost", "min": [-97.36, 12.0, -746.44], "max": [-96.46, 14.7, -745.54], "faces": "left"},
+    {"name": "a woodpile, 14 by the way", "kind": "woodPile", "min": [-91.15, 12.0, -787.75], "max": [-89.95, 13.9, -784.55], "faces": "left"},
+    {"name": "a picnic table, 15 by the way", "kind": "picnicTable", "min": [-114.49, 12.0, -784.53], "max": [-112.69, 12.95, -782.43], "faces": "right"},
+    {"name": "a picnic table, 16 by the way", "kind": "picnicTable", "min": [-114.49, 12.0, -781.13], "max": [-112.69, 12.95, -779.03], "faces": "right"}
   ]
 }

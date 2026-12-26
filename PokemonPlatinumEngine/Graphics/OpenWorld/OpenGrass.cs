@@ -102,10 +102,10 @@ internal static class OpenGrass
     /// <summary>The tufts' colours, root and tip, by look (style guide, "Open world": the covers' own marks).</summary>
     public static (Color Root, Color Tip) ColoursOf(int variant) => variant switch
     {
-        1 => (new Color(92, 164, 78, 255), new Color(146, 216, 112, 255)),
-        2 => (new Color(58, 128, 66, 255), new Color(108, 186, 98, 255)),
+        1 => (new Color(104, 154, 68, 255), new Color(164, 206, 104, 255)),
+        2 => (new Color(66, 116, 56, 255), new Color(124, 174, 88, 255)),
         3 => (new Color(104, 136, 86, 255), new Color(160, 190, 128, 255)),
-        _ => (new Color(78, 152, 72, 255), new Color(132, 208, 104, 255))
+        _ => (new Color(88, 140, 62, 255), new Color(150, 196, 94, 255))
     };
 
     /// <summary>Whether a point stands under the chunk's water, or within a few centimetres of its surface (the bake's 2 m cells).</summary>

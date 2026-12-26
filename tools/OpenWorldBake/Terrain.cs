@@ -250,8 +250,14 @@ public sealed class TerrainWorld
                 if (paint.Underground && paint.Holds(p, walkable)) return paint.Cover;
             return walkable ? Cover.CaveFloor : (n.Y < -0.2 ? Cover.RockDark : Cover.Rock);
         }
+        // What lies on the land by nature has no ruled edge: a snowfield's, a beach's or a path's border wanders by noise,
+        // a wide one by some two metres and a path's by half of one. Made ground (paving, a climbable face) keeps its own
+        double wx = Noise.Smooth(p.X / 9, p.Z / 9, 5201) - 0.5, wz = Noise.Smooth(p.X / 9, p.Z / 9, 5202) - 0.5;
+        double fx = Noise.Smooth(p.X / 2.6, p.Z / 2.6, 5203) - 0.5, fz = Noise.Smooth(p.X / 2.6, p.Z / 2.6, 5204) - 0.5;
+        var wide = new D3(p.X + wx * 5 + fx * 1.4, p.Y, p.Z + wz * 5 + fz * 1.4);
+        double pathX = p.X + wx * 0.9 + fx * 0.9, pathZ = p.Z + wz * 0.9 + fz * 0.9;
         foreach (var paint in Paint)
-            if (paint.Holds(p, walkable))
+            if (paint.Holds(paint.Cover is Cover.Paving or Cover.ClimbableRock or Cover.Rock or Cover.RockDark ? p : wide, walkable))
             {
                 // In wild land a painted floor stops at the foot of a face: no cliff of sand, grass or paving
                 if (Wilds != null && !walkable && (n.Y < 0.55 || paint.Cover != Cover.Snow) && paint.Cover is not (Cover.ClimbableRock or Cover.Rock or Cover.RockDark)) break;
@@ -259,9 +265,9 @@ public sealed class TerrainWorld
             }
         if (!walkable) return n.Y < 0.45 ? Cover.RockDark : Cover.Rock;
         foreach (var road in Roads)
-            if (road.DistanceXZ(p.X, p.Z) < road.HalfWidth) return Cover.Path;
+            if (road.DistanceXZ(pathX, pathZ) < road.HalfWidth) return Cover.Path;
         foreach (var road in GradedRoads)
-            if (road.Covers(p.X, p.Z)) return road.Surface;
+            if (road.Surface == Cover.Paving ? road.Covers(p.X, p.Z) : road.Covers(pathX, pathZ)) return road.Surface;
         if (Water.Count > 0 && WaterAt(p.X, p.Z) is { } level && p.Y < level + Shore) return p.Y < level - 1 ? Cover.Mud : Cover.Sand;
         if (p.Y > SnowAbove) return Cover.Snow;
         if (p.Y > HighlandAbove) return Cover.Highland;

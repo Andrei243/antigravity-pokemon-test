@@ -864,7 +864,18 @@
               "SpiceBush",
               "Torch",
               "ChargedStone",
-              "AcademyFront"
+              "AcademyFront",
+              "Windmill",
+              "WindTurbine",
+              "OldTower",
+              "WayShrine",
+              "VineRow",
+              "Sunflowers",
+              "HayBale",
+              "PicnicTable",
+              "Beehives",
+              "WoodPile",
+              "Scarecrow"
             ]
           },
           "min": {

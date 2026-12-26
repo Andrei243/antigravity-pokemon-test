@@ -26,5 +26,19 @@
       "name": "hiker_hairpins", "at": [-196, 47, -18], "yaw": 180, "look": "hiker", "displayName": "Hiker",
       "lines": ["Take the hairpins slowly. The road goes on over the pass to the high town, but there's a dome on the first bend that's worth the climb."]
     }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a wayside shrine, 1 by the way", "min": [-197.35, 48.43, -3.61], "max": [-196.15, 51.77, -2.41]},
+    {"name": "a haystack, 2 by the way", "min": [-205.8, 32.03, -94.97], "max": [-203.2, 35.37, -92.37]},
+    {"name": "a haystack, 3 by the way", "min": [-208.98, 31.98, -77.84], "max": [-206.38, 35.32, -75.24]},
+    {"name": "a fingerpost, 4 by the way", "min": [-132.59, 55.19, -32.34], "max": [-132.39, 57.83, -32.14]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a wayside shrine, 1 by the way", "kind": "wayShrine", "min": [-197.4, 48.42, -3.66], "max": [-196.1, 51.82, -2.36], "faces": "up"},
+    {"name": "a haystack, 2 by the way", "kind": "haystack", "min": [-206.0, 32.02, -95.17], "max": [-203.0, 35.42, -92.17]},
+    {"name": "a haystack, 3 by the way", "kind": "haystack", "min": [-209.18, 31.97, -78.04], "max": [-206.18, 35.37, -75.04]},
+    {"name": "a fingerpost, 4 by the way", "kind": "signpost", "min": [-132.94, 55.18, -32.69], "max": [-132.04, 57.88, -31.79]}
   ]
 }

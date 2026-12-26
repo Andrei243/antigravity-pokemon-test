@@ -26,10 +26,10 @@ internal static class OpenClutter
 
     public static readonly int Kinds = Enum.GetValues<OpenClutterKind>().Length;
 
-    /// <summary>A thicket's square, in metres: three in ten of them are thick, the rest nearly open.</summary>
-    private const float Thicket = 17f;
+    /// <summary>How far apart thickets gather, in metres: between them the ground is nearly open.</summary>
+    private const float Thicket = 15f;
 
-    // What a square metre of each cover holds, in a thicket (an open square has a sixth of it)
+    // What a square metre of each cover holds, in a thicket (half as much again in its heart, a twentieth in the open)
     private static readonly (OpenClutterKind Kind, float Density, float Least, float Most)[] grass =
         { (OpenClutterKind.Bush, 0.020f, 0.8f, 1.5f), (OpenClutterKind.FlowerBush, 0.012f, 0.7f, 1.2f), (OpenClutterKind.GorseBush, 0.008f, 0.8f, 1.4f), (OpenClutterKind.Stones, 0.010f, 0.7f, 1.3f) };
     private static readonly (OpenClutterKind, float, float, float)[] deep =
@@ -79,7 +79,11 @@ internal static class OpenClutter
                 var n = cross / (2f * area);
                 float outward = MathF.Atan2(n.X, n.Z);
                 if (roll < 0.0016f) pieces.Add(new OpenClutterPiece(at - n * 0.5f, OpenClutterKind.Crag, yaw, 0.7f + 1.1f * share));
-                else if (roll < 0.0016f + 0.020f * (Thick(at, 0x77u) ? 1.6f : 0.3f)) pieces.Add(new OpenClutterPiece(at + n * 0.05f, OpenClutterKind.Ivy, outward, 0.9f + 0.9f * share));
+                else
+                {
+                    float ivy = Drift(at.X + at.Y * 0.31f, at.Z - at.Y * 0.47f, 11f, 0x77u) - 0.60f;
+                    if (ivy > 0f && roll < 0.0016f + 0.13f * ivy) pieces.Add(new OpenClutterPiece(at + n * 0.05f, OpenClutterKind.Ivy, outward, 0.55f + 2.2f * MathF.Min(0.4f, ivy) + 0.6f * share));
+                }
                 continue;
             }
             if (up < 0.80f) continue;
@@ -100,7 +104,7 @@ internal static class OpenClutter
                 if (roll < 0.16f) pieces.Add(new OpenClutterPiece(at - new Vector3(0, 0.05f, 0), OpenClutterKind.Reeds, yaw, 0.7f + 0.6f * share));
                 continue;
             }
-            float much = Thick(at, 0x33u) ? 1f : 0.16f, sum = 0f;
+            float drift = Drift(at.X, at.Z, Thicket, 0x33u), much = 0.06f + 1.5f * Math.Clamp((drift - 0.56f) / 0.2f, 0f, 1f), sum = 0f;
             foreach (var (kind, density, least, most) in table)
             {
                 sum += density * much;
@@ -115,8 +119,18 @@ internal static class OpenClutter
     /// <summary>How large a piece is drawn at a distance from the eye.</summary>
     public static float Shown(float distance) => distance >= Reach ? 0f : Math.Clamp((Reach - distance) / Fade, 0f, 1f);
 
-    private static bool Thick(Vector3 at, uint salt) =>
-        (SplitMix.Mix(salt, (uint)(int)MathF.Floor(at.X / Thicket), (uint)(int)MathF.Floor(at.Z / Thicket)) & 0xFF) < 78;
+    /// <summary>A smooth noise of the place, nought to one, a hill of it some <paramref name="wide"/> metres across: where a thicket or a cliff's ivy gathers and how it thins to its edge.</summary>
+    private static float Drift(float x, float z, float wide, uint salt)
+    {
+        static float Of(float x, float z, uint salt)
+        {
+            float fx = MathF.Floor(x), fz = MathF.Floor(z), u = x - fx, v = z - fz;
+            u = u * u * (3f - 2f * u); v = v * v * (3f - 2f * v);
+            float At(int i, int k) => (SplitMix.Mix(salt, (uint)((int)fx + i), (uint)((int)fz + k)) & 0xFFFF) / 65535f;
+            return (At(0, 0) * (1f - u) + At(1, 0) * u) * (1f - v) + (At(0, 1) * (1f - u) + At(1, 1) * u) * v;
+        }
+        return 0.7f * Of(x / wide, z / wide, salt) + 0.3f * Of(x / wide * 2.7f, z / wide * 2.7f, salt + 1u);
+    }
 
     // 1 under water, 0 on the shore just over it, −1 away from any
     private static int Shore(BakedChunk chunk, Vector3 at)

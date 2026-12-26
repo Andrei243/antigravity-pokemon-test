@@ -65,7 +65,8 @@ internal sealed record FaceShape
             EyeSize = f.EyeSize * grown + D(0.07f) - 0.05f * man, EyeTall = f.EyeTall * grown + D(0.09f) - 0.05f * man, EyeTilt = f.EyeTilt * grown + D(0.05f), EyeApart = D(0.02f),
             Ridge = f.Ridge * grown + 0.018f * man + D(0.01f), BrowHigh = f.BrowHigh * grown + D(0.03f), Forehead = f.Forehead + D(0.04f) + 0.02f * man,
             MouthWide = f.MouthWide * grown + D(0.12f), MouthLow = f.MouthLow * grown + D(0.02f), Lips = f.Lips + D(0.22f),
-            Flush = 1f + D(0.5f), Stubble = man >= 1f && !s.Beard && draws.Float() < 0.45f ? 0.35f + 0.5f * draws.Float() : 0f
+            // (a grown face that blushes is one whose own skin is warmer: a patch laid on it had an edge)
+            Flush = 1f + D(0.5f) + (s.Blush ? 0.8f : 0f), Stubble = man >= 1f && !s.Beard && draws.Float() < 0.45f ? 0.35f + 0.5f * draws.Float() : 0f
         };
     }
 

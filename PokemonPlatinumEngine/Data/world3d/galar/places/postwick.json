@@ -33,6 +33,16 @@
     { "name": "weald_gate", "box": { "min": [-62, -1, 14], "max": [-53, 4, 26] }, "script": "WealdGate" }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a dry-stone wall, 1 by the way", "min": [7.54, 0.33, 23.7], "max": [11.44, 1.27, 24.3]},
+    {"name": "a dry-stone wall, 2 by the way", "min": [11.25, 0.28, 22.18], "max": [15.15, 1.22, 22.78]},
+    {"name": "a dry-stone wall, 3 by the way", "min": [14.95, 0.31, 20.67], "max": [18.85, 1.25, 21.27]},
+    {"name": "a dry-stone wall, 4 by the way", "min": [4.62, 0.31, 25.33], "max": [8.52, 1.25, 25.93]},
+    {"name": "a dry-stone wall, 5 by the way", "min": [8.32, 0.25, 23.82], "max": [12.22, 1.19, 24.42]},
+    {"name": "a dry-stone wall, 6 by the way", "min": [12.02, 0.26, 22.3], "max": [15.92, 1.2, 22.9]},
+    {"name": "a haystack, 7 by the way", "min": [14.65, 0.19, 43.47], "max": [17.25, 3.53, 46.07]},
+    {"name": "a haystack, 8 by the way", "min": [-13.07, 0.29, 0.04], "max": [-10.47, 3.63, 2.64]},
+    {"name": "beehives, 9 by the way", "min": [-29.53, 0.43, 42.68], "max": [-25.83, 1.57, 43.48]},
     { "name": "the player's house", "min": [-31, -1, 11], "max": [-19, 6, 19], "building": { "kind": "house", "town": "galar", "storeys": 2 } },
     { "name": "Hop's house", "min": [20, -1, -12], "max": [32, 6, -3], "building": { "kind": "house", "town": "galar", "storeys": 2 } },
     // The village made fuller (2026-12-19): neighbours' cottages along the lane, a farmhouse and its barn by the
@@ -55,6 +65,16 @@
     { "name": "the hedge before the cottage in the bend, east", "min": [-1.5, 0, 11.4], "max": [3.0, 1.6, 12.4] }
   ],
   "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a dry-stone wall, 1 by the way", "kind": "stoneWall", "min": [7.49, 0.32, 23.65], "max": [11.49, 1.32, 24.35]},
+    {"name": "a dry-stone wall, 2 by the way", "kind": "stoneWall", "min": [11.2, 0.27, 22.13], "max": [15.2, 1.27, 22.83]},
+    {"name": "a dry-stone wall, 3 by the way", "kind": "stoneWall", "min": [14.9, 0.3, 20.62], "max": [18.9, 1.3, 21.32]},
+    {"name": "a dry-stone wall, 4 by the way", "kind": "stoneWall", "min": [4.57, 0.3, 25.28], "max": [8.57, 1.3, 25.98]},
+    {"name": "a dry-stone wall, 5 by the way", "kind": "stoneWall", "min": [8.27, 0.24, 23.77], "max": [12.27, 1.24, 24.47]},
+    {"name": "a dry-stone wall, 6 by the way", "kind": "stoneWall", "min": [11.97, 0.25, 22.25], "max": [15.97, 1.25, 22.95]},
+    {"name": "a haystack, 7 by the way", "kind": "haystack", "min": [14.45, 0.18, 43.27], "max": [17.45, 3.58, 46.27], "faces": "up"},
+    {"name": "a haystack, 8 by the way", "kind": "haystack", "min": [-13.27, 0.28, -0.16], "max": [-10.27, 3.68, 2.84]},
+    {"name": "beehives, 9 by the way", "kind": "beehives", "min": [-29.58, 0.42, 42.63], "max": [-25.78, 1.62, 43.53], "faces": "up"},
     // Town pieces (style guide, "Monuments", "Town pieces")
     { "name": "the well", "kind": "well", "min": [5.8, 0, 12.8], "max": [8.2, 3, 15.2] },
     { "name": "the cart by the barn", "kind": "cart", "min": [44, 0, -4], "max": [48.5, 2.5, -2], "faces": "right" },

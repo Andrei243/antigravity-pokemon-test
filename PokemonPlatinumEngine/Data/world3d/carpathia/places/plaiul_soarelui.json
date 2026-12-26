@@ -23,6 +23,24 @@
     { "name": "the_stall_at_noon", "cylinder": { "at": [-84, 36], "radius": 4, "bottom": 67, "top": 75 }, "script": "EmptyStall" }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a fence, 1 by the way", "min": [-89.21, 70.16, 57.71], "max": [-85.31, 71.3, 58.11]},
+    {"name": "a fence, 2 by the way", "min": [-85.35, 70.28, 58.76], "max": [-81.45, 71.42, 59.16]},
+    {"name": "a fence, 3 by the way", "min": [-81.49, 70.35, 59.81], "max": [-77.59, 71.49, 60.21]},
+    {"name": "a fence, 4 by the way", "min": [-77.63, 70.3, 60.86], "max": [-73.73, 71.44, 61.26]},
+    {"name": "a fence, 5 by the way", "min": [-85.62, 70.12, 50.34], "max": [-81.72, 71.26, 50.74]},
+    {"name": "a fence, 6 by the way", "min": [-81.76, 70.06, 51.39], "max": [-77.86, 71.2, 51.79]},
+    {"name": "a fence, 7 by the way", "min": [-77.9, 70.15, 52.44], "max": [-74.0, 71.29, 52.84]},
+    {"name": "a haystack, 8 by the way", "min": [-89.82, 69.96, 63.45], "max": [-87.22, 73.3, 66.05]},
+    {"name": "a haystack, 9 by the way", "min": [-98.11, 69.89, 70.12], "max": [-95.51, 73.23, 72.72]},
+    {"name": "a haystack, 10 by the way", "min": [-132.72, 70.01, 60.03], "max": [-130.12, 73.35, 62.63]},
+    {"name": "a haystack, 11 by the way", "min": [-120.69, 69.32, 67.35], "max": [-118.09, 72.66, 69.95]},
+    {"name": "a wayside shrine, 12 by the way", "min": [-115.03, 70.01, 39.28], "max": [-113.83, 73.35, 40.48]},
+    {"name": "a woodpile, 13 by the way", "min": [-118.23, 69.85, 29.6], "max": [-117.13, 71.69, 32.7]},
+    {"name": "a woodpile, 14 by the way", "min": [-122.19, 69.94, 63.01], "max": [-119.09, 71.78, 64.11]},
+    {"name": "a bench, 15 by the way", "min": [-117.71, 70.01, 37.68], "max": [-117.11, 70.95, 39.58]},
+    {"name": "a bench, 16 by the way", "min": [-112.86, 70.01, 50.9], "max": [-110.96, 70.95, 51.5]},
+    {"name": "a cart, 17 by the way", "min": [-65.06, 72.01, 48.32], "max": [-61.96, 73.75, 50.22]},
     { "name": "Professor Sorescu's observatory", "min": [-110, 69, 20], "max": [-90, 82, 40], "building": { "kind": "observatory", "town": "monastery" } },
     { "name": "the stall behind the observatory", "min": [-82, 69, 22], "max": [-74, 74, 30], "building": { "kind": "house", "town": "wooden" } }
   ],
@@ -41,5 +59,25 @@
       "name": "ilie_stall", "at": [-82, 70, 34], "yaw": 90, "look": "ilie", "displayName": "Professor Sorescu",
       "script": "FatFrumosTale", "shownBy": "FLAG_CARPATHIA_ILIE_AT_STALL", "hiddenBy": "FLAG_CARPATHIA_PROFESSORS_GONE"
     }
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a fence, 1 by the way", "kind": "fence", "min": [-89.26, 70.15, 57.66], "max": [-85.26, 71.35, 58.16]},
+    {"name": "a fence, 2 by the way", "kind": "fence", "min": [-85.4, 70.27, 58.71], "max": [-81.4, 71.47, 59.21]},
+    {"name": "a fence, 3 by the way", "kind": "fence", "min": [-81.54, 70.34, 59.76], "max": [-77.54, 71.54, 60.26]},
+    {"name": "a fence, 4 by the way", "kind": "fence", "min": [-77.68, 70.29, 60.81], "max": [-73.68, 71.49, 61.31]},
+    {"name": "a fence, 5 by the way", "kind": "fence", "min": [-85.67, 70.11, 50.29], "max": [-81.67, 71.31, 50.79]},
+    {"name": "a fence, 6 by the way", "kind": "fence", "min": [-81.81, 70.05, 51.34], "max": [-77.81, 71.25, 51.84]},
+    {"name": "a fence, 7 by the way", "kind": "fence", "min": [-77.95, 70.14, 52.39], "max": [-73.95, 71.34, 52.89]},
+    {"name": "a haystack, 8 by the way", "kind": "haystack", "min": [-90.02, 69.95, 63.25], "max": [-87.02, 73.35, 66.25], "faces": "up"},
+    {"name": "a haystack, 9 by the way", "kind": "haystack", "min": [-98.31, 69.88, 69.92], "max": [-95.31, 73.28, 72.92], "faces": "up"},
+    {"name": "a haystack, 10 by the way", "kind": "haystack", "min": [-132.92, 70.0, 59.83], "max": [-129.92, 73.4, 62.83], "faces": "up"},
+    {"name": "a haystack, 11 by the way", "kind": "haystack", "min": [-120.89, 69.31, 67.15], "max": [-117.89, 72.71, 70.15], "faces": "up"},
+    {"name": "a wayside shrine, 12 by the way", "kind": "wayShrine", "min": [-115.08, 70.0, 39.23], "max": [-113.78, 73.4, 40.53]},
+    {"name": "a woodpile, 13 by the way", "kind": "woodPile", "min": [-118.28, 69.84, 29.55], "max": [-117.08, 71.74, 32.75], "faces": "left"},
+    {"name": "a woodpile, 14 by the way", "kind": "woodPile", "min": [-122.24, 69.93, 62.96], "max": [-119.04, 71.83, 64.16], "faces": "up"},
+    {"name": "a bench, 15 by the way", "kind": "bench", "min": [-117.76, 70.0, 37.63], "max": [-117.06, 71.0, 39.63], "faces": "left"},
+    {"name": "a bench, 16 by the way", "kind": "bench", "min": [-112.91, 70.0, 50.85], "max": [-110.91, 71.0, 51.55], "faces": "up"},
+    {"name": "a cart, 17 by the way", "kind": "cart", "min": [-65.11, 72.0, 48.27], "max": [-61.91, 73.8, 50.27]}
   ]
 }

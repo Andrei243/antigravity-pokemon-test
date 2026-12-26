@@ -189,9 +189,7 @@ internal sealed class OpenBuildingKit
                 style = style with { Shaft = Math.Max(97, (int)(plan.Width * BuildingArt.Bay * 0.6f)), StageCount = Math.Max(style.StageCount, 4), StackedWindows = true };
 
             // The ground at the front's middle, just outside it, and the lowest under the walls
-            float baseY = HeightAt(ground, plan.FrontMiddle + plan.Out * 0.6f, b) ?? b.Box.Min.Y / (float)OpenPos.PerMetre;
-            float lowest = baseY;
-            foreach (var corner in Corners(b)) if (HeightAt(ground, corner, b) is { } y) lowest = MathF.Min(lowest, y);
+            var (baseY, lowest) = FootingOf(ground, b, plan);
 
             var lot = LotOf(b.Box);
             MeshBatches own = new(), walls = new();
@@ -343,9 +341,25 @@ internal sealed class OpenBuildingKit
         if (seen) Triangles += mesh.TriangleCount;
     }
 
-    /// <summary>The ground's height at a point near a building: the highest ground facing up there, no higher than a metre over its box's bottom's top.</summary>
-    private static float? HeightAt(OpenGround ground, Vector2 at, OpenBuilding b) =>
-        ground.Footing(at.X, at.Y, b.Box.Max.Y / (double)OpenPos.PerMetre, b.Box.Min.Y / (double)OpenPos.PerMetre - 4) is { } f ? (float)f.Y : null;
+    /// <summary>
+    /// The height a building's floor is drawn at (the ground before its front's middle) and the lowest land under its
+    /// walls, down to which its plinth goes. The land alone is asked under the walls: asked with what stands on it, a
+    /// corner answered with the building's own box's top, so one whose front stands uphill had no plinth and hung in the
+    /// air (Brumari's log houses, found 2026-12-26); and a crate or a bench before the front never lifts the floor.
+    /// </summary>
+    internal static (float Floor, float Lowest) FootingOf(OpenGround ground, OpenBuilding b, OpenBuildingPlan plan)
+    {
+        var front = plan.FrontMiddle + plan.Out * 0.6f;
+        float bottom = b.Box.Min.Y / (float)OpenPos.PerMetre;
+        float floor = HeightAt(ground, front, b, boxes: true) is { } placed && placed < bottom + 1.5f ? placed : HeightAt(ground, front, b, boxes: false) ?? bottom;
+        float lowest = floor;
+        foreach (var corner in Corners(b)) if (HeightAt(ground, corner, b, boxes: false) is { } y) lowest = MathF.Min(lowest, y);
+        return (floor, lowest);
+    }
+
+    /// <summary>The highest ground facing up at a point near a building, no higher than its box's top; the land's alone with <paramref name="boxes"/> false.</summary>
+    private static float? HeightAt(OpenGround ground, Vector2 at, OpenBuilding b, bool boxes) =>
+        ground.Footing(at.X, at.Y, b.Box.Max.Y / (double)OpenPos.PerMetre, b.Box.Min.Y / (double)OpenPos.PerMetre - 8, boxes: boxes) is { } f ? (float)f.Y : null;
 
     /// <summary>A box's four corners on the ground and its middle, a hair inside it.</summary>
     private static IEnumerable<Vector2> Corners(OpenBuilding b)
