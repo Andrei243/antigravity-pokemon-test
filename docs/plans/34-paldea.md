@@ -917,5 +917,6 @@ One session in its own worktree beside others (nothing timed). The rulings' "Moc
 PD11), and only the epilogue hides it; there is no face for whoever has eaten the mochi, only the words for the purple.
 
 **Owed**: the new lines' voices, the grandmother's design among them (her voice and the club room guests' lines are in the catalogue, provisional); `battle_mochi` by ear; a violet look about the
-eyes of the dancers; the friends walking beside the player (an open map has no companion who battles); trades with the club room's guests, as the original has; the playthrough bot's way
+eyes of the dancers; the friends walking beside the player (an open map has no companion who battles); trades with the club room's guests, as the original has; the night's light, which a save loaded in the open between two of its scenes gets back only at the next scene or door;
+Revelers' Road's hiker Sota, who still challenges in the middle of the night; the playthrough bot's way
 through the epilogue; what PD10 and PD11 still list.

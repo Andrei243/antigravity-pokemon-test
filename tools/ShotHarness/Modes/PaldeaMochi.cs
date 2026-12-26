@@ -181,7 +181,15 @@ partial class Harness
         if (Any("pm4"))
         {
             Begin(8, "ON", "NIGHT", "DANCERS", "IN_CENTER");
-            Come("mossui_centre_door");
+            // Out of the room by its own door, as a player goes: the town's arrival is what begins the night
+            Room("Kitakami_CommunityCenter", 7, 8);
+            for (int f = 0; f < 600 && !(engine.ScriptRunning && game.Flow.Open != null); f++)
+            {
+                InputManager.Feed(ActionFrame.Stick(0, 127));
+                Frames(1);
+            }
+            InputManager.Feed(null);
+            Console.WriteLine(game.Flow.Open != null && engine.ScriptRunning ? "  the night began at the door" : "  !! the door began nothing");
             PlayOn(new() { ["It's quiet"] = "pm40_no_frogs", ["Left foot"] = "pm41_two_left_feet", ["Tatsu and Mina sat"] = "pm43_asleep", ["There, in the"] = "pm44_nemona" }, "pm42_battle");
         }
         if (Any("pm5"))

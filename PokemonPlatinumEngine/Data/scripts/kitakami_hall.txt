@@ -159,7 +159,7 @@ script TheRecipe
   battle grandmother_hall as "paldea_mochi_grandmother" and grandfather_hall as "paldea_mochi_grandfather" with "paldea_mochi_kieran_1"
   pose grandmother_hall sitground
   pose grandfather_hall sitground
-  text "Grandmother sat down on the step, and Grandfather sat down beside her. They leaned on one another, and slept."
+  text "Grandmother sat down where she stood, and Grandfather sat down beside her. They leaned on one another, and slept."
   speaker "Kieran"
   say "It's the mochi! That's what's doing it. It isn't a curse at all. It's a SNACK!"
   sound "phone_ring"
