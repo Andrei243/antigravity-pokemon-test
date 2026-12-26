@@ -27,7 +27,8 @@ public partial class GameEngine
     /// <summary>Begins a photo of the battle on screen from the shot the director has; false with no battle shown.</summary>
     internal bool OpenBattlePhoto()
     {
-        if (IsHeadless || flow.State != GameState.Battle || flow.Battle == null || battlePhoto != null) return false;
+        // (a battle in real time isn't stilled for a photo yet: its camera is another, plan 49)
+        if (IsHeadless || flow.State != GameState.Battle || flow.Battle is not { Live: null } || battlePhoto != null) return false;
         battlePhoto = new BattlePhotoView(battleRenderer.PhotoStart);
         battlePhotographed = flow.Battle;
         battleRenderer.Photo = battlePhoto;

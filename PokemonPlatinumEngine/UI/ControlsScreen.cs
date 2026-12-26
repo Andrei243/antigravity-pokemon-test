@@ -34,8 +34,8 @@ public enum ControlsPhase
 /// </summary>
 public sealed class ControlsScreen
 {
-    /// <summary>The actions in the order of the list; the row after them puts everything back.</summary>
-    public static readonly GameAction[] Actions = Enum.GetValues<GameAction>();
+    /// <summary>The actions in the order of the list, those a player can use; the row after them puts everything back.</summary>
+    public static readonly GameAction[] Actions = Enum.GetValues<GameAction>().Where(a => !InputManager.NotReadYet.Contains(a)).ToArray();
 
     /// <summary>How many rows the list shows at once.</summary>
     public const int VisibleRows = 11;
@@ -104,7 +104,8 @@ public sealed class ControlsScreen
 
     /// <summary>The actions that read the same key or button as <paramref name="action"/> does in the bindings now.</summary>
     public IEnumerable<GameAction> ClashesOf(GameAction action) =>
-        working.Conflicts().Where(c => c.First == action || c.Second == action).Select(c => c.First == action ? c.Second : c.First).Distinct();
+        working.Conflicts().Where(c => c.First == action || c.Second == action).Select(c => c.First == action ? c.Second : c.First).Distinct()
+            .Where(a => !InputManager.NotReadYet.Contains(a));
 
     /// <summary>Whether an action's inputs differ from the Button Mode's preset.</summary>
     public bool IsChanged(GameAction action)
@@ -236,7 +237,7 @@ public sealed class ControlsScreen
         var trial = With(working, action, Column, input);
         string name = input.Key?.ToString() ?? input.Button.ToString()!;
         return trial.Conflicts().Where(c => c.Input == name && (c.First == action || c.Second == action))
-            .Select(c => c.First == action ? c.Second : c.First).Distinct();
+            .Select(c => c.First == action ? c.Second : c.First).Distinct().Where(a => !InputManager.NotReadYet.Contains(a));
     }
 
     /// <summary>The swap or the refusal of a clash.</summary>

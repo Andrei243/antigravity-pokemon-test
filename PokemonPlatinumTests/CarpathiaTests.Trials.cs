@@ -1,0 +1,128 @@
+using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.OpenWorld;
+using PokemonPlatinumEngine.Overworld;
+using PokemonPlatinumEngine.Story;
+
+namespace PokemonPlatinumTests;
+
+/// <summary>
+/// The gyms' trials that are walked (plan 46 · CP20 and CP25, their owed trials): Ecaterina's candle, asked for before her
+/// battle and carried through the castle's halls (its rules are <see cref="CandleWalkTests"/>'s), and Octavian's slate of
+/// riddles, read before the stone faces of the plateau.
+/// </summary>
+public partial class CarpathiaTests
+{
+    private const string FacesVar = "VAR_CARPATHIA_FACES";
+
+    /// <summary>Octavian's trial done, for the tests of what comes after his badge.</summary>
+    private static void ReadTheFaces(StoryState story) => story.SetVar(FacesVar, 5);
+
+    private StoryState TrialsStory()
+    {
+        var story = new StoryState();
+        StoryMigration.BeginNewGame(story, ScriptLibrary.Default);
+        story.SetVar("VAR_CARPATHIA_STORY", 9);
+        return story;
+    }
+
+    [Fact]
+    public void EcaterinaHandsOverACandleBeforeHerBattle()
+    {
+        var story = TrialsStory();
+
+        // Turned down: no candle, no battle
+        var no = CoastHost(story, "CetateaCorbului_Gym");
+        no.Answers.Enqueue(1);
+        Play(no, "CetateaCorbului_Gym", "Leader", "umbrescu");
+        Assert.Equal(0, story.Var(CandleWalk.FlameVar));
+        Assert.False(story.HasBadge(RegionDatabase.Carpathia, "Ghost"));
+
+        // Taken: whole, as the rules have it, and the player in the halls, with no battle yet
+        var yes = CoastHost(story, "CetateaCorbului_Gym");
+        Play(yes, "CetateaCorbului_Gym", "Leader", "umbrescu");
+        Assert.Equal(CandleWalk.Full, story.Var(CandleWalk.FlameVar));
+        Assert.Contains(yes.Log, l => l.Contains(CandleWalk.MapName));
+        Assert.False(story.HasBadge(RegionDatabase.Carpathia, "Ghost"));
+
+        // Blown out: nothing carried, and she asks again
+        Play(CoastHost(story, CandleWalk.MapName), CandleWalk.MapName, CandleWalk.OutScript);
+        Assert.Equal(0, story.Var(CandleWalk.FlameVar));
+        Assert.False(story.Has(CandleWalk.CarriedFlag));
+        // The altar says nothing to whoever comes to it with no candle
+        var empty = CoastHost(story, CandleWalk.MapName);
+        Play(empty, CandleWalk.MapName, "Altar");
+        Assert.Empty(empty.Transcript);
+
+        // Carried: the battle, the badge, and never asked again
+        CandleWalk.Light(story);
+        Play(CoastHost(story, CandleWalk.MapName), CandleWalk.MapName, "Altar");
+        Assert.True(story.Has(CandleWalk.CarriedFlag));
+        var battle = CoastHost(story, "CetateaCorbului_Gym");
+        Play(battle, "CetateaCorbului_Gym", "Leader", "umbrescu");
+        Assert.DoesNotContain(battle.Asked, a => a.Question.Contains("candle"));
+        Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Ghost"));
+    }
+
+    [Fact]
+    public void OctaviansRiddlesAreReadBeforeTheFacesTheyMean()
+    {
+        var story = TrialsStory();
+        // Without the slate a face says nothing
+        var bare = CoastHost(story, null);
+        Play(bare, "platoul_chipurilor", "FaceOfTheEvening");
+        Assert.Empty(bare.Transcript);
+        Assert.Empty(bare.Asked);
+
+        Play(CoastHost(story, "Chipeana_Gym"), "Chipeana_Gym", "Leader", "chipescu");
+        Assert.Equal(1, story.Var(FacesVar));
+        Assert.False(story.HasBadge(RegionDatabase.Carpathia, "Psychic"));
+
+        string[] right = { "FaceOfTheEvening", "FaceInTheGrass", "FaceOfTheMorning", "FaceOverTheRoofs" };
+        string[] all = right.Concat(new[] { "FaceOfTheWest", "FaceOfTheEast" }).ToArray();
+        for (int riddle = 1; riddle <= 4; riddle++)
+        {
+            // Every other face is the wrong one, and nothing is lost by it
+            foreach (string wrong in all.Where(f => f != right[riddle - 1]))
+            {
+                Play(CoastHost(story, null), "platoul_chipurilor", wrong);
+                Assert.Equal(riddle, story.Var(FacesVar));
+            }
+            // The right one passed by with a no is still to be read
+            var no = CoastHost(story, null);
+            no.Answers.Enqueue(1);
+            Play(no, "platoul_chipurilor", right[riddle - 1]);
+            Assert.Equal(riddle, story.Var(FacesVar));
+            // He doesn't battle until all four are read
+            Play(CoastHost(story, "Chipeana_Gym"), "Chipeana_Gym", "Leader", "chipescu");
+            Assert.False(story.HasBadge(RegionDatabase.Carpathia, "Psychic"));
+
+            Play(CoastHost(story, null), "platoul_chipurilor", right[riddle - 1]);
+            Assert.Equal(riddle + 1, story.Var(FacesVar));
+        }
+        var done = CoastHost(story, null);
+        Play(done, "platoul_chipurilor", "FaceOfTheWest");
+        Assert.Empty(done.Transcript);
+
+        Play(CoastHost(story, "Chipeana_Gym"), "Chipeana_Gym", "Leader", "chipescu");
+        Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Psychic"));
+    }
+
+    [Fact]
+    public void EveryFaceIsStoodBeforeOnFoot()
+    {
+        var map = Open.Value;
+        var walk = Walked.Value.Open["Carpathia"];
+        foreach (var (marker, script) in new[]
+        {
+            ("face_evening", "FaceOfTheEvening"), ("face_grass", "FaceInTheGrass"), ("face_morning", "FaceOfTheMorning"),
+            ("face_roofs", "FaceOverTheRoofs"), ("face_west", "FaceOfTheWest"), ("face_east", "FaceOfTheEast")
+        })
+        {
+            var at = map.Marker(marker)!.Pos;
+            Assert.True(walk.Reaches(at), $"{marker} is never reached");
+            // The marker is in its own face's ring and in no other trigger of the plateau's
+            var on = map.Triggers.Where(t => t.Shape.Contains(at with { Y = at.Y + 800 })).Select(t => t.Script).ToList();
+            Assert.Equal(new[] { script }, on);
+        }
+    }
+}

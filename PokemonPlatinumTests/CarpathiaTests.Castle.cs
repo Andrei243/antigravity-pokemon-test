@@ -68,6 +68,7 @@ public partial class CarpathiaTests
         story.SetVar("VAR_CARPATHIA_STORY", 9);
 
         // The Ghost gym: the badge, and the Vârcolac's tale by the chapel's window
+        story.Set(PokemonPlatinumEngine.Overworld.CandleWalk.CarriedFlag);
         Play(CoastHost(story, "CetateaCorbului_Gym"), "CetateaCorbului_Gym", "Leader", "umbrescu");
         Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Ghost"));
         Assert.True(story.Has(TaleTable.FlagOf("varcolac")));
@@ -164,7 +165,7 @@ public partial class CarpathiaTests
         var map = Open.Value;
         foreach (string marker in CastleMarkers)
             Assert.True(walk.Reaches(map.Marker(marker)!.Pos), $"{marker} is never reached");
-        foreach (string room in new[] { "CetateaCorbului_PokemonCenter", "CetateaCorbului_Gym", "CetateaCorbului_Keep1F", "CetateaCorbului_Keep2F", "CetateaCorbului_Keep3F", "CetateaCorbului_KeepRoof" })
+        foreach (string room in new[] { "CetateaCorbului_PokemonCenter", "CetateaCorbului_Gym", "CetateaCorbului_Halls", "CetateaCorbului_Keep1F", "CetateaCorbului_Keep2F", "CetateaCorbului_Keep3F", "CetateaCorbului_KeepRoof" })
             Assert.True(grid.Keys.Any(m => m.Name == room), $"{room} is never reached");
     }
 

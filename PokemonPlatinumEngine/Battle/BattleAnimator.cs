@@ -330,12 +330,12 @@ public sealed class EffectCue
     public int ToSlot { get; init; }
 
     /// <summary>The move missed: it flies past and nothing lands.</summary>
-    public bool Missed { get; init; }
+    public bool Missed { get; internal set; }
 
     /// <summary>The move reached the target but did nothing (an immunity, an ability that absorbs it).</summary>
-    public bool Blocked { get; init; }
-    public bool Critical { get; init; }
-    public bool SuperEffective { get; init; }
+    public bool Blocked { get; internal set; }
+    public bool Critical { get; internal set; }
+    public bool SuperEffective { get; internal set; }
 
     /// <summary>Varies the particles from one use to the next, without touching the battle's random numbers.</summary>
     public int Seed { get; internal set; }
@@ -1182,6 +1182,9 @@ public sealed partial class BattleAnimator
         v.BackAge = -1f;
         if (move.Length > 0) v.AwayMove = move;
     }
+
+    /// <summary>An effect begun for nothing is over: a move whose wind-up came to nothing in a battle in real time (plan 49 · LB4).</summary>
+    internal void Drop(EffectCue cue) => cues.Remove(cue);
 
     /// <summary>The Pokémon here comes back into sight: drawn coming back the way it went.</summary>
     public void ComeBack(BattleSide side, int slot)

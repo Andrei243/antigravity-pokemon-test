@@ -2268,6 +2268,7 @@ public partial class GameEngine
         KeepTheCyclingRun(dt);
         if (flow.Map.Name == DewfordLights.GymMap) DewfordLights.Keep(flow.Map, flow.Story, fieldDt);
         KeepThePyramidsLight(fieldDt);
+        KeepTheCandle(fieldDt);
         KeepPuzzleInForce(fieldDt);
         ShatterSnowball();
         // A charging Tauros breaks the cracked rock it ran into (plan 23, wave 91)
@@ -2704,6 +2705,8 @@ public partial class GameEngine
         var own = entered ? flow.Runner.Current : null;
         // A step onto one of the Canalave Gym's platforms is a ride, and nothing more (plan 01 · M9)
         if (TryRideLift()) return AfterTheStep(own);
+        // A step with Ecaterina's candle in hand burns it down, and the dead of the halls breathe on it (plan 46 · CP25)
+        if (CandleStep()) return AfterTheStep(own);
         // A cracked floor gives way under whoever walks onto it (plan 21 · H8, part c: Sky Pillar's; Emerald's cracked
         // floor step callback): down to the floor below, onto the same tile, unless ridden over on the Bicycle
         if (FallThroughCrackedFloor()) return true;
@@ -3955,6 +3958,8 @@ public partial class GameEngine
                 if (flow.Safari.Active) ModernUi.SafariCount(VirtualWidth, flow.Safari.Balls, flow.Safari.Steps, flow.Safari.Endless);
                 // ...or, where neither game is on, the catch streak and the chain of hooks (plan 38 · EX3)
                 else if (!InBugContest && StreakShown is var (streakSpecies, streak, hooks)) ModernUi.StreakCount(VirtualWidth, streakSpecies, streak, hooks);
+                // The candle in hand in Cetatea Corbului's halls (plan 46 · CP25)
+                DrawTheCandle();
                 // A raid on a Team Star base's gate: its count and its clock (plan 34 · PD5)
                 DrawStarRaidCorner();
                 // The Z-A Royale's rank, points and card in one of its zones by night (plan 23 · Z23)

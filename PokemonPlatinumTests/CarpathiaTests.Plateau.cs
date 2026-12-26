@@ -129,6 +129,7 @@ public partial class CarpathiaTests
         Play(CoastHost(story, null), "ochisoara", "ClocksBought");
         Assert.Equal(0, story.Var("VAR_CARPATHIA_MARKET"));
         // The Psychic gym first (the gyms are taken in any order): the badge, and Octavian gone up to the great face
+        ReadTheFaces(story);
         Play(CoastHost(story, "Chipeana_Gym"), "Chipeana_Gym", "Leader", "chipescu");
         Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Psychic"));
         Assert.True(story.Has("FLAG_CARPATHIA_CHIPESCU_AT_FACES"));
@@ -171,6 +172,7 @@ public partial class CarpathiaTests
         Play(CoastHost(story, "Plaureni_Gym"), "Plaureni_Gym", "Leader", "stufaru");
         Play(CoastHost(story, "Pescarusa_Casino"), "Pescarusa_Casino", "OnEnter");
         Assert.False(story.Has("FLAG_CARPATHIA_FALSE_DAWN_DONE"));
+        ReadTheFaces(story);
         Play(CoastHost(story, "Chipeana_Gym"), "Chipeana_Gym", "Leader", "chipescu");
         Assert.Equal(3, story.BadgeCount(RegionDatabase.Carpathia));
         var host = CoastHost(story, "Pescarusa_Casino");

@@ -20,6 +20,16 @@
         ]
       }
     },
+    "pupil_faces": {
+      "name": {
+        "en": [
+          "Schoolgirl"
+        ],
+        "text": [
+          "Elevă"
+        ]
+      }
+    },
     "shepherd_plateau": {
       "name": {
         "en": [

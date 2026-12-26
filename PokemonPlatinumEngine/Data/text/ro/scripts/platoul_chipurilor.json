@@ -132,5 +132,141 @@
         "Ilie Sorescu zice că e doar o poveste despre o secetă. Ilie nu urcă aici la amiază. Mai vino pe la mine să ne certăm."
       ]
     }
+  ],
+  "ReadTheSlate": [
+    {
+      "en": [
+        "The slate says: I count the chimneys of the village every night, and nobody down there has ever seen the back of my head."
+      ],
+      "text": [
+        "Pe tăbliță scrie: Număr hornurile satului în fiecare noapte, și nimeni de jos nu mi-a văzut vreodată ceafa."
+      ]
+    },
+    {
+      "en": [
+        "The slate says: I have watched every evening there ever was, and I have never once seen a morning."
+      ],
+      "text": [
+        "Pe tăbliță scrie: Am privit toate serile care au fost vreodată, și n-am văzut niciodată vreo dimineață."
+      ]
+    },
+    {
+      "en": [
+        "The slate says: I am the smallest of my family, and I have been up to my chin in grass since spring."
+      ],
+      "text": [
+        "Pe tăbliță scrie: Sunt cel mai mic din familie și stau în iarbă până la bărbie de astă-primăvară."
+      ]
+    },
+    {
+      "en": [
+        "The slate says: I turned my back on the others, so that I would be the first to wish the sun good morning."
+      ],
+      "text": [
+        "Pe tăbliță scrie: Le-am întors spatele celorlalți, ca să fiu primul care îi dă soarelui bună dimineața."
+      ]
+    }
+  ],
+  "AskTheFace": [
+    {
+      "en": [
+        "Is this the face it means?"
+      ],
+      "text": [
+        "Despre chipul ăsta e vorba?"
+      ]
+    }
+  ],
+  "WrongFace": [
+    {
+      "en": [
+        "You hold the slate up to the stone. The stone looks past it, at something else entirely. It isn't this one."
+      ],
+      "text": [
+        "Ridici tăblița în dreptul pietrei. Piatra privește pe lângă ea, la cu totul altceva. Nu e acesta."
+      ]
+    }
+  ],
+  "FaceOfTheEvening": [
+    {
+      "en": [
+        "Chalked behind the stone's ear, where only someone standing here would look: 'Good. It never turns round. Next!'"
+      ],
+      "text": [
+        "Scris cu creta după urechea pietrei, unde se uită numai cine stă aici: „Bine. Nu se întoarce niciodată. Următorul!”"
+      ]
+    }
+  ],
+  "FaceInTheGrass": [
+    {
+      "en": [
+        "Chalked under the stone's chin, down among the grass: 'Good. Mind the Babut. Next!'"
+      ],
+      "text": [
+        "Scris cu creta sub bărbia pietrei, jos, în iarbă: „Bine. Ai grijă la Babut. Următorul!”"
+      ]
+    }
+  ],
+  "FaceOfTheMorning": [
+    {
+      "en": [
+        "Chalked along the stone's cheek, where the sun comes first: 'Good. One more, and it's the one you should know best.'"
+      ],
+      "text": [
+        "Scris cu creta pe obrazul pietrei, unde ajunge soarele întâi: „Bine. Mai e unul, și pe acela ar trebui să-l știi cel mai bine.”"
+      ]
+    }
+  ],
+  "FaceOverTheRoofs": [
+    {
+      "en": [
+        "Chalked low on the great face's neck: 'Well read. Now come down, and we'll see what they saw in you.'"
+      ],
+      "text": [
+        "Scris cu creta jos, pe gâtul chipului cel mare: „Bine citit. Acum coboară, să vedem ce au văzut ele la tine.”"
+      ]
+    },
+    {
+      "en": [
+        "{player} has read all four of Octavian's faces! He's waiting down in his gym."
+      ],
+      "text": [
+        "{player} a citit toate cele patru chipuri ale lui Octavian! El așteaptă jos, în arena lui."
+      ]
+    }
+  ],
+  "Pupil": [
+    {
+      "en": [
+        "Schoolgirl"
+      ],
+      "text": [
+        "Elevă"
+      ]
+    },
+    {
+      "en": [
+        "Mr. Chipescu makes us all read the faces before he'll teach us anything else. I got the grass one wrong twice."
+      ],
+      "text": [
+        "Domnul Chipescu ne pune pe toți să citim chipurile înainte să ne învețe altceva. Eu am greșit-o de două ori pe cea cu iarba."
+      ]
+    },
+    {
+      "en": [
+        "You've got the slate! Don't guess. Go round the front of each one, turn your back to it, and see what it sees."
+      ],
+      "text": [
+        "Ai tăblița! Nu ghici la întâmplare. Treci în fața fiecăruia, întoarce-te cu spatele la el și vezi ce vede."
+      ]
+    },
+    {
+      "en": [
+        "You read all four? Then you're ready for him. He gives a gold star for it, but only if you ask."
+      ],
+      "text": [
+        "Le-ai citit pe toate patru? Atunci ești gata de el. Dă și o steluță aurie pentru asta, dar numai dacă ceri."
+      ]
+    }
   ]
 }

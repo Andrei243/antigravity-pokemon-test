@@ -115,6 +115,9 @@ Every sound effect of the game (plan 05 · A3), what it stands for in the origin
 | `ball_click` | `SEQ_SE_DP_GETTING` | The ball clicks shut: caught; each Poké Ball set in a socket of the Hall of Fame's machine (plan 02 · S14; since plan 09 · L12 by the machine's own piece, `anim halloffame`). |
 | `ball_break` | — | The ball bursts open: the Pokémon broke free; an Egg breaks open as it hatches. |
 | `ball_critical` | — | A critical capture (plan 40 · GE5; the later games' metal ring, which Platinum doesn't have): a rising whistle as the ball shuts over the foe, two quick metal rattles while it shakes in the air, and a bright ring; then its one wobble's `ball_shake` and its `ball_click` or `ball_break`. |
+| `live_dodge` | — | A battle in real time (plan 49 · LB4): a Pokémon side-steps, the player's or the foe's: air rushing by over a push of the feet. |
+| `live_ready` | — | A battle in real time: a move of the player's Pokémon has come back from its cooldown: a tick and a small bright note. |
+| `live_trainer_hit` | — | A battle in real time: a wild Pokémon's move takes the player's trainer in, as the picture's edge reddens: a dull knock with the breath gone out of it. |
 | `hit_normal` | `SEQ_SE_DP_KOUKA_M` | A hit lands. |
 | `hit_super` | `SEQ_SE_DP_KOUKA_H` | A super-effective hit lands. |
 | `hit_weak` | `SEQ_SE_DP_KOUKA_L` | A not very effective hit lands. |

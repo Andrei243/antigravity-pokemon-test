@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1989 | 1924 | 65 | 1 | 0 |
-| Scripts (`script:`) | 16106 | 15487 | 619 | 18 | 36 |
+| Scripts (`script:`) | 16124 | 15505 | 619 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 26557 | 25831 | 726 | 23 | 36 |
+| **All** | 26575 | 25849 | 726 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -25,8 +25,8 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a question's answers | 1408 |
 | a sign | 1825 |
 | a thing's words | 81 |
-| the game's own voice (speaker none) | 340 |
-| the game's own voice (text) | 3145 |
+| the game's own voice (speaker none) | 341 |
+| the game's own voice (text) | 3159 |
 
 ## The cast
 
@@ -323,6 +323,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:school_kid_f (any)` | 21 | 0 |
 | `manager` | 21 | 0 |
 | `station_attendant` | 21 | 0 |
+| `umbrescu` | 21 | 0 |
 | `zone_keeper` | 21 | 0 |
 | `bugsy` | 20 | 0 |
 | `camp_warden` | 20 | 0 |
