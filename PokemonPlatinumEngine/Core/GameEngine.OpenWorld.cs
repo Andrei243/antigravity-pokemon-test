@@ -87,6 +87,7 @@ public partial class GameEngine
         var field = flow.Open!;
         // The day turns here as it does on the grid (found 2026-12-22: a den felled yesterday stayed dark until a door)
         KeepTheClock();
+        RunTheOpenPeoplesClocks(dt);
         // The arrival a continued game begins with (EnterGame) is the grid's to see to, and here it is over at once: left
         // standing, the game took itself for one that may not be saved until a door (found 2026-12-22: no autosave, no
         // SAVE AND QUIT, and a locked heart that never opened)

@@ -5,6 +5,10 @@
 
 script OnEnter
   if var VAR_PALDEA_KITAKAMI == 2 goto Welcome
+  if var VAR_PALDEA_MOCHI == 6 goto Evening
+  if var VAR_PALDEA_MOCHI == 13 goto Morning
+  if var VAR_PALDEA_MOCHI == 7 lighting 21
+  if flag FLAG_PALDEA_MOCHI_NIGHT lighting 21
   end
 label Welcome
   scene "Briar's exercise"
@@ -36,6 +40,80 @@ label Welcome
   setflag FLAG_PALDEA_KIERAN_IN_SQUARE
   setflag FLAG_PALDEA_KITAKAMI_POKEDEX
   setvar VAR_PALDEA_KITAKAMI 3
+  endscene
+  end
+# (plan 34 · PD12; VAR_PALDEA_MOCHI is Kitakami_Shop.txt's count)
+label Evening
+  lighting 21
+  scene "Film night"
+  walk player up 2
+  text "By nine o'clock there were four bags on the floor, four beds nobody wanted to go to, and nothing left to eat."
+  face nemona_center player
+  speaker "Nemona"
+  say "Right! Film night needs snacks! I'll run over to the shop. Two minutes. Don't start without me!"
+  walk nemona_center down 4 left 1 fast
+  hide nemona_center
+  clearflag FLAG_PALDEA_MOCHI_NEMONA_IN_CENTER
+  face arven_center player
+  speaker "Arven"
+  say "Who's got the remote?"
+  face penny_center player
+  speaker "Penny"
+  say "I can change a TV's channel without one. ...I can't change this one's. It's older than my dad."
+  face kieran_evening player
+  speaker "Kieran"
+  say "Grandpa takes it home by mistake, and then he brings it back by mistake. It'll be in here somewhere."
+  setvar VAR_PALDEA_MOCHI 7
+  endscene
+  end
+label Morning
+  lighting 8
+  scene "Everybody up"
+  walk player up 2
+  face carmine_morning penny_morning
+  speaker "Carmine"
+  say "What do you mean, I DANCED?"
+  speaker "Penny"
+  say "There's a video."
+  speaker "Carmine"
+  say "There is NOT a video."
+  speaker "Penny"
+  say "There are four."
+  face kieran_morning player
+  speaker "Kieran"
+  say "Grandma's herself again. She threw the whole tray out, and scrubbed the kitchen, and then she found this behind the picture books."
+  text "It was the oldest book of all, and there was no ogre in it. An old couple found a little peach by the river and were kind to it."
+  text "The peach wanted them to be kinder still, so it made them mochi. After the mochi they only wanted things. They wanted the loveliest masks in the world."
+  text "So the peach gave mochi to three friends too, and sent them over the mountains. The last page was a peach, shut, all by itself."
+  speaker "Kieran"
+  say "So that's who the three were running for. And all it was after was somebody to be pleased with it. It just went about it wrong."
+  say "I know about going about it wrong."
+  face nemona_morning player
+  speaker "Nemona"
+  say "I had the best night of my life, and I can't remember any of it! We're coming back, right? Next holidays? Next week?"
+  speaker "Arven"
+  say "I've got the recipe for the real mochi. His grandma wrote it out for me. There's a skull next to the bit we're not to do."
+  speaker "Carmine"
+  say "And we're going back to Blueberry. Somebody has to see to it that he sleeps."
+  speaker "Kieran"
+  say "Drayton says there are always chairs in the club room. For guests. Will you bring them? All of them?"
+  say "Oh, and Grandma sends these. They're only berries. She washed them twice."
+  give "Pecha Berry" 5
+  fade out 0.6
+  text "They all went down to the bus together. Nemona waved until the tunnel."
+  hide kieran_morning
+  hide carmine_morning
+  hide nemona_morning
+  hide arven_morning
+  hide penny_morning
+  clearflag FLAG_PALDEA_MOCHI_MORNING
+  clearflag FLAG_PALDEA_MOCHI_ON
+  setflag FLAG_PALDEA_BB_KIERAN_IN_CLUB
+  setflag FLAG_PALDEA_BB_CARMINE_IN_CLUB
+  setflag FLAG_PALDEA_MOCHI_COACHES
+  setvar VAR_PALDEA_MOCHI 14
+  lighting clock
+  fade in 0.6
   endscene
   end
 
@@ -81,4 +159,66 @@ script Kieran
   face kieran_center player
   speaker "Kieran"
   say "I'll be by the well!"
+  end
+
+
+# The remote control (7), looked for in what the room has to look in; the television and the shelf say what they always do else
+script TheTelevision
+  if var VAR_PALDEA_MOCHI == 7 goto Dark
+  call Television
+  end
+label Dark
+  text "The television shows one still picture, of the sun over a field. It has one button, and that one turns it off."
+  end
+
+
+script TheTable
+  if var VAR_PALDEA_MOCHI == 7 goto Under
+  text "Somebody has scratched a small ogre into the table's edge, waving."
+  end
+label Under
+  text "Under the table: a sock, two chestnuts and a Munchlax's bite out of a cushion. No remote."
+  end
+
+
+script TheFridge
+  if var VAR_PALDEA_MOCHI == 7 goto Found
+  text "Pickles, milk, and a note: \"PLEASE stop putting things in here.\""
+  end
+label Found
+  scene "One of us is missing"
+  text "On the top shelf, between the pickles and the milk, lay the remote control. It was very cold."
+  face arven_center player
+  speaker "Arven"
+  say "In the fridge? Well. It's where I'd look for anything."
+  text "The film began. A man in a rubber Tyranitar fell over a shed. It was some time before anybody spoke."
+  speaker "Penny"
+  say "Nemona's been gone for forty minutes."
+  speaker "Arven"
+  say "She said two. She doesn't do forty. Not unless there's a battle in it."
+  emote kieran_evening exclaim
+  speaker "Kieran"
+  say "The shop shuts at seven. ...{player}, the shop shuts at seven."
+  speaker "Penny"
+  say "You two go and look. We'll stay here in case she comes back. Phones on."
+  speaker "Kieran"
+  say "I know every path in this valley in the dark. I used to go and look for an ogre. Come on!"
+  hide kieran_evening
+  clearflag FLAG_PALDEA_MOCHI_KIERAN_IN_CENTER
+  setflag FLAG_PALDEA_MOCHI_NIGHT
+  setflag FLAG_PALDEA_MOCHI_DANCERS
+  setvar VAR_PALDEA_MOCHI 8
+  endscene
+  end
+
+
+# The two who stay behind, by the television
+script FriendsInTheCenter
+  face self player
+  speaker "Arven"
+  if var VAR_PALDEA_MOCHI == 7 goto Remote
+  say "We're all right here. We've got the door shut, and Penny's got the pan. Go and find her!"
+  end
+label Remote
+  say "Have you tried the kitchen? Everything turns up in the kitchen in the end."
   end

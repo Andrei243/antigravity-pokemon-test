@@ -543,6 +543,17 @@ public static class Objectives
         (887, "paldeaBlueberryBriar", AtLeast("VAR_PALDEA_BLUEBERRY", 8), false),
         (888, "paldeaBlueberryUnderdepths", AtLeast("VAR_PALDEA_BLUEBERRY", 9), false),
         (889, "paldeaBlueberryTerapagos", AtLeast("VAR_PALDEA_BLUEBERRY", 11), false),
+        // Mochi Mayhem (plan 34 · PD12) by VAR_PALDEA_MOCHI, Kitakami_Shop.txt's count: the plush, home, the grandparents' house, the
+        // square, the community center and its remote control, Nemona gone, the well, the plaza
+        (890, "paldeaMochiPlush", AtLeast("VAR_PALDEA_MOCHI", 1), false),
+        (891, "paldeaMochiHome", AtLeast("VAR_PALDEA_MOCHI", 3), false),
+        (892, "paldeaMochiHouse", AtLeast("VAR_PALDEA_MOCHI", 5), false),
+        (893, "paldeaMochiSquare", AtLeast("VAR_PALDEA_MOCHI", 6), false),
+        (894, "paldeaMochiCenter", AtLeast("VAR_PALDEA_MOCHI", 7), false),
+        (895, "paldeaMochiRemote", AtLeast("VAR_PALDEA_MOCHI", 8), false),
+        (896, "paldeaMochiNemona", AtLeast("VAR_PALDEA_MOCHI", 10), false),
+        (897, "paldeaMochiWell", AtLeast("VAR_PALDEA_MOCHI", 11), false),
+        (898, "paldeaMochiPlaza", AtLeast("VAR_PALDEA_MOCHI", 14), false),
         (899, "paldeaFree", null, false));
 
     // Carpathia (plan 46 · CP18): the prologue in Vatra Nucului, the evening of the tales to the pony lent, by

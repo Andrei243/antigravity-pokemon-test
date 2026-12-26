@@ -153,6 +153,60 @@
           "Bau! ...Trebuia să fugi."
         ]
       }
+    },
+    "grandmother_hall": {
+      "name": {
+        "en": [
+          "Grandmother"
+        ],
+        "text": [
+          "Bunica"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Eat up, dear."
+        ],
+        "text": [
+          "Mănâncă, dragule."
+        ]
+      }
+    },
+    "grandfather_hall": {
+      "name": {
+        "en": [
+          "Grandfather"
+        ],
+        "text": [
+          "Bunicul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Lovely night for lanterns. Late, but lovely."
+        ],
+        "text": [
+          "Frumoasă noapte pentru felinare. Târzie, dar frumoasă."
+        ]
+      }
+    },
+    "kieran_mochi_hall": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Up here! She can't have gone far."
+        ],
+        "text": [
+          "Aici sus! N-are cum să fi ajuns departe."
+        ]
+      }
     }
   },
   "signs": {}

@@ -156,6 +156,8 @@ internal sealed class OpenFigureDraw
     {
         var f = list[n];
         float seed = SeedOf(f.Key);
+        // (someone dancing, sitting or lying turns their head to nobody)
+        if (f.Dancing || f.Posed is not (null or Overworld.Stance.Stand)) return (Vector2.Zero, f.Saying);
         if (f.Saying || f.Gesture != null) return (Player is { } at ? IdleActs.Toward(f.Feet, yaw, at) ?? Vector2.Zero : Vector2.Zero, f.Saying);
         for (int i = 0; i < list.Count; i++)
         {
@@ -188,12 +190,44 @@ internal sealed class OpenFigureDraw
             person.Blink = IdleActs.Blinks(seed, time);
             WorldRenderer.Acted(ref person, f.Gesture, f.GestureAge, f.Mood);
             person.MouthOpen = f.MouthOpen;
-            if (!f.Saying && f.Gesture == null && !f.Exclaiming) (person.Idle, person.IdleShare) = IdleActs.At(seed, time);
+            if (!f.Saying && f.Gesture == null && !f.Exclaiming && !f.Dancing && f.Posed is null or Overworld.Stance.Stand) (person.Idle, person.IdleShare) = IdleActs.At(seed, time);
         }
         // (a grown rig's gait from its own motion: plan 30 · FM6)
         if (f.Kind == OpenFigureKind.Person && grownMotion.TryGetValue(f.Key, out var gm)) gm.Fill(ref person);
+        if (f.Kind == OpenFigureKind.Person && !moving) Act(f, ref person, time);
         var pokemon = new PokePose { Time = (float)(time % 3600.0) + offset, Walk = m.Walk, Moving = moving ? 1f : 0f };
         return (person, pokemon);
+    }
+
+    /// <summary>What a person standing does: the dance on the spot, or the gesture and the face a script gave them (as the grid's, <see cref="WorldRenderer.Acted"/>).</summary>
+    private static void Act(OpenFigure f, ref CharacterPose person, double time)
+    {
+        if (f.Posed is { } posed && posed != Overworld.Stance.Stand)
+        {
+            person.Stance = posed;
+            return;
+        }
+        if (f.Dancing && f.Gesture == null)
+        {
+            person.Emote = Emote.Cheer;
+            person.EmoteTime = (float)(time % CharacterAnimation.Duration(Emote.Cheer));
+            person.Expression = Expression.Neutral;
+            return;
+        }
+    }
+
+    /// <summary>
+    /// The dance on the spot (plan 34 · PD12; style guide, "Open world"): two beats to a side, a hop to each beat, the body
+    /// swung from one side to the other. Everyone who dances is on the same beat, which is the point of it.
+    /// </summary>
+    public const float DanceBeat = 0.48f, DanceStep = 0.16f, DanceHop = 0.09f, DanceSwing = 0.55f;
+
+    /// <summary>How far a dancer is off their place and turned at a moment: aside by their own way, up, and round.</summary>
+    internal static (float Aside, float Up, float Turn) DanceAt(double time)
+    {
+        float beats = (float)(time / DanceBeat % 4.0);
+        float side = MathF.Sin(beats * MathF.PI / 2f);
+        return (side * DanceStep, MathF.Abs(MathF.Sin(beats * MathF.PI)) * DanceHop, side * DanceSwing);
     }
 
     private static Matrix4x4 RootOf(OpenFigure f) => Matrix4x4.CreateRotationY(f.Yaw) * Matrix4x4.CreateTranslation(f.Feet);
@@ -246,7 +280,15 @@ internal sealed class OpenFigureDraw
                 if (view is { } v && !Sees(v, f)) { off++; continue; }
                 var (person, _) = PoseOf(f, time);
                 // (turned the way its grown motion has it, which eases and step-turns: plan 30 · FM6)
-                var root = grownMotion.TryGetValue(f.Key, out var gm) ? Matrix4x4.CreateRotationY(gm.Yaw) * Matrix4x4.CreateTranslation(f.Feet) : RootOf(f);
+                float turned = grownMotion.TryGetValue(f.Key, out var gm) ? gm.Yaw : f.Yaw;
+                var root = Matrix4x4.CreateRotationY(turned) * Matrix4x4.CreateTranslation(f.Feet);
+                if (f.Dancing && f.Posed is null or Overworld.Stance.Stand && person.WalkBlend < 0.05f)
+                {
+                    var (aside, up, turn) = DanceAt(time);
+                    root = Matrix4x4.CreateRotationY(turned + turn) * Matrix4x4.CreateTranslation(f.Feet + new Vector3(MathF.Cos(turned) * aside, up, -MathF.Sin(turned) * aside));
+                }
+                else if (f.Gesture == Overworld.Gesture.Jump)
+                    root *= Matrix4x4.CreateTranslation(0f, CharacterAnimation.JumpLift(f.GestureAge % Acting.JumpSeconds) / 32f * OpenBuildingKit.MetresPerTile, 0f);
                 CharacterRenderer.Draw(context, rig, person, root, pass);
             }
             else
@@ -325,18 +367,22 @@ internal sealed class OpenFigureDraw
     /// <param name="player">The player's feet and how long the "!" has stood over them (a bite on the rod), or null for none.</param>
     public void DrawBubbles(Camera3D camera, float lit, double time, (Vector3 Feet, float Age)? player = null)
     {
-        var art = SceneTextures.Bubble(EmoteBubble.Exclaim);
         var paper = new Color((byte)Math.Clamp(255 * lit, 0, 255), (byte)Math.Clamp(255 * lit, 0, 255), (byte)Math.Clamp(255 * lit, 0, 255), (byte)255);
         var forward = Vector3.Normalize(camera.Target - camera.Position);
         var right = Vector3.Normalize(Vector3.Cross(forward, Vector3.UnitY));
         bool any = false;
-        if (player is { } bitten) Bubble(bitten.Feet, 1.62f, bitten.Age);
+        if (player is { } bitten) Bubble(bitten.Feet, 1.62f, bitten.Age, EmoteBubble.Exclaim);
         foreach (var f in figures)
             if (f.Exclaiming && motion.TryGetValue(f.Key, out var m) && !double.IsNaN(m.Exclaimed))
-                Bubble(f.Feet, f.Kind == OpenFigureKind.Person ? 1.62f : OpenFigures.PokemonHeight(f.Height), (float)(time - m.Exclaimed));
+                Bubble(f.Feet, HeadOf(f), (float)(time - m.Exclaimed), EmoteBubble.Exclaim);
+            else if (f.Bubble != EmoteBubble.None)
+                Bubble(f.Feet, HeadOf(f), f.BubbleAge, f.Bubble); // (a script's: plan 34 · PD12)
 
-        void Bubble(Vector3 feet, float head, float age)
+        static float HeadOf(OpenFigure f) => f.Kind == OpenFigureKind.Person ? 1.62f : OpenFigures.PokemonHeight(f.Height);
+
+        void Bubble(Vector3 feet, float head, float age, EmoteBubble kind)
         {
+            var art = SceneTextures.Bubble(kind);
             float size = age < 0.04f ? 0.5f : age < 0.08f ? 0.8f : 1f;
             float w = LifeArt.BubbleWidth / 32f * OpenBuildingKit.MetresPerTile * size, h = LifeArt.BubbleHeight / 32f * OpenBuildingKit.MetresPerTile * size;
             var bottom = feet + new Vector3(0, head + 0.15f, 0);

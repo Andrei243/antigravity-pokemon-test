@@ -30,7 +30,7 @@ public static class OpenWandering
     public static void Step(OpenMap map, OpenPerson p, bool mayStart)
     {
         p.Body.Step(map.Ground, OpenInput.None);
-        if (!mayStart || p.Held || p.Moves == OpenPersonMoves.Still) return;
+        if (!mayStart || p.Held || p.Moves is OpenPersonMoves.Still or OpenPersonMoves.Dance) return;
         if (p.Wait > 0)
         {
             p.Wait--;

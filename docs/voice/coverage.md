@@ -10,10 +10,10 @@ A **line** is one string a character says in a text box (a script's `say` and th
 |---|---|---|---|---|---|
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
-| People of the hand-made maps (`map:`) | 1980 | 1915 | 65 | 1 | 0 |
-| Scripts (`script:`) | 15991 | 15373 | 618 | 18 | 36 |
+| People of the hand-made maps (`map:`) | 1989 | 1924 | 65 | 1 | 0 |
+| Scripts (`script:`) | 16106 | 15487 | 619 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 26433 | 25708 | 725 | 23 | 36 |
+| **All** | 26557 | 25831 | 726 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,11 +26,11 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1825 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 340 |
-| the game's own voice (text) | 3101 |
+| the game's own voice (text) | 3145 |
 
 ## The cast
 
-- Named characters: 1408 voices (2 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1411 voices (5 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 1405 voices.
 - Archetypes in use: 258, with 779 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 510.
@@ -43,7 +43,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 |---|---|---|
 | `look:gentleman (any)` | 1245 | 54 |
 | `rival` | 672 | 21 |
-| `look:clerk (any)` | 659 | 17 |
+| `look:clerk (any)` | 660 | 17 |
 | `look:grunt (any)` | 612 | 0 |
 | `look:lady (any)` | 601 | 10 |
 | `look:lass (any)` | 587 | 22 |
@@ -60,8 +60,8 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:sailor (any)` | 198 | 0 |
 | `look:old_man (any)` | 184 | 4 |
 | `cynthia` | 179 | 1 |
+| `mom` | 177 | 4 |
 | `class:fisherman (any)` | 176 | 0 |
-| `mom` | 175 | 4 |
 | `look:man (any)` | 164 | 9 |
 | `class:youngster (any)` | 162 | 0 |
 | `rowan` | 158 | 6 |
@@ -70,6 +70,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:woman (any)` | 138 | 14 |
 | `class:black_belt (any)` | 132 | 0 |
 | `class:team_rocket (any)` | 132 | 0 |
+| `kieran` | 131 | 6 |
 | `look:fisherman (any)` | 131 | 4 |
 | `class:psychic (any)` | 130 | 0 |
 | `look:boy (any)` | 128 | 4 |
@@ -79,14 +80,13 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:old_woman (any)` | 121 | 5 |
 | `black_belt` | 115 | 14 |
 | `look:hiker (any)` | 109 | 2 |
-| `class:swimmer_f (any)` | 108 | 0 |
+| `class:swimmer_f (any)` | 106 | 0 |
 | `bianca` | 103 | 3 |
 | `prof_oak` | 103 | 2 |
 | `class:cooltrainer (any)` | 102 | 0 |
 | `cyrus` | 99 | 7 |
 | `look:worker (any)` | 97 | 0 |
 | `ace_trainer` | 96 | 0 |
-| `kieran` | 93 | 5 |
 | `class:swimmer (any)` | 92 | 0 |
 | `gift_runner` | 92 | 0 |
 | `steven` | 91 | 1 |
@@ -99,6 +99,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:camper (any)` | 82 | 0 |
 | `kanto_rival` | 79 | 0 |
 | `prof_laventon` | 79 | 2 |
+| `arven` | 77 | 0 |
 | `mustard` | 77 | 1 |
 | `waitress` | 76 | 0 |
 | `look:girl (any)` | 75 | 0 |
@@ -121,6 +122,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `underground_man` | 62 | 0 |
 | `class:battle_girl (any)` | 60 | 0 |
 | `class:beauty (any)` | 60 | 0 |
+| `carmine` | 59 | 0 |
 | `cheren` | 59 | 1 |
 | `prof_elm` | 59 | 1 |
 | `officer` | 57 | 5 |
@@ -128,10 +130,8 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `elder` | 56 | 0 |
 | `crasher_wake` | 55 | 0 |
 | `maxie` | 55 | 1 |
-| `arven` | 54 | 0 |
 | `school_kid` | 54 | 0 |
 | `bill` | 53 | 0 |
-| `carmine` | 53 | 0 |
 | `owner` | 53 | 5 |
 | `professor_lupescu` | 53 | 1 |
 | `class:gentleman (any)` | 50 | 0 |
@@ -145,6 +145,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `scott` | 48 | 0 |
 | `look:pokefan_m (any)` | 47 | 0 |
 | `maid` | 47 | 4 |
+| `nemona` | 47 | 0 |
 | `prof_birch` | 47 | 4 |
 | `buck` | 46 | 1 |
 | `jasmine` | 46 | 0 |
@@ -246,6 +247,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `ione` | 28 | 7 |
 | `professor_sorescu` | 28 | 0 |
 | `blaine` | 27 | 0 |
+| `penny` | 27 | 0 |
 | `sailor_eldritch` | 27 | 0 |
 | `trick_master` | 27 | 0 |
 | `blue` | 26 | 0 |
@@ -257,7 +259,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:butler (any)` | 26 | 0 |
 | `lottery_clerk` | 26 | 2 |
 | `n` | 26 | 0 |
-| `nemona` | 26 | 0 |
 | `shadow_triad` | 26 | 7 |
 | `captain_stern` | 25 | 0 |
 | `day_care_lady` | 25 | 3 |

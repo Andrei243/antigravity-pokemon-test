@@ -23,7 +23,7 @@
     "###############",
     "###############",
     "###############",
-    "###.##......#.#",
+    "###.##...##.#.#",
     "#.............#",
     "#.............#",
     "#.##..........#",
@@ -80,6 +80,13 @@
       "x": 5,
       "y": 3,
       "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Television",
+      "x": 9,
+      "y": 3,
+      "width": 2,
       "depth": 1
     },
     {
@@ -207,6 +214,7 @@
       "y": 5,
       "facing": "Down",
       "script": "Briar",
+      "hiddenBy": "FLAG_PALDEA_MOCHI_ON",
       "shownBy": "FLAG_PALDEA_KITAKAMI_TRIP"
     },
     {
@@ -238,8 +246,118 @@
       "facing": "Left",
       "dialog": [
         "I've put my sleeping bag by the window. You can hear the frogs from there. All of them. All night."
-      ]
+      ],
+      "hiddenBy": "FLAG_PALDEA_MOCHI_ON"
+    },
+    {
+      "id": "nemona_center",
+      "name": "Nemona",
+      "npcType": "nemona",
+      "x": 8,
+      "y": 5,
+      "facing": "Down",
+      "script": "FriendsInTheCenter",
+      "shownBy": "FLAG_PALDEA_MOCHI_NEMONA_IN_CENTER"
+    },
+    {
+      "id": "kieran_evening",
+      "name": "Kieran",
+      "npcType": "kieran",
+      "x": 11,
+      "y": 4,
+      "facing": "Left",
+      "script": "FriendsInTheCenter",
+      "shownBy": "FLAG_PALDEA_MOCHI_KIERAN_IN_CENTER"
+    },
+    {
+      "id": "arven_center",
+      "name": "Arven",
+      "npcType": "arven",
+      "x": 3,
+      "y": 5,
+      "facing": "Right",
+      "script": "FriendsInTheCenter",
+      "shownBy": "FLAG_PALDEA_MOCHI_IN_CENTER"
+    },
+    {
+      "id": "penny_center",
+      "name": "Penny",
+      "npcType": "penny",
+      "x": 9,
+      "y": 4,
+      "facing": "Up",
+      "script": "FriendsInTheCenter",
+      "shownBy": "FLAG_PALDEA_MOCHI_IN_CENTER"
+    },
+    {
+      "id": "kieran_morning",
+      "name": "Kieran",
+      "npcType": "kieran",
+      "x": 7,
+      "y": 5,
+      "facing": "Down",
+      "dialog": [
+        "Wowzers. What a night."
+      ],
+      "shownBy": "FLAG_PALDEA_MOCHI_MORNING"
+    },
+    {
+      "id": "carmine_morning",
+      "name": "Carmine",
+      "npcType": "carmine",
+      "x": 9,
+      "y": 5,
+      "facing": "Right",
+      "dialog": [
+        "Four videos."
+      ],
+      "shownBy": "FLAG_PALDEA_MOCHI_MORNING"
+    },
+    {
+      "id": "penny_morning",
+      "name": "Penny",
+      "npcType": "penny",
+      "x": 10,
+      "y": 5,
+      "facing": "Left",
+      "dialog": [
+        "Five, actually."
+      ],
+      "shownBy": "FLAG_PALDEA_MOCHI_MORNING"
+    },
+    {
+      "id": "nemona_morning",
+      "name": "Nemona",
+      "npcType": "nemona",
+      "x": 9,
+      "y": 6,
+      "facing": "Left",
+      "dialog": [
+        "Again! Let's do all of it again!"
+      ],
+      "shownBy": "FLAG_PALDEA_MOCHI_MORNING"
+    },
+    {
+      "id": "arven_morning",
+      "name": "Arven",
+      "npcType": "arven",
+      "x": 5,
+      "y": 6,
+      "facing": "Right",
+      "dialog": [
+        "Breakfast's in the fridge. Next to the remote."
+      ],
+      "shownBy": "FLAG_PALDEA_MOCHI_MORNING"
     }
+  ],
+  "tileScripts": [
+    { "x": 5, "y": 3, "script": "TheFridge" },
+    { "x": 9, "y": 3, "script": "TheTelevision" },
+    { "x": 10, "y": 3, "script": "TheTelevision" },
+    { "x": 2, "y": 6, "script": "TheTable" },
+    { "x": 3, "y": 6, "script": "TheTable" },
+    { "x": 2, "y": 7, "script": "TheTable" },
+    { "x": 3, "y": 7, "script": "TheTable" }
   ],
   "wildEncounters": []
 }

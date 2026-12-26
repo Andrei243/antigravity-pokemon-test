@@ -172,6 +172,17 @@
       ],
       "isPokeMartClerk": true,
       "mart": "mossui_curios"
+    },
+    {
+      "id": "mochi_plush",
+      "name": "Plush",
+      "npcType": "Pokemon",
+      "x": 6,
+      "y": 3,
+      "facing": "Down",
+      "script": "ThePlush",
+      "shownBy": "FLAG_PALDEA_MOCHI_PLUSH",
+      "species": "Pecharunt"
     }
   ],
   "wildEncounters": []

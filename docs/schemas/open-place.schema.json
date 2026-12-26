@@ -650,7 +650,8 @@
             "enum": [
               "Still",
               "LookAbout",
-              "Wander"
+              "Wander",
+              "Dance"
             ]
           },
           "radius": {

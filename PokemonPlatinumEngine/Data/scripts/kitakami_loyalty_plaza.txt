@@ -77,3 +77,123 @@ script TheStones
   setvar VAR_PALDEA_KITAKAMI 12
   endscene
   end
+
+
+# The end of the night of the mochi (plan 34 · PD12; VAR_PALDEA_MOCHI is Kitakami_Shop.txt's count): the whole village round
+# the stones, Nemona (11), and the peach itself (12), which a battle lost to it begins again
+script TheLastOneAwake
+  lighting 21
+  if var VAR_PALDEA_MOCHI == 12 goto ThePeach
+  scene "The last one awake"
+  walkto player loyalty_plaza
+  music "paldea/kitakami_festival"
+  placeat kieran_mochi_plaza plaza_west
+  show kieran_mochi_plaza
+  faceto player plaza_stones
+  camera look plaza_stones 1
+  text "The whole village was there, elbows out, going round and round the three stones. In front of the middle one sat the peach."
+  speaker "Carmine"
+  say "Mochi, mochi! Mochi, mochi!"
+  faceto nemona_plaza player
+  speaker "Nemona"
+  say "Mochi, mochi. Mochi... Ba... Battle. Battle? {player}! BATTLE!"
+  camera release 0.6
+  walkto kieran_mochi_plaza plaza_beside fast
+  speaker "Kieran"
+  say "It's got her all the way through, and she still wants a battle? I don't think that's the mochi. I think that's her, trying to get out!"
+  say "You take Nemona. I'll keep the rest of them off you. My sister's been shouting at me my whole life. I'm ready."
+  walkto kieran_mochi_plaza plaza_east fast
+  if starter "Sprigatito" goto AgainstSprigatito
+  if starter "Fuecoco" goto AgainstFuecoco
+  battle nemona_plaza as "paldea_mochi_nemona_c"
+  goto Beaten
+label AgainstSprigatito
+  battle nemona_plaza as "paldea_mochi_nemona_a"
+  goto Beaten
+label AgainstFuecoco
+  battle nemona_plaza as "paldea_mochi_nemona_b"
+label Beaten
+  speaker "Nemona"
+  say "Hah... That was a GOOD one. Why's everything purple? I'm just going to... five minutes. Wake me for the next one."
+  pose nemona_plaza lie
+  setvar VAR_PALDEA_MOCHI 12
+  endscene
+label ThePeach
+  scene "The peach by itself"
+  letterbox on
+  placeat kieran_mochi_plaza plaza_east
+  show kieran_mochi_plaza
+  pose nemona_plaza lie
+  walkto player plaza_near
+  faceto player pecharunt_plaza
+  camera look plaza_stones 1
+  text "There was nobody left between {player} and the little Pokémon. It held out one last mochi, in both hands."
+  walkto kieran_mochi_plaza plaza_beside fast
+  speaker "Kieran"
+  say "Don't eat it! I don't think anybody's ever told it no. Here, let me see to your team first. Quick!"
+  heal
+  if has "Ogerpon" text "Ogerpon's ball jumped on {player}'s belt. It knew that smell, from a night long ago when it came home to one mask."
+  if has "Okidogi" goto Owed
+  if has "Munkidori" goto Owed
+  if has "Fezandipiti" goto Owed
+  goto Ready
+label Owed
+  text "One of {player}'s balls had gone very still, as if somebody in it had just seen an old master."
+label Ready
+  cry "Pecharunt"
+  effect ripple at plaza_stones 1
+  letterbox off
+  camera release 0.4
+  wildbattle "Pecharunt" 88 nofleeing
+  # (caught in a ball of the player's own, or beaten, and then it comes along by itself)
+  if result == 3 setflag FLAG_PALDEA_MOCHI_CAUGHT
+  letterbox on
+  call EverybodyDown
+  music stop
+  text "Pecharunt sat down with a bump. A long violet chain slid off it, link by link, and all round the plaza the elbows came down."
+  speaker "Kieran"
+  say "It isn't laughing any more. ...It only wanted somebody to be pleased with it. I took over a whole League for that."
+  if flag FLAG_PALDEA_MOCHI_CAUGHT goto InTheBall
+  if rule nocatching "Pecharunt" goto Stays
+  say "Take it with you, {player}. Somebody ought to show it that you don't have to feed people to make them stay."
+  text "{player} held out an open hand with nothing in it. Pecharunt looked at it for a long time. Then it put the mochi down, and climbed into the ball."
+  hide pecharunt_plaza
+  givepokemon "Pecharunt" 88
+  fanfare pokemon
+  text "{player} caught Pecharunt!"
+  goto Home
+label InTheBall
+  say "You caught it! ...Be nice to it, {player}. Somebody ought to show it that you don't have to feed people to make them stay."
+  clearflag FLAG_PALDEA_MOCHI_CAUGHT
+  hide pecharunt_plaza
+  goto Home
+label Stays
+  text "Pecharunt put the mochi down on the flags, shut itself up, and rolled away up the mountain. It didn't look back, but it went slowly."
+  hide pecharunt_plaza
+label Home
+  letterbox off
+  speaker "Kieran"
+  say "...Wowzers. Come on. There are thirty people asleep out here, and we've got eleven blankets."
+  fade out 0.6
+  text "It took the two of them until the lanterns burned down to get everybody home."
+  clearflag FLAG_PALDEA_MOCHI_AT_PLAZA
+  clearflag FLAG_PALDEA_MOCHI_NIGHT
+  setflag FLAG_PALDEA_MOCHI_MORNING
+  setvar VAR_PALDEA_MOCHI 13
+  heal
+  endscene
+  warp "Kitakami_CommunityCenter" 7 9 up
+  end
+
+
+# Everybody round the stones, once the chain is off them
+script EverybodyDown
+  pose carmine_plaza sitground
+  pose keeper_plaza lie
+  pose mask_seller_plaza lie
+  pose old_man_plaza sitground
+  pose stallholder_plaza sitground
+  pose farmer_plaza lie
+  pose old_woman_plaza sitground
+  pose child_plaza lie
+  return

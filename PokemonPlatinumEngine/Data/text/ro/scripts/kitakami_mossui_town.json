@@ -200,9 +200,6 @@
       ],
       "text": [
         "Gata, am făcut traseul! Întâi Loyalty Plaza, apoi Infernal Pass, apoi Barrens. În ordine, ca în poveste."
-      ],
-      "was": [
-        "Încă lucrez la traseu. Trebuie să treacă pe la panouri în ordinea bună și pe la bunica la ora prânzului."
       ]
     },
     {
@@ -329,6 +326,492 @@
       ],
       "text": [
         "Mere? Trei soiuri, și nu-ți spun care e cel mai bun."
+      ]
+    }
+  ],
+  "OnEnter": [
+    {
+      "en": [
+        "Caretaker"
+      ],
+      "text": [
+        "Îngrijitorul"
+      ]
+    },
+    {
+      "en": [
+        "Here you all are! I've aired four beds. The one by the window creaks. The one by the door creaks more."
+      ],
+      "text": [
+        "Iată-vă pe toți! Am aerisit patru paturi. Cel de lângă fereastră scârțâie. Cel de lângă ușă scârțâie mai tare."
+      ]
+    },
+    {
+      "en": [
+        "Arven"
+      ],
+      "text": [
+        "Arven"
+      ]
+    },
+    {
+      "en": [
+        "Smell that? Apples. Woodsmoke. And something else, something sweet... What is that?"
+      ],
+      "text": [
+        "Simțiți? Mere. Fum de lemne. Și încă ceva, ceva dulce... Ce-o fi?"
+      ]
+    },
+    {
+      "en": [
+        "Nemona"
+      ],
+      "text": [
+        "Nemona"
+      ]
+    },
+    {
+      "en": [
+        "Where does he live? Is it that house? Is it that one? Is it the one with the chimney?"
+      ],
+      "text": [
+        "Unde stă? În casa aia? Sau în aia? În aia cu horn?"
+      ]
+    },
+    {
+      "en": [
+        "Caretaker"
+      ],
+      "text": [
+        "Îngrijitorul"
+      ]
+    },
+    {
+      "en": [
+        "His grandparents' house, on this side of the square. They've been baking since dawn, which isn't like them."
+      ],
+      "text": [
+        "La bunicii lui, pe partea asta a pieței. Coc de când s-a crăpat de ziuă, ceea ce nu le stă în fire."
+      ]
+    },
+    {
+      "en": [
+        "Penny"
+      ],
+      "text": [
+        "Penny"
+      ]
+    },
+    {
+      "en": [
+        "...She's gone. We've been here for one minute and she's gone. Come on."
+      ],
+      "text": [
+        "...A dispărut. Suntem aici de un minut și a dispărut. Haideți."
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "It's quiet. It's never this quiet. You can't even hear the frogs."
+      ],
+      "text": [
+        "E liniște. Niciodată nu e atâta liniște. Nu se aud nici broaștele."
+      ]
+    },
+    {
+      "en": [
+        "Oh, it's Tatsu and Mina! Hey! Has a girl gone past? Loud? Big bag?"
+      ],
+      "text": [
+        "A, sunt Tatsu și Mina! Hei! N-a trecut pe aici o fată? Gălăgioasă? Cu un rucsac mare?"
+      ]
+    },
+    {
+      "en": [
+        "Tatsu"
+      ],
+      "text": [
+        "Tatsu"
+      ]
+    },
+    {
+      "en": [
+        "Mochi, mochi."
+      ],
+      "text": [
+        "Mochi, mochi."
+      ]
+    },
+    {
+      "en": [
+        "Mina"
+      ],
+      "text": [
+        "Mina"
+      ]
+    },
+    {
+      "en": [
+        "Mochi, mochi!"
+      ],
+      "text": [
+        "Mochi, mochi!"
+      ]
+    },
+    {
+      "en": [
+        "Left foot, right foot, elbows out. There was something purple and sticky at the corners of their mouths."
+      ],
+      "text": [
+        "Stângul, dreptul, coatele în afară. La colțurile gurii aveau ceva mov și lipicios."
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "N-no, thank you, we've eaten. {player}, those are Poké Balls. Both of them at once. Like at school!"
+      ],
+      "text": [
+        "N-nu, mulțumim, am mâncat. {player}, alea sunt Poké Balluri. Amândoi deodată. Ca la școală!"
+      ]
+    },
+    {
+      "en": [
+        "Tatsu and Mina sat down where they stood, and were asleep before they had finished sitting."
+      ],
+      "text": [
+        "Tatsu și Mina s-au așezat unde se aflau și au adormit înainte să termine de așezat."
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "They're breathing. They're... snoring. All right. Arven! Penny! We need blankets out here!"
+      ],
+      "text": [
+        "Respiră. Ba chiar... sforăie. Bine. Arven! Penny! Ne trebuie pături aici!"
+      ]
+    },
+    {
+      "en": [
+        "There, in the square, that's Nemona! Nemona! ...She's not listening. She's going up to the hall. And she's dancing!"
+      ],
+      "text": [
+        "Acolo, în piață, e Nemona! Nemona! ...Nu mă aude. Urcă spre sală. Și dansează!"
+      ]
+    }
+  ],
+  "TwoChampions": [
+    {
+      "en": [
+        "The battle was over. It had taken eleven minutes, and the whole square had given up pretending to buy apples."
+      ],
+      "text": [
+        "Lupta se terminase. Durase unsprezece minute, iar toată piața renunțase să se mai prefacă că cumpără mere."
+      ]
+    },
+    {
+      "en": [
+        "Nemona"
+      ],
+      "text": [
+        "Nemona"
+      ]
+    },
+    {
+      "en": [
+        "That was AMAZING! When your Hydrapple did the thing, with all the heads! Again? Again! Now!"
+      ],
+      "text": [
+        "A fost GROZAV! Când Hydrapple al tău a făcut chestia aia, cu toate capetele! Încă o dată? Încă o dată! Acum!"
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "I lost. I lost, and... huh. It was still fun. I wasn't sure it would be."
+      ],
+      "text": [
+        "Am pierdut. Am pierdut și... hm. Tot a fost distractiv. Nu eram sigur că o să fie."
+      ]
+    },
+    {
+      "en": [
+        "Arven"
+      ],
+      "text": [
+        "Arven"
+      ]
+    },
+    {
+      "en": [
+        "You get used to it. We all did."
+      ],
+      "text": [
+        "Te obișnuiești. Toți ne-am obișnuit."
+      ]
+    },
+    {
+      "en": [
+        "Carmine"
+      ],
+      "text": [
+        "Carmine"
+      ]
+    },
+    {
+      "en": [
+        "Mochi, mochi. Mochi, mochi. Left foot, right foot. Mochi!"
+      ],
+      "text": [
+        "Mochi, mochi. Mochi, mochi. Stângul, dreptul. Mochi!"
+      ]
+    },
+    {
+      "en": [
+        "Carmine danced once round the well with her elbows out, like a wound-up toy, and looked at nobody."
+      ],
+      "text": [
+        "Carmine a făcut un ocol al fântânii dansând cu coatele în afară, ca o jucărie cu cheiță, fără să se uite la nimeni."
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "Sis? ...Sis, stop, people are looking. You hate people looking!"
+      ],
+      "text": [
+        "Soră-mea? ...Oprește-te, se uită lumea. Tu urăști când se uită lumea!"
+      ]
+    },
+    {
+      "en": [
+        "Penny"
+      ],
+      "text": [
+        "Penny"
+      ]
+    },
+    {
+      "en": [
+        "Her eyes are purple. Is that normal? For her?"
+      ],
+      "text": [
+        "Are ochii mov. E normal? La ea?"
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "No. She's been like it since yesterday, on and off. So has the farmer. So has the man with the pickles."
+      ],
+      "text": [
+        "Nu. E așa de ieri, cu pauze. La fel și fermierul. La fel și omul cu murăturile."
+      ]
+    },
+    {
+      "en": [
+        "They're saying it's a curse. We don't have curses here! We had one, and we apologized to it."
+      ],
+      "text": [
+        "Lumea zice că e un blestem. Noi n-avem blesteme aici! Am avut unul, și i-am cerut iertare."
+      ]
+    },
+    {
+      "en": [
+        "It'll be dark soon. Let's get inside, to the community center. I've got a film. It's terrible."
+      ],
+      "text": [
+        "Se întunecă în curând. Hai înăuntru, la centrul comunitar. Am un film. E îngrozitor."
+      ]
+    }
+  ],
+  "FourMochi": [
+    {
+      "en": [
+        "Arven"
+      ],
+      "text": [
+        "Arven"
+      ]
+    },
+    {
+      "en": [
+        "There you are! Look at it! It climbed up out of the well all by itself. It's holding out its little arms."
+      ],
+      "text": [
+        "Iată-vă! Uitați-vă la el! A ieșit din fântână singur-singurel. Întinde brațele alea mici."
+      ]
+    },
+    {
+      "en": [
+        "Penny"
+      ],
+      "text": [
+        "Penny"
+      ]
+    },
+    {
+      "en": [
+        "I told him not to feed it. He's fed it."
+      ],
+      "text": [
+        "I-am zis să nu-i dea de mâncare. I-a dat de mâncare."
+      ]
+    },
+    {
+      "en": [
+        "The plush opened, like a peach coming off its stone. Inside sat somebody small and purple with a very big smile."
+      ],
+      "text": [
+        "Jucăria s-a deschis, ca o piersică desprinsă de pe sâmbure. Înăuntru stătea cineva mic și mov, cu un zâmbet foarte mare."
+      ]
+    },
+    {
+      "en": [
+        "It threw four mochi. It had a very good arm."
+      ],
+      "text": [
+        "A aruncat patru mochi. Avea o mână foarte bună."
+      ]
+    },
+    {
+      "en": [
+        "Arven caught his in his mouth, out of habit. Penny was saying no, and hers went in on the \"o\"."
+      ],
+      "text": [
+        "Arven l-a prins pe al lui cu gura, din obișnuință. Penny tocmai zicea „nu”, iar al ei a intrat la „u”."
+      ]
+    },
+    {
+      "en": [
+        "Kieran dropped flat and pulled {player} down by the sleeve. Two mochi went over their heads and stuck to the well."
+      ],
+      "text": [
+        "Kieran s-a trântit la pământ și a tras de mâneca cui era lângă el. Peste Kieran și {player} au zburat două mochi, care s-au lipit de fântână."
+      ]
+    },
+    {
+      "en": [
+        "Arven"
+      ],
+      "text": [
+        "Arven"
+      ]
+    },
+    {
+      "en": [
+        "...Mochi, mochi."
+      ],
+      "text": [
+        "...Mochi, mochi."
+      ]
+    },
+    {
+      "en": [
+        "Penny"
+      ],
+      "text": [
+        "Penny"
+      ]
+    },
+    {
+      "en": [
+        "Mochi, mochi. ...Mochi."
+      ],
+      "text": [
+        "Mochi, mochi. ...Mochi."
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "Not them too! That's everybody. That's everybody there is! ...No. There's me. I'm still here."
+      ],
+      "text": [
+        "Nu și ei! Acum sunt toți. Chiar toți! ...Ba nu. Mai sunt eu. Eu încă sunt aici."
+      ]
+    },
+    {
+      "en": [
+        "Arven lay down with the biscuit tin under his head. Penny lay down beside him, and was asleep first."
+      ],
+      "text": [
+        "Arven s-a întins cu cutia de biscuiți sub cap. Penny s-a întins lângă el și a adormit prima."
+      ]
+    },
+    {
+      "en": [
+        "The little Pokémon had stopped smiling. It looked at its hands, as if they had promised it something. Then it shut itself up, and rolled."
+      ],
+      "text": [
+        "Micul Pokémon nu mai zâmbea. Se uita la mâinile lui, de parcă i-ar fi promis ceva. Apoi s-a închis la loc și s-a rostogolit."
+      ]
+    },
+    {
+      "en": [
+        "Kieran"
+      ],
+      "text": [
+        "Kieran"
+      ]
+    },
+    {
+      "en": [
+        "Hey! Come back here! It's off to the stones. Everything always goes to the stones!"
+      ],
+      "text": [
+        "Hei! Vino înapoi! Se duce la pietre. Totul ajunge mereu la pietre!"
       ]
     }
   ]

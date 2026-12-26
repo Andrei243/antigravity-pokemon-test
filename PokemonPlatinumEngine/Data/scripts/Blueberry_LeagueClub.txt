@@ -173,3 +173,77 @@ label Short
 script TheChair
   text "A big swivel chair with a cushion the shape of nobody. A notebook lies open on it: battles, in small, careful, tired handwriting."
   end
+
+
+# Guests of the club, once the valley's night is over (plan 34 · PD12): Nemona, Arven and Penny, a battle a day each, two
+# against two as everything here is, and sixty of the academy's points for it
+script NemonaGuest
+  face nemona_club player
+  speaker "Nemona"
+  if flag FLAG_DAILY_PALDEA_BB_NEMONA goto Tomorrow
+  say "{player}! Did you know that everyone here battles with TWO Pokémon? At once? Why did nobody tell me?"
+  ask "Battle Nemona?"
+  if no goto Later
+  if starter "Sprigatito" goto AgainstSprigatito
+  if starter "Fuecoco" goto AgainstFuecoco
+  battle nemona_club as "paldea_guest_nemona_c"
+  goto Fought
+label AgainstSprigatito
+  battle nemona_club as "paldea_guest_nemona_a"
+  goto Fought
+label AgainstFuecoco
+  battle nemona_club as "paldea_guest_nemona_b"
+label Fought
+  setflag FLAG_DAILY_PALDEA_BB_NEMONA
+  addvar VAR_PALDEA_BLUEBERRY_POINTS 60
+  speaker "Nemona"
+  say "Twice the Pokémon and twice as good! Sixty points for you. Again tomorrow? Say yes. Say it now."
+  end
+label Later
+  say "That's fine! I'll battle Kieran. Then Carmine. Then I'll come back and ask you again."
+  end
+label Tomorrow
+  say "Is it tomorrow yet? No? I'll go and look at the clock."
+  end
+
+
+script ArvenGuest
+  face arven_club player
+  speaker "Arven"
+  if flag FLAG_DAILY_PALDEA_BB_ARVEN goto Tomorrow
+  say "Have you SEEN what they put in the sandwiches down here? I've had words with the canteen. Good words."
+  ask "Battle Arven?"
+  if no goto Later
+  battle arven_club as "paldea_guest_arven"
+  setflag FLAG_DAILY_PALDEA_BB_ARVEN
+  addvar VAR_PALDEA_BLUEBERRY_POINTS 60
+  speaker "Arven"
+  say "The old dog's having the time of his life. That's sixty points for you, and a sandwich for him."
+  end
+label Later
+  say "Sure. Eat something first. Not from here."
+  end
+label Tomorrow
+  say "Come back tomorrow. I'm teaching a boy from the savanna about salt."
+  end
+
+
+script PennyGuest
+  face penny_club player
+  speaker "Penny"
+  if flag FLAG_DAILY_PALDEA_BB_PENNY goto Tomorrow
+  say "They've got their own servers. At the bottom of the sea. I'm never going home."
+  ask "Battle Penny?"
+  if no goto Later
+  battle penny_club as "paldea_guest_penny"
+  setflag FLAG_DAILY_PALDEA_BB_PENNY
+  addvar VAR_PALDEA_BLUEBERRY_POINTS 60
+  speaker "Penny"
+  say "Sixty points. I could make it six hundred. I won't. I'm just saying I could."
+  end
+label Later
+  say "Good. I was hoping you'd say that. I've got eleven windows open."
+  end
+label Tomorrow
+  say "Tomorrow. My Eevee family's asleep on the keyboard, and I'm not moving them."
+  end

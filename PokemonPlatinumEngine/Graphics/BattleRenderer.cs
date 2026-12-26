@@ -53,6 +53,9 @@ public sealed class BattleRenderer
     /// </summary>
     internal BattlePhotoView? Photo { get; set; }
 
+    /// <summary>The hour a script holds the field's light at (<c>lighting</c>), which a battle begun under it is lit by too (plan 34 · PD12); null for the clock's.</summary>
+    internal float? HeldHour { get; set; }
+
     /// <summary>The shot the director has on screen: what a photo begins from (the overview before the first frame).</summary>
     internal CameraShot CurrentShot => director.Current.Fov > 0f ? director.Current : BattleCamera.Overview(0f);
 
@@ -100,7 +103,7 @@ public sealed class BattleRenderer
 
         platformTop = BattleStage.PlatformTopOf(Arena.Kind);
         UpdatePlaces(anim);
-        var arenaRig = ArtLook.ArenaRig(Arena, Photo?.Hour ?? GameClock.Hour);
+        var arenaRig = ArtLook.ArenaRig(Arena, Photo?.Hour ?? HeldHour ?? GameClock.Hour);
         bool night = Arena.Outdoors && arenaRig.Sky.Stars > 0f;
         // The weather's light (plan 25 · Y1): the one clearing away under the one coming in, each by how far it has come
         var rig = ArtLook.InBattleWeather(ArtLook.InBattleWeather(arenaRig, anim.FadingWeather, anim.FadingStrength), anim.Weather, anim.WeatherStrength);

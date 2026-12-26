@@ -81,6 +81,36 @@
           "Aveam o seară de film. Filmele le alegea Drayton. Erau toate groaznice și mi-e atât de dor de ele."
         ]
       }
+    },
+    "nemona_club": {
+      "name": {
+        "en": [
+          "Nemona"
+        ],
+        "text": [
+          "Nemona"
+        ]
+      }
+    },
+    "arven_club": {
+      "name": {
+        "en": [
+          "Arven"
+        ],
+        "text": [
+          "Arven"
+        ]
+      }
+    },
+    "penny_club": {
+      "name": {
+        "en": [
+          "Penny"
+        ],
+        "text": [
+          "Penny"
+        ]
+      }
     }
   },
   "signs": {}

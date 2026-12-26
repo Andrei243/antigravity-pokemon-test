@@ -204,6 +204,36 @@
       "dialog": [
         "We used to have a film night. Drayton chose the films. They were all terrible and I miss them so much."
       ]
+    },
+    {
+      "id": "nemona_club",
+      "name": "Nemona",
+      "npcType": "nemona",
+      "x": 5,
+      "y": 6,
+      "facing": "Right",
+      "script": "NemonaGuest",
+      "shownBy": "FLAG_PALDEA_MOCHI_COACHES"
+    },
+    {
+      "id": "arven_club",
+      "name": "Arven",
+      "npcType": "arven",
+      "x": 9,
+      "y": 8,
+      "facing": "Right",
+      "script": "ArvenGuest",
+      "shownBy": "FLAG_PALDEA_MOCHI_COACHES"
+    },
+    {
+      "id": "penny_club",
+      "name": "Penny",
+      "npcType": "penny",
+      "x": 13,
+      "y": 4,
+      "facing": "Left",
+      "script": "PennyGuest",
+      "shownBy": "FLAG_PALDEA_MOCHI_COACHES"
     }
   ],
   "tileScripts": [

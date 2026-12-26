@@ -3824,6 +3824,7 @@ public partial class GameEngine
             battleRenderer.Manner = FixedCameraManner ?? CameraManners.For(Settings.BattleCamera, Here.BattleCamera);
             // A grown region's trainers are their looks in the grown kit (plan 30 · FM6); everywhere else as they were handed
             battleRenderer.GrownTrainers = StageKit == Data.CharacterKit.Grown;
+            battleRenderer.HeldHour = world.HeldHour;
             battleRenderer.Render(flow.Battle!);
         }
         else if (showTitle && !MeasuringQuality)

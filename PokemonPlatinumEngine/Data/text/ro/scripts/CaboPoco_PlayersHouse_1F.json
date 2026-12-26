@@ -63,6 +63,158 @@
       "text": [
         "Un Pokémon al tău, pun pariu! Hai, du-te. Și ia-ți pantofii buni, e multă Paldea între aici și școală."
       ]
+    },
+    {
+      "en": [
+        "Mom"
+      ],
+      "text": [
+        "Mama"
+      ]
+    },
+    {
+      "en": [
+        "There you are! Your friends have been here for an hour, and they've eaten everything I own. Sit, sit!"
+      ],
+      "text": [
+        "În sfârșit! Prietenii tăi sunt aici de o oră și au mâncat tot ce aveam în casă. Stai jos, stai jos!"
+      ]
+    },
+    {
+      "en": [
+        "Arven"
+      ],
+      "text": [
+        "Arven"
+      ]
+    },
+    {
+      "en": [
+        "I packed for two. Two! Then I got to your door, and it was a queue."
+      ],
+      "text": [
+        "Am împachetat pentru doi. Doi! Și când am ajuns la ușa ta, era coadă."
+      ]
+    },
+    {
+      "en": [
+        "Nemona"
+      ],
+      "text": [
+        "Nemona"
+      ]
+    },
+    {
+      "en": [
+        "I heard somebody say \"picnic\". I was on the beach! It's a very small town."
+      ],
+      "text": [
+        "Am auzit pe cineva zicând „picnic”. Eram pe plajă! E un orășel foarte mic."
+      ]
+    },
+    {
+      "en": [
+        "Penny"
+      ],
+      "text": [
+        "Penny"
+      ]
+    },
+    {
+      "en": [
+        "I wasn't listening in. My phone was. That's different."
+      ],
+      "text": [
+        "Eu nu trăgeam cu urechea. Telefonul meu trăgea. E altceva."
+      ]
+    },
+    {
+      "en": [
+        "Mom"
+      ],
+      "text": [
+        "Mama"
+      ]
+    },
+    {
+      "en": [
+        "And this came for you, sweetheart. Four stamps on it, and one of them's a drawing."
+      ],
+      "text": [
+        "Și a venit asta pentru tine, scumpete. Are patru timbre, iar unul e desenat."
+      ]
+    },
+    {
+      "en": [
+        "A letter, in small, careful handwriting that had been started three times."
+      ],
+      "text": [
+        "O scrisoare, cu un scris mic și îngrijit, începută de trei ori."
+      ]
+    },
+    {
+      "en": [
+        "\"Hi, {player}. It's Kieran. We're home in Kitakami for the holidays. Carmine says hello. She's reading over my shoulder.\""
+      ],
+      "text": [
+        "„Salut, {player}. Sunt Kieran. Suntem acasă, în Kitakami, de vacanță. Carmine te salută. Citește peste umărul meu.”"
+      ]
+    },
+    {
+      "en": [
+        "\"Would you come and stay? And bring your friends, the ones you told me about. I'd like to meet them. I've asked, and there are beds.\""
+      ],
+      "text": [
+        "„Vrei să vii la noi? Și adu-ți prietenii, cei despre care mi-ai povestit. Aș vrea să-i cunosc. Am întrebat, și sunt paturi.”"
+      ]
+    },
+    {
+      "en": [
+        "Nemona"
+      ],
+      "text": [
+        "Nemona"
+      ]
+    },
+    {
+      "en": [
+        "Kieran? The Champion of Blueberry Academy, that Kieran? And he wants to MEET us?"
+      ],
+      "text": [
+        "Kieran? Campionul Academiei Blueberry, Kieran ACELA? Și vrea să NE cunoască?"
+      ]
+    },
+    {
+      "en": [
+        "Penny"
+      ],
+      "text": [
+        "Penny"
+      ]
+    },
+    {
+      "en": [
+        "A valley with two buses a week and no signal. I'll have to ask my dad. ...He's said yes. He said yes before I'd finished typing."
+      ],
+      "text": [
+        "O vale cu două autobuze pe săptămână și fără semnal. Trebuie să-l întreb pe tata. ...A zis da. A zis da înainte să termin de scris."
+      ]
+    },
+    {
+      "en": [
+        "Arven"
+      ],
+      "text": [
+        "Arven"
+      ]
+    },
+    {
+      "en": [
+        "They've got apples there you can't buy anywhere. I'll need the big pan. And the other big pan."
+      ],
+      "text": [
+        "Au acolo niște mere care nu se găsesc nicăieri. O să-mi trebuiască tigaia mare. Și cealaltă tigaie mare."
+      ]
     }
   ],
   "Mom": [
@@ -80,6 +232,56 @@
       ],
       "text": [
         "Directorul te așteaptă sus, la casa președintei. Nu-l lăsa să stea acolo!"
+      ]
+    }
+  ],
+  "FriendsAtTheTable": [
+    {
+      "en": [
+        "Nemona"
+      ],
+      "text": [
+        "Nemona"
+      ]
+    },
+    {
+      "en": [
+        "Bags packed! Mine's been packed since breakfast. Shall we go to Kitakami?"
+      ],
+      "text": [
+        "Bagajele sunt gata! Al meu e gata de la micul dejun. Mergem în Kitakami?"
+      ]
+    },
+    {
+      "en": [
+        "YES! Race you to the airport!"
+      ],
+      "text": [
+        "DA! Ne întrecem până la aeroport!"
+      ]
+    },
+    {
+      "en": [
+        "A flight over the sea, a train up the coast, and a small teal bus with a hard seat. Nemona waved at every tunnel."
+      ],
+      "text": [
+        "Un zbor peste mare, un tren de-a lungul coastei și un autobuz mic, turcoaz, cu scaune tari. Nemona a făcut cu mâna la fiecare tunel."
+      ]
+    },
+    {
+      "en": [
+        "Take your time! I'll do some stretches. I'll do ALL the stretches."
+      ],
+      "text": [
+        "Nu te grăbi! Fac niște întinderi. Le fac pe TOATE."
+      ]
+    },
+    {
+      "en": [
+        "Mmf! Your mom's sandwiches are amazing!"
+      ],
+      "text": [
+        "Mmf! Sendvișurile mamei tale sunt grozave!"
       ]
     }
   ]

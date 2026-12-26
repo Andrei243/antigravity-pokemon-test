@@ -47,8 +47,8 @@ The later generations, owed by their regions' plans until each plan's last sessi
 | plan 23: Alola | 88 | 88 | 0 |
 | plan 33: Galar | 89 | 85 | 4 |
 | plan 23: Hisui | 7 | 7 | 0 |
-| plan 34: Paldea | 120 | 106 | 14 |
+| plan 34: Paldea | 120 | 107 | 13 |
 
 **plan 33: Galar**, not yet had: Dracozolt, Arctozolt, Dracovish, Arctovish.
 
-**plan 34: Paldea**, not yet had: Clodsire, Scream Tail, Brute Bonnet, Slither Wing, Sandy Shocks, Iron Bundle, Iron Hands, Iron Jugulis, Iron Thorns, Gimmighoul, Gholdengo, Roaring Moon, Iron Valiant, Pecharunt.
+**plan 34: Paldea**, not yet had: Clodsire, Scream Tail, Brute Bonnet, Slither Wing, Sandy Shocks, Iron Bundle, Iron Hands, Iron Jugulis, Iron Thorns, Gimmighoul, Gholdengo, Roaring Moon, Iron Valiant.
