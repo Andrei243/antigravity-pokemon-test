@@ -77,6 +77,16 @@ internal struct CharacterPose
     /// <summary>Speaking with a hand: the right forearm raised before the body, beating with the words.</summary>
     public bool Talking;
 
+    /// <summary>How far they have come to speaking with a hand, 0 to 1 (<see cref="GrownMotion.Attend"/> eases it in and out); <see cref="Talking"/> alone is all of it.</summary>
+    public float TalkShare;
+
+    /// <summary>Where the head looks beside straight ahead: the yaw to their left and the pitch down, in radians.</summary>
+    public System.Numerics.Vector2 Gaze;
+
+    /// <summary>What someone standing about is doing, and how strongly (<see cref="IdleActs"/>).</summary>
+    public IdleAct Idle;
+    public float IdleShare;
+
     /// <summary>What a grown body rides on: kneeling on a Surfer's back, on a Bicycle, astride a mount. A chibi rig reads the Bicycle alone.</summary>
     public Riding Riding;
 

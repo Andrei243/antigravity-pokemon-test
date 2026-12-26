@@ -35,10 +35,13 @@ public partial class GameEngine
     {
         openFigures.Clear();
         var map = field.Map;
+        NPC? saying = SayingNow(), mouth = SpeakerNow();
         foreach (var p in map.PeopleNear(field.Player.Pos, (int)(OpenFigures.DrawReach * OpenPos.PerMetre), openFigurePeople))
         {
             // (an item's ball is no figure: it is one of the map's monuments, plan 47 · WD7c)
             if (!p.Present || p.Look == NPC.ItemBallType) continue;
+            // (whoever no script has met yet has no person of the grid's kind, and nothing here makes one)
+            openNpcs.TryGetValue(p, out var npc);
             bool exclaiming = openApproach is { } a && a.Trainer == p && a.Exclaiming || openPairApproach is { } b && b.Trainer == p && b.Exclaiming;
             // A Pokémon standing in a place in place of a person (plan 34 · PD3's second session), at its species' height times its size (a Titan's is several)
             if (p.Species is { } species)
@@ -46,7 +49,11 @@ public partial class GameEngine
                 openFigures.Add(new OpenFigure(OpenFigureKind.Pokemon, "person:" + p.Key, species, Feet(p.Pos), (float)OpenYaw.Radians(p.Yaw), exclaiming, HeightOf(species) * (float)p.Size));
                 continue;
             }
-            openFigures.Add(new OpenFigure(OpenFigureKind.Person, "person:" + p.Key, OpenLookOf(map, p), Feet(p.Pos), (float)OpenYaw.Radians(p.Yaw), exclaiming));
+            openFigures.Add(new OpenFigure(OpenFigureKind.Person, "person:" + p.Key, OpenLookOf(map, p), Feet(p.Pos), (float)OpenYaw.Radians(p.Yaw), exclaiming)
+            {
+                Saying = npc != null && ReferenceEquals(npc, saying), MouthOpen = npc != null && ReferenceEquals(npc, mouth),
+                Gesture = npc?.Gesture, GestureAge = npc?.GestureAge ?? 0f, Mood = npc?.Mood ?? default
+            });
         }
         if (field.Follower is { } follower)
         {

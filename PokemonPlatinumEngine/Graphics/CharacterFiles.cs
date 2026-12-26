@@ -270,10 +270,12 @@ internal static class CharacterFiles
         clothes.Add(s.Boots ? "shoes.Boots" : "shoes.Shoes");
         if (!s.Swimsuit)
         {
-            clothes.Add(s.Scarf ? "extra.Scarf" : s.Tie ? "extra.Tie" : s.Hood ? "extra.Hood" : "extra.Collar?");
+            bool grown = s.Kit == Data.CharacterKit.Grown;
+            // (a tie under a vest lies in the vest's own opening, and an apron over a skirt is cut wide: the grown files' alone)
+            clothes.Add(s.Scarf ? "extra.Scarf" : s.Tie ? s.Vest != null && grown ? "extra.VestTie" : "extra.Tie" : s.Hood ? "extra.Hood" : "extra.Collar?");
             if (top == "Hoodie") clothes.Add("extra.Cords");
             if (s.Overalls) clothes.Add("extra.Overalls");
-            if (s.Apron != null) clothes.Add("extra.Apron");
+            if (s.Apron != null) clothes.Add(s.Skirt && grown ? "extra.SkirtApron" : "extra.Apron");
             if (s.Vest != null) clothes.Add("extra.Vest");
             if (s.GalacticMark) clothes.Add("extra.GalacticMark");
         }
@@ -312,7 +314,7 @@ internal static class CharacterFiles
     /// </summary>
     public static bool HasRim(string name) => !name.StartsWith("face.", StringComparison.OrdinalIgnoreCase) && !LiesClose.Contains(name.TrimEnd('?'));
 
-    private static readonly HashSet<string> LiesClose = new(StringComparer.OrdinalIgnoreCase) { "extra.Tie", "extra.Zip", "extra.Cords", "extra.ShortButtons" };
+    private static readonly HashSet<string> LiesClose = new(StringComparer.OrdinalIgnoreCase) { "extra.Tie", "extra.VestTie", "extra.Zip", "extra.Cords", "extra.ShortButtons" };
 
     // ------------------------------------------------------------------ colours
 

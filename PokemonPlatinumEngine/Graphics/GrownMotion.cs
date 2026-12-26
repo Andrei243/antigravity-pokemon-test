@@ -150,10 +150,31 @@ internal sealed class GrownMotion
         Lean = Math.Clamp(Lean + (leanWanted - Lean) * (1f - MathF.Exp(-7f * dt)), -MaxLean, MaxLean);
     }
 
+    /// <summary>Where the head has come to look, and how far they have come to speaking with a hand.</summary>
+    public Vector2 Gaze;
+    public float TalkShare;
+    private float idle = 1f;
+
+    /// <summary>One frame of what they attend to: where to look (the turn of the head; nought ahead) and whether they speak, each come to slowly.</summary>
+    public void Attend(float dt, Vector2 look, bool talking)
+    {
+        if (dt <= 0f) return;
+        // A walker looks where they go
+        look *= 1f - 0.75f * WalkBlend;
+        Gaze += (look - Gaze) * (1f - MathF.Exp(-4.5f * dt));
+        float want = talking ? 1f : 0f;
+        TalkShare += Math.Clamp(want - TalkShare, -1.7f * dt, 2.4f * dt);
+        // Someone who has spoken, or walked, goes back to what they did with their hands only slowly
+        idle += Math.Clamp((TalkShare > 0f || WalkBlend > 0.02f ? 0f : 1f) - idle, -2.4f * dt, 0.5f * dt);
+    }
+
     /// <summary>Hands the clips what this frame's motion is.</summary>
     public void Fill(ref CharacterPose pose)
     {
         pose.Walk = Cycle;
+        pose.Gaze = Gaze;
+        pose.TalkShare = TalkShare;
+        pose.IdleShare *= idle * idle * (3f - 2f * idle);
         pose.WalkBlend = WalkBlend;
         pose.RunBlend = RunBlend;
         pose.Running = RunBlend >= 0.5f;

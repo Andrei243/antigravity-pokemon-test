@@ -113,7 +113,7 @@
       "moves": "wander", "radius": 4
     },
     {
-      "name": "mesagoza_gentleman", "at": [16, 12.0, -318], "yaw": 270, "look": "gentleman", "displayName": "Gentleman",
+      "name": "mesagoza_gentleman", "at": [16, 12.0, -318], "yaw": 90, "look": "gentleman", "displayName": "Gentleman",
       "lines": ["Mesagoza was a city long before the academy was built on its hill. These streets are older than any of us."]
     },
     // The deli before the café at the stairs' foot (plan 34 · PD7): the pantry's goods for a picnic's sandwiches, no kit needed
@@ -143,9 +143,8 @@
       "lines": ["Bread's been in the oven since before dawn. The whole avenue wakes up to the smell of it."]
     },
     {
-      "name": "mesagoza_student_boy", "at": [22, 12.0, -318], "yaw": 270, "look": "school_kid_m", "displayName": "Student",
-      "lines": ["Classes don't start for an hour, so I'm buying breakfast at the market. Second breakfast, technically."],
-      "moves": "wander", "radius": 5
+      "name": "mesagoza_student_boy", "at": [17.7, 12.0, -318], "yaw": 270, "look": "school_kid_m", "displayName": "Student",
+      "lines": ["Classes don't start for an hour, so I'm buying breakfast at the market. Second breakfast, technically."]
     },
     {
       "name": "mesagoza_lechonk", "at": [12, 12.0, -309], "yaw": 90, "species": "Lechonk", "displayName": "Lechonk",

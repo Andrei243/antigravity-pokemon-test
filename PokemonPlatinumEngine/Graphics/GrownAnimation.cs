@@ -173,7 +173,30 @@ internal static class GrownAnimation
             LiftLeg(pose, leftFirst ? second : first, false);
         }
         if (p.Hop > 0f && p.Hop < 1f) Hop(p.Hop, pose);
-        if (p.Talking) Talk(p.Time, pose);
+        // Standing about: what the hands do for a while, the feet where they are (nobody who speaks, guards or gestures)
+        float speaks = p.Talking ? 1f : Smooth(0f, 1f, p.TalkShare);
+        if (p.Idle != IdleAct.None && p.IdleShare > 0f && !p.Ready && p.Emote == Emote.None)
+        {
+            var act = Scratch(ref emoteScratch, pose.Count);
+            act.CopyFrom(pose);
+            About(sk, p.Idle, p.Time, legs, act);
+            SolveLegs(sk, act, feet);
+            pose.BlendToward(act, p.IdleShare * (1f - speaks));
+        }
+        if (speaks > 0f)
+        {
+            var saying = Scratch(ref emoteScratch, pose.Count);
+            saying.CopyFrom(pose);
+            Talk(p.Time, saying);
+            pose.BlendToward(saying, speaks);
+        }
+        // Where they look: the head most of the way, the neck and a little of the chest after it
+        if (p.Gaze != Vector2.Zero)
+        {
+            pose.Turn(HumanBones.Chest, 0f, 0.12f * p.Gaze.X);
+            pose.Turn(HumanBones.Neck, 0.35f * p.Gaze.Y, 0.33f * p.Gaze.X);
+            pose.Turn(HumanBones.Head, 0.65f * p.Gaze.Y, 0.55f * p.Gaze.X);
+        }
 
         float duration = CharacterAnimation.Duration(p.Emote);
         if (p.Emote != Emote.None && p.EmoteTime < duration)
@@ -555,12 +578,72 @@ internal static class GrownAnimation
     /// <summary>Talking with a hand: the right forearm raised before the body, the hand open, beating gently with the words; the head nodding a little.</summary>
     private static void Talk(float t, SkeletonPose pose)
     {
-        float beat = MathF.Sin(t * 5.2f), slow = MathF.Sin(t * 1.3f);
-        pose.Turn(HumanBones.UpperArmR, -0.25f, 0f, 0.14f);
-        pose.Turn(HumanBones.ForeArmR, -0.95f + 0.14f * beat, 0f, 0.25f);
-        pose.Turn(HumanBones.HandR, 0.15f * beat, 0f, -0.35f);
-        pose.Turn(HumanBones.Chest, 0f, 0.035f * slow);
-        pose.Turn(HumanBones.Head, 0.035f * MathF.Max(0f, MathF.Sin(t * 4.1f)), -0.03f * slow);
+        // Two slow swings of times that never meet, so no beat comes back the same; the left hand joins now and then
+        float beat = 0.6f * MathF.Sin(t * 2.9f) + 0.4f * MathF.Sin(t * 1.73f + 0.8f), slow = MathF.Sin(t * 0.83f);
+        float left = Smooth(0.1f, 0.9f, MathF.Sin(t * 0.61f + 1.2f));
+        pose.Rotation[HumanBones.UpperArmR] = Quaternion.Slerp(pose.Rotation[HumanBones.UpperArmR], Quaternion.CreateFromAxisAngle(Vector3.UnitZ, 0.26f), 0.85f);
+        pose.Rotation[HumanBones.ForeArmR] = Quaternion.Slerp(pose.Rotation[HumanBones.ForeArmR], Quaternion.Identity, 0.85f);
+        pose.Turn(HumanBones.UpperArmR, -0.30f - 0.05f * beat, 0f, 0.02f);
+        pose.Turn(HumanBones.ForeArmR, -1.05f + 0.20f * beat, 0f, 0.22f);
+        pose.Turn(HumanBones.HandR, 0.12f * beat, 0f, -0.30f);
+        pose.Turn(HumanBones.UpperArmL, -0.22f * left, 0f, 0f);
+        pose.Turn(HumanBones.ForeArmL, (-0.75f - 0.14f * beat) * left, 0f, -0.18f * left);
+        pose.Turn(HumanBones.Chest, 0.015f * beat, 0.05f * slow);
+        pose.Turn(HumanBones.Head, 0.04f * beat, -0.05f * slow, 0.03f * slow);
+    }
+
+    /// <summary>Standing about (<see cref="IdleActs"/>; style guide, "Grown animation", "Standing about"): each act held, with a little life in it.</summary>
+    private static void About(Skeleton sk, IdleAct act, float t, Legs legs, SkeletonPose pose)
+    {
+        var shoulder = sk[HumanBones.UpperArmL].Joint;
+        float hip = sk[HumanBones.Hips].Joint.Y, tall = shoulder.Y - hip, wide = shoulder.X;
+        float arm = Vector3.Distance(shoulder, sk[HumanBones.ForeArmL].Joint) + Vector3.Distance(sk[HumanBones.ForeArmL].Joint, sk[HumanBones.HandL].Joint);
+        // A place on the body, as a manner's (Manners.Arms): across in shoulders, up from the hips to the shoulders, ahead in arm's lengths
+        Vector3 At(float x, float y, float z) => new(x * wide, hip + y * tall, shoulder.Z + z * arm);
+        float breath = MathF.Sin(t * Tau / 3.6f), slow = MathF.Sin(t * 0.9f);
+        switch (act)
+        {
+            case IdleAct.Chin:
+                // Thinking: a hand to the chin, the other arm across under its elbow
+                Manners.Reach(sk, pose, false, At(-0.16f, 1.06f + 0.01f * breath, 0.34f), new Vector3(-0.6f, -1f, 0.2f), 0f);
+                Manners.Reach(sk, pose, true, At(-0.30f, 0.56f, 0.36f), new Vector3(1f, -0.6f, -0.1f), 0f);
+                pose.Turn(HumanBones.Head, 0.10f, 0.06f * slow, 0.06f);
+                break;
+            case IdleAct.Watch:
+                // The left wrist up before the chest, and a look down at it
+                Manners.Reach(sk, pose, true, At(0.05f, 0.66f, 0.42f), new Vector3(1f, -0.5f, -0.1f), 0.5f);
+                pose.Turn(HumanBones.Neck, 0.16f);
+                pose.Turn(HumanBones.Head, 0.28f, -0.10f);
+                break;
+            case IdleAct.Neck:
+                // A hand behind the neck, the head tipped into it
+                Manners.Reach(sk, pose, false, At(-0.42f, 1.16f, -0.06f), new Vector3(-1f, 0.35f, 0.35f), 0f);
+                pose.Turn(HumanBones.Head, 0.05f, 0.05f * slow, -0.12f);
+                pose.Turn(HumanBones.Chest, 0f, 0.05f);
+                break;
+            case IdleAct.Stretch:
+                // Both arms up and out behind the head, the back arched
+                Manners.Reach(sk, pose, true, At(1.25f, 1.75f, -0.05f), new Vector3(1f, 0.1f, 0.2f), 0f);
+                Manners.Reach(sk, pose, false, At(-1.25f, 1.75f, -0.05f), new Vector3(-1f, 0.1f, 0.2f), 0f);
+                pose.Turn(HumanBones.Spine, -0.09f);
+                pose.Turn(HumanBones.Chest, -0.09f - 0.02f * breath);
+                pose.Turn(HumanBones.Head, -0.16f);
+                break;
+            case IdleAct.Shift:
+                // The weight over to the other foot
+                float now = MathF.Sign(pose.Offset[HumanBones.Root].X) is var side && side != 0f ? -side : 1f;
+                pose.Offset[HumanBones.Root] = pose.Offset[HumanBones.Root] with { X = now * 0.03f * legs.Size };
+                pose.Turn(HumanBones.Hips, 0f, 0.08f * now, 0.11f * now);
+                pose.Turn(HumanBones.Spine, 0f, 0f, -0.10f * now);
+                pose.Turn(HumanBones.Chest, 0f, -0.05f * now, -0.05f * now);
+                break;
+            case IdleAct.Hips:
+                // Both hands on the hips and a breath taken
+                Manners.Reach(sk, pose, true, At(1.12f, 0.16f, -0.02f), new Vector3(1f, 0.1f, -0.45f), 0f);
+                Manners.Reach(sk, pose, false, At(-1.12f, 0.16f, -0.02f), new Vector3(-1f, 0.1f, -0.45f), 0f);
+                pose.Turn(HumanBones.Chest, -0.05f - 0.02f * breath);
+                break;
+        }
     }
 
     // ------------------------------------------------------------------ stances and rides

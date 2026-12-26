@@ -67,6 +67,11 @@ public partial class GameEngine
         return best;
     }
 
+    /// <summary>Whoever the text box's line is being written for (a script's own person), while it is being written or spoken: a grown one speaks with a hand.</summary>
+    public NPC? SayingNow() =>
+        flow.State == GameState.Dialogue && flow.Dialogue.IsActive && (!flow.Dialogue.IsCurrentLineComplete || flow.Dialogue.Voice.IsSpeaking)
+            ? flow.Runner.Subject : null;
+
     private void UseVoices()
     {
         UseVoices(flow.Dialogue.Voice);

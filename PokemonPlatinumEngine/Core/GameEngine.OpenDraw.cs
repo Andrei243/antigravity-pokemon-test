@@ -385,6 +385,7 @@ public partial class GameEngine
         }
         // Whose mouth is open is read as the frame is drawn, after the box's voice has moved on (plan 26 · V6)
         world.Talking = SpeakerNow();
+        world.Saying = SayingNow();
         // A grown region's people are live rigs (plan 30 · FM3); everywhere else the sprites they always were
         world.GrownField = KitHere == Data.CharacterKit.Grown;
         // A talk under way (a box of text, a script): a grown player before the one they face stands back a little

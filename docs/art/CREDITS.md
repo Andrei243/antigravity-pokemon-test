@@ -20,6 +20,12 @@ The license files ship next to the fonts in every build, as the OFL requires.
 
 `tools/DataImporter` reads both (pinned commits in `tools/DataImporter/Sources.cs`). The Pokédex entries are generated from the data in our own words; the games' Pokédex, move and item texts are not used. Pokémon and Pokémon character names are trademarks of Nintendo.
 
+## Base bodies
+
+| Asset | Files | Author | License | Source |
+|---|---|---|---|---|
+| Stylized Male and Female base meshes, their points alone: what the grown people's bodies, faces, ears and hands are fitted from | `tools/BlenderAnim/blender/base/bodies.npz` | Blender Studio, © Blender Foundation (studio.blender.org) | CC0 on its page; a note left in the file itself names CC BY 4.0 for a rig, so Blender Studio is credited here either way | <https://studio.blender.org/training/stylized-character-workflow/base-meshes/> |
+
 ## Generated reference art
 
 | Asset | Files | Author | License | Source |

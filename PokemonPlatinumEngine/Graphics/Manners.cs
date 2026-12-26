@@ -74,7 +74,7 @@ internal static class Manners
     /// Turns an arm so that its wrist comes to <paramref name="hand"/>, a place in the shoulders' own space as sculpted,
     /// with the elbow toward <paramref name="elbow"/>; a place out of reach is reached for.
     /// </summary>
-    private static void Reach(Skeleton sk, SkeletonPose pose, bool left, Vector3 hand, Vector3 elbow, float turn)
+    internal static void Reach(Skeleton sk, SkeletonPose pose, bool left, Vector3 hand, Vector3 elbow, float turn)
     {
         int upper = left ? HumanBones.UpperArmL : HumanBones.UpperArmR, fore = left ? HumanBones.ForeArmL : HumanBones.ForeArmR, wrist = left ? HumanBones.HandL : HumanBones.HandR;
         Vector3 s = sk[upper].Joint, e = sk[fore].Joint, w = sk[wrist].Joint;

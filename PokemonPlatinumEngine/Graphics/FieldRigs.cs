@@ -372,9 +372,11 @@ internal sealed class FieldRigs
         // A sitter turns to the way they sit at once and never walks
         if (f.Pose.Stance != Overworld.Stance.Stand) { m = (GrownMotion.For(rig, f.Yaw), ground, rig); velocity = Vector2.Zero; }
         m.Motion.Step(dt, velocity, f.Yaw);
+        m.Motion.Attend(dt, f.Pose.Gaze, f.Pose.Talking);
         motions[key] = m with { Feet = ground };
         moved.Add(key);
         var pose = f.Pose;
+        pose.Talking = false;
         m.Motion.Fill(ref pose);
         // On a bicycle the crank goes by what the field says was ridden, and the rider bends low in top gear, not by the gait
         if (CharacterSprites.Cycles(f.Pose))

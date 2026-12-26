@@ -4,6 +4,10 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- People have new bodies and faces, built like real ones: hands with proper fingers, ears, cheekbones and shoulders, with collars, aprons, ties, boots and beards that fit them.
+- Everyone of note in Paldea, Kitakami and Blueberry Academy has a look of their own now: Nemona's tie, Arven's great backpack, Larry's waistcoat, Katy's apron, Iono's bright hoodie, and thirty-one people in all.
+- People in Galar, Paldea, Carpathia, Kalos and Alola live a little: they look at you as you come near, glance about, stretch, check their watch or rub their neck, and speak with their hands. Two who stand together talk to one another.
+
 - People look far more lifelike: faces with cheekbones, lips and ears, eyes with depth, hair that catches the light, and clothes in pinstripe, tweed, denim, knit and print with real lapels, buttons, pockets and belts. In battles, on calls and cards, in the introduction and in the Hall of Fame, everyone now stands at full height in every region.
 - People and Pokémon in the open regions no longer tremble as they walk, and everyone walks and runs with a smooth, natural swing; trainers stride into battle where they used to shuffle.
 - Carpathia, the Isle of Armor, the Crown Tundra, Kitakami and the Terarium have wild land too: jagged ridges, gullies and broken crags where there were plain hills.

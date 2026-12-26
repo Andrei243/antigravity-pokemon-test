@@ -2,6 +2,7 @@
 # pleats, pockets, all loose pieces laid on a garment already shaped, in the garment's own zones.
 import math
 import numpy as np
+from mathutils.bvhtree import BVHTree
 from peoplekit import B, E, T, V, P, A, W, K, SHADE, torus, strip, unit
 from sculptkit import outward, hull
 
@@ -19,8 +20,21 @@ class Wear:
             z = V(B(unit(*tilt))); x = np.cross((0, 1.0, 0), z); x /= np.linalg.norm(x); y = np.cross(z, x); X = X[:, :1] * x + X[:, 1:2] * y + X[:, 2:] * z
         s.add(outward((X + V(B(c)), F)), zone, bone, mirror)
 
+    def reach(s, x, y, side):
+        """How far the parts so far stand to the front (side 1) or the back (-1) at a place, measured by a ray at each, or None where none is met."""
+        found = []
+        for p in s.pp.k.parts:
+            if p["carve"]: continue
+            tree = p.get("tree")
+            if tree is None: tree = p["tree"] = BVHTree.FromPolygons([tuple(v) for v in np.asarray(p["V"], float)], [list(map(int, f)) for f in p["F"]])
+            hit = tree.ray_cast((x, -side * 3.0, y), (0, side, 0))[0]
+            if hit is not None: found.append(-hit[1] * side)
+        return max(found) * side if found else None
+
     def front(s, x, y, on=None, half=0.012):
         """How far forward the clothes stand at a place."""
+        z = s.reach(x, y, 1)
+        if z is not None: return max(z, 0.0)
         z = 0.0
         for p in s.pp.k.parts:
             if p["carve"]: continue
@@ -111,6 +125,8 @@ class Wear:
                 nrm = unit(x * 3.2, 0.0, side); s.pp.decal((x + nrm[0] * 0.5, y, nrm[2] * 0.5), tuple(nrm), (r, L / n * 0.54), SHADE, up=up, mirror=mirror and abs(x) > 1e-6, rings=2, segs=8, eps=0.0016)
 
     def behind(s, x, y):
+        z = s.reach(x, y, -1)
+        if z is not None: return min(z, 0.0)
         z = 0.0
         for p in s.pp.k.parts:
             if p["carve"]: continue
@@ -125,7 +141,7 @@ class Wear:
         """A coat's half belt across the small of the back, a button at each end."""
         xs = np.linspace(-wide * 0.55, wide * 0.55, 9); k = s.SZ
         s.add(T([(x, y, s.behind(x, y) + 0.001 * k) for x in xs], [0.0095 * k] * 9, seg=10, per=2), SHADE, "spine")
-        for sd in (1, -1): s.add(E((sd * wide * 0.5, y, s.behind(wide * 0.5, y) - 0.009 * k), (0.007 * k, 0.007 * k, 0.004 * k), sub=2), K * 0.5 + SHADE * 0.5, "spine")
+        for sd in (1, -1): s.add(E((sd * wide * 0.5, y, s.behind(wide * 0.5, y) - 0.0005 * k), (0.007 * k, 0.007 * k, 0.004 * k), sub=2), K * 0.5 + SHADE * 0.5, "spine")
 
     def sleeve_buttons(s, r):
         """Three small buttons up the outer side of each cuff."""

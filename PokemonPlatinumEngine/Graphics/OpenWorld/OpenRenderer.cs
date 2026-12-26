@@ -188,6 +188,7 @@ internal sealed class OpenRenderer
         foliage.Fly(scene.Eye, scene.Feet.Y, scene.Time, scene.Hour is > 6.5f and < 18.5f && (scene.Weather is FieldWeather.Clear or FieldWeather.Cloudy) && scene.Mood == null && scene.CaveShare < 0.01f && scene.Map.Name != "Terarium");
         var figures = scene.Figures ?? Array.Empty<OpenFigure>();
         figureDraw.SetEye(scene.Eye);
+        figureDraw.Player = scene.Feet;
         figureDraw.Prepare(context, shaders, figures, scene.Eye, scene.Time);
         FrameProfiler.Lap(FrameSection.Prepare);
 

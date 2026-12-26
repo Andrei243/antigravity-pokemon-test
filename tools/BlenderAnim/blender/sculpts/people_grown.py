@@ -66,23 +66,34 @@ def piece(name, tint, hides="", colours="zones", cut=None, surface=None, voxel=0
 
 
 # ---------------------------------------------------------------------------------------------------------------- body
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import people_body
+from sculptkit import outward
+# How much of the man's base body a build has, and of his face (the rest is the woman's): the young are nearer hers
+MIX = {"Teen": (0.45, 0.22), "Child": (0.35, 0.0), "Grown": (0.78, 0.5), "GrownBroad": (1.0, 0.8), "GrownElder": (0.7, 0.62)}.get(f["Build"], (0.7, 0.4))
+if CURVED: MIX = {"GrownBroad": (0.2, 0.2), "GrownElder": (0.12, 0.25), "Grown": (0.0, 0.08)}.get(f["Build"], (0.0, 0.0))
+BODY = people_body.Body(f, R, H, EYE_Y, CROWN, MIX)
+HIGH = BODY.V[:, 1]
+# The frame's shoulder joints are high for a neck so short: the round over them is pressed down, or everyone shrugs
+_w = np.clip((np.abs(BODY.V[:, 0]) / SZ - 0.055) / 0.07, 0, 1); _w = _w * _w * (3 - 2 * _w) * (HIGH > SHY + 0.002 * SZ) * (HIGH < CHIN - 0.02 * SZ)
+HIGH -= _w * 0.62 * (HIGH - SHY - 0.002 * SZ)
+
+
+def sides(name, mask, grow, zone, bone):
+    """A part of the body on each side, closed, pushed out by `grow`, on that side's bone."""
+    for sd, s_ in ((1, "L"), (-1, "R")): pp.add(name + s_, BODY.solid(mask(sd), grow), zone, bone + "." + s_)
+
+
 def torso_parts(grow=0.0, pre="", top=True, zone=P):
-    """The torso's own shapes, made bigger by `grow` for a garment: the pelvis, the waist, the rib cage, the shoulders' slopes."""
-    pp.add(pre + "pelvis", E((0, HIP + 0.035 * SZ, 0), (PW + grow, 0.1 * SZ, PD + grow), sub=4), zone, "hips")
-    pp.add(pre + "waist", E((0, WAIST, 0.002), (WW + grow, (CHESTM - HIP) * 0.5, WD + grow), sub=4), zone, "spine")
-    pp.add(pre + "ribs", E((0, CHESTM, 0), (CW + grow, (SHY - WAIST) * 0.56, CD + grow), sub=4), zone, "chest")
-    # A swell from the waist into the rib cage: the two eggs met in a crease across the belly, deepest on a broad build
-    # (named with the waist, so what is painted on the waist is painted on it)
-    pp.add(pre + "waistfill", E((0, lerp(WAIST, CHESTM, 0.5), 0.001), (0.95 * lerp(WW, CW, 0.5) + grow, (CHESTM - WAIST) * 0.8, 0.95 * lerp(WD, CD, 0.5) + grow), sub=4),
-           zone, "spine")
+    """The trunk, in the slices its bones carry, pushed out by `grow` for a garment."""
+    pp.add(pre + "pelvis", BODY.solid(BODY.trunk(HIP - 0.075 * SZ, WAIST), grow), zone, "hips")
+    pp.add(pre + "waist", BODY.solid(BODY.trunk(HIP + 0.05 * SZ, CHESTM + 0.01 * SZ), grow), zone, "spine")
+    pp.add(pre + "ribs", BODY.solid(BODY.trunk(WAIST + 0.03 * SZ, NECKF + 0.012 * SZ), grow), zone, "chest")
     if top:
-        # The shoulder's slope: from up the neck's side it falls some 22 degrees to the shoulder's own top, which is
-        # the deltoid's (arm_parts) a little under it, so the line from the neck to the arm goes down all the way
-        # (ending at the joint's height under a ball round the joint, the shoulder read as a pad)
-        pp.add(pre + "trap", T([(0.03 * SZ, NECKF + 0.012 * SZ, -0.02 * SZ + FWD * 0.3), SH + (-0.4 * AU0, -0.3 * AU0, 0)], [0.04 * G * SZ + grow, 0.68 * AU0 + grow * 0.7]),
-               zone, "clavicle.{s}", mirror=True)
-        if CURVED:
-            pp.add(pre + "bust", E((CW * 0.46, CHESTM - 0.012 * SZ, CD * 0.62), (0.046 * SZ + grow * 0.8, 0.044 * SZ + grow * 0.8, 0.04 * SZ + grow * 0.8)), zone, "chest", mirror=True)
+        sides(pre + "trap", lambda sd: (BODY.V[:, 0] * sd > SH[0] * 0.4) & (HIGH > SHY - 0.075 * SZ) & (HIGH < NECKF + 0.02 * SZ) & (BODY.arm < 0.97), grow, zone, "clavicle")
+        # The slope from the neck's side down to the shoulder, which a fitted trunk has too little of
+        pp.add(pre + "trapfill", T([(0.026 * SZ, NECKF + (0.0 if pre else 0.012) * SZ, (-0.048 if pre else -0.024) * SZ + FWD * 0.3), SH + (-0.35 * AU0, -0.62 * AU0, -0.006 * SZ)], [0.043 * G * SZ + grow * (0.5 if pre else 1), 0.74 * AU0 + grow * 0.7]), zone, "clavicle.{s}", mirror=True)
+        if pre: pp.add(pre + "nape", E((0, NECKF - 0.004 * SZ, -0.03 * SZ + FWD * 0.3), (0.074 * G * SZ, 0.034 * SZ, 0.072 * G * SZ)), zone, "chest")
 
 
 AU0, AU1, AF0, AF1 = 0.044 * G * SZ, 0.031 * G * SZ, 0.033 * G * SZ, 0.025 * G * SZ
@@ -99,66 +110,33 @@ def slope_top(x, grow=0.0):
 
 
 def arm_parts(grow=0.0, pre="", to=1.0, zone=P):
-    # The shoulder's round is an egg hung under the joint, its top only a third of the arm's girth over it, and the
-    # arm's own tube begins a tenth of the way down: a ball of the arm's girth about the joint stood over the slope
-    pp.add(pre + "delt", E(SH + (0.002 * SZ, -0.75 * AU0, 0), (AU0 * 1.05 + grow * 0.7, AU0 * 1.1 + grow * 0.6, AU0 * 1.06 + grow * 0.7)), zone, "upperArm.{s}", mirror=True)
-    if to <= 0.5:
-        pp.add(pre + "upper", T([ARM0, lerp(SH, EL, 0.62)], [AU0 + grow * 0.7, lerp(AU0, AU1, 0.62) + grow * 1.2]), zone, "upperArm.{s}", mirror=True)
-        return
-    pp.add(pre + "upper", T([ARM0, EL], [AU0 + grow * 0.7, AU1 + grow]), zone, "upperArm.{s}", mirror=True)
-    pp.add(pre + "fore", T([EL, lerp(EL, WR, to)], [AF0 + grow, AF1 + grow]), zone, "foreArm.{s}", mirror=True)
+    """The arms to `to` of the forearm (a half: a short sleeve's), a garment's a little fuller toward the wrist."""
+    sides(pre + "delt", lambda sd: BODY.arms(-0.45, 0.4, sd), grow, zone, "upperArm")
+    sides(pre + "upper", lambda sd: BODY.arms(0.0, 0.62 if to <= 0.5 else 1.07, sd), grow * (1.75 if to <= 0.5 else 1.1), zone, "upperArm")
+    if to <= 0.5: return
+    sides(pre + "fore", lambda sd: BODY.arms(0.93, 1 + to, sd), grow * 1.15, zone, "foreArm")
+    if grow: pp.add(pre + "forefill", T([EL, lerp(EL, WR, to)], [AF0 + grow * 0.9, AF1 + grow]), zone, "foreArm.{s}", mirror=True)
 
 
 def leg_parts(grow=0.0, pre="", to=1.0, zone=P):
+    """The legs to `to` of their length; a garment's hang straight from the knee and the seat, the leg's own form under them."""
     top = LT + (0, 0.015 * SZ, 0)
     if to <= 0.5:
-        end = lerp(LT, KN, to * 2)
-        pp.add(pre + "thigh", T([top, end], [TH0 + grow, lerp(TH0, TH1, to * 2) + grow * 1.3]), zone, "thigh.{s}", mirror=True)
-        return
-    pp.add(pre + "thigh", T([top, KN], [TH0 + grow, TH1 + grow]), zone, "thigh.{s}", mirror=True)
-    pp.add(pre + "shin", T([KN, CALF, lerp(KN, AN, to)], [TH1 + grow, SHN0 + grow, SHN1 + grow * (1.6 if grow else 1)]), zone, "shin.{s}", mirror=True)
+        sides(pre + "thigh", lambda sd: BODY.legs(-0.12, max(to * 2, 0.26), sd), grow * 1.2, zone, "thigh"); return
+    sides(pre + "thigh", lambda sd: BODY.legs(-0.12, 1.06, sd), grow, zone, "thigh")
+    sides(pre + "shin", lambda sd: BODY.legs(0.94, 1 + to, sd), grow, zone, "shin")
+    if grow:
+        pp.add(pre + "thighfill", T([top, KN], [TH0 * 0.94 + grow, TH1 + grow]), zone, "thigh.{s}", mirror=True)
+        pp.add(pre + "shinfill", T([KN, CALF, lerp(KN, AN, to)], [TH1 + grow, SHN0 * 0.96 + grow, SHN1 + grow * 1.6]), zone, "shin.{s}", mirror=True)
 
 
 def seat_part(grow=0.0, pre="", zone=P):
-    k = 1.0 if grow else 0.84
-    pp.add(pre + "seat", E((0, HIP - 0.01 * SZ, 0), (PW * 0.9 * k + grow, 0.075 * SZ * k, PD * 0.92 * k + grow)), zone, "hips")
+    pp.add(pre + "seat", BODY.solid(BODY.trunk(HIP - 0.11 * SZ, HIP + 0.05 * SZ), grow), zone, "hips")
 
 
-def dent(x, z, x0, z0, rx, rz):
-    return np.exp(-((np.abs(x) - x0) / rx) ** 2 - ((z - z0) / rz) ** 2)
-
-
-def face_egg(Vb):
-    """
-    The face as one shape (the unit ball in Blender's axes: y to the back, z up): full cheeks that narrow in one soft
-    curve to a small rounded chin, shallow hollows for the eyes under a brow, a slight swell where the lips are. One
-    shape: a plate, a jaw and a chin joined left creases from the nose to the mouth's corners.
-    """
-    x, y, z = Vb[:, 0], Vb[:, 1], Vb[:, 2]
-    rho = np.hypot(x, y)
-    s = np.where(rho > 1e-6, rho / np.maximum((np.abs(x) ** 2.35 + np.abs(y) ** 2.35) ** (1 / 2.35), 1e-9), 1.0)
-    x, y = x * s, y * s
-    t = np.clip(-z, 0, 1)
-    x = x * (1 - JAW * t ** 1.9 - 0.10 * t)                                  # an oval, not a wedge: it turns in low, round the jaw's corner
-    x = x * (1 + 0.075 * np.exp(-((z + 0.10) / 0.2) ** 2))                   # the cheekbones
-    x = x * (1 + JAWBONE * np.exp(-((z + 0.60) / 0.17) ** 2))                 # the jaw's corner, before it turns in to the chin
-    x = x * (1 - 0.05 * np.exp(-((z - 0.34) / 0.2) ** 2))                    # the temples
-    y = y - 0.27 * t * t                                                      # the chin a little behind the brow
-    front = np.clip(-y, 0, 1) ** 2
-    y = y + front * 0.075 * dent(x, z, 0.40, 0.27, 0.26, 0.2)                 # the eyes' hollows
-    y = y - front * 0.05 * np.exp(-((z - 0.56) / 0.12) ** 2) * (np.abs(x) < 0.75)      # the brow over them
-    y = y - front * 0.062 * dent(x, z, 0.0, -0.46, 0.19, 0.10)                 # the lips
-    y = y + front * 0.055 * dent(x, z, 0.0, -0.64, 0.24, 0.07)                # the hollow under them
-    y = y - front * 0.10 * dent(x, z, 0.0, -0.86, 0.22, 0.14)                 # the chin
-    return np.stack([x, y, z], axis=1)
-
-
-# How much the jaw narrows: a man's stays broader, a woman's and a child's comes in softer and finer
-JAW = 0.27 if CURVED else {"GrownBroad": 0.12, "Grown": 0.18, "GrownElder": 0.2, "Child": 0.2}.get(f["Build"], 0.23)
-JAWBONE = 0.02 if CURVED else {"GrownBroad": 0.12, "Grown": 0.085, "GrownElder": 0.07, "Child": 0.0}.get(f["Build"], 0.04)
-SKULL = E(H + (0, 0.2 * R, -0.12 * R), (0.735 * R, 0.8 * R, 0.88 * R), sub=5)
-FACE = E(H + (0, -0.22 * R, 0.06 * R), ((0.655 if CURVED else 0.675) * R, 0.80 * R, 0.73 * R), deform=face_egg, sub=6)
-_HEADQ = np.vstack([np.stack([S_[0][:, 0], S_[0][:, 2], -S_[0][:, 1]], axis=1) for S_ in (SKULL, FACE)])     # in the game's axes
+SLIM = 0.26 if CURVED else {"GrownBroad": 0.08, "Grown": 0.17, "GrownElder": 0.14, "Child": 0.16}.get(f["Build"], 0.21)
+SKULL = BODY.whole_head((HIGH > CHIN - 0.012 * SZ) & (BODY.arm < 0.02), R, EYE_Y, CHIN, NOSE_Y, MY, SLIM)
+_HEADQ = np.vstack([np.stack([S_[0][:, 0], S_[0][:, 2], -S_[0][:, 1]], axis=1) for S_ in (SKULL,)])     # in the game's axes
 
 
 def front_at(x, y, reach=0.07):
@@ -167,51 +145,53 @@ def front_at(x, y, reach=0.07):
     return float(_HEADQ[near, 2].max())
 
 
+def face_shell(mask, out):
+    """A part of the head's own skin, picked by a mask of places in the game's axes, stood off it by `out` and closed behind."""
+    import bmesh
+    V_, F_ = np.asarray(SKULL[0], float), SKULL[1]
+    on = mask(_HEADQ); keep = [f_ for f_ in F_ if all(on[i] for i in f_)]
+    bm = bmesh.new(); at = {}
+    for i in sorted({i for f_ in keep for i in f_}): at[i] = bm.verts.new(V_[i])
+    for f_ in keep: bm.faces.new([at[i] for i in f_])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.normal_update()
+    middle = V_.mean(0)
+    # (thinnest at its edge, so the beard grows out of the cheek)
+    rim = {v for e_ in bm.edges if e_.is_boundary for v in e_.verts}; near = {v for r_ in rim for e_ in r_.link_edges for v in e_.verts}
+    outer = []; inner = []; order = list(bm.verts)
+    for v in order:
+        c = np.array(v.co); n_ = np.array(v.normal); n_ = n_ if n_ @ (c - middle) > 0 else -n_
+        outer.append(c + n_ * out * (0.35 if v in rim else 0.7 if v in near else 1.0)); inner.append(c - n_ * 0.05 * R)
+    ix = {v: k for k, v in enumerate(order)}; m = len(order)
+    G_ = [[ix[v] for v in f_.verts] for f_ in bm.faces]; F2 = [list(g) for g in G_] + [[k + m for k in reversed(g)] for g in G_]
+    for e_ in bm.edges:
+        if not e_.is_boundary: continue
+        g = [ix[v] for v in e_.link_faces[0].verts]; a_, b_ = ix[e_.verts[0]], ix[e_.verts[1]]
+        if g[(g.index(a_) + 1) % len(g)] != b_: a_, b_ = b_, a_
+        F2.append([b_, a_, a_ + m, b_ + m])
+    bm.free()
+    return outward((np.array(outer + inner), F2))
+
+
 if want("body"):
     # The head: a skull, the face's egg, a small nose, the ears; the neck on its own bone
     pp.add("skull", SKULL, P, "head")
-    pp.add("face", FACE, P, "head")
-    # The nose is one small round bump under the eyes' line (a bridge down from between the eyes was shaded along
-    # its whole side by the toon light, a long dark nose on every face)
-    pp.add("tip", E((0, NOSE_Y, front_at(0, NOSE_Y) + 0.018 * R), (0.056 * R, 0.048 * R, 0.1 * R)), P, "head")
-    pp.add("wing", E((0.045 * R, NOSE_Y - 0.012 * R, front_at(0.045 * R, NOSE_Y) + 0.002 * R), (0.036 * R, 0.034 * R, 0.05 * R)), P, "head", mirror=True)
-    # A bridge that rises out of the brow and is lost between the eyes: low, since the light on people turns softly now
-    BR = EYE_Y + 0.1 * R
-    pp.add("bridge", T([(0, BR, front_at(0, BR) - 0.045 * R), (0, lerp(BR, NOSE_Y, 0.55), front_at(0, lerp(BR, NOSE_Y, 0.55)) - 0.016 * R), (0, NOSE_Y + 0.02 * R, front_at(0, NOSE_Y) + 0.03 * R)],
-                       [0.05 * R, 0.042 * R, 0.044 * R], seg=14), P, "head")
-    pp.add("ear", E(H + (0.735 * R, -0.24 * R, -0.12 * R), (0.055 * R, 0.17 * R, 0.105 * R), pitch=-0.2), P, "head", mirror=True)
-    ec = H + (0.755 * R, -0.24 * R, -0.12 * R)                               # the ear's rim round its hollow, and its lobe
-    pp.add("helix", T([ec + (0, -0.05 * R, 0.075 * R), ec + (0.02 * R, 0.10 * R, 0.085 * R), ec + (0.035 * R, 0.17 * R, 0.0), ec + (0.045 * R, 0.09 * R, -0.095 * R), ec + (0.03 * R, -0.06 * R, -0.075 * R), ec + (0.005 * R, -0.16 * R, 0.0)], [0.02 * R, 0.024 * R, 0.027 * R, 0.026 * R, 0.023 * R, 0.028 * R], seg=10), P, "head", mirror=True)
-    # The neck keeps its foot (the collars, the scarf and the garments' necklines go by it) and is a little slimmer
-    # under the head, beside a jaw that is no longer a plate's width
-    pp.add("neck", T([(0, NECKF - 0.03 * SZ, -0.022 * SZ + FWD * 0.3), H0 + (0, -0.55 * R0, -0.2 * R0)], [0.055 * G * SZ, 0.045 * G * SZ]), P, "neck")
-    piece("body.head", "skin", voxel=0.0055, wband=0.03)
+    pp.add("neck", BODY.solid((HIGH > NECKF - 0.035 * SZ) & (HIGH < CHIN + 0.004 * SZ) & (np.abs(BODY.V[:, 0]) < 0.075 * SZ) & (BODY.V[:, 2] < H[2] + 0.12 * R)), P, "neck")
+    pp.add("neckfill", T([(0, NECKF - 0.03 * SZ, -0.026 * SZ + FWD * 0.3), H0 + (0, -0.4 * R0, -0.32 * R0)], [0.05 * G * SZ, 0.042 * G * SZ]), P, "neck")
+    piece("body.head", "skin", voxel=0.0042, smooth=2, wband=0.03)
 
     torso_parts()
     pp.paint(lambda Q: inside(Q[:, 1] - (HIP + 0.085 * SZ), 0.003), W, on=["pelvis", "waist"])       # underwear
     piece("body.torso", "skin", voxel=0.01)
     arm_parts()
-    pp.add("elbow", E(EL, (0.032 * G * SZ,) * 3, sub=2), P, "foreArm.{s}", mirror=True)
-    piece("body.arms", "skin", voxel=0.008)
-    # Hands: a palm, four fingers a little apart and curled more toward the last, a thumb forward
-    pp.add("palm", T([WR, WR + ARM * HL * 0.22, WR + ARM * HL * 0.46], [0.022 * G * SZ, 0.0235 * SZ, 0.0225 * SZ], seg=14, per=3), P, "hand.{s}", mirror=True)
-    pp.add("knuckles", E(WR + ARM * HL * 0.44, (0.014 * SZ, 0.02 * SZ, 0.031 * SZ), sub=3), P, "hand.{s}", mirror=True)
-    for i in range(4):
-        z = (0.0235 - 0.0157 * i) * SZ; long = (0.92, 1.0, 0.95, 0.78)[i]; curl = 0.012 + 0.005 * i
-        a0 = WR + ARM * HL * 0.44 + (0, 0, z)
-        pp.add(f"finger{i}", T([a0, a0 + ARM * HL * 0.26 * long + (-curl * 0.55 * SZ, 0, 0), a0 + ARM * HL * 0.48 * long + (-curl * 2.1 * SZ, 0, 0)],
-                               [0.0092 * SZ, 0.0084 * SZ, 0.0064 * SZ], seg=10, per=3), P, "hand.{s}", mirror=True)
-    th = WR + ARM * HL * 0.14 + (0, 0, 0.016 * SZ)
-    pp.add("thumb", T([th, th + ARM * HL * 0.2 + (-0.006 * SZ, 0, 0.018 * SZ), th + ARM * HL * 0.4 + (-0.012 * SZ, 0, 0.022 * SZ)], [0.0125 * SZ, 0.0102 * SZ, 0.0078 * SZ], seg=10, per=3), P, "hand.{s}", mirror=True)
-    piece("body.hands", "skin", voxel=0.0042, smooth=2, wband=0.02)
+    piece("body.arms", "skin", voxel=0.0075)
+    sides("palm", lambda sd: BODY.arms(1.9, 3.0, sd), 0.0, P, "hand")
+    piece("body.hands", "skin", voxel=0.0034, smooth=1, wband=0.02)
     leg_parts()
-    pp.add("knee", E(KN, (0.047 * G * SZ,) * 3, sub=2), P, "shin.{s}", mirror=True)
     seat_part(zone=W)
     piece("body.legs", "skin", voxel=0.01)
-    pp.add("heel", E((AN[0], 0.034 * SZ, AN[2] + 0.012 * SZ), (0.036 * SZ, 0.034 * SZ, 0.065 * SZ)), P, "foot.{s}", mirror=True)
-    pp.add("instep", T([AN, (AN[0], 0.03 * SZ, BALL[2] - 0.02 * SZ)], [SHN1, 0.03 * SZ], seg=10, per=2), P, "foot.{s}", mirror=True)
-    pp.add("toes", E((BALL[0], 0.02 * SZ, BALL[2] + 0.02 * SZ), (0.04 * SZ, 0.02 * SZ, 0.045 * SZ)), P, "toe.{s}", mirror=True)
-    piece("body.feet", "skin", voxel=0.007, wband=0.03)
+    sides("heel", lambda sd: BODY.legs(1.88, 3.0, sd) & (BODY.V[:, 2] < BALL[2] + 0.012 * SZ), 0.0, P, "foot")
+    sides("toes", lambda sd: BODY.legs(1.9, 3.0, sd) & (BODY.V[:, 2] > BALL[2] - 0.012 * SZ), 0.0, P, "toe")
+    piece("body.feet", "skin", voxel=0.005, wband=0.03)
 
 # ---------------------------------------------------------------------------------------------------------------- face
 # Eyes that read at the game's sizes: upright, large and set well apart (an almond 0.17 by 0.1 of the head's half
@@ -322,10 +302,13 @@ if want("face"):
     MOY = lerp(NOSE_Y, MY, 0.55)
     pp.add("stache", E((0.1 * R, MOY, front_at(0.1 * R, MOY) + 0.02 * R), (0.15 * R, 0.055 * R, 0.07 * R), roll=-0.3), P, "head", fuse=False, mirror=True)
     piece("face.Mustache", "hair")
-    pp.add("beard", E((0, CHIN + 0.15 * R, H[2] + 0.31 * R), (0.39 * R, 0.27 * R, 0.4 * R)), P, "head")
-    pp.add("burn", T([H + (0.72 * R, -0.22 * R, 0.0), H + (0.57 * R, -0.56 * R, 0.16 * R), (0.33 * R, CHIN + 0.2 * R, H[2] + 0.32 * R)], [0.08 * R, 0.11 * R, 0.14 * R]), P, "head", mirror=True)
-    piece("face.Beard", "hair", voxel=0.0055, wband=0.03,
-          cut=lambda Q: ((np.abs(Q[:, 0]) < 0.24 * R) & (Q[:, 1] > MY - 0.12 * R) & (Q[:, 2] > H[2] + 0.3 * R)).astype(float))
+    # The beard is the jaw's own skin stood off the face: from before the ears down the jaw, under the lip and the chin
+    def jaw(Q):
+        x, y, z = np.abs(Q[:, 0]) / R, Q[:, 1], (Q[:, 2] - H[2]) / R
+        edge = np.interp(x, [0.0, 0.2, 0.34, 0.55, 0.8], [MY - 0.13 * R, MY - 0.12 * R, MY + 0.05 * R, MY + 0.2 * R, EYE_Y - 0.2 * R])
+        return (y < edge) & (z > -0.02 + 0.25 * np.clip((CHIN + 0.06 * R - y) / (0.2 * R), 0, 1))
+    pp.add("beard", face_shell(jaw, 0.055 * R), P, "head")
+    piece("face.Beard", "hair", voxel=0.0045, smooth=2, wband=0.03)
     pp.add("brow", E((EYE_X, BY, front_at(EYE_X, BY) + 0.015 * R), (0.22 * R, 0.06 * R, 0.07 * R), roll=0.12), P, "head", fuse=False, mirror=True)
     piece("face.BushyBrows", "hair")
     GR = min(1.2 * EH, EYE_X - 0.07 * R)                                          # a rim round the whole eye
@@ -555,12 +538,13 @@ def cuffs(on=("gfore",)):
 
 import people_wear
 mk = people_wear.Wear(pp, dict(PALM=PALM, WR=WR, EL=EL, SH=SH, AN=AN, KN=KN, LT=LT, BALL=BALL, TW=CW, TD=CD, SZ=SZ, OFF=OFF, WAIST=WAIST, CHEST=CHESTM, NECK=NECKF))
-NKB = V((0, NECKF + 0.006 * SZ, -0.02 * SZ + FWD * 0.3))
+# (the neck's own middle at its foot: it stands behind the middle of the body and is a tenth of it wide)
+NKB = V((0, NECKF + 0.024 * SZ, -0.045 * SZ + FWD * 0.3))
 
 
 def neckline(zone, h=0.008, t=0.0065, up=0.0, wide=0.071):
     """A band round the neck's opening: it covers the opening's own edge."""
-    mk.loop(NKB + (0, (up + 0.009) * SZ, 0), wide * G * SZ * 1.06, wide * G * SZ * 0.98, h * SZ, t * SZ, zone, "chest", tilt=(0, 1, 0.12))
+    mk.loop(NKB + (0, up * SZ, 0), (wide - 0.007) * G * SZ, (wide - 0.012) * G * SZ, h * SZ, t * SZ, zone, "chest", tilt=(0, 1, 0.28), seg=36)
 
 
 def tailored(grow, hem=None, cuff=0.02, thick=0.0075, zone=SHADE, ribs=0, y=None, wide=None, deep=None, bone="hips"):
@@ -667,11 +651,8 @@ if want("top.Robe"):
 if want("top.Swimsuit"):
     # A one-piece's top: the waist and the lower rib cage (and the bust), ending by its own shape under the collarbones
     g = 0.005
-    pp.add("gwaist", E((0, WAIST, 0.002), (WW + g, (CHESTM - HIP) * 0.5, WD + g), sub=4), P, "spine")
-    pp.add("gribs", E((0, CHESTM - 0.03 * SZ, 0), (CW + g * 0.6, (SHY - WAIST) * 0.4, CD + g), sub=4), P, "chest")
-    pp.add("gwaistfill", E((0, lerp(WAIST, CHESTM, 0.5), 0.001), (0.95 * lerp(WW, CW, 0.5) + g, (CHESTM - WAIST) * 0.8, 0.95 * lerp(WD, CD, 0.5) + g), sub=4), P, "spine")
-    if CURVED:
-        pp.add("gbust", E((CW * 0.46, CHESTM - 0.012 * SZ, CD * 0.62), (0.046 * SZ + g, 0.044 * SZ + g, 0.04 * SZ + g)), P, "chest", mirror=True)
+    pp.add("gwaist", BODY.solid(BODY.trunk(HIP - 0.02 * SZ, WAIST + 0.05 * SZ), g), P, "spine")
+    pp.add("gribs", BODY.solid(BODY.trunk(WAIST - 0.02 * SZ, CHESTM + 0.045 * SZ), g), P, "chest")
     piece("top.Swimsuit", "top", "")
 
 # ---------------------------------------------------------------------------------------------------------------- bottoms
@@ -701,6 +682,8 @@ if want("bottoms.Shorts"):
     r = lerp(TH0, TH1, 0.22) + OFF * 0.9
     aside = np.array([lerp(TH0, TH1, 0.22) - lerp(TH0, TH1, 0.6), 0, 0.004 * SZ])
     pp.add("bthigh", T([top + aside * 0.5, hem + aside], [r, r]), P, "thigh.{s}", mirror=True)
+    # (and the thigh's own shape under it, or the body came through where the two legs meet)
+    sides("bthighin", lambda sd: BODY.legs(-0.12, 0.5, sd), OFF * 0.8, P, "thigh")
     mk.loop(hem + aside + (0, 0.006 * SZ, 0), r + 0.002, r + 0.002, 0.014 * SZ, 0.006 * SZ, SHADE, "thigh.{s}", mirror=True, seg=24)
     piece("bottoms.Shorts", "bottom", "")
 if want("bottoms.Skirt"):
@@ -739,10 +722,12 @@ if want("shoes"):
     pp.add("toes", E((BALL[0], 0.027 * SZ, BALL[2] + 0.02 * SZ), (0.045 * SZ + g, 0.027 * SZ + g * 0.5, 0.05 * SZ + g), deform=flat), P, "toe.{s}", mirror=True)
     pp.paint(lambda Q: inside(Q[:, 1] - 0.016 * SZ, 0.0015), A, on=["heel", "toes", "instep"])
     over = OFF * 0.6 + 0.006 * SZ
-    pp.add("shaft", flat_top(T([AN + (0, -0.004 * SZ, 0), lerp(AN, KN, 0.3), CALF, KN], [SHN1 + over * 1.7, SHN1 + over * 1.9, SHN0 + over, TH1 + over * 1.3], seg=22, per=4), top), P, "shin.{s}",
+    pp.add("shaft", flat_top(T([AN + (0, -0.004 * SZ, 0), lerp(AN, KN, 0.3) - (0, 0, 0.004 * SZ), CALF - (0, 0, 0.006 * SZ), KN - (0, 0, 0.006 * SZ)], [SHN1 + over * 1.7, SHN1 + over * 1.9 + 0.003 * SZ, SHN0 + over + 0.006 * SZ, TH1 + over * 1.3 + 0.006 * SZ], seg=22, per=4), top), P, "shin.{s}",
            fuse=False, mirror=True)
+    # (and the calf's own shape in it, which stands out behind a round shaft)
+    for sd, s_ in ((1, "L"), (-1, "R")): pp.add("calf" + s_, flat_top(BODY.solid(BODY.legs(1.05, 1.9, sd), over + 0.004 * SZ), top), P, "shin." + s_, fuse=False)
     at = lerp(CALF, KN, (top - CALF[1]) / (KN[1] - CALF[1]))
-    pp.add("band", torus((at[0], top - 0.008 * SZ, at[2]), lerp(SHN0, TH1, 0.6) + over * 0.9, 0.009 * SZ, seg=22, ring=8), SHADE, "shin.{s}", fuse=False, mirror=True)
+    pp.add("band", torus((at[0], top - 0.008 * SZ, at[2] - 0.006 * SZ), lerp(SHN0, TH1, 0.6) + over * 0.9 + 0.006 * SZ, 0.009 * SZ, seg=22, ring=8), SHADE, "shin.{s}", fuse=False, mirror=True)
     piece("shoes.Boots", "shoes", "feet", voxel=0.0075, wband=0.03)
 if want("bag"):
     by = lerp(WAIST, SHY, 0.45)
@@ -790,10 +775,36 @@ if want("extra"):
                       [0.012 * SZ] * 4, seg=8, per=3), P, "chest", fuse=False, mirror=True)
     pp.add("stud", E((CW * 0.46, CHESTM + 0.0 * SZ, zc + 0.012 * SZ), (0.011 * SZ, 0.011 * SZ, 0.006 * SZ), sub=2), A, "chest", fuse=False, mirror=True)
     piece("extra.Overalls", "bottom")
-    pp.add("bib", Box((0, lerp(WAIST, CHESTM, 0.4), max(zc, WD + OFF + 0.006)), (CW * 0.62, (CHESTM - WAIST) * 0.8, 0.01 * SZ), n=5), P, "chest", fuse=False)
-    pp.add("lap", Box((0, lerp(KN[1], HIP, 0.62), PD + OFF + 0.014 * SZ), (PW * 0.9, (HIP - KN[1]) * 0.36 + (WAIST - HIP) * 0.5, 0.012 * SZ), n=5), P, "skirt", fuse=False)
-    pp.add("tie", torus((0, WAIST, 0.002), WW + OFF + 0.004, 0.008 * SZ, sz=(WD + OFF) / (WW + OFF), seg=20, ring=5), P, "spine", fuse=False)
-    piece("extra.Apron", "apron")
+    # An apron lies on whoever wears it: the bib measured on the clothes under it, the lap a part of a cone round the
+    # hips, close over trousers and wide over a skirt (a piece each)
+    n = len(pp.k.parts); garment_body(0.002 * SZ)
+    ys = np.linspace(WAIST - 0.012 * SZ, CHESTM + 0.05 * SZ, 9); us = np.linspace(-1, 1, 13)
+    bib = [[(u * lerp(CW * 0.66, CW * 0.46, i / 8), y, mk.front(u * lerp(CW * 0.66, CW * 0.46, i / 8), y) + 0.007 * SZ) for u in us] for i, y in enumerate(ys)]
+    del pp.k.parts[n:]
+
+    def cloth(rows, thick):
+        """A piece of cloth given by its rows of points, with a back and an edge."""
+        m, w = len(rows), len(rows[0]); X = np.array(rows, float); X = np.concatenate([X.reshape(-1, 3), X.reshape(-1, 3) - (0, 0, thick)])
+        q = lambda i, j, b=0: b * m * w + i * w + j
+        F = [[q(i, j), q(i, j + 1), q(i + 1, j + 1), q(i + 1, j)] for i in range(m - 1) for j in range(w - 1)] + [[q(i + 1, j, 1), q(i + 1, j + 1, 1), q(i, j + 1, 1), q(i, j, 1)] for i in range(m - 1) for j in range(w - 1)]
+        rim = [(0, j) for j in range(w)] + [(i, w - 1) for i in range(1, m)] + [(m - 1, j) for j in range(w - 2, -1, -1)] + [(i, 0) for i in range(m - 2, 0, -1)]
+        F += [[q(*a), q(*a, 1), q(*b, 1), q(*b)] for a, b in zip(rim, rim[1:] + rim[:1])]
+        return outward((np.stack([X[:, 0], -X[:, 2], X[:, 1]], 1), F))
+
+    for name, profile, sz_ in (("Apron", [(PW + OFF + 0.034 * SZ, lerp(KN[1], HIP, 0.36)), (PW + OFF + 0.03 * SZ, lerp(KN[1], HIP, 0.8)), (PW + OFF + 0.022 * SZ, HIP + 0.05 * SZ), (WW + OFF + 0.012 * SZ, WAIST)], 0.92),
+                               ("SkirtApron", [(PW * 1.42 + 0.05 * SZ, lerp(KN[1], HIP, 0.36)), (PW * 1.23 + 0.042 * SZ, lerp(lerp(KN[1], HIP, 0.3), HIP, 0.55)), (max(PW + OFF, LT[0] + TH0 + 0.02 * SZ) + 0.016 * SZ, HIP + 0.035 * SZ), (WW + OFF + 0.016 * SZ, WAIST)], 0.88)):
+        pp.add("bib", cloth(bib, 0.006 * SZ), P, "chest", fuse=False)
+        hs = [y for _, y in profile]; rows = []
+        for t in np.linspace(0, 1, 14):
+            y = lerp(hs[0], hs[-1], t); r = float(np.interp(y, hs, [r for r, _ in profile])); round_ = max(0.0, 1 - t / 0.12) ** 2 * 0.16
+            rows.append([(math.sin(a) * r, y, math.cos(a) * r * sz_) for a in np.linspace(-0.95 + round_, 0.95 - round_, 17)])
+        pp.add("lap", cloth(rows, 0.006 * SZ), P, "skirt", fuse=False)
+        pp.add("lapPocket", cloth([[(x * 1.0, y, z + 0.004 * SZ) for x, y, z in row[5:12]] for row in rows[6:11]], 0.004 * SZ), SHADE, "skirt", fuse=False)
+        pp.add("tie", torus((0, WAIST - 0.004 * SZ, 0.002), WW + OFF + 0.012 * SZ, 0.0085 * SZ, sz=(WD + OFF + 0.012 * SZ) / (WW + OFF + 0.012 * SZ), seg=28, ring=6), SHADE, "spine", fuse=False)
+        for sd in (1, -1):
+            x, y, z = bib[-1][-2 if sd > 0 else 1]
+            pp.add("strap" + str(sd), T([(x, y - 0.01 * SZ, z), (sd * 0.062 * SZ, NECKF - 0.012 * SZ, 0.026 * SZ), (sd * 0.071 * G * SZ, NECKF + 0.03 * SZ, -0.045 * SZ), (0, NECKF + 0.022 * SZ, -0.122 * SZ)], [0.0065 * SZ] * 4, seg=8, per=3), P, "chest", fuse=False)
+        piece("extra." + name, "apron")
     # A vest over the top, to its hem: the shirt shows in a wedge laid on it, as an open coat's does (a wedge cut out of it
     # had a rim in steps), and its two fronts meet in a line below
     # (ending under a skirt's waistband, whose sides and front it would come through lower down)
@@ -808,6 +819,9 @@ if want("extra"):
     for i in range(4): mk.button(0.0, lerp(low - 0.018 * SZ, foot + 0.022 * SZ, i / 3), 0.0082 * SZ, "spine")
     mk.flap(WW * 0.60, lerp(foot, low, 0.34), 0.026 * SZ, 0.014 * SZ, "spine"); mk.welt(CW * 0.60, CHESTM + 0.005 * SZ, 0.02 * SZ, 0.005 * SZ, "chest")
     piece("extra.Vest", "vest", cut=cuts(neck_cut(0.0), lambda Q: (Q[:, 1] < foot - 0.003 * SZ).astype(float), lambda Q: (np.abs(Q[:, 0]) > CW * 1.02).astype(float)))
+    # The tie a vest is worn with lies in its opening, on the shirt that shows there
+    pp.tie("extra.Vest", NECKF - 0.012 * SZ, WAIST + 0.03 * SZ, 0.0145 * SZ, 0.010 * SZ, 0.019 * SZ, 0.006 * SZ)
+    piece("extra.VestTie", "accent", surface="extra.Vest")
     mz = CD + OFF + 0.012 * SZ + (0.03 * SZ if CURVED else 0)
     pp.add("field", E((CW * 0.45, CHESTM + 0.03 * SZ, mz - 0.006 * SZ), (0.03 * SZ, 0.03 * SZ, 0.008 * SZ), sub=3), "#F2D23C", "chest", fuse=False)
     pp.add("facetA", Box((CW * 0.45, CHESTM + 0.03 * SZ, mz), (0.017 * SZ, 0.005 * SZ, 0.004 * SZ), roll=0.6, sub=2), "#2A2630", "chest", fuse=False)

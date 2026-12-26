@@ -109,6 +109,8 @@ internal sealed class OpenFigureDraw
             {
                 if (!grownMotion.TryGetValue(f.Key, out var gm)) grownMotion[f.Key] = gm = GrownMotion.For(rig, f.Yaw);
                 gm.Step(dt, Graphics.FieldRigChoice.VelocityOf(m.Last, f.Feet, dt, 1f), f.Yaw);
+                var (look, says) = Attends(list, n, gm.Yaw, time);
+                gm.Attend(dt, look, says);
             }
             if (f.Exclaiming) Exclaiming++;
         }
@@ -143,6 +145,35 @@ internal sealed class OpenFigureDraw
         return false;
     }
 
+    /// <summary>Where the player stands, whom people near look at; null for a tool's scene without one.</summary>
+    public Vector3? Player { get; set; }
+
+    /// <summary>How near the player is looked at, and how near two who face one another talk, in metres.</summary>
+    internal const float NoticeReach = 5.5f, ChatReach = 2.6f;
+
+    // Whom each talks with, and when: two who stand together facing one another take turns, four seconds each
+    private (Vector2 Look, bool Says) Attends(List<OpenFigure> list, int n, float yaw, double time)
+    {
+        var f = list[n];
+        float seed = SeedOf(f.Key);
+        if (f.Saying || f.Gesture != null) return (Player is { } at ? IdleActs.Toward(f.Feet, yaw, at) ?? Vector2.Zero : Vector2.Zero, f.Saying);
+        for (int i = 0; i < list.Count; i++)
+        {
+            var o = list[i];
+            if (i == n || o.Kind != OpenFigureKind.Person || Vector3.DistanceSquared(o.Feet, f.Feet) > ChatReach * ChatReach) continue;
+            if (IdleActs.Toward(f.Feet, f.Yaw, o.Feet) is not { } mine || IdleActs.Toward(o.Feet, o.Yaw, f.Feet) is not { } theirs) continue;
+            if (MathF.Abs(mine.X) > 0.8f || MathF.Abs(theirs.X) > 0.8f) continue;
+            bool first = string.CompareOrdinal(f.Key, o.Key) < 0;
+            double turn = time / 4.3 + SeedOf(first ? f.Key : o.Key) * 5.0;
+            bool speaks = ((long)Math.Floor(turn) & 1) == (first ? 0 : 1) && turn - Math.Floor(turn) < 0.85;
+            return (mine, speaks);
+        }
+        if (Player is { } player && Vector3.DistanceSquared(player, f.Feet) < NoticeReach * NoticeReach && IdleActs.Toward(f.Feet, yaw, player) is { } look) return (look, false);
+        return (IdleActs.Glance(seed, time), false);
+    }
+
+    private static float SeedOf(string key) => (Core.SplitMix.Fnv(key) & 0xFFFF) / 65536f;
+
     /// <summary>The figure's pose and where it is drawn, by how it has been moving.</summary>
     private (CharacterPose Person, PokePose Pokemon) PoseOf(OpenFigure f, double time)
     {
@@ -151,6 +182,14 @@ internal sealed class OpenFigureDraw
         // Each figure breathes on its own time, by its key
         float offset = (Core.SplitMix.Fnv(f.Key) & 1023) / 1023f * 4f;
         var person = new CharacterPose { Time = (float)(time % 3600.0) + offset, Walk = m.Walk, WalkBlend = moving ? 1f : 0f, Running = m.Speed > 3f };
+        if (f.Kind == OpenFigureKind.Person)
+        {
+            float seed = SeedOf(f.Key);
+            person.Blink = IdleActs.Blinks(seed, time);
+            WorldRenderer.Acted(ref person, f.Gesture, f.GestureAge, f.Mood);
+            person.MouthOpen = f.MouthOpen;
+            if (!f.Saying && f.Gesture == null && !f.Exclaiming) (person.Idle, person.IdleShare) = IdleActs.At(seed, time);
+        }
         // (a grown rig's gait from its own motion: plan 30 · FM6)
         if (f.Kind == OpenFigureKind.Person && grownMotion.TryGetValue(f.Key, out var gm)) gm.Fill(ref person);
         var pokemon = new PokePose { Time = (float)(time % 3600.0) + offset, Walk = m.Walk, Moving = moving ? 1f : 0f };

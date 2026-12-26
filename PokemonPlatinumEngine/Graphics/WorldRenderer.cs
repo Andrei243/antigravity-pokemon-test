@@ -529,6 +529,9 @@ public sealed partial class WorldRenderer
     /// <summary>The person whose mouth is open with a syllable of their voice this frame (plan 26 · V6), or nobody.</summary>
     public NPC? Talking { get; set; }
 
+    /// <summary>Whoever a line is being written for now, voice or none: a grown one's hand goes with their words.</summary>
+    public NPC? Saying { get; set; }
+
     // The camera's clock, which the game runs while the field is on screen: at the clock's own pace whatever the
     // field's is, so slow motion slows nothing a scene's camera does
     private double cameraClock, lastCameraTime;
@@ -1426,6 +1429,13 @@ public sealed partial class WorldRenderer
             float jump = Acted(ref pose, npc.Gesture, npc.GestureAge, npc.Mood);
             // Their mouth opens with the syllables of their voice (plan 26 · V6)
             pose.MouthOpen = ReferenceEquals(npc, Talking);
+            // The small life of someone standing about, and a hand that goes with their words (a grown rig's alone)
+            if (GrownField)
+            {
+                pose.Talking = ReferenceEquals(npc, Saying);
+                pose.Gaze = pose.Talking || npc.Gesture != null ? Vector2.Zero : IdleActs.Glance(seed, time);
+                if (!InTalk) (pose.Idle, pose.IdleShare) = IdleActs.At(seed, time);
+            }
             if (npc.HasSpottedPlayer && npc.ExclamationTimer > 0f)
             {
                 // A trainer who has just spotted the player starts, under the "!"

@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <None Include="blender/**/*.py" CopyToOutputDirectory="PreserveNewest" LinkBase="blender" />
+    <None Include="blender/base/*.npz" CopyToOutputDirectory="PreserveNewest" LinkBase="blender/base" />
     <InternalsVisibleTo Include="PokemonPlatinumTests" />
   </ItemGroup>
 

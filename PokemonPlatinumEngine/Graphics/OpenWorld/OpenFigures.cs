@@ -19,7 +19,15 @@ internal enum OpenFigureKind
 /// <c>characters.json</c> in the grown kit, or a Pokémon's look name), where its feet are and the way it faces (radians,
 /// nought south), whether the "!" is over it, and for a Pokémon its height in metres. GPU-free.
 /// </summary>
-internal readonly record struct OpenFigure(OpenFigureKind Kind, string Key, string Look, Vector3 Feet, float Yaw, bool Exclaiming = false, float Height = 0f);
+internal readonly record struct OpenFigure(OpenFigureKind Kind, string Key, string Look, Vector3 Feet, float Yaw, bool Exclaiming = false, float Height = 0f)
+{
+    /// <summary>What a person is doing beyond standing and walking: speaking (the hand, and the mouth with a voice's syllables), a script's gesture and mood.</summary>
+    public bool Saying { get; init; }
+    public bool MouthOpen { get; init; }
+    public Overworld.Gesture? Gesture { get; init; }
+    public float GestureAge { get; init; }
+    public Overworld.Mood Mood { get; init; }
+}
 
 /// <summary>
 /// Which of the figures in view are drawn as themselves and which as their impostors (plan 32 · OW9's levels of detail,

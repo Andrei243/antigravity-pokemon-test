@@ -21,6 +21,9 @@ partial class Harness
             foreach (float yaw in new[] { side, turned })
                 rows.Add(Enumerable.Range(0, 8).Select(f => (new CharacterPose { Walk = (f + 0.5f) / 8f, WalkBlend = 1f, Running = run, Time = 0.4f }, yaw)).ToList());
         rows.Add(Enumerable.Range(0, 8).Select(f => (new CharacterPose { Ready = true, Time = 0.4f, Emote = Emote.Throw, EmoteTime = 0.06f + f * 0.08f }, turned)).ToList());
+        // Standing about (a grown look's alone): the six acts, a word with a hand, and a look to the side
+        rows.Add(Enumerable.Range(0, 8).Select(f => (f < 6 ? new CharacterPose { Time = 2.4f, Idle = (IdleAct)(f + 1), IdleShare = 1f }
+            : f == 6 ? new CharacterPose { Time = 0.5f, Talking = true } : new CharacterPose { Time = 0.4f, Gaze = new Vector2(0.9f, 0.1f) }, turned)).ToList());
         foreach (string look in looks)
         {
             string name = $"58_motion_{look}";
