@@ -1,0 +1,76 @@
+{
+  "ThePlush": [
+    {
+      "en": [
+        "On the floor between the shelves sat a plush toy the size of two fists: a dark peach, not quite shut. There was no price on it."
+      ],
+      "text": [
+        "Pe jos, între rafturi, era o jucărie de pluș cât doi pumni: o piersică de culoare închisă, întredeschisă. Nu avea preț."
+      ]
+    },
+    {
+      "en": [
+        "Clerk"
+      ],
+      "text": [
+        "Vânzătorul"
+      ]
+    },
+    {
+      "en": [
+        "That? I thought you'd brought it. It was here when I opened up. It's been in three different places since."
+      ],
+      "text": [
+        "Aia? Credeam că ai adus-o tu. Era aici când am deschis. De atunci a stat în trei locuri diferite."
+      ]
+    },
+    {
+      "en": [
+        "The plush moved. It was very small, and it may have been the light."
+      ],
+      "text": [
+        "Jucăria s-a mișcat. Foarte puțin, și poate că a fost doar lumina."
+      ]
+    },
+    {
+      "en": [
+        "{player}'s phone rings. It's Arven."
+      ],
+      "text": [
+        "Sună telefonul: {player} are un apel de la Arven."
+      ]
+    },
+    {
+      "en": [
+        "Arven"
+      ],
+      "text": [
+        "Arven"
+      ]
+    },
+    {
+      "en": [
+        "It's me. Are you near home? I've got a picnic for two and nobody to eat the other half."
+      ],
+      "text": [
+        "Eu sunt. Ești pe lângă casă? Am un picnic pentru doi și n-are cine să mănânce cealaltă jumătate."
+      ]
+    },
+    {
+      "en": [
+        "Your place, then. I'll knock. Nicely. Your mom likes me."
+      ],
+      "text": [
+        "La tine, atunci. O să bat la ușă. Frumos. Mama ta mă place."
+      ]
+    },
+    {
+      "en": [
+        "When {player} turned back, there was only a round place in the dust."
+      ],
+      "text": [
+        "Când {player} s-a uitat din nou, nu mai era decât un cerc în praf."
+      ]
+    }
+  ]
+}

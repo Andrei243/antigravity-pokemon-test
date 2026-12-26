@@ -13,7 +13,13 @@ public enum OpenPersonMoves
     LookAbout,
 
     /// <summary>Walks about within their bounds (a polygon, or a circle of a radius round where they were put) on the navigation mesh.</summary>
-    Wander
+    Wander,
+
+    /// <summary>
+    /// Stands where they were put and dances on the spot (plan 34 · PD12, the villagers who have eaten Pecharunt's mochi;
+    /// style guide, "Open world", "People and Pokémon"): to the rules they stand still, and the picture alone dances them.
+    /// </summary>
+    Dance
 }
 
 /// <summary>

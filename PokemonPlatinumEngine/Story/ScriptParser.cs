@@ -287,7 +287,7 @@ public static class ScriptParser
                 if (who == "player") throw r.Error("the player can't be battled");
                 // What may follow, in any order: a second trainer, someone at the player's side, a battle that may be lost
                 bool mayLose = false, byId = false, first = false, rematch = false, inverse = false, alone = false;
-                string second = "", partner = "", asTrainer = "";
+                string second = "", partner = "", asTrainer = "", secondAs = "", before = "";
                 var staged = new Battle.BattleTerms();
                 while (r.More)
                 {
@@ -311,6 +311,10 @@ public static class ScriptParser
                         case "rematch":
                             rematch = true;
                             break;
+                        // Right after the second trainer it is the team of theirs (plan 34 · PD12), anywhere else the first's
+                        case "as" when before == "and":
+                            secondAs = r.Text("a trainer's id");
+                            break;
                         case "as":
                             asTrainer = r.Text("a trainer's id");
                             break;
@@ -330,8 +334,9 @@ public static class ScriptParser
                             if (partner == "player" || partner == who || partner == second) throw r.Error("the player's partner is someone else of the map");
                             break;
                     }
+                    before = option;
                 }
-                return new Instruction { Op = Op.Battle, Line = line, Name = who, Other = second, Partner = partner, PartnerById = byId, Option = mayLose, FirstBattle = first, AsTrainer = asTrainer, Rematch = rematch, Inverse = inverse, Alone = alone,
+                return new Instruction { Op = Op.Battle, Line = line, Name = who, Other = second, Partner = partner, PartnerById = byId, Option = mayLose, FirstBattle = first, AsTrainer = asTrainer, SecondAs = secondAs, Rematch = rematch, Inverse = inverse, Alone = alone,
                     Staged = staged.Staged ? staged : null };
             }
             // A Master Trainer's battle (plan 14 · B14): the one choosepokemon chose, alone, with the bag closed

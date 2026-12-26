@@ -54,7 +54,9 @@ public static class BattleWire
         // (plan 23 · Z19, Hisui's battle styles)
         typeof(StyleUsed),
         // (plan 49 · LB1, a battle on the clock: no link battle is one, so none of these goes out yet)
-        typeof(Moved), typeof(WindingUp), typeof(WindUpBroken), typeof(Landed), typeof(Dodged), typeof(Cooldown), typeof(TrainerStruck)
+        typeof(Moved), typeof(WindingUp), typeof(WindUpBroken), typeof(Landed), typeof(Dodged), typeof(Cooldown), typeof(TrainerStruck),
+        // (plan 49 · LB2)
+        typeof(Laid)
     };
 
     /// <summary>Every question the core asks.</summary>

@@ -71,6 +71,78 @@
           "..."
         ]
       }
+    },
+    "kieran_guests": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The kettle's nearly there. Nearly."
+        ],
+        "text": [
+          "Ceaiul e aproape gata. Aproape."
+        ]
+      }
+    },
+    "nemona_guests": {
+      "name": {
+        "en": [
+          "Nemona"
+        ],
+        "text": [
+          "Nemona"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Is it boiling? Is it boiling NOW?"
+        ],
+        "text": [
+          "Fierbe? ACUM fierbe?"
+        ]
+      }
+    },
+    "arven_guests": {
+      "name": {
+        "en": [
+          "Arven"
+        ],
+        "text": [
+          "Arven"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Whatever's under that cloth, I need to know what's in it."
+        ],
+        "text": [
+          "Orice ar fi sub ștergarul ăla, trebuie să știu din ce e făcut."
+        ]
+      }
+    },
+    "penny_guests": {
+      "name": {
+        "en": [
+          "Penny"
+        ],
+        "text": [
+          "Penny"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It's nice here. It smells weird, but it's nice."
+        ],
+        "text": [
+          "E frumos aici. Miroase ciudat, dar e frumos."
+        ]
+      }
     }
   },
   "signs": {

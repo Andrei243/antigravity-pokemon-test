@@ -79,6 +79,16 @@
           "Negustorul de ciudățenii: Pietre de pe munte, o gheară, un colț, o sfoară zdravănă. Unii Pokémon se uită o dată și nu mai sunt aceiași."
         ]
       }
+    },
+    "mochi_plush": {
+      "name": {
+        "en": [
+          "Plush"
+        ],
+        "text": [
+          "Jucărie de pluș"
+        ]
+      }
     }
   },
   "signs": {}

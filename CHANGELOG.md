@@ -13,6 +13,9 @@ What changes from one release to the next, for players. Every session's close-ou
 - People and Pokémon in the open regions no longer tremble as they walk, and everyone walks and runs with a smooth, natural swing; trainers stride into battle where they used to shuffle.
 - Carpathia, the Isle of Armor, the Crown Tundra, Kitakami and the Terarium have wild land too: jagged ridges, gullies and broken crags where there were plain hills.
 - Everyone in the game has a voice in English now: nearly 8,900 more lines are spoken.
+
+- Mochi Mayhem, Paldea's epilogue: once the Teal Mask and the Indigo Disk are behind you, there is something new in Mossui Town's shop. Go back to Kitakami with Nemona, Arven and Penny, spend a night in which the whole village won't stop dancing, and meet Pecharunt. Afterwards your three friends turn up in Blueberry Academy's club room for a battle a day.
+- People in the open regions show what they feel: the bubbles over their heads and the gestures in story scenes, which were missing there, can be seen now.
 - Galar and Paldea have real mountains now: winding valleys, crags and ridges in place of square cliffs, with waterfalls, rock arches over the roads and stands of stone spires.
 - Eighteen towns of Galar and Paldea have grown: over 150 new houses and shops, market stalls, fountains, lamps and gardens, and more than 70 new people to talk to.
 - Houses, shops and halls in Galar, Paldea and Carpathia are real rooms now: you walk through them with the camera behind you, between full walls and under a ceiling. Every region's homes have walls of their own: glazed tiles in Paldea, oak panels and sprigged paper in Galar, whitewash and red cross-stitch in Carpathia.

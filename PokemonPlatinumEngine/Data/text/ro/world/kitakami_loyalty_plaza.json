@@ -135,6 +135,204 @@
           "Se uită drept prin tine."
         ]
       }
+    },
+    "nemona_plaza": {
+      "name": {
+        "en": [
+          "Nemona"
+        ],
+        "text": [
+          "Nemona"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mochi, mochi. Mochi, mochi!"
+        ],
+        "text": [
+          "Mochi, mochi. Mochi, mochi!"
+        ]
+      }
+    },
+    "kieran_mochi_plaza": {
+      "name": {
+        "en": [
+          "Kieran"
+        ],
+        "text": [
+          "Kieran"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "She's in the middle of them. Come on!"
+        ],
+        "text": [
+          "E în mijlocul lor. Hai!"
+        ]
+      }
+    },
+    "pecharunt_plaza": {
+      "name": {
+        "en": [
+          "Pecharunt"
+        ],
+        "text": [
+          "Pecharunt"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "It holds out one last mochi, in both hands."
+        ],
+        "text": [
+          "Întinde un ultim mochi, cu amândouă mâinile."
+        ]
+      }
+    },
+    "carmine_plaza": {
+      "name": {
+        "en": [
+          "Carmine"
+        ],
+        "text": [
+          "Carmine"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mochi, mochi. Mochi, mochi!"
+        ],
+        "text": [
+          "Mochi, mochi. Mochi, mochi!"
+        ]
+      }
+    },
+    "keeper_plaza": {
+      "name": {
+        "en": [
+          "Hall Keeper"
+        ],
+        "text": [
+          "Paznicul sălii"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mochi, mochi. Mochi, mochi!"
+        ],
+        "text": [
+          "Mochi, mochi. Mochi, mochi!"
+        ]
+      }
+    },
+    "mask_seller_plaza": {
+      "name": {
+        "en": [
+          "Mask Seller"
+        ],
+        "text": [
+          "Vânzătoarea de măști"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mochi, mochi. Mochi, mochi!"
+        ],
+        "text": [
+          "Mochi, mochi. Mochi, mochi!"
+        ]
+      }
+    },
+    "old_man_plaza": {
+      "name": {
+        "en": [
+          "Old Man"
+        ],
+        "text": [
+          "Un bătrân"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mochi, mochi. Mochi, mochi!"
+        ],
+        "text": [
+          "Mochi, mochi. Mochi, mochi!"
+        ]
+      }
+    },
+    "stallholder_plaza": {
+      "name": {
+        "en": [
+          "Stallholder"
+        ],
+        "text": [
+          "Negustoreasa"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mochi, mochi. Mochi, mochi!"
+        ],
+        "text": [
+          "Mochi, mochi. Mochi, mochi!"
+        ]
+      }
+    },
+    "farmer_plaza": {
+      "name": {
+        "en": [
+          "Farmer"
+        ],
+        "text": [
+          "Fermierul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mochi, mochi. Mochi, mochi!"
+        ],
+        "text": [
+          "Mochi, mochi. Mochi, mochi!"
+        ]
+      }
+    },
+    "old_woman_plaza": {
+      "name": {
+        "en": [
+          "Woman"
+        ],
+        "text": [
+          "O femeie"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mochi, mochi. Mochi, mochi!"
+        ],
+        "text": [
+          "Mochi, mochi. Mochi, mochi!"
+        ]
+      }
+    },
+    "child_plaza": {
+      "name": {
+        "en": [
+          "Girl"
+        ],
+        "text": [
+          "O fetiță"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Mochi, mochi. Mochi, mochi!"
+        ],
+        "text": [
+          "Mochi, mochi. Mochi, mochi!"
+        ]
+      }
     }
   },
   "signs": {}

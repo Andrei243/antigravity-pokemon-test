@@ -45,6 +45,36 @@
           "Casa președintei e chiar sus pe deal. N-ai cum s-o ratezi: e cea cu terasa deasupra mării."
         ]
       }
+    },
+    "nemona_home": {
+      "name": {
+        "en": [
+          "Nemona"
+        ],
+        "text": [
+          "Nemona"
+        ]
+      }
+    },
+    "arven_home": {
+      "name": {
+        "en": [
+          "Arven"
+        ],
+        "text": [
+          "Arven"
+        ]
+      }
+    },
+    "penny_home": {
+      "name": {
+        "en": [
+          "Penny"
+        ],
+        "text": [
+          "Penny"
+        ]
+      }
     }
   },
   "signs": {}

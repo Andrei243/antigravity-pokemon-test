@@ -120,3 +120,68 @@ label Nothing
 label Later
   say "The berries will go on falling. It's what they do."
   end
+
+
+# The night of the mochi (plan 34 · PD12; VAR_PALDEA_MOCHI is Kitakami_Shop.txt's count): the grandparents under the lanterns
+script TheRecipe
+  lighting 21
+  scene "It came to her"
+  music "paldea/kitakami_festival"
+  placeat kieran_mochi_hall hall_steps
+  show kieran_mochi_hall
+  walkto kieran_mochi_hall hall_court_mid fast
+  walkto player hall_near
+  faceto kieran_mochi_hall grandfather_hall
+  speaker "Kieran"
+  say "Grandpa! Grandma! What are you doing up here? It's the middle of the night!"
+  faceto grandfather_hall kieran_mochi_hall
+  speaker kitakami_grandfather "Grandfather"
+  say "Ah, Kieran. Your loud friend went by just now. Lovely manners. She bowed to a lamp."
+  say "Your grandmother wanted to see the lanterns. I said, at this hour? And she said..."
+  faceto grandmother_hall grandfather_hall
+  speaker kitakami_grandmother "Grandmother"
+  say "Eat up, dear. I made it for you."
+  speaker kitakami_grandfather "Grandfather"
+  say "Well! At last! I knew you'd let me have one in the end."
+  emote kieran_mochi_hall exclaim
+  speaker "Kieran"
+  say "Grandpa, don't!"
+  text "He ate it. He chewed for quite a while. Then his elbows came up."
+  faceto grandfather_hall player
+  speaker kitakami_grandfather "Grandfather"
+  say "...Mochi. Mochi, mochi!"
+  faceto grandmother_hall player
+  speaker kitakami_grandmother "Grandmother"
+  say "Mochi, mochi!"
+  act grandfather_hall cheer 2
+  speaker "Kieran"
+  say "They taught me to battle. In the yard, with a Sentret. I don't want to... Let's be quick. Quick and gentle."
+  battle grandmother_hall as "paldea_mochi_grandmother" and grandfather_hall as "paldea_mochi_grandfather" with "paldea_mochi_kieran_1"
+  pose grandmother_hall sitground
+  pose grandfather_hall sitground
+  text "Grandmother sat down where she stood, and Grandfather sat down beside her. They leaned on one another, and slept."
+  speaker "Kieran"
+  say "It's the mochi! That's what's doing it. It isn't a curse at all. It's a SNACK!"
+  sound "phone_ring"
+  text "{player}'s phone rings. It's Penny, whispering."
+  speaker "Penny"
+  say "Listen. There's a plush toy sitting by the well. It wasn't there before. It's looking at our door."
+  speaker "Arven"
+  say "Penny, come and see this! It's tiny!"
+  speaker "Penny"
+  say "He's gone out. He's taken the biscuits out. Arven, do NOT..."
+  text "The phone went quiet."
+  speaker "Kieran"
+  say "A plush? What sort of... Was it a peach? Back down to the village! Hurry!"
+  walkto kieran_mochi_hall hall_steps fast
+  hide kieran_mochi_hall
+  fade out 0.4
+  hide grandmother_hall
+  hide grandfather_hall
+  clearflag FLAG_PALDEA_MOCHI_AT_HALL
+  clearflag FLAG_PALDEA_MOCHI_IN_CENTER
+  fade in 0.4
+  setflag FLAG_PALDEA_MOCHI_AT_WELL
+  setvar VAR_PALDEA_MOCHI 10
+  endscene
+  end

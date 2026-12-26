@@ -130,7 +130,8 @@
       "dialog": [
         "Our two are off at a school over the sea most of the year. The house is very quiet. I've started talking to the kettle."
       ],
-      "script": "Grandfather"
+      "script": "Grandfather",
+      "hiddenBy": "FLAG_PALDEA_MOCHI_NIGHT"
     },
     {
       "id": "kitakami_grandmother",
@@ -141,7 +142,8 @@
       "facing": "Down",
       "dialog": [
         "Kieran's put a candle in the window again. For the ogre, he says, so it can find its way. He's done it since he was six."
-      ]
+      ],
+      "hiddenBy": "FLAG_PALDEA_MOCHI_NIGHT"
     },
     {
       "id": "carmine_house",
@@ -164,6 +166,54 @@
         "..."
       ],
       "shownBy": "FLAG_PALDEA_KIERAN_AT_DOOR"
+    },
+    {
+      "id": "kieran_guests",
+      "name": "Kieran",
+      "npcType": "kieran",
+      "x": 5,
+      "y": 4,
+      "facing": "Down",
+      "dialog": [
+        "The kettle's nearly there. Nearly."
+      ],
+      "shownBy": "FLAG_PALDEA_MOCHI_AT_HOUSE"
+    },
+    {
+      "id": "nemona_guests",
+      "name": "Nemona",
+      "npcType": "nemona",
+      "x": 7,
+      "y": 6,
+      "facing": "Left",
+      "dialog": [
+        "Is it boiling? Is it boiling NOW?"
+      ],
+      "shownBy": "FLAG_PALDEA_MOCHI_AT_HOUSE"
+    },
+    {
+      "id": "arven_guests",
+      "name": "Arven",
+      "npcType": "arven",
+      "x": 8,
+      "y": 5,
+      "facing": "Left",
+      "dialog": [
+        "Whatever's under that cloth, I need to know what's in it."
+      ],
+      "shownBy": "FLAG_PALDEA_MOCHI_AT_HOUSE"
+    },
+    {
+      "id": "penny_guests",
+      "name": "Penny",
+      "npcType": "penny",
+      "x": 7,
+      "y": 8,
+      "facing": "Left",
+      "dialog": [
+        "It's nice here. It smells weird, but it's nice."
+      ],
+      "shownBy": "FLAG_PALDEA_MOCHI_AT_HOUSE"
     }
   ],
   "wildEncounters": []

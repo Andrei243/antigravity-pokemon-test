@@ -1120,6 +1120,9 @@ public class SceneSkipTests
         "kitakami_fellhorn_gorge.Fezandipiti in the gorge", "kitakami_fellhorn_gorge.Fezandipiti again",
         "kitakami_crystal_pool.The shard in the pool", "kitakami_hall.The Festival of Masks", "kitakami_hall.Three empty stands",
         "kitakami_timeless_woods.The red moon",
+        // Plan 34 · PD12: the epilogue's, by MochiMayhemTests.EveryOpenScenePlayedAndSkippedLeavesTheSame
+        "kitakami_mossui_town.Four beds", "kitakami_mossui_town.Two left feet", "kitakami_mossui_town.One Champion and another", "kitakami_mossui_town.Four mochi",
+        "kitakami_hall.It came to her", "kitakami_loyalty_plaza.The last one awake", "kitakami_loyalty_plaza.The peach by itself",
         // Plan 34 · PD11: Lacey's tour of the Terarium, by TerariumTests.TheTourPlayedAndSkippedLeavesTheSame
         "terarium_central_plaza.Four biomes and a mast",
         // (GL8's second session: Kubfu's three sights and Zarude, by IsleOfArmorStoryTests.KubfusSightsPlayedAndSkippedLeaveTheSame)

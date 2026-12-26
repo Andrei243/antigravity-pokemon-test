@@ -811,6 +811,12 @@ public sealed partial class ScriptRunner
                 if (i.Other.Length > 0)
                 {
                     second = Person(i.Other, i) ?? throw Wrong(i, "the player can't be battled");
+                    if (i.SecondAs.Length > 0)
+                    {
+                        var team = new Trainer { Id = i.SecondAs };
+                        TrainerDatabase.Fill(team, TrainerDatabase.Get(i.SecondAs) ?? throw Wrong(i, $"there is no trainer '{i.SecondAs}'"));
+                        second.TrainerData = team;
+                    }
                     if (second.TrainerData == null) throw Wrong(i, $"{second.Name} is no trainer and can't be battled");
                 }
                 Trainer? partner = null;

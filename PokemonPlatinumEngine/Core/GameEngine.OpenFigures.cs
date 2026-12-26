@@ -46,13 +46,19 @@ public partial class GameEngine
             // A Pokémon standing in a place in place of a person (plan 34 · PD3's second session), at its species' height times its size (a Titan's is several)
             if (p.Species is { } species)
             {
-                openFigures.Add(new OpenFigure(OpenFigureKind.Pokemon, "person:" + p.Key, species, Feet(p.Pos), (float)OpenYaw.Radians(p.Yaw), exclaiming, HeightOf(species) * (float)p.Size));
+                openFigures.Add(new OpenFigure(OpenFigureKind.Pokemon, "person:" + p.Key, species, Feet(p.Pos), (float)OpenYaw.Radians(p.Yaw), exclaiming, HeightOf(species) * (float)p.Size)
+                {
+                    Bubble = npc is { BubbleTimer: > 0f } ? npc.Bubble : EmoteBubble.None, BubbleAge = npc?.BubbleAge ?? 0f
+                });
                 continue;
             }
+            // What a script has them do (plan 34 · PD12) and whether they are speaking, as the grid's people show theirs
             openFigures.Add(new OpenFigure(OpenFigureKind.Person, "person:" + p.Key, OpenLookOf(map, p), Feet(p.Pos), (float)OpenYaw.Radians(p.Yaw), exclaiming)
             {
                 Saying = npc != null && ReferenceEquals(npc, saying), MouthOpen = npc != null && ReferenceEquals(npc, mouth),
-                Gesture = npc?.Gesture, GestureAge = npc?.GestureAge ?? 0f, Mood = npc?.Mood ?? default
+                Dancing = p.Moves == OpenPersonMoves.Dance && p.Walk == null,
+                Bubble = npc is { BubbleTimer: > 0f } ? npc.Bubble : EmoteBubble.None, BubbleAge = npc?.BubbleAge ?? 0f,
+                Gesture = npc?.Gesture, GestureAge = npc?.GestureAge ?? 0f, Mood = npc?.Mood ?? default, Posed = npc?.Posed
             });
         }
         if (field.Follower is { } follower)

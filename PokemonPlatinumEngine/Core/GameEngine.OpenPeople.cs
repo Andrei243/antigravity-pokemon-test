@@ -109,7 +109,13 @@ public partial class GameEngine
             p.Held = false;
             // Whoever a script hid or brought on is where the story has them again, as on the grid (Map.ForgetForced; found
             // 2026-12-22: the forest's Zarude, back the next day, stayed away until the game was started again)
-            if (openNpcs.TryGetValue(p, out var forced)) forced.Forced = null;
+            if (openNpcs.TryGetValue(p, out var forced))
+            {
+                forced.Forced = null;
+                // (and whatever a script had them do or lie down in is over: plan 34 · PD12)
+                forced.StopActing();
+                forced.Posed = null;
+            }
             field.Map.Moved(p);
         }
         KeepTheOpenPeopleThere(field);
@@ -121,6 +127,23 @@ public partial class GameEngine
         flow.Along is { } along && !field.Player.Body.Mounted && !field.Player.Body.Cycling
             ? new OpenFollower(along.Pokemon?.LookName ?? along.Who.Key ?? along.Who.Name, field.Player.Pos, field.Player.Yaw, along.TrainerId)
             : null;
+
+    /// <summary>
+    /// The clocks of the bubbles and the gestures a script has given the open map's people and the player, as the grid's
+    /// frame runs its own (plan 34 · PD12: an open map's never ran, so a bubble was never seen and a script's `act` never
+    /// ended).
+    /// </summary>
+    private void RunTheOpenPeoplesClocks(float dt)
+    {
+        flow.Player.TickBubble(dt);
+        flow.Player.TickGesture(dt);
+        foreach (var npc in openNpcs.Values)
+        {
+            if (npc.BubbleTimer > 0f) npc.TickBubble(dt);
+            if (npc.Gesture != null) npc.TickGesture(dt);
+        }
+        if (actor.Waiting && !ActorBusy) actor = default;
+    }
 
     /// <summary>Lets go of whoever a script or a walk up held, once neither has the field.</summary>
     private void LetTheOpenPeopleGo(OpenField field)

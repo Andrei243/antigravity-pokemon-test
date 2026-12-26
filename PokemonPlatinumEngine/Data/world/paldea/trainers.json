@@ -5654,5 +5654,683 @@
         "personality": 3790159597
       }
     ]
+  },
+  // Plan 34 · PD12 (ours): the night of the mochi, those who ate it, Kieran beside the player (two teams, by the hour), and the
+  // three guests of Blueberry's club room, two against two
+  {
+    "id": "paldea_mochi_tatsu",
+    "name": "Tatsu",
+    "class": "Black Belt",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 2370,
+    "party": [
+      {
+        "species": "Toxicroak",
+        "level": 79,
+        "ivScale": 20,
+        "personality": 82839034
+      },
+      {
+        "species": "Skuntank",
+        "level": 79,
+        "ivScale": 20,
+        "personality": 3382189995
+      }
+    ]
+  },
+  {
+    "id": "paldea_mochi_mina",
+    "name": "Mina",
+    "class": "Lass",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 1580,
+    "party": [
+      {
+        "species": "Vileplume",
+        "level": 79,
+        "ivScale": 20,
+        "personality": 9114117
+      },
+      {
+        "species": "Dustox",
+        "level": 79,
+        "ivScale": 20,
+        "personality": 1931333305
+      }
+    ]
+  },
+  {
+    "id": "paldea_mochi_grandmother",
+    "name": "Grandmother",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Drapion",
+        "level": 80,
+        "ivScale": 30,
+        "personality": 877891869
+      },
+      {
+        "species": "Froslass",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 881739184
+      }
+    ]
+  },
+  {
+    "id": "paldea_mochi_grandfather",
+    "name": "Grandfather",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Swalot",
+        "level": 80,
+        "ivScale": 30,
+        "personality": 2332825861
+      },
+      {
+        "species": "Furret",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 2100827197
+      }
+    ]
+  },
+  {
+    "id": "paldea_mochi_arven",
+    "name": "Arven",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 8300,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Scovillain",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 2634357759
+      },
+      {
+        "species": "Garganacl",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 1686472555
+      },
+      {
+        "species": "Mabosstiff",
+        "level": 83,
+        "ivScale": 30,
+        "personality": 3307354243,
+        "teraType": "Dark"
+      }
+    ]
+  },
+  {
+    "id": "paldea_mochi_penny",
+    "name": "Penny",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 8500,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Espeon",
+        "level": 83,
+        "ivScale": 30,
+        "personality": 1557378128
+      },
+      {
+        "species": "Vaporeon",
+        "level": 83,
+        "ivScale": 30,
+        "personality": 918579063
+      },
+      {
+        "species": "Sylveon",
+        "level": 84,
+        "ivScale": 30,
+        "personality": 2491876079,
+        "teraType": "Fairy"
+      }
+    ]
+  },
+  {
+    "id": "paldea_mochi_nemona_a",
+    "name": "Nemona",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore"
+    ],
+    "prizeMoney": 8700,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Lycanroc",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 2032819265
+      },
+      {
+        "species": "Goodra",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 821806947
+      },
+      {
+        "species": "Dudunsparce",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 715400558
+      },
+      {
+        "species": "Orthworm",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 1568806357
+      },
+      {
+        "species": "Pawmot",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 1899555964
+      },
+      {
+        "species": "Skeledirge",
+        "level": 87,
+        "ivScale": 30,
+        "personality": 963820654,
+        "teraType": "Fire"
+      }
+    ]
+  },
+  {
+    "id": "paldea_mochi_nemona_b",
+    "name": "Nemona",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore"
+    ],
+    "prizeMoney": 8700,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Lycanroc",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 4023220005
+      },
+      {
+        "species": "Goodra",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 3880269905
+      },
+      {
+        "species": "Dudunsparce",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 4135036570
+      },
+      {
+        "species": "Orthworm",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 682689364
+      },
+      {
+        "species": "Pawmot",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 3845074280
+      },
+      {
+        "species": "Quaquaval",
+        "level": 87,
+        "ivScale": 30,
+        "personality": 1148813704,
+        "teraType": "Water"
+      }
+    ]
+  },
+  {
+    "id": "paldea_mochi_nemona_c",
+    "name": "Nemona",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert"
+    ],
+    "items": [
+      "Full Restore"
+    ],
+    "prizeMoney": 8700,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Lycanroc",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 2474981597
+      },
+      {
+        "species": "Goodra",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 4146233142
+      },
+      {
+        "species": "Dudunsparce",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 1755364247
+      },
+      {
+        "species": "Orthworm",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 1454241576
+      },
+      {
+        "species": "Pawmot",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 2050137801
+      },
+      {
+        "species": "Meowscarada",
+        "level": 87,
+        "ivScale": 30,
+        "personality": 1523493159,
+        "teraType": "Grass"
+      }
+    ]
+  },
+  {
+    "id": "paldea_mochi_kieran_1",
+    "name": "Kieran",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Poliwrath",
+        "level": 82,
+        "ivScale": 30,
+        "personality": 467729466
+      },
+      {
+        "species": "Hydrapple",
+        "level": 84,
+        "ivScale": 30,
+        "personality": 770151676
+      }
+    ]
+  },
+  {
+    "id": "paldea_mochi_kieran_2",
+    "name": "Kieran",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 0,
+    "party": [
+      {
+        "species": "Yanmega",
+        "level": 83,
+        "ivScale": 30,
+        "personality": 2595896950
+      },
+      {
+        "species": "Poliwrath",
+        "level": 83,
+        "ivScale": 30,
+        "personality": 3797386133
+      },
+      {
+        "species": "Hydrapple",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 3674778472
+      }
+    ]
+  },
+  {
+    "id": "paldea_guest_arven",
+    "name": "Arven",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 8800,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Greedent",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 3357089469
+      },
+      {
+        "species": "Scovillain",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 1431094539
+      },
+      {
+        "species": "Toedscruel",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 1090208717
+      },
+      {
+        "species": "Cloyster",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 2611518046
+      },
+      {
+        "species": "Garganacl",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 2823660774
+      },
+      {
+        "species": "Mabosstiff",
+        "level": 88,
+        "ivScale": 30,
+        "personality": 1586479204,
+        "teraType": "Dark"
+      }
+    ]
+  },
+  {
+    "id": "paldea_guest_penny",
+    "name": "Penny",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [],
+    "prizeMoney": 8800,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Umbreon",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 1543814189
+      },
+      {
+        "species": "Vaporeon",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 1016051728
+      },
+      {
+        "species": "Flareon",
+        "level": 85,
+        "ivScale": 30,
+        "personality": 2747061937
+      },
+      {
+        "species": "Espeon",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 761919884
+      },
+      {
+        "species": "Leafeon",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 584486052
+      },
+      {
+        "species": "Sylveon",
+        "level": 88,
+        "ivScale": 30,
+        "personality": 4042572997,
+        "teraType": "Fairy"
+      }
+    ]
+  },
+  {
+    "id": "paldea_guest_nemona_a",
+    "name": "Nemona",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [
+      "Full Restore"
+    ],
+    "prizeMoney": 8900,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Lycanroc",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 3755478123
+      },
+      {
+        "species": "Kommo-o",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 389650277
+      },
+      {
+        "species": "Goodra",
+        "level": 87,
+        "ivScale": 30,
+        "personality": 964495459
+      },
+      {
+        "species": "Dudunsparce",
+        "level": 87,
+        "ivScale": 30,
+        "personality": 3397374369
+      },
+      {
+        "species": "Pawmot",
+        "level": 87,
+        "ivScale": 30,
+        "personality": 3625718829
+      },
+      {
+        "species": "Skeledirge",
+        "level": 89,
+        "ivScale": 30,
+        "personality": 4014994513,
+        "teraType": "Fire"
+      }
+    ]
+  },
+  {
+    "id": "paldea_guest_nemona_b",
+    "name": "Nemona",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [
+      "Full Restore"
+    ],
+    "prizeMoney": 8900,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Lycanroc",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 242411615
+      },
+      {
+        "species": "Kommo-o",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 2825878074
+      },
+      {
+        "species": "Goodra",
+        "level": 87,
+        "ivScale": 30,
+        "personality": 4130585106
+      },
+      {
+        "species": "Dudunsparce",
+        "level": 87,
+        "ivScale": 30,
+        "personality": 3310304476
+      },
+      {
+        "species": "Pawmot",
+        "level": 87,
+        "ivScale": 30,
+        "personality": 3573854505
+      },
+      {
+        "species": "Quaquaval",
+        "level": 89,
+        "ivScale": 30,
+        "personality": 1960174458,
+        "teraType": "Water"
+      }
+    ]
+  },
+  {
+    "id": "paldea_guest_nemona_c",
+    "name": "Nemona",
+    "class": "Pokémon Trainer",
+    "ai": [
+      "Basic",
+      "EvalAttack",
+      "Expert",
+      "TagStrategy"
+    ],
+    "items": [
+      "Full Restore"
+    ],
+    "prizeMoney": 8900,
+    "doubleBattle": true,
+    "teraOrb": true,
+    "party": [
+      {
+        "species": "Lycanroc",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 45554067
+      },
+      {
+        "species": "Kommo-o",
+        "level": 86,
+        "ivScale": 30,
+        "personality": 700828595
+      },
+      {
+        "species": "Goodra",
+        "level": 87,
+        "ivScale": 30,
+        "personality": 2189354443
+      },
+      {
+        "species": "Dudunsparce",
+        "level": 87,
+        "ivScale": 30,
+        "personality": 2057925573
+      },
+      {
+        "species": "Pawmot",
+        "level": 87,
+        "ivScale": 30,
+        "personality": 2257822954
+      },
+      {
+        "species": "Meowscarada",
+        "level": 89,
+        "ivScale": 30,
+        "personality": 86197532,
+        "teraType": "Grass"
+      }
+    ]
   }
 ]

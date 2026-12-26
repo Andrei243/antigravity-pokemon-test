@@ -2583,6 +2583,22 @@ way 0
 way 1, from answer 1
   Attendant> Very sensible. It's raining up there.
   ? Up the lift and home to Mesagoza? = No
+=== Blueberry_LeagueClub.ArvenGuest
+from Arven at 9,8 of Blueberry_LeagueClub
+way 0.0
+  Arven> Have you SEEN what they put in the sandwiches down here? I've had words with the canteen. Good words.
+  Arven> Battle Arven?
+  Arven> The old dog's having the time of his life. That's sixty points for you, and a sandwich for him.
+  ? Battle Arven? = Yes
+  * battle paldea_guest_arven Won
+  + FLAG_DAILY_PALDEA_BB_ARVEN
+  = VAR_PALDEA_BLUEBERRY_POINTS 0 -> 60
+  + beaten paldea_guest_arven
+way 0.1, from answer 2
+  * battle paldea_guest_arven Lost
+way 1, from answer 1
+  Arven> Sure. Eat something first. Not from here.
+  ? Battle Arven? = No
 === Blueberry_LeagueClub.Carmine
 from Carmine at 9,6 of Blueberry_LeagueClub
 way -
@@ -2591,6 +2607,38 @@ way -
 from Kieran at 7,4 of Blueberry_LeagueClub
 way -
   Kieran> ...What?
+=== Blueberry_LeagueClub.NemonaGuest
+from Nemona at 5,6 of Blueberry_LeagueClub
+way 0.0
+  Nemona> Lucas! Did you know that everyone here battles with TWO Pokémon? At once? Why did nobody tell me?
+  Nemona> Battle Nemona?
+  Nemona> Twice the Pokémon and twice as good! Sixty points for you. Again tomorrow? Say yes. Say it now.
+  ? Battle Nemona? = Yes
+  * battle paldea_guest_nemona_c Won
+  + FLAG_DAILY_PALDEA_BB_NEMONA
+  = VAR_PALDEA_BLUEBERRY_POINTS 0 -> 60
+  + beaten paldea_guest_nemona_c
+way 0.1, from answer 2
+  * battle paldea_guest_nemona_c Lost
+way 1, from answer 1
+  Nemona> That's fine! I'll battle Kieran. Then Carmine. Then I'll come back and ask you again.
+  ? Battle Nemona? = No
+=== Blueberry_LeagueClub.PennyGuest
+from Penny at 13,4 of Blueberry_LeagueClub
+way 0.0
+  Penny> They've got their own servers. At the bottom of the sea. I'm never going home.
+  Penny> Battle Penny?
+  Penny> Sixty points. I could make it six hundred. I won't. I'm just saying I could.
+  ? Battle Penny? = Yes
+  * battle paldea_guest_penny Won
+  + FLAG_DAILY_PALDEA_BB_PENNY
+  = VAR_PALDEA_BLUEBERRY_POINTS 0 -> 60
+  + beaten paldea_guest_penny
+way 0.1, from answer 2
+  * battle paldea_guest_penny Lost
+way 1, from answer 1
+  Penny> Good. I was hoping you'd say that. I've got eleven windows open.
+  ? Battle Penny? = No
 === Blueberry_LeagueClub.TheBook
 from the tile read at 12,3 of Blueberry_LeagueClub
 way -
@@ -2693,6 +2741,12 @@ way 1, from answer 1
 from Housekeeper at 7,6 of CaboPoco_NemonasHouse
 way -
   Housekeeper> The young miss has been battling since she could walk. She'll be delighted there's a new student next door.
+=== CaboPoco_PlayersHouse_1F.FriendsAtTheTable
+from Arven at 4,7 of CaboPoco_PlayersHouse_1F
+from Nemona at 5,8 of CaboPoco_PlayersHouse_1F
+from Penny at 2,8 of CaboPoco_PlayersHouse_1F
+way -
+  Nemona> Mmf! Your mom's sandwiches are amazing!
 === CaboPoco_PlayersHouse_1F.Mom
 from Mom at 7,8 of CaboPoco_PlayersHouse_1F
 way 0
@@ -7245,10 +7299,35 @@ from Carmine at 4,5 of Kitakami_CommunityCenter
 way -
   Carmine> What? I'm not waiting for a rematch. I'm resting. Standing up. On purpose.
   Carmine> ...Look after my brother out there. He walks into things when he's happy.
+=== Kitakami_CommunityCenter.FriendsInTheCenter
+from Arven at 3,5 of Kitakami_CommunityCenter
+from Kieran at 11,4 of Kitakami_CommunityCenter
+from Nemona at 8,5 of Kitakami_CommunityCenter
+from Penny at 9,4 of Kitakami_CommunityCenter
+way -
+  Arven> We're all right here. We've got the door shut, and Penny's got the pan. Go and find her!
 === Kitakami_CommunityCenter.Kieran
 from Kieran at 5,6 of Kitakami_CommunityCenter
 way -
   Kieran> I'll be by the well!
+=== Kitakami_CommunityCenter.TheFridge
+from the tile read at 5,3 of Kitakami_CommunityCenter
+way -
+  > Pickles, milk, and a note: "PLEASE stop putting things in here."
+=== Kitakami_CommunityCenter.TheTable
+from the tile read at 2,6 of Kitakami_CommunityCenter
+from the tile read at 2,7 of Kitakami_CommunityCenter
+from the tile read at 3,6 of Kitakami_CommunityCenter
+from the tile read at 3,7 of Kitakami_CommunityCenter
+way -
+  > Somebody has scratched a small ogre into the table's edge, waving.
+=== Kitakami_CommunityCenter.TheTelevision
+from the tile read at 10,3 of Kitakami_CommunityCenter
+from the tile read at 9,3 of Kitakami_CommunityCenter
+way -
+  TV> "It's 10:00 on Monday, and this is the time check!"
+  TV> "Good morning! The dew is still on the grass, and the Pokémon are waking up."
+  TV> "That was the time check. Stay tuned!"
 === Kitakami_GrandparentsHouse.Carmine
 from Carmine at 2,4 of Kitakami_GrandparentsHouse
 way -
@@ -7257,6 +7336,24 @@ way -
 from Grandfather at 2,6 of Kitakami_GrandparentsHouse
 way -
   Grandfather> Our two are off at a school over the sea most of the year. The house is very quiet. I've started talking to the kettle.
+=== Kitakami_Shop.ThePlush
+from Plush at 6,3 of Kitakami_Shop
+way -
+  > On the floor between the shelves sat a plush toy the size of two fists: a dark peach, not quite shut. There was no price on it.
+  Clerk> That? I thought you'd brought it. It was here when I opened up. It's been in three different places since.
+  > The plush moved. It was very small, and it may have been the light.
+  > Lucas's phone rings. It's Arven.
+  Arven> It's me. Are you near home? I've got a picnic for two and nobody to eat the other half.
+  Arven> Your place, then. I'll knock. Nicely. Your mom likes me.
+  > When Lucas turned back, there was only a round place in the dust.
+  * scene Kitakami_Shop.Something between the shelves
+  * shake Plush 4
+  * sound phone_ring
+  * emote player Question
+  * endscene
+  + FLAG_PALDEA_MOCHI_AT_HOME
+  = VAR_PALDEA_MOCHI 0 -> 1
+  + seen Kitakami_Shop.Something between the shelves
 === KonikoniCity_Restaurant.Chef
 from Chef at 8,4 of KonikoniCity_Restaurant
 way 0

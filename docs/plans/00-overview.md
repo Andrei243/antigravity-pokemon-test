@@ -51,7 +51,7 @@ Counted again on 2026-11-29 from the status lists of the plans named below and `
 | 30 · Free movement | FM0–FM3, FM6–FM10, FM12, FM13; the Kalos gate opened 2026-11-12; FM14 with 34 · PD8 (2026-11-23); FM11 and the crossing's scene, chibi to grown and back (2026-11-28) | FM4, FM5 (built, the user's word) | FM14 was Paldea's story (PD1 to PD8) |
 | 32 · Open-world engine | OW0 to OW10 (2026-11-09; "After OW10" 2026-11-12) | — | the floors and decision 17 are the user's (item 1); to move to finished/ |
 | 33 · Galar | GL1–GL7 (2026-11-09 to 2026-11-14; the bot catches the Weald's legend); the Rotom Bike and the owed Wild Area shots (2026-11-28); Route 10 and the Wild Area's last parts (wave 119), looked at in wave 120's shots pass; GL8, the Isle of Armor (2026-12-22); GL9, the Crown Tundra, both sessions (2026-12-23) | owed only | owed: GL1's, GL2's rustle and GL3's raid shots, and what else plan 33's last "Owed still" line lists; GL8's and GL9's owed lines |
-| 34 · Paldea | PD1–PD9 (PD7 and PD8 on 2026-11-23, PD9, after the Hall of Fame, on 2026-11-28), PD10 (the Teal Mask, 2026-12-22 and 2026-12-23), PD11 (the Indigo Disk, 2026-12-23 and 2026-12-24) | PD12 | PD11 and PD12 (the extra regions) **wanted by the user since 2026-12-01**; PD9's questions wait for the user |
+| 34 · Paldea | PD1–PD9 (PD7 and PD8 on 2026-11-23, PD9, after the Hall of Fame, on 2026-11-28), PD10 (the Teal Mask, 2026-12-22 and 2026-12-23), PD11 (the Indigo Disk, 2026-12-23 and 2026-12-24), PD12 (Mochi Mayhem, 2026-12-26) | none | PD11 and PD12 (the extra regions) **wanted by the user since 2026-12-01**; PD9's questions wait for the user |
 | 35 · Bonding | BN1–BN8 (whole, 2026-12-22) | — | two timings and the meadow's song (its Status) |
 | 36 · Training | TR1–TR9 | — | to move to finished/ |
 | 37 · Battle facilities | FC1–FC8 | — | FC9, FC10 optional |
@@ -65,6 +65,7 @@ Counted again on 2026-11-29 from the status lists of the plans named below and `
 | 46 · Carpathia | CP1–CP11 (CP6 and CP8 on 2026-11-28; CP9's Romanian names and categories wait for the user's review), CP13–CP17 (2026-11-28); the story's outline and chapters (answered 2026-11-22); CP12's engine side and CP12a, CP12b and CP12c (2026-11-28, all 32 Tale Forms); CP18's map, names and first town approved (2026-11-28) | CP12's close (the user's ear and look, Carpathia's own themes); CP18 (being built, 2026-11-29), CP19–CP27 with CP25b | CP13's festival gift and the masks' places are owed to the region's sessions |
 | 47 · Wardrobe of pieces | decisions 1, 2 and 5; WD1 built behind "no file, no change" (2026-11-13) | WD1's look, WD2–WD5 (WD4 built in two sessions, its last 24 rows waiting for the user's look, 2026-12-26), WD7 the clothing floors (parts a, b and c; proposal written 2026-11-22, waiting on the user) | WD6 optional; decisions 3 and 4 open; Carpathia's floor goes inside 46 · CP24 |
 | 48 · Pokémon in Blender | decisions 1–7; the 1,025 species, the 58 regional forms and the 114 Megas and Primals (2026-11-21); Carpathia's 249 species and 25 regional forms, the 78 Mega Dynamax forms and the second kit session (2026-11-28); the 34 Gigantamax forms (2026-11-29) | the later games' other forms, Arceus's seventeen plates, the female looks from files, BL-S's shiny looks; the Tale Forms in Blender (CP12b's owed list) | BL1 to BL3 are still unticked in plan 48; BL-A optional |
+| 49 · Battles in real time | LB0, LB1 and LB2 (2026-12-26; nothing on screen until LB4) | LB3 on | the numbers are the user's to judge after LB3 |
 
 Plan 13 and plan 26 both number their sessions V1, V2…; this file always writes the plan with the ID (13 · V1, 26 · V1), and so should anyone citing them.
 
@@ -104,6 +105,21 @@ Written on 2026-11-07 from every open plan's status list and its "Needs and give
 
 **Beside every wave** (not counted in its six): **the shots pass** (Sonnet high, GPU): the previous wave's owed shots taken in a worktree of the merged tree, looked at, and their faults fixed or listed (16 · T11's owed `diff` of `all` is folded into the first pass that has time); and **17 · N6** (Sonnet): Romanian for every line the previous wave wrote, then `TextTool report` and the voice catalogue's `--add-missing`.
 
+### Merged 2026-12-26
+
+Run side by side, each merged into `main` as it finished, after other waves that this list does not record (see `git log`): 34 · PD12 (Mochi Mayhem), 49 · LB2 (the live moves' table; nothing on screen until LB4), 47 · WD4's second session (shoulder bag, waist bag, tote and long skirt; its 24 rows wait for the user's look before anything sells them) and 17 · N6 (Romanian for the lines left; `ro` complete). Full suite on the merged tree: 31,030 passed and 1 failed (`Laid` had no wire name), fixed the same day. Kanto's title music has three takes waiting for the user's choice.
+
+### The next wave (proposed)
+
+The plans' own status lists are the record; the tables below were not counted again on 2026-12-26.
+
+| Session | Lane | Model | Waits for | Size | Marks |
+|---|---|---|---|---|---|
+| 49 · LB3 Real-time battles: the minds | 3 | Opus max | LB2 (merged) | L | U |
+| 46 · Carpathia's second sittings (the owed trials of CP20 to CP22, CP25, CP26's owed), one at a time since each bakes | 7 and 1 | Opus max | each sitting's "as built" owed list | L | H U |
+| 05 · Kanto's songs in the style the user picks | beside | Opus high | the user's choice of take | M | U |
+| 47 · WD4's 24 rows moved onto their counters | beside | Sonnet high | the user's yes | S | — |
+
 ### Merged 2026-12-07 (wave 124)
 
 Run one step at a time (the user's word of 2026-12-07), each merged into `main` and E: synced as it finished: 47 · WD7b (the drawn clothing stores of Unova, Kalos, Alola and Hisui, 70 floor rows, 60 scattered garments to confirm; 34 rows wait for WD4), 23 · Z22's second part (all 20 Wild Zones, the rogue's field phase, `profile`'s `lumiose_zone`; not ticked: the user's timing and look), 46 · CP20's second sitting (the plateau's land reshaped, story version 31 for saves with the old objective 1099; not ticked: II-1 needs a fourth gym), a shots pass for waves 122 and 123 ([WAVE-124-SHOTS.md](decisions/WAVE-124-SHOTS.md)) and 17 · N6 twice (every line to wave 124's end in Romanian). Owed: garment names in Romanian (they have no home: a code change), WD7b's shots (listed in plan 47), the user's timing of the busiest Wild Zone, the plateau's stone faces as real models, and Romanian for wave 125's lines. Full suite on the merged tree: 6 failures of 29,649, all test lists or Romanian, fixed the same day.
@@ -114,22 +130,11 @@ Run one step at a time (the user's word of 2026-12-07), each merged into `main` 
 
 The tables of 2026-11-22 that stood here are built and came out on 2026-11-29: 34 · PD7 to PD9, 46 · CP6, CP8, CP13, CP14, CP16 and CP17 with CP12a to CP12c, 38 · EX9, 43 · LF2, LF8, LF9 and LF10, 42 · PS9 and PS10, 44 · SD10, 13 · V21, 23 · Z18 (but its second camp) and Z19, 30 · FM11 and the crossing's scene, and 33's owed Route 10, Rotom Bike and Wild Area (wave 119). 03 · D12's close-out was looked at and its line stays unticked (below, "Loose pieces").
 
-### The next wave (proposed)
-
-| Session | Lane | Model | Waits for | Size | Marks |
-|---|---|---|---|---|---|
-| 46 · CP19 The coast and the delta | 7 and 1 | Opus max | CP18 merged, and the user's look at the first town as built (decision 16) | L | H U |
-| 23 · Z21 A side era: Lumiose City and Hotel Z | 2 | Opus max | Z20 merged | L | H |
-| 48 · The later games' other forms, Arceus's plates, female looks from files | beside | Opus high | — | L | H U |
-| 03 · D14's tidy-up: the weakest sculpts of batch 3 and of Paldea | beside | Opus high | — | M | H U |
-
-CP19 waits for the user; if the word is not there, its place goes to 47 · WD7a or WD7b once the user has answered item 15.
-
 ### What is left, column by column
 
 Each column is in its order; a row goes into the first wave that has room under the rules above.
 
-- **Paldea (lane 7, plan 34)**: PD1 to PD10 are built. Owed from them, for the shots pass or a later session: what each "as built" section lists (the bot playing a raid and riding the mount's links, the academy's halls past the entrance hall, Cascarrafa's falls drawn falling, the new cast's voices by ear, the post-game's stakes and shrines drawn on the map and the tournament's bracket). Optional, last and only if its story is played through: PD11 and PD12.
+- **Paldea (lane 7, plan 34)**: PD1 to PD12 are built (PD12 on 2026-12-26). Owed from them, for the shots pass or a later session: what each "as built" section lists (the bot playing a raid and riding the mount's links, the academy's halls past the entrance hall, Cascarrafa's falls drawn falling, the new cast's voices by ear, the post-game's stakes and shrines drawn on the map and the tournament's bracket).
 - **Carpathia (plan 46)**:
   - *Species and gimmicks*: CP1 to CP11 and CP13 to CP17 are built; CP12 keeps the user's ear and look and Carpathia's own themes. Each species board is still the user's to look at (items 8 and 14).
   - *The region* (lane 7 and lane 1): CP18 (being built; decision 16 approved on 2026-11-28; the user judges the first town as built before the rest) → CP19 to CP24 (the provinces, one a wave) → CP25 → CP25b (the ridge, and the roamers whole: catchable from the ridge on) → CP26 (the League and the crossing) → CP27 (after the Hall of Fame). Each Opus max, L, H.
@@ -144,7 +149,7 @@ Each column is in its order; a row goes into the first wave that has room under 
 
 ### Optional, on the user's word
 
-37 · FC9, FC10; 23 · Z8b's leftovers (the Ultra Warp Ride, Lunala, the link to Galar; to check against Z8's status), Z24; 34 · PD11, PD12; 47 · WD6; 48 · BL-A; 13 · V25; 07 · O8. Each goes into the first wave after the word that has room, by its plan's own gates. *No longer here since 2026-11-22*: 23 · Z18 to Z20, 38 · EX9, 43 · LF2, and plans 42 to 44's PS9, PS10, LF8, LF10 and SD10, all wanted; and those built on the user's word between 2026-11-12 and 2026-11-14 (35 · BN7, 39 · CR8, 40 · GE10, 42 · PS7, PS8, 23 · Z17, Z8).
+37 · FC9, FC10; 23 · Z8b's leftovers (the Ultra Warp Ride, Lunala, the link to Galar; to check against Z8's status), Z24; 47 · WD6; 48 · BL-A; 13 · V25; 07 · O8. Each goes into the first wave after the word that has room, by its plan's own gates. *No longer here since 2026-11-22*: 23 · Z18 to Z20, 38 · EX9, 43 · LF2, and plans 42 to 44's PS9, PS10, LF8, LF10 and SD10, all wanted; and those built on the user's word between 2026-11-12 and 2026-11-14 (35 · BN7, 39 · CR8, 40 · GE10, 42 · PS7, PS8, 23 · Z17, Z8).
 
 ### The freeze
 
@@ -871,3 +876,4 @@ The main session starts one agent per row of the wave (and the two beside it: th
 - [ ] Running from 2026-11-22: 34 · PD6's second session (merged 2026-11-23); 34 · PD7 (built 2026-11-23 on `session/pd7`: Tera Raids on Galar's raid, twelve crystals on Paldea's open map, the picnic's sandwiches and the Egg and Sparkling Powers, the basket's Eggs, Mesagoza's deli; shots `ft72*` and `27g*` looked at; for the lead's merge); 46 · CP4 (merged 2026-11-23 with CP5 and CP7: seven batches found uncommitted in old worktrees of 2026-11-21 and salvaged, batch 5 finished, eight species' loose parts fixed; 8,724 sculpt and model tests passed on the merged tree, the full suite owed with PD6's merge); 47 · WD7's proposal (the clothing floors, written: waiting on the user) and the paperwork pass that wrote this line.
 - [x] Merged from 2026-11-23 to 2026-11-29, waves 113 to 119 among them (added on 2026-11-29 from `git log` and the plans' status lists, which say what each left owed): 34 · PD7 to PD9; 46 · CP6, CP8, CP9, CP12a to CP12c, CP13, CP14, CP16 and CP17, with CP18's proposal approved; 23 · Z18's two parts and Z19; 38 · EX9; 43 · LF2, LF8, LF9 and LF10; 42 · PS9 and PS10; 44 · SD10; 13 · V21; 30 · the crossing's scene and FM11; 33 · the Rotom Bike, Route 10 and the Wild Area's last parts; 03 · D15's Alola, Galar and Paldea placements; 48 · Carpathia in Blender, the Mega Dynamax and Gigantamax forms and the second kit session; 26 · the Romanian voices and both packs as Ogg in Git LFS. This line says nothing of the full suite's runs.
 - **2026-11-07, this file remade** for every wave to come (docs only, no code): every open plan's status list counted again; "Waiting on the user" at the top; "Where we are" rewritten; "The waves to come" (waves 91 to 112, the open world's and the voices' columns, the optional sessions, plan 27 last); rules 9 and 10 and the harness's limit in "How a wave runs"; lane 7; the seams given their waves; plans 14, 18, 28 and 31 moved to finished/ (18's W8 ticked: built 2026-11-03); plan 10's F10 to F12 and plan 13's V12 ticks, lost in two merges, restored.
+- [x] 2026-12-26, run side by side: 34 · PD12, 49 · LB2, 47 · WD4's second session (its 24 rows wait for the user), 17 · N6; see "Merged 2026-12-26".

@@ -189,6 +189,36 @@
         "The president's house is just up the hill. You can't miss it: it's the one with the terrace over the sea."
       ],
       "hiddenBy": "FLAG_PALDEA_HIDE_CLAVELL_HOME"
+    },
+    {
+      "id": "nemona_home",
+      "name": "Nemona",
+      "npcType": "nemona",
+      "x": 5,
+      "y": 8,
+      "facing": "Left",
+      "script": "FriendsAtTheTable",
+      "shownBy": "FLAG_PALDEA_MOCHI_AT_HOME"
+    },
+    {
+      "id": "arven_home",
+      "name": "Arven",
+      "npcType": "arven",
+      "x": 4,
+      "y": 7,
+      "facing": "Down",
+      "script": "FriendsAtTheTable",
+      "shownBy": "FLAG_PALDEA_MOCHI_AT_HOME"
+    },
+    {
+      "id": "penny_home",
+      "name": "Penny",
+      "npcType": "penny",
+      "x": 2,
+      "y": 8,
+      "facing": "Right",
+      "script": "FriendsAtTheTable",
+      "shownBy": "FLAG_PALDEA_MOCHI_AT_HOME"
     }
   ],
   "wildEncounters": []

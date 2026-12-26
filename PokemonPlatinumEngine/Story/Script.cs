@@ -409,6 +409,9 @@ public sealed class Instruction
     /// </summary>
     public string AsTrainer { get; init; } = "";
 
+    /// <summary>The trainer of the data the second of two battles as (<c>battle a as "x" and b as "y"</c>); empty for their own.</summary>
+    public string SecondAs { get; init; } = "";
+
     /// <summary>
     /// For <c>team size</c>, the variable the record is kept in (plan 19 · K9, part c: Kanto's other size measurers
     /// each keep a record of their own, FireRed's <c>VAR_…_SIZE_RECORD</c>); empty for the story's own
