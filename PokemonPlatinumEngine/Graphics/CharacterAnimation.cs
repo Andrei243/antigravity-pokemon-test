@@ -140,6 +140,18 @@ internal static class CharacterAnimation
             return;
         }
         Stand(rig, p, pose);
+        // Standing about (style guide, "Sprites"): what the hands do for a while, and a look to a side
+        if (p.Idle != IdleAct.None && p.IdleShare > 0f && !p.Ready && p.Emote == Emote.None)
+        {
+            extra.CopyFrom(pose);
+            About(rig, p, extra);
+            pose.BlendToward(extra, p.IdleShare);
+        }
+        if (p.Gaze != Vector2.Zero)
+        {
+            pose.Turn(HumanBones.Spine, 0f, 0.12f * p.Gaze.X);
+            pose.Turn(HumanBones.Head, p.Gaze.Y, p.Gaze.X);
+        }
         if (p.WalkBlend > 0f)
         {
             walk.Reset();
@@ -284,6 +296,50 @@ internal static class CharacterAnimation
     {
         Weight(rig, p, pose);
         Manners.Arms(rig.Skeleton, Manners.Of(rig.Style), Manners.OnGuard(rig.Style, p.Ready), Manners.SideOf(rig.Style), MathF.Sin(p.Time * Tau / 3.4f), pose);
+    }
+
+    /// <summary>The acts of <see cref="IdleActs"/> on a chibi body: short arms and a large head, so a hand goes to the cheek and not under the chin.</summary>
+    private static void About(CharacterRig rig, CharacterPose p, SkeletonPose pose)
+    {
+        var sk = rig.Skeleton;
+        var shoulder = sk[HumanBones.UpperArmL].Joint;
+        float hip = sk[HumanBones.Hips].Joint.Y, tall = shoulder.Y - hip, wide = shoulder.X;
+        float arm = Vector3.Distance(shoulder, sk[HumanBones.ForeArmL].Joint) + Vector3.Distance(sk[HumanBones.ForeArmL].Joint, sk[HumanBones.HandL].Joint);
+        // A place on the body, as a manner's: across in shoulders, up from the hips to the shoulders, ahead in arm's lengths
+        Vector3 At(float x, float y, float z) => new(x * wide, hip + y * tall, shoulder.Z + z * arm);
+        float side = Manners.SideOf(rig.Style);
+        switch (p.Idle)
+        {
+            case IdleAct.Chin:
+                Manners.Reach(sk, pose, false, At(-0.2f, 1.2f, 0.72f), new Vector3(-0.8f, -1f, 0.2f), 0f);
+                Manners.Reach(sk, pose, true, At(-0.05f, 0.5f, 0.46f), new Vector3(1f, -0.7f, 0f), 0f);
+                pose.Turn(HumanBones.Head, 0.06f, 0f, 0.1f);
+                break;
+            case IdleAct.Watch:
+                Manners.Reach(sk, pose, true, At(0.2f, 0.72f, 0.7f), new Vector3(1f, -0.6f, 0f), 0f);
+                pose.Turn(HumanBones.Head, 0.2f, 0.12f);
+                break;
+            case IdleAct.Neck:
+                Manners.Reach(sk, pose, false, At(-1.5f, 1.9f, -0.25f), new Vector3(-1f, 0.2f, 0.2f), 0f);
+                pose.Turn(HumanBones.Head, 0.05f, 0f, -0.14f);
+                break;
+            case IdleAct.Stretch:
+                Manners.Reach(sk, pose, true, At(1.9f, 2.3f, -0.1f), new Vector3(1f, 0f, 0.2f), 0f);
+                Manners.Reach(sk, pose, false, At(-1.9f, 2.3f, -0.1f), new Vector3(-1f, 0f, 0.2f), 0f);
+                pose.Turn(HumanBones.Spine, -0.12f);
+                pose.Turn(HumanBones.Head, -0.1f);
+                break;
+            case IdleAct.Shift:
+                pose.Offset[HumanBones.Root] -= new Vector3(side * 0.045f, 0f, 0f);
+                pose.Turn(HumanBones.Hips, 0f, -0.08f * side, -0.08f * side);
+                pose.Turn(HumanBones.Spine, 0f, 0f, 0.14f * side);
+                pose.Turn(HumanBones.Head, 0f, 0f, -0.08f * side);
+                break;
+            case IdleAct.Hips:
+                Manners.Reach(sk, pose, true, At(1.02f, 0.2f, 0.12f), new Vector3(1f, 0.1f, -0.45f), 0f);
+                Manners.Reach(sk, pose, false, At(-1.02f, 0.2f, 0.12f), new Vector3(-1f, 0.1f, -0.45f), 0f);
+                break;
+        }
     }
 
     /// <summary>

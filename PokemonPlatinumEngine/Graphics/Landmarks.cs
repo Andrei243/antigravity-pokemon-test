@@ -1004,28 +1004,46 @@ internal static partial class Landmarks
             }
     }
 
+    /// <summary>
+    /// A clipped hedge: tufts of leaves laid over one another a row at a time, each a small dome lit on its upper left and
+    /// shaded under its foot; its front a tone darker than its top, with the light along the brim between them.
+    /// </summary>
     private static void PaintHedge(PixelCanvas c, bool top, bool snow)
     {
         int w = c.Width, h = c.Height;
-        c.Rect(0, 0, w, h, top ? (snow ? Snow : Leaf) : LeafDark);
+        var foot = Rgb(30, 84, 56);
+        var (lit, mid, dark) = snow ? (Color.White, Snow, SnowShade) : top ? (LeafLight, Rgb(78, 168, 84), LeafDark) : (Rgb(70, 156, 80), Rgb(48, 128, 68), foot);
+        c.Rect(0, 0, w, h, dark);
+        for (int row = 0, y = -2; y < h; y += 4, row++)
+            for (int col = 0, x = row % 2 * 4 - 4; x < w; x += 8, col++)
+            {
+                int cx = x + 4 + (int)(GroundBaker.Rand01(col, row, 671) * 3f) - 1, cy = y + 3;
+                for (int dy = -3; dy <= 3; dy++)
+                    for (int dx = -5; dx <= 5; dx++)
+                    {
+                        if (dx * dx / 25f + dy * dy / 10f > 1f || cx + dx < 0 || cx + dx >= w || cy + dy < 0 || cy + dy >= h) continue;
+                        c.SetRaw(cx + dx, cy + dy, dy <= -1 && dx <= 1 && dx >= -3 ? lit : dy >= 2 || dy == 1 && dx >= 3 ? dark : mid);
+                    }
+            }
+        // (what is left of a tuft under two others can be a single texel: it takes the colour beside it)
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                var own = c.Get(x, y);
+                bool alone = true;
+                for (int dy = -1; dy <= 1 && alone; dy++)
+                    for (int dx = -1; dx <= 1 && alone; dx++)
+                        if ((dx != 0 || dy != 0) && x + dx >= 0 && x + dx < w && y + dy >= 0 && y + dy < h && c.Get(x + dx, y + dy) is var n && (n.R, n.G, n.B) == (own.R, own.G, own.B)) alone = false;
+                if (alone) c.SetRaw(x, y, c.Get(x > 0 ? x - 1 : x + 1, y));
+            }
         if (top)
         {
-            // Leaf clumps on a grid, each lit on its upper left; under snow the same clumps are drifts
-            for (int y = 2; y + 4 <= h; y += 6)
-                for (int x = 2 + (y / 6 % 2) * 4; x + 5 <= w; x += 8)
-                {
-                    c.Rect(x, y, 5, 3, snow ? Color.White : LeafLight);
-                    c.Rect(x + 1, y + 3, 4, 1, snow ? SnowShade : LeafDark);
-                }
             c.HLine(0, h - 1, w, snow ? SnowShade : LeafLight);
             c.VLine(0, 0, h, snow ? Color.White : LeafLight);
             return;
         }
-        for (int y = 3; y + 3 <= h - 2; y += 6)
-            for (int x = 1 + (y / 6 % 2) * 4; x + 5 <= w; x += 8)
-                c.Rect(x, y, 5, 2, Leaf);
         c.HLine(0, 0, w, LeafLight);
-        c.HLine(0, h - 1, w, Rgb(30, 84, 56));
+        c.HLine(0, h - 1, w, foot);
     }
 
     /// <summary>The top of a flower bed: a rim of the kerb round dark soil set with flowers in rows, red, yellow, white and pink by turns.</summary>

@@ -80,8 +80,8 @@ public class SeasonTests
         Assert.Equal((48, 124, 70), Rgb(d.TallGround));
         Assert.Equal((70, 150, 82), Rgb(d.Tufts[0]));
         Assert.Equal((160, 222, 122), Rgb(d.Tufts[3]));
-        Assert.Equal((36, 110, 62), Rgb(d.TallGrass[0]));
-        Assert.Equal((170, 232, 130), Rgb(d.TallGrass[3]));
+        Assert.Equal((44, 122, 66), Rgb(d.TallGrass[0]));
+        Assert.Equal((188, 240, 140), Rgb(d.TallGrass[3]));
         Assert.False(d.Snow);
         // And the sheets of a season that is the field's own are the field's own
         Assert.Equal("tall_grass", SeasonPalette.SheetKey("tall_grass", null));

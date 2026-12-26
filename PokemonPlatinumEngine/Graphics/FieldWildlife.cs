@@ -1,0 +1,492 @@
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+using Raylib_cs;
+using PokemonPlatinumEngine.Overworld;
+
+namespace PokemonPlatinumEngine.Graphics;
+
+/// <summary>One piece of the field's wildlife to draw: a cell of <see cref="WildlifeArt"/>'s atlas a tile square, standing up or lying on the ground.</summary>
+internal readonly record struct WildQuad(Vector3 At, int Cell, Color Tint, bool Flat = false, bool Mirrored = false, bool Glows = false);
+
+/// <summary>What the wildlife is asked about: the map, the player's place on it, the hour, the weather, the season and the field's clock.</summary>
+internal readonly record struct WildMoment(Map Map, float X, float Z, float Hour, FieldWeather Weather, double Now, Core.Season? Season, Func<float, float, float> Ground);
+
+/// <summary>
+/// What lives in the open field of the grid (style guide, "Livelier land", "What lives there"): butterflies, dragonflies,
+/// fireflies, petals, leaves, embers, pollen, glints on snow, dust in a cave, a flock crossing overhead with its shadow, and
+/// fish rising. Each is a pure function of the field's clock and of the square of land it belongs to (a hash of the place,
+/// never <c>Dice</c>): nothing here is in the rules, the save or the state's hash, and it keeps no state. GPU-free.
+/// </summary>
+internal static class FieldWildlife
+{
+    public const float DayFrom = 7f, DayUntil = 18f, NightFrom = 20f, NightUntil = 4f;
+
+    /// <summary>How far round the player anything is looked for, in tiles: a little past the picture's edges.</summary>
+    public const int ReachX = 13, ReachNorth = 10, ReachSouth = 7;
+
+    /// <summary>A flock crosses a stretch of land this wide and deep, about once in <see cref="FlockEvery"/> seconds, so many tiles a second and so many up.</summary>
+    public const int FlockWide = 48, FlockDeep = 24;
+    public const float FlockEvery = 28f, FlockPace = 6.5f, FlockHeight = 5f, FlockRun = 52f;
+
+    /// <summary>A fish rises on a stretch of open water this many tiles square, about once in so many seconds.</summary>
+    public const int FishSquare = 9;
+    public const float FishEvery = 9f, LeapSeconds = 0.9f, LeapLength = 1.25f, LeapHeight = 1.1f;
+
+    private static Color Rgb(int r, int g, int b, int a = 255) => new(r, g, b, a);
+    private static float Rand(int x, int y, int salt) => GroundBaker.Rand01(x, y, salt);
+
+    private static readonly Color[] ButterflyTints = { Rgb(252, 248, 236), Rgb(252, 216, 92), Rgb(244, 150, 74), Rgb(150, 190, 252) };
+    private static readonly Color[] DragonflyTints = { Rgb(92, 190, 224), Rgb(226, 104, 84), Rgb(120, 206, 130) };
+
+    public static bool IsDay(float hour) => hour >= DayFrom && hour < DayUntil;
+    public static bool IsNight(float hour) => hour >= NightFrom || hour < NightUntil;
+
+    /// <summary>Whether an area is a wood: its battles are a forest's, or its key says so.</summary>
+    public static bool IsForest(MapArea? area) => area != null && (area.BattleBackground == "Forest"
+        || area.Key.Contains("forest", StringComparison.OrdinalIgnoreCase) || area.Key.Contains("woods", StringComparison.OrdinalIgnoreCase));
+
+    private static bool IsGreen(TileType t) => t is TileType.Grass or TileType.FlowerGrass or TileType.TallGrass;
+
+    /// <summary>Everything about at a moment. Nothing indoors, in the void or on the sea floor.</summary>
+    public static void Quads(in WildMoment at, List<WildQuad> into)
+    {
+        var map = at.Map;
+        if (map.IsIndoors || map.IsVoid || map.IsUnderwater) return;
+        if (map.IsCave) { Dust(at, into); return; }
+        bool fair = at.Weather is FieldWeather.Clear or FieldWeather.Cloudy, day = IsDay(at.Hour), night = IsNight(at.Hour), winter = at.Season == Core.Season.Winter;
+        var here = map.AreaAt((int)MathF.Floor(at.X), (int)MathF.Floor(at.Z));
+        bool snowy = winter || here?.Snowbound == true;
+        if (fair && day && !snowy) { Butterflies(at, into); Dragonflies(at, into); Pollen(at, into); }
+        if (fair && night && !snowy) Fireflies(at, into);
+        if (snowy && day) Glints(at, into);
+        if (at.Weather is FieldWeather.Clear or FieldWeather.Cloudy or FieldWeather.Ash) Drifting(at, here, into);
+        if (fair && day) Flocks(at, into);
+        Fish(at, into);
+    }
+
+    // ------------------------------------------------------------------ by day
+
+    // The squares of land round the player, each with a hash of its own to choose by
+    private static IEnumerable<(int X, int Z)> Squares(WildMoment at, int size)
+    {
+        int x0 = (int)MathF.Floor((at.X - ReachX) / size), x1 = (int)MathF.Floor((at.X + ReachX) / size);
+        int z0 = (int)MathF.Floor((at.Z - ReachNorth) / size), z1 = (int)MathF.Floor((at.Z + ReachSouth) / size);
+        for (int z = z0; z <= z1; z++)
+            for (int x = x0; x <= x1; x++)
+                yield return (x, z);
+    }
+
+    private static void Butterflies(in WildMoment at, List<WildQuad> into)
+    {
+        foreach (var (sx, sz) in Squares(at, 3))
+        {
+            int tx = sx * 3 + (int)(Rand(sx, sz, 501) * 3), tz = sz * 3 + (int)(Rand(sx, sz, 502) * 3);
+            if (!at.Map.InBounds(tx, tz)) continue;
+            var ground = at.Map.GetGroundTile(tx, tz);
+            if (!IsGreen(ground) || Rand(sx, sz, 503) > (ground == TileType.FlowerGrass ? 0.45f : 0.13f)) continue;
+            float phase = Rand(sx, sz, 504) * MathF.Tau, t = (float)(at.Now % 3600.0);
+            // A wandering loop round its spot, bobbing, its wings beating nine times a second and held open now and then
+            float x = tx + 0.5f + 1.2f * MathF.Sin(t * 0.45f + phase) + 0.4f * MathF.Sin(t * 1.3f + phase * 2f);
+            float z = tz + 0.5f + 0.9f * MathF.Cos(t * 0.37f + phase);
+            float y = at.Ground(x, z) + 0.45f + 0.18f * MathF.Sin(t * 2.1f + phase);
+            int beat = MathF.Sin(t * 0.8f + phase * 3f) > 0.75f ? 0 : (int)((t * 9f + phase * 3f) % 4f) switch { 0 => 0, 2 => 2, _ => 1 };
+            into.Add(new WildQuad(new Vector3(x, y, z), WildlifeArt.Butterfly + beat, ButterflyTints[(int)(Rand(sx, sz, 505) * ButterflyTints.Length)], Mirrored: MathF.Cos(t * 0.45f + phase) < 0f));
+        }
+    }
+
+    private static void Dragonflies(in WildMoment at, List<WildQuad> into)
+    {
+        foreach (var (sx, sz) in Squares(at, 5))
+        {
+            if (Rand(sx, sz, 511) > 0.5f) continue;
+            int tx = sx * 5 + (int)(Rand(sx, sz, 512) * 5), tz = sz * 5 + (int)(Rand(sx, sz, 513) * 5);
+            if (!at.Map.InBounds(tx, tz) || !IsWetland(at.Map, tx, tz)) continue;
+            // It hangs still, then darts to another spot of its own in a quarter of a second
+            const double hang = 2.2;
+            double clock = at.Now + Rand(sx, sz, 514) * hang;
+            int leg = (int)(Math.Floor(clock / hang) % 100000);
+            float u = MathF.Min(1f, (float)(clock / hang - Math.Floor(clock / hang)) * (float)hang / 0.25f);
+            u = u * u * (3f - 2f * u);
+            (float X, float Z) Spot(int n) => (tx + 0.5f + (Rand(n, sx * 31 + sz, 515) - 0.5f) * 2.4f, tz + 0.5f + (Rand(n, sx * 31 + sz, 516) - 0.5f) * 1.8f);
+            var (ax, az) = Spot(leg);
+            var (bx, bz) = Spot(leg + 1);
+            float x = ax + (bx - ax) * u, z = az + (bz - az) * u;
+            into.Add(new WildQuad(new Vector3(x, at.Ground(x, z) + 0.4f, z), WildlifeArt.Dragonfly + (int)(at.Now * 24.0 % 2.0),
+                DragonflyTints[(int)(Rand(sx, sz, 517) * DragonflyTints.Length)], Mirrored: bx < ax));
+        }
+    }
+
+    // Marsh, or fresh water beside something green
+    private static bool IsWetland(Map map, int x, int z)
+    {
+        var t = map.GetGroundTile(x, z);
+        if (t == TileType.Marsh) return true;
+        if (t != TileType.Water) return false;
+        bool green = false;
+        for (int dz = -2; dz <= 2; dz++)
+            for (int dx = -2; dx <= 2; dx++)
+            {
+                if (!map.InBounds(x + dx, z + dz)) continue;
+                var near = map.GetGroundTile(x + dx, z + dz);
+                if (near == TileType.Sand) return false;
+                green |= IsGreen(near) || near == TileType.Marsh;
+            }
+        return green;
+    }
+
+    /// <summary>
+    /// A piece that hangs or drifts in a box of air anchored to the land: the same piece stands where it is as the player
+    /// walks through it, and one that leaves the box on one side has come in on the other.
+    /// </summary>
+    private static (float X, float Z) Anchored(in WildMoment at, double x, double z, float wide, float deep)
+    {
+        x += Math.Round((at.X - x) / wide) * wide;
+        double middle = at.Z - 1.5;
+        z += Math.Round((middle - z) / deep) * deep;
+        return ((float)x, (float)z);
+    }
+
+    private const float BoxWide = 27f, BoxDeep = 18f;
+
+    private static void Pollen(in WildMoment at, List<WildQuad> into)
+    {
+        for (int i = 0; i < 16; i++)
+        {
+            var (x, z) = Anchored(at, Rand(i, 1, 521) * BoxWide + at.Now * (0.18 + 0.12 * Rand(i, 2, 521)), Rand(i, 3, 521) * BoxDeep + 0.5 * Math.Sin(at.Now * 0.3 + i), BoxWide, BoxDeep);
+            int tx = (int)MathF.Floor(x), tz = (int)MathF.Floor(z);
+            if (!at.Map.InBounds(tx, tz) || !IsGreen(at.Map.GetGroundTile(tx, tz))) continue;
+            float pulse = 0.5f + 0.5f * MathF.Sin((float)(at.Now % 3600.0) * (0.9f + 0.5f * Rand(i, 4, 521)) + i * 1.7f);
+            float y = at.Ground(x, z) + 0.5f + 1.3f * Rand(i, 5, 521) + 0.15f * MathF.Sin((float)(at.Now % 3600.0) * 0.6f + i);
+            into.Add(new WildQuad(new Vector3(x, y, z), WildlifeArt.Mote, Rgb(255, 246, 196, (int)(190f * pulse * pulse))));
+        }
+    }
+
+    // ------------------------------------------------------------------ after dark, snow, caves
+
+    private static void Fireflies(in WildMoment at, List<WildQuad> into)
+    {
+        foreach (var (sx, sz) in Squares(at, 4))
+            for (int i = 0; i < 2; i++)
+            {
+                if (Rand(sx, sz, 531 + i) > 0.7f) continue;
+                int tx = sx * 4 + (int)(Rand(sx, sz, 533 + i) * 4), tz = sz * 4 + (int)(Rand(sx, sz, 535 + i) * 4);
+                if (!at.Map.InBounds(tx, tz) || !(IsGreen(at.Map.GetGroundTile(tx, tz)) || at.Map.GetGroundTile(tx, tz) == TileType.Marsh)) continue;
+                float phase = Rand(sx, sz, 537 + i) * MathF.Tau, t = (float)(at.Now % 3600.0);
+                float x = tx + 0.5f + 0.9f * MathF.Sin(t * 0.21f + phase), z = tz + 0.5f + 0.9f * MathF.Cos(t * 0.17f + phase * 1.7f);
+                float y = at.Ground(x, z) + 0.2f + 0.35f * MathF.Sin(t * 0.5f + phase);
+                // It lights and goes dark in its own time, dark a third of it
+                float pulse = Math.Clamp(0.35f + 0.85f * MathF.Sin(t * 1.4f + phase * 2f), 0f, 1f);
+                if (pulse <= 0f) continue;
+                into.Add(new WildQuad(new Vector3(x, y, z), WildlifeArt.Halo, Rgb(196, 240, 110, (int)(170f * pulse)), Glows: true));
+                into.Add(new WildQuad(new Vector3(x, y - 0.03f, z + 0.01f), WildlifeArt.Mote, Rgb(244, 255, 190, (int)(250f * pulse)), Glows: true));
+            }
+    }
+
+    private static void Glints(in WildMoment at, List<WildQuad> into)
+    {
+        int x0 = (int)MathF.Floor(at.X), z0 = (int)MathF.Floor(at.Z);
+        for (int z = z0 - ReachNorth; z <= z0 + ReachSouth; z++)
+            for (int x = x0 - ReachX; x <= x0 + ReachX; x++)
+            {
+                if (Rand(x, z, 541) > 0.12f || !at.Map.InBounds(x, z)) continue;
+                var t = at.Map.GetGroundTile(x, z);
+                if (t != TileType.Snow && !(at.Season == Core.Season.Winter && t == TileType.Grass)) continue;
+                // Each catches the sun for a third of a second every four or five
+                double beat = (at.Now + Rand(x, z, 542) * 9.0) % (3.6 + Rand(x, z, 543) * 2.0);
+                if (beat > 0.36) continue;
+                float px = x + Rand(x, z, 544), pz = z + Rand(x, z, 545);
+                into.Add(new WildQuad(new Vector3(px, at.Ground(px, pz) - 0.3f, pz), beat is > 0.1 and < 0.26 ? WildlifeArt.Spark : WildlifeArt.Mote, Rgb(255, 255, 255, 230)));
+            }
+    }
+
+    private static void Dust(in WildMoment at, List<WildQuad> into)
+    {
+        for (int i = 0; i < 12; i++)
+        {
+            var (x, z) = Anchored(at, Rand(i, 1, 551) * BoxWide + at.Now * 0.09, Rand(i, 2, 551) * BoxDeep, BoxWide, BoxDeep);
+            float y = at.Ground(x, z) + 1.9f - (float)((Rand(i, 3, 551) * 1.8 + at.Now * 0.07) % 1.8);
+            float pulse = 0.5f + 0.5f * MathF.Sin((float)(at.Now % 3600.0) * 0.7f + i * 2.1f);
+            into.Add(new WildQuad(new Vector3(x, y, z), WildlifeArt.Mote, Rgb(214, 204, 196, (int)(110f * pulse))));
+        }
+    }
+
+    // ------------------------------------------------------------------ what drifts through a place's air
+
+    private enum Drift { None, Petal, Maple, Ginkgo, Leaf, Ember }
+
+    private static Drift DriftOf(MapArea? area, Core.Season? season)
+    {
+        if (area == null) return Drift.None;
+        if (area.Climate == AreaClimate.Volcanic) return Drift.Ember;
+        if (season == Core.Season.Autumn) return Drift.Maple;
+        if (season == Core.Season.Winter || area.Snowbound) return Drift.None;
+        var grove = season == null ? Groves.Of(area.Key) : Grove.None;
+        return grove switch { Grove.Blossom => Drift.Petal, Grove.Maple => Drift.Maple, Grove.Ginkgo => Drift.Ginkgo, _ => IsForest(area) ? Drift.Leaf : Drift.None };
+    }
+
+    private static void Drifting(in WildMoment at, MapArea? here, List<WildQuad> into)
+    {
+        var kind = DriftOf(here, at.Season);
+        if (kind == Drift.None) return;
+        int count = kind switch { Drift.Petal => 34, Drift.Leaf => 9, Drift.Ember => 26, _ => 24 };
+        const float tall = 5f, lies = 1.2f;
+        for (int i = 0; i < count; i++)
+        {
+            float own = Rand(i, 6, 561);
+            var (x, z) = Anchored(at, Rand(i, 1, 561) * BoxWide + at.Now * (0.9 + 0.7 * own), Rand(i, 2, 561) * BoxDeep + at.Now * 0.3, BoxWide, BoxDeep);
+            float fall = 0.55f + 0.35f * Rand(i, 3, 561), t = (float)(at.Now % 3600.0);
+            float down = (float)((Rand(i, 4, 561) * (tall + lies) + at.Now * fall) % (tall + lies));
+            int tx = (int)MathF.Floor(x), tz = (int)MathF.Floor(z);
+            if (!at.Map.InBounds(tx, tz) || DriftOf(at.Map.AreaAt(tx, tz), at.Season) != kind) continue;
+            float ground = at.Ground(x, z);
+            if (kind == Drift.Ember)
+            {
+                // Embers rise and go out
+                float up = down / (tall + lies);
+                into.Add(new WildQuad(new Vector3(x + 0.3f * MathF.Sin(t * 1.7f + i), ground + up * 3.4f, z), WildlifeArt.Mote, Rgb(255, (int)(190 - 110 * up), 70, (int)(235f * (1f - up))), Glows: true));
+                continue;
+            }
+            float height = MathF.Max(0f, tall - down), sway = height > 0f ? 0.35f * MathF.Sin(t * 1.9f + i * 1.3f) : 0f;
+            // (what has come to rest lies a moment, then is gone in two steps)
+            int alpha = height > 0f ? 255 : down - tall < lies * 0.6f ? 220 : 110;
+            bool turned = height > 0f && (int)(t * 3f + i) % 2 == 0;
+            Color tint = kind switch
+            {
+                Drift.Petal => own < 0.5f ? Rgb(255, 196, 216, alpha) : Rgb(255, 226, 236, alpha),
+                Drift.Maple => own < 0.5f ? Rgb(232, 92, 52, alpha) : Rgb(246, 156, 66, alpha),
+                Drift.Ginkgo => Rgb(250, 212, 88, alpha),
+                _ => Rgb(150, 206, 104, alpha)
+            };
+            int cell = kind == Drift.Petal ? WildlifeArt.Petal + (turned ? 1 : 0) : WildlifeArt.Leaf + (turned ? 1 : 0);
+            into.Add(new WildQuad(new Vector3(x + sway, ground + height, z), cell, tint));
+        }
+    }
+
+    // ------------------------------------------------------------------ a flock overhead
+
+    private static void Flocks(in WildMoment at, List<WildQuad> into)
+    {
+        if (Core.Accessibility.ReduceMotion) return;
+        int cx = (int)MathF.Floor(at.X / FlockWide), cz = (int)MathF.Floor(at.Z / FlockDeep);
+        for (int z = cz - 1; z <= cz + 1; z++)
+            for (int x = cx - 1; x <= cx + 1; x++)
+            {
+                double clock = at.Now / FlockEvery + Rand(x, z, 571);
+                int n = (int)(Math.Floor(clock) % 100000);
+                if (Rand(n, x * 131 + z, 572) > 0.6f) continue;
+                float t = (float)((clock - Math.Floor(clock)) * FlockEvery) - 2f - 16f * Rand(n, x * 131 + z, 573);
+                if (t < 0f || t > FlockRun / FlockPace) continue;
+                bool west = Rand(n, x * 131 + z, 574) < 0.5f;
+                float way = west ? -1f : 1f, lead = x * FlockWide + FlockWide / 2f + way * (t * FlockPace - FlockRun / 2f);
+                float across = z * FlockDeep + Rand(n, x * 131 + z, 575) * FlockDeep - 0.6f * t;
+                bool sea = at.Map.InBounds((int)at.X, (int)at.Z) && NearSea(at.Map, (int)at.X, (int)at.Z);
+                Color tint = sea ? Rgb(246, 248, 252) : Rand(n, x * 131 + z, 576) < 0.5f ? Rgb(214, 190, 168) : Rgb(178, 188, 214);
+                int birds = 5 + (int)(Rand(n, x * 131 + z, 577) * 3);
+                float up = at.Ground(at.X, at.Z) + FlockHeight;
+                for (int i = 0; i < birds; i++)
+                {
+                    int rank = (i + 1) / 2, side = i % 2 == 0 ? 1 : -1;
+                    float bx = lead - way * (rank * 1.05f + 0.3f * Rand(n, i, 578)), bz = across + side * rank * 0.85f + 0.25f * Rand(n, i, 579);
+                    if (MathF.Abs(bx - at.X) > ReachX + 6 || bz < at.Z - ReachNorth - 8 || bz > at.Z + ReachSouth + 8) continue;
+                    float phase = Rand(n, i, 580), bob = 0.12f * MathF.Sin(t * 2.4f + phase * 6f);
+                    // They beat their wings for a while and glide for a while
+                    int wing = (t + phase * 1.4f) % 1.4f < 0.85f ? (int)((t * 11f + phase * 4f) % 4f) : 0;
+                    into.Add(new WildQuad(new Vector3(bx, up + bob, bz), WildlifeArt.Bird + wing, tint, Mirrored: west));
+                    // Its shadow runs over the ground, thrown up and to the right as every shadow is
+                    float shx = bx + FlockHeight * 0.75f, shz = bz - FlockHeight * 0.52f;
+                    into.Add(new WildQuad(new Vector3(shx, at.Ground(shx, shz) + 0.03f, shz), WildlifeArt.Bird + wing, Rgb(26, 34, 70, 84), Flat: true, Mirrored: west));
+                }
+            }
+    }
+
+    private static bool NearSea(Map map, int x, int z)
+    {
+        for (int dz = -8; dz <= 8; dz += 4)
+            for (int dx = -8; dx <= 8; dx += 4)
+                if (map.InBounds(x + dx, z + dz) && map.GetGroundTile(x + dx, z + dz) == TileType.Sand) return true;
+        return false;
+    }
+
+    // ------------------------------------------------------------------ fish
+
+    /// <summary>A fish's rise on a stretch of water: where, how long ago, which way it leaps, and whether it leaps at all.</summary>
+    internal readonly record struct Rise(float X, float Z, float Age, bool Leaps, bool West, int Pick);
+
+    /// <summary>The fish rising round the player now: on open water with none but water within two tiles.</summary>
+    public static IEnumerable<Rise> Rises(WildMoment at)
+    {
+        foreach (var (sx, sz) in Squares(at, FishSquare))
+        {
+            double clock = at.Now / FishEvery + Rand(sx, sz, 591);
+            int n = (int)(Math.Floor(clock) % 100000), key = sx * 131 + sz;
+            if (Rand(n, key, 592) > 0.75f) continue;
+            int tx = sx * FishSquare + (int)(Rand(n, key, 593) * FishSquare), tz = sz * FishSquare + (int)(Rand(n, key, 594) * FishSquare);
+            bool open = true;
+            for (int dz = -2; dz <= 2 && open; dz++)
+                for (int dx = -2; dx <= 2 && open; dx++)
+                    open = at.Map.InBounds(tx + dx, tz + dz) && at.Map.GetGroundTile(tx + dx, tz + dz) == TileType.Water;
+            if (!open || MathF.Abs(tx - at.X) < 2.5f && MathF.Abs(tz - at.Z) < 2.5f) continue;
+            float age = (float)((clock - Math.Floor(clock)) * FishEvery);
+            if (age < 2.6f) yield return new Rise(tx + 0.5f, tz + 0.5f, age, Rand(n, key, 595) < 0.25f, Rand(n, key, 596) < 0.5f, n);
+        }
+    }
+
+    private static void Fish(WildMoment at, List<WildQuad> into)
+    {
+        foreach (var rise in Rises(at))
+        {
+            float way = rise.West ? -1f : 1f;
+            void Rings(float x, float age)
+            {
+                if (age is < 0f or > 1.5f) return;
+                int frame = Math.Min(2, (int)(age / 0.5f));
+                into.Add(new WildQuad(new Vector3(x, at.Ground(x, rise.Z) + 0.03f, rise.Z), WildlifeArt.Ring + frame, Rgb(214, 238, 255, frame == 2 ? 130 : 220), Flat: true));
+            }
+            void Splash(float x, float age)
+            {
+                if (age is < 0f or > 0.32f) return;
+                into.Add(new WildQuad(new Vector3(x, at.Ground(x, rise.Z), rise.Z + 0.05f), WildlifeArt.Splash + (age < 0.16f ? 0 : 1), Rgb(236, 246, 255)));
+            }
+            if (!rise.Leaps) { Rings(rise.X, rise.Age); Rings(rise.X, rise.Age - 0.6f); continue; }
+            float land = rise.X + way * LeapLength;
+            Splash(rise.X, rise.Age); Rings(rise.X, rise.Age);
+            Splash(land, rise.Age - LeapSeconds); Rings(land, rise.Age - LeapSeconds);
+        }
+    }
+}
+
+/// <summary>
+/// The pixel art of the field's wildlife (style guide, "Livelier land"): cells of 32 texels, a tile each, eight to a row, in
+/// whites and greys to be tinted. Whatever stands is drawn on its cell's foot. No GPU calls.
+/// </summary>
+internal static class WildlifeArt
+{
+    public const int Cell = 32, Columns = 8, Rows = 3;
+
+    public const int Butterfly = 0, Dragonfly = 3, Petal = 5, Mote = 7, Bird = 8, Leaf = 12, Halo = 14, Spark = 15, Ring = 16, Splash = 19, Puff = 21, Cabin = 23;
+
+    private static Color Grey(int v, int a = 255) => new(v, v, v, a);
+
+    public static PixelCanvas Atlas()
+    {
+        var c = new PixelCanvas(Cell * Columns, Cell * Rows);
+        (int X, int Y) At(int cell) => (cell % Columns * Cell, cell / Columns * Cell);
+        void Dot(int cell, int x, int y, int tone) { var (ox, oy) = At(cell); if (x is >= 0 and < Cell && y is >= 0 and < Cell) c.SetRaw(ox + x, oy + y, Grey(tone)); }
+        void Row(int cell, int x, int y, int length, int tone) { for (int i = 0; i < length; i++) Dot(cell, x + i, y, tone); }
+        // A dark line round what is painted in a cell so far, so that it reads on any ground
+        void Outline(int cell)
+        {
+            var (ox, oy) = At(cell);
+            bool On(int x, int y) => x is >= 0 and < Cell && y is >= 0 and < Cell && c.IsOpaque(ox + x, oy + y);
+            var rim = new List<(int X, int Y)>();
+            for (int y = 0; y < Cell; y++)
+                for (int x = 0; x < Cell; x++)
+                    if (!On(x, y) && (On(x + 1, y) || On(x - 1, y) || On(x, y + 1) || On(x, y - 1))) rim.Add((x, y));
+            foreach (var (x, y) in rim) Dot(cell, x, y, 72);
+        }
+
+        // Butterfly: wings spread, half shut and shut, round a dark body; heading right
+        Row(0, 10, 18, 4, 255); Row(0, 17, 18, 4, 255); Row(0, 9, 19, 6, 255); Row(0, 16, 19, 6, 255); Row(0, 9, 20, 6, 236); Row(0, 16, 20, 6, 236);
+        Row(0, 10, 21, 5, 216); Row(0, 16, 21, 5, 216); Row(0, 11, 22, 4, 216); Row(0, 16, 22, 4, 216); Row(0, 12, 23, 2, 190); Row(0, 17, 23, 2, 190);
+        Row(1, 12, 17, 2, 255); Row(1, 17, 17, 2, 255); Row(1, 11, 18, 4, 255); Row(1, 16, 18, 4, 255); Row(1, 11, 19, 4, 236); Row(1, 16, 19, 4, 236);
+        Row(1, 12, 20, 3, 216); Row(1, 16, 20, 3, 216); Row(1, 12, 21, 3, 200); Row(1, 16, 21, 3, 200); Row(1, 13, 22, 2, 190); Row(1, 16, 22, 2, 190);
+        Row(2, 14, 15, 2, 236); Row(2, 14, 16, 3, 236); Row(2, 13, 17, 4, 216); Row(2, 13, 18, 4, 216); Row(2, 14, 19, 3, 200); Row(2, 14, 20, 2, 190);
+        for (int f = 0; f < 3; f++) for (int y = 18; y <= 23; y++) Dot(f, 15, y, 66);
+        for (int f = 0; f < 3; f++) Outline(f);
+
+        // Dragonfly: a long body and two pairs of wings that blur between two places; heading right
+        for (int f = 0; f < 2; f++)
+        {
+            int cell = Dragonfly + f;
+            Row(cell, 8, 20, 12, 230); Row(cell, 8, 21, 11, 150); Row(cell, 20, 19, 3, 200); Row(cell, 20, 20, 3, 120);
+            for (int i = 0; i < 6; i++)
+            {
+                Dot(cell, 17 - (f == 0 ? i / 2 : 0), 18 - i, 255); Dot(cell, 14 - (f == 0 ? i / 2 : 1), 18 - i, 255);
+                Dot(cell, 18 - (f == 0 ? i / 2 : 0), 18 - i, 214); Dot(cell, 17 - (f == 0 ? 0 : i / 2), 22 + i * 2 / 3, 214); Dot(cell, 14 - (f == 0 ? 0 : i / 2), 22 + i * 2 / 3, 214);
+            }
+        }
+
+        // A petal flat and on edge; a leaf flat and turned
+        Row(Petal, 14, 27, 3, 255); Row(Petal, 13, 28, 5, 255); Row(Petal, 13, 29, 4, 236); Row(Petal, 14, 30, 2, 214);
+        Row(Petal + 1, 16, 27, 2, 255); Row(Petal + 1, 15, 28, 2, 244); Row(Petal + 1, 14, 29, 2, 220);
+        Row(Leaf, 13, 26, 5, 255); Row(Leaf, 12, 27, 7, 255); Row(Leaf, 12, 28, 7, 226); Row(Leaf, 13, 29, 5, 200); Row(Leaf, 11, 28, 1, 130); Row(Leaf, 14, 28, 4, 176);
+        Row(Leaf + 1, 17, 25, 2, 255); Row(Leaf + 1, 16, 26, 3, 255); Row(Leaf + 1, 15, 27, 3, 236); Row(Leaf + 1, 14, 28, 3, 210); Row(Leaf + 1, 13, 29, 2, 180);
+
+        // A mote; a glint; a soft halo in three steps
+        Row(Mote, 15, 29, 2, 255); Row(Mote, 15, 30, 2, 255);
+        for (int i = -4; i <= 4; i++) { Dot(Spark, 15 + i, 16, Math.Abs(i) > 2 ? 200 : 255); Dot(Spark, 15, 16 + i, Math.Abs(i) > 2 ? 200 : 255); }
+        Row(Spark, 14, 15, 3, 255); Row(Spark, 14, 17, 3, 255);
+        var (hx, hy) = At(Halo);
+        for (int y = 0; y < Cell; y++)
+            for (int x = 0; x < Cell; x++)
+            {
+                float d = MathF.Sqrt((x - 15.5f) * (x - 15.5f) + (y - 29.5f) * (y - 29.5f));
+                if (y <= 31 && d < 9f) c.SetRaw(hx + x, hy + y, Grey(255, d < 3f ? 200 : d < 6f ? 110 : 46));
+            }
+
+        // A bird heading right, seen from above and behind: its body, and its wings at full stretch, part way, folded back
+        // and part way again
+        // (each row out from the body: where the wing begins along it and how broad it is there; broad and round, the tips
+        // of the feathers dark, so that it is a bird and nothing with an engine)
+        (int From, int Wide)[][] wings =
+        {
+            new[] { (12, 8), (12, 8), (12, 8), (12, 7), (13, 6), (13, 6), (13, 5), (12, 5), (11, 4), (10, 4), (9, 3) },
+            new[] { (11, 9), (11, 8), (11, 8), (11, 7), (10, 6), (9, 5), (9, 3) },
+            new[] { (11, 9), (10, 8), (9, 8), (8, 6), (7, 5), (7, 3) },
+            new[] { (12, 8), (13, 8), (13, 7), (14, 6), (14, 5), (15, 4), (16, 3) }
+        };
+        for (int f = 0; f < 4; f++)
+        {
+            int cell = Bird + f;
+            // The far wing up the picture and the near one down it, a shade darker
+            for (int i = 0; i < wings[f].Length; i++)
+            {
+                var (from, wide) = wings[f][i];
+                bool tip = i >= wings[f].Length - 2;
+                Row(cell, from, 13 - i, wide, tip ? 150 : 226); Dot(cell, from, 13 - i, 150);
+                Row(cell, from, 18 + i, wide, tip ? 134 : 200); Dot(cell, from, 18 + i, 134);
+            }
+            Row(cell, 11, 14, 9, 246); Row(cell, 9, 15, 13, 255); Row(cell, 9, 16, 13, 240); Row(cell, 11, 17, 9, 206);
+            // A tail spread behind, a round head before, an eye and a beak
+            Row(cell, 6, 14, 3, 190); Row(cell, 5, 15, 4, 200); Row(cell, 5, 16, 4, 190); Row(cell, 6, 17, 3, 170);
+            Row(cell, 20, 13, 3, 255); Row(cell, 20, 14, 5, 255); Row(cell, 21, 15, 4, 255); Row(cell, 21, 16, 4, 236); Row(cell, 20, 17, 3, 214);
+            Dot(cell, 23, 14, 40); Dot(cell, 25, 15, 120); Dot(cell, 26, 15, 120);
+            Outline(cell);
+        }
+
+        // Rings on the water, three sizes, the widest broken; a splash's two frames; a puff's two
+        for (int f = 0; f < 3; f++)
+        {
+            var (ox, oy) = At(Ring + f);
+            float rx = 6f + f * 4f, ry = rx * 0.6f;
+            for (int y = 0; y < Cell; y++)
+                for (int x = 0; x < Cell; x++)
+                {
+                    float u = (x + 0.5f - 16f) / rx, v = (y + 0.5f - 16f) / ry, d = u * u + v * v, inner = (rx - 1.3f) / rx;
+                    if (d > 1f || d < inner * inner || f == 2 && (Math.Abs(x - 16) < 3 || Math.Abs(y - 16) < 2)) continue;
+                    c.SetRaw(ox + x, oy + y, Grey(255));
+                }
+        }
+        foreach (var (x, y) in new[] { (15, 24), (16, 24), (15, 25), (16, 25), (12, 26), (19, 26), (13, 27), (18, 27), (14, 28), (17, 28), (15, 27), (16, 27) }) Dot(Splash, x, y, 255);
+        Row(Splash, 12, 30, 8, 236); Row(Splash, 13, 29, 6, 255);
+        foreach (var (x, y) in new[] { (10, 21), (21, 21), (13, 18), (18, 17), (15, 20), (8, 25), (23, 25) }) { Dot(Splash + 1, x, y, 255); Dot(Splash + 1, x, y + 1, 220); }
+        Row(Splash + 1, 11, 30, 10, 214);
+        // A cabin of the great wheel: a bar it hangs by, a round roof, a window right across, a body lit on its left
+        Row(Cabin, 15, 2, 2, 120); Row(Cabin, 15, 3, 2, 120); Row(Cabin, 15, 4, 2, 120);
+        Row(Cabin, 10, 5, 12, 255); Row(Cabin, 8, 6, 16, 255); Row(Cabin, 7, 7, 18, 255); Row(Cabin, 6, 8, 20, 236); Row(Cabin, 6, 9, 20, 176);
+        for (int y = 10; y <= 17; y++) { Row(Cabin, 7, y, 18, 90); Dot(Cabin, 7, y, 236); Dot(Cabin, 24, y, 176); Dot(Cabin, 15, y, 214); Dot(Cabin, 16, y, 176); }
+        for (int i = 0; i < 4; i++) { Dot(Cabin, 9 + i, 15 - i, 200); Dot(Cabin, 18 + i, 15 - i, 200); }
+        for (int y = 18; y <= 27; y++) { Row(Cabin, 7, y, 18, y == 18 ? 255 : y == 22 ? 255 : 226); Row(Cabin, 21, y, 4, 186); }
+        Row(Cabin, 8, 28, 16, 186); Row(Cabin, 10, 29, 12, 150);
+        Outline(Cabin);
+        for (int f = 0; f < 2; f++)
+        {
+            var (ox, oy) = At(Puff + f);
+            int size = f == 0 ? 10 : 16;
+            Pix.Disc(c, ox + (Cell - size) / 2, oy + Cell - size - 1, size, Grey(206));
+            Pix.Disc(c, ox + (Cell - size) / 2, oy + Cell - size - 1, size - 3, Grey(255));
+        }
+        return c;
+    }
+}

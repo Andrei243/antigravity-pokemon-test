@@ -4,6 +4,13 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Sinnoh, Kanto, Johto, Hoenn and Unova are far livelier. The wind crosses the grass in waves, tall grass grows in drifts with flowers in it, no two trees are the same size, and woods, cliffs, beaches, marshes and pavements are drawn in more detail.
+- Small Pokémon stand about in the old regions' fields, streets, beaches and snow, and run or fly off as you come near; flocks cross the sky with their shadows under them, fish leap, and butterflies, dragonflies, fireflies, pollen and falling petals drift by.
+- Sunbeams fall between the trees of the great forests in the morning, lighthouses sweep their beams over the sea at night, some places have cherry blossom, maples or golden ginkgos of their own, and the northern lights hang over the snow.
+- Nimbasa City's Ferris wheel turns over its station, and its lights chase round it after dark. The aeroplanes of Mistralton City and Lentimas Town are real aeroplanes now, with swept wings, engines and windows.
+- Towns are tidier: no more slivers of lawn along houses and paths in paved streets, and hedges are made of leaves.
+- People in the old regions glance about, stretch, check their watch and shift from foot to foot, where they only breathed.
+- The light under long rows of windows no longer burns the pavement white at night.
 - The picture is sharp on large screens: dynamic resolution no longer halves the picture for no reason, and the open regions are drawn in up to 2560×1440 and enlarged cleanly (they could be as low as 960×540 on a 4K screen).
 - Mesagoza's academy looks the part: a gate tower with a clock and a glazed dome, corner towers and banners.
 - Town squares are paved with stones of many sizes and tones, fountains really pour, and planters, flower beds, lamps, benches and market stalls are made anew.

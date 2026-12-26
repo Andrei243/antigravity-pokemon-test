@@ -18,7 +18,7 @@ internal static class NatureArt
 
     // ------------------------------------------------------------------ grass and flowers
 
-    private static readonly Color[] TallShades = { Rgb(36, 110, 62), Rgb(62, 150, 78), Rgb(106, 196, 98), Rgb(170, 232, 130) };
+    private static readonly Color[] TallShades = { Rgb(44, 122, 66), Rgb(76, 166, 82), Rgb(122, 206, 102), Rgb(188, 240, 140) };
     private static readonly Color[] LawnShades = { Rgb(70, 150, 82), Rgb(88, 172, 90), Rgb(120, 200, 102), Rgb(160, 222, 122) };
 
     /// <summary>
@@ -92,6 +92,72 @@ internal static class NatureArt
         return c;
 
         static int Wrap(int x, int w) => ((x % w) + w) % w;
+    }
+
+    /// <summary>
+    /// Reeds in a marsh (style guide, "Livelier land"): two frames of 16x24 side by side, each four blades with two brown
+    /// heads on stalks of their own standing over them.
+    /// </summary>
+    public static PixelCanvas Reeds()
+    {
+        var c = new PixelCanvas(32, 24);
+        var shades = new[] { Rgb(58, 96, 62), Rgb(92, 132, 74), Rgb(140, 172, 92), Rgb(196, 214, 130) };
+        Color head = Rgb(122, 78, 48), headLit = Rgb(160, 108, 66), headDark = Rgb(86, 54, 40), stalk = Rgb(112, 146, 80);
+        (int Base, int Tip, int Height)[][] blades =
+        {
+            new[] { (5, 1, 13), (10, 14, 15), (7, 5, 18), (9, 11, 12) },
+            new[] { (6, 3, 16), (11, 14, 12), (8, 9, 19), (5, 2, 10) }
+        };
+        (int X, int Top)[][] heads = { new[] { (4, 3), (11, 1) }, new[] { (6, 1), (12, 5) } };
+        for (int f = 0; f < 2; f++)
+        {
+            foreach (var (b, tip, height) in blades[f]) Blade(c, f * 16, b, tip, height, shades, 3, 5);
+            foreach (var (x, top) in heads[f])
+            {
+                for (int y = top + 7; y < 24; y++) c.SetRaw(f * 16 + x, y, stalk);
+                c.SetRaw(f * 16 + x, top, stalk);
+                for (int y = top + 1; y < top + 7; y++)
+                {
+                    c.SetRaw(f * 16 + x - 1, y, headLit);
+                    c.SetRaw(f * 16 + x, y, head);
+                    c.SetRaw(f * 16 + x + 1, y, headDark);
+                }
+            }
+        }
+        return c;
+    }
+
+    /// <summary>
+    /// Lily pads (style guide, "Livelier land"): three clusters of 32x32 side by side, seen from above, each two or three
+    /// flat ovals with a notch, lit at the upper left; the last has a pink flower. Nothing between them.
+    /// </summary>
+    public static PixelCanvas LilyPads()
+    {
+        var c = new PixelCanvas(96, 32);
+        Color pad = Rgb(78, 150, 84), lit = Rgb(118, 186, 100), rim = Rgb(44, 104, 74), petal = Rgb(250, 190, 212), petalLit = Rgb(255, 230, 238), heart = Rgb(250, 208, 90);
+        (int X, int Y, int R, int Notch)[][] clusters =
+        {
+            new[] { (10, 12, 7, 0), (22, 20, 6, 2) },
+            new[] { (9, 20, 6, 1), (21, 11, 7, 3), (24, 24, 4, 0) },
+            new[] { (13, 15, 8, 2), (25, 23, 5, 1) }
+        };
+        for (int k = 0; k < clusters.Length; k++)
+            foreach (var (px, py, r, notch) in clusters[k])
+                for (int y = -r; y <= r; y++)
+                    for (int x = -r; x <= r; x++)
+                    {
+                        float u = (x + 0.5f) / r, v = (y + 0.5f) / (r * 0.72f), d = u * u + v * v;
+                        if (d > 1f) continue;
+                        // The notch: a wedge from the middle to the rim, one way of four
+                        (int nx, int ny) = notch switch { 0 => (1, 0), 1 => (0, 1), 2 => (-1, 0), _ => (0, -1) };
+                        int along = x * nx + y * ny, across = Math.Abs(x * ny - y * nx);
+                        if (along > 0 && across <= along / 3) continue;
+                        c.SetRaw(k * 32 + px + x, py + y, d > 0.72f ? rim : u + v < -0.35f ? lit : pad);
+                    }
+        for (int y = -2; y <= 2; y++)
+            for (int x = -3; x <= 3; x++)
+                if (Math.Abs(x) + Math.Abs(y) <= 3) c.SetRaw(64 + 12 + x, 13 + y, Math.Abs(x) + Math.Abs(y) == 0 ? heart : x + y < 0 ? petalLit : petal);
+        return c;
     }
 
     /// <summary>A lawn tuft: 16x12, four short blades in the lawn's shades.</summary>
@@ -330,11 +396,11 @@ internal static class NatureArt
     {
         const int w = 32 * RockFaceTiles;
         var c = new PixelCanvas(w, FaceCap + FaceBody);
-        var top = Rgb(196, 192, 190);
-        var lit = Rgb(176, 170, 166);
-        var rock = Rgb(150, 146, 150);
-        var deep = Rgb(104, 100, 112);
-        var crack = Rgb(74, 70, 86);
+        var top = Rgb(214, 206, 192);
+        var lit = Rgb(186, 177, 163);
+        var rock = Rgb(158, 149, 143);
+        var deep = Rgb(112, 104, 108);
+        var crack = Rgb(80, 73, 82);
 
         // Each bed: its height, where its cracks are, and where a glint lies on its upper part (start, length)
         (int Height, int[] Cracks, (int At, int Length)[] Glints)[] beds =

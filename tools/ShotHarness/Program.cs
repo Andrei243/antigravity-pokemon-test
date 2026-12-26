@@ -316,6 +316,8 @@ if (mode == "delve") h.DelveMode();
 if (mode == "loop") h.LoopMode();
 if (mode == "kitwalk") h.KitWalkMode();
 if (mode == "steady") h.SteadyMode();
+if (mode == "regions") h.RegionsMode();
+if (mode == "wildlife") h.WildlifeMode();
 
 h.Close();
 Raylib.CloseWindow();

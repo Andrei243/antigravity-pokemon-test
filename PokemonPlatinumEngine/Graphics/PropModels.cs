@@ -1761,7 +1761,8 @@ internal static class Icosphere
     /// Adds an ellipsoid with smooth normals. Texture coordinates are projected along the dominant axis of each
     /// face (tileable foliage textures hide the seams); <paramref name="sway"/> lets the top move in the wind.
     /// </summary>
-    public static void Add(MeshBuilder b, Vector3 center, Vector3 radii, Color color, int level, float uvScale, float sway, float jitter = 0.08f)
+    /// <param name="foot">The colour of its underside, climbing to <paramref name="color"/> at its top (style guide, "Livelier land": a crown lit from above); null shades it a little below, as ever.</param>
+    public static void Add(MeshBuilder b, Vector3 center, Vector3 radii, Color color, int level, float uvScale, float sway, float jitter = 0.08f, Color? foot = null)
     {
         var tris = Levels[level];
         for (int i = 0; i < tris.Length; i += 3)
@@ -1777,10 +1778,12 @@ internal static class Icosphere
                 : new(p.X * uvScale, -p.Y * uvScale);
 
             // Darker underneath (less skylight), and sway weighted toward the top of the clump
-            Color C(Vector3 n) => MeshBuilder.Sway(MeshBuilder.Scale(color, 0.78f + 0.22f * (n.Y * 0.5f + 0.5f)), sway * (n.Y * 0.5f + 0.5f));
+            Color C(Vector3 n) => MeshBuilder.Sway(foot is { } under ? PixelCanvas.Mix(under, color, Smooth(n.Y * 0.5f + 0.5f)) : MeshBuilder.Scale(color, 0.78f + 0.22f * (n.Y * 0.5f + 0.5f)), sway * (n.Y * 0.5f + 0.5f));
             b.Tri(p0, p1, p2, UV(p0), UV(p1), UV(p2), n0, n1, n2, C(n0), C(n1), C(n2));
         }
     }
+
+    private static float Smooth(float t) => t * t * (3f - 2f * t);
 
     private static float Noise(Vector3 n)
     {

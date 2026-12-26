@@ -1,0 +1,233 @@
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+using Raylib_cs;
+using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.Overworld;
+
+namespace PokemonPlatinumEngine.Graphics;
+
+/// <summary>
+/// The field's wildlife and the light with a shape (style guide, "Livelier land"): what <see cref="FieldWildlife"/> and
+/// <see cref="FieldCritters"/> say is about, shafts of sunlight in a wood, a lighthouse's beam and snow country's aurora.
+/// </summary>
+public sealed partial class WorldRenderer
+{
+    private readonly FieldCritters critters = new();
+    private readonly List<Critter> about = new();
+    private readonly List<WildQuad> wild = new();
+    private Map? regionOf;
+    private string regionId = "";
+    private float hourNow = 12f;
+    private bool livedIn;
+
+    /// <summary>What is about this frame, for a tool: the small Pokémon, and everything else that lives there.</summary>
+    internal IReadOnlyList<Critter> CrittersNow => about;
+    internal IReadOnlyList<WildQuad> WildNow => wild;
+    internal IReadOnlyList<Vector3> Beacons(Map map) { FindBeacons(map); return beacons; }
+
+    /// <summary>Forgets who was startled: the player is somewhere else, or a scene has moved people about.</summary>
+    public void ForgetWildlife() => critters.Clear();
+
+    // Who and what is about round the player this frame; the small Pokémon join the field's own
+    private void GatherWildlife(Map map, Player? player, float px, float pz, float hour)
+    {
+        about.Clear();
+        wild.Clear();
+        hourNow = hour;
+        livedIn = !map.IsIndoors && !map.IsVoid && !map.IsUnderwater && !dark;
+        if (!livedIn) return;
+        if (map != regionOf) (regionOf, regionId) = (map, RegionDatabase.RegionOfMap(map.Name)?.Id ?? "");
+        var moment = new WildMoment(map, px, pz, hour, weather, Life.Now, SeasonOf(map), (x, z) => Relief.At(map, x, z));
+        FieldWildlife.Quads(moment, wild);
+        if (player == null || GrownField) return;
+        critters.Gather(moment, regionId, about, wild);
+        foreach (var c in about) pokemon.Add((c.At, c.Species, c.Facing, c.Frame, c.Moving, 1f, false, float.IsNaN(c.Floor) ? c.At.Y : c.Floor, null));
+    }
+
+    private void DrawWild(Map map, Camera3D camera, LightRig rig, bool flat)
+    {
+        if (wild.Count == 0) return;
+        var atlas = SceneTextures.Wildlife;
+        float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map), lit = Brightness(rig);
+        const float cell = WildlifeArt.Cell;
+        Rlgl.DisableDepthMask();
+        foreach (var q in wild)
+        {
+            if (q.Flat != flat) continue;
+            var tint = q.Glows || flat ? q.Tint : Dimmed(q.Tint, 0.25f + 0.75f * lit);
+            // Turned the other way by reading its cell backwards
+            var src = new Rectangle(q.Cell % WildlifeArt.Columns * cell, q.Cell / WildlifeArt.Columns * cell, cell, cell);
+            if (q.Mirrored) { src.X += cell; src.Width = -cell; }
+            if (!flat)
+            {
+                DrawUpright(atlas, src, SnapToTexel(q.At.X), q.At.Z, q.At.Y, 1f, vs, tint, camera, pitchDeg);
+                continue;
+            }
+            float cx = q.At.X;
+            if (MathF.Abs(q.At.Y - StraightGround) > 0.05f) cx = Straighten(camera, pitchDeg, cx, q.At.Y, q.At.Z);
+            float u0 = src.X / atlas.Width, u1 = (src.X + src.Width) / atlas.Width, v0 = src.Y / atlas.Height, v1 = (src.Y + src.Height) / atlas.Height;
+            Rlgl.CheckRenderBatchLimit(4);
+            Rlgl.SetTexture(atlas.Id);
+            Rlgl.Begin(DrawMode.Quads);
+            Rlgl.Color4ub(tint.R, tint.G, tint.B, tint.A);
+            Rlgl.TexCoord2f(u0, v1); Rlgl.Vertex3f(cx - 0.5f, q.At.Y, q.At.Z + 0.5f);
+            Rlgl.TexCoord2f(u1, v1); Rlgl.Vertex3f(cx + 0.5f, q.At.Y, q.At.Z + 0.5f);
+            Rlgl.TexCoord2f(u1, v0); Rlgl.Vertex3f(cx + 0.5f, q.At.Y, q.At.Z - 0.5f);
+            Rlgl.TexCoord2f(u0, v0); Rlgl.Vertex3f(cx - 0.5f, q.At.Y, q.At.Z - 0.5f);
+            Rlgl.End();
+        }
+        Rlgl.SetTexture(0);
+        Rlgl.DrawRenderBatchActive();
+        Rlgl.EnableDepthMask();
+    }
+
+    // ------------------------------------------------------------------ light with a shape
+
+    /// <summary>One shaft of sunlight in a wood: where its foot stands and how strong it is now, 0 to 1.</summary>
+    internal readonly record struct Shaft(float X, float Z, float Wide, float Strength);
+
+    /// <summary>
+    /// The shafts of sunlight round a point (style guide, "Livelier land"): in a wood, on open ground with a tree just north or
+    /// west of it, one to a stretch of five tiles at most, each swelling and fading on its own beat. GPU-free.
+    /// </summary>
+    internal static void ShaftsIn(Map map, float px, float pz, double now, List<Shaft> into)
+    {
+        const int size = 5;
+        for (int sz = (int)MathF.Floor((pz - 12) / size); sz <= (int)MathF.Floor((pz + 8) / size); sz++)
+            for (int sx = (int)MathF.Floor((px - 14) / size); sx <= (int)MathF.Floor((px + 14) / size); sx++)
+            {
+                if (GroundBaker.Rand01(sx, sz, 641) > 0.75f) continue;
+                for (int attempt = 0; attempt < 3; attempt++)
+                {
+                    int x = sx * size + (int)(GroundBaker.Rand01(sx, sz, 642 + attempt * 10) * size), z = sz * size + (int)(GroundBaker.Rand01(sx, sz, 643 + attempt * 10) * size);
+                    if (!map.InBounds(x, z) || !FieldWildlife.IsForest(map.AreaAt(x, z)) || !Open(x, z)) continue;
+                    if (!Tree(x - 1, z) && !Tree(x, z - 1) && !Tree(x - 2, z) && !Tree(x, z - 2) && !Tree(x - 2, z - 2) && !Tree(x - 3, z)) continue;
+                    float beat = 0.62f + 0.38f * MathF.Sin((float)(now % 3600.0) * 0.32f + GroundBaker.Rand01(sx, sz, 644) * MathF.Tau);
+                    into.Add(new Shaft(x + 0.5f, z + 0.5f, 1.3f + 1.3f * GroundBaker.Rand01(sx, sz, 645), beat));
+                    break;
+                }
+            }
+        bool Tree(int x, int z) => map.InBounds(x, z) && map.GetGroundTile(x, z) is TileType.Tree or TileType.TreeTrunk;
+        bool Open(int x, int z) => map.GetGroundTile(x, z) is TileType.Grass or TileType.FlowerGrass or TileType.TallGrass or TileType.Path or TileType.Dirt;
+    }
+
+    private readonly List<Shaft> shafts = new();
+    private Map? beaconsOf;
+    private readonly List<Vector3> beacons = new();
+
+    /// <summary>The shafts' colour and strength at an hour: gold at dawn, pale by day, orange at dusk, none at night.</summary>
+    internal static (Vector3 Colour, float Strength) ShaftLight(float hour) => hour switch
+    {
+        >= 4f and < 10f => (new Vector3(1f, 0.86f, 0.62f), 0.30f),
+        >= 10f and < 17f => (new Vector3(1f, 0.95f, 0.76f), 0.22f),
+        >= 17f and < 20f => (new Vector3(1f, 0.66f, 0.38f), 0.28f),
+        _ => (Vector3.Zero, 0f)
+    };
+
+    private void DrawShapedLight(Map map, Camera3D camera, float px, float pz)
+    {
+        if (!livedIn || map.IsCave) return;
+        float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map);
+        var (colour, strength) = ShaftLight(hourNow);
+        shafts.Clear();
+        if (strength > 0f && weather == FieldWeather.Clear && !Core.Accessibility.ReduceMotion) ShaftsIn(map, px, pz, Life.Now, shafts);
+        FindBeacons(map);
+        bool beams = FieldWildlife.IsNight(hourNow) && beacons.Count > 0;
+        if (shafts.Count == 0 && !beams) return;
+
+        Rlgl.DrawRenderBatchActive();
+        Rlgl.DisableDepthMask();
+        Raylib.BeginBlendMode(BlendMode.Additive);
+        Rlgl.SetTexture(0);
+        void Corner(float x, float y, float z, Vector3 c, float a)
+        {
+            Rlgl.Color4ub((byte)(c.X * 255f), (byte)(c.Y * 255f), (byte)(c.Z * 255f), (byte)(Math.Clamp(a, 0f, 1f) * 255f));
+            Rlgl.Vertex3f(Straighten(camera, pitchDeg, x, y, z), y, z);
+        }
+        foreach (var s in shafts)
+        {
+            float ground = Relief.At(map, s.X, s.Z), a = strength * s.Strength;
+            // Leaning from the upper left, brightest a third of the way up, gone at both ends and at both sides
+            (float Up, float Share)[] rows = { (0f, 0.55f), (1.3f * vs / 1.945f, 1f), (4.2f * vs / 1.945f, 0f) };
+            for (int r = 0; r < 2; r++)
+                for (int side = 0; side < 2; side++)
+                {
+                    float w0 = side == 0 ? -s.Wide / 2f : 0f, w1 = side == 0 ? 0f : s.Wide / 2f, a0 = side == 0 ? 0f : 1f, a1 = side == 0 ? 1f : 0f;
+                    float l0 = -0.55f * rows[r].Up, l1 = -0.55f * rows[r + 1].Up;
+                    Rlgl.CheckRenderBatchLimit(4);
+                    Rlgl.Begin(DrawMode.Quads);
+                    Corner(s.X + w0 + l0, ground + rows[r].Up, s.Z, colour, a * a0 * rows[r].Share);
+                    Corner(s.X + w1 + l0, ground + rows[r].Up, s.Z, colour, a * a1 * rows[r].Share);
+                    Corner(s.X + w1 + l1, ground + rows[r + 1].Up, s.Z, colour, a * a1 * rows[r + 1].Share);
+                    Corner(s.X + w0 + l1, ground + rows[r + 1].Up, s.Z, colour, a * a0 * rows[r + 1].Share);
+                    Rlgl.End();
+                }
+        }
+        if (beams)
+        {
+            // It falls on whatever is there, roofs and trees too: added over all of them, at the height the player stands at
+            Rlgl.DrawRenderBatchActive();
+            Rlgl.DisableDepthTest();
+            foreach (var lamp in beacons)
+            {
+                if (MathF.Abs(lamp.X - px) > 46f || MathF.Abs(lamp.Z - pz) > 46f) continue;
+                // Two fans of the lamp's light, opposite one another, a turn in fourteen seconds
+                double turn = Core.Accessibility.ReduceMotion ? 0.6 : Life.Now * Math.Tau / 14.0 % Math.Tau;
+                var warm = new Vector3(1f, 0.92f, 0.66f);
+                const float reach = 30f, half = 0.13f;
+                float over = StraightGround + 0.05f;
+                for (int way = 0; way < 2; way++)
+                    for (int side = 0; side < 2; side++)
+                    {
+                        float middle = (float)turn + way * MathF.PI, edge = middle + (side == 0 ? -half : half);
+                        Rlgl.CheckRenderBatchLimit(4);
+                        Rlgl.Begin(DrawMode.Triangles);
+                        // (both faces are drawn: culling is off in the field's pass)
+                        // from the lamp down to the ground it falls on
+                        Corner(lamp.X, lamp.Y, lamp.Z, warm, 0.30f);
+                        Corner(lamp.X + MathF.Cos(middle) * reach, over, lamp.Z + MathF.Sin(middle) * reach, warm, 0.14f);
+                        Corner(lamp.X + MathF.Cos(edge) * reach, over, lamp.Z + MathF.Sin(edge) * reach, warm, 0f);
+                        Rlgl.End();
+                    }
+            }
+            Rlgl.DrawRenderBatchActive();
+            Rlgl.EnableDepthTest();
+        }
+        Rlgl.DrawRenderBatchActive();
+        Raylib.EndBlendMode();
+        Rlgl.EnableDepthMask();
+    }
+
+    // Where each lighthouse of the map has its lamp: looked for once a map, by the height its building is given (BuildingModels.Stages)
+    private void FindBeacons(Map map)
+    {
+        if (beaconsOf == map) return;
+        beaconsOf = map;
+        beacons.Clear();
+        float vs = MapScene.VerticalScaleOf(map);
+        foreach (var b in MapStructures.BuildingsOf(map))
+        {
+            if (b.Kind != BuildingKind.Lighthouse || b.Annex) continue;
+            int rows = Math.Clamp((int)MathF.Round(b.Height * GroundBaker.ArtTile / vs), 150, b.TallestRows > 0 ? b.TallestRows : 300);
+            float x = (b.X0 + b.X1 + 1) / 2f, z = (b.Y0 + b.Y1 + 1) / 2f;
+            beacons.Add(new Vector3(x, Relief.At(map, b.X0 + b.Width / 2f, b.Y1 + 0.5f) + (rows - 14) * vs / GroundBaker.ArtTile, z));
+        }
+    }
+
+    /// <summary>The aurora over snow country after dark: two slow layers of the mist's cloud, stretched wide, added over the picture.</summary>
+    private void DrawAurora(int destWidth, int destHeight)
+    {
+        if (snowMix <= 0f || !FieldWildlife.IsNight(hourNow) || weather is not (FieldWeather.Clear or FieldWeather.Snow or FieldWeather.Cloudy)) return;
+        Raylib.BeginBlendMode(BlendMode.Additive);
+        foreach (var (scale, east, lead, tint) in new[] { (34f, 11.0, 0.0, new Color(96, 240, 186, 92)), (46f, -8.0, 900.0, new Color(158, 120, 246, 84)) })
+        {
+            double repeat = LifeArt.HazeSize * (double)scale;
+            float offset = (float)((lead + Life.Now * east) % repeat), breathe = 0.7f + 0.3f * MathF.Sin((float)(Life.Now % 3600.0) * 0.21f + (float)lead);
+            // (a third as tall as it is wide: curtains lying along the picture, not clouds)
+            var source = new Rectangle(-offset / scale, (float)(lead / scale), destWidth / scale, destHeight / scale * 2.6f);
+            Raylib.DrawTexturePro(SceneTextures.Haze, source, new Rectangle(0, 0, destWidth, destHeight), Vector2.Zero, 0f, tint with { A = (byte)(tint.A * breathe * snowMix) });
+        }
+        Raylib.EndBlendMode();
+    }
+}

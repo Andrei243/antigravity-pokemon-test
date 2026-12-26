@@ -12,67 +12,114 @@ namespace PokemonPlatinumEngine.Graphics;
 /// </summary>
 internal static partial class Landmarks
 {
-    private static readonly Tone PlaneBody = Tone.Of(244, 246, 250, 255, 255, 255, 186, 196, 214);
+    private static readonly Tone PlaneBody = Tone.Of(212, 218, 230, 226, 232, 242, 160, 170, 192);
     private static readonly Tone PlaneStripe = Tone.Of(238, 134, 50, 252, 176, 92, 176, 92, 30);
-    private static readonly Tone PlaneWing = Tone.Of(226, 232, 242, 248, 250, 255, 166, 176, 198);
+    private static readonly Tone PlaneWing = Tone.Of(196, 204, 220, 220, 226, 238, 146, 156, 182);
     private static readonly Color CrystalLight = Rgb(206, 244, 255), CrystalBase = Rgb(112, 202, 238), CrystalDark = Rgb(58, 128, 200);
     private static readonly Color CrystalSpark = Rgb(255, 250, 164);
 
     /// <summary>
-    /// A small aeroplane with its nose along the longer side of its tiles: a white fuselage with an orange stripe and a
-    /// row of windows, a wing across it a third of the way back from the nose, a tail plane and a fin at the tail and
-    /// a propeller disc at the nose. Every face is painted at its size; the plane stands on its wheels two texels up.
+    /// An aeroplane with its nose along the longer side of its tiles (to the west or the north), built of slices as thick as
+    /// two texels laid over one another, so that it is round from every side: a white fuselage a ninth as wide as it is long,
+    /// rounded at the nose and drawn in at the tail, with an orange stripe, a row of windows and a cockpit; swept wings with
+    /// orange tips over two engines; a tail plane and an orange fin. It stands on its wheels four texels up.
     /// </summary>
     private static void Airplane(KitBuilder kit, int w, int d)
     {
         bool eastWest = w >= d;
-        int length = (eastWest ? w : d) - 8, beam = 14, mid = (eastWest ? d : w) / 2;
-        int y0 = 3, y1 = 19;
-        int along0 = 4;
-        var side = kit.Face($"plane.side.{length}", length, y1 - y0, c => PaintPlaneSide(c));
-        var top = kit.Face($"plane.top.{length}x{beam}", eastWest ? length : beam, eastWest ? beam : length, c => PaintPlaneTop(c, eastWest));
-        var end = kit.Face("plane.end", beam, y1 - y0, c => { Pix.Raised(c, 0, 0, c.Width, c.Height, PlaneBody); c.Rect(0, c.Height - 5, c.Width, 3, PlaneStripe.Base); });
-        if (eastWest)
-            kit.Box(along0, along0 + length, mid - beam / 2f, mid + beam / 2f, y0, y1, top, side, end, end, side);
-        else
-            kit.Box(mid - beam / 2f, mid + beam / 2f, along0, along0 + length, y0, y1, top, end, side, side, end);
-
-        // The wing, a third of the way back; the tail plane and the fin at the tail
-        int tail = along0 + length - 14;
-        if (eastWest)
+        int length = (eastWest ? w : d) - 8, span = (eastWest ? d : w) - 8;
+        int beam = Math.Clamp(length / 9, 14, 34) & ~1, tall = beam * 5 / 6 & ~1;
+        const int stand = 4, thick = 2;
+        string size = $"{length}x{span}{(eastWest ? "" : ".ns")}";
+        // A slice of the plane from above, at a height: the canvas is as long and as wide as it needs, middle on middle
+        void Slice(string part, float y, int across, Action<PixelCanvas> paint)
         {
-            kit.Block("plane.wing", PlaneWing, along0 + length / 3f, along0 + length / 3f + 18, 4, d - 4, y0 + 9, y0 + 12);
-            kit.Block("plane.tailplane", PlaneWing, tail, tail + 10, mid - 12, mid + 12, y1 - 7, y1 - 5);
-            kit.Block("plane.fin", PlaneStripe, tail, tail + 10, mid - 1.5f, mid + 1.5f, y1, y1 + 14);
-            kit.Block("plane.prop", Iron, along0 - 3, along0, mid - 1, mid + 1, y0 + 4, y0 + 12);
+            var art = kit.Face($"plane.{part}.{size}", eastWest ? length : across, eastWest ? across : length, paint);
+            float x0 = eastWest ? 4 : (w - across) / 2f, z0 = eastWest ? (d - across) / 2f : 4;
+            float x1 = x0 + (eastWest ? length : across), z1 = z0 + (eastWest ? across : length);
+            kit.Quad(kit.At(x0, y, z1), kit.At(x1, y, z1), kit.At(x1, y, z0), kit.At(x0, y, z0), art, Vector3.UnitY);
         }
-        else
+        // The engines hang under the wings, the wings at a third of the body's height, the tail plane at two
+        for (int k = 0; k < 4; k++) { int at = k; Slice($"engine.{k}", stand + 1 + k * thick, span, c => PaintPlaneEngines(c, eastWest, at)); }
+        int wing = stand + tall / 3;
+        Slice("wing.under", wing, span, c => PaintPlaneWing(c, eastWest, beam, under: true));
+        Slice("wing", wing + thick, span, c => PaintPlaneWing(c, eastWest, beam, under: false));
+        int slices = tall / thick;
+        for (int k = 0; k <= slices; k++) { int at = k; Slice($"body.{k}", stand + k * thick, beam, c => PaintPlaneBody(c, eastWest, at / (float)slices)); }
+        int fin = beam;
+        for (int k = 0; k * thick < fin; k++) { int at = k; Slice($"fin.{k}", stand + tall * 4 / 5 + k * thick, 4, c => PaintPlaneFin(c, eastWest, at * thick / (float)fin)); }
+    }
+
+    // A texel of a plane's slice: how far along from the nose, and how far across
+    private static void PlaneTexel(PixelCanvas c, bool eastWest, int along, int across, Color colour) =>
+        c.SetRaw(eastWest ? along : across, eastWest ? across : along, colour);
+
+    /// <summary>How wide a plane's body is at a share of its length, 0 to 1: rounded at the nose, drawn in from seven tenths back.</summary>
+    internal static float PlaneTaper(float along) =>
+        along < 0.13f ? MathF.Sqrt(MathF.Max(0f, 1f - MathF.Pow(1f - along / 0.13f, 2f))) : along > 0.7f ? 1f - 0.72f * (along - 0.7f) / 0.3f : 1f;
+
+    /// <summary>A slice of a plane's body at a share of its height: only its rim shows, but for the topmost.</summary>
+    public static void PaintPlaneBody(PixelCanvas c, bool eastWest, float up)
+    {
+        int length = eastWest ? c.Width : c.Height, beam = eastWest ? c.Height : c.Width;
+        float round = MathF.Sqrt(MathF.Max(0f, 1f - MathF.Pow(up * 2f - 1f, 2f) * 0.92f)), middle = (beam - 1) / 2f;
+        for (int a = 0; a < length; a++)
         {
-            kit.Block("plane.wing", PlaneWing, 4, w - 4, along0 + length / 3f, along0 + length / 3f + 18, y0 + 9, y0 + 12);
-            kit.Block("plane.tailplane", PlaneWing, mid - 12, mid + 12, tail, tail + 10, y1 - 7, y1 - 5);
-            kit.Block("plane.fin", PlaneStripe, mid - 1.5f, mid + 1.5f, tail, tail + 10, y1, y1 + 14);
-            kit.Block("plane.prop", Iron, mid - 1, mid + 1, along0 - 3, along0, y0 + 4, y0 + 12);
+            float along = a / (float)(length - 1), half = beam / 2f * PlaneTaper(along) * round;
+            for (int s = 0; s < beam; s++)
+            {
+                float off = MathF.Abs(s - middle);
+                if (off > half) continue;
+                bool rim = off > half - 4f;
+                var col = up < 0.3f ? PlaneBody.Dark : up is > 0.36f and < 0.54f ? PlaneStripe.Base : off < half * 0.45f ? PlaneBody.Light : PlaneBody.Base;
+                if (up is > 0.6f and < 0.8f && along is > 0.17f and < 0.68f && a % 10 < 5 && rim) col = Glass;
+                if (up is > 0.6f and < 0.95f && along is > 0.045f and < 0.085f) col = Glass;
+                PlaneTexel(c, eastWest, a, s, col);
+            }
         }
     }
 
-    /// <summary>A side of a plane's fuselage: white plates, an orange stripe along it, a row of round windows above it.</summary>
-    public static void PaintPlaneSide(PixelCanvas c)
+    /// <summary>A plane's wings and tail plane from above: swept back, lit along the front, the flaps' line near the back, orange at the tips; the slice under them is their shade.</summary>
+    public static void PaintPlaneWing(PixelCanvas c, bool eastWest, int beam, bool under)
     {
-        int w = c.Width, h = c.Height;
-        Pix.Raised(c, 0, 0, w, h, PlaneBody);
-        c.Rect(0, h - 7, w, 3, PlaneStripe.Base);
-        c.HLine(0, h - 7, w, PlaneStripe.Light);
-        for (int x = 14; x + 6 < w - 10; x += 9) Pix.Disc(c, x, 3, 5, Glass);
-        // The cockpit's glass near the nose, the end the plane's nose is at
-        c.Rect(2, 2, 7, 5, Glass);
+        int length = eastWest ? c.Width : c.Height, span = eastWest ? c.Height : c.Width;
+        float middle = (span - 1) / 2f;
+        for (int s = 0; s < span; s++)
+        {
+            float out_ = MathF.Abs(s - middle) / (span / 2f);
+            void Row(float front, float back, bool tip)
+            {
+                int a0 = (int)(length * front), a1 = (int)(length * back);
+                for (int a = Math.Max(0, a0); a < a1 && a < length; a++)
+                    PlaneTexel(c, eastWest, a, s, under ? PlaneWing.Dark : tip ? PlaneStripe.Base : a < a0 + 3 ? PlaneWing.Light : a == a1 - 6 ? PlaneWing.Dark : PlaneWing.Base);
+            }
+            Row(0.32f + 0.17f * out_, 0.50f + 0.075f * out_, out_ > 0.93f);
+            if (out_ < 0.36f) Row(0.86f + 0.16f * out_, 0.95f + 0.09f * out_, out_ > 0.32f);
+        }
     }
 
-    /// <summary>The top of a plane's fuselage: white with the orange stripe down its middle.</summary>
-    public static void PaintPlaneTop(PixelCanvas c, bool eastWest)
+    /// <summary>A slice of a plane's two engines, one of four from their foot up: a barrel ahead of each wing with a dark mouth.</summary>
+    public static void PaintPlaneEngines(PixelCanvas c, bool eastWest, int slice)
     {
-        Pix.Raised(c, 0, 0, c.Width, c.Height, PlaneBody);
-        if (eastWest) c.Rect(0, c.Height / 2 - 1, c.Width, 2, PlaneStripe.Base);
-        else c.Rect(c.Width / 2 - 1, 0, 2, c.Height, PlaneStripe.Base);
+        int length = eastWest ? c.Width : c.Height, span = eastWest ? c.Height : c.Width;
+        float half = slice is 0 or 3 ? 4f : 6f;
+        int from = (int)(length * 0.33f), to = (int)(length * 0.46f);
+        foreach (float side in new[] { -0.38f, 0.38f })
+        {
+            float middle = (span - 1) / 2f + side * span / 2f;
+            for (int a = from; a < to; a++)
+                for (int s = (int)MathF.Ceiling(middle - half); s <= middle + half; s++)
+                    PlaneTexel(c, eastWest, a, s, a < from + 3 ? Iron.Dark : a < from + 7 ? PlaneStripe.Base : slice == 3 ? PlaneBody.Light : PlaneBody.Dark);
+        }
+    }
+
+    /// <summary>A slice of a plane's fin at a share of its height: swept back as it rises, white at its top.</summary>
+    public static void PaintPlaneFin(PixelCanvas c, bool eastWest, float up)
+    {
+        int length = eastWest ? c.Width : c.Height;
+        for (int a = (int)(length * (0.83f + 0.11f * up)); a < (int)(length * (0.96f + 0.03f * up)); a++)
+            for (int s = 0; s < 4; s++)
+                PlaneTexel(c, eastWest, a, s, up > 0.8f ? PlaneBody.Base : PlaneStripe.Base);
     }
 
     /// <summary>

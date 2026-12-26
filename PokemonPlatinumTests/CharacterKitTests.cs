@@ -211,6 +211,7 @@ public class CharacterAnimationTests
     [InlineData("Swim", 4)]
     [InlineData("Fish", 2)]
     [InlineData("Tug", 3)]
+    [InlineData("About", 12)]
     public void EveryFrameIsBakedFromAPoseThatShowsThatFrame(string anim, int frames)
     {
         var strip = Enum.Parse<SpriteAnim>(anim);
@@ -224,6 +225,39 @@ public class CharacterAnimationTests
                     // An emote shows its own face; everything else keeps the key's
                     Assert.Equal(key with { Expression = back.Expression }, back);
                 }
+    }
+
+    [Fact]
+    public void SomeoneStandingAboutGlancesAndMovesTheirHandsInSprites()
+    {
+        // Style guide, "Sprites": a glance is four frames, always toward the camera from the side; what the hands do goes before it
+        SpriteKey Key(CharacterPose pose, int facing) => CharacterSprites.KeyOf(Player, pose, facing * MathF.PI / 2f);
+        CharacterPose Look(float yaw) => new() { Gaze = new Vector2(yaw, 0f) };
+        for (int f = 0; f < 4; f++)
+        {
+            var turn = CharacterSprites.GlanceTurns[f];
+            foreach (int facing in new[] { 0, 2 }) Assert.Equal((SpriteAnim.Glance, f), (Key(Look(turn), facing).Anim, Key(Look(turn), facing).Frame));
+            Assert.InRange(Key(Look(turn), 1).Frame, 0, 1);
+            Assert.InRange(Key(Look(turn), 3).Frame, 2, 3);
+        }
+        Assert.Equal(SpriteAnim.Idle, Key(Look(0.05f), 0).Anim);
+        Assert.Equal(SpriteAnim.About, Key(Look(0.4f) with { Idle = IdleAct.Hips, IdleShare = 1f }, 0).Anim);
+        Assert.Equal(CharacterSprites.AboutFrames, 12);
+        // Walking, a gesture and a stance go before either, and a grown rig, which is drawn live, has no such frame
+        var busy = Look(0.4f) with { Idle = IdleAct.Chin, IdleShare = 1f };
+        Assert.Equal(SpriteAnim.Walk, Key(busy with { WalkBlend = 1f }, 0).Anim);
+        Assert.Equal(SpriteAnim.Wave, Key(busy with { Emote = Emote.Wave, EmoteTime = 0.4f }, 0).Anim);
+        Assert.Equal(SpriteAnim.Sit, Key(busy with { Stance = Stance.Sit }, 0).Anim);
+        Assert.Equal(SpriteAnim.Idle, CharacterSprites.KeyOf(CharacterModels.Build("PLAYER~Teen"), busy, 0f).Anim);
+        // The head turns with the look, and the feet stay where they are through every act
+        Player.Animate(new CharacterPose { Time = 0.4f });
+        var foot = Joint(Player, HumanBones.FootL);
+        foreach (var act in Enum.GetValues<IdleAct>())
+        {
+            Player.Animate(new CharacterPose { Time = 0.4f, Idle = act, IdleShare = 1f });
+            Assert.InRange(Vector3.Distance(foot, Joint(Player, HumanBones.FootL)), 0f, act == IdleAct.Shift ? 0.09f : 0.01f);
+        }
+        Player.Animate(new CharacterPose { Time = 0.4f });
     }
 
     [Fact]

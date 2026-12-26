@@ -8,7 +8,7 @@ using Raylib_cs;
 namespace PokemonPlatinumEngine.Graphics;
 
 /// <summary>Which strip of sprite frames a pose takes its frame from.</summary>
-internal enum SpriteAnim { Idle, Walk, Run, Hop, Wave, Surprised, Nod, Cheer, Bow, Shrug, Point, Laugh, Sit, SitGround, Lie, Swim, Fish, Tug, Cycle, CycleLow, CycleHop }
+internal enum SpriteAnim { Idle, Walk, Run, Hop, Wave, Surprised, Nod, Cheer, Bow, Shrug, Point, Laugh, Sit, SitGround, Lie, Swim, Fish, Tug, Cycle, CycleLow, CycleHop, Glance, About }
 
 /// <summary>One baked sprite frame: a character type, facing, strip, frame, its face, and the bicycle under a cyclist.</summary>
 internal readonly record struct SpriteKey(CharacterRig Rig, int Facing, SpriteAnim Anim, int Frame, bool Blink, Expression Expression, bool Open = false, Overworld.BikeKind Bike = Overworld.BikeKind.Bicycle);
@@ -34,6 +34,10 @@ internal static class CharacterSprites
     internal const float ViewPitchDeg = 24f;
 
     public const int WalkFrames = 8, IdleFrames = 2, HopFrames = 3, EmoteFrames = 6, SwimFrames = 4, TugFrames = 3, CycleFrames = 8;
+
+    /// <summary>A glance's turns of the head, to the right and to the left (radians): halfway there, and there. And the frames of what the hands do: each act half done and done.</summary>
+    internal static readonly float[] GlanceTurns = { -0.46f, -0.22f, 0.22f, 0.46f };
+    public static readonly int AboutFrames = 2 * (Enum.GetValues<IdleAct>().Length - 1);
 
     /// <summary>Seconds per idle breath (in and out), as in the idle clip.</summary>
     private const float BreathPeriod = 3.4f;
@@ -121,6 +125,18 @@ internal static class CharacterSprites
             return new SpriteKey(rig, facing, pose.Running ? SpriteAnim.Run : SpriteAnim.Walk, f, pose.Blink, expression, pose.MouthOpen);
         }
 
+        // Standing about: what the hands do, then a look to a side (style guide, "Sprites"); both held, so no breath goes with them
+        // (a grown rig is live and turns its own head)
+        bool chibi = rig.Style.Kit != Data.CharacterKit.Grown;
+        if (chibi && pose.Idle != IdleAct.None && pose.IdleShare >= 0.25f)
+            return new SpriteKey(rig, facing, SpriteAnim.About, ((int)pose.Idle - 1) * 2 + (pose.IdleShare >= 0.8f ? 1 : 0), pose.Blink, expression, pose.MouthOpen);
+        if (chibi && MathF.Abs(pose.Gaze.X) >= 0.12f)
+        {
+            // Seen from the side it is always toward the camera: turned away there is no face to draw, only hair
+            float turn = facing switch { 1 => -MathF.Abs(pose.Gaze.X), 3 => MathF.Abs(pose.Gaze.X), _ => pose.Gaze.X };
+            return new SpriteKey(rig, facing, SpriteAnim.Glance, turn < 0f ? (turn < -0.32f ? 0 : 1) : turn > 0.32f ? 3 : 2, pose.Blink, expression, pose.MouthOpen);
+        }
+
         int breath = MathF.Sin(pose.Time * MathF.Tau / BreathPeriod) > 0f ? 1 : 0;
         return new SpriteKey(rig, facing, SpriteAnim.Idle, breath, pose.Blink, expression, pose.MouthOpen);
     }
@@ -191,6 +207,14 @@ internal static class CharacterSprites
                 // Fully out, or fully in; the Rift's frames step through its spin
                 pose.Time = key.Rig.Kind == RigKind.Rift ? (key.Frame + 0.5f) / 6f * 1.2f : (key.Frame == 0 ? 0.75f : 0.25f) * BreathPeriod;
                 break;
+            case SpriteAnim.Glance:
+                pose.Time = 0.75f * BreathPeriod;
+                pose.Gaze = new Vector2(GlanceTurns[key.Frame], 0f);
+                break;
+            case SpriteAnim.About:
+                pose.Time = 0.75f * BreathPeriod;
+                (pose.Idle, pose.IdleShare) = ((IdleAct)(key.Frame / 2 + 1), key.Frame % 2 == 0 ? 0.5f : 1f);
+                break;
             case SpriteAnim.Walk:
             case SpriteAnim.Run:
                 pose.Walk = (key.Frame + 0.5f) / WalkFrames;
@@ -247,6 +271,17 @@ internal static class CharacterSprites
         $"{(key.Facing switch { 0 => "down", 1 => "right", 2 => "up", _ => "left" })}_{key.Anim.ToString().ToLowerInvariant()}_{key.Frame}" +
         (key.Blink ? "_blink" : "") + (key.Expression != Expression.Neutral ? "_" + key.Expression.ToString().ToLowerInvariant() : "") + (key.Open ? "_open" : "")
         + (key.Bike != Overworld.BikeKind.Bicycle ? "_" + key.Bike.ToString().ToLowerInvariant() : "") + ".png";
+
+    /// <summary>
+    /// A pose as it may be shown this frame: a glance or an act whose frame isn't baked yet waits for its turn (one a
+    /// frame, counted in <paramref name="bakes"/>), standing plainly meanwhile, so a crowd coming into view costs no hitch.
+    /// </summary>
+    public static CharacterPose InTurn(CharacterRig rig, CharacterPose pose, float yaw, ref int bakes)
+    {
+        var key = KeyOf(rig, pose, yaw);
+        if (key.Anim is not (SpriteAnim.Glance or SpriteAnim.About) || Cache.ContainsKey(key)) return pose;
+        return bakes++ == 0 ? pose : pose with { Idle = IdleAct.None, IdleShare = 0f, Gaze = Vector2.Zero };
+    }
 
     /// <summary>Bakes the sprite this pose needs, if it isn't cached yet. Call outside any texture mode.</summary>
     public static void Prepare(RenderContext context, CharacterRig rig, CharacterPose pose, float yaw) => Bake(context, KeyOf(rig, pose, yaw));

@@ -382,7 +382,8 @@ internal sealed class MapScene
                 var town = map.ArchitectureAt(b.X0, b.Y0);
                 BuildingModels.Add(kit, b, BuildingArt.StyleOf(b, town, GrownScale.Of(map)), targets, Relief.At(map, b.X0 + b.Width / 2f, b.Y1 + 0.5f));
                 // Hisui's village keeps its hearths lit: smoke climbs from its chimneys (plan 23 · Z17, life)
-                if (town == Architecture.Hisuian && b.Model.Length == 0)
+                // and everywhere else five chimneys of nine have a fire under them (style guide, "Livelier land")
+                if (town == Architecture.Hisuian ? b.Model.Length == 0 : Rand(b.X0, b.Y0, 651) < 5f / 9f)
                     for (int i = marked; i < kit.Marks.Count; i++) Smoke(kit, kit.Marks[i]);
             }
             OutdoorProps.Add(kit, map, batches.For(SceneTextures.LampGlow, MeshPass.Light), chunk);
@@ -969,17 +970,22 @@ internal sealed class MapScene
             {
                 if (TypeAt(tx, ty) is not (TileType.Tree or TileType.TreeTrunk)) continue;
 
-                float cx = tx + 0.5f + (Rand(tx, ty, 1) - 0.5f) * 0.12f;
-                float cz = ty + 0.5f + (Rand(tx, ty, 2) - 0.5f) * 0.12f;
+                float cx = tx + 0.5f + (Rand(tx, ty, 1) - 0.5f) * 0.34f;
+                float cz = ty + 0.5f + (Rand(tx, ty, 2) - 0.5f) * 0.34f;
+                // Deep in a wood the trees are of every size; at its edge they keep nearer the plain one (style guide, "Livelier land")
+                float size = Wooded(tx - 1, ty) && Wooded(tx + 1, ty) && Wooded(tx, ty - 1) && Wooded(tx, ty + 1)
+                    ? 0.95f + 0.2f * Rand(tx, ty, 9) : 0.98f + 0.02f * Rand(tx, ty, 9);
                 // Trees are most of a map's geometry, so they are kept in chunks and only those in view are drawn
                 batches.Chunk = MeshBatches.ChunkOf(tx, ty);
-                if (StyleOfTree(tx, ty) == TreeStyle.Pine) TreeModels.Pine(batches, cx, cz, tx, ty, y0: Y(cx, cz), snow: Map.AreaAt(tx, ty)?.Snowbound == true, season: Palette);
-                else TreeModels.Round(batches, cx, cz, tx, ty, y0: Y(cx, cz), season: Palette);
+                var area = Map.AreaAt(tx, ty);
+                if (StyleOfTree(tx, ty) == TreeStyle.Pine) TreeModels.Pine(batches, cx, cz, tx, ty, size, y0: Y(cx, cz), snow: area?.Snowbound == true, season: Palette);
+                else TreeModels.Round(batches, cx, cz, tx, ty, size, y0: Y(cx, cz), season: Palette, grove: Season == null ? Groves.Of(area?.Key) : Grove.None);
             }
         }
         batches.Chunk = 0;
     }
 
+    private bool Wooded(int x, int y) => TypeAt(x, y) is TileType.Tree or TileType.TreeTrunk or null;
 
     /// <summary>
     /// The kind of tree on a tile. Where two areas of the world meet, each tree takes the kind of a tile a few
@@ -1003,15 +1009,19 @@ internal sealed class MapScene
     {
         float h = 0.5f * VS;
         var normal = Vector3.Normalize(new Vector3(0, 0.7f, 0.7f));
-        var top = MeshBuilder.Sway(Color.White, 1f);
         for (int ty = content.Y; ty < content.Bottom; ty++)
         {
             for (int tx = content.X; tx < content.Right; tx++)
             {
                 if (Map.GetGroundTile(tx, ty) != TileType.TallGrass) continue;
+                // It grows in drifts of light and height (style guide, "Livelier land")
                 for (int row = 0; row < 2; row++)
                 {
                     float z = ty + 0.26f + row * 0.5f;
+                    float drift = GrassDrift(tx + 0.5f, z);
+                    float tall = h * (0.86f + 0.34f * drift), light = 0.74f + 0.26f * drift;
+                    var tip = MeshBuilder.Sway(new Color((int)(255 * light), (int)(255 * (0.3f + 0.7f * light)), (int)(255 * MathF.Min(1f, light + 0.1f)), 255), 1f);
+                    var foot = new Color((int)(255 * light), (int)(255 * (0.3f + 0.7f * light)), 255, 255);
                     // Four pieces to a row, so the tops can bend smoothly round a walker
                     for (int piece = 0; piece < 4; piece++)
                     {
@@ -1020,13 +1030,16 @@ internal sealed class MapScene
                         // Every other clump stands a little further back, which breaks the rows up
                         float cz = z + ((piece / 2 + row + tx) % 2 == 0 ? 0f : 0.16f);
                         float y0 = Y(tx + 0.5f, cz);
-                        b.Quad(new(x0, y0, cz), new(x1, y0, cz), new(x1, y0 + h, cz), new(x0, y0 + h, cz),
-                            new(u0, 1), new(u1, 1), new(u1, 0), new(u0, 0), Color.White, top, normal);
+                        b.Quad(new(x0, y0, cz), new(x1, y0, cz), new(x1, y0 + tall, cz), new(x0, y0 + tall, cz),
+                            new(u0, 1), new(u1, 1), new(u1, 0), new(u0, 0), foot, tip, normal);
                     }
                 }
             }
         }
     }
+
+    /// <summary>How high the tall grass's drift stands at a point, 0 to 1: a noise five tiles wide, the same from chunk to chunk.</summary>
+    internal static float GrassDrift(float x, float z) => Math.Clamp((SoftCanvas.Fbm(x / 5f, z / 5f, 411) - 0.28f) / 0.44f, 0f, 1f);
 
     /// <summary>
     /// The sea floor's kelp (plan 21 · H5; style guide, "The sea floor"): one row of fronds a tile tall standing
@@ -1077,6 +1090,27 @@ internal sealed class MapScene
                         TreeModels.Card(flowers, x, z, 0.5f, 0.5f * VS, kind / 3f, (kind + 1) / 3f, Y(tx + 0.5f, z));
                     }
                 }
+                else if (t == TileType.TallGrass && Season != Core.Season.Winter && Rand(tx, ty, 84) < 1f / 7f && SoftCanvas.Noise(tx / 6f, ty / 6f, 412) > 0.5f)
+                {
+                    // A flower standing over the grass, in drifts of them
+                    float x = tx + (int)(Rand(tx, ty, 85) * 16) * texel, z = ty + 0.3f + Rand(tx, ty, 86) * 0.5f;
+                    int kind = Rand(tx / 5, ty / 5, 87) < 0.5f ? 0 : 2;
+                    TreeModels.Card(flowers, x, z, 0.5f, 0.74f * VS, kind / 3f, (kind + 1) / 3f, Y(tx + 0.5f, z));
+                }
+                else if (t == TileType.Marsh && Rand(tx, ty, 88) < 1f / 6f)
+                {
+                    float x = tx + (int)(Rand(tx, ty, 89) * 16) * texel, z = ty + 0.25f + Rand(tx, ty, 90) * 0.55f;
+                    float frame = Rand(tx, ty, 91) < 0.5f ? 0f : 0.5f;
+                    TreeModels.Card(batches.For(SceneTextures.Reeds, MeshPass.Ground), x, z, 0.5f, 0.75f * VS, frame, frame + 0.5f, Y(tx + 0.5f, z));
+                }
+                else if (t == TileType.Water && Rand(tx, ty, 95) < 0.16f && StillFreshShore(tx, ty))
+                {
+                    // Lily pads: a quad lying a hair over the water, one of the sheet's three clusters
+                    int kind = (int)(Rand(tx, ty, 96) * 3f);
+                    float y = Y(tx + 0.5f, ty + 0.5f) + WaterLevel * 3f;
+                    batches.For(SceneTextures.LilyPads, MeshPass.Ground).Quad(new(tx, y, ty + 1), new(tx + 1, y, ty + 1), new(tx + 1, y, ty), new(tx, y, ty),
+                        new(kind / 3f, 1), new((kind + 1) / 3f, 1), new((kind + 1) / 3f, 0), new(kind / 3f, 0), Color.White, Up);
+                }
                 else if (t == TileType.Grass && Rand(tx, ty, 80) < 0.35f)
                 {
                     float x = tx + (int)(Rand(tx, ty, 81) * 16) * texel;
@@ -1085,6 +1119,25 @@ internal sealed class MapScene
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// Whether lily pads may lie on a tile of water (style guide, "Livelier land"): still, a tile from a green shore, with
+    /// no sand, rock or paving about, so never the sea's nor a harbour's.
+    /// </summary>
+    private bool StillFreshShore(int x, int y)
+    {
+        if (Season == Core.Season.Winter || Map.AreaAt(x, y)?.Snowbound == true || !Map.IsDeepWater(x, y) || PixelGround.CurrentCode(Map, x, y) != 0) return false;
+        bool green = false;
+        for (int dy = -3; dy <= 3; dy++)
+            for (int dx = -3; dx <= 3; dx++)
+            {
+                var t = TypeAt(x + dx, y + dy);
+                if (t is null or TileType.Sand or TileType.Rock or TileType.Paving or TileType.Planks or TileType.Snow or TileType.Ice) return false;
+                if (Map.BehaviourAt(x + dx, y + dy) == TileBehavior.Waterfall) return false;
+                if (Math.Abs(dx) <= 1 && Math.Abs(dy) <= 1 && t is TileType.Grass or TileType.TallGrass or TileType.FlowerGrass or TileType.Marsh or TileType.Tree) green = true;
+            }
+        return green;
     }
 
     /// <summary>
