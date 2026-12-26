@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- In Romanian, a Gym is now always an "Arenă".
 - Shoulder bags, waist bags, totes and long skirts are sold: 24 new rows on the clothing floors.
 - Kanto's music is all new, in soul-jazz and funk: its towns, routes, caves, islands, battles and scenes.
 - People have new bodies and faces, built like real ones: hands with proper fingers, ears, cheekbones and shoulders, with collars, aprons, ties, boots and beards that fit them.
