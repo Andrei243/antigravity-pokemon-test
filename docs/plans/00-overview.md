@@ -41,7 +41,7 @@ Counted again on 2026-11-29 from the status lists of the plans named below and `
 | 03 · National Pokédex | D1, D5–D11, D13, every model batch to Pecharunt; D12a; D14's nine batches and four supplements (400 species of ours) and their sculpts; D15 for Sinnoh to Unova and Kalos's design B (2026-11-12), Paldea's (34 · PD9), Alola's and Galar's (2026-11-28) | D12's part c (18 older legendaries still come only from Pal Park); D14's tidy-up; D15's Hisui six, and teams beyond for Alola and Galar if the user wants them | checked 2026-11-29: both lines stay unticked, each with its reason in plan 03, "Where D12 and D14 stand" |
 | 05 · Sound and music | A1–A5, A7 | rolls | A6 rolls on with each region's chapters: Galar's and Paldea's songs are written, Carpathia's to come |
 | 07 · Online | O2–O6, O7's game side | O1 and the user | O1, the core library split, the freeze at the end; O7's first deployment is the user's; O8 optional |
-| 10 · Companions | every session (F8 as plan 39 · CR6, ticked 2026-11-22) | — | to move to finished/ |
+| 10 · Companions | every session (F8 as plan 39 · CR6, ticked 2026-11-22) | — | in finished/ |
 | 13 · Ways to play | V1–V24 (V21 on 2026-11-28), V26 | V21's try on four pads (its shots were taken 2026-11-28) | V25 discarded by the user 2026-12-01 |
 | 16 · Tooling and shipping | all but what T10 and T11 owe | the user | T10's `MapScene.Prepare` figures are the Windows machine's; T11's `diff` of `all` goes to a shots pass |
 | 17 · Localisation | N1–N6, with N6's last names (the ribbons' and decorations' in wave 122) and every wave's Romanian since (`ro` complete in `docs/localisation.md` on 2026-11-29) | rolls; owed since wave 123: the clothing floors' rooms, people and garment names, the changed Veilstone signs and lift lines | Romanian for each wave's new lines beside the rest |
@@ -53,15 +53,15 @@ Counted again on 2026-11-29 from the status lists of the plans named below and `
 | 33 · Galar | GL1–GL7 (2026-11-09 to 2026-11-14; the bot catches the Weald's legend); the Rotom Bike and the owed Wild Area shots (2026-11-28); Route 10 and the Wild Area's last parts (wave 119), looked at in wave 120's shots pass; GL8, the Isle of Armor (2026-12-22); GL9, the Crown Tundra, both sessions (2026-12-23) | owed only | owed: GL1's, GL2's rustle and GL3's raid shots, and what else plan 33's last "Owed still" line lists; GL8's and GL9's owed lines |
 | 34 · Paldea | PD1–PD9 (PD7 and PD8 on 2026-11-23, PD9, after the Hall of Fame, on 2026-11-28), PD10 (the Teal Mask, 2026-12-22 and 2026-12-23), PD11 (the Indigo Disk, 2026-12-23 and 2026-12-24), PD12 (Mochi Mayhem, 2026-12-26) | none | PD11 and PD12 (the extra regions) **wanted by the user since 2026-12-01**; PD9's questions wait for the user |
 | 35 · Bonding | BN1–BN8 (whole, 2026-12-22) | — | two timings and the meadow's song (its Status) |
-| 36 · Training | TR1–TR9 | — | to move to finished/ |
+| 36 · Training | TR1–TR9 | — | in finished/ |
 | 37 · Battle facilities | FC1–FC8 | — | FC9, FC10 optional |
-| 38 · The field | EX1–EX11 (EX9 on 2026-11-28) | — | to move to finished/ |
-| 39 · Crafting | CR1–CR8 (CR8 optional, built) | — | to move to finished/ |
-| 40 · Gifts and completion | GE1–GE11 (GE10 optional, built) | — | to move to finished/ |
-| 41 · The whole journey | EG1–EG9 | — | to move to finished/ |
-| 42 · Pastimes | PS1–PS10 (PS9 and PS10 on 2026-11-28, both shot) | — | to move to finished/ |
+| 38 · The field | EX1–EX11 (EX9 on 2026-11-28) | — | in finished/ |
+| 39 · Crafting | CR1–CR8 (CR8 optional, built) | — | in finished/ |
+| 40 · Gifts and completion | GE1–GE11 (GE10 optional, built) | — | in finished/ |
+| 41 · The whole journey | EG1–EG9 | — | in finished/ |
+| 42 · Pastimes | PS1–PS10 (PS9 and PS10 on 2026-11-28, both shot) | — | in finished/ |
 | 43 · The player's life | LF1–LF10 (LF2, LF8, LF9, LF10 on 2026-11-28, shot; LF8's shots taken in wave 117) | — | LF9's folk's looks and tunes' approval owed to the user |
-| 44 · Side modes | SD1–SD10 (SD10 on 2026-11-28) | — | to move to finished/ |
+| 44 · Side modes | SD1–SD10 (SD10 on 2026-11-28) | — | in finished/ |
 | 46 · Carpathia | CP1–CP11 (CP6 and CP8 on 2026-11-28; CP9's Romanian names and categories wait for the user's review), CP13–CP17 (2026-11-28); the story's outline and chapters (answered 2026-11-22); CP12's engine side and CP12a, CP12b and CP12c (2026-11-28, all 32 Tale Forms); CP18's map, names and first town approved (2026-11-28) | CP12's close (the user's ear and look, Carpathia's own themes); CP18 (being built, 2026-11-29), CP19–CP27 with CP25b | CP13's festival gift and the masks' places are owed to the region's sessions |
 | 47 · Wardrobe of pieces | decisions 1, 2 and 5; WD1 built behind "no file, no change" (2026-11-13) | WD1's look, WD2–WD5 (WD4 built in two sessions, its last 24 rows waiting for the user's look, 2026-12-26), WD7 the clothing floors (parts a, b and c; proposal written 2026-11-22, waiting on the user) | WD6 optional; decisions 3 and 4 open; Carpathia's floor goes inside 46 · CP24 |
 | 48 · Pokémon in Blender | decisions 1–7; the 1,025 species, the 58 regional forms and the 114 Megas and Primals (2026-11-21); Carpathia's 249 species and 25 regional forms, the 78 Mega Dynamax forms and the second kit session (2026-11-28); the 34 Gigantamax forms (2026-11-29) | the later games' other forms, Arceus's seventeen plates, the female looks from files, BL-S's shiny looks; the Tale Forms in Blender (CP12b's owed list) | BL1 to BL3 are still unticked in plan 48; BL-A optional |

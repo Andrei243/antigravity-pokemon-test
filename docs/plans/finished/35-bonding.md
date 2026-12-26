@@ -1,6 +1,6 @@
 # Plan 35 · Bonding and the boxes' home
 
-Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](studies/what-else-to-add-study.md).
+Written 2026-11-07, before any session, at the user's request: one of ten plans (35 to 44) from [the study of what else to add](../studies/what-else-to-add-study.md).
 
 **Goal**: the team's life outside battle, and a home for the Pokémon in the boxes. Plan 10's camp grows into a close-up where one Pokémon is petted by hand, fed treats of our own, brushed clean of what a battle left on it and cured, with faces that answer the hand. The follower gains a mood, and words for where it is and how it has been treated. A pasture of our own, reached from every PC, lets a box of thirty walk about to be visited, fed, cared for and taken along, and Poké Jobs grow into the pasture's fields, with a nursery that hatches Eggs and a cave of finds, each Pokémon seen at its work. If the user wants them, a stroll counter that a boxed Pokémon rides in while the player walks, and two play rounds. These are Pokémon-Amie, Pokémon Refresh, Yellow's partner, the later games' pastures, Poké Pelago and the Pokéwalker as mechanics; everything seen, said and heard is ours.
 
