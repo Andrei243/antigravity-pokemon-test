@@ -22,7 +22,7 @@
           "Gym Trainer Veta: Mind the candles. They go out when someone new walks in, and they don't like to."
         ],
         "text": [
-          "Antrenor de Sală Veta: Ai grijă la lumânări. Se sting când intră cineva nou, și nu le place."
+          "Antrenor de Arenă Veta: Ai grijă la lumânări. Se sting când intră cineva nou, și nu le place."
         ]
       },
       "after": {
@@ -30,7 +30,7 @@
           "Gym Trainer Veta: There, they're lit again. They've decided you can stay."
         ],
         "text": [
-          "Antrenor de Sală Veta: Gata, s-au aprins iar. Au hotărât că poți rămâne."
+          "Antrenor de Arenă Veta: Gata, s-au aprins iar. Au hotărât că poți rămâne."
         ]
       }
     },
@@ -48,7 +48,7 @@
           "Gym Trainer Iacob: I keep the chapel's keys. All of them, except the one to the keep. Nobody gives me that one."
         ],
         "text": [
-          "Antrenor de Sală Iacob: Țin cheile paraclisului. Pe toate, în afară de cea de la donjon. Pe aia nu mi-o dă nimeni."
+          "Antrenor de Arenă Iacob: Țin cheile paraclisului. Pe toate, în afară de cea de la donjon. Pe aia nu mi-o dă nimeni."
         ]
       },
       "after": {
@@ -56,7 +56,7 @@
           "Gym Trainer Iacob: Go on, then. She's by the altar, with her back to you. She always knows anyway."
         ],
         "text": [
-          "Antrenor de Sală Iacob: Hai, du-te. E lângă altar, cu spatele la tine. Oricum știe mereu."
+          "Antrenor de Arenă Iacob: Hai, du-te. E lângă altar, cu spatele la tine. Oricum știe mereu."
         ]
       }
     },

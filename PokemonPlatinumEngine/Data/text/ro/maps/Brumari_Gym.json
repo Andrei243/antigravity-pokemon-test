@@ -22,7 +22,7 @@
           "Gym Trainer Ilinca: Viorica sledges the ice cave's halls every winter morning. We all have to keep up. Battle!"
         ],
         "text": [
-          "Antrenor de Sală Ilinca: Viorica se dă cu sania prin sălile peșterii de gheață în fiecare dimineață de iarnă. Trebuie să ținem pasul. La luptă!"
+          "Antrenor de Arenă Ilinca: Viorica se dă cu sania prin sălile peșterii de gheață în fiecare dimineață de iarnă. Trebuie să ținem pasul. La luptă!"
         ]
       },
       "after": {
@@ -30,7 +30,7 @@
           "Gym Trainer Ilinca: You'd keep up. Go on, mind the cold."
         ],
         "text": [
-          "Antrenor de Sală Ilinca: Ai ține pasul și tu. Hai, mergi, ferește-te de frig."
+          "Antrenor de Arenă Ilinca: Ai ține pasul și tu. Hai, mergi, ferește-te de frig."
         ]
       }
     },
@@ -48,7 +48,7 @@
           "Gym Trainer Toma: I measure the ice down in the cave for her. It grows a finger a year. Let's see how you measure up!"
         ],
         "text": [
-          "Antrenor de Sală Toma: Măsor pentru ea gheața din peșteră. Crește cu un deget pe an. Să vedem cât ești de tare!"
+          "Antrenor de Arenă Toma: Măsor pentru ea gheața din peșteră. Crește cu un deget pe an. Să vedem cât ești de tare!"
         ]
       },
       "after": {
@@ -56,7 +56,7 @@
           "Gym Trainer Toma: A finger a year, and you went right through. Viorica's at the far end."
         ],
         "text": [
-          "Antrenor de Sală Toma: Un deget pe an, și ai trecut fără să clipești. Viorica e în capăt."
+          "Antrenor de Arenă Toma: Un deget pe an, și ai trecut fără să clipești. Viorica e în capăt."
         ]
       }
     },
