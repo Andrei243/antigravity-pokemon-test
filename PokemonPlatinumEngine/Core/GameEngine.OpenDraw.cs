@@ -117,11 +117,13 @@ public partial class GameEngine
     /// <summary>
     /// The camera's yaw a frame read from the stick is turned by (<see cref="CameraSteering.Turn(InputFrame, double?)"/>):
     /// the open camera's while the player walks an open map's field and the engine <see cref="SteersByTheCamera"/>,
-    /// null otherwise (the grid, a menu, a script, a battle), which leaves the frame as it was read.
+    /// a battle's in real time while it is fought; null otherwise (the grid, a menu, a script, a battle of turns), which leaves the frame as it was read.
     /// </summary>
     public double? OpenStickYaw =>
-        SteersByTheCamera && flow.Open != null && flow.State == GameState.Overworld && !ScriptRunning && !flow.StartMenu.IsActive
-            ? openCamera.Yaw
+        !SteersByTheCamera ? null
+            : flow.Open != null && flow.State == GameState.Overworld && !ScriptRunning && !flow.StartMenu.IsActive ? openCamera.Yaw
+            // A battle in real time walks its trainer by its own camera (plan 49 · LB4)
+            : flow.State == GameState.Battle ? flow.Battle?.LiveStickYaw
             : null;
 
     private Vector2? openMouseWas;

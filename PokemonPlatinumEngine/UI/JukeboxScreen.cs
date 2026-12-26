@@ -93,7 +93,7 @@ public class JukeboxScreen
 
     /// <summary>Every sound effect of the bank, in the order its document lists them.</summary>
     public static List<JukeboxEntry> Sounds() =>
-        SoundBank.Names.Select(n => new JukeboxEntry(n, true, Array.Empty<JukeboxArrangement>())).ToList();
+        SoundBank.Names.Where(n => !SoundBank.NotHeardYet.Contains(n)).Select(n => new JukeboxEntry(n, true, Array.Empty<JukeboxArrangement>())).ToList();
 
     /// <summary>Every mode a cry is played in.</summary>
     public static List<JukeboxEntry> Cries() =>

@@ -6,12 +6,12 @@ namespace PokemonPlatinumEngine.Core.Autoplay;
 /// <summary>
 /// The key fuzzer (plan 16 · T7), GPU-free: a seeded stream of the game's actions, a frame at a time, as a player
 /// mashing the pad would make them (a few held for a while, a press now and then). Full screen, mute and the
-/// screenshot are left out: none of them changes the game, and the first two would touch a window.
+/// screenshot are left out: none of them changes the game, and the first two would touch a window; and so is what nothing reads yet.
 /// </summary>
 public sealed class KeyFuzzer : IFuzzer
 {
     private static readonly GameAction[] Actions = Enum.GetValues<GameAction>()
-        .Where(a => a is not (GameAction.Fullscreen or GameAction.Mute or GameAction.Screenshot or GameAction.Report or GameAction.Photo)).ToArray();
+        .Where(a => a is not (GameAction.Fullscreen or GameAction.Mute or GameAction.Screenshot or GameAction.Report or GameAction.Photo) && !InputManager.NotReadYet.Contains(a)).ToArray();
 
     private readonly Random random;
     private ActionFrame frame = ActionFrame.None;

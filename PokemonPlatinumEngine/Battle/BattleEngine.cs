@@ -141,7 +141,8 @@ public partial class BattleEngine
     /// </summary>
     public BattleRecordFile? RecordFile(DateTime day)
     {
-        if (ChangedFromOutside || Opening.Closing(core, day) is not { } file) return null;
+        // (a battle in real time has no answers to keep: its own record is plan 49 · LB6's)
+        if (clocked != null || ChangedFromOutside || Opening.Closing(core, day) is not { } file) return null;
         // A take of the studio names its film and the lines chosen, which the premiere picks again (plan 42 · PS4)
         if (studio != null)
         {
@@ -185,7 +186,7 @@ public partial class BattleEngine
     public int MoneyLost => core.MoneyLost;
 
     public BattleResult Result { get; private set; } = BattleResult.None;
-    public bool IsBattleOver => Result != BattleResult.None && !waitingForMessageConfirm && steps.Count == 0 && interlude.Count == 0 && learning == null;
+    public bool IsBattleOver => Result != BattleResult.None && !OnTheClock && !waitingForMessageConfirm && steps.Count == 0 && interlude.Count == 0 && learning == null;
 
     /// <summary>
     /// True while a Pokémon of the player's on the field is in the red as its bar shows it
@@ -365,7 +366,8 @@ public partial class BattleEngine
             Trainers = trainers,
             FirstTrainerPokemon = setup.FirstTrainerPokemon == null ? null : mirror.Copy(setup.FirstTrainerPokemon),
             Format = setup.Format,
-            Random = setup.Random,
+            // (a battle in real time is given its generator: its seed is half its record, plan 49)
+            Random = setup.Live != null && setup.Random is not BattleRandom ? new BattleRandom(unchecked((uint)Dice.Shared.Next())) : setup.Random,
             Rules = setup.Rules,
             Conditions = setup.Conditions ?? new BattleConditions { HasCaught = species => Pokedex.IsCaught(species.DexNumber) },
             PlayerName = setup.PlayerName ?? PlayerIdentity.Name,
@@ -428,7 +430,7 @@ public partial class BattleEngine
         };
         // The battle as its rules begin it, before they have changed anything: what the Vs. Recorder keeps (plan 08 · P10)
         Opening = BattleRecordFile.Opening(rules);
-        core = new BattleCore(rules);
+        core = setup.Live is { } clock ? StartTheClock(rules, clock) : new BattleCore(rules);
 
         // A horde's wild side has its own count of places (plan 14 · B4); a single's and a double's are the same both sides
         Anim.SetSlots(core.PlayerSlots.Count, core.EnemySlots.Count);
@@ -475,6 +477,11 @@ public partial class BattleEngine
         {
             Play(link.TakeEvents());
             Pump();
+            return;
+        }
+        if (clocked != null)
+        {
+            OpenTheClock();
             return;
         }
         core.Start();
@@ -863,6 +870,8 @@ public partial class BattleEngine
         // What lasts on a Pokémon (plan 09 · L2): a condition given or cured, a confusion or a love begun or ended,
         // what a newcomer brings, a faint, a leaving. The line sets the look, which is drawn for as long as it lasts
         Anim.Conditions.Tell(happening);
+        // A battle in real time shows its own events, a move and a level in its own way (plan 49 · LB4)
+        if (clocked != null && ShowOnTheClock(happening)) return;
         switch (happening)
         {
             case TrainersStand trainers:
@@ -1478,6 +1487,12 @@ public partial class BattleEngine
             Watch(dt, InputManager.IsActionDown(GameAction.Run), InputManager.IsActionPressed(GameAction.Menu));
             return;
         }
+        // A battle in real time goes on by itself (plan 49 · LB4)
+        if (OnTheClock)
+        {
+            ClockFrame(dt);
+            return;
+        }
         // A link battle takes in what the server sent (plan 28 · I3)
         PumpLink();
         Anim.Update(dt, (side, slot) => SlotsOf(side).ElementAtOrDefault(slot)?.Pokemon);
@@ -1700,6 +1715,12 @@ public partial class BattleEngine
         if (Reel is { CardUp: true } card)
         {
             UI.ModernUi.FilmCard(screenWidth, screenHeight, card);
+            return;
+        }
+        // (and as the picture closes on it; the questions after it are a battle of turns')
+        if (OnTheClock || clocked != null && IsBattleOver)
+        {
+            UI.ModernUi.DrawLive(screenWidth, screenHeight, this, Live!);
             return;
         }
         HUD.Draw(

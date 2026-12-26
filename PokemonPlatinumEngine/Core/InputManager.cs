@@ -27,7 +27,13 @@ public enum GameAction
     Report,       // F8: a report of the session, to be replayed (plan 16 · T20)
     Photo,        // F9, the pad's Select: photo mode in the field (plan 12 · Q16)
     Mount,        // On and off Paldea's mount (plan 30 · FM12): the Item button's place (C), read in an open map only
-    LetsGo        // Let's Go (plan 34 · PD5): the lead sent at the wild Pokémon nearest (R, the pad's right trigger), read in an open map only
+    LetsGo,       // Let's Go (plan 34 · PD5): the lead sent at the wild Pokémon nearest (R, the pad's right trigger), read in an open map only
+    LiveTarget,   // A battle in real time (plan 49 · LB4): the foe held in sight, or let go (F, the pad's left trigger)
+    LiveMove1,    // ...its four moves (1 to 4, the pad's face buttons)
+    LiveMove2,
+    LiveMove3,
+    LiveMove4,
+    LiveDodge     // ...and the side-step (Space, the pad's right trigger)
 }
 
 /// <summary>An action's keys and the pad's buttons for it, with the name the help page gives it.</summary>
@@ -116,8 +122,14 @@ public static class InputManager
         stick.Reset();
     }
 
-    /// <summary>Actions bound and kept in the settings that nothing in the game reads yet: none since the screenshot key (plan 12 · Q16).</summary>
-    public static readonly IReadOnlySet<GameAction> NotReadYet = new HashSet<GameAction>();
+    /// <summary>
+    /// Actions bound and kept in the settings that no player can use yet, which the Controls and the help pages leave out:
+    /// a battle's in real time, which nothing in the game starts until plan 49 · LB5 (it empties this).
+    /// </summary>
+    public static readonly IReadOnlySet<GameAction> NotReadYet = new HashSet<GameAction>
+    {
+        GameAction.LiveTarget, GameAction.LiveMove1, GameAction.LiveMove2, GameAction.LiveMove3, GameAction.LiveMove4, GameAction.LiveDodge
+    };
 
     /// <summary>Set by the Controls page while it waits for a new binding: <see cref="ReadKeys"/> then reports the first key or button pressed in <see cref="Captured"/>.</summary>
     public static volatile bool CaptureRequested;
@@ -298,6 +310,7 @@ public static class InputManager
     /// <summary>A key's name as the help page writes it.</summary>
     public static string KeyName(KeyboardKey key) => key switch
     {
+        >= KeyboardKey.Zero and <= KeyboardKey.Nine => ((char)('0' + (key - KeyboardKey.Zero))).ToString(),
         KeyboardKey.Escape => Text.Of("controls.key.esc"),
         KeyboardKey.LeftShift => Text.Of("controls.key.shift"),
         KeyboardKey.Up => Text.Of("controls.key.up"),

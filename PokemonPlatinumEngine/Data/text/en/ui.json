@@ -4105,7 +4105,8 @@
     "action": {
       "Up": "Up", "Down": "Down", "Left": "Left", "Right": "Right", "Confirm": "Confirm, talk, read", "Cancel": "Back", "Menu": "Menu",
       "Run": "Run (held)", "Item": "Registered item", "Poketch": "Pokétch out or away", "PoketchApp": "Next Pokétch app",
-      "PoketchTouch": "Touch the Pokétch", "PageLeft": "Page back", "PageRight": "Page on", "Fullscreen": "Full screen", "Mute": "Sound on or off", "Screenshot": "Take a screenshot", "Report": "Write a report to replay", "Photo": "Photo mode", "Mount": "Ride or get off", "LetsGo": "Let's Go, or throw a ball"
+      "PoketchTouch": "Touch the Pokétch", "PageLeft": "Page back", "PageRight": "Page on", "Fullscreen": "Full screen", "Mute": "Sound on or off", "Screenshot": "Take a screenshot", "Report": "Write a report to replay", "Photo": "Photo mode", "Mount": "Ride or get off", "LetsGo": "Let's Go, or throw a ball",
+      "LiveTarget": "Hold the foe in sight, or let go", "LiveMove1": "First move, in real time", "LiveMove2": "Second move, in real time", "LiveMove3": "Third move, in real time", "LiveMove4": "Fourth move, in real time", "LiveDodge": "Side-step, in real time"
     },
     "page": {
       "title": "CONTROLS",
@@ -6963,6 +6964,9 @@
       "stepPuddle": "A splash underfoot",
       "stepShallows": "Water sloshes",
       "stepMud": "Mud squelches",
+      "liveDodge": "A side-step",
+      "liveReady": "A move is back",
+      "liveTrainerHit": "The trainer is hit",
       "doorOpen": "A door opens",
       "doorClose": "A door shuts",
       "doorSlide": "Glass doors slide open",
@@ -8568,6 +8572,14 @@
       "later": "A little later...",
       "against": "{player}'s battle with {foe}"
     }
+  },
+  "liveBattle": {
+    "dodge": "DODGE",
+    "stunned": "STUNNED",
+    "trainer": "TRAINER HIT",
+    "hold": "HOLD THE FOE",
+    "letGo": "LET GO",
+    "speaks": "{speaker}: {line}"
   },
   "voiceWords": {
     "rivalOfPattern": "{rival}'s",

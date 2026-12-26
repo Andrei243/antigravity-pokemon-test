@@ -14,7 +14,7 @@ namespace PokemonPlatinumEngine.Graphics;
 /// stepping aside, the Pokémon as lit, shadowed models, the Poké Balls, and the moves' effects, all seen through
 /// the camera director's shots.
 /// </summary>
-public sealed class BattleRenderer
+public sealed partial class BattleRenderer
 {
     private const float Near = 0.5f, Far = 300f;
 
@@ -89,6 +89,12 @@ public sealed class BattleRenderer
     public void Render(BattleEngine battle)
     {
         context.EnsureLoaded();
+        // A battle in real time has a stage, a scale and a camera of its own (plan 49 · LB4)
+        if (battle.Live is { } live)
+        {
+            RenderLive(battle, live);
+            return;
+        }
         var anim = battle.Anim;
         // A Battle Royal's stage has the ring's two more platforms (plan 14, finishing B13): a stage of its own, so no other battle's moves
         var stage = StageFor(anim.Royal ? Arena with { Ring = true } : Arena);
@@ -1144,7 +1150,7 @@ public sealed class BattleRenderer
         public float ArriveHop;       // 0..1 of its hop's height on the way
     }
 
-    private static Appearance Appear(BattleAnimator anim, CombatantView v, bool isPlayer)
+    private static Appearance Appear(BattleAnimator anim, CombatantView v, bool isPlayer, bool flickers = true)
     {
         var a = new Appearance { Grow = 1f, FlashColor = Color.White, Visible = true };
         bool fainting = v.FaintAge >= 0f, recalling = v.RecallAge >= 0f, capturing = v.CaptureAge >= 0f;
@@ -1198,7 +1204,7 @@ public sealed class BattleRenderer
         p = BattleAnimator.Progress(v.HitAge, BattleAnimator.HitTime);
         if (p >= 0f)
         {
-            a.Visible = (int)(p * 10f) % 2 == 0;
+            a.Visible = !flickers || (int)(p * 10f) % 2 == 0;
             a.Shake = MathF.Sin(p * 48f) * (1f - p);
         }
 

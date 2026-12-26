@@ -146,7 +146,23 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 - The arena, the follow camera, the HUD (style guide's section first), the input actions, the feed of lines, the sounds; every move of the era's learnsets looked at from the follow camera (the harness's new `live` mode, not part of `all`, boards of moves as `moves` makes them, `lv*`).
 - **Done when** a battle is played to its end in the harness's window by the autopilot and its shots read at the follow camera.
 
+### LB4 as built, the first session (2026-12-26)
+
+- **The split**: this session built the face whole, and the second looks at every move from its camera. The plan's bullet had both.
+- **The face is `BattleEngine` itself** (`BattleEngine.Live.cs`), as a link battle's and a recording's are, made by `BattleSetup.Live` (`LiveTerms`). So the copies of the Pokémon, the cases that show an event, the Pokédex, EXP, levels and everything `EndBattle` reads are a battle of turns' own, and LB5 has only to hand the terms over. Nothing in the game does (a test holds it).
+- **The clock**: the frame's time plays ticks, at most six a frame; a press is kept until the next tick and is that tick's alone. The clock waits 2.2 s as the battle opens and while a ball is thrown; the last picture stays 2.6 s. `LiveHands` plays the player's hands in place of the keys.
+- **`Battle/Live/LiveView.cs` and `LiveCamera.cs`** (GPU-free) are what is seen: places between two ticks, shapes, rings, the feed, the camera. They read the driver and change nothing: the same hands at three frame rates give one log.
+- **A move's effect begins before its landing** and learns what it came to as it lands; what lands on nobody is a puff. Damage is shown in the tick it is dealt.
+- **The arena** is all round for every kind of ground (`LiveArenas.cs`), not the city's alone, since a trainer or a wild Pokémon of the era can be met on several.
+- **Added to the design**: a red line round the foe's shapes; a body struck is lit and never flickers away; heights drawn in past two metres; the camera goes back for a tall foe.
+- **Moves are told with or without the foe held**, as the driver has it, where the plan had the face buttons moves only while it is held.
+- **Input**: `LiveTarget` (F, left trigger), `LiveMove1` to `4` (1 to 4, the face buttons), `LiveDodge` (Space, right trigger); the shoulders turn the camera. They are in `InputManager.NotReadYet` and the three sounds in `SoundBank.NotHeardYet`, which keeps them off the Controls page, the help and the jukebox: **LB5 empties both**. The stick is turned by the camera in `Program.Main` (`OpenStickYaw`), as in an open map.
+- **The harness's `live` mode**: a wild battle and a trainer's of three played to their ends by `LivePilot`, every arena, what lies on the field, and `live moves`, the boards.
+
+**Owed to the second session**: the boards of all 717 moves looked at beside their shapes (`live moves`, 72 boards), with whatever has to move (a first twenty were looked at: Fly's user is still high in the air as its blow lands, Dig's user isn't seen at the landing, Swift leaves no mark where it lands, and Aura Sphere gathers beside its user and not before it); the menus the driver already takes and no key reaches (calling a Pokémon back, the bag with the clock stopped, running), and the catch drawn on the arena (a ball thrown stops the clock and isn't drawn); a photo in a battle in real time (refused meanwhile). Until then a fallen Pokémon of the player's is followed by the next of the team after five seconds.
+
 ### LB5 · Into the era
+- First, `InputManager.NotReadYet` and `SoundBank.NotHeardYet` are emptied: the six actions come onto the Controls page, the help and into the key fuzzer, the three sounds into the jukebox.
 - Decisions 9, 10 and 12: the region's file, the options row, the Wild Zones, the Royale's card, the rogues live, the promotions, the Mega gauge and the moves spent from it, mastery set by level.
 - Tests (headless): a Wild Zone's Pokémon touched starts a live battle, a caught one is in the box; a Royale night scored with the live card; the rogue Absol fought live gives its stone; with the row on `Turn-based` every one of them is today's battle.
 - **Done when** the harness plays the era from Hotel Z through zone 1 and its rogue in real time.
@@ -177,7 +193,7 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 - [x] LB1 The driver and the resolution entry point (2026-12-24, "LB1 as built")
 - [x] LB2 The moves' live table, conditions and abilities on the clock (2026-12-26, "LB2 as built"; owed: the shapes on LB4's camera)
 - [x] LB3 The mind (2026-12-26, "LB3 as built"; for the user: how long a battle is, and a battle neither side can win)
-- [ ] LB4 The face (2 sessions)
+- [ ] LB4 The face (2 sessions): the first done 2026-12-26 ("LB4 as built, the first session"); the second owes the look at every move, the menus and the catch
 - [ ] LB5 Into the era
 - [ ] LB6 The record, the tools and the budgets
 - [ ] LB7 In the street (optional)
