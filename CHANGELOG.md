@@ -4,7 +4,6 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
-- Heads look right at last: eyes set properly apart, foreheads you can see under parted hair, narrower jaws, ears in their place, level brows, and shirt collars that show over a waistcoat.
 - People have new bodies and faces, built like real ones: hands with proper fingers, ears, cheekbones and shoulders, with collars, aprons, ties, boots and beards that fit them.
 - Everyone of note in Paldea, Kitakami and Blueberry Academy has a look of their own now: Nemona's tie, Arven's great backpack, Larry's waistcoat, Katy's apron, Iono's bright hoodie, and thirty-one people in all.
 - People in Galar, Paldea, Carpathia, Kalos and Alola live a little: they look at you as you come near, glance about, stretch, check their watch or rub their neck, and speak with their hands. Two who stand together talk to one another.
