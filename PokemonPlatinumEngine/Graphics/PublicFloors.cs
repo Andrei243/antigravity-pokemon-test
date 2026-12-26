@@ -66,6 +66,10 @@ internal static class PublicFloors
             case InteriorStyle.PokeMart:
                 Border(floor, map, Rgb(110, 156, 226));
                 break;
+            // (a great hall that the data calls a house: its line, a band of warning stripes in a works)
+            case InteriorStyle.House or InteriorStyle.Lab when HouseLooks.Of(map) is { } hall && HouseLooks.IsHall(hall):
+                Border(floor, map, HouseLooks.LineOf(hall).Line, HouseLooks.LineOf(hall).Stripe);
+                break;
             case InteriorStyle.Lab:
                 Border(floor, map, Rgb(150, 164, 196));
                 if (BallOf(map) is { } mark) Ball(floor, mark.X, mark.Y, mark.Radius, Rgb(196, 206, 226), Rgb(244, 246, 250), Rgb(142, 154, 186));
@@ -147,7 +151,7 @@ internal static class PublicFloors
     }
 
     // A line two texels wide round the room, half a tile in from its walls, broken where the floor isn't open
-    private static void Border(PixelCanvas c, Map map, Color line)
+    private static void Border(PixelCanvas c, Map map, Color line, Color? stripe = null)
     {
         const int tile = GroundBaker.ArtTile, inset = 11;
         var (left, back) = map.RoomCorner();
@@ -160,13 +164,15 @@ internal static class PublicFloors
                 int x0 = tx * tile, y0 = ty * tile, from = w ? 0 : inset, to = e ? tile : tile - inset;
                 void Along(int x, int y, int width, int height)
                 {
-                    for (int j = 0; j < height; j++) for (int i = 0; i < width; i++) c.SetRaw(x + i, y + j, PixelCanvas.Mix(line, c.Get(x + i, y + j), 0.35f));
+                    // (a band of warning stripes, eight texels of each, or the line)
+                    for (int j = 0; j < height; j++) for (int i = 0; i < width; i++) c.SetRaw(x + i, y + j, PixelCanvas.Mix(stripe is { } other && (x + i + y + j) / 8 % 2 == 0 ? other : line, c.Get(x + i, y + j), stripe != null ? 0.25f : 0.35f));
                 }
-                if (!n) Along(x0 + from, y0 + inset, to - from, 2);
-                if (!s) Along(x0 + from, y0 + tile - inset - 2, to - from, 2);
-                int top = n ? 0 : inset + 2, bottom = s ? tile : tile - inset - 2;
-                if (!w) Along(x0 + inset, y0 + top, 2, bottom - top);
-                if (!e) Along(x0 + tile - inset - 2, y0 + top, 2, bottom - top);
+                int wide = stripe != null ? 4 : 2;
+                if (!n) Along(x0 + from, y0 + inset, to - from, wide);
+                if (!s) Along(x0 + from, y0 + tile - inset - wide, to - from, wide);
+                int top = n ? 0 : inset + wide, bottom = s ? tile : tile - inset - wide;
+                if (!w) Along(x0 + inset, y0 + top, wide, bottom - top);
+                if (!e) Along(x0 + tile - inset - wide, y0 + top, wide, bottom - top);
             }
     }
 

@@ -35,8 +35,26 @@ internal static class RoomLife
     {
         if (!Lives(at.Map)) return;
         if (at.Map.Interior == InteriorStyle.Gym && at.Map.ArenaType is { } type) Breath(at, type, into);
-        else if (at.Map.Interior == InteriorStyle.House) { if (HouseLooks.Of(at.Map) is { Name: "Gloom" }) Wisps(at, Rgb(168, 140, 236), 7, into); else WindowDust(at, into); }
-        else if (HouseLooks.Of(at.Map) is { Name: "Gloom" }) Wisps(at, Rgb(168, 140, 236), 9, into);
+        else if (at.Map.Interior == InteriorStyle.House) HallAir(at, HouseLooks.Of(at.Map)?.Name, into);
+        else if (HouseLooks.Of(at.Map) is { } look) HallAir(at, look.Name, into);
+    }
+
+    // The air of a house by its look, or of a great hall (style guide, "Rooms", "Great halls")
+    private static void HallAir(in WildMoment at, string? look, List<WildQuad> into)
+    {
+        switch (look)
+        {
+            case "Gloom": Wisps(at, Rgb(168, 140, 236), 7, into); break;
+            // Sparks off the machines and steam that rises between them
+            case "Works":
+                Breath(at, PokemonType.Electric, into);
+                Rising(at, 5, WildlifeArt.Mist, Rgb(236, 242, 246, 70), 0.3f, 1.9f, into);
+                break;
+            case "Tides": Rising(at, 6, WildlifeArt.Mist, Rgb(214, 234, 248, 60), 0.26f, 1.7f, into); break;
+            case "Hideout": Falling(at, 12, WildlifeArt.Mote, Rgb(236, 150, 130, 130), 0.07f, 0.25f, into); break;
+            case "Arcade": Breath(at, PokemonType.Fairy, into); break;
+            default: WindowDust(at, into); break;
+        }
     }
 
     // A piece of the air over a room's own floor, or null where there is none under it
