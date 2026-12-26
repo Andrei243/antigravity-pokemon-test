@@ -107,6 +107,19 @@ def tube(pts, radii, seg=16, per=8):
     return np.array(V), F
 
 
+def whole(P, F, least=0.02):
+    """A fused surface without its crumbs: the shells of fewer points than `least` of it left out."""
+    I = np.array([[f[0], v] for f in F for v in f[1:]]); lab = np.arange(len(P))
+    while True:
+        m = lab[I].min(1); new = lab.copy(); np.minimum.at(new, I.ravel(), np.repeat(m, 2)); new = new[new]
+        if (new == lab).all(): break
+        lab = new
+    keep = np.bincount(lab, minlength=len(P))[lab] >= least * len(P)
+    if keep.all(): return P, F
+    at = np.cumsum(keep) - 1
+    return P[keep], [[int(at[v]) for v in f] for f in F if keep[f[0]]]
+
+
 class Kit:
     def __init__(self, src=None, name=None, skeleton=None, sides=("R", "L"), coat=None):
         """
@@ -230,13 +243,14 @@ class Kit:
             bpy.data.objects.remove(c_, do_unlink=True)
         return co.reshape(n, 3).astype(float), faces
 
-    def build(self, voxel=0.008, smooth=4, band=0.012, wband=0.07, name=None, props=None, cut=None, surface=None):
+    def build(self, voxel=0.008, smooth=4, band=0.012, wband=0.07, name=None, props=None, cut=None, surface=None, trim=0):
         """
         Makes a mesh object of the parts, paints and decals added since the last build, skinned to the armature, and
         forgets them, so a model may be built a piece at a time (a body, each garment). name: the object's; props:
         custom properties, which the export writes as the node's extras; cut(P): faces of the fused surface whose
         middle it gives more than a half are left out (a window in a shell of hair); surface: the name of a piece
-        built before, for decals to lie on when this piece has nothing fused of its own.
+        built before, for decals to lie on when this piece has nothing fused of its own; trim: how many rounds a cut's
+        rim, stepped as the faces left out are, is drawn into a line (and the crumbs a fold of a part leaves are dropped).
         """
         self._tell_wound()
         nb = len(self.bones)
@@ -245,6 +259,7 @@ class Kit:
         if not fused:
             return self._loose(nb, bi, name, props, surface)
         P, F = self._fuse(voxel, smooth)
+        if trim: P, F = whole(P, F)
         n = len(P)
         D = np.empty((n, len(fused)))
         for j, p in enumerate(fused):
@@ -289,6 +304,17 @@ class Kit:
             P, C, W = P[used], C[used], W[used]
             F = [[int(remap[i]) for i in f] for f in F]
             n = len(P)
+            if trim:
+                once = {}
+                for f in F:
+                    for a, b in zip(f, f[1:] + f[:1]): once[(min(a, b), max(a, b))] = once.get((min(a, b), max(a, b)), 0) + 1
+                rim = np.array([e for e, k in once.items() if k == 1], int).reshape(-1, 2)
+                if len(rim):
+                    a = np.concatenate([rim[:, 0], rim[:, 1]]); b = np.concatenate([rim[:, 1], rim[:, 0]]); many = np.bincount(a, minlength=n); on = many > 0
+                    for _ in range(trim):
+                        for pull in (0.6, -0.62):
+                            mean = np.stack([np.bincount(a, P[b, i], minlength=n) for i in range(3)], 1) / np.maximum(many, 1)[:, None]
+                            P = np.where(on[:, None], P + pull * (mean - P), P)
         return self._finish(P, F, C, W, nb, bi, name, props, self.surfaces[name or self.name], fs)
 
     def _loose(self, nb, bi, name, props, surface):

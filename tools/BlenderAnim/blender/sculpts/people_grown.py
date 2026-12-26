@@ -61,7 +61,7 @@ def piece(name, tint, hides="", colours="zones", cut=None, surface=None, voxel=0
     if cut is not None:
         cutb = lambda Pb: cut(np.stack([Pb[:, 0], Pb[:, 2], -Pb[:, 1]], axis=1))
     pp.k.build(voxel=voxel, smooth=smooth, wband=wband, band=0.009, name=name,
-               props={"colours": colours, "tint": tint, "hides": hides}, cut=cutb, surface=surface)
+               props={"colours": colours, "tint": tint, "hides": hides}, cut=cutb, surface=surface, trim=14)
     pp.made.append(name)
 
 
@@ -93,7 +93,7 @@ def torso_parts(grow=0.0, pre="", top=True, zone=P):
         sides(pre + "trap", lambda sd: (BODY.V[:, 0] * sd > SH[0] * 0.4) & (HIGH > SHY - 0.075 * SZ) & (HIGH < NECKF + 0.02 * SZ) & (BODY.arm < 0.97), grow, zone, "clavicle")
         # The slope from the neck's side down to the shoulder, which a fitted trunk has too little of
         pp.add(pre + "trapfill", T([(0.026 * SZ, NECKF + (0.0 if pre else 0.012) * SZ, (-0.048 if pre else -0.024) * SZ + FWD * 0.3), SH + (-0.35 * AU0, -0.62 * AU0, -0.006 * SZ)], [0.043 * G * SZ + grow * (0.5 if pre else 1), 0.74 * AU0 + grow * 0.7]), zone, "clavicle.{s}", mirror=True)
-        if pre: pp.add(pre + "nape", E((0, NECKF - 0.004 * SZ, -0.03 * SZ + FWD * 0.3), (0.074 * G * SZ, 0.034 * SZ, 0.072 * G * SZ)), zone, "chest")
+        if pre: pp.add(pre + "nape", E((0, NECKF + 0.006 * SZ, -0.066 * SZ + FWD * 0.3), (0.080 * G * SZ, 0.046 * SZ, 0.050 * G * SZ)), zone, "chest")
 
 
 AU0, AU1, AF0, AF1 = 0.044 * G * SZ, 0.031 * G * SZ, 0.033 * G * SZ, 0.025 * G * SZ
@@ -134,8 +134,14 @@ def seat_part(grow=0.0, pre="", zone=P):
     pp.add(pre + "seat", BODY.solid(BODY.trunk(HIP - 0.11 * SZ, HIP + 0.05 * SZ), grow), zone, "hips")
 
 
-SLIM = 0.26 if CURVED else {"GrownBroad": 0.08, "Grown": 0.17, "GrownElder": 0.14, "Child": 0.16}.get(f["Build"], 0.21)
-SKULL = BODY.whole_head((HIGH > CHIN - 0.012 * SZ) & (BODY.arm < 0.02), R, EYE_Y, CHIN, NOSE_Y, MY, SLIM)
+SLIM = 0.34 if CURVED else {"GrownBroad": 0.17, "Grown": 0.21, "GrownElder": 0.24, "Child": 0.22}.get(f["Build"], 0.30)
+# Where the neck is cut off the skull matters: a cut whose cap folds over itself is no solid to the remesh, and a broad
+# man's head was then a face with nothing behind it. The first cut that leaves a whole head is taken
+from sculptkit import volume
+for _low in (0.012, 0.016, 0.02, 0.008, 0.024, 0.03, 0.004):
+    _on = (HIGH > CHIN - _low * SZ) & (BODY.arm < 0.02); SKULL = BODY.whole_head(_on, R, EYE_Y, CHIN, NOSE_Y, MY, SLIM)
+    if volume(np.asarray(SKULL[0]), SKULL[1]) > 0.9 * volume(*BODY.solid(_on)): break
+else: raise ValueError("no cut of the neck leaves a whole head")
 _HEADQ = np.vstack([np.stack([S_[0][:, 0], S_[0][:, 2], -S_[0][:, 1]], axis=1) for S_ in (SKULL,)])     # in the game's axes
 
 
@@ -175,7 +181,7 @@ def face_shell(mask, out):
 if want("body"):
     # The head: a skull, the face's egg, a small nose, the ears; the neck on its own bone
     pp.add("skull", SKULL, P, "head")
-    pp.add("neck", BODY.solid((HIGH > NECKF - 0.035 * SZ) & (HIGH < CHIN + 0.004 * SZ) & (np.abs(BODY.V[:, 0]) < 0.075 * SZ) & (BODY.V[:, 2] < H[2] + 0.12 * R)), P, "neck")
+    pp.add("neck", BODY.solid((HIGH > NECKF - 0.035 * SZ) & (HIGH < CHIN + 0.004 * SZ) & (np.abs(BODY.V[:, 0]) < 0.095 * SZ * max(G, 1)) & (BODY.V[:, 2] < H[2] + 0.12 * R)), P, "neck")
     pp.add("neckfill", T([(0, NECKF - 0.03 * SZ, -0.026 * SZ + FWD * 0.3), H0 + (0, -0.4 * R0, -0.32 * R0)], [0.05 * G * SZ, 0.042 * G * SZ]), P, "neck")
     piece("body.head", "skin", voxel=0.0042, smooth=2, wband=0.03)
 
@@ -197,7 +203,7 @@ if want("body"):
 # Eyes that read at the game's sizes: upright, large and set well apart (an almond 0.17 by 0.1 of the head's half
 # height, 0.3 from the middle, was two small dots close together behind heavy rims). The young have the largest;
 # a grown face's are a little smaller, a woman's a little larger than a man's
-ES = {"Teen": 0.97, "Child": 1.0, "Grown": 0.88, "GrownBroad": 0.85, "GrownElder": 0.82}.get(f["Build"], 0.88) * (1.0 if CURVED else 0.97)
+ES = {"Teen": 0.97, "Child": 1.0, "Grown": 0.88, "GrownBroad": 0.83, "GrownElder": 0.82}.get(f["Build"], 0.88) * (1.0 if CURVED or f["Build"] in ("Teen", "Child") else 0.92)
 EW, EH = 0.205 * R * ES, 0.215 * R * ES * (1.0 if CURVED or f["Build"] in ("Teen", "Child") else 0.86)
 FZ = H[2] + 1.3 * R
 
@@ -207,8 +213,10 @@ def face_n(x, y):
 
 
 def patch(x, y, half, zone, turn=0.0, both=True, **kw):
-    up = (-math.sin(turn), math.cos(turn), 0)
-    pp.decal((x, y, FZ), face_n(x, y), half, zone, up=up, mirror=both and x != 0, **kw)
+    # Cast from straight before its own place on the skin, along its own way of looking: cast from far off, a tilted ray
+    # lands nearer the nose than it was asked to, and the eyes stood close together on a wide face
+    up = (-math.sin(turn), math.cos(turn), 0); n = face_n(x, y); at = V((x, y, front_at(x, y, 0.05))) + V(n) * 0.35 * R
+    pp.decal(tuple(at), n, half, zone, up=up, mirror=both and x != 0, **kw)
 
 
 def arc(x, y, w, h, thick, zone, steps=5, both=True, eps=0.0022):
@@ -252,8 +260,8 @@ if want("face"):
             tapered(EYE_X + EW * dx + 0.02 * R, yy, (ln * R, 0.02 * R), K, turn + 0.22 * i, eps=0.0028)
         piece("face.lashes." + nm, "eyes", surface=S)
     BY = EYE_Y + EH + 0.055 * R
-    brows = {"Neutral": (0.018 * R, -0.13), "Happy": (0.04 * R, -0.08), "Surprised": (0.075 * R, 0.08), "Sad": (0.01 * R, -0.3), "Angry": (-0.04 * R, 0.32)}
-    BT = 0.026 if CURVED else 0.036
+    brows = {"Neutral": (0.012 * R, 0.05), "Happy": (0.045 * R, 0.03), "Surprised": (0.075 * R, 0.08), "Sad": (0.01 * R, -0.3), "Angry": (-0.04 * R, 0.32)}
+    BT = 0.034 if CURVED else 0.05
     for nm, (lift, turn) in brows.items():
         tapered(EYE_X + 0.035 * R, BY + lift, (EW * 1.0, BT * R), P * 0.7 + SHADE * 0.3, turn, eps=0.0022)
         piece("face.brows." + nm, "brows", surface=S)
@@ -275,7 +283,7 @@ if want("face"):
         fold = 0.72 * EH
         for i in range(7):
             q = -0.72 + 1.5 * (i + 0.5) / 7; yy = lambda t: EYE_Y + fold * (1 - abs(t) ** 2.4) ** 0.5 + 0.13 * EH * t + 0.05 * R
-            t0, t1 = q - 0.107, q + 0.107; dy = yy(t1) - yy(t0); patch(EYE_X + q * EW, yy(q), (0.115 * EW, 0.0058 * R), A, turn=math.atan2(dy, 0.214 * EW), rings=2, segs=8, eps=0.0016)
+            t0, t1 = q - 0.107, q + 0.107; dy = yy(t1) - yy(t0); patch(EYE_X + q * EW, yy(q), (0.15 * EW, 0.0085 * R), A, turn=math.atan2(dy, 0.214 * EW), rings=2, segs=8, eps=0.0016)
         patch(0.038 * R, NOSE_Y - 0.042 * R, (0.016 * R, 0.007 * R), A, turn=0.35, rings=3, segs=12, eps=0.0018)
         if f["Build"] in ("GrownElder", "GrownBroad"):
             old = f["Build"] == "GrownElder"
@@ -321,6 +329,7 @@ if want("face"):
 # ---------------------------------------------------------------------------------------------------------------- hair
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import people_hair
+import sculptkit
 
 def cap(k=1.0, low=0.36, wide=1.15, ear=-0.2, nape=-0.72, top=None, c=None, r=None, name="shell"):
     """The hair's cap over the skull, its points over the face, under the ears' line and above `top` drawn in under the skin."""
@@ -347,13 +356,15 @@ def lock(a, b, ra, rb, bone="head", name="lock", mid=None, mirror=False):
 
 def hair(cut, hatted):
     # The chibi people's clumps, on a skull deeper than it is wide; long hair falls to the shoulder blades
-    if people_hair.make(cut, pp, HH - (0, 0.02, -0.02), RH * 0.99, hatted, NECKF, K, deep=1.12, long=1.75):
-        root = HH + (RH * 0.85, -RH * 0.5, -RH * 0.05)
-        sh = V((CW * 0.8, SHY + 0.0, CD * 0.9)); end = V((CW * 0.62, CHESTM - 0.02 * SZ, CD + 0.03 * SZ))
-        pp.add("plait", T([root, sh], [0.05 * U, 0.042 * U], seg=12), P * 0.6 + SHADE * 0.4, "head", fuse=False, mirror=True)
-        for i in range(4):
-            at = lerp(sh, end, (i + 0.5) / 4)
-            pp.add(f"bead{i}", E(at, (0.04 * U, np.linalg.norm(end - sh) / 4 * 0.62, 0.036 * U), sub=3), P, "chest", fuse=False, mirror=True)
+    if people_hair.make(cut, pp, HH - (0, 0.02, -0.02), RH * 0.99, hatted, NECKF, K, deep=1.12, long=1.75, slim=0.87):
+        # Plaited from behind the ear: bead over bead, forward over the shoulder, thinner as it goes
+        root = HH + (RH * 0.72, -RH * 0.34, -RH * 0.34)
+        sh = V((CW * 0.74, SHY + 0.035 * SZ, CD * 0.62)); end = V((CW * 0.60, CHESTM - 0.02 * SZ, CD + 0.03 * SZ))
+        way = np.array(sculptkit.spline([list(root), list(sh), list(lerp(sh, end, 0.5)), list(end)], n=40), float)
+        for i in range(9):
+            t = (i + 0.5) / 9; at = way[int(t * (len(way) - 1))]; w = (0.050 - 0.016 * t) * U
+            along = np.linalg.norm(np.diff(way, axis=0), axis=1).sum() / 9
+            pp.add(f"bead{i}", E(at + V((0.006 * U * (1 if i % 2 else -1), 0, 0)), (w, along * 0.70, w * 0.92), sub=3), P if i % 2 else P * 0.9 + SHADE * 0.1, "head" if i < 3 else "chest", fuse=False, mirror=True)
         pp.add("tie", E(end + (0, -0.012 * U, 0), (0.026 * U,) * 3, sub=2), W, "chest", fuse=False, mirror=True)
         pp.add("tuft", cone(end + (0, -0.03 * U, 0), end + (0, -0.08 * U, 0), 0.026 * U, 0.01 * U), P, "chest", fuse=False, mirror=True)
 
@@ -374,7 +385,8 @@ def half_dome(at_z=-0.3):
 
 
 def hat(kind):
-    add = lambda name, shape, zone, bone="head": pp.add(name, shape, zone, bone, fuse=False)
+    # (a head is narrower than it is deep, and so is what is worn on it)
+    add = lambda name, shape, zone, bone="head": pp.add(name, (np.asarray(shape[0], float) * np.array([0.90, 1, 1]), shape[1]), zone, bone, fuse=False)
     Hc, Rr = HH, RH * 1.06          # over the cap and its locks
     if kind == "Beret":
         at = Hc + (0, Rr * 0.8, -0.035 * U)
@@ -440,13 +452,13 @@ def hat(kind):
         for s in (1, -1):
             add(f"tail{s}", cone(knot, knot + (s * Rr * 0.28, -Rr * 0.6, -Rr * 0.25), 0.034 * U, 0.02 * U), A, "hair")
     elif kind == "Headband":
-        add("band", torus(Hc + (0, Rr * 0.3, 0), Rr * 1.02, 0.036 * U, pitch=0.18, sz=1.14), P)
-        knot = Hc + (0, Rr * 0.52, -Rr * 1.2)
+        add("band", torus(Hc + (0, Rr * 0.3, 0), Rr * 0.97, 0.036 * U, pitch=0.18, sz=1.14), P)
+        knot = Hc + (0, Rr * 0.50, -Rr * 1.1)
         add("knot", E(knot, (Rr * 0.13,) * 3, sub=2), A)
         for s in (1, -1):
             add(f"tail{s}", cone(knot, knot + (s * Rr * 0.22, -Rr * 0.75, -Rr * 0.3), 0.03 * U, 0.018 * U), A, "hair")
     elif kind == "Visor":
-        add("band", torus(Hc + (0, Rr * 0.3, 0), Rr * 1.02, 0.034 * U, pitch=0.15, sz=1.14), A)
+        add("band", torus(Hc + (0, Rr * 0.3, 0), Rr * 0.97, 0.034 * U, pitch=0.15, sz=1.14), A)
         add("peak", E(Hc + (0, Rr * 0.24, Rr * 1.3), (Rr * 0.72, 0.026 * U, Rr * 0.44), pitch=0.22), P)
     elif kind == "NurseCap":
         at = Hc + (0, Rr * 1.08, Rr * 0.5)
@@ -463,7 +475,7 @@ def hat(kind):
         add("knot", E(knot + normal * Rr * 0.1, (Rr * 0.2, Rr * 0.2, Rr * 0.15), pitch=0.9, sub=2), A)
     elif kind == "Mask":
         c = HH + (0, -RH * 0.1, 0)
-        r = (RH * 1.1, RH * 1.2, RH * 1.24)
+        r = (RH * 0.93, RH * 1.10, RH * 1.17)
         cap(low=0.4, wide=1.0, ear=-0.9, nape=-0.95, c=c, r=r, name="hood")
         for i in range(7):
             a0, a1 = 0.62 - i * (2.6 / 7), 0.62 - (i + 1) * (2.6 / 7)
@@ -542,7 +554,7 @@ mk = people_wear.Wear(pp, dict(PALM=PALM, WR=WR, EL=EL, SH=SH, AN=AN, KN=KN, LT=
 NKB = V((0, NECKF + 0.024 * SZ, -0.045 * SZ + FWD * 0.3))
 
 
-def neckline(zone, h=0.008, t=0.0065, up=0.0, wide=0.071):
+def neckline(zone, h=0.012, t=0.0065, up=0.001, wide=0.0735):
     """A band round the neck's opening: it covers the opening's own edge."""
     mk.loop(NKB + (0, up * SZ, 0), (wide - 0.007) * G * SZ, (wide - 0.012) * G * SZ, h * SZ, t * SZ, zone, "chest", tilt=(0, 1, 0.28), seg=36)
 
@@ -565,7 +577,6 @@ if want("top.Tee"):
     garment_body(); arm_parts(OFF * 0.9, "g", to=0.5)
     stripes_on(["gribs", "gwaist", "gpelvis", "gupper", "gdelt", "gbust", "gtrap"])
     hem_band(HEM_Y, ["gpelvis", "gwaist"])
-    pp.paint(lambda Q: inside(np.hypot(Q[:, 0], Q[:, 2] + 0.02 * SZ) - (0.062 * G * SZ + 0.02 * SZ), 0.002) * (Q[:, 1] > NECKF - 0.04 * SZ), A, on=["gribs", "gtrap"])
     neckline(A); tailored(OFF * 0.9, 0.007, cuff=0, thick=0.005)
     e = lerp(SH, EL, 0.6); mk.loop(e, lerp(AU0, AU1, 0.62) + OFF * 1.2, lerp(AU0, AU1, 0.62) + OFF * 1.2, 0.007 * SZ, 0.005 * SZ, A, "upperArm.{s}", tilt=EL - SH, mirror=True, seg=22)
     piece("top.Tee", "top", "torso", voxel=0.0095, cut=cuts(neck_cut(), below(HEM_Y)))
@@ -841,7 +852,7 @@ if want("extra"):
     mk.plate([(0.006 * SZ, low - 0.004 * SZ), (0.024 * SZ, low + 0.016 * SZ), (0.070 * SZ, CHESTM + 0.03 * SZ), (0.052 * SZ, CHESTM + 0.05 * SZ), (0.062 * SZ, SHY - 0.028 * SZ), (0.050 * SZ, NECKF - 0.012 * SZ), (0.040 * SZ, SHY - 0.03 * SZ)], 0.007 * SZ, SHADE, "chest", lift=0.006 * SZ, mirror=True)
     for i in range(4): mk.button(0.0, lerp(low - 0.018 * SZ, foot + 0.022 * SZ, i / 3), 0.0082 * SZ, "spine")
     mk.flap(WW * 0.60, lerp(foot, low, 0.34), 0.026 * SZ, 0.014 * SZ, "spine"); mk.welt(CW * 0.60, CHESTM + 0.005 * SZ, 0.02 * SZ, 0.005 * SZ, "chest")
-    piece("extra.Vest", "vest", cut=cuts(neck_cut(0.0), lambda Q: (Q[:, 1] < foot - 0.003 * SZ).astype(float), lambda Q: (np.abs(Q[:, 0]) > CW * 1.02).astype(float)))
+    piece("extra.Vest", "vest", cut=cuts(lambda Q: ((Q[:, 0] / (0.098 * G * SZ)) ** 2 + ((Q[:, 2] + 0.022 * SZ - FWD * 0.3) / (0.094 * G * SZ)) ** 2 < 1) & (Q[:, 1] > SHY), lambda Q: (Q[:, 1] < foot - 0.003 * SZ).astype(float), lambda Q: (np.abs(Q[:, 0]) > CW * 1.02).astype(float)))
     # The tie a vest is worn with lies in its opening, on the shirt that shows there
     pp.tie("extra.Vest", NECKF - 0.012 * SZ, WAIST + 0.03 * SZ, 0.0145 * SZ, 0.010 * SZ, 0.019 * SZ, 0.006 * SZ)
     piece("extra.VestTie", "accent", surface="extra.Vest")

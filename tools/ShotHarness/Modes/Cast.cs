@@ -55,6 +55,25 @@ partial class Harness
             bool grown = CharacterStyle.For(look).Kit == PokemonPlatinumEngine.Data.CharacterKit.Grown;
             var views = CharacterStudio.Turntable(context, look, round, 420, 640, pose, grown ? 1.95f : 1.25f, grown ? 0.94f : 0.62f);
             Save(views, name);
+            // Its head alone, from the front, the three-quarter and the side, where a face, a brow and a hairline are judged
+            if (grown)
+            {
+                const int Head = 520;
+                var heads = Raylib.GenImageColor(Head * 4, Head, new Color(206, 218, 232, 255));
+                var target = Raylib.LoadRenderTexture(Head * 2, Head * 2);
+                var rig = CharacterModels.Get(look, context.Shaders);
+                float[] turns = { 0f, 0.6f, MathF.PI / 2f, 2.4f };
+                for (int i = 0; i < turns.Length; i++)
+                {
+                    CharacterStudio.RenderBust(context, rig, target, pose, turns[i]);
+                    var one = Raylib.LoadImageFromTexture(target.Texture);
+                    Raylib.ImageFlipVertical(ref one);
+                    Raylib.ImageDraw(ref heads, one, new Rectangle(0, 0, one.Width, one.Height), new Rectangle(i * Head, 0, Head, Head), Color.White);
+                    Raylib.UnloadImage(one);
+                }
+                Raylib.UnloadRenderTexture(target);
+                Save(heads, $"56_cast_head_{look}");
+            }
         }
 
         foreach (string look in named.Length > 0 ? named : CastInBattle)

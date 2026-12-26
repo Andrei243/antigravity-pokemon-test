@@ -254,7 +254,8 @@ internal static class CharacterFiles
     public static (List<string> Body, List<string> Clothes, List<string> Held) Wanted(CharacterStyle s)
     {
         var body = BodyParts.Select(p => "body." + p).ToList();
-        body.Add("hair." + s.Hair + (CoversCrown(s.Hat) ? ".hat" : ""));
+        // (a wrestler's hood covers all of the hair, which would only poke through it)
+        if (s.Hat != Headwear.Mask) body.Add("hair." + s.Hair + (CoversCrown(s.Hat) ? ".hat" : ""));
         if (s.Mustache) body.Add("face.Mustache");
         if (s.Beard) body.Add("face.Beard");
         if (s.BushyBrows) body.Add("face.BushyBrows");

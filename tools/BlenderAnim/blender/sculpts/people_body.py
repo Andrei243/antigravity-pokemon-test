@@ -25,7 +25,7 @@ class Body:
         """f: the engine's frame; R, H, EYE_Y, CROWN: the head as the kit has it; man: how much of the mix is the man's body (0 to 1) and of the face."""
         d = np.load(os.path.join(HERE, "base", "bodies.npz"))
         body, face = man
-        s.quads = d["quads"]
+        s.quads = d["quads"]; s.manly = face
         M, W = (np.stack([d[k][:, 0], d[k][:, 2], -d[k][:, 1]], 1).astype(float) for k in ("male", "female"))
         s.edges()
         mark = lambda k, t: MARKS[k][0] * t + MARKS[k][1] * (1 - t)
@@ -132,13 +132,13 @@ class Body:
         # The ears nearer the skull and a fifth smaller
         for sd in (1, -1):
             w = ears * (x * sd > 0); c = np.array([sd * 0.100, eye - 0.012, P[(ears > 0.5) & (x * sd > 0), 2].mean()])
-            Q = Q * (1 - w[:, None]) + (c + (Q - c) * np.array([0.62, 0.8, 0.8])) * w[:, None]
+            Q = Q * (1 - w[:, None]) + (c + np.array([0, 0.013, 0]) + (Q - c) * np.array([0.88 - 0.20 * s.manly, 0.86, 0.86])) * w[:, None]
         x, y, z = Q.T
         wide = np.abs(P[(np.abs(y - (eye + 0.05)) < 0.012) & (ears < 0.1), 0]).max()
-        hx = 0.735 * R / wide; Y = np.interp(y, [foot, chin, eye, crown], [f["NeckFootY"], f["Chin"], EYE_Y, CROWN])
+        hx = 0.70 * R / wide; Y = np.interp(y, [foot, chin, eye, crown], [f["NeckFootY"], f["Chin"], EYE_Y, CROWN])
         zf, zb = H[2] + 0.80 * R, H[2] - 1.0 * R; hz = (zf - zb) / (front - back)
         neck = ease(foot, chin + 0.012, y - 0.55 * np.clip(front - 0.03 - z, 0, 0.12) * 0.0)
-        kx = 0.92 * f["Size"] * f["Girth"] * (1 - neck) + hx * neck
+        kx = 0.87 * f["Size"] * f["Girth"] * (1 - neck) + hx * neck
         Zh = zb + (z - back) * hz
         # The face's own relief stands before the head's: what the head has behind it (lids, a mouth's hollow) is drawn in
         gx, gy, gz, inner = relief
@@ -209,8 +209,8 @@ class Body:
         mean = lambda Q: np.stack([np.bincount(a, Q[b, i], minlength=len(Q)) / c for i in range(3)], 1)
         x, y, z = P[:, 0], P[:, 2], -P[:, 1]; front = z > np.interp(0.5, [0, 1], [z.min(), z.max()])
         egg = lambda cx, cy, rx, ry: np.exp(-(((np.abs(x) - cx) / rx) ** 2 + ((y - cy) / ry) ** 2) ** 1.5) * front
-        far = np.abs(x) > 0.70 * R
-        ear = ease(0.70 * R, 0.76 * R, np.abs(x)) * (np.abs(y - (EYE_Y - 0.12 * R)) < 0.42 * R) * (z < z.max() - 0.55 * R)
+        far = np.abs(x) > 0.63 * R
+        ear = ease(0.60 * R, 0.65 * R, np.abs(x)) * (np.abs(y - (EYE_Y - 0.04 * R)) < 0.42 * R) * (z < z.max() - 0.55 * R)
         keep = np.clip(egg(0, NOSE_Y + 0.05 * R, 0.17 * R, 0.24 * R) + 0.75 * egg(0, MY, 0.24 * R, 0.10 * R) + ear, 0, 1)
         w = ((1 - keep) ** 1.5)[:, None]
         for _ in range(150):
