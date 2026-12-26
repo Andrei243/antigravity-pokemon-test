@@ -30,8 +30,10 @@ internal static class PixelGround
     private static readonly Color PathRim = new(166, 140, 104, 255);
     private static readonly Color Stone = new(168, 160, 150, 255);
     private static readonly Color StoneLight = new(208, 202, 192, 255);
-    private static readonly Color Sand = new(238, 224, 172, 255);
-    private static readonly Color SandLight = new(246, 236, 196, 255);
+    private static readonly Color Sand = new(226, 209, 158, 255);
+    private static readonly Color SandLight = new(236, 221, 176, 255);
+    // Sand the water has wetted, along a beach (style guide, "Livelier land")
+    private static readonly Color SandWet = new(198, 178, 132, 255);
 
     // Water: the bank that shows where land lies to the north, and the bed under the surface
     private static readonly Color BankTop = new(124, 116, 116, 255);
@@ -55,11 +57,11 @@ internal static class PixelGround
 
     private static readonly Kind[] Kinds =
     {
-        new(TileType.Sand, new(238, 224, 172, 255), new(246, 236, 196, 255), new(206, 188, 138, 255), new(214, 196, 140, 255), 71),
+        new(TileType.Sand, new(226, 209, 158, 255), new(236, 221, 176, 255), new(196, 177, 128, 255), new(204, 185, 132, 255), 71),
         new(TileType.Dirt, new(176, 136, 96, 255), new(194, 156, 112, 255), new(138, 102, 70, 255), new(146, 108, 74, 255), 72),
         new(TileType.Snow, new(186, 204, 232, 255), new(196, 212, 238, 255), new(150, 172, 214, 255), new(168, 188, 224, 255), 73),
         new(TileType.CaveFloor, new(112, 100, 104, 255), new(130, 118, 120, 255), new(74, 66, 80, 255), new(82, 72, 84, 255), 74),
-        new(TileType.Rock, new(158, 152, 150, 255), new(176, 170, 166, 255), new(112, 106, 116, 255), new(104, 100, 112, 255), 75),
+        new(TileType.Rock, new(170, 161, 149, 255), new(186, 177, 163, 255), new(120, 111, 113, 255), new(110, 103, 108, 255), 75),
         new(TileType.Ice, new(150, 200, 236, 255), new(172, 214, 242, 255), new(112, 166, 216, 255), new(232, 246, 255, 255), 76),
         new(TileType.Marsh, new(124, 106, 86, 255), new(140, 122, 98, 255), new(90, 76, 66, 255), new(98, 112, 108, 255), 77),
         // The top of a cave's wall: the dark of rock nobody stands on, darker lit than the floor is in shade, with a lit
@@ -78,8 +80,32 @@ internal static class PixelGround
         new(TileType.DistortionGround, new(122, 112, 138, 255), new(136, 126, 152, 255), new(84, 74, 100, 255), new(100, 90, 118, 255), 82)
     };
 
-    // The floor of a cave: what lies under its rock and its ways out where neither covers a texel
-    private static readonly Color CaveFloorBase = Kinds.First(k => k.Type == TileType.CaveFloor).Base;
+    // Livelier land (style guide): moss on rock near what is green, standing water in a marsh
+    private static readonly Color Moss = new(126, 158, 96, 255), MossLight = new(146, 178, 106, 255);
+    private static readonly Color Pool = new(92, 116, 124, 255), PoolSky = new(122, 148, 158, 255), PoolRim = new(84, 72, 62, 255);
+
+    // From the threshold of a cave's mouth, or of the way into a forest, inwards: each shade to so many texels in, then
+    // the kind's own dark, so that it reads as a way in and not as a hole
+    private static readonly (int To, Color Rock, Color Leaves)[] MouthSteps =
+    {
+        (5, new(92, 84, 86, 255), new(70, 102, 62, 255)), (11, new(62, 56, 64, 255), new(52, 78, 50, 255)), (18, new(40, 35, 44, 255), new(42, 56, 38, 255))
+    };
+
+    // A cave's floor and the top of its rock in the shades of what it is cut into (style guide, "Caves", "Kinds of cave")
+    private static readonly Dictionary<CaveKind, Kind[]> CaveGrounds = Enum.GetValues<CaveKind>().ToDictionary(kind => kind, kind =>
+    {
+        var s = CaveKinds.StoneOf(kind);
+        return Kinds.Select(k => k.Type switch
+        {
+            TileType.CaveFloor => k with { Base = s.Floor, Patch = s.Patch, Rim = s.Rim, Mark = s.Mark },
+            TileType.CaveWall => k with { Base = s.Top, Patch = s.TopPatch, Rim = s.TopRim, Mark = s.TopMark },
+            _ => k
+        }).ToArray();
+    });
+
+    // Standing water on a cave's floor, the sky's light gone from it; and the glow in the cracks of a cave of fire
+    private static readonly Color CavePool = new(70, 92, 120, 255), CavePoolLight = new(98, 124, 152, 255), Ember = new(255, 132, 48, 204), EmberEdge = new(150, 62, 44, 255);
+    private static readonly Color RockMoss = new(52, 78, 52, 255), RockMossLight = new(70, 102, 60, 255), Rime = new(96, 124, 170, 255), RimeLight = new(132, 164, 208, 255), Ore = new(206, 152, 78, 255), GemLight = new(140, 164, 246, 255);
 
     // The ice of the Snowpoint Gym's floor, which is what lies under its snow and the hall's tiles (plan 01 · M9, part 2b)
     private static readonly Color IceBase = Kinds.First(k => k.Type == TileType.Ice).Base;
@@ -148,6 +174,11 @@ internal static class PixelGround
         // In a cave a ledge is a ridge of rock on the cave's floor, not of lawn. In the Distortion World the void is
         // never seen, so the islands' stone runs on into it, and their edges are where the undersides hang
         bool cave = map.IsCave, nothing = map.IsVoid;
+        // What a natural cave is cut into gives its floor and its rock their shades
+        CaveKind? hewn = cave && !map.IsIndoors && map.CaveLook == CaveLook.Rock ? CaveKinds.Of(map) : null;
+        var Kinds = hewn is { } hewnOf ? CaveGrounds[hewnOf] : PixelGround.Kinds;
+        var CaveFloorBase = Kinds[KindOf(TileType.CaveFloor)].Base;
+        bool damp = hewn is CaveKind.Sea or CaveKind.Moss, fiery = hewn == CaveKind.Fire;
         // A Gym floored with ice (the Snowpoint Gym's) has ice under everything, as a cave has its floor
         bool icy = map.Interior == InteriorStyle.Gym && map.ArenaType == Data.PokemonType.Ice;
         // And a hall floored with sand (Bertha's room of the League) has sand under everything: no lawn shows where the
@@ -161,10 +192,36 @@ internal static class PixelGround
             return cave && type is TileType.LedgeDown or TileType.LedgeLeft or TileType.LedgeRight ? TileType.CaveFloor : type;
         }
         bool IsBuilding(int tx, int ty) => MapStructures.IsBuildingTile(map, tx + originX, ty + originY);
+        bool open = !cave && !nothing && !icy && !dusty && !map.IsIndoors;
+        // A building stands on the ground beside it (style guide, "Livelier land", "No lawn where there is none"): its walls
+        // are set a little into its tiles, and lawn showed there as a green line along a house in a paved street
+        TileType? FootOf(int tx, int ty)
+        {
+            foreach (var (dx, dy) in new[] { (-1, 0), (1, 0), (0, 1), (0, -1) })
+            {
+                if (IsBuilding(tx + dx, ty + dy)) continue;
+                return TypeAt(tx + dx, ty + dy) is { } n && n is TileType.Path or TileType.Paving or TileType.Sand or TileType.Dirt or TileType.Snow or TileType.Rock ? n : null;
+            }
+            return null;
+        }
+        // Bare ground runs on under the paving or the stairs it meets, or its rounded corner would show lawn between the two:
+        // but where lawn is near, since the corner is the lawn's there
+        bool RunsUnder(int tx, int ty, Func<int, int, bool> bare)
+        {
+            if (!open || TypeAt(tx, ty) is not (TileType.Paving or TileType.Stairs)) return false;
+            bool beside = false;
+            for (int dy = -1; dy <= 1; dy++)
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    if (TypeAt(tx + dx, ty + dy) is TileType.Grass or TileType.FlowerGrass or TileType.TallGrass or TileType.Tree or TileType.TreeTrunk) return false;
+                    beside |= bare(tx + dx, ty + dy);
+                }
+            return beside;
+        }
         bool IsPath(int tx, int ty)
         {
             var t = TypeAt(tx, ty);
-            if (IsBuilding(tx, ty)) return false;
+            if (IsBuilding(tx, ty)) return open && FootOf(tx, ty) == TileType.Path;
             if (t is TileType.Path or TileType.Floor or TileType.PC) return true;
             if (t != TileType.Signpost) return false;
             int paths = 0;
@@ -173,7 +230,7 @@ internal static class PixelGround
             return paths >= 2;
         }
 
-        var path = Mask(tw, th, IsPath, blur: 5);
+        var path = Mask(tw, th, (x, y) => IsPath(x, y) || RunsUnder(x, y, IsPath), blur: 5);
         var water = Mask(tw, th, (x, y) => GroundBaker.IsWaterAt(map, x + originX, y + originY), blur: 8);
         var forest = nothing ? null : Mask(tw, th, (x, y) => TypeAt(x, y) is TileType.Tree or TileType.TreeTrunk, blur: 10);
         var tall = Mask(tw, th, (x, y) => TypeAt(x, y) == TileType.TallGrass, blur: 3);
@@ -184,6 +241,7 @@ internal static class PixelGround
         TileType? GroundAt(int tx, int ty)
         {
             var t = TypeAt(tx, ty);
+            if (open && IsBuilding(tx, ty)) return FootOf(tx, ty) ?? t;
             if (t != TileType.Signpost) return t;
             TileType? n0 = TypeAt(tx + 1, ty), n1 = TypeAt(tx - 1, ty), n2 = TypeAt(tx, ty + 1), n3 = TypeAt(tx, ty - 1);
             foreach (var n in new[] { n0, n1, n2, n3 })
@@ -204,8 +262,35 @@ internal static class PixelGround
             for (int ty = 0; ty < th && !used; ty++)
                 for (int tx = 0; tx < tw && !used; tx++)
                     used = TypeAt(tx, ty) == type;
-            if (used) kindMasks[k] = Mask(tw, th, (x, y) => GroundAt(x, y) == type, blur: 5);
+            bool Bare(int x, int y) => GroundAt(x, y) == type;
+            if (used) kindMasks[k] = Mask(tw, th, (x, y) => Bare(x, y) || type is TileType.Sand or TileType.Dirt or TileType.Snow or TileType.Rock && RunsUnder(x, y, Bare), blur: 5);
         }
+
+        // The edges of the open country's ground wander (style guide, "Livelier land", "Crags and the edges of woods"): a path's, a
+        // beach's, a patch of earth's or snow's, the tall grass's and a wood's, by a few texels either way
+        if (open)
+        {
+            Wander(path, w, h, seedX, seedY, 871);
+            Wander(forest, w, h, seedX, seedY, 873);
+            Wander(tall, w, h, seedX, seedY, 875);
+            for (int k = 0; k < Kinds.Length; k++)
+                if (Kinds[k].Type is TileType.Sand or TileType.Dirt or TileType.Snow or TileType.Marsh) Wander(kindMasks[k], w, h, seedX, seedY, 877);
+        }
+        // Turf on the tops of rock nobody walks on
+        var turf = open && !palette.Snow && kindMasks[KindOf(TileType.Rock)] != null
+            ? Mask(tw, th, (x, y) => Crags.IsTop(map, x + originX, y + originY) && Crags.Grows(map.AreaAt(x + originX, y + originY)), blur: 7) : null;
+
+        // Moss grows on rock in the open, near what is green (style guide, "Livelier land"): not in a cave, nor where
+        // snow lies or a place's air is ash, heat or frost
+        bool rocky = kindMasks[KindOf(TileType.Rock)] != null;
+        var green = open && rocky && !palette.Snow
+            ? Mask(tw, th, (x, y) => TypeAt(x, y) is TileType.Grass or TileType.FlowerGrass or TileType.TallGrass or TileType.Tree or TileType.TreeTrunk
+                && map.AreaAt(x + originX, y + originY) is null or { Snowbound: false, Climate: AreaClimate.Temperate }, blur: 14) : null;
+        var moss = new FbmRun(421);
+        var pool = new FbmRun(423);
+        // How many texels a tile of a mouth lies in from its threshold on each side, or a great many where that side is shut
+        var mouths = open && (kindMasks[KindOf(TileType.CaveMouth)] ?? kindMasks[KindOf(TileType.ForestMouth)]) != null
+            ? MouthDepths(map, tw, th, originX, originY, TypeAt) : null;
 
         var c = new PixelCanvas(w, h);
         bool Inside(float[] m, int x, int y) => x >= 0 && y >= 0 && x < w && y < h && m[y * w + x] >= 0.5f;
@@ -235,11 +320,23 @@ internal static class PixelGround
                 var col = nothing ? Kinds[^1].Base : cave ? CaveFloorBase : icy ? IceBase : dusty ? Sand
                     : lawn.At(gx / 3.5f, gy / 3.5f) > 0.6f ? palette.GrassLight : lawnDeep.At(gx / 4.5f, gy / 4.5f) > 0.64f ? grassDeep : palette.Grass;
                 if (forest != null && forest[i] >= 0.5f) col = palette.Forest;
-                if (tall != null && tall[i] >= 0.5f) col = palette.TallGround;
+                if (tall != null && tall[i] >= 0.5f) col = open && lawn.At(gx / 3.5f, gy / 3.5f) > 0.54f ? PixelCanvas.Mix(palette.TallGround, palette.Grass, 0.3f) : palette.TallGround;
 
                 // Stepped contact shade along walls
                 float wall = walls != null ? walls[i] : 0f;
                 if (wall > 0.02f && wall < 0.5f) col = PixelCanvas.Mix(col, new Color(30, 70, 50, 255), wall > 0.2f ? 0.28f : 0.14f);
+
+                // Two bare grounds that meet and have both wandered off from one another leave no lawn between them: the one
+                // there is more of goes on to the other (-1 the path, -2 no such gap)
+                int gap = -2;
+                if (open)
+                {
+                    float most = path != null ? path[i] : 0f, all = most;
+                    int lead = -1;
+                    for (int k = 0; k < Kinds.Length; k++)
+                        if (kindMasks[k] is { } m && m[i] > 0f) { all += m[i]; if (m[i] > most) (most, lead) = (m[i], k); }
+                    if (most is > 0.12f and < 0.5f && all > 0.5f && all - most > 0.08f) gap = lead;
+                }
 
                 bool sandy = false;
                 for (int k = 0; k < Kinds.Length; k++)
@@ -247,17 +344,76 @@ internal static class PixelGround
                     var mask = kindMasks[k];
                     if (mask == null) continue;
                     if (Kinds[k].Type == TileType.Sand && mask[i] > 0.25f) sandy = true;
+                    if (gap == k) { col = Kinds[k].Base; continue; }
                     if (mask[i] < 0.5f) continue;
-                    col = (Kinds[k].RimWidth > 1 ? Edge2(mask, x, y) : Edge(mask, x, y)) ? Kinds[k].Rim
+                    // (sand has no rim against a path either)
+                    bool rim = (Kinds[k].RimWidth > 1 ? Edge2(mask, x, y) : Edge(mask, x, y)) && !(open && Kinds[k].Type == TileType.Sand && path != null && path[i] > 0.25f);
+                    col = rim ? Kinds[k].Rim
                         : patches[k].At(gx / 3f, gy / 3f) > 0.58f ? Kinds[k].Patch : Kinds[k].Base;
+                    if (rim) continue;
+                    if (Kinds[k].Type == TileType.Rock && turf != null && turf[i] > 0.55f)
+                    {
+                        float lies = pool.At(gx / 2.6f, gy / 2.6f) + (SoftCanvas.Noise(gx * 2.6f, gy * 2.6f, 881) - 0.5f) * 0.18f
+                            + (GroundBaker.Rand01((x + seedX * T) / 2, (y + seedY * T) / 2, 883) - 0.5f) * 0.022f - (1f - MathF.Min(1f, turf[i])) * 0.5f;
+                        if (lies > 0.57f) col = lies > 0.7f ? palette.GrassLight : lies > 0.592f ? PixelCanvas.Mix(palette.Grass, palette.Forest, 0.18f) : PixelCanvas.Mix(palette.Forest, col, 0.4f);
+                    }
+                    if (Kinds[k].Type == TileType.Rock && green != null && green[i] > 0.02f)
+                    {
+                        float grown = moss.At(gx / 1.8f, gy / 1.8f) + 0.3f * MathF.Min(1f, green[i] * 2f);
+                        if (grown > 0.8f) col = MossLight;
+                        else if (grown > 0.72f) col = Moss;
+                    }
+                    else if (Kinds[k].Type == TileType.Marsh && open && mask[i] > 0.9f)
+                    {
+                        float soaked = pool.At(gx / 2.1f, gy / 2.1f);
+                        if (soaked > 0.6f) col = soaked > 0.7f ? PoolSky : soaked > 0.625f ? Pool : PoolRim;
+                    }
+                    else if (hewn is { } within && Kinds[k].Type == TileType.CaveWall && mask[i] > 0.9f)
+                    {
+                        // What grows or shines on the dark of the rock: moss, rime, veins of fire, gems and ore two texels across
+                        // (what grows has a ragged edge: each two texels of it a little sooner or later than its neighbours)
+                        int ax = x + seedX * T, ay = y + seedY * T;
+                        float lies = pool.At(gx / 2.1f, gy / 2.1f);
+                        if (within is CaveKind.Moss or CaveKind.Ice) lies += (GroundBaker.Rand01(ax / 2, ay / 2, 689) - 0.5f) * 0.07f + (SoftCanvas.Noise(gx * 2.6f, gy * 2.6f, 691) - 0.5f) * 0.16f;
+                        if (within == CaveKind.Moss) { if (lies > 0.6f) col = lies > 0.7f ? RockMossLight : lies > 0.62f ? RockMoss : Kinds[k].Mark; }
+                        else if (within == CaveKind.Ice) { if (lies > 0.6f) col = lies > 0.7f ? RimeLight : Rime; }
+                        else if (fiery)
+                        {
+                            // Veins that open and close along their way, dark for long stretches between
+                            float vein = MathF.Abs(lies - 0.5f), open1 = (moss.At(gx / 3.4f, gy / 3.4f) - 0.5f) * 0.09f;
+                            if (vein < MathF.Min(0.006f, open1)) col = Ember; else if (vein < MathF.Min(0.016f, open1 * 2.2f)) col = EmberEdge;
+                        }
+                        else if (within is CaveKind.Crystal or CaveKind.Earth && GroundBaker.Rand01(ax / 2, ay / 2, 687) < (lies - 0.52f) * 0.14f)
+                            col = within == CaveKind.Earth ? Ore : GemLight;
+                    }
+                    else if ((damp || fiery) && Kinds[k].Type == TileType.CaveFloor && mask[i] > 0.85f)
+                    {
+                        float soaked = pool.At(gx / 2.1f, gy / 2.1f);
+                        if (damp && soaked > 0.64f) col = soaked > 0.72f ? CavePoolLight : soaked > 0.655f ? CavePool : Kinds[k].Rim;
+                        // The cracks of a cave of fire glow from beneath: a line where the noise is at its middle, broken along its way
+                        if (fiery && moss.At(gx / 2.6f, gy / 2.6f) > 0.46f)
+                        {
+                            float vein = MathF.Abs(soaked - 0.5f);
+                            if (vein < 0.006f) col = Ember; else if (vein < 0.018f) col = EmberEdge;
+                        }
+                    }
+                    else if (mouths != null && Kinds[k].Type is TileType.CaveMouth or TileType.ForestMouth)
+                    {
+                        int depth = MouthDepth(mouths, tw, x, y);
+                        foreach (var (to, stone, leaves) in MouthSteps)
+                            if (depth < to) { col = Kinds[k].Type == TileType.CaveMouth ? stone : leaves; break; }
+                    }
                 }
 
-                if (path != null && path[i] >= 0.5f)
+                if (gap == -1) col = Path;
+                else if (path != null && path[i] >= 0.5f)
                 {
                     // Rounded path with a one-texel rim, a light inner line on the lit (north/west) side and flat shade patches
                     col = worn.At(gx / 2.6f, gy / 2.6f) > 0.62f ? PathWorn : Path;
                     bool inner = !Inside(path, x - 2, y) || !Inside(path, x, y - 2);
-                    if (Edge(path, x, y)) col = PathRim;
+                    // (no rim where it runs out into a beach: a line across the sand)
+                    if (sandy && open) { }
+                    else if (Edge(path, x, y)) col = PathRim;
                     else if (inner) col = PathLight;
                 }
 
@@ -266,8 +422,9 @@ internal static class PixelGround
                 if (wm > 0.3f && wm < 0.5f)
                 {
                     bool inMap = map.InBounds(x / T + originX, y / T + originY);
-                    col = inMap && !sandy ? Stone : Sand;
+                    col = inMap && !sandy ? Stone : open ? SandWet : Sand;
                 }
+                else if (sandy && open && wm > 0.05f && wm <= 0.3f && SameColor(col, Sand) | SameColor(col, SandLight)) col = SandWet;
                 c.SetRaw(x, y, col);
             }
 
@@ -290,6 +447,20 @@ internal static class PixelGround
                 }
                 ShoreStones(c, water, w, ox, oy, sx, sy);
             }
+
+        // Round a cave's water the stones are the cave's own
+        if (hewn is { } round && water != null)
+        {
+            var s = CaveKinds.StoneOf(round);
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    if (water[y * w + x] <= 0f) continue;
+                    var old = c.Get(x, y);
+                    if (SameColor(old, Stone)) c.SetRaw(x, y, s.Patch);
+                    else if (SameColor(old, StoneLight)) c.SetRaw(x, y, s.FaceLit);
+                }
+        }
 
         // (Without water there is only the canvas's own outermost texel to paint, which a chunk's border cuts off)
         waterMask = water != null || pad == 0 ? PaintWater(c, map, originX, originY, water ?? new float[w * h], w, h) : null;
@@ -336,7 +507,7 @@ internal static class PixelGround
                         var n = TypeAt(tx + dx, ty + dy);
                         return n is null or TileType.Paving or TileType.Stairs or TileType.Planks or TileType.Walkway or TileType.Signpost || IsBuilding(tx + dx, ty + dy);
                     }
-                    bool paving = t == TileType.Paving;
+                    bool paving = t == TileType.Paving || open && IsBuilding(tx, ty) && FootOf(tx, ty) == TileType.Paving;
                     if (t == TileType.Signpost)
                     {
                         int beside = 0;
@@ -344,9 +515,12 @@ internal static class PixelGround
                             if (TypeAt(tx + dx, ty + dy) == TileType.Paving) beside++;
                         paving = beside >= 2;
                     }
-                    if (paving) PaintPaving(c, tx * T, ty * T, tx + seedX, ty + seedY, Paved(-1, 0), Paved(1, 0), Paved(0, -1), Paved(0, 1));
+                    if (paving) PaintPaving(c, tx * T, ty * T, tx + seedX, ty + seedY, Paved(-1, 0), Paved(1, 0), Paved(0, -1), Paved(0, 1),
+                        open ? PavingLook.Of(map.AreaAt(tx + originX, ty + originY)?.Key) : null);
                 }
             }
+        // Where the ground drops away its brink catches the light, and the ground at the foot of a face lies in its shade
+        if (open && map.HasRelief) PaintBrinks(c, map, originX, originY, tw, th);
         // A cave that is a building is built, tile for tile with straight edges, as decks and paving are (plan 20, wave 77;
         // style guide, "Caves that are built"): its floor, its sound floor and the top of its rock in its own look
         if (cave && map.CaveLook != CaveLook.Rock)
@@ -354,6 +528,17 @@ internal static class PixelGround
                 for (int tx = 0; tx < tw; tx++)
                     if (GroundAt(tx, ty) is TileType built && built is TileType.CaveFloor or TileType.Paving or TileType.CaveWall)
                         BuiltArt.PaintGround(c, tx * T, ty * T, tx + originX, ty + originY, map.CaveLook, built);
+        // The floors of ruins are flagstones and a timber tower's are boards, tile for tile (style guide, "Caves", "Kinds of cave")
+        // and what the original lays in tiles in any other is flagged in the cave's own stone
+        if (hewn is { } floors)
+            for (int ty = 0; ty < th; ty++)
+                for (int tx = 0; tx < tw; tx++)
+                    if (GroundAt(tx, ty) is TileType laid && (laid == TileType.Paving || laid == TileType.CaveFloor && floors is CaveKind.Ruin or CaveKind.Timber))
+                    {
+                        if (floors is not (CaveKind.Ruin or CaveKind.Timber)) BuiltArt.PaintFlags(c, tx * T, ty * T, tx + originX, ty + originY, CaveKinds.StoneOf(floors));
+                        else if (hewn == CaveKind.Ruin) BuiltArt.PaintGround(c, tx * T, ty * T, tx + originX, ty + originY, CaveLook.Ruins, laid);
+                        else BuiltArt.PaintBoards(c, tx * T, ty * T, tx + originX, ty + originY, laid == TileType.Paving);
+                    }
         // A GBA spin's arrows and stops, painted on the floor (plan 19 · K7; style guide, "Rooms", "Spin arrows")
         if (map.HasSpinStops)
             for (int ty = 0; ty < th; ty++)
@@ -408,21 +593,192 @@ internal static class PixelGround
     /// four a shade darker (chosen by the slab's place in the world), and a kerb along every side where the
     /// paving ends (<paramref name="west"/> and the rest say where it goes on).
     /// </summary>
-    internal static void PaintPaving(PixelCanvas c, int ox, int oy, int seedX, int seedY, bool west, bool east, bool north, bool south)
+    /// <param name="look">How the place's paving is laid out (style guide, "Livelier land"); null is plain slabs, a room's.</param>
+    internal static void PaintPaving(PixelCanvas c, int ox, int oy, int seedX, int seedY, bool west, bool east, bool north, bool south, PavingLook? look = null)
     {
-        const int slab = 16;
-        for (int y = 0; y < T; y++)
-            for (int x = 0; x < T; x++)
-            {
-                int sx = seedX * (T / slab) + x / slab, sy = seedY * (T / slab) + y / slab;
-                bool joint = x % slab == slab - 1 || y % slab == slab - 1;
-                c.SetRaw(ox + x, oy + y, joint ? PavingJoint : GroundBaker.Rand01(sx, sy, 191) < 0.25f ? PavingAlt : Paving);
-            }
+        if (look is { Ancient: true }) PaintAncient(c, ox, oy, seedX, seedY);
+        else PaintSlabs(c, ox, oy, seedX, seedY, look);
 
         if (!north) { c.Rect(ox, oy, T, 2, Kerb); c.HLine(ox, oy + 2, T, KerbLight); }
         if (!south) { c.Rect(ox, oy + T - 2, T, 2, Kerb); c.HLine(ox, oy + T - 3, T, KerbLight); }
         if (!west) { c.Rect(ox, oy, 2, T, Kerb); c.VLine(ox + 2, oy, T, KerbLight); }
         if (!east) { c.Rect(ox + T - 2, oy, 2, T, Kerb); c.VLine(ox + T - 3, oy, T, KerbLight); }
+    }
+
+    /// <summary>
+    /// How a place's paving is laid out (style guide, "Livelier land"): the stone of its courses, one of six muted tones by
+    /// the area's key, or the ancient floor of Spear Pillar and the Hall of Origin.
+    /// </summary>
+    internal sealed record PavingLook(Color Course, bool Ancient = false)
+    {
+        /// <summary>Every so many tiles a course runs each way.</summary>
+        public const int Every = 6;
+
+        private static readonly PavingLook[] Courses =
+        {
+            new(new Color(204, 194, 176, 255)), new(new Color(180, 188, 204, 255)), new(new Color(206, 190, 184, 255)),
+            new(new Color(188, 200, 188, 255)), new(new Color(204, 192, 200, 255)), new(new Color(180, 198, 206, 255))
+        };
+
+        private static readonly PavingLook Old = new(new Color(170, 160, 164, 255), Ancient: true);
+
+        public static PavingLook Of(string? area)
+        {
+            if (string.IsNullOrEmpty(area)) return Courses[1];
+            if (area.StartsWith("spear_pillar", StringComparison.OrdinalIgnoreCase) || area.Equals("hall_of_origin", StringComparison.OrdinalIgnoreCase)) return Old;
+            // (a hash of its letters that is the same from run to run)
+            uint h = 2166136261;
+            foreach (char letter in area) h = (h ^ letter) * 16777619;
+            return Courses[(h >> 8) % (uint)Courses.Length];
+        }
+    }
+
+    private static int Mod(int a, int n) => ((a % n) + n) % n;
+
+    private static void PaintSlabs(PixelCanvas c, int ox, int oy, int seedX, int seedY, PavingLook? look)
+    {
+        const int slab = 16, each = T / slab;
+        for (int j = 0; j < each; j++)
+            for (int i = 0; i < each; i++)
+            {
+                int sx = seedX * each + i, sy = seedY * each + j, x0 = ox + i * slab, y0 = oy + j * slab;
+                bool alt = GroundBaker.Rand01(sx, sy, 191) < 0.25f;
+                bool runsDown = look != null && Mod(sx, PavingLook.Every * each) == 0, runsAcross = look != null && Mod(sy, PavingLook.Every * each) == 0;
+                bool course = runsDown || runsAcross;
+                var stone = course ? alt ? PixelCanvas.Mix(look!.Course, PavingJoint, 0.18f) : look!.Course : alt ? PavingAlt : Paving;
+                for (int y = 0; y < slab; y++)
+                    for (int x = 0; x < slab; x++)
+                        c.SetRaw(x0 + x, y0 + y, x == slab - 1 || y == slab - 1 ? PavingJoint : stone);
+                if (look == null) continue;
+                if (runsDown && runsAcross)
+                {
+                    // Where two courses cross, a lozenge of the paving's own pale stone
+                    for (int y = -5; y <= 5; y++)
+                        for (int x = -5; x <= 5; x++)
+                            if (Math.Abs(x) + Math.Abs(y) is var d && d <= 5) c.SetRaw(x0 + 7 + x, y0 + 7 + y, d == 5 ? Kerb : KerbLight);
+                }
+                else if (!course && GroundBaker.Rand01(sx, sy, 193) < 1f / 16f) Crack(c, x0 + 3, y0 + 3 + (int)(GroundBaker.Rand01(sx, sy, 194) * 5), PavingJoint, sx, sy);
+            }
+    }
+
+    // A crack across a slab, six to ten texels, one of four: stepping down or up, with a branch or without
+    private static void Crack(PixelCanvas c, int x, int y, Color colour, int seedX = 0, int seedY = 0)
+    {
+        int length = 6 + (int)(GroundBaker.Rand01(seedX, seedY, 198) * 5), run = 2 + (int)(GroundBaker.Rand01(seedX, seedY, 199) * 3);
+        int way = GroundBaker.Rand01(seedX, seedY, 200) < 0.5f ? 1 : -1, from = way > 0 ? y : y + 3;
+        for (int i = 0; i < length; i++) c.SetRaw(x + i, from + way * (i / run), colour);
+        if (GroundBaker.Rand01(seedX, seedY, 201) < 0.5f) return;
+        int at = length / 2;
+        for (int i = 1; i <= 2; i++) c.SetRaw(x + at, from + way * (at / run) + way * i, colour);
+    }
+
+    /// <summary>One tile of an ancient floor: a slab 32 texels square, worn, with a carved line round every fourth and a crack here and there.</summary>
+    private static void PaintAncient(PixelCanvas c, int ox, int oy, int seedX, int seedY)
+    {
+        Color pale = new(206, 200, 196, 255), worn = new(194, 187, 186, 255), joint = new(160, 152, 158, 255), carved = new(170, 160, 164, 255);
+        var stone = GroundBaker.Rand01(seedX, seedY, 195) < 0.35f ? worn : pale;
+        for (int y = 0; y < T; y++)
+            for (int x = 0; x < T; x++)
+                c.SetRaw(ox + x, oy + y, x == T - 1 || y == T - 1 ? joint : stone);
+        c.HLine(ox, oy, T - 1, PixelCanvas.Light1(stone, 0.35f));
+        if (Mod(seedX + seedY * 2, 4) == 0)
+        {
+            // A carved square with its corners cut, and a small one within it
+            for (int i = 7; i <= T - 9; i++) { c.SetRaw(ox + i, oy + 5, carved); c.SetRaw(ox + i, oy + T - 7, carved); c.SetRaw(ox + 5, oy + i, carved); c.SetRaw(ox + T - 7, oy + i, carved); }
+            c.SetRaw(ox + 6, oy + 6, carved); c.SetRaw(ox + T - 8, oy + 6, carved); c.SetRaw(ox + 6, oy + T - 8, carved); c.SetRaw(ox + T - 8, oy + T - 8, carved);
+            for (int y = -4; y <= 4; y++)
+                for (int x = -4; x <= 4; x++)
+                    if (Math.Abs(x) + Math.Abs(y) == 4) c.SetRaw(ox + 15 + x, oy + 15 + y, carved);
+        }
+        else if (GroundBaker.Rand01(seedX, seedY, 196) < 0.2f)
+        {
+            Crack(c, ox + 4 + (int)(GroundBaker.Rand01(seedX, seedY, 202) * 12), oy + 6 + (int)(GroundBaker.Rand01(seedX, seedY, 197) * 16), joint, seedX, seedY);
+        }
+    }
+
+    // ------------------------------------------------------------------ brinks and mouths (style guide, "Livelier land")
+
+    private static int KindOf(TileType type)
+    {
+        for (int k = 0; k < Kinds.Length; k++) if (Kinds[k].Type == type) return k;
+        throw new ArgumentOutOfRangeException(nameof(type));
+    }
+
+    /// <summary>
+    /// For each tile of a mouth, how many texels lie between its south, west and east side and the open ground beyond the
+    /// mouth's last tile that way: a great many where that way ends in rock or trees. Null for every other tile.
+    /// </summary>
+    private static (int South, int West, int East)?[] MouthDepths(Map map, int tw, int th, int originX, int originY, Func<int, int, TileType?> typeAt)
+    {
+        const int shut = 10000;
+        var depths = new (int, int, int)?[tw * th];
+        for (int ty = 0; ty < th; ty++)
+            for (int tx = 0; tx < tw; tx++)
+            {
+                if (typeAt(tx, ty) is not (TileType.CaveMouth or TileType.ForestMouth)) continue;
+                int Way(int dx, int dy)
+                {
+                    for (int n = 1; n <= 3; n++)
+                    {
+                        if (typeAt(tx + dx * n, ty + dy * n) is TileType.CaveMouth or TileType.ForestMouth) continue;
+                        int mx = tx + dx * n + originX, my = ty + dy * n + originY;
+                        return map.InBounds(mx, my) && !map.IsSolid(mx, my) ? (n - 1) * T : shut;
+                    }
+                    return shut;
+                }
+                depths[ty * tw + tx] = (Way(0, 1), Way(-1, 0), Way(1, 0));
+            }
+        return depths;
+    }
+
+    private static int MouthDepth((int South, int West, int East)?[] mouths, int tw, int x, int y)
+    {
+        // (a texel the mask's rounded edge gives to the mouth beyond its own tiles is at the threshold)
+        if (mouths[y / T * tw + x / T] is not { } at) return 0;
+        return Math.Min(at.South + T - 1 - y % T, Math.Min(at.West + x % T, at.East + T - 1 - x % T));
+    }
+
+    /// <summary>How far the ground drops from a tile to the next for its edge to be a brink: what a slope no longer takes up.</summary>
+    public const float BrinkDrop = 0.7f;
+
+    /// <summary>
+    /// Where the ground drops away, two texels of light along the brink (south, east and west) or of shade (north, whose
+    /// face is never seen); and at the foot of a face to the north the ground in its shade, in two flat steps.
+    /// </summary>
+    private static void PaintBrinks(PixelCanvas c, Map map, int originX, int originY, int tw, int th)
+    {
+        Color rockLight = new(214, 206, 192, 255), rockLit = new(194, 185, 170, 255), rockShade = new(116, 108, 112, 255);
+        Color lawnLight = new(168, 226, 128, 255), lawnLit = new(134, 206, 110, 255), lawnShade = new(72, 146, 82, 255);
+        var foot = new Color(30, 60, 66, 255);
+        for (int ty = 0; ty < th; ty++)
+            for (int tx = 0; tx < tw; tx++)
+            {
+                int mx = tx + originX, my = ty + originY;
+                if (!map.InBounds(mx, my) || Relief.Deck(map, mx, my) != null || GroundBaker.IsWaterAt(map, mx, my)) continue;
+                var type = map.GetGroundTile(mx, my);
+                if (type is TileType.Stairs or TileType.CaveMouth or TileType.ForestMouth or TileType.Void) continue;
+                var (nw, ne, sw, se) = Relief.Corners(map, mx, my);
+                (float NW, float NE, float SW, float SE) To(int dx, int dy) => map.InBounds(mx + dx, my + dy) ? Relief.Corners(map, mx + dx, my + dy) : (nw, ne, sw, se);
+                var n = To(0, -1); var s = To(0, 1); var e = To(1, 0); var w = To(-1, 0);
+                int ox = tx * T, oy = ty * T;
+                bool green = type is TileType.Grass or TileType.FlowerGrass or TileType.TallGrass or TileType.Tree or TileType.TreeTrunk;
+                void Put(int x, int y, int row)
+                {
+                    var under = c.Get(ox + x, oy + y);
+                    c.SetRaw(ox + x, oy + y, type == TileType.Rock ? row == 0 ? rockLight : rockLit : green ? row == 0 ? lawnLight : lawnLit : PixelCanvas.Light1(under, row == 0 ? 0.5f : 0.25f));
+                }
+                if (MathF.Min(sw - s.NW, se - s.NE) >= BrinkDrop) for (int x = 0; x < T; x++) { Put(x, T - 1, 0); Put(x, T - 2, 1); }
+                if (MathF.Min(ne - e.NW, se - e.SW) >= BrinkDrop) for (int y = 0; y < T; y++) { Put(T - 1, y, 0); Put(T - 2, y, 1); }
+                if (MathF.Min(nw - w.NE, sw - w.SE) >= BrinkDrop) for (int y = 0; y < T; y++) { Put(0, y, 0); Put(1, y, 1); }
+                if (MathF.Min(nw - n.SW, ne - n.SE) >= BrinkDrop)
+                    for (int y = 0; y < 2; y++)
+                        for (int x = 0; x < T; x++)
+                            c.SetRaw(ox + x, oy + y, type == TileType.Rock ? rockShade : green ? lawnShade : PixelCanvas.Shadow(c.Get(ox + x, oy + y), 0.3f));
+                else if (MathF.Min(n.SW - nw, n.SE - ne) >= BrinkDrop)
+                    for (int y = 0; y < 7; y++)
+                        for (int x = 0; x < T; x++)
+                            c.SetRaw(ox + x, oy + y, PixelCanvas.Mix(c.Get(ox + x, oy + y), foot, y < 3 ? 0.28f : 0.14f));
+            }
     }
 
     /// <summary>
@@ -459,6 +815,7 @@ internal static class PixelGround
     {
         var surface = new bool[w * h];
         bool any = false;
+        var shoreLight = map.IsCave && !map.IsIndoors && map.CaveLook == CaveLook.Rock ? CaveKinds.StoneOf(CaveKinds.Of(map)).FaceLit : StoneLight;
         bool IsWater(int x, int y) => x < 0 || y < 0 || x >= w || y >= h || water[y * w + x] >= 0.5f;
 
         for (int y = 0; y < h; y++)
@@ -469,7 +826,7 @@ internal static class PixelGround
                 {
                     // The last texel of land before the water catches the light
                     if (IsWater(x, y + 1) || IsWater(x, y - 1) || IsWater(x - 1, y) || IsWater(x + 1, y))
-                        c.SetRaw(x, y, SameColor(c.Get(x, y), Sand) ? SandLight : StoneLight);
+                        c.SetRaw(x, y, SameColor(c.Get(x, y), Sand) || SameColor(c.Get(x, y), SandWet) ? SandLight : shoreLight);
                     continue;
                 }
 
@@ -478,7 +835,7 @@ internal static class PixelGround
                     if (!IsWater(x, y - d)) rows = d;
                 if (rows > 0)
                 {
-                    bool sand = SameColor(c.Get(x, y - rows), SandLight) || SameColor(c.Get(x, y - rows), Sand);
+                    bool sand = SameColor(c.Get(x, y - rows), SandLight) || SameColor(c.Get(x, y - rows), Sand) || SameColor(c.Get(x, y - rows), SandWet);
                     c.SetRaw(x, y, rows <= 2 ? (sand ? SandBankTop : BankTop) : (sand ? SandBankBase : BankBase));
                     continue;
                 }
@@ -931,6 +1288,29 @@ internal static class PixelGround
             BoxBlur(tmp, m, w, h, blur, horizontal: false);
         }
         return m;
+    }
+
+    /// <summary>
+    /// Makes a mask's edge wander: where it is neither in nor out, a noise of the place moves it up to some three texels either
+    /// way, so that what it bounds has a natural edge. Whole tiles inside and outside stay as they are.
+    /// </summary>
+    private static void Wander(float[]? mask, int w, int h, int seedX, int seedY, int salt)
+    {
+        if (mask == null) return;
+        for (int y = 0; y < h; y++)
+        {
+            float gy = y / (float)T + seedY;
+            int row = y * w;
+            for (int x = 0; x < w; x++)
+            {
+                float at = mask[row + x];
+                if (at is < 0.12f or > 0.88f) continue;
+                float gx = x / (float)T + seedX;
+                float noise = SoftCanvas.Noise(gx * 1.6f, gy * 1.6f, salt) * 0.6f + SoftCanvas.Noise(gx * 4.3f, gy * 4.3f, salt + 1) * 0.4f;
+                // (none at the middle of the slope's ends, or a break would show there)
+                mask[row + x] = at + (noise - 0.5f) * 1.15f * MathF.Min(1f, (0.5f - MathF.Abs(at - 0.5f)) * 5f);
+            }
+        }
     }
 
     [ThreadStatic] private static float[]? blurScratch;

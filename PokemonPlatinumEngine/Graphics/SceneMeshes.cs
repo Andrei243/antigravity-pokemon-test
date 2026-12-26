@@ -291,7 +291,7 @@ internal static class TreeModels
         float s = (0.92f + Rand(seedX, seedY, 3) * 0.16f) * scale;
         batches.For(SceneTextures.Bark).Cylinder(new(cx, y0, cz), 0.12f * scale, 0.08f * scale, 1.1f * s, 7, Color.White, cap: false);
 
-        var tint = PixelCanvas.Mix(season.PineFrom, season.PineTo, Rand(seedX, seedY, 4));
+        var tint = Groves.Drifted(PixelCanvas.Mix(season.PineFrom, season.PineTo, Rand(seedX, seedY, 4)), seedX, seedY);
         var b = batches.For(SceneTextures.Needles);
         (float BaseY, float ApexY, float R)[] tiers =
         {
@@ -304,11 +304,11 @@ internal static class TreeModels
             var (baseY, apexY, radius) = tiers[k];
             float h = (apexY - baseY) * s, r = radius * s;
             var apex = new Vector3(cx, y0 + apexY * s, cz);
-            // Lower tiers are a touch darker; everything sways a little, more toward the top
-            var tierColor = MeshBuilder.Scale(tint, 0.86f + k * 0.06f);
+            // Lower tiers are darker, so the tree is lit from above; everything sways a little, more toward the top
+            var tierColor = PixelCanvas.Mix(MeshBuilder.Scale(tint, 0.86f), Groves.Sunlit(tint), 0.12f + k * 0.14f);
             float sway = 0.12f + k * 0.08f;
             // Under snow the tip of each tier is white, and its rim keeps its green
-            var tip = snow ? new Color(250, 252, 255, 255) : PixelCanvas.Light1(tierColor, 0.15f);
+            var tip = snow ? new Color(250, 252, 255, 255) : PixelCanvas.Light1(tierColor, 0.3f);
 
             for (int i = 0; i < segments; i++)
             {
@@ -330,7 +330,8 @@ internal static class TreeModels
     /// <summary>Round broadleaf tree: a few leafy clumps on a short trunk.</summary>
     /// <param name="y0">The height of the ground the tree stands on.</param>
     /// <param name="season">A season's palette (plan 22 · U3): its crowns' tints, gold in autumn and snow in winter; null is the field's own.</param>
-    public static void Round(MeshBatches batches, float cx, float cz, int seedX, int seedY, float scale = 1f, bool soft = false, float y0 = 0f, SeasonPalette? season = null)
+    /// <param name="grove">The place's grove (style guide, "Livelier land"): some of its trees wear its colour.</param>
+    public static void Round(MeshBatches batches, float cx, float cz, int seedX, int seedY, float scale = 1f, bool soft = false, float y0 = 0f, SeasonPalette? season = null, Grove grove = Grove.None)
     {
         season ??= SeasonPalette.Default;
         if (soft)
@@ -342,7 +343,12 @@ internal static class TreeModels
         batches.For(SceneTextures.Bark).Cylinder(new(cx, y0, cz), 0.14f * scale, 0.1f * scale, 0.9f * s, 7, Color.White, cap: false);
 
         // The crown hangs low over a short trunk, so trees cut off by the top of the screen still read as foliage
-        var tint = PixelCanvas.Mix(season.RoundFrom, season.RoundTo, Rand(seedX, seedY, 4));
+        var tint = Groves.Drifted(PixelCanvas.Mix(season.RoundFrom, season.RoundTo, Rand(seedX, seedY, 4)), seedX, seedY);
+        if (grove != Grove.None && Rand(seedX, seedY, 14) < Groves.ShareOf(grove))
+        {
+            var (from, to) = Groves.CrownOf(grove);
+            tint = PixelCanvas.Mix(from, to, Rand(seedX, seedY, 15));
+        }
         LeafBall(batches, new Vector3(cx, y0 + 1.45f * s, cz), 0.74f * s, 0.86f * s, tint, 0.25f);
         LeafBall(batches, new Vector3(cx - 0.22f * scale, y0 + 2.05f * s, cz + 0.06f * scale), 0.5f * s, 0.58f * s, PixelCanvas.Light1(tint, 0.08f), 0.4f);
         LeafBall(batches, new Vector3(cx + 0.26f * scale, y0 + 1.85f * s, cz - 0.1f * scale), 0.46f * s, 0.52f * s, tint, 0.35f);
@@ -351,8 +357,11 @@ internal static class TreeModels
     /// <summary>A round clump of leaves: a solid core plus a cut-out shell for a leafy outline.</summary>
     private static void LeafBall(MeshBatches batches, Vector3 center, float radius, float height, Color tint, float sway)
     {
-        Icosphere.Add(batches.For(SceneTextures.Leaves), center, new Vector3(radius, height, radius) * 0.9f, MeshBuilder.Scale(tint, 0.8f), 0, 1.4f, sway);
-        Icosphere.Add(batches.For(SceneTextures.LeafShell), center, new Vector3(radius, height, radius) * 1.08f, tint, 1, 1.4f, sway);
+        // Lit from above: its foot is three fifths of its tint and bluer (style guide, "Livelier land")
+        var foot = new Color((int)(tint.R * 0.62f), (int)(tint.G * 0.68f), (int)(tint.B * 0.8f), 255);
+        var top = PixelCanvas.Mix(tint, Groves.Sunlit(tint), 0.62f);
+        Icosphere.Add(batches.For(SceneTextures.Leaves), center, new Vector3(radius, height, radius) * 0.9f, MeshBuilder.Scale(top, 0.86f), 0, 1.4f, sway, foot: MeshBuilder.Scale(foot, 0.86f));
+        Icosphere.Add(batches.For(SceneTextures.LeafShell), center, new Vector3(radius, height, radius) * 1.08f, top, 1, 1.4f, sway, foot: foot);
     }
 
     /// <summary>

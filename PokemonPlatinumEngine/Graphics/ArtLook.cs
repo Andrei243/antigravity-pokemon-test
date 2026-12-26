@@ -189,7 +189,11 @@ internal static class ArtLook
             BloomThreshold = 0.9f, BloomStrength = 0.2f, Saturation = 0.96f, Contrast = 1.06f,
             ShadowTint = V(0.86f, 0.9f, 1.12f), HighlightTint = V(1.06f, 1.0f, 0.9f), Vignette = 0.4f
         },
-        0f, 0.3f, NoSky);
+        // (what glows in a cave does at every hour: crystals, caps and torches throw their own light, style guide, "Caves")
+        CaveGlow, 0.3f, NoSky);
+
+    /// <summary>How strongly a cave's own lights shine, as street lamps do after dark.</summary>
+    public const float CaveGlow = 0.85f;
 
     /// <summary>How much of the sun gets through a kind of weather (style guide, "Life").</summary>
     public static float SunThrough(FieldWeather weather) => weather switch

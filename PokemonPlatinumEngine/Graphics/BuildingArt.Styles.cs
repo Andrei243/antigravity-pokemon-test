@@ -311,6 +311,11 @@ internal static partial class BuildingArt
             // The Battle Frontier's four halls, each its own (style guide, "Kinds of building"): a keep of grey stone
             // behind battlements with a turret at each front corner; a great hall of pale stone under gold; a works of
             // sheet metal with its stacks and a band of orange; and a white hall of glass with a band of magenta
+            // The station of Nimbasa's Ferris wheel (style guide, "The great wheel"): one low storey under a flat roof the wheel stands on
+            BuildingKind.Hall when b.Model == FerrisWheel.Model => block with
+            {
+                Wall = WallKind.PaleStone, Storeys = 1, Window = WindowKind.Shop, Band = true, Accent = Rgb(214, 84, 128), Portal = 84
+            },
             BuildingKind.Hall when b.Model == "d32_s01" => new BuildingStyle
             {
                 Wall = WallKind.Stone, Roof = RoofShape.Flat, RoofColor = FlatGrey, Storeys = 3, Window = WindowKind.Slit, Band = true,

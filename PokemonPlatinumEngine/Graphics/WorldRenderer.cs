@@ -777,7 +777,7 @@ public sealed partial class WorldRenderer
         var scenes = ScenesFor(map, camera.Target.X, camera.Target.Z, view, ahead);
 
         shaders.SetTime(time);
-        shaders.SetWind(Weathers.Wind(weather));
+        shaders.SetWind(Weathers.Wind(weather), !indoors && !map.IsCave && !map.IsVoid && !map.IsUnderwater ? 1f : 0f);
         if (!indoors) SceneTextures.AnimateWaterfall(Life.Now);
         // A room's machines show what the set pieces have come to (plan 09 · L12): every scene the room is drawn from.
         // A room of the GBA and DS imports is drawn a chunk at a time and has no scene of the whole, and told to that
@@ -788,7 +788,13 @@ public sealed partial class WorldRenderer
         sight = map.IsStreamed ? view : null;
         VerticalScale = vs;
         GatherActors(map, player, px, pz, groundY, lift, time);
-        foreach (var actor in actors) CharacterSprites.Prepare(context, actor.Rig, actor.Pose, actor.Yaw);
+        GatherWildlife(map, player, px, pz, hour);
+        int lifeBakes = 0;
+        for (int i = 0; i < actors.Count; i++)
+        {
+            actors[i] = actors[i].Posed(CharacterSprites.InTurn(actors[i].Rig, actors[i].Pose, actors[i].Yaw, ref lifeBakes));
+            CharacterSprites.Prepare(context, actors[i].Rig, actors[i].Pose, actors[i].Yaw);
+        }
         PreparePeople(camera, pitchDeg);
         foreach (var p in pokemon)
         {
@@ -886,6 +892,8 @@ public sealed partial class WorldRenderer
         DrawStrengthHoles(map, camera);
         DrawContactShadows(map, camera, player != null, px, pz, groundY, lift, player?.Afloat == true);
         DrawLife(map, camera, rig, upright: false);
+        DrawWild(map, camera, rig, flat: true);
+        DrawWheels(map, camera, rig, px, pz);
         DrawDoor(map);
         DrawThings(CharacterPass.Color);
         // Where the place's light is strongly coloured, people and Pokémon keep their own colours (style guide,
@@ -900,6 +908,8 @@ public sealed partial class WorldRenderer
         roomCards = false;
         if (indoors) shaders.SetUprightCards(0f, pitchDeg);
         DrawLife(map, camera, rig, upright: true);
+        DrawWild(map, camera, rig, flat: false);
+        DrawShapedLight(map, camera, px, pz);
         DrawBubbles(map, player, camera, rig, indoors, pitchDeg, vs);
         // The field's rules as layers, when a developer has turned any on (plan 16 · T18)
         if (Layers != DebugLayer.None || LastLayers != null) DrawDebugLayers(map, camera, view);
@@ -1027,6 +1037,7 @@ public sealed partial class WorldRenderer
 
     private void DrawWeather(int destWidth, int destHeight)
     {
+        if (livedIn) DrawAurora(destWidth, destHeight);
         if (weather == FieldWeather.Clear) return;
 
         // Mist takes the light of the scene it lies in; what falls catches a little more of it
@@ -1277,6 +1288,9 @@ public sealed partial class WorldRenderer
             Who = who;
             Sprite = sprite;
         }
+
+        /// <summary>The same person in another pose.</summary>
+        public Actor Posed(CharacterPose pose) => new(Rig, Feet, Yaw, pose, Over, Who, Sprite, Seating, Drawn, Floor);
     }
 
     private readonly List<Actor> actors = new();
@@ -1436,12 +1450,19 @@ public sealed partial class WorldRenderer
             float jump = Acted(ref pose, npc.Gesture, npc.GestureAge, npc.Mood);
             // Their mouth opens with the syllables of their voice (plan 26 · V6)
             pose.MouthOpen = ReferenceEquals(npc, Talking);
-            // The small life of someone standing about, and a hand that goes with their words (a grown rig's alone)
+            // The small life of someone standing about, and a hand that goes with their words (a grown rig's alone); a
+            // chibi one is its sprites, which have a glance and what the hands do in two steps each, and shows none in a talk
             if (GrownField)
             {
                 pose.Talking = ReferenceEquals(npc, Saying);
                 pose.Gaze = pose.Talking || npc.Gesture != null ? Vector2.Zero : IdleActs.Glance(seed, time);
                 if (!InTalk) (pose.Idle, pose.IdleShare) = IdleActs.At(seed, time);
+            }
+            else if (!InTalk && npc.Gesture == null && npc.WalkBlend < 0.5f)
+            {
+                pose.Gaze = IdleActs.Glance(seed, time);
+                // (whoever serves at a counter keeps their hands to it)
+                if (!npc.IsHealingNurse && !npc.IsPokeMartClerk) (pose.Idle, pose.IdleShare) = IdleActs.At(seed, time);
             }
             if (npc.HasSpottedPlayer && npc.ExclamationTimer > 0f)
             {
@@ -2313,6 +2334,9 @@ public sealed partial class WorldRenderer
                     npc.IsItemBall ? 0.6f : npc.IsObstacle ? 0.85f : npc.IsPokemon ? 0.75f : 1f);
             }
         }
+        // The small Pokémon about (style guide, "Livelier land"); a fish over the water has none
+        foreach (var c in about)
+            if (!float.IsNaN(c.Floor)) Blob(c.At.X, c.At.Z + 0.02f, c.Floor, 0.6f);
         if (withPlayer && Seen(null) && !UnderALowDeck(px, pz, playerGround, playerAfloat))
             Blob(px + NudgeOf(null), pz + 0.02f, playerGround, 1f - Math.Clamp(lift * 0.8f, 0f, 0.5f));
 

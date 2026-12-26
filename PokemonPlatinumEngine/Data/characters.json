@@ -58,7 +58,7 @@
     // Veilstone's: short pink hair, a fighter's white top with a blue sash, and bare feet
     "maylene": { "manner": "Akimbo", "hairColor": "#ec84a8", "top": "#f6f6fa", "accent": "#4068c4", "bottom": "#4068c4", "shoes": "#f0ceb2", "eyes": "#964664", "shorts": true, "shortSleeves": true, "lashes": true, "blush": true, "height": 0.96 },
     // Her black belts: close-cropped dark hair under a white headband (since plan 11 · C2), a white training jacket and trousers, the black belt, bare feet
-    "blackbelt": { "manner": "Crossed", "hairColor": "#2c282e", "hat": "Headband", "hatColor": "#f6f6f2", "hatBand": "#f6f6f2", "top": "#f4f4f0", "accent": "#242228", "bottom": "#ecece6", "shoes": "#deac84", "eyes": "#3c322c", "build": "Adult", "bushyBrows": true, "height": 1.06 },
+    "blackbelt": { "manner": "Crossed", "hairColor": "#2c282e", "hat": "Headband", "hatColor": "#f6f6f2", "hatBand": "#f6f6f2", "top": "#e2ebfc", "accent": "#242228", "bottom": "#d8e2f6", "shoes": "#deac84", "eyes": "#3c322c", "build": "Adult", "bushyBrows": true, "height": 1.06 },
     // Team Galactic's grunts (plan 02 · S5): our own take, teal hair cut in a bowl (since plan 11 · C2, which made the cut) and a pale grey uniform with a dark collar and the team's mark
     "grunt": { "hairColor": "#40969e", "hair": "Bowl", "top": "#d0d4de", "accent": "#383c50", "bottom": "#969cac", "shoes": "#343642", "galacticMark": true, "build": "Adult" },
     // Team Galactic's Commander met at the Valley Windworks (plan 02 · S6): our own take, short crimson hair and the team's pale uniform, its dark collar and a short grey skirt

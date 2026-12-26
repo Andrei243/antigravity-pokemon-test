@@ -156,7 +156,10 @@ internal static partial class BuildingModels
             }
             else if (bays[i] == BuildingArt.BayKind.Window && s.Window != WindowKind.None)
             {
-                LightPool(kit, windowPools, cx, zF, 70, 66);
+                // A row of windows lies on one another's light: each gives less where its neighbours are lit too, or the ground
+                // under a long front burns out to a blank
+                bool Lit(int k) => k >= 0 && k < bays.Length && bays[k] == BuildingArt.BayKind.Window;
+                LightPool(kit, windowPools, cx, zF, 70, 66, PoolShare((Lit(i - 1) ? 1 : 0) + (Lit(i + 1) ? 1 : 0)));
             }
         }
     }
@@ -847,14 +850,18 @@ internal static partial class BuildingModels
         kit.Mark(x + 6, wallTop + height, z + 6);
     }
 
+    /// <summary>How much of its light a window lays on the ground, by how many of its two neighbours are windows too.</summary>
+    public static float PoolShare(int neighbours) => neighbours switch { 0 => 1f, 1 => 0.62f, _ => 0.42f };
+
     /// <summary>
     /// Light spilling onto the ground in front of a wall after dark: <paramref name="width"/> texels wide at the
-    /// wall, <paramref name="depth"/> deep, brightest at the wall.
+    /// wall, <paramref name="depth"/> deep, brightest at the wall; <paramref name="share"/> of its full strength.
     /// </summary>
-    public static void LightPool(KitBuilder kit, MeshBuilder pools, float cx, float wallZ, float width, float depth)
+    public static void LightPool(KitBuilder kit, MeshBuilder pools, float cx, float wallZ, float width, float depth, float share = 1f)
     {
         const float lift = 0.03f;
-        var level = new Color(200, 200, 200, 255);
+        byte lit = (byte)MathF.Round(200 * share);
+        var level = new Color(lit, lit, lit, (byte)255);
         Vector3 P(float x, float z) => kit.Origin + new Vector3(x * KitBuilder.Texel, lift, z * KitBuilder.Texel);
         pools.Quad(P(cx - width / 2, wallZ + depth), P(cx + width / 2, wallZ + depth), P(cx + width / 2, wallZ), P(cx - width / 2, wallZ),
             new(0, 1), new(1, 1), new(1, 0), new(0, 0), level, Vector3.UnitY);

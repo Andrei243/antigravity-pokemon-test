@@ -90,6 +90,16 @@ uniform float uprightBase;
 uniform float wind;
 // 1 under the options' REDUCE MOTION (plan 12 · Q9): nothing sways. Nought, as an unset uniform is, sways as ever
 uniform float still;
+// 1 in the grid's field in the open (style guide, ""Livelier land""), nought in every other picture: a front of wind crosses
+// the land every five and a half seconds, eighteen tiles from crest to crest
+uniform float fieldWind;
+
+float WindFront(vec3 p)
+{
+    if (fieldWind <= 0.0 || still >= 1.0) return 0.0;
+    float f = 0.5 + 0.5 * sin(p.x * 0.33 + p.z * 0.13 + 0.9 * sin(p.z * 0.23 + p.x * 0.05) - time * 1.15);
+    return f * f * f * fieldWind;
+}
 
 // Vertex alpha below 1 marks geometry that sways in the wind (grass tips, leaves). Only static scenery sways,
 // and scenery is drawn with an identity model matrix, so the world-space offset can be added in model space.
@@ -102,7 +112,7 @@ vec3 SwayOffset(vec3 p, float weight)
     float gust = 0.5 + 0.5 * sin(time * 0.52 - p.x * 0.11 - p.z * 0.045);
     gust *= gust;
     float strength = 0.75 + 0.6 * gust + wind * (0.6 + gust);
-    return vec3(sin(t) * 0.07 * strength + 0.05 * gust * (0.5 + wind), 0.0, cos(t * 0.83) * 0.035 * strength) * weight;
+    return vec3(sin(t) * 0.07 * strength + 0.05 * gust * (0.5 + wind) + 0.10 * WindFront(p), 0.0, cos(t * 0.83) * 0.035 * strength) * weight;
 }
 
 // Only what sways fully (grass and flowers, not leaves) parts: pushed outward and pressed down near a walker
@@ -128,7 +138,8 @@ void main()
     vec3 sway = SwayOffset(world, 1.0 - vertexColor.a) + PartOffset(world, 1.0 - vertexColor.a);
     vec3 n = normalize((matNormal * vec4(vertexNormal, 0.0)).xyz);
     fragTexCoord = vertexTexCoord;
-    fragColor = vec4(vertexColor.rgb, 1.0);
+    // (what sways brightens at its tips as the wind's front passes)
+    fragColor = vec4(vertexColor.rgb * (1.0 + 0.30 * WindFront(world) * (1.0 - vertexColor.a)), 1.0);
     fragMaterial = vertexTexCoord2;
     fragRest = vertexPosition;
     fragNormal = n;
@@ -765,6 +776,12 @@ void main()
     // Depth bands whose edges breathe by a texel
     float breathe = sin(time * 0.9 + t.x * 0.11 + t.y * 0.17) * 1.2;
     vec3 color = dist + breathe < 7.0 ? shallow : dist + breathe < 20.0 ? middle : deep;
+    // Slow swells over the mid and the deep water, in three flat steps (style guide, ""Livelier land"")
+    if (dist + breathe >= 7.0)
+    {
+        float swell = sin(t.x * 0.022 + 1.5 * sin(t.y * 0.017 + time * 0.13) - time * 0.35) + 0.6 * sin(t.y * 0.031 - time * 0.21 + t.x * 0.007);
+        color = swell > 0.75 ? mix(color, shallow, 0.16) : swell < -0.8 ? mix(color, waveDark * 0.8, 0.22) : color;
+    }
     // (What is still the band's own colour once the marks are drawn takes the reflection: the marks lie over it)
     vec3 band = color;
 
@@ -780,6 +797,24 @@ void main()
         float dip = (f.x == o.x || f.x == o.x + len - 1.0) ? 1.0 : 0.0;
         if (f.y == o.y + dip) color = waveLight;
         else if (f.y == o.y + dip + 1.0) color = waveDark;
+    }
+
+    // Crests of broken light rolling in toward the shore, one every six seconds, turning to foam as they near it
+    if (dist > 9.0 && dist < 60.0)
+    {
+        // (bent by a third of a tile either way: a line that kept its distance from a straight shore drew a pool's own outline)
+        float bend = 6.0 * sin(t.x * 0.045 + 1.3 * sin(t.y * 0.03)) + 6.0 * sin(t.y * 0.05 + 1.1 * sin(t.x * 0.035) + 2.0);
+        float roll = (dist + bend) / 26.0 + time * 0.16;
+        float crest = floor(roll);
+        // (two texels thick, in short lengths with gaps between, each length of its own strength)
+        float piece = Hash(floor(vec2(t.x + 3.0 * crest, t.y) / 6.0) + crest);
+        if ((roll - crest) * 26.0 < 2.0 && piece > 0.5) color = mix(color, dist < 24.0 ? foamThin : waveLight, piece > 0.75 ? 0.75 : 0.4);
+    }
+    // Light on the bed of the shallows: a net a texel thick that wanders
+    else if (dist > 2.5 && dist < 8.0)
+    {
+        float net = sin(t.x * 0.42 + 1.7 * sin(t.y * 0.23 + time * 0.7)) + sin(t.y * 0.47 + 1.7 * sin(t.x * 0.19 - time * 0.6));
+        if (abs(net) < 0.13) color = mix(color, foam, 0.45);
     }
 
     // Foam: a line at the shore that laps in and out, and a broken one further out
@@ -1267,11 +1302,13 @@ void main()
     /// How much harder than a breeze the wind blows (0 calm, 1 a blizzard). The programs are shared, so every
     /// renderer sets it each frame: the battle has none.
     /// </summary>
-    public void SetWind(float extra)
+    /// <param name="field">1 where the wind's front crosses the land (the grid's field in the open: style guide, "Livelier land"); nought in every other picture.</param>
+    public void SetWind(float extra, float field = 0f)
     {
         foreach (var shader in FieldPrograms)
         {
             Set(shader, "wind", extra);
+            Set(shader, "fieldWind", field);
             // The sway stilled under the options' REDUCE MOTION (plan 12 · Q9), set with the wind by every renderer
             Set(shader, "still", Core.Accessibility.ReduceMotion ? 1f : 0f);
         }

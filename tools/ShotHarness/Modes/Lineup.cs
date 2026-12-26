@@ -63,7 +63,9 @@ partial class Harness
             ("Player", "Walk", 8), ("Player", "Run", 8), ("Player", "Idle", 2), ("Player", "Hop", 3), ("Player", "Wave", 6), ("Player", "Surprised", 6),
             ("Player", "Cheer", 6), ("Player", "Nod", 6), ("Rival", "Walk", 8), ("Lass", "Walk", 8), ("Rowan", "Walk", 8), ("Nurse", "Idle", 2),
             // The gestures a script plays on cue (plan 11 · C11)
-            ("Lass", "Bow", 6), ("Lass", "Shrug", 6), ("Lass", "Point", 6), ("Lass", "Laugh", 6)
+            ("Lass", "Bow", 6), ("Lass", "Shrug", 6), ("Lass", "Point", 6), ("Lass", "Laugh", 6),
+            // Standing about (style guide, "Sprites"): a glance and the six acts, each half done and done
+            ("Lass", "Glance", 4), ("Lass", "About", 12), ("Rowan", "About", 12), ("Youngster", "Glance", 4), ("Youngster", "About", 12)
         })
         {
             string name = $"38_sheet_{type.ToLowerInvariant()}_{anim.ToLowerInvariant()}";

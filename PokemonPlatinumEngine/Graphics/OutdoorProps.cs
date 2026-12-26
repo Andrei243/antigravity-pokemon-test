@@ -111,7 +111,9 @@ internal static class OutdoorProps
                     // In water a boulder stands on the bed, a little lower, inside its ring of foam
                     bool inWater = map.GetGroundTile(prop.X, prop.Y) == TileType.Water;
                     bool mirrored = (prop.X * 7 + prop.Y * 3) % 2 == 1;
-                    var art = kit.Face(mirrored ? "boulder.mirrored" : "boulder", 36, 30, c => PaintBoulder(c, mirrored));
+                    // (in a cave it is of the cave's own stone; style guide, "Caves", "Kinds of cave")
+                    CaveStone? hewn = map.IsCave && map.CaveLook == CaveLook.Rock ? CaveKinds.StoneOf(CaveKinds.Of(map)) : null;
+                    var art = kit.Face(mirrored ? "boulder.mirrored" : "boulder", 36, 30, c => PaintBoulder(c, mirrored, hewn));
                     kit.Sprite(art, 16, 19, inWater ? -3 : 0);
                     break;
                 }
@@ -464,11 +466,11 @@ internal static class OutdoorProps
     /// A boulder with a smaller stone at its foot, 36 by 30: three flat shades, lightest on the upper left, with a
     /// crack running down from the top.
     /// </summary>
-    public static void PaintBoulder(PixelCanvas c, bool mirrored)
+    public static void PaintBoulder(PixelCanvas c, bool mirrored, CaveStone? stone = null)
     {
-        var light = Rgb(196, 192, 190);
-        var mid = Rgb(150, 146, 150);
-        var dark = Rgb(104, 100, 112);
+        var light = stone?.FaceLit ?? Rgb(196, 192, 190);
+        var mid = stone?.Face ?? Rgb(150, 146, 150);
+        var dark = stone?.FaceDeep ?? Rgb(104, 100, 112);
 
         void Stone(float cx, float cy, float rx, float ry, float flatBelow)
         {
@@ -484,7 +486,7 @@ internal static class OutdoorProps
         Stone(28f, 23f, 6f, 5f, 27f);
 
         // The crack: short straight runs stepping to one side
-        var crack = Rgb(74, 70, 86);
+        var crack = stone?.FaceCrack ?? Rgb(74, 70, 86);
         int x0 = 17;
         for (int y = 5; y <= 17; y++)
         {

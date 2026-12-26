@@ -98,8 +98,8 @@ public static partial class WorldModels
         Built("c04_gym", BuildingKind.Gym, "Nimbasa City's Pokémon Gym, Elesa's, in the amusement park", Architecture.Funfair),
         Built("c04_poke01", BuildingKind.Shop, "a stall of Nimbasa's amusement park", Architecture.Funfair),
         Built("c04_poke02", BuildingKind.Shop, "a stall of Nimbasa's amusement park", Architecture.Funfair),
-        Built("c04_fwheel", BuildingKind.Hall, "the amusement park's Ferris wheel (a hall stands in until its wheel is drawn)", Architecture.Funfair,
-            sign: "FERRIS WHEEL", until: "plan 22 · U6, part b"),
+        Built("c04_fwheel", BuildingKind.Hall, "the station of the amusement park's Ferris wheel, which turns over its roof", Architecture.Funfair,
+            storeys: 1, sign: "FERRIS WHEEL"),
         Thing("c04_plant", PropType.Planter, "a planter of the amusement park"),
         // ---------------------------------------------------------------- the Desert Resort (d4_)
         Thing("d4_ruins", PropType.Outcrop, "ruins half buried in the Desert Resort's sand"),

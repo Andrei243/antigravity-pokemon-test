@@ -26,7 +26,7 @@ internal sealed record SeasonPalette(
     public static readonly SeasonPalette Default = new(
         Rgb(104, 190, 98), Rgb(120, 200, 102),
         new[] { Rgb(70, 150, 82), Rgb(88, 172, 90), Rgb(120, 200, 102), Rgb(160, 222, 122) },
-        new[] { Rgb(36, 110, 62), Rgb(62, 150, 78), Rgb(106, 196, 98), Rgb(170, 232, 130) },
+        new[] { Rgb(44, 122, 66), Rgb(76, 166, 82), Rgb(122, 206, 102), Rgb(188, 240, 140) },
         Rgb(58, 126, 82), Rgb(48, 124, 70),
         Rgb(96, 176, 104), Rgb(118, 192, 108),
         Rgb(104, 178, 118), Rgb(126, 196, 128),

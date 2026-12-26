@@ -23,12 +23,14 @@ internal static class SceneTextures
     public static void Warm()
     {
         ownerThread = Environment.CurrentManagedThreadId;
-        _ = White; _ = Bark; _ = Leaves; _ = LeafShell; _ = Needles; _ = TallGrass; _ = Kelp; _ = LawnTuft; _ = Flowers; _ = LedgeFace; _ = RockLedgeFace;
+        _ = White; _ = Bark; _ = Leaves; _ = LeafShell; _ = Needles; _ = TallGrass; _ = Kelp; _ = LawnTuft; _ = Flowers; _ = Reeds; _ = LilyPads; _ = LedgeFace; _ = RockLedgeFace;
         _ = BankFace; _ = RockFace; _ = PowerFace; _ = Waterfall; _ = IslandUnderside;
         _ = LeagueFace(LeagueArt.Stone.Slate); _ = LeagueFace(LeagueArt.Stone.Basalt); _ = LeagueFace(LeagueArt.Stone.Marble);
         _ = LeagueFace(LeagueArt.Stone.Sandstone); _ = RoomFace;
         _ = TimberFace; _ = CaveFace(CaveLook.Ruins); _ = CaveFace(CaveLook.Charred);
-        _ = LightPool; _ = LampGlow; _ = WindowLight;
+        _ = LightPool; _ = LampGlow; _ = SoftGlow; _ = WindowLight; _ = CragFace; _ = CragThings;
+        // The kinds of cave (style guide, "Caves", "Kinds of cave"): a face and a sheet of what stands there to each
+        foreach (var kind in Enum.GetValues<CaveKind>()) { _ = CaveRock(kind); _ = CaveThings(kind); _ = CaveLedge(kind); }
         // Unova's seasons' plants (plan 22 · U3): small sheets, made once, so a chunk baked in any season finds them
         foreach (var season in Enum.GetValues<Core.Season>())
         {
@@ -110,6 +112,12 @@ internal static class SceneTextures
     /// <summary>Kelp's fronds on the sea floor, repeating along a row (cut out by the field shader; plan 21 · H5).</summary>
     public static Texture2D Kelp => Get("kelp", NatureArt.Kelp, repeat: true);
 
+    /// <summary>Reeds standing in a marsh, two frames side by side (style guide, "Livelier land").</summary>
+    public static Texture2D Reeds => Get("reeds", NatureArt.Reeds, repeat: false);
+
+    /// <summary>Lily pads lying on still water, three clusters side by side.</summary>
+    public static Texture2D LilyPads => Get("lily_pads", NatureArt.LilyPads, repeat: false);
+
     /// <summary>A small clump of grass for scattering over lawns.</summary>
     public static Texture2D LawnTuft => Get("lawn_tuft", NatureArt.LawnTuft, repeat: false);
 
@@ -147,6 +155,19 @@ internal static class SceneTextures
     public static Texture2D TimberFace => Get("timber_face", BuiltArt.TimberFace, repeat: true);
 
     /// <summary>The face between the levels of a cave that is a building, in its look (plan 20, wave 77).</summary>
+    /// <summary>The face of a cliff in the open and what stands on its top and lies under trees (style guide, "Livelier land", "Crags and the edges of woods").</summary>
+    public static Texture2D CragFace => Get("crag_face", Crags.Face, repeat: true);
+    public static Texture2D CragThings => Get("crag_things", Crags.Things, repeat: false);
+
+    /// <summary>The face of a kind of cave's walls: natural rock, but for the ruins' and the timber tower's (style guide, "Caves", "Kinds of cave").</summary>
+    public static Texture2D CaveRock(CaveKind kind) => Get($"cave_rock_{kind}", () => kind == CaveKind.Ruin ? BuiltArt.Face(CaveLook.Ruins) : kind == CaveKind.Timber ? BuiltArt.TimberFace() : CaveArt.Face(kind), repeat: true);
+
+    /// <summary>The face of a ledge in a kind of cave, in its own stone.</summary>
+    public static Texture2D CaveLedge(CaveKind kind) => Get($"cave_ledge_{kind}", () => NatureArt.RockLedgeFace(CaveKinds.StoneOf(kind)), repeat: true);
+
+    /// <summary>What stands in a kind of cave, a cell to a thing (<see cref="CaveArt.Things"/>).</summary>
+    public static Texture2D CaveThings(CaveKind kind) => Get($"cave_things_{kind}", () => CaveArt.Things(kind), repeat: false);
+
     public static Texture2D CaveFace(CaveLook look) => Get($"cave_face_{look}", () => BuiltArt.Face(look), repeat: true);
 
     /// <summary>The face the floors of a room of the League stand on, in its stone (style guide, "The League's rooms").</summary>
@@ -191,6 +212,9 @@ internal static class SceneTextures
     public static Texture2D Life => Get("life", LifeArt.Atlas, repeat: false);
 
     /// <summary>The cells of the story's scene effects: bursts, beams, rifts, shadows, sparkles (<see cref="LifeArt.Scene"/>).</summary>
+    /// <summary>The field's wildlife (style guide, "Livelier land"): cells of 32 texels, tinted as they are drawn.</summary>
+    public static Texture2D Wildlife => Get("wildlife", WildlifeArt.Atlas, repeat: false);
+
     public static Texture2D Effects => Get("scene_fx", LifeArt.Scene, repeat: false);
 
     /// <summary>
