@@ -127,6 +127,17 @@ public sealed class BattleRandom : Random
     /// <summary>Where the generator stands now; <see cref="Resume"/> carries on from it.</summary>
     public uint State => state;
 
+    /// <summary>
+    /// Stands the generator at another state and gives back where it stood: for whoever must roll with dice of their own
+    /// through what asks the battle's (plan 49 · LB3's pilot of the player's side), who puts it back as they are done.
+    /// </summary>
+    internal uint StandAt(uint other)
+    {
+        uint was = state;
+        state = other;
+        return was;
+    }
+
     /// <summary>How many numbers have been drawn, forced rolls not counted.</summary>
     public long Drawn { get; private set; }
 

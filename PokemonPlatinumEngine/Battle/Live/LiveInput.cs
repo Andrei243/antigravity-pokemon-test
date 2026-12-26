@@ -31,12 +31,12 @@ public readonly record struct LiveInput
     public bool Run { get; init; }
 }
 
-/// <summary>What a mind has a Pokémon of the other side do in a tick: a way to walk (a thousand long, or none), a move told, a side-step, a switch.</summary>
-public readonly record struct LiveOrder(LivePoint Walk = default, int Move = 0, LivePoint? Dodge = null, int Switch = 0);
+/// <summary>What a mind has a Pokémon of the other side do in a tick: a way to walk (a thousand long, or none), a move told, a side-step, a switch, and, for a wild one, to be gone, which it is once it stands at the arena's edge.</summary>
+public readonly record struct LiveOrder(LivePoint Walk = default, int Move = 0, LivePoint? Dodge = null, int Switch = 0, bool Flee = false);
 
 /// <summary>
 /// Who thinks for the other side of a battle on the clock. It is asked once a tick, reads the battle and draws on its
-/// generator alone (<see cref="Sim.BattleCore.Random"/>, <see cref="Sim.RollKind.AiChoice"/>), so a battle's record needs nothing of it. Plan 49 · LB3 writes the game's.
+/// generator alone (<see cref="Sim.BattleCore.Random"/>, <see cref="Sim.RollKind.AiChoice"/>), so a battle's record needs nothing of it. The game's is <see cref="LiveMind"/>.
 /// </summary>
 public interface ILiveMind
 {

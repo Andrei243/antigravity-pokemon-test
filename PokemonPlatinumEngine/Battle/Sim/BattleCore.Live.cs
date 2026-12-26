@@ -442,6 +442,32 @@ public sealed partial class BattleCore
     /// <summary>How many PP more than its one a move aimed at the Pokémon in a place would cost in a turn (Pressure).</summary>
     internal int LivePressure(Place who) => At(who).IsActive ? BattleEffects.Of(At(who)).Sum(e => e.ExtraPpUsed) : 0;
 
+    // ---------------------------------------------------------------- what a mind asks (plan 49 · LB3)
+
+    /// <summary>Whether a move told now would wait to get ready first, as far as anyone can see: a Solar Beam doesn't in the sun. Nothing happens by asking.</summary>
+    internal bool LiveWaits(Move move) => TakesATurnToGetReady(move.Data) && !(EffectOf(move.Data).Charge is { NotInTheSun: true } && Field.WeatherInEffect == BattleWeather.Sun);
+
+    /// <summary>Whether the last move of the Pokémon in a place came to nothing, at or after a tick.</summary>
+    internal bool LiveFailedSince(Place who, int tick) => At(who).Pokemon is { } p && failedOnTurn.TryGetValue(p, out int failed) && failed >= tick;
+
+    /// <summary>Whether a move costs its user its life (Explosion).</summary>
+    internal static bool LiveCostsItsUser(MoveData move) => EffectOf(move).SelfKo;
+
+    /// <summary>Whether a wild Pokémon could run now: nothing binds it or holds it there (<see cref="Flee"/>).</summary>
+    internal bool LiveMayFlee(Place who)
+    {
+        var b = At(who);
+        return b.IsActive && !IsTrainerBattle && b.Volatile is { BindTurns: <= 0, TrappedBy: null, Ingrained: false, OctolockedBy: null } && TaleHolds(b, forRunning: true) == null;
+    }
+
+    /// <summary>A wild Pokémon runs, which ends the battle.</summary>
+    internal void LiveFlee(Place who)
+    {
+        BeginLiveAction();
+        Flee(At(who));
+        EndLiveAction();
+    }
+
     // ---------------------------------------------------------------- the trainer's hands
 
     /// <summary>Something from the bag, or a run; what refuses it in a turn refuses it here, and is handed back.</summary>

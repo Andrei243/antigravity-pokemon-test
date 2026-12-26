@@ -51,6 +51,16 @@ public sealed class LiveAct
         }
     }
 
+    /// <summary>How far a body must go by <see cref="WayOut"/> to have nothing of itself in the shape; none for one that is out of it.</summary>
+    internal int Within(LivePoint at, int radius)
+    {
+        if (!Holds(at, radius)) return 0;
+        if (Shape.Shape == LiveShape.Circle) return Shape.Half + radius - at.DistanceTo(Spot);
+        if (Shape.Shape == LiveShape.Round) return Shape.Half + radius - at.DistanceTo(From);
+        var off = at - From;
+        return Shape.Half + radius - (int)(Math.Abs((long)off.X * Way.Z - (long)off.Z * Way.X) / 1000);
+    }
+
     /// <summary>The shortest way out of the shape from a point in it: across a band, away from a circle's middle.</summary>
     public LivePoint WayOut(LivePoint at)
     {
@@ -203,6 +213,7 @@ public sealed class LiveBattle
             var places = Core.At(Foe).IsActive && Core.At(Mine).IsActive && Core.EffectiveSpeed(Core.At(Foe)) > Core.EffectiveSpeed(Core.At(Mine)) ? new[] { Foe, Mine } : new[] { Mine, Foe };
             foreach (var place in places) Move(place, place == Mine ? Beside() : order.Walk);
             foreach (var place in places) if (!IsOver) CallBack(place);
+            if (order.Flee && !IsOver) RunOff();
             foreach (var place in places) if (!IsOver && BodyOf(place).Act is { } aims) Aim(aims);
             foreach (var place in places) if (!IsOver && BodyOf(place).Act is { } act && act.LandsAt <= Tick) Land(act);
         }
@@ -367,6 +378,8 @@ public sealed class LiveBattle
         if (IsDrowsy(walker)) share = share * LiveNumbers.DrowsyPace / 100;
         return Math.Max(1, (int)((long)plain * share / 100_000));
     }
+
+    internal int PaceOf(Place place) => Pace(Core.At(place));
 
     private void Shift(LiveBody body, LivePoint way, int by)
     {
@@ -619,6 +632,14 @@ public sealed class LiveBattle
     }
 
     // ---------------------------------------------------------------- coming and going
+
+    /// <summary>A wild Pokémon that has made it to the arena's edge is gone, unless something holds it: until then the player has time to hold, fell or catch it.</summary>
+    private void RunOff()
+    {
+        if (Core.IsTrainerBattle || !Core.At(Foe).IsActive || FoeBody.Act != null || Tick < FoeBody.HeldUntil || !Core.LiveMayFlee(Foe)) return;
+        if (FoeBody.At.DistanceTo(default) < Arena.Radius - FoeBody.Radius - LiveNumbers.EdgeOfTheArena) return;
+        Core.LiveFlee(Foe);
+    }
 
     /// <summary>A Pokémon called back is gone once its half second is up, and the one called for is out.</summary>
     private void CallBack(Place place)

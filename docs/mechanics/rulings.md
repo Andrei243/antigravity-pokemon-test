@@ -15108,7 +15108,7 @@ fighter's song. The files are `Data/music/paldea/<name>.mml`; until one is writt
   met in another region brings what their class brings there, and no other region changes. The song is the same when a
   lost battle is tried again, a battle put down is taken up, or a recording is watched.
 
-## Battles in real time (2026-12-24, plan 49 · LB1; 2026-12-26, LB2)
+## Battles in real time (2026-12-24, plan 49 · LB1; 2026-12-26, LB2 and LB3)
 
 A battle on the clock (`Battle/Live/LiveBattle.cs`) is ours: nothing of Legends: Z-A is read, no number and no line. It
 runs only where a session of plan 49 starts one (none does yet), under the modern rules, one against one, in no facility,
@@ -15243,6 +15243,59 @@ Flying type isn't hurt by it.
 - **Speed** is the pace alone. In a **Trick Room** each walks at the other's.
 - **PP**: a foe's Pressure is a quarter more cooldown on a move aimed at it, Spite six seconds more on the foe's last move, a Grudge fifteen on the move that felled its holder.
 
+### Four of LB2's calls, confirmed
+
+The user confirmed them on 2026-12-26: they are rulings now, no longer a session's reading.
+
+1. **The one-hit knockouts always land** on whoever is in their shape at their user's level or under it, for four seconds of wind-up and thirty away.
+2. **Confusion never hurts its own Pokémon**: it sends moves astray.
+3. **Sleep slows and doesn't stop**: a hit wakes, and a turn of it is three seconds.
+4. **Sky Drop carries nobody.**
+
+### The minds (LB3)
+
+`Battle/Live/LiveMind.cs` thinks for the other side, and through `LivePilot` for the player's where a tool or a test plays it. Ours, over the
+turn-based AI's own reckoning. Every choice is a `RollKind.AiChoice` on the battle's generator, made once for the thing it is about (a wind-up read, a move picked, a hit
+taken), never once a tick, or one time in three would come to always. The pilot has dice of its own, so a battle it played is its record like any other.
+
+| Who | Reads a wind-up after | Gets out of, in a hundred | Its choice is clouded by up to | Waits between moves |
+| --- | --- | --- | --- | --- |
+| A wild Pokémon | 0.30 s | 5, and 1 more every 4 levels | 60 in a hundred | 0.5 to 1.5 s |
+| An alpha, a Rogue Mega | 0.23 | 30 more than that | 40 | 0.27 to 0.83 |
+| A trainer's | 0.23 | 20 more | 30 | 0.27 to 0.83 |
+| A Leader's, one of an Elite Four's, a Champion's, a rival's, a Commander's or their boss's, a Frontier Brain's | 0.17 | 35 more | 15 | 0.13 to 0.47 |
+
+Nobody gets out of more than 75 in a hundred. Reading takes time, so what is wound up in less (a Quick Attack) is read by nobody but the best, and hardly.
+
+- **Out of the way**: a wind-up it stands in is weighed once. It walks out if there is time, side-steps in the last eighth of a second if there isn't, and only side-steps what goes after it. A move that still gets ready has no shape to leave yet. In the middle of a move of its own it stands to it.
+- **What it uses**: of the moves that are back, the one worth most for its time. Worth is the turn-based AI's damage in hundredths of what the foe has left (a knockout 150), or what the move gives: a condition 24, a stat or anything else 14 (4 less for each stage it has), healing six tenths of what is missing from 35 in a hundred missing on, a guard 40 and only with something coming. The AI's routines (the trainer's own, the plainest for a wild Pokémon) add 3 a point, and what they mark down by 8 or more as failing is worth nothing. Time is the walk, the getting ready, the wind-up and the way there, and the third of a second after.
+- **How likely it lands** counts as well: 95 in a hundred, 24 less for each second its shape is there to be read (never under 10), 85 for one that goes after its target, and 95 at a foe that is frozen, held or in the middle of a move longer than it. So a knockout's four seconds are kept for a foe that can't get away.
+- **A foe up in the air, underground or behind a guard** is waited for.
+- **What came to nothing** (a terrain that is there already, an ability that can't be copied) is left alone for fifteen seconds, since the turn-based AI has no word for most later moves; Sucker Punch waits for an attack being wound up.
+- **Nothing worth using**: it waits for what is; with nothing of its own ever worth anything against this foe, it uses any.
+- **Where it stands**: at the reach of the move it has picked; with all away, at that of the next to come back, between 1.8 and 4.8 m, going round the other at a third of its pace. It never backs off: one that did was never caught by anybody slower. A wind-up that has it and that it won't get out of finds it standing.
+- **A trainer calls back** whom the turn-based AI's switching routine would (its rolls too), asked as a new foe comes out and after each move that hits, not every tick. A trainer whose Pokémon hasn't brought its foe any lower for twenty seconds sends the one that AI would after a faint, or two that can't hurt each other would stand there with a bench behind them. After a faint it is that AI's choice as it was.
+- **A shy wild Pokémon runs.** Shy is what the open maps call shy (`Data/open-wild.json`), so the two agree. Hit and left under 40 in a hundred of its HP, it makes for the arena's edge one time in two, and is gone as it gets there: until then it can be held (Mean Look, a binding move), felled or caught. No alpha, Rogue Mega or legendary Pokémon runs, and no trainer's.
+- **A trainer's bag** isn't opened on the clock yet: no trainer of the era has anything in theirs.
+
+### How long a battle is, and what would never end (LB3)
+
+Two minds, two of the city's Pokémon with what they know by level, two hundred battles of each kind (`LIVE_LENGTHS=<file> dotnet test PokemonPlatinumTests --filter ABlowNorASiege` writes the table again), in seconds:
+
+| | Level 15 | 30 | 50 | 80 |
+| --- | --- | --- | --- | --- |
+| A wild one: mean (median; one in ten under, one in ten over) | 7.5 (6.6; 2.8, 13.4) | 7.7 (5.8; 2.0, 13.3) | 6.4 (4.2; 1.6, 13.4) | 5.9 (3.6; 1.5, 12.8) |
+| A trainer's one | 7.7 (6.4; 2.5, 14.2) | 7.1 (6.1; 2.0, 14.5) | 6.5 (4.1; 1.4, 12.1) | 5.7 (3.2; 1.4, 13.8) |
+| Three against three | 28.7 (27.2; 15.3, 39.9) | 26.1 (23.6; 14.4, 40.7) | 23.6 (20.6; 11.2, 37.2) | 22.1 (19.3; 11.5, 36.5) |
+
+**Nothing was retuned**: whether that is too short is the user's to say. What was tried and put back: cooldowns half as long again move the mean by about a sixth (a wild one at level 50: 7.4) and
+the short battles not at all (the median stays 4.2, one in ten stays under 1.6), because those are over before a move has come back; every move's damage at six tenths
+moves both (10.2, the median 7.5, one in ten under 2.9). So the number to move, if one is, would be a share of damage of the clock's own, about 60 in a hundred, which `LiveNumbers` doesn't have yet, and not `CooldownShare`.
+
+A shy one's flight ended two or three of the wild ones in a hundred.
+
+**One battle in 2,400 wasn't over in five minutes**: the last of each side a Ghost and a Normal type, with nothing left that touches the other. In turns PP runs out and they struggle; on the clock none is spent (decision 6). A player against a trainer's last Pokémon could be left so, with no way to run: it wants a rule before LB5.
+
 ### What does nothing here
 
 As in any battle of one against one, whatever is for a partner: Follow Me, Rage Powder, Helping Hand, Ally Switch, Coaching, Aromatic Mist, After You and Quash; Healer, Friend Guard, Telepathy, Symbiosis, Costar, Plus and Minus.
@@ -15254,9 +15307,9 @@ Instruct, Shell Trap and every other move of no Pokémon of the era have no row 
 Disobedience, locked hearts and the Mega gauge are LB5's; none of the other later mechanics is offered (so the turn's end's steps for a Dynamax, its G-Max fields and the masks have no seconds).
 The hand rows were set from what each move is and from where its effect is drawn, not from a picture: LB4 looks at each from its own camera.
 
-### The numbers to judge after LB3
+### The numbers to judge
 
-All in `Battle/Live/LiveTimes.cs`: the table of times above, the clock's own, and `LiveNumbers`: the rule's sizes and times; `CooldownShare` (100), which makes every battle longer or shorter by itself;
+All in `Battle/Live/LiveTimes.cs`, the minds' among them: the table of times above, the clock's own, and `LiveNumbers`: the rule's sizes and times; `CooldownShare` (100), which makes every battle longer or shorter by itself;
 the narrowest and the widest a shape gets (50, 150); hastened and held up (50, 150); the angle astray (60°); the drowsy's pace and cooldowns (60, 150); Pressure (25), Spite (6 s) and a Grudge (15 s). The hand rows' own are in the file.
 
 ## The title's two songs (2026-12-24)

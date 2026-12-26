@@ -126,9 +126,21 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 - **How long a battle is with this table**, by the tests' stand-in minds (a ready move drawn at random, two of the city's Pokémon with what they know by level, two hundred battles a level): on average 9.1 s at level 15, 8.6 at 30, 8.5 at 50 and 6.6 at 80, one in ten over in 2 to 3 s and one in ten past 13.5 to 17.6, with some eleven landings a battle, half to three quarters of them on the foe. That is LB0's finding still (8.5 s); whether it is too short is for the user on LB3's battles, and `CooldownShare` is the first thing to move.
 - **Owed**: to LB3, whole battles by two minds to judge them by (nothing here was tuned on one), and a mind that reads `Gathers`, `Follows` and a knockout's four seconds; to LB4, each move looked at from its camera beside its shape, the body of whoever a move `carries` drawn going, a shape that follows drawn following (`WindingUp.Follows`, `Laid`).
 
+**Confirmed by the user on 2026-12-26**: the one-hit knockouts always land at an equal or higher level, for their four seconds of wind-up and thirty away; confusion never hurts its own Pokémon; sleep slows rather than stops, a hit wakes, and a turn of it is three seconds; Sky Drop carries nobody.
+
 ### LB3 · The mind
 - `LiveMind` for wild Pokémon, alphas and trainers (decision 2's AI reuse); its dodges and switches; a wild Pokémon's flight.
 - Tests: two minds fight a hundred seeded battles headless and every battle ends; an alpha dodges more than a level-5 Pokémon; a trainer switches out of a bad matchup.
+
+### LB3 as built (2026-12-26)
+
+- **`Battle/Live/LiveMind.cs`**: `LiveMind` (the other side's `ILiveMind`), `LiveTemper` (how well a Pokémon is led: wild, alpha or Rogue Mega, a trainer's, a Leader's and their like) and `LivePilot`, the same mind for the player's side, given out as `LiveInput` with dice of its own, so its battles' records replay. The rulings, "The minds (LB3)", have its rules; its numbers are at the end of `LiveNumbers`.
+- **What it asks of the turn-based AI**: `AiThinking`'s routines, damage and chart for each move, and `TrainerAi.SwitchOnTheClock` (its switching routine, asked on a new foe and after each hit; after twenty seconds of getting nowhere another is sent anyway). In `AiThinking` a turn is read through the table of times on the clock and PP isn't asked for; turns are as they were (golden battles and both oracles unmoved).
+- **It reads `Gathers`, `Follows` and a knockout's four seconds** in what a move is worth, and in how it gets out of one.
+- **A wild Pokémon's flight** is an order (`LiveOrder.Flee`) the driver carries out only at the arena's edge, so it can still be held, felled or caught. Who is shy is `open-wild.json`'s.
+- **How long battles are**: about 6 to 8 s for one against one, 22 to 29 for three against three; half of those at level 50 and over are done in about four seconds, before cooldowns matter. The rulings' "How long a battle is" has the table and what was tried: longer cooldowns don't touch the short ones, a share of damage does. Nothing was retuned.
+- **For the user**: whether battles are too short (the number to move is a damage share of about 60 in a hundred, to be added); and what ends a battle neither side can win, now that no PP runs out (one in 2,400: the last of each side with nothing that touches the other).
+- **Left out**: a trainer's bag on the clock (no trainer of the era has anything in it) and the Mega press (LB5's). To LB6: `LivePilot` is there for the bot.
 
 ### LB4 · The face (2 sessions)
 - The arena, the follow camera, the HUD (style guide's section first), the input actions, the feed of lines, the sounds; every move of the era's learnsets looked at from the follow camera (the harness's new `live` mode, not part of `all`, boards of moves as `moves` makes them, `lv*`).
@@ -163,8 +175,8 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 
 - [x] LB0 The prototype (the gate): built and answered 2026-12-24 ("LB0 as built"; "Decisions for the user")
 - [x] LB1 The driver and the resolution entry point (2026-12-24, "LB1 as built")
-- [x] LB2 The moves' live table, conditions and abilities on the clock (2026-12-26, "LB2 as built"; owed: the numbers judged on LB3's battles, the shapes on LB4's camera)
-- [ ] LB3 The mind
+- [x] LB2 The moves' live table, conditions and abilities on the clock (2026-12-26, "LB2 as built"; owed: the shapes on LB4's camera)
+- [x] LB3 The mind (2026-12-26, "LB3 as built"; for the user: how long a battle is, and a battle neither side can win)
 - [ ] LB4 The face (2 sessions)
 - [ ] LB5 Into the era
 - [ ] LB6 The record, the tools and the budgets
