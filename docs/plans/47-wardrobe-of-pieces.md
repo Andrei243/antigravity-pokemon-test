@@ -648,7 +648,7 @@ the second is the two bags and the long skirt, **24 rows**.
 
 - **Rows sold before are what they were**: the Castelia Satchel, the Bundle Wrap and the Letter Bag are still backpacks.
 - **Seen and left, in the sculpting kits** (the files have none of it): someone sitting in a long skirt is a barrel over the
-  knees, as in a robe; a grown leg comes out through a long coat over one, in the skirt's own colour (its legs are, so that a knee that
+  knees, as in a robe, and someone running in one a wide tent; a grown leg comes out through a long coat over one, as it does through a robe, in the skirt's own colour (its legs are, so that a knee that
   comes through the skirt is more of it); the boy's own jacket ends at the waist over one. In the chibi files a run lifts a long skirt's
   side a little over a shirt's hem and leaves a crease in its front. In both: a girl's long hair hides a bag from
   behind, as it does a backpack's upper half.

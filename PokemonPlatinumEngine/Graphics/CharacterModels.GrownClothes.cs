@@ -151,7 +151,15 @@ internal static partial class CharacterModels
             if (s.LongSkirt && (dress.Coat || s.ShortCoat))
             {
                 // What shows of a long skirt under a coat (plan 47 · WD4): from inside the coat's hem to the ankles
-                if (!s.Robe) GrownLongSkirt(w, s, f, hemY + 0.03f * sz, (Math.Max(f.PelvisW * 0.98f, f.ThighOuter + 0.006f * sz) + Off) * (dress.Coat ? 1.05f : 1f));
+                // (straight and flat at its top, as a short one's band, and on the coat's own bone: a cone's round head on the skirt's
+                // came out through the coat's front)
+                if (!s.Robe)
+                {
+                    float hem = f.Ankle.Y + 0.036f * sz, high = hemY + 0.02f * sz;
+                    float r = (dress.Coat ? f.PelvisW * 1.6f + Off : (Math.Max(f.PelvisW * 0.98f, f.ThighOuter + 0.006f * sz) + Off) * 1.24f) - 0.004f;
+                    w.Cylinder(new Vector3(0, (hem + high) / 2f, -0.01f * sz), r, (high - hem) / 2f, 0.003f, s.Bottom, HumanBones.CoatTail, 0f, Cloth).Stretch = new Vector3(1f, 1f, dress.Coat ? 0.74f : 0.8f);
+                    w.Paint(w.Box(new Vector3(0, hem, 0), new Vector3(0.6f, 0.9f * cell, 0.6f), 0f, Shade(s.Bottom, 0.62f), HumanBones.CoatTail, GrownPaintEdge), false, HumanBones.CoatTail);
+                }
             }
             else if (s.Skirt && s.ShortCoat)
             {
@@ -235,7 +243,7 @@ internal static partial class CharacterModels
     {
         float sz = f.Size, hem = f.Ankle.Y + 0.036f * sz, wide = Math.Max(f.PelvisW * 1.72f, f.ThighOuter * 1.35f) + 0.02f * sz;
         w.Capsule(new Vector3(0, high, 0), new Vector3(0, hem + 0.012f * sz, -0.006f * sz), narrow, wide, s.Bottom, HumanBones.Skirt, 0f, SurfaceMaterial.Cloth).Stretch = new Vector3(1f, 1f, 0.8f);
-        if (high > f.HipY) GrownSkirtOverTheThighs(w, f, f.Knee.Y, narrow, float.Lerp(narrow, wide, (high - f.Knee.Y) / (high - hem)), s.Bottom);
+        GrownSkirtOverTheThighs(w, f, f.Knee.Y, narrow, float.Lerp(narrow, wide, (high - f.Knee.Y) / (high - hem)), s.Bottom);
         w.Box(new Vector3(0, hem - 0.3f, 0), new Vector3(0.6f, 0.3f, 0.6f), 0f, s.Bottom, HumanBones.Skirt, 0f, op: SdfOp.Cut);
         w.Paint(w.Box(new Vector3(0, hem, 0), new Vector3(0.6f, 0.9f * GrownMeshCell, 0.6f), 0f, Shade(s.Bottom, 0.62f), HumanBones.Skirt, GrownPaintEdge), false, HumanBones.Skirt);
     }

@@ -355,6 +355,8 @@ public class CharacterFilesTests
     [InlineData("maple_robe", null)]
     public void ALongSkirtShowsUnderEveryTopButARobe(string top, string? expected)
     {
+        // (what shows under a coat is asked for by two garments together, so by no one row)
+        if (expected != null) Assert.All(new[] { "people_chibi.py", "people_grown.py" }, script => Assert.Contains(expected, PiecesOf(script).Keys));
         foreach (string look in Players)
         {
             var worn = Worn(look, top, "tide_long_skirt");
