@@ -104,6 +104,21 @@ Written on 2026-11-07 from every open plan's status list and its "Needs and give
 
 **Beside every wave** (not counted in its six): **the shots pass** (Sonnet high, GPU): the previous wave's owed shots taken in a worktree of the merged tree, looked at, and their faults fixed or listed (16 · T11's owed `diff` of `all` is folded into the first pass that has time); and **17 · N6** (Sonnet): Romanian for every line the previous wave wrote, then `TextTool report` and the voice catalogue's `--add-missing`.
 
+### Merged 2026-12-26
+
+Run side by side, each merged into `main` as it finished, after other waves that this list does not record (see `git log`): 34 · PD12 (Mochi Mayhem), 49 · LB2 (the live moves' table; nothing on screen until LB4), 47 · WD4's second session (shoulder bag, waist bag, tote and long skirt; its 24 rows wait for the user's look before anything sells them) and 17 · N6 (Romanian for the lines left; `ro` complete). Full suite on the merged tree: 31,030 passed and 1 failed (`Laid` had no wire name), fixed the same day. Kanto's title music has three takes waiting for the user's choice.
+
+### The next wave (proposed)
+
+The plans' own status lists are the record; the tables below were not counted again on 2026-12-26.
+
+| Session | Lane | Model | Waits for | Size | Marks |
+|---|---|---|---|---|---|
+| 49 · LB3 Real-time battles: the minds | 3 | Opus max | LB2 (merged) | L | U |
+| 46 · Carpathia's second sittings (the owed trials of CP20 to CP22, CP25, CP26's owed), one at a time since each bakes | 7 and 1 | Opus max | each sitting's "as built" owed list | L | H U |
+| 05 · Kanto's songs in the style the user picks | beside | Opus high | the user's choice of take | M | U |
+| 47 · WD4's 24 rows moved onto their counters | beside | Sonnet high | the user's yes | S | — |
+
 ### Merged 2026-12-07 (wave 124)
 
 Run one step at a time (the user's word of 2026-12-07), each merged into `main` and E: synced as it finished: 47 · WD7b (the drawn clothing stores of Unova, Kalos, Alola and Hisui, 70 floor rows, 60 scattered garments to confirm; 34 rows wait for WD4), 23 · Z22's second part (all 20 Wild Zones, the rogue's field phase, `profile`'s `lumiose_zone`; not ticked: the user's timing and look), 46 · CP20's second sitting (the plateau's land reshaped, story version 31 for saves with the old objective 1099; not ticked: II-1 needs a fourth gym), a shots pass for waves 122 and 123 ([WAVE-124-SHOTS.md](decisions/WAVE-124-SHOTS.md)) and 17 · N6 twice (every line to wave 124's end in Romanian). Owed: garment names in Romanian (they have no home: a code change), WD7b's shots (listed in plan 47), the user's timing of the busiest Wild Zone, the plateau's stone faces as real models, and Romanian for wave 125's lines. Full suite on the merged tree: 6 failures of 29,649, all test lists or Romanian, fixed the same day.
@@ -113,17 +128,6 @@ Run one step at a time (the user's word of 2026-12-07), each merged into `main` 
 46 · CP20's first sitting (Carpathia's plateau towns; not ticked: II-1 needs a fourth gym, and the mountains and stone faces want reshaping), 23 · Z22's first part (Rogue Mega battles and 4 of the 20 Wild Zones; not ticked) and 47 · WD7a (the clothing floors of Veilstone, Celadon, Goldenrod and Lilycove; 45 floor rows wait for WD4). Owed to a shots pass: WD7a's, listed in plan 47. Owed to 17 · N6: this wave's lines. 46 · CP18 to CP19 and 23 · Z20 to Z21's first part were merged before it; the tables below are older than they are.
 
 The tables of 2026-11-22 that stood here are built and came out on 2026-11-29: 34 · PD7 to PD9, 46 · CP6, CP8, CP13, CP14, CP16 and CP17 with CP12a to CP12c, 38 · EX9, 43 · LF2, LF8, LF9 and LF10, 42 · PS9 and PS10, 44 · SD10, 13 · V21, 23 · Z18 (but its second camp) and Z19, 30 · FM11 and the crossing's scene, and 33's owed Route 10, Rotom Bike and Wild Area (wave 119). 03 · D12's close-out was looked at and its line stays unticked (below, "Loose pieces").
-
-### The next wave (proposed)
-
-| Session | Lane | Model | Waits for | Size | Marks |
-|---|---|---|---|---|---|
-| 46 · CP19 The coast and the delta | 7 and 1 | Opus max | CP18 merged, and the user's look at the first town as built (decision 16) | L | H U |
-| 23 · Z21 A side era: Lumiose City and Hotel Z | 2 | Opus max | Z20 merged | L | H |
-| 48 · The later games' other forms, Arceus's plates, female looks from files | beside | Opus high | — | L | H U |
-| 03 · D14's tidy-up: the weakest sculpts of batch 3 and of Paldea | beside | Opus high | — | M | H U |
-
-CP19 waits for the user; if the word is not there, its place goes to 47 · WD7a or WD7b once the user has answered item 15.
 
 ### What is left, column by column
 
