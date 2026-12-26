@@ -31,5 +31,17 @@
   "trees": [
     { "at": [-382, 290], "kind": "pine" },
     { "at": [-300, 330], "kind": "round", "size": 0.9 }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a wayside shrine, 1 by the way", "min": [-345.36, 14.2, 218.34], "max": [-344.16, 17.54, 219.54]},
+    {"name": "a fingerpost, 2 by the way", "min": [-348.61, 4.01, 335.03], "max": [-348.41, 6.65, 335.23]},
+    {"name": "a woodpile, 3 by the way", "min": [-339.06, 3.9, 317.5], "max": [-337.96, 5.74, 320.6]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a wayside shrine, 1 by the way", "kind": "wayShrine", "min": [-345.41, 14.19, 218.29], "max": [-344.11, 17.59, 219.59], "faces": "left"},
+    {"name": "a fingerpost, 2 by the way", "kind": "signpost", "min": [-348.96, 4.0, 334.68], "max": [-348.06, 6.7, 335.58], "faces": "left"},
+    {"name": "a woodpile, 3 by the way", "kind": "woodPile", "min": [-339.11, 3.89, 317.45], "max": [-337.91, 5.79, 320.65], "faces": "left"}
   ]
 }

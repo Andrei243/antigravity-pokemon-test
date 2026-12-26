@@ -32,6 +32,9 @@
     }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a bench, 3 by the way", "min": [1416.59, 4.01, 871.76], "max": [1418.49, 4.95, 872.36]},
+    {"name": "a bench, 4 by the way", "min": [1377.1, 4.01, 811.8], "max": [1377.7, 4.95, 813.7]},
     { "name": "Pescărușa's Pokémon Center", "min": [1300, 3, 840], "max": [1316, 11, 856], "building": { "kind": "pokemoncenter", "town": "coast" } },
     { "name": "Pescărușa Gym", "min": [1338, 3, 836], "max": [1366, 14, 860], "building": { "kind": "gym", "town": "coast" } },
     { "name": "the old casino", "min": [1414, 3, 898], "max": [1450, 15, 922.4] },
@@ -52,6 +55,11 @@
   // (plan 46, the CP fixes) the old casino in the capital's limestone (style guide, "The coast and the delta"), and the
   // harbour: a quay wall standing in the deepened basin, a jetty out into it, bollards on the quay, fishing boats moored
   "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a washing line, 1 by the way", "kind": "washingLine", "min": [1299.67, 4.0, 878.37], "max": [1304.67, 6.1, 879.17], "faces": "up"},
+    {"name": "a washing line, 2 by the way", "kind": "washingLine", "min": [1388.42, 4.0, 864.1], "max": [1393.42, 6.1, 864.9]},
+    {"name": "a bench, 3 by the way", "kind": "bench", "min": [1416.54, 4.0, 871.71], "max": [1418.54, 5.0, 872.41]},
+    {"name": "a bench, 4 by the way", "kind": "bench", "min": [1377.05, 4.0, 811.75], "max": [1377.75, 5.0, 813.75], "faces": "left"},
     { "name": "the old casino", "kind": "casino", "min": [1414, 3, 898], "max": [1450, 22, 924] },
     { "name": "the quay wall, north", "kind": "quayWall", "min": [1478, -3, 832], "max": [1482, 4.3, 876], "faces": "right" },
     { "name": "the quay wall, south", "kind": "quayWall", "min": [1478, -3, 880], "max": [1482, 4.3, 926], "faces": "right" },

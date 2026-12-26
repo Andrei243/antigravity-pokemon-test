@@ -70,5 +70,19 @@
     { "at": [-146, -1048], "kind": "round", "size": 1.0 },
     { "at": [-130, -978], "kind": "round", "size": 0.9 },
     { "at": [-98, -1050], "kind": "round", "size": 1.1 }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "min": [-133.67, 26.01, -992.88], "max": [-126.57, 32.94, -985.78]},
+    {"name": "a picnic table, 2 by the way", "min": [-141.99, 26.01, -993.02], "max": [-139.99, 26.9, -991.32]},
+    {"name": "a picnic table, 3 by the way", "min": [-138.59, 26.01, -993.02], "max": [-136.59, 26.9, -991.32]},
+    {"name": "a fingerpost, 4 by the way", "min": [-141.34, 26.01, -1013.0], "max": [-141.14, 28.65, -1012.8]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "kind": "oldTower", "min": [-134.62, 26.0, -993.83], "max": [-125.62, 32.99, -984.83]},
+    {"name": "a picnic table, 2 by the way", "kind": "picnicTable", "min": [-142.04, 26.0, -993.07], "max": [-139.94, 26.95, -991.27]},
+    {"name": "a picnic table, 3 by the way", "kind": "picnicTable", "min": [-138.64, 26.0, -993.07], "max": [-136.54, 26.95, -991.27]},
+    {"name": "a fingerpost, 4 by the way", "kind": "signpost", "min": [-141.69, 26.0, -1013.35], "max": [-140.79, 28.7, -1012.45]}
   ]
 }

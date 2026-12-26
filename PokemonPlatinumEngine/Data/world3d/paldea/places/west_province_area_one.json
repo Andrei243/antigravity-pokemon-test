@@ -70,5 +70,59 @@
   // A waterfall down the cliff behind its pool
   "air": [
     {"name": "fall_5", "kind": "Waterfall", "at": [-246, 11.82, -594], "size": 1.05}
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "min": [-282.75, 12.01, -594.03], "max": [-275.65, 19.71, -586.93]},
+    {"name": "a dry-stone wall, 2 by the way", "min": [-265.27, 12.01, -565.24], "max": [-261.37, 12.95, -564.64]},
+    {"name": "a dry-stone wall, 3 by the way", "min": [-261.28, 12.01, -565.51], "max": [-257.38, 12.95, -564.91]},
+    {"name": "a dry-stone wall, 4 by the way", "min": [-257.29, 12.01, -565.78], "max": [-253.39, 12.95, -565.18]},
+    {"name": "a dry-stone wall, 5 by the way", "min": [-253.3, 12.01, -566.04], "max": [-249.4, 12.95, -565.44]},
+    {"name": "a dry-stone wall, 6 by the way", "min": [-249.3, 12.01, -566.31], "max": [-245.4, 12.95, -565.71]},
+    {"name": "a dry-stone wall, 7 by the way", "min": [-245.31, 12.01, -566.57], "max": [-241.41, 12.95, -565.97]},
+    {"name": "a dry-stone wall, 8 by the way", "min": [-255.68, 12.01, -572.82], "max": [-251.78, 12.95, -572.22]},
+    {"name": "a dry-stone wall, 9 by the way", "min": [-251.69, 12.01, -573.09], "max": [-247.79, 12.95, -572.49]},
+    {"name": "a dry-stone wall, 10 by the way", "min": [-247.7, 12.01, -573.35], "max": [-243.8, 12.95, -572.75]},
+    {"name": "a dry-stone wall, 11 by the way", "min": [-243.71, 12.01, -573.62], "max": [-239.81, 12.95, -573.02]},
+    {"name": "a fingerpost, 12 by the way", "min": [-278.55, 12.01, -571.41], "max": [-278.35, 14.65, -571.21]},
+    {"name": "a picnic table, 13 by the way", "min": [-209.12, 12.01, -596.03], "max": [-207.12, 12.9, -594.33]},
+    {"name": "a picnic table, 14 by the way", "min": [-205.72, 12.01, -596.03], "max": [-203.72, 12.9, -594.33]},
+    {"name": "a row of vines, 15 by the way", "min": [-286.2, 12.01, -553.47], "max": [-278.3, 13.75, -552.67]},
+    {"name": "a row of vines, 16 by the way", "min": [-277.6, 12.01, -553.47], "max": [-269.7, 13.75, -552.67]},
+    {"name": "a row of vines, 17 by the way", "min": [-286.2, 12.01, -550.87], "max": [-278.3, 13.75, -550.07]},
+    {"name": "a row of vines, 18 by the way", "min": [-277.6, 12.01, -550.87], "max": [-269.7, 13.75, -550.07]},
+    {"name": "a row of vines, 19 by the way", "min": [-286.2, 12.01, -548.27], "max": [-278.3, 13.75, -547.47]},
+    {"name": "a row of vines, 20 by the way", "min": [-277.6, 12.01, -548.27], "max": [-269.7, 13.75, -547.47]},
+    {"name": "a row of vines, 21 by the way", "min": [-286.2, 12.01, -545.67], "max": [-278.3, 13.75, -544.87]},
+    {"name": "a row of vines, 22 by the way", "min": [-277.6, 12.01, -545.67], "max": [-269.7, 13.75, -544.87]},
+    {"name": "a row of vines, 23 by the way", "min": [-286.2, 12.01, -543.07], "max": [-278.3, 13.75, -542.27]},
+    {"name": "a row of vines, 24 by the way", "min": [-277.6, 12.01, -543.07], "max": [-269.7, 13.75, -542.27]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "kind": "oldTower", "min": [-283.7, 12.0, -594.98], "max": [-274.7, 19.76, -585.98]},
+    {"name": "a dry-stone wall, 2 by the way", "kind": "stoneWall", "min": [-265.32, 12.0, -565.29], "max": [-261.32, 13.0, -564.59]},
+    {"name": "a dry-stone wall, 3 by the way", "kind": "stoneWall", "min": [-261.33, 12.0, -565.56], "max": [-257.33, 13.0, -564.86]},
+    {"name": "a dry-stone wall, 4 by the way", "kind": "stoneWall", "min": [-257.34, 12.0, -565.83], "max": [-253.34, 13.0, -565.13]},
+    {"name": "a dry-stone wall, 5 by the way", "kind": "stoneWall", "min": [-253.35, 12.0, -566.09], "max": [-249.35, 13.0, -565.39]},
+    {"name": "a dry-stone wall, 6 by the way", "kind": "stoneWall", "min": [-249.35, 12.0, -566.36], "max": [-245.35, 13.0, -565.66]},
+    {"name": "a dry-stone wall, 7 by the way", "kind": "stoneWall", "min": [-245.36, 12.0, -566.62], "max": [-241.36, 13.0, -565.92]},
+    {"name": "a dry-stone wall, 8 by the way", "kind": "stoneWall", "min": [-255.73, 12.0, -572.87], "max": [-251.73, 13.0, -572.17]},
+    {"name": "a dry-stone wall, 9 by the way", "kind": "stoneWall", "min": [-251.74, 12.0, -573.14], "max": [-247.74, 13.0, -572.44]},
+    {"name": "a dry-stone wall, 10 by the way", "kind": "stoneWall", "min": [-247.75, 12.0, -573.4], "max": [-243.75, 13.0, -572.7]},
+    {"name": "a dry-stone wall, 11 by the way", "kind": "stoneWall", "min": [-243.76, 12.0, -573.67], "max": [-239.76, 13.0, -572.97]},
+    {"name": "a fingerpost, 12 by the way", "kind": "signpost", "min": [-278.9, 12.0, -571.76], "max": [-278.0, 14.7, -570.86]},
+    {"name": "a picnic table, 13 by the way", "kind": "picnicTable", "min": [-209.17, 12.0, -596.08], "max": [-207.07, 12.95, -594.28]},
+    {"name": "a picnic table, 14 by the way", "kind": "picnicTable", "min": [-205.77, 12.0, -596.08], "max": [-203.67, 12.95, -594.28]},
+    {"name": "a row of vines, 15 by the way", "kind": "vineRow", "min": [-286.25, 12.0, -553.52], "max": [-278.25, 13.8, -552.62]},
+    {"name": "a row of vines, 16 by the way", "kind": "vineRow", "min": [-277.65, 12.0, -553.52], "max": [-269.65, 13.8, -552.62]},
+    {"name": "a row of vines, 17 by the way", "kind": "vineRow", "min": [-286.25, 12.0, -550.92], "max": [-278.25, 13.8, -550.02]},
+    {"name": "a row of vines, 18 by the way", "kind": "vineRow", "min": [-277.65, 12.0, -550.92], "max": [-269.65, 13.8, -550.02]},
+    {"name": "a row of vines, 19 by the way", "kind": "vineRow", "min": [-286.25, 12.0, -548.32], "max": [-278.25, 13.8, -547.42]},
+    {"name": "a row of vines, 20 by the way", "kind": "vineRow", "min": [-277.65, 12.0, -548.32], "max": [-269.65, 13.8, -547.42]},
+    {"name": "a row of vines, 21 by the way", "kind": "vineRow", "min": [-286.25, 12.0, -545.72], "max": [-278.25, 13.8, -544.82]},
+    {"name": "a row of vines, 22 by the way", "kind": "vineRow", "min": [-277.65, 12.0, -545.72], "max": [-269.65, 13.8, -544.82]},
+    {"name": "a row of vines, 23 by the way", "kind": "vineRow", "min": [-286.25, 12.0, -543.12], "max": [-278.25, 13.8, -542.22]},
+    {"name": "a row of vines, 24 by the way", "kind": "vineRow", "min": [-277.65, 12.0, -543.12], "max": [-269.65, 13.8, -542.22]}
   ]
 }

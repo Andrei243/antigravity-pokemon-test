@@ -64,5 +64,17 @@
   "trees": [
     { "at": [150, -1070], "kind": "pine", "size": 1.1 },
     { "at": [150, -1146], "kind": "pine", "size": 1.0 }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a picnic table, 1 by the way", "min": [124.77, 26.01, -1148.18], "max": [126.77, 26.9, -1146.48]},
+    {"name": "a picnic table, 2 by the way", "min": [128.17, 26.01, -1148.18], "max": [130.17, 26.9, -1146.48]},
+    {"name": "a fingerpost, 3 by the way", "min": [121.75, 26.01, -1145.31], "max": [121.95, 28.65, -1145.11]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a picnic table, 1 by the way", "kind": "picnicTable", "min": [124.72, 26.0, -1148.23], "max": [126.82, 26.95, -1146.43]},
+    {"name": "a picnic table, 2 by the way", "kind": "picnicTable", "min": [128.12, 26.0, -1148.23], "max": [130.22, 26.95, -1146.43]},
+    {"name": "a fingerpost, 3 by the way", "kind": "signpost", "min": [121.4, 26.0, -1145.66], "max": [122.3, 28.7, -1144.76]}
   ]
 }

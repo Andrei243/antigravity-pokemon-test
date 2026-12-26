@@ -36,6 +36,15 @@
     }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a wayside shrine, 1 by the way", "min": [-70.41, 56.01, -579.7], "max": [-69.21, 59.35, -578.5]},
+    {"name": "a bench, 5 by the way", "min": [-69.9, 56.01, -588.61], "max": [-68.0, 56.95, -588.01]},
+    {"name": "a bench, 6 by the way", "min": [-74.55, 56.01, -579.28], "max": [-72.65, 56.95, -578.68]},
+    {"name": "a bench, 7 by the way", "min": [-75.53, 56.01, -580.82], "max": [-73.63, 56.95, -580.22]},
+    {"name": "beehives, 8 by the way", "min": [-68.13, 56.01, -571.85], "max": [-64.43, 57.15, -571.05]},
+    {"name": "beehives, 9 by the way", "min": [-60.86, 56.01, -595.62], "max": [-57.16, 57.15, -594.82]},
+    {"name": "a well, 10 by the way", "min": [-62.39, 56.01, -571.97], "max": [-60.29, 58.85, -569.87]},
+    {"name": "a woodpile, 11 by the way", "min": [-62.9, 56.01, -567.08], "max": [-59.8, 57.85, -565.98]},
     { "name": "Zugrava's painted church", "min": [-51, 55, -606], "max": [-31, 70, -592], "building": { "kind": "chapel", "town": "monastery", "storeys": 2 } },
     { "name": "the nuns' cells, west", "min": [-76, 55, -600], "max": [-66, 62, -590], "building": { "kind": "house", "town": "monastery" } },
     { "name": "the nuns' cells, east", "min": [-16, 55, -600], "max": [-6, 62, -590], "building": { "kind": "house", "town": "monastery" } }
@@ -56,6 +65,18 @@
     }
   ],
   "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a wayside shrine, 1 by the way", "kind": "wayShrine", "min": [-70.46, 56.0, -579.75], "max": [-69.16, 59.4, -578.45], "faces": "up"},
+    {"name": "a flower bed, 2 by the way", "kind": "flowerBed", "min": [-63.1, 56.0, -592.02], "max": [-59.7, 56.8, -588.62]},
+    {"name": "a flower bed, 3 by the way", "kind": "flowerBed", "min": [-73.78, 55.92, -574.7], "max": [-70.38, 56.72, -571.3], "faces": "up"},
+    {"name": "a flower bed, 4 by the way", "kind": "flowerBed", "min": [-63.57, 56.0, -600.0], "max": [-60.17, 56.8, -596.6]},
+    {"name": "a bench, 5 by the way", "kind": "bench", "min": [-69.95, 56.0, -588.66], "max": [-67.95, 57.0, -587.96]},
+    {"name": "a bench, 6 by the way", "kind": "bench", "min": [-74.6, 56.0, -579.33], "max": [-72.6, 57.0, -578.63], "faces": "up"},
+    {"name": "a bench, 7 by the way", "kind": "bench", "min": [-75.58, 56.0, -580.87], "max": [-73.58, 57.0, -580.17], "faces": "up"},
+    {"name": "beehives, 8 by the way", "kind": "beehives", "min": [-68.18, 56.0, -571.9], "max": [-64.38, 57.2, -571.0], "faces": "up"},
+    {"name": "beehives, 9 by the way", "kind": "beehives", "min": [-60.91, 56.0, -595.67], "max": [-57.11, 57.2, -594.77]},
+    {"name": "a well, 10 by the way", "kind": "well", "min": [-62.54, 56.0, -572.12], "max": [-60.14, 58.9, -569.72], "faces": "up"},
+    {"name": "a woodpile, 11 by the way", "kind": "woodPile", "min": [-62.95, 56.0, -567.13], "max": [-59.75, 57.9, -565.93], "faces": "up"},
     // The scene of the ploughman: gone before the player comes, back once the crest is won
     { "name": "the ploughman's scene, blank", "kind": "frescoBlank", "min": [-46.2, 55.5, -592], "max": [-42.2, 59.2, -591.8], "hiddenBy": "FLAG_CARPATHIA_WALL_WHOLE" },
     { "name": "the ploughman's scene", "kind": "frescoScene", "min": [-46.2, 55.5, -592], "max": [-42.2, 59.2, -591.8], "shownBy": "FLAG_CARPATHIA_WALL_WHOLE" },

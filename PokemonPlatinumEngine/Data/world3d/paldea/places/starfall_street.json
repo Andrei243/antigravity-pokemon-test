@@ -23,6 +23,8 @@
     { "name": "starfall_first_call", "box": { "min": [46, 9, -416], "max": [66, 16, -404] }, "script": "CassiopeiaCalls", "var": "VAR_PALDEA_STARFALL", "value": 0 }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a woodpile, 1 by the way", "min": [60.37, 12.01, -513.16], "max": [63.47, 13.85, -512.06]},
     // Each base's gate: the crew's black hall against the valley's side, the yard before its door
     { "name": "Giacomo's base", "min": [-86, 11.5, -440], "max": [-70, 19, -420], "building": { "kind": "hall", "town": "paldea", "sign": "STAR" } },
     { "name": "Mela's base", "min": [70, 11.5, -440], "max": [86, 19, -420], "building": { "kind": "hall", "town": "paldea", "sign": "STAR" } },
@@ -67,5 +69,9 @@
     { "at": [-80, -460], "kind": "pine", "size": 1.1 },
     { "at": [-30, -530], "kind": "pine" },
     { "at": [30, -530], "kind": "pine", "size": 0.9 }
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a woodpile, 1 by the way", "kind": "woodPile", "min": [60.32, 12.0, -513.21], "max": [63.52, 13.9, -512.01]}
   ]
 }

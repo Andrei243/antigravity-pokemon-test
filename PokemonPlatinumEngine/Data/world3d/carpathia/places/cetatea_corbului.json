@@ -14,6 +14,9 @@
     { "name": "keep_turned_back", "at": [131, 72, 156], "yaw": 180 }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a haystack, 1 by the way", "min": [116.79, 64.01, 184.67], "max": [119.39, 67.35, 187.27]},
+    {"name": "a wayside shrine, 2 by the way", "min": [122.17, 64.01, 167.05], "max": [123.37, 67.35, 168.25]},
     { "name": "Cetatea Corbului's Pokémon Center", "min": [122, 64, 194], "max": [134, 72, 207], "building": { "kind": "pokemoncenter", "town": "plateau" } },
     // The castle (CP25, its second sitting): each solid is drawn by the monument of the same box (below), so none names a
     // building. The halls and chapel stand with their door in the middle of their front, the keep with its own
@@ -91,6 +94,9 @@
     { "at": [120, 156.5], "kind": "round", "size": 0.7, "trunk": true }
   ],
   "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a haystack, 1 by the way", "kind": "haystack", "min": [116.59, 64.0, 184.47], "max": [119.59, 67.4, 187.47], "faces": "up"},
+    {"name": "a wayside shrine, 2 by the way", "kind": "wayShrine", "min": [122.12, 64.0, 167.0], "max": [123.42, 67.4, 168.3], "faces": "right"},
     { "name": "the halls and chapel", "kind": "castleHall", "min": [120, 72, 138], "max": [132, 90, 152] },
     { "name": "the keep", "kind": "castleKeep", "min": [132, 72, 133], "max": [137, 92, 140] },
     { "name": "the north wall", "kind": "curtainWall", "min": [118.6, 72, 129.4], "max": [138.4, 76.5, 130.6], "faces": "up" },

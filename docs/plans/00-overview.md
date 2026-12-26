@@ -66,6 +66,7 @@ Counted again on 2026-11-29 from the status lists of the plans named below and `
 | 47 · Wardrobe of pieces | decisions 1, 2 and 5; WD1 built behind "no file, no change" (2026-11-13) | WD1's look, WD2–WD5 (WD4 built in two sessions, its last 24 rows waiting for the user's look, 2026-12-26), WD7 the clothing floors (parts a, b and c; proposal written 2026-11-22, waiting on the user) | WD6 optional; decisions 3 and 4 open; Carpathia's floor goes inside 46 · CP24 |
 | 48 · Pokémon in Blender | decisions 1–7; the 1,025 species, the 58 regional forms and the 114 Megas and Primals (2026-11-21); Carpathia's 249 species and 25 regional forms, the 78 Mega Dynamax forms and the second kit session (2026-11-28); the 34 Gigantamax forms (2026-11-29) | the later games' other forms, Arceus's seventeen plates, the female looks from files, BL-S's shiny looks; the Tale Forms in Blender (CP12b's owed list) | BL1 to BL3 are still unticked in plan 48; BL-A optional |
 | 49 · Battles in real time | LB0 to LB3 and LB4's first session (2026-12-26: the face, which nothing in the game starts until LB5) | LB4's second session (every move from the camera, the menus, the catch), then LB5 | how long a battle is (a damage share?) and what ends one neither side can win |
+| 50 · Battles where they are met | the plan (2026-12-26) | IP0, the prototype gate; IP1 needs nothing; IP2 after 49 · LB4 | its ten decisions |
 
 Plan 13 and plan 26 both number their sessions V1, V2…; this file always writes the plan with the ID (13 · V1, 26 · V1), and so should anyone citing them.
 

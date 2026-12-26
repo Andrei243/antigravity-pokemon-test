@@ -73,5 +73,19 @@
       "name": "desert_hiker", "at": [-444, 12.0, -580], "yaw": 180, "look": "hiker", "displayName": "Hiker",
       "lines": ["North is Cascarrafa and its falls. East, the road runs on through the West Province to Medali. Take water either way."]
     }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "min": [-457.42, 12.01, -595.55], "max": [-450.32, 18.13, -588.45]},
+    {"name": "an old watchtower, 2 by the way", "min": [-476.0, 12.01, -581.77], "max": [-468.9, 20.35, -574.67]},
+    {"name": "a fingerpost, 3 by the way", "min": [-427.39, 12.01, -501.67], "max": [-427.19, 14.65, -501.47]},
+    {"name": "a fingerpost, 4 by the way", "min": [-393.92, 12.01, -562.56], "max": [-393.72, 14.65, -562.36]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "kind": "oldTower", "min": [-458.37, 12.0, -596.5], "max": [-449.37, 18.18, -587.5], "faces": "right"},
+    {"name": "an old watchtower, 2 by the way", "kind": "oldTower", "min": [-476.95, 12.0, -582.72], "max": [-467.95, 20.4, -573.72], "faces": "right"},
+    {"name": "a fingerpost, 3 by the way", "kind": "signpost", "min": [-427.74, 12.0, -502.02], "max": [-426.84, 14.7, -501.12], "faces": "right"},
+    {"name": "a fingerpost, 4 by the way", "kind": "signpost", "min": [-394.27, 12.0, -562.91], "max": [-393.37, 14.7, -562.01], "faces": "up"}
   ]
 }

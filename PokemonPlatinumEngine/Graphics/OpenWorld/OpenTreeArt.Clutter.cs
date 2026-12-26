@@ -165,12 +165,12 @@ internal static partial class OpenTreeArt
     {
         for (int strand = 0; strand < 5; strand++)
         {
-            float x = (strand - 2) * 0.42f + 0.2f * Rand(s, strand, 1), len = 1.3f + 1.6f * Rand(s, strand, 2);
+            float middle = 1f - MathF.Abs(strand - 2) * 0.28f, x = (strand - 2) * 0.40f + 0.3f * (Rand(s, strand, 1) - 0.5f), len = (0.7f + 2.9f * Rand(s, strand, 2)) * middle;
             int n = (int)(len / 0.32f);
             for (int i = 0; i < n; i++)
             {
-                float t = i / (float)n, size = 0.30f * (1.15f - 0.6f * t);
-                var at = new Vector3(x + 0.10f * MathF.Sin(i * 1.7f + strand), 0.9f - len * t, 0.10f + 0.06f * Rand(s, strand * 20 + i, 3));
+                float t = i / (float)n, size = 0.27f * (1.2f - 0.85f * t) * (0.75f + 0.5f * middle);
+                var at = new Vector3(x + 0.10f * MathF.Sin(i * 1.7f + strand), 0.9f * middle - len * t, 0.10f + 0.06f * Rand(s, strand * 20 + i, 3));
                 float turn = (Rand(s, strand * 20 + i, 4) - 0.5f) * 1.2f;
                 var across = new Vector3(MathF.Cos(turn), MathF.Sin(turn), 0.2f * (Rand(s, i, 5) - 0.5f)) * size; var up = new Vector3(-MathF.Sin(turn), MathF.Cos(turn), 0.25f) * size;
                 var c = MeshBuilder.Sway(Mix(dark, light, 0.75f - 0.55f * t + 0.2f * Rand(s, strand * 20 + i, 6)), 0.05f + 0.14f * t);

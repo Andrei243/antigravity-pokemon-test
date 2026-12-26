@@ -74,6 +74,21 @@
     }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a dry-stone wall, 1 by the way", "min": [64.1, 2.03, -157.87], "max": [64.7, 2.97, -153.97]},
+    {"name": "a dry-stone wall, 2 by the way", "min": [66.73, 2.18, -160.88], "max": [67.33, 3.12, -156.98]},
+    {"name": "a dry-stone wall, 3 by the way", "min": [69.37, 2.21, -163.89], "max": [69.97, 3.15, -159.99]},
+    {"name": "a dry-stone wall, 4 by the way", "min": [72.0, 2.16, -166.9], "max": [72.6, 3.1, -163.0]},
+    {"name": "a dry-stone wall, 5 by the way", "min": [74.63, 2.14, -169.91], "max": [75.23, 3.08, -166.01]},
+    {"name": "a dry-stone wall, 6 by the way", "min": [80.11, 2.1, -242.02], "max": [80.71, 3.04, -238.12]},
+    {"name": "a dry-stone wall, 7 by the way", "min": [79.14, 2.2, -245.9], "max": [79.74, 3.14, -242.0]},
+    {"name": "a dry-stone wall, 8 by the way", "min": [78.17, 2.38, -249.78], "max": [78.77, 3.32, -245.88]},
+    {"name": "a dry-stone wall, 9 by the way", "min": [77.2, 2.58, -253.66], "max": [77.8, 3.52, -249.76]},
+    {"name": "a picnic table, 10 by the way", "min": [74.96, 2.09, -189.53], "max": [76.66, 2.98, -187.53]},
+    {"name": "a picnic table, 11 by the way", "min": [74.96, 2.09, -186.13], "max": [76.66, 2.98, -184.13]},
+    {"name": "a fingerpost, 12 by the way", "min": [76.63, 2.25, -218.45], "max": [76.83, 4.89, -218.25]},
+    {"name": "a bench, 13 by the way", "min": [81.7, 2.14, -228.83], "max": [82.3, 3.08, -226.93]},
+    {"name": "beehives, 14 by the way", "min": [61.3, 2.06, -210.94], "max": [62.1, 3.2, -207.24]},
     { "name": "the professor's house", "min": [64, 2, -274], "max": [80, 8, -264], "building": { "kind": "house", "town": "galar", "storeys": 2 } }
   ],
   "people": [
@@ -128,5 +143,22 @@
   ],
   "groves": [
     { "name": "the lake's west shore", "polygon": [[6, -282], [14, -282], [14, -204], [6, -204]], "spacing": 4.5, "fill": 0.8, "pines": 0.5, "seed": 401 }
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a dry-stone wall, 1 by the way", "kind": "stoneWall", "min": [64.05, 2.02, -157.92], "max": [64.75, 3.02, -153.92], "faces": "right"},
+    {"name": "a dry-stone wall, 2 by the way", "kind": "stoneWall", "min": [66.68, 2.17, -160.93], "max": [67.38, 3.17, -156.93], "faces": "right"},
+    {"name": "a dry-stone wall, 3 by the way", "kind": "stoneWall", "min": [69.32, 2.2, -163.94], "max": [70.02, 3.2, -159.94], "faces": "right"},
+    {"name": "a dry-stone wall, 4 by the way", "kind": "stoneWall", "min": [71.95, 2.15, -166.95], "max": [72.65, 3.15, -162.95], "faces": "right"},
+    {"name": "a dry-stone wall, 5 by the way", "kind": "stoneWall", "min": [74.58, 2.13, -169.96], "max": [75.28, 3.13, -165.96], "faces": "right"},
+    {"name": "a dry-stone wall, 6 by the way", "kind": "stoneWall", "min": [80.06, 2.09, -242.07], "max": [80.76, 3.09, -238.07], "faces": "right"},
+    {"name": "a dry-stone wall, 7 by the way", "kind": "stoneWall", "min": [79.09, 2.19, -245.95], "max": [79.79, 3.19, -241.95], "faces": "right"},
+    {"name": "a dry-stone wall, 8 by the way", "kind": "stoneWall", "min": [78.12, 2.37, -249.83], "max": [78.82, 3.37, -245.83], "faces": "right"},
+    {"name": "a dry-stone wall, 9 by the way", "kind": "stoneWall", "min": [77.15, 2.57, -253.71], "max": [77.85, 3.57, -249.71], "faces": "right"},
+    {"name": "a picnic table, 10 by the way", "kind": "picnicTable", "min": [74.91, 2.08, -189.58], "max": [76.71, 3.03, -187.48], "faces": "right"},
+    {"name": "a picnic table, 11 by the way", "kind": "picnicTable", "min": [74.91, 2.08, -186.18], "max": [76.71, 3.03, -184.08], "faces": "right"},
+    {"name": "a fingerpost, 12 by the way", "kind": "signpost", "min": [76.28, 2.24, -218.8], "max": [77.18, 4.94, -217.9], "faces": "right"},
+    {"name": "a bench, 13 by the way", "kind": "bench", "min": [81.65, 2.13, -228.88], "max": [82.35, 3.13, -226.88], "faces": "left"},
+    {"name": "beehives, 14 by the way", "kind": "beehives", "min": [61.25, 2.05, -210.99], "max": [62.15, 3.25, -207.19], "faces": "right"}
   ]
 }

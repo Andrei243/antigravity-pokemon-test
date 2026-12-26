@@ -143,6 +143,34 @@ class Wear:
         n = len(pts); F = [[i * seg + j, i * seg + (j + 1) % seg, (i + 1) % n * seg + (j + 1) % seg, (i + 1) % n * seg + j] for i in range(n) for j in range(seg)]
         s.add(outward((np.array(rows, float), F)), zone, bone)
 
+    def webbing(s, pts, wide, thick, zone, bone, low, high, off=0.0):
+        """
+        An open strap of webbing through points (drawn on the side of +X and mirrored): flat, `wide` half across at each of
+        them, lying on what is worn wherever it runs between two heights, its flat side to the body all the way round.
+        """
+        P0 = [V(p) for p in pts]; P1 = [P0[0] * 2 - P0[1]] + P0 + [P0[-1] * 2 - P0[-2]]; Q, Wd = [], []
+        for i in range(len(P0) - 1):
+            a, b, c, d = P1[i:i + 4]
+            for t in np.linspace(0, 1, 7, endpoint=i == len(P0) - 2):
+                Q.append(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)); Wd.append(wide[i] * (1 - t) + wide[i + 1] * t)
+        Q = np.array(Q); N = np.zeros_like(Q)
+        for i, p in enumerate(Q):
+            flat_ = V((p[0], 0, p[2])); far = np.linalg.norm(flat_)
+            if low < p[1] < high and far > 1e-4:
+                n = flat_ / far; Q[i] = V((0, p[1], 0)) + n * (s.reach((0, p[1], 0), n) + thick * 1.3 + off * smoothstep(low + 0.03, low + 0.07, p[1]))
+        for _ in range(2): Q[1:-1] = (Q[:-2] + 2 * Q[1:-1] + Q[2:]) / 4
+        for i, p in enumerate(Q):
+            up = smoothstep(high - 0.05, high + 0.02, p[1]); o = V((p[0] * 0.8, 0, p[2] * 1.0)); o = o / max(np.linalg.norm(o), 1e-6) * (1 - up) + V((0.25, 1.0, p[2] * 6.0)) * up
+            t = Q[min(i + 1, len(Q) - 1)] - Q[max(i - 1, 0)]; t = t / np.linalg.norm(t); o = o - t * o.dot(t); N[i] = o / np.linalg.norm(o)
+        for _ in range(3): N[1:-1] = (N[:-2] + 2 * N[1:-1] + N[2:]) / 4
+        seg, rows = 10, []
+        for i, p in enumerate(Q):
+            t = Q[min(i + 1, len(Q) - 1)] - Q[max(i - 1, 0)]; t = t / np.linalg.norm(t); o = N[i] - t * N[i].dot(t); o = o / np.linalg.norm(o); x = np.cross(o, t)
+            for a in np.linspace(0, 2 * math.pi, seg, endpoint=False):
+                cs, sn = math.cos(a), math.sin(a); rows.append(B(p + x * (np.sign(cs) * abs(cs) ** 0.55 * Wd[i]) + o * (np.sign(sn) * abs(sn) ** 0.55 * thick)))
+        n = len(Q); F = [[i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j] for i in range(n - 1) for j in range(seg)] + [list(range(seg)), [(n - 1) * seg + j for j in range(seg)][::-1]]
+        s.add(outward((np.array(rows, float), F)), zone, bone, True)
+
     def hung(s, turn, y, tall, thick):
         """Where a bag hangs against the hips: its middle at a height and a turn round from the front, clear of what is worn over all its height, and a way to lay boxes on it."""
         n = V((math.sin(turn), 0, math.cos(turn))); far = max(s.reach((0, h, 0), n) for h in np.linspace(y - tall * 0.4, y + tall, 5)); c = V((0, y, 0)) + n * (far + thick); r = V((math.cos(turn), 0, -math.sin(turn)))
@@ -319,7 +347,10 @@ class Wear:
         # The shoulder straps: over the shoulder, down the chest and round the ribs, on what is worn there
         def skin(turn, y, out=0.004): n = V((math.sin(turn), 0, math.cos(turn))); return tuple(V((0, y, 0)) + n * (s.reach((0, y, 0), n) + out * k))
         sx, sy = shoulder; pts = [at(0.05, 0.105, -0.035), (sx * 0.92, sy - 0.004 * k, -s.TD * 0.55), (sx, sy + 0.006 * k, 0.0), skin(0.78, sy - 0.075 * k), skin(0.70, (sy + low) / 2), skin(1.05, low + 0.035 * k), skin(1.60, low + 0.006 * k), skin(2.25, low), at(0.085, -0.100, -0.030)]
-        s.pp.add("strap", T(pts, [r * k for r in (0.013, 0.0155, 0.0165, 0.0165, 0.0145, 0.011, 0.009, 0.009, 0.009)], seg=10, per=5), leather, bone, fuse=False, mirror=True)
+        s.webbing(pts, [w * k for w in (0.015, 0.019, 0.021, 0.021, 0.019, 0.0125, 0.0095, 0.0095, 0.0095)], 0.0042 * k, leather, bone, low + 0.01 * k, sy - 0.03 * k, 0.008 * k)      # (over a coat's lapels)
+        # (a buckle where the padded part ends, on the strap)
+        n = V((math.sin(0.74), 0, math.cos(0.74))); y = low + (sy - low) * 0.44; r = s.reach((0, y, 0), n) + 0.019 * k
+        s.add(Box(tuple(V((0, y, 0)) + n * r), (0.0165 * k, 0.0095 * k, 0.004 * k), yaw=0.74, n=5), steel, bone, True)
 
     def backpack(s, by=None, z=None, k=1.0, straps=None, bone="spine"):
         by = s.WAIST + (s.CHEST - s.WAIST) * 0.6 if by is None else by; z = -s.TD - 0.05 if z is None else z; O = V((0, by, z)); Box = __import__("peoplekit").Box

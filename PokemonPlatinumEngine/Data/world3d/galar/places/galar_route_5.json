@@ -55,6 +55,33 @@
     }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a dry-stone wall, 1 by the way", "min": [36.06, 26.01, -973.95], "max": [36.66, 26.95, -970.05]},
+    {"name": "a dry-stone wall, 2 by the way", "min": [34.17, 26.01, -977.48], "max": [34.77, 26.95, -973.58]},
+    {"name": "a dry-stone wall, 3 by the way", "min": [32.27, 26.01, -981.0], "max": [32.87, 26.95, -977.1]},
+    {"name": "a dry-stone wall, 4 by the way", "min": [30.37, 26.01, -984.52], "max": [30.97, 26.95, -980.62]},
+    {"name": "a dry-stone wall, 5 by the way", "min": [31.12, 26.01, -1021.47], "max": [35.02, 26.95, -1020.87]},
+    {"name": "a dry-stone wall, 6 by the way", "min": [35.09, 26.01, -1020.94], "max": [38.99, 26.95, -1020.34]},
+    {"name": "a dry-stone wall, 7 by the way", "min": [39.05, 26.01, -1020.41], "max": [42.95, 26.95, -1019.81]},
+    {"name": "a dry-stone wall, 8 by the way", "min": [43.02, 26.01, -1019.88], "max": [46.92, 26.95, -1019.28]},
+    {"name": "a dry-stone wall, 9 by the way", "min": [46.98, 26.01, -1019.35], "max": [50.88, 26.95, -1018.75]},
+    {"name": "a dry-stone wall, 10 by the way", "min": [23.61, 26.01, -1022.83], "max": [27.51, 26.95, -1022.23]},
+    {"name": "a dry-stone wall, 11 by the way", "min": [27.58, 26.01, -1022.3], "max": [31.48, 26.95, -1021.7]},
+    {"name": "a dry-stone wall, 12 by the way", "min": [31.54, 26.01, -1021.77], "max": [35.44, 26.95, -1021.17]},
+    {"name": "a dry-stone wall, 13 by the way", "min": [35.51, 26.01, -1021.24], "max": [39.41, 26.95, -1020.64]},
+    {"name": "a dry-stone wall, 14 by the way", "min": [39.47, 26.01, -1020.72], "max": [43.37, 26.95, -1020.12]},
+    {"name": "a dry-stone wall, 15 by the way", "min": [43.44, 26.01, -1020.19], "max": [47.34, 26.95, -1019.59]},
+    {"name": "a windmill, 16 by the way", "min": [44.42, 26.01, -988.61], "max": [51.32, 37.15, -981.71]},
+    {"name": "a bale of straw, 17 by the way", "min": [12.92, 25.98, -977.54], "max": [14.32, 27.42, -976.04]},
+    {"name": "a bale of straw, 18 by the way", "min": [8.86, 25.98, -979.33], "max": [10.26, 27.42, -977.83]},
+    {"name": "a bale of straw, 19 by the way", "min": [6.51, 26.03, -972.97], "max": [7.91, 27.47, -971.47]},
+    {"name": "a bale of straw, 20 by the way", "min": [12.33, 25.98, -969.73], "max": [13.73, 27.42, -968.23]},
+    {"name": "a bale of straw, 21 by the way", "min": [5.28, 25.99, -969.84], "max": [6.68, 27.43, -968.34]},
+    {"name": "a bale of straw, 22 by the way", "min": [4.36, 26.5, -980.85], "max": [5.76, 27.94, -979.35]},
+    {"name": "a picnic table, 23 by the way", "min": [0.36, 26.01, -1019.49], "max": [2.06, 26.9, -1017.49]},
+    {"name": "a picnic table, 24 by the way", "min": [0.36, 26.01, -1016.09], "max": [2.06, 26.9, -1014.09]},
+    {"name": "a fingerpost, 25 by the way", "min": [27.9, 26.01, -973.59], "max": [28.1, 28.65, -973.39]},
+    {"name": "beehives, 26 by the way", "min": [23.98, 26.01, -1003.59], "max": [24.78, 27.15, -999.89]},
     { "name": "the Pokémon Nursery", "min": [-30, 25.4, -976], "max": [-16, 32, -964], "building": { "kind": "house", "town": "galar", "storeys": 2, "faces": "up" } }
   ],
   "people": [
@@ -87,5 +114,34 @@
     { "at": [-34, -962], "kind": "round", "size": 1.1 },
     { "at": [30, -1034], "kind": "round" },
     { "at": [-10, -1036], "kind": "round", "size": 1.2 }
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a dry-stone wall, 1 by the way", "kind": "stoneWall", "min": [36.01, 26.0, -974.0], "max": [36.71, 27.0, -970.0], "faces": "right"},
+    {"name": "a dry-stone wall, 2 by the way", "kind": "stoneWall", "min": [34.12, 26.0, -977.53], "max": [34.82, 27.0, -973.53], "faces": "right"},
+    {"name": "a dry-stone wall, 3 by the way", "kind": "stoneWall", "min": [32.22, 26.0, -981.05], "max": [32.92, 27.0, -977.05], "faces": "right"},
+    {"name": "a dry-stone wall, 4 by the way", "kind": "stoneWall", "min": [30.32, 26.0, -984.57], "max": [31.02, 27.0, -980.57], "faces": "right"},
+    {"name": "a dry-stone wall, 5 by the way", "kind": "stoneWall", "min": [31.07, 26.0, -1021.52], "max": [35.07, 27.0, -1020.82]},
+    {"name": "a dry-stone wall, 6 by the way", "kind": "stoneWall", "min": [35.04, 26.0, -1020.99], "max": [39.04, 27.0, -1020.29]},
+    {"name": "a dry-stone wall, 7 by the way", "kind": "stoneWall", "min": [39.0, 26.0, -1020.46], "max": [43.0, 27.0, -1019.76]},
+    {"name": "a dry-stone wall, 8 by the way", "kind": "stoneWall", "min": [42.97, 26.0, -1019.93], "max": [46.97, 27.0, -1019.23]},
+    {"name": "a dry-stone wall, 9 by the way", "kind": "stoneWall", "min": [46.93, 26.0, -1019.4], "max": [50.93, 27.0, -1018.7]},
+    {"name": "a dry-stone wall, 10 by the way", "kind": "stoneWall", "min": [23.56, 26.0, -1022.88], "max": [27.56, 27.0, -1022.18]},
+    {"name": "a dry-stone wall, 11 by the way", "kind": "stoneWall", "min": [27.53, 26.0, -1022.35], "max": [31.53, 27.0, -1021.65]},
+    {"name": "a dry-stone wall, 12 by the way", "kind": "stoneWall", "min": [31.49, 26.0, -1021.82], "max": [35.49, 27.0, -1021.12]},
+    {"name": "a dry-stone wall, 13 by the way", "kind": "stoneWall", "min": [35.46, 26.0, -1021.29], "max": [39.46, 27.0, -1020.59]},
+    {"name": "a dry-stone wall, 14 by the way", "kind": "stoneWall", "min": [39.42, 26.0, -1020.77], "max": [43.42, 27.0, -1020.07]},
+    {"name": "a dry-stone wall, 15 by the way", "kind": "stoneWall", "min": [43.39, 26.0, -1020.24], "max": [47.39, 27.0, -1019.54]},
+    {"name": "a windmill, 16 by the way", "kind": "windmill", "min": [43.67, 26.0, -989.36], "max": [52.07, 37.2, -980.96], "faces": "left"},
+    {"name": "a bale of straw, 17 by the way", "kind": "hayBale", "min": [12.87, 25.97, -977.59], "max": [14.37, 27.47, -975.99], "faces": "right"},
+    {"name": "a bale of straw, 18 by the way", "kind": "hayBale", "min": [8.81, 25.97, -979.38], "max": [10.31, 27.47, -977.78]},
+    {"name": "a bale of straw, 19 by the way", "kind": "hayBale", "min": [6.46, 26.02, -973.02], "max": [7.96, 27.52, -971.42]},
+    {"name": "a bale of straw, 20 by the way", "kind": "hayBale", "min": [12.28, 25.97, -969.78], "max": [13.78, 27.47, -968.18], "faces": "right"},
+    {"name": "a bale of straw, 21 by the way", "kind": "hayBale", "min": [5.23, 25.98, -969.89], "max": [6.73, 27.48, -968.29]},
+    {"name": "a bale of straw, 22 by the way", "kind": "hayBale", "min": [4.31, 26.49, -980.9], "max": [5.81, 27.99, -979.3]},
+    {"name": "a picnic table, 23 by the way", "kind": "picnicTable", "min": [0.31, 26.0, -1019.54], "max": [2.11, 26.95, -1017.44], "faces": "right"},
+    {"name": "a picnic table, 24 by the way", "kind": "picnicTable", "min": [0.31, 26.0, -1016.14], "max": [2.11, 26.95, -1014.04], "faces": "right"},
+    {"name": "a fingerpost, 25 by the way", "kind": "signpost", "min": [27.55, 26.0, -973.94], "max": [28.45, 28.7, -973.04], "faces": "right"},
+    {"name": "beehives, 26 by the way", "kind": "beehives", "min": [23.93, 26.0, -1003.64], "max": [24.83, 27.2, -999.84], "faces": "left"}
   ]
 }

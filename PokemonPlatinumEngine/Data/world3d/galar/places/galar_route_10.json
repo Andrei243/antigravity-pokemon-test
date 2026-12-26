@@ -51,6 +51,15 @@
     }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a fingerpost, 1 by the way", "min": [-59.84, 26.01, -1558.31], "max": [-59.64, 28.65, -1558.11]},
+    {"name": "a woodpile, 2 by the way", "min": [-135.99, 26.01, -1615.72], "max": [-132.89, 27.85, -1614.62]},
+    {"name": "a woodpile, 3 by the way", "min": [-130.23, 26.01, -1565.15], "max": [-127.13, 27.85, -1564.05]},
+    {"name": "a bench, 4 by the way", "min": [70.58, 26.01, -1566.78], "max": [72.48, 26.95, -1566.18]},
+    {"name": "a lamp, 5 by the way", "min": [-61.89, 26.01, -1611.72], "max": [-61.19, 29.65, -1610.62]},
+    {"name": "a lamp, 6 by the way", "min": [-141.8, 26.01, -1609.92], "max": [-141.1, 29.65, -1608.82]},
+    {"name": "a lamp, 7 by the way", "min": [52.84, 26.01, -1561.62], "max": [53.54, 29.65, -1560.52]},
+    {"name": "a lamp, 8 by the way", "min": [28.85, 26.01, -1563.71], "max": [29.55, 29.65, -1562.61]},
     { "name": "Route 10's station", "min": [134, 25.4, -1564], "max": [152, 32, -1548], "building": { "kind": "terminal", "town": "galar", "sign": "ROUTE 10", "faces": "left" } }
   ],
   "people": [
@@ -75,5 +84,16 @@
     { "at": [-146, -1556], "kind": "pine", "size": 0.9 },
     { "at": [-146, -1622], "kind": "pine", "size": 1.0 },
     { "at": [-64, -1624], "kind": "pine", "size": 0.9 }
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a fingerpost, 1 by the way", "kind": "signpost", "min": [-60.19, 26.0, -1558.66], "max": [-59.29, 28.7, -1557.76]},
+    {"name": "a woodpile, 2 by the way", "kind": "woodPile", "min": [-136.04, 26.0, -1615.77], "max": [-132.84, 27.9, -1614.57]},
+    {"name": "a woodpile, 3 by the way", "kind": "woodPile", "min": [-130.28, 26.0, -1565.2], "max": [-127.08, 27.9, -1564.0]},
+    {"name": "a bench, 4 by the way", "kind": "bench", "min": [70.53, 26.0, -1566.83], "max": [72.53, 27.0, -1566.13]},
+    {"name": "a lamp, 5 by the way", "kind": "lamp", "min": [-61.94, 26.0, -1611.77], "max": [-61.14, 29.7, -1610.57]},
+    {"name": "a lamp, 6 by the way", "kind": "lamp", "min": [-141.85, 26.0, -1609.97], "max": [-141.05, 29.7, -1608.77]},
+    {"name": "a lamp, 7 by the way", "kind": "lamp", "min": [52.79, 26.0, -1561.67], "max": [53.59, 29.7, -1560.47]},
+    {"name": "a lamp, 8 by the way", "kind": "lamp", "min": [28.8, 26.0, -1563.76], "max": [29.6, 29.7, -1562.56]}
   ]
 }

@@ -60,5 +60,21 @@
     { "at": [24, -606], "kind": "round", "size": 1.1 },
     { "at": [-80, -618], "kind": "pine" },
     { "at": [96, -616], "kind": "pine", "size": 1.1 }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a picnic table, 1 by the way", "min": [12.46, 4.4, -613.47], "max": [14.16, 5.29, -611.47]},
+    {"name": "a picnic table, 2 by the way", "min": [12.46, 4.4, -610.07], "max": [14.16, 5.29, -608.07]},
+    {"name": "a fingerpost, 3 by the way", "min": [4.59, 4.49, -597.4], "max": [4.79, 7.13, -597.2]},
+    {"name": "a bench, 4 by the way", "min": [-5.25, 4.51, -602.26], "max": [-4.65, 5.45, -600.36]},
+    {"name": "a bench, 5 by the way", "min": [-4.55, 4.51, -596.32], "max": [-3.95, 5.45, -594.42]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a picnic table, 1 by the way", "kind": "picnicTable", "min": [12.41, 4.39, -613.52], "max": [14.21, 5.34, -611.42], "faces": "left"},
+    {"name": "a picnic table, 2 by the way", "kind": "picnicTable", "min": [12.41, 4.39, -610.12], "max": [14.21, 5.34, -608.02], "faces": "left"},
+    {"name": "a fingerpost, 3 by the way", "kind": "signpost", "min": [4.24, 4.48, -597.75], "max": [5.14, 7.18, -596.85], "faces": "left"},
+    {"name": "a bench, 4 by the way", "kind": "bench", "min": [-5.3, 4.5, -602.31], "max": [-4.6, 5.5, -600.31], "faces": "right"},
+    {"name": "a bench, 5 by the way", "kind": "bench", "min": [-4.6, 4.5, -596.37], "max": [-3.9, 5.5, -594.37], "faces": "right"}
   ]
 }

@@ -38,6 +38,8 @@
     }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a woodpile, 1 by the way", "min": [-981.44, 64.01, -120.44], "max": [-980.34, 65.85, -117.34]},
     // Each solid is drawn by the monument of its box (below): the sun-disc a step to walk onto, the carved blocks, and
     // the posts of the stone circle one by one where the monument sets them
     { "name": "the sun-disc", "min": [-977.1, 63, -72.1], "max": [-972.9, 64.3, -67.9] },
@@ -85,6 +87,8 @@
     { "name": "a post of the stone circle", "min": [-977.48, 63, -56.88], "max": [-976.88, 65.2, -56.28] }
   ],
   "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a woodpile, 1 by the way", "kind": "woodPile", "min": [-981.49, 64.0, -120.49], "max": [-980.29, 65.9, -117.29], "faces": "right"},
     { "name": "the stone circle", "kind": "stoneCircle", "min": [-989, 63, -84], "max": [-961, 65.2, -56] },
     { "name": "the sun-disc", "kind": "sunDisc", "min": [-978, 63, -73], "max": [-972, 64.3, -67] },
     { "name": "a carved block, west", "kind": "carvedBlock", "min": [-982, 63, -80], "max": [-978, 64.9, -79] },

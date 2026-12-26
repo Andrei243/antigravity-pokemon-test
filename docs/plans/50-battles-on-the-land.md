@@ -1,0 +1,122 @@
+# Plan 50 · Battles where they are met, in the open regions
+
+Written 2026-12-26 at the user's request, before any session: "for these 3D zones the battle should be held on the very ground it is met on, with no move to another screen; prepare a plan so that everything is as it should be, since all the moves will have to be animated again for this system".
+
+**Goal**: in the open regions (Paldea, Galar, Carpathia, the Isle of Armor, the Crown Tundra, Kitakami, the Terarium) a battle begins, is fought and ends on the land the player stands on: the camera swings round, the Pokémon come out onto the grass, the trainers stand where they stood, and when it is over the player walks on. No curtain, no stage, no second screen. Every move is seen doing what it does **on that ground**: a Tackle runs across the real distance, an Earthquake shakes the real hill, a Surf comes over the real meadow.
+
+**What does not change**: the rules. A battle there is the same turn-based battle, to the event and to the roll (`BattleCore`, its log, the golden battles, both oracles, the recordings, the Vs. Recorder, link battles). This plan is the picture's alone, and that is what holds it: not one golden block may move.
+
+**What it is not.** Plan 49 is battles in real time in the Lumiose era, on a widened stage. This plan is turn-based battles, in the open regions, on the land. The two share bodies that walk about in a battle (49 · LB4, being built as this is written), so this one starts from what LB4 leaves and never writes a second of anything it has.
+
+## Where we are (read in the code, 2026-12-26)
+
+- **A battle's picture** is `BattleRenderer`: it draws a `BattleStage` (one of `BattleArenas`' built sceneries), the Pokémon, the trainers, the balls and the effects. The foe stands at the origin, the player's Pokémon at (-6.7, 15.6), and the camera is always on the +Z side.
+- **The sizes on the stage are a trick of the lens**: the foe is made to stand about 2.2 units tall and the player's own 1.2, because it is nearer the camera. On real land that trick is wrong at once: both must have one scale.
+- **The open world's picture** is `OpenRenderer` (`OpenScene` in, a picture out), with its own camera (`OrbitCamera`), sky, three shadow maps, water, weather, grass, people and wild Pokémon. The two renderers share `RenderContext`, one 3D scene a frame.
+- **The moves**: 926 moves, 36 Z-Moves, 20 Max Moves and 33 G-Max Moves, drawn by 904 recipes in 27 files (`MoveFx.*.cs`, 24 thousand lines). Almost all of them are written from where the two Pokémon stand and how big they are (`FxCtx.From`, `To`, `FromFeet`, `ToFeet`, `FromSize`, `ToSize`, out of `FxPlaces`), not from fixed places. That is the good news of the plan: **they can be moved onto the land without being written again**. What is tied to the old stage: about sixty uses of the world's fixed axes, the field's conditions (`BattleFieldFx`: flat rings on a flat platform), whatever lies on the ground at one height, `BattleStage`'s constants (some eighty uses in twelve files), and the camera's shots.
+- **What the moves lack** for real land: the Pokémon itself hardly moves. A contact move is a short lunge on the spot (`BodyMotion`, `PokemonAnimation`: idle, physical, special, status, hit, faint, dodge...). Over nine or ten metres of grass that reads as nobody touching anybody. 298 moves are contact moves. This is what the user means by animating them again, and it is right.
+- **Where the player stands** is already known to a battle (`OpenBattleGround`: the cover under the feet, land, sand, snow or water), and the wild Pokémon met is already a body on the map with a place of its own (`OpenWild`).
+
+## Decisions for the user
+
+Each has a recommended answer first. IP0 is a prototype made so that 2, 3, 4 and 6 are answered from pictures and a short film.
+
+1. **Turn-based or in real time.** *Recommended:* **turn-based**, exactly today's rules, menus and HP boxes over the land. Real time stays the Lumiose era's (plan 49). The alternative is real time here too, once plan 49 is played and liked; nothing in this plan stands in its way.
+2. **How big the Pokémon are.** *Recommended:* **their size in the field**, which is their true size held between about 0.6 m and 5 m, so a Pikachu is small and a Wailord is large and neither is lost or fills the picture. The alternatives: the true size with no limits (a Joltik can't be seen), or all brought near one size, as on the stage.
+3. **Where the player stands.** *Recommended:* **the trainer stays in the picture**, some metres behind and beside their Pokémon, and turns, points and throws the ball from there. The rules' player never moves from the spot; the picture's walks back a few steps and returns at the end.
+4. **The way in.** *Recommended:* a wild Pokémon: **no curtain at all**, the camera swings round in under a second while the ball flies. A trainer: the same, with their line first. A Gym Leader, a rival, the League: **the band plays over the land** as now and opens on the same place. The alternative keeps the curtain and only opens on the land.
+5. **Who else is about.** *Recommended:* **the world holds still for the rules** (nobody moves in the save or the recording) **and lives in the picture**: grass, birds, clouds and water go on, passers-by keep at a distance and turn to look, and wild Pokémon near the battle draw back. The alternative freezes everything.
+6. **Who holds the camera.** *Recommended:* the battle's director films as it does today (over the shoulder at the menu, the attacker, the target, the critical hit), **and at the menu the player may turn it with the stick**. The alternative leaves it behind the player all the time.
+7. **Where there is no room** (a narrow gorge, a stair, a tunnel). *Recommended:* the battle **slides to the nearest good ground** within some 15 m, seen as the two walking over; where there is none, today's stage, with its curtain. IP1 counts how often that is; if it is more than one place in fifty the finder is not good enough.
+8. **Rooms.** *Recommended:* Gyms, stadiums, the League and houses keep today's stage in this plan (a hall is a stage already); battles inside the modelled rooms are a later question.
+9. **An option.** *Recommended:* an options row, **BATTLES ON THE LAND** (On by default, Off for today's stage), as every other new way has one. It is also what a weak computer falls back to.
+10. **Which moves first.** *Recommended:* in the order they are met: those the three regions' wild Pokémon and trainers use, then the rest by batches, then Max and Z.
+
+## Design
+
+### The ground a battle stands on (IP1, GPU-free)
+
+`OpenWorld/BattleGround.cs`: from where the player and the foe stand, find the **battle's place**: a middle, a way (the line from the player's side to the foe's), a length (7 to 12 m by the sizes of the two) and the height of the land at every spot asked. It asks the collision mesh (`OpenGround.Footing`, rays), never the picture, and judges a spot by: the slope under each of the four places, no wall or tree or house within the clear width, no drop between them, the same water for all (all afloat, or none), and room for the camera behind. It turns the line in steps until one is good, then slides, then gives up. A battle at sea is on the water's surface; one with a flyer lets it hang. It is a pure function of the map and two places, so a test can ask it **ten thousand places in all seven maps** and print where it fails.
+
+### One frame for the effects (IP2)
+
+The moves are written in the stage's own space. So the battle keeps that space, and **one transform carries it onto the land**: turned to the battle's line, scaled by the real distance, set at its middle, and every point lifted by the land's height under it (`BattleFrame.ToWorld`). `FxPlaces` is filled with the real feet, heights and half widths; the emitted quads and ribbons pass through the frame on their way to `FxRenderer`. What is told by "toward the camera" asks the camera, no longer the +Z side. A move that is right on the stage is then right on a flat meadow without being touched, and what remains to be done for each is what a meadow adds.
+
+### The picture (IP2)
+
+`OpenRenderer` gains a guest: a battle hands it what to draw at each pass (shadows, mirror, scene, effects), so the Pokémon stand in the land's own light and throw the land's own shadows, are mirrored in its water and hidden by its hills. The player's look, the trainers and the wild Pokémon met are the ones already standing there, never second copies. A move that darkens the stage (`StageLight`, 162 of them) darkens the land and the sky by the same numbers. The boxes, menus and text are today's.
+
+### The camera (IP3)
+
+`BattleCamera`'s shots are worked out in the frame, then **let down onto the land**: never under the ground, never through a wall, a tree or a house (the same ray the orbit camera's arm uses), and nobody's body before the one looked at; where a shot has no room the director takes the next that has. The way in is one eased move from the orbit camera to the menu's shot, the way out the same back.
+
+### The Pokémon really move (IP4): the heart of the work
+
+A layer between the log and the picture, `BattleActor`: each Pokémon's body has a place, a way it faces and a gait, and a move is played as **acts** with the land under every foot:
+
+| Way of moving | What is seen | Moves (about) |
+|---|---|---|
+| **Run and strike** | runs the real distance, strikes at the body's edge, springs or walks back to its place | contact moves on foot |
+| **Leap and dive** | up over the ground and down on the foe, landing with dust, snow or a splash | Fly, Body Slam, High Jump Kick |
+| **Burrow** | into the land and out under the foe, a ridge of earth running between | Dig, Phantom Force's shadow |
+| **Shoot** | stands its ground, takes aim with the whole body, is pushed back by it | beams, streams, bolts |
+| **Throw** | something leaves the body, crosses the real land and lies there afterwards | Rock Slide, Seed Bomb |
+| **Call** | something comes over the land from outside: a wave, a wind, a rain of stones, a tremor | Surf, Earthquake, Blizzard |
+| **Touch oneself or one's own** | a pose, a glow, a dance on the spot | the 287 status moves, for the most part |
+
+Each species does it by its body plan (a biped runs, a serpent slides, a fish swims or flops, a floater glides), from the walk clip every sculpt already has and from the new clips this session adds (run, leap, land, recoil, dig in, throw). Hit, the target gives way along the blow and catches itself; fainting, it goes down where it stands, on that slope.
+
+**What the land does back** is one small set used by every move: grass flattened and scorched, snow and sand thrown and marked, dust, mud, a splash and rings on water, leaves out of a tree struck, small stones. The marks fade in some twenty seconds and are the picture's alone.
+
+### The moves, batch by batch (IP5 to IP10)
+
+The tool comes first (IP4): a harness mode, `inplace`, that plays any move on **four grounds** (a meadow, a slope, snow, water) from the shots the player really sees and lays them on a sheet beside the stage's, with checks no eye is needed for: the blow lands when the body arrives, nothing under the ground, nothing left hanging over it, the quads under the cap, nobody outside the picture. A batch is about 150 moves; each move is looked at on its sheet, put into its way of moving, and mended where the land shows a fault. Signature moves and those with a body of their own (Outrage, Dragon Darts, Surging Strikes) are staged by hand.
+
+### The rest of a battle (IP11, IP12)
+
+What lies on the field (Spikes, Stealth Rock, Reflect, the terrains, Trick Room) follows the land. A battle's weather is the land's own weather, and one a move calls comes over the whole sky and leaves again. Terastallizing, Mega Evolution, Z-Moves. **Dynamax**: a giant of some 12 to 18 m really stands in the valley and is seen from far; it needs clear sky and a longer line, so the finder asks for more room and Galar's raids keep their den. Doubles, hordes, calls for help, a partner beside the player, trainers who step up and speak, a ball thrown over real grass that rolls down a real slope, a Pokémon that breaks free where it stood, running away (really running), a loss.
+
+## Sessions
+
+- **IP0 · The prototype (the gate).** Nothing of it in the game. In the harness: one wild meeting on a Paldea meadow, one on a hillside, one by water, one at night, drawn on the land with twelve moves (one of each way of moving above and five signature moves), the two sizes and the two cameras of decisions 2 and 6, and a film of half a minute. The time of a frame at 4K. **The user answers decisions 1 to 10 from it.**
+- **IP1 · The ground a battle stands on.** The finder, its ten thousand places, a debug layer that draws it.
+- **IP2 · The battle on the land's picture.** The frame, the guest of the open renderer, bodies, shadows, water, light, the boxes. Moves as they come through the frame. Behind a switch that only a tool sets.
+- **IP3 · The camera and the ways in and out.** Shots on land, the swing in and out, the bands, the ball, running, a catch, a loss.
+- **IP4 · The Pokémon really move.** `BattleActor`, the seven ways of moving, the new clips for every body plan, what the land does back, the `inplace` mode with its checks. (2 sittings)
+- **IP5 to IP10 · Every move**, about 150 a session, in decision 10's order; Max, G-Max and Z-Moves last.
+- **IP11 · What lasts and what is giant**: the field's conditions, weather, terrains, Tera, Mega, Dynamax.
+- **IP12 · Every battle of the regions**: trainers, Leaders and rivals met outdoors, doubles, hordes, calls for help, staged battles, the scripts' battles, onlookers.
+- **IP13 · Into the game**: the options row, each region's file, the playthrough bot and the fuzzer through whole regions, recordings and reports, the frame's budget, the changelog. On for Paldea first, then Galar, then Carpathia and the rest.
+
+Fourteen sessions, about sixteen sittings. After IP3 there is something to play, with the moves as they are on the stage; each batch after it makes a part of them right.
+
+IP1 needs nothing and can start at once. IP2 waits for plan 49 · LB4 to be merged (both change `BattleRenderer` and `BattleAnimator`). IP5 to IP10 can run two or three at a time, each in files of its own.
+
+## Tests and guards
+
+- The golden battles, both oracles, `RecordingTests` and the save corpus **unmoved in every session**: the picture never answers a question of the rules.
+- The finder: ten thousand places in seven maps, the same answer twice, no place in water and on land at once.
+- Every recipe through the frame on a flat land gives, to a hundredth, what it gives on the stage.
+- Every move's checks from the `inplace` mode run without a window where they can (they are functions of time).
+- The frame's time: the land alone at 4K was measured on 2026-12-26 at 9 to 11 ms in the busiest squares, with the picture sharp; a battle adds a handful of bodies and at most a few hundred quads. The aim is 13 ms at 4K, under the 60 Hz limit, and dynamic resolution (built) takes what a giant or a storm adds.
+
+## Risks
+
+- **Land is never flat.** Everything that lies or stands is asked of the finder and lifted by the land; the slope and the snow are on every sheet from the first batch.
+- **Six hundred moves that look all right and three hundred that need hands.** The frame gives the first for little; the batches are for the second. If the prototype shows the frame isn't enough, the count of sessions is wrong and is told at once, at IP0.
+- **Two things changing the battle's renderer at once** (plan 49). One after the other, never side by side.
+- **The camera against a wall.** The finder asks for the camera's room too, and there is always the next shot.
+- **It must not become the only way.** The stage stays whole for rooms, for other regions, for link battles and for the option.
+
+## Status
+
+- [ ] The user's answers to decisions 1 to 10 (IP0 makes the pictures for 2, 3, 4 and 6)
+- [ ] IP0 The prototype (the gate)
+- [ ] IP1 The ground a battle stands on
+- [ ] IP2 The battle on the land's picture
+- [ ] IP3 The camera and the ways in and out
+- [ ] IP4 The Pokémon really move
+- [ ] IP5 to IP10 Every move
+- [ ] IP11 What lasts and what is giant
+- [ ] IP12 Every battle of the regions
+- [ ] IP13 Into the game

@@ -59,5 +59,31 @@
     { "at": [-130, -786], "kind": "pine" },
     { "at": [-120, -840], "kind": "pine", "size": 1.1 },
     { "at": [-40, -790], "kind": "round" }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a dry-stone wall, 1 by the way", "min": [-84.51, 22.34, -824.08], "max": [-83.91, 23.28, -820.18]},
+    {"name": "a dry-stone wall, 2 by the way", "min": [-84.24, 22.53, -828.07], "max": [-83.64, 23.47, -824.17]},
+    {"name": "a dry-stone wall, 3 by the way", "min": [-83.98, 22.74, -832.06], "max": [-83.38, 23.68, -828.16]},
+    {"name": "a dry-stone wall, 4 by the way", "min": [-85.67, 22.94, -835.66], "max": [-85.07, 23.88, -831.76]},
+    {"name": "a dry-stone wall, 5 by the way", "min": [-87.33, 23.1, -839.3], "max": [-86.73, 24.04, -835.4]},
+    {"name": "a dry-stone wall, 6 by the way", "min": [-88.98, 23.29, -842.94], "max": [-88.38, 24.23, -839.04]},
+    {"name": "a wind turbine, 7 by the way", "min": [-143.36, 21.97, -814.54], "max": [-140.86, 58.63, -812.04]},
+    {"name": "a wind turbine, 8 by the way", "min": [-111.5, 22.6, -826.07], "max": [-109.0, 61.5, -823.57]},
+    {"name": "a fingerpost, 9 by the way", "min": [-91.03, 21.11, -791.55], "max": [-90.83, 23.75, -791.35]},
+    {"name": "a woodpile, 10 by the way", "min": [-95.27, 21.64, -806.38], "max": [-94.17, 23.48, -803.28]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a dry-stone wall, 1 by the way", "kind": "stoneWall", "min": [-84.56, 22.33, -824.13], "max": [-83.86, 23.33, -820.13], "faces": "right"},
+    {"name": "a dry-stone wall, 2 by the way", "kind": "stoneWall", "min": [-84.29, 22.52, -828.12], "max": [-83.59, 23.52, -824.12], "faces": "right"},
+    {"name": "a dry-stone wall, 3 by the way", "kind": "stoneWall", "min": [-84.03, 22.73, -832.11], "max": [-83.33, 23.73, -828.11], "faces": "right"},
+    {"name": "a dry-stone wall, 4 by the way", "kind": "stoneWall", "min": [-85.72, 22.93, -835.71], "max": [-85.02, 23.93, -831.71], "faces": "right"},
+    {"name": "a dry-stone wall, 5 by the way", "kind": "stoneWall", "min": [-87.38, 23.09, -839.35], "max": [-86.68, 24.09, -835.35], "faces": "right"},
+    {"name": "a dry-stone wall, 6 by the way", "kind": "stoneWall", "min": [-89.03, 23.28, -842.99], "max": [-88.33, 24.28, -838.99], "faces": "right"},
+    {"name": "a wind turbine, 7 by the way", "kind": "windTurbine", "min": [-143.61, 21.96, -814.79], "max": [-140.61, 58.68, -811.79], "faces": "right"},
+    {"name": "a wind turbine, 8 by the way", "kind": "windTurbine", "min": [-111.75, 22.59, -826.32], "max": [-108.75, 61.55, -823.32], "faces": "right"},
+    {"name": "a fingerpost, 9 by the way", "kind": "signpost", "min": [-91.38, 21.1, -791.9], "max": [-90.48, 23.8, -791.0], "faces": "right"},
+    {"name": "a woodpile, 10 by the way", "kind": "woodPile", "min": [-95.32, 21.63, -806.43], "max": [-94.12, 23.53, -803.23], "faces": "right"}
   ]
 }

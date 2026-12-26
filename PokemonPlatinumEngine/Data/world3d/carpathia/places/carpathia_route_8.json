@@ -59,5 +59,53 @@
   "groves": [
     { "name": "the beeches on the hill north of the saddle", "polygon": [[-228, -506], [-180, -500], [-170, -532], [-204, -548], [-232, -534]], "spacing": 7, "fill": 0.6, "pines": 0.3, "seed": 831 },
     { "name": "the pines on the hill south of the saddle", "polygon": [[-204, -636], [-160, -630], [-146, -656], [-180, -660], [-208, -654]], "spacing": 7, "fill": 0.6, "pines": 0.8, "seed": 833 }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a fence, 1 by the way", "min": [-263.33, 50.01, -570.52], "max": [-259.43, 51.15, -570.12]},
+    {"name": "a fence, 2 by the way", "min": [-259.41, 50.01, -571.3], "max": [-255.51, 51.15, -570.9]},
+    {"name": "a fence, 3 by the way", "min": [-255.49, 50.01, -572.09], "max": [-251.59, 51.15, -571.69]},
+    {"name": "a fence, 4 by the way", "min": [-251.56, 50.01, -572.87], "max": [-247.66, 51.15, -572.47]},
+    {"name": "a fence, 5 by the way", "min": [-175.17, 50.01, -582.49], "max": [-171.27, 51.15, -582.09]},
+    {"name": "a fence, 6 by the way", "min": [-171.17, 50.01, -582.75], "max": [-167.27, 51.15, -582.35]},
+    {"name": "a fence, 7 by the way", "min": [-167.18, 50.01, -583.02], "max": [-163.28, 51.15, -582.62]},
+    {"name": "a fence, 8 by the way", "min": [-163.19, 50.01, -583.29], "max": [-159.29, 51.15, -582.89]},
+    {"name": "a fence, 9 by the way", "min": [-159.2, 50.01, -583.55], "max": [-155.3, 51.15, -583.15]},
+    {"name": "a fence, 10 by the way", "min": [-155.21, 50.01, -583.82], "max": [-151.31, 51.15, -583.42]},
+    {"name": "a fence, 11 by the way", "min": [-112.22, 50.19, -587.31], "max": [-108.32, 51.33, -586.91]},
+    {"name": "a fence, 12 by the way", "min": [-108.23, 50.15, -587.65], "max": [-104.33, 51.29, -587.25]},
+    {"name": "a fence, 13 by the way", "min": [-104.25, 50.29, -587.98], "max": [-100.35, 51.43, -587.58]},
+    {"name": "a fence, 14 by the way", "min": [-100.26, 50.48, -588.31], "max": [-96.36, 51.62, -587.91]},
+    {"name": "a haystack, 15 by the way", "min": [-212.27, 50.01, -596.25], "max": [-209.67, 53.35, -593.65]},
+    {"name": "a haystack, 16 by the way", "min": [-132.68, 50.01, -558.47], "max": [-130.08, 53.35, -555.87]},
+    {"name": "a haystack, 17 by the way", "min": [-257.9, 50.01, -565.36], "max": [-255.3, 53.35, -562.76]},
+    {"name": "a haystack, 18 by the way", "min": [-257.93, 50.01, -545.91], "max": [-255.33, 53.35, -543.31]},
+    {"name": "a wayside shrine, 19 by the way", "min": [-199.45, 50.01, -581.49], "max": [-198.25, 53.35, -580.29]},
+    {"name": "a woodpile, 20 by the way", "min": [-206.22, 50.01, -595.98], "max": [-203.12, 51.85, -594.88]},
+    {"name": "beehives, 21 by the way", "min": [-231.28, 50.01, -562.05], "max": [-227.58, 51.15, -561.25]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a fence, 1 by the way", "kind": "fence", "min": [-263.38, 50.0, -570.57], "max": [-259.38, 51.2, -570.07]},
+    {"name": "a fence, 2 by the way", "kind": "fence", "min": [-259.46, 50.0, -571.35], "max": [-255.46, 51.2, -570.85]},
+    {"name": "a fence, 3 by the way", "kind": "fence", "min": [-255.54, 50.0, -572.14], "max": [-251.54, 51.2, -571.64]},
+    {"name": "a fence, 4 by the way", "kind": "fence", "min": [-251.61, 50.0, -572.92], "max": [-247.61, 51.2, -572.42]},
+    {"name": "a fence, 5 by the way", "kind": "fence", "min": [-175.22, 50.0, -582.54], "max": [-171.22, 51.2, -582.04]},
+    {"name": "a fence, 6 by the way", "kind": "fence", "min": [-171.22, 50.0, -582.8], "max": [-167.22, 51.2, -582.3]},
+    {"name": "a fence, 7 by the way", "kind": "fence", "min": [-167.23, 50.0, -583.07], "max": [-163.23, 51.2, -582.57]},
+    {"name": "a fence, 8 by the way", "kind": "fence", "min": [-163.24, 50.0, -583.34], "max": [-159.24, 51.2, -582.84]},
+    {"name": "a fence, 9 by the way", "kind": "fence", "min": [-159.25, 50.0, -583.6], "max": [-155.25, 51.2, -583.1]},
+    {"name": "a fence, 10 by the way", "kind": "fence", "min": [-155.26, 50.0, -583.87], "max": [-151.26, 51.2, -583.37]},
+    {"name": "a fence, 11 by the way", "kind": "fence", "min": [-112.27, 50.18, -587.36], "max": [-108.27, 51.38, -586.86]},
+    {"name": "a fence, 12 by the way", "kind": "fence", "min": [-108.28, 50.14, -587.7], "max": [-104.28, 51.34, -587.2]},
+    {"name": "a fence, 13 by the way", "kind": "fence", "min": [-104.3, 50.28, -588.03], "max": [-100.3, 51.48, -587.53]},
+    {"name": "a fence, 14 by the way", "kind": "fence", "min": [-100.31, 50.47, -588.36], "max": [-96.31, 51.67, -587.86]},
+    {"name": "a haystack, 15 by the way", "kind": "haystack", "min": [-212.47, 50.0, -596.45], "max": [-209.47, 53.4, -593.45]},
+    {"name": "a haystack, 16 by the way", "kind": "haystack", "min": [-132.88, 50.0, -558.67], "max": [-129.88, 53.4, -555.67], "faces": "up"},
+    {"name": "a haystack, 17 by the way", "kind": "haystack", "min": [-258.1, 50.0, -565.56], "max": [-255.1, 53.4, -562.56], "faces": "up"},
+    {"name": "a haystack, 18 by the way", "kind": "haystack", "min": [-258.13, 50.0, -546.11], "max": [-255.13, 53.4, -543.11], "faces": "up"},
+    {"name": "a wayside shrine, 19 by the way", "kind": "wayShrine", "min": [-199.5, 50.0, -581.54], "max": [-198.2, 53.4, -580.24]},
+    {"name": "a woodpile, 20 by the way", "kind": "woodPile", "min": [-206.27, 50.0, -596.03], "max": [-203.07, 51.9, -594.83]},
+    {"name": "beehives, 21 by the way", "kind": "beehives", "min": [-231.33, 50.0, -562.1], "max": [-227.53, 51.2, -561.2], "faces": "up"}
   ]
 }

@@ -350,7 +350,9 @@ internal sealed class MapScene
 
         // Buildings and props are painted face by face into one sheet of art for the scene
         var prepared = new Prepared { Scene = scene };
-        var kit = new KitBuilder(new ArtSheet(), scene.VS);
+        // A room that is stood in has its art at four times the fineness, and models in place of painted boxes
+        bool round = RoomInTheRound.Is(map);
+        var kit = new KitBuilder(round ? new ArtSheet { FineBy = 4, Span = 1024 } : new ArtSheet(), scene.VS);
         MeshBuilder groundMesh = new(), waterMesh = new();
         scene.AddGround(groundMesh, batches.For(SceneTextures.White, MeshPass.Ground));
 
@@ -398,6 +400,8 @@ internal sealed class MapScene
             return packed;
         }
 
+        // (under a floor of the room's own make the baked one is never seen)
+        if (round && (map.HasRelief || !OpenWorld.OpenMonumentArt.HasShell(map))) ground = FineArt.Upscale(ground, ground.Width * ground.Height <= 600_000 ? 4 : 2);
         prepared.Own.Add((ground.ToImage(), false, Packed((groundMesh, MeshPass.Ground))));
         if (waterMask != null && waterMesh.VertexCount > 0)
             prepared.Own.Add((waterMask.ToImage(), false, Packed((waterMesh, MeshPass.Water))));
@@ -405,7 +409,10 @@ internal sealed class MapScene
         {
             var art = kit.Sheet.ToCanvas().ToImage();
             foreach (var (key, region, frames, rate) in kit.Sheet.Moving)
-                prepared.Moving.Add((key, region, frames.Select(f => f.ToImage()).ToArray(), rate));
+            {
+                int by = kit.Sheet.FineBy;
+                prepared.Moving.Add((key, new Art(region.X * by, region.Y * by, region.Width * by, region.Height * by), frames.Select(f => (by > 1 ? FineArt.Upscale(f, by) : f).ToImage()).ToArray(), rate));
+            }
             kit.Finish();
             prepared.Own.Add((art, true, Packed((kit.Solid, MeshPass.Opaque), (kit.Flat, MeshPass.Ground))));
         }
@@ -449,7 +456,7 @@ internal sealed class MapScene
             {
                 texture = Gpu.TextureFromImage(image, "chunk");
                 Raylib.UnloadImage(image);
-                Raylib.SetTextureFilter(texture, TextureFilter.Point);
+                Raylib.SetTextureFilter(texture, RoomInTheRound.Is(scene.Map) ? TextureFilter.Bilinear : TextureFilter.Point);
                 scene.ownTextures.Add(texture);
                 if (!clamp) return;
                 // The sheet of buildings and props: its moving faces will be redrawn into it frame by frame
@@ -1274,9 +1281,11 @@ internal sealed class MapScene
         // A wall longer than the art sheet is wide (a hall of more than sixty-three tiles: the basement of Team Galactic's
         // headquarters, plan 02 · S11) is laid in lengths of thirty-two tiles. The wall's pattern repeats every sixteen
         // texels, so the lengths meet without a seam, and a top's pale line is left off where two of them meet
-        const int length = 32 * T;
+        int length = (round ? 28 : 32) * T;
         bool whole = right - left <= length;
-        for (int a = left; a < right; a += length)
+        // A room that is stood in has walls, a floor and a ceiling of its own make (OpenMonumentArt.RoomShell)
+        bool shell = round && OpenWorld.OpenMonumentArt.HasShell(Map);
+        for (int a = left; a < right && !shell; a += length)
         {
             int run = Math.Min(length, right - a);
             var backWall = kit.Face(whole ? "wall.back" : $"wall.back.{run}", run, wallH, PaintWhole);
@@ -1296,7 +1305,8 @@ internal sealed class MapScene
         Art SideWall(int end) => kit.Face(end == front ? "wall.side" : $"wall.side.{end - back}", end - back, wallH, PaintWhole);
         // A room deeper than the art sheet is wide (Petalburg's Gym, a hundred and twelve tiles from its door to its
         // Leader, plan 21 · H2) has its side walls laid in lengths of thirty-two tiles too, as the back wall is
-        if (westEnd - back <= length && eastEnd - back <= length)
+        if (shell) OpenWorld.OpenMonumentArt.BuildRoomShell(kit, Map, lx, w - 1, by, h - 1, westEnd / (float)T, eastEnd / (float)T);
+        else if (westEnd - back <= length && eastEnd - back <= length)
         {
             kit.Quad(kit.At(left, 0, westEnd), kit.At(left, 0, back), kit.At(left, wallH, back), kit.At(left, wallH, westEnd), SideWall(westEnd), Vector3.UnitX, walls);
             kit.Quad(kit.At(right, 0, back), kit.At(right, 0, eastEnd), kit.At(right, wallH, eastEnd), kit.At(right, wallH, back), SideWall(eastEnd), -Vector3.UnitX, walls);
@@ -1328,6 +1338,11 @@ internal sealed class MapScene
                 bool forward = warp.SourceY >= by && warp.SourceY < h - 2 && Map.GetGroundTile(warp.SourceX, warp.SourceY) == TileType.Wall
                     && BackWallJog(Map, warp.SourceX, warp.SourceY);
                 if (warp.SourceY != by - 1 && !forward) continue;
+                if (shell)
+                {
+                    OpenWorld.OpenMonumentArt.BuildDoorway(kit, Map, warp.SourceX + 0.5f, forward ? warp.SourceY + 1 : by, Map.BehaviourAt(warp.SourceX, warp.SourceY) == TileBehavior.Door);
+                    continue;
+                }
                 const int dw = GalacticArt.DoorwayWidth, dh = GalacticArt.DoorwayHeight;
                 // Team Galactic's frame in their rooms (the lab's); in any other room a lift's doors where the tile is
                 // the original's door, and a doorway framed in the house's wood otherwise (plan 01 · M11)
@@ -1349,8 +1364,9 @@ internal sealed class MapScene
                 kit.Quad(kit.At(x0, 0, z), kit.At(x0 + PalaceArt.DoorWidth, 0, z), kit.At(x0 + PalaceArt.DoorWidth, PalaceArt.DoorHeight, z), kit.At(x0, PalaceArt.DoorHeight, z), door, KitBuilder.FrontNormal);
             }
 
-        if (house != null) RoomInTheRound.HangOnTheWalls(kit, house, left, right, back, westEnd, eastEnd);
-        if (round) RoomInTheRound.AddCeiling(kit, left, right, back, front, lamps: style != InteriorStyle.Gym);
+        if (house != null && shell) OpenWorld.OpenMonumentArt.HangInTheRoom(kit, Map, lx, w - 1, by, westEnd / (float)T, eastEnd / (float)T);
+        else if (house != null) RoomInTheRound.HangOnTheWalls(kit, house, left, right, back, westEnd, eastEnd);
+        if (round && !shell) RoomInTheRound.AddCeiling(kit, left, right, back, front, lamps: style != InteriorStyle.Gym);
         // The dark tops of the cut-away walls frame the room
         Art Top(int tw, int td) => kit.Face($"wall.top.{tw}x{td}", tw, td, GroundBaker.PaintWallTop);
         // One length of a long top or kerb: its pale line along its sides, and at an end only where the whole run ends
@@ -1452,7 +1468,23 @@ internal sealed class MapScene
                     bool west = wst || tx - 1 >= lx && Map.GetGroundTile(tx - 1, ty) == TileType.Wall && !Jog(tx - 1, ty), east = e || tx + 1 < w - 1 && Map.GetGroundTile(tx + 1, ty) == TileType.Wall && !Jog(tx + 1, ty);
                     bool south = s || ty + 1 < h - 1 && Map.GetGroundTile(tx, ty + 1) == TileType.Wall && !Jog(tx, ty + 1);
                     kit.Origin = Vector3.Zero;
+                    if (shell)
+                    {
+                        if (south) OpenWorld.OpenMonumentArt.BuildInnerWall(kit, Map, tx + 0.5f, ty + 1, 0f, high: true, tx);
+                        if (west) OpenWorld.OpenMonumentArt.BuildInnerWall(kit, Map, tx, ty + 0.5f, -MathF.PI / 2, high: true, ty);
+                        if (east) OpenWorld.OpenMonumentArt.BuildInnerWall(kit, Map, tx + 1, ty + 0.5f, MathF.PI / 2, high: true, ty);
+                        continue;
+                    }
                     kit.Box(tx * T, tx * T + T, ty * T, ty * T + T, 0, wallH, jogTop, south ? jog : null, west ? jog : null, east ? jog : null);
+                    continue;
+                }
+                if (shell && !Map.HasRelief)
+                {
+                    if (s) OpenWorld.OpenMonumentArt.BuildInnerWall(kit, Map, tx + 0.5f, ty + 1, 0f, high: false, tx);
+                    if (n) OpenWorld.OpenMonumentArt.BuildInnerWall(kit, Map, tx + 0.5f, ty, MathF.PI, high: false, tx);
+                    if (wst) OpenWorld.OpenMonumentArt.BuildInnerWall(kit, Map, tx, ty + 0.5f, -MathF.PI / 2, high: false, ty);
+                    if (e) OpenWorld.OpenMonumentArt.BuildInnerWall(kit, Map, tx + 1, ty + 0.5f, MathF.PI / 2, high: false, ty);
+                    OpenWorld.OpenMonumentArt.BuildInnerCap(kit, Map, tx, ty);
                     continue;
                 }
                 inner ??= kit.Face("wall.inner", T, innerH, c => GroundBaker.PaintWall(c, style, PropModels.WallHeight - innerH, theme, look));
@@ -1464,6 +1496,9 @@ internal sealed class MapScene
             }
         kit.Origin = Vector3.Zero;
 
+        if (shell && !Map.HasRelief)
+            OpenWorld.OpenMonumentArt.BuildRoomFloor(kit, Map, (x, y) => Floor(x, y) && !Nothing(x, y) && Map.GetGroundTile(x, y) != TileType.Void,
+                (x, y) => Map.Warps.Exists(q => q.SourceX == x && q.SourceY == y) && y == h - 1);
         var daylight = batches.For(SceneTextures.WindowLight, MeshPass.Light);
         // Rails of timber along a wooden tower's and the Violet Gym's floors where they end over the dark (plan 20, wave 77)
         if (style is InteriorStyle.Tower or InteriorStyle.Aerie) Rails(kit, lx, by);

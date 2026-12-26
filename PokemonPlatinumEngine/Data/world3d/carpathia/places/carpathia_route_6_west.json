@@ -25,5 +25,15 @@
       "lines": ["I keep the path to Brumari open in winter. In summer I keep it open from challengers!", "That's the path open, then. Mind the doline past the village."],
       "sight": { "length": 9, "angle": 50 }
     }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a wayside shrine, 1 by the way", "min": [-808.03, 64.01, -176.58], "max": [-806.83, 67.35, -175.38]},
+    {"name": "a haystack, 2 by the way", "min": [-819.33, 64.01, -204.47], "max": [-816.73, 67.35, -201.87]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a wayside shrine, 1 by the way", "kind": "wayShrine", "min": [-808.08, 64.0, -176.63], "max": [-806.78, 67.4, -175.33], "faces": "up"},
+    {"name": "a haystack, 2 by the way", "kind": "haystack", "min": [-819.53, 64.0, -204.67], "max": [-816.53, 67.4, -201.67]}
   ]
 }

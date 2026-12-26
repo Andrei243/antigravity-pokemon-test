@@ -180,7 +180,7 @@ internal sealed class KitBuilder
     /// <summary>Turns the texel coordinates into texture coordinates, once the sheet's size is final.</summary>
     public void Finish()
     {
-        float su = 1f / ArtSheet.Width, sv = 1f / Sheet.Height;
+        float su = 1f / Sheet.Span, sv = 1f / Sheet.Height;
         Solid.ScaleUVs(su, sv);
         Flat.ScaleUVs(su, sv);
     }

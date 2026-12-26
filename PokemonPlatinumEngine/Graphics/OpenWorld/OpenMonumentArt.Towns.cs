@@ -30,27 +30,6 @@ internal static partial class OpenMonumentArt
     {
         // ---------------------------------------------------------------- the downs
 
-        /// <summary>A dry-stone wall: stones laid in rough courses along the width, a row of upright coping stones on its top.</summary>
-        public void StoneWall()
-        {
-            float hw = w / 2f, height = MathF.Min(MathF.Max(0.6f, h), 1.4f), hd = MathF.Min(d / 2f, 0.35f);
-            float body = height - 0.18f;
-            var face = DryStoneFace(w, body);
-            var end = DryStoneFace(2 * hd, body);
-            Box(-hw, hw, -0.1f, body, -hd, hd, face, end, Flat(1, 1), White);
-            // The coping: upright stones, a little narrower, darker on top
-            var cope = kit.Face("mon.t.coping", 32, 8, c =>
-            {
-                c.Rect(0, 0, 32, 8, DryStoneDark);
-                for (int x = 0; x < 32; x += 3)
-                {
-                    c.VLine(x, 0, 8, PixelCanvas.Shadow(DryStoneDark, 0.3f));
-                    c.Rect(x + 1, 1, 1, 5, DryStone);
-                }
-            });
-            Box(-hw, hw, body, height, -hd + 0.06f, hd - 0.06f, cope, cope, cope, White);
-        }
-
         private Art DryStoneFace(float wM, float hM)
         {
             int tw = Tx(wM), th = Tx(hM);
@@ -125,31 +104,6 @@ internal static partial class OpenMonumentArt
             float y0 = 3.0f, y1 = 3.7f, r = 0.35f;
             Box(-r, r, y0, y1, -r, r, face, face, green, White, back: face, bottom: true);
             Lathe(0, 0, new[] { (r + 0.05f, y1), (0.08f, y1 + 0.3f), (0.02f, y1 + 0.55f) }, 8, green, White);
-        }
-
-        /// <summary>A fingerpost: a white post, three arms at different heights pointing three ways, a round cap.</summary>
-        public void Signpost()
-        {
-            var paint = kit.Face("mon.t.signwhite", 8, 8, c => { c.Rect(0, 0, 8, 8, Whitewash); c.VLine(0, 0, 8, WhitewashShade); });
-            var arm = kit.Face("mon.t.signarm", 32, 8, c =>
-            {
-                c.Rect(0, 0, 32, 8, Whitewash);
-                c.HLine(0, 7, 32, WhitewashShade);
-                // Lettering too small to read: dark strokes in a row
-                for (int x = 4; x < 28; x += 3) c.Rect(x, 3, 2, 2, new Color(40, 40, 46, 255));
-            });
-            Box(-0.07f, 0.07f, -0.2f, 2.6f, -0.07f, 0.07f, paint, paint, paint, White);
-            Lathe(0, 0, new[] { (0.1f, 2.6f), (0.1f, 2.68f), (0.02f, 2.78f) }, 6, paint, White);
-            (float Y, float Turn)[] arms = { (2.3f, 0f), (2.0f, 2.1f), (1.7f, -1.9f) };
-            foreach (var (y, turn) in arms)
-            {
-                var dir = new Vector3(MathF.Cos(turn), 0, MathF.Sin(turn));
-                var side = new Vector3(-dir.Z, 0, dir.X) * 0.03f;
-                var a = dir * 0.07f; var b = dir * 0.85f; var up = new Vector3(0, 0.2f, 0); var low = new Vector3(0, y, 0);
-                Q(low + a + side, low + b + side, low + b + side + up, low + a + side + up, arm, White, Vector3.Normalize(side));
-                Q(low + b - side, low + a - side, low + a - side + up, low + b - side + up, arm, White, -Vector3.Normalize(side));
-                Q(low + a + side + up, low + b + side + up, low + b - side + up, low + a - side + up, paint, White, Vector3.UnitY);
-            }
         }
 
         // ---------------------------------------------------------------- the south

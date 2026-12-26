@@ -44,5 +44,15 @@
   ],
   "trees": [
     { "at": [36, 176], "kind": "pine", "size": 0.8 }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a woodpile, 1 by the way", "min": [5.19, 104.01, 178.69], "max": [6.29, 105.85, 181.79]},
+    {"name": "a haystack, 2 by the way", "min": [0.38, 103.77, 171.22], "max": [2.98, 107.11, 173.82]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a woodpile, 1 by the way", "kind": "woodPile", "min": [5.14, 104.0, 178.64], "max": [6.34, 105.9, 181.84], "faces": "right"},
+    {"name": "a haystack, 2 by the way", "kind": "haystack", "min": [0.18, 103.76, 171.02], "max": [3.18, 107.16, 174.02], "faces": "right"}
   ]
 }

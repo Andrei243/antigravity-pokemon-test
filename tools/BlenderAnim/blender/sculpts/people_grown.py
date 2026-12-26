@@ -182,10 +182,10 @@ if want("body"):
     # The head: a skull, the face's egg, a small nose, the ears; the neck on its own bone
     pp.add("skull", SKULL, P, "head")
     pp.add("neck", BODY.solid((HIGH > NECKF - 0.035 * SZ) & (HIGH < CHIN + 0.004 * SZ) & (np.abs(BODY.V[:, 0]) < 0.095 * SZ * max(G, 1)) & (BODY.V[:, 2] < H[2] + 0.12 * R)), P, "neck")
-    pp.add("neckfill", T([(0, NECKF - 0.03 * SZ, -0.026 * SZ + FWD * 0.3), H0 + (0, -0.4 * R0, -0.32 * R0)], [0.05 * G * SZ, 0.042 * G * SZ]), P, "neck")
+    pp.add("neckfill", T([(0, NECKF - 0.03 * SZ, -0.026 * SZ + FWD * 0.3), H0 + (0, -0.4 * R0, -0.32 * R0)], [0.04 * G * SZ, 0.034 * G * SZ]), P, "neck")      # (well inside the neck: level with its skin the two left pinholes that showed as ink)
     piece("body.head", "skin", voxel=0.0042, smooth=2, wband=0.03)
 
-    torso_parts()
+    torso_parts(-0.0035 * SZ)                 # (a hair inside the neck's own skin, or its outline showed through as specks of ink)
     pp.paint(lambda Q: inside(Q[:, 1] - (HIP + 0.085 * SZ), 0.003), W, on=["pelvis", "waist"])       # underwear
     piece("body.torso", "skin", voxel=0.01)
     arm_parts()
@@ -261,9 +261,9 @@ if want("face"):
         piece("face.lashes." + nm, "eyes", surface=S)
     BY = EYE_Y + EH + 0.055 * R
     brows = {"Neutral": (0.012 * R, 0.05), "Happy": (0.045 * R, 0.03), "Surprised": (0.075 * R, 0.08), "Sad": (0.01 * R, -0.3), "Angry": (-0.04 * R, 0.32)}
-    BT = 0.034 if CURVED else 0.05
+    BT = 0.042 if CURVED else 0.054
     for nm, (lift, turn) in brows.items():
-        tapered(EYE_X + 0.035 * R, BY + lift, (EW * 1.0, BT * R), P * 0.7 + SHADE * 0.3, turn, eps=0.0022)
+        tapered(EYE_X + 0.045 * R, BY + lift, (EW * 1.14, BT * R), P * 0.7 + SHADE * 0.3, turn, eps=0.0022)
         piece("face.brows." + nm, "brows", surface=S)
     def lens(x, y, w, h, zone, curve=0.0, top=1.0, foot=1.0, eps=0.002, **kw):
         """A lip: a lens w by h whose corners stand `curve` higher than its middle; its upper edge `top` of its height, its lower `foot`."""
@@ -276,7 +276,9 @@ if want("face"):
         y = MY - fall * R; W2 = w * R
         lens(0, y, W2, 0.034 * R, P * 0.82 + A * 0.18, curve=bend / 0.034, top=0.85, foot=0.12)
         lens(0, y - 0.004 * R, W2 * 0.80, 0.05 * R, P, curve=bend / 0.05 * 0.7, top=0.05, foot=0.95, eps=0.0021)
-        arc(0, y + bend * R, W2 * 1.02, -bend * R, 0.0062 * R, THIRD, steps=11, both=False, eps=0.003)
+        # (the line between them is one stroke, full in its middle and running out before the corners)
+        n = 24; q = [-1 + 2 * i / n for i in range(n + 1)]; c = bend / 0.0075
+        patch(0, y, (W2 * 0.96, 0.0075 * R), THIRD * 0.8 + P * 0.2, both=False, rings=3, segs=90, eps=0.003, outline=polygon([(v, c * v * v + (1 - v * v) ** 0.5) for v in q] + [(v, c * v * v - (1 - v * v) ** 0.5) for v in q[::-1][1:-1]]))
 
     def lines():
         """What a face has whatever it feels: a fold over each eye, the wings of the nose, and the years on an elder's."""

@@ -18,6 +18,20 @@
     }
   ],
   "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a house of the village, 1", "min": [1293.99, 0.03, 553.52], "max": [1302.99, 5.63, 560.52], "building": {"kind": "house", "town": "delta"}},
+    {"name": "a house of the village, 2", "min": [1307.46, 0.2, 551.55], "max": [1316.46, 5.8, 558.55], "building": {"kind": "house", "town": "delta"}},
+    {"name": "a house of the village, 3", "min": [1371.25, 0.2, 552.41], "max": [1378.25, 5.8, 561.41], "building": {"kind": "house", "town": "delta", "faces": "left"}},
+    {"name": "a house of the village, 4", "min": [1289.17, 0.15, 588.02], "max": [1296.17, 5.75, 597.02], "building": {"kind": "house", "town": "delta", "faces": "right"}},
+    {"name": "a house of the village, 5", "min": [1303.7, 0.19, 589.82], "max": [1309.7, 5.79, 597.82], "building": {"kind": "house", "town": "delta", "faces": "right"}},
+    {"name": "a house of the village, 6", "min": [1346.61, 0.09, 556.99], "max": [1355.61, 5.69, 563.99], "building": {"kind": "house", "town": "delta"}},
+    {"name": "a house of the village, 7", "min": [1321.87, 0.04, 554.62], "max": [1330.87, 5.64, 561.62], "building": {"kind": "house", "town": "delta"}},
+    {"name": "a haystack, 3 by the way", "min": [1354.25, 1.21, 593.89], "max": [1356.85, 4.55, 596.49]},
+    {"name": "a haystack, 4 by the way", "min": [1362.35, 1.21, 594.38], "max": [1364.95, 4.55, 596.98]},
+    {"name": "a woodpile, 5 by the way", "min": [1341.7, 1.21, 593.94], "max": [1342.8, 3.05, 597.04]},
+    {"name": "a woodpile, 6 by the way", "min": [1322.91, 1.21, 596.02], "max": [1324.01, 3.05, 599.12]},
+    {"name": "a bench, 7 by the way", "min": [1326.33, 1.23, 597.14], "max": [1326.93, 2.17, 599.04]},
+    {"name": "beehives, 8 by the way", "min": [1350.42, 1.15, 591.8], "max": [1351.22, 2.29, 595.5]},
     { "name": "Plaureni Gym", "min": [1384, 0.4, 498], "max": [1408, 10, 520], "building": { "kind": "gym", "town": "delta" } },
     { "name": "a reed-thatched house by the jetty", "min": [1326, 0.4, 530], "max": [1334, 5, 536], "building": { "kind": "house", "town": "delta" } },
     { "name": "a reed-thatched house, west", "min": [1312, 0.4, 508], "max": [1320, 5, 514], "building": { "kind": "house", "town": "delta" } },
@@ -96,5 +110,16 @@
   "trees": [
     { "at": [1366, 540], "kind": "round", "size": 0.7 },
     { "at": [1300, 528], "kind": "round", "size": 0.8 }
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a washing line, 1 by the way", "kind": "washingLine", "min": [1344.54, 1.2, 593.95], "max": [1345.34, 3.3, 598.95], "faces": "left"},
+    {"name": "a washing line, 2 by the way", "kind": "washingLine", "min": [1348.58, 1.2, 593.61], "max": [1349.38, 3.3, 598.61], "faces": "left"},
+    {"name": "a haystack, 3 by the way", "kind": "haystack", "min": [1354.05, 1.2, 593.69], "max": [1357.05, 4.6, 596.69], "faces": "left"},
+    {"name": "a haystack, 4 by the way", "kind": "haystack", "min": [1362.15, 1.2, 594.18], "max": [1365.15, 4.6, 597.18], "faces": "left"},
+    {"name": "a woodpile, 5 by the way", "kind": "woodPile", "min": [1341.65, 1.2, 593.89], "max": [1342.85, 3.1, 597.09], "faces": "left"},
+    {"name": "a woodpile, 6 by the way", "kind": "woodPile", "min": [1322.86, 1.2, 595.97], "max": [1324.06, 3.1, 599.17], "faces": "right"},
+    {"name": "a bench, 7 by the way", "kind": "bench", "min": [1326.28, 1.22, 597.09], "max": [1326.98, 2.22, 599.09], "faces": "right"},
+    {"name": "beehives, 8 by the way", "kind": "beehives", "min": [1350.37, 1.14, 591.75], "max": [1351.27, 2.34, 595.55], "faces": "left"}
   ]
 }

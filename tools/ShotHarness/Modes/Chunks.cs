@@ -20,6 +20,7 @@ partial class Harness
     //                             rooms' scenes held (never more than WorldRenderer.RoomBudget) and what the card holds
     //   <out> chunks imported [n] the same through the rooms of the GBA and DS imports, which are streamed maps drawn
     //                             a chunk at a time: none has a scene of the whole (no room's scene is held at all)
+    //   <out> chunks round [n]    the same through the open regions' rooms alone, which are modelled and finely painted
     //   <out> chunks revisit      a room shot, thirty other rooms gone through, and the room shot again as it is come
     //                             back to and a second later (rv_1 to rv_3): let go and made again, it must draw what
     //                             it drew (`diff` against a tree that keeps every room)
@@ -30,7 +31,7 @@ partial class Harness
         string part = args.Length > 2 ? args[2] : "";
         int Asked(int otherwise) => args.Length > 3 && int.TryParse(args[3], out int n) ? n : otherwise;
         if (part == "revisit") Revisit();
-        else if (part is "rooms" or "imported") RoomsHeld(Asked(200), imported: part == "imported");
+        else if (part is "rooms" or "imported" or "round") RoomsHeld(Asked(200), imported: part == "imported", round: part == "round");
         else StreamedMaps(int.TryParse(part, out int maps) ? maps : 40);
     }
 
@@ -85,12 +86,12 @@ partial class Harness
             Console.WriteLine($"         {row.Owner} {row.Kind}: {row.Count}, {row.Bytes / 1048576.0:0} MB");
     }
 
-    void RoomsHeld(int most, bool imported)
+    void RoomsHeld(int most, bool imported, bool round = false)
     {
         var rooms = MapDatabase.MapNames.Select(MapDatabase.Get).Distinct()
-            .Where(m => (imported ? m.IsStreamed && m.IsIndoors : !m.IsStreamed) && m.Width <= 64 && m.Height <= 64)
+            .Where(m => !round || RoomInTheRound.Is(m)).Where(m => (imported ? m.IsStreamed && m.IsIndoors : !m.IsStreamed) && m.Width <= 64 && m.Height <= 64)
             .Select(m => (Map: m, Spot: OpenNearTheMiddle(m))).Where(m => m.Spot != null).Take(most).ToList();
-        Console.WriteLine($"== chunks {(imported ? "imported" : "rooms")}: {rooms.Count} rooms, three frames in each");
+        Console.WriteLine($"== chunks {(imported ? "imported" : round ? "round" : "rooms")}: {rooms.Count} rooms, three frames in each");
         // (how long a first arrival takes, by the computer's own clock: a rough figure, for a machine doing nothing else)
         var clock = new System.Diagnostics.Stopwatch();
         var process = System.Diagnostics.Process.GetCurrentProcess();

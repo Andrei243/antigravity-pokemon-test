@@ -58,9 +58,9 @@ internal static class OpenCoverArt
     /// <summary>A cover's base, its patches', and its marks' dark and light (the style guide's table).</summary>
     public static (Color Base, Color Patch, Color Dark, Color Light) ColoursOf(OpenCover cover) => cover switch
     {
-        OpenCover.Grass => (Rgb(104, 190, 98), Rgb(120, 200, 102), Rgb(70, 150, 82), Rgb(160, 222, 122)),
-        OpenCover.GrassLight => (Rgb(120, 200, 102), Rgb(132, 208, 110), Rgb(88, 168, 90), Rgb(170, 228, 130)),
-        OpenCover.GrassDeep => (Rgb(80, 162, 88), Rgb(92, 174, 94), Rgb(58, 126, 82), Rgb(132, 204, 112)),
+        OpenCover.Grass => (Rgb(118, 178, 86), Rgb(136, 188, 92), Rgb(78, 136, 68), Rgb(176, 212, 114)),
+        OpenCover.GrassLight => (Rgb(134, 188, 92), Rgb(150, 196, 100), Rgb(96, 154, 76), Rgb(186, 218, 122)),
+        OpenCover.GrassDeep => (Rgb(92, 150, 76), Rgb(106, 162, 82), Rgb(62, 114, 66), Rgb(146, 192, 100)),
         OpenCover.Path => (Rgb(222, 204, 160), Rgb(232, 218, 180), Rgb(168, 160, 150), Rgb(208, 202, 192)),
         OpenCover.Rock => (Rgb(150, 140, 128), Rgb(164, 154, 142), Rgb(112, 104, 98), Rgb(196, 188, 176)),
         OpenCover.RockDark => (Rgb(112, 104, 98), Rgb(124, 116, 108), Rgb(84, 78, 76), Rgb(150, 140, 128)),

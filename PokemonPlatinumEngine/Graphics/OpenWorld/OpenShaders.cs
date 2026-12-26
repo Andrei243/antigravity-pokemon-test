@@ -406,7 +406,7 @@ vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out f
 float Push(int slot, vec4 fine, vec4 mid)
 {
     float k = fract(float(slot) * 0.618);
-    return (mix(fine.g, 1.0 - fine.b, k) - 0.5) * 0.5 + (mid.a - 0.5) * 0.3;
+    return (mix(fine.g, 1.0 - fine.b, k) - 0.5) * 0.85 + (mix(mid.a, mid.g, k) - 0.5) * 0.6;
 }
 
 void main()

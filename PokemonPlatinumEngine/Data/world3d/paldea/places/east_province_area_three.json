@@ -56,5 +56,53 @@
   // A waterfall down the cliff behind its pool
   "air": [
     {"name": "fall_3", "kind": "Waterfall", "at": [426, 11.82, -854], "size": 1.11}
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "min": [436.44, 12.01, -890.86], "max": [443.54, 18.46, -883.76]},
+    {"name": "a dry-stone wall, 2 by the way", "min": [465.03, 12.01, -883.62], "max": [465.63, 12.95, -879.72]},
+    {"name": "a dry-stone wall, 3 by the way", "min": [466.38, 12.01, -887.39], "max": [466.98, 12.95, -883.49]},
+    {"name": "a dry-stone wall, 4 by the way", "min": [467.74, 12.01, -891.15], "max": [468.34, 12.95, -887.25]},
+    {"name": "a dry-stone wall, 5 by the way", "min": [469.09, 12.01, -894.91], "max": [469.69, 12.95, -891.01]},
+    {"name": "a dry-stone wall, 6 by the way", "min": [470.45, 12.01, -898.68], "max": [471.05, 12.95, -894.78]},
+    {"name": "a dry-stone wall, 7 by the way", "min": [434.62, 12.01, -815.54], "max": [435.22, 12.95, -811.64]},
+    {"name": "a dry-stone wall, 8 by the way", "min": [435.76, 12.01, -819.38], "max": [436.36, 12.95, -815.48]},
+    {"name": "a dry-stone wall, 9 by the way", "min": [436.9, 12.01, -823.21], "max": [437.5, 12.95, -819.31]},
+    {"name": "a dry-stone wall, 10 by the way", "min": [438.03, 12.01, -827.05], "max": [438.63, 12.95, -823.15]},
+    {"name": "a dry-stone wall, 11 by the way", "min": [439.17, 12.01, -830.89], "max": [439.77, 12.95, -826.99]},
+    {"name": "a dry-stone wall, 12 by the way", "min": [440.31, 12.01, -834.72], "max": [440.91, 12.95, -830.82]},
+    {"name": "a fingerpost, 13 by the way", "min": [450.49, 12.01, -837.9], "max": [450.69, 14.65, -837.7]},
+    {"name": "a picnic table, 14 by the way", "min": [440.13, 12.01, -844.31], "max": [441.83, 12.9, -842.31]},
+    {"name": "a picnic table, 15 by the way", "min": [440.13, 12.01, -840.91], "max": [441.83, 12.9, -838.91]},
+    {"name": "a bale of straw, 16 by the way", "min": [463.39, 11.98, -863.53], "max": [464.79, 13.42, -862.03]},
+    {"name": "a bale of straw, 17 by the way", "min": [461.52, 11.98, -854.04], "max": [462.92, 13.42, -852.54]},
+    {"name": "a bale of straw, 18 by the way", "min": [471.14, 11.98, -856.34], "max": [472.54, 13.42, -854.84]},
+    {"name": "a bale of straw, 19 by the way", "min": [469.14, 11.98, -862.7], "max": [470.54, 13.42, -861.2]},
+    {"name": "a bale of straw, 20 by the way", "min": [467.23, 11.98, -867.1], "max": [468.63, 13.42, -865.6]},
+    {"name": "a bale of straw, 21 by the way", "min": [463.28, 11.98, -857.81], "max": [464.68, 13.42, -856.31]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "an old watchtower, 1 by the way", "kind": "oldTower", "min": [435.49, 12.0, -891.81], "max": [444.49, 18.51, -882.81], "faces": "right"},
+    {"name": "a dry-stone wall, 2 by the way", "kind": "stoneWall", "min": [464.98, 12.0, -883.67], "max": [465.68, 13.0, -879.67], "faces": "right"},
+    {"name": "a dry-stone wall, 3 by the way", "kind": "stoneWall", "min": [466.33, 12.0, -887.44], "max": [467.03, 13.0, -883.44], "faces": "right"},
+    {"name": "a dry-stone wall, 4 by the way", "kind": "stoneWall", "min": [467.69, 12.0, -891.2], "max": [468.39, 13.0, -887.2], "faces": "right"},
+    {"name": "a dry-stone wall, 5 by the way", "kind": "stoneWall", "min": [469.04, 12.0, -894.96], "max": [469.74, 13.0, -890.96], "faces": "right"},
+    {"name": "a dry-stone wall, 6 by the way", "kind": "stoneWall", "min": [470.4, 12.0, -898.73], "max": [471.1, 13.0, -894.73], "faces": "right"},
+    {"name": "a dry-stone wall, 7 by the way", "kind": "stoneWall", "min": [434.57, 12.0, -815.59], "max": [435.27, 13.0, -811.59], "faces": "right"},
+    {"name": "a dry-stone wall, 8 by the way", "kind": "stoneWall", "min": [435.71, 12.0, -819.43], "max": [436.41, 13.0, -815.43], "faces": "right"},
+    {"name": "a dry-stone wall, 9 by the way", "kind": "stoneWall", "min": [436.85, 12.0, -823.26], "max": [437.55, 13.0, -819.26], "faces": "right"},
+    {"name": "a dry-stone wall, 10 by the way", "kind": "stoneWall", "min": [437.98, 12.0, -827.1], "max": [438.68, 13.0, -823.1], "faces": "right"},
+    {"name": "a dry-stone wall, 11 by the way", "kind": "stoneWall", "min": [439.12, 12.0, -830.94], "max": [439.82, 13.0, -826.94], "faces": "right"},
+    {"name": "a dry-stone wall, 12 by the way", "kind": "stoneWall", "min": [440.26, 12.0, -834.77], "max": [440.96, 13.0, -830.77], "faces": "right"},
+    {"name": "a fingerpost, 13 by the way", "kind": "signpost", "min": [450.14, 12.0, -838.25], "max": [451.04, 14.7, -837.35], "faces": "left"},
+    {"name": "a picnic table, 14 by the way", "kind": "picnicTable", "min": [440.08, 12.0, -844.36], "max": [441.88, 12.95, -842.26], "faces": "right"},
+    {"name": "a picnic table, 15 by the way", "kind": "picnicTable", "min": [440.08, 12.0, -840.96], "max": [441.88, 12.95, -838.86], "faces": "right"},
+    {"name": "a bale of straw, 16 by the way", "kind": "hayBale", "min": [463.34, 11.97, -863.58], "max": [464.84, 13.47, -861.98]},
+    {"name": "a bale of straw, 17 by the way", "kind": "hayBale", "min": [461.47, 11.97, -854.09], "max": [462.97, 13.47, -852.49], "faces": "right"},
+    {"name": "a bale of straw, 18 by the way", "kind": "hayBale", "min": [471.09, 11.97, -856.39], "max": [472.59, 13.47, -854.79]},
+    {"name": "a bale of straw, 19 by the way", "kind": "hayBale", "min": [469.09, 11.97, -862.75], "max": [470.59, 13.47, -861.15]},
+    {"name": "a bale of straw, 20 by the way", "kind": "hayBale", "min": [467.18, 11.97, -867.15], "max": [468.68, 13.47, -865.55], "faces": "right"},
+    {"name": "a bale of straw, 21 by the way", "kind": "hayBale", "min": [463.23, 11.97, -857.86], "max": [464.73, 13.47, -856.26], "faces": "right"}
   ]
 }

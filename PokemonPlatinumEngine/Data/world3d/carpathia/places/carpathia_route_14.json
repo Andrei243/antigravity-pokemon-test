@@ -76,5 +76,55 @@
   "groves": [
     { "name": "the pines under the eastern hills' feet", "polygon": [[1242, 662], [1262, 662], [1262, 960], [1242, 960]], "spacing": 7, "fill": 0.6, "pines": 0.7, "seed": 1901 },
     { "name": "the pines under the eastern hills' feet, north of the pass", "polygon": [[1242, 604], [1262, 604], [1262, 618], [1242, 618]], "spacing": 7, "fill": 0.6, "pines": 0.7, "seed": 1902 }
+  ],
+  "solids": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a fence, 1 by the way", "min": [1275.35, 4.01, 634.36], "max": [1279.25, 5.15, 634.76]},
+    {"name": "a fence, 2 by the way", "min": [1279.35, 4.01, 634.16], "max": [1283.25, 5.15, 634.56]},
+    {"name": "a fence, 3 by the way", "min": [1283.34, 4.01, 633.96], "max": [1287.24, 5.15, 634.36]},
+    {"name": "a fence, 4 by the way", "min": [1287.34, 4.01, 633.76], "max": [1291.24, 5.15, 634.16]},
+    {"name": "a fence, 5 by the way", "min": [1343.66, 4.01, 689.63], "max": [1344.06, 5.15, 693.53]},
+    {"name": "a fence, 6 by the way", "min": [1344.57, 4.01, 693.53], "max": [1344.97, 5.15, 697.43]},
+    {"name": "a fence, 7 by the way", "min": [1345.48, 4.01, 697.42], "max": [1345.88, 5.15, 701.32]},
+    {"name": "a fence, 8 by the way", "min": [1342.05, 4.01, 650.47], "max": [1342.45, 5.15, 654.37]},
+    {"name": "a fence, 9 by the way", "min": [1342.96, 4.01, 654.37], "max": [1343.36, 5.15, 658.27]},
+    {"name": "a fence, 10 by the way", "min": [1343.87, 4.01, 658.26], "max": [1344.27, 5.15, 662.16]},
+    {"name": "a fence, 11 by the way", "min": [1344.78, 4.01, 662.16], "max": [1345.18, 5.15, 666.06]},
+    {"name": "a fence, 12 by the way", "min": [1345.69, 4.01, 666.05], "max": [1346.09, 5.15, 669.95]},
+    {"name": "a fence, 13 by the way", "min": [1346.6, 4.01, 669.95], "max": [1347.0, 5.15, 673.85]},
+    {"name": "a fence, 14 by the way", "min": [1347.51, 4.01, 673.84], "max": [1347.91, 5.15, 677.74]},
+    {"name": "a fence, 15 by the way", "min": [1348.42, 4.01, 677.74], "max": [1348.82, 5.15, 681.64]},
+    {"name": "a fence, 16 by the way", "min": [1349.33, 4.01, 681.64], "max": [1349.73, 5.15, 685.54]},
+    {"name": "a haystack, 17 by the way", "min": [1305.55, 4.01, 620.55], "max": [1308.15, 7.35, 623.15]},
+    {"name": "a haystack, 18 by the way", "min": [1337.41, 4.01, 748.77], "max": [1340.01, 7.35, 751.37]},
+    {"name": "a wooden windmill, 19 by the way", "min": [1357.59, 4.01, 648.69], "max": [1364.49, 15.15, 655.59]},
+    {"name": "a wayside shrine, 20 by the way", "min": [1323.05, 4.01, 643.96], "max": [1324.25, 7.35, 645.16]},
+    {"name": "a bench, 21 by the way", "min": [1366.25, 4.01, 796.35], "max": [1366.85, 4.95, 798.25]},
+    {"name": "a bench, 22 by the way", "min": [1254.04, 4.01, 634.74], "max": [1255.94, 4.95, 635.34]}
+  ],
+  "monuments": [
+    // Along the road and in the yards (2026-12-26)
+    {"name": "a fence, 1 by the way", "kind": "fence", "min": [1275.3, 4.0, 634.31], "max": [1279.3, 5.2, 634.81]},
+    {"name": "a fence, 2 by the way", "kind": "fence", "min": [1279.3, 4.0, 634.11], "max": [1283.3, 5.2, 634.61]},
+    {"name": "a fence, 3 by the way", "kind": "fence", "min": [1283.29, 4.0, 633.91], "max": [1287.29, 5.2, 634.41]},
+    {"name": "a fence, 4 by the way", "kind": "fence", "min": [1287.29, 4.0, 633.71], "max": [1291.29, 5.2, 634.21]},
+    {"name": "a fence, 5 by the way", "kind": "fence", "min": [1343.61, 4.0, 689.58], "max": [1344.11, 5.2, 693.58], "faces": "right"},
+    {"name": "a fence, 6 by the way", "kind": "fence", "min": [1344.52, 4.0, 693.48], "max": [1345.02, 5.2, 697.48], "faces": "right"},
+    {"name": "a fence, 7 by the way", "kind": "fence", "min": [1345.43, 4.0, 697.37], "max": [1345.93, 5.2, 701.37], "faces": "right"},
+    {"name": "a fence, 8 by the way", "kind": "fence", "min": [1342.0, 4.0, 650.42], "max": [1342.5, 5.2, 654.42], "faces": "right"},
+    {"name": "a fence, 9 by the way", "kind": "fence", "min": [1342.91, 4.0, 654.32], "max": [1343.41, 5.2, 658.32], "faces": "right"},
+    {"name": "a fence, 10 by the way", "kind": "fence", "min": [1343.82, 4.0, 658.21], "max": [1344.32, 5.2, 662.21], "faces": "right"},
+    {"name": "a fence, 11 by the way", "kind": "fence", "min": [1344.73, 4.0, 662.11], "max": [1345.23, 5.2, 666.11], "faces": "right"},
+    {"name": "a fence, 12 by the way", "kind": "fence", "min": [1345.64, 4.0, 666.0], "max": [1346.14, 5.2, 670.0], "faces": "right"},
+    {"name": "a fence, 13 by the way", "kind": "fence", "min": [1346.55, 4.0, 669.9], "max": [1347.05, 5.2, 673.9], "faces": "right"},
+    {"name": "a fence, 14 by the way", "kind": "fence", "min": [1347.46, 4.0, 673.79], "max": [1347.96, 5.2, 677.79], "faces": "right"},
+    {"name": "a fence, 15 by the way", "kind": "fence", "min": [1348.37, 4.0, 677.69], "max": [1348.87, 5.2, 681.69], "faces": "right"},
+    {"name": "a fence, 16 by the way", "kind": "fence", "min": [1349.28, 4.0, 681.59], "max": [1349.78, 5.2, 685.59], "faces": "right"},
+    {"name": "a haystack, 17 by the way", "kind": "haystack", "min": [1305.35, 4.0, 620.35], "max": [1308.35, 7.4, 623.35]},
+    {"name": "a haystack, 18 by the way", "kind": "haystack", "min": [1337.21, 4.0, 748.57], "max": [1340.21, 7.4, 751.57], "faces": "right"},
+    {"name": "a wooden windmill, 19 by the way", "kind": "windmill", "min": [1356.84, 4.0, 647.94], "max": [1365.24, 15.2, 656.34], "faces": "left"},
+    {"name": "a wayside shrine, 20 by the way", "kind": "wayShrine", "min": [1323.0, 4.0, 643.91], "max": [1324.3, 7.4, 645.21], "faces": "up"},
+    {"name": "a bench, 21 by the way", "kind": "bench", "min": [1366.2, 4.0, 796.3], "max": [1366.9, 5.0, 798.3], "faces": "right"},
+    {"name": "a bench, 22 by the way", "kind": "bench", "min": [1253.99, 4.0, 634.69], "max": [1255.99, 5.0, 635.39]}
   ]
 }
