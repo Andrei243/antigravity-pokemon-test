@@ -21,7 +21,7 @@ public class ModernMusicTests
     private static string DsHash(string id, bool night = false, bool lowHp = false)
     {
         var player = new SongPlayer { Agitated = lowHp };
-        player.Start(id == "sinnoh/twinleaf" ? Fixtures.DsSong(id) : MusicLibrary.Get(id)!, night);
+        player.Start(id is "sinnoh/twinleaf" or "johto/battle_wild" ? Fixtures.DsSong(id) : MusicLibrary.Get(id)!, night);
         var buffer = new float[Synthesizer.DsRate * 2 * 6];
         for (int done = 0; done < buffer.Length; done += 2048) player.Render(buffer.AsSpan(done, Math.Min(2048, buffer.Length - done)), 1f);
         return Hash(buffer);
@@ -130,8 +130,8 @@ public class ModernMusicTests
         "terapagos", "pecharunt",
     };
 
-    /// <summary>Kanto's songs, all remade in soul-jazz and funk (2026-12-26) and in the modern sound by their own header.</summary>
-    public static bool IsKantos(string id) => id.StartsWith("kanto/");
+    /// <summary>Kanto's songs, all remade in soul-jazz and funk, and Johto's for a Japanese chamber ensemble (2026-12-26): in the modern sound by their own header.</summary>
+    public static bool IsKantos(string id) => id.StartsWith("kanto/") || id.StartsWith("johto/");
 
     /// <summary>The title's two songs, the opening's and the menu's: the game's own front, no region's, in the modern sound since 2026-12-24.</summary>
     public static bool IsTheTitles(string id) => id is "common/title" or "common/title_menu";

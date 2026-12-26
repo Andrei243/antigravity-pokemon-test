@@ -1,22 +1,65 @@
-# A lady of Johto spots the player (Beauties and their like; HeartGold's beauties' eye theme): a poised, gliding
-# vibraphone in B-flat over a soft piano and a light bass. Original composition for this game (plan 20 · J5, part b).
+# A lady of Johto spots the player (Beauties and their like; HeartGold's beauties' eye theme): silk sleeves on a stone stair, B flat, a
+# shakuhachi in no hurry whatever over a koto's slow broken chords, a cello and a little bell. Original composition for this
+# game.
 title Eyes Meet: Lady (Johto)
-tempo 120
+tempo 92
 meter 4/4
-reverb 0.28
+reverb 0.34
+room hall 1.7
 night none
+sound modern
 
-track lead vibraphone vol=0.8 pan=0.05 rev=0.28
-  o5 b-4 o6 d4 f2 | L o6 d4 c8 o5 b-8 f4 d4 | o5 e-4 g8 b-8 o6 e-2 |
-  o6 d4 o5 b-8 o6 d8 f4 d4 | o5 c4 e-4 f2 |
+track lead bambooflute vol=0.954 pan=-0.04 rev=0.4 width=0.5
+  q8 v89 o5 f12^32 r96 v91 o5 g12^32 r96 v94 o5 a+6^16^64 r192 v91 o6 c12^32 r96 v92 o5 a+12^32 r96 v93 o5 f6^16^64 r192 | L v88 o5 d12^32 r96 v91 o5 f12^32 r96 v89 o5 g12^32 r96 v96 o5 a+3^32 r96 v91 o6 c12^32 r96 v94 o6 d12^32 r96 | o5 a+6^16^64 r192 v89 o5 g12^32 r96 v91 o5 f12^32 r96 v93 o5 g3^8^48^192 r64 | v89 o5 g12^32 r96 v92 o5 a+12^32 r96 v91 o6 c12^32 r96 v98 o6 d3^32 r96 v93 o6 f12^32 r96 v94 o6 d12^32 r96 | 
+  v95 o6 c3^32 r96 v92 o5 a12^32 r96 v93 o5 f3^8^48^192 r64 | v89 o5 f12^32 r96 v92 o5 a12^32 r96 v91 o6 c12^32 r96 v98 o6 d3^32 r96 v91 o6 c12^32 r96 v92 o5 a12^32 r96 | v94 o5 a+6^16^64 r192 v96 o6 d6^16^64 r192 v93 o5 g3^8^48^192 r64 | v89 o5 g12^32 r96 v92 o5 a+12^32 r96 v95 o6 c6^16^64 r192 v92 o6 d12^32 r96 v93 o6 c12^32 r96 v90 o5 a+12^32 r96 v91 o5 g12^32 r96 | 
+  v95 o6 c3^32 r96 v92 o5 a+12^32 r96 v93 o5 f3^8^48^192 r64 |
 
-track pad piano vol=0.34 pan=-0.25 rev=0.28
-  o4 (d f b-)1 | L (d f b-)1 | (e- g b-)1 |
-  (d f b-)1 | (c e- f)2 (d f b-)2 |
+track cello cello vol=0.829 pan=-0.2 rev=0.34
+  q8 v77 o4 d2 v78 o4 f2 | L o4 f2 v77 o4 d2 | o4 d2 v76 o3 a+2 | v75 o3 g2 v76 o3 a+2 | 
+  v77 o4 c2 v76 o3 a2 | o3 a2 v78 o4 f2 | v77 o4 d2 v76 o3 a+2 | v78 o4 d+2 v75 o3 g2 | 
+  v77 o4 c2 v78 o4 d+2 |
 
-track bass bass vol=0.62 rev=0.08
-  o2 b-4 o3 f4 o2 b-4 o3 f4 | L o2 b-4 o3 f4 o2 b-4 o3 f4 | o3 e-4 b-4 e-4 b-4 |
-  o2 b-4 o3 f4 o2 b-4 o3 f4 | o3 f4 c4 o2 b-4 o3 f4 |
+track koto flamencoguitar vol=0.441 pan=0.28 rev=0.3
+  q8 v84 o3 a8 v70 o4 d8 v76 o4 f4 v84 o5 d4 v74 o4 f8 v68 o4 d8 | L v84 o3 a8 v70 o4 f4 v80 o5 d8 v84 o5 f8 v72 o5 d8 v76 o4 a8 v68 o4 f8 | v84 o3 a+8 v70 o4 d8 v76 o4 f8 v80 o4 a+8 v84 o5 d8 v70 o4 a+8 v74 o4 f8 v68 o4 d8 | v84 o3 g8 v70 o4 d8 v78 o4 g8 v80 o4 a+8 v84 o5 d8 v72 o4 a+8 v76 o4 g8 v68 o4 d8 | 
+  v84 o3 a8 v70 o4 c8 v76 o4 f8 v80 o4 a8 v84 o5 c8 v70 o4 a8 v74 o4 f8 v68 o4 c8 | v84 o3 a8 v70 o4 f8 v78 o4 a8 v80 o5 c8 v84 o5 f8 v72 o5 c8 v76 o4 a8 v68 o4 f8 | v84 o3 a+8 v70 o4 d8 v76 o4 f8 v80 o4 a+8 v84 o5 d8 v70 o4 a+8 v74 o4 f4 | v84 o3 g8 v70 o4 d+8 v78 o4 g8 v80 o4 a+8 v84 o5 d+8 v72 o4 a+8 v76 o4 g8 v68 o4 d+8 | 
+  v84 o3 a+8 v70 o4 c8 v76 o4 d+8 v80 o4 a+8 v84 o5 c8 v70 o4 a+8 v74 o4 d+8 v68 o4 c8 |
 
-track drums kit vol=0.3 rev=0.12
-  v76 b4 k4 s4 k4 | L [ b4 k8 k8 s4 k4 | ]4
+track cascade cimbalom vol=0.552 pan=0.36 rev=0.4
+  q8 r1 | L r1 | r1 | r1 | 
+  r2 v78 o6 d16 v77 o6 c16 r16 v74 o5 g16 v72 o5 f16 v71 o5 d16 v69 o5 c16 r16 | r1 | r1 | r1 | 
+  r2 v76 o5 f16 v78 o5 g16 v79 o5 a+16 v81 o6 c16 v82 o6 d16 v84 o6 f16 v85 o6 g8 |
+
+track sho musette vol=0.401 pan=0.1 rev=0.5 width=1
+  q8 v56 o5 (d f)1 | L o5 (d f)1 | o4 (a+ > d f)1 | o4 (a+ > d g)1 | 
+  o5 (c f)1 | o5 (c f a)1 | o4 (a+ > d f)1 | o4 (a+ > g)1 | 
+  o4 (a+ > c d+)1 |
+
+track strings orchestra vol=0.470 pan=-0.3 rev=0.46 width=1
+  q8 v62 o4 (d f)1 | L o4 (d f)1 | o3 (a+ > d f)1 | o3 (a+ > g)1 | 
+  o4 (c f)1 | o4 (c f)1 | o3 (a+ > d f)1 | o3 (a+ > g)1 | 
+  o3 (a+ > c d+)1 |
+
+track bell glockenspiel vol=0.780 pan=-0.44 rev=0.5
+  q8 v78 o5 f2 r2 | L r1 | o5 f2 r2 | r1 | 
+  o5 f2 r2 | r1 | o5 f2 r2 | r1 | 
+  o5 f2 r2 |
+
+track basskoto nylonguitar vol=0.583 pan=-0.2 rev=0.24
+  q8 v94 o2 a+4^16^96 r24 r96 v75 o3 f12^48^192 r64 v94 o3 a+6^24^192 r32 r192 v83 o3 f6^24^192 r32 r192 | L v94 o2 a+4^16^96 r24 r96 v75 o3 f12^48^192 r64 v94 o3 a+6^24^192 r32 r192 v83 o3 f6^24^192 r32 r192 | v94 o2 g4^16^96 r24 r96 v75 o3 d12^48^192 r64 v94 o3 g6^24^192 r32 r192 v83 o3 d6^24^192 r32 r192 | v94 o3 d+4^16^96 r24 r96 v75 o3 a+12^48^192 r64 v94 o4 d+6^24^192 r32 r192 v83 o3 a+6^24^192 r32 r192 | 
+  v94 o3 f4^16^96 r24 r96 v75 o4 c12^48^192 r64 v94 o4 f6^24^192 r32 r192 v83 o4 c6^24^192 r32 r192 | v94 o3 d4^16^96 r24 r96 v75 o3 a12^48^192 r64 v94 o4 d6^24^192 r32 r192 v83 o3 a6^24^192 r32 r192 | v94 o2 g4^16^96 r24 r96 v75 o3 d12^48^192 r64 v94 o3 g6^24^192 r32 r192 v83 o3 d6^24^192 r32 r192 | v94 o3 c4^16^96 r24 r96 v75 o3 g12^48^192 r64 v94 o4 c6^24^192 r32 r192 v83 o3 g6^24^192 r32 r192 | 
+  v94 o3 f4^16^96 r24 r96 v75 o4 c12^48^192 r64 v94 o4 f6^24^192 r32 r192 v83 o4 c6^24^192 r32 r192 |
+
+track bass contrabass vol=1.171 rev=0.16
+  q8 v90 o2 a+32^192 r3 r8 r192 o3 a+32^192 r6 r24 r192 v79 o3 f32^192 r6 r24 r192 | L v90 o2 a+32^192 r3 r8 r192 o3 a+32^192 r6 r24 r192 v79 o3 f32^192 r6 r24 r192 | v90 o2 g32^192 r3 r8 r192 o3 g32^192 r6 r24 r192 v79 o3 d32^192 r6 r24 r192 | v90 o3 d+32^192 r3 r8 r192 o4 d+32^192 r6 r24 r192 v79 o3 a+32^192 r6 r24 r192 | 
+  v90 o3 f32^192 r3 r8 r192 o4 f32^192 r6 r24 r192 v79 o4 c32^192 r6 r24 r192 | v90 o3 d32^192 r3 r8 r192 o4 d32^192 r6 r24 r192 v79 o3 a32^192 r6 r24 r192 | v90 o2 g32^192 r3 r8 r192 o3 g32^192 r6 r24 r192 v79 o3 d32^192 r6 r24 r192 | v90 o3 c32^192 r3 r8 r192 o4 c32^192 r6 r24 r192 v79 o3 g32^192 r6 r24 r192 | 
+  v90 o3 f32^192 r3 r8 r192 o4 f32^192 r6 r24 r192 v79 o4 c32^192 r6 r24 r192 |
+
+track drums kit vol=1.962 rev=0.3
+  r2 v49 w32 r3 r8 r96 | L r2 w32 r3 r8 r96 | r2 w32 r3 r8 r96 | r2 w32 r3 r8 r96 | 
+  r2 w32 r3 r8 r96 | r2 w32 r3 r8 r96 | r2 w32 r3 r8 r96 | r2 w32 r3 r8 r96 | 
+  r2 w32 r3 r8 r96 |
+
+track taiko bodhran vol=1.107 rev=0.3
+  q8 v67 o2 a+16 r2 r16 v48 o2 a+16 r4 r16 | L v67 o2 a+16 r2 r16 v48 o2 a+16 r4 r16 | v67 o2 g16 r2 r16 v48 o2 g16 r4 r16 | v67 o2 d+16 r2 r16 v48 o2 d+16 r4 r16 | 
+  v67 o2 f16 r2 r16 v48 o2 f16 r4 r16 | v67 o2 d16 r2 r16 v48 o2 d16 r4 r16 | v67 o2 g16 r2 r16 v48 o2 g16 r4 r16 | v67 o2 c16 r2 r16 v48 o2 c16 r4 r16 | 
+  v67 o2 f16 r2 r16 v48 o2 f16 r4 r16 |

@@ -1,23 +1,60 @@
-# A Sage, a Medium or a Kimono Girl of Johto spots the player (HeartGold's eye theme for the old towers' trainers): a
-# hushed koto-like pluck in D on five notes, with a temple bell. Original composition for this game (plan 20 · J4).
+# A Sage, a Medium or a Kimono Girl of Johto spots the player (HeartGold's eye theme for the old towers' trainers): incense and a tower's
+# dark, D in the miyako-bushi scale. A koto lets its notes fall one at a time, a temple bell and a big drum answer from far off, and a
+# shakuhachi breathes in over a mouth organ. Original composition for this game.
 title Eyes Meet: Sage (Johto)
-tempo 112
+tempo 76
 meter 4/4
-reverb 0.36
+reverb 0.42
+room hall 2.6
 night none
+sound modern
 
-track lead harp vol=0.74 pan=0.05 rev=0.36
-  o5 d8 e8 f+8 a8 b4 a4 | L o5 a8 b8 a8 f+8 e4 d4 | o5 e8 f+8 a8 b8 a4 f+4 |
-  o5 d8 f+8 a8 b8 o6 d4 o5 b4 | o5 a4 f+4 d2 |
+track lead flamencoguitar vol=0.467 pan=0.08 rev=0.36
+  q8 v96 o5 a24^64 r192 v97 o5 g24^64 r192 v96 o5 d+24^64 r192 o5 d24^64 r192 v92 o4 a+24^64 r192 v94 o4 a24^64 r192 v93 o4 g24^64 r192 v91 o4 d24^64 r192 v98 o5 d2 | L v100 o5 d4 v96 o5 d+12^32^192 r192 v102 o5 d3^24 v98 o4 a4 | r4 v93 o4 g12^32^192 r192 v96 o4 a12^32^192 r192 v94 o4 a+12^32^192 r192 v100 o4 a3^24 | v96 o5 d12^32^192 r192 v103 o5 g3^24 v96 o5 d+12^32^192 r192 v102 o5 d3^24 | 
+  r4 v94 o4 a12^32^192 r192 v96 o4 a+12^32^192 r192 v100 o5 d2 | v101 o5 g4 v98 o5 a12^32^192 r192 v104 o5 a+3^24 v98 o5 a12^32^192 r192 v99 o5 g12^32^192 r192 | r4 v96 o5 d12^32^192 r192 v98 o5 d+12^32^192 r192 v97 o5 g12^32^192 r192 v102 o5 d3^24 | v94 o4 a+12^32^192 r192 v98 o5 d12^32^192 r192 v100 o5 d+4 v96 o5 d12^32^192 r192 o4 a+12^32^192 r192 v97 o4 g4 | 
+  v98 o4 a4 v94 o4 a+12^32^192 r192 v100 o4 a2^8 |
 
-track bell bell vol=0.35 pan=-0.3 rev=0.44
-  o5 d2 r2 | L o5 d2 r2 | o5 a2 r2 |
-  o5 d2 r2 | o5 a2 d2 |
+track ring cimbalom vol=0.564 pan=0.24 rev=0.44
+  q8 r2 v86 o5 d2 | L v84 o5 d4 v80 o5 d+12^32^192 r192 v86 o5 d3^24 v82 o4 a4 | r4 v77 o4 g12^32^192 r192 v80 o4 a12^32^192 r192 v78 o4 a+12^32^192 r192 v84 o4 a3^24 | v80 o5 d12^32^192 r192 v87 o5 g3^24 v80 o5 d+12^32^192 r192 v86 o5 d3^24 | 
+  r4 v78 o4 a12^32^192 r192 v80 o4 a+12^32^192 r192 v84 o5 d2 | v85 o5 g4 v82 o5 a12^32^192 r192 v88 o5 a+3^24 v82 o5 a12^32^192 r192 v83 o5 g12^32^192 r192 | r4 v80 o5 d12^32^192 r192 v82 o5 d+12^32^192 r192 v81 o5 g12^32^192 r192 v86 o5 d3^24 | v78 o4 a+12^32^192 r192 v82 o5 d12^32^192 r192 v84 o5 d+4 v80 o5 d12^32^192 r192 o4 a+12^32^192 r192 v81 o4 g4 | 
+  v82 o4 a4 v78 o4 a+12^32^192 r192 v84 o4 a2^8 |
 
-track pad strings vol=0.22 pan=0.25 rev=0.4
-  o3 (d a)1 | L (d a)1 | (d a)1 |
-  (d a)1 | (d a)1 |
+track shakuhachi bambooflute vol=1.187 pan=-0.14 rev=0.5 width=0.5
+  q8 r1 | L r2 r4 v90 o5 a4 | v89 o5 g2^8 r3 r24 | r2 r8 v92 o5 a+3^24 | 
+  v90 o5 a2^4 r4 | v92 o6 d2^8 r3 r24 | v89 o5 g2^4 r4 | r2 v90 o5 a+4 v89 o5 g4 | 
+  v90 o5 a2^4 r4 |
 
-track bass contrabass vol=0.48 rev=0.2
-  o3 d2 a2 | L o3 d2 a2 | o3 d2 a2 |
-  o3 d2 a2 | o3 d2 a2 |
+track cello cello vol=1.108 pan=-0.26 rev=0.4
+  q8 v69 o3 d1 | L o3 d1 | o3 d1 | v71 o3 g1 | 
+  v69 o3 d1 | v71 o3 g1 | o3 g1 | v72 o3 a+1 | 
+  v70 o3 e1 |
+
+track sho musette vol=0.797 pan=0.1 rev=0.6 width=1
+  q8 v60 o5 a1 | L o5 a1 | o5 (d a)1 | o4 (a+ > g)1 | 
+  o5 (d a)1 | o4 (a+ > d g)1 | o4 (a+ > g)1 | o4 (a+ > g)1 | 
+  o5 (d e g)1 |
+
+track bell bell vol=1.596 pan=-0.3 rev=0.6
+  q8 v88 o3 d1 | L r1 | o3 d1 | r1 | 
+  o3 d1 | r1 | o3 d1 | r1 | 
+  o3 d1 |
+
+track basskoto nylonguitar vol=0.642 pan=-0.18 rev=0.3
+  q8 v96 o3 d3^12^64 r4 r16 r192 v85 o3 a6^24^192 r32 r192 | L v96 o3 d4^16^96 r24 r96 v77 o3 a12^48^192 r2 r64 | v96 o3 d3^12^64 r4 r16 r192 v85 o3 a6^24^192 r32 r192 | v96 o2 g4^16^96 r24 r96 v77 o3 d12^48^192 r2 r64 | 
+  v96 o3 d3^12^64 r4 r16 r192 v85 o3 a6^24^192 r32 r192 | v96 o3 d+4^16^96 r24 r96 v77 o3 a+12^48^192 r2 r64 | v96 o2 g3^12^64 r4 r16 r192 v85 o3 d6^24^192 r32 r192 | v96 o3 d+4^16^96 r24 r96 v77 o3 a+12^48^192 r2 r64 | 
+  v96 o2 a3^12^64 r4 r16 r192 v85 o3 e6^24^192 r32 r192 |
+
+track bass contrabass vol=1.748 rev=0.2
+  q8 v92 o3 d32^192 r2 r6 r24 r192 v81 o3 a32^192 r6 r24 r192 | L v92 o3 d32^192 r2 r3 r8 r192 | o3 d32^192 r2 r6 r24 r192 v81 o3 a32^192 r6 r24 r192 | v92 o2 g32^192 r2 r3 r8 r192 | 
+  o3 d32^192 r2 r6 r24 r192 v81 o3 a32^192 r6 r24 r192 | v92 o3 d+32^192 r2 r3 r8 r192 | o2 g32^192 r2 r6 r24 r192 v81 o3 d32^192 r6 r24 r192 | v92 o3 d+32^192 r2 r3 r8 r192 | 
+  o2 a32^192 r2 r6 r24 r192 v81 o3 e32^192 r6 r24 r192 |
+
+track drums kit vol=0.641 rev=0.4
+  v85 f32 r3 r8 r96 v39 w32 r3 r8 r96 | L v66 f32 r3 r8 r96 v39 w32 r3 r8 r96 | v85 f32 r3 r8 r96 v39 w32 r3 r8 r96 | v66 f32 r3 r8 r96 v39 w32 r3 r8 r96 | 
+  v85 f32 r3 r8 r96 v39 w32 r3 r8 r96 | v66 f32 r3 r8 r96 v39 w32 r3 r8 r96 | v85 f32 r3 r8 r96 v39 w32 r3 r8 r96 | v66 f32 r3 r8 r96 v39 w32 r3 r8 r96 | 
+  v85 f32 r3 r8 r96 v39 w32 r3 r8 r96 |
+
+track taiko bodhran vol=0.790 rev=0.4
+  q8 v96 o2 d16 r2 r8 v53 o2 d16 r4 | L v75 o2 d16 r3 r12 r48 v53 o2 d16 r16 o2 d16 r16 v43 o2 d16 o2 d16 o2 d16 o2 d16 | v96 o2 d16 r2 r8 v53 o2 d16 r4 | v75 o2 g16 r3 r12 r48 v53 o2 g16 r16 o2 g16 r16 v43 o2 g16 o2 g16 o2 g16 o2 g16 | 
+  v96 o2 d16 r2 r8 v53 o2 d16 r4 | v75 o2 d+16 r3 r12 r48 v53 o2 d+16 r16 o2 d+16 r16 v43 o2 d+16 o2 d+16 o2 d+16 o2 d+16 | v96 o2 g16 r2 r8 v53 o2 g16 r4 | v75 o2 d+16 r3 r12 r48 v53 o2 d+16 r16 o2 d+16 r16 v43 o2 d+16 o2 d+16 o2 d+16 o2 d+16 | 
+  v96 o2 a16 r2 r8 v53 o2 a16 r4 |

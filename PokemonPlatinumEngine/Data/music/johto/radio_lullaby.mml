@@ -1,30 +1,99 @@
-# The Pokémon Lullaby on the Pokégear's radio (plan 20 · J3): a slow waltz in F on a celesta and a harp, with a soft
-# pad under it. Playing over the field it lulls the wild Pokémon, so fewer come out. Original composition for this game.
+# The Pokémon Lullaby on the Pokégear's radio (plan 20 · J3), for a few of a Japanese chamber ensemble: a music box over a koto that rocks long
+# and short like a cradle, five warm notes on E flat, a shakuhachi half asleep in the middle and a wind bell under the eaves. Playing over
+# the field it lulls the wild Pokémon, so fewer come out. Original composition for this game (the ensemble 2026-12-26).
 title Pokémon Lullaby
-tempo 84
-meter 3/4
-reverb 0.42
+tempo 62
+meter 4/4
+sound modern
+reverb 0.38
+room hall 2.2
 
-track lead celesta vol=0.78 pan=0 rev=0.45
-  L o5 c4 f4 a4 | g2 e4 | e4 g4 o6 c4 | o5 a2. |
-  o5 b-4 a4 g4 | a4 f4 d4 | e4 d4 c4 | f2. |
-  o5 a4 o6 c4 o5 a4 | g2 e4 | f4 a4 g4 | e2 c4 |
-  o5 d4 f4 b-4 | a4 g4 f4 | e4 g4 e4 | f2. |
+track musicbox celesta vol=1.711 pan=0.06 rev=0.42
+  q8 r1 | r1 | L v97 o5 g3^24 v88 o5 f12^32^192 r192 v92 o5 d+4 v93 o5 f4 | v97 o5 g4 v94 o5 a+4 o5 g2 | 
+  v98 o6 c3^24 v89 o5 a+12^32^192 r192 v94 o5 g4 v93 o5 f4 | v95 o5 d+4 v93 o5 f2^4 | v97 o5 g3^24 v88 o5 f12^32^192 r192 v92 o5 d+4 v91 o5 c4 | v95 o5 d+4 v93 o5 f4 v91 o4 a+2 | 
+  v94 o5 c4 v92 o5 d+4 v93 o5 f4 v94 o5 g4 | v95 o5 d+2^3^24 r8 | r1 | r2 v72 o5 g12^32^192 r192 v70 o5 f12^32^192 r192 v74 o5 d+4 | 
+  r1 | r2 v73 o6 c12^32^192 r192 v71 o5 a+12^32^192 r192 v76 o5 g4 | r1 | r2 o5 a+4 o5 g4 | 
+  r1 | r2 o5 g4 o5 a+4 | v91 o5 g3^24 v82 o5 f12^32^192 r192 v85 o5 c2 | v89 o5 d+3^24 v80 o5 c12^32^192 r192 v85 o4 a+2 | 
+  v88 o5 c4 v86 o5 d+4 v88 o5 g4 v87 o5 f4 | v90 o5 f2^3^24 r8 | v93 o5 g3^24 v84 o5 f12^32^192 r192 v88 o5 d+4 v89 o5 f4 | v93 o5 g4 v90 o5 a+4 v91 o6 c2 | 
+  v93 o5 a+3^24 v85 o5 g12^32^192 r192 v89 o5 f4 v87 o5 c4 | v91 o5 d+2^3^24 r8 |
 
-track harp harp vol=0.52 pan=-0.3 rev=0.5
-  L o4 f8 a8 o5 c8 o4 a8 f4 | o4 e8 g8 o5 c8 o4 g8 e4 | o4 c8 e8 g8 e8 c4 | o4 f8 a8 o5 c8 o4 a8 f4 |
-  o4 d8 f8 b-8 f8 d4 | o4 d8 f8 a8 f8 d4 | o4 c8 e8 g8 e8 c4 | o4 f8 a8 o5 c8 o4 a8 f4 |
-  o4 f8 a8 o5 c8 o4 a8 f4 | o4 c8 e8 g8 e8 c4 | o4 d8 f8 a8 f8 d4 | o4 c8 e8 g8 e8 c4 |
-  o4 d8 f8 b-8 f8 d4 | o4 f8 a8 o5 c8 o4 a8 f4 | o4 c8 e8 g8 e8 c4 | o4 f8 a8 o5 c8 o4 a8 f4 |
+track shakuhachi bambooflute vol=1.497 pan=-0.08 rev=0.5 width=0.4
+  q8 v76 o4 g32 v86 o4 a+3^96 v78 o5 c12^32^192 r192 v74 o5 c32 v84 o5 d+3^8^96 | v88 o5 f4 v76 o5 f32 v86 o5 g2^6^24^96 | L r1 | r1 | 
+  r1 | r1 | r1 | r1 | 
+  r1 | r1 | v84 o4 a+3^24 v76 o5 c12^32^192 r192 v72 o5 c32 v82 o5 d+3^8^96 | v86 o5 f4 v84 o5 g4 v81 o5 c2 | 
+  v85 o5 d+3^24 v78 o5 f12^32^192 r192 v84 o5 g4 o5 a+4 | v76 o5 d+32 v86 o5 f2^3^96 r8 | v88 o6 c3^24 v79 o5 a+12^32^192 r192 v74 o5 f32 v84 o5 g3^8^96 | v86 o5 f4 v82 o5 d+4 v81 o5 c2 | 
+  v84 o4 a+4 v81 o5 c4 v83 o5 f4 v82 o5 d+4 | v75 o5 c32 v85 o5 d+2^3^96 r8 | v72 o5 c1 | v71 o4 g1 | 
+  v72 o5 c2 v69 o4 a+2 | v72 o4 a+2^3^24 r8 | r1 | r1 | 
+  r1 | r1 |
 
-track pad pad vol=0.32 pan=0.3 rev=0.55
-  L o4 (f a > c)2. | o4 (c e g)2. | (c e g)2. | (f a > c)2. |
-  o4 (d f b-)2. | (d f a)2. | (c e g)2. | (f a > c)2. |
-  o4 (f a > c)2. | o4 (c e g)2. | (d f a)2. | (c e g)2. |
-  o4 (d f b-)2. | (f a > c)2. | (c e g)2. | (f a > c)2. |
+track harp harp vol=0.713 pan=0.06 rev=0.42
+  q8 r1 | r1 | L v81 o5 g3^24 v72 o5 f12^32^192 r192 v76 o5 d+4 v77 o5 f4 | v81 o5 g4 v78 o5 a+4 o5 g2 | 
+  v82 o6 c3^24 v73 o5 a+12^32^192 r192 v78 o5 g4 v77 o5 f4 | v79 o5 d+4 v77 o5 f2^4 | v81 o5 g3^24 v72 o5 f12^32^192 r192 v76 o5 d+4 v75 o5 c4 | v79 o5 d+4 v77 o5 f4 v75 o4 a+2 | 
+  v78 o5 c4 v76 o5 d+4 v77 o5 f4 v78 o5 g4 | v79 o5 d+2^3^24 r8 | r1 | r1 | 
+  r1 | r1 | r1 | r1 | 
+  r1 | r1 | r1 | r1 | 
+  r1 | r1 | o5 g3^24 v70 o5 f12^32^192 r192 v74 o5 d+4 v75 o5 f4 | v79 o5 g4 v76 o5 a+4 v77 o6 c2 | 
+  v79 o5 a+3^24 v71 o5 g12^32^192 r192 v75 o5 f4 v73 o5 c4 | v77 o5 d+2^3^24 r8 |
 
-track bass contrabass vol=0.62 rev=0.25
-  L o2 f2. | c2. | c2. | f2. |
-  o2 b-2. | d2. | c2. | f2. |
-  o2 f2. | c2. | d2. | c2. |
-  o2 b-2. | f2. | c2. | f2. |
+track koto flamencoguitar night=nylonguitar vol=0.575 pan=-0.26 rev=0.32
+  q8 v74 o3 a+8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | v74 o3 a+8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | L o3 a+8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | v74 o3 a+8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | 
+  v74 o4 c8 v62 o4 g4 v58 o5 c8 v72 o4 g8 v60 o5 c4 v54 o4 g8 | v74 o3 a+8 v62 o4 f4 v58 o4 a+8 v72 o4 f8 v60 o4 a+4 v54 o4 f8 | v74 o4 c8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | v74 o3 a+8 v62 o4 f4 v58 o4 a+8 v72 o4 f8 v60 o4 a+4 v54 o4 f8 | 
+  v74 o4 c8 v62 o4 g4 v58 o5 c8 v72 o4 g8 v60 o5 c4 v54 o4 g8 | v74 o3 a+8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | v74 o3 a+8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | v74 o4 c8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | 
+  v74 o3 a+8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | v74 o3 a+8 v62 o4 f4 v58 o4 a+8 v72 o4 f8 v60 o4 a+4 v54 o4 f8 | v74 o4 c8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | v74 o4 c8 v62 o4 g4 v58 o5 c8 v72 o4 g8 v60 o5 c4 v54 o4 g8 | 
+  v74 o3 a+8 v62 o4 f4 v58 o4 a+8 v72 o4 f8 v60 o4 a+4 v54 o4 f8 | v74 o3 a+8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | v74 o4 c8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | v74 o4 c8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | 
+  v74 o4 c8 v62 o4 g4 v58 o5 c8 v72 o4 g8 v60 o5 c4 v54 o4 g8 | v74 o3 a+8 v62 o4 f4 v58 o4 a+8 v72 o4 f8 v60 o4 a+4 v54 o4 f8 | v74 o3 a+8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | v74 o4 c8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 | 
+  v74 o3 a+8 v62 o4 f4 v58 o4 a+8 v72 o4 f8 v60 o4 a+4 v54 o4 f8 | v74 o3 a+8 v62 o4 g4 v58 o4 a+8 v72 o4 g8 v60 o4 a+4 v54 o4 g8 |
+
+track basskoto nylonguitar vol=0.719 pan=-0.1 rev=0.3
+  q8 v84 o3 d+2 v66 o3 a+2 | v84 o3 d+2 v66 o3 a+2 | L v62 o3 d+2 v66 o3 a+2 | v84 o3 d+2 v66 o3 a+2 | 
+  v84 o2 g+2 v66 o3 d+2 | v84 o2 a+2 v66 o3 f2 | v84 o3 c2 v66 o3 g2 | v84 o2 a+2 v66 o3 f2 | 
+  v84 o2 g+2 v66 o3 d+2 | v84 o3 d+2 v66 o3 a+2 | v84 o3 d+2 v66 o3 a+2 | v84 o3 c2 v66 o3 g2 | 
+  v84 o3 d+2 v66 o3 a+2 | v84 o2 a+2 v66 o3 f2 | v84 o3 c2 v66 o3 g2 | v84 o2 g+2 v66 o3 d+2 | 
+  v84 o2 a+2 v66 o3 f2 | v84 o3 d+2 v66 o3 a+2 | v84 o3 c2 v66 o3 g2 | v84 o3 c2 v66 o3 g2 | 
+  v84 o2 g+2 v66 o3 d+2 | v84 o2 a+2 v66 o3 f2 | v84 o3 d+2 v66 o3 a+2 | v84 o3 c2 v66 o3 g2 | 
+  v84 o2 a+2 v66 o3 f2 | v84 o3 d+2 v66 o3 a+2 |
+
+track sho musette vol=0.371 pan=0.1 rev=0.6 width=1
+  q8 r1 | v52 o4 (g a+ > c)1 | L r1 | o4 (g a+ > c)1 | 
+  r1 | o4 (f a+ > c)1 | r1 | o4 (f a+ > c)1 | 
+  r1 | o4 (g a+ > c)1 | r1 | o4 (g a+ > c)1 | 
+  r1 | o4 (f a+ > c)1 | r1 | o4 (g a+ > c)1 | 
+  r1 | o4 (g a+ > c)1 | r1 | o4 (g a+ > c)1 | 
+  r1 | o4 (f a+ > c)1 | r1 | o4 (g a+ > c)1 | 
+  r1 | o4 (g a+ > c)1 |
+
+track breath warmpad vol=0.713 pan=0 rev=0.5 width=1
+  q8 v66 o3 (a+ > g)1 | o3 (a+ > g)1 | L o3 (a+ > g)1 | o3 (a+ > g)1 | 
+  o4 (c g)1 | o3 (a+ > f)1 | o4 (c g)1 | o3 (a+ > f)1 | 
+  o4 (c g)1 | o3 (a+ > g)1 | o3 (a+ > g)1 | o4 (c g)1 | 
+  o3 (a+ > g)1 | o3 (a+ > f)1 | o4 (c g)1 | o4 (c g)1 | 
+  o3 (a+ > f)1 | o3 (a+ > g)1 | o4 (c g)1 | o4 (c g)1 | 
+  o4 (c g)1 | o3 (a+ > f)1 | o3 (a+ > g)1 | o4 (c g)1 | 
+  o3 (a+ > f)1 | o3 (a+ > g)1 |
+
+track cello cello vol=0.856 pan=0.16 rev=0.44
+  q8 r1 | r1 | L r1 | r1 | 
+  r1 | r1 | r1 | r1 | 
+  r1 | r1 | v62 o3 d+1 | o3 c1 | 
+  o3 d+1 | o2 a+1 | o3 c1 | o2 g+1 | 
+  o2 a+1 | o3 d+1 | o3 c1 | o3 c1 | 
+  o2 g+1 | o2 a+1 | o3 d+1 | o3 c1 | 
+  o2 a+1 | o3 d+1 |
+
+track windbell glockenspiel vol=0.570 pan=0.46 rev=0.65
+  q8 r1 | r2 r4 v60 o5 a+8 v48 o5 g8 | L r1 | r1 | 
+  r1 | r2 r4 v60 o5 a+8 v48 o5 g2 r2 r8 | r1 | 
+  r1 | r2 r4 v60 o5 a+8 v48 o5 g2 r2 r8 | r1 | 
+  r1 | r2 r4 v60 o5 a+8 v48 o5 g2 r2 r8 | r1 | 
+  r1 | r2 r4 v60 o5 a+8 v48 o5 g2 r2 r8 | r1 | 
+  r1 | r2 r4 v60 o5 a+8 v48 o5 g2 r2 r8 | r1 | 
+  r1 | r2 r4 v60 o5 a+8 v48 o5 g8 |
+
+track taiko bodhran vol=0.319 rev=0.4
+  q8 v56 o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | L o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | 
+  o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | 
+  o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | 
+  o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | 
+  o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | 
+  o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 | 
+  o2 d+3^24 r2 r8 | o2 d+3^24 r2 r8 |

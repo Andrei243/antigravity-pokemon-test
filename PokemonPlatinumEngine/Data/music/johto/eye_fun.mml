@@ -1,22 +1,50 @@
-# A cheerful one of Johto spots the player (Pokéfans, Jugglers, Twins and their like): a bouncing, playful marimba in
-# G over a hopping bass. Original composition for this game (plan 20 · J5, part b).
+# A cheerful one of Johto spots the player (Pokéfans, Jugglers, Twins and their like): somebody back from the southern islands, D in the
+# Ryukyu scale, a sanshin and a marimba hopping about, finger whistles and clapping on the off beat. Original composition for this
+# game.
 title Eyes Meet: Fun (Johto)
-tempo 138
+tempo 132
 meter 4/4
-reverb 0.22
+reverb 0.24
+room room 0.9
 night none
+sound modern
 
-track lead marimba vol=0.74 pan=0.05 rev=0.22
-  o5 g8 b8 o6 d8 o5 b8 g4 d4 | L o5 g8 b8 o6 d8 g8 d4 o5 b4 | o5 c8 e8 g8 o6 c8 o5 g4 e4 |
-  o5 d8 f+8 a8 o6 d8 o5 a4 f+4 | o5 g4 b4 g2 |
+track lead cobza vol=0.420 pan=-0.08 rev=0.14
+  q8 v110 o6 d12^32^192 r192 v111 o6 c+16^96 r192 v110 o5 a24 r192 v107 o5 g16^96 r192 v109 o5 f+24 r192 v108 o5 d12^32^192 r192 v107 o5 f+16^96 r192 v109 o5 g24 r192 v110 o5 a12^32^192 r192 o5 d4 | L v104 o5 d12^32^192 r192 v107 o5 f+16^96 r192 o5 g24 r192 v106 o5 a12^32^192 r192 v107 o5 f+12^32^192 r192 v106 o5 a16^96 r192 v109 o6 c+24 r192 v110 o6 d12^32^192 r192 o5 a4 | v107 o5 b12^32^192 r192 v108 o5 a16^96 r192 v107 o5 g24 r192 v105 o5 f+12^32^192 r192 v107 o5 g12^32^192 r192 v104 o5 d16^96 r192 v107 o5 f+24 r192 o5 g12^32^192 r192 v108 o5 d4 | o6 d12^32^192 r192 v109 o6 c+16^96 r192 v108 o5 a24 r192 v105 o5 f+12^32^192 r192 v108 o5 a12^32^192 r192 v105 o5 g16^96 r192 v107 o5 f+24 r192 v106 o5 d12^32^192 r192 v109 o5 f+4 | 
+  v104 o5 e12^32^192 r192 v108 o5 a12^32^192 r192 v107 o6 c+12^32^192 r192 v108 o5 a12^32^192 r192 v107 o6 c+16^96 r192 v110 o6 d24 r192 v109 o6 c+12^32^192 r192 v110 o5 a4 | v108 o6 d12^32^192 r192 v110 o6 d16^96 r192 v109 o6 c+24 r192 v108 o6 d12^32^192 r192 v111 o6 f+12^32^192 r192 v108 o6 d16^96 r192 v109 o6 c+24 r192 v108 o5 a12^32^192 r192 v109 o5 f+4 | v105 o5 g12^32^192 r192 v109 o5 b16^96 r192 v110 o6 d24 r192 v107 o5 b12^32^192 r192 o5 g12^32^192 r192 v105 o5 f+16^96 r192 v107 o5 g24 r192 v109 o5 b12^32^192 r192 o5 g4 | v106 o5 a12^32^192 r192 v109 o6 c+16^96 r192 v110 o6 e24 r192 v107 o6 c+12^32^192 r192 v108 o5 a12^32^192 r192 v105 o5 g12^32^192 r192 v107 o5 f+12^32^192 r192 v108 o5 e4 | 
+  v104 o5 d12^32^192 r192 v107 o5 f+16^96 r192 o5 g24 r192 v106 o5 a12^32^192 r192 v109 o6 c+12^32^192 r192 v112 o6 d3^24 r8 |
 
-track pad epiano vol=0.28 pan=-0.25 rev=0.22
-  o4 (d g b)1 | L (d g b)1 | (c e g)1 |
-  (d f+ a)1 | (d g b)1 |
+track hammers marimba vol=0.540 pan=0.22 rev=0.2
+  q8 v100 o6 d12^32^192 r192 v101 o6 c+16^96 r192 v100 o5 a24 r192 v97 o5 g16^96 r192 v99 o5 f+24 r192 v98 o5 d12^32^192 r192 v97 o5 f+16^96 r192 v99 o5 g24 r192 v100 o5 a12^32^192 r192 o5 d4 | L v88 o5 d12^32^192 r192 v91 o5 f+16^96 r192 o5 g24 r192 v90 o5 a12^32^192 r192 v91 o5 f+12^32^192 r192 v90 o5 a16^96 r192 v93 o6 c+24 r192 v94 o6 d12^32^192 r192 o5 a4 | v91 o5 b12^32^192 r192 v92 o5 a16^96 r192 v91 o5 g24 r192 v89 o5 f+12^32^192 r192 v91 o5 g12^32^192 r192 v88 o5 d16^96 r192 v91 o5 f+24 r192 o5 g12^32^192 r192 v92 o5 d4 | o6 d12^32^192 r192 v93 o6 c+16^96 r192 v92 o5 a24 r192 v89 o5 f+12^32^192 r192 v92 o5 a12^32^192 r192 v89 o5 g16^96 r192 v91 o5 f+24 r192 v90 o5 d12^32^192 r192 v93 o5 f+4 | 
+  v88 o5 e12^32^192 r192 v92 o5 a12^32^192 r192 v91 o6 c+12^32^192 r192 v92 o5 a12^32^192 r192 v91 o6 c+16^96 r192 v94 o6 d24 r192 v93 o6 c+12^32^192 r192 v94 o5 a4 | v92 o6 d12^32^192 r192 v94 o6 d16^96 r192 v93 o6 c+24 r192 v92 o6 d12^32^192 r192 v95 o6 f+12^32^192 r192 v92 o6 d16^96 r192 v93 o6 c+24 r192 v92 o5 a12^32^192 r192 v93 o5 f+4 | v89 o5 g12^32^192 r192 v93 o5 b16^96 r192 v94 o6 d24 r192 v91 o5 b12^32^192 r192 o5 g12^32^192 r192 v89 o5 f+16^96 r192 v91 o5 g24 r192 v93 o5 b12^32^192 r192 o5 g4 | v90 o5 a12^32^192 r192 v93 o6 c+16^96 r192 v94 o6 e24 r192 v91 o6 c+12^32^192 r192 v92 o5 a12^32^192 r192 v89 o5 g12^32^192 r192 v91 o5 f+12^32^192 r192 v92 o5 e4 | 
+  v88 o5 d12^32^192 r192 v91 o5 f+16^96 r192 o5 g24 r192 v90 o5 a12^32^192 r192 v93 o6 c+12^32^192 r192 v96 o6 d3^24 r8 |
 
-track bass bass vol=0.56 rev=0.08
-  o2 g4 o3 d4 o2 g4 o3 d4 | L o2 g4 o3 d4 o2 g4 o3 d4 | o3 c4 g4 c4 g4 |
-  o3 d4 a4 d4 a4 | o2 g4 o3 d4 o2 g2 |
+track fue piccolo vol=1.206 pan=0.4 rev=0.3
+  q8 r2 r3 r24 v98 o5 a24^96 r16 r96 | L r2 r3 r24 v96 o5 d24^96 r48 r192 v98 o5 a32 r64 | r2 r3 r24 v96 o5 d24^96 r48 r192 v97 o5 g32 r64 | r1 | 
+  r2 r3 r24 v96 o5 e24^96 r48 r192 v98 o5 a32 r64 | r2 r3 r24 v96 o5 d24^96 r48 r192 v98 o5 a32 r64 | r2 r3 r24 v96 o5 d24^96 r48 r192 v97 o5 g32 r64 | r1 | 
+  r2 r3 r24 v98 o5 a24^96 r48 r192 o5 a32 r64 |
 
-track drums kit vol=0.32 rev=0.12
-  v78 b4 k4 s4 k4 | L [ b4 k8 k8 s4 k8 k8 | ]4
+track koto nylonguitar vol=0.269 pan=0.36 rev=0.18
+  q8 r8 v86 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r24 r64 | L r8 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r24 r64 | r8 o3 (b > d g)16^192 r6 r64 o3 (b > d g)16^192 r6 r64 o3 (b > d g)16^192 r6 r64 o3 (b > d g)16^192 r24 r64 | r8 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r24 r64 | 
+  r8 o3 (a > c+ e)16^192 r6 r64 o3 (a > c+ e)16^192 r6 r64 o3 (a > c+ e)16^192 r6 r64 o3 (a > c+ e)16^192 r24 r64 | r8 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r24 r64 | r8 o3 (b > d g)16^192 r6 r64 o3 (b > d g)16^192 r6 r64 o3 (b > d g)16^192 r6 r64 o3 (b > d g)16^192 r24 r64 | r8 o3 (a > c+ e)16^192 r6 r64 o3 (a > c+ e)16^192 r6 r64 o3 (a > c+ e)16^192 r6 r64 o3 (a > c+ e)16^192 r24 r64 | 
+  r8 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r6 r64 o3 (a > d f+)16^192 r24 r64 |
+
+track strings epiano vol=0.797 pan=-0.3 rev=0.24
+  q8 v66 o3 (a > d)1 | L o3 (a > d f+)1 | o3 (b > d g)1 | o3 (a > d)1 | 
+  o3 (a > c+ e)1 | o3 (a > d f+)1 | o3 (b > d g)1 | o3 (a > c+ e)1 | 
+  o3 (a > d f+)1 |
+
+track bass bass vol=0.866 rev=0.05
+  q8 v106 o3 d6^96 r48 r192 v86 o3 d32^192 r96 v95 o3 a12^48^192 r8 r64 v106 o3 d6^96 r48 r192 v86 o3 d32^192 r96 v95 o3 a12^48^192 r64 v92 o4 d12^48^192 r64 | L v106 o3 d6^96 r48 r192 v86 o3 d32^192 r96 v95 o3 a12^48^192 r8 r64 v106 o3 d6^96 r48 r192 v86 o3 d32^192 r96 v95 o3 a12^48^192 r64 v92 o4 d12^48^192 r64 | v106 o2 g6^96 r48 r192 v86 o2 g32^192 r96 v95 o3 d12^48^192 r8 r64 v106 o2 g6^96 r48 r192 v86 o2 g32^192 r96 v95 o3 d12^48^192 r64 v92 o3 g12^48^192 r64 | v106 o3 d6^96 r48 r192 v86 o3 d32^192 r96 v95 o3 a12^48^192 r8 r64 v106 o3 d6^96 r48 r192 v86 o3 d32^192 r96 v95 o3 a12^48^192 r64 v92 o4 d12^48^192 r64 | 
+  v106 o2 a6^96 r48 r192 v86 o2 a32^192 r96 v95 o3 e12^48^192 r8 r64 v106 o2 a6^96 r48 r192 v86 o2 a32^192 r96 v95 o3 e12^48^192 r64 v92 o3 a12^48^192 r64 | v106 o3 d6^96 r48 r192 v86 o3 d32^192 r96 v95 o3 a12^48^192 r8 r64 v106 o3 d6^96 r48 r192 v86 o3 d32^192 r96 v95 o3 a12^48^192 r64 v92 o4 d12^48^192 r64 | v106 o2 g6^96 r48 r192 v86 o2 g32^192 r96 v95 o3 d12^48^192 r8 r64 v106 o2 g6^96 r48 r192 v86 o2 g32^192 r96 v95 o3 d12^48^192 r64 v92 o3 g12^48^192 r64 | v106 o2 a6^96 r48 r192 v86 o2 a32^192 r96 v95 o3 e12^48^192 r8 r64 v106 o2 a6^96 r48 r192 v86 o2 a32^192 r96 v95 o3 e12^48^192 r64 v92 o3 a12^48^192 r64 | 
+  v106 o3 d6^96 r48 r192 v86 o3 d32^192 r96 v95 o3 a12^48^192 r8 r64 v106 o3 d6^96 r48 r192 v86 o3 d32^192 r96 v95 o3 a12^48^192 r64 v92 o4 d12^48^192 r64 |
+
+track drums kit vol=0.868 rev=0.14
+  v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 | L v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 | v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 | v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 | 
+  v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 | v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 | v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 | v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 | 
+  v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 v59 n32 r12 r96 v68 (x n)32 r12 r96 v59 (n w)32 r12 r96 v68 (x n)32 r24 r192 v49 n32 r64 |
+
+track taiko bodhran vol=0.802 rev=0.16
+  q8 v82 o2 d16^64 r4 r24 r192 v51 o2 d16^64 r24 r192 v82 o2 d16^64 r4 r24 r192 v51 o2 d16^64 r24 r192 | L v82 o2 d16^64 r4 r24 r192 v51 o2 d16^64 r24 r192 v82 o2 d16^64 r4 r24 r192 v51 o2 d16^64 r24 r192 | v82 o2 g16^64 r4 r24 r192 v51 o2 g16^64 r24 r192 v82 o2 g16^64 r4 r24 r192 v51 o2 g16^64 r24 r192 | v82 o2 d16^64 r4 r24 r192 v51 o2 d16^64 r24 r192 v82 o2 d16^64 r4 r24 r192 v51 o2 d16^64 r24 r192 | 
+  v82 o2 a16^64 r4 r24 r192 v51 o2 a16^64 r24 r192 v82 o2 a16^64 r4 r24 r192 v51 o2 a16^64 r24 r192 | v82 o2 d16^64 r4 r24 r192 v51 o2 d16^64 r24 r192 v82 o2 d16^64 r4 r24 r192 v51 o2 d16^64 r24 r192 | v82 o2 g16^64 r4 r24 r192 v51 o2 g16^64 r24 r192 v82 o2 g16^64 r4 r24 r192 v51 o2 g16^64 r24 r192 | v82 o2 a16^64 r4 r24 r192 v51 o2 a16^64 r24 r192 v82 o2 a16^64 r4 r24 r192 v51 o2 a16^64 r24 r192 | 
+  v82 o2 d16^64 r4 r24 r192 v51 o2 d16^64 r24 r192 v82 o2 d16^64 r4 r24 r192 v51 o2 d16^64 r24 r192 |
