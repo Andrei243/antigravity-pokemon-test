@@ -16,7 +16,14 @@ internal static unsafe class Gl
 
     private const uint RendererName = 0x1F01;
 
+    private const uint TimeElapsed = 0x88BF, QueryResult = 0x8866, QueryResultAvailable = 0x8867;
+
     private static delegate* unmanaged<void> finish;
+    private static delegate* unmanaged<int, uint*, void> genQueries;
+    private static delegate* unmanaged<uint, uint, void> beginQuery;
+    private static delegate* unmanaged<uint, void> endQuery;
+    private static delegate* unmanaged<uint, uint, int*, void> queryInt;
+    private static delegate* unmanaged<uint, uint, ulong*, void> queryLong;
     private static delegate* unmanaged<uint, byte*> getString;
     private static delegate* unmanaged<uint, uint, void> bindTexture;
     private static delegate* unmanaged<uint, uint, int, void> texParameteri;
@@ -33,8 +40,76 @@ internal static unsafe class Gl
             if (NativeLibrary.TryGetExport(library, "glBindTexture", out var b)) bindTexture = (delegate* unmanaged<uint, uint, void>)b;
             if (NativeLibrary.TryGetExport(library, "glTexParameteri", out var t)) texParameteri = (delegate* unmanaged<uint, uint, int, void>)t;
             if (NativeLibrary.TryGetExport(library, "glGetString", out var g)) getString = (delegate* unmanaged<uint, byte*>)g;
+            // What came after OpenGL 1.1 the system's library gives out only by name, and only while a window is open
+            delegate* unmanaged<byte*, nint> ask = null;
+            foreach (string asker in new[] { "wglGetProcAddress", "glXGetProcAddressARB" })
+                if (ask == null && NativeLibrary.TryGetExport(library, asker, out var a)) ask = (delegate* unmanaged<byte*, nint>)a;
+            nint Find(string call)
+            {
+                if (NativeLibrary.TryGetExport(library, call, out var direct)) return direct;
+                if (ask == null) return 0;
+                nint text = Marshal.StringToCoTaskMemUTF8(call);
+                nint found = ask((byte*)text);
+                Marshal.FreeCoTaskMem(text);
+                return found is >= -1 and <= 3 ? 0 : found; // (the numbers Windows gives for "no such call")
+            }
+            genQueries = (delegate* unmanaged<int, uint*, void>)Find("glGenQueries");
+            beginQuery = (delegate* unmanaged<uint, uint, void>)Find("glBeginQuery");
+            endQuery = (delegate* unmanaged<uint, void>)Find("glEndQuery");
+            queryInt = (delegate* unmanaged<uint, uint, int*, void>)Find("glGetQueryObjectiv");
+            queryLong = (delegate* unmanaged<uint, uint, ulong*, void>)Find("glGetQueryObjectui64v");
             break;
         }
+    }
+
+    /// <summary>Whether the graphics card can say how long it worked on something (<see cref="BeginTimer"/>).</summary>
+    public static bool CanTime
+    {
+        get
+        {
+            Look();
+            return genQueries != null && beginQuery != null && endQuery != null && queryInt != null && queryLong != null;
+        }
+    }
+
+    private static uint timer;
+    private static bool timing, timed;
+
+    /// <summary>
+    /// The card's own clock is started on what it is given from here to <see cref="EndTimer"/>. One timer runs at a
+    /// time: nothing is begun, and false returned, while the last one's answer hasn't been read.
+    /// </summary>
+    public static bool BeginTimer()
+    {
+        if (!CanTime || timing || timed) return false;
+        if (timer == 0) { uint id; genQueries(1, &id); timer = id; }
+        beginQuery(TimeElapsed, timer);
+        return timing = true;
+    }
+
+    /// <summary>Stops the clock <see cref="BeginTimer"/> started (nothing if none runs).</summary>
+    public static void EndTimer()
+    {
+        if (!timing) return;
+        endQuery(TimeElapsed);
+        timing = false;
+        timed = true;
+    }
+
+    /// <summary>
+    /// The milliseconds the card worked between the two, once it has got that far: null until then. Never waits,
+    /// so neither the display's refresh nor whatever else is on the screen is in it.
+    /// </summary>
+    public static double? ReadTimer()
+    {
+        if (!timed) return null;
+        int ready = 0;
+        queryInt(timer, QueryResultAvailable, &ready);
+        if (ready == 0) return null;
+        ulong nanoseconds = 0;
+        queryLong(timer, QueryResult, &nanoseconds);
+        timed = false;
+        return nanoseconds / 1e6;
     }
 
     /// <summary>Whether the calls were found on this machine.</summary>

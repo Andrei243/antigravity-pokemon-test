@@ -4374,7 +4374,6 @@ public partial class GameEngine
         Raylib.EndDrawing();
         FrameProfiler.Lap(FrameSection.Swap);
         FrameProfiler.EndFrame();
-        BeginTheNextFrame();
         // The first frame since a place was come to has been drawn: its arrival is timed to here (plan 16 · T3)
         EndTheArrival();
     }

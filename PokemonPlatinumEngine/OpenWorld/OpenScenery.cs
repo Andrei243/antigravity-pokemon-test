@@ -252,7 +252,9 @@ public enum OpenMonumentKind
     /// <summary>A torch on an iron post.</summary>
     Torch,
     /// <summary>Blue crystals full of electricity, lit from inside.</summary>
-    ChargedStone
+    ChargedStone,
+    /// <summary>The front of Mesagoza's academy, laid over the hall's façade: a gate tower with a deep arch, a round window and a clock under a glazed dome, a round tower at each end of the box, banners between.</summary>
+    AcademyFront
 }
 
 /// <summary>

@@ -4,6 +4,10 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- The picture is sharp on large screens: dynamic resolution no longer halves the picture for no reason, and the open regions are drawn in up to 2560×1440 and enlarged cleanly (they could be as low as 960×540 on a 4K screen).
+- Mesagoza's academy looks the part: a gate tower with a clock and a glazed dome, corner towers and banners.
+- Town squares are paved with stones of many sizes and tones, fountains really pour, and planters, flower beds, lamps, benches and market stalls are made anew.
+- The rucksack on your back is a real one, with buckled straps, pockets, a bottle and a rolled mat, and hands hang naturally with curled fingers.
 - In the open regions people no longer jolt at every step: walking and running are smooth, and runners stand taller.
 - Paldea's and Carpathia's far mountains stand on the land: hills, woods and sea fill what was an empty white gap below them.
 - Buildings in Galar, Paldea, Carpathia and the expansions are built in detail: bricks, stones and planks you can count, windows set into the walls with sills and shutters, flower boxes, balconies, awnings, panelled doors, gutters and chimney pots.

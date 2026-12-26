@@ -281,19 +281,55 @@ vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out f
     }
     else if (slot == 12)
     {
-        // Paving: flags 0.9 m by 0.6 m in courses, every other course shifted half a flag, each flag a tone of its own
-        // and a dark joint round it with a light lip, the joints fading out as a flag grows small in the picture; where
-        // the paving leans (a stair) treads and risers by its height, a step every 0.25 m with the riser's shade
-        vec2 q = vec2(p.x / 0.9, p.z / 0.6);
-        q.x += 0.5 * mod(floor(q.y), 2.0);
-        vec2 f = fract(q);
-        float tone = Hash(floor(q) + vec2(17.0, 3.0));
-        c = mix(base, patch, tone * 0.8 + mid.r * 0.2);
-        c = mix(c, dark, smoothstep(0.62, 0.92, fine.a) * 0.12);
-        float edge = min(min(f.x, 1.0 - f.x) * 0.9, min(f.y, 1.0 - f.y) * 0.6);
-        float sharp = 1.0 - smoothstep(0.03, 0.12, pavingFootprint);
-        c = mix(c, dark, (1.0 - smoothstep(0.018, 0.04, edge)) * 0.75 * sharp);
-        c = mix(c, light, (1.0 - smoothstep(0.04, 0.07, f.y * 0.6)) * smoothstep(0.018, 0.04, edge) * 0.35 * sharp);
+        // Paving: a town's old floor of dressed stone, in flags of three widths laid in courses of two heights, each flag
+        // a tone of its own (one in some seven warmer, one in nine greyer), worn pale in its middle and dark at its rim;
+        // a course of small setts every six metres one way and every six the other marks it off in fields. The joints fade
+        // out as a flag grows small in the picture; where the paving leans (a stair) treads and risers by its height, a
+        // step every 0.25 m with the riser's shade
+        vec2 field = abs(fract(p.xz / 6.0) - 0.5) * 6.0;
+        bool trim = max(field.x, field.y) > 2.76;
+        float row, wide, high;
+        vec2 f;
+        vec2 id;
+        if (trim)
+        {
+            wide = 0.24; high = 0.24;
+            vec2 q = p.xz / 0.24;
+            id = floor(q) + vec2(91.0, 7.0); f = fract(q);
+        }
+        else
+        {
+            float two = p.z / 0.92, part = fract(two);
+            row = floor(two) * 2.0 + step(0.565, part);
+            high = part < 0.565 ? 0.52 : 0.40;
+            float down = part < 0.565 ? part / 0.565 : (part - 0.565) / 0.435;
+            // Two flags to every 1.3 m of a course, the joint between them where the course's own number puts it
+            float run = p.x / 1.3 + Hash(vec2(row, 5.0)) * 7.0, pair = floor(run), t = fract(run);
+            float cut = 0.36 + 0.28 * Hash(vec2(pair, row));
+            float second = step(cut, t);
+            wide = 1.3 * mix(cut, 1.0 - cut, second);
+            f = vec2(mix(t / cut, (t - cut) / (1.0 - cut), second), down);
+            id = vec2(pair * 2.0 + second, row);
+        }
+        float tone = Hash(id + vec2(17.0, 3.0)), kind = Hash(id + vec2(3.0, 41.0));
+        float sharp = 1.0 - smoothstep(high * 0.04, high * 0.16, pavingFootprint);
+        float known = 1.0 - smoothstep(0.10, 0.40, pavingFootprint);
+        c = mix(base, patch, mix(0.5, tone, known) * 0.75 + mid.r * 0.25);
+        c *= 1.0 + (tone - 0.5) * 0.17 * known;
+        c = mix(c, c * vec3(1.05, 0.97, 0.87), step(0.85, kind) * 0.7 * known);
+        c = mix(c, c * vec3(0.86, 0.90, 0.96), (1.0 - step(0.11, kind)) * 0.8 * known);
+        if (trim) c *= vec3(0.86, 0.84, 0.82);
+        c = mix(c, dark, smoothstep(0.58, 0.92, fine.a) * 0.20);
+        c = mix(c, light, smoothstep(0.55, 0.85, fine.r) * 0.16);
+        vec2 off = min(f, 1.0 - f) * vec2(wide, high);
+        // A flag's corners are rounded off and its rim wanders by the grain, as hand-dressed stone's does
+        float edge = min(off.x, off.y) - 0.010 * (1.0 - smoothstep(0.0, 0.035, max(off.x, off.y))) + (fine.g - 0.5) * 0.012;
+        c = mix(c, dark, (1.0 - smoothstep(0.02, 0.11, edge)) * 0.22 * sharp);
+        vec3 joint = mix(dark * 0.74, vec3(0.36, 0.38, 0.26), smoothstep(0.58, 0.76, mid.g) * 0.65);
+        c = mix(c, joint, (1.0 - smoothstep(0.006, 0.020, edge)) * 0.85 * sharp);
+        c = mix(c, light, (1.0 - smoothstep(0.02, 0.05, f.y * high)) * smoothstep(0.012, 0.022, edge) * 0.30 * sharp);
+        // What feet, rain and carts have left: soft darker ways some metres across
+        c *= 1.0 - 0.10 * smoothstep(0.48, 0.70, mid.a * 0.6 + macro.g * 0.4);
         float lean = smoothstep(0.004, 0.03, steep);
         float tread = fract(p.y / 0.25);
         c = mix(c, dark * 0.85, (1.0 - smoothstep(0.30, 0.42, tread)) * 0.55 * lean);
@@ -321,9 +357,13 @@ vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out f
             float crevice = smoothstep(0.56, 0.80, wallNoise.r);
             c = mix(c, c * vec3(1.20, 1.02, 0.78), smoothstep(0.42, 0.72, wallNoise.g) * 0.75 * face);
             c = mix(c, light, smoothstep(0.62, 0.90, 1.0 - wallNoise.r) * 0.38 * face);
-            c = mix(c, dark * 0.62, crevice * 0.72 * face);
-            float green = smoothstep(0.50, 0.68, wallNoise.b * 0.65 + mid.g * 0.35 + 0.16 * smoothstep(0.72, 1.0, f));
-            c = mix(c, mix(coverDark[2], coverPatch[2], fine.a) * (0.72 + 0.4 * fine.r), green * 0.80 * face);
+            c = mix(c, dark * 0.72, crevice * 0.52 * face);
+            // What grows there keeps to the ledges and to a few hanging gardens tens of metres apart (everywhere, it ran down
+            // the stone in green threads like mould)
+            float ledge = smoothstep(0.80, 1.0, f) * smoothstep(0.42, 0.60, mid.g);
+            float garden = smoothstep(0.60, 0.74, macro.r * 0.6 + macro.g * 0.4) * smoothstep(0.44, 0.60, mid.g * 0.6 + wallNoise.b * 0.4);
+            float green = max(ledge * 0.55, garden * 0.9) * (1.0 - crevice * 0.6);
+            c = mix(c, mix(mix(coverDark[2], vec3(0.40, 0.42, 0.30), 0.35), mix(coverPatch[2], vec3(0.52, 0.54, 0.36), 0.35), fine.a) * (0.72 + 0.4 * fine.r), green * face);
             relief = (wallNoise.r * 1.5 + (1.0 - f) * 0.35) * face;
         }
         if (setts > 0.5 && slot <= 9 && steep < 0.16)

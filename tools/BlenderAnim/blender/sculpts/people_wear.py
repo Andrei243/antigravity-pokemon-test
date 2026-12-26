@@ -4,8 +4,8 @@ import math
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-from peoplekit import B, Box, E, T, V, P, A, W, K, SHADE, torus, strip, unit, smoothstep
-from sculptkit import outward, hull
+from peoplekit import B, Box, E, T, V, P, A, W, K, SHADE, torus, lathe, strip, unit, smoothstep
+from sculptkit import outward, hull, boxy
 
 
 class Wear:
@@ -288,6 +288,38 @@ class Wear:
         """A coat's collar turned down into two lapels, from the neck to where it closes."""
         N = s.NECK; s.plate([(0.012, low), (0.03, low + 0.012), (wide + 0.012, N - 0.066), (wide - 0.008, N - 0.058), (wide + 0.004, N - 0.03), (0.034, N - 0.006), (0.022, N - 0.03)], 0.012, zone, bone, lift=0.014, mirror=True)
         s.loop((0, N - 0.004, -0.004), 0.071, 0.064, 0.015, 0.009, zone, bone, tilt=(0, 1, 0.3))
+
+    def rucksack(s, by, k, shoulder, low, bone="chest"):
+        """
+        A traveller's rucksack for a grown back (what the camera behind a player sees all day): a body wider at its foot, a lid
+        with piping and two leather straps buckled over it, a front pocket with its zip, side pockets with a bottle in one, a
+        rolled mat under it, a loop on top and a charm; its shoulder straps lie on whatever is worn under them, at `shoulder`
+        (across, up) and round the ribs at the height `low`.
+        """
+        from peoplekit import Box
+        back = V((0, 0, -1)); z0 = -max(s.reach((0, h, 0), back) for h in np.linspace(by - 0.09 * k, by + 0.10 * k, 5)) - 0.058 * k
+        at = lambda x, y, z: (x * k, by + y * k, z0 - z * k); box = lambda c, h, n=4, **q: Box(at(*c), tuple(x * k for x in h), n=n, **q)
+        def sack(Vb): Vb = boxy(3.6)(Vb).copy(); u = Vb[:, 2]; Vb[:, 0] *= 1 - 0.10 * u; Vb[:, 1] *= 1 - 0.14 * u; return Vb
+        leather, steel = SHADE * 0.55 + A * 0.0, W * 0.8
+        s.add(E(at(0, 0, 0), (0.118 * k, 0.140 * k, 0.062 * k), deform=sack, sub=4), P, "bag")
+        s.add(box((0, 0.098, 0.004), (0.114, 0.048, 0.068), 3.4), A, "bag"); s.add(box((0, 0.056, 0.006), (0.1175, 0.0075, 0.0715), 5), leather, "bag")          # the lid and its piping
+        s.add(box((0, -0.070, 0.058), (0.076, 0.054, 0.024), 3.6), P, "bag"); s.add(box((0, -0.036, 0.0775), (0.058, 0.0045, 0.006), 6), leather, "bag")            # the pocket and its zip
+        s.add(box((0.05, -0.036, 0.085), (0.0055, 0.013, 0.004), 5), steel, "bag")
+        for x in (1, -1):
+            s.add(T([at(x * 0.062, 0.140, 0.020), at(x * 0.062, 0.118, 0.066), at(x * 0.062, 0.07, 0.0785), at(x * 0.062, 0.005, 0.072)], [0.0085 * k] * 4, seg=8, per=4), leather, "bag")
+            s.add(box((x * 0.062, 0.022, 0.0785), (0.0145, 0.012, 0.0055), 6), steel, "bag"); s.add(box((x * 0.062, 0.022, 0.082), (0.008, 0.006, 0.0045), 6), leather, "bag")
+            s.add(box((x * 0.121, -0.070, -0.002), (0.024, 0.050, 0.040), 3.2), SHADE, "bag")
+        s.add(lathe(at(0.127, -0.05, -0.002), [(0.0, -0.03 * k), (0.019 * k, -0.03 * k), (0.020 * k, 0.045 * k), (0.012 * k, 0.062 * k), (0.012 * k, 0.082 * k), (0.0, 0.084 * k)], seg=12), W, "bag")   # the bottle
+        s.add(T([at(-0.112, -0.160, 0.006), at(0, -0.160, 0.010), at(0.112, -0.160, 0.006)], [0.031 * k] * 3, seg=14, per=2), A, "bag")                                   # the mat, its rolled ends and its two ties
+        for x in (1, -1):
+            s.add(T([at(x * 0.110, -0.160, 0.006), at(x * 0.117, -0.160, 0.006)], [0.021 * k] * 2, seg=12, per=1), W, "bag")
+            s.add(torus(at(x * 0.062, -0.160, 0.009), 0.0325 * k, 0.0045 * k, roll=math.pi / 2, seg=16, ring=6), leather, "bag")
+        s.add(T([at(-0.024, 0.138, -0.022), at(0, 0.172, -0.024), at(0.024, 0.138, -0.022)], [0.0075 * k] * 3, seg=8, per=5), leather, "bag")
+        s.add(T([at(-0.062, 0.012, 0.086), at(-0.066, -0.012, 0.090)], [0.0028 * k] * 2, seg=6, per=1), leather, "bag"); s.add(E(at(-0.066, -0.026, 0.092), (0.0135 * k,) * 3, sub=2), W, "bag")
+        # The shoulder straps: over the shoulder, down the chest and round the ribs, on what is worn there
+        def skin(turn, y, out=0.004): n = V((math.sin(turn), 0, math.cos(turn))); return tuple(V((0, y, 0)) + n * (s.reach((0, y, 0), n) + out * k))
+        sx, sy = shoulder; pts = [at(0.05, 0.105, -0.035), (sx * 0.92, sy - 0.004 * k, -s.TD * 0.55), (sx, sy + 0.006 * k, 0.0), skin(0.78, sy - 0.075 * k), skin(0.70, (sy + low) / 2), skin(1.05, low + 0.035 * k), skin(1.60, low + 0.006 * k), skin(2.25, low), at(0.085, -0.100, -0.030)]
+        s.pp.add("strap", T(pts, [r * k for r in (0.013, 0.0155, 0.0165, 0.0165, 0.0145, 0.011, 0.009, 0.009, 0.009)], seg=10, per=5), leather, bone, fuse=False, mirror=True)
 
     def backpack(s, by=None, z=None, k=1.0, straps=None, bone="spine"):
         by = s.WAIST + (s.CHEST - s.WAIST) * 0.6 if by is None else by; z = -s.TD - 0.05 if z is None else z; O = V((0, by, z)); Box = __import__("peoplekit").Box

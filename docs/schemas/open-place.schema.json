@@ -863,7 +863,8 @@
               "FlatTopTree",
               "SpiceBush",
               "Torch",
-              "ChargedStone"
+              "ChargedStone",
+              "AcademyFront"
             ]
           },
           "min": {

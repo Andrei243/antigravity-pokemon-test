@@ -14,8 +14,8 @@ namespace PokemonPlatinumEngine.Core;
 /// A preset chosen by measuring, and dynamic resolution (plan 16 · T23; style guide, "Quality presets"). On the first
 /// run (<see cref="GameSettings.FirstRun"/>) the engine renders the title's three places at each preset from High down,
 /// behind the first start's page and the title's notice, which stays until it is done (<see cref="TitleScreen.HoldNotice"/>),
-/// and starts on the highest that fits (<see cref="QualityProbe"/>). With the options' DYNAMIC RESOLUTION on, one frame
-/// in fifteen waits for the card and its work is fed to <see cref="ResolutionScale"/>, whose step the scene is drawn at
+/// and starts on the highest that fits (<see cref="QualityProbe"/>). With the options' DYNAMIC RESOLUTION on, the
+/// card times one frame in fifteen by its own clock (<see cref="Gl.BeginTimer"/>) and that is fed to <see cref="ResolutionScale"/>, whose step the scene is drawn at
 /// (<see cref="RenderContext.ResolutionStep"/>). The harness's options are no first run and have the row off; its
 /// <c>SHOTS_SCALE</c> holds a step of its own (<see cref="FixedResolutionStep"/>).
 /// </summary>
@@ -24,8 +24,8 @@ public partial class GameEngine
     private QualityProbe.Measurement? measuring;
     private GraphicsQuality qualityBeforeMeasuring;
     private readonly ResolutionScale resolution = new();
-    private long frameStart = Stopwatch.GetTimestamp();
     private int framesDrawn;
+    private double lastSample;
 
     /// <summary>A share of the preset the scene is held at whatever the options say (the harness's <c>SHOTS_SCALE</c>); null for none.</summary>
     public float? FixedResolutionStep { get; set; }
@@ -42,7 +42,7 @@ public partial class GameEngine
     /// <summary>Begins the measuring on a first run where the card can be waited for; a game with no window, or the harness, never does.</summary>
     private void MeasureOnTheFirstRun()
     {
-        OptionsScreen.DynamicResolutionUsable = Gl.Available;
+        OptionsScreen.DynamicResolutionUsable = Gl.CanTime;
         if (measuring != null || IsHeadless || WindowLocked || !Settings.FirstRun || !Gl.Available) return; // a replay keeps the recording's options
         measuring = new QualityProbe.Measurement();
         qualityBeforeMeasuring = Settings.Quality;
@@ -101,30 +101,34 @@ public partial class GameEngine
         bool dynamic = Settings.DynamicResolution && OptionsScreen.DynamicResolutionUsable && !MeasuringQuality;
         if (!dynamic && resolution.Step != 0) resolution.Reset();
         renderContext.ResolutionStep = FixedResolutionStep ?? (dynamic ? resolution.Scale : 1f);
+
+        // The card's work on this frame's drawing, timed by the card itself. A wait for the card (glFinish) also waited
+        // for the display's refresh under V-Sync, some 17 ms whatever was drawn, and every game went down to a half
+        if (dynamic && FixedResolutionStep == null && ++framesDrawn % ResolutionScale.SampleEvery == 0) Gl.BeginTimer();
     }
 
     /// <summary>
-    /// At the end of the frame's drawing, before the window is shown it: one frame in fifteen waits for the card and its
-    /// work since the frame began is a sample of dynamic resolution. The others wait for nothing.
+    /// At the end of the frame's drawing: the card's clock is stopped if this frame is a sample, and what the last
+    /// sample came to is fed in once the card has got that far. No frame waits for anything.
     /// </summary>
     private void SampleTheFrame()
     {
-        if (FixedResolutionStep != null || !Settings.DynamicResolution || !OptionsScreen.DynamicResolutionUsable || MeasuringQuality) return;
-        if (++framesDrawn % ResolutionScale.SampleEvery != 0) return;
-        Gl.Finish();
-        double ms = Stopwatch.GetElapsedTime(frameStart).TotalMilliseconds;
+        Gl.EndTimer();
+        if (Gl.ReadTimer() is not { } ms) return;
+        if (FixedResolutionStep != null || !Settings.DynamicResolution || MeasuringQuality) return;
+        lastSample = ms;
         double now = Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
         if (resolution.Feed(ms, now, Settings.FrameCap))
-            Log.Info($"Dynamic resolution: the scene at {ResolutionScale.Steps[resolution.Step]} % ({ms:0.0} ms of work in a frame).");
+            Log.Info($"Dynamic resolution: the scene at {ResolutionScale.Steps[resolution.Step]} % ({ms:0.0} ms of the card's work in a frame).");
     }
-
-    /// <summary>The next frame begins as this one is shown.</summary>
-    private void BeginTheNextFrame() => frameStart = Stopwatch.GetTimestamp();
 
     internal sealed partial class Driver
     {
         /// <summary>Dynamic resolution's state (plan 16 · T23): its step and the share it gives.</summary>
         public ResolutionScale Resolution => game.resolution;
+
+        /// <summary>What the last sampled frame took the card, in milliseconds; nought before the first.</summary>
+        public double ResolutionSample => game.lastSample;
 
         /// <summary>The share of the preset the scene was last drawn at.</summary>
         public float ResolutionStep => game.renderContext.ResolutionStep;

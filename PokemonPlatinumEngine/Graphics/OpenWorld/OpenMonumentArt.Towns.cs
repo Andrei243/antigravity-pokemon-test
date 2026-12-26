@@ -190,7 +190,8 @@ internal static partial class OpenMonumentArt
                 });
                 float x0 = -hw + 0.15f + i * cw;
                 Box(x0, x0 + cw - 0.05f, 0.9f, 1.12f, -hd + 0.25f, hd - 0.2f, wood, wood, null, White);
-                Box(x0 + 0.03f, x0 + cw - 0.08f, 1.12f, 1.18f, -hd + 0.28f, hd - 0.23f, null, null, fruit, White);
+                Box(x0 + 0.03f, x0 + cw - 0.08f, 1.12f, 1.14f, -hd + 0.28f, hd - 0.23f, null, null, fruit, White);
+                Produce(x0 + 0.05f, x0 + cw - 0.10f, 1.13f, -hd + 0.3f, hd - 0.25f, g, i * 7 + look);
             }
             // The awning: a striped cloth from high at the back to low at the front, its edge hanging as a frill
             Color[] stripes = { new(196, 46, 44, 255), new(40, 110, 160, 255), new(46, 130, 84, 255), new(222, 150, 30, 255) };
@@ -270,24 +271,6 @@ internal static partial class OpenMonumentArt
             var nrm = Vector3.Normalize(new Vector3(0, d, height - roofAt));
             Q(new(-hw - 0.2f, roofAt, hd + 0.35f), new(hw + 0.2f, roofAt, hd + 0.35f), new(hw + 0.2f, height, -hd), new(-hw - 0.2f, height, -hd), tiles, White, nrm);
             Q(new(hw + 0.2f, roofAt, hd + 0.35f), new(-hw - 0.2f, roofAt, hd + 0.35f), new(-hw - 0.2f, height, -hd), new(hw + 0.2f, height, -hd), plain, PixelCanvas.Shadow(White, 0.4f), -nrm);
-        }
-
-        /// <summary>A planter: a square terracotta box, a rim of darker clay, a round clipped shrub in its soil.</summary>
-        public void Planter()
-        {
-            float r = MathF.Min(MathF.Min(w, d) / 2f, 1.2f);
-            var clay = kit.Face("mon.t.clay", 16, 16, c =>
-            {
-                c.Rect(0, 0, 16, 16, Terracotta);
-                c.HLine(0, 0, 16, TerracottaDark);
-                c.HLine(0, 15, 16, TerracottaDark);
-                c.VLine(0, 0, 16, PixelCanvas.Light1(Terracotta, 0.2f));
-            });
-            var soil = kit.Face("mon.t.soil", 8, 8, c => { c.Rect(0, 0, 8, 8, new Color(84, 60, 44, 255)); c.SetRaw(2, 3, new Color(110, 84, 60, 255)); });
-            Box(-r, r, -0.1f, 0.6f, -r, r, clay, clay, null, White);
-            Box(-r + 0.08f, r - 0.08f, 0.52f, 0.55f, -r + 0.08f, r - 0.08f, null, null, soil, White);
-            var leaves = LeafFace(1, 1);
-            Lathe(0, 0, new[] { (r * 0.55f, 0.5f), (r * 0.8f, 0.85f), (r * 0.7f, 1.25f), (r * 0.3f, 1.5f), (0.04f, 1.56f) }, 10, leaves, White);
         }
 
         /// <summary>A washing line: two posts at the width's ends, a line between them, cloths of many colours pegged along it.</summary>

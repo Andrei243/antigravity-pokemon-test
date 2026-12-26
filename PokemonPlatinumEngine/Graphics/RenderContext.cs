@@ -59,6 +59,10 @@ public sealed class RenderContext
     // made from that
     private RenderTexture2D half, blurA, blurB, bloomA, bloomB, depthHalf, aoA, aoB;
 
+    // The scene with its edges smoothed, at the scene's own size: what the composite enlarges when the scene is drawn
+    // smaller than the picture; made the first time it is
+    private RenderTexture2D smooth;
+
     /// <summary>
     /// What stands by the water, mirrored about its plane (plan 09 · L10): 1920×1080 with a depth buffer of its own,
     /// read once per field texel by the water program. Made only on a preset that reflects (<see cref="QualityProfile.Reflections"/>).
@@ -214,6 +218,27 @@ public sealed class RenderContext
         return rt;
     }
 
+    /// <summary>A colour target with no depth of its own, read filtered.</summary>
+    private static unsafe RenderTexture2D LoadColour(int width, int height)
+    {
+        var rt = new RenderTexture2D { Id = Gpu.Framebuffer("post") };
+        Rlgl.EnableFramebuffer(rt.Id);
+        rt.Texture = new Texture2D
+        {
+            Id = Gpu.RawTexture(width, height, PixelFormat.UncompressedR8G8B8A8, "post"),
+            Width = width,
+            Height = height,
+            Format = PixelFormat.UncompressedR8G8B8A8,
+            Mipmaps = 1
+        };
+        Rlgl.FramebufferAttach(rt.Id, rt.Texture.Id, FramebufferAttachType.ColorChannel0, FramebufferAttachTextureType.Texture2D, 0);
+        Rlgl.FramebufferComplete(rt.Id);
+        Rlgl.DisableFramebuffer();
+        Raylib.SetTextureFilter(rt.Texture, TextureFilter.Bilinear);
+        Raylib.SetTextureWrap(rt.Texture, TextureWrap.Clamp);
+        return rt;
+    }
+
     /// <summary>
     /// A target of one 32-bit float to a pixel, without a depth buffer of its own: the scene's depth is copied
     /// into it small, because the occlusion pass reads depth at scattered places and the 4K buffer is slow to read so.
@@ -286,6 +311,16 @@ public sealed class RenderContext
         if (!Quality.AmbientOcclusion) post = post with { AoStrength = 0f };
         if (!targetsLoaded) return;
 
+        // Smoothed at its own size, where its texels are, before the composite enlarges it (smoothing the enlarged
+        // picture instead only spread the blur)
+        smoothReady = false;
+        if (Enlarged && NeedsFxaa(Quality, PartWidth, OutputWidth))
+        {
+            if (smooth.Id == 0) smooth = LoadColour(Target.Texture.Width, Target.Texture.Height);
+            Pass(Target.Texture, smooth, Shaders.Smooth, () => Shaders.SetSmooth(Texel(Target.Texture)), PartWidth, PartHeight, partOnly: true);
+            smoothReady = true;
+        }
+
         // The 4K picture is read once, into its half-size copy; the wide blur and the glow both start from that
         // (the glow keeps only what is bright as it takes its first step)
         if (post.Dof > 0f || post.BloomStrength > 0f)
@@ -303,6 +338,11 @@ public sealed class RenderContext
         }
         FrameProfiler.Lap(FrameSection.Occlusion);
     }
+
+    private bool smoothReady;
+
+    /// <summary>Whether the scene is drawn smaller than the 4K picture it is composited to.</summary>
+    private bool Enlarged => PartWidth * 20 < Width * 2 * 19;
 
     private static Vector2 Texel(Texture2D t) => new(1f / t.Width, 1f / t.Height);
 
@@ -330,13 +370,13 @@ public sealed class RenderContext
     /// </summary>
     /// <param name="width">How much of the source is read across, in pixels (all of it unless given): the scene's part (plan 16 · T23).</param>
     /// <param name="height">How much of the source is read down, the same way.</param>
-    private static void Pass(Texture2D source, RenderTexture2D destination, Shader shader, System.Action setUniforms, int width = 0, int height = 0)
+    private static void Pass(Texture2D source, RenderTexture2D destination, Shader shader, System.Action setUniforms, int width = 0, int height = 0, bool partOnly = false)
     {
         setUniforms();
         Raylib.BeginTextureMode(destination);
         Raylib.BeginShaderMode(shader);
         Raylib.DrawTexturePro(source, new Rectangle(0, 0, width > 0 ? width : source.Width, -(height > 0 ? height : source.Height)),
-            new Rectangle(0, 0, destination.Texture.Width, destination.Texture.Height), Vector2.Zero, 0f, Color.White);
+            partOnly ? new Rectangle(0, destination.Texture.Height - height, width, height) : new Rectangle(0, 0, destination.Texture.Width, destination.Texture.Height), Vector2.Zero, 0f, Color.White);
         Raylib.EndShaderMode();
         Raylib.EndTextureMode();
     }
@@ -348,12 +388,14 @@ public sealed class RenderContext
         // At a step of dynamic resolution the scene is the target's top-left part: FXAA is asked by the part's width,
         // the outlines are as many of its texels narrower, and the shader reads the part (plan 16 · T23)
         bool fxaa = NeedsFxaa(Quality, PartWidth, OutputWidth);
+        // A scene smaller than the picture is enlarged by a sharp curve, from its smoothed copy where it has one
+        bool enlarged = Enlarged, smoothed = enlarged && smooth.Id != 0 && smoothReady;
         var part = Part;
-        Shaders.SetPost(Texel(Target.Texture), post, depthRange, fxaa, Quality.SceneScale * part.X, ripple, part);
+        Shaders.SetPost(Texel(Target.Texture), post, depthRange, fxaa && !smoothed, Quality.SceneScale * part.X, ripple, part, enlarged ? 1f : 0f);
         Raylib.BeginShaderMode(Shaders.Post);
         Shaders.BindPostTextures(blurA.Texture, bloomA.Texture, aoA.Texture, Target.Depth);
         var src = new Rectangle(0, 0, PartWidth, -PartHeight);
-        Raylib.DrawTexturePro(Target.Texture, src, destination, Vector2.Zero, 0f, Color.White);
+        Raylib.DrawTexturePro(smoothed ? smooth.Texture : Target.Texture, src, destination, Vector2.Zero, 0f, Color.White);
         Raylib.EndShaderMode();
         FrameProfiler.Lap(FrameSection.Composite);
     }
@@ -521,6 +563,12 @@ public sealed class RenderContext
         Gpu.UnloadFramebuffer(depthHalf.Id);
         Gpu.UnloadRawTexture(depthHalf.Texture.Id);
         foreach (var rt in new[] { half, blurA, blurB, bloomA, bloomB, aoA, aoB }) Gpu.Unload(rt);
+        if (smooth.Id != 0)
+        {
+            Gpu.UnloadFramebuffer(smooth.Id);
+            Gpu.UnloadRawTexture(smooth.Texture.Id);
+            smooth = default;
+        }
         if (Mirror.Id != 0) Gpu.Unload(Mirror);
         Mirror = default;
         Shadows.Unload();

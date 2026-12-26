@@ -40,6 +40,7 @@ internal sealed class FieldShaders
     public Shader Light { get; private set; }
     public Shader Post { get; private set; }
     public Shader Down { get; private set; }
+    public Shader Smooth { get; private set; }
 
     /// <summary>Copies a depth buffer into a small float target (see <see cref="RenderContext"/>).</summary>
     public Shader DepthCopy { get; private set; }
@@ -920,6 +921,7 @@ uniform vec3 highlightTint;
 uniform float vignette;
 uniform vec4 ripple;
 uniform vec2 part;
+uniform float enlarge;
 out vec4 finalColor;
 
 
@@ -952,6 +954,33 @@ vec3 Fxaa(vec2 uv)
     return (lB < lMin || lB > lMax) ? rgbA : rgbB;
 }
 
+// The scene enlarged to a bigger picture: a cubic (Catmull-Rom's, a little keener) in nine of the card's own blends,
+// which keeps a texel's edge an edge where a plain blend of four spreads it, held between the darkest and the
+// brightest of the texels round it so that no edge gets a halo
+vec3 Enlarge(vec2 uv)
+{
+    vec2 low = texel * 0.5, high = part - texel * 0.5;
+    vec2 at = uv / texel;
+    vec2 c = floor(at - 0.5) + 0.5;
+    vec2 f = at - c;
+    const float k = 0.62;
+    vec2 w0 = f * (-k + f * (2.0 * k - k * f));
+    vec2 w1 = 1.0 + f * f * ((k - 3.0) + (2.0 - k) * f);
+    vec2 w2 = f * (k + f * ((3.0 - 2.0 * k) + (k - 2.0) * f));
+    vec2 w3 = f * f * (-k + k * f);
+    vec2 w12 = w1 + w2;
+    vec2 p0 = clamp((c - 1.0) * texel, low, high), p12 = clamp((c + w2 / w12) * texel, low, high), p3 = clamp((c + 2.0) * texel, low, high);
+    vec3 n = texture(texture0, vec2(p12.x, p0.y)).rgb, w = texture(texture0, vec2(p0.x, p12.y)).rgb;
+    vec3 m = texture(texture0, p12).rgb;
+    vec3 e = texture(texture0, vec2(p3.x, p12.y)).rgb, s = texture(texture0, vec2(p12.x, p3.y)).rgb;
+    vec3 sum = n * w12.x * w0.y + w * w0.x * w12.y + m * w12.x * w12.y + e * w3.x * w12.y + s * w12.x * w3.y;
+    float whole = w12.x * w0.y + w0.x * w12.y + w12.x * w12.y + w3.x * w12.y + w12.x * w3.y;
+    sum /= whole;
+    vec3 a = texture(texture0, clamp(c * texel, low, high)).rgb, b = texture(texture0, clamp((c + vec2(1.0, 0.0)) * texel, low, high)).rgb;
+    vec3 d = texture(texture0, clamp((c + vec2(0.0, 1.0)) * texel, low, high)).rgb, g = texture(texture0, clamp((c + 1.0) * texel, low, high)).rgb;
+    return clamp(sum, min(min(a, b), min(d, g)), max(max(a, b), max(d, g)));
+}
+
 float InverseDepth(vec2 uv)
 {
     float z = texture(depthTex, uv).r * 2.0 - 1.0;
@@ -970,7 +999,7 @@ void main()
         uv.x = clamp(uv.x + floor(ripple.x * sin(6.2831853 * row / 24.0 + ripple.y) + 0.5) * ripple.z, 0.0, 1.0);
     }
     vec2 src = uv * part;
-    vec3 color = fxaa > 0.5 ? Fxaa(src) : texture(texture0, src).rgb;
+    vec3 color = fxaa > 0.5 ? Fxaa(src) : enlarge > 0.5 ? Enlarge(src) : texture(texture0, src).rgb;
 
     float band = abs(uv.y - 0.5) * 2.0;
     float edge = smoothstep(focusBand, 1.0, band);
@@ -1019,6 +1048,38 @@ void main()
     color *= mix(1.0 - vignette, 1.0, smoothstep(0.85, 0.3, length(d)));
     finalColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }";
+
+    // The scene's edges smoothed at the scene's own size, before the composite enlarges it
+    private const string SmoothFragment = @"#version 330
+in vec2 fragTexCoord;
+uniform sampler2D texture0;
+uniform vec2 texel;
+out vec4 finalColor;
+const vec3 lumaWeights = vec3(0.299, 0.587, 0.114);
+
+// FXAA in the spirit of Timothy Lottes' console version: blend along the local edge direction
+vec3 Fxaa(vec2 uv)
+{
+    vec3 rgbNW = texture(texture0, uv + vec2(-1.0, -1.0) * texel).rgb;
+    vec3 rgbNE = texture(texture0, uv + vec2(1.0, -1.0) * texel).rgb;
+    vec3 rgbSW = texture(texture0, uv + vec2(-1.0, 1.0) * texel).rgb;
+    vec3 rgbSE = texture(texture0, uv + vec2(1.0, 1.0) * texel).rgb;
+    vec3 rgbM = texture(texture0, uv).rgb;
+    float lNW = dot(rgbNW, lumaWeights), lNE = dot(rgbNE, lumaWeights);
+    float lSW = dot(rgbSW, lumaWeights), lSE = dot(rgbSE, lumaWeights), lM = dot(rgbM, lumaWeights);
+    float lMin = min(lM, min(min(lNW, lNE), min(lSW, lSE)));
+    float lMax = max(lM, max(max(lNW, lNE), max(lSW, lSE)));
+    vec2 dir = vec2(-((lNW + lNE) - (lSW + lSE)), (lNW + lSW) - (lNE + lSE));
+    float reduce = max((lNW + lNE + lSW + lSE) * 0.03125, 1.0 / 128.0);
+    float rcpMin = 1.0 / (min(abs(dir.x), abs(dir.y)) + reduce);
+    dir = clamp(dir * rcpMin, vec2(-8.0), vec2(8.0)) * texel;
+    vec3 rgbA = 0.5 * (texture(texture0, uv + dir * (1.0 / 3.0 - 0.5)).rgb + texture(texture0, uv + dir * (2.0 / 3.0 - 0.5)).rgb);
+    vec3 rgbB = rgbA * 0.5 + 0.25 * (texture(texture0, uv - dir * 0.5).rgb + texture(texture0, uv + dir * 0.5).rgb);
+    float lB = dot(rgbB, lumaWeights);
+    return (lB < lMin || lB > lMax) ? rgbA : rgbB;
+}
+
+void main() { finalColor = vec4(Fxaa(fragTexCoord), 1.0); }";
 
     // Half-resolution chains for bloom and depth of field: one 4-tap downsample of the scene, which both start
     // from, then separable 9-tap Gaussian blurs. The glow's first blur keeps only what is brighter than a
@@ -1158,6 +1219,7 @@ void main()
         Light = Gpu.ShaderFrom(CommonVertex, LightFragment, "shader");
         Post = Gpu.ShaderFrom(PostVertex, PostFragment, "shader");
         Down = Gpu.ShaderFrom(PostVertex, DownFragment, "shader");
+        Smooth = Gpu.ShaderFrom(PostVertex, SmoothFragment, "shader");
         DepthCopy = Gpu.ShaderFrom(PostVertex, DepthCopyFragment, "shader");
         Blur = Gpu.ShaderFrom(PostVertex, BlurFragment, "shader");
         Ssao = Gpu.ShaderFrom(PostVertex, SsaoFragment, "shader");
@@ -1184,7 +1246,7 @@ void main()
     public void Unload()
     {
         if (!Loaded) return;
-        foreach (var shader in new[] { World, Depth, Prepass, Character, Outline, CharacterSkinned, DepthSkinned, OutlineSkinned, Water, SoftWater, Sprite, Light, Post, Down, DepthCopy, Blur, Ssao })
+        foreach (var shader in new[] { World, Depth, Prepass, Character, Outline, CharacterSkinned, DepthSkinned, OutlineSkinned, Water, SoftWater, Sprite, Light, Post, Down, Smooth, DepthCopy, Blur, Ssao })
         {
             Gpu.Unload(shader);
         }
@@ -1572,8 +1634,9 @@ void main()
 
     /// <param name="ripple">A scene's ripple (<see cref="SceneFx.Ripple"/>): the rows of the picture pushed sideways by whole texels of the field, nought when none plays.</param>
     /// <param name="part">The share of the scene target the scene fills (plan 16 · T23): the whole of it unless dynamic resolution has stepped down.</param>
-    public void SetPost(Vector2 texel, PostSettings post, DepthRange depth, bool fxaa, float outlineWidth, SceneRipple ripple = default, Vector2 part = default)
+    public void SetPost(Vector2 texel, PostSettings post, DepthRange depth, bool fxaa, float outlineWidth, SceneRipple ripple = default, Vector2 part = default, float enlarge = 0f)
     {
+        Set(Post, "enlarge", enlarge);
         Set(Post, "part", part == default ? Vector2.One : part);
         Set(Post, "ripple", new Vector4(ripple.Reach, ripple.Phase, 1f / SceneFx.RippleColumns, SceneFx.RippleRows));
         Set(Post, "texel", texel);
@@ -1602,6 +1665,8 @@ void main()
         Raylib.SetShaderValueTexture(Post, Location(Post, "aoTex"), ao);
         Raylib.SetShaderValueTexture(Post, Location(Post, "depthTex"), depth);
     }
+
+    public void SetSmooth(Vector2 texel) => Set(Smooth, "texel", texel);
 
     public void SetDown(Vector2 texel) => Set(Down, "texel", texel);
 

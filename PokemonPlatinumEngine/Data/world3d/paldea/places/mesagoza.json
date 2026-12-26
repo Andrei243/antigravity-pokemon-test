@@ -74,6 +74,8 @@
     { "name": "the bench by the plane tree", "min": [-17, 12, -335.6], "max": [-15, 13, -335] }
   ],
   "monuments": [
+    // Over the academy's own hall (whose solid it doesn't hold, so the hall is drawn behind it)
+    { "name": "the academy's front", "kind": "academyFront", "min": [-21, 21.5, -364.6], "max": [21, 50, -358.4] },
     { "name": "the city wall, west", "kind": "curtainWall", "min": [-88, 10.5, -302], "max": [-10, 15.5, -300] },
     { "name": "the city wall, east", "kind": "curtainWall", "min": [10, 10.5, -302], "max": [88, 15.5, -300] },
     { "name": "the gate's tower, west", "kind": "castleTower", "min": [-11.5, 10.5, -304.2], "max": [-7.2, 19.5, -299.8] },

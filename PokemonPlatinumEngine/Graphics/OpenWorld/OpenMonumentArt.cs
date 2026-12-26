@@ -129,6 +129,7 @@ internal static partial class OpenMonumentArt
             case OpenMonumentKind.SpiceBush: mason.SpiceBush(DigitOf(m.Name) + 1); break;
             case OpenMonumentKind.Torch: mason.Torch(); break;
             case OpenMonumentKind.ChargedStone: mason.ChargedStone(); break;
+            case OpenMonumentKind.AcademyFront: mason.AcademyFront(); break;
         }
         var toWorld = Matrix4x4.CreateRotationY(turn) * Matrix4x4.CreateTranslation((x0 + x1) / 2f, footY, (z0 + z1) / 2f);
         into.Append(mason.Mesh, toWorld);
@@ -459,68 +460,6 @@ internal static partial class OpenMonumentArt
             Cornice(-centreW - 0.2f, centreW + 0.2f, 10.6f, 11.4f, hd - 0.1f, colZ + 0.7f);
             Pediment(-centreW - 0.3f, centreW + 0.3f, centreH + 0.8f, 3.6f, hd + 0.3f, bodyFront - 1f);
             Hip(-centreW, centreW, bodyFront - 6f, bodyFront - 1f, centreH + 0.8f, 3.2f);
-        }
-
-        /// <summary>The fountain: a round basin with its water, a pedestal and a bowl whose water falls in a curtain, a bronze figure on top.</summary>
-        public void Fountain()
-        {
-            float r = MathF.Min(w, d) / 2f;
-            var stone = Ashlar(2 * MathF.PI * r / 20f, 0.9f);
-            Lathe(0, 0, new[] { (r, 0f), (r, 0.75f) }, 20, stone, White);
-            Lathe(0, 0, new[] { (r, 0.75f), (r + 0.15f, 0.82f), (r - 0.45f, 0.92f) }, 20, Flat(1, 1), White);
-            Lathe(0, 0, new[] { (r - 0.45f, 0.92f), (r - 0.45f, 0.55f) }, 20, Flat(1, 1), PixelCanvas.Shadow(White, 0.2f));
-            Disc(0, 0, r - 0.45f, 0.6f, 20, WaterArt(), White);
-            // The pedestal, the bowl and its curtain of water
-            Lathe(0, 0, new[] { (1.1f, 0.6f), (0.8f, 1.0f), (0.6f, 2.1f), (0.9f, 2.3f) }, 12, Flat(1, 1), White);
-            Lathe(0, 0, new[] { (0.9f, 2.3f), (2.2f, 2.65f), (2.3f, 2.85f), (2.05f, 2.85f) }, 16, Ashlar(0.9f, 0.6f), White);
-            Disc(0, 0, 2.05f, 2.8f, 16, WaterArt(), White);
-            Lathe(0, 0, new[] { (2.3f, 2.8f), (2.45f, 2.0f), (2.6f, 0.62f) }, 16, CurtainArt(), White);
-            // The upper pedestal and the bronze figure: a singer with a lyre, our own
-            Lathe(0, 0, new[] { (0.45f, 2.85f), (0.35f, 3.6f), (0.5f, 3.75f) }, 8, Flat(1, 1), White);
-            Lathe(0, 0, new[] { (0.4f, 3.75f), (0.5f, 4.3f), (0.42f, 4.9f), (0.28f, 5.35f) }, 10, BronzeArt(), White);
-            Lathe(0, 0, new[] { (0.12f, 5.3f), (0.27f, 5.5f), (0.25f, 5.75f), (0.05f, 5.9f) }, 8, BronzeArt(), White);
-            // The raised arm and the lyre held up
-            Box(0.25f, 0.45f, 4.9f, 5.8f, -0.1f, 0.1f, BronzeArt(), BronzeArt(), BronzeArt(), White);
-            Box(0.3f, 0.9f, 5.8f, 6.4f, -0.05f, 0.05f, LyreArt(), BronzeArt(), BronzeArt(), White);
-            Box(-0.45f, -0.27f, 4.4f, 5.0f, -0.1f, 0.12f, BronzeArt(), BronzeArt(), BronzeArt(), White);
-        }
-
-        /// <summary>A lamp: an iron post on a fluted foot with a lantern whose glass is lit.</summary>
-        public void Lamp()
-        {
-            Lathe(0, 0, new[] { (0.2f, 0f), (0.2f, 0.25f), (0.12f, 0.7f), (0.07f, 0.9f) }, 8, IronArt(), White);
-            Lathe(0, 0, new[] { (0.065f, 0.9f), (0.05f, 3.4f) }, 6, IronArt(), White);
-            // The crook and the lantern hung from it
-            Box(-0.03f, 0.03f, 3.35f, 3.45f, -0.03f, 0.55f, IronArt(), IronArt(), IronArt(), White);
-            float lz = 0.5f;
-            Lathe(0, lz, new[] { (0.12f, 2.95f), (0.2f, 3.05f) }, 6, IronArt(), White);
-            Lathe(0, lz, new[] { (0.2f, 3.05f), (0.24f, 3.42f) }, 6, LampGlassArt(), White);
-            Lathe(0, lz, new[] { (0.3f, 3.42f), (0.04f, 3.6f) }, 6, IronArt(), White);
-        }
-
-        /// <summary>A bench: slats on iron legs, its back to the box's back.</summary>
-        public void Bench()
-        {
-            float hw = MathF.Min(1.0f, w / 2f);
-            var wood = WoodArt();
-            Box(-hw, hw, 0.42f, 0.48f, -0.22f, 0.22f, wood, wood, wood, White, bottom: true);
-            Box(-hw, hw, 0.55f, 0.95f, -0.27f, -0.21f, wood, wood, wood, White);
-            foreach (float x in new[] { -hw + 0.12f, hw - 0.12f })
-            {
-                Box(x - 0.04f, x + 0.04f, 0, 0.42f, -0.2f, 0.2f, IronArt(), IronArt(), IronArt(), White);
-                Box(x - 0.04f, x + 0.04f, 0.42f, 0.95f, -0.28f, -0.2f, IronArt(), IronArt(), IronArt(), White);
-            }
-        }
-
-        /// <summary>A flower bed: an octagonal kerb round red, white and yellow flowers.</summary>
-        public void FlowerBed()
-        {
-            float r = MathF.Min(w, d) / 2f;
-            Lathe(0, 0, new[] { (r, 0f), (r, 0.45f) }, 8, Ashlar(2 * MathF.PI * r / 8f, 0.45f), White, MathF.PI / 8);
-            Lathe(0, 0, new[] { (r, 0.45f), (r - 0.3f, 0.45f) }, 8, Flat(1, 1), White, MathF.PI / 8);
-            Disc(0, 0, r - 0.28f, 0.5f, 16, FlowersArt(), White);
-            // A mound of flowers in the middle, a little higher
-            Lathe(0, 0, new[] { (r * 0.55f, 0.5f), (r * 0.3f, 0.85f), (0.05f, 0.95f) }, 12, FlowersArt(), White);
         }
 
         /// <summary>A rosette of darker granite laid in the paving: a flat disc 3 cm over the ground.</summary>
@@ -1047,18 +986,6 @@ internal static partial class OpenMonumentArt
             c.VLine(11, 0, 16, BronzePatina);
             c.VLine(12, 0, 16, PixelCanvas.Mix(Bronze, BronzePatina, 0.5f));
             c.HLine(0, 9, 16, PixelCanvas.Mix(Bronze, BronzePatina, 0.4f));
-        });
-
-        private Art LyreArt() => kit.Face("mon.lyre", 16, 16, c =>
-        {
-            for (int y = 0; y < 16; y++)
-            {
-                c.SetRaw(1 + Math.Abs(8 - y) / 3, y, Bronze);
-                c.SetRaw(14 - Math.Abs(8 - y) / 3, y, Bronze);
-            }
-            c.HLine(2, 1, 12, Bronze);
-            c.HLine(3, 14, 10, Bronze);
-            for (int x = 5; x <= 11; x += 2) c.VLine(x, 2, 12, PixelCanvas.Light1(Bronze, 0.4f));
         });
 
         private Art IronArt() => kit.Face("mon.iron", 8, 8, c =>

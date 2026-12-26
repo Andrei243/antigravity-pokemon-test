@@ -46,6 +46,12 @@ internal sealed class OpenRenderer
     /// <summary>The width the scene is drawn at in an open map, on every preset (decision 5).</summary>
     public const int SceneWidth = 1920;
 
+    /// <summary>The scene's width on High in a window that shows more than <see cref="SceneWidth"/>: the window's, up to this.</summary>
+    public const int WidestScene = 2560;
+
+    /// <summary>A width a tool holds the scene at, whatever the window (the harness's <c>SHOTS_OPENWIDTH</c>); null for the rule.</summary>
+    internal static int? HeldWidth { get; set; }
+
     /// <summary>How far past the region's last chunks the land reaches, in metres (<see cref="OpenHorizon.Reach"/>).</summary>
     public const float HorizonReach = OpenHorizon.Reach;
 
@@ -123,8 +129,28 @@ internal sealed class OpenRenderer
 
     public OpenRenderer(RenderContext context) => this.context = context;
 
-    /// <summary>The step of the preset's target that is 1920 across: half of High's 4K, two thirds of Medium's, the whole of Low's.</summary>
-    public static float StepFor(int targetWidth) => targetWidth <= SceneWidth ? 1f : SceneWidth / (float)targetWidth;
+    /// <summary>
+    /// The step of the preset's target the scene is drawn at: 1920 across (half of High's 4K, two thirds of Medium's,
+    /// the whole of Low's), and on High as wide as the window up to <see cref="WidestScene"/>: a 1080p scene spread
+    /// over a 4K display was a blur the shots, 1080p themselves, never showed.
+    /// </summary>
+    public static float StepFor(int targetWidth, int windowWidth = SceneWidth)
+    {
+        int width = HeldWidth ?? (targetWidth >= 3840 ? Math.Clamp(windowWidth, SceneWidth, WidestScene) : SceneWidth);
+        return targetWidth <= width ? 1f : width / (float)targetWidth;
+    }
+
+    /// <summary>
+    /// The scene's step under dynamic resolution's share: from its own width at the whole down to 1920 at a half, never
+    /// less (the two shares multiplied had drawn the land at 960×540 and spread it over a 4K display). A preset that
+    /// draws it at 1920 already goes down with the share, as the grid's scene does.
+    /// </summary>
+    public static float StepAt(int targetWidth, int windowWidth, float share)
+    {
+        float whole = StepFor(targetWidth, windowWidth), least = SceneWidth / (float)targetWidth;
+        if (whole <= least * 1.001f) return targetWidth > SceneWidth ? whole : whole * share;
+        return least + (whole - least) * Math.Clamp((share - 0.5f) / 0.5f, 0f, 1f);
+    }
 
     private void EnsureResources(Core.Season? season)
     {
@@ -154,9 +180,9 @@ internal sealed class OpenRenderer
         EnsureResources(scene.Season);
         // The covers' greens of the season (plan 46 · CP16), handed over only when it changes
         shaders.SetCovers(scene.Season, scene.Map.Region);
-        // 1920×1080 on every preset; dynamic resolution steps under it, never over (plan 16 · T23)
+        // 1920×1080, and up to 2560×1440 on High as the window shows it; dynamic resolution's last step is 1920×1080 on High (plan 16 · T23)
         // (By the target's height in 16:9's width, so a wider canvas keeps its texels: the same number on 16:9)
-        Step = StepFor((int)(context.Target.Texture.Height * 16L / 9)) * context.ResolutionStep;
+        Step = StepAt((int)(context.Target.Texture.Height * 16L / 9), context.OutputWidth, context.ResolutionStep);
         context.ResolutionStep = Step;
         weather = scene.Weather;
         time = scene.Time;

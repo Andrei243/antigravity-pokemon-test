@@ -585,6 +585,38 @@ public class OpenRendererTests
         Assert.Equal(1f, OpenRenderer.StepFor(1920));
     }
 
+    [Fact]
+    public void OnHighTheSceneIsAsWideAsTheWindowUpToItsMostAndNeverUnder1920()
+    {
+        Assert.Equal(0.5f, OpenRenderer.StepFor(3840, 1280));
+        Assert.Equal(2200f / 3840f, OpenRenderer.StepFor(3840, 2200), 6);
+        Assert.Equal(2560f / 3840f, OpenRenderer.StepFor(3840, 3840), 6);
+        Assert.Equal(1920f / 2880f, OpenRenderer.StepFor(2880, 3840), 6);
+        // Dynamic resolution's shares: the whole width at 100 %, 1920 at 50 %, and no less (960 across it was)
+        Assert.Equal(2560f / 3840f, OpenRenderer.StepAt(3840, 3840, 1f), 6);
+        float before = 1f;
+        foreach (int share in ResolutionScale.Steps)
+        {
+            float step = OpenRenderer.StepAt(3840, 3840, share / 100f);
+            Assert.InRange(step * 3840f, 1919.9f, 2560.1f);
+            Assert.True(step < before);
+            before = step;
+        }
+        Assert.Equal(0.5f, OpenRenderer.StepAt(3840, 3840, 0.5f), 6);
+        Assert.Equal(0.5f, OpenRenderer.StepAt(3840, 1920, 0.5f), 6);
+        // Low's whole target is 1920 across, and goes down with the share as the grid's scene does
+        Assert.Equal(0.5f, OpenRenderer.StepAt(1920, 1920, 0.5f), 6);
+    }
+
+    [Fact]
+    public void TheAcademysFrontIsLaidOverItsHallAndTheHallStillDrawn()
+    {
+        var map = OpenRegions.Load(PokemonPlatinumEngine.Data.RegionDatabase.Get(PokemonPlatinumEngine.Data.RegionDatabase.Paldea)!).Single(m => m.Name == "Paldea");
+        var front = Assert.Single(map.Monuments, m => m.Kind == OpenMonumentKind.AcademyFront);
+        var hall = Assert.Single(map.Buildings, b => b.Box.Name == "the academy").Box;
+        Assert.False(front.Holds(hall));
+    }
+
     // ------------------------------------------------------------------ the light
 
     [Fact]

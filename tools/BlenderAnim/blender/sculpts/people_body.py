@@ -106,7 +106,20 @@ class Body:
         a_y = np.interp(ax, xs, [q[0][0] for q in cen]); a_z = np.interp(ax, xs, [q[1][0] for q in cen])
         real = [(q[0][1] + q[1][1]) / 2 for q in cen]; want = [0.044, 0.036, 0.0345, 0.0245]
         gi = np.interp(ax, xs + [wr[0] + 0.03], [w * size / r for w, r in zip(want, real)] + [hand / far * 0.98])
-        A = C + out * ((y - a_y) * gi)[:, None] + fwd * ((z - a_z) * gi)[:, None]
+        # A hand at rest: the fingers curl in toward the thigh joint by joint, the little one more than the first, and lie closer
+        # together (the base's stand straight and spread, a hand held out stiff at every step)
+        hz = (z - a_z) * gi; hy = (y - a_y) * gi
+        t = np.clip((ax - wr[0]) / far, 0, 1.05); broad = np.abs(hz[(t > 0.35) & (t < 0.5) & (s.arm > 0.5)]).max()
+        each = np.clip(1.0 - 0.38 * hz / broad, 0.6, 1.4); grid = np.linspace(0, 1.05, 85)
+        turn = lambda q: np.radians(6) * ease(0.0, 0.4, q) + np.radians(66) * ease(0.44, 1.0, q)
+        step = grid[1] - grid[0]; run = lambda fn: np.concatenate([[0], np.cumsum(fn(turn(grid[:-1] + step / 2))) * step])
+        fingers = ease(0.42, 0.62, t); hz = hz * (1 - 0.10 * fingers)
+        along = np.interp(t, grid, run(np.cos)); inward = np.interp(t, grid, run(np.sin)); th = turn(t)
+        bent = 1 + (each - 1) * fingers; th = th * bent; inward = inward * bent; along = along - 0.10 * (bent - 1) * fingers
+        Cb = WR + u2 * (along * hand)[:, None] - out * (inward * hand)[:, None]
+        outb = out * np.cos(th)[:, None] + u2 * np.sin(th)[:, None]
+        past = (t > 0)[:, None]; C = np.where(past, Cb, C); outw = np.where(past, outb, out)
+        A = C + outw * hy[:, None] + fwd * hz[:, None]
         A[:, 0] *= side
         s.along_arm = ax; s.am = (sh, el, wr, tip); s.y0 = y; s.hm = (hip, kn, an, lv)
         a = s.arm[:, None]

@@ -68,6 +68,10 @@ partial class Harness
         engine.ApplySettings(window: false);
         // SHOTS_SCALE=0.7 holds the scene at a step of dynamic resolution (plan 16 · T23); the whole preset unless named
         if (float.TryParse(Environment.GetEnvironmentVariable("SHOTS_SCALE"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float shotsScale)) engine.FixedResolutionStep = shotsScale;
+        // SHOTS_DYNAMIC=1 turns the options' DYNAMIC RESOLUTION on, and each shot prints the share it has come to
+        engine.Settings.DynamicResolution = Environment.GetEnvironmentVariable("SHOTS_DYNAMIC") == "1";
+        // SHOTS_OPENWIDTH=1920 holds an open map's scene at a width, whatever the window (SHOTS_WINDOW)
+        if (int.TryParse(Environment.GetEnvironmentVariable("SHOTS_OPENWIDTH"), out int openWidth)) PokemonPlatinumEngine.Graphics.OpenWorld.OpenRenderer.HeldWidth = openWidth;
         // SHOTS_LAYERS=solid,sight,... draws the field's rules over every field shot (plan 16 · T18); none unless named
         ShotLayers = DebugLayers.Parse(Environment.GetEnvironmentVariable("SHOTS_LAYERS") ?? "", out var unknownLayer)
             ?? throw new ArgumentException($"SHOTS_LAYERS names '{unknownLayer}', which is no layer");
@@ -219,6 +223,7 @@ partial class Harness
     void Shot(string name)
     {
         if (!Wanted(name)) return;
+        if (engine.Settings.DynamicResolution) Console.WriteLine($"{name}: the scene's share {game.ResolutionStep:0.000} at step {game.Resolution.Step}, the last sample {game.ResolutionSample:0.0} ms; {string.Join(" | ", PokemonPlatinumEngine.Core.Diagnostics.Log.Tail().Where(l => l.Contains("Dynamic resolution")).TakeLast(6))}");
         var img = Capture();
         // (Half the virtual screen: 1920×1080 on 16:9, the canvas's own shape on another window)
         if (!native4K) Raylib.ImageResize(ref img, img.Width / GameEngine.RenderScale, img.Height / GameEngine.RenderScale);

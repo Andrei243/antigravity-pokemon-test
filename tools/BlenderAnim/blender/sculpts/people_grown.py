@@ -754,10 +754,9 @@ if want("shoes"):
     pp.add("band", torus((at[0], top - 0.008 * SZ, at[2] - 0.006 * SZ), lerp(SHN0, TH1, 0.6) + over * 0.9 + 0.006 * SZ, 0.009 * SZ, seg=22, ring=8), SHADE, "shin.{s}", fuse=False, mirror=True)
     piece("shoes.Boots", "shoes", "feet", voxel=0.0075, wband=0.03)
 if want("bag"):
-    by = lerp(WAIST, SHY, 0.45)
-    top = slope_top(CW * 0.6, OFF + 0.004 * SZ); fr = CD + OFF + 0.012 * SZ
-    mk.backpack(by + 0.01 * SZ, -CD - 0.056 * SZ, k=1.12 * SZ, bone="chest", straps=[(CW * 0.5, SHY - 0.02 * SZ, -CD * 1.02), (CW * 0.58, top + 0.002 * SZ, -0.01 * SZ), (CW * 0.6, SHY - 0.03 * SZ, CD * 0.8), (CW * 0.62, CHESTM - 0.005 * SZ, fr),
-        (CW * 0.7, lerp(WAIST, CHESTM, 0.35), CD * 0.86), (CW * 0.93, lerp(WAIST, CHESTM, 0.15), 0.0), (CW * 0.62, WAIST + 0.01 * SZ, -CD * 1.02)])
+    # (laid on the thickest thing it is worn over)
+    mk.under(lambda: garment_body(0.012 * SZ, hem=lerp(LT, KN, 0.3)[1], flare=0.026 * SZ))
+    mk.rucksack(lerp(WAIST, SHY, 0.52), 1.06 * SZ, (CW * 0.6, slope_top(CW * 0.6, OFF + 0.008 * SZ)), lerp(WAIST, CHESTM, 0.10))
     piece("bag.Bag", "bag")
     # The bags on a strap, a belt and two handles (plan 47 · WD4), laid round the thickest things they are worn over: a vest,
     # and at the hips a coat's skirts
