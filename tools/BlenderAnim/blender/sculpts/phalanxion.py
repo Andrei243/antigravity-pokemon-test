@@ -3,19 +3,20 @@
 #   blender --background --factory-startup --python sculpts/phalanxion.py -- <the export's Phalanxion.glb> <out.glb>
 # From its drawing (docs/art/reference/gemini/galar/2870-Phalanxion.jpg): Falinks' file closed up into a phalanx: a
 # leader half as tall again as the rest in a brass helmet with a tall red crest, scowling white eyes in its dark opening,
-# four shields about it; one trooper at its right hand, three in a slanting rank at its left and three more standing on
-# their shoulders behind; each a yellow egg under a brass cap with a ridge, a riveted brass shield on either arm and
-# steel-banded boots. The troopers have no faces: their caps come down over them.
-# Skeleton: body (the leader), trooper1..6; the upper rank goes with whoever it stands on (trooper6 carries nobody).
+# four shields about it; one trooper at its right hand, three in a slanting rank at its left and three more in a rank
+# behind, on longer greaves, so that their caps are seen over the front rank's; each on its own ground, a yellow egg under a
+# brass cap with a ridge, a riveted brass shield on the arms, a brass plate on its back and steel-banded boots. The troopers
+# have no faces: their caps come down over them.
+# Skeleton: body (the leader), trooper1..6; the last of the rear rank goes with the last of the front one (trooper5).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, smoothstep, unit, spline, polygon, eye_look, outward, sibling, args
+from sculptkit import Kit, ell, tube, hull, slab, srgb, inside, smoothstep, unit, spline, polygon, eye_look, outward, loop, sibling, args
 
 g = sibling("glacirune"); Bird, steady = g.Bird, g.steady
 cutout = sibling("totemsight").cutout
 
-YELLOW, YELLOW_DK, YELLOW_LT = "#EFC934", "#C99A2B", "#F6DC6A"
+YELLOW, YELLOW_DK, TOE = "#EFC934", "#C99A2B", "#F6DC6A"                     # the toes stay yellow on the shiny one, whose eggs are brown
 BRASS, BRASS_DK, BRASS_LT = "#A28138", "#71571F", "#D0B264"
 STEEL, STEEL_DK, CUFF = "#B4B6BA", "#77787C", "#7A5B2B"
 RED, RED2, RED_DK = "#C03A34", "#A62D2B", "#7E1F22"
@@ -61,8 +62,8 @@ def lit(V, F, col, dark=0.78, hi=0.34):
 class Man:
     """One of the squad: his own axes (x to +X, y ahead, z up), his size and his bone."""
 
-    def __init__(self, b, tag, bone, at, z, r, yaw=0.0):
-        self.b, self.t, self.bone, self.r = b, tag, bone, r; a = math.radians(yaw); self.n = 0
+    def __init__(self, b, tag, bone, at, z, size=1.0, yaw=0.0):
+        self.b, self.t, self.bone, self.k = b, tag, bone, size; a = math.radians(yaw); self.n = 0
         self.f, self.s, self.o = np.array([math.sin(a), -math.cos(a), 0]), np.array([math.cos(a), math.sin(a), 0]), np.array([at[0], at[1], z])
 
     def at(self, x, y, z):
@@ -72,6 +73,7 @@ class Man:
         return unit(*(self.s * x + self.f * y + np.array([0, 0, z])))
 
     def add(self, name, shape, colour, tint=None, **kw):
+        V, F = shape; shape = (self.o + (np.asarray(V, float) - self.o) * self.k, F) if self.k != 1 else shape
         self.n += 1; self.b.add(f"{self.t}{name}{self.n}", shape, colour, self.bone, tint=tint, fuse=False, **{"surface": "metal", **kw})
 
     def shield(self, s, x, y, z, R, ahead=0.34, plain=False, up=0.05):
@@ -95,17 +97,17 @@ class Man:
         V, F = ell(c, r, deform=lambda V: V * np.stack([np.ones(len(V)), np.ones(len(V)), np.where(V[:, 2] < 0, 0.02, 1.0)], 1), sub=sub); n = (V - c) / r ** 2; n /= np.linalg.norm(n, axis=1, keepdims=True)
         self.add("dome", outward((V, F)), None, np.clip(srgb(BRASS)[None] * (0.8 + 0.34 * np.clip(n @ LIGHT, 0, 1) + 0.45 * smoothstep(0.93, 0.985, n @ unit(0.75, -0.42, 0.6)))[:, None], 0, 1))
 
-    def boot(self, x, y, k=1.0, out_=0.0):
-        """A boot: a brown heel and cuff, two bands of steel, the yellow toe."""
-        w = math.radians(out_); f, s = self.f * math.cos(w) + self.s * math.sin(w), self.s * math.cos(w) - self.f * math.sin(w); o = self.at(x, y, 0)
-        S = [(-0.02, 0.005, 0.01, CUFF), (-0.015, 0.0125, 0.021, CUFF), (0.0, 0.0155, 0.024, CUFF), (0.007, 0.016, 0.0225, CUFF), (0.007, 0.0168, 0.0235, STEEL), (0.013, 0.0166, 0.022, STEEL), (0.013, 0.0166, 0.022, STEEL_DK), (0.0148, 0.0164, 0.0215, STEEL_DK), (0.0148, 0.0164, 0.0215, STEEL), (0.021, 0.0155, 0.0195, STEEL), (0.021, 0.0145, 0.0185, YELLOW), (0.029, 0.0128, 0.0162, YELLOW), (0.034, 0.0092, 0.0125, YELLOW), (0.0368, 0.005, 0.0082, YELLOW), (0.0375, 0.0008, 0.004, YELLOW)]
+    def boot(self, x, y, k=1.0, out_=0.0, down=0.0):
+        """A boot: a brown heel and cuff, two bands of steel, the yellow toe; down: how far under him it stands, on a greave."""
+        w = math.radians(out_); f, s = self.f * math.cos(w) + self.s * math.sin(w), self.s * math.cos(w) - self.f * math.sin(w); o = self.at(x, y, -down)
+        S = [(-0.02, 0.005, 0.01, CUFF), (-0.015, 0.0125, 0.021, CUFF), (0.0, 0.0155, 0.024, CUFF), (0.007, 0.016, 0.0225, CUFF), (0.007, 0.0168, 0.0235, STEEL), (0.013, 0.0166, 0.022, STEEL), (0.013, 0.0166, 0.022, STEEL_DK), (0.0148, 0.0164, 0.0215, STEEL_DK), (0.0148, 0.0164, 0.0215, STEEL), (0.021, 0.0155, 0.0195, STEEL), (0.021, 0.0145, 0.0185, TOE), (0.029, 0.0128, 0.0162, TOE), (0.034, 0.0092, 0.0125, TOE), (0.0368, 0.005, 0.0082, TOE), (0.0375, 0.0008, 0.004, TOE)]
         V, C, m = [], [], 14
         for t, wd, h, col in S:
             for a in np.linspace(0, 2 * math.pi, m, endpoint=False):
                 V.append(o + (f * t + s * wd * math.cos(a)) * k + np.array([0, 0, h * k * (0.5 + 0.5 * math.sin(a))])); C.append(np.clip(srgb(col) * (0.8 + 0.3 * max(math.sin(a), 0)), 0, 1))
         F = [[i * m + j, i * m + (j + 1) % m, i * m + m + (j + 1) % m, i * m + m + j] for i in range(len(S) - 1) for j in range(m)] + [list(range(m))[::-1], list(range(len(V) - m, len(V)))]
         self.add("boot", outward((np.array(V), F)), None, np.array(C))
-        self.add("cuff", *(lambda q: (q[0], None, q[1]))(turn(o - f * 0.005 * k, (0, 0, 1), [(0, 0.012 * k, 0.0125 * k, 0.012 * k, CUFF), (0.0125 * k, 0.012 * k, 0.0115 * k, 0.034 * k, CUFF), (0.0115 * k, 0.034 * k, 0, 0.034 * k, CUFF)], seg=14)))
+        self.add("cuff", *(lambda q: (q[0], None, q[1]))(turn(o - f * 0.005 * k, (0, 0, 1), [(0, 0.012 * k, 0.0125 * k, 0.012 * k, CUFF), (0.0125 * k, 0.012 * k, 0.0115 * k, 0.034 * k + down, CUFF), (0.0115 * k, 0.034 * k + down, 0, 0.034 * k + down, CUFF)], seg=14)))
 
 
 def egg(c, r):
@@ -114,8 +116,11 @@ def egg(c, r):
     q = smoothstep(0.1, -0.85, z)[:, None]; return (V, F), srgb(YELLOW) * (1 - q) + srgb(YELLOW_DK) * q
 
 
+SMALL = 0.9                                                                   # a trooper against the leader
+
+
 def trooper(b, i, bone, at, z=0.0, yaw=0.0, shields=(1, -1)):
-    m = Man(b, f"t{i}", bone, at, z, 0.05, yaw)
+    m = Man(b, f"t{i}", bone, at, z, SMALL, yaw)
     s, C = egg(m.at(0, 0, 0.073), (0.0505, 0.05, 0.052)); m.add("egg", s, None, C, surface="shell")
     # the cap: a band, a dome over it, a ridge from brow to nape
     R = 0.0475
@@ -124,8 +129,15 @@ def trooper(b, i, bone, at, z=0.0, yaw=0.0, shields=(1, -1)):
     m.add("band", s, None, C); m.dome(m.at(0, 0, 0.124), np.array([R * 0.91, R * 0.91, 0.032]), 3)
     O = [(0.036, 0.133), (0.035, 0.1455), (0.024, 0.1585), (0.008, 0.1645), (-0.012, 0.163), (-0.03, 0.153), (-0.041, 0.137), (-0.03, 0.13), (0, 0.14)]
     V, F = slab(O, m.at(0, 0, 0), m.f, (0, 0, 1), 0.0175); m.add("ridge", (V, F), None, lit(V, F, BRASS_LT, 0.66, 0.42))
-    for x in (1, -1) if z == 0 else ():
-        m.boot(0.024 * x, 0.012, 1.0, 9 * x)
+    for x in (1, -1):
+        m.boot(0.024 * x, 0.012, 1.0, 9 * x, z / SMALL)
+    # the plate on his back, a ridge down it and a strap from it round to his arms
+    def back(a, z, l):
+        a, z, l = np.radians(np.asarray(a, float) * 1000), np.asarray(z, float), np.asarray(l, float); q = np.sqrt(np.clip(1 - ((z - 0.073) / 0.052) ** 2, 0, 1)); return m.o + m.s * ((0.0505 * q + l) * np.sin(a))[..., None] - m.f * ((0.05 * q + l) * np.cos(a))[..., None] + np.array([0, 0, 1.0]) * z[..., None]
+    H = [(0, 0.1), (20, 0.1), (42, 0.097), (50, 0.088), (47, 0.07), (36, 0.054), (18, 0.044), (0, 0.041)]; O = [(a / 1000, z_) for a, z_ in H] + [(-a / 1000, z_) for a, z_ in H[1:-1][::-1]]
+    V, F = cutout(back, O, 0.004, 0.0065, 0.012); n = V - m.at(0, 0, 0.073); n /= np.linalg.norm(n, axis=1, keepdims=True); m.add("plate", (V, F), None, np.clip(srgb(BRASS)[None] * (0.84 + 0.3 * np.clip(n @ unit(0.3, 0.75, 0.6), 0, 1))[:, None], 0, 1))
+    P = [back([a / 1000], [z_], 0.0042)[0] for a, z_ in H + [(-a, z_) for a, z_ in H[1:-1][::-1]]]; m.add("plateedge", loop(P, 0.0026, seg=6, per=3), BRASS_LT)
+    m.add("spine", outward(tube([back([0], [z_], 0.004)[0] for z_ in np.linspace(0.094, 0.047, 6)], [0.0026, 0.0036, 0.0036, 0.0034, 0.003, 0.0022], seg=7, per=2)), BRASS_LT)
     for x in shields:
         m.shield(x, 0.0575, 0.028 if x > 0 else 0.018, 0.064, 0.0375)
 
@@ -135,7 +147,7 @@ HR = (0.0625, 0.0615)                                                          #
 
 
 def leader(b, at):
-    m = Man(b, "lead", "body", at, 0.0, 0.06); k = b.k
+    m = Man(b, "lead", "body", at, 0.0); k = b.k
     k.add("leadbody", ell(m.at(0, 0, 0.104), (0.0615, 0.06, 0.083)), YELLOW, "body", surface="shell")
     k.add("leadhead", ell(m.at(0, 0, 0.142), (0.0575, 0.0565, 0.056)), YELLOW, "body", surface="shell")
     k.paint(lambda P: 0.9 * smoothstep(0.07, 0.028, P[:, 2]), YELLOW_DK)
@@ -197,13 +209,13 @@ def phalanxion(src, dest):
     k = Kit(src, coat="metal"); b = Bird(k); O = np.array([-0.052, -0.158, 0])
     m = leader(b, O)
     place = lambda sx, d: (O + RIGHT * sx + AWAY * d)[:2]
-    trooper(b, 1, "trooper1", place(-0.06, 0.076))
-    trooper(b, 2, "trooper2", place(0.09, -0.016))
-    trooper(b, 3, "trooper4", place(0.117, 0.068), shields=(1,))
-    trooper(b, 4, "trooper5", place(0.134, 0.152))
-    trooper(b, 5, "trooper3", place(0.036, 0.104), 0.074)
-    trooper(b, 6, "trooper4", place(0.084, 0.132), 0.062, shields=(1,))
-    trooper(b, 7, "trooper5", place(0.127, 0.2), 0.07)
+    trooper(b, 1, "trooper1", place(-0.074, 0.072))
+    trooper(b, 2, "trooper2", place(0.085, -0.045))
+    trooper(b, 3, "trooper4", place(0.125, 0.038), shields=(1,))
+    trooper(b, 4, "trooper5", place(0.165, 0.115), shields=(1,))
+    trooper(b, 5, "trooper6", place(-0.05, 0.155), 0.022, shields=(-1,))
+    trooper(b, 6, "trooper3", place(0.062, 0.152), 0.03, shields=())
+    trooper(b, 7, "trooper5", place(0.152, 0.2), 0.024, shields=(1,))
     def socket(s):                                                           # the dark of the helmet about an open eye
         n = unit(0.42 * s, -0.9, 0.02); p = m.at(0.026 * s, 0.05, 0.1385)
         k.decal(p, n, (0.0265, 0.0205), SOCKET, eps=0.0016, outline=polygon([(s * u, v) for u, v in [(-1, -0.6), (-0.9, 0.5), (0, 1), (1.1, 1), (1, 0.1), (0.8, -0.55), (0.2, -0.9), (-0.5, -0.95)]][::s]), rings=8, segs=64)
