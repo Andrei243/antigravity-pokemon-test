@@ -1278,6 +1278,7 @@ public partial class BattleEngine
                 break;
             case GotAway:
                 AudioManager.PlaySound("run_away", -0.3f);
+                if (Scene) Anim.NoteClosing(BattleClosing.Ran);
                 break;
             case Left { Ran: true } left:
                 // A wild Pokémon that runs (a roamer, one of the Great Marsh's) is gone from its platform as its line

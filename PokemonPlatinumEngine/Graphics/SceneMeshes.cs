@@ -269,7 +269,7 @@ internal sealed class SceneMeshes
 }
 
 /// <summary>Trees and foliage cards shared by the field maps and the battle stage.</summary>
-internal static class TreeModels
+internal static partial class TreeModels
 {
     private static readonly Vector3 Up = Vector3.UnitY;
 
@@ -358,7 +358,10 @@ internal static class TreeModels
     private static void LeafBall(MeshBatches batches, Vector3 center, float radius, float height, Color tint, float sway)
     {
         // Lit from above: its foot is three fifths of its tint and bluer (style guide, "Livelier land")
-        var foot = new Color((int)(tint.R * 0.62f), (int)(tint.G * 0.68f), (int)(tint.B * 0.8f), 255);
+        // (blossom keeps its light: pale petals shaded as leaves are came out mauve and grey)
+        bool pale = Math.Min(tint.R, Math.Min(tint.G, tint.B)) >= 150 && tint.R >= tint.G;
+        var foot = pale ? new Color((int)(tint.R * 0.88f), (int)(tint.G * 0.76f), (int)(tint.B * 0.8f), 255)
+            : new Color((int)(tint.R * 0.62f), (int)(tint.G * 0.68f), (int)(tint.B * 0.8f), 255);
         var top = PixelCanvas.Mix(tint, Groves.Sunlit(tint), 0.62f);
         Icosphere.Add(batches.For(SceneTextures.Leaves), center, new Vector3(radius, height, radius) * 0.9f, MeshBuilder.Scale(top, 0.86f), 0, 1.4f, sway, foot: MeshBuilder.Scale(foot, 0.86f));
         Icosphere.Add(batches.For(SceneTextures.LeafShell), center, new Vector3(radius, height, radius) * 1.08f, top, 1, 1.4f, sway, foot: foot);

@@ -1,5 +1,23 @@
 {
   "people": {
+    "murgila_evening": {
+      "name": {
+        "en": [
+          "Murgilă"
+        ],
+        "text": [
+          "Murgilă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "..."
+        ],
+        "text": [
+          "..."
+        ]
+      }
+    },
     "ruxandra_faces": {
       "name": {
         "en": [

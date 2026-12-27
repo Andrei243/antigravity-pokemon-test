@@ -103,7 +103,7 @@ internal static partial class OpenMonumentArt
 
         private Art Limed(Color tone) => Lay("land.lime." + Hex(tone), 128, 256, (x, y) => Tint(tone, 0.95f + 0.09f * (Haze(x, y, 24, 6, 11, 205) - 0.5f) + 0.05f * (Haze(x, y, 5, 26, 52, 206) - 0.5f) - (y > 200 ? 0.16f * (y - 200) / 56f * Haze(x, y, 12, 11, 22, 207) : 0f)));
 
-        private Art ClockFace(bool roman) => Lay("land.dial" + roman, 160, 160, (x, y) =>
+        private Art ClockFace(bool roman, bool hands = true) => Lay("land.dial" + roman + (hands ? "" : ".bare"), 160, 160, (x, y) =>
         {
             float fx = x - 79.5f, fy = y - 79.5f, q = MathF.Sqrt(fx * fx + fy * fy), a = MathF.Atan2(fx, -fy); if (a < 0) a += MathF.Tau;
             Color face = new((byte)250, (byte)244, (byte)226, ArtSheet.PublicLight), ink = Hue(46, 40, 44);
@@ -113,7 +113,7 @@ internal static partial class OpenMonumentArt
             if (q is > 71 and < 74.5f && minute < 1.2f) return ink;
             // The hands at ten past ten, as every clock in a shop window
             bool Hand(float at, float reach, float wide) { float c = MathF.Cos(a - at) * q, s = MathF.Abs(MathF.Sin(a - at)) * q; return c > -10 && c < reach && s < wide * (1f - 0.6f * MathF.Max(0, c) / reach); }
-            if (q < 6 || Hand(5.32f, 40, 4.6f) || Hand(1.05f, 62, 3.6f)) return ink;
+            if (q < 6 || hands && (Hand(5.32f, 40, 4.6f) || Hand(1.05f, 62, 3.6f))) return ink;
             return face;
         });
 
@@ -532,7 +532,7 @@ internal static partial class OpenMonumentArt
         }
 
         /// <summary>A tall clock tower: a panelled shaft of pale stone, a stage of four lit dials, a belfry and a spire with four turrets.</summary>
-        public void ClockTower(Color roof)
+        public void ClockTower(Color roof, bool hands = true)
         {
             float half = MathF.Min(w, d) / 2f - 0.4f, dial = h * 0.6f, belfry = dial + half * 2.1f; Art stone = Slab(Hue(214, 200, 168)), pale = Limed(Hue(232, 220, 190)), gilt = Sheen(Hue(222, 184, 88)), dark = Sheen(roof), glass = LitGlass();
             Course(half + 0.4f, -0.5f, 0.6f, stone, White); Course(half + 0.2f, 0.5f, 1.3f, stone, White);
@@ -544,7 +544,7 @@ internal static partial class OpenMonumentArt
                 for (int f = 0; f < 4; f++) { float y = 1.8f + (dial - 2.6f) * f / 4f, tall = (dial - 2.6f) / 4f - 0.8f; On(s, -half, half, y + tall + 0.35f, y + tall + 0.6f, 0f, 0.16f, stone, White); for (int k = 0; k < 4; k++) if (f > 0 || i != 0 || k is 0 or 3) { float x = -half + 0.13f + (half * 2 - 0.26f) * (k + 0.5f) / 4; Q(s[x - step * 0.26f, y + 0.2f, 0.03f], s[x + step * 0.26f, y + 0.2f, 0.03f], s[x + step * 0.26f, y + tall, 0.03f], s[x - step * 0.26f, y + tall, 0.03f], glass, White, s.Out); } }
             }
             ArchedLight(Side(0, half + 0.02f), MathF.Min(0.8f, half * 0.42f), 0.1f, 2.0f, Grain(Hue(80, 54, 42)), stone, White, 0.26f);
-            Course(half + 0.34f, dial, dial + 0.3f, stone, White); Shaft(half + 0.14f, dial + 0.25f, belfry, stone, White); Dials(half + 0.14f, (dial + 0.25f + belfry) / 2f, half * 0.8f, ClockFace(true), gilt);
+            Course(half + 0.34f, dial, dial + 0.3f, stone, White); Shaft(half + 0.14f, dial + 0.25f, belfry, stone, White); Dials(half + 0.14f, (dial + 0.25f + belfry) / 2f, half * 0.8f, ClockFace(true, hands), gilt);
             foreach (float x in new[] { -1f, 1f }) foreach (float z in new[] { -1f, 1f }) { float p = half + 0.1f; Rod(new(x * p, dial, z * p), new(x * p, belfry + 0.9f, z * p), 0.24f, 0.24f, 8, stone, White); Round(x * p, z * p, new[] { (0.34f, belfry + 0.85f), (0.3f, belfry + 1.05f), (0.04f, belfry + 2.4f) }, 8, dark, White, 4); Ball(x * p, belfry + 2.45f, z * p, 0.09f, Hue(222, 184, 88)); }
             Course(half + 0.42f, belfry, belfry + 0.32f, stone, White);
             float b1 = belfry + half * 1.0f; for (int i = 0; i < 4; i++) { var s = Side(i, half - 0.2f); for (int k = 0; k < 3; k++) { float x = (k - 1) * half * 0.56f; ArchedLight(s, half * 0.17f, belfry + 0.4f, b1 - half * 0.35f, GlowEnamel(Hue(255, 224, 160)), stone, White, 0.12f); _ = x; } }

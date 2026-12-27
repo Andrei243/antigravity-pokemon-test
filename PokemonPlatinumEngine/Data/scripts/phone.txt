@@ -1579,3 +1579,45 @@ script CarpathiaHunches
   say "A clock without hands can't say it's evening. I don't like where that leads. That's all. Goodbye."
   end
 
+# (plan 46 · CP25) The chapters' II-1, the noon that does not end: begun by the game the next time the player stands on the
+# plateau's open ground with four badges (Story/EndlessNoon.cs). The flag holds the sun over the plateau until the keep's
+# roof lets it go (CetateaCorbului_KeepRoof.txt). Doina and Ilie each ring and each offer to come, and each is asked to
+# wait: they have no part in the second act. The rival rings last
+script CarpathiaEndlessNoon
+  scene "Noon that does not end"
+  setflag FLAG_CARPATHIA_ENDLESS_NOON
+  letterbox on
+  wait 4.2
+  text "The shadows draw in under the trees, and under the walls, and under you. Then they stop, and nothing moves them again."
+  text "It is noon over the plateau. It goes on being noon. Somewhere a cockerel starts to crow, and thinks better of it."
+  letterbox off
+  sound phone_ring
+  speaker "Professor Lupescu"
+  say "{player}! Are you up there? Every clock in the lab says one thing and the window says another. The sun's nailed to the sky!"
+  say "In the tales it's Murgilă who brings the evening, the eldest of the night's three brothers. The shepherds say nobody's seen him come down."
+  say "I'm getting my coat. I can be on the plateau in an hour."
+label Doina
+  choose "What do you tell Professor Lupescu?" "Wait, I'll go." "Come quickly!"
+  if result == 0 goto Ilie
+  say "I've got one arm in a sleeve and Mara's holding the other! She says my knees won't have it. Is it truly that bad? Can't you manage?"
+  goto Doina
+label Ilie
+  say "...All right. I'll wait. I'm good at waiting, I've had practice. But you ring me the moment it gets dark, you hear?"
+  sound phone_ring
+  speaker "Professor Sorescu"
+  say "Sorescu. Eleven minutes. That's how long the sun hasn't moved. It doesn't DO that. I've written it a very stern note."
+  say "It's only over the plateau. From here I can see the edge of it, like a lamp on a table. Somebody's holding it, and from high up."
+  say "I'm coming down there with a big wrench."
+label Again
+  choose "What do you tell Professor Sorescu?" "Wait, I'll go." "Bring the wrench!"
+  if result == 0 goto Rival
+  say "Ha! No. Costel's sitting on the wrench. He won't get up until somebody sensible says who's going."
+  goto Again
+label Rival
+  say "Hmph. Fine. I'll keep the telescope on it. Look for the highest roof on the plateau. That's where I'd put a machine, if I were a fool."
+  sound phone_ring
+  speaker "{rival}"
+  say "{player}, did you hear? The highest roof's the castle's! And the Stillers have stopped pretending. The keep's gate is wide open."
+  say "I'm already running. Don't you dare get there first!"
+  endscene
+  end

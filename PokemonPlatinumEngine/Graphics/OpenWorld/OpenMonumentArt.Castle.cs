@@ -432,6 +432,7 @@ internal static partial class OpenMonumentArt
                     TiledCone(tx, tz, tr + 0.18f, py + 2.1f, 3.6f, 10);
                 }
             // The raven's banners down both sides, and the flag on the ridge
+            foreach (float s in new[] { -1f, 1f }) { WallCresset(s * 1.75f, 2.5f, hd, 1f); Cresset(s * 1.35f, py + 1.35f, oz1 - 0.24f, 1.7f); }
             Banner(-hw, 0, body - 1.6f, 1.3f, 3.6f, -Vector3.UnitX);
             Banner(hw, 0, body - 1.6f, 1.3f, 3.6f, Vector3.UnitX);
             float ridge = roofY + 6.2f;
@@ -527,7 +528,8 @@ internal static partial class OpenMonumentArt
             });
             Box(-0.7f, 0.7f, by, by + 3.0f, bz - 0.7f, bz + 0.7f, belfry, belfry, null, White);
             TiledHip(-0.95f, 0.95f, bz - 0.95f, bz + 0.95f, by + 3.0f, 3.4f);
-            // The raven's banners either side of the door
+            // Fires in iron baskets either side of the door, and the raven's banners beyond them
+            foreach (float s in new[] { -1f, 1f }) WallCresset(s * 1.9f, 2.5f, hd, 1f);
             Banner(-hw * 0.62f, hd, 7.6f, 1.2f, 3.4f, Vector3.UnitZ);
             Banner(hw * 0.62f, hd, 7.6f, 1.2f, 3.4f, Vector3.UnitZ);
         }
@@ -576,12 +578,12 @@ internal static partial class OpenMonumentArt
             // The block over the way, its front and back with the arch's point cut out under it, the soffit
             var arch = CastleFace("gatearch", 2 * pass, midTop - spring, (c, tw, th) =>
             {
+                // (the arch itself is cut in the block's shape, below; its voussoirs' pale edge is painted here)
                 int archPx = Tx(crown - spring);
-                for (int y = 0; y < archPx; y++)
+                for (int x = 0; x < tw; x++)
                 {
-                    int half = (int)MathF.Round(tw / 2f * MathF.Sqrt(Math.Max(0, 1 - MathF.Pow((float)y / archPx, 2))));
-                    for (int x = tw / 2 - half; x < tw / 2 + half; x++) c.SetRaw(x, th - 1 - y, new Color(0, 0, 0, 0));
-                    if (half > 0) { c.SetRaw(tw / 2 - half - 1, th - 1 - y, RubbleLight); c.SetRaw(tw / 2 + half, th - 1 - y, RubbleLight); }
+                    float off = (x + 0.5f - tw / 2f) / (tw / 2f); int up = (int)(archPx * MathF.Sqrt(MathF.Max(0f, 1f - off * off)));
+                    for (int k = 0; k < 4; k++) c.SetRaw(x, Math.Max(0, th - 1 - up - k), k == 3 ? RubbleShade : RubbleLight);
                 }
                 // The raven's shield over the arch
                 int sx = tw / 2, sy = th - archPx - 22;
@@ -595,24 +597,41 @@ internal static partial class OpenMonumentArt
                 c.Disc(sx + 2.5f, sy + 5, 1.6f, Raven);
                 c.FlatTri(sx - 3, sy + 7, sx - 6, sy + 2, sx, sy + 6, Raven);
             }, damp: false);
-            Box(-pass, pass, spring, midTop, -hd, hd, arch, null, null, White);
-            Box(-pass, pass, crown, crown + 0.01f, -hd, hd, null, null, CTimberArt(), PixelCanvas.Shadow(White, 0.4f), bottom: true);
+            const int stones = 18;
+            float Under(float x) => spring + (crown - spring) * MathF.Sqrt(MathF.Max(0f, 1f - x * x / (pass * pass)));
+            for (int i = 0; i < stones; i++)
+            {
+                float xa = -pass + 2 * pass * i / stones, xb = -pass + 2 * pass * (i + 1) / stones, ya = Under(xa), yb = Under(xb);
+                Vector2 T(float x, float y) => new(arch.X + arch.Width * (x + pass) / (2 * pass), arch.Y + arch.Height * (midTop - y) / (midTop - spring));
+                Mesh.Quad(new(xa, ya, hd), new(xb, yb, hd), new(xb, midTop, hd), new(xa, midTop, hd), T(xa, ya), T(xb, yb), T(xb, midTop), T(xa, midTop), White, Vector3.UnitZ);
+                Mesh.Quad(new(xb, yb, -hd), new(xa, ya, -hd), new(xa, midTop, -hd), new(xb, midTop, -hd), T(xb, yb), T(xa, ya), T(xa, midTop), T(xb, midTop), White, -Vector3.UnitZ);
+                // ...and its underside, in shade
+                var n = Vector3.Normalize(new Vector3(yb - ya, xa - xb, 0));
+                Mesh.Quad(new(xa, ya, -hd), new(xb, yb, -hd), new(xb, yb, hd), new(xa, ya, hd), T(xa, ya), T(xb, yb), T(xb, midTop), T(xa, midTop), PixelCanvas.Shadow(White, 0.3f), n);
+            }
             RubbleBox(-pass - 0.2f, pass + 0.2f, midTop, midTop + 0.5f, -hd - 0.15f, hd + 0.15f, "gatemid");
             Merlons(-pass, hd - 0.05f, pass, hd - 0.05f, midTop + 0.5f, 0.85f, 0.4f, 0.7f, 0.55f);
             Merlons(-pass, -hd + 0.05f, pass, -hd + 0.05f, midTop + 0.5f, 0.85f, 0.4f, 0.7f, 0.55f);
+            // A fire in its basket on each tower, outside and in
+            foreach (float s in new[] { -1f, 1f }) foreach (float side in new[] { -1f, 1f }) WallCresset(s * (pass + hw) / 2f, 2.7f, side * hd, side);
             // The passage's walls inside the towers, in shade
             var jamb = CastleFace("gatejamb", d, crown);
             Q(new(-pass, 0, hd), new(-pass, 0, -hd), new(-pass, crown, -hd), new(-pass, crown, hd), jamb, PixelCanvas.Shadow(White, 0.2f), Vector3.UnitX);
             Q(new(pass, 0, -hd), new(pass, 0, hd), new(pass, crown, hd), new(pass, crown, -hd), jamb, PixelCanvas.Shadow(White, 0.2f), -Vector3.UnitX);
-            // The portcullis, raised: an iron grid with its teeth showing under the arch's crown
-            var grid = kit.Face("mon.c.portcullis", 32, 16, c =>
+            // The portcullis, raised: an iron grid of bars with its teeth showing under the arch's crown (bars and no cut-out
+            // picture of them: the edges of a cut-out passed for lit glass after dark)
+            float gz = hd * 0.45f; var bar = IronArt();
+            for (float x = -pass + 0.14f; x < pass; x += 0.31f)
             {
-                for (int x = 1; x < 32; x += 5) { c.VLine(x, 0, 16, Iron); c.VLine(x + 1, 0, 14, Iron); c.SetRaw(x, 15, Iron); }
-                for (int y = 2; y < 14; y += 5) { c.HLine(0, y, 32, Iron); c.HLine(0, y + 1, 32, PixelCanvas.Light1(Iron, 0.2f)); }
-            });
-            float gz = hd * 0.45f;
-            Q(new(-pass, crown - 0.95f, gz), new(pass, crown - 0.95f, gz), new(pass, crown, gz), new(-pass, crown, gz), grid, White, Vector3.UnitZ);
-            Q(new(pass, crown - 0.95f, gz), new(-pass, crown - 0.95f, gz), new(-pass, crown, gz), new(pass, crown, gz), grid, White, -Vector3.UnitZ);
+                float head = spring + (crown - spring) * MathF.Sqrt(MathF.Max(0f, 1f - x * x / (pass * pass)));
+                Beam(new(x, crown - 1.0f, gz), new(x, MathF.Max(crown - 0.9f, head), gz), 0.035f, bar, White);
+                Beam(new(x, crown - 1.18f, gz), new(x, crown - 1.0f, gz), 0.006f, bar, White, 0.04f);
+            }
+            for (int i = 0; i < 3; i++)
+            {
+                float y = crown - 0.86f + i * 0.31f, reach = pass * MathF.Sqrt(MathF.Max(0f, 1f - MathF.Pow(MathF.Max(0f, y - spring) / (crown - spring), 2f)));
+                Beam(new(-reach, y, gz), new(reach, y, gz), 0.035f, bar, White);
+            }
         }
 
         /// <summary>A round tower of the walls: rubble with slits, a corbelled parapet with its merlons, a tall conical roof.</summary>
@@ -625,7 +644,7 @@ internal static partial class OpenMonumentArt
             float flat = MathF.Tau * r / sides;
             Drum(0, 0, r, -SkirtDepth, 0.02f, sides, _ => CastleFace("towerskirt", flat, SkirtDepth, damp: false));
             Drum(0, 0, r, 0, body, sides, i => i % 4 == 1
-                ? CastleFace($"towerslit{(int)body}", flat, body, (c, tw, th) => { Slit(c, tw / 2, th - 50, 16); Slit(c, tw / 2, th - Tx(body - 1.5f), 14); })
+                ? CastleFace($"towerslit{(int)body}", flat, body, (c, tw, th) => { Slit(c, tw / 2, th - 50, 16); Slit(c, tw / 2, th - Tx(body - 1.5f), 14); Pix.Lit(c, tw / 2 - 1, th - Tx(body - 1.5f), 2, 14, ArtSheet.HomeLight); })
                 : CastleFace($"tower{(int)body}", flat, body));
             float ro = r + 0.3f;
             Lathe(0, 0, new[] { (r, body), (ro, body + 0.55f) }, sides, CastleFace("towercorbel", flat, 0.6f, damp: false), White);
@@ -677,42 +696,15 @@ internal static partial class OpenMonumentArt
             var hay = HayArt();
             Box(-hw + 0.08f, hw - 0.3f, 0.78f, 1.45f, -hd + 0.07f, hd - 0.07f, hay, hay, hay, White);
             Box(-hw + 0.3f, hw - 0.6f, 1.45f, 1.75f, -hd + 0.25f, hd - 0.25f, hay, hay, hay, White);
-            // The wheels: spoked discs either side, and the axle
-            var wheel = kit.Face("mon.c.wheel", 32, 32, c =>
-            {
-                for (int y = 0; y < 32; y++)
-                    for (int x = 0; x < 32; x++)
-                    {
-                        float dx = x - 15.5f, dy = y - 15.5f, rr = MathF.Sqrt(dx * dx + dy * dy);
-                        float a = MathF.Atan2(dy, dx);
-                        bool rim = rr > 12.5f && rr < 15.6f, hub = rr < 3.5f;
-                        bool spoke = rr < 13 && MathF.Abs(MathF.Sin(a * 4)) < 0.16f;
-                        if (rim) c.SetRaw(x, y, rr > 14.6f ? Iron : Timber);
-                        else if (hub) c.SetRaw(x, y, TimberDark);
-                        else if (spoke) c.SetRaw(x, y, TimberLight);
-                    }
-            });
+            // The wheels: a tyre of iron, a felloe, a hub and eight spokes either side, and the axle (rods and hoops: a cut-out
+            // picture's edges passed for lit glass after dark)
             float wr = 0.62f;
             foreach (float z in new[] { hd + 0.08f, -hd - 0.08f })
             {
-                float s = MathF.Sign(z);
-                var cpos = new Vector3(0.15f, wr, z);
-                var tc = new Vector2(wheel.X + wheel.Width / 2f, wheel.Y + wheel.Height / 2f);
-                const int n = 12;
-                for (int i = 0; i < n; i++)
-                {
-                    float a0 = MathF.Tau * i / n, a1 = MathF.Tau * (i + 1) / n;
-                    var p0 = cpos + new Vector3(MathF.Cos(a0) * wr, MathF.Sin(a0) * wr, 0);
-                    var p1 = cpos + new Vector3(MathF.Cos(a1) * wr, MathF.Sin(a1) * wr, 0);
-                    var t0 = tc + new Vector2(MathF.Cos(a0) * wheel.Width / 2f, -MathF.Sin(a0) * wheel.Height / 2f);
-                    var t1 = tc + new Vector2(MathF.Cos(a1) * wheel.Width / 2f, -MathF.Sin(a1) * wheel.Height / 2f);
-                    var nn = new Vector3(0, 0, s);
-                    if (s > 0) Mesh.Tri(cpos, p0, p1, tc, t0, t1, nn, nn, nn, White, White, White);
-                    else Mesh.Tri(cpos, p1, p0, tc, t1, t0, nn, nn, nn, White, White, White);
-                    // and the other face of the wheel, for whoever sees it from the cart's side
-                    if (s > 0) Mesh.Tri(cpos, p1, p0, tc, t1, t0, -nn, -nn, -nn, White, White, White);
-                    else Mesh.Tri(cpos, p0, p1, tc, t0, t1, -nn, -nn, -nn, White, White, White);
-                }
+                var hub = new Vector3(0.15f, wr, z);
+                Hoop(hub, wr - 0.03f, Quaternion.Identity, 0.035f, IronArt()); Hoop(hub, wr - 0.09f, Quaternion.Identity, 0.045f, wood);
+                Rod(hub - Vector3.UnitZ * 0.09f, hub + Vector3.UnitZ * 0.09f, 0.1f, 0.1f, 10, wood, White, true);
+                for (int i = 0; i < 8; i++) { float a = MathF.Tau * i / 8; Rod(hub, hub + new Vector3(MathF.Cos(a), MathF.Sin(a), 0) * (wr - 0.08f), 0.034f, 0.024f, 5, wood, White); }
             }
             Box(0.1f, 0.2f, wr - 0.05f, wr + 0.05f, -hd - 0.1f, hd + 0.1f, wood, wood, wood, White);
             // The shafts, forward and down to the ground

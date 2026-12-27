@@ -96,7 +96,7 @@ public partial class GameEngine
         // Who of the map is there (plan 32 · OW6), as the story has them
         KeepTheOpenPeopleThere(field);
         // The zones' tables are read at the game's time of day (plan 32 · OW7)
-        field.Wild.Now = GameClock.Now;
+        field.Wild.Now = TimeHere;
         // and under each zone's weather of the day (plan 33 · GL2)
         field.Wild.WeatherOf ??= zone => OpenWeather.OfZone(field.Map, zone, GameClock.Today);
         // and with a sandwich's Type and Encounter Powers on the spawner's draws (plan 34 · PD7)
@@ -195,7 +195,7 @@ public partial class GameEngine
         {
             var from = walkedFrom;
             walkedFrom = f.Player.Pos;
-            return RaidTick(f) || CrossTheVolumes(f) || LookForOpenTrainers(f) || starRaid == null && MeetOpenWild(f) || CarpathiaCallsOutdoors()
+            return RaidTick(f) || CrossTheVolumes(f) || LookForOpenTrainers(f) || starRaid == null && MeetOpenWild(f) || CarpathiaCallsOutdoors() || NoonOnThePlateau()
                 || starRaid == null && WalkedInTheOpen(from, walkedFrom);
         });
         // The bike takes a walker over the water at its edge, and off again on the far shore

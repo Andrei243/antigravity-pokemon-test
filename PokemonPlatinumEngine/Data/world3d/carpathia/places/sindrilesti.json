@@ -3,14 +3,16 @@
   // houses under shingle round a square of trodden boards where Route 7 comes in from the south, the wooden church with
   // its needle spire north of the square and the old cemetery beside it, the Pokémon Center west of the square and
   // Toma Lemnaru's Grass gym east of it. Route 8 leaves east for Zugrava, and a footpath west into Codrul Bătrân.
-  // His trial, the căluș dance, is owed (plan 46, "CP23 as built"); his battle is in the gym.
-  // Scripts: none of its own; the gym's are Sindrilesti_Gym.txt
+  // His trial, the căluș dance, and his battle are in the gym.
+  // Scripts: Data/scripts/sindrilesti.txt (the cross painter); the gym's are Sindrilesti_Gym.txt
   "markers": [
     { "name": "sindrilesti_square", "at": [-345, 52, -562], "yaw": 0 },
     { "name": "sindrilesti_center_door", "at": [-381, 52, -561], "yaw": 180 },
     { "name": "sindrilesti_gym_door", "at": [-314, 52, -561], "yaw": 180 },
     { "name": "sindrilesti_church", "at": [-345, 52, -580], "yaw": 0 },
-    { "name": "sindrilesti_south", "at": [-345, 52, -528], "yaw": 0 }
+    { "name": "sindrilesti_south", "at": [-345, 52, -528], "yaw": 0 },
+    { "name": "painted_crosses", "at": [-359.9, 52, -580], "yaw": 180 },
+    { "name": "painted_crosses_north", "at": [-345, 52, -614], "yaw": 0 }
   ],
   "doors": [
     {
@@ -27,6 +29,25 @@
     }
   ],
   "solids": [
+    // The cemetery of painted crosses (plan 46 · CP23, its third sitting): beside the church and behind it; a cross's last digit is the life it tells
+    {"name": "a painted cross, a1", "min": [-361.70, 52.0, -587.05], "max": [-360.70, 54.0, -584.95]},
+    {"name": "a painted cross, b4", "min": [-359.10, 52.0, -587.05], "max": [-358.10, 54.0, -584.95]},
+    {"name": "a painted cross, c3", "min": [-361.70, 52.0, -590.45], "max": [-360.70, 54.0, -588.35]},
+    {"name": "a painted cross, d8", "min": [-359.10, 52.0, -590.45], "max": [-358.10, 54.0, -588.35]},
+    {"name": "a painted cross, e2", "min": [-359.10, 52.0, -593.85], "max": [-358.10, 54.0, -591.75]},
+    {"name": "a painted cross, f6", "min": [-361.70, 52.0, -597.25], "max": [-360.70, 54.0, -595.15]},
+    {"name": "a painted cross, g5", "min": [-359.10, 52.0, -597.25], "max": [-358.10, 54.0, -595.15]},
+    {"name": "a painted cross, h7", "min": [-361.70, 52.0, -600.65], "max": [-360.70, 54.0, -598.55]},
+    {"name": "a painted cross, i3", "min": [-359.10, 52.0, -600.65], "max": [-358.10, 54.0, -598.55]},
+    {"name": "a painted cross, j1", "min": [-361.70, 52.0, -604.05], "max": [-360.70, 54.0, -601.95]},
+    {"name": "a painted cross, k4", "min": [-359.10, 52.0, -604.05], "max": [-358.10, 54.0, -601.95]},
+    {"name": "a painted cross, l6", "min": [-353.10, 52.0, -611.25], "max": [-352.10, 54.0, -609.15]},
+    {"name": "a painted cross, m2", "min": [-350.50, 52.0, -611.25], "max": [-349.50, 54.0, -609.15]},
+    {"name": "a painted cross, n8", "min": [-347.90, 52.0, -611.25], "max": [-346.90, 54.0, -609.15]},
+    {"name": "a painted cross, o5", "min": [-345.30, 52.0, -611.25], "max": [-344.30, 54.0, -609.15]},
+    {"name": "a painted cross, p1", "min": [-342.70, 52.0, -611.25], "max": [-341.70, 54.0, -609.15]},
+    {"name": "a painted cross, q7", "min": [-340.10, 52.0, -611.25], "max": [-339.10, 54.0, -609.15]},
+    {"name": "a painted cross, r3", "min": [-337.50, 52.0, -611.25], "max": [-336.50, 54.0, -609.15]},
     // The square filled (2026-12-27; style guide, "Squares")
     {"name": "the lines of lamps, red, mast", "min": [-358.99, 52.0, -570.1], "max": [-357.99, 57.5, -569.1]},
     {"name": "the lines of lamps, red, post 1", "min": [-356.25, 52.0, -563.98], "max": [-355.95, 55.6, -563.68]},
@@ -111,6 +132,11 @@
       "lines": ["The crosses in our cemetery are painted with the lives of the people under them, and a joke or two. We laugh at the dead here. They like it."],
       "moves": "wander", "radius": 3
     },
+    // He paints the cemetery's crosses, and reads out what they say (sindrilesti.txt)
+    {
+      "name": "cross_painter", "at": [-362.6, 52, -583.4], "yaw": 30, "look": "old_man", "displayName": "Gavril",
+      "script": "CrossPainter"
+    },
     {
       "name": "boy_sindrilesti", "at": [-352, 52, -540], "yaw": 0, "look": "youngster", "displayName": "Boy",
       "lines": ["Toma, the gym leader, makes the church's shingles by hand. He says a roof is a tale you tell the rain."]
@@ -133,6 +159,25 @@
     { "name": "the pines north of the gym", "polygon": [[-300, -616], [-282, -606], [-276, -636], [-300, -642]], "spacing": 6, "fill": 0.6, "pines": 0.9, "seed": 815 }
   ],
   "monuments": [
+    // The cemetery of painted crosses (plan 46 · CP23, its third sitting): beside the church and behind it; a cross's last digit is the life it tells
+    {"name": "a painted cross, a1", "kind": "paintedCross", "min": [-361.75, 51.95, -587.10], "max": [-360.65, 54.1, -584.90]},
+    {"name": "a painted cross, b4", "kind": "paintedCross", "min": [-359.15, 51.95, -587.10], "max": [-358.05, 54.1, -584.90]},
+    {"name": "a painted cross, c3", "kind": "paintedCross", "min": [-361.75, 51.95, -590.50], "max": [-360.65, 54.1, -588.30]},
+    {"name": "a painted cross, d8", "kind": "paintedCross", "min": [-359.15, 51.95, -590.50], "max": [-358.05, 54.1, -588.30]},
+    {"name": "a painted cross, e2", "kind": "paintedCross", "min": [-359.15, 51.95, -593.90], "max": [-358.05, 54.1, -591.70]},
+    {"name": "a painted cross, f6", "kind": "paintedCross", "min": [-361.75, 51.95, -597.30], "max": [-360.65, 54.1, -595.10]},
+    {"name": "a painted cross, g5", "kind": "paintedCross", "min": [-359.15, 51.95, -597.30], "max": [-358.05, 54.1, -595.10]},
+    {"name": "a painted cross, h7", "kind": "paintedCross", "min": [-361.75, 51.95, -600.70], "max": [-360.65, 54.1, -598.50]},
+    {"name": "a painted cross, i3", "kind": "paintedCross", "min": [-359.15, 51.95, -600.70], "max": [-358.05, 54.1, -598.50]},
+    {"name": "a painted cross, j1", "kind": "paintedCross", "min": [-361.75, 51.95, -604.10], "max": [-360.65, 54.1, -601.90]},
+    {"name": "a painted cross, k4", "kind": "paintedCross", "min": [-359.15, 51.95, -604.10], "max": [-358.05, 54.1, -601.90]},
+    {"name": "a painted cross, l6", "kind": "paintedCross", "min": [-353.15, 51.95, -611.30], "max": [-352.05, 54.1, -609.10], "faces": "up"},
+    {"name": "a painted cross, m2", "kind": "paintedCross", "min": [-350.55, 51.95, -611.30], "max": [-349.45, 54.1, -609.10], "faces": "up"},
+    {"name": "a painted cross, n8", "kind": "paintedCross", "min": [-347.95, 51.95, -611.30], "max": [-346.85, 54.1, -609.10], "faces": "up"},
+    {"name": "a painted cross, o5", "kind": "paintedCross", "min": [-345.35, 51.95, -611.30], "max": [-344.25, 54.1, -609.10], "faces": "up"},
+    {"name": "a painted cross, p1", "kind": "paintedCross", "min": [-342.75, 51.95, -611.30], "max": [-341.65, 54.1, -609.10], "faces": "up"},
+    {"name": "a painted cross, q7", "kind": "paintedCross", "min": [-340.15, 51.95, -611.30], "max": [-339.05, 54.1, -609.10], "faces": "up"},
+    {"name": "a painted cross, r3", "kind": "paintedCross", "min": [-337.55, 51.95, -611.30], "max": [-336.45, 54.1, -609.10], "faces": "up"},
     // The square filled (2026-12-27; style guide, "Squares")
     {"name": "the lines of lamps, red", "kind": "festoon", "min": [-364.99, 52.0, -576.1], "max": [-351.99, 58.6, -563.1]},
     {"name": "the café's terrace, red", "kind": "cafeTerrace", "min": [-327.64, 52.0, -535.01], "max": [-317.64, 55.0, -528.81], "faces": "up"},

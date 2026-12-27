@@ -896,7 +896,9 @@
               "Parterre",
               "PosterColumn",
               "LongPool",
-              "ReedTower"
+              "ReedTower",
+              "PaintedCross",
+              "CragFace"
             ]
           },
           "min": {
@@ -957,7 +959,8 @@
               "Steam",
               "Vultures",
               "MorningLight",
-              "Waterfall"
+              "Waterfall",
+              "Fire"
             ]
           },
           "at": {

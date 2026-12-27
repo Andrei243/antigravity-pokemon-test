@@ -109,6 +109,12 @@
     { "name": "a house at the valley's mouth", "min": [140, 33, -94], "max": [152, 42, -82], "building": { "kind": "house", "town": "plateau", "storeys": 2 } }
   ],
   "people": [
+    // (plan 46 · CP25) While the noon does not end: the festival's lanterns that cannot be lit
+    {
+      "name": "lantern_keeper", "at": [232, 34, -36.5], "yaw": 180, "look": "middle_aged_woman", "displayName": "Lantern Keeper",
+      "lines": ["We light the lanterns when evening comes. I've had this match in my hand all day. It's a very long day.", "They took the hands off the tower's clock, too. As if it were the clock's fault!"],
+      "shownBy": "FLAG_CARPATHIA_ENDLESS_NOON"
+    },
     {
       "name": "stonecarver_square", "at": [222, 34, -34], "yaw": 270, "look": "old_man", "displayName": "Stonecarver",
       "lines": ["I carve little faces for the travellers. Never the big ones. The big ones were carved by nobody, or by the wind, or by themselves."]
@@ -149,7 +155,9 @@
     {"name": "the café's terrace, copper", "kind": "cafeTerrace", "min": [217.28, 34.0, -45.24], "max": [220.48, 37.0, -38.24], "faces": "left"},
     {"name": "the poster column, copper", "kind": "posterColumn", "min": [206.81, 34.0, -33.19], "max": [208.31, 37.4, -31.69]},
     // The town's own landmark (2026-12-27)
-    {"name": "the clock tower, copper", "kind": "clockTower", "min": [212.67, 34.0, -53.14], "max": [219.07, 60.0, -46.74]},
+    {"name": "the clock tower, copper", "kind": "clockTower", "min": [212.67, 34.0, -53.14], "max": [219.07, 60.0, -46.74], "hiddenBy": "FLAG_CARPATHIA_ENDLESS_NOON"},
+    // (plan 46 · CP25) ...and with its hands taken off, while the noon does not end
+    {"name": "the clock tower, copper, handless", "kind": "clockTower", "min": [212.67, 34.0, -53.14], "max": [219.07, 60.0, -46.74], "shownBy": "FLAG_CARPATHIA_ENDLESS_NOON"},
     // Along the road and in the yards (2026-12-26)
     {"name": "a well, 1 by the way", "kind": "well", "min": [177.09, 34.0, -60.51], "max": [179.49, 36.9, -58.11]},
     {"name": "a fence, 2 by the way", "kind": "fence", "min": [202.62, 34.0, -1.97], "max": [203.12, 35.2, 2.03], "faces": "right"},

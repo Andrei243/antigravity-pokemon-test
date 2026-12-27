@@ -1,0 +1,58 @@
+# Codrul Batran, the old forest nobody makes roads through: a bucium calling once from deep inside and once from
+# nearer, a caval's slow line in E minor that slips to a flat second when the path does, water falling off the leaves on
+# a cimbalom, a woodpecker, and a heartbeat very low down; at night a nai and a harp, and the owl. Original composition
+# for this game (plan 46 · CP23), in the modern sound.
+title Codrul Batran
+tempo 63
+meter 4/4
+reverb 0.44
+nighttempo 0.92
+room hall 2.8 predelay=0.04
+
+track line caval night=nai vol=0.82 pan=0.08 rev=0.44
+  r1 | L r1 | r4 o4 b4 o5 e4. f+8 | o5 e2 c4 o4 a4 | o4 b2. r4 |
+  o5 e4. g8 g4 e4 | o5 f+4. d8 o4 b2 | o5 e8 d8 o4 b4 g4 b4 | o5 e2. r4 |
+  r1 | r1 | o5 f4. e8 c2 | o4 b2 r2 |
+  o5 g4. a8 g4 e4 | o5 f+4. a8 f+4 d4 | o5 d4 o4 b4 f+4 b4 | o5 e2. r4 |
+
+track call bucium vol=0.62 pan=-0.4 rev=0.7
+  r1 | L o3 e2 b2 | r1 | r1 | r2 o3 b4 e4 |
+  r1 | r1 | r1 | r1 |
+  o3 a2 o4 e2 | o4 e4 o3 b2. | r1 | r2 o3 e4 b4 |
+  r1 | r1 | r1 | r2 o3 b4 e4 |
+
+track owl nai night=caval vol=0.34 pan=0.55 rev=0.7
+  r1 | L r1 | r1 | r1 | r4 o5 b8 r8 b4. r8 |
+  r1 | r1 | r1 | r4 o5 b8 r8 b4. r8 |
+  r1 | r2 o5 g8 r8 g4 | r1 | r1 |
+  r1 | r1 | r1 | r4 o5 b8 r8 b4. r8 |
+
+track drops cimbalom night=harp vol=0.24 pan=0.32 rev=0.5
+  r8 o5 e8 r8 b8 r4 g8 r8 | L r8 o5 e8 r8 b8 r4 g8 r8 | r8 o5 e8 r8 b8 r4 g8 r8 | r8 o5 e8 r8 a8 r4 c8 r8 | r8 o5 e8 r8 b8 r4 g8 r8 |
+  r8 o5 c8 r8 g8 r4 e8 r8 | r8 o5 d8 r8 b8 r4 f+8 r8 | r8 o5 e8 r8 b8 r4 g8 r8 | r8 o5 e8 r8 b8 r4 g8 r8 |
+  r8 o5 e8 r8 a8 r4 c8 r8 | r8 o5 e8 r8 b8 r4 g8 r8 | r8 o5 c8 r8 a8 r4 f8 r8 | r8 o5 e8 r8 b8 r4 g8 r8 |
+  r8 o5 c8 r8 g8 r4 e8 r8 | r8 o5 d8 r8 a8 r4 f+8 r8 | r8 o5 d8 r8 b8 r4 f+8 r8 | r8 o5 e8 r8 b8 r4 g8 r8 |
+
+track leaves warmpad vol=0.5 pan=0 rev=0.4
+  o3 (g b > e)1 | L o3 (g b > e)1 | o3 (g b > e)1 | o3 (a > c e)1 | o3 (g b > e)1 |
+  o3 (g > c e)1 | o3 (f+ b > d)1 | o3 (g b > e)1 | o3 (g b > e)1 |
+  o3 (a > c e)1 | o3 (g b > e)1 | o3 (a > c f)1 | o3 (g b > e)1 |
+  o3 (g > c e)1 | o3 (a > d f+)1 | o3 (f+ b > d)1 | o3 (g b > e)1 |
+
+track roots contrabass vol=0.66 rev=0.16
+  o3 e1 | L o3 e1 | o3 e1 | o2 a1 | o3 e1 |
+  o3 c1 | o2 b1 | o3 e1 | o3 e1 |
+  o2 a1 | o3 e1 | o2 f1 | o3 e1 |
+  o3 c1 | o3 d1 | o2 b1 | o3 e1 |
+
+track heart bodhran vol=0.4 rev=0.3
+  o3 e4 r2 r8 e8 | L o3 e4 r2 r8 e8 | o3 e4 r2 r8 e8 | o2 a4 r2 r8 a8 | o3 e4 r2 r8 e8 |
+  o3 c4 r2 r8 c8 | o2 b4 r2 r8 b8 | o3 e4 r2 r8 e8 | o3 e4 r2 r8 e8 |
+  o2 a4 r2 r8 a8 | o3 e4 r2 r8 e8 | o2 f4 r2 r8 f8 | o3 e4 r2 r8 e8 |
+  o3 c4 r2 r8 c8 | o3 d4 r2 r8 d8 | o2 b4 r2 r8 b8 | o3 e4 r2 r8 e8 |
+
+track woodpecker kit vol=0.2 pan=-0.5 rev=0.6
+  r1 | L r1 | r1 | r2 r8 w16 w16 w16 w16 r8 | r1 |
+  r1 | r1 | r1 | r1 |
+  r2 r8 w16 w16 w16 w16 r8 | r1 | r1 | r1 |
+  r2 r8 w16 w16 w16 w16 r8 | r1 | r1 | r1 |

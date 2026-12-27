@@ -310,6 +310,7 @@ public partial class GameEngine
         }
         SkiffAndBuoys();
         WingBellsAndBirds();
+        TheVarcolacOnTheRoof();
         return openThings.Count == 0 ? null : openThings;
     }
 

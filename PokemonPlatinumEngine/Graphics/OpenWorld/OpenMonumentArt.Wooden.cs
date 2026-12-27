@@ -216,7 +216,7 @@ internal static partial class OpenMonumentArt
                 float nx = x + lean * reach * t + MathF.Sin(phase + t * 5f) * 0.12f;
                 float half = width * (1f - 0.6f * t) / 2f;
                 var along = Vector2.Normalize(new Vector2(nx - px, ny - py));
-                var side = new Vector2(-along.Y, along.X) * half;
+                var side = new Vector2(along.Y, -along.X) * half; // to the right as it climbs, so the quad faces the front (the other way round it is culled)
                 Q(new(px - side.X, py - side.Y, z), new(px + side.X, py + side.Y, z),
                     new(nx + side.X, ny + side.Y, z), new(nx - side.X, ny - side.Y, z), bark, White, Vector3.UnitZ);
                 px = nx;

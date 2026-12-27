@@ -71,6 +71,7 @@ public partial class GameEngine
     {
         if (flow.Open is not { } open) return;
         openFrameSeconds = dt;
+        KeepTheOpenSun(dt);
         // The grid's camera rig is moved on by the grid's renderer, which an open map never runs: its bars, lens and
         // slow motion are moved on here instead, or a scene's letterbox never comes in (plan 46 · CP27, the sanctuary)
         world.Camera.Advance(dt);
@@ -203,7 +204,7 @@ public partial class GameEngine
         // riding widens it by the mount's share (nothing of it on foot)
         // (a script's `lighting` holds the open map's light as the grid's, plan 46 · CP24: the capital's false dawn and its midnight)
         return OpenSceneShown = new OpenScene(open.Map, V(feet), yaw, pose, look,
-            V(eye), V(target), world.HeldHour ?? GameClock.Hour, OpenWeatherHere(open), (float)openUnderRock.Share, FrameClock.Now,
+            V(eye), V(target), OpenPictureHour, OpenWeatherHere(open), (float)openUnderRock.Share, FrameClock.Now,
             body.Stance == OpenStance.Swimming && buoysSeen == null, (float)openCamera.RideLens(OrbitCamera.LensFor(world.Camera.Lens)), figures, OpenWalkersOf(open, figures),
             mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike, OpenEffectsNow(), OpenBiteAge, OpenThingsNow());
     }
@@ -367,6 +368,8 @@ public partial class GameEngine
     /// <summary>The field's 3D scene this frame: the open map's where the player is in one, the grid's otherwise.</summary>
     private void RenderTheField()
     {
+        // On the way into a battle on the land, or out of it, the picture is the battle's (plan 50 · IP3: a tool's switch)
+        if (RenderTheWayOnTheLand()) return;
         if (flow.Open is { } open)
         {
             // The layers the console, a scenario or the harness turned on are the grid's and the open world's alike (plan 32 · OW10)
@@ -382,6 +385,8 @@ public partial class GameEngine
         world.GrownField = KitHere == Data.CharacterKit.Grown;
         // A talk under way (a box of text, a script): a grown player before the one they face stands back a little
         world.InTalk = flow.State == GameState.Dialogue || flow.Runner.IsRunning;
+        // (a room of the plateau has the noon in its windows too, plan 46 · CP25)
+        world.PlaceHour = NoonHolds ? HourHere : null;
         world.Render(flow.Map, flow.Player);
     }
 

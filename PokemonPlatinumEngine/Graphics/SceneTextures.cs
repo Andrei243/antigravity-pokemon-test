@@ -23,8 +23,8 @@ internal static class SceneTextures
     public static void Warm()
     {
         ownerThread = Environment.CurrentManagedThreadId;
-        _ = White; _ = Bark; _ = Leaves; _ = LeafShell; _ = Needles; _ = TallGrass; _ = Kelp; _ = LawnTuft; _ = Flowers; _ = Reeds; _ = LilyPads; _ = LedgeFace; _ = RockLedgeFace;
-        _ = BankFace; _ = RockFace; _ = PowerFace; _ = Waterfall; _ = IslandUnderside;
+        _ = White; _ = Bark; _ = BirchBark; _ = Leaves; _ = LeafShell; _ = Needles; _ = TallGrass; _ = Kelp; _ = LawnTuft; _ = Flowers; _ = Reeds; _ = LilyPads; _ = LedgeFaceIn(null); _ = RockLedgeFace;
+        _ = BankFaceIn(null); _ = RockFace; _ = PowerFace; _ = Waterfall; _ = IslandUnderside;
         _ = LeagueFace(LeagueArt.Stone.Slate); _ = LeagueFace(LeagueArt.Stone.Basalt); _ = LeagueFace(LeagueArt.Stone.Marble);
         _ = LeagueFace(LeagueArt.Stone.Sandstone); _ = RoomFace;
         _ = TimberFace; _ = CaveFace(CaveLook.Ruins); _ = CaveFace(CaveLook.Charred);
@@ -34,7 +34,7 @@ internal static class SceneTextures
         // Unova's seasons' plants (plan 22 · U3): small sheets, made once, so a chunk baked in any season finds them
         foreach (var season in Enum.GetValues<Core.Season>())
         {
-            _ = TallGrassIn(season); _ = LawnTuftIn(season); _ = FlowersIn(season);
+            _ = TallGrassIn(season); _ = LawnTuftIn(season); _ = FlowersIn(season); _ = LedgeFaceIn(season); _ = BankFaceIn(season);
         }
     }
 
@@ -97,6 +97,9 @@ internal static class SceneTextures
     // Plants and rocks: the art is drawn in NatureArt (grey for trees, tinted per tree)
     public static Texture2D Bark => Get("bark", NatureArt.Bark, repeat: true);
 
+    /// <summary>A birch's bark: white, with dark bars.</summary>
+    public static Texture2D BirchBark => Get("birch_bark", NatureArt.BirchBark, repeat: true);
+
     /// <summary>Dense leaf clumps for the solid core of round tree crowns.</summary>
     public static Texture2D Leaves => Get("leaves", () => NatureArt.Leaves(cutout: false), repeat: true);
 
@@ -136,11 +139,12 @@ internal static class SceneTextures
     public static Texture2D FlowersIn(Core.Season? season) =>
         Get(SeasonPalette.SheetKey("flowers", season), () => NatureArt.Flowers(SeasonPalette.For(season)), repeat: false);
 
-    public static Texture2D LedgeFace => Get("ledge_face", NatureArt.LedgeFace, repeat: true);
+    /// <summary>A ledge's face, four tiles long, under a season's turf.</summary>
+    public static Texture2D LedgeFaceIn(Core.Season? season) => Get(SeasonPalette.SheetKey("ledge_face", season), () => Turf.LedgeFace(SeasonPalette.For(season)), repeat: true);
     public static Texture2D RockLedgeFace => Get("rock_ledge_face", NatureArt.RockLedgeFace, repeat: true);
 
     /// <summary>The face of a step in the ground under grass (style guide, "Relief"): its top rows once, the rest repeating downward.</summary>
-    public static Texture2D BankFace => Get("bank_face", NatureArt.BankFace, repeat: true);
+    public static Texture2D BankFaceIn(Core.Season? season) => Get(SeasonPalette.SheetKey("bank_face", season), () => Turf.BankFace(SeasonPalette.For(season)), repeat: true);
 
     /// <summary>The face of a step in the ground under rock, snow or a cave's floor.</summary>
     public static Texture2D RockFace => Get("rock_face", NatureArt.RockFace, repeat: true);

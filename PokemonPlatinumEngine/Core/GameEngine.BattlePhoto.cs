@@ -28,10 +28,10 @@ public partial class GameEngine
     internal bool OpenBattlePhoto()
     {
         if (IsHeadless || flow.State != GameState.Battle || flow.Battle is not { } battle || battlePhoto != null) return false;
-        // (a battle on the land has no photo of its own yet: plan 50 · IP3)
-        if (battleShownOnLand) return false;
         // (a battle in real time is composed from its own camera, turned round the ground between the trainer and the foe: plan 49)
-        battlePhoto = battle.OnTheClock ? new BattlePhotoView(battleRenderer.LiveShot, battleRenderer.LiveShot.Target) : new BattlePhotoView(battleRenderer.PhotoStart);
+        // (one on the land from the shot its director has, let down onto the ground there as it is turned: plan 50 · IP3)
+        battlePhoto = battleShownOnLand && flow.Open is { } open && battleRenderer.LandPhoto(open.Map.Ground) is { } onTheLand ? onTheLand
+            : battle.OnTheClock ? new BattlePhotoView(battleRenderer.LiveShot, battleRenderer.LiveShot.Target) : new BattlePhotoView(battleRenderer.PhotoStart);
         battlePhotographed = flow.Battle;
         battleRenderer.Photo = battlePhoto;
         AudioManager.PlaySound("menu_open");
@@ -105,7 +105,8 @@ public partial class GameEngine
     {
         var p = battlePhoto;
         if (p == null || flow.Battle == null) return false;
-        battleRenderer.DrawField(flow.Battle, VirtualWidth, VirtualHeight);
+        if (BattleOnTheLand() != null) DrawTheBattleOnTheLand();
+        else battleRenderer.DrawField(flow.Battle, VirtualWidth, VirtualHeight);
         if (p.Frame == PhotoFrame.Mat) ModernUi.PhotoMat(VirtualWidth, VirtualHeight);
         else if (p.Frame == PhotoFrame.Cinema) ModernUi.PhotoBars(VirtualWidth, VirtualHeight);
         if (screenshotWanted || p.InterfaceHidden) return true;

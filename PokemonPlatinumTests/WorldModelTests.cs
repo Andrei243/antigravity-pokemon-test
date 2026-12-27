@@ -334,7 +334,7 @@ public class WorldModelTests
         Assert.Equal((1, SignKind.None, (string?)null, 0), (wing.Storeys, wing.Sign, wing.SignText, wing.Portal));
     }
 
-    private static (int Opaque, int Colours, int Alone) Cleanliness(PixelCanvas c)
+    internal static (int Opaque, int Colours, int Alone) Cleanliness(PixelCanvas c)
     {
         int isolated = 0, opaque = 0;
         var colours = new HashSet<(byte, byte, byte)>();

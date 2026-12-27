@@ -55,6 +55,40 @@ internal static partial class BuildingModels
         public float Drop(float texels, float vs) => texels * Tan / vs;
     }
 
+    /// <summary>
+    /// A pitched roof's south slope, the one the field's camera looks at, in texels from the building's north-west corner and
+    /// rows over its foot: its eave from <paramref name="X0"/> to <paramref name="X1"/>, its ridge from
+    /// <paramref name="RidgeX0"/> to <paramref name="RidgeX1"/>, and <paramref name="Length"/> texels of tiles between them.
+    /// </summary>
+    internal readonly record struct SouthSlope(float X0, float X1, float EaveY, float EaveZ, float RidgeX0, float RidgeX1, float RidgeY, float RidgeZ, float Length)
+    {
+        /// <summary>The middle the tiles are laid from: a tile begins there in every other row.</summary>
+        public float Middle => (X0 + X1) / 2f;
+
+        /// <summary>How high and how far south the slope is <paramref name="down"/> texels below its ridge.</summary>
+        public float Y(float down) => RidgeY + (EaveY - RidgeY) * down / Length;
+        public float Z(float down) => RidgeZ + (EaveZ - RidgeZ) * down / Length;
+
+        /// <summary>Where the slope begins and ends there: a hip's draws in toward its ridge.</summary>
+        public float West(float down) => RidgeX0 + (X0 - RidgeX0) * down / Length;
+        public float East(float down) => RidgeX1 + (X1 - RidgeX1) * down / Length;
+    }
+
+    /// <summary>The south slope of a building's roof as <see cref="GableRoof"/> and <see cref="HipRoof"/> build it, or null under a flat one.</summary>
+    internal static SouthSlope? SlopeOf(BuildingInfo b, BuildingStyle s, float vs)
+    {
+        if (!s.Pitched || b.Forecourt || b.Kind is BuildingKind.Tower or BuildingKind.Lighthouse && !b.Annex) return null;
+        int x0 = BuildingArt.Inset, x1 = b.Width * BuildingArt.Bay - BuildingArt.Inset, zF = b.Depth * BuildingArt.Bay;
+        int zB = b.Shallow > 0 ? Math.Max(BuildingArt.Bay, zF - b.Shallow * BuildingArt.Bay) : BuildingArt.Bay;
+        int h = s.WallHeight, eave = s.DeepEaves ? Eave * 2 : Eave;
+        float half = (zF - zB) / 2f;
+        var p = Pitch.For(half + eave, vs, s.PitchDegrees ?? (s.Steep ? SteepDeg : PitchDeg));
+        float rx0 = x0 - eave, rx1 = x1 + eave, eaveY = h - p.Drop(eave, vs);
+        if (s.Roof == RoofShape.Gable) return new SouthSlope(rx0, rx1, eaveY, zF + eave, rx0, rx1, h + p.Drop(half, vs), zB + half, p.Slope);
+        float run = MathF.Min(p.Run, (rx1 - rx0) / 2f);
+        return new SouthSlope(rx0, rx1, eaveY, zF + eave, rx0 + run, rx1 - run, eaveY + p.RiseRows, zB + half, p.Slope);
+    }
+
     /// <param name="baseY">The height of the ground the building stands on.</param>
     /// <param name="allSides">
     /// Seen from every side (plan 32 · OW9, the open world's orbiting camera): the back wall and the roof's back fascia
@@ -322,6 +356,7 @@ internal static partial class BuildingModels
         if (s.FlatTop)
         {
             Stage(kit, s with { Window = WindowKind.None, Band = false }, id + ".roof", cx - width / 2 - 3, cx + width / 2 + 3, cz - depthOf / 2 - 2, cz + depthOf / 2 + 3, y, y + 4);
+            Rooftops.Crown(kit, cx, cz, width, depthOf, y + 4);
             return;
         }
 
@@ -389,7 +424,7 @@ internal static partial class BuildingModels
     }
 
     /// <summary>A pointed cap of roof tiles: four slopes from a rectangle to a point over its middle.</summary>
-    private static void Cap(KitBuilder kit, MeshBuilder tiles, float cx, float cz, float width, float depthOf, float y, float capHeight)
+    internal static void Cap(KitBuilder kit, MeshBuilder tiles, float cx, float cz, float width, float depthOf, float y, float capHeight)
     {
         float ex0 = cx - width / 2, ex1 = cx + width / 2, ez0 = cz - depthOf / 2, ez1 = cz + depthOf / 2;
         var apex = kit.At(cx, y + capHeight, cz);
@@ -730,7 +765,7 @@ internal static partial class BuildingModels
         if (s.Gear.HasFlag(RoofGear.Drum)) DrumTower(kit, s, targets, cx, zMid, h, ridgeY);
     }
 
-    private static void RidgeCap(KitBuilder kit, BuildingStyle s, float x0, float x1, float z, float y)
+    internal static void RidgeCap(KitBuilder kit, BuildingStyle s, float x0, float x1, float z, float y)
     {
         int width = Math.Max(1, (int)MathF.Round(x1 - x0));
         var face = kit.Face($"ridge.{Key(s.RoofColor)}.{width}x3", width, 3, c => BuildingArt.PaintRidge(c, s.RoofColor));
@@ -904,7 +939,7 @@ internal static partial class BuildingModels
     }
 
     /// <summary>A stone chimney, 12 texels square, rising from the south slope to above the ridge.</summary>
-    private static void Chimney(KitBuilder kit, float x, float z, int wallTop, float ridgeY, bool allSides = false)
+    internal static void Chimney(KitBuilder kit, float x, float z, int wallTop, float ridgeY, bool allSides = false)
     {
         int height = (int)MathF.Round(ridgeY + 9 - wallTop);
         var side = kit.Face($"chimney.{height}", 12, height, c => BuildingArt.PaintChimney(c, top: false));

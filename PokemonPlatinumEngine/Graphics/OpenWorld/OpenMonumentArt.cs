@@ -148,6 +148,8 @@ internal static partial class OpenMonumentArt
             case OpenMonumentKind.WaterStair: mason.WaterStair(); break;
             case OpenMonumentKind.AnchorStone: mason.AnchorStone(); break;
             case OpenMonumentKind.ReedTower: mason.ReedTower(); break;
+            case OpenMonumentKind.PaintedCross: mason.PaintedCross(LifeOf(m.Name)); break;
+            case OpenMonumentKind.CragFace: mason.CragFace(SeedOf(x0, z0)); break;
             case OpenMonumentKind.GreatCoin: mason.GreatCoin(); break;
             case OpenMonumentKind.BottleKiln: mason.BottleKiln(); break;
             case OpenMonumentKind.Bandstand: mason.Bandstand(StripeOf(m.Name)); break;
@@ -155,7 +157,7 @@ internal static partial class OpenMonumentArt
             case OpenMonumentKind.KnightStatue: mason.KnightStatue("THE HERO"); break;
             case OpenMonumentKind.MarketCross: mason.MarketCross(); break;
             case OpenMonumentKind.GreatMushrooms: mason.GreatMushrooms(); break;
-            case OpenMonumentKind.ClockTower: mason.ClockTower(StripeOf(m.Name)); break;
+            case OpenMonumentKind.ClockTower: mason.ClockTower(StripeOf(m.Name), hands: !m.Name.Contains("handless")); break;
             case OpenMonumentKind.Headframe: mason.Headframe(); break;
             case OpenMonumentKind.CafeTerrace: mason.CafeTerrace(StripeOf(m.Name)); break;
             case OpenMonumentKind.Festoon: mason.Festoon(StripeOf(m.Name)); break;

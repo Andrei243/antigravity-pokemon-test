@@ -47,9 +47,11 @@ internal sealed class BattlePhotoView
     public Vector3 Pivot { get; }
 
     /// <param name="pivot">What the camera is turned round where the stage has no middle of its own (a battle in real time: the ground its camera looks at); null for a battle of turns.</param>
-    public BattlePhotoView(CameraShot start, Vector3? pivot = null)
+    /// <param name="stands">Where a camera may stand that would be at a place, looking at the pivot (a battle on the land: over the ground, short of a wall); null on a stage, whose ground is level.</param>
+    public BattlePhotoView(CameraShot start, Vector3? pivot = null, Func<Vector3, Vector3, Vector3>? stands = null)
     {
         Start = start;
+        this.stands = stands;
         Pivot = pivot ?? PivotOf(start);
         var arm = start.Position - Pivot;
         float length = arm.Length();
@@ -69,6 +71,8 @@ internal sealed class BattlePhotoView
         float t = Math.Max(1f, Vector3.Dot(FieldMiddle - shot.Position, dir));
         return shot.Position + dir * t;
     }
+
+    private readonly Func<Vector3, Vector3, Vector3>? stands;
 
     private float Distance { get; }
     private float BaseYaw { get; }
@@ -128,7 +132,8 @@ internal sealed class BattlePhotoView
             float dist = Distance / Zoom;
             var dir = new Vector3(MathF.Sin(yaw) * MathF.Cos(pitch), MathF.Sin(pitch), MathF.Cos(yaw) * MathF.Cos(pitch));
             var position = Pivot + dir * dist;
-            if (position.Y < LowestHeight) position.Y = LowestHeight;
+            if (stands != null) position = stands(position, Pivot);
+            else if (position.Y < LowestHeight) position.Y = LowestHeight;
             return new CameraShot(position, Pivot, Start.Fov);
         }
     }

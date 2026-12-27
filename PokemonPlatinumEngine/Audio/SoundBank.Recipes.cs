@@ -91,6 +91,7 @@ public static partial class SoundBank
         Add("machine_ball", SoundGroup.Field, "SEQ_SE_DP_BOWA", "A Poké Ball is laid on a Pokémon Center's machine (`anim heal`): one to each Pokémon of the team.");
         Add("lift_hum", SoundGroup.Field, "SEQ_SE_DP_ELEBETA2", "A lift's car between floors (`anim elevator`): one hum to each round of its indicator's lights.");
         Add("lift_ding", SoundGroup.Field, "SEQ_SE_DP_PINPON", "A lift arrives at its floor (`anim elevator`): two notes of a chime.");
+        Add("varcolac_howl", SoundGroup.Field, null, "The vârcolac on the chapel's roof lifts its head to the moon over Cetatea Corbului (plan 46 · CP25).");
         Add("contest_appeal", SoundGroup.Field, null, "A Pokémon makes its appeal in a Hoenn contest (plan 21 · H11, part f): a rising run of chimes.");
         Add("contest_cheer", SoundGroup.Field, null, "The crowd of a Hoenn contest warms to an appeal: a burst of clapping and a whoop.");
         Add("contest_groan", SoundGroup.Field, null, "The crowd of a Hoenn contest cools: a falling murmur.");
@@ -488,6 +489,15 @@ public static partial class SoundBank
                 d.Bell(0, 0.34f, N(88), 2f, 1.3f, 0.4f);
                 d.Bell(0.16f, 0.46f, N(84), 2f, 1.3f, 0.42f);
                 return Finish(d.S, 0.36f);
+            case "varcolac_howl":
+                // A howl from far off: one hollow voice climbing, held with a waver and let fall, its echo off the crag
+                d = new SoundDesign(0.98f, 0xA7C0u);
+                d.Tone(0f, 0.22f, Wave.Triangle, 236f, 452f, 0.26f, 0.35f, 0.4f);
+                d.Tone(0.2f, 0.6f, Wave.Triangle, 452f, 372f, 0.3f, 0.06f, 1.1f, 0.5f, 5.4f, 0.014f);
+                d.Tone(0.2f, 0.6f, Wave.Sine, 906f, 742f, 0.07f, 0.1f, 1.4f, 0.5f, 5.4f, 0.014f);
+                d.Noise(0f, 0.8f, Filter.Band, 520f, 760f, 0.05f, 1.6f, 0.3f, 1.2f);
+                d.Echo(0.13f, 0.28f);
+                return Finish(d.S, 0.34f);
             case "contest_appeal":
                 // A rising run of four bell notes over a shimmer: the appeal made
                 d = new SoundDesign(0.7f, 0xC0A1u);

@@ -652,6 +652,7 @@ public partial class GameEngine
         // (Nothing of a scene's camera outlives the game it was played in, plan 09 · L4)
         world.Camera.Reset();
         world.HeldHour = null;
+        openSunSettled = false;
         flow.CameraSent = false;
         // (... nor of a scene being skipped, plan 12 · Q20)
         ResetTheSkip();
@@ -1008,6 +1009,7 @@ public partial class GameEngine
         flow.Runner.Abort();
         world.Camera.Reset();
         world.HeldHour = null;
+        openSunSettled = false;
         flow.CameraSent = false;
         flow.Story.Restore(save.ToStory());
         StoryMigration.Upgrade(flow.Story, save.StoryVersion, flow.Party.Members.Concat(flow.Boxes.All), flow.Scripts, flow.Bag, flow.Pokedex);
@@ -2829,8 +2831,8 @@ public partial class GameEngine
     {
         Party = flow.Party,
         Bag = flow.Bag,
-        IsNight = GameClock.IsNight,
-        IsDusk = GameClock.Now == TimeOfDay.Twilight,
+        IsNight = NightHere,
+        IsDusk = TimeHere == TimeOfDay.Twilight,
         // (in an open map, its area's weather of the day and the sites its place names: plan 33 · GL2, the Stone Arch)
         IsRaining = Weathers.IsRain(FieldWeatherHere()),
         Sites = flow.Open is { } open ? open.Map.SitesAt(open.Player.Pos) : flow.Map.EvolutionSitesAt(flow.Player.GridX, flow.Player.GridY),
@@ -3839,7 +3841,7 @@ public partial class GameEngine
             battleRenderer.Manner = FixedCameraManner ?? CameraManners.For(Settings.BattleCamera, Here.BattleCamera);
             // A grown region's trainers are their looks in the grown kit (plan 30 · FM6); everywhere else as they were handed
             battleRenderer.GrownTrainers = StageKit == Data.CharacterKit.Grown;
-            battleRenderer.HeldHour = world.HeldHour;
+            battleRenderer.HeldHour = world.HeldHour ?? (NoonHolds ? HourHere : (float?)null);
             battleRenderer.Render(flow.Battle!);
         }
         else if (showTitle && !MeasuringQuality)
@@ -4317,7 +4319,7 @@ public partial class GameEngine
                 else if (showWorld)
                 {
                     // On water the field wavers under the way into a battle as it closes (plan 09 · L13)
-                    DrawTheField(SceneTransition.Ripple(flow.Kind, flow.Closing, flow.Clock));
+                    DrawTheField(LandHasTheWay ? default : SceneTransition.Ripple(flow.Kind, flow.Closing, flow.Clock));
                     DrawScriptFade();
                     DrawLetterbox();
                 }
@@ -4344,7 +4346,8 @@ public partial class GameEngine
         // The scene closing, or the next one opening; a cave's ring closes on the player, wherever the field shows them,
         // and a band is drawn with whose it is and the portraits rendered for it so far
         // (over the whole canvas)
-        if (shown == GameState.Transition)
+        // (a battle on the land has none: the camera swings in and out of it, plan 50 · IP3)
+        if (shown == GameState.Transition && !LandHasTheWay)
             Canvas2D.Draw((w, h) => SceneTransition.Draw(flow.Kind, flow.Closing, flow.Clock, w, h,
                 flow.Closing && showWorld ? FieldPlayerOnPicture * new Vector2(w, h) : null,
                 flow.Closing ? band.Picture : null));
@@ -4404,7 +4407,7 @@ public partial class GameEngine
         battleShownOnLand = BattleOnTheLand() != null;
         if (battleShownOnLand) DrawTheBattleOnTheLand();
         else battleRenderer.DrawField(flow.Battle, VirtualWidth, VirtualHeight);
-        flow.Battle.Draw(VirtualWidth, VirtualHeight);
+        if (!LandHasTheWay) flow.Battle.Draw(VirtualWidth, VirtualHeight);
         // VERSUS's curtain between the two players (plan 13 · V12)
         DrawTheVersusCurtain();
     }

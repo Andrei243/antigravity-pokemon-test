@@ -27,7 +27,7 @@ internal static partial class OpenMonumentArt
     private static readonly RoomLook CenterRoom = new("center", Hue(220, 184, 140), Hue(158, 118, 84), Hue(214, 64, 72), Hue(158, 40, 52), Hue(226, 96, 104), Hue(252, 240, 238), Hue(250, 250, 252), Hue(206, 210, 220));
     private static readonly RoomLook LabRoom = new("lab", Hue(224, 226, 232), Hue(140, 150, 168), Hue(84, 118, 160), Hue(58, 84, 122), Hue(92, 128, 172), Hue(240, 244, 250), Hue(248, 249, 252), Hue(188, 196, 208));
 
-    internal static RoomLook LookOfRoom(Map map) => map.Interior switch
+    internal static RoomLook LookOfRoom(Map map) => IsKeep(map) ? KeepRoom : map.Interior switch
     {
         InteriorStyle.PokemonCenter => CenterRoom,
         InteriorStyle.Lab => LabRoom,
@@ -606,6 +606,8 @@ internal static partial class OpenMonumentArt
 
         public void RoomClock(RoomLook k)
         {
+            // (the keep's have had their hands taken off)
+            if (k.Key == "keep") { HandlessClock(0, 1.95f, 0.26f, d / 2f); return; }
             var face = new Mason(kit, 1, 1, 1);
             face.Round(0, 0, new[] { (0.24f, 0f), (0.26f, 0.03f), (0.25f, 0.055f), (0.22f, 0.06f), (0.215f, 0.045f) }, 28, Grain(k.WoodDark), White, 7);
             face.Disc(0, 0, 0.217f, 0.046f, 28, DialArt(), White);

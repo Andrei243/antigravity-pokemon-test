@@ -49,6 +49,8 @@ public sealed partial class WorldRenderer
         if (player == null || GrownField) return;
         critters.Gather(moment, regionId, about, wild);
         FieldCritters.Floaters(moment, regionId, about, wild);
+        FindBeacons(map);
+        FieldCritters.Perched(moment, regionId, ridges, about);
         foreach (var c in about) pokemon.Add((c.At, c.Species, c.Facing, c.Frame, c.Moving, 1f, false, float.IsNaN(c.Floor) ? c.At.Y : c.Floor, null));
     }
 
@@ -220,6 +222,7 @@ public sealed partial class WorldRenderer
     private readonly List<Vector3> beacons = new();
     // The lamps on the roofs of the tallest buildings, and the places a town shows off after dark (style guide, "Livelier land", "Cities by night")
     private readonly List<Vector3> roofLamps = new();
+    private readonly List<FieldCritters.Ridge> ridges = new();
     private readonly List<(float X, float Y, float Z, Vector3 Tint)> skyBeams = new();
     private static readonly string[] ShowPlaces = { "GameCorner", "RadioTower_1F", "ContestLobby", "ContestHallLobby", "Stadium", "MusicalTheater", "PokestarStudios", "BattleTower", "PokeathlonDome" };
     private static readonly Vector3[] ShowTints = { new(1f, 0.86f, 0.52f), new(0.6f, 0.82f, 1f), new(1f, 0.62f, 0.86f) };
@@ -479,11 +482,15 @@ public sealed partial class WorldRenderer
         roofLamps.Clear();
         skyBeams.Clear();
         shows.Clear();
+        ridges.Clear();
         if (map.IsIndoors || map.IsCave) return;
         float vs = MapScene.VerticalScaleOf(map);
         foreach (var b in MapStructures.BuildingsOf(map))
         {
             float middle = (b.X0 + b.X1 + 1) / 2f, ground = Relief.At(map, b.X0 + b.Width / 2f, b.Y1 + 0.5f);
+            if (Rooftops.RidgeOf(b, BuildingArt.StyleOf(b, map.ArchitectureAt(b.X0, b.Y0)), vs) is { } ridge)
+                ridges.Add(new FieldCritters.Ridge(b.X0 + ridge.RidgeX0 / GroundBaker.ArtTile, b.X0 + ridge.RidgeX1 / GroundBaker.ArtTile,
+                    ground + (ridge.RidgeY + 2) * vs / GroundBaker.ArtTile, b.Y0 + (ridge.RidgeZ + 2.5f) / GroundBaker.ArtTile));
             if (!b.Annex && b.Doors.Exists(d => d.Target is { } to && Array.Exists(ShowPlaces, to.Contains)))
             {
                 shows.Add(new Vector2(middle, b.Y1 + 1f));

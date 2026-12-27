@@ -14295,7 +14295,7 @@ Our own; no game of the series sells or hides any of these garments.
   brow, nose, cheeks, chin), seven of them, the great one at the edge looking down on the village. Chipeana's square is
   flagged in its middle with a wayside cross and shade trees. Route 9's long grass is painted either side of its road,
   which had been painted over.
-- **The endless noon** (II-1, four badges) is not built: a fourth gym is not there to win.
+- **The endless noon** (II-1, four badges) was not built here, since no fourth gym stood to win: it is "Carpathia's endless noon", below.
 
 ## Carpathia's ridge and its road (2026-12-07, plan 46 · CP21, its first sitting)
 
@@ -14376,12 +14376,19 @@ Our own; no game of the series sells or hides any of these garments.
   `shownBy`), the ploughman's scene is blank until `FLAG_CARPATHIA_WALL_WHOLE` (set on the crest in III-9), the old forest's scene is
   lifted and the roots come out of the wall's foot while the scene plays (`FLAG_CARPATHIA_WALL_LIFTED`,
   `FLAG_CARPATHIA_WALL_ROOTS`, both cleared before its end), and Sister Paraschiva gives the Fresco Flake, a rare field
-  material no recipe takes yet. Sparkles stand over the forest's scene (the marker
+  material there is one of: the kit paints it onto a Soothe Bell with six Iron Filings and two Charm Glitter (2026-12-27). Sparkles stand over the forest's scene (the marker
   `forest_scene`) from the moment the paint settles back until the roots let go.
 - **Toma's căluș** (the second sitting). Danced on a screen of its own before his battle, once: 24 steps of four kinds
   on the stick at 120 beats a minute, each within 0.12 s of its beat, 18 to pass; a timing assist doubles the window and
   Automatic dances the steps (nobody is scored against). Turned down or lost, it ends the talk and is asked again. Its
   figure is drawn from `Dice` in the game, from a seed a test or tool gives otherwise.
+- **The cemetery of painted crosses** (the third sitting, 2026-12-27). Eighteen crosses beside Șindrilești's church and
+  behind it, each a piece of scenery with a solid of its own; what they say is told by Gavril, who paints them
+  (`sindrilesti.CrossPainter`: one of four read to a talk), since an open map has nothing of its own that is read by
+  facing it.
+- **The north's songs** (the third sitting). `carpathia/sindrilesti` on Route 7, in Șindrilești and on Route 8,
+  `carpathia/codrul_batran` in the old forest and `carpathia/zugrava` at the monastery, each with a night of its own; the
+  rooms keep the songs their files name.
 - **The carved gate** is a monument of its own over the first sitting's collision box: oak posts, a beam, carved
   openings, shut leaves and a shingle roof.
 
@@ -14488,6 +14495,19 @@ saved: a field begun or a save taken up puts a variable at 1 back to 0.
   held in the arch's opening from the false sun's rise to "The mirrors go dark", sparkles over Miezilă's horns as it is
   glimpsed and as it stands at midnight (two markers 2 m over the shape's), and the midnight's burst lit at the arch. A
   shadow, which crosses tiles, is lit at no marker.
+
+## Carpathia's endless noon (2026-12-27, plan 46 · CP25, the chapters' II-1)
+
+- **When**: the next time the player stands on the plateau's open ground with four badges and the travel phone, the game itself plays `phone.CarpathiaEndlessNoon` (`EndlessNoon.Due`, asked on the open field's quiet ticks as the professors' first two calls are). Its flag, `FLAG_CARPATHIA_ENDLESS_NOON`, holds the sun until the Stilling machine is broken (II-2, `FLAG_CARPATHIA_STRONGHOLD_DONE`), which is open at once. A save that has already broken the machine never has the noon; one with four badges that hasn't has it the next time it stands there. No story version was needed.
+- **Where** (*ours*: the chapters say "the plateau's areas"): Ochișoara, Route 9, Chipeana, the terrace of the stone faces and the castle, with the rooms behind their doors. Route 3, the observatory, the pass, the coast, the delta, the north and the capital keep the clock.
+- **What is noon there**: the picture, and the hour the rules ask of a place (`GameEngine.HourHere`, `TimeHere`, `NightHere`): the wild Pokémon out and their tables, evolutions by night and by dusk, the Dusk Ball, a catch's mark, a battle's light, and a script's `if time`. **What stays the clock's**: the day itself and everything that counts it (daily events, berries, the calls' hours, the festivals' days), Carpathia's roamers' hours, Shaymin's night, the care, the television and a script's whole hour (`tide`). A Pokémon that wants the night evolves anywhere else.
+- **The calls**: Doina, then Ilie, each offers to come, and each is told to wait; the other answer is refused by whoever is sitting on their coat or their wrench, and the question asked again. The rival rings last. The chapters' "within the hour" is one after another, as I-7's are.
+- **What changes on the ground**, shown by the same flag: a flock of five Lanita stopped in Route 9's road with their shepherd, the lantern keeper under Chipeana's lines of lamps, and Chipeana's clock tower without its hands.
+- **Its end**: on the keep's roof the last ring breaks and the machine is a wreck from that moment (`FLAG_CARPATHIA_MACHINE_BROKEN`, `GameEngine.KeepTheOrrery`). The scene then puts the player out on the terrace before the castle, where the noon is let go under the camera and an evening goes over the stone faces with Murgilă before it, whatever the clock says, and the sun runs on to its own hour (*ours*: the chapters ease it "to the clock's own"; at two in the afternoon that alone would have shown no evening). The player is left there, not on the roof.
+- **A scene's `lighting` outlasts a `warpto`** from a room into an open map (it goes only with a door or a warp of the grid), and Kitakami's scenes lean on it, so it was left; a scene that warps out of a room it lit says `lighting clock` on the far side.
+- **The keep's rooms** are the castle's own now (`hall` `Keep`, `KeepRoof`; interior `Lab` in everything else), and the stair up to the roof comes out at 8, 5, since the machine stands where it came out.
+- **The Stillers and Grigore look as the chapters have them**: the long white coat with gold and gold-rimmed glasses; Grigore's leather apron over his coat. They had been in grey caps and a waistcoat.
+- **The vârcolac on the chapel's roof** is the picture's alone (style guide, "The vârcolac at moonrise"): it can't be battled or caught, sets nothing, and Ecaterina still tells its tale by the chapel's window.
 
 ## Carpathia's ridge (2026-12-13, plan 46 · CP25b, its first sitting)
 
@@ -15528,7 +15548,7 @@ the opening's: an orchestra, in the modern sound.
 - **The old songs of Twinleaf Town and Route 201** are kept by the tests alone (`PokemonPlatinumTests/Fixtures/songs`): the DS
   sound's hashes were measured on them.
 
-## Battles on the land (2026-12-27, plan 50 · IP2)
+## Battles on the land (2026-12-27, plan 50 · IP2, IP3)
 
 The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": all as recommended). What building the picture settled, none of it in force in the game yet (a tool's switch):
 
@@ -15536,4 +15556,12 @@ The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": 
 - **One place to a battle.** The finder is asked once, as the battle is first drawn, for the two that stand there then. A larger Pokémon sent in later moves the camera, never the line.
 - **Which battles**: a single battle in turns with a wild Pokémon that was seen on the map or with a trainer who stands on it, nobody beside the player. Doubles, hordes, calls for help, a partner, raids, a script's own wild battle, one on a rod, a sky battle and a star base's boss keep their stage until IP11 and IP12.
 - **A battle fought again** after a loss stands where the first did; one suspended and taken up again, one watched and one between friends are on their stage.
-- **Photo mode** is not offered in a battle on the land until IP3 gives it a camera to compose from.
+- **The very large** (the user's word, 2026-12-27): the camera goes further back for them; nobody is drawn smaller for it, and 5 m stays the most.
+- **The ways in and out take the time they always took** (IP3): the transition is the game's own to the frame, its middle where it was, and only the curtain isn't drawn. What the picture shows meanwhile (who walks where, a Pokémon called back) happens nowhere but there.
+- **Who keeps a curtain**: a band, a legendary's and a mythical's way, two at once, Team Galactic's and the Frontier's ways; a loss and an evolution on the way out; every battle under REDUCE MOTION, or where the land has no place.
+- **The camera turned at the menu** is the window's reading, as the open camera's is: no recording holds it, and it is let go of once the player has chosen.
+- **Photo mode** works on the land as on a stage (IP3): the battle and the player stand still, and the land goes on.
+
+## Toma Lemnaru (the user, 2026-12-27)
+
+Toma Lemnaru, Carpathia's Grass leader, is a trans man early in his transition. His voice stays as it was cast (a designed voice that reads as a woman's); it is no mistake to be mended.

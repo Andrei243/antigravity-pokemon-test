@@ -93,6 +93,7 @@ Every sound effect of the game (plan 05 · A3), what it stands for in the origin
 | `machine_ball` | `SEQ_SE_DP_BOWA` | A Poké Ball is laid on a Pokémon Center's machine (`anim heal`, plan 09 · L12): one to each Pokémon of the team that is no Egg, a soft pop and a small round note, before the heal's fanfare as the balls light. |
 | `lift_hum` | `SEQ_SE_DP_ELEBETA2` | A lift's car between floors (`anim elevator`, plan 09 · L12): half a second of a motor's even hum, played once to each round of the indicator's lights (four in every lift but the Battle Tower's, which has three), where the original loops its sound until the lights have gone round. |
 | `lift_ding` | `SEQ_SE_DP_PINPON` | A lift arrives at its floor (`anim elevator`): two notes of a chime, the second a third below the first. |
+| `varcolac_howl` | — | The vârcolac on the chapel's roof lifts its head to the moon over Cetatea Corbului (plan 46 · CP25), heard by night from the hamlet and the terrace: one hollow voice climbing, held with a waver and let fall, its echo off the crag. |
 | `contest_appeal` | — | A Pokémon makes its appeal in a Hoenn contest (plan 21 · H11, part f): a rising run of four bell notes over a high shimmer. |
 | `contest_cheer` | — | The crowd of a Hoenn contest warms to an appeal: clapping over a soft bed of noise and a whoop gliding up. |
 | `contest_groan` | — | The crowd of a Hoenn contest cools: a low murmur sliding downward. |

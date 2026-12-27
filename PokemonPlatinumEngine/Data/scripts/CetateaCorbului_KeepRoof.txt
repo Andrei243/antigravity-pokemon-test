@@ -4,10 +4,9 @@
 # it, and the player's lead breaks its last ring. Murgilă steps out, looks once at the player and goes down off the wall to
 # the west, and the evening follows him over the plateau. Zenovie is not there: on his desk a note, "It must be done before
 # the winter.", and a chain's broken link. Ruxandra comes up, reads it and says nothing. The player takes the Stillers'
-# Key from the desk, which opens the salt mine's foundry (FLAG_CARPATHIA_STILLERS_KEY). The orrery is drawn as two
-# machines and two clocks for now, and the evening over the plateau is told and lit (`lighting`) in the room: its own model,
-# the camera over the plateau and the hour released on the open map are owed (plan 46, "CP25 as built"). The lines are our
-# own.
+# Key from the desk, which opens the salt mine's foundry (FLAG_CARPATHIA_STILLERS_KEY). The orrery is a piece of its
+# own (PropType.Orrery, whole or broken by FLAG_CARPATHIA_STRONGHOLD_DONE); the scene ends out before the castle, where the
+# held noon (Story/EndlessNoon.cs) is let go and the sun runs to its own hour. The lines are our own.
 
 
 # Up the last stair: the machine, Murgilă in its rings and Grigore
@@ -30,7 +29,9 @@ script OnEnter
   text "Grigore pulls a lever. Then another. The rings only spin faster, and the mirrors begin to shriek against each other."
   say "It won't stop. Why won't it stop? I built it to stop! Somebody built it not to stop..."
   text "Your Pokémon runs at the orrery before anyone can call it back, and strikes the last ring where it holds the rest."
-  effect burst 6 4 wait
+  effect burst 6 4
+  setflag FLAG_CARPATHIA_MACHINE_BROKEN
+  wait 0.6
   text "The ring cracks, and all the others come apart with it, like a watch spring let go."
   text "The horse steps out of the broken rings. It looks at you once, for a long moment, as if it is counting you."
   hide murgila
@@ -56,8 +57,12 @@ script OnEnter
   clearflag FLAG_CARPATHIA_RUXANDRA_AT_KEEP
   clearflag FLAG_CARPATHIA_RIVAL_AT_KEEP
   setflag FLAG_CARPATHIA_STRONGHOLD_DONE
+  clearflag FLAG_CARPATHIA_ENDLESS_NOON
+  setflag FLAG_CARPATHIA_EVENING_OWED
   text "When you look up from the key, Ruxandra has gone down, and the stair below is quiet."
   endscene
+  # out before the castle, where the evening Murgilă owes goes over the plateau (platoul_chipurilor.OnEnter)
+  warpto "Carpathia" evening_comes
   end
 # After the Hall of Fame (plan 46 · CP27, its second sitting; the chapters' A-7 and section 9): Murgilă, the eldest
 # brother, comes back to the broken orrery at dusk, battled at 66 and catchable; beaten or run from, he comes again.

@@ -68,7 +68,14 @@ internal static class Relief
     /// </summary>
     public static float Corner(Map map, int tx, int ty, int vx, int vy)
     {
-        if (!map.HasRelief || !map.InBounds(tx, ty)) return 0f;
+        if (!map.HasRelief) return 0f;
+        if (!map.InBounds(tx, ty))
+        {
+            // (past the edge the land goes on as high as it is there)
+            if (!Beyond.GoesOn(map)) return 0f;
+            (tx, ty) = Beyond.Nearest(map, tx, ty);
+            (vx, vy) = (Math.Clamp(vx, 0, map.Width), Math.Clamp(vy, 0, map.Height));
+        }
         float h = Own(map, tx, ty, vx, vy);
         // The top of a cave's rock is level: it meets whatever stands a little higher (the wall of another floor, the
         // upper floor itself) by a step, never by a slope (style guide, "Caves": such a lip had a slanted top)
@@ -103,7 +110,7 @@ internal static class Relief
     {
         if (!map.HasRelief) return 0f;
         int tx = (int)MathF.Floor(x), ty = (int)MathF.Floor(z);
-        if (!map.InBounds(tx, ty)) return 0f;
+        if (!map.InBounds(tx, ty) && !Beyond.GoesOn(map)) return 0f;
         var (nw, ne, sw, se) = Corners(map, tx, ty);
         float fx = x - tx, fz = z - ty;
         float north = nw + (ne - nw) * fx, south = sw + (se - sw) * fx;

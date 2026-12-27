@@ -4,6 +4,14 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Carpathia's wooden north has music of its own: a hill band's fiddle on the roads and in Șindrilești, a deep, watchful song for the old forest, and the sisters' chant at Zugrava's painted monastery.
+- Beside Șindrilești's wooden church stands its cemetery of painted crosses, each with a picture of somebody's life on it. Gavril, who paints them, will read you what they say.
+- The roots that save the painted scene at Zugrava can be seen now.
+- The Fresco Flake from Zugrava's wall has a use: the crafting kit paints it onto a Soothe Bell.
+- Once you hold four of Carpathia's badges, the sun stops over the plateau: it is noon there day and night, a flock stands waiting in the road, and Pokémon of the night are nowhere to be found until you break Team Zenith's machine at the castle. When it breaks, the evening comes home over the stone faces.
+- The Raven's Keep in Carpathia is a real castle inside: stone halls under black beams, clocks with no hands, and a roof under the open sky where the Stilling machine stands, a great brass orrery you see whole and broken.
+- Cetatea Corbului is lit by fires in iron baskets after dark, its crag is jointed rock, and on clear nights something sits on the chapel's roof and howls at the moon.
+- Team Zenith's Stillers wear their long white coats with gold.
 - A real-time battle that neither side can win now always ends, even against a Trainer who keeps swapping.
 - Two of Carpathia's Leaders have a trial before their battle. Nicoleta lends you her sailing skiff to take round ten buoys in Pescărușa's harbour, each passed on the side its arrow points to, before the tide turns. Pavel lends you a wing of reeds: leap from the first of the delta's new reed towers, ride the warm air where the white birds circle, and land on six towers to ring their bells. Failing costs nothing, and a save that already has their badge is never asked.
 - Battles in the Lumiose of the Z-A Royale are fought in real time. You walk about while your Pokémon fights: its four moves come back after a moment instead of costing a turn, every move shows on the ground where it will land, and you can side-step it, call another Pokémon, or open your bag, which stops the clock. Wild Pokémon, the Royale's Trainers, the judge's matches and the Rogue Mega Pokémon are all fought this way, the Rogue Mega Absol from the first blow.
@@ -31,6 +39,11 @@ What changes from one release to the next, for players. Every session's close-ou
 - Pokémon Centers, Gyms and Galar's stadiums are built whole: a glazed red roof with a Poké Ball over the doors, portals with columns and banners in the Leader's colour, great bowls of brick and glass.
 - Shop signs in the open regions are smoothly lettered, and windows, enamel and steel mirror the sky.
 - Sinnoh, Kanto, Johto, Hoenn and Unova are far livelier. The wind crosses the grass in waves, tall grass grows in drifts with flowers in it, no two trees are the same size, and woods, cliffs, beaches, marshes and pavements are drawn in more detail.
+- The roofs of the old regions are lived in: dormer windows and skylights that light up at night, chimneys, weather vanes that turn with the wind, aerials, flags over Gyms and Marts and icicles in the snow. The flat roofs of the big cities have gardens, terraces with parasols, washing in the wind, water tanks, turning fans, ball courts and landing pads, and birds sit on the ridges and hop along them.
+- The world no longer stops at the edge of a map in the old regions: past the last shore the sea goes on, and past the last tree the wood.
+- Roads show that they are used: cart ruts with grass between them, stones, tracks of Pokémon that crossed. Bridges and piers have boards of many woods, ropes slung between posts and lanterns that light up at night, and Unova's great bridges have steel railings.
+- The woods of the old regions are real woods: birches on white stems, poplars, groups of firs, great old oaks and now and then a tree in flower, with bushes along their edges. After dark, eyes blink at you from under the trees, and are gone when you come close.
+- The ledges you hop down are banks of earth now, with grass hanging over them, roots and stones, and they rise out of the lawn and wander along instead of standing there like planks.
 - Mountains in Sinnoh, Kanto, Johto, Hoenn and Unova look like mountains: cliffs have broken, craggy edges in place of straight ones, great rocks climb in terraces, the sea washes shelves of rock at their feet, and the walls of every natural cave are as rugged.
 - Small Pokémon stand about in the old regions' fields, streets, beaches and snow, and run or fly off as you come near; flocks cross the sky with their shadows under them, fish leap, and butterflies, dragonflies, fireflies, pollen and falling petals drift by.
 - Sunbeams fall between the trees of the great forests in the morning, lighthouses sweep their beams over the sea at night, some places have cherry blossom, maples or golden ginkgos of their own, and the northern lights hang over the snow.

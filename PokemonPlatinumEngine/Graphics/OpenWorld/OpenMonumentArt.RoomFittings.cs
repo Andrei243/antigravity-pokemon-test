@@ -70,6 +70,7 @@ internal static partial class OpenMonumentArt
             case PropType.BookPile: mason.Books(look, seed); return true;
             case PropType.VendingMachine: mason.Vending(look); return true;
             case PropType.WallEmblem when map.Interior == InteriorStyle.PokemonCenter: mason.WallBall(); return true;
+            case PropType.Orrery: mason.Orrery(p.Model == OrreryBroken); return true;
             default: return false;
         }
     }
@@ -85,11 +86,11 @@ internal static partial class OpenMonumentArt
             var art = WallArt(k, style);
             float u = (along & 3) / 4f, top = MathF.Min(1f, Rail / WallTop);
             QPart(new(-0.5f, 0, 0), new(0.5f, 0, 0), new(0.5f, Rail, 0), new(-0.5f, Rail, 0), art, u, u + 0.25f, 1f - top, 1f, White, new Vector3(0, 0.1f, 1));
-            Pillow(-0.5f, 0.5f, 0, 0.14f, 0, 0.035f, 0.01f, style == InteriorStyle.House ? Grain(k.WoodDark) : Enamel(Hue(250, 249, 246)), White);
+            Pillow(-0.5f, 0.5f, 0, 0.14f, 0, 0.035f, 0.01f, k.Key == "keep" ? CastleTone() : style == InteriorStyle.House ? Grain(k.WoodDark) : Enamel(Hue(250, 249, 246)), White);
         }
 
         public void LowCap(RoomLook k, InteriorStyle style) =>
-            Pillow(-0.53f, 0.53f, Rail - 0.03f, Rail + 0.04f, -0.53f, 0.53f, 0.014f, style == InteriorStyle.House ? Grain(k.WoodDark) : Enamel(Hue(250, 249, 246)), White);
+            Pillow(-0.53f, 0.53f, Rail - 0.03f, Rail + 0.04f, -0.53f, 0.53f, 0.014f, k.Key == "keep" ? CastleTone() : style == InteriorStyle.House ? Grain(k.WoodDark) : Enamel(Hue(250, 249, 246)), White);
 
         public void Doorway(RoomLook k, bool lift)
         {

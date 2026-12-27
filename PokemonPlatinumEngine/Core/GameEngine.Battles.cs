@@ -243,7 +243,7 @@ public partial class GameEngine
             OwnLevel = party == flow.Party ? LeadLevel() : party.Members.FirstOrDefault(p => !p.IsFainted)?.Level ?? 0
         };
         // Where it stood on an open map, for its picture alone (plan 50 · IP2)
-        var stood = MeetingOnTheLand(openWildStood);
+        var stood = MeetingOnTheLand(openWildStood, shown: kind == BattleKind.Normal && wilds.Count == 1 && !sos && raid == null && beside == null && totem == null ? wildPkmn : null, own: party);
         openWildStood = null;
         StartTransition(GameState.Battle, () =>
         {
@@ -264,7 +264,7 @@ public partial class GameEngine
                 Partner = beside,
                 Conditions = BattleConditionsHere(totem: totem),
                 // When, under what sky and how it was met, for a catch's mark (plan 10 · F9), and the Mark Charm's three tries (plan 40 · GE5)
-                Encounter = new MarkMoment(GameClock.Now, FieldWeatherHere(), flow.Hooked, Charms.Held(flow.Bag, Charms.Mark)),
+                Encounter = new MarkMoment(TimeHere, FieldWeatherHere(), flow.Hooked, Charms.Held(flow.Bag, Charms.Mark)),
                 Kind = kind,
                 CannotFlee = cannotFlee,
                 PlayerName = name,
@@ -320,7 +320,7 @@ public partial class GameEngine
         // (in an open map, the cover under the player's capsule: plan 32 · OW7)
         Terrain = flow.Hooked ? Battle.Sim.BattleTerrain.Water : flow.Open is { } open ? OpenTerrainHere(open) : TerrainAt(flow.Map, flow.Player.GridX, flow.Player.GridY),
         Fishing = flow.Hooked,
-        Night = GameClock.IsNight,
+        Night = NightHere,
         HasCaught = species => flow.Pokedex.IsCaught(species.DexNumber),
         Weather = Weathers.InBattle(FieldWeatherHere()),
         // (in eight Badges, whatever the region's own ladder is: Alola's stamps, the Royale's ranks, the Survey Corps')
@@ -701,7 +701,7 @@ public partial class GameEngine
         }
         // Where the trainer stands on an open map, for the battle's picture alone (plan 50 · IP2)
         var person = OpenPersonOf(trainerNpc);
-        var stood = MeetingOnTheLand(person?.Pos, person);
+        var stood = MeetingOnTheLand(person?.Pos, person, asked == BattleFormat.Single && partner == null && !inTheAir && !trainer.AtAStarBase ? trainer.Party.Members.FirstOrDefault(p => !p.IsFainted) : null, side);
         StartTransition(GameState.Battle, () =>
         {
             AwaitModels(shown);

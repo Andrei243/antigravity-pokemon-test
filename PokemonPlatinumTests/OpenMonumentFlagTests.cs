@@ -109,6 +109,8 @@ public class OpenMonumentFlagTests
     [InlineData(OpenMonumentKind.StoneWall, "a wall", 4, 1.1, 0.7)]
     [InlineData(OpenMonumentKind.Fence, "a fence", 4, 1.1, 0.4)]
     [InlineData(OpenMonumentKind.Signpost, "a fingerpost", 1.2, 2.6, 1.2)]
+    [InlineData(OpenMonumentKind.PaintedCross, "a painted cross, a1", 1.1, 2.15, 2.2)]
+    [InlineData(OpenMonumentKind.PaintedCross, "a painted cross, b8", 1.1, 2.15, 2.2)]
     public void WhatStandsAlongTheRoadsBuildsTheSameEveryTimeAndStaysLight(OpenMonumentKind kind, string name, double wide, double high, double deep)
     {
         MeshBuilder Built()
@@ -124,6 +126,48 @@ public class OpenMonumentFlagTests
         // There are a thousand of them in the three regions: a sunflower patch, the heaviest, stays under a house's own count
         Assert.True(first.VertexCount < 12000, $"{kind}: {first.VertexCount} vertices");
         Assert.True(first.Vertices.Max(v => v.Y) > 0.4f, $"{kind} lies flat");
+    }
+
+    [Fact]
+    public void TheRootsOnTheWallFaceWhoeverLooksAtIt()
+    {
+        // The monuments' pass leaves out faces seen from behind: wound the other way round, the roots were never drawn (2026-12-27)
+        var mesh = new MeshBuilder();
+        OpenMonumentArt.Build(new OpenMonument("roots", OpenMonumentKind.WallRoots, OpenBox.Metres("roots", 0, 0, 0, 4.6, 3.9, 0.24), PokemonPlatinumEngine.Data.Direction.Down), new KitBuilder(new ArtSheet(), 1f), mesh, 0f);
+        for (int i = 0; i + 2 < mesh.VertexCount; i += 3)
+        {
+            var n = System.Numerics.Vector3.Cross(mesh.Vertices[i + 1] - mesh.Vertices[i], mesh.Vertices[i + 2] - mesh.Vertices[i]);
+            Assert.True(n.Z > 0, $"triangle {i / 3} faces the wall");
+        }
+    }
+
+    [Theory]
+    [InlineData("a painted cross, a1", 0)]
+    [InlineData("a painted cross, d8", 7)]
+    [InlineData("a painted cross", 0)]
+    public void APaintedCrossTellsTheLifeItsNameEndsOn(string name, int life) =>
+        Assert.Equal(life, OpenMonumentArt.LifeOf(name));
+
+    [Fact]
+    public void TheCemeteryOfPaintedCrossesStandsByTheChurchAndTellsEveryLife()
+    {
+        var map = Laid("sindrilesti");
+        var crosses = map.Monuments.Where(m => m.Kind == OpenMonumentKind.PaintedCross).ToList();
+        Assert.True(crosses.Count >= 12, $"{crosses.Count} crosses");
+        Assert.Equal(crosses.Count, crosses.Select(m => m.Name).Distinct().Count());
+        Assert.Equal(Enumerable.Range(0, OpenMonumentArt.Lives), crosses.Select(m => OpenMonumentArt.LifeOf(m.Name)).Distinct().Order());
+        var church = map.Solids.Single(s => s.Name == "the wooden church");
+        foreach (var cross in crosses)
+        {
+            // Each is walked round: a solid of its own, inside its box, so that it isn't drawn as a block
+            Assert.Single(map.Solids, s => s.Name == cross.Name && cross.Holds(s));
+            // and none stands in the church or on another
+            Assert.False(Overlap(cross.Box, church), cross.Name);
+            Assert.DoesNotContain(crosses, o => o != cross && Overlap(cross.Box, o.Box));
+        }
+
+        static bool Overlap(OpenBox a, OpenBox b) =>
+            a.Min.X < b.Max.X && b.Min.X < a.Max.X && a.Min.Z < b.Max.Z && b.Min.Z < a.Max.Z;
     }
 
     [Theory]
