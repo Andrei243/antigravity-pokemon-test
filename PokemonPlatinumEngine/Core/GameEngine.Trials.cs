@@ -140,7 +140,7 @@ public partial class GameEngine
 
     // ------------------------------------------------------------------ the picture
 
-    private const string CartPony = "Hutulmare";
+    private static string CartPony => MountRules.SpeciesOf(MountRules.Hutulmare)!;
     private static string DroverLook => CharacterStyle.InKit(CharacterStyles.Default.CharacterFor("shepherd"), CharacterKit.Grown);
 
     private readonly List<OpenThingDraw> openThings = new();
