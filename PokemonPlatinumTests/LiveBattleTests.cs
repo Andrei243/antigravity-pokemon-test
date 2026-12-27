@@ -829,6 +829,18 @@ public partial class LiveBattleTests
     }
 
     [Fact]
+    public void ANewcomerThatChangesNothingDoesNotBeginTheCountAgain()
+    {
+        // Neither Snorlax's nor Blissey's Normal attacks touch a Ghost, nor the Ghost's theirs
+        var b = Live(new[] { Modern("Snorlax", 50, "Body Slam"), Modern("Blissey", 50, "Tackle") }, new[] { Modern("Gengar", 50, "Lick") });
+        Run(b, LiveTimes.Deadlock / 2);
+        b.Step(new() { Switch = 2 });
+        Run(b, LiveTimes.Deadlock / 2 + 2 * S);
+        Assert.True(b.Core.IsDeadlocked);
+    }
+
+
+    [Fact]
     public void OneAttackThatWorksOrAnythingThatHurtsIsNoDeadlock()
     {
         // The foe's works, though it never uses it; and a poison that bites, though neither's attacks do

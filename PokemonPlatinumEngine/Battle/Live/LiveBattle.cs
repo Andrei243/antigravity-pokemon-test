@@ -240,14 +240,23 @@ public sealed partial class LiveBattle
     /// <summary>
     /// No PP runs out here to end what neither side can win, so two that can do nothing to one another struggle, as they
     /// would in turns once theirs had: when nobody has lost any HP for <see cref="LiveTimes.Deadlock"/>, and from then on
-    /// until one of the two is another or finds an attack that works.
+    /// until one of the two is another or finds an attack that works. A newcomer begins the count again only if one of the
+    /// pair it makes can hurt the other, or a trainer who keeps swapping would keep such a battle from ever ending.
     /// </summary>
     private void SeeWhetherTheyCanHurt()
     {
         var (mine, foe) = (Core.At(Mine).Pokemon, Core.At(Foe).Pokemon);
+        if (stood.Mine?.CurrentHP < stood.MineHad || stood.Foe?.CurrentHP < stood.FoeHad) quietSince = Tick;
+        // While a place is empty, one going and the next not yet there, the two that stood are still the ones remembered
+        if (!Core.At(Mine).IsActive || !Core.At(Foe).IsActive)
+        {
+            stood = (stood.Mine, stood.Foe, stood.Mine?.CurrentHP ?? 0, stood.Foe?.CurrentHP ?? 0);
+            Core.LiveDeadlock(false);
+            return;
+        }
         bool same = mine == stood.Mine && foe == stood.Foe;
-        if (!same || mine?.CurrentHP < stood.MineHad || foe?.CurrentHP < stood.FoeHad) quietSince = Tick;
-        stood = (mine, foe, mine?.CurrentHP ?? 0, foe?.CurrentHP ?? 0);
+        if (!same && (Core.LiveTouches(Mine) || Core.LiveTouches(Foe))) quietSince = Tick;
+        stood = (mine, foe, mine!.CurrentHP, foe!.CurrentHP);
         Core.LiveDeadlock(Quiet > LiveTimes.Deadlock || same && Core.IsDeadlocked);
     }
 
