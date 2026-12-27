@@ -202,6 +202,20 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 ### LB6 · The record, the tools and the budgets
 - The Vs. Recorder's live section and its replay; the playthrough bot and the key fuzzer through live battles (`Autoplayer` answers the driver as it answers `Suggest()`), `RecordingTests` with a live battle; `profile`'s scene of a live battle (the floor judged on a quiet machine); `BudgetTests`' line for a tick.
 
+### LB6 as built (2026-12-27)
+
+- **The file** (`BattleRecordFile.Live`, `Battle/Sim/BattleRecordFile.Live.cs`; `docs/data-files.md`, "Recorded battles"): the Vs. Recorder's own, with a `live` section in place of the answers: the ticks as a string of runs, what the menus gave a row each, the stage. It is written as shape 2; a battle of turns is still shape 1 and its text is what it was. A minute of three against three is about 10 KB, most of it the teams.
+- **The clock has a version of its own** (`RecordedLive.RulesNow`: the live table and every number of `LiveTimes` and `LiveNumbers`), so a battle recorded before one was tuned is refused, and `GameDataFiles.Version`, which would have refused every recording of turns with it, is left alone.
+- **What the rules refused is no part of the record**: a replay has no Nuzlocke or run to refuse it by (`LiveBattle.UseTheHands`).
+- **Watched** by the list as any other (`BattleEngine.ForReplay`): the recorded ticks are the hands, Run held is three times the pace, Menu leaves, the shoulders turn the camera. One that ends otherwise than it was recorded, or runs out, breaks off. The list tells it by its clock ("Real-Time Battle · 0:42").
+- **Not taken**: SUSPEND AND QUIT stays closed in one, and the film desk doesn't list one (its films are cut by turns).
+- **The tools**: the playthrough bot backs out of a menu somebody left open, catches where it is told to, gives a fuzzer its battle back, counts them, and tells of one that goes on past ten minutes (its ticks never stand still, so the softlock's detector can't). `StateHash` has where everyone stands, in such a battle alone.
+- **`Core/Autoplay/TwoMinds.cs`** is LB3's battles of two minds, out of the tests, for them and the tools alike. The harness's `live lengths` wrote the rulings' table at six tenths of the damage: 10 to 15 s for one against one, 37 to 49 for three against three.
+- **`profile`** has two scenes, `live battle, in the city` and `live battle in a sandstorm`, last in the mode; `BudgetTests` a tick's line. **Neither has a figure**: `profile` wants a quiet machine, and the test's `Measure` is to become a `Hold` with what it tells there.
+- **Seen without a test**: the harness's `live records` (twelve battles of two minds, one with the menus' hands in an uneven picture, a Mega Evolution, a catch, refused hands: each written, read, fought again and watched at both paces to the same log) and `LIVE_PART=bot` (the question, the bot, four of the key fuzzer's) and `replay` (`lr00` to `lr03`).
+- **For the user**: five battles in 2,400 weren't over in five minutes, both sides healing as fast as they are hurt (rulings, "How long a battle is"). Two minds do that; a player would stop.
+- **No test was run**, on the user's word. To run: `LiveRecordTests` (new), `RecordingTests`, `BudgetTests`, `LiveBattleTests`, `LiveFaceTests`, `LiveEraTests`, `BattleRecordFileTests`, `ReplayViewerTests`, `VsRecorderGameTests`, `LearnedMoveRecordTests`, the films' (`FilmTests` and its like), `BattleRetry` and suspension tests, `PlaythroughBotTests`, `FieldFuzzTests`, `TextTests`, `RomanianTests`, `ArchitectureTests`, and what must not move: the golden battles, both oracles, the golden saves and scripts.
+
 ### LB7 · In the street (optional)
 - Decision 1 (b): the fight in the field itself with no transition, the city's street the arena, the models drawn live on the grid map. Only if the user asks for it once LB5 has been played.
 
@@ -227,7 +241,7 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 - [x] LB3 The mind (2026-12-26, "LB3 as built"; for the user: how long a battle is, and a battle neither side can win)
 - [x] LB4 The face (2 sessions: 2026-12-26 and 2026-12-27, "LB4 as built", the first and the second session; its tests are written and not yet run)
 - [x] LB5 Into the era (2026-12-27, "LB5 as built"; its tests are written and not yet run)
-- [ ] LB6 The record, the tools and the budgets
+- [x] LB6 The record, the tools and the budgets (2026-12-27, "LB6 as built"; its tests are written and not yet run, and the two timings are to be read on a quiet machine)
 - [ ] LB7 In the street (optional)
 
 **Confirmed by the user, 2026-12-27:** LB4's second session's choices as built (what the 60% covers, when Struggle comes, every menu stopping the clock, the five seconds after a faint, RUN on the menu alone and no PP items).

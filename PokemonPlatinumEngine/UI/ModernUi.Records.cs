@@ -942,8 +942,9 @@ internal static partial class ModernUi
         if (chosen.Day is { } fought) UiFonts.Draw(Words.Date(fought), x, y + 60, 28, Muted, UiWeight.ExtraBold);
         var (word, colour) = ReplayResult(chosen.Result);
         float tagW = Tag(x, y + 112, word, colour, 44);
-        string format = Text.Of(chosen.Format == BattleFormat.Double ? "replays.double" : "replays.single");
-        string turns = chosen.Turns == 1 ? Text.Of("replays.oneTurn") : Text.Of("replays.turns", ("turns", chosen.Turns));
+        // (one in real time is told by its clock, plan 49 · LB6)
+        string format = Text.Of(chosen.Live != null ? "replays.realTime" : chosen.Format == BattleFormat.Double ? "replays.double" : "replays.single");
+        string turns = chosen.Live is { Seconds: var clock } ? $"{clock / 60}:{clock % 60:00}" : chosen.Turns == 1 ? Text.Of("replays.oneTurn") : Text.Of("replays.turns", ("turns", chosen.Turns));
         UiFonts.DrawCentered(format + "  ·  " + turns, x + tagW + 20, y + 134, 28, Ink, UiWeight.ExtraBold);
         UiShapes.Fill(new Rectangle(x, y + 190, wide, 3), 1.5f, Rule);
 

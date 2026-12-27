@@ -47,6 +47,7 @@
 //   dotnet run --project tools/ShotHarness -- <output dir> ways               the ways to play (plan 13): the level cap and the line a battle says when it holds a Pokémon back, Roark under Normal and under Challenge
 //   dotnet run --project tools/ShotHarness -- <output dir> fulldex            the game with every species in it: the start's steps, the National Pokédex walked whole, the boxes full, a save of it all, forty battles, with the memory and what is held after each
 //   dotnet run --project tools/ShotHarness -- <output dir> stage              plan 42 · PS1: props worn on a species of each body plan (sh04_body_<plan>); not part of `all`
+//   dotnet run --project tools/ShotHarness -- <output dir> live lengths|records   plan 49 · LB6, no window: the table of how long such a battle is, and battles recorded and played again
 //   dotnet run --project tools/ShotHarness -- <output dir> live [moves [move ...]]   plan 49 · LB4: a battle in real time through the game's own face, its arenas, and boards of the era's moves from its camera; not part of `all`
 //   dotnet run --project tools/ShotHarness -- <output dir> skips              no shots: four of the story's scenes played and then skipped by the hold (plan 12 · Q20), with what each way left told side by side
 //   dotnet run --project tools/ShotHarness -- <output dir> play [minutes] [seed] [--keys] [--past-opening]   the playthrough bot (plan 16 · T7) from the bedroom, a shot at each first arrival and play.md; --keys the key fuzzer
@@ -84,6 +85,8 @@ if (mode == "ab") { Timings.Ab(args, startDir); return; }
 
 // Plan 49 · LB0: the prototype fight's minute alone, with no window and no game
 if (mode == "liveproto" && args.Contains("minute")) { Harness.LiveMinute(outDir); return; }
+// Plan 49 · LB6: how long battles in real time are, and whether their recordings play again, as bare
+if (mode == "live" && args.Length > 2 && Harness.LiveTool(outDir, args[2])) return;
 
 // Whatever the game writes (a slot's save, the options, a crash's files) goes into the output folder and nowhere
 // else (plan 12 · Q2). The folder is named outright; a portable.txt in it says the same to anything that asks the

@@ -137,12 +137,14 @@ public partial class BattleEngine
 
     /// <summary>
     /// The battle as the Vs. Recorder keeps it, on the day given (plan 08 · P10): the opening, the record of its seed
-    /// and answers, and how it ended. Null for a battle whose chance was no <see cref="BattleRandom"/>.
+    /// and answers, and how it ended. A battle in real time keeps its ticks in place
+    /// of answers (<see cref="BattleRecordFile.Live"/>). Null for a battle whose chance was no <see cref="BattleRandom"/>.
     /// </summary>
     public BattleRecordFile? RecordFile(DateTime day)
     {
-        // (a battle in real time has no answers to keep: its own record is plan 49 · LB6's)
-        if (clocked != null || ChangedFromOutside || Opening.Closing(core, day) is not { } file) return null;
+        // One in real time is its seed and its ticks (plan 49 · LB6), and none where a tool gave it a mind, an arena or times of its own
+        if (clocked != null) return clockIsTheGames ? Opening.Closing(clocked, day) : null;
+        if (ChangedFromOutside || Opening.Closing(core, day) is not { } file) return null;
         // A take of the studio names its film and the lines chosen, which the premiere picks again (plan 42 · PS4)
         if (studio != null)
         {
@@ -1721,6 +1723,7 @@ public partial class BattleEngine
         if (OnTheClock || clocked != null && IsBattleOver)
         {
             UI.ModernUi.DrawLive(screenWidth, screenHeight, this, Live!);
+            if (Watched is { } recorded) UI.ModernUi.ReplayTag(screenWidth, recorded, WatchFast);
             return;
         }
         HUD.Draw(

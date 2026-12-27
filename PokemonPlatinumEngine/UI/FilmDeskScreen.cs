@@ -112,7 +112,7 @@ public sealed class FilmDeskScreen : IPointable
 
     public void Open(IEnumerable<ReplayEntry> recordings, IEnumerable<string> heard, DateTime day)
     {
-        Recordings = recordings.Where(r => r.Playable && r.File!.StudioFilm == null).ToList();
+        Recordings = recordings.Where(r => r.Playable && r.File!.StudioFilm == null && r.File.Live == null).ToList();
         Songs = heard.Where(MayScore).OrderBy(s => s, StringComparer.Ordinal).ToList();
         today = day;
         drafts.Clear();
