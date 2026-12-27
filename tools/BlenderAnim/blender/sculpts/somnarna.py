@@ -4,8 +4,8 @@
 # From its drawing (docs/art/reference/gemini/unova/2518-Somnarna.jpg): Musharna woken and grown into a great round
 # dream-tapir on four stub legs: rose above and lilac below, with Munna's flowers on its flanks, a short drooping trunk,
 # lobed ears, eyes half open and full of light, a broad band of night sky with stars and moons right across its back; and
-# the smoke of its brow grown into a ring of cloud that hangs round its whole body, low under the trunk, high behind,
-# with curls, stars and bubbles in it. Everything is measured in the model's own height.
+# the smoke of its brow grown into a loose ring that drifts round its whole body, low under the trunk, high behind, a thin
+# thread between a few scalloped billows, with curls, stars and bubbles in it. Everything is measured in the model's own height.
 # `Face` (an eye's place on a fused surface) and `eye` (an eye of exact, stacked pieces in the five states) are used by
 # the other scripts of its lot through sibling("somnarna").
 import os, sys, math
@@ -19,12 +19,14 @@ cutout = sibling("totemsight").cutout
 caster = sibling("cerberhound").caster
 states = sibling("raitenko").states
 
-ROSE, MID, LILAC, DEEP, FLOWER, NAIL = "#F6BCDC", "#EDB6DF", "#D9AFE2", "#BE90CE", "#E592C2", "#F8DCE6"
+# the head is paler than the body, the feet deeper, the cloud stronger: parts that part in the shiny, each in a tint of its own
+HEAD, HEADLOW, EAR, LOBE = "#F6BEDD", "#EDB4DE", "#F0B8E0", "#E0AAE8"
+BODY, LILAC, DEEP, FOOT, FLOWER, NAIL = "#E6A2C8", "#C9A0DC", "#BE90CE", "#A97CC8", "#D97BB0", "#F6D8E2"
 LINE, LIGHT, LIGHT2, STAR = "#7E4378", "#FFF3B8", "#FFD97E", "#FFF2A0"
-NIGHT = [(0.0, "#9480CE"), (0.35, "#8E74C8"), (0.75, "#B26CB6"), (1.0, "#C274B2")]
-CPINK, CLILAC, CDEEP, CPALE = "#F893D2", "#BE92F0", "#9C72D8", "#FBC8EC"
-CURLS = ((58, 24, 0.1), (88, 22, 0.105), (-22, 24, 0.088), (-72, 24, 0.098), (150, 24, 0.108), (-158, 24, 0.105), (118, 20, 0.092))      # round the ring, up, the billow's size
-
+NIGHT = [(0.0, "#8672BE"), (0.35, "#8069BC"), (0.75, "#A25FAE"), (1.0, "#B263A8")]
+CPINK, CLILAC, CDEEP, CPALE = "#FA86D0", "#B98AF2", "#9A6CDC", "#FFA0E4"
+# where the smoke gathers into billows: degrees round from the front toward +X, the billow's size, how far behind it its tail runs
+BILLOWS = ((-38, 0.092, 74), (24, 0.058, 42), (74, 0.108, 58), (113, 0.064, 38), (160, 0.104, 58), (206, 0.086, 54), (254, 0.066, 48))
 
 # --- eyes of exact pieces -----------------------------------------------------------------------------------------
 class Face:
@@ -115,11 +117,11 @@ H, HR = np.array([0, -0.375, 0.6]), np.array([0.285, 0.25, 0.265])
 
 
 def add_body(b):
-    b.add("body", ell(C, R), ROSE, "body")
-    b.add("head", ell(H, HR), ROSE, "head")
-    b.add("cheek", ell((0.12, -0.42, 0.515), (0.16, 0.155, 0.13)), ROSE, "head", mirror=True)
+    b.add("body", ell(C, R), BODY, "body")
+    b.add("head", ell(H, HR), HEAD, "head")
+    b.add("cheek", ell((0.12, -0.42, 0.515), (0.16, 0.155, 0.13)), HEAD, "head", mirror=True)
     # the trunk: broad from the brow, drooping, its tip turned a little under
-    b.add("trunk", tube([(0, -0.47, 0.63), (0, -0.565, 0.53), (0, -0.605, 0.43), (0, -0.59, 0.345)], [0.17, 0.125, 0.092, 0.07]), ROSE, "head")
+    b.add("trunk", tube([(0, -0.47, 0.63), (0, -0.565, 0.53), (0, -0.605, 0.43), (0, -0.59, 0.345)], [0.17, 0.125, 0.092, 0.07]), HEAD, "head")
     # four stubs, the fore pair on its two leg bones, the hind pair on the body, which has none for them
     for s, sd in ((1, "R"), (-1, "L")):
         for nm, x, y, r, bn in (("fore", 0.205, -0.17, 0.115, "leg" + sd), ("hind", 0.215, 0.33, 0.122, "body")):
@@ -131,11 +133,13 @@ def add_body(b):
     # the ears: thin, held out and back, their lower edge in three lobes
     ex = unit(0.9, 0.44, 0); O = np.array([0.2, -0.315, 0.77])
     for i, (u, z, a, h) in enumerate(((0.06, 0.02, 0.1, 0.075), (0.17, 0.0, 0.1, 0.085), (0.125, -0.115, 0.062, 0.08), (0.215, -0.105, 0.062, 0.078), (0.285, -0.03, 0.056, 0.064))):
-        b.add(f"ear{i}", ell(O + ex * u + (0, 0, z), (a, 0.032, h), rot=(0, 0, 26)), MID if i < 2 else "#C795DA", "head", mirror=True)
-    b.add("stub", tube([(0.05, 0.49, 0.45), (0.075, 0.56, 0.42), (0.1, 0.6, 0.37)], [0.034, 0.028, 0.012]), "#F0A0B8", "body")
-    # rose where the light falls, lilac below
-    b.paint(lambda P: smoothstep(0.62, 0.2, P[:, 2] + 0.12 * P[:, 1]), LILAC, on=["body", "head", "cheek", "trunk", "fore", "hind"])
+        b.add(f"ear{i}", ell(O + ex * u + (0, 0, z), (a, 0.032, h), rot=(0, 0, 26)), EAR if i < 2 else LOBE, "head", mirror=True)
+    b.add("stub", tube([(0.05, 0.49, 0.45), (0.075, 0.56, 0.42), (0.1, 0.6, 0.37)], [0.034, 0.028, 0.012]), "#EE8FA4", "body")
+    # rose where the light falls, lilac below; the head keeps its own pale rose
+    fall = lambda P: smoothstep(0.62, 0.2, P[:, 2] + 0.12 * P[:, 1])
+    b.paint(fall, LILAC, on=["body", "fore", "hind"]); b.paint(fall, HEADLOW, on=["head", "cheek", "trunk"])
     b.paint(lambda P: 0.55 * smoothstep(0.24, 0.12, P[:, 2]) * (np.abs(P[:, 0]) < 0.4), DEEP, on=["body"])
+    b.paint(lambda P: smoothstep(0.13, 0.07, P[:, 2]), FOOT, on=["fore", "hind"])
 
 
 def add_marks(b, trunk, whole):
@@ -166,70 +170,82 @@ def add_marks(b, trunk, whole):
         b.add(f"smile{s}", outward(tube(g.at(L[:, 0], L[:, 1], np.full(22, 0.0)), np.interp(np.linspace(0, 1, 22), [0, 0.4, 1], [0.008, 0.0095, 0.004]), seg=7, per=1)), LINE, "head", fuse=False)
     for i, (z, w) in enumerate(((0.03, 0.075), (-0.04, 0.062), (-0.1, 0.05))):
         L = spline([(-w, z - 0.012, 0), (0, z, 0), (w, z - 0.012, 0)], n=11)
-        b.add(f"fold{i}", outward(tube(f.at(L[:, 0], L[:, 1], np.full(11, -0.002)), np.interp(np.linspace(0, 1, 11), [0, 0.5, 1], [0.002, 0.0062, 0.002]), seg=6, per=1)), "#B878AE", "head", fuse=False)
+        b.add(f"fold{i}", outward(tube(f.at(L[:, 0], L[:, 1], np.full(11, -0.002)), np.interp(np.linspace(0, 1, 11), [0, 0.5, 1], [0.002, 0.0062, 0.002]), seg=6, per=1)), "#BC7CA2", "head", fuse=False)
 
 
-def ring(t):
-    """The ring's middle line: t in degrees from the front toward +X; low before the trunk, high behind the back."""
-    a = np.radians(np.asarray(t, float)); c, s = np.cos(a), np.sin(a)
-    x = 0.51 * s + 0.02 * np.sin(3 * a); y = 0.02 - 0.61 * c + 0.02 * np.cos(2 * a); z = 0.515 - 0.33 * c + 0.03 * np.sin(2 * a + 0.6) + 0.018 * np.sin(5 * a)
+def haze(t):
+    """The smoke's middle line: t in degrees from the front toward +X. It hangs loose of the body all the way round, low and slack
+    before the trunk, and climbs to the height of the back behind."""
+    a = np.radians(np.asarray(t, float))
+    x = 0.54 * np.sin(a) + 0.02 * np.sin(2 * a + 0.5); y = 0.0 - 0.615 * np.cos(a) + 0.02 * np.cos(2 * a)
+    z = 0.545 - 0.335 * np.cos(a) + 0.05 * np.sin(2 * a + 0.3) + 0.042 * np.sin(3 * a - 0.5)
     return np.stack([x, y, z], -1)
 
 
-def billow(t, e):
-    """Where a curled billow sits on the ring, and the way its curl looks."""
-    q = ring(t); o = unit(q[0], q[1], 0); n = unit(*(o * math.cos(math.radians(e)) + np.array([0, 0, math.sin(math.radians(e))])))
-    return q + n * 0.022, n
+def girth(t):
+    """How thick the smoke is there: each billow a round head with a long tail thinning out behind it, a thread between them."""
+    t = np.asarray(t, float); r = 0.031 + 0 * t
+    for c, h, tail in BILLOWS:
+        d = (t - c + 180) % 360 - 180; r = np.maximum(r, 0.031 + (h - 0.031) * 0.86 * np.where(d > 0, np.exp(-(d / 11) ** 2), np.exp(-(np.abs(d) / (0.42 * tail)) ** 1.5)))
+    return r
+
+
+def facing(t, e):
+    """A place on the smoke's line and the way out of it: e degrees up from level."""
+    q = haze(t); o = unit(q[0], q[1], 0); return q, unit(*(o * math.cos(math.radians(e)) + np.array([0, 0, math.sin(math.radians(e))])))
 
 
 def add_cloud(b):
-    T = np.arange(0, 360, 12.0); Q = ring(T); r = 0.08 + 0.014 * np.sin(np.radians(T * 3 + 40)) + 0.008 * np.sin(np.radians(T * 7)) - 0.004 * np.cos(np.radians(T))
-    Q = np.vstack([Q, Q[:2]]); r = np.concatenate([r, r[:2]])
-    b.add("cloud", tube(Q, r, seg=16, per=3), CLILAC, "body")
-    rs = np.random.RandomState(5); puffs = []
-    for i, t in enumerate(np.arange(2, 360, 11.0)):
-        q = ring(t); o = unit(q[0] * 1.15, q[1], 0.0); g = 1.02 - 0.16 * math.cos(math.radians(t)); e = (0.95, -0.35, 0.35, -0.95, 0.6)[i % 5] + 0.4 * rs.rand()
-        rr = (0.046 + 0.05 * rs.rand() ** 1.6 + (0.024 if i % 5 == 0 else 0)) * g; p = q + (o * math.cos(e) + np.array([0, 0, math.sin(e)])) * (0.05 + 0.012 * rs.rand()) * g
-        b.add(f"puff{i}", ell(p, (rr, rr, rr * 0.92), sub=3), CPINK if (i // 4) % 3 != 1 else CLILAC, "body"); puffs.append((p, rr))
-    for i, (t, e, rr) in enumerate(CURLS):
-        p, n = billow(t, e); b.add(f"puffcurl{i}", ell(p, (rr, rr, rr), sub=3), CPINK, "body"); puffs.append((p, rr))
-    for i, (t, e, rr) in enumerate(((14, 62, 0.082), (4, -40, 0.088), (33, 48, 0.085), (30, -35, 0.082), (47, -10, 0.09), (-12, -50, 0.08))):       # before the breast, where it is seen first
-        p, n = billow(t, e); b.add(f"pufffront{i}", ell(p + n * 0.018, (rr, rr, rr), sub=3), (CPINK, CLILAC)[i % 2], "body"); puffs.append((p + n * 0.018, rr))
+    """The smoke of its dreams, a loose ring round it: billows with scalloped heads, each trailing a tail that thins to a thread
+    before the next."""
+    T = np.arange(0, 360, 8.0); Q, r = haze(T), girth(T); Q = np.vstack([Q, Q[:2]]); r = np.concatenate([r, r[:2]])
+    b.add("cloud", tube(Q, r, seg=16, per=3), CLILAC, "body"); rs = np.random.RandomState(18); n, puffs = 0, []
+    for c, h, tail in BILLOWS:
+        deg = math.degrees(h / 0.6)                                                # the billow's own radius, in degrees of the ring
+        for d, e, k, off in ((0.66, 50, 0.62, 0.62), (-0.35, 84, 0.68, 0.66), (0.8, -14, 0.56, 0.6), (-0.05, 14, 0.78, 0.55), (-1.4, 60, 0.52, 0.58), (-2.35, 40, 0.4, 0.46)):   # its head in scallops, smaller down the tail
+            q, o = facing(c + d * deg, e + rs.uniform(-9, 9)); rr = h * k * rs.uniform(0.92, 1.1)
+            b.add(f"puff{n}", ell(q + o * h * off, (rr, rr, rr * 0.93), sub=3), CPINK, "body"); puffs.append((q + o * h * off, rr)); n += 1
+    A_ = np.arange(0, 360, 2.0); L, G = haze(A_), girth(A_); O = np.stack([L[:, 0], L[:, 1], 0 * A_], 1); O /= np.linalg.norm(O, axis=1, keepdims=True)
+    def where(P):
+        """How high over the line each point is (in the smoke's own thickness), and how it lies in a slow twist round it."""
+        j = np.linalg.norm(P[:, None] - L[None], axis=2).argmin(1); d = P - L[j]; h = d[:, 2] / G[j]
+        return h, np.sin(np.arctan2(d[:, 2], (d * O[j]).sum(1)) + np.radians(A_[j]) * 4)
+    b.paint(lambda P: 0.75 * smoothstep(0.1, 0.8, where(P)[1]), CPINK, on=["cloud"])
+    b.paint(lambda P: 0.85 * smoothstep(0.0, -0.95, where(P)[0]), CDEEP)
+    b.paint(lambda P: 0.8 * smoothstep(0.75, 1.5, where(P)[0]), CPALE)
     P0, R0 = np.array([p for p, _ in puffs]), np.array([q for _, q in puffs])
     near = lambda P: np.sort(np.linalg.norm(P[:, None] - P0[None], axis=2) / R0[None], axis=1)
-    b.paint(lambda P: 0.75 * smoothstep(-0.02, -0.075, P[:, 2] - ring(np.degrees(np.arctan2(P[:, 0], -P[:, 1])))[:, 2]), CDEEP)
-    b.paint(lambda P: 0.7 * smoothstep(0.045, 0.1, P[:, 2] - ring(np.degrees(np.arctan2(P[:, 0], -P[:, 1])))[:, 2]), CPALE)
-    b.paint(lambda P: 0.6 * inside(near(P)[:, 1] - near(P)[:, 0] - 0.1, 0.1), CDEEP, on=["puff"])
+    b.paint(lambda P: 0.7 * inside(near(P)[:, 1] - near(P)[:, 0] - 0.09, 0.09) * inside(near(P)[:, 0] - 1.25, 0.1), CDEEP, on=["puff", "cloud"])       # the folds between a billow's scallops
 
 
 def add_dreams(b, tree):
-    """What drifts in the cloud: curls, stars, bubbles and a moon, on the side that looks out and up."""
-    for i, (t, e, kind, r) in enumerate(((28, 18, "star", 0.055), (103, 30, "star", 0.055), (43, 10, "bubble", 0.032), (73, 5, "bubble", 0.032), (6, 22, "bubble", 0.034),
-                                         (-47, 20, "star", 0.052), (-105, 25, "star", 0.052), (133, 25, "bubble", 0.036), (174, 20, "star", 0.055), (-134, 20, "moon", 0.055)) + tuple((t, e, "curl", r * 0.7) for t, e, r in CURLS)):
-        q, n = billow(t, e)
+    """What drifts in the smoke: a curl on each great billow, a few stars, bubbles and a moon, on the side that looks out and up."""
+    for i, (t, e, kind, r) in enumerate(((74, 14, "curl", 0.078), (-38, 14, "curl", 0.066), (160, 14, "curl", 0.076), (206, 16, "curl", 0.06), (113, 14, "curl", 0.046), (46, 12, "star", 0.036), (-66, 14, "star", 0.038), (94, 10, "star", 0.034), (137, 14, "star", 0.042), (186, 14, "star", 0.038),
+                                         (254, 16, "moon", 0.046), (24, 6, "bubble", 0.034), (62, 8, "bubble", 0.022), (-90, 12, "bubble", 0.026), (147, 10, "bubble", 0.026), (232, 12, "bubble", 0.024))):
+        q, n = facing(t, e)
         f = Face(tree, q, n); lay = lambda nm, O, c, l: b.add(f"dream{i}{nm}", cutout(f.at, O, l, 0.008, 0.03), c, "body", fuse=False, glow=c, surface="skin")
         if kind == "curl":
-            k = np.linspace(0, 1, 26); a = 2 * math.pi * 1.5 * k + 0.6 * i; q = r * (0.12 + 0.88 * k)
-            b.add(f"curl{i}", outward(tube(f.at(q * np.cos(a), q * np.sin(a), np.full(26, 0.001)), 0.0085 * np.interp(k, [0, 0.2, 0.8, 1], [0.6, 1, 1, 0.3]), seg=6, per=1)), "#8E5CC4", "body", fuse=False)
+            k = np.linspace(0, 1, 26); a = 2 * math.pi * 1.4 * k + 0.6 * i; q = r * (0.1 + 0.9 * k)
+            b.add(f"curl{i}", outward(tube(f.at(q * np.cos(a), q * np.sin(a), np.full(26, 0.001)), 0.0085 * np.interp(k, [0, 0.2, 0.8, 1], [0.6, 1, 1, 0.3]), seg=6, per=1)), "#8C50CC", "body", fuse=False)
         elif kind == "star":
             lay("a", star(r, 0.5, turn=90 + 20 * i), "#FFE9FA", 0.005)
         elif kind == "moon":
             lay("a", moon(r, turn=20), "#FFE9FA", 0.005)
         else:
-            lay("a", oval(r, r, n=18), "#FFE9FA", 0.004); lay("b", oval(r * 0.68, r * 0.68, n=16), "#D9A6F2", 0.006); lay("c", oval(r * 0.2, r * 0.2, (-r * 0.28, r * 0.28), n=8), "#FFFFFF", 0.008)
+            lay("a", oval(r, r, n=18), "#FFE9FA", 0.004); lay("b", oval(r * 0.68, r * 0.68, n=16), "#C9A0F6", 0.006); lay("c", oval(r * 0.2, r * 0.2, (-r * 0.28, r * 0.28), n=8), "#FFFFFF", 0.008)
 
 
 def somnarna(src, out):
     k = Kit(src, coat="skin"); b = Bird(k, 0.327)
     # the back alone, for what is cast on it
-    b.add("body", ell(C, R), ROSE, "body"); trunk = b.skin(0.016); k.parts.clear()
+    b.add("body", ell(C, R), BODY, "body"); trunk = b.skin(0.016); k.parts.clear()
     add_body(b)
     whole = b.skin(0.0142)
     add_marks(b, trunk, whole)
     b.build(voxel=0.0142, smooth=5, band=0.008, wband=0.04)
     add_cloud(b); cloud = b.skin(0.0165)
     add_dreams(b, cloud)
-    b.build(voxel=0.0165, smooth=5, band=0.02, name="cloud")
+    b.build(voxel=0.0145, smooth=3, band=0.02, name="cloud")
     # the eyes: half open, the lid level across a bowl of light
     P = [Face(whole, (0.182, -0.53, 0.615), (0.5, -0.86, 0.1), s) for s in (1, -1)]
     a, h = 0.062, 0.05
@@ -239,11 +255,11 @@ def somnarna(src, out):
     crease = stroke([(-a * 0.8, 0.85 * h), (0, 1.08 * h), (a * 0.85, 0.82 * h)], 0.01)
     def lay(state):
         for f, sd in zip(P, "RL"):
-            eye(b, f, "eye" + sd, state, [(bowl(1.24), "#C0609A", None, 0.003), (bowl(1.0), glow, (1.0, 0.86, 0.5), 0.006)], (a, h), LINE, brow=(0.05, 0.42), line=0.4)
+            eye(b, f, "eye" + sd, state, [(bowl(1.24), "#C85688", None, 0.003), (bowl(1.0), glow, (1.0, 0.86, 0.5), 0.006)], (a, h), LINE, brow=(0.05, 0.42), line=0.4)
             if state == "Open":
                 b.add("lid" + sd, cutout(f.at, lid, 0.0095, 0.008, 0.03), LINE, "head", fuse=False, surface="skin")
             if state in ("Open", "Fierce"):
-                b.add("crease" + sd, cutout(f.at, crease, 0.003, 0.006, 0.03), "#C47CB4", "head", fuse=False, surface="skin")
+                b.add("crease" + sd, cutout(f.at, crease, 0.003, 0.006, 0.03), "#BC7CA2", "head", fuse=False, surface="skin")
     states(b, lay)
     k.export(out)
 
