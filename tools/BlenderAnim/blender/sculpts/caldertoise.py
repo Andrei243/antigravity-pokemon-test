@@ -25,7 +25,7 @@ seen = sibling("dryadeon").seen; tk = sibling("terrakhan"); crag, stony = tk.cra
 HIDE, HIDEL, HIDED = "#762F2B", "#8D3F37", "#501F1E"
 BELLY, BELLYL, BELLYD = "#BC6632", "#CE7A40", "#7E3D22"
 ROCK, STONE, CLAW = ("#443836", "#62534F", "#2B2323"), ("#54433F", "#75625B", "#362A29"), ("#2C2425", "#524647", "#191415")
-CONE, CONEL, CONED = "#6C2A24", "#8A3C31", "#421917"
+CONE, CONEL, CONED = "#5E3324", "#7C4A31", "#3B1F16"
 PLATE = ("#A04E2C", "#C8703C", "#6B301F")
 LAVA, HOT, INK = "#FA6A10", "#FF9A20", "#1A1011"
 VOXEL = 0.0068
