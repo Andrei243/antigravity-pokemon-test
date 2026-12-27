@@ -179,6 +179,136 @@ public class LiveFaceTests
         Assert.Equal(b.EnemyPokemon.MaxHP, b.EnemyPokemon.CurrentHP);
     }
 
+    // ---------------------------------------------------------------- the trainer's hands
+
+    private static BattleEngine WithABag(BattleRandom? rolls = null, bool trainer = false, params string[] items)
+    {
+        var bag = new Inventory();
+        foreach (var item in items) bag.AddItem(ItemDatabase.Get(item)!, 2);
+        var party = new Party();
+        foreach (var p in new[] { Made("Lucario", 40, 1, "Aura Sphere", "Metal Claw"), Made("Meganium", 40, 3, "Body Slam") }) party.Add(p);
+        var foe = Made("Pikachu", 20, 2, "Splash");
+        var lida = new Trainer { Id = "test_foe", Name = "Lida", TrainerClass = "Ace Trainer" };
+        lida.Party.Add(foe);
+        var b = new BattleEngine(new BattleSetup
+        {
+            PlayerParty = party, Inventory = bag, Pokedex = new Pokedex(), Rules = Ruleset.Modern, Random = rolls ?? new BattleRandom(5),
+            WildPokemon = trainer ? new() : new() { foe }, Trainers = trainer ? new() { lida } : new(), Live = new LiveTerms { Alone = true }
+        });
+        b.LiveHands = _ => default;
+        Run(b, BattleEngine.LiveOpening + 0.1f);
+        return b;
+    }
+
+    [Fact]
+    public void AMenuStopsTheClockAndWhatItChoosesIsTheNextTicks()
+    {
+        var b = WithABag(items: "Super Potion");
+        Assert.True(b.OpenLiveMenu(BattleMenuState.Main));
+        int tick = b.Clock!.Tick;
+        Run(b, 1f);
+        Assert.Equal(tick, b.Clock.Tick);
+        Assert.Null(b.LiveStickYaw);
+        b.SelectMainMenuOption(2);
+        Assert.Equal(BattleMenuState.SwitchPokemon, b.HUD.MenuState);
+        // The one that is out can't be called for: said, and the team stays open
+        b.SelectSwitch(0);
+        Assert.NotNull(b.Live!.Refused);
+        Assert.True(b.LiveMenuUp);
+        b.SelectSwitch(1);
+        Assert.False(b.LiveMenuUp);
+        Run(b, LiveTimes.Recall / 30f + 0.2f);
+        Assert.Equal("Meganium", b.PlayerPokemon.Species.Name);
+        // And not straight back
+        Assert.True(b.OpenLiveMenu(BattleMenuState.SwitchPokemon));
+        b.SelectSwitch(0);
+        Assert.True(b.LiveMenuUp);
+    }
+
+    [Fact]
+    public void SomethingFromTheBagIsUsedOnceAndTheHandsAreFullAWhile()
+    {
+        var b = WithABag(items: new[] { "Super Potion", "Ether" });
+        foreach (var p in new[] { b.PlayerPokemon, b.Core.At(LiveBattle.Mine).Pokemon! }) p.CurrentHP = 10;
+        Assert.True(b.OpenLiveMenu(BattleMenuState.SelectBagPocket));
+        // No PP is spent here, and none given back
+        b.UseBagItem("Super Potion", 0);
+        Assert.False(b.LiveMenuUp);
+        Run(b, 0.1f);
+        Assert.True(b.PlayerPokemon.CurrentHP > 10);
+        Assert.Equal(1, b.PlayerInventory.GetQuantity(ItemDatabase.Get("Super Potion")!));
+        Assert.False(b.OpenLiveMenu(BattleMenuState.SelectBagPocket));
+        Assert.Equal(1, b.Clock!.Record.Ticks.Count(t => t.Item != null));
+        Run(b, LiveTimes.HandsFull / 30f + 0.1f);
+        Assert.True(b.OpenLiveMenu(BattleMenuState.SelectBagPocket));
+        b.SelectBagPocket(0);
+        b.SelectBagItem(b.BagListed.ToList().FindIndex(i => i.Data.Name == "Ether"));
+        Assert.True(b.LiveMenuUp);
+        Assert.NotNull(b.Live!.Refused);
+        Assert.Equal(2, b.PlayerInventory.GetQuantity(ItemDatabase.Get("Ether")!));
+    }
+
+    [Fact]
+    public void RunningIsOnThePanelAndNotFromATrainer()
+    {
+        var b = WithABag();
+        b.OpenLiveMenu(BattleMenuState.Main);
+        b.SelectMainMenuOption(3);
+        Run(b, 0.1f);
+        Assert.True(b.Clock!.IsOver || b.Clock.HandsFreeAt > b.Clock.Tick);
+        b = WithABag(trainer: true);
+        b.OpenLiveMenu(BattleMenuState.Main);
+        b.SelectMainMenuOption(3);
+        Assert.True(b.LiveMenuUp);
+        Assert.NotNull(b.Live!.Refused);
+    }
+
+    [Fact]
+    public void ABallThrownIsWatchedToItsRestBeforeAnybodyHearsWhatCameOfIt()
+    {
+        foreach (bool holds in new[] { false, true })
+        {
+            var b = WithABag(new BattleRandom(5).Force(RollKind.CatchShake, holds ? 0 : 65535), items: "Ultra Ball");
+            b.OpenLiveMenu(BattleMenuState.SelectBagPocket);
+            b.UseBagItem("Ultra Ball");
+            Run(b, 0.05f);
+            Assert.NotNull(b.Anim.Ball);
+            int tick = b.Clock!.Tick;
+            // The rules know already; the screen doesn't, and the clock stands
+            Run(b, BattleAnimator.BallSettleTime(b.Anim.Ball!.Shakes) - 0.2f);
+            Assert.Equal(tick, b.Clock.Tick);
+            Assert.Equal(BattleResult.None, b.Result);
+            Assert.Equal(holds, b.Clock.IsOver);
+            Run(b, 2f);
+            Assert.Equal(holds ? BattleResult.EnemyCaught : BattleResult.None, b.Result);
+            if (!holds) Assert.True(b.Clock.Tick > tick);
+            Run(b, BattleEngine.LiveClosing + 1f);
+            Assert.Equal(holds, b.IsBattleOver);
+        }
+    }
+
+    [Fact]
+    public void WhoeverWentUpIsSeenComingDownOnItsMarkAsItsMoveLands()
+    {
+        foreach (var name in new[] { "Fly", "Dig", "Phantom Force" })
+        {
+            var b = Wild(3, alone: true, name);
+            b.LiveHands = c => c.Tick == 0 ? new LiveInput { Move = 1 } : default;
+            LiveAct? act = null;
+            bool gone = false;
+            Run(b, 9f, each: () =>
+            {
+                act ??= b.Clock!.MyBody.Act;
+                if (act == null || b.Clock!.Tick > act.LandsAt) return;
+                gone |= b.Anim[BattleSide.Player, 0].Away;
+                if (b.Clock.Tick != act.LandsAt - 1) return;
+                Assert.False(b.Anim[BattleSide.Player, 0].Away, name);
+                Assert.True(Vector3.Distance(b.Live!.At(LiveWho.Mine), LiveView.Metres(act.Spot)) < 1.2f, name);
+            });
+            Assert.True(gone, name);
+        }
+    }
+
     [Fact]
     public void ALandingOnBareGroundIsAPuffAndNobodysHit()
     {
@@ -370,7 +500,7 @@ public class LiveFaceTests
     [Fact]
     public void WhatALiveBattleReadsIsHiddenFromThePlayerUntilOneCanBeFought()
     {
-        foreach (var action in new[] { GameAction.LiveTarget, GameAction.LiveMove1, GameAction.LiveMove2, GameAction.LiveMove3, GameAction.LiveMove4, GameAction.LiveDodge })
+        foreach (var action in new[] { GameAction.LiveTarget, GameAction.LiveMove1, GameAction.LiveMove2, GameAction.LiveMove3, GameAction.LiveMove4, GameAction.LiveDodge, GameAction.LiveTeam, GameAction.LiveBag })
         {
             Assert.Contains(action, InputManager.NotReadYet);
             Assert.DoesNotContain(action, ControlsScreen.Actions);
@@ -385,7 +515,7 @@ public class LiveFaceTests
         foreach (var mode in Enum.GetValues<ButtonMode>())
         {
             var bindings = InputBindings.For(mode);
-            var read = Enum.GetValues<GameAction>().Where(a => a >= GameAction.LiveTarget || a is GameAction.Up or GameAction.Down or GameAction.Left or GameAction.Right or GameAction.PageLeft or GameAction.PageRight or GameAction.Menu).ToList();
+            var read = Enum.GetValues<GameAction>().Where(a => a >= GameAction.LiveTarget || a is GameAction.Up or GameAction.Down or GameAction.Left or GameAction.Right or GameAction.PageLeft or GameAction.PageRight or GameAction.Menu or GameAction.Photo).ToList();
             var pads = read.SelectMany(a => bindings[a].Pad).ToList();
             Assert.Equal(pads.Count, pads.Distinct().Count());
             var keys = read.SelectMany(a => bindings[a].Keys).ToList();

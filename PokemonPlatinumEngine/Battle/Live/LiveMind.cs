@@ -283,6 +283,8 @@ public sealed class LiveMind : ILiveMind
             if (score <= most) continue;
             (best, most) = (slot, score);
         }
+        // Nobody hurt for long: an attack it has been leaving alone as useless, and hasn't seen come to nothing, is tried after all
+        if (b.Quiet > LiveNumbers.Patience && ready.Where(i => worths[i] <= 0 && core.LiveTouches(me, moves[i])).DefaultIfEmpty(None).First() is >= 0 and var untried) return untried;
         return best == None && worths.All(w => w <= 0) ? ready[Roll(ready.Count)] : best;
     }
 

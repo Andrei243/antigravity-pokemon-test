@@ -7,7 +7,7 @@ namespace PokemonPlatinumEngine.Core;
 /// as an Xbox pad is (the face buttons by where they lie). GPU-free: <see cref="PadGlyphs"/> says which sign a button is,
 /// <c>PadGlyphArt</c> draws it.
 /// </summary>
-public enum PadGlyph { A, B, X, Y, Start, Select, L, R, ZL, ZR, DPad, DPadUp, DPadDown, DPadLeft, DPadRight, DPadHorizontal, DPadVertical }
+public enum PadGlyph { A, B, X, Y, Start, Select, L, R, ZL, ZR, DPad, DPadUp, DPadDown, DPadLeft, DPadRight, DPadHorizontal, DPadVertical, LS, RS }
 
 public static class PadGlyphs
 {
@@ -28,6 +28,8 @@ public static class PadGlyphs
         GamepadButton.LeftFaceDown => PadGlyph.DPadDown,
         GamepadButton.LeftFaceLeft => PadGlyph.DPadLeft,
         GamepadButton.LeftFaceRight => PadGlyph.DPadRight,
+        GamepadButton.LeftThumb => PadGlyph.LS,
+        GamepadButton.RightThumb => PadGlyph.RS,
         _ => null
     };
 
@@ -48,6 +50,8 @@ public static class PadGlyphs
         PadGlyph.DPadDown => Text.Of("padButtons.dpadDown"),
         PadGlyph.DPadLeft => Text.Of("padButtons.dpadLeft"),
         PadGlyph.DPadRight => Text.Of("padButtons.dpadRight"),
+        PadGlyph.LS => Text.Of("padButtons.l3"),
+        PadGlyph.RS => Text.Of("padButtons.r3"),
         _ => Text.Of("padButtons.dpad")
     };
 }

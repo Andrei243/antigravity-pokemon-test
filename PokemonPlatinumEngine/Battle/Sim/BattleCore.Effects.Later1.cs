@@ -107,6 +107,7 @@ public sealed partial class BattleCore
         {
             // As much as its user has left; its user faints once it has hit (selfdestruct: "ifHit")
             Deals = (b, use, t) => use.User.Pokemon!.CurrentHP,
+            WholeOnTheClock = true,
             Then = (b, use) =>
             {
                 use.User.Pokemon!.CurrentHP = 0;

@@ -71,8 +71,8 @@ public sealed partial class BattleCore
         // ---- power and damage of their own
         ["LastRespects"] = new() { BasePower = (b, use, t) => 50 + 50 * b.fallen[use.User.Side] },
         ["RageFist"] = new() { BasePower = (b, use, t) => Math.Min(350, 50 + 50 * b.timesAttacked.GetValueOrDefault(use.User.Pokemon!)) },
-        ["Ruination"] = new() { Deals = (b, use, t) => Formulas.Divide(t.Pokemon!.CurrentHP, 2) },
-        ["Comeuppance"] = new() { Start = (b, use) => b.CounterBack(use, null), Deals = (b, use, t) => (int)use.Scratch! },
+        ["Ruination"] = new() { WholeOnTheClock = true, Deals = (b, use, t) => Formulas.Divide(t.Pokemon!.CurrentHP, 2) },
+        ["Comeuppance"] = new() { WholeOnTheClock = true, Start = (b, use) => b.CounterBack(use, null), Deals = (b, use, t) => (int)use.Scratch! },
         ["HardPress"] = new()
         {
             // basePowerCallback: 100 × the target's share of its HP, in 4096ths, rounded as Showdown rounds it; at least 1

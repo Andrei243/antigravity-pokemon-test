@@ -43,6 +43,9 @@ public sealed class LiveView
     /// <summary>A body carried by its move is seen going for so many ticks before it lands, at the most.</summary>
     public const int GoesFor = 8;
 
+    /// <summary>One that is out of sight for its move is brought over its mark in so many ticks from its being laid, before it is seen coming back.</summary>
+    public const int CrossesFor = 5;
+
     /// <summary>A body that is somewhere else at once (a move that carried it, a push) comes there with this half-life, in seconds.</summary>
     public const float SlipHalfLife = 0.045f;
 
@@ -79,6 +82,15 @@ public sealed class LiveView
     /// <summary>The player's Pokémon stands stunned for the trainer's third hit.</summary>
     public bool Stunned => battle.Tick < stunnedUntil;
     private int stunnedUntil;
+
+    /// <summary>What was just refused, over the picture's middle for as long as a line of the feed; null for nothing.</summary>
+    public LiveLine? Refused { get; private set; }
+
+    /// <summary>The foe is watched whether it is held in sight or not: a ball is on its way to it.</summary>
+    public bool WatchesTheFoe { get; set; }
+
+    /// <summary>And from up close: the ball has opened at it.</summary>
+    public bool UpClose { get; set; }
 
     /// <summary>The feed, the newest last.</summary>
     public IReadOnlyList<LiveLine> Feed => feed;
@@ -148,6 +160,15 @@ public sealed class LiveView
         if (feed.Count > FeedLines) feed.RemoveAt(0);
     }
 
+    /// <summary>Says why something can't be done now, a menu open or not.</summary>
+    public void Refuse(string why) => Refused = new LiveLine { Text = why };
+
+    /// <summary>What goes on with the clock standing and a menu open: only the line that refused something grows old.</summary>
+    public void Stand(float dt)
+    {
+        if (Refused is { } line && (line.Age += dt) >= LineStays) Refused = null;
+    }
+
     // ---------------------------------------------------------------- the frame
 
     /// <summary>A frame of so many seconds, <paramref name="share"/> of a tick after the last one.</summary>
@@ -178,7 +199,8 @@ public sealed class LiveView
         if (TrainerHitAge >= 0f && (TrainerHitAge += dt) >= TrainerHitTime) TrainerHitAge = -1f;
         foreach (var line in feed) line.Age += dt;
         feed.RemoveAll(l => l.Age >= LineStays);
-        Camera.Advance(dt, At(LiveWho.Trainer), battle.Locked ? At(LiveWho.Foe) : null, bodies[2].Out is { } foe ? DrawnHeight(foe.Height * foe.Scale) : 0f, shoulders);
+        Stand(dt);
+        Camera.Advance(dt, At(LiveWho.Trainer), battle.Locked || WatchesTheFoe ? At(LiveWho.Foe) : null, bodies[2].Out is { } foe ? DrawnHeight(foe.Height * foe.Scale) : 0f, shoulders, UpClose);
     }
 
     // ---------------------------------------------------------------- what is shown
@@ -197,7 +219,7 @@ public sealed class LiveView
     public float Pace(LiveWho who) => bodies[(int)who].Pace;
 
     /// <summary>The way the trainer turns to where they stand: to the foe held in sight, or as they last walked.</summary>
-    public float TrainerLooks => battle.Locked ? MathF.Atan2(At(LiveWho.Foe).X - At(LiveWho.Trainer).X, At(LiveWho.Foe).Z - At(LiveWho.Trainer).Z) : YawOf(LiveWho.Trainer);
+    public float TrainerLooks => battle.Locked || WatchesTheFoe ? MathF.Atan2(At(LiveWho.Foe).X - At(LiveWho.Trainer).X, At(LiveWho.Foe).Z - At(LiveWho.Trainer).Z) : YawOf(LiveWho.Trainer);
 
     /// <summary>How far through its side-step a Pokémon is, 0 to 1; −1 for none.</summary>
     public float SideStep(LiveWho who)
@@ -215,6 +237,9 @@ public sealed class LiveView
     /// <summary>How far a body has gone with the move that carries it: the last of its wind-up and its way there.</summary>
     private float Going(LiveAct act)
     {
+        // Whoever goes up, under or out of sight comes back on its mark: it crosses while nobody sees it
+        if (act.Shape.Gathers > 0 && battle.Core.At(act.Who).IsElsewhere)
+            return Math.Clamp((battle.Tick + Share - act.Told - act.Shape.Gathers) / CrossesFor, 0f, 1f);
         float ticks = Math.Min(GoesFor, act.LandsAt - act.Told - act.Shape.Gathers), left = act.LandsAt - battle.Tick - Share;
         float t = Math.Clamp(1f - left / Math.Max(1f, ticks), 0f, 1f);
         return t * t;
@@ -223,7 +248,15 @@ public sealed class LiveView
     /// <summary>Where a move carries its user: the circle's middle, or down its band as far as whoever stands in the way.</summary>
     private Vector3 GoalOf(LiveAct act, LiveWho foe)
     {
-        if (act.Shape.Shape == LiveShape.Circle) return Metres(act.Spot);
+        if (act.Shape.Shape == LiveShape.Circle)
+        {
+            // Beside whoever stands on the mark, as far as the driver will set it down there, and never inside them
+            var (spot, there) = (Metres(act.Spot), Metres(BodyOf(foe).At));
+            float apart = (act.UserRadius + BodyOf(foe).Radius) / 100f;
+            if (Vector3.Distance(spot, there) >= apart || !battle.Core.At(foe == LiveWho.Mine ? LiveBattle.Mine : LiveBattle.Foe).IsActive) return spot;
+            var back = Metres(act.From) - there;
+            return there + (back.LengthSquared() < 1e-4f ? Vector3.UnitZ : Vector3.Normalize(back)) * apart;
+        }
         var (from, way) = (Metres(act.From), new Vector3(act.Way.X / 1000f, 0f, act.Way.Z / 1000f));
         float far = act.Shape.Reach / 100f;
         var other = BodyOf(foe);
@@ -287,6 +320,11 @@ public sealed class LiveView
         int whole = Math.Max(1, cooldowns.GetValueOrDefault((mine, slot), (int)MathF.Ceiling(left)));
         return (Math.Clamp(1f - left / whole, 0f, 1f), left / LiveTimes.TicksPerSecond);
     }
+
+    /// <summary>The seconds until the trainer's hands are free again, nought for free; and those left to choose who comes in for a fallen Pokémon, below nought with nobody to choose for.</summary>
+    public float HandsBusy => Math.Max(0f, (battle.HandsFreeAt - battle.Tick - Share) / LiveTimes.TicksPerSecond);
+    public float ChoosesFor => battle.MyBody.DownSince < 0 || battle.MyBody.Calling >= 0 || battle.IsOver ? -1f
+        : Math.Max(0f, (battle.MyBody.DownSince + LiveTimes.PlayerSends - battle.Tick - Share) / LiveTimes.TicksPerSecond);
 
     /// <summary>How far the side-step has come back, 1 for ready.</summary>
     public float SideStepBack => Math.Clamp(1f - (battle.MyBody.DodgeReady - battle.Tick - Share) / LiveTimes.DodgeAgain, 0f, 1f);

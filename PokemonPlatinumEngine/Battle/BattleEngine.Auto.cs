@@ -34,7 +34,7 @@ public partial class BattleEngine
     public bool AutoOn { get; set; }
 
     /// <summary>The commands carry AUTO: the row is on and the player chooses in this battle.</summary>
-    public bool AutoOffered => AutoOn && !Watching && !Palace && Kind is not (BattleKind.Safari or BattleKind.PalPark or BattleKind.CatchingLesson);
+    public bool AutoOffered => AutoOn && !Watching && !OnTheClock && !Palace && Kind is not (BattleKind.Safari or BattleKind.PalPark or BattleKind.CatchingLesson);
 
     /// <summary>AUTO is playing the battle for the player.</summary>
     public bool AutoRunning { get; private set; }

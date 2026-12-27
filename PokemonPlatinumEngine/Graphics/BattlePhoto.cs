@@ -46,10 +46,11 @@ internal sealed class BattlePhotoView
     /// <summary>The point the camera turns round and looks at.</summary>
     public Vector3 Pivot { get; }
 
-    public BattlePhotoView(CameraShot start)
+    /// <param name="pivot">What the camera is turned round where the stage has no middle of its own (a battle in real time: the ground its camera looks at); null for a battle of turns.</param>
+    public BattlePhotoView(CameraShot start, Vector3? pivot = null)
     {
         Start = start;
-        Pivot = PivotOf(start);
+        Pivot = pivot ?? PivotOf(start);
         var arm = start.Position - Pivot;
         float length = arm.Length();
         Distance = length < 0.01f ? 1f : length;
