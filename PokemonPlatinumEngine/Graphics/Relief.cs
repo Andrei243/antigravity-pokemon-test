@@ -48,9 +48,14 @@ internal static class Relief
     // Water is drawn level with its banks. Sinnoh's land lies at whole tiles and its water half a tile under
     // (less where a beach's bed slopes up to the shore), so the surface is drawn at the whole tile above the
     // water's own height. Where a place breaks that habit the water still meets its bank, by the slope below.
-    private static float Own(Map map, int tx, int ty, int vx, int vy)
+    //
+    // Rock climbs in terraces away from its edges (style guide, "Livelier land", "Mountains").
+    private static float Own(Map map, int tx, int ty, int vx, int vy) => Unshaped(map, tx, ty, vx - tx, vy - ty) + Ridges.Rise(map, tx, ty);
+
+    /// <summary>A tile's drawn height at a point of it by itself, before it meets its neighbours and with no terrace on it: what <see cref="Ridges"/> goes by to say how high one may climb.</summary>
+    internal static float Unshaped(Map map, int tx, int ty, float across = 0.5f, float down = 0.5f)
     {
-        float h = map.HeightAt(tx, ty, vx - tx, vy - ty);
+        float h = map.HeightAt(tx, ty, across, down);
         if (map.Puzzle is { } puzzle) h = puzzle.DrawnHeight(map, tx, ty, h);
         if (map.IsDeepWater(tx, ty)) h = MathF.Ceiling(h - 0.01f);
         return h - map.GroundLevel;

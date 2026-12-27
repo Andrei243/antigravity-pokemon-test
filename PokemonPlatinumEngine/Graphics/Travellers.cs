@@ -73,7 +73,7 @@ internal static class Travellers
                 double clock = at.Now / BalloonEvery + Rand(x, z, 1101);
                 int n = (int)(Math.Floor(clock) % 100000), key = x * 131 + z;
                 float t = (float)((clock - Math.Floor(clock)) * BalloonEvery);
-                if (Rand(n, key, 1102) > 0.8f || t > BalloonRun / BalloonPace) continue;
+                if (Rand(n, key, 1102) > 0.22f || t > BalloonRun / BalloonPace) continue;
                 // With the wind, which blows east, a little up and down and north as it goes
                 float px = x * BalloonWide + BalloonWide / 2f + t * BalloonPace - BalloonRun / 2f, pz = z * BalloonDeep + Rand(n, key, 1103) * BalloonDeep - 0.07f * t;
                 float up = BalloonUp + 1.6f * Rand(n, key, 1104) + 0.35f * MathF.Sin(t * 0.37f);
