@@ -10,9 +10,7 @@
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from mathutils import Vector
-from mathutils.bvhtree import BVHTree
-from sculptkit import Kit, ell, tube, hull, lathe, sheet, srgb, inside, smoothstep, unit, spline, on_ell, outward, sibling, args
+from sculptkit import Kit, ell, tube, hull, srgb, inside, smoothstep, unit, spline, on_ell, outward, tri, sibling, args
 
 sl = sibling("slugma")                                      # the line's puddle of lava
 steady = sibling("tripluma").steady
@@ -20,12 +18,13 @@ lay_eyes = sibling("pincerex").lay_eyes
 
 LAVA, BRIGHT, DEEP, SHADE = "#E8592A", "#FB7A30", "#C2401F", "#A8341A"
 CRUST, ROCK, ROCK2, ROCK3 = "#4A3630", "#4B4744", "#3A3533", "#5C5753"
-SLAB, SLAB2, BROW = "#5E4E46", "#4C3E38", "#836A5F"
-GLOW, HOT, TIP = "#FF8420", "#FFB43C", "#FF9A34"
+SLAB, SLAB2, SLAB3, SLABL, BROW = "#5E4E46", "#4C3E38", "#362B27", "#75635A", "#836A5F"
+PIT, ROCKL = "#231E1D", "#716A65"
+GLOW, HOT, TIP = "#FF9416", "#FFB43C", "#FF9A34"                # the lava that runs is yellower than the lava it is
 INK, IRIS, PALE = "#2E100A", "#FF9A2A", "#FFF0B4"
 
 H, HR = np.array([0.0, -0.185, 0.43]), np.array([0.108, 0.105, 0.1])          # the head
-CC, FOOT_Z, RIM_Z = np.array([0.0, 0.15, 0.0]), 0.275, 0.605                 # the cone's axis, foot and rim
+CC = np.array([0.0, 0.15, 0.0])                                               # the volcano's axis
 
 
 def jag(th, seed):
@@ -35,6 +34,7 @@ def jag(th, seed):
 def add_slug(k):
     sl.puddle(k, "puddle", (0, 0.04, 0.032), 0.235, 0.33, 0.047, "body", colour=LAVA, n=6, amp=0.1)
     k.add("mound", ell((0, 0.09, 0.1), (0.2, 0.27, 0.105)), LAVA, "body")
+    k.add("flank", ell((0, -0.005, 0.2), (0.166, 0.16, 0.2)), LAVA, "body")
     k.add("tail", tube([(0.02, 0.3, 0.06), (0.05, 0.38, 0.035), (0.085, 0.445, 0.02)], [0.07, 0.042, 0.017]), LAVA, "body")
     for i, (x, y, r) in enumerate(((0.19, -0.13, 0.045), (-0.19, -0.12, 0.045), (0.215, 0.12, 0.045), (-0.21, 0.16, 0.045), (0.13, 0.32, 0.045), (-0.1, 0.34, 0.05))):
         k.add(f"lump{i}", ell((x * 0.96, y * 0.97, 0.022), (r * 1.7, r * 1.7, r * 0.55)), LAVA, "body")
@@ -63,10 +63,10 @@ def add_slug(k):
     # the crust that cools on it: a ragged skirt under the strata, islands on the flanks and the puddle, spots on the nape
     def skirt(P):
         th = np.arctan2(P[:, 0], P[:, 1] - 0.13)
-        low = 0.112 + 0.04 * jag(th, 1.0) + 0.012 * np.sin(11 * th)
+        low = 0.085 + 0.18 * neck(th - math.pi, 2.7) + 0.05 * jag(th, 1.0) + 0.016 * np.sin(11 * th)
         near = inside(-0.115 + 0.018 * np.sin(32 * P[:, 2]) - P[:, 1], 0.0065)
         return inside(low - P[:, 2], 0.0065) * near
-    k.paint(skirt, CRUST, on=["mound", "neck", "breast", "puddle", "tail"])
+    k.paint(skirt, CRUST, on=["mound", "flank", "neck", "breast", "puddle", "tail"])
     isle = [((0.19, -0.13, 0.085), 0.05, 0.6), ((-0.19, -0.1, 0.085), 0.05, 0.6), ((0.12, -0.08, 0.25), 0.03, 1.7), ((-0.12, -0.08, 0.25), 0.03, 1.7), ((0.125, -0.13, 0.17), 0.022, 2.0), ((-0.125, -0.13, 0.17), 0.022, 2.0),
             ((0.22, 0.07, 0.055), 0.045, 0.6), ((-0.22, 0.12, 0.055), 0.045, 0.6), ((0.06, 0.38, 0.06), 0.035, 0.7), ((0.1, -0.13, 0.36), 0.016, 1.5), ((-0.1, -0.13, 0.36), 0.016, 1.5), ((0.105, -0.15, 0.41), 0.0125, 1.4),
             ((-0.105, -0.15, 0.41), 0.0125, 1.4), ((0.1, -0.115, 0.455), 0.02, 1.3), ((-0.1, -0.115, 0.455), 0.02, 1.3), ((0.012, -0.215, 0.528), 0.0145, 0.8), ((0.04, -0.205, 0.522), 0.011, 0.8), ((-0.022, -0.185, 0.532), 0.0115, 0.8)]
@@ -76,97 +76,141 @@ def add_slug(k):
             q = P - np.array(c); a = np.arctan2(q[:, 2] / tall, q[:, 1] + q[:, 0])
             m = np.maximum(m, inside(np.sqrt(q[:, 0] ** 2 + q[:, 1] ** 2 + (q[:, 2] / tall) ** 2) - r * (1 + 0.22 * np.sin(3 * a + i) + 0.12 * np.sin(5 * a + 2 * i)), 0.003))
         return m
-    k.paint(islands, CRUST, on=["mound", "neck", "breast", "puddle", "lump", "tail", "head"])
+    k.paint(islands, CRUST, on=["mound", "flank", "neck", "breast", "puddle", "lump", "tail", "head"])
 
 
-def stratum(rx, ry, zc, tilt, high, deep, seed, cy=0.0):
-    """One bed of the rock under the cone: a closed band round it, higher at the neck, its outer edge blunt and uneven."""
-    n, prof = 72, [(-1.0, -0.42), (-0.35, -0.5), (0.0, -0.18), (0.0, 0.2), (-0.35, 0.5), (-1.0, 0.42)]
-    V, m = [], len(prof)
-    for i in range(n):
-        th = 2 * math.pi * i / n
-        c, s = math.cos(th), math.sin(th)                    # c toward the front (-Y)
-        w = 1 + 0.05 * jag(np.array(th), seed) + 0.02 * math.sin(11 * th + seed)
-        lift = tilt * (0.5 + 0.5 * c) ** 1.25 + 0.012 * math.sin(4 * th + seed)
-        for a, b in prof:
-            V.append((s * (rx * w + a * deep), CC[1] + cy - c * (ry * w + a * deep), zc + lift + b * high * (1 + 0.15 * math.sin(5 * th + 2 * seed))))
+# ---- the volcano on its back -------------------------------------------------------------------------------------
+FRONT, BACK = 0.55, 0.55 - math.pi                           # where the game's two cameras stand, round from the front
+RT, RX, RY, TOP, POOL = 0.108, 0.222, 0.23, 0.61, 0.58      # the crater's radius, the foot's, the rim and the lake
+# the creases between the folds of the cone, in degrees round from the front toward +X
+CREASE = np.radians([-20, 12, 62, 96, 150, 182, 238, 272, 340])
+HIGH = np.array([0.95, 1.08, 0.95, 1.1, 0.95, 1.1, 0.95, 1.08])
+TONE = np.array([0.0, 0.25, -0.12, 0.2, -0.1, 0.25, -0.1, 0.15])
+SPLIT = np.array([0.5, 0.36, 0.55, 0.66, 0.5, 0.35, 0.5, 0.6])
+LEDGE, HANG = np.array([0.5, 0.3, 0.6, 0.42, 0.36, 0.52, 0.3, 0.5]), np.array([0, 0, 1.0, 0, 0.8, 0, 0, 1.0])       # where the upper tongue of a fold ends, and whether it has one
+LOBE = np.array([0.012, -0.018, 0.02, -0.008, 0.016, -0.02, 0.014, -0.012])       # how much shorter or longer each fold is than the next
+# the rolls of folded lava under it: radii of its line, its height behind and at the neck, how it falls between, its thickness behind and there
+ROLLS = ((0.186, 0.2, 0.3, 0.45, 1.6, 0.038, 0.024), (0.196, 0.214, 0.24, 0.425, 2.1, 0.043, 0.025), (0.196, 0.218, 0.172, 0.392, 2.7, 0.05, 0.027))
+
+
+def wrap(d):
+    return (np.asarray(d, float) + math.pi) % (2 * math.pi) - math.pi
+
+
+def neck(a, e=1.0):
+    """1 at the neck, 0 behind: what the shell's beds climb by on their way round."""
+    return (0.5 + 0.5 * np.cos(a)) ** e
+
+
+def wander(v):
+    return 0.075 * np.sin(4.2 * v + 0.6) + 0.03 * np.sin(9 * v)
+
+
+def fold(a, v):
+    """How proud the cone stands at the angle a, v down from its rim: buttresses of rock, two broad faces to each that meet on a crest which
+    goes to and fro on its way down, a sharp crease between one and the next; whose fold it is, and how far across it (under a half: before its crest)."""
+    a = (np.asarray(a, float) + wander(v) - CREASE[0]) % (2 * math.pi) + CREASE[0]; i = np.clip(np.searchsorted(CREASE, a, side="right") - 1, 0, len(HIGH) - 1)
+    t = np.clip((a - CREASE[i]) / (CREASE[i + 1] - CREASE[i]), 0, 1)
+    crest = SPLIT[i] + 0.1 * tri(1.5 * v + 0.37 * i) + 0.05 * tri(3.6 * v + 0.6 * i)
+    s = np.where(t < crest, t / crest, (1 - t) / (1 - crest)); f = HIGH[i] * np.interp(s, [0, 0.1, 0.22, 0.9, 1.0], [0, 0.42, 0.6, 0.98, 1.0])
+    return f, i, np.where(t < crest, 0.5 * s, 1 - 0.5 * s)
+
+
+def ledge(i, t, v):
+    """How far a fold's upper tongue hangs out over the rest of it, and the shade right under its end."""
+    at = LEDGE[i] + 0.075 * (1 - (2 * t - 1) ** 2) + 0.03 * np.sin(9 * t + 2.3 * i); d = v - at; on = smoothstep(0.02, 0.16, np.minimum(t, 1 - t)) * HANG[i]
+    return on * smoothstep(0.0, 1.0, v / at) * (1 - smoothstep(0.0, 0.035, d)), on * smoothstep(0.0, 0.03, d) * (1 - smoothstep(0.03, 0.16, d))
+
+
+def rim(a):
+    a = np.asarray(a, float); z = np.full(a.shape, TOP)
+    for q, w, d in ((-0.35, 0.3, 0.012), (1.5, 0.34, 0.014), (2.25, 0.22, -0.004), (3.4, 0.3, 0.006), (4.55, 0.34, 0.014), (5.35, 0.2, 0.002)):   # blocks of stone standing in it
+        z = z + d * np.clip((w - np.abs(wrap(a - q))) / 0.05, 0, 1)
+    for q, w, d in ((FRONT, 0.42, 0.026), (BACK, 0.4, 0.024), (2.55, 0.12, 0.014), (-1.35, 0.12, 0.014)):                                        # and where it has fallen in
+        z = z - d * np.clip((w - np.abs(wrap(a - q))) / 0.09, 0, 1)
+    return z
+
+
+def flank(a, v, off=0.0):
+    """The place on the cone's side."""
+    a, v = np.broadcast_arrays(np.asarray(a, float), np.asarray(v, float)); f, i, t = fold(a, v); out = 0.012 * ledge(i, t, v)[0]; g, i, _ = fold(a, np.ones_like(v))
+    q = v ** 1.2; k = 1 + (0.06 + 0.12 * v) * (f - 0.76)
+    foot = 0.312 + 0.14 * neck(a, 1.5) + LOBE[i] * np.clip(g, 0, 1) + 0.055 * (0.95 - np.clip(g, 0, 0.95)); top = rim(a)
+    return np.stack([CC[0] + np.sin(a) * ((RT + (RX - RT) * q) * k + out + off), CC[1] - np.cos(a) * ((RT + (RY - RT) * q) * k + out + off), top + (foot - top) * v], -1)
+
+
+def add_cone(k):
+    """One solid cone of dark stone in fat folds that end in lobes over the rolls under it, its torn rim about the lake."""
+    n, m = 208, 36; a = 2 * math.pi * np.arange(n) / n; V, C = [], []; c = lambda h: np.tile(srgb(h), (n, 1))
+    for r, dz, h in ((0.66, None, "#8E3A1A"), (0.78, -0.018, "#B24A20"), (0.85, -0.001, "#6E4A3C"), (0.97, 0.0, "#5E514B")):
+        z = np.full(n, POOL - 0.02) if dz is None else rim(a) + dz
+        V.append(np.stack([CC[0] + np.sin(a) * RT * r, CC[1] - np.cos(a) * RT * r, z], -1)); C.append(c(h))
+    for v in np.linspace(0.02, 1, m):
+        f, i, t = fold(a, np.full(n, v)); hang, dark = ledge(i, t, np.full(n, v)); t = np.clip(f + TONE[i] * 0.5 + 0.2 * np.where(t < 0.5, 1, -1) * smoothstep(0.35, 0.65, f) + 0.1 * hang - 0.3 * dark, 0, 1.4)[:, None]
+        col = np.stack([np.interp(t[:, 0], [0.1, 0.42, 0.75, 1.0, 1.3], [srgb(h)[j] for h in (PIT, ROCK2, ROCK, ROCK3, ROCKL)]) for j in range(3)], 1)
+        V.append(flank(a, np.full(n, v))); C.append(col * (1 - 0.12 * v))
+    P = V[-1]; D = P - (CC + (0, 0, 0)); D[:, 2] = 0
+    V.append(P - D * 0.045 - (0, 0, 0.0075)); C.append(c(PIT)); V.append(P - D * 0.3 + (0, 0, 0.006)); C.append(c(PIT))
+    r = len(V); V = np.concatenate(V + [[CC + (0, 0, POOL - 0.03)], [CC + (0, 0, 0.36)]]); C = np.concatenate(C + [srgb("#8E3A1A")[None], srgb(PIT)[None]])
+    F = [[i * n + j, i * n + (j + 1) % n, i * n + n + (j + 1) % n, i * n + n + j] for i in range(r - 1) for j in range(n)]
+    F += [[r * n, (j + 1) % n, j] for j in range(n)] + [[r * n + 1, r * n - n + j, r * n - n + (j + 1) % n] for j in range(n)]
+    k.add("cone", outward((V, F)), C, "shell", fuse=False, surface="shell")
+    V, F = outward(ell(CC + (0, 0, POOL), (0.084, 0.084, 0.0125), sub=4)); q = np.hypot(V[:, 0] - CC[0], V[:, 1] - CC[1]) / 0.084
+    k.add("pool", (V, F), np.stack([np.interp(q, [0, 0.55, 1], [srgb(h)[j] for h in ("#FFC34A", HOT, GLOW)]) for j in range(3)], 1), "shell", fuse=False, glow=HOT)
+
+
+def add_runs(k):
+    """Lava that comes over the rim and down the creases, forking on its way: a low ribbon that lies on the stone point by point."""
+    def lay(name, A, Q, W, over=False, high=0.0042):
+        R = []
+        if over:                                             # out of the lake and across the rim
+            for r, z, w in ((0.55, POOL + 0.011, 1.5), (0.8, max(float(rim(A[0])) + 0.004, POOL + 0.008), 1.45), (0.99, float(rim(A[0])) + 0.004, 1.35)):
+                o = np.array([math.sin(A[0]), -math.cos(A[0]), 0]); s = np.array([math.cos(A[0]), math.sin(A[0]), 0]); p = CC + o * RT * r + (0, 0, z)
+                R.append([p + s * u * W[0] * w + (0, 0, h) for u, h in ((-1, -0.006), (-0.6, 0), (0, 0.0012), (0.6, 0), (1, -0.006), (0, -0.01))])
+        for a, q, w in zip(A, Q, W):
+            e = w / (RT + (RX - RT) * q ** 1.2); R.append([flank(a + e * u, q, o) for u, o in ((-1, -0.003), (-0.6, high), (0, high * 1.3), (0.6, high), (1, -0.003), (0, -0.008))])
+        R = np.array(R); n, m = R.shape[:2]; V = np.vstack([R.reshape(-1, 3), R[0].mean(0)[None], R[-1].mean(0)[None]])
+        F = [[i * m + j, i * m + (j + 1) % m, i * m + m + (j + 1) % m, i * m + m + j] for i in range(n - 1) for j in range(m)] + [[n * m, (j + 1) % m, j] for j in range(m)] + [[n * m + 1, (n - 1) * m + j, (n - 1) * m + (j + 1) % m] for j in range(m)]
+        t = np.concatenate([np.repeat(np.linspace(0, 1, n), m), [0, 1]]); k.add(name, outward((V, F)), np.stack([np.interp(t, [0, 0.18, 1], [srgb(h)[j] for h in ("#FFA82E", GLOW, "#FF7A00")]) for j in range(3)], 1), "shell", fuse=False, glow=GLOW)
+    for i, (c, q, w, s) in enumerate(((1, 0.6, 0.0125, 1), (2, 0.5, 0.0105, 1), (3, 0.36, 0.009, -1), (5, 0.48, 0.0105, -1), (6, 0.62, 0.0125, -1), (4, 0.4, 0.009, 1), (8, 0.4, 0.009, 1))):
+        t = np.linspace(0, 1, 16); Q = 0.02 + (q - 0.02) * t; A = CREASE[c] - wander(Q)
+        lay(f"run{i}", A, Q, w * np.interp(t, [0, 0.15, 0.5, 0.85, 1], [1.25, 0.9, 0.72, 0.5, 0.12]), over=abs(wrap(CREASE[c] - FRONT)) < 0.5 or abs(wrap(CREASE[c] - BACK)) < 0.5)
+        if q > 0.45:
+            u = np.linspace(0, 1, 8); lay(f"fork{i}", np.interp(0.45, t, A) + s * 0.3 * u, q * (0.45 + 0.42 * u), w * np.interp(u, [0, 0.5, 1], [0.6, 0.45, 0.1]))
+
+
+def roll(i, a, t, off=0.0):
+    """The place on a roll of folded lava at the angle a round the shell, t round its own line (0 out, a quarter turn up)."""
+    rx, ry, z0, z1, e, r0, r1 = ROLLS[i]; a, t = np.broadcast_arrays(np.asarray(a, float), np.asarray(t, float)); up = neck(a, e)
+    r = (r0 + (r1 - r0) * neck(a, 0.8)) * (1 + 0.13 * np.sin(3 * a + 1.9 * i) + 0.07 * np.sin(7 * a + 2.6 * i + 1)); w = 1 + 0.02 * np.sin(4 * a + 2.2 * i) + 0.012 * np.sin(9 * a + i)
+    x = np.sign(np.cos(t)) * np.abs(np.cos(t)) ** 0.72; x = np.where(x > 0, x, 3.0 * x) * r + off * np.cos(t)          # its face is blunt, so that it is a bed of stone and no hose
+    return np.stack([CC[0] + np.sin(a) * (rx * w + x), CC[1] - np.cos(a) * (ry * w + x), z0 + (z1 - z0) * up + 0.006 * np.sin(5 * a + 2 * i) + (r * 0.98 + off) * np.sign(np.sin(t)) * np.abs(np.sin(t)) ** 0.8], -1)
+
+
+def add_rolls(k):
+    """The strata, as ropes of lava that have folded and gone cold: gathered at the nape, fanning out and down round the back."""
+    n, m = 132, 18; A, T = np.meshgrid(2 * math.pi * np.arange(n) / n, 2 * math.pi * np.arange(m) / m, indexing="ij")
     F = [[i * m + j, i * m + (j + 1) % m, ((i + 1) % n) * m + (j + 1) % m, ((i + 1) % n) * m + j] for i in range(n) for j in range(m)]
-    return outward((np.array(V), F))
-
-
-def add_volcano(k):
-    for i, (rx, ry, z, tilt, h, c) in enumerate(((0.214, 0.232, 0.142, 0.1, 0.09, SLAB2), (0.226, 0.24, 0.204, 0.115, 0.088, SLAB), (0.21, 0.222, 0.262, 0.115, 0.085, SLAB2))):
-        k.add(f"bed{i}", stratum(rx, ry, z, tilt, h, 0.17, 1.3 + 2.2 * i), c, "shell", fuse=False, surface="shell")
-    # the heart of it, alight, seen in the cracks between the buttresses
-    from sculptkit import lathe
-    k.add("heart", lathe(CC, (0, 0, 1), [(0, 0.2), (0.19, 0.24), (0.165, 0.32), (0.125, 0.43), (0.107, 0.54), (0.098, 0.566), (0.055, 0.58), (0, 0.584)], seg=36), GLOW, "shell", fuse=False, glow=GLOW)
-    k.add("pool", ell(CC + (0.004, -0.012, 0.578), (0.05, 0.045, 0.017), sub=3), HOT, "shell", fuse=False, glow=HOT)
-    rs = np.random.RandomState(11)
-    n = 13
-    cut = np.cumsum(np.array([1.0, 0.8, 1.15, 0.9, 1.1, 0.75, 1.1, 0.95, 1.2, 0.8, 1.05, 0.9, 1.0])); cut = 2 * math.pi * cut / cut[-1] + 0.3
-    for i in range(n):
-        a0, a1 = cut[i - 1] - (2 * math.pi if i == 0 else 0), cut[i]
-        mid = (a0 + a1) / 2; notch = math.cos(mid - 0.6)     # the rim is lower where the front camera looks in, and behind
-        top = RIM_Z + 0.008 - 0.05 * max(notch, 0) - 0.03 * max(-notch, 0) ** 2 + 0.018 * rs.rand()
-        foot = FOOT_Z + 0.06 * (0.5 + 0.5 * math.cos(mid)) + 0.04 * rs.rand() - 0.03
-        def at(a, r, z):
-            return CC + np.array([math.sin(a) * r, -math.cos(a) * r * 1.05, z])
-        pts = []
-        gap = 0.035 + 0.03 * rs.rand()
-        for z, r, g in ((top, 0.121, gap * 1.3), (top - 0.07, 0.139, gap * 1.1), (top - 0.16, 0.172, gap * 0.4), (foot, 0.238, -0.03)):
-            wob = 1 + 0.05 * (rs.rand() - 0.5)
-            m1 = mid + (a1 - a0) * 0.22 * (rs.rand() - 0.5)
-            pts += [at(a0 + g, r * 0.965 * wob, z + 0.008 * rs.rand()), at(m1, r * 1.05 * wob, z + 0.012 * rs.rand()), at(a1 - g, r * 0.965 * wob, z)]
-            inn = max(r - 0.05, 0.078)
-            pts += [at(a0 + g, inn, z), at(a1 - g, inn, z)]
-        k.add(f"stone{i}", hull(np.array(pts), merge=6), (ROCK, ROCK2, ROCK, ROCK3)[i % 4] if i % 5 else ROCK2, "shell", fuse=False, surface="shell")
-        if i % 3 != 1:                                      # a crag standing out of its face
-            z = 0.4 + 0.1 * rs.rand(); r = 0.2 - 0.3 * (z - 0.4); o = unit(math.sin(mid), -math.cos(mid), 0); t = np.array([-o[1], o[0], 0]); q = at(mid - 0.05, r, z)
-            w, h = 0.03 + 0.014 * rs.rand(), 0.05 + 0.03 * rs.rand()
-            k.add(f"crag{i}", hull(np.array([q + o * 0.004 - t * w * 0.7 - (0, 0, h), q + o * 0.0 + t * w - (0, 0, h * 0.8), q + o * 0.012 + t * w * 0.3 - (0, 0, h * 0.2), q - o * 0.022 + t * w * 0.7 + (0, 0, h * 0.6), q - o * 0.026 - t * w * 0.4 + (0, 0, h), q - o * 0.05 - (0, 0, h), q - o * 0.06 + (0, 0, h * 0.5)])),
-                  (ROCK3, ROCK2)[i % 2], "shell", fuse=False, surface="shell")
-        # a slab fallen against its foot, so the foot of the cone is not one line
-        if i % 2 == 0:
-            q = at(mid + 0.12, 0.222, foot + 0.03)
-            o = unit(math.sin(mid), -math.cos(mid), 0); t = np.array([-o[1], o[0], 0])
-            hgt, wd = 0.075 + 0.05 * rs.rand(), 0.05 + 0.02 * rs.rand()
-            k.add(f"scree{i}", hull(np.array([q + t * wd - (0, 0, 0.04), q - t * wd - (0, 0, 0.05), q + o * 0.024 - (0, 0, 0.045), q + t * wd * 0.6 + (0, 0, hgt * 0.5) - o * 0.02, q - t * wd * 0.5 + (0, 0, hgt) - o * 0.05, q + o * 0.004 + (0, 0, hgt * 0.3), q - o * 0.08, q - o * 0.08 - (0, 0, 0.04)])),
-                  (ROCK3, ROCK)[i % 4 // 2], "shell", fuse=False, surface="shell")
-
-
-def add_veins(k):
-    """Lava that has run from the rim down the cone and forked on its way, laid on the stones themselves."""
-    V, F = [], []
-    for p in k.parts:
-        if p["name"].startswith(("stone", "scree", "crag")):
-            F += [[i + len(V) for i in f] for f in p["F"]]; V += p["V"].tolist()
-    tree = BVHTree.FromPolygons(V, F)
-    def run(name, a0, z0, steps, r0, r1):
-        L = []
-        for da, dz in steps:
-            a = a0 + da; R = []
-            for b in (a - 0.07, a, a + 0.07):                 # over a crack it bridges from stone to stone
-                d = np.array([math.sin(b), -math.cos(b), 0])
-                q = tree.ray_cast(Vector(CC + d * 0.5 + (0, 0, z0 - dz)), Vector(-d))
-                R.append(0 if q[0] is None else 0.5 - q[3])
-            L.append(CC + np.array([math.sin(a), -math.cos(a), 0]) * (max(R[1], max(R) - 0.012) + 0.001) + (0, 0, z0 - dz))
-        L = np.array(L)
-        k.add(name, outward(tube(L, np.linspace(r0, r1, len(L)), seg=8, per=2)), GLOW, "shell", fuse=False, glow=GLOW)
-    for i, (a, L, w) in enumerate(((0.75, 0.2, 0.012), (-0.35, 0.13, 0.009), (1.75, 0.17, 0.0105), (2.75, 0.2, 0.012), (3.75, 0.13, 0.009), (4.6, 0.19, 0.0105))):
-        s = 1 if i % 2 else -1
-        t = np.linspace(0, 1, 9)
-        way = 0.05 * s * np.sin(7 * t) + 0.06 * s * t
-        run(f"vein{i}", a, 0.572, list(zip(way, L * t)), w, 0.0035)
-        run(f"fork{i}", a, 0.572, [(way[4] - s * 0.17 * u, L * (0.5 + 0.42 * u)) for u in np.linspace(0, 1, 5)], w * 0.62, 0.003)
+    for i in range(3):
+        s = np.sin(T); C = np.stack([np.interp(s, [-1, -0.35, 0.25, 0.95], [srgb(h)[j] for h in (SLAB3, SLAB2, SLAB, SLABL)]) for j in range(3)], -1)
+        g = 0.42 + 0.3 * np.sin(2 * A + 1.7 * i + 0.8)       # a strand folded in along it
+        C = C * (1 - 0.42 * np.exp(-((T - g) / 0.2) ** 2) * (0.35 + 0.65 * (np.sin(1.5 * A + 2 * i) > -0.5)))[..., None]
+        k.add(f"roll{i}", outward((roll(i, A, T).reshape(-1, 3), F)), C.reshape(-1, 3), "shell", fuse=False, surface="shell")
+    # it has cracked in two places, and is still alight inside
+    for j, (i, a, s) in enumerate(((2, 1.9, 1), (1, 1.05, -1), (2, 4.0, -1), (0, 3.45, 1))):
+        T = np.linspace(-0.75, 1.25, 11); L = a + s * np.array([0, 0.018, 0.03, 0.012, -0.012, -0.022, -0.006, 0.02, 0.034, 0.02, 0.01]); w = 0.021 * np.sin(np.linspace(0.12, 0.94, 11) * np.pi) ** 0.8
+        R = np.array([[roll(i, q + u * ww, t, o) for u, o in ((-1, -0.003), (-0.5, 0.0032), (0.5, 0.0032), (1, -0.003), (0, -0.008))] for q, t, ww in zip(L, T, w)]); p, m_ = R.shape[:2]
+        F = [[x * m_ + y, x * m_ + (y + 1) % m_, x * m_ + m_ + (y + 1) % m_, x * m_ + m_ + y] for x in range(p - 1) for y in range(m_)] + [list(range(m_))[::-1], [(p - 1) * m_ + y for y in range(m_)]]
+        k.add(f"ember{j}", outward((R.reshape(-1, 3), F)), GLOW, "shell", fuse=False, glow=GLOW)
 
 
 def add_smoke(k):
-    """One short curl of smoke leaning back off the crater, puffs on alternate sides fused into it."""
-    P = spline([CC + p for p in ((0.0, 0.055, 0.585), (-0.03, 0.075, 0.625), (0.0, 0.115, 0.65), (-0.02, 0.165, 0.668), (0.01, 0.21, 0.688))], n=9)
-    k.add("smoke", tube(P, np.linspace(0.03, 0.01, 9), seg=12), "#83726C", "shell")
-    for i, (j, dx, dz, r) in enumerate(((1, 0.022, 0.0, 0.03), (3, -0.02, 0.008, 0.029), (5, 0.018, 0.0, 0.023), (6, -0.014, 0.004, 0.018))):
-        k.add(f"puff{i}", ell(P[j] + (dx, 0, dz), (r, r, r * 0.85), sub=3), ("#83726C", "#94847E")[i % 2], "shell")
-    k.build(voxel=0.006, smooth=3, name="smoke")
+    """One curl of smoke off the crater, thick where it leaves the lake and drawn out to a point."""
+    P = spline([CC + p for p in ((0.0, 0.02, 0.585), (-0.022, 0.03, 0.622), (0.02, 0.045, 0.655), (-0.004, 0.07, 0.69), (0.045, 0.09, 0.712))], n=17)
+    k.add("smoke", tube(P, np.interp(np.linspace(0, 1, 17), [0, 0.25, 0.5, 0.75, 1], [0.036, 0.034, 0.027, 0.019, 0.01]), seg=14, per=2), "#8B7A74", "shell")
+    for i, (j, dx, dz, r) in enumerate(((2, -0.024, 0.0, 0.033), (4, 0.012, -0.012, 0.032), (7, 0.02, 0.002, 0.031), (11, -0.012, 0.0, 0.025), (15, 0.004, 0.004, 0.0185))):
+        k.add(f"puff{i}", ell(P[j] + (dx, 0, dz), (r, r, r * 0.9), sub=3), ("#8B7A74", "#9C8D87")[i % 2], "shell")
+    k.build(voxel=0.0052, smooth=4, name="smoke")
 
 
 def horn(k, s):
@@ -212,10 +256,11 @@ def add_eyes(k):
 def calderon(src, out):
     k = Kit(src, coat="scales")
     add_slug(k)
-    add_volcano(k)
-    add_veins(k)
+    add_cone(k)
+    add_runs(k)
+    add_rolls(k)
     add_face(k)
-    k.build(voxel=0.0068, smooth=3, wband=0.05)
+    k.build(voxel=0.0074, smooth=3, wband=0.05)
     add_eyes(k)
     add_smoke(k)
     k.export(out)

@@ -5,7 +5,8 @@
 # into a fortress and got up on six legs: arches of steel and iron-brown plate rimmed in copper, one over another from the
 # hood over its head to its rump, parted at the crown and along both flanks where the fire within shows; four towers and
 # a wall with battlements on its back; steel spikes in copper sockets; legs in greaves, each with its own spikes; and at
-# the front a small dark head with burning eyes under a steel visor, between two great pincers.
+# the front, right up under the hood, a dark head in a steel helm that comes down between two small red eyes, with a
+# pair of pincers that close under its mouth.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
@@ -16,9 +17,9 @@ steady = sibling("tripluma").steady
 g = sibling("glacirune")
 pg = sibling("pugilord")
 
-STEEL, STEEL2, STEEL3, BROWN, BROWN2 = "#6A757B", "#8D989D", "#566066", "#594441", "#4B3936"
-COPPER, DARK, HIDE, SPIKE, TOWER, TOWER2, SLIT = "#A05F3F", "#2E2624", "#55402F", "#A2ABB4", "#74625A", "#665650", "#1E1817"
-FIRE, FIRE2, FIRE3, CLAW, INK = "#F98A26", "#FFBE4E", "#D55A14", "#6E5C48", "#170E0B"
+STEEL, STEEL2, STEEL3, BROWN, BROWN2 = "#59656C", "#7E8A91", "#47525A", "#594441", "#4B3936"
+COPPER, DARK, HIDE, SPIKE, TOWER, TOWER2, SLIT = "#A05F3F", "#2E2624", "#5C4428", "#A2ABB4", "#6B5A52", "#5C4D47", "#1E1817"
+FIRE, FIRE2, FIRE3, CLAW, INK = "#F98A26", "#FFBE4E", "#D55A14", "#7A6440", "#170E0B"
 
 # ---- the shell's own surface: phi degrees round from its ridge toward +X, y along it ------------------------------------------
 YS = [-0.33, -0.29, -0.235, -0.16, -0.06, 0.05, 0.16, 0.25, 0.31, 0.345, 0.365]
@@ -31,6 +32,18 @@ def shell(phi, y):
     phi, y = np.broadcast_arrays(np.asarray(phi, float), np.asarray(y, float)); t = np.radians(phi)
     c = np.cos(t); a, b = np.interp(y, YS, WX), np.interp(y, YS, WZ)
     return np.stack([a * np.sin(t), y, Z0 + np.where(c > 0, b * c, 0.62 * b * c)], -1)
+
+
+def cowl(phi, y):
+    """The hood over the head: an arch that stands on its own feet, low and close over the helm in front and rising into the brown one behind."""
+    phi, y = np.broadcast_arrays(np.asarray(phi, float), np.asarray(y, float)); t = np.radians(phi); q = np.clip((y + 0.345) / 0.105, 0, 1)
+    a, b = 0.126 + 0.068 * q ** 0.8, 0.128 + 0.118 * q ** 0.85; c = np.cos(t)
+    return np.stack([a * np.sin(t), y, 0.262 + b * np.sign(c) * np.abs(c) ** 0.8], -1)
+
+
+def cowl_nor(phi, y):
+    n = pg.outer(cowl, np.float64(phi), np.float64(y)); p = cowl(phi, y) - (0, y, 0.262)
+    return n if n @ p > 0 else -n
 
 
 def nor(phi, y):
@@ -49,7 +62,7 @@ def bar(k, name, P, N, w, h, colour, bone, **kw):
         k.add(f"{name}_{i}", hull(V, merge=2), colour, bone, fuse=False, surface="metal", **kw)
 
 
-def arch(k, name, phis, lo, hi, lift, thick, colour, rim=None, rims=("lo",), w=0.0105, ends=True):
+def arch(k, name, phis, lo, hi, lift, thick, colour, rim=None, rims=("lo",), w=0.0105, ends=True, shell=shell, nor=nor):
     """A band of plate bent over the shell: a facet to a step of phis, between the lines lo(phi) and hi(phi)."""
     pt = lambda f, y, o: shell(f, y) + nor(f, y) * o
     for i, (a, b) in enumerate(zip(phis, phis[1:])):
@@ -103,15 +116,16 @@ def add_plates(k):
     P = lambda a, n: list(np.linspace(-a, a, n))
     peak = lambda f, h, w: h * max(0.0, 1 - abs(f) / w)
     # before: the hood over the head, the brown arch in its copper, the steel one behind it
-    arch(k, "hood", P(104, 9), lambda f: -0.318 - peak(f, 0.012, 24), lambda f: -0.24, 0.016, 0.02, (STEEL, STEEL3), STEEL2)
+    arch(k, "hood", P(92, 9), lambda f: -0.336 - peak(f, 0.018, 46), lambda f: -0.235, 0.012, 0.02, (STEEL, STEEL3), STEEL2, w=0.0125, shell=cowl, nor=cowl_nor)
     arch(k, "arch", P(112, 11), lambda f: -0.252 - peak(f, 0.026, 30), lambda f: -0.148, 0.036, 0.024, (BROWN, BROWN2), COPPER, rims=("lo",), w=0.0125)
     arch(k, "collar", P(98, 9), lambda f: -0.166, lambda f: -0.098 + 0.02 * math.sin(math.radians(min(abs(f) * 2, 180))), 0.026, 0.024, (STEEL, STEEL3), STEEL2, rims=("hi",))
     # behind: two brown arches in steel
-    arch(k, "rear", P(108, 11), lambda f: 0.146 + 0.034 * min(max(abs(f) - 52, 0) / 20, 1), lambda f: 0.252, 0.026, 0.024, (BROWN2, BROWN), STEEL2, rims=("lo", "hi"), w=0.0115)
-    arch(k, "rump", P(112, 9), lambda f: 0.236, lambda f: 0.342, 0.012, 0.022, (BROWN, BROWN2), STEEL2, rims=("lo",))
+    arch(k, "rear", P(108, 11), lambda f: 0.146 + 0.034 * min(max(abs(f) - 52, 0) / 20, 1), lambda f: 0.252, 0.026, 0.024, (BROWN2, BROWN), STEEL2, rims=("lo", "hi"), w=0.0115, ends=False)
+    arch(k, "rump", P(112, 9), lambda f: 0.236, lambda f: 0.342, 0.012, 0.022, (BROWN, BROWN2))
     k.add("rumpcap", hull([shell(f, y) * (1, 1, 1) + nor(f, y) * 0.003 for f in np.linspace(0, 330, 12) for y in (0.318, 0.343, 0.362)], merge=8), BROWN2, "body", fuse=False, surface="metal")
-    F = P(100, 11)
-    bar(k, "rumpband", [shell(f, 0.302 + 0.012 * math.cos(math.radians(f))) + nor(f, 0.302) * 0.012 for f in F], [nor(f, 0.302) for f in F], 0.0115, 0.0085, STEEL2, "body")
+    # the last plate hangs down over the rump like an apron: a steel edge that drops from its peak to both flanks, another round its foot
+    for nm, F, Y, o in (("apron", P(98, 13), lambda f: 0.334 - 0.092 * (abs(f) / 98) ** 1.4 - peak(f, 0.036, 34), 0.014), ("apronfoot", [98, 116, 138, 162, 198, 222, 244, 262], lambda f: float(np.interp(abs(f - 180), [18, 42, 64, 82], [0.343, 0.327, 0.292, 0.242])), 0.01)):
+        bar(k, nm, [shell(f, Y(f)) + nor(f, Y(f)) * o for f in F], [nor(f, Y(f)) for f in F], 0.0125, 0.009, STEEL2, "body")
     # the saddle: a steel plate hung over each flank, its lower edge broken, and an iron one over it between the towers
     for s in (1, -1):
         f = [18, 36, 54, 68] if s > 0 else [-68, -54, -36, -18]
@@ -134,7 +148,7 @@ def add_plates(k):
             p = shell(f * s, y) + nor(f * s, y) * 0.028
             k.add(f"rivet{i}{s}", outward(ell(p, (0.0085,) * 3, sub=1)), STEEL2, "body", fuse=False, surface="metal")
     # the spikes at the plates' corners
-    for i, (f, y, o, L, r, up) in enumerate(((0, -0.205, 0.036, 0.125, 0.029, 0.5), (50, -0.2, 0.036, 0.095, 0.025, 0.1), (84, -0.2, 0.036, 0.095, 0.025, 0.0), (52, 0.272, 0.014, 0.085, 0.023, 0.1), (88, 0.215, 0.028, 0.08, 0.023, 0.0))):
+    for i, (f, y, o, L, r, up) in enumerate(((0, -0.205, 0.036, 0.125, 0.029, 0.5), (50, -0.2, 0.036, 0.095, 0.025, 0.1), (84, -0.2, 0.036, 0.095, 0.025, 0.0), (80, 0.288, 0.008, 0.085, 0.023, 0.05), (62, 0.2, 0.028, 0.08, 0.023, 0.1))):
         for s in ((1, -1) if f else (1,)):
             n = nor(f * s, y); d = unit(*(n + np.array([0, -0.45 if y < 0 else 0.35, up])))
             spike(k, f"thorn{i}{s}", shell(f * s, y) + n * (o - 0.002), d, L, r, "body")
@@ -217,40 +231,40 @@ def add_legs(k):
 
 
 # ---- the head -----------------------------------------------------------------------------------------------------------------
-HC, HR = np.array([0, -0.335, 0.242]), np.array([0.088, 0.08, 0.075])
+HC, HR = np.array([0, -0.33, 0.27]), np.array([0.099, 0.088, 0.096])
 
 
 def add_head(k):
-    k.add("neck", tube([(0, -0.22, 0.28), (0, -0.3, 0.252)], [0.1, 0.082]), DARK, "head")
+    k.add("neck", tube([(0, -0.22, 0.29), (0, -0.3, 0.275)], [0.11, 0.1]), DARK, "head")
     k.add("skull", ell(HC, HR), HIDE, "head")
-    k.add("snout", ell(HC + (0, -0.058, -0.036), (0.05, 0.036, 0.034)), HIDE, "head")
-    # the visor: a crest down the middle, its brim falling to the nose
+    k.add("snout", ell(HC + (0, -0.066, -0.048), (0.052, 0.036, 0.036)), HIDE, "head")
+    # the helm: a steel crest down the middle whose brim falls to a point between the eyes, brown plates over the temples
     at = lambda a, e, o: on_ell(HC, HR, (math.sin(math.radians(a)) * math.cos(math.radians(e)), -math.cos(math.radians(a)) * math.cos(math.radians(e)), math.sin(math.radians(e))))[0] * 1.0 + unit(math.sin(math.radians(a)), -math.cos(math.radians(a)), 0.7) * o
-    rim = {-84: 26, -46: 27, 0: 7, 46: 27, 84: 26}
+    rim = {-92: 0, -62: 1, -33: 15, 0: -9, 33: 15, 62: 1, 92: 0}
     A = sorted(rim)
     for i, (a, b) in enumerate(zip(A, A[1:])):
-        k.add(f"visor{i}", hull([at(q, e, o) for q in (a, b) for e in (rim[q], 52, 78) for o in (0.0135, -0.006)] + [at((a + b) / 2, 46, 0.018)], merge=5), (STEEL3, STEEL, STEEL, STEEL3)[i], "head", fuse=False, surface="metal")
+        k.add(f"visor{i}", hull([at(q, e, o) for q in (a, b) for e in (rim[q], 52, 78) for o in (0.0135, -0.006)] + [at((a + b) / 2, 46, 0.016)], merge=5), (STEEL3, BROWN, STEEL, STEEL, BROWN, STEEL3)[i], "head", fuse=False, surface="metal")
         P = [at(q, rim[q], 0.012) for q in (a, b)]
         N = [unit(math.sin(math.radians(q)), -math.cos(math.radians(q)), 0.4) for q in (a, b)]
-        bar(k, f"brim{i}", P, N, 0.008, 0.007, STEEL2, "head")
+        bar(k, f"brim{i}", P, N, 0.0095, 0.008, STEEL2, "head")
     # antennae: jointed, bent at the elbow
-    for i, P in enumerate((((0.05, -0.365, 0.3), (0.072, -0.4, 0.338), (0.112, -0.45, 0.322)),)):
+    for i, P in enumerate((tuple(tuple(q) for q in (at(38, 34, 0.006), at(38, 34, 0.01) + (0.022, -0.036, 0.05), at(38, 34, 0.01) + (0.066, -0.082, 0.03))),)):
         P = [np.array(p) for p in P]
         k.add(f"feeler{i}", outward(tube([P[0], P[1]], [0.0105, 0.0095], seg=8, per=2)), DARK, "head", fuse=False, mirror=True, surface="shell")
         for j in range(3):
             a, b = P[1] + (P[2] - P[1]) * j / 3, P[1] + (P[2] - P[1]) * (j + 0.8) / 3
             k.add(f"feeler{i}{j}", outward(tube([a, (a + b) / 2, b], [0.0115, 0.0135, 0.0115], seg=8, per=1)), HIDE, "head", fuse=False, mirror=True, surface="shell")
     # the pincers: heavy jointed arms from the cheeks, each ending in a hook turned in under the mouth
-    J = [(0.075, -0.345, 0.212), (0.104, -0.375, 0.178), (0.104, -0.402, 0.142)]
-    for j, (p, r) in enumerate(zip(J, (0.036, 0.035, 0.032))):
-        k.add(f"joint{j}", outward(ell(p, (r, r, r * 0.86), rot=(20, 25, 0), sub=3)), (HIDE, "#604836", HIDE)[j], "head", fuse=False, mirror=True, surface="shell")
-    k.add("hook", outward(tube([(0.106, -0.405, 0.142), (0.102, -0.424, 0.106), (0.066, -0.436, 0.082), (0.022, -0.44, 0.092)], [0.029, 0.026, 0.0175, 0.0015], seg=10, per=4)), CLAW, "head", fuse=False, mirror=True, surface="shell")
-    k.add("jaw", outward(tube([(0.024, -0.42, 0.196), (0.034, -0.436, 0.172), (0.016, -0.444, 0.148)], [0.0165, 0.0135, 0.0015], seg=8, per=3)), CLAW, "head", fuse=False, mirror=True, surface="shell")
+    J = [(0.078, -0.362, 0.232), (0.098, -0.39, 0.202), (0.098, -0.41, 0.172)]
+    for j, (p, r) in enumerate(zip(J, (0.032, 0.0315, 0.029))):
+        k.add(f"joint{j}", outward(ell(p, (r, r, r * 0.86), rot=(20, 25, 0), sub=3)), (HIDE, "#6A4F2E", HIDE)[j], "head", fuse=False, mirror=True, surface="shell")
+    k.add("hook", outward(tube([(0.1, -0.412, 0.172), (0.094, -0.43, 0.142), (0.06, -0.442, 0.122), (0.018, -0.446, 0.132)], [0.0265, 0.0235, 0.016, 0.0015], seg=10, per=4)), CLAW, "head", fuse=False, mirror=True, surface="shell")
+    k.add("jaw", outward(tube([(0.022, -0.424, 0.214), (0.032, -0.438, 0.192), (0.014, -0.446, 0.168)], [0.0155, 0.0125, 0.0015], seg=8, per=3)), CLAW, "head", fuse=False, mirror=True, surface="shell")
 
 
 def look(u, v):
-    c = g.ramp(np.clip((v + 0.8) / 1.6, 0, 1), [(0, "#FFD56A"), (0.55, "#FF9A2C"), (1, "#EE6A18")])
-    c[np.hypot((u + 0.15) / 0.2, (v + 0.12) / 0.42) < 1] = srgb("#5A1A08")
+    c = g.ramp(np.clip((v + 0.8) / 1.6, 0, 1), [(0, "#FFA13C"), (0.45, "#FA5A20"), (1, "#D9281A")])
+    c[np.hypot((u + 0.12) / 0.24, (v + 0.05) / 0.36) < 1] = srgb("#FFE9A8")
     return c
 
 
@@ -261,10 +275,10 @@ def pinecitadel(src, out):
     k.paint(lambda P: (P[:, 2] < 0.225) * 1.0 * (np.abs(((P[:, 1] + 0.02) / 0.075) % 1 - 0.5) > 0.12), "#43342D", on=["belly"])
     add_core(k); add_plates(k); add_castle(k); add_legs(k); add_head(k)
     k.build(voxel=0.0076, smooth=3, band=0.006, wband=0.03)
-    d = unit(0.6, -0.79, 0.12); p, _ = on_ell(HC, HR, d)
+    a = math.radians(37); d = unit(math.sin(a), -math.cos(a), 0.0); p, _ = on_ell(HC, HR, d)
     E = [(steady(k, p * (s, 1, 1), d * (s, 1, 1), reach=0.002), d * (s, 1, 1)) for s in (1, -1)]
     O = [(-1.05, -0.62), (-0.5, 0.12), (0.1, 0.62), (0.75, 1.0), (1.08, 0.72), (0.85, -0.1), (0.35, -0.72), (-0.35, -0.95)]
-    k.eye_states(lambda st: lay_eyes(k, st, E, (0.031, 0.0245), O, look, HIDE, INK, rimwide=1.25, shut=1.1, line=0.2, rings=20, segs=60))
+    k.eye_states(lambda st: lay_eyes(k, st, E, (0.0265, 0.0165), O, look, HIDE, INK, rimwide=1.3, shut=1.1, line=0.26, rings=20, segs=60))
     k.export(out)
 
 
