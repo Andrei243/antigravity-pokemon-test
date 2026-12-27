@@ -80,6 +80,12 @@ public sealed class BuildingInfo
     /// <summary>The name over its door, where the model is a business; null for the kind's own sign.</summary>
     public string? Sign { get; init; }
 
+    /// <summary>
+    /// How many tiles deep a tall building of a GBA world stands behind its front (<see cref="MapStructures.LandmarkOf"/>), so that
+    /// with its storeys it covers no more of the ground behind it than a house does; 0 for its whole footprint.
+    /// </summary>
+    public int Shallow { get; init; }
+
     /// <summary>For a gym: its leader's type, which colours it.</summary>
     public PokemonType? Theme { get; init; }
 
@@ -273,6 +279,48 @@ public static class MapStructures
         "Hub_Office" => BuildingKind.Office,
         _ => null
     };
+
+    /// <summary>What a town is known by: the kind of building it is, how many storeys it would have, and the name over its door.</summary>
+    public readonly record struct Landmark(BuildingKind Kind, int Storeys, string? Sign);
+
+    // The first of these the name of the room behind a door holds says what stands there (style guide, "Buildings", "Landmarks of
+    // the old towns"): a GBA game draws its houses into its tiles, and every one of them was the town's cottage here
+    internal static readonly (string Part, Landmark What)[] Landmarks =
+    {
+        ("SilphCo_", new(BuildingKind.Office, 8, "SILPH CO")), ("DevonCorp_", new(BuildingKind.Office, 5, "DEVON")), ("SpaceCenter_", new(BuildingKind.Office, 4, "SPACE")),
+        ("DepartmentStore_", new(BuildingKind.Shop, 5, "STORE")), ("Condominiums_", new(BuildingKind.Apartments, 5, null)), ("RustboroCity_Flat", new(BuildingKind.Apartments, 4, null)),
+        ("GameCorner", new(BuildingKind.Shop, 1, "GAMES")), ("BikeShop", new(BuildingKind.Shop, 1, "CYCLES")), ("Restaurant", new(BuildingKind.Shop, 1, "DINER")), ("FlowerShop", new(BuildingKind.Shop, 1, "FLOWERS")),
+        ("HerbShop", new(BuildingKind.Shop, 1, "HERBS")), ("GlassWorkshop", new(BuildingKind.Shop, 1, "GLASS")), ("FanClub", new(BuildingKind.Shop, 1, "FANS")), ("SaffronCity_Dojo", new(BuildingKind.Shop, 1, "DOJO")),
+        ("PokemonDayCare", new(BuildingKind.Shop, 1, "CARE")), ("Hotel", new(BuildingKind.Hotel, 1, "HOTEL")), ("Motel", new(BuildingKind.Hotel, 1, "MOTEL")),
+        ("Museum", new(BuildingKind.Museum, 2, "MUSEUM")), ("SafariZone_Entrance", new(BuildingKind.Hall, 1, "SAFARI")), ("SafariZoneEntrance", new(BuildingKind.Hall, 1, "SAFARI")),
+        ("ContestLobby", new(BuildingKind.Hall, 1, "CONTEST")), ("ContestHall", new(BuildingKind.Hall, 1, "CONTEST")), ("BattleTentLobby", new(BuildingKind.Hall, 1, "TENT")),
+        ("City_School", new(BuildingKind.School, 1, null)), ("PokemonSchool", new(BuildingKind.School, 1, null)), ("PokemonLab_Entrance", new(BuildingKind.Lab, 1, null)), ("PokemonMansion_1F", new(BuildingKind.Mansion, 2, null)),
+        ("WeatherInstitute_1F", new(BuildingKind.Observatory, 1, null)), ("PowerPlant", new(BuildingKind.PowerPlant, 2, null)), ("Shipyard_1F", new(BuildingKind.Warehouse, 1, null)), ("City_Harbor", new(BuildingKind.Warehouse, 1, null)),
+        ("UndergroundPath_", new(BuildingKind.Gate, 1, null)), ("CableCarStation", new(BuildingKind.Gate, 1, null)), ("_EastEntrance", new(BuildingKind.Gate, 1, null)), ("_WestEntrance", new(BuildingKind.Gate, 1, null)),
+        ("_NorthEntrance", new(BuildingKind.Gate, 1, null)), ("_SouthEntrance", new(BuildingKind.Gate, 1, null))
+    };
+
+    /// <summary>What a building found at its door is known as by the room behind it, or null for a house.</summary>
+    public static Landmark? LandmarkOf(string? target)
+    {
+        if (target != null)
+            foreach (var (part, what) in Landmarks) if (target.Contains(part, StringComparison.Ordinal)) return what;
+        return null;
+    }
+
+    /// <summary>
+    /// How many storeys a building may have, of those it would, and how many tiles deep it then stands: its front and its roof
+    /// together cover its own rows, the blocked rows behind it (<paramref name="spare"/>) and the tile and a half a house hides.
+    /// </summary>
+    internal static (int Storeys, int Shallow) Raised(int wanted, int depth, int spare)
+    {
+        if (wanted < 3) return (wanted, 0);
+        const int ground = 66, storey = 32, least = 48, tile = 32;
+        int room = (depth + spare) * tile + 52;
+        int storeys = Math.Clamp(1 + (room - least - ground) / storey, Math.Min(2, wanted), wanted);
+        int roof = (room - ground - (storeys - 1) * storey) / tile;
+        return (storeys, Math.Clamp(roof, 2, Math.Max(2, depth - 1)));
+    }
 
     private static bool IsWallOrDoor(Map map, int x, int y) =>
         map.InBounds(x, y) && map.GetGroundTile(x, y) is TileType.Wall or TileType.Door;

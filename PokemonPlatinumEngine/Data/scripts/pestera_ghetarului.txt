@@ -18,3 +18,34 @@ script UriasiTale
   hide ghetaru_bone
   endscene
   end
+
+
+# Viorica's sledge run (Brumari_Gym.Sledge; OpenWorld/SledgeRide.cs), its two ends, which the game starts: every gate and
+# the bone before her glass is empty. She stands there while it is run (FLAG_CARPATHIA_GHETARU_WATCHES)
+script SledgeInTime
+  scene "The sledge at the bone"
+  setvar VAR_CARPATHIA_SLEDGE 2
+  fanfare keyitem
+  faceto ghetaru_glass player
+  camera look giants_bone 0.6
+  speaker "Viorica"
+  say "Stop there! Look: sand still in the top. You took the last vault like you'd been born in it."
+  say "The first time I ran it, I was eleven, and I met every wall in here personally. We're on good terms now."
+  say "Come up and get warm. Then I'll see how your Pokémon like the cold."
+  clearflag FLAG_CARPATHIA_GHETARU_WATCHES
+  hide ghetaru_glass
+  warp "Brumari_Gym" 7 4 up
+  endscene
+  end
+
+
+# The glass empty first, or the run given up
+script SledgeTooLate
+  setvar VAR_CARPATHIA_SLEDGE 0
+  clearflag FLAG_CARPATHIA_GHETARU_WATCHES
+  text "From round the bone comes the small click of a glass being set down, and then the sound of somebody not laughing."
+  warp "Brumari_Gym" 7 4 up
+  speaker "Viorica"
+  say "The sand won. It wins most mornings. It has nothing else to do."
+  say "I've hauled the sledge back up. When your fingers have thawed, ask me again."
+  end

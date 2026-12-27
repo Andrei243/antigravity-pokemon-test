@@ -4,6 +4,8 @@
   // the road climbing between them to Colțul Vântului at 96 m. The chapters' I-4, the rival's second battle, plays where
   // the road leaves the lower meadow, once two badges are held. Scripts: Data/scripts/carpathia_route_4.txt
   "markers": [
+    // Vasile's round-up (OpenWorld/FlockDrive.cs): where the player is put down, below the lambs
+    { "name": "flock_start", "at": [-58, 72, 59], "yaw": 90 },
     { "name": "route_4_foot", "at": [-56, 72, 58], "yaw": 90 },
     { "name": "route_4_lower_meadow", "at": [-44, 73.1, 70], "yaw": 90 },
     { "name": "route_4_upper_meadow", "at": [-10, 83, 60], "yaw": 0 },

@@ -112,6 +112,7 @@ public class TextTests
         ["Core/GameEngine.Choir.cs"] = new[] { "carpathia/corul" },
         // The same keys of a raid's crew and a Let's Go's target (plan 34 · PD5)
         ["Core/GameEngine.LetsGo.cs"] = new[] { "raid:", "letsgo:target" },
+        ["Core/GameEngine.Trials.cs"] = new[] { "flock:", "cart:", "drover:" },
         // What the mount's drawing tells a tool (`openMountTold`, the harness's print), never drawn; the reader cuts its nested
         // interpolation in two (plan 32)
         ["Core/GameEngine.OpenDraw.cs"] = new[]

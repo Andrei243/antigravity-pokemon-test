@@ -74,7 +74,7 @@ internal static partial class BuildingModels
         }
         int x0 = BuildingArt.Inset, x1 = b.Width * BuildingArt.Bay - BuildingArt.Inset;
         // The back wall stands a tile inside the footprint, so the roof doesn't swallow the whole block
-        int zB = BuildingArt.Bay, zF = b.Depth * BuildingArt.Bay;
+        int zF = b.Depth * BuildingArt.Bay, zB = b.Shallow > 0 ? Math.Max(BuildingArt.Bay, zF - b.Shallow * BuildingArt.Bay) : BuildingArt.Bay;
 
         // A tower or a lighthouse is a ground stage like any flat-roofed building, with its stages standing on that
         var whole = s;

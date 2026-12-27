@@ -249,9 +249,9 @@ public sealed partial class WorldRenderer
                     float from = k / 12f * MathF.Tau, to = (k + 1) / 12f * MathF.Tau;
                     Rlgl.CheckRenderBatchLimit(4);
                     Rlgl.Begin(DrawMode.Triangles);
-                    Corner(l.X, l.Y, l.Z, new Vector3(1f, 0.36f, 0.3f), 0.15f + 0.85f * glow);
-                    Corner(l.X + MathF.Cos(from) * wide, l.Y + MathF.Sin(from) * wide * vs, l.Z, new Vector3(1f, 0.2f, 0.16f), 0f);
-                    Corner(l.X + MathF.Cos(to) * wide, l.Y + MathF.Sin(to) * wide * vs, l.Z, new Vector3(1f, 0.2f, 0.16f), 0f);
+                    Corner(l.X, l.Y, l.Z, new Vector3(1f, 0.14f, 0.1f), 0.15f + 0.85f * glow);
+                    Corner(l.X + MathF.Cos(from) * wide, l.Y + MathF.Sin(from) * wide * 0.6f * vs, l.Z, new Vector3(1f, 0.1f, 0.08f), 0f);
+                    Corner(l.X + MathF.Cos(to) * wide, l.Y + MathF.Sin(to) * wide * 0.6f * vs, l.Z, new Vector3(1f, 0.1f, 0.08f), 0f);
                     Rlgl.End();
                 }
             }
@@ -387,8 +387,13 @@ public sealed partial class WorldRenderer
             float middle = (b.X0 + b.X1 + 1) / 2f, ground = Relief.At(map, b.X0 + b.Width / 2f, b.Y1 + 0.5f);
             if (!b.Annex && b.Doors.Exists(d => d.Target is { } to && Array.Exists(ShowPlaces, to.Contains)))
                 skyBeams.Add((middle, ground + 1.2f * vs, b.Y0 + 0.2f, ShowTints[(b.X0 + b.Y0) % ShowTints.Length]));
-            if (!b.Annex && BuildingArt.StyleOf(b, map.ArchitectureAt(b.X0, b.Y1)) is { FlatTop: true })
+            if (!b.Annex && BuildingArt.StyleOf(b, map.ArchitectureAt(b.X0, b.Y1)) is var raised && (raised.FlatTop || raised.Roof == RoofShape.Flat && raised.Storeys >= 4))
             {
+                if (!raised.FlatTop)
+                {
+                    roofLamps.Add(new Vector3(b.X1 + 0.6f, ground + (raised.WallHeight + 6) * vs / GroundBaker.ArtTile, b.Y1 + 0.9f));
+                    continue;
+                }
                 int tall = Math.Clamp((int)MathF.Round(b.Height * GroundBaker.ArtTile / vs), 300, b.TallestRows > 0 ? Math.Max(300, b.TallestRows) : 300);
                 roofLamps.Add(new Vector3(middle, ground + (tall + 8) * vs / GroundBaker.ArtTile, b.Y0 + (b.Y1 - b.Y0 + 1) * 0.45f));
             }
