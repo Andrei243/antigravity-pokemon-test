@@ -762,11 +762,18 @@ A film cut at the film desk (plan 43 · LF10; `Models/Films.cs`) is a JSON file 
 
 A battle kept on the Vs. Recorder (plan 08 · P10; `Battle/Sim/BattleRecordFile.cs`) is a JSON file in `replays/` beside the saves (`SavePaths.Replays`), written by the game and never by hand, named by the day and the foe (`20261020-YoungsterTristan.json`, then `-2`, `-3` for more the same day). It holds everything the rules need to fight the battle again with no screen:
 
-- `fileVersion` (the file's shape, 1; a later one is refused) and `dataVersion` (`GameDataFiles.Version`: sixteen hexadecimal digits of a hash of `species.json`, `moves.json`, `abilities.json`, `items.json` and `trainers.json`; a file of any other is refused, since a move or a species that changed would play another battle);
+- `fileVersion` (the file's shape: 1, and 2 for a battle in real time, below; a later one is refused) and `dataVersion` (`GameDataFiles.Version`: sixteen hexadecimal digits of a hash of `species.json`, `moves.json`, `abilities.json`, `items.json` and `trainers.json`; a file of any other is refused, since a move or a species that changed would play another battle);
 - `rules` (`Platinum` or `Modern`), `format`, `kind`, `playerName`, `day`;
 - `player` and `wild`: each Pokémon as it began, `{ "pokemon": <a save's Pokémon>, "sleepTurns", "toxicCounter" }`; `trainers` and `partner`: `id`, `name`, `trainerClass`, `prizeMoney`, `doubleBattle`, `ai`, `items`, the four flags of the later mechanics, `look` and `party` (its Pokémon the same way), with `firstTrainerIndex` for the one that leads;
 - the battle's own flags (`cannotFlee`, `firstBattle`, `specialBalls`, `frontier`, `noBattleItems`, `offersSwitch`, `keyStone`, `zRing`, `dynamaxBand`, `teraOrb`) and `conditions` (`terrain`, `night`, `weather`, `trickRoom`, `badges`, `money`, `player`, `inverse`, `fishing`, and `caught`, the National numbers of the wild species already caught);
 - `seed` (the battle's `BattleRandom`), `answers` (each request's choices: `side`, `slot`, `kind`, `move`, `targetSide`, `targetSlot`, `switchTo`, `item`, and the later mechanics' flags), `result` and `turns`.
+
+**A battle in real time** (plan 49 · LB6; `RecordedLive`) has `fileVersion` 2, no `answers`, and a `live` section, which with the seed is the whole battle:
+
+- `rules`: sixteen hexadecimal digits of a hash of `live-moves.json` and of every number of the clock's (`LiveTimes`, `LiveNumbers`); a file of any other is refused as one of other data is;
+- `ticks`: what the player's hand did in each thirtieth of a second, as runs with a space between: `n*x,z:buttons`, the stick in hundredths of its tilt held for `n` ticks (left out for one), and the buttons, left out for none: a move's slot from 1, `d` the side-step, `t` the foe let go or held again, `g` the gauge (`45*0,-100 0,-100:2 12*0,0`);
+- `hands`, left out for none: what a menu gave, a row each with its `tick` from nought: `switch` (the member called, from 1), `item` and `itemOn`, `run`, `calm`;
+- `stage`: the `BattleArena` it was shown on. `turns` is its ticks at two seconds a turn.
 
 A file that can't be read is `Damaged`; `BattleRecordFile.Read` says which of the three refusals it is and `Notice` the line a list shows for it.
 

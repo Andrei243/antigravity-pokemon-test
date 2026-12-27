@@ -15,7 +15,7 @@ namespace PokemonPlatinumEngine.Core;
 /// of the Hall of Fame's. A recording is a <see cref="BattleRecordFile"/> in the <c>replays</c> folder beside the saves
 /// (<see cref="SavePaths.Replays"/>), never in the working directory. A battle of the Battle Frontier is offered by the
 /// same rule as the story's (plan 08 · P11, P10's leftover: its own end, <c>EndFrontierBattle</c>, asks too), and is
-/// never kept without a word; a wild battle is never offered. The list and the watching are <c>GameEngine.Replays.cs</c>.
+/// never kept without a word; a wild battle is never offered. A battle in real time is kept by the same rule (plan 49 · LB6). The list and the watching are <c>GameEngine.Replays.cs</c>.
 /// </summary>
 public partial class GameEngine
 {
@@ -54,6 +54,8 @@ public partial class GameEngine
         if (!league && !Settings.RecordBattles) return;
         var file = battle.RecordFile(GameClock.Today);
         if (file == null) return;
+        // The stage it stood on, which its ground alone doesn't say (a street of the Lumiose era's)
+        if (file.Live is { } live) live.Stage = battleRenderer.Arena.Kind;
         if (league) WriteRecord(file);
         else flow.RecordOffered = file;
     }

@@ -188,7 +188,8 @@ public class LiveEraTests
         Assert.Contains(game.Party.Members.SelectMany(p => p.Moves), m => m.Mastered);
         Until(engine, () => game.State == GameState.Overworld, "the field");
         Assert.Equal(BattleResult.PlayerVictory, battle.Result);
-        Assert.Null(battle.RecordFile(new DateTime(2026, 12, 27)));
+        // (a wild one is never offered to the Vs. Recorder, but its file plays again like any other)
+        Assert.Equal(battle.Result, battle.RecordFile(new DateTime(2026, 12, 27))!.Replay().Result);
         Assert.Equal(battle.Clock!.Tick / LiveTimes.ATurn, battle.TurnsTaken);
     });
 

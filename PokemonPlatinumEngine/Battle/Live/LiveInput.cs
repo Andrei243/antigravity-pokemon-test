@@ -51,6 +51,6 @@ public interface ILiveMind
 
 /// <summary>
 /// A battle on the clock, whole: the seed its generator began from and what the player did in each tick. Played by a new
-/// battle between the same teams under the same mind it is the same battle to the log. Its file is plan 49 · LB6's.
+/// battle between the same teams under the same mind it is the same battle to the log. Its file is <see cref="Sim.RecordedLive"/>.
 /// </summary>
 public sealed record LiveRecord(uint Seed, IReadOnlyList<LiveInput> Ticks);

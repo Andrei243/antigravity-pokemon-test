@@ -49,9 +49,9 @@ public sealed record RecordFileReading(BattleRecordFile? File, ReplayRefusal Ref
 /// <see cref="Read"/> are its text, and <see cref="Replay"/> fights it again.
 /// </para>
 /// </summary>
-public sealed class BattleRecordFile
+public sealed partial class BattleRecordFile
 {
-    /// <summary>The shape of the file this game writes; a later one is refused (<see cref="ReplayRefusal.OtherFileVersion"/>).</summary>
+    /// <summary>The shape of the file this game writes for a battle of turns (<see cref="LiveFileVersion"/> is one in real time's); a later one is refused (<see cref="ReplayRefusal.OtherFileVersion"/>).</summary>
     public const int CurrentFileVersion = 1;
 
     /// <summary>A recorded battle's file ends so.</summary>
@@ -433,6 +433,7 @@ public sealed class BattleRecordFile
     /// </summary>
     public BattleCore Replay()
     {
+        if (Live != null) return ReplayTheClock();
         var core = new BattleCore(ToSetup());
         core.Replay(Record);
         return core;
@@ -467,10 +468,10 @@ public sealed class BattleRecordFile
     public static ReplayRefusal Refusal(BattleRecordFile file, string? dataVersion = null)
     {
         if (file.Player == null || file.Wild == null || file.Player.Count == 0 && file.Wild.Count == 0) return ReplayRefusal.Damaged;
-        if (file.FileVersion > CurrentFileVersion || file.FileVersion < 1) return ReplayRefusal.OtherFileVersion;
+        if (file.FileVersion > LiveFileVersion || file.FileVersion < 1) return ReplayRefusal.OtherFileVersion;
         if (file.DataVersion != (dataVersion ?? GameDataFiles.Version)) return ReplayRefusal.OtherDataVersion;
         if (file.StudioFilm is { } film && StudioFilms.Get(film) == null) return ReplayRefusal.NoSuchFilm;
-        return ReplayRefusal.None;
+        return LiveRefusal(file);
     }
 
     /// <summary>Reads a file from the disk (<see cref="Read(string, string?)"/>); one that can't be opened is damaged.</summary>

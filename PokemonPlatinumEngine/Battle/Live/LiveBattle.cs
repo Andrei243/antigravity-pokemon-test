@@ -297,9 +297,15 @@ public sealed partial class LiveBattle
     {
         if (input.Item == null && !input.Run && !input.Calm) return;
         Refusal = null;
-        if (Tick < HandsFreeAt || !Core.At(Mine).IsActive || MyBody.Calling >= 0) return;
-        Refusal = Core.LiveAct(input.Run ? BattleChoice.Run(Mine) : input.Calm ? BattleChoice.Calm(Mine) : BattleChoice.UseItem(Mine, input.Item!, input.ItemOn - 1));
-        if (Refusal == null) HandsFreeAt = Tick + LiveTimes.HandsFull;
+        bool busy = Tick < HandsFreeAt || !Core.At(Mine).IsActive || MyBody.Calling >= 0;
+        if (!busy) Refusal = Core.LiveAct(input.Run ? BattleChoice.Run(Mine) : input.Calm ? BattleChoice.Calm(Mine) : BattleChoice.UseItem(Mine, input.Item!, input.ItemOn - 1));
+        if (busy || Refusal != null)
+        {
+            // What came to nothing is kept out of the record: whoever plays it again has no run to refuse it by (a Nuzlocke's ball)
+            inputs[^1] = input with { Item = null, ItemOn = 0, Run = false, Calm = false };
+            return;
+        }
+        HandsFreeAt = Tick + LiveTimes.HandsFull;
         SeeWhatBecame();
     }
 
