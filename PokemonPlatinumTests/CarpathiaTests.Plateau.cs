@@ -150,6 +150,7 @@ public partial class CarpathiaTests
         // I-3 waits for two badges
         Play(CoastHost(story, null), "platoul_chipurilor", "ZburatorsWay");
         Assert.False(story.Has(OpenGrants.CarpathiaGlideFlag));
+        SailTheBuoys(story);
         Play(CoastHost(story, "Pescarusa_Gym"), "Pescarusa_Gym", "Leader", "valureanu");
         Assert.Equal("carpathiaStoneFaces", Objectives.Current(story, RegionDatabase.Carpathia)!.Name);
         Play(CoastHost(story, null), "platoul_chipurilor", "ZburatorsWay");
@@ -167,8 +168,10 @@ public partial class CarpathiaTests
         var story = new StoryState();
         StoryMigration.BeginNewGame(story, ScriptLibrary.Default);
         story.SetVar("VAR_CARPATHIA_STORY", 9);
+        SailTheBuoys(story);
         Play(CoastHost(story, "Pescarusa_Gym"), "Pescarusa_Gym", "Leader", "valureanu");
         Play(CoastHost(story, null), "plaureni", "Boatman");
+        RingTheBells(story);
         Play(CoastHost(story, "Plaureni_Gym"), "Plaureni_Gym", "Leader", "stufaru");
         Play(CoastHost(story, "Pescarusa_Casino"), "Pescarusa_Casino", "OnEnter");
         Assert.False(story.Has("FLAG_CARPATHIA_FALSE_DAWN_DONE"));

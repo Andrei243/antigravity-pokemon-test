@@ -95,6 +95,7 @@ public static partial class SoundBank
         Add("contest_cheer", SoundGroup.Field, null, "The crowd of a Hoenn contest warms to an appeal: a burst of clapping and a whoop.");
         Add("contest_groan", SoundGroup.Field, null, "The crowd of a Hoenn contest cools: a falling murmur.");
         Add("contest_judge", SoundGroup.Field, null, "The judge of a Hoenn contest takes notice, or looks away: a short spoken \"hm!\".");
+        Add("tower_bell", SoundGroup.Field, null, "A bell of the delta's reed towers rings (plan 46 · CP19, Pavel's bell glide).");
 
         // ---- Battles
         Add("send_out", SoundGroup.Battle, "SEQ_SE_DP_BOWA4", "A ball opens and a Pokémon comes out.");
@@ -422,6 +423,15 @@ public static partial class SoundBank
                 d.Bell(0.38f, 0.4f, N(108), 3f, 1.4f, 0.24f);
                 d.Bell(0.45f, 0.38f, N(105), 3f, 1.4f, 0.2f);
                 return Finish(d.S, 0.36f);
+            case "tower_bell":
+                // A brass bell in the open air, struck once and left to hum, a second stroke of its clapper under it
+                d = new SoundDesign(2.2f, 0x7B31u);
+                d.Noise(0, 0.03f, Filter.High, 3000f, 5000f, 0.16f);
+                d.Bell(0, 2.1f, N(74), 2.76f, 2.2f, 0.5f, 2.2f);
+                d.Bell(0, 1.5f, N(62), 1.5f, 0.9f, 0.3f, 1.8f);
+                d.Bell(0.004f, 0.7f, N(93), 2.1f, 1.2f, 0.12f);
+                d.Bell(0.62f, 1.4f, N(74), 2.76f, 1.5f, 0.2f, 2.2f);
+                return Finish(d.S, 0.4f);
             case "effect_geyser":
                 // Water heaving up: a deep surge of noise swelling out of a low thump, spray hissing as it falls
                 d = new SoundDesign(0.95f, 0x6E15u);

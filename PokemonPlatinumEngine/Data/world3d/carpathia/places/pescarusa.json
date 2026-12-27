@@ -9,7 +9,11 @@
     { "name": "pescarusa_square", "at": [1352, 4, 876], "yaw": 0 },
     { "name": "pescarusa_center_door", "at": [1308, 4, 862], "yaw": 180 },
     { "name": "pescarusa_gym_door", "at": [1352, 4, 866], "yaw": 180 },
-    { "name": "pescarusa_casino_door", "at": [1432, 4, 931], "yaw": 180 }
+    { "name": "pescarusa_casino_door", "at": [1432, 4, 931], "yaw": 180 },
+    // Nicoleta's boat course (plan 46 · CP19; OpenWorld/BuoyCourse.cs): where the player is put down, afloat in her skiff off
+    // the jetty's head, and where the camera looks as she speaks
+    { "name": "boat_start", "at": [1504.5, -1.1, 886], "yaw": 25 },
+    { "name": "jetty_head", "at": [1499, 4, 878], "yaw": 90 }
   ],
   "doors": [
     {
@@ -138,6 +142,12 @@
     {
       "name": "boatman_quay", "at": [1479.6, 4, 884], "yaw": 270, "look": "fisherman", "displayName": "Fisherman Ion",
       "script": "BoatHome"
+    },
+    {
+      // (on the jetty's head with her watch while her boat course is under way)
+      "name": "valureanu_jetty", "at": [1499, 4, 878], "yaw": 90, "look": "valureanu", "displayName": "Nicoleta",
+      "lines": ["Eyes on the buoys, not on me!"],
+      "shownBy": "FLAG_CARPATHIA_VALUREANU_WATCHES"
     },
     {
       "name": "casino_doorman", "at": [1440, 4, 930], "yaw": 180, "look": "gentleman", "displayName": "Doorman",

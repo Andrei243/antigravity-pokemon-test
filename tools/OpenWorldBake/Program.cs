@@ -12,6 +12,10 @@
 //   dotnet run --project tools/OpenWorldBake -- <region> --seams                    how far each level's border stands off its neighbours' levels (nought, by design)
 //   dotnet run --project tools/OpenWorldBake -- <region> --world <folder> --out <baked folder>   descriptions and bake elsewhere
 //
+// Where a battle would stand in the game's open maps (plan 50 · IP1), nothing baked and nothing written but --out's pictures and lists:
+//
+//   dotnet run --project tools/OpenWorldBake -- battles [folder ...] [--places n] [--seed n] [--sun] [--out <dir>]
+//
 // OW0's prototype gate (the hill as code, its capsule, camera and navigation) is still here for the harness's openproto:
 //
 //   dotnet run --project tools/OpenWorldBake -- prototype                           the bake's counts, the capsule's walk, the camera's arm, the navigation's numbers
@@ -27,9 +31,11 @@ using OpenWorldBake;
 if (args.Length == 0)
 {
     Console.Error.WriteLine("usage: OpenWorldBake <region> [--check] [--chunk x,z] [--plan <out dir> [area]] [--section <out dir> [area] [x1,z1 x2,z2 ...]] [--seams] [--walk <out dir> [--swim] x,z x,z ...] [--ride] [--nav <out dir> [area|box:x0,z0,x1,z1] x,z x,z ...] [--world <folder>] [--out <folder>]");
+    Console.Error.WriteLine("       OpenWorldBake battles [folder ...] [--places n] [--seed n] [--sun] [--out <dir>]");
     Console.Error.WriteLine("       OpenWorldBake prototype [--section <out dir> [x1,z1 x2,z2 ...]] [--plan <out dir>] [--check] [--seams]");
     return 2;
 }
+if (args[0] == "battles") return BattleSurvey.Run(args[1..]);
 if (args[0] != Prototype.Name) return RegionCommand.Run(args);
 string? sectionDir = null, planDir = null;
 bool check = false, seams = false;

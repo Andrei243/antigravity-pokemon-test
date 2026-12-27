@@ -30,3 +30,34 @@ script BunicaVeta
   say "The professor came all the way down from the plateau to write down my tale of the Ielele. My grandson still sends her feathers."
   say "Don't go to the trampled meadow at night unless you're with someone who knows it. The fairies dance there, and they take what they like."
   end
+
+
+# Pavel's bell glide (Plaureni_Gym.Bells; OpenWorld/BellGlide.cs), its two ends, which the game starts: all six bells rung before
+# the hum of his own is over. He stands on the last tower the while (FLAG_CARPATHIA_STUFARU_WATCHES)
+script BellsRung
+  scene "Six bells"
+  setvar VAR_CARPATHIA_BELLS 2
+  fanfare keyitem
+  faceto stufaru_tower player
+  camera look bells_end 0.6
+  speaker "Pavel"
+  say "Six! Listen, the old bell's still humming under them. That's the whole chord. I haven't just stood and listened to it in years."
+  say "Every bird from here to the sea knows your name now. They'll say it wrong, but they know it."
+  say "Now we climb down. Mind the third rung. My own birds are awake, and they'd like a word with yours."
+  clearflag FLAG_CARPATHIA_STUFARU_WATCHES
+  hide stufaru_tower
+  warp "Plaureni_Gym" 7 4 up
+  endscene
+  end
+
+
+# The hum over first, or the glide given up
+script BellsTooLate
+  setvar VAR_CARPATHIA_BELLS 0
+  clearflag FLAG_CARPATHIA_STUFARU_WATCHES
+  text "Somewhere below, the hum of the old bell thins out to nothing. The white birds go on circling as if nobody had asked them anything."
+  warp "Plaureni_Gym" 7 4 up
+  speaker "Pavel"
+  say "It went quiet. It does that. Reeds and wings, they both take their own time."
+  say "The wing's dry and the towers aren't going anywhere. Come and ask me again."
+  end

@@ -73,6 +73,9 @@
   // and the delta"), and the delta's reeds: along the fairies' arm's north bank (the way down to the shore kept clear at
   // the meadow's middle) and in the reed beds west of the meadow (the zone of poiana_ielelor_reeds)
   "monuments": [
+    { "name": "the reed tower in the bank's reeds", "kind": "reedTower", "min": [1433.3, 0.4, 438.3], "max": [1438.7, 18.5, 443.7] },
+    { "name": "the reed tower at the meadow's edge", "kind": "reedTower", "min": [1381.3, 0.4, 437.3], "max": [1386.7, 18.5, 442.7] },
+    { "name": "the reed tower in the west beds", "kind": "reedTower", "min": [1331.3, 0.4, 439.3], "max": [1336.7, 18, 444.7] },
     // Along the road and in the yards (2026-12-26)
     {"name": "a haystack, 1 by the way", "kind": "haystack", "min": [1281.79, 1.2, 439.66], "max": [1284.79, 4.6, 442.66]},
     { "name": "the Ielele's ring", "kind": "fairyRing", "min": [1394, 0.6, 412], "max": [1406, 1.8, 424] },
@@ -87,6 +90,13 @@
     { "name": "reeds at the meadow's rim", "kind": "reeds", "min": [1422, 0.6, 430], "max": [1438, 3.2, 442] }
   ],
   "solids": [
+    // The reed towers of Pavel's bell glide (plan 46 · CP19; OpenWorld/BellGlide.cs has the same places and decks)
+    { "name": "the reed tower in the bank's reeds, its shaft", "min": [1434.1, 0.4, 439.1], "max": [1437.9, 15.2, 442.9] },
+    { "name": "the reed tower in the bank's reeds, its deck", "min": [1433.3, 15.2, 438.3], "max": [1438.7, 15.5, 443.7] },
+    { "name": "the reed tower at the meadow's edge, its shaft", "min": [1382.1, 0.4, 438.1], "max": [1385.9, 15.2, 441.9] },
+    { "name": "the reed tower at the meadow's edge, its deck", "min": [1381.3, 15.2, 437.3], "max": [1386.7, 15.5, 442.7] },
+    { "name": "the reed tower in the west beds, its shaft", "min": [1332.1, 0.4, 440.1], "max": [1335.9, 14.7, 443.9] },
+    { "name": "the reed tower in the west beds, its deck", "min": [1331.3, 14.7, 439.3], "max": [1336.7, 15, 444.7] },
     // Along the road and in the yards (2026-12-26)
     {"name": "a haystack, 1 by the way", "min": [1281.99, 1.21, 439.86], "max": [1284.59, 4.55, 442.46]}
   ]

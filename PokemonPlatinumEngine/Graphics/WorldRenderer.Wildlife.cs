@@ -43,15 +43,110 @@ public sealed partial class WorldRenderer
         if (map != regionOf) (regionOf, regionId) = (map, RegionDatabase.RegionOfMap(map.Name)?.Id ?? "");
         var moment = new WildMoment(map, px, pz, hour, weather, Life.Now, SeasonOf(map), (x, z) => Relief.At(map, x, z));
         FieldWildlife.Quads(moment, wild);
-        if (FieldWildlife.IsNight(hour)) { FindLamps(map); FieldWildlife.Moths(moment, lampPosts, wild); }
+        FindLamps(map);
+        if (FieldWildlife.IsNight(hour)) FieldWildlife.Moths(moment, lampPosts, wild);
         if (player == null || GrownField) return;
         critters.Gather(moment, regionId, about, wild);
         FieldCritters.Floaters(moment, regionId, about, wild);
         foreach (var c in about) pokemon.Add((c.At, c.Species, c.Facing, c.Frame, c.Moving, 1f, false, float.IsNaN(c.Floor) ? c.At.Y : c.Floor, null));
     }
 
+    private readonly List<Garlands.Garland> garlands = new();
+    private readonly List<Garlands.Knot> knots = new();
+
+    // The garlands between the lamps in view: the cord, what hangs on it, and after dark the light of its bulbs
+    private void DrawGarlands(Map map, Camera3D camera, LightRig rig)
+    {
+        if (!livedIn || garlands.Count == 0) return;
+        float px = camera.Target.X, pz = camera.Target.Z, pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map), lit = 0.25f + 0.75f * Brightness(rig);
+        bool night = FieldWildlife.IsNight(hourNow);
+        const float texel = 1f / GroundBaker.ArtTile;
+        void Corner(float x, float y, float z, Color c)
+        {
+            Rlgl.Color4ub(c.R, c.G, c.B, c.A);
+            Rlgl.Vertex3f(Straighten(camera, pitchDeg, x, y, z), y, z);
+        }
+        void Piece(Vector3 at, float half, float up, float down, float foot, Color c)
+        {
+            // (from its foot, as wide as foot, up to its head, as wide as half)
+            Rlgl.CheckRenderBatchLimit(4);
+            Rlgl.Begin(DrawMode.Quads);
+            Corner(at.X - foot * texel, at.Y - down * texel * vs, at.Z, c);
+            Corner(at.X + foot * texel, at.Y - down * texel * vs, at.Z, c);
+            Corner(at.X + half * texel, at.Y + up * texel * vs, at.Z, c);
+            Corner(at.X - half * texel, at.Y + up * texel * vs, at.Z, c);
+            Rlgl.End();
+        }
+        Rlgl.DrawRenderBatchActive();
+        Rlgl.DisableDepthMask();
+        Rlgl.SetTexture(Rlgl.GetTextureIdDefault());
+        for (int pass = 0; pass < (night ? 2 : 1); pass++)
+        {
+            if (pass == 1) { Rlgl.DrawRenderBatchActive(); Raylib.BeginBlendMode(BlendMode.Additive); Rlgl.SetTexture(Rlgl.GetTextureIdDefault()); }
+            foreach (var g in garlands)
+            {
+                if (g.X1 < px - 17f || g.X0 > px + 17f || MathF.Abs(g.Z0 - pz) > 15f) continue;
+                knots.Clear();
+                Garlands.Knots(g, Core.Accessibility.ReduceMotion ? 0.0 : Life.Now, Relief.At(map, g.X0, g.Z0), vs, knots);
+                for (int i = 0; i < knots.Count; i++)
+                {
+                    var k = knots[i];
+                    if (pass == 1)
+                    {
+                        if (k.Hangs != Garlands.Bulb) continue;
+                        for (int s = 0; s < 10; s++)
+                        {
+                            float a = s / 10f * MathF.Tau, b = (s + 1) / 10f * MathF.Tau, wide = 0.27f;
+                            Rlgl.CheckRenderBatchLimit(4);
+                            Rlgl.Begin(DrawMode.Triangles);
+                            Corner(k.At.X, k.At.Y - 3f * texel * vs, k.At.Z, k.Tint with { A = 150 });
+                            Corner(k.At.X + MathF.Cos(a) * wide, k.At.Y - 3f * texel * vs + MathF.Sin(a) * wide * vs, k.At.Z, k.Tint with { A = 0 });
+                            Corner(k.At.X + MathF.Cos(b) * wide, k.At.Y - 3f * texel * vs + MathF.Sin(b) * wide * vs, k.At.Z, k.Tint with { A = 0 });
+                            Rlgl.End();
+                        }
+                        continue;
+                    }
+                    if (i > 0)
+                    {
+                        var last = knots[i - 1];
+                        var cord = Dimmed(new Color(74, 60, 66, 255), lit);
+                        Rlgl.CheckRenderBatchLimit(4);
+                        Rlgl.Begin(DrawMode.Quads);
+                        Corner(last.At.X, last.At.Y - 0.6f * texel * vs, last.At.Z, cord);
+                        Corner(k.At.X, k.At.Y - 0.6f * texel * vs, k.At.Z, cord);
+                        Corner(k.At.X, k.At.Y + 0.6f * texel * vs, k.At.Z, cord);
+                        Corner(last.At.X, last.At.Y + 0.6f * texel * vs, last.At.Z, cord);
+                        Rlgl.End();
+                    }
+                    if (k.Hangs == Garlands.Bulb)
+                    {
+                        Piece(k.At, 1f, 0f, 2f, 1f, Dimmed(new Color(74, 60, 66, 255), lit));
+                        Piece(k.At with { Y = k.At.Y - 2f * texel * vs }, 1.6f, 0f, 4f, 1.6f, night ? PixelCanvas.Light1(k.Tint, 0.4f) : Dimmed(PixelCanvas.Light1(k.Tint, 0.25f), lit));
+                    }
+                    else if (k.Hangs == Garlands.Flag)
+                    {
+                        // (it swings after the wind, its point more than its head)
+                        float swing = Core.Accessibility.ReduceMotion ? 0f : 1.6f * MathF.Sin((float)(Life.Now % 3600.0) * 2.6f + i * 1.3f + g.Seed % 7);
+                        var cloth = Dimmed(k.Tint, lit);
+                        Rlgl.CheckRenderBatchLimit(4);
+                        Rlgl.Begin(DrawMode.Triangles);
+                        Corner(k.At.X + swing * texel, k.At.Y - 11f * texel * vs, k.At.Z, PixelCanvas.Shadow(cloth, 0.18f));
+                        Corner(k.At.X + 4.5f * texel, k.At.Y, k.At.Z, cloth);
+                        Corner(k.At.X - 4.5f * texel, k.At.Y, k.At.Z, cloth);
+                        Rlgl.End();
+                    }
+                }
+            }
+            if (pass == 1) { Rlgl.DrawRenderBatchActive(); Raylib.EndBlendMode(); }
+        }
+        Rlgl.SetTexture(0);
+        Rlgl.DrawRenderBatchActive();
+        Rlgl.EnableDepthMask();
+    }
+
     private void DrawWild(Map map, Camera3D camera, LightRig rig, bool flat)
     {
+        if (!flat) DrawGarlands(map, camera, rig);
         if (wild.Count == 0) return;
         var atlas = SceneTextures.Wildlife;
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map), lit = Brightness(rig);
@@ -356,6 +451,8 @@ public sealed partial class WorldRenderer
         lampPosts.Clear();
         foreach (var p in map.Props) if (p.Type == PropType.LampPost) lampPosts.Add((p.X + 0.5f, p.Y + 0.5f));
         foreach (var light in StreetLights.In(map, new TileWindow(0, 0, map.Width, map.Height))) lampPosts.Add((light.X + 0.5f + light.Aside, light.Y + 0.5f));
+        garlands.Clear();
+        if (!map.IsIndoors && !map.IsCave && !GrownField) garlands.AddRange(Garlands.Between(map, lampPosts));
     }
 
     private Map? mouthsOf;

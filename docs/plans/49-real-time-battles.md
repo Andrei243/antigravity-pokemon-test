@@ -218,3 +218,5 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 - [ ] LB5 Into the era
 - [ ] LB6 The record, the tools and the budgets
 - [ ] LB7 In the street (optional)
+
+**Confirmed by the user, 2026-12-27:** LB4's second session's choices as built (what the 60% covers, when Struggle comes, every menu stopping the clock, the five seconds after a faint, RUN on the menu alone and no PP items).

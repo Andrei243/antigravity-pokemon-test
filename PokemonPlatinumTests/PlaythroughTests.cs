@@ -222,6 +222,8 @@ public class PlaythroughTests
             game.Flow.EncounterAids.RepelSteps = 1_000_000;
             game.Story.SetVar("VAR_CARPATHIA_STORY", 9);
             foreach (string badge in new[] { "Flying", "Psychic" }) game.Story.GiveBadge(RegionDatabase.Carpathia, badge);
+            // (her boat course sailed: the bot is no sailor, BuoyCourseTests is)
+            game.Story.SetVar(PokemonPlatinumEngine.OpenWorld.BuoyCourse.Var, PokemonPlatinumEngine.OpenWorld.BuoyCourse.Done);
             game.PlaceOpen(engine.OpenMapNamed("Carpathia")!, "pescarusa_square");
             var bot = new Autoplayer(engine, seed: 1) { Itinerary = new Itinerary(Itineraries.CarpathiaFalseDawn) };
             // (the casino's leg is done at its door; the scene behind it is played on by the bot to its end)

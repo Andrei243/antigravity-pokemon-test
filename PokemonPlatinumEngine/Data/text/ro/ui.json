@@ -2724,7 +2724,7 @@
     "hooks": "AGĂȚATE",
     "steps": "PAȘI",
     "starRaid": { "felled": "ÎNVINȘI", "count": "{felled}/{goal}", "clock": "TIMP" },
-    "trial": { "fold": "ÎN STÂNĂ", "gates": "PORȚI" },
+    "trial": { "fold": "ÎN STÂNĂ", "gates": "PORȚI", "buoys": "BALIZE", "bells": "CLOPOTE" },
     "royale": { "rank": "RANG", "points": "PUNCTE", "count": "{points}/{threshold}", "tonight": "CARTEA NOPȚII",
       "card": { "onetype": "Un singur tip", "nohit": "Nicio lovitură", "threeturns": "În trei ture" } }
   },
@@ -7089,7 +7089,7 @@
       "contestAppeal": "O prezentare strălucește",
       "contestCheer": "Publicul aclamă",
       "contestGroan": "Publicul oftează",
-      "contestJudge": "Juriul murmură",
+      "contestJudge": "Juriul murmură", "towerBell": "Bate un clopot",
       "sendOut": "Se deschide o minge",
       "recall": "Un Pokémon e chemat înapoi",
       "shiny": "O sclipire",

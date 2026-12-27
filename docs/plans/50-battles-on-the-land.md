@@ -19,6 +19,8 @@ Written 2026-12-26 at the user's request, before any session: "for these 3D zone
 
 ## Decisions for the user
 
+**Answered 2026-12-27**, from IP0's pictures: all ten as recommended.
+
 Each has a recommended answer first. IP0 is a prototype made so that 2, 3, 4 and 6 are answered from pictures and a short film.
 
 1. **Turn-based or in real time.** *Recommended:* **turn-based**, exactly today's rules, menus and HP boxes over the land. Real time stays the Lumiose era's (plan 49). The alternative is real time here too, once plan 49 is played and liked; nothing in this plan stands in its way.
@@ -36,7 +38,7 @@ Each has a recommended answer first. IP0 is a prototype made so that 2, 3, 4 and
 
 ### The ground a battle stands on (IP1, GPU-free)
 
-`OpenWorld/BattleGround.cs`: from where the player and the foe stand, find the **battle's place**: a middle, a way (the line from the player's side to the foe's), a length (7 to 12 m by the sizes of the two) and the height of the land at every spot asked. It asks the collision mesh (`OpenGround.Footing`, rays), never the picture, and judges a spot by: the slope under each of the four places, no wall or tree or house within the clear width, no drop between them, the same water for all (all afloat, or none), and room for the camera behind. It turns the line in steps until one is good, then slides, then gives up. A battle at sea is on the water's surface; one with a flyer lets it hang. It is a pure function of the map and two places, so a test can ask it **ten thousand places in all seven maps** and print where it fails.
+`OpenWorld/BattleGround.cs`: from where the player and the foe stand, find the **battle's place**: a middle, a way (the line from the player's side to the foe's), a length (7 to 12 m by the sizes of the two; 6 to 13 m as built, IP0's measure) and the height of the land at every spot asked. It asks the collision mesh (`OpenGround.Footing`, rays), never the picture, and judges a spot by: the slope under each of the four places, no wall or tree or house within the clear width, no drop between them, the same water for all (all afloat, or none), and room for the camera behind. It turns the line in steps until one is good, then slides, then gives up. A battle at sea is on the water's surface; one with a flyer lets it hang. It is a pure function of the map and two places, so a test can ask it **ten thousand places in all seven maps** and print where it fails.
 
 ### One frame for the effects (IP2)
 
@@ -127,11 +129,39 @@ What it found, for the sessions after it:
 
 Not shown: a Leader's band over the land, a double, a battle afloat, snow. Not measured: the frame at 4K.
 
+## IP1 as built (2026-12-27)
+
+`OpenWorld/BattleGround.cs` (GPU-free): `BattleGround.Find(map, BattleAsk)` gives a `BattleSearch`, its `Place` (a `BattlePlace`) or the `BattleFault` that says what was missing. Nothing in the game asks it yet.
+
+- **What is asked** (`BattleAsk`): the two places, the two heights, whether the player is afloat, whether the foe has a trainer, the way to the sun (or none), who stands about and won't move, and more room for IP11's giants and IP12's doubles (`MoreRoom`). **What is given**: both Pokémon's feet, the player's and the foe's trainer's, the way, the length, the clear width, the side the menu's camera looks over, which sides have room for the side shots, the slide, the turn, the rise, sun or shadow, and the land's height anywhere near (`Height`), which is what IP2's frame lifts its points by.
+- **How it looks.** It walks the land out from the player's feet over a grid of half a metre, stopped by what stops a walker, so a place lies on their own floor (in a cave, under a bridge) and can be walked to. The line as met is asked first, then turned by sixteenths and slid outward by rings of 1.5 m to 15 m; the line that costs least is the answer (a metre slid 0.12, half a turn 0.35, the slope, the shade 0.6), so the sun is gone to only when it is within a few steps.
+- **What it refuses**: anything standing, a drop or the water's edge in the clear width (0.9 m and three tenths of the larger body either side, 1.2 to 2.4 m); no spot for the player beside their Pokémon; a rise over 40 in 100, 42 across, 55 underfoot; a hump of 0.8 m between the two; a low ceiling; no room for the menu's shot over either shoulder, or for the side shots on both sides. All on land (35 cm of water at most) or all on the water.
+- **Crops and trees with no solid** are walked through on the way and never fought in. A monument with no solid inside its box is in the way unless its kind is in `BattleThings.OverheadOrFlat` (the Terarium's dome, courts, lanterns): a new flat or hanging kind is added there.
+- **The line is 6 m** for the two smallest and 13 m for the largest (4.7 m and 1.15 times the two heights as drawn).
+
+**How often there is no place** (`dotnet run --project tools/OpenWorldBake -- battles`: ten thousand meetings a map, nine in twenty in the zones' grass, as many on the other ground that can be come to, one in ten on the water, by area; and every trainer; seed 50 with a forenoon's sun, then seed 51 with none):
+
+| Map | None, seed 50 | seed 51 | Where most of them are |
+|---|---|---|---|
+| Carpathia | 60 of 10,032 (0.6 %) | 0.5 % | the steep slopes of the doline and of Ocna Adâncă |
+| Crown Tundra | 12 of 10,012 (0.1 %) | 0.1 % | the tunnel |
+| Galar | 31 of 10,024 (0.3 %) | 0.3 % | Hammerlocke's and Hulbury's streets |
+| Isle of Armor | 1 of 10,012 (0.0 %) | 0.0 % | |
+| Kitakami | 21 of 10,012 (0.2 %) | 0.2 % | ledges and shores |
+| Paldea | 49 of 10,013 (0.5 %) | 0.3 % | Mesagoza's and Cascarrafa's streets |
+| Terarium | 22 of 10,014 (0.2 %) | 0.3 % | the Torchlit Labyrinth |
+
+Decision 7's one in fifty is kept on every map with room to spare. Because the meetings are spread by area, a narrow street or cave is worse than its map. Of the 119 trainers two have no place, for want of the camera's room: `student_rosa` (Paldea) and `terarium_wren`. Between two and six meetings in ten are turned or slid, by 2 to 4 m where slid.
+
+The layer `battle` (`layers battle`, `DebugLayer.Battle`) draws the answer where the player stands, with the nearest wild Pokémon within 12 m or a foe of a metre straight ahead; it is part of `all`, so `open80_layers_all` moved.
+
+For the sessions after it: the rules' terrain stays the player's own tile's, whatever the slide (IP2 mustn't move it); a search sends 20 to 80 rays on the mean and 1,800 at most, and its time was not measured in the game (IP2: ask it as the camera begins to swing, once, never each frame); who stands about is only avoided where `Standing` names them (IP12); the undergrowth is not asked about, since IP2 leaves it out round the line.
+
 ## Status
 
-- [ ] The user's answers to decisions 1 to 10 (IP0 makes the pictures for 2, 3, 4 and 6)
+- [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
 - [x] IP0 The prototype (the gate; built 2026-12-27, "IP0 as built"; the frame's time at 4K is still owed)
-- [ ] IP1 The ground a battle stands on
+- [x] IP1 The ground a battle stands on (2026-12-27, "IP1 as built"; its tests are written and not run yet)
 - [ ] IP2 The battle on the land's picture
 - [ ] IP3 The camera and the ways in and out
 - [ ] IP4 The Pokémon really move

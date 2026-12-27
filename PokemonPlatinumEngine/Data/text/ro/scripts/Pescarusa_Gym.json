@@ -98,5 +98,63 @@
         "Iar a plecat odată cu refluxul, și tu tot în picioare ești. Vino înapoi pe apa de mâine."
       ]
     }
+  ],
+  "Boat": [
+    {
+      "en": [
+        "Nicoleta"
+      ],
+      "text": [
+        "Nicoleta"
+      ]
+    },
+    {
+      "en": [
+        "Before anybody battles me, they sail for me. My skiff's tied up at the jetty, and there are ten buoys out in the harbour."
+      ],
+      "text": [
+        "Înainte să se lupte cu mine, toată lumea navighează pentru mine. Barca mea e legată la debarcader, iar în port sunt zece balize."
+      ]
+    },
+    {
+      "en": [
+        "Every buoy carries an arrow. Go past it on the side the arrow points to. The one with its lamp lit is the next one."
+      ],
+      "text": [
+        "Fiecare baliză are o săgeată. Treci pe partea spre care arată săgeata. Cea cu lampa aprinsă e următoarea."
+      ]
+    },
+    {
+      "en": [
+        "A boat turns wide when she's running and won't turn at all when she's standing. And mind the ebb, it'll set you out to sea."
+      ],
+      "text": [
+        "O barcă ia curba larg când prinde viteză și nu întoarce deloc când stă pe loc. Și ai grijă la reflux, te împinge spre larg."
+      ]
+    },
+    {
+      "en": [
+        "The slack of the tide lasts eighty seconds by my watch. Will you take her out?"
+      ],
+      "text": [
+        "Apa stă liniștită optzeci de secunde, după ceasul meu. O scoți în larg?"
+      ]
+    },
+    {
+      "en": [
+        "The skiff lies off the jetty's head with her sail slack. On the planks behind you, somebody winds a watch."
+      ],
+      "text": [
+        "Barca plutește în fața debarcaderului, cu pânza moale. În spate, pe scânduri, cineva întoarce un ceas."
+      ]
+    },
+    {
+      "en": [
+        "Then we'll wait for the next tide. There's always a next tide. That's the whole point of them."
+      ],
+      "text": [
+        "Atunci așteptăm mareea următoare. Mereu mai vine una. De-aia și sunt maree."
+      ]
+    }
   ]
 }

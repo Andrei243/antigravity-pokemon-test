@@ -98,5 +98,71 @@
         "Vânt bun, Campionule. Păsările o să vrea încă o încercare mâine."
       ]
     }
+  ],
+  "Bells": [
+    {
+      "en": [
+        "Pavel"
+      ],
+      "text": [
+        "Pavel"
+      ]
+    },
+    {
+      "en": [
+        "You saw the reed towers on the way in. My grandfather built them to count the birds from. Six of them have a bell."
+      ],
+      "text": [
+        "Ai văzut turnurile de stuf când ai venit. Le-a ridicat bunicul, ca să numere păsările. Șase dintre ele au câte un clopot."
+      ]
+    },
+    {
+      "en": [
+        "I ring all six every morning without once touching the ground. Then the birds know I'm up, and we can begin."
+      ],
+      "text": [
+        "În fiecare dimineață le bat pe toate șase fără să ating pământul. Așa știu păsările că m-am trezit și putem începe."
+      ]
+    },
+    {
+      "en": [
+        "Take my wing. Run off the edge, press {key:confirm} in the air to open it, and again to fold it and drop. Land on a deck and its bell rings."
+      ],
+      "text": [
+        "Ia aripa mea. Alergi peste margine, apeși {key:confirm} în aer ca s-o deschizi și încă o dată ca s-o strângi și să cobori. Când aterizezi pe un turn, clopotul bate."
+      ]
+    },
+    {
+      "en": [
+        "The towers stand too far apart for one breath. Where the white birds circle, the air is warm and goes up. Go up with it."
+      ],
+      "text": [
+        "Turnurile sunt prea departe unul de altul pentru un singur zbor. Unde se rotesc păsările albe, aerul e cald și urcă. Urcă și tu cu el."
+      ]
+    },
+    {
+      "en": [
+        "I'll strike the old bell as you go. It hums for two minutes and a half. Will you fly?"
+      ],
+      "text": [
+        "Când pleci, lovesc clopotul cel vechi. Vibrează două minute și jumătate. Zbori?"
+      ]
+    },
+    {
+      "en": [
+        "The reeds creak underfoot. The wing pulls at its straps like something that wants to be let out."
+      ],
+      "text": [
+        "Stuful scârțâie sub tălpi. Aripa trage de chingi, ca o vietate care vrea afară."
+      ]
+    },
+    {
+      "en": [
+        "No shame in it. I was nine before I jumped, and my grandmother says I was pushed."
+      ],
+      "text": [
+        "Nu-i nicio rușine. Eu aveam nouă ani când am sărit, iar bunica zice că am fost împins."
+      ]
+    }
   ]
 }
