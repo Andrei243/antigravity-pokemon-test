@@ -321,7 +321,10 @@ public enum OpenMonumentKind
     LongPool,
     // (plan 46 · CP19, its owed trials)
     /// <summary>One of the delta's reed towers: a shaft walled in reeds under a deck of planks, three metres of its box over the deck for the post its bell hangs from.</summary>
-    ReedTower
+    ReedTower,
+    // (plan 46 · CP23, its third sitting)
+    /// <summary>A painted cross of the wooden north's cemetery: the life of whoever lies there in a picture, a gable over it, a bed of flowers before it; eight lives by its name's last digit.</summary>
+    PaintedCross
 }
 
 /// <summary>

@@ -41,7 +41,7 @@
     { "key": "sindrilesti", "flag": "FLAG_FIRST_ARRIVAL_SINDRILESTI", "about": "A village of wooden houses and shingle roofs in the north." },
     { "key": "codrul_batran", "about": "The old forest, the oldest trees in the country. Muma Pădurii is said to live in it." },
     { "key": "carpathia_route_8", "about": "A road through the woods to the painted monastery." },
-    { "key": "zugrava", "about": "A village round its painted monastery, the walls covered in pictures inside and out." },
+    { "key": "zugrava", "about": "A painted monastery on its knoll, its church covered in tales from the ground to the eaves." },
     { "key": "carpathia_route_11", "about": "A road east across the plain to the capital." },
     { "key": "voioasa", "flag": "FLAG_FIRST_ARRIVAL_VOIOASA", "about": "The capital, its boulevard, its arch and its opera, and the palace where the Pokémon League sits." },
     { "key": "cetatea_corbului", "flag": "FLAG_FIRST_ARRIVAL_CETATEA_CORBULUI", "about": "A hamlet under a crag, and the ravens' castle on top of it." },

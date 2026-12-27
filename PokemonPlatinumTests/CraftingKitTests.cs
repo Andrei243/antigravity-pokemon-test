@@ -83,7 +83,9 @@ public class CraftingKitTests
                     var material = MaterialTable.Get(id)!;
                     bool gathered = material.Kind == MaterialKind.Field
                         && Enum.GetValues<GatherKind>().Any(k => Gathering.FindsOf(k).Any(f => f.Material == id));
-                    Assert.True(material.Kind is MaterialKind.Pokemon or MaterialKind.Pantry || gathered, $"{recipe.Id} takes {id}, which nothing gives yet (plan 39 · CR2)");
+                    // or one a scene of the story hands over (plan 46 · CP23's Fresco Flake, Zugrava's sisters')
+                    bool given = id == "frescoFlake" && File.ReadAllText(Path.Combine(GameDataFiles.Directory, "scripts", "zugrava.txt")).Contains("craft give \"Fresco Flake\"");
+                    Assert.True(material.Kind is MaterialKind.Pokemon or MaterialKind.Pantry || gathered || given, $"{recipe.Id} takes {id}, which nothing gives yet (plan 39 · CR2)");
                     if (material.Kind == MaterialKind.Pokemon)
                         Assert.Contains(PokemonDatabase.GetAll(), s => s.PrimaryType == material.Type || s.SecondaryType == material.Type);
                 }
