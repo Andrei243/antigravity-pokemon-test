@@ -15441,7 +15441,8 @@ moves both (10.2, the median 7.5, one in ten under 2.9). So the number moved was
 
 A shy one's flight ended two or three of the wild ones in a hundred.
 
-**At six tenths five in 2,400 weren't over in five minutes** (LB6), and none of them for want of a move that touches: both sides heal as fast as they are hurt (Synthesis against Draining Kiss, Wish against Roost), or are kept from it by confusion and stages. In turns the PP would end it. Nothing was done about it: it takes two minds, and a player who wants it over ends it.
+**At six tenths five in 2,400 weren't over in five minutes** (LB6), four with both sides healing as fast as they are hurt (Synthesis against Draining Kiss, Wish against Roost), where in turns the PP would end it, and one that
+the rule for two that can't hurt each other doesn't reach: a last Sableye against a trainer with two Normal types left, who sends the other after twenty seconds of getting nowhere, and whoever comes in starts the half minute again. Nothing was changed; both wait for the user (plan 49, "LB6 as built").
 
 Before that **one battle in 2,400 wasn't over in five minutes**: the last of each side a Ghost and a Normal type, with nothing left that touches the other. "Two that can't hurt each other", above, is the rule for it.
 

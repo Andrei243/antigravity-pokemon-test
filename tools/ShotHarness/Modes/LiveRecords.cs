@@ -252,7 +252,10 @@ partial class Harness
         for (int f = 0; f < 60 * 20 && game.State != GameState.Battle; f++) bot.Frame(1f / 60f);
         var kept = game.Battle;
         Tell("a trainer's battle is in real time and can't be suspended", kept is { OnTheClock: true } && !game.CanSuspend);
-        Tell("the bot is back in the field", bot.Settle(300));
+        bool back = bot.Settle(300);
+        // (the question comes a frame after the field)
+        for (int f = 0; f < 60 * 10 && game.LastRecorded == null; f++) bot.Frame(1f / 60f);
+        Tell("the bot is back in the field", back && bot.Settle(60));
         var file = game.LastRecorded is { } path ? BattleRecordFile.ReadFile(path).File : null;
         Tell($"it was kept, on the stage {file?.Live?.Stage}, and plays again the same", file != null && LiveLog(file.Replay()) == LiveLog(kept.Core));
         engine.Settings.RecordBattles = false;
@@ -313,7 +316,7 @@ partial class Harness
 
     BattleEngine LiveUnderWay(BattleWeather sky)
     {
-        var b = LiveBegin(new[] { LiveMade("Meganium", 40, 24, "Petal Dance", "Magical Leaf", "Body Slam", "Razor Leaf") }, LiveMade("Avalugg", 60, 32, "Icy Wind", "Bite", "Rapid Spin", "Powder Snow"), null, 71, BattleArena.City,
+        var b = LiveBegin(new[] { LiveMade("Meganium", 100, 24, "Petal Dance", "Magical Leaf", "Body Slam", "Razor Leaf") }, LiveMade("Goodra", 100, 32, "Water Pulse", "Dragon Breath", "Body Slam", "Muddy Water"), null, 71, BattleArena.City,
             conditions: new BattleConditions { Weather = sky });
         b.LiveHands = new Live.LivePilot(5).Play;
         Skip(2.2 + 3);
