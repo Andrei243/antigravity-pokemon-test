@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, spline, scroll, args, outward, sibling
+from sculptkit import Kit, ell, tube, sheet, srgb, inside, smoothstep, unit, spline, scroll, args, outward, sibling
 
 gl = sibling("glacirune"); Bird, ramp, vane = gl.Bird, gl.ramp, gl.vane
 cutout = sibling("totemsight").cutout
@@ -22,23 +22,30 @@ reweigh = sibling("nimbolga").reweigh
 SIZE = 0.63
 WIG, WIGSH, WIGLINE = "#F9ECF3", "#E2B2CD", "#C07FA8"
 ROSE, ROSELT, ROSEDK, WINE = "#CB5788", "#E886B0", "#A83772", "#83245A"
-MASK, BEAK, BEAKTIP = "#FAD3DF", "#F9BFCB", "#EE9DB2"
+BODY, BODYLO, BODYDK = "#C2406E", "#A62A5A", "#9A2246"            # its own feathers are crimson, redder than the wings' rose, the bustle more purple: the shiny parts them
+TAILDK, TAIL, TAILMD, TAILLT = "#802A68", "#A63A84", "#CC62A4", "#EE9CCA"
+MASK, BEAK, BEAKTIP = "#FAD3DF", "#F8C2B8", "#E8A096"
 VIOLET, VIOLETLT, VIOLETDK = "#6E4A9C", "#8C68BC", "#4D3278"
-LILAC, LILACLT, PINK = "#A884D2", "#CDA2E0", "#EFA0C6"
+LILAC, LILACLT, PINK = "#A884D2", "#CDA2E0", "#EFA0C6"; PLUME, PLUMELT = "#7468C8", "#9488E0"      # the train's violet, bluer than the ruff's
 INK, IRIS, SHADOW = "#2A1026", "#8E2C66", "#B23C78"
 HC, HR = np.array([0, -0.046, 0.642]), np.array([0.082, 0.078, 0.074])
 
 
+def low(P):
+    """How far down the body a place is: crimson at the breast, deeper toward the thighs."""
+    return smoothstep(0.42, 0.24, np.atleast_2d(P)[:, 2])
+
+
 # ==== the body ==================================================================================================================
 def add_body(b):
-    b.add("trunk", tube([(0, -0.03, 0.51), (0, -0.045, 0.42), (0, -0.02, 0.33), (0, 0.0, 0.265)], [0.068, 0.099, 0.107, 0.088]), ROSE, "body")
-    b.add("rump", ell((0, 0.075, 0.375), (0.08, 0.075, 0.075)), ROSE, "body")
-    b.add("neck", tube([(0, -0.03, 0.5), (0, -0.04, 0.57), (0, -0.045, 0.62)], [0.056, 0.05, 0.05]), ROSE, "head")
-    b.add("head", ell(HC, HR), ROSE, "head")
-    b.add("brow", ell((0, -0.085, 0.655), (0.066, 0.044, 0.044)), ROSE, "head")
-    b.add("thigh", tube([(0.05, 0.005, 0.29), (0.054, 0.004, 0.215), (0.054, 0.004, 0.178)], [0.054, 0.042, 0.027]), ROSE, "body", mirror=True)
-    b.add("bustle", ell(BC, BR * 0.95), ROSEDK, "body")
-    b.paint(lambda P: 0.6 * inside(P[:, 2] - 0.3, 0.05) * inside(P[:, 1] - 0.1, 0.02), ROSEDK, on=["trunk", "thigh"])
+    b.add("trunk", tube([(0, -0.03, 0.51), (0, -0.064, 0.44), (0, -0.06, 0.36), (0, -0.034, 0.282), (0, -0.008, 0.214)], [0.064, 0.085, 0.084, 0.072, 0.056]), BODY, "body")      # a long breast and belly that run down into the thighs
+    b.add("rump", ell((0, 0.075, 0.375), (0.08, 0.075, 0.075)), BODY, "body")
+    b.add("neck", tube([(0, -0.03, 0.5), (0, -0.04, 0.57), (0, -0.045, 0.62)], [0.056, 0.05, 0.05]), BODY, "head")
+    b.add("head", ell(HC, HR), BODY, "head")
+    b.add("brow", ell((0, -0.085, 0.655), (0.066, 0.044, 0.044)), BODY, "head")
+    b.add("thigh", tube([(0.05, 0.005, 0.29), (0.054, 0.004, 0.215), (0.054, 0.004, 0.178)], [0.058, 0.047, 0.028]), BODY, "body", mirror=True)
+    b.add("bustle", ell(BC, BR * 0.86), TAIL, "body")
+    b.paint(low, BODYLO, on=["trunk", "thigh", "rump"]); b.paint(lambda P: 0.9 * inside(np.abs(P[:, 2] - 0.256) - 0.014, 0.016) * inside(P[:, 1], 0.05), BODYDK, on=["trunk", "thigh"])
     # the mask: from the brow down to under the eyes, its corners at the temples
     def mask(P):
         x = np.abs(P[:, 0]); low = 0.612 + 0.5 * np.clip(x - 0.03, 0, 1) ** 1.2
@@ -49,7 +56,7 @@ def add_body(b):
 def add_legs(b):
     for i in range(9):
         a = 2 * math.pi * i / 9; o = np.array([math.sin(a), -math.cos(a), 0])
-        petal(b, f"cuff{i}", np.array((0.054, 0.004, 0.222)) + o * 0.032, (o[0] * 0.25, o[1] * 0.25, -1), o, 0.075, 0.04, [(0, ROSE), (1, ROSEDK if i % 2 else ROSE)], "body", curl=0.12, mirror=True)
+        petal(b, f"cuff{i}", np.array((0.054, 0.004, 0.222)) + o * 0.032, (o[0] * 0.25, o[1] * 0.25, -1), o, 0.075, 0.04, [(0, BODYLO), (0.45, BODYLO), (1, BODYDK if i % 2 else BODYLO)], "body", curl=0.12, mirror=True)
     b.add("shank", outward(tube([(0.054, 0.004, 0.21), (0.056, 0.014, 0.12), (0.056, 0.004, 0.028)], [0.017, 0.0155, 0.018], seg=12, per=5)), WINE, "body", fuse=False, mirror=True, surface="scales")
     for i, (a, L) in enumerate(((-34, 0.085), (0, 0.1), (34, 0.085), (180, 0.05))):
         d = np.array([math.sin(math.radians(a)), -math.cos(math.radians(a)), 0]); o = np.array([0.056, 0.004, 0.026])
@@ -61,12 +68,23 @@ def seat(tree, c, d):
     d = unit(*d); h = tree.ray_cast(Vector(np.array(c, float) + d * 0.5), Vector(-d)); return np.array(h[0]), np.array(h[1])
 
 
+def add_belly(b, tree):
+    """Its belly's down in two lapped coats, each a sheet laid close on the skin with only its hem cut into a few broad
+    uneven tips, shaded where the coat above it ends; the thighs' cuffs are the third."""
+    rs = np.random.RandomState(83); wide = 128.0; tip = [(0.0, 0.0), (0.17, 0.4), (0.36, 0.82), (0.5, 1.0), (0.66, 0.8), (0.84, 0.38)]
+    for r, (top, hem, out, stops) in enumerate(((0.42, 0.28, 0.0, ((0.24, BODYLO), (0.29, BODYLO), (0.325, BODYDK), (0.4, BODYDK))), (0.46, 0.372, 0.0055, ((0.32, BODY), (0.45, BODY))))):
+        H, a = [], -wide
+        while a < wide:                                                    # each tip as wide and as long as chance has it, leaning its own way
+            w, L, k = rs.uniform(28, 41), rs.uniform(0.032, 0.056), rs.uniform(0.75, 1.3); H += [(a + w * t ** k, hem - L * h) for t, h in tip]; a += w
+        A, Z = np.array(H).T; T = np.linspace(0, 1, 8); G = np.zeros((len(A), len(T), 3))
+        for i in range(len(A)):
+            d = np.array([math.sin(math.radians(A[i])), -math.cos(math.radians(A[i])), 0])
+            for j, t in enumerate(T):
+                G[i, j] = seat(tree, (0, -0.04, top + (Z[i] - top) * t), d)[0] + d * (0.0025 + out + 0.008 * t ** 2)
+        V, F = outward(sheet(lambda u, v: G, len(A), len(T), 0.009)); b.add(f"coat{r}", (V, F), None, "body", tint=ramp(np.asarray(V)[:, 2], stops), fuse=False, surface="leaf")
+
+
 def add_plumage(b, tree):
-    # the breast's feathers: soft scallops of a lighter rose lying down it
-    for r, (z, n, w, tone) in enumerate(((0.33, 9, 0.052, (ROSEDK, ROSE)), (0.372, 9, 0.052, (ROSE, ROSELT)), (0.412, 8, 0.05, (ROSE, ROSELT)))):
-        for i in range(n):
-            a = math.radians((i - (n - 1) / 2 + 0.5 * (r % 2)) * 23); d = (math.sin(a), -math.cos(a), 0.0)
-            p, m = seat(tree, (0, -0.03, z), d); petal(b, f"down{r}_{i}", p - m * 0.006 + (0, 0, 0.02), (0, 0, -1), m, 0.075, w, [(0, tone[0]), (0.6, tone[0]), (1, tone[1])], "body", curl=0.02, thick=0.012, shape=(0.8, 1, 1, 0.8, 0.05))
     # the violet ruff, three rounds of feathers standing out from the neck, and the bib under it
     for r, (z, n, L, w, up, tone) in enumerate(((0.505, 15, 0.085, 0.056, -0.55, (VIOLETDK, VIOLET)), (0.525, 14, 0.088, 0.055, -0.08, (VIOLET, VIOLETLT)), (0.542, 13, 0.07, 0.048, 0.35, (VIOLETDK, VIOLET)))):
         for i in range(n):
@@ -81,18 +99,18 @@ BC, BR = np.array([0, 0.225, 0.4]), np.array([0.128, 0.13, 0.15])
 
 
 def add_bustle(b):
-    """A round of feathers turned outward from where it meets the back, the small light ones first."""
-    pole = unit(0, -0.72, 0.52); x = np.array([1.0, 0, 0]); y = np.cross(pole, x)
-    for r, (t, n, L, w, tone) in enumerate(((128, 11, 0.125, 0.085, (ROSEDK, ROSEDK, ROSE)), (102, 14, 0.13, 0.082, (ROSEDK, ROSEDK, ROSE)), (76, 14, 0.12, 0.075, (ROSEDK, ROSE, ROSELT)), (52, 12, 0.095, 0.064, (ROSE, ROSE, ROSELT)), (32, 8, 0.075, 0.056, (ROSE, ROSELT, ROSELT)))):
-        for i in range(n):
-            a = 2 * math.pi * (i + 0.5 * (r % 2)) / n; f = lambda q: pole * math.cos(math.radians(q)) + (x * math.cos(a) + y * math.sin(a)) * math.sin(math.radians(q))
-            u, v = f(t), f(t + 22); p, q = BC + BR * u, BC + BR * v; m = unit(*(u / BR)); m = unit(*(m + unit(*(v / BR))))
-            petal(b, f"round{r}_{i}", p - m * 0.004, q - p, m, L, w, [(0, tone[0]), (0.45, tone[1]), (1, tone[2])], "body", curl=-0.13, thick=0.016, shape=(0.75, 0.98, 1.0, 0.82, 0.06))
+    """Broad feathers that spring from where it meets the back, fall over it and end in tips of their own, the small light ones on top."""
+    pole = unit(0, -0.6, 0.8); x = np.array([1.0, 0, 0]); y = np.cross(pole, x); rs = np.random.RandomState(2683)
+    for r, (t, n, L, w, tone, out) in enumerate(((100, 9, 0.18, 0.125, (TAILDK, TAIL, TAIL), 0.22), (74, 9, 0.18, 0.12, (TAILDK, TAIL, TAILMD), 0.32), (47, 8, 0.15, 0.108, (TAIL, TAILMD, TAILMD), 0.34), (22, 6, 0.115, 0.088, (TAILMD, TAILLT, TAILLT), 0.3))):
+        for i in range(n):                                              # no two alike, or they are a flower: each a little off its place, longer or shorter, all of them hanging
+            a = 2 * math.pi * (i + 0.5 * (r % 2) + rs.uniform(-0.16, 0.16)) / n; t_ = t + rs.uniform(-7, 7); f = lambda q: pole * math.cos(math.radians(q)) + (x * math.cos(a) + y * math.sin(a)) * math.sin(math.radians(q))
+            u, v = f(t_), f(t_ + 24); p, q = BC + BR * u * 0.93, BC + BR * v * 0.93; m = unit(*(unit(*(u / BR)) + unit(*(v / BR)))); d = unit(*(unit(*(q - p)) + m * out + np.array([0, 0.06, -0.22])))
+            petal(b, f"round{r}_{i}", p - m * 0.012, d, m, L * rs.uniform(0.86, 1.16), w * rs.uniform(0.92, 1.08), [(0, tone[0]), (0.35, tone[0]), (0.6, tone[1]), (1, tone[2])], "body", curl=-0.22, thick=0.018, shape=(0.62, 0.92, 1.0, 0.95, 0.72, 0.16), sway=rs.uniform(-0.09, 0.09))
 
 
 def add_train(b):
-    for i, (x, bend, up, L, w, c) in enumerate(((0.0, 0.0, 0.012, 1.0, 0.075, (VIOLETLT, LILAC, LILACLT)), (-0.05, -0.05, 0.016, 0.95, 0.07, (LILAC, LILACLT, PINK)), (0.05, 0.07, 0.016, 1.03, 0.07, (LILAC, LILACLT, PINK)), (-0.085, -0.09, 0.03, 0.86, 0.062, (VIOLET, VIOLETLT, LILAC)),
-                                                    (0.09, 0.14, 0.03, 0.98, 0.066, (VIOLET, VIOLETLT, LILAC)), (0.02, 0.05, 0.075, 0.9, 0.066, (VIOLET, VIOLETLT, LILAC)), (-0.03, -0.02, 0.09, 0.78, 0.062, (LILAC, LILACLT, PINK)), (0.075, 0.13, 0.1, 0.82, 0.062, (LILAC, LILACLT, PINK)), (-0.06, -0.06, 0.11, 0.62, 0.055, (VIOLET, VIOLETLT, LILAC)), (0.03, 0.08, 0.15, 0.62, 0.055, (VIOLET, LILAC, LILACLT)))):
+    for i, (x, bend, up, L, w, c) in enumerate(((0.0, 0.0, 0.012, 1.0, 0.075, (PLUMELT, LILAC, LILACLT)), (-0.05, -0.05, 0.016, 0.95, 0.07, (LILAC, LILACLT, PINK)), (0.05, 0.07, 0.016, 1.03, 0.07, (LILAC, LILACLT, PINK)), (-0.085, -0.09, 0.03, 0.86, 0.062, (PLUME, PLUMELT, LILAC)),
+                                                    (0.09, 0.14, 0.03, 0.98, 0.066, (PLUME, PLUMELT, LILAC)), (0.02, 0.05, 0.075, 0.9, 0.066, (PLUME, PLUMELT, LILAC)), (-0.03, -0.02, 0.09, 0.78, 0.062, (LILAC, LILACLT, PINK)), (0.075, 0.13, 0.1, 0.82, 0.062, (LILAC, LILACLT, PINK)), (-0.06, -0.06, 0.11, 0.62, 0.055, (PLUME, PLUMELT, LILAC)), (0.03, 0.08, 0.15, 0.62, 0.055, (PLUME, LILAC, LILACLT)))):
         P = [(x * 0.6, 0.19, 0.31), (x * 0.95, 0.205 + 0.05 * L, 0.2 + up * 0.55), (x * 1.15 + bend * 0.35, 0.225 + 0.13 * L, 0.075 + up * 0.8), (x * 1.3 + bend * 0.7, 0.23 + 0.22 * L, 0.022 + up), (x * 1.4 + bend * 1.05, 0.235 + 0.305 * L, 0.034 + up)]
         line = spline(P, n=24); t = np.linspace(0, 1, 24); h = w / 2 * np.interp(t, [0, 0.15, 0.45, 0.75, 0.87, 0.95, 1], [0.45, 0.7, 0.9, 1.0, 0.8, 0.42, 0.03])
         nick = 1 - 0.3 * np.exp(-((t - 0.62) / 0.018) ** 2) - 0.25 * np.exp(-((t - 0.8) / 0.018) ** 2)
@@ -103,11 +121,11 @@ def add_train(b):
 
 def add_wings(b):
     """Each wing bent at the elbow, its fingers of feather laid on the ruff, its long feathers hanging from the arm."""
-    S, E, W = np.array([0.082, -0.015, 0.478]), np.array([0.152, -0.03, 0.408]), np.array([0.062, -0.15, 0.452])
+    S, E, W = np.array([0.082, -0.005, 0.478]), np.array([0.164, 0.004, 0.41]), np.array([0.066, -0.152, 0.46])
     b.add("upper", tube([S, (S + E) / 2 + (0.012, 0, 0.012), E], [0.043, 0.038, 0.03]), ROSE, "arm{s}", mirror=True)
     b.add("fore", tube([E, (E + W) / 2 + (0.02, -0.018, 0), W], [0.03, 0.025, 0.018]), ROSE, "arm{s}", mirror=True)
-    L = spline([S + (0, 0.02, 0), (S + E) / 2 + (0.02, 0.01, 0.01), E + (0.006, -0.01, 0), (E + W) / 2 + (0.022, -0.02, 0)], n=30)
-    face = lambda q: unit(math.cos(math.radians(52 - 100 * q)), math.sin(math.radians(52 - 100 * q)), 0.18)
+    L = spline([S + (0, 0.02, 0), (S + E) / 2 + (0.02, 0.01, 0.01), E + (0.006, -0.006, 0), E + (W - E) * 0.36 + (0.016, -0.008, 0)], n=30)      # they end short of the hand: the body shows between
+    face = lambda q: unit(math.cos(math.radians(48 - 74 * q)), math.sin(math.radians(48 - 74 * q)), 0.18)
     for i in range(8):                                                             # the long feathers, wine to lilac
         q = i / 7; p = L[int(q * 29)]; f = face(q)
         petal(b, f"long{i}", p - f * 0.006, (0.12 - 0.05 * q, 0.35 - 0.5 * q, -1), f, 0.275 - 0.1 * q ** 1.5, 0.062, [(0, ROSEDK), (0.5, ROSEDK), (0.62, ROSE), (0.74, LILACLT), (1, LILAC)], "arm{s}", curl=0.05, thick=0.014, mirror=True, shape=(0.6, 0.95, 1, 0.75, 0.04))
@@ -161,7 +179,7 @@ def add_pins(b, tree):
 
 # ==== the face ==================================================================================================================
 def add_face(b, tree):
-    shp, C = tinted_tube([(0, -0.095, 0.642), (0, -0.138, 0.637), (0, -0.178, 0.612), (0, -0.202, 0.572), (0, -0.206, 0.538)], [0.036, 0.029, 0.021, 0.0125, 0.003], [(0, MASK), (0.3, BEAK), (0.7, BEAK), (1, BEAKTIP)], seg=16)
+    shp, C = tinted_tube([(0, -0.095, 0.634), (0, -0.134, 0.637), (0, -0.168, 0.627), (0, -0.19, 0.604), (0, -0.195, 0.579)], [0.034, 0.028, 0.022, 0.0135, 0.003], [(0, BEAK), (0.7, BEAK), (1, BEAKTIP)], seg=16)      # short, and hooked at its end
     b.add("beak", shp, None, "head", tint=C, fuse=False, surface="shell")
     F = cast_on(tree, (0.0, -1, 0))
     def lay(name, pts, colour, lift=0.0025):
@@ -170,7 +188,7 @@ def add_face(b, tree):
     lay("lid", [(-0.03, 0.006), (-0.012, 0.028), (0.012, 0.032), (0.034, 0.022), (0.03, 0.008), (0.0, 0.014)], SHADOW)
     for i, (u, v, a) in enumerate(((0.026, 0.012, 0.35), (0.031, 0.008, 0.02), (0.019, 0.017, 0.75))):
         lay(f"lash{i}", [(u - 0.006, v + 0.004), (u + 0.021 * math.cos(a), v + 0.021 * math.sin(a) + 0.004), (u + 0.001, v - 0.004)], INK, 0.006)
-    b.add("nostril", ell((0.0165, -0.142, 0.648), (0.004, 0.009, 0.0035), sub=2), BEAKTIP, "head", fuse=False, mirror=True)
+    b.add("nostril", ell((0.0165, -0.14, 0.647), (0.004, 0.009, 0.0035), sub=2), BEAKTIP, "head", fuse=False, mirror=True)
 
 
 ALMOND = [(-1.0, -0.62), (-0.6, 0.1), (0.03, 0.5), (0.6, 0.62), (1.05, 0.55), (0.9, -0.1), (0.5, -0.66), (0.04, -0.9), (-0.55, -0.9)]
@@ -186,7 +204,7 @@ def look(u, v):
 def perfumelle(src, out):
     k = Kit(src, coat="fur"); b = Bird(k, SIZE)
     add_body(b); tree = b.skin(0.0085)
-    add_face(b, tree); add_plumage(b, tree); add_bustle(b); add_train(b); add_legs(b); add_wings(b)
+    add_face(b, tree); add_plumage(b, tree); add_belly(b, tree); add_bustle(b); add_train(b); add_legs(b); add_wings(b)
     parts = [dict(p) for p in k.parts]
     ob = b.build(voxel=0.0095, smooth=3, band=0.004, wband=0.03)
     P, F, _ = k.surfaces[k.name]; t = BVHTree.FromPolygons(P.tolist(), F); places = []

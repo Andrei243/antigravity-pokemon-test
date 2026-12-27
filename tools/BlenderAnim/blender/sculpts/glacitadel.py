@@ -4,8 +4,9 @@
 # Avalugg grown (avalugg.py), from our own drawing and its three views: a heavy beast whose hide is a deep navy ice with
 # cracks of blue light in it, armoured in blocks of pale ice. The flat iceberg it carried has become a castle: a mantle of
 # broken slabs over its back and on it a keep of four round turrets with battlements, walls between them. Its head is a
-# skull of ice with a scowling brow, a jaw wider than itself set with great teeth, a light burning in its throat; forelegs
-# that are bundles of green crystal on broad clawed feet, plates down its thighs, a short plated tail swung out to +X.
+# skull of ice with a scowling brow, a jaw wider than itself set with great teeth, a light burning in its throat; it walks on
+# great paws of cracked ice, teal crystals that end in points at the elbow over a broad pale foot, with plain lapped plates on
+# its shoulders and thighs and a short plated tail swung out to +X.
 # The skeleton: body (0, 0, 0.308), head (0, -0.22, 0.242), legR/legL (+-0.154, -0.132, 0.242), hindR/hindL (+-0.154, 0.154,
 # 0.242); no tail bone, so the tail is the body's. Every block of ice is loose and flat-faced (regimonolith.py's Golem),
 # over one dark fused body.
@@ -22,13 +23,17 @@ ramp = sibling("glacirune").ramp
 cutout = sibling("totemsight").cutout
 cast_on = sibling("pharaurum").cast_on
 states = sibling("raitenko").states
+panel, tone = sibling("excavarch").panel, sibling("guillotyne").tone
 
 PALE = ("#C2DCE8", "#98C5DA", "#639ABC")
 ICE = ("#BCDDEB", "#8ABDD6", "#5A94B8")
-TEAL = ("#A5DEDF", "#66BFC8", "#3E90AC")
+MANTLE = ("#A9CCDD", "#82B1CA", "#5487A8")                    # the slabs of its back, a step darker than its skull, which stands before them
+PAW, CLAW = ("#CFE9F2", "#B3D8E7", "#7DB2CB"), ("#A9DDEA", "#84BDD3", "#5B96B5")      # its legs' pale ice, and the claws'
+SNOWDK, GAP, CRACK = "#7FAEC8", "#4D86A5", "#397E9E"                                   # under a foot, between its toes, down its shank
+TEAL, TEALLT = ("#A5DEDF", "#66BFC8", "#3E90AC"), ("#C6EDED", "#92D5DA", "#5AAAC0")
 TOOTH = ("#D3E4EE", "#B0D2E3", "#7BADC9")
 NAVY, NAVYLT, NAVYDK, GLOW, GLOWLT, SLIT = "#213C61", "#2F5078", "#172A48", "#25D0F2", "#9DF4FF", "#1F4A78"
-VOXEL = 0.0072
+VOXEL = 0.0077
 HINGE, GAPE = np.array([0.0, -0.25, 0.35]), 13.0          # the jaw hangs open about here, by so many degrees
 
 
@@ -44,33 +49,50 @@ def spike(p, d, L, w, seed=0, n=5, sunk=0.3):
 TAIL = [(0.01, 0.13, 0.315), (0.055, 0.23, 0.245), (0.108, 0.315, 0.19), (0.17, 0.372, 0.195), (0.2, 0.398, 0.265)]
 
 
+HIDE = ["chest", "belly", "rump", "neck", "maw", "arm", "thigh", "shin", "tail"]
+
+
 def add_body(b):
     b.add("chest", ell((0, -0.115, 0.325), (0.165, 0.165, 0.15), deform=boxy(2.4)), NAVY, "body")
     b.add("belly", ell((0, 0.03, 0.31), (0.155, 0.2, 0.135)), NAVY, "body")
     b.add("rump", ell((0, 0.135, 0.325), (0.145, 0.11, 0.12)), NAVY, "body")
     b.add("neck", tube([(0, -0.18, 0.37), (0, -0.27, 0.36), (0, -0.33, 0.35)], [0.1, 0.082, 0.066]), NAVY, "head")
     b.add("maw", ell((0, -0.345, 0.335), (0.074, 0.075, 0.055)), NAVYDK, "head")
-    b.add("arm", tube([(0.135, -0.12, 0.38), (0.178, -0.135, 0.29), (0.19, -0.145, 0.19)], [0.082, 0.074, 0.056]), NAVY, "leg{s}", mirror=True)
+    b.add("arm", tube([(0.135, -0.12, 0.38), (0.178, -0.135, 0.29), (0.19, -0.145, 0.19)], [0.082, 0.068, 0.044]), NAVY, "leg{s}", mirror=True)
     b.add("thigh", ell((0.15, 0.135, 0.265), (0.078, 0.108, 0.112), rot=(-12, 0, 0)), NAVY, "hind{s}", mirror=True)
-    b.add("shin", tube([(0.172, 0.12, 0.2), (0.18, 0.155, 0.12), (0.182, 0.155, 0.08)], [0.062, 0.046, 0.036]), NAVY, "hind{s}", mirror=True)
+    b.add("shin", tube([(0.172, 0.12, 0.2), (0.18, 0.155, 0.12), (0.182, 0.155, 0.08)], [0.06, 0.042, 0.032]), NAVY, "hind{s}", mirror=True)
     b.add("tail", tube(TAIL, [0.096, 0.076, 0.062, 0.05, 0.034]), NAVY, "body")
-    b.paint(lambda P: inside(0.36 - P[:, 2], 0.06) * 0.7, NAVYLT); b.paint(lambda P: inside(P[:, 2] - 0.21, 0.035) * 0.8, NAVYDK)
+    b.paint(lambda P: inside(0.36 - P[:, 2], 0.06) * 0.7, NAVYLT, on=HIDE); b.paint(lambda P: inside(P[:, 2] - 0.21, 0.035) * 0.8, NAVYDK, on=HIDE)
+
+
+def crack(tree, L, d, w, smooth=4, proud=0.0022):
+    """One thin crack cast along d on what stands there: its run through the points L, w half as wide at its widest; with
+    smooth at 1 it goes from point to point in straight runs and thins out toward its end."""
+    L, d = spline(L, per=4) if smooth > 1 else np.array([np.array(p) + (np.array(q) - p) * t for p, q in zip(L, L[1:]) for t in np.linspace(0, 1, 10)[:-1]] + [L[-1]], float), unit(*d)
+    n = len(L); T = np.gradient(L, axis=0); S = np.cross(T, d); S /= np.maximum(np.linalg.norm(S, axis=1, keepdims=True), 1e-9)
+    half = w * np.sin(np.pi * np.linspace(0.1, 0.95, n)) ** 0.7 * (1 + 0.25 * np.sin(np.arange(n) * 2.1)) if smooth > 1 else w * np.linspace(1, 0.18, n)
+    G = np.zeros((n, 3, 3)); ok = np.ones(n, bool)
+    for i in range(n):
+        for j, g in enumerate((-1, 0, 1)):
+            h = tree.ray_cast(Vector(L[i] + S[i] * half[i] * g - d * 0.25), Vector(d))
+            if h[0] is None or np.linalg.norm(np.array(h[0]) - L[i]) > 0.16:
+                ok[i] = False
+            else:
+                G[i, j] = np.array(h[0]) - d * proud
+    i = np.nonzero(ok)[0]
+    return outward(sheet(lambda u, v: G[i], len(i), 3, 0.0055)) if len(i) > 3 else None
+
+
+def joined(b, name, L, bone, colour, glow):
+    V, F, o = [], [], 0
+    for g in L:
+        if g is not None:
+            V.append(g[0]); F += [[x + o for x in f] for f in g[1]]; o += len(g[0])
+    b.add(name, (np.vstack(V), F), colour, bone, fuse=False, glow=glow)
 
 
 def add_cracks(b, tree):
     """The light in the body: thin forked cracks cast on the hide, all in one piece a bone."""
-    def crack(L, d, w):
-        L, d = spline(L, per=4), unit(*d); n = len(L); T = np.gradient(L, axis=0); S = np.cross(T, d); S /= np.maximum(np.linalg.norm(S, axis=1, keepdims=True), 1e-9)
-        half = w * np.sin(np.pi * np.linspace(0.1, 0.95, n)) ** 0.7 * (1 + 0.25 * np.sin(np.arange(n) * 2.1)); G = np.zeros((n, 3, 3)); ok = np.ones(n, bool)
-        for i in range(n):
-            for j, g in enumerate((-1, 0, 1)):
-                h = tree.ray_cast(Vector(L[i] + S[i] * half[i] * g - d * 0.25), Vector(d))
-                if h[0] is None or np.linalg.norm(np.array(h[0]) - L[i]) > 0.16:
-                    ok[i] = False
-                else:
-                    G[i, j] = np.array(h[0]) - d * 0.0022
-        i = np.nonzero(ok)[0]
-        return outward(sheet(lambda u, v: G[i], len(i), 3, 0.0055)) if len(i) > 3 else None
     sets = {"body": [], "legR": [], "legL": [], "hindR": [], "hindL": []}
     # the breast and belly from below in front: a branching net
     for s in (1, -1):
@@ -83,7 +105,7 @@ def add_cracks(b, tree):
             sets["body"].append(([(0.17 * s, y, z0), (0.17 * s, y - 0.014 * k, z0 * 0.66 + z1 * 0.34), (0.17 * s, y + 0.013 * k, z0 * 0.3 + z1 * 0.7), (0.17 * s, y, z1)], (-s, 0, 0.12), 0.0062))
         sets["body"].append(([(0.17 * s, -0.215, 0.44), (0.17 * s, -0.232, 0.4), (0.17 * s, -0.218, 0.35), (0.17 * s, -0.235, 0.31)], (-s, 0.25, 0), 0.0062))
         q = "R" if s > 0 else "L"
-        for z in (0.244, 0.222):
+        for z in (0.276, 0.254):
             sets["leg" + q].append(([(0.24 * s, -0.09, z + 0.012), (0.24 * s, -0.125, z), (0.24 * s, -0.16, z + 0.004), (0.24 * s, -0.19, z - 0.012)], (-s, 0.2, 0), 0.0055))
         for y, z in ((0.075, 0.33), (0.2, 0.31), (0.19, 0.2)):
             sets["hind" + q].append(([(0.23 * s, y, z), (0.23 * s, y + 0.016, z - 0.03), (0.23 * s, y + 0.006, z - 0.07)], (-s, 0, 0), 0.006))
@@ -92,30 +114,25 @@ def add_cracks(b, tree):
         for s in (1, -1):
             a, z = c + e * 0.09 * s, np.array([0, 0, 1.0]); sets["body"].append(([a + z * 0.012, a - z * 0.018 + d * 0.01, a - z * 0.045 - d * 0.004], -e * s, 0.0062))
     for bone, L in sets.items():
-        V, F, o = [], [], 0
-        for q in L:
-            g = crack(*q)
-            if g is not None:
-                V.append(g[0]); F += [[x + o for x in f] for f in g[1]]; o += len(g[0])
-        b.add("cracks" + bone, (np.vstack(V), F), GLOW, bone, fuse=False, glow=GLOW)
+        joined(b, "cracks" + bone, [crack(tree, *q) for q in L], bone, GLOW, GLOW)
 
 
 # ==== the mantle and the castle ====================================================================================================
 def add_mantle(b):
-    top = [(x * s, y, z) for s in (1, -1) for x, y, z in ((0.09, -0.27, 0.5), (0.14, -0.2, 0.52), (0.155, -0.02, 0.525), (0.13, 0.15, 0.5), (0.185, -0.2, 0.44), (0.2, -0.02, 0.44), (0.17, 0.15, 0.42), (0.1, -0.285, 0.455), (0.09, 0.2, 0.42), (0.12, 0.0, 0.4))]
-    b.stone("deck", hull(top, merge=3), PALE, "body", 1)
+    top = [(x * s, y, z) for s in (1, -1) for x, y, z in ((0.085, -0.215, 0.5), (0.135, -0.18, 0.52), (0.155, -0.02, 0.525), (0.13, 0.15, 0.5), (0.165, -0.185, 0.455), (0.195, -0.02, 0.445), (0.17, 0.15, 0.42), (0.09, -0.23, 0.46), (0.09, 0.2, 0.42), (0.12, 0.0, 0.4))]
+    b.stone("deck", hull(top, merge=3), MANTLE, "body", 1)
     for s in (1, -1):
         # the eaves: slabs of broken ice hanging over the flanks, each lapping the next
-        for i, (y, z, w, h, out_) in enumerate(((-0.215, 0.425, 0.05, 0.062, 0.182), (-0.12, 0.452, 0.052, 0.05, 0.208), (-0.03, 0.418, 0.046, 0.066, 0.206), (0.045, 0.425, 0.045, 0.058, 0.204), (0.12, 0.402, 0.047, 0.064, 0.186), (0.19, 0.385, 0.04, 0.056, 0.145))):
-            b.stone(f"eave{s}{i}", block((out_ * s, y, z), (0.026, w, h), rot=(0, -34 * s, (4, -6, 5, -4, 6, 14)[i] * s), seed=10 + i + (s < 0) * 9, cham=0.2, jit=0.09, taper=(-0.1, -0.12)), (PALE, ICE)[i % 2], "body", 20 + i)
-            b.stone(f"tip{s}{i}", spike((out_ * s * 1.09, y + 0.022, z - 0.035), (0.35 * s, 0.1, -1), 0.05, 0.022, 30 + i), ICE, "body", 40 + i)
-    for i, (x, y, z, w, h, tx, tz) in enumerate(((-0.075, -0.275, 0.455, 0.06, 0.045, 34, 8), (0.07, -0.28, 0.46, 0.062, 0.05, 36, -10), (0.0, 0.215, 0.415, 0.09, 0.06, -44, 0), (-0.03, -0.29, 0.488, 0.05, 0.03, 20, 0))):
-        b.stone(f"brow{i}", block((x, y, z), (w, 0.026, h), rot=(tx, 0, tz), seed=60 + i, cham=0.2, jit=0.09), PALE, "body", 60 + i)
-    for i, (x, y, z, L, w) in enumerate(((0.145, -0.268, 0.415, 0.07, 0.0145), (0.118, -0.278, 0.42, 0.045, 0.011), (-0.14, -0.27, 0.415, 0.066, 0.0145), (0.168, -0.25, 0.41, 0.04, 0.01), (-0.165, -0.25, 0.41, 0.045, 0.011))):
+        for i, (y, z, w, h, out_) in enumerate(((-0.17, 0.468, 0.055, 0.05, 0.158), (-0.085, 0.462, 0.052, 0.055, 0.186), (-0.01, 0.428, 0.046, 0.066, 0.202), (0.045, 0.425, 0.045, 0.058, 0.204), (0.12, 0.402, 0.047, 0.064, 0.186), (0.19, 0.385, 0.04, 0.056, 0.145))):
+            b.stone(f"eave{s}{i}", block((out_ * s, y, z), (0.026, w, h), rot=(0, -34 * s, (4, -6, 5, -4, 6, 14)[i] * s), seed=10 + i + (s < 0) * 9, cham=0.2, jit=0.09, taper=(-0.1, -0.12)), (MANTLE, ICE)[i % 2], "body", 20 + i)
+            if i > 1: b.stone(f"tip{s}{i}", spike((out_ * s * 1.09, y + 0.022, z - 0.035), (0.35 * s, 0.1, -1), 0.05, 0.022, 30 + i), ICE, "body", 40 + i)
+    for i, (x, y, z, w, h, tx, tz) in enumerate(((-0.06, -0.222, 0.465, 0.055, 0.04, 34, 8), (0.055, -0.226, 0.468, 0.057, 0.042, 36, -10), (0.0, 0.215, 0.415, 0.09, 0.06, -44, 0))):
+        b.stone(f"brow{i}", block((x, y, z), (w, 0.026, h), rot=(tx, 0, tz), seed=60 + i, cham=0.2, jit=0.09), MANTLE, "body", 60 + i)
+    for i, (x, y, z, L, w) in enumerate(((0.118, -0.222, 0.448, 0.07, 0.0155), (0.09, -0.235, 0.45, 0.045, 0.0125), (-0.112, -0.224, 0.448, 0.066, 0.0155))):
         b.stone(f"icicle{i}", spike((x, y, z), (0, 0, -1), L, w, 70 + i), TOOTH, "body", 70 + i)
     # small crags where the slabs meet the towers, and behind over the rump
-    for i, (x, y, z, d, L, w) in enumerate(((0.19, 0.04, 0.45, (0.6, 0.3, 1), 0.075, 0.024), (0.17, 0.16, 0.43, (0.5, 0.8, 0.8), 0.09, 0.026), (-0.17, 0.16, 0.43, (-0.5, 0.8, 0.8), 0.085, 0.026), (0.09, 0.225, 0.41, (0.3, 1, 0.75), 0.08, 0.025), (-0.09, 0.225, 0.42, (-0.3, 1, 0.75), 0.075, 0.024), (0.17, -0.2, 0.47, (0.6, -0.4, 1), 0.06, 0.024), (-0.18, -0.03, 0.46, (-0.6, 0, 1), 0.065, 0.024), (0.0, 0.2, 0.46, (0, 0.6, 1), 0.075, 0.024))):
-        b.stone(f"crag{i}", spike((x, y, z), d, L, w, 80 + i), PALE if i % 2 else ICE, "body", 80 + i)
+    for i, (x, y, z, d, L, w) in enumerate(((0.19, 0.04, 0.45, (0.6, 0.3, 1), 0.075, 0.024), (0.17, 0.16, 0.43, (0.5, 0.8, 0.8), 0.09, 0.026), (-0.17, 0.16, 0.43, (-0.5, 0.8, 0.8), 0.085, 0.026), (0.09, 0.225, 0.41, (0.3, 1, 0.75), 0.08, 0.025), (-0.09, 0.225, 0.42, (-0.3, 1, 0.75), 0.075, 0.024), (-0.18, -0.01, 0.46, (-0.6, 0, 1), 0.065, 0.024), (0.0, 0.2, 0.46, (0, 0.6, 1), 0.075, 0.024))):
+        b.stone(f"crag{i}", spike((x, y, z), d, L, w, 80 + i), MANTLE if i % 2 else ICE, "body", 80 + i)
 
 
 def prism(c, rows, n=8, turn=0.0):
@@ -231,41 +248,88 @@ def lay(b, tree, state):
 
 
 # ==== the legs and the tail ========================================================================================================
+def column(rings, rim, angles, zig, tones, foot, shade, seed):
+    """
+    A leg of cracked ice, closed, every face flat with points of its own: tall crystals side by side round an upright axis,
+    each with its own tone and ending above in a point, over a foot of pale planes that spread to the ground.
+    rings: (middle, half width, half depth) of the crystals' mouth, their waist, the foot's shoulder and the ground;
+    rim: how far each crystal's point stands over the mouth; angles: where the crystals meet, degrees round the axis;
+    zig: how far up or down each meeting point of the waist is moved; shade: the angles where the foot is dark, between toes.
+    """
+    n = len(angles); A = np.radians(angles); rs = np.random.RandomState(seed); V, F, C = [], [], []
+    def ring(k, lift=None, square=0.0):
+        c, rx, ry = rings[k]; co, si = np.cos(A), np.sin(A); f = 1 if not square else (np.abs(co) ** square + np.abs(si) ** square) ** (-1 / square)
+        P = np.stack([c[0] + rx * co * f, c[1] + ry * si * f, np.full(n, float(c[2]))], 1); P[:, 2] += 0 if lift is None else lift; return P
+    mouth, waist, shoulder, ground = ring(0, rs.uniform(-0.008, 0.008, n)), ring(1, np.array(zig)), ring(2, rs.uniform(-0.005, 0.005, n), 2.4), ring(3, None, 2.4)
+    axis = np.array(rings[0][0], float); inner = axis + (mouth - axis) * 0.55 - (0, 0, 0.045)
+    def face(P, tone_, wild=0.04):
+        P = np.array(P); q = np.cross(P[1] - P[0], P[2] - P[0]); l = unit(*q) @ m.LIGHT; o = len(V); V.extend(P); F.append(list(range(o, o + len(P))))
+        C.extend([srgb(tone_[0] if l > 0.45 else tone_[1] if l > -0.3 else tone_[2]) * (1 + wild * rs.randn())] * len(P))
+    for i in range(n):
+        k = (i + 1) % n; q = 0.5 + rs.uniform(-0.14, 0.14); mid = mouth[i] * q + mouth[k] * (1 - q); d = unit(*((mid - axis) * (1, 1, 0)))
+        top = mid + (0, 0, rim[i]); w = np.cross(waist[k] - waist[i], (mouth[k] if i % 2 else mouth[i]) - waist[i]); top = top + d * ((waist[i] - top) @ w / (d @ w))      # in the plane of the facet it ends: flat, so what is cast on it lies on it
+        T, U = tones[i]; f0, f1, f2 = (foot if rs.uniform() < 0.62 else ICE for _ in range(3))
+        if i % 2:                                                          # a crease from the crystal's point to one foot of it or the other
+            face([waist[i], waist[k], mouth[k], top], T); face([waist[i], top, mouth[i]], U)
+        else:
+            face([waist[i], waist[k], top, mouth[i]], T); face([waist[k], mouth[k], top], U)
+        face([inner[k], inner[i], mouth[i], top], (TEAL[2],) * 3); face([inner[k], top, mouth[k]], (TEAL[2],) * 3)
+        if i % 2:
+            face([shoulder[i], shoulder[k], waist[k]], f0); face([shoulder[i], waist[k], waist[i]], f1)
+        else:
+            face([shoulder[i], shoulder[k], waist[i]], f0); face([shoulder[k], waist[k], waist[i]], f1)
+        x, y, _ = shoulder[i] + shoulder[k] - 2 * np.array(rings[2][0]); a = math.degrees(math.atan2(y, x)); dark = any(lo < a < hi for lo, hi in shade)
+        face([ground[i], ground[k], shoulder[k], shoulder[i]], (GAP,) * 3 if dark else f2)
+    face(inner, (TEAL[2],) * 3); face(ground[::-1], (SNOWDK,) * 3)
+    return (np.array(V), F), np.clip(np.array(C), 0, 1)
+
+
+def add_paws(b):
+    """Its four paws: a leg of cracked ice, teal crystals among pale ones, on a broad foot of pale planes with a thick
+    faceted knuckle and a claw of its own to each toe, dark between them, and a few thin cracks down the shank."""
+    def paw(tag, bone, s, rings, rim, angles, zig, green, toes, k, claw, cracks, seed):
+        rings = [((x * s, y, z), rx, ry) for (x, y, z), rx, ry in rings]
+        if s < 0:                                                          # the other side's is its mirror, with a chance of its own
+            n = len(angles); angles = [180 - a for a in angles[::-1]]; zig = zig[::-1]; rim = [rim[(n - 2 - i) % n] for i in range(n)]; green = [(n - 2 - g) % n for g in green]
+        n = len(angles); T = [((TEAL, TEALLT) if i in green else (PAW, ICE)) for i in range(n)]
+        (V, F), C = column(rings, rim, angles, zig, T, PAW, [(-90 - 68, -90 + 68)] + ([] if tag == "fore" else [(8, 84) if s > 0 else (96, 172)]), seed + (s < 0) * 50)
+        b.add(f"{tag}leg{s}", (V, F), None, bone, tint=C, fuse=False); tree = BVHTree.FromPolygons(V.tolist(), F)
+        (cx, cy, _), rx, ry = rings[3]
+        for i, (a, g) in enumerate(toes):                                  # a knuckle, and a stout claw that bends to the ground
+            A = math.radians(a * s); d = np.array([math.sin(A), -math.cos(A), 0]); e = np.array([math.cos(A), math.sin(A), 0]); z = np.array([0, 0, 1.0]); rs = np.random.RandomState(seed + 7 * i + (s < 0) * 50); h = k * g
+            c = np.array([cx, cy, h]) + d * np.array([rx, ry, 0]) * 0.8; put = lambda P: hull([c + (d * u + e * v + z * w) * h * rs.uniform(0.97, 1.03) for u, v, w in P], merge=8)
+            both = lambda P: [(u, v * t, w) for u, v, w in P for t in (1, -1)]
+            b.stone(f"{tag}toe{s}{i}", put(both([(-1.3, 0.55, 0.85), (-0.1, 0.4, 1.14), (0.78, 0.36, 0.72), (1.0, 0.42, -0.1), (0.05, 0.76, 0.3), (0.0, 0.72, -0.93), (0.85, 0.45, -0.9), (-1.3, 0.55, -0.9)])), PAW, bone, seed + i, wild=0.02)
+            if claw:
+                l = claw / k; b.stone(f"{tag}claw{s}{i}", put(both([(0.6, 0.28, 0.6), (0.6, 0.56, 0.05), (0.6, 0.4, -0.66), (0.98 + l * 0.45, 0.2, 0.32), (0.98 + l * 0.45, 0.42, -0.18), (0.98 + l * 0.45, 0.28, -0.74)]) + [(0.98 + l, 0, -0.8)]), CLAW, bone, seed + i, wild=0.02)
+        L = []
+        for a, z0, z1, w in cracks:                                        # seen by the one camera or the other, so by the world's angles and not the mirror's
+            A = math.radians(a); d = np.array([math.cos(A), math.sin(A), 0]); e = np.array([-d[1], d[0], 0]); o = np.array(rings[1][0]) * (1, 1, 0); r0 = max(rings[1][1], rings[1][2])
+            for run, g in ((((0, 0.0), (0.3, 0.9), (0.42, -0.1), (0.75, 0.5), (1, -0.5)), 1.0), (((0.42, -0.1), (0.58, -1.3), (0.8, -1.5)), 0.7)):
+                L.append(crack(tree, [o + d * r0 + e * x * 0.011 + (0, 0, z0 + (z1 - z0) * t) for t, x in run], -d, w * g, smooth=1, proud=-0.0008))
+        joined(b, f"{tag}cracks{s}", L, bone, CRACK, None)
+    for s, q in ((1, "R"), (-1, "L")):
+        paw("fore", "leg" + q, s, [((0.194, -0.15, 0.222), 0.077, 0.077), ((0.201, -0.162, 0.118), 0.082, 0.084), ((0.208, -0.176, 0.056), 0.1, 0.104), ((0.21, -0.18, 0.0), 0.108, 0.112)], (0.05, 0.034, 0.062, 0.038, 0.066, 0.03, 0.06, 0.038, 0.058),
+            (-172, -128, -92, -47, -8, 28, 72, 108, 150), (0.012, -0.018, 0.014, -0.014, 0.016, -0.01, 0.012, -0.016, 0.01), (0, 2, 3, 5, 7), ((-56, 1), (-19, 1.04), (19, 1.04), (56, 1)), 0.045, 0.06, ((-70, 0.2, 0.09, 0.0042), (-24, 0.21, 0.11, 0.0038), (130, 0.21, 0.09, 0.0042)), 11)
+        paw("back", "hind" + q, s, [((0.18, 0.152, 0.152), 0.066, 0.068), ((0.183, 0.148, 0.09), 0.07, 0.073), ((0.186, 0.14, 0.046), 0.085, 0.092), ((0.187, 0.136, 0.0), 0.092, 0.099)], (0.044, 0.03, 0.046, 0.03, 0.054, 0.036, 0.058, 0.034),
+            (-170, -122, -75, -33, 12, 58, 100, 145), (0.01, -0.012, 0.01, -0.01, 0.012, -0.012, 0.012, -0.01), (1, 2, 4, 6), ((-62, 1), (-21, 1.04), (21, 1.04), (62, 1), (110, 0.95), (156, 1)), 0.038, 0.052, ((-60, 0.142, 0.065, 0.0038), (118, 0.142, 0.055, 0.0042)), 31)
+
+
 def add_legs(b):
+    # the shoulder: three plain plates lapping one another over a round joint, the topmost the largest
+    c, R = np.array([0.152, -0.13, 0.328]), np.array([0.096, 0.11, 0.106])
+    for i, (e0, e1, l0, l1, t) in enumerate(((8, -17, -0.004, 0.006, PALE), (38, 4, 0.002, 0.014, PALE), (88, 31, 0.012, 0.023, PALE))):
+        def at(u, v, l, l0=l0, l1=l1, e0=e0, e1=e1):
+            u, v, l = (np.ravel(np.asarray(q, float)) for q in np.broadcast_arrays(u, v, l)); az, q = np.radians(u), np.radians(e0 + (e1 - e0) * v); d = np.stack([np.cos(q) * np.cos(az), np.cos(q) * np.sin(az), np.sin(q)], 1)
+            return c + d * R + d * (l0 + (l1 - l0) * v + l)[:, None]
+        V, F = panel(at, -112, 112, lambda u: np.zeros_like(u), lambda u: 1 - 0.16 * (np.abs(u) / 112) ** 2, 0.0, 0.018, 19, 7); b.add(f"shoulder{i}", (V, F), None, "leg{s}", tint=tone(V, F, (t[1], t[0], t[2])), fuse=False, mirror=True, surface="skin")
     for s, q in ((1, "R"), (-1, "L")):
         S = lambda P: [(x * s, y, z) for x, y, z in P]
-        # the shoulder: a cap of ice and three plates lapping down the arm
-        b.stone(f"cap{q}", boulder((0.196 * s, -0.13, 0.385), (0.056, 0.08, 0.05), rot=(0, 26 * s, 0), seed=11, jit=0.05), PALE, f"leg{q}", 11)
-        for i, (x, z, h, w) in enumerate(((0.226, 0.345, 0.028, 0.08), (0.234, 0.308, 0.026, 0.074), (0.232, 0.272, 0.024, 0.064))):
-            b.stone(f"plate{q}{i}", hull(S([(x - 0.05, -0.135 - w, z + h), (x - 0.03, -0.135 - w * 0.95, z - h * 0.3), (x, -0.14 - w * 0.55, z + h), (x + 0.014, -0.14 - w * 0.5, z - h * 0.6), (x + 0.006, -0.135, z + h), (x + 0.022, -0.135, z - h * 1.1), (x, -0.13 + w * 0.55, z + h), (x + 0.014, -0.13 + w * 0.5, z - h * 0.6), (x - 0.05, -0.13 + w, z + h), (x - 0.03, -0.13 + w * 0.95, z - h * 0.3)]), merge=6), (PALE, ICE, PALE)[i], f"leg{q}", 12 + i)
-        # the forearm: a sheaf of green crystals standing up out of the foot
-        x, y = 0.202, -0.162
-        b.stone(f"shank{q}", hull(S([(x + r * math.cos(a), y + r * 0.95 * math.sin(a), z) for r, z in ((0.074, 0.04), (0.063, 0.12), (0.06, 0.19)) for a in np.linspace(0, 2 * math.pi, 8)[:-1]]), merge=4), TEAL, f"leg{q}", 15)
-        for i, (a, h, w) in enumerate(((-95, 0.262, 0.034), (-45, 0.232, 0.031), (0, 0.272, 0.036), (48, 0.236, 0.031), (95, 0.25, 0.032), (180, 0.225, 0.03), (-140, 0.24, 0.031))):
-            A = math.radians(a); o = np.array([x + 0.05 * math.cos(A), y + 0.05 * math.sin(A), 0.05]); t = np.array([x - 0.014 + 0.062 * math.cos(A), y + 0.016 + 0.064 * math.sin(A), h]); e = unit(*np.cross(t - o, (math.cos(A), math.sin(A), 0))); d = np.array([math.cos(A), math.sin(A), 0])
-            P = [o + e * w * 0.8 + d * 0.022, o - e * w * 0.8 + d * 0.022, o - d * 0.02, o * 0.35 + t * 0.65 + e * w * 0.85 + d * 0.012, o * 0.35 + t * 0.65 - e * w * 0.7 + d * 0.012, o * 0.35 + t * 0.65 + d * 0.022, o * 0.4 + t * 0.6 - d * 0.02, t + d * 0.004]
-            b.stone(f"sheaf{q}{i}", hull(S(P), merge=3), (TEAL, PALE)[i % 2], f"leg{q}", 16 + i)
-        foot(b, f"fore{q}", s, x + 0.006, y - 0.022, (0.088, 0.092, 0.042), f"leg{q}", 25, 1.0, (-52, -18, 16, 52))
-        # the hind leg: chevrons of plate down the thigh, a stone on the knee, a green foot
+        # the hind leg: chevrons of plate down the thigh, a stone on the knee
         for i, (yy, z, h) in enumerate(((0.12, 0.325, 0.034), (0.118, 0.28, 0.03), (0.112, 0.24, 0.026))):
             x1 = (0.222, 0.231, 0.232)[i]; w = (0.062, 0.058, 0.05)[i]
             b.stone(f"chevron{q}{i}", hull(S([(x1 - 0.028, yy - w, z + h * 0.1), (x1 - 0.022, yy - w * 0.95, z - h * 0.9), (x1 + 0.004, yy, z + h * 1.15), (x1 + 0.016, yy, z - h * 0.3), (x1 - 0.028, yy + w, z + h * 0.1), (x1 - 0.022, yy + w * 0.95, z - h * 0.9), (x1 - 0.05, yy, z)]), merge=3), (PALE, ICE, PALE)[i], f"hind{q}", 30 + i)
-        b.stone(f"knee{q}", boulder((0.218 * s, 0.085, 0.182), (0.03, 0.036, 0.036), seed=33, jit=0.06), PALE, f"hind{q}", 33)
-        b.stone(f"hock{q}", hull(S([(0.182 + r * math.cos(a), 0.155 + r * 1.05 * math.sin(a), z + 0.016 * math.sin(3 * a) * (z > 0.1)) for r, z in ((0.072, 0.02), (0.066, 0.09), (0.062, 0.14)) for a in np.linspace(0, 2 * math.pi, 8)[:-1]]), merge=4), TEAL, f"hind{q}", 34)
-        for i, (a, h, w) in enumerate(((-70, 0.165, 0.03), (-15, 0.18, 0.034), (45, 0.158, 0.03), (105, 0.175, 0.033), (160, 0.155, 0.03), (-125, 0.17, 0.03))):
-            A = math.radians(a); d = np.array([math.cos(A), math.sin(A), 0]); e = np.array([-d[1], d[0], 0]); o = np.array([0.182, 0.155, 0.02]) + d * 0.05
-            P = [o + e * w * 0.85 + d * 0.026, o - e * w * 0.85 + d * 0.026, o - d * 0.02] + [o + d * g + e * w * u + (0, 0, (h - 0.02) * 0.66) for g, u in ((0.018, 0.85), (0.018, -0.75), (0.028, 0.0), (-0.015, 0.0))] + [o + d * 0.012 + e * w * 0.15 + (0, 0, h - 0.02)]
-            b.stone(f"hocksheaf{q}{i}", hull(S(P), merge=3), (PALE, TEAL)[i % 2], f"hind{q}", 36 + i)
-        foot(b, f"back{q}", s, 0.184, 0.132, (0.072, 0.076, 0.036), f"hind{q}", 45, 0.82, (-46, -4, 40))
-
-
-def foot(b, name, s, x, y, r, bone, seed, size, toes):
-    b.stone(name + "foot", boulder((x * s, y, r[2] * 1.02), r, seed=seed, n=26, jit=0.04, square=2.9), PALE, bone, seed)
-    for i, a in enumerate(toes):
-        A = math.radians(a); d = np.array([math.sin(A) * s, -math.cos(A), 0]); p = np.array([x * s, y, 0]) + d * np.array([r[0], r[1], 0]) * 0.86
-        b.stone(f"{name}toe{i}", boulder(p + (0, 0, 0.03 * size), (0.027 * size, 0.03 * size, 0.026 * size), seed=seed + i, jit=0.05), PALE, bone, seed + i)
-        q = p + d * 0.018 * size + np.array([0, 0, 0.03 * size]); e = np.array([-d[1], d[0], 0])
-        b.stone(f"{name}claw{i}", hull([q + e * 0.0165 * size, q - e * 0.0165 * size, q + (0, 0, 0.012 * size), q - (0, 0, 0.018 * size), q + d * 0.026 * size + (0, 0, 0.002), q + d * 0.05 * size - (0, 0, 0.0285 * size)], merge=2), TOOTH, bone, seed + i)
+        b.stone(f"knee{q}", boulder((0.218 * s, 0.085, 0.19), (0.03, 0.036, 0.036), seed=33, jit=0.06), PALE, f"hind{q}", 33)
 
 
 def add_tail(b):
@@ -291,11 +355,11 @@ def steady_head(ob, share=0.75):
 
 
 def glacitadel(src, out):
-    k = Kit(src, coat="shell"); b = m.Golem(k)
-    add_body(b); tree = b.skin(VOXEL, 4)
-    add_cracks(b, tree); add_mantle(b); add_castle(b); skull = add_head(b); add_sockets(b, skull); add_legs(b); add_tail(b)
+    k = Kit(src, coat="shell"); b = m.Golem(k); big, nape = 1.1, np.array([0, -0.25, 0.37]); face = m.Golem(k, big, nape * (1 - big))      # the head is made a tenth larger about its nape
+    add_body(b); tree = b.skin(VOXEL, 4); add_paws(b)
+    add_cracks(b, tree); add_mantle(b); add_castle(b); skull = add_head(face); add_sockets(face, skull); add_legs(b); add_tail(b)
     b.build(voxel=VOXEL, smooth=4, band=0.006, wband=0.05)
-    states(b, lambda s: lay(b, skull, s))
+    states(face, lambda s: lay(face, skull, s))
     import bpy
     for o in bpy.data.objects:
         if o.type == "MESH":

@@ -26,11 +26,12 @@ GROW = 1.23
 GREEN, EDGE, ROSE = "#8CF5C4", "#38D696", "#F3A2EE"
 CAM = unit(0.52, -0.85, 0.17)
 
-NECK = [(0, -0.1, 0.44), (0, -0.175, 0.56), (0, -0.205, 0.7), (0, -0.215, 0.84), (0, -0.235, 0.96)]
-NECKR = [0.158, 0.118, 0.09, 0.077, 0.07]
-TAIL = [(0, 0.21, 0.42), (0.01, 0.31, 0.31), (0.05, 0.42, 0.235), (0.12, 0.515, 0.235), (0.18, 0.565, 0.32), (0.19, 0.545, 0.42), (0.175, 0.475, 0.485), (0.165, 0.415, 0.54), (0.165, 0.4, 0.605)]
-TAILR = [0.125, 0.092, 0.07, 0.057, 0.048, 0.041, 0.033, 0.024, 0.01]
-HC = np.array([0, -0.275, 1.0])
+LOW = 0.9                  # its body stands a tenth lower than it is written, so that a longer neck keeps the whole its height
+NECK = [(0, -0.085, 0.4), (0, -0.16, 0.515), (0, -0.194, 0.665), (0, -0.206, 0.82), (0, -0.23, 0.98)]
+NECKR = [0.14, 0.1, 0.073, 0.061, 0.057]
+TAIL = [(0, 0.185, 0.38), (0.015, 0.3, 0.285), (0.07, 0.42, 0.2), (0.17, 0.53, 0.15), (0.3, 0.605, 0.15), (0.4, 0.635, 0.22), (0.42, 0.615, 0.33), (0.375, 0.56, 0.42), (0.335, 0.5, 0.48), (0.345, 0.465, 0.555)]
+TAILR = [0.116, 0.088, 0.069, 0.056, 0.047, 0.04, 0.033, 0.026, 0.018, 0.007]
+HC = np.array([0, -0.275, 1.02])
 
 
 def noise(P, s=1.0, o=0.0):
@@ -84,6 +85,9 @@ def add_body(k):
         k.add(tag + "top", ell((x - 0.008, y, 0.385), top), SLATE, bone, mirror=True)
         k.add(tag, tube([(x + 0.006, y, 0.32), (x + 0.018, y + lean, 0.185), (x + 0.016, y - 0.006, 0.075)], r), SLATE, bone, mirror=True)
         k.add(tag + "foot", ell((x + 0.017, y - 0.018, 0.042), (0.073, 0.082, 0.042), deform=boxy(2.4)), SLATE, bone, mirror=True)
+    for p in k.parts:
+        if p["name"] not in ("neck", "tail"):
+            p["V"] = np.asarray(p["V"]) * LOW
     # the head: a slate skull and snout over a pale jaw
     k.add("skull", ell(HC, (0.08, 0.094, 0.07)), HEAD, "head")
     k.add("snout", ell(HC + (0, -0.09, -0.018), (0.056, 0.078, 0.043), rot=(8, 0, 0), deform=boxy(2.4)), HEAD, "head")
@@ -99,34 +103,37 @@ def paints(k):
         return np.arccos(np.clip((o * f).sum(1), -1, 1)), j
     def throat(P):
         a, j = round_(P)
-        return inside(a - 1.22 - 0.13 * noise(P, 1.2) + 1.6 * np.clip(0.5 - P[:, 2], 0, 0.2), 0.05) * inside(P[:, 1] + 0.05, 0.01) * inside(P[:, 2] - 0.96, 0.006) * inside(0.36 - P[:, 2], 0.03)
-    belly = lambda P: inside(P[:, 2] - (0.385 + 0.02 * noise(P, 1.2) + 0.62 * np.clip(-P[:, 1] - 0.1, 0, 0.2) * inside(np.abs(P[:, 0]) - 0.09, 0.03)), 0.007)
+        return inside(a - 1.22 - 0.13 * noise(P, 1.2) + 1.6 * np.clip(0.45 - P[:, 2], 0, 0.2), 0.05) * inside(P[:, 1] + 0.045, 0.01) * inside(P[:, 2] - 0.98, 0.006) * inside(0.325 - P[:, 2], 0.03)
+    laid = lambda f: lambda P: f(P / LOW)                       # what is written of the body before it was lowered
+    belly = laid(lambda P: inside(P[:, 2] - (0.385 + 0.02 * noise(P, 1.2) + 0.62 * np.clip(-P[:, 1] - 0.1, 0, 0.2) * inside(np.abs(P[:, 0]) - 0.09, 0.03)), 0.007))
     trunk = ["body", "neck"]
     k.paint(lambda P: np.maximum(throat(P), belly(P) * inside(P[:, 1] - 0.34, 0.03)), PALE, on=trunk)
     def scutes(P):
         a, j = round_(P); s = j / 79 * 6.5 - 0.35 * a * a
         return inside(np.abs(s - np.round(s)) - 0.035, 0.06) * throat(P) * inside(a - 1.1, 0.1) + 0.6 * smoothstep(0.75, 1.3, a) * throat(P)
     k.paint(lambda P: 0.55 * np.clip(scutes(P), 0, 1), BLUE, on=["neck", "bodychest"])
-    k.paint(lambda P: 0.7 * smoothstep(0.31, 0.2, P[:, 2]), BLUE, on=["fore", "hind"])
-    k.paint(lambda P: 0.5 * inside(P[:, 2] - 0.3, 0.03) * inside(np.abs(P[:, 0]) - 0.075, 0.02), DEEP, on=["fore", "hind"])
+    k.paint(laid(lambda P: 0.7 * smoothstep(0.31, 0.2, P[:, 2])), BLUE, on=["fore", "hind"])
+    k.paint(laid(lambda P: 0.5 * inside(P[:, 2] - 0.3, 0.03) * inside(np.abs(P[:, 0]) - 0.075, 0.02)), DEEP, on=["fore", "hind"])
     q = spline(TAIL, n=60)
     under = lambda P: inside(P[:, 2] - q[((P[:, None] - q[None]) ** 2).sum(2).argmin(1)][:, 2] + 0.018 + 0.012 * noise(P), 0.006) * inside(P[:, 2] - 0.42, 0.02)
     k.paint(under, BLUE, on=["tail"])
     # dark crusts of rock, then the frost over all that faces the sky
     k.paint(lambda P: 0.8 * inside(0.6 - noise(P, 0.55, 2.0), 0.08) * (1 - np.clip(throat(P) + belly(P), 0, 1)), ROCK[0], on=["body", "neck", "tail", "foretop", "hindtop"])
     back = lambda P: 0.575 - 1.1 * np.abs(P[:, 0]) ** 1.5 - 0.55 * np.clip(P[:, 1] - 0.16, 0, 1) + 0.02
-    k.paint(lambda P: hoar(P, back(P), 0.045) * inside(-0.06 - P[:, 1], 0.02), FROST, on=["body", "bodyrump", "tail", "foretop", "hindtop"])
-    k.paint(lambda P: inside(1.02 - (P[:, 1] - np.interp(P[:, 2], L[:, 2], L[:, 1])) / np.interp(P[:, 2], L[:, 2], np.interp(np.linspace(0, 1, 80), np.linspace(0, 1, 5), NECKR)) - 0.42 * noise(P, 0.8), 0.06) * inside(0.52 - P[:, 2], 0.03), FROST, on=["neck"])
-    k.paint(lambda P: 0.85 * inside(0.024 - (P[:, 2] - q[((P[:, None] - q[None]) ** 2).sum(2).argmin(1)][:, 2]) + 0.03 * noise(P, 1.8), 0.006) * inside(0.26 - P[:, 1], 0.02), FROST, on=["tail"])
-    k.paint(lambda P: 0.9 * hoar(P, 0.5 - 0.9 * np.abs(np.abs(P[:, 0]) - 0.15), 0.03), FROST, on=["foretop", "hindtop"])
+    k.paint(laid(lambda P: hoar(P, back(P), 0.045) * inside(-0.06 - P[:, 1], 0.02) * inside(P[:, 1] - 0.44, 0.05)), FROST, on=["body", "bodyrump", "tail", "foretop", "hindtop"])
+    k.paint(lambda P: inside(1.02 - (P[:, 1] - np.interp(P[:, 2], L[:, 2], L[:, 1])) / np.interp(P[:, 2], L[:, 2], np.interp(np.linspace(0, 1, 80), np.linspace(0, 1, 5), NECKR)) - 0.42 * noise(P, 0.8), 0.06) * inside(0.47 - P[:, 2], 0.03), FROST, on=["neck"])
+    def rime(P):                                                 # on the tail's upper side, thinning out as it curls up to its end
+        j = ((P[:, None] - q[None]) ** 2).sum(2).argmin(1); return 0.85 * inside(0.024 - (P[:, 2] - q[j][:, 2]) + 0.03 * noise(P, 1.8) + 0.05 * smoothstep(0.42, 0.62, j / 59), 0.006) * inside(0.26 - P[:, 1], 0.02)
+    k.paint(rime, FROST, on=["tail"])
+    k.paint(laid(lambda P: 0.9 * hoar(P, 0.5 - 0.9 * np.abs(np.abs(P[:, 0]) - 0.15), 0.03)), FROST, on=["foretop", "hindtop"])
     k.paint(lambda P: 0.45 * smoothstep(0.2, 0.8, noise(P, 1.7, 4.0)) * inside(0.05 - P[:, 2], 0.02), FROST, on=["fore", "hind"])
-    k.paint(lambda P: 0.8 * hoar(P, 1.052, 0.02), FROST, on=["skull"])
+    k.paint(lambda P: 0.8 * hoar(P, 1.072, 0.02), FROST, on=["skull"])
 
 
 def add_ice(b, tree):
     """The crystals: great flat gems on the shoulders and thighs, spires on the shoulders and down the back."""
     def at(p, d):
-        h = tree.ray_cast(Vector(p), Vector(unit(*d))); return np.array(h[0]), np.array(h[1])
+        h = tree.ray_cast(Vector(np.array(p) * LOW), Vector(unit(*d))); return np.array(h[0]), np.array(h[1])
     n = 0
     def gem(y, z, L, w, bone, x0=0.5, up=(0, 0.06, 1), lift=0.0):
         nonlocal n
@@ -145,29 +152,29 @@ def add_ice(b, tree):
                                              (0.01, 0.2, (0.05, 0.7, 1), 0.07, 0.038), (-0.05, 0.24, (-0.4, 0.8, 0.9), 0.055, 0.03), (0.055, 0.225, (0.5, 0.8, 0.9), 0.055, 0.03),
                                              (-0.005, 0.285, (0.0, 0.9, 0.8), 0.065, 0.038), (0.045, 0.325, (0.5, 0.9, 0.7), 0.048, 0.029), (-0.03, 0.36, (-0.4, 0.8, 0.8), 0.048, 0.029))):
         p, m = at((x, y, 0.72 if y > -0.0 else 0.9), (0, 0, -1)); crystal(b, f"backspire{i}", p, d, (0.5, -0.85, 0.2), L, w, "body", seed=50 + i, tones=ICE)
-    for i, (z, L) in enumerate(((0.9, 0.05), (0.83, 0.062), (0.755, 0.055), (0.68, 0.05))):            # down the neck's back
-        p, m = at((0.012, 0.3, z), (0, -1, 0)); crystal(b, f"neckspire{i}", p, (0.1, 1, 0.75), (0.8, 0, 0.6), L, 0.034, "body", seed=70 + i, tones=ICE)
+    for i, (z, L) in enumerate(((0.93, 0.05), (0.865, 0.06), (0.795, 0.062), (0.72, 0.056), (0.645, 0.05))):            # down the neck's back
+        p, m = at((0.012, 0.3, z / LOW), (0, -1, 0)); crystal(b, f"neckspire{i}", p, (0.1, 1, 0.75), (0.8, 0, 0.6), L, 0.034, "body", seed=70 + i, tones=ICE)
 
 
 def add_rocks(b, tree, rocks):
     for p, up, a, c, h, bone in (((0.17, -0.02, 0.46), (0, -0.4, 1), 0.044, 0.05, 0.02, "body"), ((0.17, 0.055, 0.5), (0, -0.7, 1), 0.036, 0.036, 0.016, "body"), ((0.12, 0.07, 0.6), (0, 1, 0.3), 0.036, 0.034, 0.016, "body"), ((0.09, -0.02, 0.62), (0, 1, 0.3), 0.034, 0.03, 0.016, "body"),
                                   ((0.17, 0.03, 0.42), (0, -0.4, 1), 0.026, 0.026, 0.013, "body"), ((0.1, 0.27, 0.5), (0, 1, -0.4), 0.032, 0.036, 0.014, "body")):
-        rocks.slab(p, up, a, c, h, ROCK, bone, sides=6, jag=0.16, mirror=True, name="crust")
-    for p, a, c in (((0.12, -0.13, 0.62), 0.03, 0.044), ((0.09, -0.12, 0.7), 0.022, 0.028)):
+        rocks.slab(np.array(p) * LOW, up, a, c, h, ROCK, bone, sides=6, jag=0.16, mirror=True, name="crust")
+    for p, a, c in (((0.1, -0.11, 0.57), 0.028, 0.04), ((0.08, -0.12, 0.655), 0.02, 0.028), ((0.07, -0.15, 0.76), 0.016, 0.024)):
         rocks.slab(p, (0, 0, 1), a, c, 0.014, ROCK, "body", sides=6, jag=0.16, mirror=True, name="neckcrust")
     for p, a, c, bone in (((0.2, -0.2, 0.13), 0.034, 0.03, "leg{s}"), ((0.23, -0.09, 0.26), 0.026, 0.026, "leg{s}"), ((0.23, 0.2, 0.2), 0.028, 0.032, "hind{s}"), ((0.2, 0.13, 0.25), 0.022, 0.024, "hind{s}")):
-        rocks.slab(p, (0, 0, 1), a, c, 0.013, ROCK, bone, sides=6, jag=0.16, mirror=True, name="legcrust")
+        rocks.slab(np.array(p) * LOW, (0, 0, 1), a, c, 0.013, ROCK, bone, sides=6, jag=0.16, mirror=True, name="legcrust")
     for x, y, bone in ((0.142, -0.148, "leg{s}"), (0.142, 0.172, "hind{s}")):                       # four nails of ice on each foot
         for i, dx in enumerate((-0.05, -0.018, 0.018, 0.05)):
             yy = y - 0.078 + 0.35 * abs(dx) ** 1.0 * 0.9
-            crystal(b, f"nail{bone[0]}{i}", (x + dx, yy + 0.012, 0.03), (dx * 5, -1, -0.42), (0, -0.4, 1), 0.052, 0.03, bone, seed=90 + i, peak=0.45, root=0.9, mirror=True, tones=ICE)
+            crystal(b, f"nail{bone[0]}{i}", np.array((x + dx, yy + 0.012, 0.03)) * LOW, (dx * 5, -1, -0.42), (0, -0.4, 1), 0.052, 0.03, bone, seed=90 + i, peak=0.45, root=0.9, mirror=True, tones=ICE)
 
 
 def add_head(b, tree, rocks):
     k = b.k; H = HC
     # the crown of ice: a tall spire in the middle and three each side fanned from it, all leaning a little back
     for i, (x, y, d, L, w) in enumerate(((0.0, -0.02, (0, 0.05, 1), 0.185, 0.058), (0.034, -0.012, (0.32, 0.1, 1), 0.145, 0.046), (0.056, 0.004, (0.72, 0.2, 1), 0.13, 0.042), (0.02, -0.045, (0.16, -0.2, 1), 0.085, 0.034), (0.028, 0.035, (0.3, 0.6, 1), 0.12, 0.044), (0.055, -0.03, (0.6, -0.05, 1), 0.07, 0.03))):
-        p = H + np.array((x, y, 0.058)); crystal(b, f"crown{i}", p, d, (0.35, -0.9, 0.2), L * 0.76, w * 0.92, "head", seed=110 + i, mirror=x > 0, tones=ICE)
+        p = H + np.array((x, y, 0.058)); crystal(b, f"crown{i}", p, d, (0.35, -0.9, 0.2), L * 0.68, w * 0.9, "head", seed=110 + i, mirror=x > 0, tones=ICE)
     # the horns: out from the temples, back, and up at their points
     Q = [H + np.array(q) for q in ((0.045, 0.02, 0.028), (0.098, 0.045, 0.032), (0.142, 0.095, 0.05), (0.158, 0.135, 0.1), (0.155, 0.14, 0.148))]
     rt.tinted(b, "horn", Q, [0.024, 0.0225, 0.019, 0.012, 0.002], lambda t, a: ramp(t, [(0, "#6FA9BF"), (0.35, "#9AD3E3"), (1, "#CDF3F9")]) * (0.8 + 0.2 * np.cos(2 * np.pi * (a - 0.1)))[:, None], "head", seg=9, n=26, mirror=True, surface="shell")
@@ -182,17 +189,17 @@ def add_head(b, tree, rocks):
     for s in (1, -1):
         k.add(f"mouth{s}", outward(tube([p * (s, 1, 1) for p in P], [0.0065, 0.0065, 0.0065, 0.0065, 0.006, 0.003], seg=7, per=3)), INK, "head", fuse=False)
     k.decal(H + (0.026, -0.165, 0.002), unit(0.6, -1, 0.35), (0.0105, 0.0065), INK, eps=0.003, mirror=True, rings=6, segs=24)
-    big = b.grow((0, -0.235, 0.965), GROW)
+    big = b.grow((0, -0.235, 0.985), GROW)
     for d in k.decals:
         d["c"] = big(d["c"]); d["half"] = tuple(GROW * h for h in d["half"])
     return big
 
 
 def add_ribbon(b):
-    pts = [(0.0, -0.225, 1.085), (0.035, -0.13, 1.115), (0.09, -0.035, 1.05), (0.108, 0.025, 0.94), (0.088, 0.012, 0.825), (0.103, 0.088, 0.728), (0.14, 0.2, 0.752), (0.165, 0.285, 0.69), (0.165, 0.335, 0.585), (0.155, 0.41, 0.49), (0.15, 0.475, 0.405), (0.14, 0.505, 0.34)]
+    pts = [(0.0, -0.225, 1.105), (0.035, -0.13, 1.135), (0.09, -0.035, 1.07), (0.11, 0.025, 0.95), (0.092, 0.012, 0.825), (0.11, 0.09, 0.715), (0.16, 0.2, 0.725), (0.205, 0.29, 0.655), (0.225, 0.35, 0.545), (0.245, 0.43, 0.425), (0.265, 0.51, 0.315), (0.275, 0.57, 0.225)]
     aurora(b, "ribbon", pts, [0.028, 0.05, 0.062, 0.062, 0.058, 0.058, 0.06, 0.056, 0.047, 0.034, 0.018, 0.002], "body")
-    end = [(0.15, 0.47, 0.33), (0.215, 0.5, 0.4), (0.235, 0.47, 0.485), (0.21, 0.42, 0.565), (0.18, 0.41, 0.65), (0.19, 0.46, 0.71), (0.21, 0.47, 0.76)]
-    aurora(b, "wisp", end, [0.004, 0.024, 0.031, 0.028, 0.025, 0.016, 0.002], "tail", n=44, na=11, seed=2.0)
+    end = [(0.315, 0.575, 0.225), (0.36, 0.565, 0.325), (0.335, 0.51, 0.43), (0.295, 0.455, 0.51), (0.295, 0.43, 0.59), (0.335, 0.455, 0.655), (0.35, 0.47, 0.71)]
+    aurora(b, "wisp", end, [0.004, 0.024, 0.031, 0.03, 0.026, 0.016, 0.002], "tail", n=44, na=11, seed=2.0)
 
 
 EYE = [(-1.0, -0.25), (-0.4, 0.1), (1.0, 0.62), (1.0, 0.0), (0.7, -0.55), (0.1, -0.78), (-0.6, -0.65)]
@@ -209,7 +216,7 @@ def borealosaur(src, out):
     tree = b.skin(0.0088, 4); rocks = Rocks(b, tree, 11)
     add_ice(b, tree); add_rocks(b, tree, rocks); big = add_head(b, tree, rocks); add_ribbon(b)
     def weigh(P, W, bones):                                     # the neck bends along its whole length
-        m = inside(P[:, 1] + 0.02, 0.05) * smoothstep(0.52, 0.6, P[:, 2]); a = smoothstep(0.56, 0.97, P[:, 2])[:, None]
+        m = inside(P[:, 1] + 0.02, 0.05) * smoothstep(0.47, 0.55, P[:, 2]); a = smoothstep(0.51, 0.99, P[:, 2])[:, None]
         N = np.zeros_like(W); N[:, bones["body"]] = 1 - a[:, 0]; N[:, bones["head"]] = a[:, 0]
         return W / W.sum(1, keepdims=True) * (1 - m[:, None]) + N * m[:, None]
     k.weigh = weigh

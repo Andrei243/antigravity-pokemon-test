@@ -122,10 +122,11 @@ def paws(b, tag, bone, colour, claw, at, r, toes=4, size=1.0):
 
 
 # ==== Cobaltarch =====================================================================================================
-HIDE, HIDED = "#5B6068", "#3E424A"
+HIDE, HIDED = "#4F535D", "#363A43"
 MANE, MANED, MANEL = "#395B9B", "#223A70", "#6186C8"
-STEEL, IRON, BLUE, GOLD, CLAW = ("#74889E", "#C6D5E2", "#445263"), ("#5E5C5F", "#8F8C8B", "#35343A"), ("#35457F", "#5D70AE", "#202A52"), ("#AD9047", "#DCC47C", "#6E5526"), ("#8E8F94", "#C9CACD", "#55565C")
-INNER, FACE, NOSE, INK = ("#58647A", "#8492A6", "#3A4353"), "#8195AB", "#23262E", "#14161C"
+# the shiny goes by colour alone: the armour's steel lies on a blue line, the crest's silver on a neutral one, the pauldrons' rims on a brown one, what stays grey (face, claws) on a violet one
+STEEL, IRON, BLUE, GOLD, CLAW = ("#7088A4", "#C6D6E4", "#3E5268"), ("#6A625C", "#9A918A", "#3E3833"), ("#35457F", "#5D70AE", "#202A52"), ("#AD9047", "#DCC47C", "#6E5526"), ("#707280", "#A9ACBA", "#41434E")
+BLADE, INNER, FACE, VISOR, NOSE, INK = ("#8C959F", "#DEE4EA", "#575D66"), ("#666B73", "#949AA2", "#444850"), "#747F95", ("#747F95", "#ACB6CA", "#464D5F"), "#23262E", "#14161C"
 Q = 1.147 / 507
 S = Sheet(670, 621, Q)
 HC, BIG = np.array([832.0, 272.0]), 1.3                       # the head is made larger about its nape
@@ -154,7 +155,7 @@ def add_cape(b, tree):
     far = [(0.0, MANED), (0.4, MANE), (0.8, MANE), (1, MANEL)]; near = [(0.0, MANED), (0.35, "#3A5EA2"), (0.7, "#4C72B8"), (1, MANEL)]
     # rows from the hem up, so that each lies over the one below: (X, Y) along the cape's side line, the reach out, the way
     for r, (row, L, w) in enumerate((
-            ([(690, 398, 60), (680, 380, 48), (674, 362, 31), (669, 350, 10)], 0.12, 0.08), ([(712, 372, 74), (700, 340, 50), (692, 318, 16)], 0.15, 0.066), ([(738, 340, 80), (724, 308, 54), (716, 288, 18)], 0.15, 0.066),
+            ([(684, 386, 46), (676, 368, 30), (669, 352, 10)], 0.12, 0.08), ([(712, 372, 74), (700, 340, 50), (692, 318, 16)], 0.15, 0.066), ([(738, 340, 80), (724, 308, 54), (716, 288, 18)], 0.15, 0.066),
             ([(766, 316, 80), (752, 280, 54), (744, 262, 18)], 0.15, 0.064), ([(790, 290, 70), (780, 254, 46), (772, 238, 16)], 0.14, 0.06), ([(815, 262, 58), (808, 240, 40), (802, 226, 14)], 0.11, 0.052))):
         for i, (X, Y, x) in enumerate(row):
             for s in (1, -1):
@@ -213,14 +214,6 @@ def add_plates(b, tree):
     band(b, "hcalf", H, (78, 180, 282), (60, 55, 60), (90, 91, 90), 0.009, 0.014, BLUE, D, True)
     band(b, "hgreave", H, (-86, 0, 86), (66, 61, 66), (90, 93, 90), 0.0135, 0.014, STEEL, D, True)
     band(b, "hcuff", H, (-105, 0, 105), (85, 80, 85), (92, 97, 92), 0.021, 0.02, STEEL, D, True, nu=13)
-    # over each haunch a great steel crescent that ends in a point above the back, a blue one behind it
-    flank = caster(tree, lambda X, Y: (S(X, Y, 130), np.array([-1.0, 0, 0])))
-    def hip(X, Y, l):
-        P = flank(X, Y, l); P[:, 0] = np.maximum(P[:, 0], (56 + 0.12 * np.clip(np.ravel(Y) - 380, 0, 80)) * Q + np.ravel(np.broadcast_to(l, np.shape(X)))); return P
-    lay = lambda nm, O, l, t: metal(b, nm, cutout(hip, O, l, 0.03, 22.0), t, "body", True)
-    lay("cuisse", [(549, 378), (560, 400), (580, 434), (586, 468), (580, 496), (558, 498), (560, 470), (546, 446), (536, 420), (537, 396)], 0.01, BLUE)
-    lay("hipblade", [(566, 338), (550, 370), (556, 394), (578, 430), (585, 465), (580, 498), (603, 494), (613, 456), (610, 425), (592, 396), (578, 368)], 0.021, STEEL)
-    rim(b, "hipline", hip, [(562, 360), (572, 394), (594, 430), (600, 462), (594, 490)], 0.0075, 0.023, STEEL, "body", True)
     # the saddle: one steel plate over the back, falling to a point on each flank
     band(b, "saddle", T, (-96, -70, -56, 0, 56, 70, 96), (46, 34, 27, 24, 27, 34, 46), (56, 48, 45, 44, 45, 48, 56), 0.005, 0.02, STEEL, "body", nu=21, nv=6)
     rim(b, "saddlerim", T, [(-96, 47), (-70, 34), (-56, 27), (0, 24), (56, 27), (70, 34), (96, 47)], 0.008, 0.007, STEEL, "body")
@@ -246,10 +239,10 @@ def add_blade(b):
     at = sheetblade(place, N, O, 0.021, 0.003, 17)
     def lay(nm, P, l, t):
         metal(b, nm, cutout(at, big(P) if len(P[0]) == 2 else P, l, 2 * l, 24.0), t, "head")
-    lay("blade", OUT, 1.0, STEEL)
+    lay("blade", OUT, 1.0, BLADE)
     field = [(636, 131), (700, 134), (757, 149), (812, 171), (862, 199), (902, 226), (884, 233), (872, 250), (846, 248), (826, 230), (820, 206), (800, 183), (766, 165), (724, 153), (690, 149), (668, 155), (654, 144)]
     lay("bladein", field, 1.13, INNER)
-    line = lambda i, L, wd, l=1.3: lay(f"bladeline{i}", so.stroke(L, wd), l, STEEL)
+    line = lambda i, L, wd, l=1.3: lay(f"bladeline{i}", so.stroke(L, wd), l, BLADE)
     line(0, [(796, 166), (822, 190), (836, 214), (840, 246)], 6); line(1, [(826, 179), (846, 202), (855, 224), (858, 248)], 6); line(2, [(852, 193), (858, 210), (872, 222), (900, 217)], 5.5); line(3, [(868, 246), (876, 234), (898, 226), (912, 226)], 5)
     line(4, [(690, 142), (742, 151), (790, 170), (812, 194)], 5)
 
@@ -260,10 +253,10 @@ def add_head(b, tree):
     metal(b, "cheek", cutout(side, O, 0.012, 0.03, 9.0), BLUE, "head", True); rim(b, "cheekrim", side, O, 0.0065, 0.013, IRON, "head", True, closed=True, straight=True)
     # the brows: a heavy plate over each eye that runs up into a point, and a second point behind it
     for i, (P, R) in enumerate(((((895, 271, 5), (884, 261, 17), (870, 250, 26), (854, 238, 31), (840, 220, 34)), (0.012, 0.0195, 0.021, 0.0165, 0.0015)), (((868, 250, 18), (858, 236, 20), (856, 218, 20)), (0.017, 0.0145, 0.0015)))):
-        metal(b, f"brow{i}", lick([hd(*p) for p in P], R, (0.5, 0.3, -1) if i == 0 else (1, 0, 0), 0.72), STEEL, "head", True)
+        metal(b, f"brow{i}", lick([hd(*p) for p in P], R, (0.5, 0.3, -1) if i == 0 else (1, 0, 0), 0.72), BLADE, "head", True)
     # the ears of steel, a long pair and a short, held out and back
     for i, (P, R) in enumerate(((((838, 256, 20), (816, 236, 36), (798, 219, 46), (784, 202, 52)), (0.024, 0.031, 0.024, 0.0015)), (((836, 270, 24), (818, 266, 42), (800, 256, 54), (786, 244, 60)), (0.016, 0.022, 0.017, 0.0015)))):
-        metal(b, f"ear{i}", lick([hd(*p) for p in P], R, (0.75, -0.35, 0.5), 0.5), STEEL, "head", True)
+        metal(b, f"ear{i}", lick([hd(*p) for p in P], R, (0.75, -0.35, 0.5), 0.5), BLADE, "head", True)
     # the muzzle: a dark nose, a deep line for the mouth, a ridge from brow to nose, points of iron under the lip
     front = caster(tree, lambda x, Y: (hd(920, Y, x) + (0, -0.15, 0), np.array([0, 1.0, 0])))
     b.add("nose", cutout(front, [(-9, 275), (9, 275), (10, 280), (4, 287), (-4, 287), (-10, 280)], 0.006, 0.02, 6.0), NOSE, "head", fuse=False, surface="skin")
@@ -271,30 +264,77 @@ def add_head(b, tree):
         Q_ = [np.array(tree.find_nearest(Vector(hd(*p) * (s, 1, 1)))[0]) for p in ((914, 294, 1), (911, 295, 10), (900, 299, 20), (888, 304, 25), (879, 309, 26))]
         b.add(f"mouth{s}", outward(tube(spline(Q_, n=14), np.interp(np.linspace(0, 1, 14), [0, 0.6, 1], [0.0045, 0.0045, 0.002]), seg=6, per=1)), NOSE, "head", fuse=False)
         for i, (X, Y, x) in enumerate(((900, 308, 7), (889, 311, 17))):
-            p = hd(X, Y, x * s); metal(b, f"beard{i}{s}", hull([p + (0.016, 0, 0.018), p + (-0.016, 0, 0.018), p + (0, -0.016, 0.014), p + (0, 0.02, 0.014), p + (0, -0.01, -0.044)]), STEEL, "head")
-    metal(b, "ridge", hull([hd(908, 274, 6), hd(908, 274, -6), hd(876, 258, 9), hd(876, 258, -9), hd(910, 269, 0), hd(878, 249, 0)]), STEEL, "head")
+            p = hd(X, Y, x * s); metal(b, f"beard{i}{s}", hull([p + (0.016, 0, 0.018), p + (-0.016, 0, 0.018), p + (0, -0.016, 0.014), p + (0, 0.02, 0.014), p + (0, -0.01, -0.044)]), VISOR, "head")
+    metal(b, "ridge", hull([hd(908, 274, 6), hd(908, 274, -6), hd(876, 258, 9), hd(876, 258, -9), hd(910, 269, 0), hd(878, 249, 0)]), VISOR, "head")
 
 
-TAILP = [(556, 396, 0), (524, 408, 6), (500, 440, 20), (484, 476, 38), (468, 504, 56), (448, 512, 74)]
+# --- the hindquarters ----------------------------------------------------------------------------------------------------
+HIPY, HIPX = (330, 360, 385, 410, 440, 470, 505, 540), (66, 68, 74, 84, 100, 115, 121, 118)       # how far out the shell over a haunch stands, down its height
+HIPC, HIPD = (578, 580, 582, 584, 584, 577, 563, 545), (58, 62, 66, 68, 66, 62, 54, 46)            # its middle line and its half depth, both in the sheet's pixels
+
+
+def haunch(X, Y, l=0.0):
+    """A smooth shell over the thigh and the hip, for the plates of the haunch: nothing of the skin's own dents shows in them."""
+    X, Y, l = (np.ravel(np.asarray(q, float)) for q in np.broadcast_arrays(X, Y, l))
+    def at(X, Y):
+        f = lambda T: np.interp(Y, HIPY, T); e = np.clip(np.abs((X - f(HIPC)) / f(HIPD)), 0, 0.985) ** 2.5; x = f(HIPX) * (1 - e) ** (1 / 2.5)
+        return np.stack([x * S.q, (S.x0 - X) * S.q * S.sign, (S.y0 - Y) * S.q], 1)
+    P = at(X, Y); N = np.cross(at(X, Y + 6) - at(X, Y - 6), at(X + 6, Y) - at(X - 6, Y)); N /= np.linalg.norm(N, axis=1, keepdims=True); N *= np.sign(N[:, :1] + 1e-9)
+    return P + N * l[:, None]
+
+
+def add_rump(b, tree):
+    # over each haunch a great steel crescent that ends in a point above the back, a broad blue one behind it: even nets between two curves
+    def plate(nm, Y, front, back, l, t, top):
+        c = lambda T: (lambda y: np.array(spline([(a, x, 0) for a, x in zip(Y, T)], n=80))[:, 1][np.clip(((np.ravel(y) - Y[0]) / (Y[-1] - Y[0]) * 79).round().astype(int), 0, 79)])
+        at = lambda u, v, l: haunch(v, u, np.where(np.ravel(l) < 0, np.ravel(np.broadcast_to(l, np.shape(u))) * smoothstep(top, top + 60, np.ravel(u)), np.ravel(np.broadcast_to(l, np.shape(u)))))
+        metal(b, nm, panel(at, Y[0], Y[-1], c(back), c(front), l, 0.03, 25, 7), t, "body", True)
+    plate("cuisse", (352, 380, 410, 440, 470, 500), (560, 568, 584, 592, 594, 584), (548, 538, 531, 530, 535, 546), 0.004, BLUE, 330)
+    plate("hipblade", (318, 350, 380, 410, 440, 470, 502), (561, 576, 598, 616, 624, 621, 606), (559, 552, 556, 568, 577, 580, 570), 0.015, STEEL, 318)
+    line = lambda y: np.interp(y, (346, 380, 410, 440, 470, 492), (563, 578, 594, 603, 603, 594)); y = np.linspace(346, 492, 14); rim(b, "hipline", haunch, list(zip(line(y), y)), 0.0075, 0.0165, STEEL, "body", True, taper=(0.3, 1, 1, 1, 0.3))
+    # the croup: one blue plate from the saddle to the tail, a line of gold round its hem
+    T = TRUNK.at(tree, 0.12); U = (-84, -58, -30, 0, 30, 58, 84)
+    band(b, "croup", T, U, (12, 8, 4, 1.5, 4, 8, 12), (31, 30, 29, 28.5, 29, 30, 31), 0.012, 0.024, BLUE, "body", nu=21, nv=6)
+    rim(b, "croupline", T, [(-86, 13), (-58, 8.5), (-30, 4.5), (0, 2), (30, 4.5), (58, 8.5), (86, 13)], 0.0085, 0.013, GOLD, "body")
+
+
+TAILP = [(560, 388, 0), (528, 390, 10), (499, 414, 36), (484, 452, 68), (472, 484, 100), (450, 492, 128)]
+TAILR = [25, 23, 21, 19, 16.5, 13]
 
 
 def add_tail(b):
-    P = [S(*p) for p in TAILP]; R = np.array([19, 16, 13.5, 12, 10.5, 8.5]) * Q
-    b.add("tail", outward(tube(P, R, seg=14, per=5)), HIDED, "tail", fuse=False)
-    L = spline(P, n=60); T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); r = np.interp(np.linspace(0, 1, 60), np.linspace(0, 1, 6), R)
-    for i, t in enumerate(np.linspace(0.03, 0.8, 7)):                                    # plates down its back, each over the next
-        j = int(t * 59); k = min(j + 11, 59); up = np.array([0.45, 0.75, 0.55]); u = unit(*(up - T[j] * (up @ T[j]))); v = unit(*(up - T[k] * (up @ T[k]))); a, c = np.cross(T[j], u), np.cross(T[k], v); g = 1.24 + 0.02 * (i % 2)
-        pts = [L[j] + u * r[j] * 1.1, L[j] + a * r[j] * g - u * r[j] * 0.5, L[j] - a * r[j] * g - u * r[j] * 0.5, L[k] + v * r[k] * 1.75, L[k] + c * r[k] * 1.3 - v * r[k] * 0.2, L[k] - c * r[k] * 1.3 - v * r[k] * 0.2, L[j], L[k]]
-        metal(b, f"tailplate{i}", hull(pts), STEEL, "tail")
-    # the scythe: it stands up from the tail's end in a plane both cameras see
-    e = L[-1]; ex, N = unit(0.8, 0.6, 0), unit(0.6, -0.8, 0); O = [(-34, 10), (-6, 14), (14, 20), (20, 4), (28, 22), (44, 42), (55, 72), (60, 104), (62, 122), (46, 98), (32, 72), (18, 52), (14, 40), (6, 42), (0, 28), (-14, 22)]; O = [(u, v - 14) for u, v in O]
-    at = sheetblade(lambda u, v: e + ex * u * Q + np.array([0, 0, v * Q]), N, O, 0.018, 0.003, 9); metal(b, "scythe", cutout(at, O, 1.0, 2.0, 9.0), STEEL, "tail")
+    P = [S(*p) for p in TAILP]; R = np.array(TAILR, float) * Q; n = 90
+    b.add("tail", outward(tube(P, R, seg=18, per=6)), HIDED, "tail", fuse=False)
+    L = spline(P, n=n); T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); r = np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(R)), R)
+    up = np.array([0.35, 0.75, 0.65]); A = up - T * (T @ up)[:, None]; A /= np.linalg.norm(A, axis=1, keepdims=True); B = np.cross(T, A); g = lambda M, t: np.stack([np.interp(np.ravel(t) * (n - 1), np.arange(n), M[:, i]) for i in range(M.shape[1])], 1)
+    K = 6; E = np.linspace(0.02, 0.965, K + 1)
+    for i in range(K):                                                                   # six broad plates down its back, each lying over the next
+        a, z = E[i], E[i + 1] + 0.035
+        def at(u, v, l, a=a, z=z):
+            u, v, l = (np.ravel(np.asarray(q, float)) for q in np.broadcast_arrays(u, v, l)); th = np.radians(u); t = np.clip(a + (z - a) * v, 0, 1)
+            return g(L, t) + (g(A, t) * np.cos(th)[:, None] + g(B, t) * np.sin(th)[:, None]) * (g(r[:, None], t)[:, 0] * (1.06 + 0.2 * v) + l)[:, None]
+        metal(b, f"tailplate{i}", panel(at, -112, 112, lambda u: np.zeros_like(u), lambda u: 1 - 0.3 * (np.abs(u) / 112) ** 1.6, 0.004, 0.014, 15, 5), STEEL, "tail")
+    # the scythe: a great blade that stands up from the tail's end over the back's height, in a plane both cameras see
+    e = L[-1]; ex, N = unit(0.85, 0.53, 0), unit(0.53, -0.85, 0); pl = lambda u, v: e + ex * u * Q + np.array([0, 0, v * Q])
+    blade = sabre([pl(*q) for q in ((-30, -8), (4, -6), (28, 12), (44, 36), (53, 64), (56, 94), (52, 126), (42, 158))], np.array([10, 19, 23, 23, 21, 18, 12, 0.6]) * Q, N, 0.02)
+    metal(b, "scythe", blade, STEEL, "tail")
+    for i, P in enumerate((((-6, 0), (-8, 24), (-22, 44)), ((22, 14), (14, 42), (0, 60)), ((24, 2), (44, -4), (62, -18)))):      # its barbs: two within, one below
+        metal(b, f"scythebarb{i}", sabre([pl(*q) for q in P], np.array([13, 9, 0.6]) * Q, N, 0.015), STEEL, "tail")
+
+
+def sabre(pts, wide, normal, thick, n=22):
+    """A curved blade in a plane (normal its side): a line and its half widths there, thick along a ridge, sharp at both edges."""
+    L = spline(pts, n=n); w = np.maximum(np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(wide)), wide), 0.001); N = np.array(normal, float); T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); A = np.cross(N, T); A /= np.linalg.norm(A, axis=1, keepdims=True)
+    prof = [(-1, 0), (-0.45, 0.62), (0.05, 1), (0.5, 0.6), (1, 0), (0.5, -0.6), (0.05, -1), (-0.45, -0.62)]; m = len(prof)
+    V = np.concatenate([[L[i] + A[i] * w[i] * a + N * min(thick, w[i] * 0.6) * h for a, h in prof] for i in range(n)])
+    F = [[i * m + j, i * m + (j + 1) % m, i * m + m + (j + 1) % m, i * m + m + j] for i in range(n - 1) for j in range(m)] + [list(range(m))[::-1], [(n - 1) * m + j for j in range(m)]]
+    return outward((V, F))
 
 
 def cobaltarch(src, out):
     k = Kit(src, coat="fur"); b = Bird(k)
     add_body(b); tree = b.skin(0.0125); whole = k.parts[:]; k.parts = [p for p in whole if not p["name"].startswith("cape")]; bare = b.skin(0.0125); k.parts = whole
-    add_cape(b, tree); add_plates(b, bare); add_pauldrons(b); add_blade(b); add_head(b, tree); add_tail(b)
+    add_cape(b, tree); add_plates(b, bare); add_rump(b, bare); add_pauldrons(b); add_blade(b); add_head(b, tree); add_tail(b)
     b.build(voxel=0.0125, smooth=4, band=0.008, wband=0.05)
     a, h = 0.0395, 0.0215; E = [so.Face(tree, hd(873, 266, 24), (0.6, -0.8, 0.05), s) for s in (1, -1)]
     shape = lambda g: [(x * a * g, y * h * g) for x, y in [(-1.1, -0.75), (-0.6, -0.1), (0.0, 0.35), (0.6, 0.75), (1.05, 0.95), (0.95, 0.1), (0.5, -0.6), (-0.1, -0.95), (-0.7, -1.0)]]
