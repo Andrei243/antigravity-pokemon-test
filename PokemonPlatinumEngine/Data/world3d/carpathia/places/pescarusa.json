@@ -12,7 +12,7 @@
     { "name": "pescarusa_casino_door", "at": [1432, 4, 931], "yaw": 180 },
     // Nicoleta's boat course (plan 46 · CP19; OpenWorld/BuoyCourse.cs): where the player is put down, afloat in her skiff off
     // the jetty's head, and where the camera looks as she speaks
-    { "name": "boat_start", "at": [1504.5, -1.1, 886], "yaw": 0 },
+    { "name": "boat_start", "at": [1504.5, -1.1, 886], "yaw": 25 },
     { "name": "jetty_head", "at": [1499, 4, 878], "yaw": 90 }
   ],
   "doors": [

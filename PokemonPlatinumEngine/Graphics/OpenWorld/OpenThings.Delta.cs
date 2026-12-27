@@ -125,7 +125,7 @@ internal static partial class OpenThings
 
     /// <summary>
     /// A buoy of the course (the origin on the water, its arrow along +x): a red float with a white band, an iron frame, a
-    /// lamp in it, alight on the buoy that is next, and over all a white arrow as long as a man is tall, shining on the lit one.
+    /// lamp in it, alight on the buoy that is next, and over all an arrow as long as a man is tall, white, or shining amber on the lit one.
     /// </summary>
     public static SdfModel BuoyModel(bool alight)
     {
@@ -142,7 +142,7 @@ internal static partial class OpenThings
         m.Torus(new Vector3(0, 1.05f, 0), 0.25f, 0.024f, Iron, 0, 0f, SurfaceMaterial.Metal);
         m.Sphere(new Vector3(0, 1.34f, 0), alight ? 0.20f : 0.16f, alight ? Lamp : LampOut, 0, 0f, alight ? SurfaceMaterial.Glow : SurfaceMaterial.Plastic);
         // The arrow
-        var tone = alight ? Rgb(255, 250, 236) : Rgb(196, 192, 182);
+        var tone = alight ? Rgb(255, 146, 38) : Rgb(228, 224, 212);
         var shine = alight ? SurfaceMaterial.Glow : SurfaceMaterial.Default;
         m.Cylinder(new Vector3(0, 1.80f, 0), 0.10f, 0.06f, 0.02f, Iron, 0, 0f, SurfaceMaterial.Metal);
         const float y = 2.16f, tip = 0.98f;
