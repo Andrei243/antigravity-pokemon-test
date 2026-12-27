@@ -1,0 +1,31 @@
+# Șindrilești, the wooden village of the north (plan 46 · CP23, its third sitting): Gavril, who paints the crosses of the
+# cemetery beside the church (monuments of sindrilesti.json) and reads out what one of them says. The gym's scripts are
+# Sindrilesti_Gym.txt's. The lines and the epitaphs are our own.
+
+
+script CrossPainter
+  faceto cross_painter player
+  speaker "Gavril"
+  say "Mind the wet blue. Every cross here is painted with whoever lies under it, at whatever they did best."
+  say "And underneath I write what they'd have said about it. The family pays for the wood. The truth they get for nothing."
+  choose "Which one shall I read you?" "The shepherd" "The weaver" "The baker" "The grandmother" "None, thank you"
+  if result == 0 goto Shepherd
+  if result == 1 goto Weaver
+  if result == 2 goto Baker
+  if result == 3 goto Grandmother
+  say "Another day, then. They aren't going anywhere."
+  end
+label Shepherd
+  say "'I am Nicolae, and I counted sheep for sixty years without once nodding off. Tell the flock I've stopped at last.'"
+  goto Laugh
+label Weaver
+  say "'I am Anuța. I wove every shirt you see on Sundays. If yours comes apart now, you will have to learn.'"
+  goto Laugh
+label Baker
+  say "'I am Maria, and I baked for the whole village. Vasile, two rows down, still owes me for nine loaves. He knows.'"
+  goto Laugh
+label Grandmother
+  say "'I am Sofia. I told tales under my plum tree until the tree fell asleep. The cat is waiting to hear how it ends.'"
+label Laugh
+  say "Go on, laugh. That's what they're for. A village that can laugh at the dark isn't afraid of the evening."
+  end

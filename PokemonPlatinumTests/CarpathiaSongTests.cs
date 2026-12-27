@@ -28,6 +28,22 @@ public class CarpathiaSongTests
         string? Of(string key) => areas.Single(a => a.Key == key).Music;
         foreach (var key in new[] { "carpathia_route_13", "carpathia_route_12", "fierbatoarea" }) Assert.Equal("carpathia/campia", Of(key));
         Assert.Equal("carpathia/portile_de_arama", Of("portile_de_arama"));
+        // The wooden north's three (CP23's third sitting): the village's with the roads to it, the old forest's, the monastery's
+        foreach (var key in new[] { "carpathia_route_7", "sindrilesti", "carpathia_route_8" }) Assert.Equal("carpathia/sindrilesti", Of(key));
+        Assert.Equal("carpathia/codrul_batran", Of("codrul_batran"));
+        Assert.Equal("carpathia/zugrava", Of("zugrava"));
+    }
+
+    [Theory]
+    [InlineData("carpathia/sindrilesti")]
+    [InlineData("carpathia/codrul_batran")]
+    [InlineData("carpathia/zugrava")]
+    public void ASongOfTheNorthHasANightOfItsOwnAndLoopsOnWholeBars(string id)
+    {
+        var song = MusicLibrary.Get(id)!;
+        Assert.True(song.HasNight, id);
+        Assert.Equal(4 * Song.TicksPerQuarter, song.LoopTick); // one bar before the loop
+        Assert.Equal(0, (song.EndTick - song.LoopTick) % (4 * Song.TicksPerQuarter));
     }
 
     [Theory]
