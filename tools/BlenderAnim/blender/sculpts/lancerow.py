@@ -5,12 +5,14 @@
 # a long thick neck in ragged feathers over a cream breast, a small glowering head behind a knobbed ring of shell from
 # which a lance of a beak runs out half as long as the bird is tall, a crimson crest swept back over the head into three
 # long plumes, great wings half open and hanging, tan at the arm, their long feathers near black and crossed by one pale
-# bar, a dark fan of a tail and bare clawed feet. The cut eyes and the feet are Spearow's (spearow.py). The game draws
-# it hovering: its feet are the export's lowest point (0.126), not the ground.
+# bar, a dark fan of a tail, feathered thighs over long bare shanks and big clawed feet. Its back is laid with rows of
+# feathers like tiles, dark at their roots. The cut eyes and the feet are Spearow's (spearow.py).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, slab, loop, torus, ribbon, srgb, inside, tri, unit, axes, on_ell, spline, outward, sibling, args
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, smoothstep, ell, tube, blade, slab, loop, torus, ribbon, srgb, inside, tri, unit, axes, on_ell, spline, outward, sibling, args
 
 sp = sibling("spearow_first")
 
@@ -19,7 +21,7 @@ DARK, DARK2, BAR = "#3A342B", "#2F2A23", "#DDD2AC"
 RED, RED_DARK, BONE, SHELL = "#B42C44", "#8E2036", "#E0D2B6", "#D3C19C"
 LEG, CLAW, INK = "#A68F79", "#7C6A58", "#1E1612"
 
-H, HR = np.array([0, -0.155, 0.9]), np.array([0.082, 0.1, 0.078])
+H, HR = np.array([0, -0.165, 0.982]), np.array([0.082, 0.1, 0.078])
 BEAK = unit(0, -0.9, -0.4)
 
 
@@ -40,6 +42,48 @@ def lock(base, d, length, w, t, up=(0, 0, 1.0), flick=0.12):
         F += [[1 + i * m + j, 1 + i * m + (j + 1) % m, 1 + (i + 1) * m + (j + 1) % m, 1 + (i + 1) * m + j] for j in range(m)]
     F += [[1 + 3 * m + j, 1 + 3 * m + (j + 1) % m, len(V) - 1] for j in range(m)]
     return outward((np.array(V), F))
+
+
+def skin(k, names, axis):
+    """How far the body reaches: skin(th, z) is the place on the named parts' outside at the height z, th round from the back."""
+    trees = [BVHTree.FromPolygons(np.asarray(p["V"]).tolist(), p["F"]) for p in k.parts if p["name"] in names]
+    def at(th, z):
+        d = np.array([math.sin(th), math.cos(th), 0.0]); c = np.array([axis[0], axis[1], z])
+        far = [h[3] for h in (t.ray_cast(Vector(c + d * 0.6), Vector(-d)) for t in trees) if h[0] is not None]
+        return c + d * (0.6 - min(far) if far else 0.02), d
+    return at
+
+
+def tiles(k, name, at, z, length, count, arc, bone, root, colour, tip, turn=0.0, lift=(0.002, 0.021), thick=0.0045, valley=0.66, nu=9, nv=8, mirror=False):
+    """
+    A row of feathers laid like tiles on a skin: one closed sheet from the height z down, `arc` degrees round the back,
+    its lower edge cut into `count` round points that stand a little off, dark at the roots and pale at the tips.
+    """
+    m = count * (nu - 1) + 1
+    u = np.linspace(-1, 1, m); f = np.linspace(0, count, m); q = 2 * np.abs(f - np.floor(f) - 0.5); q[-1] = 1.0            # 1 between two feathers, 0 on a shaft
+    L = length * (valley + (1 - valley) * (1 - q ** 1.9)) * (1 - 0.25 * u ** 4)
+    v = np.linspace(0, 1, nv)
+    P, N = np.zeros((m, nv, 3)), np.zeros((m, nv, 3))
+    for i in range(m):
+        th = math.radians(turn + arc / 2 * u[i])
+        for j in range(nv):
+            p, d = at(th, z - L[i] * v[j])
+            P[i, j], N[i, j] = p + d * (lift[0] + (lift[1] - lift[0]) * v[j] ** 1.3 + 0.004 * (1 - q[i] ** 2) * v[j]), d
+    h = thick * np.interp(v, [0, 0.7, 1], [1.0, 1.0, 0.45])[None, :, None]
+    V = np.vstack([(P + N * h).reshape(-1, 3), (P - N * h).reshape(-1, 3)]); o = m * nv; g = lambda i, j: i * nv + j; F = []
+    for i in range(m - 1):
+        for j in range(nv - 1):
+            F += [[g(i, j), g(i + 1, j), g(i + 1, j + 1), g(i, j + 1)], [o + g(i, j), o + g(i, j + 1), o + g(i + 1, j + 1), o + g(i + 1, j)]]
+        F += [[g(i, 0), o + g(i, 0), o + g(i + 1, 0), g(i + 1, 0)], [g(i, nv - 1), g(i + 1, nv - 1), o + g(i + 1, nv - 1), o + g(i, nv - 1)]]
+    for j in range(nv - 1):
+        F += [[g(0, j), g(0, j + 1), o + g(0, j + 1), o + g(0, j)], [g(m - 1, j), o + g(m - 1, j), o + g(m - 1, j + 1), g(m - 1, j + 1)]]
+    w = np.tile(v, m); e = np.repeat(q, nv)
+    c0, c1, c2 = srgb(root), srgb(colour), srgb(tip)
+    a, b = smoothstep(0.3, 0.62, w)[:, None], smoothstep(0.72, 0.95, w)[:, None]
+    C = (c0 * (1 - a) + c1 * a) * (1 - b) + c2 * b
+    dark = (0.75 * smoothstep(0.8, 1.0, e) * smoothstep(0.35, 0.6, w))[:, None]
+    C = C * (1 - dark) + c0 * dark
+    k.add(name, outward((V, F)), np.vstack([C, C]), bone, fuse=False, mirror=mirror)
 
 
 # --- the wings: each a hanging fan in one upright plane, swept so that its face looks half out, half ahead ---------------
@@ -106,11 +150,11 @@ def lancerow(src, out):
     k.add("breast", ell((0, -0.05, 0.56), (0.112, 0.112, 0.14), rot=(-10, 0, 0)), TAN, "body")
     k.add("belly", ell((0, -0.034, 0.495), (0.115, 0.118, 0.17), rot=(-14, 0, 0)), TAN, "body")
     k.add("back", ell((0, 0.05, 0.6), (0.105, 0.085, 0.11)), TAN, "body")
-    k.add("neck", tube([(0, -0.03, 0.62), (0, -0.075, 0.72), (0, -0.1, 0.8), (0, -0.125, 0.87)], [0.1, 0.082, 0.072, 0.07]), LIGHT, "head")
+    k.add("neck", tube([(0, -0.03, 0.62), (0, -0.07, 0.725), (0, -0.092, 0.82), (0, -0.115, 0.9), (0, -0.14, 0.96)], [0.1, 0.08, 0.068, 0.066, 0.068]), LIGHT, "head")
     k.add("head", ell(H, HR), LIGHT, "head")
 
     # brown down the back of the neck, cream on the breast under a ragged hem of the neck's feathers
-    k.paint(lambda P: inside((-P[:, 1] - 0.062 - 0.35 * np.clip(P[:, 2] - 0.72, 0, 0.2)) + 0.012 * tri(P[:, 2] * 16), 0.006) * (P[:, 2] > 0.6),
+    k.paint(lambda P: inside((-P[:, 1] - 0.062 - 0.27 * np.clip(P[:, 2] - 0.72, 0, 0.28)) + 0.012 * tri(P[:, 2] * 16), 0.006) * (P[:, 2] > 0.6),
             BACK, on=["neck", "head"])
     def cream(P):
         th = np.arctan2(P[:, 0], -(P[:, 1] - 0.03))
@@ -119,7 +163,7 @@ def lancerow(src, out):
         return inside(P[:, 2] - top, 0.004) * inside(np.abs(th) - side, 0.012) * (P[:, 2] > 0.33)
     k.paint(cream, CREAM, on=["body", "breast", "belly", "neck"])
     n = 0
-    for z, R, L, w, count, colour in ((0.665, 0.1, 0.11, 0.062, 11, LIGHT), (0.745, 0.082, 0.095, 0.052, 7, LIGHT)):
+    for z, R, L, w, count, colour in ((0.665, 0.1, 0.11, 0.062, 11, LIGHT), (0.765, 0.08, 0.105, 0.058, 8, LIGHT)):
         for i in range(count):
             th = (i - (count - 1) / 2) * (2 * math.pi / count)
             d0 = np.array([math.sin(th), -math.cos(th), 0])
@@ -129,9 +173,18 @@ def lancerow(src, out):
                   "body" if z < 0.7 else "head", fuse=False)
             n += 1
     # the shag of the nape, standing out behind
-    for i, (x, z, y) in enumerate(((0.03, 0.9, -0.075), (-0.03, 0.88, -0.07), (0.0, 0.84, -0.045), (0.045, 0.82, -0.05), (-0.045, 0.8, -0.045),
-                                   (0.02, 0.765, -0.015), (-0.03, 0.73, 0.0), (0.05, 0.72, -0.01))):
-        k.add(f"shag{i}", lock((x, y, z), (x * 6, 0.75, -0.9), 0.1, 0.062, 0.03, up=(x * 5, 1, 0.4), flick=0.2), BACK, "head", fuse=False)
+    for i, (x, z, y) in enumerate(((0.032, 0.985, -0.092), (-0.032, 0.965, -0.09), (0.0, 0.935, -0.07), (0.045, 0.9, -0.07), (-0.045, 0.875, -0.062), (0.01, 0.85, -0.04),
+                                   (0.045, 0.805, -0.04), (-0.045, 0.785, -0.036), (0.0, 0.755, -0.004), (0.05, 0.715, -0.01), (-0.05, 0.7, -0.008))):
+        k.add(f"shag{i}", lock((x, y, z), (x * 5, 0.5, -1.0), 0.115, 0.078, 0.032, up=(x * 5, 1, 0.4), flick=0.16), BACK, "head", fuse=False)
+    # the back, in five rows of feathers laid one over another like tiles, from the hem of the neck to the root of the tail
+    at = skin(k, ("body", "breast", "belly", "back", "neck"), (0, 0.0))
+    for i, (z, L, count, arc) in enumerate(((0.4, 0.125, 5, 150), (0.47, 0.13, 6, 176), (0.54, 0.13, 5, 170), (0.61, 0.13, 6, 176), (0.7, 0.15, 5, 170))):
+        tiles(k, f"back{i}", at, z, L, count, arc, "body", BACK, TAN, LIGHT)
+    def slope(th, z):                                   # from the neck out to the shoulders without a ledge
+        (a, d), (b, _), (p, _) = at(th, 0.785), at(th, 0.635), at(th, z)
+        t = (0.785 - z) / 0.15; q = a * (1 - t) + b * t
+        return (p if (p - q) @ d > 0 else np.array([q[0], q[1], z])), d
+    tiles(k, "cape", slope, 0.785, 0.15, 5, 190, "body", BACK, BACK, TAN, lift=(0.0, 0.026))
 
     # --- the lance: a knobbed ring of shell where it leaves the face, and the long straight beak ---------------------------
     B = H + BEAK * 0.088
@@ -141,10 +194,10 @@ def lancerow(src, out):
     k.add("groove", torus(B, BEAK, 0.051, 0.0195, seg=36), "#8F7B5E", "head", fuse=False, surface="shell")
     k.add("ring", loop([B + 0.051 * (math.cos(t) * a + math.sin(t) * b) for t in np.linspace(0, 2 * math.pi, m, endpoint=False)], knob,
                        seg=12, per=2), SHELL, "head", fuse=False, surface="shell")
-    k.add("lance", tube([B - BEAK * 0.03, B + BEAK * 0.03, B + BEAK * 0.2, B + BEAK * 0.4, B + BEAK * 0.56], [0.042, 0.038, 0.027, 0.0155, 0.002],
+    k.add("lance", tube([B - BEAK * 0.03, B + BEAK * 0.03, B + BEAK * 0.23, B + BEAK * 0.45, B + BEAK * 0.64], [0.042, 0.038, 0.027, 0.0155, 0.002],
                         seg=20), BONE, "head", fuse=False, surface="shell")
     # the line where its two halves meet, along both sides
-    k.add("seam", blade([B + BEAK * 0.03 + (0, 0, -0.012), B + BEAK * 0.2 + (0, 0, -0.008), B + BEAK * 0.36 + (0, 0, -0.004)], [0.0388, 0.0278, 0.0188],
+    k.add("seam", blade([B + BEAK * 0.03 + (0, 0, -0.012), B + BEAK * 0.23 + (0, 0, -0.008), B + BEAK * 0.41 + (0, 0, -0.004)], [0.0388, 0.0278, 0.0188],
                         np.cross(BEAK, (1, 0, 0)), 0.12), "#8F7B5E", "head", fuse=False, surface="shell")
 
     # --- the crest: a swept mass over the crown, running out into three long plumes ----------------------------------------
@@ -186,14 +239,14 @@ def lancerow(src, out):
         L = 0.31 - 0.02 * abs(i - 2)
         k.add(f"tail{i}", slab([(p[0], -p[1]) for p in quill((0, 0), 0, L, 0.075)], o, ex, ez, 0.02), DARK if i % 2 else DARK2, "tail", fuse=False)
 
-    # --- the legs: feathered thighs, bare shanks, clawed feet hanging at the export's lowest point -------------------------------
-    k.add("thigh", ell((0.075, -0.005, 0.38), (0.062, 0.075, 0.1)), TAN, "leg{s}", mirror=True)
-    k.add("knee", ell((0.08, -0.005, 0.305), (0.036, 0.042, 0.045)), TAN, "leg{s}", mirror=True)
-    for i, (dx, dy) in enumerate(((0.026, -0.012), (-0.018, -0.024), (0.004, 0.03))):
-        k.add(f"cuff{i}", lock((0.08 + dx, -0.005 + dy, 0.325), (dx * 4, dy * 4, -1), 0.075, 0.045, 0.028, up=(dx, dy, 0)), TAN, "leg{s}",
-              fuse=False, mirror=True)
+    # --- the legs: thighs in two rows of feathers with a ragged cuff, long bare shanks, big clawed feet ----------------------------
+    k.add("thigh", ell((0.08, -0.005, 0.375), (0.064, 0.08, 0.1)), TAN, "leg{s}", mirror=True)
+    k.add("knee", ell((0.086, 0.0, 0.29), (0.041, 0.048, 0.055)), TAN, "leg{s}", mirror=True)
+    round_ = skin(k, ("thighR", "kneeR"), (0.083, -0.002))
+    tiles(k, "thighlow", round_, 0.315, 0.1, 7, 359, "leg{s}", BACK, TAN, LIGHT, lift=(0.003, 0.012), valley=0.55, mirror=True)
+    tiles(k, "thightop", round_, 0.405, 0.125, 5, 270, "leg{s}", TAN, TAN, LIGHT, turn=75, lift=(0.0, 0.016), valley=0.55, mirror=True)
     for side in ((1, "R"), (-1, "L")):
-        sp.foot(k, side, (0.08, -0.005, 0.3), (0.095, -0.03, 0.158), 0.062, LEG, CLAW, r=0.021)
+        sp.foot(k, side, (0.088, 0.004, 0.27), (0.102, -0.03, 0.072), 0.08, LEG, CLAW, r=0.0215)
 
     # --- the eyes: white and narrow, glowering out from under the crest behind the ring -----------------------------------------
     look = sp.bird_eye(srgb("#F4F2EA"), srgb("#17100D"))

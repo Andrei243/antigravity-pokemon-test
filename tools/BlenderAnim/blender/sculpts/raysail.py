@@ -5,8 +5,9 @@
 # the night sky: violet above and lilac beneath, its wings broad at the root and swept to points, each point drawn out
 # into a long pale streamer that forks at its end; Mantine's paddles grown into two long horns that curve forward and
 # down; four-pointed stars and pale licks of light over its back; a long whip of a tail that ends in a small pale fan.
-# Its back is arched from the brow to the tail, and its wings with it, so that one slope of the stars is turned to each
-# of the game's two cameras; the wings are raised in a shallow V.
+# It is a broad diamond, its body domed and its wings arched, sloping down like a kite to the brow and to the tail, so that
+# one whole slope of the stars is turned to each of the game's two cameras; the wings dip at the shoulder and rise to
+# their points.
 # The skeleton: body (0, 0, 0.111), fin (0.12, 0, 0.111), tail (0, 0.16, 0.091), head (0, -0.1, 0.131).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -25,14 +26,14 @@ CREAM, BLUE, STREAM, STREAM2 = "#F8F0DC", "#BCD2EC", "#ECEBF8", "#BDD3EE"
 INK, RIM, IRIS, IRIS2 = "#1E1636", "#2E2154", "#7FA6C2", "#D6E6F0"
 
 X = [0, 0.06, 0.12, 0.2, 0.3, 0.4, 0.48, 0.53, 0.56]                                  # out along the wing, and there:
-LEAD = [-0.235, -0.225, -0.19, -0.16, -0.13, -0.075, 0.01, 0.105, 0.19]              # its leading edge
-TRAIL = [0.235, 0.232, 0.205, 0.195, 0.195, 0.205, 0.22, 0.228, 0.232]              # its trailing edge
-RISE = [0.125, 0.126, 0.131, 0.146, 0.18, 0.226, 0.27, 0.302, 0.325]                 # the height of its edges
-ARCH = [0.085, 0.085, 0.084, 0.085, 0.082, 0.068, 0.045, 0.024, 0.006]              # how far its middle stands over them
-HALF = [0.05, 0.048, 0.042, 0.034, 0.029, 0.026, 0.023, 0.021, 0.019]              # half its thickness
+LEAD = [-0.24, -0.235, -0.215, -0.2, -0.165, -0.095, 0.0, 0.1, 0.19]                 # its leading edge
+TRAIL = [0.285, 0.28, 0.265, 0.25, 0.24, 0.236, 0.236, 0.236, 0.234]                # its trailing edge
+RISE = [0.12, 0.12, 0.12, 0.122, 0.132, 0.165, 0.215, 0.258, 0.29]                   # the height of its edges
+ARCH = [0.205, 0.202, 0.19, 0.155, 0.122, 0.098, 0.068, 0.038, 0.006]               # how far its middle stands over them
+HALF = [0.05, 0.048, 0.044, 0.038, 0.034, 0.03, 0.026, 0.023, 0.019]               # half its thickness
 
 
-ORBIT, OR = np.array([0.147, -0.198, 0.164]), 0.05
+ORBIT, OR = np.array([0.147, -0.202, 0.158]), 0.045
 
 
 def at_x(table, x):
@@ -59,16 +60,16 @@ def slice_of(x0, x1, n):
 def add_ray(k):
     k.add("disc", slice_of(-0.17, 0.17, 21), VIOLET, "body")
     k.add("wing", slice_of(0.13, 0.56, 36), VIOLET, "fin{s}", mirror=True)
-    k.add("back", ell((0, 0.0, 0.175), (0.13, 0.225, 0.082)), VIOLET, "body")
-    k.add("throat", ell((0, -0.075, 0.12), (0.125, 0.165, 0.07)), LILAC, "body")
+    k.add("back", ell((0, 0.02, 0.21), (0.17, 0.225, 0.13)), VIOLET, "body")
+    k.add("throat", ell((0, -0.05, 0.13), (0.135, 0.185, 0.082)), LILAC, "body")
     k.add("brow", ell((0, -0.165, 0.158), (0.122, 0.085, 0.066)), VIOLET, "head")
     # the horns: thick at the corners of the head, curving forward, down and in
     k.add("horn", tube([(0.092, -0.18, 0.165), (0.118, -0.265, 0.158), (0.135, -0.345, 0.122), (0.13, -0.42, 0.07), (0.1, -0.48, 0.016)], [0.043, 0.034, 0.0275, 0.0205, 0.0085], seg=18), VIOLET, "head", mirror=True)
     # the swelling each eye sits in, outside the root of its horn
     k.add("orbit", ell(ORBIT, (OR, OR, OR)), VIOLET, "head", mirror=True)
     # two small fins at the root of the tail
-    k.add("finlet", tube([(0.05, 0.18, 0.18), (0.068, 0.24, 0.185), (0.082, 0.285, 0.205)], [0.035, 0.024, 0.0075]), VIOLET, "body", mirror=True)
-    k.add("tail", tube([(0, 0.16, 0.18), (0, 0.24, 0.165), (0.012, 0.32, 0.165), (0.045, 0.385, 0.182), (0.065, 0.46, 0.225), (0.07, 0.53, 0.285), (0.095, 0.595, 0.33)], [0.045, 0.03, 0.021, 0.0165, 0.0145, 0.0135, 0.013]), VIOLET, "tail")
+    k.add("finlet", tube([(0.05, 0.17, 0.25), (0.07, 0.245, 0.252), (0.098, 0.325, 0.298)], [0.038, 0.027, 0.0065]), VIOLET, "body", mirror=True)
+    k.add("tail", tube([(0, 0.18, 0.22), (0, 0.265, 0.17), (0.012, 0.33, 0.163), (0.045, 0.385, 0.182), (0.065, 0.46, 0.225), (0.07, 0.53, 0.285), (0.095, 0.595, 0.33)], [0.045, 0.03, 0.021, 0.0165, 0.0145, 0.0135, 0.013]), VIOLET, "tail")
 
     # lilac beneath, the line between them running along the edges and dipping round the face
     def under(P):
@@ -94,7 +95,18 @@ def snap(P):
 
 
 def surface(k, voxel, smooth):
-    P, F = k._fuse(voxel, smooth); snap(P)
+    """The ray as it will be built, its rim drawn into a clean line, to lay things on; the points are kept for the build."""
+    P, F = k._fuse(voxel, smooth)
+    E = np.array(sorted({(min(a, b), max(a, b)) for f in F for a, b in zip(f, f[1:] + f[:1])})); i = np.concatenate([E[:, 0], E[:, 1]]); j = np.concatenate([E[:, 1], E[:, 0]])
+    many = np.bincount(i, minlength=len(P))
+    a, b = at_x(LEAD, P[:, 0]), at_x(TRAIL, P[:, 0]); s = np.abs((P[:, 1] - (a + b) / 2) / ((b - a) / 2))
+    rim = (smoothstep(0.7, 0.9, s) * (1 - smoothstep(1.02, 1.12, s)) * smoothstep(0.1, 0.14, np.abs(P[:, 0]) + 0.2 * (P[:, 1] > 0.1) * (P[:, 2] < 0.2)))[:, None]
+    for _ in range(6):
+        snap(P)
+        for _ in range(12):
+            mean = np.stack([np.bincount(i, P[j, c], minlength=len(P)) for c in range(3)], 1) / many[:, None]
+            P = P + (mean - P) * 0.6 * rim
+    k.ray = P
     return BVHTree.FromPolygons(P.tolist(), F)
 
 
@@ -118,15 +130,15 @@ def laid(b, tree, name, pts, wide, stops, bone, d=(0, 0, -1), mirror=True, thick
 def add_lights(b, tree):
     """The stars over its back and wings, the licks of light between them, and a scatter of sparks."""
     k = b.k
-    licks = [([(0.035, -0.16, 0), (0.06, -0.1, 0), (0.05, -0.04, 0), (0.075, 0.03, 0), (0.06, 0.1, 0), (0.08, 0.17, 0)], [0.002, 0.0125, 0.0165, 0.012, 0.0095, 0.0015], [(0, CREAM), (0.5, CREAM), (1, BLUE)]),
+    licks = [([(0.055, -0.13, 0), (0.065, -0.085, 0), (0.05, -0.03, 0), (0.075, 0.03, 0), (0.06, 0.11, 0), (0.08, 0.19, 0)], [0.002, 0.015, 0.02, 0.016, 0.013, 0.0015], [(0, CREAM), (0.5, CREAM), (1, BLUE)]),
              ([(0.055, -0.045, 0), (0.1, -0.035, 0), (0.135, -0.075, 0), (0.175, -0.07, 0), (0.205, -0.1, 0)], [0.012, 0.0145, 0.011, 0.009, 0.0015], [(0, CREAM), (0.5, CREAM), (1, BLUE)]),
              ([(0.115, -0.045, 0), (0.14, 0.01, 0), (0.185, 0.03, 0), (0.2, 0.085, 0), (0.25, 0.11, 0)], [0.006, 0.0125, 0.0105, 0.0085, 0.0015], [(0, CREAM), (0.4, BLUE), (1, BLUE)]),
              ([(0.33, 0.08, 0), (0.36, 0.115, 0), (0.41, 0.115, 0)], [0.002, 0.0085, 0.0015], [(0, BLUE), (1, BLUE)])]
     for i, (P, w, c) in enumerate(licks):
         laid(b, tree, f"lick{i}", P, w, c, "body" if i < 2 else "fin{s}")
     star = polygon([(math.cos(a) * r, math.sin(a) * r) for a, r in zip(np.linspace(0, 2 * math.pi, 8, endpoint=False), [1, 0.36] * 4)])
-    stars = [(0.0, -0.105, 0.043, CREAM, 0.2, False), (0.0, 0.1, 0.034, BLUE, 0.3, False), (0.13, 0.115, 0.026, CREAM, 0.1, True), (0.245, -0.035, 0.036, CREAM, 0.3, True), (0.3, 0.125, 0.026, BLUE, 0.0, True),
-             (0.345, 0.015, 0.027, BLUE, 0.5, True), (0.43, 0.09, 0.024, CREAM, 0.2, True), (0.1, -0.13, 0.021, BLUE, 0.1, True)]
+    stars = [(0.0, -0.14, 0.056, CREAM, 0.2, False), (0.0, 0.16, 0.05, CREAM, 0.3, False), (0.19, 0.2, 0.036, BLUE, 0.1, True), (0.25, -0.07, 0.046, CREAM, 0.3, True), (0.3, 0.14, 0.038, CREAM, 0.0, True),
+             (0.355, 0.0, 0.034, BLUE, 0.5, True), (0.42, 0.172, 0.032, CREAM, 0.2, True), (0.44, 0.012, 0.027, CREAM, 0.4, True), (0.12, -0.145, 0.034, BLUE, 0.1, True)]
     for x, y, r, c, turn, pair in stars:
         for s in ((1, -1) if pair else (1,)):
             p, n = drop(tree, x * s, y); u = (math.sin(turn * s), math.cos(turn), 0.0)
@@ -142,10 +154,10 @@ def add_lights(b, tree):
 
 def add_streamers(b):
     """From each wing's point a long pale streamer, up and back over it, forked at its end."""
-    A = spline([(0.525, 0.15, 0.31), (0.545, 0.195, 0.36), (0.528, 0.25, 0.42), (0.48, 0.3, 0.452), (0.43, 0.345, 0.45), (0.395, 0.405, 0.468)], n=30)
+    A = spline([(0.525, 0.155, 0.275), (0.55, 0.2, 0.335), (0.532, 0.25, 0.41), (0.48, 0.3, 0.452), (0.43, 0.345, 0.45), (0.395, 0.405, 0.468)], n=30)
     ends = [([(0.375, 0.46, 0.505), (0.37, 0.51, 0.555), (0.335, 0.555, 0.585)], 0.0145), ([(0.352, 0.462, 0.482), (0.325, 0.515, 0.508), (0.28, 0.55, 0.508)], 0.0125)]
     f = (0.45, -0.72, 0.53)
-    w = np.interp(np.linspace(0, 1, 30), [0, 0.08, 0.3, 0.6, 1], [0.014, 0.021, 0.026, 0.024, 0.013])
+    w = np.interp(np.linspace(0, 1, 30), [0, 0.08, 0.3, 0.6, 1], [0.014, 0.024, 0.032, 0.029, 0.014])
     def tint(u, g, s):
         t = np.clip(0.5 + 0.9 * np.sin(u * 8.5 + 0.4) * g, 0, 1)[:, None]          # blue on one edge, then on the other: a ribbon that turns
         C = srgb("#F2F1FB") * (1 - t) + srgb("#9FBDE8") * t; q = (1 - smoothstep(0.0, 0.07, u))[:, None]
@@ -189,9 +201,9 @@ def eye(u, v):
 
 
 def add_eyes(k):
-    n = unit(0.55, -0.79, 0.28); p = ORBIT + n * OR
+    n = unit(0.55, -0.79, 0.22); p = ORBIT + n * OR
     E = [(steady(k, p * (s, 1, 1), n * (s, 1, 1), reach=0.0026), n * (s, 1, 1)) for s in (1, -1)]
-    k.eye_states(lambda st: lay_eyes(k, st, E, (0.037, 0.034), EYE, eye, VIOLET, RIM, rimwide=1.25, rings=24, segs=72))
+    k.eye_states(lambda st: lay_eyes(k, st, E, (0.031, 0.0275), EYE, eye, VIOLET, RIM, rimwide=1.25, rings=24, segs=72))
 
 
 def raysail(src, out):
@@ -203,7 +215,7 @@ def raysail(src, out):
     add_streamers(b)
     add_tailfan(b)
     def onto(P, W, bones):
-        snap(P)
+        P[:] = k.ray
         return W
     k.weigh = onto                                          # the kit's hook for a piece's weights is handed its points
     b.build(voxel=0.0072, smooth=6, band=0.006, wband=0.06)
