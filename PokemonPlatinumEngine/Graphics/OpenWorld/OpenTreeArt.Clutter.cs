@@ -22,7 +22,6 @@ internal static partial class OpenTreeArt
             case OpenClutterKind.Fern: Fern(b, 113, dark, Mix(light, Rgb(150, 206, 96), 0.4f)); break;
             case OpenClutterKind.Stones: foreach (var (x, z, r, s) in new[] { (0f, 0f, 0.26f, 3), (0.34f, 0.12f, 0.15f, 4), (-0.16f, 0.3f, 0.11f, 5) }) Stone(b, new Vector3(x, r * 0.35f, z), r, 0, s, Rgb(128, 122, 114), Rgb(190, 184, 172), Mix(dark, light, 0.4f)); break;
             case OpenClutterKind.SnowStones: foreach (var (x, z, r, s) in new[] { (0f, 0f, 0.32f, 6), (0.4f, 0.1f, 0.18f, 7) }) Stone(b, new Vector3(x, r * 0.35f, z), r, 0, s, Rgb(112, 118, 134), Rgb(236, 242, 252), Rgb(240, 246, 255)); break;
-            case OpenClutterKind.Crag: Stone(b, Vector3.Zero, 1f, 1, 8, Rgb(116, 108, 100), Rgb(186, 176, 160), Mix(dark, light, 0.55f)); break;
             case OpenClutterKind.Ivy: Ivy(b, 131, dark, light); break;
             case OpenClutterKind.Reeds: Reeds(b, 149); break;
             case OpenClutterKind.Mushrooms: Mushrooms(b, 163); break;
@@ -80,17 +79,33 @@ internal static partial class OpenTreeArt
     private static void Plate(MeshBuilder b, Vector3 a, Vector3 c, Vector3 d, Vector3 n, Color ca, Color cc, Color cd) =>
         b.Tri(a, c, d, Plain, Plain, Plain, n, n, n, ca, cc, cd);
 
-    // A round shrub of leaf cards, darker within; a blossom's colour strews it with flowers
+    // A shrub's three lobes, a large one and two that lean out of it, and how many of its cards each has
+    private static readonly (Vector3 Middle, Vector3 Radii, int Cards)[] lobes =
+    {
+        (new(0f, 0.37f, 0f), new(0.50f, 0.45f, 0.46f), 19), (new(0.40f, 0.24f, 0.13f), new(0.33f, 0.29f, 0.31f), 8), (new(-0.36f, 0.22f, -0.17f), new(0.31f, 0.27f, 0.30f), 8)
+    };
+
+    // A shrub of leaf cards in three lobes, darker within, closed round its foot by a skirt of them (strewn by chance alone
+    // some sides had none, and the lawn was seen through the bush); a blossom's colour strews it with flowers
     private static void Shrub(MeshBuilder b, int s, Color dark, Color light, Color? blossom)
     {
         var middle = new Vector3(0, 0.36f, 0);
-        var radii = new Vector3(0.58f, 0.46f, 0.52f);
-        for (int i = 0; i < 26; i++)
+        const int skirt = 10;
+        for (int i = 0; i < 35 + skirt; i++)
         {
+            int l = i < 19 ? 0 : i < 27 ? 1 : 2;
+            var lobe = lobes[l];
             float y = 0.95f - 1.25f * Rand(s, i, 1), ring = MathF.Sqrt(MathF.Max(0f, 1f - y * y)), a = i * 2.4f + Rand(s, i, 2);
             var way = new Vector3(ring * MathF.Cos(a), y, ring * MathF.Sin(a));
-            var at = middle + way * radii * (0.62f + 0.38f * Rand(s, i, 3));
-            float size = 0.24f + 0.10f * Rand(s, i, 4);
+            var at = lobe.Middle + way * lobe.Radii * (0.62f + 0.38f * Rand(s, i, 3));
+            float size = (l == 0 ? 0.24f : 0.19f) + 0.10f * Rand(s, i, 4);
+            if (i >= 35)
+            {
+                a = (i - 35 + 0.35f * Rand(s, i, 2)) * MathF.Tau / skirt;
+                way = Vector3.Normalize(new Vector3(MathF.Cos(a), -0.12f, MathF.Sin(a)));
+                at = new Vector3(MathF.Cos(a) * 0.46f, 0.15f, MathF.Sin(a) * 0.38f);
+                size = 0.21f + 0.05f * Rand(s, i, 4);
+            }
             var facing = Vector3.Normalize(way + new Vector3(Rand(s, i, 5) - 0.5f, Rand(s, i, 6) - 0.2f, Rand(s, i, 7) - 0.5f));
             var across = Vector3.Normalize(Vector3.Cross(facing, MathF.Abs(facing.Y) > 0.9f ? Vector3.UnitX : Vector3.UnitY)) * size;
             var up = Vector3.Normalize(Vector3.Cross(across, facing)) * size;
@@ -104,7 +119,8 @@ internal static partial class OpenTreeArt
         {
             float y = 0.95f - 0.95f * Rand(s, i, 21), ring = MathF.Sqrt(MathF.Max(0f, 1f - y * y)), a = i * 2.4f + Rand(s, i, 22);
             var way = new Vector3(ring * MathF.Cos(a), y, ring * MathF.Sin(a));
-            var at = middle + way * radii * 1.12f;
+            var lobe = lobes[i % 4 % 3];
+            var at = lobe.Middle + way * lobe.Radii * 1.18f;
             var x = Vector3.Normalize(Vector3.Cross(way, new Vector3(0.1f, 1f, 0.2f))) * 0.036f; var z = Vector3.Normalize(Vector3.Cross(x, way)) * 0.036f;
             var c = MeshBuilder.Sway(Mix(petal, Rgb(255, 255, 255), 0.35f * Rand(s, i, 23)), 0.14f);
             Plate(b, at - x, at + z, at + x, way, c, c, c); Plate(b, at - x, at + x, at - z, way, c, c, c);

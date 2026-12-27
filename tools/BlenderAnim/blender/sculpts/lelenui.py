@@ -1,11 +1,12 @@
 # Lelenui (No. 2786 of our own, from Tapu Lele) sculpted from nothing on the skeleton and clips of the game's own export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/lelenui.py -- <the export's Lelenui.glb> <out.glb>
 #
-# From its drawing: Tapu Lele risen out of its bud. The bud stands open behind it as a round rosy shell, and its halves have
-# grown into two tall plates like a butterfly's wings at either side, rose and wine under gold, two ringed eyes and a lilac
-# tear on each. Between them hovers a slender pale fairy: curling pink antlers with golden roots, finned ears, a flame on its
-# brow, long eyes of white light; the ring of four great feathers springs from two golden curls at its throat (the new
-# feature); a skirt of glowing pink scales in rows; below it a lilac tail drawn to a curled point.
+# From its drawing: Tapu Lele risen out of its bud. The bud stands open behind it as a round rosy shell, and its halves
+# have grown into two tall plates like a butterfly's wings at either side, rose and wine under gold, two ringed eyes and
+# a lilac tear on each, and the bud bears the same on its back. Between them hovers a slender pale fairy: curling pink
+# antlers with golden roots, finned ears, petals of hair over its crown and nape, a flame on its brow, long eyes of
+# white light; the ring of four great feathers springs from two golden curls at its throat (the new feature); a skirt of
+# glowing pink scales in rows; below it a lilac tail drawn to a curled point.
 # The skeleton: body (0, 0, 0.368), head (0, -0.023, 0.472), armR (0.034, -0.023, 0.449). The export hovers, 0.081 to 0.755.
 #
 # plume (a broad feather with torn barbs and marks on both faces) and Plate (a bowed shield whose ornaments are traced in the
@@ -163,8 +164,9 @@ def add_plates(b):
 
 
 def add_shell(b):
-    """The bud it rose from, open to the front behind it: rosy without, wine within, Tapu Lele's white diamond on its back."""
-    C, R = np.array([0, 0.066, 0.45]), np.array([0.149, 0.082, 0.184])
+    """The bud it rose from, open to the front behind it: rosy without, wine within, and on its back the plates' own pattern: a
+    wing of two lobes to each side of a lilac tear."""
+    C, R = np.array([0, 0.066, 0.462]), np.array([0.163, 0.086, 0.208])
     a = lambda u, v, l: C + np.stack([np.sin(v) * np.cos(u) * (R[0] + l), np.cos(v) * (R[1] + l), np.sin(v) * np.sin(u) * (R[2] + l)], -1)
     n, m = 40, 10; U, W = np.meshgrid(np.linspace(0, 2 * math.pi, n, endpoint=False), np.linspace(0.0, math.pi / 2, m)[1:], indexing="ij")
     def dome(l0, flip):
@@ -179,8 +181,20 @@ def add_shell(b):
     lip = [C + np.array([math.cos(q) * (R[0] - 0.006), -0.001, math.sin(q) * (R[2] - 0.006)]) for q in np.linspace(0, 2 * math.pi, 40, endpoint=False)]
     b.add("lip", loop(lip, 0.0125, seg=10, per=1), "#DFA5B8", "body", fuse=False, surface="shell")
     at = lambda u, v, l: np.stack([u, C[1] + R[1] * np.sqrt(np.clip(1 - (np.asarray(u) / R[0]) ** 2 - (np.asarray(v) / R[2]) ** 2, 0.02, 1)) + l, C[2] + v], -1)
-    for i, (P, col, l) in enumerate((([(0, 0.125), (0.062, 0.02), (0, -0.085), (-0.062, 0.02)], WINE, 0.004), ([(0, 0.09), (0.041, 0.02), (0, -0.05), (-0.041, 0.02)], "#E6D2DE", 0.0075), ([(0, 0.05), (0.02, 0.02), (0, -0.01), (-0.02, 0.02)], GOLD, 0.0105))):
-        b.add(f"diamond{i}", cutout(at, P, l, 0.007, 0.02), col, "body", fuse=False, surface="shell")
+    m = lambda P: [(u * R[0], v * R[2]) for u, v in P]; z = lambda V: (V[:, 2] - C[2]) / R[2]
+    def inlay(nm, P, l, col, tint=None, mirror=True, surface="shell", fine=0.05):
+        V, F = cutout(at, P, l, 0.008, fine); b.add(nm, (V, F), col, "body", tint=None if tint is None else ramp(z(V), tint), fuse=False, mirror=mirror, surface=surface)
+    wine, rose = [(-0.8, "#7A1E48"), (0, WINE), (0.8, "#98305C")], [(-0.8, "#A53E64"), (0, MID), (0.8, "#C2647A")]
+    inlay("fieldA", m(smooth([(0.075, 0.76), (0.3, 0.8), (0.58, 0.63), (0.79, 0.34), (0.83, 0.1), (0.66, 0.07), (0.42, 0.09), (0.22, 0.24), (0.1, 0.5)], 2)), 0.004, None, wine)
+    inlay("fieldB", m(smooth([(0.16, -0.24), (0.38, -0.1), (0.62, -0.08), (0.83, -0.08), (0.78, -0.36), (0.56, -0.64), (0.3, -0.81), (0.09, -0.82), (0.07, -0.56)], 2)), 0.004, None, wine)
+    inlay("roseA", m(smooth([(0.13, 0.7), (0.3, 0.72), (0.5, 0.6), (0.62, 0.42), (0.55, 0.22), (0.36, 0.2), (0.22, 0.36)], 2)), 0.007, None, rose)
+    inlay("roseB", m(smooth([(0.2, -0.36), (0.4, -0.2), (0.58, -0.28), (0.6, -0.46), (0.42, -0.64), (0.22, -0.7), (0.13, -0.56)], 2)), 0.007, None, rose)
+    for i, ((x, y), r) in enumerate((((0.385, 0.45), 0.034), ((0.36, -0.44), 0.029))):
+        q = (x * R[0], y * R[2]); inlay(f"backring{i}", ring(q, (r, r), 20), 0.0105, GOLD, surface="metal"); inlay(f"backpupil{i}", ring(q, (r * 0.6, r * 0.6), 14), 0.0135, "#741A42")
+    for i, (P, w) in enumerate((([(0.09, 0.58), (0.15, 0.32), (0.32, 0.13), (0.58, 0.12), (0.72, 0.28), (0.74, 0.42)], 0.0125), ([(0.1, -0.44), (0.2, -0.25), (0.4, -0.13), (0.6, -0.16), (0.72, -0.32)], 0.012), ([(0.13, -0.77), (0.36, -0.73), (0.56, -0.56), (0.67, -0.42)], 0.0095))):
+        inlay(f"backgold{i}", brush(m(P), w, 11), 0.0105, GOLD, surface="metal", fine=0.045)
+    inlay("backtear", m(smooth([(0, 0.36), (0.06, 0.2), (0.115, 0.03), (0.125, -0.1), (0.07, -0.21), (0, -0.24), (-0.07, -0.21), (-0.125, -0.1), (-0.115, 0.03), (-0.06, 0.2)], 2)), 0.0085, "#E3C2D6", mirror=False)
+    inlay("backtearin", m(smooth([(0, 0.2), (0.05, 0.05), (0.078, -0.07), (0.045, -0.155), (0, -0.175), (-0.045, -0.155), (-0.078, -0.07), (-0.05, 0.05)], 2)), 0.0115, None, [(-0.18, "#9E7CCB"), (0.2, "#D9C4F0")], mirror=False)
 
 
 def skirt(z):
@@ -262,6 +276,17 @@ def add_head(b):
     antler("low", [(0.03, -0.044, 0.672), (0.058, -0.036, 0.676), (0.078, -0.03, 0.69)], (0.068, -0.03, 0.704), 0.0145, 0.005, 1.2, 0.0072, -0.5, 1)
 
 
+def add_crest(b):
+    """Its hair: broad petals combed back from between the antlers over the crown and the nape, the outer ones' tips lifted clear."""
+    c, R = HC + (0, 0.004, 0.012), np.array([0.052, 0.05, 0.051])
+    for i, (side, f0, f1, w, lift) in enumerate(((62, 12, 88, 0.0165, 0.34), (38, 4, 104, 0.0185, 0.24), (17, -2, 112, 0.0185, 0.17), (0, -6, 96, 0.019, 0.26))):
+        for s in (1, -1) if side else (1,):
+            t = np.linspace(0, 1, 5); q = np.radians(f0 + (f1 - f0) * t); a = np.radians(side * (0.55 + 0.45 * smoothstep(0, 0.5, t))) * s
+            d = np.stack([np.sin(a), np.sin(q) * np.cos(a), np.cos(q) * np.cos(a)], 1); P = c + d * R * (np.array([0.97, 1.03, 1.07, 1.12, 1 + lift]) + 0.02 * (side < 20) + 0.03 * (side == 0))[:, None]
+            V, F = tube(P, [w * 0.5, w, w * 1.02, w * 0.7, 0.0012], seg=8, per=3); L = spline(P, n=40); k_ = ((V[:, None] - L[None]) ** 2).sum(2).argmin(1); n = L[k_] - c; n /= np.linalg.norm(n, axis=1, keepdims=True)
+            V = V - ((V - L[k_]) * n).sum(1)[:, None] * n * 0.5; b.add(f"crest{i}{s}", outward((V, F)), None, "head", tint=ramp(k_ / 39, [(0, "#A9709F"), (1, "#8F5C94")]), fuse=False, surface="skin")          # a mauve of its own: the shiny one's hair is dark where its antlers are pink
+
+
 def feather_tint(t, s):
     C = ramp(t, [(0, "#A899D8"), (0.2, "#C5B8E6"), (0.42, "#DDD0EC"), (0.66, "#EAB0DA"), (0.84, "#D79BDA"), (1, "#A986D2")])
     return C * (1 + 0.07 * np.sin(26 * t + 7 * np.abs(s)))[:, None] * (1 - 0.08 * np.abs(s))[:, None]
@@ -274,7 +299,7 @@ FMARKS = [(smooth(EYEDROP, 3), "#F06CC0", None), (smooth([(0.855 + (t - 0.855) *
 
 def lelenui(src, out):
     k = Kit(src, coat="skin"); b = Bird(k)
-    add_plates(b); add_shell(b); add_skirt(b); add_body(b); add_head(b)
+    add_plates(b); add_shell(b); add_skirt(b); add_body(b); add_head(b); add_crest(b)
     # The ring of four feathers
     plume(b, "upper", (0.034, -0.05, 0.556), (0.86, 0.06, 0.52), (0.42, -0.9, 0.1), 0.292, 0.053, feather_tint, FMARKS, up=(0.34, 0.68), dn=(0.42, 0.72), bow=0.06, curl=0.03)
     plume(b, "lower", (0.034, -0.056, 0.546), (0.97, -0.08, -0.12), (0.36, -0.9, 0.2), 0.268, 0.049, feather_tint, FMARKS, up=(0.36, 0.66), dn=(0.3, 0.7), bow=0.03, curl=-0.03)

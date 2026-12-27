@@ -42,6 +42,7 @@ public static class RegionCommand
         string? folder = null, outFolder = null, planDir = null, planArea = null, sectionDir = null, sectionArea = null;
         (int X, int Z)? onlyChunk = null;
         string? wildsDir = null;
+        var near = new List<(double X, double Z, double Reach)>();
         bool check = false, seams = false, swim = false, ride = false;
         string? walkDir = null, navDir = null, navArea = null;
         var navPaths = new List<((double X, double? Y, double Z) From, (double X, double? Y, double Z) To)>();
@@ -59,6 +60,10 @@ public static class RegionCommand
                 case "--chunk":
                     var c = args[++i].Split(',');
                     onlyChunk = (int.Parse(c[0], CultureInfo.InvariantCulture), int.Parse(c[1], CultureInfo.InvariantCulture));
+                    break;
+                case "--near":
+                    var n = args[++i].Split(',');
+                    near.Add((double.Parse(n[0], CultureInfo.InvariantCulture), double.Parse(n[1], CultureInfo.InvariantCulture), n.Length > 2 ? double.Parse(n[2], CultureInfo.InvariantCulture) : 96));
                     break;
                 case "--plan":
                     planDir = args[++i];
@@ -110,7 +115,8 @@ public static class RegionCommand
         if (description.World.Region != region && args[0] != description.World.Region)
             Console.WriteLine($"(the folder's world.json names the region {description.World.Region})");
 
-        Func<int, int, bool>? only = onlyChunk is { } oc ? (x, z) => x == oc.X && z == oc.Z : null;
+        Func<int, int, bool>? only = onlyChunk is { } oc ? (x, z) => x == oc.X && z == oc.Z
+            : near.Count > 0 ? (x, z) => near.Any(n => Math.Abs(x * 32 + 16 - n.X) <= n.Reach + 16 && Math.Abs(z * 32 + 16 - n.Z) <= n.Reach + 16) : null;
         if (onlyChunk is { } wanted && !RegionBake.ChunksOf(description.World).Contains(wanted))
         {
             Console.Error.WriteLine($"chunk {wanted.X},{wanted.Z} is not the region's"); return 2;
@@ -123,9 +129,26 @@ public static class RegionCommand
             description.ProposeSites = true;
             var wildLand = description.Land();
             if (wildLand.Wilds is not { } wilds) { Console.Error.WriteLine("--wilds: the region's world.json asks for none"); return 2; }
+            // With --near, the rule told metre by metre along a line east and one south of each place
+            if (near.Count > 0)
+            {
+                foreach (var (nx, nz, reach) in near) Console.WriteLine($"{nx:0},{nz:0} is {wilds.Way(nx, nz)}");
+                foreach (var (nx, nz, reach) in near)
+                    for (double t = -reach; t <= reach; t += reach < 9 ? reach / 8 : 3)
+                        Console.WriteLine($"{nx + t,7:0.0#},{nz,6:0.##} h {wildLand.Height(nx + t, nz),5:0.0} {wilds.Tell(nx + t, nz)}   | {nx,6:0.##},{nz + t,7:0.0#} h {wildLand.Height(nx, nz + t),5:0.0} {wilds.Tell(nx, nz + t)}");
+                return 0;
+            }
             string picture = Path.Combine(wildsDir, $"wilds_{region}.png");
             File.WriteAllText(Path.Combine(wildsDir, $"sites_{region}.txt"), wilds.Proposed);
             wilds.WriteGround(wildLand, Path.Combine(wildsDir, $"ground_{region}.bin"));
+            var (faces, shares) = wilds.Faces();
+            Pictures.Save(faces, Path.Combine(wildsDir, $"faces_{region}.png"));
+            Console.WriteLine(shares);
+            if (OpenNavMesh.Open(Path.Combine(folder, "baked")) is { } walked)
+            {
+                var (walkedTo, wrong) = wilds.Against(walked, description.World.Mount);
+                Console.WriteLine($"{walkedTo} polygons of the last bake are come to; {wrong.Count} of them on ground taken for wild{(wrong.Count > 0 ? ": " + string.Join("  ", wrong.Where((_, n) => n % Math.Max(1, wrong.Count / 8) == 0).Select(w => $"{w.X:0},{w.Y:0},{w.Z:0}")) : "")}");
+            }
             var (shown, lost) = wilds.Judge(wildLand, description.World.Mount);
             Pictures.Save(shown, picture);
             foreach (var (lx, lz) in lost.Take(12)) Console.WriteLine($"a way is shut: {lx:0}, {lz:0} was come to and is not");

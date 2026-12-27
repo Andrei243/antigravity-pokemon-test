@@ -7,7 +7,7 @@ using PokemonPlatinumEngine.OpenWorld;
 namespace PokemonPlatinumEngine.Graphics.OpenWorld;
 
 /// <summary>The kinds of undergrowth (style guide, "Open world", "Undergrowth"); a mesh each (<see cref="OpenTreeArt.Clutter"/>).</summary>
-internal enum OpenClutterKind { Bush, FlowerBush, GorseBush, SnowBush, Fern, Stones, SnowStones, Crag, Ivy, Reeds, Mushrooms, Log, Agave, DuneGrass }
+internal enum OpenClutterKind { Bush, FlowerBush, GorseBush, SnowBush, Fern, Stones, SnowStones, Ivy, Reeds, Mushrooms, Log, Agave, DuneGrass }
 
 /// <summary>A piece of undergrowth on an open map's ground.</summary>
 internal readonly record struct OpenClutterPiece(Vector3 At, OpenClutterKind Kind, float Yaw, float Scale);
@@ -40,6 +40,10 @@ internal static class OpenClutter
         { (OpenClutterKind.DuneGrass, 0.030f, 0.8f, 1.6f), (OpenClutterKind.Agave, 0.007f, 0.8f, 1.5f), (OpenClutterKind.Stones, 0.010f, 0.6f, 1.4f) };
     private static readonly (OpenClutterKind, float, float, float)[] snow =
         { (OpenClutterKind.SnowBush, 0.014f, 0.7f, 1.4f), (OpenClutterKind.SnowStones, 0.018f, 0.7f, 1.8f) };
+
+    // A hillside's, too steep to walk: bushes and ferns everywhere on it, so it is never a bare green ramp
+    private static readonly (OpenClutterKind, float, float, float)[] slope =
+        { (OpenClutterKind.Bush, 0.034f, 0.9f, 1.9f), (OpenClutterKind.Fern, 0.044f, 0.9f, 1.8f), (OpenClutterKind.GorseBush, 0.018f, 0.8f, 1.5f), (OpenClutterKind.FlowerBush, 0.010f, 0.8f, 1.3f), (OpenClutterKind.Stones, 0.012f, 0.8f, 2.0f) };
 
     /// <summary>The undergrowth of a chunk at its finest level; none at a thinned one.</summary>
     public static List<OpenClutterPiece> Of(BakedChunk chunk)
@@ -74,20 +78,17 @@ internal static class OpenClutter
 
             if (up is < 0.45f and > -0.25f)
             {
-                // A face: crags standing out of it and ivy hanging down it, neither on rock the mount climbs
+                // A face: ivy hanging down it, never on rock the mount climbs
                 if (cover is not (OpenCover.Rock or OpenCover.RockDark)) continue;
                 var n = cross / (2f * area);
                 float outward = MathF.Atan2(n.X, n.Z);
-                if (roll < 0.0016f) pieces.Add(new OpenClutterPiece(at - n * 0.5f, OpenClutterKind.Crag, yaw, 0.7f + 1.1f * share));
-                else
-                {
-                    float ivy = Drift(at.X + at.Y * 0.31f, at.Z - at.Y * 0.47f, 11f, 0x77u) - 0.60f;
-                    if (ivy > 0f && roll < 0.0016f + 0.13f * ivy) pieces.Add(new OpenClutterPiece(at + n * 0.05f, OpenClutterKind.Ivy, outward, 0.55f + 2.2f * MathF.Min(0.4f, ivy) + 0.6f * share));
-                }
+                float ivy = Drift(at.X + at.Y * 0.31f, at.Z - at.Y * 0.47f, 11f, 0x77u) - 0.60f;
+                if (ivy > 0f && roll < 0.13f * ivy) pieces.Add(new OpenClutterPiece(at + n * 0.05f, OpenClutterKind.Ivy, outward, 0.55f + 2.2f * MathF.Min(0.4f, ivy) + 0.6f * share));
                 continue;
             }
-            if (up < 0.80f) continue;
-            var table = cover switch
+            bool steep = up < 0.76f;
+            if (up < 0.50f || steep && cover is not (OpenCover.Grass or OpenCover.GrassLight or OpenCover.GrassDeep or OpenCover.Highland)) continue;
+            var table = steep ? slope : cover switch
             {
                 OpenCover.Grass or OpenCover.GrassLight => grass,
                 OpenCover.GrassDeep => deep,
@@ -104,7 +105,7 @@ internal static class OpenClutter
                 if (roll < 0.16f) pieces.Add(new OpenClutterPiece(at - new Vector3(0, 0.05f, 0), OpenClutterKind.Reeds, yaw, 0.7f + 0.6f * share));
                 continue;
             }
-            float drift = Drift(at.X, at.Z, Thicket, 0x33u), much = 0.06f + 1.5f * Math.Clamp((drift - 0.56f) / 0.2f, 0f, 1f), sum = 0f;
+            float drift = Drift(at.X, at.Z, Thicket, 0x33u), much = (steep ? 0.45f : 0.06f) + 1.5f * Math.Clamp((drift - 0.56f) / 0.2f, 0f, 1f), sum = 0f;
             foreach (var (kind, density, least, most) in table)
             {
                 sum += density * much;
@@ -118,6 +119,25 @@ internal static class OpenClutter
 
     /// <summary>How large a piece is drawn at a distance from the eye.</summary>
     public static float Shown(float distance) => distance >= Reach ? 0f : Math.Clamp((Reach - distance) / Fade, 0f, 1f);
+
+    /// <summary>
+    /// What stands between the camera and the player bows out of the way: a bush, a log or an agave whose middle comes
+    /// within a metre and a bit of the line from the one to the other shrinks into the ground, whole again as it is passed.
+    /// </summary>
+    public static float Aside(in OpenClutterPiece piece, Vector3 eye, Vector3 feet)
+    {
+        if (piece.Kind is not (OpenClutterKind.Bush or OpenClutterKind.FlowerBush or OpenClutterKind.GorseBush or OpenClutterKind.SnowBush or OpenClutterKind.Agave or OpenClutterKind.Reeds or OpenClutterKind.Log)) return 1f;
+        float ax = feet.X - eye.X, az = feet.Z - eye.Z, along = ax * ax + az * az;
+        // (past the player's feet, or with the camera straight overhead, it hides nobody)
+        if (along < 0.25f || along > 400f) return 1f;
+        float t = ((piece.At.X - eye.X) * ax + (piece.At.Z - eye.Z) * az) / along;
+        if (t is < -0.15f or > 0.97f) return 1f;
+        float off = MathF.Sqrt((piece.At.X - eye.X - ax * t) * (piece.At.X - eye.X - ax * t) + (piece.At.Z - eye.Z - az * t) * (piece.At.Z - eye.Z - az * t));
+        float wide = 0.55f * piece.Scale, s = Math.Clamp((off - wide) / 0.7f, 0f, 1f);
+        // Eased along the line too, so none leaps up as the player passes it
+        float end = Math.Clamp((t - 0.85f) / 0.12f, 0f, 1f);
+        return MathF.Max(s * s * (3f - 2f * s), end);
+    }
 
     /// <summary>A smooth noise of the place, nought to one, a hill of it some <paramref name="wide"/> metres across: where a thicket or a cliff's ivy gathers and how it thins to its edge.</summary>
     private static float Drift(float x, float z, float wide, uint salt)

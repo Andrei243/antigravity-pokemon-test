@@ -352,8 +352,21 @@ public class OpenRendererTests
             var uv = surface.Uvs[t * 3];
             Assert.Equal(uv, surface.Uvs[t * 3 + 1]);
             Assert.Equal(uv, surface.Uvs[t * 3 + 2]);
-            Assert.Equal((OpenCoverArt.SlotOf(chunk.Covers[ia]), OpenCoverArt.SlotOf(chunk.Covers[ib]), OpenCoverArt.SlotOf(chunk.Covers[ic])), OpenTerrainMesh.SlotsOf(uv));
-            Assert.Equal(OpenTerrainMesh.Corners, new[] { surface.Colours[t * 3], surface.Colours[t * 3 + 1], surface.Colours[t * 3 + 2] });
+            if (surface.Colours[t * 3].A == 255)
+            {
+                Assert.Equal((OpenCoverArt.SlotOf(chunk.Covers[ia]), OpenCoverArt.SlotOf(chunk.Covers[ib]), OpenCoverArt.SlotOf(chunk.Covers[ic])), OpenTerrainMesh.SlotsOf(uv));
+                Assert.Equal(OpenTerrainMesh.Corners, new[] { surface.Colours[t * 3], surface.Colours[t * 3 + 1], surface.Colours[t * 3 + 2] });
+            }
+            else
+            {
+                // Where another cover is near, the corners carry how much of each of the three they are, and it comes to one
+                for (int k = 0; k < 3; k++)
+                {
+                    var share = surface.Colours[t * 3 + k];
+                    Assert.Equal(0, share.A);
+                    Assert.InRange(share.R + share.G + share.B, 253, 257);
+                }
+            }
             Assert.Equal(chunk.Positions[ia * 3] / 1000f, surface.Positions[t * 3].X, 4);
             Assert.Equal(chunk.Positions[ib * 3 + 1] / 1000f, surface.Positions[t * 3 + 1].Y, 4);
         }

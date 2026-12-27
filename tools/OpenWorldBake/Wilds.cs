@@ -17,6 +17,9 @@ public sealed class Wilds
     /// <summary>How much a metre along the ground may rise and still count as come to: steeper than anything walked (40° is 0.84).</summary>
     const double Climb = 1.2;
 
+    /// <summary>How much a metre a face rises on both its sides: a little over what is walked, so ground that is climbed by no one bounds what is come to, whichever way it lies along the raster.</summary>
+    const double FaceIs = 0.9;
+
     /// <summary>How far a metre along may fall and still count as come to: off a cliff higher than that nobody is meant to go, so a town on a height gives no claim to the hills under it.</summary>
     const double Drop = 2.5;
 
@@ -42,6 +45,12 @@ public sealed class Wilds
     readonly float[] spur;     // how far, in metres, a spur may stand out over the floor there
     readonly float[] lift;     // how much of the ridges' rise
     readonly float[] dry;      // nought on water, one some metres from it
+    readonly float[] depthIn;  // how deep the wild is round about, up to 26 m off: how far a slope may run back
+    readonly float[] soft;     // how much a face there may be a hillside or stand in ledges: nought by a fall, on climbed rock and where the region wants its crags
+    readonly float[] under;    // the floors' height round about, eased: how much a saddle may take
+    readonly float[] step;     // the highest floor within some metres: a wall between two places stands over it
+    readonly float[] still;    // how far from rock that is climbed
+    readonly double hills;     // the share of the faces that are green hillsides
     readonly bool[]? shut;     // where the flood doesn't go
     readonly double rise, gullies;
 
@@ -50,6 +59,8 @@ public sealed class Wilds
 
     public Wilds(TerrainWorld land, RegionDescription description, double rise, double gullies, bool propose = false)
     {
+        var asked = description.World.Wilds ?? new WildsFile();
+        hills = asked.Hills;
         this.rise = rise; this.gullies = gullies;
         x0 = land.MinX; z0 = land.MinZ;
         width = (int)(land.ChunksX * land.ChunkSize / Cell) + 1;
@@ -58,6 +69,7 @@ public sealed class Wilds
         var climbable = new bool[width * depth];
         var kept = new bool[width * depth];
         var wet = new bool[width * depth];
+        ground = height;
         bool mount = description.World.Mount;
         lowFace = mount ? 3.2 : 1.6;
         Parallel.For(0, depth, j =>
@@ -92,7 +104,7 @@ public sealed class Wilds
         var (outside, nearest) = Distances(come);
         floor = new float[come.Length];
         for (int k = 0; k < come.Length; k++) floor[k] = height[nearest[k]];
-        var (inside, _) = Distances(come.Select(c => !c).ToArray());
+        var (inside, wall) = Distances(come.Select(c => !c).ToArray());
         away = new float[come.Length];
         for (int k = 0; k < come.Length; k++) away[k] = come[k] ? 0.5f - inside[k] : outside[k] - 0.5f;
 
@@ -119,6 +131,32 @@ public sealed class Wilds
         // A wall between two places is never cut: how deep the wild is within some metres says how much may be
         var deep = Largest(outside, 14);
         var broad = Largest(outside, 26);
+        depthIn = broad;
+        under = Blurred(floor, 24);
+        step = Blurred(Largest(floor, 10), 4);
+
+        // What must keep the land round it as drawn: rock that is climbed alone. The floors' own things, roads and zones
+        // need nothing more (a zone's polygon runs up the hills beside it): no face is moved onto ground that is come to
+        var (toStill, _) = Distances(climbable);
+        still = toStill;
+        var crags = new bool[width * depth];
+        foreach (var area in description.World.Areas.Where(a => asked.Crags.Contains(a.Key)))
+        {
+            var polygon = area.Polygon.Select(p => new P2(p[0], p[1])).ToList();
+            var (ax0, az0, ax1, az1) = Flat.Bounds(polygon);
+            for (int j = Math.Max(0, (int)(az0 - z0)); j <= Math.Min(depth - 1, (int)(az1 - z0)); j++)
+                for (int i = Math.Max(0, (int)(ax0 - x0)); i <= Math.Min(width - 1, (int)(ax1 - x0)); i++)
+                    if (Flat.Inside(polygon, x0 + i, z0 + j)) crags[j * width + i] = true;
+        }
+        foreach (var (fx, fz) in falls)
+        {
+            int i = (int)Math.Round(fx - x0), j = (int)Math.Round(fz - z0);
+            for (int dj = -14; dj <= 14; dj++)
+                for (int di = -14; di <= 14; di++)
+                    if (i + di >= 0 && j + dj >= 0 && i + di < width && j + dj < depth && di * di + dj * dj <= 196) crags[(j + dj) * width + i + di] = true;
+        }
+        var toCrags = Distances(crags).Away;
+        soft = new float[come.Length];
         bay = new float[come.Length];
         cut = new float[come.Length]; lift = new float[come.Length];
         var room = new float[come.Length];
@@ -143,12 +181,23 @@ public sealed class Wilds
                     room[k] = (float)(clear * Math.Clamp(roomy[k] - Passage, 0, 22) * Noise.SmoothStep(6, 17, toKept[k]) * Noise.SmoothStep(3, 12, toNarrow[k]));
                 else
                 {
-                    cut[k] = (float)(Noise.SmoothStep(7, 13, deep[k]) * clear * Noise.SmoothStep(4, 11, toKept[k]));
+                    double still = Noise.SmoothStep(4, 11, hills > 0 ? toStill[k] : toKept[k]);
+                    cut[k] = (float)(Noise.SmoothStep(7, 13, deep[k]) * clear * still);
+                    soft[k] = (float)(clear * still * Noise.SmoothStep(14, 30, toCrags[k]));
                     bay[k] = (float)(11 * Noise.SmoothStep(15, 26, broad[k]) * Noise.SmoothStep(9, 20, near) * Noise.SmoothStep(6, 16, toKept[k]));
-                    lift[k] = (float)(Noise.SmoothStep(3, 12, nearTop) * Noise.SmoothStep(3, 24, toKept[k]));
+                    lift[k] = (float)(Noise.SmoothStep(3, 12, nearTop) * Noise.SmoothStep(3, hills > 0 ? 12 : 24, hills > 0 ? toStill[k] : toKept[k]));
                 }
             }
         });
+        // A spur that stands out over a floor is made as the hill behind it is: with its gullies, its ledges or its green
+        // lean, and its broken top (without them it was a smooth drum with a flat lid)
+        if (hills > 0)
+            for (int k = 0; k < come.Length; k++)
+                if (come[k] && inside[k] <= 16)
+                {
+                    int w = wall[k];
+                    (cut[k], soft[k], lift[k], depthIn[k]) = (cut[w], soft[w], lift[w], Math.Max(depthIn[w], broad[k]));
+                }
         // (the wild side of a face goes by what its floor allows, or a spur would stand off its own hill)
         for (int k = 0; k < come.Length; k++) if (!come[k]) room[k] = room[nearest[k]];
         spur = Blurred(room, 3);
@@ -193,6 +242,7 @@ public sealed class Wilds
                 foreach (var p in map.People) At(p.Home);
                 foreach (var s in map.Solids) Box(s.Min, s.Max);
                 foreach (var m in map.Monuments) Box(m.Box.Min, m.Box.Max);
+                foreach (var a in map.AirSpots) if (a.Kind == OpenAirKind.Waterfall) falls.Add((a.At.MetresX, a.At.MetresZ));
                 foreach (var zone in map.Zones)
                 {
                     var polygon = zone.Polygon.Select(p => new P2(p.X / 1000.0, p.Z / 1000.0)).ToList();
@@ -212,8 +262,18 @@ public sealed class Wilds
     {
         var come = new bool[h.Length];
         var queue = new Queue<int>();
-        void Take(int k) { if (!come[k]) { come[k] = true; queue.Enqueue(k); } }
+        void Take(int k, int from = -1) { if (!come[k]) { come[k] = true; if (note) cameFrom[k] = from; queue.Enqueue(k); } }
+        if (note) cameFrom = new int[h.Length];
         foreach (int k in seeds) { if (note) began.Add(k); Take(k); }
+        // Ground that is a face whichever way it is crossed: steeper than anything walked on both its sides, so its foot and
+        // its rim, level on one of them, are none. Going by the steps alone the flood went up every face that doesn't lie
+        // along the raster, a little at a time along its slant, and a region of such hills was come to whole
+        bool Face(int k, int i, int j)
+        {
+            if (i < 1 || j < 1 || i >= width - 1 || j >= depth - 1) return false;
+            double gx = Math.Min(Math.Abs(h[k + 1] - h[k]), Math.Abs(h[k] - h[k - 1])), gz = Math.Min(Math.Abs(h[k + width] - h[k]), Math.Abs(h[k] - h[k - width]));
+            return gx * gx + gz * gz > FaceIs * FaceIs;
+        }
         bool Level(int i, int j)
         {
             if (i < 1 || j < 1 || i >= width - 1 || j >= depth - 1) return false;
@@ -232,7 +292,8 @@ public sealed class Wilds
                     int n = nj * width + ni;
                     if (come[n] || shut?[n] == true) continue;
                     double run = di != 0 && dj != 0 ? 1.4142135623730951 : 1;
-                    if (h[n] - h[k] <= Climb * run && h[k] - h[n] <= Drop || climbable[n] || climbable[k]) Take(n);
+                    if (climbable[n] || climbable[k]) { Take(n, k); continue; }
+                    if (h[n] - h[k] <= Climb * run && h[k] - h[n] <= Drop && (h[k] - h[n] > 0.5 * run || !Face(n, ni, nj))) Take(n, k);
                 }
             if (!mount) continue;
             for (int dj = -LeapCells; dj <= LeapCells; dj++)
@@ -241,7 +302,7 @@ public sealed class Wilds
                     int ni = i + di, nj = j + dj;
                     if (ni < 0 || nj < 0 || ni >= width || nj >= depth) continue;
                     int n = nj * width + ni;
-                    if (!come[n] && Math.Abs(h[n] - h[k]) <= Leap && Level(ni, nj)) Take(n);
+                    if (!come[n] && Math.Abs(h[n] - h[k]) <= Leap && Level(ni, nj)) Take(n, k);
                 }
         }
         return come;
@@ -398,6 +459,118 @@ public sealed class Wilds
     }
 
     readonly List<int> began = new();
+    readonly float[] ground;                                // the land's height as it was drawn
+    int[] cameFrom = Array.Empty<int>();                    // which column the flood came to each from
+    readonly List<(double X, double Z)> falls = new();     // the pools under waterfalls: their cliffs stay cliffs
+
+    /// <summary>
+    /// How much of a green hillside the face at a column is, nought for a cliff: broad stretches of it, some sixty metres
+    /// each, by the region's share, where the hill behind is deep enough to lean back.
+    /// </summary>
+    public double Hillside(double x, double z)
+    {
+        if (hills <= 0) return 0;
+        double wave = 0.75 * Noise.Smooth(x / 62, z / 62, 90) + 0.25 * Noise.Smooth(x / 23, z / 23, 92), over = 0.70 - 0.42 * hills;
+        double fx = (x - x0) / Cell, fz = (z - z0) / Cell;
+        return Noise.SmoothStep(over - 0.05, over + 0.05, wave) * Read(soft, fx, fz) * Noise.SmoothStep(7.5, 12, Read(depthIn, fx, fz));
+    }
+
+    /// <summary>The land the rule knows, in metres.</summary>
+    public (double X0, double Z0, double X1, double Z1) Bounds => (x0, z0, x0 + (width - 1) * Cell, z0 + (depth - 1) * Cell);
+
+    /// <summary>How far a column lies from rock that is climbed.</summary>
+    public double FromKept(double x, double z) => Read(still, (x - x0) / Cell, (z - z0) / Cell);
+
+    /// <summary>The height of the floors round about a column.</summary>
+    public double Floor(double x, double z) => Read(under, (x - x0) / Cell, (z - z0) / Cell);
+
+    /// <summary>Which faces are what, from above, and their shares: green a hillside, yellow in ledges, brown a crag with its gullies, red left as drawn, orange a wall between two floors a body comes to; over it the floors, pale.</summary>
+    public (PokemonPlatinumEngine.Graphics.PixelCanvas Picture, string Shares) Faces()
+    {
+        var canvas = new PokemonPlatinumEngine.Graphics.PixelCanvas(width, depth);
+        var many = new int[4];
+        for (int j = 0; j < depth; j++)
+            for (int i = 0; i < width; i++)
+            {
+                int k = j * width + i;
+                double x = x0 + i * Cell, z = z0 + j * Cell;
+                bool face = away[k] is > 0 and < 5 && top[k] - floor[k] > lowFace;
+                int kind = !face ? -1 : cut[k] < 0.3 ? 3 : Hillside(x, z) > 0.4 ? 0 : soft[k] > 0.5 && Noise.Smooth(x / 41, z / 41, 93) > 0.48 && top[k] - floor[k] > 11 ? 1 : 2;
+                if (kind >= 0) many[kind]++;
+                canvas.SetRaw(i, j, kind switch
+                {
+                    0 => new Raylib_cs.Color(60, 200, 70, 255), 1 => new Raylib_cs.Color(240, 220, 60, 255), 2 => new Raylib_cs.Color(150, 105, 70, 255), 3 => new Raylib_cs.Color(230, 40, 40, 255),
+                    _ => away[k] <= 0 ? new Raylib_cs.Color(214, 224, 206, 255) : new Raylib_cs.Color(96, 118, 92, 255)
+                });
+            }
+        double all = Math.Max(1, many.Sum());
+        return (canvas, $"faces: {many[0] / all:0%} hillsides, {many[1] / all:0%} in ledges, {many[2] / all:0%} crags, {many[3] / all:0%} left as drawn");
+    }
+
+    /// <summary>
+    /// The rule held to the navigation mesh of the region's last bake: how many of the polygons a body comes to on foot (or
+    /// mounted, but not gliding) from where the flood began lie on ground the rule takes for wild, and where the first
+    /// ones are. A drop onto a hill's back is none: nobody is meant there.
+    /// </summary>
+    public (int Come, List<(double X, double Y, double Z)> Wrong) Against(OpenNavMesh nav, bool mount)
+    {
+        var allowed = OpenNavMesh.Allowed(mount ? MovementGrants.Swim | MovementGrants.HighJump | MovementGrants.Climb : MovementGrants.Swim, mount);
+        var seen = new bool[nav.Polygons.Count]; var queue = new Queue<int>();
+        foreach (int k in began.Where((_, n) => n % 9 == 0))
+            if (nav.PolygonAt(new OpenPos(Mm.Of(x0 + k % width), Mm.Of(floor[k] + 0.1), Mm.Of(z0 + k / width))) is { } p && !seen[p]) { seen[p] = true; queue.Enqueue(p); }
+        while (queue.Count > 0)
+        {
+            int at = queue.Dequeue();
+            foreach (int l in nav.LinksFrom(at))
+            {
+                var link = nav.Links[l];
+                if ((link.Flags & ~allowed) != 0 || (link.Flags & (OpenNavFlags.Drop | OpenNavFlags.Glide)) != 0 || seen[link.To]) continue;
+                seen[link.To] = true; queue.Enqueue(link.To);
+            }
+        }
+        var wrong = new List<(double, double, double)>();
+        int come = 0;
+        foreach (var p in nav.Polygons)
+        {
+            if (!seen[p.Id]) continue;
+            come++;
+            double x = p.Hub.MetresX, y = p.Hub.MetresY, z = p.Hub.MetresZ;
+            // (a cave's floor lies under the wild and is none of its business)
+            if (Away(x, z) > 1.5 && y > Read(floor, (x - x0) / Cell, (z - z0) / Cell) - 1 && y > Read(top, (x - x0) / Cell, (z - z0) / Cell) - 3) wrong.Add((x, y, z));
+        }
+        return (come, wrong);
+    }
+
+    /// <summary>
+    /// How a column that counts as come to was come to, back to where the flood began: each place on the way where it rose
+    /// or fell by a storey, the last first. A wall's top that is kept as drawn though nobody is meant there tells here
+    /// which ramp or which thing left standing let the flood up.
+    /// </summary>
+    public string Way(double x, double z)
+    {
+        int k = (int)Math.Round((z - z0) / Cell) * width + (int)Math.Round((x - x0) / Cell);
+        if (away[k] > 0) return "never come to";
+        var said = new List<string>();
+        double told = double.NaN;
+        while (true)
+        {
+            bool last = cameFrom[k] < 0;
+            if (double.IsNaN(told) || last || Math.Abs(ground[k] - told) >= 4) { told = ground[k]; said.Add($"{x0 + k % width:0},{z0 + k / width:0} at {told:0.0}"); }
+            if (last || said.Count > 14) break;
+            k = cameFrom[k];
+        }
+        return "come to by " + string.Join(" < ", said);
+    }
+
+    /// <summary>What the rule makes of a column, for whoever looks for why a face came out as it did.</summary>
+    public string Tell(double x, double z)
+    {
+        double fx = (x - x0) / Cell, fz = (z - z0) / Cell;
+        return $"away {Read(away, fx, fz),5:0.0} floor {Read(floor, fx, fz),5:0.0} top {Read(top, fx, fz),5:0.0} back {Read(back, fx, fz),5:0.0} cut {Read(cut, fx, fz):0.00} soft {Read(soft, fx, fz):0.00} deep {Read(depthIn, fx, fz),4:0} lift {Read(lift, fx, fz):0.00} hill {Hillside(x, z):0.00}";
+    }
+
+    /// <summary>How far a column lies from the ground come to, in metres: below nought on it.</summary>
+    public double Away(double x, double z) => Read(away, (x - x0) / Cell, (z - z0) / Cell);
 
     double Read(float[] a, double fx, double fz)
     {
@@ -413,12 +586,35 @@ public sealed class Wilds
     /// <summary>The land's height at a column once it is made wild; <paramref name="h"/> itself wherever a body must come.</summary>
     public double Apply(double x, double z, double h)
     {
+        // The cliff a waterfall comes down stands sheer as it was drawn, a notch in the broken skyline: over ledges and
+        // a slope the water ran sideways between two falls
+        double sheer = 1;
+        foreach (var (fx, fz) in falls)
+        {
+            double dx = x - fx, dz = z - fz, d2 = dx * dx + dz * dz;
+            if (d2 < Sheer * Sheer) sheer = Math.Min(sheer, Noise.SmoothStep(Sheer * 0.6, Sheer, Math.Sqrt(d2)));
+        }
+        return sheer <= 0 ? h : h + (Made(x, z, h) - h) * sheer;
+    }
+
+    /// <summary>How far from the middle of its pool a waterfall's cliff is left as drawn, in metres; whole to three fifths of it.</summary>
+    const double Sheer = 26;
+
+    double Made(double x, double z, double h)
+    {
         double fx = (x - x0) / Cell, fz = (z - z0) / Cell;
         double d = Read(away, fx, fz);
         if (d < -26) return h;
         double land = Read(dry, fx, fz), drawn = h;
         if (land <= 0) return h;
         double room = Read(spur, fx, fz);
+        // A drawn wall begins between the last column come to and the first that isn't: left there, its foot stood as a
+        // fin half a metre thick and as tall as a person before the slope that took the wall's place
+        if (d > -0.9 && d <= 1)
+        {
+            double foot = Read(floor, fx, fz) + 0.2, over = Read(top, fx, fz) - foot;
+            if (h > foot) h += (foot - h) * Math.Max(Read(cut, fx, fz), Noise.SmoothStep(0.5, 3, room)) * Noise.SmoothStep(lowFace, lowFace + FullFace, over) * Noise.SmoothStep(-0.9, -0.4, d) * land;
+        }
         // How far a spur stands out over the floor here: broad ones a valley winds between, small ones on them
         double stands = room < 0.5 ? 0 : room * (0.8 * Noise.SmoothStep(0.3, 0.72, Noise.Smooth(x / 34, z / 34, 70)) + 0.2 * Noise.Smooth(x / 9, z / 9, 79));
         double s = d + stands;
@@ -427,7 +623,17 @@ public sealed class Wilds
         // Behind the face the hill is its own height; at the face, and on a spur, that of the land just behind it
         double high = hill + (h - hill) * Noise.SmoothStep(3, 8, d);
         high += (Read(back, fx, fz) - high) * Noise.SmoothStep(8, 20, d);
-        double face = high - low;
+        double free = Read(lift, fx, fz);
+        if (hills > 0 && free > 0)
+        {
+            // Saddles: here and there the whole hill sinks by a third of what it stands over the floors, and the land
+            // behind it is seen through the gap
+            double saddle = free * Noise.SmoothStep(0.60, 0.80, Noise.Smooth(x / 52, z / 52, 91));
+            double sunk = saddle * 0.36 * Math.Max(0, high - Read(under, fx, fz) - 9);
+            high -= sunk;
+            if (d > 8) h -= sunk;
+        }
+        double face = high - low, hillside = Hillside(x, z), run = Math.Min(face / 1.12, Read(depthIn, fx, fz) - 2.5);
 
         // Gullies and buttresses: the face stands back from its foot by a few metres here and not there, down to level
         // ground at the mouth of a gully, and leans more or less
@@ -438,22 +644,35 @@ public sealed class Wilds
         {
             double g = 0.62 * Crest(x / 17, z / 17, 71) + 0.38 * Crest(x / 7.5, z / 7.5, 72);
             double opens = Read(bay, fx, fz) * Noise.SmoothStep(0.55, 0.85, Noise.Smooth(x / 34, z / 34, 80));
-            double back = 0.9 + (cuts * gullies * Noise.SmoothStep(0.45, 0.95, g) + opens) * Noise.SmoothStep(-1, 3, d);
-            double lean = 1.9 + 0.2 * face * Noise.Smooth(x / 23, z / 23, 73);
-            h += may * (low + face * Noise.SmoothStep(back - 0.6, back + lean, s) - h);
+            double back = 0.9 + (cuts * gullies * Noise.SmoothStep(0.45, 0.95, g) + opens) * Noise.SmoothStep(-1, 3, d + (hills > 0 ? stands * 0.7 : 0));
+            double lean = 1.9 + 0.2 * face * Noise.Smooth(x / 23, z / 23, 73), up1 = Noise.SmoothStep(back - 0.6, back + lean, s);
+            // Ledges: a high face climbs in two to four steps with a strip of grass on each, a little higher here and lower there
+            double steps = Math.Floor(face / 5.5);
+            double ledges = steps < 2 ? 0 : Read(soft, fx, fz) * Math.Min(1, hills * 2) * Noise.SmoothStep(0.44, 0.52, Noise.Smooth(x / 41, z / 41, 93)) * Noise.SmoothStep(7, 11, Read(depthIn, fx, fz));
+            if (ledges > 0)
+            {
+                steps = Math.Min(4, steps);
+                double t = Math.Clamp((s - back + 0.6) / Math.Min(2.2 + 0.42 * face, Math.Max(3, Read(depthIn, fx, fz) - 1.5)), 0, 1) + 0.13 * (Noise.Smooth(x / 15, z / 15, 94) - 0.5) * Noise.SmoothStep(0, 3, s);
+                double q = Math.Clamp(t, 0, 0.9999) * steps, i = Math.Floor(q);
+                up1 += (Math.Clamp((i + Noise.SmoothStep(0, 0.42, q - i) * 0.96 + 0.04 * (q - i)) / steps, 0, 1) - up1) * ledges;
+            }
+            // A hillside: the face leans back at some fifty degrees, green where rock was, its foot bent by the same gullies
+            if (hillside > 0 && run > 2) up1 += (Noise.SmoothStep(-0.6, run, s - (back - 0.9) * 0.7) - up1) * hillside;
+            h += may * (low + face * up1 - h);
         }
         else if (d > 8) h = high;
+        // (what stands on a hill's back stands behind its slope)
+        double behindSlope = may > 0 && run > 2 ? hillside * run : 0;
 
         // Ridges over the backs, higher the further in, so the land beyond a place ends in a broken skyline
-        double free = Read(lift, fx, fz);
         // A broken crown along the top of every face, a thin wall's too
-        double crown = free * Noise.SmoothStep(1.5, 6, s) * Noise.SmoothStep(0.5, 4, d + stands * 0.5);
+        double crown = free * Noise.SmoothStep(1.5, 6, s - behindSlope * 0.8) * Noise.SmoothStep(0.5, 4, d + stands * 0.5);
         if (crown > 0)
         {
             double c = Crest(x / 21, z / 21, 81), n = Noise.Smooth(x / 7, z / 7, 82);
             h += crown * rise * 0.36 * (c * c * c * (0.55 + 0.45 * n) + 0.12 * n) * Noise.SmoothStep(lowFace, lowFace + 6, Math.Max(face, d > 8 ? 9 : 0));
         }
-        double up = free * Noise.SmoothStep(4, 40, d);
+        double up = free * Noise.SmoothStep(4 + behindSlope * 0.8, 40 + behindSlope * 0.8, d);
         if (up > 0)
         {
             double wx = x / 46 + 0.6 * Noise.Smooth(x / 30, z / 30, 75), wz = z / 46 + 0.6 * Noise.Smooth(x / 30, z / 30, 76);
@@ -462,6 +681,15 @@ public sealed class Wilds
             double seen = 1 - Noise.SmoothStep(60, 100, d);
             mid = 0.5 + (mid - 0.5) * seen; small = 0.5 + (small - 0.5) * seen;
             h += up * rise * (big * big * (0.7 + 0.3 * mid) + 0.22 * mid + 0.1 * small);
+        }
+        // A wall too thin to be a hill (some fourteen metres and less through, between two places): its top is torn, in
+        // gaps that take over half of what it stands over the higher floor beside it and teeth between them
+        double thin = d <= 0 || hills <= 0 ? 0 : free * Noise.SmoothStep(1.4, 2.8, Read(depthIn, fx, fz)) * (1 - Noise.SmoothStep(8, 12, Read(depthIn, fx, fz)));
+        double stand = Read(step, fx, fz) + 5;
+        if (thin > 0 && h > stand)
+        {
+            double over = h - stand, tooth = Crest(x / 11, z / 11, 96);
+            h = stand + over * (1 - thin * 0.62 * Noise.SmoothStep(0.38, 0.74, Noise.Smooth(x / 14, z / 14, 95))) + thin * Math.Min(7, over * 0.5) * tooth * tooth * Noise.SmoothStep(0.8, 2.6, d);
         }
         return drawn + (h - drawn) * land;
     }

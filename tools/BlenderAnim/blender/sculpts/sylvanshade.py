@@ -8,7 +8,7 @@
 # first thing to be seen. In a knot of the trunk, under the crown, a black hollow with three red eyes. Long arms with
 # clawed hands of five twigs hang at its sides; moss, ivy and shelves of fungus grow on it.
 # The skeleton: body (0, 0, 0.456), armR/armL (+-0.084, 0, 0.576), legR/legL (+-0.063, 0, 0.24); no head bone, so the crown,
-# the canopy and the eyes are the body's. The drawing's 1000 pixels are one unit here: px() turns its places into the model's.
+# the canopy and the eyes are the body's. crown() turns the drawing's own pixels into places of the canopy.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
@@ -23,16 +23,10 @@ states = sibling("raitenko").states
 
 BARK, BARKLT, BARKDK, BARKINK = "#424138", "#5E5E50", "#2B2A25", "#1B1B17"
 MOSS, MOSSDK, IVY = "#55683A", "#3F4F2A", "#2F5244"
-WISP, WISPLT, WISPDK = "#74C48C", "#A9E6B8", "#3C7E54"
+WISP, WISPLT, WISPDK = "#5FAE7C", "#8ED2A2", "#34704C"
 FUNGUS, FUNGUSDK = "#8A7868", "#5E5147"
 HOLE, RED, REDLT, REDDK, PUPIL = "#0E0C0C", "#EE2B30", "#FF6E62", "#A3141C", "#2A0406"
 VOXEL = 0.0078
-
-
-def px(x, y, d=0.0):
-    """A place of the drawing (its pixels), d in front of (below nought) or behind the trunk's plane."""
-    x = (x - 600) / 1000.0
-    return np.array([x * (1 + (WIDE - 1) * smoothstep(0.03, 0.15, abs(x))), d * 1.15, (975 - y) / 1000.0])
 
 
 # ==== the trunk: strands wound round a core =======================================================================================
@@ -41,7 +35,6 @@ RS = [0.15, 0.118, 0.1, 0.088, 0.074, 0.067, 0.078, 0.084, 0.078, 0.05]
 XS = [0.0, 0.0, 0.0, 0.002, 0.004, 0.0, -0.004, 0.0, 0.0, 0.0]
 YS = [0.02, 0.018, 0.014, 0.01, 0.006, 0.004, 0.0, 0.0, 0.004, 0.01]
 STRANDS = 7
-WIDE = 1.3                 # the canopy is set wider than the drawing has it: seen from the three-quarter it is foreshortened
 
 
 def strand_at(i, z):
@@ -69,7 +62,7 @@ def add_trunk(b):
                                [0.016, 0.022, 0.022, 0.019, 0.02, 0.018, 0.017, 0.01], seg=12, per=4), BARK, "body")
     b.add("shoulders", tube([(-0.105, 0.0, 0.565), (0, 0.012, 0.6), (0.105, 0.0, 0.565)], [0.042, 0.05, 0.042], seg=14), BARK, "body")
     # the train's mass behind: a dark skirt of root sloping to the ground, back and to +X
-    b.add("train", tube([(0.0, 0.05, 0.3), (0.03, 0.1, 0.18), (0.08, 0.18, 0.085), (0.13, 0.26, 0.042), (0.17, 0.33, 0.026)], [0.05, 0.07, 0.058, 0.034, 0.016], seg=16), BARKDK, "root")
+    b.add("train", tube([(0.0, 0.045, 0.3), (0.045, 0.085, 0.18), (0.115, 0.15, 0.08), (0.19, 0.215, 0.036), (0.25, 0.265, 0.016)], [0.05, 0.068, 0.056, 0.03, 0.012], seg=16), BARKDK, "root")
     gap = lambda P: bark(P)[0]
     up = lambda P: P[:, 1] < 0.12
     b.paint(lambda P: inside(gap(P) - 0.42, 0.16) * up(P) * (P[:, 2] < 0.71), BARKDK, on=["strand", "core"])
@@ -94,38 +87,34 @@ def bough(b, name, pts, radii, bone, seed=0, n=22, seg=9, moss=0.0, tip=True, ri
 
 
 # ==== the canopy ==================================================================================================================
-# each bough: its places in the drawing with how far back each lies, its root's thickness, its forks (from which place, to where)
-BOUGHS = [
-    ([(590, 345, 0), (505, 268, 0.0), (400, 272, 0.02), (330, 226, 0.03), (285, 236, 0.03), (244, 226, 0.03)], 0.034, [(2, [(330, 292, 0.05), (290, 300, 0.07)])]),
-    ([(590, 320, 0.02), (485, 238, 0.07), (400, 200, 0.12), (345, 172, 0.15), (306, 138, 0.16)], 0.031, [(1, [(420, 170, 0.12), (404, 142, 0.14)])]),
-    ([(585, 310, -0.02), (520, 225, -0.06), (468, 162, -0.09), (430, 116, -0.1), (394, 104, -0.1)], 0.03, [(1, [(480, 150, -0.03), (468, 104, -0.02)])]),
-    ([(590, 300, 0.0), (530, 190, 0.0), (500, 120, 0.01), (520, 82, 0.02), (556, 44, 0.02)], 0.03, [(2, [(490, 90, 0.05), (492, 62, 0.06)])]),
-    ([(590, 385, 0), (505, 318, -0.05), (420, 318, -0.08), (355, 338, -0.09), (306, 324, -0.09)], 0.03, [(1, [(440, 290, -0.1), (404, 296, -0.12)])]),
-    ([(605, 300, 0.05), (572, 200, 0.12), (585, 150, 0.15), (578, 104, 0.16)], 0.027, [(1, [(555, 170, 0.17), (548, 132, 0.2)])]),
-    ([(620, 310, -0.03), (640, 220, -0.07), (690, 160, -0.08), (655, 112, -0.08), (616, 76, -0.08)], 0.029, [(1, [(640, 160, -0.1), (612, 130, -0.11)])]),
-    ([(620, 310, 0.02), (690, 205, 0.05), (712, 130, 0.07), (750, 80, 0.08)], 0.03, [(1, [(745, 150, 0.1), (752, 112, 0.12)])]),
-    ([(620, 320, 0.02), (720, 222, 0.1), (768, 165, 0.14), (806, 125, 0.16)], 0.031, [(1, [(790, 205, 0.16), (826, 178, 0.18)])]),
-    ([(615, 330, 0.0), (735, 255, 0.0), (815, 212, 0.01), (846, 146, 0.01)], 0.032, [(1, [(790, 262, 0.05), (872, 236, 0.07)])]),
-    ([(615, 350, 0.0), (715, 290, -0.05), (790, 292, -0.07), (842, 266, -0.08), (880, 268, -0.08)], 0.031, [(2, [(830, 312, -0.1), (856, 322, -0.11)])]),
-    ([(615, 388, 0), (700, 322, 0.05), (762, 346, 0.09), (815, 334, 0.11), (862, 330, 0.12)], 0.03, [(1, [(770, 312, 0.12), (800, 316, 0.14)])]),
-]
-# each curtain of moss: its bough (and its fork, or none), from where to where along it, how long, its seed
-WISPS = [(0, 0.62, 0.98, 0.16, 1), (0, 0.24, 0.44, 0.15, 2), (1, 0.42, 0.62, 0.12, 3), (1, 0.86, 1.0, 0.07, 4), (2, 0.42, 0.95, 0.15, 5), (3, 0.72, 1.0, 0.13, 6), (4, 0.4, 0.98, 0.2, 7),
-         (6, 0.7, 1.0, 0.11, 8), (8, 0.5, 0.96, 0.14, 9), (9, 0.5, 0.94, 0.17, 10), (10, 0.66, 0.98, 0.13, 11), (11, 0.3, 0.92, 0.21, 12), (7, 0.62, 0.98, 0.1, 13)]
+# Each bough: its places in the drawing's own pixels, its root's thickness, how far it leans back or forward. The crown is a
+# fan set in the plane that both of the game's cameras see broad, each bough leaving that plane on its own side.
+FAN = math.radians(27)
+crown = lambda X, Y, d=0.0: np.array([(X - 455) * SPREAD * math.cos(FAN) - d * math.sin(FAN), (X - 455) * SPREAD * math.sin(FAN) + d * math.cos(FAN), (735 - Y) * 0.00133])
+SPREAD = 0.00148
+BOUGHS = [([(438, 262), (392, 224), (338, 206), (292, 214), (250, 192), (214, 170), (176, 168)], 0.034, -0.03), ([(436, 278), (384, 250), (334, 236), (286, 252), (246, 240), (212, 250)], 0.029, 0.09),
+          ([(440, 246), (398, 188), (346, 166), (300, 156), (262, 126), (224, 100)], 0.032, 0.1), ([(444, 236), (412, 172), (370, 140), (342, 106), (322, 86), (292, 76)], 0.03, -0.12),
+          ([(448, 230), (426, 164), (398, 136), (390, 96), (402, 62), (420, 28)], 0.029, 0.03), ([(455, 226), (446, 156), (426, 122), (434, 88), (428, 62)], 0.025, 0.16),
+          ([(462, 226), (480, 160), (512, 116), (494, 90), (460, 56)], 0.027, -0.1), ([(468, 230), (506, 166), (536, 130), (540, 94), (566, 56)], 0.029, 0.07),
+          ([(472, 240), (528, 184), (560, 140), (576, 112), (612, 92)], 0.031, 0.15), ([(474, 252), (542, 198), (592, 172), (624, 146), (640, 104)], 0.032, 0.0),
+          ([(476, 268), (546, 222), (602, 212), (636, 182), (674, 170)], 0.031, -0.09), ([(474, 284), (540, 246), (592, 254), (628, 240), (662, 250)], 0.029, 0.09)]
+# each curtain of moss: its bough, from where to where along it, how long, its seed
+WISPS = [(0, 0.66, 0.95, 0.14, 1), (1, 0.52, 0.94, 0.17, 7), (2, 0.78, 0.98, 0.1, 3), (3, 0.6, 0.9, 0.15, 5), (4, 0.8, 1.0, 0.12, 6), (6, 0.76, 1.0, 0.1, 8), (8, 0.62, 0.92, 0.16, 9), (9, 0.72, 0.98, 0.13, 10), (10, 0.7, 0.96, 0.12, 11), (11, 0.4, 0.86, 0.19, 12)]
 
 
 def add_canopy(b):
-    lines = []
-    for i, (P, r, forks) in enumerate(BOUGHS):
-        Q = np.array([px(*p) for p in P]); L, R = bough(b, f"bough{i}", Q, np.linspace(1, 0.16, len(Q)) ** 0.8 * r, "body", seed=i, moss=0.42)
-        lines.append(L)
-        for j, (at, F) in enumerate(forks):
-            G = np.array([Q[at]] + [px(*p) for p in F]); bough(b, f"fork{i}_{j}", G, [r * 0.62, r * 0.42, r * 0.14], "body", seed=40 + i, n=12, seg=7)
-        # twigs, short and pointed, off its outer half
-        rs = np.random.RandomState(90 + i)
-        for j, t in enumerate((0.5, 0.72)):
-            m = int(t * 21); d = unit(*(L[m + 1] - L[m])); e = unit(*(d + np.array([rs.uniform(-0.3, 0.3), rs.uniform(-0.5, 0.5), 1.0 if j else 0.9])))
-            bough(b, f"twig{i}_{j}", [L[m], L[m] + e * 0.03 + d * 0.012, L[m] + e * 0.062 + (0, 0, 0.008)], [R[m] * 0.6, R[m] * 0.42, 0.003], "body", seed=i + j, n=6, seg=6, ribs=2)
+    """Twelve long boughs that thin quickly and fork again and again, each fork bent on along it and turned up at its end."""
+    lines = []; rs = np.random.RandomState(2709); up = np.array([0, 0, 1.0]); low = lambda q: np.stack([(p[0], p[1], min(p[2], 0.8 + (p[2] - 0.8) * 0.54)) for p in np.array(q)])      # the top held down: what stands over it makes the eyes smaller
+    for i, (P, r, lean) in enumerate(BOUGHS):
+        m = len(P) - 1; Q = np.array([crown(X, Y, lean * (j / m) ** 0.8) for j, (X, Y) in enumerate(P)]); taper = np.interp(np.linspace(0, 1, m + 1), [0, 0.2, 0.45, 0.75, 1], [1, 0.66, 0.48, 0.33, 0.08])
+        L, R = bough(b, f"bough{i}", low(Q), taper * r, "body", seed=i, seg=8, moss=0.42); lines.append(L)
+        for j, t in enumerate((0.32, 0.52, 0.74)):
+            k = int(t * 21); d = unit(*(L[k + 1] - L[k - 1])); side = np.cross(d, unit(-math.sin(FAN), math.cos(FAN), 0)); side = side * (1 if side[2] > 0 else -1) * (1 if (j + i) % 3 else -0.7); e = unit(*(d * 0.75 + side * 0.8 + np.array([0, rs.uniform(-0.5, 0.5), 0])))
+            long = (0.2, 0.165, 0.11)[j] * rs.uniform(0.82, 1.12); q = [L[k], L[k] + e * long * 0.34, L[k] + (e + d * 0.5) * long * 0.56 + up * long * 0.02, L[k] + (e + d * 0.55) * long * 0.72 + up * long * 0.32]
+            F, _ = bough(b, f"fork{i}_{j}", low(q), [R[k] * 0.78, max(R[k] * 0.62, 0.0068), max(R[k] * 0.46, 0.0054), 0.0022], "body", seed=40 + 4 * i + j, n=9, seg=6, ribs=2)
+            if j == i % 2:                                                # and off one of them a twig, the other way
+                h = unit(*(F[5] - F[4])); w = unit(*(h * 0.7 - side * 0.55 + up * 0.5)); g = long * 0.42; r_ = max(R[k] * 0.44, 0.0056)
+                bough(b, f"twig{i}_{j}", low([F[4], F[4] + w * g * 0.5, F[4] + w * g + up * g * 0.18]), [r_, r_ * 0.8, 0.002], "body", seed=i + 7 * j, n=6, seg=5, ribs=2)
     # the curtains, all in one piece, since each piece of light is a material of its own
     Vs, Fs, Cs, o = [], [], [], 0
     for i, t0, t1, long, seed in WISPS:
@@ -147,29 +136,29 @@ def curtain(L, t0, t1, long, seed):
 
 
 # ==== the arms ====================================================================================================================
-ARM = {1: [(0.07, 0.004, 0.575), (0.118, -0.006, 0.535), (0.152, -0.02, 0.44), (0.186, -0.052, 0.365), (0.216, -0.075, 0.318)],
-       -1: [(-0.07, 0.004, 0.575), (-0.13, 0.0, 0.535), (-0.168, -0.014, 0.45), (-0.186, -0.045, 0.36), (-0.196, -0.075, 0.305)]}
+ARM = {1: [(0.07, 0.004, 0.575), (0.12, 0.012, 0.525), (0.158, 0.016, 0.44), (0.206, 0.006, 0.372), (0.242, -0.006, 0.326)],
+       -1: [(-0.07, 0.004, 0.575), (-0.13, -0.012, 0.53), (-0.17, -0.04, 0.45), (-0.182, -0.075, 0.365), (-0.196, -0.1, 0.31)]}
 
 
 def add_arms(b):
     for s, bone in ((1, "armR"), (-1, "armL")):
         P = [np.array(p) for p in ARM[s]]
-        L, R = bough(b, f"arm{s}", P, [0.044, 0.037, 0.029, 0.026, 0.033], bone, seed=60 + s, n=26, seg=13, moss=0.35, ribs=4)
-        W = P[-1]; d = unit(*(P[-1] - P[-2])); fwd = unit(-0.15 * s, -1, 0.05); across = unit(*np.cross(fwd, d))
-        b.add(f"palm{s}", outward(ell(W + d * 0.012, (0.04, 0.032, 0.034), sub=3)), None, bone, tint=ramp(np.clip(ell((0, 0, 0), (1, 1, 1), sub=3)[0][:, 2] * 0.5 + 0.5, 0, 1), [(0, BARKDK), (0.5, BARK), (1, BARKLT)]), fuse=False)
-        for j, f in enumerate((-1.7, -0.75, 0.15, 1.05, 1.9)):
-            a = across * f * 0.02 * s; long = (0.115, 0.15, 0.16, 0.145, 0.105)[j]; out = unit(*(d + across * s * f * 0.36 + (0, -0.1, -0.35)))
-            q = [W + a * 0.6, W + a + out * long * 0.4 + fwd * 0.008, W + a * 1.2 + out * long * 0.72 - (0, 0, 0.012), W + a * 0.95 + out * long * 0.84 - (0, 0, 0.05) - out * 0.006]
-            bough(b, f"finger{s}{j}", q, [0.017, 0.0145, 0.0125, 0.0035], bone, seed=70 + j, n=11, seg=7, ribs=2)
-        # a forked twig at the elbow and one at the wrist
-        for j, (i, e) in enumerate(((11, (0.75 * s, 0.35, 0.75)), (19, (0.95 * s, 0.1, 0.12)))):
+        L, R = bough(b, f"arm{s}", P, [0.044, 0.032, 0.023, 0.02, 0.021], bone, seed=60 + s, n=26, seg=12, moss=0.35, ribs=4)
+        # the hand: no palm but the place where five long twigs part, each bowed out and hooked in at its end like a claw
+        W, d = P[-1], unit(*(P[-1] - P[-2])); d = unit(*(d + (0, 0, -0.5))); wide = unit(math.cos(FAN), math.sin(FAN), 0); wide = unit(*(wide - d * (wide @ d))) * s; fwd = unit(*np.cross(wide, d)); fwd = fwd * (1 if fwd[1] < 0 else -1)
+        for j, (f, long, r) in enumerate(((-1.25, 0.115, 0.0125), (-0.5, 0.165, 0.0135), (0.15, 0.18, 0.0135), (0.75, 0.165, 0.013), (1.4, 0.12, 0.012))):
+            out = unit(*(d + wide * f * 0.82 + fwd * (0.1 if j in (1, 3) else 0.25))); c = -np.sign(f) * wide * min(abs(f), 1) if j != 2 else -wide * 0.3
+            q = [W - d * 0.022, W + wide * f * 0.012 + out * long * 0.22, W + wide * f * 0.012 + out * long * 0.52, W + out * long * 0.76 + d * long * 0.06 + c * long * 0.05, W + out * long * 0.86 + d * long * 0.22 + c * long * 0.17]
+            bough(b, f"finger{s}{j}", q, [r * 1.25, r, r * 0.86, r * 0.6, 0.0014], bone, seed=70 + j, n=12, seg=7, ribs=2)
+        # forked twigs at the shoulder, the elbow and the wrist
+        for j, (i, e, g) in enumerate(((5, (0.55 * s, 0.4 * s, 0.9), 1.15), (12, (0.75 * s, 0.35 * s, 0.75), 1.3), (20, (0.95 * s, 0.4 * s, 0.25), 0.9))):
             e = unit(*e); p = L[i]
-            bough(b, f"armtwig{s}{j}", [p, p + e * 0.05, p + e * 0.085 + (0.0, 0.0, 0.022)], [0.013, 0.009, 0.003], bone, seed=80 + j, n=7, seg=6, ribs=2)
-            bough(b, f"armfork{s}{j}", [p + e * 0.042, p + e * 0.05 + (0.004 * s, 0.01, 0.042)], [0.0085, 0.003], bone, seed=84 + j, n=5, seg=6, ribs=2)
+            bough(b, f"armtwig{s}{j}", [p, p + e * 0.05 * g, p + e * 0.09 * g + (0.0, 0.0, 0.026 * g)], [0.0115, 0.0075, 0.0015], bone, seed=80 + j, n=7, seg=6, ribs=2)
+            bough(b, f"armfork{s}{j}", [p + e * 0.04 * g, p + e * 0.056 * g + (-0.006 * s, 0.0, 0.052 * g)], [0.0072, 0.0015], bone, seed=84 + j, n=5, seg=6, ribs=2)
 
 
 # ==== the roots ===================================================================================================================
-FRONT = [(-150, 0.19, 0.036, -1), (-118, 0.235, 0.041, -1), (-92, 0.2, 0.038, 1), (-64, 0.225, 0.042, 1), (-32, 0.205, 0.036, 1), (172, 0.17, 0.034, -1)]
+FRONT = [(-150, 0.19, 0.036, -1), (-118, 0.235, 0.041, -1), (-92, 0.2, 0.038, 1), (-64, 0.225, 0.042, 1), (-32, 0.205, 0.036, 1), (172, 0.17, 0.034, -1), (138, 0.19, 0.036, -1)]
 
 
 def over(tree, P, lift=0.008):
@@ -188,15 +177,15 @@ def add_roots(b, tree):
         # a toe that splits off it
         q = np.array(P[3]); f = unit(*(d + np.array([-d[1], d[0], 0]) * (0.85 if j % 2 else -0.85)))
         bough(b, f"toe{j}", [P[2] * 0.4 + q * 0.6 + (0, 0, 0.004), q + f * 0.026 - (0, 0, 0.012), q + f * 0.066 + (0, 0, 0.01 - q[2])], [r * 0.5, r * 0.4, 0.006], "legR" if s > 0 else "legL", seed=30 + j, n=9, seg=8)
-    # the train: thin roots streaming back over the skirt and out along the ground
-    rs = np.random.RandomState(5); lines = []
-    for i in range(40):
-        f = (i + 0.5) / 40; w = 2 * f - 1; a = math.radians(66 + 72 * w + rs.uniform(-4, 4)); d = np.array([math.cos(a), math.sin(a), 0]); layer = i % 3
-        long = (0.43 - 0.19 * abs(w) ** 1.3) * rs.uniform(0.8, 1.04); z0 = (0.33, 0.27, 0.2)[layer] + rs.uniform(-0.02, 0.02); e = np.array([-d[1], d[0], 0]) * 0.02 * math.sin(i * 2.4)
-        P = [d * 0.068 + (0, 0.012, z0), d * 0.112 + (0, 0.012, z0 * 0.72) + e, d * long * 0.52 + (0, 0.01, z0 * 0.3 + 0.022) - e, d * long * 0.78 + (0, 0, 0.022 + 0.012 * layer) + e, d * long + (0, 0, 0.011 + 0.018 * rs.rand())]
-        lines.append((P, [0.0135, 0.0135, 0.0115, 0.0085, 0.0028]))
-    lines = [([np.array(o) for o in over(tree, spline(P, n=11))], np.interp(np.linspace(0, 1, 11), np.linspace(0, 1, 5), R)) for P, R in lines]
-    ropes(b, "trainroots", lines, "root", ("#474A3A", "#36382E", "#53573F"), seg=6, per=4)
+    # the train: thin roots streaming down over the skirt and far out along the ground, their ends apart and lifted
+    rs = np.random.RandomState(5); lines = []; n = 34
+    for i in range(n):
+        f = (i + 0.5) / n; w = 2 * f - 1; a = math.radians(47 + 66 * w + rs.uniform(-3, 3)); d = np.array([math.cos(a), math.sin(a), 0]); layer = i % 3; e = np.array([-d[1], d[0], 0]) * 0.026 * math.sin(i * 2.4)
+        long = (0.56 - 0.27 * abs(w + 0.08) ** 1.2) * rs.uniform(0.74, 1.03); z0 = (0.33, 0.27, 0.2)[layer] + rs.uniform(-0.02, 0.02); r = (0.0125, 0.0105, 0.0135)[layer]
+        P = [d * 0.068 + (0, 0.012, z0), d * 0.115 + (0, 0.012, z0 * 0.7) + e * 0.6, d * long * 0.46 + (0, 0.008, z0 * 0.26 + 0.02) - e * 0.8, d * long * 0.68 + (0, 0, 0.016 + 0.01 * layer) + e, d * long * 0.86 - e * 0.7 + (0, 0, 0.01), d * long + e * 0.9 + (0, 0, 0.012 + 0.026 * rs.rand())]
+        lines.append((P, [r, r, r * 0.88, r * 0.7, r * 0.5, 0.0015]))
+    lines = [([np.array(o) for o in over(tree, spline(P, n=13))], np.interp(np.linspace(0, 1, 13), np.linspace(0, 1, 6), R)) for P, R in lines]
+    ropes(b, "trainroots", lines, "root", ("#474A3A", "#36382E", "#53573F"), seg=6, per=3)
 
 
 # ==== what grows on it ============================================================================================================

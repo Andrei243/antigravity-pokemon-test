@@ -32,7 +32,7 @@
   "bakeRing": 1,
   "baseHeight": 4,
   // The hills nobody climbs are made wild by the baker's rule (style guide, "Wild land")
-  "wilds": { "rise": 26, "gullies": 4.5, "outsideAreas": true },
+  "wilds": { "rise": 26, "gullies": 4.5, "outsideAreas": true, "hills": 0.6, "crags": ["portile_de_arama", "platoul_chipurilor", "coltul_vantului", "cetatea_corbului"], "woods": 110, "pines": 550 },
   // The plateau stands at 32 m and Plaiul Soarelui's pasture at 70 m, both grass; open ground over 80 m (the ridge's
   // tops where they are walkable at all) is highland
   "cover": { "shore": 0.6, "highland": 80 },

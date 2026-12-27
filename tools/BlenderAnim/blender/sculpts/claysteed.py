@@ -31,7 +31,7 @@ CRACK = "#6E2F1E"
 MUD, MUDL, MUDD = "#6E5A47", "#85705A", "#4A3C32"
 HOOF = ("#6A5443", "#8A7360", "#43342A")
 HAIR = ("#483E30", "#5E523E", "#2B241D")
-INK = "#17110F"
+INK, LID = "#17110F", "#8E5634"
 Q = 0.753 / 505
 S = Sheet(678, 641, Q)
 HC, BIG = np.array([868.0, 222.0]), 1.13                                       # the head is made larger about its nape
@@ -115,6 +115,7 @@ def add_body(b):
     b.paint(lambda P: 0.6 * smoothstep(0.31, 0.24, P[:, 2]) * inside(0.17 - P[:, 2], 0.02), COATD, on=["trunk", "breast"])
     b.paint(lambda P: 0.55 * smoothstep(0.045, 0.02, np.abs(P[:, 0])) * (P[:, 2] < 0.3), COATD, on=["fore", "hind"])
     b.paint(lambda P: 0.5 * smoothstep(0.42, 0.5, P[:, 2]) * inside(P[:, 1] - (-0.36), 0.03), COATL, on=["skull", "lips", "jaw"])
+    e = hd(917, 214, 32); b.paint(lambda P: 0.5 * smoothstep(0.054, 0.03, np.linalg.norm((np.abs(P * (1, 0, 0)) + P * (0, 1, 1)) - e, axis=1)), LID, on=["skull", "jaw"])      # paler, redder skin round the dark eye, no tone of the mud's
 
 
 def add_legs(b):
@@ -208,7 +209,7 @@ def add_hair(b, tree):
     b.add("crest", tube([hd(884, 168), S(846, 172), S(806, 194), S(772, 226), S(752, 256)], np.array([14, 21, 23, 21, 13]) * Q), HAIR[2], "head", surface="hair")
     r0 = 12.3 * Q
     for s in (1, -1):
-        for i, (X, Y, X1, Y1, k) in enumerate(((860, 158, 873, 276, 1.05), (824, 170, 836, 302, 1.15), (786, 198, 797, 304, 1.12))):
+        for i, (X, Y, X1, Y1, k) in enumerate(((852, 160, 850, 272, 1.05), (820, 173, 824, 300, 1.15), (784, 200, 792, 304, 1.12))):
             P, O = [], []
             for t in np.linspace(0, 1, 7):
                 Yq, Xq = Y + (Y1 - Y) * t, X + (X1 - X) * t
@@ -216,9 +217,9 @@ def add_hair(b, tree):
                     P.append(S(Xq, Yq - 5, 5 * s)); O.append(unit(0.5 * s, 0, 1)); continue
                 h = tree.ray_cast(Vector(S(Xq, Yq, 200 * s)), Vector((-s, 0, 0))); x = max(abs(h[0][0]) if h[0] is not None else 0, (16 + 26 * t) * Q) + r0 * 0.75; P.append(np.array([x * s, *S(Xq, Yq)[1:]])); O.append(unit(s, -0.15, 0.55 * (1 - t)))
             braid(b, f"mane{i}{s}", P, np.array(O), r0 * k, "head", HAIR, end=0.72, seed=i)
-    # the forelock: a braid beside each eye and one between them, off the eyes
-    for i, (L, r) in enumerate((([(884, 160, 5), (904, 171, 13), (921, 193, 15), (934, 215, 13), (943, 236, 11)], 10), ([(884, 160, -5), (904, 174, -14), (921, 200, -16), (932, 226, -14)], 9.5), ([(886, 158, 0), (908, 170, 0), (926, 192, 1), (938, 212, 2)], 9.5))):
-        P, O = zip(*[near(hd(*p), r * Q * 0.5) for p in L]); braid(b, f"lock{i}", np.array(P), np.array(O), r * Q * BIG, "head", HAIR, end=0.6, seed=20 + i, tuft=1.7)
+    # the forelock: two short braids down the middle of the brow and its far side, so that the eye and the cheek stand bare
+    for i, (L, r) in enumerate((([(884, 158, -3), (903, 170, -3), (918, 188, -5), (928, 206, -7)], 9.5), ([(884, 160, -10), (902, 174, -21), (915, 194, -25), (923, 212, -25)], 9))):
+        P, O = zip(*[near(hd(*p), r * Q * 0.25) for p in L]); braid(b, f"lock{i}", np.array(P), np.array(O), r * Q * BIG, "head", HAIR, end=0.6, seed=20 + i, tuft=1.7)
     # the tail: one great braid and a second beside it, carried out to the side the game's camera sees
     for i, (L, r) in enumerate((([(522, 318, 4), (494, 322, 10), (474, 352, 20), (468, 400, 30), (468, 450, 38), (458, 500, 46)], 21), ([(520, 326, -6), (498, 336, -12), (486, 372, -18), (484, 420, -22), (482, 468, -22)], 17))):
         braid(b, f"tail{i}", [S(*p) for p in L], (0.75, 0.55, 0.2) if i == 0 else (-0.6, 0.8, 0.1), r * Q, "tail", HAIR, end=0.7, seed=30 + i, tuft=2.4)
@@ -246,8 +247,8 @@ def claysteed(src, out):
     k.weigh = weigh
     build_worn(b, ["mane"], voxel=0.0085, smooth=4, band=0.006, wband=0.05)
     almond = [(-1.0, -0.42), (-0.5, 0.2), (0.1, 0.55), (0.65, 0.52), (1.0, 0.1), (0.6, -0.62), (-0.1, -0.86), (-0.7, -0.74)]
-    ex.eyes_of(b, tree, hd(917, 213, 32), (0.86, -0.5, 0.06), (0.0285, 0.0225), almond,
-               [(None, "#D9CBB4", None), (so.oval(0.62, 0.95, (-0.08, -0.05), n=20), "#2A1812", None), (so.oval(0.19, 0.24, (0.02, 0.18), n=12), "#FFFFFF", None)], INK, brow=(0.12, 0.5), line=0.34, rim=1.24, shut="#120C0A")
+    ex.eyes_of(b, tree, hd(917, 213, 32), (0.86, -0.5, 0.06), (0.0295, 0.0245), almond,
+               [(None, lambda u, v: ramp(v, [(-0.9, "#5C3826"), (-0.2, "#33190F"), (0.3, "#1E0E09")]), None), (so.oval(0.42, 0.56, (-0.05, 0.0), n=20), "#120807", None), (so.oval(0.2, 0.25, (0.12, 0.2), n=12), "#FFFFFF", None)], INK, brow=(0.12, 0.5), line=0.34, rim=1.18, shut="#120C0A")
     k.export(out)
 
 

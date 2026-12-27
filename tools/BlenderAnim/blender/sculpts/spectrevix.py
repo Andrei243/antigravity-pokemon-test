@@ -5,7 +5,8 @@
 # pixels: the grudge fox stood up: a lean pale body with flames of red down its flanks and back, dark red hands and feet, a
 # fox's red mask with lit eyes, over head and shoulders a great mane of white fire that streams up and back and burns red at
 # its points, a brush of a tail swept round in front, red at its end, and behind it, broad to both of the game's cameras, a
-# second tail that is a ghost: a pale lit stream that turns back on itself and frays into wisps.
+# second tail that is a ghost: a flat stream of pale fire traced from the drawing, wide where it turns, that parts into
+# tongues along both its sides, narrows to a last curl of smoke and lets sparks go.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
@@ -21,6 +22,7 @@ pp = sibling("pyropaladin"); brush = pp.brush; swell = sibling("bossquawk").swel
 lobe = sibling("uxinous").lobe
 poly = sibling("voltcourser").poly
 petal = sibling("fandangleaf").petal
+mj = sibling("majesthound"); traced, pillow = mj.traced, mj.pillow
 
 COAT, COATSH, RED, REDDK, HAND, CLAW = "#B9BFCC", "#8F95A8", "#96303A", "#6E2029", "#7C3A42", "#2E1C22"
 FIRE = ("#CBD0DE", "#C2C8D7", "#AAB0C4")
@@ -195,8 +197,24 @@ def lit_lick(b, name, P, w, face, bone="head", stops=((0, "#D9C4CC"), (0.35, "#E
 D, UP = unit(0.853, 0.522, 0), np.array([0, 0, 1.0])
 BRUSH = [(0.0, 0.066, 0.452), (0.0, 0.142, 0.35), (-0.035, 0.196, 0.222), (-0.13, 0.19, 0.138), (-0.245, 0.115, 0.118), (-0.345, 0.03, 0.146), (-0.412, -0.045, 0.124), (-0.452, -0.095, 0.05)]
 BRUSHR = [0.036, 0.05, 0.064, 0.074, 0.079, 0.07, 0.045, 0.004]
-GHOST = [(0.02, 0.07, 0.46), (0.075, 0.15, 0.335), (0.17, 0.235, 0.235), (0.305, 0.285, 0.222), (0.405, 0.285, 0.31), (0.4, 0.275, 0.42), (0.325, 0.255, 0.495), (0.335, 0.265, 0.585), (0.42, 0.295, 0.62), (0.455, 0.305, 0.69)]
-GHOSTR = [0.036, 0.056, 0.077, 0.088, 0.08, 0.06, 0.047, 0.037, 0.02, 0.001]
+GPX = 0.00178                                                    # metres to a pixel of the drawing, for the ghost
+
+
+def gh_at(u, v, h=0.0):
+    """A place of the drawing's second tail, on an upright plane that both of the game's cameras see broad: it leaves the
+    rump from behind and bellies a little away as it goes out; h stands off it toward the front."""
+    u, v = np.asarray(u, float), np.asarray(v, float); far = 0.04 + 0.05 * smoothstep(470, 620, u) - 0.04 * smoothstep(440, 330, v)
+    return D * ((u - 452) * GPX + 0.0536)[..., None] + UP * (0.46 - (v - 468) * GPX)[..., None] + np.array([0.522, -0.853, 0]) * (h - far)[..., None]
+
+
+# its outline from the rump out along its inner side, up to the end of the curl, and back along the outer side (a third 1: a corner)
+STREAM = [(430, 428), (463, 458), (490, 483), (517, 507), (546, 522), (572, 526), (588, 517), (596, 501), (594, 484), (606, 462, 1), (614, 484), (616, 504), (613, 521, 1), (627, 513), (636, 498), (641, 482), (646, 467), (643, 451), (632, 441), (612, 435), (592, 425),
+          (578, 406), (575, 383), (583, 360), (603, 340, 1), (598, 362), (597, 376), (602, 386, 1), (608, 374), (616, 359), (631, 345), (650, 336), (668, 338), (682, 341), (692, 334), (696, 322), (692, 308), (698, 292), (726, 276, 1), (712, 299), (713, 318), (715, 340), (705, 358), (688, 365), (670, 363),
+          (656, 367), (648, 378), (649, 394), (656, 405, 1), (664, 394), (686, 386, 1), (676, 401), (674, 415), (686, 427), (695, 442), (699, 462, 1), (705, 446), (706, 420, 1), (719, 448), (721, 476), (714, 500), (706, 518), (701, 535, 1), (716, 524), (738, 498, 1), (733, 530), (717, 552),
+          (697, 565, 1), (716, 562), (742, 548, 1), (724, 577), (700, 592), (680, 598, 1), (694, 602), (714, 600, 1), (690, 614), (656, 619), (622, 617), (592, 611), (562, 602), (530, 585), (502, 562), (482, 536), (466, 510), (448, 491), (430, 478)]
+SPARKS = [[(624, 338, 1), (630, 321), (654, 314, 1), (643, 329)], [(733, 398, 1), (736, 420), (752, 444, 1), (752, 419)], [(751, 500, 1), (760, 519), (751, 540, 1), (744, 520)], [(745, 252, 1), (747, 268), (734, 283, 1), (732, 267)]]
+STREAKS = [[(560, 585), (600, 578), (640, 570), (690, 545)], [(612, 415), (606, 392), (616, 372), (640, 352)], [(632, 535), (650, 512), (664, 480), (668, 452)], [(675, 575), (702, 546), (712, 510)]]
+GHOST = gh_at(*np.array([(440, 455), (480, 500), (530, 550), (600, 565), (665, 510), (672, 450), (612, 405), (625, 360), (690, 350), (704, 315), (720, 285)], float).T)
 
 
 def along(L, P):
@@ -225,21 +243,16 @@ def add_brush(b):
 
 
 def add_ghost(b):
-    """The second tail, a stream of pale light: its folds rose and grey, wisps standing off its outer side."""
-    n, m = 72, 20; L = spline(GHOST, n=n); t = np.linspace(0, 1, n); T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
-    F0 = unit(0.45, -0.88, 0.12); A = np.cross(T, F0); A /= np.linalg.norm(A, axis=1, keepdims=True); N = np.cross(A, T); R = np.interp(t, np.linspace(0, 1, len(GHOSTR)), GHOSTR)
-    a = np.linspace(0, 2 * math.pi, m, endpoint=False); ridge = 0.5 + 0.5 * np.cos(4 * a[None] + 5 * t[:, None])
-    V, F = sibling("excavabbit").solid(L[:, None] + A[:, None] * (np.cos(a)[None] * R[:, None])[..., None] + N[:, None] * (np.sin(a)[None] * R[:, None] * 0.62 * (0.92 + 0.1 * ridge))[..., None])
-    ts, u, f = np.repeat(t, m), np.tile(np.cos(a), n), np.tile(np.sin(a), n); r = ridge.ravel()
-    C = ramp(ts, [(0, "#B9BFCC"), (0.16, "#C5C0CC"), (0.4, "#C9C3D2"), (0.7, "#CDBFCB"), (0.88, "#D8AEB5"), (1, "#DE8E93")])
-    vein = np.exp(-((np.sin(ts * 9 + 0.8) * 0.62 + 0.12 * np.sin(ts * 31) - u) / 0.1) ** 2) * smoothstep(0.15, 0.35, ts); C = C + (srgb("#E7A3A6") - C) * (0.85 * vein)[:, None]
-    C = C * (0.8 + 0.22 * r)[:, None] * (1 - 0.2 * smoothstep(0.55, 1.0, np.abs(u)))[:, None]
-    C = np.vstack([C, C[:1], C[-1:]]); b.add("ghost", (V, F), None, "body", tint=np.clip(C, 0, 1), fuse=False, glow=LIT, surface="skin")
-    pale = ((0, "#C3BCCB"), (0.5, "#CFC3CF"), (0.8, "#E0A9AF"), (1, "#DE8287"))
-    for i, (q, sd, ln, w) in enumerate(((0.24, 1, 0.12, 0.026), (0.3, -1, 0.13, 0.028), (0.4, 1, 0.13, 0.028), (0.44, -1, 0.16, 0.034), (0.5, 1, 0.1, 0.022), (0.53, -1, 0.15, 0.032), (0.61, -1, 0.13, 0.028), (0.64, 1, 0.11, 0.022), (0.7, -1, 0.1, 0.022), (0.76, 1, 0.1, 0.02), (0.82, -1, 0.07, 0.015))):
-        j = int(q * (n - 1)); o = A[j] * sd; p = L[j] + o * R[j] * 0.62; d = unit(*(T[j] * 1.0 + o * 0.42)); e = unit(*(T[j] * 0.7 + o * 0.75 + UP * 0.3))
-        lit_lick(b, f"wisp{i}", [p - d * ln * 0.45, p + d * ln * 0.2, p + d * ln * 0.55 + e * ln * 0.12, p + d * ln * 0.6 + e * ln * 0.6], w, F0, "body", pale, foot=0.8)
-
+    """The second tail, a stream of pale light, rose in its folds and at the points of its tongues, and the sparks it lets go."""
+    L = [spline([(*q, 0) for q in K], n=40)[:, :2] for K in STREAKS]
+    def tone(u, v, k):
+        P = np.stack([u, v], 1); C = ramp(np.clip((u - 430) / 90, 0, 1), [(0, "#CBC0CC"), (0.5, "#D6CAD6"), (1, "#DCCDD9")])
+        near = np.min([np.sqrt(((P[:, None] - q[None]) ** 2).sum(2)).min(1) for q in L], axis=0); hot = 0.8 * smoothstep(13, 3, near)
+        edge = 0.85 * smoothstep(0.42, 0.08, k) * smoothstep(500, 590, u); C = C + (srgb("#E3A2A8") - C) * np.maximum(hot, edge)[:, None]
+        return C * (0.86 + 0.16 * smoothstep(0.1, 0.7, k))[:, None]
+    pillow(b, "ghost", traced(STREAM), gh_at, 0.05, "body", tone, fine=7.0, glow=LIT, surface="skin")
+    for i, O in enumerate(SPARKS):
+        pillow(b, f"spark{i}", traced(O), gh_at, 0.013, "body", lambda u, v, k: np.tile(srgb("#E59298"), (len(u), 1)), fine=5.0, glow=LIT, surface="skin")
 
 
 def add_trails(b):

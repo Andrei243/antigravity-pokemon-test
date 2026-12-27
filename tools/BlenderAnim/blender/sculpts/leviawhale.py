@@ -24,13 +24,14 @@ webbed = sibling("typhonarch").fin
 m_ = sibling("megalodax")
 foil, edges = m_.foil, m_.edges
 
-BLUE, BLUE2, BLUE3, TEAL, TEAL2, TEAL3 = "#245A72", "#1A4357", "#34708A", "#43877F", "#62A396", "#7DB9A8"
-PALE, PALE2, PLEAT, SCARS = "#C2DAD2", "#95B8B0", "#6F9291", "#BFD0CC"
+BLUE, BLUE2, BLUE3, TEAL, TEAL2 = "#245A72", "#1A4357", "#34708A", "#43877F", "#62A396"
+PALE, PALE2, PLEAT, SCARS = "#C6E2E8", "#9CC3CD", "#6E9DAB", "#BFD0CC"
 CRUST, CRUST2, INK = "#BDB7A3", "#9F9A87", "#0F2A36"
-MIST, MIST2 = "#F0FFFD", "#BDEBE6"
+MIST, MIST2, MIST3 = "#F0FFFB", "#B4F5E6", "#86E3D0"
+FRILL, FRILL2, FRILL3 = "#388F69", "#54AD7F", "#7CC79C"                                                      # the ridge's and the fins' own green: the shiny whale's are not its flanks'
 
 LINE = [(0, -0.28, 0.258), (0, -0.15, 0.284), (0, -0.02, 0.314), (0.01, 0.1, 0.335), (0.036, 0.21, 0.332), (0.078, 0.305, 0.307), (0.121, 0.378, 0.268), (0.148, 0.421, 0.235)]
-RAD = [0.108, 0.13, 0.13, 0.111, 0.085, 0.059, 0.038, 0.026]
+RAD = [0.122, 0.15, 0.154, 0.134, 0.104, 0.073, 0.046, 0.028]
 BONE = ["body"] * 5 + ["tail"] * 2
 SHARE = np.cumsum([0] + [float(np.linalg.norm(np.subtract(a, b))) for a, b in zip(LINE[1:], LINE)]); SHARE = SHARE / SHARE[-1]
 CURVE = spline(LINE, n=201)
@@ -43,17 +44,34 @@ def place(t):
     return CURVE[j], unit(*(z - a)), float(np.interp(j / 200, SHARE, RAD))
 
 
+KEEL = lambda y: 0.262 + 0.03 * smoothstep(-0.12, 0.12, y)                                                       # the line the throat's grooves turn about
+STEP = math.radians(12.6)
+
+
+def groove(P):
+    """How far round the keel a place lies from the middle of the nearest groove (in the model's own length), and which one it is."""
+    x, z = P[:, 0], KEEL(P[:, 1]) - P[:, 2]; q = np.arctan2(x, z); i = np.round(q / STEP)
+    return np.abs(q - i * STEP) * np.hypot(x, z), i
+
+
+def pleated(shape, deep=0.0075):
+    """A part of the throat with its grooves sunk in it: broad smooth folds from the chin back under the breast."""
+    V, F = shape; d, i = groove(V); c = np.stack([np.zeros(len(V)), V[:, 1], KEEL(V[:, 1])], 1); n = V - c; n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-6)
+    fade = inside(np.abs(i) - 6.5, 0.4) * smoothstep(-0.55, -0.46, V[:, 1]) * inside(V[:, 1] - 0.09, 0.04)
+    return V - n * (deep * fade * np.exp(-(d / 0.0085) ** 2))[:, None], F
+
+
 def add_body(b):
     k = b.k
     for i in range(7):
         k.add(f"trunk{i}", tube(spline(LINE, per=6)[6 * i:6 * i + 7], np.linspace(RAD[i], RAD[i + 1], 7), seg=28, per=1), BLUE, BONE[i])
-    k.add("upperjaw", ell((0, -0.36, 0.298), (0.088, 0.175, 0.046), rot=(5, 0, 0)), BLUE, "body")
-    k.add("rostrum", tube([(0, -0.5, 0.31), (0, -0.38, 0.336), (0, -0.25, 0.352), (0, -0.14, 0.372)], [0.02, 0.027, 0.034, 0.03], seg=14), BLUE, "body")
-    k.add("spouthole", ell((0, -0.258, 0.372), (0.034, 0.045, 0.02), rot=(8, 0, 0)), BLUE, "body")
-    k.add("lowerjaw", ell((0, -0.355, 0.232), (0.101, 0.195, 0.056), rot=(-3, 0, 0)), TEAL, "body")
-    k.add("throat", ell((0, -0.23, 0.205), (0.116, 0.19, 0.078), rot=(4, 0, 0)), PALE, "body")
-    k.add("brow", ell((0.096, -0.212, 0.297), (0.028, 0.05, 0.029)), TEAL, "body", mirror=True)
-    k.add("shoulder", ell((0.098, -0.12, 0.226), (0.046, 0.066, 0.05)), BLUE, "body", mirror=True)
+    k.add("upperjaw", ell((0, -0.355, 0.3), (0.103, 0.18, 0.05), rot=(5, 0, 0)), BLUE, "body")
+    k.add("rostrum", tube([(0, -0.5, 0.31), (0, -0.38, 0.336), (0, -0.25, 0.36), (0, -0.14, 0.388)], [0.02, 0.027, 0.034, 0.03], seg=14), BLUE, "body")
+    k.add("spouthole", ell((0, -0.258, 0.38), (0.034, 0.045, 0.02), rot=(8, 0, 0)), BLUE, "body")
+    k.add("lowerjaw", pleated(ell((0, -0.35, 0.228), (0.117, 0.2, 0.074), rot=(-3, 0, 0), sub=6)), TEAL, "body")
+    k.add("throat", pleated(ell((0, -0.205, 0.206), (0.15, 0.255, 0.142), rot=(3, 0, 0), sub=6)), PALE, "body")
+    k.add("brow", ell((0.113, -0.212, 0.297), (0.028, 0.05, 0.029)), TEAL, "body", mirror=True)
+    k.add("shoulder", ell((0.122, -0.115, 0.226), (0.046, 0.066, 0.05)), BLUE, "body", mirror=True)
     along = Along(LINE); R = lambda t: np.interp(t, SHARE, RAD)
     trunks = [f"trunk{i}" for i in range(7)]
     wave = lambda P, s=0.0: 0.05 * np.sin(P[:, 1] * 31 + s) + 0.03 * np.sin(P[:, 1] * 67 + 2 * s)
@@ -67,14 +85,16 @@ def add_body(b):
         return body * (1 - front(P)) + inside(MOUTH(P[:, 1]) - P[:, 2], 0.003) * front(P)
     def pale(P):
         h, t = high(P)
-        body = smoothstep(0.02, -0.02, h - (-0.42 + wave(P, 1.3) + 0.12 * smoothstep(0.5, 0.9, t)))
-        head = inside(P[:, 2] - (0.186 + 0.046 * smoothstep(-0.5, -0.42, P[:, 1]) + 0.012 * np.sin(P[:, 1] * 60) - 0.004), 0.004) * smoothstep(-0.505, -0.485, P[:, 1])
+        body = smoothstep(0.02, -0.02, h - (-0.3 + wave(P, 1.3) + 0.06 * smoothstep(0.5, 0.9, t)))
+        head = inside(P[:, 2] - (0.205 + 0.034 * smoothstep(-0.52, -0.42, P[:, 1]) + 0.004 * np.sin(P[:, 1] * 50) - 0.012 * smoothstep(-0.32, -0.2, P[:, 1])), 0.004) * smoothstep(-0.505, -0.485, P[:, 1])
         return body * (1 - front(P)) + head * front(P)
     every = trunks + ["upperjaw", "rostrum", "spouthole", "lowerjaw", "throat", "brow", "shoulder"]
     k.paint(lambda P: np.ones(len(P)), TEAL, on=every)
     k.paint(blue, BLUE, on=every)
-    k.paint(pale, PALE, on=every)
-    k.paint(lambda P: pale(P) * 0.7 * smoothstep(0.165, 0.125, P[:, 2]) * (P[:, 1] < 0.0), PALE2, on=["throat", "lowerjaw", "trunk0", "trunk1"])
+    k.paint(lambda P: np.ones(len(P)), BLUE, on=["shoulder"])                # the breast runs down into the flipper, as the drawing has it
+    k.paint(pale, PALE, on=every[:-1])
+    k.paint(lambda P: pale(P) * 0.5 * smoothstep(0.13, 0.08, P[:, 2]), PALE2, on=["throat", "lowerjaw", "trunk0", "trunk1", "trunk2"])
+    k.paint(lambda P: pale(P) * inside(groove(P)[0] - 0.0062, 0.0035) * smoothstep(-0.535, -0.49, P[:, 1]) * inside(P[:, 1] - 0.13, 0.03), PLEAT, on=["throat", "lowerjaw", "trunk0", "trunk1", "trunk2", "trunk3"])
     k.paint(lambda P: (1 - pale(P)) * (1 - blue(P)) * 0.6 * smoothstep(-0.12, -0.36, high(P)[0]) * (1 - front(P)), TEAL2, on=trunks)
     k.paint(lambda P: blue(P) * 0.55 * smoothstep(0.62, 0.95, high(P)[0]) * (1 - front(P)), BLUE3, on=trunks)
     # the teal lids round the eye, run back in a fold
@@ -84,13 +104,6 @@ def add_body(b):
 def add_marks(b, tree):
     k = b.k
     land = lambda o, d: (lambda h: (np.array(h[0]), np.array(h[1])) if h[0] is not None else None)(tree.ray_cast(Vector(o), Vector(d)))
-    # the pleats of the throat, from the chin back under the flippers
-    for i, (a, y0, y1) in enumerate(((0, -0.5, 0.1), (17, -0.5, 0.11), (33, -0.5, 0.11), (48, -0.49, 0.1), (62, -0.47, 0.06), (75, -0.45, -0.18))):
-        q = math.radians(a)
-        for s in ((1,) if a == 0 else (1, -1)):
-            d = np.array([-math.sin(q) * s, 0, math.cos(q)])
-            P = [np.array([0, y, 0.235 + 0.02 * smoothstep(-0.2, 0.1, y)]) - d * 0.12 for y in np.linspace(y0, y1, 6)]
-            line_on(k, tree, f"pleat{i}{s}", P, d, 0.0042, PLEAT, "body", lift=0.0006)
     # the line of the mouth, dark, dipping under the eye
     for s in (1, -1):
         Y = np.linspace(-0.525, -0.232, 9)
@@ -136,8 +149,8 @@ def add_ridge(b):
         c, T, r = place(t); u = unit(*(np.array([0, 0, 1.0]) - T * T[2])); x = unit(*np.cross(T, u)); x = x if x[0] > 0 else -x
         d = unit(*(u * lean[2] + x * lean[0])); o = c + unit(*(u + x * 0.12)) * (r - 0.012)
         rays.append([o, o + d * h * 0.45 + T * h * 0.1, o + d * h * 0.8 + T * h * 0.36, o + d * h * 1.0 + T * h * 0.78]); at.append(t)
-    webbed(k, "ridgeA", "body", rays[:9], cut=0.4, tones=(TEAL, TEAL, TEAL2, TEAL3), thick=0.013, rib=0.0115)
-    webbed(k, "ridgeB", "tail", rays[8:], cut=0.4, tones=(TEAL, TEAL, TEAL2, TEAL3), thick=0.0125, rib=0.0098)
+    webbed(k, "ridgeA", "body", rays[:9], cut=0.4, tones=(FRILL, FRILL, FRILL2, FRILL3), thick=0.013, rib=0.0115)
+    webbed(k, "ridgeB", "tail", rays[8:], cut=0.4, tones=(FRILL, FRILL, FRILL2, FRILL3), thick=0.0125, rib=0.0098)
     for p in k.parts:
         if p["name"].startswith("ridge") and "rib" in p["name"]:
             p["color"] = srgb(BLUE2)
@@ -145,41 +158,47 @@ def add_ridge(b):
         for i, t in enumerate(np.linspace(0.16, 0.9, 14)):
             c, T, r = place(t); u = unit(*(np.array([0, 0, 1.0]) - T * T[2])); x = unit(*np.cross(T, u)); x = x if x[0] > 0 else -x
             q = math.radians(27 + 4 * math.sin(i * 2.2)) * s; d = u * math.cos(q) + x * math.sin(q); w = unit(*np.cross(T, d)); g = (0.036 + 0.006 * math.sin(i * 1.7)) * np.interp(t, [0.16, 0.35, 0.9], [0.65, 1.0, 0.5]); p = c + d * (r - 0.006)
-            k.add(f"scute{s}{i}", hull([p - T * g * 0.8, p + w * g * 0.42, p - w * g * 0.42, p + T * g * 0.5 + w * g * 0.25, p + T * g * 0.5 - w * g * 0.25, p + d * g * 0.55 + T * g * 0.05, p + d * g * 0.72 + T * g * 0.95]), TEAL if i % 2 else TEAL2, BONE[min(int(np.searchsorted(SHARE, t)) - 1, 6)], fuse=False, surface="scales")
+            k.add(f"scute{s}{i}", hull([p - T * g * 0.8, p + w * g * 0.42, p - w * g * 0.42, p + T * g * 0.5 + w * g * 0.25, p + T * g * 0.5 - w * g * 0.25, p + d * g * 0.55 + T * g * 0.05, p + d * g * 0.72 + T * g * 0.95]), FRILL if i % 2 else FRILL2, BONE[min(int(np.searchsorted(SHARE, t)) - 1, 6)], fuse=False, surface="scales")
 
 
 def add_fins(b, cup):
     # the flippers: a thick blue arm, a teal fringe torn into streamers
     span, chord = unit(0.6, 0.52, -0.52), (-0.25, 0.66, 0.68)
-    o = np.array([0.108, -0.135, 0.212])
+    o = np.array([0.134, -0.13, 0.208])
     A, B = edges([(0.0, -0.052), (0.08, -0.06), (0.165, -0.04), (0.245, -0.002), (0.305, 0.05)], [(0.0, 0.05), (0.07, 0.078), (0.15, 0.1), (0.235, 0.098), (0.306, 0.056)], 40, 0.056, 5.2, 0.1)
-    foil(b, "flipper", "fin{s}", A, B, 0.042, o, span, chord, tones=(BLUE, TEAL2), mirror=True, across=9, ribs=6)
+    foil(b, "flipper", "fin{s}", A, B, 0.042, o, span, chord, tones=(BLUE, FRILL2), mirror=True, across=9, ribs=6)
     n = np.cross(span, unit(*(np.array(chord) - span * (np.array(chord) @ span))))
     n = n if n[0] > 0 else -n
     ez = unit(*(np.array(chord) - span * (np.array(chord) @ span)))
     for u, v, r in ((0.095, -0.028, 0.0175), (0.12, -0.012, 0.0135), (0.115, -0.038, 0.0115), (0.14, -0.026, 0.012), (0.075, -0.012, 0.0105), (0.165, -0.008, 0.009), (0.25, 0.022, 0.0115), (0.266, 0.034, 0.008)):
         cup(o + span * u + ez * v + n * 0.0185, n, r, "fin{s}", True)
     A, B = edges([(0, -0.024), (0.05, -0.022), (0.1, 0.0), (0.135, 0.03)], [(0, 0.024), (0.045, 0.04), (0.095, 0.045), (0.135, 0.033)], 24, 0.024, 3.4)
-    foil(b, "hipfin", "body", A, B, 0.022, (0.075, 0.14, 0.275), unit(0.72, 0.62, -0.32), (-0.2, 0.5, 0.8), tones=(BLUE, TEAL2), mirror=True, ribs=3)
+    foil(b, "hipfin", "body", A, B, 0.022, (0.095, 0.14, 0.262), unit(0.72, 0.62, -0.32), (-0.2, 0.5, 0.8), tones=(BLUE, FRILL2), mirror=True, ribs=3)
     # the fluke: two long lobes hung from the end of the tail, their faces turned to both cameras
     e = np.array(LINE[-1]) + (0.0, -0.01, 0.012); out = unit(0.853, 0.522, 0)
     for nm, span, chord, L in (("flukeA", out * 0.62 + np.array([0, 0, -0.78]), out * -0.78 + np.array([0, 0, -0.62]), 0.93), ("flukeB", out * -0.42 + np.array([0, 0, -0.9]), out * 0.9 + np.array([0, 0, -0.42]), 0.8)):
         A, B = edges([(-0.012, -0.022), (0.06, -0.046), (0.14, -0.05), (0.205, -0.022), (0.242, 0.022)], [(-0.012, 0.024), (0.055, 0.06), (0.125, 0.076), (0.195, 0.066), (0.243, 0.028)], 38, 0.036, 5.2, 0.3)
-        foil(b, nm, "tail", A * L, B * L, 0.03, e + out * (0.006 if nm == "flukeA" else -0.004) + np.array([0.52, -0.85, 0]) * (0.004 if nm == "flukeA" else -0.004), span, chord, tones=(BLUE, TEAL2), across=9, ribs=6)
+        foil(b, nm, "tail", A * L, B * L, 0.03, e + out * (0.006 if nm == "flukeA" else -0.004) + np.array([0.52, -0.85, 0]) * (0.004 if nm == "flukeA" else -0.004), span, chord, tones=(BLUE, FRILL2), across=9, ribs=6)
+
+
+def wisp(line, wide, at, seg=10):
+    """A thread of mist: a line in the plane both cameras see, as wide at each place as told and drawn out to nothing at its end."""
+    P = spline([at(u, z) for u, z in line], per=6); m = len(P); R = np.interp(np.linspace(0, len(wide) - 1, m), np.arange(len(wide)), wide)
+    V, F = tube(P, np.maximum(R, 0.0012), seg=seg, per=1); f = unit(0.52, -0.85, 0); c = P[np.concatenate([np.repeat(np.concatenate([[0, 0], np.arange(m), [m - 1, m - 1]]), seg), [0, m - 1]])]
+    return outward((V - np.outer((V - c) @ f, f) * 0.45, F))
 
 
 def add_mist(b):
-    """The spout: one soft climbing cloud, white at its heart, and a few drops that hang about it."""
-    across, face = unit(0.853, 0.522, 0), unit(0.52, -0.85, 0)                          # drawn in the plane both cameras see
-    at = lambda u, z, f=0.0: np.array([0, -0.256, 0.0]) + across * u + face * f + np.array([0, 0, z])
-    V, F = [], []                                                                       # a narrow column that opens into a small bank of cloud, all one piece
-    for sh in [outward(tube([at(0.0, 0.372), at(0.008, 0.405), at(0.004, 0.44), at(-0.006, 0.475)], [0.0155, 0.0165, 0.021, 0.026], seg=14))] + [ell(at(u, z, f), (r, r * 0.8, r * 0.94), sub=3) for u, z, f, r in (
-            (-0.014, 0.492, 0.0, 0.032), (0.022, 0.505, 0.005, 0.03), (0.0, 0.53, -0.004, 0.036), (0.045, 0.53, -0.004, 0.024), (-0.036, 0.522, 0.004, 0.021), (0.024, 0.558, 0.002, 0.025), (0.066, 0.549, 0.0, 0.0145))]:
-        F += [[i + len(V) for i in f] for f in sh[1]]; V += sh[0].tolist()
-    V = np.array(V); t = np.clip((V[:, 2] - 0.4) / 0.17, 0, 1)
-    b.add("mist", (V, F), None, "body", tint=ramp(t, [(0, "#FFFFFF"), (0.5, MIST), (1, "#CDEFEB")]), fuse=False, glow=(0.6, 0.7, 0.68), surface="skin")
-    for i, (x, y, z, r) in enumerate(((0.068, -0.216, 0.45, 0.0075), (-0.052, -0.288, 0.525, 0.0075), (0.05, -0.226, 0.582, 0.0065))):
-        b.k.add(f"drop{i}", outward(ell((x, y, z), (r, r, r), sub=2)), MIST, "body", fuse=False, glow=(0.6, 0.7, 0.68), surface="skin")
+    """The spout: a thin mist that leaves the blowhole as a thread, wavers up and comes apart into curls, paler to nothing."""
+    across = unit(0.853, 0.522, 0); at = lambda u, z: np.array([0, -0.256, z]) + across * u
+    for i, (line, wide) in enumerate((
+            (((0.0, 0.385), (0.012, 0.425), (-0.005, 0.47), (-0.027, 0.515), (-0.012, 0.56), (0.02, 0.6), (0.028, 0.642), (0.004, 0.67)), (0.008, 0.0105, 0.017, 0.021, 0.0185, 0.0135, 0.008, 0.001)),
+            (((0.032, 0.508), (0.052, 0.54), (0.046, 0.576), (0.064, 0.61)), (0.001, 0.0095, 0.008, 0.001)),
+            (((-0.05, 0.566), (-0.06, 0.598), (-0.042, 0.63)), (0.001, 0.008, 0.001)))):
+        V, F = wisp(line, wide, at); t = np.clip((V[:, 2] - 0.4) / 0.25, 0, 1)
+        b.add(f"mist{i}", (V, F), None, "body", tint=ramp(t, [(0, MIST), (0.4, MIST2), (1, MIST3)]), fuse=False, glow=(0.6, 0.7, 0.68), surface="skin")
+    for i, (u, z, r) in enumerate(((0.046, 0.466, 0.0065), (-0.04, 0.462, 0.006), (0.058, 0.656, 0.0055))):
+        b.k.add(f"drop{i}", outward(ell(at(u, z), (r, r, r), sub=2)), MIST2, "body", fuse=False, glow=(0.6, 0.7, 0.68), surface="skin")
 
 
 # the eye: u toward the tail, v up; heavy lidded, its corners drawn out
@@ -228,8 +247,8 @@ def leviawhale(src, out):
     add_ridge(b)
     add_fins(b, cup)
     add_mist(b)
-    bend(b, ("ridge", "scute", "scar", "pleat"), voxel=0.0075, smooth=8, band=0.007, wband=0.06)
-    n = unit(0.86, -0.5, 0.1); p = np.array([0.112, -0.226, 0.287])
+    bend(b, ("ridge", "scute", "scar"), voxel=0.0075, smooth=8, band=0.007, wband=0.06)
+    n = unit(0.86, -0.5, 0.1); p = np.array([0.128, -0.23, 0.287])
     E = [(steady(k, p * (s, 1, 1), n * (s, 1, 1), reach=0.0024), n * (s, 1, 1)) for s in (1, -1)]
     k.eye_states(lambda state: lay_eyes(k, state, E, (0.03, 0.029), LID, look, TEAL2, INK, rimwide=1.24, shut=0.95, line=0.16, rings=30, segs=100))
     k.export(out)

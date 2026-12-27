@@ -5,7 +5,9 @@
 # side view the places are written (px): Flamigo grown into a flamenco dancer: a tall pink bird with a proud painted eye, a
 # dark crimson crest swept back like a comb, a ruffled collar of three flounces (pink, magenta, orange) round the root of its
 # neck, half-open wings banded pink, red and black, red feathered cuffs at its knees, one foot planted and the other lifted
-# for the stamp, and a train of feathers from rose to magenta to scarlet that sweeps the ground.
+# for the stamp, and a train of feathers from rose to magenta to scarlet that sweeps the ground. The drawing's back lies under its
+# folded wings; ours are spread, so the back has a mantle of its own: rows of broad short feathers from under the collar over the rump,
+# pink as the shoulders, then rose, then the coral of the train they run into.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
@@ -18,6 +20,8 @@ frill = sibling("sporemonarch").frill
 tier = sibling("huggrizzle").tier
 ex = sibling("excavabbit")
 ease = sibling("aurelias").ease
+feathers = sibling("primavian").feathers
+only = sibling("abyssaurus").only
 
 PINK, PINKLT, PINKDK = "#EC7F9F", "#F59DB4", "#C65A7E"
 CREST, CRESTLT, BLACK = "#6A1530", "#8E2142", "#2B171D"
@@ -152,9 +156,25 @@ def add_train(b):
                 b.add(f"train{i}", shp, None, "tail", tint=K, fuse=False, surface="fur"); i += 1
 
 
+# ==== the mantle =============================================================================================================
+def add_mantle(b):
+    """Four rows laid like tiles, told by their angle from the collar's side (th) and round the back from its middle (a)."""
+    skin = only(b, ("trunk", "rump", "breast"), 0.0095); c = np.array([0, 0.012, 0.672]); T = unit(0, -0.66, 0.75); N = unit(0, 0.75, 0.66); X = np.array([1.0, 0, 0])
+    def row(th0, th1, wide):
+        def at(u, w):
+            a = np.radians((np.asarray(u, float) - 0.5) * 2 * wide); th = np.radians(th0 + (th1 - th0) * np.asarray(w, float)); a, th, w = np.broadcast_arrays(a, th, w)
+            D = T * np.cos(th)[..., None] + (N * np.cos(a)[..., None] + X * np.sin(a)[..., None]) * np.sin(th)[..., None]; P = np.zeros(D.shape)
+            for i in np.ndindex(a.shape):
+                h = skin.ray_cast(Vector(c + D[i] * 0.5), Vector(-D[i]))[0]; P[i] = np.array(h) + D[i] * (0.001 + 0.017 * w[i])
+            return P
+        return at
+    for i, (th0, th1, wide, m, colour, dark, light) in enumerate(((118, 172, 104, 6, CORAL, "#B93A3C", "#F08070"), (92, 134, 98, 7, ROSE, "#8E2350", "#D65F8C"), (66, 108, 96, 7, PINK, "#B9486E", PINKLT), (40, 82, 92, 7, PINK, "#B9486E", PINKLT))):
+        W = [(1.0, 1.0 - 0.05 * ((j + i) % 2)) for j in range(m)]; feathers(b, f"mantle{i}", row(th0, th1, wide), W, (0.003, 0.0075, 0.0035), "body", colour, dark, light, valley=0.72, nu=9, nv=11, ridge=0.004)
+
+
 def flamenkick(src, out):
     k = Kit(src, coat="fur"); b = Bird(k)
-    add_body(b); grown = add_head(b); add_collar(b); add_wings(b); add_train(b)
+    add_body(b); grown = add_head(b); add_collar(b); add_wings(b); add_train(b); add_mantle(b)
     tree = b.skin(0.0095)
     def weigh(P, W, bi):                                                      # the neck passes from body to head on its way up
         h = W[:, bi["head"]] * (1 - smoothstep(0.76, 0.93, P[:, 2])); W[:, bi["head"]] -= h; W[:, bi["body"]] += h; return W

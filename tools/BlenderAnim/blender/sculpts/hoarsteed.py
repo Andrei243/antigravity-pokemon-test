@@ -2,9 +2,10 @@
 # export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/hoarsteed.py -- <the export's Hoarsteed.glb> <out.glb>
 # From its drawing (docs/art/reference/gemini/galar/2896-Hoarsteed.jpg) and the side view of its three-view sheet:
-# Glastrier grown into a king's charger: its mask of ice a helm of hoarfrost with two great horns that rise from the brow
-# and part, spikes at the cheeks; a long mane of ice that falls to its breast, a cape of ice over its back that hangs down
-# its flanks in icicles, a collar that meets in a keel, a tail of long blades, a crown of frost over each shaggy fetlock.
+# Glastrier grown into a king's charger: a horse's long deep head, turned a little aside so that its length is seen, its mask
+# of ice a helm of hoarfrost with two horns that rise from the brow side by side, spikes at the cheeks; a great mane of ice
+# that covers the neck and falls to its breast, a cape of ice over its back that hangs down its flanks in icicles, a collar
+# that meets in a keel, a tail of long blades, a crown of frost over each shaggy fetlock.
 # Shared with its lot through sibling("hoarsteed"): Metric (places in metres for cobaltarch's Limb), `cut` (a solid whose
 # every face has a tone of its own: ice, cut stone), `horn` (a faceted horn along a curve), `strake` (a ridged plate laid
 # along a line on a skin), `hoof`, `frill` (a ring with a torn edge round a limb).
@@ -25,9 +26,10 @@ tress = sibling("majesthound").tress
 tier = sibling("huggrizzle").tier
 slabbed = sibling("claysteed").slabbed
 build_worn = sibling("scimitail").build_worn
+pelt = sibling("majesthound").pelt
 
-COAT, COATD = "#CFD8E8", "#9FADC9"
-ICE = ("#8FC4E0", "#C6E8F5", "#5D97C2")
+COAT, COATD = "#E4E8F1", "#A9B0C8"
+ICE = ("#8FC4E0", "#BDE3F2", "#5D97C2")
 MANE = [(0, "#5F9AC4"), (0.35, "#84BCDC"), (0.75, "#A6D6EB"), (1, "#D2EFF8")]
 INK = "#101A33"
 
@@ -103,10 +105,37 @@ def frill(b, name, at, rows, tones, bone, teeth=8, up=0.03, down=0.02, seed=0, m
 
 # --- the horse -------------------------------------------------------------------------------------------------------
 TRUNK = Limb(M, [(0.335, 0.62, 0.07, 0, 0.07), (0.29, 0.62, 0.125, 0, 0.12), (0.19, 0.61, 0.165, 0, 0.166), (0.06, 0.59, 0.163, 0, 0.166), (-0.08, 0.595, 0.17, 0, 0.166), (-0.2, 0.605, 0.18, 0, 0.17), (-0.285, 0.605, 0.15, 0, 0.142), (-0.335, 0.605, 0.085, 0, 0.075)], ref=(0, 0, 1))
-NECK = Limb(M, [(-0.165, 0.7, 0.145, 0, 0.115), (-0.23, 0.8, 0.12, 0, 0.092), (-0.29, 0.905, 0.095, 0, 0.074), (-0.335, 0.99, 0.078, 0, 0.064)])
+NECK = Limb(M, [(-0.165, 0.7, 0.148, 0, 0.116), (-0.228, 0.8, 0.128, 0, 0.096), (-0.282, 0.905, 0.108, 0, 0.081), (-0.322, 1.0, 0.092, 0, 0.071)])
 FORE = Limb(M, [(-0.2, 0.6, 0.095, 0.092, 0.07), (-0.205, 0.46, 0.068, 0.1, 0.062), (-0.208, 0.35, 0.05, 0.102, 0.049), (-0.212, 0.285, 0.049, 0.102, 0.049), (-0.206, 0.2, 0.036, 0.103, 0.038), (-0.212, 0.09, 0.042, 0.104, 0.043), (-0.216, 0.06, 0.042, 0.104, 0.043)])
 HIND = Limb(M, [(0.2, 0.61, 0.12, 0.088, 0.07), (0.185, 0.47, 0.088, 0.1, 0.068), (0.222, 0.36, 0.056, 0.103, 0.05), (0.252, 0.29, 0.047, 0.104, 0.044), (0.24, 0.2, 0.037, 0.104, 0.038), (0.228, 0.09, 0.042, 0.105, 0.043), (0.224, 0.06, 0.042, 0.105, 0.043)])
-SKULL = Limb(M, [(-0.35, 1.025, 0.06, 0, 0.06), (-0.392, 0.992, 0.084, 0, 0.07), (-0.44, 0.94, 0.074, 0, 0.063), (-0.482, 0.888, 0.054, 0, 0.049), (-0.512, 0.848, 0.047, 0, 0.046), (-0.526, 0.828, 0.036, 0, 0.037)], ref=(0, -0.7, 0.7))
+SKULL = Limb(M, [(-0.345, 1.035, 0.07, 0, 0.066), (-0.4, 0.992, 0.102, 0, 0.078), (-0.46, 0.925, 0.092, 0, 0.069), (-0.512, 0.866, 0.069, 0, 0.054), (-0.552, 0.82, 0.059, 0, 0.051), (-0.572, 0.794, 0.046, 0, 0.042)], ref=(0, -0.7, 0.7))
+
+
+class Turned(Bird):
+    """Everything laid down facing ahead and then its neck turned a little to -X, more and more on the way up to the head, so
+    that the front camera sees the cheek and the length of the face, as the drawing does. A pair is laid whole, not mirrored."""
+    turn, pivot, lo, hi = math.radians(-24), np.array([0, -0.2]), np.array([-0.16, 0.7]), np.array([-0.335, 1.0])
+
+    def far(self, P):
+        c = self.hi - self.lo; return self.turn * smoothstep(0.0, 1.0, (P[:, 1:] - self.lo) @ c / (c @ c))
+
+    def swing(self, P, a):
+        Q = np.array(P, float); d = Q[:, :2] - self.pivot; c, q = np.cos(a), np.sin(a); Q[:, 0] = self.pivot[0] + d[:, 0] * c - d[:, 1] * q; Q[:, 1] = self.pivot[1] + d[:, 0] * q + d[:, 1] * c; return Q
+
+    def out(self, V):
+        V = np.array(V, float); return self.swing(V, self.far(V))
+
+    def back(self, P):
+        P = np.array(P, float); Q = P
+        for _ in range(14):
+            Q = self.swing(P, -self.far(Q))
+        return Q
+
+    def add(self, name, shape, colour, bone, tint=None, mirror=False, **kw):
+        if not mirror:
+            return super().add(name, shape, colour, bone, tint=tint, **kw)
+        V, F = shape
+        super().add(name + "R", (V, F), colour, bone.format(s="R"), tint=tint, **kw); super().add(name + "L", (np.asarray(V) * (-1, 1, 1), [f[::-1] for f in F]), colour, bone.format(s="L"), tint=tint, **kw)
 
 
 def add_body(b):
@@ -115,12 +144,12 @@ def add_body(b):
     for L in (FORE, HIND):
         L.w, L.h = L.w * 1.12, L.h * 1.12
     b.add("fore", FORE.shape(22), COAT, "leg{s}", mirror=True); b.add("hind", HIND.shape(22), COAT, "hind{s}", mirror=True)
-    b.add("skull", SKULL.shape(26), COAT, "head"); b.add("jaw", ell((0.03, -0.385, 0.925), (0.036, 0.062, 0.058)), COAT, "head", mirror=True)
-    b.add("lip", ell((0, -0.503, 0.815), (0.037, 0.034, 0.024), rot=(40, 0, 0)), COAT, "head")
+    b.add("skull", SKULL.shape(26), COAT, "head"); b.add("jaw", ell((0.034, -0.392, 0.912), (0.041, 0.074, 0.07)), COAT, "head", mirror=True)
+    b.add("lip", ell((0, -0.545, 0.78), (0.042, 0.039, 0.027), rot=(40, 0, 0)), COAT, "head")
     b.paint(lambda P: 0.85 * smoothstep(0.56, 0.44, P[:, 2]) * (P[:, 2] > 0.4), COATD, on=["trunk", "breast"])
     b.paint(lambda P: 0.7 * smoothstep(0.075, 0.045, np.abs(P[:, 0])) * (P[:, 2] < 0.5), COATD, on=["fore", "hind"])
     b.paint(lambda P: 0.7 * smoothstep(0.045, 0.0, np.abs(P[:, 0])) * (P[:, 1] < -0.2), COATD, on=["neck"])
-    b.paint(lambda P: 0.45 * smoothstep(0.05, 0.02, np.abs(P[:, 2] - 0.86 + 0.6 * (P[:, 1] + 0.42))) * (P[:, 1] > -0.44), COATD, on=["jaw", "skull"])
+    b.paint(lambda P: 0.45 * smoothstep(0.05, 0.02, np.abs(P[:, 2] - 0.835 + 0.6 * (P[:, 1] + 0.42))) * (P[:, 1] > -0.45), COATD, on=["jaw", "skull"])
 
 
 def add_head(b, tree):
@@ -132,63 +161,67 @@ def add_head(b, tree):
     for i, (L, R) in enumerate((([(14, 10), (30, 26), (34, 44), (22, 66), (10, 84)], (0.006, 0.0165, 0.0155, 0.011, 0.002)), ([(72, 6), (88, 24), (76, 44), (52, 62), (42, 76)], (0.003, 0.011, 0.012, 0.0095, 0.002)))):
         P = at([p[0] for p in L], [p[1] for p in L], [0.012] * 5); horn(b, f"ridge{i}", P, R, ICE, "head", seg=5, n=8, seed=i, mirror=True)
     # the spikes behind the cheek
-    for i, (p, d, L, r) in enumerate((((0.052, -0.35, 1.03), (0.3, 0.62, 0.8), 0.125, 0.026), ((0.064, -0.352, 0.985), (0.5, 0.95, 0.42), 0.105, 0.024), ((0.066, -0.365, 0.945), (0.45, 1, 0.05), 0.095, 0.023))):
+    for i, (p, d, L, r) in enumerate((((0.056, -0.348, 1.05), (0.3, 0.62, 0.8), 0.125, 0.028), ((0.07, -0.346, 0.995), (0.5, 0.95, 0.42), 0.11, 0.027), ((0.073, -0.356, 0.945), (0.45, 1, 0.05), 0.1, 0.026))):
         p, d = np.array(p), unit(*d); horn(b, f"spike{i}", [p - d * 0.03, p + d * L * 0.4, p + d * L + (0, 0, 0.012)], (r, r * 0.8, 0.001), ICE, "head", seg=5, n=3, seed=10 + i, mirror=True)
-    # the two horns: out of the brow, forward and apart, then up
-    horn(b, "horn", [(0.036, -0.4, 1.035), (0.084, -0.468, 1.09), (0.13, -0.498, 1.165), (0.151, -0.486, 1.24), (0.143, -0.452, 1.315)], (0.051, 0.047, 0.039, 0.026, 0.001), ICE, "head", seg=6, n=9, seed=4, mirror=True, flat=0.85)
-    horn(b, "hornroot", [(0.026, -0.385, 1.02), (0.044, -0.42, 1.047), (0.06, -0.442, 1.067)], (0.05, 0.054, 0.042), (ICE[2], ICE[0], "#4A82AE"), "head", seg=7, n=2, seed=5, mirror=True)
+    # the two horns: out of the brow side by side, forward, then up and a little back
+    horn(b, "horn", [(0.036, -0.425, 1.045), (0.066, -0.478, 1.096), (0.09, -0.504, 1.155), (0.098, -0.5, 1.215), (0.09, -0.476, 1.27)], (0.041, 0.038, 0.031, 0.02, 0.001), ICE, "head", seg=6, n=7, seed=4, mirror=True, flat=0.85)
+    horn(b, "hornroot", [(0.026, -0.405, 1.03), (0.04, -0.432, 1.055), (0.053, -0.455, 1.075)], (0.043, 0.046, 0.037), (ICE[2], ICE[0], "#4A82AE"), "head", seg=7, n=2, seed=5, mirror=True)
     # ears between the mane and the helm
-    b.add("ear", outward(ell((0.05, -0.335, 1.105), (0.023, 0.014, 0.052), rot=(8, 16, 0), deform=lambda V: V * np.stack([np.where(V[:, 2] > 0, 1 - 0.8 * np.clip(V[:, 2], 0, 1) ** 1.3, 1)] * 2 + [np.ones(len(V))], 1), sub=3)), COAT, "head", fuse=False, mirror=True)
+    b.add("ear", outward(ell((0.054, -0.328, 1.125), (0.025, 0.015, 0.056), rot=(8, 16, 0), deform=lambda V: V * np.stack([np.where(V[:, 2] > 0, 1 - 0.8 * np.clip(V[:, 2], 0, 1) ** 1.3, 1)] * 2 + [np.ones(len(V))], 1), sub=3)), COAT, "head", fuse=False, mirror=True)
     for s in (1, -1):
-        f = so.Face(tree, (0.031, -0.518, 0.848), (0.62, -0.75, 0.05), s); b.add(f"nostril{s}", cutout(f.at, so.oval(0.0085, 0.0135, n=14), 0.0015, 0.006, 0.01), "#4A5674", "head", fuse=False, surface="skin")
-        L = [np.array(tree.find_nearest(Vector((x * s, y, z)))[0]) for x, y, z in ((0.004, -0.545, 0.812), (0.022, -0.53, 0.808), (0.037, -0.505, 0.812), (0.04, -0.48, 0.826))]
+        f = so.Face(tree, (0.036, -0.563, 0.818), (0.62, -0.75, 0.05), s); b.add(f"nostril{s}", cutout(f.at, so.oval(0.0098, 0.0155, n=14), 0.0015, 0.006, 0.01), "#4A5674", "head", fuse=False, surface="skin")
+        L = [np.array(tree.find_nearest(Vector((x * s, y, z)))[0]) for x, y, z in ((0.004, -0.594, 0.776), (0.025, -0.577, 0.771), (0.042, -0.548, 0.776), (0.046, -0.519, 0.792))]
         b.add(f"mouth{s}", outward(tube(spline(L, n=12), np.interp(np.linspace(0, 1, 12), [0, 0.6, 1], [0.0038, 0.0038, 0.0015]), seg=6, per=1)), "#4A5674", "head", fuse=False)
 
 
 def add_mane(b, tree):
-    face = lambda s: (0.9 * s, -0.25, 0.25)
-    b.add("crest", outward(tube([(0, -0.36, 1.06), (0, -0.3, 1.04), (0, -0.225, 0.95), (0, -0.15, 0.85), (0, -0.09, 0.765)], [0.05, 0.068, 0.07, 0.062, 0.035], seg=14, per=4)), "#6FA8CC", "head", fuse=False, surface="hair")
-    n = 0
-    # three rows a side, the lowest first: (root's y, z), the way it falls (dy, dz), its length, its width
-    for row, (x0, off, R) in enumerate(((0.05, 0.0, ((-0.3, 1.02, 0.02, 0.33, 0.075), (-0.245, 0.96, 0.03, 0.36, 0.085), (-0.19, 0.9, 0.05, 0.33, 0.085), (-0.14, 0.835, 0.075, 0.25, 0.075))),
-                                       (0.035, 0.02, ((-0.33, 1.05, 0.05, 0.27, 0.07), (-0.27, 1.01, 0.085, 0.31, 0.08), (-0.21, 0.94, 0.11, 0.28, 0.08), (-0.155, 0.87, 0.12, 0.23, 0.07))),
-                                       (0.018, 0.036, ((-0.34, 1.075, 0.12, 0.18, 0.065), (-0.275, 1.045, 0.15, 0.2, 0.075), (-0.215, 0.97, 0.16, 0.19, 0.07), (-0.16, 0.9, 0.15, 0.16, 0.065))))):
-        for i, (y, z, dy, L, w) in enumerate(R):
-            for s in (1, -1):
-                P = []; k = (1.0 if s > 0 else 0.9) * (1 + 0.06 * math.sin(3 * i + row))
-                for t in np.linspace(0, 1, 5):
-                    yy, zz = y + dy * t ** 1.5 - 0.02 * math.sin(math.pi * t), z - L * k * t; h = tree.ray_cast(Vector((0.4 * s, yy, zz)), Vector((-s, 0, 0))); x = abs(h[0][0]) if h[0] is not None and h[0][0] * s > 0 else 0.03
-                    P.append((s * (max(x, x0 * (1 + t)) + off * (0.5 + 0.5 * t) + 0.012 + (0.022 * (t - 0.6) if t > 0.6 else 0)), yy, zz))
-                tress(b, f"mane{n}", P, [w * 0.3, w * 0.5, w * 0.48, w * 0.3, 0], [w * 0.17, w * 0.2, w * 0.18, w * 0.12, 0], "head", stops=MANE, ridges=3, face=face(s), n=12, m=12, seed=n * 1.7, deep=0.2, tone=(1.0, 0.93, 1.07)[(i + row) % 3]); n += 1
-    # the points that break its outline behind, and the shock over the poll
-    for i, (p, d, L, w) in enumerate((((0, -0.31, 1.09), (0.22, 0.85, 0.5), 0.2, 0.062), ((0.0, -0.33, 1.1), (-0.12, 0.6, 0.9), 0.15, 0.052), ((0.015, -0.28, 1.075), (0.3, 1, 0.12), 0.22, 0.066), ((0, -0.24, 1.0), (-0.1, 1, 0.05), 0.2, 0.066),
-                                       ((0, -0.21, 0.95), (0.2, 1, -0.12), 0.185, 0.064), ((0, -0.18, 0.89), (-0.12, 1, -0.2), 0.17, 0.06), ((0, -0.15, 0.835), (0.12, 1, -0.3), 0.15, 0.055), ((0.01, -0.36, 1.095), (0.25, 0.2, 1), 0.1, 0.045))):
+    """The mane: down each side of the neck two coats of long locks, the under one to the breast and the shoulder, each one sheet
+    whose hem alone is parted; a shock over the poll and points that break its outline behind."""
+    CREST = spline([(0, -0.375, 1.095), (0, -0.3, 1.09), (0, -0.22, 0.99), (0, -0.155, 0.895), (0, -0.1, 0.825)], n=60); g = lambda M, u: np.stack([np.interp(u, np.linspace(0, 1, len(M)), M[:, i]) for i in range(M.shape[1])], -1)
+    b.add("crest", outward(tube([(0, -0.36, 1.07), (0, -0.3, 1.055), (0, -0.225, 0.955), (0, -0.15, 0.855), (0, -0.085, 0.765)], [0.05, 0.068, 0.07, 0.062, 0.035], seg=14, per=4)), "#6FA8CC", "head", fuse=False, surface="hair")
+    def hair(dark):
+        def tone_(u, w, s, i):
+            C = ramp(w, MANE) * (1 - 0.16 * smoothstep(0.35, 1.0, np.abs(s)) * smoothstep(0.1, 0.5, w))[:, None]; return C * (dark + 0.05 * np.sin(np.asarray(i) * 2.4))[:, None]
+        return tone_
+    # how far from the middle the hair lies at each height: over the neck, then over the shoulder, a little less before the breast
+    Z, XZ = np.array([0.50, 0.60, 0.68, 0.76, 0.85, 0.95, 1.05, 1.12]), np.array([0.192, 0.191, 0.180, 0.150, 0.118, 0.103, 0.094, 0.076])
+    z = np.linspace(0.3, 1.3, 201); g_ = np.exp(-(np.arange(-24, 25) * 0.005 / 0.045) ** 2); Z, XZ = z, np.convolve(np.pad(np.interp(z, Z, XZ), 24, mode="edge"), g_ / g_.sum(), mode="valid")      # with no kink for a lock to fold at
+    through = lambda five, u: np.polyval(np.polyfit(np.linspace(0, 1, 5), five, 4), u)
+    # (how far out, the hem's height along the crest, how far back the locks fall, how many, how high they part)
+    for j, (off, hem, dy, n, up) in enumerate(((0.0, (0.585, 0.560, 0.590, 0.630, 0.670), (0.085, 0.055, 0.05, 0.07, 0.12), 6, (0.64, 0.76)), (0.020, (0.790, 0.735, 0.725, 0.720, 0.730), (0.12, 0.115, 0.115, 0.12, 0.15), 5, (0.60, 0.74)))):
+        for sg in (1, -1):
+            r = np.random.RandomState(5 * j + (sg < 0) * 3 + 1)
+            def at(u, w, off=off, hem=hem, dy=dy, sg=sg, j=j):
+                u, w = np.broadcast_arrays(np.asarray(u, float), np.asarray(w, float)); c = g(CREST, u); lo = through(hem, u); y = c[..., 1] + through(dy, u) * w ** 1.4; z = c[..., 2] + (lo - c[..., 2]) * w
+                x = np.interp(z, Z, XZ) * (1 - 0.18 * smoothstep(-0.18, -0.36, y) * smoothstep(0.92, 0.62, z)); x = (x + off) * np.sin(np.clip(w / np.interp(u, [0.68, 1], [0.22, 0.75]), 0, 1) * math.pi / 2) ** 0.8
+                return np.stack([x * sg, y, z + 0.012 * j], -1)
+            q = [(r.uniform(0.85, 1.2), r.uniform(0.88, 1.02), r.uniform(-0.45, 0.45), r.uniform(*up)) for _ in range(n)]
+            pelt(b, f"mane{j}{sg}", at, q, "head", hair(0.96 if j == 0 else 1.02), nu=10, nv=14, thick=0.024, puff=0.011, flick=0.003, closed=False, surface="hair")
+    # the points that break its outline behind, the broad lock it ends in over the withers, and the shock over the poll
+    for i, (p, d, L, w) in enumerate((((0, -0.31, 1.10), (0.22, 0.85, 0.5), 0.2, 0.07), ((0.0, -0.33, 1.11), (-0.12, 0.6, 0.9), 0.14, 0.058), ((0.015, -0.28, 1.085), (0.3, 1, 0.12), 0.22, 0.076), ((0, -0.24, 1.01), (-0.1, 1, 0.05), 0.21, 0.078),
+                                       ((0, -0.21, 0.96), (0.2, 1, -0.12), 0.2, 0.076), ((0, -0.18, 0.9), (-0.12, 1, -0.2), 0.185, 0.072), ((0, -0.15, 0.868), (0.03, 1, -0.25), 0.30, 0.20), ((0.01, -0.37, 1.10), (0.25, 0.2, 1), 0.1, 0.05))):
         p, d = np.array(p), unit(*d); P = [p - d * 0.03, p + d * L * 0.35 + (0, 0, 0.012), p + d * L * 0.7 + (0, 0, 0.006), p + d * L - (0, 0, 0.004)]
-        tress(b, f"point{i}", P if i in (1, 7) else [q + np.array([0, 0.004, 0]) for q in P], [w * 0.42, w * 0.5, w * 0.32, 0], [w * 0.26, w * 0.26, w * 0.16, 0], "head", stops=MANE, ridges=3, face=(0.75, -0.35, 0.5), n=10, m=12, seed=i * 2.1, deep=0.2, tone=(1.02, 0.94)[i % 2])
-    for i, (y, z, dy, L, w) in enumerate(((-0.29, 1.05, 0.75, 0.27, 0.085), (-0.235, 0.985, 0.7, 0.27, 0.09), (-0.185, 0.915, 0.6, 0.25, 0.09), (-0.14, 0.845, 0.55, 0.2, 0.08))):      # down the back of the neck, a pair and one between
-        for s in (1, -1, 0):
-            p = np.array([0.04 * s, y + 0.045 + (0.022 if s == 0 else 0), z + (0.03 if s == 0 else 0)]); d = unit(0.16 * s, dy, -1)
-            tress(b, f"back{i}{s}", [p - d * 0.03, p + d * L * 0.35 + (0, 0.014, 0), p + d * L * 0.72 + (0, 0.012, 0), p + d * L + (0, 0.03, 0)], [w * 0.42, w * 0.55, w * 0.38, 0], [w * 0.2, w * 0.22, w * 0.14, 0], "head", stops=MANE, ridges=3, face=(0.35 * s, 0.9, 0.3), n=10, m=12, seed=i * 1.3 + s, deep=0.22, tone=(1.0, 0.92, 1.05)[s])
+        tress(b, f"point{i}", P if i in (1, 7) else [q + np.array([0, 0.004, 0]) for q in P], [w * 0.42, w * 0.5, w * 0.32, 0], [w * (0.17 if i == 6 else 0.26), w * (0.17 if i == 6 else 0.26), w * 0.16, 0], "head", stops=MANE, ridges=3, face=(0.1, 0.3, 1) if i == 6 else (0.75, -0.35, 0.5), n=10, m=12, seed=i * 2.1, deep=0.2, tone=(1.02, 0.94)[i % 2])
 
 
 def add_cape(b, tree):
     T = TRUNK.at(tree, 0.1)
     def over(s, h):
         def S(u, d):
-            u, d = np.broadcast_arrays(np.asarray(u, float), np.asarray(d, float)); return T(np.ravel(d) * s, 6 + 72 * np.ravel(u), np.full(u.size, h)).reshape(*u.shape, 3)
+            u, d = np.broadcast_arrays(np.asarray(u, float), np.asarray(d, float)); return T(np.ravel(d) * s, 12 + 56 * np.ravel(u), np.full(u.size, h)).reshape(*u.shape, 3)
         return S
     for s in (1, -1):
-        tier(b, f"icicles{s}", over(s, 0.012), 8, lambda u: 0 * u + 30.0, lambda u: 134 + 20 * np.sin(u * 17 + 0.6) - 14 * (u > 0.85), "body", (ICE[2], ICE[0], ICE[1]), deep=0.62, bump=0.009, thick=0.024, rise=0.006, per=8, nv=9, seed=5 if s > 0 else 8, sharp=1.2, sway=0.0, tilt=0, surface="shell", mix=0.3)
-        tier(b, f"sheet{s}", over(s, 0.024), 12, lambda u: 0 * u - 2.0, lambda u: 80 + 10 * np.sin(u * 13), "body", (ICE[2], "#9ACDE5", "#C9EAF5"), deep=0.5, bump=0.006, thick=0.02, rise=0.006, per=6, nv=7, seed=2 if s > 0 else 3, sharp=1.5, sway=0.0, tilt=0, surface="shell", mix=0.4)
+        tier(b, f"icicles{s}", over(s, 0.012), 7, lambda u: 0 * u + 30.0, lambda u: 134 + 20 * np.sin(u * 17 + 0.6) - 14 * (u > 0.85), "body", (ICE[2], ICE[0], ICE[1]), deep=0.62, bump=0.009, thick=0.024, rise=0.006, per=8, nv=9, seed=6 if s > 0 else 8, sharp=1.2, sway=0.0, tilt=0, surface="shell", mix=0.3)
+        tier(b, f"sheet{s}", over(s, 0.024), 10, lambda u: 0 * u - 2.0, lambda u: 80 + 10 * np.sin(u * 13), "body", (ICE[2], "#9ACDE5", "#C9EAF5"), deep=0.5, bump=0.006, thick=0.02, rise=0.006, per=6, nv=7, seed=2 if s > 0 else 3, sharp=1.5, sway=0.0, tilt=0, surface="shell", mix=0.4)
     # slabs of ice down the spine, each over the next
-    for i, (v0, v1) in enumerate(((2, 27), (20, 44), (37, 61), (54, 75))):
+    for i, (v0, v1) in enumerate(((2, 27), (20, 41), (34, 51))):
         def place(p, t, v0=v0, v1=v1, i=i):
             p, t = np.ravel(np.asarray(p, float)), np.ravel(np.asarray(t, float)); a = (2 * p - 1) * (44 + 5 * (i % 2)); v = v0 + (v1 - v0) * t - 7 * (1 - t) * np.abs(np.sin(p * math.pi * 3 + i)); h = 0.026 + 0.016 * (1 - t)
             P = T(a, v, h); N = P - T(a, v, h - 0.01); return P, N / np.linalg.norm(N, axis=1, keepdims=True)
         slabbed(b, f"slab{i}", place, ("#93C8E2", "#BFE4F2", ICE[2]), "body", nu=17, nv=7, thick=0.024, soft=0.14)
-    # the collar: from the withers round to a keel on the breast, and the long icicle under it
-    strake(b, "collar", tree, [(0.05, -0.07, 0.79), (0.125, -0.13, 0.76), (0.15, -0.21, 0.69), (0.125, -0.29, 0.635), (0.06, -0.345, 0.59), (-0.004, -0.36, 0.565)], (0.01, 0.06, 0.075, 0.075, 0.085, 0.1), ("#7DB4D5", "#A9D7EC", "#4F86B3"), "body", thick=0.02, mirror=True, seed=3, lift=0.012)
-    for i, (x, y, z, L, r) in enumerate(((0, -0.372, 0.55, 0.17, 0.034), (0.05, -0.352, 0.57, 0.09, 0.02), (0.092, -0.325, 0.6, 0.105, 0.021), (0.128, -0.28, 0.61, 0.08, 0.02), (0.15, -0.225, 0.64, 0.1, 0.021))):
+    # the collar: out from under the mane at the shoulder round to a keel on the breast, and the long icicle under it
+    strake(b, "collar", tree, [(0.148, -0.205, 0.69), (0.143, -0.245, 0.665), (0.12, -0.295, 0.632), (0.06, -0.345, 0.59), (-0.004, -0.36, 0.565)], (0.025, 0.068, 0.075, 0.085, 0.1), ("#7DB4D5", "#A9D7EC", "#4F86B3"), "body", thick=0.02, mirror=True, seed=3, lift=0.012)
+    for i, (x, y, z, L, r) in enumerate(((0, -0.372, 0.55, 0.17, 0.034), (0.05, -0.352, 0.57, 0.09, 0.02), (0.092, -0.325, 0.6, 0.105, 0.021), (0.128, -0.28, 0.61, 0.08, 0.02))):
         p = np.array([x, y, z]); horn(b, f"drop{i}", [p + (0, 0, 0.03), p - (0, 0.004, L * 0.4), p - (0, -0.004, L)], (r, r * 0.72, 0.001), ICE, "body", seg=5, n=4, seed=20 + i, mirror=x > 0)
 
 
@@ -211,7 +244,7 @@ def add_feet(b):
 
 
 def hoarsteed(src, out):
-    k = Kit(src, coat="fur"); b = Bird(k)
+    k = Kit(src, coat="fur"); b = Turned(k)
     add_body(b); tree = b.skin(0.0095)
     add_head(b, tree); add_mane(b, tree); add_cape(b, tree); add_tail(b); add_feet(b)
     def weigh(P, W, bi):                                                      # the neck follows the head more and more on its way up
@@ -219,7 +252,7 @@ def hoarsteed(src, out):
     k.weigh = weigh
     build_worn(b, ["mane", "back"], voxel=0.0095, smooth=4, band=0.006, wband=0.05)
     almond = [(-1.0, -0.62), (-0.55, 0.12), (0.05, 0.52), (0.6, 0.62), (1.0, 0.42), (0.75, -0.3), (0.15, -0.72), (-0.5, -0.85)]
-    ex.eyes_of(b, tree, (0.066, -0.428, 0.975), (0.86, -0.5, 0.1), (0.044, 0.03), almond,
+    ex.eyes_of(b, tree, (0.072, -0.455, 0.968), (0.88, -0.46, 0.1), (0.043, 0.0295), almond,
                [(None, "#0C1230", None), (so.oval(0.42, 0.62, (0.02, -0.12), n=18), "#1B2C66", None), (so.oval(0.17, 0.24, (0.12, 0.16), n=12), "#FFFFFF", None)], INK, brow=(0.1, 0.45), line=0.34, rim=1.2, base=0.0145)
     k.export(out)
 

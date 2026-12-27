@@ -127,6 +127,10 @@ public sealed class BakedRegion
     public bool HasSeason(Core.Season s, int x, int z) =>
         Index.Seasons is { } seasons && seasons.TryGetValue(BakedSeasonCovers.NameOf(s), out var list) && list.Exists(c => c[0] == x && c[1] == z);
 
+    /// <summary>The woods of the wild land (<see cref="OpenWoods"/>), read the first time they are asked for: what the picture stands on its hills, read by no rule.</summary>
+    public IReadOnlyList<OpenWildTree> Woods => woods ??= OpenWoods.Of(Folder);
+    private IReadOnlyList<OpenWildTree>? woods;
+
     /// <summary>Lets go of every chunk read (they are read again when next asked for).</summary>
     public void Forget() => loaded.Clear();
 

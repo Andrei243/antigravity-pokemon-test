@@ -21,7 +21,7 @@ internal readonly record struct OpenTuft(Vector3 At, int Variant, float Yaw, flo
 internal static class OpenGrass
 {
     /// <summary>Tufts to a square metre of grass, the steepest ground they stand on (degrees) and how far from the player they are drawn (metres).</summary>
-    public const float Density = 2.2f, Steepest = 34f, Reach = 22f, Fade = 5f;
+    public const float Density = 2.2f, Steepest = 58f, Reach = 22f, Fade = 5f;
 
     /// <summary>The tufts' looks: the grass's, the light grass's, the deep grass's and the highland's, by the cover under them.</summary>
     public const int Variants = 4;

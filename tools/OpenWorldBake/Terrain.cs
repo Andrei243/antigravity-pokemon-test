@@ -256,13 +256,17 @@ public sealed class TerrainWorld
         double fx = Noise.Smooth(p.X / 2.6, p.Z / 2.6, 5203) - 0.5, fz = Noise.Smooth(p.X / 2.6, p.Z / 2.6, 5204) - 0.5;
         var wide = new D3(p.X + wx * 5 + fx * 1.4, p.Y, p.Z + wz * 5 + fz * 1.4);
         double pathX = p.X + wx * 0.9 + fx * 0.9, pathZ = p.Z + wz * 0.9 + fz * 0.9;
+        bool bare = false;
         foreach (var paint in Paint)
             if (paint.Holds(paint.Cover is Cover.Paving or Cover.ClimbableRock or Cover.Rock or Cover.RockDark ? p : wide, walkable))
             {
                 // In wild land a painted floor stops at the foot of a face: no cliff of sand, grass or paving
-                if (Wilds != null && !walkable && (n.Y < 0.55 || paint.Cover != Cover.Snow) && paint.Cover is not (Cover.ClimbableRock or Cover.Rock or Cover.RockDark)) break;
+                if (Wilds != null && !walkable && (n.Y < 0.55 || paint.Cover != Cover.Snow) && paint.Cover is not (Cover.ClimbableRock or Cover.Rock or Cover.RockDark)) { bare = paint.Cover is Cover.Sand or Cover.Snow; break; }
                 return paint.Cover;
             }
+        // A hillside of the wild is green up to sixty degrees (style guide, "Wild land"), but over sand
+        if (!walkable && !bare && n.Y >= 0.5 && Wilds != null && Wilds.Hillside(p.X, p.Z) > 0.35)
+            return p.Y > SnowAbove ? Cover.Snow : p.Y > HighlandAbove ? Cover.Highland : Noise.Smooth(p.X / 6, p.Z / 6, 32) > 0.6 ? Cover.Grass : Cover.GrassDeep;
         if (!walkable) return n.Y < 0.45 ? Cover.RockDark : Cover.Rock;
         foreach (var road in Roads)
             if (road.DistanceXZ(pathX, pathZ) < road.HalfWidth) return Cover.Path;

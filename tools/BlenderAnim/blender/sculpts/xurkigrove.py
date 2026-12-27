@@ -96,7 +96,7 @@ def add_trunk(b):
         P = trunk_line(i); tress(b, f"trunk{i}", P, [0.05, 0.057, 0.056, 0.052, 0.047, 0.045, 0.044, 0.044, 0.042], "body", (0.3, -1, 0), f=0.92, strands=9, twist=1.5, n=52, na=54, tones=CABLE if i else PALEC, seed=i * 2.0)
     # loose cables laid over them: grey, black and bare copper
     L = []
-    for j, (i, da, r, c) in enumerate(((0, 0.05, 0.0135, GREY), (1, 0.05, 0.0125, COPPER), (2, 0.052, 0.0135, SOFT), (1, -0.05, 0.0135, GREY), (0, -0.045, 0.011, COPPER))):
+    for j, (i, da, r, c) in enumerate(((0, 0.05, 0.0135, GREY), (1, 0.05, 0.009, COPPER), (2, 0.052, 0.0135, SOFT), (1, -0.05, 0.0135, GREY), (0, -0.045, 0.0085, COPPER))):
         P = np.array(trunk_line(i, n=11, z0=0.1, z1=0.84)); o = P.copy(); o[:, 2] = 0; o /= np.linalg.norm(o, axis=1, keepdims=True); s = np.stack([-o[:, 1], o[:, 0], 0 * o[:, 0]], 1); L.append((P + o * 0.034 + s * da * 0.8 + np.array([0, 0, 0.012]) * (j % 2), [r] * 11, c))
     wires(b, "trunkwires", L, "body")
     for n_, i, q, cs in (("ta", 0, 4, (YELLOW, RED)), ("tb", 1, 3, (YELLOW, RED, BLUE)), ("tc", 2, 5, (BLUE, YELLOW)), ("td", 0, 6, (RED, YELLOW))):
@@ -105,101 +105,124 @@ def add_trunk(b):
 
 # ==== the roots ======================================================================================================================
 def add_roots(b):
-    L, k = [], 0
-    R = ((0, 0.36, 0.05, "plug"), (22, 0.42, -0.05, "fray"), (58, 0.33, 0.05, "plug"), (84, 0.3, -0.05, "bare"), (112, 0.34, 0.06, "fray"), (142, 0.38, -0.05, "plug"), (172, 0.41, 0.05, "fray"), (206, 0.4, -0.06, "bare"),
-         (232, 0.36, 0.05, "plug"), (262, 0.31, -0.05, "fray"), (318, 0.33, 0.06, "plug"), (342, 0.4, -0.05, "bare"))
-    for i, (a, Ln, sw, end) in enumerate(R):
-        q = math.radians(a); d = np.array([math.cos(q), math.sin(q) * 0.86, 0]); s = np.array([-d[1], d[0], 0]); r = 0.0165 if i % 3 else 0.02
-        P = [d * 0.06 + (0, 0, 0.17), d * 0.13 + s * sw * 0.3 + (0, 0, 0.075), d * Ln * 0.55 + s * sw + (0, 0, r), d * Ln * 0.8 - s * sw * 0.5 + (0, 0, r + 0.006), d * Ln + s * sw * 0.1 + (0, 0, r)]
-        L.append((P, [r * 1.15, r * 1.1, r, r * 0.95, r * 0.9], (BLACK, SOFT, GREY)[i % 3])); e = unit(*(P[-1] - P[-2]))
-        if end == "plug":
-            plug(b, f"plug{i}", P[-1], (e[0], e[1], 0), r * 0.95, "root")
-        elif end == "fray":
-            L += fray(P[-1], (e[0], e[1], 0.12), 0.075, r, seed=i, wide=0.55)
-    # finer cables that loop between them
-    for i, a in enumerate((12, 47, 98, 128, 158, 190, 246, 290, 330)):
-        q = math.radians(a); d = np.array([math.cos(q), math.sin(q) * 0.86, 0]); s = np.array([-d[1], d[0], 0]) * (1 if i % 2 else -1)
-        L.append(([d * 0.08 + (0, 0, 0.12), d * 0.16 + s * 0.02 + (0, 0, 0.05), d * 0.24 + s * 0.07 + (0, 0, 0.014), d * 0.2 + s * 0.13 + (0, 0, 0.013), d * 0.12 + s * 0.15 + (0, 0, 0.02)], [0.0135] * 5, (SOFT, BLACK)[i % 2]))
-    wires(b, "roots", L, "root")
-    # two thick bundles that lead them, toward the front
-    for n_, P, cs in (("a", [(0.12, -0.05, 0.15), (0.15, -0.12, 0.06), (0.13, -0.21, 0.036), (0.18, -0.28, 0.034), (0.255, -0.305, 0.033)], (BLUE,)), ("b", [(-0.12, -0.03, 0.14), (-0.18, -0.08, 0.055), (-0.25, -0.1, 0.034), (-0.32, -0.17, 0.032)], (YELLOW, RED))):
-        P = np.array(P); tress(b, "bundle" + n_, P, [0.044, 0.04, 0.037, 0.034, 0.031], "root", (0, 0, 1), f=0.92, strands=6, twist=0.8, n=26, na=36, tones=CABLE); e = P[-1] - P[-2]
-        wires(b, "ends" + n_, fray(P[-1], e, 0.11, 0.0145, n=5, wide=0.6, seed=4), "root", surface="metal"); bands(b, "rb" + n_, P[-1] * 0.7 + P[-2] * 0.3, e, 0.0345, "root", cs)
+    """Many thin cables that come out of the feet at different heights, heave over one another and run out along the ground."""
+    L, rs = [], np.random.RandomState(7)
+    N = 25
+    for i in range(N):
+        q = math.radians(-96 + 360 * i / N + rs.uniform(-5, 5)); wide = abs(math.cos(q)); d = np.array([math.cos(q), math.sin(q) * 0.84, 0]); s = np.array([-d[1], d[0], 0]) * (1 if i % 2 else -1)
+        Ln = (0.36 + 0.14 * wide) * rs.uniform(0.82, 1.06); sw = rs.uniform(0.035, 0.07); r = (0.0125, 0.0105, 0.0115, 0.0098)[i % 4]; hump = (0.085, 0.03, 0.06, 0.02, 0.045)[i % 5]; z0 = (0.27, 0.16, 0.22, 0.13)[i % 4] if wide > 0.4 else 0.12
+        P = [d * 0.055 + (0, 0, z0), d * 0.125 + s * sw * 0.2 + (0, 0, z0 * 0.42 + 0.01), d * Ln * 0.48 + s * sw * 0.9 + (0, 0, hump), d * Ln * 0.66 + s * sw * 0.45 + (0, 0, r + hump * 0.25), d * Ln * 0.84 - s * sw * 0.6 + (0, 0, r + 0.002), d * Ln + s * sw * 0.15 + (0, 0, r)]
+        L.append((P, np.array([1.2, 1.15, 1.05, 1, 0.95, 0.9]) * r, (BLACK, SOFT, BLACK, GREY)[i % 4])); e = unit(*(P[-1] - P[-2]))
+        if i % 4 == 1:
+            plug(b, f"plug{i}", P[-1], (e[0], e[1], 0), 0.0135, "root")
+        elif i % 4 == 3:
+            L += fray(P[-1], (e[0], e[1], 0.12), 0.05, 0.0088, seed=i, wide=0.6)
+        elif i % 4 == 0:                                         # it forks before its end
+            g = unit(*(e - s * 0.9)); w = np.array(P[3]) * 0.4 + np.array(P[4]) * 0.6; L.append(([w, w + g * 0.05, w + g * 0.1 + e * 0.03 + (0, 0, 0.004), w + g * 0.13 + e * 0.07], [r * 0.9, r * 0.88, r * 0.82, r * 0.78], SOFT))
+    wires(b, "roots", L, "root", per=4)
+    # three bundles that lead them, slim, bound with bands and frayed at their ends
+    for n_, P, cs in (("a", [trunk_line(0)[2], (0.14, -0.1, 0.1), (0.135, -0.21, 0.04), (0.19, -0.285, 0.032), (0.28, -0.305, 0.028)], (BLUE,)), ("b", [trunk_line(1)[2], (-0.175, -0.07, 0.085), (-0.27, -0.1, 0.034), (-0.36, -0.17, 0.028)], (YELLOW, RED)), ("c", [trunk_line(2)[2], (0.08, 0.165, 0.085), (0.19, 0.21, 0.032), (0.27, 0.27, 0.028)], (YELLOW,))):
+        P = np.array(P); tress(b, "bundle" + n_, P, [0.038, 0.034, 0.03, 0.027, 0.024], "root", (0, 0, 1), f=0.92, strands=5, twist=0.8, n=24, na=30, tones=CABLE); e = P[-1] - P[-2]
+        wires(b, "ends" + n_, fray(P[-1], e, 0.085, 0.0095, n=5, wide=0.65, seed=4), "root", surface="metal"); bands(b, "rb" + n_, P[-1] * 0.7 + P[-2] * 0.3, e, 0.0285, "root", cs)
 
 
 # ==== the arms =======================================================================================================================
 def add_arms(b):
+    """Each arm is four cables plaited round nothing, so that its edge is a plait's, and at the wrist they part into five long
+    wires that hang apart, bare and alight at their ends."""
     for s, side in ((1, "R"), (-1, "L")):
         m = np.array([s, 1, 1.0]); bone = "arm" + side
-        P = np.array([(0.05, -0.02, 0.81), (0.125, -0.03, 0.765), (0.165, -0.045, 0.665), (0.19, -0.065, 0.565), (0.215, -0.085, 0.485)]) * m
-        tress(b, "arm" + side, P, [0.032, 0.0365, 0.036, 0.033, 0.026], bone, (0, -1, 0.2), f=0.95, strands=5, twist=2.0 * s, n=34, na=40, tones=CABLE)
-        L = []; T = np.gradient(P, axis=0)
-        for j, (ph, c) in enumerate(((0.6, COPPER), (3.6, GREY))):
+        P = np.array([(0.045, -0.01, 0.815), (0.125, -0.02, 0.775), (0.185, -0.035, 0.69), (0.225, -0.055, 0.59), (0.25, -0.075, 0.5)]) * m; C = spline(P, n=15); T = np.gradient(C, axis=0); L = []; W = np.interp(np.linspace(0, 1, 15), [0, 0.3, 0.8, 1], [0.019, 0.0215, 0.0185, 0.011])
+        for j, (r, c) in enumerate(((0.0165, BLACK), (0.0155, GREY), (0.0165, SOFT), (0.0085, COPPER))):
             Q = []
-            for i in range(9):
-                t = i / 8; p = np.array([np.interp(t, np.linspace(0, 1, 5), P[:, q]) for q in range(3)]); d = unit(*[np.interp(t, np.linspace(0, 1, 5), T[:, q]) for q in range(3)]); a, e = axes(d); w = ph + t * 7.5; Q.append(p + (a * math.cos(w) + e * math.sin(w)) * 0.034)
-            L.append((Q, [0.0105] * 9, c))
-        # the fingers: four wires that hang and part, bare and lit at their ends
-        for i, (dx, dy, l) in enumerate(((-0.045, -0.02, 0.1), (-0.012, -0.045, 0.13), (0.024, -0.02, 0.125), (0.05, 0.012, 0.1))):
-            w = P[-1]; q = [w + np.array([0, 0, 0.02]), w + np.array([dx * 0.5 * s, dy * 0.5, -l * 0.4]), w + np.array([dx * 1.15 * s, dy, -l * 0.75]), w + np.array([dx * s, dy * 1.2, -l])]
-            L.append((q, [0.0135, 0.0135, 0.0125, 0.0115], SOFT if i % 2 else BLACK)); d = unit(*(q[-1] - q[-2])); b.add(f"tip{side}{i}", tube([q[-1], q[-1] + d * 0.02], [0.0115, 0.0065], seg=8, per=2), SPARK, bone, fuse=False, glow=GLOW)
-        wires(b, "armwires" + side, L, bone)
-        bands(b, "ab" + side, P[2], P[3] - P[1], 0.0385, bone, (YELLOW, RED) if s > 0 else (BLUE,))
+            for i, (p, d) in enumerate(zip(C, T)):
+                a, e = axes(unit(*d)); w = j * math.pi / 2 + s * i / 14 * 8.6; Q.append(p + (a * math.cos(w) + e * math.sin(w)) * W[i] * (1.22 if j == 3 else 1.0))
+            L.append((Q, [r] * 15, c))
+        # the fingers
+        for i, (dx, dy, l) in enumerate(((-0.078, -0.03, 0.105), (-0.036, -0.065, 0.15), (0.01, -0.02, 0.172), (0.052, -0.06, 0.15), (0.092, 0.012, 0.108))):
+            w = P[-1]; q = [w + np.array([-0.012 * s, 0.004, 0.05]), w + np.array([dx * 0.12 * s, dy * 0.2, -0.004]), w + np.array([dx * 0.8 * s, dy * 0.7, -l * 0.36]), w + np.array([dx * 0.86 * s, dy, -l * 0.7]), w + np.array([dx * 1.05 * s, dy * 1.15, -l])]
+            L.append((q, [0.0125, 0.012, 0.0105, 0.0098, 0.0092], (BLACK, SOFT, BLACK, GREY, SOFT)[i])); d = unit(*(q[-1] - q[-2])); b.add(f"tip{side}{i}", tube([q[-1], q[-1] + d * 0.018], [0.0098, 0.0062], seg=8, per=2), SPARK, bone, fuse=False, glow=GLOW)
+        wires(b, "armwires" + side, L, bone, per=3)
+        bands(b, "ab" + side, C[6], C[7] - C[5], 0.0395, bone, (YELLOW, RED) if s > 0 else (BLUE,))
 
 
 # ==== the crown ======================================================================================================================
-# each bough: the way it takes in the drawing's own pixels, how deep it stands, its thickness, and what is at its end
-BOUGHS = [
-    ([(478, 352), (440, 300), (392, 262), (338, 240), (300, 165), (292, 108)], -0.03, 0.026, "hand"),
-    ([(470, 356), (420, 320), (360, 300), (300, 300), (252, 318)], -0.07, 0.022, "spark"),
-    ([(470, 362), (428, 344), (376, 344), (330, 352), (296, 366)], 0.03, 0.019, "spark"),
-    ([(392, 262), (330, 228), (262, 222), (196, 232)], 0.05, 0.018, "fray"),
-    ([(338, 240), (296, 200), (262, 160), (228, 132)], 0.0, 0.0165, "spark"),
-    ([(440, 300), (398, 236), (372, 170), (362, 100)], 0.05, 0.02, "spark"),
-    ([(372, 170), (412, 130), (440, 92), (449, 58)], 0.07, 0.0155, "spark"),
-    ([(398, 236), (420, 180), (412, 128), (408, 84)], 0.11, 0.015, "bare"),
-    ([(562, 346), (572, 280), (606, 232), (640, 180), (660, 118)], 0.02, 0.028, "hand"),
-    ([(572, 280), (556, 210), (560, 160), (566, 128)], 0.1, 0.0165, "spark"),
-    ([(560, 160), (530, 110), (512, 78), (506, 60)], 0.12, 0.015, "spark"),
-    ([(580, 340), (640, 320), (706, 322), (770, 290), (824, 262)], -0.06, 0.026, "hand"),
-    ([(584, 350), (640, 348), (704, 352), (764, 366)], 0.02, 0.019, "spark"),
-    ([(606, 232), (668, 190), (716, 140), (738, 90)], 0.05, 0.0205, "spark"),
-    ([(668, 190), (730, 176), (776, 150), (798, 126)], 0.0, 0.0175, "spark"),
-    ([(640, 320), (690, 268), (744, 240), (790, 214)], -0.03, 0.0195, "spark"),
-    ([(690, 268), (694, 236), (680, 222)], -0.09, 0.0155, "spark"),
-    ([(744, 240), (740, 196), (764, 184), (790, 178)], 0.06, 0.0145, "bulb"),
-    ([(640, 180), (612, 140), (596, 110), (572, 80)], 0.06, 0.0155, "bare"),
-    ([(338, 240), (344, 214), (336, 194)], -0.08, 0.0145, "spark"),
+def art(px, py, y=0.0):
+    """A place of the crown in the drawing's own pixels (768 of them), a little wider than drawn: neither camera of the game
+    stands square before it."""
+    return np.array([(px - 392) * 1.25 * 0.001653, y, (768 - py) * 0.001653])
+
+
+# each limb: its name, the limb it forks from ("" for the trunk), its way in the drawing's pixels after the fork, how deep its end
+# stands, its thickness at the root and at the end, and what is there: a hand of bare wires with a great spark, a spark, bare wire,
+# a plug or a bulb
+LIMBS = [
+    ("a", "", [(352, 272), (334, 240), (300, 221), (262, 209), (240, 186), (233, 158), (237, 128), (239, 98)], 0.03, 0.021, 0.0135, "hand"),
+    ("a1", "a", [(252, 202), (218, 183), (190, 170), (165, 166), (149, 171)], -0.02, 0.0115, 0.009, "bare"),
+    ("a2", "a", [(276, 213), (246, 205), (222, 186), (205, 150), (182, 114)], 0.13, 0.0115, 0.0085, "spark"),
+    ("a3", "a2", [(222, 186), (196, 166), (182, 150)], 0.2, 0.0095, 0.0085, "plug"),
+    ("b", "", [(354, 276), (322, 243), (291, 226), (281, 195), (279, 160), (290, 125), (325, 92), (358, 68), (372, 50)], 0.1, 0.0175, 0.0085, "spark"),
+    ("b1", "b", [(318, 97), (331, 76), (336, 52)], 0.18, 0.0095, 0.008, "spark"),
+    ("b2", "b", [(283, 145), (293, 114), (286, 88), (272, 72)], 0.03, 0.0095, 0.008, "spark"),
+    ("b3", "b", [(300, 113), (315, 92), (309, 62)], 0.13, 0.0085, 0.0075, "bare"),
+    ("c", "b", [(281, 195), (264, 152), (250, 124), (226, 112), (208, 98)], 0.17, 0.011, 0.008, "bare"),
+    ("c1", "c", [(262, 148), (262, 128), (257, 102)], 0.23, 0.0085, 0.0075, "spark"),
+    ("d", "", [(348, 276), (314, 254), (280, 246), (244, 240), (222, 216), (200, 203)], 0.0, 0.0145, 0.0085, "spark"),
+    ("d1", "d", [(280, 246), (246, 256), (220, 242), (194, 237)], 0.12, 0.0105, 0.0085, "spark"),
+    ("d2", "d", [(306, 252), (280, 268), (254, 266), (228, 276)], -0.05, 0.0105, 0.0085, "spark"),
+    ("e", "", [(356, 262), (328, 218), (308, 182), (303, 146), (318, 122), (336, 100)], 0.18, 0.0135, 0.008, "bare"),
+    ("e1", "e", [(304, 150), (336, 112), (360, 93), (382, 77)], 0.24, 0.0095, 0.008, "spark"),
+    ("h", "", [(404, 268), (420, 218), (446, 186), (470, 160), (478, 130), (487, 94)], 0.05, 0.022, 0.014, "hand"),
+    ("h1", "h", [(468, 162), (458, 120), (450, 78), (426, 52)], 0.16, 0.0125, 0.008, "bare"),
+    ("h2", "h1", [(456, 112), (466, 88), (465, 62)], 0.21, 0.0085, 0.0075, "bare"),
+    ("h3", "h", [(428, 205), (440, 172), (436, 134), (425, 106)], 0.12, 0.0105, 0.008, "spark"),
+    ("h4", "h3", [(438, 150), (412, 122), (399, 100)], 0.2, 0.0085, 0.008, "bulb"),
+    ("h5", "h", [(478, 132), (502, 108), (528, 90)], -0.01, 0.0105, 0.008, "bare"),
+    ("i", "", [(436, 268), (478, 245), (528, 246), (560, 233), (584, 212), (600, 203)], -0.04, 0.0185, 0.013, "hand"),
+    ("j", "", [(428, 262), (456, 232), (492, 204), (519, 170), (526, 130), (540, 102), (547, 78)], 0.13, 0.0165, 0.0085, "spark"),
+    ("j1", "j", [(524, 152), (550, 130), (574, 112), (592, 96)], 0.05, 0.0105, 0.008, "spark"),
+    ("j2", "j1", [(546, 134), (568, 134), (588, 130)], 0.13, 0.009, 0.0085, "bulb"),
+    ("j3", "j1", [(546, 134), (556, 118), (555, 106)], -0.02, 0.0085, 0.008, "bare"),
+    ("j4", "j", [(494, 202), (500, 150), (517, 120)], 0.22, 0.0095, 0.008, "spark"),
+    ("k", "i", [(470, 249), (506, 222), (546, 214), (570, 196), (584, 172)], 0.06, 0.0125, 0.0085, "spark"),
+    ("k1", "k", [(512, 220), (526, 188), (550, 168), (566, 154)], 0.16, 0.0095, 0.008, "bare"),
+    ("k2", "k", [(484, 238), (497, 196), (502, 170)], 0.0, 0.0095, 0.008, "spark"),
+    ("l", "", [(434, 276), (478, 263), (520, 269), (548, 274), (568, 274)], 0.04, 0.014, 0.009, "spark"),
+    ("l1", "l", [(500, 266), (532, 254), (562, 258)], 0.13, 0.0095, 0.0085, "bare"),
 ]
 
 
 def add_crown(b):
-    L, F = [], []
-    for i, (P, y, r, end) in enumerate(BOUGHS):
-        n = len(P); first = i in (0, 1, 2, 5, 8, 11, 12); f = lambda j: y * (smoothstep(0, 0.8, j / (n - 1)) if first else 1.0)
-        if not first:                                            # a twig begins inside the bough it leaves
-            q = min(((np.hypot(P[0][0] - p[0], P[0][1] - p[1]), g, j) for g, (Q, *_r) in enumerate(BOUGHS) if g != i for j, p in enumerate(Q)), key=lambda q: (q[0], q[1])); Q, yq = BOUGHS[q[1]][0], BOUGHS[q[1]][1]; y0 = yq * smoothstep(0, 0.8, q[2] / (len(Q) - 1)) if q[1] in (0, 1, 2, 5, 8, 11, 12) else yq
-            f = lambda j, y0=y0: y0 + (y - y0) * j / (n - 1)
-        q = [at(*p, 0.02 + f(j)) for j, p in enumerate(P)]; R = np.interp(np.linspace(0, 1, n), [0, 1], [r, max(r * 0.62, 0.0125)]); L.append((q, R, (BLACK, SOFT, BLACK, GREY)[i % 4])); e = q[-1]; d = unit(*(q[-1] - q[-2]))
-        if end == "spark":
-            F += fray(e, d, 0.03, 0.0125, n=3, wide=0.7, seed=i); spark(b, f"spark{i}", e + d * 0.034, d, 0.043 if r > 0.0155 else 0.035, "body", seed=i)
-        elif end == "hand":
-            F += fray(e, d, 0.07, 0.0145, n=5, wide=0.75, seed=i); spark(b, f"spark{i}", e + d * 0.082, d, 0.05, "body", seed=i); bands(b, f"cb{i}", e - d * 0.012, d, R[-1] + 0.004, "body", (SOFT, COPPER))
-        elif end == "fray":
-            F += fray(e, d, 0.07, 0.0135, n=3, wide=0.8, seed=i)
-        elif end == "bulb":
-            b.add(f"bulb{i}", ell(e + d * 0.03, (0.021, 0.021, 0.026), sub=2), SPARK, "body", fuse=False, glow=GLOW)
+    L, F, line = [], [], {}
+    for i, (name, parent, P, y, r0, r1, end) in enumerate(LIMBS):
+        n = len(P)
+        if parent:                                               # a twig begins inside the limb it leaves
+            Q = line[parent]; p0 = Q[((Q - art(*P[0]))[:, [0, 2]] ** 2).sum(1).argmin()]
         else:
-            F += fray(e, d, 0.034, 0.0115, n=2, wide=0.7, seed=i)
-    wires(b, "boughs", L, "body", seg=9, per=4); wires(b, "copper", F, "body", seg=6, per=2, surface="metal")
-    for i, j, cs in ((0, 1, (YELLOW, RED)), (8, 1, (YELLOW,)), (11, 1, (RED, BLUE)), (5, 1, (BLUE,))):
-        P, y, r, _e = BOUGHS[i]; n = len(P); q = [at(*p, 0.02 + y * smoothstep(0, 0.8, k / (n - 1))) for k, p in enumerate(P)]; bands(b, f"bb{i}", q[j] * 0.55 + q[j - 1] * 0.45, q[j] - q[j - 1], r * 0.98 + 0.004, "body", cs)
-    # twigs on each shoulder that end in bare wire
+            p0 = art(*P[0], 0.02)
+        q = [p0] + [art(*p, p0[1] + (y - p0[1]) * smoothstep(0, 0.9, (j + 1) / (n - 1))) for j, p in enumerate(P[1:])]; q[1:] = [np.array(p) for p in q[1:]]
+        line[name] = spline(q, per=10); L.append((q, np.linspace(r0, r1, n), (BLACK, SOFT, BLACK, GREY)[i % 4])); e = q[-1]; d = unit(*(line[name][-1] - line[name][-5]))
+        if end == "hand":
+            F += fray(e, d, 0.058, 0.0098, n=5, wide=0.8, seed=i); spark(b, f"spark{i}", e + d * 0.07, d, 0.05, "body", points=8, seed=i); bands(b, f"cb{i}", e - d * 0.012, d, r1 + 0.003, "body", (SOFT, COPPER))
+        elif end == "spark":
+            F += fray(e, d, 0.024, 0.0078, n=2, wide=0.6, seed=i); spark(b, f"spark{i}", e + d * 0.028, d, 0.037, "body", seed=i)
+        elif end == "bulb":
+            b.add(f"bulb{i}", ell(e + d * 0.018, (0.0165, 0.0165, 0.021), sub=2), SPARK, "body", fuse=False, glow=GLOW)
+        elif end == "plug":
+            plug(b, f"cplug{i}", e, d, 0.0105, "body")
+        else:
+            F += fray(e, d, 0.036, 0.0078, n=3, wide=0.8, seed=i)
+    wires(b, "boughs", L, "body", seg=8, per=4); wires(b, "copper", F, "body", seg=6, per=2, surface="metal")
+    for name, t, cs in (("a", 0.4, (YELLOW, RED)), ("h", 0.36, (YELLOW,)), ("i", 0.22, (RED, BLUE)), ("b", 0.16, (BLUE,))):
+        Q = line[name]; j = int(t * len(Q)); r0, r1 = next((q[4], q[5]) for q in LIMBS if q[0] == name); bands(b, "bb" + name, Q[j], Q[j + 1] - Q[j - 1], r0 + (r1 - r0) * t + 0.0045, "body", cs)
+    # twigs under each shoulder that fork into three
     T = []
     for s in (1, -1):
         m = np.array([s, 1, 1.0])
-        for P in ([(0.08, 0.02, 0.8), (0.15, 0.01, 0.765), (0.19, 0.0, 0.775), (0.215, -0.01, 0.8)], [(0.09, 0.03, 0.77), (0.17, 0.04, 0.705), (0.23, 0.03, 0.7), (0.265, 0.02, 0.715)]):
-            q = [np.array(p) * m for p in P]; T.append((q, [0.0165, 0.0155, 0.0145, 0.0135], BLACK)); T += fray(q[-1], q[-1] - q[-2], 0.06, 0.013, n=3, wide=0.8, seed=2)
+        for g, P in enumerate(([(0.06, 0.03, 0.815), (0.14, 0.03, 0.765), (0.19, 0.02, 0.765), (0.222, 0.01, 0.8)], [(0.07, 0.04, 0.77), (0.16, 0.05, 0.705), (0.225, 0.04, 0.69), (0.275, 0.03, 0.715)])):
+            q = [np.array(p) * m for p in P]; T.append((q, [0.0125, 0.0115, 0.0105, 0.01], (BLACK, SOFT)[g])); e, d = q[-1], unit(*(q[-1] - q[-2])); a, c = axes(d); up = unit(*np.cross(d, (0, 1.0, 0)))
+            for h, (w, l) in enumerate(((0.75, 0.05), (0.05, 0.062), (-0.7, 0.05))):
+                T.append(([e - d * 0.008, e + d * l * 0.4 + up * l * w * 0.55, e + d * l + up * l * w], [0.0088, 0.0082, 0.0076], BLACK)); f = T[-1][0]; b.add(f"tt{s}{g}{h}", ell(f[-1] + d * 0.004, (0.0092,) * 3, sub=1), SPARK, "body", fuse=False, glow=GLOW)
     wires(b, "twigs", T, "body")
 
 

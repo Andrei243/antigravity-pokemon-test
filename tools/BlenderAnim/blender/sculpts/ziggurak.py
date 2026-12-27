@@ -4,8 +4,9 @@
 # From its drawing (docs/art/reference/gemini/alola/2805-Ziggurak.jpg) and its three views: Stakataka's wall grown into a
 # ziggurat: a broad battered base bound in iron, an arched gate with a barred double door and a step before it, over it
 # five tiers each set back from the one below, carved cornices, a small chamber and a pointed lantern on top; between one
-# tier and the next a black gap out of which amber eyes look, on every side; it stands on four squat legs of the same
-# stone, each hooped with riveted iron and shod with iron toes. The eyes are amber as drawn, where Stakataka's are cyan.
+# tier and the next a black gap out of which amber eyes look, on every side; it stands high on four piers of the same
+# stone at its corners, open ground between them, each hooped with riveted iron and shod with iron toes. The eyes are
+# amber as drawn, where Stakataka's are cyan.
 # The export is a thin tower and its leg joints stand close together under it: the body here is as broad as the drawing's
 # and each leg follows its bone in part. Everything is loose stone; a hidden core is all that is fused.
 # For others: Side (one side of a square tower, places on it by its right and its height), course (a row of dressed
@@ -18,9 +19,9 @@ from sculptkit import Kit, ell, tube, hull, slab, lathe, srgb, unit, boxy, outwa
 rg = sibling("regimonolith"); Golem, block = rg.Golem, rg.block
 states = sibling("raitenko").states; ease = sibling("aurelias").ease; so = sibling("somnarna")
 
-STONE = [("#7C7E72", "#6B6D62", "#434540"), ("#777A6C", "#64665B", "#3E413C"), ("#808377", "#727469", "#474944"), ("#6F736C", "#5E625B", "#3A3C39")]
-DARK = ("#77766F", "#62615B", "#3E3D3B")
-CARVED = ("#828373", "#717162", "#46463D"); CARVE = "#4E4E42"
+STONE = [("#9C9B88", "#85846F", "#525147"), ("#97968A", "#7E7D6C", "#4D4C43"), ("#A3A28F", "#8D8C78", "#57564B"), ("#908F80", "#777668", "#494840")]
+DARK = ("#6A6A72", "#57575F", "#36363C")                                             # the skirt's lowest stones, blue as the iron in its shiny
+CARVED = ("#B0A07A", "#9A8860", "#65593F"); CARVE = "#554A34"
 IRON = ("#5C5A5A", "#454344", "#262526"); IRONLT = ("#6E6B6A", "#545152", "#2E2C2D"); RUST = ("#735240", "#5F4336", "#372720")
 VOID, AMBER, HOT, SLIT = "#0C0B0C", "#F2A93A", "#F07A1E", "#2A1206"
 GLOW = (0.95, 0.6, 0.2)
@@ -32,7 +33,8 @@ TIERS = [(0.528, 0.600, 0.213, 0.202), (0.660, 0.703, 0.178, 0.172), (0.742, 0.7
 CORNICES = [(0.462, 0.487, 0.266, 9), (0.600, 0.622, 0.216, 7), (0.914, 0.934, 0.0915, 4)]
 SLOTS = [(0.487, 0.528, 0.192), (0.622, 0.660, 0.153), (0.703, 0.742, 0.126), (0.782, 0.818, 0.098)]
 ROOM = (0.856, 0.914, 0.088, 0.083)
-LEG = (0.211, 0.207, 0.087)                                                            # its middle aside and ahead, half its width
+LEG = (0.227, 0.223, 0.0745)                                                           # its middle aside and ahead, half its width
+FOOT, LIFT = 0.200, 0.300                                                              # where the tower's foot is written, and where it stands
 
 
 # ==== what others may take ====================================================================================================
@@ -167,8 +169,8 @@ def add_gate(b):
     for j, (z0, z1) in enumerate(((0.209, 0.30), (0.30, 0.385), (0.385, 0.456))):               # the masonry it is set in
         b.stone(f"portal{j}", dressed(s, -GATE - 0.013, GATE + 0.013, z0 * H, z1 * H, o - 0.016, o - 0.016, 0.09, 0.007), STONE[j % 2], "body", 245 + j)
     b.add("gatevoid", hull([s(x, z, q) for x, z in [(-w, base), (w, base)] + [arch(w, a) for a in A] for q in (o - 0.06, o - 0.012)]), VOID, "body", fuse=False, surface="shell")
-    for j in range(7):                                                                 # its bars and hinges
-        x = (j - 3) * w / 3.3; z1 = top + math.sqrt(max(w * w - x * x, 0)) - 0.003; r = 0.0046 if j != 3 else 0.0085
+    for j in range(5):                                                                 # its bars and hinges, the dark between them wide
+        x = (j - 2) * w / 2.4; z1 = top + math.sqrt(max(w * w - x * x, 0)) - 0.003; r = 0.0043 if j != 2 else 0.0075
         b.stone(f"bar{j}", hull([s(x + dx, z, o - 0.012 + q) for dx in (-r, r) for z in (base, z1) for q in (-0.006, 0.007)]), IRONLT, "body", 250 + j)
     for j, z in enumerate((base + 0.022, top - 0.026, top + 0.022)):
         h = w if z < top else math.sqrt(w * w - (z - top) ** 2)
@@ -266,10 +268,11 @@ def add_windows(b):
 
 
 class Broad(Golem):
-    """Everything laid a tenth wider than it is written, its heights kept: the drawing's tower is broader than its views'."""
+    """Everything laid a tenth wider than it is written, and its heights told anew: what is written under the tower's foot is
+    drawn tall and what is over it a little lower, so that it stands on high piers and is as tall as it was."""
 
     def out(self, V):
-        return np.asarray(V, float) * (1.1, 1.1, 1.0)
+        V = np.array(V, float) * (1.1, 1.1, 1.0); V[:, 2] = np.interp(V[:, 2], [0, FOOT * H, 1.05 * H], [0, LIFT * H, 1.05 * H]); return V
 
 
 def ziggurak(src, out):

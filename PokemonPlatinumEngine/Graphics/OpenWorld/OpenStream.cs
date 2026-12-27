@@ -125,6 +125,7 @@ internal sealed class OpenStream
         season = inSeason;
         map = next;
         clear = next == null ? Array.Empty<(float, float, float, float)>() : Clearings(next).ToArray();
+        furnished = next == null ? clear : clear.Concat(Furniture(next)).ToArray();
         bounds = (0, 0, -1, -1);
         if (map?.Land is { } land)
         {
@@ -221,10 +222,10 @@ internal sealed class OpenStream
     public bool Settled => coming.Count == 0;
 
     private Coming Begin(string folder, int x, int z, int level, (int X0, int Z0, int X1, int Z1) bounds, Core.Season? season) =>
-        new() { Level = level, Pending = Task.Run(() => Prepare(folder, x, z, level, bounds, season, clear)) };
+        new() { Level = level, Pending = Task.Run(() => Prepare(folder, x, z, level, bounds, season, clear, furnished)) };
 
     /// <summary>On the worker, giving way: the chunk read from its file (with its season's covers where the bake has them), its vertices worked out and packed.</summary>
-    private static Prepared Prepare(string folder, int x, int z, int level, (int X0, int Z0, int X1, int Z1) bounds, Core.Season? season, (float X0, float Z0, float X1, float Z1)[] clear)
+    private static Prepared Prepare(string folder, int x, int z, int level, (int X0, int Z0, int X1, int Z1) bounds, Core.Season? season, (float X0, float Z0, float X1, float Z1)[] clear, (float X0, float Z0, float X1, float Z1)[] furnished)
     {
         var thread = System.Threading.Thread.CurrentThread;
         var priority = thread.Priority;
@@ -241,7 +242,7 @@ internal sealed class OpenStream
                 X = x, Z = z, Level = level, WaterCells = chunk.Water,
                 EdgeHeights = OpenTerrainMesh.EdgeHeights(chunk, x == bounds.X0, x == bounds.X1, z == bounds.Z0, z == bounds.Z1),
                 Tufts = Weeded(OpenGrass.Of(chunk), t => t.At, 0f, x, z, clear),
-                Clutter = Weeded(OpenClutter.Of(chunk), t => t.At, 0.6f, x, z, clear),
+                Clutter = Weeded(OpenClutter.Of(chunk), t => t.At, 0.6f, x, z, furnished),
                 SurfaceTriangles = surface.Triangles, WaterTriangles = water?.Triangles ?? 0,
                 Min = surface.Min, Max = surface.Max
             };
@@ -261,13 +262,20 @@ internal sealed class OpenStream
     }
 
     // Where nothing grows: before a door, and under a building's own walls (style guide, "Undergrowth")
-    private (float X0, float Z0, float X1, float Z1)[] clear = Array.Empty<(float, float, float, float)>();
+    private (float X0, float Z0, float X1, float Z1)[] clear = Array.Empty<(float, float, float, float)>(), furnished = Array.Empty<(float, float, float, float)>();
 
     private static IEnumerable<(float X0, float Z0, float X1, float Z1)> Clearings(OpenMap map)
     {
         const float m = OpenPos.PerMetre;
         foreach (var d in map.Doors) yield return (d.Shape.Min.X / m - 2.2f, d.Shape.Min.Z / m - 2.2f, d.Shape.Max.X / m + 2.2f, d.Shape.Max.Z / m + 2.2f);
         foreach (var b in map.Buildings) yield return (b.Box.Min.X / m - 0.5f, b.Box.Min.Z / m - 0.5f, b.Box.Max.X / m + 0.5f, b.Box.Max.Z / m + 0.5f);
+    }
+
+    // The benches, carts, wells and signs: grass grows round their feet, but no bush grows through one
+    private static IEnumerable<(float X0, float Z0, float X1, float Z1)> Furniture(OpenMap map)
+    {
+        const float m = OpenPos.PerMetre;
+        foreach (var o in map.Monuments) yield return (o.Box.Min.X / m, o.Box.Min.Z / m, o.Box.Max.X / m, o.Box.Max.Z / m);
     }
 
     private static List<T> Weeded<T>(List<T> grown, Func<T, Vector3> at, float by, int cx, int cz, (float X0, float Z0, float X1, float Z1)[] clear)

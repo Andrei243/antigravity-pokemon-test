@@ -20,7 +20,7 @@ build_worn = sibling("scimitail").build_worn
 GREY, PALE, DARK = "#787C83", "#9CA0A6", "#555961"
 WHITE, WHITED = "#BCC8D4", "#8E99AB"
 FUR = [(0, "#A6B2C0"), (0.35, "#B7C3CF"), (0.75, "#C0CBD6"), (1, "#CFD8E0")]
-HOOF, HORN = ("#33373D", "#5C636B", "#1D2024"), ("#2B3036", "#56626B", "#171A1E")
+HOOF, HORN = ("#211D1E", "#4C4546", "#121011"), ("#2E3844", "#5E6D7A", "#242D37")          # two blacks, since the shiny one's antlers are brown over the same dark hooves
 INK = "#1B1F26"
 ORB = (0.35, 0.75, 1.0)
 
@@ -33,8 +33,8 @@ SKULL = Limb(M, [(-0.215, 0.805, 0.05, 0, 0.05), (-0.255, 0.808, 0.08, 0, 0.074)
 def add_body(b):
     b.add("trunk", TRUNK.shape(28), GREY, "body"); b.add("fore", FORE.shape(20), GREY, "leg{s}", mirror=True); b.add("hind", HIND.shape(20), GREY, "hind{s}", mirror=True)
     # the mass of the mantle and the beard
-    b.add("fleece0", ell((0, -0.115, 0.575), (0.142, 0.155, 0.105)), WHITE, "body"); b.add("fleece1", ell((0, -0.235, 0.52), (0.138, 0.115, 0.17)), WHITE, "body")
-    b.add("fleece2", ell((0, -0.245, 0.385), (0.09, 0.08, 0.12)), WHITE, "body")
+    b.add("fleece0", ell((0, -0.115, 0.575), (0.142, 0.155, 0.105)), WHITE, "body"); b.add("fleece1", ell((0, -0.262, 0.53), (0.142, 0.142, 0.175)), WHITE, "body")
+    b.add("fleece2", ell((0, -0.262, 0.385), (0.092, 0.088, 0.12)), WHITE, "body"); b.add("fleecethroat", tube([(0, -0.27, 0.735), (0, -0.312, 0.66), (0, -0.33, 0.58)], [0.05, 0.078, 0.07]), WHITE, "head")
     b.add("fleeceneck", tube([(0, -0.17, 0.62), (0, -0.215, 0.71), (0, -0.24, 0.78)], [0.125, 0.104, 0.074]), WHITE, "head")
     b.paint(lambda P: 0.8 * inside(P[:, 2] - 0.375, 0.012) * inside(np.abs(P[:, 1] - 0.03) - 0.17, 0.02) * inside(np.abs(P[:, 0]) - 0.085, 0.015), "#A3A9B6", on=["trunk"])
     # mottles: broken bands of the paler grey over the flank, the haunch and the shoulder
@@ -54,7 +54,7 @@ def add_skull(b):
 
 
 def add_face(b, tree):
-    V, F = ell((0, -0.44, 0.746), (0.03, 0.022, 0.0215), rot=(20, 0, 0), sub=3, deform=lambda V: V * np.stack([1 + 0.25 * V[:, 2], np.ones(len(V)), np.ones(len(V))], 1)); b.add("nose", outward((V, F)), None, "head", tint=tone(V, F, ("#2A2D33", "#6A727C", "#15171B")), fuse=False, surface="skin")
+    V, F = ell((0, -0.44, 0.746), (0.03, 0.022, 0.0215), rot=(20, 0, 0), sub=3, deform=lambda V: V * np.stack([1 + 0.25 * V[:, 2], np.ones(len(V)), np.ones(len(V))], 1)); b.add("nose", outward((V, F)), None, "head", tint=tone(V, F, ("#2B2627", "#6B6364", "#171415")), fuse=False, surface="skin")
     for s in (1, -1):
         L = [np.array(tree.find_nearest(Vector((x * s, y, z)))[0]) for x, y, z in ((0.002, -0.446, 0.716), (0.02, -0.438, 0.712), (0.035, -0.412, 0.712), (0.044, -0.38, 0.72))]
         b.add(f"mouth{s}", outward(tube(spline(L, n=12), np.interp(np.linspace(0, 1, 12), [0, 0.6, 1], [0.0036, 0.0036, 0.0014]), seg=6, per=1)), "#3A3F48", "head", fuse=False)
@@ -64,27 +64,31 @@ def add_face(b, tree):
             V, F = tube(P, np.array([0.022, 0.038, 0.034, 0.003]) * k, seg=12, per=5); V[:, 1] = -0.226 + dy + (V[:, 1] + 0.226 - dy) * 0.32; b.add(f"{nm}{s}", outward((V, F)), c, "ear" + "RL"[s < 0], fuse=False, surface="fur")
 
 
-# --- the crown: the drawing's near antler in the pixels of its own enlargement (twice, from 280, 20) --------------------
-BEAMS = [[(660, 625, 32), (590, 562, 31), (480, 545, 27), (380, 505, 28), (300, 440, 29), (250, 360, 30), (180, 285, 26), (150, 220, 22), (148, 130, 17), (200, 22, 1)],
-         [(262, 340, 30), (262, 240, 21), (290, 160, 16), (395, 66, 1)], [(262, 195, 13), (258, 140, 11), (268, 100, 1)], [(192, 262, 19), (195, 190, 13), (224, 134, 1)],
-         [(310, 440, 25), (190, 385, 21), (110, 350, 20), (65, 280, 16), (45, 210, 13), (60, 146, 1)], [(115, 375, 15), (60, 365, 12), (18, 342, 1)], [(178, 398, 19), (110, 420, 16), (72, 492, 1)],
-         [(500, 540, 25), (430, 480, 21), (400, 400, 20), (405, 300, 18), (420, 215, 15), (462, 146, 1)], [(414, 305, 15), (460, 255, 13), (542, 230, 1)], [(400, 375, 15), (378, 330, 12), (328, 306, 1)],
-         [(610, 575, 23), (540, 490, 19), (512, 420, 15), (512, 360, 12), (534, 306, 1)], [(530, 455, 14), (545, 400, 11), (579, 365, 1)], [(655, 600, 25), (672, 535, 20), (690, 465, 15), (678, 388, 1)],
-         [(480, 552, 23), (390, 590, 21), (310, 630, 19), (250, 605, 16), (190, 560, 13), (160, 504, 1)], [(315, 640, 15), (250, 675, 12), (176, 656, 1)]]
-ORBS = [(350, 236), (274, 536), (613, 440)]
+# --- the crown: the drawing's near antler in the pixels of its own enlargement (twice, from 280, 20), its smallest tines
+# left out so that air stands between the others -----------------------------------------------------------------------
+BEAMS = [[(660, 625, 33), (590, 562, 32), (480, 545, 29), (380, 505, 28), (300, 440, 28), (250, 360, 28), (180, 285, 24), (150, 220, 21), (148, 130, 17), (200, 22, 1)],
+         [(262, 350, 28), (268, 240, 20), (300, 150, 16), (395, 50, 1)],
+         [(310, 440, 25), (190, 390, 20), (105, 340, 18), (58, 260, 15), (30, 190, 13), (36, 110, 1)], [(120, 352, 16), (60, 352, 14), (4, 318, 1)],
+         [(500, 540, 25), (442, 470, 21), (424, 390, 19), (430, 300, 17), (458, 215, 14), (520, 150, 1)], [(425, 340, 16), (385, 290, 13), (372, 220, 1)],
+         [(610, 575, 23), (558, 495, 19), (540, 420, 16), (548, 350, 13), (580, 290, 1)], [(655, 600, 25), (676, 535, 20), (690, 465, 15), (668, 385, 1)],
+         [(480, 552, 24), (390, 590, 21), (310, 628, 18), (235, 618, 16), (165, 570, 14), (120, 490, 1)], [(315, 628, 16), (240, 672, 13), (150, 676, 1)]]
+ORBS = [(338, 236), (262, 528), (622, 440)]
 
 
-def crown(gx, gy, fwd=0.0):
-    x = 0.03 + (660 - gx) * 0.00055; z = 0.855 + (625 - gy) * 0.00066; return np.array([max(x, 0.012), -0.262 + 0.22 * x + 0.1 * (z - 0.855) - fwd, z])
+def crown(gx, gy, s, fwd=0.0):
+    """A place of the drawing's antler, on the right (s 1) or the left (-1). Both of the game's cameras look along one
+    slant of it, so the right one leans back as it goes out and the left one stands square: each is seen broad."""
+    x = max(0.036 + (660 - gx) * 0.00073, 0.014); z = 0.855 + (625 - gy) * 0.00066; return np.array([x * s, -0.262 + (0.2 if s > 0 else -0.03) * x + 0.1 * (z - 0.855) - fwd, z])
 
 
 def add_crown(b):
-    for i, B in enumerate(BEAMS):
-        f = 0.05 if i == 12 else 0.0; m = len(B)
-        antler(b, f"beam{i}", [crown(x, y, f * j / (m - 1)) for j, (x, y, r) in enumerate(B)], [max(r * 0.00078, 0.0135) if r > 1 else 0.001 for x, y, r in B], HORN, "head", mirror=True, n=4 * m if m > 4 else 11, seg=9, ref=(0.2, -1, 0), flat=0.85)
-    for i, (x, y) in enumerate(ORBS):
-        p = crown(x, y, 0.012); V, F = ell(p, (0.0345, 0.0345, 0.0345), sub=3); g = (V - p) @ unit(0.2, -0.6, 0.5) / 0.0345
-        b.add(f"orb{i}", (V, F), None, "head", tint=ramp(g, [(-1, "#4B9BDD"), (-0.1, "#7CC2F5"), (0.55, "#B2E1FD"), (0.9, "#F0FBFF")]), fuse=False, mirror=True, glow=ORB, surface="skin")
+    for s in (1, -1):
+        for i, B in enumerate(BEAMS):
+            f = 0.05 if i == 7 else 0.0; m = len(B)
+            antler(b, f"beam{i}{s}", [crown(x, y, s, f * j / (m - 1)) for j, (x, y, r) in enumerate(B)], [max(r * 0.00086, 0.0125) if r > 1 else 0.001 for x, y, r in B], HORN, "head", n=4 * m if m > 4 else 11, seg=9, ref=(0.2, -1, 0) if s > 0 else (0.03, -1, 0), flat=0.85)
+        for i, (x, y) in enumerate(ORBS):
+            p = crown(x, y, s); V, F = ell(p, (0.034, 0.034, 0.034), sub=3); g = (V - p) @ unit(0.2, -0.6, 0.5) / 0.034
+            b.add(f"orb{i}{s}", (V, F), None, "head", tint=ramp(g, [(-1, "#4B9BDD"), (-0.1, "#7CC2F5"), (0.55, "#B2E1FD"), (0.9, "#F0FBFF")]), fuse=False, glow=ORB, surface="skin")
 
 
 # --- the fur ---------------------------------------------------------------------------------------------------------
@@ -94,18 +98,22 @@ def add_fur(b, tree):
         """The skin seen from a side: frm the way out of the middle."""
         d = unit(*frm); h = tree.ray_cast(Vector(np.array([x, y, z]) + d * 0.4), Vector(-d)); return np.array(h[0]) if h[0] is not None else np.array([x, y, z])
     # over the back, the last row first; then forward and up to the poll
-    for r, (y, z, A, way, L, w) in enumerate(((-0.03, 0.56, (-82, -50, -17, 17, 50, 82), (0.75, -0.5), 0.2, 0.09), (-0.115, 0.565, (-100, -66, -33, 0, 33, 66, 100), (0.6, -0.9), 0.25, 0.092), (-0.18, 0.67, (-108, -70, -34, 0, 34, 70, 108), (0.6, -1), 0.23, 0.086), (-0.22, 0.765, (-100, -58, -18, 18, 58, 100), (0.55, -1), 0.18, 0.074))):
+    for r, (y, z, A, way, L, w) in enumerate(((-0.03, 0.56, (-84, -44, 0, 44, 84), (0.75, -0.5), 0.2, 0.125), (-0.115, 0.565, (-100, -62, -22, 22, 62, 100), (0.6, -0.9), 0.26, 0.122), (-0.18, 0.67, (-104, -56, 0, 56, 104), (0.6, -1), 0.24, 0.118), (-0.22, 0.765, (-96, -34, 34, 96), (0.55, -1), 0.19, 0.105))):
         for a in A:
             a = math.radians(a + rs.uniform(-5, 5)); o = (math.sin(a), 0.0, math.cos(a))
             if r > 1: o = (math.sin(a), max(math.cos(a), -0.35), 0.15)
             f.tuft("mantle", at(0, y, z, o), (0.25 * math.sin(a), way[0], way[1]), L * rs.uniform(0.88, 1.15), w, FUR, "head" if r > 1 else "body", flick=0.028, thick=0.11)
     # the breast, from the lowest row up
-    for r, (z, wide, n, L, w) in enumerate(((0.4, 0.06, 4, 0.21, 0.076), (0.525, 0.115, 6, 0.27, 0.086), (0.655, 0.11, 6, 0.27, 0.084))):
+    for r, (z, wide, n, L, w) in enumerate(((0.4, 0.06, 3, 0.2, 0.1), (0.525, 0.115, 5, 0.27, 0.112), (0.655, 0.11, 5, 0.27, 0.11))):
         for i in range(n):
             q = (i + 0.5) / n * 2 - 1; q += 0.12 * (r % 2) - 0.06; p = at(wide * q * 1.1, -0.2, z + 0.012 * math.sin(4 * i + r), (0.75 * q, -1, 0)); f.tuft("beard", p, (0.12 * math.sin(5 * i + r) - 0.25 * q, 0.02, -1), L * rs.uniform(0.88, 1.12), w, FUR, "head" if r > 1 else "body", flick=0.024, thick=0.11)
     # the beard proper: three long waved falls from the chin, over all the rest
     for i, (x, L, w, a) in enumerate(((0.0, 0.42, 0.06, 0.02), (0.042, 0.36, 0.052, -0.018), (-0.042, 0.34, 0.052, 0.018))):
-        P = [np.array([x + a * math.sin(t * 6.5), -0.392 + 0.012 * math.sin(math.pi * t) + 0.055 * t - (0.012 if i == 0 else 0), 0.702 - L * t]) for t in np.linspace(0, 1, 7)]
+        P = [np.array([x + a * math.sin(t * 6.5), -0.392 + 0.055 * t, 0.702 - L * t]) for t in np.linspace(0, 1, 7)]
+        for q in P[1:]:                                                      # they lie on the breast, not before it
+            h = tree.ray_cast(Vector((q[0], -1, q[2])), Vector((0, 1, 0))); q[1] = min(h[0][1] - 0.02, -0.37) if h[0] is not None else q[1]
+        for q in P:
+            q[1] -= 0.012 * (i == 0)
         tress(b, f"fall{i}", P, [w * 0.34, w * 0.46, w * 0.52, w * 0.5, w * 0.42, w * 0.26, 0], [w * 0.26, w * 0.3, w * 0.3, w * 0.28, w * 0.22, w * 0.14, 0], "head", stops=[(0, "#A9B5C3"), (0.4, "#BECAD5"), (1, "#D0D9E1")], ridges=3, face=(0, -1, 0.1), n=20, m=14, seed=i * 2.0, deep=0.2)
     # the tail: curled up, grey above, a brush of white beneath and at its end
     C = [(0, 0.235, 0.535), (0.005, 0.305, 0.522), (0.02, 0.362, 0.545), (0.035, 0.385, 0.605), (0.04, 0.378, 0.67)]
@@ -129,7 +137,7 @@ def wyrdstag(src, out):
     def weigh(P, W, bi):                                                      # the neck follows the head more and more on its way up
         h = W[:, bi["head"]] * (1 - smoothstep(0.58, 0.74, P[:, 2])) * smoothstep(-0.36, -0.29, P[:, 1]); W[:, bi["head"]] -= h; W[:, bi["body"]] += h; return W
     k.weigh = weigh
-    big = b.grow((0, -0.2, 0.785), 1.13, keep=("fleece", "mantle", "beard", "beam", "orb")); tree = b.skin(0.0085)       # the head a little larger than drawn
+    big = b.grow((0, -0.2, 0.785), 1.13, keep=("fleece", "mantle", "beard", "fall", "beam", "orb")); tree = b.skin(0.0085)       # the head a little larger than drawn
     build_worn(b, ["fall", "beard", "mantle"], voxel=0.0085, smooth=4, band=0.006, wband=0.05)
     almond = [(-1.0, -0.5), (-0.5, 0.25), (0.05, 0.66), (0.6, 0.6), (1.0, 0.2), (0.6, -0.5), (0.0, -0.78), (-0.55, -0.72)]
     look = lambda u, v: ramp(np.hypot(u + 0.1, v), [(0, "#6FB4E6"), (0.2, "#7FC2EE"), (0.3, "#D6F2FE"), (0.7, "#C2E9FC"), (1, "#8CCAF2")])

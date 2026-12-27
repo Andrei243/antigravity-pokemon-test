@@ -10,7 +10,7 @@
   "chunks": [-6, -6, 5, 5],
   "baseHeight": -4.5,
   // The hills nobody climbs are made wild by the baker's rule (style guide, "Wild land")
-  "wilds": { "rise": 14, "gullies": 3.5, "outsideAreas": true },
+  "wilds": { "rise": 14, "gullies": 3.5, "outsideAreas": true, "hills": 0.9, "crags": ["armor_potbottom_desert", "armor_brawlers_cave", "armor_warm_up_tunnel"], "woods": 80, "pines": 300 },
   "cover": { "shore": 0.8, "highland": 8.4 },
   "areas": [
     // The sea first: every place on the isle listed after it is the place's own

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using Raylib_cs;
 using PokemonPlatinumEngine.OpenWorld;
@@ -111,16 +112,118 @@ internal static class OpenTerrainMesh
         int surface = chunk.GroundTriangles + chunk.ApronTriangles;
         var top = new OpenVertices(surface * 3);
         OpenVertices? hung = chunk.SkirtTriangles > 0 ? new OpenVertices(chunk.SkirtTriangles * 3) : null;
+        var shares = chunk.Level == 0 ? CoverShares.Of(chunk) : null;
         for (int t = 0; t < chunk.TriangleCount; t++)
         {
             var into = t < surface ? top : hung!;
             int ia = chunk.Indices[t * 3], ib = chunk.Indices[t * 3 + 1], ic = chunk.Indices[t * 3 + 2];
+            if (t < surface && shares?.Triangle(ia, ib, ic) is { } soft)
+            {
+                into.Add(Pos(chunk, ia), Nrm(chunk, ia), soft.Covers, soft.A);
+                into.Add(Pos(chunk, ib), Nrm(chunk, ib), soft.Covers, soft.B);
+                into.Add(Pos(chunk, ic), Nrm(chunk, ic), soft.Covers, soft.C);
+                continue;
+            }
             var covers = Covers(chunk.Covers[ia], chunk.Covers[ib], chunk.Covers[ic]);
             into.Add(Pos(chunk, ia), Nrm(chunk, ia), covers, Corners[0]);
             into.Add(Pos(chunk, ib), Nrm(chunk, ib), covers, Corners[1]);
             into.Add(Pos(chunk, ic), Nrm(chunk, ic), covers, Corners[2]);
         }
         return (top, hung);
+    }
+
+    /// <summary>
+    /// How much of each cover the finest ground's vertices are, near where two covers meet (style guide, "Open world",
+    /// "The ground's edges"): the bake gives each vertex of its half-metre grid one cover, and a border drawn between
+    /// such vertices ran in saw's teeth half a metre deep along every road. Each cover's share is spread to the vertices
+    /// round it three times over, so the line where two of them weigh alike runs smooth; the program lets it wander by
+    /// the noise as before. A vertex on the chunk's own border keeps its one cover, which its neighbour's twin has too.
+    /// </summary>
+    internal sealed class CoverShares
+    {
+        /// <summary>How often the shares are spread, and how much of a vertex's own it keeps each time.</summary>
+        private const int Rounds = 3;
+        private const float Own = 0.4f;
+
+        /// <summary>How near the chunk's border a vertex keeps its own cover, in millimetres, and the share under which a cover is none.</summary>
+        private const int Border = 550;
+        private const float Least = 0.03f;
+
+        private readonly OpenCover[] covers;
+        private readonly float[][] share;
+
+        private CoverShares(OpenCover[] covers, float[][] share)
+        {
+            this.covers = covers;
+            this.share = share;
+        }
+
+        /// <summary>The shares of a chunk's vertices, or null where it is all one cover.</summary>
+        public static CoverShares? Of(BakedChunk chunk)
+        {
+            var covers = chunk.Covers.Distinct().OrderBy(c => c).ToArray();
+            if (covers.Length < 2) return null;
+            int n = chunk.VertexCount, triangles = chunk.GroundTriangles + chunk.ApronTriangles;
+            var round = new float[n];
+            var still = new bool[n];
+            int side = OpenMap.ChunkSide, x0 = chunk.ChunkX * side, z0 = chunk.ChunkZ * side;
+            for (int v = 0; v < n; v++)
+            {
+                int x = chunk.Positions[v * 3] - x0, z = chunk.Positions[v * 3 + 2] - z0;
+                still[v] = x < Border || z < Border || x > side - Border || z > side - Border;
+            }
+            var at = chunk.Indices;
+            for (int t = 0; t < triangles * 3; t++) round[at[t]] += 2f;
+            var share = new float[covers.Length][];
+            var sum = new float[n];
+            for (int k = 0; k < covers.Length; k++)
+            {
+                var own = new float[n];
+                for (int v = 0; v < n; v++) own[v] = chunk.Covers[v] == covers[k] ? 1f : 0f;
+                for (int pass = 0; pass < Rounds; pass++)
+                {
+                    Array.Clear(sum);
+                    for (int t = 0; t < triangles; t++)
+                    {
+                        int a = at[t * 3], b = at[t * 3 + 1], c = at[t * 3 + 2];
+                        float all = own[a] + own[b] + own[c];
+                        if (all == 0f) continue;
+                        sum[a] += all - own[a];
+                        sum[b] += all - own[b];
+                        sum[c] += all - own[c];
+                    }
+                    for (int v = 0; v < n; v++)
+                        if (!still[v] && round[v] > 0f) own[v] = own[v] * Own + sum[v] / round[v] * (1f - Own);
+                }
+                share[k] = own;
+            }
+            return new CoverShares(covers, share);
+        }
+
+        /// <summary>The three greatest covers of a triangle and how much of each its corners are, or null where it is all one cover, far from any other.</summary>
+        public (Vector2 Covers, Color A, Color B, Color C)? Triangle(int a, int b, int c)
+        {
+            int first = -1, second = -1, third = -1;
+            float w1 = 0f, w2 = 0f, w3 = 0f;
+            for (int k = 0; k < covers.Length; k++)
+            {
+                float w = share[k][a] + share[k][b] + share[k][c];
+                if (w > w1) (first, second, third, w1, w2, w3) = (k, first, second, w, w1, w2);
+                else if (w > w2) (second, third, w2, w3) = (k, second, w, w2);
+                else if (w > w3) (third, w3) = (k, w);
+            }
+            if (w2 < Least) return null;
+            if (w3 < Least) third = first;
+            var uv = OpenTerrainMesh.Covers(covers[first], covers[second], covers[third]);
+            return (uv, Of(a), Of(b), Of(c));
+
+            // (an alpha of nought tells the program that the shares were spread: it draws them in again)
+            Color Of(int v)
+            {
+                float x = share[first][v], y = share[second][v], z = third == first ? 0f : share[third][v], all = MathF.Max(x + y + z, 1e-4f);
+                return new Color((byte)MathF.Round(x / all * 255f), (byte)MathF.Round(y / all * 255f), (byte)MathF.Round(z / all * 255f), (byte)0);
+            }
+        }
     }
 
     /// <summary>The height of the water's surface over the bake's cells is the bake's; where nothing but dry ground lies under a point, it is this deep.</summary>

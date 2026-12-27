@@ -2,9 +2,9 @@
 # export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/shinobuzz.py -- <the export's Shinobuzz.glb> <out.glb>
 # From its drawing (docs/art/reference/gemini/hoenn/2291-Shinobuzz.jpg): Ninjask gone into the dark: a lean wasp of a
-# cicada in plates of blue-black, its yellow face shrunk to a mask across two great dark eyes, long sabre feelers swept
-# back, an abdomen drawn out to a sting with a few yellow slashes, and at the end of each foreleg a curved blade as long
-# as its body, black on the back and gold along the edge. Its wings are glass ribbed in black: the two pairs the drawing
+# cicada in plates of blue-black that stands up on four long jointed legs, its yellow face shrunk to a plain pair of goggles
+# round two great dark eyes, long sabre feelers swept back, an abdomen drawn out to a sting with a few yellow slashes, and
+# at the end of each thin foreleg a slim curved blade as long as its body, black on the back and gold along the edge. Its wings are glass ribbed in black: the two pairs the drawing
 # has and, under them, the third and smallest that its brief and its bones give it.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -18,7 +18,8 @@ cutout = sibling("totemsight").cutout
 
 NAVY = ("#31344A", "#5F637E", "#191A28")                 # each plate's own tone, its light and its shade
 BLACK = ("#2D2D36", "#52525F", "#15151B")
-FRAME, GOLD, GOLD_DARK, YELLOW, YELLOW_DARK = "#22222B", "#D9C45A", "#9A8544", "#EBD437", "#B79A22"
+STEEL = ("#1E2A36", "#35475A", "#101820")                 # the blades' backs, a cold black: bronze on the shiny, where its limbs are not
+FRAME, GOLD, GOLD_DARK, YELLOW = "#22222B", "#D9C45A", "#9A8544", "#EBD437"
 GLASS, GLASS2, VEIN, FANG, INK, EYE, SHINE = "#E6E4F0", "#CFD8EA", "#2A2A38", "#8D8362", "#0E0E14", "#20222E", "#A9ACC6"
 
 H, HR = np.array([0.0, -0.104, 0.41]), np.array([0.069, 0.066, 0.058])               # the head, a plain egg under its mask
@@ -77,7 +78,7 @@ def add_abdomen(b):
     b.add("abdomen", outward((np.array(rows), F)), None, "body", tint=np.array(C), fuse=False, surface="shell")
 
 
-WRIST = np.array([0.118, -0.138, 0.284])
+WRIST = np.array([0.121, -0.15, 0.292])
 SD, SE = np.array([0.0, -0.1, -1.0]) / math.hypot(0.1, 1), unit(0.93, -0.37, 0)          # down the blade, and out across it
 SE = unit(*(SE - SD * (SE @ SD))); SN = np.cross(SD, SE); SN = SN * np.sign(-SN[1])
 
@@ -87,38 +88,42 @@ def limb(b, name, P, R, metal, bone):
 
 
 def add_arms(b):
-    limb(b, "upper", [(0.06, -0.044, 0.335), (0.085, -0.044, 0.288), (0.1, -0.052, 0.25)], [0.0165, 0.017, 0.0145], NAVY, "leg{s}")
-    plate(b, "elbow", ell((0.101, -0.056, 0.245), (0.0165, 0.0175, 0.0165), sub=2), BLACK, "leg{s}")
-    limb(b, "fore", [(0.102, -0.062, 0.246), (0.11, -0.1, 0.268), WRIST - (0, -0.008, 0.004)], [0.0155, 0.0175, 0.013], NAVY, "leg{s}")
-    for i, (y, z) in enumerate(((-0.078, 0.245), (-0.1, 0.257))):
-        plate(b, f"spur{i}", lick([(0.106, y, z), (0.107, y - 0.004, z - 0.014), (0.107, y - 0.014, z - 0.026)], [0.008, 0.006, 0.001], (1, 0, 0), 0.8), BLACK, "leg{s}")
+    limb(b, "upper", [(0.06, -0.044, 0.335), (0.085, -0.044, 0.288), (0.1, -0.052, 0.25)], [0.0125, 0.0125, 0.01], NAVY, "leg{s}")
+    plate(b, "elbow", ell((0.101, -0.056, 0.245), (0.0122, 0.0128, 0.0122), sub=2), BLACK, "leg{s}")
+    limb(b, "fore", [(0.102, -0.062, 0.246), (0.11, -0.1, 0.268), WRIST - (0, -0.008, 0.004)], [0.0112, 0.0128, 0.0092], NAVY, "leg{s}")
     at = lambda s, e, n=0.0: WRIST + SD * s + SE * e + SN * n
-    plate(b, "wrist", ell(at(0.0, 0.0), (0.017, 0.0175, 0.0175), sub=2), BLACK, "leg{s}")
+    plate(b, "wrist", ell(at(0.0, 0.0), (0.0128, 0.0132, 0.0132), sub=2), BLACK, "leg{s}")
     # the blade: black along its back, a broad gold edge inside the curve
-    L = spline([at(-0.034, -0.004), at(-0.004, 0.018), at(0.05, 0.042), at(0.112, 0.048), at(0.168, 0.03), at(0.214, -0.004)], n=17); q = np.linspace(0, 1, 17)
-    w = np.interp(q, [0, 0.12, 0.35, 0.65, 0.88, 1], [0.001, 0.0165, 0.0195, 0.0165, 0.0085, 0.0006])
-    plate(b, "blade", vane(L, w, w, SN, 0.021)[0], NAVY, "leg{s}")
-    G = spline([at(0.022, 0.006), at(0.06, 0.02), at(0.112, 0.026), at(0.164, 0.012), at(0.212, -0.007)], n=15); q = np.linspace(0, 1, 15)
-    g = np.interp(q, [0, 0.1, 0.35, 0.65, 0.9, 1], [0.006, 0.0175, 0.0155, 0.0125, 0.006, 0.0006])
-    plate(b, "edge", vane(G, g, g, SN, 0.0165)[0], (GOLD, "#F2E58E", GOLD_DARK), "leg{s}")
+    L = spline([at(-0.03, -0.003), at(-0.002, 0.01), at(0.05, 0.0235), at(0.112, 0.0265), at(0.17, 0.0145), at(0.226, -0.013)], n=17); q = np.linspace(0, 1, 17)
+    w = np.interp(q, [0, 0.12, 0.35, 0.65, 0.88, 1], [0.001, 0.0105, 0.0125, 0.0112, 0.0062, 0.0006])
+    plate(b, "blade", vane(L, w, w, SN, 0.0165)[0], STEEL, "leg{s}")
+    G = spline([at(0.022, 0.0), at(0.06, 0.0075), at(0.112, 0.01), at(0.166, 0.0), at(0.22, -0.0165)], n=15); q = np.linspace(0, 1, 15)
+    g = np.interp(q, [0, 0.1, 0.35, 0.65, 0.9, 1], [0.004, 0.0105, 0.0105, 0.0088, 0.0045, 0.0006])
+    plate(b, "edge", vane(G, g, g, SN, 0.0125)[0], (GOLD, "#F2E58E", GOLD_DARK), "leg{s}")
+
+
+# each leg: its hip, knee, heel and foot, the girth of its thigh, how far round from the front its foot points
+LEGS = (("fl", ((0.03, -0.018, 0.252), (0.092, -0.078, 0.158), (0.1, -0.02, 0.09), (0.12, -0.056, 0.0145)), (0.016, 0.0262, 0.0245, 0.0135), 14),
+        ("hl", ((0.03, 0.022, 0.25), (0.104, 0.072, 0.206), (0.118, 0.082, 0.1), (0.15, 0.128, 0.0145)), (0.0125, 0.0148, 0.014, 0.0108), 48))
 
 
 def add_legs(b):
-    """Four legs hung short and bent under it: it hovers."""
-    for nm, P, r in (("fl", [(0.03, -0.018, 0.246), (0.066, -0.052, 0.22), (0.064, -0.02, 0.182), (0.066, -0.034, 0.142)], 1.25), ("hl", [(0.032, 0.022, 0.25), (0.084, 0.05, 0.226), (0.082, 0.082, 0.182), (0.084, 0.09, 0.142)], 0.95)):
-        P = [np.array(p) for p in P]
-        limb(b, nm + "a", [P[0], (P[0] + P[1]) / 2 + (0.004, -0.002, 0.003), P[1]], [0.019 * r, 0.021 * r, 0.014 * r], NAVY, "leg{s}")
-        plate(b, nm + "k", ell(P[1], (0.0145 * r, 0.0145 * r, 0.0145 * r), sub=2), BLACK, "leg{s}")
-        limb(b, nm + "b", [P[1], (P[1] + P[2]) / 2, P[2]], [0.0125 * r, 0.013 * r, 0.0098 * r], BLACK, "leg{s}")
-        limb(b, nm + "c", [P[2], (P[2] + P[3]) / 2, P[3]], [0.0102 * r, 0.0108 * r, 0.0092 * r], NAVY, "leg{s}")
-        plate(b, nm + "spur", lick([P[3] + (0, 0.004, 0.024), P[3] + (0.002, 0.018, 0.022), P[3] + (0.003, 0.03, 0.03)], [0.0085, 0.006, 0.001], (1, 0, 0), 0.8), BLACK, "leg{s}")
-        for i, a in enumerate((-24, 24)):
-            t = math.radians(a); d = np.array([math.sin(t) + 0.12, -math.cos(t), 0])
-            b.add(f"{nm}claw{i}", lick([P[3] - (0, 0, 0.002), P[3] + d * 0.011 - (0, 0, 0.014), P[3] + d * 0.012 - (0, 0, 0.034)], [0.0105, 0.009, 0.001], (d[1], -d[0], 0), 0.85), "#4A453E", "leg{s}", fuse=False, mirror=True, surface="shell")
-    # two gold slashes on each thigh
-    for i, t in enumerate((0.42, 0.68)):
-        c = np.array([0.03, -0.018, 0.246]) * (1 - t) + np.array([0.066, -0.052, 0.22]) * t + unit(0.62, -0.62, 0.45) * 0.0235
-        b.add(f"slash{i}", outward(slab([(-0.012, 0.004), (0.0, 0.0045), (0.013, -0.001), (0.0, -0.0035), (-0.012, -0.002)], c, (0.5, -0.1, -0.7), (0.5, 0.2, 0.5), 0.006)), GOLD, "leg{s}", fuse=False, mirror=True)
+    """Four long legs it stands on: a pair with great thighs in front, a thin pair spread behind; knee, heel, claws on the ground."""
+    for nm, P, R, turn in LEGS:
+        P = [np.array(p) for p in P]; bow = np.array([0.004, -0.006, 0.006])
+        limb(b, nm + "a", [P[0], P[0] * 0.7 + P[1] * 0.3 + bow, P[0] * 0.36 + P[1] * 0.64 + bow, P[1]], R, NAVY, "leg{s}")
+        plate(b, nm + "k", ell(P[1], (0.0125,) * 3, sub=2), BLACK, "leg{s}")
+        limb(b, nm + "b", [P[1], P[1] * 0.6 + P[2] * 0.4 + (0.002, -0.002, 0), P[2]], [0.0105, 0.0112, 0.0082], BLACK, "leg{s}")
+        plate(b, nm + "h", ell(P[2], (0.0096,) * 3, sub=2), BLACK, "leg{s}")
+        limb(b, nm + "c", [P[2], (P[2] + P[3]) / 2, P[3]], [0.0084, 0.0088, 0.0082], NAVY, "leg{s}")
+        for i, (a, L) in enumerate(((-26, 0.044), (24, 0.044), (180, 0.026))):
+            t = math.radians(turn + a); d = np.array([math.sin(t), -math.cos(t), 0]); o = P[3]
+            b.add(f"{nm}claw{i}", lick([o, o + d * L * 0.5 - (0, 0, 0.002), o + d * L * 0.82 - (0, 0, 0.0075), o + d * L - (0, 0, 0.0135)], [0.0092, 0.0084, 0.0058, 0.001], (d[1], -d[0], 0), 0.9), "#4A453E", "leg{s}", fuse=False, mirror=True, surface="shell")
+    # two gold slashes on the outside of each great thigh
+    h, k = np.array(LEGS[0][1][0]), np.array(LEGS[0][1][1]); d = unit(*(k - h)); n = np.array([0.8, -0.5, 0.3]); n = unit(*(n - d * (n @ d))); x = np.cross(d, n)
+    for i, (t, g) in enumerate(((0.42, 1.0), (0.66, 0.8))):
+        c = h * (1 - t) + k * t + np.array([0.004, -0.006, 0.006]) + n * 0.0238
+        b.add(f"slash{i}", outward(slab(np.array([(-0.0115, 0.0062), (0.0, 0.0045), (0.0115, -0.0042), (0.0, -0.0028), (-0.0105, 0.0005)]) * g, c, x, d, 0.007)), GOLD, "leg{s}", fuse=False, mirror=True)
 
 
 def wing(b, nm, bone, o, d, L, W, veins):
@@ -156,22 +161,18 @@ MASK_EYE = (math.radians(47), math.radians(5))
 
 
 def add_mask(b):
-    """The yellow mask: narrow over the bridge of the nose, broad round each eye, swept up to a point behind it."""
-    half = [(0.0, 0.14), (0.24, 0.17), (0.5, 0.4), (0.8, 0.56), (1.12, 0.58), (1.42, 0.5), (1.62, 0.28), (1.52, -0.05), (1.3, -0.33), (0.95, -0.49), (0.6, -0.44), (0.32, -0.27), (0.12, -0.25), (0.0, -0.25)]
+    """The yellow goggles: a plain ring of one breadth round each eye, joined by a narrow bridge over the nose."""
+    half = [(0.0, 0.12), (0.2, 0.14), (0.34, 0.34), (0.55, 0.52), (0.82, 0.615), (1.1, 0.59), (1.33, 0.44), (1.43, 0.14), (1.36, -0.17), (1.12, -0.4), (0.82, -0.47), (0.52, -0.375), (0.32, -0.2), (0.15, -0.15), (0.0, -0.15)]
     O = half + [(-u, v) for u, v in half[-2:0:-1]]
     V, F = cutout(face_at, O, 0.0055, sunk=0.012, fine=0.12)
     n = gu.normals(V, F)[:, 2:]
     b.add("mask", (V, F), None, "head", tint=srgb(YELLOW) * (0.94 + 0.12 * n) * (1 - 0.3 * np.clip(-n, 0, 1)), fuse=False, surface="shell")
-    b.add("maskfold", tube([face_at(u, v, 0.0055) for u, v in ((-0.42, 0.13), (-0.2, 0.0), (0, -0.05), (0.2, 0.0), (0.42, 0.13))], [0.002, 0.0036, 0.0042, 0.0036, 0.002], seg=8, per=4), YELLOW_DARK, "head", fuse=False)
-    # its points, thrown up and back off the temples
-    p = face_at(1.36, 0.42, 0.0)
-    b.add("maskpoint", lick([p + (-0.008, -0.012, -0.022), p + (0.003, 0.004, 0.002), p + (0.013, 0.012, 0.022), p + (0.016, 0.014, 0.046)], [0.017, 0.016, 0.0105, 0.001], (1, -0.2, 0), 0.5), YELLOW, "head", fuse=False, mirror=True, surface="shell")
 
 
 def add_head_parts(b):
     plate(b, "crest", hull([H + p for p in np.array([(0, -0.052, 0.036), (0.022, -0.036, 0.047), (-0.022, -0.036, 0.047), (0, -0.022, 0.0615), (0.017, 0.012, 0.058), (-0.017, 0.012, 0.058), (0, 0, 0.04)])], merge=1), BLACK, "head", mirror=False)
     plate(b, "lip", hull([H + p for p in np.array([(0, -0.079, -0.03), (0.018, -0.072, -0.026), (-0.018, -0.072, -0.026), (0.012, -0.071, -0.054), (-0.012, -0.071, -0.054), (0, -0.078, -0.047), (0, -0.05, -0.04)])], merge=1), BLACK, "head", mirror=False)
-    b.add("fang", lick([H + (0.024, -0.052, -0.038), H + (0.032, -0.066, -0.053), H + (0.027, -0.075, -0.069), H + (0.014, -0.078, -0.08)], [0.011, 0.0105, 0.0075, 0.001], (0, 0.6, 0.6), 0.85), FANG, "head", fuse=False, mirror=True, surface="shell")
+    b.add("fang", lick([H + (0.024, -0.052, -0.038), H + (0.032, -0.066, -0.053), H + (0.027, -0.075, -0.069), H + (0.014, -0.078, -0.08)], [0.0085, 0.008, 0.0056, 0.001], (0, 0.6, 0.6), 0.85), FANG, "head", fuse=False, mirror=True, surface="shell")
     # the feelers: two sabres that rise from the brow, sweep back and flick up at their ends
     P = spline([H + p for p in np.array([(0.021, -0.034, 0.045), (0.026, -0.036, 0.086), (0.038, -0.01, 0.12), (0.058, 0.032, 0.134), (0.075, 0.066, 0.146), (0.083, 0.082, 0.176)])], n=15)
     w = np.interp(np.linspace(0, 1, 15), [0, 0.25, 0.6, 0.85, 1], [0.0072, 0.0092, 0.0125, 0.009, 0.0006])
@@ -203,7 +204,7 @@ def shinobuzz(src, out):
     u, v = MASK_EYE; d = np.array([math.sin(u) * math.cos(v), -math.cos(u) * math.cos(v), math.sin(v)]); p, n0 = on_ell(H, HR, d); E = []
     for s in (1, -1):
         n = n0 * (s, 1, 1); E.append((steady(k, p * (s, 1, 1), n, reach=0.0018), n))
-    k.eye_states(lambda state: lay_eyes(k, state, E, (0.0265, 0.0245), OUT, look, YELLOW, INK, rimwide=1.14, shut=1.0, line=0.16, rings=26, segs=88, lift=0.0045))
+    k.eye_states(lambda state: lay_eyes(k, state, E, (0.0236, 0.0216), OUT, look, YELLOW, INK, rimwide=1.14, shut=1.0, line=0.16, rings=26, segs=88, lift=0.0045))
     k.export(out)
 
 
