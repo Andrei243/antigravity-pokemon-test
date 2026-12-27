@@ -19,6 +19,8 @@ Written 2026-12-26 at the user's request, before any session: "for these 3D zone
 
 ## Decisions for the user
 
+**Answered 2026-12-27**, from IP0's pictures: all ten as recommended.
+
 Each has a recommended answer first. IP0 is a prototype made so that 2, 3, 4 and 6 are answered from pictures and a short film.
 
 1. **Turn-based or in real time.** *Recommended:* **turn-based**, exactly today's rules, menus and HP boxes over the land. Real time stays the Lumiose era's (plan 49). The alternative is real time here too, once plan 49 is played and liked; nothing in this plan stands in its way.
@@ -129,7 +131,7 @@ Not shown: a Leader's band over the land, a double, a battle afloat, snow. Not m
 
 ## Status
 
-- [ ] The user's answers to decisions 1 to 10 (IP0 makes the pictures for 2, 3, 4 and 6)
+- [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
 - [x] IP0 The prototype (the gate; built 2026-12-27, "IP0 as built"; the frame's time at 4K is still owed)
 - [ ] IP1 The ground a battle stands on
 - [ ] IP2 The battle on the land's picture
