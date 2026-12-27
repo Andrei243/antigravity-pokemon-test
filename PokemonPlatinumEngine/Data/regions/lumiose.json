@@ -3,6 +3,8 @@
   "folder": "lumiose",
   // The era's battles are filmed as Kalos's are (plan 45 · BC6), its city being Kalos's own in another time
   "battleCamera": "kalos",
+  // ...and fought in real time (plan 49 · LB5), unless the options' BATTLES row keeps them in turns
+  "battle": "Live",
   "models": "lumiose",
   // Lumiose City in another time (plan 23 · Z21, decision 11): Z2's drawing of the city copied and changed by hand where
   // the era changes it (tools/MapDraw/lumiose). Every map of the era is its own: no warp joins it to Kalos's Lumiose

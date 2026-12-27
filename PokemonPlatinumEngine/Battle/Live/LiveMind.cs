@@ -222,7 +222,7 @@ public sealed class LiveMind : ILiveMind
         if (picked != None)
         {
             // (a frozen Pokémon tells what thaws it from where it stands)
-            if (!walks || gap <= Near(b, body, picked) || self.Pokemon!.Status == StatusCondition.Freeze) return new(Move: Math.Max(1, picked + 1));
+            if (!walks || gap <= Near(b, body, picked) || self.Pokemon!.Status == StatusCondition.Freeze) return new(Move: Math.Max(1, picked + 1), Power: b.MayMegaEvolve(me) ? LivePower.Mega : LivePower.None);
             return stays ? default : new(Walk: body.At.WayTo(b.BodyOf(other).At, body.Facing));
         }
         // What it hasn't read or won't get out of finds it standing: only who means to get out does
@@ -398,12 +398,20 @@ public sealed class LivePilot
                 return new() { Switch = battle.MyBody.Calling < 0 ? TrainerAi.Instance.ChooseReplacement(battle.Core, mine) + 1 : 0 };
             var order = mind.Think(battle);
             var way = order.Dodge ?? Walk(battle);
-            return new() { StickX = (sbyte)(way.X / 10), StickZ = (sbyte)(way.Z / 10), Move = order.Move, Dodge = order.Dodge != null, Switch = order.Switch };
+            return new() { StickX = (sbyte)(way.X / 10), StickZ = (sbyte)(way.Z / 10), Move = order.Move, Dodge = order.Dodge != null, Switch = order.Switch, Gauge = Arms(battle, mine, order.Move) };
         }
         finally
         {
             dice = rolls.StandAt(battles);
         }
+    }
+
+    /// <summary>Whether the gauge's button goes with a move: for a Mega Evolution as soon as there can be one, and for full force on an attack with nobody out who could Mega Evolve.</summary>
+    private static bool Arms(LiveBattle b, Battler mine, int told)
+    {
+        if (told <= 0 || told > mine.Pokemon!.Moves.Count || b.Armed != LivePower.None) return false;
+        var move = mine.Pokemon.Moves[told - 1];
+        return b.MayMegaEvolve(LiveBattle.Mine) || move.Category != MoveCategory.Status && b.MayForce(LiveBattle.Mine, move) && b.Core.WhyNotMega(mine) != null;
     }
 
     /// <summary>The trainer's way: out of a wild Pokémon's shape, and otherwise about four and a half metres from it, their own Pokémon between the two.</summary>

@@ -188,6 +188,17 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 - Tests (headless): a Wild Zone's Pokémon touched starts a live battle, a caught one is in the box; a Royale night scored with the live card; the rogue Absol fought live gives its stone; with the row on `Turn-based` every one of them is today's battle.
 - **Done when** the harness plays the era from Hotel Z through zone 1 and its rogue in real time.
 
+### LB5 as built (2026-12-27)
+
+- **One gate**: `GameEngine.MakeTheBattle`, which every battle of the field and of a script goes through, hands over the `LiveTerms` where `BattlesHere` is `Live` and `BattleSetup.KeptInTurns` has nothing against it; the core refuses by the same reasons (`BattleCore.KeptOffTheClock`). The rulings, "Where one is fought", have the list.
+- **`RegionFile.Battle`** (`"Live"` in `lumiose.json`), the options' BATTLES row (last before HELP, on the BATTLE tab), `REAL_TIME` for scripts, `TurnsTaken` for whoever counts turns outside a battle.
+- **The Absol's field fight** is left out in real time and kept for the row; the **Royale's card** is twenty seconds, on the panel too.
+- **The gauge** (`Battle/Live/LiveGauge.cs`) with the Mega Evolution that drains it and moves at full force; **mastery** by level as such a battle is made; the rulings' "The Mega gauge" has its numbers. A Mega Evolution stops the clock while it plays, a rogue's before the fight begins.
+- **Disobedience and locked hearts**, which the rulings had left to this session.
+- **The keys**: both waiting lists are empty, so the nine actions are on the Controls page and the help, and the three sounds in the jukebox. The gauge is a ninth action, `LiveGauge` (G). The pad had no button free for it: it took the right stick's press from the bag, which on a pad is now on MENU's panel alone.
+- **The tools**: the harness sets the row to turns for every mode and `liveera` puts it back; the playthrough bot plays such a battle by `LivePilot`. The key fuzzer's stream has the new actions in it, so its seeds play other games than before.
+- **No test was run**, on the user's word, and nothing was timed. To run: `LiveEraTests`, `LiveBattleTests`, `LiveFaceTests`, `LiveMovesTests`, `RoyaleTests`, `ZaWildZoneTests`, `RogueMegaTests`, `MegaEvolutionTests`, `BadgeStepTests`, `PlaythroughBotTests`, `FieldFuzzTests`, `RecordingTests`, the options' row tests (`PadInputTests`, `JukeboxTests`, `AspectLayoutTests`, `CoopTests`, `PackScreenTests`, `StreamKitTests`), `ControlsPageTests`, `TextTests`, `ScriptTests`, `StoryTests`, `ScriptTranslationTests`, `SceneSkipTests`, and what must not move: the golden battles, both oracles, the golden scripts. `LIVE_LENGTHS` still owes the rulings' table of lengths at six tenths of the damage.
+
 ### LB6 · The record, the tools and the budgets
 - The Vs. Recorder's live section and its replay; the playthrough bot and the key fuzzer through live battles (`Autoplayer` answers the driver as it answers `Suggest()`), `RecordingTests` with a live battle; `profile`'s scene of a live battle (the floor judged on a quiet machine); `BudgetTests`' line for a tick.
 
@@ -215,7 +226,7 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 - [x] LB2 The moves' live table, conditions and abilities on the clock (2026-12-26, "LB2 as built"; owed: the shapes on LB4's camera)
 - [x] LB3 The mind (2026-12-26, "LB3 as built"; for the user: how long a battle is, and a battle neither side can win)
 - [x] LB4 The face (2 sessions: 2026-12-26 and 2026-12-27, "LB4 as built", the first and the second session; its tests are written and not yet run)
-- [ ] LB5 Into the era
+- [x] LB5 Into the era (2026-12-27, "LB5 as built"; its tests are written and not yet run)
 - [ ] LB6 The record, the tools and the budgets
 - [ ] LB7 In the street (optional)
 

@@ -72,6 +72,9 @@ public enum SlotTwoGame { None, Ruby, Sapphire, Emerald, FireRed, LeafGreen }
 /// <summary>The options' MOVEMENT row (plan 30 · FM1): as the region says, or the grid's four ways everywhere.</summary>
 public enum MovementChoice { AsTheRegion, FourWays }
 
+/// <summary>The options' BATTLES row (plan 49 · LB5): as the region says, in real time in the Lumiose era; or in turns everywhere.</summary>
+public enum BattlesChoice { AsTheRegion, TurnBased }
+
 /// <summary>
 /// The options' BATTLE CAMERA row (plan 45 · BC1): the battle's camera as it was before plan 45, to the bit; each
 /// region filmed in its own manner (its file's <c>battleCamera</c>); or Galar's lively manner everywhere.
@@ -302,6 +305,13 @@ public sealed class GameSettings
     /// row changes nothing there.
     /// </summary>
     public MovementChoice Movement { get; set; } = MovementChoice.AsTheRegion;
+
+    /// <summary>
+    /// How battles are fought where a region fights them in real time (plan 49 · LB5, decision 10): as the region says
+    /// (unless chosen), or in turns everywhere, for whoever would rather not be hurried. The row changes nothing in any
+    /// region but the Lumiose era.
+    /// </summary>
+    public BattlesChoice Battles { get; set; } = BattlesChoice.AsTheRegion;
 
     /// <summary>
     /// Whose lines are spoken (plan 26 · V2): nobody's, the named cast's alone (Story only), or everyone's. Everyone's

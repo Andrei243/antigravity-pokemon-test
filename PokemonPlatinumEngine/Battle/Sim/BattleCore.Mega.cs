@@ -105,7 +105,8 @@ public sealed partial class BattleCore
         var mine = At(b.Place);
         string no = Text.Of("battle.cantMegaEvolve", ("pokemon", mine.Name));
         if (!Rules.MegaEvolution || LaterMechanicsBarred || mine.Pokemon == null || !HasKeyStone(mine) || mine.Volatile.Transformed || MegaFormOf(mine.Pokemon) == null || mine.Pokemon.WornMask != null) return no;
-        if (megaUsed.Contains(MegaKey(mine))) return Text.Of("battle.megaOnlyOnce");
+        // (on the clock the gauge says how often, plan 49's decision 9)
+        if (!IsLive && megaUsed.Contains(MegaKey(mine))) return Text.Of("battle.megaOnlyOnce");
         return null;
     }
 

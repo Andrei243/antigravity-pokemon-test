@@ -16,7 +16,7 @@ namespace PokemonPlatinumEngine.UI;
 
 // A battle in real time (plan 49 · LB4; style guide, "A battle in real time"): the four moves round the side-step's
 // button, each with its cooldown as a ring; the foe's HP over its head; the player's own Pokémon in the corner with the
-// trainer's hits; the feed of lines over it; the picture's edge red for a hit on the trainer
+// trainer's hits and the Mega gauge beside it; the feed of lines over it; the picture's edge red for a hit on the trainer
 internal static partial class ModernUi
 {
     private static readonly Color LiveBack = new(24, 30, 48, 205), LiveTrack = new(20, 26, 42, 215), LiveQuiet = new(178, 186, 206, 255), LiveTold = new(255, 208, 72, 255);
@@ -26,6 +26,11 @@ internal static partial class ModernUi
     internal const float LiveSpread = 142f, LiveMoveRadius = 72f;
     internal static readonly Rectangle LiveOwnBox = new(48, 904, 470, 128);
     internal const float LiveFeedWidth = 620f;
+
+    /// <summary>The Mega gauge beside the player's box (plan 49 · LB5): its middle and how far it reaches; its colours filling, enough for a move at full force, and full or a Mega's.</summary>
+    internal static readonly Vector2 LiveGaugeAt = new(LiveOwnBox.X + LiveOwnBox.Width + 78, LiveOwnBox.Y + 58);
+    internal const float LiveGaugeRadius = 58f;
+    private static readonly Color GaugeLow = new(134, 120, 214, 255), GaugeEnough = new(214, 112, 208, 255), GaugeWhole = new(255, 176, 236, 255);
 
     /// <summary>Where a move's button stands, as the pad's face buttons lie: the first below, then right, left and above.</summary>
     internal static Vector2 LiveMoveAt(int slot) => LiveHub + slot switch
@@ -49,6 +54,7 @@ internal static partial class ModernUi
             return;
         }
         OwnBox(battle, view);
+        Gauge(battle);
         LiveFeed(view);
         // (nothing can be told while a ball is out)
         if (battle.LiveFighting && battle.Anim.Ball == null) LiveMoves(battle, view);
@@ -125,6 +131,28 @@ internal static partial class ModernUi
         }
     }
 
+    /// <summary>
+    /// The Mega gauge: a ring that closes as it fills, notched at the third a move at full force takes, round the word for
+    /// what is armed or could be. A Mega's empties. Nothing where nobody of the team could spend it.
+    /// </summary>
+    private static void Gauge(BattleEngine battle)
+    {
+        if (battle.Clock!.GaugeOf(LiveBattle.Mine) is not { } gauge || !battle.GaugeServes) return;
+        var (c, armed) = (LiveGaugeAt, battle.Clock.Armed);
+        bool enough = gauge.Filled >= LiveNumbers.GaugeOfAForce, could = battle.Clock.CouldArm().Any();
+        UiShapes.Shadow(new Rectangle(c.X - 52, c.Y - 52, 104, 104), 52, 14, new Vector2(0, 5), ShadowColor);
+        if (armed != LivePower.None) UiShapes.Ring(c, LiveGaugeRadius + 8, 5, Seen(LiveTold));
+        LiveDial(c, LiveGaugeRadius, 13, gauge.Share, Seen(gauge.Mega != null || gauge.IsFull ? GaugeWhole : enough ? GaugeEnough : GaugeLow));
+        float at = MathF.Tau * LiveNumbers.GaugeOfAForce / LiveNumbers.GaugeFull;
+        var way = new Vector2(MathF.Sin(at), -MathF.Cos(at));
+        UiShapes.Line(c + way * (LiveGaugeRadius - 13), c + way * LiveGaugeRadius, 3, Color.White);
+        UiShapes.Circle(c, 43, armed != LivePower.None ? GaugeEnough : could || gauge.Mega != null ? new Color(98, 72, 150, 245) : LiveBack);
+        string word = Text.Of(armed == LivePower.Force ? "liveBattle.gaugeForce" : armed == LivePower.Mega || gauge.Mega != null ? "liveBattle.gaugeMega" : "liveBattle.gauge");
+        var rows = LiveRows(word);
+        for (int i = 0; i < rows.Count; i++) LiveWord(rows[i], c + new Vector2(0, (i - (rows.Count - 1) / 2f) * 20), 78, 19, could || armed != LivePower.None || gauge.Mega != null ? Color.White : LiveQuiet);
+        if (could) LiveKey(c + new Vector2(0, LiveGaugeRadius - 1), GameAction.LiveGauge);
+    }
+
     /// <summary>The last lines of the log, the newest nearest the box, each fading by itself. Nothing waits for them.</summary>
     private static void LiveFeed(LiveView view)
     {
@@ -157,7 +185,10 @@ internal static partial class ModernUi
         float right = LiveHub.X - LiveSpread + 14, busy = view.HandsBusy;
         right = LiveChip(right, Text.Of(battle.Clock!.Locked ? "liveBattle.letGo" : "liveBattle.hold"), GameAction.LiveTarget, Color.White);
         right = LiveChip(right, Text.Of("liveBattle.team"), GameAction.LiveTeam, Color.White);
-        right = LiveChip(right, busy > 0f ? $"{Text.Of("liveBattle.bag")} {Tenths(busy)}" : Text.Of("liveBattle.bag"), GameAction.LiveBag, busy > 0f ? LiveQuiet : Color.White);
+        // (on a pad the bag has no button of its own: it is on the panel MENU opens)
+        bool ownButton = InputManager.LastDevice != InputDevice.Pad || Prompts.PadName(GameAction.LiveBag) != null;
+        if (ownButton || busy > 0f)
+            right = LiveChip(right, busy > 0f ? $"{Text.Of("liveBattle.bag")} {Tenths(busy)}" : Text.Of("liveBattle.bag"), ownButton ? GameAction.LiveBag : null, busy > 0f ? LiveQuiet : Color.White);
         LiveChip(right, Text.Of("liveBattle.menu"), GameAction.Menu, Color.White);
         // Nobody out: how long is left to say who comes in
         if (view.ChoosesFor is not (>= 0f and var chooses)) return;
@@ -173,14 +204,14 @@ internal static partial class ModernUi
 
     /// <summary>A word and its key on a dark pill that ends at <paramref name="right"/>, on the row under the moves.</summary>
     /// <returns>Where the next one to its left ends.</returns>
-    private static float LiveChip(float right, string word, GameAction action, Color ink)
+    private static float LiveChip(float right, string word, GameAction? action, Color ink)
     {
         const float high = 36, gap = 14;
-        float y = LiveHub.Y + LiveSpread + 46, wide = UiFonts.Measure(word, 18, UiWeight.Black), cap = Math.Max(28, UiFonts.Measure(Prompts.NameOf(action), 17, UiWeight.Black) + 16);
+        float y = LiveHub.Y + LiveSpread + 46, wide = UiFonts.Measure(word, 18, UiWeight.Black), cap = action is { } named ? Math.Max(28, UiFonts.Measure(Prompts.NameOf(named), 17, UiWeight.Black) + 16) : -8;
         float left = right - wide - cap - 26;
         UiShapes.Fill(new Rectangle(left, y - high / 2f, right - left, high), 18, LiveBack);
         UiFonts.DrawCentered(word, left + 14, y, 18, ink, UiWeight.Black);
-        LiveKey(new Vector2(right - 4 - cap / 2f, y), action);
+        if (action is { } key) LiveKey(new Vector2(right - 4 - cap / 2f, y), key);
         return left - gap;
     }
 
@@ -212,6 +243,14 @@ internal static partial class ModernUi
         {
             var words = LiveRows(move.DisplayName);
             for (int w = 0; w < words.Count; w++) LiveWord(words[w], c + new Vector2(0, (w - (words.Count - 1) / 2f) * 25), 106, 23, ink);
+        }
+        // A mastered move the gauge has enough for bears a gold mark, and a gold ring once it is what is armed
+        if (!struggles && battle.Clock.MayForce(LiveBattle.Mine, move))
+        {
+            if (battle.Clock.Armed == LivePower.Force && !told) UiShapes.Ring(c, LiveMoveRadius + 6, 5, Seen(LiveTold));
+            var at = c + new Vector2(0, -LiveMoveRadius + 2);
+            UiShapes.Triangle(at + new Vector2(0, -11), at + new Vector2(-9, 0), at + new Vector2(9, 0), MasteredGold);
+            UiShapes.Triangle(at + new Vector2(-9, 0), at + new Vector2(0, 11), at + new Vector2(9, 0), Darker(MasteredGold, 0.2f));
         }
         LiveKey(c + new Vector2(0, LiveMoveRadius - 2), GameAction.LiveMove1 + slot);
     }

@@ -164,7 +164,7 @@ public sealed class InputBindings
     };
 
     /// <summary>A battle's in real time (plan 49 · LB4).</summary>
-    private static bool IsLive(GameAction action) => action is >= GameAction.LiveTarget and <= GameAction.LiveBag;
+    private static bool IsLive(GameAction action) => action is >= GameAction.LiveTarget and <= GameAction.LiveGauge;
 
     /// <summary>What such a battle reads beside its own: the steps, the shoulders that turn its camera, the menu and the photo.</summary>
     private static bool IsReadInALiveBattle(GameAction action) => action is GameAction.Up or GameAction.Down or GameAction.Left or GameAction.Right
@@ -212,7 +212,8 @@ public sealed class InputBindings
         Set(GameAction.LiveMove4, Of(K(KeyboardKey.Four), GamepadButton.RightFaceUp));
         Set(GameAction.LiveDodge, Of(K(KeyboardKey.Space), GamepadButton.RightTrigger2));
         Set(GameAction.LiveTeam, Of(K(KeyboardKey.T), GamepadButton.LeftThumb));
-        Set(GameAction.LiveBag, Of(K(KeyboardKey.B), GamepadButton.RightThumb));
+        Set(GameAction.LiveBag, Of(K(KeyboardKey.B)));
+        Set(GameAction.LiveGauge, Of(K(KeyboardKey.G), GamepadButton.RightThumb));
         return table;
     }
 

@@ -5,7 +5,7 @@ partial class Harness
     // ---------------------------------------------------------------- plan 49 · LB4, the face of a battle in real time
 
     /// <summary>
-    /// Plan 49 · LB4 (not part of <c>all</c>; nothing in the game starts such a battle yet): a battle in real time through
+    /// Plan 49 · LB4 (not part of <c>all</c>): a battle in real time through
     /// the game's own Update and Draw, played to its end by <see cref="Live.LivePilot"/>. A wild Pikachu against the era's
     /// Chikorita (<c>lv0*</c>: the opening, a wind-up of each side's, a landing, a side-step, the rings, the trainer hit, a
     /// faint, the end) and a trainer of three (<c>lv1*</c>: both trainers, a Pokémon called back, one coming in); the wide

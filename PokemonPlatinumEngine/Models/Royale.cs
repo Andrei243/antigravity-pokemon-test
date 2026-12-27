@@ -19,7 +19,7 @@ public enum RoyaleCard
     OneType,
     /// <summary>None of the player's Pokémon lost any HP.</summary>
     NoHitTaken,
-    /// <summary>The battle was over within three turns.</summary>
+    /// <summary>The battle was over within three turns, or one in real time within twenty seconds of its clock (plan 49, decision 12).</summary>
     WithinThreeTurns
 }
 
@@ -61,6 +61,9 @@ public sealed class Royale
     /// <summary>The points the night's card adds to a win that meets it.</summary>
     public const int CardBonus = 20;
 
+    /// <summary>What the third card's three turns are in a battle in real time, in seconds of its clock (plan 49, decision 12).</summary>
+    public const int QuickSeconds = 20;
+
     /// <summary>The hours of the night are 20:00 to 03:59 (<see cref="Core.GameClock.IsNight"/>); a night is the date it began on.</summary>
     public const int NightEndsAt = 4;
 
@@ -89,9 +92,10 @@ public sealed class Royale
     /// <summary>
     /// Whether a battle the player won met the card, read from its log as the screen showed it and
     /// <see cref="BattleCore.Turn"/> (the log has no event for a turn, and none is added for this), which counts the turns
-    /// <em>finished</em>: a battle won in its third turn ends with it at 2.
+    /// <em>finished</em>: a battle won in its third turn ends with it at 2. In a battle in <paramref name="realTime"/> it
+    /// counts the clock's ticks, and the third card asks for <see cref="QuickSeconds"/>.
     /// </summary>
-    public static bool Score(IEnumerable<BattleEvent> log, int turns, RoyaleCard card)
+    public static bool Score(IEnumerable<BattleEvent> log, int turns, RoyaleCard card, bool realTime = false)
     {
         // What a line shows and lands is carried on it (Said.Shows, OnImpact), so the lines are opened up
         var events = log.SelectMany(e => e is Said said ? said.Shows.Prepend(e).Concat(said.OnImpact) : new[] { e }).ToList();
@@ -115,7 +119,7 @@ public sealed class Royale
             default:
                 // Over by its third turn: two finished before the turn that won it (the bug hunt's thirteenth pass; read
                 // as the turns taken, a win in the fourth met the card)
-                return turns + 1 <= 3;
+                return realTime ? turns <= QuickSeconds * Battle.Live.LiveTimes.TicksPerSecond : turns + 1 <= 3;
         }
     }
 

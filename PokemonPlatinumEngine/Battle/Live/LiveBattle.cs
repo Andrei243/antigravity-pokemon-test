@@ -21,6 +21,9 @@ public sealed class LiveAct
     public Move? Caller { get; init; }
     public int Tenths { get; init; } = 10;
 
+    /// <summary>It is told at full force, from its side's gauge (plan 49 · LB5).</summary>
+    public bool Force { get; init; }
+
     /// <summary>Its shape as laid: its width is its user's accuracy's and its target's evasion's by then, its wind-up what hastens or holds it up.</summary>
     public required LiveMove Shape { get; init; }
 
@@ -98,6 +101,7 @@ public sealed class LiveBody
     public int Calling { get; internal set; } = -1;
 
     internal int OrderedAt, CalledAt, DownSince = -1;
+    internal LivePower OrderedPower;
     internal LivePoint DodgeWay;
     internal Pokemon? Out;
     internal (LivePoint, LivePoint, bool) Told;
@@ -115,7 +119,7 @@ public sealed class LiveBody
 /// as the core does; whoever shows it hands it copies and plays its log.
 /// </para>
 /// </summary>
-public sealed class LiveBattle
+public sealed partial class LiveBattle
 {
     public static readonly Place Mine = new(BattleSide.Player, 0), Foe = new(BattleSide.Enemy, 0);
 
@@ -178,6 +182,7 @@ public sealed class LiveBattle
         Put(MyBody, new(0, Arena.Radius * 3 / 7), new(0, -1000));
         Put(FoeBody, new(0, -Arena.Radius * 3 / 7), new(0, 1000));
         Core.OpenLive(Times);
+        foreach (var place in new[] { Mine, Foe }) if (Core.LiveHasAGauge(place.Side)) gauges[(int)place.Side] = new LiveGauge();
         SeeWhatBecame();
         if (Core.Conditions.Surprised && Core.Rules.BackStrikes) FoeBody.HeldUntil = LiveTimes.OffGuard;
         KeepTheTimers();
@@ -209,6 +214,7 @@ public sealed class LiveBattle
         Core.AtTick(++Tick);
 
         if (input.Target) Locked = !Locked;
+        Arm(input);
         WalkTheTrainer(input);
         UseTheHands(input);
         if (!IsOver)
@@ -226,6 +232,7 @@ public sealed class LiveBattle
         }
         if (!IsOver) RunTheTimers();
         if (!IsOver) FillThePlaces();
+        if (!IsOver) DrainTheGauges();
         if (!IsOver) SeeWhetherTheyCanHurt();
         if (!IsOver) TellWhereTheyStand(always: false);
     }
@@ -288,10 +295,10 @@ public sealed class LiveBattle
 
     private void UseTheHands(LiveInput input)
     {
-        if (input.Item == null && !input.Run) return;
+        if (input.Item == null && !input.Run && !input.Calm) return;
         Refusal = null;
         if (Tick < HandsFreeAt || !Core.At(Mine).IsActive || MyBody.Calling >= 0) return;
-        Refusal = Core.LiveAct(input.Run ? BattleChoice.Run(Mine) : BattleChoice.UseItem(Mine, input.Item!, input.ItemOn - 1));
+        Refusal = Core.LiveAct(input.Run ? BattleChoice.Run(Mine) : input.Calm ? BattleChoice.Calm(Mine) : BattleChoice.UseItem(Mine, input.Item!, input.ItemOn - 1));
         if (Refusal == null) HandsFreeAt = Tick + LiveTimes.HandsFull;
         SeeWhatBecame();
     }
@@ -337,6 +344,7 @@ public sealed class LiveBattle
         {
             body.Ordered = order.Move;
             body.OrderedAt = Tick;
+            body.OrderedPower = order.Power;
         }
     }
 
@@ -432,6 +440,19 @@ public sealed class LiveBattle
         var user = Core.At(place).Pokemon!;
         body.Ordered = 0;
 
+        // Someone else's Pokémon may not do as it is told, and a locked heart may break loose
+        var asked = move;
+        if (place == Mine && Core.LiveIgnores(place, ref move, m => WhyNot(place, user.Moves.IndexOf(m)) == LiveRefusal.None))
+        {
+            body.HeldUntil = Tick + LiveTimes.Seized;
+            SeeWhatBecame();
+            return;
+        }
+        if (move != asked) slot = user.Moves.IndexOf(move);
+        // What was armed for it is taken from the gauge: a Mega Evolution comes first, and then the move
+        if (Spend(place, user, move, place == Mine ? Armed : body.OrderedPower) is not { } power) return;
+        if (move != asked || power == LivePower.Mega) shape = ShapeOf(place, move);
+
         Move? caller = null;
         int tenths = 10;
         // (a Metronome may come to a Nature Power, which comes to another again)
@@ -468,7 +489,7 @@ public sealed class LiveBattle
         if (!Core.LiveGathers(place, move)) shape = shape with { Gathers = 0 };
         var act = new LiveAct
         {
-            Who = place, User = user, Move = move, Slot = slot, Caller = caller, Tenths = tenths, Shape = shape, From = body.At, Way = way, UserRadius = body.Radius, Told = Tick,
+            Who = place, User = user, Move = move, Slot = slot, Caller = caller, Tenths = tenths, Force = power == LivePower.Force, Shape = shape, From = body.At, Way = way, UserRadius = body.Radius, Told = Tick,
             Spot = shape.Shape != LiveShape.Circle ? body.At : body.At.Along(way, Math.Min(off, shape.Reach)),
             AimsUntil = !held || astray != 0 || shape.Shape is LiveShape.Self or LiveShape.Round ? Tick
                 : shape.Follows ? Tick + shape.Gathers + shape.WindUp + shape.Travel : Tick + shape.Gathers
@@ -512,7 +533,15 @@ public sealed class LiveBattle
         if (trainer) StrikeTheTrainer();
         if (act.Shape.Carries) Carry(act);
         // Meant for somebody and nobody stands there any more, it is only spent, whatever its shape (a Psych Up looks at the foe)
-        if (there || !Core.LiveIsAimed(act.Who, act.Move)) Core.LiveUse(act.Who, act.Move, reaches || !aimed, theirs.Act?.Move, act.Told, act.Caller, act.Tenths);
+        if (there || !Core.LiveIsAimed(act.Who, act.Move))
+        {
+            // (what a Mega has drained of the gauge since it was told may have left too little)
+            bool forced = act.Force && GaugeOf(act.Who) is { } gauge && gauge.Filled >= LiveNumbers.GaugeOfAForce;
+            if (forced) KeepTheTimers();
+            var before = forced ? new Dictionary<(Timed, Place), (int At, object? Whose, int Count)>(timers) : null;
+            var gave = Core.LiveUse(act.Who, act.Move, reaches || !aimed, theirs.Act?.Move, act.Told, act.Caller, act.Tenths, forced);
+            Pay(act, gave, forced, lengthened: before != null && Lengthen(before));
+        }
         else Core.LiveSpent(act.Who);
         SeeWhatBecame();
     }
@@ -633,6 +662,9 @@ public sealed class LiveBattle
         }
     }
 
+    /// <summary>A circle of about a fifth of its height: twenty centimetres for a Pikachu, a metre at the most.</summary>
+    private static int RadiusOf(Pokemon p) => Math.Clamp(13 + (int)Math.Round(p.Height * 17), 15, 100);
+
     /// <summary>Someone else stands in a place than did: the newcomer has everything before it.</summary>
     private void SeeWhoIsOut(Place place)
     {
@@ -643,8 +675,7 @@ public sealed class LiveBattle
         {
             bool first = body.Out == null;
             body.Out = now;
-            // A circle of about a fifth of its height: twenty centimetres for a Pikachu, a metre at the most
-            body.Radius = Math.Clamp(13 + (int)Math.Round(now.Height * 17), 15, 100);
+            body.Radius = RadiusOf(now);
             body.Ordered = 0;
             body.DodgesUntil = body.HeldUntil = 0;
             body.Calling = -1;

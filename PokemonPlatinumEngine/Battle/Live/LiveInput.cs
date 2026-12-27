@@ -29,10 +29,16 @@ public readonly record struct LiveInput
     public int ItemOn { get; init; }
 
     public bool Run { get; init; }
+
+    /// <summary>A loose Pokémon is calmed (plan 44's locked hearts), which takes the trainer's hands.</summary>
+    public bool Calm { get; init; }
+
+    /// <summary>The gauge's button: on to the next thing the gauge could do with the next move told, or to nothing (<see cref="LiveBattle.Armed"/>).</summary>
+    public bool Gauge { get; init; }
 }
 
-/// <summary>What a mind has a Pokémon of the other side do in a tick: a way to walk (a thousand long, or none), a move told, a side-step, a switch, and, for a wild one, to be gone, which it is once it stands at the arena's edge.</summary>
-public readonly record struct LiveOrder(LivePoint Walk = default, int Move = 0, LivePoint? Dodge = null, int Switch = 0, bool Flee = false);
+/// <summary>What a mind has a Pokémon of the other side do in a tick: a way to walk (a thousand long, or none), a move told, a side-step, a switch, for a wild one to be gone, which it is once it stands at the arena's edge, and what the move takes from its trainer's gauge.</summary>
+public readonly record struct LiveOrder(LivePoint Walk = default, int Move = 0, LivePoint? Dodge = null, int Switch = 0, bool Flee = false, LivePower Power = LivePower.None);
 
 /// <summary>
 /// Who thinks for the other side of a battle on the clock. It is asked once a tick, reads the battle and draws on its

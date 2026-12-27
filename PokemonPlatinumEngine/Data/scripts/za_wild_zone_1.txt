@@ -6,7 +6,8 @@
 # field's first (plan 23 · Z22, second part: Z19's NobleFight, begun by `noble`, balms thrown and its charges dodged in
 # its zone); once it is calmed there, the engine starts Calmed, where it Mega Evolves for the battle that ends it. Beaten,
 # it leaves its Absolite, and Wild Zone 2 opens (FLAG_ZA_ROGUE_ABSOL_CALMED, FLAG_ZA_WILD_ZONE_2_OPEN); driven back,
-# DrivenBack, and it may be tried again.
+# DrivenBack, and it may be tried again. Where battles are fought in real time (REAL_TIME: the region's word and the
+# options' BATTLES row, plan 49 · LB5) there is no field fight: the rogue is battled from the first blow, by Calmed itself.
 
 
 # The keeper in the gate
@@ -29,6 +30,7 @@ script RogueAbsol
   ask "Calm the Absol?"
   if no goto Leave
   endscene
+  if var REAL_TIME == 1 goto Fight
   text "Throw balms at it with {key:letsgo}, and keep out of its way when it charges!"
   text "Strike it with balms enough and it will reel. Then send out a Pokémon to battle it, and its fury will ebb all the faster."
   noble "Absol"
@@ -36,11 +38,16 @@ script RogueAbsol
 label Leave
   endscene
   end
+label Fight
+  call Calmed
+  end
 
 # Calmed in the field: the fight's end, started by the engine. The Absol Mega Evolves for the battle that settles it
 script Calmed
   cry "Absol"
+  if var REAL_TIME == 1 goto Fight
   text "The Absol staggers... then the stone round its neck flares crimson! It's Mega Evolving!"
+label Fight
   wildbattle "Absol" 22 rogue
   setflag FLAG_ZA_ROGUE_ABSOL_CALMED
   hide self
