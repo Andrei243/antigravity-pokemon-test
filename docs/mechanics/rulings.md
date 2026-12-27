@@ -15561,3 +15561,7 @@ The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": 
 - **Who keeps a curtain**: a band, a legendary's and a mythical's way, two at once, Team Galactic's and the Frontier's ways; a loss and an evolution on the way out; every battle under REDUCE MOTION, or where the land has no place.
 - **The camera turned at the menu** is the window's reading, as the open camera's is: no recording holds it, and it is let go of once the player has chosen.
 - **Photo mode** works on the land as on a stage (IP3): the battle and the player stand still, and the land goes on.
+
+## Toma Lemnaru (the user, 2026-12-27)
+
+Toma Lemnaru, Carpathia's Grass leader, is a trans man early in his transition. His voice stays as it was cast (a designed voice that reads as a woman's); it is no mistake to be mended.
