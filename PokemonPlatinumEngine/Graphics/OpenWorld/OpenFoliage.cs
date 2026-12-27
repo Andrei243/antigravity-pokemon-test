@@ -22,6 +22,9 @@ internal sealed class OpenFoliage
     /// <summary>Nearer the camera than this a tree is its mesh, past it its impostor, in metres (the plan's 120 m; decision 15 would bring it to 70 if the floor asks).</summary>
     public const float TreeMeshReach = 120f;
 
+    /// <summary>The wild land's woods (<see cref="OpenWoods"/>) are their meshes only this near: they stand behind and above everything come to, and a slope of them would cost the frame what a grove does.</summary>
+    public const float WoodMeshReach = 58f;
+
     /// <summary>A tree of size one stands this much taller than the battle's soft tree, which was made for the chibi's scale.</summary>
     public const float TreeScale = 1.5f;
 
@@ -48,9 +51,9 @@ internal sealed class OpenFoliage
 
     // The map's trees, their feet found, and the impostors of them and of the far land
     private OpenMap? map;
-    private readonly List<(Vector3 Foot, float Scale, float Yaw, int Row)> placed = new();
-    private Mesh mapImpostors, farImpostors;
-    private bool mapImpostorsLoaded, farImpostorsLoaded;
+    private readonly List<(Vector3 Foot, float Scale, float Yaw, int Row)> placed = new(), woods = new();
+    private Mesh mapImpostors, woodImpostors, farImpostors;
+    private bool mapImpostorsLoaded, woodImpostorsLoaded, farImpostorsLoaded;
 
     // A frame's near trees and tufts, a list of transforms a shape
     private readonly List<(float D, Matrix4x4 M)>[] near = new List<(float, Matrix4x4)>[Rows];
@@ -64,6 +67,8 @@ internal sealed class OpenFoliage
     public int Tufts { get; private set; }
     public int Clutter { get; private set; }
     public int MapTrees => placed.Count;
+    public int WoodTrees => woods.Count;
+    private int nearWoods;
 
     /// <summary>The impostors' atlas as baked, for the harness to write out and look at.</summary>
     public PixelCanvas? Atlas { get; private set; }
@@ -246,6 +251,16 @@ internal sealed class OpenFoliage
             mapImpostors = ImpostorMesh(placed.ConvertAll(p => (p.Foot, p.Scale, p.Row)));
             mapImpostorsLoaded = true;
         }
+        foreach (var t in next.Land?.Woods ?? Array.Empty<OpenWildTree>())
+        {
+            int row = (t.Kind == OpenTreeKind.Pine ? 0 : OpenTree.Variants) + Math.Clamp(t.Variant, 0, OpenTree.Variants - 1);
+            woods.Add((new Vector3(t.X, t.Y, t.Z) / OpenPos.PerMetre, t.Scale / 1000f * TreeScale, t.Yaw / (float)OpenYaw.Turn * MathF.Tau, row));
+        }
+        if (woods.Count > 0)
+        {
+            woodImpostors = ImpostorMesh(woods.ConvertAll(p => (p.Foot, p.Scale, p.Row)));
+            woodImpostorsLoaded = true;
+        }
         if (far is { Count: > 0 })
         {
             farImpostors = ImpostorMesh(new List<OpenFarTree>(far).ConvertAll(t => (t.Foot, t.Scale * TreeScale, t.Row)));
@@ -287,6 +302,16 @@ internal sealed class OpenFoliage
             NearTrees++;
             NearTreeTriangles += treeTriangles[row];
         }
+        nearWoods = 0;
+        foreach (var (foot, scale, yaw, row) in woods)
+        {
+            float d = Vector2.Distance(new Vector2(foot.X, foot.Z), new Vector2(eye.X, eye.Z));
+            if (d >= WoodMeshReach) continue;
+            near[row].Add((d, Matrix4x4.CreateScale(scale) * Matrix4x4.CreateRotationY(yaw) * Matrix4x4.CreateTranslation(foot)));
+            nearWoods++;
+            NearTreeTriangles += treeTriangles[row];
+        }
+        NearTrees += nearWoods;
         foreach (var list in near) list.Sort((a, b) => a.D.CompareTo(b.D));
         Tufts = 0;
         Clutter = 0;
@@ -299,7 +324,7 @@ internal sealed class OpenFoliage
                 if (Vector2.Distance(new Vector2(ex, ez), new Vector2(eye.X, eye.Z)) < OpenClutter.Reach)
                     foreach (var p in chunk.Clutter)
                     {
-                        float d = Vector2.Distance(new Vector2(p.At.X, p.At.Z), new Vector2(eye.X, eye.Z)), shown = OpenClutter.Shown(d);
+                        float d = Vector2.Distance(new Vector2(p.At.X, p.At.Z), new Vector2(eye.X, eye.Z)), shown = OpenClutter.Shown(d) * OpenClutter.Aside(p, eye, feet);
                         if (shown <= 0.05f) continue;
                         strewn[(int)p.Kind].Add((d, Matrix4x4.CreateScale(p.Scale * shown) * Matrix4x4.CreateRotationY(p.Yaw) * Matrix4x4.CreateTranslation(p.At)));
                         Clutter++;
@@ -347,7 +372,7 @@ internal sealed class OpenFoliage
             }
     }
 
-    private static readonly OpenClutterKind[] shading = { OpenClutterKind.Bush, OpenClutterKind.FlowerBush, OpenClutterKind.GorseBush, OpenClutterKind.SnowBush, OpenClutterKind.Crag, OpenClutterKind.Log, OpenClutterKind.Agave };
+    private static readonly OpenClutterKind[] shading = { OpenClutterKind.Bush, OpenClutterKind.FlowerBush, OpenClutterKind.GorseBush, OpenClutterKind.SnowBush, OpenClutterKind.Log, OpenClutterKind.Agave };
 
     /// <summary>The near trees into a shadow map, those whose box <paramref name="casts"/> says can cast into it.</summary>
     public int DrawDepth(Func<Vector3, Vector3, bool> casts)
@@ -430,7 +455,13 @@ internal sealed class OpenFoliage
         {
             shaders.SetImpostors(eye, TreeMeshReach, Views, Rows);
             Raylib.DrawMesh(mapImpostors, impostor, Matrix4x4.Identity);
-            FarTrees += Math.Max(0, placed.Count - NearTrees);
+            FarTrees += Math.Max(0, placed.Count - (NearTrees - nearWoods));
+        }
+        if (woodImpostorsLoaded)
+        {
+            shaders.SetImpostors(eye, WoodMeshReach, Views, Rows);
+            Raylib.DrawMesh(woodImpostors, impostor, Matrix4x4.Identity);
+            FarTrees += Math.Max(0, woods.Count - nearWoods);
         }
         if (farImpostorsLoaded)
         {
@@ -450,9 +481,11 @@ internal sealed class OpenFoliage
     private void ForgetMap()
     {
         if (mapImpostorsLoaded) Gpu.Unload(mapImpostors);
+        if (woodImpostorsLoaded) Gpu.Unload(woodImpostors);
         if (farImpostorsLoaded) Gpu.Unload(farImpostors);
-        mapImpostorsLoaded = farImpostorsLoaded = false;
+        mapImpostorsLoaded = woodImpostorsLoaded = farImpostorsLoaded = false;
         placed.Clear();
+        woods.Clear();
         map = null;
     }
 

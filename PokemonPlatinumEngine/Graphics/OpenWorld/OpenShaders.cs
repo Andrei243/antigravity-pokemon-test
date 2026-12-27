@@ -44,13 +44,13 @@ uniform mat4 mvp;
 uniform mat4 matModel;
 out vec3 fragWorld;
 out vec3 fragNormal;
-out vec3 fragBary;
+out vec4 fragBary;
 flat out ivec3 fragSlots;
 void main()
 {
     fragWorld = (matModel * vec4(vertexPosition, 1.0)).xyz;
     fragNormal = vertexNormal;
-    fragBary = vertexColor.rgb;
+    fragBary = vertexColor;
     int bc = int(vertexTexCoord.y + 0.5);
     fragSlots = ivec3(int(vertexTexCoord.x + 0.5), bc / 16, bc - (bc / 16) * 16);
     gl_Position = mvp * vec4(vertexPosition, 1.0);
@@ -193,7 +193,7 @@ float Hash3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758
     private const string TerrainFragment = @"#version 330
 in vec3 fragWorld;
 in vec3 fragNormal;
-in vec3 fragBary;
+in vec4 fragBary;
 flat in ivec3 fragSlots;
 uniform sampler2D texture0;
 uniform vec3 coverBase[16];
@@ -357,12 +357,12 @@ vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out f
             float crevice = smoothstep(0.56, 0.80, wallNoise.r);
             c = mix(c, c * vec3(1.20, 1.02, 0.78), smoothstep(0.42, 0.72, wallNoise.g) * 0.75 * face);
             c = mix(c, light, smoothstep(0.62, 0.90, 1.0 - wallNoise.r) * 0.38 * face);
-            c = mix(c, dark * 0.72, crevice * 0.52 * face);
+            c = mix(c, dark * 0.80, crevice * 0.44 * face);
             // What grows there keeps to the ledges and to a few hanging gardens tens of metres apart (everywhere, it ran down
             // the stone in green threads like mould)
             float ledge = smoothstep(0.80, 1.0, f) * smoothstep(0.42, 0.60, mid.g);
-            float garden = smoothstep(0.60, 0.74, macro.r * 0.6 + macro.g * 0.4) * smoothstep(0.44, 0.60, mid.g * 0.6 + wallNoise.b * 0.4);
-            float green = max(ledge * 0.55, garden * 0.9) * (1.0 - crevice * 0.6);
+            float garden = smoothstep(0.53, 0.68, macro.r * 0.6 + macro.g * 0.4) * smoothstep(0.43, 0.58, mid.g * 0.6 + wallNoise.b * 0.4);
+            float green = max(ledge * 0.68, garden * 0.9) * (1.0 - crevice * 0.6);
             c = mix(c, mix(mix(coverDark[2], vec3(0.40, 0.42, 0.30), 0.35), mix(coverPatch[2], vec3(0.52, 0.54, 0.36), 0.35), fine.a) * (0.72 + 0.4 * fine.r), green * face);
             relief = (wallNoise.r * 1.5 + (1.0 - f) * 0.35) * face;
         }
@@ -427,7 +427,8 @@ void main()
 
     // The corners' covers, those of one cover summed, each pushed by the noise and the greatest winning softly
     ivec3 c = fragSlots;
-    vec3 b = fragBary;
+    // (shares spread over the vertices round a border make it run smooth, and are drawn in again to be as crisp)
+    vec3 b = fragBary.rgb * mix(1.9, 1.0, smoothstep(0.55, 1.0, fragBary.a));
     if (c.y == c.x) { b.x += b.y; b.y = -9.0; }
     if (c.z == c.x) { b.x += b.z; b.z = -9.0; }
     else if (c.z == c.y && b.y > -1.0) { b.y += b.z; b.z = -9.0; }
@@ -458,7 +459,12 @@ void main()
     float diffuse = mix(max(ndl, 0.0), smoothstep(0.0, 0.3, ndl) * 0.92 + max(ndl, 0.0) * 0.08, worldRamp);
     diffuse *= clamp(1.0 + (dot(nb, sunDir) - ndl) * 1.5, 0.5, 1.4);
     vec3 light = ambient + sunColor * diffuse * shadow * CloudLight(fragWorld) + Lamp(fragWorld, nb);
-    finalColor = vec4(ApplyFog(albedo * light, fragWorld), 1.0);
+    // Pale ground that faces the sun comes to a shoulder and never to white: a dune's side and a snowbank were
+    // blank patches with nothing of their grain left
+    vec3 lit = albedo * light;
+    float peak = max(lit.r, max(lit.g, lit.b));
+    if (peak > 0.84) lit *= (0.84 + (1.0 - exp((0.84 - peak) / 0.2)) * 0.13) / peak;
+    finalColor = vec4(ApplyFog(lit, fragWorld), 1.0);
 }";
 
     // ------------------------------------------------------------------ the water

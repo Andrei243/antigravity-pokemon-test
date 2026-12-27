@@ -98,7 +98,7 @@ internal static class OpenFigures
         for (int i = 0; i < figures.Count; i++)
         {
             float d = Vector3.Distance(figures[i].Feet, eye);
-            if (d > DrawReach) continue;
+            if (d > DrawReach || InTheLens(figures[i], eye)) continue;
             if (d <= (figures[i].Passing ? PassingLiveReach : LiveReach)) near.Add((d, i));
             else far.Add(i);
         }
@@ -110,6 +110,13 @@ internal static class OpenFigures
         }
         far.Sort();
     }
+
+    /// <summary>How near the camera's axis a person stands to fill the lens, in metres: one who walks through it isn't drawn while they do.</summary>
+    public const float Lens = 1.25f;
+
+    /// <summary>Whether somebody stands in the camera itself: their head and arms would be the whole picture.</summary>
+    public static bool InTheLens(in OpenFigure f, Vector3 eye) =>
+        f.Kind == OpenFigureKind.Person && eye.Y - f.Feet.Y is > 0.2f and < 2.4f && new Vector2(f.Feet.X - eye.X, f.Feet.Z - eye.Z).Length() < Lens;
 
     /// <summary>
     /// How deep a swimming Pokémon of a height floats, in metres: two fifths of it under the water, and never more than

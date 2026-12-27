@@ -17,6 +17,9 @@ internal sealed class OpenFalls
     /// <summary>How wide a fall of size one is, how far from its pool its cliff may stand, and how far off a fall is drawn, metres.</summary>
     public const float Width = 5.5f, Farthest = 18f, Reach = 620f;
 
+    /// <summary>How far out a fall is thrown at most: metres for the root of each metre it falls.</summary>
+    private const float MostThrown = 1.35f;
+
     private const int Columns = 10;
     private const float Step = 0.5f;
 
@@ -91,16 +94,30 @@ internal sealed class OpenFalls
         var out_ = new float[Columns + 1, rows + 1];
         for (int c = 0; c <= Columns; c++)
         {
-            float least = crest * Step;
+            float least = crest * Step - 0.75f;
             for (int r = 0; r <= rows; r++)
             {
-                float level = lip + (pool.Y - lip) * r / rows, d = least;
-                for (int s = 0; s < samples; s++) if (into[c, s] >= level - 1.7f && level > pool.Y + 2.1f) { d = s * Step; break; }
+                float level = lip + (pool.Y - lip) * r / rows, d = least + 0.75f;
+                // (a bank lower than a person at one side of the pool is no ledge: it pulled the fall's foot out over the grass)
+                for (int s = 0; s < samples; s++) if (into[c, s] >= MathF.Max(level - 1.7f, pool.Y + 1.7f) && level > pool.Y + 2.1f) { d = s * Step; break; }
                 // It never runs back under a ledge: what fell clear of one stays clear
                 least = MathF.Min(least, d - 0.75f);
                 out_[c, r] = MathF.Max(least, 1f);
             }
         }
+        // One leap from the lip: the flattest throw that clears every ledge under it, as falling water draws it. Kept to
+        // the rock step by step it ran down the cliff in a zigzag
+        float thrown = 0.28f;
+        for (int c = first; c <= last; c++)
+            for (int r = 1; r <= rows; r++)
+            {
+                float fell = (lip - pool.Y) * r / rows;
+                if (lip - fell > pool.Y + 3f) thrown = MathF.Max(thrown, (out_[c, 0] - out_[c, r]) / MathF.Sqrt(fell));
+            }
+        thrown = MathF.Min(thrown, MostThrown);
+        for (int c = 0; c <= Columns; c++)
+            for (int r = 1; r <= rows; r++)
+                out_[c, r] = MathF.Max(1f, MathF.Min(out_[c, r], out_[c, 0] - thrown * MathF.Sqrt((lip - pool.Y) * r / rows)));
         for (int pass = 0; pass < 3; pass++)
             for (int r = 0; r <= rows; r++)
             {

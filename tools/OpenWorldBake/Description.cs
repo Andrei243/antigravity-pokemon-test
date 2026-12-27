@@ -77,6 +77,18 @@ public sealed class WildsFile
 
     /// <summary>Whether nobody comes outside the areas' polygons: for a region whose areas are its floors to the edge, and whose hills begin level with something that stands on them.</summary>
     public bool OutsideAreas { get; set; }
+
+    /// <summary>The share of the faces that are green hillsides leaning back at some fifty degrees, the rest crags, half of them in ledges (nought: every face a crag, as the rule first had it).</summary>
+    public double Hills { get; set; }
+
+    /// <summary>The areas, by key, whose faces stay crags: a desert's mesas, a gorge.</summary>
+    public List<string> Crags { get; set; } = new();
+
+    /// <summary>How many trees stand on a hectare of the wild green where it is wooded (<see cref="WildWoods"/>); nought for none.</summary>
+    public double Woods { get; set; }
+
+    /// <summary>How many of the woods' trees are pines on low ground, of a thousand; more the higher they stand.</summary>
+    public int Pines { get; set; } = 300;
 }
 
 /// <summary>A season's cover (plan 46 · CP16): the rules' heights it moves, and its paint, which wins over the year's.</summary>

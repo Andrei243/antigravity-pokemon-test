@@ -63,7 +63,7 @@ internal static class OpenCoverArt
         OpenCover.GrassDeep => (Rgb(92, 150, 76), Rgb(106, 162, 82), Rgb(62, 114, 66), Rgb(146, 192, 100)),
         OpenCover.Path => (Rgb(222, 204, 160), Rgb(232, 218, 180), Rgb(168, 160, 150), Rgb(208, 202, 192)),
         OpenCover.Rock => (Rgb(150, 140, 128), Rgb(164, 154, 142), Rgb(112, 104, 98), Rgb(196, 188, 176)),
-        OpenCover.RockDark => (Rgb(112, 104, 98), Rgb(124, 116, 108), Rgb(84, 78, 76), Rgb(150, 140, 128)),
+        OpenCover.RockDark => (Rgb(136, 127, 117), Rgb(150, 140, 128), Rgb(98, 90, 86), Rgb(178, 167, 152)),
         OpenCover.CaveFloor => (Rgb(128, 108, 88), Rgb(140, 120, 98), Rgb(96, 80, 66), Rgb(164, 150, 132)),
         OpenCover.Highland => (Rgb(136, 168, 112), Rgb(148, 178, 122), Rgb(104, 138, 86), Rgb(178, 204, 148)),
         OpenCover.Sand => (Rgb(238, 224, 172), Rgb(246, 236, 196), Rgb(214, 196, 140), Rgb(246, 236, 196)),
@@ -81,9 +81,9 @@ internal static class OpenCoverArt
     public static (Color Base, Color Patch, Color Dark, Color Light)? StoneOf(string region, OpenCover cover) => (region, cover) switch
     {
         ("Paldea", OpenCover.Rock) => (Rgb(196, 160, 124), Rgb(212, 178, 140), Rgb(140, 104, 84), Rgb(236, 208, 170)),
-        ("Paldea", OpenCover.RockDark) => (Rgb(158, 122, 98), Rgb(174, 138, 110), Rgb(110, 82, 72), Rgb(204, 168, 134)),
+        ("Paldea", OpenCover.RockDark) => (Rgb(204, 168, 130), Rgb(218, 184, 146), Rgb(144, 111, 90), Rgb(238, 208, 170)),
         ("Galar", OpenCover.Rock) => (Rgb(166, 162, 150), Rgb(184, 180, 166), Rgb(116, 112, 110), Rgb(218, 214, 200)),
-        ("Galar", OpenCover.RockDark) => (Rgb(126, 124, 122), Rgb(142, 140, 134), Rgb(88, 86, 92), Rgb(178, 174, 166)),
+        ("Galar", OpenCover.RockDark) => (Rgb(166, 163, 153), Rgb(182, 178, 166), Rgb(118, 114, 112), Rgb(214, 209, 196)),
         _ => null
     };
 

@@ -23,6 +23,9 @@ internal sealed class OpenBetween
     /// <summary>How high the hills rise over the land that joins the borders, and how far from a border they begin and stand whole, in metres.</summary>
     public const float HillsRise = 38f, HillsFrom = 24f, HillsFull = 260f;
 
+    /// <summary>How far the knolls and hollows go up and down between them, in metres.</summary>
+    public const float KnollsRise = 34f;
+
     /// <summary>How far under the baked border the land lies where they meet, in metres: under the outlines, too little to be seen.</summary>
     public const float Drop = 0.06f;
 
@@ -236,6 +239,8 @@ internal sealed class OpenBetween
     {
         float away = Of(far, x, z), under = Step(0.12f, 0.6f, Of(sea, x, z));
         float y = Of(land, x, z) + HillsRise * Step(HillsFrom, HillsFull, away) * hills.At(new Vector2(x, z));
+        // Knolls and hollows over the smooth run from one border to the next, or its near slopes were ramps with a ruler's crest
+        y += KnollsRise * Step(10f, 80f, away) * (hills.Raw(new Vector2(x, z) * 2.6f + new Vector2(911f, 377f)) - 0.5f);
         return SeaLevel is { } level ? y + (MathF.Min(y, level - SeaFloor) - y) * under : y;
     }
 
@@ -340,7 +345,7 @@ internal sealed class OpenBetween
     /// <summary>Forests over the hills by the horizon's own rule, thinner: a tree is a card there, and nobody comes nearer than a ring of chunks.</summary>
     private void Forest(uint seed)
     {
-        const float cell = 19f;
+        const float cell = 16f;
         var forests = new OpenHorizon.Hills(seed ^ 0x2545F491u);
         for (int r = (int)(bounds.Z0 * 32f / cell); r * cell < (bounds.Z1 + 1) * 32f; r++)
             for (int c = (int)(bounds.X0 * 32f / cell); c * cell < (bounds.X1 + 1) * 32f; c++)
@@ -348,10 +353,10 @@ internal sealed class OpenBetween
                 uint d = SplitMix.Mix(seed ^ 0x7F4A7C15u, (uint)c, (uint)r);
                 float x = (c + 0.15f + 0.7f * (d & 1023) / 1023f) * cell, z = (r + 0.15f + 0.7f * ((d >> 10) & 1023) / 1023f) * cell;
                 var (cx, cz) = ChunkOf(x, z);
-                if (!Holds(cx, cz) || Of(far, x, z) < 20f || forests.Raw(new Vector2(x, z) * 1.6f) < 0.5f) continue;
+                if (!Holds(cx, cz) || Of(far, x, z) < 8f || forests.Raw(new Vector2(x, z) * 2.4f) < 0.47f) continue;
                 float y = HeightAt(x, z);
                 if (SeaLevel is { } level && y < level + 1.5f) continue;
-                if (MathF.Abs(HeightAt(x + 4f, z) - y) > 2.2f || MathF.Abs(HeightAt(x, z + 4f) - y) > 2.2f) continue;
+                if (MathF.Abs(HeightAt(x + 4f, z) - y) > 4.2f || MathF.Abs(HeightAt(x, z + 4f) - y) > 4.2f) continue;
                 bool pine = snow || forests.Raw(new Vector2(z, x) * 0.7f + new Vector2(311, 97)) > 0.48f;
                 int variant = (int)((d >> 4) % OpenTree.Variants);
                 Trees.Add(new OpenFarTree(new Vector3(x, y - 0.6f, z), 0.95f + 0.45f * ((d >> 24) & 255) / 255f, (pine ? 0 : OpenTree.Variants) + variant));

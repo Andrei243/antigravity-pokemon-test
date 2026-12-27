@@ -324,8 +324,8 @@ internal static class CharacterAnimation
                 pose.Turn(HumanBones.Head, 0.05f, 0f, -0.14f);
                 break;
             case IdleAct.Stretch:
-                Manners.Reach(sk, pose, true, At(1.9f, 2.3f, -0.1f), new Vector3(1f, 0f, 0.2f), 0f);
-                Manners.Reach(sk, pose, false, At(-1.9f, 2.3f, -0.1f), new Vector3(-1f, 0f, 0.2f), 0f);
+                Manners.Reach(sk, pose, true, At(1.45f, 1.95f, -0.2f), new Vector3(1f, 0.45f, 0.2f), 0f);
+                Manners.Reach(sk, pose, false, At(-1.45f, 1.95f, -0.2f), new Vector3(-1f, 0.45f, 0.2f), 0f);
                 pose.Turn(HumanBones.Spine, -0.12f);
                 pose.Turn(HumanBones.Head, -0.1f);
                 break;

@@ -669,9 +669,10 @@ internal static class GrownAnimation
                 pose.Turn(HumanBones.Chest, 0f, 0.05f);
                 break;
             case IdleAct.Stretch:
-                // Both arms up and out behind the head, the back arched
-                Manners.Reach(sk, pose, true, At(1.25f, 1.75f, -0.05f), new Vector3(1f, 0.1f, 0.2f), 0f);
-                Manners.Reach(sk, pose, false, At(-1.25f, 1.75f, -0.05f), new Vector3(-1f, 0.1f, 0.2f), 0f);
+                // Both hands behind the head with the elbows out wide, the back arched (straight arms went up through a
+                // scarecrow's cross, and were seen in it from across a square)
+                Manners.Reach(sk, pose, true, At(0.40f, 1.36f, -0.08f), new Vector3(1f, 0.55f, 0.15f), 0f);
+                Manners.Reach(sk, pose, false, At(-0.40f, 1.36f, -0.08f), new Vector3(-1f, 0.55f, 0.15f), 0f);
                 pose.Turn(HumanBones.Spine, -0.09f);
                 pose.Turn(HumanBones.Chest, -0.09f - 0.02f * breath);
                 pose.Turn(HumanBones.Head, -0.16f);
