@@ -307,7 +307,18 @@ public enum OpenMonumentKind
     /// <summary>A tall clock tower with four lit dials and a spire.</summary>
     ClockTower,
     /// <summary>A mine's headframe with its winding wheels and cage (Ocna Adâncă's).</summary>
-    Headframe
+    Headframe,
+    // (the squares filled, 2026-12-27; style guide, "Open world", "Squares")
+    /// <summary>A café's terrace: tables and chairs under parasols in its place's own colour, flowers down its sides.</summary>
+    CafeTerrace,
+    /// <summary>A mast with lines of lamps and pennants to a ring of posts: walked under.</summary>
+    Festoon,
+    /// <summary>A clipped garden: a kerb, a low hedge, bands of flowers, cones and an urn.</summary>
+    Parterre,
+    /// <summary>A column with three bills pasted round it.</summary>
+    PosterColumn,
+    /// <summary>A long pool with a rim to sit on and jets down its middle.</summary>
+    LongPool
 }
 
 /// <summary>

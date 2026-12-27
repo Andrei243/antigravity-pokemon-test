@@ -227,6 +227,11 @@ public partial class BattleEngine
     /// <summary>Stores the choice for the Pokémon whose menu is open and moves on to the next one, or hands the turn to the rules.</summary>
     private void Commit(BattleChoice choice)
     {
+        if (OnTheClock)
+        {
+            CommitLive(choice);
+            return;
+        }
         // A move goes with the Mega Evolution armed for it (plan 06 · R20)
         if (MegaArmed && choice.Kind == ChoiceKind.Fight && CanMegaEvolveNow) choice = choice with { Mega = true };
         MegaArmed = false;
@@ -305,6 +310,12 @@ public partial class BattleEngine
     {
         // A link battle's menus act only on the server's question (plan 28 · I3)
         if (!MayChoose) return;
+        // A battle in real time has its own four: on with the fight, the bag, the team, a run (plan 49 · LB4)
+        if (OnTheClock)
+        {
+            SelectLiveCommand(index);
+            return;
+        }
         // Hoenn's Safari Zone: 0 the Safari Ball, 1 POKéBLOCK, 2 GO NEAR, 3 RUN (plan 21 · H11, part e)
         if (EmeraldSafari)
         {
@@ -576,6 +587,7 @@ public partial class BattleEngine
 
         // Something may be holding the Pokémon on the field (a fainted one's place is free to fill)
         if (refusal == null && link != null) refusal = LinkWhyNotSwitch(MenuBattler, partyIndex);
+        else if (refusal == null && OnTheClock) refusal = WhyNotCall(partyIndex);
         else if (refusal == null && !replacing)
         {
             InCore(MenuBattler);
@@ -637,6 +649,12 @@ public partial class BattleEngine
 
     private void ChooseBagItem(ItemData item)
     {
+        // No PP is spent on the clock, and none is given back
+        if (OnTheClock && BattleBag.ForAMove(item))
+        {
+            Refuse(Text.Of("liveBattle.noPpHere"), HUD.MenuState);
+            return;
+        }
         if (BattleBag.ForAPartyMember(item))
         {
             bagItem = item;
@@ -683,7 +701,8 @@ public partial class BattleEngine
 
     private void UseFromBag(ItemData item, int onPartyMember, int onMove, BattleMenuState backTo)
     {
-        InCore(MenuBattler);
+        // (on the clock the rules are never ahead of the screen, and nothing is handed back to them)
+        if (!OnTheClock) InCore(MenuBattler);
         var choice = BattleChoice.UseItem(MenuBattler.Place, item.Name, onPartyMember, onMove);
         string? refusal = PlayerInventory.GetQuantity(item) <= 0 ? Text.Of("battle.youDontHaveAny", ("item", item.DisplayName)) : core.WhyNot(choice);
         if (refusal != null)
@@ -765,6 +784,13 @@ public partial class BattleEngine
     private void Refuse(string why, BattleMenuState backTo)
     {
         AudioManager.PlaySound("error");
+        // On the clock it is said over the menu, which stays
+        if (OnTheClock)
+        {
+            Live!.Refuse(why);
+            HUD.MenuState = backTo;
+            return;
+        }
         QueueMessage(why, () => HUD.MenuState = backTo);
         Pump();
     }

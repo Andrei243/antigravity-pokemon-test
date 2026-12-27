@@ -33,7 +33,9 @@ public enum GameAction
     LiveMove2,
     LiveMove3,
     LiveMove4,
-    LiveDodge     // ...and the side-step (Space, the pad's right trigger)
+    LiveDodge,    // ...the side-step (Space, the pad's right trigger)
+    LiveTeam,     // ...the team, to call a Pokémon back (T, the pad's left stick pressed), the clock standing meanwhile
+    LiveBag       // ...and the bag (B, the pad's right stick pressed); running is on the panel the Menu button opens
 }
 
 /// <summary>An action's keys and the pad's buttons for it, with the name the help page gives it.</summary>
@@ -128,7 +130,8 @@ public static class InputManager
     /// </summary>
     public static readonly IReadOnlySet<GameAction> NotReadYet = new HashSet<GameAction>
     {
-        GameAction.LiveTarget, GameAction.LiveMove1, GameAction.LiveMove2, GameAction.LiveMove3, GameAction.LiveMove4, GameAction.LiveDodge
+        GameAction.LiveTarget, GameAction.LiveMove1, GameAction.LiveMove2, GameAction.LiveMove3, GameAction.LiveMove4, GameAction.LiveDodge,
+        GameAction.LiveTeam, GameAction.LiveBag
     };
 
     /// <summary>Set by the Controls page while it waits for a new binding: <see cref="ReadKeys"/> then reports the first key or button pressed in <see cref="Captured"/>.</summary>
@@ -202,9 +205,11 @@ public static class InputManager
     /// </summary>
     public static PointerFrame ReadPointer()
     {
-        if (!ReadsTheMouse || !Raylib.IsWindowReady()) return default;
+        // (held for the camera, it points at nothing)
+        if (!ReadsTheMouse || MouseCaptured || !Raylib.IsWindowReady()) return default;
         var at = Viewport.ToLayout(Raylib.GetMousePosition());
         var buttons = PointerButtons.None;
+        if (mouseSettles > 0) { mouseSettles--; sawTheMouse = false; }
         if (sawTheMouse && Vector2.DistanceSquared(at, lastMouse) > 0.25f) buttons |= PointerButtons.Moved;
         if (Raylib.IsMouseButtonPressed(MouseButton.Left)) buttons |= PointerButtons.Click;
         if (Raylib.IsMouseButtonPressed(MouseButton.Right)) buttons |= PointerButtons.RightClick;
@@ -215,6 +220,45 @@ public static class InputManager
         var frame = new PointerFrame(at.X, at.Y, buttons, Raylib.GetMouseWheelMove()).On(Canvas);
         if (frame.Any) LastDevice = InputDevice.Keyboard;
         return frame;
+    }
+
+    // ------------------------------------------------------------------ the mouse as the open regions' camera
+
+    /// <summary>Whether the mouse is held by the window and unseen: its moves turn the open camera (<see cref="GameEngine.ByTheWindow"/>).</summary>
+    public static bool MouseCaptured { get; private set; }
+
+    // How many frames after the mouse is given back its place is only noted: the window puts it in its middle, which is no move of the player's
+    private static int mouseSettles;
+
+    /// <summary>Takes the mouse for the camera or gives it back to the game's arrow: the system's own is seen in neither.</summary>
+    public static void CaptureMouse(bool on)
+    {
+        if (on == MouseCaptured || !ReadsTheMouse || !Raylib.IsWindowReady()) return;
+        MouseCaptured = on;
+        mouseSettles = 3;
+        if (on) { Raylib.DisableCursor(); return; }
+        Raylib.EnableCursor();
+        Raylib.HideCursor();
+    }
+
+    /// <summary>What a captured mouse did this frame: how far it went, in its own counts (right and down), its wheel and its buttons.</summary>
+    public static CapturedMouse ReadCapturedMouse()
+    {
+        if (!MouseCaptured) return default;
+        // (taken, it is put in the window's middle first)
+        var moved = mouseSettles > 0 ? Vector2.Zero : Raylib.GetMouseDelta();
+        if (mouseSettles > 0) mouseSettles--;
+        var mouse = new CapturedMouse(moved, Raylib.GetMouseWheelMove(), Raylib.IsMouseButtonPressed(MouseButton.Left), Raylib.IsMouseButtonDown(MouseButton.Left), Raylib.IsMouseButtonPressed(MouseButton.Right));
+        if (moved != Vector2.Zero || mouse.Click || mouse.RightClick) LastDevice = InputDevice.Keyboard;
+        return mouse;
+    }
+
+    /// <summary>The pad's right stick past its dead zone, right and down, each -1 to 1 and gentle near the middle; nought with no pad.</summary>
+    public static Vector2 ReadRightStick()
+    {
+        if (!Raylib.IsWindowReady() || !Raylib.IsGamepadAvailable(PadIndex)) return Vector2.Zero;
+        var at = new Vector2(Raylib.GetGamepadAxisMovement(PadIndex, GamepadAxis.RightX), Raylib.GetGamepadAxisMovement(PadIndex, GamepadAxis.RightY));
+        return CameraSteering.PastTheDeadZone(at, deadZone);
     }
 
     /// <summary>

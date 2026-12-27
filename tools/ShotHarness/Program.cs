@@ -263,6 +263,8 @@ if (mode == "freewalk") h.FreeWalkMode();
 if (mode == "openproto") h.OpenPrototypeMode();
 // Plan 49 · LB0: the prototype of battles in real time, nothing of it in the game (not part of all)
 if (mode == "liveproto") h.LiveProtoMode();
+// Plan 50 · IP0: the prototype of battles on the open regions' land, nothing of it in the game (not part of all)
+if (mode == "landproto") h.LandProtoMode();
 // Plan 49 · LB4: a battle in real time through the game's own face, its arenas and boards of moves from its camera (not part of all)
 if (mode == "live") h.LiveMode();
 // Plan 32 · OW8: the open world's renderer I, the game's own, on the open test world

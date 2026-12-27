@@ -19,6 +19,12 @@
     }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the café's terrace, red, table 1", "min": [-12.27, 8.0, -186.42], "max": [-10.47, 9.1, -184.62]},
+    {"name": "the café's terrace, red, table 2", "min": [-12.27, 8.0, -189.42], "max": [-10.47, 9.1, -187.62]},
+    {"name": "the café's terrace, red, flowers west", "min": [-12.72, 8.0, -183.96], "max": [-10.02, 9.0, -183.56]},
+    {"name": "the café's terrace, red, flowers east", "min": [-12.72, 8.0, -190.48], "max": [-10.02, 9.0, -190.08]},
+    {"name": "the clipped garden, itself", "min": [-11.1, 8.0, -200.83], "max": [-6.2, 9.3, -195.93]},
     // The town's own landmark (2026-12-27)
     {"name": "the village's belfry", "min": [17.56, 8.0, -169.28], "max": [21.86, 22.9, -164.98]},
     // Along the road and in the yards (2026-12-26)
@@ -99,6 +105,9 @@
     { "at": [52, -180], "kind": "pine" }
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the café's terrace, red", "kind": "cafeTerrace", "min": [-12.97, 8.0, -190.52], "max": [-9.77, 11.0, -183.52], "faces": "right"},
+    {"name": "the clipped garden", "kind": "parterre", "min": [-11.15, 8.0, -200.88], "max": [-6.15, 9.6, -195.88]},
     // The town's own landmark (2026-12-27)
     {"name": "the village's belfry", "kind": "bellTower", "min": [17.21, 8.0, -169.63], "max": [22.21, 23.0, -164.63]},
     // Along the road and in the yards (2026-12-26)

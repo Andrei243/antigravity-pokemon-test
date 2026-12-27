@@ -63,7 +63,8 @@ internal static partial class BuildingModels
     public static void Add(KitBuilder kit, BuildingInfo b, BuildingStyle s, BuildingTargets targets, float baseY = 0f, bool allSides = false)
     {
         kit.Origin = new Vector3(b.X0, baseY, b.Y0);
-        kit.FineAccent = s.Accent;
+        // (a block of flats over shops hangs awnings of a colour of its own, not its neighbours')
+        kit.FineAccent = kit.FineWalls != null && b.Kind == BuildingKind.Apartments && !s.Pitched ? StreetColours[BuildingArt.LooksOf(b) % StreetColours.Length] : s.Accent;
         kit.FineAwnings = b.Width <= 12 && b.Kind is not (BuildingKind.PokemonCenter or BuildingKind.Gym or BuildingKind.School or BuildingKind.Lab);
         string id = $"b{b.X0}_{b.Y0}";
         if (b.Forecourt)
@@ -738,8 +739,87 @@ internal static partial class BuildingModels
     }
 
     /// <summary>A flat roof five rows below the top of the walls, which stand up round it as a parapet, with its equipment.</summary>
+    /// <summary>The colours of the awnings under a street's blocks (style guide, "Shops below").</summary>
+    private static readonly Color[] StreetColours = { new(196, 62, 54, 255), new(44, 110, 92, 255), new(52, 92, 160, 255), new(214, 146, 52, 255), new(128, 62, 108, 255), new(74, 128, 60, 255), new(176, 92, 60, 255) };
+
+    /// <summary>
+    /// What stands on the flat roof of a block in the open world (style guide, "Open world", "Façades in relief", "Roofs"):
+    /// a stair hut with its door and two chimneys always, and by where the block stands a water tank on legs, a pergola with
+    /// its creeper, or a frame of washing. Seen over the parapet, so no two blocks end in the same line.
+    /// </summary>
+    private static void Roofscape(KitBuilder kit, BuildingInfo b, BuildingStyle s, int x0, int x1, int zB, int zF, int h)
+    {
+        int look = BuildingArt.LooksOf(b), roofY = h - 5, w = x1 - x0, d = zF - zB;
+        if (w < 150 || d < 110) return;
+        var plaster = BuildingArt.TrimOf(s.Wall);
+        var clay = Tone.Of(176, 98, 70); var wood = Tone.Of(146, 98, 60); var iron = Tone.Of(74, 78, 84); var leaf = Tone.Of(78, 130, 62); var dark = Tone.Of(52, 60, 70);
+        void Block(string id, Tone tone, float ax, float bx, float az, float bz, float ay, float by)
+        {
+            // (seen from every side, and one art to a colour whatever the size: these are far up)
+            var art = kit.Face($"roof.block.{tone.Base.R}.{tone.Base.G}.{tone.Base.B}", 16, 16, c => { c.Rect(0, 0, 16, 16, tone.Base); c.HLine(0, 0, 16, tone.Light); c.HLine(0, 15, 16, tone.Dark); });
+            kit.Box(ax, bx, az, bz, ay, by, art, art, art, art, art);
+        }
+        // The stair hut, its door toward the street, under a roof of its own
+        float hx = look % 2 == 0 ? x0 + w * 0.2f : x1 - w * 0.2f - 48f, hz = zB + d * 0.3f;
+        Block("hut", plaster, hx, hx + 48f, hz, hz + 40f, roofY, roofY + 44f);
+        Block("hut.cap", clay, hx - 4f, hx + 52f, hz - 4f, hz + 44f, roofY + 44f, roofY + 49f);
+        Block("hut.door", wood, hx + 15f, hx + 33f, hz + 40f, hz + 41.2f, roofY, roofY + 34f);
+        // Two chimneys on the back wall and one on the front's corner, of different heights
+        foreach (var (cx, cz, up) in new[] { (x0 + w * 0.36f, zB + 8f, 30f + look % 14), (x0 + w * 0.7f, zB + 8f, 40f + look % 9), (look % 2 == 0 ? x1 - 26f : x0 + 12f, zF - 26f, 24f + look % 11) })
+        {
+            Block("flue", plaster, cx, cx + 14f, cz, cz + 14f, roofY, roofY + up);
+            Block("flue.cap", plaster, cx - 2f, cx + 16f, cz - 2f, cz + 16f, roofY + up, roofY + up + 3f);
+            Block("flue.pot", clay, cx + 2f, cx + 6f, cz + 5f, cz + 9f, roofY + up + 3f, roofY + up + 11f);
+            Block("flue.pot", clay, cx + 8f, cx + 12f, cz + 5f, cz + 9f, roofY + up + 3f, roofY + up + 9f);
+        }
+        float ox = look % 2 == 0 ? x1 - w * 0.2f - 60f : x0 + w * 0.2f, oz = zF - d * 0.42f;
+        switch (look / 3 % 3)
+        {
+            case 0:
+                // A water tank: a barrel of staves in hoops, on four legs, under a flat cone
+                foreach (var (lx, lz) in new[] { (6f, 6f), (40f, 6f), (6f, 40f), (40f, 40f) }) Block("tank.leg", iron, ox + lx, ox + lx + 4f, oz + lz - 30f, oz + lz - 26f, roofY, roofY + 26f);
+                Drum(kit, ox + 25f, oz - 5f, 25f, roofY + 26f, roofY + 66f, wood, 12);
+                Drum(kit, ox + 25f, oz - 5f, 25.8f, roofY + 34f, roofY + 37f, iron, 12);
+                Drum(kit, ox + 25f, oz - 5f, 25.8f, roofY + 54f, roofY + 57f, iron, 12);
+                Drum(kit, ox + 25f, oz - 5f, 27f, roofY + 66f, roofY + 84f, dark, 12, 2f);
+                break;
+            case 1:
+                // A pergola: six posts, beams, and a creeper that has taken half of it
+                for (int i = 0; i < 3; i++) foreach (float pz in new[] { 0f, 44f }) Block("pergola.post", wood, ox + i * 32f, ox + i * 32f + 4f, oz + pz - 30f, oz + pz - 26f, roofY, roofY + 40f);
+                foreach (float pz in new[] { 0f, 44f }) Block("pergola.beam", wood, ox - 5f, ox + 73f, oz + pz - 30.5f, oz + pz - 25.5f, roofY + 40f, roofY + 44f);
+                for (int i = 0; i < 7; i++) Block("pergola.rafter", wood, ox - 2f + i * 11f, ox + 1f + i * 11f, oz - 36f, oz + 24f, roofY + 44f, roofY + 47f);
+                for (int i = 0; i < 9; i++) { float q = (look * 7 + i * 13) % 29; Block("pergola.leaf", leaf, ox + i * 7f - 3f, ox + i * 7f + 8f, oz - 34f + q, oz - 12f + q, roofY + 45.5f + i % 3, roofY + 50f + i % 4); }
+                break;
+            default:
+                // Washing on two lines between posts
+                foreach (float px in new[] { 0f, 76f }) { Block("line.post", iron, ox + px, ox + px + 3f, oz - 12f, oz - 9f, roofY, roofY + 36f); Block("line.arm", iron, ox + px, ox + px + 3f, oz - 24f, oz + 3f, roofY + 34f, roofY + 36f); }
+                Tone[] cloths = { Tone.Of(244, 242, 234), Tone.Of(214, 96, 88), Tone.Of(98, 148, 196), Tone.Of(238, 198, 104), Tone.Of(150, 186, 132) };
+                for (int i = 0; i < 9; i++)
+                {
+                    float lz = i % 2 == 0 ? oz - 23f : oz + 1.5f, cx = ox + 6f + i * 7.6f;
+                    Block("line.cloth" + (i + look) % 5, cloths[(i + look) % 5], cx, cx + 9f + i % 3, lz, lz + 0.8f, roofY + 35f - 13f - (i * 5 + look) % 7, roofY + 35f);
+                }
+                break;
+        }
+    }
+
+    /// <summary>A drum standing on a roof, narrowing to <paramref name="top"/> where one is given.</summary>
+    private static void Drum(KitBuilder kit, float x, float z, float r, float y0, float y1, Tone tone, int sides, float top = -1f)
+    {
+        if (top < 0f) top = r;
+        var art = kit.Face($"roof.drum.{tone.Base.R}.{tone.Base.G}.{tone.Base.B}", 6, 16, p => Pix.Raised(p, 0, 0, 6, 16, tone));
+        for (int i = 0; i < sides; i++)
+        {
+            float a = i * MathF.Tau / sides, c = a + MathF.Tau / sides;
+            Vector3 P(float t, float q, float y) => kit.At(x + MathF.Sin(t) * q, y, z + MathF.Cos(t) * q);
+            var way = Vector3.Normalize(new Vector3(MathF.Sin((a + c) / 2f), (r - top) / MathF.Max(1f, y1 - y0), MathF.Cos((a + c) / 2f)));
+            kit.Quad(P(a, r, y0), P(c, r, y0), P(c, top, y1), P(a, top, y1), art, way, kit.Detail);
+        }
+    }
+
     private static void FlatRoof(KitBuilder kit, BuildingInfo b, BuildingStyle s, int x0, int x1, int zB, int zF, int h)
     {
+        if (kit.FineWalls != null && b.Kind == BuildingKind.Apartments && !b.Annex) Roofscape(kit, b, s, x0, x1, zB, zF, h);
         const int wall = 3;
         int roofY = h - 5, w = x1 - x0, d = zF - zB;
         bool snow = s.RoofColor.Equals(BuildingArt.SnowRoof);

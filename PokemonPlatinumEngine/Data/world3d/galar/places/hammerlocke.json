@@ -46,6 +46,33 @@
     { "name": "hammerlocke_stadium_shut", "box": { "min": [60, 23, -1239], "max": [68, 30, -1237] }, "script": "StadiumShut" }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the long pool, itself", "min": [-12.09, 26.0, -1192.46], "max": [-0.19, 27.2, -1188.16]},
+    {"name": "the lines of lamps, slate, mast", "min": [-0.08, 26.0, -1244.43], "max": [0.92, 31.5, -1243.43]},
+    {"name": "the lines of lamps, slate, post 1", "min": [2.66, 26.0, -1238.3], "max": [2.96, 29.6, -1238.0]},
+    {"name": "the lines of lamps, slate, post 2", "min": [6.04, 26.0, -1241.69], "max": [6.34, 29.6, -1241.39]},
+    {"name": "the lines of lamps, slate, post 3", "min": [6.04, 26.0, -1246.47], "max": [6.34, 29.6, -1246.17]},
+    {"name": "the lines of lamps, slate, post 4", "min": [2.66, 26.0, -1249.85], "max": [2.96, 29.6, -1249.55]},
+    {"name": "the lines of lamps, slate, post 5", "min": [-2.13, 26.0, -1249.85], "max": [-1.83, 29.6, -1249.55]},
+    {"name": "the lines of lamps, slate, post 6", "min": [-5.51, 26.0, -1246.47], "max": [-5.21, 29.6, -1246.17]},
+    {"name": "the lines of lamps, slate, post 7", "min": [-5.51, 26.0, -1241.69], "max": [-5.21, 29.6, -1241.39]},
+    {"name": "the lines of lamps, slate, post 8", "min": [-2.13, 26.0, -1238.3], "max": [-1.83, 29.6, -1238.0]},
+    {"name": "the clipped garden, itself", "min": [-4.3, 26.0, -1201.84], "max": [4.6, 27.3, -1194.94]},
+    {"name": "the café's terrace, slate, table 1", "min": [-27.08, 26.0, -1176.52], "max": [-25.28, 27.1, -1174.72]},
+    {"name": "the café's terrace, slate, table 2", "min": [-27.08, 26.0, -1179.52], "max": [-25.28, 27.1, -1177.72]},
+    {"name": "the café's terrace, slate, table 3", "min": [-27.08, 26.0, -1182.52], "max": [-25.28, 27.1, -1180.72]},
+    {"name": "the café's terrace, slate, table 4", "min": [-24.08, 26.0, -1176.52], "max": [-22.28, 27.1, -1174.72]},
+    {"name": "the café's terrace, slate, table 5", "min": [-24.08, 26.0, -1179.52], "max": [-22.28, 27.1, -1177.72]},
+    {"name": "the café's terrace, slate, table 6", "min": [-24.08, 26.0, -1182.52], "max": [-22.28, 27.1, -1180.72]},
+    {"name": "the café's terrace, slate, flowers west", "min": [-27.53, 26.0, -1174.06], "max": [-21.83, 27.0, -1173.66]},
+    {"name": "the café's terrace, slate, flowers east", "min": [-27.53, 26.0, -1183.58], "max": [-21.83, 27.0, -1183.18]},
+    {"name": "the clipped garden 2, itself", "min": [37.39, 26.0, -1211.88], "max": [44.29, 27.3, -1202.98]},
+    {"name": "the poster column, slate, itself", "min": [5.08, 26.0, -1192.49], "max": [6.48, 29.2, -1191.09]},
+    {"name": "the café's terrace, slate 2, table 1", "min": [3.36, 26.0, -1207.15], "max": [5.16, 27.1, -1205.35]},
+    {"name": "the café's terrace, slate 2, table 2", "min": [6.36, 26.0, -1207.15], "max": [8.16, 27.1, -1205.35]},
+    {"name": "the café's terrace, slate 2, flowers west", "min": [2.3, 26.0, -1207.6], "max": [2.7, 27.0, -1204.9]},
+    {"name": "the café's terrace, slate 2, flowers east", "min": [8.82, 26.0, -1207.6], "max": [9.22, 27.0, -1204.9]},
+    {"name": "the poster column, slate 2, itself", "min": [-10.4, 26.0, -1204.27], "max": [-9.0, 29.2, -1202.87]},
     // The town's own landmark (2026-12-27)
     {"name": "the bronze knight", "min": [35.66, 26.0, -1195.06], "max": [38.56, 33.5, -1192.16]},
     // The town filled out (2026-12-25)
@@ -150,6 +177,15 @@
     {"name": "fall_3", "kind": "Waterfall", "at": [36, 25.82, -1164], "size": 1.1}
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the long pool", "kind": "longPool", "min": [-12.14, 26.0, -1192.51], "max": [-0.14, 28.4, -1188.11]},
+    {"name": "the lines of lamps, slate", "kind": "festoon", "min": [-6.08, 26.0, -1250.43], "max": [6.92, 32.6, -1237.43]},
+    {"name": "the clipped garden", "kind": "parterre", "min": [-4.35, 26.0, -1201.89], "max": [4.65, 27.6, -1194.89]},
+    {"name": "the café's terrace, slate", "kind": "cafeTerrace", "min": [-27.78, 26.0, -1183.62], "max": [-21.58, 29.0, -1173.62], "faces": "right"},
+    {"name": "the clipped garden 2", "kind": "parterre", "min": [37.34, 26.0, -1211.93], "max": [44.34, 27.6, -1202.93]},
+    {"name": "the poster column, slate", "kind": "posterColumn", "min": [5.03, 26.0, -1192.54], "max": [6.53, 29.4, -1191.04]},
+    {"name": "the café's terrace, slate 2", "kind": "cafeTerrace", "min": [2.26, 26.0, -1207.85], "max": [9.26, 29.0, -1204.65]},
+    {"name": "the poster column, slate 2", "kind": "posterColumn", "min": [-10.45, 26.0, -1204.32], "max": [-8.95, 29.4, -1202.82]},
     // The town's own landmark (2026-12-27)
     {"name": "the bronze knight", "kind": "knightStatue", "min": [35.31, 26.0, -1195.41], "max": [38.91, 33.6, -1191.81]},
     // The town filled out (2026-12-25)

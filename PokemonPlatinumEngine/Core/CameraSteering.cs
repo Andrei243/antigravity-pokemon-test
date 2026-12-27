@@ -1,7 +1,11 @@
 using System;
+using System.Numerics;
 using PokemonPlatinumEngine.OpenWorld;
 
 namespace PokemonPlatinumEngine.Core;
+
+/// <summary>A frame of a mouse held for the camera: how far it went in its own counts, its wheel, its left button gone down and held, its right gone down.</summary>
+public readonly record struct CapturedMouse(Vector2 Moved, float Wheel, bool Click, bool Held, bool RightClick);
 
 /// <summary>
 /// Plan 32's decision 17, as the user answered it on 2026-12-14: in an open map the stick steers by the camera, up
@@ -38,6 +42,29 @@ public static class CameraSteering
     /// <summary>A frame of play with its actions turned as <see cref="Turn(ActionFrame, double?)"/> turns them.</summary>
     public static InputFrame Turn(InputFrame frame, double? yaw) =>
         yaw is null ? frame : frame with { Actions = Turn(frame.Actions, yaw) };
+
+    /// <summary>
+    /// The frame with a captured mouse's buttons as the presses they stand for, and no pointer in it: the left is the A
+    /// button (<see cref="GameAction.Confirm"/>), held as long as it is held, the right <paramref name="right"/>.
+    /// </summary>
+    public static InputFrame Buttons(InputFrame frame, CapturedMouse mouse, GameAction right)
+    {
+        uint pressed = 0, down = 0;
+        if (mouse.Click) pressed |= 1u << (int)GameAction.Confirm;
+        if (mouse.Held) down |= 1u << (int)GameAction.Confirm;
+        if (mouse.RightClick) pressed |= 1u << (int)right;
+        var a = frame.Actions;
+        return frame with { Pointer = default, Actions = a with { Down = a.Down | down | pressed, Pressed = a.Pressed | pressed } };
+    }
+
+    /// <summary>A stick past its dead zone, begun again from nought at the zone's edge and squared, so a small push turns slowly.</summary>
+    public static Vector2 PastTheDeadZone(Vector2 at, float zone)
+    {
+        float far = at.Length();
+        if (far <= zone || far <= 0f) return Vector2.Zero;
+        float share = Math.Clamp((far - zone) / MathF.Max(1e-3f, 1f - zone), 0f, 1f);
+        return at / far * share * share;
+    }
 
     private static sbyte Tilt(double share) =>
         (sbyte)Math.Clamp((int)Math.Round(share * StickReader.FullTilt, MidpointRounding.AwayFromZero), -StickReader.FullTilt, StickReader.FullTilt);

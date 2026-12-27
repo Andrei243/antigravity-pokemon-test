@@ -30,6 +30,26 @@
     }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the clipped garden, itself", "min": [449.42, 12.0, -319.69], "max": [458.32, 13.3, -312.79]},
+    {"name": "the café's terrace, green, table 1", "min": [413.5, 12.0, -280.61], "max": [415.3, 13.1, -278.81]},
+    {"name": "the café's terrace, green, table 2", "min": [410.5, 12.0, -280.61], "max": [412.3, 13.1, -278.81]},
+    {"name": "the café's terrace, green, table 3", "min": [407.5, 12.0, -280.61], "max": [409.3, 13.1, -278.81]},
+    {"name": "the café's terrace, green, table 4", "min": [413.5, 12.0, -283.61], "max": [415.3, 13.1, -281.81]},
+    {"name": "the café's terrace, green, table 5", "min": [410.5, 12.0, -283.61], "max": [412.3, 13.1, -281.81]},
+    {"name": "the café's terrace, green, table 6", "min": [407.5, 12.0, -283.61], "max": [409.3, 13.1, -281.81]},
+    {"name": "the café's terrace, green, flowers west", "min": [415.96, 12.0, -284.06], "max": [416.36, 13.0, -278.36]},
+    {"name": "the café's terrace, green, flowers east", "min": [406.44, 12.0, -284.06], "max": [406.84, 13.0, -278.36]},
+    {"name": "the clipped garden 2, itself", "min": [436.27, 12.0, -366.65], "max": [443.17, 13.3, -357.75]},
+    {"name": "the lines of lamps, green, mast", "min": [429.02, 12.0, -276.35], "max": [430.02, 17.5, -275.35]},
+    {"name": "the lines of lamps, green, post 1", "min": [431.76, 12.0, -270.23], "max": [432.06, 15.6, -269.93]},
+    {"name": "the lines of lamps, green, post 2", "min": [435.15, 12.0, -273.61], "max": [435.45, 15.6, -273.31]},
+    {"name": "the lines of lamps, green, post 3", "min": [435.15, 12.0, -278.4], "max": [435.45, 15.6, -278.1]},
+    {"name": "the lines of lamps, green, post 4", "min": [431.76, 12.0, -281.78], "max": [432.06, 15.6, -281.48]},
+    {"name": "the lines of lamps, green, post 5", "min": [426.98, 12.0, -281.78], "max": [427.28, 15.6, -281.48]},
+    {"name": "the lines of lamps, green, post 6", "min": [423.6, 12.0, -278.4], "max": [423.9, 15.6, -278.1]},
+    {"name": "the lines of lamps, green, post 7", "min": [423.6, 12.0, -273.61], "max": [423.9, 15.6, -273.31]},
+    {"name": "the lines of lamps, green, post 8", "min": [426.98, 12.0, -270.23], "max": [427.28, 15.6, -269.93]},
     // The town's own landmark (2026-12-27)
     {"name": "the glass sunflower", "min": [393.26, 12.0, -320.64], "max": [398.06, 21.9, -315.84]},
     // Along the road and in the yards (2026-12-26)
@@ -114,6 +134,11 @@
     { "at": [470, -276], "kind": "round", "size": 1.1 }
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the clipped garden", "kind": "parterre", "min": [449.37, 12.0, -319.74], "max": [458.37, 13.6, -312.74]},
+    {"name": "the café's terrace, green", "kind": "cafeTerrace", "min": [406.4, 12.0, -284.31], "max": [416.4, 15.0, -278.11], "faces": "up"},
+    {"name": "the clipped garden 2", "kind": "parterre", "min": [436.22, 12.0, -366.7], "max": [443.22, 13.6, -357.7]},
+    {"name": "the lines of lamps, green", "kind": "festoon", "min": [423.02, 12.0, -282.35], "max": [436.02, 18.6, -269.35]},
     // The town's own landmark (2026-12-27)
     {"name": "the glass sunflower", "kind": "sunflowerStatue", "min": [392.91, 12.0, -320.99], "max": [398.41, 22.0, -315.49]},
     // Along the road and in the yards (2026-12-26)

@@ -127,6 +127,9 @@ internal sealed class OpenRenderer
     /// <summary>Where the player's middle was on the picture the last time it was drawn, in shares of its width and height.</summary>
     public Vector2 PlayerOnPicture { get; private set; } = new(0.5f, 0.5f);
 
+    /// <summary>Who draws beside the map's own people (plan 50 · IP0): null in every game, set by the harness's <c>landproto</c> alone.</summary>
+    internal IOpenGuest? Guest { get; set; }
+
     public OpenRenderer(RenderContext context) => this.context = context;
 
     /// <summary>
@@ -190,6 +193,9 @@ internal sealed class OpenRenderer
         // A place's own light (plan 33 · GL6: Spikemuth's night, the Darkest Day) over the hour's, before the weather
         // and a season's light after the weather's, as the grid's (plan 46 · CP16; none is the rig itself)
         var rig = OpenLook.UnderRock(ArtLook.Seasoned(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare);
+        // (a guest's light falls on the land and the sky; people and bodies keep the hour's own)
+        var bodyRig = rig;
+        if (Guest != null) rig = Guest.Light(rig);
         Rig = rig;
         float aspect = (float)context.PartWidth / context.PartHeight;
         var camera = new Camera3D(scene.Eye, scene.Target, Vector3.UnitY, Canvas2D.Layout.FovYFor(scene.Lens), CameraProjection.Perspective);
@@ -251,7 +257,7 @@ internal sealed class OpenRenderer
         shaders.SetGlow(rig.LampGlow, rig.HomeGlow, rig.GlowColor);
         // The player is lit by the light about them under rock too, as the rock round them is
         float lamp = OpenLook.LampStrength(scene.CaveShare);
-        var peopleLight = lamp > 0f ? rig.Light with { SkyAmbient = rig.Light.SkyAmbient + OpenLook.LampColour * (lamp * 0.6f) } : rig.Light;
+        var peopleLight = lamp > 0f ? bodyRig.Light with { SkyAmbient = bodyRig.Light.SkyAmbient + OpenLook.LampColour * (lamp * 0.6f) } : bodyRig.Light;
         fs.SetLighting(lightVP[0], peopleLight, scene.Eye, 1f / cascades.SizeOf(0));
         fs.SetCharacterStyle(shadowStrength: 1f, rimStrength: rig.Rim);
         fs.SetFog(rig.FogColor, rig.FogAmount, rig.FogNear, rig.FogFar);
@@ -297,12 +303,15 @@ internal sealed class OpenRenderer
         // (those wholly outside the view passed over: here only, never in a shadow map or the mirror)
         figureDraw.DrawLive(context, CharacterPass.Color, scene.Time, view: view);
         figureDraw.DrawLive(context, CharacterPass.Outline, scene.Time, view: view);
+        Guest?.Draw(context, CharacterPass.Color);
+        Guest?.Draw(context, CharacterPass.Outline);
         FrameProfiler.Lap(FrameSection.Characters);
         // The light the buildings throw on the ground after dark, the "!" over a trainer, then the weather
         buildings.DrawLights(rig);
         figureDraw.DrawBubbles(camera, Paper(rig), scene.Time, scene.PlayerBubble is { } age ? (scene.Feet, age) : null);
         DrawBeams(scene);
         DrawSceneEffects(scene);
+        Guest?.Effects(context, camera);
         DrawLife(scene, rig);
         DrawWeather(scene, rig);
         // The rules as layers over everything (plan 32 · OW10), only where a tool has turned some on
@@ -465,6 +474,7 @@ internal sealed class OpenRenderer
             if (i < 2) DrawMount(scene, CharacterPass.Depth);
             if (i < 2) DrawBike(scene, CharacterPass.Depth);
             if (i < 2) figureDraw.DrawLive(context, CharacterPass.Depth, scene.Time, centre, radius);
+            if (i < 2) Guest?.Draw(context, CharacterPass.Depth);
             Rlgl.EnableBackfaceCulling();
             Raylib.EndMode3D();
             Raylib.EndTextureMode();
@@ -562,6 +572,7 @@ internal sealed class OpenRenderer
         DrawMount(scene, CharacterPass.Color);
         DrawBike(scene, CharacterPass.Color);
         figureDraw.DrawLive(context, CharacterPass.Color, scene.Time);
+        Guest?.Draw(context, CharacterPass.Color);
         shaders.SetMirrorClip(false, 0f);
         Raylib.EndMode3D();
         Raylib.EndTextureMode();

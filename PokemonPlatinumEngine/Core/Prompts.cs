@@ -155,6 +155,8 @@ public static class Prompts
         GamepadButton.RightTrigger1 => Text.Of("padButtons.r1"),
         GamepadButton.LeftTrigger2 => Text.Of("padButtons.l2"),
         GamepadButton.RightTrigger2 => Text.Of("padButtons.r2"),
+        GamepadButton.LeftThumb => Text.Of("padButtons.l3"),
+        GamepadButton.RightThumb => Text.Of("padButtons.r3"),
         _ => button.ToString()
     };
 

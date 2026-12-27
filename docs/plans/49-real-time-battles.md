@@ -161,8 +161,29 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 
 **Owed to the second session**: the boards of all 717 moves looked at beside their shapes (`live moves`, 72 boards), with whatever has to move (a first twenty were looked at: Fly's user is still high in the air as its blow lands, Dig's user isn't seen at the landing, Swift leaves no mark where it lands, and Aura Sphere gathers beside its user and not before it); the menus the driver already takes and no key reaches (calling a Pokémon back, the bag with the clock stopped, running), and the catch drawn on the arena (a ball thrown stops the clock and isn't drawn); a photo in a battle in real time (refused meanwhile). Until then a fallen Pokémon of the player's is followed by the next of the team after five seconds.
 
+### LB4 as built, the second session (2026-12-27)
+
+- **Every move looked at**: `live moves` makes sixty boards of twelve moves at three moments each, and names those whose user is out of sight or whose effect isn't in their shape. All 717 were looked at once, before the mends (three readers on the boards, the worst of what they named checked again after); the hits on Psychic moves were first shot at an immune foe and then at another. What was wrong was wrong in kinds, and is mended by kind in the live renderer; no recipe of plan 25's was touched.
+  - *Effects were laid along the arena's own ways*, which mean nothing once the fight has turned. Each is played as on a battle of turns' stage and turned to the line between the two (`PlayAlong`); marks about one body are turned to the camera (`CarryMarks`).
+  - *What is held before its user* stood beside it (Aura Sphere, Energy Ball, Mirror Coat, Barrier and thirty more): `HeldBefore`.
+  - *Whoever goes up, under or out of sight* (Fly, Bounce, Dig, Dive, Phantom Force, Sky Drop) came back only as its move landed. It crosses unseen and is seen coming back over the last 0.35 s, beside whoever stands on its mark.
+  - *A pale burst on a body lit white* (Swift, Psycho Cut) was no mark: every blow adds a ring on the ground and six sparks in its type's dark tone.
+- **What stops the clock**: Menu opens the commands (FIGHT ON, BAG, POKéMON, RUN), T or the left stick pressed the team, B or the right stick pressed the bag: `LiveTeam` and `LiveBag`, in `NotReadYet` with the other six. The panels are a battle of turns' own; only `Commit` and `Refuse` go another way. With nobody out a pill counts the five seconds.
+- **The catch**: the ball from the trainer's hand to its rest, the camera going up to it, the clock standing. What follows a throw in the log waits for the ball (`toTell`): it had been told at once.
+- **A photo** begins from the live camera.
+- **The user's two rulings of 2026-12-26**: damage at six tenths, and Struggle for two that can't hurt each other ("Damage at six tenths" and "Two that can't hurt each other" in the rulings).
+- **No test was run**, on the user's word. To run: `LiveBattleTests`, `LiveFaceTests`, `LiveMovesTests`, `PadInputTests`, `ControlsPageTests`, `TextTests`, `ScriptTranslationTests`, `RecordingTests`, `BattlePhotoModeTests` and its like, the golden battles and both oracles (none should move), and `LIVE_LENGTHS` to write the rulings' table of lengths again.
+- **Owed** (named by the readers, shot again on the last build, 2026-12-27, and left; every attack among them lands and is marked, so these are blemishes of single recipes seen from behind):
+  - *Bows of light that bulge to the right of the lane or the target*, since the recipe turns them for a foe on the right: Heat Wave, Bug Buzz, Secret Sword, Thousand Waves, Wave Crash, Poison Tail, Dual Chop, Razor Shell.
+  - *Things that come in from the side and not from the user*: Megahorn, Brave Bird, Foul Play, Smelling Salts, Sucker Punch, Punishment, Lick, Last Respects, Hyperspace Hole, Gigaton Hammer, Switcheroo, Meteor Assault's leek; Stone Axe's head, lifted out of the ground, is parted from its shaft.
+  - *Moves on their user's side drawn about the foe or the wrong place*: Life Dew, Mud Sport and Water Sport's drops, Fairy Lock, Nature Power; Rototiller's furrows run from behind its user, Aurora Veil lies aslant, Sticky Web and Stealth Rock are laid at the user's feet, Hail falls on the user.
+  - *The user hidden for a moment*: Rock Climb, Bulldoze, Shift Gear, King's Shield, Eruption, Water Spout; the target by Hyper Fang, Super Fang and Eerie Spell.
+  - *Faint on pale ground*: Light Screen, Iron Defense, Refresh, Mist, Splash, Perish Song.
+  - *Nothing seen on its way*: moves of ours that have only their type's template, in turns as here: Venom Lance, Boulder Crush, Rivet Shot, Mind Blade, Skyfall Stone.
+  - Belch was shot as the Struggle it becomes with no berry eaten; its own look was not seen.
+
 ### LB5 · Into the era
-- First, `InputManager.NotReadYet` and `SoundBank.NotHeardYet` are emptied: the six actions come onto the Controls page, the help and into the key fuzzer, the three sounds into the jukebox.
+- First, `InputManager.NotReadYet` and `SoundBank.NotHeardYet` are emptied: the eight actions come onto the Controls page, the help and into the key fuzzer, the three sounds into the jukebox.
 - Decisions 9, 10 and 12: the region's file, the options row, the Wild Zones, the Royale's card, the rogues live, the promotions, the Mega gauge and the moves spent from it, mastery set by level.
 - Tests (headless): a Wild Zone's Pokémon touched starts a live battle, a caught one is in the box; a Royale night scored with the live card; the rogue Absol fought live gives its stone; with the row on `Turn-based` every one of them is today's battle.
 - **Done when** the harness plays the era from Hotel Z through zone 1 and its rogue in real time.
@@ -193,7 +214,7 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 - [x] LB1 The driver and the resolution entry point (2026-12-24, "LB1 as built")
 - [x] LB2 The moves' live table, conditions and abilities on the clock (2026-12-26, "LB2 as built"; owed: the shapes on LB4's camera)
 - [x] LB3 The mind (2026-12-26, "LB3 as built"; for the user: how long a battle is, and a battle neither side can win)
-- [ ] LB4 The face (2 sessions): the first done 2026-12-26 ("LB4 as built, the first session"); the second owes the look at every move, the menus and the catch
+- [x] LB4 The face (2 sessions: 2026-12-26 and 2026-12-27, "LB4 as built", the first and the second session; its tests are written and not yet run)
 - [ ] LB5 Into the era
 - [ ] LB6 The record, the tools and the budgets
 - [ ] LB7 In the street (optional)

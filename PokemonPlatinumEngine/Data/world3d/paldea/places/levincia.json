@@ -28,6 +28,38 @@
     }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the long pool, itself", "min": [499.95, 12.0, -723.33], "max": [513.85, 13.2, -719.03]},
+    {"name": "the lines of lamps, blue, mast", "min": [472.33, 12.0, -742.77], "max": [473.33, 17.5, -741.77]},
+    {"name": "the lines of lamps, blue, post 1", "min": [475.65, 12.0, -735.26], "max": [475.95, 15.6, -734.96]},
+    {"name": "the lines of lamps, blue, post 2", "min": [479.84, 12.0, -739.45], "max": [480.14, 15.6, -739.15]},
+    {"name": "the lines of lamps, blue, post 3", "min": [479.84, 12.0, -745.38], "max": [480.14, 15.6, -745.08]},
+    {"name": "the lines of lamps, blue, post 4", "min": [475.65, 12.0, -749.58], "max": [475.95, 15.6, -749.28]},
+    {"name": "the lines of lamps, blue, post 5", "min": [469.72, 12.0, -749.58], "max": [470.02, 15.6, -749.28]},
+    {"name": "the lines of lamps, blue, post 6", "min": [465.52, 12.0, -745.38], "max": [465.82, 15.6, -745.08]},
+    {"name": "the lines of lamps, blue, post 7", "min": [465.52, 12.0, -739.45], "max": [465.82, 15.6, -739.15]},
+    {"name": "the lines of lamps, blue, post 8", "min": [469.72, 12.0, -735.26], "max": [470.02, 15.6, -734.96]},
+    {"name": "the café's terrace, blue, table 1", "min": [483.07, 12.0, -726.71], "max": [484.87, 13.1, -724.91]},
+    {"name": "the café's terrace, blue, table 2", "min": [483.07, 12.0, -729.71], "max": [484.87, 13.1, -727.91]},
+    {"name": "the café's terrace, blue, table 3", "min": [483.07, 12.0, -732.71], "max": [484.87, 13.1, -730.91]},
+    {"name": "the café's terrace, blue, table 4", "min": [486.07, 12.0, -726.71], "max": [487.87, 13.1, -724.91]},
+    {"name": "the café's terrace, blue, table 5", "min": [486.07, 12.0, -729.71], "max": [487.87, 13.1, -727.91]},
+    {"name": "the café's terrace, blue, table 6", "min": [486.07, 12.0, -732.71], "max": [487.87, 13.1, -730.91]},
+    {"name": "the café's terrace, blue, flowers west", "min": [482.62, 12.0, -724.25], "max": [488.32, 13.0, -723.85]},
+    {"name": "the café's terrace, blue, flowers east", "min": [482.62, 12.0, -733.77], "max": [488.32, 13.0, -733.37]},
+    {"name": "the clipped garden, itself", "min": [504.53, 12.0, -732.88], "max": [512.43, 13.3, -724.98]},
+    {"name": "the café's terrace, blue 2, table 1", "min": [510.96, 12.0, -744.25], "max": [512.76, 13.1, -742.45]},
+    {"name": "the café's terrace, blue 2, table 2", "min": [510.96, 12.0, -741.25], "max": [512.76, 13.1, -739.45]},
+    {"name": "the café's terrace, blue 2, table 3", "min": [510.96, 12.0, -738.25], "max": [512.76, 13.1, -736.45]},
+    {"name": "the café's terrace, blue 2, table 4", "min": [507.96, 12.0, -744.25], "max": [509.76, 13.1, -742.45]},
+    {"name": "the café's terrace, blue 2, table 5", "min": [507.96, 12.0, -741.25], "max": [509.76, 13.1, -739.45]},
+    {"name": "the café's terrace, blue 2, table 6", "min": [507.96, 12.0, -738.25], "max": [509.76, 13.1, -736.45]},
+    {"name": "the café's terrace, blue 2, flowers west", "min": [507.51, 12.0, -745.31], "max": [513.21, 13.0, -744.91]},
+    {"name": "the café's terrace, blue 2, flowers east", "min": [507.51, 12.0, -735.79], "max": [513.21, 13.0, -735.39]},
+    {"name": "the poster column, blue, itself", "min": [490.3, 12.0, -723.97], "max": [491.7, 15.2, -722.57]},
+    {"name": "the clipped garden 2, itself", "min": [477.71, 12.0, -722.25], "max": [485.61, 13.3, -716.35]},
+    {"name": "the poster column, blue 2, itself", "min": [501.54, 12.0, -742.9], "max": [502.94, 15.2, -741.5]},
+    {"name": "the poster column, blue 3, itself", "min": [509.01, 12.0, -716.94], "max": [510.41, 15.2, -715.54]},
     // The town's own landmark (2026-12-27)
     {"name": "the signal tower", "min": [554.19, 12.0, -665.11], "max": [560.49, 37.9, -658.81]},
     // The town filled out (2026-12-25)
@@ -142,6 +174,16 @@
     { "at": [470, -730], "kind": "round", "size": 0.9 }
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the long pool", "kind": "longPool", "min": [499.9, 12.0, -723.38], "max": [513.9, 14.4, -718.98]},
+    {"name": "the lines of lamps, blue", "kind": "festoon", "min": [464.83, 12.0, -750.27], "max": [480.83, 18.6, -734.27]},
+    {"name": "the café's terrace, blue", "kind": "cafeTerrace", "min": [482.37, 12.0, -733.81], "max": [488.57, 15.0, -723.81], "faces": "right"},
+    {"name": "the clipped garden", "kind": "parterre", "min": [504.48, 12.0, -732.93], "max": [512.48, 13.6, -724.93]},
+    {"name": "the café's terrace, blue 2", "kind": "cafeTerrace", "min": [507.26, 12.0, -745.35], "max": [513.46, 15.0, -735.35], "faces": "left"},
+    {"name": "the poster column, blue", "kind": "posterColumn", "min": [490.25, 12.0, -724.02], "max": [491.75, 15.4, -722.52]},
+    {"name": "the clipped garden 2", "kind": "parterre", "min": [477.66, 12.0, -722.3], "max": [485.66, 13.6, -716.3]},
+    {"name": "the poster column, blue 2", "kind": "posterColumn", "min": [501.49, 12.0, -742.95], "max": [502.99, 15.4, -741.45]},
+    {"name": "the poster column, blue 3", "kind": "posterColumn", "min": [508.96, 12.0, -716.99], "max": [510.46, 15.4, -715.49]},
     // The town's own landmark (2026-12-27)
     {"name": "the signal tower", "kind": "signalTower", "min": [553.84, 12.0, -665.46], "max": [560.84, 38.0, -658.46]},
     // The town filled out (2026-12-25)

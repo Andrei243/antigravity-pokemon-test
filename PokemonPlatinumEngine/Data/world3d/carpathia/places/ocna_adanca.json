@@ -17,6 +17,20 @@
     }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, slate, mast", "min": [-689.01, 64.0, -125.33], "max": [-688.01, 69.5, -124.33]},
+    {"name": "the lines of lamps, slate, post 1", "min": [-686.46, 64.0, -119.67], "max": [-686.16, 67.6, -119.37]},
+    {"name": "the lines of lamps, slate, post 2", "min": [-683.35, 64.0, -122.78], "max": [-683.05, 67.6, -122.48]},
+    {"name": "the lines of lamps, slate, post 3", "min": [-683.35, 64.0, -127.18], "max": [-683.05, 67.6, -126.88]},
+    {"name": "the lines of lamps, slate, post 4", "min": [-686.46, 64.0, -130.3], "max": [-686.16, 67.6, -130.0]},
+    {"name": "the lines of lamps, slate, post 5", "min": [-690.86, 64.0, -130.3], "max": [-690.56, 67.6, -130.0]},
+    {"name": "the lines of lamps, slate, post 6", "min": [-693.97, 64.0, -127.18], "max": [-693.67, 67.6, -126.88]},
+    {"name": "the lines of lamps, slate, post 7", "min": [-693.97, 64.0, -122.78], "max": [-693.67, 67.6, -122.48]},
+    {"name": "the lines of lamps, slate, post 8", "min": [-690.86, 64.0, -119.67], "max": [-690.56, 67.6, -119.37]},
+    {"name": "the café's terrace, slate, table 1", "min": [-704.28, 64.0, -140.12], "max": [-702.48, 65.1, -138.32]},
+    {"name": "the café's terrace, slate, table 2", "min": [-704.28, 64.0, -143.12], "max": [-702.48, 65.1, -141.32]},
+    {"name": "the café's terrace, slate, flowers west", "min": [-704.73, 64.0, -137.66], "max": [-702.03, 65.0, -137.26]},
+    {"name": "the café's terrace, slate, flowers east", "min": [-704.73, 64.0, -144.18], "max": [-702.03, 65.0, -143.78]},
     // The town's own landmark (2026-12-27)
     {"name": "the headframe", "min": [-683.96, 64.0, -163.16], "max": [-677.16, 76.9, -157.36]},
     // Along the road and in the yards (2026-12-26)
@@ -75,6 +89,9 @@
     { "at": [-728, -160], "kind": "pine", "size": 1.0, "trunk": true }
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, slate", "kind": "festoon", "min": [-694.51, 64.0, -130.83], "max": [-682.51, 70.6, -118.83]},
+    {"name": "the café's terrace, slate", "kind": "cafeTerrace", "min": [-704.98, 64.0, -144.22], "max": [-701.78, 67.0, -137.22], "faces": "right"},
     // The town's own landmark (2026-12-27)
     {"name": "the headframe", "kind": "headframe", "min": [-684.31, 64.0, -163.51], "max": [-676.81, 77.0, -157.01]},
     // Along the road and in the yards (2026-12-26)

@@ -75,6 +75,27 @@
     }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, blue, mast", "min": [-379.24, 31.76, -124.61], "max": [-378.24, 37.26, -123.61]},
+    {"name": "the lines of lamps, blue, post 1", "min": [-376.31, 31.76, -118.02], "max": [-376.01, 35.36, -117.72]},
+    {"name": "the lines of lamps, blue, post 2", "min": [-372.65, 31.76, -121.68], "max": [-372.35, 35.36, -121.38]},
+    {"name": "the lines of lamps, blue, post 3", "min": [-372.65, 31.76, -126.84], "max": [-372.35, 35.36, -126.54]},
+    {"name": "the lines of lamps, blue, post 4", "min": [-376.31, 31.76, -130.5], "max": [-376.01, 35.36, -130.2]},
+    {"name": "the lines of lamps, blue, post 5", "min": [-381.47, 31.76, -130.5], "max": [-381.17, 35.36, -130.2]},
+    {"name": "the lines of lamps, blue, post 6", "min": [-385.13, 31.76, -126.84], "max": [-384.83, 35.36, -126.54]},
+    {"name": "the lines of lamps, blue, post 7", "min": [-385.13, 31.76, -121.68], "max": [-384.83, 35.36, -121.38]},
+    {"name": "the lines of lamps, blue, post 8", "min": [-381.47, 31.76, -118.02], "max": [-381.17, 35.36, -117.72]},
+    {"name": "the clipped garden, itself", "min": [-365.16, 32.14, -98.53], "max": [-357.26, 33.44, -92.63]},
+    {"name": "the café's terrace, blue, table 1", "min": [-333.19, 32.24, -94.82], "max": [-331.39, 33.34, -93.02]},
+    {"name": "the café's terrace, blue, table 2", "min": [-336.19, 32.24, -94.82], "max": [-334.39, 33.34, -93.02]},
+    {"name": "the café's terrace, blue, table 3", "min": [-339.19, 32.24, -94.82], "max": [-337.39, 33.34, -93.02]},
+    {"name": "the café's terrace, blue, table 4", "min": [-333.19, 32.24, -97.82], "max": [-331.39, 33.34, -96.02]},
+    {"name": "the café's terrace, blue, table 5", "min": [-336.19, 32.24, -97.82], "max": [-334.39, 33.34, -96.02]},
+    {"name": "the café's terrace, blue, table 6", "min": [-339.19, 32.24, -97.82], "max": [-337.39, 33.34, -96.02]},
+    {"name": "the café's terrace, blue, flowers west", "min": [-330.73, 32.24, -98.27], "max": [-330.33, 33.24, -92.57]},
+    {"name": "the café's terrace, blue, flowers east", "min": [-340.25, 32.24, -98.27], "max": [-339.85, 33.24, -92.57]},
+    {"name": "the clipped garden 2, itself", "min": [-335.17, 31.72, -140.81], "max": [-329.27, 33.02, -132.91]},
+    {"name": "the poster column, blue, itself", "min": [-357.23, 31.49, -139.35], "max": [-355.83, 34.69, -137.95]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a well, 1 by the way", "min": [-358.75, 31.91, 24.39], "max": [-356.65, 34.75, 26.49]},
     {"name": "a bench, 2 by the way", "min": [-288.09, 32.18, -126.36], "max": [-286.19, 33.12, -125.76]},
@@ -119,6 +140,12 @@
   // (style guide, "Monuments", "The castle on the raven's crag"), where they were flat slabs of carved rock; the gaps are
   // the gates
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, blue", "kind": "festoon", "min": [-385.74, 31.76, -131.11], "max": [-371.74, 38.36, -117.11]},
+    {"name": "the clipped garden", "kind": "parterre", "min": [-365.21, 32.14, -98.58], "max": [-357.21, 33.74, -92.58]},
+    {"name": "the café's terrace, blue", "kind": "cafeTerrace", "min": [-340.29, 32.24, -98.52], "max": [-330.29, 35.24, -92.32], "faces": "up"},
+    {"name": "the clipped garden 2", "kind": "parterre", "min": [-335.22, 31.72, -140.86], "max": [-329.22, 33.32, -132.86]},
+    {"name": "the poster column, blue", "kind": "posterColumn", "min": [-357.28, 31.49, -139.4], "max": [-355.78, 34.89, -137.9]},
     // Along the road and in the yards (2026-12-26)
     {"name": "a well, 1 by the way", "kind": "well", "min": [-358.9, 31.9, 24.24], "max": [-356.5, 34.8, 26.64], "faces": "right"},
     {"name": "a bench, 2 by the way", "kind": "bench", "min": [-288.14, 32.17, -126.41], "max": [-286.14, 33.17, -125.71]},

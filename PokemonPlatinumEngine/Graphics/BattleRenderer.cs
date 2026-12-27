@@ -1011,13 +1011,26 @@ public sealed partial class BattleRenderer
     /// <summary>A ball thrown at a wild Pokémon, through every step of its timeline.</summary>
     private void PlaceCaptureBall(BattleAnimator anim, BallThrowView ball)
     {
-        var model = BattleBall.Get(ball.Ball);
         float h = places.Height(BattleSide.Enemy, ball.Slot);
         var feet = places.Feet(BattleSide.Enemy, ball.Slot);
         var toCamera = Vector3.Normalize(new Vector3(BattleStage.CameraPosition.X - feet.X, 0, BattleStage.CameraPosition.Z - feet.Z));
         var open = BattleBall.CaptureOpen(places, ball.Slot);
         var rest = feet + toCamera * 0.4f + Vector3.UnitY * EnemyBall * 0.5f;
-        float yaw = FaceCamera(rest);
+        Vector3 HandAt(float age)
+        {
+            var thrower = CaptureThrowerAt(age, ball.Slot, anim.Time);
+            return HandOf(thrower.Type, thrower.Root, thrower.Pose);
+        }
+        CaptureBall(anim, ball, h, toCamera, open, rest, FaceCamera(rest), EnemyBall, HandBall, BattleBall.CaptureArc, HandAt);
+    }
+
+    /// <summary>A ball thrown at a foe through its steps, from the hand it leaves to where it lies: a battle of turns' and, smaller, one in real time's (plan 49).</summary>
+    /// <param name="big">How big the ball is once it is there; everything about it that isn't the foe's size goes by it.</param>
+    /// <param name="handAt">Where the hand that throws it is at an age of the throw.</param>
+    private void CaptureBall(BattleAnimator anim, BallThrowView ball, float h, Vector3 toCamera, Vector3 open, Vector3 rest, float yaw, float big, float inHand, float arc, Func<float, Vector3> handAt)
+    {
+        var model = BattleBall.Get(ball.Ball);
+        float k0 = big / EnemyBall;
         var (phase, p, _) = BattleAnimator.BallStage(ball.Age, ball.Shakes, ball.Critical);
 
         switch (phase)
@@ -1027,33 +1040,30 @@ public sealed partial class BattleRenderer
                 // A critical capture (plan 40 · GE5): the ball hangs where it shut over the foe and rattles twice in the
                 // air, a white glint at its button and a ring of light round it, before it drops
                 float rock = MathF.Sin(p * MathF.Tau * 2f) * 0.5f * (1f - 0.35f * p);
-                balls.Add(new BallDraw(model, BattleBall.Place(open, EnemyBall, yaw, 0f, rock), 0f));
-                var front = open + toCamera * EnemyBall * 0.55f;
-                Fx.Glint(fx, p * BattleAnimator.BallRattleTime, front, 1f, 0f, Color.White, 0.32f);
+                balls.Add(new BallDraw(model, BattleBall.Place(open, big, yaw, 0f, rock), 0f));
+                var front = open + toCamera * big * 0.55f;
+                Fx.Glint(fx, p * BattleAnimator.BallRattleTime, front, k0, 0f, Color.White, 0.32f);
                 float ring = Fx.Envelope(p, 0f, 0.15f, 0.6f, 1f);
-                if (ring > 0f) fx.Sprite(FxShape.Glow, open, EnemyBall * (1.6f + 0.8f * p), new Color(255, 248, 210, (int)(150 * ring)));
+                if (ring > 0f) fx.Sprite(FxShape.Glow, open, big * (1.6f + 0.8f * p), new Color(255, 248, 210, (int)(150 * ring)));
                 break;
             }
             case BallPhase.RunIn:
             {
-                var thrower = CaptureThrowerAt(ball.Age, ball.Slot, anim.Time);
-                balls.Add(new BallDraw(model, BattleBall.Place(HandOf(thrower.Type, thrower.Root, thrower.Pose), HandBall, yaw), 0f));
+                balls.Add(new BallDraw(model, BattleBall.Place(handAt(ball.Age), inHand, yaw), 0f));
                 break;
             }
             case BallPhase.Flight:
             {
-                var release = CaptureThrowerAt(BattleAnimator.BallReleaseTime, ball.Slot, anim.Time);
-                var from = HandOf(release.Type, release.Root, release.Pose);
-                var at = BattleBall.Arc(from, open, BattleBall.CaptureArc, p);
-                balls.Add(new BallDraw(model, BattleBall.Place(at, HandBall + (EnemyBall - HandBall) * p, yaw, p * MathF.Tau * 3f), 0f));
+                var at = BattleBall.Arc(handAt(BattleAnimator.BallReleaseTime), open, arc, p);
+                balls.Add(new BallDraw(model, BattleBall.Place(at, inHand + (big - inHand) * p, yaw, p * MathF.Tau * 3f), 0f));
                 break;
             }
             case BallPhase.Open:
             {
                 // It pops open over the foe and a red light draws it in, then it shuts
                 float lid = Smooth(0f, 0.18f, p) * (1f - Smooth(0.78f, 1f, p));
-                var at = open + Vector3.UnitY * 0.08f * MathF.Sin(p * MathF.PI);
-                balls.Add(new BallDraw(model, BattleBall.Place(at, EnemyBall, yaw), lid));
+                var at = open + Vector3.UnitY * (0.08f * k0) * MathF.Sin(p * MathF.PI);
+                balls.Add(new BallDraw(model, BattleBall.Place(at, big, yaw), lid));
                 float pull = Fx.Envelope(p, 0.12f, 0.25f, 0.6f, 0.8f);
                 if (pull > 0f)
                 {
@@ -1079,40 +1089,40 @@ public sealed partial class BattleRenderer
                 // Falls onto the platform with a little bounce
                 float fall = p < 0.75f ? (p / 0.75f) * (p / 0.75f) : 1f;
                 var at = Vector3.Lerp(open, rest, fall);
-                if (p >= 0.75f) at.Y += MathF.Sin((p - 0.75f) / 0.25f * MathF.PI) * 0.12f;
-                balls.Add(new BallDraw(model, BattleBall.Place(at, EnemyBall, yaw), 0f));
-                if (p >= 0.75f) Fx.Burst(fx, 431, (p - 0.75f) * BattleAnimator.BallDropTime, rest - Vector3.UnitY * EnemyBall * 0.4f, 1f, 0f, 0.4f, 5,
+                if (p >= 0.75f) at.Y += MathF.Sin((p - 0.75f) / 0.25f * MathF.PI) * (0.12f * k0);
+                balls.Add(new BallDraw(model, BattleBall.Place(at, big, yaw), 0f));
+                if (p >= 0.75f) Fx.Burst(fx, 431, (p - 0.75f) * BattleAnimator.BallDropTime, rest - Vector3.UnitY * big * 0.4f, k0, 0f, 0.4f, 5,
                     FxShape.Smoke, new Color(220, 212, 196, 150), new Color(196, 188, 172, 120), 0.12f, 0.4f, -0.2f, FxBlend.Alpha);
                 break;
             }
             case BallPhase.Wobble:
             {
                 float rock = MathF.Sin(p * MathF.Tau) * 0.5f * (1f - 0.3f * p);
-                balls.Add(new BallDraw(model, BattleBall.Place(rest, EnemyBall, yaw, 0f, rock), 0f));
+                balls.Add(new BallDraw(model, BattleBall.Place(rest, big, yaw, 0f, rock), 0f));
                 break;
             }
             case BallPhase.Pause:
             case BallPhase.Rest:
-                balls.Add(new BallDraw(model, BattleBall.Place(rest, EnemyBall, yaw), 0f));
+                balls.Add(new BallDraw(model, BattleBall.Place(rest, big, yaw), 0f));
                 break;
             case BallPhase.Click:
             {
                 // Click: stars pop out of the ball
-                balls.Add(new BallDraw(model, BattleBall.Place(rest, EnemyBall, yaw), 0f));
+                balls.Add(new BallDraw(model, BattleBall.Place(rest, big, yaw), 0f));
                 for (int i = 0; i < 3; i++)
                 {
                     float a = -0.7f + i * 0.7f;
                     var dir = new Vector3(MathF.Sin(a) * 0.9f, MathF.Cos(a), 0);
-                    fx.Sprite(FxShape.Star, rest + dir * (0.25f + 0.6f * Fx.EaseOut(p)), 0.12f * (1f - p * 0.5f), new Color(255, 230, 110, (int)(255 * (1f - p))), FxBlend.Alpha);
+                    fx.Sprite(FxShape.Star, rest + dir * ((0.25f + 0.6f * Fx.EaseOut(p)) * k0), 0.12f * (1f - p * 0.5f) * k0, new Color(255, 230, 110, (int)(255 * (1f - p))), FxBlend.Alpha);
                 }
-                Fx.Glint(fx, p * BattleAnimator.BallEndTime, rest + new Vector3(0, 0, EnemyBall * 0.5f), 1f, 0f, Color.White, 0.25f);
+                Fx.Glint(fx, p * BattleAnimator.BallEndTime, rest + new Vector3(0, 0, big * 0.5f), k0, 0f, Color.White, 0.25f);
                 break;
             }
             case BallPhase.Burst:
             {
                 // It bursts open in a flash of light as the Pokémon breaks free
                 float k = Math.Min(1f, p / 0.4f);
-                if (k < 1f) balls.Add(new BallDraw(model, BattleBall.Place(rest, EnemyBall * (1f - k), yaw), 1f));
+                if (k < 1f) balls.Add(new BallDraw(model, BattleBall.Place(rest, big * (1f - k), yaw), 1f));
                 // In the release of the ball it was thrown in (plan 25 · Y4)
                 BattleBall.ReleaseOf(model.Look).Emit(fx, rest + Vector3.UnitY * h * 0.2f, h, p * BattleAnimator.BallEndTime, 77);
                 break;

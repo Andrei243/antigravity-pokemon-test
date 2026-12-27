@@ -39,6 +39,20 @@
     { "name": "glimwood_shut", "box": { "min": [-50, 23, -1344], "max": [-45, 30, -1332] }, "script": "GlimwoodShut" }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, red, mast", "min": [-104.85, 26.0, -1379.18], "max": [-103.85, 31.5, -1378.18]},
+    {"name": "the lines of lamps, red, post 1", "min": [-102.11, 26.0, -1373.06], "max": [-101.81, 29.6, -1372.76]},
+    {"name": "the lines of lamps, red, post 2", "min": [-98.73, 26.0, -1376.44], "max": [-98.43, 29.6, -1376.14]},
+    {"name": "the lines of lamps, red, post 3", "min": [-98.73, 26.0, -1381.22], "max": [-98.43, 29.6, -1380.92]},
+    {"name": "the lines of lamps, red, post 4", "min": [-102.11, 26.0, -1384.6], "max": [-101.81, 29.6, -1384.3]},
+    {"name": "the lines of lamps, red, post 5", "min": [-106.89, 26.0, -1384.6], "max": [-106.59, 29.6, -1384.3]},
+    {"name": "the lines of lamps, red, post 6", "min": [-110.28, 26.0, -1381.22], "max": [-109.98, 29.6, -1380.92]},
+    {"name": "the lines of lamps, red, post 7", "min": [-110.28, 26.0, -1376.44], "max": [-109.98, 29.6, -1376.14]},
+    {"name": "the lines of lamps, red, post 8", "min": [-106.89, 26.0, -1373.06], "max": [-106.59, 29.6, -1372.76]},
+    {"name": "the café's terrace, red, table 1", "min": [-119.65, 26.0, -1343.03], "max": [-117.85, 27.1, -1341.23]},
+    {"name": "the café's terrace, red, table 2", "min": [-116.65, 26.0, -1343.03], "max": [-114.85, 27.1, -1341.23]},
+    {"name": "the café's terrace, red, flowers west", "min": [-120.71, 26.0, -1343.48], "max": [-120.31, 27.0, -1340.78]},
+    {"name": "the café's terrace, red, flowers east", "min": [-114.19, 26.0, -1343.48], "max": [-113.79, 27.0, -1340.78]},
     // The town's own landmark (2026-12-27)
     {"name": "the market cross", "min": [-145.21, 26.0, -1340.25], "max": [-138.91, 35.9, -1333.95]},
     // The town filled out (2026-12-25)
@@ -118,6 +132,9 @@
     { "at": [-52, -1312], "kind": "pine" }
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, red", "kind": "festoon", "min": [-110.85, 26.0, -1385.18], "max": [-97.85, 32.6, -1372.18]},
+    {"name": "the café's terrace, red", "kind": "cafeTerrace", "min": [-120.75, 26.0, -1343.73], "max": [-113.75, 29.0, -1340.53]},
     // The town's own landmark (2026-12-27)
     {"name": "the market cross", "kind": "marketCross", "min": [-145.56, 26.0, -1340.6], "max": [-138.56, 36.0, -1333.6]},
     // The town filled out (2026-12-25)

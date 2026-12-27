@@ -142,6 +142,12 @@ public sealed class LiveBattle
     /// <summary>When the trainer's hands are free again.</summary>
     public int HandsFreeAt { get; private set; }
 
+    /// <summary>The ticks since either of the two that stand against each other last lost any HP, or came in.</summary>
+    public int Quiet => Tick - quietSince;
+
+    private int quietSince;
+    private (Pokemon? Mine, Pokemon? Foe, int MineHad, int FoeHad) stood;
+
     public LiveRecord Record => new(seed, inputs.ToList());
 
     private readonly uint seed;
@@ -175,6 +181,7 @@ public sealed class LiveBattle
         SeeWhatBecame();
         if (Core.Conditions.Surprised && Core.Rules.BackStrikes) FoeBody.HeldUntil = LiveTimes.OffGuard;
         KeepTheTimers();
+        SeeWhetherTheyCanHurt();
         TellWhereTheyStand(always: true);
     }
 
@@ -219,7 +226,22 @@ public sealed class LiveBattle
         }
         if (!IsOver) RunTheTimers();
         if (!IsOver) FillThePlaces();
+        if (!IsOver) SeeWhetherTheyCanHurt();
         if (!IsOver) TellWhereTheyStand(always: false);
+    }
+
+    /// <summary>
+    /// No PP runs out here to end what neither side can win, so two that can do nothing to one another struggle, as they
+    /// would in turns once theirs had: when nobody has lost any HP for <see cref="LiveTimes.Deadlock"/>, and from then on
+    /// until one of the two is another or finds an attack that works.
+    /// </summary>
+    private void SeeWhetherTheyCanHurt()
+    {
+        var (mine, foe) = (Core.At(Mine).Pokemon, Core.At(Foe).Pokemon);
+        bool same = mine == stood.Mine && foe == stood.Foe;
+        if (!same || mine?.CurrentHP < stood.MineHad || foe?.CurrentHP < stood.FoeHad) quietSince = Tick;
+        stood = (mine, foe, mine?.CurrentHP ?? 0, foe?.CurrentHP ?? 0);
+        Core.LiveDeadlock(Quiet > LiveTimes.Deadlock || same && Core.IsDeadlocked);
     }
 
     // ---------------------------------------------------------------- what is asked
@@ -238,6 +260,9 @@ public sealed class LiveBattle
         // Held to a move it goes on with it at once: that is what being held is
         return !b.IsHeldToItsMove && ReadyAt(b.Pokemon!, slot) > Tick ? LiveRefusal.Cooldown : LiveRefusal.None;
     }
+
+    /// <summary>Whether whatever the Pokémon in a place is told, it struggles: nothing of its own is left it by the rules, or neither of the two can hurt the other.</summary>
+    public bool Struggles(Place place) => Core.LiveRefusalOf(place, new Move(BattleCore.StruggleData)) == LiveRefusal.None;
 
     /// <summary>A move of a Pokémon's on the clock, its row of the table, before anyone's accuracy and evasion. One that isn't meant for the foe as its user makes it needs nobody anywhere (a Curse of anyone's but a Ghost's).</summary>
     public LiveMove ShapeOf(Place place, Move move)
@@ -363,7 +388,7 @@ public sealed class LiveBattle
 
     /// <summary>The slot a move told names: its own, or Struggle's once nothing of its own is left it by the rules.</summary>
     private int SlotTold(Battler b, int told) =>
-        told - 1 < b.Pokemon!.Moves.Count && Core.LiveRefusalOf(b.Place, new Move(BattleCore.StruggleData)) != LiveRefusal.None ? told - 1 : -1;
+        told - 1 < b.Pokemon!.Moves.Count && !Struggles(b.Place) ? told - 1 : -1;
 
     /// <summary>
     /// How far a Pokémon walks in a tick: 1.8 metres a second and 2.4 centimetres a second more for each point of base

@@ -14876,8 +14876,16 @@ The user answered plan 32's decision 17 on 2026-12-14 (`docs/plans/decisions/ANS
 - **The rules never read the camera.** The game's own window turns the stick by the camera's way as it reads it, before the frame is recorded (`Core/CameraSteering.cs`, `GameEngine.OpenStickYaw`, `Program.Main`), so the frame the engine plays, the save, the hash and every recording and report hold the stick in the world's ways (east and south), and a replay, which has no camera to steer by, walks the same steps. The playthrough bot, the field fuzzer, the scenarios and the tests hand their frames in the world's ways, as before; the movie's format did not change.
 - **The keys are a full tilt** turned the same way (up alone walks the way the camera looks), and the direction keys themselves are left as pressed, so a menu's cursor is moved by the keys and never by the camera.
 - **Only the field turns the stick**: on the grid (Kalos's free movement included), in a menu, a script or a battle the frame is left as it was read.
-- **The camera stays where it is turned** (decided here): a camera that eased behind a walker, as decision 4 recommended, turns the way a sideways stick goes with it, and a walk held to the side ran in circles. The shoulders and, with the left button held over the picture, the mouse turn it; a script's look and its homecoming are as before. **For the user to confirm**: whether the camera should still ease behind a walker who walks straight away from it.
-- **Not built**: the pad's right stick turning the camera (nothing reads the right stick yet).
+- **The camera stays where it is turned** (decided here): a camera that eased behind a walker, as decision 4 recommended, turns the way a sideways stick goes with it, and a walk held to the side ran in circles. The shoulders and the mouse turn it (since 2026-12-27 with no button held: "The mouse in the open regions", below); a script's look and its homecoming are as before. **For the user to confirm**: whether the camera should still ease behind a walker who walks straight away from it.
+- The pad's right stick turns it too since 2026-12-27.
+
+## The mouse in the open regions (2026-12-27)
+
+The user's word: in this part of the game the mouse is not to be shown, and the camera is to turn by the mouse all the time, not only while a button is held.
+- **Where**: out in Galar, Paldea and Carpathia, and in their rooms, while the player walks, rides, talks or watches a scene (`GameEngine.MouseIsTheCameras`). The window holds the mouse there (`InputManager.CaptureMouse`), so it can't leave the window either. It is given back wherever something is pointed at: the start menu, a question's answers, the bag, a battle, the Pokétch in hand, the console, the closing question, and as soon as another window is in front. The arrow then shows once the mouse is moved, as everywhere.
+- **What it does**: every move turns the camera round and tips it, from 75 degrees down to 22 up, but while a script holds the camera; in a room, whose camera is the room's own, a move does nothing. **The left button is the A button** (it talks, picks up and reads a line on), **the right** the menu's, or B while someone talks. **The wheel** brings the camera nearer or farther, from two fifths of its arm to one and seven tenths, and it stays so from place to place. The pad's right stick turns the camera the same way, up to 2.6 radians a second.
+- **How fast** is the options' Mouse camera speed (CONTROLS, 1 to 10, 5 unless chosen: 0.0016 radians a count of the mouse).
+- **Nothing of it is in the game's frame** (`GameEngine.ByTheWindow`, before the frame is recorded): the buttons go in as the presses they stand for and the pointer is left out, so the rules, a recording and a replay never know of the mouse there.
 
 ## A region with other than eight Badges (2026-12-22, the bug hunt's fifteenth pass)
 
@@ -15129,7 +15137,7 @@ fighter's song. The files are `Data/music/paldea/<name>.mml`; until one is writt
   met in another region brings what their class brings there, and no other region changes. The song is the same when a
   lost battle is tried again, a battle put down is taken up, or a recording is watched.
 
-## Battles in real time (2026-12-24, plan 49 · LB1; 2026-12-26, LB2 and LB3)
+## Battles in real time (2026-12-24, plan 49 · LB1; 2026-12-26, LB2 to LB4)
 
 A battle on the clock (`Battle/Live/LiveBattle.cs`) is ours: nothing of Legends: Z-A is read, no number and no line. It
 runs only where a session of plan 49 starts one (none does yet), under the modern rules, one against one, in no facility,
@@ -15152,7 +15160,33 @@ those of the moves that follow there (Gust, Earthquake). The shape goes after th
 would be walked out of every time. The sun and a Power Herb leave nothing to wait for.
 
 **PP** is neither spent nor asked for. **The bag** stops the clock because there are no ticks while it is open; between two
-uses of the trainer's hands (an item, a ball, a try at running) pass three seconds, or an open bag would be any number of Potions at once.
+uses of the trainer's hands (an item, a ball, a try at running) pass three seconds, or an open bag would be any number of Potions at once. Choosing who is
+called for and the panel with RUN on it stop it too (LB4): the clock asks quick hands of the fight and not of a menu. The recall itself runs on the clock. An
+Ether is refused: no PP is spent here. A ball thrown stops the clock until it has come to rest.
+
+### Damage at six tenths (the user, 2026-12-26)
+
+**Everything that hurts comes to 60 in a hundred of what it is in a turn** (`LiveNumbers.DamageShare`, asked through `BattleCore.OnTheClock`), rounded down and never under one. LB3
+had found battles over in four seconds at level 50 and more, before a cooldown mattered, and that this moves them where longer cooldowns don't. A battle of turns is
+untouched: with no clock the share is asked of nothing.
+
+- **At the share**: a move's hit, by the formula or a set amount (Seismic Toss, Dragon Rage), into a Substitute too; what goes by its own seconds (poison, a burn, Leech Seed, a binding, a curse, a sandstorm, Salt Cure, Future Sight as it lands); hazards; what an ability or an item does to whoever touches its holder; a Life Orb's tenth; a crash; Mind Blown's half. So a move, a poison and a hazard weigh against each other as they did, and "In all" in the table of times below is before the share: a poison takes a whole Pokémon in forty seconds, not twenty-four.
+- **Whole**, because it is an outcome and not a strength: a one-hit knockout, Super Fang and Ruination (half of what is left), Endeavor (down to its user's own), Final Gambit (all its user had, for its user's life).
+- **Whole**, because it is counted from a hit that has had its share: recoil, what a drain gives and Liquid Ooze takes, Counter, Mirror Coat, Metal Burst, Comeuppance, Bide.
+- **Whole**, because it is a price: a Substitute's quarter, Belly Drum, a Ghost's Curse, Struggle's quarter.
+- Healing isn't damage: Leftovers, a Recover and a Potion give what they give.
+- **The minds** reckon with the share, or they would see knockouts that don't come.
+
+### Two that can't hurt each other (the user, 2026-12-26)
+
+In turns such a battle ends when the PP do, in Struggle. Here none are spent, so **when neither of the two that stand against each other can hurt the other, both struggle**: the same end, sooner.
+
+- **When**: neither has lost any HP for thirty seconds (`LiveTimes.Deadlock`), and neither has an attack that touches the other. The thirty seconds are ten past those after which a trainer sends someone better, and time for a move that changes the matter (a Soak, a poison, a sandstorm: whatever takes HP begins the count again).
+- **An attack touches** unless its type does nothing to the other, the rules refuse it, or it has been seen to come to nothing on that very Pokémon (Levitate, Wonder Guard, a Water Absorb; a Counter with nothing to give back). Nothing is guessed about an ability: it has to be tried once, and after twenty quiet seconds a mind tries what it had been leaving alone. An attack that gets through once is off that list again. A move that only gives something is never counted, so two that could only ever wear each other down by a condition nobody uses are left to struggle.
+- **It is about the two who stand there**, not the teams: calling one back is always open, and ends it. While it lasts, whatever either is told is Struggle, status moves as well, and a line says so once. It ends when one of the two is another or has an attack that works after all.
+- **Struggle** has no cooldown, a strike's wind-up, a turn's damage at the share and its price of a quarter whole, so it is over within four of them.
+- A wild battle has it too, though it can be run from: thirty seconds are some eight balls first.
+- **Not covered**: two that do hurt each other and heal faster than that. Nothing of the sort was met in LB3's 2,400 battles, which were fought at full damage.
 
 ### The table of times
 
@@ -15309,13 +15343,13 @@ Two minds, two of the city's Pokémon with what they know by level, two hundred 
 | A trainer's one | 7.7 (6.4; 2.5, 14.2) | 7.1 (6.1; 2.0, 14.5) | 6.5 (4.1; 1.4, 12.1) | 5.7 (3.2; 1.4, 13.8) |
 | Three against three | 28.7 (27.2; 15.3, 39.9) | 26.1 (23.6; 14.4, 40.7) | 23.6 (20.6; 11.2, 37.2) | 22.1 (19.3; 11.5, 36.5) |
 
-**Nothing was retuned**: whether that is too short is the user's to say. What was tried and put back: cooldowns half as long again move the mean by about a sixth (a wild one at level 50: 7.4) and
+**That table is from before the damage's share** and is to be written again (the command above) once tests are run. **Nothing was retuned** in LB3. What was tried and put back: cooldowns half as long again move the mean by about a sixth (a wild one at level 50: 7.4) and
 the short battles not at all (the median stays 4.2, one in ten stays under 1.6), because those are over before a move has come back; every move's damage at six tenths
-moves both (10.2, the median 7.5, one in ten under 2.9). So the number to move, if one is, would be a share of damage of the clock's own, about 60 in a hundred, which `LiveNumbers` doesn't have yet, and not `CooldownShare`.
+moves both (10.2, the median 7.5, one in ten under 2.9). So the number moved was a share of damage of the clock's own, and not `CooldownShare` ("Damage at six tenths", above).
 
 A shy one's flight ended two or three of the wild ones in a hundred.
 
-**One battle in 2,400 wasn't over in five minutes**: the last of each side a Ghost and a Normal type, with nothing left that touches the other. In turns PP runs out and they struggle; on the clock none is spent (decision 6). A player against a trainer's last Pokémon could be left so, with no way to run: it wants a rule before LB5.
+**One battle in 2,400 wasn't over in five minutes**: the last of each side a Ghost and a Normal type, with nothing left that touches the other. "Two that can't hurt each other", above, is the rule for it.
 
 ### What does nothing here
 
@@ -15326,11 +15360,11 @@ On the clock alone: a Leppa Berry (no PP is spent); an affectionate Pokémon's d
 
 Instruct, Shell Trap and every other move of no Pokémon of the era have no row and are refused.
 Disobedience, locked hearts and the Mega gauge are LB5's; none of the other later mechanics is offered (so the turn's end's steps for a Dynamax, its G-Max fields and the masks have no seconds).
-The hand rows were set from what each move is and from where its effect is drawn, not from a picture: LB4 looks at each from its own camera.
+The hand rows were set from what each move is and from where its effect is drawn; LB4 looked at each from its own camera (plan 49, "LB4 as built, the second session").
 
 ### The numbers to judge
 
-All in `Battle/Live/LiveTimes.cs`, the minds' among them: the table of times above, the clock's own, and `LiveNumbers`: the rule's sizes and times; `CooldownShare` (100), which makes every battle longer or shorter by itself;
+All in `Battle/Live/LiveTimes.cs`, the minds' among them: the table of times above, the clock's own, and `LiveNumbers`: the rule's sizes and times; `DamageShare` (60) and `CooldownShare` (100), each of which makes every battle longer or shorter by itself;
 the narrowest and the widest a shape gets (50, 150); hastened and held up (50, 150); the angle astray (60°); the drowsy's pace and cooldowns (60, 150); Pressure (25), Spite (6 s) and a Grudge (15 s). The hand rows' own are in the file.
 
 ## The title's two songs (2026-12-24)

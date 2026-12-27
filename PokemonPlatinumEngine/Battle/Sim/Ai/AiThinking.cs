@@ -913,7 +913,9 @@ internal sealed partial class AiThinking
             if (result.IsImmune) return 0;
             damage = result.Damage;
         }
-        return Formulas.Divide(damage * variance, 100);
+        damage = Formulas.Divide(damage * variance, 100);
+        // (a battle on the clock has everything that hurts at a share: plan 49)
+        return Battle.IsLive ? Live.LiveNumbers.Shared(damage) : damage;
     }
 
     /// <summary>
@@ -925,7 +927,7 @@ internal sealed partial class AiThinking
         const int middling = 93;
         if (data.Power > 0 || AltPower.Contains(data.EffectId) || Defender.Pokemon == null) return DamageOf(Attacker, data, middling);
         var result = DamageCalculator.Calculate(Attacker, Defender, new Move(data), NoDraws, spread: false, rules: Battle.Rules, noCrit: true, noVariance: true, basePower: Live.LiveNumbers.PowerUnknown);
-        return result.IsImmune ? 0 : Formulas.Divide(result.Damage * middling, 100);
+        return result.IsImmune ? 0 : Live.LiveNumbers.Shared(Formulas.Divide(result.Damage * middling, 100));
     }
 
     /// <summary>The damage worked out for the AI draws nothing (no critical hit, no roll): this stands in for a generator it never asks.</summary>

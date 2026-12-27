@@ -438,7 +438,8 @@ public partial class LiveBattleTests
             var foe = Modern("Snorlax", 50);
             foe.Status = status;
             var b = Live(Modern("Meganium", 50), foe);
-            int bite = foe.MaxHP / share;
+            // (everything that hurts comes to a share of itself on the clock)
+            int bite = LiveNumbers.Shared(foe.MaxHP / share);
             Run(b, seconds * S - 1);
             Assert.Equal(foe.MaxHP, foe.CurrentHP);
             Run(b, 1);
@@ -491,7 +492,7 @@ public partial class LiveBattleTests
         Tell(b);
         Until(b, () => b.Core.Field.Weather == BattleWeather.Sandstorm);
         Assert.Equal(3 * S, Until(b, () => foe.CurrentHP < foe.MaxHP));
-        Assert.Equal(foe.MaxHP - foe.MaxHP / 16, foe.CurrentHP);
+        Assert.Equal(foe.MaxHP - LiveNumbers.Shared(foe.MaxHP / 16), foe.CurrentHP);
         Assert.Equal(17 * S, Until(b, () => b.Core.Field.Weather == BattleWeather.None));
         // The place's own sky stays
         b = Live(Modern("Golem", 50), Modern("Snorlax", 50), sky: BattleWeather.Rain);
@@ -747,6 +748,113 @@ public partial class LiveBattleTests
         Assert.Same(team[1], b.Core.At(LiveBattle.Mine).Pokemon);
         Assert.Null(b.Core.Request);
         Assert.True(b.MyBody.At.DistanceTo(b.Trainer.At) < 250);
+    }
+
+    // ---------------------------------------------------------------- the share of damage, and two that can't hurt each other
+
+    /// <summary>What a move took from a foe that does nothing, told once on the clock; and in a turn of the same two, both with nothing left to chance.</summary>
+    private static (int Clock, int Turn) TakenBy(string move, string mine = "Lucario", string foe = "Snorlax", Action<Pokemon, Pokemon>? before = null)
+    {
+        Pokemon Mine() => Modern(mine, 50, move);
+        var (a, b) = (Mine(), Modern(foe, 50));
+        before?.Invoke(a, b);
+        int had = b.CurrentHP;
+        var live = Live(a, b);
+        Tell(live);
+        Until(live, () => live.MyBody.Act == null);
+        var (c, d) = (Mine(), Modern(foe, 50));
+        before?.Invoke(c, d);
+        Turn(Wild(c, d, rules: Ruleset.Modern), 0, 0);
+        return (had - b.CurrentHP, had - d.CurrentHP);
+    }
+
+    [Fact]
+    public void AMovesDamageIsSixTenthsOfATurns()
+    {
+        foreach (var move in new[] { "Metal Claw", "Aura Sphere", "Night Slash", "Seismic Toss" })
+        {
+            var (clock, turn) = TakenBy(move);
+            Assert.True(turn > 10, move);
+            Assert.Equal(LiveNumbers.Shared(turn), clock);
+        }
+        Assert.Equal(60, LiveNumbers.DamageShare);
+        Assert.Equal((0, 1, 1, 60), (LiveNumbers.Shared(0), LiveNumbers.Shared(1), LiveNumbers.Shared(2), LiveNumbers.Shared(100)));
+    }
+
+    [Fact]
+    public void WhatIsAnOutcomeOrAPriceIsWhole()
+    {
+        // Half of what is left, down to its user's own, everything
+        var (half, _) = TakenBy("Super Fang", "Raticate");
+        Assert.Equal(Modern("Snorlax", 50).MaxHP / 2, half);
+        var (down, _) = TakenBy("Endeavor", before: (a, _) => a.CurrentHP = 20);
+        Assert.Equal(Modern("Snorlax", 50).MaxHP - 20, down);
+        // A recoil goes by what was dealt, so it has had its share, and Struggle's price is a quarter as ever
+        var mine = Modern("Tauros", 50, "Take Down");
+        var foe = Modern("Snorlax", 50);
+        var b = Live(mine, foe);
+        Tell(b);
+        Until(b, () => b.MyBody.Act == null);
+        Assert.Equal((foe.MaxHP - foe.CurrentHP) / 4, mine.MaxHP - mine.CurrentHP);
+        mine = Modern("Tauros", 50, "Instruct");
+        b = Live(mine, Modern("Snorlax", 50));
+        Tell(b);
+        Until(b, () => b.MyBody.Act == null);
+        Assert.Equal(mine.MaxHP / 4, mine.MaxHP - mine.CurrentHP);
+    }
+
+    [Fact]
+    public void TwoThatCantHurtEachOtherStruggleAfterHalfAMinute()
+    {
+        var (mine, foe) = (Modern("Snorlax", 50, "Body Slam", "Growl"), Modern("Gengar", 50, "Lick", "Shadow Ball"));
+        var b = Live(new[] { mine, Modern("Lucario", 50, "Shadow Claw") }, new[] { foe });
+        Run(b, LiveTimes.Deadlock);
+        Assert.False(b.Core.IsDeadlocked);
+        Assert.Equal(LiveRefusal.None, b.WhyNot(LiveBattle.Mine, 0));
+        Run(b, 1);
+        Assert.True(b.Core.IsDeadlocked);
+        Assert.True(b.Struggles(LiveBattle.Mine) && b.Struggles(LiveBattle.Foe));
+        Assert.Single(Of<Said>(b), s => s.Text == PokemonPlatinumEngine.Core.Text.Of("battle.neitherCanHurtTheOther"));
+        // Whatever it is told it struggles, which hurts both, and goes on until one of the two is another
+        Tell(b, 2);
+        Until(b, () => b.MyBody.Act == null);
+        Assert.True(foe.CurrentHP < foe.MaxHP && mine.CurrentHP == mine.MaxHP - mine.MaxHP / 4);
+        Run(b, 10);
+        Assert.True(b.Core.IsDeadlocked);
+        b.Step(new() { Switch = 2 });
+        Until(b, () => b.Core.At(LiveBattle.Mine).Pokemon != mine);
+        Run(b, 1);
+        Assert.False(b.Core.IsDeadlocked);
+        Assert.Single(Of<Said>(b), s => s.Text == PokemonPlatinumEngine.Core.Text.Of("battle.neitherCanHurtTheOther"));
+    }
+
+    [Fact]
+    public void OneAttackThatWorksOrAnythingThatHurtsIsNoDeadlock()
+    {
+        // The foe's works, though it never uses it; and a poison that bites, though neither's attacks do
+        var b = Live(Modern("Snorlax", 50, "Body Slam"), Modern("Gengar", 50, "Sludge Bomb"));
+        Run(b, LiveTimes.Deadlock * 2);
+        Assert.False(b.Core.IsDeadlocked);
+        var foe = Modern("Gengar", 50, "Lick");
+        foe.Status = StatusCondition.Burn;
+        b = Live(Modern("Snorlax", 50, "Body Slam"), foe);
+        Run(b, LiveTimes.Deadlock + S);
+        Assert.False(b.Core.IsDeadlocked);
+    }
+
+    [Fact]
+    public void AnAttackAnAbilityKeepsOffIsKnownForItOnceItHasBeenTried()
+    {
+        var foe = Modern("Bronzong", 50, "Growl");
+        foe.AbilityName = "Levitate";
+        var b = Live(Modern("Sandslash", 50, "Earthquake"), foe);
+        Run(b, LiveTimes.Deadlock + S);
+        Assert.False(b.Core.IsDeadlocked);
+        Tell(b);
+        Until(b, () => b.MyBody.Act == null);
+        Assert.Equal(foe.MaxHP, foe.CurrentHP);
+        Run(b, 2);
+        Assert.True(b.Core.IsDeadlocked);
     }
 
     [Fact]

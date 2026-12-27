@@ -35,6 +35,9 @@ public sealed class LiveCamera
     /// <summary>The half-lives of its ease after the trainer's steps and round to the foe, in seconds, and how fast the shoulders turn it, in radians a second.</summary>
     public const float StepsHalfLife = 0.07f, TurnsHalfLife = 0.14f, TurnRate = 100f * MathF.PI / 180f;
 
+    /// <summary>Over a ball that has opened at the foe: so far before it, so high, and the half-life of its going there and back.</summary>
+    public const float CloseBack = 3.1f, CloseHeight = 2.3f, CloseHalfLife = 0.16f;
+
     /// <summary>The way it looks along the ground, in radians: nought is +Z and a quarter turn +X, as the open world's.</summary>
     public float Yaw { get; private set; } = MathF.PI;
 
@@ -45,11 +48,11 @@ public sealed class LiveCamera
     public Vector3 Ahead => new(MathF.Sin(Yaw), 0f, MathF.Cos(Yaw));
 
     private Vector3 stand;
-    private float apart = FarFrom, tall;
+    private float apart = FarFrom, tall, close;
     private bool placed;
 
-    /// <summary>A frame: the trainer's feet, the foe's while it is held in sight (null otherwise), how tall it is drawn, and the shoulders (−1 to the left, 1 to the right).</summary>
-    public void Advance(float dt, Vector3 trainer, Vector3? foe, float foeTall = 0f, float shoulders = 0f)
+    /// <summary>A frame: the trainer's feet, the foe's while it is held in sight (null otherwise), how tall it is drawn, the shoulders (−1 to the left, 1 to the right), and whether it goes up close to the foe (a ball rocking there).</summary>
+    public void Advance(float dt, Vector3 trainer, Vector3? foe, float foeTall = 0f, float shoulders = 0f, bool upClose = false)
     {
         float Ease(float halfLife) => placed ? 1f - MathF.Pow(0.5f, dt / halfLife) : 1f;
         stand += (trainer - stand) * Ease(StepsHalfLife);
@@ -69,6 +72,11 @@ public sealed class LiveCamera
         var right = new Vector3(-Ahead.Z, 0f, Ahead.X);
         Eye = stand - Ahead * (Back + over * BackPerMetre + tall * BackForTall) + right * Aside + Vector3.UnitY * (Height + over * HigherPerMetre + tall * HigherForTall);
         Target = stand + Ahead * apart * 0.5f + Vector3.UnitY * (0.2f + tall * 0.35f);
+
+        close += ((upClose && foe != null ? 1f : 0f) - close) * Ease(CloseHalfLife);
+        if (close < 0.001f || foe is not { } there) return;
+        Eye = Vector3.Lerp(Eye, there - Ahead * CloseBack + Vector3.UnitY * CloseHeight, close);
+        Target = Vector3.Lerp(Target, there + Vector3.UnitY * 0.3f, close);
     }
 
     /// <summary>Where a point of the arena is on a 16:9 picture of this size, or null behind the camera.</summary>

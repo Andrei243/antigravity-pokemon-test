@@ -283,6 +283,11 @@
         "LIsA": "Butonul de umăr din stânga confirmă ca A. Atingerea Pokétch-ului rămâne atunci doar pe tastatură (I)."
       }
     },
+    "mouseCamera": {
+      "label": "Viteza camerei cu mouse-ul",
+      "value": "{n} din 10",
+      "help": "Cât de repede rotește mouse-ul camera în Galar, Paldea și Carpathia. Rotița o apropie sau o depărtează, butonul stâng vorbește și ridică obiecte, cel drept deschide meniul."
+    },
     "stickDeadZone": {
       "label": "Zona moartă a manetei",
       "value": "{n}%",
@@ -4178,7 +4183,7 @@
       "Up": "Sus", "Down": "Jos", "Left": "Stânga", "Right": "Dreapta", "Confirm": "Confirmă, vorbește, citește", "Cancel": "Înapoi", "Menu": "Meniu",
       "Run": "Fugă (ținut apăsat)", "Item": "Obiect înregistrat", "Poketch": "Scoate sau ascunde Pokétch-ul", "PoketchApp": "Următoarea aplicație Pokétch",
       "PoketchTouch": "Atinge Pokétch-ul", "PageLeft": "Pagina înapoi", "PageRight": "Pagina înainte", "Fullscreen": "Ecran complet", "Mute": "Sunet pornit sau oprit", "Screenshot": "Fă o captură de ecran", "Report": "Scrie un raport de reluat", "Photo": "Modul foto", "Mount": "Urcă sau coboară", "LetsGo": "Hai, la luptă, sau aruncă o minge",
-      "LiveTarget": "Ține adversarul în vizor sau dă-i drumul", "LiveMove1": "Prima mișcare, în timp real", "LiveMove2": "A doua mișcare, în timp real", "LiveMove3": "A treia mișcare, în timp real", "LiveMove4": "A patra mișcare, în timp real", "LiveDodge": "Pas în lateral, în timp real"
+      "LiveTarget": "Ține adversarul în vizor sau dă-i drumul", "LiveMove1": "Prima mișcare, în timp real", "LiveMove2": "A doua mișcare, în timp real", "LiveMove3": "A treia mișcare, în timp real", "LiveMove4": "A patra mișcare, în timp real", "LiveDodge": "Pas în lateral, în timp real", "LiveTeam": "Cheamă înapoi un Pokémon, în timp real", "LiveBag": "Deschide geanta, în timp real"
     },
     "page": {
       "title": "COMENZI",
@@ -4220,7 +4225,7 @@
   },
   "padButtons": {
     "bottom": "A", "right": "B", "left": "X", "top": "Y", "start": "Start", "select": "Select",
-    "l1": "L", "r1": "R", "l2": "ZL", "r2": "ZR", "dpad": "Cruce",
+    "l1": "L", "r1": "R", "l2": "ZL", "r2": "ZR", "l3": "LS", "r3": "RS", "dpad": "Cruce",
     "dpadUp": "Cruce sus", "dpadDown": "Cruce jos", "dpadLeft": "Cruce stânga", "dpadRight": "Cruce dreapta"
   },
   "found": {
@@ -4939,6 +4944,7 @@
     "giveUpOnLearning": "Renunți să înveți {move}?",
     "didNotLearn": "{pokemon} nu a învățat {move}.",
     "hasNoMovesLeft": "{pokemon} nu mai are nicio mișcare!",
+    "neitherCanHurtTheOther": "Niciunul nu-l poate răni pe celălalt! Amândoi se pot doar zbate!",
     "anEggCantBattle": "Un Ou nu poate lupta!",
     "isAlreadyInBattle": "{pokemon} e deja în luptă!",
     "hasNoEnergyLeft": "{pokemon} nu mai are putere să lupte!",
@@ -8927,7 +8933,16 @@
     "trainer": "ANTRENOR LOVIT",
     "hold": "ȚINE ADVERSARUL",
     "letGo": "DĂ-I DRUMUL",
-    "speaks": "{speaker}: {line}"
+    "speaks": "{speaker}: {line}",
+    "goOn": "CONTINUĂ",
+    "menu": "MENIU",
+    "team": "SCHIMBĂ",
+    "bag": "GEANTĂ",
+    "choose": "CINE URMEAZĂ? {seconds}",
+    "handsBusy": "Mai ai mâinile ocupate o clipă!",
+    "nobodyOut": "Trimite mai întâi un Pokémon!",
+    "switchSoon": "Abia a ieșit!",
+    "noPpHere": "Aici nu se consumă PP: n-ar folosi la nimic!"
   },
   "voiceWords": {
     "rivalOfPattern": "lui {rival}",

@@ -29,6 +29,17 @@
     { "name": "circhester_arrival", "box": { "min": [122, 23, -1432], "max": [140, 30, -1420] }, "script": "HerosBath", "var": "VAR_GALAR_STORY", "value": 30 }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, snow, mast", "min": [54.69, 26.0, -1498.16], "max": [55.69, 31.5, -1497.16]},
+    {"name": "the lines of lamps, snow, post 1", "min": [57.43, 26.0, -1492.04], "max": [57.73, 29.6, -1491.74]},
+    {"name": "the lines of lamps, snow, post 2", "min": [60.82, 26.0, -1495.42], "max": [61.12, 29.6, -1495.12]},
+    {"name": "the lines of lamps, snow, post 3", "min": [60.82, 26.0, -1500.21], "max": [61.12, 29.6, -1499.91]},
+    {"name": "the lines of lamps, snow, post 4", "min": [57.43, 26.0, -1503.59], "max": [57.73, 29.6, -1503.29]},
+    {"name": "the lines of lamps, snow, post 5", "min": [52.65, 26.0, -1503.59], "max": [52.95, 29.6, -1503.29]},
+    {"name": "the lines of lamps, snow, post 6", "min": [49.27, 26.0, -1500.21], "max": [49.57, 29.6, -1499.91]},
+    {"name": "the lines of lamps, snow, post 7", "min": [49.27, 26.0, -1495.42], "max": [49.57, 29.6, -1495.12]},
+    {"name": "the lines of lamps, snow, post 8", "min": [52.65, 26.0, -1492.04], "max": [52.95, 29.6, -1491.74]},
+    {"name": "the poster column, snow, itself", "min": [54.62, 26.0, -1446.87], "max": [56.02, 29.2, -1445.47]},
     // The town's own landmark (2026-12-27)
     {"name": "the bronze hero", "min": [50.99, 26.0, -1435.05], "max": [53.89, 33.5, -1432.15]},
     // The town filled out (2026-12-25)
@@ -116,6 +127,9 @@
     { "at": [70, -1526], "kind": "pine", "size": 1.0 }
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, snow", "kind": "festoon", "min": [48.69, 26.0, -1504.16], "max": [61.69, 32.6, -1491.16]},
+    {"name": "the poster column, snow", "kind": "posterColumn", "min": [54.57, 26.0, -1446.92], "max": [56.07, 29.4, -1445.42]},
     // The town's own landmark (2026-12-27)
     {"name": "the bronze hero", "kind": "knightStatue", "min": [50.64, 26.0, -1435.4], "max": [54.24, 33.6, -1431.8]},
     // The town filled out (2026-12-25)

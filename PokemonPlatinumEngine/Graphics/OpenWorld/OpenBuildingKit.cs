@@ -104,6 +104,9 @@ internal sealed class OpenBuildingKit
     /// <summary>How many monuments were built (plan 46 · CP24).</summary>
     public int Monuments { get; private set; }
 
+    /// <summary>How many of the map's trees stand in paving, each with a kerb and earth of its own.</summary>
+    public int TreePits { get; private set; }
+
     /// <summary>The tops of the map's chimneys, in metres: where its smoke rises from (style guide, "Life in the air").</summary>
     public IReadOnlyList<Vector3> Chimneys => chimneys;
     private readonly List<Vector3> chimneys = new();
@@ -286,6 +289,20 @@ internal sealed class OpenBuildingKit
             }
             OpenMonumentArt.Build(m, kit, into, foot);
             Monuments++;
+        }
+
+        // The trees that stand in paving have a place in it: a kerb, earth and a few flowers (2026-12-27; style guide, "Squares")
+        TreePits = 0;
+        foreach (var t in next.Trees)
+        {
+            double tx = t.X / (double)OpenPos.PerMetre, tz = t.Z / (double)OpenPos.PerMetre;
+            double top = t.Y is { } ty ? ty / (double)OpenPos.PerMetre + 3 : 2000, bottom = t.Y is { } by ? by / (double)OpenPos.PerMetre - 3 : -2000;
+            // (Galar's towns are laid in setts, which are its rock's cover)
+            var under = ground.CoverUnder(tx, tz, top, bottom);
+            if (under != OpenCover.Paving && !(under is OpenCover.Rock or OpenCover.RockDark && next.Region == "Galar") || ground.Footing(tx, tz, top, bottom) is not { } at) continue;
+            var lot = LotOf(new OpenBox("a tree's place", new OpenPos(t.X - 700, 0, t.Z - 700), new OpenPos(t.X + 700, 1000, t.Z + 700)));
+            OpenMonumentArt.BuildTreePit(new KitBuilder(lot.Art, 1f), lot.Monuments, new Vector3((float)tx, (float)at.Y, (float)tz), t.Scale, (int)(Core.SplitMix.Mix(77u, (uint)t.X, (uint)t.Z) % 997u));
+            TreePits++;
         }
 
         var fs = context.Shaders;
