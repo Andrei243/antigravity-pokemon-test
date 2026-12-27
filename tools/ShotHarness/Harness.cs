@@ -53,6 +53,9 @@ partial class Harness
         // Muted, and by day whatever the real time is (the "times" mode sets the other times of day)
         engine.Settings.Muted = true;
         engine.Settings.TimeOfDay = TimeOfDay.Day;
+        // The Lumiose era's battles in turns, by the options' BATTLES row (plan 49 · LB5): its modes read a battle by its
+        // menus and choose from them; `liveera` puts the row back
+        engine.Settings.Battles = BattlesChoice.TurnBased;
         // No trainer tips (plan 12 · Q23): a card at the first status condition or tree would hold every mode's field and
         // battles and move every later shot; the modes that shoot one turn the row on for that shot alone (`TipsOn`)
         engine.Settings.Tips = RulesDefault.Off;

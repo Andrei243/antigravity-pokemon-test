@@ -18,14 +18,14 @@ gl = sibling("glacirune")
 Bird, ramp, states, cutout, caster, lick, so, Fur, Sheet, Limb = cb.Bird, cb.ramp, cb.states, cb.cutout, cb.caster, cb.lick, cb.so, cb.Fur, cb.Sheet, cb.Limb
 vane = gl.vane
 
-BROWN, BROWND, BROWNL, BLACK = "#40352F", "#2B2320", "#554840", "#231F24"
-RUFF, RUFFD, RUFFL = "#302540", "#1A1523", "#4E3D63"
-SKIN, SKIND, BILL, BILLD, INK = "#574D5D", "#3E3645", "#C9BEA6", "#4B4A52", "#17131A"
+BROWN, BROWND, BROWNL, BLACK = "#40352F", "#2B2320", "#554840", "#241F1C"
+RUFF, RUFFD, RUFFL = "#301F46", "#1E1434", "#4C3868"
+SKIN, SKIND, BILL, BILLD, INK = "#574D5D", "#4C4250", "#D4C8A4", "#6A6A58", "#17131A"
 BONE, BONED, BONEL, LEG = "#9A8E78", "#635848", "#BDB19A", "#474952"
 Q = 0.827 / 650
 S = Sheet(690, 695, Q, -1)
-HC, BIG = np.array([645.0, 188.0]), 1.26
-hd = lambda X, Y, x=0.0: S(HC[0] + (X - HC[0]) * BIG, HC[1] + (Y - HC[1]) * BIG, x * BIG)
+HC, HAT, BIG = np.array([645.0, 188.0]), np.array([640.0, 136.0]), 1.26                         # the head as it was drawn, and where its long neck carries it
+hd = lambda X, Y, x=0.0: S(HAT[0] + (X - HC[0]) * BIG, HAT[1] + (Y - HC[1]) * BIG, x * BIG)
 H, HR = hd(632, 153), np.array((34, 38, 33)) * Q * BIG
 
 TRUNK = Limb(S, [(690, 246, 52, 0, 56), (682, 300, 70, 0, 74), (688, 360, 71, 0, 75), (706, 420, 70, 0, 74), (722, 470, 60, 0, 70), (732, 505, 40, 0, 50)])
@@ -45,10 +45,48 @@ def long_bone(b, name, p, q, r, bone, mirror=False, bow=(0, 0, 0)):
             bony(b, f"{name}k{i}{j}", ell(e + d * r * 0.35 * g + s * r * 0.92 * j, (r * 1.22,) * 3, sub=2), bone, mirror)
 
 
+def collar(a):
+    """The ruff's ring at an angle round it from the front (radians, toward +X): its place, the ways out and up from it, and how
+    thick it is there. It stands high behind the nape and falls to the breast."""
+    c, s_ = math.cos(a), math.sin(a); K = lambda c, s_: S(695 - 62 * c, 203 + 66 * c + 8 * c * c, 66 * s_)
+    p = K(c, s_); t = unit(*(K(math.cos(a + 0.01), math.sin(a + 0.01)) - K(math.cos(a - 0.01), math.sin(a - 0.01)))); o = np.array([s_, -c, 0.0]); o = unit(*(o - t * (o @ t))); n = np.cross(o, t); n = n if n[2] > 0 else -n
+    return p, o, n, 0.049
+
+
+def plume(b, name, a, q0, L, w, pal, drift=0.0, flick=0.02, over=0.012, leave=0.0, n=8):
+    """A long feather of the ruff: it lies over the ring from q0 (degrees up its section, 0 its outer side, 90 its top) outward and
+    down, and leaves it at a lower place (leave) straight on, its point lifted. drift: how far round the ring it goes on its way."""
+    P, N = [], []; q = math.radians(q0); turn = math.radians(q0 - leave)
+    for i in range(n):
+        t = i / (n - 1); p, o, u, r = collar(a + drift * t); g = q - min(L * t / (r + over), turn)
+        d = o * math.cos(g) + u * math.sin(g); e = o * math.sin(g) - u * math.cos(g); far = max(L * t - (r + over) * turn, 0)
+        P.append(p + d * (r + over * (1 - 0.4 * t) + flick * max(t - 0.4, 0) ** 1.5 / 0.46) + e * far); N.append(d)
+    P, N = np.array(P), np.array(N); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); N -= T * (N * T).sum(1, keepdims=True); N /= np.linalg.norm(N, axis=1, keepdims=True); W = np.cross(T, N)
+    t = np.linspace(0, 1, n); h = np.interp(t, [0, 0.22, 0.55, 0.82, 1], [0.45, 1, 0.9, 0.46, 0.02])[:, None] * w / 2; ring = [(-1, 0), (-0.5, 0.36), (0, 0.5), (0.5, 0.36), (1, 0), (0, -0.4)]; k = len(ring)
+    V = np.stack([P + W * h * x + N * h * y for x, y in ring], 1).reshape(-1, 3)
+    F = [[i * k + j, i * k + (j + 1) % k, i * k + k + (j + 1) % k, i * k + k + j] for i in range(n - 1) for j in range(k)] + [list(range(k))[::-1], [k * n - k + j for j in range(k)]]
+    C = ramp(np.repeat(t, k), pal) * np.tile([0.78, 0.96, 1.08, 0.96, 0.78, 0.6], n)[:, None]
+    b.add(name, outward((V, F)), None, "body", tint=np.clip(C, 0, 1), fuse=False, surface="fur")
+
+
+def add_ruff(b):
+    """A full round collar of long feathers, row under row from its lip to its hem, drawn to a point over the breast."""
+    rs = np.random.RandomState(2630); pal = [(0, RUFFD), (0.4, RUFF), (0.8, "#3C2C58"), (1, RUFFL)]; n = 0
+    for q0, leave, count, L, w, fl in ((8, -6, 15, 0.122, 0.058, 0.034), (46, 20, 15, 0.12, 0.06, 0.036), (84, 44, 13, 0.112, 0.058, 0.034), (124, 82, 11, 0.1, 0.052, 0.026)):
+        for i in range(count):
+            a = 2 * math.pi * (i + 0.5 * (n % 2) + rs.uniform(-0.12, 0.12)) / count; g = max(math.cos(a), 0) ** 3; h = max(-math.cos(a), 0) ** 2
+            plume(b, f"ruff{n}_{i}", a, q0 + rs.uniform(-6, 6), L * rs.uniform(0.9, 1.16) * (1 + (0.3 * g + 0.3 * h if n == 0 else 0.12 * g)), w, pal, drift=-0.22 * math.sin(a) * g + rs.uniform(-0.07, 0.07), flick=fl * (1 - 0.75 * g) * rs.uniform(0.75, 1.25), leave=leave - 10 * g)
+        n += 1
+    for i, a in enumerate((-0.44, -0.15, 0.16, 0.45)):
+        plume(b, f"bib{i}", a, -30, 0.17 - 0.09 * abs(a), 0.056, pal, drift=-0.45 * a, flick=0.006, leave=-46)
+
+
 def add_body(b):
     b.add("trunk", TRUNK.shape(28), BROWN, "body")
-    b.add("collar", ell(S(676, 246), np.array((101, 82, 38)) * Q, rot=(-24, 0, 0)), RUFF, "body"); b.add("nape", ell(S(718, 214), np.array((80, 52, 40)) * Q, rot=(-30, 0, 0)), RUFF, "body"); b.add("bib", ell(S(636, 292), np.array((56, 40, 62)) * Q), RUFF, "body")
-    b.add("neck", tube([S(662, 262), S(630, 238), S(628, 205), H + (0, 0.012, -0.012)], np.array([38, 35, 31, 31]) * Q * 1.05), SKIN, "head")
+    m = 40; an = np.arange(m) * 2 * math.pi / m; n_ = 14; V = np.vstack([collar(a)[0] + collar(a)[3] * (math.cos(q) * collar(a)[1] + math.sin(q) * collar(a)[2])[None] for a in an for q in np.arange(n_) * 2 * math.pi / n_])
+    b.add("collar", outward((V, [[i * n_ + j, i * n_ + (j + 1) % n_, (i + 1) % m * n_ + (j + 1) % n_, (i + 1) % m * n_ + j] for i in range(m) for j in range(n_)])), RUFF, "body")
+    b.add("crop", ell(S(694, 236), np.array((62, 72, 44)) * Q, rot=(-32, 0, 0)), RUFFD, "body")
+    b.add("neck", tube([S(690, 246), S(660, 216), S(638, 182), S(630, 148), H + (0, 0.008, -0.01)], np.array([40, 33, 28.5, 29, 33]) * Q, seg=20), SKIN, "head")
     b.add("skull", ell(H, HR), SKIN, "head"); b.add("face", ell(hd(606, 162), np.array((20, 24, 19)) * Q * BIG), SKIN, "head")
     b.add("frown", tube([hd(590, 150, 5), hd(604, 141, 17), hd(620, 137, 28), hd(638, 137, 33)], np.array([6, 8.5, 8, 5]) * Q * BIG), SKIND, "head", mirror=True)
     b.add("thigh", ell(S(706, 496, 50), np.array((50, 58, 66)) * Q, rot=(-10, 0, 0)), BROWN, "leg{s}", mirror=True)
@@ -67,34 +105,34 @@ def add_feathers(b, tree):
     for r, (Y, wide, count) in enumerate(((392, 72, 7), (358, 76, 7))):                        # the breast's feathers lie flat, two rows under the ruff
         for i in range(count):
             a = math.radians(-wide + 2 * wide * (i + 0.5 * (r % 2)) / (count - 0.5)); f.tuft("breast", S(688, Y) + np.array([math.sin(a), -math.cos(a), 0]) * 0.1, (0, 0, -1), 0.07, 0.044, st, "body", flick=0.004, thick=0.26, sink=0.006)
-    # the ruff: rows of long points, the lowest first, that lie outward and lift at their ends
-    pal = [(0, RUFFD), (0.4, RUFF), (0.8, "#3B2E4D"), (1, RUFFL)]
-    for Y, X, wide, count, L in ((352, 636, 22, 3, 0.1), (326, 634, 42, 5, 0.105), (296, 632, 58, 6, 0.11), (268, 632, 62, 6, 0.105)):       # the breast's V, long points one over another
+    for r, (Y, count) in enumerate(((384, 5), (352, 6))):                                        # and the back's, broad, two rows
         for i in range(count):
-            q = (i + 0.3 * (Y % 4 == 0)) / (count - 0.7) * 2 - 1; f.tuft("ruffv", S(X + 26 * q * q, Y, wide * q), (0.32 * q, 0.02, -1), L * rs.uniform(0.9, 1.15), 0.046, pal, "body", flick=0.016, thick=0.42)
-    for X, Y, x, d, L in ((658, 214, 40, (0.8, -0.35, -0.3), 0.1), (646, 228, 46, (0.75, -0.6, -0.5), 0.1), (638, 246, 46, (0.6, -0.6, -0.75), 0.1), (672, 204, 44, (1, 0.0, 0.1), 0.1), (690, 200, 40, (0.8, 0.5, 0.35), 0.09), (648, 282, 58, (0.75, -0.3, -0.75), 0.09), (640, 262, 62, (0.8, -0.35, -0.5), 0.085), (668, 280, 78, (0.8, 0.0, -0.75), 0.095), (650, 244, 70, (0.95, -0.4, -0.1), 0.08), (664, 226, 74, (1, -0.15, 0.25), 0.08), (684, 214, 72, (1, 0.1, 0.45), 0.08), (690, 280, 84, (0.85, 0.3, -0.7), 0.095), (712, 268, 80, (0.8, 0.5, -0.7), 0.095), (745, 262, 56, (0.6, 0.9, -0.75), 0.095), (762, 256, 20, (0.2, 1, -0.85), 0.1), (700, 262, 74, (0.8, 0.35, -0.7), 0.085), (735, 246, 62, (0.7, 0.8, -0.7), 0.09), (765, 236, 34, (0.35, 1, -0.75), 0.09), (780, 230, 0, (0, 1, -0.8), 0.095), (672, 262, 80, (0.75, -0.1, -0.8), 0.085), (690, 236, 82, (1, 0.1, -0.25), 0.085), (720, 218, 72, (0.95, 0.6, -0.15), 0.09), (752, 206, 50, (0.6, 1, -0.05), 0.09), (772, 200, 20, (0.2, 1, 0.0), 0.09), (660, 240, 76, (0.9, -0.3, -0.3), 0.075),
-                          (700, 212, 62, (0.9, 0.35, 0.35), 0.08), (728, 194, 50, (0.7, 0.8, 0.45), 0.085), (748, 184, 26, (0.35, 1, 0.55), 0.085), (752, 182, 0, (0, 1, 0.6), 0.085)):
-        for s in ((1, -1) if x else (1,)):
-            f.tuft("ruffb", S(X, Y, x * s), (d[0] * s, d[1], d[2]), L * rs.uniform(0.95, 1.2), 0.06, pal, "body", flick=0.024, thick=0.4, bend=0.5 * s)
+            a = math.radians(180 - 58 + 116 * (i + 0.25 + 0.0 * r) / (count - 0.5)); f.tuft("backf", S(690, Y) + np.array([math.sin(a), -math.cos(a), 0]) * 0.1, (0, 0, -1), 0.078, 0.056, st, "body", flick=0.006, thick=0.24, sink=0.006)
     for i, a in enumerate((-60, 0, 60, 125, 180, 235)):                                           # shallow points where the thigh ends
         q = math.radians(a); o = np.array([math.sin(q), -math.cos(q), 0])
         b.add(f"cuff{i}", lick([S(730, 566, 62) + o * 0.026, S(731, 580, 63) + o * 0.027, S(732, 602, 64) + o * 0.028], [0.017, 0.016, 0.0012], o, 0.5), (BROWN, BROWND)[i % 2], "leg{s}", fuse=False, mirror=True)
 
 
+POINT = ((0, 0.5, 0.5), (0.18, 0.88, 0.88), (0.42, 1, 1), (0.66, 0.84, 0.8), (0.85, 0.46, 0.42), (1, 0.02, 0.02))
+FINGER = ((0, 0.5, 0.5), (0.14, 0.85, 0.85), (0.36, 1, 1), (0.52, 1, 0.96), (0.6, 0.72, 0.9), (0.68, 0.55, 0.74), (0.82, 0.46, 0.55), (0.93, 0.26, 0.3), (1, 0.02, 0.02))
 TORN = ((0, 0.5, 0.5), (0.16, 0.8, 0.8), (0.4, 1, 1), (0.6, 1, 0.98), (0.655, 1, 0.55), (0.7, 0.98, 0.86), (0.77, 0.55, 0.82), (0.82, 0.78, 0.72), (0.89, 0.55, 0.34), (0.92, 0.46, 0.42), (1, 0.02, 0.02))
 WHOLE = ((0, 0.5, 0.5), (0.2, 0.85, 0.85), (0.5, 1, 1), (0.78, 0.86, 0.84), (0.93, 0.45, 0.42), (1, 0.02, 0.02))
 
 
 def add_wings(b):
-    w = gl.Wing(b, S(700, 292, 70), grow=0.8); w.arm(BROWN, radii=(0.07, 0.055, 0.04, 0.034, 0.031, 0.02))
+    w = gl.Wing(b, S(700, 278, 68), grow=0.86); w.arm(BROWN, radii=(0.07, 0.055, 0.04, 0.034, 0.031, 0.02))
     shade = lambda f, g, s, st: ramp(f, st) * (1 - 0.22 * (g > 0.5) - 0.12 * (g == 0))[:, None]
-    w.quills(lambda f, g, s: shade(f, g, s, [(0, "#2E2726"), (0.4, "#322B2D"), (0.8, "#2A2530"), (1, "#3B3340")]), TORN, long=0.68, width=0.088, far=21.0, near=0.0, primaries=8, secondaries=6, bow=0.13)
+    long_ = lambda f, g, s: shade(f, g, s, [(0, "#3A302C"), (0.36, "#352C2A"), (0.74, "#2B2523"), (1, "#3A302E")])
+    for i, (t, L, a) in enumerate(((0.12, 0.24, -5), (0.3, 0.29, -4), (0.48, 0.34, -3), (0.66, 0.38, -3), (0.84, 0.42, -3))):       # the arm's, longer and longer outward
+        w.feather(w.on(t) + (0, -0.015), a, L, 0.092, long_, WHOLE, off=-0.007 + 0.0012 * i, bow=0.1)
+    for i, (a, L) in enumerate(((-4, 0.46), (0, 0.53), (5, 0.605), (10, 0.675), (15, 0.66), (20, 0.57), (25, 0.45))):                 # the hand's: fingers, the fourth the longest
+        w.feather(w.on(1.0) + np.array([0.002 + 0.036 * i / 6, -0.012 - 0.005 * i / 6]), a, L, 0.084, long_, FINGER, off=0.001 + 0.0017 * i, bow=0.13)
     mid = lambda f, g, s: shade(f, g, s, [(0, BROWND), (0.5, BROWN), (1, BROWNL)])
-    w.coverts((0.29, 0.42), 0.085, mid, 9, 0.013, WHOLE, far=22.0, near=-2.0)
-    w.coverts((0.11, 0.22), 0.078, lambda f, g, s: shade(f, g, s, [(0, "#4A3E37"), (0.6, "#453A33"), (1, "#5C4F46")]), 9, 0.023, WHOLE, far=30.0, near=-4.0, thick=0.02)
-    w.coverts((0.075, 0.12), 0.066, lambda f, g, s: shade(f, g, s, [(0, "#4A3E37"), (0.6, "#4B4038"), (1, "#64564C")]), 10, 0.034, WHOLE, far=38.0, near=-6.0, drop=-0.026, thick=0.02)
+    w.coverts((0.22, 0.39), 0.106, mid, 7, 0.014, POINT, far=22.0, near=-3.0)
+    w.coverts((0.14, 0.26), 0.104, lambda f, g, s: shade(f, g, s, [(0, "#4A3E37"), (0.6, "#453A33"), (1, "#5C4E42")]), 7, 0.025, POINT, far=30.0, near=-5.0, thick=0.02)
+    w.coverts((0.085, 0.15), 0.092, lambda f, g, s: shade(f, g, s, [(0, "#4A3E37"), (0.6, "#4B4038"), (1, "#665645")]), 7, 0.036, POINT, far=40.0, near=-6.0, drop=-0.026, thick=0.02)
     for i, (t, L, a) in enumerate(((0.62, 0.08, 118), (0.8, 0.085, 104), (0.98, 0.085, 82), (1.0, 0.08, 55))):       # points that break the wrist's edge
-        w.feather(w.on(t) + (0.0, 0.012), a, L, 0.05, mid, WHOLE, off=0.0, thick=0.026)
+        w.feather(w.on(t) + (0.0, 0.012), a, L, 0.05, mid, POINT, off=0.0, thick=0.026)
 
 
 def add_skirt(b, tree):
@@ -115,6 +153,9 @@ def add_skirt(b, tree):
         for i, X in enumerate((674, 690, 706, 722)):
             bony(b, f"knuckle{i}{s}", ell(S(X, 418, (90 - 3 * abs(i - 1)) * s), (0.0125, 0.0135, 0.0115), sub=2), "body")
     long_bone(b, "yoke", S(772, 410, -58), S(772, 410, 58), 0.0115, "body", bow=(0, 0.012, 0))
+    for s in (1, -1):                                                                          # behind: ribs from the spine out over the haunch
+        for i, (Y, k_) in enumerate(((432, 1.0), (456, 0.86))):
+            bony(b, f"backrib{i}{s}", tube([S(784 - 3 * i, Y, 8 * s), S(780 - 4 * i, Y + 10, 42 * k_ * s), S(764 - 4 * i, Y + 30, 76 * k_ * s), S(742, Y + 58, 98 * k_ * s)], [0.0088, 0.0092, 0.008, 0.003], seg=8, per=4), "body")
     for i in range(4):
         bony(b, f"vertebra{i}", ell(S(786 - i * 2, 418 + 17 * i, 0), (0.0195 - 0.002 * i, 0.012, 0.0105), sub=2), "body")
 
@@ -123,7 +164,7 @@ def add_tail(b):
     for i, (x, L) in enumerate(((-0.62, 0.2), (0.7, 0.215), (-0.4, 0.23), (0.5, 0.25), (-0.12, 0.255), (0.24, 0.27))):
         o = S(752, 486 - 2 * i, 26 * x); d = unit(x * 0.75 + 0.1, 0.72, -0.86); t = np.array([q[0] for q in TORN]); P = [o + d * L * f - np.array([0, 0, 0.03]) * f * f for f in t]; W = 0.062
         (V, F), a, g, sd = vane(P, np.array([q[1] for q in TORN]) * W / 2, np.array([q[2] for q in TORN]) * W / 2, unit(0.1, 0.75, 0.66), 0.014)
-        b.add(f"tail{i}", (V, F), None, "body", tint=ramp(a, [(0, "#2B2628"), (0.5, BLACK), (1, "#332C36")]) * (1 - 0.2 * (g > 0.5) - 0.1 * (g == 0))[:, None], fuse=False)
+        b.add(f"tail{i}", (V, F), None, "body", tint=ramp(a, [(0, "#2B2625"), (0.5, BLACK), (1, "#332C2C")]) * (1 - 0.2 * (g > 0.5) - 0.1 * (g == 0))[:, None], fuse=False)
 
 
 def add_spurs(b):
@@ -134,8 +175,8 @@ def add_spurs(b):
 # --- the head ----------------------------------------------------------------------------------------------------------
 def add_beak(b):
     P = [hd(604, 163), hd(576, 160), hd(550, 162), hd(534, 178), hd(532, 202)]; R = np.array([17.5, 17, 14.5, 9, 0.8]) * Q * BIG; V, F = tube(P, R, seg=16, per=5); V = V * (0.84, 1, 1); L = spline(P, per=8); j = ((V[:, None] - L[None]) ** 2).sum(2).argmin(1) / (len(L) - 1)
-    b.add("beak", outward((V, F)), None, "head", tint=np.where((j < 0.34)[:, None], srgb(BILLD), ramp(j, [(0.34, "#A99E88"), (0.6, BILL), (1, "#E4DCCB")])), fuse=False, surface="shell")
-    V, F = tube([hd(604, 176), hd(576, 178), hd(554, 180)], np.array([11, 8.5, 2.5]) * Q * BIG, seg=12, per=4); b.add("lowbeak", outward((V * (0.84, 1, 1), F)), "#8D8371", "head", fuse=False, surface="shell")
+    b.add("beak", outward((V, F)), None, "head", tint=np.where((j < 0.34)[:, None], srgb(BILLD), ramp(j, [(0.34, "#B8A97E"), (0.6, BILL), (1, "#EAE1C6")])), fuse=False, surface="shell")
+    V, F = tube([hd(604, 176), hd(576, 178), hd(554, 180)], np.array([11, 8.5, 2.5]) * Q * BIG, seg=12, per=4); b.add("lowbeak", outward((V * (0.84, 1, 1), F)), "#AC9A68", "head", fuse=False, surface="shell")
     for s in (1, -1):
         b.add(f"nostril{s}", ell(hd(580, 156, 12.5 * s), (0.0035, 0.0085, 0.0045), rot=(18, 0, 0), sub=2), INK, "head", fuse=False)
 
@@ -148,7 +189,7 @@ def add_crown(b):
     A = np.linspace(0, 2 * math.pi, 18, endpoint=False); bony(b, "band", loop([at(a) for a in A], 0.0125, seg=9, per=2), "head"); bony(b, "bandlow", loop([at(a, -8, 1.01) for a in A], 0.0095, seg=8, per=2), "head")
     for i, a in enumerate(np.linspace(0, 2 * math.pi, 9, endpoint=False) + 0.35):                # teeth under the band
         p = at(a, -10, 1.03); bony(b, f"fang{i}", lick([p + (0, 0, 0.008), p - (0, 0, 0.008), p - (0, 0, 0.022)], [0.008, 0.007, 0.001], (math.sin(a), -math.cos(a), 0), 0.8), "head") if abs(math.sin(a)) > 0.5 or math.cos(a) < 0 else None
-    for i, (a, L, r, k) in enumerate(((0.0, 84, 7.5, 0.12), (0.78, 52, 6.5, 0.5), (-0.78, 52, 6.5, 0.5), (1.45, 40, 5.8, 0.45), (-1.45, 40, 5.8, 0.45), (2.1, 50, 6.2, 0.42), (-2.1, 50, 6.2, 0.42), (2.8, 42, 6, 0.3), (-2.8, 42, 6, 0.3))):
+    for i, (a, L, r, k) in enumerate(((0.0, 76, 7.5, 0.12), (0.78, 42, 6.5, 0.5), (-0.78, 42, 6.5, 0.5), (1.45, 33, 5.8, 0.45), (-1.45, 33, 5.8, 0.45), (2.1, 40, 6.2, 0.42), (-2.1, 40, 6.2, 0.42), (2.8, 34, 6, 0.3), (-2.8, 34, 6, 0.3))):
         o = np.array([math.sin(a), -math.cos(a), 0]); l = L * Q * BIG; u = np.array([0, 0, 1.0]); r = r * Q * BIG; t = np.array([-o[1], o[0], 0]) * (0.028 if i % 2 else -0.028); p = at(a, 2)
         P = [p, p + u * l * 0.25 + o * l * 0.1 * k * 2 + t * l, p + u * l * 0.5 + o * l * 0.18 * k * 2 - t * l, p + u * l * 0.75 + o * l * 0.16 * k * 2 + t * l, p + u * l + o * l * 0.02]
         bony(b, f"prong{i}", tube(P, [r * 1.25, r, r * 0.92, r * 0.62, 0.001], seg=8, per=3), "head")
@@ -163,7 +204,7 @@ def add_crown(b):
 def carrionqueen(src, out):
     k = Kit(src, coat="fur"); b = Bird(k)
     add_body(b); tree = b.skin(0.0085); whole = k.parts[:]; k.parts = [p for p in whole if p["name"] == "trunk"]; trunk = b.skin(0.0085); k.parts = whole
-    add_feathers(b, tree); add_wings(b); add_skirt(b, trunk); add_tail(b); add_spurs(b); add_beak(b); add_crown(b)
+    add_feathers(b, tree); add_ruff(b); add_wings(b); add_skirt(b, trunk); add_tail(b); add_spurs(b); add_beak(b); add_crown(b)
     b.build(voxel=0.0085, smooth=4, band=0.0035, wband=0.04)
     a, h = 0.0285, 0.0235; E = [so.Face(tree, hd(610, 157, 22), (0.72, -0.68, 0.04), s) for s in (1, -1)]
     shape = lambda g: so.clip(so.oval(a * g, h * g, n=26), 0.32 * h * g, 0.5)
@@ -171,7 +212,7 @@ def carrionqueen(src, out):
         for i, (f, sd) in enumerate(zip(E, "RL")):
             g = 1 - 2 * i
             if state in ("Open", "Fierce"):
-                b.add("ring" + sd, cutout(f.at, so.oval(a * 1.42, h * 1.42, n=26), 0.0018, 0.008, 0.016), "#2C2533", "head", fuse=False)
+                b.add("ring" + sd, cutout(f.at, so.oval(a * 1.42, h * 1.42, n=26), 0.0018, 0.008, 0.016), "#2A2321", "head", fuse=False)
             so.eye(b, f, "eye" + sd, state, [(shape(1.0), "#F1EDE6", None, 0.005), (so.clip(so.oval(a * 0.42, h * 0.5, (-0.12 * a, -0.12 * h), n=18), 0.3 * h, 0.5), "#B03A3A", None, 0.0066), (so.oval(a * 0.2, h * 0.28, (-0.12 * a, -0.14 * h), n=12), INK, None, 0.0082)], (a, h), INK, brow=(-0.02, 0.6), line=0.34, fine=0.014)
             if state == "Open":
                 b.add("lid" + sd, cutout(f.at, so.stroke([(-a * 1.2, -0.3 * h), (0, 0.33 * h), (a * 1.25, 0.95 * h)], 0.0105), 0.0085, 0.005, 0.014), INK, "head", fuse=False)

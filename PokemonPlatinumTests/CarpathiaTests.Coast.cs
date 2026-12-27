@@ -113,6 +113,7 @@ public partial class CarpathiaTests
         StoryMigration.BeginNewGame(story, ScriptLibrary.Default);
         story.SetVar("VAR_CARPATHIA_STORY", 9);
         // The Water gym: Nicoleta's battle, the badge, and her tale in the old casino's card room
+        SailTheBuoys(story);
         Play(CoastHost(story, "Pescarusa_Gym"), "Pescarusa_Gym", "Leader", "valureanu");
         Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Water"));
         Assert.True(story.Has("FLAG_CARPATHIA_VALUREANU_AT_CASINO"));
@@ -122,6 +123,7 @@ public partial class CarpathiaTests
         // The boat at Plaureni's landing, then the Flying gym and Pavel's tale at the meadow, only after dark
         Play(CoastHost(story, null), "plaureni", "Boatman");
         Assert.True(story.Has(OpenGrants.CarpathiaBoatFlag));
+        RingTheBells(story);
         Play(CoastHost(story, "Plaureni_Gym"), "Plaureni_Gym", "Leader", "stufaru");
         Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Flying"));
         Assert.True(story.Has("FLAG_CARPATHIA_STUFARU_AT_MEADOW"));

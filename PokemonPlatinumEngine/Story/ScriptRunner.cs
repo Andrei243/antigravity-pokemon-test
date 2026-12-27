@@ -2978,6 +2978,8 @@ public sealed partial class ScriptRunner
         "PASSWORD" => BuenasPassword.RightPlace(GameClock.Today),
         // The day as a number (plan 46 · CP27), the host's: a test sets it, the game reads its clock
         "TODAY" => host.Day,
+        // Whether battles are fought in real time here (plan 49 · LB5)
+        "REAL_TIME" => host.RealTimeBattles ? 1 : 0,
         _ => host.Story.Var(variable)
     };
 

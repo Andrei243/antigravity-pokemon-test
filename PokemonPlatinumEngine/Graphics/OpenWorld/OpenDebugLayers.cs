@@ -38,6 +38,8 @@ internal sealed class OpenLayerPicture
 /// targets, and each wild Pokémon standing with its species, level and mood.</item>
 /// <item><c>chunks</c>: the chunks' borders, each named with the level of detail the renderer has drawn it at.</item>
 /// <item><c>markers</c>: each marker, a cross with a tick the way it faces and its name.</item>
+/// <item><c>battle</c>: the ground a battle met where the player stands would be fought on (plan 50 · IP1), with the wild
+/// Pokémon nearest them, or one a step ahead: its clear width, everyone's feet, the camera's side; or why there is none.</item>
 /// </list>
 /// <c>behaviour</c> and <c>height</c> are the grid's alone. With no layer on nothing is built.
 /// </summary>
@@ -69,6 +71,10 @@ internal static class OpenDebugLayers
     public static readonly Color WildColour = new(120, 250, 120, 255);
     public static readonly Color MarkerColour = new(255, 255, 255, 240);
 
+    /// <summary>A battle's ground (plan 50 · IP1): its clear width and the player's own, the foe's, the trainers', and none found.</summary>
+    public static readonly Color BattleColour = new(255, 255, 255, 240), OwnColour = new(70, 160, 255, 255), FoeColour = new(255, 90, 70, 255),
+        TrainerColour = new(255, 214, 60, 255), NoBattleColour = new(255, 40, 40, 255);
+
     /// <summary>The colour of a chunk's border by the level it is drawn at (nought finest; null for not drawn).</summary>
     public static Color ChunkColour(int? level) => level switch
     {
@@ -96,6 +102,7 @@ internal static class OpenDebugLayers
         if ((layers & DebugLayer.Encounters) != 0) Encounters(map, field, centre, picture);
         if ((layers & DebugLayer.Chunks) != 0) Chunks(map, centre, picture, chunkLevel);
         if ((layers & DebugLayer.Markers) != 0) Markers(map, centre, picture);
+        if ((layers & DebugLayer.Battle) != 0) Battle(map, field, centre, picture);
         return picture;
     }
 
@@ -341,6 +348,66 @@ internal static class OpenDebugLayers
             Add(picture, at, at + new Vector3(0, 1.6f, 0), MarkerColour, DebugLayer.Markers);
             picture.Labels.Add(new OpenLayerLabel(at + new Vector3(0, 1.8f, 0), marker.Name, MarkerColour, DebugLayer.Markers));
         }
+    }
+
+    /// <summary>How near a wild Pokémon must be for the battle's layer to take it for the foe, in metres.</summary>
+    private const double BattleReach = 12;
+
+    private static void Battle(OpenMap map, OpenField? field, Vector3 centre, OpenLayerPicture picture)
+    {
+        var feet = field?.Player.Pos ?? OpenPos.FromMetres(centre.X, centre.Y, centre.Z);
+        double yaw = OpenYaw.Radians(field?.Player.Yaw ?? OpenYaw.South);
+        bool afloat = field?.Player.Body.Stance == OpenStance.Swimming;
+        // The nearest wild Pokémon, met a step from the player as they touch; else one of a metre straight ahead
+        var wild = field?.Wild.All.Where(w => w.Swims == afloat && w.Pos.GroundDistanceSquared(feet) <= (long)(BattleReach * BattleReach * 1e6)).MinBy(w => w.Pos.GroundDistanceSquared(feet));
+        if (wild != null) yaw = Math.Atan2(wild.Pos.X - feet.X, wild.Pos.Z - feet.Z);
+        double tall = wild == null ? 1 : (Data.PokemonDatabase.Get(wild.Species) ?? Data.PokemonDatabase.SpeciesOfForm(wild.Species))?.Height ?? 1;
+        var foe = feet.Plus((int)(Math.Sin(yaw) * OpenWildField.TouchReach), 0, (int)(Math.Cos(yaw) * OpenWildField.TouchReach));
+        var sun = OpenLook.Open(Core.GameClock.Hour).Light.SunDirection;
+        var search = BattleGround.Find(map, new BattleAsk(feet, foe, 1, tall) { Afloat = afloat, Sun = new OpenVec(sun.X, sun.Y, sun.Z) });
+        var here = V(feet) + new Vector3(0, 0.06f, 0);
+        string met = wild?.Species ?? "a foe of a metre";
+        if (search.Place is not { } place)
+        {
+            Ring(picture, here, 0.5f, NoBattleColour);
+            picture.Labels.Add(new OpenLayerLabel(here + new Vector3(0, 2.2f, 0), $"no battle's ground with {met}: {search.Fault} (as met: {search.AsMet}, {search.Lines} lines)", NoBattleColour, DebugLayer.Battle));
+            return;
+        }
+        var lift = new Vector3(0, 0.08f, 0);
+        var way = V(place.Way);
+        var side = new Vector3(-way.Z, 0, way.X);
+        Vector3 On(Vector3 p) => new Vector3(p.X, (float)place.Height(p.X, p.Z), p.Z) + lift;
+        void Along(Vector3 a, Vector3 b, Color colour)
+        {
+            int pieces = Math.Max(1, (int)(Vector3.Distance(a, b) * 2));
+            for (int i = 0; i < pieces; i++) Add(picture, On(Vector3.Lerp(a, b, i / (float)pieces)), On(Vector3.Lerp(a, b, (i + 1) / (float)pieces)), colour, DebugLayer.Battle);
+        }
+        var (own, other) = (V(place.Own), V(place.Foe));
+        var wide = side * (float)place.HalfWidth;
+        Along(own, other, BattleColour);
+        Along(own - wide, other - wide, BattleColour);
+        Along(own + wide, other + wide, BattleColour);
+        Along(own - wide, own + wide, BattleColour);
+        Along(other - wide, other + wide, BattleColour);
+        // The slide, from where the two met; and the side the menu's camera looks over, a tick behind the player's Pokémon
+        if (place.Slid > 0) Along(here, own, TrainerColour);
+        Along(own, own - way * 3f + side * place.CameraSide * 1.5f, OwnColour);
+        foreach (var (at, name, colour) in new[] { (own, "own", OwnColour), (other, met, FoeColour), (V(place.Trainer), "trainer", TrainerColour), (V(place.FoeTrainer), "", TrainerColour) })
+        {
+            if (name == "" && place.FoeTrainer.Equals(place.Foe)) continue;
+            Ring(picture, at + lift, 0.45f, colour);
+            Add(picture, at + lift, at + new Vector3(0, 1.6f, 0), colour, DebugLayer.Battle);
+            if (name != "") picture.Labels.Add(new OpenLayerLabel(at + new Vector3(0, 1.8f, 0), name, colour, DebugLayer.Battle));
+        }
+        picture.Labels.Add(new OpenLayerLabel(V(place.Middle) + new Vector3(0, 2.4f, 0), string.Create(CultureInfo.InvariantCulture,
+            $"{place.Length:0.0} m, slid {place.Slid:0.0} m, turned {place.Turned:0}°, rising {place.Rise * 100:0} in 100{(place.Sunlit ? "" : ", in shadow")}, cost {place.Cost:0.00}"), BattleColour, DebugLayer.Battle));
+    }
+
+    private static void Ring(OpenLayerPicture picture, Vector3 at, float r, Color colour)
+    {
+        for (int k = 0; k < 16; k++)
+            Add(picture, at + new Vector3(r * MathF.Sin(k * MathF.PI / 8), 0, r * MathF.Cos(k * MathF.PI / 8)),
+                at + new Vector3(r * MathF.Sin((k + 1) * MathF.PI / 8), 0, r * MathF.Cos((k + 1) * MathF.PI / 8)), colour, DebugLayer.Battle);
     }
 
     /// <summary>A line of what the picture holds, by layer, for a tool's print.</summary>

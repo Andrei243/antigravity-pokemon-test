@@ -7,7 +7,10 @@
   "markers": [
     { "name": "plaureni_landing", "at": [1332, 1.6, 600], "yaw": 0 },
     { "name": "plaureni_jetty", "at": [1340, 1.2, 560], "yaw": 0 },
-    { "name": "plaureni_gym_door", "at": [1396, 1.2, 527], "yaw": 180 }
+    { "name": "plaureni_gym_door", "at": [1396, 1.2, 527], "yaw": 180 },
+    // Pavel's bell glide: where the player is put down, on the first tower's deck, and where the camera looks as he speaks
+    { "name": "bells_start", "at": [1438, 17, 494], "yaw": 180 },
+    { "name": "bells_end", "at": [1317.1, 12, 546.9], "yaw": 135 }
   ],
   "doors": [
     {
@@ -18,6 +21,15 @@
     }
   ],
   "solids": [
+    // The reed towers of Pavel's bell glide (plan 46 · CP19; OpenWorld/BellGlide.cs has the same places and decks)
+    { "name": "the reed tower by the gym, its shaft", "min": [1436.1, 0.4, 492.1], "max": [1439.9, 16.7, 495.9] },
+    { "name": "the reed tower by the gym, its deck", "min": [1435.3, 16.7, 491.3], "max": [1440.7, 17, 496.7] },
+    { "name": "the reed tower on the village's bank, its shaft", "min": [1320.1, 0.4, 490.1], "max": [1323.9, 14.7, 493.9] },
+    { "name": "the reed tower on the village's bank, its deck", "min": [1319.3, 14.7, 489.3], "max": [1324.7, 15, 494.7] },
+    { "name": "the reed tower in the west reeds, its shaft", "min": [1282.1, 0.4, 518.1], "max": [1285.9, 13.7, 521.9] },
+    { "name": "the reed tower in the west reeds, its deck", "min": [1281.3, 13.7, 517.3], "max": [1286.7, 14, 522.7] },
+    { "name": "the reed tower by the jetty, its shaft", "min": [1317.1, 0.4, 543.1], "max": [1320.9, 11.7, 546.9] },
+    { "name": "the reed tower by the jetty, its deck", "min": [1316.3, 11.7, 542.3], "max": [1321.7, 12, 547.7] },
     // The square filled (2026-12-27; style guide, "Squares")
     {"name": "the café's terrace, blue, table 1", "min": [1332.13, 1.2, 550.59], "max": [1333.93, 2.3, 552.39]},
     {"name": "the café's terrace, blue, table 2", "min": [1335.13, 1.2, 550.59], "max": [1336.93, 2.3, 552.39]},
@@ -110,6 +122,12 @@
       "script": "Boatman"
     },
     {
+      // (on the last tower's deck, in the corner between its bell and its pennon, while his bell glide is under way)
+      "name": "stufaru_tower", "at": [1317.1, 12, 546.9], "yaw": 135, "look": "stufaru", "displayName": "Pavel",
+      "lines": ["Don't look down. Look at me."],
+      "shownBy": "FLAG_CARPATHIA_STUFARU_WATCHES"
+    },
+    {
       "name": "bunica_veta", "at": [1336, 1.2, 540], "yaw": 180, "look": "old_woman", "displayName": "Bunica Veta",
       "script": "BunicaVeta"
     },
@@ -128,6 +146,10 @@
     { "at": [1300, 528], "kind": "round", "size": 0.8 }
   ],
   "monuments": [
+    { "name": "the reed tower by the gym", "kind": "reedTower", "min": [1435.3, 0.4, 491.3], "max": [1440.7, 20, 496.7] },
+    { "name": "the reed tower on the village's bank", "kind": "reedTower", "min": [1319.3, 0.4, 489.3], "max": [1324.7, 18, 494.7] },
+    { "name": "the reed tower in the west reeds", "kind": "reedTower", "min": [1281.3, 0.4, 517.3], "max": [1286.7, 17, 522.7] },
+    { "name": "the reed tower by the jetty", "kind": "reedTower", "min": [1316.3, 0.4, 542.3], "max": [1321.7, 15, 547.7] },
     // The square filled (2026-12-27; style guide, "Squares")
     {"name": "the café's terrace, blue", "kind": "cafeTerrace", "min": [1331.03, 1.2, 549.89], "max": [1338.03, 4.2, 553.09]},
     {"name": "the lines of lamps, blue", "kind": "festoon", "min": [1342.1, 1.2, 540.93], "max": [1354.1, 7.8, 552.93]},

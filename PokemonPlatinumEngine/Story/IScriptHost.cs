@@ -1074,6 +1074,12 @@ public interface IScriptHost
     Models.Frontier.BattleCastleChallenge? Castle { get; set; }
 
     /// <summary>
+    /// Whether battles are fought in real time where the script plays (the built-in variable <c>REAL_TIME</c>; plan 49 ·
+    /// LB5): the region's word under the options' BATTLES row. Never for a host that says nothing.
+    /// </summary>
+    bool RealTimeBattles => false;
+
+    /// <summary>
     /// Whether the player is riding the Bicycle (the built-in variable <c>CYCLING</c>; the original's
     /// <c>CheckPlayerOnBike</c>, which the Cycling Road's gate keepers ask: plan 01 · M11, part d).
     /// </summary>

@@ -166,6 +166,82 @@ public partial class CarpathiaTests
         Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Ice"));
     }
 
+    /// <summary>Nicoleta's and Pavel's trials done, for the tests of what comes after their badges.</summary>
+    private static void SailTheBuoys(StoryState story) => story.SetVar(BuoyCourse.Var, BuoyCourse.Done);
+    private static void RingTheBells(StoryState story) => story.SetVar(BellGlide.Var, BellGlide.Done);
+
+    [Fact]
+    public void NicoletaLendsHerSkiffBeforeHerBattle()
+    {
+        var story = TrialsStory();
+        var no = CoastHost(story, "Pescarusa_Gym");
+        no.Answers.Enqueue(1);
+        Play(no, "Pescarusa_Gym", "Leader", "valureanu");
+        Assert.Equal(0, story.Var(BuoyCourse.Var));
+        Assert.False(story.Has(BuoyCourse.WatchesFlag));
+        Play(CoastHost(story, "Pescarusa_Gym"), "Pescarusa_Gym", "Leader", "valureanu");
+        Assert.Equal(BuoyCourse.Under, story.Var(BuoyCourse.Var));
+        Assert.True(story.Has(BuoyCourse.WatchesFlag));
+        Assert.False(story.HasBadge(RegionDatabase.Carpathia, "Water"));
+        // What it lets the player do is the trial's alone: the story has granted nothing
+        Assert.Equal(MovementGrants.None, OpenGrants.Of(story, RegionDatabase.Carpathia));
+        // Too late, it is asked for again
+        Play(CoastHost(story, null), BuoyCourse.File, BuoyCourse.LostScript);
+        Assert.Equal(0, story.Var(BuoyCourse.Var));
+        Assert.False(story.Has(BuoyCourse.WatchesFlag));
+        // In time: the battle and the badge, and never asked again
+        story.Set(BuoyCourse.WatchesFlag);
+        Play(CoastHost(story, null), BuoyCourse.File, BuoyCourse.WonScript);
+        Assert.Equal(BuoyCourse.Done, story.Var(BuoyCourse.Var));
+        Assert.False(story.Has(BuoyCourse.WatchesFlag));
+        Assert.Equal(MovementGrants.None, OpenGrants.Of(story, RegionDatabase.Carpathia));
+        var battle = CoastHost(story, "Pescarusa_Gym");
+        Play(battle, "Pescarusa_Gym", "Leader", "valureanu");
+        Assert.DoesNotContain(battle.Asked, a => a.Question.Contains("take her out"));
+        Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Water"));
+        // A save that won the badge before there was a trial is not asked either
+        story.SetVar(BuoyCourse.Var, 0);
+        var later = CoastHost(story, "Pescarusa_Gym");
+        Play(later, "Pescarusa_Gym", "Leader", "valureanu");
+        Assert.DoesNotContain(later.Asked, a => a.Question.Contains("take her out"));
+    }
+
+    [Fact]
+    public void PavelLendsHisWingBeforeHisBattle()
+    {
+        var story = TrialsStory();
+        var no = CoastHost(story, "Plaureni_Gym");
+        no.Answers.Enqueue(1);
+        Play(no, "Plaureni_Gym", "Leader", "stufaru");
+        Assert.Equal(0, story.Var(BellGlide.Var));
+        Assert.False(story.Has(BellGlide.WatchesFlag));
+        Play(CoastHost(story, "Plaureni_Gym"), "Plaureni_Gym", "Leader", "stufaru");
+        Assert.Equal(BellGlide.Under, story.Var(BellGlide.Var));
+        Assert.True(story.Has(BellGlide.WatchesFlag));
+        Assert.False(story.HasBadge(RegionDatabase.Carpathia, "Flying"));
+        // What it lets the player do is the trial's alone: the story has granted nothing
+        Assert.Equal(MovementGrants.None, OpenGrants.Of(story, RegionDatabase.Carpathia));
+        // Too late, it is asked for again
+        Play(CoastHost(story, null), BellGlide.File, BellGlide.LostScript);
+        Assert.Equal(0, story.Var(BellGlide.Var));
+        Assert.False(story.Has(BellGlide.WatchesFlag));
+        // In time: the battle and the badge, and never asked again
+        story.Set(BellGlide.WatchesFlag);
+        Play(CoastHost(story, null), BellGlide.File, BellGlide.WonScript);
+        Assert.Equal(BellGlide.Done, story.Var(BellGlide.Var));
+        Assert.False(story.Has(BellGlide.WatchesFlag));
+        Assert.Equal(MovementGrants.None, OpenGrants.Of(story, RegionDatabase.Carpathia));
+        var battle = CoastHost(story, "Plaureni_Gym");
+        Play(battle, "Plaureni_Gym", "Leader", "stufaru");
+        Assert.DoesNotContain(battle.Asked, a => a.Question.Contains("Will you fly"));
+        Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Flying"));
+        // A save that won the badge before there was a trial is not asked either
+        story.SetVar(BellGlide.Var, 0);
+        var later = CoastHost(story, "Plaureni_Gym");
+        Play(later, "Plaureni_Gym", "Leader", "stufaru");
+        Assert.DoesNotContain(later.Asked, a => a.Question.Contains("Will you fly"));
+    }
+
     [Fact]
     public void EveryFaceIsStoodBeforeOnFoot()
     {

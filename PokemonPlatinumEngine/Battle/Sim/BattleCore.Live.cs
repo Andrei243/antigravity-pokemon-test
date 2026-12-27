@@ -28,6 +28,17 @@ public enum LiveRefusal
     Busy
 }
 
+/// <summary>What a move that landed on the clock came to, which is what a Mega gauge is filled by (plan 49 · LB5).</summary>
+internal enum LiveGave
+{
+    /// <summary>It failed, met nobody, or did nothing to whoever it met.</summary>
+    Nothing,
+    /// <summary>It gave something: a condition, a stat, a screen.</summary>
+    AGift,
+    /// <summary>It struck somebody.</summary>
+    ABlow
+}
+
 /// <summary>Something of a battle on the clock that goes by a rule's time: which rule, where, whose, and how much of it there is.</summary>
 internal readonly record struct Running(Timed Rule, Place At, object? Whose, int Count);
 
@@ -55,6 +66,12 @@ public sealed partial class BattleCore
 
     /// <summary>The tick the move landing now was told at (Focus Punch loses its focus by a hit since).</summary>
     private int liveTold;
+
+    /// <summary>The move landing now is at full force, paid for from its side's gauge.</summary>
+    private bool liveForced;
+
+    /// <summary>Whether a move has come back, for a Pokémon about to use another than it was told (<see cref="LiveIgnores"/>).</summary>
+    private Func<Move, bool>? liveIsBack;
 
     /// <summary>Whom a fit of paralysis or of love has just taken, until the driver has asked (<see cref="LiveSeized"/>).</summary>
     private readonly HashSet<Place> seized = new();
@@ -95,10 +112,8 @@ public sealed partial class BattleCore
     internal void OpenLive(LiveTimes times)
     {
         if (course != null || IsLive) throw new InvalidOperationException("The battle has already started");
-        if (!Rules.ModernDamageFormula) throw new ArgumentException("A battle on the clock is fought by the modern rules alone");
-        if (Format != BattleFormat.Single || Partner != null) throw new ArgumentException("A battle on the clock is one against one");
-        if (Frontier || Link || Palace || TurnLimit > 0 || Staged || WatchTurns > 0 || FleeAfterTurns > 0 || Kind is not (BattleKind.Normal or BattleKind.Rogue))
-            throw new ArgumentException("A battle with terms of its own is fought in turns");
+        if (KeptOffTheClock(Rules, Format, Partner != null, Frontier || Link || Palace || TurnLimit > 0, Staged || WatchTurns > 0 || FleeAfterTurns > 0, Kind))
+            throw new ArgumentException("The clock has no rules for this battle: it is one against one, by the modern rules, with no terms of its own");
         if (rng is not BattleRandom) throw new ArgumentException("A battle on the clock is given its generator: its seed is half its record");
 
         clock = times;
@@ -107,6 +122,14 @@ public sealed partial class BattleCore
         Intro();
         Drain(ItemsAfterTheEntry());
     }
+
+    /// <summary>
+    /// Whether a battle stays in turns, for want of rules on the clock: Platinum's rules, anything but one against one, a
+    /// facility's, a link battle, one with terms of its own or of a kind of its own. Whoever makes a battle asks it first
+    /// (<see cref="BattleSetup.KeptInTurns"/>), and <see cref="OpenLive"/> refuses by it.
+    /// </summary>
+    internal static bool KeptOffTheClock(Ruleset rules, BattleFormat format, bool partner, bool facility, bool terms, BattleKind kind) =>
+        !rules.ModernDamageFormula || format != BattleFormat.Single || partner || facility || terms || kind is not (BattleKind.Normal or BattleKind.Rogue);
 
     /// <summary>The clock moves on: what is noted from here on is noted with this tick.</summary>
     internal void AtTick(int tick) => Turn = tick;
@@ -328,9 +351,10 @@ public sealed partial class BattleCore
     /// A move that is its user's or the field's own needs nobody in its way. <paramref name="windingUp"/> is the move the
     /// Pokémon across the field is getting ready, which is what "still to act" comes to (Sucker Punch, a flinch);
     /// <paramref name="told"/> the tick this one was told; <paramref name="caller"/> the move that came to this one (<see cref="LiveCall"/>), and
-    /// what it multiplies its damage by.
+    /// what it multiplies its damage by; <paramref name="forced"/> a move at full force (plan 49 · LB5).
     /// </summary>
-    internal void LiveUse(Place who, Move move, bool reaches, Move? windingUp, int told, Move? caller = null, int tenths = 10)
+    /// <returns>What it came to.</returns>
+    internal LiveGave LiveUse(Place who, Move move, bool reaches, Move? windingUp, int told, Move? caller = null, int tenths = 10, bool forced = false)
     {
         var user = At(who);
         var actor = user.Pokemon;
@@ -371,10 +395,12 @@ public sealed partial class BattleCore
         int had = sleeper?.CurrentHP ?? 0;
 
         outOfTheShape = aimed && !reaches;
+        liveForced = forced;
         // (a move that is no hit goes about it in a way of its own, which may not ask whether it got there, and shows itself landing)
         if (outOfTheShape && (effect.Does != null || move.Category == MoveCategory.Status)) LandsOnNothing(use);
         else Drain(Resolve(use, caller ?? move, goesOn: move.Data.Effect == "Bide"));
-        outOfTheShape = false;
+        bool lost = outOfTheShape;
+        outOfTheShape = liveForced = false;
         // A move another came to holds nobody to it (an Outrage, a Rollout): there is no telling it again
         if (caller != null && user.Pokemon == actor && !v.Recharging)
         {
@@ -389,7 +415,7 @@ public sealed partial class BattleCore
             else if (!use.Hits.Any(h => h.Protected || h.OutOfReach)) comesToNothing.Add((actor, move.Data, sleeper));
         }
 
-        if (actor != null && failedOnTurn.TryGetValue(actor, out int failed) && failed != Turn) failedOnTurn.Remove(actor);
+        if (actor != null && failedOnTurn.TryGetValue(actor, out int before) && before != Turn) failedOnTurn.Remove(actor);
         foreach (var hit in use.Hits.Where(h => h.Touched && h.Dealt > 0 && h.Target != user)) struckAt[(int)hit.Target.Side] = Turn;
         // A hit wakes a sleeper, once everything that asks whether it slept has had its answer
         if (slept && across.Pokemon == sleeper && across.IsActive && sleeper!.Status == StatusCondition.Sleep && use.Hits.Any(h => h.Target == across && h.Touched && h.Dealt > 0))
@@ -399,7 +425,9 @@ public sealed partial class BattleCore
             user.Turn.Acted = true;
             actedAt[(int)who.Side] = Turn;
         }
+        bool failed = lost || actor == null || failedOnTurn.TryGetValue(actor, out int failedAt) && failedAt == Turn, struck = sleeper != null && sleeper.CurrentHP < had || use.Hits.Any(h => h.Target != user && h.Strikes > 0);
         EndLiveAction();
+        return move.Category == MoveCategory.Status ? failed ? LiveGave.Nothing : LiveGave.AGift : struck && !lost ? LiveGave.ABlow : LiveGave.Nothing;
     }
 
     /// <summary>A move that is no hit with nobody in its shape: told, shown going past, and lost.</summary>
@@ -492,6 +520,79 @@ public sealed partial class BattleCore
     /// <summary>How many PP more than its one a move aimed at the Pokémon in a place would cost in a turn (Pressure).</summary>
     internal int LivePressure(Place who) => At(who).IsActive ? BattleEffects.Of(At(who)).Sum(e => e.ExtraPpUsed) : 0;
 
+    // ---------------------------------------------------------------- the gauge, and whoever won't do as it is told (plan 49 · LB5)
+
+    /// <summary>
+    /// Whether a side has a Mega gauge: the player under rules and a run that have Mega Evolution, whatever they carry,
+    /// since a mastered move is told at full force from it as well; a trainer only with a Key Stone.
+    /// </summary>
+    internal bool LiveHasAGauge(BattleSide side) =>
+        Rules.MegaEvolution && !LaterMechanicsBarred && (side == BattleSide.Player || At(new Place(side, 0)).Trainer is { KeyStone: true });
+
+    /// <summary>The Pokémon in a place Mega Evolves, its gauge full (<see cref="LiveBattle.MayMegaEvolve"/>).</summary>
+    internal void LiveMegaEvolve(Place who)
+    {
+        BeginLiveAction();
+        MegaEvolve(At(who));
+        EndLiveAction();
+    }
+
+    /// <summary>The gauge is empty: the Pokémon in a place is as it was before it Mega Evolved, its ability with it, which doesn't act again as on entry.</summary>
+    internal void LiveMegaOver(Place who)
+    {
+        var b = At(who);
+        BeginLiveAction();
+        if (GiveBackMega(b.Pokemon!, b)) Say(Text.Of("battle.megaOver", ("pokemon", b.Name))).With(Reshaping(b));
+        EndLiveAction();
+    }
+
+    /// <summary>One that fell Mega Evolved and has left the field is as it was, with nothing said.</summary>
+    internal void LiveMegaForgotten(Pokemon fallen) => GiveBackMega(fallen, null);
+
+    /// <summary>One Pokémon's Mega Evolution given back before the battle's end, which <see cref="TakeForm"/> gave.</summary>
+    private bool GiveBackMega(Pokemon p, Battler? stands)
+    {
+        if (!beforeMega.Remove(p, out var was)) return false;
+        p.ChangeForm(was.Form);
+        p.AbilityName = was.Ability;
+        if (stands == null) return true;
+        stands.Volatile.Types = null;
+        stands.Volatile.AddedType = null;
+        if (stands.Volatile.Original is { } o)
+        {
+            if (o.AbilityKept) o.AbilityName = p.AbilityName;
+            if (o.StatsKept) (o.Attack, o.Defense, o.SpAttack, o.SpDefense, o.Speed) = (p.Attack, p.Defense, p.SpAttack, p.SpDefense, p.Speed);
+        }
+        return true;
+    }
+
+    /// <summary>A move is told at full force, which is said as it is.</summary>
+    internal void LiveForce(Place who) => Say(Text.Of("battle.fullForce", ("pokemon", At(who).Name))).With(new StyleUsed(who, MoveStyle.Strong));
+
+    /// <summary>
+    /// Whether the player's Pokémon won't do what it has just been told: someone else's over the level the player commands
+    /// (<see cref="Disobeys"/>), or a locked heart that breaks loose (<see cref="Unruly"/>), each by its own rolls, once for
+    /// each move told. It may come to another of its moves instead, of those that have come back.
+    /// </summary>
+    internal bool LiveIgnores(Place who, ref Move move, Func<Move, bool> isBack)
+    {
+        var user = At(who);
+        if (user.IsHeldToItsMove || !user.IsPlayerSide || !LockedOfMine(user) && !Obedience.IsOutsider(user.Pokemon!, Conditions.Player)) return false;
+        BeginLiveAction();
+        Battler? target = null;
+        liveIsBack = isBack;
+        bool ignores = Disobeys(user, ref move, ref target) || Unruly(user, ref move, ref target);
+        liveIsBack = null;
+        if (ignores)
+        {
+            LiveBroken(who);
+            user.Volatile.LastMove = null;
+            lastMoveShown = null;
+        }
+        EndLiveAction();
+        return ignores;
+    }
+
     // ---------------------------------------------------------------- what a mind asks (plan 49 · LB3)
 
     /// <summary>Whether a move told now would wait to get ready first, as far as anyone can see: a Solar Beam doesn't in the sun. Nothing happens by asking.</summary>
@@ -520,14 +621,15 @@ public sealed partial class BattleCore
 
     // ---------------------------------------------------------------- the trainer's hands
 
-    /// <summary>Something from the bag, or a run; what refuses it in a turn refuses it here, and is handed back.</summary>
+    /// <summary>Something from the bag, a run, or a loose Pokémon calmed; what refuses it in a turn refuses it here, and is handed back.</summary>
     internal string? LiveAct(BattleChoice choice)
     {
-        if (choice.Kind is not (ChoiceKind.Item or ChoiceKind.Run)) throw new ArgumentException($"{choice.Kind} is no act of the trainer's hands");
+        if (choice.Kind is not (ChoiceKind.Item or ChoiceKind.Run or ChoiceKind.Calm)) throw new ArgumentException($"{choice.Kind} is no act of the trainer's hands");
         if (WhyNot(choice) is { } refusal) return refusal;
         BeginLiveAction();
         var act = ToAct(choice);
         if (choice.Kind == ChoiceKind.Item) ExecuteItemUse(act.User, act);
+        else if (choice.Kind == ChoiceKind.Calm) CalmDown(act.User);
         else TryRun(act.User);
         EndLiveAction();
         return null;

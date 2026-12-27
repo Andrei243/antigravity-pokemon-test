@@ -2096,6 +2096,7 @@ public partial class GameEngine
         // ---- the Cycling Road's gates (plan 01 · M11, part d)
 
         public bool Cycling => game.flow.Player.Mode == TravelMode.Cycling;
+        public bool RealTimeBattles => game.BattlesHere == Data.RegionBattles.Live;
 
         // Which bicycle, as Emerald's GetPlayerAvatarBike tells it, and the Seaside Cycling Road's run (plan 21 · H12, part k)
         public int Bike => !Cycling ? 0 : game.flow.Player.Bike switch { BikeKind.Acro => 1, BikeKind.Mach => 2, _ => 3 };

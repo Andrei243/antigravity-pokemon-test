@@ -11,7 +11,7 @@ public readonly record struct SledgeGate(double X, double Y, double Z, double Wa
 /// ridden from the doline's rim at Brumari down the path into it, in at the ice cave's mouth and round the giant's bone
 /// through the four vaults, by <see cref="Gates"/> gates one after another, to the bone before her glass runs out.
 /// <para>
-/// The sledge has a heading and a speed of its own and the body only goes where it takes it (<see cref="OpenBody.Sledge"/>):
+/// The sledge has a heading and a speed of its own and the body only goes where it takes it (<see cref="OpenBody.Carried"/>):
 /// a slope speeds it, the ground and the air slow it, the stick turns it (the faster it goes, the wider), kicks it along
 /// while it is slow and, held against its way, brakes it. A wall takes most of its speed. Everything goes by the open
 /// field's ticks, the four operations and the square root: no chance and no clock. A run is never saved. GPU-free.
@@ -144,7 +144,7 @@ public sealed class SledgeRide
         }
         Speed = Math.Clamp(speed, 0, Fastest);
         Lean += (wanted * Math.Min(1, Speed / 5) - Lean) * 0.05;
-        body.Sledge = Speed;
+        body.Carried = Speed;
         return Speed < 0.02 ? OpenInput.None : new OpenInput(Hx, Hz);
     }
 

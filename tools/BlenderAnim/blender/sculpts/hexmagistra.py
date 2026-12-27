@@ -4,9 +4,10 @@
 # From its drawing (docs/art/reference/gemini/sinnoh/2429-Hexmagistra.jpg), turned over left to right so that the staff
 # stands on the side the game's front camera sees: Mismagius grown into a lady of hexes: a tall witch's hat wrung and
 # curled over at its tip, a band of red gems round it; a narrow lilac face with lit eyes and a small smile between the
-# wings of a high collar; a necklace of red gems over a ruffled capelet; a wasp waist and a gown in two flounces, plum
-# over violet, that pales below into mist and trails off in tongues of it; arms of mist, one held out, the other
-# gripping a staff of twisted shadow taller than her shoulder, red crystals burning in its claw.
+# wings of a high collar; a necklace of red gems over a ruffled capelet; a wasp waist and a long gown blown to one side,
+# two ruffled flounces, plum over violet, and a torn one of mist over a train of it that narrows as it falls into a
+# trailing tail; arms of mist, one held out, the other gripping a staff of twisted shadow, great red crystals burning in
+# its claw. `grid` and `smoke` are other scripts' too: they stay as they are.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
@@ -162,49 +163,82 @@ def add_collar(b):
         gem(b, f"dropgem{i}", (x, -0.1 + 1.5 * x * x + (0.79 - z) * 0.6, z), (x * 4, -1, 0.1), (0, 0, 1), w, w * 1.45, "body")
 
 
-# ---- the gown ---------------------------------------------------------------------------------------------------------------
+# ---- the gown: from the waist to the ground more than half of her, and blown to her left (-X) --------------------------------
+def tier(b, name, base, pull, n, deep, hem, tones, lining, ph=0.0, nu=181, nv=15, thick=0.013, part=0.0, wave=0.0, rag=0.0, fade=None):
+    """
+    A flounce: base its (radius, height) from its waist to its hem all round, pull the same on the side the wind takes it
+    to (-X), one running into the other; n folds, each deep of the radius at the hem and hung down by hem; part lifts it
+    open at the front; rag cuts the hem into torn points that deep, and fade gives the colours down it instead of the tones.
+    """
+    u, v = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv), indexing="ij"); a = 2 * np.pi * u + np.pi; p = np.clip(-np.sin(a), 0, 1) ** 1.4
+    def along(prof):
+        q = spline([(r, z, 0) for r, z in prof], n=60); t = np.linspace(0, 1, 60)
+        return np.interp(v, t, q[:, 0]), np.interp(v, t, q[:, 1])
+    (r0, z0), (r1, z1) = along(base), along(pull); r, z = r0 * (1 - p) + r1 * p, z0 * (1 - p) + z1 * p
+    f = np.cos(n * (a + 0.16 * np.sin(2 * a + 1)) + ph + 0.5 * v); fold = np.sign(f) * np.abs(f) ** 0.7
+    r = r + 0.24 * deep * fold * v ** 1.2 * (1 + 0.35 * p)
+    opened = part * np.exp(-(((a + np.pi) % (2 * np.pi) - np.pi) / 0.42) ** 2)
+    z = z - hem * fold * v ** 2 + (base[0][1] - z) * opened * v ** 0.7 + wave * np.sin(3 * a + ph) * v ** 2
+    if rag:                                                                                 # points of uneven length, on every fold and between
+        w = 1.5 * n * a / (2 * np.pi); z = z - rag * (1 - np.abs(2 * (w % 1) - 1) ** 0.8) * (0.72 + 0.28 * np.sin(2.4 * np.floor(w))) * smoothstep(0.62, 1.0, v)
+    G = np.stack([r * np.sin(a), -r * np.cos(a) * (1 - 0.12 * p), z], -1)
+    C = mix(tones[0], tones[1], np.clip(fold, 0, 1) * (0.35 + 0.65 * v)) * (1 - 0.5 * np.clip(-fold, 0, 1) * v ** 0.5)[..., None]; C[v > 0.95] = srgb(tones[2])
+    if fade:
+        C = ramp(v.ravel(), fade).reshape(nu, nv, 3) * (1 + 0.16 * np.clip(fold, 0, 1) - 0.36 * np.clip(-fold, 0, 1) * v ** 0.5)[..., None]
+    grid(b, name, G, C, lining, "body", thick)
+
+
+FALL = [(0, MIST0), (0.24, MIST0), (0.44, MIST1), (0.7, MIST2), (1, MIST3)]
+
+
+def add_train(b):
+    """The skirt of mist under the flounces: one closed fold of it that narrows as it falls and trails off along the ground."""
+    way = [((-0.03, 0.0, 0.62), 0.1, 0.08), ((-0.075, 0.01, 0.49), 0.29, 0.2), ((-0.095, 0.015, 0.38), 0.27, 0.185), ((-0.125, 0.02, 0.28), 0.205, 0.148), ((-0.165, 0.02, 0.195), 0.135, 0.1),
+           ((-0.225, 0.01, 0.13), 0.082, 0.064), ((-0.31, -0.005, 0.092), 0.049, 0.041), ((-0.395, -0.015, 0.098), 0.028, 0.024), ((-0.455, -0.02, 0.14), 0.004, 0.004)]
+    n, seg = 72, 60; L = spline([p for p, _, _ in way], n=n); t = np.linspace(0, 1, n)
+    P0 = spline([p for p, _, _ in way], per=12); q = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P0, axis=0), axis=1))]); K = np.interp(t, q / q[-1], np.linspace(0, 1, len(P0)))
+    w, d = (np.interp(K, np.linspace(0, 1, len(way) * 8 - 7), spline([(i, x[j], 0) for i, x in enumerate(way)], per=8)[:, 1]) for j in (1, 2))
+    T, A, B = frames(L, face=(0, -1, 0)); an = np.linspace(0, 2 * np.pi, seg, endpoint=False); V, C = [], []
+    for i in range(n):
+        f = np.cos(6 * an + 5.5 * t[i] + 0.7 * np.sin(9 * t[i])); fold = np.sign(f) * np.abs(f) ** 0.8; k = 1 + 0.17 * fold * smoothstep(0.02, 0.2, t[i])
+        V += [L[i] + kk * (w[i] * math.cos(x) * A[i] + d[i] * math.sin(x) * B[i]) for kk, x in zip(k, an)]
+        C.append(ramp(np.full(seg, t[i]), FALL) * (1 + 0.2 * np.clip(fold, 0, 1) - 0.42 * np.clip(-fold, 0, 1))[:, None])
+    F = [[i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j] for i in range(n - 1) for j in range(seg)] + [list(range(seg))[::-1], [(n - 1) * seg + j for j in range(seg)]]
+    b.add("train", outward((np.array(V), F)), None, "body", tint=np.vstack(C), fuse=False, surface="skin")
+    # the tongues it frays into, broad where they leave it, no two alike: five stream out on the wind, two hang on the other side, one behind
+    S = [(0, "#5A3D80"), (0.35, MIST1), (0.7, MIST2), (1, MIST3)]
+    for i, (P, R) in enumerate((([(-0.3, 0.02, 0.53), (-0.44, 0.0, 0.48), (-0.54, -0.01, 0.495), (-0.6, -0.014, 0.565), (-0.59, -0.016, 0.645), (-0.635, -0.016, 0.715)], [0.09, 0.078, 0.055, 0.036, 0.021, 0.002]),
+                                ([(-0.4, 0.01, 0.47), (-0.51, 0.0, 0.42), (-0.585, -0.01, 0.435), (-0.65, -0.01, 0.405)], [0.055, 0.036, 0.02, 0.002]),
+                                ([(-0.27, 0.02, 0.39), (-0.375, 0.0, 0.335), (-0.455, -0.012, 0.295), (-0.535, -0.016, 0.32), (-0.565, -0.016, 0.385)], [0.08, 0.06, 0.042, 0.024, 0.002]),
+                                ([(-0.22, 0.02, 0.29), (-0.32, 0.0, 0.225), (-0.395, -0.01, 0.235), (-0.46, -0.01, 0.2)], [0.055, 0.036, 0.022, 0.002]),
+                                ([(-0.18, 0.02, 0.23), (-0.28, 0.0, 0.185), (-0.37, -0.012, 0.158), (-0.445, -0.016, 0.188), (-0.5, -0.016, 0.172)], [0.055, 0.04, 0.028, 0.015, 0.002]),
+                                ([(0.13, -0.01, 0.38), (0.155, -0.025, 0.28), (0.12, -0.035, 0.225), (0.15, -0.04, 0.17)], [0.055, 0.04, 0.022, 0.002]),
+                                ([(0.02, -0.06, 0.29), (0.045, -0.075, 0.205), (0.005, -0.08, 0.155), (0.035, -0.085, 0.11)], [0.05, 0.036, 0.02, 0.002]),
+                                ([(-0.02, 0.12, 0.33), (0.02, 0.14, 0.225), (-0.03, 0.14, 0.17), (0.0, 0.14, 0.12)], [0.055, 0.04, 0.022, 0.002]))):
+        smoke(b, f"tongue{i}", P, R, S, "body", 0.62, n=26, seg=11)
+
+
 def add_gown(b):
-    def flounce(name, prof, n, deep, hem, tones, lining, ph=0.0, nu=161, nv=13, cx=0.0, cy=0.0, side=0.0, thick=0.013, part=0.0, fade=None, bend=1.0):
-        """A tier of the gown: prof its (radius, height) from its waist to its hem, n folds, each deep of the radius at the
-        hem and hung down by hem; part lifts it open at the front."""
-        u, v = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv), indexing="ij"); a = 2 * np.pi * u + np.pi
-        a2 = a + 0.16 * np.sin(2 * a + 1); f = np.cos(n * a2 + ph + 0.5 * v); fold = np.sign(f) * np.abs(f) ** 0.75
-        q = spline([(r, z, 0) for r, z in prof], n=40); r = np.interp(v, np.linspace(0, 1, 40), q[:, 0]); z = np.interp(v, np.linspace(0, 1, 40), q[:, 1])
-        r = r * (1 + deep * fold * v ** 1.2); open_ = part * np.exp(-(((a + np.pi) % (2 * np.pi) - np.pi) / 0.42) ** 2)
-        z = z - hem * fold * v ** 2 + (prof[0][1] - z) * open_ * v ** 0.7 + 0.35 * hem * np.sin(3 * a + ph) * v ** 2
-        G = np.stack([r * np.sin(a) * (1 + side * np.clip(-np.sin(a), 0, 1) * v) + cx * v ** bend, -r * np.cos(a) + cy * v, z], -1)
-        C = mix(tones[0], tones[1], np.clip(fold, 0, 1) * (0.35 + 0.65 * v)) * (1 - 0.5 * np.clip(-fold, 0, 1) * v ** 0.5)[..., None]; C[v > 0.955] = srgb(tones[2])
-        if fade:                                          # paling into mist as it falls
-            C = ramp(v.ravel(), fade).reshape(nu, nv, 3) * (1 + 0.16 * np.clip(fold, 0, 1) - 0.34 * np.clip(-fold, 0, 1))[..., None]
-        grid(b, name, G, C, lining, "body", thick)
-    flounce("under", [(0.05, 0.7), (0.16, 0.6), (0.215, 0.49), (0.2, 0.385), (0.145, 0.29), (0.085, 0.215)], 11, 0.17, 0.016, (MIST0, MIST1, MIST2), MIST0, 0.3, cx=-0.075, cy=0.03, nv=18, bend=1.8, fade=[(0, MIST0), (0.42, MIST0), (0.68, MIST1), (0.88, MIST2), (1, MIST3)])
-    flounce("violet", [(0.05, 0.715), (0.15, 0.675), (0.235, 0.575), (0.28, 0.455)], 10, 0.13, 0.026, (VIOLET, VIOLETLT, "#6F479C"), VIOLETDK, 1.2, cx=-0.022, cy=0.02, side=0.22, part=0.32)
-    flounce("plum", [(0.044, 0.76), (0.1, 0.748), (0.176, 0.68), (0.216, 0.59)], 8, 0.15, 0.024, (PLUM, PLUMLT, "#9A5CAE"), PLUMDK, 0.0, cx=-0.01, cy=0.01, side=0.12, part=0.42)
-    # the tail she trails off in, and the tongues of mist round it
-    M = [(0, MIST1), (0.45, MIST2), (1, MIST3)]
-    smoke(b, "trail", [(-0.05, 0.028, 0.31), (-0.075, 0.03, 0.235), (-0.105, 0.028, 0.188), (-0.165, 0.018, 0.163), (-0.225, 0.0, 0.176), (-0.26, -0.012, 0.21)], [0.09, 0.075, 0.05, 0.031, 0.018, 0.002], M, "body", 0.9, seg=14)
-    S = [(0, "#5A3D80"), (0.45, MIST2), (1, MIST3)]
-    # those on her trailing side stream out and lift; the others hang and waver
-    for i, (a, z, L, drop, w, up) in enumerate(((-72, 0.47, 0.22, 0.05, 0.042, 0.13), (-104, 0.44, 0.2, 0.06, 0.038, 0.11), (-50, 0.4, 0.19, 0.08, 0.034, 0.08), (-130, 0.4, 0.17, 0.09, 0.032, 0.08), (-84, 0.33, 0.2, 0.05, 0.032, 0.08))):
-        q = math.radians(a); o = np.array([math.sin(q), -math.cos(q), 0]); s = np.array([math.cos(q), math.sin(q), 0]) * (1 if i % 2 else -1)
-        r0 = np.interp(z, [0.225, 0.29, 0.39, 0.5], [0.07, 0.14, 0.2, 0.22]) - 0.03; c = np.array([-0.025, 0.02, z])
-        P = [c + o * (r0 - 0.02) + (0, 0, 0.02), c + o * (r0 + L * 0.28) - (0, 0, drop * 0.55) + s * 0.012, c + o * (r0 + L * 0.62) - (0, 0, drop) - s * 0.014, c + o * (r0 + L * 0.95) - (0, 0, drop * 0.72) + s * 0.004, c + o * (r0 + L * 0.98) + (0, 0, up - drop * 0.72) + s * 0.016]
-        smoke(b, f"tongue{i}", P, [w * 1.1, w, w * 0.72, w * 0.42, 0.002], S, "body", 0.7)
-    for i, (a, z, L, w, k) in enumerate(((-26, 0.4, 0.19, 0.03, 1), (-6, 0.35, 0.15, 0.026, -1), (14, 0.4, 0.2, 0.031, 1), (34, 0.36, 0.17, 0.027, 1), (54, 0.41, 0.19, 0.031, -1), (76, 0.38, 0.17, 0.028, 1), (100, 0.41, 0.19, 0.03, -1), (124, 0.37, 0.17, 0.028, 1), (148, 0.4, 0.2, 0.031, -1), (172, 0.36, 0.16, 0.027, 1), (-162, 0.4, 0.19, 0.03, -1))):
-        q = math.radians(a); o = np.array([math.sin(q), -math.cos(q), 0]); s = np.array([math.cos(q), math.sin(q), 0]) * k; X = np.array([-1.0, 0, 0])
-        r = lambda h: np.interp(h, [0.215, 0.29, 0.385, 0.49], [0.085, 0.145, 0.2, 0.215]); c = lambda h: np.array([-0.075 * ((0.7 - h) / 0.485) ** 1.8, 0.03 * (0.7 - h) / 0.485, h])
-        P = [c(z) + o * (r(z) - 0.012), c(z - L * 0.35) + o * (r(z - L * 0.35) + 0.018) + s * 0.012, c(z - L * 0.7) + o * (r(z - L * 0.7) + 0.03) - s * 0.012, c(z - L) + o * (r(z - L * 0.85) + 0.045) + s * 0.012 + X * 0.012, c(z - L * 0.93) + o * (r(z - L * 0.85) + 0.075) + s * 0.034 + X * 0.012]
-        smoke(b, f"hang{i}", P, [w, w, w * 0.74, w * 0.45, 0.002], S, "body", 0.7)
+    add_train(b)
+    tier(b, "mist", [(0.05, 0.64), (0.18, 0.56), (0.236, 0.45), (0.244, 0.335)], [(0.05, 0.66), (0.27, 0.59), (0.41, 0.49), (0.455, 0.375)],
+         8, 0.14, 0.03, (MIST0, MIST1, MIST2), "#37214E", 0.7, wave=0.014, rag=0.07, fade=[(0, MIST0), (0.45, MIST0), (0.75, MIST1), (1, MIST2)])
+    tier(b, "violet", [(0.05, 0.725), (0.15, 0.69), (0.23, 0.6), (0.27, 0.49), (0.285, 0.395)], [(0.05, 0.735), (0.21, 0.71), (0.37, 0.655), (0.475, 0.575), (0.515, 0.49)],
+         10, 0.13, 0.03, (VIOLET, VIOLETLT, "#6F479C"), VIOLETDK, 1.2, part=0.3, wave=0.012)
+    tier(b, "plum", [(0.044, 0.768), (0.1, 0.756), (0.176, 0.695), (0.222, 0.598)], [(0.044, 0.772), (0.14, 0.762), (0.255, 0.712), (0.325, 0.635)],
+         8, 0.14, 0.027, (PLUM, PLUMLT, "#9A5CAE"), PLUMDK, 0.0, part=0.42, wave=0.01)
 
 
 # ---- the arms of mist and the staff --------------------------------------------------------------------------------------------
 def staff_at(t):
-    return np.array([np.interp(t, [0, 0.35, 0.6, 0.8, 1], [0.345, 0.372, 0.39, 0.4, 0.4]), np.interp(t, [0, 1], [-0.125, -0.085]), 0.27 + 0.86 * t])
+    return np.array([np.interp(t, [0, 0.3, 0.69, 0.85, 1], [0.275, 0.322, 0.385, 0.4, 0.402]), np.interp(t, [0, 0.4, 1], [-0.19, -0.155, -0.085]), 0.2 + 0.85 * t])
+
+
+GRIP = 0.694                                                                                # how far up it the hand closes
 
 
 def add_arms(b):
     A = [(0, VIOLET), (0.25, MIST1), (0.6, MIST2), (1, MIST3)]
-    G = staff_at(0.605)                                                  # where the hand closes on it
+    G = staff_at(GRIP)                                                   # where the hand closes on it
     smoke(b, "armR", [(0.066, 0.0, 0.848), (0.15, -0.004, 0.806), (0.235, -0.04, 0.775), (0.31, -0.07, 0.782), G + (-0.03, 0.006, 0.0)], [0.036, 0.036, 0.034, 0.026, 0.021], A, "armR", 0.95, n=26, seg=12)
     smoke(b, "armL", [(-0.066, 0.0, 0.848), (-0.14, -0.02, 0.8), (-0.215, -0.06, 0.776), (-0.285, -0.09, 0.8), (-0.33, -0.105, 0.815)], [0.036, 0.036, 0.034, 0.024, 0.019], A, "body", 0.95, n=26, seg=12)
     # wisps that part from the forearms
@@ -219,7 +253,7 @@ def add_arms(b):
     # the gripping hand: fingers wound round the staff
     b.add("palmR", outward(ell(G + (-0.024, 0.008, 0.0), (0.021, 0.024, 0.032), sub=3)), MIST3, "armR", fuse=False, surface="skin")
     for i in range(4):
-        c = staff_at(0.605 + 0.0195 * (i - 1.4)); P = [c + 0.032 * np.array([math.cos(q), math.sin(q), 0]) for q in np.radians([165, 215, 265, 315, 360])]
+        c = staff_at(GRIP + 0.0195 * (i - 1.4)); P = [c + 0.032 * np.array([math.cos(q), math.sin(q), 0]) for q in np.radians([165, 215, 265, 315, 360])]
         smoke(b, f"fingerR{i}", P + [P[-1] + (0.03, 0.022, 0.012 if i < 2 else -0.012)], [0.0095, 0.0105, 0.0105, 0.0095, 0.008, 0.002], H3, "armR", 1.0, n=14, seg=7)
 
 
@@ -227,23 +261,29 @@ def add_staff(b):
     """Shadow twisted out of three strands, frayed into thorns, that opens at its head into claws round the crystals."""
     st = dict(fuse=False, surface="skin")
     for j in range(3):
-        t = np.linspace(0, 1, 60); th = 2 * math.pi * (3.1 * t + j / 3); w = np.interp(t, [0, 0.3, 0.7, 0.9, 1], [0.002, 0.0085, 0.0115, 0.02, 0.026]); r = np.interp(t, [0, 0.1, 0.5, 0.85, 1], [0.004, 0.012, 0.0145, 0.018, 0.021])
+        t = np.linspace(0, 1, 60); th = 2 * math.pi * (3.1 * t + j / 3); w = np.interp(t, [0, 0.3, 0.7, 0.9, 1], [0.002, 0.0085, 0.0115, 0.024, 0.036]); r = np.interp(t, [0, 0.1, 0.5, 0.85, 1], [0.004, 0.012, 0.0145, 0.02, 0.026])
         P = np.array([staff_at(q) for q in t]) + np.stack([w * np.cos(th), w * np.sin(th), 0 * t], -1)
         b.add(f"strand{j}", outward(tube(P, r, seg=8, per=1)), (SHADOW, SHADOWLT, "#1A1028")[j], "armR", **st)
     for i, (t, sg, L) in enumerate(((0.2, 1, 0.05), (0.33, -1, 0.05), (0.46, 1, 0.055), (0.75, -1, 0.06), (0.84, 1, 0.07))):
         c = staff_at(t); d = CAMR * sg
         b.add(f"thorn{i}", outward(tube([c, c + d * 0.024 + (0, 0, 0.012), c + d * 0.036 + (0, 0, 0.04), c + d * 0.024 + (0, 0, 0.012 + L)], [0.011, 0.0095, 0.006, 0.001], seg=7, per=4)), SHADOW, "armR", **st)
     c = staff_at(1.0)
-    for i, a in enumerate((-10, 118, 215)):                          # the claws, curling in over the stones
-        q = math.radians(a); o = np.array([math.cos(q), math.sin(q), 0]); s = np.array([-o[1], o[0], 0]); k = 0.86 + 0.2 * (i % 2)
-        P = [c + o * 0.012 - (0, 0, 0.05), c + o * 0.045 + s * 0.012 + (0, 0, 0.0), c + o * 0.062 + s * 0.012 + (0, 0, 0.05 * k), c + o * 0.054 - s * 0.004 + (0, 0, 0.096 * k), c + o * 0.028 - s * 0.012 + (0, 0, 0.115 * k), c + o * 0.02 + (0, 0, 0.098 * k)]
-        b.add(f"claw{i}", outward(tube(P, [0.02, 0.018, 0.014, 0.0105, 0.007, 0.002], seg=8, per=4)), (SHADOW, SHADOWLT)[i % 2], "armR", **st)
-    for i, (dx, dy, tilt, L, w) in enumerate(((0.0, 0.0, (0.02, 0, 1), 0.2, 0.037), (0.028, -0.016, (0.5, -0.25, 1), 0.13, 0.026), (-0.03, -0.012, (-0.5, -0.2, 1), 0.135, 0.0265), (0.0, 0.026, (0.05, 0.5, 1), 0.115, 0.024))):
-        d = unit(*tilt); e1 = unit(*np.cross(d, (0.3, 1, 0))); e2 = np.cross(d, e1); p = c + (dx, dy, -0.012); R = lambda z, f: [p + d * z + w * f * (math.cos(q) * e1 + math.sin(q) * e2) for q in np.linspace(0.3, 0.3 + 2 * math.pi, 6, endpoint=False)]
-        V, F = hull([p] + R(L * 0.12, 0.8) + R(L * 0.66, 1.0) + [p + d * L]); C = np.zeros((len(V), 3))
-        for q in F:                                                       # each face its own tone
-            nr = unit(*np.cross(V[q[1]] - V[q[0]], V[q[2]] - V[q[0]])); C[q] = srgb(("#FF5A70", "#EE2A4C", "#C4173C", "#8E0E30")[int(np.clip((0.9 - (nr @ unit(-0.1, -0.7, 0.7))) * 2.1, 0, 3))])
-        b.add(f"crystal{i}", (V, F), None, "armR", tint=C, fuse=False, glow=(0.6, 0.02, 0.06), surface="shell")
+    for i, a in enumerate((-10, 118, 215)):                          # the claws, wide open round the stones, their tips curling in
+        q = math.radians(a); o = np.array([math.cos(q), math.sin(q), 0]); s = np.array([-o[1], o[0], 0]); k = 0.9 + 0.22 * (i % 2)
+        P = [c + o * 0.016 - (0, 0, 0.06), c + o * 0.062 + s * 0.012 - (0, 0, 0.005), c + o * 0.092 + s * 0.012 + (0, 0, 0.052 * k), c + o * 0.088 - s * 0.004 + (0, 0, 0.108 * k), c + o * 0.06 - s * 0.012 + (0, 0, 0.14 * k), c + o * 0.045 + (0, 0, 0.12 * k)]
+        b.add(f"claw{i}", outward(tube(P, [0.026, 0.023, 0.018, 0.013, 0.0085, 0.002], seg=8, per=4)), (SHADOW, SHADOWLT)[i % 2], "armR", **st)
+    glint = ("#FF7084", "#F52E50", "#D01C40", "#9C1034")
+    def stone(name, p, d, L, w, low=0.12):
+        """A crystal from p along d, each face its own tone."""
+        d = unit(*d); e1 = unit(*np.cross(d, (0.3, 1, 0))); e2 = np.cross(d, e1); R = lambda z, f: [p + d * z + w * f * (math.cos(q) * e1 + math.sin(q) * e2) for q in np.linspace(0.3, 0.3 + 2 * math.pi, 6, endpoint=False)]
+        V, F = hull([p] + R(L * low, 0.8) + R(L * 0.64, 1.0) + [p + d * L]); C = np.zeros((len(V), 3))
+        for q in F:
+            nr = unit(*np.cross(V[q[1]] - V[q[0]], V[q[2]] - V[q[0]])); C[q] = srgb(glint[int(np.clip((0.9 - (nr @ unit(-0.1, -0.7, 0.7))) * 2.1, 0, 3))])
+        b.add(name, (V, F), None, "armR", tint=C, fuse=False, glow=(0.6, 0.02, 0.06), surface="shell")
+    for i, (o, d, L, w) in enumerate((((0.0, 0.0), (0.03, 0, 1), 0.275, 0.05), ((0.034, -0.02), (0.5, -0.25, 1), 0.168, 0.033), ((-0.036, -0.014), (-0.5, -0.2, 1), 0.18, 0.034), ((0.0, 0.034), (0.1, 0.5, 1), 0.155, 0.033))):
+        stone(f"crystal{i}", c + (*o, -0.02), d, L, w)
+    for i, (o, d, L) in enumerate((((0.105, -0.03, 0.185), (0.25, 0, 1), 0.055), ((-0.1, -0.02, 0.2), (-0.3, 0, 1), 0.05))):   # shards that hang in its heat
+        stone(f"shard{i}", c + o, d, L, 0.0155, 0.36)
 
 
 CAMR = np.array([0.853, 0.522, 0])

@@ -81,7 +81,7 @@ public sealed partial class BattleCore
         var v = user.Volatile;
         if (!v.Loose)
         {
-            bool stirred = v.StirredOnTurn > 0 && v.StirredOnTurn == Turn;
+            bool stirred = v.StirredOnTurn > 0 && Field.JustNow(v.StirredOnTurn, Timed.Blow);
             int chance = stirred ? LooseChanceStirred : LooseChance;
             if (rng.Roll(RollKind.Lock, 100) >= chance) return false;
             v.Loose = true;

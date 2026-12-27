@@ -31,7 +31,7 @@ def moustache(k):
         for p in k.parts:
             if p["name"] in (name + "R", name + "L"):
                 assert p["V"].shape == V.shape, "his moustache is not laid as maestrikket.py laid it"
-                p["V"], p["tint"] = V * ((1 if p["name"][-1] == "R" else -1), 1, 1), tint
+                p["V"], p["tint"] = ma.headed(V) * ((1 if p["name"][-1] == "R" else -1), 1, 1), tint
 
 
 if __name__ == "__main__":

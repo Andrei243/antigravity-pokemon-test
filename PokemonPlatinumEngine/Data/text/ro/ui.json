@@ -555,6 +555,14 @@
         "On": "Meniul are TABĂRA, unde poți mângâia, hrăni, peria și trata de aproape fiecare Pokémon din echipă."
       }
     },
+    "battles": {
+      "label": "Lupte",
+      "value": { "AsTheRegion": "Ca regiunea", "TurnBased": "Pe ture" },
+      "help": {
+        "AsTheRegion": "Luptele se poartă ca în fiecare regiune: pe ture sau în timp real, pe străzile Lumiose-ului din Z-A Royale.",
+        "TurnBased": "Toate luptele se poartă pe ture, și cele din Lumiose-ul Z-A Royale. Se aplică de la următoarea luptă."
+      }
+    },
     "battleCamera": {
       "label": "Camera în luptă",
       "value": {
@@ -2724,9 +2732,9 @@
     "hooks": "AGĂȚATE",
     "steps": "PAȘI",
     "starRaid": { "felled": "ÎNVINȘI", "count": "{felled}/{goal}", "clock": "TIMP" },
-    "trial": { "fold": "ÎN STÂNĂ", "gates": "PORȚI" },
+    "trial": { "fold": "ÎN STÂNĂ", "gates": "PORȚI", "buoys": "BALIZE", "bells": "CLOPOTE" },
     "royale": { "rank": "RANG", "points": "PUNCTE", "count": "{points}/{threshold}", "tonight": "CARTEA NOPȚII",
-      "card": { "onetype": "Un singur tip", "nohit": "Nicio lovitură", "threeturns": "În trei ture" } }
+      "card": { "onetype": "Un singur tip", "nohit": "Nicio lovitură", "threeturns": "În trei ture", "twentyseconds": "În 20 de secunde" } }
   },
   "royale": {
     "won": "Royale: +{points} puncte.",
@@ -4184,7 +4192,7 @@
       "Up": "Sus", "Down": "Jos", "Left": "Stânga", "Right": "Dreapta", "Confirm": "Confirmă, vorbește, citește", "Cancel": "Înapoi", "Menu": "Meniu",
       "Run": "Fugă (ținut apăsat)", "Item": "Obiect înregistrat", "Poketch": "Scoate sau ascunde Pokétch-ul", "PoketchApp": "Următoarea aplicație Pokétch",
       "PoketchTouch": "Atinge Pokétch-ul", "PageLeft": "Pagina înapoi", "PageRight": "Pagina înainte", "Fullscreen": "Ecran complet", "Mute": "Sunet pornit sau oprit", "Screenshot": "Fă o captură de ecran", "Report": "Scrie un raport de reluat", "Photo": "Modul foto", "Mount": "Urcă sau coboară", "LetsGo": "Hai, la luptă, sau aruncă o minge",
-      "LiveTarget": "Ține adversarul în vizor sau dă-i drumul", "LiveMove1": "Prima mișcare, în timp real", "LiveMove2": "A doua mișcare, în timp real", "LiveMove3": "A treia mișcare, în timp real", "LiveMove4": "A patra mișcare, în timp real", "LiveDodge": "Pas în lateral, în timp real", "LiveTeam": "Cheamă înapoi un Pokémon, în timp real", "LiveBag": "Deschide geanta, în timp real"
+      "LiveTarget": "Ține adversarul în vizor sau dă-i drumul", "LiveMove1": "Prima mișcare, în timp real", "LiveMove2": "A doua mișcare, în timp real", "LiveMove3": "A treia mișcare, în timp real", "LiveMove4": "A patra mișcare, în timp real", "LiveDodge": "Pas în lateral, în timp real", "LiveTeam": "Cheamă înapoi un Pokémon, în timp real", "LiveBag": "Deschide geanta, în timp real", "LiveGauge": "Folosește indicatorul, în timp real"
     },
     "page": {
       "title": "COMENZI",
@@ -4220,6 +4228,7 @@
     "key": { "esc": "Esc", "shift": "Shift", "up": "Săgeată sus", "down": "Săgeată jos", "left": "Săgeată stânga", "right": "Săgeată dreapta" },
     "unbound": "Nimic",
     "pad": {
+      "zl": "ZL", "zr": "ZR", "leftStick": "Maneta S", "rightStick": "Maneta D", "select": "Select",
       "up": "Cruce sus", "down": "Cruce jos", "left": "Cruce stânga", "right": "Cruce dreapta", "bottom": "Butonul de jos",
       "rightButton": "Butonul din dreapta", "leftButton": "Butonul din stânga", "top": "Butonul de sus", "start": "Start", "r": "R", "l": "L"
     }
@@ -4945,6 +4954,8 @@
     "giveUpOnLearning": "Renunți să înveți {move}?",
     "didNotLearn": "{pokemon} nu a învățat {move}.",
     "hasNoMovesLeft": "{pokemon} nu mai are nicio mișcare!",
+    "fullForce": "{pokemon} își adună toată forța!",
+    "megaOver": "Indicatorul s-a golit! Megaevoluția lui {pokemon} s-a încheiat!",
     "neitherCanHurtTheOther": "Niciunul nu-l poate răni pe celălalt! Amândoi se pot doar zbate!",
     "anEggCantBattle": "Un Ou nu poate lupta!",
     "isAlreadyInBattle": "{pokemon} e deja în luptă!",
@@ -7089,7 +7100,7 @@
       "contestAppeal": "O prezentare strălucește",
       "contestCheer": "Publicul aclamă",
       "contestGroan": "Publicul oftează",
-      "contestJudge": "Juriul murmură",
+      "contestJudge": "Juriul murmură", "towerBell": "Bate un clopot",
       "sendOut": "Se deschide o minge",
       "recall": "Un Pokémon e chemat înapoi",
       "shiny": "O sclipire",
@@ -8943,7 +8954,11 @@
     "handsBusy": "Mai ai mâinile ocupate o clipă!",
     "nobodyOut": "Trimite mai întâi un Pokémon!",
     "switchSoon": "Abia a ieșit!",
-    "noPpHere": "Aici nu se consumă PP: n-ar folosi la nimic!"
+    "noPpHere": "Aici nu se consumă PP: n-ar folosi la nimic!",
+    "gauge": "INDICATOR",
+    "gaugeMega": "MEGA",
+    "gaugeForce": "TOATĂ FORȚA",
+    "gaugeNotYet": "Nu e încă destul în indicator!"
   },
   "voiceWords": {
     "rivalOfPattern": "lui {rival}",

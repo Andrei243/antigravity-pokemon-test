@@ -34,7 +34,7 @@ internal static partial class ModernUi
         BattleKind.Safari => (Text.Of("battleMenu.safariBall", ("n", battle.SpecialBalls)), new[] { Text.Of("battleMenu.bait"), Text.Of("battleMenu.mud"), Text.Of("battleMenu.run") }),
         BattleKind.PalPark => (Text.Of("battleMenu.parkBall", ("n", battle.SpecialBalls)), new[] { "", "", Text.Of("battleMenu.run") }),
         // In real time nothing is chosen here to fight with: the first goes back to it (plan 49 · LB4)
-        _ when battle.OnTheClock => (Text.Of("liveBattle.goOn"), new[] { Text.Of("battleMenu.bag"), Text.Of("battleMenu.pokemon"), Text.Of("battleMenu.run") }),
+        _ when battle.OnTheClock => (Text.Of("liveBattle.goOn"), new[] { Text.Of("battleMenu.bag"), Text.Of("battleMenu.pokemon"), Text.Of(battle.OffersCalm ? "battleMenu.calm" : "battleMenu.run") }),
         // The Bug-Catching Contest's Sport Balls stand where the bag does (plan 15 · E5)
         _ when battle.OnlyBall != null => (Text.Of("battleMenu.fight"), new[] { Text.Of("battleMenu.sportBall", ("n", battle.SpecialBalls)), Text.Of("battleMenu.pokemon"), Text.Of("battleMenu.run") }),
         // At an end of a triple battle's side SHIFT stands where RUN does (plan 14 · B6)
@@ -237,7 +237,7 @@ internal static partial class ModernUi
                 if (battle.OnTheClock)
                 {
                     if (battle.LiveHandsRefused != null) (colors[0], colors[2]) = (Closed, Closed);
-                    if (battle.IsTrainerBattle) colors[2] = Closed;
+                    if (battle.IsTrainerBattle && !battle.OffersCalm) colors[2] = Closed;
                 }
                 for (int i = 0; i < 3; i++)
                     if (labels[i].Length > 0) Button(CommandRect(i + 1), 29, colors[i], labels[i], 28, hud.MainMenuIndex == i + 1);

@@ -82,5 +82,73 @@
         "Nu te duce noaptea în poiana călcată decât cu cineva care o cunoaște. Acolo joacă zânele, și iau ce le place."
       ]
     }
+  ],
+  "BellsRung": [
+    {
+      "en": [
+        "Pavel"
+      ],
+      "text": [
+        "Pavel"
+      ]
+    },
+    {
+      "en": [
+        "Six! Listen, the old bell's still humming under them. That's the whole chord. I haven't just stood and listened to it in years."
+      ],
+      "text": [
+        "Șase! Ascultă, clopotul cel vechi încă se mai aude pe sub ele. Ăsta e tot acordul. N-am mai stat doar să-l ascult de ani de zile."
+      ]
+    },
+    {
+      "en": [
+        "Every bird from here to the sea knows your name now. They'll say it wrong, but they know it."
+      ],
+      "text": [
+        "Acum toate păsările de aici până la mare îți știu numele. O să-l spună greșit, dar îl știu."
+      ]
+    },
+    {
+      "en": [
+        "Now we climb down. Mind the third rung. My own birds are awake, and they'd like a word with yours."
+      ],
+      "text": [
+        "Acum coborâm. Ai grijă la treapta a treia. Păsările mele s-au trezit și ar vrea o vorbă cu Pokémonii tăi."
+      ]
+    }
+  ],
+  "BellsTooLate": [
+    {
+      "en": [
+        "Somewhere below, the hum of the old bell thins out to nothing. The white birds go on circling as if nobody had asked them anything."
+      ],
+      "text": [
+        "Undeva jos, vibrația clopotului vechi se stinge de tot. Păsările albe se rotesc mai departe, de parcă nu le-ar fi întrebat nimeni nimic."
+      ]
+    },
+    {
+      "en": [
+        "Pavel"
+      ],
+      "text": [
+        "Pavel"
+      ]
+    },
+    {
+      "en": [
+        "It went quiet. It does that. Reeds and wings, they both take their own time."
+      ],
+      "text": [
+        "A tăcut. Așa face. Stuful și aripile au amândouă timpul lor."
+      ]
+    },
+    {
+      "en": [
+        "The wing's dry and the towers aren't going anywhere. Come and ask me again."
+      ],
+      "text": [
+        "Aripa e uscată, iar turnurile nu pleacă nicăieri. Vino să mă mai întrebi."
+      ]
+    }
   ]
 }

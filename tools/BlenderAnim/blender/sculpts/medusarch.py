@@ -5,7 +5,8 @@
 # risen into a tall float, a horn of deep blue that pales to lilac, sweeping up before and down to a tail behind, with a
 # ribbed sail spread in the hollow of the curve; the face is a crowned mask of steel violet round three red gems, the
 # outer two of which are its eyes (they alone shut); dark mantles hang at its sides, and under them twice Tentacruel's
-# tentacles and twice as long, navy, purple and bright violet, trail in a mass, the upper ones curled.
+# tentacles and more, thin and long, navy, purple and bright violet, hang swaying in a mass that flares to both sides, their
+# tips curled and the highest coiled right round.
 # The float runs back and bends out to the right, so that the sail's face is seen from before and from behind.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -181,43 +182,71 @@ def add_mantle(k):
     k.add("hem", tube(P, [0.012] + [0.0145] * 6 + [0.006], seg=8, per=3), RIB, "body", fuse=False, mirror=True)
 
 
+SEE, ASIDE = np.array([0.5227, -0.8525, 0]), np.array([0.8525, 0.5227, 0])   # toward the front camera, and across the picture
+
+
 def add_tentacles(k):
+    """
+    Some seventy of them, thin and long: a mass that hangs and sways, a skirt that flares out of it, and a few arms that
+    leave it high at each side; their tips curl, the outer ones right round. They spread and curl across the picture,
+    where both cameras see it.
+    """
     rs = np.random.RandomState(2073)
-    def trail(name, bone, a, r0, reach, bottom, thick, colour, end=0.0, top=0.985):
-        """One tentacle, from under the mantle at the angle a (nought at the front, toward +X), swaying as it goes."""
-        o, t = np.array([math.sin(a), -math.cos(a), 0]), np.array([math.cos(a), math.sin(a), 0])
-        drift = np.array([0.075, 0.07, 0])
-        ph, sw = rs.uniform(0, 2 * math.pi), rs.uniform(0.028, 0.048)
+    joints = {b.name: np.array(b.head_local) for b in k.arm.data.bones if b.name.startswith("tentacle")}
+
+    def curl(P, turns, size, hand):
+        """The path run on into a coil: it turns by even steps, each shorter than the last, across the picture."""
+        P = list(P); t = P[-1] - P[-2]; g = math.atan2(t[2], t @ ASIDE); deep = (t @ SEE) / np.linalg.norm(t)
+        n = max(int(round(turns * 9)), 2); step = size * 2 * math.pi / 9
+        for j in range(n):
+            g += hand * 2 * math.pi / 9 * min(1.0, 0.5 + j * 0.25)
+            e = step * (1 - 0.72 * j / 13)
+            P.append(P[-1] + (ASIDE * math.cos(g) + np.array([0, 0, math.sin(g)])) * e + SEE * (0.35 * deep * e * (1 - j / n) + 0.004))
+        return P
+
+    def strand(name, q0, reach, top, low, sway, waves, phase, thick, colour, turns=0.0, size=0.05, hand=0, bow=1.5, tip=0.4):
+        """One: from q0 (across, toward us) under the mantle to `reach` further out, down to low, swaying as it goes."""
         P = []
-        for q in np.linspace(0, 1, 7):
-            c = AX + o * (r0 + reach * (0.12 * q + 0.88 * q ** 1.7)) + drift * q ** 1.5 + t * sw * math.sin(ph + q * 7.5) * min(1, q * 2.5)
-            P.append(np.array([c[0], c[1], top + (bottom - top) * (q ** 0.95)]))
-        if end:                                                 # the tip turned up and over
-            P[-1] = P[-2] + o * 0.05 + (0, 0, -0.045)
-            P += [P[-1] + o * 0.05 + (0, 0, 0.015), P[-1] + o * 0.055 + t * 0.01 + (0, 0, 0.06), P[-1] + o * 0.018 + t * 0.012 + (0, 0, 0.075)]
+        for q in np.linspace(0, 1, 10):
+            out_ = q ** bow
+            w = sway * math.sin(phase + waves * 2 * math.pi * q) * min(1.0, 1.7 * q)
+            x, d = q0[0] + reach[0] * out_ + w, q0[1] + reach[1] * out_ + 0.6 * sway * math.cos(phase * 1.7 + waves * 2 * math.pi * q) * min(1.0, 1.7 * q)
+            P.append(AX + ASIDE * x + SEE * d + np.array([0, 0, top + (low - top) * q]))
+        if turns: P = curl(P, turns, size, hand or (1 if reach[0] > 0 else -1))
         m = len(P)
-        k.add(name, tube(P, thick * np.interp(np.linspace(0, 1, m), [0, 0.3, 0.75, 1], [1.0, 1.0, 0.8, 0.42]), seg=8, per=3), colour, bone, fuse=False, surface="skin")
-    ring = lambda i, half: 0.314 + (i + half) * 2 * math.pi / 10
-    outer = [NAVY, PURPLE, INDIGO, NAVY, PURPLE, INDIGO, NAVY, PURPLE, NAVY, BRIGHT]
-    inner = [BRIGHT, NAVY, PURPLE, INDIGO, BRIGHT, NAVY, INDIGO, BRIGHT, INDIGO, PURPLE]
-    for i in range(10):
-        a = ring(i, 0.0)
-        side = abs(math.sin(a))
-        trail(f"long{i}", f"tentacle{i}", a, 0.1, 0.19 + 0.19 * side, 0.35 + 0.13 * side + rs.uniform(-0.04, 0.04), 0.03, outer[i], end=1.0 if i in (1, 2, 5, 7, 8) else 0.0)
-        trail(f"thin{i}", f"tentacle{i}", a + 0.2, 0.09, 0.15 + 0.14 * side, 0.29 + rs.uniform(-0.05, 0.1), 0.022, inner[i])
-        b = ring(i, 0.5)
-        trail(f"deep{i}", f"tentacleB{i}", b, 0.065, 0.1 + 0.07 * abs(math.sin(b)), (0.187, 0.24, 0.215, 0.27, 0.2, 0.25, 0.225, 0.26, 0.21, 0.235)[i], 0.031, inner[i])
-        trail(f"mid{i}", f"tentacleB{i}", b - 0.25, 0.07, 0.16 + 0.08 * side, 0.32 + rs.uniform(-0.06, 0.08), 0.025, outer[(i * 3) % 10])
-    # short ones that curl under the mantle, a pale line of suckers to each
-    for i, (a, z, R, L) in enumerate(((0.85, 0.95, 0.068, 0.12), (1.95, 0.93, 0.074, 0.14))):
+        root = P[1]
+        bone = min(joints, key=lambda b: ((joints[b] - root)[:2] ** 2).sum())
+        r = thick * np.interp(np.linspace(0, 1, m), [0, 0.35, 0.75, 1], [0.95, 1.0, 0.72, tip])
+        k.add(name, tube(P, r, seg=7, per=2), colour, bone, fuse=False, surface="skin")
+
+    # the mass: three rounds of them that hang and sway, drawn off to the right as they trail, their ends at every height
+    ink = [NAVY, PURPLE, INDIGO, NAVY, BRIGHT, PURPLE, NAVY, INDIGO, PURPLE]
+    n = 0
+    for count, r0, out_, low in ((8, 0.035, 0.08, 0.02), (13, 0.075, 0.14, 0.09), (15, 0.105, 0.2, 0.2)):
+        for i in range(count):
+            a = 2 * math.pi * (i + 0.37 * (n % 3) + rs.uniform(-0.2, 0.2)) / count
+            c, d = math.cos(a), math.sin(a)
+            fall = (0.0, 0.2, 0.08, 0.3, 0.13)[n % 5]
+            strand(f"hang{n}", (r0 * c, r0 * d), (out_ * c + 0.17 - 0.3 * fall, out_ * d * 0.62), 1.0, low + fall + rs.uniform(-0.02, 0.04), rs.uniform(0.04, 0.058), rs.uniform(1.0, 1.45), rs.uniform(0, 2 * math.pi),
+                   0.0245 if n % 7 == 3 else 0.0175, ink[n % 9], turns=(0.0, 0.0, 0.3, 0.0, 0.4)[n % 5], size=0.05, hand=1 if n % 2 else -1, bow=1.6, tip=0.36)
+            n += 1
+    # the skirt: they hang with the mass, then sweep out of it to both sides, further on the right; some wind up
+    ink = [PURPLE, NAVY, INDIGO, PURPLE, BRIGHT, NAVY]
+    for s, wide in ((1, 0.46), (-1, 0.36)):
+        for i in range(9):
+            t = i / 8.0
+            d = (0.1, -0.09, 0.05, -0.05, 0.0)[i % 5]
+            strand(f"flare{s}{i}", (s * (0.075 + 0.03 * (i % 2)), d), (s * (0.14 + (wide - 0.14) * (i * 5 % 9) / 8.0), d * 1.6), 1.0, 0.2 + 0.42 * (i * 5 % 9) / 8.0 + rs.uniform(-0.05, 0.05), 0.044, 1.15 + 0.1 * (i % 3),
+                   2.1 * i + (0 if s > 0 else 1.0), 0.0185 if i % 4 else 0.025, ink[(i + (0 if s > 0 else 2)) % 6], turns=(0.25, 1.15, 0.0, 0.35, 0.0, 0.9)[i % 6], size=(0.055, 0.042, 0.05)[i % 3],
+                   hand=s * (1 if i % 3 else -1), bow=1.9, tip=0.36)
+    # the arms: out from under the mantle, high, to a coil or a loose loop
+    for i, (s, x, d, low, turns, size, col, hand) in enumerate(((1, 0.46, 0.05, 0.66, 0.35, 0.06, PURPLE, 1), (1, 0.52, -0.07, 0.5, 0.0, 0.05, INDIGO, 1), (1, 0.3, 0.1, 0.8, 1.2, 0.038, INDIGO, 1), (-1, 0.36, 0.06, 0.76, 1.1, 0.07, NAVY, 1),
+                                                                  (-1, 0.33, -0.06, 0.55, 1.4, 0.045, PURPLE, -1))):
+        strand(f"arm{i}", (s * 0.1, d), (s * x, d * 0.8), 0.99, low, 0.042, 1.0, 0.6 + 1.9 * i, 0.0215, col, turns=turns, size=size, hand=s * hand, bow=0.95, tip=0.38)
+    # short ones that curl under the mantle
+    for i, (x, d, z, size, turns, col) in enumerate(((0.2, 0.05, 0.9, 0.036, 1.3, PURPLE), (0.15, 0.13, 0.86, 0.03, 1.2, INDIGO), (0.24, -0.07, 0.94, 0.032, 1.1, INDIGO))):
         for s in (1, -1):
-            o = np.array([math.sin(a) * s, -math.cos(a), 0])
-            root = AX + o * 0.12 + (0, 0, z + 0.05)
-            c = AX + o * (0.15 + L) + (0, 0, z - 0.015)
-            bone = f"tentacle{ (1, 3)[i] if s > 0 else (8, 6)[i]}"
-            wind = [(-90 + 62 * j, R * (1 - 0.095 * j)) for j in range(8)]                  # in under and up over itself, in the plane it hangs in
-            P = [root, root * 0.45 + c * 0.55 + (0, 0, -R * 0.75)] + [c + o * r * math.cos(math.radians(d)) + (0, 0, r * math.sin(math.radians(d))) for d, r in wind]
-            k.add(f"curl{i}{s}", tube(P, [0.028, 0.027] + [0.025 - 0.0019 * j for j in range(8)], seg=8, per=4), PURPLE if i % 2 else INDIGO, bone, fuse=False, surface="skin")
+            strand(f"curl{i}{s}", (s * 0.09, d), (s * (x - 0.09), 0.0), 1.02, z, 0.0, 0.0, 0.0, 0.02, col, turns=turns, size=size, hand=s, bow=0.8, tip=0.42)
 
 
 def medusarch(src, out):
