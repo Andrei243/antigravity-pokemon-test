@@ -497,7 +497,7 @@ public static partial class SoundBank
                 d.Tone(0.2f, 0.6f, Wave.Sine, 906f, 742f, 0.07f, 0.1f, 1.4f, 0.5f, 5.4f, 0.014f);
                 d.Noise(0f, 0.8f, Filter.Band, 520f, 760f, 0.05f, 1.6f, 0.3f, 1.2f);
                 d.Echo(0.13f, 0.28f);
-                return Finish(d.S, 0.3f);
+                return Finish(d.S, 0.34f);
             case "contest_appeal":
                 // A rising run of four bell notes over a shimmer: the appeal made
                 d = new SoundDesign(0.7f, 0xC0A1u);
