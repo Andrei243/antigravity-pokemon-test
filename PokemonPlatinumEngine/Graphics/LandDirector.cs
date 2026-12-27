@@ -1,0 +1,276 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
+using PokemonPlatinumEngine.Battle;
+using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.OpenWorld;
+
+namespace PokemonPlatinumEngine.Graphics;
+
+/// <summary>What a shot of a battle on the land is of.</summary>
+internal enum LandSubject
+{
+    /// <summary>The whole line from behind the player's Pokémon: the menu's shot, which the player may turn.</summary>
+    Menu,
+    Own, Foe,
+    /// <summary>The player, the foe's trainer, and the player beside their Pokémon.</summary>
+    Player, Trainer, Winners,
+    /// <summary>From behind the player as they throw, and a ball lying before the foe's place.</summary>
+    Throw, Ball
+}
+
+/// <summary>A frame of a battle on the land as its director is told of it: who stands there and how big, and whether the player is choosing.</summary>
+/// <param name="OwnTall">How tall the two are drawn, giant or not, for the menu's shot.</param>
+internal readonly record struct LandMoment(BattleAnimator Anim, FxPlaces Places, float OwnTall, float FoeTall, bool Choosing, bool HasTrainer, float Seconds);
+
+/// <summary>
+/// The camera of a battle on the land (plan 50 · IP3; style guide, "A battle on the land"). <b>What</b> is filmed, and when,
+/// is the stage's own director's (<see cref="BattleCamera.Direct"/>, as Classic films it): the attacker and the cut to its
+/// target, a critical hit's punch-in, a send-out, a ball, a faint, a trainer's line. <b>From where</b> is the land's: a few
+/// ways round whoever it is, in the order they are liked, each let down onto the land, and the first that has room with
+/// nobody before them is taken (<see cref="BattleShots.First"/>); where none has, the menu's. The camera keeps to one side
+/// of the line wherever it can, so nobody changes hands from one shot to the next. GPU-free: a function of what it is told.
+/// </summary>
+internal sealed class LandDirector(BattlePlace place, OpenGround ground)
+{
+    /// <summary>How tall a person stands for a shot's sake, and how far out from their middle, metres.</summary>
+    public const double PersonTall = 1.65, PersonWide = 0.3;
+
+    /// <summary>How near a camera's move may go by somebody before it is a cut instead, metres; the furthest it is moved at all; and the furthest it is moved to an attacker, whose shot is over in a quarter of a second.</summary>
+    public const double MoveClear = 0.6, MostMove = 5, MostToAnAttacker = 1.2;
+
+    /// <summary>How quickly the menu's camera comes back from where the player turned it, once they have chosen, a second.</summary>
+    private const double TurnsBack = 7;
+
+    // The ways round somebody, radians off the way to the other, on the camera's own side of the line; less than nought on its other side
+    private static readonly double[] FoeWays = { 0.42, 0.75, 1.1, 0.2, 1.5, -0.42, -0.75, -1.1 };
+    private static readonly double[] OwnBehind = { Math.PI - 0.85, Math.PI - 0.5, Math.PI - 1.25, 1.3, -(Math.PI - 0.85), -(Math.PI - 1.25) };
+    private static readonly double[] OwnBefore = { 0.95, 1.35, 0.6, 1.7, -0.95, -1.35, Math.PI - 0.85 };
+    private static readonly double[] PersonBefore = { 0.5, 0.2, 0.9, -0.3, -0.7, 1.3 };
+
+    /// <summary>What is filmed now, by the stage's name for it, and of whom.</summary>
+    public ShotKind Kind { get; private set; } = ShotKind.Intro;
+    public LandSubject Subject { get; private set; }
+
+    /// <summary>The camera as it stands, moved toward <see cref="Wanted"/> or cut to it.</summary>
+    public BattleShot Current { get; private set; }
+    public BattleShot Wanted { get; private set; }
+
+    /// <summary>How far the player has turned the menu's shot, radians to the right and higher (decision 6).</summary>
+    public double Yaw { get; private set; }
+    public double Pitch { get; private set; }
+
+    /// <summary>Shots looked for, for a tool to print: how many were asked of the land, and how often none had room.</summary>
+    public int Asked { get; private set; }
+    public int NoRoom { get; private set; }
+
+    private bool begun, chosen;
+    private EffectCue? lastCue, shotCue;
+    private (ShotKind Kind, LandSubject Subject, float Tall, float Other)? shotOf;
+    private BattleShot shotKept;
+    private (float Own, float Foe, double Yaw, double Pitch)? menuOf;
+    private BattleShot menuKept;
+
+    /// <summary>The menu's camera turned by the player's hand: kept until they have chosen.</summary>
+    public void Turn(double yaw, double pitch)
+    {
+        Yaw = OrbitCamera.Angle(Yaw + yaw);
+        Pitch = Math.Clamp(Pitch + pitch, -0.6, 1.0);
+    }
+
+    /// <summary>The menu's shot for two heights, not turned.</summary>
+    public BattleShot Menu(float own, float foe) => BattleShots.MenuAt(place, ground, own, foe);
+
+    private BattleShot MenuNow(float own, float foe)
+    {
+        var key = (own, foe, Yaw, Pitch);
+        if (menuOf != key) (menuOf, menuKept) = (key, BattleShots.MenuAt(place, ground, own, foe, Yaw, Pitch));
+        return menuKept;
+    }
+
+    /// <summary>A frame of the camera.</summary>
+    public BattleShot Update(in LandMoment m)
+    {
+        if (m.Choosing) chosen = true;
+        else if (Yaw != 0 || Pitch != 0)
+        {
+            double left = Math.Exp(-TurnsBack * Math.Max(0, m.Seconds));
+            (Yaw, Pitch) = Math.Abs(Yaw) + Math.Abs(Pitch) < 0.01 ? (0, 0) : (Yaw * left, Pitch * left);
+        }
+        var (kind, subject, cue) = What(m.Anim, m.Places, m.Choosing, m.HasTrainer, chosen);
+        var shot = MenuNow(m.OwnTall, m.FoeTall);
+        if (subject != LandSubject.Menu)
+        {
+            var side = subject is LandSubject.Own or LandSubject.Winners ? BattleSide.Player : BattleSide.Enemy;
+            var key = (kind, subject, m.Places.Height(side, 0), m.Places.Height(side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player, 0));
+            if (shotOf != key || !ReferenceEquals(shotCue, cue))
+            {
+                (shotOf, shotCue) = (key, cue);
+                Asked++;
+                if (BattleShots.First(ground, place.Height, place.Houses, Ways(kind, subject, m.Places), Others(subject, m)) is { } found) shotKept = found;
+                else
+                {
+                    NoRoom++;
+                    shotKept = shot;
+                }
+            }
+            shot = shotKept;
+        }
+        else (shotOf, shotCue) = (null, null);
+
+        bool cut = !begun || kind != Kind && kind is (ShotKind.Critical or ShotKind.Punch)
+            || cue != null && ReferenceEquals(cue, lastCue) && subject != Subject
+            || (Wanted.Eye - shot.Eye).Length > 1e-6 && CutsTo(shot, m, kind is ShotKind.Attacker or ShotKind.Push && kind != Kind ? MostToAnAttacker : MostMove);
+        Current = cut ? shot : Eased(Current, shot, 1 - Math.Exp(-Math.Max(0, m.Seconds) / BattleCamera.Smoothing));
+        (begun, Kind, Subject, Wanted, lastCue) = (true, kind, subject, shot, cue);
+        return Current;
+    }
+
+    /// <summary>The camera put somewhere at once (the end of the way in): it goes on from there.</summary>
+    public void Put(BattleShot shot)
+    {
+        Current = Wanted = shot;
+        begun = true;
+    }
+
+    private BattleShot Eased(BattleShot from, BattleShot to, double t)
+    {
+        if ((to.Eye - from.Eye).Length < 1e-4 && (to.Target - from.Target).Length < 1e-4) return to;
+        var eye = from.Eye + (to.Eye - from.Eye) * t;
+        // (a straight way between two places goes through the hump between them)
+        eye = eye with { Y = Math.Max(eye.Y, place.Height(eye.X, eye.Z) + BattleShots.OverLand * 0.7) };
+        return new BattleShot(eye, from.Target + (to.Target - from.Target) * t, from.Lens + (to.Lens - from.Lens) * t);
+    }
+
+    // Whether the way to a shot is a cut: too far, through the land or a wall, or by somebody's face
+    private bool CutsTo(BattleShot to, in LandMoment m, double most)
+    {
+        var way = to.Eye - Current.Eye;
+        double far = way.Length;
+        if (far < 0.05) return false;
+        if (far > most || ground.Raycast(Current.Eye, way * (1 / far), far) != null) return true;
+        foreach (var body in Bodies(m)) if (BattleShots.PastSomebody(Current.Eye, to.Eye, body.Body) < MoveClear) return true;
+        return false;
+    }
+
+    // ------------------------------------------------------------------ what is filmed
+
+    /// <summary>What is filmed now and of whom: the stage's director's word, read for the land.</summary>
+    /// <param name="chosen">Whether the player has had a menu yet: until then the camera that swung in stays as their first Pokémon comes out before it.</param>
+    public static (ShotKind Kind, LandSubject Subject, EffectCue? Cue) What(BattleAnimator anim, FxPlaces places, bool choosing, bool hasTrainer, bool chosen)
+    {
+        var (_, kind, cue) = BattleCamera.Direct(anim, places, choosing, CameraManners.Classic);
+        static LandSubject Of(BattleSide side) => side == BattleSide.Player ? LandSubject.Own : LandSubject.Foe;
+        switch (kind)
+        {
+            case ShotKind.Attacker or ShotKind.Self or ShotKind.Push when cue != null:
+                return (kind, Of(cue.FromSide), cue);
+            case ShotKind.Target or ShotKind.Critical or ShotKind.Punch or ShotKind.Orbit or ShotKind.React when cue != null:
+                return (kind, Of(cue.ToSide), cue);
+            case ShotKind.Follow or ShotKind.MaxMove when cue != null:
+                // (what flies is left to cross the land: from its user, then on whom it lands)
+                return cue.ShownAge < BattleCamera.CutTime ? (ShotKind.Attacker, Of(cue.FromSide), cue) : (ShotKind.Target, Of(cue.ToSide), cue);
+            case ShotKind.Giant when cue != null:
+                return (kind, Of(cue.ToSide), cue);
+            case ShotKind.Throw:
+                return (kind, LandSubject.Throw, null);
+            case ShotKind.Ball:
+                return (kind, LandSubject.Foe, null);
+            case ShotKind.BallClose:
+                return (kind, LandSubject.Ball, null);
+            case ShotKind.Trainer when hasTrainer:
+                return (kind, LandSubject.Trainer, null);
+            case ShotKind.SendOut:
+                bool foes = anim[BattleSide.Enemy, 0].SendOutAge is >= 0f and < BattleAnimator.SendOutTime - 0.1f;
+                if (foes) return (kind, LandSubject.Foe, null);
+                return chosen ? (kind, LandSubject.Own, null) : (ShotKind.Overview, LandSubject.Menu, null);
+            case ShotKind.Faint:
+                bool own = anim[BattleSide.Player, 0] is { FaintAge: >= 0f, FaintDelay: <= 0f };
+                return (kind, own ? LandSubject.Own : LandSubject.Foe, null);
+        }
+        if (choosing) return (ShotKind.Overview, LandSubject.Menu, null);
+        // The battle over, as its lines are read
+        if (anim.ClosingAge >= 0f)
+            switch (anim.Closing!.Value.Kind)
+            {
+                case BattleClosing.Won: return (ShotKind.Closing, anim[BattleSide.Player, 0].Present ? LandSubject.Winners : LandSubject.Player, null);
+                case BattleClosing.Lost: return (ShotKind.Closing, LandSubject.Player, null);
+                case BattleClosing.Caught when anim.Ball != null: return (ShotKind.BallClose, LandSubject.Ball, null);
+            }
+        // Whoever has a band of their own is met face to face as it opens, until their first Pokémon is out
+        if (hasTrainer && anim.BossBattle && !chosen && anim.EnemyTrainer != null && anim.EnemyTrainerExit < 0f && !anim[BattleSide.Enemy, 0].Present)
+            return (ShotKind.Opening, LandSubject.Trainer, null);
+        return (ShotKind.Overview, LandSubject.Menu, null);
+    }
+
+    // ------------------------------------------------------------------ from where
+
+    /// <summary>How much of the picture's height somebody is given, metres: so many times their own height, and less of it the taller they are.</summary>
+    public static double FrameOf(double tall, double wide, double times) =>
+        Math.Max(Math.Min(Math.Max(tall, 0.7) * times, tall * (times * 0.5) + 1.2 * times), wide * 2.1);
+
+    /// <summary>How far down a shot of somebody looks, radians: further on the small, whom the grass would hide.</summary>
+    public static double LiftOf(double tall) => 0.14 + 0.12 * Math.Clamp((1.2 - tall) / 0.6, 0, 1);
+
+    private OpenVec Aside => new OpenVec(-place.Way.Z, 0, place.Way.X) * place.CameraSide;
+
+    private static OpenVec On(OpenVec at, BattlePlace place) => at with { Y = place.Height(at.X, at.Z) };
+
+    private IEnumerable<BattleShot> Ways(ShotKind kind, LandSubject subject, FxPlaces places)
+    {
+        var own = On(place.Own, place);
+        var foe = On(place.Foe, place);
+        var player = On(place.Trainer, place);
+        var way = place.Way;
+        var back = way * -1;
+        double times = kind switch { ShotKind.Critical or ShotKind.Punch => 2.1, ShotKind.SendOut or ShotKind.Faint or ShotKind.Giant => 3.4, ShotKind.Self => 2.8, _ => 3.0 };
+        double Tall(BattleSide side) => places.Height(side, 0);
+        double Wide(BattleSide side) => places.HalfWidth(side, 0);
+        switch (subject)
+        {
+            case LandSubject.Foe:
+                return FoeWays.Select(a => BattleShots.Close(foe, Tall(BattleSide.Enemy), back, Aside, a, FrameOf(Tall(BattleSide.Enemy), Wide(BattleSide.Enemy), times), LiftOf(Tall(BattleSide.Enemy))));
+            case LandSubject.Own:
+                bool behind = kind is ShotKind.Attacker or ShotKind.Push or ShotKind.SendOut;
+                return (behind ? OwnBehind : OwnBefore).Select(a => BattleShots.Close(own, Tall(BattleSide.Player), way, Aside, a, FrameOf(Tall(BattleSide.Player), Wide(BattleSide.Player), times), LiftOf(Tall(BattleSide.Player))));
+            case LandSubject.Trainer:
+                return PersonBefore.Select(a => BattleShots.Close(On(place.FoeTrainer, place), PersonTall, back, Aside, a, PersonTall * 1.6, 0.08, 0.66));
+            case LandSubject.Player:
+                return PersonBefore.Select(a => BattleShots.Close(player, PersonTall, way, Aside, a, PersonTall * 1.7, 0.1, 0.62));
+            case LandSubject.Winners:
+            {
+                var between = (own + player) * 0.5;
+                double tall = Math.Max(PersonTall, Tall(BattleSide.Player)), apart = (own - player).Length + Wide(BattleSide.Player) + PersonWide;
+                return PersonBefore.Select(a => BattleShots.Close(between, tall, way, Aside, a, Math.Max(tall * 2.1, apart * 1.35), 0.14, 0.42));
+            }
+            case LandSubject.Ball:
+                return FoeWays.Select(a => BattleShots.Close(foe, 0.4, back, Aside, a, 1.5, 0.24, 0.3));
+            default:
+            {
+                // Over the thrower's shoulder, the foe and the ball's whole way before it
+                var at = foe + new OpenVec(0, Math.Min(Tall(BattleSide.Enemy) * 0.45, 1.8), 0);
+                return new[] { 0.85, -0.85, 1.5, -1.5 }.Select(off => new BattleShot(player - way * 2.5 + Aside * off + new OpenVec(0, 1.95, 0), at, 42));
+            }
+        }
+    }
+
+    /// <summary>Everybody who stands there, and who they are to a shot.</summary>
+    private IEnumerable<(LandSubject Who, BattleBody Body)> Bodies(LandMoment m)
+    {
+        BattleBody Of(BattleSide side, OpenVec at) => new(On(at, place), m.Places.Height(side, 0), m.Places.HalfWidth(side, 0));
+        if (m.Anim[BattleSide.Player, 0].Present) yield return (LandSubject.Own, Of(BattleSide.Player, place.Own));
+        if (m.Anim[BattleSide.Enemy, 0].Present) yield return (LandSubject.Foe, Of(BattleSide.Enemy, place.Foe));
+        yield return (LandSubject.Player, new BattleBody(On(place.Trainer, place), PersonTall, PersonWide));
+        if (m.HasTrainer) yield return (LandSubject.Trainer, new BattleBody(On(place.FoeTrainer, place), PersonTall, PersonWide));
+    }
+
+    // (over the thrower's shoulder the thrower may stand at the picture's edge; nobody else is ever before a shot)
+    private List<BattleBody> Others(LandSubject subject, LandMoment m) =>
+        Bodies(m).Where(b => b.Who != subject && subject switch
+        {
+            LandSubject.Winners => b.Who is not (LandSubject.Own or LandSubject.Player),
+            LandSubject.Throw or LandSubject.Ball => b.Who != LandSubject.Foe,
+            _ => true
+        }).Select(b => b.Body).ToList();
+}

@@ -62,6 +62,7 @@ public partial class GameEngine
             }
             frame = CameraSteering.Buttons(frame, mouse, flow.State == GameState.Overworld && !ScriptRunning ? GameAction.Menu : GameAction.Cancel);
         }
+        TurnTheLandCameraByHand(frame);
         if (turns && SteersByTheCamera && InputManager.ReadRightStick() is var stick && stick != Vector2.Zero)
             openCamera.Look(stick.X * StickTurn * frame.Dt, stick.Y * StickTip * frame.Dt);
         return CameraSteering.Turn(frame, OpenStickYaw);

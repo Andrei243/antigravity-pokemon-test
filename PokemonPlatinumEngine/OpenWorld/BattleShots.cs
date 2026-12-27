@@ -6,9 +6,13 @@ namespace PokemonPlatinumEngine.OpenWorld;
 /// <summary>A camera's shot in an open map: where it stands, what it looks at, metres, and its lens in degrees.</summary>
 public readonly record struct BattleShot(OpenVec Eye, OpenVec Target, double Lens);
 
+/// <summary>Somebody who may stand before the camera: their feet, how tall they are and how far out from their middle, metres.</summary>
+public readonly record struct BattleBody(OpenVec Feet, double Tall, double Wide);
+
 /// <summary>
-/// The shots of a battle on the land (plan 50 · IP2; IP3 makes the director's of them): the menu's, from behind the
-/// player's Pokémon over one shoulder, and the one from the side. Worked out from the two places and the two heights and
+/// The shots of a battle on the land (plan 50 · IP2, IP3): the menu's, from behind the
+/// player's Pokémon over one shoulder, the one from the side, and the close ones the director
+/// (<c>LandDirector</c>) chooses among. Worked out from the two places and the two heights and
 /// then let down onto the land. The finder (<see cref="BattleGround"/>) asks for these very shots, so a place it gives is
 /// one the camera has room at. GPU-free, no clock: a function of what is asked.
 /// </summary>
@@ -38,11 +42,153 @@ public static class BattleShots
     {
         var (way, right, half) = LineOf(own, foe);
         var pivot = MenuPivot(own, foe, ownTall);
-        double back = half + 2.9 + 1.45 * ownTall, over = 1.15 + 0.6 * ownTall, off = (0.95 + 0.3 * ownTall) * side;
+        double pull = PullBack(ownTall, foeTall, half);
+        double back = MenuBack(ownTall, half) + pull, over = MenuOver(ownTall) + pull * PullRise, off = (0.95 + 0.3 * ownTall) * side;
         // (along the slope the two stand on, up it or down it, so that both are where they are on level ground)
         double falls = (foe.Y - own.Y) / (half * 2) * back;
         var eye = pivot - way * back + right * off + new OpenVec(0, over - falls, 0);
         return new BattleShot(eye, pivot + new OpenVec(0, 0.2 * foeTall - 0.35, 0), MenuLens);
+    }
+
+    // How far behind what it is swung about and how far over it the menu's camera stands, before a very large foe has it go further
+    private static double MenuBack(double ownTall, double half) => half + 2.9 + 1.45 * ownTall;
+    private static double MenuOver(double ownTall) => 1.15 + 0.6 * ownTall;
+
+    /// <summary>
+    /// The user's word of 2026-12-27: for a very large foe the camera goes further back, and nobody is made smaller. From
+    /// <see cref="PullFrom"/> metres on, whole at <see cref="PullWhole"/>, the menu's camera goes back until the foe's head is
+    /// under its own box, <see cref="HeadUnder"/> of the way down the picture, by no more than <see cref="MostPull"/> metres,
+    /// rising <see cref="PullRise"/> to the metre.
+    /// </summary>
+    public const double PullFrom = 2.4, PullWhole = 3.2, HeadUnder = 0.235, MostPull = 11, PullRise = 0.12;
+
+    /// <summary>How much further back the menu's camera stands for a foe's height, metres: nought for all but the very large.</summary>
+    public static double PullBack(double ownTall, double foeTall, double half)
+    {
+        if (foeTall <= PullFrom) return 0;
+        double pull = 0;
+        while (pull < MostPull && HeadAt(ownTall, foeTall, half, pull) < HeadUnder) pull += 0.25;
+        return pull * Math.Min(1, (foeTall - PullFrom) / (PullWhole - PullFrom));
+    }
+
+    /// <summary>How far down the picture the foe's head stands in the menu's shot on level ground, the camera pulled back by so much (0 the top, 1 the foot).</summary>
+    public static double HeadAt(double ownTall, double foeTall, double half, double pull)
+    {
+        double pivot = 0.35 * ownTall + 0.2, eye = pivot + MenuOver(ownTall) + pull * PullRise, back = MenuBack(ownTall, half) + pull;
+        double down = Math.Atan((eye - (pivot + 0.2 * foeTall - 0.35)) / back), up = Math.Atan((foeTall - eye) / (back + half * 2 * (1 - 0.42)));
+        return 0.5 - 0.5 * Math.Tan(up + down) / Math.Tan(MenuLens * Math.PI / 360);
+    }
+
+    /// <summary>
+    /// The menu's shot turned round the middle between the two (decision 6: the player's own hand, at the menu alone), radians
+    /// to the right from above and radians higher. As it turns it comes to look at that middle, so both stay in it; not
+    /// turned, it is the menu's shot to the bit.
+    /// </summary>
+    public static BattleShot Turned(BattleShot menu, OpenVec own, OpenVec foe, double yaw, double pitch)
+    {
+        if (yaw == 0 && pitch == 0) return menu;
+        var middle = TurnedAbout(own, foe);
+        var arm = menu.Eye - middle;
+        double flat = Math.Sqrt(arm.X * arm.X + arm.Z * arm.Z), far = arm.Length;
+        double around = Math.Atan2(arm.X, arm.Z) + yaw, up = Math.Clamp(Math.Atan2(arm.Y, flat) + pitch, LowestTurn, HighestTurn);
+        var eye = middle + new OpenVec(Math.Sin(around) * Math.Cos(up), Math.Sin(up), Math.Cos(around) * Math.Cos(up)) * far;
+        double share = Math.Min(1, (Math.Abs(yaw) + Math.Abs(pitch)) / 0.7);
+        return menu with { Eye = eye, Target = menu.Target + (middle - menu.Target) * (share * share * (3 - 2 * share)) };
+    }
+
+    /// <summary>How low and how high the player may turn the menu's camera, radians over the middle it looks at.</summary>
+    public const double LowestTurn = 0.05, HighestTurn = 0.75;
+
+    /// <summary>What the menu's shot is turned about: a little over the ground half way between the two.</summary>
+    public static OpenVec TurnedAbout(OpenVec own, OpenVec foe) => (own + foe) * 0.5 + new OpenVec(0, 0.6, 0);
+
+    /// <summary>The nearest a close shot stands to the middle of what it looks at, metres.</summary>
+    public const double Nearest = 2.3;
+
+    /// <summary>
+    /// A close shot of somebody: <paramref name="frame"/> metres from the top of the picture to its foot at them, from
+    /// <paramref name="angle"/> radians off the way they face (<paramref name="toward"/>, a unit along the ground) round
+    /// toward <paramref name="aside"/> (a unit across it), looking down by <paramref name="lift"/> at <paramref name="aim"/>
+    /// of their height.
+    /// </summary>
+    public static BattleShot Close(OpenVec feet, double tall, OpenVec toward, OpenVec aside, double angle, double frame, double lift = 0.14, double aim = 0.5)
+    {
+        var from = toward * Math.Cos(angle) + aside * Math.Sin(angle);
+        var focus = feet + new OpenVec(0, tall * aim, 0);
+        double far = Math.Max(Nearest, frame / (2 * Math.Tan(SideLens * Math.PI / 360)));
+        return new BattleShot(focus + from * (far * Math.Cos(lift)) + new OpenVec(0, far * Math.Sin(lift), 0), focus, SideLens);
+    }
+
+    /// <summary>How near the camera's way to what it looks at goes by somebody, metres from their edge: less than nought is through them.</summary>
+    public static double PastSomebody(OpenVec eye, OpenVec target, BattleBody body)
+    {
+        double least = double.PositiveInfinity;
+        for (int i = 0; i <= 24; i++)
+        {
+            var at = eye + (target - eye) * (i / 24.0);
+            double dx = at.X - body.Feet.X, dz = at.Z - body.Feet.Z, over = Math.Max(0, Math.Max(body.Feet.Y - at.Y, at.Y - body.Feet.Y - body.Tall));
+            least = Math.Min(least, Math.Sqrt(dx * dx + dz * dz + over * over) - body.Wide);
+        }
+        return least;
+    }
+
+    /// <summary>How much of a close shot's way must be clear for it to be taken at once, and the least one is ever taken with; how far off its way anybody else must be, metres.</summary>
+    public const double RoomEnough = 0.8, RoomAtLeast = 0.45, OffSomebody = 0.12;
+
+    /// <summary>
+    /// The first of the shots wanted that has room on the land with nobody before what it looks at, let down there
+    /// (<see cref="LetDown"/>); where none has, the one with the most; null where even that is held in under
+    /// <see cref="RoomAtLeast"/> or looks through somebody, and the menu's shot is the answer.
+    /// </summary>
+    public static BattleShot? First(OpenGround ground, Func<double, double, double> land, IReadOnlyList<OpenBox> houses, IEnumerable<BattleShot> wanted, IReadOnlyList<BattleBody> others)
+    {
+        BattleShot? best = null;
+        double most = RoomAtLeast;
+        foreach (var shot in wanted)
+        {
+            var (stands, clear) = LetDown(ground, land, houses, shot, shot.Target);
+            bool through = false;
+            foreach (var body in others) through |= PastSomebody(stands.Eye, stands.Target, body) < OffSomebody;
+            if (through) continue;
+            if (clear >= RoomEnough) return stands;
+            if (clear > most) (best, most) = (stands, clear);
+        }
+        return best;
+    }
+
+    /// <summary>
+    /// A move of the camera from one shot to another a share of the way (0 to 1): round <paramref name="about"/>, the
+    /// shorter way, its distance, its height and its lens with it, so that a camera behind somebody swings round and never
+    /// goes through the middle. The two shots themselves, to the bit, at its ends.
+    /// </summary>
+    public static BattleShot Swing(BattleShot from, BattleShot to, OpenVec about, double share)
+    {
+        if (share <= 0) return from;
+        if (share >= 1) return to;
+        double ax = from.Eye.X - about.X, az = from.Eye.Z - about.Z, bx = to.Eye.X - about.X, bz = to.Eye.Z - about.Z;
+        double near = Math.Sqrt(ax * ax + az * az), far = Math.Sqrt(bx * bx + bz * bz);
+        double begins = near < 1e-6 ? Math.Atan2(bx, bz) : Math.Atan2(ax, az), turns = far < 1e-6 || near < 1e-6 ? 0 : OrbitCamera.Angle(Math.Atan2(bx, bz) - begins);
+        double at = begins + turns * share, out_ = near + (far - near) * share;
+        return new BattleShot(new OpenVec(about.X + Math.Sin(at) * out_, from.Eye.Y + (to.Eye.Y - from.Eye.Y) * share, about.Z + Math.Cos(at) * out_),
+            from.Target + (to.Target - from.Target) * share, from.Lens + (to.Lens - from.Lens) * share);
+    }
+
+    /// <summary>Whether a swing (<see cref="Swing"/>) goes through nothing: no wall or land between one place of it and the next, and no building it was not beside as it began.</summary>
+    public static bool SwingIsClear(OpenGround ground, IReadOnlyList<OpenBox> houses, BattleShot from, BattleShot to, OpenVec about)
+    {
+        const int Steps = 16;
+        var last = from.Eye;
+        for (int i = 1; i <= Steps; i++)
+        {
+            var at = Swing(from, to, about, i / (double)Steps).Eye;
+            var way = at - last;
+            double far = way.Length;
+            if (far > 1e-6 && ground.Raycast(last, way * (1 / far), far) != null) return false;
+            foreach (var house in houses)
+                if (at.X > house.Min.MetresX && at.X < house.Max.MetresX && at.Z > house.Min.MetresZ && at.Z < house.Max.MetresZ && at.Y > house.Min.MetresY && at.Y < house.Max.MetresY) return false;
+            last = at;
+        }
+        return true;
     }
 
     /// <summary>The shot from a side of the line, both Pokémon whole in it.</summary>
@@ -105,9 +251,13 @@ public static class BattleShots
 
     private static OpenVec Over(Func<double, double, double> land, OpenVec eye, double by) => eye with { Y = Math.Max(eye.Y, land(eye.X, eye.Z) + by) };
 
-    /// <summary>The menu's shot at a place for two heights, let down onto the land there.</summary>
-    public static BattleShot MenuAt(BattlePlace place, OpenGround ground, double ownTall, double foeTall) =>
-        LetDown(ground, place.Height, place.Houses, Menu(place.Own, place.Foe, ownTall, foeTall, place.CameraSide), MenuPivot(place.Own, place.Foe, ownTall)).Shot;
+    /// <summary>The menu's shot at a place for two heights, let down onto the land there; turned by the player's hand where it is.</summary>
+    public static BattleShot MenuAt(BattlePlace place, OpenGround ground, double ownTall, double foeTall, double yaw = 0, double pitch = 0)
+    {
+        var shot = Menu(place.Own, place.Foe, ownTall, foeTall, place.CameraSide);
+        if (yaw == 0 && pitch == 0) return LetDown(ground, place.Height, place.Houses, shot, MenuPivot(place.Own, place.Foe, ownTall)).Shot;
+        return LetDown(ground, place.Height, place.Houses, Turned(shot, place.Own, place.Foe, yaw, pitch), TurnedAbout(place.Own, place.Foe)).Shot;
+    }
 
     /// <summary>The shot from the side at a place, from the side that has room.</summary>
     public static BattleShot SideAt(BattlePlace place, OpenGround ground, double ownTall, double foeTall)

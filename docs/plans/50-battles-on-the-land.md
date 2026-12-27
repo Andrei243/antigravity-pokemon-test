@@ -24,7 +24,7 @@ Written 2026-12-26 at the user's request, before any session: "for these 3D zone
 Each has a recommended answer first. IP0 is a prototype made so that 2, 3, 4 and 6 are answered from pictures and a short film.
 
 1. **Turn-based or in real time.** *Recommended:* **turn-based**, exactly today's rules, menus and HP boxes over the land. Real time stays the Lumiose era's (plan 49). The alternative is real time here too, once plan 49 is played and liked; nothing in this plan stands in its way.
-2. **How big the Pokémon are.** *Recommended:* **their size in the field**, which is their true size held between about 0.6 m and 5 m, so a Pikachu is small and a Wailord is large and neither is lost or fills the picture. The alternatives: the true size with no limits (a Joltik can't be seen), or all brought near one size, as on the stage.
+2. **How big the Pokémon are.** *Recommended:* **their size in the field**, which is their true size held between about 0.6 m and 5 m, so a Pikachu is small and a Wailord is large and neither is lost or fills the picture. The alternatives: the true size with no limits (a Joltik can't be seen), or all brought near one size, as on the stage. **Settled further by the user, 2026-12-27, from IP2's Wailord** (5 m tall, it filled the top of the picture behind the boxes): **for a very large Pokémon the camera goes further back; the limit stays 5 m.** Built in IP3.
 3. **Where the player stands.** *Recommended:* **the trainer stays in the picture**, some metres behind and beside their Pokémon, and turns, points and throws the ball from there. The rules' player never moves from the spot; the picture's walks back a few steps and returns at the end.
 4. **The way in.** *Recommended:* a wild Pokémon: **no curtain at all**, the camera swings round in under a second while the ball flies. A trainer: the same, with their line first. A Gym Leader, a rival, the League: **the band plays over the land** as now and opens on the same place. The alternative keeps the curtain and only opens on the land.
 5. **Who else is about.** *Recommended:* **the world holds still for the rules** (nobody moves in the save or the recording) **and lives in the picture**: grass, birds, clouds and water go on, passers-by keep at a distance and turn to look, and wild Pokémon near the battle draw back. The alternative freezes everything.
@@ -179,13 +179,45 @@ For the sessions after it:
 - **IP12**: passers-by and wild Pokémon who would stand in the battle are left out of the picture; whoever is set on the map (`Standing`) the finder already keeps clear of.
 - A very large foe (Wailord at 5 m tall) fills the top of the picture and stands behind the boxes: decision 2's upper bound may want to come down, or the camera go further back for it.
 
+## IP3 as built (2026-12-27)
+
+The camera has a director, the ways in and out have no curtain, and photo mode works on the land; all of it behind the same tool's switch (the harness's `land`, `ld60` to `ld78`; `Modes/LandWays.cs`).
+
+- **What is filmed is the stage's director's word, from where is the land's** (`Graphics/LandDirector.cs`, GPU-free). `BattleCamera.Direct` is asked as Classic films, and only its kind and its cue are taken: the attacker, the cut to the target, a critical hit, a send-out, a ball, a faint, a trainer's line. For each there are a few ways round whoever it is of, in the order they are liked, kept to the menu camera's side of the line; each is let down onto the land and the first with four fifths of its way clear and nobody before it is taken (`BattleShots.First`), or the best there is, or the menu's. The camera is moved up to 5 m and cuts further off, by somebody's face or through a wall. An attacker is cut to: its shot is over in a quarter of a second.
+- **The regions' manners (plan 45) are not on the land**: Paldea's and Galar's cycles at the menu would fight the player's hand. A question below.
+- **The very large** (the user's decision): from 2.4 m on, whole at 3.2 m, the menu's camera goes back until the foe's head is under its own box, up to 11 m, which the finder asks room for with the rest of the shot. Pikachu against Wailord: 9 m. Up to 2.4 m nothing moved.
+- **No curtain** (decision 4). The transition itself is the game's own: it takes the frames it always took, makes the battle at its middle and hands the field back at its end; only what is drawn over it is other. So **a battle takes the same time to the frame with the switch on or off**, and the switch can go on being nothing to the rules, a recording or a replay. On the way in the camera swings round the two in 0.9 s while the player and the foe (or its trainer) walk to their places, the finder being asked as the way begins. The models are asked for as the way begins too, but the battle still waits at its middle for any not made yet, as it always did behind the curtain: a species never met yet may hold the picture there for a moment, which no shot can show. On the way out (0.8 s) the player's Pokémon goes back into its ball, or the ball it was caught in comes to the hand, and the player walks back to where they stood as the camera goes home behind them. Where a house stands in the camera's way it is a cut.
+- **The band** (a Leader's, the Elite Four's, a Champion's) and a legendary's way play over the land as they were and open on it; whoever has a band is seen face to face until their first Pokémon is out. The foe's trainer walks back to where they stood too. A loss closes to the dark, as does an evolution, and REDUCE MOTION keeps the curtain.
+- **Decision 6**: the right stick turns the menu's camera all round the two and up and down, and so do the shoulders at the commands (the move cards have them for the mask and the tale); read by the window, never in a frame the rules are handed. Let go of once the player has chosen. The mouse is the menus' in a battle and turns nothing.
+- **Running** is running: the line read, the player goes off past the camera, their Pokémon called back, and the foe looks after them and wanders off. The way out is then a cut, not a swing, since where they stood is half way to the foe.
+- **The ball** goes from the hand to the foe in 0.8 s, half a metre over the straight way and no longer over a metre; it lies on the player's side of the foe wherever the camera has gone.
+- **Photo mode**: the stage's own view, turned round the middle of the two (or whoever the shot is of), never under the land or in a wall, with its hour, its filter and its pose.
+
+**The finder's survey asked again** with the longer shot (`tools/OpenWorldBake -- battles`, seed 50): none in 0.6 % of Carpathia's places, 0.1 of the Crown Tundra's, 0.6 of Galar's (0.4 before), 0.0 of the Isle of Armor's, 0.3 of Kitakami's, 0.5 of Paldea's, 0.4 of the Terarium's (0.2 before): far under one in fifty.
+
+For the sessions after it:
+
+- **IP4**: the attacker's shot and the cut to its target were made for a lunge on the spot. A body that runs the real way wants a camera that goes with it: a value of `ShotKind` and its ways in `LandDirector.Ways`.
+- **IP5 on**: Stomp's foot and Stone Edge's stones, drawn for the stage's camera, look like nothing from the land's close shots; a mark that is a picture and not a burst must be turned to the camera.
+- **IP11**: giants are filmed as anyone is, by their size; nobody has looked.
+- **IP12**: a mount or a bike is got off at the way's middle, in full view and in one frame. Passers-by in the ground a battle keeps are gone from its first frame and back at its last.
+- **IP13**: the wild Pokémon's first line still waits for a press before the ball is thrown, so the ball does not fly while the camera swings (decision 4's words); to have it so the line must be read on by itself, which changes what the rules' clock counts, and belongs with the option.
+
+**Questions for the user**
+
+1. **A rival's band.** Decision 4 names one, but rivals have none in the game: they are met as any trainer is, and on the land with a swing. *Recommended:* leave it so.
+2. **The first line of a wild meeting** read on by itself after half a second, so that the ball flies as the camera comes round. *Recommended:* yes, with IP13's option.
+3. **The regions' manners at the menu** (Paldea's and Galar's slow cycle of shots). *Recommended:* not on the land; the player's hand has the camera there.
+
+Not looked at: a critical hit, the Elite Four's band, a legendary's way, riding or afloat on the way in, a region but Paldea. Not measured: the frame.
+
 ## Status
 
 - [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
 - [x] IP0 The prototype (the gate; built 2026-12-27, "IP0 as built"; the frame's time at 4K is still owed)
 - [x] IP1 The ground a battle stands on (2026-12-27, "IP1 as built"; its tests are written and not run yet)
 - [x] IP2 The battle on the land's picture (2026-12-27, "IP2 as built"; behind a tool's switch; its tests are written and not run yet)
-- [ ] IP3 The camera and the ways in and out
+- [x] IP3 The camera and the ways in and out (2026-12-27, "IP3 as built"; behind the tool's switch; its tests are written and not run yet)
 - [ ] IP4 The Pokémon really move
 - [ ] IP5 to IP10 Every move
 - [ ] IP11 What lasts and what is giant

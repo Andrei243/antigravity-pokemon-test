@@ -367,6 +367,8 @@ public partial class GameEngine
     /// <summary>The field's 3D scene this frame: the open map's where the player is in one, the grid's otherwise.</summary>
     private void RenderTheField()
     {
+        // On the way into a battle on the land, or out of it, the picture is the battle's (plan 50 · IP3: a tool's switch)
+        if (RenderTheWayOnTheLand()) return;
         if (flow.Open is { } open)
         {
             // The layers the console, a scenario or the harness turned on are the grid's and the open world's alike (plan 32 · OW10)
