@@ -2660,12 +2660,14 @@ Plan 46 · CP25, Ecaterina Umbrescu's trial (`Overworld/CandleWalk.cs`, `Core/Ga
 
 ### The trials in the open
 
-Plan 46 · CP21, Vasile Stâncu's round-up (`OpenWorld/FlockDrive.cs`, `Core/GameEngine.Trials.cs`). Played in the open field, nothing of it a screen of its own.
+Plan 46 · CP21 and CP22, Vasile Stâncu's round-up and Viorica Ghețaru's sledge run (`OpenWorld/FlockDrive.cs`, `OpenWorld/SledgeRide.cs`, `Core/GameEngine.Trials.cs`). Played in the open field, nothing of it a screen of its own.
 
 - **The flock** are Lanita at their own height, drawn as the field's Pokémon are; one that has just bolted has the "!" over it for half a second.
 - **The carts** are things that move ("Open world", "Things that move"): a two-wheeled hay cart of ours, oak planks on dark oak shafts, hurdled sides with a red top rail, a round load of hay and a fleece over its front, its eight-spoked wheels turning by the way it rolls, tipped by the ground between its axle and its pony; a Hutulmare between the shafts and a drover in the shepherd's look at its left shoulder.
-- **The corner** is the raid's panel (`ModernUi.TrialCount`): IN THE FOLD over home/8 in Green once all are, and TIME, Red in its last thirty seconds.
+- **The corner** is the raid's panel (`ModernUi.TrialCount`): IN THE FOLD over home/8 (GATES over passed/9 on the sledge) in Green once all are, and TIME, Red in its last thirty seconds (its last ten on the sledge).
 - **The fold** is a hurdle fence on three sides, 9 by 7.5 m, open to the square.
+- **The sledge** is a mountain sledge of ours, 1.45 m long: two bent ash runners shod in iron and curled up into horns, dark oak posts and cross-pieces, blue rails, five slats with the middle one red, and a rope from the horns to the rider's hand. The rider kneels on it as on a Surfer's back. It tips by the slope it is on and leans into its turn by up to 9°; the camera is the mount's.
+- **A gate** is two ash poles 2.2 m tall, ringed in blue and frost white, a lantern at each head: amber and alight (`Glow`) on the gate that is next, dark on every other, so the way round the cave is told by its lights.
 
 ### The choir
 

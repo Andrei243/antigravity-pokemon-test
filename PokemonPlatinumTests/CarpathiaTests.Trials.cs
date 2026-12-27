@@ -135,6 +135,37 @@ public partial class CarpathiaTests
         Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Rock"));
     }
 
+    /// <summary>Viorica's trial done, for the tests of what comes after her badge.</summary>
+    private static void RunTheSledge(StoryState story) => story.SetVar(SledgeRide.Var, SledgeRide.Done);
+
+    [Fact]
+    public void VioricaLendsHerSledgeBeforeHerBattle()
+    {
+        var story = TrialsStory();
+        var no = CoastHost(story, "Brumari_Gym");
+        no.Answers.Enqueue(1);
+        Play(no, "Brumari_Gym", "Leader", "ghetaru");
+        Assert.Equal(0, story.Var(SledgeRide.Var));
+        Assert.False(story.Has(SledgeRide.WatchesFlag));
+        Play(CoastHost(story, "Brumari_Gym"), "Brumari_Gym", "Leader", "ghetaru");
+        Assert.Equal(SledgeRide.Under, story.Var(SledgeRide.Var));
+        Assert.True(story.Has(SledgeRide.WatchesFlag));
+        Assert.False(story.HasBadge(RegionDatabase.Carpathia, "Ice"));
+        // Too late, it is asked for again
+        Play(CoastHost(story, null), SledgeRide.File, SledgeRide.LostScript);
+        Assert.Equal(0, story.Var(SledgeRide.Var));
+        Assert.False(story.Has(SledgeRide.WatchesFlag));
+        // In time: the battle and the badge, and never asked again
+        story.Set(SledgeRide.WatchesFlag);
+        Play(CoastHost(story, null), SledgeRide.File, SledgeRide.WonScript);
+        Assert.Equal(SledgeRide.Done, story.Var(SledgeRide.Var));
+        Assert.False(story.Has(SledgeRide.WatchesFlag));
+        var battle = CoastHost(story, "Brumari_Gym");
+        Play(battle, "Brumari_Gym", "Leader", "ghetaru");
+        Assert.DoesNotContain(battle.Asked, a => a.Question.Contains("sledge"));
+        Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Ice"));
+    }
+
     [Fact]
     public void EveryFaceIsStoodBeforeOnFoot()
     {

@@ -9,10 +9,12 @@ using PokemonPlatinumEngine.Overworld;
 partial class Harness
 {
     /// <summary>
-    /// Plan 46's trials in the open (not part of <c>all</c>; <c>TRIALS_PART=flock</c> runs one): Vasile's round-up (CP21)
+    /// Plan 46's trials in the open (not part of <c>all</c>; <c>TRIALS_PART=flock</c> or <c>sledge</c> runs one): Vasile's round-up (CP21)
     /// on Route 4, driven by the drive's own autopilot through the game's own frames, from the marker its script puts the
     /// player on to the script the game starts at its end: the lambs in the meadow, the first cart, the bends, the square
     /// and the fold (tr00 to tr09). It prints where the flock has come every ten seconds and how the drive ended.
+    /// Then Viorica's sledge run (CP22) the same way: the sledge at the rim, each gate as it is passed, the bone and her word
+    /// (tr20 to tr33), each gate's time and speed printed.
     /// </summary>
     public void CarpathiaTrialsMode()
     {
@@ -30,6 +32,7 @@ partial class Harness
         if (carpathia == null) { Console.WriteLine("!! no open map called Carpathia"); return; }
         string part = Environment.GetEnvironmentVariable("TRIALS_PART") ?? "";
         if (part.Length == 0 || part == "flock") TheRoundUp(carpathia);
+        if (part.Length == 0 || part == "sledge") TheSledgeRun(carpathia);
     }
 
     /// <summary>A frame of the open field steered by a trial's autopilot: the stick's tilt and the run button, as a player's.</summary>
@@ -39,6 +42,34 @@ partial class Harness
         InputManager.Feed(input.Run ? tilt with { Down = tilt.Down | ActionFrame.Press(GameAction.Run).Down } : tilt);
         Frames(frames);
         InputManager.Feed(null);
+    }
+
+    void TheSledgeRun(OpenMap carpathia)
+    {
+        if (carpathia.Marker(SledgeRide.Start) is not { } start) { Console.WriteLine($"!! no marker {SledgeRide.Start}"); return; }
+        PutInOpenMap(carpathia, start.Pos, start.Yaw);
+        game.Story.Set(SledgeRide.WatchesFlag);
+        game.Story.SetVar(SledgeRide.Var, SledgeRide.Under);
+        Frames(3);
+        if (game.Sledge is not { } ride) { Console.WriteLine("!! the sledge run never began"); return; }
+        System.Threading.Thread.Sleep(4000);
+        Frames(2);
+        Shot("tr20_the_sledge_at_the_rim");
+        int passed = 0;
+        for (int f = 0; f < 60 * (SledgeRide.Seconds + 1) && !ride.Over; f++)
+        {
+            SteeredFrames(ride.Autopilot(game.OpenField!.Player.Pos), 1);
+            if (f == 60) Shot("tr21_down_the_path");
+            if (ride.Next == passed || ride.Over) continue;
+            passed = ride.Next;
+            Console.WriteLine($"  sledge: gate {passed} at {SledgeRide.Seconds - ride.TicksLeft / (double)OpenClock.TicksPerSecond:0.0} s, {ride.Speed:0.0} m/s, lean {ride.Lean:0.00}, rise {ride.Rise:0.00}");
+            Shot($"tr{21 + passed}_gate_{passed}");
+        }
+        Console.WriteLine($"  sledge: {(ride.Won ? "in time" : "not in time")}, {ride.SecondsLeft} s left, {ride.Bumps} walls; the script now: {game.ScriptNow}");
+        Frames(30);
+        Shot("tr32_at_the_bone");
+        for (int i = 0; i < 60 && engine.ScriptRunning; i++) { InputManager.Feed(ActionFrame.Press(GameAction.Confirm)); Frames(1); InputManager.Feed(null); Frames(20); }
+        Console.WriteLine($"  sledge: afterwards on {game.Map.Name}, {SledgeRide.Var} {game.Story.Var(SledgeRide.Var)}");
     }
 
     void TheRoundUp(OpenMap carpathia)

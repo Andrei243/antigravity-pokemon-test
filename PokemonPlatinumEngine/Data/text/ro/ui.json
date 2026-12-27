@@ -2719,7 +2719,7 @@
     "hooks": "AGĂȚATE",
     "steps": "PAȘI",
     "starRaid": { "felled": "ÎNVINȘI", "count": "{felled}/{goal}", "clock": "TIMP" },
-    "trial": { "fold": "ÎN STÂNĂ" },
+    "trial": { "fold": "ÎN STÂNĂ", "gates": "PORȚI" },
     "royale": { "rank": "RANG", "points": "PUNCTE", "count": "{points}/{threshold}", "tonight": "CARTEA NOPȚII",
       "card": { "onetype": "Un singur tip", "nohit": "Nicio lovitură", "threeturns": "În trei ture" } }
   },

@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1989 | 1924 | 65 | 1 | 0 |
-| Scripts (`script:`) | 16134 | 15515 | 619 | 18 | 36 |
+| Scripts (`script:`) | 16144 | 15525 | 619 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 26585 | 25859 | 726 | 23 | 36 |
+| **All** | 26595 | 25869 | 726 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,7 +26,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1825 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 341 |
-| the game's own voice (text) | 3162 |
+| the game's own voice (text) | 3164 |
 
 ## The cast
 
@@ -302,6 +302,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `traveller` | 23 | 0 |
 | `valet` | 23 | 5 |
 | `vasile` | 23 | 0 |
+| `viorica` | 23 | 0 |
 | `class:parasol_lady (any)` | 22 | 0 |
 | `class:poke_maniac (any)` | 22 | 0 |
 | `class:pokemaniac (any)` | 22 | 0 |

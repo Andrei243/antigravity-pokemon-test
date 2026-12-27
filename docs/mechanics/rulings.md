@@ -14406,7 +14406,7 @@ again at once, and once done is never asked again; a save that holds the badge a
   whether it is the one; a no, or a wrong yes, loses nothing. `VAR_CARPATHIA_FACES` counts them (0 not asked, 1 to 4 the riddle
   being looked for, 5 all read). A pupil at the head of the ramp says how to look.
 
-## Carpathia's trials in the open (2026-12-26, plan 46 · CP21, its owed trial)
+## Carpathia's trials in the open (2026-12-26 and 27, plan 46 · CP21 and CP22, their owed trials)
 
 Our own, on the chapters' section 4; asked for, tried again and remembered as the walked ones are ("Carpathia's trials that
 are walked"). The Leader's script puts the player on the trial's marker and sets its variable to 1; the open field begins the
@@ -14426,6 +14426,18 @@ saved: a field begun or a save taken up puts a variable at 1 back to 0.
 - **All eight in the fold win.** Nothing is lost by running out of time. Everything goes by the field's ticks and a generator of the
   drive's own, never `Dice` nor a clock, so the same steps give the same drive. `FlockDrive.Autopilot` is a shepherd who knows the
   work (the harness's `trials` mode, `FlockDriveTests`).
+- **The sledge run** (Viorica Ghețaru; `OpenWorld/SledgeRide.cs`, `VAR_CARPATHIA_SLEDGE` the same way). Her sledge is ridden from
+  the doline's rim at Brumari down the path, thirty metres lower, in at the ice cave's mouth and round the giant's bone through its
+  four vaults: nine gates one after another in 45 seconds. She stands at the last with her glass (`FLAG_CARPATHIA_GHETARU_WATCHES`,
+  set as the run is taken and cleared at either end). A gate is passed within its half width and 0.8 m of its middle; one missed is
+  gone back for, and only its time is lost.
+- **How the sledge goes**: it has a heading and a speed of its own, and the body goes where they take it (`OpenBody.Sledge`, a pace
+  that stands in for a walker's; nothing else of the body knows of it). Three quarters of the slope's pull speed it, up to 14 m/s;
+  0.35 m/s² of drag and the air by the square of its speed slow it; the stick turns it toward itself, 2.9 rad/s standing and 1.5 at its
+  fastest, a turn scrubbing a little speed off; under 6.5 m/s a kicking foot speeds it by 3.2 m/s², and a stick held against its way
+  brakes it by 8. A wall met hard costs more than half its speed; one brushed, a little. No chance and no clock but the ticks.
+- **The camera** follows behind the sledge even where the stick steers by the camera (plan 32's decision 17), so a stick held to
+  the side steers the sledge to that side.
 
 ## Carpathia's capital (2026-12-12, plan 46 · CP24, its first sitting)
 
