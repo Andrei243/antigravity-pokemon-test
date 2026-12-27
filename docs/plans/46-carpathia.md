@@ -626,3 +626,5 @@ Three tracks. **Species and type** (CP1 to CP10) may start beside the waves now 
 - **Decided here** (for the user to confirm or change): **what it does**: wild Pokémon hold items as often as under Compound Eyes (20, 60 and 20 in a hundred for nothing, the common item and the rare one, in place of 45, 50 and 5), not added to Compound Eyes, out of battle and with no draw added; its **name**, the Spindle Charm (Talismanul Fusului), for the old women's spinning, the Fates' and Mărțișor's red and white thread; that it earns in place of a regional charm rather than beside one.
 
 **Approved by the user on 2026-12-01** ([ANSWERS-2026-12-01.md](decisions/ANSWERS-2026-12-01.md)): Vatra Nucului as built (CP18), the Sound type's retyping of ten moves with its consequences (CP2b), and Carpathia's sculpts so far (CP4 on). Still unjudged: the tale layers and the beast voices (CP12c).
+
+**Confirmed by the user, 2026-12-27:** the round-up and the sledge run as built.
