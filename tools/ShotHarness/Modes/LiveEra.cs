@@ -171,10 +171,10 @@ partial class Harness
         var b = LiveBegin(new[] { lucario }, LiveMade("Snorlax", 100, 52, "Splash"), null, 21, BattleArena.City, alone: true, bag: BattleCore.KeyStoneItem);
         var landings = new Live.LivePilot(17);
         // The pilot's hands, its own use of the gauge aside: what is pressed is what is shot
-        bool arms = false;
+        bool arms = false, rests = false;
         b.LiveHands = x =>
         {
-            var plays = landings.Play(x) with { Gauge = arms };
+            var plays = rests ? new Live.LiveInput { Gauge = arms } : landings.Play(x) with { Gauge = arms };
             arms = false;
             return plays;
         };
@@ -202,7 +202,7 @@ partial class Harness
         Wait("le44_mega_evolving", () => b.Anim.Cues.Any(c => c.Kind == CueKind.Mega && c.Age > 0.7f));
         Wait("le45_mega", () => Mine().Mega != null && b.LiveFighting && Mine().Share < 0.95f, () => arms = true);
         Wait("le46_force_armed", () => b.Clock.Armed == Live.LivePower.Force);
-        Wait("le47_force", () => b.Live.ActOf(LiveWho.Mine) is { Force: true } && Mid(b.Live, BattleSide.Player, 0.5f, 0.9f));
+        Wait("le47_force", () => b.Live.ActOf(LiveWho.Mine) is { Force: true } && Mid(b.Live, BattleSide.Player, 0.5f, 0.9f), () => rests = true);
         Wait("le48_mega_over", () => Mine().Mega == null && Mine().Filled < 40);
         game.State = GameState.Overworld;
     }
