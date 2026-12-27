@@ -1335,7 +1335,7 @@ public partial class GameEngine
     /// </summary>
     private bool CanSaveNow => gameStarted && flow.State == GameState.Overworld && !flow.Runner.IsRunning && !flow.Arrived
         && flow.TrainerApproach == null && flow.Fishing == null && flow.Trap == null && panelRide == null && !PuzzleHoldsField && noble == null
-        && fieldThrow == null && !TeamIsEntered;
+        && fieldThrow == null && !TeamIsEntered && !TrialUnderWay;
 
     /// <summary>Whether a warp panel has the player now, spinning before or after its carry (the playthrough bot waits it out).</summary>
     internal bool RidingAPanel => panelRide != null;
@@ -3962,6 +3962,8 @@ public partial class GameEngine
                 DrawTheCandle();
                 // A raid on a Team Star base's gate: its count and its clock (plan 34 · PD5)
                 DrawStarRaidCorner();
+                // A Leader's trial in Carpathia's open field: how far it has come and its clock (plan 46 · CP21)
+                DrawTheTrial();
                 // The Z-A Royale's rank, points and card in one of its zones by night (plan 23 · Z23)
                 DrawRoyaleCorner();
                 DrawBugContestCount();

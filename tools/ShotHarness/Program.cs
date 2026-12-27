@@ -278,6 +278,8 @@ if (mode == "capital") h.CapitalMode();
 if (mode == "ochisoara") h.OchisoaraMode();
 // Plan 46 · CP24, its third sitting: the plain east of the capital, Routes 12 and 13 and Fierbătoarea (not part of all)
 if (mode == "plain") h.PlainMode();
+// Plan 46 · CP21: the Leaders' trials in Carpathia's open field, played by their autopilots (not part of all)
+if (mode == "trials") h.CarpathiaTrialsMode();
 // Plan 46 · CP26: the rooms of the League in Voioasa's palace, the five's bands and the rival's song (not part of all)
 if (mode == "palace") h.PalaceMode();
 if (mode == "openseasons") h.OpenSeasonsMode();

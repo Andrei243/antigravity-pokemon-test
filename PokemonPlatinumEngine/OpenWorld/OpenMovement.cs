@@ -196,6 +196,13 @@ public sealed class OpenBody
         Cycling = true;
     }
 
+    /// <summary>
+    /// The pace a sledge under the body goes at, metres a second (plan 46 · CP22, <see cref="SledgeRide"/>), or null for no
+    /// sledge: the body then goes at it wherever its steering points, whatever the run button says. A walker's, a mount's
+    /// and the bike's arithmetic are untouched by it.
+    /// </summary>
+    public double? Sledge { get; set; }
+
     /// <summary>The player gets off the bike, wherever the body is: on the water, the body swims on from there as a walker would.</summary>
     public void GetOffTheBike() => Cycling = false;
 
@@ -318,7 +325,7 @@ public sealed class OpenBody
         if (steered)
         {
             double tilt = Math.Min(1, length);
-            double pace = Cycling ? (Stance == OpenStance.Swimming ? BikeWaterSpeed : input.Run ? BikeBoostSpeed : BikeSpeed)
+            double pace = Sledge is { } sledge ? sledge : Cycling ? (Stance == OpenStance.Swimming ? BikeWaterSpeed : input.Run ? BikeBoostSpeed : BikeSpeed)
                 : Stance == OpenStance.Swimming ? (Mounted ? MountSwimSpeed : SwimSpeed)
                 : Mounted ? (input.Run && (grants & MovementGrants.Dash) != 0 && Stance != OpenStance.Gliding ? SprintSpeed : TrotSpeed)
                 : input.Run ? RunSpeed : WalkSpeed;

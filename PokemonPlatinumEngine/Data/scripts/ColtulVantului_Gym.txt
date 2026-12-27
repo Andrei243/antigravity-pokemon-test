@@ -1,7 +1,8 @@
 # Colțul Vântului Gym (plan 46 · CP21): Vasile Stâncu's, the Rock gym on the high pass, a shepherd of the crags and the
-# observatory's neighbour, who argues the weather with Ilie Sorescu every morning. His trial in the open world, a
-# shepherd's round-up driving a flock up three bends of the road past the carts, is owed (the chapters' section 4); his
-# battle is here. The gyms are taken in any order (decision 8): his team is scaled to the badges the challenger holds,
+# observatory's neighbour, who argues the weather with Ilie Sorescu every morning. His trial in the open world (the
+# chapters' section 4) is a shepherd's round-up: eight lambs driven from Route 4's lower meadow up the pony road, past
+# the carts, to the fold across the square, before he battles (OpenWorld/FlockDrive.cs; VAR_CARPATHIA_FLOCK: 0 not asked,
+# 1 under way, 2 all home; its two ends are coltul_vantului.txt's). His battle is here. The gyms are taken in any order (decision 8): his team is scaled to the badges the challenger holds,
 # the first three won at 15, 22 and 29 and the fourth to the eighth at 35 to 57 (Data/world/carpathia/trainers.json:
 # carpathia_stancu_b0 to _b7). After the badge he goes up Route 5 to Baba Dochia's rock to tell her tale
 # (carpathia_route_5.txt). The lines are our own.
@@ -21,6 +22,7 @@ script Leader
   face stancu player
   speaker "Vasile"
   if badge rock goto Won
+  call Flock
   scene "Vasile"
   say "Shut the door, the wind's in a mood. I'm Vasile Stâncu. I keep sheep, I keep this gym, and I keep telling Ilie he's wrong."
   say "Up here a stone has to stand through every storm. Let's see if your Pokémon can stand through mine!"
@@ -77,3 +79,24 @@ label Rematch
   say "Steady footing, that. The pass will be here tomorrow, and so will I."
   setflag FLAG_DAILY_CARPATHIA_STANCU_REMATCH
   end
+
+
+# Vasile's trial: his lambs brought up from the lower meadow before he battles. One turned down ends the talk (`end` ends
+# the Leader's script too), and so does one taken, which goes on on the road; speaking to him again asks again
+script Flock
+  if var VAR_CARPATHIA_FLOCK >= 2 goto Done
+  speaker "Vasile"
+  say "The stones can wait. My lambs can't. Eight of them, loose in the lower meadow, and there's weather coming over that crest."
+  say "Bring them up the pony road to the fold across the square. You don't carry a lamb. You stand behind it, and it goes."
+  say "Walk at them and they walk. Run at them and they bolt. And mind the carts coming down: ponies stop for lambs, but lambs scatter for ponies."
+  ask "I'd say the rain's five minutes off. Will you fetch them up for me?"
+  if no goto Refused
+  warpto "Carpathia" flock_start
+  text "Eight lambs lift their heads out of the grass of the lower meadow. A long way above, something rumbles."
+  setvar VAR_CARPATHIA_FLOCK 1
+  end
+label Refused
+  say "Then I'll sit here and worry about them, and you can stand there and watch me do it. Tell me when you've had enough."
+  end
+label Done
+  return

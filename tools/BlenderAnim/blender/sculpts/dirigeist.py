@@ -19,7 +19,7 @@ lay_eyes = sibling("pincerex").lay_eyes
 cutout = sibling("totemsight").cutout
 caster = sibling("cerberhound").caster
 web = sibling("prismaria").web
-stream = sibling("suiseiren").stream
+stream = sibling("suiseiren_first").stream
 share = sibling("carillone").share
 smoke = sibling("hexmagistra").smoke
 

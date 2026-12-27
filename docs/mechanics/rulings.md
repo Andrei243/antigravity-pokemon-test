@@ -14313,8 +14313,8 @@ Our own; no game of the series sells or hides any of these garments.
   a straight edge.
 - **Vasile Stâncu's gym** (Rock) is a room entered by a door, as the other leaders' are, his team scaled to the badges
   held (`carpathia_stancu_b0` to `_b7`: 15, 22, 29, then 35 to 57; his ace Caprița, Capraneagra from the fourth team),
-  `givebadge rock`; his tale, Baba Dochia's, at her rock in Route 5's hollow after the badge. His open-world trial (the
-  shepherd's round-up) is owed.
+  `givebadge rock`; his tale, Baba Dochia's, at her rock in Route 5's hollow after the badge. His trial is the
+  shepherd's round-up ("Carpathia's trials in the open", below).
 - **Făt-Frumos' tale** (the chapters' I-2) is Ilie's: with one badge he leaves the observatory for the old horse's stall
   behind its dome (`FLAG_CARPATHIA_ILIE_AT_STALL`) and tells it there. The chapters have Costel give it "after the
   ridge"; nothing marks that yet, so the badge does.
@@ -14405,6 +14405,39 @@ again at once, and once done is never asked again; a save that holds the badge a
   turned to the morning, the great one over the roofs; the two others mean nothing). Coming before a face with the slate asks
   whether it is the one; a no, or a wrong yes, loses nothing. `VAR_CARPATHIA_FACES` counts them (0 not asked, 1 to 4 the riddle
   being looked for, 5 all read). A pupil at the head of the ramp says how to look.
+
+## Carpathia's trials in the open (2026-12-26 and 27, plan 46 · CP21 and CP22, their owed trials)
+
+Our own, on the chapters' section 4; asked for, tried again and remembered as the walked ones are ("Carpathia's trials that
+are walked"). The Leader's script puts the player on the trial's marker and sets its variable to 1; the open field begins the
+trial on its next frame (`GameEngine.Trials.cs`), steps it after the player's every tick, and starts its won or lost script, which
+goes back to the Leader. **While one is under way the field is the trial's**: no wild Pokémon is out, no trainer looks, no trigger
+or door is crossed, nobody is spoken to, no mount is ridden and the game is not saved; the Menu button gives it up. None is ever
+saved: a field begun or a save taken up puts a variable at 1 back to 0.
+
+- **The shepherd's round-up** (Vasile Stâncu; `OpenWorld/FlockDrive.cs`, `VAR_CARPATHIA_FLOCK`: 0 not asked, 1 under way, 2 all
+  home). Eight Lanita are loose in Route 4's lower meadow, to be brought up the pony road's bends to the fold across the square
+  from his gym in five minutes. A lamb is a capsule by the player's own rules (a wall, a slope and a fence are the same to it), and
+  what it wants of a tick is a sum: away from the player within 6.5 m, or 9 m from one who runs; apart from the others by a lamb's
+  length, together past a few metres, and going their way; off a cart within 5 m; back toward the road past 7 m from it; and in
+  after the others at the fold's mouth. One run at from within 3.5 m bolts for a second and a half to a side of its own.
+- **The carts**: three pony carts come down the road at 0.9 m/s, met one to a bend. A cart stops for a lamb or the player in the
+  road before it and never touches anyone; the lambs shy off it.
+- **All eight in the fold win.** Nothing is lost by running out of time. Everything goes by the field's ticks and a generator of the
+  drive's own, never `Dice` nor a clock, so the same steps give the same drive. `FlockDrive.Autopilot` is a shepherd who knows the
+  work (the harness's `trials` mode, `FlockDriveTests`).
+- **The sledge run** (Viorica Ghețaru; `OpenWorld/SledgeRide.cs`, `VAR_CARPATHIA_SLEDGE` the same way). Her sledge is ridden from
+  the doline's rim at Brumari down the path, thirty metres lower, in at the ice cave's mouth and round the giant's bone through its
+  four vaults: nine gates one after another in 45 seconds. She stands at the last with her glass (`FLAG_CARPATHIA_GHETARU_WATCHES`,
+  set as the run is taken and cleared at either end). A gate is passed within its half width and 0.8 m of its middle; one missed is
+  gone back for, and only its time is lost.
+- **How the sledge goes**: it has a heading and a speed of its own, and the body goes where they take it (`OpenBody.Sledge`, a pace
+  that stands in for a walker's; nothing else of the body knows of it). Three quarters of the slope's pull speed it, up to 14 m/s;
+  0.35 m/s² of drag and the air by the square of its speed slow it; the stick turns it toward itself, 2.9 rad/s standing and 1.5 at its
+  fastest, a turn scrubbing a little speed off; under 6.5 m/s a kicking foot speeds it by 3.2 m/s², and a stick held against its way
+  brakes it by 8. A wall met hard costs more than half its speed; one brushed, a little. No chance and no clock but the ticks.
+- **The camera** follows behind the sledge even where the stick steers by the camera (plan 32's decision 17), so a stick held to
+  the side steers the sledge to that side.
 
 ## Carpathia's capital (2026-12-12, plan 46 · CP24, its first sitting)
 

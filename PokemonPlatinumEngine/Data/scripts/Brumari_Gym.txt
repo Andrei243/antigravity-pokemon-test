@@ -1,7 +1,9 @@
 # Brumari Gym (plan 46 · CP22): Viorica Ghețaru's, the Ice gym in the mountain village by the doline, who keeps the
 # ice cave and sledges its halls every winter morning, and sends Ilie Sorescu the numbers of its ice every year. Her
-# trial in the open world, a sledge run through the cave's frozen halls to the giant's bone, is owed (the chapters'
-# section 4); her battle is here. The gyms are taken in any order (decision 8): her team is scaled to the badges the
+# trial in the open world (the chapters' section 4) is a sledge run: from the doline's rim down the path, in at the ice
+# cave's mouth and round the giant's bone by nine gates, before her glass runs out, before she battles
+# (OpenWorld/SledgeRide.cs; VAR_CARPATHIA_SLEDGE: 0 not asked, 1 under way, 2 run in time; its two ends are
+# pestera_ghetarului.txt's). Her battle is here. The gyms are taken in any order (decision 8): her team is scaled to the badges the
 # challenger holds, the first three won at 15, 22 and 29 and the fourth to the eighth at 35 to 57
 # (Data/world/carpathia/trainers.json: carpathia_ghetaru_b0 to _b7), Stalaghet her ace. After the badge she goes down to
 # the ice cave's column to tell the Uriași's tale (pestera_ghetarului.txt). The lines are our own.
@@ -21,6 +23,7 @@ script Leader
   face ghetaru player
   speaker "Viorica"
   if badge ice goto Won
+  call Sledge
   scene "Viorica"
   say "Come in out of the cold. Well, into a different cold. I'm Viorica Ghețaru. I keep this gym, and I keep the ice cave."
   say "The ice down there grows a finger a year and never gives any back. Let's see how long your Pokémon hold out!"
@@ -77,3 +80,26 @@ label Rematch
   say "Clean break. The ice will have closed over by tomorrow. Come and crack it again."
   setflag FLAG_DAILY_CARPATHIA_GHETARU_REMATCH
   end
+
+
+# Viorica's trial: her sledge run in time before she battles. One turned down ends the talk (`end` ends the Leader's script
+# too), and so does one taken, which goes on down the doline; speaking to her again asks again. She goes down ahead of the
+# rider to the bone with her glass (FLAG_CARPATHIA_GHETARU_WATCHES)
+script Sledge
+  if var VAR_CARPATHIA_SLEDGE >= 2 goto Done
+  speaker "Viorica"
+  say "Every winter morning I take the sledge down the doline, in at the cave's mouth and once round the giant's bone. It wakes me up."
+  say "Nobody battles me before they've done it too. I'll be at the bone with my glass. It holds forty-five seconds of sand."
+  say "The gate with its lanterns lit is the next one. In the cave, keep the bone on your left all the way round. Foot down before a bend, not in it."
+  ask "And the walls are older than you are. Be polite to them. Will you take the sledge?"
+  if no goto Refused
+  setflag FLAG_CARPATHIA_GHETARU_WATCHES
+  warpto "Carpathia" sledge_start
+  text "The sledge stands at the head of the path with its nose over the edge. Far below, somebody turns a glass."
+  setvar VAR_CARPATHIA_SLEDGE 1
+  end
+label Refused
+  say "Sensible. The boy in the square turned it down too, and he still has all his teeth. The sledge isn't going anywhere."
+  end
+label Done
+  return

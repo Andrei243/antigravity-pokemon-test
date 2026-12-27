@@ -1,207 +1,206 @@
-# Auroramoth (No. 2873 of our own, grown from Frosmoth) sculpted from nothing on the skeleton and clips of the game's own
+# Auroramoth (No. 2873 of our own, grown from Frosmoth) sculpted again from nothing on the skeleton and clips of the game's own
 # export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/auroramoth.py -- <the export's Auroramoth.glb> <out.glb>
-# From its drawing (docs/art/reference/gemini/galar/2873-Auroramoth.jpg): Frosmoth grown into a great silk moth of the
-# snows: two pairs of wings of pale ice with frost along their leading edges, icicles along the trailing ones and a
-# winding band of aurora across each, green in violet, that shines; a mane of long white fur round a small face with two
-# great dark violet eyes, two feathers of frost for antennae, three pairs of furred legs with claws of ice, and a fat
-# belly, ringed and smooth before and shaggy behind.
-# Skeleton: body (0, 0, 0.255), wing{s} (+-0.042, -0.01, 0.287), head (0, -0.084, 0.297).
+# From its drawing (references/pokemon/ours_Auroramoth_art.png) and its three views: a fat silk moth of the snows. Its body is one
+# great mass of white fur: a hump of a breast, a ruff in broad pointed folds that comes up to the eyes and falls to a point
+# before, a heavy ringed belly that hangs back in a shaggy coat; a small face set in it, two dark violet eyes aslant and a
+# blunt grey nose; stout furred arms and legs with claws of ice; two fern fronds of frost for antennae; and two pairs of wings
+# of pale ice, rimed at the front edge and hung with icicles, each with a winding band of the northern lights in it.
+# The fur is smooth masses under a few falls of broad locks (huggrizzle.tier), never a coat of tufts. The wings are outlines in
+# the drawing's own pixels, raised a little and swept 24 degrees back, so that both show and the body fills its cell; their
+# light is colours of the wing's own points, and the faces it lies on glow.
+# Joints: body (0, 0, 0.255), wing (0.042, -0.01, 0.287), head (0, -0.084, 0.297).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from mathutils import Vector
-from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, spline, eye_look, outward, sibling, args
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, srgb, inside, smoothstep, unit, spline, outward, sibling, args
 
-g = sibling("glacirune"); Bird, ramp, steady, lock = g.Bird, g.ramp, g.steady, g.lock
-cutout = sibling("totemsight").cutout
-Fur = sibling("dambarel").Fur
-ease_wings = sibling("ocellwing").ease_wings
+g = sibling("glacirune"); Bird, ramp = g.Bird, g.ramp
+tier = sibling("huggrizzle").tier; cushion = sibling("froslass").cushion; ex = sibling("excavabbit"); ease_wings = sibling("ocellwing").ease_wings
 
-FUR, FUR_LT, FUR_DK = "#BCD0E0", "#CDDCE8", "#89A7C1"
-WING, WING_DK, FROST, VEIN = "#B4DAEA", "#94C4DC", "#DCEAF2", "#7FB1CB"
-GREEN, TEAL, VIOLET = "#4DF087", "#4FB9A4", "#7A4FC0"
-BARB, BARB_LT, RIB = "#86B9D0", "#B9DCE8", "#4F86A4"
-CLAW, EYE, INK = "#8CCFE4", "#33265F", "#1B1436"
-S, Z0, OX = 0.00066, 0.066, 545.0                                              # a pixel of the drawing, its foot, the wing's root in it
-EX, UP = unit(0.985, 0.17, 0), np.array([0, 0, 1.0]); N = np.cross(EX, UP)
-ROOT = np.array([0.03, 0.022, 0.0])
-HC, HR = np.array([0, -0.066, 0.352]), np.array([0.044, 0.037, 0.036])
-TC, TR = np.array([0, -0.012, 0.305]), np.array([0.07, 0.06, 0.077])
+FUR, FUR_LT, FUR_DK, FUR_DP = "#BDCEDE", "#D0DDE8", "#94ACC4", "#7893B0"
+TONES = (FUR_DK, FUR, FUR_LT)
+ICE, ICE_LT, ICE_DK, RIME, VEIN = "#A9D3E6", "#C3E3EF", "#86B8D3", "#E0EDF4", "#7FB0CC"
+GREEN, TEAL, VIOLET, HAZE = "#5CF08C", "#55C9A0", "#6E48B8", "#9A8FD6"
+BARB, BARB_LT, STEM = "#8DBFD6", "#BFE0EC", "#5E93B3"
+CLAW, CLAW_LT, NOSE, EYE, SHEEN, INK = "#86CBE2", "#C8EAF4", "#8FA9BE", "#30245C", "#8E7FD0", "#17112E"
+Q = 0.00096
 
 
-def wing(face, off):
-    """A wing's face (1 before, -1 behind) in the drawing's own pixels, swept back a little toward its tip."""
-    def at(u, v, l):
-        d = np.maximum(OX - np.asarray(u, float), -30) * S * 0.98; z = Z0 + (888 - np.asarray(v, float)) * S
-        return ROOT + np.outer(d, EX) + np.outer(z, UP) + np.outer(face * np.asarray(l, float) + off - 0.16 * d * np.abs(d), N)
-    return at
+def zz(Y):
+    return (665 - np.asarray(Y, float)) * Q + 0.03
 
 
-FORE = [(560, 425), (530, 392), (478, 338), (400, 262), (310, 200), (220, 162), (130, 142), (62, 136), (33, 142), (35, 166), (58, 196), (66, 234), (78, 252), (80, 276), (94, 268), (104, 292), (107, 322), (118, 304), (124, 334), (138, 372), (158, 392), (163, 424), (166, 466), (178, 438), (194, 462), (212, 488), (216, 512), (228, 500), (252, 520), (292, 528), (345, 516), (425, 502), (520, 494), (565, 478)]
-HIND = [(560, 478), (510, 484), (440, 487), (360, 496), (290, 516), (230, 550), (185, 590), (160, 624), (186, 630), (194, 652), (208, 664), (212, 690), (222, 674), (244, 690), (264, 706), (284, 708), (290, 736), (300, 712), (322, 718), (340, 722), (348, 750), (357, 722), (384, 712), (412, 676), (440, 618), (482, 566), (560, 535)]
-RIME_F = [(556, 424), (530, 392), (478, 338), (400, 262), (310, 200), (220, 162), (130, 142), (62, 136), (33, 142), (36, 160), (70, 158), (100, 160), (134, 162), (176, 172), (190, 182), (200, 178), (208, 196), (216, 184), (222, 204), (232, 188), (262, 196), (300, 216), (346, 246), (396, 284), (448, 332), (496, 384), (512, 414), (522, 402), (534, 422)]
-RIME_H = [(545, 480), (510, 484), (440, 487), (360, 496), (290, 516), (230, 550), (185, 590), (160, 624), (184, 616), (196, 604), (202, 618), (210, 594), (222, 584), (228, 598), (236, 572), (266, 552), (300, 532), (340, 516), (366, 510), (372, 520), (380, 507), (440, 498), (510, 496)]
-AUR_F = [(92, 236), (128, 262), (180, 274), (232, 284), (270, 312), (292, 352), (328, 384), (384, 392), (428, 402), (462, 432), (506, 456)]
-AUR_H = [(232, 668), (252, 634), (288, 612), (334, 606), (370, 590), (394, 560), (430, 536), (482, 520)]
-VEINS = {"fore": [[(520, 410), (400, 316), (250, 226), (140, 202)], [(520, 448), (420, 470), (290, 482), (212, 470)], [(516, 440), (400, 432), (250, 392), (160, 372)], [(520, 462), (430, 484), (330, 506)]],
-         "hind": [[(515, 500), (420, 520), (300, 560), (200, 632)], [(520, 512), (430, 590), (320, 660), (262, 690)], [(520, 520), (460, 590), (390, 670), (350, 712)]]}
+# ==== the body: one great soft mass =============================================================================================
+BELLY = [(0.018, 0.262, 0.08, 0.07), (0.044, 0.21, 0.092, 0.08), (0.076, 0.158, 0.092, 0.08), (0.106, 0.108, 0.078, 0.068), (0.126, 0.07, 0.053, 0.047), (0.136, 0.044, 0.02, 0.02)]     # y, z, half width, half depth
 
 
-def strip(L, w, n=20):
-    P = spline([(*p, 0) for p in L], n=n)[:, :2]; T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); M = np.stack([-T[:, 1], T[:, 0]], 1)
-    w = np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(w)), w)[:, None]
-    return np.vstack([P + M * w, (P - M * w)[::-1]])
-
-
-def light(at, line, over, under, stops, lift, seed, rays=0.0, n=64):
-    """A band of the aurora along a line of the wing: over and under how far it reaches above and below, its upper hem
-    torn into rays; stops its colours from the upper hem (-1) to the lower (1). Gives the shape and its points' colours."""
-    P = spline([(*p, 0) for p in line], n=n)[:, :2]; T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); M = np.stack([-T[:, 1], T[:, 0]], 1); M *= np.sign(M[:, 1:2] + 1e-9)       # down the picture
-    t = np.linspace(0, 1, n); fade = np.clip(np.minimum(t / 0.14, (1 - t) / 0.12), 0.03, 1) ** 0.6
-    ray = 1 + rays * (0.5 + 0.5 * np.sin(t * 34 + seed)) ** 3 + rays * 0.6 * (0.5 + 0.5 * np.sin(t * 61 + 2.1 * seed)) ** 4
-    q = np.array([-1, -0.72, -0.44, -0.2, 0, 0.22, 0.46, 0.74, 1.0]); m = len(q)
-    U = np.concatenate([P[:, None] + (np.where(q < 0, q * over, 0)[None] * (fade * ray)[:, None])[..., None] * np.array([0.12, 1.0]) + (np.where(q > 0, q * under, 0)[None] * fade[:, None])[..., None] * M[:, None]], 1)
-    A = at(U[..., 0].ravel(), U[..., 1].ravel(), np.full(n * m, lift)); B = at(U[..., 0].ravel(), U[..., 1].ravel(), np.full(n * m, lift - 0.004)); k = n * m; i_ = lambda i, j: i * m + j
-    F = [[i_(i, j), i_(i + 1, j), i_(i + 1, j + 1), i_(i, j + 1)] for i in range(n - 1) for j in range(m - 1)]; F += [[k + x for x in f[::-1]] for f in F]
-    ring = [i_(i, 0) for i in range(n)] + [i_(n - 1, j) for j in range(1, m)] + [i_(i, m - 1) for i in range(n - 2, -1, -1)] + [i_(0, j) for j in range(m - 2, 0, -1)]
-    F += [[d, c, k + c, k + d] for c, d in zip(ring, ring[1:] + ring[:1])]
-    C = ramp(np.tile(q, n), stops); e = np.repeat(np.clip(np.minimum(t / 0.1, (1 - t) / 0.1), 0, 1), m)[:, None]; C = C * e + srgb(WING) * (1 - e)
-    return outward((np.vstack([A, B]), F)), np.vstack([C, C])
-
-
-def add_wings(b):
-    st = dict(fuse=False, mirror=True, surface="leaf")
-    for nm, off, O, rime, line in (("fore", 0.006, FORE, RIME_F, AUR_F), ("hind", -0.006, HIND, RIME_H, AUR_H)):
-        V, F = cutout(wing(1, off), O, 0.004, 0.008, 34.0); d = OX - (V - ROOT) @ EX / (S * 0.98); v = 888 - (V[:, 2] - Z0) / S; q = np.clip((OX - d) / 500, 0, 1)
-        low = smoothstep(0, 1, np.clip((v - (330 if nm == "fore" else 600)) / 170, 0, 1)) * smoothstep(0.1, 0.5, q)
-        C = ramp(q, [(0, WING_DK), (0.3, "#A6D0E3"), (0.7, WING), (1, "#C2E1ED")]) * (1 - 0.35 * low[:, None]) + srgb("#CBE5EF") * 0.35 * low[:, None]
-        b.add(nm, (V, F), None, "wing{s}", tint=C, **st)
-        for f in (1, -1):
-            at = wing(f, off); t = f"{nm}{'a' if f > 0 else 'b'}"
-            for i, L in enumerate(VEINS[nm]):
-                b.k.add(f"{t}vein{i}", cutout(at, strip(L, [3.4, 2.4, 1.2], 14), 0.0052, 0.003, 60.0), VEIN, "wing{s}", **st)
-            big = 1.0 if nm == "fore" else 0.8
-            s, C = light(at, line, 50 * big, 60 * big, [(-1, WING), (-0.7, "#8FC6D0"), (-0.42, "#7F86C4"), (-0.1, "#7658BC"), (0.3, "#7A5CC0"), (0.6, "#8F7CCB"), (1, WING)], 0.0064, 1.3, rays=0.6); b.add(t + "veil", s, None, "wing{s}", tint=C, **st)
-            s, C = light(at, line, 27 * big, 22 * big, [(-1, "#6C6FBE"), (-0.7, TEAL), (-0.35, "#48D68E"), (0, GREEN), (0.3, GREEN), (0.62, "#5E86B0"), (1, "#7A5CC0")], 0.0082, 4.0, rays=0.5); b.add(t + "light", s, None, "wing{s}", tint=C, glow=GREEN, **st)
-            b.k.add(t + "rime", cutout(at, rime, 0.0062, 0.005, 40.0), FROST, "wing{s}", **st)
-
-
-def spine_of_belly():
-    return spline([(0, 0.022, 0.262), (0, 0.05, 0.205), (0, 0.074, 0.148), (0, 0.092, 0.112), (0, 0.102, 0.092)], n=60)
+def belly(a, t, lift=0.0):
+    """A place on the belly: a in degrees round it (0 before, 180 behind), t down its length (0..1), lift off it."""
+    a, t, lift = np.broadcast_arrays(np.asarray(a, float), np.asarray(t, float), np.asarray(lift, float)); B = np.array(BELLY); k = np.linspace(0, 1, 41); P = spline([(y, z, w) for y, z, w, _ in B], n=41); D = spline([(y, z, d) for y, z, _, d in B], n=41)[:, 2]
+    T = np.gradient(P[:, :2], axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); f = lambda A: np.interp(np.clip(t, 0, 1), k, A); y, z, w, d, ty, tz = f(P[:, 0]), f(P[:, 1]), f(P[:, 2]), f(D), f(T[:, 0]), f(T[:, 1]); r = np.radians(a); c = -np.cos(r) * (d + lift); over = np.clip(t - 1, 0, 1) * 0.12
+    return np.stack([np.sin(r) * (w + lift), y - c * tz + ty * over, z + c * ty + tz * over], -1)
 
 
 def add_body(b):
-    k = b.k
-    k.add("thorax", ell(TC, TR), FUR, "body"); k.add("head", ell(HC, HR), FUR_LT, "head")
-    k.add("nose", ell(HC + (0, -0.033, -0.012), (0.0135, 0.012, 0.0115)), "#BDD2E0", "head")
-    L = spine_of_belly(); t = np.linspace(0, 1, 60); w = np.abs(np.sin(t * math.pi * 5.0)) ** 0.45
-    r = np.interp(t, [0, 0.2, 0.45, 0.7, 0.88, 1], [0.05, 0.063, 0.066, 0.054, 0.035, 0.014]) * (0.93 + 0.07 * w)
-    V, F = tube(L, r, seg=26, per=1); n = (len(V) - 2) // 26; q = np.concatenate([np.repeat(np.clip((np.arange(n) - 2) / 59, 0, 1), 26), [0, 1]]); w = np.abs(np.sin(q * math.pi * 5.0)) ** 0.4
-    V = V * np.array([1.06, 1, 1])
-    b.add("belly", outward((V, F)), None, "body", tint=(srgb("#C4D8E6") * w[:, None] + srgb("#8FAFC8") * (1 - w[:, None])), fuse=False, surface="skin")
-    k.add("back", tube(L[::6] + np.array([0, 0.012, 0.0]), r[::6] * 0.93), FUR, "body")
+    A = lambda n, s, bone="body", c=FUR, **kw: b.add(n, s, c, bone, **kw)
+    A("breast", ell((0, -0.008, 0.306), (0.098, 0.088, 0.106), sub=5)); A("bib", ell((0, -0.058, 0.28), (0.078, 0.064, 0.078)))
+    a = np.linspace(0, 360, 36, endpoint=False); T = np.linspace(0, 1, 26); V = np.vstack([belly(a, t) for t in T] + [np.array([[0, BELLY[0][0], BELLY[0][1] + 0.02], [0, BELLY[-1][0] + 0.004, BELLY[-1][1] - 0.012]])]); n = 36
+    F = [[i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j] for i in range(25) for j in range(n)] + [[(j + 1) % n, j, 26 * n] for j in range(n)] + [[25 * n + j, 25 * n + (j + 1) % n, 26 * n + 1] for j in range(n)]
+    A("belly", outward((V, F)))
+    A("skull", ell((0, -0.086, 0.348), (0.05, 0.046, 0.042)), "head"); A("cheeks", ell((0, -0.082, 0.318), (0.062, 0.05, 0.04)), "head")
+    A("puff", ell((0.026, -0.1, 0.3), (0.031, 0.031, 0.027), rot=(0, 20, 0)), "head", FUR_LT, mirror=True)                            # what the ruff bows over under either eye
+    A("muzzle", ell((0, -0.126, 0.336), (0.0145, 0.018, 0.02), rot=(-20, 0, 0)), "head", NOSE)
+    # the arms folded before the breast, the legs hanging under it, each two fat furred joints
+    A("arm", tube(ARM, [0.026, 0.0235, 0.02, 0.0125], seg=20), mirror=True); A("thigh", tube(THIGH, [0.034, 0.03, 0.021], seg=20), mirror=True); A("shin", tube(SHIN, [0.019, 0.0165, 0.013], seg=20), mirror=True)
+    spike = lambda n, p, e, r: A(n, tube([p, (np.array(p) + e) / 2 + (0, 0, 0.001), e], [r, r * 0.66, 0.001], seg=12, per=5), mirror=True)          # the fur's points at the elbow, the knee and the ankle
+    for i, (p, e, r) in enumerate((((0.1, -0.066, 0.232), (0.124, -0.05, 0.206), 0.018), ((0.094, -0.082, 0.216), (0.108, -0.074, 0.18), 0.017), ((0.08, -0.062, 0.166), (0.094, -0.036, 0.142), 0.017), ((0.09, -0.056, 0.112), (0.102, -0.036, 0.09), 0.012), ((0.074, -0.064, 0.108), (0.074, -0.076, 0.078), 0.011), ((0.072, -0.104, 0.2), (0.074, -0.1, 0.17), 0.014))):
+        spike(f"tuft{i}", np.array(p), np.array(e), r)
 
 
-def coat(q, way=0.0):
-    """A lock's colours from root to tip: bluer at the root and low down, near white where it curls clear."""
-    low = float(smoothstep(0.24, 0.1, q[2])) * 0.35 + way
-    mix = lambda a, c, s: "#%02X%02X%02X" % tuple(int(round(int(a[i:i + 2], 16) * (1 - s) + int(c[i:i + 2], 16) * s)) for i in (1, 3, 5))
-    return [(0, mix("#BCCFDF", FUR_DK, low)), (0.4, mix(FUR, FUR_DK, low)), (1, mix(FUR_LT, FUR, low))]
+def paint_body(b):
+    b.paint(lambda P: 0.75 * smoothstep(0.24, 0.12, P[:, 2]), FUR_DK, on=["breast", "bib", "belly"])
+    def rings(P):                                                                  # the belly's soft folds, under the arms
+        T = np.linspace(0, 1, 60); C = belly(0, T, 0.0) + (belly(180, T, 0.0) - belly(0, T, 0.0)) / 2; D = belly(0, T); d = np.linalg.norm(P[:, None, 1:] - D[None, :, 1:], axis=2); t = T[d.argmin(1)]
+        return 0.85 * np.max([smoothstep(0.034, 0.012, np.abs(t - q)) for q in (0.38, 0.6, 0.8)], 0) * (P[:, 1] < np.interp(t, T, C[:, 1]) + 0.02)
+    b.paint(rings, FUR_DP, on=["belly"])
+    b.paint(lambda P: smoothstep(0.336, 0.346, P[:, 2]), FUR_LT, on=["muzzle"])
+    b.paint(lambda P: 0.55 * smoothstep(0.336, 0.372, P[:, 2]), FUR_LT, on=["skull"])
+    b.paint(lambda P: 0.6 * smoothstep(0.0, 1.0, (0.2 - P[:, 2]) / 0.03) * smoothstep(-0.07, -0.04, P[:, 1]), FUR_DK, on=["thigh"])
 
 
-def add_fur(b, tree):
-    fur = Fur(b, tree); rng = np.random.RandomState(2873)
-    for j, (e, n, L, w) in enumerate(((-58, 5, 0.085, 0.05), (-24, 8, 0.095, 0.056), (12, 8, 0.092, 0.056), (50, 6, 0.08, 0.054))):       # the ruff over breast and shoulders
-        for i in range(n):
-            a, h = 2 * math.pi * (i + 0.5 * (j % 2)) / n + rng.uniform(-0.06, 0.06), math.radians(e + rng.uniform(-4, 4)); d = np.array([math.sin(a) * math.cos(h), -math.cos(a) * math.cos(h), math.sin(h)]); q = tree.ray_cast(Vector(TC + d * 0.25), Vector(-d))[0]
-            if q is None or np.linalg.norm((np.array(q) - HC) / (HR * 1.1)) < 1.0 or (q[1] < -0.02 and math.hypot(q[0], q[2] - HC[2]) < 0.052):
-                continue
-            way = np.array([d[0], d[1], 0]) * 0.55 if e > 40 else np.array([-d[0] * 0.25, 0, 0]) if e < 0 else np.array([d[0], d[1], 0]) * 0.3
-            fur.tuft("ruff", q, way + (0, 0, -1.0), L * rng.uniform(0.88, 1.2), w * rng.uniform(0.85, 1.15), coat(q, 0.12 * (i % 3 == 0)), "body", flick=0.011, bend=rng.uniform(-0.5, 0.5), sink=0.006, n=7, thick=0.17)
-    for j, (r, n, L, w) in enumerate(((0.06, 9, 0.074, 0.046), (0.043, 9, 0.056, 0.036))):                          # the mane that springs from the edge of its face
-        for i in range(n):
-            a = 2 * math.pi * (i + 0.5 * (j % 2)) / n + rng.uniform(-0.06, 0.06); d = np.array([math.sin(a), 0, math.cos(a)]); lower = float(smoothstep(0.1, -0.5, d[2]))
-            q = tree.ray_cast(Vector(HC + d * r * np.array([1.1, 0, 0.92]) + (0, -0.3, 0)), Vector((0, 1, 0)))[0]
-            if q is None or (j == 2 and lower < 0.6):
-                continue
-            fur.tuft("mane", q, (d[0], 0.45, d[2] - 0.35), L * rng.uniform(0.9, 1.2) * (1 + 0.35 * lower), w * rng.uniform(0.9, 1.1), coat(q, 0.1 * (i % 2)), "body" if j < 1 else "head", flick=0.013, bend=rng.uniform(-0.4, 0.4), sink=0.005, n=7, thick=0.17)
-    for i, (x, L) in enumerate(((0.0, 0.05), (0.014, 0.046), (-0.014, 0.046), (0.03, 0.044), (-0.03, 0.044))):                                 # a fringe on its brow
-        q = tree.ray_cast(Vector((x, -0.3, HC[2] + 0.02)), Vector((0, 1, 0)))[0]
-        if q is not None:
-            fur.tuft("brow", q, (x * 10, 0.3, 1.0), L, 0.021, coat(q), "head", flick=0.012, sink=0.006, n=7, thick=0.17)
-    for i, (x, z, way, L, w) in enumerate(((0.006, 0.004, (0.25, 0, 1), 0.034, 0.013), (-0.006, 0.004, (-0.25, 0, 1), 0.034, 0.013), (0.0, 0.012, (0, 0, 1), 0.036, 0.014),
-                                           (0.012, -0.022, (0.35, 0, -1), 0.034, 0.018), (-0.012, -0.022, (-0.35, 0, -1), 0.034, 0.018), (0.024, -0.018, (0.7, 0, -1), 0.038, 0.02), (-0.024, -0.018, (-0.7, 0, -1), 0.038, 0.02), (0.0, -0.026, (0, 0, -1), 0.036, 0.018), (0.034, -0.014, (1, 0.3, -0.6), 0.036, 0.02), (-0.034, -0.014, (-1, 0.3, -0.6), 0.036, 0.02),
-                                           (0.02, 0.026, (0.5, 0.4, 0.8), 0.04, 0.02), (-0.02, 0.026, (-0.5, 0.4, 0.8), 0.04, 0.02))):                             # the short fur of its face: up between the eyes, down the cheeks
-        q = tree.ray_cast(Vector((x, -0.3, HC[2] + z)), Vector((0, 1, 0)))[0]
-        if q is not None:
-            fur.tuft("face", q, way, L, w, coat(q, 0.0), "head", flick=0.006, sink=0.004, n=6, thick=0.24)
-    P = spine_of_belly(); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
-    for j, (s, n, L, w) in enumerate(((0.14, 5, 0.105, 0.062), (0.42, 5, 0.1, 0.062), (0.7, 4, 0.08, 0.05))):                     # the shag down its back, a hem to each ring
-        o = P[int(s * 59)]; y = T[int(s * 59)]; back = unit(*(np.array([0, 1.0, 0]) - y * y[1])); x = np.cross(back, y)
-        for i in range(n):
-            a = math.radians(-112 + 224 * (i + 0.5) / n + rng.uniform(-5, 5)); d = back * math.cos(a) + x * math.sin(a); q = tree.ray_cast(Vector(o + d * 0.2), Vector(-d))[0]
-            if q is not None:
-                fur.tuft("shag", q, y + d * 0.1, L * rng.uniform(0.9, 1.2), w * rng.uniform(0.9, 1.15), coat(q, 0.12 * (i % 2)), "body", flick=0.012, bend=rng.uniform(-0.4, 0.4), sink=0.005, n=7, thick=0.17)
-    for i in range(5):                                                                                                                      # its tail's end
-        a = 2 * math.pi * i / 5 + 0.3; o = P[-3]; d = T[-1] + 0.35 * np.array([math.sin(a), 0.4 * math.cos(a), 0])
-        b.add(f"end{i}", lock(o + np.array([math.sin(a), math.cos(a) * 0.7, 0]) * 0.008, d, 0.036 + 0.006 * (i % 2), 0.02, 0.012, up=(math.sin(a), math.cos(a), 0.2), flick=0.12), (FUR, FUR_LT)[i % 2], "body", fuse=False, surface="fur")
+# ==== the coat ==================================================================================================================
+#            before (y, z) | at the sides (x, y, z) | behind (y, z), for where each fall begins, what it bows over and where it ends
+FALLS = {"ruff": ([(-0.116, 0.329), (0.036, -0.074, 0.342), (-0.03, 0.39)], [(-0.172, 0.318), (0.136, -0.062, 0.374), (0.066, 0.468)], [(-0.134, 0.222), (0.122, -0.03, 0.268), (0.134, 0.288)]),
+         "mantle": ([(-0.1, 0.26), (0.084, -0.02, 0.3), (0.04, 0.34)], [(-0.142, 0.235), (0.134, -0.004, 0.282), (0.124, 0.36)], [(-0.104, 0.176), (0.114, 0.006, 0.204), (0.142, 0.214)])}
+
+
+def fall_at(name):
+    A, B, C = (tuple(np.array((0.0, *q) if len(q) == 2 else q, float) for q in R) for R in FALLS[name])
+    def S(u, s):
+        r = 2 * math.pi * np.asarray(u, float); s = np.asarray(s, float); c, n = np.cos(r), np.sin(r); w = [np.clip(c, 0, 1) ** 2, n ** 2, np.clip(-c, 0, 1) ** 2]; P = []
+        for F_, S_, B_ in (A, B, C):
+            P.append(np.stack([n * S_[0], w[0] * F_[1] + w[1] * S_[1] + w[2] * B_[1], w[0] * F_[2] + w[1] * S_[2] + w[2] * B_[2]], -1))
+        s = s[..., None]; V = P[0] * (1 - s) ** 2 + 2 * P[1] * s * (1 - s) + P[2] * s ** 2; V[..., 2] -= (0.034 if name == "ruff" else 0.03) * s[..., 0] * np.clip(c, 0, 1) ** 9; return V          # to a point before
+    return S
+
+
+ARM = [(0.078, -0.05, 0.27), (0.105, -0.078, 0.232), (0.086, -0.118, 0.206), (0.062, -0.14, 0.19)]
+THIGH = [(0.052, -0.02, 0.236), (0.082, -0.058, 0.196), (0.09, -0.086, 0.16)]
+SHIN = [(0.09, -0.084, 0.158), (0.09, -0.068, 0.122), (0.086, -0.058, 0.094)]
+
+
+def cuff(line, r0, r1, flare=0.006):
+    """The surface of a fall of fur down a limb, a little wider at its hem."""
+    P = spline([np.array(p, float) for p in line], n=40); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); a = np.cross(T, unit(0.2, -0.9, 0.35)); a /= np.linalg.norm(a, axis=1, keepdims=True); c = np.cross(T, a); k = np.linspace(0, 1, 40)
+    def S(u, s):
+        u, s = np.broadcast_arrays(np.asarray(u, float), np.asarray(s, float)); q = np.clip(s, 0, 1); f_ = lambda A: np.stack([np.interp(q, k, A[:, i]) for i in range(3)], -1); r = r0 + (r1 - r0) * s + flare * s ** 2; w = 2 * math.pi * u
+        return f_(P) + f_(T) * (np.clip(s - 1, 0, 1) * 0.06)[..., None] + f_(a) * (np.cos(w) * r)[..., None] + f_(c) * (np.sin(w) * r)[..., None]
+    return S
+
+
+def add_coat(b):
+    one = lambda u: np.ones_like(u); no = lambda u: np.zeros_like(u); kw = dict(thick=0.011, per=8, nv=9, jitter=0.2, sway=0.3, sharp=1.15)
+    tier(b, "mantle", fall_at("mantle"), 17, no, one, "body", TONES, deep=0.36, bump=0.008, seed=4, closed=True, tilt=0, mix=0.3, **kw)
+    tier(b, "ruff", fall_at("ruff"), 17, no, one, "body", TONES, deep=0.36, bump=0.009, seed=7, closed=True, tilt=0, mix=0.35, **{**kw, "jitter": 0.12, "sway": 0.22})
+    lk = dict(thick=0.008, per=8, nv=7, jitter=0.18, sway=0.25, sharp=1.1, closed=True, tilt=0, mix=0.3, mirror=True)                # the limbs' own: sleeves over the claws, breeches over the knee
+    tier(b, "sleeve", cuff(ARM[1:], 0.026, 0.0175), 5, no, one, "body", TONES, deep=0.4, bump=0.006, seed=31, **lk); tier(b, "breeches", cuff(THIGH, 0.034, 0.027), 6, no, lambda u: 1.12 * np.ones_like(u), "body", TONES, deep=0.4, bump=0.007, seed=32, **lk)
+    tier(b, "spats", cuff(SHIN, 0.018, 0.0155), 5, no, lambda u: 1.1 * np.ones_like(u), "body", TONES, deep=0.4, bump=0.005, seed=33, **lk)
+    for i, (t0, t1, w, n) in enumerate(((0.58, 1.12, 128, 8), (0.3, 0.8, 122, 9), (0.04, 0.5, 118, 9))):                # the shaggy back of the belly, from its end up
+        S = lambda u, s, w=w, i=i: belly(180 + (np.asarray(u, float) - 0.5) * 2 * w, s, 0.004 + 0.002 * i + 0.012 * np.clip((np.asarray(s, float) - t0) / (t1 - t0), 0, 1))
+        tier(b, f"back{i}", S, n, lambda u, t0=t0: t0 * np.ones_like(u), lambda u, t1=t1: t1 - 0.06 * np.abs(u - 0.5) * 2, "body", TONES, deep=0.4, bump=0.008, seed=20 + i, tilt=0, mix=0.3, **kw)
+
+
+# ==== claws, antennae ===========================================================================================================
+def horn(b, name, P, r, stops, bone, surface="shell", mirror=False, seg=8):
+    V, F = tube([np.array(p, float) for p in P], r, seg=seg, per=4); a, z = np.array(P[0], float), np.array(P[-1], float); t = np.clip((V - a) @ (z - a) / ((z - a) @ (z - a)), 0, 1); b.add(name, outward((V, F)), None, bone, tint=ramp(t, stops), fuse=False, surface=surface, mirror=mirror)
+
+
+def add_claws(b):
+    for n, c, d, long in (("hand", (0.056, -0.146, 0.185), (-0.32, -0.36, -0.87), 0.038), ("foot", (0.086, -0.056, 0.086), (0.0, -0.2, -0.98), 0.042)):
+        c, d = np.array(c), unit(*d); a = unit(*np.cross(d, (0.4, -0.9, 0.1)))
+        for i, k in enumerate((-1, 0, 1)):
+            p = c + a * 0.0085 * k; e = p + d * long * (1.0 if k == 0 else 0.86) + a * 0.009 * k; horn(b, f"{n}{i}", [p - d * 0.012, p + d * long * 0.35 + a * 0.004 * k + (0, -0.003, 0), e], [0.0092, 0.0075, 0.0008], [(0, CLAW), (0.5, CLAW), (1, CLAW_LT)], "body", mirror=True)
 
 
 def add_antennae(b):
-    line = [(690, 432), (676, 388), (644, 322), (604, 252), (574, 196), (560, 152)]; Q = 0.98
-    P = spline([(*p, 0) for p in line], n=61)[:, :2]; T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); M = np.stack([-T[:, 1], T[:, 0]], 1); t = np.linspace(0, 1, 61)
-    wide = np.interp(t, [0, 0.12, 0.3, 0.55, 0.8, 1], [5, 27, 47, 46, 31, 5])
+    """Two fern fronds: a bent stem, a narrow vane along it and a comb of broad barbs on either side, all in one plane."""
+    line = spline([(0.014, -0.082, 0.382), (0.024, -0.076, 0.425), (0.045, -0.058, 0.482), (0.066, -0.036, 0.532), (0.076, -0.022, 0.572)], n=41); T = np.gradient(line, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); f = unit(0.18, -0.96, -0.1); S = np.cross(T, f); S /= np.linalg.norm(S, axis=1, keepdims=True)
+    wide = lambda t: 0.034 * np.interp(t, [0, 0.12, 0.4, 0.75, 1.0], [0.35, 0.75, 1.0, 0.72, 0.12]); n = len(line); t = np.linspace(0, 1, n)
+    h = 0.42 * wide(t)[:, None]; L, R_ = line - S * h, line + S * h; w = f * 0.0022; V = np.vstack([L + w, R_ + w, R_ - w, L - w]); F = []
+    for i in range(n - 1):
+        F += [[i + a * n, i + 1 + a * n, i + 1 + ((a + 1) % 4) * n, i + ((a + 1) % 4) * n] for a in range(4)]
+    F += [[0, n, 2 * n, 3 * n], [n - 1, 4 * n - 1, 3 * n - 1, 2 * n - 1]]; b.add("vane", outward((V, F)), BARB, "head", fuse=False, surface="leaf", mirror=True)
+    for s in (1, -1):
+        for i in range(11):
+            j = 3 + int(round(i * 3.4)); q = t[j]; p = line[j]; e = p + S[j] * s * wide(q) + T[j] * wide(q) * 1.1; m = p + (e - p) * 0.5 - T[j] * 0.004; k = 0.0125 * (1 - 0.35 * q); d = unit(*(e - p)); c = np.cross(d, f)
+            V = np.array([p - T[j] * 0.003, m + c * k * 0.62, m + f * 0.0042, m - c * k * 0.62, m - f * 0.0042, e]); F = [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1], [5, 2, 1], [5, 3, 2], [5, 4, 3], [5, 1, 4]]
+            b.add(f"barb{s}{i}", outward((V, F)), None, "head", tint=np.array([srgb(BARB)] * 5 + [srgb(BARB_LT)]), fuse=False, surface="leaf", mirror=True)
+    horn(b, "stem", line[::8], [0.0062, 0.0056, 0.005, 0.0042, 0.003, 0.0012], [(0, STEM), (1, BARB)], "head", "leaf", mirror=True)
+
+
+# ==== the wings, in the drawing's own pixels (its large one, to the left of it) =================================================
+FORE = [(428, 318), (420, 305), (398, 291), (350, 245), (300, 200), (250, 165), (200, 138), (150, 118), (100, 103), (60, 99), (30, 101), (22, 105), (35, 133), (48, 149), (51, 165), (55, 186), (60, 206), (67, 196), (75, 206), (79, 235), (86, 221), (98, 228), (101, 242), (104, 268), (111, 287), (118, 304), (121, 326), (124, 348), (132, 336), (140, 345), (152, 362), (166, 378), (182, 390), (202, 396), (232, 388), (282, 376), (342, 366), (400, 360), (426, 352)]
+HIND = [(424, 380), (404, 361), (342, 365), (290, 371), (248, 380), (202, 395), (162, 418), (132, 447), (117, 468), (130, 472), (143, 481), (149, 496), (160, 497), (164, 509), (181, 514), (205, 527), (215, 547), (223, 533), (240, 540), (257, 546), (262, 562), (270, 546), (290, 540), (306, 520), (331, 490), (356, 452), (378, 428), (408, 410)]
+AUR_F = [(66, 184), (100, 198), (150, 208), (192, 230), (214, 262), (240, 293), (290, 303), (330, 316), (372, 342), (408, 352)]
+AUR_H = [(166, 502), (184, 478), (222, 457), (268, 450), (294, 430), (318, 410), (360, 398), (404, 394)]
+EDGE_F = [(420, 305), (398, 291), (350, 245), (300, 200), (250, 165), (200, 138), (150, 118), (100, 103), (60, 99), (22, 105)]
+EDGE_H = [(404, 361), (342, 365), (290, 371), (248, 380), (202, 395), (162, 418), (132, 447), (117, 468)]
+VEINS_F = [[(396, 306), (300, 246), (220, 176)], [(404, 330), (330, 336), (230, 338), (160, 348)]]
+VEINS_H = [[(396, 374), (300, 396), (210, 440)], [(398, 400), (330, 452), (262, 530)]]
+SWEEP, S_ = math.radians(24), Q * 0.84
+EX, UP = np.array([math.cos(SWEEP), math.sin(SWEEP), 0]), np.array([0, 0, 1.0]); NN = np.cross(EX, UP)
+
+
+def dist(P, L):
+    """How far each place is from a line, and how far along it (0..1) the nearest place is."""
+    L = spline([(*p, 0) for p in L], n=50)[:, :2]; A, e = L[:-1], np.diff(L, axis=0); w = P[:, None] - A[None]; t = np.clip((w * e).sum(2) / (e * e).sum(1), 0, 1); d = np.linalg.norm(w - t[..., None] * e, axis=2); i = d.argmin(1); q = np.arange(len(P)); s = np.sign(e[i, 0] * w[q, i, 1] - e[i, 1] * w[q, i, 0]); return d[q, i], (i + t[q, i]) / len(e), s
+
+
+WIDE = lambda t: np.interp(t, [0, 0.2, 0.5, 1], [13, 11.5, 11, 7])
+
+
+def strip(L, half):
+    """The outline of a band along a line, half wide (a number, or a function of how far along)."""
+    P = spline([(*p, 0) for p in L], n=34)[:, :2]; T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); h = half(np.linspace(0, 1, 34)) if callable(half) else np.full(34, float(half)); n = np.stack([T[:, 1], -T[:, 0]], 1) * h[:, None]
+    return [tuple(p) for p in np.vstack([P + n, (P - n)[::-1]])]
+
+
+def add_wing(b, name, outline, root, high, turn, aurora, edge, veins, off):
+    """One wing: its root's place in the picture set at high over the ground, the whole turned up by turn degrees about it."""
+    c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn)); r = np.array(root, float); base = np.array([0.056, 0.012, high]) + NN * off
     def at(u, v, l):
-        x = 0.013 + (690 - np.asarray(u, float)) * S * Q; z = Z0 + (888 - np.asarray(v, float)) * S; h = z - 0.375
-        return np.stack([x, -0.068 - 0.1 * h + 0.5 * h * h + 0.12 * (x - 0.013), z], -1) + np.outer(np.asarray(l, float), unit(0.14, -0.98, 0.12))
-    O = {1: [], -1: []}; teeth = 15
-    for s in (1, -1):
-        for i in range(teeth):
-            a = 5 + int(i * 51 / teeth); c = min(a + 5, 60); e = min(a + 3, 60)
-            O[s] += [tuple(P[a] + s * M[a] * wide[a] * 0.36), tuple(P[c] + s * M[c] * wide[c] * (1.0 if i % 3 else 0.86)), tuple(P[e] + s * M[e] * wide[e] * 0.44)]
-    out_ = [tuple(P[1] + M[1] * 5)] + O[1] + [tuple(P[60])] + O[-1][::-1] + [tuple(P[1] - M[1] * 5)]
-    V, F = cutout(at, out_, 0.0036, 0.0072, 34.0)
-    q = np.stack([690 - (V[:, 0] - 0.013) / (S * Q), 888 - (V[:, 2] - Z0) / S], 1); i = ((q[:, None] - P[None]) ** 2).sum(2).argmin(1); o = np.abs(((q - P[i]) * M[i]).sum(1)) / np.maximum(wide[i], 5)
-    b.add("plume", (V, F), None, "head", tint=ramp(np.clip(o, 0, 1), [(0, "#6BA2BD"), (0.45, BARB), (1, BARB_LT)]), fuse=False, mirror=True, surface="leaf")
-    b.k.add("rib", outward(tube(at(P[::6, 0], P[::6, 1], np.zeros(11)), np.interp(np.linspace(0, 1, 11), [0, 0.3, 1], [0.0068, 0.0058, 0.0022]), seg=8, per=2)), RIB, "head", fuse=False, mirror=True, surface="leaf")
+        x, y = (r[0] - np.asarray(u, float)) * S_, (r[1] - np.asarray(v, float)) * S_; X, Y = x * c - y * s, x * s + y * c; bow = 0.016 * np.sin(np.clip(X / 0.3, 0, 1) * math.pi)
+        return base + np.outer(X, EX) + np.outer(Y, UP) + np.outer(np.asarray(l, float) * np.ones_like(X) + bow, NN)
+    def flat(V):
+        X, Y = (V - base) @ EX, (V - base) @ UP; return np.stack([r[0] - (X * c + Y * s) / S_, r[1] - (Y * c - X * s) / S_], 1)
+    def light(P):                                                                  # how far into the band of light: green heart, violet hem, and rays off its upper side
+        d, t, side = dist(P, aurora); w = WIDE(t); fan = np.interp(t, [0, 0.25, 0.6, 1], [1.3, 1.15, 1.05, 1.0]); return d / (w * np.where(side > 0, 1.0, fan)), t, side
+    def colour(P):
+        d, _, _ = dist(P, edge); a = np.clip((r[0] - P[:, 0]) / 390.0, 0, 1); C = ramp(a, [(0, ICE_DK), (0.25, ICE), (1, ICE_LT)])
+        m, t, side = light(P); end = (smoothstep(1.0, 0.86, t) * 0.75 + 0.25) * (smoothstep(0.0, 0.12, t) * 0.65 + 0.35)
+        for lo, hi, col, far in ((3.6, 2.0, HAZE, 0.8), (2.5, 1.7, VIOLET, 0.95), (1.3, 0.9, TEAL, 1.0), (0.9, 0.35, GREEN, 1.0)):
+            k = smoothstep(lo, hi, m) * far * end; C = C * (1 - k[:, None]) + srgb(col) * k[:, None]
+        o, _, _ = dist(P, list(outline) + [outline[0]]); k = np.maximum(smoothstep(13, 9, d), smoothstep(6.0, 3.5, o) * (P[:, 0] < r[0] - 60)); return C * (1 - k[:, None]) + srgb(RIME) * k[:, None]
+    (V, F), C = cushion(at, outline, colour, [(strip(aurora, (lambda t, q=q: WIDE(t) * q)), colour) for q in (2.5, 1.7, 1.28, 0.85)] + [(strip(edge, 11.0), colour)], [(L, 3.0, VEIN) for L in veins], thick=0.0042, round_=9.0, step=8.0, edge=0.0016); M = light(flat(V))[0] < 2.5; rim = dist(flat(V), edge)[0] > 14
+    lit = [bool(np.mean((M & rim)[f]) > 0.5) for f in F]
+    for tag, want, surf in (("", False, "leaf"), ("lit", True, "glow")):
+        G = [f for f, q in zip(F, lit) if q == want]; use = np.unique(np.concatenate([np.array(f) for f in G])); inv = np.full(len(V), -1); inv[use] = np.arange(len(use)); b.add(name + tag, (V[use], [[int(inv[i]) for i in f] for f in G]), None, "wing{s}", tint=C[use], fuse=False, surface=surf, mirror=True)
 
 
-def add_legs(b):
-    rows = ([(0.05, -0.05, 0.268), (0.068, -0.082, 0.245), (0.056, -0.104, 0.218), (0.041, -0.108, 0.2)], [(0.056, -0.03, 0.235), (0.082, -0.066, 0.205), (0.074, -0.082, 0.168), (0.062, -0.08, 0.148)], [(0.045, -0.002, 0.205), (0.064, -0.044, 0.172), (0.056, -0.05, 0.136), (0.047, -0.054, 0.114)])
-    for i, P in enumerate(rows):
-        k = (0.9, 1.0, 1.08)[i]; L = spline(P, n=22); t = np.linspace(0, 1, 22); r = k * np.interp(t, [0, 0.3, 0.6, 0.85, 1], [0.018, 0.0195, 0.0155, 0.0135, 0.009]); V, F = tube(L, r, seg=10, per=1); m = (len(V) - 2) // 10; q = np.concatenate([np.repeat(np.clip((np.arange(m) - 2) / 21, 0, 1), 10), [0, 1]])
-        b.add(f"leg{i}", outward((V, F)), None, "body", tint=ramp(q, [(0, FUR_DK), (0.3, "#BDD0DF"), (0.7, FUR), (1, "#A8C0D4")]), fuse=False, mirror=True, surface="fur")
-        T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
-        for j, (s, n, ln) in enumerate(((5, 5, 0.034), (11, 5, 0.03), (16, 5, 0.025))):                                                          # its fur, a cuff of locks at three places
-            x = unit(*np.cross(T[s], (0.2, 1, 0.1))); y = np.cross(T[s], x)
-            for c in range(n):
-                a = 2 * math.pi * (c + 0.5 * j) / n; o = x * math.cos(a) + y * math.sin(a)
-                b.add(f"cuff{i}{j}{c}", lock(L[s] + o * r[s] * 0.72, T[s] + o * 0.24, ln * k, 0.0185 * k, 0.0095, up=o, flick=0.1), (FUR, "#BACEDE", FUR_LT)[(c + j) % 3], "body", fuse=False, mirror=True, surface="fur")
-        e, d = L[-1], unit(*(T[-1] + (0, -0.25, -0.5)))
-        for c, a in enumerate((-0.55, 0.0, 0.55)):
-            w = unit(*(d + np.array([a, 0, 0]))); b.add(f"claw{i}{c}", outward(tube([e, e + w * 0.013 * k, e + w * 0.021 * k + (0, 0.002, -0.006), e + w * 0.024 * k + (0, 0.007, -0.013)], np.array([0.0062, 0.0056, 0.0036, 0.0008]) * k, seg=7, per=3)), CLAW, "body", fuse=False, mirror=True, surface="shell")
+def add_wings(b):
+    add_wing(b, "hind", HIND, (404, 384), 0.298, 5.0, AUR_H, EDGE_H, VEINS_H, 0.012); add_wing(b, "fore", FORE, (404, 325), 0.356, 10.0, AUR_F, EDGE_F, VEINS_F, -0.004)
 
 
-def auroramoth(src, dest):
+def auroramoth(src, out):
     k = Kit(src, coat="fur"); b = Bird(k)
-    add_body(b)
-    k.paint(lambda P: 0.7 * smoothstep(0.27, 0.23, P[:, 2]), FUR_DK, on=["thorax", "back"])
-    tree = b.skin(0.0042, 3)
-    add_fur(b, tree); add_antennae(b); add_legs(b); add_wings(b)
-    b.build(voxel=0.0057, smooth=3, band=0.005, wband=0.03); ease_wings(k, 0.62)
-    n0 = unit(0.62, -0.78, 0.06); E = []
-    for s in (1, -1):
-        n = n0 * (s, 1, 1); h = tree.ray_cast(Vector(HC + (0.0275 * s, 0, 0.006) + n * 0.2), Vector(-n)); E.append((steady(k, np.array(h[0]), n, reach=0.0015), n))
-    def look(u, v):
-        t = np.clip(0.5 - 0.5 * v, 0, 1)[:, None]; c = srgb("#241A48") * (1 - t) + srgb("#5A4596") * t; r = np.hypot(u, v); c[r > 0.86] = srgb(INK)
-        c[np.hypot((u + 0.3) / 0.26, (v - 0.42) / 0.22) < 1] = srgb("#EDF2FA"); c[np.hypot((u - 0.28) / 0.15, (v + 0.4) / 0.12) < 1] = srgb("#A898DC"); return c
-    def lay(state):
-        f = eye_look(state, look, srgb(FUR_LT), srgb(EYE), line=0.15)
-        for s, (p, n) in zip((1, -1), E):
-            k.decal(p, n, (0.0168, 0.0205), f if s > 0 else (lambda u, v: f(-u, v)), eps=0.0026, rings=22, segs=64)
-    k.eye_states(lay)
-    k.export(dest)
+    add_body(b); paint_body(b); add_coat(b); add_claws(b); add_antennae(b); add_wings(b)
+    b.build(voxel=0.0047, smooth=5, band=0.006, wband=0.03); ease_wings(k, 0.37)
+    V, F, _ = k.surfaces[k.name]; tree = BVHTree.FromPolygons(V.tolist(), F)
+    almond = [(0.62, 0.98), (0.98, 0.42), (0.88, -0.3), (0.3, -0.86), (-0.42, -1.0), (-0.92, -0.6), (-0.86, 0.1), (-0.3, 0.74)]; sheen = [(-0.1, 0.5), (0.3, 0.62), (0.44, 0.3), (0.2, 0.02), (-0.14, 0.14)]
+    ex.eyes_of(b, tree, (0.0265, -0.121, 0.3525), unit(0.58, -0.8, 0.14), (0.0142, 0.0186), almond, [(None, lambda u, v: ramp(0.5 + 0.5 * v, [(0, "#4A3690"), (0.55, EYE), (1, "#241A4A")]), None), (sheen, SHEEN, None)], INK, brow=(0.34, 0.5), line=0.26, fine=0.006, rim=1.13)
+    k.export(out)
 
 
 if __name__ == "__main__":

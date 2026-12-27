@@ -107,6 +107,65 @@ public partial class CarpathiaTests
         Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Psychic"));
     }
 
+    /// <summary>Vasile's trial done, for the tests of what comes after his badge.</summary>
+    private static void BringTheFlockHome(StoryState story) => story.SetVar(FlockDrive.Var, FlockDrive.Done);
+
+    [Fact]
+    public void VasileSendsForHisLambsBeforeHisBattle()
+    {
+        var story = TrialsStory();
+        // Turned down: no drive, no battle
+        var no = CoastHost(story, "ColtulVantului_Gym");
+        no.Answers.Enqueue(1);
+        Play(no, "ColtulVantului_Gym", "Leader", "stancu");
+        Assert.Equal(0, story.Var(FlockDrive.Var));
+        // Taken: down in the lower meadow with the drive under way, and still no battle
+        Play(CoastHost(story, "ColtulVantului_Gym"), "ColtulVantului_Gym", "Leader", "stancu");
+        Assert.Equal(FlockDrive.Under, story.Var(FlockDrive.Var));
+        Assert.False(story.HasBadge(RegionDatabase.Carpathia, "Rock"));
+        // Rained on, it is asked for again
+        Play(CoastHost(story, null), FlockDrive.File, FlockDrive.LostScript);
+        Assert.Equal(0, story.Var(FlockDrive.Var));
+        // All home: the battle and the badge, and never asked again
+        Play(CoastHost(story, null), FlockDrive.File, FlockDrive.WonScript);
+        Assert.Equal(FlockDrive.Done, story.Var(FlockDrive.Var));
+        var battle = CoastHost(story, "ColtulVantului_Gym");
+        Play(battle, "ColtulVantului_Gym", "Leader", "stancu");
+        Assert.DoesNotContain(battle.Asked, a => a.Question.Contains("rain"));
+        Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Rock"));
+    }
+
+    /// <summary>Viorica's trial done, for the tests of what comes after her badge.</summary>
+    private static void RunTheSledge(StoryState story) => story.SetVar(SledgeRide.Var, SledgeRide.Done);
+
+    [Fact]
+    public void VioricaLendsHerSledgeBeforeHerBattle()
+    {
+        var story = TrialsStory();
+        var no = CoastHost(story, "Brumari_Gym");
+        no.Answers.Enqueue(1);
+        Play(no, "Brumari_Gym", "Leader", "ghetaru");
+        Assert.Equal(0, story.Var(SledgeRide.Var));
+        Assert.False(story.Has(SledgeRide.WatchesFlag));
+        Play(CoastHost(story, "Brumari_Gym"), "Brumari_Gym", "Leader", "ghetaru");
+        Assert.Equal(SledgeRide.Under, story.Var(SledgeRide.Var));
+        Assert.True(story.Has(SledgeRide.WatchesFlag));
+        Assert.False(story.HasBadge(RegionDatabase.Carpathia, "Ice"));
+        // Too late, it is asked for again
+        Play(CoastHost(story, null), SledgeRide.File, SledgeRide.LostScript);
+        Assert.Equal(0, story.Var(SledgeRide.Var));
+        Assert.False(story.Has(SledgeRide.WatchesFlag));
+        // In time: the battle and the badge, and never asked again
+        story.Set(SledgeRide.WatchesFlag);
+        Play(CoastHost(story, null), SledgeRide.File, SledgeRide.WonScript);
+        Assert.Equal(SledgeRide.Done, story.Var(SledgeRide.Var));
+        Assert.False(story.Has(SledgeRide.WatchesFlag));
+        var battle = CoastHost(story, "Brumari_Gym");
+        Play(battle, "Brumari_Gym", "Leader", "ghetaru");
+        Assert.DoesNotContain(battle.Asked, a => a.Question.Contains("sledge"));
+        Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Ice"));
+    }
+
     [Fact]
     public void EveryFaceIsStoodBeforeOnFoot()
     {

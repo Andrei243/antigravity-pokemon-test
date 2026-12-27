@@ -1,47 +1,139 @@
-# Ossuarion (No. 2442 of our own, grown from Spiritomb) sculpted from nothing on the skeleton and clips of the game's own
-# export of it (sculptkit.py):
+# Ossuarion (No. 2442 of our own) sculpted again from nothing on the skeleton and clips of the game's own export of it
+# (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/ossuarion.py -- <the export's Ossuarion.glb> <out.glb>
-# From its drawing (docs/art/reference/gemini/sinnoh/2442-Ossuarion.jpg) and its three views: Spiritomb with a second
-# keystone. The two stand one on the other, a cairn of dark cracked rock, mossed, cut with spirals and hung with old chain,
-# and what they held is coming out: green light in the cracks and between the stones, and over them, where a flat disc of
-# mist was, a whirlwind of spirits, one great ribbon of ghost wound over another round a dark heart, with faces in them.
-# One face, the largest, turned to whoever stands before it, is the one whose eyes open and shut; the others keep theirs.
-# Bones: root and body (0, 0, 0.48) alone; all of it hangs on the body, as Spiritomb's does.
+# From its drawing and its three views: a cairn of two great keystones, cracked, mossed, cut with spirals and hung with old
+# chain, and what they held coming out of it: a narrow throat of light over the stones that widens to a whirlwind of spirits
+# as broad as half its height again. The whirlwind is one surface (storm): broad torn sheets of smoke wound round and up
+# over a dark heart, each with a pale lip that stands over the gap above it; faces look out of the sheets on every side. What
+# is torn from its edge streams off in thin licks, laid out in the drawing's own pixels (at) on the plane both of the game's
+# cameras look at. One face, the largest, is the one whose eyes open and shut; the others keep theirs.
+# Bones: root and body (0, 0, 0.48) alone; all of it hangs on the body.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from mathutils.bvhtree import BVHTree
-from sculptkit import Kit, ell, tube, hull, loop, srgb, inside, smoothstep, unit, spline, frames, lathe, outward, sibling, args
+from sculptkit import Kit, ell, hull, loop, srgb, smoothstep, unit, spline, outward, sibling, args
 
-Bird = sibling("glacirune").Bird
+g = sibling("glacirune"); Bird, ramp = g.Bird, g.ramp
 Skin = sibling("raitenko").Skin
-faced = sibling("regimonolith").faced
-boar = sibling("boarcane")
-scrollwork, curl = boar.scrollwork, boar.curl
+boar = sibling("boarcane"); scrollwork, curl = boar.scrollwork, boar.curl
 cutout = sibling("totemsight").cutout
-kir = sibling("kirinine")
-lick, wave = kir.lick, kir.wave
-normals = sibling("atlascross").normals
-steady, lay_eyes = sibling("tripluma").steady, sibling("pincerex").lay_eyes
+lick = sibling("kirinine").lick
+lay_eyes = sibling("pincerex").lay_eyes
 
-GHOST, GHOST2, MID, DUSK, HEART = "#83C199", "#9ADBAE", "#5C9775", "#345F4C", "#2F2A3B"
-LIGHT, LIGHT2 = "#6CF79C", "#B4FFCB"
-ROCK, MOSS, MOSS2 = ("#545D54", "#3D4540", "#272D2A"), "#59622F", "#6E7838"
-CARVED, IRON, IRON2, HOLLOW = "#191E1C", "#55604F", "#3B4439", "#1B2B26"
-
-
-class Rock(Skin):
-    """Places on the stones; a ray that goes by them, or down a split, is given the nearest of the rock instead."""
-
-    def cast(self, o, d, h, far=0.56, miss=0.45):
-        o, d = np.array(o, float), np.array(d, float); q = self.tree.ray_cast(o.tolist(), d.tolist(), far)
-        p, n = (np.array(q[0]), -d) if q[0] is not None else [np.array(x) for x in self.tree.find_nearest((o + d * miss).tolist())[:2]]
-        p = p + n * h
-        return np.array([p[0], p[1], max(p[2], 0.004)])
+LIP, PALE, MID, LOW, DUSK, HEART, HEART2 = "#9CEBB2", "#7ACB95", "#5C9A78", "#44705A", "#38504A", "#322839", "#261D2E"
+LIGHT, LIGHT2, FOOT = "#62EE92", "#86FBAE", "#86EFA5"
+ROCK, MOSS, MOSSLT = ("#525D52", "#3C463F", "#262D2A"), "#434D23", "#5C682B"
+CARVED, IRON, IRONLT, HOLLOW = "#191E1C", "#3A4038", "#5C6656", "#1B2B26"
+QX, QZ = 0.00138, 0.00155
+E, N = np.array([0.853, 0.522, 0]), np.array([0.522, -0.853, 0])
 
 
-# ---- the cairn --------------------------------------------------------------------------------------------------------------------------
-def quarry(low, high, z0, z1, e=0.02, seed=0, jit=0.006):
+def at(X, Y, s=0.0):
+    """A place of the drawing, s metres nearer the viewer than the middle of the whirlwind."""
+    return (X - 395) * QX * E + s * N + np.array([0, 0, (728 - Y) * QZ])
+
+
+# ==== the whirlwind =========================================================================================================================
+WIDE = 1.2                                                                # a wide funnel: the wisps stand as much further out as it does
+OUT = spline([(0.1, 0.44, 0), (0.092, 0.5, 0), (0.122, 0.555, 0), (0.2, 0.61, 0), (0.302, 0.664, 0), (0.39, 0.735, 0), (0.438, 0.815, 0), (0.43, 0.89, 0), (0.372, 0.96, 0), (0.278, 1.01, 0), (0.16, 1.038, 0), (0.055, 1.049, 0), (0.002, 1.05, 0)], n=200)[:, :2]
+RUN = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(OUT, axis=0), axis=1))]); LONG = float(RUN[-1])
+NOR = np.gradient(OUT, axis=0); NOR = np.stack([NOR[:, 1], -NOR[:, 0]], 1); NOR /= np.linalg.norm(NOR, axis=1, keepdims=True)
+DEEP = 0.86
+_s = np.linspace(0, LONG, 400); _r = np.interp(_s, RUN, OUT[:, 0]); _z = np.interp(_s, RUN, OUT[:, 1])
+_slope = np.radians(np.interp(_z, [0.45, 0.56, 0.66, 0.8, 0.93, 1.02, 1.05], [68, 52, 35, 28, 31, 48, 60]))
+WIND = np.concatenate([[0], np.cumsum((np.diff(_s) / np.tan(_slope[1:])) / np.maximum(_r[1:], 0.16))])                       # how far round a sheet has gone at each place along the outline
+SHEETS = np.cumsum([0, 1.25, 0.85, 1.15, 0.8, 1.05, 0.9]); SHEETS = SHEETS / SHEETS[-1]; GAP = (0.34, 0.44, 0.42, 0.4, 0.46, 0.38)
+TURN = 0.16 - (2 * math.pi * 0.105 + float(np.interp(np.interp(0.735, OUT[:120, 1], RUN[:120]), _s, WIND)))                    # turned until the first sheet passes where the great face looks out
+
+
+def place(a, l, lift=0.0):
+    """The bare outline turned round: a from the front toward +X, l metres along it from the foot; and its normal."""
+    a, l = np.broadcast_arrays(np.asarray(a, float), np.asarray(l, float)); f = lambda M: np.interp(l, RUN, M)
+    r, z, nr, nz = f(OUT[:, 0]), f(OUT[:, 1]), f(NOR[:, 0]), f(NOR[:, 1]); n = np.stack([np.sin(a) * nr, -np.cos(a) * nr / DEEP, nz], -1); n = n / np.linalg.norm(n, axis=-1, keepdims=True)
+    lean = np.interp(z, [0.5, 0.6, 0.75, 0.95, 1.05], [0.0, 0.015, -0.01, 0.0, 0.03])
+    return np.stack([np.sin(a) * r + lean, -np.cos(a) * r * DEEP, z], -1) + n * np.asarray(lift)[..., None], n
+
+
+def around(u, l):
+    return 2 * math.pi * u + np.interp(l, _s, WIND) + TURN
+
+
+# the faces: which sheet (its middle), height, half width, half height, turn, alight or hollow
+FACES = [(0.105, 0.735, 0.083, 0.108, 6, 0), (0.105, 0.94, 0.052, 0.068, -16, 0), (0.88, 0.835, 0.05, 0.074, 10, 1), (0.42, 0.66, 0.044, 0.054, -14, 1), (0.42, 0.87, 0.05, 0.066, -10, 0), (0.62, 0.78, 0.06, 0.08, 6, 1), (0.74, 0.66, 0.045, 0.056, 8, 0), (0.24, 0.8, 0.048, 0.062, -8, 1)]
+
+
+def along(z):
+    k = int(OUT[:, 1].argmax()); return float(np.interp(z, OUT[:k, 1], RUN[:k]))
+
+
+def face_place(i):
+    u, z, w, h, turn, lit = FACES[i]; l = along(z); p, n = place(around(u, l), l, 0.02); n = unit(n[0], n[1], n[2] * 0.45 + 0.04)
+    x = unit(*np.cross((0, 0, 1.0), n)); y = np.cross(n, x); c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn)); return p, n, x * c + y * s, y * c - x * s, w, h, lit
+
+
+def storm():
+    """The whole whirlwind as one closed net, whose lines run with the sheets; and a colour for each of its points."""
+    m = 98; L = np.linspace(0, LONG * 0.992, m); u, k0, e0 = [], [], []                                                          # the net's lines stand closer at the lips
+    for i in range(6):
+        e = np.concatenate([np.linspace(-0.98, -0.08, 6), [0.0, 0.03, 0.065, 0.11, 0.17], np.linspace(0.24, 0.98, 17)]); t = np.where(e < 0, GAP[i] * (1 + e), GAP[i] + (1 - GAP[i]) * e); u += (SHEETS[i] + (SHEETS[i + 1] - SHEETS[i]) * t).tolist(); k0 += [i] * len(e); e0 += e.tolist()
+    nu = len(u); U, LL = np.meshgrid(np.array(u), L); k = np.tile(np.array(k0), (m, 1)); e = np.tile(np.array(e0), (m, 1)); W = np.diff(SHEETS)[k]
+    f = (LL / np.array([0.43, 0.36, 0.47, 0.34, 0.4, 0.38])[k] + 0.37 * k) % 1.0; tear = np.where(f < 0.88, (f / 0.88) ** 1.6, (1 - f) / 0.12) - 0.4            # the lip runs up into a point and is torn back
+    near = np.where(e < 0, smoothstep(-1.0, -0.05, e), smoothstep(0.75, 0.1, e)); shut = 1 - smoothstep(0.0, 0.16, LL)                                       # a gap closes toward the foot
+    A = around(U - W * near * np.array(GAP)[k] * (0.72 * tear * smoothstep(0.05, 0.2, LL) + 0.7 * shut) + 0.012 * near * np.sin(7 * LL + 1.5 * k) * smoothstep(0.1, 0.3, LL), LL)     # nothing where two sheets meet, or the net folds there
+    H = np.interp(LL, [0, 0.1, 0.3, 0.6, LONG * 0.86, LONG], [0.004, 0.012, 0.04, 0.046, 0.03, 0.0])
+    lip = np.where(e < 0, -0.75 + 0.35 * np.clip(-e * 3, 0, 1), np.interp(e, [0, 0.05, 0.14, 0.5, 0.85, 1.0], [-0.6, 0.72, 1.0, 0.55, 0.05, -0.55])); rip = np.where(e > 0.1, 0.12 * np.sin(2 * math.pi * (2.6 * e + 0.35 * np.sin(5 * LL + k))), 0)
+    P, M = place(A, LL, H * (lip + rip))
+    C = ramp(np.clip(e, 0, 1).ravel(), [(0.0, LIP), (0.1, LIP), (0.2, PALE), (0.42, "#69B187"), (0.62, MID), (0.84, LOW), (1.0, DUSK)]).reshape(m, nu, 3)
+    for c, w_, dark, s in ((0.29, 0.024, 1, 0.0), (0.47, 0.024, 0, 1.7), (0.61, 0.024, 1, 3.1), (0.79, 0.024, 0, 4.4)):                                       # long strokes along each sheet, that come and go
+        on = (np.abs(e - c) < w_) & (np.sin(6.5 * LL + 1.9 * k + s) > -0.25); C = np.where(on[..., None], C * 0.7 if dark else C * 0.5 + srgb(LIP) * 0.5, C)
+    D = np.where((e < -0.3)[..., None], srgb(HEART2), srgb(HEART)); D = np.where(((np.abs(e + 0.45) < 0.1) & (np.sin(7 * LL + 2 * k) > 0.2))[..., None], srgb(DUSK), D); C = np.where((e < 0.0)[..., None], D, C)
+    # the great smooth heads of the spirits, pushed out of their sheets
+    V = P.reshape(-1, 3); C = C.reshape(-1, 3)
+    for i in range(len(FACES)):
+        p, n, x, y, w, h, lit = face_place(i); d = V - p; a, b = d @ x / w, d @ y / h; c = d @ n; r = np.hypot(a * (1 + 0.16 * np.clip(-b, 0, 1)), b); W = smoothstep(1.76, 1.28, r) * (np.abs(c) < 0.16)
+        dome = 0.04 * np.sqrt(np.clip(1 - (r / 1.9) ** 2, 0, 1)) * (w / 0.075) + 0.004; V = V + n * ((dome - c) * W)[:, None]; T = ramp(b, [(-1.1, "#69B187"), (-0.3, PALE if i else "#86DCA0"), (0.7, LIP)]); G = (smoothstep(1.45, 0.95, r) * (np.abs(c) < 0.16))[:, None]; C = C * (1 - G) + T * G
+    z = V[:, 2]; f = smoothstep(0.64, 0.5, z + 0.03 * np.sin(5 * A.ravel()))[:, None]; C = C * (1 - f * 0.85) + srgb(FOOT) * f * 0.85; C = C * (0.86 + 0.14 * smoothstep(0.55, 0.95, z))[:, None]
+    F = [[j * nu + i, j * nu + (i + 1) % nu, (j + 1) * nu + (i + 1) % nu, (j + 1) * nu + i] for j in range(m - 1) for i in range(nu)] + [[m * nu, (i + 1) % nu, i] for i in range(nu)] + [[m * nu + 1, (m - 1) * nu + i, (m - 1) * nu + (i + 1) % nu] for i in range(nu)]
+    V = np.vstack([V, [[0, 0, 0.44]], place(0.0, LONG, 0.0)[0][None]]); C = np.vstack([C, [srgb(FOOT)], [srgb(MID)]]); return V, F, np.clip(C, 0, 1)
+
+
+# what streams off it: the drawing's pixels from root to tip, a depth, and half widths in pixels
+WISPS = [([(190, 262), (130, 262), (98, 232), (96, 196), (120, 160), (128, 116)], 0.04, (36, 27, 21, 15, 9, 0.6)), ([(150, 262), (108, 262), (86, 236)], -0.03, (20, 12, 0.6)),
+         ([(262, 330), (205, 330), (160, 306), (124, 306), (84, 278)], -0.04, (32, 24, 18, 11, 0.6)), ([(300, 376), (250, 372), (214, 348), (176, 352), (130, 326)], 0.03, (22, 18, 14, 9, 0.6)),
+         ([(190, 190), (152, 130), (158, 82), (198, 50), (246, 48), (290, 14)], -0.03, (46, 36, 25, 17, 10, 0.6)), ([(262, 100), (270, 52), (312, 26), (362, 26), (396, 2)], 0.05, (40, 28, 18, 10, 0.6)),
+         ([(380, 82), (420, 36), (470, 24), (512, 34), (552, 18)], -0.05, (38, 28, 18, 11, 0.6)), ([(490, 102), (548, 58), (598, 62), (622, 96), (654, 108)], 0.03, (40, 30, 21, 12, 0.6)),
+         ([(590, 190), (640, 160), (672, 168), (706, 156)], -0.04, (32, 22, 13, 0.6)), ([(600, 280), (668, 256), (700, 214), (698, 172), (676, 142), (688, 98)], 0.03, (38, 28, 21, 15, 9, 0.6)),
+         ([(520, 336), (576, 320), (616, 332), (654, 304), (704, 296)], -0.04, (36, 26, 19, 11, 0.6)), ([(470, 392), (524, 394), (560, 372), (584, 376), (622, 344)], 0.04, (24, 19, 14, 9, 0.6))]
+FLECKS = [(230, 8, -28, 14), (108, 92, 72, 14), (66, 240, 72, 17), (668, 108, 28, 16), (716, 254, -58, 16), (470, -8, 4, 12)]
+
+
+def add_wisps(b):
+    at = lambda X, Y, s=0.0: globals()["at"](395 + (X - 395) * WIDE, Y, s)
+    for i, (P, s, R) in enumerate(WISPS):
+        n = len(P); Q = [at(X, Y, s * (1 - 0.6 * j / n) + 0.012 * math.sin(2.1 * j + i)) for j, (X, Y) in enumerate(P)]; V, F = lick(Q, np.array(R) * QX, N, 0.3); T = np.array(Q); L = spline(T, n=60); j = ((V[:, None] - L[None]) ** 2).sum(2).argmin(1) / 59
+        up = (V - L[(j * 59).astype(int)])[:, 2]; C = ramp(j, [(0, MID), (0.3, "#69B187"), (0.7, PALE), (1, LIP)] if i % 3 else [(0, LOW), (0.4, MID), (1, "#69B187")]); C = np.where((up > 0.006)[:, None], C * 0.45 + srgb(LIP) * 0.55, C); C = np.where((up < -0.008)[:, None], C * 0.7, C)
+        b.add(f"wisp{i}", (V, F), None, "body", tint=C, fuse=False)
+    for i, (X, Y, turn, r) in enumerate(FLECKS):
+        t = math.radians(turn); d = np.array([math.cos(t), math.sin(t)]); m = np.array([-d[1], d[0]])
+        b.add(f"fleck{i}", lick([at(X - d[0] * r * 1.5, Y + d[1] * r * 1.5), at(X - d[0] * r * 0.5 + m[0] * r * 0.25, Y + d[1] * r * 0.5 - m[1] * r * 0.25), at(X + d[0] * r * 0.5, Y - d[1] * r * 0.5), at(X + d[0] * r * 1.6 - m[0] * r * 0.3, Y - d[1] * r * 1.6 + m[1] * r * 0.3)], np.array([0.06, 0.5, 0.38, 0.03]) * r * QX, N, 0.4), PALE if i % 2 else "#69B187", "body", fuse=False)
+
+
+def add_faces(b, tree):
+    for i in range(len(FACES)):
+        p, n, x, y, w, h, lit = face_place(i); S = Skin(tree); on = S.of(lambda u, v, p=p, n=n, x=x, y=y, w=w, h=h: (p + x * u * w + y * v * h + n * 0.25, -n)); kw = dict(fuse=False, glow=LIGHT2) if lit else dict(fuse=False); c = LIGHT2 if lit else HOLLOW
+        jaw = [(-0.5, -0.2), (-0.36, -0.13), (-0.24, -0.3), (-0.1, -0.12), (0.06, -0.3), (0.2, -0.12), (0.34, -0.28), (0.5, -0.16), (0.46, -0.48), (0.36, -0.8), (0.24, -0.62), (0.1, -1.0), (-0.04, -0.68), (-0.18, -0.94), (-0.28, -0.6), (-0.42, -0.72)]
+        b.add(f"jaw{i}", cutout(on, jaw, 0.0035, 0.01, 0.2), c, "body", **kw)
+        if not i:
+            for s in (1, -1):
+                b.add(f"nostril{s}", cutout(on, [(0.04 * s, 0.1), (0.13 * s, -0.04), (0.04 * s, -0.06)], 0.0035, 0.01, 0.2), c, "body", **kw)
+            continue
+        for s in (1, -1):
+            b.add(f"eye{i}{s}", cutout(on, [(s * q[0], q[1]) for q in ((0.12, 0.08), (0.16, 0.34), (0.42, 0.62), (0.68, 0.6), (0.7, 0.28), (0.5, 0.06), (0.28, 0.0))], 0.0035, 0.01, 0.2), c, "body", **kw)
+
+
+# ==== the cairn =============================================================================================================================
+def quarry(low, high, z0, z1, e=0.02, seed=0, jit=0.005):
     """A block of rock between a foot and a top, each a list of corners (x, y) walked alike, its edges and corners struck off."""
     rs = np.random.RandomState(seed); n = len(low); P = []
     for ring, other, z, up in ((low, high, z0, 1), (high, low, z1, -1)):
@@ -52,234 +144,147 @@ def quarry(low, high, z0, z1, e=0.02, seed=0, jit=0.006):
     return hull(P, merge=9)
 
 
+def diced(V, F, fine):
+    """A solid's faces cut into triangles no side of which is longer than fine, corners shared; and the face each came from."""
+    V = [np.array(p, float) for p in V]; T = [(f[0], f[i], f[i + 1], j) for j, f in enumerate(F) for i in range(1, len(f) - 1)]
+    for _ in range(12):
+        mids, new, cut = {}, [], False
+        def mid(i, j):
+            if np.linalg.norm(V[i] - V[j]) <= fine:
+                return None
+            key = (min(i, j), max(i, j))
+            if key not in mids:
+                V.append((V[i] + V[j]) / 2); mids[key] = len(V) - 1
+            return mids[key]
+        for a, b, c, j in T:
+            E_ = sorted(((a, b, c), (b, c, a), (c, a, b)), key=lambda e: -np.linalg.norm(V[e[0]] - V[e[1]])); p, q, r = E_[0]; m = mid(p, q)             # its longest side only
+            if m is None:
+                new.append((a, b, c, j)); continue
+            cut = True; new += [(p, m, r, j), (m, q, r, j)]
+        # a side cut by the triangle on one hand is cut on the other too
+        while True:
+            again = [];  more = False
+            for a, b, c, j in new:
+                for p, q, r in ((a, b, c), (b, c, a), (c, a, b)):
+                    m = mids.get((min(p, q), max(p, q)))
+                    if m is not None:
+                        again += [(p, m, r, j), (m, q, r, j)]; more = True; break
+                else:
+                    again.append((a, b, c, j))
+            new = again
+            if not more:
+                break
+        T = new
+        if not cut:
+            break
+    return np.array(V), [list(t[:3]) for t in T], [t[3] for t in T]
+
+
+def noise(P, s, k=0):
+    """A soft unevenness, near -1..1, of a place in space."""
+    x, y, z = np.asarray(P).T / s; return (np.sin(x * 1.7 + 1.3 * np.sin(y * 1.1 + k) + k) + np.sin(y * 1.9 + 1.2 * np.sin(z * 1.3 + 2 * k)) + np.sin(z * 1.6 + 1.4 * np.sin(x * 1.2 - k) + 2)) / 2.4
+
+
+def add_stone(b, i, V, F, z0, z1, seed):
+    V = np.asarray(V, float); key, V0 = {}, []                                # the hull's faces have corners of their own: joined here, cut up as one, moved, and parted again at its edges
+    F0 = [[key.setdefault(tuple(np.round(V[q], 6)), len(key)) for q in f] for f in F]; V0 = np.array(list(key))
+    V, T, own = diced(V0, F0, 0.0195); light = unit(0.35, -0.45, 0.82); M = np.zeros((len(V), 3)); n_ = []
+    for f in F0:
+        n_.append(unit(*sum(np.cross(V0[f[k]] - V0[f[0]], V0[f[k + 1]] - V0[f[0]]) for k in range(1, len(f) - 1))))
+    for f, j in zip(T, own):
+        for q in f:
+            M[q] += n_[j]
+    M /= np.maximum(np.linalg.norm(M, axis=1), 1e-9)[:, None]; w = noise(V, 0.055, seed); v = (V[:, 2] - z0) / (z1 - z0); q = noise(V, 0.13, seed * 1.7)
+    foot = 0.2 + 0.3 * q + 0.1 * w - v if z0 < 0.1 else -np.ones(len(V)); brow = np.maximum(v - 0.93 + 0.12 * q + 0.07 * w, np.where(M[:, 2] > 0.75, 0.25 * q + 0.12 * w, -1)); m = np.maximum(foot, brow) > 0
+    P = V + M * (0.0025 * w + 0.005 * m)[:, None]; P[:, 2] = np.maximum(P[:, 2], 0); key, G = {}, []
+    for f, j in zip(T, own):
+        G.append([key.setdefault((q, j), len(key)) for q in f])
+    I = np.array([q for q, j in key]); J = np.array([j for q, j in key]); n = np.array(n_)[J]; s = n @ light; K = np.array([srgb(c) for c in ROCK])[np.where(s > 0.42, 0, np.where(s > -0.3, 1, 2))] * (1 + 0.1 * noise(V[I], 0.09, seed + 3))[:, None]
+    K[m[I]] = np.where((w[I][m[I]] > 0.15)[:, None], srgb(MOSSLT), srgb(MOSS)) * (0.9 + 0.12 * n[m[I]][:, 2])[:, None]
+    b.add(f"stone{i}", (P[I], G), None, "body", tint=np.clip(K, 0, 1), fuse=False, surface="shell"); return P[I], G
+
+
 def add_cairn(b):
-    """The two keystones, each split; the parts stand a finger's breadth from one another with the light between them."""
-    T = []
+    """The two keystones, each split; the parts stand a finger's breadth from one another."""
     tilt = lambda V, a, c: np.stack([c[0] + (V[:, 0] - c[0]) * math.cos(a) - (V[:, 2] - c[1]) * math.sin(a), V[:, 1], c[1] + (V[:, 0] - c[0]) * math.sin(a) + (V[:, 2] - c[1]) * math.cos(a)], 1)
-    B = [([(-0.25, -0.16), (-0.052, -0.2), (-0.03, 0.17), (-0.235, 0.17)], [(-0.205, -0.135), (-0.075, -0.16), (-0.05, 0.14), (-0.19, 0.14)], 0.0, 0.262, 1),
-         ([(-0.028, -0.202), (0.13, -0.195), (0.15, 0.175), (-0.01, 0.17)], [(-0.05, -0.16), (0.095, -0.155), (0.11, 0.145), (-0.03, 0.14)], 0.0, 0.272, 2),
-         ([(0.15, -0.19), (0.26, -0.13), (0.25, 0.155), (0.168, 0.175)], [(0.113, -0.152), (0.205, -0.115), (0.2, 0.13), (0.128, 0.143)], 0.0, 0.265, 3)]
-    U = [([(-0.19, -0.115), (-0.065, -0.145), (-0.05, 0.135), (-0.18, 0.13)], [(-0.15, -0.09), (-0.02, -0.115), (-0.01, 0.105), (-0.14, 0.1)], 0.292, 0.5, 4),
-         ([(-0.044, -0.147), (0.198, -0.125), (0.185, 0.13), (-0.03, 0.135)], [(0.002, -0.117), (0.15, -0.1), (0.14, 0.1), (0.012, 0.105)], 0.292, 0.51, 5)]
+    B = [([(-0.26, -0.185), (-0.048, -0.22), (-0.03, 0.18), (-0.245, 0.18)], [(-0.2, -0.14), (-0.066, -0.165), (-0.05, 0.145), (-0.185, 0.145)], 0.0, 0.25, 1), ([(-0.036, -0.222), (0.137, -0.205), (0.15, 0.19), (-0.018, 0.18)], [(-0.052, -0.166), (0.1, -0.155), (0.112, 0.15), (-0.037, 0.145)], 0.0, 0.262, 2),
+         ([(0.149, -0.2), (0.272, -0.14), (0.262, 0.165), (0.163, 0.188)], [(0.112, -0.152), (0.207, -0.115), (0.202, 0.135), (0.125, 0.148)], 0.0, 0.255, 3)]
+    U = [([(-0.196, -0.13), (-0.064, -0.158), (-0.05, 0.145), (-0.186, 0.14)], [(-0.146, -0.095), (-0.02, -0.12), (-0.008, 0.11), (-0.138, 0.105)], 0.28, 0.478, 4), ([(-0.052, -0.16), (0.2, -0.135), (0.19, 0.14), (-0.036, 0.145)], [(-0.007, -0.122), (0.148, -0.1), (0.14, 0.105), (0.005, 0.11)], 0.28, 0.492, 5)]
     VV, FF = [], []
     for i, (lo, hi, z0, z1, s) in enumerate(B + U):
-        V, F = quarry(lo, hi, z0, z1, e=0.024, seed=s)
-        V = V * (1, 1, 1); V[:, 2] = np.maximum(V[:, 2], 0.0)
+        V, F = quarry(lo, hi, z0, z1, e=0.024, seed=s); V[:, 2] = np.maximum(V[:, 2], 0.0)
         if i > 2:
             V = tilt(V, 0.03, (0.0, 0.29))
-        b.add(f"stone{i}", (V, F), None, "body", tint=faced(V, F, ROCK, seed=s, wild=0.06, at=(0.42, -0.3)), fuse=False, surface="shell")
-        FF += [[j + len(VV) for j in f] for f in F]; VV += V.tolist()
-    st = dict(fuse=False, surface="shell")
-    # what is behind the cracks: light
-    for nm, c, r in (("glowlow", (-0.052, 0.0, 0.135), (0.016, 0.158, 0.125)), ("glowlow2", (0.132, 0.0, 0.13), (0.012, 0.155, 0.12)), ("glowtop", (-0.035, 0.0, 0.4), (0.022, 0.112, 0.105))):
-        b.add(nm, hull([np.array(c) + np.array(r) * (x, y, z) + (x * 0 + z * (0.012 if nm == "glowtop" else -0.012), 0, 0) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]), LIGHT, "body", glow=LIGHT, fuse=False)
-    b.add("seam", outward(ell((0, 0, 0.279), (0.2, 0.147, 0.02), sub=3)), LIGHT, "body", fuse=False, glow=LIGHT)
+        V, F = add_stone(b, i, V, F, z0, z1, s); FF += [[j + len(VV) for j in f] for f in F]; VV += V.tolist()
+    box = lambda c, r, lean=0.0: hull([np.array(c) + np.array(r) * (x, y * (1 - 0.13 * (z + 1)), z) + (z * lean, 0, 0) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)])
+    for nm, c, r, lean, col in (("crackA", (-0.05, 0.0, 0.1), (0.013, 0.17, 0.09), -0.006, None), ("crackB", (0.131, 0.0, 0.125), (0.014, 0.15, 0.115), -0.014, None), ("crackC", (-0.036, 0.0, 0.375), (0.016, 0.118, 0.085), 0.016, None)):
+        b.add(nm, box(c, r, lean), col or "#101613", "body", fuse=False, **(dict(glow=col) if col else dict(surface="shell")))
+    b.add("seam", outward(ell((0, 0, 0.268), (0.188, 0.142, 0.017), sub=3)), LIGHT, "body", fuse=False, glow=LIGHT)
     return BVHTree.FromPolygons(VV, FF)
+
+
+class Rock(Skin):
+    """Places on the stones; a ray that goes by them, or down a split, is given the nearest of the rock instead."""
+
+    def cast(self, o, d, h, far=0.56, miss=0.45):
+        o, d = np.array(o, float), np.array(d, float); q = self.tree.ray_cast(o.tolist(), d.tolist(), far); p, n = (np.array(q[0]), -d) if q[0] is not None else [np.array(x) for x in self.tree.find_nearest((o + d * miss).tolist())[:2]]
+        p = p + n * h; return np.array([p[0], p[1], max(p[2], 0.004)])
 
 
 def add_carving(b, tree):
     S = Rock(tree)
-    # the spirals cut in the faces of the stones, before, on the side and behind
-    for i, (o, n, r, h) in enumerate((((-0.148, -0.17, 0.142), (-0.05, -1, 0.15), 0.052, 1), ((0.038, -0.18, 0.135), (0.03, -1, 0.15), 0.06, -1), ((0.225, -0.02, 0.14), (1, -0.1, 0.2), 0.055, 1), ((-0.115, -0.13, 0.39), (-0.1, -1, 0.14), 0.04, 1), ((0.09, -0.13, 0.405), (0.05, -1, 0.12), 0.048, -1),
-                                      ((-0.13, 0.16, 0.13), (-0.05, 1, 0.15), 0.052, -1), ((0.055, 0.17, 0.13), (0, 1, 0.15), 0.056, 1), ((0.09, 0.12, 0.4), (0.05, 1, 0.12), 0.046, 1), ((-0.22, 0.02, 0.13), (-1, 0, 0.2), 0.05, -1), ((0.175, 0.0, 0.4), (1, 0, 0.18), 0.042, 1))):
-        L = curl((0, 0), r * 0.1, r, 1.75, 0.6 + i, hand=h, n=24)
-        scrollwork(b, tree, f"spiral{i}", o, n, (0, 0, 1), L, np.interp(np.linspace(0, 1, 24), [0, 0.2, 0.75, 1], [0.008, 0.0125, 0.0135, 0.005]), CARVED, "body", thick=0.008, lift=0.0016)
-    # cracks running from the splits
-    front = S.of(lambda x, z: (np.array([x, -0.6, z]), np.array([0, 1.0, 0]))); back = S.of(lambda x, z: (np.array([x, 0.6, z]), np.array([0, -1.0, 0])))
-    from_ = lambda P, w: [(x - q, z) for (x, z), q in zip(P, w)] + [(x + q, z) for (x, z), q in zip(P, w)][::-1]
-    for i, (at, P) in enumerate(((front, [(-0.045, 0.19), (-0.07, 0.15), (-0.06, 0.12), (-0.095, 0.075), (-0.085, 0.045)]), (front, [(-0.035, 0.12), (-0.012, 0.075), (-0.02, 0.055), (0.0, 0.02)]), (front, [(-0.01, 0.46), (0.03, 0.44), (0.035, 0.405), (0.02, 0.36), (0.035, 0.32)]), (front, [(0.155, 0.47), (0.135, 0.43), (0.145, 0.4), (0.125, 0.37)]), (back, [(-0.02, 0.2), (0.02, 0.16), (0.01, 0.12), (0.05, 0.06)]), (back, [(0.03, 0.47), (0.055, 0.43), (0.04, 0.39)]))):
-        b.add(f"crack{i}", cutout(at, from_(P, np.interp(np.linspace(0, 1, len(P)), [0, 1], [0.0065, 0.0012])), 0.0018, 0.008, 0.02), CARVED, "body", fuse=False, surface="shell")
-    # moss, at the feet and over the upper edges, in pads with a ragged edge
-    rs = np.random.RandomState(2442)
-    side = S.of(lambda y, z: (np.array([0.7, y, z]), np.array([-1.0, 0, 0]))); left = S.of(lambda y, z: (np.array([-0.7, y, z]), np.array([1.0, 0, 0]))); top = S.of(lambda x, y: (np.array([x, y, 0.9]), np.array([0, 0, -1.0])))
-    for i, (at, c, w, h) in enumerate(((front, (-0.185, 0.045), 0.06, 0.05), (front, (0.065, 0.05), 0.062, 0.042), (front, (0.205, 0.06), 0.035, 0.05), (front, (-0.15, 0.235), 0.045, 0.022), (front, (0.06, 0.25), 0.055, 0.018), (front, (0.085, 0.478), 0.06, 0.03), (front, (-0.105, 0.47), 0.05, 0.028),
-                                      (side, (-0.05, 0.05), 0.08, 0.05), (side, (0.06, 0.24), 0.05, 0.025), (side, (0.0, 0.475), 0.06, 0.03), (back, (0.07, 0.05), 0.062, 0.042), (back, (-0.16, 0.06), 0.055, 0.05), (back, (-0.08, 0.47), 0.06, 0.03), (back, (0.02, 0.24), 0.06, 0.02), (left, (0.03, 0.05), 0.08, 0.045), (left, (-0.02, 0.24), 0.05, 0.022),
-                                      (top, (0.09, -0.05), 0.045, 0.04), (top, (-0.09, -0.04), 0.045, 0.04), (top, (0.06, 0.05), 0.05, 0.035), (top, (-0.175, -0.1), 0.03, 0.03))):
-        q = np.linspace(0, 2 * math.pi, 15, endpoint=False); r = 1 + rs.uniform(-0.32, 0.25, 15)
-        b.add(f"moss{i}", cutout(at, [(c[0] + w * k * math.cos(t), c[1] + h * k * math.sin(t)) for t, k in zip(q, r)], 0.0085, 0.016, 0.03), (MOSS, MOSS2, MOSS)[i % 3], "body", fuse=False, surface="leaf")
+    for i, (o, n, r, h) in enumerate((((-0.148, -0.18, 0.15), (-0.05, -1, 0.2), 0.058, 1), ((0.036, -0.19, 0.145), (0.03, -1, 0.2), 0.068, -1), ((0.235, -0.02, 0.14), (1, -0.1, 0.24), 0.064, 1), ((-0.118, -0.14, 0.375), (-0.1, -1, 0.17), 0.043, 1), ((0.08, -0.14, 0.375), (0.05, -1, 0.15), 0.055, -1),
+                                      ((-0.13, 0.17, 0.135), (-0.05, 1, 0.18), 0.058, -1), ((0.05, 0.18, 0.135), (0, 1, 0.18), 0.064, 1), ((0.09, 0.13, 0.385), (0.05, 1, 0.14), 0.052, 1), ((-0.23, 0.02, 0.135), (-1, 0, 0.24), 0.058, -1), ((0.18, 0.0, 0.385), (1, 0, 0.2), 0.048, 1), ((-0.17, 0.0, 0.38), (-1, 0, 0.2), 0.044, -1))):
+        scrollwork(b, tree, f"spiral{i}", o, n, (0, 0, 1), curl((0, 0), r * 0.1, r, 1.75, 0.6 + i, hand=h, n=17), np.interp(np.linspace(0, 1, 17), [0, 0.2, 0.75, 1], [0.009, 0.0145, 0.0155, 0.005]), CARVED, "body", thick=0.009, lift=0.0024)
+    front = S.of(lambda x, z: (np.array([x, -0.6, z]), np.array([0, 1.0, 0]))); back = S.of(lambda x, z: (np.array([x, 0.6, z]), np.array([0, -1.0, 0]))); wide = lambda P, w: [(x - q, z) for (x, z), q in zip(P, w)] + [(x + q, z) for (x, z), q in zip(P, w)][::-1]
+    for i, (on, P, w) in enumerate(((front, [(-0.05, 0.2), (-0.078, 0.155), (-0.066, 0.12), (-0.105, 0.075), (-0.094, 0.04)], 0.009), (front, [(-0.038, 0.13), (-0.01, 0.08), (-0.022, 0.055), (0.004, 0.018)], 0.008), (front, [(-0.01, 0.45), (0.028, 0.43), (0.032, 0.395), (0.008, 0.35), (0.03, 0.305)], 0.0085), (back, [(-0.02, 0.2), (0.02, 0.16), (0.01, 0.12), (0.05, 0.06)], 0.0085), (back, [(0.03, 0.455), (0.06, 0.42), (0.04, 0.375), (0.07, 0.33)], 0.008))):
+        b.add(f"crack{i}", cutout(on, wide(P, np.interp(np.linspace(0, 1, len(P)), [0, 1], [w, 0.0012])), 0.0022, 0.008, 0.02), CARVED, "body", fuse=False, surface="shell")
 
 
-def chain(b, name, tree, pts, inner, link=0.031, r=0.0062):
-    """Old chain lying on the stones: links turned this way and that along a line drawn round them."""
-    S = Rock(tree); L = spline(pts, per=12); P = []
-    for q in L:
-        c = np.array(inner, float); c = np.array([c[0], c[1], q[2]]); d = unit(*(c - q)); P.append(S.cast(q, d, 0.011))
-    P = np.array(P); s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); n = max(int(s[-1] / (link * 0.72)), 2)
-    Q = np.stack([np.interp(np.linspace(0, s[-1], n), s, P[:, j]) for j in range(3)], 1); T = np.gradient(Q, axis=0)
+def chain(b, name, tree, pts, inner=(0, 0), link=0.044, r=0.0082, free=False):
+    """Old chain lying on the stones (or hanging free of them): links turned this way and that along a line drawn round them."""
+    L = spline(pts, per=12); P = np.array(L)
+    if not free:
+        S = Rock(tree); P = np.array([S.cast(q, unit(*(np.array([inner[0], inner[1], q[2]]) - q)), 0.013) for q in L])
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); n = max(int(s[-1] / (link * 0.72)), 2); K = np.stack([np.interp(np.linspace(0, s[-1], n), s, P[:, j]) for j in range(3)], 1); T = np.gradient(K, axis=0)
     for i in range(n):
-        t = unit(*T[i]); o = unit(*(Q[i] - np.array([inner[0], inner[1], Q[i][2]]))); a = np.cross(t, o); a = unit(*a); w = a * math.cos(0.5) + np.cross(t, a) * math.sin(0.5) if i % 2 else a * math.cos(-0.75) + np.cross(t, a) * math.sin(-0.75)
-        b.add(f"{name}{i}", loop([Q[i] + t * link * 0.56 * math.cos(q) + w * link * 0.33 * math.sin(q) for q in np.linspace(0, 2 * math.pi, 8, endpoint=False)], r, seg=6, per=1), (IRON, IRON2)[i % 2], "body", fuse=False, surface="metal")
+        t = unit(*T[i]); o = unit(*(K[i] - np.array([inner[0], inner[1], K[i][2]]))); a = unit(*np.cross(t, o)); q = 0.5 if i % 2 else -0.75; w = a * math.cos(q) + np.cross(t, a) * math.sin(q)
+        b.add(f"{name}{i}", loop([K[i] + t * link * 0.56 * math.cos(q) + w * link * 0.33 * math.sin(q) for q in np.linspace(0, 2 * math.pi, 8, endpoint=False)], r, seg=6, per=1), (IRONLT, IRON)[i % 2], "body", fuse=False, surface="metal")
 
 
 def add_chains(b, tree):
-    chain(b, "chainA", tree, [(-0.3, 0.1, 0.42), (-0.28, -0.1, 0.44), (-0.17, -0.25, 0.465), (-0.09, -0.27, 0.48)], (0, 0))
-    chain(b, "chainB", tree, [(0.07, -0.28, 0.485), (0.15, -0.25, 0.452), (0.27, -0.1, 0.43), (0.28, 0.06, 0.445), (0.18, 0.25, 0.42), (0.04, 0.28, 0.385), (-0.1, 0.27, 0.4), (-0.24, 0.2, 0.43), (-0.3, 0.1, 0.42)], (0, 0))
-    chain(b, "chainC", tree, [(-0.07, -0.32, 0.262), (-0.12, -0.32, 0.215), (-0.2, -0.29, 0.165), (-0.3, -0.18, 0.135)], (0, 0))
-    chain(b, "chainD", tree, [(0.09, -0.32, 0.265), (0.13, -0.32, 0.21), (0.21, -0.28, 0.165), (0.32, -0.12, 0.17), (0.34, 0.06, 0.2)], (0, 0))
-
-
-# ---- the whirlwind ------------------------------------------------------------------------------------------------------------------------------
-# its outline from the foot to the crown (half width, height): a neck, a high wide shoulder, a full dome over it; and how far
-# its middle stands toward +X at each height: a slanted S
-LINE_ = spline([(0.088, 0.5, 0), (0.096, 0.56, 0), (0.135, 0.625, 0), (0.22, 0.7, 0), (0.325, 0.785, 0), (0.405, 0.87, 0), (0.43, 0.955, 0), (0.405, 1.05, 0), (0.34, 1.145, 0), (0.25, 1.23, 0), (0.15, 1.296, 0), (0.06, 1.332, 0), (0.004, 1.34, 0)], n=160)[:, :2]
-RUN = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(LINE_, axis=0), axis=1))]); LONG = float(RUN[-1])
-OUT_ = np.gradient(LINE_, axis=0); OUT_ = np.stack([OUT_[:, 1], -OUT_[:, 0]], 1); OUT_ /= np.linalg.norm(OUT_, axis=1, keepdims=True)
-DEEP = 0.66
-# the faces: middle's angle round from the front, height, half width, half height, turn, alight (their own light) or hollow
-FACES = [(0.28, 0.85, 0.112, 0.148, 8, 0), (-0.62, 1.03, 0.076, 0.106, 12, 1), (1.3, 0.87, 0.07, 0.096, 10, 0), (0.75, 0.69, 0.053, 0.062, -6, 1), (-1.4, 0.88, 0.06, 0.084, 14, 0), (2.6, 1.0, 0.08, 0.112, 10, 0), (-2.5, 0.84, 0.068, 0.094, 8, 1)]
-
-
-def storm(a, l, lift=0.0, normal=False):
-    """The whirlwind's surface: a round from the front toward +X, l metres along its outline from the foot to the crown."""
-    a, l, lift = np.broadcast_arrays(np.asarray(a, float), np.asarray(l, float), np.asarray(lift, float))
-    g = lambda M: np.interp(l, RUN, M)
-    r, z, nr, nz = g(LINE_[:, 0]), g(LINE_[:, 1]), g(OUT_[:, 0]), g(OUT_[:, 1])
-    N = np.stack([np.sin(a) * nr, -np.cos(a) * nr, nz], -1); N = N / np.linalg.norm(N, axis=-1, keepdims=True)
-    x = np.interp(z, [0.5, 0.62, 0.72, 0.9, 1.08, 1.26], [0.0, 0.035, 0.04, 0.0, 0.015, 0.075])
-    P = np.stack([np.sin(a) * r + x, -np.cos(a) * r * DEEP, z], -1) + N * lift[..., None]
-    return (P, N) if normal else P
-
-
-def along(z):
-    """How far along the outline a height is (below the crown's own flat)."""
-    return np.interp(z, np.maximum.accumulate(LINE_[:, 1]), RUN)
-
-
-def face_place(i):
-    a, z, w, h, turn, lit = FACES[i]
-    p, n = storm(a, along(z), 0.014, normal=True); n = unit(n[0], n[1], n[2] * 0.3)
-    x = unit(*np.cross((0, 0, 1.0), n)); y = np.cross(n, x); c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
-    return p, n, x * c + y * s, y * c - x * s, w, h, lit
-
-
-def add_whirl(b):
-    L = np.linspace(0, LONG * 0.985, 40); a = np.linspace(0, 2 * math.pi, 48, endpoint=False); m = len(L)
-    V = np.vstack([storm(a, np.full(48, l), -min(0.055, 0.02 + l * 0.12) + 0.008 * np.sin(3 * a - 14 * l)) for l in L] + [storm([0], [0.0]) * (0, 0, 1), storm([0], [LONG], -0.055)])
-    F = [[i * 48 + j, i * 48 + (j + 1) % 48, i * 48 + 48 + (j + 1) % 48, i * 48 + 48 + j] for i in range(m - 1) for j in range(48)] + [[m * 48, (j + 1) % 48, j] for j in range(48)] + [[m * 48 + 1, (m - 1) * 48 + j, (m - 1) * 48 + (j + 1) % 48] for j in range(48)]
-    b.add("heart", outward((V, F)), HEART, "body")
-    # the spirits' heads, drawn long, each running off into the wind behind it
-    for i in range(len(FACES)):
-        p, n, x, y, w, h, lit = face_place(i); M = np.stack([x, y, n])
-        q, f = ell((0, 0, 0), (1, 1, 1), sub=4)
-        q = q * np.stack([1 - 0.24 * np.clip(-q[:, 1], 0, 1), np.ones(len(q)), np.ones(len(q))], 1)
-        b.add(f"ghost{i}", ((q * (w, h, w * 0.62)) @ M + p, f), GHOST if i else GHOST2, "body")
-    # bright where it comes up out of the stone
-    b.paint(lambda P: 1 - smoothstep(0.53, 0.63, P[:, 2]), LIGHT, on=["heart"])
-
-
-def ribbon_of(b, name, a, l, lift, w, thick, base, top, low, m=10):
-    """One ribbon of the storm: its middle line round (a) and along (l) the surface, its half width at each place, its upper edge pale and its lower dark."""
-    P, O = storm(a, l, lift, normal=True); n = len(P); T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-9)
-    U = np.cross(O, T); U /= np.linalg.norm(U, axis=1, keepdims=True); U = U * (1 if U[n // 3, 2] > 0 else -1); V, C = [], []
-    for j in range(n):
-        for c in np.linspace(0, 2 * math.pi, m, endpoint=False):
-            V.append(P[j] + U[j] * w[j] * math.cos(c) + O[j] * w[j] * thick * math.sin(c)); h = math.cos(c)
-            g = np.clip(h * 1.7 - 0.85, 0, 1) if math.sin(c) > -0.2 else 0; d = np.clip(-h * 1.1 - 0.15, 0, 1)
-            C.append((base * (1 - g) + top * g) * (1 - d) + low * d)
-    F = [[j * m + c, j * m + (c + 1) % m, j * m + m + (c + 1) % m, j * m + m + c] for j in range(n - 1) for c in range(m)] + [list(range(m))[::-1], [(n - 1) * m + c for c in range(m)]]
-    b.add(name, outward((np.array(V), F)), None, "body", tint=np.array(C), fuse=False)
-
-
-def add_ribbons(b):
-    """The ribbons of ghost: a steep coat of them wound from the foot over the shoulder to the crown, dark ones deep between
-    the pale, and greater ones flung across those; each dips behind the faces."""
-    def dips(a, z, w):
-        off = np.zeros(len(a))
-        for ca, cz, fw, fh, _, _ in FACES:                                      # drawn in where a face looks out
-            d = np.abs((a - ca + math.pi) % (2 * math.pi) - math.pi) / (fw / 0.36 * 1.15 + w * 2.0); e = np.abs(z - cz) / (fh + w * 0.9)
-            off = off - 0.065 * smoothstep(1.3, 0.55, np.hypot(d, e))
-        return np.maximum(off, -0.07)
-    pale = [(srgb("#5B9273"), srgb(GHOST2), srgb(DUSK)), (srgb("#66A482"), srgb(GHOST2), srgb("#3F6F5A")), (srgb("#4B7C61"), srgb("#83C199"), srgb("#2C5142"))]
-    night = (srgb("#3F374B"), srgb("#5A5B68"), srgb("#28232F"))
-    rs = np.random.RandomState(11); n = 15
-    for i in range(n):
-        dark = i % 3 == 1; fat = (1.35, 0.95, 0.85, 1.15, 0.9)[i % 5] * (1.2 if dark else 1.0)
-        l1 = LONG * ((1.0, 0.86, 0.93)[i % 3] if not dark else 0.95); l = np.linspace(0.012 + 0.05 * (i % 4), l1, 54); r = np.interp(l, RUN, LINE_[:, 0])
-        steep = math.tan(math.radians(33 + 5 * math.sin(2.3 * i)))
-        a = 2 * math.pi * i / n + np.concatenate([[0], np.cumsum(np.diff(l) / steep / np.maximum((r[1:] + r[:-1]) / 2, 0.14))]) + 0.11 * np.sin(9 * l + 1.9 * i)
-        t = np.linspace(0, 1, 54); w = np.clip(2 * math.pi * r / n * 0.36, 0.013, 0.07) * fat * np.interp(t, [0, 0.1, 0.8, 1], [0.35, 1, 0.95, 0.12])
-        ribbon_of(b, f"ribbon{i}", a, l, dips(a, np.interp(l, RUN, LINE_[:, 1]), w) + (-0.022 if dark else -0.012 + 0.012 * math.sin(3.1 * i)), w, 0.62, *(night if dark else pale[i % 3]))
-    # the greater ones, thrown over the coat at a slant of their own: where round, how high, how far round, how much they climb
-    for i, (a0, z0, da, dz, r, c) in enumerate(((-1.75, 0.74, 1.9, 0.33, 0.05, 1), (-1.0, 0.98, 2.2, 0.31, 0.052, 0), (1.7, 0.76, 2.0, 0.42, 0.054, 0), (2.9, 1.0, 2.2, 0.3, 0.046, 2), (-2.9, 0.68, 1.8, 0.28, 0.04, 2))):
-        t = np.linspace(0, 1, 40); a = a0 + da * t; z = z0 + dz * t + 0.03 * np.sin(6 * t + i); l = along(np.minimum(z, 1.315)); w = r * np.interp(t, [0, 0.2, 0.5, 0.85, 1], [0.04, 0.7, 1, 0.55, 0.03])
-        ribbon_of(b, f"great{i}", a, l, dips(a, z, w) + 0.022 * np.sin(math.pi * t) + 0.004, w, 0.6, *pale[c])
-    # what each face trails behind it: the ribbon it is the head of, from its brow up and round with the wind
-    for i in range(len(FACES)):
-        p, n_, x, y, w, h, lit = face_place(i); t = np.linspace(0, 1, 26); far = 1.75 if i == 0 else 1.3
-        a = FACES[i][0] + 0.02 + far * t; z = FACES[i][1] + h * 0.42 * np.sin(math.pi / 2 * np.clip(t * 3.2, 0, 1)) + (0.36 if i == 0 else 0.24) * t + 0.012 * np.sin(9 * t)
-        W = np.interp(t, [0, 0.14, 0.4, 0.75, 1], [0.8, 0.72, 0.54, 0.34, 0.02]) * w
-        ribbon_of(b, f"trail{i}", a, along(np.minimum(z, 1.315)), 0.03 + 0.014 * np.sin(math.pi * t) - w * 0.72 * smoothstep(0.42, 0.12, t), W, 0.55, srgb("#74B28E" if i == 0 else "#69A483"), srgb(GHOST2), srgb("#477A61"), m=12)
-    # tongues torn from its edge all round, the crown's too, no two alike: where round, along, length, thickness, how much they rise, which way they wave
-    for i, (a, z, L, r, up, g) in enumerate(((1.45, 0.72, 0.16, 0.02, 0.35, 1), (1.7, 0.8, 0.25, 0.028, 0.5, -1), (1.4, 0.92, 0.17, 0.022, 0.6, 1), (1.62, 1.0, 0.29, 0.032, 0.75, -1), (1.5, 1.09, 0.2, 0.026, 0.9, 1), (1.7, 1.2, 0.23, 0.029, 0.8, -1),
-                                             (-1.45, 0.71, 0.14, 0.019, 0.3, -1), (-1.65, 0.79, 0.22, 0.026, 0.45, 1), (-1.42, 0.9, 0.28, 0.031, 0.6, -1), (-1.7, 1.0, 0.18, 0.024, 0.7, 1), (-1.5, 1.085, 0.27, 0.032, 0.85, -1), (-1.4, 1.19, 0.17, 0.024, 0.8, 1),
-                                             (-1.2, 1.285, 0.14, 0.025, 0.3, -1), (1.3, 1.3, 0.17, 0.028, 0.3, 1), (2.7, 1.26, 0.17, 0.027, 0.5, -1), (-2.5, 1.16, 0.17, 0.025, 0.6, 1), (2.4, 0.85, 0.18, 0.024, 0.5, 1))):
-        l = along(z); p, o = storm(a, l, -0.03, normal=True); u = np.array([0, 0, 1.0]); s = np.array([math.cos(a), math.sin(a) * DEEP, 0])
-        d = unit(*(o * 0.8 + u * 0.5 * up + s * (0.75 if z > 1.25 else 0.3)))
-        v = u if abs(d[2]) < 0.8 else np.array([1.0, 0, 0])
-        b.add(f"tongue{i}", lick(wave(p, d, L, v, bend=1.5 * g, curl=0.12), np.array([1.6, 1.35, 1.0, 0.62, 0.32, 0.07]) * r, unit(*np.cross(d, v)), 0.6), ("#6BA684", "#4F8167", "#83C199")[i % 3], "body", fuse=False)
-
-
-def add_faces(b, tree):
-    """The lesser faces, whose eyes and mouths never change: some alight from within, some hollow; and the great one's mouth."""
-    for i in range(len(FACES)):
-        p, n, x, y, w, h, lit = face_place(i); S = Skin(tree)
-        at = S.of(lambda u, v, p=p, n=n, x=x, y=y, w=w, h=h: (p + x * u * w + y * v * h + n * 0.3, -n))
-        kw = dict(fuse=False, glow=LIGHT2) if lit else dict(fuse=False)
-        c = LIGHT2 if lit else HOLLOW
-        jaw = [(-0.42, -0.3), (-0.3, -0.22), (-0.2, -0.36), (-0.08, -0.22), (0.04, -0.36), (0.16, -0.22), (0.28, -0.36), (0.4, -0.24), (0.36, -0.5), (0.27, -0.76), (0.18, -0.6), (0.08, -0.88), (-0.03, -0.66), (-0.14, -0.86), (-0.22, -0.6), (-0.33, -0.7)]
-        b.add(f"jaw{i}", cutout(at, jaw, 0.0035, 0.01, 0.2), c, "body", **kw)
-        if not i:
-            for s in (1, -1):
-                b.add(f"nostril{s}", cutout(at, [(0.03 * s, 0.02), (0.1 * s, -0.09), (0.03 * s, -0.12)], 0.0035, 0.01, 0.2), c, "body", **kw)
-            continue
-        for s in (1, -1):
-            b.add(f"eye{i}{s}", cutout(at, [(s * q[0], q[1]) for q in ((0.14, 0.12), (0.2, 0.36), (0.42, 0.52), (0.6, 0.46), (0.62, 0.22), (0.44, 0.06), (0.26, 0.02))], 0.0035, 0.01, 0.2), c, "body", **kw)
+    chain(b, "chainA", tree, [(-0.31, 0.1, 0.385), (-0.29, -0.1, 0.4), (-0.18, -0.25, 0.43), (-0.1, -0.27, 0.45)]); chain(b, "chainB", tree, [(0.07, -0.28, 0.462), (0.15, -0.25, 0.425), (0.27, -0.1, 0.395), (0.28, 0.06, 0.41), (0.18, 0.25, 0.39), (0.04, 0.28, 0.345), (-0.1, 0.27, 0.36), (-0.24, 0.2, 0.39), (-0.31, 0.1, 0.385)])
+    chain(b, "chainC", tree, [(-0.08, -0.34, 0.25), (-0.13, -0.34, 0.2), (-0.21, -0.31, 0.15), (-0.32, -0.19, 0.125)]); chain(b, "chainD", tree, [(0.1, -0.34, 0.25), (0.14, -0.34, 0.195), (0.22, -0.3, 0.15), (0.34, -0.13, 0.155), (0.36, 0.06, 0.185), (0.24, 0.3, 0.16), (0.08, 0.34, 0.2), (0.0, 0.34, 0.245)])
+    chain(b, "chainE", tree, [(-0.25, -0.1, 0.13), (-0.292, -0.12, 0.128), (-0.312, -0.125, 0.165), (-0.3, -0.12, 0.215)], free=True); chain(b, "chainF", tree, [(0.255, 0.05, 0.17), (0.296, 0.075, 0.15), (0.322, 0.09, 0.185), (0.312, 0.085, 0.235)], free=True)
 
 
 def add_light(b):
-    """Light licking up out of the stones: from the split between them, before and at each side, and round the whirlwind's foot."""
-    st = dict(fuse=False, glow=LIGHT)
-    for i, (P, r, n) in enumerate((([(-0.05, -0.165, 0.255), (-0.085, -0.18, 0.3), (-0.1, -0.175, 0.345), (-0.125, -0.17, 0.375), (-0.115, -0.17, 0.425)], 0.02, (0, 1, 0)), ([(0.1, -0.155, 0.27), (0.14, -0.17, 0.3), (0.15, -0.165, 0.35), (0.17, -0.16, 0.38), (0.165, -0.155, 0.42)], 0.018, (0, 1, 0)),
-                                   ([(-0.02, -0.17, 0.285), (-0.025, -0.18, 0.31), (-0.01, -0.178, 0.335), (-0.02, -0.176, 0.365)], 0.015, (0, 1, 0)),
-                                   ([(0.17, -0.02, 0.28), (0.235, -0.03, 0.285), (0.262, -0.03, 0.335), (0.24, -0.03, 0.385), (0.268, -0.03, 0.45)], 0.021, (0.5, -0.85, 0)), ([(-0.17, -0.02, 0.28), (-0.235, -0.02, 0.29), (-0.255, -0.02, 0.34), (-0.23, -0.02, 0.39), (-0.255, -0.02, 0.455)], 0.021, (0.5, -0.85, 0)),
-                                   ([(0.05, 0.15, 0.28), (0.075, 0.18, 0.31), (0.06, 0.175, 0.36), (0.08, 0.172, 0.41)], 0.019, (0, 1, 0)), ([(-0.09, 0.15, 0.28), (-0.11, 0.18, 0.31), (-0.095, 0.175, 0.35), (-0.11, 0.172, 0.39)], 0.017, (0, 1, 0)),
-                                   ([(0.143, -0.18, 0.09), (0.15, -0.205, 0.12), (0.142, -0.2, 0.155), (0.156, -0.195, 0.2)], 0.02, (0, 1, 0)))):
-        R = np.interp(np.linspace(0, 1, len(P)), [0, 0.3, 0.7, 1], [0.8, 1, 0.75, 0.08]) * r
-        b.add(f"flame{i}", lick(P, R, n, 0.75), LIGHT, "body", **st)
-    for i in range(9):
-        a = 2 * math.pi * i / 9 + 0.35; o = np.array([math.sin(a), -0.72 * math.cos(a), 0]); L = 0.15 + 0.04 * math.sin(2.7 * i)
-        p = np.array([0.0, 0, 0.485]) + o * 0.095
-        s = np.cross(o, (0, 0, 1.0)) * (0.022 if i % 2 else -0.022) / 0.8
-        b.add(f"foot{i}", lick([p, p + o * 0.006 + s * 0.5 + (0, 0, L * 0.26), p + o * 0.022 - s * 0.5 + (0, 0, L * 0.52), p + o * 0.045 + s * 0.4 + (0, 0, L * 0.78), p + o * 0.075 - s * 0.2 + (0, 0, L)], [0.027, 0.026, 0.02, 0.012, 0.002], np.cross(o, (0, 0, 1.0)), 0.8), (LIGHT, "#4FD884", LIGHT)[i % 3], "body", **st)
+    """Light licking up out of the splits of the stones, and round the throat of the whirlwind."""
+    for i, (P, r, n) in enumerate((([(-0.05, -0.185, 0.235), (-0.09, -0.205, 0.285), (-0.105, -0.195, 0.325), (-0.135, -0.19, 0.355), (-0.12, -0.185, 0.41)], 0.023, (0, 1, 0)), ([(-0.03, -0.185, 0.262), (0.03, -0.195, 0.272), (0.1, -0.19, 0.285), (0.145, -0.18, 0.325), (0.135, -0.175, 0.365), (0.16, -0.17, 0.415)], 0.024, (0, 1, 0)),
+                                   ([(0.17, 0.05, 0.268), (0.255, 0.085, 0.262), (0.3, 0.105, 0.3), (0.268, 0.09, 0.35), (0.305, 0.11, 0.41), (0.29, 0.1, 0.47)], 0.023, N), ([(-0.17, -0.05, 0.268), (-0.25, -0.095, 0.262), (-0.292, -0.12, 0.3), (-0.262, -0.1, 0.355), (-0.298, -0.12, 0.415), (-0.28, -0.11, 0.475)], 0.023, N),
+                                   ([(0.05, 0.16, 0.265), (0.085, 0.2, 0.3), (0.06, 0.19, 0.345), (0.09, 0.182, 0.405)], 0.025, (0, 1, 0)), ([(-0.09, 0.16, 0.265), (-0.12, 0.2, 0.3), (-0.1, 0.19, 0.335), (-0.125, 0.182, 0.385)], 0.022, (0, 1, 0)), ([(0.142, -0.2, 0.06), (0.152, -0.225, 0.1), (0.14, -0.215, 0.145), (0.168, -0.205, 0.2)], 0.026, (0, 1, 0)))):
+        b.add(f"flame{i}", lick(P, np.interp(np.linspace(0, 1, len(P)), [0, 0.3, 0.7, 1], [0.8, 1, 0.7, 0.05]) * r, n, 0.45), LIGHT, "body", fuse=False, glow=LIGHT)
+    for i, (P, r) in enumerate((([(338, 440), (322, 408), (290, 392), (270, 362)], 20), ([(452, 440), (470, 408), (504, 396), (530, 364)], 20), ([(384, 442), (366, 412), (376, 382), (352, 350)], 19), ([(430, 442), (440, 412), (424, 386), (446, 352)], 17))):       # they lean out from the throat
+        for s in (1, -1):
+            b.add(f"throat{i}{s}", lick([at(X, Y, s * (0.07 + (0.025 if i > 1 else 0.008) * j)) for j, (X, Y) in enumerate(P)], np.array([1.2, 1.0, 0.62, 0.04]) * r * QX, N, 0.4), FOOT, "body", fuse=False, glow=LIGHT)
 
 
-EYE = [(-0.72, -0.62), (-0.95, -0.1), (-0.72, 0.4), (-0.2, 0.72), (0.42, 0.95), (0.92, 0.72), (1.0, 0.1), (0.8, -0.5), (0.35, -0.9), (-0.25, -0.95)]
-
-
-EYE = [tuple(p[:2]) for p in spline([(u, v, 0) for u, v in EYE], per=3, closed=True)]
+EYE = [tuple(p[:2]) for p in spline([(u, v, 0) for u, v in [(-0.72, -0.62), (-0.95, -0.1), (-0.72, 0.4), (-0.2, 0.72), (0.42, 0.95), (0.92, 0.72), (1.0, 0.1), (0.8, -0.5), (0.35, -0.9), (-0.25, -0.95)]], per=3, closed=True)]
 
 
 def look(u, v):
-    C = np.tile(srgb(HOLLOW), (len(u), 1))
-    C[np.hypot((u + 0.06) / 0.4, (v + 0.12) / 0.44) < 1] = srgb("#4FD884")
-    C[np.hypot((u + 0.06) / 0.24, (v + 0.12) / 0.28) < 1] = srgb(LIGHT2)
-    return C
+    C = np.tile(srgb(HOLLOW), (len(u), 1)); C[np.hypot((u + 0.06) / 0.42, (v + 0.12) / 0.46) < 1] = srgb("#4FD884"); C[np.hypot((u + 0.06) / 0.25, (v + 0.12) / 0.29) < 1] = srgb(LIGHT2); return C
 
 
 def ossuarion(src, out):
-    k = Kit(src, coat="fur"); b = Bird(k)
-    add_whirl(b)
-    tree = b.skin(0.0098, smooth=3)
-    add_faces(b, tree); add_ribbons(b); add_light(b)
-    rock = add_cairn(b)
-    add_carving(b, rock); add_chains(b, rock)
-    b.build(voxel=0.0098, smooth=3, band=0.006, wband=0.05)
-    p, n, x, y, w, h, _ = face_place(0); E = []
+    k = Kit(src, coat="fur"); b = Bird(k); V, F, C = storm(); tree = BVHTree.FromPolygons(V.tolist(), F)
+    b.add("storm", (V, F), None, "body", tint=C, fuse=False); add_faces(b, tree); add_wisps(b); add_light(b); rock = add_cairn(b); add_carving(b, rock); add_chains(b, rock)
+    b.build(); W = np.zeros((len(V), len(k.bones))); W[:, k.bones.index("body")] = 1; k.surfaces[k.name] = (V, F, W)                 # nothing here is fused: the eyes are laid on the whirlwind itself
+    p, n, x, y, w, h, _ = face_place(0); V = []
     for s in (1, -1):
-        m = unit(*(n + x * s * 0.32)); q = p + x * s * w * 0.44 + y * h * 0.3 + n * w * 0.5
-        E.append((steady(k, q, m, up=tuple(y), reach=0.0025), m))
-    CUT = [(u, min(v, 0.08 + 0.45 * u)) for u, v in EYE]                 # a glare: the socket itself cut slantwise
-    k.eye_states(lambda st: lay_eyes(k, "Open" if st == "Fierce" else st, E, (0.036, 0.041), CUT if st == "Fierce" else EYE, look, GHOST2, "#2B4A3E" if st in ("Open", "Fierce") else HOLLOW, up=tuple(y), rimwide=1.14, shut=1.0, line=0.22 if st != "Squeeze" else 0.17))
+        m = unit(*(n + x * s * 0.3)); q = p + x * s * w * 0.46 + y * h * 0.34; r = tree.ray_cast((q + m * 0.2).tolist(), (-m).tolist()); V.append((np.array(r[0]), m))
+    CUT = [(u, min(v, 0.08 + 0.45 * u)) for u, v in EYE]                      # a glare: the socket itself cut slantwise
+    k.eye_states(lambda st: lay_eyes(k, "Open" if st == "Fierce" else st, V, (0.03, 0.036), CUT if st == "Fierce" else EYE, look, "#94E6AC", "#2B4A3E" if st in ("Open", "Fierce") else HOLLOW, up=tuple(y), rimwide=1.14, shut=1.0, line=0.22 if st != "Squeeze" else 0.17))
     k.export(out)
 
 

@@ -1,8 +1,10 @@
 {
   // Colțul Vântului (plan 46 · CP21), the high pass's town at 96 m on its shelf of the ridge: a handful of log houses in
   // the wooden way round a paved square where the pony road comes up, the Pokémon Center west of the square and Vasile
-  // Stâncu's Rock gym east of it; south of the square the ground rises into Route 5's hollow. Scripts:
-  // coltul_vantului.txt (the rival at the foot of the ridge, plan 46 · CP25b); the gym's are ColtulVantului_Gym.txt
+  // Stâncu's Rock gym east of it; south of the square the ground rises into Route 5's hollow. Across
+  // the square from the gym is Vasile's fold, open to the square, where his round-up ends (OpenWorld/FlockDrive.cs).
+  // Scripts: coltul_vantului.txt (the rival at the foot of the ridge, plan 46 · CP25b; the round-up's two ends); the
+  // gym's are ColtulVantului_Gym.txt
   "markers": [
     { "name": "coltul_square", "at": [10, 96, 136], "yaw": 180 },
     { "name": "coltul_center_door", "at": [-12, 96, 144], "yaw": 180 },
@@ -28,6 +30,13 @@
     }
   ],
   "solids": [
+    // Vasile's fold (plan 46 · CP21, his round-up)
+    { "name": "the fold's north side, west", "min": [22.05, 95.9, 138.55], "max": [26.45, 97.1, 138.95] },
+    { "name": "the fold's north side, east", "min": [26.55, 95.9, 138.55], "max": [30.95, 97.1, 138.95] },
+    { "name": "the fold's south side, west", "min": [22.05, 96.3, 146.05], "max": [26.45, 97.6, 146.45] },
+    { "name": "the fold's south side, east", "min": [26.55, 96.3, 146.05], "max": [30.95, 97.6, 146.45] },
+    { "name": "the fold's east side, north", "min": [31.05, 95.9, 138.8], "max": [31.45, 97.1, 142.45] },
+    { "name": "the fold's east side, south", "min": [31.05, 96.3, 142.55], "max": [31.45, 97.6, 146.2] },
     // Along the road and in the yards (2026-12-26)
     {"name": "a well, 1 by the way", "min": [-2.07, 95.93, 118.94], "max": [0.03, 98.77, 121.04]},
     {"name": "a woodpile, 2 by the way", "min": [7.71, 95.67, 106.69], "max": [8.81, 97.51, 109.79]},
@@ -65,7 +74,7 @@
       "moves": "wander", "radius": 3
     },
     {
-      "name": "stableman_square", "at": [20, 96, 140], "yaw": 180, "look": "shepherd", "displayName": "Stableman",
+      "name": "stableman_square", "at": [24, 96, 136.5], "yaw": 270, "look": "shepherd", "displayName": "Stableman",
       "lines": ["A Hucul pony! You don't see one carry a rider up the bends every day. They're born on these roads."]
     },
     {
@@ -78,6 +87,13 @@
     { "at": [24, 128], "kind": "pine", "size": 1.0, "trunk": true }
   ],
   "monuments": [
+    // Vasile's fold (plan 46 · CP21, his round-up)
+    { "name": "the fold's north side, west", "kind": "fence", "min": [22, 95.9, 138.5], "max": [26.5, 97.1, 139] },
+    { "name": "the fold's north side, east", "kind": "fence", "min": [26.5, 95.9, 138.5], "max": [31, 97.1, 139] },
+    { "name": "the fold's south side, west", "kind": "fence", "min": [22, 96.3, 146], "max": [26.5, 97.6, 146.5] },
+    { "name": "the fold's south side, east", "kind": "fence", "min": [26.5, 96.3, 146], "max": [31, 97.6, 146.5] },
+    { "name": "the fold's east side, north", "kind": "fence", "min": [31, 95.9, 138.75], "max": [31.5, 97.1, 142.5], "faces": "right" },
+    { "name": "the fold's east side, south", "kind": "fence", "min": [31, 96.3, 142.5], "max": [31.5, 97.6, 146.25], "faces": "right" },
     // Along the road and in the yards (2026-12-26)
     {"name": "a well, 1 by the way", "kind": "well", "min": [-2.22, 95.92, 118.79], "max": [0.18, 98.82, 121.19], "faces": "right"},
     {"name": "a woodpile, 2 by the way", "kind": "woodPile", "min": [7.66, 95.66, 106.64], "max": [8.86, 97.56, 109.84], "faces": "left"},

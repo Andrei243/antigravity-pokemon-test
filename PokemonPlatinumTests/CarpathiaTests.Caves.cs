@@ -45,6 +45,7 @@ public partial class CarpathiaTests
         Assert.False(story.Has("FLAG_CARPATHIA_ZAMFIRA_BEATEN"));
 
         // The Ice gym: the badge, and Viorica gone down to the giant's bone to tell the Uriași's tale
+        RunTheSledge(story);
         Play(CoastHost(story, "Brumari_Gym"), "Brumari_Gym", "Leader", "ghetaru");
         Assert.True(story.HasBadge(RegionDatabase.Carpathia, "Ice"));
         Assert.True(story.Has("FLAG_CARPATHIA_GHETARU_AT_BONE"));
