@@ -155,7 +155,7 @@ public class TerrainTests
             ("leaves", NatureArt.Leaves(cutout: false), 3),
             ("leaf shell", NatureArt.Leaves(cutout: true), 3),
             ("bark", NatureArt.Bark(), 3),
-            ("ledge", NatureArt.LedgeFace(), 6)
+            ("ledge", Turf.LedgeFace(SeasonPalette.Default), 6)
         };
         foreach (var (name, art, maxShades) in textures)
         {

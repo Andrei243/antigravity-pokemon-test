@@ -59,6 +59,7 @@ internal static class FieldWildlife
         bool snowy = winter || here?.Snowbound == true;
         if (fair && day && !snowy) { Butterflies(at, into); Dragonflies(at, into); Pollen(at, into); }
         if (fair && night && !snowy) Fireflies(at, into);
+        if (night) Watchers(at, into);
         if (snowy && day) Glints(at, into);
         if (at.Weather is FieldWeather.Clear or FieldWeather.Cloudy or FieldWeather.Ash) Drifting(at, here, into);
         if (fair && day) Flocks(at, into);
@@ -184,6 +185,36 @@ internal static class FieldWildlife
                 into.Add(new WildQuad(new Vector3(x, y - 0.03f, z + 0.01f), WildlifeArt.Mote, Rgb(244, 255, 190, (int)(250f * pulse)), Glows: true));
             }
     }
+
+    /// <summary>How long a pair of eyes looks out of a wood before others do elsewhere, in seconds, and how near whoever comes may be before they are gone, in tiles.</summary>
+    internal const float WatchSeconds = 11f, WatchersFlee = 2.6f;
+
+    // Somebody looks out from under the trees after dark: two points that blink, glance aside, and are gone when one comes near
+    private static void Watchers(in WildMoment at, List<WildQuad> into)
+    {
+        int x0 = (int)MathF.Floor(at.X), z0 = (int)MathF.Floor(at.Z);
+        for (int z = z0 - ReachNorth; z <= z0 + ReachSouth; z++)
+            for (int x = x0 - ReachX; x <= x0 + ReachX; x++)
+            {
+                if (!IsTree(at.Map, x, z) || IsTree(at.Map, x, z + 1) || !IsTree(at.Map, x, z - 1) || !at.Map.InBounds(x, z + 1)) continue;
+                double own = at.Now + Rand(x, z, 1541) * WatchSeconds;
+                int turn = (int)(Math.Floor(own / WatchSeconds) % 100000);
+                if (Rand(x + turn * 37, z + turn * 11, 1542) > 0.1f) continue;
+                float t = (float)(own % WatchSeconds);
+                float seen = Math.Clamp(MathF.Min(t - 1f, WatchSeconds - 1f - t) / 0.4f, 0f, 1f) * Math.Clamp((MathF.Max(MathF.Abs(at.X - x - 0.5f), MathF.Abs(at.Z - z - 1f)) - WatchersFlee) / 0.6f, 0f, 1f);
+                float blink = (t + Rand(x, z, 1543) * 3f) % 2.9f;
+                if (seen <= 0f || blink < 0.14f || blink is > 0.3f and < 0.4f && turn % 2 == 0) continue;
+                float aside = (int)((t + Rand(x, z, 1544) * 5f) / 1.7f) % 3 - 1;
+                float cx = x + 0.3f + 0.4f * Rand(x, z, 1545) + aside / 32f, cz = z + 1.01f, y = at.Ground(cx, z + 1.02f) + 0.56f + 0.2f * Rand(x, z, 1546);
+                float kind = Rand(x + turn, z, 1547);
+                var tint = kind < 0.5f ? Rgb(255, 210, 96) : kind < 0.85f ? Rgb(196, 255, 150) : Rgb(255, 150, 120);
+                into.Add(new WildQuad(new Vector3(cx, y, cz), WildlifeArt.Halo, tint with { A = (byte)(46f * seen) }, Glows: true));
+                for (int eye = -1; eye <= 1; eye += 2)
+                    into.Add(new WildQuad(new Vector3(cx + eye * 3f / 32f, y, cz + 0.01f), WildlifeArt.Mote, tint with { A = (byte)(255f * seen) }, Glows: true));
+            }
+    }
+
+    private static bool IsTree(Map map, int x, int z) => map.InBounds(x, z) && map.GetGroundTile(x, z) is TileType.Tree or TileType.TreeTrunk;
 
     private static void Glints(in WildMoment at, List<WildQuad> into)
     {

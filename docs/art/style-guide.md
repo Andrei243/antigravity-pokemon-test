@@ -1265,6 +1265,22 @@ What keeps a wide field from being one flat colour with nothing moving in it, in
 - **Terraces** in the open: from the third row in from an edge rock climbs in steps of 0.9 of a tile, up to four of them by a noise a few tiles across, each a little lighter (0.075) than the one below. Never so high that ground behind it is hidden that a flat top would have shown: six tenths of a tile further off for every unit it is higher. None in a cave, whose rock is the dark over the floor.
 - **Every step between two cells has its face**, and rock a side to the north: unseen, but it is the upright faces that cast the shadows, and the sun shines through where one is missing.
 
+**Kinds of tree** (2026-12-27; `Graphics/Woods.cs`, GPU-free; `TreeModels.Wood`, `Bush`): a broad-leaved wood is no longer one tree many times over. By the tile's place alone, in stands some five or six tiles across:
+
+- **Birches** on white barred stems, their crowns two thin clouds of a fresh green (`152,226,116`); **poplars**, spires in a deeper one (`82,168,78`); **conifers** in small groups; one tree in twenty-two deep in a wood is a great **oak**, twice as broad, dark (`66,138,84`), its crown in four; one in sixty is **in flower**, cream, white or rose. The plain round tree is still the commonest. In a pine wood birches stand among the pines.
+- **What stands higher than a plain tree stands deep**: poplars and conifers only with three rows of trees to their north, oaks with trees on all four sides, so nothing is hidden that was seen.
+- **Bushes** grow along a wood's southern edge, at the foot of half its trees and on the trees' own tiles.
+- **The seasons** colour them: birches go gold and oaks russet in autumn, when nothing flowers, and snow lies on all alike. A grove (blossom, maples, ginkgos), snow country and the small hand-made maps keep their own trees.
+- **Pale blossom keeps its light** (`LeafBall`): its foot is nine tenths of its red, not three fifths of everything, which had come out mauve.
+- **After dark somebody looks out** (`FieldWildlife.Watchers`): here and there under a wood's southern edge two points of amber, green or red, six texels apart, blink every three seconds, glance aside, and are gone within eleven, or as soon as anyone comes within three tiles.
+
+**Banks and ledges** (2026-12-27; `Graphics/Turf.cs`, `MapScene.Ledges.cs`): a ledge is a bank of earth, where it had been a ruled bar.
+
+- **Its line** wanders up to a tenth of a tile and its height swells between 0.84 and 1.18 of the plain one, eight lengths to a tile, smoothly and on from tile to tile. At an open end it comes up out of the ground over three eighths of a tile; against something solid it keeps its height.
+- **Its top is the ground itself**, raised: the lawn's patches, a cave's floor and a season's snow run on over it, with a tuft here and there along the brink.
+- **The faces of earth** (the ledge's 12 rows, the bank's 64) are four tiles long, so they don't come round tile by tile: turf hangs over them in blades two texels wide, three to six long, in the season's own greens, and the earth has broken strata, roots under the turf and stones in it. Six shades, no texel alone.
+- The Distortion World's ledges keep their straight stone.
+
 **The wind** (`FieldShaders`, `fieldWind`, 1 in the field alone): besides the gusts, a front of wind crosses the land every five and a half seconds, eighteen tiles from crest to crest, at three and a half tiles a second. As it passes, whatever sways leans east by up to a tenth of a tile and its tips brighten by up to 30 %, so waves of light are seen running over tall grass, meadows and woods. None under REDUCE MOTION, in a cave or a room.
 
 **The water** (the field's water program): slow swells darken and lighten the deep and the mid bands in three flat steps; a crest of broken wave light rolls in toward the shore every six seconds, two texels thick in short lengths, turning to thin foam as it nears; and in the shallows a net of light, a texel thick, wanders over the bed by day.

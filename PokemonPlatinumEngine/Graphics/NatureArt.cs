@@ -255,6 +255,18 @@ internal static class NatureArt
         return c;
     }
 
+    /// <summary>A birch's bark: 32x32, white with a shaded side and dark bars across it, two rows thick and never two alike in a row.</summary>
+    public static PixelCanvas BirchBark()
+    {
+        var c = new PixelCanvas(32, 32);
+        Color white = Rgb(232, 230, 220), shade = Rgb(196, 194, 190), bar = Rgb(84, 78, 80);
+        for (int y = 0; y < 32; y++)
+            for (int x = 0; x < 32; x++) c.SetRaw(x, y, x % 16 >= 11 ? shade : white);
+        foreach (var (bx, by, length) in new[] { (2, 2, 6), (19, 5, 8), (9, 10, 5), (26, 13, 5), (3, 17, 9), (17, 21, 6), (7, 26, 7), (22, 28, 7) })
+            for (int y = 0; y < 2; y++) for (int x = 0; x < length - y * 2; x++) c.SetRaw((bx + x + y) % 32, by + y, bar);
+        return c;
+    }
+
     /// <summary>
     /// A round crown's leaves: 64x64, overlapping clumps laid like shingles, each mid-toned with a light crescent
     /// on the upper left and a dark one on the lower right. The cut-out version leaves gaps between clumps for
@@ -287,37 +299,6 @@ internal static class NatureArt
     }
 
     // ------------------------------------------------------------------ ledges
-
-    /// <summary>
-    /// A ledge's face: 32x12. A bright edge, a grass lip that hangs in scallops, dirt with a broken strata line,
-    /// and a dark base.
-    /// </summary>
-    public static PixelCanvas LedgeFace()
-    {
-        var c = new PixelCanvas(32, 12);
-        var edge = Rgb(160, 222, 122);
-        var lip = Rgb(120, 200, 102);
-        var lipShade = Rgb(70, 150, 82);
-        var dirt = Rgb(178, 138, 90);
-        var strata = Rgb(146, 108, 72);
-        var dark = Rgb(116, 84, 60);
-        for (int x = 0; x < 32; x++)
-        {
-            // The lip hangs three or four texels, in a pattern that repeats every eight
-            int hang = x % 8 is 1 or 2 or 5 ? 4 : 3;
-            for (int y = 0; y < 12; y++)
-            {
-                Color col = y == 0 ? edge
-                    : y < hang ? lip
-                    : y == hang ? lipShade
-                    : y >= 9 ? dark
-                    : y == 7 && x % 16 is < 5 or > 8 ? strata
-                    : dirt;
-                c.SetRaw(x, y, col);
-            }
-        }
-        return c;
-    }
 
     /// <summary>
     /// A ledge's face in a cave: 32x12, in the rock face's shades. A light edge, a bed lit along its top, a
@@ -355,36 +336,6 @@ internal static class NatureArt
 
     /// <summary>Rows of a face's art that repeat down a tall face.</summary>
     public const int FaceBody = 48;
-
-    /// <summary>
-    /// The face of an earth bank under grass: the ledge's face carried down. A bright edge, a scalloped grass
-    /// lip, then dirt with a broken strata line every six rows. 32 by <see cref="FaceCap"/> + <see cref="FaceBody"/>.
-    /// </summary>
-    public static PixelCanvas BankFace()
-    {
-        var c = new PixelCanvas(32, FaceCap + FaceBody);
-        var edge = Rgb(160, 222, 122);
-        var lip = Rgb(120, 200, 102);
-        var lipShade = Rgb(70, 150, 82);
-        var dirt = Rgb(178, 138, 90);
-        var strata = Rgb(146, 108, 72);
-        for (int x = 0; x < 32; x++)
-        {
-            int hang = x % 8 is 1 or 2 or 5 ? 4 : 3;
-            for (int y = 0; y < c.Height; y++)
-            {
-                // Each strata line is broken in a different place, in a pattern that comes round with the body
-                int course = y / 6 % 8, along = (x + course * 6) % 16;
-                Color col = y == 0 ? edge
-                    : y < hang ? lip
-                    : y == hang ? lipShade
-                    : y % 6 == 3 && along is < 6 or > 9 ? strata
-                    : dirt;
-                c.SetRaw(x, y, col);
-            }
-        }
-        return c;
-    }
 
     /// <summary>How many tiles of a face one width of the rock art covers: wide enough that its slabs don't repeat tile by tile.</summary>
     public const int RockFaceTiles = 2;

@@ -377,7 +377,7 @@ internal sealed partial class MapScene
             scene.AddLawnDetail(batches);
             if (map.IsCave) scene.AddCaveThings(batches);
             else if (!map.IsVoid && !map.IsUnderwater) scene.AddCrags(batches);
-            scene.AddLedges(batches);
+            if (map.IsVoid) scene.AddLedges(batches); else scene.AddBanks(groundMesh, batches);
 
             var targets = new BuildingTargets
             {
@@ -671,7 +671,7 @@ internal sealed partial class MapScene
     private void AddFaces(MeshBatches batches)
     {
         if (!Map.HasRelief) return;
-        var earth = batches.For(SceneTextures.BankFace);
+        var earth = batches.For(SceneTextures.BankFaceIn(Season));
         // A cave that is a building stands its levels on its own faces: dressed stone, charred planks (plan 20, wave 77)
         // and every other cave in its own kind of rock (style guide, "Caves", "Kinds of cave")
         CaveKind? kind = Map.IsCave && !Map.IsIndoors && Map.CaveLook == CaveLook.Rock ? CaveKinds.Of(Map) : null;
@@ -715,7 +715,7 @@ internal sealed partial class MapScene
                     : hall ?? (kind != null ? rock : earth);
 
                 // Each edge against the matching edge of the tile beyond it; a face that would look north is never seen
-                float wide = face == rock && Map.CaveLook == CaveLook.Rock && kind is not (CaveKind.Ruin or CaveKind.Timber) ? NatureArt.RockFaceTiles : 1f;
+                float wide = face == rock && Map.CaveLook == CaveLook.Rock && kind is not (CaveKind.Ruin or CaveKind.Timber) ? NatureArt.RockFaceTiles : face == earth ? Turf.FaceTiles : 1f;
                 bool island = under != null && TypeAt(tx, ty) != TileType.Void;
                 if (Map.InBounds(tx, ty + 1) && Drawn(tx, ty + 1))
                 {
@@ -1011,8 +1011,26 @@ internal sealed partial class MapScene
                 // Trees are most of a map's geometry, so they are kept in chunks and only those in view are drawn
                 batches.Chunk = MeshBatches.ChunkOf(tx, ty);
                 var area = Map.AreaAt(tx, ty);
-                if (StyleOfTree(tx, ty) == TreeStyle.Pine) TreeModels.Pine(batches, cx, cz, tx, ty, size, y0: Y(cx, cz), snow: area?.Snowbound == true, season: Palette);
-                else TreeModels.Round(batches, cx, cz, tx, ty, size, y0: Y(cx, cz), season: Palette, grove: Season == null ? Groves.Of(area?.Key) : Grove.None);
+                var grove = Season == null ? Groves.Of(area?.Key) : Grove.None;
+                bool deep = Wooded(tx - 1, ty) && Wooded(tx + 1, ty) && Wooded(tx, ty - 1) && Wooded(tx, ty + 1), snowbound = area?.Snowbound == true;
+                // (a small map's few trees are all its own kind, and so are a grove's)
+                bool pine = StyleOfTree(tx, ty) == TreeStyle.Pine;
+                var kind = !Map.IsStreamed || grove != Grove.None || snowbound ? pine ? WoodKind.Conifer : WoodKind.Broad
+                    : Woods.KindAt(tx, ty, pine, deep, deep && Wooded(tx, ty - 2) && Wooded(tx, ty - 3));
+                if (kind == WoodKind.Conifer) TreeModels.Pine(batches, cx, cz, tx, ty, size, y0: Y(cx, cz), snow: snowbound, season: Palette);
+                else if (kind == WoodKind.Broad) TreeModels.Round(batches, cx, cz, tx, ty, size, y0: Y(cx, cz), season: Palette, grove: grove);
+                else
+                {
+                    // (slender ones stand further off their tiles' middles, or their rows show)
+                    float off = deep && kind is WoodKind.Birch or WoodKind.Poplar ? 0.34f : 0f, wx = cx + (Rand(tx, ty, 1530) - 0.5f) * off, wz = cz + (Rand(tx, ty, 1531) - 0.5f) * off;
+                    TreeModels.Wood(batches, kind, wx, wz, tx, ty, size, Y(wx, wz), Palette);
+                }
+                // Bushes along a wood's southern edge, on the trees' own tiles
+                if (Map.IsStreamed && !snowbound && !Wooded(tx, ty + 1) && Rand(tx, ty, 1527) < 0.5f)
+                {
+                    float bx = tx + 0.2f + 0.6f * Rand(tx, ty, 1528), radius = 0.2f + 0.1f * Rand(tx, ty, 1529), bz = ty + 0.98f - radius * 0.8f;
+                    TreeModels.Bush(batches, bx, bz, tx, ty, radius, Y(bx, bz), Palette);
+                }
             }
         }
         batches.Chunk = 0;
@@ -1174,19 +1192,15 @@ internal sealed partial class MapScene
     }
 
     /// <summary>
-    /// A ledge is a low ridge: the lawn rises gently from the north to a flat top, then drops in a face of dirt
-    /// under a grass lip. It can be jumped down, not climbed.
+    /// A ledge of the Distortion World is a low ridge: its stone rises gently from the north to a flat top, then drops in a
+    /// face. It can be jumped down, not climbed. (Every other place's ledges are banks: <see cref="AddBanks"/>.)
     /// </summary>
     private void AddLedges(MeshBatches batches)
     {
         float h = 0.375f * VS;
-        // In a cave the ridge is the floor's own rock (style guide, "Caves"), and in the Distortion World its islands' stone
-        var lawn = Map.IsVoid ? new Color(136, 126, 152, 255) : Map.IsCave ? new Color(130, 118, 120, 255) : new Color(104, 190, 98, 255);
-        var dirt = Map.IsVoid ? new Color(84, 74, 100, 255) : Map.IsCave ? new Color(82, 72, 84, 255) : new Color(146, 108, 72, 255);
-        CaveKind? kind = Map.IsCave && !Map.IsVoid && Map.CaveLook == CaveLook.Rock ? CaveKinds.Of(Map) : null;
-        if (kind is { } cut) (lawn, dirt) = (CaveKinds.StoneOf(cut).Patch, CaveKinds.StoneOf(cut).Mark);
+        Color lawn = new(136, 126, 152, 255), dirt = new(84, 74, 100, 255);
         var flat = batches.For(SceneTextures.White);
-        var face = batches.For(kind is { } hewn ? SceneTextures.CaveLedge(hewn) : Map.IsCave || Map.IsVoid ? SceneTextures.RockLedgeFace : SceneTextures.LedgeFace);
+        var face = batches.For(SceneTextures.RockLedgeFace);
         for (int ty = content.Y; ty < content.Bottom; ty++)
         {
             for (int tx = content.X; tx < content.Right; tx++)
@@ -1241,9 +1255,8 @@ internal sealed partial class MapScene
         float xBack = X(0.12f), xTop = X(0.36f), xFront = X(0.62f);
         var outward = westward ? -Vector3.UnitX : Vector3.UnitX;
         var slope = Vector3.Normalize(new Vector3(westward ? 0.7f : -0.7f, 1, 0));
-        // (in the Distortion World a paler line of its stone)
-        var lip = Map.IsVoid ? new Color(170, 160, 190, 255) : !Map.IsCave ? new Color(160, 222, 122, 255)
-            : Map.CaveLook == CaveLook.Rock ? CaveKinds.StoneOf(CaveKinds.Of(Map)).FaceTop : new Color(196, 192, 190, 255);
+        // (a paler line of its stone)
+        var lip = new Color(170, 160, 190, 255);
 
         flat.Quad(new(xBack, g, z1), new(xTop, top, z1), new(xTop, top, z0), new(xBack, g, z0), default, default, default, default, lawn, slope);
         flat.Quad(new(xTop, top, z1), new(xFront, top, z1), new(xFront, top, z0), new(xTop, top, z0), default, default, default, default, lawn, Up);
@@ -1731,7 +1744,7 @@ internal sealed partial class MapScene
     /// </summary>
     private void Plinths(MeshBatches batches, int lx, int by, float foot)
     {
-        var earth = batches.For(SceneTextures.BankFace);
+        var earth = batches.For(SceneTextures.BankFaceIn(Season));
         var rock = batches.For(SceneTextures.RockFace);
         var hall = HallFace(batches);
         // Beside a Gym's void the wall runs down to the room's lowest ground, as a floor's face does (AddFaces)
@@ -1744,7 +1757,7 @@ internal sealed partial class MapScene
                 // (a wooden tower's walls stand over its dark with nothing under them: plan 20, wave 77)
                 if (decks && Map.GetGroundTile(tx, ty) == TileType.Void) continue;
                 var face = decks ? hall! : IsRocky(Map.GetGroundTile(tx, ty)) ? rock : hall ?? earth;
-                float wide = face == rock ? NatureArt.RockFaceTiles : 1f;
+                float wide = face == rock ? NatureArt.RockFaceTiles : face == earth ? Turf.FaceTiles : 1f;
                 var (nw, ne, sw, se) = dark is { } d && Map.GetGroundTile(tx, ty) == TileType.Void ? (d, d, d, d) : Relief.Corners(Map, tx, ty);
                 if (ty == by) Face(face, new(tx, 0, ty), foot, nw, new(tx + 1, 0, ty), foot, ne, South, tx, wide);
                 if (tx == lx) Face(face, new(tx, 0, ty + 1), foot, sw, new(tx, 0, ty), foot, nw, Vector3.UnitX, ty, wide);

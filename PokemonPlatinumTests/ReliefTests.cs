@@ -209,7 +209,7 @@ public class ReliefTests
     [Fact]
     public void TheFacesBetweenLevelsAreCleanPixelArtThatRepeatsDownward()
     {
-        foreach (var (name, art, width) in new[] { ("bank", NatureArt.BankFace(), 32), ("rock", NatureArt.RockFace(), 32 * NatureArt.RockFaceTiles) })
+        foreach (var (name, art, width) in new[] { ("bank", Turf.BankFace(SeasonPalette.Default), 32 * Turf.FaceTiles), ("rock", NatureArt.RockFace(), 32 * NatureArt.RockFaceTiles) })
         {
             Assert.Equal((width, NatureArt.FaceCap + NatureArt.FaceBody), (art.Width, art.Height));
             var (share, colours) = Cleanliness(art);
@@ -222,10 +222,10 @@ public class ReliefTests
         }
 
         // The bank's lip is the ledge's, so a ledge and a bank beside it look alike
-        var bank = NatureArt.BankFace();
-        var ledge = NatureArt.LedgeFace();
-        for (int y = 0; y < 5; y++)
-            for (int x = 0; x < 32; x++)
+        var bank = Turf.BankFace(SeasonPalette.Default);
+        var ledge = Turf.LedgeFace(SeasonPalette.Default);
+        for (int x = 0; x < 32 * Turf.FaceTiles; x++)
+            for (int y = 0; y <= Turf.Hang(x); y++)
                 Assert.Equal(ledge.Get(x, y), bank.Get(x, y));
 
         // The rock has beds of uneven thickness, and no crack runs the height of two of them
