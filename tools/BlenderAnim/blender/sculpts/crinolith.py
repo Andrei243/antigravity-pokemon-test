@@ -35,7 +35,7 @@ def on_head(a, e, k=1.0):
     return H + d / math.sqrt(((d / HR) ** 2).sum()) * k
 
 
-# ---- the fronds: the crown that is the design ------------------------------------------------------------------------------------
+# ---- a frond closed into one blade (the first crown's, kept for whoever borrows it) -----------------------------------------------
 def frond(b, name, pts, W, roll, n=23, bone="head", t0=0.0):
     """
     A palm's frond along the line pts: a rib, and on each side of it leaflets that close up at their roots into one
@@ -78,28 +78,65 @@ def frond(b, name, pts, W, roll, n=23, bone="head", t0=0.0):
     b.add(name + "rib", outward((V, F)), RIB, bone, fuse=False, surface="leaf")
 
 
-# each: degrees round from the front, how high its bow stands, how far out it hangs, where its tip hangs, width, roll
-CROWN = ((69, 0.66, 0.29, 0.222, 0.084, 42), (96, 0.738, 0.275, 0.49, 0.078, 58), (125, 0.708, 0.345, 0.35, 0.082, 50), (161, 0.722, 0.285, 0.36, 0.08, 16))
+# ---- the crown as the drawing has it: four pairs that rise out of the middle, arch and swing out, each leaflet its own -----------
+EYE = 31.5                                                                       # degrees round from the front that the game looks from
 
 
-def add_crown(b):
-    for i, (a, top, out_, low, W, roll) in enumerate(CROWN):
+def leaflets(b, name, pts, W, n, broad=0.62, bare=0.0, bone="head"):
+    """
+    A palm's frond along pts: a thin rib and n narrow leaflets a side, joined only at their roots, each folded along
+    its middle and pointed, longest a third of the way out. broad: how far the blade is turned to face the game's two
+    cameras (nought: its upper side is the arch's own). bare: the share of the line at its foot with no leaflet.
+    """
+    N = 90; L = spline(pts, n=N); T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
+    d = unit(*((np.array(pts[-1]) - np.array(pts[0])) * (1, 1, 0))); side = unit(*np.cross((0, 0, 1.0), d)); up = np.cross(T, side)
+    up *= np.where(up @ d + up[:, 2] < 0, -1, 1)[:, None]; look = way(EYE); look = look * (1 if d @ look >= 0 else -1)
+    B = up * (1 - broad) + look * broad; B -= T * (B * T).sum(1)[:, None]; B /= np.linalg.norm(B, axis=1, keepdims=True); A = np.cross(B, T)
+    at = lambda X, t: np.array([np.interp(t * (N - 1), np.arange(N), X[:, j]) for j in range(3)])
+    lo, mid, hi = (srgb(c) for c in (LEAF_DARK, LEAF, LEAF_LIGHT)); Vs, Fs, Cs, off = [], [], [], 0
+    long = float(np.linalg.norm(np.diff(L, axis=0), axis=1).sum()) * (1 - bare); pitch = long / n
+    for i in range(n + 1):
+        t = bare + (1 - bare) * (i + 0.15) / (n + 0.45); q = (t - bare) / (1 - bare); p, tt, aa, bb = (at(X, t) for X in (L, T, A, B))
+        l = W * np.interp(q, [0, 0.1, 0.32, 0.6, 0.85, 1], [0.42, 0.74, 1.0, 0.95, 0.66, 0.5])
+        for s in ((1, -1) if i < n else (0,)):
+            th = math.radians(np.interp(q, [0, 0.5, 1], [62, 50, 30])); e = unit(*(tt * math.cos(th) + aa * s * math.sin(th) - bb * 0.12)) if s else tt
+            x = unit(*(tt - e * (tt @ e))) if s else aa; u = unit(*np.cross(x, e)); u = u if u @ bb > 0 else -u; sink = 0.0012 * ((i % 2) * 2 - 1)
+            half = pitch * np.array([0.56, 0.5, 0.3]) if s else pitch * np.array([0.3, 0.4, 0.26]); V = []
+            for k, (f, w) in enumerate(zip((0.0, 0.42, 0.76), half)):             # the leaflet swings a little toward the frond's tip
+                c = p + e * l * f + tt * l * 0.1 * f * f + u * sink; V += [c + x * w, c + u * (0.0042 - 0.001 * k), c - x * w, c - u * 0.0032]
+            V.append(p + e * l + tt * l * 0.1 + u * (sink - 0.002))
+            F = [[4 * k + j, 4 * k + (j + 1) % 4, 4 * k + 4 + (j + 1) % 4, 4 * k + 4 + j] for k in range(2) for j in range(4)] + [[8 + j, 8 + (j + 1) % 4, 12] for j in range(4)] + [[3, 2, 1, 0]]
+            F = F if volume(V, F) > 0 else [g[::-1] for g in F]
+            Vs.append(np.array(V)); Fs += [[g + off for g in f] for f in F]; off += len(V)
+            m = mid * (0.94 + 0.12 * (i % 2)); g = hi * 0.62 + m * 0.38; Cs.append(np.array([m * 0.72, g, m * 0.6, m * 0.55, m * 0.8, hi * 0.5 + m * 0.5, m * 0.66, m * 0.58, m * 0.85, m, m * 0.7, m * 0.6, lo * 1.1]))
+    b.add(name, (np.vstack(Vs), Fs), None, bone, tint=np.clip(np.vstack(Cs), 0, 1), fuse=False, surface="leaf")
+    j = np.linspace(int(bare * 0.8 * (N - 1)), N - 1, 24).astype(int); r = np.interp(np.linspace(0, 1, 24), [0, 0.3, 1], [0.0085, 0.006, 0.0028])
+    b.add(name + "rib", outward(tube(L[j] + B[j] * 0.0015, r, seg=8, per=1)), RIB, bone, fuse=False, surface="leaf")
+
+
+# each pair: degrees round from the game's eye, the line (how far out, how high) from its foot on the crown to its tip, leaflet, number, broad, how much of it is stalk
+FAN = (
+    ("top", 112, ((0.006, 0.575), (0.03, 0.675), (0.085, 0.752), (0.155, 0.758), (0.213, 0.7), (0.25, 0.61)), 0.07, 18, 0.7, 0.07),
+    ("wide", 90, ((0.034, 0.566), (0.082, 0.645), (0.165, 0.706), (0.27, 0.673), (0.345, 0.55), (0.388, 0.385)), 0.075, 23, 0.62, 0.17),
+    ("long", 65, ((0.034, 0.562), (0.09, 0.615), (0.165, 0.638), (0.24, 0.578), (0.285, 0.415), (0.32, 0.22)), 0.08, 23, 0.6, 0.18),
+    ("back", 139, ((0.03, 0.562), (0.075, 0.625), (0.125, 0.655), (0.175, 0.605), (0.2, 0.51), (0.218, 0.405)), 0.062, 17, 0.6, 0.17))
+
+
+def add_fan(b):
+    """The crown of eight, its pairs even about the line the game looks along, so that both cameras see the drawing's fan."""
+    o = H * (1, 1, 0) * 0.82; z = np.array([0, 0, 1.0])
+    for name, a, line, W, n, broad, bare in FAN:
         for s in (1, -1):
-            d = way(a * s) * (1, 1, 0); o = H * (1, 1, 0) * 0.75; z = np.array([0, 0, 1.0])
-            if s < 0:
-                top_, low_ = top - 0.006, low + 0.012
-            else:
-                top_, low_ = top, low
-            foot = o + d * 0.04 + z * 0.545; neck = o + d * 0.088 + z * (0.62 + (top - 0.65) * 0.35)
-            P = [neck, o + d * (0.088 + (out_ - 0.088) * 0.4) + z * top_, o + d * (0.088 + (out_ - 0.088) * 0.78) + z * (top_ - (top_ - low_) * 0.2), o + d * out_ * 0.99 + z * (top_ - (top_ - low_) * 0.58), o + d * out_ * (1.06 if i in (1, 2) else 0.98) + z * low_]
-            frond(b, f"frond{i}{s}", P, W, roll)
-            # its stalk: a ringed neck of the head's own stone
-            Q = spline([foot, foot * 0.45 + neck * 0.55 + z * 0.004, neck, np.array(P[0]) + (np.array(P[1]) - P[0]) * 0.22], n=27)
-            t = np.linspace(0, 1, 27); ringed = 1 + 0.14 * ((np.arange(27) % 3) == 1)
-            V, F = tube(Q, np.interp(t, [0, 0.6, 1], [0.0275, 0.021, 0.0105]) * ringed, seg=10, per=1)
-            row = np.concatenate([np.repeat(np.concatenate([[0, 0], np.arange(27), [26, 26]]), 10), [0, 26]])
-            c = np.where(((row % 3) == 1)[:, None], srgb(ROOT_LIGHT)[None] * 0.9, srgb(STEM_DARK)[None] * 1.2)
-            b.add(f"petiole{i}{s}", outward((V, F)), None, "head", tint=c, fuse=False, surface="shell")
+            d = way(EYE + a * s) * (1, 1, 0); k = 1 if s > 0 else 0.985
+            P = [o + d * r + z * (0.565 + (h - 0.565) * k) for r, h in line]; leaflets(b, f"{name}{s}", P, W, n, broad, bare)
+            if name == "top":
+                continue
+            # its stalk, ringed, of the head's own stone, drawn in to the rib
+            L = spline(P, n=90); m = 19; Q = L[np.linspace(0, int(89 * (bare + 0.1)), m).astype(int)]; Q[0] = Q[0] - z * 0.018; ringed = 1 + 0.15 * (np.arange(m) % 3 == 1)
+            V, F = tube(Q, np.interp(np.linspace(0, 1, m), [0, 0.55, 1], [0.022, 0.0145, 0.0072]) * ringed, seg=10, per=1)
+            row = np.concatenate([np.repeat(np.concatenate([[0, 0], np.arange(m), [m - 1, m - 1]]), 10), [0, m - 1]])
+            c = np.where(((row % 3) == 0)[:, None], srgb(STEM_DARK)[None] * 1.2, srgb(ROOT)[None] * np.where((row % 3) == 1, 1.0, 0.8)[:, None])
+            b.add(f"stalk{name}{s}", outward((V, F)), None, "head", tint=c, fuse=False, surface="shell")
 
 
 # ---- the head: split rock over black ----------------------------------------------------------------------------------------------
@@ -244,7 +281,10 @@ def add_roots(b):
 
 def crinolith(src, out):
     k = Kit(src, coat="shell"); b = Bird(k)
-    add_head(b); add_spots(b); add_crown(b); add_stem(b); add_roots(b)
+    add_head(b); add_spots(b); add_fan(b); add_stem(b); add_roots(b)
+    for p in k.parts:                                                           # the little tufts are the moss's olive, not the fronds' green: the shiny's are gold and its fronds orange
+        if p["name"].startswith(("tuft", "grass")):
+            p["tint"] = p["tint"] * (1.9, 0.78, 0.48)
     b.build(voxel=0.0062, smooth=3, band=0.006, wband=0.03)
 
     E = {s: (on_head(25 * s, 0.5, 1.0), way(27 * s, 2)) for s in (1, -1)}; HALF = (0.0268, 0.0225)

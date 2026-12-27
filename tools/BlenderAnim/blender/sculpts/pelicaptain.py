@@ -3,8 +3,8 @@
 #   blender --background --factory-startup --python sculpts/pelicaptain.py -- <the export's Pelicaptain.glb> <out.glb>
 # From its drawing (docs/art/reference/gemini/hoenn/2279-Pelicaptain.jpg) and its three views: Pelipper stood up into a
 # harbour captain: a tall white pelican, pale blue below, its great yellow bill grown deeper with a band of blue round its
-# rim; on its head, where Pelipper's blue crest was, a peaked cap of dark navy feathers with a black band and peak and a
-# gold leaf; stern eyes under black brows; a navy collar and two lapels edged in pale blue, gold epaulettes, a grey bib
+# rim; on its head, where Pelipper's blue crest was, a captain's peaked cap in dark navy, smooth, its flat round top high
+# in front and low behind, with a black band and peak and a gold leaf; stern eyes under black brows; a navy collar and two lapels edged in pale blue, gold epaulettes, a grey bib
 # under the white of the breast; wings as wide again, white at the arm, navy below and black at their points, held half
 # open; a navy tail; orange legs on broad webbed feet. Its export hovers, and so does this.
 # Joints: body (0, 0.08, 0.46), wing (0.11, 0.08, 0.52), head (0, 0, 0.56), leg (0.06, 0.06, 0.34), tail (0, 0.25, 0.42).
@@ -21,7 +21,7 @@ steady = sibling("tripluma").steady
 lay_eyes = sibling("pincerex").lay_eyes
 
 WHITE, PALE, SHADE, GREY = "#EEF4F8", "#A8C2D6", "#C9DAE6", "#6B757B"
-NAVY, NAVY2, NAVY3, TRIM = "#24344F", "#33496B", "#1C2940", "#A9C4D8"
+NAVY, NAVY2, NAVY3, TRIM = "#24344F", "#33496B", "#2F4467", "#A9C4D8"
 BLACK, YELLOW, OCHRE, BLUE, MOUTH = "#1D2026", "#EFB847", "#D08E38", "#2C6CA2", "#7A3524"
 GOLD, GOLD2, ORANGE, ORANGE2, INK = "#EDB83E", "#F6D676", "#D9753A", "#B85E31", "#15171C"
 
@@ -119,46 +119,33 @@ def add_bill(b):
 
 
 def add_cap(b):
-    up = unit(0, 0.2, 1); fw = unit(0, -1, 0.2); c0 = np.array([0, 0.032, 0.771])
-    b.add("band", lathe(c0, up, [(0, -0.012), (0.0835, -0.012), (0.086, 0.004), (0.089, 0.02), (0, 0.02)], seg=36), BLACK, "head", fuse=False, surface="leather")
-    CC, CR = c0 + up * 0.036, np.array([0.118, 0.126, 0.043])
-    M = np.stack([(1.0, 0, 0), -fw, up], 1)
-    def crown(V):
-        V = V.copy(); V[:, 2] *= np.where(V[:, 2] > 0, 1.0, 0.66); V[:, 2] += 0.32 * np.clip(-V[:, 1], 0, 1) * (V[:, 2] > 0) - 0.1 * np.clip(V[:, 1], 0, 1)
-        return V
-    V, F = ell((0, 0, 0), CR, deform=crown, sub=4)
-    b.add("crown", outward((V @ M.T + CC, F)), NAVY, "head", fuse=False, surface="fur")
-    def on(x, y):                                                             # the crown's top over a place on it
-        q = np.array([x, y, math.sqrt(max(1 - x * x - y * y, 0.0))]); z = q[2] + 0.32 * max(-y, 0) - 0.1 * max(y, 0)
-        n = unit(q[0] / CR[0], (q[1]) / CR[1] - 0.2 * (y < 0), q[2] / CR[2] * 0.8)
-        return M @ (np.array([x, y, z]) * CR) + CC, M @ n
-    # its feathers: from the front back over the top and out over the edge, each lying on the next
-    n = 0
-    for r, (y, xs, L, w) in enumerate(((0.62, (-0.5, -0.17, 0.17, 0.5), 0.085, 0.052), (0.25, (-0.78, -0.45, -0.15, 0.15, 0.45, 0.78), 0.09, 0.054), (-0.15, (-0.85, -0.55, -0.2, 0.12, 0.45, 0.8), 0.092, 0.054),
-                                       (-0.52, (-0.68, -0.36, -0.04, 0.28, 0.62), 0.09, 0.052), (-0.82, (-0.42, -0.14, 0.14, 0.42), 0.082, 0.046))):
-        for i, x in enumerate(xs):
-            p, nr = on(x, y); d = M @ np.array([x * 0.75, 1.0, 0]); d = unit(*(d - nr * (d @ nr)))
-            b.add(f"capfeather{n}", lock(p - nr * 0.0045, d - nr * (0.0, 0.03, 0.08, 0.14, 0.2)[r], L * 1.05, w * 1.15, 0.0155, up=nr, flick=(-0.1, -0.12, -0.14, -0.12, -0.08)[r]), (NAVY, NAVY2, NAVY3)[(i + 2 * r) % 3], "head", fuse=False); n += 1
-    for i, a in enumerate(range(-165, 180, 26)):                                 # and short ones round its edge, standing out a little
-        if abs(a) < 30:
-            continue
-        q = math.radians(a); o = np.array([math.sin(q), -math.cos(q), 0.0])
-        b.add(f"edge{i}", lock(M @ (o * CR * 0.9 + (0, 0, 0.004)) + CC, M @ (o * 0.3 + (0, 0.8, -0.35)), 0.052, 0.05, 0.018, up=up, flick=0.03), (NAVY3, NAVY)[i % 2], "head", fuse=False)
-    for i, (x, d, L, w) in enumerate(((-0.034, (-0.3, 1, 0.62), 0.075, 0.052), (0.0, (-0.08, 1, 0.68), 0.085, 0.056), (0.034, (0.25, 1, 0.62), 0.08, 0.054), (0.066, (0.4, 1, 0.42), 0.072, 0.05), (-0.066, (-0.4, 1, 0.42), 0.072, 0.05))):   # the shock at its front
-        p = M @ np.array([x, -math.sqrt(1 - (x / CR[0]) ** 2) * CR[1] * 0.84, 0.016]) + CC
-        b.add(f"shock{i}", lock(p, d, L, w, 0.018, up=(x * 6, -1, 1.4), flick=-0.1), (NAVY2, NAVY, NAVY2, NAVY3, NAVY3)[i], "head", fuse=False)
-    # the peak: a short black brim, bowed, its light along the front
+    up = unit(0, 0.2, 1); fw = unit(0, -1, 0.2); c0 = np.array([0, 0.032, 0.771]); M = np.stack([(1.0, 0, 0), -fw, up], 1)
+    b.add("band", lathe(c0, up, [(0, -0.012), (0.0835, -0.012), (0.0865, 0.004), (0.0895, 0.026), (0, 0.026)], seg=48), BLACK, "head", fuse=False, surface="leather")
+    # the crown: smooth cloth that swells out over the band to a rounded edge and a flat round top, which stands high in front and falls to the back
+    seg = 56; V, C = [], []; wall, edge, top = srgb(NAVY), srgb("#3D5680"), srgb(NAVY3)
+    for i in range(seg):
+        a = 2 * math.pi * i / seg; f = (1 + math.cos(a)) / 2; o = np.array([math.sin(a), -math.cos(a)])         # f: 1 in front, 0 behind
+        R = 0.127 - 0.02 * f + 0.003 * math.sin(a) ** 2; Z = 0.036 + 0.041 * f; rim = [(0.087, 0.018), (0.087 + (R - 0.087) * 0.55, 0.018 + (Z - 0.018) * 0.42), (R - 0.001, Z - 0.009), (R, Z), (R - 0.0045, Z + 0.0075), (R - 0.014, Z + 0.0105)]
+        L = spline([(r, z, 0) for r, z in rim], n=15)
+        for j, (r, z, _) in enumerate(L):
+            V.append((*(o * r), z)); C.append(wall * (0.8 + 0.2 * min(j / 7, 1)) if j < 10 else edge if j < 13 else top)
+        for g in (0.72, 0.42, 0.16):                                              # the top itself, all but flat
+            r = (R - 0.014) * g; V.append((*(o * r), 0.0665 + 0.0205 * (r * math.cos(a)) / 0.107 + 0.004 * (1 - g * g))); C.append(top)
+    V.append((0, 0, 0.0705)); C.append(top); m = 18; n = len(V) - 1
+    F = [[i * m + j, (i + 1) % seg * m + j, (i + 1) % seg * m + j + 1, i * m + j + 1] for i in range(seg) for j in range(m - 1)] + [[i * m + m - 1, (i + 1) % seg * m + m - 1, n] for i in range(seg)] + [[i * m for i in range(seg)][::-1]]
+    b.add("crown", outward((np.array(V) @ M.T + c0, F)), None, "head", tint=np.array(C), fuse=False, surface="cloth")
+    # the peak: a broad black brim that juts out over the brow, bowed and thick, a light along it
     def brim(u, v):
-        a = (u - 0.5) * 2 * 1.12; r = 0.082 + v * 0.046 * np.cos(a * 0.98) ** 0.8
-        return c0 + np.stack([np.sin(a) * r, -np.cos(a) * r, -0.004 - 0.022 * v - 0.004 * np.sin(a) ** 2 + 0.2 * np.cos(a) * r], -1)
-    V, F = sheet(brim, 25, 6, 0.0095)
-    u, v = np.meshgrid(np.linspace(0, 1, 25), np.linspace(0, 1, 6), indexing="ij")
-    g = (np.exp(-((v - 0.55) / 0.2) ** 2) * np.exp(-((u - 0.62) / 0.14) ** 2)).ravel(); g = np.concatenate([g, g])[:, None] * 0.6
+        a = (u - 0.5) * 2 * 1.2; r = 0.08 + v * 0.07 * np.cos(a * 0.98) ** 0.75
+        return c0 + np.stack([np.sin(a) * r, -np.cos(a) * r, 0.001 - 0.03 * v * np.cos(a * 0.9) - 0.006 * np.sin(a) ** 2 + 0.2 * np.cos(a) * r], -1)
+    V, F = sheet(brim, 33, 7, 0.0115)
+    u, v = np.meshgrid(np.linspace(0, 1, 33), np.linspace(0, 1, 7), indexing="ij")
+    g = (np.exp(-((v - 0.6) / 0.2) ** 2) * np.exp(-((u - 0.64) / 0.2) ** 2)).ravel(); g = np.concatenate([g, g])[:, None] * 0.8
     b.add("peak", outward((V, F)), None, "head", tint=srgb(BLACK) * (1 - g) + srgb("#77808A") * g, fuse=False, surface="leather")
-    # the gold leaf on the band
-    e = M @ unit(0.13, -1, 0.0); sd = unit(*np.cross(up, e)); o = c0 + e * 0.089 + up * 0.002
+    # the gold leaf, over the band and up the crown's front
+    e = M @ unit(0.13, -1, 0.0); sd = unit(*np.cross(up, e)); o = c0 + e * 0.0935 + up * 0.006
     leafy = [(-0.007, 0), (-0.013, 0.01), (-0.027, 0.018), (-0.019, 0.021), (-0.0235, 0.034), (-0.011, 0.031), (0, 0.054), (0.011, 0.031), (0.0235, 0.034), (0.019, 0.021), (0.027, 0.018), (0.013, 0.01), (0.007, 0)]
-    b.add("leaf", slab(np.array(leafy) * 1.3, o + e * 0.006, sd, up * 0.8 + e * 0.62, 0.012), GOLD, "head", fuse=False, surface="metal")
+    b.add("leaf", slab(np.array(leafy) * 1.22, o + e * 0.005, sd, up * 0.94 + e * 0.34, 0.012), GOLD, "head", fuse=False, surface="metal")
 
 
 def add_coatwear(b, tree):

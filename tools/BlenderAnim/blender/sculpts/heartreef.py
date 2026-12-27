@@ -4,7 +4,8 @@
 #
 # From its own drawing: a plump rose fish, round in front and drawn to a point behind, with a paler face in the shape of a heart,
 # great lashed eyes and full lips; winged fins of three feathers, pale at their tips; a tail of two broad ribbons that curl over
-# and under; and along its back a reef of branching coral in four pinks, its tips grown into hearts (its own feature).
+# and under; and along its back a reef of branching coral in four pinks, its tips grown into hearts (its own feature), which runs
+# down to the tail as a ridge of coral knobs. Its flanks behind the face carry broad soft scales.
 # Places are the side view's pixels; the tail's ribbons lie in a plane turned out to +X, broad to both of the game's cameras.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -32,11 +33,34 @@ def p3(x, X, Y):
     return np.array([x, *px(X, Y)])
 
 
+BODY = [(566, 405, 66), (590, 402, 100), (625, 398, 116), (668, 396, 100), (712, 393, 72), (752, 391, 44), (792, 392, 20)]
+AROUND = 10                                                                     # scales to a row
+
+
+def rows():
+    """The rows of scales, from behind the face to the root of the tail: each one's place along the body and how long its scales are."""
+    X, out = 600.0, []
+    while X < 772:
+        w = 2 * math.pi * np.interp(X, [x for x, _, _ in BODY], [q for _, _, q in BODY]) / AROUND; out.append((X, w)); X += 0.56 * w
+    return out
+
+
+def scaled(P):
+    """Each place's share of the scale that lies over it: how far it is inside that scale's free edge (in the scale's own length), 9 where there is none."""
+    X = 622 + P[:, 1] / S; z = P[:, 2] - px(0, 1)[1] + (np.interp(X, [x for x, _, _ in BODY], [y for _, y, _ in BODY]) - 1) * S; a = np.arctan2(P[:, 0] / 0.97, z) / (2 * math.pi / AROUND); d = np.full(len(P), 9.0)
+    for j, (X0, w) in reversed(list(enumerate(rows()))):                        # the forward scale lies over the one behind it
+        h = 0.5 * (j % 2); u = a - h; u = u - np.round(u); v = (X - X0) / w; q = 0.66 - np.hypot(u * 1.12, v); on = (q > 0) & (v > -0.3); d[on] = q[on]
+    return d
+
+
 def add_body(b):
-    P = [(566, 405, 66), (590, 402, 100), (625, 398, 116), (668, 396, 100), (712, 393, 72), (752, 391, 44), (792, 392, 20)]
-    V, F = tube([p3(0, x, y) for x, y, _ in P], [r * S for *_, r in P], seg=32, per=7); b.add("body", (V * (0.97, 1, 1), F), ROSE, "body")
+    V, F = tube([p3(0, x, y) for x, y, _ in BODY], [r * S for *_, r in BODY], seg=32, per=7); b.add("body", (V * (0.97, 1, 1), F), ROSE, "body")
     b.add("brow", ell(p3(0, 566, 392), (0.078, 0.052, 0.07)), ROSE, "body")
     b.paint(lambda P: 0.6 * smoothstep(px(0, 440)[1], px(0, 520)[1], P[:, 2]), ROSE2)
+    # Broad scales over the flanks and the back, each lined dark along its free edge and a little paler behind it; they fade out toward the face and the tail
+    fade = lambda P: smoothstep(622, 652, 622 + P[:, 1] / S) * (1 - smoothstep(730, 756, 622 + P[:, 1] / S))
+    b.paint(lambda P: 0.5 * fade(P) * inside(np.abs(scaled(P) - 0.16) - 0.05, 0.05), "#E08CAE")
+    b.paint(lambda P: 0.9 * fade(P) * inside(scaled(P) - 0.05, 0.022), "#915277")
     # The face: a heart, its two lobes over the eyes and its dip between them
     O = [(400, 330), (546, 322), (572, 322), (590, 338), (595, 362), (588, 392), (594, 420), (592, 452), (572, 482), (545, 500), (515, 520), (400, 520)]
     b.paint(lambda P: poly(O, px, 0.0035)(P) * inside(P[:, 2] - (px(0, 368)[1] + np.minimum(np.abs(P[:, 0]) * 1.5, 0.06)), 0.0035), FACE)
@@ -72,7 +96,7 @@ def ribboned(b, name, P, wide, bone):
 def add_fins(b):
     feathered(b, "wing", p3(0.094, 606, 446), p3(0.15, 700, 338), 0.028, (0.9, -0.42, 0.05), "body")
     feathered(b, "belly", p3(0.05, 590, 490), p3(0.098, 684, 598), 0.021, (0.72, -0.5, 0.45), "body")
-    feathered(b, "rear", p3(0.036, 700, 456), p3(0.078, 776, 446), 0.019, (0.62, -0.62, 0.4), "body", feathers=2)
+    feathered(b, "rear", p3(0.022, 684, 466), p3(0.082, 722, 560), 0.021, (0.12, -1.0, 0.3), "body", feathers=2)                 # under the belly, never through the flank
     ribboned(b, "tailup", [(782, 390, 0), (836, 368, 0), (868, 318, 0.004), (896, 274, 0.008), (932, 264, 0.012), (954, 292, 0.014), (940, 340, 0.014)], [13, 32, 41, 38, 26, 18, 1.2], "tail")
     ribboned(b, "taillow", [(782, 396, 0), (832, 420, 0), (866, 466, 0.004), (898, 504, 0.008), (934, 504, 0.012), (954, 474, 0.014), (956, 440, 0.014)], [13, 32, 40, 32, 22, 15, 1.2], "tail")
 
@@ -98,7 +122,11 @@ def add_reef(b):
             heart(q, d + a * r.uniform(-0.12, 0.12), hs, col, f)
         else:
             twig(e, q + a * L * 0.12, w * 0.84, col)
-    b.add("bed", tube([p3(0, 548, 332), p3(0, 585, 308), p3(0, 640, 294), p3(0, 700, 312), p3(0, 752, 346), p3(0, 778, 366)], np.array([12, 20, 24, 19, 12, 7]) * S, seg=16), "#C4577F", "body")
+    # the ridge: knobs of coral down the spine from the reef to the tail, each less than the one before
+    for i, (X, Y, g) in enumerate(((690, 296, 0.021), (714, 310, 0.0195), (737, 327, 0.0176), (757, 344, 0.0155), (775, 360, 0.0133), (790, 374, 0.011))):
+        for s in (1, -1):
+            b.add(f"knob{i}{s}", ell(p3(0.55 * g * s, X, Y - 4), (g * 0.72, g * 0.86, g), rot=(-38, 16 * s, 0)), CORALS[i % 2], "body")
+    b.add("bed", tube([p3(0, 548, 332), p3(0, 585, 308), p3(0, 640, 294), p3(0, 700, 312), p3(0, 752, 346), p3(0, 792, 380)], np.array([12, 20, 24, 21, 16, 9]) * S, seg=16), "#AE3C74", "body")
 
 
 OVAL = [(math.cos(a) * (1.0 if math.cos(a) < 0 else 1.04), math.sin(a)) for a in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
