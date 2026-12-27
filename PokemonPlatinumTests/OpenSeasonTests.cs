@@ -132,9 +132,9 @@ public class OpenSeasonTests
             for (int v = 0; v < winter.Length; v++)
             {
                 if (winter[v] == chunk.Covers[v]) continue;
-                // What winter changes it changes to snow, from the grasses and the highland
+                // What winter changes it changes to snow, from the grasses, the highland and the edge of a path a painted snowfield wanders over
                 Assert.Equal(OpenCover.Snow, winter[v]);
-                Assert.Contains(chunk.Covers[v], new[] { OpenCover.Grass, OpenCover.GrassLight, OpenCover.GrassDeep, OpenCover.Highland });
+                Assert.Contains(chunk.Covers[v], new[] { OpenCover.Grass, OpenCover.GrassLight, OpenCover.GrassDeep, OpenCover.Highland, OpenCover.Path });
                 snowier++;
             }
             // and the chunk with winter's covers is the same chunk to every place, triangle and water level

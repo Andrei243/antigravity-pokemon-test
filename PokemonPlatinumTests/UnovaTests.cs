@@ -604,8 +604,8 @@ public class UnovaTests
             if (m.Name.StartsWith("c12_", StringComparison.Ordinal) || m.Name.StartsWith("t06_", StringComparison.Ordinal)
                 || m.Name.StartsWith("c13_", StringComparison.Ordinal) || m.Name.StartsWith("c03_", StringComparison.Ordinal)
                 || m.Name.StartsWith("c3_", StringComparison.Ordinal) || m.Name is "pc" or "gate" or "d22_farm" or "nschool"
-                // Route 4's flats, Join Avenue's gate and Nimbasa's since plan 22 · U6 (its Ferris wheel a hall until part b)
-                || m.Name.StartsWith("c04", StringComparison.Ordinal) && m.Name != "c04_fwheel"
+                // Route 4's flats, Join Avenue's gate and Nimbasa's since plan 22 · U6 (and the hall its Ferris wheel turns over since 2026-12-26)
+                || m.Name.StartsWith("c04", StringComparison.Ordinal)
                 || m.Name is "r4_build" or "buill" or "jagate" or "c4_gate" or "thouse"
                 // and Driftveil's since part b, the gates at the drawbridge's foot and toward the tournament with them
                 || m.Name.StartsWith("c5_", StringComparison.Ordinal) || m.Name is "rgate" or "wbtgate"

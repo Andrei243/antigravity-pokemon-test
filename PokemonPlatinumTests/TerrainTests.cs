@@ -89,10 +89,13 @@ public class TerrainTests
         int top = (2 + margin) * T;
         for (int row = 0; row < PixelGround.BankDepth; row++)
             Assert.False(mask!.IsOpaque(x, top + row), $"bank row {row} should not be water");
-        Assert.True(mask!.IsOpaque(x, top + PixelGround.BankDepth));
+        // The bank's edge wanders a few texels either way (style guide, "Livelier land", "Edges wander")
+        int edge = top + PixelGround.BankDepth;
+        while (edge < top + T && !mask!.IsOpaque(x, edge)) edge++;
+        Assert.True(edge - top <= PixelGround.BankDepth + 6, $"the water begins {edge - top} texels under the bank's top");
 
         // Just under the bank the shore is a texel away; the middle of the lake is deep
-        Assert.InRange(mask.Get(x, top + PixelGround.BankDepth).R, 1 * PixelGround.MaskScale, 2 * PixelGround.MaskScale);
+        Assert.InRange(mask!.Get(x, edge).R, 1 * PixelGround.MaskScale, 2 * PixelGround.MaskScale);
         int middle = (5 + margin) * T + T / 2;
         Assert.True(mask.Get(x, middle).R >= 40 * PixelGround.MaskScale, "the middle of the lake should be far from any shore");
 
@@ -187,11 +190,11 @@ public class TerrainTests
     // ------------------------------------------------------------------ ground kinds
 
     [Theory]
-    [InlineData(TileType.Sand, 238, 224, 172, 246, 236, 196)]
+    [InlineData(TileType.Sand, 226, 209, 158, 236, 221, 176)]
     [InlineData(TileType.Dirt, 176, 136, 96, 194, 156, 112)]
     [InlineData(TileType.Snow, 186, 204, 232, 196, 212, 238)]
     [InlineData(TileType.CaveFloor, 112, 100, 104, 130, 118, 120)]
-    [InlineData(TileType.Rock, 158, 152, 150, 176, 170, 166)]
+    [InlineData(TileType.Rock, 170, 161, 149, 186, 177, 163)]
     [InlineData(TileType.Ice, 150, 200, 236, 172, 214, 242)]
     [InlineData(TileType.Marsh, 124, 106, 86, 140, 122, 98)]
     public void EachGroundKindIsItsBaseAndPatchColoursWithCleanMarks(TileType kind, int r, int g, int b, int pr, int pg, int pb)
@@ -211,11 +214,17 @@ public class TerrainTests
                 var c = ground.Get(x, y);
                 counts[(c.R, c.G, c.B)] = counts.GetValueOrDefault((c.R, c.G, c.B)) + 1;
             }
-        // Nearly all of it is the flat base and its lighter patches; the rest is marks
-        int flat = counts.GetValueOrDefault(((byte)r, (byte)g, (byte)b)) + counts.GetValueOrDefault(((byte)pr, (byte)pg, (byte)pb));
+        // Nearly all of it is the flat base and its lighter patches; the rest is marks. A marsh has standing water in it too: pools with the sky in them, in a rim of wet earth
+        int flat = counts.GetValueOrDefault(((byte)r, (byte)g, (byte)b)) + counts.GetValueOrDefault(((byte)pr, (byte)pg, (byte)pb)), most = 5;
+        if (kind == TileType.Marsh)
+        {
+            Assert.True(flat > 0.6 * counts.Values.Sum(), $"{kind}: more water than ground");
+            foreach (var water in new (byte, byte, byte)[] { (92, 116, 124), (122, 148, 158), (84, 72, 62) }) flat += counts.GetValueOrDefault(water);
+            most = 8;
+        }
         Assert.True(counts.ContainsKey(((byte)r, (byte)g, (byte)b)), $"{kind}: the base colour is missing");
         Assert.True(flat > 0.9 * counts.Values.Sum(), $"{kind}: only {flat} of {counts.Values.Sum()} texels are base or patch");
-        Assert.True(counts.Count <= 5, $"{kind}: {counts.Count} colours in the patch");
+        Assert.True(counts.Count <= most, $"{kind}: {counts.Count} colours in the patch");
         Assert.True(IsolatedShare(ground, wrap: false) < 0.015);
     }
 
