@@ -20,6 +20,7 @@ script Ruxandra
   if flag FLAG_CARPATHIA_DEFEATED_RUXANDRA goto Won
   if flag CarpathiaHallOfFame goto Again
   scene "Ruxandra"
+  music "carpathia/eye_champion"
   say "You came. I knew you would. I play the bucium every morning on the heights, you know. It calls the dawn."
   say "Not that the dawn needs calling. The night has three brothers, and the last of them always comes. That's all I've ever trusted."
   say "Someone had to bring you this far without being the one to finish it. I've done my part. Now let me see you finish it."
@@ -32,6 +33,7 @@ script Ruxandra
   end
 label Again
   scene "RuxandraAgain"
+  music "carpathia/eye_champion"
   say "Back from the heights, Champion? Good. A horn sounds better with someone to answer it."
   say "Same tune as before, but I've learned a verse or two since. Let's hear yours."
   battle self as "carpathia_ruxandra_rematch"

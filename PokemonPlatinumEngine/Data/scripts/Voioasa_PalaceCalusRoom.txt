@@ -8,6 +8,7 @@ script Ion
   speaker "Ion"
   if flag FLAG_CARPATHIA_DEFEATED_VATAFU goto Won
   scene "Ion of the Elite Four"
+  music "carpathia/eye_elite_four"
   say "Ha! You got past Costache. I'm Ion, vătaf of the căluș. I lead the dancers, and the dancers lead the battle."
   say "Seven days we dance at Whitsun, with bells on our boots and sticks in our hands, so the Ielele can't steal anyone away. Keep up!"
   # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): the team at 64 to 68

@@ -8,6 +8,7 @@ script Rodica
   speaker "Rodica"
   if flag FLAG_CARPATHIA_DEFEATED_FLORESCU goto Won
   scene "Rodica of the Elite Four"
+  music "carpathia/eye_elite_four"
   say "Hello. I'm Rodica. I keep the high meadows where the yellow bedstraw grows, the Sânziene's flowers."
   say "On midsummer night the girls weave them into crowns and throw them over the roofs. Whatever heals, heals twice then. Shall we see?"
   # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): the team at 64 to 68

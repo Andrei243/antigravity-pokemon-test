@@ -8,6 +8,7 @@ script Costache
   speaker "Costache"
   if flag FLAG_CARPATHIA_DEFEATED_NOPTEANU goto Won
   scene "Costache of the Elite Four"
+  music "carpathia/eye_elite_four"
   say "Evening. I'm Costache. Forty years I walked the old town at night with a lantern, calling the hours."
   say "You learn the dark that way. Who's out in it, and why, and what's waiting round the corner. Let's see what you're made of when the lamps go out."
   # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): the team at 64 to 68

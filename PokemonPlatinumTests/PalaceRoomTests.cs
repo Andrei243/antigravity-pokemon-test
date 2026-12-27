@@ -4,6 +4,7 @@ using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Graphics;
 using PokemonPlatinumEngine.Models;
 using PokemonPlatinumEngine.Overworld;
+using PokemonPlatinumEngine.Story;
 using Raylib_cs;
 
 namespace PokemonPlatinumTests;
@@ -140,11 +141,46 @@ public class PalaceRoomTests
             Assert.Equal(SynthSound.Modern, song.PlaysIn);
             Assert.True(song.Loops && song.LoopDuration() >= 25, id);
         }
+        // What is won over them, and what plays as they turn to the challenger: the region's own too, found by their roles
+        Assert.Equal("carpathia/victory_elite_four", Of(MusicDirector.VictoryRole(MusicRole.BattleEliteFour)));
+        Assert.Equal("carpathia/victory_champion", Of(MusicDirector.VictoryRole(MusicRole.BattleChampion)));
+        Assert.Equal("carpathia/eye_elite_four", MusicDirector.EyeSong("Elite Four", RegionDatabase.Carpathia, MusicLibrary.Exists));
+        Assert.Equal("carpathia/eye_champion", MusicDirector.EyeSong("Champion", RegionDatabase.Carpathia, MusicLibrary.Exists));
+        foreach (string id in new[] { "victory_elite_four", "victory_champion", "eye_elite_four", "eye_champion" })
+        {
+            var song = MusicLibrary.Get("carpathia/" + id)!;
+            Assert.Equal(SynthSound.Modern, song.PlaysIn);
+            Assert.True(song.Loops && song.LoopDuration() >= 15, id);
+        }
+        // A trainer's victory and eyes are still the shared ones: these are the League's alone
+        Assert.Equal("common/victory_trainer", Of(MusicRole.VictoryTrainer));
+        Assert.Equal("common/eye_ace", Of(MusicRole.EyeAce));
         // The rooms have candles for their hours: one arrangement
         Assert.False(MusicLibrary.Get("carpathia/palat")!.HasNight);
         // The Elite Four's is a geampara: seven sixteenths to the bar, a whole number of bars round
-        var seven = MusicLibrary.Get("carpathia/battle_elite_four")!;
-        Assert.Equal(0, (seven.EndTick - seven.LoopTick) % (Song.TicksPerWhole * 7 / 16));
+        foreach (string id in new[] { "battle_elite_four", "victory_elite_four" })
+        {
+            var seven = MusicLibrary.Get("carpathia/" + id)!;
+            Assert.Equal(0, (seven.EndTick - seven.LoopTick) % (Song.TicksPerWhole * 7 / 16));
+        }
+    }
+
+    /// <summary>
+    /// Each of the five turns to the challenger to the League's own eye theme, the first time and a Champion's next: the song
+    /// comes before their first word and before the battle.
+    /// </summary>
+    [Theory]
+    [InlineData("Voioasa_PalaceNightRoom", "Costache", "carpathia/eye_elite_four", 1)]
+    [InlineData("Voioasa_PalaceCalusRoom", "Ion", "carpathia/eye_elite_four", 1)]
+    [InlineData("Voioasa_PalaceMeadowRoom", "Rodica", "carpathia/eye_elite_four", 1)]
+    [InlineData("Voioasa_PalaceMudRoom", "Dumitru", "carpathia/eye_elite_four", 1)]
+    [InlineData("Voioasa_PalaceThroneRoom", "Ruxandra", "carpathia/eye_champion", 2)]
+    public void TheFiveTurnToTheChallengerToTheLeaguesEyeTheme(string room, string script, string song, int scenes)
+    {
+        var code = ScriptLibrary.Default.All.Single(s => s.File == room && s.Name == script).Code;
+        var at = Enumerable.Range(0, code.Count).Where(i => code[i].Op == Op.Scene).ToList();
+        Assert.Equal(scenes, at.Count);
+        foreach (int i in at) Assert.Equal((Op.Music, song), (code[i + 1].Op, code[i + 1].Name));
     }
 
     /// <summary>A game saved in one of these rooms before they were laid out again, on a tile a piece now stands on, wakes on open floor of that room.</summary>
