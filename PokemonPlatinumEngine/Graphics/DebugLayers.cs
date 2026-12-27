@@ -39,7 +39,9 @@ internal enum DebugLayer
     Nav = 512,
     /// <summary>An open map's markers, with their names and the way each faces (plan 32 · OW10). Nothing on the grid.</summary>
     Markers = 1024,
-    All = Solid | Behaviour | Height | Triggers | Warps | Sight | Areas | Encounters | Chunks | Nav | Markers
+    /// <summary>An open map's ground for a battle met where the player stands (plan 50 · IP1). Nothing on the grid.</summary>
+    Battle = 2048,
+    All = Solid | Behaviour | Height | Triggers | Warps | Sight | Areas | Encounters | Chunks | Nav | Markers | Battle
 }
 
 /// <summary>What a chunk's scene has come to this frame, for the <see cref="DebugLayer.Chunks"/> layer.</summary>
@@ -108,7 +110,7 @@ internal static class DebugLayers
         ("solid", DebugLayer.Solid), ("behaviour", DebugLayer.Behaviour), ("height", DebugLayer.Height),
         ("triggers", DebugLayer.Triggers), ("warps", DebugLayer.Warps), ("sight", DebugLayer.Sight),
         ("areas", DebugLayer.Areas), ("encounters", DebugLayer.Encounters), ("chunks", DebugLayer.Chunks),
-        ("nav", DebugLayer.Nav), ("markers", DebugLayer.Markers)
+        ("nav", DebugLayer.Nav), ("markers", DebugLayer.Markers), ("battle", DebugLayer.Battle)
     };
 
     /// <summary>
