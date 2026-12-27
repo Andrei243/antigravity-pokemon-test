@@ -211,12 +211,20 @@ public static partial class SceneTransition
     };
 
     /// <summary>
-    /// Carpathia's League (plan 46 · CP26; the style guide's sixth table): the four of the palace and Ruxandra, each after
-    /// their room, none the base colour of a band of another region. The region's eight Leaders wear the plain band until
-    /// theirs are written.
+    /// Carpathia's thirteen (plan 46; the style guide's sixth table): the eight Leaders, each after their Gym's type and
+    /// their town, the four of the palace and Ruxandra, each after their room, none the base colour of a band of another
+    /// region.
     /// </summary>
     public static IReadOnlyList<BattleBand> CarpathiaBands { get; } = new[]
     {
+        new BattleBand("Leader", "Nicoleta", Rgb(36, 104, 140), Rgb(16, 54, 84), Rgb(164, 208, 232)),
+        new BattleBand("Leader", "Pavel", Rgb(168, 152, 72), Rgb(96, 84, 32), Rgb(236, 224, 164)),
+        new BattleBand("Leader", "Octavian", Rgb(140, 124, 164), Rgb(72, 60, 96), Rgb(220, 212, 236)),
+        new BattleBand("Leader", "Vasile", Rgb(180, 116, 112), Rgb(100, 56, 60), Rgb(244, 204, 196)),
+        new BattleBand("Leader", "Viorica", Rgb(100, 164, 188), Rgb(36, 84, 108), Rgb(212, 240, 248)),
+        new BattleBand("Leader", "Toma", Rgb(56, 112, 76), Rgb(24, 64, 40), Rgb(168, 216, 168)),
+        new BattleBand("Leader", "Lavinia", Rgb(64, 180, 160), Rgb(20, 96, 92), Rgb(180, 240, 224)),
+        new BattleBand("Leader", "Ecaterina", Rgb(128, 56, 104), Rgb(64, 20, 52), Rgb(228, 172, 208)),
         new BattleBand("Elite Four", "Costache", Rgb(64, 72, 128), Rgb(26, 30, 64), Rgb(172, 182, 226)),
         // (Ion's linen and Rodica's blouse and pale gold hair sank into their bands' light colours: a card of the dance room's
         // blue for him, a midsummer evening's lilac for her)

@@ -15565,3 +15565,8 @@ The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": 
 ## Toma Lemnaru (the user, 2026-12-27)
 
 Toma Lemnaru, Carpathia's Grass leader, is a trans man early in his transition. His voice stays as it was cast (a designed voice that reads as a woman's); it is no mistake to be mended.
+
+## The bands of Carpathia's Leaders and the castle's song (2026-12-27, plan 46)
+
+- **The bands.** The eight Leaders wear bands of their own, as every other region's do (style guide, "Bands"), after their Gym's type and town. A rematch wears the same, since the band goes by class and name.
+- **The castle's song.** `carpathia/cetatea_corbului` is the castle's: the open area of Cetatea Corbului and the keep's floors and roof. The castle's gym and halls keep the gyms' song, and the hamlet's Pokémon Center its own.
