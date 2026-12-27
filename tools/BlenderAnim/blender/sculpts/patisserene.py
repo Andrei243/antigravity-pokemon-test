@@ -19,7 +19,7 @@ gl = sibling("glacirune"); Bird, ramp = gl.Bird, gl.ramp
 cutout = sibling("totemsight").cutout; so = sibling("somnarna"); states = sibling("raitenko").states; eased = sibling("mephitarch").eased
 
 CREAM, LIGHT, SHADE = "#EADBC4", "#F3E8D5", "#D2BDA3"
-WHIP, ICING, SUGAR, SWEET, FRUIT = (SHADE, CREAM, LIGHT), ("#D27F98", "#F2A9BE", "#F9C9D5"), ("#C85C80", "#EC84A3", "#F7B3C6"), ("#C04370", "#EA6691", "#F7A0BC"), ("#8A1C2E", "#C92F43", "#EC6A74")
+WHIP, ICING, SUGAR, SWEET, FRUIT = ("#CFC6C4", "#F0EAE6", "#FBF7F4"), ("#D27F98", "#F2A9BE", "#F9C9D5"), ("#C85C80", "#EC84A3", "#F7B3C6"), ("#C04370", "#EA6691", "#F7A0BC"), ("#8A1C2E", "#C92F43", "#EC6A74")
 INK, IRIS, BLUSH = "#3A151F", "#7A3044", "#F0A09C"
 FA = 17.0                                                                            # her face looks a little toward the viewer
 SKZ, SKR = [0.0, 0.03, 0.07, 0.11, 0.15, 0.2, 0.22], [0.149, 0.151, 0.141, 0.127, 0.113, 0.099, 0.096]
