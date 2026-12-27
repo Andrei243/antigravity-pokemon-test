@@ -1171,7 +1171,7 @@ The drought and the abnormal weather are Emerald's (plan 21 · H8, part b): Grou
   | Dumitru | the potter's clay | `196,112,72` | `108,54,36` | `240,200,160` |
   | Ruxandra | the dawn her bucium calls | `232,132,96` | `118,42,62` | `252,218,152` |
 
-  Of the palace's five, Ion's card is the blue of his room's boards, `124,160,204`, and Rodica's a midsummer evening's lilac, `180,188,232`, since his linen, her blouse and her pale gold hair sank into their bands' light colours. All five were judged with their grown busts on them (the harness's `palace`, `pl_band_*`), and the eight Leaders with theirs (`carpathiabands`, `cpb_*`).
+  Of the Leaders, Pavel's card is the delta's sky, `156,196,224`, and Viorica's the blue of the cave's shadow, `128,152,208`, since his cream shirt and her white coat and pale hair sank into their light colours. Of the palace's five, Ion's card is the blue of his room's boards, `124,160,204`, and Rodica's a midsummer evening's lilac, `180,188,232`, since his linen, her blouse and her pale gold hair sank into their bands' light colours. All five were judged with their grown busts on them (the harness's `palace`, `pl_band_*`), and the eight Leaders with theirs (`carpathiabands`, `cpb_*`).
 
   The card behind a portrait is the band's light colour, but for the two whose hair is that colour: Volkner's is the pale blue of a spark, `196,224,252`, and Cynthia's a moonlit blue, `132,140,196`, between her hair's gold and her coat's night. A band's colours are chosen with its person on it (the harness's `gyms` and `league` shoot all thirteen, `g_band_<name>` and `lg_band_<name>`), never from the table alone.
 

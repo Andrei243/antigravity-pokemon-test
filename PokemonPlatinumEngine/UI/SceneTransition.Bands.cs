@@ -218,10 +218,12 @@ public static partial class SceneTransition
     public static IReadOnlyList<BattleBand> CarpathiaBands { get; } = new[]
     {
         new BattleBand("Leader", "Nicoleta", Rgb(36, 104, 140), Rgb(16, 54, 84), Rgb(164, 208, 232)),
-        new BattleBand("Leader", "Pavel", Rgb(168, 152, 72), Rgb(96, 84, 32), Rgb(236, 224, 164)),
+        // (Pavel's cream shirt and Viorica's white coat and pale hair sank into their light colours: a card of the delta's sky
+        // for him, of the cave's shadow for her)
+        new BattleBand("Leader", "Pavel", Rgb(168, 152, 72), Rgb(96, 84, 32), Rgb(236, 224, 164), Rgb(156, 196, 224)),
         new BattleBand("Leader", "Octavian", Rgb(140, 124, 164), Rgb(72, 60, 96), Rgb(220, 212, 236)),
         new BattleBand("Leader", "Vasile", Rgb(180, 116, 112), Rgb(100, 56, 60), Rgb(244, 204, 196)),
-        new BattleBand("Leader", "Viorica", Rgb(100, 164, 188), Rgb(36, 84, 108), Rgb(212, 240, 248)),
+        new BattleBand("Leader", "Viorica", Rgb(100, 164, 188), Rgb(36, 84, 108), Rgb(212, 240, 248), Rgb(128, 152, 208)),
         new BattleBand("Leader", "Toma", Rgb(56, 112, 76), Rgb(24, 64, 40), Rgb(168, 216, 168)),
         new BattleBand("Leader", "Lavinia", Rgb(64, 180, 160), Rgb(20, 96, 92), Rgb(180, 240, 224)),
         new BattleBand("Leader", "Ecaterina", Rgb(128, 56, 104), Rgb(64, 20, 52), Rgb(228, 172, 208)),
