@@ -35,6 +35,17 @@
     }
   ],
   "people": [
+    // (plan 46 · CP25) A flock that will not be driven home while the noon does not end, and its shepherd
+    { "name": "still_flock_1", "at": [-146, 33, -151.5], "yaw": 80, "species": "Lanita", "script": "StillFlock", "shownBy": "FLAG_CARPATHIA_ENDLESS_NOON" },
+    { "name": "still_flock_2", "at": [-143.4, 33, -149.2], "yaw": 120, "species": "Lanita", "script": "StillFlock", "shownBy": "FLAG_CARPATHIA_ENDLESS_NOON" },
+    { "name": "still_flock_3", "at": [-141.2, 33, -152.2], "yaw": 60, "species": "Lanita", "script": "StillFlock", "shownBy": "FLAG_CARPATHIA_ENDLESS_NOON" },
+    { "name": "still_flock_4", "at": [-140, 33, -148.4], "yaw": 100, "species": "Lanita", "script": "StillFlock", "shownBy": "FLAG_CARPATHIA_ENDLESS_NOON" },
+    { "name": "still_flock_5", "at": [-138, 33, -151], "yaw": 95, "species": "Lanita", "script": "StillFlock", "shownBy": "FLAG_CARPATHIA_ENDLESS_NOON" },
+    {
+      "name": "shepherd_noon", "at": [-149, 33, -147.4], "yaw": 90, "look": "shepherd", "displayName": "Shepherd",
+      "lines": ["They won't go home. They go home at dusk, and there's no dusk. I've tried explaining it to them.", "It's Murgilă brings the evening down off the hills. Nobody's seen him since the castle's roof started shining."],
+      "shownBy": "FLAG_CARPATHIA_ENDLESS_NOON"
+    },
     {
       "name": "hiker_valley", "at": [-110, 33, -146], "yaw": 270, "trainer": "carpathia_hiker_dorin",
       "lines": ["These walls were cut by a river older than the mountains, the old folk say. Let's see if you're as stubborn!", "Worn down like a riverbed. Chipeana's at the valley's end, under the faces."],

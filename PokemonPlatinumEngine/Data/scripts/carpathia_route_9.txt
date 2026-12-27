@@ -1,0 +1,9 @@
+# Route 9, the valley from Ochișoara to Chipeana (plan 46 · CP20). While the noon does not end (CP25, the chapters' II-1;
+# Story/EndlessNoon.cs) a shepherd's flock stands still in the road here. The lines are our own.
+
+
+# One of the flock, stopped in the middle of the road
+script StillFlock
+  cry own
+  text "Lanita stands in the road with its head up. It's waiting for the evening to be driven home in, and there isn't one."
+  end

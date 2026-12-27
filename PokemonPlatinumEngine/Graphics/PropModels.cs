@@ -94,6 +94,8 @@ internal static class PropModels
             // What has no furniture of its own is built as the towns build it: a Gym rebuilt to the original's plan
             // (plan 01 · M9) has hedges, trees in tubs, fountains and flower beds
             default: Landmarks.Add(kit, map, p, new MeshBuilder()); break;
+            // (built of brass where the room is stood in, OpenMonumentArt.Keep; a dais alone in a doll's house)
+            case PropType.Orrery: kit.Box(4, w * 32 - 4, 4, d * 32 - 4, 0, 6, kit.Face("orrery.dais", w * 32 - 8, d * 32 - 8, c => c.Rect(0, 0, w * 32 - 8, d * 32 - 8, new Color(206, 164, 80, 255))), kit.Face("orrery.edge", w * 32 - 8, 6, c => c.Rect(0, 0, w * 32 - 8, 6, new Color(150, 108, 50, 255)))); break;
             case PropType.Table: Table(kit, w, d, map.Interior == InteriorStyle.House); break;
             case PropType.Chair: Chair(kit, p, map); break;
             case PropType.Sofa: Sofa(kit, p, map, w, d); break;

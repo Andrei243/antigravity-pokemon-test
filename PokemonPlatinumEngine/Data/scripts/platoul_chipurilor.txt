@@ -173,3 +173,26 @@ label Reading
 label Read
   say "You read all four? Then you're ready for him. He gives a gold star for it, but only if you ask."
   end
+
+
+# Out of the keep with the machine broken (the end of II-2, played on the keep's roof), before the castle on the terrace: the sun the Stillers held is let go,
+# and the camera looks out over the plateau as the evening it owes goes over the stone faces, Murgilă before it
+script OnEnter
+  if not flag FLAG_CARPATHIA_EVENING_OWED end
+  scene "The evening comes home"
+  # (the roof's own light, held by its scene, came out with the player)
+  lighting clock
+  setflag FLAG_CARPATHIA_MURGILA_EVENING
+  letterbox on
+  camera look evening_over_the_faces 2.2
+  clearflag FLAG_CARPATHIA_EVENING_OWED
+  wait 1.6
+  cry "Murgila"
+  wait 3.0
+  clearflag FLAG_CARPATHIA_MURGILA_EVENING
+  text "Down on the terrace a dark horse goes by at a walk, and the shadows of the stone faces get up and follow it."
+  text "All the evenings the plateau was owed go over it in one breath. In Chipeana somebody lights a lantern, and somebody else begins to clap."
+  camera release 1.2
+  letterbox off
+  endscene
+  end

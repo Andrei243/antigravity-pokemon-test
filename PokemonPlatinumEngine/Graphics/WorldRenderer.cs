@@ -596,6 +596,9 @@ public sealed partial class WorldRenderer
     /// </summary>
     public float? HeldHour { get; set; }
 
+    /// <summary>The hour the story holds the sun at where the player is (plan 46 · CP25, the endless noon), under a scene's own; null for the clock's.</summary>
+    public float? PlaceHour { get; set; }
+
     /// <summary>
     /// The lens a map is looked through this frame: the place's own (<see cref="MapScene.ViewOf"/>) under the rig's
     /// zoom and a held lens (<see cref="CameraRig.Lens"/>), which change its field of view and nothing else. Whatever
@@ -627,7 +630,7 @@ public sealed partial class WorldRenderer
 
     /// <summary>Renders the map and its characters into the offscreen target. Call outside any other texture mode.</summary>
     public void Render(Map map, Player player) =>
-        RenderScene(map, player, player.PixelX / Player.TileSize + 0.5f, player.PixelY / Player.TileSize + 0.5f, Photo?.Hour ?? HeldHour ?? GameClock.Hour);
+        RenderScene(map, player, player.PixelX / Player.TileSize + 0.5f, player.PixelY / Player.TileSize + 0.5f, Photo?.Hour ?? HeldHour ?? PlaceHour ?? GameClock.Hour);
 
     /// <summary>
     /// Renders the map without the player, looking at a point (in tiles) at a given hour: the fly-over shots of
@@ -648,6 +651,9 @@ public sealed partial class WorldRenderer
         // ... or the weather a photo borrows (plan 12 · Q16), which the place never learns of
         if (player != null && Photo?.Weather is { } borrowed) weather = borrowed;
         var rig = ArtLook.FieldRig(hour, map);
+        // A roof is a room to the rules and the open sky's to the light (plan 46 · CP25, the Raven's Keep): the field's rig of the hour under the open world's sky
+        bool roof = RoomInTheRound.Is(map) && OpenWorld.OpenMonumentArt.IsKeepRoof(map);
+        if (roof) rig = OpenWorld.OpenMonumentArt.RoofRig(hour);
         // Snow country grades the light colder (style guide, the areas' table), easing in and out at its border
         bool snowbound = player != null && !indoors && !map.IsCave && !map.IsVoid && map.AreaAt(player.GridX, player.GridY)?.Snowbound == true;
         double now = Life.Now;
@@ -853,7 +859,7 @@ public sealed partial class WorldRenderer
         shaders.SetFog(rig.FogColor, rig.FogAmount, rig.FogNear, rig.FogFar);
         shaders.SetCloudShade(rig.CloudShade);
         // Outdoors, lamps and windows light up after dark; in a room only the window glass changes, to the sky's colour
-        shaders.SetGlow(indoors ? 0f : rig.LampGlow, rig.HomeGlow, rig.GlowColor);
+        shaders.SetGlow(indoors && !roof ? 0f : rig.LampGlow, rig.HomeGlow, rig.GlowColor);
         // Rooms keep their perspective: their side walls are what makes them a doll's house
         shaders.SetUpright(indoors ? 0f : ArtLook.FieldUpright, pitchDeg, StraightGround);
 
@@ -871,6 +877,8 @@ public sealed partial class WorldRenderer
         float near = indoors ? 1f : 10f, far = indoors ? 100f : 140f;
         context.BeginScene();
         Raylib.ClearBackground(rig.Background);
+        // (its horizon at the camera's own: the sky's three stops come down to 46 in a hundred of what they are given)
+        if (roof) SkyPainter.Draw((float)Life.Now, context.PartWidth, (int)(context.PartHeight * OpenWorld.OpenMonumentArt.RoofHorizon / 0.46f), rig.Sky);
         Rlgl.SetClipPlanes(near, far);
 
         Raylib.BeginMode3D(camera);
@@ -1125,7 +1133,7 @@ public sealed partial class WorldRenderer
         if (room != null && RoomInTheRound.Is(map))
         {
             // A room of an open region is followed from inside it (style guide, "Rooms in the round")
-            var (position, target) = RoomInTheRound.Camera(room.Value, px, pz, map.HasRelief ? groundY : 0f);
+            var (position, target) = RoomInTheRound.Camera(room.Value, px, pz, map.HasRelief ? groundY : 0f, RoomInTheRound.PitchOf(map));
             return new Camera3D(position, target, Vector3.UnitY, canvas.FovYFor(Camera.Fov(RoomInTheRound.FovYDeg)), CameraProjection.Perspective);
         }
 

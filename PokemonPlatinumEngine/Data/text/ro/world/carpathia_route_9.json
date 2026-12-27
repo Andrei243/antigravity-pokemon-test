@@ -1,5 +1,25 @@
 {
   "people": {
+    "shepherd_noon": {
+      "name": {
+        "en": [
+          "Shepherd"
+        ],
+        "text": [
+          "Ciobanul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "They won't go home. They go home at dusk, and there's no dusk. I've tried explaining it to them.",
+          "It's Murgilă brings the evening down off the hills. Nobody's seen him since the castle's roof started shining."
+        ],
+        "text": [
+          "Nu vor acasă. Ele merg acasă în amurg, iar amurg nu e. Am încercat să le explic.",
+          "Murgilă aduce seara de pe dealuri. Nu l-a mai văzut nimeni de când a început să lucească acoperișul cetății."
+        ]
+      }
+    },
     "hiker_valley": {
       "dialog": {
         "en": [

@@ -24,6 +24,7 @@ public partial class GameEngine
         world.Life.Restart();
         world.Camera.Reset();
         world.HeldHour = null;
+        openSunSettled = false;
     }
 
     internal sealed partial class Driver

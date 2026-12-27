@@ -195,6 +195,8 @@
         "PalaceMud",
         "PalaceThrone",
         "PalaceFame",
+        "Keep",
+        "KeepRoof",
         null
       ]
     },
@@ -717,7 +719,8 @@
               "PalacePiece",
               "PalaceHanging",
               "NurseryBasket",
-              "CaveCart"
+              "CaveCart",
+              "Orrery"
             ]
           },
           "x": {

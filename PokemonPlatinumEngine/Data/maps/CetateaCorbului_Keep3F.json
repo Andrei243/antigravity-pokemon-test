@@ -4,6 +4,7 @@
   "bgmTrack": "carpathia/pescarusa",
   "interior": "Lab",
   "trees": "Round",
+  "hall": "Keep",
   "width": 13,
   "height": 12,
   "ground": [
@@ -63,9 +64,9 @@
       "sourceX": 4,
       "sourceY": 6,
       "targetMap": "CetateaCorbului_KeepRoof",
-      "targetX": 7,
-      "targetY": 4,
-      "targetFacing": "Left"
+      "targetX": 8,
+      "targetY": 5,
+      "targetFacing": "Down"
     }
   ],
   "signboards": [],

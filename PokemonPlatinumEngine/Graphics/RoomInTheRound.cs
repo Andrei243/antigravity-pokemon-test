@@ -17,6 +17,12 @@ internal static partial class RoomInTheRound
     /// <summary>The camera's fall, its lens and how far behind the player it stands, in tiles.</summary>
     public const float PitchDeg = 19f, FovYDeg = 44f, Distance = 6.2f;
 
+    /// <summary>The keep's roof is looked over, not down at (plan 46 · CP25): the camera's fall there, which leaves the sky its share of the picture.</summary>
+    public const float RoofPitchDeg = 9f;
+
+    /// <summary>The camera's fall in a room.</summary>
+    public static float PitchOf(Map map) => OpenWorld.OpenMonumentArt.IsKeepRoof(map) ? RoofPitchDeg : PitchDeg;
+
     /// <summary>How high over the floor it looks: a grown body's chest.</summary>
     public const float LookAt = 1.3f;
 
@@ -32,9 +38,9 @@ internal static partial class RoomInTheRound
     public static bool Is(Map map) => map.IsIndoors && known.GetOrAdd(map.Name, name => RegionDatabase.RegionOfMap(name)?.Field == FieldKind.Open);
 
     /// <summary>The camera for a player at (<paramref name="px"/>, <paramref name="pz"/>) of a room, over the ground at <paramref name="ground"/>.</summary>
-    public static (Vector3 Position, Vector3 Target) Camera(RoomFrame room, float px, float pz, float ground)
+    public static (Vector3 Position, Vector3 Target) Camera(RoomFrame room, float px, float pz, float ground, float pitchDeg = PitchDeg)
     {
-        float pitch = PitchDeg * MathF.PI / 180f;
+        float pitch = pitchDeg * MathF.PI / 180f;
         float west = room.Center.X - room.Width / 2f, east = room.Center.X + room.Width / 2f;
         // (the frame's middle lies a fifth of a tile south of the floor's, and its depth counts the walls' three rows)
         float front = room.Center.Z - 0.2f + (room.Depth - 3) / 2f;

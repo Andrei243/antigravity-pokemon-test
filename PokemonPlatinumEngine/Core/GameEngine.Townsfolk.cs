@@ -25,7 +25,7 @@ public partial class GameEngine
         openStanding.Clear();
         foreach (var f in openFigures) if (f.Kind == OpenFigureKind.Person || f.Height > 0.8f) openStanding.Add(f.Feet);
         var ground = field.Map.Ground;
-        townsfolk.Gather(field.Map, player, openStanding, FrameClock.Now, world.HeldHour ?? GameClock.Hour, OpenWeatherFx.CountOf(OpenWeatherHere(field)) > 0,
+        townsfolk.Gather(field.Map, player, openStanding, FrameClock.Now, OpenPictureHour, OpenWeatherFx.CountOf(OpenWeatherHere(field)) > 0,
             // (a passer-by is made from the people's files in a moment; sculpted by the kit, each would take seconds)
             CharacterModels.ComesFromAFile(Passersby.Name(1)), () => TownPokemonOf(field.Map),
             (x, z, y) => ground.Footing(x, z, y + 0.9, y - 0.9, walkableOnly: true) is { } on ? (float)on.Y : null, FrameClock.Fixed != null, openFigures);

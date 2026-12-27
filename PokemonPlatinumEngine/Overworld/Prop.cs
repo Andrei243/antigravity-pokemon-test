@@ -462,6 +462,11 @@ public enum PropType
     NurseryBasket,
     /// <summary>The cart before the pasture's cave (plan 35 · BN6): a thing of the map (<see cref="NPC.CaveCartType"/>), drawn as a card.</summary>
     CaveCart,
+    /// <summary>
+    /// Team Zenith's Stilling machine on the Raven's Keep's roof (plan 46 · CP25): a brass orrery on its dais, whole or broken by
+    /// its <see cref="Prop.Model"/> (<c>whole</c>, <c>broken</c>), which the game keeps to the story. It blocks nothing by itself.
+    /// </summary>
+    Orrery
 }
 
 /// <summary>A piece of furniture or decoration placed in a room, covering a rectangle of tiles.</summary>

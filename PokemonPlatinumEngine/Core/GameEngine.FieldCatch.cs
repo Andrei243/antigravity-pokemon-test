@@ -277,7 +277,7 @@ public partial class GameEngine
         caught.Ball = ball.Name;
         CatchCalculator.AfterTheCatch(caught, ball);
         caught.Met(PlaceName(), GameClock.Today);
-        EncounterMarks.Give(caught, new MarkMoment(GameClock.Now, FieldWeatherHere(), false, Charms.Held(flow.Bag, Charms.Mark)));
+        EncounterMarks.Give(caught, new MarkMoment(TimeHere, FieldWeatherHere(), false, Charms.Held(flow.Bag, Charms.Mark)));
         // (no ball is thrown with no room for the catch; one caught all the same is held aside, never dropped)
         var kept = TakeIn(caught);
         bool toBox = kept == Kept.InABox;

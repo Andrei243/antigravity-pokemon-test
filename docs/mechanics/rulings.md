@@ -14295,7 +14295,7 @@ Our own; no game of the series sells or hides any of these garments.
   brow, nose, cheeks, chin), seven of them, the great one at the edge looking down on the village. Chipeana's square is
   flagged in its middle with a wayside cross and shade trees. Route 9's long grass is painted either side of its road,
   which had been painted over.
-- **The endless noon** (II-1, four badges) is not built: a fourth gym is not there to win.
+- **The endless noon** (II-1, four badges) was not built here, since no fourth gym stood to win: it is "Carpathia's endless noon", below.
 
 ## Carpathia's ridge and its road (2026-12-07, plan 46 · CP21, its first sitting)
 
@@ -14495,6 +14495,19 @@ saved: a field begun or a save taken up puts a variable at 1 back to 0.
   held in the arch's opening from the false sun's rise to "The mirrors go dark", sparkles over Miezilă's horns as it is
   glimpsed and as it stands at midnight (two markers 2 m over the shape's), and the midnight's burst lit at the arch. A
   shadow, which crosses tiles, is lit at no marker.
+
+## Carpathia's endless noon (2026-12-27, plan 46 · CP25, the chapters' II-1)
+
+- **When**: the next time the player stands on the plateau's open ground with four badges and the travel phone, the game itself plays `phone.CarpathiaEndlessNoon` (`EndlessNoon.Due`, asked on the open field's quiet ticks as the professors' first two calls are). Its flag, `FLAG_CARPATHIA_ENDLESS_NOON`, holds the sun until the Stilling machine is broken (II-2, `FLAG_CARPATHIA_STRONGHOLD_DONE`), which is open at once. A save that has already broken the machine never has the noon; one with four badges that hasn't has it the next time it stands there. No story version was needed.
+- **Where** (*ours*: the chapters say "the plateau's areas"): Ochișoara, Route 9, Chipeana, the terrace of the stone faces and the castle, with the rooms behind their doors. Route 3, the observatory, the pass, the coast, the delta, the north and the capital keep the clock.
+- **What is noon there**: the picture, and the hour the rules ask of a place (`GameEngine.HourHere`, `TimeHere`, `NightHere`): the wild Pokémon out and their tables, evolutions by night and by dusk, the Dusk Ball, a catch's mark, a battle's light, and a script's `if time`. **What stays the clock's**: the day itself and everything that counts it (daily events, berries, the calls' hours, the festivals' days), Carpathia's roamers' hours, Shaymin's night, the care, the television and a script's whole hour (`tide`). A Pokémon that wants the night evolves anywhere else.
+- **The calls**: Doina, then Ilie, each offers to come, and each is told to wait; the other answer is refused by whoever is sitting on their coat or their wrench, and the question asked again. The rival rings last. The chapters' "within the hour" is one after another, as I-7's are.
+- **What changes on the ground**, shown by the same flag: a flock of five Lanita stopped in Route 9's road with their shepherd, the lantern keeper under Chipeana's lines of lamps, and Chipeana's clock tower without its hands.
+- **Its end**: on the keep's roof the last ring breaks and the machine is a wreck from that moment (`FLAG_CARPATHIA_MACHINE_BROKEN`, `GameEngine.KeepTheOrrery`). The scene then puts the player out on the terrace before the castle, where the noon is let go under the camera and an evening goes over the stone faces with Murgilă before it, whatever the clock says, and the sun runs on to its own hour (*ours*: the chapters ease it "to the clock's own"; at two in the afternoon that alone would have shown no evening). The player is left there, not on the roof.
+- **A scene's `lighting` outlasts a `warpto`** from a room into an open map (it goes only with a door or a warp of the grid), and Kitakami's scenes lean on it, so it was left; a scene that warps out of a room it lit says `lighting clock` on the far side.
+- **The keep's rooms** are the castle's own now (`hall` `Keep`, `KeepRoof`; interior `Lab` in everything else), and the stair up to the roof comes out at 8, 5, since the machine stands where it came out.
+- **The Stillers and Grigore look as the chapters have them**: the long white coat with gold and gold-rimmed glasses; Grigore's leather apron over his coat. They had been in grey caps and a waistcoat.
+- **The vârcolac on the chapel's roof** is the picture's alone (style guide, "The vârcolac at moonrise"): it can't be battled or caught, sets nothing, and Ecaterina still tells its tale by the chapel's window.
 
 ## Carpathia's ridge (2026-12-13, plan 46 · CP25b, its first sitting)
 
