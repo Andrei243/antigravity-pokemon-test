@@ -243,7 +243,7 @@ public partial class GameEngine
             OwnLevel = party == flow.Party ? LeadLevel() : party.Members.FirstOrDefault(p => !p.IsFainted)?.Level ?? 0
         };
         // Where it stood on an open map, for its picture alone (plan 50 · IP2)
-        var stood = MeetingOnTheLand(openWildStood);
+        var stood = MeetingOnTheLand(openWildStood, shown: kind == BattleKind.Normal && wilds.Count == 1 && !sos && raid == null && beside == null && totem == null ? wildPkmn : null, own: party);
         openWildStood = null;
         StartTransition(GameState.Battle, () =>
         {
@@ -701,7 +701,7 @@ public partial class GameEngine
         }
         // Where the trainer stands on an open map, for the battle's picture alone (plan 50 · IP2)
         var person = OpenPersonOf(trainerNpc);
-        var stood = MeetingOnTheLand(person?.Pos, person);
+        var stood = MeetingOnTheLand(person?.Pos, person, asked == BattleFormat.Single && partner == null && !inTheAir && !trainer.AtAStarBase ? trainer.Party.Members.FirstOrDefault(p => !p.IsFainted) : null, side);
         StartTransition(GameState.Battle, () =>
         {
             AwaitModels(shown);

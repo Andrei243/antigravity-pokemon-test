@@ -11,7 +11,9 @@ partial class Harness
     /// meadow from its first moment to its end (<c>ld00</c> to <c>ld09</c>), a hillside, a shore, a battle afloat, the
     /// night and a trainer (<c>ld10</c> to <c>ld19</c>), moves as they come through the frame on a slope, four moments of
     /// each (<c>ld20_*</c>), what lies on the field and the weathers (<c>ld30_*</c>), the same battle with the switch off
-    /// (<c>ld40</c>), and the menu's shot round the League (<c>ld50_*</c>). a battle of two against two with a switch and both sides' faints, and a wild one walked into (<c>ld18_*</c>, <c>ld19_*</c>); <c>LAND_PART=wild|places|change|moves|field|stage|league</c>
+    /// (<c>ld40</c>), the menu's shot round the League (<c>ld50_*</c>), a battle of two against two with a switch and both sides' faints, and a wild one walked into (<c>ld18_*</c>, <c>ld19_*</c>);
+    /// and plan 50 · IP3's (<c>Modes/LandWays.cs</c>, <c>ld60</c> to <c>ld77</c>): the ways in and out frame by frame, a trainer's, a Leader's band, a slide, the director's shots of a turn, the menu turned by hand,
+    /// a photo, the ball, running, a win and a loss. <c>LAND_PART=wild|places|change|moves|field|stage|league|ways|turn|hand|photo|ends|band</c>
     /// runs one part. It prints the finder's place and its counts, or why a battle keeps its stage, and what each frame
     /// drew; a line that begins with <c>!!</c> is a check of its own that failed. No timings.
     /// </summary>
@@ -51,6 +53,7 @@ partial class Harness
             game.BattlesOnTheLand = true;
         }
         if (Part("league")) LandLeague();
+        LandWaysParts(Part);
     }
 
     static Pokemon LandMon(string name, int level, params string[] moves)
@@ -123,6 +126,8 @@ partial class Harness
             var p = new Vector3(-12 + i * 7 % 23, i % 9 * 0.6f, -4 + i * 5 % 21);
             if (Vector3.Distance(frame.Local(frame.World(p)), p) > 0.05f && frame.Length > 0.1f) Console.WriteLine($"!! {name}: {p} comes back as {frame.Local(frame.World(p))}");
         }
+        var film = land.Director;
+        Console.WriteLine($"  {name}: filmed {film.Kind} of {film.Subject}, {film.Asked} shots asked of the land and {film.NoRoom} with no room");
         if (landMap.Ground.Footing(cam.Position.X, cam.Position.Z, cam.Position.Y + 30, cam.Position.Y - 0.2) is { } over && over.Y > cam.Position.Y) Console.WriteLine($"!! {name}: the camera is under the ground");
     }
 
@@ -151,7 +156,7 @@ partial class Harness
         game.BattleRenderer.LandShot = BattleLandShot.Side;
         Frames(2);
         ShootLand("ld04_from_the_side", b);
-        game.BattleRenderer.LandShot = BattleLandShot.Menu;
+        game.BattleRenderer.LandShot = BattleLandShot.Directed;
         foreach (int move in new[] { 0, 1 })
         {
             if (!UntilTheCue(b, move, 0.42f)) continue;
@@ -220,7 +225,7 @@ partial class Harness
             game.BattleRenderer.LandShot = BattleLandShot.Side;
             Frames(2);
             ShootLand(name + "_side", b);
-            game.BattleRenderer.LandShot = BattleLandShot.Menu;
+            game.BattleRenderer.LandShot = BattleLandShot.Directed;
             LandLeave();
         }
         if (shore != null)
