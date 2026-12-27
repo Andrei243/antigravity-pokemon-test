@@ -14080,7 +14080,7 @@ Everything here is ours, as Z21's and Z22's are: no line, team, name, number or 
 - **The zones are lit by night**, from the field's night hours to 4 a.m. (`GameClock.IsNight`, kept by `FLAG_ROYALE_NIGHT`, which the game sets and clears in the era and nothing else does). A night is the date it began on (`Royale.NightOf`: four hours back). Vert and Rouge are the zones (an overlay's `royaleZone`), each with two slots where challengers stand by night and nobody by day; Centrico, with the judge, is no zone.
 - **Who stands where is drawn once a night** (`Royale.Draw`): for each slot of `Data/world/lumiose/royale.json`, one of the challengers whose band holds the rank, by a `BattleRandom` seeded by the night's date and the rank alone, never `Dice`; so the same night at the same rank meets the same four however often it is come to, and a promotion draws the night afresh at the new rank. Twenty-four challengers of ours in two bands (Z and Y; X and above), three to a slot and band, a tier each.
 - **A win is worth its challenger's tier**: 20, 30 or 40 points (`Royale.PointsFor`), and 20 more where it met the night's card (`Royale.CardBonus`). A challenger beaten stays beaten for that night only (`SaveData.Royale`: the night and its beaten, nullable, so no save version was raised); the story never hears of them, so they are in no beaten list, no area's checklist and no rematch.
-- **The night's card** goes round three by the date (`Royale.CardOf`): one type (the player's Pokémon that took the field all share a type), no hit taken (no strike, HP lost or faint on the player's side), in three turns (the battle over by its third turn). It is read from the battle's own log after the win (`Royale.Score`), so nothing of the battle changes for it.
+- **The night's card** goes round three by the date (`Royale.CardOf`): one type (the player's Pokémon that took the field all share a type), no hit taken (no strike, HP lost or faint on the player's side), in three turns (the battle over by its third turn; in real time within twenty seconds, "Where one is fought"). It is read from the battle's own log after the win (`Royale.Score`), so nothing of the battle changes for it.
 - **The ticket**: points reaching the rank's mark give `VAR_ROYALE_TICKET`; the judge in Centrico Plaza (a person of ours) takes it for a promotion match against a team of `our-trainers.json` (`za_promotion_y`, `_x`, `_w`). A win raises the rank, sets the points back to nought and gives a prize (a Rare Candy, a PP Up, a Lucky Egg); a loss keeps the ticket. Three promotions were written (Z to Y, Y to X, X to W); since plan 23 · Z24 all twenty-five are (below), and only at A is no ticket given.
 - **Owed** (as Z23 left it; Z24 built the promotions, the end, the card's rank and the cap, below): the promotions W to A and the era's end are Z24's; the Trainer Card's rank and a level cap by rank (the region file's `"challenge": "royale"`, read by nothing yet) are owed with them; the zones' own lighting, fences and the challengers' walk-up by sight are the field's ordinary ones.
 
@@ -15170,10 +15170,10 @@ fighter's song. The files are `Data/music/paldea/<name>.mml`; until one is writt
   met in another region brings what their class brings there, and no other region changes. The song is the same when a
   lost battle is tried again, a battle put down is taken up, or a recording is watched.
 
-## Battles in real time (2026-12-24, plan 49 · LB1; 2026-12-26, LB2 to LB4)
+## Battles in real time (2026-12-24, plan 49 · LB1; 2026-12-26, LB2 to LB4; 2026-12-27, LB5)
 
 A battle on the clock (`Battle/Live/LiveBattle.cs`) is ours: nothing of Legends: Z-A is read, no number and no line. It
-runs only where a session of plan 49 starts one (none does yet), under the modern rules, one against one, in no facility,
+runs only where a region's file says so ("Where one is fought", below), under the modern rules, one against one, in no facility,
 link battle or staged battle. **There is no beat** (the user, 2026-12-24): each rule that counts in turns has seconds of its own,
 begun as the thing itself begins.
 
@@ -15280,6 +15280,38 @@ their Pokémon for 1.5 (a wild Pokémon's only, and no harm to the trainer).
 - **What stops a move** is a freeze, recharging, Truant and what refuses a move in a turn's menu; and what in a turn stops one already chosen (a Taunt, Disable, Throat Chop, Imprison, Gravity, a Heal Block) breaks the wind-up it catches.
 - **Focus Punch** loses its focus by a hit since it was told, and by none before.
 - **A hit wakes a sleeper** once the whole move is done, so Dream Eater, Hex and Wake-Up Slap have their answers first. What isn't a move's hit (poison, Bad Dreams, an attack sent ahead) wakes nobody.
+
+### Where one is fought (LB5, decisions 10 to 12)
+
+- **The region's file decides** (`"battle": "Live"`, the Lumiose era's alone) and the options' **BATTLES** row can keep it in turns (As the region, the default; Turn-based). The row is read as a battle is made (`GameEngine.BattlesHere`), so it holds from the next one on; a lost battle tried again is fought as it was.
+- **In turns all the same** (`BattleSetup.KeptInTurns`): two a side and every other format, a battle beside a partner, the Frontier and every facility, link battles, a sky battle, a contest's, a staged or a wary one, the first battle, a den's, a lesson and Platinum's rules.
+- **The Rogue Megas are fought from the first blow.** Only the Absol had a field fight with balms, and it is kept for battles in turns: its script asks `REAL_TIME`. The others were one battle already. A rogue Mega Evolves as the battle opens, watched before the clock starts, has no gauge and stays a Mega.
+- **The Royale's third card** asks in real time for a win within **twenty seconds** of the clock (menus, the opening and a ball in the air aside), and the panel says so. The other two are as they were.
+- **`TURNS`**, which a script reads after its battles, is two seconds to a turn there. No script of the era asks it.
+- **Not kept**: the Vs. Recorder has no file for one yet and SUSPEND AND QUIT isn't offered in one (LB6).
+
+### The Mega gauge (LB5, decision 9)
+
+Ours, every number of it (`LiveNumbers`). **It is the trainer's**, not a Pokémon's, begins empty with each battle and is gone with it.
+
+| What | How much |
+| --- | --- |
+| A full gauge | 600: a Mega Evolution of twenty seconds, one a tick |
+| A blow of one's own that strikes | a fifth |
+| A move that gives something and doesn't fail | a tenth |
+| A move that meets nobody, fails or does nothing to its target; what bites by its own seconds | nothing |
+| A move at full force | a third |
+
+- **Mega Evolution**: with the gauge full, a Key Stone and the Pokémon's own stone, the next move told Mega Evolves it first; the clock stands while it is watched. The gauge drains while the Mega is out, nothing fills it meanwhile (or it would never end), and with nothing left the Pokémon has its own form and ability back, which doesn't act again as on entry. **Called back, a Mega keeps its form and the gauge stands still.** One that faints leaves what was in the gauge, and is itself again once it has left, so a Revive brings no Mega back. Once a battle is the rule of turns; here it is as often as the gauge is full, one at a time.
+- **Full force**: a move the Pokémon has **mastered**, told from a third of the gauge, does a quarter more damage; one that does none makes what it brings up last a quarter longer (a screen, a weather, a terrain, a Tailwind, a Taunt, a sleep). An attack is paid for as it lands, on somebody or on bare ground; a move that made nothing last longer costs nothing. It needs no Key Stone. Mastered as in Hisui, ten levels past the one the move is learned at (`Mastery`), learned as a battle in real time is made.
+- **One button** (G, the pad's right stick pressed) goes through what the gauge can do now with the next move: a Mega Evolution, full force, nothing. What is armed stays armed until a move takes it; an unmastered move told meanwhile goes as it is.
+- **A trainer of the other side** has a gauge only with a Key Stone, fills it by the same landings and Mega Evolves with its next move as soon as it is full, where in turns it does at once. None tells a move at full force. A wild Pokémon has none.
+- **A run with none of the later mechanics** has no gauge.
+
+### Whoever won't do as it is told (LB5)
+
+- **Someone else's Pokémon** over the level the player commands rolls as in a turn, once for each move told. Not doing as told costs a second's stand and nothing else (no cooldown, no gauge); another of its moves comes from those that have come back; the blow it deals itself is at the share of six tenths.
+- **A locked heart** may break loose at any move told, likelier within three seconds of a critical or super-effective blow, and heeds one in two while loose. **CALM** stands in RUN's place on the commands and takes the trainer's hands for three seconds, as an item does.
 
 ### The table of moves (LB2)
 
@@ -15392,7 +15424,7 @@ On the clock alone: a Leppa Berry (no PP is spent); an affectionate Pokémon's d
 ### What waits
 
 Instruct, Shell Trap and every other move of no Pokémon of the era have no row and are refused.
-Disobedience, locked hearts and the Mega gauge are LB5's; none of the other later mechanics is offered (so the turn's end's steps for a Dynamax, its G-Max fields and the masks have no seconds).
+Of the later mechanics only Mega Evolution is offered (so the turn's end's steps for a Dynamax, its G-Max fields and the masks have no seconds).
 The hand rows were set from what each move is and from where its effect is drawn; LB4 looked at each from its own camera (plan 49, "LB4 as built, the second session").
 
 ### The numbers to judge

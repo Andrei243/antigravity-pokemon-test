@@ -126,6 +126,9 @@ public sealed class Region
     /// </summary>
     public string? BattleCamera => File?.BattleCamera;
 
+    /// <summary>How its battles are fought (plan 49 · LB5): the file's <c>battle</c>, in turns where it says nothing. Asked through <c>GameEngine.BattlesHere</c>, which lays the options' BATTLES row over it.</summary>
+    public RegionBattles Battle => File?.Battle ?? RegionBattles.Turns;
+
     /// <summary>The body kit the region's people are drawn in (plan 30); chibi where the file says nothing.</summary>
     public CharacterKit Kit => File?.Kit ?? CharacterKit.Chibi;
 

@@ -202,7 +202,8 @@ public class RoyaleGameTests
     private static (GameEngine Engine, GameEngine.Driver Game) Begin()
     {
         Dice.Seed(41);
-        var engine = new GameEngine(new GameSettings { Muted = true });
+        // (in turns, which these battles are played out by: in real time they are LiveEraTests')
+        var engine = new GameEngine(new GameSettings { Muted = true, Battles = BattlesChoice.TurnBased });
         engine.InitializeHeadless();
         engine.PeopleStayPut = true;
         var game = engine.Drive;

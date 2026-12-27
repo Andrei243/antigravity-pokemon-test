@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokemonPlatinumEngine.Battle.Effects;
+using PokemonPlatinumEngine.Battle.Live;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
 
@@ -638,7 +639,8 @@ public sealed partial class BattleCore
         if (Obedience.Obeys(p.Level, cap, rng.Roll(RollKind.Obedience, 256)))
         {
             var chosen = move;
-            var others = p.Moves.Where(m => m != chosen && WhyNotMove(user, m) == null).ToList();
+            // (on the clock one that has come back, whatever PP it has: LiveIgnores)
+            var others = p.Moves.Where(m => m != chosen && WhyNotMove(user, m, ignorePp: IsLive) == null && (liveIsBack == null || liveIsBack(m))).ToList();
             if (others.Count == 0)
             {
                 DoesNothing(user);
@@ -671,7 +673,7 @@ public sealed partial class BattleCore
             // A typeless hit of 40 on itself, as a confused Pokémon's
             Say(Text.Of("battle.wontDoAsIt", ("user", user.Name)));
             var self = DamageCalculator.Calculate(user, user, move, rng, spread: false, powerOverride: 40, rules: Rules);
-            p.CurrentHP -= Math.Min(p.CurrentHP, self.Damage);
+            p.CurrentHP -= Math.Min(p.CurrentHP, OnTheClock(self.Damage));
             user.Turn.TookDamage = true;
             Say(Text.Of("battle.itHurtItselfIn"))
                 .AtImpact(new Struck(user.Place, p.CurrentHP, Hard: false)).AtImpact(new HitSounded(false));
@@ -1169,7 +1171,7 @@ public sealed partial class BattleCore
             if (zUses.Count > 0) result = ThroughProtection(use, t, result);
         }
         // A battle on the clock has everything that hurts at a share (plan 49), so that whatever reads the hit from here on reads that
-        if (IsLive && !effect.WholeOnTheClock) result.Damage = OnTheClock(result.Damage);
+        if (IsLive && !effect.WholeOnTheClock) result.Damage = OnTheClock(liveForced ? result.Damage * LiveNumbers.ForceDamage / 100 : result.Damage);
         bool critical = result.IsCritical || use.StrikeCritical;
         use.StrikeCritical = false;
         hit.Damage = result;

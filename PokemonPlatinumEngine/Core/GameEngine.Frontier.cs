@@ -309,7 +309,7 @@ public partial class GameEngine
         if (flow.ScriptOutcome == BattleOutcome.Won && flow.Battle is { IsTrainerBattle: true } && flow.Map.Name != Models.FriendsHall.Room)
             TellTheBoard(MissionEventKind.FacilityWin);
         // The turns it took, which the Battle Arcade scores a battle by (dto->totalTurnsElapsed)
-        flow.ScriptTurns = flow.Battle?.Core.Turn ?? 0;
+        flow.ScriptTurns = flow.Battle?.TurnsTaken ?? 0;
         flow.BattleMayBeLost = false;
         // The Vs. Recorder asks about it once the field is back, before the facility's script goes on (plan 08 · P11)
         KeepTheRecord(flow.Battle);

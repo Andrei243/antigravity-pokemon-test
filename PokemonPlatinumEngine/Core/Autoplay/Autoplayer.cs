@@ -348,6 +348,12 @@ internal sealed partial class Autoplayer
     private ActionFrame InBattle(BattleEngine battle)
     {
         if (battle.IsBattleOver) return Pulse(GameAction.Confirm);
+        // One in real time is played by the pilot's hands, tick by tick (plan 49; LB6 has the rest of the tools)
+        if (battle.OnTheClock)
+        {
+            battle.LiveHands ??= new Battle.Live.LivePilot(battle.Clock!.Record.Seed ^ 0x4C42u).Play;
+            return ActionFrame.None;
+        }
         if (battle.IsWaitingForConfirm) return Pulse(GameAction.Confirm);
         switch (battle.HUD.MenuState)
         {
@@ -448,6 +454,6 @@ internal sealed partial class Autoplayer
         // In an open map, where the player and a trainer walking up stand (plan 32 · OW10), never the field's ticks, which always run
         string open = game.OpenField is { } field ? $"{field.Map.Name} {field.Player.Pos} {game.OpenApproach?.Trainer.Pos}|" : "";
         return $"{game.State}|{open}{game.Map.Name}|{player.GridX},{player.GridY}|{player.IsMoving}|{game.Story.Revision}|{game.ScriptNow}|"
-            + $"{dialogue.IsCurrentLineComplete}:{dialogue.CurrentLine}|{battle?.CurrentMessage}|{battle?.HUD.MenuState}|{game.TransitionSeconds:0.0}";
+            + $"{dialogue.IsCurrentLineComplete}:{dialogue.CurrentLine}|{battle?.CurrentMessage}|{battle?.HUD.MenuState}|{battle?.Clock?.Tick}|{game.TransitionSeconds:0.0}";
     }
 }

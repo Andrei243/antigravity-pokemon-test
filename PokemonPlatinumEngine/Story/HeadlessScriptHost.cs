@@ -2007,6 +2007,9 @@ public sealed partial class HeadlessScriptHost : IScriptHost
 
     public bool Cycling => PlayerMode == TravelMode.Cycling;
 
+    /// <summary>Whether a test's place fights its battles in real time (plan 49 · LB5).</summary>
+    public bool RealTimeBattles { get; set; }
+
     /// <summary>Which bicycle a test rides (Emerald's GetPlayerAvatarBike: 1 the Acro Bike, 2 the Mach Bike; 3 Platinum's), while cycling.</summary>
     public int BikeRidden { get; set; } = 3;
     public int Bike => Cycling ? BikeRidden : 0;

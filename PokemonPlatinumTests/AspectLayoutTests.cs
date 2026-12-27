@@ -144,7 +144,7 @@ public class AspectLayoutTests
     {
         Assert.Equal(OptionCategory.Display, OptionsScreen.CategoryOf(OptionRow.Resolution));
         var rows = Enum.GetValues<OptionRow>();
-        Assert.Equal(OptionRow.Resolution, rows[Array.IndexOf(rows, OptionRow.Help) - 1]);
+        Assert.Equal(OptionRow.Resolution, rows[Array.IndexOf(rows, OptionRow.Battles) - 1]);
 
         var before = OptionsScreen.Monitor;
         try

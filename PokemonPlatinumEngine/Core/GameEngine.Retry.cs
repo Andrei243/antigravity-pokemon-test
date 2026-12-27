@@ -48,7 +48,9 @@ public partial class GameEngine
     private void MakeTheBattle(BattleSetup setup)
     {
         // In Hisui the team's moves are mastered by their levels before the battle offers its styles (plan 23 · Z19)
-        if (setup.Conditions?.Styles == true)
+        // ... and where battles are in real time, before a move can be told at full force (plan 49 · LB5)
+        if (BattlesHere == RegionBattles.Live && setup.KeptInTurns(setup.Rules ?? Ruleset.Current) == null) setup.Live = new LiveTerms();
+        if (setup.Conditions?.Styles == true || setup.Live != null)
             foreach (var p in setup.PlayerParty.Members) Mastery.Learn(p);
         // The professors' Pokémon's words through their throats, those not said yet (plan 46 · CP25b)
         setup.BeastWords ??= BeastWordsFor(setup);

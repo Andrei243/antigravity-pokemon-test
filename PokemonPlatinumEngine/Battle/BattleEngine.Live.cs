@@ -58,14 +58,25 @@ public partial class BattleEngine
     /// <summary>The battle on the clock itself; null for a battle of turns.</summary>
     public LiveBattle? Clock => clocked;
 
+    /// <summary>The turns it has taken, for whoever counts them outside the battle (a script's <c>TURNS</c>): in real time two seconds of the clock are one, as the table of times has it.</summary>
+    public int TurnsTaken => clocked == null ? core.Turn : clocked.Tick / LiveTimes.ATurn;
+
     /// <summary>A battle in real time from its opening until its last picture: it has no menu and no line to read on.</summary>
     public bool OnTheClock => clocked != null && !liveClosed;
+
+    /// <summary>Whether the player's gauge is any use to the team they brought: a move somebody has mastered, or a Mega Stone in its own Pokémon's hands with a Key Stone in the bag.</summary>
+    public bool GaugeServes => clocked is { } c && (c.GaugeOf(LiveBattle.Mine)?.Mega != null
+        || core.PlayerParty.Members.Any(p => !p.IsEgg && (p.Moves.Any(m => m.Mastered) || core.KeyStone && BattleCore.MegaFormOf(p) != null)));
 
     /// <summary>The player can act: the opening is over and the battle isn't, as far as anything has shown it.</summary>
     public bool LiveFighting => OnTheClock && liveWaits <= 0f && (!clocked!.IsOver || toTell.Count > 0);
 
-    /// <summary>A ball is on its way or rocking, and everything waits for it.</summary>
+    /// <summary>A ball is on its way or rocking, or somebody is Mega Evolving, and everything waits for it.</summary>
     private bool AwaitsTheBall => messageWaitTimer > 0f;
+
+    /// <summary>A Mega Evolution that comes with the opening (a Rogue Mega's) waits until both are out, and the clock less for having waited.</summary>
+    private const float MegaAfterOpening = 1f, OpeningAfterAMega = 0.8f;
+    private bool megaWaited, megaIsTheFoes;
 
     /// <summary>Whoever plays the player's hands in place of the keys (the harness's pilot, a test's): asked once a tick.</summary>
     public Func<LiveBattle, LiveInput>? LiveHands { get; set; }
@@ -106,7 +117,7 @@ public partial class BattleEngine
         if (AwaitsTheBall)
         {
             messageWaitTimer = Math.Max(0f, messageWaitTimer - dt);
-            view.WatchesTheFoe = true;
+            view.WatchesTheFoe = Anim.Ball != null || megaIsTheFoes;
             view.UpClose = Anim.Ball is { } ball && ball.Age > BattleAnimator.BallArriveTime - 0.2f && ball.Age < BattleAnimator.BallSettleTime(ball.Shakes, ball.Critical) + (ball.Caught ? 9f : 0.25f);
             view.Advance(dt, liveOwed / TickTime, shoulders);
             if (!AwaitsTheBall) TellOn();
@@ -135,7 +146,7 @@ public partial class BattleEngine
             liveOwed = Math.Max(0f, liveOwed - TickTime);
             var plays = LiveHands?.Invoke(clocked) ?? held;
             // (what a menu chose goes with whoever plays the rest)
-            if (LiveHands != null) plays = plays with { Switch = held.Switch > 0 ? held.Switch : plays.Switch, Item = held.Item ?? plays.Item, ItemOn = held.Item != null ? held.ItemOn : plays.ItemOn, Run = plays.Run || held.Run };
+            if (LiveHands != null) plays = plays with { Switch = held.Switch > 0 ? held.Switch : plays.Switch, Item = held.Item ?? plays.Item, ItemOn = held.Item != null ? held.ItemOn : plays.ItemOn, Run = plays.Run || held.Run, Calm = plays.Calm || held.Calm, Gauge = plays.Gauge || held.Gauge };
             clocked.Step(plays);
             SeeWhatTheHandsDid(plays);
             // A press is one tick's; the stick stays where it is
@@ -152,6 +163,14 @@ public partial class BattleEngine
         if (InputManager.IsActionPressed(GameAction.Menu) && OpenLiveMenu(BattleMenuState.Main)) return;
         if (InputManager.IsActionPressed(GameAction.LiveTeam) && OpenLiveMenu(BattleMenuState.SwitchPokemon)) return;
         if (InputManager.IsActionPressed(GameAction.LiveBag) && OpenLiveMenu(BattleMenuState.SelectBagPocket)) return;
+        bool gauge = InputManager.IsActionPressed(GameAction.LiveGauge) && clocked!.GaugeOf(LiveBattle.Mine) != null;
+        if (gauge && !clocked!.CouldArm().Any())
+        {
+            gauge = false;
+            Live!.Refuse(Text.Of("liveBattle.gaugeNotYet"));
+            AudioManager.PlaySound("error");
+        }
+        else if (gauge) AudioManager.PlaySound("cursor");
         var stick = InputManager.GetStick();
         int told = held.Move;
         for (int slot = 0; slot < 4; slot++) if (InputManager.IsActionPressed(GameAction.LiveMove1 + slot)) told = slot + 1;
@@ -161,7 +180,8 @@ public partial class BattleEngine
             StickZ = (sbyte)Math.Clamp(MathF.Round(stick.Y * 100f), -100f, 100f),
             Move = told,
             Dodge = held.Dodge || InputManager.IsActionPressed(GameAction.LiveDodge),
-            Target = held.Target ^ InputManager.IsActionPressed(GameAction.LiveTarget)
+            Target = held.Target ^ InputManager.IsActionPressed(GameAction.LiveTarget),
+            Gauge = held.Gauge ^ gauge
         };
     }
 
@@ -223,7 +243,7 @@ public partial class BattleEngine
     /// <summary>The same, for whoever draws the commands.</summary>
     internal string? LiveHandsRefused => WhyNotTheHands();
 
-    /// <summary>One of the four commands on the clock: back to the fight, the bag, the team, or a try at running.</summary>
+    /// <summary>One of the four commands on the clock: back to the fight, the bag, the team, or a try at running (a loose Pokémon's calm in its place, as in a turn).</summary>
     private void SelectLiveCommand(int index)
     {
         switch (index)
@@ -236,10 +256,11 @@ public partial class BattleEngine
                 HUD.SwitchMenuIndex = 0;
                 return;
         }
-        string? why = WhyNotTheHands() ?? (index == 3 ? IsTrainerBattle ? Text.Of("battle.noThereNoRunning") : core.WhyNot(BattleChoice.Run(LiveBattle.Mine)) : null);
+        bool calms = index == 3 && OffersCalm;
+        string? why = WhyNotTheHands() ?? (index == 3 && !calms ? IsTrainerBattle ? Text.Of("battle.noThereNoRunning") : core.WhyNot(BattleChoice.Run(LiveBattle.Mine)) : null);
         if (why != null) Refuse(why, BattleMenuState.Main);
         else if (index == 1) HUD.MenuState = BattleMenuState.SelectBagPocket;
-        else CommitLive(BattleChoice.Run(LiveBattle.Mine));
+        else CommitLive(calms ? BattleChoice.Calm(LiveBattle.Mine) : BattleChoice.Run(LiveBattle.Mine));
     }
 
     /// <summary>Why one of the team can't be called for now.</summary>
@@ -254,6 +275,7 @@ public partial class BattleEngine
         {
             ChoiceKind.Switch => held with { Switch = choice.SwitchTo + 1 },
             ChoiceKind.Item => held with { Item = choice.Item, ItemOn = choice.SwitchTo + 1 },
+            ChoiceKind.Calm => held with { Calm = true },
             _ => held with { Run = true }
         };
         CloseLiveMenu();
@@ -282,6 +304,19 @@ public partial class BattleEngine
     {
         while (toTell.Count > 0 && !AwaitsTheBall)
         {
+            // A Mega Evolution is watched with the clock standing, and one that opens the battle once both are out
+            if (toTell.Peek() is Said lit && lit.Shows.OfType<MegaEvolved>().FirstOrDefault() is { } mega)
+            {
+                megaIsTheFoes = mega.Place.Side == BattleSide.Enemy;
+                bool opens = clocked!.Tick == 0 && !megaWaited;
+                messageWaitTimer = opens ? MegaAfterOpening : BattleAnimator.MegaTime;
+                megaWaited = true;
+                if (opens)
+                {
+                    liveWaits = OpeningAfterAMega;
+                    break;
+                }
+            }
             var happening = toTell.Dequeue();
             Live!.Tell(happening);
             ruled |= !IsTheClocks(happening);
@@ -303,7 +338,8 @@ public partial class BattleEngine
                 }
         }
         if (AwaitsTheBall) HoldTheMoves();
-        if (toTell.Count > 0) return;
+        // (and the rules' own Pokémon is the Mega already: the screen's becomes it inside the light)
+        if (toTell.Count > 0 || AwaitsTheBall && Anim.Ball == null) return;
         Live!.Read();
         if (ruled) SyncFromCore();
         ruled = false;

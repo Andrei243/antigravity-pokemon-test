@@ -227,6 +227,13 @@ public sealed class RegionFile
     /// </summary>
     public string? BattleCamera { get; set; }
 
+    /// <summary>
+    /// How its battles are fought (plan 49 · LB5, decision 10): in turns when left out, or <c>"Live"</c>, on a clock, as the
+    /// Lumiose era's are. The options' BATTLES row can keep them in turns, and whatever the clock has no rules for is in
+    /// turns all the same (<c>GameEngine.BattlesHere</c>).
+    /// </summary>
+    public RegionBattles Battle { get; set; } = RegionBattles.Turns;
+
     /// <summary>The body kit the region's people are drawn in (plan 30 · FM4 builds the grown one); chibi when left out.</summary>
     public CharacterKit Kit { get; set; } = CharacterKit.Chibi;
 
@@ -334,6 +341,9 @@ public enum RegionMode { Skates, Ride, RotomBike, Mount }
 /// or the open world in metres of Galar and Paldea.
 /// </summary>
 public enum FieldKind { Grid, Open }
+
+/// <summary>How a region's battles are fought (plan 49): in turns, or on a clock (<see cref="Battle.Live.LiveBattle"/>).</summary>
+public enum RegionBattles { Turns, Live }
 
 /// <summary>The body kit people are drawn in (plan 30, decision 12): the chibi kit, or the grown one from Kalos on.</summary>
 public enum CharacterKit { Chibi, Grown }
