@@ -112,8 +112,8 @@ public sealed partial class BattleCore
     internal void OpenLive(LiveTimes times)
     {
         if (course != null || IsLive) throw new InvalidOperationException("The battle has already started");
-        if (KeptOffTheClock(Rules, Format, Partner != null, Frontier || Link || Palace || TurnLimit > 0, Staged || WatchTurns > 0 || FleeAfterTurns > 0, Kind) is { } why)
-            throw new ArgumentException($"A battle on the clock: {why}");
+        if (KeptOffTheClock(Rules, Format, Partner != null, Frontier || Link || Palace || TurnLimit > 0, Staged || WatchTurns > 0 || FleeAfterTurns > 0, Kind))
+            throw new ArgumentException("The clock has no rules for this battle: it is one against one, by the modern rules, with no terms of its own");
         if (rng is not BattleRandom) throw new ArgumentException("A battle on the clock is given its generator: its seed is half its record");
 
         clock = times;
@@ -124,14 +124,12 @@ public sealed partial class BattleCore
     }
 
     /// <summary>
-    /// What keeps a battle in turns, for want of rules on the clock; null when nothing does. Whoever makes a battle asks it
-    /// first (<see cref="BattleSetup.KeptInTurns"/>), and <see cref="OpenLive"/> refuses by it.
+    /// Whether a battle stays in turns, for want of rules on the clock: Platinum's rules, anything but one against one, a
+    /// facility's, a link battle, one with terms of its own or of a kind of its own. Whoever makes a battle asks it first
+    /// (<see cref="BattleSetup.KeptInTurns"/>), and <see cref="OpenLive"/> refuses by it.
     /// </summary>
-    internal static string? KeptOffTheClock(Ruleset rules, BattleFormat format, bool partner, bool facility, bool terms, BattleKind kind) =>
-        !rules.ModernDamageFormula ? "it is fought by the modern rules alone"
-        : format != BattleFormat.Single || partner ? "it is one against one"
-        : facility || terms || kind is not (BattleKind.Normal or BattleKind.Rogue) ? "a facility's, a link battle or one with terms of its own is fought in turns"
-        : null;
+    internal static bool KeptOffTheClock(Ruleset rules, BattleFormat format, bool partner, bool facility, bool terms, BattleKind kind) =>
+        !rules.ModernDamageFormula || format != BattleFormat.Single || partner || facility || terms || kind is not (BattleKind.Normal or BattleKind.Rogue);
 
     /// <summary>The clock moves on: what is noted from here on is noted with this tick.</summary>
     internal void AtTick(int tick) => Turn = tick;

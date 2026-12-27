@@ -197,7 +197,15 @@ partial class Harness
         Live.LiveGauge Mine() => b.Clock.GaugeOf(Live.LiveBattle.Mine)!;
         Wait("le40_gauge_empty", () => b.LiveFighting && b.Clock.Tick > 3);
         Wait("le41_gauge_filling", () => Mine().Share is > 0.35f and < 0.9f);
-        Wait("le42_gauge_full", () => Mine().IsFull, () => arms = true);
+        Wait("le42_gauge_full", () => Mine().IsFull, () =>
+        {
+            // The same as a pad's player sees it: the bag has no button of its own there
+            InputManager.LastDevice = InputDevice.Pad;
+            Frames(1);
+            Shot("le42p_gauge_full_pad");
+            InputManager.LastDevice = InputDevice.Keyboard;
+            arms = true;
+        });
         Wait("le43_mega_armed", () => b.Clock.Armed == Live.LivePower.Mega);
         Wait("le44_mega_evolving", () => b.Anim.Cues.Any(c => c.Kind == CueKind.Mega && c.Age > 0.7f));
         Wait("le45_mega", () => Mine().Mega != null && b.LiveFighting && Mine().Share < 0.95f, () => arms = true);

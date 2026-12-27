@@ -415,18 +415,17 @@ public sealed class BattleSetup
     public LiveTerms? Live { get; set; }
 
     /// <summary>
-    /// Why this battle is fought in turns wherever it is met (plan 49, decision 11), or null when the clock has rules for
-    /// all of it: the core's own reasons (<see cref="Sim.BattleCore.KeptOffTheClock"/>), and what this setup alone knows of.
+    /// Whether this battle is fought in turns wherever it is met (plan 49, decision 11), the clock having no rules for some
+    /// of it: the core's own reasons (<see cref="Sim.BattleCore.KeptOffTheClock"/>), and what this setup alone knows of.
     /// </summary>
-    public string? KeptInTurns(Data.Ruleset rules)
-    {
-        if (Sim.BattleCore.KeptOffTheClock(rules, Format, Partner != null, Frontier || Palace || TurnLimit > 0,
-            HideLevel || Untouchable || Passive || EndAfterTurns > 0 || WatchTurns > 0 || FleeAfterTurns > 0, Kind) is { } why) return why;
-        if (Trainers.Count > 1 || WildPokemon.Count > 1) return "more than one stands against the player";
-        if (Conditions is { InTheAir: true } or { OnlyBall: not null }) return "a sky battle or a contest's";
-        if (FirstBattle || Raid != null || MegaMaxDen) return "the first battle, or a den's";
-        return PlayerController != null || EnemyController != null || StudioFilm != null ? "somebody else chooses in it" : null;
-    }
+    public bool KeptInTurns(Data.Ruleset rules) =>
+        Sim.BattleCore.KeptOffTheClock(rules, Format, Partner != null, Frontier || Palace || TurnLimit > 0,
+            HideLevel || Untouchable || Passive || EndAfterTurns > 0 || WatchTurns > 0 || FleeAfterTurns > 0, Kind)
+        // More than one against the player; a sky battle or a contest's; the first battle, or a den's; somebody else choosing in it
+        || Trainers.Count > 1 || WildPokemon.Count > 1
+        || Conditions is { InTheAir: true } or { OnlyBall: not null }
+        || FirstBattle || Raid != null || MegaMaxDen
+        || PlayerController != null || EnemyController != null || StudioFilm != null;
 
     /// <summary>The trainer's first Pokémon when it isn't the first in their party (the old constructor's foe argument).</summary>
     internal Pokemon? FirstTrainerPokemon { get; init; }

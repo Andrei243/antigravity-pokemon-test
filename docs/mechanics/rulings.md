@@ -15288,6 +15288,7 @@ their Pokémon for 1.5 (a wild Pokémon's only, and no harm to the trainer).
 - **The Rogue Megas are fought from the first blow.** Only the Absol had a field fight with balms, and it is kept for battles in turns: its script asks `REAL_TIME`. The others were one battle already. A rogue Mega Evolves as the battle opens, watched before the clock starts, has no gauge and stays a Mega.
 - **The Royale's third card** asks in real time for a win within **twenty seconds** of the clock (menus, the opening and a ball in the air aside), and the panel says so. The other two are as they were.
 - **`TURNS`**, which a script reads after its battles, is two seconds to a turn there. No script of the era asks it.
+- **Battle Style Shift offers nothing** there: a trainer's next Pokémon comes in after its second, and the player may call another at any moment.
 - **Not kept**: the Vs. Recorder has no file for one yet and SUSPEND AND QUIT isn't offered in one (LB6).
 
 ### The Mega gauge (LB5, decision 9)

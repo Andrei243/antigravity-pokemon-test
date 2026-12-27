@@ -65,19 +65,19 @@ public class LiveEraTests
                 Format = format, Kind = kind, Frontier = frontier, HideLevel = hidden, WatchTurns = wary, Partner = partner, Conditions = conditions, FirstBattle = first
             };
         }
-        Assert.Null(Of().KeptInTurns(Ruleset.Modern));
-        Assert.Null(Of(kind: BattleKind.Rogue).KeptInTurns(Ruleset.Modern));
-        Assert.NotNull(Of().KeptInTurns(Ruleset.Platinum));
-        Assert.NotNull(Of(partner: new Trainer()).KeptInTurns(Ruleset.Modern));
-        Assert.NotNull(Of(frontier: true).KeptInTurns(Ruleset.Modern));
+        Assert.False(Of().KeptInTurns(Ruleset.Modern));
+        Assert.False(Of(kind: BattleKind.Rogue).KeptInTurns(Ruleset.Modern));
+        Assert.True(Of().KeptInTurns(Ruleset.Platinum));
+        Assert.True(Of(partner: new Trainer()).KeptInTurns(Ruleset.Modern));
+        Assert.True(Of(frontier: true).KeptInTurns(Ruleset.Modern));
         // The Noble's stunned battle, and with it the Absol's of the field fight, is a staged one
-        Assert.NotNull(Of(hidden: true).KeptInTurns(Ruleset.Modern));
-        Assert.NotNull(Of(wary: 3).KeptInTurns(Ruleset.Modern));
-        Assert.NotNull(Of(first: true).KeptInTurns(Ruleset.Modern));
-        Assert.NotNull(Of(wild: 2).KeptInTurns(Ruleset.Modern));
-        Assert.NotNull(Of(conditions: new BattleConditions { InTheAir = true }).KeptInTurns(Ruleset.Modern));
-        foreach (var format in Enum.GetValues<BattleFormat>().Where(f => f != BattleFormat.Single)) Assert.NotNull(Of(format: format).KeptInTurns(Ruleset.Modern));
-        foreach (var kind in Enum.GetValues<BattleKind>().Where(k => k is not (BattleKind.Normal or BattleKind.Rogue))) Assert.NotNull(Of(kind: kind).KeptInTurns(Ruleset.Modern));
+        Assert.True(Of(hidden: true).KeptInTurns(Ruleset.Modern));
+        Assert.True(Of(wary: 3).KeptInTurns(Ruleset.Modern));
+        Assert.True(Of(first: true).KeptInTurns(Ruleset.Modern));
+        Assert.True(Of(wild: 2).KeptInTurns(Ruleset.Modern));
+        Assert.True(Of(conditions: new BattleConditions { InTheAir = true }).KeptInTurns(Ruleset.Modern));
+        foreach (var format in Enum.GetValues<BattleFormat>().Where(f => f != BattleFormat.Single)) Assert.True(Of(format: format).KeptInTurns(Ruleset.Modern));
+        foreach (var kind in Enum.GetValues<BattleKind>().Where(k => k is not (BattleKind.Normal or BattleKind.Rogue))) Assert.True(Of(kind: kind).KeptInTurns(Ruleset.Modern));
     }
 
     [Fact]
