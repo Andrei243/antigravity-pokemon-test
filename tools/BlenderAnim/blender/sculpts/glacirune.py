@@ -2,10 +2,11 @@
 # export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/glacirune.py -- <the export's Glacirune.glb> <out.glb>
 # From its drawing (docs/art/reference/gemini/kanto/2144-Glacirune.jpg): Articuno grown tall and pale: a mint and ice
-# blue bird with a shaggy white breast, a narrow ice blue eye under a feathered brow, a hooked slate beak rimed at its
-# point, three long blades of clear ice swept back off its crown, great wings half open, white at the arm, with a
-# cluster of crystals standing at each wrist, and behind it, where Articuno's ribbon was, a wide veil of aurora, violet
-# and teal crossed by green light, with stars in it.
+# blue bird on a long neck and long bare legs, with a shaggy white breast, a narrow ice blue eye under a feathered brow, a
+# small slate beak rimed at its point, three long blades of clear ice swept back off its crown, great wings half open, white at the arm, with a
+# cluster of crystals standing at each wrist, and behind it, where Articuno's ribbon was, a veil of aurora that springs
+# narrow from the rump and billows out wide to its right and down, violet and indigo with green light along its folds, its
+# hem in lobes and one corner curled up in a hook, some stars in it.
 # The frame of the three birds is here: fulguris.py and pyrevant.py take it through sibling("glacirune"): Bird (a kit
 # whose measures are this bird's, set on another skeleton), vane (a feather whose colour runs along it), the wing, the
 # coat, the leg, the beak, the brow and the eye.
@@ -14,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.geometry import delaunay_2d_cdt
 from sculptkit import Kit, ell, tube, hull, sheet, srgb, inside, smoothstep, unit, frames, spline, on_ell, outward, sibling, args
 
 sp = sibling("spearow_first")                       # the bare foot
@@ -254,20 +256,20 @@ def brow(b, H, HR, colour, tip=0.02):
 
 # ==== Glacirune ==============================================================================================================
 MINT, MINT2, BLUE, PALE, WHITE = "#84D3D3", "#A2E2DE", "#7FB4D4", "#C2E9EF", "#E4F6F9"
-SLATE, SLATE2, RIME = "#4A5E78", "#33425A", "#C4E6F0"
-LEG, CLAW, INK, IRIS = "#3E6590", "#BFE2EC", "#1C3450", "#4FA8D8"
+SLATE, SLATE2, RIME = "#6E8198", "#53657E", "#C4E6F0"
+LEG, CLAW, INK, IRIS = "#3E6590", "#BFE2EC", "#24446A", "#4FA8D8"
 ICE = ("#8CCBE6", "#5E9FD0", "#C9ECF6", "#76B6DC")
 VIOLET, INDIGO, TEAL, GREEN = "#69419B", "#34406F", "#2F8C97", "#57F29C"
 
-H, HR = np.array([0, -0.09, 1.03]), np.array([0.081, 0.095, 0.081])
-NAPE, BIG = H + (0, 0.03, -0.045), 1.15                       # the head is grown from the top of the neck
+H, HR = np.array([0, -0.1, 1.115]), np.array([0.081, 0.095, 0.081])
+NAPE, BIG = H + (0, 0.03, -0.045), 1.05                       # the head is grown from the top of the neck
 
 
 def add_body(b):
     b.add("breast", ell((0, -0.035, 0.75), (0.108, 0.11, 0.135), rot=(-10, 0, 0)), PALE, "body")
     b.add("trunk", ell((0, 0.025, 0.645), (0.103, 0.115, 0.15), rot=(-24, 0, 0)), MINT, "body")
     b.add("rump", ell((0, 0.09, 0.56), (0.08, 0.085, 0.085)), MINT, "tail")
-    b.add("neck", tube([(0, -0.02, 0.8), (0, -0.012, 0.88), (0, -0.034, 0.96), H + (0, 0.02, 0.0)], [0.09, 0.064, 0.056, 0.064]), MINT2, "head")
+    b.add("neck", tube([(0, -0.02, 0.8), (0, -0.004, 0.885), (0, -0.016, 0.965), (0, -0.052, 1.045), H + (0, 0.02, 0.0)], [0.088, 0.061, 0.05, 0.049, 0.06]), MINT2, "head")
     b.add("head", ell(H, HR), MINT, "head")
     b.add("cheek", ell(H + (0.036, -0.03, -0.028), (0.046, 0.058, 0.046)), MINT2, "head", mirror=True)
     b.paint(lambda P: 0.7 * smoothstep(0.02, 0.1, P[:, 1]) * (P[:, 2] > 0.6), MINT, on=["neck", "breast"])
@@ -280,9 +282,9 @@ def add_body(b):
 def add_coat(b, tree):
     front = lambda a, z, r, i: (WHITE, "#CFE9F2")[(i + r) % 2] if abs(a) < 62 and z < 0.87 else (PALE, "#A9DCE6")[(i + r) % 2] if z < 0.87 else (MINT2, "#8FD9DA")[(i + r) % 2]
     coat(b, tree, "bib", [(0.725, 0, -70, 70, 6, 0.14, 0.07), (0.785, 0, -85, 85, 8, 0.135, 0.066), (0.84, 0, -95, 95, 8, 0.12, 0.058)], front, "body")
-    coat(b, tree, "throat", [(0.895, -0.012, -110, 110, 7, 0.09, 0.046), (0.94, -0.03, -110, 110, 6, 0.075, 0.04)], front, "head", flick=0.1)
+    coat(b, tree, "throat", [(0.9, -0.01, -110, 110, 6, 0.11, 0.054)], front, "head", flick=0.1)
     coat(b, tree, "back", [(0.62, 0.05, 125, 235, 5, 0.14, 0.074), (0.7, 0.03, 115, 245, 6, 0.14, 0.074), (0.78, 0.0, 115, 245, 6, 0.13, 0.066), (0.85, -0.01, 120, 240, 5, 0.11, 0.056)], lambda a, z, r, i: ("#6FBFCB", "#98DFDC", MINT)[(i + 2 * r) % 3], "body", flick=0.2)
-    coat(b, tree, "nape", [(0.91, -0.02, 130, 230, 4, 0.1, 0.05), (0.96, -0.04, 130, 230, 4, 0.1, 0.048)], lambda a, z, r, i: ("#7CC9D1", "#98DFDC")[(i + r) % 2], "head", flick=0.2)
+    coat(b, tree, "nape", [(0.925, -0.01, 130, 230, 4, 0.12, 0.052)], lambda a, z, r, i: ("#7CC9D1", "#98DFDC")[(i + r) % 2], "head", flick=0.2)
     # the shock of points behind the head, standing off it
     for i, (x, y, z, d, L, w) in enumerate(((0.03, 0.07, 0.045, (0.25, 1, 0.35), 0.1, 0.044), (-0.03, 0.07, 0.04, (-0.25, 1, 0.3), 0.1, 0.044), (0.055, 0.055, 0.005, (0.55, 1, 0.05), 0.105, 0.044), (-0.055, 0.055, 0.0, (-0.55, 1, 0.05), 0.105, 0.044),
                                             (0.0, 0.085, 0.0, (0.05, 1, -0.1), 0.11, 0.046), (0.045, 0.06, -0.045, (0.45, 1, -0.45), 0.1, 0.042), (-0.045, 0.06, -0.045, (-0.45, 1, -0.45), 0.1, 0.042), (0.0, 0.075, -0.055, (0, 1, -0.6), 0.1, 0.044))):
@@ -340,52 +342,112 @@ def add_crest(b):
 
 # the veil hangs in a plane that both of the game's cameras see broad: out to the right and back, and up
 RIGHT, TOWARD = unit(0.85, 0.52, 0), unit(0.52, -0.85, 0)
-TOP = [(-0.03, 0.6), (0.07, 0.55), (0.18, 0.54), (0.31, 0.53), (0.43, 0.49), (0.54, 0.4), (0.605, 0.27)]
-HEM = [(-0.05, 0.5), (-0.145, 0.345), (-0.135, 0.195), (0.03, 0.105), (0.26, 0.138), (0.46, 0.098), (0.635, 0.21)]
+# its edge, from the rump round its lobes and the hooked corner, and the folds that run down it, the first and the last along
+# its own two sides: places on the drawing, across and down
+EDGE = [(40, 118), (80, 138), (130, 162), (190, 181), (250, 190), (320, 188), (380, 168), (440, 135), (500, 97), (560, 65), (620, 50), (672, 56), (716, 86), (748, 136), (790, 180), (807, 232), (797, 284),
+        (836, 326), (860, 382), (860, 434), (840, 476), (802, 510), (767, 535), (749, 564), (752, 590), (772, 601), (791, 591), (804, 566),
+        (806, 606), (780, 641), (740, 657), (700, 657), (656, 640), (620, 606), (580, 601), (546, 614), (530, 648), (500, 672), (450, 682), (396, 670), (350, 640), (320, 612), (290, 606), (250, 610),
+        (218, 590), (196, 548), (186, 500), (160, 470), (146, 425), (134, 370), (118, 310), (96, 250), (68, 200)]
+FOLDS = ([(40, 118), (130, 162), (250, 190), (380, 168), (500, 97), (620, 50), (716, 86)],
+         [(52, 140), (130, 180), (210, 212), (310, 238), (390, 235), (470, 195), (560, 142), (640, 124), (720, 150), (775, 215), (797, 284)],
+         [(56, 155), (170, 205), (260, 282), (350, 315), (430, 322), (540, 305), (650, 288), (740, 304), (800, 360), (830, 440), (802, 510)],
+         [(60, 170), (150, 220), (230, 295), (290, 385), (380, 440), (460, 432), (560, 425), (616, 490), (610, 560), (620, 606)],
+         [(63, 185), (140, 240), (200, 330), (235, 430), (262, 530), (320, 612)],
+         [(68, 200), (118, 310), (146, 425), (186, 500)])
+STARS = ((150, 230, 6), (300, 208, 6), (330, 262, 8), (455, 150, 7), (598, 98, 8), (690, 180, 6), (590, 205, 9), (760, 250, 6), (470, 270, 6), (690, 330, 8), (790, 400, 6), (735, 480, 9), (815, 465, 6),
+         (690, 610, 7), (560, 360, 6), (400, 380, 7), (180, 330, 6), (220, 480, 8), (240, 570, 6), (310, 460, 6), (490, 520, 9), (420, 575, 6), (470, 640, 7), (555, 560, 6))
 
 
-def veil_at(u, v):
-    """The veil: u from the rump out to its edge, v from its top down to its hem; it billows toward and away."""
-    t, m = spline([(*p, 0) for p in TOP], n=101)[:, :2], spline([(*p, 0) for p in HEM], n=101)[:, :2]
-    i = np.clip(u, 0, 1) * 100; q = np.arange(101)
-    a = np.stack([np.interp(i, q, t[:, c]) for c in (0, 1)], -1); b = np.stack([np.interp(i, q, m[:, c]) for c in (0, 1)], -1)
-    p = a + (b - a) * v[..., None]
-    sag = 0.03 * np.sin(2 * np.pi * (1.35 * u + 0.75 * v + 0.1)) * smoothstep(0.05, 0.4, u) + 0.016 * np.sin(2 * np.pi * (2.6 * u - 1.1 * v))
-    r = p[..., 0]
-    return np.array([0, 0.105, 0]) + RIGHT * r[..., None] + np.array([0, 0.11, 0]) * (1 - np.exp(-np.clip(r + 0.08, 0, 1) / 0.12))[..., None] + TOWARD * sag[..., None] + np.array([0, 0, 1.0]) * p[..., 1:]
+def laid(Q):
+    """The drawing's places set in the veil's plane, out and up: its length as drawn, its breadth drawn in by a fifth, and
+    turned down so that it trails."""
+    d = np.atleast_2d(np.asarray(Q, float)) - (54, 158); a, c = d @ (0.912, 0.412), d @ (0.412, -0.912)
+    ex, ez = np.array([0.842, -0.54]), np.array([0.54, 0.842])
+    return np.array([0.016, 0.58]) + a[:, None] * 0.00084 * ex + c[:, None] * 0.00066 * ez
 
 
-def veil_colour(u, v):
-    fold = np.sin(2 * np.pi * (1.35 * u + 0.75 * v + 0.35))
-    n1, n2 = 0.5 + 0.5 * np.sin(5.1 * u + 6.3 * v + 1.0), 0.5 + 0.5 * np.sin(8.7 * u - 4.4 * v + 2.2)
-    mix = lambda a, c, t: a + (c - a) * t[..., None]
-    C = mix(np.broadcast_to(srgb(INDIGO), u.shape + (3,)), srgb(VIOLET), smoothstep(0.35, 0.8, n1))
-    C = mix(C, srgb(TEAL), 0.7 * smoothstep(0.55, 0.95, n2))
-    C = C * (0.86 + 0.24 * fold)[..., None]
-    light = np.zeros_like(u)
-    for v0, amp, k1, ph, w, lo, hi in ((0.2, 0.1, 5.5, 0.4, 0.085, 0.08, 0.95), (0.55, 0.13, 6.5, 2.0, 0.095, 0.0, 0.88), (0.86, 0.06, 8.0, 4.0, 0.06, 0.12, 0.62)):
-        c = v0 + amp * np.sin(k1 * u + ph); d = v - c
-        ray = 0.72 + 0.28 * np.sin(38 * u + 9 * v0)                                     # each band is a curtain: sharp below, drawn up in rays
-        light = np.maximum(light, np.where(d > 0, np.exp(-(d / (w * 0.45)) ** 2), np.exp(-(d / (w * 1.7 * ray)) ** 2)) * smoothstep(lo, lo + 0.14, u) * smoothstep(hi, hi - 0.16, u))
-    return mix(C, srgb(GREEN), np.clip(light, 0, 1) * 0.95)
+def far_from(P, L, side=False):
+    """How far each of P lies from the line L; and, with side, whether it is on the line's right as it runs."""
+    a, s = L[:-1], L[1:] - L[:-1]; d = P[:, None] - a[None]
+    t = np.clip((d * s).sum(-1) / np.maximum((s * s).sum(-1), 1e-12), 0, 1); D = np.sqrt(((d - t[..., None] * s) ** 2).sum(-1)); i = D.argmin(1); r = np.arange(len(P))
+    return (D[r, i], s[i, 0] * d[r, i, 1] - s[i, 1] * d[r, i, 0] < 0) if side else D[r, i]
+
+
+def veil_fields(P):
+    """For places in the plane: how far out from the rump they lie (0..1), and where between the folds (0 the top side, 5 the
+    under one; a whole number on a fold)."""
+    D, R = (np.stack(x, 1) for x in zip(*(far_from(P, spline([(*q, 0) for q in laid(L)], per=10)[:, :2], True) for L in FOLDS)))
+    j = D.argmin(1); r = np.arange(len(P)); under = R[r, j]; o = np.clip(np.where(under, j + 1, j - 1), 0, len(FOLDS) - 1)
+    g = j + (o - j) * D[r, j] / np.maximum(D[r, j] + D[r, o], 1e-9)
+    return np.clip(np.hypot(*(P - laid([(54, 158)])).T) / 0.72, 0, 1), np.where(D[r, j] < 1e-3, j, g)
+
+
+def veil_place(P):
+    """Those places in the air: the veil springs back from the rump, rides one slow wave, and swells between its folds."""
+    q, g = veil_fields(P); s = g % 1.0; way = np.clip(P[:, 0] + 0.03, 0, 1)
+    deep = (np.sin(np.pi * s ** 0.8) - 0.55) * 0.05 * smoothstep(0.05, 0.6, q) - 0.045 * np.sin(5.2 * q - 0.4) * smoothstep(0.05, 0.5, q)
+    return np.array([0, 0.11, 0]) + RIGHT * P[:, :1] + np.array([0, 0.1, 0]) * (1 - np.exp(-way / 0.1))[:, None] + np.array([0, 0, 1.0]) * P[:, 1:] + TOWARD * deep[:, None]
+
+
+def veil_colour(P):
+    q, g = veil_fields(P); s = g % 1.0; mix = lambda a, c, t: a + (c - a) * t[:, None]
+    n1, n2 = 0.5 + 0.5 * np.sin(13 * q + 2.9 * g + 0.4), 0.5 + 0.5 * np.sin(9 * q - 2.1 * g + 5.2)         # violet, and teal, in long clouds
+    C = mix(np.broadcast_to(srgb(INDIGO), (len(P), 3)), srgb(VIOLET), smoothstep(0.25, 0.65, n1))
+    C = mix(C, srgb(TEAL), 0.6 * smoothstep(0.5, 0.95, n2))
+    C = C * (1 + 0.22 * np.sin(np.pi * s) - 0.38 * smoothstep(0.08, 0.4, q) * np.exp(-s / 0.13))[:, None]                              # each swell lit, and dark under the fold over it
+    # a band of light along each fold: ended sharp by the fold, let out in rays above it
+    light = np.zeros(len(P))
+    for j, hi, ph in ((1, 1.08, 0.0), (2, 1.05, 1.9), (3, 1.05, 3.4), (4, 1.05, 5.1)):
+        d = g - j; w = 0.14 + 0.21 * (0.5 + 0.5 * np.sin(21 * q + ph)) ** 2
+        light = np.maximum(light, np.where(d < 0, np.exp(-(d / w) ** 2), 0) * smoothstep(0.1, 0.3, q) * smoothstep(hi, hi - 0.25, q) * (1.1 + 0.25 * np.sin(9 * q + ph)))
+    return np.clip(mix(C, srgb(GREEN), np.clip(light, 0, 1) * 0.95), 0, 1)
+
+
+def apart(E, gap):
+    """The places of a line about a gap apart, from its first."""
+    keep = [0]
+    for i in range(1, len(E)):
+        if np.hypot(*(E[i] - E[keep[-1]])) > gap * 0.8:
+            keep.append(i)
+    return E[keep]
 
 
 def add_veil(b):
-    nu, nv = 64, 34
-    V, F = sheet(veil_at, nu, nv, 0.011)
-    u, v = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv), indexing="ij")
-    C = veil_colour(u, v).reshape(-1, 3)
-    rim = ((v == 0) | (v == 1) | (u == 1)).reshape(-1)
-    C[rim] = C[rim] * 0.55 + srgb("#8FE9CF") * 0.45
-    b.add("veil", outward((V, F)), None, "tail", tint=np.vstack([C, C]), fuse=False, glow=(0.03, 0.14, 0.46))
-    # stars in it, on both its faces
-    rs = np.random.RandomState(2144); n = 0
-    while n < 46:
-        a, c = rs.uniform(0.06, 0.96), rs.uniform(0.05, 0.95)
-        p = veil_at(np.array([[a]]), np.array([[c]]))[0, 0]; r = rs.choice([0.0042, 0.0055, 0.0078], p=[0.4, 0.4, 0.2])
-        q = TOWARD * 0.0125
-        b.add(f"star{n}", hull([p + q, p - q, p + RIGHT * r, p - RIGHT * r, p + (0, 0, r * 1.35), p - (0, 0, r * 1.35)], merge=0), "#EFFFFB", "tail", fuse=False, glow="#EFFFFB")
-        n += 1
+    """The veil of aurora: the drawn edge filled with points, a row just within it and one down each fold, so that both are
+    clean lines; set in the air, and given a thickness."""
+    gap = 0.0072; E = apart(spline([(*q, 0) for q in laid(EDGE)], closed=True, per=14)[:, :2], gap)
+    if np.hypot(*(E[-1] - E[0])) < gap * 0.5:
+        E = E[:-1]
+    n = len(E); A, B = E, np.roll(E, -1, 0)
+    if (A[:, 0] * B[:, 1] - B[:, 0] * A[:, 1]).sum() < 0:
+        E = E[::-1]; A, B = E, np.roll(E, -1, 0)
+    ring = np.vstack([E, E[:1]]); way = np.roll(E, -1, 0) - np.roll(E, 1, 0); way /= np.linalg.norm(way, axis=1, keepdims=True)
+    I = E + np.stack([-way[:, 1], way[:, 0]], 1) * gap * 0.8; rows = [E, I[far_from(I, ring) > gap * 0.7]]; ties = []
+    for L in FOLDS[1:-1]:
+        L = apart(spline([(*q, 0) for q in laid(L)], per=14)[:, :2], gap); way = np.gradient(L, axis=0); way /= np.linalg.norm(way, axis=1, keepdims=True)
+        for M in (L, L + np.stack([-way[:, 1], way[:, 0]], 1) * gap * 0.7):                                   # and a row close over the fold
+            at = sum(map(len, rows)); ok = (far_from(M, ring) > gap * 1.5) & (np.hypot(*(M[:, None] - np.vstack(rows)[None]).transpose(2, 0, 1)).min(1) > gap * 0.6)
+            num = at + np.cumsum(ok) - 1; ties += [(int(num[i]), int(num[i + 1])) for i in range(len(M) - 1) if ok[i] and ok[i + 1]]; rows.append(M[ok])
+    lo, hi = E.min(0), E.max(0); I, J = np.meshgrid(np.arange(int((hi[0] - lo[0]) / gap) + 2), np.arange(int((hi[1] - lo[1]) / (gap * 0.866)) + 2), indexing="ij")
+    G = np.stack([lo[0] + (I + 0.5 * (J % 2)) * gap, lo[1] + J * gap * 0.866], -1).reshape(-1, 2)
+    over = (A[None, :, 1] > G[:, None, 1]) != (B[None, :, 1] > G[:, None, 1]); dy = np.where(B[:, 1] == A[:, 1], 1e-12, B[:, 1] - A[:, 1])
+    within = (over & (G[:, None, 0] < A[None, :, 0] + (G[:, None, 1] - A[None, :, 1]) / dy[None] * (B[:, 0] - A[:, 0])[None])).sum(1) % 2 == 1
+    G = G[within & (far_from(G, ring) > gap * 1.4)]; near = np.vstack(rows[2:])
+    G = G[np.hypot(*(G[:, None] - near[None]).transpose(2, 0, 1)).min(1) > gap * 0.62]
+    P = np.vstack(rows + [G]); V, _, F = delaunay_2d_cdt([Vector(p) for p in P], ties, [list(range(n))], 1, 1e-6)[:3]
+    P = np.array([v[:] for v in V]); F = [list(f) for f in F]; m = len(P)
+    W = veil_place(P); T = np.array(F); N = np.zeros_like(W); f = np.cross(W[T[:, 1]] - W[T[:, 0]], W[T[:, 2]] - W[T[:, 0]])
+    for i in range(3):
+        np.add.at(N, T[:, i], f)
+    N /= np.linalg.norm(N, axis=1, keepdims=True); C = veil_colour(P)
+    C[:n] = C[:n] * 0.6 + srgb("#8FE9CF") * 0.4                                                              # its edge drawn in light
+    F = F + [[m + q for q in t[::-1]] for t in F] + [[(i + 1) % n, i, m + i, m + (i + 1) % n] for i in range(n)]
+    b.add("veil", outward((np.vstack([W + N * 0.0055, W - N * 0.0055]), F)), None, "tail", tint=np.vstack([C, C]), fuse=False, glow=(0.03, 0.14, 0.46))
+    # some stars in it, on both its faces
+    Q = laid([q[:2] for q in STARS]); O = veil_place(Q); X, Z = veil_place(Q + (0.004, 0)) - O, veil_place(Q + (0, 0.004)) - O
+    for i, (_, _, r) in enumerate(STARS):
+        p, x, z = O[i], unit(*X[i]), unit(*Z[i]); q, r = unit(*np.cross(x, z)) * 0.0125, r * 0.00095
+        b.add(f"star{i}", hull([p + q, p - q, p + x * r, p - x * r, p + z * r * 1.35, p - z * r * 1.35], merge=0), "#EFFFFB", "tail", fuse=False, glow="#EFFFFB")
 
 
 def add_tail(b):
@@ -398,7 +460,7 @@ def add_tail(b):
         b.add(f"tailquill{i}", shp, None, "tail", tint=ramp(f, [(0, "#7CC6D2"), (0.5, "#9EDDE4"), (1, "#EAFAFC")]) * (1 - 0.14 * (g > 0.5))[:, None], fuse=False)
     # and three streamers of ice, thin at the root, broad before their curled points
     for i, (P, wd) in enumerate((([(0.04, 0.15, 0.575), (0.16, 0.28, 0.555), (0.29, 0.36, 0.57), (0.4, 0.42, 0.615), (0.485, 0.47, 0.61), (0.5, 0.475, 0.575)], 0.022),
-                                 ([(0.02, 0.14, 0.55), (0.045, 0.2, 0.43), (0.115, 0.215, 0.33), (0.165, 0.2, 0.24), (0.245, 0.24, 0.185), (0.29, 0.26, 0.2)], 0.022),
+                                 ([(0.02, 0.14, 0.55), (0.045, 0.2, 0.43), (0.115, 0.215, 0.33), (0.165, 0.2, 0.24), (0.23, 0.235, 0.17), (0.27, 0.25, 0.18)], 0.017),
                                  ([(-0.03, 0.13, 0.55), (-0.075, 0.185, 0.42), (-0.095, 0.2, 0.31), (-0.075, 0.185, 0.225), (-0.105, 0.17, 0.165), (-0.14, 0.16, 0.17)], 0.02))):
         L = spline(P, n=25); t = np.linspace(0, 1, 25)
         w = wd * np.interp(t, [0, 0.2, 0.5, 0.78, 0.94, 1], [0.62, 0.6, 0.72, 1, 0.45, 0.03])
@@ -419,17 +481,17 @@ def glacirune(src, out):
     k = Kit(src, coat="fur")
     b = Bird(k)
     add_body(b)
-    legs(b, (MINT, MINT2, "#8CCBD9"), LEG, CLAW)
+    legs(b, (MINT, MINT2, "#8CCBD9"), LEG, CLAW, hip=(0.062, 0.045, 0.53), knee=(0.074, 0.096, 0.392), foot=(0.09, 0.03, 0.166), r=0.0215, toes=0.088, thigh=0.071)
     add_coat(b, b.skin(0.0085))
     add_wings(b)
     add_crest(b)
-    beak(b, H, lambda t: ramp(t, [(0, SLATE), (0.55, SLATE2), (0.72, "#5F7E9C"), (0.86, RIME), (1, "#E6F6FA")]), SLATE2)
+    beak(b, H + (0, -0.05, -0.006), lambda t: ramp(t, [(0, SLATE), (0.5, SLATE2), (0.7, "#6E8CA8"), (0.86, RIME), (1, "#E6F6FA")]), SLATE2, size=0.67)
     brow(b, H, HR, MINT2)
     add_veil(b)
     add_tail(b)
     grown = b.grow(NAPE, BIG, keep=("neck", "throat", "nape"))
     b.build(band=0.008, wband=0.05)
-    eyes(b, grown(H), HR * BIG, look, "#7DB9D8", INK, half=(0.0475, 0.036))
+    eyes(b, grown(H), HR * BIG, look, "#7DB9D8", INK, half=(0.042, 0.031))
     k.export(out)
 
 

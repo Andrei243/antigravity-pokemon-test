@@ -1,0 +1,41 @@
+# One of Carpathia's Elite Four turns to the challenger: a low tune on a cello and a horn in E minor with the shepherds'
+# raised fourth, a cimbalom counting underneath and a frame drum like a step in the next room; a nai answers from far off.
+# The battle's own key and scale, before anyone runs. Original composition for this game (plan 46 · CP26), in the modern
+# sound.
+title Eyes Meet! Elite Four (Carpathia)
+tempo 100
+meter 4/4
+reverb 0.32
+room hall 2.2
+
+track lead cello vol=0.82 pan=-0.08 rev=0.3
+  r1 |
+  L o4 e4. f+8 g4 b4 | o4 a+4. b8 a+4 f+4 | o4 b4 o5 e4 g4 e4 | o5 f+2 d+2 |
+  o5 e4. d8 c4 o4 g4 | o4 b4. o5 d8 g2 | o5 f+4. e8 c+4 o4 a+4 | o4 b2. r4 |
+
+track call horn double=lead shift=0 vol=0.3 pan=0.22 rev=0.36
+
+track answer nai vol=0.56 pan=0.32 rev=0.46
+  r1 |
+  L r1 | r1 | r1 | r4 o5 b8 o6 d+8 f+4 d+4 |
+  r1 | r1 | r1 | r4 o6 f+8 d+8 o5 b2 |
+
+track count cimbalom vol=0.42 pan=0.3 rev=0.24
+  o4 e8 b8 g8 b8 o5 e8 o4 b8 g8 b8 |
+  L o4 e8 b8 g8 b8 o5 e8 o4 b8 g8 b8 | o4 f+8 o5 c+8 o4 a+8 o5 c+8 f+8 c+8 o4 a+8 o5 c+8 | o4 e8 b8 g8 b8 o5 e8 o4 b8 g8 b8 | o4 b8 o5 f+8 d+8 f+8 b8 f+8 d+8 f+8 |
+  o5 c8 g8 e8 g8 o6 c8 o5 g8 e8 g8 | o4 g8 o5 d8 o4 b8 o5 d8 g8 d8 o4 b8 o5 d8 | o4 f+8 o5 c+8 o4 a+8 o5 c+8 f+8 c+8 o4 a+8 o5 c+8 | o4 b8 o5 f+8 d+8 f+8 b8 f+8 d+8 f+8 |
+
+track pad orchestra vol=0.3 pan=-0.25 rev=0.32 width=0.9
+  r1 |
+  L o4 (e g b)1 | o4 (c+ f+ a+)1 | o4 (e g b)1 | o4 (d+ f+ b)1 |
+  o4 (c e g)1 | o4 (d g b)1 | o4 (c+ f+ a+)1 | o4 (d+ f+ b)1 |
+
+track bass contrabass vol=0.6 rev=0.12
+  r2 o2 b2 |
+  L o3 e2 e2 | o3 f+2 f+2 | o3 e2 e2 | o2 b2 b2 |
+  o3 c2 c2 | o2 g2 g2 | o3 f+2 f+2 | o2 b2 b2 |
+
+track step bodhran vol=0.44 pan=-0.12 rev=0.24
+  o4 e4 r8 e8 e4 r4 |
+  L o4 e4 r8 e8 e4 r4 | o4 f+4 r8 f+8 f+4 r4 | o4 e4 r8 e8 e4 r4 | o3 b4 b8 b8 b8 b8 b16 b16 b8 |
+  o4 c4 r8 c8 c4 r4 | o3 g4 r8 g8 g4 r4 | o4 f+4 r8 f+8 f+4 r4 | o3 b4 b8 b8 b8 b8 b16 b16 b8 |

@@ -1,0 +1,79 @@
+# Victory over Carpathia's Champion: the dawn her bucium called has come. The horn's call opens it in C major, the battle's
+# own dawn tune sings again on a violin with nobody chasing it, a nai joins from the ridge, and a cimbalom goes on under
+# both like the village waking. The Hall of Fame's ceremony plays it too. Original composition for this game (plan 46 ·
+# CP26), in the modern sound.
+title Victory! Champion (Carpathia)
+tempo 108
+meter 4/4
+reverb 0.28
+room hall 2.2
+
+track lead violin vol=0.76 pan=-0.05 rev=0.28
+  r1 | r2 o5 g4 a8 b8 |
+  L o6 c4. e8 g2 | o6 d4. e8 d4 o5 b4 | o6 c4. o5 b8 a4 o6 e4 | o6 c2 o5 a2 |
+  o5 g4 o6 c4 e4. f8 | o6 g4 d4 o5 b4 o6 d4 | o6 f4. e8 c4 o5 a4 | o5 b2. g4 |
+  o6 e4. d8 c4 o5 a4 | o5 b4 o6 e4 g2 | o6 a4. g8 f4 c4 | o6 e2. c4 |
+  o6 f4 a4 c4 f4 | o6 g4. f8 d4 o5 b4 | o6 c4 e4 g4 e4 | o6 d2. o5 g4 |
+
+track gallery nai vol=0.5 pan=0.28 rev=0.42
+  r1 | r1 |
+  L r1 | r1 | r1 | r4 o5 f8 a8 o6 c2 |
+  r1 | r1 | r1 | r4 o5 g8 b8 o6 d2 |
+  o5 a2 o6 c2 | o5 g2 b2 | o5 f2 a2 | o5 g1 |
+  o5 a2 o6 c2 | o5 b2 o6 d2 | o6 c2 o5 g2 | o5 b2. r4 |
+
+track call bucium vol=0.85 pan=-0.28 rev=0.42
+  o4 c4. g8 o5 c2 | o4 g2 o5 d2 |
+  L r1 | r1 | r1 | r1 |
+  r1 | r1 | r1 | o4 g4. g8 o5 d2 |
+  r1 | r1 | r1 | o4 c4 g4 o5 c2 |
+  r1 | r1 | o4 c4. g8 o5 c2 | o4 g1 |
+
+track strings cimbalom vol=0.36 pan=0.34 rev=0.2
+  o4 c8 e8 g8 o5 c8 o4 g8 e8 g8 e8 | o4 g8 b8 o5 d8 g8 d8 o4 b8 o5 d8 o4 b8 |
+  L o4 c8 e8 g8 o5 c8 o4 g8 e8 g8 e8 | o4 g8 b8 o5 d8 g8 d8 o4 b8 o5 d8 o4 b8 | o4 a8 o5 c8 e8 a8 e8 c8 e8 c8 | o4 f8 a8 o5 c8 f8 c8 o4 a8 o5 c8 o4 a8 |
+  o4 c8 e8 g8 o5 c8 o4 g8 e8 g8 e8 | o4 g8 b8 o5 d8 g8 d8 o4 b8 o5 d8 o4 b8 | o4 f8 a8 o5 c8 f8 c8 o4 a8 o5 c8 o4 a8 | o4 g8 b8 o5 d8 g8 d8 o4 b8 o5 d8 o4 b8 |
+  o4 a8 o5 c8 e8 a8 e8 c8 e8 c8 | o4 e8 g8 b8 o5 e8 o4 b8 g8 b8 g8 | o4 f8 a8 o5 c8 f8 c8 o4 a8 o5 c8 o4 a8 | o4 c8 e8 g8 o5 c8 o4 g8 e8 g8 e8 |
+  o4 f8 a8 o5 c8 f8 c8 o4 a8 o5 c8 o4 a8 | o4 g8 b8 o5 d8 g8 d8 o4 b8 o5 d8 o4 b8 | o4 c8 e8 g8 o5 c8 o4 g8 e8 g8 e8 | o4 g8 b8 o5 d8 g8 d8 o4 b8 o5 d8 o4 b8 |
+
+track pad orchestra vol=0.26 pan=-0.25 rev=0.3 width=0.9
+  o4 (c e g)1 | o4 (d g b)1 |
+  L o4 (c e g)1 | o4 (d g b)1 | o4 (c e a)1 | o4 (c f a)1 |
+  o4 (c e g)1 | o4 (d g b)1 | o4 (c f a)1 | o4 (d g b)1 |
+  o4 (c e a)1 | o4 (e g b)1 | o4 (c f a)1 | o4 (c e g)1 |
+  o4 (c f a)1 | o4 (d g b)1 | o4 (c e g)1 | o4 (d g b)1 |
+
+track voices choir vol=0.15 pan=0.2 rev=0.42
+  r1 | r1 |
+  L r1 | r1 | r1 | r1 |
+  r1 | r1 | r1 | r1 |
+  o4 (e a)1 | o4 (e b)1 | o4 (f > c)1 | o4 (g > c)1 |
+  o4 (f > c)1 | o4 (g > d)1 | o4 (g > c)1 | o4 (g > d)1 |
+
+track bass contrabass vol=0.62 rev=0.1
+  o3 c1 | o2 g1 |
+  L o3 c2 g2 | o2 g2 o3 d2 | o2 a2 o3 e2 | o3 f2 c2 |
+  o3 c2 g2 | o2 g2 o3 d2 | o3 f2 c2 | o2 g2 o3 d2 |
+  o2 a2 o3 e2 | o3 e2 o2 b2 | o3 f2 c2 | o3 c2 g2 |
+  o3 f2 c2 | o2 g2 o3 d2 | o3 c2 g2 | o2 g2 o3 d2 |
+
+track timpani timpani vol=0.34 pan=-0.1 rev=0.25
+  o3 c2 r2 | o2 g8 g8 g8 g8 g16 g16 g16 g16 g8 g8 |
+  L o3 c4 r2. | r1 | r1 | r1 |
+  o3 c4 r2. | r1 | r1 | o2 g8 g8 g8 g8 g4 r4 |
+  r1 | r1 | r1 | o3 c4 r2. |
+  r1 | r1 | o3 c4 r2. | o2 g8 g8 g8 g8 g16 g16 g16 g16 g8 g8 |
+
+track drums kit vol=0.34 rev=0.14
+  (b c)2 r2 | r2 s8 s8 s16 s16 s16 s16 |
+  L (b c)4 s4 b8 b8 s4 | b4 s4 b8 b8 s4 | b4 s4 b8 b8 s4 | b4 s4 b8 b8 s4 |
+  b4 s4 b8 b8 s4 | b4 s4 b8 b8 s4 | b4 s4 b8 b8 s4 | b4 s4 b8 b8 s16 s16 s16 s16 |
+  (b c)4 s4 b8 b8 s4 | b4 s4 b8 b8 s4 | b4 s4 b8 b8 s4 | b4 s4 b8 b8 s4 |
+  b4 s4 b8 b8 s4 | b4 s4 b8 b8 s4 | b4 s4 b8 b8 s4 | b4 s4 b8 b8 s16 s16 s16 s16 |
+
+track hats kit vol=0.26 pan=0.15 rev=0.1
+  r1 | r1 |
+  L v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 | v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 | v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 | v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 |
+  v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 | v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 | v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 | v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 |
+  v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 | v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 | v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 | v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 |
+  v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 | v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 | v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 | v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 v55 h8 v35 k8 |

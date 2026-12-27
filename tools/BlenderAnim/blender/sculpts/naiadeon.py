@@ -4,8 +4,8 @@
 # From its drawing (docs/art/reference/gemini/kanto/2134-Naiadeon.jpg): Vaporeon grown out of the pond into the tide: its
 # blue sunk to deep teal, its frilled collar become a mane of fins, webs hung on dark rays, that stands over the crown,
 # opens in a fan behind each cheek, falls down either side of the breast and streams back off the neck in long waves; a
-# fin the whole length of its back, a tail that arches over and ends in one great pleated fluke, webbed feet, and pale
-# lines of water running over shoulder, flank and thigh.
+# fin the whole length of its back, a tail that arches over and ends in one great pleated fluke, webbed feet, a
+# breast gone pale from the chin to between the forelegs, and lines of water running over shoulder, flank and thigh.
 #
 # WRITTEN TO BE GROWN FROM (sibling("naiadeon")): the eight evolutions of Eevee's evolutions are one family and stand on
 # what is here first: Frame (where one species' trunk, legs and head stand), add_trunk, add_paws, add_head, family_eyes
@@ -137,13 +137,14 @@ class Lines:
 
 
 # ==== Naiadeon's own =======================================================================================================
-COAT, DEEP, THROAT = "#2A6B77", "#1B4F5D", "#4397A1"
+COAT, DEEP, THROAT = "#2A6B77", "#1B4F5D", "#A9B9BC"
 FINS = ("#2C767E", "#4B989B", "#7DBFB9", "#C2EBE3")
+WAVES = FINS[:3] + ("#ABDDD4",)                             # the mane's streaming waves, their hems not so near white
 FANS = ("#3C858B", "#5FA9AB", "#8FCBC6", "#BFE8E0")
 RIB, WAVE, WAVE2 = "#1C5560", "#D3E8EE", "#93BBD8"
 INK, NOSE = "#0D222C", "#163C48"
 
-NAIAD = Frame(leg_x=0.06, fore_y=-0.1, hind_y=0.15, back=0.372, belly=0.182, girth=0.082, head=(0, -0.186, 0.505), size=0.94, stout=0.93, snout=(0.95, 1.0, 0.95))
+NAIAD = Frame(leg_x=0.058, fore_y=-0.1, hind_y=0.15, back=0.41, belly=0.236, girth=0.077, head=(0, -0.19, 0.64), size=0.79, stout=0.84, snout=(1.1, 0.96, 0.95))
 
 
 def billow(k, name, bone, rays, tones=FINS, bite=0.1, thick=0.0085, rib=0.0062, mirror=False, n=5, puff=0.0, tips=(), draw=0.24, ribs=None):
@@ -187,48 +188,52 @@ def add_fins(k, f):
         return [b, b + d * L * 0.26 - up * L * 0.05 * wave, b + d * L * 0.52 + up * L * (0.06 * wave + lift * 0.3), b + d * L * 0.78 + up * L * (0.02 * wave + lift * 0.6), b + d * L + up * L * (0.1 * wave + lift)]
 
     # the mass under it, over the nape and down the neck
-    k.add("mane", ell(at(0, 0.055, 0.0), (0.082, 0.07, 0.085)), FINS[0], "head")
-    k.add("manelow", ell((0, f.fore_y + 0.005, 0.4), (0.082, 0.075, 0.075)), FINS[0], "head")
+    k.add("mane", ell(at(0, 0.055, 0.0), (0.069, 0.06, 0.072)), FINS[0], "head")
+    k.add("manelow", tube([at(0, 0.075, -0.05), (0, -0.092, 0.515), (0, f.fore_y + 0.012, 0.435)], [0.058, 0.055, 0.066]), FINS[0], "head")
 
     # a fan behind each cheek, on the ears' bones: this one is webbed from point to point
     R = []
     for d, L in (((0.42, 0.1, 1.0), 0.145), ((0.72, 0.28, 0.72), 0.155), ((0.92, 0.42, 0.28), 0.145), ((0.95, 0.45, -0.2), 0.12), ((0.7, 0.35, -0.62), 0.095)):
-        d = unit(*d); b = at(0.084, 0.002, 0.012) + d * 0.004
+        d = unit(*d); b = at(0.084, 0.002, 0.012) + d * 0.004; L = L * 0.9
         R.append([b, b + d * L * 0.5 + (0, 0.004, 0.004), b + d * L + (0, 0.012, 0.008)])
     webbed(k, "fan", "ear{s}", R, cut=0.24, tones=FANS, mirror=True, rib=0.007, thick=0.0085, n=4)
 
     # the crest: from the brow back over the crown, a pair that lean apart
     R = [stream(at(x, y, z), d, L, lift=l) for (x, y, z), d, L, l in (((0.016, -0.05, 0.07), (0.08, 0.42, 1), 0.095, 0.1), ((0.022, -0.02, 0.08), (0.16, 0.75, 1), 0.155, 0.08), ((0.026, 0.015, 0.078), (0.2, 1, 0.8), 0.2, 0.08), ((0.032, 0.045, 0.06), (0.26, 1, 0.5), 0.245, 0.1))]
-    billow(k, "crest", "head", R, mirror=True, bite=0.1, tips=(0, 1, 3), n=6)
+    billow(k, "crest", "head", R, mirror=True, bite=0.1, tips=(0, 1, 3), n=5)
 
-    # the mane's waves on each side, one over another
-    billow(k, "wave0", "head", [stream(at(*b), d, L, lift=l) for b, d, L, l in (((0.05, 0.03, 0.068), (0.26, 1, 0.38), 0.32, 0.07), ((0.068, 0.03, 0.042), (0.36, 1, 0.2), 0.345, 0.05), ((0.08, 0.025, 0.012), (0.42, 1, 0.04), 0.385, 0.06), ((0.084, 0.02, -0.022), (0.44, 1, -0.14), 0.3, 0.0))],
-           mirror=True, bite=0.1, puff=0.008, tips=(0, 2), draw=0.3, n=7)
-    billow(k, "wave1", "head", [stream(at(*b), d, L, lift=l) for b, d, L, l in (((0.078, 0.02, -0.012), (0.3, 1, 0.06), 0.34, 0.04), ((0.084, 0.015, -0.046), (0.36, 1, -0.1), 0.385, 0.05), ((0.082, 0.015, -0.085), (0.36, 1, -0.28), 0.31, 0.04), ((0.076, 0.02, -0.12), (0.32, 1, -0.5), 0.2, 0.0))],
-           mirror=True, bite=0.1, puff=0.008, tips=(1, 2), draw=0.3, n=7)
-    # and down the nape: aprons that hang one over the next from the crown to the withers, their hems blown back
-    for r, (z, L, w) in enumerate(((-0.105, 0.14, 0.066), (-0.04, 0.185, 0.078), (0.035, 0.205, 0.076))):
+    # the mane's waves on each side, one over another down the whole of the neck
+    N = lambda x, y, z: np.array([x, y, z])
+    billow(k, "wave0", "head", [stream(at(*b), d, L, lift=l) for b, d, L, l in (((0.05, 0.03, 0.068), (0.26, 1, 0.38), 0.33, 0.08), ((0.068, 0.03, 0.042), (0.36, 1, 0.2), 0.36, 0.05), ((0.08, 0.025, 0.012), (0.42, 1, 0.04), 0.41, 0.07), ((0.084, 0.02, -0.022), (0.44, 1, -0.14), 0.3, 0.0))],
+           mirror=True, tones=WAVES, bite=0.1, puff=0.008, tips=(0, 2), draw=0.3, n=7)
+    billow(k, "wave1", "head", [stream(at(*b), d, L, lift=l) for b, d, L, l in (((0.078, 0.02, -0.012), (0.3, 1, 0.06), 0.35, 0.04), ((0.084, 0.015, -0.05), (0.36, 1, -0.05), 0.41, 0.07), ((0.08, 0.02, -0.1), (0.36, 1, -0.2), 0.35, 0.05), ((0.072, 0.03, -0.15), (0.32, 1, -0.34), 0.25, 0.0))],
+           mirror=True, tones=WAVES, bite=0.1, puff=0.008, tips=(1,), draw=0.3, n=7)
+    billow(k, "wave2", "head", [stream(b, d, L, lift=l) for b, d, L, l in ((N(0.05, -0.1, 0.535), (0.3, 1, 0.0), 0.3, 0.04), (N(0.056, -0.098, 0.495), (0.36, 1, -0.1), 0.35, 0.07), (N(0.06, -0.092, 0.455), (0.4, 1, -0.22), 0.27, 0.03), (N(0.06, -0.085, 0.43), (0.42, 1, -0.4), 0.17, 0.0))],
+           mirror=True, tones=WAVES, bite=0.1, puff=0.008, tips=(1,), draw=0.3, n=7)
+    # and down the nape: broad aprons that hang one over the next from the crown to the withers, in tones that lie near one
+    # another, so that from behind it is one fall of fins and not a ladder of hems
+    for r, (z, L, w) in enumerate(((-0.15, 0.165, 0.07), (-0.055, 0.2, 0.078), (0.045, 0.2, 0.07))):
         R = []
-        for i, x in enumerate((-1, -0.52, 0, 0.52, 1)):
-            b = at(x * w, 0.112 - 0.055 * x * x - 0.012 * (r == 2), z); d = unit(x * 0.5, 0.62, -1.0 if r else -0.75); L2 = L * (1.0 + 0.12 * (-1) ** i)
-            R.append([b, b + d * L2 * 0.4 + (0, 0.012, 0), b + d * L2 * 0.72 + (0, 0.012, 0), b + d * L2 + (0, 0.04, 0.012)])
-        billow(k, f"apron{r}", "head", R, bite=0.1, puff=-0.006, n=5, tips=((1, 4), (0, 3), (1, 3))[r])
+        for i, x in enumerate((-1, -0.4, 0.4, 1)):
+            b = at(x * w, 0.122 - 0.055 * x * x - 0.016 * (r == 2), z); d = unit(x * 0.42, 0.55, -1.0 if r else -0.8); L2 = L * (1.0 + 0.14 * (-1) ** (i + r))
+            R.append([b, b + d * L2 * 0.4 + (0, 0.012, 0), b + d * L2 * 0.72 + (0, 0.012, 0), b + d * L2 + (0, 0.045, 0.014)])
+        billow(k, f"apron{r}", "head", R, tones=(FINS[0], FINS[0], FINS[1], FINS[2]), bite=0.12, puff=-0.008, n=6, tips=((1, 3), (0, 2), (1, 3))[r])
 
     # what falls from it down either side of the breast
     R = []
-    for (x, y, z), d, L in (((0.058, -0.045, -0.055), (0.2, -0.2, -1), 0.25), ((0.07, -0.015, -0.055), (0.34, -0.1, -1), 0.315), ((0.077, 0.012, -0.06), (0.4, 0.12, -1), 0.27), ((0.078, 0.035, -0.07), (0.46, 0.4, -1), 0.215)):
+    for (x, y, z), d, L in (((0.058, -0.045, -0.055), (0.2, -0.12, -1), 0.25), ((0.07, -0.015, -0.055), (0.32, -0.06, -1), 0.31), ((0.077, 0.012, -0.06), (0.38, 0.12, -1), 0.28), ((0.078, 0.035, -0.07), (0.44, 0.36, -1), 0.23)):
         b, d = at(x, y, z), unit(*d)
         R.append([b, b + d * L * 0.35 + (0.014, -0.008, 0), b + d * L * 0.7 + (0.0, 0.004, 0), b + d * L + (0.014, -0.006, 0)])
-    billow(k, "fall", "head", R, mirror=True, bite=0.1, puff=0.006, tips=(1, 3), n=6)
+    billow(k, "fall", "head", R, mirror=True, bite=0.1, puff=0.006, tips=(1, 3), n=5)
 
     # the fin down its back, each length leaning to its right so that it shows from before and behind
     def ridge(y, z, h, back=0.7):
         b = np.array([0.0, y, z - 0.012]); d = unit(0.42, back, 1)
         return [b, b + d * h * 0.5, b + d * h + (0.0, h * 0.18, -h * 0.05)]
-    billow(k, "ridge", "crest", [ridge(y, z, h) for y, z, h in ((0.02, 0.376, 0.05), (0.06, 0.378, 0.07), (0.1, 0.378, 0.08), (0.14, 0.376, 0.08), (0.175, 0.372, 0.075))], bite=0.26, n=4)
+    billow(k, "ridge", "crest", [ridge(y, z, h) for y, z, h in ((0.03, 0.412, 0.03), (0.065, 0.414, 0.06), (0.1, 0.414, 0.08), (0.14, 0.412, 0.08), (0.175, 0.408, 0.075))], bite=0.26, n=4)
 
 
-TAIL = [(0, 0.165, 0.265), (0.004, 0.25, 0.322), (0.022, 0.325, 0.3), (0.05, 0.372, 0.225), (0.085, 0.388, 0.14), (0.135, 0.385, 0.09)]
+TAIL = [(0, 0.165, 0.308), (0.004, 0.25, 0.358), (0.022, 0.325, 0.332), (0.05, 0.374, 0.247), (0.085, 0.39, 0.15), (0.135, 0.385, 0.09)]
 
 
 def add_tail(k):
@@ -262,7 +267,8 @@ def add_waves(k, voxel, smooth):
                                            ("hind{s}", 0.0074, WAVE, ((0.125, 0.3), (0.142, 0.26), (0.128, 0.215), (0.15, 0.17), (0.178, 0.135))), ("hind{s}", 0.006, WAVE2, ((0.165, 0.295), (0.182, 0.255), (0.17, 0.215), (0.19, 0.17))),
                                            ("hind{s}", 0.0058, WAVE2, ((0.095, 0.285), (0.105, 0.245), (0.095, 0.21))), ("leg{s}", 0.0055, WAVE2, ((-0.105, 0.115), (-0.09, 0.09), (-0.1, 0.065))),
                                            ("leg{s}", 0.0055, WAVE2, ((-0.125, 0.235), (-0.112, 0.2), (-0.122, 0.165))))):
-        line(f"wave_{i}", pts, w, c, bone)
+        # drawn on the trunk and legs as they first stood; each place is carried up with them
+        line(f"wave_{i}", [(y, z * 0.236 / 0.182 if z < 0.182 else 0.236 + (z - 0.182) * 0.174 / 0.19) for y, z in pts], w * 1.12, c, "under")
 
 
 def naiadeon(src, out):
@@ -274,17 +280,24 @@ def naiadeon(src, out):
     add_tail(k)
     add_fins(k, f)
     # the throat and breast pale, to between the forelegs, and the back a little darker
-    k.paint(lambda P: inside(np.abs(P[:, 0]) - 0.043 + 0.4 * np.clip(0.24 - P[:, 2], 0, 1), 0.006) * (P[:, 1] < f.fore_y - 0.02) * (P[:, 2] < f.H[2] - 0.055) * (P[:, 2] > 0.14), THROAT, on=["neck", "chest"])
+    k.paint(lambda P: inside(np.abs(P[:, 0]) - np.interp(P[:, 2], [0.215, 0.26, 0.33, 0.41, 0.52, 0.59], [0.0, 0.03, 0.05, 0.043, 0.032, 0.027]), 0.005) * (P[:, 1] < f.fore_y - 0.02) * inside(P[:, 2] - 0.592, 0.004), THROAT, on=["neck", "chest", "cheek", "muzzle", "head"])
     k.paint(lambda P: 0.55 * inside(P[:, 2] - f.belly - 0.012, 0.02) * (P[:, 1] > -0.08), DEEP, on=["middle", "chest", "rump"])
     # the face: nostrils, the quiet mouth, two pale strokes under each eye
     k.decal(f.at(0.015, -0.17, -0.026), unit(0.35, -1, 0.25), (0.0062, 0.0044), INK, up=(0.5, 0, 1), eps=0.003, rings=4, segs=20, mirror=True)
     add_mouth(k, f, INK)
     for i, (x, y, z, a) in enumerate(((0.092, -0.052, -0.024, 0.021), (0.098, -0.03, -0.034, 0.018))):
         k.decal(f.at(x, y, z), unit(0.93, -0.36, -0.08), (a, 0.0052), WAVE, up=(0.0, -0.75, 1), eps=0.003, rings=5, segs=30, mirror=True)
+    # the shoulders and haunches stand over their joints: their upper halves go with the trunk
+    def upper(P, W, at):
+        t = smoothstep(0.2, 0.3, P[:, 2])[:, None] * 0.85
+        legs_ = [at[b] for b in ("legL", "legR", "hindL", "hindR")]
+        W[:, at["body"]] += (W[:, legs_] * t).sum(1); W[:, legs_] *= 1 - t
+        return W
+    k.weigh = upper
     voxel, smooth = 0.0066, 4
     add_waves(k, voxel, smooth)
     k.build(voxel=voxel, smooth=smooth, band=0.006, wband=0.04)
-    family_eyes(k, f, iris("#4F97DA", "#1E5B96", "#0B1B34", "#8FC6F2"), COAT, INK, half=(0.036, 0.0315))
+    family_eyes(k, f, iris("#4F97DA", "#1E5B96", "#0B1B34", "#8FC6F2"), COAT, INK, half=(0.042, 0.0365))
     k.export(out)
 
 

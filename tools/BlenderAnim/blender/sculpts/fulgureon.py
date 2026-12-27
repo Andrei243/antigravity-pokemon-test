@@ -4,13 +4,13 @@
 # From its drawing (docs/art/reference/gemini/kanto/2135-Fulgureon.jpg): Jolteon grown into the storm itself: its coat a
 # heavier gold, slate grey where the legs and belly show through it; its white collar turned to the navy of a storm front,
 # running to a point on the breast with bolts across it; a thunderhead piled up from the brow over the nape; two bolts
-# standing at the brow; and from the shoulders three great bolts a side, gold at the root, yellow, white hot at the tip,
-# with a bolt for a tail. The eyes are blue lightning under a heavy brow.
+# standing at the brow; and from the shoulders three great spikes of lightning a side, gold at the root, yellow, white hot
+# at the tip, with a sheaf of them on a dropped shaft for a tail. The eyes are blue lightning under a heavy brow.
 # One of the family of the eight: its frame, its head and its eyes' make are naiadeon.py's.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, hull, slab, srgb, inside, unit, tri, on_ell, spread, polygon, sibling, args
+from sculptkit import Kit, ell, hull, slab, outward, srgb, inside, unit, tri, on_ell, spread, polygon, sibling, args
 
 n8 = sibling("naiadeon")
 lick = sibling("kirinine").lick
@@ -34,22 +34,30 @@ def spur(k, name, p, d, L, w, n, colour, bone, mirror=False, t=0.42, hook=0.0):
     k.add(name, hull(P, merge=1), colour, bone, fuse=False, mirror=mirror)
 
 
-LEFT = [(-0.5, 0.0), (-0.46, 0.3), (-0.43, 0.42), (-0.82, 0.7), (-0.31, 0.6)]
-RIGHT = [(0.31, 0.6), (0.34, 0.64), (0.86, 0.36), (0.42, 0.46), (0.46, 0.3), (0.5, 0.0)]
-LOW, HIGH = [(0.25, 0.4), (0.08, 0.26), (-0.12, 0.42), (-0.28, 0.27)], [(0.16, 0.74), (0.02, 0.6), (-0.14, 0.76)]
-
-
-def bolt(k, name, p, d, L, w, face, bone, mirror=False, thick=0.02):
-    """A bolt of lightning: gold at its root, yellow, and a tip white with its own light, a barb on each edge."""
+def spike(k, name, p, d, L, w, face, bone, mirror=False, t=0.55, cuts=(0.33, 0.6), zig=0.06):
+    """A spike of lightning with a body to it: a long four-sided point, a ridge down each of its two faces, gold at its
+    root, then yellow, then a tip white with its own light, each colour biting into the next in teeth. w: half its width a
+    quarter of the way up; t: how deep it is against its width; cuts: where the colours change, in its length."""
     p, d = np.array(p, float), unit(*d)
     f = np.array(face, float); f = unit(*(f - d * (f @ d))); s = np.cross(d, f)
-    def put(pts, th):
-        V, F_ = slab([(a * w, b * L) for a, b in pts], p, s, d, th)
-        n = np.cross(s, d); q = V - p                                    # it thins toward its tip
-        return V - np.outer((q @ n) * 0.8 * np.clip((q @ d) / L - 0.2, 0, 1), n), F_
-    k.add(name + "root", put([LEFT[0], LEFT[1]] + LOW[::-1] + [RIGHT[4], RIGHT[5]], thick * 1.1), GOLD2, bone, fuse=False, mirror=mirror, surface="shell")
-    k.add(name + "mid", put(LEFT[1:] + HIGH[::-1] + RIGHT[:5] + LOW, thick), BOLT, bone, fuse=False, mirror=mirror, surface="shell")
-    k.add(name + "tip", put([LEFT[4], (0.0, 1.0), RIGHT[0]] + HIGH, thick * 0.9), HOT, bone, fuse=False, mirror=mirror, glow=HOT)
+    corner = [s * w, f * w * t, -s * w, -f * w * t]
+    side = [q for a, b in zip(corner, corner[1:] + corner[:1]) for q in (a, (a + b) / 2)]                  # eight round: a corner, a facet's middle, ...
+    def ring(u, z):
+        U = [min(u + (z if i % 2 else -z), 0.995) for i in range(8)]
+        return [p + d * L * v + q * np.interp(v, [0, 0.25, 0.6, 1], [0.62, 1, 0.68, 0.004]) for v, q in zip(U, side)]
+    rings = [ring(0, 0), ring(0.25, 0), ring(cuts[0], zig), ring(cuts[1], zig), ring(0.995, 0)]
+    for nm, a, b, colour, glow in (("root", 0, 2, GOLD2, None), ("mid", 2, 3, BOLT, None), ("tip", 3, 4, HOT, HOT)):
+        V, F_ = [], []
+        def face_(q):
+            F_.append(list(range(len(V), len(V) + len(q)))); V.extend(q)
+        for lo, hi in zip(rings[a:b], rings[a + 1:b + 1]):
+            for i in range(8):
+                face_([lo[i], lo[(i + 1) % 8], hi[(i + 1) % 8], hi[i]])
+        for q, turn in ((rings[a], -1), (rings[b], 1)):
+            c = np.mean(q, axis=0)
+            for i in range(8):
+                face_([c, q[i], q[(i + 1) % 8]][::turn])
+        k.add(name + nm, outward((np.array(V), F_)), colour, bone, fuse=False, mirror=mirror, glow=glow, surface=None if glow else "shell")
 
 
 ZIG = [(-0.55, 0.0), (0.1, 0.42), (-0.42, 0.44), (0.62, 1.0), (0.16, 0.6), (0.66, 0.6), (0.12, 0.08)]
@@ -78,12 +86,9 @@ def add_coat(k):
         spur(k, f"shoulderpt{i}", (0.103 - 0.004 * i, y, z), d, L, w, (1, 0, 0.1), GOLD, "leg{s}", mirror=True)
     for i, (y, z, d, L, w) in enumerate(((0.1, 0.365, (0.12, 0.3, -1), 0.085, 0.024), (0.145, 0.37, (0.2, 0.5, -1), 0.105, 0.028), (0.185, 0.365, (0.25, 0.8, -0.75), 0.11, 0.028))):
         spur(k, f"haunchpt{i}", (0.1 - 0.006 * i, y, z), d, L, w, (1, 0, 0.1), GOLD if i != 1 else GOLD2, "hind{s}", mirror=True)
-    # the coat over the back: rows of points, each over the next, laid toward the tail
-    for r, (y, z, L) in enumerate(((0.215, 0.405, 0.115), (0.15, 0.425, 0.12), (0.085, 0.435, 0.12), (0.02, 0.44, 0.12))):
-        for i, x in enumerate((-0.078, -0.03, 0.03, 0.078)):
-            spur(k, f"back{r}{i}", (x, y, z - 5.5 * x * x), (x * 3.2, 1, 0.22 - 3 * abs(x)), L * (1 + 0.12 * (-1) ** (i + r)), 0.032, (x * 9, -0.1, 1), (GOLD, GOLD2)[(i + r) % 2], "body")
-    for i, (d, L) in enumerate((((0.75, 1, 0.25), 0.105), ((0.8, 1, -0.25), 0.1))):
-        spur(k, f"rumppt{i}", (0.07, 0.2, 0.375 - 0.035 * i), d, L, 0.028, (0.6, -0.4, 0.5), GOLD, "body", mirror=True)
+    # the coat over the rump: a few great points laid back and out over the haunches, the back itself smooth
+    for i, (x, y, z, d, L, w) in enumerate(((0.026, 0.13, 0.437, (0.16, 1, 0.02), 0.17, 0.045), (0.066, 0.15, 0.418, (0.5, 1, 0.12), 0.16, 0.045), (0.084, 0.18, 0.36, (0.78, 1, -0.22), 0.13, 0.04))):
+        spur(k, f"rumppt{i}", (x, y, z), d, L, w, (0.6 * (i > 0), 0.1, 0.8), (GOLD2, GOLD, GOLD2)[i], "body", mirror=True, t=0.42)
     # and stiff tufts behind each foreleg and hock
     for tag, bone, y, rows in (("fore", "leg{s}", f.fore_y + 0.04, ((0.205, 0.085), (0.135, 0.095), (0.07, 0.07))), ("hock", "hind{s}", f.hind_y + 0.062, ((0.165, 0.09), (0.11, 0.095), (0.055, 0.07)))):
         for i, (z, L) in enumerate(rows):
@@ -109,15 +114,16 @@ def add_collar(k):
 
 
 def add_bolts(k):
-    for i, (p, d, L, w, face) in enumerate((((0.058, -0.01, 0.41), (0.34, 0.5, 1), 0.44, 0.053, (0.45, -1, 0.3)), ((0.08, 0.02, 0.4), (0.72, 0.85, 0.72), 0.47, 0.058, (0.4, -1, 0.5)), ((0.09, 0.045, 0.365), (0.9, 0.85, 0.06), 0.35, 0.046, (0.35, -0.7, 1)))):
-        bolt(k, f"bolt{i}", p, d, L, w, face, "body", mirror=True)
-    # the tail, a Z of lightning in a plane that runs back and out to its right
-    ex, z, o, g = unit(0.6, 0.8, 0), np.array([0, 0, 1.0]), np.array([0.0, 0.2, 0.345]), 0.98
-    put = lambda pts, th: slab([(a * g, b * g) for a, b in pts], o, ex, z, th)
-    low = [(0.205, 0.16), (0.212, 0.09), (0.226, 0.118), (0.232, 0.04), (0.246, 0.065), (0.252, 0.03)]
-    k.add("tailroot", put([(-0.03, 0.026), (0.084, -0.03), (0.134, -0.124), (-0.03, -0.03)], 0.028), GOLD2, "tail", fuse=False, surface="shell")
-    k.add("tailmid", put([(0.084, -0.03), (0.07, 0.073)] + low + [(0.1785, -0.0735), (0.171, 0.018), (0.128, -0.014), (0.134, -0.124)], 0.025), BOLT, "tail", fuse=False, surface="shell")
-    k.add("tailtip", put([(0.205, 0.16), (0.2415, 0.23), (0.23, 0.182), (0.312, 0.29), (0.2665, 0.058)] + low[:0:-1], 0.022), HOT, "tail", fuse=False, glow=HOT)
+    # three great spikes from each shoulder, a clear way apart as both cameras see them: one up, one aslant, a short one out
+    for i, (p, d, L, w, face) in enumerate((((0.056, -0.01, 0.4), (0.28, 0.4, 1), 0.48, 0.046, (0.45, -1, 0.3)), ((0.08, 0.03, 0.39), (0.7, 0.62, 1), 0.46, 0.048, (0.4, -1, 0.5)), ((0.088, 0.06, 0.36), (0.95, 0.5, 0.26), 0.25, 0.038, (0.35, -0.7, 1)))):
+        spike(k, f"bolt{i}", p, d, L, w, face, "body", mirror=True)
+    # the tail: a shaft that drops back and out to its right, and from its elbow a sheaf of the same spikes: the great one
+    # aslant, a lesser before it that stands straighter, one behind it, and a barb thrown out below them
+    ex, z, o = unit(0.62, 0.78, 0), np.array([0, 0, 1.0]), np.array([0.0, 0.2, 0.345]); fr = np.cross(ex, z)              # fr: toward the front
+    at = lambda a, b, c=0.0: o + ex * a + z * b + fr * c
+    k.add("tailshaft", hull([at(a, b, c) for a, b, h, q in ((-0.06, 0.03, 0.05, 0.045), (0.1, -0.055, 0.031, 0.03), (0.185, -0.115, 0.026, 0.026)) for b, c in ((b + h, 0), (b - h, 0), (b, q), (b, -q))] + [at(0.22, -0.165)], merge=1), GOLD2, "tail", fuse=False, surface="shell")
+    for i, (a, b, c, d, L, w) in enumerate(((0.165, -0.12, 0.0, (0.6, 1, 0.0), 0.5, 0.06), (0.165, -0.09, 0.02, (0.17, 1, 0.3), 0.3, 0.04), (0.18, -0.1, -0.022, (0.95, 1, -0.4), 0.33, 0.042), (0.185, -0.1, 0.012, (1.0, 0.12, 0.3), 0.21, 0.035))):
+        spike(k, f"tailspike{i}", at(a, b, c), ex * d[0] + z * d[1] + fr * d[2], L, w, fr, "tail", t=0.62)
 
 
 def add_face(k):

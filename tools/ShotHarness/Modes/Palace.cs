@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using PokemonPlatinumEngine.Battle;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
@@ -11,8 +12,9 @@ partial class Harness
     /// tile each is come into by (<c>pl00</c> to <c>pl06</c>), a door of the four open once its master is beaten
     /// (<c>pl07</c>), the hall and the throne room after dark (<c>pl08</c>, <c>pl09</c>), then each of the five challenged
     /// through their own script: their band once it is lit (<c>pl_band_&lt;name&gt;</c>) and their battle at its first menu
-    /// (<c>pl20</c> to <c>pl24</c>), and last a battle with the rival (<c>pl30</c>). It prints whose look each portrait is
-    /// and the songs heard in each battle.
+    /// (<c>pl20</c> to <c>pl24</c>), the first and the Champion's fought to their end (<c>pl25</c>, <c>pl26</c>), and last a
+    /// battle with the rival (<c>pl30</c>). It prints whose look each portrait is and the songs heard, from the master's first
+    /// word to the menu and as a battle is won.
     /// </summary>
     public void PalaceMode()
     {
@@ -68,6 +70,33 @@ partial class Harness
             Shot(shot);
             Console.WriteLine($"  {shot}: {string.Join(", ", AudioManager.Heard)}");
         }
+        // The battle on the screen won (each foe left a single HP), to the victory's song and the prize
+        void WonOver(string shot)
+        {
+            var fight = game.Battle;
+            AudioManager.SetHeard(null);
+            for (int guard = 0; guard < 300 && !fight.IsBattleOver; guard++)
+            {
+                if (fight.HUD.MenuState == BattleMenuState.Main)
+                {
+                    foreach (var foe in fight.EnemyParty.Members) foe.CurrentHP = Math.Min(foe.CurrentHP, 1);
+                    var lead = fight.PlayerPokemon;
+                    lead.CurrentHP = lead.MaxHP;
+                    foreach (var move in lead.Moves) move.CurrentPP = move.MaxPP;
+                    var target = fight.EnemyPokemon;
+                    fight.SelectMainMenuOption(0);
+                    // (the next of its hits each turn, so one shut by a Cursed Body or a tale is passed over)
+                    var hits = lead.Moves.Where(m => m.Data.Category != MoveCategory.Status
+                        && TypeChart.GetEffectiveness(m.Data.Type, target.PrimaryType, target.SecondaryType) > 0f).ToList();
+                    fight.SelectMove(hits.Count == 0 ? 0 : lead.Moves.IndexOf(hits[guard % hits.Count]));
+                }
+                else if (AudioManager.Heard.Any(h => h.Contains("/victory_"))) break;
+                else Confirm(fight);
+                Skip(0.5);
+            }
+            Shot(shot);
+            Console.WriteLine($"  {shot}: {string.Join(", ", AudioManager.Heard)}");
+        }
         void Again()
         {
             engine.StartNewGame();
@@ -91,6 +120,8 @@ partial class Harness
             AudioManager.SetHeard(null);
             game.Interact();
             Challenge(shot);
+            if (shot.StartsWith("pl20")) WonOver("pl25_costache_beaten");
+            if (shot.StartsWith("pl24")) WonOver("pl26_ruxandra_beaten");
         }
 
         // The rival, for his song: the road's battle fought from where a new game stands
