@@ -3,8 +3,9 @@
 #   blender --background --factory-startup --python sculpts/larderous.py -- <the export's Larderous.glb> <out.glb>
 # From its drawing (docs/art/reference/gemini/galar/2820-Larderous.jpg) and its three views: Greedent gone from pink to the
 # brown of a burrower and broader still: a pear of a body with a cream front, cheeks stuffed wider than its head, two chisel
-# teeth, long dark claws and soil on its belly, knees and forearms; behind it the one great tail grown into two that curl over
-# side by side, cream down the back, and before them, on the side the game looks from, the basket heaped with red berries.
+# teeth, long dark claws and soil on its belly, knees and forearms; behind it the one great tail grown into two, each a brown
+# shaft with a cream stripe down its back that curls over into a round brush of its own, side by side, and before them, on the
+# side the game looks from, the basket heaped with red berries.
 # Joints: body (0, 0, 0.306), arm (0.171, -0.088, 0.347), head (0, -0.044, 0.428), tail (0, 0.165, 0.235), leg (0.114, -0.022, 0.122).
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -53,7 +54,8 @@ def add_body(b):
     b.paint(shade, COATD, on=["thigh", "rump", "shin"])
     def soil(top, soft):
         return lambda P: smoothstep(-0.12, 0.12, noise(P, 0.75) * 0.8 + (top - P[:, 2]) / soft)
-    b.paint(lambda P: 0.62 * soil(0.205, 0.075)(P) * inside(P[:, 1] + 0.03, 0.01), SOILL, on=["belly"])
+    for x, z, r in ((-0.066, 0.200, 0.0125), (0.048, 0.198, 0.0210), (0.066, 0.226, 0.0085)):      # splashes of it over the edge
+        b.paint(lambda P, x=x, z=z, r=r: 0.75 * inside(np.hypot(P[:, 0] - x, (P[:, 2] - z) * 0.85) - r, 0.007) * inside(P[:, 1] + 0.03, 0.01), SOILL, on=["belly"])
     b.paint(lambda P: 0.94 * soil(0.16, 0.06)(P) * inside(P[:, 1] + 0.03, 0.01), SOIL, on=["belly"])
     b.paint(lambda P: 0.8 * soil(0.085, 0.05)(P) * inside(P[:, 1] + 0.02, 0.02), SOIL, on=["thigh", "shin"])
     b.paint(lambda P: 0.55 * soil(0.03, 0.04)(P), SOIL, on=["foot", "toe"])
@@ -113,44 +115,50 @@ def add_face(b, tree):
 
 
 # ==== the tails and the basket ==================================================================================================
-LINE = spline([(0, 0.1, 0.125), (0, 0.22, 0.118), (0, 0.32, 0.17), (0, 0.362, 0.29), (0, 0.352, 0.43), (0, 0.33, 0.56)], n=80)
-CURLS = ((1, np.array([0.108, 0.322, 0.652]), 1.0), (-1, np.array([-0.092, 0.368, 0.664]), 0.96))
+CURLS = ((1, np.array([0.108, 0.326, 0.652]), 1.0), (-1, np.array([-0.100, 0.352, 0.660]), 0.97))
+WIDE = [0.040, 0.054, 0.076, 0.085, 0.085, 0.080]; DEEP = [0.05, 0.06, 0.066, 0.068, 0.068, 0.066]                    # half a shaft's width and depth from its root up
+
+
+def shaft(s, C):
+    """The line of one tail from the rump up to under its brush, and at each place of it half its width and its depth."""
+    L = spline([(0.014 * s, 0.07, 0.150), (0.034 * s, 0.21, 0.120), (0.072 * s, 0.325, 0.165), (0.088 * s, 0.366, 0.285), (0.089 * s, 0.358, 0.42), (C[0] * 0.90, 0.334, 0.565)], n=80); t = np.linspace(0, 1, 80)
+    return L, np.interp(t, np.linspace(0, 1, 6), WIDE), np.interp(t, np.linspace(0, 1, 6), DEEP)
 
 
 def add_tails(b):
-    T = np.gradient(LINE, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); W = np.interp(np.linspace(0, 1, 80), [0, 0.25, 0.5, 0.8, 1], [0.06, 0.1, 0.128, 0.14, 0.14]); G = np.interp(np.linspace(0, 1, 80), [0, 0.3, 1], [0.05, 0.062, 0.066])
-    b.add("trunk", loft([(LINE[i], (1.0, 0, 0), unit(0, T[i][2], -T[i][1]), W[i], G[i]) for i in range(0, 80, 11)], seg=30, per=4, n=2.3), COAT, "tail")
     for s, C, g in CURLS:
-        ph = np.radians([-48, -10, 35, 80, 125, 170, 215, 265, 310]); rho = np.array([0.074, 0.071, 0.07, 0.07, 0.07, 0.069, 0.064, 0.05, 0.03]) * g
-        L = [np.array([C[0] * 0.72, 0.352, 0.44])] + [C + r * np.array([0, -math.cos(p), math.sin(p)]) for p, r in zip(ph, rho)]
-        V, F = tube(L, np.array([0.066, 0.07, 0.074, 0.076, 0.077, 0.076, 0.072, 0.064, 0.052, 0.036]) * g, seg=22); V[:, 0] = C[0] + (V[:, 0] - C[0]) * np.interp(V[:, 2], [0.45, 0.6], [1, 1.32])
-        b.add(f"curl{s}", (V, F), COAT, "tail")
-        b.add(f"core{s}", ell(C, (0.076 * g, 0.08 * g, 0.08 * g)), COAT, "tail")
-    def behind(P):
-        d = ((P[:, None, 1:] - LINE[None, :, 1:]) ** 2).sum(2); i = d.argmin(1); N = np.stack([T[i][:, 2], -T[i][:, 1]], 1); off = ((P[:, 1:] - LINE[i][:, 1:]) * N).sum(1)
-        return inside(0.008 + 0.012 * tri(P[:, 2] * 15) - off, 0.004) * inside(P[:, 2] - 0.55 - 0.03 * tri(P[:, 0] * 9 + 0.5), 0.006)
-    b.paint(behind, CREAM, on=["trunk", "curl"])
-    b.paint(lambda P: 0.4 * smoothstep(0.35, 0.2, P[:, 2]), CREAMD, on=["trunk"])
-    b.paint(lambda P: inside(P[:, 1] - 0.3, 0.01) * 0.55 * smoothstep(0.5, 0.3, P[:, 2]), COATD, on=["trunk"])
+        L, W, G = shaft(s, C); T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); up = lambda i: unit(0, T[i][2], -T[i][1]); tag = "RL"[s < 0]
+        b.add("shaft" + tag, loft([(L[i], (1.0, 0, 0), up(i), W[i], G[i]) for i in list(range(0, 78, 11)) + [79]], seg=30, per=4, n=2.15), COAT, "tail")
+        # the brush: the tail goes on up before, over, and down behind, and rolls in; a round mass fills it
+        ph = np.radians([-48, -10, 35, 80, 125, 170, 215, 265, 310]); rho = np.array([0.074, 0.073, 0.073, 0.073, 0.074, 0.075, 0.070, 0.054, 0.03]) * g
+        M = [np.array([C[0] * 0.95, 0.334, 0.50])] + [C + r * np.array([0, -math.cos(p), math.sin(p)]) for p, r in zip(ph, rho)]
+        V, F = tube(M, np.array([0.066, 0.070, 0.075, 0.078, 0.080, 0.080, 0.079, 0.072, 0.056, 0.036]) * g, seg=22); V[:, 0] = C[0] + (V[:, 0] - C[0]) * np.interp(V[:, 2], [0.5, 0.6], [1, 1.32])
+        b.add("curl" + tag, (V, F), COAT, "tail"); b.add("core" + tag, ell(C, (0.092 * g, 0.086 * g, 0.086 * g)), COAT, "tail")
+        # the cream down its back, brown left at each side of it; on +X it comes round to the flank, where the front sees it
+        lo, hi = np.radians((14, 112) if s > 0 else (62, 122))
+        def stripe(P, L=L, W=W, G=G, T=T, s=s, lo=lo, hi=hi):
+            lo = lo + (np.radians(12) - lo) * smoothstep(0.44, 0.53, P[:, 2])                                                             # under the brush it bends to the flank, to the hook
+            i = ((P[:, None] - L[None]) ** 2).sum(2).argmin(1); d = P - L[i]; a = np.arctan2((d[:, 1] * T[i][:, 2] - d[:, 2] * T[i][:, 1]) / G[i], d[:, 0] * s / W[i]); w = 0.07 * np.sin(P[:, 2] * 34 + s); return inside((np.maximum(lo + w - a, a - hi + w)) * 0.075, 0.010)
+        b.paint(stripe, CREAM, on=["shaft" + tag])
+        b.paint(lambda P: 0.6 * smoothstep(0.50, 0.57, P[:, 2]) * inside(0.33 - P[:, 1], 0.02), COATD, on=["shaft" + tag])               # the brush's shadow on it
+    b.add("shaftjoin", ell((0.004, 0.322, 0.500), (0.050, 0.042, 0.115)), COAT, "tail")                                                     # nothing of the basket shows between them
+    b.paint(lambda P: 0.35 * smoothstep(0.24, 0.12, P[:, 2]), COATD, on=["shaft"])
+    b.paint(lambda P: 0.55 * inside(np.abs(P[:, 0]) - 0.012, 0.012) * inside(0.3 - P[:, 1], 0.02), COATD, on=["shaft", "curl"])             # the furrow between the two
 
 
 def add_hooks(b, tree):
     """The cream of a tail's underside goes in with the curl and shows on its flank as a hook."""
     for s, C, g in CURLS:
         at = caster(tree, lambda u, v, s=s: (np.array([0.5 * s, u, v]), np.array([-1.0 * s, 0, 0])))
-        L = spline([(0.034 - 0.04 * (s < 0), -0.128, 0), (0.0, -0.085, 0), (-0.02, -0.035, 0), (-0.006, 0.028, 0), (0.036, 0.034, 0), (0.05, -0.006, 0), (0.026, -0.03, 0)], n=44)[:, :2]
-        w = np.interp(np.linspace(0, 1, 44), [0, 0.15, 0.45, 0.7, 0.9, 1], [0.024, 0.026, 0.023, 0.02, 0.015, 0.003]); D = np.gradient(L, axis=0); D /= np.linalg.norm(D, axis=1, keepdims=True); N = np.stack([-D[:, 1], D[:, 0]], 1) * w[:, None]
+        L = spline([(0.052 - 0.022 * (s < 0), -0.134, 0), (0.014, -0.088, 0), (-0.02, -0.035, 0), (-0.006, 0.028, 0), (0.036, 0.034, 0), (0.05, -0.006, 0), (0.026, -0.03, 0)], n=44)[:, :2]
+        w = np.interp(np.linspace(0, 1, 44), [0, 0.15, 0.45, 0.7, 0.9, 1], [0.006, 0.022, 0.023, 0.02, 0.015, 0.003]); D = np.gradient(L, axis=0); D /= np.linalg.norm(D, axis=1, keepdims=True); N = np.stack([-D[:, 1], D[:, 0]], 1) * w[:, None]
         O = [tuple(q * g + C[1:]) for q in L + N] + [tuple(q * g + C[1:]) for q in (L - N)[::-1]]
         b.add(f"hook{s}", cutout(at, O, 0.004, 0.012, 0.022), CREAM, "tail", fuse=False)
-    P = []; rs = np.random.RandomState(4)
-    for s, C, g in CURLS:
-        for a, x in ((30, 0.9), (64, 0.75), (120, 0.7), (158, 0.8), (196, 0.5), (222, 0.9), (176, -0.35)):
-            p = math.radians(a + rs.uniform(-6, 6)); d = unit(x * s, -math.cos(p), math.sin(p)); q = tree.find_nearest(Vector(C + d * 0.16 * g))
-            P.append((np.array(q[0]), np.array(q[1]), (0.35 * s * abs(x), math.sin(p), math.cos(p)), rs.uniform(0.04, 0.05)))
-    for z in (0.22, 0.36):
-        for s in (1, -1):
-            q = tree.find_nearest(Vector((0.2 * s, 0.34, z))); P.append((np.array(q[0]), np.array(q[1]), (0.12 * s, 0.1, 1), 0.044))
-    tips(b, "tailfur", P, COAT, "tail", w=0.02, off=0.34)
+    # a few locks that break the outline down the side of the brush both cameras see at the edge
+    P = []; s, C, g = CURLS[0]
+    for a, x, l in ((48, 0.8, 0.05), (92, 0.85, 0.056), (136, 0.85, 0.054), (176, 0.9, 0.05)):
+        p = math.radians(a); d = unit(x * s, -math.cos(p), math.sin(p)); q = tree.find_nearest(Vector(C + d * 0.17 * g)); P.append((np.array(q[0]), np.array(q[1]), (0.4 * s, math.sin(p), math.cos(p)), l))
+    tips(b, "tailfur", P, COAT, "tail", w=0.026, off=0.3)
 
 
 BC, BA = np.array([0.09, 0.19, 0.468]), unit(0.1, -0.3, 1)
@@ -194,7 +202,7 @@ def add_claws(b):
         claw(b, f"claw{i}", AW + (x, y - 0.006, -0.054), (-0.05 + x, -0.45, -1), (0, 0.8, -0.3), 0.078, 0.0155, "arm{s}")
 
 
-ROUND = [(1.0, 0.0), (0.9, 0.52), (0.45, 0.66), (-0.3, 0.42), (-0.85, 0.12), (-1.0, -0.22), (-0.72, -0.72), (0, -1.0), (0.72, -0.72)]
+ROUND = [(1.0, 0.0), (0.88, 0.56), (0.42, 0.86), (-0.25, 0.8), (-0.8, 0.44), (-1.0, -0.12), (-0.72, -0.72), (0, -1.0), (0.72, -0.72)]
 
 
 def larderous(src, out):
@@ -203,8 +211,8 @@ def larderous(src, out):
     add_soles(b); add_face(b, tree)
     b.build(voxel=0.0085, smooth=4, band=0.006, wband=0.045)
     ex.eyes_of(b, tree, (0.062, -0.15, 0.56), (0.42, -0.9, 0.12), (0.0245, 0.0245), ROUND,
-               [(None, "#3A2A20", None), (so.oval(0.74, 0.74, (0.0, -0.2), n=20), IRIS, None), (so.oval(0.5, 0.5, (0.0, -0.16), n=16), "#1A1210", None), (so.oval(0.25, 0.25, (0.24, 0.14), n=12), "#FFFFFF", None)], INK,
-               brow=(0.02, 0.55), line=0.3, fine=0.012, rim=1.1, lashes=([(-1.25, -0.06), (-0.8, 0.2), (-0.2, 0.52), (0.5, 0.8), (1.18, 0.72)], 0.0095))
+               [(None, "#3A2A20", None), (so.oval(0.76, 0.76, (0.0, -0.1), n=20), IRIS, None), (so.oval(0.5, 0.5, (0.0, -0.08), n=16), "#1A1210", None), (so.oval(0.27, 0.27, (0.24, 0.26), n=12), "#FFFFFF", None)], INK,
+               brow=(0.02, 0.55), line=0.3, fine=0.012, rim=1.1, lashes=([(-0.98, 0.42), (-0.55, 0.78), (0.05, 0.98), (0.62, 0.88), (1.12, 0.5)], 0.0072))
     add_tails(b); tails = b.skin(0.0095)
     add_hooks(b, tails); add_basket(b)
     b.build(voxel=0.0095, smooth=4, band=0.006, wband=0.04, name="tails")
