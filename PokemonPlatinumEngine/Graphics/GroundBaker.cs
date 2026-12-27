@@ -611,6 +611,7 @@ internal static class GroundBaker
     {
         if (map.InBounds(x, y)) return map.GetGroundTile(x, y);
         if (map.IsIndoors) return null;
+        if (Beyond.GoesOn(map)) return Beyond.TypeAt(map, x, y);
 
         var edge = map.GetGroundTile(Math.Clamp(x, 0, map.Width - 1), Math.Clamp(y, 0, map.Height - 1));
         return edge switch

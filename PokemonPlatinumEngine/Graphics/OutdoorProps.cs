@@ -245,6 +245,20 @@ internal static class OutdoorProps
             new(0, 1), new(1, 1), new(1, 0), new(0, 0), haloLevel, Vector3.UnitZ);
     }
 
+    /// <summary>The light of a small lantern (a bridge's) whose glass is at a point of the kit's tile, in texels: a pool half as wide as a street lamp's and a halo.</summary>
+    internal static void LanternLight(KitBuilder kit, MeshBuilder lamplight, float x, float z, float up)
+    {
+        const float pool = 1.15f, halo = 0.4f;
+        var level = new Color(120, 120, 120, 255);
+        var foot = kit.Origin + new Vector3(x / 32f, 0.05f, z / 32f);
+        lamplight.Quad(foot + new Vector3(-pool, 0, pool), foot + new Vector3(pool, 0, pool), foot + new Vector3(pool, 0, -pool), foot + new Vector3(-pool, 0, -pool),
+            new(0, 1), new(1, 1), new(1, 0), new(0, 0), level, Vector3.UnitY);
+        var glass = kit.At(x, up, z + 1f);
+        float high = halo * kit.VS;
+        lamplight.Quad(glass + new Vector3(-halo, -high, 0), glass + new Vector3(halo, -high, 0), glass + new Vector3(halo, high, 0), glass + new Vector3(-halo, high, 0),
+            new(0, 1), new(1, 1), new(1, 0), new(0, 0), level, Vector3.UnitZ);
+    }
+
     // ------------------------------------------------------------------ sprites
 
     /// <summary>A street lamp: an iron post on a stepped foot with a four-sided lantern, 16 by 78.</summary>

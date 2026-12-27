@@ -1281,6 +1281,20 @@ What keeps a wide field from being one flat colour with nothing moving in it, in
 - **The faces of earth** (the ledge's 12 rows, the bank's 64) are four tiles long, so they don't come round tile by tile: turf hangs over them in blades two texels wide, three to six long, in the season's own greens, and the earth has broken strata, roots under the turf and stones in it. Six shades, no texel alone.
 - The Distortion World's ledges keep their straight stone.
 
+**Past the edge** (2026-12-27; `Graphics/Beyond.cs`): a map's land goes on for sixteen tiles past its edge, where the picture had ended in one flat green (over a hundred maps showed it: every island, port and small wood). By the tile of the map nearest to it: sea, road, paving, sand, ice and planks go on as they are; rock, snow and marsh for one to four tiles, raggedly, then a wood; lawn into a wood at once; anything else is wood. As high as the edge is. Chunks of its own, drawn only near an edge; nothing stands or moves there. Not in a cave, a room, the void or on the sea floor, whose edges are dark.
+
+**Roads** (2026-12-27; `Graphics/Roads.cs`), painted over a path's own colours alone:
+
+- A path two to five tiles across and three longer than it is broad is a **road**: two ruts nine texels either side of its middle, two or four texels broad (`210,190,144`, `196,174,128`), that wander, fade and come again; and between them long lenses of the season's turf, bright along the north and dark along the foot, with a tuft standing on some.
+- **On any path** a stone half in the ground on one tile in eight, and now and then the tracks of a Pokémon that crossed it: six to eight prints, a pad and two toes.
+- **Where bare ground is five tiles wide and more**, out of town, turf has come through: ragged patches 9 to 17 texels across, ringed as a lawn is where it meets a path, a tuft on each.
+
+**Bridges and piers** (2026-12-27; `Graphics/Railings.cs`, `PixelGround.PaintPlanks`):
+
+- **Boards** are 52 texels long and end where they please, a nail either side of the joint, each of one of four woods.
+- **A side that ends over water or a drop has a rope** slung between posts ten texels tall (low enough that one before the player's feet never reaches them in the picture), sagging two texels; Unova's great bridges a steel railing (`176,190,204`). None toward ground one can step onto, a way in, or a ship that lies there.
+- **A lantern** hangs on every sixth post of a rope, lit after dark: a pool of light a tile and an eighth round it.
+
 **The wind** (`FieldShaders`, `fieldWind`, 1 in the field alone): besides the gusts, a front of wind crosses the land every five and a half seconds, eighteen tiles from crest to crest, at three and a half tiles a second. As it passes, whatever sways leans east by up to a tenth of a tile and its tips brighten by up to 30 %, so waves of light are seen running over tall grass, meadows and woods. None under REDUCE MOTION, in a cave or a room.
 
 **The water** (the field's water program): slow swells darken and lighten the deep and the mid bands in three flat steps; a crest of broken wave light rolls in toward the shore every six seconds, two texels thick in short lengths, turning to thin foam as it nears; and in the shallows a net of light, a texel thick, wanders over the bed by day.

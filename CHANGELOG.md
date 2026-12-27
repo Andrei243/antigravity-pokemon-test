@@ -29,6 +29,8 @@ What changes from one release to the next, for players. Every session's close-ou
 - Pokémon Centers, Gyms and Galar's stadiums are built whole: a glazed red roof with a Poké Ball over the doors, portals with columns and banners in the Leader's colour, great bowls of brick and glass.
 - Shop signs in the open regions are smoothly lettered, and windows, enamel and steel mirror the sky.
 - Sinnoh, Kanto, Johto, Hoenn and Unova are far livelier. The wind crosses the grass in waves, tall grass grows in drifts with flowers in it, no two trees are the same size, and woods, cliffs, beaches, marshes and pavements are drawn in more detail.
+- The world no longer stops at the edge of a map in the old regions: past the last shore the sea goes on, and past the last tree the wood.
+- Roads show that they are used: cart ruts with grass between them, stones, tracks of Pokémon that crossed. Bridges and piers have boards of many woods, ropes slung between posts and lanterns that light up at night, and Unova's great bridges have steel railings.
 - The woods of the old regions are real woods: birches on white stems, poplars, groups of firs, great old oaks and now and then a tree in flower, with bushes along their edges. After dark, eyes blink at you from under the trees, and are gone when you come close.
 - The ledges you hop down are banks of earth now, with grass hanging over them, roots and stones, and they rise out of the lawn and wander along instead of standing there like planks.
 - Mountains in Sinnoh, Kanto, Johto, Hoenn and Unova look like mountains: cliffs have broken, craggy edges in place of straight ones, great rocks climb in terraces, the sea washes shelves of rock at their feet, and the walls of every natural cave are as rugged.

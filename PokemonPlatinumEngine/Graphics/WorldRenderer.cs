@@ -216,6 +216,21 @@ public sealed partial class WorldRenderer
                 yield return (x, y);
     }
 
+    /// <summary>The pieces of the land past a map's edge near a camera over a tile (<see cref="Beyond"/>): none where the edge is further than it can see.</summary>
+    internal static IEnumerable<(int X, int Y)> BeyondAround(Map map, float focusX, float focusZ)
+    {
+        if (!Beyond.GoesOn(map)) yield break;
+        const float near = Map.ChunkTiles;
+        int cx = Math.Clamp((int)MathF.Floor(focusX / Map.ChunkTiles), 0, map.ChunkColumns - 1), cy = Math.Clamp((int)MathF.Floor(focusZ / Map.ChunkTiles), 0, map.ChunkRows - 1);
+        for (int y = Math.Max(-1, cy - 1); y <= Math.Min(map.ChunkRows, cy + 1); y++)
+            for (int x = Math.Max(-1, cx - 1); x <= Math.Min(map.ChunkColumns, cx + 1); x++)
+            {
+                if (x >= 0 && y >= 0 && x < map.ChunkColumns && y < map.ChunkRows) continue;
+                var window = MapScene.ChunkWindow(map, x, y);
+                if (focusX > window.X - near && focusX < window.Right + near && focusZ > window.Y - near && focusZ < window.Bottom + near) yield return (x, y);
+            }
+    }
+
     /// <summary>
     /// The chunks of a map that can show something on a rectangle of ground (<see cref="MapScene.Reach"/>: their own
     /// tiles and what stands on them and leans out), cut off at the map's edge. A lens zoomed out asks it (plan 09 · L4).
@@ -250,7 +265,7 @@ public sealed partial class WorldRenderer
         // Whatever of the block isn't there yet starts baking on other threads: first the chunks the camera
         // sees, which the frame will wait for, then the rest
         for (int pass = 0; pass < 2; pass++)
-            foreach (var (x, y) in ChunksAround(map, focusX, focusZ, ChunkReach))
+            foreach (var (x, y) in ChunksAround(map, focusX, focusZ, ChunkReach).Concat(BeyondAround(map, focusX, focusZ)))
             {
                 if (chunks.ContainsKey((map, x, y))) continue;
                 var window = MapScene.ChunkWindow(map, x, y);

@@ -28,6 +28,7 @@ internal static class PixelGround
     // Trodden patches of a path, one step darker than it (style guide, "Ground")
     private static readonly Color PathWorn = new(216, 196, 150, 255);
     private static readonly Color PathRim = new(166, 140, 104, 255);
+    private static readonly Color[] RoadColours = { Path, PathWorn };
     private static readonly Color Stone = new(168, 160, 150, 255);
     private static readonly Color StoneLight = new(208, 202, 192, 255);
     private static readonly Color Sand = new(226, 209, 158, 255);
@@ -131,7 +132,10 @@ internal static class PixelGround
     private static readonly Color SolarGlint = new(200, 228, 255, 255);
     private static readonly Color Plank = new(178, 134, 92, 255);
     private static readonly Color PlankLight = new(192, 150, 104, 255);
+    private static readonly Color PlankPale = new(202, 162, 116, 255), PlankDeep = new(168, 123, 84, 255);
     private static readonly Color PlankGroove = new(126, 90, 62, 255);
+    // How long a deck's boards are, in texels
+    private const int PlankLength = 52;
     private static readonly Color PlankNail = new(96, 70, 52, 255);
     private static readonly Color PlankRail = new(104, 74, 54, 255);
     private static readonly Color Tread = new(184, 178, 170, 255);
@@ -548,7 +552,11 @@ internal static class PixelGround
         // Where the ground drops away its brink catches the light, and the ground at the foot of a face lies in its shade
         if (open && map.HasRelief) PaintBrinks(c, map, originX, originY, tw, th);
         // What is laid into the towns' squares and before their doors, and the wind's ripples over sand and snow
-        if (open && worldSeeds) TownGround.Paint(c, map, originX, originY, tw, th);
+        if (open && worldSeeds)
+        {
+            Roads.Paint(c, map, originX, originY, tw, th, palette, RoadColours);
+            TownGround.Paint(c, map, originX, originY, tw, th);
+        }
         // A cave that is a building is built, tile for tile with straight edges, as decks and paving are (plan 20, wave 77;
         // style guide, "Caves that are built"): its floor, its sound floor and the top of its rock in its own look
         if (cave && map.CaveLook != CaveLook.Rock)
@@ -1157,9 +1165,15 @@ internal static class PixelGround
                 int along = runsEastWest ? y : x, across = runsEastWest ? seedX * T + x : seedY * T + y;
                 int board = Math.DivRem(across, 8, out int inBoard);
                 if (inBoard < 0) { inBoard += 8; board--; }
+                // Each board is of its own wood, and ends somewhere along the deck where the next begins, a nail on either side
+                int far = (runsEastWest ? seedY * T + y : seedX * T + x) + (int)(GroundBaker.Rand01(board, 3, 1651) * PlankLength);
+                int piece = Math.DivRem(far, PlankLength, out int inPiece);
+                if (inPiece < 0) { inPiece += PlankLength; piece--; }
+                float wood = GroundBaker.Rand01(board, piece, 1652);
                 Color col = inBoard == 7 ? PlankGroove
-                    : (along is 2 or 3 || along == T - 4 || along == T - 3) && inBoard == 3 ? PlankNail
-                    : ((board % 3) + 3) % 3 == 0 ? PlankLight : Plank;
+                    : inPiece == 0 ? PlankRail
+                    : inPiece is 3 or 4 or PlankLength - 4 or PlankLength - 3 && inBoard is 3 ? PlankNail
+                    : wood < 0.3f ? PlankLight : wood < 0.46f ? PlankPale : wood < 0.64f ? PlankDeep : Plank;
                 c.SetRaw(ox + x, oy + y, col);
             }
 

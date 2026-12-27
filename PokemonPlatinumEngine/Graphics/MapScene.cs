@@ -141,9 +141,12 @@ internal sealed partial class MapScene
         Margin = map.IsIndoors || chunk != null ? 0 : OutdoorMargin;
         roomCorner = map.IsIndoors ? map.RoomCorner() : (1, 2);
         outsideThePlan = OutsideThePlan(map);
+        goesOn = Beyond.GoesOn(map);
         if (chunk is { } c)
         {
             ground = content = forest = c;
+            // (past the edge there is only ground and what grows on it)
+            if (!map.IsIndoors && !map.InBounds(c.X, c.Y)) content = new TileWindow(c.X, c.Y, 0, 0);
         }
         else
         {
@@ -187,8 +190,12 @@ internal sealed partial class MapScene
     /// <summary>The chunk of a streamed map at a column and row of its grid, cut off at the map's edge.</summary>
     public static TileWindow ChunkWindow(Map map, int chunkX, int chunkY)
     {
-        int x = chunkX * Map.ChunkTiles, y = chunkY * Map.ChunkTiles;
-        return new TileWindow(x, y, Math.Min(Map.ChunkTiles, map.Width - x), Math.Min(Map.ChunkTiles, map.Height - y));
+        // (one past the last on any side is the land beyond the edge, as deep as it goes: <see cref="Beyond"/>)
+        static (int From, int Length) Along(int chunk, int chunks, int size) => chunk < 0 ? (-Beyond.Rim, Beyond.Rim)
+            : chunk >= chunks ? (size, Beyond.Rim) : (chunk * Map.ChunkTiles, Math.Min(Map.ChunkTiles, size - chunk * Map.ChunkTiles));
+        var (x, width) = Along(chunkX, map.ChunkColumns, map.Width);
+        var (y, height) = Along(chunkY, map.ChunkRows, map.Height);
+        return new TileWindow(x, y, width, height);
     }
 
     // ------------------------------------------------------------------ drawing
@@ -397,7 +404,9 @@ internal sealed partial class MapScene
                 if (town == Architecture.Hisuian ? b.Model.Length == 0 : Rand(b.X0, b.Y0, 651) < 5f / 9f)
                     for (int i = marked; i < kit.Marks.Count; i++) Smoke(kit, kit.Marks[i]);
             }
-            OutdoorProps.Add(kit, map, batches.For(SceneTextures.LampGlow, MeshPass.Light), chunk);
+            // (nothing of the map's stands past its edge)
+            if (scene.content.Width > 0) OutdoorProps.Add(kit, map, batches.For(SceneTextures.LampGlow, MeshPass.Light), chunk);
+            if (scene.content.Width > 0) Railings.Add(kit, map, batches.For(SceneTextures.LampGlow, MeshPass.Light), scene.content);
         }
 
         // Everything is packed here, so the thread that owns the window is left with the uploads alone
@@ -587,6 +596,9 @@ internal sealed partial class MapScene
 
     private TileType? TypeAt(int x, int y) => GroundBaker.TypeAt(Map, x, y);
 
+    // Whether the land goes on past this map's edge (style guide, "Livelier land", "Past the edge")
+    private readonly bool goesOn;
+
     private static float Rand(int x, int y, int salt) => GroundBaker.Rand01(x, y, salt);
 
     private static readonly Vector3 Up = Vector3.UnitY;
@@ -698,10 +710,12 @@ internal sealed partial class MapScene
         (float NW, float NE, float SW, float SE) Beyond(int x, int y) =>
             dark is { } d && TypeAt(x, y) == TileType.Void ? decks ? (wellFoot, wellFoot, wellFoot, wellFoot) : (d, d, d, d) : Relief.Corners(Map, x, y);
 
+        // (and past an edge where the land goes on)
+        bool There(int x, int y) => goesOn || Map.InBounds(x, y);
         for (int ty = ground.Y; ty < ground.Bottom; ty++)
             for (int tx = ground.X; tx < ground.Right; tx++)
             {
-                if (!Map.InBounds(tx, ty) || !Drawn(tx, ty)) continue;
+                if (!There(tx, ty) || !Drawn(tx, ty)) continue;
                 // The void has no ground, so no edge of its own: only an island's edge over it shows. Nor has a room's:
                 // what stands over it is a Gym's own piece (the Sunyshore Gym's gears), drawn apart
                 if ((under != null || Map.IsIndoors) && TypeAt(tx, ty) == TileType.Void) continue;
@@ -710,26 +724,26 @@ internal sealed partial class MapScene
                 // (a wooden tower's floors stand on timber and a built cave's on its own face, whatever ground each tile is)
                 var face = Map.CaveLook != CaveLook.Rock ? rock
                     : Map.Interior is InteriorStyle.Tower or InteriorStyle.Aerie ? hall!
-                    : IsRocky(Map.GetGroundTile(tx, ty)) ? rock
+                    : IsRocky(TypeAt(tx, ty) ?? TileType.Grass) ? rock
                     // (nothing in a cave is earth under grass: whatever its ground, it stands on the cave's rock)
                     : hall ?? (kind != null ? rock : earth);
 
                 // Each edge against the matching edge of the tile beyond it; a face that would look north is never seen
                 float wide = face == rock && Map.CaveLook == CaveLook.Rock && kind is not (CaveKind.Ruin or CaveKind.Timber) ? NatureArt.RockFaceTiles : face == earth ? Turf.FaceTiles : 1f;
                 bool island = under != null && TypeAt(tx, ty) != TileType.Void;
-                if (Map.InBounds(tx, ty + 1) && Drawn(tx, ty + 1))
+                if (There(tx, ty + 1) && Drawn(tx, ty + 1))
                 {
                     var s = Beyond(tx, ty + 1);
                     if (island && Over(tx, ty + 1)) Underside(under!, new(tx, 0, ty + 1), sw, new(tx + 1, 0, ty + 1), se, South, tx);
                     else if (!BrokenFaces(face, tx, ty, 0, 1, sw, se, s.NW, s.NE, wide)) Face(face, new(tx, 0, ty + 1), sw, s.NW, new(tx + 1, 0, ty + 1), se, s.NE, South, tx, wide);
                 }
-                if (Map.InBounds(tx + 1, ty) && Drawn(tx + 1, ty))
+                if (There(tx + 1, ty) && Drawn(tx + 1, ty))
                 {
                     var e = Beyond(tx + 1, ty);
                     if (island && Over(tx + 1, ty)) Underside(under!, new(tx + 1, 0, ty + 1), se, new(tx + 1, 0, ty), ne, Vector3.UnitX, ty);
                     else if (!BrokenFaces(face, tx, ty, 1, 0, ne, se, e.NW, e.SW, wide)) Face(face, new(tx + 1, 0, ty + 1), se, e.SW, new(tx + 1, 0, ty), ne, e.NW, Vector3.UnitX, ty, wide);
                 }
-                if (Map.InBounds(tx - 1, ty) && Drawn(tx - 1, ty))
+                if (There(tx - 1, ty) && Drawn(tx - 1, ty))
                 {
                     var w = Beyond(tx - 1, ty);
                     if (island && Over(tx - 1, ty)) Underside(under!, new(tx, 0, ty), nw, new(tx, 0, ty + 1), sw, -Vector3.UnitX, ty);
@@ -1010,7 +1024,8 @@ internal sealed partial class MapScene
                     ? Rand(tx, ty, 10) < 0.11f ? 1.3f + 0.22f * Rand(tx, ty, 9) : 0.88f + 0.28f * Rand(tx, ty, 9) : 0.98f + 0.02f * Rand(tx, ty, 9);
                 // Trees are most of a map's geometry, so they are kept in chunks and only those in view are drawn
                 batches.Chunk = MeshBatches.ChunkOf(tx, ty);
-                var area = Map.AreaAt(tx, ty);
+                var (ax, ay) = Beyond.Nearest(Map, tx, ty);
+                var area = Map.AreaAt(ax, ay);
                 var grove = Season == null ? Groves.Of(area?.Key) : Grove.None;
                 bool deep = Wooded(tx - 1, ty) && Wooded(tx + 1, ty) && Wooded(tx, ty - 1) && Wooded(tx, ty + 1), snowbound = area?.Snowbound == true;
                 // (a small map's few trees are all its own kind, and so are a grove's)
@@ -1130,6 +1145,9 @@ internal sealed partial class MapScene
             for (int tx = content.X; tx < content.Right; tx++)
             {
                 var t = Map.GetGroundTile(tx, ty);
+                // (on the turf that has come through in a road: style guide, "Livelier land", "Roads")
+                if (t == TileType.Path && Map.IsStreamed && !Map.IsCave && !Map.IsVoid && Roads.Tuft(Map, tx, ty) is { } road)
+                    TreeModels.Card(tufts, road.X - 0.25f, road.Z, 0.5f, 0.375f * VS, 0f, 1f, Y(road.X, road.Z));
                 if (t == TileType.FlowerGrass)
                 {
                     for (int i = 0; i < 3; i++)
