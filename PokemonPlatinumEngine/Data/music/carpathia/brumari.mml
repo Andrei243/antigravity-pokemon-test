@@ -1,0 +1,90 @@
+# Brumari, the village under the first frost, and Route 6 over the white plateau: a colinda, the carol the children sing
+# from door to door, in a skipping six in G; a nai tells it once over a harp and small bells, then the fiddle and the
+# choir take the second verse together, with sleigh bells under it all. At night a celesta and a caval. Original
+# composition for this game (plan 46 · CP22), in the modern sound.
+title Brumari
+tempo 104
+meter 6/8
+reverb 0.32
+nighttempo 0.86
+room chamber 1.8
+
+track carol nai night=celesta vol=0.6 pan=-0.1 rev=0.34
+  r2. | L o5 d8 g8 b8 b4 a8 | o6 c4 o5 b8 g4 e8 | o5 d8 g8 b8 o6 d4 o5 b8 | o5 a4. f+4. |
+  o5 d8 g8 b8 b4 a8 | o6 c4 e8 d4 c8 | o5 a8 b8 o6 c8 o5 a4 f+8 | o5 g4. g4 r8 |
+  o5 b4 g8 e4 g8 | o5 f+4 b8 o6 d4. | o6 e4 d8 c4 o5 g8 | o5 b4. d4. |
+  o6 c4 o5 a8 e4 a8 | o5 b4 g8 d4 g8 | o5 a4 b8 a4 f+8 | o5 g4. g4 r8 |
+  r2. | r2. | r2. | r2. |
+  r2. | r2. | r2. | r2. |
+  r2. | r2. | r2. | r2. |
+  r2. | r2. | r2. | r2. |
+
+track second fiddle night=caval vol=0.5 pan=0.12 rev=0.28
+  r2. | L r2. | r2. | r2. | r2. |
+  r2. | r2. | r2. | r2. |
+  r2. | r2. | r2. | r2. |
+  r2. | r2. | r2. | r2. |
+  o5 d8 g8 b8 b4 a8 | o6 c4 o5 b8 g4 e8 | o5 d8 g8 b8 o6 d4 o5 b8 | o5 a4. f+4. |
+  o5 d8 g8 b8 b4 a8 | o6 c4 e8 d4 c8 | o5 a8 b8 o6 c8 o5 a4 f+8 | o5 g4. g4 r8 |
+  o5 b4 g8 e4 g8 | o5 f+4 b8 o6 d4. | o6 e4 d8 c4 o5 g8 | o5 b4. d4. |
+  o6 c4 o5 a8 e4 a8 | o5 b4 g8 d4 g8 | o5 a4 b8 a4 f+8 | o5 g4. g4 r8 |
+
+track children choir vol=0.42 pan=0.3 rev=0.4
+  r2. | L r2. | r2. | r2. | r2. |
+  r2. | r2. | r2. | r2. |
+  r2. | r2. | r2. | r2. |
+  r2. | r2. | r2. | r2. |
+  o4 b4. o5 d4. | o5 e4. c4. | o4 b4. o5 g4. | o5 f+4. d4. |
+  o4 b4. o5 d4. | o5 e4. g4. | o5 f+4. d4. | o5 d4. o4 b4 r8 |
+  o5 g4. o4 b4. | o5 d4. f+4. | o5 g4. e4. | o5 d4. o4 b4. |
+  o5 e4. c4. | o5 d4. o4 b4. | o5 f+4. d4. | o4 b4. b4 r8 |
+
+track frost harp vol=0.36 pan=0.34 rev=0.34
+  o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 | L o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 | o4 c8 o4 e8 o4 g8 o5 c8 o4 g8 o4 e8 | o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 | o4 d8 o4 f+8 o4 a8 o5 d8 o4 a8 o4 f+8 |
+  o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 | o4 c8 o4 e8 o4 g8 o5 c8 o4 g8 o4 e8 | o4 d8 o4 f+8 o4 a8 o5 d8 o4 a8 o4 f+8 | o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 |
+  o4 e8 o4 g8 o4 b8 o5 e8 o4 b8 o4 g8 | o4 d8 o4 f+8 o4 b8 o5 d8 o4 b8 o4 f+8 | o4 c8 o4 e8 o4 g8 o5 c8 o4 g8 o4 e8 | o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 |
+  o4 c8 o4 e8 o4 a8 o5 c8 o4 a8 o4 e8 | o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 | o4 d8 o4 f+8 o4 a8 o5 d8 o4 a8 o4 f+8 | o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 |
+  o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 | o4 c8 o4 e8 o4 g8 o5 c8 o4 g8 o4 e8 | o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 | o4 d8 o4 f+8 o4 a8 o5 d8 o4 a8 o4 f+8 |
+  o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 | o4 c8 o4 e8 o4 g8 o5 c8 o4 g8 o4 e8 | o4 d8 o4 f+8 o4 a8 o5 d8 o4 a8 o4 f+8 | o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 |
+  o4 e8 o4 g8 o4 b8 o5 e8 o4 b8 o4 g8 | o4 d8 o4 f+8 o4 b8 o5 d8 o4 b8 o4 f+8 | o4 c8 o4 e8 o4 g8 o5 c8 o4 g8 o4 e8 | o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 |
+  o4 c8 o4 e8 o4 a8 o5 c8 o4 a8 o4 e8 | o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 | o4 d8 o4 f+8 o4 a8 o5 d8 o4 a8 o4 f+8 | o4 d8 o4 g8 o4 b8 o5 d8 o4 b8 o4 g8 |
+
+track bells glockenspiel vol=0.13 pan=-0.38 rev=0.5
+  o5 g8 r4 r4. | L r4. o5 b8 r4 | o5 e8 r4 r4. | r4. o5 b8 r4 | o5 f+8 r4 r4. |
+  r4. o5 b8 r4 | o5 e8 r4 r4. | r4. o5 a8 r4 | o5 g8 r4 r4. |
+  r4. o5 b8 r4 | o5 f+8 r4 r4. | r4. o5 g8 r4 | o5 g8 r4 r4. |
+  r4. o5 a8 r4 | o5 g8 r4 r4. | r4. o5 a8 r4 | o5 g8 r4 r4. |
+  r4. o5 b8 r4 | o5 e8 r4 r4. | r4. o5 b8 r4 | o5 f+8 r4 r4. |
+  r4. o5 b8 r4 | o5 e8 r4 r4. | r4. o5 a8 r4 | o5 g8 r4 r4. |
+  r4. o5 b8 r4 | o5 f+8 r4 r4. | r4. o5 g8 r4 | o5 g8 r4 r4. |
+  r4. o5 a8 r4 | o5 g8 r4 r4. | r4. o5 a8 r4 | o5 g8 r4 r4. |
+
+track snow orchestra night=warmpad vol=0.22 pan=0 rev=0.36
+  o3 (g b > d)2. | L o3 (g b > d)2. | o3 (g > c e)2. | o3 (g b > d)2. | o3 (a > d f+)2. |
+  o3 (g b > d)2. | o3 (g > c e)2. | o3 (a > d f+)2. | o3 (g b > d)2. |
+  o3 (g b > e)2. | o3 (b > d f+)2. | o3 (g > c e)2. | o3 (g b > d)2. |
+  o3 (a > c e)2. | o3 (g b > d)2. | o3 (a > d f+)2. | o3 (g b > d)2. |
+  o3 (g b > d)2. | o3 (g > c e)2. | o3 (g b > d)2. | o3 (a > d f+)2. |
+  o3 (g b > d)2. | o3 (g > c e)2. | o3 (a > d f+)2. | o3 (g b > d)2. |
+  o3 (g b > e)2. | o3 (b > d f+)2. | o3 (g > c e)2. | o3 (g b > d)2. |
+  o3 (a > c e)2. | o3 (g b > d)2. | o3 (a > d f+)2. | o3 (g b > d)2. |
+
+track bass contrabass vol=0.58 rev=0.1
+  o2 g4. o3 d4. | L o2 g4. o3 d4. | o3 c4. o3 g4. | o2 g4. o3 d4. | o3 d4. o2 a4. |
+  o2 g4. o3 d4. | o3 c4. o3 g4. | o3 d4. o2 a4. | o2 g4. o3 d4. |
+  o3 e4. o2 b4. | o2 b4. o3 f+4. | o3 c4. o3 g4. | o2 g4. o3 d4. |
+  o2 a4. o3 e4. | o2 g4. o3 d4. | o3 d4. o2 a4. | o2 g4. o3 d4. |
+  o2 g4. o3 d4. | o3 c4. o3 g4. | o2 g4. o3 d4. | o3 d4. o2 a4. |
+  o2 g4. o3 d4. | o3 c4. o3 g4. | o3 d4. o2 a4. | o2 g4. o3 d4. |
+  o3 e4. o2 b4. | o2 b4. o3 f+4. | o3 c4. o3 g4. | o2 g4. o3 d4. |
+  o2 a4. o3 e4. | o2 g4. o3 d4. | o3 d4. o2 a4. | o2 g4. o3 d4. |
+
+track sleigh kit vol=0.17 pan=0.05 rev=0.2
+  k8 k8 k8 k8 k8 k8 | L k8 k8 k8 k8 k8 k8 | k8 k8 k8 k8 k8 k8 | k8 k8 k8 k8 k8 k8 | k8 k8 k8 k8 k8 k8 |
+  k8 k8 k8 k8 k8 k8 | k8 k8 k8 k8 k8 k8 | k8 k8 k8 k8 k8 k8 | k8 k8 k8 k8 k8 k8 |
+  k8 k8 k8 k8 k8 k8 | k8 k8 k8 k8 k8 k8 | k8 k8 k8 k8 k8 k8 | k8 k8 k8 k8 k8 k8 |
+  k8 k8 k8 k8 k8 k8 | k8 k8 k8 k8 k8 k8 | k8 k8 k8 k8 k8 k8 | k8 k8 k8 k8 k8 k8 |
+  (b k)8 k8 k8 (g k)8 k8 k8 | (b k)8 k8 k8 (g k)8 k8 k8 | (b k)8 k8 k8 (g k)8 k8 k8 | (b k)8 k8 k8 (g k)8 k8 k8 |
+  (b k)8 k8 k8 (g k)8 k8 k8 | (b k)8 k8 k8 (g k)8 k8 k8 | (b k)8 k8 k8 (g k)8 k8 k8 | (b k)8 k8 k8 (g k)8 k8 k8 |
+  (b k)8 k8 k8 (g k)8 k8 k8 | (b k)8 k8 k8 (g k)8 k8 k8 | (b k)8 k8 k8 (g k)8 k8 k8 | (b k)8 k8 k8 (g k)8 k8 k8 |
+  (b k)8 k8 k8 (g k)8 k8 k8 | (b k)8 k8 k8 (g k)8 k8 k8 | (b k)8 k8 k8 (g k)8 k8 k8 | (b k)8 k8 k8 (g k)8 k8 k8 |
