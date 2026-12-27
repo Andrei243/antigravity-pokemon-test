@@ -126,6 +126,8 @@ internal sealed class OpenStream
         map = next;
         clear = next == null ? Array.Empty<(float, float, float, float)>() : Clearings(next).ToArray();
         furnished = next == null ? clear : clear.Concat(Furniture(next)).ToArray();
+        // (a map's areas never change once it is made, so the workers may ask)
+        caveAt = next == null ? null : at => OpenCaves.At(next, at);
         bounds = (0, 0, -1, -1);
         if (map?.Land is { } land)
         {
@@ -222,10 +224,10 @@ internal sealed class OpenStream
     public bool Settled => coming.Count == 0;
 
     private Coming Begin(string folder, int x, int z, int level, (int X0, int Z0, int X1, int Z1) bounds, Core.Season? season) =>
-        new() { Level = level, Pending = Task.Run(() => Prepare(folder, x, z, level, bounds, season, clear, furnished)) };
+        new() { Level = level, Pending = Task.Run(() => Prepare(folder, x, z, level, bounds, season, clear, furnished, caveAt)) };
 
     /// <summary>On the worker, giving way: the chunk read from its file (with its season's covers where the bake has them), its vertices worked out and packed.</summary>
-    private static Prepared Prepare(string folder, int x, int z, int level, (int X0, int Z0, int X1, int Z1) bounds, Core.Season? season, (float X0, float Z0, float X1, float Z1)[] clear, (float X0, float Z0, float X1, float Z1)[] furnished)
+    private static Prepared Prepare(string folder, int x, int z, int level, (int X0, int Z0, int X1, int Z1) bounds, Core.Season? season, (float X0, float Z0, float X1, float Z1)[] clear, (float X0, float Z0, float X1, float Z1)[] furnished, Func<Vector3, CaveKind>? caveAt)
     {
         var thread = System.Threading.Thread.CurrentThread;
         var priority = thread.Priority;
@@ -242,7 +244,7 @@ internal sealed class OpenStream
                 X = x, Z = z, Level = level, WaterCells = chunk.Water,
                 EdgeHeights = OpenTerrainMesh.EdgeHeights(chunk, x == bounds.X0, x == bounds.X1, z == bounds.Z0, z == bounds.Z1),
                 Tufts = Weeded(OpenGrass.Of(chunk), t => t.At, 0f, x, z, clear),
-                Clutter = Weeded(OpenClutter.Of(chunk), t => t.At, 0.6f, x, z, furnished),
+                Clutter = Weeded(OpenClutter.Of(chunk, caveAt), t => t.At, 0.6f, x, z, furnished),
                 SurfaceTriangles = surface.Triangles, WaterTriangles = water?.Triangles ?? 0,
                 Min = surface.Min, Max = surface.Max
             };
@@ -263,6 +265,9 @@ internal sealed class OpenStream
 
     // Where nothing grows: before a door, and under a building's own walls (style guide, "Undergrowth")
     private (float X0, float Z0, float X1, float Z1)[] clear = Array.Empty<(float, float, float, float)>(), furnished = Array.Empty<(float, float, float, float)>();
+
+    // Of what kind the cave a place lies in is, in the map in use
+    private Func<Vector3, CaveKind>? caveAt;
 
     private static IEnumerable<(float X0, float Z0, float X1, float Z1)> Clearings(OpenMap map)
     {

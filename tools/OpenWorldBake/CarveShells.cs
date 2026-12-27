@@ -48,6 +48,7 @@ public static class CarveShells
     {
         var carve = land.Carves[index];
         var (min, max) = (carve.Min, carve.Max);
+        if (carve is IHollow { Floor: > Tunnel.NoFloor }) max += new D3(0, CaveRock.Most, 0);
         int nx = Math.Max(1, (int)Math.Ceiling((max.X - min.X) / Step)), nz = Math.Max(1, (int)Math.Ceiling((max.Z - min.Z) / Step));
         var rock = new double[nx, nz];
         var ceiling = new double[nx, nz];
@@ -87,15 +88,18 @@ public static class CarveShells
     static (double Rock, double Ceiling) Column(TerrainWorld land, ICarve carve, double x, double z, double bottom, double top)
     {
         // The carve's ceiling: down from over its top until inside it, then halved to a centimetre
+        // (as the land has it, its rock eaten)
+        var (height, norm) = land.Column(x, z);
+        double Carved(double at) => TerrainWorld.Carved(carve, new D3(x, at, z), (at - height) / norm);
         double y = top + 0.1, inside = double.NaN;
         for (; y > bottom - 0.1; y -= 0.25)
-            if (carve.Distance(new D3(x, y, z)) < 0) { inside = y; break; }
+            if (Carved(y) < 0) { inside = y; break; }
         if (double.IsNaN(inside)) return (double.NaN, double.NaN);
         double lo = inside, hi = inside + 0.25;
         for (int k = 0; k < 6; k++)
         {
             double mid = (lo + hi) / 2;
-            if (carve.Distance(new D3(x, mid, z)) < 0) lo = mid; else hi = mid;
+            if (Carved(mid) < 0) lo = mid; else hi = mid;
         }
         double roof = hi;
 

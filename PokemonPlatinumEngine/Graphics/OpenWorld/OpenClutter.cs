@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.OpenWorld;
@@ -7,7 +8,9 @@ using PokemonPlatinumEngine.OpenWorld;
 namespace PokemonPlatinumEngine.Graphics.OpenWorld;
 
 /// <summary>The kinds of undergrowth (style guide, "Open world", "Undergrowth"); a mesh each (<see cref="OpenTreeArt.Clutter"/>).</summary>
-internal enum OpenClutterKind { Bush, FlowerBush, GorseBush, SnowBush, Fern, Stones, SnowStones, Ivy, Reeds, Mushrooms, Log, Agave, DuneGrass }
+internal enum OpenClutterKind { Bush, FlowerBush, GorseBush, SnowBush, Fern, Stones, SnowStones, Ivy, Reeds, Mushrooms, Log, Agave, DuneGrass,
+    // A cave's (style guide, "Open world", "Caves")
+    Stalactites, Stalagmites, Icicles, IceSpikes, SaltHangings, SaltTeeth, SaltCrystals, BlueCrystals, AmberCrystals, VioletCrystals, SaltLamps, GlowCaps, VioletCaps, GlowWorms, Roots, Rubble }
 
 /// <summary>A piece of undergrowth on an open map's ground.</summary>
 internal readonly record struct OpenClutterPiece(Vector3 At, OpenClutterKind Kind, float Yaw, float Scale);
@@ -45,8 +48,11 @@ internal static class OpenClutter
     private static readonly (OpenClutterKind, float, float, float)[] slope =
         { (OpenClutterKind.Bush, 0.034f, 0.9f, 1.9f), (OpenClutterKind.Fern, 0.044f, 0.9f, 1.8f), (OpenClutterKind.GorseBush, 0.018f, 0.8f, 1.5f), (OpenClutterKind.FlowerBush, 0.010f, 0.8f, 1.3f), (OpenClutterKind.Stones, 0.012f, 0.8f, 2.0f) };
 
-    /// <summary>The undergrowth of a chunk at its finest level; none at a thinned one.</summary>
-    public static List<OpenClutterPiece> Of(BakedChunk chunk)
+    /// <summary>
+    /// The undergrowth of a chunk at its finest level; none at a thinned one. With <paramref name="cave"/>, which says
+    /// of what kind the cave a place under rock lies in is, what stands and hangs in its caves too.
+    /// </summary>
+    public static List<OpenClutterPiece> Of(BakedChunk chunk, Func<Vector3, CaveKind>? cave = null)
     {
         var pieces = new List<OpenClutterPiece>();
         if (chunk.Level != 0) return pieces;
@@ -60,6 +66,7 @@ internal static class OpenClutter
             if (MathF.Abs(n.Y) > 0.95f * n.Length() && n.Length() > 1e-4f) wound = MathF.Sign(n.Y);
         }
         if (wound == 0f) wound = 1f;
+        var under = CaveCells.Of(chunk, wound);
         for (int t = 0; t < chunk.GroundTriangles; t++)
         {
             var cover = chunk.Covers[chunk.Indices[t * 3]];
@@ -78,9 +85,10 @@ internal static class OpenClutter
 
             if (up is < 0.45f and > -0.25f)
             {
-                // A face: ivy hanging down it, never on rock the mount climbs
+                // A face: ivy hanging down it, never on rock the mount climbs, nor under rock where nothing green grows
                 if (cover is not (OpenCover.Rock or OpenCover.RockDark)) continue;
                 var n = cross / (2f * area);
+                if (under != null && under.Roofed(at + n * 0.8f)) continue;
                 float outward = MathF.Atan2(n.X, n.Z);
                 float ivy = Drift(at.X + at.Y * 0.31f, at.Z - at.Y * 0.47f, 11f, 0x77u) - 0.60f;
                 if (ivy > 0f && roll < 0.13f * ivy) pieces.Add(new OpenClutterPiece(at + n * 0.05f, OpenClutterKind.Ivy, outward, 0.55f + 2.2f * MathF.Min(0.4f, ivy) + 0.6f * share));
@@ -114,7 +122,126 @@ internal static class OpenClutter
                 break;
             }
         }
+        if (under != null && cave != null) Caves(chunk, wound, under, cave, seed, pieces);
         return pieces;
+    }
+
+    /// <summary>How far off a cave's floor a thing standing at the foot of its wall may be from the wall, in metres.</summary>
+    private const int FootReach = 1;
+
+    // What stands at the foot of a cave's walls, hangs from its roof over the way (never lower than a head) and lies on its floor
+    private static void Caves(BakedChunk chunk, float wound, CaveCells under, Func<Vector3, CaveKind> cave, uint seed, List<OpenClutterPiece> pieces)
+    {
+        for (int t = 0; t < chunk.GroundTriangles; t++)
+        {
+            var (a, b, c) = Corners(chunk, t);
+            var cross = Vector3.Cross(b - a, c - a) * wound;
+            float area = cross.Length() * 0.5f;
+            if (area < 1e-6f) continue;
+            float up = cross.Y / (2f * area);
+            bool floor = up > 0.62f && chunk.Covers[chunk.Indices[t * 3]] == OpenCover.CaveFloor, roof = up < -0.45f;
+            if (!floor && !roof) continue;
+            uint h = SplitMix.Mix(seed, (uint)t, 0x61u), g = SplitMix.Mix(seed, (uint)t, 0x62u);
+            float roll = (h & 0xFFFFFF) / (float)0x1000000 / area, share = ((h >> 24) & 0xFF) / 255f;
+            // (nothing asks for more than three a square metre)
+            if (roll > 3f) continue;
+            float u = (g & 0x3FF) / 1023f, v = ((g >> 10) & 0x3FF) / 1023f, yaw = ((g >> 20) & 0x3FF) / 1023f * MathF.Tau;
+            if (u + v > 1f) { u = 1f - u; v = 1f - v; }
+            var at = a + (b - a) * u + (c - a) * v;
+            float room = float.MaxValue;
+            if (roof)
+            {
+                if (under.FloorAt(at) is not { } below || at.Y - below < 2.6f) continue;
+                room = at.Y - below - 2.3f;
+            }
+            else if (!under.Roofed(at)) continue;
+            var look = OpenCaves.LookOf(cave(roof ? at - new Vector3(0, 1f, 0) : at + new Vector3(0, 1f, 0)));
+            bool foot = floor && under.ByTheWall(at, FootReach);
+            float drift = Drift(at.X, at.Z, 7f, roof ? 0x91u : 0x92u), much = 0.25f + 1.9f * Math.Clamp((drift - 0.42f) / 0.26f, 0f, 1f), sum = 0f;
+            foreach (var (kind, density, least, most) in roof ? look.Roof : foot ? look.Foot : look.Floor)
+            {
+                sum += density * (foot ? 1.8f * (0.5f + 0.6f * much) : floor ? 1f : much);
+                if (roll >= sum) continue;
+                float scale = least + (most - least) * share * share;
+                if (roof) { scale = MathF.Min(scale, room); if (scale < 0.35f) break; }
+                if (floor && Shore(chunk, at) >= 0) break;
+                pieces.Add(new OpenClutterPiece(at, kind, yaw, scale));
+                break;
+            }
+        }
+    }
+
+    /// <summary>
+    /// A chunk's caves by the metre: the height of its lowest cave floor in each square metre and of the rock over it, so
+    /// a place can be asked whether rock hangs over it, how high, and whether a wall is beside it. Null for a chunk with none.
+    /// </summary>
+    private sealed class CaveCells
+    {
+        private const int Side = OpenMap.ChunkSide / OpenPos.PerMetre;
+        private readonly float[] floor = new float[Side * Side], roof = new float[Side * Side];
+        private float x0, z0;
+
+        public static CaveCells? Of(BakedChunk chunk, float wound)
+        {
+            CaveCells? cells = null;
+            for (int t = 0; t < chunk.GroundTriangles; t++)
+            {
+                bool cave = chunk.Covers[chunk.Indices[t * 3]] == OpenCover.CaveFloor;
+                var (a, b, c) = Corners(chunk, t);
+                float up = Vector3.Cross(b - a, c - a).Y * wound;
+                if (!cave && up >= 0f) continue;
+                if (cells == null)
+                {
+                    // (a roof alone, an arch's or an overhang's, is no cave)
+                    if (!cave && !chunk.Covers.Contains(OpenCover.CaveFloor) && !Hangs(a, b, c)) continue;
+                    cells = new CaveCells { x0 = chunk.ChunkX * (float)Side, z0 = chunk.ChunkZ * (float)Side };
+                    Array.Fill(cells.floor, float.NaN);
+                    Array.Fill(cells.roof, float.NaN);
+                }
+                foreach (var p in new[] { a, b, c, (a + b + c) / 3f })
+                {
+                    int i = cells.Cell(p);
+                    if (i < 0) continue;
+                    if (cave) { if (float.IsNaN(cells.floor[i]) || p.Y < cells.floor[i]) cells.floor[i] = p.Y; }
+                    else if (float.IsNaN(cells.roof[i]) || p.Y > cells.roof[i]) cells.roof[i] = p.Y;
+                }
+            }
+            return cells;
+        }
+
+        private static bool Hangs(Vector3 a, Vector3 b, Vector3 c)
+        {
+            var n = Vector3.Cross(b - a, c - a);
+            return MathF.Abs(n.Y) > 0.5f * n.Length();
+        }
+
+        private int Cell(Vector3 p)
+        {
+            int i = (int)MathF.Floor(p.X - x0), k = (int)MathF.Floor(p.Z - z0);
+            return i < 0 || k < 0 || i >= Side || k >= Side ? -1 : k * Side + i;
+        }
+
+        /// <summary>Whether rock hangs over a place, by more than a hand's breadth.</summary>
+        public bool Roofed(Vector3 at) => Cell(at) is >= 0 and var i && roof[i] > at.Y + 0.5f;
+
+        /// <summary>The cave's floor under a place, or null where there is none.</summary>
+        public float? FloorAt(Vector3 at) => Cell(at) is >= 0 and var i && floor[i] < at.Y ? floor[i] : null;
+
+        /// <summary>Whether a square metre with no cave floor in it is within so many of a place: its wall.</summary>
+        public bool ByTheWall(Vector3 at, int reach)
+        {
+            int i = (int)MathF.Floor(at.X - x0), k = (int)MathF.Floor(at.Z - z0);
+            for (int dk = -reach; dk <= reach; dk++)
+                for (int di = -reach; di <= reach; di++)
+                {
+                    int ci = i + di, ck = k + dk;
+                    // (over the chunk's border nobody knows, and the way may go on there)
+                    if (ci < 0 || ck < 0 || ci >= Side || ck >= Side) continue;
+                    float y = floor[ck * Side + ci];
+                    if (float.IsNaN(y) || MathF.Abs(y - at.Y) > 1.2f) return true;
+                }
+            return false;
+        }
     }
 
     /// <summary>How large a piece is drawn at a distance from the eye.</summary>
@@ -126,7 +253,8 @@ internal static class OpenClutter
     /// </summary>
     public static float Aside(in OpenClutterPiece piece, Vector3 eye, Vector3 feet)
     {
-        if (piece.Kind is not (OpenClutterKind.Bush or OpenClutterKind.FlowerBush or OpenClutterKind.GorseBush or OpenClutterKind.SnowBush or OpenClutterKind.Agave or OpenClutterKind.Reeds or OpenClutterKind.Log)) return 1f;
+        if (piece.Kind is not (OpenClutterKind.Bush or OpenClutterKind.FlowerBush or OpenClutterKind.GorseBush or OpenClutterKind.SnowBush or OpenClutterKind.Agave or OpenClutterKind.Reeds or OpenClutterKind.Log
+            or >= OpenClutterKind.Stalactites and <= OpenClutterKind.Rubble)) return 1f;
         float ax = feet.X - eye.X, az = feet.Z - eye.Z, along = ax * ax + az * az;
         // (past the player's feet, or with the camera straight overhead, it hides nobody)
         if (along < 0.25f || along > 400f) return 1f;

@@ -8,10 +8,22 @@ from peoplekit import B, Box, E, T, V, P, A, W, K, SHADE, torus, lathe, strip, u
 from sculptkit import outward, hull, boxy
 
 
+TRUNK = ("hips", "spine", "chest", "skirt")          # the bones the cloth of a trunk is shared between
+
+
 class Wear:
     def __init__(s, pp, g): s.pp, s.__dict__["g"] = pp, g; s.__dict__.update(g); s.n = 0
 
-    def add(s, shape, zone, bone, mirror=False): s.n += 1; s.pp.add(f"make{s.n}", shape, zone, bone, fuse=False, mirror=mirror)
+    def add(s, shape, zone, bone, mirror=False):
+        """
+        A loose piece of the garment. One sewn on the trunk (a pocket, a button, a lapel, a hem) goes as the cloth right under
+        it does, never with one bone alone: a coat's pockets stood off it by a hand's breadth in every stride of a run.
+        """
+        s.n += 1
+        if bone in TRUNK and any(p["fuse"] and not p["carve"] and p["bone"] in TRUNK for p in s.pp.k.parts): was, bone = bone, "laid"
+        else: was = bone
+        s.pp.add(f"make{s.n}", shape, zone, bone, fuse=False, mirror=mirror)
+        for p in s.pp.k.parts[-2 if mirror else -1:]: p["was"] = was
 
     def loop(s, c, rx, rz, h, t, zone, bone, tilt=None, mirror=False, seg=28, wave=0.0, n=0):
         """A band round something: rx and rz its half widths, h half its height, t half its thickness; n ribs of depth `wave` (a rib knit)."""
@@ -80,15 +92,20 @@ class Wear:
         for i, (z, y) in enumerate(((0.062, 0.0705), (0.046, 0.0795), (0.031, 0.0875))): s.add(T([(ax - 0.02, y - 0.006, z), (ax, y + 0.002, z + 0.003), (ax + 0.02, y - 0.006, z)], [0.0042] * 3, seg=6, per=3), W, "foot.{s}", True)
         s.add(E((ax, 0.056, -0.056), (0.013, 0.02, 0.009), sub=3), SHADE, "foot.{s}", True)
 
-    def pleats(s, profile, sz, zone, bone, n=16, deep=0.05, hem=SHADE):
-        """A skirt in box pleats: the profile (radius, height) from the hem up, the folds deepest at the hem."""
+    def waisted(s, sz, waist, f):
+        """How deep a skirt is for its breadth at a share `f` of the way down it, and where its middle is: the waist's own at the waistband, the skirt's from a fifth of the way down."""
+        if waist is None: return sz, 0.0
+        t = 1 - float(smoothstep(0.0, 0.2, f)); return sz + (waist[0] - sz) * t, waist[1] * t
+
+    def pleats(s, profile, sz, zone, bone, n=16, deep=0.05, hem=SHADE, waist=None):
+        """A skirt in box pleats: the profile (radius, height) from the hem up, the folds deepest at the hem; waist: its depth to its breadth at the waistband, and how far forward its middle is there."""
         seg = n * 6; ys = [y for _, y in profile]; rows = []; fine = []
         for (r0, y0), (r1, y1) in zip(profile, profile[1:]): fine += [(r0 + (r1 - r0) * t, y0 + (y1 - y0) * t) for t in np.linspace(0, 1, 4)[:-1]]
         fine.append(profile[-1]); fine = [(fine[0][0] - 0.012, fine[0][1] + 0.004)] + fine; C = []
         for i, (r, y) in enumerate(fine):
-            f = 1 - (y - ys[0]) / (ys[-1] - ys[0]); 
+            f = 1 - (y - ys[0]) / (ys[-1] - ys[0]); dz, zz = s.waisted(sz, waist, f)
             for j in range(seg):
-                a = 2 * math.pi * j / seg; q = (j % 6) / 6.0; fold = (0, 0.9, 1.0, 1.0, 0.9, 0)[j % 6]; rr = r * (1 - deep * max(f, 0.15) * (1 - fold)); rows.append(B((math.sin(a) * rr, y, math.cos(a) * rr * sz))); C.append(P * (0.35 if fold == 0 else 1.0) + SHADE * (0.65 if fold == 0 else 0.0) if not (hem is not None and 1 <= i <= 1) else hem)
+                a = 2 * math.pi * j / seg; q = (j % 6) / 6.0; fold = (0, 0.9, 1.0, 1.0, 0.9, 0)[j % 6]; rr = r * (1 - deep * max(f, 0.15) * (1 - fold)); rows.append(B((math.sin(a) * rr, y, math.cos(a) * rr * dz + zz))); C.append(P * (0.35 if fold == 0 else 1.0) + SHADE * (0.65 if fold == 0 else 0.0) if not (hem is not None and 1 <= i <= 1) else hem)
         m = len(fine); F = [[i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j] for i in range(m - 1) for j in range(seg)] + [[(m - 1) * seg + j for j in range(seg)], [j for j in range(seg)][::-1]]
         s.n += 1; s.pp.k.add(f"make{s.n}", outward((np.array(rows, float), F)), np.array(C), bone, fuse=False)
 
@@ -212,7 +229,7 @@ class Wear:
         b((0, -0.056 * k, 0), (0.0635 * k, 0.021 * k, 0.0305 * k), A, low); b((0, 0.067 * k, 0), (0.0715 * k, 0.0075 * k, 0.029 * k), SHADE, low)
         b((0, 0.0735 * k, 0), (0.06 * k, 0.0035 * k, 0.018 * k), P * 0.3, low)
 
-    def long_skirt(s, profile, sz, top_y, n=14, deep=0.035, over=None):
+    def long_skirt(s, profile, sz, top_y, n=14, deep=0.035, over=None, waist=None):
         """
         A skirt to the ankles in soft folds: its profile (radius, height) from the hem up. Above the knee its cloth goes with the
         thighs and below it with the shins, the left half with the left leg; about the hips it is the skirt's own, and over them (top_y) the hips', or its top would swing out through a shirt.
@@ -223,9 +240,9 @@ class Wear:
         fine.append(profile[-1]); fine = [(fine[0][0] - 0.012, fine[0][1] + 0.004)] + fine; rows, C = [], []
         lo, hi = profile[0][1], profile[-1][1]
         for i, (r, y) in enumerate(fine):
-            f = 1 - (y - lo) / (hi - lo)
+            f = 1 - (y - lo) / (hi - lo); dz, zz = s.waisted(sz, waist, f)
             for j in range(seg):
-                a = 2 * math.pi * j / seg; fold = 0.5 + 0.5 * math.cos(a * n); rr = r * (1 - deep * min(1.0, 1.6 * f) * (1 - fold)); rows.append(B((math.sin(a) * rr, y, math.cos(a) * rr * sz)))
+                a = 2 * math.pi * j / seg; fold = 0.5 + 0.5 * math.cos(a * n); rr = r * (1 - deep * min(1.0, 1.6 * f) * (1 - fold)); rows.append(B((math.sin(a) * rr, y, math.cos(a) * rr * dz + zz)))
                 q = 0.5 * (1 - fold) ** 2 * min(1.0, 2 * f); C.append(SHADE if y < lo + 0.012 * (hi - lo) / 0.36 else P * (1 - q) + SHADE * q)
         m = len(fine); F = [[i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j] for i in range(m - 1) for j in range(seg)] + [[(m - 1) * seg + j for j in range(seg)], [j for j in range(seg)][::-1]]
         KN, LT = s.KN, s.LT; wide = LT[0] * 0.8

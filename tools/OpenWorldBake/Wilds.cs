@@ -50,6 +50,7 @@ public sealed class Wilds
     readonly float[] under;    // the floors' height round about, eased: how much a saddle may take
     readonly float[] step;     // the highest floor within some metres: a wall between two places stands over it
     readonly float[] still;    // how far from rock that is climbed
+    readonly float[] plain;    // how far from that and from whatever stands on the land: a face there keeps its drawn line
     readonly double hills;     // the share of the faces that are green hillsides
     readonly bool[]? shut;     // where the flood doesn't go
     readonly double rise, gullies;
@@ -139,6 +140,9 @@ public sealed class Wilds
         // need nothing more (a zone's polygon runs up the hills beside it): no face is moved onto ground that is come to
         var (toStill, _) = Distances(climbable);
         still = toStill;
+        var standing = (bool[])climbable.Clone();
+        foreach (int k in seeds.Take(placed)) standing[k] = true;
+        plain = Distances(standing).Away;
         var crags = new bool[width * depth];
         foreach (var area in description.World.Areas.Where(a => asked.Crags.Contains(a.Key)))
         {
@@ -480,6 +484,9 @@ public sealed class Wilds
 
     /// <summary>How far a column lies from rock that is climbed.</summary>
     public double FromKept(double x, double z) => Read(still, (x - x0) / Cell, (z - z0) / Cell);
+
+    /// <summary>How far a column lies from rock that is climbed and from whatever a place stands on the land (a house, a statue, a person).</summary>
+    public double FromThings(double x, double z) => Read(plain, (x - x0) / Cell, (z - z0) / Cell);
 
     /// <summary>The height of the floors round about a column.</summary>
     public double Floor(double x, double z) => Read(under, (x - x0) / Cell, (z - z0) / Cell);

@@ -118,10 +118,13 @@ def make(cut, pp, H, R, hatted, neck, ink, deep=1.0, long=1.0, slim=1.0):
     if cut == "Bald":
         # What is left round a bald crown: a band of short clumps from over the ears round the back
         s.cap(1.0, hairline=1.2, wide=1.3, ear=-0.16, nape=-0.55, top=0.26)
-        for shade, el, off, n in ((0.45, -0.5, 0.0, 6), (0.0, -0.32, 0.12, 6)):
+        # (many fine locks lying close, begun under the skin at heights of their own: of a dozen broad ones, 2026-12-27, the
+        # band was a row of sausages with a lid's edge)
+        for shade, el, off, n, w in ((0.4, -0.5, -0.02, 15, 0.14), (0.0, -0.40, 0.0, 18, 0.115)):
             for i in range(n):
-                az = 1.36 + off + (math.pi - 1.3 - off) * i / n; e = -0.12 + (el + 0.12) * min((az - 1.3) / 0.7, 1)
-                for sd in (1, -1): s.over((az * sd, e), 0.24, start=((az - 0.05) * sd, 0.36), base=1.0, lift=0.07, flick=0.03, shade=shade, root=0.4)
+                g = lambda k: ((i * 37 + k * 53 + n) % 17) / 16 - 0.5
+                az = 1.33 + off + (math.pi - 1.3 - off) * i / n; e = -0.10 + (el + 0.10) * min((az - 1.3) / 0.7, 1) + 0.09 * g(1)
+                for sd in (1, -1): s.over(((az + 0.07 + 0.05 * g(2)) * sd, e), w * (1 + 0.35 * g(3)), t=0.017, start=((az - 0.06) * sd, 0.33 + 0.06 * g(4)), base=1.0, lift=0.035, flick=0.02, shade=shade + 0.12 * (g(5) + 0.5), root=0.3, fat=0.5, run=1.2, sink=0.07)
         return False
     if cut == "Short":
         short(s); s.parted(*SHORT)

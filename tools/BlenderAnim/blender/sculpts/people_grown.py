@@ -118,16 +118,19 @@ def arm_parts(grow=0.0, pre="", to=1.0, zone=P):
     if grow: pp.add(pre + "forefill", T([EL, lerp(EL, WR, to)], [AF0 + grow * 0.9, AF1 + grow]), zone, "foreArm.{s}", mirror=True)
 
 
-def leg_parts(grow=0.0, pre="", to=1.0, zone=P):
-    """The legs to `to` of their length; a garment's hang straight from the knee and the seat, the leg's own form under them."""
+SHNH = SHN0 * 0.95               # a trouser leg's half breadth at its hem: it hangs from the knee and the calf is not seen in it
+
+
+def leg_parts(grow=0.0, pre="", to=1.0, zone=P, tucked=False):
+    """The legs to `to` of their length; a garment's hang straight from the knee and the seat, the leg's own form under them (tucked: they narrow into a boot)."""
     top = LT + (0, 0.015 * SZ, 0)
     if to <= 0.5:
         sides(pre + "thigh", lambda sd: BODY.legs(-0.12, max(to * 2, 0.26), sd), grow * 1.2, zone, "thigh"); return
     sides(pre + "thigh", lambda sd: BODY.legs(-0.12, 1.06, sd), grow, zone, "thigh")
     sides(pre + "shin", lambda sd: BODY.legs(0.94, 1 + to, sd), grow, zone, "shin")
     if grow:
-        pp.add(pre + "thighfill", T([top, KN], [TH0 * 0.94 + grow, TH1 + grow]), zone, "thigh.{s}", mirror=True)
-        pp.add(pre + "shinfill", T([KN, CALF, lerp(KN, AN, to)], [TH1 + grow, SHN0 * 0.96 + grow, SHN1 + grow * 1.6]), zone, "shin.{s}", mirror=True)
+        pp.add(pre + "thighfill", T([top, KN], [TH0 * 0.97 + grow, TH1 * (1 if tucked else 1.10) + grow]), zone, "thigh.{s}", mirror=True)
+        pp.add(pre + "shinfill", T([KN + (0, 0, -0.004 * SZ), CALF + (0, 0, -0.004 * SZ), lerp(KN, AN, to) + (0, 0, -0.006 * SZ)], [TH1 + grow, SHN0 * 0.96 + grow, SHN1 + grow * 1.6] if tucked else [TH1 * 1.10 + grow, SHN0 * 1.10 + grow, SHNH + grow * 1.2]), zone, "shin.{s}", mirror=True)
 
 
 def seat_part(grow=0.0, pre="", zone=P):
@@ -513,7 +516,7 @@ def garment_body(extra=0.0, hem=None, flare=0.0):
     g = OFF + extra
     torso_parts(g, "g")
     # A yoke round the neck's foot, so that no skin shows between the neckband and the shoulders
-    pp.add("gyoke", E((0, NECKF - 0.012 * SZ, -0.02 * SZ + FWD * 0.3), (0.084 * G * SZ + extra, 0.03 * SZ, 0.08 * G * SZ + extra)), P, "chest")
+    pp.add("gyoke", E((0, NECKF - 0.012 * SZ, -0.02 * SZ + FWD * 0.3), (0.093 * G * SZ + extra, 0.033 * SZ, 0.089 * G * SZ + extra)), P, "chest")
     pp.k.parts = [p for p in pp.k.parts if p["name"] != "gpelvis"]
     hem = HEM_Y if hem is None else hem
     wide = PW + g if hem >= HIP + 0.03 * SZ else max(PW + g, LT[0] + TH0 + OFF * 0.9 + 0.012 * SZ)
@@ -597,11 +600,13 @@ if want("top.Jacket"):
 def follow_thighs(most=0.85):
     """
     A long garment's front goes with the thigh under it (left and right, eased into one another at the middle), so a
-    knee that comes up carries the cloth with it instead of standing out through it.
+    knee that comes up carries the cloth with it instead of standing out through it. It begins at the hip's joint and
+    takes the length of a hand to be whole: begun over the joint, the cloth of the belly came up with the knee and
+    lay in a ledge before the waist.
     """
     def weigh(Pb, W, bi):
         x, y, z = Pb[:, 0], Pb[:, 2], -Pb[:, 1]
-        share = most * smoothstep(-0.03 * SZ, 0.05 * SZ, z) * (1 - smoothstep(LT[1] - 0.12 * SZ, LT[1] + 0.03 * SZ, y))
+        share = most * smoothstep(-0.03 * SZ, 0.05 * SZ, z) * (1 - smoothstep(LT[1] - 0.18 * SZ, LT[1] - 0.005 * SZ, y))
         left = smoothstep(-0.05 * SZ, 0.05 * SZ, x)
         W = W / np.maximum(W.sum(1, keepdims=True), 1e-9)
         # Never the sleeves, whose cuffs hang beside the thighs
@@ -634,6 +639,9 @@ if want("top.Coat"):
     pp.decal((0, low + tall, 1.0), (0, 0, 1), (0.0016 * SZ, tall * 0.94), A * 0.72, rings=3, segs=12, eps=0.0062)
     for i in range(4): pp.decal((0.0, lerp(top - 0.05 * SZ, low + 0.05 * SZ, i / 3), 1.0), (0, 0, 1), (0.0058 * SZ, 0.0058 * SZ), A * 0.5, rings=3, segs=16, eps=0.0068)
     piece("extra.Front", "top", surface="top.Coat")
+    # Or buttoned, with three pairs of buttons on the cloth itself (hung on the hips they went under it with a knee that came up)
+    pp.buttons("top.Coat", 0.03 * SZ, [lerp(CHESTM - 0.03 * SZ, HIP + 0.02 * SZ, i / 2) for i in range(3)], 0.012 * SZ, lift=0.012 * SZ)
+    piece("extra.Buttons", "accent", surface="top.Coat")
 if want("top.Hoodie"):
     # A pullover for a hood (extra.Hood): roomier than a shirt, a ribbed hem and cuffs, a pocket across the front
     garment_body(0.004 * SZ); arm_parts(OFF * 1.25, "g", to=0.96)
@@ -682,12 +690,17 @@ def trouser_top(grow=OFF * 0.7):
 
 if want("bottoms.Trousers"):
     trouser_top(); leg_parts(OFF * 0.6, "b", to=0.97)
-    c = lerp(KN, AN, 0.93); mk.loop(c, SHN1 + OFF * 1.0 + 0.002, SHN1 + OFF * 1.0 + 0.002, 0.015 * SZ, 0.0065 * SZ, SHADE, "shin.{s}", mirror=True, seg=22)
+    c = lerp(KN, AN, 0.955) + (0, 0, -0.006 * SZ); mk.loop(c, SHNH + OFF * 0.72 + 0.001, SHNH + OFF * 0.72 + 0.001, 0.011 * SZ, 0.0045 * SZ, SHADE, "shin.{s}", mirror=True, seg=26)
     mk.loop((0, HIP + 0.088 * SZ, 0), PW * 0.9 + OFF, PD * 0.93 + OFF, 0.012 * SZ, 0.006 * SZ, SHADE, "hips", seg=36); mk.add(E((0, HIP + 0.088 * SZ, PD * 0.93 + OFF + 0.007 * SZ), (0.016 * SZ, 0.0125 * SZ, 0.005 * SZ), sub=3), W, "hips")
     # (the belt's make is a piece of its own, left off under a coat, which it came through at a run)
     n = len(pp.k.parts); mk.trouser_make(HIP + 0.088 * SZ, PW * 0.9 + OFF, PD * 0.93 + OFF); belt = pp.k.parts[n:]; del pp.k.parts[n:]
     piece("bottoms.Trousers", "bottom", "legs", voxel=0.0095)
     pp.k.parts.extend(belt); piece("extra.Belt", "bottom")
+if want("bottoms.TuckedTrousers"):
+    # The same narrowing into a boot's shaft: a leg that hangs straight came out through it
+    trouser_top(); leg_parts(OFF * 0.6, "b", to=0.97, tucked=True)
+    mk.loop((0, HIP + 0.088 * SZ, 0), PW * 0.9 + OFF, PD * 0.93 + OFF, 0.012 * SZ, 0.006 * SZ, SHADE, "hips", seg=36); mk.add(E((0, HIP + 0.088 * SZ, PD * 0.93 + OFF + 0.007 * SZ), (0.016 * SZ, 0.0125 * SZ, 0.005 * SZ), sub=3), W, "hips")
+    piece("bottoms.TuckedTrousers", "bottom", "legs", voxel=0.0095)
 if want("bottoms.Shorts"):
     # A leg of cloth of its own round each thigh (the C# kit's GrownShortsLeg, style guide, "Grown characters", "The
     # body under the clothes"): a straight tube as wide as the thigh's top to 0.6 down the thigh, set out so its inner
@@ -702,10 +715,16 @@ if want("bottoms.Shorts"):
     sides("bthighin", lambda sd: BODY.legs(-0.12, 0.5, sd), OFF * 0.8, P, "thigh")
     mk.loop(hem + aside + (0, 0.006 * SZ, 0), r + 0.002, r + 0.002, 0.014 * SZ, 0.006 * SZ, SHADE, "thigh.{s}", mirror=True, seg=24)
     piece("bottoms.Shorts", "bottom", "")
+if want("bottoms.Skirt") or want("bottoms.LongSkirt"):
+    # The waist a skirt is held at: a shirt's own section there, measured (a band by the pelvis's breadth, 2026-12-27, stood
+    # round a narrow waist like a hoop)
+    mk.under(garment_body)
+    _at = (0, WAISTBAND, 0); _side, _fore, _back = mk.reach(_at, (1, 0, 0)), mk.reach(_at, (0, 0, 1)), mk.reach(_at, (0, 0, -1))
+    SKW, SKD, SKZ = _side + 0.002 * SZ, (_fore + _back) / 2 + 0.002 * SZ, (_fore - _back) / 2
 if want("bottoms.Skirt"):
     hem = lerp(KN[1], HIP, 0.3)
-    mk.pleats([(PW * 1.42 + 0.03 * SZ, hem), (PW * 1.23 + 0.02 * SZ, lerp(hem, HIP, 0.55)), (max(PW + OFF, LT[0] + TH0 + 0.02 * SZ), HIP + 0.035 * SZ), (PW * 0.98 + OFF, WAISTBAND + 0.01)], 0.86, P, "skirt", n=18)
-    mk.loop((0, WAISTBAND, 0), PW * 0.99 + OFF + 0.002, (PW * 0.99 + OFF + 0.002) * 0.86, 0.013 * SZ, 0.006 * SZ, SHADE, "skirt", seg=36)
+    mk.pleats([(PW * 1.42 + 0.03 * SZ, hem), (PW * 1.23 + 0.02 * SZ, lerp(hem, HIP, 0.55)), (max(PW + OFF, LT[0] + TH0 + 0.02 * SZ), HIP + 0.035 * SZ), (SKW, WAISTBAND + 0.01)], 0.86, P, "skirt", n=18, waist=(SKD / SKW, SKZ))
+    mk.loop((0, WAISTBAND, SKZ), SKW, SKD, 0.013 * SZ, 0.0055 * SZ, SHADE, "skirt", seg=40)
     piece("bottoms.Skirt", "bottom", "")
 if want("bottoms.UnderSkirt"):
     # What shows of a skirt under a short coat (plan 47 · WD4): from inside the coat's hem down
@@ -719,8 +738,8 @@ if want("bottoms.UnderSkirt"):
 if want("bottoms.LongSkirt"):
     # To the ankles in soft folds (plan 47 · WD4); the legs are left out under it, as under a robe
     hem = AN[1] + 0.036 * SZ
-    mk.long_skirt([(PW * 1.72 + 0.03 * SZ, hem), (PW * 1.42 + 0.028 * SZ, lerp(hem, HIP, 0.55)), (max(PW + OFF, LT[0] + TH0 + 0.02 * SZ), HIP + 0.02 * SZ), (PW * 0.98 + OFF, WAISTBAND + 0.01)], 0.86, HIP + 0.02 * SZ, n=16)
-    mk.loop((0, WAISTBAND, 0), PW * 0.99 + OFF + 0.002, (PW * 0.99 + OFF + 0.002) * 0.86, 0.013 * SZ, 0.006 * SZ, SHADE, "hips", seg=36)
+    mk.long_skirt([(PW * 1.72 + 0.03 * SZ, hem), (PW * 1.42 + 0.028 * SZ, lerp(hem, HIP, 0.55)), (max(PW + OFF, LT[0] + TH0 + 0.02 * SZ), HIP + 0.02 * SZ), (SKW, WAISTBAND + 0.01)], 0.86, HIP + 0.02 * SZ, n=16, waist=(SKD / SKW, SKZ))
+    mk.loop((0, WAISTBAND, SKZ), SKW, SKD, 0.013 * SZ, 0.0055 * SZ, SHADE, "hips", seg=40)
     piece("bottoms.LongSkirt", "bottom", "legs")
 if want("bottoms.UnderLongSkirt"):
     # What shows of a long skirt under a coat of either length: within the short one's hem, and within the long one's to over the knee
@@ -809,12 +828,6 @@ if want("extra"):
         pp.add("point", strip(points, halves, 0.007 * SZ), W, "under", fuse=False, mirror=True)
         pp.tie("top.Shirt", NECKF - 0.03 * SZ, HEM_Y + 0.012 * SZ, 0.016 * SZ, 0.011 * SZ, 0.024 * SZ, 0.007 * SZ)
         piece("extra.Tie", "accent", surface="top.Shirt")
-    bz = CD + OFF + 0.012 * SZ + (0.03 * SZ if CURVED else 0)
-    for i in range(3):
-        y = lerp(CHESTM - 0.03 * SZ, HIP + 0.02 * SZ, i / 2)
-        zc = lerp(bz, PD + OFF + 0.014 * SZ, i / 2) if not CURVED else lerp(CD + OFF + 0.02 * SZ, PD + OFF + 0.014 * SZ, i / 2)
-        pp.add(f"btn{i}", E((0.03 * SZ, y, zc + (0.01 * SZ if i == 2 else 0)), (0.012 * SZ, 0.012 * SZ, 0.008 * SZ), sub=2), P, "chest" if i == 0 else "spine" if i == 1 else "hips", fuse=False, mirror=True)
-    piece("extra.Buttons", "accent")
     zc = CD + OFF + 0.006 * SZ
     pp.add("bib", Box((0, lerp(WAIST, CHESTM, 0.55), max(zc, WD + OFF + 0.006)), (CW * 0.6, (CHESTM - WAIST) * 0.75, 0.012 * SZ), n=5), P, "chest", fuse=False)
     pp.add("strap", T([(CW * 0.5, CHESTM + 0.02 * SZ, zc), (CW * 0.6, slope_top(CW * 0.6, OFF) + 0.006 * SZ, 0.0), (CW * 0.45, CHESTM, -zc - 0.004), (CW * 0.4, WAIST, -WD - OFF - 0.004)],

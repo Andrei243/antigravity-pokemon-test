@@ -63,7 +63,7 @@ internal static class Passersby
             case 6: s.Vest = From(Coats); s.Top = C(0xF0EFEA); s.Tie = !woman; break;
             default: s.Scarf = Chance(0.3f); break;
         }
-        if (woman && !s.Shorts && Chance(0.45f)) { if (Chance(0.4f) && !child) s.LongSkirt = true; s.Skirt = true; }
+        if (woman && !s.Shorts && Chance(0.45f)) { if ((Chance(0.4f) || elder) && !child) s.LongSkirt = true; s.Skirt = true; }
         if (Chance(0.3f)) (s.Hat, s.HatColor, s.HatBand) = (woman ? d.Pick(Headwear.WideHat, Headwear.Beret, Headwear.Beanie) : elder ? d.Pick(Headwear.FlatCap, Headwear.Fedora) : d.Pick(Headwear.Cap, Headwear.Beanie, Headwear.FlatCap), From(Coats), From(Accents));
         if (Chance(0.35f)) (s.Bag, s.BagKind) = (From(ShoesOf), child || build == BodyBuild.Teen ? BagKind.Backpack : woman ? d.Pick(BagKind.Shoulder, BagKind.Tote) : d.Pick(BagKind.Shoulder, BagKind.Backpack));
         if (Chance(elder ? 0.5f : 0.15f)) s.Glasses = C(0x3A3238);

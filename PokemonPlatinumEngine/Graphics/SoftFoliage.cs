@@ -1,143 +1,164 @@
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using Raylib_cs;
+using PokemonPlatinumEngine.Graphics.OpenWorld;
 
 namespace PokemonPlatinumEngine.Graphics;
 
 /// <summary>
-/// Foliage for the 3D battles, modelled instead of textured: tiered pines, round trees whose clustered
-/// canopies share one set of softened normals (so they shade like a single soft mass) and blade tufts.
-/// Colour comes from vertex gradients; nothing uses a noise texture.
+/// What grows on a battle's stage, a photo tour's course and the arena of a battle in real time (style guide, "Arenas
+/// (G8)", "The stages' land"): the open world's own trees, shrubs, ferns, logs, mushrooms and grass
+/// (<see cref="OpenTreeArt"/>), leaf by leaf on one sheet (<see cref="SoftTextures.Leaves"/>), each shape made once and
+/// laid again turned, sized and shaded by its seed. Stones are <see cref="StageLand"/>'s.
 /// </summary>
 internal static class SoftFoliage
 {
-    private static float Rand(int x, int y, int salt) => GroundBaker.Rand01(x, y, salt);
+    /// <summary>
+    /// How many whole sheets to the left the leaves' texture coordinates are laid: the sheet repeats, so the picture is the same,
+    /// and the lit program knows a leaf by it (<c>FieldShaders</c>, <c>leaf</c>).
+    /// </summary>
+    public const float Aside = -64f;
 
+    /// <summary>How many shapes of each kind of tree there are.</summary>
+    private const int Variants = 6;
+
+    private static readonly Dictionary<(string, int), MeshBuilder> kept = new();
+
+    private static float Rand(int x, int y, int salt) => GroundBaker.Rand01(x, y, salt);
     private static Color Rgb(int r, int g, int b) => new(r, g, b, 255);
 
-    private static Color Lerp(Color a, Color b, float t) => PixelCanvas.Mix(a, b, Math.Clamp(t, 0f, 1f));
-
-    /// <summary>Sinnoh pine: four soft tiers with drooping rims, dark undersides and sunlit tips.</summary>
-    public static void Pine(MeshBatches batches, float cx, float cz, int seedX, int seedY, float scale = 1f)
+    private static MeshBuilder Kept(string what, int variant, Func<MeshBuilder> make)
     {
-        float s = (0.92f + Rand(seedX, seedY, 3) * 0.16f) * scale;
-        var white = batches.For(SceneTextures.White);
-        white.Cylinder(new(cx, 0, cz), 0.12f * scale, 0.08f * scale, 1.1f * s, 10, Rgb(116, 82, 62), cap: false);
-
-        var tint = Lerp(Rgb(52, 132, 104), Rgb(74, 152, 108), Rand(seedX, seedY, 4));
-        (float BaseY, float ApexY, float R)[] tiers =
+        lock (kept)
         {
-            (0.5f, 2.0f, 0.74f), (1.22f, 2.7f, 0.62f), (1.94f, 3.4f, 0.5f), (2.66f, 4.1f, 0.36f)
-        };
-        float spin = Rand(seedX, seedY, 5) * MathF.Tau;
-        for (int k = 0; k < tiers.Length; k++)
-        {
-            var (baseY, apexY, radius) = tiers[k];
-            float h = (apexY - baseY) * s, r = radius * s;
-            var tierTint = MeshBuilder.Scale(tint, 0.9f + k * 0.06f);
-            float sway = 0.1f + k * 0.08f;
-            var dark = MeshBuilder.Scale(tierTint, 0.58f);
-            var tier = new MeshBuilder();
-            tier.Lathe(new Vector3(cx, baseY * s, cz), new[]
-            {
-                new Vector2(0, 0.14f * h), new Vector2(0.86f * r, -0.03f * h), new Vector2(r, 0.03f * h),
-                new Vector2(0.72f * r, 0.28f * h), new Vector2(0.38f * r, 0.64f * h), new Vector2(0, h)
-            }, 16, i => i switch
-            {
-                0 or 1 => MeshBuilder.Sway(dark, sway * 0.5f),
-                2 => MeshBuilder.Sway(MeshBuilder.Scale(tierTint, 0.84f), sway * 0.7f),
-                3 => MeshBuilder.Sway(tierTint, sway * 0.8f),
-                4 => MeshBuilder.Sway(PixelCanvas.Light1(tierTint, 0.08f), sway),
-                _ => MeshBuilder.Sway(PixelCanvas.Light1(tierTint, 0.18f), sway)
-            });
-            // A slight twist per tier so the facets of neighbouring tiers don't line up
-            white.Append(tier, Matrix4x4.CreateTranslation(-cx, 0, -cz) * Matrix4x4.CreateRotationY(spin + k * 0.7f) * Matrix4x4.CreateTranslation(cx, 0, cz));
+            if (!kept.TryGetValue((what, variant), out var made)) kept[(what, variant)] = made = make();
+            return made;
         }
     }
 
-    /// <summary>Round broadleaf tree: a short trunk under a canopy of overlapping blobs that shades as one mass.</summary>
-    public static void Round(MeshBatches batches, float cx, float cz, int seedX, int seedY, float scale = 1f)
+    // (the open world's greens are made for its own brighter sun: a stage's trees and shrubs are laid a sixth lighter)
+    private const float Lighter = 1.18f;
+
+    // Boughs under snow: white over all their length, a grey green left within
+    private static readonly OpenSeasonLook Laden = OpenSeasonLook.Winter with { PineDark = (Rgb(136, 164, 172), Rgb(156, 182, 190)), PineLight = (Rgb(244, 248, 255), Rgb(252, 254, 255)) };
+
+    private static void Lay(MeshBatches batches, MeshBuilder piece, Vector3 at, Vector3 size, float yaw, float shade = 1f) =>
+        batches.For(SoftTextures.Leaves).AppendLaid(piece, Matrix4x4.CreateScale(size) * Matrix4x4.CreateRotationY(yaw) * Matrix4x4.CreateTranslation(at), Aside, shade);
+
+    private static MeshBuilder Clutter(OpenClutterKind kind) => Kept("clutter", (int)kind, () => OpenTreeArt.Clutter(kind, OpenSeasonLook.Default));
+
+    // ------------------------------------------------------------------ trees
+
+    /// <summary>A pine: whorls of boughs of needles up a straight trunk, about 3.6 units tall at size one; under <paramref name="snow"/> its boughs are laden.</summary>
+    public static void Pine(MeshBatches batches, float cx, float cz, int seedX, int seedY, float scale = 1f, bool snow = false, float y0 = 0f)
     {
-        float s = (0.92f + Rand(seedX, seedY, 3) * 0.16f) * scale;
-        var white = batches.For(SceneTextures.White);
-        white.Cylinder(new(cx, 0, cz), 0.15f * scale, 0.1f * scale, 1.2f * s, 10, Rgb(124, 88, 64), cap: false);
-
-        var center = new Vector3(cx, 1.72f * s, cz);
-        float R = 0.86f * s;
-        var canopy = new MeshBuilder();
-        canopy.Ellipsoid(center, new Vector3(0.72f, 0.66f, 0.72f) * s, Color.White, 16, 10);
-        int ring = 6;
-        float spin = Rand(seedX, seedY, 6) * MathF.Tau;
-        for (int i = 0; i < ring; i++)
-        {
-            float a = spin + i * MathF.Tau / ring;
-            float rr = (0.44f + Rand(seedX + i, seedY, 7) * 0.12f) * s;
-            var off = new Vector3(MathF.Cos(a) * 0.5f * s, (-0.12f + Rand(seedX + i, seedY, 8) * 0.14f) * s, MathF.Sin(a) * 0.5f * s);
-            canopy.Ellipsoid(center + off, new Vector3(rr, rr * 0.9f, rr), Color.White, 14, 9);
-        }
-        for (int i = 0; i < 2; i++)
-        {
-            float a = spin + 1.3f + i * MathF.PI;
-            var off = new Vector3(MathF.Cos(a) * 0.22f * s, 0.46f * s, MathF.Sin(a) * 0.22f * s);
-            canopy.Ellipsoid(center + off, new Vector3(0.44f, 0.4f, 0.44f) * s, Color.White, 14, 9);
-        }
-
-        var dark = Lerp(Rgb(48, 116, 70), Rgb(60, 124, 70), Rand(seedX, seedY, 9));
-        var light = Lerp(Rgb(128, 196, 98), Rgb(146, 204, 96), Rand(seedX, seedY, 10));
-        var core = center - new Vector3(0, 0.2f * s, 0);
-        canopy.MapVertices((p, n, _) =>
-        {
-            // Normals lean toward the canopy's centre-out direction: the blobs keep their silhouette but shade
-            // like one rounded crown
-            var radial = Vector3.Normalize(p - core);
-            var soft = Vector3.Normalize(Vector3.Lerp(n, radial, 0.72f));
-            float t = Math.Clamp((p.Y - (center.Y - R)) / (2f * R), 0f, 1f);
-            float inward = Math.Clamp(Vector3.Dot(n, radial), 0f, 1f);
-            var col = Lerp(dark, light, MathF.Pow(t, 0.85f) * (0.7f + 0.3f * inward));
-            return (soft, MeshBuilder.Sway(col, 0.12f + 0.25f * t));
-        });
-        white.Append(canopy, Matrix4x4.Identity);
+        int v = (int)(Rand(seedX, seedY, 3) * Variants);
+        var tree = snow ? Kept("snowpine", v, () => OpenTreeArt.Pine(v, Laden)) : Kept("pine", v, () => OpenTreeArt.Pine(v));
+        float s = 0.62f * (0.9f + Rand(seedX, seedY, 4) * 0.22f) * scale, wide = 0.94f + 0.2f * Rand(seedX, seedY, 6);
+        Lay(batches, tree, new Vector3(cx, y0 - 0.03f, cz), new Vector3(s * wide, s, s * wide), Rand(seedX, seedY, 5) * MathF.Tau, (0.92f + 0.16f * Rand(seedX, seedY, 7)) * Lighter);
     }
 
-    /// <summary>A boulder: a squat rounded mass with a smaller one against it, shaded from a dark foot to a pale top.</summary>
-    public static void Rock(MeshBuilder b, float cx, float cz, float size, int seed, Color? footColor = null, Color? bodyColor = null, Color? topColor = null)
+    /// <summary>A broad-leaved tree: a bending trunk, boughs and a crown of leaves, about 3.1 units tall at size one.</summary>
+    public static void Round(MeshBatches batches, float cx, float cz, int seedX, int seedY, float scale = 1f, float y0 = 0f)
     {
-        var foot = footColor ?? Rgb(98, 96, 112);
-        var body = bodyColor ?? Rgb(146, 142, 148);
-        var top = topColor ?? Rgb(196, 192, 190);
-        Color Tone(int ring, int rings) => Lerp(ring < rings / 2 ? foot : body, ring < rings / 2 ? body : top, ring < rings / 2 ? ring / (rings / 2f) : (ring - rings / 2) / (rings / 2f));
+        int v = (int)(Rand(seedX, seedY, 3) * Variants);
+        var tree = Kept("broadleaf", v, () => OpenTreeArt.Broadleaf(v));
+        float s = 0.68f * (0.9f + Rand(seedX, seedY, 4) * 0.22f) * scale, wide = 0.94f + 0.18f * Rand(seedX, seedY, 6);
+        Lay(batches, tree, new Vector3(cx, y0 - 0.03f, cz), new Vector3(s * wide, s, s * wide), Rand(seedX, seedY, 5) * MathF.Tau, (0.92f + 0.16f * Rand(seedX, seedY, 7)) * Lighter);
+    }
 
-        float sx = 0.9f + Rand(seed, 1, 41) * 0.3f, sz = 0.8f + Rand(seed, 2, 41) * 0.25f;
-        b.Ellipsoid(new Vector3(cx, 0.36f * size, cz), new Vector3(0.62f * sx, 0.5f, 0.56f * sz) * size, i => Tone(i, 8), 14, 8);
+    // ------------------------------------------------------------------ undergrowth
+
+    /// <summary>
+    /// A bush about as tall as <paramref name="size"/> and twice as wide: a shrub of leaves with a smaller one leaning out on
+    /// each side; of a <paramref name="kind"/> (plain, in flower, gorse, under snow).
+    /// </summary>
+    public static void Bush(MeshBatches batches, Vector3 at, float size, int seed, OpenClutterKind kind = OpenClutterKind.Bush, float shade = Lighter)
+    {
+        var shrub = Clutter(kind);
+        float turn = Rand(seed, 0, 31) * MathF.Tau;
+        Lay(batches, shrub, at, new Vector3(1.35f, 1.28f, 1.35f) * size, turn, (0.96f + 0.1f * Rand(seed, 1, 31)) * shade);
+        for (int k = 0; k < 2; k++)
+        {
+            float side = k == 0 ? -1f : 1f, s = (0.74f + 0.26f * Rand(seed, k, 33)) * size;
+            Lay(batches, shrub, at + new Vector3(side * (0.55f + 0.14f * Rand(seed, k, 32)) * size, 0, (Rand(seed, k, 34) - 0.35f) * 0.5f * size), new Vector3(s, s, s), turn + 1.9f * (k + 1), (0.9f + 0.18f * Rand(seed, k, 35)) * shade);
+        }
+    }
+
+    /// <summary>A single piece of undergrowth of a kind (a fern, reeds, an agave, dune grass, a shrub), at a size of its own.</summary>
+    public static void Piece(MeshBatches batches, OpenClutterKind kind, float x, float z, float size, int seed, float y = 0f) =>
+        Lay(batches, Clutter(kind), new Vector3(x, y, z), new Vector3(size), Rand(seed, 2, 36) * MathF.Tau, (0.92f + 0.16f * Rand(seed, 3, 36)) * Lighter);
+
+    /// <summary>A fallen log of <paramref name="length"/>, turned <paramref name="yaw"/> radians, moss along its back.</summary>
+    public static void Log(MeshBatches batches, Vector3 at, float length, float radius, float yaw) =>
+        Lay(batches, Clutter(OpenClutterKind.Log), at, new Vector3(length / 1.7f, radius / 0.18f, radius / 0.18f), yaw, Lighter);
+
+    /// <summary>A troop of mushrooms, <paramref name="size"/> about how tall the tallest stands.</summary>
+    public static void Mushroom(MeshBatches batches, Vector3 at, float size) =>
+        Lay(batches, Clutter(OpenClutterKind.Mushrooms), at, new Vector3(size * 3.4f), at.X * 3.1f + at.Z);
+
+    // ------------------------------------------------------------------ stones and grass
+
+    /// <summary>A boulder with two smaller stones fallen off it, dark at its foot and pale on top (<see cref="StageLand.Boulder"/>).</summary>
+    public static void Rock(MeshBuilder b, float cx, float cz, float size, int seed, Color? footColor = null, Color? bodyColor = null, Color? topColor = null, Color? grown = null)
+    {
+        Color foot = footColor ?? Rgb(98, 96, 104), body = bodyColor ?? Rgb(146, 142, 142), top = topColor ?? Rgb(196, 192, 184);
+        // (moss on the stones of a green place)
+        var over = grown ?? (footColor == null ? Rgb(112, 158, 78) : null);
+        StageLand.Boulder(b, new Vector3(cx, 0, cz), size * 1.35f, seed, foot, body, top, over);
         float side = Rand(seed, 3, 41) < 0.5f ? -1f : 1f;
-        b.Ellipsoid(new Vector3(cx + side * 0.6f * size, 0.16f * size, cz + 0.22f * size), new Vector3(0.3f, 0.24f, 0.28f) * size, i => Tone(i, 6), 12, 6);
+        StageLand.Boulder(b, new Vector3(cx + side * 0.86f * size, 0, cz + 0.30f * size), size * (0.42f + 0.2f * Rand(seed, 4, 41)), seed + 57, foot, body, top, over);
+        StageLand.Boulder(b, new Vector3(cx - side * 0.62f * size, 0, cz + 0.62f * size), size * (0.20f + 0.14f * Rand(seed, 5, 41)), seed + 91, foot, body, top, over);
     }
 
-    /// <summary>A tuft of curved grass blades, dark at the root and light at the tips, swaying in the wind.</summary>
-    public static void Tuft(MeshBuilder b, float cx, float cz, float width, float height, int seed, Color? rootColor = null, Color? tipColor = null)
+    /// <summary>
+    /// A tuft of grass: eleven broad blades leaning out of one foot, dark at the root and light at the tips, swaying in the
+    /// wind; with a <paramref name="flower"/> (<see cref="OpenTreeArt.FlowerOf"/>, none under nought) four blossoms over them.
+    /// </summary>
+    public static void Tuft(MeshBuilder b, float cx, float cz, float width, float height, int seed, Color? rootColor = null, Color? tipColor = null, int flower = -1, float y = 0f)
     {
-        var root = rootColor ?? Rgb(78, 150, 74);
-        var tip = tipColor ?? Rgb(160, 214, 112);
-        var normal = Vector3.Normalize(new Vector3(0, 0.9f, 0.44f));
-        int blades = 7;
-        for (int i = 0; i < blades; i++)
+        Color root = rootColor ?? Rgb(78, 150, 74), tip = tipColor ?? Rgb(160, 214, 112);
+        const int shapes = 8;
+        int v = (int)(Rand(seed, 6, 37) * shapes);
+        string key = $"tuft {root.R},{root.G},{root.B} {tip.R},{tip.G},{tip.B} {flower}";
+        var tuft = Kept(key, v, () => { var made = new MeshBuilder(); OpenTreeArt.Tuft(made, 40 + v, root, tip, flower); return made; });
+        float s = width / 0.52f, h = height / 0.27f;
+        b.AppendLaid(tuft, Matrix4x4.CreateScale(s, flower < 0 ? h : MathF.Min(h, s * 1.2f), s) * Matrix4x4.CreateRotationY(Rand(seed, 7, 37) * MathF.Tau) * Matrix4x4.CreateTranslation(cx, y, cz), 0f, 0.93f + 0.14f * Rand(seed, 8, 37));
+    }
+
+    /// <summary>
+    /// A wild flower as a stage shows one, large enough to be told across the field: three stems, each with a blossom of six petals
+    /// round its heart, turned up and toward the lens (<see cref="OpenTreeArt.FlowerOf"/> for its kind's colours).
+    /// </summary>
+    public static void Flower(MeshBuilder b, float cx, float cz, float size, int seed, int kind)
+    {
+        var (petal, heart) = OpenTreeArt.FlowerOf(kind);
+        var stem = Rgb(92, 160, 78);
+        for (int i = 0; i < 3; i++)
         {
-            float a = (i + Rand(seed, i, 31) * 0.6f) * MathF.Tau / blades;
-            var dir = new Vector3(MathF.Cos(a), 0, MathF.Sin(a) * 0.6f);
-            float h = height * (0.6f + Rand(seed, i, 32) * 0.4f);
-            float lean = width * (0.25f + Rand(seed, i, 33) * 0.3f);
-            float bw = width * 0.09f;
-            var side = new Vector3(-dir.Z, 0, dir.X) * bw;
-            var basePt = new Vector3(cx, 0, cz) + dir * width * 0.1f;
-            var mid = basePt + dir * lean * 0.35f + new Vector3(0, h * 0.55f, 0);
-            var top = basePt + dir * lean + new Vector3(0, h, 0);
-            var midCol = Lerp(root, tip, 0.55f);
-            b.Tri(basePt - side, basePt + side, mid + side * 0.6f, default, default, default, normal, normal, normal,
-                root, root, MeshBuilder.Sway(midCol, 0.4f));
-            b.Tri(basePt - side, mid + side * 0.6f, mid - side * 0.6f, default, default, default, normal, normal, normal,
-                root, MeshBuilder.Sway(midCol, 0.4f), MeshBuilder.Sway(midCol, 0.4f));
-            b.Tri(mid - side * 0.6f, mid + side * 0.6f, top, default, default, default, normal, normal, normal,
-                MeshBuilder.Sway(midCol, 0.4f), MeshBuilder.Sway(midCol, 0.4f), MeshBuilder.Sway(tip, 1f));
+            float a = i * 2.1f + Rand(seed, i, 51) * 1.6f, out1 = (0.05f + 0.16f * Rand(seed, i, 52)) * size * 2.2f, h = (0.62f + 0.55f * Rand(seed, i, 53)) * size;
+            var foot = new Vector3(cx + MathF.Cos(a) * out1 * 0.4f, 0, cz + MathF.Sin(a) * out1 * 0.4f);
+            var head = new Vector3(cx + MathF.Cos(a) * out1, h, cz + MathF.Sin(a) * out1);
+            var w = new Vector3(0.018f * size, 0, 0);
+            var top = MeshBuilder.Sway(stem, 0.5f);
+            b.Tri(foot - w, foot + w, head, default, default, default, Vector3.UnitY, Vector3.UnitY, Vector3.UnitY, stem, stem, top);
+            // The blossom's face
+            var n = Vector3.Normalize(new Vector3((Rand(seed, i, 54) - 0.5f) * 0.9f, 0.75f, 0.75f));
+            var x = Vector3.Normalize(Vector3.Cross(Vector3.UnitY, n)); var y = Vector3.Cross(n, x);
+            float r = (0.15f + 0.05f * Rand(seed, i, 55)) * size;
+            Color p0 = MeshBuilder.Sway(MeshBuilder.Scale(petal, 0.80f), 0.5f), p1 = MeshBuilder.Sway(petal, 0.5f), c = MeshBuilder.Sway(heart, 0.5f);
+            var lit = Vector3.Normalize(n + Vector3.UnitY);
+            for (int k = 0; k < 6; k++)
+            {
+                float t = k * MathF.Tau / 6f + a;
+                Vector3 way = x * MathF.Cos(t) + y * MathF.Sin(t), side = -x * MathF.Sin(t) + y * MathF.Cos(t);
+                Vector3 l = head + way * r * 0.62f - side * r * 0.32f, q = head + way * r * 0.62f + side * r * 0.32f, tip = head + way * r + n * r * 0.12f;
+                b.Tri(head, l, q, default, default, default, lit, lit, lit, p0, p1, p1);
+                b.Tri(l, tip, q, default, default, default, lit, lit, lit, p1, p1, p1);
+                Vector3 h0 = head + n * 0.012f * size + way * r * 0.26f, h1 = head + n * 0.012f * size + (x * MathF.Cos(t + MathF.Tau / 6f) + y * MathF.Sin(t + MathF.Tau / 6f)) * r * 0.26f;
+                b.Tri(head + n * r * 0.16f, h0, h1, default, default, default, lit, lit, lit, c, c, c);
+            }
         }
     }
 }

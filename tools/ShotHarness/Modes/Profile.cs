@@ -486,6 +486,8 @@ partial class Harness
             MesagozaProfile();
             // Galar's Wild Area and Motostoke on their open map, when SHOTS_ONLY names them (galar)
             GalarProfile();
+            // Any place of the open maps, where PROFILE_AT names some
+            OpenPlacesProfile();
             // A grown region's crowd of thirty as live rigs and impostors (plan 30 · FM3), when SHOTS_ONLY names it
             FreeWalkCrowdProfile();
             // The Lumiose era's busiest Wild Zone with its Pokémon in sight (plan 23 · Z22, second part), when SHOTS_ONLY names it

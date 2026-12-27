@@ -355,6 +355,28 @@ partial class Harness
         game.Place(stood, x, y, facing);
     }
 
+    /// <summary>
+    /// `profile`'s scenes of any place of the open maps, by day: PROFILE_AT=Kitakami:den_back,Carpathia:mine_hall (an open
+    /// map and a marker of it each), so a cave with its lights or a wall of cliffs is weighed where it is. Each is named
+    /// "place &lt;map&gt; &lt;marker&gt;" (SHOTS_ONLY=place for these alone); the player is put back where they stood afterwards.
+    /// </summary>
+    void OpenPlacesProfile()
+    {
+        var places = (Environment.GetEnvironmentVariable("PROFILE_AT") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);
+        if (places.Length == 0) return;
+        var (stood, x, y, facing) = (game.Map, game.Player.GridX, game.Player.GridY, game.Player.Facing);
+        game.OpenWeather = null;
+        foreach (string place in places)
+        {
+            string[] words = place.Split(':');
+            if (words.Length != 2 || engine.OpenMapNamed(words[0]) is not { } open || open.Marker(words[1]) is not { } marker) { Console.WriteLine($"!! no place {place} to time"); continue; }
+            PutInOpenMap(open, marker.Pos, marker.Yaw);
+            Profile($"place {words[0]} {words[1]}");
+            TellProfiledFigures($"place {words[0]} {words[1]}");
+        }
+        game.Place(stood, x, y, facing);
+    }
+
     /// <summary>What the scene just timed drew of its figures and buildings, printed under its line.</summary>
     void TellProfiledFigures(string label)
     {
@@ -362,6 +384,7 @@ partial class Harness
         var p = renderer.Figures;
         Console.WriteLine($"    {label}: figures {game.OpenFigures.Count}, {p.Live} live ({p.OffView} out of view), {p.Impostors} impostors; "
             + $"buildings {renderer.Buildings.Buildings} ({renderer.Buildings.Triangles} triangles); shadow triangles {string.Join(", ", renderer.ShadowTriangles)}");
+        Console.WriteLine($"    {label}: the houses' triangles: {renderer.Buildings.Census()}");
     }
 
     /// <summary>

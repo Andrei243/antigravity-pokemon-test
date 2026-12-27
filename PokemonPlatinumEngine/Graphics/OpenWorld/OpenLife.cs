@@ -10,7 +10,7 @@ namespace PokemonPlatinumEngine.Graphics.OpenWorld;
 
 /// <summary>What the air of an open map is like in a frame, as <see cref="OpenLife"/> needs it: where the camera is, the frame's clock, the hour, the weather, how far under rock, and the season's say.</summary>
 internal readonly record struct OpenAir(Vector3 Eye, double Time, float Hour, FieldWeather Weather, float CaveShare, bool Flowers, bool Winter,
-    Vector3 Forward = default);
+    Vector3 Forward = default, Vector3 Motes = default);
 
 /// <summary>
 /// What lives in the open world's air (style guide, "Open world", "Life in the air"): butterflies over the grass, birds
@@ -91,6 +91,7 @@ internal static class OpenLife
         dots.Clear();
         glow.Clear();
         float open = 1f - Math.Clamp(air.CaveShare, 0f, 1f);
+        if (open < 0.99f && air.Motes != default) MotesUnderRock(air, 1f - open, glow);
         if (open <= 0.01f) return;
         // A fire is lit whatever falls: the chimneys smoke at every hour and in every weather
         if (chimneys != null) ChimneySmoke(air, open, chimneys, dots);
@@ -150,6 +151,35 @@ internal static class OpenLife
     private static Color Faded(Color c, float share) => new(c.R, c.G, c.B, (byte)Math.Clamp(c.A * share, 0f, 255f));
 
     private static float Shown(float distance, float reach, float fade) => Smooth((reach - distance) / fade);
+
+    // ------------------------------------------------------------------ motes under rock
+
+    /// <summary>The motes in a cave's air: the box each has to itself, how far from the camera they are seen, and over how many metres they fade.</summary>
+    public const float MoteSquare = 2.4f, MoteReach = 13f, MoteFade = 5f;
+
+    // Dust that catches the cave's own light: a mote to a box of the air, wandering in it, each breathing in its own time
+    private static void MotesUnderRock(in OpenAir air, float share, List<WeatherPiece> into)
+    {
+        int n = (int)MathF.Ceiling(MoteReach / MoteSquare);
+        int x0 = (int)MathF.Floor(air.Eye.X / MoteSquare), y0 = (int)MathF.Floor(air.Eye.Y / MoteSquare), z0 = (int)MathF.Floor(air.Eye.Z / MoteSquare);
+        for (int y = y0 - 1; y <= y0 + 1; y++)
+            for (int z = z0 - n; z <= z0 + n; z++)
+                for (int x = x0 - n; x <= x0 + n; x++)
+                {
+                    uint h = SplitMix.Mix(SplitMix.Mix(0x9E3779B9u, (uint)x, (uint)z), (uint)y, 0x4Du);
+                    if ((h & 0xFF) >= 150) continue;
+                    var at = new Vector3(
+                        (x + 0.5f + 0.42f * MathF.Sin(Turned(air.Time, 0.17 + 0.13 * Unit(h, 8), Unit(h, 16) * MathF.Tau))) * MoteSquare,
+                        (y + 0.5f + 0.42f * MathF.Sin(Turned(air.Time, 0.11 + 0.10 * Unit(h, 16), Unit(h, 24) * MathF.Tau))) * MoteSquare,
+                        (z + 0.5f + 0.42f * MathF.Cos(Turned(air.Time, 0.15 + 0.12 * Unit(h, 24), Unit(h, 8) * MathF.Tau))) * MoteSquare);
+                    float away = Vector3.Distance(at, air.Eye);
+                    float shown = Shown(away, MoteReach, MoteFade) * Smooth((away - Nearest) / 1.5f) * share;
+                    if (shown <= 0.02f || !Faces(air, at.X, at.Z, 0.5f)) continue;
+                    float breath = 0.55f + 0.45f * MathF.Sin(Turned(air.Time, 0.9 + 0.8 * Unit(h, 12), Unit(h, 20) * MathF.Tau));
+                    byte a = (byte)(150f * shown * breath);
+                    into.Add(new WeatherPiece(at, at, 0.035f + 0.030f * Unit(h, 4), new Color((byte)(255f * MathF.Min(1f, air.Motes.X)), (byte)(255f * MathF.Min(1f, air.Motes.Y)), (byte)(255f * MathF.Min(1f, air.Motes.Z)), a), 0f));
+                }
+    }
 
     // ------------------------------------------------------------------ butterflies
 

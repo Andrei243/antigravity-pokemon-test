@@ -336,7 +336,17 @@ class Kit:
             if p["glow"]:
                 glowing.append((sum(len(fs) for fs in Fs[:-1]), len(p["F"]), p["glow"]))
             Cs.append(np.asarray(p["color"], float) if np.ndim(p["color"]) == 2 else np.tile(p["color"], (k, 1)))      # one colour, or one a point
-            if p["bone"] == "under":
+            if p["bone"] == "laid" and under is not None:
+                # Sewn on the piece: it goes as the cloth round about each of its points does, taken smoothly, so its
+                # edges stay straight where the cloth's own weights change from a point to the next
+                w = np.empty((k, nb))
+                for i, v in enumerate(p["V"]):
+                    d = np.sqrt(((under[0] - v) ** 2).sum(1)); q = np.exp(-((d - d.min()) / 0.014) ** 2)
+                    w[i] = (under[2] * q[:, None]).sum(0) / q.sum()
+            elif p["bone"] == "laid":
+                # (taken out of its garment to be a piece of its own, with nothing under it: the bone it was given at first)
+                w = np.zeros((k, nb)); w[:, bi[p["was"]]] = 1
+            elif p["bone"] == "under":
                 # It lies on the piece named as the surface and goes as that does: the nearest point's own weights
                 w = np.array([under[2][np.argmin(((under[0] - v) ** 2).sum(1))] for v in p["V"]])
             elif callable(p["bone"]):

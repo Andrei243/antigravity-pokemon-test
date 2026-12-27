@@ -73,13 +73,85 @@ public interface ICarve
     D3 Max { get; }
 }
 
+/// <summary>
+/// A carve with a flat floor and rock over it (a tunnel, a cavern): its vault alone, the floor, and how wide it is at its
+/// narrowest. Its rock is eaten by <see cref="CaveRock"/>, its floor stays the plane it is.
+/// </summary>
+public interface IHollow : ICarve
+{
+    double Vault(D3 p);
+    double Floor { get; }
+    double Across { get; }
+}
+
+/// <summary>
+/// How a cliff's rock is eaten into (style guide, "Open world", "Broken cliffs"): beds two metres to seven thick that stand back from
+/// one another, lumps and hollows, and a crevice here and there running down the face, all of it <b>out of the rock and
+/// never over the ground before it</b>. A slope that is walked, a green hillside, a face by anything that stands and rock
+/// that is climbed keep their line. A function of the place alone.
+/// </summary>
+public static class CragRock
+{
+    /// <summary>The deepest a face is ever eaten, in metres.</summary>
+    public const double Most = 2.1;
+
+    /// <summary>How deep the rock is eaten at a point of a cliff, in metres.</summary>
+    public static double Eaten(D3 p)
+    {
+        // The beds, thin ones and thick ones (some two metres to seven): each stands back by a share of its own, which
+        // changes along the wall, with a narrow slope between two
+        double s = p.Y / 2.9 + 0.9 * Noise.Smooth(p.Y / 6.5, (p.X + p.Z) / 60, 7302) + 1.6 * Noise.Smooth(p.X / 19, p.Z / 19, 7301);
+        double bed = Math.Floor(s), t = s - bed;
+        double Back(double k) => Noise.SmoothStep(0.30, 0.72, Noise.Smooth(p.X / 8.5 + k * 3.7, p.Z / 8.5 - k * 5.3, unchecked(7311 + (int)k * 101)));
+        double beds = Back(bed) + (Back(bed + 1) - Back(bed)) * Noise.SmoothStep(0.72, 0.98, t);
+        double lump = Noise.SmoothStep(0.32, 0.72, Noise.Smooth3(p.X / 4.3, p.Y / 3.4, p.Z / 4.3, 7321));
+        // Crevices: the narrow valley of a noise that hardly changes with the height
+        double line = Math.Abs(Noise.Smooth3(p.X / 6.4, p.Y / 26, p.Z / 6.4, 7331) - 0.5) * 2;
+        double crevice = 1 - Noise.SmoothStep(0.02, 0.20, line);
+        return 0.70 * beds + 0.55 * lump + 0.85 * crevice;
+    }
+}
+
+/// <summary>
+/// How a cave's rock is eaten into (style guide, "Open world", "Caves"): lumps some metres wide, beds that stand back
+/// from one another, chips, and here and there a niche, all of them <b>out of the rock and never into the way</b>, so
+/// whatever stands, walks or hangs in a cave stands as it did. Little at the floor, whole at a man's height. A function of
+/// the place alone.
+/// </summary>
+public static class CaveRock
+{
+    /// <summary>The deepest the rock is ever eaten, in metres.</summary>
+    public const double Most = 2.7;
+
+    /// <summary>The share of the rock between a cave and the open air that may be eaten: what is thin stays.</summary>
+    public const double OfTheRock = 0.32;
+
+    public static double Eaten(D3 p, double floor)
+    {
+        double lump = Noise.SmoothStep(0.30, 0.70, Noise.Smooth3(p.X / 3.1, p.Y / 2.2, p.Z / 3.1, 7101));
+        double chip = Noise.Smooth3(p.X / 1.15, p.Y / 1.0, p.Z / 1.15, 7102);
+        // Beds a metre and a bit thick, leaning and wandering: each stands back from its neighbours by its own measure
+        double bed = p.Y / 1.25 + 1.6 * Noise.Smooth(p.X / 11, p.Z / 11, 7103) + 0.35 * Noise.Smooth(p.X / 2.7, p.Z / 2.7, 7104);
+        int which = (int)Math.Floor(bed);
+        double in_ = bed - which, own = Noise.Hash01(which, 5, 7105);
+        double back = own * Noise.SmoothStep(0, 0.22, in_) * (1 - Noise.SmoothStep(0.80, 1, in_));
+        double niche = Noise.SmoothStep(0.60, 0.84, Noise.Smooth3(p.X / 6.2, p.Y / 3.4, p.Z / 6.2, 7106));
+        double eaten = 0.75 * lump + 0.25 * chip + 0.50 * back + 1.20 * niche;
+        return eaten * (0.35 + 0.65 * Noise.SmoothStep(0.1, 1.5, p.Y - floor));
+    }
+}
+
 /// <summary>A tunnel: a chain of capsules along a line, its round vault cut off by a flat floor (none below <see cref="NoFloor"/>).</summary>
-public sealed record Tunnel(D3[] Line, double Radius, double Floor) : ICarve
+public sealed record Tunnel(D3[] Line, double Radius, double Floor) : IHollow
 {
     /// <summary>A floor nothing reaches: a chain with none (a rock bridge, an arch).</summary>
     public const double NoFloor = -1e6;
 
-    public double Distance(D3 p)
+    public double Distance(D3 p) => Math.Max(Vault(p), Floor - p.Y);
+
+    public double Across => Radius;
+
+    public double Vault(D3 p)
     {
         double best = double.MaxValue;
         for (int s = 0; s + 1 < Line.Length; s++)
@@ -89,7 +161,7 @@ public sealed record Tunnel(D3[] Line, double Radius, double Floor) : ICarve
             best = Math.Min(best, (p - (a + ab * t)).Length);
         }
         if (Line.Length == 1) best = (p - Line[0]).Length;
-        return Math.Max(best - Radius, Floor - p.Y);
+        return best - Radius;
     }
 
     public D3 Min => new(Line.Min(p => p.X) - Radius, Math.Max(Floor, Line.Min(p => p.Y) - Radius), Line.Min(p => p.Z) - Radius);
@@ -97,16 +169,19 @@ public sealed record Tunnel(D3[] Line, double Radius, double Floor) : ICarve
 }
 
 /// <summary>A cavern: an ellipsoid of air with a flat floor (none below <see cref="Tunnel.NoFloor"/>).</summary>
-public sealed record Cavern(D3 Centre, D3 Radii, double Floor) : ICarve
+public sealed record Cavern(D3 Centre, D3 Radii, double Floor) : IHollow
 {
-    public double Distance(D3 p)
+    public double Distance(D3 p) => Math.Max(Vault(p), Floor - p.Y);
+
+    public double Across => Math.Min(Radii.X, Math.Min(Radii.Y, Radii.Z));
+
+    public double Vault(D3 p)
     {
         var d = p - Centre;
         var q = new D3(d.X / Radii.X, d.Y / Radii.Y, d.Z / Radii.Z);
         var q2 = new D3(d.X / (Radii.X * Radii.X), d.Y / (Radii.Y * Radii.Y), d.Z / (Radii.Z * Radii.Z));
         double k0 = q.Length, k1 = q2.Length;
-        double ell = k1 < 1e-12 ? -Math.Min(Radii.X, Math.Min(Radii.Y, Radii.Z)) : k0 * (k0 - 1) / k1;
-        return Math.Max(ell, Floor - p.Y);
+        return k1 < 1e-12 ? -Math.Min(Radii.X, Math.Min(Radii.Y, Radii.Z)) : k0 * (k0 - 1) / k1;
     }
 
     public D3 Min => new(Centre.X - Radii.X, Math.Max(Floor, Centre.Y - Radii.Y), Centre.Z - Radii.Z);
@@ -214,14 +289,90 @@ public sealed class TerrainWorld
         return (h, Math.Sqrt(1 + gx * gx + gz * gz));
     }
 
+    /// <summary>
+    /// The land's own distance at a point of a column whose height and slope are known: above nought is air. A cliff of a
+    /// region with wild land has its rock eaten (<see cref="CragRock"/>); every other slope is the height's alone.
+    /// <paramref name="behind"/> is <see cref="Behind"/> of the column, for whoever asks many points of one.
+    /// </summary>
+    public double Open(D3 p, double height, double norm, scoped ReadOnlySpan<double> behind = default)
+    {
+        double open = (p.Y - height) / norm;
+        if (Wilds == null || norm < 1.7 || open > 0.3 || open < -CragRock.Most - 0.3) return open;
+        double steep = Noise.SmoothStep(1.7, 2.7, norm);
+        double free = Noise.SmoothStep(2, 6, Wilds.FromThings(p.X, p.Z)) * (1 - Noise.SmoothStep(0.2, 0.6, Wilds.Hillside(p.X, p.Z)));
+        if (free <= 0) return open;
+        // (rock with nothing behind it, a spire's neck or a blade of a crest, would be eaten through from both sides and
+        // leave its top hanging in the air: it keeps its line, and so do the last metres under a rim)
+        Span<double> own = stackalloc double[BehindOf];
+        if (behind.IsEmpty) { Behind(p.X, p.Z, norm, own); behind = own; }
+        double share = 0;
+        for (int k = 0; k < Rising; k++) share += Noise.SmoothStep(-0.5, 2.5, behind[k] - p.Y);
+        double held = Noise.SmoothStep(0.45, 0.95, share / Rising);
+        // (nor under its own foot: a wall eaten a metre back, asked by the height alone, was eaten as deep as it is steep, and a
+        // slit ran down behind the ground at its foot)
+        double foot = Math.Min(behind[Rising], Math.Min(behind[Rising + 1], behind[Rising + 2]));
+        held *= Noise.SmoothStep(foot + 0.1, foot + 1.1, p.Y);
+        // (nor is a cave's own wall eaten from without: its mouth's cheeks would be let through)
+        foreach (var c in Carves)
+        {
+            if (held <= 0) break;
+            const double near = 5;
+            if (p.X < c.Min.X - near || p.X > c.Max.X + near || p.Y < c.Min.Y - near || p.Y > c.Max.Y + near || p.Z < c.Min.Z - near || p.Z > c.Max.Z + near) continue;
+            held *= Noise.SmoothStep(1, near, c.Distance(p));
+        }
+        return held <= 0 ? open : open + CragRock.Eaten(p) * steep * free * held;
+    }
+
+    /// <summary>How many places <see cref="Behind"/> looks at: the nine up the slope, then three down it.</summary>
+    public const int BehindOf = Rising + 3;
+    const int Rising = 9;
+
+    /// <summary>
+    /// The land's heights behind a cliff's column: three, five and seven metres on up the slope, straight and some
+    /// thirty-five degrees to either hand. Many of them, so what they say changes little from a column to the next and no
+    /// fin is left standing where it does. Then its foot: a metre, two and three down the slope, as far as its face is ever
+    /// moved. False, and nothing written, where there is no cliff to eat.
+    /// </summary>
+    public bool Behind(double x, double z, double norm, Span<double> into)
+    {
+        if (Wilds == null || norm < 1.7) return false;
+        const double e = 1.5, cos = 0.8191520442889918, sin = 0.573576436351046;
+        double gx = Height(x + e, z) - Height(x - e, z), gz = Height(x, z + e) - Height(x, z - e);
+        double steep = Math.Max(1e-6, Math.Sqrt(gx * gx + gz * gz));
+        (gx, gz) = (gx / steep, gz / steep);
+        for (int k = 0; k < 3; k++)
+        {
+            double far = 3 + 2 * k;
+            into[k * 3] = Height(x + gx * far, z + gz * far);
+            into[k * 3 + 1] = Height(x + (gx * cos - gz * sin) * far, z + (gz * cos + gx * sin) * far);
+            into[k * 3 + 2] = Height(x + (gx * cos + gz * sin) * far, z + (gz * cos - gx * sin) * far);
+        }
+        for (int k = 0; k < 3; k++) into[Rising + k] = Height(x - gx * (k + 1), z - gz * (k + 1));
+        return true;
+    }
+
     /// <summary>The land's signed distance: above nought is air.</summary>
     public double Field(D3 p)
     {
         var (h, norm) = Column(p.X, p.Z);
-        double f = (p.Y - h) / norm;
-        foreach (var c in Carves) f = Math.Max(f, -c.Distance(p));
+        double open = (p.Y - h) / norm, f = Open(p, h, norm);
+        foreach (var c in Carves) f = Math.Max(f, -Carved(c, p, open));
         foreach (var a in Additions) f = Math.Min(f, a.Distance(p));
         return f;
+    }
+
+    /// <summary>
+    /// A carve's signed distance with its rock eaten (<see cref="CaveRock"/>) where it is a hollow under rock:
+    /// <paramref name="open"/> is the land's own distance there, below nought in the ground, by which a thin roof and a
+    /// mouth's lip keep their shape.
+    /// </summary>
+    public static double Carved(ICarve c, D3 p, double open)
+    {
+        if (open >= 0 || c is not IHollow { Floor: > Tunnel.NoFloor } hollow) return c.Distance(p);
+        double vault = hollow.Vault(p);
+        if (vault > -1.5 && vault < CaveRock.Most + 0.5)
+            vault -= Math.Min(CaveRock.Eaten(p, hollow.Floor) * Math.Min(1, hollow.Across / 3.5), CaveRock.OfTheRock * -open);
+        return Math.Max(vault, hollow.Floor - p.Y);
     }
 
     public (double X, double Z) ChunkOrigin(int cx, int cz) => (MinX + cx * ChunkSize, MinZ + cz * ChunkSize);
@@ -244,7 +395,10 @@ public sealed class TerrainWorld
         bool walkable = n.Y >= WalkableY;
         // Under the land's own surface by more than a step: inside a carve (a tunnel, a cavern, a cutting), painted only
         // by a paint that says so
-        if (p.Y < Height(p.X, p.Z) - 0.8)
+        var (over, slope) = Column(p.X, p.Z);
+        // (a cliff's own eaten rock lies under that too, and is the open air's all the same)
+        bool eaten = Wilds != null && slope > 1.7 && (p.Y - over) / slope > -CragRock.Most - 0.3 && !Carves.Any(c => c.Distance(p) < CaveRock.Most + 0.5);
+        if (p.Y < over - 0.8 && !eaten)
         {
             foreach (var paint in Paint)
                 if (paint.Underground && paint.Holds(p, walkable)) return paint.Cover;
@@ -264,17 +418,24 @@ public sealed class TerrainWorld
                 if (Wilds != null && !walkable && (n.Y < 0.55 || paint.Cover != Cover.Snow) && paint.Cover is not (Cover.ClimbableRock or Cover.Rock or Cover.RockDark)) { bare = paint.Cover is Cover.Sand or Cover.Snow; break; }
                 return paint.Cover;
             }
+        // Snow and the pale grass of the heights begin where they may, never along a ruled line: their height wanders by some
+        // four metres over the land, and frays
+        double lift = (Noise.Smooth(p.X / 26, p.Z / 26, 5205) - 0.5) * 8 + wx * 3.2 + fx * 1.4;
+        // Grass runs up a bank and stops where it can: the border of a bare face is ragged, a lean of some nine degrees wide
+        if (!walkable && !bare && n.Y >= WalkableY - 0.115 && (WaterAt(p.X, p.Z) is not { } sea || p.Y > sea + 1.5)
+            && n.Y > WalkableY - 0.02 - 0.17 * Noise.Smooth(p.X / 3.4, p.Z / 3.4 + p.Y / 5, 5206) * (0.55 + 0.9 * (fz + 0.5)))
+            return p.Y + lift > SnowAbove ? Cover.Snow : p.Y + lift > HighlandAbove ? Cover.Highland : Cover.GrassDeep;
         // A hillside of the wild is green up to sixty degrees (style guide, "Wild land"), but over sand
         if (!walkable && !bare && n.Y >= 0.5 && Wilds != null && Wilds.Hillside(p.X, p.Z) > 0.35)
-            return p.Y > SnowAbove ? Cover.Snow : p.Y > HighlandAbove ? Cover.Highland : Noise.Smooth(p.X / 6, p.Z / 6, 32) > 0.6 ? Cover.Grass : Cover.GrassDeep;
+            return p.Y + lift > SnowAbove ? Cover.Snow : p.Y + lift > HighlandAbove ? Cover.Highland : Noise.Smooth(p.X / 6, p.Z / 6, 32) > 0.6 ? Cover.Grass : Cover.GrassDeep;
         if (!walkable) return n.Y < 0.45 ? Cover.RockDark : Cover.Rock;
         foreach (var road in Roads)
             if (road.DistanceXZ(pathX, pathZ) < road.HalfWidth) return Cover.Path;
         foreach (var road in GradedRoads)
             if (road.Surface == Cover.Paving ? road.Covers(p.X, p.Z) : road.Covers(pathX, pathZ)) return road.Surface;
         if (Water.Count > 0 && WaterAt(p.X, p.Z) is { } level && p.Y < level + Shore) return p.Y < level - 1 ? Cover.Mud : Cover.Sand;
-        if (p.Y > SnowAbove) return Cover.Snow;
-        if (p.Y > HighlandAbove) return Cover.Highland;
+        if (p.Y + lift > SnowAbove) return Cover.Snow;
+        if (p.Y + lift > HighlandAbove) return Cover.Highland;
         if (n.Y < 0.9) return Cover.GrassDeep;
         // Patches a few metres wide, one step lighter (the field's lawn recipe, here by vertex): blobs of a smooth noise
         return Noise.Smooth(p.X / 7, p.Z / 7, 31) > 0.66 ? Cover.GrassLight : Cover.Grass;

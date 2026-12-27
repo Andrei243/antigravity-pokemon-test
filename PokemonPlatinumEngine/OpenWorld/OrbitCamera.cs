@@ -415,17 +415,23 @@ public sealed class OpenUnderRock
     public const double Aside = 7;
 
     /// <summary>
-    /// Whether a point is under rock: a ray straight up from it meets the land within <see cref="Reach"/>, and so do the
-    /// rays <see cref="Aside"/> metres to three of its four sides at least. A rock arch over a road is no cave.
+    /// How far up those four look, in metres: beside a narrow passage they begin inside the rock, whose top may be a whole
+    /// mountain higher (found 2026-12-27: Alfornada's cavern, under ninety metres of it, was lit as the open air).
+    /// </summary>
+    public const double AsideReach = 600;
+
+    /// <summary>
+    /// Whether a point is under rock: a ray straight up from it meets the land within <see cref="Reach"/>, and the rays
+    /// <see cref="Aside"/> metres to three of its four sides at least meet it too (<see cref="AsideReach"/>). A rock arch over a road is no cave.
     /// </summary>
     public static bool Overhead(OpenGround? ground, OpenVec point)
     {
         if (ground == null || !ground.HasAnything) return false;
-        bool Roofed(double dx, double dz) => ground.Raycast(new OpenVec(point.X + dx, point.Y, point.Z + dz), new OpenVec(0, 1, 0), Reach) != null;
-        if (!Roofed(0, 0)) return false;
+        bool Roofed(double dx, double dz, double reach) => ground.Raycast(new OpenVec(point.X + dx, point.Y, point.Z + dz), new OpenVec(0, 1, 0), reach) != null;
+        if (!Roofed(0, 0, Reach)) return false;
         int open = 0;
         foreach (var (dx, dz) in new[] { (Aside, 0.0), (-Aside, 0.0), (0.0, Aside), (0.0, -Aside) })
-            if (!Roofed(dx, dz) && ++open > 1) return false;
+            if (!Roofed(dx, dz, AsideReach) && ++open > 1) return false;
         return true;
     }
 }

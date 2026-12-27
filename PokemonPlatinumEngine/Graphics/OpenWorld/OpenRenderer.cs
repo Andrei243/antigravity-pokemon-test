@@ -192,9 +192,11 @@ internal sealed class OpenRenderer
         weather = scene.Weather;
         time = scene.Time;
         CaveShare = scene.CaveShare;
+        // The cave the player is in, kept while they come out of it
+        if (scene.CaveShare > 0.02f || cave == null) cave = OpenCaves.LookOf(OpenCaves.At(scene.Map, scene.Feet + new Vector3(0, 1f, 0)));
         // A place's own light (plan 33 · GL6: Spikemuth's night, the Darkest Day) over the hour's, before the weather
         // and a season's light after the weather's, as the grid's (plan 46 · CP16; none is the rig itself)
-        var rig = OpenLook.UnderRock(ArtLook.Seasoned(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare);
+        var rig = OpenLook.UnderRock(ArtLook.Seasoned(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare, cave);
         // (a guest's light falls on the land and the sky; people and bodies keep the hour's own)
         var bodyRig = rig;
         if (Guest != null) (bodyRig, rig) = (Guest.BodyLight(rig), Guest.Light(rig));
@@ -253,13 +255,15 @@ internal sealed class OpenRenderer
         shaders.SetCascades(lightVP, ends, texelWorld * 1.5f, new Vector3(Bias(0), Bias(1), Bias(2)),
             new Vector3(1f / cascades.SizeOf(0), 1f / cascades.SizeOf(1), 1f / cascades.SizeOf(2)), context.Quality.ShadowTaps);
         var lampAt = scene.Feet + new Vector3(0, (float)(OrbitCamera.Above + OpenLook.LampAbove), 0);
-        shaders.SetLamp(lampAt, OpenLook.LampStrength(scene.CaveShare), OpenLook.LampColour, OpenLook.LampReach);
+        shaders.SetLamp(lampAt, OpenLook.LampStrength(scene.CaveShare), cave.Lamp, OpenLook.LampReach);
+        CaveLightsOf(scene);
+        shaders.SetCave(cave, OpenLook.LampStrength(scene.CaveShare), caveLights);
         shaders.SetMirrorClip(false, 0f);
         // Lit glass after dark, as the field's (plan 32 · OW9): lamps and shops all night, homes into the evening
         shaders.SetGlow(rig.LampGlow, rig.HomeGlow, rig.GlowColor);
         // The player is lit by the light about them under rock too, as the rock round them is
         float lamp = OpenLook.LampStrength(scene.CaveShare);
-        var peopleLight = lamp > 0f ? bodyRig.Light with { SkyAmbient = bodyRig.Light.SkyAmbient + OpenLook.LampColour * (lamp * 0.6f) } : bodyRig.Light;
+        var peopleLight = lamp > 0f ? bodyRig.Light with { SkyAmbient = bodyRig.Light.SkyAmbient + cave.Lamp * (lamp * 0.6f) + CaveLightAt(scene.Feet + new Vector3(0, 1f, 0)) * (lamp * 0.7f) } : bodyRig.Light;
         fs.SetLighting(lightVP[0], peopleLight, scene.Eye, 1f / cascades.SizeOf(0));
         fs.SetCharacterStyle(shadowStrength: 1f, rimStrength: rig.Rim);
         fs.SetFog(rig.FogColor, rig.FogAmount, rig.FogNear, rig.FogFar);
@@ -515,7 +519,7 @@ internal sealed class OpenRenderer
             MeshRuns.Draw(run, depth);
             // The buildings and the near trees cast into every map (plan 32 · OW9), the people and Pokémon into the first two, as the player
             var lightCentre = camera.Target;
-            ShadowTriangles[i] += buildings.DrawDepth((min, max) => InLightBox(min, max, lightCentre, right, up, forward, radius, back), fine: i == 0);
+            ShadowTriangles[i] += buildings.DrawDepth((min, max) => InLightBox(min, max, lightCentre, right, up, forward, radius, back), fine: i == 0, far: i == OpenCascades.Count - 1);
             ShadowTriangles[i] += foliage.DrawDepth((min, max) => InLightBox(min, max, lightCentre, right, up, forward, radius, back));
             if (rigModel != null && i < 2) CharacterRenderer.Draw(context, rigModel, scene.Pose, root, CharacterPass.Depth);
             if (i < 2) DrawMount(scene, CharacterPass.Depth);
@@ -855,6 +859,44 @@ internal sealed class OpenRenderer
         return grass;
     }
 
+    private CaveLook? cave;
+    private readonly List<CaveLight> caveLights = new();
+
+    /// <summary>The lights of the cave the player is in, for the harness.</summary>
+    public int CaveLights => caveLights.Count;
+
+    // The frame's lights under rock: what is strewn there that glows, and the torches and charged stones a place stands
+    private void CaveLightsOf(OpenScene scene)
+    {
+        caveLights.Clear();
+        if (scene.CaveShare <= 0f) return;
+        var found = foliage.Lights;
+        foreach (var o in scene.Map.Monuments)
+        {
+            if (OpenCaves.LightOf(o.Kind) is not { } glow) continue;
+            const float m = OpenPos.PerMetre;
+            var at = new Vector3((o.Box.Min.X + o.Box.Max.X) / 2f / m, o.Box.Min.Y / m, (o.Box.Min.Z + o.Box.Max.Z) / 2f / m);
+            float d = Vector2.Distance(new Vector2(at.X, at.Z), new Vector2(scene.Eye.X, scene.Eye.Z));
+            if (d >= OpenCaves.LightsWithin) continue;
+            float tall = (o.Box.Max.Y - o.Box.Min.Y) / (float)m, wavers = o.Kind == OpenMonumentKind.Torch ? OpenCaves.Flicker(at, scene.Time) : 1f;
+            // (a place's own lights before what is strewn at the same distance)
+            found.Add((MathF.Max(0f, d - 6f), new CaveLight(at + new Vector3(0, MathF.Min(glow.Over, tall), 0), glow.Colour * wavers, glow.Reach)));
+        }
+        OpenCaves.Choose(found, caveLights);
+    }
+
+    // What those lights come to at a place, for whoever stands there
+    private Vector3 CaveLightAt(Vector3 at)
+    {
+        var sum = Vector3.Zero;
+        foreach (var light in caveLights)
+        {
+            float k = Math.Clamp(1f - Vector3.Distance(at, light.At) / light.Reach, 0f, 1f);
+            sum += light.Colour * (k * k);
+        }
+        return sum;
+    }
+
     /// <summary>
     /// What lives in the air (style guide, "Open world", "Life in the air"; <see cref="OpenLife"/>): butterflies,
     /// birds and seeds lit by the scene as the weather's pieces are, the fireflies' light added to it. In the scene's
@@ -865,7 +907,7 @@ internal sealed class OpenRenderer
         var look = scene.Target - scene.Eye;
         var air = new OpenAir(scene.Eye, scene.Time, scene.Hour, scene.Weather, scene.CaveShare,
             OpenSeasonLook.For(scene.Season).Flowers, scene.Season == Core.Season.Winter,
-            look.LengthSquared() > 1e-6f ? Vector3.Normalize(look) : default);
+            look.LengthSquared() > 1e-6f ? Vector3.Normalize(look) : default, scene.CaveShare > 0f ? cave?.Motes ?? default : default);
         OpenLife.Pieces(air, (x, z) => ShelterAt(scene.Map, x, z), (x, z) => WaterOver(scene.Map, x, z), lifeLit, lifeDots, lifeGlow, buildings.Chimneys,
             (x, z) => GrassAt(scene.Map, x, z), scene.Map.AirSpots);
         LifePieces = lifeLit.Count + lifeDots.Count + lifeGlow.Count;

@@ -115,14 +115,25 @@ public static class SurfaceNets
         // The land's height at every corner's column, once
         var colH = new double[cxn * czn];
         var colN = new double[cxn * czn];
+        var colB = new double[cxn * czn * TerrainWorld.BehindOf];     // (what stands behind a cliff's column)
         for (int k = 0; k < czn; k++)
             for (int i = 0; i < cxn; i++)
+            {
                 (colH[k * cxn + i], colN[k * cxn + i]) = world.Column((gi0 + i) * cell, (gk0 + k) * cell);
+                world.Behind((gi0 + i) * cell, (gk0 + k) * cell, colN[k * cxn + i], colB.AsSpan((k * cxn + i) * TerrainWorld.BehindOf, TerrainWorld.BehindOf));
+            }
 
         // How far up and down the surface can be: the heights, and any carve over the chunk
         double lo = colH.Min(), hi = colH.Max();
         double bx0 = (gi0 - 1) * cell, bx1 = (gi0 + n + 2) * cell, bz0 = (gk0 - 1) * cell, bz1 = (gk0 + n + 2) * cell;
-        foreach (var c in world.Carves.Where(c => c.Max.X >= bx0 && c.Min.X <= bx1 && c.Max.Z >= bz0 && c.Min.Z <= bz1)) lo = Math.Min(lo, c.Min.Y);
+        // (and the foot of a cliff that stands just outside: its rock is eaten back into this chunk, whose own columns are all
+        // of the top, and the chunk's net stopped under that top left a slit through the cliff with the sky in it, 2026-12-27)
+        const double Eats = CragRock.Most + 1;
+        for (double z = bz0 - Eats; z <= bz1 + Eats; z += 1)
+            for (double x = bx0 - Eats; x <= bx1 + Eats; x += 1)
+                if (x < bx0 || x > bx1 || z < bz0 || z > bz1) lo = Math.Min(lo, world.Column(x, z).Item1);
+        const double Cave = CaveRock.Most + 0.5;
+        foreach (var c in world.Carves.Where(c => c.Max.X + Cave >= bx0 && c.Min.X - Cave <= bx1 && c.Max.Z + Cave >= bz0 && c.Min.Z - Cave <= bz1)) lo = Math.Min(lo, c.Min.Y - Cave);
         // And any addition over it, whose rock may stand over the land (a sea stack) or reach under it
         foreach (var a in world.Additions.Where(a => a.Max.X >= bx0 && a.Min.X <= bx1 && a.Max.Z >= bz0 && a.Min.Z <= bz1))
         {
@@ -156,13 +167,18 @@ public static class SurfaceNets
                 for (int j = 0; j < cyn; j++)
                 {
                     double y = (j0 + j) * cell;
-                    double v = (y - h) / norm;
-                    foreach (var c in carves) v = Math.Max(v, -c.Distance(new D3(x, y, z)));
+                    double open = (y - h) / norm, v = world.Open(new D3(x, y, z), h, norm, colB.AsSpan((k * cxn + i) * TerrainWorld.BehindOf, TerrainWorld.BehindOf));
+                    foreach (var c in carves) v = Math.Max(v, -TerrainWorld.Carved(c, new D3(x, y, z), open));
                     foreach (var a in additions) v = Math.Min(v, a.Distance(new D3(x, y, z)));
                     f[Corner(i, j, k)] = v;
                 }
             }
         D3 CornerAt(int i, int j, int k) => new((gi0 + i) * cell, (j0 + j) * cell, (gk0 + k) * cell);
+        // The net's foot lies in the rock and its head in the air, everywhere, or the surface goes on past them and is cut off there
+        for (int k = 0; k < czn; k++)
+            for (int i = 0; i < cxn; i++)
+                if (f[Corner(i, 0, k)] >= 0 || f[Corner(i, ny, k)] < 0)
+                    throw new InvalidOperationException($"chunk {cx}, {cz}: the land's surface goes on {(f[Corner(i, 0, k)] >= 0 ? "under" : "over")} what is meshed of it, at {CornerAt(i, f[Corner(i, 0, k)] >= 0 ? 0 : ny, k)}: a hole");
 
         // A vertex in every cell the surface passes through: the mean of where it crosses the cell's edges
         int ncx = n + 2, ncy = ny, ncz = n + 2;

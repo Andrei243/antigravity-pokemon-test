@@ -271,7 +271,7 @@ internal static class CharacterFiles
         if (top == "ShortCoat") clothes.Add(s.Buttoned ? "extra.ShortButtons" : "extra.Zip");
         // but a long one's foot, which shows under any coat (a robe goes as low as it does)
         if (s.LongSkirt && top is ("Coat" or "ShortCoat")) clothes.Add("bottoms.UnderLongSkirt");
-        else if (!s.Skirt || top is not ("Coat" or "Robe")) clothes.Add("bottoms." + (s.Skirt && top == "ShortCoat" ? "UnderSkirt" : BottomsOf(s)));
+        else if (!s.Skirt || top is not ("Coat" or "Robe")) clothes.Add("bottoms." + (s.Skirt && top == "ShortCoat" ? "UnderSkirt" : BottomsOf(s) is "Trousers" && s.Boots && s.Kit == Data.CharacterKit.Grown ? "TuckedTrousers" : BottomsOf(s)));
         if (s.Kit == Data.CharacterKit.Grown && BottomsOf(s) == "Trousers" && top is not ("Coat" or "ShortCoat" or "Robe") && !s.Overalls && s.Apron == null) clothes.Add("extra.Belt?");
         clothes.Add(s.Boots ? "shoes.Boots" : "shoes.Shoes");
         if (!s.Swimsuit)

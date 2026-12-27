@@ -163,9 +163,20 @@ internal static partial class OpenTreeArt
         return new Vector2(quarterX * 0.5f + inset + u * (0.5f - 2 * inset), quarterY * 0.5f + inset + v * (0.5f - 2 * inset));
     }
 
+    /// <summary>
+    /// A place along the bark's quarter for one however far along a trunk or round it: there and back again, never past its edge.
+    /// Past it lie the leaves, whose clear texels cut a band out of every trunk of a battle's stage (2026-12-27).
+    /// </summary>
+    private static float Fold(float t)
+    {
+        t = MathF.Abs(t) % 2f;
+        return t > 1f ? 2f - t : t;
+    }
+
     /// <summary>A length of trunk or bough: a tapering tube from one point to another, in bark, smooth round.</summary>
     private static void Tube(MeshBuilder b, Vector3 from, Vector3 to, float r0, float r1, int sides, Color colour, float v0, float v1)
     {
+        (v0, v1) = (Fold(v0), Fold(v1));
         var axis = Vector3.Normalize(to - from);
         var side = Vector3.Normalize(Vector3.Cross(axis, MathF.Abs(axis.Y) > 0.9f ? Vector3.UnitX : Vector3.UnitY));
         var other = Vector3.Cross(axis, side);
@@ -174,7 +185,7 @@ internal static partial class OpenTreeArt
             float a0 = i * MathF.Tau / sides, a1 = (i + 1) * MathF.Tau / sides;
             var n0 = side * MathF.Cos(a0) + other * MathF.Sin(a0);
             var n1 = side * MathF.Cos(a1) + other * MathF.Sin(a1);
-            float u0 = i / (float)sides * 2f % 1f, u1 = u0 + 2f / sides;
+            float u0 = Fold(i / (float)sides * 2f), u1 = Fold((i + 1) / (float)sides * 2f);
             Vector3 p00 = from + n0 * r0, p01 = from + n1 * r0, p10 = to + n0 * r1, p11 = to + n1 * r1;
             b.Vertex(p00, Uv(0, 1, u0, v0), n0, colour); b.Vertex(p10, Uv(0, 1, u0, v1), n0, colour); b.Vertex(p11, Uv(0, 1, u1, v1), n1, colour);
             b.Vertex(p00, Uv(0, 1, u0, v0), n0, colour); b.Vertex(p11, Uv(0, 1, u1, v1), n1, colour); b.Vertex(p01, Uv(0, 1, u1, v0), n1, colour);

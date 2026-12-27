@@ -48,6 +48,15 @@ public static class Noise
         return (a * (1 - tx) + b * tx) * (1 - tz) + (c * (1 - tx) + d * tx) * tz;
     }
 
+    /// <summary>A value noise of a place in space, in [0, 1).</summary>
+    public static double Smooth3(double x, double y, double z, int salt)
+    {
+        int j = (int)Math.Floor(y);
+        double t = y - j;
+        t = t * t * (3 - 2 * t);
+        return Smooth(x, z, unchecked(salt * 31 + j * 7919)) * (1 - t) + Smooth(x, z, unchecked(salt * 31 + (j + 1) * 7919)) * t;
+    }
+
     public static double SmoothStep(double a, double b, double x)
     {
         double t = Math.Clamp((x - a) / (b - a), 0, 1);

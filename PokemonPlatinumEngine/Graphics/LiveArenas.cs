@@ -33,26 +33,26 @@ internal static partial class BattleArenas
                 LiveTower(batches.For(SceneTextures.White), new Vector3(-46f, 0f, -92f));
                 break;
             case BattleArena.Forest:
-                GroundDisc(batches, SoftTextures.Ground("forest", Rgb(86, 146, 80), Rgb(112, 166, 88), Rgb(66, 118, 70), Rgb(132, 112, 76), 0.35f));
-                disc = SoftTextures.Ground("live_forest", Rgb(150, 128, 88), Rgb(164, 142, 98), Rgb(132, 112, 76), Rgb(120, 150, 84), 0.3f);
+                GroundDisc(batches, SoftTextures.Land("forest", Rgb(86, 146, 80), Rgb(112, 166, 88), Rgb(66, 118, 70), Rgb(132, 112, 76), 0.35f, SoftTextures.Grain.Litter), drift: 0.30f);
+                disc = SoftTextures.Land("live_forest", Rgb(150, 128, 88), Rgb(164, 142, 98), Rgb(132, 112, 76), Rgb(120, 150, 84), 0.3f, SoftTextures.Grain.Grit);
                 rim = Rgb(122, 92, 64);
                 Round(batches, radius, (b, side, edge) => LiveWood(b, side, edge, spec.Trees, rows: 4, from: 0f, scale: 0.85f, undergrowth: true));
                 break;
             case BattleArena.Snow:
-                GroundDisc(batches, SoftTextures.Ground("snow", Rgb(234, 240, 248), Rgb(250, 252, 255), Rgb(210, 220, 236), Rgb(220, 228, 242)));
-                disc = SoftTextures.Ground("live_snow", Rgb(214, 224, 238), Rgb(224, 232, 244), Rgb(196, 208, 226), Rgb(204, 214, 230));
+                GroundDisc(batches, SoftTextures.Land("snow", Rgb(234, 240, 248), Rgb(250, 252, 255), Rgb(210, 220, 236), Rgb(220, 228, 242), 0.12f, SoftTextures.Grain.Drift), drift: 0.30f);
+                disc = SoftTextures.Land("live_snow", Rgb(214, 224, 238), Rgb(224, 232, 244), Rgb(196, 208, 226), Rgb(204, 214, 230), 0.12f, SoftTextures.Grain.Drift);
                 rim = Rgb(150, 166, 194);
                 Round(batches, radius, LiveSnowfield);
                 break;
             case BattleArena.Sand:
-                GroundDisc(batches, SoftTextures.Ground("sand", Rgb(228, 200, 148), Rgb(242, 220, 172), Rgb(206, 174, 122), Rgb(214, 184, 134), 0f, ripples: 1f));
-                disc = SoftTextures.Ground("live_sand", Rgb(212, 182, 132), Rgb(224, 196, 146), Rgb(194, 162, 114), Rgb(202, 170, 122));
+                GroundDisc(batches, SoftTextures.Land("sand", Rgb(228, 200, 148), Rgb(242, 220, 172), Rgb(206, 174, 122), Rgb(214, 184, 134), 0f, SoftTextures.Grain.Ripples), drift: 0.30f);
+                disc = SoftTextures.Land("live_sand", Rgb(212, 182, 132), Rgb(224, 196, 146), Rgb(194, 162, 114), Rgb(202, 170, 122), 0.12f, SoftTextures.Grain.Ripples);
                 rim = Rgb(178, 138, 96);
                 Round(batches, radius, LiveDunes);
                 break;
             case BattleArena.Cave:
-                GroundDisc(batches, SoftTextures.Ground("cave", Rgb(122, 106, 94), Rgb(146, 128, 112), Rgb(96, 84, 78), Rgb(84, 76, 74), 0.3f));
-                disc = SoftTextures.Ground("live_cave", Rgb(152, 140, 126), Rgb(168, 156, 140), Rgb(128, 116, 106), Rgb(120, 110, 102), 0.2f);
+                GroundDisc(batches, SoftTextures.Land("cave", Rgb(122, 106, 94), Rgb(146, 128, 112), Rgb(96, 84, 78), Rgb(84, 76, 74), 0.3f, SoftTextures.Grain.Cracks), drift: 0.30f);
+                disc = SoftTextures.Land("live_cave", Rgb(152, 140, 126), Rgb(168, 156, 140), Rgb(128, 116, 106), Rgb(120, 110, 102), 0.2f, SoftTextures.Grain.Cracks);
                 rim = Rgb(98, 88, 82);
                 stud = Rgb(176, 130, 255);
                 Round(batches, radius, LiveRockWall);
@@ -65,18 +65,18 @@ internal static partial class BattleArenas
                 Round(batches, radius, LiveIslands);
                 break;
             case BattleArena.Underwater:
-                GroundDisc(batches, SoftTextures.Ground("seafloor", Rgb(196, 190, 150), Rgb(214, 206, 166), Rgb(170, 166, 128), Rgb(150, 156, 112), 0.25f, ripples: 0.6f));
-                disc = SoftTextures.Ground("live_seafloor", Rgb(208, 200, 160), Rgb(220, 212, 172), Rgb(188, 180, 142), Rgb(180, 176, 136), 0.1f);
+                GroundDisc(batches, SoftTextures.Land("seafloor", Rgb(196, 190, 150), Rgb(214, 206, 166), Rgb(170, 166, 128), Rgb(150, 156, 112), 0.25f, SoftTextures.Grain.Ripples), drift: 0.30f);
+                disc = SoftTextures.Land("live_seafloor", Rgb(182, 174, 138), Rgb(196, 188, 150), Rgb(160, 152, 118), Rgb(156, 152, 116), 0.1f, SoftTextures.Grain.Ripples);
                 rim = Rgb(104, 108, 100);
                 Round(batches, radius, LiveKelp);
                 break;
             case BattleArena.Sky:
                 LiveClouds(batches, radius);
-                disc = SoftTextures.Ground("live_sky", Rgb(240, 244, 251), Rgb(250, 252, 255), Rgb(220, 228, 242), Rgb(230, 236, 247));
+                disc = SoftTextures.Ground("live_sky", Rgb(200, 215, 240), Rgb(218, 230, 248), Rgb(164, 188, 226), Rgb(190, 208, 236));
                 rim = Rgb(206, 218, 238);
                 break;
             case BattleArena.Indoors:
-                GroundDisc(batches, SoftTextures.Planks("room", Rgb(206, 160, 112), Rgb(156, 112, 76)), 40f);
+                GroundDisc(batches, SoftTextures.Planks("room", Rgb(206, 160, 112), Rgb(150, 104, 68)), 40f);
                 disc = SoftTextures.Ground("live_rug", Rgb(196, 88, 78), Rgb(204, 96, 84), Rgb(182, 76, 70), Rgb(190, 82, 74));
                 rim = Rgb(236, 206, 146);
                 LiveWalls(batches, radius, 9f, Rgb(238, 228, 208), Rgb(176, 138, 102), Rgb(120, 86, 62), null);
@@ -93,15 +93,15 @@ internal static partial class BattleArenas
                 break;
             }
             case BattleArena.StarBase:
-                GroundDisc(batches, SoftTextures.Ground("starbase", Rgb(176, 150, 116), Rgb(160, 134, 104), Rgb(132, 110, 86), Rgb(150, 126, 98), 0.3f));
+                GroundDisc(batches, SoftTextures.Land("starbase", Rgb(176, 150, 116), Rgb(160, 134, 104), Rgb(132, 110, 86), Rgb(150, 126, 98), 0.3f, SoftTextures.Grain.Grit), drift: 0.30f);
                 disc = SoftTextures.Ground("live_starbase", Rgb(70, 64, 78), Rgb(78, 72, 86), Rgb(56, 52, 64), Rgb(62, 58, 70));
                 rim = Rgb(236, 86, 160);
                 stud = Rgb(246, 206, 72);
                 Round(batches, radius, LiveYard);
                 break;
             default:
-                GroundDisc(batches, SceneTextures.Meadow);
-                disc = SoftTextures.Ground("live_meadow", Rgb(188, 170, 122), Rgb(200, 184, 136), Rgb(168, 150, 104), Rgb(140, 176, 96), 0.35f);
+                GroundDisc(batches, SceneTextures.Meadow, drift: 0.30f);
+                disc = SoftTextures.Land("live_meadow", Rgb(188, 170, 122), Rgb(200, 184, 136), Rgb(168, 150, 104), Rgb(140, 176, 96), 0.35f, SoftTextures.Grain.Grit);
                 rim = Rgb(170, 134, 92);
                 Round(batches, radius, (b, side, edge) => LiveMeadow(b, side, edge, spec.Trees));
                 break;
@@ -153,8 +153,7 @@ internal static partial class BattleArenas
 
     private static void LiveTree(MeshBatches batches, TreeStyle style, float x, float z, int seed, float scale)
     {
-        if (style == TreeStyle.Pine) TreeModels.Pine(batches, x, z, seed, 7, scale * 0.8f, soft: true);
-        else TreeModels.Round(batches, x, z, seed, 7, scale, soft: true);
+        Tree(batches, style, x, z, seed, 7, scale * 1.12f);
     }
 
     // ------------------------------------------------------------------ the sides
@@ -202,7 +201,7 @@ internal static partial class BattleArenas
         foreach (float tx in new[] { -7.6f, 7.2f })
         {
             white.Cylinder(new Vector3(tx, 0, -edge), 0.95f, 0.85f, 0.6f, 18, Rgb(176, 168, 152));
-            TreeModels.Round(batches, tx, -edge, 40 + side * 5 + (int)tx, 7, 0.72f, soft: true, y0: 0.35f);
+            SoftFoliage.Round(batches, tx, -edge, 40 + side * 5 + (int)tx, 7, 0.95f, 0.55f);
         }
         foreach (float lx in new[] { -11.8f, 2.4f })
         {
@@ -233,11 +232,8 @@ internal static partial class BattleArenas
         LiveWood(batches, side, edge, trees, rows: 2, from: 5f, scale: 0.8f, undergrowth: false);
         var white = batches.For(SceneTextures.White);
         // Hills on the horizon, boulders and tufts between the disc and the trees
-        for (int i = 0; i < 5; i++)
-        {
-            float x = -60f + i * 30f + Rand(i + side * 7, 0, 9) * 10f;
-            white.Ellipsoid(new Vector3(x, -1f, -80f - Rand(i + side * 7, 3, 9) * 12f), new Vector3(20f, 5f + Rand(i + side * 7, 1, 9) * 6f, 9f), Mix(Rgb(112, 170, 140), Rgb(138, 188, 156), Rand(i + side * 7, 2, 9)), 20, 8);
-        }
+        StageLand.Range(Backdrop(batches), StageLand.RangeKind.Hills, -96f, 96f, -86f, 13f, 9f, 3 + side, Rgb(126, 176, 150), Rgb(148, 192, 158), Rgb(106, 156, 136), 80);
+        StageLand.Range(Backdrop(batches), StageLand.RangeKind.Hills, -58f, 58f, -50f, 10f, 5.2f, 8 + side, Rgb(114, 180, 98), Rgb(142, 200, 112), Rgb(76, 138, 84), 80);
         for (int i = 0; i < 3; i++)
         {
             float x = -9f + i * 8f + Rand(i + side * 5, 1, 161) * 5f;
@@ -275,9 +271,9 @@ internal static partial class BattleArenas
         if (!undergrowth) return;
         var white = batches.For(SceneTextures.White);
         for (int i = 0; i < 7; i++)
-            Bush(white, new Vector3(-11f + i * 3.6f + Rand(i + side * 13, 1, 21), 0, -edge + 0.6f - Rand(i + side * 13, 2, 21)), 0.5f + Rand(i + side * 13, 3, 21) * 0.4f, i + side * 13);
-        Log(white, new Vector3(-6f + side * 4f, 0, -edge + 1.6f), 2.6f, 0.26f, 0.25f - side * 0.3f);
-        Mushroom(white, new Vector3(-4.4f + side * 4f, 0, -edge + 2.1f), 0.24f);
+            SoftFoliage.Bush(batches, new Vector3(-11f + i * 3.6f + Rand(i + side * 13, 1, 21), 0, -edge + 0.6f - Rand(i + side * 13, 2, 21)), 0.5f + Rand(i + side * 13, 3, 21) * 0.4f, i + side * 13);
+        SoftFoliage.Log(batches, new Vector3(-6f + side * 4f, 0, -edge + 1.6f), 2.6f, 0.26f, 0.25f - side * 0.3f);
+        SoftFoliage.Mushroom(batches, new Vector3(-4.4f + side * 4f, 0, -edge + 2.1f), 0.24f);
         LiveTufts(white, side, edge, 30, 0.7f, 0.42f, Rgb(54, 116, 60), Rgb(120, 182, 92));
     }
 
@@ -291,37 +287,24 @@ internal static partial class BattleArenas
             for (float x = z; x <= -z; x += 2.8f)
             {
                 seed++;
-                SnowPine(white, x + (Rand(seed, row, 1) - 0.5f) * 1.6f, z + (Rand(seed, row, 2) - 0.5f) * 2f, seed, 0.75f + row * 0.15f + Rand(seed, row, 3) * 0.25f);
+                SnowPine(batches, x + (Rand(seed, row, 1) - 0.5f) * 1.6f, z + (Rand(seed, row, 2) - 0.5f) * 2f, seed, 0.75f + row * 0.15f + Rand(seed, row, 3) * 0.25f);
             }
         }
-        for (int i = 0; i < 3; i++)
-        {
-            float x = -70f + i * 60f + Rand(i + side * 3, 1, 81) * 20f, z = -110f - Rand(i + side * 3, 2, 81) * 20f;
-            float h = 26f + Rand(i + side * 3, 3, 81) * 18f, r = 30f + Rand(i + side * 3, 4, 81) * 14f;
-            white.Lathe(new Vector3(x, -2f, z), new[] { new Vector2(r, 0f), new Vector2(r * 0.62f, h * 0.45f), new Vector2(r * 0.3f, h * 0.8f), new Vector2(0f, h) }, 16,
-                k => k < 1 ? Rgb(120, 136, 164) : k < 2 ? Rgb(150, 166, 194) : Rgb(236, 242, 250));
-        }
+        StageLand.Range(Backdrop(batches), StageLand.RangeKind.Peaks, -112f, 112f, -100f, 28f, 24f, 3 + side, Rgb(146, 164, 196), Rgb(234, 241, 252), Rgb(164, 180, 208), 110);
         for (int i = 0; i < 4; i++)
         {
             float x = -10f + i * 6f + Rand(i + side * 5, 1, 82) * 3f, s = 0.6f + Rand(i + side * 5, 3, 82) * 0.8f;
-            white.Ellipsoid(new Vector3(x, 0, -edge + 1.5f - Rand(i + side * 5, 2, 82) * 2f), new Vector3(s * 1.6f, s * 0.5f, s), ring => Mix(Rgb(214, 224, 240), Rgb(252, 253, 255), ring / 8f), 14, 8);
+            StageLand.Mound(Backdrop(batches), new Vector3(x, -0.03f, -edge + 1.5f - Rand(i + side * 5, 2, 82) * 2f), new Vector3(s * 1.9f, s * 0.34f, s * 1.1f), 90 + i + side * 4, Rgb(222, 231, 245), Rgb(253, 254, 255), null, 0.10f);
         }
     }
 
     private static void LiveDunes(MeshBatches batches, int side, float edge)
     {
         var white = batches.For(SceneTextures.White);
-        for (int i = 0; i < 6; i++)
-        {
-            float x = -34f + i * 13f + Rand(i + side * 11, 1, 91) * 6f, z = -edge - 9f - Rand(i + side * 11, 2, 91) * 26f;
-            float w = 9f + Rand(i + side * 11, 3, 91) * 7f, h = 2f + Rand(i + side * 11, 4, 91) * 4f;
-            white.Ellipsoid(new Vector3(x, -0.6f, z), new Vector3(w, h, w * 0.5f), ring => Mix(Rgb(206, 166, 112), Rgb(246, 220, 168), ring / 10f), 20, 10);
-        }
-        float r = 14f + side * 2f, high = 12f + side * 2f;
-        white.Lathe(new Vector3(-30f + side * 22f, -1f, -95f), new[]
-        {
-            new Vector2(r, 0f), new Vector2(r * 0.94f, high * 0.3f), new Vector2(r * 0.9f, high * 0.55f), new Vector2(r * 0.86f, high * 0.95f), new Vector2(r * 0.82f, high), new Vector2(0f, high)
-        }, 18, k => k switch { 0 => Rgb(170, 100, 72), 1 => Rgb(206, 132, 92), 2 => Rgb(186, 112, 80), 3 => Rgb(220, 150, 104), _ => Rgb(232, 176, 124) });
+        var land = Backdrop(batches);
+        StageLand.Range(land, StageLand.RangeKind.Dunes, -30f, 30f, -edge - 7f, 9f, 2.0f, 2 + side, Rgb(212, 176, 122), Rgb(246, 222, 172), Rgb(228, 190, 138), 60);
+        StageLand.Range(land, StageLand.RangeKind.Dunes, -52f, 52f, -edge - 22f, 16f, 4.6f, 5 + side, Rgb(206, 166, 114), Rgb(242, 214, 162), Rgb(222, 180, 130), 70);
+        StageLand.Mesa(land, new Vector3(-30f + side * 22f, -1f, -95f), 14f + side * 2f, 11f + side * 1.6f, side + 3);
         for (int i = 0; i < 3; i++)
             SoftFoliage.Rock(white, -9f + i * 8f + Rand(i + side * 7, 1, 163) * 4f, -edge - Rand(i + side * 7, 2, 163) * 3f, 0.5f + Rand(i + side * 7, 3, 163) * 0.6f, 40 + i + side * 7, Rgb(170, 120, 90), Rgb(208, 164, 124), Rgb(236, 206, 166));
     }
@@ -369,12 +352,11 @@ internal static partial class BattleArenas
         for (int i = 0; i < 2; i++)
         {
             float x = -40f + i * 60f + Rand(i + side * 3, 1, 71) * 16f, z = -80f - Rand(i + side * 3, 2, 71) * 20f;
-            float w = 10f + Rand(i + side * 3, 3, 71) * 12f, h = 3f + Rand(i + side * 3, 4, 71) * 6f;
-            land.Ellipsoid(new Vector3(x, -1f, z), new Vector3(w, h, w * 0.5f), ring => ring < 5 ? Rgb(122, 128, 136) : Mix(Rgb(100, 150, 110), Rgb(130, 176, 124), (ring - 5) / 5f), 18, 10);
+            float w = 10f + Rand(i + side * 3, 3, 71) * 12f, h = 3.4f + Rand(i + side * 3, 4, 71) * 6f;
+            StageLand.Mound(land, new Vector3(x, -0.5f, z), new Vector3(w * 1.25f, h, w * 0.6f), 40 + i + side * 5, Rgb(214, 204, 170), Rgb(112, 164, 112), Rgb(136, 134, 136), 0.42f, 30);
         }
         float sx = -12f + side * 7f, sz = -edge - 14f, tall = 5f + side;
-        land.Lathe(new Vector3(sx, -0.5f, sz), new[] { new Vector2(2.6f, 0f), new Vector2(2.2f, tall * 0.5f), new Vector2(1.8f, tall), new Vector2(0f, tall + 0.4f) }, 12, i => i < 2 ? Rgb(120, 116, 120) : Rgb(160, 150, 140));
-        land.Ellipsoid(new Vector3(sx, tall, sz), new Vector3(1.9f, 0.6f, 1.9f), Rgb(110, 160, 104), 12, 6);
+        StageLand.Crag(land, new Vector3(sx, -0.6f, sz), new Vector3(2.1f, tall, 1.9f), Rgb(92, 90, 98), Rgb(142, 134, 130), Rgb(186, 176, 160), side * 7 + 3, 0.62f, Rgb(116, 164, 98));
         Foam(batches.For(SoftTextures.Water, MeshPass.SoftWater), new Vector3(sx, 0, sz), 2.6f, 3.6f);
     }
 
@@ -385,7 +367,7 @@ internal static partial class BattleArenas
         for (int row = 0; row < 3; row++)
         {
             float z = -edge - 1f - row * 3.6f;
-            for (float x = z; x <= -z; x += 1.9f)
+            for (float x = z; x <= -z; x += 2.7f)
             {
                 seed++;
                 Kelp(kelp, x + (Rand(seed, row, 101) - 0.5f) * 1.2f, z + (Rand(seed, row, 102) - 0.5f) * 2f, 3.4f + row * 0.9f + Rand(seed, row, 103) * 2.4f, seed);
@@ -399,14 +381,14 @@ internal static partial class BattleArenas
     /// <summary>A sea of cloud far below and the disc a heap of it.</summary>
     private static void LiveClouds(MeshBatches batches, float radius)
     {
-        var under = batches.For(SoftTextures.Ground("cloudsea", Rgb(236, 240, 248), Rgb(250, 251, 255), Rgb(214, 222, 238), Rgb(226, 232, 246)), MeshPass.Ground);
+        var under = batches.For(SoftTextures.Ground("cloudsea", Rgb(168, 192, 226), Rgb(204, 218, 242), Rgb(124, 158, 208), Rgb(190, 208, 236), 0.35f), MeshPass.Ground);
         const int segments = 48, rings = 10;
         for (int r = 0; r < rings; r++)
             for (int s = 0; s < segments; s++)
             {
                 float r0 = 120f * r / rings, r1 = 120f * (r + 1) / rings, a0 = s * MathF.Tau / segments, a1 = (s + 1) * MathF.Tau / segments;
                 Vector3 P(float rr, float a) => new(MathF.Cos(a) * rr, -9f, MathF.Sin(a) * rr);
-                Vector2 T(Vector3 p) => new(p.X / 6f, p.Z / 6f);
+                Vector2 T(Vector3 p) => new(p.X / 26f, p.Z / 26f);
                 var (p00, p01, p10, p11) = (P(r0, a0), P(r0, a1), P(r1, a0), P(r1, a1));
                 under.Tri(p00, p11, p10, T(p00), T(p11), T(p10), Color.White, Vector3.UnitY);
                 under.Tri(p00, p01, p11, T(p00), T(p01), T(p11), Color.White, Vector3.UnitY);
@@ -415,13 +397,12 @@ internal static partial class BattleArenas
         for (int i = 0; i < 22; i++)
         {
             float a = i * MathF.Tau / 22f + Rand(i, 1, 151) * 0.2f, size = 1.3f + Rand(i, 2, 151) * 0.8f;
-            puff.Ellipsoid(new Vector3(MathF.Cos(a) * (radius - 0.3f), -size * 0.7f, MathF.Sin(a) * (radius - 0.3f)), new Vector3(size, size * 0.62f, size), ring => ring < 5 ? Rgb(196, 208, 230) : Rgb(244, 247, 253));
+            puff.Ellipsoid(new Vector3(MathF.Cos(a) * (radius - 0.3f), -size * 0.7f, MathF.Sin(a) * (radius - 0.3f)), new Vector3(size, size * 0.62f, size), ring => ring < 5 ? Rgb(132, 166, 218) : Rgb(222, 232, 248));
         }
         for (int i = 0; i < 18; i++)
         {
-            float a = i * MathF.Tau / 18f + Rand(i, 3, 154) * 0.3f, far = radius + 16f + Rand(i, 4, 154) * 24f, size = 2.4f + Rand(i, 5, 154) * 3.4f, y = -5f + Rand(i, 6, 154) * 8f;
-            for (int k = 0; k < 3; k++)
-                puff.Ellipsoid(new Vector3(MathF.Cos(a) * far + (k - 1) * size * 0.8f, y + (k == 1 ? size * 0.25f : 0f), MathF.Sin(a) * far), new Vector3(size, size * 0.6f, size * 0.8f), ring => ring < 5 ? Rgb(204, 214, 234) : Rgb(248, 250, 255));
+            float a = i * MathF.Tau / 18f + Rand(i, 3, 154) * 0.3f, far = radius + 16f + Rand(i, 4, 154) * 24f, size = 3f + Rand(i, 5, 154) * 4.4f, y = -5f + Rand(i, 6, 154) * 8f;
+            StageLand.Cloud(puff, new Vector3(MathF.Cos(a) * far, y, MathF.Sin(a) * far), size, 30 + i, Rgb(196, 208, 230), Rgb(253, 254, 255));
         }
     }
 
@@ -460,7 +441,7 @@ internal static partial class BattleArenas
                         new(0, 1), new(1, 1), new(1, 0), new(0, 0), Rgb(236, 244, 255), Vector3.UnitZ);
                 }
                 else Bookshelf(hang, new Vector3(0, 0, -far + 0.7f), 3.4f);
-                PottedPlant(batches.For(SceneTextures.White), At(a0, corner - 1.6f), 0.9f);
+                PottedPlant(batches, At(a0, corner - 1.6f), 0.9f);
             }
             foreach (var (tex, pass, _, builder) in one.All) batches.For(tex, pass).Append(builder, turn);
         }
