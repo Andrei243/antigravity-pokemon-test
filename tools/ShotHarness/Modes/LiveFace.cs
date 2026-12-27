@@ -12,7 +12,9 @@ partial class Harness
     /// arena of every kind of ground from over it and from the camera, by day and four after dark (<c>lv2*</c>); weather,
     /// a side's hazards and screens and a terrain on it (<c>lv3*</c>); the menus over it with the clock standing, a ball that
     /// doesn't hold and one that does, two left to struggle and a photo (<c>lv4*</c>, <c>lv5*</c>).
-    /// <c>LIVE_PART=wild|trainer|arenas|field|menus|catch|struggle|photo</c> runs one.
+    /// <c>LIVE_PART=wild|trainer|arenas|field|menus|catch|struggle|photo|replay|profile</c> runs one (<c>replay</c>, LB6: a battle
+    /// kept on the Vs. Recorder and watched, <c>lr*</c>; <c>bot</c>, only when named: the Vs. Recorder's question, the playthrough bot and the key fuzzer through battles of the era's, printed and not shot;
+    /// <c>profile</c>, only when named: what <c>profile</c> times of it, <c>lp_*</c>).
     /// <c>live moves [move ...]</c> makes boards of the era's moves from the camera instead, twelve to a board, each at three
     /// moments beside its shape (<c>lm_NN</c>), and names those that look wrong by the numbers.
     /// </summary>
@@ -30,6 +32,17 @@ partial class Harness
         if (part is "" or "catch") LiveCatchShots();
         if (part is "" or "struggle") LiveStruggleShots();
         if (part is "" or "photo") LivePhotoShots();
+        if (part is "" or "replay") LiveReplayShots();
+        if (part is "bot") LiveBot();
+        // (what `profile` times, looked at and not timed)
+        if (part is "profile")
+            foreach (var sky in new[] { BattleWeather.None, BattleWeather.Sandstorm })
+            {
+                LiveUnderWay(sky);
+                Shot($"lp_live_battle_{sky.ToString().ToLowerInvariant()}");
+                Skip(7.5);
+                Console.WriteLine($"  {(game.Battle.Clock.IsOver ? "!! over before it could be timed" : "still going once it would have been timed")}: {game.Battle.PlayerPokemon.CurrentHP} and {game.Battle.EnemyPokemon.CurrentHP} HP left");
+            }
         LiveHour(false);
         game.State = GameState.Overworld;
     }

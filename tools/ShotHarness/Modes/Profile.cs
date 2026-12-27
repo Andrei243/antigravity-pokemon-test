@@ -490,6 +490,8 @@ partial class Harness
             FreeWalkCrowdProfile();
             // The Lumiose era's busiest Wild Zone with its Pokémon in sight (plan 23 · Z22, second part), when SHOTS_ONLY names it
             LumioseZoneProfile();
+            // A battle in real time under way (plan 49 · LB6)
+            LiveBattleProfile();
         }
         openScene?.Unload();
         openScene = null;

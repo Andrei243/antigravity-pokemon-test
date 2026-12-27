@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using PokemonPlatinumEngine.Audio;
 using PokemonPlatinumEngine.Core;
+using PokemonPlatinumEngine.Core.Autoplay;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Graphics;
 using PokemonPlatinumEngine.Models;
@@ -43,6 +44,15 @@ public class BudgetTests
         }
         times.Sort();
         return times[times.Count / 2];
+    }
+
+    /// <summary>An operation nobody has measured on the Windows machine yet: told and written down for the nightly, and held to nothing until its figure and day stand in a <see cref="Hold"/>.</summary>
+    private void Measure(string what, int runs, Action run)
+    {
+        if (Mode == "off") return;
+        double median = MedianMs(runs, run);
+        output.WriteLine($"{what}: median {median:F1} ms, no figure to hold it to yet");
+        Record(what, median);
     }
 
     private void Hold(string what, double measuredMs, int runs, Action run, string measuredOn = "2026-10-26")
@@ -158,6 +168,31 @@ public class BudgetTests
         string biggest = Directory.GetFiles(folder, "*.json").OrderByDescending(f => new FileInfo(f).Length).First();
         string json = File.ReadAllText(biggest);
         Hold("SaveManager.Read and Write of " + Path.GetFileName(biggest), 2.6, 5, () => SaveManager.Write(SaveManager.Read(json)!), "2026-11-03");
+    }
+
+    /// <summary>
+    /// A battle in real time (plan 49 · LB6): thirty ticks of its clock are a second of the player's, and a slow frame plays
+    /// six. Ten battles of three against three between two minds, the first minute of each: the median is of all of them.
+    /// </summary>
+    [Fact]
+    public void ATickOfABattleInRealTimeRunsInTime()
+    {
+        if (Mode == "off") return;
+        int ticks = 0;
+        void Fight()
+        {
+            ticks = 0;
+            for (int seed = 1; seed <= 10; seed++)
+            {
+                var b = TwoMinds.Battle(seed, 50, 3, trainer: true);
+                TwoMinds.Fight(b, (uint)seed, 60 * PokemonPlatinumEngine.Battle.Live.LiveTimes.TicksPerSecond);
+                ticks += b.Tick;
+            }
+        }
+        Fight();
+        // The same battles every run, so their ticks are a fixed number. The figure is to be measured (Hold in place of Measure)
+        Measure($"LiveBattle.Step with two minds, {ticks} ticks", 3, Fight);
+        Assert.True(ticks > 1000);
     }
 
     /// <summary>

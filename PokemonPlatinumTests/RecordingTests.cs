@@ -1,3 +1,4 @@
+using PokemonPlatinumEngine.Battle.Live;
 using PokemonPlatinumEngine.Core;
 using PokemonPlatinumEngine.Core.Autoplay;
 using PokemonPlatinumEngine.Data;
@@ -357,6 +358,81 @@ public class RecordingTests
         Assert.Equal(5, (int)Math.Floor(parting!.Seconds));
         Assert.Contains("money", parting.Groups);
         Assert.Contains("5", parting.ToString());
+    }
+
+    /// <summary>
+    /// A session with a battle in real time in it (plan 49 · LB6): the Lumiose era set down at the same frame of the
+    /// recording and of its replay, a trainer's battle begun, and the pad mashed through it, its stick, its moves and its
+    /// menus. Every second's row, where everyone stands on the arena in it, and the game it ends in are the same.
+    /// </summary>
+    [Fact]
+    public void ASessionWithABattleInRealTimePlaysBackTheSame()
+    {
+        const int Frames = 60 * 90, Begins = 5;
+        LiveBattle? fought = null, played = null;
+        InputRecording? recording = null;
+        string recorded = "", again = "";
+
+        static void SetDown(GameEngine engine)
+        {
+            engine.PeopleStayPut = true;
+            engine.StartNewGame();
+            var game = engine.Drive;
+            game.TrainersLookOnArrival = false;
+            game.Story.SetVar("VAR_ZA_STORY", 1);
+            game.Story.Set("FLAG_ZA_STORY_BEGUN");
+            game.Place(MapDatabase.Get("LumioseZA"), 140, 131, Direction.Right);
+            game.Party.Add(new Pokemon(PokemonDatabase.Get("Lucario")!, 40));
+            game.Party.Add(new Pokemon(PokemonDatabase.Get("Garchomp")!, 50));
+            game.State = GameState.Overworld;
+            var lida = new Trainer { Id = "live_session", Name = "Lida", TrainerClass = "Ace Trainer" };
+            foreach (string name in new[] { "Avalugg", "Goodra", "Steelix" }) lida.Party.Add(new Pokemon(PokemonDatabase.Get(name)!, 50));
+            game.StartTrainerBattle(new NPC { Name = "Lida", NpcType = "ace_trainer_f", TrainerData = lida });
+        }
+
+        Sandbox(folder =>
+        {
+            var settings = new GameSettings { Muted = true };
+            var recorder = MovieRecorder.Begin(settings, folder, "Lumiose", seed: 4949, fixFrameClock: true);
+            var engine = new GameEngine(settings) { NewGameRegion = "Lumiose" };
+            engine.InitializeHeadless();
+            var fuzzer = new KeyFuzzer(17);
+            int at = 0;
+            var source = new ListInput(f => f >= Frames ? null : f < Begins ? ActionFrame.None : fuzzer.Next(), Start);
+            while (source.Next(Frame) is { } frame)
+            {
+                if (at++ == Begins) SetDown(engine);
+                recorder.Step(engine, frame);
+                fought ??= engine.Drive.Battle?.Clock;
+            }
+            recorded = Final(engine);
+            recording = recorder.Recording;
+            Movie.Release();
+        });
+        Assert.NotNull(fought);
+        Assert.True(fought!.Tick > 300, $"only {fought.Tick} ticks of it were played");
+        using (var stream = new MemoryStream())
+        {
+            recording!.Write(stream);
+            stream.Position = 0;
+            recording = InputRecording.Read(stream);
+        }
+        Sandbox(folder =>
+        {
+            var player = new MoviePlayer(recording);
+            var engine = player.Prepare(folder);
+            player.PlayToEnd(engine, f =>
+            {
+                played ??= engine.Drive.Battle?.Clock;
+                if (f == Begins) SetDown(engine);
+            });
+            Assert.True(player.Parted == null, player.Parted?.ToString());
+            Assert.Equal(Rows(recording.Checkpoints), Rows(player.Checkpoints));
+            again = Final(engine);
+            Movie.Release();
+        });
+        Assert.Equal(recorded, again);
+        Assert.Equal(fought.Record.Ticks, played!.Record.Ticks);
     }
 
     // ---------------------------------------------------------------- helpers

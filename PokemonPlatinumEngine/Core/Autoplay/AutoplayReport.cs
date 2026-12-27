@@ -23,6 +23,9 @@ public sealed class AutoplayReport
     public HashSet<string> Scripts { get; } = new(StringComparer.Ordinal);
     public int Battles { get; set; }
     public int BattlesWon { get; set; }
+
+    /// <summary>Those of them fought in real time (plan 49 · LB6).</summary>
+    public int BattlesInRealTime { get; set; }
     public int TrainersBeaten { get; set; }
     public int Tiles { get; set; }
     public double Seconds { get; set; }
@@ -69,7 +72,7 @@ public sealed class AutoplayReport
         md.AppendLine($"- triggers stepped on: {Triggers.Count}");
         md.AppendLine($"- ways taken: {Warps.Count}");
         md.AppendLine($"- scripts run: {Scripts.Count}");
-        md.AppendLine($"- battles: {Battles}, won {BattlesWon}; trainers beaten: {TrainersBeaten}");
+        md.AppendLine($"- battles: {Battles}{(BattlesInRealTime > 0 ? $" ({BattlesInRealTime} in real time)" : "")}, won {BattlesWon}; trainers beaten: {TrainersBeaten}");
         Section(md, "Findings: exceptions", Exceptions);
         Section(md, "Findings: softlocks", Softlocks);
         Section(md, "Findings: values out of range", OutOfRange);

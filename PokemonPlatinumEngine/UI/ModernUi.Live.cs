@@ -150,7 +150,7 @@ internal static partial class ModernUi
         string word = Text.Of(armed == LivePower.Force ? "liveBattle.gaugeForce" : armed == LivePower.Mega || gauge.Mega != null ? "liveBattle.gaugeMega" : "liveBattle.gauge");
         var rows = LiveRows(word);
         for (int i = 0; i < rows.Count; i++) LiveWord(rows[i], c + new Vector2(0, (i - (rows.Count - 1) / 2f) * 20), 78, 19, could || armed != LivePower.None || gauge.Mega != null ? Color.White : LiveQuiet);
-        if (could) LiveKey(c + new Vector2(0, LiveGaugeRadius - 1), GameAction.LiveGauge);
+        if (could && !battle.Watching) LiveKey(c + new Vector2(0, LiveGaugeRadius - 1), GameAction.LiveGauge);
     }
 
     /// <summary>The last lines of the log, the newest nearest the box, each fading by itself. Nothing waits for them.</summary>
@@ -180,6 +180,8 @@ internal static partial class ModernUi
         LiveDial(LiveHub, 46, 8, back, new Color(120, 200, 240, 255));
         UiShapes.Circle(LiveHub, 36, back >= 1f ? new Color(58, 92, 128, 240) : new Color(44, 50, 66, 235));
         LiveWord(Text.Of("liveBattle.dodge"), LiveHub, 60, 16, back >= 1f ? Color.White : LiveQuiet);
+        // (a recording's hands were somebody's already: no key of theirs is shown, nor what the clock would stop for)
+        if (battle.Watching) return;
         LiveKey(LiveHub + new Vector2(0, 46), GameAction.LiveDodge);
         // The foe held in sight, or let go; and what stops the clock: the team, the bag, and the panel with all of it and running
         float right = LiveHub.X - LiveSpread + 14, busy = view.HandsBusy;
@@ -252,7 +254,7 @@ internal static partial class ModernUi
             UiShapes.Triangle(at + new Vector2(0, -11), at + new Vector2(-9, 0), at + new Vector2(9, 0), MasteredGold);
             UiShapes.Triangle(at + new Vector2(-9, 0), at + new Vector2(0, 11), at + new Vector2(9, 0), Darker(MasteredGold, 0.2f));
         }
-        LiveKey(c + new Vector2(0, LiveMoveRadius - 2), GameAction.LiveMove1 + slot);
+        if (!battle.Watching) LiveKey(c + new Vector2(0, LiveMoveRadius - 2), GameAction.LiveMove1 + slot);
     }
 
     /// <summary>A move's name on its button: on two rows where it has two words or more.</summary>

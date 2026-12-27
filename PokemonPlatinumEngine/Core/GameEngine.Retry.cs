@@ -169,7 +169,7 @@ public partial class GameEngine
     /// <summary>Whether the close button may offer SUSPEND AND QUIT now (<see cref="BattleRetry.Suspendable"/>).</summary>
     private bool CanSuspendNow => gameStarted && flow.State == GameState.Battle && flow.Battle is { } b && !retryPrompt.IsOpen
         && BattleRetry.Suspendable(KeptForThis(b), flow.Runner.IsRunning, b.Result, b.Kind, b.IsFrontier, b.Watching,
-            b.OnlyBall != null, flow.Run.Nuzlocke || battleSetup?.Nuzlocke != null, b.RecordFile(GameClock.Today) != null,
+            b.OnlyBall != null, flow.Run.Nuzlocke || battleSetup?.Nuzlocke != null, b.Clock == null && b.RecordFile(GameClock.Today) != null, // (one in real time has no turn to be taken up again at)
             System.IO.File.Exists(SavePaths.Current.Slot(flow.SaveSlot)));
 
     /// <summary>
@@ -179,7 +179,7 @@ public partial class GameEngine
     private bool SuspendTheBattle()
     {
         if (flow.Battle is not { } battle || battleSnapshot is not { } snapshot || battleSetup is not { } setup) return false;
-        if (battle.RecordFile(GameClock.Today) is not { } file) return false;
+        if (battle.Clock != null || battle.RecordFile(GameClock.Today) is not { } file) return false;
         var suspension = new BattleSuspension
         {
             Save = snapshot,
