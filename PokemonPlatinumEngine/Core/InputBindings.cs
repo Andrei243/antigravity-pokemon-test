@@ -164,11 +164,11 @@ public sealed class InputBindings
     };
 
     /// <summary>A battle's in real time (plan 49 · LB4).</summary>
-    private static bool IsLive(GameAction action) => action is >= GameAction.LiveTarget and <= GameAction.LiveDodge;
+    private static bool IsLive(GameAction action) => action is >= GameAction.LiveTarget and <= GameAction.LiveBag;
 
-    /// <summary>What such a battle reads beside its own: the steps, the shoulders that turn its camera and the menu.</summary>
+    /// <summary>What such a battle reads beside its own: the steps, the shoulders that turn its camera, the menu and the photo.</summary>
     private static bool IsReadInALiveBattle(GameAction action) => action is GameAction.Up or GameAction.Down or GameAction.Left or GameAction.Right
-        or GameAction.PageLeft or GameAction.PageRight or GameAction.Menu;
+        or GameAction.PageLeft or GameAction.PageRight or GameAction.Menu or GameAction.Photo;
 
     /// <summary>Whether two actions may do with one input: the pairs above, and a battle's in real time with whatever isn't read in one.</summary>
     private static bool MayBeShared(GameAction a, GameAction b) => MayShare.Any(p => p == (a, b) || p == (b, a))
@@ -211,6 +211,8 @@ public sealed class InputBindings
         Set(GameAction.LiveMove3, Of(K(KeyboardKey.Three), GamepadButton.RightFaceLeft));
         Set(GameAction.LiveMove4, Of(K(KeyboardKey.Four), GamepadButton.RightFaceUp));
         Set(GameAction.LiveDodge, Of(K(KeyboardKey.Space), GamepadButton.RightTrigger2));
+        Set(GameAction.LiveTeam, Of(K(KeyboardKey.T), GamepadButton.LeftThumb));
+        Set(GameAction.LiveBag, Of(K(KeyboardKey.B), GamepadButton.RightThumb));
         return table;
     }
 

@@ -64,6 +64,15 @@ public sealed partial class BattleCore
 
     private static readonly Place WholeField = new(BattleSide.Player, 0);
 
+    /// <summary>What an amount of damage comes to: as it is in a turn, and on the clock at its share (<see cref="LiveNumbers.DamageShare"/>).</summary>
+    private int OnTheClock(int damage) => IsLive ? LiveNumbers.Shared(damage) : damage;
+
+    /// <summary>The attacks each Pokémon has seen come to nothing on another that stood in their shape: an ability, an item or a rule of the move's own has kept them off (<see cref="LiveTouches"/>).</summary>
+    private readonly HashSet<(Pokemon User, MoveData Move, Pokemon On)> comesToNothing = new();
+
+    /// <summary>Neither of the two standing can do anything to the other, and both struggle (<see cref="LiveDeadlock"/>).</summary>
+    public bool IsDeadlocked { get; private set; }
+
     private bool Due(Timed rule, Place at) => clock == null || (due != null && due.Contains((rule, at)));
     private bool Due(Timed rule, Battler b) => Due(rule, b.Place);
     private bool Due(Timed rule, BattleSide side) => Due(rule, new Place(side, 0));
@@ -275,9 +284,42 @@ public sealed partial class BattleCore
         if (Loafs(b)) return LiveRefusal.Loafing;
         if (b.IsHeldToItsMove) return v.LockedMove == move.Data ? LiveRefusal.None : LiveRefusal.Held;
         if (!LiveMoves.Has(move.Data)) return LiveRefusal.NotOnTheClock;
+        // As with no PP left in a turn, which is what ends such a battle there
+        if (IsDeadlocked) return move.Data == StruggleData ? LiveRefusal.None : LiveRefusal.ByTheRules;
         // No PP is spent on the clock and none is asked for (plan 49's decision 6); one that knows nothing the clock has struggles
         if (move.Data == StruggleData) return b.Pokemon.Moves.Any(m => LiveMoves.Has(m.Data) && WhyNotMove(b, m, ignorePp: true) == null) ? LiveRefusal.ByTheRules : LiveRefusal.None;
         return WhyNotMove(b, move, ignorePp: true) == null ? LiveRefusal.None : LiveRefusal.ByTheRules;
+    }
+
+    /// <summary>
+    /// Whether the Pokémon in a place has an attack that can hurt the one across from it: a move with damage of its own that
+    /// it may use, that the other's types let through and that hasn't been seen to come to nothing on it. Nothing is rolled
+    /// and nothing happens by asking.
+    /// </summary>
+    internal bool LiveTouches(Place who)
+    {
+        return At(who).Pokemon is { } p && p.Moves.Any(m => LiveTouches(who, m));
+    }
+
+    /// <summary>The same of one of its moves.</summary>
+    internal bool LiveTouches(Place who, Move move)
+    {
+        var (user, foe) = (At(who), At(new Place(Other(who.Side), 0)));
+        return user.Pokemon is { } p && foe.Pokemon is { } other && move.Data != StruggleData && move.Category != MoveCategory.Status && LiveMoves.Has(move.Data)
+            && WhyNotMove(user, move, ignorePp: true) == null && DamageCalculator.Effectiveness(user, foe, move, Rules) > 0f && !comesToNothing.Contains((p, move.Data, other));
+    }
+
+    /// <summary>
+    /// Whether the two that stand against each other are left to struggle, asked by the driver once they have done one
+    /// another no harm for long (<see cref="LiveTimes.Deadlock"/>) and for as long as they stand there from then on: they
+    /// are while neither has an attack that touches the other. It is said as it begins.
+    /// </summary>
+    internal void LiveDeadlock(bool asked)
+    {
+        var (mine, foe) = (At(new Place(BattleSide.Player, 0)), At(new Place(BattleSide.Enemy, 0)));
+        bool now = asked && mine.IsActive && foe.IsActive && !LiveTouches(mine.Place) && !LiveTouches(foe.Place);
+        if (now && !IsDeadlocked) Say(Text.Of("battle.neitherCanHurtTheOther"));
+        IsDeadlocked = now;
     }
 
     /// <summary>
@@ -326,6 +368,7 @@ public sealed partial class BattleCore
         if (move.Data.Effect == "SkyDrop") v.Lifting = across.Place;
         bool slept = across.IsActive && across.Pokemon!.Status == StatusCondition.Sleep;
         var sleeper = across.Pokemon;
+        int had = sleeper?.CurrentHP ?? 0;
 
         outOfTheShape = aimed && !reaches;
         // (a move that is no hit goes about it in a way of its own, which may not ask whether it got there, and shows itself landing)
@@ -337,6 +380,13 @@ public sealed partial class BattleCore
         {
             v.RampageTurns = v.UproarTurns = 0;
             Unlock(user);
+        }
+
+        // An attack that found its target and did nothing to it, with no guard up to say why, is known for it (LiveTouches)
+        if (aimed && reaches && caller == null && move.Category != MoveCategory.Status && actor != null && sleeper != null)
+        {
+            if (sleeper.CurrentHP < had || use.Hits.Any(h => h.Strikes > 0)) comesToNothing.Remove((actor, move.Data, sleeper));
+            else if (!use.Hits.Any(h => h.Protected || h.OutOfReach)) comesToNothing.Add((actor, move.Data, sleeper));
         }
 
         if (actor != null && failedOnTurn.TryGetValue(actor, out int failed) && failed != Turn) failedOnTurn.Remove(actor);
@@ -382,7 +432,7 @@ public sealed partial class BattleCore
     }
 
     /// <summary>What a turn does after each action.</summary>
-    private void EndLiveAction()
+    internal void EndLiveAction()
     {
         waiting.Clear();
         orderChanged = false;

@@ -33,6 +33,8 @@ internal static partial class ModernUi
         BattleKind.Safari when battle.EmeraldSafari => (Text.Of("battleMenu.safariBall", ("n", battle.SpecialBalls)), new[] { Text.Of("battleMenu.pokeblock"), Text.Of("battleMenu.goNear"), Text.Of("battleMenu.run") }),
         BattleKind.Safari => (Text.Of("battleMenu.safariBall", ("n", battle.SpecialBalls)), new[] { Text.Of("battleMenu.bait"), Text.Of("battleMenu.mud"), Text.Of("battleMenu.run") }),
         BattleKind.PalPark => (Text.Of("battleMenu.parkBall", ("n", battle.SpecialBalls)), new[] { "", "", Text.Of("battleMenu.run") }),
+        // In real time nothing is chosen here to fight with: the first goes back to it (plan 49 · LB4)
+        _ when battle.OnTheClock => (Text.Of("liveBattle.goOn"), new[] { Text.Of("battleMenu.bag"), Text.Of("battleMenu.pokemon"), Text.Of("battleMenu.run") }),
         // The Bug-Catching Contest's Sport Balls stand where the bag does (plan 15 · E5)
         _ when battle.OnlyBall != null => (Text.Of("battleMenu.fight"), new[] { Text.Of("battleMenu.sportBall", ("n", battle.SpecialBalls)), Text.Of("battleMenu.pokemon"), Text.Of("battleMenu.run") }),
         // At an end of a triple battle's side SHIFT stands where RUN does (plan 14 · B6)
@@ -207,6 +209,16 @@ internal static partial class ModernUi
             if (playerSlide >= 0f && !boxCovered) PlayerBox(1240 + 760 * playerSlide, 650, anim.Player);
         }
 
+        BattleMenu(hud, sw, sh, battle, message, anim);
+        // AUTO at work (plan 12 · Q12): the button lit on the prompt's corner and how to stop it
+        if (battle.AutoRunning) AutoAtWork(sw);
+    }
+
+    /// <summary>The menu that is open, or the message box: over a battle of turns, and over one in real time while its clock stands (plan 49).</summary>
+    private static void BattleMenu(BattleHUD hud, int sw, int sh, BattleEngine battle, string message, BattleAnimator anim)
+    {
+        var active = battle.PlayerPokemon;
+        var party = battle.PlayerParty;
         switch (hud.MenuState)
         {
             case BattleMenuState.Main:
@@ -218,10 +230,15 @@ internal static partial class ModernUi
                     speaker: battle.TurnPill);
                 var (big, labels) = CommandLabels(battle);
                 Color[] colors = { Gold, Green, Blue };
-                Button(CommandRect(0), balls ? 30 : 34, Red, big, balls ? 40 : 60, hud.MainMenuIndex == 0);
+                Button(CommandRect(0), balls ? 30 : 34, Red, big, balls ? 40 : battle.OnTheClock ? 44 : 60, hud.MainMenuIndex == 0);
                 if (battle.IsRotation) RotationArrows(new Rectangle(1140, 848, 432, 190), battle.RotationArmed, battle.Fighter.DisplayName);
                 // The bag closed (plan 14 · B14): BAG stands greyed in its place, and choosing it says why
                 if (battle.BagClosed) colors[0] = Closed;
+                if (battle.OnTheClock)
+                {
+                    if (battle.LiveHandsRefused != null) (colors[0], colors[2]) = (Closed, Closed);
+                    if (battle.IsTrainerBattle) colors[2] = Closed;
+                }
                 for (int i = 0; i < 3; i++)
                     if (labels[i].Length > 0) Button(CommandRect(i + 1), 29, colors[i], labels[i], 28, hud.MainMenuIndex == i + 1);
                 // AUTO beside FIGHT, on the prompt's corner (plan 12 · Q12)
@@ -292,8 +309,6 @@ internal static partial class ModernUi
                 if (battle.JudgeCard is { } verdict) JudgeCard(verdict, anim.Player.Shown?.DisplayName ?? "", anim.Enemy.Shown?.DisplayName ?? "");
                 break;
         }
-        // AUTO at work (plan 12 · Q12): the button lit on the prompt's corner and how to stop it
-        if (battle.AutoRunning) AutoAtWork(sw);
     }
 
     // ------------------------------------------------------------------ the level-up panel

@@ -72,9 +72,10 @@ public sealed partial class BattleCore
         ["20DamageFlat"] = new() { Deals = (b, use, t) => 20 },
         ["40DamageFlat"] = new() { Deals = (b, use, t) => 40 },
         ["LevelDamageFlat"] = new() { Deals = (b, use, t) => use.User.Pokemon!.Level },
-        ["HalveHp"] = new() { Deals = (b, use, t) => Formulas.Divide(t.Pokemon!.CurrentHP, 2) },
+        ["HalveHp"] = new() { WholeOnTheClock = true, Deals = (b, use, t) => Formulas.Divide(t.Pokemon!.CurrentHP, 2) },
         ["SetHpEqualToUser"] = new()
         {
+            WholeOnTheClock = true,
             // Endeavor: down to the user's own HP; nothing when the target is already as low
             Deals = (b, use, t) => t.Pokemon!.CurrentHP > use.User.Pokemon!.CurrentHP ? t.Pokemon.CurrentHP - use.User.Pokemon.CurrentHP : null
         },
@@ -85,6 +86,7 @@ public sealed partial class BattleCore
         },
         ["OneHitKo"] = new()
         {
+            WholeOnTheClock = true,
             Decides = (b, use, t, hit) => b.OneHitKo(use, t, hit),
             Deals = (b, use, t) => t.Pokemon!.MaxHP
         },
@@ -237,9 +239,9 @@ public sealed partial class BattleCore
         },
 
         // ---- the counters (BtlCmd_Counter, BtlCmd_MirrorCoat, BtlCmd_TryMetalBurst)
-        ["Counter"] = new() { Start = (b, use) => b.CounterBack(use, MoveCategory.Physical), Deals = (b, use, t) => (int)use.Scratch! },
-        ["MirrorCoat"] = new() { Start = (b, use) => b.CounterBack(use, MoveCategory.Special), Deals = (b, use, t) => (int)use.Scratch! },
-        ["MetalBurst"] = new() { Start = (b, use) => b.CounterBack(use, null), Deals = (b, use, t) => (int)use.Scratch! },
+        ["Counter"] = new() { WholeOnTheClock = true, Start = (b, use) => b.CounterBack(use, MoveCategory.Physical), Deals = (b, use, t) => (int)use.Scratch! },
+        ["MirrorCoat"] = new() { WholeOnTheClock = true, Start = (b, use) => b.CounterBack(use, MoveCategory.Special), Deals = (b, use, t) => (int)use.Scratch! },
+        ["MetalBurst"] = new() { WholeOnTheClock = true, Start = (b, use) => b.CounterBack(use, null), Deals = (b, use, t) => (int)use.Scratch! },
 
         // ---- Stockpile's three
         ["Stockpile"] = new() { Does = (b, use) => b.Stockpile(use) },

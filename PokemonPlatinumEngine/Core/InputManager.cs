@@ -33,7 +33,9 @@ public enum GameAction
     LiveMove2,
     LiveMove3,
     LiveMove4,
-    LiveDodge     // ...and the side-step (Space, the pad's right trigger)
+    LiveDodge,    // ...the side-step (Space, the pad's right trigger)
+    LiveTeam,     // ...the team, to call a Pokémon back (T, the pad's left stick pressed), the clock standing meanwhile
+    LiveBag       // ...and the bag (B, the pad's right stick pressed); running is on the panel the Menu button opens
 }
 
 /// <summary>An action's keys and the pad's buttons for it, with the name the help page gives it.</summary>
@@ -128,7 +130,8 @@ public static class InputManager
     /// </summary>
     public static readonly IReadOnlySet<GameAction> NotReadYet = new HashSet<GameAction>
     {
-        GameAction.LiveTarget, GameAction.LiveMove1, GameAction.LiveMove2, GameAction.LiveMove3, GameAction.LiveMove4, GameAction.LiveDodge
+        GameAction.LiveTarget, GameAction.LiveMove1, GameAction.LiveMove2, GameAction.LiveMove3, GameAction.LiveMove4, GameAction.LiveDodge,
+        GameAction.LiveTeam, GameAction.LiveBag
     };
 
     /// <summary>Set by the Controls page while it waits for a new binding: <see cref="ReadKeys"/> then reports the first key or button pressed in <see cref="Captured"/>.</summary>

@@ -123,6 +123,12 @@ public sealed class LiveTimes
 
     /// <summary>A Pokémon taken by a fit of its paralysis, or by love, stands a second.</summary>
     public const int Seized = 30;
+
+    /// <summary>
+    /// Two that can do nothing to one another both struggle once neither has lost any HP for half a minute: past the twenty
+    /// seconds after which a trainer sends another, so that whoever has someone better on the bench has sent them.
+    /// </summary>
+    public const int Deadlock = 900;
 }
 
 /// <summary>
@@ -158,6 +164,16 @@ public static class LiveNumbers
 
     /// <summary>Every cooldown, the hand rows' too: above a hundred makes every battle longer.</summary>
     public const int CooldownShare = 100;
+
+    /// <summary>
+    /// What everything that hurts comes to, in hundredths of what it is in a turn (the user, 2026-12-26): a move's hit, what
+    /// bites by its own seconds, a hazard, a crash. What a Pokémon pays (a Substitute's quarter, Struggle's) is whole, and
+    /// so is a move that is no strength but an outcome (a one-hit knockout, half of what is left).
+    /// </summary>
+    public const int DamageShare = 60;
+
+    /// <summary>An amount of damage at that share, a point of it at the least.</summary>
+    public static int Shared(int damage) => damage <= 0 ? damage : Math.Max(1, damage * DamageShare / 100);
 
     // ---------------------------------------------------------------- what stood for a roll or the turn's order
 

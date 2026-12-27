@@ -49,6 +49,12 @@ public sealed partial class BattleCore
         /// </summary>
         public Func<BattleCore, MoveUse, Battler, int?>? Deals { get; init; }
 
+        /// <summary>
+        /// What it deals is an outcome or given back, not a strength: the same on the clock as in a turn, where everything
+        /// else that hurts comes to a share (plan 49; <see cref="Live.LiveNumbers.DamageShare"/>).
+        /// </summary>
+        public bool WholeOnTheClock { get; init; }
+
         /// <summary>How many times the move hits, drawn once a use (two to five, Triple Kick's three, Beat Up's party).</summary>
         public Func<BattleCore, MoveUse, int>? Strikes { get; init; }
 
@@ -953,7 +959,7 @@ public sealed partial class BattleCore
         int would = DamageCalculator.Calculate(user, hit.Target, use.Move, rng, spread: false, rules: Rules,
             powerTenths: use.Effect.PowerTenths(this, use, hit.Target)).Damage;
         int crash = Math.Min(Formulas.Divide(would, 2), Formulas.Divide(hit.Target.Pokemon!.MaxHP, 2));
-        LoseHp(user, crash, Text.Of("battle.keptGoingAndCrashed", ("user", user.Name)), direct: true);
+        LoseHp(user, OnTheClock(crash), Text.Of("battle.keptGoingAndCrashed", ("user", user.Name)), direct: true);
     }
 
     /// <summary>
