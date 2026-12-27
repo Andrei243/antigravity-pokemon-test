@@ -16,7 +16,8 @@ public static class WildWoods
     /// <summary>The steepest ground a tree stands on (its normal's height) and how far from the floors the woods are whole; past it a third of them stand.</summary>
     public const double Steepest = 0.52, Whole = 85;
 
-    public static List<OpenWildTree> Of(TerrainWorld land, WildsFile asked)
+    /// <summary>The trees, only over the chunks that are baked: the land between them is the picture's own, at heights of its own and with forests of its own (<c>OpenBetween</c>), and a tree of the rule's hung in the air over it.</summary>
+    public static List<OpenWildTree> Of(TerrainWorld land, WildsFile asked, IReadOnlySet<(int X, int Z)> baked)
     {
         var trees = new List<OpenWildTree>();
         if (land.Wilds is not { } wilds || asked.Woods <= 0) return trees;
@@ -27,6 +28,8 @@ public static class WildWoods
             {
                 double x = (i + 0.5 + 0.84 * (Noise.Hash01(i, j, 7001) - 0.5)) * side, z = (j + 0.5 + 0.84 * (Noise.Hash01(i, j, 7002) - 0.5)) * side;
                 if (x < x0 + 2 || z < z0 + 2 || x > x1 - 2 || z > z1 - 2) continue;
+                const double chunk = OpenMap.ChunkSide / (double)OpenPos.PerMetre;
+                if (!baked.Contains(((int)Math.Floor(x / chunk), (int)Math.Floor(z / chunk)))) continue;
                 double away = wilds.Away(x, z), chance = Noise.Hash01(i, j, 7003);
                 if (away < Off || wilds.FromKept(x, z) < Clear) continue;
                 // Stands of them some forty metres across, thinning to their edges

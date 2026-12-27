@@ -256,7 +256,7 @@ public static class RegionBake
             files[OpenNavMesh.FileName] = NavBake.Build(baked.Select(b => b[0]), solids, waters, report: navReport, trees: TrunksOf(description), mount: world.Mount).Bytes();
         }
         // The wild land's woods, on one thread; a region that asks for none has no such file
-        if (world.Wilds is { Woods: > 0 } wild) files[OpenWoods.FileName] = OpenWoods.Bytes(WildWoods.Of(land, wild));
+        if (world.Wilds is { Woods: > 0 } wild) files[OpenWoods.FileName] = OpenWoods.Bytes(WildWoods.Of(land, wild, chunks.ToHashSet()));
         var index = new BakedIndexFile
         {
             Format = BakedChunk.Format,
