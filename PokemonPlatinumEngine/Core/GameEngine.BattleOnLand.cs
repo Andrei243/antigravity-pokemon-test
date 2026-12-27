@@ -100,7 +100,7 @@ public partial class GameEngine
         m.Search = new BattleSearch();
         // (a stage of its own: the sky's, a star base's)
         if (!CanStandOnTheLand(battle) || battleRenderer.Arena.Kind is BattleArena.Sky or BattleArena.StarBase) return null;
-        var sun = Graphics.OpenWorld.OpenLook.Open(world.HeldHour ?? GameClock.Hour).Light.SunDirection;
+        var sun = Graphics.OpenWorld.OpenLook.Open(OpenPictureHour).Light.SunDirection;
         var standing = open.Map.PeopleNear(m.Player, 26 * OpenPos.PerMetre, landStanding).Where(p => p.Present && p != m.Trainer && p.Look != NPC.ItemBallType).Select(p => p.Pos).ToList();
         m.Search = BattleGround.Find(open.Map, new BattleAsk(m.Player, m.Foe, battle.PlayerPokemon.Height * battle.PlayerPokemon.Scale, battle.EnemyPokemon.Height * battle.EnemyPokemon.Scale)
         {
@@ -141,7 +141,7 @@ public partial class GameEngine
         landWalkers.Add(on.Frame.Own);
         landWalkers.Add(on.Frame.Foe);
         var scene = new OpenScene(open.Map, feet, yaw, picture.Pose, OpenPlayerLook, picture.Eye, picture.Target,
-            world.HeldHour ?? GameClock.Hour, picture.Weather, (float)landUnderRock.Share, FrameClock.Now, place.Afloat && mount == null && bike == null, picture.Lens,
+            OpenPictureHour, picture.Weather, (float)landUnderRock.Share, FrameClock.Now, place.Afloat && mount == null && bike == null, picture.Lens,
             FiguresRoundTheBattle(open, meeting), landWalkers, mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share,
             SeasonOnOpen(open.Map), bike, OpenEffectsNow(), null, OpenThingsNow());
         var renderer = OpenRendererNow;

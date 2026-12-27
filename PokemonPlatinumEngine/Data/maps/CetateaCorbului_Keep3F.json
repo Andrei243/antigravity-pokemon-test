@@ -3,6 +3,7 @@
   "displayName": "The Raven's Keep",
   "bgmTrack": "carpathia/pescarusa",
   "interior": "Lab",
+  "hall": "Keep",
   "trees": "Round",
   "width": 13,
   "height": 12,
@@ -63,9 +64,9 @@
       "sourceX": 4,
       "sourceY": 6,
       "targetMap": "CetateaCorbului_KeepRoof",
-      "targetX": 7,
-      "targetY": 4,
-      "targetFacing": "Left"
+      "targetX": 8,
+      "targetY": 5,
+      "targetFacing": "Down"
     }
   ],
   "signboards": [],

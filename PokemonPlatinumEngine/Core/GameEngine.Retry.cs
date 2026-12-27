@@ -286,7 +286,7 @@ public partial class GameEngine
             // a battle in which one was told is refused as it is caught up, with its file already gone
             Tales = file.Tales,
             // And, for a wild Pokémon, how it was met, for the mark of a catch still to come (plan 10 · F9)
-            Encounter = rules.WildPokemon.Count > 0 ? new MarkMoment(GameClock.Now, FieldWeatherHere(), suspension.Hooked, Charms.Held(flow.Bag, Charms.Mark)) : null,
+            Encounter = rules.WildPokemon.Count > 0 ? new MarkMoment(TimeHere, FieldWeatherHere(), suspension.Hooked, Charms.Held(flow.Bag, Charms.Mark)) : null,
             TrainerLines = TrainerLinesOn,
             NoBattleItems = file.NoBattleItems,
             OffersSwitch = file.OffersSwitch,

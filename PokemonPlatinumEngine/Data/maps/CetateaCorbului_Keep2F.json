@@ -3,6 +3,7 @@
   "displayName": "The Raven's Keep",
   "bgmTrack": "carpathia/pescarusa",
   "interior": "Lab",
+  "hall": "Keep",
   "trees": "Round",
   "width": 13,
   "height": 12,

@@ -652,6 +652,7 @@ public partial class GameEngine
         // (Nothing of a scene's camera outlives the game it was played in, plan 09 · L4)
         world.Camera.Reset();
         world.HeldHour = null;
+        openSunSettled = false;
         flow.CameraSent = false;
         // (... nor of a scene being skipped, plan 12 · Q20)
         ResetTheSkip();
@@ -1008,6 +1009,7 @@ public partial class GameEngine
         flow.Runner.Abort();
         world.Camera.Reset();
         world.HeldHour = null;
+        openSunSettled = false;
         flow.CameraSent = false;
         flow.Story.Restore(save.ToStory());
         StoryMigration.Upgrade(flow.Story, save.StoryVersion, flow.Party.Members.Concat(flow.Boxes.All), flow.Scripts, flow.Bag, flow.Pokedex);
@@ -2829,8 +2831,8 @@ public partial class GameEngine
     {
         Party = flow.Party,
         Bag = flow.Bag,
-        IsNight = GameClock.IsNight,
-        IsDusk = GameClock.Now == TimeOfDay.Twilight,
+        IsNight = NightHere,
+        IsDusk = TimeHere == TimeOfDay.Twilight,
         // (in an open map, its area's weather of the day and the sites its place names: plan 33 · GL2, the Stone Arch)
         IsRaining = Weathers.IsRain(FieldWeatherHere()),
         Sites = flow.Open is { } open ? open.Map.SitesAt(open.Player.Pos) : flow.Map.EvolutionSitesAt(flow.Player.GridX, flow.Player.GridY),
@@ -3839,7 +3841,7 @@ public partial class GameEngine
             battleRenderer.Manner = FixedCameraManner ?? CameraManners.For(Settings.BattleCamera, Here.BattleCamera);
             // A grown region's trainers are their looks in the grown kit (plan 30 · FM6); everywhere else as they were handed
             battleRenderer.GrownTrainers = StageKit == Data.CharacterKit.Grown;
-            battleRenderer.HeldHour = world.HeldHour;
+            battleRenderer.HeldHour = world.HeldHour ?? (NoonHolds ? HourHere : (float?)null);
             battleRenderer.Render(flow.Battle!);
         }
         else if (showTitle && !MeasuringQuality)

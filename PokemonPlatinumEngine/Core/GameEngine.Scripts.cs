@@ -118,6 +118,7 @@ public partial class GameEngine
                 world?.Forget(map, cx * Map.ChunkTiles, cy * Map.ChunkTiles, Map.ChunkTiles, Map.ChunkTiles);
         MapDatabase.ApplyPresence(flow.Story.Has, forget: startOver);
         KeepTheRegionsPicture();
+        KeepTheOrrery();
         // The further Pokédexes the story has opened (plan 33 · GL8: the Isle of Armor's)
         foreach (var region in RegionDatabase.All) flow.Pokedex.EnterLater(region, flow.Story.Has);
     }
@@ -1962,7 +1963,7 @@ public partial class GameEngine
 
         // ---- the clock (plan 06 · R14a)
 
-        public TimeOfDay TimeOfDay => GameClock.Now;
+        public TimeOfDay TimeOfDay => game.TimeHere;
 
         public DayOfWeek Weekday => GameClock.Today.DayOfWeek;
 

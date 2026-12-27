@@ -31,7 +31,7 @@ public partial class GameEngine
         var swarm = Swarms.PlaceToday(flow.Encounters, Here.Id);
         return new EncounterMoment
         {
-            Time = GameClock.Now,
+            Time = TimeHere,
             Today = GameClock.Today,
             SwarmArea = swarm?.Area,
             SwarmWay = swarm?.Way switch { "surf" => SwarmWay.Surf, "fish" => SwarmWay.Fish, _ => SwarmWay.Grass },

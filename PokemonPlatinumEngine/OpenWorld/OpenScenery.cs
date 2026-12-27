@@ -321,7 +321,10 @@ public enum OpenMonumentKind
     LongPool,
     // (plan 46 · CP19, its owed trials)
     /// <summary>One of the delta's reed towers: a shaft walled in reeds under a deck of planks, three metres of its box over the deck for the post its bell hangs from.</summary>
-    ReedTower
+    ReedTower,
+    // (plan 46 · CP25, the castle's owed looks)
+    /// <summary>A face of jointed rock laid against a crag: columns of blocks across its box, broken off at their own heights; its box's foot goes into the ground.</summary>
+    CragFace
 }
 
 /// <summary>
@@ -361,7 +364,9 @@ public enum OpenAirKind
     /// <summary>The early sun on a cliff: gold light on the spot in the first hours of the morning.</summary>
     MorningLight,
     /// <summary>A waterfall down the cliff nearest the spot, which is the middle of the pool at its foot: the sheet (<c>OpenFalls</c>) and its spray, at every hour.</summary>
-    Waterfall
+    Waterfall,
+    /// <summary>A fire in the open after dark (a cresset on the castle's walls): its glow, which flickers, and the sparks that go up off it. The basket and its flames are the monument's.</summary>
+    Fire
 }
 
 /// <summary>
