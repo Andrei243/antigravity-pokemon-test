@@ -342,12 +342,13 @@ partial class Harness
     /// Every move of the clock's at three moments, from the camera's middle: its shape under way with its effect just set off, a
     /// moment before it lands, and just landed. Beside the boards a line to a move that something may be wrong with
     /// (<c>!</c>): its user or its target out of the picture's middle or not drawn as it lands, or none of its effect in its
-    /// shape. <c>LIVE_TURNED=1</c> has the trainer walk round the foe first, so that nothing stands along the arena's own ways.
+    /// shape. <c>LIVE_TURNED=1</c> has the trainer walk round the foe first, so that nothing stands along the arena's own ways;
+    /// <c>LIVE_FOE=1</c> has the foe use the moves, on the player's own.
     /// </summary>
     void LiveMoveBoards(string[] asked)
     {
         var moves = (asked.Length > 0 ? asked.Select(m => MoveDatabase.Get(m) ?? throw new ArgumentException($"no move called {m}")) : MoveDatabase.GetAll().Where(Live.LiveMoves.Has)).ToList();
-        bool turned = Environment.GetEnvironmentVariable("LIVE_TURNED") == "1";
+        bool turned = Environment.GetEnvironmentVariable("LIVE_TURNED") == "1", theirs = Environment.GetEnvironmentVariable("LIVE_FOE") == "1";
         const int cw = 480, ch = 270, bar = 34, perBoard = 12, wide = cw * 3 + 20;
         // The middle of the picture, where the two stand
         var middle = new Rectangle(440, 130, 1040, 585);
@@ -364,12 +365,13 @@ partial class Harness
                 var row = Live.LiveMoves.For(move);
                 int x = 10 + i % 2 * wide, y = 10 + i / 2 * (ch + bar + 6);
                 // (one that what is thrown at it hurts: a landing on an immune one is a puff)
-                var foe = LiveMade(move.Type == PokemonType.Psychic ? "Machamp" : "Pangoro", 60, 31, "Splash");
-                var b = LiveBegin(new[] { LiveMade("Lucario", 30, 32, move.Name) }, foe, null, 7, BattleArena.City, alone: true);
+                var struck = LiveMade(move.Type == PokemonType.Psychic ? "Machamp" : "Pangoro", 60, 31, "Splash");
+                var user = LiveMade("Lucario", 30, 32, move.Name);
+                var b = LiveBegin(new[] { theirs ? struck : user }, theirs ? user : struck, null, 7, BattleArena.City, alone: !theirs);
                 int tells = turned ? 75 : 0;
                 b.LiveHands = c =>
                 {
-                    if (c.Tick >= tells) return c.MyBody.Act == null && c.MyBody.Ordered == 0 && c.Tick < tells + 60 && c.ReadyAt(c.Core.At(Live.LiveBattle.Mine).Pokemon!, 0) <= c.Tick ? new Live.LiveInput { Move = 1 } : default;
+                    if (c.Tick >= tells) return !theirs && c.MyBody.Act == null && c.MyBody.Ordered == 0 && c.Tick < tells + 60 && c.ReadyAt(c.Core.At(Live.LiveBattle.Mine).Pokemon!, 0) <= c.Tick ? new Live.LiveInput { Move = 1 } : default;
                     var way = c.Trainer.At.WayTo(c.FoeBody.At, c.Trainer.Facing);
                     return new Live.LiveInput { StickX = (sbyte)(-way.Z / 10), StickZ = (sbyte)(way.X / 10) };
                 };
@@ -382,7 +384,7 @@ partial class Harness
                 {
                     FrameClock.Fixed = ++tick / 60.0;
                     engine.Update(1f / 60f);
-                    act ??= b.Clock.MyBody.Act;
+                    act ??= theirs ? b.Clock.FoeBody.Act : b.Clock.MyBody.Act;
                     if (act == null) continue;
                     int due = act.LandsAt + (cell switch { 0 => -Math.Min(7, Math.Max(1, act.Shape.WindUp + act.Shape.Travel - 1)), 1 => -2, _ => 3 });
                     if (b.Clock.Tick < due) continue;
@@ -413,10 +415,11 @@ partial class Harness
     {
         string wrong = "";
         var view = b.Live;
-        var user = b.Anim[BattleSide.Player, 0];
+        bool theirs = act == b.Clock.FoeBody.Act || Environment.GetEnvironmentVariable("LIVE_FOE") == "1";
+        var user = b.Anim[theirs ? BattleSide.Enemy : BattleSide.Player, 0];
         // (one its move costs its life, or takes out, isn't there to see)
         if (user.Away) wrong += " user out of sight";
-        var spot = act.Shape.Shape == Live.LiveShape.Self ? view.At(LiveWho.Mine) : act.Shape.Shape == Live.LiveShape.Round ? Live.LiveView.Metres(act.From) : view.SpotOf(act);
+        var spot = act.Shape.Shape == Live.LiveShape.Self ? view.At(theirs ? LiveWho.Foe : LiveWho.Mine) : act.Shape.Shape == Live.LiveShape.Round ? Live.LiveView.Metres(act.From) : view.SpotOf(act);
         float reach = act.Shape.Shape switch { Live.LiveShape.Circle or Live.LiveShape.Round => act.Shape.Half / 100f, Live.LiveShape.Self => 1.2f, _ => 1.3f };
         var pieces = game.BattleRenderer.Effects.Quads.Select(q => q.Center).Concat(game.BattleRenderer.Effects.Ribbons.SelectMany(r => r.Points)).ToList();
         bool Near(Vector3 p, float r) => new Vector2(p.X - spot.X, p.Z - spot.Z).Length() <= r;

@@ -172,8 +172,15 @@ The minute that was shot is seed 71's: 50 moves told, 37 landed, 5 dodged, 4 wal
 - **The catch**: the ball from the trainer's hand to its rest, the camera going up to it, the clock standing. What follows a throw in the log waits for the ball (`toTell`): it had been told at once.
 - **A photo** begins from the live camera.
 - **The user's two rulings of 2026-12-26**: damage at six tenths, and Struggle for two that can't hurt each other ("Damage at six tenths" and "Two that can't hurt each other" in the rulings).
-- **No test was run**, on the user's word. To run: `LiveBattleTests`, `LiveFaceTests`, `LiveMovesTests`, `PadInputTests`, `ControlsPageTests`, `TextTests`, `ScriptTranslationTests`, `BattlePhotoTests` and its like, the golden battles and both oracles (none should move), and `LIVE_LENGTHS` to write the rulings' table of lengths again.
-- **Owed**: three recipes that by their own numbers are the same in a battle of turns and were left (Meteor Assault's leek swings away from its target, Stone Axe's head swings under the ground there, and here, lifted out of it, is parted from its shaft, Megahorn's horn lies across its way); Rototiller's furrows run from behind its user; Light Screen and Iron Defense are faint on pale ground.
+- **No test was run**, on the user's word. To run: `LiveBattleTests`, `LiveFaceTests`, `LiveMovesTests`, `PadInputTests`, `ControlsPageTests`, `TextTests`, `ScriptTranslationTests`, `RecordingTests`, `BattlePhotoModeTests` and its like, the golden battles and both oracles (none should move), and `LIVE_LENGTHS` to write the rulings' table of lengths again.
+- **Owed** (named by the readers, shot again on the last build, 2026-12-27, and left; every attack among them lands and is marked, so these are blemishes of single recipes seen from behind):
+  - *Bows of light that bulge to the right of the lane or the target*, since the recipe turns them for a foe on the right: Heat Wave, Bug Buzz, Secret Sword, Thousand Waves, Wave Crash, Poison Tail, Dual Chop, Razor Shell.
+  - *Things that come in from the side and not from the user*: Megahorn, Brave Bird, Foul Play, Smelling Salts, Sucker Punch, Punishment, Lick, Last Respects, Hyperspace Hole, Gigaton Hammer, Switcheroo, Meteor Assault's leek; Stone Axe's head, lifted out of the ground, is parted from its shaft.
+  - *Moves on their user's side drawn about the foe or the wrong place*: Life Dew, Mud Sport and Water Sport's drops, Fairy Lock, Nature Power; Rototiller's furrows run from behind its user, Aurora Veil lies aslant, Sticky Web and Stealth Rock are laid at the user's feet, Hail falls on the user.
+  - *The user hidden for a moment*: Rock Climb, Bulldoze, Shift Gear, King's Shield, Eruption, Water Spout; the target by Hyper Fang, Super Fang and Eerie Spell.
+  - *Faint on pale ground*: Light Screen, Iron Defense, Refresh, Mist, Splash, Perish Song.
+  - *Nothing seen on its way*: moves of ours that have only their type's template, in turns as here: Venom Lance, Boulder Crush, Rivet Shot, Mind Blade, Skyfall Stone.
+  - Belch was shot as the Struggle it becomes with no berry eaten; its own look was not seen.
 
 ### LB5 · Into the era
 - First, `InputManager.NotReadYet` and `SoundBank.NotHeardYet` are emptied: the eight actions come onto the Controls page, the help and into the key fuzzer, the three sounds into the jukebox.
