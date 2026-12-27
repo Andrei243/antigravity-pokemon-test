@@ -4156,6 +4156,7 @@
     "key": { "esc": "Esc", "shift": "Shift", "up": "Up arrow", "down": "Down arrow", "left": "Left arrow", "right": "Right arrow" },
     "unbound": "None",
     "pad": {
+      "zl": "ZL", "zr": "ZR", "leftStick": "L stick", "rightStick": "R stick", "select": "Select",
       "up": "D-pad up", "down": "D-pad down", "left": "D-pad left", "right": "D-pad right", "bottom": "Bottom button",
       "rightButton": "Right button", "leftButton": "Left button", "top": "Top button", "start": "Start", "r": "R", "l": "L"
     }

@@ -155,7 +155,7 @@ partial class Harness
         LiveReadOn(() => !engine.ScriptRunning && !game.Dialogue.IsActive && game.State == GameState.Overworld);
         Frames(20);
         Shot("le33_royale_points");
-        Console.WriteLine($"after the challenger: points {story.Var(Royale.PointsVar)}, met before the twentieth second or not by those");
+        Console.WriteLine($"after the challenger: points {story.Var(Royale.PointsVar)} (its tier's, and {Royale.CardBonus} more for the card)");
         engine.Settings.TimeOfDay = TimeOfDay.Day;
         engine.ApplySettings(window: false);
     }
@@ -172,7 +172,12 @@ partial class Harness
         var landings = new Live.LivePilot(17);
         // The pilot's hands, its own use of the gauge aside: what is pressed is what is shot
         bool arms = false;
-        b.LiveHands = x => landings.Play(x) with { Gauge = arms };
+        b.LiveHands = x =>
+        {
+            var plays = landings.Play(x) with { Gauge = arms };
+            arms = false;
+            return plays;
+        };
         void Wait(string shot, Func<bool> when, Action then = null)
         {
             for (int i = 0; i < 60 * 60 && !b.IsBattleOver; i++)
@@ -186,7 +191,6 @@ partial class Harness
                     return;
                 }
                 Frames(1);
-                arms = false;
             }
             Console.WriteLine($"  !! {shot} never came");
         }

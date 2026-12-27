@@ -4228,6 +4228,7 @@
     "key": { "esc": "Esc", "shift": "Shift", "up": "Săgeată sus", "down": "Săgeată jos", "left": "Săgeată stânga", "right": "Săgeată dreapta" },
     "unbound": "Nimic",
     "pad": {
+      "zl": "ZL", "zr": "ZR", "leftStick": "Maneta S", "rightStick": "Maneta D", "select": "Select",
       "up": "Cruce sus", "down": "Cruce jos", "left": "Cruce stânga", "right": "Cruce dreapta", "bottom": "Butonul de jos",
       "rightButton": "Butonul din dreapta", "leftButton": "Butonul din stânga", "top": "Butonul de sus", "start": "Start", "r": "R", "l": "L"
     }

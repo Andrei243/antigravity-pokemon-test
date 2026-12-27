@@ -375,6 +375,11 @@ public static class InputManager
         GamepadButton.MiddleRight => Text.Of("controls.pad.start"),
         GamepadButton.RightTrigger1 => Text.Of("controls.pad.r"),
         GamepadButton.LeftTrigger1 => Text.Of("controls.pad.l"),
+        GamepadButton.RightTrigger2 => Text.Of("controls.pad.zr"),
+        GamepadButton.LeftTrigger2 => Text.Of("controls.pad.zl"),
+        GamepadButton.LeftThumb => Text.Of("controls.pad.leftStick"),
+        GamepadButton.RightThumb => Text.Of("controls.pad.rightStick"),
+        GamepadButton.MiddleLeft => Text.Of("controls.pad.select"),
         _ => button.ToString()
     };
 

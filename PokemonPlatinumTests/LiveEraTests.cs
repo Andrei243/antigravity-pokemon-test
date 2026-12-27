@@ -54,7 +54,7 @@ public class LiveEraTests
     [Fact]
     public void WhatTheClockHasNoRulesForIsKeptInTurns()
     {
-        static BattleSetup Of(Func<BattleSetup, BattleSetup>? _ = null, BattleFormat format = BattleFormat.Single, BattleKind kind = BattleKind.Normal, bool frontier = false, bool hidden = false, int wary = 0,
+        static BattleSetup Of(BattleFormat format = BattleFormat.Single, BattleKind kind = BattleKind.Normal, bool frontier = false, bool hidden = false, int wary = 0,
             Trainer? partner = null, BattleConditions? conditions = null, bool first = false, int wild = 1)
         {
             var party = new Party();
@@ -133,7 +133,7 @@ public class LiveEraTests
         Assert.True(live.Story.Has("FLAG_ZA_ROGUE_ABSOL_CALMED"));
         Assert.True(live.Story.Has("FLAG_ZA_WILD_ZONE_2_OPEN"));
         Assert.Equal(1, live.Bag.GetQuantity(ItemDatabase.Get("Absolite")!));
-        Assert.DoesNotContain(live.Transcript, l => l.Contains("balms") || l.Contains("staggers"));
+        Assert.DoesNotContain(live.Transcript, l => l.Text.Contains("balms") || l.Text.Contains("staggers"));
     }
 
     // ---------------------------------------------------------------- in the game
