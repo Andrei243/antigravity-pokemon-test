@@ -517,7 +517,7 @@ internal sealed class BattleSheet
         if (afloat)
         {
             if (water is not { } surface || Math.Abs(surface - near) > step) return null;
-            if (map.Ground.Footing(x, z, surface + 1.0, surface - 200, boxes: false) is not { } bed || surface - bed.Y < BattleGround.Wading) return null;
+            if (map.Ground.Footing(x, z, surface + 1.0, surface - 200) is not { } bed || surface - bed.Y < BattleGround.Wading) return null;
             height = surface;
         }
         else
@@ -658,7 +658,7 @@ public sealed class BattleThings
             if (Math.Abs(tx - x) > reach || Math.Abs(tz - z) > reach) continue;
             // Its foot as it is drawn: the ground nearest its height, or the highest there
             if (!feet.TryGetValue(i, out var foot))
-                feet[i] = foot = (tree.Y is { } y ? map.Ground.Footing(tx, tz, y / 1000.0 + 3, y / 1000.0 - 3, boxes: false) : map.Ground.Footing(tx, tz, 2000, -2000, boxes: false))?.Y;
+                feet[i] = foot = (tree.Y is { } y ? map.Ground.Footing(tx, tz, y / 1000.0 + 3, y / 1000.0 - 3) : map.Ground.Footing(tx, tz, 2000, -2000))?.Y;
             if (foot is not { } f) continue;
             var (tall, leaves, crown, trunk) = TreeOf(tree.Kind);
             double s = tree.Size / 1000.0;

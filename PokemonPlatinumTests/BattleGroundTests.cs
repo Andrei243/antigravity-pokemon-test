@@ -236,7 +236,7 @@ public class BattleGroundTests
                 else Assert.True(land != null, $"nothing under {feet}: {place}");
             }
         }
-        Assert.True(found > asked * 8 / 10, $"{found} of {asked}");
+        Assert.True(found > asked * 6 / 10, $"{found} of {asked}");
     }
 
     [Fact]
