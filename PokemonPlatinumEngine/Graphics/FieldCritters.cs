@@ -303,6 +303,44 @@ internal sealed class FieldCritters
             }
     }
 
+    /// <summary>A roof's ridge someone may sit on: its two ends along the picture, how high its top is and how far south it lies, all in the world's tiles.</summary>
+    internal readonly record struct Ridge(float West, float East, float Top, float Z);
+
+    /// <summary>
+    /// Birds on the ridges of a town's roofs: on one in three of them one to three of the region's own, by day those that stand
+    /// about in its streets and after dark whoever flies by night, each looking about and now and then hopping a little way along.
+    /// They are out of anyone's reach, so nobody startles them. In heavy weather they are under somebody's eaves.
+    /// </summary>
+    public static void Perched(in WildMoment at, string region, IReadOnlyList<Ridge> ridges, List<Critter> into)
+    {
+        if (ridges.Count == 0 || !Regions.TryGetValue(region, out var folk) || at.Weather is not (FieldWeather.Clear or FieldWeather.Cloudy or FieldWeather.Snow)) return;
+        bool night = FieldWildlife.IsNight(at.Hour);
+        var birds = Array.FindAll(night ? folk.Night : folk.City.Length > 0 ? folk.City : folk.Day, k => k.Flies);
+        if (birds.Length == 0) return;
+        foreach (var ridge in ridges)
+        {
+            if (ridge.Z < at.Z - FieldWildlife.ReachNorth - 3 || ridge.Z > at.Z + FieldWildlife.ReachSouth + 4 || ridge.East < at.X - FieldWildlife.ReachX - 1 || ridge.West > at.X + FieldWildlife.ReachX + 1) continue;
+            int rx = (int)MathF.Round(ridge.West * 4), rz = (int)MathF.Round(ridge.Z * 4);
+            float length = ridge.East - ridge.West;
+            if (length < 0.6f || Rand(rx, rz, 671) > (night ? 0.16f : 0.34f)) continue;
+            var kin = birds[(int)(Rand(rx, rz, 672) * birds.Length) % birds.Length];
+            int many = night ? 1 : Math.Min(1 + (int)(Rand(rx, rz, 673) * 3), (int)(length / 1.1f) + 1);
+            for (int i = 0; i < many; i++)
+            {
+                // Its own stretch of the ridge; every so often a hop to another spot of it
+                float from = ridge.West + length * i / many, span = MathF.Max(0f, length / many - 0.7f), stay = 7f + 6f * Rand(rx + i, rz, 674);
+                double clock = at.Now / stay + Rand(rx + i, rz, 675);
+                int n = (int)(Math.Floor(clock) % 100000);
+                float t = (float)(clock - Math.Floor(clock)) * stay, hop = Math.Clamp(t / 0.35f, 0f, 1f);
+                float Spot(int turn) => from + 0.35f + span * Rand(rx + i, turn * 7 + rz, 676);
+                float was = Spot(n - 1), next = Spot(n), x = was + (next - was) * hop, up = hop < 1f ? 0.18f * MathF.Sin(hop * MathF.PI) : 0f;
+                // (it faces the way it hops, then turns to look over the street)
+                var facing = t < 1.4f ? (next < was ? Direction.Left : Direction.Right) : Rand(n, rx + i, 677) switch { < 0.55f => Direction.Down, < 0.75f => Direction.Left, _ => Direction.Right };
+                into.Add(new Critter(new Vector3(x, ridge.Top + up, ridge.Z), kin.Species, CharacterSprites.FacingIndex(Player.YawOf(facing)), FieldSprites.FrameAt((float)(at.Now % 3600.0) + Rand(rx + i, rz, 678)), hop < 1f, float.NaN));
+            }
+        }
+    }
+
     // How near the player is to the nearest of them
     private static float Distance(Group group, in WildMoment at)
     {

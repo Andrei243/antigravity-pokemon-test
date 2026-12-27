@@ -399,6 +399,7 @@ internal sealed partial class MapScene
                 var town = map.ArchitectureAt(b.X0, b.Y0);
                 BuildingModels.Add(kit, b, BuildingArt.StyleOf(b, town, GrownScale.Of(map)), targets, Relief.At(map, b.X0 + b.Width / 2f, b.Y1 + 0.5f));
                 HouseFronts.Add(kit, map, b, town);
+                Rooftops.Add(kit, b, BuildingArt.StyleOf(b, town, GrownScale.Of(map)), town, targets.RoofTiles);
                 // Hisui's village keeps its hearths lit: smoke climbs from its chimneys (plan 23 · Z17, life)
                 // and everywhere else five chimneys of nine have a fire under them (style guide, "Livelier land")
                 if (town == Architecture.Hisuian ? b.Model.Length == 0 : Rand(b.X0, b.Y0, 651) < 5f / 9f)

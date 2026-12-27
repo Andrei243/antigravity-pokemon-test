@@ -669,7 +669,7 @@ internal static partial class BuildingArt
     /// A pane in three flat blues split along the diagonal, with the frame's shadow along its top and left and
     /// one bright streak; <paramref name="light"/> marks it as lit after dark (255 for glass that stays dark).
     /// </summary>
-    private static void Glass(PixelCanvas c, int x, int y, int w, int h, byte light, bool curtains = false)
+    internal static void Glass(PixelCanvas c, int x, int y, int w, int h, byte light, bool curtains = false)
     {
         bool shut = light == 255;
         for (int py = 0; py < h; py++)
@@ -1170,18 +1170,22 @@ internal static partial class BuildingArt
         for (int y = 0; y < 64; y++)
             for (int x = 0; x < 64; x++)
             {
-                int row = y / 8, r = y % 8;
-                int along = (x + row % 2 * 4) % 64, tile = along / 8, tx = along % 8;
-                var t = (tile * 3 + row * 5) % 11 == 0 ? pale : tone;
-                Color col = r == 7 ? tone.Deep
-                    : r == 6 ? (tx == 0 || tx >= 6 ? tone.Deep : t.Dark)
-                    : tx == 7 ? t.Dark
-                    : r == 1 && tx < 5 || r == 2 && tx == 0 ? t.Light
-                    : r == 5 && tx >= 5 || r == 4 && tx == 6 ? t.Dark
-                    : t.Base;
-                c.SetRaw(x, y, col);
+                int row = y / 8, tile = (x + row % 2 * 4) % 64 / 8;
+                c.SetRaw(x, y, TileTexel(x, y, (tile * 3 + row * 5) % 11 == 0 ? pale : tone, tone.Deep));
             }
         return c;
+    }
+
+    /// <summary>A texel of a tiled roof at <paramref name="x"/> along it and <paramref name="y"/> down it, its tile in <paramref name="t"/> and the joints in <paramref name="joint"/>.</summary>
+    internal static Color TileTexel(int x, int y, Tone t, Color joint)
+    {
+        int row = y / 8, r = y % 8, tx = (x + row % 2 * 4) % 8;
+        return r == 7 ? joint
+            : r == 6 ? (tx == 0 || tx >= 6 ? joint : t.Dark)
+            : tx == 7 ? t.Dark
+            : r == 1 && tx < 5 || r == 2 && tx == 0 ? t.Light
+            : r == 5 && tx >= 5 || r == 4 && tx == 6 ? t.Dark
+            : t.Base;
     }
 
     /// <summary>The ridge cap seen from the front: rounded cap tiles 12 wide.</summary>
