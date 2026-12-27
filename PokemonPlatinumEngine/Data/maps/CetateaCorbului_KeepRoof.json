@@ -3,9 +3,9 @@
   "displayName": "The Raven's Keep, the roof",
   "bgmTrack": "carpathia/pescarusa",
   "interior": "Lab",
-  "hall": "KeepRoof",
   "trees": "Round",
   "battleArena": "City",
+  "hall": "KeepRoof",
   "width": 13,
   "height": 12,
   "ground": [

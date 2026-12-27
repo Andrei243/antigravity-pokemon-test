@@ -3676,5 +3676,167 @@
         "Un ceas fără ace nu poate spune că e seară. Nu-mi place unde duce asta. Atât. La revedere."
       ]
     }
+  ],
+  "CarpathiaEndlessNoon": [
+    {
+      "en": [
+        "The shadows draw in under the trees, and under the walls, and under you. Then they stop, and nothing moves them again."
+      ],
+      "text": [
+        "Umbrele se strâng sub copaci, sub ziduri și sub tine. Apoi se opresc și nimic nu le mai clintește."
+      ]
+    },
+    {
+      "en": [
+        "It is noon over the plateau. It goes on being noon. Somewhere a cockerel starts to crow, and thinks better of it."
+      ],
+      "text": [
+        "E amiază peste platou. Rămâne amiază. Undeva un cocoș începe să cânte și se răzgândește."
+      ]
+    },
+    {
+      "en": [
+        "Professor Lupescu"
+      ],
+      "text": [
+        "Profesoara Lupescu"
+      ]
+    },
+    {
+      "en": [
+        "{player}! Are you up there? Every clock in the lab says one thing and the window says another. The sun's nailed to the sky!"
+      ],
+      "text": [
+        "{player}! Ești acolo sus? Toate ceasurile din laborator spun una și fereastra spune alta. Soarele e bătut în cuie pe cer!"
+      ]
+    },
+    {
+      "en": [
+        "In the tales it's Murgilă who brings the evening, the eldest of the night's three brothers. The shepherds say nobody's seen him come down."
+      ],
+      "text": [
+        "În basme, Murgilă e cel care aduce seara, cel mai mare dintre cei trei frați ai nopții. Ciobanii spun că nu l-a văzut nimeni coborând."
+      ]
+    },
+    {
+      "en": [
+        "I'm getting my coat. I can be on the plateau in an hour."
+      ],
+      "text": [
+        "Îmi iau haina. Într-o oră pot fi pe platou."
+      ]
+    },
+    {
+      "en": [
+        "What do you tell Professor Lupescu?",
+        "Wait, I'll go.",
+        "Come quickly!"
+      ],
+      "text": [
+        "Ce îi spui profesoarei Lupescu?",
+        "Așteptați, merg eu.",
+        "Veniți repede!"
+      ]
+    },
+    {
+      "en": [
+        "I've got one arm in a sleeve and Mara's holding the other! She says my knees won't have it. Is it truly that bad? Can't you manage?"
+      ],
+      "text": [
+        "Am o mână în mânecă și Mara mă ține de cealaltă! Zice că nu mă țin genunchii. Chiar e așa de rău? Nu te descurci?"
+      ]
+    },
+    {
+      "en": [
+        "...All right. I'll wait. I'm good at waiting, I've had practice. But you ring me the moment it gets dark, you hear?"
+      ],
+      "text": [
+        "...Bine. Aștept. Mă pricep la așteptat, am exercițiu. Dar mă suni în clipa în care se întunecă, ai auzit?"
+      ]
+    },
+    {
+      "en": [
+        "Professor Sorescu"
+      ],
+      "text": [
+        "Profesorul Sorescu"
+      ]
+    },
+    {
+      "en": [
+        "Sorescu. Eleven minutes. That's how long the sun hasn't moved. It doesn't DO that. I've written it a very stern note."
+      ],
+      "text": [
+        "Sorescu. Unsprezece minute. De atâta timp nu s-a mișcat soarele. NU face așa ceva. I-am scris un bilet foarte aspru."
+      ]
+    },
+    {
+      "en": [
+        "It's only over the plateau. From here I can see the edge of it, like a lamp on a table. Somebody's holding it, and from high up."
+      ],
+      "text": [
+        "E numai peste platou. De aici îi văd marginea, ca o lampă pe o masă. Cineva îl ține, și îl ține de sus."
+      ]
+    },
+    {
+      "en": [
+        "I'm coming down there with a big wrench."
+      ],
+      "text": [
+        "Vin acolo cu o cheie franceză mare."
+      ]
+    },
+    {
+      "en": [
+        "What do you tell Professor Sorescu?",
+        "Wait, I'll go.",
+        "Bring the wrench!"
+      ],
+      "text": [
+        "Ce îi spui profesorului Sorescu?",
+        "Așteptați, merg eu.",
+        "Aduceți cheia!"
+      ]
+    },
+    {
+      "en": [
+        "Ha! No. Costel's sitting on the wrench. He won't get up until somebody sensible says who's going."
+      ],
+      "text": [
+        "Ha! Nu. Costel stă pe cheie. Nu se ridică până nu spune cineva cu cap cine merge."
+      ]
+    },
+    {
+      "en": [
+        "Hmph. Fine. I'll keep the telescope on it. Look for the highest roof on the plateau. That's where I'd put a machine, if I were a fool."
+      ],
+      "text": [
+        "Hm. Fie. Țin telescopul pe el. Caută cel mai înalt acoperiș de pe platou. Acolo aș pune eu o mașinărie, dacă aș fi un nesăbuit."
+      ]
+    },
+    {
+      "en": [
+        "{rival}"
+      ],
+      "text": [
+        "{rival}"
+      ]
+    },
+    {
+      "en": [
+        "{player}, did you hear? The highest roof's the castle's! And the Stillers have stopped pretending. The keep's gate is wide open."
+      ],
+      "text": [
+        "{player}, ai auzit? Cel mai înalt acoperiș e al cetății! Iar Stillerii nu se mai prefac. Poarta donjonului e larg deschisă."
+      ]
+    },
+    {
+      "en": [
+        "I'm already running. Don't you dare get there first!"
+      ],
+      "text": [
+        "Eu deja alerg. Să nu îndrăznești să ajungi înaintea mea!"
+      ]
+    }
   ]
 }

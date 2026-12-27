@@ -180,6 +180,8 @@ label Read
 script OnEnter
   if not flag FLAG_CARPATHIA_EVENING_OWED end
   scene "The evening comes home"
+  # (the roof's own light, held by its scene, came out with the player)
+  lighting clock
   setflag FLAG_CARPATHIA_MURGILA_EVENING
   letterbox on
   camera look evening_over_the_faces 2.2

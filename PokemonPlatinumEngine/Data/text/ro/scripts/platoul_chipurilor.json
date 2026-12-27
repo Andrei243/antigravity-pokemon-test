@@ -268,5 +268,23 @@
         "Le-ai citit pe toate patru? Atunci ești gata de el. Dă și o steluță aurie pentru asta, dar numai dacă ceri."
       ]
     }
+  ],
+  "OnEnter": [
+    {
+      "en": [
+        "Down on the terrace a dark horse goes by at a walk, and the shadows of the stone faces get up and follow it."
+      ],
+      "text": [
+        "Jos, pe terasă, trece la pas un cal întunecat, iar umbrele chipurilor de piatră se ridică și merg după el."
+      ]
+    },
+    {
+      "en": [
+        "All the evenings the plateau was owed go over it in one breath. In Chipeana somebody lights a lantern, and somebody else begins to clap."
+      ],
+      "text": [
+        "Toate serile cu care platoul rămăsese dator trec peste el dintr-o suflare. În Chipeana cineva aprinde un felinar, iar altcineva începe să bată din palme."
+      ]
+    }
   ]
 }
