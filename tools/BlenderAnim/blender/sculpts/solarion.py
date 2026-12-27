@@ -1,287 +1,290 @@
-# Solarion (No. 2078 of our own, grown from Rapidash) sculpted from nothing on the skeleton and clips of the game's own
-# export of it (sculptkit.py):
+# Solarion (No. 2078 of our own) sculpted from nothing on the skeleton and clips of the game's own export of it
+# (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/solarion.py -- <the export's Solarion.glb> <out.glb>
-# From its drawing (docs/art/reference/gemini/kanto/2078-Solarion.jpg): Rapidash cast in golden bronze and grown a pair
-# of wings: a heavier horse with an arched neck, scrolls engraved on its haunch, side and neck, gold greaves over
-# hooves of cooling lava, a long horn of ember wound from orange to gold, blank burning eyes under a hard brow; from its
-# shoulders two bronze arms rise and carry wings of flame, yellow at the arm and red-orange at the tips; the mane and
-# the tail are the same fire, streaming back, tongues of it lie on its breast and shoulders and trail from each hoof.
-# The frame of trunk, legs and head is Rapidash's (rapidash.py, which builds as it is read and so is copied, not
-# imported), set on this export's joints; the locks and the engraved lines are made as Kirinine's.
+# From our drawing and its three views (ours_Solarion_art, _v1 to _v3): a horse cast in golden bronze that has taken fire.
+# A deep-chested body on strong legs, an arched neck, a long wound horn of ember set forward from the brow, blank burning
+# eyes; from its shoulders two bronze arms rise and carry wings of flame, spread back; its mane streams from the poll over
+# the withers as long as the body, its tail falls behind in a great curl; scrolls are cut on its haunch and its neck, fire
+# lies on its breast, and each hoof of cooling lava leaves flames. All fire is broad smooth masses, yellow at the root and
+# red at the torn tips, each a mesh of its own that gives its own light (Flame, from ponyta.py, in these colours).
+# The horse is written straight ahead and then turned a little to its left, its head some more (Stage), so that both of
+# the game's cameras see the line of its neck, its horn and its back.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, blade, hull, lathe, torus, srgb, inside, smoothstep, unit, polygon, eye_look, spline, outward, sibling, args
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from sculptkit import Kit, ell, tube, blade, hull, lathe, torus, srgb, smoothstep, unit, spline, outward, sibling, args
 
-kin = sibling("kirinine")
-lick = kin.lick
+pt = sibling("ponyta")
+steady = sibling("tripluma").steady
+lay_eyes = sibling("pincerex").lay_eyes
 
-BRONZE, LIT, DARK, CUT = "#C9842A", "#E8AC3C", "#985A1C", "#74400F"
-GOLD, EDGE, HOOF, LAVA = "#E2A64C", "#A8681F", "#3A211C", "#FF7E1E"
-RED, ORANGE, AMBER, YELLOW = "#F0560F", "#FB8416", "#FDB528", "#FFE868"
-INK, FIRE, WHITE = "#4A2408", "#FFC21E", "#FFF6B4"
-
-H = np.array([0, -0.352, 0.868])                                     # the head's middle
-LEG_X, FORE_Y, HIND_Y = 0.088, -0.19, 0.235
-
-
-NECK, BIG = np.array([0, -0.318, 0.86]), 1.2                         # the head's growth about the top of the neck
+BRONZE, LIT, DARK, CUT = "#BE7C2C", "#E0A244", "#8E5521", "#7A471A"
+GOLD, EDGE, HOOF, LAVA = "#B0702A", "#7E4A1A", "#34201C", "#FF8A22"
+INK, HOT = "#4A2408", "#FFD23A"
+pt.FIRE = [(0.0, "#FFE56E"), (0.26, "#FFC738"), (0.5, "#FF9A22"), (0.74, "#FA6C1A"), (1.0, "#E84A18")]
 
 
-def grown(p):
-    """A place on the head as it is laid out, on the grown head (a fifth larger, or the face is lost at the game's size)."""
-    return NECK + (np.asarray(p, float) - NECK) * BIG
+class Flame(pt.Flame):
+    """Ponyta's flame, its streaks laid along each lick from root to tip (hers run with one wind for the whole flame, which
+    crosses a tail that falls and a wing that rises)."""
+
+    def lick(self, pts, radii, bone, heat=(0.0, 1.0), flat=None, face=None):
+        super().lick(pts, radii, bone, heat, flat, face)
+        C = self.L[-1][0]; T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True) + 1e-9
+        W = np.cross(self.b.way(unit(*(self.face if face is None else face))), T); W /= np.linalg.norm(W, axis=1, keepdims=True) + 1e-9
+        self.L[-1] = (*self.L[-1], W, np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]))
+
+    def build(self, voxel=0.0075, weigh=None):
+        cache = {}
+        def heat(P):
+            if len(cache.get("h", ())) != len(P):
+                w, h, k2, wave = np.full(len(P), 1e-9), np.zeros(len(P)), np.full(len(P), 1e-12), np.zeros(len(P))
+                for j, (C, r, q, W, far) in enumerate(self.L):
+                    D = np.sqrt(((P[:, None] - C[None]) ** 2).sum(2)) / r[None]; i = D.argmin(1); d = D[np.arange(len(P)), i]; k = np.exp(-2.2 * d ** 2)
+                    w += k; h += k * (q[i] + 0.2 * np.clip(d - 0.4, 0, 1))
+                    a = ((P - C[i]) * W[i]).sum(1); k2 += k ** 3; wave += k ** 3 * np.sin(a * 150 + 1.5 * np.sin(far[i] * 19 + j) + 1.9 * j)
+                h /= w; cache["h"] = h + 0.085 * wave / k2 * smoothstep(0.06, 0.3, h)
+            return cache["h"]
+        for (t0, _), (t1, c) in zip(pt.FIRE, pt.FIRE[1:]):
+            self.b.k.paint(lambda P, t0=t0, t1=t1: smoothstep(t0, t1, heat(P)), c)
+        if weigh:
+            self.b.k.weigh = weigh
+        pt.crumbs(self.b.k.build(voxel=voxel, smooth=2, name=self.name, wband=0.05))
 
 
-class Fires:
-    """Tongues of flame gathered by bone and colour, so that each is one glowing piece in the file."""
-
-    def __init__(self):
-        self.all = {}
-
-    def add(self, bone, colour, pts, radii, axis, f=0.42):
-        self.all.setdefault((bone, colour), []).append(lick(pts, radii, axis, f))
-
-    def lay(self, k):
-        for i, ((bone, colour), shapes) in enumerate(self.all.items()):
-            V, F, n = [], [], 0
-            for v, f in shapes:
-                V.append(v); F += [[j + n for j in q] for q in f]; n += len(v)
-            k.add(f"fire{i}", (np.vstack(V), F), colour, bone, fuse=False, glow=colour)
+YAW, HEAD_YAW, HANG, POLL = -14.0, -15.0, 13.0, np.array([0, -0.245, 0.9])
+HC = np.array([0, -0.306, 0.948])                                         # the head's middle, before it is turned
+BIG = 1.13                                                                  # the head's growth over the drawing's
 
 
-def tongue(base, d, L, up, bend=1.0, flick=0.2):
-    """The line of a tongue of flame from base along d: it sways and flicks up at its point."""
-    base, d = np.array(base, float), unit(*d)
-    up = np.array(up, float); up = unit(*(up - d * (up @ d)))
-    return [base + d * L * t + up * L * h for t, h in ((0, 0), (0.25, -0.05 * bend), (0.5, 0.03 * bend), (0.74, 0.04 * bend), (0.9, 0.04 * bend + flick * 0.45), (1.0, 0.04 * bend + flick))]
+def rz(a):
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
 
 
-SHAPE = (0.6, 1.0, 0.95, 0.66, 0.34, 0.03)
+def rx(a):
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    return np.array([[1.0, 0, 0], [0, c, -s], [0, s, c]])
 
 
-def add_body(k):
-    k.add("chest", ell((0, -0.15, 0.55), (0.12, 0.122, 0.152)), BRONZE, "body")
-    k.add("barrel", ell((0, 0.035, 0.53), (0.115, 0.2, 0.142)), BRONZE, "body")
-    k.add("rump", ell((0, 0.195, 0.565), (0.117, 0.115, 0.122)), BRONZE, "body")
-    k.add("pec", ell((0.05, -0.222, 0.548), (0.055, 0.045, 0.062)), BRONZE, "body", mirror=True)
-    k.add("neck", tube([(0, -0.15, 0.6), (0, -0.235, 0.715), (0, -0.29, 0.81), (0, -0.312, 0.875)], [0.108, 0.086, 0.071, 0.062]), BRONZE, "head")
-    # the legs: broad above, clean bone below
-    k.add("shoulder", ell((LEG_X - 0.004, FORE_Y + 0.018, 0.485), (0.062, 0.078, 0.115)), BRONZE, "leg{s}", mirror=True)
-    k.add("fore", tube([(LEG_X, FORE_Y, 0.45), (LEG_X + 0.003, FORE_Y - 0.004, 0.36), (LEG_X + 0.004, FORE_Y - 0.008, 0.262), (LEG_X + 0.004, FORE_Y, 0.15), (LEG_X + 0.004, FORE_Y - 0.002, 0.075)], [0.064, 0.053, 0.044, 0.037, 0.038]),
-          BRONZE, "leg{s}", mirror=True)
-    k.add("thigh", ell((LEG_X - 0.008, HIND_Y - 0.022, 0.455), (0.069, 0.108, 0.13)), BRONZE, "hind{s}", mirror=True)
-    k.add("hind", tube([(LEG_X, HIND_Y - 0.02, 0.42), (LEG_X + 0.003, HIND_Y + 0.012, 0.33), (LEG_X + 0.004, HIND_Y + 0.036, 0.265), (LEG_X + 0.004, HIND_Y + 0.022, 0.15), (LEG_X + 0.004, HIND_Y + 0.004, 0.075)],
-                       [0.066, 0.05, 0.041, 0.036, 0.037]), BRONZE, "hind{s}", mirror=True)
-    # light along the back and shade beneath
-    trunk = ["chest", "barrel", "rump", "shoulder", "thigh", "neck"]
-    k.paint(lambda P: 0.75 * smoothstep(0.56, 0.69, P[:, 2]) * (P[:, 1] > -0.16), LIT, on=trunk)
-    k.paint(lambda P: 0.6 * (1 - smoothstep(0.4, 0.5, P[:, 2])), DARK, on=["chest", "barrel", "rump"])
-    k.paint(lambda P: 0.5 * (1 - smoothstep(0.16, 0.36, P[:, 2])), DARK, on=["fore", "hind"])
+class Stage:
+    """The kit seen by a horse that stands straight: every place is turned by YAW, and while head is set, grown about the
+    poll, bowed by HANG and turned with the head first."""
 
+    def __init__(self, k):
+        self.k, self.B, self.H, self.head = k, rz(YAW), rz(HEAD_YAW) @ rx(HANG), False
 
-def add_feet(k, fires):
-    for tag, bone, y, knee, ky in (("f", "leg{s}", FORE_Y, 0.262, -0.008), ("h", "hind{s}", HIND_Y + 0.004, 0.25, 0.034)):
-        x = LEG_X + 0.004
-        # a hoof of dark stone, cloven, lit cracks across it
-        out_ = [(x - 0.037, y - 0.014), (x - 0.018, y - 0.053), (x + 0.018, y - 0.053), (x + 0.037, y - 0.014), (x + 0.032, y + 0.03), (x, y + 0.042), (x - 0.032, y + 0.03)]
-        foot = [(a + (a - x) * 0.18, b + (b - y) * 0.2, 0.0) for a, b in out_] + [(a, b + 0.004, 0.058) for a, b in out_] + [(x + (a - x) * 0.82, y + (b - y) * 0.8, 0.077) for a, b in out_]
-        k.add(f"hoof{tag}", hull(foot), HOOF, bone, fuse=False, mirror=True, surface="shell")
-        for i, L in enumerate((((-0.031, -0.05, 0.062), (-0.02, -0.063, 0.045), (-0.027, -0.066, 0.03), (-0.012, -0.0675, 0.012)), ((0.03, -0.049, 0.064), (0.018, -0.063, 0.048), (0.028, -0.064, 0.034), (0.016, -0.0675, 0.014)),
-                               ((0.041, -0.016, 0.058), (0.044, 0.0, 0.04), (0.0465, -0.008, 0.022)))):
-            k.add(f"crack{tag}{i}", tube([(x + a, y + b, z) for a, b, z in L], [0.0052] * len(L), seg=6, per=1), LAVA, bone, fuse=False, mirror=True, glow=LAVA)
-        # the greave, from the knee's plate down to a flared cuff
-        lean = np.array([0, (ky - 0.0) / (knee - 0.09), 1.0])
-        P = [np.array([x, y, 0.088]) + lean * (z - 0.088) for z in (0.088, 0.115, 0.17, 0.215)]
-        k.add(f"greave{tag}", outward(tube(P, [0.05, 0.0425, 0.042, 0.05], seg=16, per=4)), GOLD, bone, fuse=False, mirror=True, surface="metal")
-        for i, (q, r) in enumerate(((P[0], 0.05), (P[3], 0.0505))):              # its rims
-            k.add(f"cuff{tag}{i}", torus(q, lean, r, 0.0075, seg=20, rseg=6), EDGE, bone, fuse=False, mirror=True, surface="metal")
-        c = np.array([x, y + ky - 0.045, knee - 0.01])
-        k.add(f"plate{tag}", hull([c + (0, 0, 0.056), c + (0.027, 0.012, 0.0), c + (0, 0, -0.062), c + (-0.027, 0.012, 0.0), c + (0, -0.014, 0.002), c + (0, 0.03, 0)]), LIT, bone, fuse=False, mirror=True, surface="metal")
-        # and the fire it leaves behind it
+    def out(self, V):
+        V = np.asarray(V, float)
+        return ((V - POLL) @ self.H.T * BIG + POLL if self.head else V) @ self.B.T
+
+    def back(self, P):
+        return np.asarray(P, float) @ self.B
+
+    def way(self, d):
+        d = np.asarray(d, float)
+        return (d @ self.H.T if self.head else d) @ self.B.T
+
+    def add(self, name, shape, colour, bone, mirror=False, **kw):
+        V, F = shape; V = np.asarray(V, float)
+        if not mirror:
+            self.k.add(name, (self.out(V), F), colour, bone, **kw); return
         for s, side in ((1, "R"), (-1, "L")):
-            for i, (z, d, L, r, c) in enumerate(((0.075, (0.25, 1, 0.35), 0.15, 0.026, ORANGE), (0.062, (0.35, 1, 0.02), 0.12, 0.022, RED), (0.09, (0.12, 1, 0.75), 0.13, 0.021, RED), (0.075, (0.3, 1, 0.25), 0.095, 0.022, YELLOW))):
-                p = (x * s + 0.012 * s * (i == 3), y + 0.018, z)
-                fires.add(bone.format(s=side), c, tongue(p, (d[0] * s, d[1], d[2]), L, (0, 0, 1), 1.3, 0.3), [r * g for g in SHAPE], (1, -0.3 * s, 0), 0.55)
+            self.k.add(name + side, (self.out(V * (s, 1, 1)), F if s > 0 else [f[::-1] for f in F]), colour, bone.format(s=side), **kw)
+
+    def paint(self, mask, colour, on=None):
+        self.k.paint(lambda P: mask(self.back(P)), colour, on=on)
 
 
-def add_head(k):
-    k.add("skull", ell(H, (0.072, 0.098, 0.079)), BRONZE, "head")
-    k.add("jowl", ell(H + (0.02, 0.006, -0.03), (0.053, 0.07, 0.062)), BRONZE, "head", mirror=True)
-    k.add("snout", tube([H + (0, -0.05, 0.005), H + (0, -0.115, -0.046), H + (0, -0.17, -0.092)], [0.066, 0.053, 0.047]), BRONZE, "head")
-    k.add("lip", ell(H + (0, -0.168, -0.118), (0.041, 0.045, 0.03), rot=(35, 0, 0)), BRONZE, "head")
-    shrunk = lambda P: NECK + (P - NECK) / BIG
-    blaze = lambda P: (0.55 * smoothstep(0.5, 0.9, -(P[:, 1] - H[1]) * 5.5) * inside(0.05 + 0.9 * (P[:, 1] - H[1]) + 0.02 - (P[:, 2] - H[2]), 0.02) * inside(np.abs(P[:, 0]) - 0.022, 0.012))
-    k.paint(lambda P: blaze(shrunk(P)), LIT, on=["skull", "snout"])
-    # a hard brow over each eye, and the ears
-    k.add("brow", tube([H + (0.036, -0.082, 0.034), H + (0.063, -0.05, 0.05), H + (0.07, 0.0, 0.055)], [0.02, 0.024, 0.016]), BRONZE, "head", mirror=True)
-    E = [np.array(p) for p in ((0.04, -0.305, 0.925), (0.056, -0.302, 0.97), (0.066, -0.302, 1.005), (0.068, -0.308, 1.04))]
-    k.add("ear", outward(blade(E, [0.028, 0.029, 0.019, 0.003], (0.35, 1, 0), 0.6)), BRONZE, "ear{s}", fuse=False, mirror=True)
-    k.add("earin", lick([p + (0.004, -0.0125, 0.0) for p in E[:3]] + [E[3] + (0, -0.006, -0.012)], [0.014, 0.018, 0.012, 0.002], (0.35, 1, 0), 0.45), CUT, "ear{s}", fuse=False, mirror=True)
-    # the horn: a long cone of ember, orange at its root and gold at its point, a ridge wound round it
-    a, d, L = H + (0, -0.062, 0.062), unit(0, -0.62, 0.78), 0.3
-    R = lambda t: 0.033 * (1 - t) ** 0.9 + 0.0015
-    cuts = (0.0, 0.3, 0.62, 1.0)
-    for i, c in enumerate(("#E8500A", "#F0700F", "#F7A02A")):
-        t = np.linspace(cuts[i], cuts[i + 1], 5)
-        k.add(f"horn{i}", lathe(a, d, [(0, cuts[i] * L)] + [(R(q), q * L) for q in t] + ([(0, L * 1.004)] if i == 2 else [(0, cuts[i + 1] * L)]), seg=18), c, "head", fuse=False, glow=c)
-    u = unit(*np.cross(d, (1.0, 0, 0))); w = np.cross(d, u)
-    q = np.linspace(0, 0.93, 46)
-    helix = [a + d * L * t + (u * math.cos(t * 2 * math.pi * 4) + w * math.sin(t * 2 * math.pi * 4)) * R(t) for t in q]
-    k.add("wind", tube(helix, 0.0115 * (1 - 0.7 * q), seg=8, per=2), "#FFD27A", "head", fuse=False, surface="shell")
-    for p in k.parts:
-        if p["bone"] in ("head", "earR", "earL") and p["name"] != "neck":
-            p["V"] = grown(p["V"])
+# ---- the horse ----------------------------------------------------------------------------------------------------------------------
+FORE = {"R": (0.088, -0.232), "L": (0.09, -0.178)}                         # each hoof: how far out, and where along the body
+HIND = {"R": (0.09, 0.232), "L": (0.09, 0.29)}
 
 
-def add_wings(k, fires):
-    O = np.array([0.088, -0.055, 0.652])
-    B, Z = unit(0.2, 0.98, 0.0), unit(0.12, 0.05, 1.0)                    # its plane: back and a little out (further out, the far wing stands behind the horn)
-    Z = unit(*(Z - B * (Z @ B))); F = np.cross(B, Z)
-    at = lambda a, z, o=0.0: O + B * a + Z * z + F * o
-    S = 1.1
-    ARM = [(0.0, 0.0), (0.045, 0.085), (0.085, 0.2), (0.15, 0.32), (0.255, 0.41)]
-    k.add("wingroot", ell(O + (-0.012, 0.0, -0.01), (0.045, 0.062, 0.055)), BRONZE, "wing{s}", mirror=True)
-    k.add("arm", outward(blade([at(a * S, z * S, 0.0) for a, z in ARM], [0.05, 0.043, 0.037, 0.028, 0.004], F, 0.85)), BRONZE, "wing{s}", fuse=False, mirror=True)
-    k.add("spur", outward(blade([at(0.085 * S, 0.17 * S), at(0.1 * S, 0.27 * S), at(0.112 * S, 0.372 * S)], [0.031, 0.026, 0.003], F, 0.8)), BRONZE, "wing{s}", fuse=False, mirror=True)
-    for i, t in enumerate((0.3, 0.45, 0.6)):                                 # the ragged feathers along its lower side
-        L = spline([(*p, 0) for p in ARM], n=41)[int(t * 40)][:2] * S
-        k.add(f"armtuft{i}", outward(blade([at(L[0] - 0.005, L[1] + 0.02), at(L[0] + 0.045, L[1] - 0.012), at(L[0] + 0.085, L[1] - 0.01)], [0.024, 0.017, 0.002], F, 0.8)), DARK, "wing{s}", fuse=False, mirror=True)
-    # the long feathers, each a red tongue with an orange and a yellow one laid along it: from the arm to where it ends
-    LONG = [((0.225, 0.375), (0.56, 0.575)), ((0.19, 0.335), (0.585, 0.475)), ((0.16, 0.29), (0.57, 0.38)), ((0.13, 0.245), (0.54, 0.295)), ((0.105, 0.2), (0.495, 0.215)), ((0.085, 0.155), (0.44, 0.14)),
-            ((0.065, 0.11), (0.375, 0.075)), ((0.045, 0.07), (0.3, 0.022)), ((0.02, 0.03), (0.21, -0.015))]
-    line = spline([(*p, 0) for p in ARM], n=41)[:, :2]
+def add_body(b):
+    b.add("barrel", ell((0, 0.03, 0.548), (0.113, 0.215, 0.136)), BRONZE, "body")
+    b.add("chest", ell((0, -0.15, 0.562), (0.124, 0.136, 0.16)), BRONZE, "body")
+    b.add("croup", ell((0, 0.2, 0.578), (0.117, 0.125, 0.126)), BRONZE, "body")
+    b.add("withers", ell((0, -0.085, 0.662), (0.056, 0.12, 0.05)), BRONZE, "body")
+    b.add("pec", ell((0.052, -0.238, 0.54), (0.056, 0.05, 0.07)), BRONZE, "body", mirror=True)
+    V, F = tube([(0, -0.115, 0.6), (0, -0.165, 0.7), (0, -0.198, 0.8), (0, -0.226, 0.89), (0, -0.268, 0.952)], [0.138, 0.127, 0.108, 0.091, 0.07], seg=24)
+    b.add("neck", (V * (0.8, 1, 1), F), BRONZE, "head")
+    for side, s in (("R", 1), ("L", -1)):
+        x, y = FORE[side]; q = lambda X, Y, Z: np.array([X * s, Y, Z])
+        b.add("shoulder" + side, ell(q(0.082, -0.165, 0.505), (0.06, 0.088, 0.125), rot=(14, 0, 0)), BRONZE, "leg" + side)
+        b.add("fore" + side, tube([q(0.086, -0.18, 0.46), q(0.087, -0.19 + 0.35 * (y + 0.19), 0.36), q(x, y + 0.01, 0.262), q(x, y + 0.012, 0.16), q(x, y + 0.004, 0.075)], [0.068, 0.051, 0.0455, 0.036, 0.039], seg=18), BRONZE, "leg" + side)
+        xh, yh = HIND[side]
+        b.add("thigh" + side, ell(q(0.077, 0.205, 0.485), (0.068, 0.112, 0.142), rot=(-12, 0, 0)), BRONZE, "hind" + side)
+        b.add("hind" + side, tube([q(0.084, 0.195, 0.43), q(0.088, 0.21 + 0.4 * (yh - 0.235), 0.345), q(xh, yh + 0.052, 0.262), q(xh, yh + 0.03, 0.16), q(xh, yh + 0.004, 0.075)], [0.08, 0.06, 0.044, 0.036, 0.039], seg=18), BRONZE, "hind" + side)
+    trunk = ["barrel", "chest", "croup", "withers", "shoulder", "thigh", "neck"]
+    b.paint(lambda P: 0.7 * smoothstep(0.57, 0.7, P[:, 2]) * smoothstep(-0.2, -0.08, P[:, 1]), LIT, on=trunk)
+    b.paint(lambda P: 0.6 * (1 - smoothstep(0.41, 0.52, P[:, 2])), DARK, on=["barrel", "chest", "croup", "pec"])
+    b.paint(lambda P: 0.45 * (1 - smoothstep(0.2, 0.38, P[:, 2])), DARK, on=["fore", "hind"])
+
+
+def add_feet(b):
+    for tag, table, dk in (("leg", FORE, 0.01), ("hind", HIND, 0.034)):
+        for side, s in (("R", 1), ("L", -1)):
+            x, y = table[side][0] * s, table[side][1]; bone = tag + side
+            rim = [(-0.04, -0.012), (-0.022, -0.054), (0.022, -0.054), (0.04, -0.012), (0.035, 0.032), (0, 0.045), (-0.035, 0.032)]
+            b.add("hoof" + bone, hull([(x + a * 1.2, y + c * 1.22, 0.0) for a, c in rim] + [(x + a, y + c + 0.004, 0.06) for a, c in rim] + [(x + a * 0.84, y + c * 0.82 + 0.004, 0.08) for a, c in rim]), HOOF, bone, fuse=False, surface="shell")
+            for i, L in enumerate((((-0.021, -0.05, 0.064), (-0.012, -0.057, 0.044), (-0.021, -0.061, 0.024)), ((0.019, -0.05, 0.066), (0.012, -0.057, 0.042), (0.021, -0.0615, 0.022)), ((0.0375 * s, -0.006, 0.056), (0.0405 * s, 0.004, 0.034), (0.0435 * s, -0.004, 0.016)))):
+                b.add(f"crack{bone}{i}", outward(tube([(x + p, y + q, z) for p, q, z in L], [0.004, 0.0068, 0.004], seg=6, per=2)), LAVA, bone, fuse=False, glow=LAVA)
+            # the greave: a gold sleeve from the fetlock to under the knee, a diamond plate over the joint
+            low, high = np.array([x, y + 0.006, 0.092]), np.array([x, y + (0.013 if tag == "leg" else 0.036), 0.208]); d = unit(*(high - low))
+            b.add("greave" + bone, outward(tube([low, (low + high) / 2, high], [0.0435, 0.0405, 0.047], seg=20, per=5)), GOLD, bone, fuse=False, surface="metal")
+            for i, (p, r) in enumerate(((low, 0.0435), (high, 0.047))):
+                b.add(f"rim{bone}{i}", torus(p, d, r, 0.007, seg=24, rseg=8), EDGE, bone, fuse=False, surface="metal")
+            c = np.array([x, y + dk - 0.054, 0.244])
+            b.add("plate" + bone, hull([c + p for p in ((0, 0.008, 0.066), (0.036, 0.016, 0), (0, -0.008, -0.062), (-0.036, 0.016, 0), (0, -0.014, 0), (0, 0.04, 0))]), LIT, bone, fuse=False, surface="metal")
+
+
+def add_head(b):
+    b.head = True
+    b.add("skull", ell(HC, (0.064, 0.09, 0.076)), BRONZE, "head")
+    b.add("jowl", ell(HC + (0.028, 0.004, -0.038), (0.046, 0.07, 0.066)), BRONZE, "head", mirror=True)
+    b.add("snout", tube([HC + (0, -0.04, 0.002), HC + (0, -0.096, -0.05), HC + (0, -0.136, -0.098)], [0.063, 0.051, 0.0455], seg=20), BRONZE, "head")
+    b.add("nose", ell(HC + (0, -0.143, -0.112), (0.043, 0.044, 0.041), rot=(30, 0, 0)), BRONZE, "head")
+    b.add("chin", ell(HC + (0, -0.113, -0.139), (0.031, 0.034, 0.022), rot=(30, 0, 0)), DARK, "head")
+    b.add("brow", tube([HC + (0.036, -0.084, 0.02), HC + (0.057, -0.046, 0.042), HC + (0.059, 0.006, 0.052)], [0.018, 0.0245, 0.016]), BRONZE, "head", mirror=True)
+    b.add("cheekbone", tube([HC + (0.047, 0.004, -0.018), HC + (0.05, -0.044, -0.034), HC + (0.041, -0.094, -0.066)], [0.018, 0.017, 0.011]), BRONZE, "head", mirror=True)
+    E = [HC + p for p in ((0.03, 0.03, 0.05), (0.046, 0.032, 0.092), (0.056, 0.03, 0.126), (0.056, 0.02, 0.162))]
+    b.add("ear", outward(blade(E, [0.027, 0.029, 0.02, 0.003], (0.35, 1, 0), 0.6)), BRONZE, "ear{s}", fuse=False, mirror=True)
+    b.add("earin", outward(blade([p + (0.004, -0.012, 0) for p in E[:3]] + [E[3] + (0, -0.006, -0.014)], [0.013, 0.018, 0.012, 0.002], (0.35, 1, 0), 0.4)), CUT, "ear{s}", fuse=False, mirror=True)
+    # the horn: a long cone of ember, orange at its root and pale gold at its point, one ridge wound round it
+    a, d, L = HC + (0, -0.066, 0.052), unit(0, -0.45, 0.89), 0.315; R = lambda t: 0.032 * (1 - t) ** 0.85 + 0.0018; cuts = (0.0, 0.16, 0.34, 0.54, 0.76, 1.0)
+    for i, c in enumerate(("#EE641C", "#F47820", "#FA8E28", "#FDA636", "#FFC04C")):
+        t = np.linspace(cuts[i], cuts[i + 1], 6)
+        b.add(f"horn{i}", lathe(a, d, [(0, cuts[i] * L)] + [(R(q), q * L) for q in t] + [(0, cuts[i + 1] * L * 1.002)], seg=20), c, "head", fuse=False, glow=c)
+    u = unit(*np.cross(d, (1.0, 0, 0))); w = np.cross(d, u); q = np.linspace(0.02, 0.94, 60)
+    b.add("wind", outward(tube([a + d * L * t + (u * math.cos(t * 9 * math.pi) + w * math.sin(t * 9 * math.pi)) * R(t) for t in q], 0.0088 * (1 - 0.66 * q), seg=8, per=2)), "#FFC864", "head", fuse=False, surface="shell")
+    b.head = False
+
+
+# ---- the fire -----------------------------------------------------------------------------------------------------------------------
+def add_mane(b):
+    """From behind the horn over the crown and down the whole crest, streaming back past the withers; some falls before the
+    far side of the neck."""
+    f = Flame(b, "flame.mane", (1, 0, 0), flat=0.62)
+    q = lambda y, z, x=0.0: np.array([x, y + np.interp(z, [0.6, 0.8, 1.0], [0.012, 0.036, 0.058]), z + np.interp(z, [0.8, 1.0], [0.0, 0.026])])      # (the crest's own bow)
+    # the crown's share leans with the turned head, so it starts where the poll stands
+    f.lick([q(-0.375, 1.0, -0.03), q(-0.3, 1.065, -0.012), q(-0.17, 1.1, 0), q(-0.03, 1.09, 0.01), q(0.085, 1.125, 0.018), q(0.15, 1.215, 0.024)], [0.036, 0.074, 0.088, 0.074, 0.042, 0.003], "head", (0.0, 1.0))
+    f.lick([q(-0.33, 0.965, -0.01), q(-0.21, 1.005, 0.012), q(-0.08, 1.0, 0.03), q(0.05, 0.995, 0.038), q(0.145, 1.035, 0.045)], [0.056, 0.088, 0.09, 0.054, 0.003], "head", (0.0, 1.0))
+    f.lick([q(-0.27, 0.89, 0.01), q(-0.16, 0.92, -0.012), q(-0.04, 0.905, -0.02), q(0.06, 0.9, -0.02), q(0.14, 0.93, -0.02)], [0.056, 0.082, 0.08, 0.05, 0.003], "head", (0.0, 0.96))
+    f.lick([q(-0.205, 0.81), q(-0.11, 0.835, 0.014), q(-0.01, 0.82, 0.02), q(0.075, 0.835, 0.024)], [0.054, 0.07, 0.054, 0.003], "head", (0.02, 0.9))
+    f.lick([q(-0.15, 0.735), q(-0.065, 0.76, -0.01), q(0.02, 0.755, -0.012)], [0.042, 0.046, 0.003], "head", (0.05, 0.8))
+    for pts, r, h in ((((-0.25, 1.07), (-0.16, 1.125), (-0.075, 1.15), (-0.015, 1.205)), 0.044, 0.4), (((-0.11, 1.1), (-0.03, 1.145), (0.03, 1.165), (0.055, 1.215)), 0.042, 0.45), (((0.0, 1.02), (0.08, 1.035), (0.15, 1.065), (0.19, 1.115)), 0.036, 0.55), (((-0.01, 0.92), (0.07, 0.95), (0.13, 0.985)), 0.034, 0.5)):
+        f.lick([q(*p, 0.008) for p in pts], [r, r * 0.92, r * 0.5, 0.003][:len(pts) - 1] + [0.003], "head", (h, 1.0))
+    f.lick([q(-0.29, 0.965, -0.025), q(-0.32, 0.87, -0.1), q(-0.335, 0.765, -0.126), q(-0.355, 0.67, -0.13), q(-0.4, 0.605, -0.138)], [0.05, 0.056, 0.053, 0.032, 0.003], "head", (0.12, 1.0), flat=0.7, face=(0.75, 0.65, 0))
+    f.lick([q(-0.225, 0.94, -0.03), q(-0.245, 0.845, -0.095), q(-0.255, 0.75, -0.12), q(-0.262, 0.67, -0.124), q(-0.292, 0.61, -0.128)], [0.056, 0.06, 0.05, 0.03, 0.003], "head", (0.15, 0.95), flat=0.7, face=(0.75, 0.65, 0))
+    f.build(0.0116, weigh=pt.shared(lambda P: smoothstep(-0.12, 0.14, b.back(P)[:, 1]), "head", "mane", 0.3))
+
+
+def add_tail(b):
+    """Out of the croup, up and over, and down behind in a great fall that curls under at its end."""
+    side = unit(0.3, 0.95, 0); A = lambda u, z: np.array([0, 0.275, 0]) + side * (u - 0.275) + (0, 0, z)
+    f = Flame(b, "flame.tail", np.cross(side, (0, 0, 1.0)), flat=0.55)
+    f.torn([A(0.225, 0.6), A(0.31, 0.66), A(0.4, 0.692), A(0.49, 0.65), A(0.552, 0.54), A(0.555, 0.415), A(0.505, 0.31), A(0.425, 0.24), A(0.34, 0.215)], [0.02, 0.033, 0.062, 0.104, 0.13, 0.13, 0.104, 0.062, 0.004], None, "tail",
+           ((0.3, 1, 0.15, 0.044, 34), (0.4, 1, 0.17, 0.048, 38), (0.53, 1, 0.17, 0.046, 40), (0.66, 1, 0.16, 0.042, 42), (0.8, 1, 0.13, 0.034, 40), (0.47, -1, 0.14, 0.04, 24), (0.6, -1, 0.14, 0.036, 26), (0.74, -1, 0.11, 0.028, 24)), (0.0, 0.95))
+    f.build(0.0116)
+
+
+ARM = [(0.0, 0.0), (0.075, 0.09), (0.128, 0.205), (0.178, 0.322), (0.282, 0.418), (0.4, 0.486)]
+TIPS = [(0.625, 0.545), (0.645, 0.44), (0.61, 0.342), (0.565, 0.252), (0.505, 0.166), (0.43, 0.088), (0.345, 0.024), (0.25, -0.022), (0.15, -0.04)]
+
+
+def add_wings(b):
+    """Each a bronze arm that rises from the shoulder and carries a sail of flame spread back: long feathers of fire run
+    together, torn at their tips, and shorter pale ones over their roots."""
+    line = spline([(*p, 0) for p in ARM], n=101)[:, :2]
+    for s, side, out in ((1, "R", (0.42, 0.9, 0.0)), (-1, "L", (0.3, 0.95, 0.0))):
+        O = np.array([0.082, -0.065, 0.655]); B = unit(*out); Z = unit(0.16, -0.05, 1.0); Z = unit(*(Z - B * (Z @ B))); N = np.cross(B, Z)
+        m = np.array([s, 1, 1.0]); at = lambda p, l=0.0: (O + B * p[0] + Z * p[1] + N * l) * m; bone = "wing" + side
+        b.add("root" + side, ell((O + (-0.014, 0.0, -0.012)) * m, (0.046, 0.07, 0.058)), BRONZE, bone)
+        b.add("arm" + side, outward(blade([at(p) for p in ARM], [0.05, 0.039, 0.033, 0.0285, 0.019, 0.004], N * m, 0.95)), BRONZE, bone, fuse=False)
+        for i, pts in enumerate((((0.152, 0.262), (0.146, 0.345), (0.118, 0.415)),)):
+            b.add(f"spur{side}{i}", outward(blade([at(p) for p in pts], [0.03, 0.023, 0.003], N * m, 0.8)), BRONZE, bone, fuse=False)
+        f = Flame(b, "flame.wing" + side, N * m, flat=0.34)
+        for i, tip in enumerate(TIPS):
+            t = np.interp(i, [0, len(TIPS) - 1], [0.9, 0.1]); a, e = line[int(t * 100)], np.array(tip); a = a + (e - a) / np.linalg.norm(e - a) * (0.034 if t > 0.75 else 0.014); v = e - a; n = np.array([-v[1], v[0]])
+            r = 0.056 - 0.0022 * i
+            f.lick([at(a), at(a + v * 0.34 - n * 0.015), at(a + v * 0.66 - n * 0.02), at(a + v * 0.87 + n * 0.012), at(e + n * 0.075)], [r * 0.62, r, r * 0.88, r * 0.46, 0.003], bone, (0.0, 1.0))
+            if i < len(TIPS) - 1:                                                  # a shorter red lick in each gap
+                g = e * 0.5 + np.array(TIPS[i + 1]) * 0.5; g = a + (g - a) * 0.9
+                f.lick([at(a + (g - a) * 0.45, -0.004), at(a + (g - a) * 0.76, -0.004), at(g + n * 0.03, -0.004)], [r * 0.7, r * 0.55, 0.003], bone, (0.5, 1.0))
+        for i, t in enumerate(np.linspace(0.8, 0.14, 6)):                           # the pale short ones over their roots
+            g = np.array([math.cos(w := math.radians(-20 + 46 * t)), math.sin(w)]); a = line[int(t * 100)] + g * 0.016; v = g * (0.15 + 0.05 * t); e = a + v
+            f.lick([at(a, 0.004), at(a + v * 0.55, 0.009), at(e, 0.005)], [0.026, 0.033, 0.004], bone, (0.0, 0.2))
+        f.build(0.0116)
+
+
+def add_marks(b):
+    """The fire that lies on its breast and shoulders, and what each hoof leaves behind it."""
     for s, side in ((1, "R"), (-1, "L")):
-        m = np.array([s, 1, 1.0]); bone = f"wing{side}"
-        def put(colour, b, e, r, lift, f0, f1, flick, f=0.4):
-            b, e = np.array(b) * S, np.array(e) * S
-            v = e - b; n = np.array([-v[1], v[0]])
-            q = [(f0, 0), (f0 + (f1 - f0) * 0.25, 0.03), (f0 + (f1 - f0) * 0.5, 0.025), (f0 + (f1 - f0) * 0.75, 0.0), (f0 + (f1 - f0) * 0.91, 0.01), (f1, flick)]
-            P = [at(*(b + v * t + n * h), lift) * m for t, h in q]
-            fires.add(bone, colour, P, [r * g for g in (0.7, 1.0, 1.0, 0.8, 0.48, 0.03)], F * m, f)
-        for i, (b, e) in enumerate(LONG):
-            o = 0.006 * (i % 2)
-            put(RED, b, e, 0.043 - 0.0012 * i, o, 0.0, 1.0, 0.075)
-            put(ORANGE, b, e, 0.036 - 0.001 * i, o, 0.0, 0.8, 0.05, f=0.6)
-            put(AMBER, b, e, 0.03 - 0.001 * i, o, 0.0, 0.62, 0.05, f=0.85)
-            if i < 8:                                                         # a red lick between each two, short of their ends
-                e2 = (np.array(e) * 0.5 + np.array(LONG[i + 1][1]) * 0.5) * 0.93 + np.array(b) * 0.07
-                put(RED, b, e2, 0.034, -0.004, 0.2, 1.0, 0.06)
-        # two rows of short yellow feathers over their roots, under the arm
-        for row, (reach, r, lift, c) in enumerate(((0.215, 0.031, 0.0, YELLOW), (0.125, 0.027, 0.0, YELLOW))):
-            for i, t in enumerate(np.linspace(0.04, 0.9, 10 if row == 0 else 9)):
-                b = line[int(t * 40)]
-                e = b + np.array([math.cos(a := math.radians(-14 + 44 * t)), math.sin(a)]) * reach * (0.72 + 0.4 * t)
-                put(c if (i + row) % 3 else AMBER, b, e, r, 0.0, 0.0, 1.0, 0.09, f=1.02 + 0.22 * row)
+        f = Flame(b, "flame.breast" + side, (s, -0.55, 0), flat=0.5); m = np.array([s, 1, 1.0]); q = lambda *p: np.array(p) * m
+        f.lick([q(0.104, -0.232, 0.505), q(0.122, -0.19, 0.58), q(0.108, -0.14, 0.655), q(0.095, -0.115, 0.725)], [0.022, 0.036, 0.024, 0.003], "body", (0.55, 1.0))
+        f.lick([q(0.112, -0.2, 0.545), q(0.127, -0.14, 0.6), q(0.118, -0.085, 0.66)], [0.028, 0.026, 0.003], "body", (0.5, 0.9))
+        f.lick([q(0.1, -0.24, 0.53), q(0.1, -0.24, 0.62), q(0.083, -0.225, 0.7)], [0.028, 0.026, 0.003], "body", (0.55, 1.0))
+        f.lick([q(0.004, -0.292, 0.49), q(0.038, -0.294, 0.54), q(0.078, -0.268, 0.59)], [0.017, 0.022, 0.003], "body", (0.55, 0.85), face=(0.2 * s, -1, 0.1))
+        f.build(0.0092)
+        for tag, table in (("leg", FORE), ("hind", HIND)):
+            x, y = table[side]; f = Flame(b, "flame." + tag + side, (0.8, -0.6, 0), flat=0.55); o = q(x, y + 0.026, 0.06)
+            for p, r, h in ((((0.012, 0.055, 0.02), (0.022, 0.095, 0.075), (0.03, 0.098, 0.15)), 0.032, (0.15, 1.0)), (((0.012, 0.075, -0.016), (0.03, 0.135, 0.005), (0.042, 0.165, 0.055)), 0.028, (0.3, 1.0)), (((0.0, 0.04, 0.05), (0.004, 0.05, 0.11), (0.002, 0.036, 0.165)), 0.024, (0.3, 1.0))):
+                f.lick([o] + [o + np.array(e) * m for e in p], [r * 0.8, r, r * 0.6, 0.003], tag + side, h)
+            f.build(0.009)
 
 
-def add_mane(k, fires):
-    # from the poll back over the neck in a mass that streams, swung out to the right so that it is seen from both sides
-    rs = np.random.RandomState(2078)
-    root = spline([(0, -0.345, 0.972), (0, -0.27, 0.93), (0, -0.215, 0.84), (0, -0.16, 0.755), (0, -0.1, 0.695)], n=31)
-    for layer, (n, L0, r, spread_, colours) in enumerate(((11, 0.52, 0.05, 0.3, (RED, ORANGE, RED, ORANGE)), (10, 0.42, 0.045, 0.42, (ORANGE, AMBER, ORANGE, YELLOW)), (8, 0.28, 0.04, 0.5, (YELLOW, AMBER, YELLOW, YELLOW)))):
-        for i in range(n):
-            t = (i + 0.3 * layer) / n
-            p = root[int(t * 30)]
-            x = (rs.uniform(-1, 1)) * 0.032
-            sw = 0.3 + spread_ * rs.uniform(-0.9, 0.9)
-            d = (sw, 1, 0.36 - 0.42 * t + rs.uniform(-0.08, 0.08))
-            L = L0 * (1 - 0.42 * t) * rs.uniform(0.88, 1.1)
-            fires.add("mane", colours[i % 4], tongue(p + (x, -0.01, 0), d, L, (0, 0, 1), rs.uniform(0.9, 1.7), rs.uniform(0.12, 0.26)), [r * g for g in SHAPE], (0.85, -0.5, 0.1), 0.6)
-    # a few tongues that stand over the poll, and the locks that fall on the far side of the neck
-    for i, (x, y, z, d, L, r, c) in enumerate(((0.0, -0.345, 0.955, (0.05, 0.6, 1), 0.13, 0.03, ORANGE), (0.012, -0.315, 0.965, (0.1, 1, 0.8), 0.19, 0.036, YELLOW), (-0.01, -0.29, 0.955, (0.0, 1, 0.6), 0.25, 0.04, ORANGE))):
-        fires.add("mane", c, tongue((x, y, z), d, L, (0, 0, 1), 1.0, 0.22), [r * g for g in SHAPE], (1, -0.2, 0), 0.6)
-    for i, (y, z, d, L, r, c) in enumerate(((-0.28, 0.89, (-0.75, 0.35, -0.8), 0.26, 0.04, ORANGE), (-0.23, 0.82, (-0.75, 0.35, -0.85), 0.26, 0.042, RED), (-0.18, 0.75, (-0.8, 0.5, -0.7), 0.22, 0.038, ORANGE), (-0.25, 0.85, (-0.8, 0.3, -0.8), 0.17, 0.034, YELLOW))):
-        fires.add("mane", c, tongue((-0.02, y, z), d, L, (-1, 0, 0.4), 1.2, 0.2), [r * g for g in SHAPE], (1, 0.6, 0.6), 0.6)
+SCROLLS = (("body", 0.0066, ((0.06, 0.615), (0.115, 0.635), (0.17, 0.612), (0.182, 0.568), (0.15, 0.552), (0.134, 0.578))), ("body", 0.0066, ((0.17, 0.612), (0.225, 0.63), (0.272, 0.59), (0.268, 0.535), (0.232, 0.52), (0.218, 0.552))),
+           ("hind{s}", 0.0066, ((0.262, 0.53), (0.268, 0.47), (0.24, 0.415), (0.205, 0.432))), ("head", 0.0066, ((-0.205, 0.83), (-0.172, 0.775), (-0.19, 0.725), (-0.232, 0.732), (-0.235, 0.77))), ("head", 0.006, ((-0.19, 0.725), (-0.16, 0.695), (-0.175, 0.655))))
 
 
-def add_tail(k, fires):
-    # out of the rump a little up, over, and down behind in a full fall, swung out to the right
-    B, Z = unit(0.5, 0.87, 0), np.array([0, 0, 1.0]); F = np.cross(B, Z)
-    O = np.array([0, 0.275, 0.0])
-    at = lambda b, z, o: O + B * b + Z * z + F * o
-    mid = [(0.0, 0.625), (0.09, 0.66), (0.17, 0.6), (0.2, 0.48), (0.195, 0.35), (0.215, 0.24)]
-    w = [0.02, 0.05, 0.095, 0.115, 0.105, 0.075]
-    rs = np.random.RandomState(78)
-    n = 0
-    for colour, lanes, depth, r, stop in ((RED, (-1.0, -0.6, -0.2, 0.2, 0.6, 1.0), 0.0, 0.043, 1.0), (ORANGE, (-0.85, -0.42, 0.0, 0.42, 0.85), 0.02, 0.04, 0.88), (AMBER, (-0.65, -0.2, 0.25, 0.65), 0.034, 0.036, 0.72), (YELLOW, (-0.5, 0.0, 0.5), 0.044, 0.034, 0.52)):
-        for lane in lanes:
-            for face in ((0,) if depth == 0 else (1, -1)):
-                g = lane * 1.0 + rs.uniform(-0.08, 0.08)
-                end = stop * rs.uniform(0.88, 1.06)
-                c = spline([(b, z, 0) for b, z in mid], n=51)[:, :2]
-                T = np.gradient(c, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); N = np.stack([-T[:, 1], T[:, 0]], 1)
-                P = []
-                J = np.linspace(0, min(end, 1) * 50, 7).round().astype(int)
-                for m_, j in enumerate(J):
-                    q = c[j] + N[j] * np.interp(j / 50, np.linspace(0, 1, 6), w) * g + N[j] * 0.012 * math.sin(m_ * 1.7 + n)
-                    P.append(at(q[0], q[1], face * depth * min(1, m_ / 2)))
-                e = P[-1] - P[-2]; e /= np.linalg.norm(e)
-                P[-1] = P[-1] + e * 0.03 + B * 0.035 * (1 if g < 0.2 else -0.6)             # the point flicks aside
-                fires.add("tail", colour, P, [r * h for h in (0.6, 0.85, 1.0, 1.0, 0.85, 0.5, 0.03)], F, 0.55)
-                n += 1
-
-
-def add_marks(k, fires):
-    """The fire that lies on its breast and shoulders."""
+def add_scrolls(b, voxel, smooth):
+    """The scrolls cut in the bronze, the mouth and the nostrils: laid along the skin of each side, swelling and running out."""
+    P, F = b.k._fuse(voxel, smooth); tree = BVHTree.FromPolygons(P.tolist(), F)
+    def on(y, z, s, sink):
+        hit = tree.ray_cast(Vector(b.out((0.5 * s, y, z))), Vector(b.way((-s, 0, 0))))
+        return None if hit[0] is None else np.array(hit[0]) - np.array(hit[1]) * sink
+    def line(name, pts, r, colour, bone, power=0.6):
+        L = spline([(*p, 0) for p in pts], per=6)
+        for s, side in ((1, "R"), (-1, "L")):
+            got = [g for g in (on(y, z, s, 0.001) for y, z, _ in L) if g is not None]
+            b.k.add(name + side, outward(tube(got, r * np.sin(np.pi * np.linspace(0.08, 0.96, len(got))) ** power, seg=8, per=1)), colour, bone.format(s=side), fuse=False)
+    for i, (bone, r, pts) in enumerate(SCROLLS):
+        line(f"scroll{i}", pts, r * 1.35, CUT, bone, 1.1)
+    b.head = True; y, z = HC[1], HC[2]
+    line("mouth", ((y - 0.172, z - 0.13), (y - 0.145, z - 0.133), (y - 0.114, z - 0.126)), 0.004, INK, "head")
     for s in (1, -1):
-        for i, (p, d, L, r, c) in enumerate((((0.008, -0.268, 0.53), (0.42, 0.14, 1), 0.15, 0.026, RED), ((0.1, -0.215, 0.52), (0.0, 0.1, 1), 0.23, 0.028, RED), ((0.118, -0.165, 0.5), (0.05, 0.5, 1), 0.19, 0.026, ORANGE),
-                                             ((0.113, -0.19, 0.51), (0.0, 0.25, 1), 0.17, 0.021, AMBER), ((0.148, -0.13, 0.425), (-0.12, 0.3, 1), 0.15, 0.021, ORANGE))):
-            P = tongue(np.array(p) * (s, 1, 1), (d[0] * s, d[1], d[2]), L, (0, 1, 0), 1.0, 0.18)
-            fires.add("body" if i < 4 else ("legR" if s > 0 else "legL"), c, P, [r * g for g in SHAPE], (s if i else 0.3 * s, -0.55 if i else -1, 0), 0.6)
+        g = on(y - 0.166, z - 0.098, s, 0.0025)
+        b.k.add(f"nostril{s}", outward(ell(g, (0.007, 0.0125, 0.0095), rot=(35, 0, 0), sub=2)), INK, "head", fuse=False, surface="skin")
+    b.head = False
 
 
-def add_engraving(k, voxel, smooth):
-    """The scrolls cut in the bronze: a branching line over the haunch and side, another on the neck."""
-    tree = kin.surface_of(k, voxel, smooth)
-    def line(name, pts, w, bone):
-        L = spline([(*p, 0) for p in pts], n=5 * len(pts))[:, :2]
-        kin.inlay(k, tree, name, L, np.maximum(w * np.sin(np.pi * np.linspace(0.06, 0.97, len(L))) ** 0.5, 0.001), CUT, bone, thick=0.006)
-    for i, (bone, pts, w) in enumerate((("body", ((-0.02, 0.56), (0.03, 0.605), (0.085, 0.612), (0.125, 0.585), (0.115, 0.55), (0.09, 0.565)), 0.008), ("body", ((0.13, 0.6), (0.18, 0.635), (0.235, 0.625), (0.268, 0.58), (0.25, 0.53), (0.215, 0.545)), 0.0085),
-                                        ("hind{s}", ((0.262, 0.545), (0.275, 0.49), (0.25, 0.435), (0.215, 0.45), (0.222, 0.485)), 0.008), ("body", ((0.13, 0.6), (0.142, 0.55), (0.122, 0.51)), 0.007))):
-        line(f"cut{i}", pts, w, bone)
-    for i, (w, *pts) in enumerate(((0.008, (-0.225, 0.8), (-0.215, 0.755), (-0.235, 0.72), (-0.265, 0.735), (-0.255, 0.765)), (0.007, (-0.27, 0.87), (-0.248, 0.83), (-0.262, 0.795)),
-                                   (0.0075, (-0.21, 0.725), (-0.19, 0.69), (-0.215, 0.655)))):
-        line(f"neckcut{i}", pts, w, "head")
+ALMOND = [(-1.0, -0.62), (-0.45, 0.06), (0.1, 0.46), (0.6, 0.7), (1.0, 0.7), (0.9, 0.0), (0.42, -0.6), (-0.15, -0.84), (-0.7, -0.88)]
+
+
+def eye(u, v):
+    """Blank fire: white-hot in its middle."""
+    c = np.tile(srgb(HOT), (len(u), 1))
+    c[np.hypot(u / 0.95, (v + 0.08) / 0.7) > 1] = srgb("#FF8A1C")
+    c[np.hypot((u + 0.05) / 0.44, (v + 0.1) / 0.32) < 1] = srgb("#FFE868")
+    return c
 
 
 def solarion(src, out):
-    k = Kit(src, coat="fur")
-    fires = Fires()
-    add_body(k)
-    add_feet(k, fires)
-    add_head(k)
-    add_wings(k, fires)
-    add_mane(k, fires)
-    add_tail(k, fires)
-    add_marks(k, fires)
-    fires.lay(k)
-    add_engraving(k, 0.0116, 4)
-
-    # --- nostrils, the mouth, and the lines of the cheek and the brow ---------------------------------------------------------------
-    k.decal(H + (0.031, -0.196, -0.083), unit(0.62, -1, 0.15), (0.0115, 0.0165), INK, up=(-0.25, 0, 1), eps=0.0035, rings=6, segs=28, mirror=True)
-    k.decal(H + (0.037, -0.172, -0.125), unit(1, -0.45, -0.1), (0.04, 0.0055), INK, up=(0.0, -0.45, 1), eps=0.0035, rings=5, segs=32, mirror=True)
-    for d in k.decals:
-        d["c"], d["half"] = grown(d["c"]), (d["half"][0] * BIG, d["half"][1] * BIG)
-    k.build(voxel=0.0116, smooth=4, band=0.008, wband=0.055)
-
-    # --- the eyes: blank fire, narrow under the brow, dark-rimmed -------------------------------------------------------------------------
-    CI, CF, CO, CW = srgb(INK), srgb(FIRE), srgb("#FF7A12"), srgb(WHITE)
-    ALMOND = [(-1.0, -0.62), (-0.45, 0.02), (0.1, 0.45), (0.6, 0.72), (1.0, 0.74), (0.85, 0.0), (0.4, -0.58), (-0.15, -0.82), (-0.7, -0.86)]
-    de = unit(0.86, -0.5, 0.06)
-    E = grown(H + (0.062, -0.052, 0.016))
-    def eye(u, v):
-        c = np.tile(CF, (len(u), 1))
-        c[np.hypot(u / 0.92, (v + 0.1) / 0.66) > 1] = CO
-        c[np.hypot((u + 0.1) / 0.5, (v + 0.12) / 0.36) < 1] = CW
-        return c
-    def eyes(state):
-        shown = state in ("Open", "Fierce")
-        if shown:
-            k.decal(E, de, (0.062, 0.054), CI, up=(0, 0.12, 1), eps=0.0035, rings=8, segs=56, outline=polygon(ALMOND), mirror=True, mirror_outline=True)
-        k.decal(E, de, (0.051, 0.0415) if shown else (0.06, 0.052), eye_look(state, eye, srgb(BRONZE), CI, line=0.17), up=(0, 0.12, 1), eps=0.0055, rings=20, segs=56, outline=polygon(ALMOND), mirror=True,
-                mirror_outline=True)
-    k.eye_states(eyes)
+    k = Kit(src, coat="fur"); b = Stage(k); voxel, smooth = 0.0112, 4
+    add_body(b); add_head(b); add_feet(b)
+    # (the wings' bronze is the body's, so that it is one with the shoulder; their fire is laid after the eyes)
+    fires = []
+    add_scrolls(b, voxel, smooth)
+    k.build(voxel=voxel, smooth=smooth, band=0.007, wband=0.055)
+    b.head = True; E = []; up = b.way((0, 0.1, 1.0))
+    for s in (1, -1):
+        n = b.way(unit(0.88 * s, -0.46, 0.06)); p = b.out(HC + (0.056 * s, -0.046, 0.014)); E.append((steady(k, p, n, up, reach=0.0026), n))
+    b.head = False
+    k.eye_states(lambda state: lay_eyes(k, state, E, (0.037, 0.0275), ALMOND, eye, BRONZE, INK, up=tuple(up), rimwide=1.14, shut=1.06, line=0.17, rings=22, segs=72))
+    add_mane(b); add_tail(b); add_wings(b); add_marks(b)
     k.export(out)
 
 

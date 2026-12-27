@@ -1,265 +1,345 @@
-# Mimestro (No. 2122 of our own, grown from Mr. Mime) sculpted from nothing on the skeleton and clips of the game's own
-# export of it (sculptkit.py):
+# Mimestro (No. 2122 of our own) sculpted from nothing on the skeleton and clips of the game's own export of it
+# (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/mimestro.py -- <the export's Mimestro.glb> <out.glb>
-# From its drawing (docs/art/reference/gemini/kanto/2122-Mimestro.jpg): Mr. Mime become the master of the ring. The round
-# body has drawn out tall and narrow in a tailcoat of pink and white, its two tails curled at their ends, epaulettes
-# where the pink balls were; the painted face keeps the nose, cheeks and smile, its blue tufts are wings of dark rose
-# under a tall striped hat, its shoes still curl. It has no arms: two white gloves in great cuffs float before it, and
-# hold between them the wall it used only to mime, a pane of light.
+# From our drawing and its three views (ours_Mimestro_art, _v1 to _v3): a master of the ring, seven heads tall and slim
+# as a reed. A tall flared hat over two wings of dark hair, a powdered face with heavy painted lids and a small smile, a
+# tailcoat drawn in hard at the waist whose two tails sweep back and curl, striped trousers, curled shoes. Nothing joins
+# its hands to its shoulders: two gloves, each in a deep round cuff, float before it and hold the pane of light. The
+# pane is seen through, so it is built as what light leaves of a pane: its bright edge and the gleams across it.
+# The figure is laid out straight ahead and turned a little toward the game's front camera (Stage), the head some more.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from sculptkit import Kit, ell, tube, lathe, hull, slab, sheet, loop, polygon, srgb, inside, unit, on_ell, spline, outward, sibling, args
+from sculptkit import Kit, ell, tube, blade, lathe, slab, sheet, loop, polygon, srgb, inside, unit, on_ell, spline, outward, sibling, args
 
-pug = sibling("pugilord")
-lick = sibling("kirinine").lick
 steady = sibling("tripluma").steady
 lay_eyes = sibling("pincerex").lay_eyes
 
-PINK, PINK2, ROSE, WHITE, WHITE2 = "#EE9DC1", "#D77FA9", "#B95C8A", "#FAF0F5", "#E8D3E0"
-VEST, TROUSER, WINE, HAIR, HAIR2 = "#B18AAE", "#B02A70", "#8C1552", "#A03C66", "#812C52"
-PAINT, LIPS, INK = "#EF86BE", "#BE4583", "#33202C"
-LIGHT, EDGE, GLEAM = "#58C6E2", "#C4F6FF", "#A9ECF7"
+PINK, PINK2, ROSE, WHITE, WHITE2, FACING = "#EE9ABF", "#D9779F", "#B4527F", "#F1E4EC", "#D9C3D0", "#E4D3DF"
+VEST, VEST2, TROUSER, WINE, HAIR, HAIR2 = "#B48DB0", "#8F6A90", "#A32A6A", "#7C1149", "#A83C66", "#842B50"
+LID, LID2, LIPS, INK = "#EC86B4", "#C4568A", "#CC5289", "#4A2038"
+EDGE, GLEAM = "#84ECFF", "#A6E2EC"
 
-TZ = [0.48, 0.55, 0.61, 0.67, 0.73, 0.785, 0.83]
-TRUNK = pug.around(TZ, [0.098, 0.096, 0.084, 0.088, 0.112, 0.126, 0.092], [0.08, 0.076, 0.066, 0.07, 0.085, 0.086, 0.066])
-H, HR = np.array([0, -0.024, 0.972]), np.array([0.109, 0.103, 0.12])                  # the head
-
-
-def add_trunk(k):
-    a = np.linspace(0, 360, 40, endpoint=False); z = np.linspace(0.5, 0.825, 14)
-    V = np.concatenate([TRUNK(a, np.full(40, h)) for h in z])
-    F = [[i * 40 + j, i * 40 + (j + 1) % 40, (i + 1) * 40 + (j + 1) % 40, (i + 1) * 40 + j] for i in range(13) for j in range(40)]
-    k.add("trunk", outward((V, F + [list(range(40))[::-1], [13 * 40 + j for j in range(40)]])), VEST, "body")
-    k.add("shoulder", ell((0.103, 0.002, 0.79), (0.056, 0.054, 0.042), rot=(0, 12, 0)), PINK2, "body", mirror=True)
-    k.add("neck", tube([(0, 0.0, 0.8), (0, -0.01, 0.9)], [0.05, 0.046]), WHITE2, "head")
-    # the trousers: dark rose, a broad white stripe down the outside of each leg
-    k.add("hips", ell((0, 0.004, 0.52), (0.091, 0.076, 0.062)), TROUSER, "body")
-    LEG = [(0.047, 0.002, 0.5), (0.063, -0.006, 0.38), (0.072, 0.0, 0.25), (0.08, 0.006, 0.135), (0.083, 0.004, 0.088)]
-    k.add("leg", tube(LEG, [0.052, 0.054, 0.046, 0.043, 0.051]), TROUSER, "leg{s}", mirror=True)
-    cx = lambda z: np.interp(z, [0.088, 0.135, 0.25, 0.38, 0.5, 0.56], [0.083, 0.08, 0.072, 0.066, 0.058, 0.055])
-    k.paint(lambda P: inside(cx(P[:, 2]) + 0.021 - np.abs(P[:, 0]), 0.008) * (P[:, 2] < 0.6) * (P[:, 2] > 0.06), WHITE, on=["leg", "hips"])
-    k.paint(lambda P: inside(P[:, 2] - 0.6, 0.004), TROUSER, on=["trunk"])
-    # the shoes: white spats, a curl of dark rose at each toe
-    q = math.radians(24); f = np.array([math.sin(q), -math.cos(q), 0]); s = np.array([math.cos(q), math.sin(q), 0]); A = np.array([0.086, 0.0, 0.0]); up = np.array([0, 0, 1.0])
-    k.add("spat", tube([A + (0, 0, 0.082), A + f * 0.03 + (0, 0, 0.05), A + f * 0.062 + (0, 0, 0.036)], [0.04, 0.042, 0.035]), WHITE, "leg{s}", mirror=True)
-    k.add("shoe", outward(tube([A - f * 0.035 + up * 0.031, A + f * 0.03 + up * 0.04, A + f * 0.09 + up * 0.0375, A + f * 0.142 + up * 0.044, A + f * 0.175 + up * 0.083, A + f * 0.163 + up * 0.121, A + f * 0.135 + up * 0.122, A + f * 0.132 + up * 0.105],
-                               [0.03, 0.041, 0.0375, 0.0285, 0.0205, 0.0155, 0.0125, 0.009], seg=16, per=5)), TROUSER, "leg{s}", fuse=False, mirror=True, surface="leather")
-    k.add("heel", lathe(A - f * 0.034, up, [(0, 0), (0.03, 0), (0.033, 0.03), (0.03, 0.05), (0, 0.05)], seg=18), WINE, "leg{s}", fuse=False, mirror=True, surface="leather")
-    for i, a in enumerate((-0.03, 0.0, 0.03)):                                          # the vamp's points up over the spat
-        b = A + f * 0.088 + s * a + up * (0.058 - abs(a) * 0.45)
-        k.add(f"vamp{i}", lick([b, b - f * 0.02 + up * 0.012, b - f * (0.044 - abs(a) * 0.4) + up * 0.02], [0.02, 0.017, 0.002], up, 0.45), TROUSER, "leg{s}", fuse=False, mirror=True, surface="leather")
+YAW = 14.0                                                    # the figure's turn toward +X, in degrees
+HEAD_AT, HEAD_YAW, HEAD_ROLL = np.array([0, -0.012, 0.905]), 9.0, -4.0
+HC, HR = np.array([0, -0.016, 0.984]), np.array([0.0835, 0.081, 0.099])                      # the head
 
 
-# ---- the coat ---------------------------------------------------------------------------------------------------------------
-FRONT = lambda z: np.interp(z, [0.545, 0.575, 0.61, 0.65, 0.69, 0.73, 0.77, 0.82], [96, 74, 50, 32, 24, 30, 28, 22])     # the angle its open edge stands at
-BACKW = lambda z: np.interp(z, [0.545, 0.61, 0.7, 0.8], [36, 26, 34, 46])
+def rz(a):
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
 
 
-def add_coat(k):
-    st = dict(fuse=False, surface="cloth")
-    lift = lambda z: 0.013 + 0.014 * np.clip(0.62 - z, 0, 1) / 0.07
-    def panel(u, v, s):
-        z = 0.822 - 0.277 * v; a = FRONT(z) + (180 - BACKW(z) - FRONT(z)) * u
-        return TRUNK(a, z) + pug.outer(TRUNK, a, z) * lift(z)[..., None]
-    k.add("coat", outward(sheet(lambda u, v: panel(u, v, 1), 15, 13, 0.017)), PINK, "body", mirror=True, **st)
-    def white(u, v):
-        z = 0.822 - 0.277 * v; a = 180 - BACKW(z) + 2 * BACKW(z) * u
-        return TRUNK(a, z) + pug.outer(TRUNK, a, z) * lift(z)[..., None]
-    k.add("coatback", outward(sheet(white, 11, 13, 0.017)), WHITE, "body", **st)
-    z = np.linspace(0.822, 0.549, 15); L = TRUNK(FRONT(z), z) + pug.outer(TRUNK, FRONT(z), z) * lift(z)[:, None]
-    k.add("coatedge", outward(tube(L, [0.0088] * 15, seg=8, per=2)), ROSE, "body", mirror=True, **st)
-    # the waistcoat's two points, the white facings with a scroll on each, the cravat, two buttons
-    k.add("vest", pug.plate(TRUNK, [(0.5, 0.775), (24, 0.775), (30, 0.69), (34, 0.63), (19, 0.583), (0.5, 0.628)], 0.007), VEST, "body", mirror=True, **st)
-    face = [(16, 0.812), (34, 0.822), (57, 0.775), (46, 0.735), (29, 0.7), (24, 0.735)]
-    k.add("facing", pug.plate(TRUNK, face, 0.029, bevel=0.92), WHITE, "body", mirror=True, **st)
-    k.add("facingrim", pug.edge(TRUNK, face, 0.0068, 0.026, closed=True, per=3), PINK2, "body", mirror=True, **st)
-    k.add("curl", pug.edge(TRUNK, [(35, 0.772), (31.5, 0.778), (31, 0.79), (37, 0.796), (43.5, 0.787), (43, 0.77), (37, 0.754), (33, 0.735), (30.5, 0.718)], 0.0058, 0.0315), PINK2, "body", mirror=True, **st)
-    k.add("cravat", pug.plate(TRUNK, [(-17, 0.83), (17, 0.83), (17, 0.785), (8, 0.738), (0, 0.757), (-10, 0.728), (-18, 0.783)], 0.036, bevel=0.7), WHITE, "body", **st)
-    k.add("knot", outward(ell((0, -0.094, 0.822), (0.025, 0.02, 0.018), sub=2)), WHITE2, "body", **st)
-    n = pug.outer(TRUNK, 33, 0.678); p = TRUNK(33, 0.678)
-    k.add("button", lathe(p + n * 0.02, n, [(0, 0), (0.0145, 0), (0.0145, 0.006), (0.009, 0.0105), (0, 0.0105)], seg=16), ROSE, "body", fuse=False, mirror=True, surface="plastic")
-    n = pug.outer(TRUNK, 152, 0.61); p = TRUNK(152, 0.61)
-    k.add("backbutton", lathe(p + n * 0.02, n, [(0, 0), (0.0135, 0), (0.0135, 0.006), (0.008, 0.0105), (0, 0.0105)], seg=16), ROSE, "body", fuse=False, mirror=True, surface="plastic")
-    # the tails: from the waist back and down, parted behind, each drawn in to a curl
-    C = spline([(0.064, 0.052, 0.575), (0.084, 0.108, 0.49), (0.112, 0.165, 0.405), (0.155, 0.215, 0.325), (0.212, 0.246, 0.275), (0.272, 0.254, 0.278), (0.304, 0.248, 0.325), (0.29, 0.244, 0.36)], n=41)
+def ry(a):
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    return np.array([[c, 0, s], [0, 1.0, 0], [-s, 0, c]])
+
+
+class Stage:
+    """The kit seen by a figure that looks straight ahead: every place is turned by YAW, and what is laid on the head by
+    the head's own turn first. A pair is made of two turned parts, since the kit mirrors about the model's own middle."""
+
+    def __init__(self, k):
+        self.k, self.B, self.H = k, rz(YAW), rz(HEAD_YAW) @ ry(HEAD_ROLL)
+
+    def out(self, V, head=False):
+        V = np.asarray(V, float)
+        return ((V - HEAD_AT) @ self.H.T + HEAD_AT if head else V) @ self.B.T
+
+    def back(self, P, head=False):
+        P = np.asarray(P, float) @ self.B
+        return (P - HEAD_AT) @ self.H + HEAD_AT if head else P
+
+    def way(self, d, head=False):
+        d = np.asarray(d, float)
+        return (d @ self.H.T if head else d) @ self.B.T
+
+    def add(self, name, shape, colour, bone, mirror=False, head=False, **kw):
+        V, F = shape; V = np.asarray(V, float)
+        if not mirror:
+            self.k.add(name, (self.out(V, head), F), colour, bone, **kw); return
+        for s, side in ((1, "R"), (-1, "L")):
+            self.k.add(name + side, (self.out(V * (s, 1, 1), head), F if s > 0 else [f[::-1] for f in F]), colour, bone.format(s=side), **kw)
+
+    def paint(self, mask, colour, on=None, head=False):
+        self.k.paint(lambda P: mask(self.back(P, head)), colour, on=on)
+
+    def decal(self, p, n, half, colour, up=(0, 0, 1.0), **kw):
+        self.k.decal(self.out(p, True), self.way(n, True), half, colour, up=self.way(up, True), **kw)
+
+
+def loft(rows, seg=44, per=6):
+    """A body from its sections, each (height, middle x, middle y, half width, half depth), smooth from one to the next."""
+    R = spline(rows, per=per); a = np.linspace(0, 2 * math.pi, seg, endpoint=False); m = len(R)
+    V = np.concatenate([np.stack([r[1] + r[3] * np.sin(a), r[2] - r[4] * np.cos(a), np.full(seg, r[0])], 1) for r in R])
+    F = [[i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j] for i in range(m - 1) for j in range(seg)]
+    return outward((V, F + [list(range(seg))[::-1], [(m - 1) * seg + j for j in range(seg)]]))
+
+
+def tinted(at, nu, nv, thick, over, under, toward):
+    """A thick sheet with colours of its own on each face, given from u and v; over is the face that looks toward."""
+    V, F = sheet(at, nu, nv, thick); n = nu * nv
+    u, v = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv), indexing="ij")
+    first = ((V[:n] - V[n:]) @ np.array(toward, float)).mean() > 0
+    A, B = over(u.ravel(), v.ravel()), under(u.ravel(), v.ravel())
+    return outward((V, F)), np.concatenate([A, B] if first else [B, A])
+
+
+def two(mask, a, b):
+    return np.where(np.asarray(mask)[:, None], srgb(a)[None], srgb(b)[None])
+
+
+# ---- the trunk and the coat on it ----------------------------------------------------------------------------------------------
+TRUNK = [(0.575, 0, 0.006, 0.086, 0.066), (0.615, 0, 0.008, 0.098, 0.074), (0.655, 0, 0.006, 0.09, 0.068), (0.7, 0, 0.002, 0.074, 0.058), (0.745, 0, 0.0, 0.088, 0.06), (0.79, 0, -0.002, 0.108, 0.068),
+         (0.83, 0, -0.002, 0.118, 0.069), (0.862, 0, 0.0, 0.106, 0.061), (0.884, 0, 0.0, 0.068, 0.05), (0.9, 0, 0.0, 0.044, 0.042)]
+_T = spline(TRUNK, per=8)
+
+
+def skin(a, z, lift=0.0):
+    """The coat's surface a degrees round from the front toward +X, at a height, lifted off it."""
+    a = np.radians(np.asarray(a, float)); z = np.asarray(z, float)
+    c, rx, ry_ = (np.interp(z, _T[:, 0], _T[:, i]) for i in (2, 3, 4))
+    return np.stack([(rx + lift) * np.sin(a), c - (ry_ + lift) * np.cos(a), z + 0 * a], -1)
+
+
+def turn_of(P):
+    c, rx, ry_ = (np.interp(P[:, 2], _T[:, 0], _T[:, i]) for i in (2, 3, 4))
+    return np.degrees(np.arctan2(P[:, 0] / rx, -(P[:, 1] - c) / ry_))
+
+
+OPEN = lambda z: np.interp(z, [0.585, 0.625, 0.665, 0.7, 0.75, 0.8, 0.86], [118, 84, 50, 27, 27, 25, 17])        # where the coat's front edge stands
+LAPEL = lambda z: np.interp(z, [0.7, 0.735, 0.775, 0.81, 0.85, 0.87], [0, 11, 22, 30, 30, 18])                      # how broad its white facing is
+SPINE = lambda z: np.interp(z, [0.58, 0.64, 0.7, 0.76, 0.81, 0.85], [52, 38, 30, 46, 66, 70])                       # half the white panel of its back
+
+
+def add_trunk(b):
+    b.add("trunk", loft(TRUNK), PINK, "body")
+    b.add("hips", ell((0, 0.006, 0.585), (0.08, 0.062, 0.05)), TROUSER, "body")
+    on = ["trunk", "hips"]; e = 3.2
+    m = lambda f: (lambda P: f(np.abs(turn_of(P)), P[:, 2]))
+    b.paint(m(lambda a, z: inside(180 - SPINE(z) - a, e)), WHITE, on=on)
+    b.paint(m(lambda a, z: inside(a - OPEN(z) - LAPEL(z), e) * (z > 0.7)), FACING, on=on)
+    b.paint(m(lambda a, z: inside(a - OPEN(z), e)), VEST, on=on)
+    b.paint(m(lambda a, z: inside(z - 0.648, 0.005) * inside(a - OPEN(np.maximum(z, 0.6)), e)), TROUSER, on=on)
+    def vest(u, v):
+        q = u * 2 - 1; hem = np.interp(np.abs(q), [0, 0.06, 0.36, 0.68, 1], [0.652, 0.642, 0.607, 0.63, 0.65]); z = 0.835 + (hem - 0.835) * v
+        return skin(q * np.minimum(OPEN(z) + 1, 58), z, 0.0045)
+    shape, col = tinted(vest, 41, 22, 0.009, lambda u, v: two((v > 0.955) | (np.abs(u - 0.5) < 0.014), VEST2, VEST), lambda u, v: np.tile(srgb(VEST2), (len(u), 1)), (0, -1, 0))
+    b.add("vest", shape, col, "body", fuse=False)
+    z = np.linspace(0.868, 0.65, 18)
+    b.add("seam", outward(tube(skin(180 - SPINE(z), z, 0.0), [0.0048] * 18, seg=8, per=2)), PINK2, "body", fuse=False, mirror=True)
+    b.add("shoulder", ell((0.104, 0.0, 0.845), (0.04, 0.042, 0.036)), PINK, "body", mirror=True)
+    b.add("neck", tube([(0, 0.002, 0.88), (0, -0.004, 0.93)], [0.036, 0.034]), WHITE2, "head")
+    # the coat's front edge and the facing's, drawn as one line each, standing a little proud
+    z = np.linspace(0.866, 0.6, 24)
+    b.add("edge", outward(tube(skin(OPEN(z), z, 0.002), [0.006] * 24, seg=8, per=2)), ROSE, "body", fuse=False, mirror=True)
+    z = np.linspace(0.866, 0.708, 14)
+    b.add("facing", outward(tube(skin(OPEN(z) + LAPEL(z), z, 0.0005), np.interp(z, [0.708, 0.73, 0.85, 0.866], [0.003, 0.0045, 0.0045, 0.003]), seg=8, per=2)), PINK2, "body", fuse=False, mirror=True)
+    for name, a, z in (("button", 39, 0.7), ("backbutton", 150, 0.695)):
+        p, n = skin(a, z), unit(math.sin(math.radians(a)), -math.cos(math.radians(a)), 0)
+        b.add(name, lathe(p - n * 0.003, n, [(0, 0), (0.0125, 0), (0.0125, 0.006), (0.008, 0.0105), (0, 0.011)], seg=18), ROSE, "body", fuse=False, mirror=True, surface="plastic")
+    # a white jabot, pleated, that falls from a knot
+    def fall(u, v):
+        x = (u - 0.5) * 2; w = 0.013 + 0.022 * v ** 0.8
+        return np.stack([x * w, -0.076 - 0.012 * np.sin(np.pi * v) + 0.005 * np.cos(u * 6 * np.pi) * v + 0.008 * x * x, 0.862 - 0.066 * v + 0.007 * np.cos(u * 6 * np.pi) * v ** 2 + 0.012 * x * x * v], -1)
+    b.add("jabot", outward(sheet(fall, 25, 9, 0.011)), WHITE, "body", fuse=False)
+    b.add("knot", outward(ell((0, -0.075, 0.866), (0.019, 0.017, 0.013), sub=3)), WHITE2, "body", fuse=False)
+
+
+def add_collar(b):
+    """A tall standing collar, open under the chin, its lining dark."""
+    def at(u, v, d=0.0):
+        a = np.radians(34 + 292 * u); side = np.abs(u - 0.5) * 2
+        r = 0.052 + d + (0.024 + 0.014 * side ** 3) * v ** 1.3
+        return np.stack([r * 1.08 * np.sin(a), 0.004 - r * np.cos(a), 0.872 + (0.066 + 0.016 * side ** 3) * v], -1)
+    (V, F), C = tinted(at, 43, 8, 0.013, lambda u, v: two(v > 0.86, PINK2, PINK), lambda u, v: two(v > 0.93, PINK2, WINE), (0, 0, 0))
+    n = len(V) // 2; r = np.hypot(V[:, 0], V[:, 1]); out = r[:n].mean() > r[n:].mean()
+    A = two(np.tile(np.linspace(0, 1, 8), 43) > 0.86, PINK2, PINK); W = two(np.tile(np.linspace(0, 1, 8), 43) > 0.93, PINK2, WINE)
+    b.add("collar", (V, F), np.concatenate([A, W] if out else [W, A]), "body", fuse=False)
+
+
+def add_epaulettes(b):
+    E = np.array([0.127, 0.0, 0.872])
+    b.add("pad", outward(ell(E, (0.052, 0.05, 0.02), rot=(0, 11, 0), sub=3)), PINK, "body", fuse=False, mirror=True)
+    R = [E + (0.05 * math.cos(t), 0.049 * math.sin(t), -0.004 - 0.0095 * math.cos(t)) for t in np.linspace(0, 2 * math.pi, 22, endpoint=False)]
+    b.add("rope", loop(R, 0.0095, seg=8, per=2), PINK2, "body", fuse=False, mirror=True)
+    # the fringe: one pleated fall round the outer side
+    def fall(u, v):
+        t = np.radians(-118 + 236 * u); r = 1 + 0.16 * v + 0.05 * v * np.cos(u * 18 * np.pi)
+        return np.stack([E[0] + 0.05 * r * np.cos(t), E[1] + 0.049 * r * np.sin(t), E[2] - 0.008 - 0.0095 * np.cos(t) - (0.047 + 0.004 * np.cos(u * 18 * np.pi)) * v], -1)
+    shape, col = tinted(fall, 73, 5, 0.009, lambda u, v: two(np.cos(u * 18 * np.pi) > -0.35, PINK, PINK2), lambda u, v: np.tile(srgb(ROSE), (len(u), 1)), (1, 0, 0))
+    b.add("fringe", shape, col, "body", fuse=False, mirror=True)
+
+
+def add_tails(b):
+    """The coat's skirt: from the waist round the hips and back, parted behind, each tail drawn to a curl."""
+    C = spline([(0.03, 0.046, 0.69), (0.052, 0.088, 0.6), (0.086, 0.142, 0.485), (0.124, 0.19, 0.385), (0.175, 0.228, 0.305), (0.238, 0.248, 0.262), (0.3, 0.246, 0.274), (0.338, 0.236, 0.326), (0.328, 0.23, 0.37)], n=45)
     T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
-    N = np.array([unit(*(m - t * (m @ t))) for m, t in zip(np.linspace((0.45, 0.9, 0.25), (0.1, 1.0, 0.25), 41), T)])
-    S = np.cross(N, T); S *= np.sign((S @ (1.0, 0.1, 0.4))[20])
-    W = np.interp(np.linspace(0, 1, 41), [0, 0.15, 0.32, 0.5, 0.68, 0.82, 0.93, 1], [0.135, 0.158, 0.155, 0.13, 0.092, 0.058, 0.034, 0.012])
-    def tail(d, w0, w1):
-        def at(u, v):
-            i = v * 40; g = lambda A: np.stack([np.interp(i, np.arange(41), A[:, c]) for c in range(3)], -1)
-            w = np.interp(i, np.arange(41), W); q = w0 + (w1 - w0) * u
-            wrap = np.clip(q, 0, 1) ** 2 * np.clip(1 - v * 2.2, 0, 1) * 0.095                # at the hip it comes round to the side
-            return g(C) + g(S) * (q * w * 0.5)[..., None] + g(N) * (d - wrap - 0.03 * q * q * w / 0.15)[..., None]
-        return at
-    k.add("tailpink", outward(sheet(tail(0.0, 0.0, 1.0), 8, 33, 0.014)), PINK, "body", mirror=True, **st)
-    k.add("tailwhite", outward(sheet(tail(0.0, -1.0, 0.0), 8, 33, 0.014)), WHITE, "body", mirror=True, **st)
-    k.add("tailin", outward(sheet(tail(-0.0105, -0.97, 0.97), 11, 33, 0.011)), ROSE, "body", mirror=True, **st)
-    for i, q in enumerate((-1.0, 1.0)):
-        v = np.linspace(0, 1, 27); L = tail(-0.004, q, q)(np.zeros(27), v)
-        k.add(f"tailrim{i}", outward(tube(L, [0.0078] * 24 + [0.0072, 0.0065, 0.005], seg=6, per=2)), PINK2, "body", mirror=True, **st)
-    # a standing collar, wine within, open under the chin
-    def collar(u, v, d=0.0, g=0.0):
-        a = 36 + g + (324 - 36 - 2 * g) * u; q = np.radians(a); away = np.abs(np.abs(a - 180) / 144)
-        r = 0.066 + d + (0.052 + 0.014 * away ** 4) * v ** 1.2
-        return np.stack([r * 1.04 * np.sin(q), 0.006 - r * 0.92 * np.cos(q), 0.798 + (0.098 + 0.014 * away ** 3) * v], -1)
-    k.add("collar", outward(sheet(collar, 41, 7, 0.013)), PINK, "body", **st)
-    k.add("collarin", outward(sheet(lambda u, v: collar(u, v * 0.96, -0.01, 1.5), 41, 7, 0.009)), WINE, "body", **st)
-    e = lambda n: np.linspace(0, 1, n)
-    U, Z = np.concatenate([np.zeros(5), e(33)[1:-1], np.ones(5)]), np.concatenate([e(5), np.ones(31), e(5)[::-1]])
-    k.add("collarrim", outward(tube(collar(U, Z), [0.0085] * len(U), seg=8, per=1)), PINK2, "body", **st)
-    # epaulettes: a cushion, a rope round it, a fringe
-    E = np.array([0.136, 0.0, 0.829])
-    k.add("cushion", outward(ell(E, (0.057, 0.052, 0.021), rot=(0, 10, 0), sub=3)), PINK, "body", mirror=True, **st)
-    R = [E + (0.058 * math.cos(t), 0.053 * math.sin(t), -0.004 - 0.0105 * math.cos(t)) for t in np.linspace(0, 2 * math.pi, 20, endpoint=False)]
-    k.add("rope", loop(R, [0.0112, 0.0084] * 10, seg=8, per=2), PINK2, "body", mirror=True, **st)
-    for i, t in enumerate(np.radians((-92, -62, -36, -12, 12, 36, 62, 92))):
-        o = np.array([math.cos(t), math.sin(t), 0]); b = E + o * (0.055, 0.05, 0) + (0, 0, -0.012 - 0.0105 * math.cos(t)); w = 0.0145
-        x = np.array([-o[1], o[0], 0])
-        k.add(f"fringe{i}", hull([b + x * w * 0.75 * g + o * 0.008 * h for g in (1, -1) for h in (1, -1)] + [b + x * w * 1.05 * g + o * (0.021 + 0.008 * h) - (0, 0, 0.056 + 0.006 * (i % 2)) for g in (1, -1) for h in (1, -1)], merge=1), PINK2 if i % 2 else PINK, "body", mirror=True, **st)
+    N = np.array([unit(*(m - t * (m @ t))) for m, t in zip(np.linspace((0.42, 0.9, 0.2), (0.05, 1.0, 0.35), 45), T)])
+    S = np.cross(N, T); S *= np.sign(S[20] @ (1.0, 0.1, 0.4))
+    W = np.interp(np.linspace(0, 1, 45), [0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.83, 0.93, 1], [0.044, 0.07, 0.098, 0.103, 0.088, 0.06, 0.036, 0.02, 0.004])
+    pick = lambda A, i: np.stack([np.interp(i, np.arange(45), A[:, c]) for c in range(3)], -1)
+    def at(u, v):
+        i, q = v * 44, u * 2 - 1; w = np.interp(i, np.arange(45), W)
+        round_ = np.clip(q, 0, 1) ** 2 * np.clip(1 - v * 2.0, 0, 1) * 0.085                      # at the hip it comes round to the side
+        return pick(C, i) + pick(S, i) * (q * w)[..., None] - pick(N, i) * (round_ + 0.22 * w * q * q)[..., None]
+    over = lambda u, v: two(u > 0.955, PINK2, PINK) * (u > 0.47)[:, None] + two((u < 0.045) & (v > 0.42), PINK2, WHITE) * (u <= 0.47)[:, None]
+    thin = np.interp(np.linspace(0, 1, 45), [0, 0.75, 1], [0.015, 0.014, 0.004])[None, :, None] * np.ones((23, 1, 1))
+    shape, col = tinted(at, 23, 45, thin, over, lambda u, v: two(np.abs(u - 0.5) > 0.455, PINK2, ROSE), (0.3, 0.9, 0.3)); shape = (shape[0] + np.array([0, 0.004, 0]), shape[1])
+    for s, side in ((1, "R"), (-1, "L")):                                                    # the far tail hangs a little lower than the near one
+        V = shape[0] * (s, 1, 1)
+        b.add("tail" + side, (V, shape[1] if s > 0 else [f[::-1] for f in shape[1]]), col, "body", fuse=False)
 
 
-# ---- the hands, and the pane ---------------------------------------------------------------------------------------------------
-def hand(k, tag, bone, P, d, n, cuff, fingers, size=1.0):
-    """A white glove afloat in its cuff: a palm at P, its fingers along d fanned about the palm's normal n, each (angle,
-    length, curl toward n); cuff: the way the arm would come from."""
-    P, d = np.array(P, float), unit(*d); n = np.array(n, float); n = unit(*(n - d * (n @ d))); x = np.cross(d, n); c = unit(*cuff)
-    V, F = ell((0, 0, 0), (0.043 * size, 0.021 * size, 0.046 * size)); k.add(f"palm{tag}", outward((V @ np.stack([x, n, d]) + P, F)), WHITE, bone, surface="cloth")
-    k.add(f"wrist{tag}", tube([P, P + c * 0.062 * size], [0.029 * size, 0.029 * size]), WHITE, bone, surface="cloth")
-    for i, (a, L, curl) in enumerate(fingers):
-        q = math.radians(a); e = d * math.cos(q) + x * math.sin(q)
-        b = P + e * (0.03 if abs(a) < 60 else 0.022) * size; m = b + unit(*(e + n * curl * 0.35)) * L * 0.52; t = m + unit(*(e + n * curl)) * L * 0.48
-        k.add(f"finger{tag}{i}", tube([b, m, t], [0.0168 * size, 0.0152 * size, 0.0125 * size]), WHITE, bone, surface="cloth")
-        g = P + e * 0.012 - n * 0.0205 * size
-        if abs(a) < 30:                                                                 # the three darts on a glove's back
-            k.add(f"dart{tag}{i}", outward(tube([g, g + e * 0.022 * size - n * 0.001], [0.0032, 0.0032], seg=6, per=2)), PINK2, bone, fuse=False)
-    O = P + c * 0.04 * size; r = size
-    k.add(f"cuff{tag}", lathe(O, c, [(0, 0.012 * r), (0.046 * r, 0.006 * r), (0.053 * r, 0.0), (0.0575 * r, 0.006 * r), (0.066 * r, 0.05 * r), (0.066 * r, 0.082 * r), (0.059 * r, 0.09 * r), (0.054 * r, 0.082 * r), (0.054 * r, 0.05 * r), (0, 0.05 * r)], seg=32), PINK, bone, fuse=False, surface="cloth")
-    k.add(f"cuffin{tag}", lathe(O, c, [(0, 0.046 * r), (0.0545 * r, 0.046 * r), (0.0545 * r, 0.054 * r), (0, 0.054 * r)], seg=28), WINE, bone, fuse=False)
-    k.add(f"cuffrim{tag}", loop(ring(O + c * 0.007 * r, c, 0.0565 * r), 0.0072, seg=8, per=1), ROSE, bone, fuse=False, surface="cloth")
+# ---- the legs -------------------------------------------------------------------------------------------------------------------
+LEGS = {"R": [(0.042, 0.004, 0.6), (0.06, -0.026, 0.46), (0.07, -0.046, 0.335), (0.076, -0.034, 0.2), (0.08, -0.028, 0.092)],
+        "L": [(-0.042, 0.006, 0.6), (-0.052, 0.006, 0.46), (-0.057, 0.006, 0.335), (-0.062, 0.02, 0.2), (-0.066, 0.026, 0.092)]}
+TOES = {"R": 34.0, "L": -44.0}
 
 
-def ring(c, d, r, n=28):
-    d = unit(*d); a = unit(*np.cross(d, (0.3, 0.2, 1.0))); b = np.cross(d, a)
-    return [c + (a * math.cos(t) + b * math.sin(t)) * r for t in np.linspace(0, 2 * math.pi, n, endpoint=False)]
-
-
-PC, PX, PZ = np.array([-0.19, -0.262, 0.712]), unit(0.955, 0.297, -0.035), unit(0.035, 0.0, 1.0)       # the pane: its middle, its right and its up
-PW, PH = 0.198, 0.122
-
-
-def add_pane(k):
-    n = np.cross(PX, PZ); n = n if n[1] < 0 else -n
-    at = lambda a, b, h=0.0: PC + PX * a * PW + PZ * b * PH + n * h
-    st = dict(fuse=False)
-    # a paler heart, a little proud of the rest (the glow pales both again)
-    for i, (q, c) in enumerate(((0.0, LIGHT), (0.026, "#78D6EB"))):
-        k.add(f"pane{i}", slab([(-PW + q, -PH + q), (PW - q, -PH + q), (PW - q, PH - q), (-PW + q, PH - q)], PC, PX, PZ, 0.012 + 0.004 * i), c, "body", glow=c, **st)
-    for i, (a, b) in enumerate((((-1, -1), (1, -1)), ((1, -1), (1, 1)), ((1, 1), (-1, 1)), ((-1, 1), (-1, -1)))):
-        k.add(f"paneedge{i}", outward(tube([at(*a), at(*b)], [0.0068, 0.0068], seg=8, per=2)), EDGE, "body", glow=EDGE, **st)
-    # two bars of gleam across it, on both faces
-    for i, (x, w) in enumerate(((-0.4, 0.05), (-0.1, 0.02))):
-        P = lambda q, y, h: PC + PX * (q + y * 0.62) + PZ * y + n * h
-        x *= PW; y = PH * 0.8
-        k.add(f"gleam{i}", hull([P(x + g * w * 0.5, z, h) for g in (1, -1) for z in (y, -y) for h in (0.0125, -0.0125)], merge=1), GLEAM, "body", glow=GLEAM, **st)
+def add_legs(b):
+    for side, s in (("R", 1), ("L", -1)):
+        P = np.array(LEGS[side]); bone = "leg" + side
+        b.add("leg" + side, tube(P, [0.05, 0.047, 0.0375, 0.0365, 0.0315], seg=18), TROUSER, bone)
+        L = spline(P, per=8)[::-1]
+        b.paint(lambda Q, L=L, s=s: inside(0.004 - s * (Q[:, 0] - np.interp(Q[:, 2], L[:, 2], L[:, 0])), 0.0055) * (Q[:, 2] < 0.64) * (s * Q[:, 0] > 0), WHITE, on=["leg" + side, "hips"])
+        A = P[-1].copy(); A[2] = 0; q = math.radians(TOES[side]); f, up = np.array([math.sin(q), -math.cos(q), 0]), np.array([0, 0, 1.0])
+        b.add("spat" + side, tube([A + up * 0.098, A + f * 0.012 + up * 0.066, A + f * 0.052 + up * 0.044], [0.033, 0.035, 0.03], seg=16), WHITE, bone)
+        b.add("shoe" + side, outward(tube([A - f * 0.034 + up * 0.03, A + f * 0.022 + up * 0.0335, A + f * 0.082 + up * 0.0335, A + f * 0.136 + up * 0.044, A + f * 0.168 + up * 0.081, A + f * 0.158 + up * 0.119, A + f * 0.128 + up * 0.122, A + f * 0.122 + up * 0.102],
+                                              [0.0285, 0.0345, 0.0355, 0.0275, 0.0205, 0.0165, 0.0135, 0.0095], seg=16, per=5)), TROUSER, bone, fuse=False, surface="leather")
+        b.add("heel" + side, lathe(A - f * 0.03, up, [(0, 0), (0.0265, 0), (0.0285, 0.026), (0.027, 0.046), (0, 0.046)], seg=20), WINE, bone, fuse=False, surface="leather")
+        b.add("cuff" + side, loop([A + up * 0.104 + np.array([math.cos(t), math.sin(t), 0]) * 0.0335 for t in np.linspace(0, 2 * math.pi, 20, endpoint=False)], 0.0075, seg=8, per=1), WINE, bone, fuse=False)
 
 
 # ---- the head -------------------------------------------------------------------------------------------------------------------
-def add_head(k):
-    def heart(V):
+def add_head(b):
+    H = dict(head=True)
+    def chin(V):
         V = V.copy(); t = np.clip(-V[:, 2], 0, 1)
-        V[:, 0] *= 1 - 0.4 * t ** 1.5; V[:, 1] *= 1 - 0.12 * t
+        V[:, 0] *= 1 - 0.42 * t ** 1.6; V[:, 1] *= 1 - 0.16 * t ** 1.5
         return V
-    k.add("face", ell(H, HR, deform=heart), WHITE, "head", surface="skin")
-    k.add("hairback", ell(H + (0, 0.032, 0.022), (0.107, 0.082, 0.092)), HAIR, "head")
-    # the hairline: white before it, the hair behind
-    line = lambda P: P[:, 1] - (H[1] - 0.012 + 0.03 * np.clip((H[2] + 0.02 - P[:, 2]) / 0.05, 0, 1))
-    k.paint(lambda P: inside(line(P), 0.004) * (P[:, 2] > 0.85), WHITE, on=["hairback", "face"])
-    # its forebear's two tufts: wings of hair, swept out and up from under the brim, a lesser one below
-    for i, (pts, r, c) in enumerate((([(0.075, 0.005, 1.0), (0.135, 0.008, 0.98), (0.19, 0.012, 1.0), (0.24, 0.016, 1.07)], [0.052, 0.056, 0.038, 0.002], HAIR), ([(0.08, 0.016, 0.965), (0.128, 0.018, 0.947), (0.168, 0.018, 0.945), (0.197, 0.018, 0.968)], [0.036, 0.035, 0.024, 0.002], HAIR2),
-                                     ([(0.085, 0.045, 0.985), (0.13, 0.05, 0.975), (0.165, 0.052, 0.99), (0.19, 0.052, 1.025)], [0.044, 0.044, 0.03, 0.002], HAIR2))):
-        k.add(f"wing{i}", lick([np.array(p) for p in pts], r, (0.12, -1, 0.1), 0.62), c, "head", fuse=False, mirror=True, surface="hair")
-    # the paint: a shade over each eye, a dart above and below it, a heart on each cheek, the nose, the lips, the smile
+    b.add("face", ell(HC, HR, deform=chin), WHITE, "head", surface="skin", **H)
+    b.add("hair", ell(HC + (0, 0.032, 0.012), (0.088, 0.07, 0.08)), HAIR, "head", **H)
+    line = lambda P: P[:, 1] - (HC[1] - 0.004 + 0.032 * np.clip((HC[2] + 0.01 - P[:, 2]) / 0.06, 0, 1))
+    b.paint(lambda P: inside(line(P), 0.004) * (P[:, 2] > 0.88), WHITE, on=["hair", "face"], **H)
+    # a wing of hair at each side: a broad one that sweeps out and up, two shorter points under it
+    ax = (0.1, -1, 0.12)
+    for i, (pts, r, c) in enumerate((([(0.05, 0.02, 1.008), (0.106, 0.018, 0.998), (0.15, 0.02, 1.012), (0.184, 0.022, 1.062)], [0.046, 0.049, 0.036, 0.008], HAIR),
+                                     ([(0.052, 0.024, 0.985), (0.1, 0.024, 0.964), (0.136, 0.025, 0.962), (0.164, 0.026, 0.985)], [0.04, 0.039, 0.027, 0.008], HAIR),
+                                     ([(0.045, 0.045, 0.995), (0.098, 0.052, 0.98), (0.14, 0.055, 0.99), (0.168, 0.056, 1.026)], [0.046, 0.045, 0.032, 0.008], HAIR))):
+        b.add(f"wing{i}", outward(blade(pts, r, ax, 0.66)), c, "head", mirror=True, **H)
+    b.add("nose", outward(ell(HC + (0, -0.083, -0.018), (0.0165, 0.0165, 0.015), sub=3)), LID, "head", fuse=False, surface="skin", **H)
+
+
+def face_at(x, z, lift=0.0):
+    """The face's surface at x and z from its middle, and its outward direction there."""
+    d = (x / HR[0], -math.sqrt(max(1 - (x / HR[0]) ** 2 - (z / HR[2]) ** 2, 0.05)), z / HR[2])
+    return on_ell(HC, HR, np.array(d) * HR, lift=lift)
+
+
+def add_paint(b):
+    """The paint on the face: a heavy lid over each eye, a drop under it, a blush, the lips and the ends of the smile."""
     for s in (1, -1):
-        on = lambda x, z, l=0.0: on_ell(H, HR, (x * s / HR[0], -math.sqrt(max(1 - (x / HR[0]) ** 2 - (z / HR[2]) ** 2, 0.05)), z / HR[2]), lift=l)
-        fl = lambda P: polygon([(s * u, v) for u, v in P])
-        p, n = on(0.043, 0.036)
-        k.decal(p, n, (0.048, 0.052), PAINT, eps=0.003, rings=8, segs=48, outline=fl([(-0.72, -1.0), (-0.95, 0.0), (-0.5, 0.75), (0.15, 1.0), (0.75, 0.62), (1.0, -0.1), (0.9, -0.55), (0.2, -0.8)]))
-        p, n = on(0.047, 0.062)
-        k.decal(p, n, (0.012, 0.022), LIPS, eps=0.0048, rings=5, segs=36, outline=fl([(-1, -0.8), (0.1, 1.0), (1, -0.8)]))
-        p, n = on(0.047, -0.0345)
-        k.decal(p, n, (0.0125, 0.0165), LIPS, eps=0.0045, rings=5, segs=36, outline=fl([(-1, 0.75), (0.0, -1.0), (1, 0.75)]))
-        p = on(0.079, -0.038)[0]                                                       # (cast forward, clear of the glove beside it)
-        k.decal(p, unit(0.5 * s, -1, 0), (0.0205, 0.024), PAINT, eps=0.004, rings=6, segs=48, outline=fl([(0.0, 0.5), (0.45, 0.95), (0.95, 0.55), (0.75, -0.2), (0.0, -1.0), (-0.75, -0.2), (-0.95, 0.55), (-0.45, 0.95)]))
-        q = [on(x, z, 0.001)[0] for x, z in ((0.012, -0.0665), (0.03, -0.064), (0.047, -0.053), (0.058, -0.0395))]
-        k.add(f"smile{s}", outward(tube([p + (0, 0.004, 0) for p in q], [0.0032, 0.0036, 0.0034, 0.002], seg=7, per=3)), INK, "head", fuse=False, surface="skin")
-    k.add("nose", outward(ell(H + (0, -0.101, -0.026), (0.0165, 0.0165, 0.0145), sub=3)), PAINT, "head", fuse=False, surface="skin")
-    p, n = on_ell(H, HR, (0, -0.82, -0.56))
-    k.decal(p, n, (0.024, 0.0135), LIPS, eps=0.0045, rings=7, segs=52, outline=polygon([(-1, 0.25), (-0.45, 0.85), (0, 0.5), (0.45, 0.85), (1, 0.25), (0.55, -0.75), (0, -1.0), (-0.55, -0.75)]))
+        fl = lambda P: polygon([(s * u, v) for u, v in P][::s])
+        p, n = face_at(0.038 * s, 0.031)
+        b.decal(p, n, (0.0385, 0.034), LID, eps=0.003, rings=8, segs=56, outline=fl([(-0.86, -0.75), (-0.9, -0.05), (-0.45, 0.72), (0.2, 0.98), (0.8, 0.7), (1.05, 0.1), (0.98, -0.5), (0.3, -0.95), (-0.4, -0.95)]))
+        p, n = face_at(0.042 * s, -0.0225)
+        b.decal(p, n, (0.0085, 0.0125), LID2, eps=0.0038, rings=5, segs=36, outline=fl([(-0.95, 0.85), (0.95, 0.85), (0.3, -0.3), (0.0, -1.0), (-0.3, -0.3)]))
+        p, n = face_at(0.06 * s, -0.02)
+        b.decal(p, unit(0.62 * s, -1, 0), (0.0155, 0.02), LID, eps=0.0032, rings=6, segs=44, outline=fl([(-0.4, 0.8), (0.4, 0.95), (0.95, 0.3), (0.6, -0.5), (0.0, -1.0), (-0.7, -0.45), (-0.9, 0.2)]))
+    p, n = face_at(0, -0.055)
+    b.decal(p, unit(0, -1, -0.1), (0.0335, 0.0145), LIPS, eps=0.004, rings=8, segs=84, outline=polygon([(-1, 1.0), (-0.8, 0.86), (-0.45, 0.6), (-0.18, 0.58), (0, 0.42), (0.18, 0.58), (0.45, 0.6), (0.8, 0.86), (1, 1.0), (0.78, 0.1), (0.42, -0.6), (0, -0.85), (-0.42, -0.6), (-0.78, 0.1)]))
 
 
-def add_hat(k):
-    """A tall hat, waisted, tipped a little back: panels of pink and white that lean round it, a wine band, a brim curled up
+def add_hat(b):
+    """A tall hat, waisted and flared, its broad panels of pink and white leaning round it; a dark band; a brim curled up
     at its sides."""
-    O, d = H + (0, 0.004, 0.078), unit(0.0, 0.05, 1)
-    a = np.array([1.0, 0, 0]); b = np.cross(d, a); HT = 0.256
-    rad = lambda t: 0.0805 + 0.0135 * np.clip(0.3 - t, 0, 1) + 0.034 * np.clip(t - 0.22, 0, 1) ** 1.35 / 0.78 ** 1.35
-    def wall(q, t, l=0.0):
-        r = rad(t) + l
-        return O + a * (r * np.sin(q))[..., None] - b * (r * np.cos(q))[..., None] + d * (t * HT)[..., None]
-    n = 6
-    for i in range(n):                                                                   # each panel narrow at the band and broad above, or the other way
-        def at(u, v, i=i):
-            w = 0.27 * np.sin(np.pi * 0.5 * v) * (1 if i % 2 == 0 else -1)
-            lo, hi = 2 * math.pi * (i / n) - w - 0.5, 2 * math.pi * ((i + 1) / n) + w - 0.5
-            return wall(lo + (hi - lo) * u, 0.18 + 0.82 * v)
-        k.add(f"hatpanel{i}", outward(sheet(at, 9, 9, 0.013)), PINK if i % 2 == 0 else WHITE, "head", fuse=False, surface="cloth")
-    k.add("hatlid", lathe(O, d, [(0, 0.95 * HT), (rad(1.0) - 0.004, 0.95 * HT), (rad(1.0) + 0.003, 0.985 * HT), (rad(1.0) - 0.004, 1.006 * HT), (0, 1.02 * HT)], seg=40), PINK, "head", fuse=False, surface="cloth")
-    k.add("hatcore", lathe(O, d, [(0, 0), (0.079, 0), (0.077, 0.25 * HT), (0.1, 0.96 * HT), (0, 0.96 * HT)], seg=30), PINK2, "head", fuse=False, surface="cloth")
-    k.add("hatband", lathe(O, d, [(0, 0.02), (0.0925, 0.02), (0.0935, 0.03), (0.0895, 0.078), (0.087, 0.084), (0, 0.084)], seg=44), WINE, "head", fuse=False, surface="cloth")
+    H = dict(head=True, fuse=False); O, d = HC + (0, 0.006, 0.066), unit(0.0, 0.07, 1); HT = 0.258
+    a = np.array([1.0, 0, 0]); c = np.cross(d, a)
+    rad = lambda t: 0.079 + 0.034 * np.clip(t - 0.16, 0, 1) ** 1.5 / 0.84 ** 1.5
+    T = np.concatenate([np.linspace(0.02, 0.97, 24), [0.992, 1.0, 1.004, 1.004]]); R = np.concatenate([rad(np.linspace(0.02, 0.97, 24)), [rad(1.0) - 0.002, rad(1.0) - 0.009, rad(1.0) - 0.03, 0.002]])
+    m, n = len(T), 13; V, F, C = [], [], []
+    for i in range(6):                                                                         # pink ones broad above, white ones broad below
+        swell = lambda t: 11 * np.sin(np.pi * 0.5 * np.clip(t, 0, 1))
+        lo, hi = (60 * i - (swell(T) if i % 2 == 0 else -swell(T)) - 26 * T + 22), (60 * (i + 1) + (swell(T) if i % 2 == 0 else -swell(T)) - 26 * T + 22)
+        o = len(V)
+        for j in range(n):
+            q = np.radians(lo + (hi - lo) * j / (n - 1))
+            V.extend(O + d * (T * HT)[:, None] + R[:, None] * (np.sin(q)[:, None] * a - np.cos(q)[:, None] * c))
+        F += [[o + j * m + r, o + (j + 1) * m + r, o + (j + 1) * m + r + 1, o + j * m + r + 1] for j in range(n - 1) for r in range(m - 1)]
+        C.append(two(np.tile((T > 0.99) | (i % 2 == 0), n), PINK, WHITE))
+    V = np.array(V)
+    b.add("hat", (V, F if sum(np.dot(V[f[0]] - O - d * HT * 0.5, np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]])) for f in F) > 0 else [f[::-1] for f in F]), np.concatenate(C), "head", surface="cloth", **H)
+    b.add("band", lathe(O, d, [(0, 0.022), (0.086, 0.022), (0.088, 0.03), (0.0855, 0.071), (0.083, 0.077), (0, 0.077)], seg=48), WINE, "head", surface="cloth", **H)
     def brim(u, v):
-        q = 2 * math.pi * u; r = 0.08 + 0.066 * v
-        lift = 0.045 * np.abs(np.sin(q)) ** 2.2 * v ** 1.6 - 0.012 * np.cos(q) ** 2 * v
-        return O + np.stack([r * 1.04 * np.sin(q), -r * 0.98 * np.cos(q), 0.018 + lift], -1)
-    k.add("brim", outward(sheet(brim, 57, 7, 0.013)), WHITE, "head", fuse=False, surface="cloth")
-    k.add("brimunder", outward(sheet(lambda u, v: brim(u, v) - (0, 0, 0.0095), 57, 7, 0.008)), PINK, "head", fuse=False, surface="cloth")
-    t = np.linspace(0, 1, 44, endpoint=False)
-    k.add("brimrim", loop(brim(t, np.ones(44)) - (0, 0, 0.003), 0.0098, seg=8, per=1), PINK, "head", fuse=False, surface="cloth")
+        t = 2 * math.pi * u; r = 0.074 + 0.064 * v
+        return O + np.stack([r * 1.08 * np.sin(t), -r * np.cos(t), 0.02 + 0.043 * np.abs(np.sin(t)) ** 2.4 * v ** 1.7 - 0.011 * np.cos(t) ** 2 * v], -1)
+    shape, col = tinted(brim, 61, 8, 0.012, lambda u, v: two(v > 0.8, PINK, WHITE), lambda u, v: np.tile(srgb(PINK), (len(u), 1)), (0, 0, 1))
+    b.add("brim", shape, col, "head", surface="cloth", **H)
+    t = np.linspace(0, 1, 48, endpoint=False)
+    b.add("brimrim", loop(brim(t, np.ones(48)), 0.0088, seg=8, per=1), PINK, "head", surface="cloth", **H)
 
 
-# ---- the eyes: its forebear's round ones, wide open, a lash at the outer corner ---------------------------------------------------
-ROUND = [(-1.0, -0.2), (-0.8, 0.45), (-0.3, 0.88), (0.25, 0.95), (0.78, 0.6), (1.12, 0.22), (0.92, -0.3), (0.5, -0.72), (-0.1, -0.9), (-0.68, -0.7)]
+# ---- the forearms, the gloves and the pane -----------------------------------------------------------------------------------------
+TL, TR, BR, BL = (np.array(p) for p in ((-0.3, -0.3, 0.862), (0.148, -0.27, 0.842), (0.15, -0.252, 0.6), (-0.296, -0.286, 0.588)))
 
 
-ROUND = [tuple(p[:2]) for p in spline([(*p, 0) for p in ROUND], per=5, closed=True)]
+def add_pane(b):
+    """What light leaves of a pane: its edge, and two gleams that cross it."""
+    for i, (p, q) in enumerate(((TL, TR), (TR, BR), (BR, BL), (BL, TL))):
+        b.add(f"paneedge{i}", outward(tube([p, (p + q) / 2, q], [0.0094] * 3, seg=10, per=2)), EDGE, "body", fuse=False, glow=EDGE)
+    at = lambda u, v: (TL * (1 - u) + TR * u) * (1 - v) + (BL * (1 - u) + BR * u) * v
+    for i, (u, w) in enumerate(((0.34, 0.062), (0.43, 0.02))):
+        P = [at(u - w / 2, 0.01), at(u + w / 2, 0.01), at(u + w / 2 - 0.2, 0.99), at(u - w / 2 - 0.2, 0.99)]
+        ex = unit(*(P[1] - P[0])); ez = P[0] - P[3]; ez = unit(*(ez - ex * (ez @ ex)))
+        b.add(f"gleam{i}", slab([((p - P[0]) @ ex, (p - P[0]) @ ez) for p in P], P[0], ex, ez, 0.0075), GLEAM, "body", fuse=False, glow=GLEAM)
+
+
+def add_hand(b, side, palm, d, n, back, fingers, thumb):
+    """A gloved hand afloat in its cuff: palm its middle, d the way its fingers go, n the way its palm looks, back the way
+    its cuff goes from the wrist. fingers: each (degrees it is fanned, its length, how far it curls toward the palm)."""
+    bone = "arm" + side; P, d, e = np.array(palm, float), unit(*d), unit(*back); n = np.array(n, float); n = unit(*(n - d * (n @ d))); x = np.cross(d, n)
+    V, F = ell((0, 0, 0), (0.0385, 0.0225, 0.043)); b.add("palm" + side, outward((V @ np.stack([x, n, d]) + P, F)), WHITE, bone, surface="cloth")
+    b.add("wrist" + side, tube([P, P + e * 0.082], [0.028, 0.0265]), WHITE, bone, surface="cloth")
+    for i, (a, L, curl) in enumerate(fingers):
+        q = math.radians(a); f = d * math.cos(q) + x * math.sin(q); o = P + d * 0.026 + x * (0.0215 * (i - 1.5) * -1)
+        m = o + unit(*(f + n * curl * 0.35)) * L * 0.5; t = m + unit(*(f + n * curl)) * L * 0.5
+        b.add(f"finger{side}{i}", tube([o, m, t], [0.0155, 0.0142, 0.0118], seg=12), WHITE, bone, surface="cloth")
+    b.add("thumb" + side, tube([P + np.array(q) @ np.stack([x, n, d]) for q in thumb], [0.0165, 0.0155, 0.0125], seg=12), WHITE, bone, surface="cloth")
+    # the cuff: a deep cup, dark within round the wrist, a soft lip, and behind a clean dished bottom in a round rim
+    rows = [(0, 0.05, WINE), (0.056, 0.046, WINE), (0.069, 0.008, ROSE), (0.0705, 0.006, PINK2), (0.077, 0.0, PINK2), (0.0835, 0.005, PINK2), (0.0855, 0.017, PINK2), (0.0853, 0.0185, PINK), (0.0865, 0.05, PINK), (0.084, 0.086, PINK), (0.0775, 0.107, PINK),
+            (0.068, 0.1155, PINK), (0.0585, 0.1145, PINK), (0.0575, 0.1135, PINK2), (0.05, 0.106, PINK2), (0.03, 0.1015, PINK2), (0, 0.1005, PINK2)]
+    b.add("cuff" + side, lathe(P + e * 0.034, e, [(r, t) for r, t, _ in rows], seg=44), np.vstack([np.tile(srgb(c), (1 if r < 1e-9 else 44, 1)) for r, _, c in rows]), bone, fuse=False, surface="cloth")
+
+
+# ---- the eyes: calm, half under their painted lids --------------------------------------------------------------------------------------
+ALMOND = [(-1.0, -0.14), (-0.62, 0.24), (-0.1, 0.43), (0.45, 0.47), (0.92, 0.36), (1.1, 0.12), (0.72, -0.42), (0.2, -0.76), (-0.35, -0.76), (-0.8, -0.46)]
 
 
 def eye(u, v):
-    c = np.tile(srgb("#FFFFFF"), (len(u), 1))
-    c[np.hypot((u + 0.12) / 0.47, (v + 0.02) / 0.62) < 1] = srgb("#6B5566")
-    c[np.hypot((u + 0.12) / 0.33, (v + 0.02) / 0.46) < 1] = srgb(INK)
-    c[np.hypot((u - 0.06) / 0.17, (v - 0.24) / 0.2) < 1] = (1, 1, 1)
+    c = np.tile(srgb("#F8F3F7"), (len(u), 1))
+    c[np.hypot((u + 0.1) / 0.5, (v - 0.04) / 0.8) < 1] = srgb("#7B4C78")
+    c[np.hypot((u + 0.1) / 0.29, (v - 0.04) / 0.48) < 1] = srgb(INK)
+    c[np.hypot((u - 0.12) / 0.17, (v - 0.26) / 0.22) < 1] = (1, 1, 1)
+    c[v > 0.3 - 0.12 * (u - 0.3) ** 2] = srgb(INK)                                          # the lashes along the lid
     return c
 
 
 def mimestro(src, out):
     k = Kit(src, coat="cloth")
-    add_trunk(k)
-    add_coat(k)
-    at = lambda a, b: PC + PX * a * PW + PZ * b * PH
-    # the right glove hangs from the pane's upper corner, the left holds up the lower one across from it
-    hand(k, "L", "armL", at(-0.9, 1.0) + (-0.01, -0.012, 0.052), (-0.42, -0.4, -0.85), (0.45, 0.6, -0.4), (0.42, 0.32, 0.6), [(-34, 0.085, 0.1), (-8, 0.096, 0.15), (16, 0.092, 0.3), (42, 0.08, 0.45), (92, 0.062, 0.5)])
-    hand(k, "R", "armR", at(1.0, -0.92) + (0.052, -0.006, -0.014), (-0.86, -0.36, -0.3), (0.1, 0.25, 1), (0.74, 0.42, 0.3), [(-30, 0.085, 0.3), (-6, 0.095, 0.25), (18, 0.092, 0.15), (44, 0.08, 0.05), (-88, 0.064, 0.9)])
-    add_pane(k)
-    add_head(k)
-    add_hat(k)
-    k.build(voxel=0.0078, smooth=4, band=0.005, wband=0.025)
-    n = unit(0.4, -0.91, 0.06)
-    p = on_ell(H, HR, (0.43, -0.9, 0.085))[0]
-    E = [(steady(k, p * (s, 1, 1), n * (s, 1, 1), reach=0.0025), n * (s, 1, 1)) for s in (1, -1)]
-    k.eye_states(lambda state: lay_eyes(k, state, E, (0.0385, 0.0365), ROUND, eye, PAINT, INK, rimwide=1.11, shut=1.0, line=0.17, rings=24, segs=72, lift=0.003))
+    b = Stage(k)
+    add_trunk(b); add_collar(b); add_epaulettes(b); add_tails(b)
+    add_legs(b)
+    add_head(b); add_hat(b); add_paint(b); add_pane(b)
+    k.build(voxel=0.0078, smooth=4, band=0.0045, wband=0.028)
+    E = []
+    for s in (1, -1):
+        p, n = face_at(0.0385 * s, 0.009); n = unit(0.36 * s, -1, 0.04); up = b.way((0, 0, 1.0), True)
+        E.append((steady(k, b.out(p, True), b.way(n, True), up, reach=0.0024), b.way(n, True)))
+    k.eye_states(lambda state: lay_eyes(k, state, E, (0.0295, 0.0275), ALMOND, eye, LID, INK, up=tuple(b.way((0, 0, 1.0), True)), rimwide=1.13, shut=1.04, line=0.15, rings=26, segs=80, lift=0.002))
+    add_hand(b, "L", (-0.313, -0.288, 0.892), (-0.42, -0.42, -0.8), (0.5, 0.45, -0.5), (0.6, 0.74, 0.3), [(-20, 0.083, 0.15), (-5, 0.092, 0.2), (9, 0.088, 0.3), (24, 0.074, 0.4)], [(0.03, 0.006, 0.0), (0.05, 0.022, 0.026), (0.048, 0.036, 0.056)])
+    add_hand(b, "R", (0.166, -0.256, 0.576), (-0.6, -0.66, -0.3), (-0.2, 0.1, 1), (0.6, 0.72, 0.36), [(24, 0.074, 0.3), (9, 0.086, 0.22), (-5, 0.09, 0.15), (-20, 0.082, 0.1)], [(0.03, 0.01, -0.004), (0.036, 0.036, 0.012), (0.026, 0.06, 0.02)])
+    k.build(voxel=0.006, smooth=3, band=0.004, wband=0.02, name="gloves")
     k.export(out)
 
 
