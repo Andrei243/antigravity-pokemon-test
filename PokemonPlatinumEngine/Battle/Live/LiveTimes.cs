@@ -147,6 +147,9 @@ public sealed class LiveTimes
 /// </summary>
 public static class LiveNumbers
 {
+    /// <summary>Raised when a rule of the clock changes and no number does, so that a battle recorded under the old rule is refused (<c>RecordedLive.RulesNow</c> reads every field here).</summary>
+    public const int Revision = 2;
+
     // ---------------------------------------------------------------- the rule of a move's row
 
     /// <summary>A shape's reach past its user, half its width, its wind-up and its way there in seconds.</summary>

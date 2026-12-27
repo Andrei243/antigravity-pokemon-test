@@ -2885,6 +2885,7 @@
     },
     "single": "Single Battle",
     "double": "Double Battle",
+    "realTime": "Real-Time Battle",
     "turns": "{turns} turns",
     "oneTurn": "1 turn",
     "theirs": "THEIR TEAM",

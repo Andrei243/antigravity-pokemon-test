@@ -893,6 +893,7 @@ public sealed partial class WorldRenderer
         DrawContactShadows(map, camera, player != null, px, pz, groundY, lift, player?.Afloat == true);
         DrawLife(map, camera, rig, upright: false);
         DrawWild(map, camera, rig, flat: true);
+        DrawTravel(map, camera, rig, flat: true);
         DrawWheels(map, camera, rig, px, pz);
         DrawDoor(map);
         DrawThings(CharacterPass.Color);
@@ -908,8 +909,11 @@ public sealed partial class WorldRenderer
         roomCards = false;
         if (indoors) shaders.SetUprightCards(0f, pitchDeg);
         DrawLife(map, camera, rig, upright: true);
+        DrawTravel(map, camera, rig, flat: false);
         DrawWild(map, camera, rig, flat: false);
         DrawShapedLight(map, camera, px, pz);
+        DrawShows(map, camera, px, pz);
+        DrawAloft(map, camera, rig);
         DrawBubbles(map, player, camera, rig, indoors, pitchDeg, vs);
         // The field's rules as layers, when a developer has turned any on (plan 16 · T18)
         if (Layers != DebugLayer.None || LastLayers != null) DrawDebugLayers(map, camera, view);

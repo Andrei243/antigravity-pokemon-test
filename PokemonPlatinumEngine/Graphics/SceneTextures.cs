@@ -215,6 +215,9 @@ internal static class SceneTextures
     /// <summary>The field's wildlife (style guide, "Livelier land"): cells of 32 texels, tinted as they are drawn.</summary>
     public static Texture2D Wildlife => Get("wildlife", WildlifeArt.Atlas, repeat: false);
 
+    /// <summary>What travels over the old regions (<see cref="SkyArt"/>).</summary>
+    public static Texture2D Sky => Get("sky_travel", SkyArt.Atlas, repeat: false);
+
     public static Texture2D Effects => Get("scene_fx", LifeArt.Scene, repeat: false);
 
     /// <summary>

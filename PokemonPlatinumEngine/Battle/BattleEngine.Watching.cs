@@ -12,7 +12,8 @@ namespace PokemonPlatinumEngine.Battle;
 /// Pokémon, the bag and the Pokédex are the recording's own and new: nothing of the game's is touched, and a battle
 /// watched writes nothing (no money, no EXP kept, no Pokédex, no record). Lines stand <see cref="WatchLineHold"/>
 /// seconds and go on by themselves; Run held plays it at <see cref="WatchFastForward"/> times the pace; Menu leaves
-/// at any line.
+/// at any line. A battle in real time (plan 49 · LB6) is watched the same way with no lines to stand: the recorded ticks are
+/// the player's hands (<see cref="LiveHands"/>), and the watcher may turn the camera.
 /// </summary>
 public partial class BattleEngine
 {
@@ -102,9 +103,12 @@ public partial class BattleEngine
             EnemyController = file.StudioFilm != null ? rules.EnemyController : null,
             StudioFilm = file.StudioFilm is { } id && Models.Studio.StudioFilms.Get(id) is { } film
                 ? new Models.Studio.StudioDirector(film, file.StudioPicks ?? new List<string>()) : null,
-            Scene = scene
+            Scene = scene,
+            Live = file.Live != null ? new LiveTerms() : null
         };
-        return new BattleEngine(setup, file);
+        var watched = new BattleEngine(setup, file);
+        if (file.Live is { } live) watched.LiveHands = clock => clock.Tick < live.Inputs.Count ? live.Inputs[clock.Tick] : watched.RanOut();
+        return watched;
     }
 
     /// <summary>
@@ -124,7 +128,20 @@ public partial class BattleEngine
         WatchFast = fast;
         // A film has its own pace (plan 43 · LF10)
         if (Reel != null) WatchFilm(dt, fast);
+        else if (OnTheClock)
+        {
+            ClockFrame(fast ? dt * WatchFastForward : dt);
+            // Ended otherwise than it was recorded, it was another battle all along
+            if (clocked!.IsOver && (clocked.Tick != Watched!.Live!.Inputs.Count || clocked.Core.Result != Watched.Result)) WatchBroke = true;
+        }
         else WatchStep(fast ? dt * WatchFastForward : dt);
+    }
+
+    /// <summary>The recorded ticks are spent and the battle isn't over: it can't be played on.</summary>
+    private Live.LiveInput RanOut()
+    {
+        WatchBroke = true;
+        return default;
     }
 
     /// <summary>A step of a battle watched: what moves moves, and a line that has stood its time is read on.</summary>

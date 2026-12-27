@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokemonPlatinumEngine.Battle;
+using PokemonPlatinumEngine.Battle.Live;
 using PokemonPlatinumEngine.Battle.Sim;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Overworld;
@@ -52,6 +53,14 @@ internal sealed partial class Autoplayer
     private int scriptsWrong;
     private BattleEngine? battleSeen;
 
+    /// <summary>How long a battle in real time may go on, in minutes of its clock: its ticks never stand still, so the softlock's detector can't see one that nobody will win. Two minds are done in well under one.</summary>
+    private const int LongestLiveBattle = 10;
+
+    // A battle in real time: the hands the bot has given it, the tick of its last ball, and whether it was told of as endless
+    private Func<LiveBattle, Battle.Live.LiveInput>? hands;
+    private int ballThrownAt;
+    private bool endless;
+
     public AutoplayMemory Memory { get; } = new();
     public AutoplayReport Report { get; } = new();
 
@@ -93,7 +102,12 @@ internal sealed partial class Autoplayer
         try
         {
             var input = fuzzer != null && !settling ? fuzzer.Next() : Decide(dt);
-            if (fuzzer != null && !settling) engine.Steering = null;
+            if (fuzzer != null && !settling)
+            {
+                engine.Steering = null;
+                // (a battle the bot was finishing is the fuzzer's own again)
+                if (hands != null && game.Battle is { } mashed && mashed.LiveHands == hands) mashed.LiveHands = null;
+            }
             InputManager.Feed(input);
             engine.Update(dt);
             if (Itinerary is { Taken: true } way && (engine.ScriptRunning || game.State == GameState.Battle)) way.SawScript = true;
@@ -348,12 +362,7 @@ internal sealed partial class Autoplayer
     private ActionFrame InBattle(BattleEngine battle)
     {
         if (battle.IsBattleOver) return Pulse(GameAction.Confirm);
-        // One in real time is played by the pilot's hands, tick by tick (plan 49; LB6 has the rest of the tools)
-        if (battle.OnTheClock)
-        {
-            battle.LiveHands ??= new Battle.Live.LivePilot(battle.Clock!.Record.Seed ^ 0x4C42u).Play;
-            return ActionFrame.None;
-        }
+        if (battle.OnTheClock) return OnTheClock(battle);
         if (battle.IsWaitingForConfirm) return Pulse(GameAction.Confirm);
         switch (battle.HUD.MenuState)
         {
@@ -388,6 +397,30 @@ internal sealed partial class Autoplayer
         }
     }
 
+    /// <summary>
+    /// A battle in real time (plan 49 · LB6): the pilot plays the player's hands tick by tick. A menu somebody left open
+    /// over it stops its clock, so it is backed out of first; and where the wild one is to be caught nothing is told to
+    /// hurt it, and a ball goes whenever the hands are free.
+    /// </summary>
+    private ActionFrame OnTheClock(BattleEngine battle)
+    {
+        if (battle.LiveMenuUp) return Pulse(GameAction.Cancel);
+        if (battle.LiveHands == null)
+        {
+            var pilot = new LivePilot(battle.Clock!.Record.Seed ^ 0x4C42u);
+            battle.LiveHands = hands = clock => BallToThrow(battle) != null ? pilot.Play(clock) with { Move = 0, Gauge = false } : pilot.Play(clock);
+            ballThrownAt = -1;
+        }
+        int tick = battle.Clock!.Tick;
+        if (battle.LiveFighting && tick > ballThrownAt && battle.LiveHandsRefused == null && BallToThrow(battle) is { } ball
+            && battle.Core.WhyNot(Battle.Sim.BattleChoice.UseItem(LiveBattle.Mine, ball)) == null)
+        {
+            ballThrownAt = tick;
+            battle.UseBagItem(ball);
+        }
+        return ActionFrame.None;
+    }
+
     // ---------------------------------------------------------------- checking
 
     private void Check(float dt)
@@ -399,6 +432,8 @@ internal sealed partial class Autoplayer
         {
             battleSeen = battle;
             Report.Battles++;
+            endless = false;
+            if (battle.Clock != null) Report.BattlesInRealTime++;
             // A wild Pokémon met by touch in an open map (plan 32 · OW10: an open itinerary's leg waits for one)
             if (engine.InOpenField && !battle.IsTrainerBattle) openWildBattles++;
         }
@@ -406,6 +441,11 @@ internal sealed partial class Autoplayer
         {
             if (battleSeen.Result is BattleResult.PlayerVictory or BattleResult.EnemyCaught) Report.BattlesWon++;
             battleSeen = null;
+        }
+        if (!endless && battleSeen?.Clock is { IsOver: false } clock && clock.Tick > LongestLiveBattle * 60 * LiveTimes.TicksPerSecond)
+        {
+            endless = true;
+            Report.Softlocks.Add($"a battle in real time of over {LongestLiveBattle} minutes: {battleSeen.PlayerPokemon.Species.Name} against {battleSeen.EnemyPokemon.Species.Name}");
         }
         Report.TrainersBeaten = game.Story.DefeatedTrainers.Count;
         // A fuzzer's run decides nothing, so the places it comes to are noted here

@@ -242,6 +242,9 @@ public partial class GameEngine
             TheirLevel = wildPkmn.Level,
             OwnLevel = party == flow.Party ? LeadLevel() : party.Members.FirstOrDefault(p => !p.IsFainted)?.Level ?? 0
         };
+        // Where it stood on an open map, for its picture alone (plan 50 · IP2)
+        var stood = MeetingOnTheLand(openWildStood);
+        openWildStood = null;
         StartTransition(GameState.Battle, () =>
         {
             AwaitModels(shown);
@@ -287,6 +290,7 @@ public partial class GameEngine
                 FleeAfterTurns = terms?.FleeAfterTurns ?? 0,
                 Scene = Settings.BattleScene
             });
+            SetTheBattleOnTheLand(stood);
             // A Pokémon hooked on a rod is fought on the water's stage, as a surfer's is (the original's water
             // terrain gives both the same platforms), whatever ground the player cast from
             if (flow.Hooked && flow.Open == null) battleRenderer.SetArena(BattleArena.Water, trees: flow.Map.TreesAt(flow.Player.GridX, flow.Player.GridY));
@@ -695,6 +699,9 @@ public partial class GameEngine
             }
             side = SkyBattles.Fliers(side);
         }
+        // Where the trainer stands on an open map, for the battle's picture alone (plan 50 · IP2)
+        var person = OpenPersonOf(trainerNpc);
+        var stood = MeetingOnTheLand(person?.Pos, person);
         StartTransition(GameState.Battle, () =>
         {
             AwaitModels(shown);
@@ -736,6 +743,7 @@ public partial class GameEngine
                 FleeAfterTurns = terms?.FleeAfterTurns ?? 0,
                 Scene = Settings.BattleScene
             });
+            SetTheBattleOnTheLand(stood);
             // (in an open map, the stage of the ground under the player: plan 32 · OW7)
             if (flow.Open is { } open) battleRenderer.SetArena(ArenaOf(OpenTerrainHere(open)));
             else battleRenderer.SetArena(flow.Map, flow.Player.GridX, flow.Player.GridY);

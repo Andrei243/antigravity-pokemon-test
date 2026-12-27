@@ -73,6 +73,7 @@ public class TextTests
         ["Core/Diagnostics/GameVersion.cs"] = "the build's version as the log and --help write it",
         ["Core/Autoplay/AutoplayReport.cs"] = "the playthrough bot's play.md, for whoever reads the run (plan 16 · T7)",
         ["Core/Autoplay/Autoplayer.cs"] = "the playthrough bot's findings and the goals it names, for play.md (plan 16 · T7)",
+        ["Core/Autoplay/TwoMinds.cs"] = "the kinds of battle a table of lengths has, and the names of those who fight them, for whoever measures (plan 49 · LB6)",
         ["Core/Autoplay/Policy.cs"] = "the keys the bot remembers its goals by, no words (plan 16 · T7)",
         ["Core/DevCommands.cs"] = "the developer's commands and what they print, for the console and the harness's scenarios (plan 16 · T17)",
         ["Core/ShotScenario.cs"] = "a scenario's verbs and the mistakes in its lines, said to whoever wrote it (plan 16 · T17)",
@@ -107,6 +108,7 @@ public class TextTests
         ["Core/GameEngine.OpenPeople.cs"] = new[] { "Trainer" },
         // Key prefixes of the open map's figures list (a person's name or a wild one's id), data and no words (plan 32 · OW9)
         ["Core/GameEngine.OpenFigures.cs"] = new[] { "person:", "wild:" },
+        ["Core/GameEngine.BattleOnLand.cs"] = new[] { "person:" },
         // The songs of Carpathia's two trials, by their ids: files of Data/music, never drawn (plan 46)
         ["Core/GameEngine.Calus.cs"] = new[] { "carpathia/calus" },
         ["Core/GameEngine.Choir.cs"] = new[] { "carpathia/corul" },

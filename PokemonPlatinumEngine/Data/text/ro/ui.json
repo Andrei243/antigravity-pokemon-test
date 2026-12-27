@@ -6276,6 +6276,7 @@
     },
     "single": "Luptă simplă",
     "double": "Luptă dublă",
+    "realTime": "Luptă în timp real",
     "turns": "{turns} ture",
     "oneTurn": "1 tură",
     "theirs": "ECHIPA LOR",

@@ -47,11 +47,11 @@ public static class Highlights
     /// <summary>
     /// The turns of a recording that hold its moments, in order. None for a record that doesn't fit its own battle (a
     /// battle changed outside the record, plan 08 · P10) or for a film studio's take (plan 42 · PS4), which has its own
-    /// premiere.
+    /// premiere, or for a battle in real time (plan 49), which has no turns to cut.
     /// </summary>
     public static IReadOnlyList<Highlight> Of(BattleRecordFile file)
     {
-        if (file.StudioFilm != null) return Array.Empty<Highlight>();
+        if (file.StudioFilm != null || file.Live != null) return Array.Empty<Highlight>();
         var turns = new SortedDictionary<int, FilmMoments>();
         try
         {
@@ -179,7 +179,7 @@ public sealed class Film
         if (film.FileVersion > CurrentFileVersion || film.FileVersion < 1) return new FilmReading(null, ReplayRefusal.OtherFileVersion);
         var refused = BattleRecordFile.Refusal(film.Battle, dataVersion);
         if (refused != ReplayRefusal.None) return new FilmReading(null, refused);
-        if (!film.CutsHold || film.Battle.StudioFilm != null) return new FilmReading(null, ReplayRefusal.Damaged);
+        if (!film.CutsHold || film.Battle.StudioFilm != null || film.Battle.Live != null) return new FilmReading(null, ReplayRefusal.Damaged);
         return new FilmReading(film, ReplayRefusal.None);
     }
 

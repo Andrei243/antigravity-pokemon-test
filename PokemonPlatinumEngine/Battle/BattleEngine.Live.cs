@@ -34,6 +34,9 @@ public partial class BattleEngine
     private const float TickTime = 1f / LiveTimes.TicksPerSecond;
 
     private LiveBattle? clocked;
+
+    /// <summary>It is fought on the game's own terms, which is all its file has it played again by.</summary>
+    private bool clockIsTheGames;
     private float liveWaits = LiveOpening, liveOwed, liveEnded;
     private bool liveClosed;
     private LiveInput held;
@@ -86,6 +89,7 @@ public partial class BattleEngine
 
     private BattleCore StartTheClock(CoreSetup rules, LiveTerms terms)
     {
+        clockIsTheGames = terms == new LiveTerms();
         clocked = new LiveBattle(rules, terms.Arena, terms.Alone ? null : terms.Mind ?? new LiveMind(), terms.Times);
         return clocked.Core;
     }
@@ -128,7 +132,7 @@ public partial class BattleEngine
         {
             view.Advance(dt, 1f, shoulders);
             liveEnded += dt;
-            if (liveEnded >= LiveClosing || liveEnded > LiveClosing / 3f && ConfirmPressed) CloseTheClock();
+            if (liveEnded >= LiveClosing || liveEnded > LiveClosing / 3f && !Watching && ConfirmPressed) CloseTheClock();
             return;
         }
         if (liveWaits > 0f)
@@ -532,7 +536,8 @@ public partial class BattleEngine
     {
         liveClosed = true;
         SyncFromCore();
-        if (wantedAfter.Count == 0) return;
+        // (a move that doesn't fit is the player's to choose, not the watcher's)
+        if (wantedAfter.Count == 0 || Watching) return;
         foreach (var (wanted, place) in wantedAfter) steps.Enqueue(new Happening(() => WantMove(wanted, place)));
         playingTheLog = true;
         HUD.MenuState = BattleMenuState.Message;

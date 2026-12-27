@@ -10,7 +10,7 @@ namespace PokemonPlatinumEngine.Core;
 /// game must come to again when it is played back, in groups, each a 32-bit FNV-1a of its fields written out as text:
 /// the <see cref="GameState"/>; where the player stands (the map, the tile and the facing, and in an open map the place to the millimetre, the yaw and the field's ticks); the team (species, form,
 /// level, HP, status and each move's PP); the bag and its counts; the money; the story's revision; and in a battle,
-/// the core's turn and every battler's HP. Nothing drawn and no cursor is in it, so a chunk or a sprite baked later on
+/// the core's turn and every battler's HP, and in one in real time where everyone stands. Nothing drawn and no cursor is in it, so a chunk or a sprite baked later on
 /// a slower machine never parts a replay. A movie keeps one row of it each second of its own time, and playback
 /// names the groups that part (<see cref="Parted"/>). GPU-free.
 /// </summary>
@@ -73,6 +73,9 @@ public static class StateHash
         {
             var fight = new StringBuilder(Num(core.Turn));
             foreach (var b in core.AllBattlers) fight.Append(' ').Append(b.Pokemon == null ? "-" : Num(b.Pokemon.CurrentHP));
+            // A battle in real time is where everyone stands too (plan 49 · LB6); nothing of it in a battle of turns, whose rows are what they were
+            if (flow.Battle.Clock is { } clock)
+                foreach (var body in new[] { clock.Trainer, clock.MyBody, clock.FoeBody }) fight.Append(' ').Append(Num(body.At.X)).Append(' ').Append(Num(body.At.Z));
             row[6] = Fnv(fight.ToString());
         }
         return row;

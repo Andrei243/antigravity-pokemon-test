@@ -4,11 +4,13 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- A real-time battle that neither side can win now always ends, even against a Trainer who keeps swapping.
 - Two of Carpathia's Leaders have a trial before their battle. Nicoleta lends you her sailing skiff to take round ten buoys in Pescărușa's harbour, each passed on the side its arrow points to, before the tide turns. Pavel lends you a wing of reeds: leap from the first of the delta's new reed towers, ride the warm air where the white birds circle, and land on six towers to ring their bells. Failing costs nothing, and a save that already has their badge is never asked.
 - Battles in the Lumiose of the Z-A Royale are fought in real time. You walk about while your Pokémon fights: its four moves come back after a moment instead of costing a turn, every move shows on the ground where it will land, and you can side-step it, call another Pokémon, or open your bag, which stops the clock. Wild Pokémon, the Royale's Trainers, the judge's matches and the Rogue Mega Pokémon are all fought this way, the Rogue Mega Absol from the first blow.
 - Landing moves fills a gauge there. Full, it lets a Pokémon with its Mega Stone Mega Evolve for as long as the gauge lasts, and a third of it puts full force into a move your Pokémon has mastered.
 - Would you rather not be hurried? OPTIONS, BATTLE, Battles: Turn-based keeps every battle in turns. The keys of real-time battles are on the Controls page.
 - The Royale's quick-win card asks for a win within 20 seconds in real time.
+- The Vs. Recorder keeps real-time battles too. Watch one again from its list, three times as fast while Run is held, and turn the camera as you like.
 - Nineteen of the new Pokémon that evolve past level 100 look far better, their shinies too: Mimestro, Solarion, Tripluma, Mimicedar, Suiseiren, Nimbusong, Volcamel, Ossuarion, Ballerilly, Primavian, Majesthound, Blazemonarch, Rollocupine, Caldertoise, Patisserene, Thistlewisp, Auroramoth, Mirastrich and Bullionaire.
 - Sixty-two more of the new Pokémon that evolve past level 100 are finished properly, each with its weak side mended: backs that were bare have fur, quills or plates, faces look like their drawings, and paws, tails and wings are whole. Their shinies follow their own drawings.
 - The mountains of Paldea, Galar, Carpathia and the expansions are no longer straight walls round the valleys: green hillsides run down to the meadows, with ledges, saddles, ridges and torn rocky tops, and woods grow on their slopes.
@@ -34,6 +36,8 @@ What changes from one release to the next, for players. Every session's close-ou
 - Houses in the old regions each have a look of their own: seventeen kinds of wallpaper, floor, rug and curtains, with straw mats and paper screens in Johto, sea colours in Hoenn and brick lofts in Unova. Pictures, clocks, shelves and windows hang on walls that were bare, tables stand where there were blocks of wall, televisions play, and the Old Chateau and the Pokémon Tower are gloomy at last.
 - The old regions' towns have squares worth crossing: compass roses of cut stone, raked gravel in the old towns, rings of shells on the beaches, stepping stones from the doors and children's chalk on the pavements.
 - Garlands hang between the street lamps, with pennants by day and lit bulbs after dark, and the wind draws ripples over sand and snow.
+- The old regions' sky and sea are busy: hot-air balloons drift over Sinnoh, Kanto, Johto, Hoenn and Unova by day, an airship with a board of lights circles over the great cities, planes cross Unova, and sailing boats, fishing boats and steamers ply the open sea. Mt. Chimney's cable car runs up and down beside its stations.
+- Fireworks burst over the great towns in the evening, paper lanterns rise from the old ones at night, waterfalls throw up spray with a rainbow in it, and whirls of dust and tumbleweeds cross the deserts.
 - The towns of Kanto and Hoenn have their landmarks: Silph Co., the Devon Corporation and the Space Center are towers, department stores and flats rise several storeys, the Weather Institute has its dome, and museums, game corners and shops have their names over the door.
 - Every Gym in the old regions wears its Leader's colours, with a pennant either side of the door.
 - Houses are lived in: flowerpots, woodpiles, barrels, fishing nets, bicycles, sleds and sleeping cats stand before their walls, each town with its own.

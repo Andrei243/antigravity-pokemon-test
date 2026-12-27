@@ -33,6 +33,8 @@ public partial class GameEngine
         if (field.Wild.Touching(field.Player.Pos, OpenBattleGround.InWater(field.Map, field.Player.Pos, field.Player.Body.Stance == OpenStance.Swimming)) is not { } seen) return false;
         // A roamer of the open map is the save's own Pokémon, met in a wary battle (plan 46 · CP25b), with nothing drawn for it
         if (seen.RoamerSlot >= 0) return MeetOpenRoamer(field, seen);
+        // (where it stood, for the battle's picture: plan 50 · IP2)
+        openWildStood = seen.Pos;
         field.Wild.Met(seen);
         openWildMet = seen.Zone;
         // The row of the zone's table met, at the level it came out with: the Pokémon made as the grass makes one

@@ -6,6 +6,7 @@ using System.Text;
 using PokemonPlatinumEngine.Battle;
 using PokemonPlatinumEngine.Battle.Live;
 using PokemonPlatinumEngine.Battle.Sim;
+using PokemonPlatinumEngine.Core.Autoplay;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
 using static PokemonPlatinumTests.CoreScenario;
@@ -20,35 +21,9 @@ namespace PokemonPlatinumTests;
 /// </summary>
 public partial class LiveBattleTests
 {
-    private static readonly Lazy<List<PokemonSpecies>> City = new(() => PokemonDatabase.GetAll().Where(s => s.DexNumbers != null && s.DexNumbers.ContainsKey("lumiose-city"))
-        .OrderBy(s => s.DexNumber).Select(s => s.Under(Ruleset.Modern)).ToList());
+    private static LiveBattle OfTwoMinds(int seed, int level, int each = 1, bool trainer = false) => TwoMinds.Battle(seed, level, each, trainer);
 
-    /// <summary>One of the city's Pokémon at a level, with what it knows by it.</summary>
-    private static Pokemon OfTheCity(Random draw, int level)
-    {
-        while (true)
-        {
-            var p = new Pokemon(City.Value[draw.Next(City.Value.Count)], level, (uint)draw.Next(), new BattleRandom((uint)draw.Next()));
-            var moves = p.Moves.Select(m => new Move(m.Data.Under(Ruleset.Modern))).ToList();
-            p.Moves.Clear();
-            p.Moves.AddRange(moves);
-            // (a stage that knows nothing but Harden is nobody's battle)
-            if (p.Moves.Any(m => m.Category != MoveCategory.Status)) return p;
-        }
-    }
-
-    private static LiveBattle OfTwoMinds(int seed, int level, int each = 1, bool trainer = false)
-    {
-        var draw = new Random(seed * 1000 + level);
-        Pokemon[] Team() => Enumerable.Range(0, each).Select(_ => OfTheCity(draw, level)).ToArray();
-        return Live(Team(), Team(), trainer: trainer, rolls: new BattleRandom((uint)seed), mind: new LiveMind());
-    }
-
-    private static void Fight(LiveBattle b, uint pilot, int most)
-    {
-        var hands = new LivePilot(pilot);
-        while (!b.IsOver && b.Tick < most) b.Step(hands.Play(b));
-    }
+    private static void Fight(LiveBattle b, uint pilot, int most) => TwoMinds.Fight(b, pilot, most);
 
     // ---------------------------------------------------------------- whole battles
 
@@ -90,43 +65,12 @@ public partial class LiveBattleTests
         static LiveBattle AWild(LiveMind mind) => Live(Modern("Emboar", 50, "Tackle"), Modern("Snorlax", 50, "Body Slam", "Growl"), rolls: new BattleRandom(5), mind: mind);
     }
 
-    /// <summary>How long battles are (LB2's measure, by the game's own minds). Two hundred of a kind, since the first thirty say nothing: half are over in four to seven seconds. <c>LIVE_LENGTHS=&lt;file&gt;</c> plays the other kinds too and writes the table there.</summary>
+    /// <summary>How long battles are (LB2's measure, by the game's own minds). Two hundred of a kind, since the first thirty say nothing: many are over in a few seconds. The harness's <c>live lengths</c> plays every kind and writes the rulings' table.</summary>
     [Fact]
     public void ABattleOfTwoMindsIsNeitherABlowNorASiege()
     {
-        string? file = Environment.GetEnvironmentVariable("LIVE_LENGTHS");
-        var table = new StringBuilder("kind level battles mean p10 p50 p90 landings on% side-stepped% walked% fled% open%\n");
-        var endless = new StringBuilder();
-        foreach (var (kind, each, trainer) in new[] { ("wild", 1, false), ("trainer of one", 1, true), ("trainer of three", 3, true) })
-            foreach (int level in new[] { 15, 30, 50, 80 })
-            {
-                if (file == null && (kind != "wild" || level > 50)) continue;
-                var seconds = new List<double>();
-                int landed = 0, on = 0, stepped = 0, walked = 0, fled = 0, open = 0;
-                const int many = 200;
-                for (int seed = 1; seed <= many; seed++)
-                {
-                    var b = OfTwoMinds(seed, level, each, trainer);
-                    Fight(b, (uint)seed + 9000, 300 * S);
-                    if (!b.IsOver)
-                    {
-                        open++;
-                        endless.AppendLine($"{kind} {level}, seed {seed}: " + string.Join(" against ", new[] { LiveBattle.Mine, LiveBattle.Foe }
-                            .Select(place => (p: b.Core.At(place).Pokemon!, able: b.Core.At(place).Roster?.Members.Count(m => !m.IsFainted) ?? 1)).Select(x => $"{x.p.Species.Name}, of {x.able} able ({x.p.AbilityName}, {x.p.CurrentHP}/{x.p.MaxHP}: {string.Join(", ", x.p.Moves.Select(m => m.Name))})")));
-                    }
-                    if (b.Core.Result == BattleResult.EnemyFled) fled++;
-                    seconds.Add(b.Tick / (double)S);
-                    landed += Of<Landed>(b).Count;
-                    on += Of<Landed>(b).Count(l => l.OnTheFoe);
-                    stepped += Of<Dodged>(b).Count(d => d.SideStepped);
-                    walked += Of<Dodged>(b).Count(d => !d.SideStepped);
-                }
-                seconds.Sort();
-                table.AppendLine(FormattableString.Invariant(
-                    $"{kind} {level} {many} {seconds.Average():0.0} {seconds[many / 10]:0.0} {seconds[many / 2]:0.0} {seconds[many * 9 / 10]:0.0} {landed / (double)many:0.0} {on * 100 / landed} {stepped * 100 / landed} {walked * 100 / landed} {fled * 100 / many} {open * 100 / many}"));
-                if (kind == "wild") Assert.InRange(seconds.Average(), 5, 40);
-            }
-        if (file != null) File.WriteAllText(file, table.ToString() + endless);
+        foreach (int level in TwoMinds.Levels.Where(l => l <= 50))
+            Assert.InRange(TwoMinds.Lengths(TwoMinds.Kinds[0], level).Mean, 5, 40);
     }
 
     // ---------------------------------------------------------------- out of the way

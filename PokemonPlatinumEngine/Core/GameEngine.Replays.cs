@@ -89,7 +89,7 @@ public partial class GameEngine
             AwaitModels(models);
             flow.Battle = film != null ? BattleEngine.ForFilm(film, Settings.BattleScene, TrainerLinesOn, PlayerIdentity.Character)
                 : BattleEngine.ForReplay(file, Settings.BattleScene, TrainerLinesOn, PlayerIdentity.Character);
-            battleRenderer.SetArena(ArenaOf(file.Conditions.Terrain));
+            battleRenderer.SetArena(file.Live?.Stage ?? ArenaOf(file.Conditions.Terrain));
         });
     }
 

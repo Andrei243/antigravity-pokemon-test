@@ -15240,6 +15240,7 @@ In turns such a battle ends when the PP do, in Struggle. Here none are spent, so
 
 - **When**: neither has lost any HP for thirty seconds (`LiveTimes.Deadlock`), and neither has an attack that touches the other. The thirty seconds are ten past those after which a trainer sends someone better, and time for a move that changes the matter (a Soak, a poison, a sandstorm: whatever takes HP begins the count again).
 - **An attack touches** unless its type does nothing to the other, the rules refuse it, or it has been seen to come to nothing on that very Pokémon (Levitate, Wonder Guard, a Water Absorb; a Counter with nothing to give back). Nothing is guessed about an ability: it has to be tried once, and after twenty quiet seconds a mind tries what it had been leaving alone. An attack that gets through once is off that list again. A move that only gives something is never counted, so two that could only ever wear each other down by a condition nobody uses are left to struggle.
+- **A newcomer begins the thirty seconds again only if one of the new pair can hurt the other**: a trainer swapping between Pokémon that change nothing would otherwise keep the battle from ever ending (a last Sableye met two such in LB6's measured battles).
 - **It is about the two who stand there**, not the teams: calling one back is always open, and ends it. While it lasts, whatever either is told is Struggle, status moves as well, and a line says so once. It ends when one of the two is another or has an attack that works after all.
 - **Struggle** has no cooldown, a strike's wind-up, a turn's damage at the share and its price of a quarter whole, so it is over within four of them.
 - A wild battle has it too, though it can be run from: thirty seconds are some eight balls first.
@@ -15313,7 +15314,8 @@ their Pokémon for 1.5 (a wild Pokémon's only, and no harm to the trainer).
 - **The Royale's third card** asks in real time for a win within **twenty seconds** of the clock (menus, the opening and a ball in the air aside), and the panel says so. The other two are as they were.
 - **`TURNS`**, which a script reads after its battles, is two seconds to a turn there. No script of the era asks it.
 - **Battle Style Shift offers nothing** there: a trainer's next Pokémon comes in after its second, and the player may call another at any moment.
-- **Not kept**: the Vs. Recorder has no file for one yet and SUSPEND AND QUIT isn't offered in one (LB6).
+- **On the Vs. Recorder** (LB6) by the same rule as any trainer's battle: asked about where the row is on, kept without a word in a League. What is kept is the seed and what the player's hands did in each tick, so it is fought again and watched as it was; a file from before a number of the clock was changed isn't played ("Battles in real time" has them all in one version, `RecordedLive.RulesNow`), and neither is one that comes out otherwise. What the rules refused (a Nuzlocke's ball, a run's item) is left out of it.
+- **Not offered**: SUSPEND AND QUIT, since no turn is there to be taken up again at, and the film desk, whose films are cut by turns.
 
 ### The Mega gauge (LB5, decision 9)
 
@@ -15425,21 +15427,26 @@ Nobody gets out of more than 75 in a hundred. Reading takes time, so what is wou
 
 ### How long a battle is, and what would never end (LB3)
 
-Two minds, two of the city's Pokémon with what they know by level, two hundred battles of each kind (`LIVE_LENGTHS=<file> dotnet test PokemonPlatinumTests --filter ABlowNorASiege` writes the table again), in seconds:
+Two minds, two of the city's Pokémon with what they know by level, two hundred battles of each kind (the harness's `live lengths` writes the table again), in seconds, with the damage at six tenths (2026-12-27, LB6):
 
 | | Level 15 | 30 | 50 | 80 |
 | --- | --- | --- | --- | --- |
-| A wild one: mean (median; one in ten under, one in ten over) | 7.5 (6.6; 2.8, 13.4) | 7.7 (5.8; 2.0, 13.3) | 6.4 (4.2; 1.6, 13.4) | 5.9 (3.6; 1.5, 12.8) |
-| A trainer's one | 7.7 (6.4; 2.5, 14.2) | 7.1 (6.1; 2.0, 14.5) | 6.5 (4.1; 1.4, 12.1) | 5.7 (3.2; 1.4, 13.8) |
-| Three against three | 28.7 (27.2; 15.3, 39.9) | 26.1 (23.6; 14.4, 40.7) | 23.6 (20.6; 11.2, 37.2) | 22.1 (19.3; 11.5, 36.5) |
+| A wild one: mean (median; one in ten under, one in ten over) | 13.1 (10.5; 5.3, 25.4) | 14.9 (9.0; 3.9, 24.7) | 10.5 (8.0; 2.4, 19.5) | 10.4 (7.6; 2.5, 20.7) |
+| A trainer's one | 13.4 (11.2; 5.2, 24.4) | 15.2 (9.2; 4.2, 27.0) | 11.7 (7.9; 2.4, 21.8) | 11.3 (7.5; 2.3, 23.5) |
+| Three against three | 48.8 (44.6; 25.4, 68.4) | 45.3 (40.4; 22.7, 72.9) | 37.7 (32.4; 18.6, 61.0) | 36.5 (29.9; 18.4, 59.1) |
 
-**That table is from before the damage's share** and is to be written again (the command above) once tests are run. **Nothing was retuned** in LB3. What was tried and put back: cooldowns half as long again move the mean by about a sixth (a wild one at level 50: 7.4) and
+Before the damage's share a wild one was 5.9 to 7.7 s and three against three 22 to 29.
+
+**Nothing was retuned** in LB3. What was tried and put back: cooldowns half as long again move the mean by about a sixth (a wild one at level 50: 7.4) and
 the short battles not at all (the median stays 4.2, one in ten stays under 1.6), because those are over before a move has come back; every move's damage at six tenths
 moves both (10.2, the median 7.5, one in ten under 2.9). So the number moved was a share of damage of the clock's own, and not `CooldownShare` ("Damage at six tenths", above).
 
 A shy one's flight ended two or three of the wild ones in a hundred.
 
-**One battle in 2,400 wasn't over in five minutes**: the last of each side a Ghost and a Normal type, with nothing left that touches the other. "Two that can't hurt each other", above, is the rule for it.
+**At six tenths five in 2,400 weren't over in five minutes** (LB6), four with both sides healing as fast as they are hurt (Synthesis against Draining Kiss, Wish against Roost), where in turns the PP would end it, and one that
+the rule for two that can't hurt each other doesn't reach: a last Sableye against a trainer with two Normal types left, who sends the other after twenty seconds of getting nowhere, and whoever comes in starts the half minute again. Nothing was changed; both wait for the user (plan 49, "LB6 as built").
+
+Before that **one battle in 2,400 wasn't over in five minutes**: the last of each side a Ghost and a Normal type, with nothing left that touches the other. "Two that can't hurt each other", above, is the rule for it.
 
 ### What does nothing here
 
@@ -15520,3 +15527,13 @@ the opening's: an orchestra, in the modern sound.
   a part at a time and the folder's others were the DS sound's until the last was.
 - **The old songs of Twinleaf Town and Route 201** are kept by the tests alone (`PokemonPlatinumTests/Fixtures/songs`): the DS
   sound's hashes were measured on them.
+
+## Battles on the land (2026-12-27, plan 50 · IP2)
+
+The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": all as recommended). What building the picture settled, none of it in force in the game yet (a tool's switch):
+
+- **The rules never hear of it.** The battle's ground is the cover under the player's own feet where the two met, wherever the picture has them slide to; the player's body stays there, is saved there and is found there afterwards.
+- **One place to a battle.** The finder is asked once, as the battle is first drawn, for the two that stand there then. A larger Pokémon sent in later moves the camera, never the line.
+- **Which battles**: a single battle in turns with a wild Pokémon that was seen on the map or with a trainer who stands on it, nobody beside the player. Doubles, hordes, calls for help, a partner, raids, a script's own wild battle, one on a rod, a sky battle and a star base's boss keep their stage until IP11 and IP12.
+- **A battle fought again** after a loss stands where the first did; one suspended and taken up again, one watched and one between friends are on their stage.
+- **Photo mode** is not offered in a battle on the land until IP3 gives it a camera to compose from.

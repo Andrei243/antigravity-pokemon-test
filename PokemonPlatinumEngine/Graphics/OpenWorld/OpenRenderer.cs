@@ -129,7 +129,7 @@ internal sealed class OpenRenderer
     /// <summary>Where the player's middle was on the picture the last time it was drawn, in shares of its width and height.</summary>
     public Vector2 PlayerOnPicture { get; private set; } = new(0.5f, 0.5f);
 
-    /// <summary>Who draws beside the map's own people (plan 50 · IP0): null in every game, set by the harness's <c>landproto</c> alone.</summary>
+    /// <summary>Who draws beside the map's own people (plan 50): null in every game but for the frame of a battle a tool has put on the land.</summary>
     internal IOpenGuest? Guest { get; set; }
 
     public OpenRenderer(RenderContext context) => this.context = context;
@@ -197,7 +197,7 @@ internal sealed class OpenRenderer
         var rig = OpenLook.UnderRock(ArtLook.Seasoned(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare);
         // (a guest's light falls on the land and the sky; people and bodies keep the hour's own)
         var bodyRig = rig;
-        if (Guest != null) rig = Guest.Light(rig);
+        if (Guest != null) (bodyRig, rig) = (Guest.BodyLight(rig), Guest.Light(rig));
         Rig = rig;
         float aspect = (float)context.PartWidth / context.PartHeight;
         var camera = new Camera3D(scene.Eye, scene.Target, Vector3.UnitY, Canvas2D.Layout.FovYFor(scene.Lens), CameraProjection.Perspective);
@@ -218,7 +218,7 @@ internal sealed class OpenRenderer
         buildings.Grain = atlas;
         buildings.Use(scene.Map, context, shaders);
         buildings.Eye = scene.Eye;
-        foliage.Prepare(scene.Eye, scene.Feet, stream.Ready);
+        foliage.Prepare(scene.Eye, scene.Feet, stream.Ready, Guest is { } here ? here.Clears : null);
         foliage.Fly(scene.Eye, scene.Feet.Y, scene.Time, scene.Hour is > 6.5f and < 18.5f && (scene.Weather is FieldWeather.Clear or FieldWeather.Cloudy) && scene.Mood == null && scene.CaveShare < 0.01f && scene.Map.Name != "Terarium");
         var figures = scene.Figures ?? Array.Empty<OpenFigure>();
         figureDraw.SetEye(scene.Eye);
@@ -293,6 +293,9 @@ internal sealed class OpenRenderer
         DrawWater(view);
         falls.Draw(view, scene.Eye, fall);
         FrameProfiler.Lap(FrameSection.Water);
+        // A move that darkens the field darkens the land and the sky, never who stands there (plan 50 · IP2)
+        var wash = Guest?.Wash ?? StageLight.None;
+        if (wash.Any) DrawWash(wash, camera, aspect);
         if (rigModel != null)
         {
             CharacterRenderer.Draw(context, rigModel, scene.Pose, root, CharacterPass.Color);
@@ -311,7 +314,7 @@ internal sealed class OpenRenderer
         Guest?.Draw(context, CharacterPass.Outline);
         FrameProfiler.Lap(FrameSection.Characters);
         // The light the buildings throw on the ground after dark, the "!" over a trainer, then the weather
-        buildings.DrawLights(rig);
+        buildings.DrawLights(wash.Any ? rig with { LampGlow = rig.LampGlow * wash.LightsLeft, HomeGlow = rig.HomeGlow * wash.LightsLeft } : rig);
         figureDraw.DrawBubbles(camera, Paper(rig), scene.Time, scene.PlayerBubble is { } age ? (scene.Feet, age) : null);
         DrawBeams(scene);
         DrawSceneEffects(scene);
@@ -329,6 +332,46 @@ internal sealed class OpenRenderer
         var middle = Raylib.GetWorldToScreenEx(scene.Feet + new Vector3(0, 0.8f, 0), camera, context.Width, context.Height);
         PlayerOnPicture = new Vector2(middle.X / context.Width, middle.Y / context.Height);
         context.PreparePost(rig.Post, new DepthRange((float)OrbitCamera.Near, (float)OrbitCamera.Far, Canvas2D.Layout.FovYFor(scene.Lens), aspect));
+    }
+
+    /// <summary>
+    /// A stage's light laid over what the scene has so far, the sky with it (plan 50 · IP2): a sheet just before the camera,
+    /// blended by its amount, which is what the stage's programs do to every texel of theirs (<see cref="StageLight.Apply(Vector3)"/>).
+    /// Its grey is told by a sheet of middle grey under it, since blending can't ask a texel's own.
+    /// </summary>
+    private static void DrawWash(StageLight wash, Camera3D camera, float aspect)
+    {
+        var forward = Vector3.Normalize(camera.Target - camera.Position);
+        var right = Vector3.Normalize(Vector3.Cross(forward, camera.Up));
+        var up = Vector3.Cross(right, forward);
+        const float far = 2f;
+        float high = far * MathF.Tan(camera.FovY * MathF.PI / 360f) * 1.05f, wide = high * aspect;
+        var middle = camera.Position + forward * far;
+        Rlgl.DrawRenderBatchActive();
+        Rlgl.DisableDepthTest();
+        Rlgl.DisableDepthMask();
+        Rlgl.DisableBackfaceCulling();
+        Rlgl.SetBlendMode(BlendMode.Alpha);
+        void Sheet(Vector3 colour, float amount)
+        {
+            if (amount <= 0.002f) return;
+            Rlgl.CheckRenderBatchLimit(4);
+            Rlgl.SetTexture(Rlgl.GetTextureIdDefault());
+            Rlgl.Begin(DrawMode.Quads);
+            Rlgl.Color4ub((byte)Math.Clamp(colour.X * 255f, 0f, 255f), (byte)Math.Clamp(colour.Y * 255f, 0f, 255f), (byte)Math.Clamp(colour.Z * 255f, 0f, 255f), (byte)Math.Clamp(amount * 255f, 0f, 255f));
+            foreach (var (x, y) in new[] { (-1f, -1f), (1f, -1f), (1f, 1f), (-1f, 1f) })
+            {
+                var p = middle + right * (x * wide) + up * (y * high);
+                Rlgl.Vertex3f(p.X, p.Y, p.Z);
+            }
+            Rlgl.End();
+        }
+        Sheet(new Vector3(0.42f), Math.Clamp(wash.Grey, 0f, 1f) * 0.6f);
+        Sheet(wash.Color, Math.Clamp(wash.Amount, 0f, 1f));
+        Rlgl.DrawRenderBatchActive();
+        Rlgl.EnableDepthTest();
+        Rlgl.EnableDepthMask();
+        Rlgl.EnableBackfaceCulling();
     }
 
     /// <summary>The composite into the current target (the virtual screen's 2D pass), with a storm's lightning over it.</summary>
