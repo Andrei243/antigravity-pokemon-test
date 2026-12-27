@@ -23,7 +23,7 @@ lay_eyes = sibling("pincerex").lay_eyes
 normals = sibling("atlascross").normals
 Hide = sibling("siegephant").Hide
 build_worn = sibling("scimitail").build_worn
-cast = sibling("volcamel").cast
+cast = sibling("volcamel_first").cast
 
 HIDE, SHADE, BELLY, RIM, PORE = "#55483A", "#40342B", "#574032", "#6A5B4A", "#1D1712"
 ROCK, ROCK_LT, ROCK_DK, RUST = "#A27B45", "#C39F64", "#684624", "#A5672F"
