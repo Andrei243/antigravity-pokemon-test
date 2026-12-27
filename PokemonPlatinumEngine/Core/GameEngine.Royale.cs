@@ -78,7 +78,7 @@ public partial class GameEngine
         int tier = RoyaleTable.Default.ById(id)?.Tier ?? 1;
         var night = flow.Royale.Night ?? Royale.NightOf(GameClock.Moment);
         var card = Royale.CardOf(night);
-        bool met = battle != null && Royale.Score(battle.Core.Log, battle.Core.Turn, card);
+        bool met = battle != null && Royale.Score(battle.Core.Log, battle.Core.Turn, card, realTime: battle.Core.IsLive);
         var win = flow.Royale.Win(flow.Story, id, tier, met);
         Log.Info($"The Royale: {id} beaten, {win.Points} points{(met ? $" and the card's {win.Bonus}" : "")}, {win.Total} in all{(win.Ticket ? ", the ticket" : "")}.");
         string line = met ? Text.Of("royale.wonWithCard", ("points", win.Points), ("bonus", win.Bonus)) : Text.Of("royale.won", ("points", win.Points));
@@ -89,7 +89,7 @@ public partial class GameEngine
     private void DrawRoyaleCorner()
     {
         if (RoyalePanelNow() is not { } panel) return;
-        ModernUi.RoyaleCount(VirtualWidth, panel.Rank, panel.Points, panel.Threshold, panel.Card, panel.Ticket);
+        ModernUi.RoyaleCount(VirtualWidth, panel.Rank, panel.Points, panel.Threshold, panel.Card, panel.Ticket, realTime: BattlesHere == RegionBattles.Live);
     }
 
     /// <summary>What the Royale's panel shows now, or null where it isn't drawn.</summary>

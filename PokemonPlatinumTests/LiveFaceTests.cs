@@ -63,16 +63,16 @@ public class LiveFaceTests
     }
 
     [Fact]
-    public void NothingInTheGameStartsOneAndABattleOfTurnsHasNoClock()
+    public void OnePlaceInTheGameStartsOneAndABattleOfTurnsHasNoClock()
     {
         var b = new BattleEngine(new BattleSetup { PlayerParty = TeamOf("Lucario"), Inventory = new Inventory(), Pokedex = new Pokedex(), WildPokemon = new() { Made("Pangoro", 40, 2) }, Random = new BattleRandom(1) });
         Assert.Null(b.Live);
         Assert.Null(b.Clock);
         Assert.False(b.OnTheClock);
         Assert.Null(b.LiveStickYaw);
-        // No file of the engine but the setup's own hands the terms over: plan 49 · LB5 is what will
+        // One file of the engine hands the terms over (GameEngine.MakeTheBattle, plan 49 · LB5), so that one rule decides
         string engine = System.IO.Path.Combine(Repository.Root, "PokemonPlatinumEngine");
-        Assert.DoesNotContain(System.IO.Directory.EnumerateFiles(engine, "*.cs", System.IO.SearchOption.AllDirectories)
+        Assert.Single(System.IO.Directory.EnumerateFiles(engine, "*.cs", System.IO.SearchOption.AllDirectories)
             .Where(f => !f.Contains($"{System.IO.Path.DirectorySeparatorChar}obj{System.IO.Path.DirectorySeparatorChar}") && System.IO.Path.GetFileName(f) != "BattleSetup.cs"),
             f => System.IO.File.ReadAllText(f).Contains("new LiveTerms"));
     }
@@ -498,19 +498,11 @@ public class LiveFaceTests
     // ---------------------------------------------------------------- the arenas, the actions and the sounds
 
     [Fact]
-    public void WhatALiveBattleReadsIsHiddenFromThePlayerUntilOneCanBeFought()
+    public void NoTwoOfALiveBattlesActionsShareAnInput()
     {
-        foreach (var action in new[] { GameAction.LiveTarget, GameAction.LiveMove1, GameAction.LiveMove2, GameAction.LiveMove3, GameAction.LiveMove4, GameAction.LiveDodge, GameAction.LiveTeam, GameAction.LiveBag })
-        {
-            Assert.Contains(action, InputManager.NotReadYet);
-            Assert.DoesNotContain(action, ControlsScreen.Actions);
-            foreach (string tag in new[] { "en", "ro" }) Assert.Contains($"controls.action.{action}", Text.KeysOf(tag));
-        }
-        foreach (string sound in SoundBank.NotHeardYet)
-        {
-            Assert.True(SoundBank.Exists(sound));
-            Assert.DoesNotContain(JukeboxScreen.Sounds(), e => e.Id == sound);
-        }
+        // (that the player is told of them all: LiveEraTests)
+        Assert.Empty(InputManager.NotReadYet);
+        Assert.Empty(SoundBank.NotHeardYet);
         // In one battle no two of its own share a button, nor any with the steps, the shoulders or the menu
         foreach (var mode in Enum.GetValues<ButtonMode>())
         {

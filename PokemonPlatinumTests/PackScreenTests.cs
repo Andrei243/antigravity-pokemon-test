@@ -179,8 +179,8 @@ public class PackScreenTests
     public void ThePacksRowOpensItsScreenOverTheOptions()
     {
         var rows = Enum.GetValues<OptionRow>();
-        // The row stands after the jukebox, with the streamer kit's two rows, the friend's, the camera's, the glints' (plan 38 · EX3) and the mouse's between it and HELP
-        Assert.Equal(OptionRow.Packs, rows[Array.IndexOf(rows, OptionRow.Help) - 9]);
+        // The row stands after the jukebox, with the streamer kit's two rows, the friend's, the camera's, the glints' (plan 38 · EX3), the mouse's, the resolution's and the battles' between it and HELP
+        Assert.Equal(OptionRow.Packs, rows[Array.IndexOf(rows, OptionRow.Help) - 10]);
         var (label, _, help) = OptionsScreen.Describe(new GameSettings(), OptionRow.Packs);
         Assert.False(string.IsNullOrWhiteSpace(label));
         Assert.False(string.IsNullOrWhiteSpace(help));

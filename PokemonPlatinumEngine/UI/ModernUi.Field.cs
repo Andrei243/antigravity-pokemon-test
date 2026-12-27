@@ -514,7 +514,7 @@ internal static partial class ModernUi
     /// Game's count stands: the rank's letter, the points over the rank's threshold (Gold once the ticket is held) and the
     /// night's card.
     /// </summary>
-    public static void RoyaleCount(int sw, int rank, int points, int threshold, Models.RoyaleCard card, bool ticket)
+    public static void RoyaleCount(int sw, int rank, int points, int threshold, Models.RoyaleCard card, bool ticket, bool realTime = false)
     {
         const float width = 460;
         var r = new Rectangle(sw - 32 - width, 32, width, 96);
@@ -524,15 +524,15 @@ internal static partial class ModernUi
         Label(Text.Of("field.royale.points"), r.X + 112, r.Y + 18);
         UiFonts.Draw(Text.Of("field.royale.count", ("points", points), ("threshold", threshold)), r.X + 112, r.Y + 44, 36, ticket ? Gold : Ink, UiWeight.Black);
         Label(Text.Of("field.royale.tonight"), r.X + 290, r.Y + 18);
-        string kind = CardKey(card);
+        string kind = CardKey(card, realTime);
         UiFonts.Draw(Text.Of($"field.royale.card.{kind}"), r.X + 290, r.Y + 50, 22, Ink, UiWeight.Bold);
     }
 
-    private static string CardKey(Models.RoyaleCard card) => card switch
+    private static string CardKey(Models.RoyaleCard card, bool realTime) => card switch
     {
         Models.RoyaleCard.OneType => "onetype",
         Models.RoyaleCard.NoHitTaken => "nohit",
-        _ => "threeturns"
+        _ => realTime ? "twentyseconds" : "threeturns"
     };
 
     /// <summary>

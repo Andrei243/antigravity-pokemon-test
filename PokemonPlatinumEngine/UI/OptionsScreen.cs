@@ -54,6 +54,7 @@ public enum OptionRow
     ItemGlints,
     MouseCamera,
     Resolution,
+    Battles,
     Help,
     ResetDefaults
 }
@@ -120,7 +121,7 @@ public class OptionsScreen
         OptionRow.Autorun or OptionRow.Movement or OptionRow.Follower or OptionRow.WildPokemon or OptionRow.FieldHelpers
             or OptionRow.PartyTools or OptionRow.BoxesAnywhere or OptionRow.BoxTools or OptionRow.AreaChecklist or OptionRow.Care or OptionRow.ItemGlints => OptionCategory.Field,
         OptionRow.BattleScene or OptionRow.BattleStyle or OptionRow.MoveHints or OptionRow.TrainerLines or OptionRow.AutoBattle
-            or OptionRow.RetryBattles or OptionRow.RecordBattles or OptionRow.Coop or OptionRow.BattleCamera => OptionCategory.Battle,
+            or OptionRow.RetryBattles or OptionRow.RecordBattles or OptionRow.Coop or OptionRow.BattleCamera or OptionRow.Battles => OptionCategory.Battle,
         OptionRow.Quality or OptionRow.Fullscreen or OptionRow.VSync or OptionRow.FrameCap
             or OptionRow.DynamicResolution or OptionRow.FocusPause or OptionRow.Frame or OptionRow.Resolution => OptionCategory.Display,
         OptionRow.Sound or OptionRow.MusicVolume or OptionRow.SoundVolume or OptionRow.CryVolume or OptionRow.AmbienceVolume
@@ -597,6 +598,10 @@ public class OptionsScreen
                 // As the region says, or the grid's four ways everywhere (plan 30 · FM1)
                 s.Movement = s.Movement == MovementChoice.AsTheRegion ? MovementChoice.FourWays : MovementChoice.AsTheRegion;
                 break;
+            case OptionRow.Battles:
+                // As the region says, or in turns everywhere (plan 49 · LB5)
+                s.Battles = s.Battles == BattlesChoice.AsTheRegion ? BattlesChoice.TurnBased : BattlesChoice.AsTheRegion;
+                break;
             case OptionRow.AreaChecklist:
                 s.AreaChecklist = !s.AreaChecklist;
                 break;
@@ -794,6 +799,7 @@ public class OptionsScreen
         OptionRow.Movement => s.Movement == MovementChoice.FourWays
             ? (Text.Of("options.movement.label"), Text.Of("options.movement.value.fourWays"), Text.Of("options.movement.help.fourWays"))
             : (Text.Of("options.movement.label"), Text.Of("options.movement.value.region"), Text.Of("options.movement.help.region")),
+        OptionRow.Battles => (Text.Of("options.battles.label"), Text.Of($"options.battles.value.{s.Battles}"), Text.Of($"options.battles.help.{s.Battles}")),
         OptionRow.Requests => (Text.Of("options.requests.label"), OnOff(s.Requests != RulesDefault.Off), Text.Of(s.Requests != RulesDefault.Off ? "options.requests.help.on" : "options.requests.help.off")),
         OptionRow.Tips => (Text.Of("options.tips.label"), Text.Of($"options.tips.value.{s.Tips}"), Text.Of($"options.tips.help.{s.Tips}")),
         OptionRow.AreaChecklist => (Text.Of("options.areaChecklist.label"), OnOff(s.AreaChecklist), Text.Of(s.AreaChecklist ? "options.areaChecklist.help.on" : "options.areaChecklist.help.off")),

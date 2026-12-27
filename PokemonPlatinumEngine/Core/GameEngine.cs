@@ -370,6 +370,13 @@ public partial class GameEngine
     public RegionMovement MovementHere => (RegionMovementOverride ?? FieldRegion.Movement).Under(flow.Map?.Movement).AsChosen(Settings.Movement);
 
     /// <summary>
+    /// How battles are fought where the player stands (plan 49 · LB5): the region's word (<see cref="Region.Battle"/>)
+    /// under the options' BATTLES row. A battle the clock has no rules for is in turns all the same
+    /// (<see cref="BattleSetup.KeptInTurns"/>).
+    /// </summary>
+    public RegionBattles BattlesHere => Settings.Battles == BattlesChoice.TurnBased ? RegionBattles.Turns : Here.Battle;
+
+    /// <summary>
     /// A test region's word on movement in place of the region's own (plan 30 · FM7 to FM9): what a test or a tool lays
     /// over every place to walk a region as if its file said <see cref="MovementDirections.Free"/> before the plan's gate
     /// lets Kalos's say it. A place's own record still wins, and the options' MOVEMENT row still turns it four-way. Null in
@@ -1718,7 +1725,7 @@ public partial class GameEngine
                             BattleResult.PlayerRan or BattleResult.EnemyFled => BattleOutcome.Fled,
                             _ => BattleOutcome.None
                         };
-                        flow.ScriptTurns = flow.Battle.Core.Turn;
+                        flow.ScriptTurns = flow.Battle.TurnsTaken;
                         // The Safari Game counts what it caught (the Matchup Checker is given for five in one game)
                         if (flow.Safari.Active && flow.Battle.Kind == BattleKind.Safari && flow.Battle.Result == BattleResult.EnemyCaught) flow.Safari.Caught++;
                         // and Hoenn's Safari Fan Club what each of its battles caught and the Pokéblocks thrown (plan 21 · H11, part f)

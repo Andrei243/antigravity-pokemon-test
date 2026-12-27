@@ -35,7 +35,8 @@ public enum GameAction
     LiveMove4,
     LiveDodge,    // ...the side-step (Space, the pad's right trigger)
     LiveTeam,     // ...the team, to call a Pokémon back (T, the pad's left stick pressed), the clock standing meanwhile
-    LiveBag       // ...and the bag (B, the pad's right stick pressed); running is on the panel the Menu button opens
+    LiveBag,      // ...and the bag (B; on the pad through the Menu button's panel, where running is as well)
+    LiveGauge     // ...and what the next move takes from the Mega gauge (G, the pad's right stick pressed; plan 49 · LB5)
 }
 
 /// <summary>An action's keys and the pad's buttons for it, with the name the help page gives it.</summary>
@@ -125,14 +126,10 @@ public static class InputManager
     }
 
     /// <summary>
-    /// Actions bound and kept in the settings that no player can use yet, which the Controls and the help pages leave out:
-    /// a battle's in real time, which nothing in the game starts until plan 49 · LB5 (it empties this).
+    /// Actions bound and kept in the settings that no player can use yet, which the Controls and the help pages leave out.
+    /// None now: a battle's in real time were the last, until plan 49 · LB5 brought those battles into the game.
     /// </summary>
-    public static readonly IReadOnlySet<GameAction> NotReadYet = new HashSet<GameAction>
-    {
-        GameAction.LiveTarget, GameAction.LiveMove1, GameAction.LiveMove2, GameAction.LiveMove3, GameAction.LiveMove4, GameAction.LiveDodge,
-        GameAction.LiveTeam, GameAction.LiveBag
-    };
+    public static readonly IReadOnlySet<GameAction> NotReadYet = new HashSet<GameAction>();
 
     /// <summary>Set by the Controls page while it waits for a new binding: <see cref="ReadKeys"/> then reports the first key or button pressed in <see cref="Captured"/>.</summary>
     public static volatile bool CaptureRequested;
@@ -378,6 +375,11 @@ public static class InputManager
         GamepadButton.MiddleRight => Text.Of("controls.pad.start"),
         GamepadButton.RightTrigger1 => Text.Of("controls.pad.r"),
         GamepadButton.LeftTrigger1 => Text.Of("controls.pad.l"),
+        GamepadButton.RightTrigger2 => Text.Of("controls.pad.zr"),
+        GamepadButton.LeftTrigger2 => Text.Of("controls.pad.zl"),
+        GamepadButton.LeftThumb => Text.Of("controls.pad.leftStick"),
+        GamepadButton.RightThumb => Text.Of("controls.pad.rightStick"),
+        GamepadButton.MiddleLeft => Text.Of("controls.pad.select"),
         _ => button.ToString()
     };
 

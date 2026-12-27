@@ -121,7 +121,15 @@ public sealed class LiveTimes
     /// <summary>A wild Pokémon met from behind does nothing for two seconds.</summary>
     public const int OffGuard = 60;
 
-    /// <summary>A Pokémon taken by a fit of its paralysis, or by love, stands a second.</summary>
+    /// <summary>What a turn comes to for whoever counts them outside the battle: two seconds, about what a Pokémon takes to get a move off.</summary>
+    public const int ATurn = 60;
+
+    /// <summary>What lasts for a while and is there for that: what a move at full force makes last longer (plan 49 · LB5). Nothing that only waits to happen (a Yawn, a Wish, Perish Song) or bites.</summary>
+    internal static bool Lasts(Timed rule) => rule is Timed.Reflect or Timed.LightScreen or Timed.AuroraVeil or Timed.Mist or Timed.Safeguard or Timed.LuckyChant or Timed.Tailwind
+        or Timed.Weather or Timed.Terrain or Timed.TrickRoom or Timed.Gravity or Timed.WonderRoom or Timed.MagicRoom or Timed.Sleep or Timed.Confusion
+        or Timed.Taunt or Timed.Encore or Timed.Disable or Timed.HealBlock or Timed.Embargo or Timed.MagnetRise or Timed.Telekinesis or Timed.LockOn or Timed.Charge;
+
+    /// <summary>A Pokémon taken by a fit of its paralysis, or by love, or that won't do as it is told, stands a second.</summary>
     public const int Seized = 30;
 
     /// <summary>
@@ -194,6 +202,17 @@ public static class LiveNumbers
 
     /// <summary>What Spite and a Grudge put on the cooldown of the move they take from, in seconds.</summary>
     public const double Spite = 6, Grudge = 15;
+
+    // ---------------------------------------------------------------- the Mega gauge (LB5, LiveGauge)
+
+    /// <summary>
+    /// A gauge full, which is also the ticks a Mega Evolution lasts: one a tick, twenty seconds. A blow landed gives a fifth
+    /// of it and a move that gives something a tenth, so some five landings fill it; a move at full force takes a third.
+    /// </summary>
+    public const int GaugeFull = 600, GaugeByABlow = 120, GaugeByAGift = 60, GaugeOfAForce = 200;
+
+    /// <summary>A move at full force: its damage in hundredths, and what is added to how long what it brings lasts, in hundredths.</summary>
+    public const int ForceDamage = 125, ForceLasts = 25;
 
     // ---------------------------------------------------------------- the minds (LB3, LiveMind)
 

@@ -38,6 +38,8 @@ public static class ScriptParser
         "PASSWORD",
         // The day as a number (plan 46 · CP27: a hundred days after Carpathia's Hall of Fame), the Apricorn Box's count
         "TODAY",
+        // Whether battles are fought in real time where the script plays (plan 49 · LB5: the Rogue Mega Absol's field fight)
+        "REAL_TIME",
     };
 
     private static readonly Regex Identifier = new("^[A-Za-z_][A-Za-z0-9_]*$", RegexOptions.Compiled);

@@ -267,6 +267,8 @@ if (mode == "liveproto") h.LiveProtoMode();
 if (mode == "landproto") h.LandProtoMode();
 // Plan 49 · LB4: a battle in real time through the game's own face, its arenas and boards of moves from its camera (not part of all)
 if (mode == "live") h.LiveMode();
+// Plan 49 · LB5: the Lumiose era fought in real time, its gauge and the pages that name its keys (not part of all)
+if (mode == "liveera") h.LiveEraMode();
 // Plan 32 · OW8: the open world's renderer I, the game's own, on the open test world
 if (mode == "open") h.OpenMode();
 // Plan 46 · CP17: Carpathia's seven ways of building and the castle on its crag, on a lab world of their own (not part of all)
