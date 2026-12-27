@@ -4317,7 +4317,7 @@ public partial class GameEngine
                 else if (showWorld)
                 {
                     // On water the field wavers under the way into a battle as it closes (plan 09 · L13)
-                    DrawTheField(SceneTransition.Ripple(flow.Kind, flow.Closing, flow.Clock));
+                    DrawTheField(LandHasTheWay ? default : SceneTransition.Ripple(flow.Kind, flow.Closing, flow.Clock));
                     DrawScriptFade();
                     DrawLetterbox();
                 }
@@ -4344,7 +4344,8 @@ public partial class GameEngine
         // The scene closing, or the next one opening; a cave's ring closes on the player, wherever the field shows them,
         // and a band is drawn with whose it is and the portraits rendered for it so far
         // (over the whole canvas)
-        if (shown == GameState.Transition)
+        // (a battle on the land has none: the camera swings in and out of it, plan 50 · IP3)
+        if (shown == GameState.Transition && !LandHasTheWay)
             Canvas2D.Draw((w, h) => SceneTransition.Draw(flow.Kind, flow.Closing, flow.Clock, w, h,
                 flow.Closing && showWorld ? FieldPlayerOnPicture * new Vector2(w, h) : null,
                 flow.Closing ? band.Picture : null));
@@ -4404,7 +4405,7 @@ public partial class GameEngine
         battleShownOnLand = BattleOnTheLand() != null;
         if (battleShownOnLand) DrawTheBattleOnTheLand();
         else battleRenderer.DrawField(flow.Battle, VirtualWidth, VirtualHeight);
-        flow.Battle.Draw(VirtualWidth, VirtualHeight);
+        if (!LandHasTheWay) flow.Battle.Draw(VirtualWidth, VirtualHeight);
         // VERSUS's curtain between the two players (plan 13 · V12)
         DrawTheVersusCurtain();
     }

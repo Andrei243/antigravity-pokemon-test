@@ -9,6 +9,8 @@ public enum BattleClosing
     Lost,
     /// <summary>A wild Pokémon was caught: the ball's own shots, as ever.</summary>
     Caught,
+    /// <summary>The player got away (plan 50 · IP3): a battle on the land films it; a stage's shots are as they were.</summary>
+    Ran,
 }
 
 public sealed partial class BattleAnimator

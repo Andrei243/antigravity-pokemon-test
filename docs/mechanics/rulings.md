@@ -15528,7 +15528,7 @@ the opening's: an orchestra, in the modern sound.
 - **The old songs of Twinleaf Town and Route 201** are kept by the tests alone (`PokemonPlatinumTests/Fixtures/songs`): the DS
   sound's hashes were measured on them.
 
-## Battles on the land (2026-12-27, plan 50 · IP2)
+## Battles on the land (2026-12-27, plan 50 · IP2, IP3)
 
 The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": all as recommended). What building the picture settled, none of it in force in the game yet (a tool's switch):
 
@@ -15536,4 +15536,8 @@ The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": 
 - **One place to a battle.** The finder is asked once, as the battle is first drawn, for the two that stand there then. A larger Pokémon sent in later moves the camera, never the line.
 - **Which battles**: a single battle in turns with a wild Pokémon that was seen on the map or with a trainer who stands on it, nobody beside the player. Doubles, hordes, calls for help, a partner, raids, a script's own wild battle, one on a rod, a sky battle and a star base's boss keep their stage until IP11 and IP12.
 - **A battle fought again** after a loss stands where the first did; one suspended and taken up again, one watched and one between friends are on their stage.
-- **Photo mode** is not offered in a battle on the land until IP3 gives it a camera to compose from.
+- **The very large** (the user's word, 2026-12-27): the camera goes further back for them; nobody is drawn smaller for it, and 5 m stays the most.
+- **The ways in and out take the time they always took** (IP3): the transition is the game's own to the frame, its middle where it was, and only the curtain isn't drawn. What the picture shows meanwhile (who walks where, a Pokémon called back) happens nowhere but there.
+- **Who keeps a curtain**: a band, a legendary's and a mythical's way, two at once, Team Galactic's and the Frontier's ways; a loss and an evolution on the way out; every battle under REDUCE MOTION, or where the land has no place.
+- **The camera turned at the menu** is the window's reading, as the open camera's is: no recording holds it, and it is let go of once the player has chosen.
+- **Photo mode** works on the land as on a stage (IP3): the battle and the player stand still, and the land goes on.

@@ -133,6 +133,9 @@ public static partial class SceneTransition
         _ => TransitionKind.TrainerCaveStrong
     };
 
+    /// <summary>Whether a way in is one of the twelve by place, which nobody with a way of their own has: the ones a battle on the land does without (plan 50 · IP3).</summary>
+    public static bool IsByPlace(TransitionKind kind) => kind is >= TransitionKind.Wild and <= TransitionKind.TrainerCaveStrong;
+
     /// <summary>
     /// How long a kind takes to close over the scene it leaves: the flashes, its lead and the dark's closing. The
     /// first four ways into a battle take <see cref="CloseSeconds"/>; the ways by place and by whom and the bands
