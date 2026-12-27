@@ -1,5 +1,25 @@
 {
   "people": {
+    "lantern_keeper": {
+      "name": {
+        "en": [
+          "Lantern Keeper"
+        ],
+        "text": [
+          "Felinăreasa"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "We light the lanterns when evening comes. I've had this match in my hand all day. It's a very long day.",
+          "They took the hands off the tower's clock, too. As if it were the clock's fault!"
+        ],
+        "text": [
+          "Aprindem felinarele când vine seara. Țin chibritul ăsta în mână de azi-dimineață. E o zi foarte lungă.",
+          "I-au scos și acele ceasului din turn. De parcă ar fi vina ceasului!"
+        ]
+      }
+    },
     "stonecarver_square": {
       "name": {
         "en": [

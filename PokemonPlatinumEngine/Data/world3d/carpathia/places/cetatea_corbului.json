@@ -93,7 +93,24 @@
     // A lime in the courtyard's south-west corner
     { "at": [120, 156.5], "kind": "round", "size": 0.7, "trunk": true }
   ],
+  // After dark the castle's baskets burn (the monuments hold them; these are their glow and their sparks)
+  "air": [
+    { "name": "the chapel door's fire, west", "kind": "fire", "at": [124.1, 75.4, 152.42], "size": 1 },
+    { "name": "the keep door's fire, west", "kind": "fire", "at": [132.75, 75.4, 140.42], "size": 1 },
+    { "name": "the keep's beacon, west", "kind": "fire", "at": [133.15, 89.6, 140.2], "size": 1.4 },
+    { "name": "the gate's fire, west, without", "kind": "fire", "at": [125.45, 75.6, 162.22], "size": 1 },
+    { "name": "the gate's fire, west, within", "kind": "fire", "at": [125.45, 75.6, 158.18], "size": 1 },
+    { "name": "the chapel door's fire, east", "kind": "fire", "at": [127.9, 75.4, 152.42], "size": 1 },
+    { "name": "the keep door's fire, east", "kind": "fire", "at": [136.25, 75.4, 140.42], "size": 1 },
+    { "name": "the keep's beacon, east", "kind": "fire", "at": [135.85, 89.6, 140.2], "size": 1.4 },
+    { "name": "the gate's fire, east, without", "kind": "fire", "at": [130.55, 75.6, 162.22], "size": 1 },
+    { "name": "the gate's fire, east, within", "kind": "fire", "at": [130.55, 75.6, 158.18], "size": 1 }
+  ],
   "monuments": [
+    // The crag's faces in jointed rock over the land's own (CP25's owed looks): no way up, so nothing solid of their own
+    { "name": "the crag's south face, east", "kind": "cragFace", "min": [133.4, 63, 162.6], "max": [146.2, 71.4, 165.7] },
+    { "name": "the crag's south face, west", "kind": "cragFace", "min": [112.4, 63, 163.4], "max": [121.6, 70.8, 166.3] },
+    { "name": "the crag's east face", "kind": "cragFace", "min": [143.6, 63, 129], "max": [146.9, 71.6, 163], "faces": "right" },
     // Along the road and in the yards (2026-12-26)
     {"name": "a haystack, 1 by the way", "kind": "haystack", "min": [116.59, 64.0, 184.47], "max": [119.59, 67.4, 187.47], "faces": "up"},
     {"name": "a wayside shrine, 2 by the way", "kind": "wayShrine", "min": [122.12, 64.0, 167.0], "max": [123.42, 67.4, 168.3], "faces": "right"},

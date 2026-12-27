@@ -324,7 +324,11 @@ public enum OpenMonumentKind
     ReedTower,
     // (plan 46 · CP23, its third sitting)
     /// <summary>A painted cross of the wooden north's cemetery: the life of whoever lies there in a picture, a gable over it, a bed of flowers before it; eight lives by its name's last digit.</summary>
-    PaintedCross
+    PaintedCross,
+
+    // (plan 46 · CP25, the castle's owed looks)
+    /// <summary>A face of jointed rock laid against a crag: columns of blocks across its box, broken off at their own heights; its box's foot goes into the ground.</summary>
+    CragFace
 }
 
 /// <summary>
@@ -364,7 +368,9 @@ public enum OpenAirKind
     /// <summary>The early sun on a cliff: gold light on the spot in the first hours of the morning.</summary>
     MorningLight,
     /// <summary>A waterfall down the cliff nearest the spot, which is the middle of the pool at its foot: the sheet (<c>OpenFalls</c>) and its spray, at every hour.</summary>
-    Waterfall
+    Waterfall,
+    /// <summary>A fire in the open after dark (a cresset on the castle's walls): its glow, which flickers, and the sparks that go up off it. The basket and its flames are the monument's.</summary>
+    Fire
 }
 
 /// <summary>

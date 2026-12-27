@@ -161,7 +161,7 @@ internal sealed partial class MapScene
     /// <summary>How the field is looked at on a map: a room's own camera, or the one the place's header names.</summary>
     public static FieldView ViewOf(Map map)
     {
-        if (RoomInTheRound.Is(map)) return new FieldView(RoomInTheRound.PitchDeg, RoomInTheRound.FovYDeg, RoomInTheRound.Distance);
+        if (RoomInTheRound.Is(map)) return new FieldView(RoomInTheRound.PitchOf(map), RoomInTheRound.FovYDeg, RoomInTheRound.Distance);
         if (map.IsIndoors) return new FieldView(IndoorPitchDeg, IndoorFovYDeg, IndoorDistance);
         return map.Camera switch
         {

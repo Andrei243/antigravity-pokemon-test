@@ -2,10 +2,10 @@
   "name": "CetateaCorbului_KeepRoof",
   "displayName": "The Raven's Keep, the roof",
   "bgmTrack": "carpathia/pescarusa",
-  "interior": "Gym",
+  "interior": "Lab",
   "trees": "Round",
   "battleArena": "City",
-  "arenaType": "Rock",
+  "hall": "KeepRoof",
   "width": 13,
   "height": 12,
   "ground": [
@@ -27,12 +27,12 @@
     "#############",
     "#############",
     "#############",
-    "#...#.#..##.#",
-    "#........##.#",
+    "#...####.##.#",
+    "#....#.#.##.#",
     "#...........#",
     "#...........#",
     "#...........#",
-    "#.#.........#",
+    "###.........#",
     "#...........#",
     "#############"
   ],
@@ -45,38 +45,18 @@
       "depth": 2
     },
     {
-      "type": "Column",
-      "x": 4,
-      "y": 4,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Column",
-      "x": 6,
-      "y": 4,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Window",
+      "type": "Orrery",
       "x": 5,
-      "y": 3,
-      "width": 1,
-      "depth": 1
+      "y": 4,
+      "width": 3,
+      "depth": 3,
+      "model": "whole"
     },
     {
-      "type": "Window",
-      "x": 7,
-      "y": 3,
-      "width": 1,
-      "depth": 1
-    },
-    {
-      "type": "Crates",
-      "x": 2,
+      "type": "Table",
+      "x": 1,
       "y": 9,
-      "width": 1,
+      "width": 2,
       "depth": 1
     }
   ],

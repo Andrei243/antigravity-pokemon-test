@@ -6,6 +6,9 @@
   // is the ramp from Chipeana's square; its way down, once the glide is learned, is the cliff. Scripts:
   // Data/scripts/platoul_chipurilor.txt
   "markers": [
+    // (plan 46 · CP25) II-2's end: where the player looks out from as the held noon is let go, and what the camera looks at
+    { "name": "evening_comes", "at": [152, 64, 172], "yaw": 112 },
+    { "name": "evening_over_the_faces", "at": [214, 64, 146], "yaw": 270 },
     { "name": "plateau_top", "at": [350, 64, 190], "yaw": 270 },
     { "name": "great_face", "at": [250, 64, 124], "yaw": 0 },
     { "name": "plateau_edge", "at": [280, 64, 100], "yaw": 180 },
@@ -44,6 +47,11 @@
     }
   ],
   "people": [
+    // (plan 46 · CP25) Murgilă going by as the held noon is let go, for the length of this place's OnEnter's scene
+    {
+      "name": "murgila_evening", "at": [196, 64, 152], "yaw": 60, "species": "Murgila", "displayName": "Murgilă",
+      "lines": ["..."], "shownBy": "FLAG_CARPATHIA_MURGILA_EVENING"
+    },
     {
       "name": "ruxandra_faces", "at": [258, 64, 116], "yaw": 180, "look": "ruxandra", "displayName": "Ruxandra",
       "script": "Ruxandra", "shownBy": "FLAG_CARPATHIA_RUXANDRA_AT_FACES"

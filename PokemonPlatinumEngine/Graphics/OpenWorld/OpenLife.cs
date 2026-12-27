@@ -345,7 +345,7 @@ internal static class OpenLife
     private static void SpotsOfTheirOwn(in OpenAir air, float open, IReadOnlyList<OpenAirSpot> spots, List<WeatherPiece> lit, List<WeatherPiece> dots, List<WeatherPiece> glow)
     {
         bool dry = OpenWeatherFx.CountOf(air.Weather) == 0;
-        float day = dry ? ByDay(air.Hour) * open : 0f;
+        float day = dry ? ByDay(air.Hour) * open : 0f, night = ByNight(air.Hour) * open;
         // The morning's light is the sun's own: none under a grey sky either
         float morning = air.Weather == FieldWeather.Clear ? MorningShare(air.Hour) * open : 0f;
         for (int i = 0; i < spots.Count; i++)
@@ -366,10 +366,35 @@ internal static class OpenLife
                 case OpenAirKind.Vultures when day > 0.01f && away < VultureReach && Faces(air, at.X, at.Z, FlockKeptNear):
                     VulturesRound(air, at, spot.Size, h, Shown(away, VultureReach, 80f) * day, lit);
                     break;
+                case OpenAirKind.Fire when night > 0.01f && away < FireReach && Faces(air, at.X, at.Z):
+                    FireBurning(air, at, spot.Size, h, Shown(away, FireReach, 50f) * night, glow);
+                    break;
                 case OpenAirKind.MorningLight when morning > 0.01f && away < MorningReach && Faces(air, at.X, at.Z):
                     MorningOn(air, at, spot.Size, h, Shown(away, MorningReach, 60f) * morning, glow);
                     break;
             }
+        }
+    }
+
+    /// <summary>A fire's glow: how far off it is seen, its sparks, and its colours.</summary>
+    public const float FireReach = 260f;
+    public const int FireSparks = 5;
+    public static readonly Color FireGlow = new(255, 150, 60, 255), FireSpark = new(255, 206, 120, 255);
+
+    /// <summary>A fire after dark: a wide warm glow and a close bright one that flicker together, and sparks swaying up off it.</summary>
+    private static void FireBurning(in OpenAir air, Vector3 at, float size, uint h, float shown, List<WeatherPiece> into)
+    {
+        float flicker = 0.86f + 0.09f * MathF.Sin(Turned(air.Time, 9.1, Unit(h, 0) * 6f)) + 0.05f * MathF.Sin(Turned(air.Time, 23.0, Unit(h, 8) * 6f));
+        into.Add(Dot(at, 5.4f * size * (0.96f + 0.04f * flicker), Faded(FireGlow, 0.2f * flicker * shown)));
+        into.Add(Dot(at, 2.1f * size, Faded(FireGlow, 0.38f * flicker * shown)));
+        for (int s = 0; s < FireSparks; s++)
+        {
+            const float life = 1.9f;
+            double t = air.Time + Unit(h, 16) * life + s * (life / FireSparks);
+            float age = (float)(t % life);
+            uint g = SplitMix.Mix(h, (uint)s, (uint)(long)(t / life));
+            var spark = at + new Vector3((Unit(g, 0) - 0.5f) * 0.4f + 0.16f * MathF.Sin(age * 5f + s) + 0.2f * age, 0.2f + 1.1f * age, (Unit(g, 8) - 0.5f) * 0.4f) * size;
+            into.Add(Dot(spark, 0.07f * size, Faded(FireSpark, Smooth(age / 0.2f) * (1f - age / life) * shown)));
         }
     }
 

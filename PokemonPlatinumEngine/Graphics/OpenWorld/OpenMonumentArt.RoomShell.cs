@@ -30,6 +30,7 @@ internal static partial class OpenMonumentArt
     /// <summary>The walls round the floor from (<paramref name="left"/>, <paramref name="back"/>), each side wall to its own end, the ceiling and the lamps; in tiles.</summary>
     internal static void BuildRoomShell(KitBuilder kit, Map map, float left, float right, float back, float front, float westEnd, float eastEnd)
     {
+        if (IsKeepRoof(map)) { BuildKeepRoof(kit, left, right, back, front); return; }
         var k = LookOfRoom(map);
         void Wall(float length, float turn, Vector3 at)
         {
@@ -69,6 +70,7 @@ internal static partial class OpenMonumentArt
         /// <summary>A length of wall facing +z, its foot along the x axis: plaster or paper, then what stands proud of it.</summary>
         public void RoomWall(RoomLook k, InteriorStyle style, int along = 0)
         {
+            if (k.Key == "keep") { KeepWall(); return; }
             const float patch = 4f, dado = 1.02f;
             var art = WallArt(k, style);
             for (float x = -w / 2f; x < w / 2f - 0.01f; x += patch)
@@ -100,6 +102,7 @@ internal static partial class OpenMonumentArt
 
         public void RoomCeiling(RoomLook k, InteriorStyle style)
         {
+            if (k.Key == "keep") { KeepCeiling(); return; }
             float hw = w / 2f, hd = d / 2f;
             var plaster = PlasterArt(style == InteriorStyle.House ? Hue(240, 230, 212) : Hue(246, 246, 248));
             for (float x = -hw; x < hw - 0.01f; x += 4f)
@@ -340,7 +343,7 @@ internal static partial class OpenMonumentArt
             return Tint(c, 0.9f + 0.14f * Dice(x / 2, y, 51));
         });
 
-        private Art FloorArt(RoomLook k, InteriorStyle style) => Lay($"floor.{k.Key}.{style}", 4 * Fine, 4 * Fine, (x, y) =>
+        private Art FloorArt(RoomLook k, InteriorStyle style) => k.Key == "keep" ? KeepFlags() : Lay($"floor.{k.Key}.{style}", 4 * Fine, 4 * Fine, (x, y) =>
         {
             const int side = 4 * Fine;
             if (style is InteriorStyle.House or InteriorStyle.PokeMart)
@@ -364,6 +367,7 @@ internal static partial class OpenMonumentArt
         /// <summary>Four metres of a wall from its crown to its foot: the plaster, the paper and what the region lays on its dado.</summary>
         private Art WallArt(RoomLook k, InteriorStyle style)
         {
+            if (k.Key == "keep") return KeepStone();
             const int wide = 4 * 96; int high = (int)(WallTop * 96) / 4 * 4;
             return Lay($"wall.{k.Key}.{style}", wide, high, (x, y) =>
             {

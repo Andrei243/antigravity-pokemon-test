@@ -526,7 +526,15 @@ public enum HallStyle
     /// <summary>The throne room: the dawn in gold and rose stone, the cloth of state.</summary>
     PalaceThrone,
     /// <summary>The room where Carpathia keeps its Champions: dark green marble that mirrors, walnut and gold.</summary>
-    PalaceFame
+    PalaceFame,
+    /// <summary>
+    /// The Raven's Keep over Cetatea Corbului (plan 46 · CP25; style guide, "Rooms in the round", "The Raven's Keep"): coursed
+    /// stone under black beams, Team Zenith's cloths and clocks with no hands. The room stays a <see cref="InteriorStyle.Lab"/>
+    /// in everything else.
+    /// </summary>
+    Keep,
+    /// <summary>The keep's roof: battlements in place of walls, the sky and the plateau past them, lit as the open field is.</summary>
+    KeepRoof
 }
 
 public class Warp

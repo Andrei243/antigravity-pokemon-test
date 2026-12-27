@@ -4,6 +4,7 @@
   "bgmTrack": "carpathia/pescarusa",
   "interior": "Lab",
   "trees": "Round",
+  "hall": "Keep",
   "width": 13,
   "height": 12,
   "ground": [
@@ -44,7 +45,14 @@
     },
     {
       "type": "Clock",
-      "x": 3,
+      "x": 2,
+      "y": 2,
+      "width": 1,
+      "depth": 1
+    },
+    {
+      "type": "Clock",
+      "x": 1,
       "y": 2,
       "width": 1,
       "depth": 1
