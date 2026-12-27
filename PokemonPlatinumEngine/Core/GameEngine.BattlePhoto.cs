@@ -28,6 +28,8 @@ public partial class GameEngine
     internal bool OpenBattlePhoto()
     {
         if (IsHeadless || flow.State != GameState.Battle || flow.Battle is not { } battle || battlePhoto != null) return false;
+        // (a battle on the land has no photo of its own yet: plan 50 · IP3)
+        if (BattleOnTheLand() != null) return false;
         // (a battle in real time is composed from its own camera, turned round the ground between the trainer and the foe: plan 49)
         battlePhoto = battle.OnTheClock ? new BattlePhotoView(battleRenderer.LiveShot, battleRenderer.LiveShot.Target) : new BattlePhotoView(battleRenderer.PhotoStart);
         battlePhotographed = flow.Battle;

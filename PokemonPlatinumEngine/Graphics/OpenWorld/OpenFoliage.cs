@@ -273,7 +273,8 @@ internal sealed class OpenFoliage
     /// The frame's near trees (within <see cref="TreeMeshReach"/> of the eye, nearest first, a list a shape) and tufts
     /// (within <see cref="OpenGrass.Reach"/> of the player's feet, from the chunks on the card at level 0).
     /// </summary>
-    public void Prepare(Vector3 eye, Vector3 feet, IEnumerable<OpenChunkMeshes> chunks)
+    /// <param name="cleared">Where no undergrowth is drawn (round a battle on the land, plan 50 · IP2), or null for everywhere it grows.</param>
+    public void Prepare(Vector3 eye, Vector3 feet, IEnumerable<OpenChunkMeshes> chunks, Func<Vector3, bool>? cleared = null)
     {
         foreach (var list in near) list.Clear();
         foreach (var list in grass) list.Clear();
@@ -300,7 +301,7 @@ internal sealed class OpenFoliage
                     foreach (var p in chunk.Clutter)
                     {
                         float d = Vector2.Distance(new Vector2(p.At.X, p.At.Z), new Vector2(eye.X, eye.Z)), shown = OpenClutter.Shown(d);
-                        if (shown <= 0.05f) continue;
+                        if (shown <= 0.05f || cleared != null && cleared(p.At)) continue;
                         strewn[(int)p.Kind].Add((d, Matrix4x4.CreateScale(p.Scale * shown) * Matrix4x4.CreateRotationY(p.Yaw) * Matrix4x4.CreateTranslation(p.At)));
                         Clutter++;
                     }

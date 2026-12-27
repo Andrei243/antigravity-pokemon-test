@@ -3828,6 +3828,11 @@ public partial class GameEngine
             // The grid's field, or an open map's (plan 32 · OW8)
             RenderTheField();
         }
+        else if (showBattle && BattleOnTheLand() is { } onTheLand)
+        {
+            // On the land it was met on, in the open field's own renderer (plan 50 · IP2): only where a tool asks for it
+            RenderTheBattleOnTheLand(onTheLand);
+        }
         else if (showBattle)
         {
             // The manner the battle is filmed in, from the options' BATTLE CAMERA row and the region's file (plan 45 · BC1)
@@ -4396,7 +4401,8 @@ public partial class GameEngine
     private void DrawBattle()
     {
         if (flow.Battle == null || DrawBattlePhoto()) return;
-        battleRenderer.DrawField(flow.Battle, VirtualWidth, VirtualHeight);
+        if (BattleOnTheLand() != null) DrawTheBattleOnTheLand();
+        else battleRenderer.DrawField(flow.Battle, VirtualWidth, VirtualHeight);
         flow.Battle.Draw(VirtualWidth, VirtualHeight);
         // VERSUS's curtain between the two players (plan 13 · V12)
         DrawTheVersusCurtain();

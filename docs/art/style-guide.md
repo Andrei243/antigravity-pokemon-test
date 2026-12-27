@@ -1328,6 +1328,20 @@ Plan 29. Every legendary or mythical Pokémon met in a place of its own is met t
 
 Rules: the scene ends before the battle, so the hold skips the beat and never the battle (plan 12 · Q20); what the scene leaves (flags, variables, `hide`, `show`, the battle and its options) is what the bare script left, line for line; effects only on the Pokémon's tile and the tiles between it and the player, never through a wall; a roamer's grass meeting is L14's alone, and only the scene that sets it roaming is staged. A beat the kit can't write is asked of plan 29 · LS10 as a new effect kind, here first.
 
+### A battle on the land (plan 50 · IP2)
+
+A battle of turns met in an open map, drawn where it was met (`BattleRenderer.Land.cs`, `BattleFrame.cs`, `OpenWorld/BattleShots.cs`). Nothing in the game shows one yet: a tool's switch does. A battle on a stage uses none of it.
+
+- **The land is the open world's own**, drawn by its own renderer: ground, water, sky, hour, weather, shadows, grass and air. The bodies are its guests: they cast into the first two shadow maps, stand in its light and are mirrored in its water.
+- **Scale**: one unit is a metre. A Pokémon stands at its own height between 0.6 m and 5 m, an alpha at one and a half times its kind's within the same bounds; people are the grown kit at their own size. The two stand 6 to 13 m apart by their heights.
+- **On a slope** a body on four feet lies 0.85 of the way along it, a serpent the same, a fish 0.6, one on two feet 0.2, and what floats not at all. Afloat it sinks to its draught (`OpenFigures.Draught`).
+- **Who stands there**: the player beside their Pokémon, half a step back, on the side the camera is not, on guard; the foe's trainer behind theirs. Both are there from the first moment to the last, throw from where they stand, and a trainer says their lines there. Whoever passes by or is wild within the ground the battle keeps is left out of the picture, and so is the undergrowth within 4.5 m of the line and 1.8 m of the camera's way to it.
+- **The camera** is the menu's shot throughout (IP3 gives it a director): a lens of 40° behind the player's Pokémon and over it, a step to one side, looking along the line and up or down the slope with it, a little under it so that the two stand over the boxes. It is never under half a metre over the ground, and 0.3 m short of whatever stands behind it.
+- **Effects** are the stage's recipes, played in the stage's own space with the two as far apart as the land has them, and carried over: turned to the line, set at its middle, never scaled. Up to 0.2 m over the ground they follow the land, from 1.4 m on the straight line between the two, eased between. A flat mark within half a metre of the ground is bent to the land in pieces of 0.4 m. A mark about one body is turned about it to face the camera, as it faced the stage's.
+- **A move's light** (`StageLight`) washes the land, the trees, the water and the sky by the stage's numbers, and lamps' pools by what is left; the bodies, the people and the effects keep their own colours.
+- **Weather**: what falls on the land is the battle's weather while the battle has the same. One a move calls puts it away and comes over the field with the stage's own look and light, which falls on everybody.
+- **What lies on a side** lies round its Pokémon, 1.1 to 2.4 m out by its width.
+
 ### Light, shadow and grading (day)
 
 | Setting | Value |
