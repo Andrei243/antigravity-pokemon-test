@@ -4,7 +4,7 @@
 # From its drawing (docs/art/reference/gemini/kanto/2055-Psyduke.jpg): Golduck drawn up tall and lean and gone to a deep
 # navy, lighter down its front from the cheeks to the knees; a long flat bill, a crest of points swept back off the
 # crown and on down the nape, yellow eyes with a slit; the red gem on its brow has opened into a third eye that glows,
-# and a pale ring of light floats over its head on four thin strands. Ragged fins of sea green spread from its
+# and a thin pale ring of light floats free over its crest. Ragged fins of sea green spread from its
 # forearms, the same webs lie between its fingers and toes, and a long tail with a fin at its end swings out to its
 # right. The bill is made as Golduck's (golduck.py, which builds as it is read and so is copied, not imported).
 import os, sys, math
@@ -17,9 +17,9 @@ NAVY, FRONT, CRESTC = "#2C3D6D", "#435894", "#24335C"
 BILL, SEAM, FIN, RIB, CLAW = "#DDB968", "#9A7A3C", "#9FD0CF", "#6FA6AC", "#5C6674"
 LIGHT, THIRD, HEART, INK = "#E4F6F2", "#FF5C6E", "#FFE3E0", "#131A30"
 
-H, HR = np.array([0, -0.012, 1.0]), np.array([0.086, 0.096, 0.082])               # the head
-NECK, BIG = np.array([0, 0.0, 0.95]), 1.2                                             # the head's growth about the top of the neck, its last step
-BC, BR, BROT = np.array([0, -0.178, 0.962]), np.array([0.056, 0.13, 0.031]), (21, 0, 0)       # the bill
+H, HR = np.array([0, -0.012, 1.035]), np.array([0.086, 0.096, 0.082])               # the head
+NECK, BIG = np.array([0, 0.0, 0.985]), 1.2                                             # the head's growth about the top of the neck, its last step
+BC, BR, BROT = np.array([0, -0.172, 0.997]), np.array([0.045, 0.13, 0.027]), (17, 0, 0)       # the bill
 
 
 def point(k, name, pts, r, bone, mirror=False, colour=CRESTC, axis=(1, 0, 0.2), f=0.6):
@@ -47,7 +47,7 @@ def add_body(k):
     k.add("shoulder", ell((0.1, -0.002, 0.79), (0.062, 0.06, 0.055)), NAVY, "body", mirror=True)
     k.add("waist", tube([(0, 0.0, 0.72), (0, 0.004, 0.6), (0, 0.008, 0.49)], [0.099, 0.091, 0.092]), NAVY, "body")
     k.add("hips", ell((0, 0.012, 0.49), (0.1, 0.085, 0.078)), NAVY, "body")
-    k.add("neck", tube([(0, 0.008, 0.79), (0, 0.006, 0.87), (0, -0.002, 0.96)], [0.08, 0.062, 0.062]), NAVY, "head")
+    k.add("neck", tube([(0, 0.008, 0.79), (0, 0.006, 0.885), (0, -0.002, 0.995)], [0.08, 0.06, 0.061]), NAVY, "head")
 
     # the legs: long thighs, the knee forward and the hock back, on long webbed feet
     k.add("thigh", tube([(0.071, 0.002, 0.475), (0.094, -0.03, 0.375), (0.106, -0.034, 0.3)], [0.076, 0.067, 0.05]), NAVY, "leg{s}", mirror=True)
@@ -136,7 +136,7 @@ def on_bill(U):
 def add_head(k):
     k.add("head", ell(H, HR), NAVY, "head")
     k.add("cheek", ell(H + (0.036, -0.045, -0.034), (0.046, 0.05, 0.04)), NAVY, "head", mirror=True)
-    k.add("brow", tube([H + (0.034, -0.088, 0.03), H + (0.056, -0.072, 0.036), H + (0.082, -0.03, 0.036)], [0.017, 0.019, 0.012]), NAVY, "head", mirror=True)
+    k.add("brow", tube([H + (0.029, -0.076, 0.051), H + (0.052, -0.059, 0.057), H + (0.077, -0.016, 0.056)], [0.015, 0.0175, 0.011]), NAVY, "head", mirror=True)
     k.add("bill", ell(BC, BR, rot=BROT, deform=bill), BILL, "head", fuse=False, surface="shell")
     a = np.radians(np.linspace(-124, 124, 33))
     k.add("seam", tube(on_bill(np.stack([np.sin(a), -np.cos(a), np.full_like(a, -0.16)], 1)) + (0, 0, -0.001), [0.0052] * len(a), seg=8, per=2), SEAM, "head", fuse=False, surface="shell")
@@ -168,13 +168,8 @@ def add_head(k):
         if p["bone"] == "head" and p["name"] != "neck":
             p["V"] = grown(p["V"])
 
-    # the ring of light, tipped toward whoever faces it, and the four strands it floats on, let down to the temples
-    hc, hd = np.array([0, -0.066, 1.192]), unit(0.1, -0.22, 1)
-    k.add("halo", torus(hc, hd, 0.112, 0.0155, seg=44, rseg=10), LIGHT, "head", fuse=False, glow=LIGHT)
-    for i, (x, y, foot) in enumerate(((0.086, -0.072, (0.064, -0.05, 0.045)), (-0.086, -0.072, (-0.064, -0.05, 0.045)), (0.108, 0.03, (0.078, 0.0, 0.03)), (-0.108, 0.03, (-0.078, 0.0, 0.03)))):
-        top = hc + (x, y, -(hd[0] * x + hd[1] * y) / hd[2])
-        f, w = grown(H + foot), 0.016 * (1 if x > 0 else -1)
-        k.add(f"strand{i}", tube([top, top * 0.7 + f * 0.3 + (w, 0, 0), top * 0.3 + f * 0.7 - (w * 0.4, 0, 0), f], [0.0078] * 4, seg=8, per=5), LIGHT, "head", fuse=False, glow=LIGHT)
+    # the ring of light: thin, nearly level, floating free over the crest
+    k.add("halo", torus((0, 0.0, 1.268), unit(0.02, -0.02, 1), 0.114, 0.0105, seg=56, rseg=10), LIGHT, "head", fuse=False, glow=LIGHT)
 
 
 def psyduke(src, out):
@@ -186,9 +181,9 @@ def psyduke(src, out):
 
     # --- the lighter front, from the cheeks down the breast and on to the knees ----------------------------------------------------------
     def front(P):
-        w = np.interp(P[:, 2], [0.38, 0.47, 0.53, 0.62, 0.72, 0.79, 0.84, 0.93, 1.0], [0.05, 0.09, 0.076, 0.062, 0.09, 0.083, 0.045, 0.042, 0.07])
-        y = np.interp(P[:, 2], [0.45, 0.6, 0.75, 0.84, 0.93, 1.0], [-0.015, -0.025, -0.025, -0.02, -0.02, -0.045])
-        return inside(np.abs(P[:, 0]) - w, 0.004) * inside(P[:, 1] - y, 0.006) * (P[:, 2] > 0.43) * inside(P[:, 2] - 0.968, 0.004)
+        w = np.interp(P[:, 2], [0.38, 0.47, 0.53, 0.62, 0.72, 0.79, 0.85, 0.965, 1.035], [0.05, 0.09, 0.076, 0.062, 0.09, 0.083, 0.045, 0.042, 0.07])
+        y = np.interp(P[:, 2], [0.45, 0.6, 0.75, 0.85, 0.965, 1.035], [-0.015, -0.025, -0.025, -0.02, -0.02, -0.045])
+        return inside(np.abs(P[:, 0]) - w, 0.004) * inside(P[:, 1] - y, 0.006) * (P[:, 2] > 0.43) * inside(P[:, 2] - 1.003, 0.004)
     k.paint(front, FRONT, on=["chest", "waist", "hips", "neck", "cheek", "head", "shoulder"])
     def thighs(P):
         x = np.abs(P[:, 0])
@@ -202,8 +197,8 @@ def psyduke(src, out):
     # --- the eyes: narrow, yellow, a slit in each, under a level brow -----------------------------------------------------------------------
     CY, CO, CI = srgb("#F2DA62"), srgb("#D0A63A"), srgb(INK)
     ALMOND = [(-1.0, -0.5), (-0.5, 0.3), (0.05, 0.6), (0.55, 0.68), (1.0, 0.5), (0.8, -0.1), (0.35, -0.62), (-0.15, -0.8), (-0.65, -0.78)]
-    de = unit(0.74, -0.66, 0.08)
-    E = grown(on_ell(H, HR, (0.66, -0.74, 0.14))[0])
+    de = unit(0.74, -0.66, 0.1)
+    E = grown(on_ell(H, HR, (0.68, -0.72, 0.19))[0])
     def eye(u, v):
         c = np.tile(CY, (len(u), 1))
         c[np.hypot(u / 0.95, (v + 0.02) / 0.75) > 1] = CO
