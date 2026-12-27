@@ -230,7 +230,9 @@
                     "Snow",
                     "Mud",
                     "ClimbableRock",
-                    "Paving"
+                    "Paving",
+                    "Salt",
+                    "Ice"
                   ]
                 },
                 "polygon": {

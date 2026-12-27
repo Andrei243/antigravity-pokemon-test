@@ -135,6 +135,7 @@ public partial class GameEngine
     /// </summary>
     private void RunTheOpenPeoplesClocks(float dt)
     {
+        HearTheMine();
         flow.Player.TickBubble(dt);
         flow.Player.TickGesture(dt);
         foreach (var npc in openNpcs.Values)

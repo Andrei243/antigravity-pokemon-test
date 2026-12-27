@@ -63,10 +63,10 @@
     // under Vârful Ghețarului (below 44 m); the two villages, the mine and the ice cave each have a song of their own
     { "key": "carpathia_route_6", "name": "Route 6", "polygon": [[-470, -60], [-470, 0], [-520, 10], [-600, -20], [-650, -60], [-660, -110], [-626, -130], [-600, -110], [-560, -90], [-520, -72]], "music": "carpathia/ocna_adanca" },
     { "key": "ocna_adanca", "name": "Ocna Adâncă", "polygon": [[-660, -110], [-626, -130], [-620, -220], [-640, -340], [-800, -340], [-800, -226], [-770, -210], [-770, -130], [-720, -116]], "music": "carpathia/ocna_adanca" },
-    { "key": "salina_ocnei", "name": "Salina Ocnei", "polygon": [[-790, -340], [-640, -340], [-640, -206], [-790, -206]], "minY": 50, "maxY": 82, "music": "carpathia/salina_ocnei" },
+    { "key": "salina_ocnei", "name": "Salina Ocnei", "polygon": [[-790, -340], [-640, -340], [-640, -206], [-790, -206]], "minY": 50, "maxY": 82, "music": "carpathia/salina_ocnei", "light": "salt" },
     { "key": "carpathia_route_6_west", "name": "Route 6", "polygon": [[-770, -130], [-770, -210], [-800, -226], [-860, -230], [-860, -140], [-820, -128]], "music": "carpathia/brumari" },
     { "key": "brumari", "name": "Brumari", "polygon": [[-860, -140], [-860, -230], [-900, -230], [-900, -330], [-1030, -330], [-1030, -140]], "music": "carpathia/brumari" },
-    { "key": "pestera_ghetarului", "name": "Peștera Ghețarului", "polygon": [[-1000, -392], [-920, -392], [-920, -282], [-1000, -282]], "minY": 28, "maxY": 44, "music": "carpathia/pestera_ghetarului" },
+    { "key": "pestera_ghetarului", "name": "Peștera Ghețarului", "polygon": [[-1000, -392], [-920, -392], [-920, -282], [-1000, -282]], "minY": 28, "maxY": 44, "music": "carpathia/pestera_ghetarului", "light": "ice" },
     // (plan 46 · CP23) The wooden north: Route 7 from Ochișoara's north gate over the rim, Șindrilești on its terrace,
     // Codrul Bătrân west of it, Route 8 over the saddle and Zugrava on its knoll
     { "key": "carpathia_route_7", "name": "Route 7", "polygon": [[-470, -252], [-280, -252], [-280, -505], [-470, -505]], "music": "carpathia/sindrilesti" },

@@ -58,6 +58,12 @@ public partial class GameEngine
                 return takes;
             }
 
+            // Salina Ocnei's, on the open map (plan 46 · CP22)
+            case SetPiece.BoatWest:
+            case SetPiece.BoatEast:
+            case SetPiece.MineLift:
+                return PlayMinePiece(piece);
+
             default:
                 // A lift's ride is the car's own: it hums and shudders wherever it is, and its indicator runs where it has one
                 return world.Pieces.Play(piece, count, now, (flow.Player.GridX, flow.Player.GridY));
@@ -117,6 +123,7 @@ public partial class GameEngine
             // screen on or dark, the balls in the Hall of Fame's sockets), and a tray's balls and a lift's ride are over
             // (The time it would have taken is still told: it passes for whoever is walking)
             game.world.Pieces.Settle(game.world.Life.Now);
+            game.minePiece = null;
             return takes;
         }
 

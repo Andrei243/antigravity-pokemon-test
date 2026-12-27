@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1989 | 1924 | 65 | 1 | 0 |
-| Scripts (`script:`) | 16188 | 15568 | 620 | 18 | 36 |
+| Scripts (`script:`) | 16195 | 15575 | 620 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 26639 | 25912 | 727 | 23 | 36 |
+| **All** | 26646 | 25919 | 727 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -30,7 +30,7 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 
 ## The cast
 
-- Named characters: 1412 voices (5 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
+- Named characters: 1413 voices (6 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 1406 voices.
 - Archetypes in use: 258, with 779 voices to cast (V5).
 - Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 510.

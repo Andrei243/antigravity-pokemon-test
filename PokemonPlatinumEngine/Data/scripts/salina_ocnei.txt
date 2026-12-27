@@ -1,9 +1,10 @@
 # Salina Ocnei, the salt mine under Dealul Sării (plan 46 · CP22). The Stillers have shut it and forge braided chains
 # in the foundry past the salt lake; their man at the gallery turns everyone back until five of Carpathia's badges are
 # held (the chapters' II-3 comes at five). Executive Zamfira Lănțoiu battles the player on the lake's landing, has the
-# chains carried out by the mine's old lift and goes with them, and drops her ledger. The Stillers' Key that opens the
-# foundry's door opens to the Stillers' Key from the castle's keep, the chapters' II-2 (CP25: FoundryDoor), and the boat
-# on the lake is a set piece still owed: until then it is only told of. The lines are our own.
+# chains carried out by the mine's old lift and goes with them, and drops her ledger. The foundry's door
+# opens to the Stillers' Key from the castle's keep, the chapters' II-2 (CP25: FoundryDoor). With the Stillers gone the old
+# salt cutter rows whoever asks over the lake and back (Boatman; the set pieces are OpenWorld/SaltMine.cs's). The lines
+# are our own.
 
 
 # A step past the Stillers' man in the gallery: turned back without five badges
@@ -44,6 +45,9 @@ script Zamfira
   speaker "Zamfira"
   say "That's a figure I didn't carry. Never mind. The chains are finished, and a ledger balances in the end."
   text "Stillers come out of the foundry two by two, a coil of braided chain on every back, and go up the mine's old lift."
+  camera look mine_lift 1.2
+  anim lift
+  camera release 0.8
   say "The lift stops halfway, you know. It always has. We'll carry them the rest of the way ourselves. Good day."
   hide zamfira
   setflag FLAG_CARPATHIA_ZAMFIRA_BEATEN
@@ -64,4 +68,54 @@ label Key
   if flag FLAG_CARPATHIA_FOUNDRY_OPEN end
   setflag FLAG_CARPATHIA_FOUNDRY_OPEN
   text "The Stillers' Key turns in the iron door's lock with a long, unwilling groan, and the door swings back on the foundry."
+  end
+
+
+# The old salt cutter by his boat, on whichever shore it lies: over the lake and back for whoever asks
+script Boatman
+  if flag FLAG_CARPATHIA_SALT_BOAT_WEST goto West
+  face old_salt_cutter player
+  speaker "Old Salt Cutter"
+  if flag FLAG_CARPATHIA_SALT_BOAT_ROWED goto Again
+  say "They're gone, and the mine's ours again. I've come down to see the lake. It's the same as when I was a boy: still as a held breath."
+  say "And my boat still floats. In water this salt, she couldn't sink if she tried."
+label Again
+  ask "Shall I row you over?"
+  if no goto Stay
+  setflag FLAG_CARPATHIA_SALT_BOAT_ROWED
+  scene "Over the salt lake"
+  faceto player boat_west
+  fade out
+  hide old_salt_cutter
+  setflag FLAG_CARPATHIA_SALT_BOAT_WEST
+  fade in
+  anim boat west
+  fade out
+  placeat player boat_west
+  show old_salt_cutter_west
+  fade in
+  endscene
+  say "There. Look back at the lamps. My grandfather used to say that's the only sky a miner gets."
+  end
+label West
+  face old_salt_cutter_west player
+  speaker "Old Salt Cutter"
+  ask "Back to the landing?"
+  if no goto Stay
+  scene "Back over the salt lake"
+  faceto player boat_east
+  fade out
+  hide old_salt_cutter_west
+  clearflag FLAG_CARPATHIA_SALT_BOAT_WEST
+  fade in
+  anim boat east
+  fade out
+  placeat player boat_east
+  show old_salt_cutter
+  fade in
+  endscene
+  say "Mind the step. The salt takes the edge off everything but the step."
+  end
+label Stay
+  say "No hurry. The lake's waited longer than either of us."
   end

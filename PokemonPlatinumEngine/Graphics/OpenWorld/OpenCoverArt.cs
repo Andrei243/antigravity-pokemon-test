@@ -32,12 +32,12 @@ internal static class OpenCoverArt
     /// <summary>The atlas's cells: room for the covers to come.</summary>
     public const int Slots = 16;
 
-    /// <summary>The covers in the atlas's order, like beside like: the grasses and the highland, mud, the path and sand, the cave's floor, the rocks, snow, climbable rock, paving.</summary>
+    /// <summary>The covers in the atlas's order, like beside like: the grasses and the highland, mud, the path and sand, the cave's floor, the rocks, snow, climbable rock, paving, salt, ice.</summary>
     public static readonly OpenCover[] Order =
     {
         OpenCover.Grass, OpenCover.GrassLight, OpenCover.GrassDeep, OpenCover.Highland, OpenCover.Mud, OpenCover.Path,
         OpenCover.Sand, OpenCover.CaveFloor, OpenCover.Rock, OpenCover.RockDark, OpenCover.Snow, OpenCover.ClimbableRock,
-        OpenCover.Paving
+        OpenCover.Paving, OpenCover.Salt, OpenCover.Ice
     };
 
     private static readonly int[] slots = BuildSlots();
@@ -71,6 +71,8 @@ internal static class OpenCoverArt
         OpenCover.Mud => (Rgb(124, 106, 86), Rgb(140, 122, 98), Rgb(98, 112, 108), Rgb(150, 160, 150)),
         OpenCover.ClimbableRock => (Rgb(138, 124, 108), Rgb(150, 136, 118), Rgb(96, 86, 78), Rgb(188, 176, 158)),
         OpenCover.Paving => (Rgb(206, 196, 180), Rgb(220, 210, 192), Rgb(150, 138, 124), Rgb(232, 224, 210)),
+        OpenCover.Salt => (Rgb(178, 172, 174), Rgb(194, 189, 190), Rgb(112, 110, 126), Rgb(222, 218, 216)),
+        OpenCover.Ice => (Rgb(126, 160, 190), Rgb(148, 182, 208), Rgb(78, 112, 150), Rgb(208, 228, 240)),
         _ => (Rgb(255, 0, 255), Rgb(255, 0, 255), Rgb(255, 0, 255), Rgb(255, 0, 255))
     };
 
@@ -248,6 +250,26 @@ internal static class OpenCoverArt
                     int x = (int)(Rand(k, 20, salt) * Tile), y = (int)(Rand(k, 21, salt) * Tile);
                     Put(x, y, dark); Put(x + 1, y, dark); Put(x, y + 1, dark); Put(x + 1, y + 1, dark);
                     Put(x, y, light);
+                }
+                break;
+            case OpenCover.Salt:
+                // Two bands of clay waving across the tile, and crystals
+                for (int k = 0; k < 2; k++)
+                    for (int x = 0; x < Tile; x++) Put(x, 7 + k * 16 + (int)Math.Round(2 * Math.Sin(x * 2 * Math.PI / Tile + k * 2)), dark);
+                for (int k = 0; k < 6; k++) Put((int)(Rand(k, 3, salt) * Tile), (int)(Rand(k, 4, salt) * Tile), light);
+                break;
+            case OpenCover.Ice:
+                // White cracks, six to ten texels long, and the dark under the ice beside some
+                for (int k = 0; k < 5; k++)
+                {
+                    int x = (int)(Rand(k, 0, salt) * Tile), y = (int)(Rand(k, 1, salt) * Tile), length = 6 + (int)(Rand(k, 2, salt) * 5);
+                    for (int s = 0; s < length; s++)
+                    {
+                        Put(x, y, light);
+                        if (k % 2 == 0 && s % 2 == 0) Put(x + 1, y + 1, dark);
+                        x++;
+                        if (Rand(k, 10 + s, salt) < 0.4) y++;
+                    }
                 }
                 break;
             case OpenCover.Paving:

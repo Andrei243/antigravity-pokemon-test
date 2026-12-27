@@ -194,7 +194,7 @@ internal sealed class OpenRenderer
         CaveShare = scene.CaveShare;
         // A place's own light (plan 33 · GL6: Spikemuth's night, the Darkest Day) over the hour's, before the weather
         // and a season's light after the weather's, as the grid's (plan 46 · CP16; none is the rig itself)
-        var rig = OpenLook.UnderRock(ArtLook.Seasoned(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare);
+        var rig = OpenLook.UnderRock(ArtLook.Seasoned(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare, scene.Mood, scene.MoodShare);
         // (a guest's light falls on the land and the sky; people and bodies keep the hour's own)
         var bodyRig = rig;
         if (Guest != null) (bodyRig, rig) = (Guest.BodyLight(rig), Guest.Light(rig));
@@ -253,13 +253,13 @@ internal sealed class OpenRenderer
         shaders.SetCascades(lightVP, ends, texelWorld * 1.5f, new Vector3(Bias(0), Bias(1), Bias(2)),
             new Vector3(1f / cascades.SizeOf(0), 1f / cascades.SizeOf(1), 1f / cascades.SizeOf(2)), context.Quality.ShadowTaps);
         var lampAt = scene.Feet + new Vector3(0, (float)(OrbitCamera.Above + OpenLook.LampAbove), 0);
-        shaders.SetLamp(lampAt, OpenLook.LampStrength(scene.CaveShare), OpenLook.LampColour, OpenLook.LampReach);
+        shaders.SetLamp(lampAt, OpenLook.LampStrength(scene.CaveShare), OpenLook.LampOf(scene.Mood, scene.MoodShare), OpenLook.LampReach);
         shaders.SetMirrorClip(false, 0f);
         // Lit glass after dark, as the field's (plan 32 · OW9): lamps and shops all night, homes into the evening
         shaders.SetGlow(rig.LampGlow, rig.HomeGlow, rig.GlowColor);
         // The player is lit by the light about them under rock too, as the rock round them is
         float lamp = OpenLook.LampStrength(scene.CaveShare);
-        var peopleLight = lamp > 0f ? bodyRig.Light with { SkyAmbient = bodyRig.Light.SkyAmbient + OpenLook.LampColour * (lamp * 0.6f) } : bodyRig.Light;
+        var peopleLight = lamp > 0f ? bodyRig.Light with { SkyAmbient = bodyRig.Light.SkyAmbient + OpenLook.LampOf(scene.Mood, scene.MoodShare) * (lamp * 0.6f) } : bodyRig.Light;
         fs.SetLighting(lightVP[0], peopleLight, scene.Eye, 1f / cascades.SizeOf(0));
         fs.SetCharacterStyle(shadowStrength: 1f, rimStrength: rig.Rim);
         fs.SetFog(rig.FogColor, rig.FogAmount, rig.FogNear, rig.FogFar);

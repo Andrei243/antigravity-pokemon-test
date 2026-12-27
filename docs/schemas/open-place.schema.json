@@ -898,7 +898,17 @@
               "LongPool",
               "ReedTower",
               "PaintedCross",
-              "CragFace"
+              "CragFace",
+              "MineLantern",
+              "MineRails",
+              "MineTub",
+              "SaltCrystals",
+              "SaltChandelier",
+              "LiftShaft",
+              "WheelStand",
+              "ForgeHearth",
+              "ChainRack",
+              "IceSpires"
             ]
           },
           "min": {

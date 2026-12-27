@@ -1,7 +1,8 @@
 {
   // Peștera Ghețarului (plan 46 · CP22), the ice cave under Vârful Ghețarului (carve/west.json): the sunken lane from the
   // doline's floor into its mouth, the passage north and the hall of four vaults round the column of rock they leave
-  // standing, which Brumari calls the giant's bone, its floors at 34 m (their ice is owed). After her badge Viorica
+  // standing, which Brumari calls the giant's bone, its floors at 34 m, ice underfoot from a little way
+  // inside the mouth (terrain/west.json paints it). After her badge Viorica
   // Ghețaru comes down to the bone to tell the Uriași's tale (the chapters' section 4). Scripts:
   // Data/scripts/pestera_ghetarului.txt
   "markers": [
@@ -9,6 +10,63 @@
     { "name": "ice_hall", "at": [-960, 34, -334], "yaw": 0 },
     { "name": "giants_bone", "at": [-960, 34, -341], "yaw": 0 },
     { "name": "ice_hall_north", "at": [-944, 34, -372], "yaw": 270 }
+  ],
+  // What the winters have left (CP22's second sitting; style guide, "Monuments", "The caves"): spires along the walls and
+  // ice hanging from the vaults, two columns grown together, and the village's lanterns; all of it off the way of
+  // Viorica's sledge run (OpenWorld/SledgeRide.cs)
+  "monuments": [
+    { "name": "ice spires, 1", "kind": "iceSpires", "min": [-933.2, 33.9, -331.2], "max": [-929.8, 36.6, -327.8] },
+    { "name": "ice spires, 2", "kind": "iceSpires", "min": [-930.9, 33.9, -350.3], "max": [-928.3, 36.2, -347.7] },
+    { "name": "ice spires, 3", "kind": "iceSpires", "min": [-932.4, 33.9, -362.1], "max": [-929.2, 37, -358.9] },
+    { "name": "ice spires, 4", "kind": "iceSpires", "min": [-938.9, 33.9, -379.3], "max": [-935.5, 36.4, -375.9] },
+    { "name": "ice spires, 5", "kind": "iceSpires", "min": [-954.8, 33.9, -377.8], "max": [-952.4, 35.7, -375.4] },
+    { "name": "ice spires, 6", "kind": "iceSpires", "min": [-969.9, 33.9, -378.3], "max": [-967.3, 36.1, -375.7] },
+    { "name": "ice spires, 7", "kind": "iceSpires", "min": [-987.4, 33.9, -378.8], "max": [-983.8, 36.9, -375.2] },
+    { "name": "ice spires, 8", "kind": "iceSpires", "min": [-991.9, 33.9, -358.9], "max": [-989.3, 36.3, -356.3] },
+    { "name": "ice spires, 9", "kind": "iceSpires", "min": [-992.7, 33.9, -345.1], "max": [-989.7, 36.6, -342.1] },
+    { "name": "ice spires, 10", "kind": "iceSpires", "min": [-987.7, 33.9, -329.5], "max": [-984.3, 36.4, -326.1] },
+    { "name": "ice spires, 11", "kind": "iceSpires", "min": [-970.6, 33.9, -327.8], "max": [-968.2, 35.8, -325.4] },
+    { "name": "ice spires, 12", "kind": "iceSpires", "min": [-951.9, 33.9, -327.7], "max": [-949.3, 36, -325.1] },
+    { "name": "ice spires, 13", "kind": "iceSpires", "min": [-965.1, 33.9, -304], "max": [-964.1, 35.1, -303] },
+    { "name": "ice spires, 14", "kind": "iceSpires", "min": [-956.2, 33.9, -318.5], "max": [-955.2, 35.3, -317.5] },
+    { "name": "the ice column, 1", "kind": "iceSpires", "min": [-930.2, 33.9, -338.7], "max": [-927.6, 42.9, -336.1] },
+    { "name": "the ice column, 2", "kind": "iceSpires", "min": [-992.9, 33.9, -368.1], "max": [-989.9, 42.9, -365.1] },
+    { "name": "hanging ice, 1", "kind": "iceSpires", "min": [-946.2, 43.95, -339.2], "max": [-941.8, 47.15, -334.8] },
+    { "name": "hanging ice, 2", "kind": "iceSpires", "min": [-979, 43.35, -368.5], "max": [-974, 47.15, -363.5] },
+    { "name": "hanging ice, 3", "kind": "iceSpires", "min": [-942.8, 44.4, -368.8], "max": [-939.2, 47, -365.2] },
+    { "name": "hanging ice, 4", "kind": "iceSpires", "min": [-980.9, 44.1, -338.9], "max": [-977.1, 47, -335.1] },
+    { "name": "hanging ice, 5", "kind": "iceSpires", "min": [-961.5, 39.85, -334.9], "max": [-958.5, 41.35, -331.9] },
+    { "name": "hanging ice, 6", "kind": "iceSpires", "min": [-960.9, 40.2, -309.9], "max": [-959.1, 41.3, -308.1] },
+    { "name": "a lantern of the ice cave, 1", "kind": "mineLantern", "min": [-957.2, 34, -332.2], "max": [-956, 36.7, -331], "faces": "left" },
+    { "name": "a lantern of the ice cave, 2", "kind": "mineLantern", "min": [-950.3, 34, -353.2], "max": [-949.1, 36.7, -352], "faces": "right" },
+    { "name": "a lantern of the ice cave, 3", "kind": "mineLantern", "min": [-971, 34, -352], "max": [-969.8, 36.7, -350.8], "faces": "left" },
+    { "name": "a lantern of the ice cave, 4", "kind": "mineLantern", "min": [-965.4, 34, -343.2], "max": [-964.2, 36.7, -342] },
+    { "name": "a lantern of the ice cave, 5", "kind": "mineLantern", "min": [-935.2, 34, -374], "max": [-934, 36.7, -372.8], "faces": "left" },
+    { "name": "a lantern of the ice cave, 6", "kind": "mineLantern", "min": [-963.6, 34, -296.6], "max": [-962.4, 36.7, -295.4], "faces": "right" }
+  ],
+  "solids": [
+    { "name": "ice spires, 1", "min": [-932.72, 33.95, -330.72], "max": [-930.28, 36.5, -328.28] },
+    { "name": "ice spires, 2", "min": [-930.54, 33.95, -349.94], "max": [-928.66, 36.1, -348.06] },
+    { "name": "ice spires, 3", "min": [-931.95, 33.95, -361.65], "max": [-929.65, 36.9, -359.35] },
+    { "name": "ice spires, 4", "min": [-938.42, 33.95, -378.82], "max": [-935.98, 36.3, -376.38] },
+    { "name": "ice spires, 5", "min": [-954.46, 33.95, -377.46], "max": [-952.74, 35.6, -375.74] },
+    { "name": "ice spires, 6", "min": [-969.54, 33.95, -377.94], "max": [-967.66, 36, -376.06] },
+    { "name": "ice spires, 7", "min": [-986.9, 33.95, -378.3], "max": [-984.3, 36.8, -375.7] },
+    { "name": "ice spires, 8", "min": [-991.54, 33.95, -358.54], "max": [-989.66, 36.2, -356.66] },
+    { "name": "ice spires, 9", "min": [-992.28, 33.95, -344.68], "max": [-990.12, 36.5, -342.52] },
+    { "name": "ice spires, 10", "min": [-987.22, 33.95, -329.02], "max": [-984.78, 36.3, -326.58] },
+    { "name": "ice spires, 11", "min": [-970.26, 33.95, -327.46], "max": [-968.54, 35.7, -325.74] },
+    { "name": "ice spires, 12", "min": [-951.54, 33.95, -327.34], "max": [-949.66, 35.9, -325.46] },
+    { "name": "ice spires, 13", "min": [-964.96, 33.95, -303.86], "max": [-964.24, 35, -303.14] },
+    { "name": "ice spires, 14", "min": [-956.06, 33.95, -318.36], "max": [-955.34, 35.2, -317.64] },
+    { "name": "the ice column, 1", "min": [-929.78, 33.95, -338.28], "max": [-928.02, 42.5, -336.52] },
+    { "name": "the ice column, 2", "min": [-992.42, 33.95, -367.62], "max": [-990.38, 42.5, -365.58] },
+    { "name": "a lantern of the ice cave, 1", "min": [-956.8, 34.01, -331.8], "max": [-956.4, 36.6, -331.4] },
+    { "name": "a lantern of the ice cave, 2", "min": [-949.9, 34.01, -352.8], "max": [-949.5, 36.6, -352.4] },
+    { "name": "a lantern of the ice cave, 3", "min": [-970.6, 34.01, -351.6], "max": [-970.2, 36.6, -351.2] },
+    { "name": "a lantern of the ice cave, 4", "min": [-965, 34.01, -342.8], "max": [-964.6, 36.6, -342.4] },
+    { "name": "a lantern of the ice cave, 5", "min": [-934.8, 34.01, -373.6], "max": [-934.4, 36.6, -373.2] },
+    { "name": "a lantern of the ice cave, 6", "min": [-963.2, 34.01, -296.2], "max": [-962.8, 36.6, -295.8] }
   ],
   "zones": [
     {

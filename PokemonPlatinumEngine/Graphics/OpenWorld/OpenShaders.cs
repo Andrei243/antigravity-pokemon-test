@@ -189,7 +189,7 @@ float Hash3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758
     // three sizes in the world (so nothing repeats to the eye), laid by the face's own axes and blended between them,
     // the covers of a triangle's corners meeting along a ragged, soft border, and the surface's grain felt by the light.
     // The slots are the atlas's order (OpenCoverArt.Order): 0 to 3 the grasses and the highland, 4 mud, 5 the path,
-    // 6 sand, 7 the cave's floor, 8 and 9 the rocks, 10 snow, 11 climbable rock, 12 paving
+    // 6 sand, 7 the cave's floor, 8 and 9 the rocks, 10 snow, 11 climbable rock, 12 paving, 13 salt, 14 ice
     private const string TerrainFragment = @"#version 330
 in vec3 fragWorld;
 in vec3 fragNormal;
@@ -336,6 +336,43 @@ vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out f
         c = mix(c, light, smoothstep(0.88, 0.97, tread) * 0.45 * lean);
         c *= 0.94 + 0.12 * macro.r;
         rough = 0.55;
+    }
+    else if (slot == 13)
+    {
+        // Salt: grey clay folded through the white in waves, the picks' level grooves over it on a wall, and trodden pale
+        // underfoot with a crystal's glint here and there
+        float wall = smoothstep(0.12, 0.40, steep);
+        float fold = p.y * 0.62 + sin(p.x * 0.23 + p.z * 0.17 + mid.r * 5.0) * 0.55 + sin(p.z * 0.31 - p.x * 0.12 + mid.g * 4.0) * 0.40 + mid.a * 0.9;
+        float f = fract(fold), g = fract(fold * 2.7 + mid.g);
+        float band = smoothstep(0.50, 0.64, f) * (1.0 - smoothstep(0.76, 0.97, f)), thin = smoothstep(0.40, 0.50, g) * (1.0 - smoothstep(0.54, 0.66, g));
+        c = mix(c, dark, band * mix(0.24, 0.66, wall));
+        c = mix(c, dark, thin * mix(0.08, 0.30, wall));
+        c = mix(c, light, smoothstep(0.30, 0.02, f) * 0.35 * wall);
+        float groove = abs(fract(p.y / 0.34 + fine.g * 0.10) - 0.5) * 2.0;
+        c = mix(c, dark, smoothstep(0.80, 0.98, groove) * 0.30 * wall);
+        c = mix(c, light, smoothstep(0.66, 0.92, fine.a) * 0.28);
+        c = mix(c, vec3(0.93, 0.92, 0.92), (1.0 - smoothstep(0.02, 0.07, fine.b)) * 0.55);
+        c *= 0.92 + 0.14 * macro.r;
+        relief = smoothstep(0.80, 0.98, groove) * 0.5 * wall;
+        rough = 0.55 + 0.7 * wall;
+    }
+    else if (slot == 14)
+    {
+        // Ice: pale over a dark depth, white cracks through it, frozen curtains down a wall, and the light about the
+        // player lying on its floor as a sheen
+        float wall = smoothstep(0.12, 0.45, steep);
+        c = mix(base, patch, smoothstep(0.35, 0.65, mid.r));
+        c = mix(c, dark, smoothstep(0.44, 0.74, mid.g * 0.75 + fine.r * 0.25) * 0.62);
+        float crack = smoothstep(0.93, 0.995, mid.a) * 0.75 + smoothstep(0.90, 0.99, fine.a) * smoothstep(0.45, 0.70, mid.r) * 0.45;
+        c = mix(c, light, clamp(crack, 0.0, 1.0) * (1.0 - 0.6 * wall));
+        c = mix(c, light, smoothstep(0.52, 0.80, wallNoise.r) * 0.60 * wall);
+        c = mix(c, dark, smoothstep(0.58, 0.86, 1.0 - wallNoise.g) * 0.55 * wall);
+        vec3 eye = normalize(viewPos - p), glow = normalize(lamp.xyz - p + vec3(0.0, 0.001, 0.0));
+        float sheen = pow(max(normalize(eye + glow).y, 0.0), 40.0) * (1.0 - wall) * clamp(1.0 - length(lamp.xyz - p) / 9.0, 0.0, 1.0) * lamp.w;
+        c = mix(c, light, sheen * 0.55 + pow(1.0 - max(eye.y, 0.0), 4.0) * 0.30 * (1.0 - wall));
+        c *= 0.92 + 0.14 * macro.r;
+        relief = wallNoise.r * 1.1 * wall;
+        rough = 0.16 + 0.9 * wall;
     }
     else if (slot >= 8)
     {

@@ -35,7 +35,11 @@
     // The ice cave's brow: the doline's north wall raised steeply over the cave's mouth, so the passage goes in under a
     // face of rock and not under a skin of it
     { "kind": "ridge", "name": "the ice cave's brow", "points": [[-976, -275], [-944, -275]], "width": 12, "rise": 10 }
+  ],
+  // What the caves are cut in (CP22's second sitting), floors, walls and roofs alike, each beginning a little way inside
+  // its mouth and thinning into the rock there. The foundry's chamber, black with smoke, keeps the bare rock
+  "paint": [
+    { "cover": "Salt", "polygon": [[-712, -203], [-690, -203], [-690, -236], [-640, -236], [-640, -320], [-746, -320], [-746, -250], [-712, -236]], "minY": 54, "maxY": 92, "underground": true, "edge": 3 },
+    { "cover": "Ice", "polygon": [[-972, -300], [-948, -300], [-948, -312], [-916, -312], [-916, -390], [-1004, -390], [-1004, -312], [-972, -312]], "minY": 28, "maxY": 52, "underground": true, "edge": 4 }
   ]
-  // The ice cave's floor keeps the cave floor's cover: snow painted there (a paint with "underground") turned white
-  // under the cave's lamp and ended in a straight edge at the passage; its ice is owed (plan 46, "CP22 as built")
 }

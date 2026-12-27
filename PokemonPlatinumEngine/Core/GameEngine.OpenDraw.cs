@@ -148,7 +148,8 @@ public partial class GameEngine
     /// <summary>The open frame's scene: the camera placed by its arm, the cave's share, the hour, the weather and the player's pose.</summary>
     private OpenScene OpenSceneNow(OpenField open)
     {
-        var feet = DrawnFeet(open);
+        // (aboard the salt mine's boat, where the boat is; plan 46 · CP22)
+        var feet = AboardTheSaltBoat(DrawnFeet(open));
         var ground = open.Map.Ground;
         var (eye, target) = openCamera.Place(ground, feet, openViewSettled ? openFrameSeconds : 0);
         if (OpenViewOverride is { } byHand) (eye, target) = (new OpenVec(byHand.Eye.X, byHand.Eye.Y, byHand.Eye.Z), new OpenVec(byHand.Target.X, byHand.Target.Y, byHand.Target.Z));
@@ -191,6 +192,7 @@ public partial class GameEngine
         // ...nor Nicoleta's skiff and Pavel's wing but under theirs (CP19)
         riderRoot = SailorInTheSkiff(drawn, ref pose, riderRoot);
         riderRoot = FlierUnderTheWing(open, drawn, ref pose, riderRoot);
+        riderRoot = PassengerOfTheSaltBoat(ref pose, riderRoot);
         // Fishing, the player holds the rod (rulings, "Fishing in the open maps"): their own look holding one, built in the
         // background the first time a cast is made, the plain look standing in until it is ready
         string look = OpenPlayerLook;
@@ -318,6 +320,7 @@ public partial class GameEngine
     {
         var body = open.Player.Body;
         int which = MountHere();
+        openTack = null;
         var cling = body.Cling;
         float dt = openViewSettled ? openFrameSeconds : 0f;
         var frame = openMount.Step(dt, new MountInput(body.Mounted, which, body.Stance, feet, yaw, ((float)cling.X, (float)cling.Z), FrameClock.Now));
@@ -347,8 +350,13 @@ public partial class GameEngine
         var riderRoot = MountLooks.RiderRoot(model, f, saddle);
         var seat = MountLooks.SeatOf(model);
         openMountTold = $"{f.Form}: size {f.Scale:0.000} m a unit, flash {f.Flash:0.00}, the rider {(f.Seated >= 1f ? "seated" : $"{f.Seated:0.00} of the way to the seat")}, {f.Stance} (crouch {f.RunBlend:0.00}), seat {seat.Rest.Y * f.Scale:0.00} m up on its line {seat.Rest.Z:0.000}, half width {seat.HalfWidth * f.Scale:0.00} m, astride {pose.Astride:0.000}";
+        // (what the pony wears goes on it once it is out of its ball; RiderRoot has posed the model)
+        if (MountTack.Wears(f.Form) && f.Flash < 0.5f) openTack = (model, seat, MountLooks.Place(f, seat), f.Scale);
         return (new OpenMountDraw(model, MountLooks.Place(f, seat), f.Pose, f.Flash), riderRoot);
     }
+
+    // The mount in its tack this frame (MountTack), for the frame's things
+    private (PokeModel Model, MountSeat Seat, Matrix4x4 Place, float Scale)? openTack;
 
     private int openMountAsked;
     private string? openMountTold;
