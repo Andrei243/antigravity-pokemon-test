@@ -17,9 +17,10 @@ cutout = sibling("totemsight").cutout
 oval = sibling("somnarna").oval
 eyes_of = sibling("excavabbit").eyes_of
 build_worn = sibling("scimitail").build_worn
+ease = sibling("aurelias").ease
 
-BACK, FACE, UNDER, LOW = "#5A4E3F", "#6D5E4F", "#4A3C3B", "#675847"
-PURPLE, PURPLE_LT, PURPLE_DK, MUD, MUD_DK = "#74487A", "#9560A2", "#54315E", "#574A3B", "#41372E"
+BACK, FACE, UNDER, LOW = "#5A4E3F", "#6D5E4F", "#4A3C3B", "#7F705F"                       # LOW: all that is under its smile and its flanks, pale in its shiny
+PURPLE, PURPLE_LT, PURPLE_DK, MUD, MUD_DK = "#74487A", "#9560A2", "#54315E", "#4E4826", "#363115"
 SPOT, WET, INK, LINE = "#9682AC", "#C49AE6", "#17120F", "#2B2120"
 Q = 0.0016
 
@@ -32,28 +33,46 @@ def yz(X, Y):
     return P(X, Y)[1:]
 
 
-HEAD_C, HEAD_R = P(530, 418), np.array([0.182, 0.125, 0.14])
-TAIL = Limb([(0, 0.17, 0.205), (0.004, 0.27, 0.197), (0.035, 0.365, 0.178), (0.1, 0.43, 0.152), (0.172, 0.43, 0.12), (0.224, 0.375, 0.084), (0.236, 0.3, 0.046)],
-            [0.1, 0.103, 0.124, 0.116, 0.118, 0.072, 0.03], [0.115, 0.075, 0.038, 0.026, 0.024, 0.026, 0.02], (0, 0, 1))
+HEAD_C, HEAD_R = P(532, 415), np.array([0.222, 0.142, 0.15])
+
+
+def tapered(M, n=15):
+    """A limb through places that each bring their own half height and half thickness: (x, y, z, high, thick)."""
+    M = np.array(M, float); L = spline(M[:, :3], per=12); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]); t = d[::12] / d[-1]; q = np.linspace(0, 1, n)
+    return Limb(M[:, :3], np.interp(q, t, M[:, 3]), np.interp(q, t, M[:, 4]), (0, 0, 1))
+
+
+# the tail: a deep fin as it leaves the rump, falling all the way round its sweep to a low, blunt, rounded end beside the hind foot
+TAIL = tapered([(0, 0.17, 0.205, 0.105, 0.125), (0.004, 0.255, 0.2, 0.108, 0.092), (0.026, 0.335, 0.186, 0.124, 0.066), (0.072, 0.402, 0.156, 0.126, 0.052), (0.133, 0.434, 0.115, 0.098, 0.048),
+                (0.19, 0.416, 0.084, 0.076, 0.046), (0.226, 0.364, 0.064, 0.058, 0.045), (0.238, 0.3, 0.05, 0.045, 0.042), (0.234, 0.244, 0.04, 0.035, 0.036), (0.226, 0.206, 0.034, 0.024, 0.026)])
+
+
+def fin(a, t, lift=0.0):
+    """The tail's surface: round and fleshy below, drawn in to an edge along its top."""
+    a = np.asarray(a, float); V, M = TAIL.at(a, t, lift), TAIL.at(-a, t, lift); w = 0.26 * np.clip(np.cos(np.radians(np.broadcast_to(a, V.shape[:-1]))), 0, 1) ** 1.2
+    return V - (V - M) * w[..., None]
 
 
 def add_body(b):
     b.add("head", ell(HEAD_C, HEAD_R), FACE, "head")
-    b.add("jaw", ell(P(530, 446), (0.172, 0.121, 0.112)), FACE, "head")
-    b.add("lipf", ell(P(496, 399), (0.135, 0.075, 0.05)), FACE, "head")
-    b.add("nape", ell(P(596, 425), (0.163, 0.1, 0.146)), BACK, "body")
+    b.add("jaw", ell(P(532, 446), (0.208, 0.136, 0.118)), FACE, "head")
+    b.add("lipf", ell(P(492, 397), (0.166, 0.08, 0.054)), FACE, "head")
+    b.add("nape", ell(P(598, 425), (0.19, 0.105, 0.148)), BACK, "body")
     V, F = tube([P(600, 425), P(670, 430), P(740, 434), P(820, 440)], [0.143, 0.15, 0.144, 0.108], seg=30)
-    b.add("trunk", (V * (1.06, 1, 1), F), BACK, "body")
+    b.add("trunk", (V * (1.16, 1, 1), F), BACK, "body")
     for tag, bone, X, y0, r in (("fore", "leg{s}", 622, 0, 1.0), ("hind", "hind{s}", 796, 0, 1.03)):
-        b.add(tag + "mass", ell(P(X + 2, 468, 0.13), (0.06 * r, 0.068 * r, 0.09), rot=(0, -18, 0)), BACK, bone, mirror=True)
-        b.add(tag, tube([P(X, 478, 0.146), P(X + 2, 512, 0.166), P(X - 6, 542, 0.17)], [0.055 * r, 0.049 * r, 0.044], seg=18), BACK, bone, mirror=True)
+        b.add(tag + "mass", ell(P(X + 2, 468, 0.13), (0.066 * r, 0.074 * r, 0.09), rot=(0, -18, 0)), BACK, bone, mirror=True)
+        b.add(tag, tube([P(X, 478, 0.146), P(X + 2, 512, 0.166), P(X - 6, 532, 0.17)], [0.063 * r, 0.058 * r, 0.052], seg=18), BACK, bone, mirror=True)
         c = P(X - 12, 553, 0.176)
-        b.add(tag + "foot", ell(c, (0.05, 0.056, 0.026)), BACK, bone, mirror=True)
+        b.add(tag + "foot", ell(c, (0.055, 0.061, 0.0225)), BACK, bone, mirror=True)
         for i, a in enumerate((-46, -14, 18, 52)):                                 # round toes, no claws
             d = np.array([math.sin(math.radians(a + 8)), -math.cos(math.radians(a + 8)), 0])
-            b.add(f"{tag}toe{i}", ell(c + d * (0.048, 0.054, 0) + (0, 0, -0.003), (0.0185, 0.021, 0.0195), sub=3), FACE, bone, mirror=True)
-    b.add("tail", TAIL.solid(nt=40, na=30), BACK, "tail")
-    b.add("tailkeel", tube([TAIL.at(180, t)[()] * (1, 1, 0) + (0, 0, max(TAIL.at(180, t)[2], 0.022)) for t in (0.35, 0.55, 0.75, 0.95)], [0.02, 0.022, 0.021, 0.016], seg=12), BACK, "tail")
+            b.add(f"{tag}toe{i}", ell(c + d * (0.053, 0.060, 0) + (0, 0, -0.001), (0.0225, 0.0245, 0.0195), sub=3), FACE, bone, mirror=True)
+    nt, na = 44, 30; V = fin(np.linspace(0, 360, na, endpoint=False)[None].repeat(nt, 0), np.linspace(0, 1, nt)[:, None].repeat(na, 1)).reshape(-1, 3); m = nt * na
+    F = [[i * na + j, i * na + (j + 1) % na, i * na + na + (j + 1) % na, i * na + na + j] for i in range(nt - 1) for j in range(na)] + [[m, (j + 1) % na, j] for j in range(na)] + [[m + 1, m - na + j, m - na + (j + 1) % na] for j in range(na)]
+    b.add("tail", outward((np.vstack([V, V[:na].mean(0), V[-na:].mean(0)]), F)), BACK, "tail")
+    b.add("tailtip", ell((0.2265, 0.21, 0.033), (0.027, 0.03, 0.027)), BACK, "tail")
+    b.add("tailkeel", tube([TAIL.at(180, t)[()] * (1, 1, 0) + (0, 0, max(TAIL.at(180, t)[2], 0.024)) for t in (0.45, 0.6, 0.75, 0.92)], [0.02, 0.024, 0.026, 0.022], seg=12), BACK, "tail")
 
 
 def add_crust(b):
@@ -68,16 +87,26 @@ def add_crust(b):
         b.add(f"wart{i}", ell(np.array(q) - d * 0.004, (r * 1.15, r * 1.15, r), sub=3), FACE, "head")
 
 
+SMILE_A, SMILE_Z = np.radians([0, 15, 30, 44, 58, 70, 80]), np.array([0.2455, 0.243, 0.2355, 0.2285, 0.227, 0.232, 0.2455])
+
+
+def smile_z(a):
+    """How high the long smile runs at an angle round the head from straight ahead."""
+    return np.interp(np.abs(a), SMILE_A, SMILE_Z)
+
+
 def paints(b):
     # A paler belly under a scalloped hem of crust, all of it darker toward the ground
     H = [(560, 420), (590, 462), (640, 454), (662, 456), (680, 446), (696, 452), (714, 444), (732, 446), (750, 434), (775, 430), (800, 440), (820, 480), (800, 600), (560, 600)]
     b.paint(poly(H, yz, 0.005), LOW, on=["trunk", "nape"])
-    b.paint(lambda V: 0.9 * (1 - smoothstep(0.075, 0.165, V[:, 2] + 0.25 * np.clip(-V[:, 1] - 0.2, 0, 1))), UNDER, on=["trunk", "nape"])
-    b.paint(lambda V: 0.95 * (1 - smoothstep(0.125, 0.2, V[:, 2] - 0.3 * np.abs(V[:, 0]) + 0.02)), UNDER, on=["head", "jaw"])
     b.paint(lambda V: 0.55 * (1 - smoothstep(0.03, 0.09, V[:, 2])), UNDER, on=["fore", "hind"])
     b.paint(lambda V: 0.75 * (1 - smoothstep(0.02, 0.13, V[:, 2])) * (V[:, 1] > 0.24), UNDER, on=["tail"])
+    # the hollow side of the tail's sweep, dark and with no spots, so that its end stands out before it
+    c = np.array([0.112, 0.318]); L = TAIL.P[int(0.36 * TAIL.n):, :2] - c; o = np.argsort(np.arctan2(L[:, 1], L[:, 0])); th, R = np.arctan2(L[:, 1], L[:, 0])[o], np.linalg.norm(L, axis=1)[o]
+    b.paint(lambda V: inside(np.hypot(V[:, 0] - c[0], V[:, 1] - c[1]) - np.interp(np.arctan2(V[:, 1] - c[1], V[:, 0] - c[0]), th, R) + 0.004, 0.004) * smoothstep(0.352, 0.37, V[:, 1] + 0.9 * np.maximum(V[:, 0] - 0.03, 0)), UNDER, on=["tail"])
     # the face's paler round against the crusted neck
-    b.paint(lambda V: smoothstep(-0.168, -0.158, V[:, 1] + 0.12 * (V[:, 2] - 0.24)), BACK, on=["head", "jaw"])
+    b.paint(lambda V: inside(V[:, 2] - smile_z(np.arctan2(np.abs(V[:, 0]), HEAD_C[1] + 0.02 - V[:, 1])), 0.0035), LOW, on=["head", "jaw", "lipf"])
+    b.paint(lambda V: smoothstep(-0.162, -0.154, V[:, 1] + 0.12 * (V[:, 2] - 0.24) + 0.5 * np.maximum(0.2 - V[:, 2], 0)), BACK, on=["head", "jaw"])
 
 
 def quill(b, name, tree, root, tip, r, barbs=(), seed=0, wet=False):
@@ -123,10 +152,10 @@ def add_marks(b):
         t = math.radians(-14); O = [(u * math.cos(t) - v * math.sin(t), u * math.sin(t) + v * math.cos(t)) for u, v in oval(a * Q * 1.12, h * Q * 1.12, n=20)]; c = yz(X, Y)
         b.add(f"spot{i}", cutout(at, [(c[0] + u, c[1] + v) for u, v in O], 0.0028, 0.008, 0.02), SPOT, bone, fuse=False, mirror=True, surface="skin")
     def on_tail(u, v, l):                                                          # u along it, v degrees up its outer side
-        return TAIL.at(np.asarray(v) * 100, np.asarray(u), l)
+        return fin(np.asarray(v) * 100, np.asarray(u), l)
     n = 0
     for sg in (1, -1):
-        for t, a, w, h in ((0.2, 78, 0.026, 0.13), (0.27, 58, 0.014, 0.08), (0.34, 84, 0.028, 0.15), (0.43, 66, 0.015, 0.1), (0.5, 92, 0.022, 0.13), (0.63, 72, 0.018, 0.12), (0.74, 92, 0.024, 0.15), (0.86, 78, 0.016, 0.12)):
+        for t, a, w, h in [q for q in ((0.2, 78, 0.026, 0.13), (0.27, 58, 0.014, 0.08), (0.34, 84, 0.028, 0.15), (0.43, 66, 0.015, 0.1), (0.5, 92, 0.022, 0.13), (0.63, 72, 0.018, 0.12), (0.74, 92, 0.024, 0.15), (0.86, 78, 0.016, 0.12)) if sg < 0 or q[0] < 0.36]:
             b.add(f"tspot{n}", cutout(on_tail, [(t + u, sg * a / 100 + v) for u, v in oval(w * 0.9, h, n=18)], 0.0045, 0.0105, 0.09), SPOT, "tail", fuse=False, surface="skin"); n += 1
     return tree
 
@@ -135,24 +164,24 @@ def add_face(b, tree):
     """The long smile laid right round the head, ticked at its ends; nostrils; the folds under the heavy lids."""
     def ring(a, z):
         d = np.array([math.sin(a), -math.cos(a), 0]); o = np.array([0, HEAD_C[1] + 0.02, z]); q = tree.ray_cast(tuple(o + d * 0.4), tuple(-d)); return np.array(q[0]) + np.array(q[1]) * 0.0012
-    A = np.radians([-78, -70, -58, -44, -30, -15, 0, 15, 30, 44, 58, 70, 78]); Z = np.array([0.246, 0.2325, 0.2275, 0.2285, 0.236, 0.2435, 0.246]); Z = np.concatenate([Z, Z[-2::-1]])
-    b.add("smile", outward(tube([ring(a, z) for a, z in zip(A, Z)], [0.002] + [0.0048] * 11 + [0.002], seg=8, per=4)), LINE, "head", fuse=False, surface="skin")
+    A = np.radians(np.linspace(-80, 80, 41)); R = np.interp(np.degrees(np.abs(A)), [0, 70, 80], [0.0050, 0.0050, 0.0020])
+    b.add("smile", outward(tube([ring(a, float(smile_z(a))) for a in A], R, seg=8, per=2)), LINE, "head", fuse=False, surface="skin")
     for s in (1, -1):
-        b.add(f"tick{s}", outward(tube([ring(s * math.radians(74), 0.256), ring(s * math.radians(79), 0.247), ring(s * math.radians(80), 0.236)], [0.0015, 0.004, 0.0015], seg=7, per=3)), LINE, "head", fuse=False, surface="skin")
-        p = ring(s * 0.16, 0.272); b.add(f"nostril{s}", ell(p, (0.0062, 0.0035, 0.0044), sub=2), LINE, "head", fuse=False, surface="skin")
+        b.add(f"tick{s}", outward(tube([ring(s * math.radians(77), 0.262), ring(s * math.radians(82), 0.25), ring(s * math.radians(83), 0.236)], [0.002, 0.0046, 0.002], seg=7, per=3)), LINE, "head", fuse=False, surface="skin")
+        p = ring(s * 0.16, 0.272); b.add(f"nostril{s}", ell(p, (0.0076, 0.0045, 0.0052), sub=2), LINE, "head", fuse=False, surface="skin")
 
 
-LID = [(-1.0, 0.32), (-0.5, 0.4), (0.1, 0.42), (0.95, 0.34), (0.92, -0.1), (0.6, -0.55), (0.1, -0.74), (-0.45, -0.62), (-0.88, -0.2)]
+LID = [(-1.0, 0.34), (-0.5, 0.40), (0.1, 0.40), (0.95, 0.30), (0.92, -0.1), (0.6, -0.55), (0.1, -0.74), (-0.45, -0.62), (-0.88, -0.2)]
 
 
 def clodkaiser(src, out):
     k = Kit(src, coat="skin"); b = Bird(k)
     add_body(b); add_crust(b); paints(b); tree = add_marks(b); add_crown(b, tree); add_face(b, tree)
-    build_worn(b, ("spot", "tspot"), voxel=0.0064, smooth=4, band=0.008, wband=0.05)
-    a = 0.60; d = np.array([math.sin(a), -math.cos(a), 0.0]); o = np.array([0, HEAD_C[1] + 0.02, 0.302]); q, m, *_ = tree.ray_cast(tuple(o + d * 0.4), tuple(-d))
+    ob = build_worn(b, ("spot", "tspot"), voxel=0.0067, smooth=6, band=0.008, wband=0.05); ease(ob, {"tail": 0.5})                # its end lies on the ground: the tail follows its bone by half
+    a = 0.62; d = np.array([math.sin(a), -math.cos(a), 0.0]); o = np.array([0, HEAD_C[1] + 0.02, 0.302]); q, m, *_ = tree.ray_cast(tuple(o + d * 0.4), tuple(-d))
     n = unit(*(np.array(m) * 0.6 + np.array([0.42, -0.8, 0.12])))
 
-    eyes_of(b, tree, np.array(q), n, (0.031, 0.0215), LID, [(None, "#CFC5B4", None), (oval(0.7, 0.95, (-0.08, -0.05), n=22), INK, None), (oval(0.17, 0.2, (-0.32, 0.1), n=14), "#FFFFFF", None)], INK, brow=(0.12, 0.36), line=0.27, fine=0.008, rim=1.2)
+    eyes_of(b, tree, np.array(q), n, (0.0255, 0.0168), LID, [(None, INK, None), (oval(0.27, 0.32, (-0.10, 0.08), n=16), "#FFFFFF", None)], INK, brow=(0.12, 0.36), line=0.27, fine=0.008, rim=1.2)
     k.export(out)
 
 

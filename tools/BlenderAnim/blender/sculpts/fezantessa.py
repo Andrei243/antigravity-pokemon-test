@@ -27,6 +27,8 @@ ease = sibling("aurelias").ease
 
 SLATE, SLATEDK, SLATELT = "#2B3237", "#1C2125", "#3C464C"
 GREEN, GREENDK, GREENLT = "#54BC5C", "#2F8444", "#86E67E"
+CREST, CRESTDK, CRESTLT, CRESTEYE = "#6CC84E", "#3F9A3C", "#A2F07E", "#8CF27C"                   # her crown's green, another than her neck's: gold against white in her shiny
+THROAT = "#882C66"
 MASK, ROSE, ROSELT, BEAK, BEAKDK = "#35255A", "#9A2E84", "#C04CA8", "#7E6C8A", "#4A3E56"
 VIOLET, VIOLETLT, INDIGO, WROSE, WROSEDK = "#5F3690", "#8650B8", "#35206C", "#983C90", "#74285F"
 RUFF, RUFFLT, RUFFTIP = "#1E1830", "#352852", "#35594A"
@@ -56,20 +58,36 @@ def eye_mark(b, name, at, a, c, bone, deep=0.0, mirror=False):
 
 
 # ==== the body and neck ========================================================================================================
-G = 1.42
+G, RAISE = 1.34, 31                                                                              # her head is made a third larger, and carried so many pixels higher, on a long neck
 NT = px(568, 172)
-hx = lambda X, Y, x=0.0: NT + (px(X, Y, x) - NT) * G
+hx = lambda X, Y, x=0.0: NT + (px(X, Y, x) - NT) * G + np.array([0, 0, RAISE * K])
+NECK = [(562, 288), (541, 254), (540, 222), (551, 190), (562, 160)]                             # the neck's line up to the head
+
+
+def root(ob, z0, z1):
+    """The neck's foot stays with the breast and gives way to the neck's bone from z0 up to z1, so that nothing of it is torn out of the ruff as it bends."""
+    N, B = ob.vertex_groups["neck"], ob.vertex_groups["body"]
+    for v in ob.data.vertices:
+        for q in list(v.groups):
+            if q.group == N.index and q.weight > 0:
+                w, t = q.weight, float(smoothstep(z0, z1, v.co.z))
+                if t < 1:
+                    N.add([v.index], w * t, "REPLACE"); B.add([v.index], w * (1 - t), "ADD")
 
 
 def add_body(b):
     b.add("trunk", tube([px(552, 300), px(585, 335), px(625, 380), px(660, 430)], [0.098, 0.126, 0.12, 0.072], seg=26), SLATE, "body"); b.add("breast", ell(px(556, 312), (0.1, 0.092, 0.11), rot=(-20, 0, 0)), SLATE, "body"); b.add("rump", ell(px(672, 430), (0.066, 0.07, 0.06)), SLATE, "tail")
-    b.add("neck", tube([px(560, 285), px(540, 250), px(545, 222), px(560, 196), hx(568, 172), hx(566, 152)], [0.078, 0.058, 0.046, 0.043, 0.046, 0.05], seg=22), GREEN, "neck")
+    b.add("neck", tube([px(*p) for p in NECK] + [hx(566, 168), hx(566, 152)], [0.078, 0.056, 0.0425, 0.0375, 0.038, 0.043, 0.05], seg=22), GREEN, "neck")
     b.add("skull", ell(hx(556, 145), np.array([0.041, 0.05, 0.043]) * G), GREEN, "head"); b.add("face", ell(hx(538, 151), np.array([0.033, 0.036, 0.03]) * G), GREEN, "head")
-    b.paint(lambda P: 0.6 * smoothstep(-0.02, 0.05, P[:, 1] - np.interp(P[:, 2], [0.72, 0.8, 0.9, 1.0], [-0.11, -0.105, -0.075, -0.08])), GREENDK, on=["neck", "skull"]); b.paint(lambda P: inside(P[:, 2] - 0.705, 0.012), SLATE, on=["neck", "breast"])
+    zs = [px(*p)[2] for p in NECK] + [hx(0, 168)[2], hx(0, 150)[2]]; yc = lambda z: np.interp(z, zs, [px(*p)[1] for p in NECK] + [hx(566, 0)[1], hx(552, 0)[1]])
+    b.paint(lambda P: 0.6 * smoothstep(-0.02, 0.05, P[:, 1] - yc(P[:, 2])), GREENDK, on=["neck", "skull"]); b.paint(lambda P: inside(P[:, 2] - 0.725 - 0.075 * smoothstep(0.034, 0.056, np.hypot(P[:, 0], np.maximum(P[:, 1] - yc(P[:, 2]), 0))), 0.008), SLATE, on=["neck", "breast"])
     # the rose of its throat, running down the front of the neck to a point; the violet of its brow between the two masks
-    yc = lambda z: np.interp(z, [px(0, 250)[2], px(0, 222)[2], px(0, 196)[2], hx(0, 172)[2], hx(0, 150)[2]], [px(540, 0)[1], px(545, 0)[1], px(560, 0)[1], hx(568, 0)[1], hx(552, 0)[1]])
-    b.paint(lambda P: inside(np.degrees(np.arctan2(np.abs(P[:, 0]), yc(P[:, 2]) - P[:, 1])) - np.interp(P[:, 2], [px(0, 226)[2], px(0, 204)[2], hx(0, 180)[2], hx(0, 160)[2]], [-8, 34, 72, 92]) + 9 * tri(P[:, 2] * 26), 5) * inside(P[:, 2] - hx(0, 152)[2], 0.004), ROSE, on=["neck", "face", "skull"])
+    b.paint(lambda P: inside(np.abs(P[:, 0]) - np.interp(P[:, 2], [px(0, 178)[2], px(0, 168)[2], hx(0, 172)[2], hx(0, 160)[2]], [-0.008, 0.004, 0.034, 0.06]), 0.006) * inside(P[:, 1] - yc(P[:, 2]) + 0.004, 0.006) * inside(P[:, 2] - hx(0, 152)[2], 0.004), THROAT, on=["neck", "face", "skull"])
     b.paint(lambda P: inside(P[:, 1] - hx(549, 0)[1] - 0.25 * (P[:, 2] - hx(0, 140)[2]), 0.004) * inside(hx(0, 156)[2] - P[:, 2], 0.004), MASK, on=["skull", "face"])
+    b.paint(lambda P: inside(hx(0, 137)[2] - P[:, 2], 0.004) * inside(P[:, 1] - hx(566, 0)[1], 0.006), CREST, on=["skull", "face"])
+    def bare(P):
+        return inside(np.abs(P[:, 0]) - np.interp(P[:, 2], [0.682, 0.692, 0.727, 0.742], [-0.01, 0.0, 0.044, 0.05]), 0.006) * inside(P[:, 2] - 0.745, 0.004) * inside(P[:, 1] + 0.06, 0.006)
+    b.paint(bare, GREEN, on=["neck", "breast", "trunk"])
     b.add("thigh", tube([px(622, 408, 0.066), px(626, 452, 0.076), px(634, 502, 0.078), px(638, 530, 0.078)], [0.072, 0.056, 0.039, 0.031], seg=20), SLATE, "leg{s}", mirror=True); b.paint(lambda P: 0.4 * smoothstep(0.02, 0.1, P[:, 1]), SLATEDK, on=["trunk", "thigh", "rump"])
 
 
@@ -94,17 +112,17 @@ def add_ruff(b, tree):
             for i in range(count):
                 a = math.radians(a0 + (a1 - a0) * (i + off) / max(count - 1, 1)); o = np.array([s * math.sin(a), -math.cos(a), 0]); q = B + o * (r0, r0 * 1.05, 0) + np.array([0, 0, lift - 0.02 * math.cos(a)]); d = unit(*(o * (1, 0.85, 1) + np.array([0, 0, up(a)]))); l = L * (0.88 + 0.16 * math.sin(i * 2.4 + 1) + 0.12 * (a > 1.9)); n = unit(*(np.array([0, 0, 1.0]) * 0.85 - o * up(a))); n = -n if n[1] > 0.2 else n
                 plumed(b, f"{tag}{i}{'R' if s > 0 else 'L'}", [q - d * 0.01, q + d * l * 0.4 - n * l * bow * 0.3, q + d * l * 0.75 - n * l * bow * 0.1, q + d * l + n * l * bow * 0.6], w, n, stops[i % len(stops)], "body", tilt=8 * s, n=10, thick=0.013)
-    ring("fanback", 9, 46, 178, lambda a: 1.05 + 0.12 * (a > 2.0), 0.052, 0.225, 0.052, (dk, st), 0.0, 0.0)
-    ring("fan", 8, 52, 172, lambda a: 0.86, 0.056, 0.2, 0.05, (st, ln, st), 0.3, -0.004)
-    ring("low", 8, 34, 176, lambda a: 0.34, 0.06, 0.165, 0.05, (ln, st), 0.1, -0.012, 0.2)
-    ring("fall", 7, 26, 170, lambda a: -0.22, 0.066, 0.13, 0.048, (st, ln), 0.0, -0.022, 0.22)
+    ring("fanback", 8, 76, 178, lambda a: 1.05 + 0.12 * (a > 2.0), 0.052, 0.225, 0.058, (dk, st), 0.0, 0.0)
+    ring("fan", 7, 82, 172, lambda a: 0.86, 0.056, 0.2, 0.055, (st, ln, st), 0.3, -0.004)
+    ring("low", 7, 62, 176, lambda a: 0.34, 0.06, 0.165, 0.05, (ln, st), 0.1, -0.012, 0.2)
+    ring("fall", 7, 36, 170, lambda a: -0.22, 0.066, 0.13, 0.048, (st, ln), 0.0, -0.022, 0.22)
     # the bib: rows laid down the breast to a point
-    for r, (z, n, A, L, w) in enumerate(((0.565, 1, 0, 0.115, 0.06), (0.6, 3, 24, 0.115, 0.056), (0.635, 5, 44, 0.115, 0.052), (0.67, 6, 56, 0.11, 0.05), (0.7, 5, 42, 0.1, 0.048))):
+    for r, (z, n, A, L, w) in enumerate(((0.57, 1, 0, 0.115, 0.06), (0.61, 3, 24, 0.118, 0.056), (0.652, 5, 44, 0.12, 0.052), (0.694, 6, 56, 0.115, 0.05), (0.728, 5, 42, 0.105, 0.048))):
         for i in range(n):
             a = -A + 2 * A * i / max(n - 1, 1); p, m = cast(tree, a, z, -0.08)
-            if p is None:
+            if p is None or (r == 4 and abs(a) < 16) or (r == 3 and abs(a) < 14):              # left open: her throat shows down to a point
                 continue
-            d = np.array([0.22 * math.sin(math.radians(a)), 0, -1.0]); d = unit(*(d - m * (d @ m))); plumed(b, f"bib{r}{i}", [p - d * 0.03 + m * 0.004, p + d * L * 0.3 + m * 0.013, p + d * L * 0.7 + m * 0.014, p + d * L + m * 0.024], w, m, (st, ln, dk)[(i + r) % 3], "body", n=8, thick=0.012)
+            d = np.array([0.22 * math.sin(math.radians(a)) if r < 3 else np.sign(a) * (0, 0, 0, -0.22, -0.5)[r], 0, -1.0]); d = unit(*(d - m * (d @ m))); plumed(b, f"bib{r}{i}", [p - d * 0.03 + m * 0.004, p + d * L * 0.3 + m * 0.013, p + d * L * 0.7 + m * 0.014, p + d * L + m * 0.024], w, m, (st, ln, dk)[(i + r) % 3], "body", n=8, thick=0.012)
 
 
 # ==== the wings ================================================================================================================
@@ -191,8 +209,8 @@ def add_face(b, tree):
                 P.append(np.array(q[0]) + np.array(q[1]) * h)
             return np.array(P)
         O = lambda P: [(hx(X, Y)[1], hx(X, Y)[2]) for X, Y in P]
-        b.add(f"mask{s}", cutout(at, O([(515, 150), (517, 136), (523, 125), (533, 117), (548, 115), (565, 119), (560, 133), (568, 137), (560, 152), (548, 162), (530, 165), (519, 161)]), 0.0026, 0.008, 0.014), MASK, "head", **kw)
-        b.add(f"rose{s}", cutout(at, O([(519, 152), (522, 140), (531, 130), (546, 124), (560, 122), (555, 136), (547, 147), (532, 152)]), 0.0046, 0.008, 0.014), ROSE, "head", **kw)
+        b.add(f"mask{s}", cutout(at, O([(515, 150), (517, 138), (523, 128), (533, 122), (548, 120), (564, 122), (560, 133), (568, 137), (560, 152), (548, 162), (530, 165), (519, 161)]), 0.0026, 0.008, 0.014), MASK, "head", **kw)
+        b.add(f"rose{s}", cutout(at, O([(519, 152), (522, 141), (531, 132), (546, 127), (560, 126), (555, 137), (547, 147), (532, 152)]), 0.0046, 0.008, 0.014), ROSE, "head", **kw)
 
         b.add(f"band{s}", cutout(at, O([(520, 154), (532, 155), (547, 151), (557, 142), (570, 137), (563, 153), (549, 163), (530, 166), (521, 162)]), 0.0048, 0.008, 0.014), MASK, "head", **kw)
     P = [hx(527, 146), hx(514, 149), hx(503, 160), hx(498, 180)]; V, F = tube(P, np.array([0.0275, 0.0205, 0.0128, 0.0012]) * G, seg=16, per=6); t = np.clip((P[0][1] - V[:, 1]) / (P[0][1] - P[-1][1]), 0, 1); b.add("bill", outward((V * (0.82, 1, 1), F)), None, "head", tint=ramp(t, [(0, "#8E7C9A"), (0.6, BEAK), (1, BEAKDK)]), fuse=False, surface="shell")
@@ -203,12 +221,12 @@ def add_face(b, tree):
 
 def add_crest(b):
     """A crown of green feathers, a dark point with a green spot to each, broad to the front camera; dark ones at its foot."""
-    c = hx(560, 123); ex_ = unit(0.88, 0.48, 0); up = unit(0.0, 0.1, 1); f = unit(0.45, -0.88, 0.12); st = [(0, GREENDK), (0.25, GREEN), (0.5, GREENLT), (0.62, GREEN), (0.68, "#25382F"), (0.8, SLATE), (1, SLATEDK)]
-    for i, (a, L, back) in enumerate(((-62, 0.105, 0.0), (-38, 0.135, 0.006), (-14, 0.165, -0.004), (8, 0.2, 0.006), (32, 0.16, -0.004), (54, 0.145, 0.006), (78, 0.12, 0.0))):
-        w = math.radians(a); d = unit(*(ex_ * math.sin(w) * 1.05 + up * math.cos(w))); o = c + ex_ * 0.028 * math.sin(w) - f * back; P = plumed(b, f"crest{i}", [o, o + d * L * 0.4, o + d * L * 0.75 + ex_ * 0.004, o + d * L + ex_ * 0.012 * (1 if a >= 0 else -1)], 0.034 + 0.01 * (L > 0.15), f, st, "head", n=16, thick=0.014, shape=(0.3, 0.7, 0.95, 1.0, 0.6, 0.02), dark=0.8)
+    c = hx(560, 123); ex_ = unit(0.88, 0.48, 0); up = unit(0.0, 0.1, 1); f = unit(0.45, -0.88, 0.12); st = [(0, CRESTDK), (0.25, CREST), (0.5, CRESTLT), (0.62, CREST), (0.68, "#25382F"), (0.8, SLATE), (1, SLATEDK)]
+    for i, (a, L, back) in enumerate(((-62, 0.09, 0.0), (-38, 0.115, 0.006), (-14, 0.138, -0.004), (8, 0.165, 0.006), (32, 0.135, -0.004), (54, 0.12, 0.006), (78, 0.1, 0.0))):
+        w = math.radians(a); d = unit(*(ex_ * math.sin(w) * 1.05 + up * math.cos(w))); o = c + ex_ * 0.028 * math.sin(w) - f * back; P = plumed(b, f"crest{i}", [o, o + d * L * 0.4, o + d * L * 0.75 + ex_ * 0.004, o + d * L + ex_ * 0.012 * (1 if a >= 0 else -1)], 0.034 + 0.008 * (L > 0.13), f, st, "head", n=16, thick=0.014, shape=(0.3, 0.7, 0.95, 1.0, 0.6, 0.02), dark=0.8)
         p = o + d * L * 0.74 + ex_ * 0.004; x = unit(*np.cross(d, f)); m = unit(*np.cross(x, d)); m = m if m @ f > 0 else -m
         for sg in (1, -1):
-            at = lambda u, v, l, p=p, x=x, d=d, m=m, sg=sg: p + np.asarray(u)[:, None] * x + np.asarray(v)[:, None] * d + np.asarray(l)[:, None] * m * sg; b.add(f"spot{i}{sg}", cutout(at, [(0.0075 * math.cos(q), 0.0135 * math.sin(q)) for q in np.linspace(0, 6.283, 12, endpoint=False)], 0.0095, 0.006, 1.0), EYEGREEN, "head", fuse=False, glow=GLOW, surface="fur")
+            at = lambda u, v, l, p=p, x=x, d=d, m=m, sg=sg: p + np.asarray(u)[:, None] * x + np.asarray(v)[:, None] * d + np.asarray(l)[:, None] * m * sg; b.add(f"spot{i}{sg}", cutout(at, [(0.0075 * math.cos(q), 0.0135 * math.sin(q)) for q in np.linspace(0, 6.283, 12, endpoint=False)], 0.0095, 0.006, 1.0), CRESTEYE, "head", fuse=False, glow=GLOW, surface="fur")
     for i, a in enumerate((-80, -50, -22, 4, 28, 52, 80, 105)):
         w = math.radians(a); d = unit(*(ex_ * math.sin(w) * 1.1 + up * math.cos(w) + f * 0.22)); o = c + ex_ * 0.024 * math.sin(w) + f * 0.012 - up * 0.004; plumed(b, f"foot{i}", [o - d * 0.01, o + d * 0.03, o + d * 0.068], 0.034, f, [(0, SLATEDK), (0.7, SLATE), (1, "#2E4A40")], "head", n=7, thick=0.013)
 
@@ -219,7 +237,7 @@ EYE = [(-1.05, -0.42), (-0.5, 0.22), (0.1, 0.62), (0.65, 0.78), (1.15, 0.9), (0.
 def fezantessa(src, out):
     k = Kit(src, coat="fur"); b = Bird(k); add_body(b); head = sibling("abyssaurus").only(b, ("skull", "face", "neck"), 0.0055); trunk = sibling("abyssaurus").only(b, ("trunk", "breast", "neck"), 0.0085)
     add_face(b, head); add_crest(b); add_legs(b); add_ruff(b, trunk); add_wings(b); add_train(b)
-    ob = b.build(voxel=0.0088, smooth=4, band=0.006, wband=0.06); ease(ob, {"wing": 0.3, "tail": 0.55})
+    ob = b.build(voxel=0.0076, smooth=5, band=0.006, wband=0.06); ease(ob, {"wing": 0.3, "tail": 0.55}); root(ob, 0.70, 0.86)
     p = hx(535, 139.5, 0.0) + np.array([0.036 * G, 0, 0]); iris = lambda u, v: ramp(0.5 - 0.5 * v, [(0, "#22143E"), (0.45, "#4A2A8A"), (1, "#A87CF0")])
     eyes_of(b, head, p, (0.9, -0.42, 0.08), (0.0285 * G, 0.0165 * G), EYE, [(None, "#CFBCEC", None), (oval(0.6, 0.98, (0.08, 0.02), n=20), iris, None), (oval(0.24, 0.5, (0.08, 0.04), n=12), "#150C28", None), (oval(0.17, 0.26, (-0.14, 0.24), n=12), "#FFFFFF", None)], INK, brow=(0.12, 0.5), line=0.36, fine=0.011, rim=1.24, base=0.0045)
     k.export(out)

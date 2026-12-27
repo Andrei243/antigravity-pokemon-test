@@ -22,6 +22,7 @@ CRUST = [(0, "#D9953F"), (0.22, "#CB7A2C"), (0.45, "#A84A1A"), (0.8, "#9A3E16"),
 GLINT, SEED = "#F2C27A", "#F4DFAE"
 DOUGH = ("#B98547", "#E6BC79", "#F6DDA8")
 NOSE, INK = "#4A2A20", "#38180F"
+IRIS = ("#A8784A", "#855226", "#5E3410")                                                 # a warm brown, lit from below; clear of the coat and the crust, which turn another way in its shiny
 
 AB, BIG = np.array([0, -0.095, 0.235]), 1.19                                             # the head is made larger about the neck
 H = lambda p: AB + (np.asarray(p, float) - AB) * BIG
@@ -30,34 +31,34 @@ H = lambda p: AB + (np.asarray(p, float) - AB) * BIG
 # ==== the hound ================================================================================================================
 def add_body(b):
     A = lambda n, c, r, bone="body", **kw: b.add(n, ell(c, r, **kw), COAT, bone)
-    A("barrel", (0, 0.055, 0.146), (0.077, 0.170, 0.076)); A("chest", (0, -0.075, 0.150), (0.080, 0.078, 0.084)); A("rump", (0, 0.165, 0.150), (0.078, 0.076, 0.078))
-    b.add("neck", tube([(0, -0.066, 0.190), (0, -0.092, 0.262)], [0.062, 0.056]), COAT, "head")
-    A("skull", H((0, -0.106, 0.302)), np.array((0.064, 0.063, 0.060)) * BIG, "head"); A("cheek", H((0, -0.128, 0.270)), np.array((0.053, 0.050, 0.036)) * BIG, "head")
-    b.add("muzzle", tube([H(p) for p in ((0, -0.145, 0.282), (0, -0.190, 0.264), (0, -0.226, 0.254))], np.array([0.044, 0.0345, 0.0265]) * BIG), COAT, "head")
-    for nm, y, bone, c, r in (("leg", -0.080, "leg{s}", (0.054, -0.078, 0.112), (0.036, 0.046, 0.056)), ("hind", 0.188, "hind{s}", (0.054, 0.172, 0.118), (0.040, 0.058, 0.062))):
+    A("barrel", (0, 0.055, 0.146), (0.091, 0.172, 0.082)); A("chest", (0, -0.075, 0.149), (0.094, 0.084, 0.089)); A("rump", (0, 0.165, 0.149), (0.091, 0.080, 0.083))
+    b.add("neck", tube([(0, -0.066, 0.190), (0, -0.092, 0.262)], [0.070, 0.066]), COAT, "head")
+    A("skull", H((0, -0.106, 0.302)), np.array((0.070, 0.064, 0.060)) * BIG, "head"); A("cheek", H((0, -0.130, 0.268)), np.array((0.064, 0.052, 0.040)) * BIG, "head")
+    b.add("muzzle", tube([H(p) for p in ((0, -0.145, 0.276), (0, -0.182, 0.264), (0, -0.212, 0.257))], np.array([0.050, 0.0425, 0.0345]) * BIG), COAT, "head")
+    for nm, y, bone, c, r in (("leg", -0.080, "leg{s}", (0.062, -0.078, 0.112), (0.042, 0.050, 0.058)), ("hind", 0.188, "hind{s}", (0.062, 0.172, 0.118), (0.045, 0.062, 0.064))):
         b.add(nm + "top", ell(c, r), COAT, bone, mirror=True)
-        P = [(0.058, y, 0.095), (0.060, y - 0.004, 0.030)] if nm == "leg" else [(0.058, y - 0.006, 0.095), (0.061, y + 0.014, 0.062), (0.061, y + 0.004, 0.030)]
-        b.add(nm, tube(P, [0.034, 0.030] if nm == "leg" else [0.038, 0.030, 0.029]), COAT, bone, mirror=True)
-        b.add(nm + "paw", ell((0.061, y - 0.017, 0.0175), (0.033, 0.041, 0.0185)), COAT, bone, mirror=True)
+        P = [(0.066, y, 0.095), (0.067, y - 0.004, 0.032)] if nm == "leg" else [(0.066, y - 0.006, 0.095), (0.068, y + 0.014, 0.062), (0.068, y + 0.004, 0.032)]
+        b.add(nm, tube(P, [0.039, 0.0345] if nm == "leg" else [0.043, 0.0345, 0.0335]), COAT, bone, mirror=True)
+        b.add(nm + "paw", ell((0.068, y - 0.017, 0.0185), (0.0375, 0.044, 0.0200)), COAT, bone, mirror=True)
         for i, x in enumerate((-0.018, 0.0, 0.018)):
-            b.add(f"{nm}toe{i}", ell((0.061 + x, y - 0.046 + abs(x) * 0.35, 0.0135), (0.0118, 0.0155, 0.0135), sub=3), COAT, bone, mirror=True)
+            b.add(f"{nm}toe{i}", ell((0.068 + x * 1.14, y - 0.049 + abs(x) * 0.35, 0.0145), (0.0134, 0.0165, 0.0145), sub=3), COAT, bone, mirror=True)
 
 
 def paints(b):
     top = lambda P: 0.092 + 0.016 * np.abs(np.sin((P[:, 1] + 0.02) * math.pi / 0.082)) * (P[:, 1] > -0.05)
     b.paint(lambda P: inside(P[:, 2] - top(P), 0.003) * inside(P[:, 1] - 0.135, 0.004) * inside(-0.055 - P[:, 1], 0.004), CREAM, on=["barrel", "chest", "rump"])
-    b.paint(lambda P: inside(((P[:, 0]) / (0.056 + 0.003 * np.sin(P[:, 2] * 160))) ** 2 + ((P[:, 2] - 0.145) / 0.105) ** 2 - 1, 0.05) * inside(P[:, 1] + 0.075, 0.004), CREAM, on=["barrel", "chest", "neck"])
+    b.paint(lambda P: inside(((P[:, 0]) / (0.066 + 0.003 * np.sin(P[:, 2] * 160))) ** 2 + ((P[:, 2] - 0.145) / 0.105) ** 2 - 1, 0.05) * inside(P[:, 1] + 0.075, 0.004), CREAM, on=["barrel", "chest", "neck"])
     b.paint(lambda P: inside(P[:, 2] - 0.043 - 0.005 * np.sin(P[:, 0] * 130 + P[:, 1] * 80), 0.0025) * (np.abs(P[:, 0]) > 0.02), CREAM, on=["leg", "hind"])
     b.paint(lambda P: inside(P[:, 2] - 0.115 + 1.6 * np.maximum(np.abs(P[:, 1] - 0.222) - 0.012, 0), 0.003) * inside(0.205 - P[:, 1], 0.004), CREAM, on=["hind"])
     def cleft(P):
-        x = np.abs(np.abs(P[:, 0]) - 0.061); return 0.75 * inside(np.abs(x - 0.0095) - 0.0011, 0.0014) * inside(P[:, 2] - 0.022, 0.003) * (((P[:, 1] < -0.118) | ((P[:, 1] > 0) & (P[:, 1] < 0.150))))
+        x = np.abs(np.abs(P[:, 0]) - 0.068); return 0.75 * inside(np.abs(x - 0.0106) - 0.0011, 0.0014) * inside(P[:, 2] - 0.022, 0.003) * (((P[:, 1] < -0.118) | ((P[:, 1] > 0) & (P[:, 1] < 0.150))))
     b.paint(cleft, CREAMD, on=["leg", "hind"])
     # the face: cream from under the eyes to the throat, up over the lips to the nose
     def low(P):
         q = AB + (P - AB) / BIG; y = q[:, 1]
-        line = np.interp(y, [-0.24, -0.205, -0.170, -0.140, -0.110, -0.085], [0.252, 0.262, 0.274, 0.276, 0.262, 0.225]); return inside(q[:, 2] - line, 0.0034) * inside(y + 0.082, 0.004)
+        line = np.interp(y, [-0.24, -0.205, -0.170, -0.140, -0.110, -0.085], [0.285, 0.2845, 0.2835, 0.2815, 0.270, 0.232]); bridge = 0.0125 + 0.30 * np.clip(y + 0.215, 0, 0.1); return inside(q[:, 2] - line, 0.0034) * inside(y + 0.082, 0.004) * np.maximum(inside(bridge - np.abs(q[:, 0]), 0.0034), inside(q[:, 2] - 0.268, 0.004))
     b.paint(low, CREAM, on=["skull", "cheek", "muzzle", "neck"])
-    b.paint(lambda P: inside(P[:, 1] + 0.110, 0.005) * inside(np.abs(P[:, 0]) - 0.052, 0.004) * inside(P[:, 2] - 0.275, 0.004), CREAM, on=["neck"])
+    b.paint(lambda P: inside(P[:, 1] + 0.110, 0.005) * inside(np.abs(P[:, 0]) - 0.058, 0.004) * inside(P[:, 2] - 0.275, 0.004), CREAM, on=["neck"])
 
 
 # ==== the braid ================================================================================================================
@@ -79,15 +80,15 @@ def add_braid(b):
     for i in range(5):
         y = -0.060 + 0.0595 * i; k = [1.0, 1.06, 1.06, 1.0, 0.92][i]
         for s in (1, -1):
-            bun(b, f"plait{i}{'RL'[s < 0]}", (s * 0.057, y + 0.016, 0.185 - 0.001 * i), (s * 0.52, 0.50, -0.72), (s * 0.80, -0.24, 0.58), (0.064 * k, 0.0400 * k, 0.0300 * k), "body", glint=(-0.18, -0.30 * s), low=0.62, tone=1.0 - 0.04 * (i % 2))
+            bun(b, f"plait{i}{'RL'[s < 0]}", (s * 0.067, y + 0.016, 0.189 - 0.001 * i), (s * 0.52, 0.50, -0.72), (s * 0.80, -0.24, 0.58), (0.067 * k, 0.0405 * k, 0.0320 * k), "body", glint=(-0.18, -0.30 * s), low=0.62, tone=1.0 - 0.04 * (i % 2))
     for i in range(N):
         y = -0.044 + 0.049 * i; s = 1 if i % 2 else -1
-        bun(b, f"crown{i}", (0.004 * s, y + 0.008, 0.2245 - 0.0012 * i), (s * 0.80, 0.55, 0.0), (0, -0.12, 1), (0.041, 0.027, 0.0195), "body", score=True, tone=1.03)
+        bun(b, f"crown{i}", (0.004 * s, y + 0.008, 0.2315 - 0.0012 * i), (s * 0.80, 0.55, 0.0), (0, -0.12, 1), (0.047, 0.027, 0.0205), "body", score=True, tone=1.03)
 
 
 def add_collar(b):
     a = np.linspace(0, 2 * math.pi, 96, endpoint=False); fr = np.clip(np.cos(a), 0, 1)                          # 0 is ahead
-    x, y = 0.0845 * np.sin(a), -0.084 - 0.074 * np.cos(a) - 0.010 * fr ** 6; z = 0.194 - 0.036 * np.cos(a) - 0.026 * fr ** 5
+    x, y = 0.0955 * np.sin(a), -0.084 - 0.081 * np.cos(a) - 0.010 * fr ** 6; z = 0.194 - 0.036 * np.cos(a) - 0.026 * fr ** 5
     P = np.stack([x, y, z], 1); T, A, B = frames(P, closed=True); r = 0.0225 + 0.002 * np.cos(2 * a)
     for j in range(2):
         ph = 2 * math.pi * (6 * np.arange(96) / 96 + j / 2); L = P + (np.cos(ph)[:, None] * A + np.sin(ph)[:, None] * B) * (r * 0.50)[:, None]
@@ -99,7 +100,7 @@ def add_collar(b):
 def add_ears(b):
     rs = np.random.RandomState(29)
     for s, sd in ((1, "R"), (-1, "L")):
-        P = [H((s * x, y, z)) for x, y, z in ((0.026, -0.094, 0.343), (0.050, -0.099, 0.352), (0.072, -0.107, 0.340), (0.084, -0.115, 0.304), (0.086, -0.123, 0.264), (0.082, -0.128, 0.238))]
+        P = [H((s * x, y, z)) for x, y, z in ((0.030, -0.094, 0.343), (0.055, -0.099, 0.353), (0.079, -0.107, 0.341), (0.092, -0.115, 0.304), (0.095, -0.123, 0.264), (0.091, -0.128, 0.238))]
         n, m = 30, 28; L = spline(P, n=n); T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); W = unit(0.12 * s, -1, -0.05); W = W[None] - T * (T @ W)[:, None]; W /= np.linalg.norm(W, axis=1, keepdims=True); O = np.cross(T, W) * -s
         O *= np.sign((O @ np.array([s * 1.0, 0, 0.8])))[:, None]; t = np.linspace(0, 1, n); w = BIG * np.interp(t, [0, 0.12, 0.35, 0.6, 0.82, 0.94, 1], [0.022, 0.030, 0.037, 0.042, 0.038, 0.024, 0.003]); h = BIG * np.interp(t, [0, 0.2, 0.5, 0.9, 1], [0.010, 0.0125, 0.0125, 0.0100, 0.002])
         a = np.linspace(0, 2 * math.pi, m, endpoint=False); V, F = ex.solid(L[:, None] + W[:, None] * (np.cos(a)[None] * w[:, None])[..., None] + O[:, None] * (np.sin(a)[None] * h[:, None] - 0.10 * (np.cos(a)[None] ** 2) * w[:, None])[..., None])
@@ -134,28 +135,28 @@ def add_tail(b):
 
 
 # ==== the face =================================================================================================================
-EYE, EYEN = (0.0400, -0.162, 0.2985), unit(0.52, -0.84, 0.14)
-OUT = [(-1.0, -0.22), (-0.78, 0.36), (-0.30, 0.86), (0.28, 0.98), (0.78, 0.66), (1.0, 0.08), (0.80, -0.58), (0.30, -0.94), (-0.34, -0.92), (-0.80, -0.62)]
+EYE, EYEN = (0.0415, -0.162, 0.3005), unit(0.50, -0.85, 0.14)
+OUT = [(-1.0, -0.22), (-0.78, 0.36), (-0.30, 0.76), (0.28, 0.80), (0.80, 0.42), (1.06, -0.06), (0.80, -0.58), (0.30, -0.94), (-0.34, -0.92), (-0.80, -0.62)]
 
 
 def add_face(b, tree):
-    V, F = ell(H((0, -0.247, 0.2640)), np.array((0.0165, 0.0125, 0.0125)) * BIG, sub=3); b.add("nose", (V, F), None, "head", tint=ex.lit(V, F, ("#2C1712", NOSE, "#8E5E4C")), fuse=False, surface="skin")
+    V, F = ell(H((0, -0.2425, 0.2735)), np.array((0.0205, 0.0140, 0.0140)) * BIG, sub=3); b.add("nose", (V, F), None, "head", tint=ex.lit(V, F, ("#2C1712", NOSE, "#8E5E4C")), fuse=False, surface="skin")
     for s, sd in ((1, "R"), (-1, "L")):
         P = []
-        for y, z in ((-0.236, 0.2440), (-0.212, 0.2390), (-0.186, 0.2425), (-0.166, 0.2530)):                    # a small smile, up into the cheek
+        for y, z in ((-0.232, 0.2435), (-0.212, 0.2385), (-0.194, 0.2415), (-0.179, 0.2500)):                    # a small smile, up into the cheek
             o = Vector(H((s * 0.2, y, z))); q = tree.ray_cast(o, Vector((-s, 0, 0))); P.append(np.array(q[0]) + np.array(q[1]) * 0.0004)
-        P = [H((0, -0.2515, 0.2415))] + P; b.add("smile" + sd, outward(tube(P, [0.0022, 0.0028, 0.0030, 0.0030, 0.0036], seg=8, per=5)), INK, "head", fuse=False, surface="skin")
-        f = so.Face(tree, H((0.0275, -0.155, 0.3350)), unit(0.38, -0.80, 0.48), s); b.add("brow" + sd, cutout(f.at, so.oval(0.0105, 0.0070), 0.0016, 0.005, 0.007), CREAM, "head", fuse=False, surface="skin")
+        P = [H((0, -0.2478, 0.2470))] + P; b.add("smile" + sd, outward(tube(P, [0.0022, 0.0028, 0.0030, 0.0030, 0.0036], seg=8, per=5)), INK, "head", fuse=False, surface="skin")
+        f = so.Face(tree, H((0.0290, -0.155, 0.3350)), unit(0.38, -0.80, 0.48), s); b.add("brow" + sd, cutout(f.at, so.oval(0.0105, 0.0070), 0.0016, 0.005, 0.007), CREAM, "head", fuse=False, surface="skin")
 
 
 def add_eyes(b, tree):
-    a, h = 0.0205, 0.0215; E = [so.Face(tree, H(EYE), EYEN, s) for s in (1, -1)]
+    a, h = 0.0200, 0.0178; E = [so.Face(tree, H(EYE), EYEN, s) for s in (1, -1)]
     big = lambda O, m: [(u * a * m, v * h * m) for u, v in spline([(*q, 0) for q in O], per=4, closed=True)[:, :2]]
     ring = lambda x, y, r, q: [(x * a + r * a * math.cos(t), y * h + q * h * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 22, endpoint=False)]
     def lay(state):
         for f, s in zip(E, (1, -1)):
-            own = big(OUT, 0.985); iris = lambda u, v: ramp(v / h, [(-0.8, "#F2A08C"), (-0.2, "#D9685E"), (0.5, "#8C3230")])
-            L = [(big(OUT, 1.14), INK, None, 0.0018), (big(OUT, 1.0), "#FFF6EA", None, 0.0030), (ex.within(ring(-0.05, -0.04, 0.80, 0.93), own), iris, None, 0.0040), (ex.within(ring(-0.05, 0.02, 0.40, 0.50), own), "#34100F", None, 0.0050), (ex.within(ring(-0.06 + 0.24 * s, 0.38, 0.22, 0.24), own), "#FFFFFF", None, 0.0060)]
+            own = big(OUT, 0.985); iris = lambda u, v: ramp(v / h, [(-0.6, IRIS[0]), (0.0, IRIS[1]), (0.5, IRIS[2])])
+            L = [([(u * 1.09, v * 1.05 + h * 0.13 * (v > 0) + h * 0.05) for u, v in big(OUT, 1.0)], INK, None, 0.0018), (big(OUT, 1.0), "#FFF6EA", None, 0.0030), (ex.within(ring(-0.20, -0.04, 0.74, 1.12), own), iris, None, 0.0040), (ex.within(ring(-0.20, 0.12, 0.45, 0.62), own), "#34100F", None, 0.0050), (ex.within(ring(-0.20 + 0.20 * s, 0.36, 0.20, 0.24), own), "#FFFFFF", None, 0.0060)]
             so.eye(b, f, "eye" + "LR"[s > 0], state, L, (a, h), INK, brow=(0.25, 0.45), line=0.30, fine=0.007)
     states(b, lay)
 
