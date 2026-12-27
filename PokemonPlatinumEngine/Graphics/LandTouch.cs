@@ -20,7 +20,7 @@ internal enum LandMarkKind
     Burnt, Soaked, Frosted, Shadow
 }
 
-/// <summary>Something solid thrown up or let fall by a move, where it is at a moment, in the world: a stone of three shapes, a splinter of ice, a clod, a husk.</summary>
+/// <summary>Something solid thrown up or let fall by a move, where it is at a moment, in the world: a stone of three shapes, a clod, a splinter of ice, a husk, a clod of snow, one of sand.</summary>
 internal readonly record struct LandSolid(int Shape, Vector3 At, float Size, float Turn, float Tumble);
 
 /// <summary>
@@ -117,6 +117,8 @@ internal sealed class LandTouch
     private void Throw(int shape, Vector3 from, Vector3 hit, Vector3 roll, float lands, float falls, float size, int seed)
     {
         Room(solids, MostSolids);
+        // (a clod is of what it was torn out of)
+        if (shape == 3) shape = GroundAt(OnLand(hit)) switch { LandGround.Snow => 6, LandGround.Sand => 7, LandGround.Stone => 1, _ => 3 };
         solids.Add(new Flying(shape, frame.World(from), OnLand(hit), frame.Way(roll), lands, falls, size, Rand(seed, 1, 61) * MathF.Tau, seed));
     }
 

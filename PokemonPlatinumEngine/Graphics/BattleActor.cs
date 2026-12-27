@@ -325,7 +325,7 @@ internal sealed class BattleActor
                     float begins = act.Above ? 0f : MoveStaging.Crouch, u = (t - begins) / MathF.Max(0.01f, blow - begins);
                     float end = top * 0.55f, apex = 1.1f + frame.Length * 0.16f + me.Tall * 0.3f;
                     // (out of the sky it comes down from over its own place, and is seen only as it does)
-                    if (act.Above) At(ref body, over * (0.35f + 0.65f * u), end + 9f * (1f - u) * (1f - 0.4f * u));
+                    if (act.Above) At(ref body, over * (0.35f + 0.65f * u), end + 6.5f * (1f - u) * (1f - 0.4f * u));
                     else At(ref body, over * u, end * u + apex * 4f * u * (1f - u));
                     body.Airborne = true;
                     body.Leap = act.Above ? 0.55f + 0.4f * u : u;

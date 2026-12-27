@@ -102,8 +102,9 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
             (Yaw, Pitch) = Math.Abs(Yaw) + Math.Abs(Pitch) < 0.01 ? (0, 0) : (Yaw * left, Pitch * left);
         }
         var (kind, subject, cue) = What(m.Anim, m.Places, m.Choosing, m.HasTrainer, chosen);
-        // A body on its way has the camera with it, but for a critical hit's own punch (plan 50 · IP4)
-        if (!m.Choosing && kind is not (ShotKind.Critical or ShotKind.Punch or ShotKind.Faint or ShotKind.SendOut) && m.Actor?.Staged(m.Anim.Time) is { } act)
+        // A body on its way has the camera with it, but for a critical hit's own shot; the punch the stage gives its signature
+        // moves would cut it off just as it arrives (plan 50 · IP4)
+        if (!m.Choosing && kind is not (ShotKind.Critical or ShotKind.Faint or ShotKind.SendOut) && m.Actor?.Staged(m.Anim.Time) is { } act)
         {
             if (WithTheAct(act, m) is { } goes)
             {

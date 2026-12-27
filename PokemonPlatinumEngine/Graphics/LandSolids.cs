@@ -15,8 +15,8 @@ internal static class LandSolids
     private static Mesh[]? shapes;
     private static Material lit, depth;
 
-    /// <summary>How many shapes there are: three stones, a clod, a splinter of ice, a husk.</summary>
-    public const int Shapes = 6;
+    /// <summary>How many shapes there are: three stones, a clod, a splinter of ice, a husk, and a clod of snow and one of sand.</summary>
+    public const int Shapes = 8;
 
     public static void Draw(RenderContext context, List<LandSolid> things, CharacterPass pass)
     {
@@ -58,7 +58,8 @@ internal static class LandSolids
         shapes = new[]
         {
             Stone(1, new Color(146, 134, 118, 255)), Stone(2, new Color(126, 116, 104, 255)), Stone(3, new Color(160, 146, 124, 255)),
-            Stone(4, new Color(112, 78, 48, 255)), Stone(5, new Color(184, 224, 246, 255), 1.9f, 0.45f), Stone(6, new Color(128, 96, 44, 255), 1.15f, 0.12f)
+            Stone(4, new Color(112, 78, 48, 255)), Stone(5, new Color(184, 224, 246, 255), 1.9f, 0.45f), Stone(6, new Color(128, 96, 44, 255), 1.15f, 0.12f),
+            Stone(7, new Color(222, 230, 242, 255)), Stone(8, new Color(204, 176, 122, 255))
         };
         lit = RenderContext.MaterialFor(context.Shaders.World, SceneTextures.White);
         depth = RenderContext.MaterialFor(context.Shaders.Depth, SceneTextures.White);

@@ -137,7 +137,7 @@ partial class Harness
                 InPlaceWrongOnce(where, LandChecks.UnderTheGround(land.Frame, renderer.LandWorldFx));
                 InPlaceWrongOnce(where, LandChecks.TooMuch(renderer.LandWorldFx, renderer.LandQuads.Lying));
                 if (share is > 0.9f and < 1.1f) filmed = $"{land.Director.Kind} of {land.Director.Subject}";
-                if (share is > 0.92f and < 1.25f && !InThePicture(land)) outside++;
+                if (share is > 0.92f and < 1.25f && !InThePicture(land, land.Director.Subject)) outside++;
             }
             if (pictures && next < InPlaceMoments.Length && share >= InPlaceMoments[next]) { images.Add(LandImage()); next++; }
             if (now >= ends) break;
@@ -168,14 +168,14 @@ partial class Harness
         if (what != null && inPlaceSaid.Add(where + what[..Math.Min(12, what.Length)])) InPlaceWrong(where, what);
     }
 
-    /// <summary>Whether both bodies' middles are in the picture the open renderer drew last.</summary>
-    bool InThePicture(BattleLand land)
+    /// <summary>Whether whoever the shot is of is in the picture the open renderer drew last, by their middles: both where it goes with an act or takes in the line.</summary>
+    bool InThePicture(BattleLand land, LandSubject of)
     {
         var camera = game.OpenRenderer!.Camera;
         foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy })
         {
             var body = land.Actor.Of(side, game.Battle!.Anim.Time);
-            if (body.Hidden || body.Sunk > 0.6f) continue;
+            if (body.Hidden || body.Sunk > 0.6f || of is LandSubject.Own && side == BattleSide.Enemy || of is LandSubject.Foe && side == BattleSide.Player) continue;
             var at = land.Frame.World(body.Feet) + Vector3.UnitY * land.Actor.SizeOf(side).Tall * 0.5f;
             var on = Raylib.GetWorldToScreenEx(at, camera, 1600, 900);
             if (Vector3.Dot(at - camera.Position, camera.Target - camera.Position) <= 0f || on.X < 0 || on.X > 1600 || on.Y < 0 || on.Y > 900) return false;

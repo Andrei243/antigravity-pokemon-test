@@ -403,7 +403,12 @@ public sealed partial class BattleRenderer
             }
             // (a wave goes over the land itself: the recipe's own little one gives way to it, and only its blow is left)
             if (cue.Kind == CueKind.Move && !cue.OnSelf && !cue.Arriving && !cue.Charging && !cue.MaxMove && !cue.ZMove && MoveStaging.CallOf(cue.Move) == CalledUp.Wave) MoveFx.Blow(cue, places, aside);
-            else MoveFx.Play(cue, places, aside);
+            else
+            {
+                MoveFx.Play(cue, places, aside);
+                // (the stage's picture of a foot stands in for the body that comes down here)
+                if (cue.Kind == CueKind.Move && on.Actor.Staged(anim.Time) is { Way: ActWay.Leap } leaps && leaps.Move == cue.Move) aside.Quads.RemoveAll(q => q.Shape == FxShape.Foot);
+            }
             Bring(cue.FromSide == cue.ToSide ? cue.FromSide : null, all: cue.FromSide != cue.ToSide);
         }
         // The marks about each body, seen as the stage's camera sees them there
