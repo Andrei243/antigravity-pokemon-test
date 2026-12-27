@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Nineteen of the new Pokémon that evolve past level 100 look far better, their shinies too: Mimestro, Solarion, Tripluma, Mimicedar, Suiseiren, Nimbusong, Volcamel, Ossuarion, Ballerilly, Primavian, Majesthound, Blazemonarch, Rollocupine, Caldertoise, Patisserene, Thistlewisp, Auroramoth, Mirastrich and Bullionaire.
 - In Galar, Paldea and Carpathia the mouse turns the camera all the time, with no button held and no arrow on the picture. You can look up at towers and mountains, the wheel brings the camera nearer or farther, the left button talks and picks things up, the right opens the menu, and a controller's right stick turns the camera too. OPTIONS, CONTROLS has the speed.
 - The squares of Paldea's, Galar's and Carpathia's towns are full of life: café terraces with parasols and people at the tables, strings of lights and pennants between posts, clipped gardens, columns of posters, long pools with fountains, and flowers round every tree. Voioasa's square has a great compass star of red and pale granite, and Ochișoara's is paved.
 - People's combed-back hair falls in fine locks, sideburns come to a point, collars sit properly at the neck and scarves hang softly.
