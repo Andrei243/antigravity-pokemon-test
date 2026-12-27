@@ -542,6 +542,8 @@ internal static class PixelGround
             }
         // Where the ground drops away its brink catches the light, and the ground at the foot of a face lies in its shade
         if (open && map.HasRelief) PaintBrinks(c, map, originX, originY, tw, th);
+        // What is laid into the towns' squares and before their doors, and the wind's ripples over sand and snow
+        if (open && worldSeeds) TownGround.Paint(c, map, originX, originY, tw, th);
         // A cave that is a building is built, tile for tile with straight edges, as decks and paving are (plan 20, wave 77;
         // style guide, "Caves that are built"): its floor, its sound floor and the top of its rock in its own look
         if (cave && map.CaveLook != CaveLook.Rock)
@@ -919,6 +921,13 @@ internal static class PixelGround
         TileBehavior.CurrentSouth => 255,
         _ => 0
     };
+
+    /// <summary>Whether a texel is a kind of ground's own plain colour, with nothing on it: its base or its lighter patch.</summary>
+    internal static bool IsPlain(Color c, TileType type)
+    {
+        var kind = Kinds[KindOf(type)];
+        return SameColor(c, kind.Base) || SameColor(c, kind.Patch);
+    }
 
     private static bool SameColor(Color a, Color b) => a.R == b.R && a.G == b.G && a.B == b.B;
 
