@@ -52,6 +52,15 @@ internal static class OutdoorProps
         foreach (var ((x, y), wall) in fenced)
             if (within.Contains(x, y)) Fence(kit, map, fenced, x, y, wall);
 
+        // The lamps a town is lit by where its map has none, each on a post of its fences (style guide, "Livelier land", "Street lamps")
+        foreach (var light in StreetLights.In(map, within, fenced.Keys, Array.FindAll(props, p => p.Type == PropType.LampPost)))
+        {
+            kit.Origin = new Vector3(light.X + light.Aside, Relief.At(map, light.X + 0.5f, light.Y + 0.5f), light.Y);
+            if (light.Lantern) kit.Sprite(kit.Face("hisui.lantern", Landmarks.LanternWidth, LampHeight, Landmarks.PaintVillageLantern), 16, 16);
+            else kit.Sprite(kit.Face("lamp", 16, LampHeight, PaintLamp), 16, 16);
+            LampLight(kit, lamplight, light.Lantern ? LampHeight - Landmarks.LanternGlowDepth : LampHeight - 9);
+        }
+
         foreach (var prop in props)
         {
             if (!within.Contains(prop.X, prop.Y)) continue;

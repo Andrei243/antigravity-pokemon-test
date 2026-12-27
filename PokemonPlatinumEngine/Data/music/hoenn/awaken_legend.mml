@@ -1,19 +1,55 @@
-# A legendary Pokémon wakes (Emerald's MUS_AWAKEN_LEGEND): a slow swell from a low rumble of timpani and brass to a
-# great held chord in C minor, ringing out over the choir. Plays once, under the scene that calls it; the scene then
-# brings back the music of the place. Original composition for this game (plan 21 · H7, part b).
+# A legendary Pokémon wakes: a sub bass turns over in the dark, a choir rises a step at a time, brass calls a third and a fifth,
+# and a rolling break breaks off into a great held chord. Plays once, under the scene that calls it; the scene then brings
+# back the music of the place.
+# Original composition for this game (Hoenn remade in tropical house and drum and bass, 2026-12-27).
 title A Legend Awakens
-tempo 72
+tempo 86
 meter 4/4
-reverb 0.5
+reverb 0.46
+room hall 3
+sound modern
 
-track brass brass vol=0.6 pan=-0.1 rev=0.44
-  o3 c2 c4 e-4 | o3 f2 d4 f4 | o3 a-2 g2 | o4 c1 |
+track brass brass vol=0.891 pan=-0.1 rev=0.4 width=1
+  q8 v100 o4 c3^8^48^192 r64 v102 o4 c6^16^64 r192 v107 o4 d+6^16^64 r192 | v101 o4 c3^32 r96 v97 o3 g+12^32^192 r192 v109 o4 d+3^8^48^192 r64 | v102 o4 f6^16^64 r192 v98 o4 g+6^16^64 r192 v101 o4 g6^16^64 r192 v108 o4 b6^16^64 r192 | v109 o5 c2^3^8^96 r32 |
+  v102 o5 c2^6^16 r4 r48 |
 
-track choir choir vol=0.36 pan=0.2 rev=0.6
-  o4 (c e- g)1 | o4 (d f a-)1 | o4 (c f a-)2 (d g b)2 | o4 (c e- g >c)1 |
+track horn horn vol=0.668 pan=0.25 rev=0.44
+  q8 v92 o3 g2^3^8^48 r48 | v94 o3 g+3^8^32 r96 v90 o4 c3^8^32 r96 | v93 o4 c3^8^32 r96 v91 o4 d3^8^32 r96 | v101 o4 g2^3^8^48 r48 |
+  v94 o4 g2^6^16^192 r4 r64 |
 
-track horn horn vol=0.42 pan=0.3 rev=0.46
-  o4 g1 | o4 a-1 | o4 f2 g2 | o5 c1 |
+track trumpet trumpet vol=0.557 pan=0 rev=0.4
+  q8 r1 | r1 | r2 v92 o4 g12^32^192 r192 o4 b12^32^192 r192 v99 o5 d6^16^64 r192 | v102 o5 d+2^3^8^96 r32 |
+  v91 o5 d+2^6^16 r4 r48 |
 
-track rumble timpani vol=0.7 rev=0.3
-  o2 c16 c16 c16 c16 c16 c16 c16 c16 c16 c16 c16 c16 c16 c16 c16 c16 | o2 f16 f16 f16 f16 f16 f16 f16 f16 f16 f16 f16 f16 f16 f16 f16 f16 | o2 f4 f4 g4 g4 | o2 c1 |
+track arp pulse vol=0.446 pan=0.3 rev=0.4
+  q8 v74 o4 c24^192 r64 v63 o4 d24^192 r64 o4 d+24^192 r64 o4 g24^192 r64 v69 o4 d24^192 r64 v63 o4 d+24^192 r64 o4 g24^192 r64 o5 c24^192 r64 v74 o4 d+24^192 r64 v63 o4 g24^192 r64 o5 c24^192 r64 o5 d24^192 r64 v69 o4 g24^192 r64 v63 o5 c24^192 r64 o4 g24^192 r16 r64 | v74 o4 c24^192 r64 v63 o4 g+24^192 r64 o4 d+24^192 r64 o5 c24^192 r64 v69 o4 g+24^192 r64 v63 o5 d+24^192 r64 o5 c24^192 r64 o5 g+24^192 r64 v74 o5 d+24^192 r64 v63 o4 g+24^192 r64 o5 c24^192 r64 o4 d+24^192 r64 v69 o4 g+24^192 r64 v63 o4 c24^192 r64 o4 d+24^192 r64 o5 c24^192 r64 | v74 o4 c24^192 r64 v63 o4 f24^192 r64 o4 g+24^192 r64 o5 c24^192 r64 v69 o4 f24^192 r64 v63 o4 g+24^192 r64 o5 c24^192 r64 o5 f24^192 r64 v74 o4 b24^192 r64 v63 o5 d24^192 r64 o5 g24^192 r64 o5 b24^192 r64 v69 o5 d24^192 r64 v63 o5 g24^192 r64 o5 d24^192 r64 o4 g24^192 r64 | r1 |
+  r1 |
+
+track choir choir vol=0.557 pan=0 rev=0.55 width=1
+  q8 v86 o3 (g > c > d)2^3^8^32 r96 | o3 (g+ > c d+ g+)2^3^8^32 r96 | o3 (g+ > c f g+)3^8^32 r96 o3 (g b > d g)3^8^32 r96 | o3 (g > c d+ g)2^3^8^32 r96 |
+  o3 (g > c d+ g)2^3^8^32 r96 |
+
+track sub bass vol=1.003 pan=0 rev=0.03
+  q8 v96 o3 c3^12^32^192 r24 r192 v92 o3 c3^12^32^192 r24 r192 | v96 o2 g+3^12^32^192 r24 r192 v92 o2 g+3^12^32^192 r24 r192 | v96 o2 f3^12^32^192 r24 r192 v92 o2 g3^12^32^192 r24 r192 | v96 o3 c2^3^12^48 r16 |
+  o3 c2^12^96 r3 r16 r96 |
+
+track growl sawlead vol=0.557 pan=0 rev=0.03 width=1
+  q8 v86 o3 c3^12^32^192 r24 r192 v82 o3 c3^12^32^192 r24 r192 | v86 o2 g+3^12^32^192 r24 r192 v82 o2 g+3^12^32^192 r24 r192 | v86 o2 f3^12^32^192 r24 r192 v82 o2 g3^12^32^192 r24 r192 | v94 o3 c2^6^24^192 r4 r32 r192 |
+  r1 |
+
+track timpani timpani vol=0.780 pan=0 rev=0.3
+  q8 v54 o3 c24^64 r192 v56 o3 c24^64 r192 v58 o3 c24^64 r192 v60 o3 c24^64 r192 v62 o3 c24^64 r192 v64 o3 c24^64 r192 v66 o3 c24^64 r192 v68 o3 c24^64 r192 v70 o3 c24^64 r192 v72 o3 c24^64 r192 v74 o3 c24^64 r192 v76 o3 c24^64 r192 v78 o3 c24^64 r192 v80 o3 c24^64 r192 v82 o3 c24^64 r192 v84 o3 c24^64 r192 | v96 o3 g+24^64 r16 r192 v87 o3 g+24^64 r16 r192 v92 o3 g+24^64 r16 r192 v87 o3 g+24^64 r16 r192 v92 o3 g+24^64 r192 v87 o3 g+24^64 r192 o3 g+24^64 r192 o3 g+24^64 r192 v92 o3 g+24^64 r192 v87 o3 g+24^64 r192 o3 g+24^64 r192 o3 g+24^64 r192 | v106 o3 f6^96 r16 r96 v102 o3 f6^96 r16 r96 o3 g6^96 r16 r96 o3 g6^96 r16 r96 | v116 o3 c2^6^24^192 r4 r32 r192 |
+  r1 |
+
+track kick kit vol=1.025 rev=0.03
+  q8 v81 b32 r3 r8 r96 v64 b32 r3 r8 r96 | v88 b32 r3 r96 v69 b32 r12 r96 v90 b32 r3 r8 r96 | v97 b32 r6 r24 r96 v96 b32 r6 r24 r96 v98 b32 r12 r96 v95 b32 r12 r96 v101 b32 r32 v99 b32 r32 v98 b32 r32 b32 r32 | v111 b32 r2 r3 r8 r96 |
+  r1 |
+
+track snr kit vol=1.058 pan=0.04 rev=0.2
+  q8 r1 | r1 | v70 s32 r12 r96 v69 s32 r12 r96 v68 s32 r12 r96 v69 s32 r12 r96 v64 s32 r32 v68 s32 r32 v70 s32 r32 v67 s32 r32 v84 s32 r32 s32 r32 s32 r32 v88 s32 r32 | v95 c32 r2 r3 r8 r96 |
+  r1 |
+
+track hat kit vol=0.568 pan=0.22 rev=0.06
+  q8 r1 | v70 h32 r12 r96 v68 h32 r12 r96 v67 h32 r12 r96 v71 h32 r12 r96 v70 h32 r12 r96 v66 h32 r12 r96 v67 h32 r12 r96 v70 h32 r12 r96 | v66 h32 r12 r96 v70 h32 r12 r96 v71 h32 r12 r96 h32 r12 r96 v66 h32 r12 r96 v68 h32 r12 r96 v67 h32 r12 r96 h32 r12 r96 | r1 |
+  r1 |
+

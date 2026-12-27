@@ -122,6 +122,11 @@ public sealed partial class WorldRenderer
     private readonly List<Shaft> shafts = new();
     private Map? beaconsOf;
     private readonly List<Vector3> beacons = new();
+    // The lamps on the roofs of the tallest buildings, and the places a town shows off after dark (style guide, "Livelier land", "Cities by night")
+    private readonly List<Vector3> roofLamps = new();
+    private readonly List<(float X, float Y, float Z, Vector3 Tint)> skyBeams = new();
+    private static readonly string[] ShowPlaces = { "GameCorner", "RadioTower_1F", "ContestLobby", "ContestHallLobby", "Stadium", "MusicalTheater", "PokestarStudios", "BattleTower", "PokeathlonDome" };
+    private static readonly Vector3[] ShowTints = { new(1f, 0.86f, 0.52f), new(0.6f, 0.82f, 1f), new(1f, 0.62f, 0.86f) };
 
     /// <summary>The shafts' colour and strength at an hour: gold at dawn, pale by day, orange at dusk, none at night.</summary>
     internal static (Vector3 Colour, float Strength) ShaftLight(float hour) => hour switch
@@ -144,8 +149,10 @@ public sealed partial class WorldRenderer
         else if (strength > 0f && weather == FieldWeather.Clear && !Core.Accessibility.ReduceMotion) ShaftsIn(map, px, pz, Life.Now, shafts);
         FindBeacons(map);
         FindMouths(map);
-        bool beams = !cave && FieldWildlife.IsNight(hourNow) && beacons.Count > 0;
-        if (shafts.Count == 0 && !beams && mouths.Count == 0) return;
+        bool night = !cave && FieldWildlife.IsNight(hourNow), beams = night && beacons.Count > 0;
+        bool Near(float x, float z) => MathF.Abs(x - px) < 30f && MathF.Abs(z - pz) < 26f;
+        bool city = night && (roofLamps.Exists(l => Near(l.X, l.Z)) || skyBeams.Exists(b => Near(b.X, b.Z)));
+        if (shafts.Count == 0 && !beams && !city && mouths.Count == 0) return;
 
         Rlgl.DrawRenderBatchActive();
         Rlgl.DisableDepthMask();
@@ -208,6 +215,46 @@ public sealed partial class WorldRenderer
                     Corner(s.X + w0 + l1, ground + rows[r + 1].Up, s.Z, colour, a * a0 * rows[r + 1].Share);
                     Rlgl.End();
                 }
+        }
+        if (city)
+        {
+            double now = Core.Accessibility.ReduceMotion ? 0.0 : Life.Now;
+            foreach (var b in skyBeams)
+            {
+                if (!Near(b.X, b.Z)) continue;
+                // Two beams from behind the roof up into the sky, each on a slow swing of its own
+                for (int way = -1; way <= 1; way += 2)
+                {
+                    float lean = way * 0.24f + 0.26f * (float)Math.Sin(now * 0.33 + way * 0.9), foot = 0.2f, top = 1.7f, high = 11f * vs / 1.945f;
+                    float x = b.X + way * 0.9f, over = x + lean * high;
+                    for (int side = -1; side <= 1; side += 2)
+                    {
+                        Rlgl.CheckRenderBatchLimit(4);
+                        Rlgl.Begin(DrawMode.Quads);
+                        Corner(x, b.Y, b.Z, b.Tint, 0.17f);
+                        Corner(x + side * foot, b.Y, b.Z, b.Tint, 0f);
+                        Corner(over + side * top, b.Y + high, b.Z, b.Tint, 0f);
+                        Corner(over, b.Y + high, b.Z, b.Tint, 0.02f);
+                        Rlgl.End();
+                    }
+                }
+            }
+            foreach (var l in roofLamps)
+            {
+                if (!Near(l.X, l.Z)) continue;
+                // A red lamp that comes and goes every two seconds and a half, each roof in its own time
+                float glow = MathF.Pow(0.5f + 0.5f * MathF.Sin((float)(now * Math.Tau / 2.5 % Math.Tau) + l.X), 2f), wide = 0.5f;
+                for (int k = 0; k < 12; k++)
+                {
+                    float from = k / 12f * MathF.Tau, to = (k + 1) / 12f * MathF.Tau;
+                    Rlgl.CheckRenderBatchLimit(4);
+                    Rlgl.Begin(DrawMode.Triangles);
+                    Corner(l.X, l.Y, l.Z, new Vector3(1f, 0.36f, 0.3f), 0.15f + 0.85f * glow);
+                    Corner(l.X + MathF.Cos(from) * wide, l.Y + MathF.Sin(from) * wide * vs, l.Z, new Vector3(1f, 0.2f, 0.16f), 0f);
+                    Corner(l.X + MathF.Cos(to) * wide, l.Y + MathF.Sin(to) * wide * vs, l.Z, new Vector3(1f, 0.2f, 0.16f), 0f);
+                    Rlgl.End();
+                }
+            }
         }
         if (beams)
         {
@@ -308,6 +355,7 @@ public sealed partial class WorldRenderer
         lampsOf = map;
         lampPosts.Clear();
         foreach (var p in map.Props) if (p.Type == PropType.LampPost) lampPosts.Add((p.X + 0.5f, p.Y + 0.5f));
+        foreach (var light in StreetLights.In(map, new TileWindow(0, 0, map.Width, map.Height))) lampPosts.Add((light.X + 0.5f + light.Aside, light.Y + 0.5f));
     }
 
     private Map? mouthsOf;
@@ -330,9 +378,20 @@ public sealed partial class WorldRenderer
         if (beaconsOf == map) return;
         beaconsOf = map;
         beacons.Clear();
+        roofLamps.Clear();
+        skyBeams.Clear();
+        if (map.IsIndoors || map.IsCave) return;
         float vs = MapScene.VerticalScaleOf(map);
         foreach (var b in MapStructures.BuildingsOf(map))
         {
+            float middle = (b.X0 + b.X1 + 1) / 2f, ground = Relief.At(map, b.X0 + b.Width / 2f, b.Y1 + 0.5f);
+            if (!b.Annex && b.Doors.Exists(d => d.Target is { } to && Array.Exists(ShowPlaces, to.Contains)))
+                skyBeams.Add((middle, ground + 1.2f * vs, b.Y0 + 0.2f, ShowTints[(b.X0 + b.Y0) % ShowTints.Length]));
+            if (!b.Annex && BuildingArt.StyleOf(b, map.ArchitectureAt(b.X0, b.Y1)) is { FlatTop: true })
+            {
+                int tall = Math.Clamp((int)MathF.Round(b.Height * GroundBaker.ArtTile / vs), 300, b.TallestRows > 0 ? Math.Max(300, b.TallestRows) : 300);
+                roofLamps.Add(new Vector3(middle, ground + (tall + 8) * vs / GroundBaker.ArtTile, b.Y0 + (b.Y1 - b.Y0 + 1) * 0.45f));
+            }
             if (b.Kind != BuildingKind.Lighthouse || b.Annex) continue;
             int rows = Math.Clamp((int)MathF.Round(b.Height * GroundBaker.ArtTile / vs), 150, b.TallestRows > 0 ? b.TallestRows : 300);
             float x = (b.X0 + b.X1 + 1) / 2f, z = (b.Y0 + b.Y1 + 1) / 2f;

@@ -23,6 +23,8 @@ What changes from one release to the next, for players. Every session's close-ou
 - No two caves of the old regions are alike any more: brown earth and ore in the mines, blue crystals that glow in Mt. Coronet and Mt. Moon, ice, dripping sea caves with puddles and glowing mushrooms, mossy hollows, lava shining in the cracks of the volcanoes, torch-lit halls on every Victory Road, sandstone ruins and the Bell Tower's lacquered boards.
 - Caves are alive: torches flicker, water drips from the roof, bats cross overhead, crystals glint, daylight falls in at the entrances and through holes in the roof, and small Pokémon stand about.
 - Houses in the old regions each have a look of their own: seventeen kinds of wallpaper, floor, rug and curtains, with straw mats and paper screens in Johto, sea colours in Hoenn and brick lofts in Unova. Pictures, clocks, shelves and windows hang on walls that were bare, tables stand where there were blocks of wall, televisions play, and the Old Chateau and the Pokémon Tower are gloomy at last.
+- The great halls of the old regions no longer look like houses: Team Rocket's hideouts are of steel, power plants and shipyards of concrete with warning stripes, museums of polished stone, Silph Co. and the radio towers carpeted offices, game corners midnight blue and gold.
+- Towns in the old regions have street lamps after dark, paper lanterns in the oldest of them, and beams of light swing over the game corners, stadiums and radio towers.
 - Gyms in the old regions have come to life: battle courts are painted on their floors, coloured lights sweep over them, and the air is full of sparks, bubbles, embers, snowflakes, leaves or ghostly lights, whichever suits the Leader. Misty's pool has real waves, and Gyms that stood on lawn and white tiles have floors of their own.
 - Each region's Pokémon Centers and Marts have their own floors, with a great Poké Ball before the counter.
 - After dark, cats and dogs wander the old regions' towns and moths circle the lamps; mist lies on the water at dawn; Drifloon, Hoppip, Swablu and others float by overhead.
@@ -47,6 +49,7 @@ What changes from one release to the next, for players. Every session's close-ou
 - Shoulder bags, waist bags, totes and long skirts are sold: 24 new rows on the clothing floors.
 - Kanto's music is all new, in soul-jazz and funk: its towns, routes, caves, islands, battles and scenes.
 - Johto's music is all new too, for a Japanese chamber ensemble: koto, bamboo flute, shamisen and taiko.
+- Hoenn's music is all new as well: tropical house for its towns, routes and caves, drum and bass for its battles.
 - Two of Carpathia's Gym Leaders set you a trial before they battle. Ecaterina hands you a candle to carry through the castle's dark halls while the dead drift up to blow it out, and Octavian sends you up to the stone faces over Chipeana with a slate of riddles, each about one of them.
 - People have new bodies and faces, built like real ones: hands with proper fingers, ears, cheekbones and shoulders, with collars, aprons, ties, boots and beards that fit them.
 - Everyone of note in Paldea, Kitakami and Blueberry Academy has a look of their own now: Nemona's tie, Arven's great backpack, Larry's waistcoat, Katy's apron, Iono's bright hoodie, and thirty-one people in all.

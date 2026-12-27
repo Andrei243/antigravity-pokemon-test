@@ -9,8 +9,8 @@ using PokemonPlatinumEngine.Overworld;
 namespace PokemonPlatinumEngine.Graphics;
 
 /// <summary>What a house's wallpaper is patterned with, how its floor is laid and what its rug is woven in (style guide, "Rooms", "Houses of their own").</summary>
-internal enum PaperPattern { Dots, Stripes, Check, Screens, Sprigs, Waves, Logs, Worn }
-internal enum FloorLay { Planks, Mats, Parquet, Tiles }
+internal enum PaperPattern { Dots, Stripes, Check, Screens, Sprigs, Waves, Logs, Worn, Panels, Pilasters, Glazed }
+internal enum FloorLay { Planks, Mats, Parquet, Tiles, Plates, Concrete, Slabs, Carpet }
 internal enum RugWeave { Bordered, Striped, Round, None }
 
 /// <summary>One house's look: its walls, its floor, its rug and its curtains.</summary>
@@ -22,7 +22,7 @@ internal sealed record HouseLook(string Name, Color Paper, Color Motif, PaperPat
 /// and a house has one of them by a hash of its own name, the same on all its floors; a few places have a look of their own.
 /// The picture's alone, and the same every run. GPU-free.
 /// </summary>
-internal static class HouseLooks
+internal static partial class HouseLooks
 {
     private static Color Rgb(int r, int g, int b) => new(r, g, b, 255);
     private static Tone T(int r, int g, int b) => Tone.Of(Rgb(r, g, b));
@@ -51,7 +51,7 @@ internal static class HouseLooks
     // The first of these a room's name holds gives it its look
     private static readonly (string Part, HouseLook Look)[] Own =
     {
-        ("OldChateau", Gloom), ("PokemonTower", Gloom), ("LostTower", Gloom), ("StrangeHouse", Gloom), ("HouseOfMemories", Gloom), ("AbandonedShip", Gloom), ("PokemonMansion_", Gloom),
+        ("OldChateau", Gloom), ("PokemonTower", Gloom), ("LostTower", Gloom), ("CelestialTower", Gloom), ("StrangeHouse", Gloom), ("HouseOfMemories", Gloom), ("AbandonedShip", Gloom), ("PokemonMansion_", Gloom),
         ("SSAnne", Ship), ("SSAqua", Ship), ("SSTidal", Ship), ("Seagallop", Ship), ("Harbor", Ship), ("Harbour", Ship), ("Lighthouse", Ship), ("Sailor", Ship), ("SeashoreHouse", Coral),
         ("KurtsHouse", Screens), ("DanceTheat", Screens), ("Kimono", Screens), ("Celestic", Teahouse), ("Kitakami", Screens),
         ("Snowpoint", Cabin), ("Route217", Cabin), ("Route216", Cabin), ("Lodge", Cabin), ("Cabin", Cabin), ("Blackthorn", Teahouse), ("IcicleTown", Cabin), ("Fortree", Cabin),
@@ -78,8 +78,8 @@ internal static class HouseLooks
     {
         if (!map.IsIndoors || map.Interior is not (InteriorStyle.House or InteriorStyle.Lab) || map.Hall != null || RoomInTheRound.Is(map)) return null;
         var look = known.GetOrAdd(map.Name, name => OfName(name, RegionDatabase.RegionOfMap(name)?.Id ?? ""));
-        // (a tower's bare rooms are a laboratory's to the import: only the haunted ones have a look here)
-        return map.Interior == InteriorStyle.House || look == Gloom ? look : null;
+        // (a tower's bare rooms and a works' are a laboratory's to the import: only the haunted ones and the great halls have a look here)
+        return map.Interior == InteriorStyle.House || look == Gloom || look != null && map.IsStreamed && IsHall(look) ? look : null;
     }
 
     /// <summary>The same by the room's name and its region's.</summary>
@@ -88,6 +88,8 @@ internal static class HouseLooks
         // (a base and a home of the player's are furnished by the player)
         if (name.Contains("SecretBase", StringComparison.Ordinal) || name.StartsWith("Home", StringComparison.Ordinal) && !name.StartsWith("HomeT", StringComparison.Ordinal)) return null;
         foreach (var (part, look) in Own) if (name.Contains(part, StringComparison.Ordinal)) return look;
+        foreach (var (part, look) in GreatHalls) if (name.Contains(part, StringComparison.Ordinal)) return look;
+        if (name.EndsWith("Dojo", StringComparison.Ordinal)) return Screens;
         if (!Regions.TryGetValue(region, out var looks)) return null;
         return looks[Hash(HouseOf(name)) % (uint)looks.Length];
     }
@@ -148,6 +150,8 @@ internal static class HouseLooks
                 var tile = (x / 16 + y / 16) % 2 == 0 ? mid : PixelCanvas.Mix(mid, look.Wainscot.Base, 0.22f);
                 return lx == 15 || ly == 15 ? PixelCanvas.Shadow(mid, 0.22f) : lx == 0 || ly == 0 ? PixelCanvas.Light1(tile, 0.35f) : tile;
             }
+            case FloorLay.Plates or FloorLay.Concrete or FloorLay.Slabs or FloorLay.Carpet:
+                return HallFloorTexel(look, x, y);
             default:
             {
                 int row = y / 8, along = x + row * 23 % 56, plank = along / 56, j = along % 56;
@@ -165,6 +169,7 @@ internal static class HouseLooks
     /// <summary>A texel of a house's wallpaper, <paramref name="y"/> rows under the crown: every pattern repeats each sixteen texels along, as a room's wall does.</summary>
     public static Color PaperTexel(HouseLook look, int x, int y)
     {
+        if (HallPaperTexel(look, x, y) is { } sheet) return sheet;
         var (paper, motif) = (look.Paper, look.Motif);
         int row = y / 14, my = y % 14, mx = (x + row % 2 * 8) % 16;
         bool on = look.Pattern switch
@@ -223,6 +228,7 @@ internal static class HouseLooks
     {
         var found = new List<Prop>();
         if (!map.IsStreamed) return found;
+        var hall = Of(map) is { } own && IsHall(own) ? own.Name : null;
         var (left, back) = map.RoomCorner();
         int right = map.Width - 1, front = map.Height - 1;
         bool In(int x, int y) => x >= left && x < right && y >= back && y < front;
@@ -245,7 +251,10 @@ internal static class HouseLooks
                 // What reaches the back wall is the wall come forward, and what is no rectangle a partition
                 if (other || y0 == back || tiles.Count != w * d || tiles.Any(t => map.GetWarpAt(t.X, t.Y) != null || map.PartitionAt(t.X, t.Y) != PartitionLook.Wall)) continue;
                 bool open = x0 > left && x1 < right - 1 && y1 < front - 1;
-                if (open && w is >= 2 and <= 6 && d <= 3) found.Add(new Prop { Type = PropType.Table, X = x0, Y = y0, Width = w, Depth = d });
+                if (hall is "Hideout" or "Tides" or "Works" && w * d <= 6)
+                    foreach (var (bx, by) in tiles) found.Add(new Prop { Type = PropType.Crates, X = bx, Y = by, Width = 1, Depth = 1 });
+                else if (hall is "Gallery" or "Oceanic" && w <= 6 && d <= 3) found.Add(new Prop { Type = PropType.DisplayCase, X = x0, Y = y0, Width = w, Depth = d });
+                else if (open && w is >= 2 and <= 6 && d <= 3) found.Add(new Prop { Type = PropType.Table, X = x0, Y = y0, Width = w, Depth = d });
                 else if (d == 1 && w <= 2)
                     for (int i = 0; i < w; i++) found.Add(new Prop { Type = PropType.Plant, X = x0 + i, Y = y0, Width = 1, Depth = 1 });
             }
@@ -344,7 +353,7 @@ internal static class HouseLooks
 
     // ------------------------------------------------------------------ what hangs on the walls
 
-    internal enum Hung { Window, Sea, Peaks, Ball, Flowers, Clock, Shelf, Plates, Scroll }
+    internal enum Hung { Window, Sea, Peaks, Ball, Flowers, Clock, Shelf, Plates, Scroll, Vent, Pipes, Gauges, Monitor, Chart, Banner }
 
     /// <summary>
     /// What hangs on the bare stretches of a house's back wall: one thing to every third tile or so, never over furniture that
@@ -359,7 +368,7 @@ internal static class HouseLooks
         int right = map.Width - 1;
         bool Free(int x) => x >= left && x < right && map.GetGroundTile(x, back) != TileType.Wall && map.GetWarpAt(x, back) == null && map.GetWarpAt(x, back - 1) == null
             && !map.Props.Exists(p => x >= p.X && x < p.X + p.Width && p.Y <= back);
-        bool window = map.Props.Exists(p => p.Type == PropType.Window) || map.Name.Contains("B1F", StringComparison.Ordinal) || map.Name.Contains("B2F", StringComparison.Ordinal) || look.Name == "Gloom";
+        bool window = map.Props.Exists(p => p.Type == PropType.Window) || map.Name.Contains("B1F", StringComparison.Ordinal) || map.Name.Contains("B2F", StringComparison.Ordinal) || look.Name is "Gloom" or "Hideout" or "Tides" or "Works" or "Arcade" or "Station";
         int own = (int)(Hash(map.Name) % 9973), pane = -9;
         if (!window)
         {
@@ -379,11 +388,11 @@ internal static class HouseLooks
             if (!Free(x) || x >= pane && x < pane + 2) continue;
             if (Pick(x, own, 831) % 3 == 0) continue;
             uint pick = Pick(x, own, 832);
-            Hung what = look.Name is "Screens" or "Teahouse" ? (pick % 4) switch { 0 => Hung.Scroll, 1 => Hung.Peaks, 2 => Hung.Shelf, _ => Hung.Scroll }
+            Hung what = HallHangs(look, pick) is { } its ? its : look.Name is "Screens" or "Teahouse" ? (pick % 4) switch { 0 => Hung.Scroll, 1 => Hung.Peaks, 2 => Hung.Shelf, _ => Hung.Scroll }
                 : look.Name == "Gloom" ? pick % 2 == 0 ? Hung.Peaks : Hung.Clock
                 : (pick % 7) switch { 0 => Hung.Clock, 1 => Hung.Sea, 2 => Hung.Peaks, 3 => Hung.Ball, 4 => Hung.Flowers, 5 => Hung.Shelf, _ => Hung.Plates };
             // (never the same thing twice)
-            if (hung.Any(h => h.Item1 == what)) continue;
+            if (!Repeats(what) && hung.Any(h => h.Item1 == what)) continue;
             hung.Add((what, x, 1));
             x += 1 + (int)(pick / 7 % 2);
         }
@@ -403,6 +412,12 @@ internal static class HouseLooks
                 case Hung.Clock: kit.Card(8, 24, 32.5f, 50, 66, kit.Face("clock", 16, 16, PropModels.PaintClock)); break;
                 case Hung.Shelf: kit.Card(2, 30, 32.6f, 42, 60, kit.Face("hung.shelf", 28, 18, PaintShelf)); break;
                 case Hung.Plates: kit.Card(2, 30, 32.5f, 46, 62, kit.Face($"hung.plates.{look.Name}", 28, 16, c => PaintPlates(c, look))); break;
+                case Hung.Vent: kit.Card(4, 28, 32.5f, 50, 64, kit.Face("hung.vent", 24, 14, PaintVent)); break;
+                case Hung.Pipes: kit.Card(0, 32, 32.6f, 46, 68, kit.Face("hung.pipes", 32, 22, PaintPipes)); break;
+                case Hung.Gauges: kit.Card(3, 29, 32.5f, 42, 62, kit.Face("hung.gauges", 26, 20, PaintGauges)); break;
+                case Hung.Monitor: kit.Card(3, 29, 32.5f, 42, 62, kit.Face("hung.monitor", 26, 20, PaintMonitor)); break;
+                case Hung.Chart: kit.Card(2, 30, 32.5f, 42, 62, kit.Face("hung.chart", 28, 20, PaintChart)); break;
+                case Hung.Banner: kit.Card(8, 24, 32.5f, 34, 68, kit.Face($"hung.banner.{look.Name}", 16, 34, c => PaintBanner(c, look))); break;
                 case Hung.Scroll: kit.Card(9, 23, 32.5f, 34, 68, kit.Face("hung.scroll", 14, 34, PaintScroll)); break;
                 default: kit.Card(3, 29, 32.5f, 42, 62, kit.Face($"hung.{what}", 26, 20, c => PaintPicture(c, what))); break;
             }
