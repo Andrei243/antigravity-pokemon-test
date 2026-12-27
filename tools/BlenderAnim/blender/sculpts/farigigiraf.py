@@ -5,7 +5,9 @@
 # from the rump and curls over the back to look at the giraffe's, armoured, with lit violet eyes and long straight horns; the
 # giraffe's own head free of its hood, a calm eye, brown patches on the cheek, waved horns lit at their tips; one pattern of zigzags,
 # brown, gold and violet, runs down the first neck, along the flanks and up the second.
-# The side view's own pixels are the measure (it faces right): P(X, Y, x) is a place from them; both heads stand a quarter larger.
+# The side view's own pixels are the measure (it faces right): P(X, Y, x) is a place from them; both heads stand a quarter larger, and
+# the first neck is drawn out a little for it (PN). The pattern lies on the flank as the side view has it, and goes round the neck and the
+# breast, round the rump and round each foreleg by angle and height (Round), or a camera before or behind it would see it as streaks.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
@@ -21,8 +23,11 @@ eyes_of = sibling("excavabbit").eyes_of
 build_worn = sibling("scimitail").build_worn
 only = sibling("abyssaurus").only
 
+# Its shiny parts what is one gold here: the bands', the neck's and breast's own, the shanks'; and the second neck from its head and the horns
 GOLD, TAN, TAN_DK, BROWN, BROWN_DK, MANE = "#E8BE4E", "#A3642F", "#85501F", "#553522", "#3E2618", "#74461F"
-MAGENTA, DUSK, DUSK_LT, DUSK_DK, LIT, HOOF = "#C04BB4", "#40304B", "#5A4666", "#2A1F33", "#F08BF2", "#3D2E42"
+THROAT, SHANK, BELLY = "#E0B038", "#EFCB68", "#C2943F"
+MAGENTA, DUSK, DUSK_LT, DUSK_DK, LIT, HOOF = "#C04BB4", "#3D3156", "#5A4E78", "#272036", "#F08BF2", "#3A3350"
+NAPE, HORN_LO, HORN_MID, HORN_HI = "#4C2B45", "#30203F", "#402A5C", "#5E4280"
 INK, IVORY, EARIN = "#17111A", "#F4F0E6", "#D9B8A0"
 Q = 0.00194
 
@@ -35,11 +40,19 @@ def yz(X, Y):
     return P(X, Y)[1:]
 
 
-HN, HB = P(842, 192), 1.38                                                          # the giraffe's head about the top of its neck
+RISE = 0.075
+
+
+def PN(X, Y, x=0.0):
+    """A place on the first neck, drawn out upward from the withers: the head on it is a third larger than the drawing's and hides its top."""
+    return P(X, Y, x) + np.array([0, 0, RISE * np.clip((372 - Y) / 180, 0, 1)])
+
+
+HN, HB = PN(842, 192), 1.38                                                         # the giraffe's head about the top of its neck
 
 
 def H(X, Y, x=0.0):
-    return HN + (P(X, Y, x) - HN) * HB
+    return HN + (P(X, Y, x) - P(842, 192)) * HB
 
 
 # The second neck: from the rump back and up, over, and forward again, leaning out to +X
@@ -55,20 +68,23 @@ def tail_ref():
 tail_ref()
 
 
+NECK = [(752, 400, 56), (774, 354, 44), (793, 304, 32), (803, 253, 25.5), (815, 207, 23), (833, 179, 23)]
+
+
 def add_body(b):
     V, F = tube([P(592, 424), P(622, 436), P(668, 440), P(712, 434), P(750, 424)], np.array([56, 62, 66, 68, 60]) * Q, seg=28)
     b.add("trunk", (V * (0.98, 1, 1), F), TAN, "body")
     b.add("breast", ell(P(764, 420), (0.104, 0.078, 0.13), rot=(18, 0, 0)), TAN, "body")
-    b.add("neck", tube([P(752, 400), P(776, 352), P(796, 300), P(805, 250), P(816, 205), P(834, 178)], np.array([58, 47, 36, 30.5, 28, 25]) * Q, seg=22), GOLD, "head")
-    for tag, bone, mass, L, R in (("fore", "leg{s}", (P(735, 446, 0.064), (0.05, 0.078, 0.125), (0, 0, 0)), [(737, 490, 0.074), (736, 540, 0.079), (738, 580, 0.081), (735, 625, 0.08), (734, 672, 0.08), (738, 698, 0.08)], [27, 20.5, 20.5, 14, 13.5, 17]),
-                                  ("hind", "hind{s}", (P(585, 440, 0.062), (0.054, 0.088, 0.13), (-10, 0, 0)), [(588, 488, 0.074), (574, 532, 0.08), (549, 566, 0.082), (554, 618, 0.08), (552, 672, 0.08), (560, 698, 0.08)], [36, 27, 19, 14.5, 13.5, 17])):
+    b.add("neck", tube([PN(X, Y) for X, Y, _ in NECK], np.array([w for *_, w in NECK]) * Q, seg=22), THROAT, "head")
+    for tag, bone, mass, L, R in (("fore", "leg{s}", (P(735, 446, 0.064), (0.05, 0.078, 0.125), (0, 0, 0)), [(738, 478, 0.07), (737, 520, 0.075), (738, 556, 0.078), (742, 582, 0.08), (737, 607, 0.08), (735, 640, 0.08), (734, 674, 0.08), (737, 698, 0.08), (741, 712, 0.08)], [33, 25, 17, 22.5, 14, 11.5, 11.5, 16.5, 13]),
+                                  ("hind", "hind{s}", (P(585, 440, 0.062), (0.054, 0.088, 0.13), (-10, 0, 0)), [(590, 484, 0.072), (579, 526, 0.078), (551, 562, 0.082), (552, 590, 0.081), (555, 630, 0.08), (553, 674, 0.08), (556, 698, 0.08), (562, 712, 0.08)], [39, 27, 21.5, 14, 11.5, 11.5, 16.5, 13])):
         b.add(tag + "mass", ell(mass[0], mass[1], rot=mass[2]), TAN, bone, mirror=True)
         b.add(tag, tube([P(*c) for c in L], np.array(R) * Q, seg=18), TAN, bone, mirror=True)
         o = P(L[-1][0] + 2, 725, 0.08)
         for i, s in enumerate((1, -1)):                                            # a cloven hoof
             pts = [o + np.array([s * x, y, z]) for x, y, z in ((0.0015, 0.028, 0.0), (0.03, 0.024, 0.0), (0.034, -0.012, 0.0), (0.018, -0.052, 0.0), (0.0015, -0.05, 0.0), (0.0015, 0.024, 0.036), (0.025, 0.02, 0.038), (0.027, -0.01, 0.036), (0.012, -0.03, 0.03), (0.0015, -0.03, 0.03))]
             b.add(f"{tag}hoof{i}", hull(pts), HOOF, bone, fuse=False, mirror=True, surface="shell")
-    b.add("tailneck", TAIL.solid(0.0, 1.0, nt=56, na=24), DUSK, "tail")
+    b.add("tailneck", TAIL.solid(0.0, 1.0, nt=56, na=24), NAPE, "tail")
 
 
 def add_head(b):
@@ -89,43 +105,83 @@ def add_head(b):
     E = [(-0.02, -0.012), (0.02, -0.03), (0.06, -0.029), (0.095, -0.014), (0.118, 0.006), (0.09, 0.024), (0.05, 0.03), (0.01, 0.022), (-0.02, 0.012)]
     b.add("ear", cutout(ear, E, 0.006, 0.012, 0.02), GOLD, "ear{s}", fuse=False, mirror=True, surface="fur"); b.add("earin", cutout(ear, [(0.012 + u * 0.78, v * 0.62) for u, v in E], 0.0085, 0.006, 0.02), EARIN, "ear{s}", fuse=False, mirror=True, surface="fur")
     # The waved horns, lit at their tips
-    pts = [H(838, 152, 0.026), H(822, 132, 0.034), H(802, 114, 0.044), H(775, 102, 0.054), H(752, 88, 0.06), H(737, 68, 0.064), H(716, 48, 0.068)]
+    o = H(838, 152, 0.026); pts = [o + (P(X, Y, x) - P(838, 152, 0.026)) * (1.38, 1.08, 1.02) for X, Y, x in ((838, 152, 0.026), (822, 132, 0.034), (802, 114, 0.044), (775, 102, 0.054), (752, 88, 0.06), (737, 68, 0.064), (716, 48, 0.068))]
     lit_horn(b, "horn", pts, np.array([0.0215, 0.0195, 0.0175, 0.016, 0.0145, 0.0115, 0.002]) * HB, "head", 0.66)
 
 
 def lit_horn(b, name, pts, R, bone, at):
     """A dark horn whose last part is light: two pieces of one curve, since light is a material of its own."""
     L = spline(pts, n=61); r = np.interp(np.linspace(0, 1, 61), np.linspace(0, 1, len(R)), R); c = int(at * 60)
-    V, F = outward(tube(L[:c + 1:3], r[:c + 1:3], seg=10, per=2)); b.add(name, (V, F), None, bone, tint=ramp(np.clip((V[:, 2] - V[:, 2].min()) / np.ptp(V[:, 2]), 0, 1), [(0, DUSK_DK), (0.5, DUSK), (0.85, DUSK_LT), (1, "#8C4C94")]), fuse=False, mirror=True, surface="shell")
+    V, F = outward(tube(L[:c + 1:3], r[:c + 1:3], seg=10, per=2)); b.add(name, (V, F), None, bone, tint=ramp(np.clip((V[:, 2] - V[:, 2].min()) / np.ptp(V[:, 2]), 0, 1), [(0, HORN_LO), (0.5, HORN_MID), (0.85, HORN_HI), (1, "#8C4C94")]), fuse=False, mirror=True, surface="shell")
     V, F = outward(tube(L[c - 2::3], r[c - 2::3] * 1.02, seg=10, per=2)); t = np.clip((V[:, 2] - L[c][2]) / (L[-1][2] - L[c][2]), 0, 1); b.add(name + "lit", (V, F), None, bone, tint=ramp(t, [(0, "#A251A6"), (0.4, LIT), (1, "#FBC4FA")]), fuse=False, mirror=True, glow=LIT, surface="skin")
 
 
 # --- the pattern: traced on the side view ----------------------------------------------------------------------------------
-GOLDS = {
-    "body": [(562, 440), (566, 402), (584, 384), (604, 392), (640, 372), (690, 356), (735, 330), (770, 300), (792, 330), (806, 360), (800, 400), (790, 440), (770, 480), (758, 486), (752, 474), (742, 494), (725, 460), (712, 442), (698, 436), (690, 452), (668, 424), (660, 440), (640, 420), (622, 448), (606, 480), (592, 508), (576, 480)],
-}
+class Round:
+    """Places on the hide told by their angle about an upright line through the body and the drawing's height: (g, Y), g 0 on the
+    middle line in front (or behind), 1 at the flank, 2 on the far side. mid gives the line's X at a height; x its place across."""
+
+    def __init__(self, mid, to=-1.0, x=0.0):
+        self.mid, self.to, self.x = np.array(mid, float), to, x
+        ys = np.arange(100.0, 760.0); self.zs, self.ys = np.array([PN(0, y)[2] for y in ys])[::-1], ys[::-1]
+
+    def __call__(self, V):
+        Y = np.interp(V[:, 2], self.zs, self.ys); yc = (738 - np.interp(Y, self.mid[:, 1], self.mid[:, 0])) * Q - 0.15
+        return np.degrees(np.arctan2(np.abs(V[:, 0]) - self.x, self.to * (V[:, 1] - yc))) / 90, Y
+
+    def patch(self, O, edge=0.004):
+        m = poly(O, lambda g, Y: (g * 0.1, Y * Q), edge)
+        def mask(V):
+            g, Y = self(V); return m(np.stack([g, g * 0.1, Y * Q], 1))
+        return mask
+
+
+BREAST = Round([(833, 179), (815, 207), (803, 253), (793, 304), (774, 354), (754, 400), (750, 760)])
+RUMP = Round([(600, 100), (600, 760)], to=1.0)
+KNEE = Round([(738, 100), (738, 760)], x=0.074)
+GOLDS = [(562, 440), (566, 402), (584, 384), (604, 392), (640, 372), (690, 356), (735, 330), (770, 300), (792, 330), (806, 360), (800, 400), (790, 440), (770, 480), (758, 486), (752, 474), (742, 494), (725, 460), (712, 442), (698, 436), (690, 452), (668, 424), (660, 440), (640, 420), (622, 448), (606, 480), (592, 508), (576, 480)]
+
+
 def zigzag(L, w):
     """A band that turns at each point of L, w deep, its corners straight above one another."""
     return [(x, y - w / 2) for x, y in L] + [(x, y + w / 2) for x, y in L[::-1]]
 
 
 # Few and large: at the game's size the outline inks every small one, and the flank was noise.
-BROWNS = [zigzag([(562, 418), (600, 478), (642, 396), (684, 446), (728, 356), (766, 400), (806, 326)], 40),
-          [(722, 474), (738, 484), (752, 462), (764, 470), (740, 518), (722, 492)]]
-VIOLETS = [[(576, 398), (604, 380), (640, 372), (600, 440)], [(652, 374), (706, 354), (684, 408)], [(738, 334), (776, 304), (764, 364)], [(690, 470), (728, 396), (764, 430), (744, 478)],
-           [(562, 462), (592, 516), (616, 484), (596, 540), (566, 536)]]
-NECKS = [[(806, 170), (793, 200), (787, 235), (782, 270), (776, 302), (780, 340), (800, 352), (818, 352), (806, 326), (827, 306), (807, 288), (828, 268), (808, 254), (827, 234), (810, 224), (828, 202), (813, 194), (822, 176)]]
-NECKV = [[(804, 190), (820, 226), (795, 236)], [(793, 250), (816, 292), (786, 300)]]
+BROWNS = [zigzag([(562, 418), (600, 478), (642, 396), (684, 446), (728, 356), (766, 400), (806, 326)], 40)]
+VIOLETS = [[(576, 398), (604, 380), (640, 372), (600, 440)], [(652, 374), (706, 354), (684, 408)], [(690, 470), (728, 396), (764, 430), (744, 478)]]
+# Round the neck and the breast (g, Y): a brown band down either side of the throat, toothed on both its edges, violet points between
+# it and the mane; at the shoulder it turns into the flank's, and a violet tongue runs in over the breast beneath it
+COLLAR = [[(1.5, 160), (0.7, 160), (0.26, 188), (0.68, 211), (0.24, 238), (0.68, 262), (0.22, 290), (0.68, 316), (0.2, 348), (0.62, 376), (0.34, 412), (1.02, 409), (1.02, 362), (0.92, 346), (1.12, 326), (1.6, 300), (1.12, 276), (1.62, 250), (1.12, 226), (1.62, 200)]]
+COLLARV = [[(1.9, 204), (1.27, 226), (1.9, 246)], [(1.9, 254), (1.27, 276), (1.9, 296)], [(1.9, 306), (1.24, 330), (1.9, 340)], [(1.02, 424), (0.66, 428), (0.2, 452), (0.56, 459), (0.34, 494), (0.76, 480), (1.02, 482)]]
+# Round the rump: the flank's last tooth comes about the thigh, a violet patch over it and two tongues under it
+HAUNCH = [[(1.02, 458), (0.74, 482), (0.44, 418), (0.2, 418), (0.3, 462), (0.7, 530), (1.02, 498)]]
+HAUNCHV = [[(1.02, 440), (0.76, 452), (0.54, 404), (1.02, 396)], [(1.1, 520), (0.72, 556), (0.3, 494), (0.34, 520), (0.72, 584), (1.1, 540)]]
 
 
 def add_marks(b):
     # Painted into the hide, not laid on it: the game's outline follows every raised edge, and the flank was all ink.
-    flank = lambda V: 1 - inside(V[:, 1] - yz(772, 0)[0], 0.01) * inside(np.abs(V[:, 0]) - 0.062, 0.008) * inside(V[:, 2] - yz(0, 335)[1], 0.01)       # the breast stays plain
-    def mark(O, colour):
-        m = poly(O, yz, 0.004); b.paint(lambda V: m(V) * flank(V) * inside(-V[:, 1] + yz(842, 0)[0], 0.004), colour)
-    for O in GOLDS.values(): mark(O, GOLD)
-    for O in VIOLETS + NECKV: mark(O, MAGENTA)
-    for O in BROWNS + NECKS: mark(O, BROWN)
+    fore = lambda V: (lambda g, Y: np.maximum(inside(g - 1, 0.03), inside((Y - 338) * Q, 0.004)) * inside((Y - 505) * Q, 0.006) * inside(yz(690, 0)[0] * -1 + V[:, 1], 0.004))(*BREAST(V))
+    aft = lambda V: inside(RUMP(V)[0] - 1, 0.03)
+    def mark(m, colour, zone): b.paint(lambda V: m(V) * zone(V), colour, on=["trunk", "breast", "neck", "fore", "hind"])
+    flank = lambda V: (1 - fore(V)) * (1 - aft(V)) * inside((BREAST(V)[1] - 540) * Q, 0.004)
+    # The grounds: the throat's gold runs down the breast between the shoulders; the thigh's inner side is gold as the shank is
+    mark(BREAST.patch([(-1, 100), (3, 100), (3, 345), (1.1, 400), (0.62, 430), (0.3, 470), (0.2, 560), (-1, 560)], 0.007), THROAT, lambda V: inside(V[:, 1] + 0.12, 0.01))
+    mark(poly(GOLDS, yz, 0.004), GOLD, flank)
+    mark(BREAST.patch([(1.05, 352), (0.86, 372), (0.52, 414), (0.12, 450), (0.44, 470), (0.24, 508), (0.8, 494), (1.05, 496)], 0.005), GOLD, fore)
+    mark(RUMP.patch([(1.05, 386), (0.12, 386), (0.18, 474), (0.7, 546), (1.05, 511)], 0.005), GOLD, aft)
+    for O in VIOLETS: mark(poly(O, yz, 0.004), MAGENTA, flank)
+    for O in COLLARV: mark(BREAST.patch(O), MAGENTA, fore)
+    for O in HAUNCHV: mark(RUMP.patch(O), MAGENTA, aft)
+    for O in BROWNS: mark(poly(O, yz, 0.004), BROWN, flank)
+    for O in COLLAR: mark(BREAST.patch(O), BROWN, fore)
+    for O in HAUNCH: mark(RUMP.patch(O), BROWN, aft)
+    # Two chevrons above the knee, their points down on the leg's outer front
+    def chevron(at, w, wide, rise=44):
+        def m(V):
+            g, Y = KNEE(V); a = np.abs(g - 0.5); return inside((np.abs(Y - at + rise * a) - w / 2) * Q, 0.004) * inside(a - wide, 0.05)
+        return m
+    for at, w, wide, c in ((526, 24, 1.05, BROWN), (554, 16, 0.75, MAGENTA)): b.paint(chevron(at, w, wide), c, on=["fore"])
     tree = b.skin(0.009, 4)
     # Patches on the cheek, as far as the eye
     hs = side(only(b, ("skull", "muzzle"), 0.009))
@@ -155,16 +211,15 @@ def add_marks(b):
 
 
 def paints(b):
-    b.paint(poly([(500, 545), (548, 545), (562, 558), (578, 578), (640, 600), (640, 740), (500, 740)], yz, 0.005), GOLD, on=["hind"])
-    b.paint(poly([(700, 500), (790, 500), (790, 740), (700, 740)], yz, 0.012), GOLD, on=["fore"])
-    b.paint(lambda V: inside(V[:, 2] - (0.475 - 0.35 * np.abs(V[:, 0]) ** 1.2), 0.01), "#C7A04A", on=["trunk", "breast"])
-    b.paint(lambda V: inside(np.abs(V[:, 0]) - np.interp(V[:, 2], [0.4, 0.5, 0.6, 0.7], [0.06, 0.085, 0.085, 0.09]), 0.012) * inside(V[:, 1] + 0.18, 0.012) * smoothstep(0.47, 0.545, V[:, 2]), GOLD, on=["breast", "neck", "trunk"])
+    b.paint(poly([(500, 540), (545, 540), (560, 556), (578, 576), (640, 600), (640, 740), (500, 740)], yz, 0.005), SHANK, on=["hind"])
+    b.paint(poly([(690, 497), (800, 497), (800, 740), (690, 740)], yz, 0.008), GOLD, on=["fore"]); b.paint(poly([(690, 560), (800, 560), (800, 740), (690, 740)], yz, 0.012), SHANK, on=["fore"])
+    b.paint(lambda V: inside(V[:, 2] - (0.475 - 0.35 * np.abs(V[:, 0]) ** 1.2), 0.01), BELLY, on=["trunk", "breast"])
 
 
 def add_mane(b, tree):
     """Rough hair down the back of the neck to the withers: a ridge and locks that lie back from it."""
-    pts = [H(846, 146), P(822, 168), P(797, 190), P(783, 230), P(776, 275), P(757, 308), P(722, 330), P(692, 352)]
-    pts[0] = P(838, 156); V, F = tube(pts, [0.022, 0.03, 0.03, 0.028, 0.026, 0.026, 0.022, 0.008], seg=12, per=4); b.add("mane", outward((V * (0.8, 1, 1), F)), MANE, "head", fuse=False, surface="hair"); L = spline(pts, n=40); T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
+    pts = [PN(838, 156), PN(822, 168), PN(798, 192), PN(785, 232), PN(776, 275), PN(757, 308), PN(722, 330), PN(692, 352)]
+    V, F = tube(pts, [0.022, 0.03, 0.03, 0.028, 0.026, 0.026, 0.022, 0.008], seg=12, per=4); b.add("mane", outward((V * (0.8, 1, 1), F)), MANE, "head", fuse=False, surface="hair"); L = spline(pts, n=40); T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
     for i, j in enumerate((2, 6, 10, 13, 16, 19, 22, 26, 30, 34)):
         o = L[j]; back = np.cross(T[j], (1.0, 0, 0)); back = back if back[1] > 0 else -back; d = unit(*(back * 0.55 + T[j] * 0.9 + np.array([((i % 3) - 1) * 0.25, 0, 0]))); W = 0.062 if i < 7 else 0.05
         b.add(f"mlock{i}", lick([o - d * 0.01, o + d * W * 0.35 + back * 0.014, o + d * W * 0.75 + back * 0.022, o + d * W * 1.25 + back * 0.018], [0.018, 0.02, 0.0135, 0.0015], (1, 0, 0), 0.7), MANE if i % 2 else TAN_DK, "head" if j < 26 else "body", fuse=False, surface="hair")
