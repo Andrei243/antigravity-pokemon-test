@@ -1,10 +1,11 @@
 # Huggrizzle (No. 2760 of our own, grown from Bewear) sculpted from nothing on the skeleton and clips of the game's own
 # export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/huggrizzle.py -- <the export's Huggrizzle.glb> <out.glb>
-# From its drawing (docs/art/reference/gemini/alola/2760-Huggrizzle.jpg) and its three views: Bewear's two colours turned
-# about: a mountain of a pink bear, a cream oval on its belly, arms to the ground that end in paws as broad as its head
-# with grey claws; and its black gone into what a player must see first, a hood of black fur with the scowling face deep
-# in it and a cape that falls from it over the shoulders in points and down the back to the ground.
+# From its drawing (docs/art/reference/gemini/alola/2760-Huggrizzle.jpg) and its three views: Bewear's two colours
+# turned about: a mountain of a pink bear standing on two short legs, a cream oval on its belly, bowed arms whose paws,
+# as broad as its head and with grey claws, hang clear of the ground; and its black gone into what a player must see
+# first, a hood of black fur with the scowling face deep in it and a cape that falls from it over the shoulders in
+# points and down the back to the ground.
 # `tier` (a fall of fur or feathers over any surface, its hem drawn into uneven locks, each ridged) is the cape's and the
 # hood's one shape, and the other scripts of its lot take it through sibling("huggrizzle").
 # Joints: body (0, 0, 0.403), arm (0.154, 0, 0.56), head (0, -0.022, 0.605), ear (0.066, -0.022, 0.728), leg (0.088, 0, 0.224).
@@ -127,8 +128,8 @@ def add_hood(b):
     tier(b, "hoodback", hood_at, 9, lambda u: 78 + 0 * u, lambda u: 168 + 0 * u, "head", dark, deep=0.3, bump=0.012, rise=0.0, seed=3, closed=True, per=8, nv=7, thick=0.02)
     tier(b, "hoodrim", hood_at, 12, lambda u: OPEN(u) + 6, lambda u: OPEN(u) + 58 + 0 * u, "head", dark, deep=0.36, bump=0.009, rise=0.01, seed=8, closed=True, per=8, nv=7, thick=0.02)
     # its two sides meet under the chin in a point that lies on the breast
-    for i, (P, R) in enumerate((([(0.07, -0.13, 0.606), (0.044, -0.156, 0.575), (0.016, -0.166, 0.55), (-0.004, -0.158, 0.52)], [0.036, 0.04, 0.032, 0.002]), ([(-0.07, -0.13, 0.606), (-0.046, -0.152, 0.578), (-0.02, -0.162, 0.556), (0.0, -0.154, 0.53)], [0.036, 0.04, 0.032, 0.002]),
-                                ([(0.105, -0.09, 0.62), (0.082, -0.13, 0.58), (0.056, -0.15, 0.548), (0.03, -0.148, 0.514)], [0.034, 0.038, 0.03, 0.002]), ([(-0.105, -0.09, 0.62), (-0.082, -0.13, 0.58), (-0.056, -0.15, 0.548), (-0.034, -0.146, 0.516)], [0.034, 0.038, 0.03, 0.002]))):
+    for i, (P, R) in enumerate((([(0.07, -0.13, 0.606), (0.044, -0.156, 0.575), (0.016, -0.166, 0.558), (-0.004, -0.16, 0.536)], [0.036, 0.04, 0.032, 0.002]), ([(-0.07, -0.13, 0.606), (-0.046, -0.152, 0.578), (-0.02, -0.162, 0.562), (0.0, -0.156, 0.542)], [0.036, 0.04, 0.032, 0.002]),
+                                ([(0.105, -0.09, 0.62), (0.082, -0.13, 0.58), (0.056, -0.15, 0.556), (0.034, -0.15, 0.534)], [0.034, 0.038, 0.03, 0.002]), ([(-0.105, -0.09, 0.62), (-0.082, -0.13, 0.58), (-0.056, -0.15, 0.556), (-0.038, -0.148, 0.536)], [0.034, 0.038, 0.03, 0.002]))):
         b.add(f"throat{i}", lick(P, R, (0, -1, 0.3), 0.62), FURL if i == 0 else FUR, "head", fuse=False)
     # the lock that stands off the crown's front
     for i, (x, l, c) in enumerate(((0.0, 0.05, FURL), (0.03, 0.042, FUR), (-0.028, 0.04, FUR))):
@@ -169,33 +170,36 @@ def add_cape(b):
     # two falls over it, and the mantle over the shoulders, open before the breast
     tier(b, "row2", g(lo + 0.005, hi - 0.005), 7, lambda u: 0.6 + 0 * u, lambda u: hem(w(u), ([98, 120, 150, 180], [0.335, 0.3, 0.245, 0.2])), "body", dark, deep=0.27, bump=0.014, rise=0.012, thick=0.028, seed=11, per=11, nv=9, sway=0.7, jitter=0.4)
     lo2, hi2 = 14 / 360, 346 / 360; w2 = lambda u: lo2 + (hi2 - lo2) * u
-    tier(b, "mantle", g(lo2, hi2), 15, lambda u: hem(w2(u), ([14, 60, 100], [0.6, 0.63, 0.655])), lambda u: hem(w2(u), ([14, 30, 50, 75, 100, 130, 160, 180], [0.535, 0.475, 0.43, 0.398, 0.385, 0.39, 0.36, 0.335])), "body", dark, deep=0.25, bump=0.013, rise=0.018, thick=0.026, seed=2, per=11, nv=10, sway=0.8, jitter=0.4)
-    tier(b, "collar", g(lo2, hi2), 11, lambda u: hem(w2(u), ([14, 50, 100], [0.605, 0.645, 0.688])), lambda u: hem(w2(u), ([14, 30, 60, 90, 130, 180], [0.575, 0.555, 0.525, 0.51, 0.505, 0.5])), "body", dark, deep=0.36, bump=0.013, rise=0.03, thick=0.024, seed=9, per=11, nv=8, mix=0.45, sway=0.8, jitter=0.4)
+    tier(b, "mantle", g(lo2, hi2), 15, lambda u: hem(w2(u), ([14, 60, 100], [0.606, 0.63, 0.655])), lambda u: hem(w2(u), ([14, 30, 50, 75, 100, 130, 160, 180], [0.56, 0.522, 0.468, 0.415, 0.385, 0.39, 0.36, 0.335])), "body", dark, deep=0.25, bump=0.013, rise=0.018, thick=0.026, seed=2, per=11, nv=10, sway=0.8, jitter=0.4)
+    tier(b, "collar", g(lo2, hi2), 11, lambda u: hem(w2(u), ([14, 50, 100], [0.605, 0.645, 0.688])), lambda u: hem(w2(u), ([14, 30, 60, 90, 130, 180], [0.58, 0.566, 0.53, 0.51, 0.505, 0.5])), "body", dark, deep=0.36, bump=0.013, rise=0.03, thick=0.024, seed=9, per=11, nv=8, mix=0.45, sway=0.8, jitter=0.4)
 
 
 def add_breast(b, tree):
     """The fur of its breast in points, the crease of each side of it, and the cream oval on its belly."""
     at = caster(tree, lambda u, v: (np.array([u * 1.6, -0.55, v]), unit(-u * 1.45, 1, 0)))
-    fur = lambda u, s: at(np.ravel(u) * 0.19 - 0.095, np.ravel(s), np.zeros(np.size(u))).reshape(*np.shape(u), 3)
-    for i, (n, top, drop, seed) in enumerate(((5, 0.535, 0.385, 4),)):
-        tier(b, f"breast{i}", fur, n, lambda u, top=top: top + 0 * u, lambda u, drop=drop: drop + 0.1 * np.abs(2 * u - 1) ** 1.2, "body", (PINKD, PINK, PINKL), deep=0.3, bump=0.008, thick=0.012, rise=0.004 + 0.007 * i, per=8, nv=7, seed=seed, mix=0.4)
+    # broad flat locks, their roots under the mantle, that come to a point over the middle of the breast
+    for i, (u0, u1, tip, r, h) in enumerate(((0.09, 0.1, 0.476, 0.031, 0.0), (-0.09, -0.1, 0.476, 0.031, 0.0), (0.05, 0.058, 0.436, 0.035, 0.004), (-0.05, -0.058, 0.436, 0.035, 0.004), (0.0, 0.0, 0.392, 0.041, 0.008))):
+        z = np.array([0.585, 0.585 + (tip - 0.585) * 0.45, 0.585 + (tip - 0.585) * 0.78, tip]); x = np.array([u0, u0 * 0.7 + u1 * 0.3, u1, u1 * 0.86])
+        b.add(f"breast{i}", lick(at(x, z, np.array([0.0, 0.004, 0.008, 0.011]) + h), [r, r * 1.05, r * 0.74, 0.0015], unit(x[1] * 3, -1, 0.1), 0.4), PINK, "body", fuse=False, surface="fur")
     b.add("oval", cutout(at, so.oval(0.07, 0.076, (0.0, 0.285), n=34, p=2.1), 0.004, 0.01, 0.018), CREAM, "body", fuse=False)
 
 
 # ==== the arms ======================================================================================================================
-AS, AE, AF, AW = (0.17, -0.004, 0.522), (0.226, 0.004, 0.385), (0.243, -0.03, 0.27), (0.232, -0.06, 0.18)
+# they bow out from under the mantle and the paws hang beside the knees, well off the ground and clear of the legs
+AS, AE, AF, AW = (0.17, -0.004, 0.522), (0.252, 0.004, 0.415), (0.291, -0.014, 0.33), (0.286, -0.036, 0.252)
+PAW = np.array([0.055, 0.022, 0.07])
 
 
 def add_arms(b):
     b.add("delt", ell((0.17, 0.0, 0.52), (0.078, 0.084, 0.08)), PINK, "arm{s}", mirror=True)
-    b.add("arm", tube([AS, AE, AF, AW], [0.074, 0.08, 0.088, 0.07], seg=22), PINK, "arm{s}", mirror=True)
-    b.add("palm", ell((0.226, -0.076, 0.13), (0.052, 0.066, 0.064)), PINK, "arm{s}", mirror=True)
+    b.add("arm", tube([AS, AE, AF, AW], [0.074, 0.079, 0.084, 0.069], seg=22), PINK, "arm{s}", mirror=True)
+    b.add("palm", ell(np.array([0.226, -0.076, 0.13]) + PAW, (0.052, 0.066, 0.064)), PINK, "arm{s}", mirror=True)
     for i, (x, y, z, d, r) in enumerate(((0.204, -0.138, 0.108, (-0.12, -0.35, -1), 0.0265), (0.226, -0.104, 0.082, (-0.06, -0.24, -1), 0.028), (0.24, -0.056, 0.08, (-0.03, -0.1, -1), 0.028), (0.24, -0.012, 0.094, (0.0, 0.05, -1), 0.0255), (0.176, -0.104, 0.146, (-0.55, -0.5, -0.9), 0.025))):
-        p = np.array([x, y, z]); d = unit(*d); e = p + d * 0.03
+        p = np.array([x, y, z]) + PAW; d = unit(*d); e = p + d * 0.03
         b.add(f"finger{i}", tube([p - d * 0.03, p, e], [r, r * 1.04, r * 0.92], seg=14), PINK, "arm{s}", mirror=True)
         way = np.array([-0.35, -0.2, 0]); V, F = lick([e - d * 0.004, e + d * 0.024, e + d * 0.042 + way * 0.018, e + d * 0.052 + way * 0.05], [0.0145, 0.0155, 0.0105, 0.0015], (0, 1, 0), 0.95)
         b.add(f"claw{i}", (V, F), None, "arm{s}", tint=ex.lit(V, F, CLAW), fuse=False, mirror=True, surface="shell")
-    b.paint(lambda P: 0.45 * smoothstep(0.125, 0.105, P[:, 2]) * sum(inside(np.abs(P[:, 1] - y) - 0.004, 0.006) for y in (-0.122, -0.08, -0.034)), PINKE, on=["finger", "palm"])
+    b.paint(lambda P: 0.45 * smoothstep(0.125, 0.105, P[:, 2] - PAW[2]) * sum(inside(np.abs(P[:, 1] - PAW[1] - y) - 0.004, 0.006) for y in (-0.122, -0.08, -0.034)), PINKE, on=["finger", "palm"])
 
 
 def ease_cape(b, ob, parts):
@@ -222,10 +226,10 @@ def huggrizzle(src, out):
                brow=(0.02, 0.6), line=0.3, fine=0.008, rim=1.2, lashes=([(-1.25, -0.36), (-0.55, 0.12), (0.05, 0.47), (0.62, 0.74), (1.15, 0.8)], 0.0085))
     add_arms(b); arm = b.skin(0.0078)
     P = []
-    for p, n, d, l in (((0.32, 0.02, 0.36), (1, 0.2, 0), (0.25, 0.25, -1), 0.036), ((0.32, 0.03, 0.27), (0.8, 0.5, 0), (0.18, 0.25, -1), 0.034), ((0.31, -0.06, 0.2), (1, 0, 0), (0.12, 0.0, -1), 0.032)):
+    for p, n, d, l in (((0.36, 0.03, 0.43), (1, 0.5, 0), (0.3, 0.3, -1), 0.07), ((0.4, 0.04, 0.35), (1, 0.6, 0), (0.12, 0.3, -1), 0.075), ((0.4, 0.05, 0.29), (0.7, 0.9, 0), (-0.05, 0.3, -1), 0.065)):
         q = arm.find_nearest(Vector(p)); P.append((np.array(q[0]), np.array(q[1]), d, l))
-    n0 = len(k.parts); tips(b, "armfur", P, PINK, "armR", w=0.024, off=0.22)
-    tips(b, "armfurL", [(p * (-1, 1, 1), n * (-1, 1, 1), np.array(d) * (-1, 1, 1), l) for p, n, d, l in P], PINK, "armL", w=0.024, off=0.22)
+    n0 = len(k.parts); tips(b, "armfur", P, PINK, "armR", w=0.032, off=0.24)
+    tips(b, "armfurL", [(p * (-1, 1, 1), n * (-1, 1, 1), np.array(d) * (-1, 1, 1), l) for p, n, d, l in P], PINK, "armL", w=0.032, off=0.24)
     b.build(voxel=0.0078, smooth=4, band=0.006, wband=0.03, name="arms")
     k.export(out)
 
