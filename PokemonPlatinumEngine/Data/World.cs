@@ -1262,10 +1262,16 @@ public static class WorldMapBuilder
             for (int z = z0; z <= z1; z++)
                 for (int x = x0; x <= x1; x++)
                     if (Wall(x, z)) tiles.Add((x, z));
+            // What the town is known by stands as what it is, as high as the blocked ground behind it lets it
+            var landmark = MapStructures.KindOfDoor(warp.Target) == null && !map.BuildingKinds.ContainsKey((dx, dz)) ? MapStructures.LandmarkOf(warp.Target) : null;
+            int spare = 0;
+            while (landmark is { Storeys: >= 3 } && spare < 6 && Enumerable.Range(x0, x1 - x0 + 1).All(x => blank.Contains((x, z0 - 1 - spare)) && !taken.Contains((x, z0 - 1 - spare)))) spare++;
+            var (storeys, shallow) = MapStructures.Raised(landmark?.Storeys ?? 0, z1 - z0 + 1, spare);
             var info = new BuildingInfo
             {
                 X0 = x0, Y0 = z0, X1 = x1, Y1 = z1, RoofTile = TileType.RoofRed, TownsRoof = true,
-                Kind = map.BuildingKinds.TryGetValue((dx, dz), out var noted) ? noted : MapStructures.KindOfDoor(warp.Target) ?? BuildingKind.House
+                Kind = map.BuildingKinds.TryGetValue((dx, dz), out var noted) ? noted : MapStructures.KindOfDoor(warp.Target) ?? landmark?.Kind ?? BuildingKind.House,
+                Storeys = storeys > 1 ? storeys : 0, Shallow = shallow, Sign = landmark?.Sign
             };
             // The house stands on the ground before its door: its tiles were raised as bare rock while nobody knew what
             // they were (RaiseRock), and a house on that would stand on a plinth (plan 19 · K1)

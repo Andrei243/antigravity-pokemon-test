@@ -57,8 +57,25 @@ internal static partial class BuildingArt
         PokemonType.Electric => Rgb(236, 196, 64),
         PokemonType.Poison => Rgb(150, 92, 178),
         PokemonType.Bug => Rgb(168, 184, 64),
+        PokemonType.Fire => Rgb(222, 92, 54),
+        PokemonType.Psychic => Rgb(220, 104, 160),
+        PokemonType.Ground => Rgb(190, 134, 78),
+        PokemonType.Dragon => Rgb(84, 88, 186),
+        PokemonType.Flying => Rgb(128, 160, 220),
+        PokemonType.Normal => Rgb(178, 164, 140),
+        PokemonType.Dark => Rgb(86, 78, 96),
+        PokemonType.Fairy => Rgb(236, 150, 190),
         _ =>Rgb(150, 128, 100)
     };
+
+    // A Gym's type: what its building says, else its Leader's, read from the room behind its door
+    private static PokemonType? LeadersType(BuildingInfo b)
+    {
+        if (b.Theme != null) return b.Theme;
+        foreach (var (_, target) in b.Doors)
+            if (target != null && Data.MapDatabase.Get(target) is { IsIndoors: true } room && room.ArenaType is { } type) return type;
+        return null;
+    }
 
     /// <summary>The colour of a hall's roof and entrance, by what it is.</summary>
     private static Color HallColor(string? sign) => sign switch
@@ -67,6 +84,8 @@ internal static partial class BuildingArt
         "PAL PARK" => Rgb(96, 168, 104),
         "MARSH" => Rgb(116, 156, 84),
         "RIBBONS" => RibbonRose,
+        "SAFARI" => Rgb(104, 150, 72),
+        "TENT" => Rgb(206, 82, 66),
         _ => Rgb(214, 170, 72)
     };
 
@@ -259,6 +278,12 @@ internal static partial class BuildingArt
                 Wall = WallKind.Brick, Roof = RoofShape.Gable, RoofColor = Rgb(92, 110, 156), Window = WindowKind.Sash,
                 Sign = SignKind.School, Portal = 84, Accent = Rgb(74, 96, 150), Chimney = true
             },
+            // The head offices of the old regions, found at their doors: towers of glass and pale panels, a band and a mast
+            BuildingKind.Office when b.TownsRoof && b.Sign is "SILPH CO" or "DEVON" or "SPACE" => block with
+            {
+                Band = true, Accent = b.Sign switch { "SILPH CO" => Rgb(58, 122, 196), "DEVON" => Rgb(196, 92, 62), _ => Rgb(66, 82, 150) },
+                Gear = b.Sign == "SPACE" ? RoofGear.Dish | RoofGear.Mast | RoofGear.Vents : RoofGear.Vents | RoofGear.Skylight | RoofGear.Mast
+            },
             BuildingKind.Office => block with { Sign = SignKind.Poketch, Accent = Rgb(40, 150, 150), Gear = RoofGear.Vents | RoofGear.Skylight },
             BuildingKind.TvStation => block with { Storeys = 3, Sign = SignKind.Tv, Accent = Rgb(214, 72, 96), Gear = RoofGear.Vents | RoofGear.Mast | RoofGear.Dish },
             BuildingKind.Terminal => block with { Sign = SignKind.Globe, Accent = Rgb(70, 136, 232), Gear = RoofGear.Globe | RoofGear.Skylight },
@@ -275,12 +300,12 @@ internal static partial class BuildingArt
             // over it was a slope of tiles as wide as the street
             BuildingKind.Gym when town == Architecture.Metropolis => shop with
             {
-                Roof = RoofShape.Flat, RoofColor = GymColor(b.Theme), Accent = PixelCanvas.Shadow(GymColor(b.Theme), 0.12f),
+                Roof = RoofShape.Flat, RoofColor = GymColor(LeadersType(b)), Accent = PixelCanvas.Shadow(GymColor(LeadersType(b)), 0.12f),
                 Sign = SignKind.Text, SignText = "GYM", Portal = 84, Gear = RoofGear.Vents
             },
             BuildingKind.Gym => shop with
             {
-                RoofColor = snowy ? SnowRoof : GymColor(b.Theme), Accent = PixelCanvas.Shadow(GymColor(b.Theme), 0.12f),
+                RoofColor = snowy ? SnowRoof : GymColor(LeadersType(b)), Accent = PixelCanvas.Shadow(GymColor(LeadersType(b)), 0.12f),
                 Sign = SignKind.Text, SignText = "GYM", Portal = 84
             },
             // The lodges either side of the Battle Frontier's gate: pale stone under the Frontier's blue
@@ -298,6 +323,9 @@ internal static partial class BuildingArt
             // A shop is its town's house with its name over the door; a store of several storeys is a block
             // (and Black City's market stalls are its slate with a shop's glass, plan 22 · U10, the last part)
             BuildingKind.Shop when town == Architecture.Nightfall => house with { Home = false, GlassDoor = true, Window = WindowKind.Shop },
+            // A game corner under a roof of magenta, a department store with a band to each storey
+            BuildingKind.Shop when b.Sign == "GAMES" => shop with { RoofColor = ArcadeMagenta, Accent = PixelCanvas.Shadow(ArcadeMagenta, 0.12f), Portal = 84 },
+            BuildingKind.Shop when b.TownsRoof && b.Sign == "STORE" => block with { Band = true, Accent = Rgb(214, 96, 72), Gear = RoofGear.Vents | RoofGear.Skylight },
             BuildingKind.Shop => b.Storeys >= 3
                 ? block with { Accent = Rgb(214, 96, 72), Gear = RoofGear.Vents | RoofGear.Skylight }
                 : house.Pitched ? house with { Home = false, Portal = 52, Chimney = false } : block with { Accent = house.Accent },
