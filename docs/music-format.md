@@ -85,7 +85,8 @@ Data/music/
   carpathia/   vatra_nucului, ochisoara, pescarusa, campia (Routes 12 and 13, Fierbătoarea), portile_de_arama, and the
                two trials' songs, calus and corul, which keep their trial's tempo and have one arrangement; palat (the
                League's rooms in Voioasa's palace, one arrangement), battle_elite_four (a geampara, in 7/16), battle_champion
-               and battle_rival (a sârba, in triplets), found by their role's name (plan 46)
+               and battle_rival (a sârba, in triplets), victory_elite_four (a geampara again) and victory_champion, all found
+               by their role's name; eye_elite_four and eye_champion, played by the five's own scripts (plan 46)
   sinnoh/      twinleaf, route201 (and Route 219, Verity Lakefront), route202, route203 (Routes 203, 204, 218 and
                Iron Island), route205 (Route 205, the Valley Windworks, the Fuego Ironworks), sandgem, jubilife,
                oreburgh, floaroma (and the meadow), lake (Lakes Verity and Valor), lab, cave (Oreburgh Gate, the Ravaged

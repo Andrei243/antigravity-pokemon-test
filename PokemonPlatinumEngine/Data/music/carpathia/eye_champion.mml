@@ -1,0 +1,43 @@
+# Ruxandra lowers the bucium: its last call still in the room, in C minor, and a violin takes up what it was saying over a
+# harp and low strings, climbing to where the battle will begin. Original composition for this game (plan 46 · CP26), in
+# the modern sound.
+title Eyes Meet! Champion (Carpathia)
+tempo 92
+meter 4/4
+reverb 0.36
+room hall 2.6
+
+track lead violin vol=0.74 pan=-0.05 rev=0.34
+  r1 |
+  L o4 g4 o5 c4 e-4. f8 | o5 e-4. d8 c4 o4 a-4 | o4 b-4 o5 e-4 g2 | o5 f4. e-8 d4 o4 b-4 |
+  o5 a-4. g8 f4 c4 | o5 g4. f8 e-4 c4 | o5 c4 e-4 a-4 o6 c4 | o5 b2 o6 d2 |
+
+track call bucium vol=0.7 pan=-0.25 rev=0.46
+  o4 c4. g8 o5 c2 |
+  L r1 | r1 | r1 | r1 |
+  r1 | r1 | r1 | o4 g2. r4 |
+
+track harp harp vol=0.5 pan=0.3 rev=0.34
+  r1 |
+  L o4 c8 e-8 g8 o5 c8 o4 g8 e-8 g8 e-8 | o4 a-8 o5 c8 e-8 a-8 e-8 c8 e-8 c8 | o4 e-8 g8 b-8 o5 e-8 o4 b-8 g8 b-8 g8 | o4 b-8 o5 d8 f8 b-8 f8 d8 f8 d8 |
+  o4 f8 a-8 o5 c8 f8 c8 o4 a-8 o5 c8 o4 a-8 | o4 c8 e-8 g8 o5 c8 o4 g8 e-8 g8 e-8 | o4 a-8 o5 c8 e-8 a-8 e-8 c8 e-8 c8 | o4 g8 b8 o5 d8 g8 d8 o4 b8 o5 d8 o4 b8 |
+
+track pad orchestra vol=0.32 pan=-0.25 rev=0.34 width=0.9
+  o4 (c e- g)1 |
+  L o4 (c e- g)1 | o4 (c e- a-)1 | o4 (e- g b-)1 | o4 (d f b-)1 |
+  o4 (c f a-)1 | o4 (c e- g)1 | o4 (c e- a-)1 | o4 (d g b)1 |
+
+track voices choir vol=0.14 pan=0.22 rev=0.46
+  r1 |
+  L r1 | r1 | r1 | r1 |
+  o4 (f > c)1 | o4 (g > c)1 | o4 (a- > e-)1 | o4 (g > d)1 |
+
+track bass contrabass vol=0.62 rev=0.14
+  r1 |
+  L o3 c1 | o2 a-1 | o3 e-1 | o2 b-1 |
+  o3 f1 | o3 c1 | o2 a-1 | o2 g1 |
+
+track timpani timpani vol=0.36 pan=-0.1 rev=0.28
+  r1 |
+  L o3 c4 r2. | r1 | r1 | r1 |
+  o3 f4 r2. | r1 | r1 | o2 g8 g8 g8 g8 g16 g16 g16 g16 g8 g8 |
