@@ -325,6 +325,7 @@ if (mode == "kitwalk") h.KitWalkMode();
 if (mode == "steady") h.SteadyMode();
 if (mode == "regions") h.RegionsMode();
 if (mode == "wildlife") h.WildlifeMode();
+if (mode == "travel") h.TravellersMode();
 
 h.Close();
 Raylib.CloseWindow();

@@ -43,6 +43,7 @@ public sealed partial class WorldRenderer
         if (map != regionOf) (regionOf, regionId) = (map, RegionDatabase.RegionOfMap(map.Name)?.Id ?? "");
         var moment = new WildMoment(map, px, pz, hour, weather, Life.Now, SeasonOf(map), (x, z) => Relief.At(map, x, z));
         FieldWildlife.Quads(moment, wild);
+        GatherTravel(map, moment);
         FindLamps(map);
         if (FieldWildlife.IsNight(hour)) FieldWildlife.Moths(moment, lampPosts, wild);
         if (player == null || GrownField) return;
@@ -477,13 +478,17 @@ public sealed partial class WorldRenderer
         beacons.Clear();
         roofLamps.Clear();
         skyBeams.Clear();
+        shows.Clear();
         if (map.IsIndoors || map.IsCave) return;
         float vs = MapScene.VerticalScaleOf(map);
         foreach (var b in MapStructures.BuildingsOf(map))
         {
             float middle = (b.X0 + b.X1 + 1) / 2f, ground = Relief.At(map, b.X0 + b.Width / 2f, b.Y1 + 0.5f);
             if (!b.Annex && b.Doors.Exists(d => d.Target is { } to && Array.Exists(ShowPlaces, to.Contains)))
+            {
+                shows.Add(new Vector2(middle, b.Y1 + 1f));
                 skyBeams.Add((middle, ground + 1.2f * vs, b.Y0 + 0.2f, ShowTints[(b.X0 + b.Y0) % ShowTints.Length]));
+            }
             if (!b.Annex && BuildingArt.StyleOf(b, map.ArchitectureAt(b.X0, b.Y1)) is var raised && (raised.FlatTop || raised.Roof == RoofShape.Flat && raised.Storeys >= 4))
             {
                 if (!raised.FlatTop)

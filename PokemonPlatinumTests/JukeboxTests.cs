@@ -207,14 +207,16 @@ public class JukeboxTests
         // HIDDEN ITEMS GLINT, plan 38 · EX3, after that)
         // (RESOLUTION, for other shapes of screen, last before Help)
         Assert.Equal(OptionRow.Resolution, rows[^3]);
-        Assert.Equal(OptionRow.ItemGlints, rows[^4]);
-        Assert.Equal(OptionRow.Care, rows[^5]);
-        Assert.Equal(OptionRow.BattleCamera, rows[^6]);
-        Assert.Equal(OptionRow.Coop, rows[^7]);
-        Assert.Equal(OptionRow.StreamSafe, rows[^8]);
-        Assert.Equal(OptionRow.StreamFeed, rows[^9]);
-        Assert.Equal(OptionRow.Packs, rows[^10]);
-        Assert.Equal(OptionRow.Jukebox, rows[^11]);
+        // (THE MOUSE'S CAMERA, for the open regions, after the glints)
+        Assert.Equal(OptionRow.MouseCamera, rows[^4]);
+        Assert.Equal(OptionRow.ItemGlints, rows[^5]);
+        Assert.Equal(OptionRow.Care, rows[^6]);
+        Assert.Equal(OptionRow.BattleCamera, rows[^7]);
+        Assert.Equal(OptionRow.Coop, rows[^8]);
+        Assert.Equal(OptionRow.StreamSafe, rows[^9]);
+        Assert.Equal(OptionRow.StreamFeed, rows[^10]);
+        Assert.Equal(OptionRow.Packs, rows[^11]);
+        Assert.Equal(OptionRow.Jukebox, rows[^12]);
 
         var options = new OptionsScreen();
         options.Open();
