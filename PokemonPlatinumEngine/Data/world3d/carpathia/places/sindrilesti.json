@@ -134,7 +134,7 @@
     },
     // He paints the cemetery's crosses, and reads out what they say (sindrilesti.txt)
     {
-      "name": "cross_painter", "at": [-362.6, 52, -583.4], "yaw": 30, "look": "expert_m", "displayName": "Gavril",
+      "name": "cross_painter", "at": [-362.6, 52, -583.4], "yaw": 30, "look": "old_man", "displayName": "Gavril",
       "script": "CrossPainter"
     },
     {

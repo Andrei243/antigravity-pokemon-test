@@ -6,6 +6,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 - Carpathia's wooden north has music of its own: a hill band's fiddle on the roads and in Șindrilești, a deep, watchful song for the old forest, and the sisters' chant at Zugrava's painted monastery.
 - Beside Șindrilești's wooden church stands its cemetery of painted crosses, each with a picture of somebody's life on it. Gavril, who paints them, will read you what they say.
+- The roots that save the painted scene at Zugrava can be seen now.
 - The Fresco Flake from Zugrava's wall has a use: the crafting kit paints it onto a Soothe Bell.
 - A real-time battle that neither side can win now always ends, even against a Trainer who keeps swapping.
 - Two of Carpathia's Leaders have a trial before their battle. Nicoleta lends you her sailing skiff to take round ten buoys in Pescărușa's harbour, each passed on the side its arrow points to, before the tide turns. Pavel lends you a wing of reeds: leap from the first of the delta's new reed towers, ride the warm air where the white birds circle, and land on six towers to ring their bells. Failing costs nothing, and a save that already has their badge is never asked.

@@ -128,6 +128,19 @@ public class OpenMonumentFlagTests
         Assert.True(first.Vertices.Max(v => v.Y) > 0.4f, $"{kind} lies flat");
     }
 
+    [Fact]
+    public void TheRootsOnTheWallFaceWhoeverLooksAtIt()
+    {
+        // The monuments' pass leaves out faces seen from behind: wound the other way round, the roots were never drawn (2026-12-27)
+        var mesh = new MeshBuilder();
+        OpenMonumentArt.Build(new OpenMonument("roots", OpenMonumentKind.WallRoots, OpenBox.Metres("roots", 0, 0, 0, 4.6, 3.9, 0.24), PokemonPlatinumEngine.Data.Direction.Down), new KitBuilder(new ArtSheet(), 1f), mesh, 0f);
+        for (int i = 0; i + 2 < mesh.VertexCount; i += 3)
+        {
+            var n = System.Numerics.Vector3.Cross(mesh.Vertices[i + 1] - mesh.Vertices[i], mesh.Vertices[i + 2] - mesh.Vertices[i]);
+            Assert.True(n.Z > 0, $"triangle {i / 3} faces the wall");
+        }
+    }
+
     [Theory]
     [InlineData("a painted cross, a1", 0)]
     [InlineData("a painted cross, d8", 7)]
