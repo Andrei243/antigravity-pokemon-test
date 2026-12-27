@@ -375,8 +375,9 @@ public partial class GameEngine
         landUnderRock.Settle(open.Map.Ground, eye);
         landWalkers.Clear();
         landWalkers.Add(feet);
-        landWalkers.Add(on.Frame.Own);
-        landWalkers.Add(on.Frame.Foe);
+        // (the grass parts round the bodies where they are, and not where they stand when nothing moves them)
+        landWalkers.Add(battleRenderer.LandFeet(BattleSide.Player));
+        landWalkers.Add(battleRenderer.LandFeet(BattleSide.Enemy));
         var scene = new OpenScene(open.Map, feet, yaw, picture.Pose, OpenPlayerLook, picture.Eye, picture.Target,
             battlePhoto?.Hour ?? OpenPictureHour, picture.Weather, (float)landUnderRock.Share, FrameClock.Now, place.Afloat && mount == null && bike == null, picture.Lens,
             FiguresRoundTheBattle(open, meeting), landWalkers, mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share,

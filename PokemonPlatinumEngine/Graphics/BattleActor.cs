@@ -41,7 +41,7 @@ internal struct ActorBody
 }
 
 /// <summary>One move as a body plays it: who, how, and when. Times are the battle's own clock's, seconds.</summary>
-internal sealed class LandAct
+internal sealed class BodyAct
 {
     public required BattleSide Side { get; init; }
     public required string Move { get; init; }
@@ -97,7 +97,7 @@ internal sealed class BattleActor
     private readonly BattleFrame frame;
     private readonly LandTouch? touch;
     // (what a side was doing goes on until what it is told next begins)
-    private readonly LandAct?[] acts = new LandAct?[2], actsBefore = new LandAct?[2];
+    private readonly BodyAct?[] acts = new BodyAct?[2], actsBefore = new BodyAct?[2];
     private readonly Struck?[] struck = new Struck?[2], struckBefore = new Struck?[2];
     private readonly ActorSize[] sizes = { ActorSize.Typical(1f), ActorSize.Typical(1f) };
     private int count;
@@ -124,7 +124,7 @@ internal sealed class BattleActor
     public void Clear(BattleSide side) => (acts[I(side)], struck[I(side)], actsBefore[I(side)], struckBefore[I(side)]) = (null, null, null, null);
 
     /// <summary>The act a side's body is in, or null.</summary>
-    public LandAct? ActOf(BattleSide side, float time)
+    public BodyAct? ActOf(BattleSide side, float time)
     {
         var act = acts[I(side)] is { } next && time < next.Start ? actsBefore[I(side)] : acts[I(side)];
         return act != null && time >= act.Start && time < act.Home ? act : null;
@@ -137,15 +137,15 @@ internal sealed class BattleActor
     }
 
     /// <summary>The move being played now or about to be, of either side, but for a pose on the spot: what the camera goes with.</summary>
-    public LandAct? Staged(float time)
+    public BodyAct? Staged(float time)
     {
-        LandAct? found = null;
+        BodyAct? found = null;
         foreach (var act in acts)
             if (act is { Way: not ActWay.Self } && time < act.Home && (found == null || act.Blow > found.Blow)) found = act;
         return found;
     }
 
-    private void Set(LandAct act)
+    private void Set(BodyAct act)
     {
         actsBefore[I(act.Side)] = acts[I(act.Side)];
         acts[I(act.Side)] = act;
@@ -173,7 +173,7 @@ internal sealed class BattleActor
         {
             // A pose where it stands: only a dance is more than the clip the stage has for it
             if (!data.Flags.HasFlag(MoveFlags.Dance)) return 0f;
-            var dance = new LandAct { Side = side, Move = shown.Move, Type = shown.Type, Way = way, Start = time, Blow = time + BattleAnimator.ImpactTime, Home = time + 1.2f, Lands = false, Dances = true, Seed = seed, Contact = 0f };
+            var dance = new BodyAct { Side = side, Move = shown.Move, Type = shown.Type, Way = way, Start = time, Blow = time + BattleAnimator.ImpactTime, Home = time + 1.2f, Lands = false, Dances = true, Seed = seed, Contact = 0f };
             Set(dance);
             touch?.Danced(dance, HomeOf(side), sizes[I(side)]);
             return 0f;
@@ -191,7 +191,7 @@ internal sealed class BattleActor
         float start = time + wait;
         bool lands = !shown.Missed && !shown.Blocked && shown.Category != MoveCategory.Status;
         var (me, foe) = (sizes[I(side)], sizes[I(Other(side))]);
-        var act = new LandAct
+        var act = new BodyAct
         {
             Side = side, Move = shown.Move, Type = shown.Type, Way = way, Call = MoveStaging.CallOf(shown.Move), Thrown = MoveStaging.ThrownBy(shown.Move),
             Start = start, Blow = start + blow, Home = start + blow + HomeAfter(way), Lands = lands, Under = under, Above = above, Dark = BodyMotions.WayOf(shown.Move) == GoneWay.Dark && way == ActWay.Burrow,
@@ -212,7 +212,7 @@ internal sealed class BattleActor
         _ => 0.8f
     };
 
-    private static Struck BlowOf(LandAct act, ActorSize me, ActorSize foe)
+    private static Struck BlowOf(BodyAct act, ActorSize me, ActorSize foe)
     {
         // The heavier the one that strikes beside the one that is struck, the further
         float weight = MathF.Sqrt(me.Tall / MathF.Max(0.2f, foe.Tall));
@@ -235,6 +235,25 @@ internal sealed class BattleActor
         };
     }
 
+    /// <summary>How much a heavy landing shakes the camera at a moment, 0 to 1.</summary>
+    public float ShakeAt(float time)
+    {
+        float most = 0f;
+        foreach (var act in acts)
+        {
+            if (act == null || time < act.Blow || !act.Lands && act.Way != ActWay.Leap) continue;
+            var (amount, seconds) = act.Way switch
+            {
+                ActWay.Leap => (0.55f, 0.35f), ActWay.Burrow when !act.Dark => (0.45f, 0.35f), ActWay.Throw when act.Thrown == Thrown.Stones => (0.5f, 0.6f),
+                ActWay.Call when act.Call == CalledUp.Tremor => (1.1f, 1.1f), ActWay.Call when act.Call == CalledUp.Wave => (0.45f, 0.6f), ActWay.Strike => (0.25f, 0.2f), _ => (0f, 1f)
+            };
+            // (a small one shakes nothing)
+            amount *= Math.Clamp(sizes[I(act.Side)].Tall / 1.2f, 0.35f, 1.3f);
+            most = MathF.Max(most, amount * (1f - Math.Clamp((time - act.Blow) / seconds, 0f, 1f)));
+        }
+        return most;
+    }
+
     // ------------------------------------------------------------------ where everybody is
 
     private Vector3 HomeOf(BattleSide side) => frame.Feet(side);
@@ -255,7 +274,7 @@ internal sealed class BattleActor
     }
 
     /// <summary>How far along its line to the foe a side's body is, metres (its own place is nought), and how far through its act (0 to 1 at the blow, on to 2 at home).</summary>
-    public (float Along, float Up, float Share) Progress(LandAct act, float time)
+    public (float Along, float Up, float Share) Progress(BodyAct act, float time)
     {
         var body = Of(act.Side, time);
         var from = body.Feet - HomeOf(act.Side);
@@ -263,7 +282,7 @@ internal sealed class BattleActor
         return (Vector3.Dot(from, Toward(act.Side)), MathF.Max(0f, from.Y), share);
     }
 
-    private void Play(LandAct act, float time, ref ActorBody body)
+    private void Play(BodyAct act, float time, ref ActorBody body)
     {
         var me = sizes[I(act.Side)];
         float t = time - act.Start, since = time - act.Blow, blow = act.Blow - act.Start;

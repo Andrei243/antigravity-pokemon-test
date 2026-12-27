@@ -37,7 +37,7 @@ internal sealed class LandTouch
     public const float Lasts = 20f, Fades = 7f;
 
     /// <summary>The most marks, solids and puffs kept at a time, and the most quads drawn over the land in a frame: the oldest go first.</summary>
-    public const int MostMarks = 72, MostSolids = 40, MostPuffs = 90, MostQuads = 260;
+    public const int MostMarks = 72, MostSolids = 56, MostPuffs = 90, MostQuads = 260;
 
     private const float PuffTime = 0.8f, BladeTime = 0.9f;
 
@@ -57,7 +57,7 @@ internal sealed class LandTouch
     private readonly List<Ring> rings = new();
 
     /// <summary>What a wave called up is like at a moment, or null: drawn by the picture as a wall of water over the land itself.</summary>
-    private (LandAct Act, float High)? wave;
+    private (BodyAct Act, float High)? wave;
 
     /// <param name="ground">What the land is at a column of the world.</param>
     /// <param name="trees">The crowns of the trees near, in the world.</param>
@@ -142,7 +142,7 @@ internal sealed class LandTouch
     }
 
     /// <summary>The grass laid down in a ring by a dance.</summary>
-    public void Danced(LandAct act, Vector3 home, ActorSize me)
+    public void Danced(BodyAct act, Vector3 home, ActorSize me)
     {
         for (int i = 0; i < 10; i++)
         {
@@ -153,7 +153,7 @@ internal sealed class LandTouch
     }
 
     /// <summary>A move is played: everything the land will do about it, each at its moment.</summary>
-    public void Acted(LandAct act, Vector3 home, Vector3 foeHome, Vector3 toward, Vector3 across, ActorSize me, ActorSize foe)
+    public void Acted(BodyAct act, Vector3 home, Vector3 foeHome, Vector3 toward, Vector3 across, ActorSize me, ActorSize foe)
     {
         float big = MathF.Sqrt(me.Tall), bigFoe = MathF.Sqrt(foe.Tall), length = Vector3.Distance(home, foeHome);
         int seed = act.Seed;
@@ -213,13 +213,13 @@ internal sealed class LandTouch
                 float sets = act.Start + (act.Under ? 0f : MoveStaging.Dig), under = act.Blow - sets;
                 if (!act.Under) Hole(home, me, act.Start, seed);
                 bool wet = GroundAt(OnLand(home)) == LandGround.Water;
-                int lumps = Math.Clamp((int)(length / 0.42f), 6, 22);
+                int lumps = Math.Clamp((int)(length / 0.27f), 8, 30);
                 for (int i = 0; i < lumps; i++)
                 {
                     float s = (i + 0.5f) / lumps * (length - 0.4f), when = sets + under * (i + 0.5f) / lumps;
                     var at = At(s, (Rand(seed, i, 3) - 0.5f) * 0.25f);
                     // The ridge heaves up out of the ground where it goes by
-                    if (!wet) Throw(3, at - Vector3.UnitY * 0.4f, at, default, when, 0.12f, (0.2f + 0.14f * Rand(seed, i, 4)) * MathF.Min(1.5f, 0.6f + 0.4f * big), seed + 100 + i);
+                    if (!wet) Throw(3, at - Vector3.UnitY * 0.4f, at, default, when, 0.12f, (0.13f + 0.13f * Rand(seed, i, 4)) * MathF.Min(1.5f, 0.6f + 0.4f * big), seed + 100 + i);
                     if (i % 3 == 0) Thud(at, when, 0.3f, seed + 20 + i, 4);
                 }
                 Thud(foeHome, act.Blow, 0.9f * big + 0.3f, seed + 5, 18, 2f);
@@ -311,7 +311,7 @@ internal sealed class LandTouch
     }
 
     // The struck gives way: the furrow its feet leave and what they throw up
-    private void Driven(LandAct act, Vector3 foeHome, Vector3 toward, Vector3 across, ActorSize me, ActorSize foe, float share)
+    private void Driven(BodyAct act, Vector3 foeHome, Vector3 toward, Vector3 across, ActorSize me, ActorSize foe, float share)
     {
         if (!act.Lands) return;
         float metres = MathF.Min(BattleActor.MostThrown, (0.3f + 0.5f * MathF.Sqrt(me.Tall / MathF.Max(0.2f, foe.Tall))) * MathF.Min(1.2f, 0.5f + 0.5f * foe.Tall)) * share;
@@ -322,7 +322,7 @@ internal sealed class LandTouch
                 Lay(LandMarkKind.Furrow, foeHome + toward * metres * (i / 4f) + across * foot * 0.35f * foe.HalfWidth, 0.12f + 0.08f * foe.Tall, i * 1.3f, act.Blow + 0.03f * i);
     }
 
-    private void Ground(LandAct act, Vector3 foeHome, Vector3 toward, Vector3 across, float length, ActorSize foe)
+    private void Ground(BodyAct act, Vector3 foeHome, Vector3 toward, Vector3 across, float length, ActorSize foe)
     {
         LandMarkKind? kind = act.Type switch { PokemonType.Fire => LandMarkKind.Burnt, PokemonType.Water => LandMarkKind.Soaked, PokemonType.Ice => LandMarkKind.Frosted, PokemonType.Electric => LandMarkKind.Burnt, _ => null };
         if (kind is not { } left) return;
@@ -371,7 +371,7 @@ internal sealed class LandTouch
     // ------------------------------------------------------------------ being drawn
 
     /// <summary>The wave there is at a moment: how far along the user's way its front stands from the user's place, how high it is and how much of it is left; null for none.</summary>
-    public (LandAct Act, float Front, float High, float Share)? WaveAt(float time)
+    public (BodyAct Act, float Front, float High, float Share)? WaveAt(float time)
     {
         if (wave is not { } w || time < w.Act.Start) return null;
         float t = time - w.Act.Start, blow = w.Act.Blow - w.Act.Start, since = time - w.Act.Blow;

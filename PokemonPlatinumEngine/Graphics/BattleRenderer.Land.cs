@@ -233,12 +233,14 @@ public sealed partial class BattleRenderer
         landFx.Clear();
         landLying.Clear();
         frame.Carry(fx, landFx, landLying);
+        // (what a recipe has under the platform, the platform hid; the land's own depth would only hide half of it)
+        landFx.Quads.RemoveAll(q => q.Center.Y < frame.Height(q.Center.X, q.Center.Z) - q.Size);
         landThings.Clear();
         on.Touch.Emit(anim.Time, landFx, landLying, landThings);
         if (on.Touch.WaveAt(anim.Time) is { } wave)
             LandSolids.Spray(landFx, frame, frame.Feet(wave.Act.Side), BattleActor.Toward(wave.Act.Side), BattleActor.Across(wave.Act.Side), wave.Front, wave.High, wave.Share, anim.Time, wave.Act.Seed, IsMud(wave.Act));
 
-        float shake = ((anim.ShakeAge >= 0f ? (1f - anim.ShakeAge / 0.4f) * anim.ShakeStrength : 0f) + fx.Shake) * Accessibility.Motion;
+        float shake = ((anim.ShakeAge >= 0f ? (1f - anim.ShakeAge / 0.4f) * anim.ShakeStrength : 0f) + MathF.Max(fx.Shake, on.Actor.ShakeAt(anim.Time))) * Accessibility.Motion;
         if (shake > 0f && Photo == null)
         {
             var off = new Vector3(MathF.Sin(anim.Time * 71f), MathF.Sin(anim.Time * 83f + 1f), MathF.Sin(anim.Time * 59f + 2f)) * 0.05f * MathF.Min(shake, 1.5f);
@@ -256,6 +258,9 @@ public sealed partial class BattleRenderer
     private readonly bool[] landGone = new bool[2];
     private readonly List<LandSolid> landThings = new();
 
+    /// <summary>Where a side's body is on the land this frame.</summary>
+    internal Vector3 LandFeet(BattleSide side) => land!.Frame.World(landBodies[(int)side].Hidden ? land.Frame.Feet(side) : landBodies[(int)side].Feet);
+
     /// <summary>The solids of the last frame, for a tool's checks.</summary>
     internal IReadOnlyList<LandSolid> LandThings => landThings;
 
@@ -265,7 +270,7 @@ public sealed partial class BattleRenderer
         return new ActorSize(tall, half, MathF.Min(model.Reach * tall / MathF.Max(0.05f, model.Height), tall * 1.6f), model.Imported is { Named: not null } rig ? rig.NamedPlan : model.Plan, model.Hovers);
     }
 
-    private static bool IsMud(LandAct act) => act.Type is PokemonType.Poison or PokemonType.Ground || act.Move == "Muddy Water";
+    private static bool IsMud(BodyAct act) => act.Type is PokemonType.Poison or PokemonType.Ground || act.Move == "Muddy Water";
 
     /// <summary>One that goes under the ground for its move's turn leaves a mouth in the land and its clods.</summary>
     private void LandLeaves(BattleLand on, CombatantView v, BattleSide side)

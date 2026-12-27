@@ -24,7 +24,7 @@ internal static class LandChecks
     public const float NearEnough = 0.3f;
 
     /// <summary>Whether whoever goes to its foe is there as the blow lands.</summary>
-    public static string? Arrives(BattleActor actor, LandAct act)
+    public static string? Arrives(BattleActor actor, BodyAct act)
     {
         if (act.Way is not (ActWay.Strike or ActWay.Leap)) return null;
         var (along, up, _) = actor.Progress(act, act.Blow);

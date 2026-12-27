@@ -100,11 +100,12 @@ partial class Harness
         b.SelectMainMenuOption(0);
         Skip(0.1);
         b.SelectMove(0);
-        LandAct act = null;
+        BodyAct act = null;
         EffectCue cue = null;
         float ends = float.MaxValue, waited = 0f;
         int next = 0, most = 0, frames = 0, outside = 0;
         float landed = -1f;
+        string filmed = "nothing";
         for (int i = 0; i < 1500; i++)
         {
             Frames(1);
@@ -135,6 +136,7 @@ partial class Harness
                 }
                 InPlaceWrongOnce(where, LandChecks.UnderTheGround(land.Frame, renderer.LandWorldFx));
                 InPlaceWrongOnce(where, LandChecks.TooMuch(renderer.LandWorldFx, renderer.LandQuads.Lying));
+                if (share is > 0.9f and < 1.1f) filmed = $"{land.Director.Kind} of {land.Director.Subject}";
                 if (share is > 0.92f and < 1.25f && !InThePicture(land)) outside++;
             }
             if (pictures && next < InPlaceMoments.Length && share >= InPlaceMoments[next]) { images.Add(LandImage()); next++; }
@@ -146,7 +148,7 @@ partial class Harness
         {
             InPlaceWrong(where, LandChecks.GoesSmoothly(ground.Actor, BattleSide.Player, act.Start, act.Home + 0.05f));
             InPlaceWrong(where, LandChecks.GoesSmoothly(ground.Actor, BattleSide.Enemy, act.Start, act.Home + 0.05f));
-            Console.WriteLine($"  {where}: {act.Way}{(act.Way == ActWay.Call ? " " + act.Call : "")}, the blow {act.Blow - act.Start:0.00} s after it sets off and home at {act.Home - act.Start:0.00}, {ground.Frame.Length:0.0} m, {most} pieces at the most, filmed {ground.Director.Kind}");
+            Console.WriteLine($"  {where}: {act.Way}{(act.Way == ActWay.Call ? " " + act.Call : "")}, the blow {act.Blow - act.Start:0.00} s after it sets off and home at {act.Home - act.Start:0.00}, {ground.Frame.Length:0.0} m, {most} pieces at the most, filmed {filmed} at the blow");
         }
         else Console.WriteLine($"  {where}: {(game.BattleLand == null ? "the stage" : "a pose")}, {frames} frames, {most} pieces at the most");
         while (pictures && images.Count is > 0 and < 5) images.Add(LandImage());

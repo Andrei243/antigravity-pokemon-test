@@ -162,14 +162,14 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
     // ------------------------------------------------------------------ with a body that goes there (plan 50 · IP4)
 
     // The act the camera is with, the side of the line it goes on (0: neither has room, and the act is seen as a shot of the stage's is), and where a wide shot stands
-    private (LandAct Act, int Side, BattleShot Wide)? with;
+    private (BodyAct Act, int Side, BattleShot Wide)? with;
 
     /// <summary>
     /// The camera going with an act: beside a body on its way to its foe and a little behind it, coming round to its side as
     /// it arrives; or from the side over the whole line, for what comes over the land. Null where the act stands its ground
     /// (<see cref="ActWay.Shoot"/>, <see cref="ActWay.Throw"/>), or where neither side of the line has room.
     /// </summary>
-    private BattleShot? WithTheAct(LandAct act, in LandMoment m)
+    private BattleShot? WithTheAct(BodyAct act, in LandMoment m)
     {
         if (act.Way is ActWay.Shoot or ActWay.Throw or ActWay.Self || act.Way == ActWay.Call && act.Call == CalledUp.Burst) return null;
         if (m.Anim.Time > act.Blow + 0.75f) return null;
@@ -178,7 +178,7 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
         return act.Way == ActWay.Call ? on.Wide : Beside(act, m, m.Anim.Time, on.Side).Shot;
     }
 
-    private (LandAct, int, BattleShot) Settle(LandAct act, in LandMoment m)
+    private (BodyAct, int, BattleShot) Settle(BodyAct act, in LandMoment m)
     {
         Asked++;
         if (act.Way == ActWay.Call)
@@ -201,7 +201,7 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
     }
 
     /// <summary>The shot beside a body on its way at a moment, let down onto the land, and how much of its way out was clear.</summary>
-    private (BattleShot Shot, double Clear) Beside(LandAct act, in LandMoment m, float time, int side)
+    private (BattleShot Shot, double Clear) Beside(BodyAct act, in LandMoment m, float time, int side)
     {
         bool own = act.Side == BattleSide.Player;
         var from = own ? place.Own : place.Foe;
@@ -218,10 +218,11 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
         double both = place.Length - along + 0.75 * (mine + theirs);
         // (as wide a picture as the two take up at the end, as tall a one as whoever is in it)
         double high = Math.Max(1.4, Math.Max(mine * 2.4, (Math.Max(mine, theirs) * 1.55 + 0.5) * near)) + up * 0.75;
-        high = Math.Max(high, both * 0.72 * near);
+        // (room to spare, and wider again as its user goes home out of the middle of it)
+        high = Math.Max(high, both * 0.72 * near) * 1.22 * (1 + 0.35 * BattleActor.Smooth(0.15f, 0.75f, time - act.Blow));
         double far = Math.Max(BattleShots.Nearest, high / (2 * Math.Tan(BattleShots.SideLens * Math.PI / 360)));
         double behind = 0.95 - 0.7 * near, lift = 0.2 + 0.08 * Math.Clamp(1.2 - mine, 0, 1);
-        var focus = On(from + way * at, place) + new OpenVec(0, (mine * (1 - near) + Math.Max(mine, theirs) * near) * 0.45 + up * 0.5, 0);
+        var focus = On(from + way * at, place) + new OpenVec(0, (mine * (1 - near) + Math.Max(mine, theirs) * near) * 0.45 + up * 0.5 - high * 0.1, 0);
         var out_ = aside * Math.Cos(behind) - way * Math.Sin(behind);
         var shot = new BattleShot(focus + out_ * (far * Math.Cos(lift)) + new OpenVec(0, far * Math.Sin(lift), 0), focus, BattleShots.SideLens);
         return BattleShots.LetDown(ground, place.Height, place.Houses, shot, focus);
