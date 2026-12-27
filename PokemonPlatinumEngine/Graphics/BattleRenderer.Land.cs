@@ -55,8 +55,8 @@ internal sealed class BattleLand(BattlePlace place, OpenGround ground, FieldWeat
 
     /// <summary>
     /// Whether undergrowth is left out at a place: within <see cref="BattleRenderer.LandClearing"/> of the line, and in the
-    /// lane the menu's camera looks down. The same from the first moment of the way in to the last of the way out, so that
-    /// no bush comes and goes as the camera cuts.
+    /// lane the menu's camera looks down, from the first moment of the way in to the last of the way out. The lane of the
+    /// shot on screen is kept clear beside it, so a bush further off can go as the camera cuts to where it stood in the way.
     /// </summary>
     public bool IsKeptClear(Vector3 at) => Off(at, Frame.Own, Frame.Foe) < BattleRenderer.LandClearing
         || Off(at, Frame.Own - Vector3.Normalize(Frame.Foe - Frame.Own) * 9f, Frame.Own) < BattleRenderer.LandLane + 1f;
@@ -147,7 +147,8 @@ public sealed partial class BattleRenderer
             var s = (BattleSide)side;
             var v = anim[s, 0];
             float height = 1f, half = 0f;
-            if (v.Shown is { } shown)
+            // (past the way out's middle the game has let the foe's model go, and there is nobody there to see)
+            if (v.Shown is { } shown && !(passing.HalfOut && s == BattleSide.Enemy))
             {
                 var model = PokemonModels.Get(shown.LookName);
                 height = LandHeight(shown) * BattleAnimator.GiantOf(v, s == BattleSide.Player, false);
@@ -193,6 +194,7 @@ public sealed partial class BattleRenderer
             target += off * 0.7f;
             camera = camera with { Position = eye, Target = target };
         }
+        if (passing.HalfOut) landLying.Clear();
         return new LandPicture(eye, target, (float)shot.Lens, player.Pose, on.WeatherGone ? FieldWeather.Clear : on.Weather);
     }
 
@@ -439,8 +441,9 @@ public sealed partial class BattleRenderer
         string theirs = on.Trainer ?? inBattle;
         var feet = Metres(on.Place.FoeTrainer);
         float yaw = YawOf(on.Frame.Own - feet), time = anim.Time + 1.3f;
-        bool walks = landPassing.Way == LandPassage.In && on.TrainerStood != null;
-        if (walks) feet = Vector3.Lerp(on.TrainerStood!.Value, feet, landPassing.Share);
+        // (to their place on the way in, and back to where they stand on the map on the way out)
+        bool walks = landPassing.Way != LandPassage.None && on.TrainerStood != null;
+        if (walks) feet = Vector3.Lerp(on.TrainerStood!.Value, feet, landPassing.Way == LandPassage.In ? landPassing.Share : 1f - landPassing.Share);
         feet.Y = on.Frame.Height(feet.X, feet.Z);
         if (on.Place.Afloat) feet.Y -= (float)OpenBody.SwimDepth;
         var stands = new CharacterPose { Time = time, Blink = time % 3.7f < 0.12f, Ready = true };
@@ -620,7 +623,8 @@ public sealed partial class BattleRenderer
         float phase = side == BattleSide.Player ? 0.37f : 0f;
         var pose = new PokePose
         {
-            Time = Photo?.PoseTime(anim.Time, phase) ?? anim.Time + phase,
+            // (the battle's clock has stopped on the way out, and nobody stands like a statue)
+            Time = Photo?.PoseTime(anim.Time, phase) ?? anim.Time + phase + (landPassing.Way == LandPassage.Out ? landPassing.Seconds : 0f),
             Blink = (anim.Time + (Photo?.PoseStep ?? 0f) + phase * 3f) % 3.3f < 0.12f ? 1f : 0f,
             Walk = landHeading[(int)side] == null ? 0f : landWalked[(int)side] / MathF.Max(0.5f, h * 1.3f) % 1f,
             Moving = landHeading[(int)side] == null ? 0f : 1f,

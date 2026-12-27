@@ -91,6 +91,15 @@ partial class Harness
         LandStrip("ld64_a_trainers_way_in", GameState.Battle, LandWhole);
         Skip(0.6);
         ShootLand("ld65_their_line", game.Battle!);
+        b = game.Battle!;
+        for (int i = 0; i < 400 && game.State == GameState.Battle; i++)
+        {
+            Skip(0.4);
+            if (game.State != GameState.Battle) break;
+            if (b.HUD.MenuState == BattleMenuState.Main) { b.EnemyPokemon.CurrentHP = 1; b.PlayerPokemon.CurrentHP = b.PlayerPokemon.MaxHP; b.SelectMainMenuOption(0); Skip(0.1); b.SelectMove(1); }
+            else Confirm(b);
+        }
+        LandStrip("ld65b_a_trainers_way_out", GameState.Overworld, LandWhole);
         LandLeave();
     }
 
@@ -105,7 +114,7 @@ partial class Harness
         PutInLab(landMap, OpenPos.FromMetres(x, y, z), yaw * 180 / Math.PI + 180, yaw * 180 / Math.PI + 180);
         Frames(8);
         var npc = engine.NpcOf(landMap, person);
-        if (leader != null) { npc.TrainerData = new Trainer(); TrainerDatabase.Fill(npc.TrainerData, TrainerDatabase.Get(leader)!); }
+        if (leader != null) { npc.NpcType = "ROARK"; npc.TrainerData = new Trainer(); TrainerDatabase.Fill(npc.TrainerData, TrainerDatabase.Get(leader)!); }
         game.StartTrainerBattle(npc);
         return person;
     }
@@ -113,10 +122,11 @@ partial class Harness
     /// <summary>A turn as its director films it: each kind of shot as it comes, with what was asked of the land.</summary>
     void LandATurn(LandSite site)
     {
-        foreach (var (name, mine, foe, move, back) in new[] { ("ld66_small", "Sprigatito", "Lechonk", "Magical Leaf", "Tackle"), ("ld67_middling", "Garchomp", "Mudbray", "Hyper Beam", "Stomp"), ("ld68_large", "Pikachu", "Wailord", "Thunderbolt", "Water Gun"), ("ld69_a_large_one_of_ones_own", "Wailord", "Pikachu", "Water Gun", "Thunder Shock") })
+        foreach (var (name, mine, foe, move, back) in new[] { ("ld66_small", "Sprigatito", "Lechonk", "Magical Leaf", "Tackle"), ("ld67_middling", "Garchomp", "Mudbray", "Hyper Beam", "Stomp"), ("ld68_large", "Pikachu", "Wailord", "Thunderbolt", "Water Gun"), ("ld69_a_large_one_of_ones_own", "Wailord", "Pikachu", "Water Gun", "Thunder Shock"), ("ld69b_on_a_hillside", "Lycanroc", "Mudbray", "Stone Edge", "Stomp") })
         {
             if (!Wanted(name)) continue;
-            var b = LandMeet(site, mine, foe, new[] { move }, new[] { back }, 60, 60);
+            var at = name.EndsWith("hillside") ? FindLand("hillside", 9.5f, 12f, (0.16f, 0.34f), wet: false) : site;
+            var b = LandMeet(at, mine, foe, new[] { move }, new[] { back }, 60, 60);
             ToMainMenu(b);
             ShootLand(name + "_menu", b);
             var cells = new List<(Image, string)>();
