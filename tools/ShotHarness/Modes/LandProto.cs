@@ -82,7 +82,7 @@ partial class Harness
     /// A place that will do, searched on a grid round the region's markers: the slope along the line within bounds, little
     /// of it across, no house, wall or tree near, and water behind the foe or none at all. (IP1 makes the real finder.)
     /// </summary>
-    LandSite FindLand(string name, float length, float hour, (float Least, float Most) slope, bool wet)
+    LandSite FindLand(string name, float length, float hour, (float Least, float Most) slope, bool wet, OpenCover? cover = null)
     {
         var ground = landMap.Ground;
         LandSite best = null;
@@ -98,7 +98,7 @@ partial class Harness
         foreach (var marker in landMap.Markers)
         {
             float mx = marker.Pos.X / (float)OpenPos.PerMetre, my = marker.Pos.Y / (float)OpenPos.PerMetre, mz = marker.Pos.Z / (float)OpenPos.PerMetre;
-            if (landMap.AreaAt(marker.Pos)?.Key is not { } area || area.Contains("sky") || area.Contains("glaseado")) continue;
+            if (landMap.AreaAt(marker.Pos)?.Key is not { } area || area.Contains("sky") || area.Contains("glaseado") && cover == null) continue;
             for (int gx = -9; gx <= 9; gx++)
                 for (int gz = -9; gz <= 9; gz++)
                 {
@@ -111,7 +111,7 @@ partial class Harness
                     if (room < (wet ? 9f : name == "meadow" ? 24f : 13f)) continue;
                     if (name == "meadow" && landMap.Buildings.Any(b => Vector2.Distance(Vector2.Clamp(c, new Vector2(b.Box.Min.X, b.Box.Min.Z) / OpenPos.PerMetre, new Vector2(b.Box.Max.X, b.Box.Max.Z) / OpenPos.PerMetre), c) < 70f)) continue;
                     float? H(float px, float pz) => ground.Footing(px, pz, my + 40, my - 40, boxes: false) is { } f ? (float)f.Y : null;
-                    if (H(x, z) is not { } y0 || ground.CoverUnder(x, z, y0 + 0.5, y0 - 0.5) is not { } cover || !(cover is OpenCover.Grass or OpenCover.GrassLight or OpenCover.GrassDeep || wet && cover == OpenCover.Sand)) continue;
+                    if (H(x, z) is not { } y0 || ground.CoverUnder(x, z, y0 + 0.5, y0 - 0.5) is not { } under0 || (cover is { } asked0 ? under0 != asked0 : !(under0 is OpenCover.Grass or OpenCover.GrassLight or OpenCover.GrassDeep || wet && under0 == OpenCover.Sand))) continue;
                     // Open all round, or a wall behind the camera pulls its shots in; and in the sun by day
                     float open = name == "meadow" ? 45f : wet ? 20f : 14f, sky = 0f;
                     for (int k = 0; k < 12 && open > 0f; k++)

@@ -20,22 +20,60 @@ internal enum BattleLandShot { Directed, Menu, Side }
 /// The ground one battle on the land is drawn on (plan 50 · IP2): the finder's place, the frame that carries the battle
 /// onto it, and its camera. Made once, as the two meet.
 /// </summary>
-internal sealed class BattleLand(BattlePlace place, OpenGround ground, FieldWeather weather, string? trainer = null)
+internal sealed class BattleLand
 {
-    /// <summary>The look the foe's trainer has where they stand on the map, or null for the battle's own.</summary>
-    public string? Trainer { get; } = trainer;
+    private readonly OpenGround ground;
+    private readonly Dictionary<(int, int), LandGround> grounds = new();
 
-    public BattlePlace Place { get; } = place;
-    public BattleFrame Frame { get; } = BattleFrame.Of(place);
+    /// <param name="trees">The crowns of the trees near, in the world, whose leaves a heavy blow brings down.</param>
+    public BattleLand(BattlePlace place, OpenGround ground, FieldWeather weather, string? trainer = null, IReadOnlyList<Vector3>? trees = null)
+    {
+        this.ground = ground;
+        (Trainer, Place, Weather) = (trainer, place, weather);
+        Frame = BattleFrame.Of(place);
+        Director = new LandDirector(place, ground);
+        Touch = new LandTouch(Frame, GroundAt, trees);
+        Actor = new BattleActor(Frame, Touch);
+    }
+
+    /// <summary>The bodies that really move, and what the land does back (plan 50 · IP4).</summary>
+    public BattleActor Actor { get; }
+    public LandTouch Touch { get; }
+
+    /// <summary>What the land is at a column of the world, by its cover, asked once for each half metre.</summary>
+    public LandGround GroundAt(float x, float z)
+    {
+        if (Place.Afloat) return LandGround.Water;
+        var cell = ((int)MathF.Floor(x * 2f), (int)MathF.Floor(z * 2f));
+        if (grounds.TryGetValue(cell, out var known)) return known;
+        double y = Place.Height(x, z);
+        return grounds[cell] = ground.WaterAt(x, z) is { } water && water > y + 0.04 ? LandGround.Water : KindOf(ground.CoverUnder(x, z, y + 0.8, y - 0.8));
+    }
+
+    /// <summary>What a cover is to what falls on it; a box stood on (a floor, a stair) is stone.</summary>
+    internal static LandGround KindOf(OpenCover? cover) => cover switch
+    {
+        OpenCover.Snow => LandGround.Snow,
+        OpenCover.Sand => LandGround.Sand,
+        OpenCover.Path or OpenCover.Mud => LandGround.Earth,
+        OpenCover.Grass or OpenCover.GrassLight or OpenCover.GrassDeep or OpenCover.Highland => LandGround.Grass,
+        _ => LandGround.Stone
+    };
+
+    /// <summary>The look the foe's trainer has where they stand on the map, or null for the battle's own.</summary>
+    public string? Trainer { get; }
+
+    public BattlePlace Place { get; }
+    public BattleFrame Frame { get; }
 
     /// <summary>The weather the land has where the battle is fought, which goes on falling on it until the battle's own is another.</summary>
-    public FieldWeather Weather { get; } = weather;
+    public FieldWeather Weather { get; }
 
     /// <summary>Whether a move has put the land's own weather away.</summary>
     public bool WeatherGone { get; set; }
 
     /// <summary>The camera (plan 50 · IP3).</summary>
-    public LandDirector Director { get; } = new(place, ground);
+    public LandDirector Director { get; }
 
     /// <summary>Where the foe and its trainer stood as they were met, in the world, from where the way in has them walk to their places; null where nobody is seen to.</summary>
     public Vector3? FoeStood { get; init; }
@@ -121,6 +159,9 @@ public sealed partial class BattleRenderer
     /// <summary>How many quads and ribbons of the last frame's effects stood over the land, and how many lay on it.</summary>
     internal (int Standing, int Lying) LandQuads => (landFx.Count, landLying.Count);
 
+    /// <summary>The last frame's effects as they stand in the world, for a tool's checks.</summary>
+    internal FxList LandWorldFx => landFx;
+
     /// <summary>How tall a Pokémon stands in a battle on the land (decision 2).</summary>
     private static float LandHeight(Pokemon p) => (float)BattleAsk.InField(p.Height * p.Scale);
 
@@ -155,8 +196,15 @@ public sealed partial class BattleRenderer
                 half = PokemonSprites.Framing(model, SpriteView.Front, PokemonSprites.Size).HalfWidth * height / MathF.Max(0.05f, model.Height);
             }
             if (DollOf(v) is { Visible: true } doll) height = height * doll.PokemonGrow + LandDoll * (1f - doll.PokemonGrow);
-            for (int slot = 0; slot < BattleAnimator.MostSlots; slot++) places.Set(s, slot, frame.Feet(s), height, half);
+            on.Actor.Measure(s, v.Shown is { } there && !(passing.HalfOut && s == BattleSide.Enemy) ? SizeOf(there, height, half) : ActorSize.Typical(height));
+            // Whoever has come in has done nothing yet, and what its place was doing is over
+            if (v.SendOutAge >= 0f || v.RecallAge >= 0f || v.CaptureAge >= 0f) on.Actor.Clear(s);
+            LandLeaves(on, v, s);
+            // The effects go by where the body is, not by where it stands when it does nothing
+            var body = landBodies[side] = on.Actor.Of(s, anim.Time);
+            for (int slot = 0; slot < BattleAnimator.MostSlots; slot++) places.Set(s, slot, body.Hidden ? frame.Feet(s) : body.Feet, height, half);
         }
+        places.Fuller = MathF.Min(3f, 1f + 0.16f * frame.Length);
 
         LandWalks(anim, on, passing);
 
@@ -165,7 +213,7 @@ public sealed partial class BattleRenderer
         var shot = Photo != null ? LandShotOf(Photo.Shot)
             : LandShot != BattleLandShot.Directed ? on.Shot(LandShot, ownTall, foeTall)
             : passing.Way != LandPassage.None ? LandSwing(on, passing, ownTall, foeTall, LandRan(anim, passing) >= 0f)
-            : on.Director.Update(new LandMoment(anim, places, ownTall, foeTall, battle.HUD.MenuState != BattleMenuState.Message, (anim.EnemyTrainer ?? anim.EnemyTrainerLook) != null, seconds));
+            : on.Director.Update(new LandMoment(anim, places, ownTall, foeTall, battle.HUD.MenuState != BattleMenuState.Message, (anim.EnemyTrainer ?? anim.EnemyTrainerLook) != null, seconds, on.Actor));
         var (eye, target) = (Metres(shot.Eye), Metres(shot.Target));
         camera = new Camera3D(eye, target, Vector3.UnitY, Canvas2D.Layout.FovYFor((float)shot.Lens), CameraProjection.Perspective);
         var seenFrom = frame.Local(eye);
@@ -185,6 +233,10 @@ public sealed partial class BattleRenderer
         landFx.Clear();
         landLying.Clear();
         frame.Carry(fx, landFx, landLying);
+        landThings.Clear();
+        on.Touch.Emit(anim.Time, landFx, landLying, landThings);
+        if (on.Touch.WaveAt(anim.Time) is { } wave)
+            LandSolids.Spray(landFx, frame, frame.Feet(wave.Act.Side), BattleActor.Toward(wave.Act.Side), BattleActor.Across(wave.Act.Side), wave.Front, wave.High, wave.Share, anim.Time, wave.Act.Seed, IsMud(wave.Act));
 
         float shake = ((anim.ShakeAge >= 0f ? (1f - anim.ShakeAge / 0.4f) * anim.ShakeStrength : 0f) + fx.Shake) * Accessibility.Motion;
         if (shake > 0f && Photo == null)
@@ -196,6 +248,32 @@ public sealed partial class BattleRenderer
         }
         if (passing.HalfOut) landLying.Clear();
         return new LandPicture(eye, target, (float)shot.Lens, player.Pose, on.WeatherGone ? FieldWeather.Clear : on.Weather);
+    }
+
+    // ------------------------------------------------------------------ the bodies (plan 50 · IP4)
+
+    private readonly ActorBody[] landBodies = new ActorBody[2];
+    private readonly bool[] landGone = new bool[2];
+    private readonly List<LandSolid> landThings = new();
+
+    /// <summary>The solids of the last frame, for a tool's checks.</summary>
+    internal IReadOnlyList<LandSolid> LandThings => landThings;
+
+    private static ActorSize SizeOf(Pokemon p, float tall, float half)
+    {
+        var model = PokemonModels.Get(p.LookName);
+        return new ActorSize(tall, half, MathF.Min(model.Reach * tall / MathF.Max(0.05f, model.Height), tall * 1.6f), model.Imported is { Named: not null } rig ? rig.NamedPlan : model.Plan, model.Hovers);
+    }
+
+    private static bool IsMud(LandAct act) => act.Type is PokemonType.Poison or PokemonType.Ground || act.Move == "Muddy Water";
+
+    /// <summary>One that goes under the ground for its move's turn leaves a mouth in the land and its clods.</summary>
+    private void LandLeaves(BattleLand on, CombatantView v, BattleSide side)
+    {
+        bool gone = v.Away;
+        if (gone && !landGone[(int)side] && v.AwayAge >= 0f && BodyMotions.WayOf(v.AwayMove) == GoneWay.Under)
+            on.Touch.Hole(on.Frame.Feet(side), on.Actor.SizeOf(side), v.AwayAge > 0f ? landTime - v.AwayAge : landTime, 4001 + (int)side);
+        landGone[(int)side] = gone;
     }
 
     // ------------------------------------------------------------------ the ways in and out (plan 50 · IP3)
@@ -318,7 +396,9 @@ public sealed partial class BattleRenderer
                 Bring(null, all: true);
                 continue;
             }
-            MoveFx.Play(cue, places, aside);
+            // (a wave goes over the land itself: the recipe's own little one gives way to it, and only its blow is left)
+            if (cue.Kind == CueKind.Move && !cue.OnSelf && !cue.Arriving && !cue.Charging && !cue.MaxMove && !cue.ZMove && MoveStaging.CallOf(cue.Move) == CalledUp.Wave) MoveFx.Blow(cue, places, aside);
+            else MoveFx.Play(cue, places, aside);
             Bring(cue.FromSide == cue.ToSide ? cue.FromSide : null, all: cue.FromSide != cue.ToSide);
         }
         // The marks about each body, seen as the stage's camera sees them there
@@ -542,7 +622,7 @@ public sealed partial class BattleRenderer
             }
             float recall = side == BattleSide.Player && landRecall >= 0f ? landRecall : v.RecallAge;
             if (recall < 0f) continue;
-            var step = BallRecall.At(recall, BattleAnimator.RecallTime, LandHand(frame, side, player), frame.Feet(side) + Vector3.UnitY * (h + 0.25f), h, LiveBall, LiveHandBall);
+            var step = BallRecall.At(recall, BattleAnimator.RecallTime, LandHand(frame, side, player), places.Feet(side, 0) + Vector3.UnitY * (h + 0.25f), h, LiveBall, LiveHandBall);
             if (!step.Visible) continue;
             balls.Add(new BallDraw(model, BattleBall.Place(step.At, step.Size, facing, 0f), step.Open));
             BallRecall.Beam(fx, step.Beam, anim.Time, step.At, places.Body(side, 0), h);
@@ -572,6 +652,7 @@ public sealed partial class BattleRenderer
             SubstituteDoll.Draw(context, on.Frame.Set(SubstituteDoll.Place(LandDollFeet(on.Frame, side), toward, LandDoll, doll)), pass, doll.Fade);
         }
         DrawBalls(pass);
+        LandSolids.Draw(context, landThings, pass);
     }
 
     /// <summary>
@@ -585,8 +666,11 @@ public sealed partial class BattleRenderer
         // (nobody is a dark shape before the camera settles: it was seen in the grass a moment ago)
         float called = v.RecallAge;
         if (side == BattleSide.Player && landRecall >= 0f) v.RecallAge = MathF.Min(landRecall, BattleAnimator.RecallTime);
-        var a = Appear(anim, v, isPlayer: true);
+        // (nor does anybody flicker as they are hit: they give way)
+        var a = Appear(anim, v, isPlayer: true, flickers: false);
         v.RecallAge = called;
+        var acts = landBodies[(int)side];
+        if (acts.Hidden) return;
         a.Grow *= landSize[(int)side];
         if (!a.Visible || a.Grow <= 0.01f) return;
         var frame = on.Frame;
@@ -596,9 +680,11 @@ public sealed partial class BattleRenderer
         var spot = landSpot[(int)side];
         float gap = MathF.Max(0.1f, frame.Length - places.HalfWidth(BattleSide.Player, 0) - places.HalfWidth(BattleSide.Enemy, 0));
         var motion = BodyMotions.Of(anim, side, 0);
-        var feet = spot + toward * MathF.Min(gap, a.Lunge * h * 0.5f + motion.Toward * h)
+        // A body that really goes there has none of the stage's hops toward its foe (plan 50 · IP4), nor its coming up again
+        if (acts.Acting) (motion, a.Lunge) = (motion with { Toward = 0f, Up = 0f, Sink = 0f, Squash = 0f }, 0f);
+        var feet = spot + (acts.Feet - frame.Feet(side)) + toward * MathF.Min(gap, a.Lunge * h * 0.5f + motion.Toward * h)
             + new Vector3(-toward.Z, 0f, toward.X) * a.Shake * h * 0.06f
-            + Vector3.UnitY * (motion.Up - motion.Sink - a.Sink) * h;
+            + Vector3.UnitY * (motion.Up - motion.Sink - a.Sink - acts.Sunk) * h;
         float dodge = Math.Max(0f, BattleAnimator.Progress(v.DodgeAge, BattleAnimator.DodgeTime));
         if (dodge > 0f) feet += PokemonAnimation.DodgeAway(frame.Feet(v.DodgeFromSide), spot) * PokemonAnimation.DodgeAside(model, dodge) * h;
 
@@ -608,26 +694,30 @@ public sealed partial class BattleRenderer
         {
             if (!model.Hovers) feet.Y -= OpenFigures.Draught(h);
         }
-        else if (lean > 0f)
+        else if (lean > 0f && !acts.Airborne)
         {
             float reach = MathF.Max(0.3f, MathF.Min(model.Reach * scale, h * 1.6f) * 0.7f);
             var ground = feet with { Y = BattleFrame.Floor };
             pitch = -lean * MathF.Atan2(frame.World(ground + toward * reach).Y - frame.World(ground - toward * reach).Y, reach * 2f);
         }
 
-        var (width, tall) = motion.Shape;
+        var (width, tall) = (motion with { Squash = motion.Squash + acts.Squash }).Shape;
         float size = scale * a.Grow * motion.Grow;
         if (size <= 0.001f) return;
-        var root = frame.Set(Matrix4x4.CreateScale(size * width, size * tall, size * width) * Matrix4x4.CreateRotationX(pitch)
-            * Matrix4x4.CreateRotationY(YawOf(toward) + motion.Spin) * Matrix4x4.CreateTranslation(feet));
+        var stands = Matrix4x4.CreateScale(size * width, size * tall, size * width);
+        // (tipped about its middle, or a body in the air would swing about its feet)
+        if (acts.Pitch != 0f) stands *= Matrix4x4.CreateTranslation(0f, -h * 0.45f, 0f) * Matrix4x4.CreateRotationX(acts.Pitch) * Matrix4x4.CreateTranslation(0f, h * 0.45f, 0f);
+        var root = frame.Set(stands * Matrix4x4.CreateRotationX(pitch)
+            * Matrix4x4.CreateRotationY(YawOf(toward) + motion.Spin + acts.Yaw + acts.Spin) * Matrix4x4.CreateTranslation(feet));
         float phase = side == BattleSide.Player ? 0.37f : 0f;
         var pose = new PokePose
         {
             // (the battle's clock has stopped on the way out, and nobody stands like a statue)
             Time = Photo?.PoseTime(anim.Time, phase) ?? anim.Time + phase + (landPassing.Way == LandPassage.Out ? landPassing.Seconds : 0f),
             Blink = (anim.Time + (Photo?.PoseStep ?? 0f) + phase * 3f) % 3.3f < 0.12f ? 1f : 0f,
-            Walk = landHeading[(int)side] == null ? 0f : landWalked[(int)side] / MathF.Max(0.5f, h * 1.3f) % 1f,
-            Moving = landHeading[(int)side] == null ? 0f : 1f,
+            Walk = landHeading[(int)side] == null ? acts.Walk : landWalked[(int)side] / MathF.Max(0.5f, h * 1.3f) % 1f,
+            Moving = landHeading[(int)side] == null ? acts.Moving : 1f,
+            Run = acts.Run, Crouch = acts.Crouch, Leap = acts.Leap, Landing = acts.Landing, Brace = acts.Brace, Digging = acts.Digging, Heave = acts.Heave, Reel = acts.Reel,
             Attack = Math.Max(0f, BattleAnimator.Progress(v.AttackAge, BattleAnimator.AttackTime)),
             Kind = v.AttackCategory,
             Hurt = Math.Max(0f, BattleAnimator.Progress(v.HitAge, BattleAnimator.HitTime)),
@@ -687,8 +777,10 @@ public sealed partial class BattleRenderer
 
         public void Effects(RenderContext context, Camera3D camera)
         {
-            if (of.land is not { } on) return;
+            if (of.land is not { } on || of.landBattle is not { } battle) return;
             LyingFx.Draw(of.landLying, on.Frame);
+            if (on.Touch.WaveAt(battle.Anim.Time) is { } wave)
+                LandSolids.DrawWave(on.Frame, on.Frame.Feet(wave.Act.Side), BattleActor.Toward(wave.Act.Side), BattleActor.Across(wave.Act.Side), wave.Front, wave.High, wave.Share, IsMud(wave.Act));
             FxRenderer.Draw(of.landFx, camera);
         }
 
