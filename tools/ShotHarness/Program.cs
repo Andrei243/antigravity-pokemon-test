@@ -268,6 +268,8 @@ if (mode == "openproto") h.OpenPrototypeMode();
 if (mode == "liveproto") h.LiveProtoMode();
 // Plan 50 · IP0: the prototype of battles on the open regions' land, nothing of it in the game (not part of all)
 if (mode == "landproto") h.LandProtoMode();
+// Plan 50 · IP2: battles drawn on the land they were met on, by the game itself behind a switch only this mode turns on (not part of all)
+if (mode == "land") h.LandMode();
 // Plan 49 · LB4: a battle in real time through the game's own face, its arenas and boards of moves from its camera (not part of all)
 if (mode == "live") h.LiveMode();
 // Plan 49 · LB5: the Lumiose era fought in real time, its gauge and the pages that name its keys (not part of all)

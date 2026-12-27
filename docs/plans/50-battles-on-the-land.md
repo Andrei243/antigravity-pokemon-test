@@ -157,12 +157,34 @@ The layer `battle` (`layers battle`, `DebugLayer.Battle`) draws the answer where
 
 For the sessions after it: the rules' terrain stays the player's own tile's, whatever the slide (IP2 mustn't move it); a search sends 20 to 80 rays on the mean and 1,800 at most, and its time was not measured in the game (IP2: ask it as the camera begins to swing, once, never each frame); who stands about is only avoided where `Standing` names them (IP12); the undergrowth is not asked about, since IP2 leaves it out round the line.
 
+## IP2 as built (2026-12-27)
+
+A battle of the game's own engine, met in an open map, drawn on the land it was met on, from its first line to its last: `GameEngine.BattlesOnTheLand`, off in every game and turned on by the harness's mode `land` alone (`Modes/Land.cs`; `ld*`).
+
+- **The frame** (`Graphics/BattleFrame.cs`, GPU-free). The battle's own space is the stage's own, not a new one: the two on the stage's line about the stage's middle, as near to one another as the land has them, at the platforms' height. So what a recipe writes along the stage's ways is right without being touched, and given the stage's two places on level ground the frame changes nothing. It turns, sets down and lifts; it scales nothing. Points up to 0.2 m follow the land, from 1.4 m the line between the two; flat marks at the ground are cut into pieces of 0.4 m and bent to it. Bodies, balls, dolls and effects go through the one transform.
+- **The guest** (`BattleRenderer.Land.cs`, `IOpenGuest`): shadows, mirror, scene and effects as IP0 had them. New on the interface: `BodyLight` (a battle's weather falls on everybody), `Wash` (a move's light over the land, the trees, the water and the sky by the stage's own numbers, laid between them and the bodies, so no program of the open world changed) and `Clears` (undergrowth left undrawn, nothing taken from the stream).
+- **The game's side** (`Core/GameEngine.BattleOnLand.cs`): where the two met is kept with the battle itself, so no other battle can be drawn there; the finder is asked once, as the battle is first drawn. The player is the open field's own rig, stood by their Pokémon and throwing from there; the foe's trainer is drawn there in place of their figure on the map, never beside it. The player's body stays where it was, and the shots print that it did.
+- **The camera** is the menu's shot throughout, and one from the side for a tool (`OpenWorld/BattleShots.cs`). The finder asks for these very shots, so what it calls room is room for them. They now go up and down the slope with the line: on a hillside the player's own Pokémon had been under the message box.
+- **The place by Paldea's League**: found (`league_front`, facing south; `ld50_05`). The camera stood 0.3 m from the League's solid, which is inside its porch: a building is drawn past its solid. A camera now keeps 1.6 m off a building (`BattleShots.OffAHouse`), in the finder and in the picture alike.
+- **What takes its stage still**: doubles, hordes, calls for help, a partner, raids, a Battle Royal, a script's own wild battle (no map knows where that foe stood), a roamer, one on a rod, a sky battle, a star base's boss, a battle in real time, one suspended and taken up again, one watched. Photo mode is refused on the land (IP3).
+
+IP1's survey asked again with these shots (`tools/OpenWorldBake -- battles`; seed 50 with a forenoon's sun, then seed 51): none in 0.7 and 0.7 % of Carpathia's places, 0.1 and 0.1 of the Crown Tundra's, 0.4 and 0.4 of Galar's, 0.0 and 0.0 of the Isle of Armor's, 0.2 and 0.2 of Kitakami's, 0.5 and 0.4 of Paldea's, 0.2 and 0.3 of the Terarium's: hardly more than IP1's table, for the room the camera now keeps off houses.
+
+For the sessions after it:
+
+- **IP3**: the curtain is still there, closing and opening round the land; the battle's director is not asked at all, so critical hits, faints and throws are seen from the menu's shot. The ball thrown at a wild Pokémon flies on the stage's arc, high for seven metres. Won, the Pokémon isn't drawn back into its ball.
+- **IP4**: contact moves are a lunge of half the body's height, as told in IP0. The flicker of a body that is hit is still the stage's.
+- **IP5 on**: streams are thin over the distance (Flamethrower), as IP0 found.
+- **IP11**: a rain or a sandstorm a move calls is the stage's box of streaks over the battle with its light over the land; the land's own puts away at once, not eased. Trick Room's grid is hardly seen from the menu's shot. Dynamax and the Mega Evolutions run through but were not looked at, and the finder was asked for no more room for a giant.
+- **IP12**: passers-by and wild Pokémon who would stand in the battle are left out of the picture; whoever is set on the map (`Standing`) the finder already keeps clear of.
+- A very large foe (Wailord at 5 m tall) fills the top of the picture and stands behind the boxes: decision 2's upper bound may want to come down, or the camera go further back for it.
+
 ## Status
 
 - [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
 - [x] IP0 The prototype (the gate; built 2026-12-27, "IP0 as built"; the frame's time at 4K is still owed)
 - [x] IP1 The ground a battle stands on (2026-12-27, "IP1 as built"; its tests are written and not run yet)
-- [ ] IP2 The battle on the land's picture
+- [x] IP2 The battle on the land's picture (2026-12-27, "IP2 as built"; behind a tool's switch; its tests are written and not run yet)
 - [ ] IP3 The camera and the ways in and out
 - [ ] IP4 The Pokémon really move
 - [ ] IP5 to IP10 Every move
