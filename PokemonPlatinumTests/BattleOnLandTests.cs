@@ -266,6 +266,7 @@ public class BattleOnLandGameTests
             BattleEngine? battle = null;
             for (int i = 0; i < 60 * 240 && (battle == null || game.State != GameState.Overworld); i++)
             {
+                InputManager.Feed(ActionFrame.None);
                 engine.Update(Frame);
                 if (game.State != GameState.Battle || game.Battle is not { } b) continue;
                 battle = b;

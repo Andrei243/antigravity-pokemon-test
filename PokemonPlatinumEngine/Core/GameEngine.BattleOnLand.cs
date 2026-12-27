@@ -45,6 +45,9 @@ public partial class GameEngine
 
     private LandMeeting? landMeeting;
 
+    // Whether the battle on screen was last drawn on the land: what photo mode asks, which is no part of the picture
+    private bool battleShownOnLand;
+
     // Where the wild Pokémon the player has just touched stood, until its battle is begun
     private OpenPos? openWildStood;
 
@@ -103,7 +106,7 @@ public partial class GameEngine
         {
             Afloat = m.Afloat, FoeHasTrainer = m.Trainer != null, Standing = standing, Sun = sun.Y > 0f ? new OpenVec(sun.X, sun.Y, sun.Z) : null
         });
-        if (m.Search.Place is { } place) m.Ground = new BattleLand(place, open.Map.Ground, OpenWeatherHere(open));
+        if (m.Search.Place is { } place) m.Ground = new BattleLand(place, open.Map.Ground, OpenWeatherHere(open), m.Trainer is { } person ? OpenLookOf(open.Map, person) : null);
         return m.Ground != null ? m : null;
     }
 

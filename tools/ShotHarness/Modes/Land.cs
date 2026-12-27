@@ -11,7 +11,7 @@ partial class Harness
     /// meadow from its first moment to its end (<c>ld00</c> to <c>ld09</c>), a hillside, a shore, a battle afloat, the
     /// night and a trainer (<c>ld10</c> to <c>ld19</c>), moves as they come through the frame on a slope, four moments of
     /// each (<c>ld20_*</c>), what lies on the field and the weathers (<c>ld30_*</c>), the same battle with the switch off
-    /// (<c>ld40</c>), and the menu's shot round the League (<c>ld50_*</c>). <c>LAND_PART=wild|places|moves|field|stage|league</c>
+    /// (<c>ld40</c>), and the menu's shot round the League (<c>ld50_*</c>). a battle of two against two with a switch and both sides' faints, and a wild one walked into (<c>ld18_*</c>, <c>ld19_*</c>); <c>LAND_PART=wild|places|change|moves|field|stage|league</c>
     /// runs one part. It prints the finder's place and its counts, or why a battle keeps its stage, and what each frame
     /// drew; a line that begins with <c>!!</c> is a check of its own that failed. No timings.
     /// </summary>
@@ -37,6 +37,7 @@ partial class Harness
 
         if (Part("wild")) LandWild(meadow);
         if (Part("places")) LandPlaces(hillside, shore, night);
+        if (Part("change")) LandChange();
         if (Part("moves")) LandMoves(hillside, shore);
         if (Part("field")) LandField(meadow);
         if (Part("stage"))
@@ -273,6 +274,103 @@ partial class Harness
         }
     }
 
+    // ------------------------------------------------------------------ who stands there changes
+
+    void LandChange()
+    {
+        // A trainer of the map with two, and the player's three of three sizes: a switch, a faint on each side
+        var person = landMap.People.First(p => p.Key == "student_lucia");
+        var small = LandMon("Pikachu", 60, "Thunderbolt");
+        LandTeam(LandMon("Lycanroc", 60, "Tackle"), LandMon("Garchomp", 60, "Dragon Claw"), small);
+        engine.Settings.TimeOfDay = TimeOfDay.Day;
+        engine.ApplySettings(window: false);
+        double yaw = OpenYaw.Radians(person.Yaw), x = person.Pos.MetresX + Math.Sin(yaw) * 2, z = person.Pos.MetresZ + Math.Cos(yaw) * 2;
+        double y = landMap.Ground.Footing(x, z, person.Pos.MetresY + 2, person.Pos.MetresY - 2)?.Y ?? person.Pos.MetresY;
+        PutInLab(landMap, OpenPos.FromMetres(x, y, z), yaw * 180 / Math.PI + 180, yaw * 180 / Math.PI + 180);
+        game.StartTrainerBattle(engine.NpcOf(landMap, person));
+        for (int i = 0; i < 1800 && game.State != GameState.Battle; i++) Skip(1 / 60.0);
+        var b = game.Battle!;
+        BackToTheMenu(b);
+        b.SelectSwitch(1);
+        void Until(string name, Func<bool> there)
+        {
+            for (int i = 0; i < 1500 && !there(); i++) { if (i % 60 == 59) Confirm(b); Skip(1 / 60.0); }
+            if (there()) ShootLand(name, b); else Console.WriteLine($"!! {name} never came");
+        }
+        CombatantView Of(BattleSide side) => b.Anim[side, 0];
+        Until("ld18a_called_back", () => Of(BattleSide.Player).RecallAge > 0.3f);
+        BackToTheMenu(b);
+        ShootLand("ld18b_a_larger_one_in", b);
+        // The player's own falls, and the small one comes in for it
+        b.PlayerPokemon.CurrentHP = 1;
+        b.EnemyPokemon.CurrentHP = b.EnemyPokemon.MaxHP;
+        for (int turn = 0; turn < 12 && Of(BattleSide.Player).FaintAge < 0f && !b.IsBattleOver; turn++)
+        {
+            BackToTheMenu(b);
+            if (b.HUD.MenuState != BattleMenuState.Main) break;
+            b.PlayerPokemon.CurrentHP = 1;
+            b.EnemyPokemon.CurrentHP = b.EnemyPokemon.MaxHP;
+            // (the foe's weak, so its own moves are lent a stronger one)
+            b.EnemyPokemon.Moves.Clear();
+            b.EnemyPokemon.Moves.Add(new Move(MoveDatabase.Get("Quick Attack")!));
+            b.SelectMainMenuOption(0);
+            Skip(0.1);
+            b.SelectMove(0);
+            for (int i = 0; i < 1200 && b.HUD.MenuState != BattleMenuState.Main && b.HUD.MenuState != BattleMenuState.SwitchPokemon && Of(BattleSide.Player).FaintAge < 0.3f && Of(BattleSide.Enemy).FaintAge < 0f; i++) { if (i % 60 == 59) Confirm(b); Skip(1 / 60.0); }
+            if (Of(BattleSide.Enemy).FaintAge >= 0f) { Until("ld18c_the_foe_replaced", () => Of(BattleSide.Enemy).SendOutAge > 0.35f); continue; }
+        }
+        if (Of(BattleSide.Player).FaintAge >= 0f)
+        {
+            ShootLand("ld18d_the_players_own_falls", b);
+            for (int i = 0; i < 1500 && b.HUD.MenuState != BattleMenuState.SwitchPokemon && !b.IsBattleOver; i++) { if (i % 60 == 59) Confirm(b); Skip(1 / 60.0); }
+            ShootLand("ld18e_choosing_the_next", b);
+            b.SelectSwitch(2);
+            BackToTheMenu(b);
+            ShootLand("ld18f_a_small_one_in", b);
+        }
+        else Console.WriteLine("!! the player's own never fell");
+        for (int i = 0; i < 60 && !b.IsBattleOver; i++)
+        {
+            BackToTheMenu(b);
+            if (b.HUD.MenuState != BattleMenuState.Main) break;
+            b.PlayerPokemon.CurrentHP = b.PlayerPokemon.MaxHP;
+            b.EnemyPokemon.CurrentHP = 1;
+            b.SelectMainMenuOption(0);
+            Skip(0.1);
+            b.SelectMove(0);
+            for (int k = 0; k < 40 && !b.IsBattleOver && b.HUD.MenuState != BattleMenuState.Main; k++) { Skip(0.6); Confirm(b); if (k == 4) TellLand("ld18g", b); }
+        }
+        for (int i = 0; i < 60 && game.State != GameState.Overworld; i++) { Skip(0.8); if (game.State == GameState.Battle) Confirm(b); }
+        Skip(0.5);
+        Shot("ld18h_the_field_again");
+        Console.WriteLine($"  ld18: {b.Result}, {game.State}");
+
+        // And one of a zone's own walked into with the stick, as a player does
+        LandLeave();
+        LandTeam(LandMon("Lycanroc", 40, "Tackle"));
+        var zone = landMap.Zones.First(o => !o.Water && o.Name.Length > 0 && o.Slots.Count > 0);
+        PutInLab(landMap, OpenPos.FromMetres(x, y, z), 90, 90);
+        var field = game.OpenField!;
+        var slot = zone.Slots[0];
+        var here = field.Player.Pos;
+        var ahead = landMap.Ground.Footing(here.MetresX + 2, here.MetresZ, here.MetresY + 2, here.MetresY - 2);
+        for (int i = 0; i < OpenWildField.Grace; i++) game.OpenWild!.Step(field, false);
+        game.OpenWild!.Put(landMap, zone, slot, 12, OpenPos.FromMetres(here.MetresX + 2, ahead?.Y ?? here.MetresY, here.MetresZ), OpenYaw.West);
+        for (int i = 0; i < 600 && game.State != GameState.Battle; i++)
+        {
+            InputManager.Feed(game.State == GameState.Overworld ? ActionFrame.Stick(127, 0) : ActionFrame.None);
+            Skip(1 / 60.0);
+        }
+        InputManager.Feed(null);
+        if (game.State == GameState.Battle)
+        {
+            ToMainMenu(game.Battle!);
+            ShootLand("ld19_walked_into", game.Battle!);
+        }
+        else Console.WriteLine($"!! nothing was met walking ({slot.Species}, the player at {field.Player.Pos}, {game.State}, script {game.ScriptNow ?? "none"}, \"{game.Dialogue.CurrentLine}\")");
+        LandLeave();
+    }
+
     // ------------------------------------------------------------------ the moves
 
     void LandMoves(LandSite hillside, LandSite shore)
@@ -314,7 +412,9 @@ partial class Harness
             if (!Wanted(name)) continue;
             var b = LandMeet(site, "Lucario", "Mudbray", moves);
             ToMainMenu(b);
-            for (int i = 0; i < moves.Length; i++) UntilTheCue(b, i, 0.5f);
+            // (a Substitute is a cue of its own kind, not its move's: chosen, and seen at the next menu)
+            if (moves[0] == "Substitute") { b.SelectMainMenuOption(0); Skip(0.1); b.SelectMove(0); Skip(0.5); }
+            else for (int i = 0; i < moves.Length; i++) UntilTheCue(b, i, 0.5f);
             BackToTheMenu(b);
             Skip(waits);
             ShootLand(name, b);

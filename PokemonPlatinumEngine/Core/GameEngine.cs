@@ -4401,7 +4401,8 @@ public partial class GameEngine
     private void DrawBattle()
     {
         if (flow.Battle == null || DrawBattlePhoto()) return;
-        if (BattleOnTheLand() != null) DrawTheBattleOnTheLand();
+        battleShownOnLand = BattleOnTheLand() != null;
+        if (battleShownOnLand) DrawTheBattleOnTheLand();
         else battleRenderer.DrawField(flow.Battle, VirtualWidth, VirtualHeight);
         flow.Battle.Draw(VirtualWidth, VirtualHeight);
         // VERSUS's curtain between the two players (plan 13 · V12)

@@ -20,8 +20,11 @@ internal enum BattleLandShot { Menu, Side }
 /// The ground one battle on the land is drawn on (plan 50 · IP2): the finder's place, the frame that carries the battle
 /// onto it, and the camera's shot there. Made once, as the battle is first drawn.
 /// </summary>
-internal sealed class BattleLand(BattlePlace place, OpenGround ground, FieldWeather weather)
+internal sealed class BattleLand(BattlePlace place, OpenGround ground, FieldWeather weather, string? trainer = null)
 {
+    /// <summary>The look the foe's trainer has where they stand on the map, or null for the battle's own.</summary>
+    public string? Trainer { get; } = trainer;
+
     public BattlePlace Place { get; } = place;
     public BattleFrame Frame { get; } = BattleFrame.Of(place);
 
@@ -110,7 +113,7 @@ public sealed partial class BattleRenderer
         }
 
         // The camera, for whoever stands there now
-        var shot = on.Shot(LandShot, LandHeight(battle.PlayerPokemon), LandHeight(battle.EnemyPokemon));
+        var shot = on.Shot(LandShot, LandHeight(anim[BattleSide.Player, 0].Shown ?? battle.PlayerPokemon), LandHeight(anim[BattleSide.Enemy, 0].Shown ?? battle.EnemyPokemon));
         var (eye, target) = (Metres(shot.Eye), Metres(shot.Target));
         camera = new Camera3D(eye, target, Vector3.UnitY, Canvas2D.Layout.FovYFor((float)shot.Lens), CameraProjection.Perspective);
         var seenFrom = frame.Local(eye);
@@ -292,7 +295,9 @@ public sealed partial class BattleRenderer
         }
         player = player with { Pose = pose };
 
-        if ((anim.EnemyTrainer ?? anim.EnemyTrainerLook) is not { } theirs) return;
+        if ((anim.EnemyTrainer ?? anim.EnemyTrainerLook) is not { } inBattle) return;
+        // (as they are dressed on the map, where they were a moment ago)
+        string theirs = on.Trainer ?? inBattle;
         var feet = Metres(on.Place.FoeTrainer);
         feet.Y = on.Frame.Height(feet.X, feet.Z);
         if (on.Place.Afloat) feet.Y -= (float)OpenBody.SwimDepth;

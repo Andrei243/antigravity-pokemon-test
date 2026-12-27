@@ -99,16 +99,18 @@ internal sealed class BattleFrame
     // The straight line from the one's feet to the other's, level past them; by how far along the stage's line a point is
     private float Line(float along) => Length < 1e-4f ? Middle.Y : Foe.Y + (Own.Y - Foe.Y) * Math.Clamp(along / Length + 0.5f, 0f, 1f);
 
-    private static float Hug(float over)
+    // (let go of over a longer way where the land stands far over the line, past the end of a steep one: over 1.2 m alone, a
+    // point higher up could be carried under one below it)
+    private static float Hug(float over, float above)
     {
-        float t = Math.Clamp((over - Hugs) / (Straight - Hugs), 0f, 1f);
+        float t = Math.Clamp((over - Hugs) / MathF.Max(Straight - Hugs, above * 1.7f), 0f, 1f);
         return 1f - t * t * (3f - 2f * t);
     }
 
     private float Lifted(float along, float x, float z, float over)
     {
-        float line = Line(along);
-        return line + (Height(x, z) - line) * Hug(over) + over;
+        float line = Line(along), above = Height(x, z) - line;
+        return line + above * Hug(over, above) + over;
     }
 
     /// <summary>A point of the battle's own space on the land.</summary>
