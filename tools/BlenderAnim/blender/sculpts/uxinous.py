@@ -150,41 +150,48 @@ def eye_places(k, face, a, z, pitch=0.05):
 
 
 # ==== Uxinous ================================================================================================================
-SKIN, SKINDK = "#D3DBE0", "#A9AEBE"
+SKIN, SKINDK = "#BBC3C8", "#8F93A6"
 GOLD, GOLDLT, GOLDDK = "#F0C540", "#F9DE78", "#BE8630"
 CREAM, CREAMDK, INK = "#F5E8B4", "#D9C27E", "#3A2430"
-C = np.array([0, -0.012, 0.772])
+C = np.array([0, -0.012, 0.785])
 
 
 def add_head(b):
-    b.add("skull", ell(C, (0.117, 0.107, 0.102)), GOLD, "head")
-    b.add("jaw", ell(C + (0, -0.012, -0.05), (0.09, 0.084, 0.066)), GOLD, "head")
-    b.add("nape", ell(C + (0, 0.04, 0.01), (0.112, 0.09, 0.095)), GOLD, "head")
+    b.add("skull", ell(C, (0.134, 0.122, 0.116)), GOLD, "head")
+    b.add("jaw", ell(C + (0, -0.014, -0.057), (0.104, 0.097, 0.076)), GOLD, "head")
+    b.add("nape", ell(C + (0, 0.032, 0.005), (0.122, 0.1, 0.106)), GOLD, "head")
     b.paint(lambda P: 0.75 * smoothstep(C[2] - 0.03, C[2] - 0.09, P[:, 2]) * smoothstep(-0.03, 0.03, P[:, 1]), GOLDDK, on=["skull", "jaw", "nape"])
-    b.paint(lambda P: inside(np.abs(np.degrees(np.arctan2(P[:, 0], C[1] - P[:, 1]))) - np.interp(P[:, 2], [C[2] - 0.12, C[2] - 0.08, C[2] - 0.05], [44, 50, 54]), 2.5) * inside(P[:, 2] - C[2] + 0.045, 0.003) * inside(P[:, 1] - 0.0, 0.004), CREAM, on=["skull", "jaw", "nape"])
+    b.paint(lambda P: inside(np.abs(np.degrees(np.arctan2(P[:, 0], C[1] - P[:, 1]))) - np.interp(P[:, 2], [C[2] - 0.137, C[2] - 0.091, C[2] - 0.057], [44, 50, 54]), 2.5) * inside(P[:, 2] - C[2] + 0.052, 0.003) * inside(P[:, 1] - 0.0, 0.004), CREAM, on=["skull", "jaw", "nape"])
 
 
 def add_face(b, f):
     z = C[2]
     # the cream face: a heart whose dip is under the brow's gem
-    H = [(0, 0.026), (9, 0.047), (22, 0.064), (36, 0.063), (50, 0.046), (60, 0.018), (62, -0.018), (54, -0.052), (38, -0.08), (18, -0.093)]
-    O = [(a, z + h) for a, h in H] + [(0, z - 0.096)] + [(-a, z + h) for a, h in H[:0:-1]]
+    H = [(0, 0.03), (9, 0.054), (22, 0.073), (36, 0.072), (51, 0.052), (62, 0.02), (64, -0.021), (55, -0.06), (38, -0.091), (18, -0.106)]
+    O = [(a, z + h) for a, h in H] + [(0, z - 0.109)] + [(-a, z + h) for a, h in H[:0:-1]]
     sc = 0.0018                                            # a degree in the height's own measure, so the pieces are even
     at = lambda u, v, l: f.at(np.asarray(u) / sc, v, l)
     b.add("mask", cutout(at, [(a * sc, h) for a, h in O], 0.0022, 0.008, 0.012), CREAM, "head", fuse=False, surface="skin")
-    m = [(-0.011, 0.0), (0.0, -0.0025), (0.011, 0.0)]
-    b.add("mouth", outward(tube(at(np.array([p[0] for p in m]), np.array([z - 0.061 + p[1] for p in m]), np.full(3, 0.003)), [0.0014, 0.0032, 0.0014], seg=6, per=4)), "#8A5A3C", "head", fuse=False)
+    m = [(-0.0125, 0.0), (0.0, -0.003), (0.0125, 0.0)]
+    b.add("mouth", outward(tube(at(np.array([p[0] for p in m]), np.array([z - 0.07 + p[1] for p in m]), np.full(3, 0.003)), [0.0016, 0.0037, 0.0016], seg=6, per=4)), "#8A5A3C", "head", fuse=False)
 
 
 def add_cap(b):
     T = (GOLDLT, GOLD, GOLDDK); z = C[2]
     # the crest: broad on the brow, up and back in one curve, its end curled over
-    lobe(b, "crest", [(0, -0.052, z + 0.05), (0, -0.06, z + 0.115), (0.004, -0.022, z + 0.2), (0.022, 0.06, z + 0.275), (0.052, 0.14, z + 0.318), (0.09, 0.2, z + 0.324), (0.11, 0.232, z + 0.308)],
-         [0.05, 0.05, 0.036, 0.027, 0.022, 0.0215, 0.013], T, n=40)
+    lobe(b, "crest", [(0, -0.072, z + 0.058), (0, -0.074, z + 0.125), (0.004, -0.03, z + 0.212), (0.022, 0.056, z + 0.282), (0.052, 0.14, z + 0.322), (0.09, 0.2, z + 0.326), (0.11, 0.232, z + 0.31)],
+         [0.052, 0.052, 0.038, 0.029, 0.0235, 0.022, 0.013], T, n=40)
     side = lambda name, p, r, ax, f: lobe(b, name, p, r, T, axis=ax, f=f, mirror=True)
-    side("sweep", [(0.052, -0.05, z - 0.02), (0.108, -0.024, z + 0.018), (0.156, 0.052, z + 0.052), (0.19, 0.12, z + 0.112), (0.186, 0.146, z + 0.19), (0.158, 0.138, z + 0.25)], [0.05, 0.062, 0.062, 0.05, 0.03, 0.004], (0.8, -0.6, 0.0), 0.62)
-    side("inner", [(0.03, -0.045, z + 0.062), (0.066, -0.012, z + 0.1), (0.104, 0.04, z + 0.13), (0.124, 0.074, z + 0.176), (0.122, 0.08, z + 0.222)], [0.04, 0.042, 0.032, 0.02, 0.003], (0.7, -0.5, 0.4), 0.7)
-    side("under", [(0.06, 0.02, z - 0.045), (0.11, 0.07, z - 0.03), (0.152, 0.125, z - 0.004), (0.18, 0.172, z + 0.05), (0.18, 0.19, z + 0.1)], [0.05, 0.05, 0.042, 0.026, 0.003], (0.8, -0.6, 0.0), 0.65)
+    # the great ones leave the head behind the face, so that all of it shows to the game's front camera
+    side("sweep", [(0.066, -0.022, z - 0.01), (0.119, -0.004, z + 0.018), (0.166, 0.062, z + 0.055), (0.2, 0.136, z + 0.12), (0.196, 0.16, z + 0.202), (0.168, 0.152, z + 0.266)], [0.054, 0.066, 0.066, 0.054, 0.032, 0.004], (0.8, -0.6, 0.0), 0.62)
+    side("inner", [(0.045, -0.035, z + 0.072), (0.08, -0.002, z + 0.112), (0.116, 0.046, z + 0.145), (0.134, 0.08, z + 0.192), (0.13, 0.086, z + 0.244)], [0.042, 0.044, 0.034, 0.021, 0.003], (0.7, -0.5, 0.4), 0.7)
+    # and behind, petals swept up from the nape and laid over one another: a pair at each side, one down the middle over them
+    def petal(name, turn, out_, high, w, mirror=True):
+        q = math.radians(turn); o = np.array([math.sin(q), math.cos(q), 0]); at = lambda r, h: C + (0, 0.012, 0) + o * r + (0, 0, h)
+        lobe(b, name, [at(0.05, -0.088), at(0.108 + out_, -0.068), at(0.142 + out_, -0.004), at(0.152 + out_, 0.068), at(0.182 + out_, 0.068 + high * 0.6), at(0.198 + out_, 0.068 + high)], [w * 0.7, w * 0.98, w, w * 0.82, w * 0.44, 0.003], T, axis=o, f=0.42, mirror=mirror, seg=18, n=30)
+    petal("under", 66, 0.004, 0.086, 0.054)
+    petal("swept", 34, -0.012, 0.12, 0.062)
+    petal("nape", 0, 0.006, 0.09, 0.066, mirror=False)
 
 
 def add_tails(b):
@@ -220,18 +227,18 @@ def uxinous(src, out):
     add_head(b)
     f = Face(b.skin(0.0055), C)
     add_face(b, f); add_cap(b)
-    p, n = f.spot(0, C[2] + 0.07)
-    stone(b, "browgem", p + n * 0.026 + (0, 0, 0.004), (0, 0.25, 1), (0.12, -1, 0.3), 0.07, 0.04, "head", depth=0.4)
+    p, n = f.spot(0, C[2] + 0.08)
+    stone(b, "browgem", p + n * 0.026 + (0, 0, 0.004), (0, 0.25, 1), (0.12, -1, 0.3), 0.076, 0.044, "head", depth=0.4)
     child(b, 0.668, 0.302, SKIN, fat=1.06, swing=(0.14, 0.2))
     b.paint(lambda P: 0.55 * smoothstep(0.012, 0.045, P[:, 1]) * inside(P[:, 2] - 0.66), SKINDK, on=["trunk", "leg", "neck"])
     add_tails(b)
-    halo(b, (0, 0.03, 0.962), 0.246, 0.056, ("#FFF0B4", "#FF9A66"), tilt=3)
+    halo(b, (0, 0.03, 0.978), 0.246, 0.056, ("#FFF0B4", "#FF9A66"), tilt=3)
     b.build(voxel=0.0055, smooth=4, band=0.005, wband=0.035)
-    E = eye_places(k, f, 31, C[2] - 0.004)
+    E = eye_places(k, f, 31, C[2] - 0.005)
     def lay(st):
         look = shut_look(st)
         for s, (p, n) in zip((1, -1), E):
-            k.decal(p, n, (0.04, 0.026), look if s > 0 else (lambda u, v: look(-u, v)), eps=0.0062, rings=36, segs=112)
+            k.decal(p, n, (0.046, 0.0305), look if s > 0 else (lambda u, v: look(-u, v)), eps=0.0062, rings=36, segs=112)
     k.eye_states(lay)
     k.export(out)
 

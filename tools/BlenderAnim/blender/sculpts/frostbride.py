@@ -2,8 +2,8 @@
 # export of it (sculptkit.py):
 #   blender --background --factory-startup --python sculpts/frostbride.py -- <the export's Frostbride.glb> <out.glb>
 # From its drawing (docs/art/reference/gemini/sinnoh/2478-Frostbride.jpg): Froslass grown into a bride of the snow: a pale
-# mask of a face with violet eyes, a crown of ice crystals with a curling horn at each temple; from under it a veil of
-# snow that streams out behind; a white and lavender kimono, open at the throat and down the front over a body of ice,
+# mask of a face with violet eyes, a light crown of ice crystals with a slender curling horn at each temple; from under it
+# long waving locks of snow for hair that stream out behind; a white and lavender kimono, open at the throat and down the front over a body of ice,
 # whose wide sleeves and hem turn to driven snow; Froslass's red sash knotted at the waist, its loops at the hips and its
 # two ends falling to the ground in torn curls. No feet: it floats.
 import os, sys, math
@@ -14,12 +14,13 @@ from sculptkit import Kit, ell, tube, hull, sheet, srgb, unit, spline, outward, 
 ux = sibling("uxinous")
 Bird, ramp, lobe, streamer, Face, cutout, lay_eyes = ux.Bird, ux.ramp, ux.lobe, ux.streamer, ux.Face, ux.cutout, ux.lay_eyes
 share = sibling("carillone").share
+tress = sibling("majesthound").tress
 
 FACE, FACEDK, ICE, ICEDK, ICELT = "#E3EEF7", "#A9B6D8", "#B4D2EA", "#7FA9D0", "#DDF0FA"
 ROBE, ROBEDK, LAV, LAVDK = "#DAD3EE", "#AC9FD2", "#A596CC", "#7F70AC"
 SNOW, SNOWLT, SNOWDK, DEEP = "#C2D6EC", "#EDF5FC", "#8CA4C8", "#7288B0"
 RED, REDLT, REDDK, INK = "#B02A48", "#CC4460", "#761A34", "#241A44"
-CROWN = ("#E2F2FB", "#B2D2EA", "#86AFD4", "#6088B8")
+CROWN = ("#D8F2FA", "#9CCFE8", "#74AED4", "#5086B8")          # bluer than the hair, so that the shiny can part the two
 VIOLET = "#5A3E9E"
 
 C = np.array([0, -0.02, 0.868])
@@ -93,13 +94,10 @@ def add_body(b):
 
 def add_face(b, f):
     z = C[2]; sc = 0.0013; at = lambda u, v, l: f.at(np.asarray(u) / sc, v, l)
-    # Froslass's mask, worn to a lavender shade about each eye that runs out to the temple
-    M = [(7, -0.006), (13, 0.018), (29, 0.03), (48, 0.036), (68, 0.04), (60, 0.014), (52, -0.012), (38, -0.026), (20, -0.026)]
-    # and the plate's shadow down the jaw
+    # the mask's edge: one pale shadow down the jaw
     J = [(48, -0.022), (62, 0.0), (72, 0.0), (66, -0.04), (44, -0.066), (30, -0.078), (36, -0.05)]
     for s in (1, -1):
-        b.add(f"shade{s}", cutout(at, [(a * s * sc, z + h) for a, h in M], 0.0018, 0.007, 0.01), "#B4ACDB", "head", fuse=False, surface="skin")
-        b.add(f"jawline{s}", cutout(at, [(a * s * sc, z + h) for a, h in J], 0.0015, 0.007, 0.01), "#B9C8E4", "head", fuse=False, surface="skin")
+        b.add(f"jawline{s}", cutout(at, [(a * s * sc, z + h) for a, h in J], 0.0015, 0.007, 0.01), "#C4D2EA", "head", fuse=False, surface="skin")
     L = [(-13, -0.0525), (-5, -0.0485), (0, -0.05), (5, -0.0485), (13, -0.0525), (6, -0.0585), (0, -0.06), (-6, -0.0585)]
     b.add("lips", cutout(at, [(a * sc, z + h) for a, h in L], 0.0025, 0.007, 0.006), "#6C80B4", "head", fuse=False, surface="skin")
 
@@ -119,41 +117,40 @@ def add_crown(b):
     c = C + (0, 0.004, 0); on = lambda a, r, z: c + np.array([r * math.sin(math.radians(a)), -r * math.cos(math.radians(a)), z])
     # the band: a ring of ice whose lower edge is cut in points over the brow
     u, v = np.meshgrid(np.linspace(0, 1, 97), np.linspace(0, 1, 4), indexing="ij"); a = 360 * u + 180; q = np.radians(a)
-    saw = np.abs(((a / 24) % 1) * 2 - 1); r = 0.083 + 0.008 * np.sin(np.pi * v)
-    G = np.stack([c[0] + r * np.sin(q), c[1] - r * np.cos(q), c[2] + 0.086 - (0.034 + 0.018 * saw) * (1 - v)], -1)
+    saw = np.abs(((a / 24) % 1) * 2 - 1); r = 0.0845 + 0.004 * np.sin(np.pi * v)
+    G = np.stack([c[0] + r * np.sin(q), c[1] - r * np.cos(q), c[2] + 0.078 - (0.018 + 0.016 * saw) * (1 - v)], -1)
     K = mix(CROWN[1], CROWN[2], np.abs(np.sin(q * 7.5)) * 0.9); K[:, 0] = srgb(CROWN[0])
-    grid(b, "band", G, K, np.tile(srgb(CROWN[3]), (*u.shape, 1)), "head", 0.012)
-    for i, (a, h, r, lean) in enumerate(((0, 0.241, 0.026, 0.0), (27, 0.178, 0.0185, 0.016), (-27, 0.17, 0.018, 0.016), (50, 0.2, 0.019, 0.026), (-50, 0.146, 0.0165, 0.024), (74, 0.146, 0.0165, 0.03), (-74, 0.165, 0.0165, 0.03), (110, 0.15, 0.016, 0.02), (-110, 0.15, 0.016, 0.02), (145, 0.165, 0.017, 0.01), (-145, 0.165, 0.017, 0.01), (180, 0.18, 0.018, 0.01))):
-        ice(b, f"spire{i}", on(a, 0.079, 0.055), on(a, 0.079 + lean, h), r, turn=0.3 + i)
+    grid(b, "band", G, K, np.tile(srgb(CROWN[3]), (*u.shape, 1)), "head", 0.009)
+    for i, (a, h, r, lean) in enumerate(((0, 0.232, 0.019, 0.004), (30, 0.158, 0.0135, 0.016), (-30, 0.158, 0.0135, 0.016), (58, 0.184, 0.014, 0.028), (-58, 0.17, 0.014, 0.028), (96, 0.13, 0.012, 0.026), (-96, 0.13, 0.012, 0.026), (140, 0.146, 0.0125, 0.02), (-140, 0.146, 0.0125, 0.02), (180, 0.168, 0.014, 0.014))):
+        ice(b, f"spire{i}", on(a, 0.081, 0.055), on(a, 0.081 + lean, h), r, turn=0.3 + i)
     # the horns: out from the temples, then up in a curl, dripping
     T = (CROWN[0], CROWN[1], CROWN[3])
-    lobe(b, "horn", [(0.062, -0.02, 0.925), (0.106, -0.018, 0.908), (0.137, -0.006, 0.928), (0.132, 0.0, 0.972), (0.121, 0.002, 1.01), (0.138, 0.0, 1.048), (0.166, 0.0, 1.074)], [0.022, 0.025, 0.026, 0.022, 0.016, 0.011, 0.001], T, mirror=True, seg=10, n=30)
-    for i, (x, y, z, l) in enumerate(((0.092, -0.018, 0.893, 0.036), (0.117, -0.012, 0.893, 0.05), (0.142, -0.004, 0.91, 0.034))):
+    lobe(b, "horn", [(0.062, -0.02, 0.925), (0.106, -0.018, 0.908), (0.137, -0.006, 0.928), (0.132, 0.0, 0.972), (0.121, 0.002, 1.01), (0.138, 0.0, 1.048), (0.166, 0.0, 1.074)], [0.015, 0.0165, 0.017, 0.0145, 0.011, 0.0075, 0.001], T, mirror=True, seg=10, n=30)
+    for i, (x, y, z, l) in enumerate(((0.1, -0.017, 0.899, 0.034), (0.128, -0.008, 0.905, 0.046))):
         for s in (1, -1):
-            ice(b, f"drip{i}{s}", (x * s, y, z + 0.012), (x * s, y, z - l), 0.0095, n=4, waist=0.15)
+            ice(b, f"drip{i}{s}", (x * s, y, z + 0.012), (x * s, y, z - l), 0.008, n=4, waist=0.15)
 
 
-def add_veil(b):
-    """Snow for hair: broad locks from under the crown, all of them carried off behind and to her +X side."""
-    top = lambda a, z=0.055, r=0.066: C + np.array([r * math.sin(math.radians(a)), 0.012 - r * math.cos(math.radians(a)), z])
-    # the scalp under it all
-    b.add("scalp", outward(ell(C + (0, 0.026, 0.012), (0.086, 0.076, 0.088), sub=3)), SNOW, "head", fuse=False, surface="skin")
-    blow = lambda c: [np.array(p, float) + np.array([0.085, 0.034, -0.012]) * (i / (len(c) - 1)) ** 1.6 for i, p in enumerate(c)]
-    drift(b, "veil", [blow(c) for c in [
-        [top(60, 0.03), (0.1, 0.012, 0.82), (0.125, 0.05, 0.735), (0.165, 0.09, 0.67), (0.225, 0.12, 0.632), (0.262, 0.135, 0.65)],
-        [top(70), (0.108, 0.02, 0.87), (0.15, 0.07, 0.795), (0.215, 0.12, 0.735), (0.29, 0.16, 0.7), (0.325, 0.18, 0.722)],
-        [top(100), (0.1, 0.066, 0.88), (0.17, 0.125, 0.83), (0.26, 0.17, 0.78), (0.345, 0.205, 0.735), (0.385, 0.22, 0.752)],
-        [top(140), (0.06, 0.102, 0.88), (0.11, 0.17, 0.78), (0.175, 0.22, 0.69), (0.25, 0.25, 0.638), (0.295, 0.262, 0.652)],
-        [top(180), (0.0, 0.108, 0.88), (0.03, 0.17, 0.77), (0.08, 0.215, 0.66), (0.13, 0.24, 0.59), (0.175, 0.25, 0.59)],
-        [top(220), (-0.06, 0.096, 0.87), (-0.045, 0.15, 0.76), (-0.01, 0.18, 0.655), (0.02, 0.2, 0.585), (0.055, 0.205, 0.57)],
-        [top(255), (-0.1, 0.055, 0.86), (-0.108, 0.1, 0.76), (-0.09, 0.13, 0.67), (-0.075, 0.15, 0.61), (-0.045, 0.155, 0.6)],
-        [top(290), (-0.1, 0.01, 0.85), (-0.122, 0.04, 0.76), (-0.13, 0.065, 0.69), (-0.138, 0.075, 0.645), (-0.12, 0.08, 0.622)],
-    ]], "head", 4, tear=0.24, ripple=0.012, thick=0.014, nv=40)
-    # torn ends that lift off it
-    fly = lambda i, p, w: lobe(b, f"veilend{i}", p, [w, w * 0.9, w * 0.6, 0.001], SNOWS, axis=(0.3, 0.9, 0.35), f=0.7, seg=8, n=16)
-    fly(0, [(0.2, 0.13, 0.79), (0.275, 0.165, 0.79), (0.345, 0.19, 0.8), (0.372, 0.2, 0.832)], 0.022)
-    fly(1, [(0.24, 0.15, 0.71), (0.29, 0.17, 0.668), (0.342, 0.185, 0.655), (0.37, 0.19, 0.68)], 0.02)
-    fly(2, [(0.16, 0.1, 0.68), (0.2, 0.12, 0.62), (0.215, 0.13, 0.565), (0.24, 0.135, 0.555)], 0.02)
+def add_hair(b):
+    """Snow for hair: long locks from under the crown, each waving as it falls, all carried off behind and to her +X side."""
+    b.add("scalp", outward(ell(C + (0, 0.022, 0.012), (0.087, 0.078, 0.09), sub=3)), SNOW, "head", fuse=False, surface="skin")
+    PALE = [(0, "#98B2D4"), (0.2, "#B0C0E2"), (0.5, SNOW), (0.8, "#D8E7F6"), (1, SNOWLT)]
+    def lock(i, a, end, wide, amp, turns, phase, tone=1.0, rise=0.03, thick=0.55, top=0.066):
+        """From under the crown at a (degrees round from the front toward +X) to end, its tip flicked up; it waves in the hair's
+        own face, more the further it falls."""
+        q = math.radians(a); o = np.array([math.sin(q), -math.cos(q), 0]); E = np.array(end, float); c = C + (0, 0.012, 0)
+        p1 = c + o * 0.1 - (0, 0, 0.012); d = E - p1; out_ = unit(*(o * 0.6 + np.array([0.0, 0.8, 0.0])))
+        L = spline([c + o * top + (0, 0, 0.06), p1, p1 + d * 0.36 + out_ * 0.03 + (0, 0, 0.012), p1 + d * 0.72 + out_ * 0.024, E, E + unit(d[0], d[1], 0) * 0.034 + (0, 0, rise * 0.8)], n=26)
+        t = np.linspace(0, 1, 26); T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); S = np.cross(T, out_); S /= np.linalg.norm(S, axis=1, keepdims=True)
+        w = amp * smoothstep(0.12, 0.6, t); L = L + S * (w * np.sin(2 * np.pi * turns * t + phase))[:, None] + out_ * (0.45 * w * np.cos(2 * np.pi * turns * t + phase + 0.6))[:, None]
+        W = wide * np.array([0.62, 0.9, 1.0, 0.98, 0.9, 0.72, 0.44, 0.1])
+        tress(b, f"veil{i}", L, W, W * thick, "head", stops=PALE, ridges=3, face=out_, n=44 if i >= 10 else 30, m=20 if i >= 10 else 16, seed=1.7 * i, deep=0.16, tone=tone)
+    # the mane, a layer under and a layer over, longest on the wind's side
+    for i, (a, E, w, ph) in enumerate(((78, (0.285, 0.13, 0.76), 0.044, 0.4), (112, (0.31, 0.185, 0.7), 0.05, 2.1), (146, (0.25, 0.215, 0.64), 0.052, 3.7), (180, (0.155, 0.215, 0.595), 0.052, 5.2), (214, (0.06, 0.18, 0.59), 0.05, 0.9), (248, (-0.03, 0.135, 0.605), 0.047, 2.6), (280, (-0.095, 0.075, 0.655), 0.04, 4.4))):
+        lock(i, a, E, w, 0.021, 1.15, ph, 0.88)
+    for i, (a, E, w, ph, r) in enumerate(((62, (0.33, 0.13, 0.815), 0.032, 1.2, 0.05), (90, (0.385, 0.185, 0.755), 0.038, 3.3, 0.03), (120, (0.36, 0.225, 0.675), 0.04, 5.0, 0.045), (150, (0.29, 0.25, 0.6), 0.042, 0.5, 0.02), (178, (0.205, 0.25, 0.545), 0.042, 2.2, 0.04), (206, (0.11, 0.225, 0.53), 0.04, 4.0, 0.015),
+                                          (234, (0.02, 0.18, 0.545), 0.038, 5.7, 0.035), (262, (-0.06, 0.12, 0.575), 0.035, 1.6, 0.02), (290, (-0.13, 0.05, 0.63), 0.03, 3.1, 0.03))):
+        lock(i + 10, a, E, w, 0.0275, 1.35, ph, (1.04, 0.95)[i % 2], rise=r, top=0.072)
 
 
 def add_robe(b):
@@ -235,7 +232,7 @@ EYE = [(-1.0, -0.34), (-0.5, 0.26), (0.05, 0.58), (0.6, 0.7), (1.14, 0.78), (0.9
 
 
 def look(u, v):
-    c = np.tile(srgb("#F4F2FF"), (len(u), 1)); q = np.hypot((u + 0.02) / 0.5, (v - 0.0) / 0.86)
+    c = np.tile(srgb("#F4F2FF"), (len(u), 1)); q = np.hypot((u + 0.02) / 0.6, (v - 0.0) / 0.9)
     c[q < 1] = srgb("#3A2478"); c[q < 0.82] = srgb(VIOLET); c[(q < 0.82) & (v < -0.2)] = srgb("#8E6CD6"); c[np.hypot((u + 0.02) / 0.2, v / 0.42) < 1] = srgb(INK)
     c[np.hypot((u + 0.22) / 0.13, (v - 0.26) / 0.2) < 1] = srgb("#FFFFFF")
     return c
@@ -245,7 +242,7 @@ def frostbride(src, out):
     k = Kit(src, coat="fur"); b = Bird(k)
     add_body(b)
     tree = b.skin(0.0052); f = Face(tree, C)
-    add_face(b, f); add_cracks(b, tree); add_crown(b); add_veil(b); add_robe(b); add_sleeves(b); add_sash(b)
+    add_face(b, f); add_cracks(b, tree); add_crown(b); add_hair(b); add_robe(b); add_sleeves(b); add_sash(b)
     parts = [dict(q) for q in k.parts if not q["fuse"]]
     low = lambda P: 0.62 * smoothstep(0.52, 0.3, P[:, 2])                # how much what hangs goes with the tail's bone
     def weigh(P, W, bi):
@@ -254,14 +251,14 @@ def frostbride(src, out):
     k.weigh = weigh
     ob = b.build(voxel=0.0052, smooth=4, band=0.005, wband=0.03)
     share(b, ob, parts, ("low",), {"tail": low, "body": lambda P: 1 - low(P)})
-    # the veil leaves the head's bone as it leaves the head
+    # the hair leaves the head's bone as it leaves the head
     far = lambda P: 0.7 * smoothstep(0.88, 0.7, P[:, 2])
     share(b, ob, parts, ("veil",), {"body": far, "head": lambda P: 1 - far(P)})
     for s, n in ((1, "R"), (-1, "L")):
         root = lambda P, s=s: np.maximum(smoothstep(0.085, 0.15, P[:, 0] * s), smoothstep(0.66, 0.58, P[:, 2]))
         share(b, ob, parts, ("sleeve" + n,), {"arm" + n: root, "body": lambda P, r=root: 1 - r(P)})
     E = ux.eye_places(k, f, 29, C[2] - 0.001, 0.02)
-    k.eye_states(lambda st: lay_eyes(k, st, E, (0.032, 0.0205), EYE, look, "#B4ACDB", INK, rimwide=1.2, line=0.17, lift=0.003, rings=32, segs=112))
+    k.eye_states(lambda st: lay_eyes(k, st, E, (0.0275, 0.0185), EYE, look, "#D3DDEF", INK, rimwide=1.17, line=0.19, lift=0.003, rings=32, segs=112))
     k.export(out)
 
 

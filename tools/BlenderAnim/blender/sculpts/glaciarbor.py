@@ -4,7 +4,8 @@
 # From its drawing (docs/art/reference/gemini/sinnoh/2460-Glaciarbor.jpg): Abomasnow grown old as a glacier: a hunched
 # giant whose head hangs before its shoulders, a grey ape's face with pale eyes under brows of snow, a beard to its
 # waist, a cloak of ice over the hump and shoulders, its hem in long points; arms to the ground ending in hands of old
-# wood; bare branches through the cloak and out of its forearms, hung with icicles; for a tail a sawn log.
+# wood; long bare branches, thin and forked, through the cloak and out of its forearms, hung with icicles; for a tail the
+# short sawn stub of a log.
 # For others: wood (a limb of grooved bark), icicles (hung along a limb, under a rime on its upper side), sawn (a log's
 # end with its rings).
 import os, sys, math
@@ -123,25 +124,35 @@ def add_brows(b):
         tuft(b, f"brow{i}", p, d, L, w, (-0.1, -1, 0.5), [(0, "#C9E3EC"), (0.4, "#E8F6FA"), (1, "#F4FBFD")], "head", flick=0.05, thick=0.62, mirror=True)
 
 
+def bough(b, name, pts, radii, bone, forks=(), ice=(), rime=(0.45, 0.96), ridges=5, seg=13, seed=1, mirror=True, fat=0.85):
+    """A bare branch: a long thin limb drawn to a point, its forks (points and radii each) and the ice along the limb and each fork."""
+    P, R, _ = wood(b, name, pts, radii, bone, ridges=ridges, seg=seg, per=5, mirror=mirror, seed=seed); icicles(b, name, P, R, ice, bone, mirror=mirror, rime=rime, fat=fat)
+    for i, (p, q, hung) in enumerate(forks):
+        P, R, _ = wood(b, f"{name}fork{i}", p, q, bone, ridges=4, seg=10, per=5, mirror=mirror, seed=seed + 40 + i)
+        if hung:
+            icicles(b, f"{name}fork{i}", P, R, hung, bone, mirror=mirror, rime=(0.45, 0.95), fat=fat * 0.9)
+
+
 def add_branches(b):
     """Bare branches: two from the cloak behind each shoulder and one behind the head's side, two small ones on the brow."""
-    big = [(0.15, 0.13, 0.775), (0.262, 0.165, 0.845), (0.335, 0.175, 0.935), (0.415, 0.18, 1.062)]
-    P, R, _ = wood(b, "bough", big, [0.052, 0.044, 0.033, 0.013], "body", mirror=True, seed=1)
-    icicles(b, "bough", P, R, ((0.62, 0.1), (0.76, 0.125), (0.88, 0.16), (0.96, 0.09)), "body", mirror=True, rime=(0.5, 1))
-    Q, S, _ = wood(b, "twig", [(0.305, 0.172, 0.9), (0.315, 0.165, 0.965), (0.342, 0.16, 1.02)], [0.024, 0.018, 0.008], "body", ridges=5, seg=16, mirror=True, seed=2)
-    P, R, _ = wood(b, "low", [(0.2, 0.14, 0.7), (0.315, 0.17, 0.708), (0.385, 0.175, 0.715), (0.45, 0.17, 0.765)], [0.036, 0.03, 0.022, 0.009], "body", ridges=5, seg=18, mirror=True, seed=3)
-    icicles(b, "low", P, R, ((0.6, 0.075), (0.75, 0.1), (0.9, 0.06)), "body", mirror=True, rime=(0.55, 1))
-    P, R, _ = wood(b, "back", [(0.06, 0.17, 0.88), (0.1, 0.245, 0.94), (0.155, 0.285, 1.0), (0.2, 0.29, 1.072)], [0.04, 0.034, 0.024, 0.009], "body", ridges=5, seg=18, seed=5)
-    icicles(b, "back", P, R, ((0.66, 0.08), (0.84, 0.11), (0.95, 0.06)), "body", rime=(0.55, 1))
-    for i, (pts, r) in enumerate((([(0.066, -0.165, 0.9), (0.098, -0.172, 0.938), (0.118, -0.176, 0.985)], [0.02, 0.017, 0.007]), ([(0.092, -0.17, 0.93), (0.078, -0.178, 0.962), (0.076, -0.18, 0.982)], [0.012, 0.01, 0.005]))):
+    bough(b, "bough", [(0.15, 0.13, 0.775), (0.255, 0.165, 0.84), (0.355, 0.175, 0.902), (0.445, 0.18, 0.975), (0.51, 0.18, 1.076)], [0.04, 0.033, 0.025, 0.0165, 0.004], "body", ridges=5, seg=15, seed=1,
+          ice=((0.46, 0.09), (0.58, 0.135), (0.68, 0.095), (0.78, 0.155), (0.87, 0.115), (0.95, 0.075)), rime=(0.4, 0.96),
+          forks=(([(0.278, 0.168, 0.856), (0.293, 0.16, 0.93), (0.333, 0.155, 0.99), (0.341, 0.152, 1.045)], [0.02, 0.0165, 0.012, 0.003], ((0.72, 0.06),)),
+                 ([(0.42, 0.179, 0.952), (0.488, 0.182, 0.965), (0.555, 0.18, 1.008)], [0.0145, 0.0115, 0.003], ((0.5, 0.075), (0.78, 0.055)))))
+    bough(b, "low", [(0.2, 0.14, 0.7), (0.315, 0.17, 0.708), (0.41, 0.175, 0.722), (0.49, 0.17, 0.77), (0.535, 0.168, 0.835)], [0.028, 0.023, 0.0175, 0.012, 0.003], "body", seed=3,
+          ice=((0.52, 0.075), (0.64, 0.11), (0.76, 0.08), (0.88, 0.06)), rime=(0.5, 0.96), forks=(([(0.395, 0.174, 0.718), (0.425, 0.17, 0.775), (0.425, 0.168, 0.83)], [0.013, 0.0105, 0.003], ()),))
+    bough(b, "back", [(0.06, 0.17, 0.88), (0.102, 0.245, 0.94), (0.155, 0.285, 1.0), (0.18, 0.29, 1.082)], [0.031, 0.0255, 0.018, 0.004], "body", seed=5, mirror=False,
+          ice=((0.56, 0.08), (0.7, 0.115), (0.84, 0.07)), forks=(([(0.122, 0.262, 0.964), (0.195, 0.285, 0.988), (0.245, 0.29, 1.035)], [0.015, 0.012, 0.003], ((0.6, 0.06),)),))
+    for i, (pts, r) in enumerate((([(0.066, -0.165, 0.9), (0.098, -0.172, 0.938), (0.12, -0.176, 0.998)], [0.017, 0.0135, 0.0035]), ([(0.092, -0.17, 0.93), (0.076, -0.178, 0.962), (0.076, -0.18, 0.992)], [0.011, 0.009, 0.003]))):
         P, R, _ = wood(b, f"horn{i}", pts, r, "head", ridges=4, seg=14, mirror=True, seed=6)
-        icicles(b, f"horn{i}", P, R, (((0.8, 0.055),), ())[i], "head", mirror=True, rime=(0.45, 1), fat=0.8)
+        icicles(b, f"horn{i}", P, R, (((0.75, 0.055),), ())[i], "head", mirror=True, rime=(0.45, 0.95), fat=0.8)
 
 
 def add_tail(b):
-    P, R, T = wood(b, "log", [(0.0, 0.09, 0.32), (0.07, 0.2, 0.255), (0.16, 0.295, 0.235), (0.245, 0.365, 0.275), (0.3, 0.405, 0.325)], [0.09, 0.09, 0.087, 0.086, 0.09], "tail", ridges=11, seg=44, twist=0.35, seed=7, blunt=True)
-    sawn(b, "ring", P[-1], T[-1], 0.088, "tail")
-    wood(b, "stub", [(0.17, 0.29, 0.29), (0.175, 0.28, 0.355), (0.18, 0.272, 0.39)], [0.034, 0.028, 0.024], "tail", ridges=5, seg=16, seed=8, blunt=True)
+    """The stub of a log, short and thin beside the body, set to the +X side, its sawn end turned back to whoever stands behind."""
+    P, R, T = wood(b, "log", [(0.0, 0.09, 0.335), (0.052, 0.165, 0.29), (0.1, 0.225, 0.276), (0.118, 0.29, 0.296), (0.108, 0.338, 0.325)], [0.066, 0.064, 0.06, 0.059, 0.06], "tail", ridges=9, seg=36, twist=0.35, seed=7, blunt=True)
+    sawn(b, "ring", P[-1], T[-1], 0.059, "tail", rings=3)
+    wood(b, "stub", [(0.112, 0.25, 0.32), (0.13, 0.245, 0.362), (0.138, 0.242, 0.382)], [0.021, 0.018, 0.015], "tail", ridges=4, seg=14, seed=8, blunt=True)
     for i, (x, z, L) in enumerate(((-0.09, 0.39, 0.11), (-0.04, 0.42, 0.12), (0.015, 0.43, 0.13), (0.07, 0.425, 0.12), (0.12, 0.395, 0.11))):
         tuft(b, f"skirt{i}", (x, 0.16, z), (x * 0.8, 0.45, -1), L, 0.082, (0, 1, 0.3), [(0, HIDE), (0.6, FROST2), (1, FROST)], "body", flick=0.08)
 
@@ -174,11 +185,10 @@ def add_arms(b):
     p = np.array([0.3, -0.11, 0.2])
     wood(b, "thumb", [p, p + (-0.028, -0.025, -0.045), p + (-0.028, -0.034, -0.09), p + (-0.006, -0.03, -0.122)], [0.026, 0.024, 0.019, 0.01], "arm{s}", ridges=4, seg=14, per=4, mirror=True, seed=30)
     # the branches out of the forearms
-    P, R, _ = wood(b, "spar", [(0.4, 0.0, 0.33), (0.447, 0.035, 0.415), (0.468, 0.06, 0.505), (0.482, 0.08, 0.635)], [0.041, 0.035, 0.026, 0.01], "arm{s}", ridges=6, seg=20, mirror=True, seed=11)
-    icicles(b, "spar", P, R, ((0.62, 0.085), (0.78, 0.12), (0.92, 0.1)), "arm{s}", mirror=True, rime=(0.5, 1))
-    wood(b, "sprig", [(0.455, 0.045, 0.45), (0.44, 0.05, 0.52), (0.445, 0.05, 0.565)], [0.02, 0.016, 0.007], "arm{s}", ridges=4, seg=14, mirror=True, seed=12)
-    P, R, _ = wood(b, "sparlow", [(0.41, 0.0, 0.285), (0.462, 0.03, 0.335), (0.49, 0.045, 0.395)], [0.027, 0.022, 0.009], "arm{s}", ridges=5, seg=16, mirror=True, seed=13)
-    icicles(b, "sparlow", P, R, ((0.7, 0.06), (0.92, 0.055)), "arm{s}", mirror=True, rime=(0.5, 1))
+    bough(b, "spar", [(0.395, 0.0, 0.33), (0.45, 0.03, 0.41), (0.495, 0.055, 0.495), (0.54, 0.072, 0.585), (0.565, 0.08, 0.685)], [0.034, 0.028, 0.021, 0.0145, 0.004], "arm{s}", seg=14, seed=11,
+          ice=((0.5, 0.08), (0.62, 0.12), (0.74, 0.09), (0.84, 0.13), (0.94, 0.07)), rime=(0.42, 0.96),
+          forks=(([(0.462, 0.037, 0.43), (0.452, 0.045, 0.515), (0.475, 0.048, 0.585)], [0.0165, 0.013, 0.003], ()), ([(0.52, 0.065, 0.545), (0.575, 0.068, 0.572), (0.615, 0.07, 0.625)], [0.013, 0.0105, 0.003], ((0.55, 0.065),))))
+    bough(b, "sparlow", [(0.405, 0.0, 0.285), (0.47, 0.03, 0.325), (0.525, 0.045, 0.375), (0.56, 0.05, 0.445)], [0.022, 0.018, 0.013, 0.003], "arm{s}", seg=12, seed=13, ice=((0.55, 0.065), (0.72, 0.085), (0.88, 0.05)))
 
 
 GLARE = [(-1.0, -0.5), (-0.5, 0.0), (0.05, 0.36), (0.6, 0.66), (1.0, 0.72), (0.96, 0.05), (0.6, -0.56), (0.0, -0.82), (-0.65, -0.86)]
