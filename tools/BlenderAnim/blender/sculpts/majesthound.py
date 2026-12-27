@@ -23,7 +23,7 @@ lx = sibling("luxio")
 CREAM, LIGHT, SHADE, DEEP = "#E2DBCD", "#F3F0E9", "#C7BDAC", "#ABA191"
 COAT = [(0, CREAM), (0.4, "#E4DDD0"), (0.75, "#ECE8DE"), (1, LIGHT)]; COOL = [(0, CREAM), (0.4, "#D7CFBF"), (0.8, "#E3DCCF"), (1, "#EFECE3")]
 FUR, FURLT, FURSH, FURDK = "#DFD4BE", "#EAE2D2", "#C2B092", "#9F8D6F"          # what this sculpt is drawn in: the light held under white, the form in the drawing's own beige
-LEG, LEGSH, FACE, FACESH, NOSE, NOSEDK, INK, CLAW = "#CDC5C0", "#A59B97", "#D6C8AF", "#B2A38A", "#85756A", "#4A3D36", "#33291F", "#85786C"
+LEG, LEGSH, FACE, FACESH, NOSE, NOSEDK, INK, CLAW = "#CDC5C0", "#A59B97", "#DBD0CA", "#B8ABA5", "#85756A", "#4A3D36", "#33291F", "#85786C"
 
 
 # ---- what a coat is made of -------------------------------------------------------------------------------------------------
