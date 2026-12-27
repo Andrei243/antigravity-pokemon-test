@@ -526,7 +526,9 @@ internal static class PixelGround
                     bool Paved(int dx, int dy)
                     {
                         var n = TypeAt(tx + dx, ty + dy);
-                        return n is null or TileType.Paving or TileType.Stairs or TileType.Planks or TileType.Walkway or TileType.Signpost || IsBuilding(tx + dx, ty + dy);
+                        return n is null or TileType.Paving or TileType.Stairs or TileType.Planks or TileType.Walkway or TileType.Signpost || IsBuilding(tx + dx, ty + dy)
+                            // (nor has it one along rock whose edge is broken, into which it runs on: a kerb there stood off the rock's foot)
+                            || worldSeeds && n is TileType.Rock or TileType.Snow or TileType.CaveWall && Ridges.Broken(map, tx + dx + originX, ty + dy + originY);
                     }
                     bool paving = t == TileType.Paving || open && IsBuilding(tx, ty) && FootOf(tx, ty) == TileType.Paving;
                     if (t == TileType.Signpost)
@@ -540,6 +542,9 @@ internal static class PixelGround
                         open ? PavingLook.Of(map.AreaAt(tx + originX, ty + originY)?.Key) : null);
                 }
             }
+        // Where rock is broken along its edges the ground beside it goes on, and each terrace is a step lighter
+        bool ridges = worldSeeds && Ridges.On(map);
+        if (ridges && open) PaintRidges(c, map, originX, originY, tw, th, palette, Kinds, null, null);
         // Where the ground drops away its brink catches the light, and the ground at the foot of a face lies in its shade
         if (open && map.HasRelief) PaintBrinks(c, map, originX, originY, tw, th);
         // What is laid into the towns' squares and before their doors, and the wind's ripples over sand and snow
@@ -562,6 +567,8 @@ internal static class PixelGround
                         else if (hewn == CaveKind.Ruin) BuiltArt.PaintGround(c, tx * T, ty * T, tx + originX, ty + originY, CaveLook.Ruins, laid);
                         else BuiltArt.PaintBoards(c, tx * T, ty * T, tx + originX, ty + originY, laid == TileType.Paving);
                     }
+        // (a cave's rock is broken once its floors are laid, so that they too run on into it)
+        if (ridges && !open) PaintRidges(c, map, originX, originY, tw, th, palette, Kinds, Kinds[KindOf(TileType.CaveWall)].Rim, Kinds[KindOf(TileType.CaveFloor)].Rim);
         // A GBA spin's arrows and stops, painted on the floor (plan 19 · K7; style guide, "Rooms", "Spin arrows")
         if (map.HasSpinStops)
             for (int ty = 0; ty < th; ty++)
@@ -785,6 +792,14 @@ internal static class PixelGround
                 var n = To(0, -1); var s = To(0, 1); var e = To(1, 0); var w = To(-1, 0);
                 int ox = tx * T, oy = ty * T;
                 bool green = type is TileType.Grass or TileType.FlowerGrass or TileType.TallGrass or TileType.Tree or TileType.TreeTrunk;
+                // (rock with broken edges has its brinks along them: PaintRidges; and the shade at a face's foot begins where the face stands)
+                var above = Ridges.CutOf(map, mx, my - 1);
+                bool falls = MathF.Min(n.SW - nw, n.SE - ne) >= BrinkDrop;
+                if (falls)
+                    for (int x = 0; x < T; x++)
+                        for (int y = 0, back = above.Any ? Ridges.SouthCut(above, x) : 0; y + back < 7; y++)
+                            c.SetRaw(ox + x, oy + y, PixelCanvas.Mix(c.Get(ox + x, oy + y), foot, y + back < 3 ? 0.28f : 0.14f));
+                if (Ridges.Broken(map, mx, my)) continue;
                 void Put(int x, int y, int row)
                 {
                     var under = c.Get(ox + x, oy + y);
@@ -797,10 +812,159 @@ internal static class PixelGround
                     for (int y = 0; y < 2; y++)
                         for (int x = 0; x < T; x++)
                             c.SetRaw(ox + x, oy + y, type == TileType.Rock ? rockShade : green ? lawnShade : PixelCanvas.Shadow(c.Get(ox + x, oy + y), 0.3f));
-                else if (MathF.Min(n.SW - nw, n.SE - ne) >= BrinkDrop)
-                    for (int y = 0; y < 7; y++)
+            }
+    }
+
+    /// <summary>
+    /// The broken edges of rock (<see cref="Ridges"/>; style guide, "Livelier land", "Mountains"): the ground beside a tile goes on into
+    /// the cells that are gone, in the shade of the face over it, or a shelf of wet rock where that ground is water; the brink follows
+    /// the edge as it is; and every terrace is a little lighter than the one it stands on. In a cave the brink is the lit rim of its rock.
+    /// </summary>
+    private static void PaintRidges(PixelCanvas c, Map map, int originX, int originY, int tw, int th, SeasonPalette palette, Kind[] kinds, Color? caveRim, Color? caveFoot)
+    {
+        Color rockLight = new(214, 206, 192, 255), rockLit = new(194, 185, 170, 255), rockShade = new(116, 108, 112, 255), foot = new(30, 60, 66, 255);
+        Color wet = new(124, 116, 120, 255), wetDark = new(98, 92, 102, 255), wetLit = new(150, 144, 146, 255);
+        const int N = Ridges.Cells, S = Ridges.CellTexels;
+        // The ground right beside the rock, whose own edge wandered off from it: what showed between the two (rock, lawn, a path's
+        // rim) ran round every rock as a ring once its edge was broken. It is that ground up to the rock's foot
+        var stone = kinds[KindOf(caveRim == null ? TileType.Rock : TileType.CaveWall)];
+        var lawnDeep = PixelCanvas.Mix(palette.Grass, palette.Forest, 0.3f);
+        for (int ty = 0; ty < th; ty++)
+            for (int tx = 0; tx < tw; tx++)
+            {
+                int mx = tx + originX, my = ty + originY;
+                if (!map.InBounds(mx, my) || Ridges.IsRock(map, mx, my) || GroundBaker.IsWaterAt(map, mx, my) || map.DeckAt(mx, my) != null) continue;
+                var type = map.GetGroundTile(mx, my);
+                Color? ownRim = null;
+                Color? plain = type == TileType.Path ? Path : type is TileType.Grass or TileType.FlowerGrass ? palette.Grass : type == TileType.TallGrass ? palette.TallGround
+                    : Array.FindIndex(kinds, k => k.Type == type) is var kind and >= 0 ? kinds[kind].Base : null;
+                if (plain is not { } own) continue;
+                if (Array.FindIndex(kinds, k => k.Type == type) is var mine and >= 0) ownRim = kinds[mine].Rim;
+                bool green = type is TileType.Grass or TileType.FlowerGrass or TileType.TallGrass;
+                bool Foreign(Color at) => SameColor(at, stone.Base) || SameColor(at, stone.Patch) || SameColor(at, stone.Rim) || SameColor(at, stone.Mark) || SameColor(at, PathRim) || SameColor(at, PathLight) || ownRim is { } line && SameColor(at, line)
+                    || !green && (SameColor(at, palette.Grass) || SameColor(at, palette.GrassLight) || SameColor(at, lawnDeep) || SameColor(at, palette.Forest));
+                foreach (var (dx, dy) in new[] { (0, -1), (-1, 0), (1, 0), (0, 1) })
+                {
+                    if (!Ridges.Broken(map, mx + dx, my + dy)) continue;
+                    const int band = 10;
+                    for (int along = 0; along < T; along++)
+                        for (int deep = 0; deep < band; deep++)
+                        {
+                            int x = tx * T + (dy != 0 ? along : dx < 0 ? deep : T - 1 - deep), y = ty * T + (dy < 0 ? deep : dy > 0 ? T - 1 - deep : along);
+                            if (!Foreign(c.Get(x, y))) continue;
+                            int further = 2 * band - 1 - deep;
+                            var from = c.Get(tx * T + (dy != 0 ? along : dx < 0 ? further : T - 1 - further), ty * T + (dy < 0 ? further : dy > 0 ? T - 1 - further : along));
+                            c.SetRaw(x, y, Foreign(from) ? own : from);
+                        }
+                }
+            }
+        // First what lies in the cells that are gone, from the ground as it was painted; then the lines, over it
+        for (int pass = 0; pass < 2; pass++)
+            for (int ty = 0; ty < th; ty++)
+                for (int tx = 0; tx < tw; tx++)
+                {
+                    int mx = tx + originX, my = ty + originY, ox = tx * T, oy = ty * T;
+                    if (!Ridges.IsRock(map, mx, my)) continue;
+                    var cut = Ridges.CutOf(map, mx, my);
+                    if (pass == 0)
+                    {
+                        if (Ridges.TerracesAt(map, mx, my) is var up and > 0)
+                            for (int y = 0; y < T; y++) for (int x = 0; x < T; x++) c.SetRaw(ox + x, oy + y, PixelCanvas.Light1(c.Get(ox + x, oy + y), 0.075f * up));
+                        if (!cut.Any) continue;
+                        for (int y = 0; y < T; y++)
+                            for (int x = 0; x < T; x++)
+                            {
+                                if (!cut.Has(x / S, y / S)) continue;
+                                int side = cut.Side(x / S, y / S);
+                                var (nx, ny) = side switch { 1 => (mx + 1, my), 2 => (mx - 1, my), 3 => (mx, my - 1), _ => (mx, my + 1) };
+                                if (GroundBaker.IsWaterAt(map, nx, ny))
+                                {
+                                    // (a shelf the waves wash, darker toward the rock)
+                                    float r = GroundBaker.Rand01((mx * T + x) / 2, (my * T + y) / 2, 1421);
+                                    c.SetRaw(ox + x, oy + y, r < 0.16f ? wetDark : r > 0.86f ? wetLit : wet);
+                                    continue;
+                                }
+                                // As in a mirror stood on the tile's own side
+                                var (fromX, fromY) = side switch { 1 => (ox + 2 * T - 1 - x, oy + y), 2 => (ox - 1 - x, oy + y), 3 => (ox + x, oy - 1 - y), _ => (ox + x, oy + 2 * T - 1 - y) };
+                                if (c.InBounds(fromX, fromY)) c.SetRaw(ox + x, oy + y, c.Get(fromX, fromY));
+                            }
+                        continue;
+                    }
+                    if (!Ridges.Broken(map, mx, my)) continue;
+                    // The shade under a face: seven texels down from it
+                    if (cut.Any && caveRim == null)
                         for (int x = 0; x < T; x++)
-                            c.SetRaw(ox + x, oy + y, PixelCanvas.Mix(c.Get(ox + x, oy + y), foot, y < 3 ? 0.28f : 0.14f));
+                            for (int y = 0, since = 99; y < T; y++)
+                            {
+                                if (!cut.Has(x / S, y / S)) { since = 0; continue; }
+                                if (since < 7) c.SetRaw(ox + x, oy + y, PixelCanvas.Mix(c.Get(ox + x, oy + y), foot, since < 3 ? 0.28f : 0.14f));
+                                since++;
+                            }
+                    var own = Relief.Corners(map, mx, my);
+                    // Whether a cell is one gone from the tile's north side: the edge toward it is the dark one of the rock's far side
+                    bool Behind(int column, int row) => column is >= 0 and < N && cut.Has(column, row) && cut.Side(column, row) == 3;
+                    // Whether the cell beside one is lower than the tile: gone, or past the tile's side where the ground falls away
+                    bool Lower(int column, int row)
+                    {
+                        if (column is >= 0 and < N && row is >= 0 and < N) return cut.Has(column, row);
+                        int nx = mx + (column < 0 ? -1 : column >= N ? 1 : 0), ny = my + (row < 0 ? -1 : row >= N ? 1 : 0);
+                        if (!map.InBounds(nx, ny)) return false;
+                        var other = Ridges.CutOf(map, nx, ny);
+                        int inX = (column + N) % N, inY = (row + N) % N;
+                        if (other.Any && other.Has(inX, inY)) return own.NW - other.Low(inX, inY) >= BrinkDrop;
+                        return own.NW - Relief.At(map, nx + (inX + 0.5f) / N, ny + (inY + 0.5f) / N) >= BrinkDrop;
+                    }
+                    bool rock = map.GetGroundTile(mx, my) == TileType.Rock;
+                    void Line(int x, int y, int row)
+                    {
+                        var under = c.Get(ox + x, oy + y);
+                        c.SetRaw(ox + x, oy + y, caveRim is { } rim ? rim : rock ? row == 0 ? rockLight : rockLit : PixelCanvas.Light1(under, row == 0 ? 0.5f : 0.25f));
+                    }
+                    for (int row = 0; row < N; row++)
+                        for (int column = 0; column < N; column++)
+                        {
+                            if (cut.Has(column, row)) continue;
+                            int x0 = column * S, y0 = row * S;
+                            if (Lower(column, row - 1))
+                                for (int k = 0; k < 2; k++) for (int i = 0; i < S; i++)
+                                    c.SetRaw(ox + x0 + i, oy + y0 + k, caveRim ?? (rock ? rockShade : PixelCanvas.Shadow(c.Get(ox + x0 + i, oy + y0 + k), 0.3f)));
+                            if (Lower(column, row + 1)) for (int i = 0; i < S; i++) { Line(x0 + i, y0 + S - 2, 1); Line(x0 + i, y0 + S - 1, 0); }
+                            void Upright(int next, int outer, int inner)
+                            {
+                                if (!Lower(next, row)) return;
+                                bool far = caveRim == null && Behind(next, row);
+                                for (int i = 0; i < S; i++)
+                                {
+                                    if (far) { c.SetRaw(ox + outer, oy + y0 + i, rock ? rockShade : PixelCanvas.Shadow(c.Get(ox + outer, oy + y0 + i), 0.3f)); continue; }
+                                    Line(inner, y0 + i, 1); Line(outer, y0 + i, 0);
+                                }
+                            }
+                            Upright(column + 1, x0 + S - 1, x0 + S - 2);
+                            Upright(column - 1, x0, x0 + 1);
+                        }
+                }
+        // The line a cave's floor ends in runs along the rock's foot as it now is
+        if (caveFoot is not { } dark) return;
+        bool Stands(int x, int y)
+        {
+            int mx = (int)MathF.Floor(x / (float)T) + originX, my = (int)MathF.Floor(y / (float)T) + originY;
+            return Ridges.IsRock(map, mx, my) && !Ridges.CutOf(map, mx, my).Has((x % T + T) % T / S, (y % T + T) % T / S);
+        }
+        for (int ty = 0; ty < th; ty++)
+            for (int tx = 0; tx < tw; tx++)
+            {
+                int mx = tx + originX, my = ty + originY, ox = tx * T, oy = ty * T;
+                if (!map.InBounds(mx, my) || GroundBaker.IsWaterAt(map, mx, my)) continue;
+                bool rock = Ridges.IsRock(map, mx, my);
+                if (rock ? !Ridges.CutOf(map, mx, my).Any : !(Ridges.Broken(map, mx, my - 1) || Ridges.Broken(map, mx - 1, my) || Ridges.Broken(map, mx + 1, my)) || map.DeckAt(mx, my) != null) continue;
+                for (int y = 0; y < T; y++)
+                    for (int x = 0; x < T; x++)
+                    {
+                        // (only the outermost texels of a cell can touch what stands beside it)
+                        if (x % S is not (0 or S - 1) && y % S != 0 || !rock && x is not (0 or T - 1) && y != 0) continue;
+                        if (rock && Stands(ox + x, oy + y)) continue;
+                        if (Stands(ox + x, oy + y - 1) || Stands(ox + x - 1, oy + y) || Stands(ox + x + 1, oy + y)) c.SetRaw(ox + x, oy + y, dark);
+                    }
             }
     }
 

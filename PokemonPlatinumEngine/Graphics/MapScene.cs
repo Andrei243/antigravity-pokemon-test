@@ -632,6 +632,7 @@ internal sealed partial class MapScene
 
                 // Stairs and ramps catch the light as slopes, though less than they would in life, so every flight
                 // keeps its treads readable; a bank that only meets its neighbour is lit as flat ground
+                if (AddBroken(b, tx, ty, nw)) continue;
                 var (slopeX, slopeZ) = Map.SlopeAt(tx, ty);
                 var normal = slopeX == 0f && slopeZ == 0f ? Up : Vector3.Normalize(new Vector3(-slopeX, 2f, -slopeZ));
                 b.Quad(new(tx, sw, ty + 1), new(tx + 1, se, ty + 1), new(tx + 1, ne, ty), new(tx, nw, ty),
@@ -720,19 +721,27 @@ internal sealed partial class MapScene
                 {
                     var s = Beyond(tx, ty + 1);
                     if (island && Over(tx, ty + 1)) Underside(under!, new(tx, 0, ty + 1), sw, new(tx + 1, 0, ty + 1), se, South, tx);
-                    else Face(face, new(tx, 0, ty + 1), sw, s.NW, new(tx + 1, 0, ty + 1), se, s.NE, South, tx, wide);
+                    else if (!BrokenFaces(face, tx, ty, 0, 1, sw, se, s.NW, s.NE, wide)) Face(face, new(tx, 0, ty + 1), sw, s.NW, new(tx + 1, 0, ty + 1), se, s.NE, South, tx, wide);
                 }
                 if (Map.InBounds(tx + 1, ty) && Drawn(tx + 1, ty))
                 {
                     var e = Beyond(tx + 1, ty);
                     if (island && Over(tx + 1, ty)) Underside(under!, new(tx + 1, 0, ty + 1), se, new(tx + 1, 0, ty), ne, Vector3.UnitX, ty);
-                    else Face(face, new(tx + 1, 0, ty + 1), se, e.SW, new(tx + 1, 0, ty), ne, e.NW, Vector3.UnitX, ty, wide);
+                    else if (!BrokenFaces(face, tx, ty, 1, 0, ne, se, e.NW, e.SW, wide)) Face(face, new(tx + 1, 0, ty + 1), se, e.SW, new(tx + 1, 0, ty), ne, e.NW, Vector3.UnitX, ty, wide);
                 }
                 if (Map.InBounds(tx - 1, ty) && Drawn(tx - 1, ty))
                 {
                     var w = Beyond(tx - 1, ty);
                     if (island && Over(tx - 1, ty)) Underside(under!, new(tx, 0, ty), nw, new(tx, 0, ty + 1), sw, -Vector3.UnitX, ty);
-                    else Face(face, new(tx, 0, ty), nw, w.NE, new(tx, 0, ty + 1), sw, w.SE, -Vector3.UnitX, ty, wide);
+                    else if (!BrokenFaces(face, tx, ty, -1, 0, nw, sw, w.NE, w.SE, wide)) Face(face, new(tx, 0, ty), nw, w.NE, new(tx, 0, ty + 1), sw, w.SE, -Vector3.UnitX, ty, wide);
+                }
+                InnerFaces(face, tx, ty, nw, wide);
+                // (a rock's side to the north is never seen, but what stands casts the shadows and the ground on top of it none: without
+                // it the sun came through to the ground beyond in bars)
+                if (Map.InBounds(tx, ty - 1) && Ridges.On(Map) && Ridges.IsRock(Map, tx, ty))
+                {
+                    var n = Relief.Corners(Map, tx, ty - 1);
+                    if (!BrokenFaces(face, tx, ty, 0, -1, nw, ne, n.SW, n.SE, wide)) Face(face, new(tx + 1, 0, ty), ne, n.SE, new(tx, 0, ty), nw, n.SW, -South, tx, wide);
                 }
 
                 // A bridge's deck has a beam along each side that is open
@@ -822,7 +831,8 @@ internal sealed partial class MapScene
     /// in here): from the lower ground beyond the edge up to this tile's own, wherever this tile is the higher.
     /// </summary>
     /// <param name="along">Where the edge starts along the face, in tiles, and <paramref name="wide"/> how many tiles one width of its art covers.</param>
-    private void Face(MeshBuilder mesh, Vector3 a, float topA, float bottomA, Vector3 b, float topB, float bottomB, Vector3 normal, float along, float wide)
+    /// <param name="length">How much of a tile the face is long.</param>
+    private void Face(MeshBuilder mesh, Vector3 a, float topA, float bottomA, Vector3 b, float topB, float bottomB, Vector3 normal, float along, float wide, float length = 1f)
     {
         const float least = 0.02f;
         if (topA - bottomA < least && topB - bottomB < least) return;
@@ -831,7 +841,7 @@ internal sealed partial class MapScene
 
         // The art keeps square texels on screen: 32 columns to the tile and, seen from this steep, about 16 rows
         float rows = GroundBaker.ArtTile / VS, sheet = NatureArt.FaceCap + NatureArt.FaceBody;
-        float u0 = along / wide, u1 = (along + 1f) / wide;
+        float u0 = along / wide, u1 = (along + length) / wide;
         void Piece(float fromA, float toA, float fromB, float toB, float v0A, float v1A, float v0B, float v1B) =>
             mesh.Quad(a with { Y = toA }, b with { Y = toB }, b with { Y = fromB }, a with { Y = fromA },
                 new(u0, v1A / sheet), new(u1, v1B / sheet), new(u1, v0B / sheet), new(u0, v0A / sheet), Color.White, normal);
