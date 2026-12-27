@@ -23,6 +23,8 @@ script OnEnter
   call Welcome
   end
 label Chapters
+  # (a game welcomed before the Key Stone was handed over here, or one that turned up without)
+  if not item "Key Stone" call TheDrawer
   call Chapter
   end
 
@@ -60,9 +62,31 @@ script Welcome
   say "Your room is up the stairs. The city is yours, {player}."
   setflag FLAG_ZA_WILD_ZONE_1_OPEN
   setvar VAR_ZA_STORY 1
+  call KeyStone
   objective zaExplore
   endscene
   end
+
+# The Key Stone (the user, 2026-12-27; ours): a game begun in the era passes no Tower of Mastery, so Zéphyrine hands
+# one over as the welcome ends, to a bag without one. A Champion of Kalos who carries theirs is given nothing. Called
+# from inside a scene, so it marks none of its own
+script KeyStone
+  if item "Key Stone" return
+  face zephyrine player
+  speaker "Zéphyrine"
+  say "One more thing, while I have you here. A guest left this in a drawer, long before the scaffolding went up."
+  say "It's a Key Stone. I've kept it for thirty years, and the rule of the house is that by then it belongs to whoever needs it."
+  give "Key Stone"
+  say "A Pokémon that holds its own Mega Stone will answer to it, and change. They call it Mega Evolution."
+  say "I hear there are wild ones out there who do it with no Trainer at all, and can't find their way back. Keep it close."
+  return
+
+# The same for a game already welcomed, as it next comes into the lobby
+script TheDrawer
+  scene "The drawer"
+  call KeyStone
+  endscene
+  return
 
 # The era's young hero, the player's partner, in the lobby
 script Partner
