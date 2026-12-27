@@ -2201,6 +2201,7 @@ a bench's or a low wall's collision may be as low as the piece is.
 - **Jetty**: a deck of planks `132,98,66` (light `166,130,90`, dark `84,60,40`) at the quay's height on tarred piles every 3 m, green at the water.
 - **Bollard**: a waisted iron post with a cap, 0.75 m high, on a dressed stone, every 11 to 12 m along the quay's edge.
 - **Boat**: a fishing boat afloat, pointed at both ends with a sheer, its hull a delta green `44,92,58` in planks (blue was lost against the sea) under a white band and a red rail `168,52,42`, weed at its waterline, a floor of planks and two thwarts inside, a short mast.
+- **Reed tower** (plan 46 · CP19, `OpenMonumentArt.Delta.cs`): a shaft 3.8 m square walled in upright bundled reeds (dry straw, light green and brown stems, a dark seam every ninth texel) bound with rope every metre and a half, a dark slot of a window near its head, a pole at each corner, rope bands standing proud, a ladder up its front; at its head on struts a **deck** of planks 5.4 m square, 12 to 17 m up, a white ring and a red dot painted on it to come down in, its edge in red and white, a fringe of thatch hung under it; and at a corner a bent post three metres tall its bell hangs from. It is the tallest thing in the delta and is read from the far bank.
 - **Reeds**: clumps of three crossed cards on a jittered 1.1 m grid over the ellipse in the box (six grid points in ten bear one, so the bed reads as stems and not a hedge), each card some sixteen blades of green `138,170,84`, light green `192,206,120` and dry straw `212,194,132` with a few brown cattails `104,66,40`, 1.2 to 2.1 m tall, lower toward the bed's rim.
 - **Fairy ring**: the Ielele's dancing place, a band 1.6 m wide of reeds trodden flat and pale (strokes of the dry straw lying round it) on the ellipse in the box, 3 cm over the ground, small white mushrooms on its two rims.
 
@@ -2758,14 +2759,20 @@ Plan 46 · CP25, Ecaterina Umbrescu's trial (`Overworld/CandleWalk.cs`, `Core/Ga
 
 ### The trials in the open
 
-Plan 46 · CP21 and CP22, Vasile Stâncu's round-up and Viorica Ghețaru's sledge run (`OpenWorld/FlockDrive.cs`, `OpenWorld/SledgeRide.cs`, `Core/GameEngine.Trials.cs`). Played in the open field, nothing of it a screen of its own.
+Plan 46 · CP21, CP22 and CP19, Vasile Stâncu's round-up, Viorica Ghețaru's sledge run, Nicoleta Vălureanu's boat course and Pavel Stufaru's bell glide (`OpenWorld/FlockDrive.cs`, `SledgeRide.cs`, `BuoyCourse.cs`, `BellGlide.cs`, `Core/GameEngine.Trials.cs`; the things of the last two in `OpenThings.Delta.cs`). Played in the open field, nothing of it a screen of its own.
 
 - **The flock** are Lanita at their own height, drawn as the field's Pokémon are; one that has just bolted has the "!" over it for half a second.
 - **The carts** are things that move ("Open world", "Things that move"): a two-wheeled hay cart of ours, oak planks on dark oak shafts, hurdled sides with a red top rail, a round load of hay and a fleece over its front, its eight-spoked wheels turning by the way it rolls, tipped by the ground between its axle and its pony; a Hutulmare between the shafts and a drover in the shepherd's look at its left shoulder.
-- **The corner** is the raid's panel (`ModernUi.TrialCount`): IN THE FOLD over home/8 (GATES over passed/9 on the sledge) in Green once all are, and TIME, Red in its last thirty seconds (its last ten on the sledge).
+- **The corner** is the raid's panel (`ModernUi.TrialCount`): IN THE FOLD over home/8 (GATES over passed/9 on the sledge, BUOYS over passed/10 in the skiff, BELLS over rung/6 under the wing) in Green once all are, and TIME, Red in its last thirty seconds (its last ten on the sledge, its last fifteen in the skiff).
 - **The fold** is a hurdle fence on three sides, 9 by 7.5 m, open to the square.
 - **The sledge** is a mountain sledge of ours, 1.45 m long: two bent ash runners shod in iron and curled up into horns, dark oak posts and cross-pieces, blue rails, five slats with the middle one red, and a rope from the horns to the rider's hand. The rider kneels on it as on a Surfer's back. It tips by the slope it is on and leans into its turn by up to 9°; the camera is the mount's.
 - **A gate** is two ash poles 2.2 m tall, ringed in blue and frost white, a lantern at each head: amber and alight (`Glow`) on the gate that is next, dark on every other, so the way round the cave is told by its lights.
+- **The skiff** is a harbour skiff of ours, 4.3 m long: a round clinker hull in blue `38,92,150` under a white strake and a red rail, boards and three thwarts inside, a rudder and its tiller, and one tall sail of cream canvas `240,226,196` with a red band, bellied to the side its boom is out on, a red pennant at the masthead. The boom swings to the lee of the land's wind, which blows out to sea. The sailor sits in the stern. It heels in a turn by up to 13°, rocks at rest, and throws up a bow wave of white foam that grows with its speed.
+- **A buoy** is a red float with a white band, an iron frame with a lamp in it and over all a **white arrow 1.3 m long that points to the side it is passed on**: amber and alight (`Glow`) on the buoy that is next, dark, its arrow greyer, on the others. It rocks on the water.
+- **The wing** is a wing of ours, 5.5 m across: two swept spars and ribs of golden reed, linen `236,228,206` over them with a red border and one red rib a side, a frame with a bar under it. Its flier hangs prone under it, both hands on the bar, the head up, the feet together behind (`Riding.Wing`); it banks up to 29° in a turn and lifts its nose in rising air.
+- **The bells** hang on the reed towers ("The coast and the delta") whether anybody flies or not: brass `206,158,66`, a rope with a red knot, stirring in the wind and swinging wide when rung.
+- **The tower that is next** flies a pennon from a corner of its deck: a reed pole 4.3 m tall with a lit lantern and a red and white streamer 2.9 m long.
+- **Warm air** is told by birds: five great white ones with black flight feathers and yellow bills to a column, going round it banked, each climbing as it goes; over the way to the next tower and the one after.
 
 ### The choir
 

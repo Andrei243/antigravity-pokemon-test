@@ -1,6 +1,7 @@
 # Plaureni Gym (plan 46 · CP19): Pavel Stufaru's, the Flying gym of the delta, whose grandmother's tale of the Ielele
-# Professor Lupescu recorded. His trial in the open world, a glide from reed-tower to reed-tower ringing each tower's
-# bell, waits for the glide (the chapters' I-3, CP20); his battle is here. His team is scaled to the badges held, as every
+# Professor Lupescu recorded. His trial in the open world (the chapters' section 4) is a glide from reed tower to reed
+# tower, each tower's bell rung, before he battles (OpenWorld/BellGlide.cs; VAR_CARPATHIA_BELLS: 0 not asked, 1 under way,
+# 2 all rung in time; its two ends are plaureni.txt's). His battle is here. His team is scaled to the badges held, as every
 # leader's of Carpathia (Data/world/carpathia/trainers.json: carpathia_stufaru_b0 to _b7). After the badge he waits at
 # Poiana Ielelor, across the fairies' arm, to tell the tale at night (poiana_ielelor.txt). The lines are our own.
 
@@ -19,6 +20,7 @@ script Leader
   face stufaru player
   speaker "Pavel"
   if badge flying goto Won
+  call Bells
   scene "Pavel"
   say "You came over the water. Good. Anyone who'll pole a lotcă through the reeds has the patience for my birds."
   say "I'm Pavel, the leader here. A reed bends in every wind and never breaks. Let's see if you do!"
@@ -75,3 +77,28 @@ label Rematch
   say "Fair winds, Champion. The birds will want another go tomorrow."
   setflag FLAG_DAILY_CARPATHIA_STUFARU_REMATCH
   end
+
+
+# Pavel's trial (plan 46 · CP19): from reed tower to reed tower under his wing, each tower's bell rung, before he battles. The wing
+# is the trial's alone: it asks nothing of the glide Ruxandra shows on the plateau (the gyms are taken in any order), and
+# gives nothing that lasts. One turned down ends the talk (`end` ends the Leader's script too), and so does one taken; speaking
+# to him again asks again. He waits on the last tower (FLAG_CARPATHIA_STUFARU_WATCHES)
+script Bells
+  if var VAR_CARPATHIA_BELLS >= 2 goto Done
+  speaker "Pavel"
+  say "You saw the reed towers on the way in. My grandfather built them to count the birds from. Six of them have a bell."
+  say "I ring all six every morning without once touching the ground. Then the birds know I'm up, and we can begin."
+  say "Take my wing. Run off the edge, press {key:confirm} in the air to open it, and again to fold it and drop. Land on a deck and its bell rings."
+  say "The towers stand too far apart for one breath. Where the white birds circle, the air is warm and goes up. Go up with it."
+  ask "I'll strike the old bell as you go. It hums for two minutes and a half. Will you fly?"
+  if no goto Refused
+  setflag FLAG_CARPATHIA_STUFARU_WATCHES
+  warpto "Carpathia" bells_start
+  setvar VAR_CARPATHIA_BELLS 1
+  text "The reeds creak underfoot. The wing pulls at its straps like something that wants to be let out."
+  end
+label Refused
+  say "No shame in it. I was nine before I jumped, and my grandmother says I was pushed."
+  end
+label Done
+  return

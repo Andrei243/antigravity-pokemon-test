@@ -765,6 +765,11 @@ public class StoryTests
         // ...and Viorica's sledge run (CP22)
         started.Add($"{PokemonPlatinumEngine.OpenWorld.SledgeRide.File}.{PokemonPlatinumEngine.OpenWorld.SledgeRide.WonScript}");
         started.Add($"{PokemonPlatinumEngine.OpenWorld.SledgeRide.File}.{PokemonPlatinumEngine.OpenWorld.SledgeRide.LostScript}");
+        // ...Nicoleta's boat course and Pavel's bell glide (CP19)
+        started.Add($"{PokemonPlatinumEngine.OpenWorld.BuoyCourse.File}.{PokemonPlatinumEngine.OpenWorld.BuoyCourse.WonScript}");
+        started.Add($"{PokemonPlatinumEngine.OpenWorld.BuoyCourse.File}.{PokemonPlatinumEngine.OpenWorld.BuoyCourse.LostScript}");
+        started.Add($"{PokemonPlatinumEngine.OpenWorld.BellGlide.File}.{PokemonPlatinumEngine.OpenWorld.BellGlide.WonScript}");
+        started.Add($"{PokemonPlatinumEngine.OpenWorld.BellGlide.File}.{PokemonPlatinumEngine.OpenWorld.BellGlide.LostScript}");
         // The Laurel Gallery's plinths, each read on a tile the game furnishes as the story stands (plan 41 · EG2)
         started.UnionWith(PokemonPlatinumEngine.Models.LaurelGallery.EveryPlace().Select(p => Scripts.Find(p.Script, PokemonPlatinumEngine.Models.LaurelGallery.Map)!.FullName));
         // A raid on a Team Star base's gate, won or lost, which the game starts as it ends (plan 34 · PD5)

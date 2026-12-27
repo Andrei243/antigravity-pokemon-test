@@ -885,6 +885,30 @@ internal static class GrownAnimation
                 }
                 break;
             }
+            case Riding.Wing:
+            {
+                // Hung under a wing (the field lays the whole body forward): the arms up past the head to the bar ahead of
+                // it, the back arched, the head up to see the way, the legs straight behind with the toes pointed
+                float sway = 0.05f * MathF.Sin(p.Time * 1.9f);
+                pose.Turn(HumanBones.Spine, -0.14f);
+                pose.Turn(HumanBones.Chest, -0.06f);
+                pose.Turn(HumanBones.Neck, -0.35f);
+                pose.Turn(HumanBones.Head, -0.55f);
+                pose.Turn(HumanBones.UpperArmL, -2.15f, 0f, 0.22f);
+                pose.Turn(HumanBones.UpperArmR, -2.15f, 0f, -0.22f);
+                pose.Turn(HumanBones.ForeArmL, -0.45f);
+                pose.Turn(HumanBones.ForeArmR, -0.45f);
+                pose.Turn(HumanBones.ThighL, 0.10f + sway, 0f, 0.05f);
+                pose.Turn(HumanBones.ThighR, 0.10f - sway, 0f, -0.05f);
+                pose.Turn(HumanBones.ShinL, 0.14f + sway);
+                pose.Turn(HumanBones.ShinR, 0.14f - sway);
+                pose.Turn(HumanBones.FootL, 0.85f);
+                pose.Turn(HumanBones.FootR, 0.85f);
+                pose.Turn(HumanBones.CoatTail, 0.25f + sway);
+                pose.Turn(HumanBones.Skirt, 0.1f);
+                pose.Turn(HumanBones.Hair, 0.45f + sway);
+                break;
+            }
             case Riding.Mount:
             {
                 // Astride: the thighs out round the mount's back and forward, the shins down and back, the hands ahead;

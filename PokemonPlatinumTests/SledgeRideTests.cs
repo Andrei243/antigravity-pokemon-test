@@ -102,8 +102,8 @@ public class SledgeRideTests
     {
         var start = Land.Value.Marker("brumari_square")!;
         var one = new OpenBody(start.Pos, 0);
-        var other = new OpenBody(start.Pos, 0) { Sledge = 9 };
-        other.Sledge = null;
+        var other = new OpenBody(start.Pos, 0) { Carried = 9 };
+        other.Carried = null;
         for (int i = 0; i < 240; i++)
         {
             one.Step(Land.Value.Ground, new OpenInput(0.6, 0.3, i > 120));
@@ -134,7 +134,7 @@ public class SledgeRideTests
             game.Story.SetVar(SledgeRide.Var, SledgeRide.Under);
             Frames(2);
             Assert.NotNull(game.Sledge);
-            Assert.NotNull(game.OpenField!.Player.Body.Sledge);
+            Assert.NotNull(game.OpenField!.Player.Body.Carried);
             Frames(60 * SledgeRide.Seconds + 10);
             Assert.Null(game.Sledge);
             for (int i = 0; i < 60 && (engine.ScriptRunning || game.OpenField != null); i++) Frames(20, ActionFrame.Press(GameAction.Confirm));
@@ -148,7 +148,7 @@ public class SledgeRideTests
             Frames(2);
             game.PlaceOpen(map, "brumari_square");
             Assert.Null(game.Sledge);
-            Assert.Null(game.OpenField!.Player.Body.Sledge);
+            Assert.Null(game.OpenField!.Player.Body.Carried);
             Assert.Equal(0, game.Story.Var(SledgeRide.Var));
         }, region: "Carpathia");
     }

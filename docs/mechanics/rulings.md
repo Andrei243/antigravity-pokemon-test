@@ -14406,7 +14406,7 @@ again at once, and once done is never asked again; a save that holds the badge a
   whether it is the one; a no, or a wrong yes, loses nothing. `VAR_CARPATHIA_FACES` counts them (0 not asked, 1 to 4 the riddle
   being looked for, 5 all read). A pupil at the head of the ramp says how to look.
 
-## Carpathia's trials in the open (2026-12-26 and 27, plan 46 · CP21 and CP22, their owed trials)
+## Carpathia's trials in the open (2026-12-26 and 27, plan 46 · CP21, CP22 and CP19, their owed trials)
 
 Our own, on the chapters' section 4; asked for, tried again and remembered as the walked ones are ("Carpathia's trials that
 are walked"). The Leader's script puts the player on the trial's marker and sets its variable to 1; the open field begins the
@@ -14438,6 +14438,29 @@ saved: a field begun or a save taken up puts a variable at 1 back to 0.
   brakes it by 8. A wall met hard costs more than half its speed; one brushed, a little. No chance and no clock but the ticks.
 - **The camera** follows behind the sledge even where the stick steers by the camera (plan 32's decision 17), so a stick held to
   the side steers the sledge to that side.
+- **What a trial lets the body do is the trial's alone.** The gyms are taken in any order (decision 8), so neither of CP19's asks what the
+  story has granted: while one is under way the field's grants are the trial's own, the water for the boat (`BuoyCourse.Grants`) and
+  the glide for the wing (`BellGlide.Grants`), set every frame in place of the story's and gone with it on the next. No flag is set:
+  whoever sailed the course still needs the boatman's lotcă, and whoever rang the bells still learns the glide from Ruxandra.
+- **The boat course** (Nicoleta Vălureanu; `OpenWorld/BuoyCourse.cs`, `VAR_CARPATHIA_BUOYS`). Her skiff is sailed from the jetty's head at
+  Pescărușa past ten buoys and home in 80 seconds: down the harbour, round the one under the casino, up the offing, round the one off the
+  lighthouse. Each buoy has an arrow, and is passed on the side it points to, within 14 m; one passed on the wrong side is gone back
+  for. She stands on the jetty with her watch (`FLAG_CARPATHIA_VALUREANU_WATCHES`).
+- **How the skiff goes**: a heading and a speed of its own, which carry the swimming body (`OpenBody.Carried`, the sledge's pace under
+  its wider name). The sail gives 3.4 m/s² at rest and less as it nears 8.5 m/s; the water takes its way slowly; a stick held against
+  it backs the sail (3 m/s²). It answers its tiller by its speed: a third of its best at rest, 1.55 rad/s at 3.2 m/s, 1.05 at its
+  fastest. The ebb sets it 0.35 m/s out to sea. The buoys, the jetty, the moored boats and the walls hold it off; a hard blow costs
+  more than half its speed.
+- **The bell glide** (Pavel Stufaru; `OpenWorld/BellGlide.cs`, `VAR_CARPATHIA_BELLS`). Seven reed towers stand over the delta, four on the
+  island and three on the meadow's side of the fairies' arm; from the first, each of the other six is come down on in its order, which
+  rings its bell, in 150 seconds. On a deck the player walks; off its edge the glide's button opens his wing and, pressed again, folds it, and
+  the body drops. He stands on the last tower (`FLAG_CARPATHIA_STUFARU_WATCHES`).
+- **How the wing flies**: 7 m/s let be, 9 leant into, 4.5 held back; 1.7 rad/s of turn slow and 1.15 fast; it sinks 1.2 m/s where a
+  walker's glide sinks 2 (`OpenBody.Lift`). No tower can be come to in still air. On the way to each stands a column of **warm air**
+  8 m round (7 the last), where the birds circle, which lifts it 2.2 m/s up to 27 m.
+- **Down anywhere but on a deck** costs its time alone: a second on, the player is taken back up to the last tower rung, behind a dark,
+  the clock running. A later tower's deck counts for nothing before its turn.
+- **The camera** follows behind the skiff and the open wing as behind the sledge.
 
 ## Carpathia's capital (2026-12-12, plan 46 · CP24, its first sitting)
 

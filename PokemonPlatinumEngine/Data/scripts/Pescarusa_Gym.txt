@@ -1,6 +1,8 @@
 # Pescărușa Gym (plan 46 · CP19): Nicoleta Vălureanu's, the Water gym of the coast, Professor Sorescu's old student who
-# charts the tides from his tables. Her trial in the open world, a boat course round the harbour's buoys against the
-# clock, is owed (the chapters' section 4); her battle is here. The gyms are taken in any order (decision 8): her team
+# charts the tides from his tables. Her trial in the open world (the chapters' section 4) is a boat course: her skiff
+# sailed from the jetty round the harbour's ten buoys before the slack of the tide is over, before she battles
+# (OpenWorld/BuoyCourse.cs; VAR_CARPATHIA_BUOYS: 0 not asked, 1 under way, 2 sailed in time; its two ends are
+# pescarusa.txt's). Her battle is here. The gyms are taken in any order (decision 8): her team
 # is scaled to the badges the challenger holds, the first three won at 15, 22 and 29 and the fourth to the eighth at 35
 # to 57 (Data/world/carpathia/trainers.json: carpathia_valureanu_b0 to _b7). After the badge she takes the player to
 # the tale's site, the old casino's card room (Pescarusa_Casino.txt). The lines are our own.
@@ -20,6 +22,7 @@ script Leader
   face valureanu player
   speaker "Nicoleta"
   if badge water goto Won
+  call Boat
   scene "Nicoleta"
   say "High water was at ten past four this morning. I knew you'd come in on the next one. I'm Nicoleta, the leader here."
   say "Professor Sorescu taught me that the sea keeps time better than any clock. Let's see if you can keep up with it!"
@@ -76,3 +79,26 @@ label Rematch
   say "Out with the tide again, and you're still standing. Come back on tomorrow's water."
   setflag FLAG_DAILY_CARPATHIA_VALUREANU_REMATCH
   end
+
+
+# Nicoleta's trial (plan 46 · CP19): her skiff sailed round the harbour's buoys before she battles. One turned down ends the
+# talk (`end` ends the Leader's script too), and so does one taken, which goes on out on the water; speaking to her again
+# asks again. She walks down to the jetty's head with her watch (FLAG_CARPATHIA_VALUREANU_WATCHES)
+script Boat
+  if var VAR_CARPATHIA_BUOYS >= 2 goto Done
+  speaker "Nicoleta"
+  say "Before anybody battles me, they sail for me. My skiff's tied up at the jetty, and there are ten buoys out in the harbour."
+  say "Every buoy carries an arrow. Go past it on the side the arrow points to. The one with its lamp lit is the next one."
+  say "A boat turns wide when she's running and won't turn at all when she's standing. And mind the ebb, it'll set you out to sea."
+  ask "The slack of the tide lasts eighty seconds by my watch. Will you take her out?"
+  if no goto Refused
+  setflag FLAG_CARPATHIA_VALUREANU_WATCHES
+  warpto "Carpathia" boat_start
+  setvar VAR_CARPATHIA_BUOYS 1
+  text "The skiff lies off the jetty's head with her sail slack. On the planks behind you, somebody winds a watch."
+  end
+label Refused
+  say "Then we'll wait for the next tide. There's always a next tide. That's the whole point of them."
+  end
+label Done
+  return

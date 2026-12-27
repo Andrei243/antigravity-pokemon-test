@@ -116,5 +116,73 @@
         "La cingătoare îi atârnă un ceas de buzunar fără limbi. Dă din cap către nimeni și merge mai departe fără un cuvânt."
       ]
     }
+  ],
+  "BoatInTime": [
+    {
+      "en": [
+        "Nicoleta"
+      ],
+      "text": [
+        "Nicoleta"
+      ]
+    },
+    {
+      "en": [
+        "Throw me the rope! All ten, and the tide hasn't turned yet. Look at the water: flat as a table."
+      ],
+      "text": [
+        "Aruncă-mi parâma! Toate zece, și mareea încă nu s-a întors. Uită-te la apă: netedă ca masa."
+      ]
+    },
+    {
+      "en": [
+        "Professor Sorescu came out with me once. He calculated every turn beforehand, and then he hit the lighthouse."
+      ],
+      "text": [
+        "Profesorul Sorescu a ieșit o dată cu mine. A calculat dinainte fiecare viraj și pe urmă a intrat în far."
+      ]
+    },
+    {
+      "en": [
+        "Come inside and dry off. I want to see whether your Pokémon steer as well as you do."
+      ],
+      "text": [
+        "Hai înăuntru să te usuci. Vreau să văd dacă și Pokémonii tăi țin cârma la fel de bine."
+      ]
+    }
+  ],
+  "BoatTooLate": [
+    {
+      "en": [
+        "The water gives a small shiver all over, and the skiff begins to go where the sea wants. A rope comes flying from the jetty."
+      ],
+      "text": [
+        "Apa tresare ușor pe toată întinderea, iar barca începe să meargă unde vrea marea. De pe debarcader zboară o parâmă."
+      ]
+    },
+    {
+      "en": [
+        "Nicoleta"
+      ],
+      "text": [
+        "Nicoleta"
+      ]
+    },
+    {
+      "en": [
+        "The tide turned on you. It turns on everybody. It isn't personal."
+      ],
+      "text": [
+        "S-a întors mareea. I se întâmplă oricui. Nu e nimic personal."
+      ]
+    },
+    {
+      "en": [
+        "The skiff's back on her rope and none the worse. Ask me again when you like. I've a tide every six hours."
+      ],
+      "text": [
+        "Barca e iar la parâmă și n-a pățit nimic. Mai întreabă-mă când vrei. Am câte o maree la șase ore."
+      ]
+    }
   ]
 }

@@ -50,3 +50,35 @@ script RemnantQuay
   text "A man is carrying a crate of old clocks along the quay, back towards the stalls. They tick out of step with each other."
   text "A pocket watch with no hands hangs at his belt. He nods to nobody and goes on without a word."
   end
+
+
+# Nicoleta's boat course (Pescarusa_Gym.Boat; OpenWorld/BuoyCourse.cs), its two ends, which the game starts: every buoy passed
+# on its own side before the slack of the tide is over. She stands on the jetty's head the while
+# (FLAG_CARPATHIA_VALUREANU_WATCHES)
+script BoatInTime
+  scene "The skiff home"
+  setvar VAR_CARPATHIA_BUOYS 2
+  fanfare keyitem
+  faceto valureanu_jetty player
+  camera look jetty_head 0.6
+  speaker "Nicoleta"
+  say "Throw me the rope! All ten, and the tide hasn't turned yet. Look at the water: flat as a table."
+  say "Professor Sorescu came out with me once. He calculated every turn beforehand, and then he hit the lighthouse."
+  say "Come inside and dry off. I want to see whether your Pokémon steer as well as you do."
+  clearflag FLAG_CARPATHIA_VALUREANU_WATCHES
+  hide valureanu_jetty
+  warp "Pescarusa_Gym" 7 4 up
+  endscene
+  end
+
+
+# The tide turned first, or the course given up
+script BoatTooLate
+  setvar VAR_CARPATHIA_BUOYS 0
+  clearflag FLAG_CARPATHIA_VALUREANU_WATCHES
+  text "The water gives a small shiver all over, and the skiff begins to go where the sea wants. A rope comes flying from the jetty."
+  warp "Pescarusa_Gym" 7 4 up
+  speaker "Nicoleta"
+  say "The tide turned on you. It turns on everybody. It isn't personal."
+  say "The skiff's back on her rope and none the worse. Ask me again when you like. I've a tide every six hours."
+  end
