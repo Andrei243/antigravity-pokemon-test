@@ -10,6 +10,24 @@
         ]
       }
     },
+    "valureanu_jetty": {
+      "name": {
+        "en": [
+          "Nicoleta"
+        ],
+        "text": [
+          "Nicoleta"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Eyes on the buoys, not on me!"
+        ],
+        "text": [
+          "Ochii la balize, nu la mine!"
+        ]
+      }
+    },
     "casino_doorman": {
       "name": {
         "en": [

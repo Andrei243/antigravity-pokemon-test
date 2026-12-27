@@ -2228,7 +2228,7 @@
     "hooks": "HOOKS",
     "steps": "STEPS",
     "starRaid": { "felled": "FELLED", "count": "{felled}/{goal}", "clock": "TIME" },
-    "trial": { "fold": "IN THE FOLD", "gates": "GATES" },
+    "trial": { "fold": "IN THE FOLD", "gates": "GATES", "buoys": "BUOYS", "bells": "BELLS" },
     "royale": { "rank": "RANK", "points": "POINTS", "count": "{points}/{threshold}", "tonight": "TONIGHT'S CARD",
       "card": { "onetype": "One type", "nohit": "No hit taken", "threeturns": "In three turns" } }
   },
@@ -7036,7 +7036,7 @@
       "contestAppeal": "An appeal sparkles",
       "contestCheer": "The crowd cheers",
       "contestGroan": "The crowd groans",
-      "contestJudge": "The judge murmurs",
+      "contestJudge": "The judge murmurs", "towerBell": "A bell rings out",
       "sendOut": "A ball opens",
       "recall": "A Pokémon is called back",
       "shiny": "A sparkle",

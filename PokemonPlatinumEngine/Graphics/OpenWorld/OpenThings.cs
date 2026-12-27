@@ -18,11 +18,11 @@ internal readonly record struct OpenThingDraw(ThingModel Model, Matrix4x4 Root);
 
 /// <summary>
 /// Things that move about an open map and are neither a person nor a Pokémon (plan 46 · CP21; style guide, "Open world",
-/// "Things that move"): the pony carts of Vasile's round-up, and Viorica's sledge with the poles of its gates. Each is sculpted with the SDF kit in metres (+z ahead, the
+/// "Things that move"): the pony carts of Vasile's round-up, Viorica's sledge with the poles of its gates, and the coast's and the delta's (OpenThings.Delta.cs). Each is sculpted with the SDF kit in metres (+z ahead, the
 /// ground at nought) and meshed once in the background, as the Rotom Bike is, and drawn wherever a frame's
 /// <see cref="OpenScene.Things"/> puts it. Sculpting, meshing and placing are GPU-free.
 /// </summary>
-internal static class OpenThings
+internal static partial class OpenThings
 {
     private static readonly Matrix4x4[] Skin = { Matrix4x4.Identity };
 

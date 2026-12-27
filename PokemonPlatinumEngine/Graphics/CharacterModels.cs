@@ -119,7 +119,8 @@ internal struct CharacterPose
 }
 
 /// <summary>What a grown body is riding (plan 30 · FM5): nothing, a Pokémon it surfs on, a Bicycle, a mount (plan 30 · FM13).</summary>
-internal enum Riding { None, Surf, Bicycle, Mount }
+/// <remarks><see cref="Wing"/> is Pavel's bell glide's flier (plan 46 · CP19), prone under the wing with both hands on its bar: the grown kit's alone.</remarks>
+internal enum Riding { None, Surf, Bicycle, Mount, Wing }
 
 /// <summary>
 /// How a rider sits the mount (plan 30 · FM13; style guide, "Open world", "The mount"), by what the mount is doing;

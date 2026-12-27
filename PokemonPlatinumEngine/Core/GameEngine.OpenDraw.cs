@@ -82,8 +82,8 @@ public partial class GameEngine
         }
         // Where the stick steers by the camera the camera stays where it is turned: eased behind the walker, it would turn
         // the way the stick goes with it, and a walk held to the side would run in circles (plan 32's decision 17)
-        // (but on a sledge the way goes with the camera, so a stick held to the side steers it, plan 46 · CP22)
-        openCamera.FollowsPlayer = !SteersByTheCamera || OnTheSledge;
+        // (but on a sledge, in a boat or under a wing the way goes with the camera, so a stick held to the side steers it, plan 46 · CP22 and CP19)
+        openCamera.FollowsPlayer = !SteersByTheCamera || CarriedByTheTrial;
         var feet = OpenVec.Of(open.Player.Pos);
         double speed = 0;
         if (openLastFeet is { } last && dt > 0)
@@ -97,7 +97,7 @@ public partial class GameEngine
         }
         openLastFeet = feet;
         // Over the mount while it is ridden (plan 30 · FM13): nothing of it reaches the camera on foot
-        openCamera.Ride(open.Player.Body.Mounted || OnTheSledge, open.Player.Body.Stance, speed, dt);
+        openCamera.Ride(open.Player.Body.Mounted || CarriedByTheTrial, open.Player.Body.Stance, speed, dt);
         openCamera.Advance(dt, open.Player.Yaw, speed);
         if (openScriptWasRunning && !ScriptRunning) openCamera.Home();
         openScriptWasRunning = ScriptRunning;
@@ -187,6 +187,9 @@ public partial class GameEngine
         if (body.Cycling && mount == null) (bike, riderRoot) = OpenBikeNow(open, drawn, yaw, ref pose, riderRoot);
         // Viorica's sledge and its rider (style guide, "The trials in the open"): nothing but under her run
         riderRoot = RiderOnTheSledge(drawn, ref pose, riderRoot);
+        // ...nor Nicoleta's skiff and Pavel's wing but under theirs (CP19)
+        riderRoot = SailorInTheSkiff(drawn, ref pose, riderRoot);
+        riderRoot = FlierUnderTheWing(open, drawn, ref pose, riderRoot);
         // Fishing, the player holds the rod (rulings, "Fishing in the open maps"): their own look holding one, built in the
         // background the first time a cast is made, the plain look standing in until it is ready
         string look = OpenPlayerLook;
@@ -201,7 +204,7 @@ public partial class GameEngine
         // (a script's `lighting` holds the open map's light as the grid's, plan 46 · CP24: the capital's false dawn and its midnight)
         return OpenSceneShown = new OpenScene(open.Map, V(feet), yaw, pose, look,
             V(eye), V(target), world.HeldHour ?? GameClock.Hour, OpenWeatherHere(open), (float)openUnderRock.Share, FrameClock.Now,
-            body.Stance == OpenStance.Swimming, (float)openCamera.RideLens(OrbitCamera.LensFor(world.Camera.Lens)), figures, OpenWalkersOf(open, figures),
+            body.Stance == OpenStance.Swimming && buoysSeen == null, (float)openCamera.RideLens(OrbitCamera.LensFor(world.Camera.Lens)), figures, OpenWalkersOf(open, figures),
             mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike, OpenEffectsNow(), OpenBiteAge, OpenThingsNow());
     }
 

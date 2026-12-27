@@ -318,7 +318,10 @@ public enum OpenMonumentKind
     /// <summary>A column with three bills pasted round it.</summary>
     PosterColumn,
     /// <summary>A long pool with a rim to sit on and jets down its middle.</summary>
-    LongPool
+    LongPool,
+    // (plan 46 · CP19, its owed trials)
+    /// <summary>One of the delta's reed towers: a shaft walled in reeds under a deck of planks, three metres of its box over the deck for the post its bell hangs from.</summary>
+    ReedTower
 }
 
 /// <summary>

@@ -10,6 +10,24 @@
         ]
       }
     },
+    "stufaru_tower": {
+      "name": {
+        "en": [
+          "Pavel"
+        ],
+        "text": [
+          "Pavel"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Don't look down. Look at me."
+        ],
+        "text": [
+          "Nu te uita în jos. Uită-te la mine."
+        ]
+      }
+    },
     "bunica_veta": {
       "name": {
         "en": [
