@@ -14376,12 +14376,19 @@ Our own; no game of the series sells or hides any of these garments.
   `shownBy`), the ploughman's scene is blank until `FLAG_CARPATHIA_WALL_WHOLE` (set on the crest in III-9), the old forest's scene is
   lifted and the roots come out of the wall's foot while the scene plays (`FLAG_CARPATHIA_WALL_LIFTED`,
   `FLAG_CARPATHIA_WALL_ROOTS`, both cleared before its end), and Sister Paraschiva gives the Fresco Flake, a rare field
-  material no recipe takes yet. Sparkles stand over the forest's scene (the marker
+  material there is one of: the kit paints it onto a Soothe Bell with six Iron Filings and two Charm Glitter (2026-12-27). Sparkles stand over the forest's scene (the marker
   `forest_scene`) from the moment the paint settles back until the roots let go.
 - **Toma's căluș** (the second sitting). Danced on a screen of its own before his battle, once: 24 steps of four kinds
   on the stick at 120 beats a minute, each within 0.12 s of its beat, 18 to pass; a timing assist doubles the window and
   Automatic dances the steps (nobody is scored against). Turned down or lost, it ends the talk and is asked again. Its
   figure is drawn from `Dice` in the game, from a seed a test or tool gives otherwise.
+- **The cemetery of painted crosses** (the third sitting, 2026-12-27). Eighteen crosses beside Șindrilești's church and
+  behind it, each a piece of scenery with a solid of its own; what they say is told by Gavril, who paints them
+  (`sindrilesti.CrossPainter`: one of four read to a talk), since an open map has nothing of its own that is read by
+  facing it.
+- **The north's songs** (the third sitting). `carpathia/sindrilesti` on Route 7, in Șindrilești and on Route 8,
+  `carpathia/codrul_batran` in the old forest and `carpathia/zugrava` at the monastery, each with a night of its own; the
+  rooms keep the songs their files name.
 - **The carved gate** is a monument of its own over the first sitting's collision box: oak posts, a beam, carved
   openings, shut leaves and a shingle roof.
 

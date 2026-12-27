@@ -9621,6 +9621,23 @@
         "accent": "en-gb"
       }
     },
+    "gavril": {
+      "note": "first spoken at sindrilesti.txt(8)",
+      "brief": {
+        "register": "man",
+        "age": "elder",
+        "pitch": "low",
+        "pace": "even",
+        "manner": "Gavril, who paints the crosses of Șindrilești's cemetery: dry, warm, a man who has made peace with everybody and will tell on all of them"
+      },
+      "design": {
+        "engine": "kokoro-82m",
+        "blend": "bm_george:0.6,am_fenrir:0.4",
+        "speed": 0.96,
+        "pitch": 0.95,
+        "accent": "en-gb"
+      }
+    },
     "geeta": {
       "note": "first spoken at PaldeaLeague_Court.txt(142)",
       "brief": {
@@ -23487,6 +23504,7 @@
     "Gate Guard": "gate_guard",
     "Gate Keeper": "look:guard",
     "Gatekeeper": "gatekeeper",
+    "Gavril": "gavril",
     "Geeta": "geeta",
     "Gentleman": "look:gentleman",
     "Ghetsis": "ghetsis",

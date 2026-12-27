@@ -53,6 +53,8 @@
       { "material": "grittySand", "count": 6 }, { "material": "leafScrap", "count": 4 }, { "material": "rockFlake", "count": 4 } ] },
     { "id": "gooeyMulch", "makes": "Gooey Mulch", "takes": [
       { "material": "grittySand", "count": 6 }, { "material": "leafScrap", "count": 4 }, { "material": "murkDrop", "count": 3 } ] },
+    { "id": "sootheBell", "makes": "Soothe Bell", "takes": [
+      { "material": "frescoFlake", "count": 1 }, { "material": "ironFilings", "count": 6 }, { "material": "charmGlitter", "count": 2 } ] },
     { "id": "bearMask", "makes": "Bear Mask", "value": 250, "pattern": "mask_bear", "takes": [
       { "material": "nightFur", "count": 8 }, { "material": "softFluff", "count": 6 }, { "material": "timber", "count": 4 } ] },
     { "id": "goatMask", "makes": "Goat Mask", "value": 250, "pattern": "mask_goat", "takes": [

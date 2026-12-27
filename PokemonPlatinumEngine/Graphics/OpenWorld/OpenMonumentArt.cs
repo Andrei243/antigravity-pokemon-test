@@ -148,6 +148,7 @@ internal static partial class OpenMonumentArt
             case OpenMonumentKind.WaterStair: mason.WaterStair(); break;
             case OpenMonumentKind.AnchorStone: mason.AnchorStone(); break;
             case OpenMonumentKind.ReedTower: mason.ReedTower(); break;
+            case OpenMonumentKind.PaintedCross: mason.PaintedCross(LifeOf(m.Name)); break;
             case OpenMonumentKind.GreatCoin: mason.GreatCoin(); break;
             case OpenMonumentKind.BottleKiln: mason.BottleKiln(); break;
             case OpenMonumentKind.Bandstand: mason.Bandstand(StripeOf(m.Name)); break;
