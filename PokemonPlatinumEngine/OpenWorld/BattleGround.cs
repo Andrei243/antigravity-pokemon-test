@@ -111,6 +111,9 @@ public sealed class BattlePlace
 
     public OpenVec Middle => (Own + Foe) * 0.5;
 
+    /// <summary>The buildings near, which a camera keeps further off than a wall (<see cref="BattleShots.OffAHouse"/>).</summary>
+    public IReadOnlyList<OpenBox> Houses => sheet.Houses;
+
     /// <summary>The line's way as a yaw.</summary>
     public int Yaw => OpenTriangles.YawOf(Way.X, Way.Z);
 
@@ -273,6 +276,10 @@ internal sealed class BattleLine(OpenMap map, BattleAsk ask, BattleSheet sheet, 
     private readonly double length = ask.Length, wide = ask.HalfWidth;
     private readonly double own = BattleAsk.InField(ask.OwnMetres), foe = BattleAsk.InField(ask.FoeMetres);
     private readonly Dictionary<(int, int), bool> sunny = new();
+    // The height of the land beyond what was walked is the nearest to the line's own
+    private double level;
+
+    private double Land(double x, double z) => sheet.Smooth(x, z, level);
 
     /// <summary>What is wrong with a line through x, z along dx, dz (nothing when it would do), and the best place so far, which it takes when it costs less.</summary>
     public BattleFault Ask(double x, double z, double dx, double dz, double slid, double turned, double cost, ref BattlePlace? best)
@@ -339,23 +346,20 @@ internal sealed class BattleLine(OpenMap map, BattleAsk ask, BattleSheet sheet, 
 
         // The menu's camera behind the player's Pokémon, over one shoulder or the other; and the side shots' from one side at least
         var middle = (a + b) * 0.5;
+        level = middle.Y;
         int camera = 0;
         foreach (int side in new[] { 1, -1 })
         {
             if ((side == 1 ? left : right) == null) continue;
-            var pivot = a + (b - a) * 0.42 + new OpenVec(0, 0.35 * own + 0.2, 0);
-            double back = half + 2.9 + 1.45 * own, over = 1.15 + 0.6 * own, off = (0.95 + 0.3 * own) * side;
-            var eye = new OpenVec(pivot.X - dx * back + sx * off, pivot.Y + over, pivot.Z - dz * back + sz * off);
-            if (!Sees(pivot, eye)) continue;
+            if (!Sees(BattleShots.Menu(a, b, own, foe, side), BattleShots.MenuPivot(a, b, own))) continue;
             camera = side;
             break;
         }
         if (camera == 0) return BattleFault.NoCamera;
-        double wideShot = (length + 0.9 * (own + foe) * 0.6) * 0.86 + 1.7 + 0.35 * Math.Max(own, foe);
         bool Side(int side)
         {
-            var at = middle + new OpenVec(0, 0.3 * (own + foe) + 0.2, 0);
-            return Sees(at, new OpenVec(at.X + sx * side * wideShot - dx * wideShot * 0.34, at.Y + 0.5 + 0.16 * wideShot, at.Z + sz * side * wideShot - dz * wideShot * 0.34));
+            var shot = BattleShots.Side(a, b, own, foe, side);
+            return Sees(shot, shot.Target);
         }
         bool roomRight = Side(1), roomLeft = Side(-1);
         if (!roomRight && !roomLeft) return BattleFault.NoCamera;
@@ -391,16 +395,15 @@ internal sealed class BattleLine(OpenMap map, BattleAsk ask, BattleSheet sheet, 
         return map.Ground.Underside(p.X, p.Z, p.Y + 0.5, p.Y + Math.Max(2.4, tall + 0.4)) != null;
     }
 
-    /// <summary>Whether a camera at <paramref name="eye"/> sees <paramref name="target"/>: let down onto the land, its way clear of land, walls, trees and crops.</summary>
-    private bool Sees(OpenVec target, OpenVec eye)
+    /// <summary>Whether a shot has room: let down onto the land as the camera will be (<see cref="BattleShots.LetDown"/>), its way out from what it is swung about clear of land, walls, trees and crops.</summary>
+    private bool Sees(BattleShot shot, OpenVec pivot)
     {
-        if (sheet.At(eye.X, eye.Z) is { } land && eye.Y < land + 0.5) eye = eye with { Y = land + 0.5 };
-        var way = eye - target;
-        double far = way.Length, need = far * BattleGround.CameraClear;
-        way = way * (1 / far);
-        if (sheet.Things.Meets(target, way, need)) return false;
         search.Rays++;
-        return map.Ground.Raycast(target, way, need) == null;
+        var (stands, clear) = BattleShots.LetDown(map.Ground, Land, sheet.Houses, shot, pivot);
+        if (clear < BattleGround.CameraClear) return false;
+        var way = stands.Eye - pivot;
+        double far = way.Length;
+        return !sheet.Things.Meets(pivot, way * (1 / far), far * BattleGround.CameraClear);
     }
 
     // Whether the sun reaches a place, asked once for each square of two metres
@@ -446,7 +449,12 @@ internal sealed class BattleSheet
         hidden = new bool[side * side];
         Array.Fill(heights, double.NaN);
         Things = map.BattleThings.Near(ask.Player.MetresX, ask.Player.MetresZ, Half + 12, ask.Standing);
+        double reach = Half + 12, mx = ask.Player.MetresX, mz = ask.Player.MetresZ;
+        Houses = map.Buildings.Select(b => b.Box).Where(b => b.Min.MetresX < mx + reach && b.Max.MetresX > mx - reach && b.Min.MetresZ < mz + reach && b.Max.MetresZ > mz - reach).ToList();
     }
+
+    /// <summary>The buildings near.</summary>
+    public IReadOnlyList<OpenBox> Houses { get; }
 
     /// <summary>What stands near with its box: the solids, the trees and what has no solid of its own.</summary>
     public BattleThings.Nearby Things { get; }

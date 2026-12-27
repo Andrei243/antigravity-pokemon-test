@@ -1,0 +1,585 @@
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+using Raylib_cs;
+using PokemonPlatinumEngine.Battle;
+using PokemonPlatinumEngine.Battle.Sim;
+using PokemonPlatinumEngine.Core;
+using PokemonPlatinumEngine.Data;
+using PokemonPlatinumEngine.Graphics.OpenWorld;
+using PokemonPlatinumEngine.Models;
+using PokemonPlatinumEngine.OpenWorld;
+using PokemonPlatinumEngine.Overworld;
+
+namespace PokemonPlatinumEngine.Graphics;
+
+/// <summary>Which shot a battle on the land is seen from (plan 50 · IP2): the menu's, and, for a tool, the one from the side. IP3 gives it a director.</summary>
+internal enum BattleLandShot { Menu, Side }
+
+/// <summary>
+/// The ground one battle on the land is drawn on (plan 50 · IP2): the finder's place, the frame that carries the battle
+/// onto it, and the camera's shot there. Made once, as the battle is first drawn.
+/// </summary>
+internal sealed class BattleLand(BattlePlace place, OpenGround ground, FieldWeather weather, string? trainer = null)
+{
+    /// <summary>The look the foe's trainer has where they stand on the map, or null for the battle's own.</summary>
+    public string? Trainer { get; } = trainer;
+
+    public BattlePlace Place { get; } = place;
+    public BattleFrame Frame { get; } = BattleFrame.Of(place);
+
+    /// <summary>The weather the land has where the battle is fought, which goes on falling on it until the battle's own is another.</summary>
+    public FieldWeather Weather { get; } = weather;
+
+    /// <summary>Whether a move has put the land's own weather away.</summary>
+    public bool WeatherGone { get; set; }
+
+    private (BattleLandShot Kind, float Own, float Foe, BattleShot Shot)? kept;
+
+    /// <summary>The shot for two heights, let down onto the land: worked out again only as the shot or who stands there changes.</summary>
+    public BattleShot Shot(BattleLandShot kind, float own, float foe)
+    {
+        if (kept is { } k && k.Kind == kind && k.Own == own && k.Foe == foe) return k.Shot;
+        var shot = kind == BattleLandShot.Side ? BattleShots.SideAt(Place, ground, own, foe) : BattleShots.MenuAt(Place, ground, own, foe);
+        kept = (kind, own, foe, shot);
+        return shot;
+    }
+}
+
+/// <summary>The player as the open field draws them in a battle on the land: their look, where they stand (or sit) and their pose there.</summary>
+internal readonly record struct LandPlayer(string Look, Matrix4x4 Root, CharacterPose Pose);
+
+/// <summary>What the open field's picture takes from a battle on the land: the camera, the player's pose, the weather that falls.</summary>
+internal readonly record struct LandPicture(Vector3 Eye, Vector3 Target, float Lens, CharacterPose Pose, FieldWeather Weather);
+
+/// <summary>
+/// A battle of turns drawn on the land it was met on (plan 50 · IP2; style guide, "A battle on the land"), as the open
+/// renderer's guest: the land, its light, its shadows, its water, the sky and the player are the open field's own, and the
+/// Pokémon, the foe's trainer, the balls and the effects are drawn into its passes. Everything is worked out in the
+/// battle's own space and carried over by one <see cref="BattleFrame"/>. The rules, the log and the boxes are today's, and
+/// a battle on a stage goes through none of it. Nothing in the game asks for it yet: only a tool's switch does
+/// (<c>GameEngine.BattlesOnTheLand</c>).
+/// </summary>
+public sealed partial class BattleRenderer
+{
+    /// <summary>How near the two's line no undergrowth is drawn, and how near the camera's way to it: a bush is taller than most who fight here.</summary>
+    internal const float LandClearing = 4.5f, LandLane = 1.8f;
+
+    private BattleLand? land;
+    private BattleEngine? landBattle;
+    private readonly FxList landFx = new();
+    private readonly List<LyingQuad> landLying = new();
+    private readonly float[] landTurns = new float[2];
+    private LandGuest? landGuest;
+
+    /// <summary>Which shot a battle on the land is seen from: a tool's to set.</summary>
+    internal BattleLandShot LandShot { get; set; }
+
+    /// <summary>How many quads and ribbons of the last frame's effects stood over the land, and how many lay on it.</summary>
+    internal (int Standing, int Lying) LandQuads => (landFx.Count, landLying.Count);
+
+    /// <summary>How tall a Pokémon stands in a battle on the land (decision 2).</summary>
+    private static float LandHeight(Pokemon p) => (float)BattleAsk.InField(p.Height * p.Scale);
+
+    /// <summary>
+    /// A frame of a battle on the land worked out: where everybody stands, the camera, the effects, the balls. What it
+    /// returns is for the open field's scene, which is then drawn with this battle as its guest (<see cref="GuestOnTheLand"/>).
+    /// </summary>
+    internal LandPicture PrepareOnTheLand(BattleEngine battle, BattleLand on, LandPlayer player)
+    {
+        context.EnsureLoaded();
+        var anim = battle.Anim;
+        (land, landBattle) = (on, battle);
+        // (the stage's director begins afresh if the battle ever goes back to it)
+        lastBattle = null;
+        Split = null;
+        context.FreeSplit();
+        var frame = on.Frame;
+
+        // Where the two stand and how big they are, for the effects
+        for (int side = 0; side < 2; side++)
+        {
+            var s = (BattleSide)side;
+            var v = anim[s, 0];
+            float height = 1f, half = 0f;
+            if (v.Shown is { } shown)
+            {
+                var model = PokemonModels.Get(shown.LookName);
+                height = LandHeight(shown) * BattleAnimator.GiantOf(v, s == BattleSide.Player, false);
+                half = PokemonSprites.Framing(model, SpriteView.Front, PokemonSprites.Size).HalfWidth * height / MathF.Max(0.05f, model.Height);
+            }
+            if (DollOf(v) is { Visible: true } doll) height = height * doll.PokemonGrow + LandDoll * (1f - doll.PokemonGrow);
+            for (int slot = 0; slot < BattleAnimator.MostSlots; slot++) places.Set(s, slot, frame.Feet(s), height, half);
+        }
+
+        // The camera, for whoever stands there now
+        var shot = on.Shot(LandShot, LandHeight(anim[BattleSide.Player, 0].Shown ?? battle.PlayerPokemon), LandHeight(anim[BattleSide.Enemy, 0].Shown ?? battle.EnemyPokemon));
+        var (eye, target) = (Metres(shot.Eye), Metres(shot.Target));
+        camera = new Camera3D(eye, target, Vector3.UnitY, Canvas2D.Layout.FovYFor((float)shot.Lens), CameraProjection.Perspective);
+        var seenFrom = frame.Local(eye);
+        foreach (var s in new[] { BattleSide.Player, BattleSide.Enemy })
+            landTurns[(int)s] = YawOf(seenFrom - frame.Feet(s)) - YawOf(BattleStage.CameraPosition - SpotOnStage(s));
+
+        // The land's own weather is the battle's as long as the battle has the same
+        // (which it says a moment after it has begun, so nothing in the air yet puts nothing away)
+        var own = Weathers.InBattle(on.Weather);
+        if (own != BattleWeather.None && !SameSky(anim.Weather, own) && (anim.Weather != BattleWeather.None || SameSky(anim.FadingWeather, own))) on.WeatherGone = true;
+
+        fx.Clear();
+        LandEffects(anim, on);
+        StageLit = StageLights.Of(anim);
+        LandTrainers(anim, on, ref player);
+        LandBalls(anim, frame, player);
+        landFx.Clear();
+        landLying.Clear();
+        frame.Carry(fx, landFx, landLying);
+
+        float shake = ((anim.ShakeAge >= 0f ? (1f - anim.ShakeAge / 0.4f) * anim.ShakeStrength : 0f) + fx.Shake) * Accessibility.Motion;
+        if (shake > 0f)
+        {
+            var off = new Vector3(MathF.Sin(anim.Time * 71f), MathF.Sin(anim.Time * 83f + 1f), MathF.Sin(anim.Time * 59f + 2f)) * 0.05f * MathF.Min(shake, 1.5f);
+            eye += off;
+            target += off * 0.7f;
+            camera = camera with { Position = eye, Target = target };
+        }
+        return new LandPicture(eye, target, (float)shot.Lens, player.Pose, on.WeatherGone ? FieldWeather.Clear : on.Weather);
+    }
+
+    private static Vector3 Metres(OpenVec v) => new((float)v.X, (float)v.Y, (float)v.Z);
+
+    /// <summary>Whether two weathers of battles are one on the land: hail and snow are, whichever the rules make of it.</summary>
+    private static bool SameSky(BattleWeather a, BattleWeather b)
+    {
+        static BattleWeather One(BattleWeather w) => w == BattleWeather.Snow ? BattleWeather.Hail : w;
+        return One(a) == One(b);
+    }
+
+    /// <summary>The battle prepared last as the open renderer's guest.</summary>
+    internal IOpenGuest GuestOnTheLand => landGuest ??= new LandGuest(this);
+
+    /// <summary>The flash over the picture of a battle on the land, over the whole canvas.</summary>
+    internal void DrawLandFlash()
+    {
+        if (fx.Flash > 0.004f)
+            Canvas2D.Draw((w, h) => Raylib.DrawRectangle(0, 0, w, h, new Color(fx.FlashColor.R, fx.FlashColor.G, fx.FlashColor.B, (byte)(255 * fx.Flash))));
+    }
+
+    // ------------------------------------------------------------------ effects
+
+    /// <summary>How tall a Substitute's doll stands on the land, metres.</summary>
+    private const float LandDoll = 0.8f;
+
+    /// <summary>The effects of the moment in the battle's own space: the recipes as they are, from where the two stand.</summary>
+    private void LandEffects(BattleAnimator anim, BattleLand on)
+    {
+        var frame = on.Frame;
+        foreach (var cue in anim.Cues)
+        {
+            aside.Clear();
+            // (a weather comes over the whole field, wherever the two stand on it)
+            if (cue.Kind == CueKind.Weather)
+            {
+                MoveFx.Play(cue, stagePlaces, aside);
+                Bring(null, all: true);
+                continue;
+            }
+            MoveFx.Play(cue, places, aside);
+            Bring(cue.FromSide == cue.ToSide ? cue.FromSide : null, all: cue.FromSide != cue.ToSide);
+        }
+        // The marks about each body, seen as the stage's camera sees them there
+        aside.Clear();
+        MoveFx.Conditions(anim, places, aside);
+        MoveFx.Giants(anim, places, aside);
+        MoveFx.Totems(anim, places, aside);
+        Bring(null, all: false);
+
+        GiantSky.Clouds(GiantSky.Presence(anim), anim.Time, true, fx);
+        TaleFx.Emit(anim, places, true, fx);
+        if (anim.FadingWeather != BattleWeather.None && !SameSky(anim.FadingWeather, Weathers.InBattle(on.Weather)))
+            ArenaFx.Weather(anim.FadingWeather, BattleAnimator.WeatherFadeTime, anim.Time, stagePlaces, fx, anim.FadingStrength);
+        if (on.WeatherGone || !SameSky(anim.Weather, Weathers.InBattle(on.Weather)))
+            ArenaFx.Weather(anim.Weather, anim.WeatherAge, anim.Time, stagePlaces, fx);
+
+        if (anim.FieldLook.Any)
+        {
+            foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy })
+            {
+                aside.Clear();
+                foreach (var kind in Enum.GetValues<SideCondition>()) BattleFieldFx.Side(side, kind, anim.FieldLook.Of(side, kind), anim.Time, stagePlaces, aside);
+                foreach (var kind in Enum.GetValues<PlaceCondition>()) BattleFieldFx.Place(new Place(side, 0), kind, anim.FieldLook.Of(new Place(side, 0), kind), anim.Time, stagePlaces, aside);
+                BringSide(frame, side);
+            }
+            foreach (var kind in Enum.GetValues<FieldCondition>())
+            {
+                aside.Clear();
+                BattleFieldFx.Field(kind, anim.FieldLook.Of(kind), anim.Time, stagePlaces, aside);
+                // A room's grid and Gravity's dust fill the field between the two; the rest lies about each
+                if (kind is FieldCondition.TrickRoom or FieldCondition.Gravity)
+                    Carry(BattleFrame.StageMiddle, BattleFrame.StageMiddle, 0f, frame.Length * 1.15f / Vector3.Distance(BattleStage.PlayerSpot, BattleStage.EnemySpot), null);
+                else foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy }) BringSide(frame, side);
+            }
+        }
+        foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy })
+        {
+            var v = anim[side, 0];
+            if (v.Substitute != null && v.FaintAge < 0f) SubstituteDoll.Effects(v.Substitute, LandDollFeet(frame, side), LandDoll, fx);
+        }
+    }
+
+    /// <summary>What lies on a side of the field, from round its platform to round its Pokémon, as wide there as the body asks.</summary>
+    private void BringSide(BattleFrame frame, BattleSide side)
+    {
+        float radius = side == BattleSide.Player ? BattleStage.PlayerPlatformRadius : BattleStage.EnemyPlatformRadius;
+        float wide = Math.Clamp(places.HalfWidth(side, 0) * 1.7f, 1.1f, 2.4f);
+        Carry(SpotOnStage(side) + Vector3.UnitY * BattleStage.PlatformHeight, frame.Feet(side), 0f, wide / radius, radius * 1.8f);
+    }
+
+    /// <summary>
+    /// What was drawn aside, into the frame's effects. A move that goes from one to the other goes as it is
+    /// (<paramref name="all"/>); a mark about one body is turned about it, so that what the recipe put before it for the
+    /// stage's camera is before it for this one: about <paramref name="body"/>, or with none, about whichever is nearer.
+    /// What a move cast on oneself draws at the other (Imprison) stays where the other is.
+    /// </summary>
+    private void Bring(BattleSide? body, bool all)
+    {
+        var own = places.Feet(BattleSide.Player, 0);
+        var foe = places.Feet(BattleSide.Enemy, 0);
+        BattleSide? Of(Vector3 p)
+        {
+            if (all) return null;
+            float a = new Vector2(p.X - own.X, p.Z - own.Z).LengthSquared(), b = new Vector2(p.X - foe.X, p.Z - foe.Z).LengthSquared();
+            var nearer = a <= b ? BattleSide.Player : BattleSide.Enemy;
+            return body == null || body == nearer ? nearer : null;
+        }
+        Vector3 Turned(Vector3 p, BattleSide side, out Matrix4x4 turn)
+        {
+            turn = Matrix4x4.CreateRotationY(landTurns[(int)side]);
+            var about = side == BattleSide.Player ? own : foe;
+            return about + Vector3.TransformNormal(p - about, turn);
+        }
+        foreach (var quad in aside.Quads)
+        {
+            var q = quad;
+            if (Of(q.Center) is { } side)
+            {
+                q.Center = Turned(q.Center, side, out var turn);
+                if (q.Along != Vector3.Zero) q.Along = Vector3.TransformNormal(q.Along, turn);
+                if (q.Normal != Vector3.Zero)
+                {
+                    if (MathF.Abs(q.Normal.Y) > 0.9f) q.Rotation += landTurns[(int)side] * MathF.Sign(q.Normal.Y);
+                    q.Normal = Vector3.TransformNormal(q.Normal, turn);
+                }
+            }
+            fx.Quads.Add(q);
+        }
+        foreach (var r in aside.Ribbons)
+            fx.Ribbons.Add(Of(r.Points[0]) is not { } side ? r
+                : new FxRibbon { Points = Array.ConvertAll(r.Points, p => Turned(p, side, out _)), Width = r.Width, Color = r.Color, Blend = r.Blend, Shape = r.Shape, Depth = r.Depth });
+        fx.ScreenFlash(aside.FlashColor, aside.Flash);
+        fx.Shake = Math.Max(fx.Shake, aside.Shake);
+    }
+
+    // ------------------------------------------------------------------ the trainers and their balls
+
+    /// <summary>The foe's trainer where they stand behind their Pokémon, and the player's arm as they throw: the player is the open field's to draw.</summary>
+    private void LandTrainers(BattleAnimator anim, BattleLand on, ref LandPlayer player)
+    {
+        trainers.Clear();
+        var pose = player.Pose;
+        LiveThrow(ref pose, anim[BattleSide.Player, 0]);
+        if (anim.Ball is { } ball && ball.Age - BattleAnimator.BallReleaseTime + CharacterAnimation.ThrowRelease is >= 0f and < 0.9f and var arm)
+        {
+            pose.Ready = false;
+            pose.Emote = Emote.Throw;
+            pose.EmoteTime = arm;
+        }
+        player = player with { Pose = pose };
+
+        if ((anim.EnemyTrainer ?? anim.EnemyTrainerLook) is not { } inBattle) return;
+        // (as they are dressed on the map, where they were a moment ago)
+        string theirs = on.Trainer ?? inBattle;
+        var feet = Metres(on.Place.FoeTrainer);
+        feet.Y = on.Frame.Height(feet.X, feet.Z);
+        if (on.Place.Afloat) feet.Y -= (float)OpenBody.SwimDepth;
+        float yaw = YawOf(on.Frame.Own - feet), time = anim.Time + 1.3f;
+        var stands = new CharacterPose { Time = time, Blink = time % 3.7f < 0.12f, Ready = true };
+        LiveThrow(ref stands, anim[BattleSide.Enemy, 0]);
+        // They are there all along, so whoever has a line to say says it from where they stand
+        if (anim.Speaking is { LeaveAge: < 0f } speaking)
+        {
+            stands.Ready = false;
+            stands.Expression = CharacterAnimation.ExpressionOf(speaking.Mood);
+            stands.MouthOpen = speaking.MouthOpen;
+            if (speaking.Gesture is { } gesture && speaking.GestureAge >= 0f && speaking.GestureAge < Acting.Length(gesture))
+                CharacterAnimation.Act(ref stands, gesture, speaking.GestureAge);
+        }
+        string look = CharacterModels.KindOf(theirs) == RigKind.Humanoid ? CharacterStyle.InKit(theirs, CharacterKit.Grown) : theirs;
+        trainers.Add(new TrainerPlacement(look, Matrix4x4.CreateRotationY(yaw) * Matrix4x4.CreateTranslation(feet), stands));
+    }
+
+    /// <summary>Where a side's trainer has their hand, in the battle's own space; from beyond their Pokémon where nobody stands.</summary>
+    private Vector3 LandHand(BattleFrame frame, BattleSide side, LandPlayer player, bool letGo = false)
+    {
+        string look;
+        Matrix4x4 root;
+        CharacterPose pose;
+        if (side == BattleSide.Player) (look, root, pose) = (player.Look, player.Root, player.Pose);
+        else if (trainers.Count > 0) (look, root, pose) = (trainers[0].Type, trainers[0].Root, trainers[0].Pose);
+        else return frame.Feet(side) + new Vector3(0f, 1.2f, 0f) - BattleFrame.StageBack * 2f;
+        if (letGo) pose = pose with { Ready = false, Emote = Emote.Throw, EmoteTime = CharacterAnimation.ThrowRelease };
+        var rig = CharacterModels.Get(look, context.Shaders);
+        if (rig.Skeleton.Count <= HumanBones.HandR) return frame.Local(Vector3.Transform(new Vector3(0f, 1.2f, 0.2f), root));
+        rig.Animate(pose);
+        return frame.Local(Vector3.Transform(rig.Skeleton[HumanBones.HandR].Joint, rig.Skin[HumanBones.HandR] * Matrix4x4.CreateScale(rig.Scale) * root));
+    }
+
+    /// <summary>The balls between their trainers' hands and where the Pokémon stand, in the battle's own space and then set on the land.</summary>
+    private void LandBalls(BattleAnimator anim, BattleFrame frame, LandPlayer player)
+    {
+        balls.Clear();
+        var eye = frame.Local(camera.Position);
+        if (anim.Ball is { } thrown)
+        {
+            var feet = frame.Feet(BattleSide.Enemy);
+            float h = places.Height(BattleSide.Enemy, 0);
+            var toCamera = eye - feet;
+            toCamera.Y = 0f;
+            toCamera = Vector3.Normalize(toCamera);
+            var over = places.Body(BattleSide.Enemy, 0) + Vector3.UnitY * MathF.Max(0.25f, h * 0.35f) + toCamera * h * 0.25f;
+            var rest = feet + toCamera * 0.25f + Vector3.UnitY * LiveCaughtBall * 0.5f;
+            CaptureBall(anim, thrown, h, toCamera, over, rest, YawOf(toCamera), LiveCaughtBall, LiveHandBall, 1.1f,
+                age => LandHand(frame, BattleSide.Player, player, letGo: age >= BattleAnimator.BallReleaseTime));
+        }
+        foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy })
+        {
+            var v = anim[side, 0];
+            if (v.Shown is not { } shown) continue;
+            float h = LandHeight(shown), facing = YawOf(eye - frame.Feet(side));
+            var open = frame.Feet(side) + Vector3.UnitY * MathF.Max(0.35f, h * 0.45f);
+            var model = BattleBall.Get(v.Ball);
+            // (one that breaks out of the ball thrown at it comes out of that)
+            float age = side == BattleSide.Enemy && anim.Ball != null ? -1f : v.SendOutAge;
+            if (age is >= 0f and < BattleAnimator.SendOutBallTime)
+            {
+                float t = Math.Clamp((age - SendOutRelease) / (BattleAnimator.SendOutBallTime - SendOutRelease), 0f, 1f);
+                var at = age < SendOutRelease ? LandHand(frame, side, player) : BattleBall.Arc(LandHand(frame, side, player, letGo: true), open, 0.7f, t);
+                balls.Add(new BallDraw(model, BattleBall.Place(at, LiveHandBall + (LiveBall - LiveHandBall) * t, facing, t * MathF.Tau * 2f), 0f));
+            }
+            else if (age >= 0f && age < BattleAnimator.SendOutBallTime + 0.3f)
+            {
+                float k = (age - BattleAnimator.SendOutBallTime) / 0.3f;
+                balls.Add(new BallDraw(model, BattleBall.Place(open, LiveBall * (1f - k), facing), Smooth(0f, 0.3f, k)));
+                BattleBall.ReleaseOf(model.Look).Emit(fx, open, MathF.Max(0.7f, h), age - BattleAnimator.SendOutBallTime, (int)side * 7);
+            }
+            if (v.RecallAge < 0f) continue;
+            var step = BallRecall.At(v.RecallAge, BattleAnimator.RecallTime, LandHand(frame, side, player), frame.Feet(side) + Vector3.UnitY * (h + 0.25f), h, LiveBall, LiveHandBall);
+            if (!step.Visible) continue;
+            balls.Add(new BallDraw(model, BattleBall.Place(step.At, step.Size, facing, 0f), step.Open));
+            BallRecall.Beam(fx, step.Beam, anim.Time, step.At, places.Body(side, 0), h);
+        }
+        for (int i = 0; i < balls.Count; i++) balls[i] = balls[i] with { World = frame.Set(balls[i].World) };
+    }
+
+    // ------------------------------------------------------------------ bodies
+
+    private static Vector3 LandDollFeet(BattleFrame frame, BattleSide side) =>
+        frame.Feet(side) + (side == BattleSide.Player ? -BattleFrame.StageBack : BattleFrame.StageBack) * 0.2f;
+
+    private void DrawOnTheLand(CharacterPass pass)
+    {
+        if (land is not { } on || landBattle is not { } battle) return;
+        var anim = battle.Anim;
+        foreach (var t in trainers) CharacterRenderer.Draw(context, CharacterModels.Get(t.Type, context.Shaders), t.Pose, t.Root, pass);
+        foreach (var side in new[] { BattleSide.Enemy, BattleSide.Player })
+        {
+            LandPokemon(anim, on, side, pass);
+            var doll = DollOf(anim[side, 0]);
+            if (!doll.Visible) continue;
+            var toward = side == BattleSide.Player ? -BattleFrame.StageBack : BattleFrame.StageBack;
+            SubstituteDoll.Draw(context, on.Frame.Set(SubstituteDoll.Place(LandDollFeet(on.Frame, side), toward, LandDoll, doll)), pass, doll.Fade);
+        }
+        DrawBalls(pass);
+    }
+
+    /// <summary>
+    /// A Pokémon on the land: its own height in metres, turned to the other, on the slope it stands on (four feet along it,
+    /// two hardly, what floats not at all) or in the water to its draught; in everything else as the stage draws it.
+    /// </summary>
+    private void LandPokemon(BattleAnimator anim, BattleLand on, BattleSide side, CharacterPass pass)
+    {
+        var v = anim[side, 0];
+        if (v.Shown is not { } shown) return;
+        // (nobody is a dark shape before the camera settles: it was seen in the grass a moment ago)
+        var a = Appear(anim, v, isPlayer: true);
+        if (!a.Visible) return;
+        var frame = on.Frame;
+        var model = PokemonModels.Get(shown.LookName);
+        float h = LandHeight(shown) * BattleAnimator.GiantOf(v, side == BattleSide.Player, false), scale = h / MathF.Max(0.05f, model.Height);
+        var toward = side == BattleSide.Player ? -BattleFrame.StageBack : BattleFrame.StageBack;
+        var spot = frame.Feet(side);
+        float gap = MathF.Max(0.1f, frame.Length - places.HalfWidth(BattleSide.Player, 0) - places.HalfWidth(BattleSide.Enemy, 0));
+        var motion = BodyMotions.Of(anim, side, 0);
+        var feet = spot + toward * MathF.Min(gap, a.Lunge * h * 0.5f + motion.Toward * h)
+            + new Vector3(-toward.Z, 0f, toward.X) * a.Shake * h * 0.06f
+            + Vector3.UnitY * (motion.Up - motion.Sink - a.Sink) * h;
+        float dodge = Math.Max(0f, BattleAnimator.Progress(v.DodgeAge, BattleAnimator.DodgeTime));
+        if (dodge > 0f) feet += PokemonAnimation.DodgeAway(frame.Feet(v.DodgeFromSide), spot) * PokemonAnimation.DodgeAside(model, dodge) * h;
+
+        // Along the slope, or afloat
+        float lean = model.Hovers ? 0f : model.Plan switch { BodyPlan.Quadruped or BodyPlan.Serpent => 0.85f, BodyPlan.Fish => 0.6f, _ => 0.2f }, pitch = 0f;
+        if (on.Place.Afloat)
+        {
+            if (!model.Hovers) feet.Y -= OpenFigures.Draught(h);
+        }
+        else if (lean > 0f)
+        {
+            float reach = MathF.Max(0.3f, MathF.Min(model.Reach * scale, h * 1.6f) * 0.7f);
+            var ground = feet with { Y = BattleFrame.Floor };
+            pitch = -lean * MathF.Atan2(frame.World(ground + toward * reach).Y - frame.World(ground - toward * reach).Y, reach * 2f);
+        }
+
+        var (width, tall) = motion.Shape;
+        float size = scale * a.Grow * motion.Grow;
+        if (size <= 0.001f) return;
+        var root = frame.Set(Matrix4x4.CreateScale(size * width, size * tall, size * width) * Matrix4x4.CreateRotationX(pitch)
+            * Matrix4x4.CreateRotationY(YawOf(toward) + motion.Spin) * Matrix4x4.CreateTranslation(feet));
+        float phase = side == BattleSide.Player ? 0.37f : 0f;
+        var pose = new PokePose
+        {
+            Time = anim.Time + phase,
+            Blink = (anim.Time + phase * 3f) % 3.3f < 0.12f ? 1f : 0f,
+            Attack = Math.Max(0f, BattleAnimator.Progress(v.AttackAge, BattleAnimator.AttackTime)),
+            Kind = v.AttackCategory,
+            Hurt = Math.Max(0f, BattleAnimator.Progress(v.HitAge, BattleAnimator.HitTime)),
+            Faint = a.Faint,
+            Entry = a.Entry,
+            Asleep = v.Condition.Status == StatusCondition.Sleep,
+            Frozen = v.Condition.Status == StatusCondition.Freeze,
+            Dodge = dodge,
+            Tired = v.Tired,
+            Cheer = Math.Max(0f, BattleAnimator.Progress(v.CheerAge, BattleAnimator.CheerTime)),
+            Charge = BattleAnimator.Gathered(v),
+            Stat = BattleAnimator.StatShown(v)
+        };
+        if (pass == CharacterPass.Color)
+        {
+            var change = ChangeCast(anim, side, 0);
+            var giant = MoveFx.GiantCast(v, anim.Time);
+            if (giant.Amount > change.Amount) change = giant;
+            if (a.Flash > 0f) context.Shaders.SetFlash(a.FlashColor, Accessibility.Flash(Math.Clamp(a.Flash, 0f, 1f) * 0.85f));
+            else if (change.Amount > 0f) context.Shaders.SetFlash(change.Color, Math.Clamp(change.Amount, 0f, 1f));
+            else
+            {
+                var cast = MoveFx.Cast(v.Condition);
+                var tint = BodyTints.At(anim, side, 0);
+                if (tint.Amount > cast.Amount) cast = tint;
+                if (cast.Amount > 0f) context.Shaders.SetFlash(cast.Color, Math.Clamp(cast.Amount, 0f, 1f));
+            }
+        }
+        PokemonRenderer.Draw(context, model, pose, root, pass, fierce: shown.IsAlpha);
+        if (shown.WornMask is { } mask) WinterMaskModels.Draw(context, model, mask, root, pass);
+        if (pass == CharacterPass.Color) context.Shaders.SetFlash(default, 0f);
+    }
+
+    // ------------------------------------------------------------------ the guest
+
+    private sealed class LandGuest(BattleRenderer of) : IOpenGuest
+    {
+        /// <summary>The battle's weather and Gravity over the land's light: a move's darkness is laid on by <see cref="Wash"/>.</summary>
+        public LightRig Light(LightRig rig)
+        {
+            if (of.land is not { } on || of.landBattle is not { } battle) return rig;
+            var anim = battle.Anim;
+            var own = Weathers.InBattle(on.Weather);
+            if (!SameSky(anim.FadingWeather, own)) rig = ArtLook.InBattleWeather(rig, anim.FadingWeather, anim.FadingStrength);
+            if (on.WeatherGone || !SameSky(anim.Weather, own)) rig = ArtLook.InBattleWeather(rig, anim.Weather, anim.WeatherStrength);
+            return ArtLook.UnderGravity(rig, anim.FieldLook.Of(FieldCondition.Gravity).Presence);
+        }
+
+        // The bodies stand in the same weather as the land
+        public LightRig BodyLight(LightRig rig) => Light(rig);
+
+        public StageLight Wash => of.StageLit;
+
+        public void Draw(RenderContext context, CharacterPass pass) => of.DrawOnTheLand(pass);
+
+        public void Effects(RenderContext context, Camera3D camera)
+        {
+            if (of.land is not { } on) return;
+            LyingFx.Draw(of.landLying, on.Frame);
+            FxRenderer.Draw(of.landFx, camera);
+        }
+
+        public bool Clears(Vector3 at)
+        {
+            if (of.land is not { } on) return false;
+            var p = new Vector2(at.X, at.Z);
+            var own = new Vector2(on.Frame.Own.X, on.Frame.Own.Z);
+            var foe = new Vector2(on.Frame.Foe.X, on.Frame.Foe.Z);
+            return Off(p, own, foe) < LandClearing || Off(p, new Vector2(of.camera.Position.X, of.camera.Position.Z), own) < LandLane;
+        }
+
+        private static float Off(Vector2 p, Vector2 a, Vector2 b)
+        {
+            var ab = b - a;
+            float t = Math.Clamp(Vector2.Dot(p - a, ab) / MathF.Max(1e-4f, ab.LengthSquared()), 0f, 1f);
+            return Vector2.Distance(p, a + ab * t);
+        }
+    }
+}
+
+/// <summary>Draws the effects' quads that lie on the land (<see cref="LyingQuad"/>), each cut small enough to follow it and hidden by what stands before it.</summary>
+internal static class LyingFx
+{
+    /// <summary>How wide a piece of a lying quad is at the most, metres, and the most pieces across one.</summary>
+    public const float Piece = 0.4f;
+    public const int MostAcross = 14;
+
+    public static void Draw(List<LyingQuad> quads, BattleFrame frame)
+    {
+        if (quads.Count == 0) return;
+        Rlgl.DrawRenderBatchActive();
+        Rlgl.DisableDepthMask();
+        Rlgl.DisableBackfaceCulling();
+        // Matter first, then the light added to it
+        foreach (var blend in new[] { FxBlend.Alpha, FxBlend.Add })
+        {
+            Rlgl.SetBlendMode(blend == FxBlend.Add ? BlendMode.Additive : BlendMode.Alpha);
+            foreach (var q in quads)
+                if (q.Blend == blend) Lay(q, frame);
+            Rlgl.DrawRenderBatchActive();
+        }
+        Rlgl.SetTexture(0);
+        Rlgl.SetBlendMode(BlendMode.Alpha);
+        Rlgl.EnableDepthMask();
+        Rlgl.EnableBackfaceCulling();
+    }
+
+    private static void Lay(in LyingQuad q, BattleFrame frame)
+    {
+        if (q.Color.A == 0 || q.Size <= 0f) return;
+        int n = Math.Clamp((int)MathF.Ceiling(q.Size * 2f / Piece), 1, MostAcross);
+        var (min, max) = FxTextures.UV(q.Shape);
+        Span<Vector3> before = stackalloc Vector3[MostAcross + 1], row = stackalloc Vector3[MostAcross + 1];
+        for (int i = 0; i <= n; i++) before[i] = frame.Corner(q, i * 2f / n - 1f, -1f);
+        for (int k = 1; k <= n; k++)
+        {
+            for (int i = 0; i <= n; i++) row[i] = frame.Corner(q, i * 2f / n - 1f, k * 2f / n - 1f);
+            float v0 = max.Y + (min.Y - max.Y) * (k - 1) / n, v1 = max.Y + (min.Y - max.Y) * k / n;
+            for (int i = 0; i < n; i++)
+            {
+                float u0 = min.X + (max.X - min.X) * i / n, u1 = min.X + (max.X - min.X) * (i + 1) / n;
+                Rlgl.CheckRenderBatchLimit(4);
+                Rlgl.SetTexture(FxTextures.Atlas.Id);
+                Rlgl.Begin(DrawMode.Quads);
+                Rlgl.Color4ub(q.Color.R, q.Color.G, q.Color.B, q.Color.A);
+                Rlgl.TexCoord2f(u0, v0); Rlgl.Vertex3f(before[i].X, before[i].Y, before[i].Z);
+                Rlgl.TexCoord2f(u1, v0); Rlgl.Vertex3f(before[i + 1].X, before[i + 1].Y, before[i + 1].Z);
+                Rlgl.TexCoord2f(u1, v1); Rlgl.Vertex3f(row[i + 1].X, row[i + 1].Y, row[i + 1].Z);
+                Rlgl.TexCoord2f(u0, v1); Rlgl.Vertex3f(row[i].X, row[i].Y, row[i].Z);
+                Rlgl.End();
+            }
+            row.CopyTo(before);
+        }
+    }
+}

@@ -118,6 +118,7 @@ public partial class GameEngine
             if (again.Trainers.Count > 0) AudioManager.PlayBattleMusic(again.Trainers);
             else if (again.WildPokemon.Count > 0) AudioManager.PlayWildBattleMusic(again.WildPokemon[0].Species);
             flow.Battle = keptFor = new BattleEngine(again);
+            SetTheBattleOnTheLandAgain(lost);
             battleSetup = again;
             retryAsked = false;
         });

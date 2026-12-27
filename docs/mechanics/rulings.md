@@ -15527,3 +15527,13 @@ the opening's: an orchestra, in the modern sound.
   a part at a time and the folder's others were the DS sound's until the last was.
 - **The old songs of Twinleaf Town and Route 201** are kept by the tests alone (`PokemonPlatinumTests/Fixtures/songs`): the DS
   sound's hashes were measured on them.
+
+## Battles on the land (2026-12-27, plan 50 · IP2)
+
+The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": all as recommended). What building the picture settled, none of it in force in the game yet (a tool's switch):
+
+- **The rules never hear of it.** The battle's ground is the cover under the player's own feet where the two met, wherever the picture has them slide to; the player's body stays there, is saved there and is found there afterwards.
+- **One place to a battle.** The finder is asked once, as the battle is first drawn, for the two that stand there then. A larger Pokémon sent in later moves the camera, never the line.
+- **Which battles**: a single battle in turns with a wild Pokémon that was seen on the map or with a trainer who stands on it, nobody beside the player. Doubles, hordes, calls for help, a partner, raids, a script's own wild battle, one on a rod, a sky battle and a star base's boss keep their stage until IP11 and IP12.
+- **A battle fought again** after a loss stands where the first did; one suspended and taken up again, one watched and one between friends are on their stage.
+- **Photo mode** is not offered in a battle on the land until IP3 gives it a camera to compose from.
