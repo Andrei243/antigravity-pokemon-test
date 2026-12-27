@@ -2146,6 +2146,8 @@ At most 900 pieces in any frame (`OpenLife.MostPieces`), none nearer the camera 
 | Shadows and reflections | as the player's: it casts into the first two shadow maps, is mirrored over water (on a preset that reflects) with its rider even while it swims (the mirror's clip plane takes what is under the water), coloured and outlined |
 | The camera | while ridden it comes over to the mount over 0.5 s (smoothstep) and back as fast, and at nought it is the walker's camera to the bit. Ridden: the point looked at 2.4 m over the feet, the arm 7.4 m, pitched 18°; **sprinting** (whole from 11 m/s, nothing under 6) the arm 1.2 m longer, the lens 6° wider and the point led 1.5 m ahead along the camera's way; **gliding** 2.2 m over, the arm 8.5 m, pitched 26°, the lens 54°; **climbing** 2.2 m over, the arm 7 m, pitched 4°, so the face is seen up; **swimming** 1.8 m over, the arm 6.8 m. Between stances each number eases with a half-life of 0.3 s |
 
+**Things that move** (plan 46 · CP21; `Graphics/OpenWorld/OpenThings.cs`): what goes about an open map and is neither a person nor a Pokémon (a cart) is a design of ours sculpted with the SDF kit in metres, meshed once in the background and drawn as the Rotom Bike is: lit and outlined, cast into the first two shadow maps and mirrored in the water. A scene names them in `OpenScene.Things`; one not made yet is left out, never waited for.
+
 **The Rotom Bike** (Galar's, plan 30's `RotomBike` mode; `Graphics/OpenWorld/RotomBikeArt.cs`; rulings, "The Rotom Bike"): a design of our own, a sturdy step-through challenger's bike of the Galar League with no face or mark of the games' on it, sculpted with the SDF kit and meshed in the background as the ball is (never first asked for by a frame; the rider stands on foot until it is made).
 
 | Setting | Value |
@@ -2753,6 +2755,17 @@ Plan 46 · CP25, Ecaterina Umbrescu's trial (`Overworld/CandleWalk.cs`, `Core/Ga
 - **In a room stood in** ("Rooms in the round") the light is a round one about the player's middle, four fifths as tall as it is wide: the circle of the floor every other dark place shows lies there as a flat band across their knees.
 - **The candle in the corner**: a dark disc of 56 at the bottom left, its middle 84 in and up, ringed 3 wide in (255, 206, 96), and in (232, 96, 72) from a third of the flame down; on it a cream candle on a brass dish, 36 tall when whole and 10 at the last, with an orange flame that sways and shrinks with it.
 - **The halls** wear the Ghost gym's room; the two iron candle-trees that light the flame again are the palace's (`candles`). The dead are Strigoion.
+
+### The trials in the open
+
+Plan 46 · CP21 and CP22, Vasile Stâncu's round-up and Viorica Ghețaru's sledge run (`OpenWorld/FlockDrive.cs`, `OpenWorld/SledgeRide.cs`, `Core/GameEngine.Trials.cs`). Played in the open field, nothing of it a screen of its own.
+
+- **The flock** are Lanita at their own height, drawn as the field's Pokémon are; one that has just bolted has the "!" over it for half a second.
+- **The carts** are things that move ("Open world", "Things that move"): a two-wheeled hay cart of ours, oak planks on dark oak shafts, hurdled sides with a red top rail, a round load of hay and a fleece over its front, its eight-spoked wheels turning by the way it rolls, tipped by the ground between its axle and its pony; a Hutulmare between the shafts and a drover in the shepherd's look at its left shoulder.
+- **The corner** is the raid's panel (`ModernUi.TrialCount`): IN THE FOLD over home/8 (GATES over passed/9 on the sledge) in Green once all are, and TIME, Red in its last thirty seconds (its last ten on the sledge).
+- **The fold** is a hurdle fence on three sides, 9 by 7.5 m, open to the square.
+- **The sledge** is a mountain sledge of ours, 1.45 m long: two bent ash runners shod in iron and curled up into horns, dark oak posts and cross-pieces, blue rails, five slats with the middle one red, and a rope from the horns to the rider's hand. The rider kneels on it as on a Surfer's back. It tips by the slope it is on and leans into its turn by up to 9°; the camera is the mount's.
+- **A gate** is two ash poles 2.2 m tall, ringed in blue and frost white, a lantern at each head: amber and alight (`Glow`) on the gate that is next, dark on every other, so the way round the cave is told by its lights.
 
 ### The choir
 

@@ -2,13 +2,15 @@
   // Brumari (plan 46 · CP22), the mountain village on the plateau at 64 m in the west, its log houses round the square
   // where Route 6 comes in from Ocna Adâncă: the Pokémon Center south of the square, Viorica Ghețaru's Ice gym west of
   // it, and the path down the doline's side behind them to the lane into the ice cave (pestera_ghetarului's). Her
-  // trial, a sledge run through the cave's frozen halls, is owed (plan 46, "CP22 as built"); her battle is in the gym.
+  // trial, the sledge run (OpenWorld/SledgeRide.cs), sets off from the head of that path; her battle is in the gym.
   // Scripts: none of its own; the gym's are Brumari_Gym.txt
   "markers": [
     { "name": "brumari_square", "at": [-880, 64, -184], "yaw": 180 },
     { "name": "brumari_center_door", "at": [-879, 64, -196], "yaw": 180 },
     { "name": "brumari_gym_door", "at": [-907, 64, -184], "yaw": 180 },
     { "name": "doline_rim", "at": [-893, 64, -214], "yaw": 0 },
+    // Viorica's sledge run: where the player is put down, on the sledge
+    { "name": "sledge_start", "at": [-893, 64, -216], "yaw": 225 },
     { "name": "doline_floor", "at": [-960, 34.4, -262], "yaw": 0 }
   ],
   "doors": [

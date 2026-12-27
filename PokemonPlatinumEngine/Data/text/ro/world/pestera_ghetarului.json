@@ -28,6 +28,24 @@
         ]
       }
     },
+    "ghetaru_glass": {
+      "name": {
+        "en": [
+          "Viorica"
+        ],
+        "text": [
+          "Viorica"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The sand's running. So should you be."
+        ],
+        "text": [
+          "Nisipul curge. Și tu ar trebui să gonești."
+        ]
+      }
+    },
     "ghetaru_bone": {
       "name": {
         "en": [

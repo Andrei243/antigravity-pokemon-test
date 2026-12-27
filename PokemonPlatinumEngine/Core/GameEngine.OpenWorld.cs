@@ -60,8 +60,9 @@ public partial class GameEngine
         openWalk = null;
         doorAfterTheScene = null;
         flow.Fishing = null;
-        // A raid and a Let's Go don't outlast being put down elsewhere (plan 34 · PD5)
+        // A raid and a Let's Go don't outlast being put down elsewhere (plan 34 · PD5), nor a Leader's trial (plan 46 · CP21)
         ForgetTheLetsGo();
+        ForgetTheTrial();
         // Everyone back where they were put, and whoever travels along behind the player (OW6)
         BeginTheOpenPeople(flow.Open);
         // The orbit camera begun behind them (plan 32 · OW8)
@@ -137,6 +138,14 @@ public partial class GameEngine
         if (flow.Fishing != null)
         {
             UpdateOpenFishing(field, dt);
+            return;
+        }
+        // A trial its Leader's script has set under way (plan 46 · CP21) has the field from here on, and the Menu button with it
+        BeginATrial(field);
+        if (TrialUnderWay)
+        {
+            KeepTheTrial();
+            RunTheTrial(field, dt);
             return;
         }
         // The start menu: open, it has the frame; the menu button opens it (an open map had no way to it)
@@ -288,8 +297,9 @@ public partial class GameEngine
         flow.Open = null;
         openAreaKey = null;
         openStepped = 0;
-        // A raid and a Let's Go are never saved (plan 34 · PD5)
+        // A raid and a Let's Go are never saved (plan 34 · PD5), nor is a trial
         ForgetTheLetsGo();
+        ForgetTheTrial();
         // Where it stood on today's land (a save made in Wyndon before Route 10 moved the city north: SaveData.GalarRoute10)
         if (save.OpenPlaceToday() is not { } saved) return;
         var place = saved.ToPlace();
