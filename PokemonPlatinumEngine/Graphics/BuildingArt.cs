@@ -326,6 +326,7 @@ internal static partial class BuildingArt
 
         // A block of storeys under a flat roof: a cornice band with the sign, then a row of windows per storey
         int groundTop = h - GroundStorey - s.GroundLift;
+        bool shops = ShopsBelow(b, s);
         Cornice(c, s, 0, 0, w);
         if (s.Sign != SignKind.None) Sign(c, s, w / 2, 2, TopBand - 4, w - 8);
         if (s.Band) AccentBand(c, s, TopBand, w);
@@ -357,11 +358,33 @@ internal static partial class BuildingArt
                 case BayKind.Plaque:
                     Plaque(c, cx, h - 30 - s.DoorRise);
                     break;
+                case BayKind.Window when shops:
+                    Shopfront(c, cx, h);
+                    break;
                 case BayKind.Window:
                     GroundWindow(c, cx, h - s.SillRise, s, light);
                     break;
             }
         }
+    }
+
+    /// <summary>
+    /// Whether a block of flats of the open world lets its ground storey to shops (style guide, "Open world", "Façades in
+    /// relief", "Shops below"): two in three of the blocks of three storeys and more, by where they stand. Never in the
+    /// grid, whose walls are painted and not said.
+    /// </summary>
+    public static bool ShopsBelow(BuildingInfo b, BuildingStyle s) =>
+        relief != null && !s.Pitched && s.Storeys >= 3 && s.Sign == SignKind.None && b.Kind is BuildingKind.Apartments && LooksOf(b) % 3 != 0;
+
+    /// <summary>A number of a building's own, by where it stands: which awning it hangs, what stands on its roof.</summary>
+    internal static int LooksOf(BuildingInfo b) => (int)(Core.SplitMix.Mix(Core.SplitMix.Mix(41u, (uint)b.X0, (uint)b.Y0), (uint)b.Width, (uint)b.Depth) % 997u);
+
+    /// <summary>A shop's window down to a low sill, lit after dark, under its awning (the open world's alone).</summary>
+    private static void Shopfront(PixelCanvas c, int cx, int h)
+    {
+        int foot = h - BaseHeight - 3;
+        Say(ReliefKind.Shop, cx - 14, foot - 34, 28, 34, ArtSheet.PublicLight, rich: true);
+        Sill(c, cx - 15, foot, 30);
     }
 
     /// <summary>A window of an upper storey under a flat roof, standing on a sill at <paramref name="sillY"/>.</summary>
@@ -445,8 +468,11 @@ internal static partial class BuildingArt
                 for (int i = 0; i < bays; i++) UpperWindow(c, i * Bay + Bay / 2, top + 26, s, light);
             StoreyLine(c, s, top + UpperStorey - 2, w);
         }
+        bool shops = ShopsBelow(b, s);
         for (int i = 0; i < bays; i++)
-            if (!HasDoor(i * Bay + Bay / 2)) GroundWindow(c, i * Bay + Bay / 2, h - s.SillRise, s, light);
+            if (HasDoor(i * Bay + Bay / 2)) continue;
+            else if (shops) Shopfront(c, i * Bay + Bay / 2, h);
+            else GroundWindow(c, i * Bay + Bay / 2, h - s.SillRise, s, light);
     }
 
     /// <summary>Paints the front of the entrance block: a header in the accent colour with the sign, and the door under it.</summary>

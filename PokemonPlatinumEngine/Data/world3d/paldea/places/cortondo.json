@@ -28,6 +28,26 @@
     }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, green, mast", "min": [-375.62, 12.0, -358.68], "max": [-374.62, 17.5, -357.68]},
+    {"name": "the lines of lamps, green, post 1", "min": [-372.88, 12.0, -352.56], "max": [-372.58, 15.6, -352.26]},
+    {"name": "the lines of lamps, green, post 2", "min": [-369.5, 12.0, -355.94], "max": [-369.2, 15.6, -355.64]},
+    {"name": "the lines of lamps, green, post 3", "min": [-369.5, 12.0, -360.72], "max": [-369.2, 15.6, -360.42]},
+    {"name": "the lines of lamps, green, post 4", "min": [-372.88, 12.0, -364.11], "max": [-372.58, 15.6, -363.81]},
+    {"name": "the lines of lamps, green, post 5", "min": [-377.66, 12.0, -364.11], "max": [-377.36, 15.6, -363.81]},
+    {"name": "the lines of lamps, green, post 6", "min": [-381.05, 12.0, -360.72], "max": [-380.75, 15.6, -360.42]},
+    {"name": "the lines of lamps, green, post 7", "min": [-381.05, 12.0, -355.94], "max": [-380.75, 15.6, -355.64]},
+    {"name": "the lines of lamps, green, post 8", "min": [-377.66, 12.0, -352.56], "max": [-377.36, 15.6, -352.26]},
+    {"name": "the café's terrace, green, table 1", "min": [-447.37, 12.0, -307.52], "max": [-445.57, 13.1, -305.72]},
+    {"name": "the café's terrace, green, table 2", "min": [-447.37, 12.0, -310.52], "max": [-445.57, 13.1, -308.72]},
+    {"name": "the café's terrace, green, table 3", "min": [-447.37, 12.0, -313.52], "max": [-445.57, 13.1, -311.72]},
+    {"name": "the café's terrace, green, table 4", "min": [-444.37, 12.0, -307.52], "max": [-442.57, 13.1, -305.72]},
+    {"name": "the café's terrace, green, table 5", "min": [-444.37, 12.0, -310.52], "max": [-442.57, 13.1, -308.72]},
+    {"name": "the café's terrace, green, table 6", "min": [-444.37, 12.0, -313.52], "max": [-442.57, 13.1, -311.72]},
+    {"name": "the café's terrace, green, flowers west", "min": [-447.82, 12.0, -305.06], "max": [-442.12, 13.0, -304.66]},
+    {"name": "the café's terrace, green, flowers east", "min": [-447.82, 12.0, -314.58], "max": [-442.12, 13.0, -314.18]},
+    {"name": "the clipped garden, itself", "min": [-435.41, 12.0, -344.47], "max": [-429.51, 13.3, -339.57]},
+    {"name": "the poster column, green, itself", "min": [-424.64, 12.0, -321.46], "max": [-423.24, 15.2, -320.06]},
     // The town's own landmark (2026-12-27)
     {"name": "the great olive", "min": [-396.53, 12.0, -344.99], "max": [-390.73, 18.4, -339.19]},
     // Along the road and in the yards (2026-12-26)
@@ -130,6 +150,11 @@
     { "name": "the olive grove by the hills", "polygon": [[-392, -384], [-360, -384], [-360, -356], [-392, -356]], "spacing": 5, "fill": 0.7, "pines": 0, "seed": 3402 }
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, green", "kind": "festoon", "min": [-381.62, 12.0, -364.68], "max": [-368.62, 18.6, -351.68]},
+    {"name": "the café's terrace, green", "kind": "cafeTerrace", "min": [-448.07, 12.0, -314.62], "max": [-441.87, 15.0, -304.62], "faces": "right"},
+    {"name": "the clipped garden", "kind": "parterre", "min": [-435.46, 12.0, -344.52], "max": [-429.46, 13.6, -339.52]},
+    {"name": "the poster column, green", "kind": "posterColumn", "min": [-424.69, 12.0, -321.51], "max": [-423.19, 15.4, -320.01]},
     // The town's own landmark (2026-12-27)
     {"name": "the great olive", "kind": "greatOlive", "min": [-396.88, 12.0, -345.34], "max": [-390.38, 18.5, -338.84]},
     // Along the road and in the yards (2026-12-26)

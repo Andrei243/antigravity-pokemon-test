@@ -66,7 +66,7 @@ internal sealed class OpenTownsfolk
     internal sealed record Idler(string Key, string Look, Vector3 At, float Yaw, float Seat, Vector3 On, int Rank);
 
     /// <summary>The most who stay in one town, and a bench's seat over the ground as <c>OpenMonumentArt</c> builds it.</summary>
-    public const int MostIdlers = 18;
+    public const int MostIdlers = 44;
     public const float BenchSeat = 0.465f;
 
     /// <summary>What an area's plan comes to.</summary>
@@ -469,7 +469,7 @@ internal sealed class OpenTownsfolk
     }
 
     /// <summary>Whether a monument is one that people stop to look at.</summary>
-    private static bool Admired(OpenMonumentKind kind) => kind is OpenMonumentKind.Fountain or OpenMonumentKind.StationClock or OpenMonumentKind.TriumphalArch or >= OpenMonumentKind.BellTower and <= OpenMonumentKind.Headframe;
+    private static bool Admired(OpenMonumentKind kind) => kind is OpenMonumentKind.Fountain or OpenMonumentKind.StationClock or OpenMonumentKind.TriumphalArch or >= OpenMonumentKind.BellTower and <= OpenMonumentKind.Headframe or OpenMonumentKind.LongPool or OpenMonumentKind.PosterColumn;
 
     /// <summary>
     /// Those who stay (2026-12-27): on the benches, one or two together; a seller behind each stall and now and then someone
@@ -485,8 +485,8 @@ internal sealed class OpenTownsfolk
         var found = new List<(Vector3 At, float Yaw, float Seat, Vector3 On, string Look, int Kind)>();
         foreach (var m in map.Monuments)
         {
-            bool bench = m.Kind == OpenMonumentKind.Bench, stall = m.Kind == OpenMonumentKind.MarketStall, admired = Admired(m.Kind);
-            if (!bench && !stall && !admired || m.Flagged) continue;
+            bool bench = m.Kind == OpenMonumentKind.Bench, stall = m.Kind == OpenMonumentKind.MarketStall, admired = Admired(m.Kind), terrace = m.Kind == OpenMonumentKind.CafeTerrace;
+            if (!bench && !stall && !admired && !terrace || m.Flagged) continue;
             var middle = new OpenPos((m.Box.Min.X + m.Box.Max.X) / 2, m.Box.Min.Y + 300, (m.Box.Min.Z + m.Box.Max.Z) / 2);
             if (!OpenPolygons.Holds(folk.Area.Polygon, middle.X, middle.Z)) continue;
             bool sideways = m.Faces is PokemonPlatinumEngine.Data.Direction.Left or PokemonPlatinumEngine.Data.Direction.Right;
@@ -509,6 +509,22 @@ internal sealed class OpenTownsfolk
                 float side = two ? 0.42f : d.Range(-0.35f, 0.35f);
                 found.Add((At(side, -0.06f), turn, BenchSeat, At(side, 0.9f), sitters[one], 0));
                 if (two) found.Add((At(-side, -0.06f), turn, BenchSeat, At(-side, 0.9f), sitters[(one + 1 + d.Int(sitters.Count - 1)) % sitters.Count], 0));
+            }
+            else if (terrace)
+            {
+                // A café: two in three of its tables taken, by one, two or three who look at one another
+                var before = At(0f, deep / 2f + 0.85f);
+                if (Open(mesh, new OpenPos((int)(before.X * 1000f), middle.Y, (int)(before.Z * 1000f)), 0.2f, out float land)) y = land;
+                foreach (var (at, chairs) in OpenMonumentArt.Tables(wide, deep))
+                {
+                    if (d.Float() > 0.66f) continue;
+                    int seated = Math.Min(chairs.Length, d.Pick(1, 2, 2, 3)), one = d.Int(sitters.Count);
+                    for (int c = 0; c < seated; c++)
+                    {
+                        float a = chairs[c], out_ = OpenMonumentArt.ChairOut + 0.02f;
+                        found.Add((At(at.X + MathF.Sin(a) * out_, at.Y + MathF.Cos(a) * out_), turn + a + MathF.PI, BenchSeat, At(at.X + MathF.Sin(a) * 1.1f, at.Y + MathF.Cos(a) * 1.1f), sitters[(one + c) % sitters.Count], 0));
+                    }
+                }
             }
             else if (stall)
             {
@@ -550,7 +566,7 @@ internal sealed class OpenTownsfolk
         {
             var b = m.Box;
             // (what is walked under or over is no hindrance, nor is anything as large as a building: the mesh has those)
-            if (m.Kind is OpenMonumentKind.Rosette or OpenMonumentKind.TriumphalArch or OpenMonumentKind.Arcade or OpenMonumentKind.WashingLine or OpenMonumentKind.LanternLine or OpenMonumentKind.Gatehouse
+            if (m.Kind is OpenMonumentKind.Rosette or OpenMonumentKind.Festoon or OpenMonumentKind.TriumphalArch or OpenMonumentKind.Arcade or OpenMonumentKind.WashingLine or OpenMonumentKind.LanternLine or OpenMonumentKind.Gatehouse
                 or OpenMonumentKind.Jetty or OpenMonumentKind.CarvedGate or OpenMonumentKind.DojoGate or OpenMonumentKind.TunnelMouth or OpenMonumentKind.TerariumDome or OpenMonumentKind.BattleCourt) continue;
             if (b.Max.X - b.Min.X > 14_000 || b.Max.Z - b.Min.Z > 14_000 || !folk.Area.Contains(new OpenPos((b.Min.X + b.Max.X) / 2, Math.Clamp((b.Min.Y + b.Max.Y) / 2, folk.Area.MinY, folk.Area.MaxY - 1), (b.Min.Z + b.Max.Z) / 2))) continue;
             boxes.Add((b.Min.X / 1000f, b.Min.Z / 1000f, b.Max.X / 1000f, b.Max.Z / 1000f));

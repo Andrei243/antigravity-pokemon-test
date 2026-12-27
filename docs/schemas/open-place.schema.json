@@ -875,7 +875,27 @@
               "PicnicTable",
               "Beehives",
               "WoodPile",
-              "Scarecrow"
+              "Scarecrow",
+              "BellTower",
+              "GreatOlive",
+              "SunflowerStatue",
+              "SignalTower",
+              "WaterStair",
+              "AnchorStone",
+              "GreatCoin",
+              "BottleKiln",
+              "Bandstand",
+              "GearTower",
+              "KnightStatue",
+              "MarketCross",
+              "GreatMushrooms",
+              "ClockTower",
+              "Headframe",
+              "CafeTerrace",
+              "Festoon",
+              "Parterre",
+              "PosterColumn",
+              "LongPool"
             ]
           },
           "min": {

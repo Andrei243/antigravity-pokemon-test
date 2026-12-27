@@ -31,6 +31,37 @@
     }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the long pool, itself", "min": [-447.63, 12.0, -708.2], "max": [-435.73, 13.2, -703.9]},
+    {"name": "the café's terrace, copper, table 1", "min": [-465.19, 12.0, -632.26], "max": [-463.39, 13.1, -630.46]},
+    {"name": "the café's terrace, copper, table 2", "min": [-468.19, 12.0, -632.26], "max": [-466.39, 13.1, -630.46]},
+    {"name": "the café's terrace, copper, table 3", "min": [-471.19, 12.0, -632.26], "max": [-469.39, 13.1, -630.46]},
+    {"name": "the café's terrace, copper, table 4", "min": [-465.19, 12.0, -635.26], "max": [-463.39, 13.1, -633.46]},
+    {"name": "the café's terrace, copper, table 5", "min": [-468.19, 12.0, -635.26], "max": [-466.39, 13.1, -633.46]},
+    {"name": "the café's terrace, copper, table 6", "min": [-471.19, 12.0, -635.26], "max": [-469.39, 13.1, -633.46]},
+    {"name": "the café's terrace, copper, flowers west", "min": [-462.73, 12.0, -635.71], "max": [-462.33, 13.0, -630.01]},
+    {"name": "the café's terrace, copper, flowers east", "min": [-472.25, 12.0, -635.71], "max": [-471.85, 13.0, -630.01]},
+    {"name": "the lines of lamps, copper, mast", "min": [-412.58, 12.0, -688.46], "max": [-411.58, 17.5, -687.46]},
+    {"name": "the lines of lamps, copper, post 1", "min": [-409.46, 12.0, -681.41], "max": [-409.16, 15.6, -681.11]},
+    {"name": "the lines of lamps, copper, post 2", "min": [-405.53, 12.0, -685.33], "max": [-405.23, 15.6, -685.03]},
+    {"name": "the lines of lamps, copper, post 3", "min": [-405.53, 12.0, -690.88], "max": [-405.23, 15.6, -690.58]},
+    {"name": "the lines of lamps, copper, post 4", "min": [-409.46, 12.0, -694.8], "max": [-409.16, 15.6, -694.5]},
+    {"name": "the lines of lamps, copper, post 5", "min": [-415.01, 12.0, -694.8], "max": [-414.71, 15.6, -694.5]},
+    {"name": "the lines of lamps, copper, post 6", "min": [-418.93, 12.0, -690.88], "max": [-418.63, 15.6, -690.58]},
+    {"name": "the lines of lamps, copper, post 7", "min": [-418.93, 12.0, -685.33], "max": [-418.63, 15.6, -685.03]},
+    {"name": "the lines of lamps, copper, post 8", "min": [-415.01, 12.0, -681.41], "max": [-414.71, 15.6, -681.11]},
+    {"name": "the clipped garden, itself", "min": [-491.65, 12.0, -651.35], "max": [-483.75, 13.3, -645.45]},
+    {"name": "the café's terrace, copper 2, table 1", "min": [-414.93, 12.0, -647.17], "max": [-413.13, 13.1, -645.37]},
+    {"name": "the café's terrace, copper 2, table 2", "min": [-414.93, 12.0, -644.17], "max": [-413.13, 13.1, -642.37]},
+    {"name": "the café's terrace, copper 2, table 3", "min": [-414.93, 12.0, -641.17], "max": [-413.13, 13.1, -639.37]},
+    {"name": "the café's terrace, copper 2, table 4", "min": [-417.93, 12.0, -647.17], "max": [-416.13, 13.1, -645.37]},
+    {"name": "the café's terrace, copper 2, table 5", "min": [-417.93, 12.0, -644.17], "max": [-416.13, 13.1, -642.37]},
+    {"name": "the café's terrace, copper 2, table 6", "min": [-417.93, 12.0, -641.17], "max": [-416.13, 13.1, -639.37]},
+    {"name": "the café's terrace, copper 2, flowers west", "min": [-418.38, 12.0, -648.23], "max": [-412.68, 13.0, -647.83]},
+    {"name": "the café's terrace, copper 2, flowers east", "min": [-418.38, 12.0, -638.71], "max": [-412.68, 13.0, -638.31]},
+    {"name": "the poster column, copper, itself", "min": [-448.68, 12.0, -661.25], "max": [-447.28, 15.2, -659.85]},
+    {"name": "the long pool 2, itself", "min": [-430.43, 12.0, -661.82], "max": [-426.13, 13.2, -651.92]},
+    {"name": "the poster column, copper 2, itself", "min": [-470.56, 12.0, -673.95], "max": [-469.16, 15.2, -672.55]},
     // The town's own landmark (2026-12-27)
     {"name": "the stair of basins", "min": [-450.72, 12.0, -701.66], "max": [-441.92, 18.3, -692.86]},
     // The town filled out (2026-12-25)
@@ -134,6 +165,15 @@
     { "at": [-360, -700], "kind": "round", "size": 1.1 }
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the long pool", "kind": "longPool", "min": [-447.68, 12.0, -708.25], "max": [-435.68, 14.4, -703.85]},
+    {"name": "the café's terrace, copper", "kind": "cafeTerrace", "min": [-472.29, 12.0, -635.96], "max": [-462.29, 15.0, -629.76], "faces": "up"},
+    {"name": "the lines of lamps, copper", "kind": "festoon", "min": [-419.58, 12.0, -695.46], "max": [-404.58, 18.6, -680.46]},
+    {"name": "the clipped garden", "kind": "parterre", "min": [-491.7, 12.0, -651.4], "max": [-483.7, 13.6, -645.4]},
+    {"name": "the café's terrace, copper 2", "kind": "cafeTerrace", "min": [-418.63, 12.0, -648.27], "max": [-412.43, 15.0, -638.27], "faces": "left"},
+    {"name": "the poster column, copper", "kind": "posterColumn", "min": [-448.73, 12.0, -661.3], "max": [-447.23, 15.4, -659.8]},
+    {"name": "the long pool 2", "kind": "longPool", "min": [-430.48, 12.0, -661.87], "max": [-426.08, 14.4, -651.87]},
+    {"name": "the poster column, copper 2", "kind": "posterColumn", "min": [-470.61, 12.0, -674.0], "max": [-469.11, 15.4, -672.5]},
     // The town's own landmark (2026-12-27)
     {"name": "the stair of basins", "kind": "waterStair", "min": [-451.07, 12.0, -702.01], "max": [-441.57, 18.4, -692.51]},
     // The town filled out (2026-12-25)

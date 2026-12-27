@@ -156,6 +156,11 @@ internal static partial class OpenMonumentArt
             case OpenMonumentKind.GreatMushrooms: mason.GreatMushrooms(); break;
             case OpenMonumentKind.ClockTower: mason.ClockTower(StripeOf(m.Name)); break;
             case OpenMonumentKind.Headframe: mason.Headframe(); break;
+            case OpenMonumentKind.CafeTerrace: mason.CafeTerrace(StripeOf(m.Name)); break;
+            case OpenMonumentKind.Festoon: mason.Festoon(StripeOf(m.Name)); break;
+            case OpenMonumentKind.Parterre: mason.Parterre(); break;
+            case OpenMonumentKind.PosterColumn: mason.PosterColumn(StripeOf(m.Name)); break;
+            case OpenMonumentKind.LongPool: mason.LongPool(); break;
         }
         var toWorld = Matrix4x4.CreateRotationY(turn) * Matrix4x4.CreateTranslation((x0 + x1) / 2f, footY, (z0 + z1) / 2f);
         into.Append(mason.Mesh, toWorld);
@@ -488,11 +493,45 @@ internal static partial class OpenMonumentArt
             Hip(-centreW, centreW, bodyFront - 6f, bodyFront - 1f, centreH + 0.8f, 3.2f);
         }
 
-        /// <summary>A rosette of darker granite laid in the paving: a flat disc 3 cm over the ground.</summary>
+        /// <summary>
+        /// A rosette of granite laid in the paving, 3 cm over the ground: sixteen rays, two rings of flags, a rim and a
+        /// star in its middle, each a shape of its own (2026-12-27), so no edge of it is a stair of texels however near.
+        /// </summary>
         public void Rosette()
         {
             float r = MathF.Min(w, d) / 2f;
-            Disc(0, 0, r, 0.03f, 32, RosetteArt(), White);
+            Art flag = Slab(Hue(222, 216, 206));
+            Color granite = Hue(196, 186, 176), light = Hue(255, 250, 238), dark = Hue(132, 122, 118), red = Hue(186, 118, 100);
+            void Ring(float r0, float r1, float y, int sides, Func<int, Color> tint, float gap = 0f)
+            {
+                for (int i = 0; i < sides; i++)
+                    for (int k = 0; k < 4; k++)
+                    {
+                        float a0 = MathF.Tau * (i + gap + (1f - 2f * gap) * k / 4f) / sides, a1 = MathF.Tau * (i + gap + (1f - 2f * gap) * (k + 1) / 4f) / sides;
+                        Vector3 P(float a, float q) => new(MathF.Sin(a) * q, y, MathF.Cos(a) * q);
+                        QPart(P(a0, r1), P(a1, r1), P(a1, r0), P(a0, r0), flag, k / 4f, (k + 1) / 4f, 0f, 1f, tint(i), Vector3.UnitY);
+                    }
+            }
+            Ring(0.01f, r, 0.022f, 24, _ => dark);
+            Ring(r * 0.93f, r * 0.985f, 0.03f, 48, i => i % 2 == 0 ? red : granite, 0.03f);
+            Ring(r * 0.86f, r * 0.92f, 0.03f, 32, _ => light, 0.02f);
+            Ring(r * 0.545f, r * 0.85f, 0.03f, 32, i => i % 2 == 0 ? granite : light, 0.022f);
+            Ring(r * 0.23f, r * 0.535f, 0.03f, 16, i => i % 2 == 0 ? light : granite, 0.02f);
+            Ring(r * 0.18f, r * 0.222f, 0.03f, 16, _ => red, 0.02f);
+            // The star: eight points over the middle, each of a lit half and a shaded one
+            for (int i = 0; i < 8; i++)
+            {
+                float a = MathF.Tau * i / 8, half = MathF.Tau / 16, far = r * (i % 2 == 0 ? 0.5f : 0.36f), near = r * 0.13f;
+                Vector3 c = new(0, 0.038f, 0), tip = new(MathF.Sin(a) * far, 0.038f, MathF.Cos(a) * far);
+                Vector2 uv = new(flag.X + flag.Width / 2f, flag.Y + flag.Height / 2f);
+                foreach (float s in new[] { -1f, 1f })
+                {
+                    Vector3 q = new(MathF.Sin(a + half * s) * near, 0.038f, MathF.Cos(a + half * s) * near);
+                    var tint = s < 0 ? red : light;
+                    if (s < 0) Mesh.Tri(c, q, tip, uv, uv, uv, Vector3.UnitY, Vector3.UnitY, Vector3.UnitY, tint, tint, tint);
+                    else Mesh.Tri(c, tip, q, uv, uv, uv, Vector3.UnitY, Vector3.UnitY, Vector3.UnitY, tint, tint, tint);
+                }
+            }
         }
 
         /// <summary>A kiosk (a bandstand): a stone platform, slim iron columns, a railing and a patina cone.</summary>
@@ -1052,31 +1091,6 @@ internal static partial class OpenMonumentArt
                 c.Rect(x, y, 2, 2, col);
                 c.Set(x, y, PixelCanvas.Light1(col, 0.4f));
             }
-        });
-
-        private Art RosetteArt() => kit.Face("mon.rosette", 128, 128, c =>
-        {
-            var granite = new Color(170, 164, 156, 255);
-            var dark = new Color(132, 124, 118, 255);
-            var light = new Color(214, 206, 188, 255);
-            for (int y = 0; y < 128; y++)
-                for (int x = 0; x < 128; x++)
-                {
-                    float dx = x - 63.5f, dy = y - 63.5f, dist = MathF.Sqrt(dx * dx + dy * dy) / 63.5f;
-                    if (dist > 1f) continue;
-                    float ang = MathF.Atan2(dy, dx);
-                    int ray = (int)MathF.Floor((ang + MathF.PI) / MathF.Tau * 16);
-                    Color col;
-                    if (dist > 0.92f) col = dark;
-                    else if (dist > 0.86f) col = light;
-                    else if (dist < 0.16f) col = dark;
-                    else if (dist < 0.2f) col = light;
-                    else col = ray % 2 == 0 ? granite : light;
-                    // Joints between the flags: rings and every ray
-                    float rayFrac = (ang + MathF.PI) / MathF.Tau * 16 - ray;
-                    if (dist is > 0.2f and < 0.86f && (rayFrac < 0.04f || MathF.Abs(dist - 0.53f) < 0.012f)) col = dark;
-                    c.SetRaw(x, y, col);
-                }
         });
 
         private Art RailingArt() => kit.Face("mon.railing", 32, 16, c =>

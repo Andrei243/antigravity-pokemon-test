@@ -182,6 +182,9 @@ if want("body"):
     # The head: a skull, the face's egg, a small nose, the ears; the neck on its own bone
     pp.add("skull", SKULL, P, "head")
     pp.add("neck", BODY.solid((HIGH > NECKF - 0.035 * SZ) & (HIGH < CHIN + 0.004 * SZ) & (np.abs(BODY.V[:, 0]) < 0.095 * SZ * max(G, 1)) & (BODY.V[:, 2] < H[2] + 0.12 * R)), P, "neck")
+    # (drawn in at its foot, so it goes down inside whatever is worn: at its full width it came out through a coat behind)
+    nk = pp.k.parts[-1]; nv = nk["V"]; low = np.clip((NECKF + 0.05 * SZ - nv[:, 2]) / (0.035 * SZ), 0, 1); near = 1 - 0.17 * low
+    nv[:, 0] *= near; mid = -(-0.026 * SZ + FWD * 0.3); nv[:, 1] = mid + (nv[:, 1] - mid) * near
     pp.add("neckfill", T([(0, NECKF - 0.03 * SZ, -0.026 * SZ + FWD * 0.3), H0 + (0, -0.4 * R0, -0.32 * R0)], [0.04 * G * SZ, 0.034 * G * SZ]), P, "neck")      # (well inside the neck: level with its skin the two left pinholes that showed as ink)
     piece("body.head", "skin", voxel=0.0042, smooth=2, wband=0.03)
 
@@ -772,10 +775,18 @@ if want("bag"):
     piece("bag.Tote", "bag")
 if want("extra"):
     NK = V((0, NECKF + 0.02 * SZ, -0.02 * SZ + FWD * 0.3))
-    pp.add("wrap", torus(NK, 0.058 * G * SZ, 0.03 * SZ, sx=1.1, seg=20), P, "neck", fuse=False)
-    pp.add("wrap2", torus(NK + (0.004 * SZ, 0.021 * SZ, 0.002 * SZ), 0.052 * G * SZ, 0.022 * SZ, pitch=0.12, roll=0.14, sx=1.1, seg=24), P * 0.7 + SHADE * 0.3, "neck", fuse=False)
+    back_ = V((0, 0.007 * SZ, -0.010 * SZ - FWD * 0.28)); wide_ = 0.058 * G * SZ + FWD * 0.12       # (a little up and back: at the nape a jumper's collar stood over it)
+    pp.add("wrap", torus(NK + back_, wide_ + 0.004 * SZ, 0.03 * SZ, sx=1.06, seg=24), P, "neck", fuse=False)
+    pp.add("wrap2", torus(NK + back_ * 0.8 + (0.004 * SZ, 0.021 * SZ, 0.002 * SZ), wide_ - 0.005 * SZ, 0.022 * SZ, pitch=0.12, roll=0.14, sx=1.1, seg=24), P * 0.7 + SHADE * 0.3, "neck", fuse=False)
     out_ = CD + OFF + (0.05 if CURVED else 0.024) * SZ
-    pp.add("tail", strip([NK + (0.035 * SZ, 0.004 * SZ, CD * 0.55), (0.044 * SZ, SHY - 0.06 * SZ, out_), (0.043 * SZ, CHESTM - 0.03 * SZ, out_ + 0.004 * SZ), (0.047 * SZ, CHESTM - 0.1 * SZ, out_)], [x * SZ for x in (0.02, 0.027, 0.03, 0.032)], 0.014 * SZ), P, "chest", fuse=False)
+    # (its tail through a curve of a dozen points: with four it hung in two straight boards)
+    tl = [V(q) for q in (NK + (0.026 * SZ, 0.012 * SZ, CD * 0.3), NK + (0.035 * SZ, 0.004 * SZ, CD * 0.55), (0.044 * SZ, SHY - 0.06 * SZ, out_), (0.043 * SZ, CHESTM - 0.03 * SZ, out_ + 0.004 * SZ), (0.047 * SZ, CHESTM - 0.1 * SZ, out_), (0.049 * SZ, CHESTM - 0.16 * SZ, out_ - 0.004 * SZ))]
+    tw = (0.018, 0.02, 0.027, 0.03, 0.032, 0.033); fall, broad = [], []
+    for i_ in range(1, 4):
+        for u_ in np.linspace(0, 1, 5)[: 5 if i_ == 3 else 4]:
+            a_, b_, c_, d_ = tl[i_ - 1: i_ + 3]
+            fall.append(0.5 * (2 * b_ + (c_ - a_) * u_ + (2 * a_ - 5 * b_ + 4 * c_ - d_) * u_ ** 2 + (3 * b_ - a_ - 3 * c_ + d_) * u_ ** 3)); broad.append(lerp(tw[i_], tw[i_ + 1], u_) * SZ)
+    pp.add("tail", strip(fall, broad, 0.014 * SZ), P, "chest", fuse=False)
     for i in range(4): x = (0.047 - 0.022 + i * 0.0147) * SZ; pp.add(f"tassel{i}", T([(x, CHESTM - 0.096 * SZ, out_), (x, CHESTM - 0.124 * SZ, out_ - 0.002 * SZ)], [0.006 * SZ, 0.0042 * SZ], seg=6), SHADE, "chest", fuse=False)
     piece("extra.Scarf", "accent")
     neckline(P, h=0.012, t=0.0085, up=0.004, wide=0.074)

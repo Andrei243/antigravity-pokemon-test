@@ -5,6 +5,9 @@ What changes from one release to the next, for players. Every session's close-ou
 ## [Unreleased]
 
 - In Galar, Paldea and Carpathia the mouse turns the camera all the time, with no button held and no arrow on the picture. You can look up at towers and mountains, the wheel brings the camera nearer or farther, the left button talks and picks things up, the right opens the menu, and a controller's right stick turns the camera too. OPTIONS, CONTROLS has the speed.
+- The squares of Paldea's, Galar's and Carpathia's towns are full of life: café terraces with parasols and people at the tables, strings of lights and pennants between posts, clipped gardens, columns of posters, long pools with fountains, and flowers round every tree. Voioasa's square has a great compass star of red and pale granite, and Ochișoara's is paved.
+- People's combed-back hair falls in fine locks, sideburns come to a point, collars sit properly at the neck and scarves hang softly.
+- Blocks of flats have shops with striped awnings along the street, and chimneys, water tanks, pergolas and washing on their roofs.
 - Elbows and knees bend like real ones, in every region: arms no longer fold flat, and walkers and runners swing their arms close to their sides.
 - Towns in Paldea, Galar and Carpathia each have a landmark of their own: Cortondo's giant olive, Artazon's glass sunflower, Levincia's tower of lights, Motostoke's gear tower, Ballonlea's great mushrooms, belfries, clock towers, a mine's headframe and more, many of them lit at night.
 - People sit on the benches and chat, sellers stand behind their market stalls, shoppers choose, and visitors look up at the landmarks.

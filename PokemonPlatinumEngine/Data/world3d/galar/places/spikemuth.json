@@ -17,6 +17,9 @@
     }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the poster column, slate, itself", "min": [-136.33, 26.0, -1466.24], "max": [-134.93, 29.2, -1464.84]},
+    {"name": "the poster column, red 2, itself", "min": [-136.65, 26.0, -1485.76], "max": [-135.25, 29.2, -1484.36]},
     // The town filled out (2026-12-25)
     {"name": "a tenement of the town, 1", "min": [-133.5, 25.5, -1493.0], "max": [-118.5, 38.0, -1481.0], "building": {"kind": "apartments", "town": "brick", "storeys": 3}},
     {"name": "the records shop of the town, 2", "min": [-150.5, 25.5, -1498.0], "max": [-137.5, 35.0, -1488.0], "building": {"kind": "shop", "town": "brick", "storeys": 2, "sign": "RECORDS"}},
@@ -67,6 +70,9 @@
     }
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the poster column, slate", "kind": "posterColumn", "min": [-136.38, 26.0, -1466.29], "max": [-134.88, 29.4, -1464.79]},
+    {"name": "the poster column, red 2", "kind": "posterColumn", "min": [-136.7, 26.0, -1485.81], "max": [-135.2, 29.4, -1484.31]},
     // The town filled out (2026-12-25)
     {"name": "a stall 1", "kind": "marketStall", "min": [-116.88, 26.0, -1492.92], "max": [-112.78, 29.0, -1489.72], "faces": "up"},
     {"name": "a lamp 2", "kind": "lamp", "min": [-119.95, 26.0, -1472.53], "max": [-119.15, 30.6, -1471.73]},

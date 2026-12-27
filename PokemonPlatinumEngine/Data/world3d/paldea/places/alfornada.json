@@ -32,6 +32,21 @@
     }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the café's terrace, red, table 1", "min": [-632.06, 12.0, -313.11], "max": [-630.26, 13.1, -311.31]},
+    {"name": "the café's terrace, red, table 2", "min": [-632.06, 12.0, -316.11], "max": [-630.26, 13.1, -314.31]},
+    {"name": "the café's terrace, red, flowers west", "min": [-632.51, 12.0, -310.65], "max": [-629.81, 13.0, -310.25]},
+    {"name": "the café's terrace, red, flowers east", "min": [-632.51, 12.0, -317.17], "max": [-629.81, 13.0, -316.77]},
+    {"name": "the clipped garden, itself", "min": [-631.2, 12.0, -336.31], "max": [-626.3, 13.3, -331.41]},
+    {"name": "the lines of lamps, red, mast", "min": [-591.76, 12.0, -285.14], "max": [-590.76, 17.5, -284.14]},
+    {"name": "the lines of lamps, red, post 1", "min": [-589.21, 12.0, -279.48], "max": [-588.91, 15.6, -279.18]},
+    {"name": "the lines of lamps, red, post 2", "min": [-586.1, 12.0, -282.59], "max": [-585.8, 15.6, -282.29]},
+    {"name": "the lines of lamps, red, post 3", "min": [-586.1, 12.0, -286.99], "max": [-585.8, 15.6, -286.69]},
+    {"name": "the lines of lamps, red, post 4", "min": [-589.21, 12.0, -290.1], "max": [-588.91, 15.6, -289.8]},
+    {"name": "the lines of lamps, red, post 5", "min": [-593.61, 12.0, -290.1], "max": [-593.31, 15.6, -289.8]},
+    {"name": "the lines of lamps, red, post 6", "min": [-596.73, 12.0, -286.99], "max": [-596.43, 15.6, -286.69]},
+    {"name": "the lines of lamps, red, post 7", "min": [-596.73, 12.0, -282.59], "max": [-596.43, 15.6, -282.29]},
+    {"name": "the lines of lamps, red, post 8", "min": [-593.61, 12.0, -279.48], "max": [-593.31, 15.6, -279.18]},
     // The town's own landmark (2026-12-27)
     {"name": "the bottle kiln", "min": [-615.17, 12.0, -359.57], "max": [-609.47, 22.4, -353.87]},
     // Along the road and in the yards (2026-12-26)
@@ -157,6 +172,10 @@
     {"name": "fall_8", "kind": "Waterfall", "at": [-566, 11.82, -322], "size": 1.12}
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the café's terrace, red", "kind": "cafeTerrace", "min": [-632.76, 12.0, -317.21], "max": [-629.56, 15.0, -310.21], "faces": "right"},
+    {"name": "the clipped garden", "kind": "parterre", "min": [-631.25, 12.0, -336.36], "max": [-626.25, 13.6, -331.36]},
+    {"name": "the lines of lamps, red", "kind": "festoon", "min": [-597.26, 12.0, -290.64], "max": [-585.26, 18.6, -278.64]},
     // The town's own landmark (2026-12-27)
     {"name": "the bottle kiln", "kind": "bottleKiln", "min": [-615.52, 12.0, -359.92], "max": [-609.12, 22.5, -353.52]},
     // Along the road and in the yards (2026-12-26)

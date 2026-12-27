@@ -44,6 +44,12 @@
     { "name": "hop_waits", "box": { "min": [-8, 0, -122], "max": [8, 5, -116.5] }, "script": "HopWaits", "var": "VAR_GALAR_STORY", "value": 6 }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the café's terrace, red, table 1", "min": [-15.28, 1.6, -173.94], "max": [-13.48, 2.7, -172.14]},
+    {"name": "the café's terrace, red, table 2", "min": [-15.28, 1.6, -170.94], "max": [-13.48, 2.7, -169.14]},
+    {"name": "the café's terrace, red, flowers west", "min": [-15.73, 1.6, -175.0], "max": [-13.03, 2.6, -174.6]},
+    {"name": "the café's terrace, red, flowers east", "min": [-15.73, 1.6, -168.48], "max": [-13.03, 2.6, -168.08]},
+    {"name": "the clipped garden, itself", "min": [-23.86, 1.61, -181.33], "max": [-17.96, 2.91, -176.43]},
     // The town's own landmark (2026-12-27)
     {"name": "the market cross", "min": [-26.51, 1.65, -173.38], "max": [-20.21, 11.55, -167.08]},
     { "name": "the station", "min": [-48, 1, -178], "max": [-30, 7, -168], "building": { "kind": "terminal", "town": "galar", "sign": "STATION" } },
@@ -80,6 +86,9 @@
     { "name": "the bench by the flower bed", "min": [-47.8, 1.8, -161], "max": [-47.2, 2.8, -159] }
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the café's terrace, red", "kind": "cafeTerrace", "min": [-15.98, 1.6, -175.04], "max": [-12.78, 4.6, -168.04], "faces": "left"},
+    {"name": "the clipped garden", "kind": "parterre", "min": [-23.91, 1.61, -181.38], "max": [-17.91, 3.21, -176.38]},
     // The town's own landmark (2026-12-27)
     {"name": "the market cross", "kind": "marketCross", "min": [-26.86, 1.65, -173.73], "max": [-19.86, 11.65, -166.73]},
     // The station square (style guide, "Monuments", "Town pieces")

@@ -61,6 +61,32 @@
     { "name": "galar_mine_2_shut_south", "box": { "min": [102, 14, -684], "max": [107.5, 20, -676] }, "script": "MineTwoShut" }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, copper, mast", "min": [-44.97, 16.0, -645.85], "max": [-43.97, 21.5, -644.85]},
+    {"name": "the lines of lamps, copper, post 1", "min": [-42.23, 16.0, -639.73], "max": [-41.93, 19.6, -639.43]},
+    {"name": "the lines of lamps, copper, post 2", "min": [-38.85, 16.0, -643.11], "max": [-38.55, 19.6, -642.81]},
+    {"name": "the lines of lamps, copper, post 3", "min": [-38.85, 16.0, -647.89], "max": [-38.55, 19.6, -647.59]},
+    {"name": "the lines of lamps, copper, post 4", "min": [-42.23, 16.0, -651.27], "max": [-41.93, 19.6, -650.97]},
+    {"name": "the lines of lamps, copper, post 5", "min": [-47.01, 16.0, -651.27], "max": [-46.71, 19.6, -650.97]},
+    {"name": "the lines of lamps, copper, post 6", "min": [-50.39, 16.0, -647.89], "max": [-50.09, 19.6, -647.59]},
+    {"name": "the lines of lamps, copper, post 7", "min": [-50.39, 16.0, -643.11], "max": [-50.09, 19.6, -642.81]},
+    {"name": "the lines of lamps, copper, post 8", "min": [-47.01, 16.0, -639.73], "max": [-46.71, 19.6, -639.43]},
+    {"name": "the café's terrace, copper, table 1", "min": [-17.64, 16.0, -663.91], "max": [-15.84, 17.1, -662.11]},
+    {"name": "the café's terrace, copper, table 2", "min": [-17.64, 16.0, -666.91], "max": [-15.84, 17.1, -665.11]},
+    {"name": "the café's terrace, copper, table 3", "min": [-17.64, 16.0, -669.91], "max": [-15.84, 17.1, -668.11]},
+    {"name": "the café's terrace, copper, table 4", "min": [-14.64, 16.0, -663.91], "max": [-12.84, 17.1, -662.11]},
+    {"name": "the café's terrace, copper, table 5", "min": [-14.64, 16.0, -666.91], "max": [-12.84, 17.1, -665.11]},
+    {"name": "the café's terrace, copper, table 6", "min": [-14.64, 16.0, -669.91], "max": [-12.84, 17.1, -668.11]},
+    {"name": "the café's terrace, copper, flowers west", "min": [-18.09, 16.0, -661.45], "max": [-12.39, 17.0, -661.05]},
+    {"name": "the café's terrace, copper, flowers east", "min": [-18.09, 16.0, -670.97], "max": [-12.39, 17.0, -670.57]},
+    {"name": "the clipped garden, itself", "min": [8.3, 16.0, -673.82], "max": [16.2, 17.3, -667.92]},
+    {"name": "the poster column, copper, itself", "min": [-6.07, 16.0, -680.03], "max": [-4.67, 19.2, -678.63]},
+    {"name": "the clipped garden 2, itself", "min": [-47.33, 16.0, -678.12], "max": [-39.43, 17.3, -672.22]},
+    {"name": "the café's terrace, copper 2, table 1", "min": [-14.6, 16.0, -705.14], "max": [-12.8, 17.1, -703.34]},
+    {"name": "the café's terrace, copper 2, table 2", "min": [-11.6, 16.0, -705.14], "max": [-9.8, 17.1, -703.34]},
+    {"name": "the café's terrace, copper 2, flowers west", "min": [-15.66, 16.0, -705.59], "max": [-15.26, 17.0, -702.89]},
+    {"name": "the café's terrace, copper 2, flowers east", "min": [-9.14, 16.0, -705.59], "max": [-8.74, 17.0, -702.89]},
+    {"name": "the poster column, copper 2, itself", "min": [11.11, 16.0, -664.45], "max": [12.51, 19.2, -663.05]},
     // The town's own landmark (2026-12-27)
     {"name": "the gear tower", "min": [48.18, 16.0, -661.13], "max": [54.98, 36.9, -654.33]},
     // The town filled out (2026-12-25)
@@ -180,6 +206,14 @@
     {"name": "fall_2", "kind": "Waterfall", "at": [-104, 15.82, -702], "size": 1.09}
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, copper", "kind": "festoon", "min": [-50.97, 16.0, -651.85], "max": [-37.97, 22.6, -638.85]},
+    {"name": "the café's terrace, copper", "kind": "cafeTerrace", "min": [-18.34, 16.0, -671.01], "max": [-12.14, 19.0, -661.01], "faces": "right"},
+    {"name": "the clipped garden", "kind": "parterre", "min": [8.25, 16.0, -673.87], "max": [16.25, 17.6, -667.87]},
+    {"name": "the poster column, copper", "kind": "posterColumn", "min": [-6.12, 16.0, -680.08], "max": [-4.62, 19.4, -678.58]},
+    {"name": "the clipped garden 2", "kind": "parterre", "min": [-47.38, 16.0, -678.17], "max": [-39.38, 17.6, -672.17]},
+    {"name": "the café's terrace, copper 2", "kind": "cafeTerrace", "min": [-15.7, 16.0, -705.84], "max": [-8.7, 19.0, -702.64]},
+    {"name": "the poster column, copper 2", "kind": "posterColumn", "min": [11.06, 16.0, -664.5], "max": [12.56, 19.4, -663.0]},
     // The town's own landmark (2026-12-27)
     {"name": "the gear tower", "kind": "gearTower", "min": [47.83, 16.0, -661.48], "max": [55.33, 37.0, -653.98]},
     // The town filled out (2026-12-25)

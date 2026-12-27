@@ -41,6 +41,21 @@
     }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, copper, mast", "min": [235.52, 34.0, -44.89], "max": [236.52, 39.5, -43.89]},
+    {"name": "the lines of lamps, copper, post 1", "min": [238.26, 34.0, -38.76], "max": [238.56, 37.6, -38.46]},
+    {"name": "the lines of lamps, copper, post 2", "min": [241.64, 34.0, -42.15], "max": [241.94, 37.6, -41.85]},
+    {"name": "the lines of lamps, copper, post 3", "min": [241.64, 34.0, -46.93], "max": [241.94, 37.6, -46.63]},
+    {"name": "the lines of lamps, copper, post 4", "min": [238.26, 34.0, -50.31], "max": [238.56, 37.6, -50.01]},
+    {"name": "the lines of lamps, copper, post 5", "min": [233.47, 34.0, -50.31], "max": [233.77, 37.6, -50.01]},
+    {"name": "the lines of lamps, copper, post 6", "min": [230.09, 34.0, -46.93], "max": [230.39, 37.6, -46.63]},
+    {"name": "the lines of lamps, copper, post 7", "min": [230.09, 34.0, -42.15], "max": [230.39, 37.6, -41.85]},
+    {"name": "the lines of lamps, copper, post 8", "min": [233.47, 34.0, -38.76], "max": [233.77, 37.6, -38.46]},
+    {"name": "the café's terrace, copper, table 1", "min": [217.98, 34.0, -44.14], "max": [219.78, 35.1, -42.34]},
+    {"name": "the café's terrace, copper, table 2", "min": [217.98, 34.0, -41.14], "max": [219.78, 35.1, -39.34]},
+    {"name": "the café's terrace, copper, flowers west", "min": [217.53, 34.0, -45.2], "max": [220.23, 35.0, -44.8]},
+    {"name": "the café's terrace, copper, flowers east", "min": [217.53, 34.0, -38.68], "max": [220.23, 35.0, -38.28]},
+    {"name": "the poster column, copper, itself", "min": [206.86, 34.0, -33.14], "max": [208.26, 37.2, -31.74]},
     // The town's own landmark (2026-12-27)
     {"name": "the clock tower, copper", "min": [213.02, 34.0, -52.79], "max": [218.72, 59.9, -47.09]},
     // Along the road and in the yards (2026-12-26)
@@ -129,6 +144,10 @@
     { "name": "the orchard west of the village", "polygon": [[80, -40], [130, -40], [130, 40], [80, 40]], "spacing": 6, "fill": 0.6, "pines": 0, "seed": 2007 }
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the lines of lamps, copper", "kind": "festoon", "min": [229.52, 34.0, -50.89], "max": [242.52, 40.6, -37.89]},
+    {"name": "the café's terrace, copper", "kind": "cafeTerrace", "min": [217.28, 34.0, -45.24], "max": [220.48, 37.0, -38.24], "faces": "left"},
+    {"name": "the poster column, copper", "kind": "posterColumn", "min": [206.81, 34.0, -33.19], "max": [208.31, 37.4, -31.69]},
     // The town's own landmark (2026-12-27)
     {"name": "the clock tower, copper", "kind": "clockTower", "min": [212.67, 34.0, -53.14], "max": [219.07, 60.0, -46.74]},
     // Along the road and in the yards (2026-12-26)

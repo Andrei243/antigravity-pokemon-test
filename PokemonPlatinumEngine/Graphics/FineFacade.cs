@@ -375,7 +375,7 @@ internal sealed class FineFacade
                 Frame(x0, x1, y0, y1, back, 1.6f, frame, Half, None);
                 Box(x0 - 2f, x0, y0 - 2.5f, y1, 0f, 1.1f, trim, lids: false);
                 Box(x1, x1 + 2f, y0 - 2.5f, y1, 0f, 1.1f, trim, lids: false);
-                if (kit.FineAwnings && h - y1 < 26f && p.Light == ArtSheet.PublicLight) Awning(x0 - 2f, x1 + 2f, y0 - 2f);
+                if ((kit.FineAwnings || p.Rich) && h - y1 < 26f && p.Light == ArtSheet.PublicLight) Awning(x0 - 2f, x1 + 2f, y0 - 2f);
                 else Box(x0 - 2.6f, x1 + 2.6f, y0 - 2.5f, y0, 0f, 1.7f, trim);
                 break;
             case ReliefKind.Ribbon:

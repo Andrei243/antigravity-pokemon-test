@@ -55,7 +55,8 @@ class Hair:
             # (let down under the skin over a little way, so the hairline is the smooth line where it goes in, not a row of steps)
             q = np.clip(az / wide, 0, 1.6); low = -0.25; up = np.clip((el - low) / (hairline - low), 0, 3); face = np.where(el > low, (1 - (np.clip(az / wide, 0, 3) ** 2.5 + up ** 2.5) ** 0.4) * 0.6, (wide - az) * 1.0)
             # its lower edge: a sideburn before the ear, up over the ear, down behind it to the nape
-            under = np.interp(az, [0, 1.26, 1.42, 1.78, 2.05, math.pi], [ear - 0.34, ear - 0.30, ear + 0.02, ear + 0.02, ear - 0.32, nape]) - el
+            # (the sideburn runs down to a point: cut straight across, 2026-12-27, it was a flap)
+            under = np.interp(az, [0, 0.96, 1.08, 1.21, 1.30, 1.44, 1.78, 2.05, math.pi], [ear + 0.12, ear + 0.08, ear - 0.10, ear - 0.36, ear - 0.24, ear + 0.02, ear + 0.02, ear - 0.32, nape]) - el
             away = np.maximum(np.maximum(face, under), el - top); t = np.clip(away / 0.10 + 0.25, 0, 1)
             return Vb * (1 - 0.28 * t * t * (3 - 2 * t))[:, None]
         s.pp.add("cap", E(s.C, (s.R * k * s.slim, s.R * k * 0.97, s.R * k * s.deep), deform=deform, sub=5), P * 0.45 + SHADE * 0.55, "head", fuse=False)
@@ -142,14 +143,15 @@ def make(cut, pp, H, R, hatted, neck, ink, deep=1.0, long=1.0, slim=1.0):
         # Combed back off a high brow: the clumps start at the hairline and run back over the head
         s.cap(1.02, hairline=0.6, wide=0.78)
         rows = ((0.0, 0.74, 3.14, 0.62), (0.34, 0.72, 2.75, 0.55), (0.7, 0.6, 2.35, 0.36), (1.02, 0.36, 2.1, 0.08), (1.22, 0.08, 1.95, -0.26), (1.3, -0.2, 1.8, -0.52))
-        # Broad locks that lie over one another like a combed head's, no two alike, with a few fine ones let loose on them
-        for k, (at, w, up, sh) in enumerate(((5.0, 0.24, 0.0, 0.12), (3.9, 0.32, 0.0, 0.0), (2.85, 0.33, 0.03, 0.08), (1.9, 0.33, 0.02, 0.0), (0.95, 0.33, 0.05, 0.06), (0.0, 0.26, 0.07, 0.0),
-                                             (2.4, 0.08, 0.08, 0.0), (0.5, 0.075, 0.11, 0.1))):
+        # Locks that lie over one another like a combed head's, no two alike in breadth, height or length, with a few fine ones
+        # let loose on them (2026-12-27: thirteen a side; of six broad ones each read as a plate)
+        locks = [(5.0 - 5.0 * k / 12, 0.155 + 0.05 * ((k * 7) % 5) / 4, 0.026 * ((k * 5) % 4) / 3 + (0.03 if k > 9 else 0), 0.13 * ((k * 3) % 4) / 3) for k in range(13)]
+        for k, (at, w, up, sh) in enumerate(locks + [(2.4, 0.06, 0.07, 0.0), (0.7, 0.055, 0.09, 0.08), (3.5, 0.055, 0.05, 0.1)]):
             i = min(int(at), len(rows) - 2); q = at - i; az, el0, ea, ee = (np.array(rows[i]) * (1 - q) + np.array(rows[i + 1]) * q)
             for sd in ((1, -1) if az > 0.02 else (1,)):
                 if hatted and el0 > 0.5: continue
-                g = (0.5 if k % 2 else -0.4) * sd
-                s.over((ea * sd + 0.05 * g, ee + 0.06 * g), w * (1.22 + 0.12 * g), t=0.015 if w > 0.1 else 0.012, start=(az * sd, el0 - 0.03 + 0.03 * g), lift=(0.13 if az < 0.8 else 0.06) + up * 0.6, base=1.03, flick=0.05, root=0.22, fat=0.42, run=1.3, shade=sh, sink=0.07)
+                g = (((k * 11 + (3 if sd > 0 else 8)) % 13) / 12 - 0.5)
+                s.over(((ea - 0.10 * abs(g)) * sd, ee + 0.24 * g), w * (1.2 + 0.2 * g), t=0.0115 if w > 0.1 else 0.009, start=(az * sd, el0 - 0.03 + 0.05 * g), lift=(0.105 if az < 0.8 else 0.05) + up, base=1.03, flick=0.03, root=0.3, fat=0.5, run=1.15, shade=sh, sink=0.07)
         s.mass([(1.7, -0.36), (2.2, -0.5), (2.7, -0.58), (3.14, -0.56)], shade=0.45, start=None, flick=0.04, lift=0.03)
         if cut == "Bun":
             back = unit(0, -0.12, -1) if hatted else unit(0, 0.56, -0.83); K = H + back * R * 1.22; side = V((1, 0, 0)); uu = np.cross(back, side)

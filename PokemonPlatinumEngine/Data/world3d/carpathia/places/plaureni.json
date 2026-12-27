@@ -18,6 +18,20 @@
     }
   ],
   "solids": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the café's terrace, blue, table 1", "min": [1332.13, 1.2, 550.59], "max": [1333.93, 2.3, 552.39]},
+    {"name": "the café's terrace, blue, table 2", "min": [1335.13, 1.2, 550.59], "max": [1336.93, 2.3, 552.39]},
+    {"name": "the café's terrace, blue, flowers west", "min": [1331.07, 1.2, 550.14], "max": [1331.47, 2.2, 552.84]},
+    {"name": "the café's terrace, blue, flowers east", "min": [1337.59, 1.2, 550.14], "max": [1337.99, 2.2, 552.84]},
+    {"name": "the lines of lamps, blue, mast", "min": [1347.6, 1.2, 546.43], "max": [1348.6, 6.7, 547.43]},
+    {"name": "the lines of lamps, blue, post 1", "min": [1350.15, 1.2, 552.09], "max": [1350.45, 4.8, 552.39]},
+    {"name": "the lines of lamps, blue, post 2", "min": [1353.26, 1.2, 548.98], "max": [1353.56, 4.8, 549.28]},
+    {"name": "the lines of lamps, blue, post 3", "min": [1353.26, 1.2, 544.58], "max": [1353.56, 4.8, 544.88]},
+    {"name": "the lines of lamps, blue, post 4", "min": [1350.15, 1.2, 541.47], "max": [1350.45, 4.8, 541.77]},
+    {"name": "the lines of lamps, blue, post 5", "min": [1345.74, 1.2, 541.47], "max": [1346.04, 4.8, 541.77]},
+    {"name": "the lines of lamps, blue, post 6", "min": [1342.63, 1.2, 544.58], "max": [1342.93, 4.8, 544.88]},
+    {"name": "the lines of lamps, blue, post 7", "min": [1342.63, 1.2, 548.98], "max": [1342.93, 4.8, 549.28]},
+    {"name": "the lines of lamps, blue, post 8", "min": [1345.74, 1.2, 552.09], "max": [1346.04, 4.8, 552.39]},
     // The town's own landmark (2026-12-27)
     {"name": "the old anchor", "min": [1317.24, 1.22, 596.76], "max": [1320.54, 6.12, 598.46]},
     // Along the road and in the yards (2026-12-26)
@@ -114,6 +128,9 @@
     { "at": [1300, 528], "kind": "round", "size": 0.8 }
   ],
   "monuments": [
+    // The square filled (2026-12-27; style guide, "Squares")
+    {"name": "the café's terrace, blue", "kind": "cafeTerrace", "min": [1331.03, 1.2, 549.89], "max": [1338.03, 4.2, 553.09]},
+    {"name": "the lines of lamps, blue", "kind": "festoon", "min": [1342.1, 1.2, 540.93], "max": [1354.1, 7.8, 552.93]},
     // The town's own landmark (2026-12-27)
     {"name": "the old anchor", "kind": "anchorStone", "min": [1316.89, 1.22, 596.41], "max": [1320.89, 6.22, 598.81]},
     // Along the road and in the yards (2026-12-26)

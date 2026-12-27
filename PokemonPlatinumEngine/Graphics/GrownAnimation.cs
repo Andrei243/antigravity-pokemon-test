@@ -420,11 +420,11 @@ internal static class GrownAnimation
         pose.Turn(HumanBones.Chest, 0.06f, -0.1f * sway);
         pose.Turn(HumanBones.Neck, -0.1f);
         pose.Turn(HumanBones.Head, -0.2f);
-        // The arms swing across the body, against the pushing leg; the elbows a little bent
-        pose.Turn(HumanBones.UpperArmL, -0.45f * sway, 0f, -0.1f + 0.15f * MathF.Max(0f, sway));
-        pose.Turn(HumanBones.UpperArmR, 0.45f * sway, 0f, 0.1f - 0.15f * MathF.Max(0f, -sway));
-        pose.Turn(HumanBones.ForeArmL, -0.35f);
-        pose.Turn(HumanBones.ForeArmR, -0.35f);
+        // The arms swing against the pushing leg, the one in front folded and brought before the chest, the one behind longer
+        // (a stride's own arms, SwingArm: until 2026-12-27 each forearm was folded about the body's width and stood out to the side)
+        float aheadL = MathF.Max(0f, sway), aheadR = MathF.Max(0f, -sway);
+        SwingArm(sk, pose, true, 0.14f - 0.58f * sway, 0.18f, 0.55f + 0.6f * aheadL, 0.06f + 0.34f * aheadL, 0.1f);
+        SwingArm(sk, pose, false, 0.14f + 0.58f * sway, 0.18f, 0.55f + 0.6f * aheadR, 0.06f + 0.34f * aheadR, 0.1f);
         // What follows through: the coat and the hair streaming back, the skirt and the bag with the sway
         pose.Turn(HumanBones.CoatTail, 0.3f);
         pose.Turn(HumanBones.Skirt, 0.05f, 0f, 0.05f * sway);
