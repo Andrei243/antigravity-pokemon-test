@@ -4,7 +4,7 @@ partial class Harness
     static readonly HashSet<string> NeedsMoreInBatch2 = new()
     {
         "Roar", "Whirlwind", "Guillotine", "Sheer Cold", "Baton Pass", "Parting Shot", "Shed Tail", "Psycho Shift", "Helping Hand", "Aromatic Mist", "Wide Guard", "Fling", "Aurora Veil",
-        "Copycat", "Mimic", "Roost", "Synthesis", "Life Dew", "Destiny Bond", "Ingrain"
+        "Copycat", "Mimic", "Roost", "Synthesis", "Life Dew", "Destiny Bond", "Ingrain", "Focus Energy", "Aqua Ring"
     };
 
     /// <summary>Moves for one's own side whose target the data names otherwise than the user's.</summary>
