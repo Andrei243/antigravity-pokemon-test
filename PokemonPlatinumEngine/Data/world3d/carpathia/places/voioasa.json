@@ -246,7 +246,7 @@
   "trees": [
     // The limes on the boulevard's verges
     { "at": [56, 632.5], "kind": "round", "size": 0.8, "trunk": true },
-    { "at": [80, 632.5], "kind": "round", "size": 0.8, "trunk": true },
+    { "at": [83.5, 632.5], "kind": "round", "size": 0.8, "trunk": true },
     { "at": [56, 647.5], "kind": "round", "size": 0.8, "trunk": true },
     { "at": [80, 647.5], "kind": "round", "size": 0.8, "trunk": true },
     { "at": [244, 632.5], "kind": "round", "size": 0.8, "trunk": true },

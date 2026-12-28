@@ -65,7 +65,7 @@ public partial class CarpathiaTests
         var (_, walked) = Walked.Value;
         var walk = walked["Carpathia"];
         for (int x = 30; x <= 160; x++)
-            if (walk.Reaches(OpenPos.FromMetres(x, 9, 488))) Assert.InRange(x * 1000, gate.Shape.Min.X, gate.Shape.Max.X);
+            if (walk.Reaches(TopAt(Open.Value, x, 488))) Assert.InRange(x * 1000, gate.Shape.Min.X, gate.Shape.Max.X);
         Assert.True(gate.Shape.Min.Y <= 0 && gate.Shape.Max.Y >= 40_000);
         // Whoever is turned back stands on the city's side of it
         Assert.True(Open.Value.Marker("route_10_turned_back")!.Pos.Z > gate.Shape.Max.Z);
@@ -105,9 +105,17 @@ public partial class CarpathiaTests
         Assert.NotNull(Policy.Route(map, hamlet, capital));
         Assert.NotNull(Policy.Route(map, capital, hamlet));
         // The mountains either side, and the hills over the plum meadow and behind the palace
-        Assert.False(walk.Reaches(OpenPos.FromMetres(212, 124, 300)));
-        Assert.False(walk.Reaches(OpenPos.FromMetres(84, 118, 322)));
-        Assert.False(walk.Reaches(OpenPos.FromMetres(190, 54, 436)));
-        Assert.False(walk.Reaches(OpenPos.FromMetres(150, 34, 482)));
+        // (each asked at the ground's own height there, or it would ask nothing)
+        foreach (var (x, z) in new[] { (212.0, 300.0), (84, 322), (190, 436), (150, 482), (200, 340), (108, 340) })
+            Assert.False(walk.Reaches(TopAt(map, x, z)), $"({x}, {z}) is come to");
+        // The toll gate's walls end in the rock: its line is crossed by the arch alone
+        for (double x = 116; x <= 172; x += 0.5)
+            if (x < 138.7 || x > 141.7) Assert.False(walk.Reaches(TopAt(map, x, 362)), $"the toll gate is walked round at x {x}");
+    }
+
+    /// <summary>The highest ground at a column, walked or not.</summary>
+    private static OpenPos TopAt(OpenMap map, double x, double z)
+    {
+        lock (OpenRegions.Reading) return OpenPos.FromMetres(x, map.Ground.Footing(x, z, 1000, -1000, walkableOnly: false)!.Value.Y, z);
     }
 }

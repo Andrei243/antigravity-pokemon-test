@@ -9,7 +9,7 @@ script PassGate
   if var VAR_CARPATHIA_STORY >= 9 end
   faceto player pass_warden
   speaker "Pass Warden"
-  say "Stop right there, please. The pass is shut to anyone who hasn't got their feet under them yet."
+  say "Hold on, please. The pass is no place to be on your own until you've got your feet under you."
   say "See the professors on the plateau first. When they've sent you off properly, I'll stand aside."
   walkto player route_10_turned_back
   end
