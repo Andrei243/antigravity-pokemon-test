@@ -10,7 +10,7 @@ What changes from one release to the next, for players. Every session's close-ou
 - Paldea's Pokémon League is a palace of glass and white stone now, with violet domes ribbed in gold.
 - The Wild Area's rocky ground is natural stone with grass in its cracks, no longer paved like a street.
 - People's ears sit closer to the head and are drawn with their folds.
-- Towns full of people run more smoothly.
+- Towns full of people run a little more smoothly.
 - Toma Lemnaru, Șindrilești's Gym Leader, could use a hand with a board once you have his badge and have heard his tale at the carved gate. Hold the other end, and he'll tell you about the name he is cutting into it.
 - A game begun in Lumiose's new era can Mega Evolve: Zéphyrine gives you a Key Stone at Hotel Z, if you have none. In a game already under way, step into the lobby.
 - Carpathia's eight Gym Leaders each open their battle on a band of their own colours.
