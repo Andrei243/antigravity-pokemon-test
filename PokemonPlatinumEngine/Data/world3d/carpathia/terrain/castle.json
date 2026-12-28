@@ -4,6 +4,10 @@
   // these vertices first (the first paint that holds a vertex wins). Since its second sitting every border here is
   // ragged (`edge`), so no cover meets another along a ruled line
   "paint": [
+    // Route 10's road at the top of the pass, down to the sheepfold's pasture (2026-12-28; the rest is terrain/zpass.json's)
+    { "cover": "Path", "polygon": [[126.1, 216.6], [125.4, 219.6], [125.0, 223.1], [125.0, 226.8], [125.6, 230.5], [126.6, 233.4], [127.9, 236.3], [129.6, 239.1], [131.5, 241.8], [134.6, 239.4], [132.9, 237.0], [131.4, 234.4], [130.2, 231.9], [129.4, 229.5], [128.9, 226.5], [128.9, 223.3], [129.3, 220.3], [129.9, 217.4]], "edge": 0.35 },
+    { "cover": "Path", "polygon": [[131.5, 241.8], [133.6, 244.3], [135.9, 246.7], [138.5, 248.9], [141.3, 251.0], [144.1, 252.9], [147.1, 254.7], [150.2, 256.2], [153.5, 257.5], [154.8, 253.8], [151.7, 252.6], [148.9, 251.3], [146.2, 249.7], [143.5, 247.8], [140.9, 245.9], [138.5, 243.8], [136.4, 241.7], [134.6, 239.4]], "edge": 0.35 },
+    { "cover": "Path", "polygon": [[153.5, 257.5], [156.7, 258.6], [159.6, 259.6], [162.1, 260.7], [165.0, 262.3], [167.7, 264.0], [169.5, 265.4], [170.1, 266.2], [169.7, 267.8], [173.2, 269.5], [173.9, 265.8], [172.4, 262.9], [169.9, 260.8], [167.0, 259.0], [163.9, 257.3], [161.1, 256.0], [158.0, 254.9], [154.8, 253.8]], "edge": 0.35 },
     // The castle's courtyard of flags on the crag's top (nothing higher: the spurs of rock over it stay rock)
     { "cover": "Paving", "polygon": [[116.5, 130.5], [140, 129], [140.5, 160.5], [117, 160]], "minY": 71.6, "maxY": 72.6 },
     // The way cut up the crag's south face to the gate keeps its packed earth (a paint comes before a road)
