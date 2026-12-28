@@ -686,12 +686,22 @@ public partial class BattleEngine
                 // A link battle watched from its record reads as its player side does (plan 28 · I3)
                 steps.Enqueue(new Line(Narration.For(said.Text, BattleSide.Player), () =>
                 {
-                    // What a line shows is shown knowing its line: a moment on it takes its HP with it (plan 25 · Y3)
-                    showing = said;
-                    showingMegaMax = megaMaxLine;
-                    foreach (var shown in said.Shows) Show(shown);
-                    showing = null;
-                    showingMegaMax = false;
+                    void ShowTheLine()
+                    {
+                        // What a line shows is shown knowing its line: a moment on it takes its HP with it (plan 25 · Y3)
+                        showing = said;
+                        showingMegaMax = megaMaxLine;
+                        foreach (var shown in said.Shows) Show(shown);
+                        showing = null;
+                        showingMegaMax = false;
+                    }
+                    // On the land its user has a way to go first (plan 50 · IP4)
+                    if (LeadOf(said) is > 0f and var lead)
+                    {
+                        ShowAfter(lead, said, ShowTheLine);
+                        return;
+                    }
+                    ShowTheLine();
                     foreach (var landing in said.OnImpact) After(ImpactDelay, () => Show(landing));
                 }));
             }
@@ -1634,6 +1644,14 @@ public partial class BattleEngine
             return;
         }
 
+        // A body on its way to its foe, on the land, is waited for: the line goes on by itself as the blow lands (plan 50 · IP4)
+        if (HUD.LevelUp == null && MoveHold is > 0f and var blow)
+        {
+            waitingForMessageConfirm = false;
+            messageWaitTimer = blow;
+            return;
+        }
+
         // Anything the message started lands now, so what is shown never runs ahead of it
         FlushPendingEffects();
 
@@ -1688,6 +1706,7 @@ public partial class BattleEngine
 
     private void UpdatePendingEffects(float dt)
     {
+        if (untilTheBlow > 0f) untilTheBlow -= dt;
         for (int i = 0; i < pendingEffects.Count; i++)
         {
             var (delay, effect) = pendingEffects[i];

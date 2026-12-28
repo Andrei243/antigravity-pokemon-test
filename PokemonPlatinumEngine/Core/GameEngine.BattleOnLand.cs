@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using PokemonPlatinumEngine.Battle;
+using PokemonPlatinumEngine.Battle.Sim;
 using PokemonPlatinumEngine.Graphics;
 using PokemonPlatinumEngine.Graphics.OpenWorld;
 using PokemonPlatinumEngine.Models;
@@ -88,12 +89,49 @@ public partial class GameEngine
     {
         if (meeting != null) meeting.Battle = flow.Battle;
         landMeeting = meeting;
+        LetTheBodiesLead(flow.Battle);
+    }
+
+    /// <summary>
+    /// A battle drawn on the land has its moves wait for the bodies that play them (plan 50 · IP4). With the switch off, and
+    /// in a game with no window, nobody is asked and nothing waits.
+    /// </summary>
+    private void LetTheBodiesLead(BattleEngine? battle)
+    {
+        if (!BattlesOnTheLand || IsHeadless || battle == null || !ReferenceEquals(landMeeting?.Battle, battle)) return;
+        battle.MoveLead = shows =>
+        {
+            if (BattleOnTheLand() is not { Ground: { } on } || shows.OfType<MoveShown>().FirstOrDefault() is not { } move) return 0f;
+            var anim = battle.Anim;
+            // (whoever has just come back into sight for this very move is still where it was out of it)
+            var user = anim[move.From.Side, move.From.Slot];
+            GoneWay? away = (user.Away || user.BackAge is >= 0f and < 0.1f) && user.AwayMove == move.Move ? BodyMotions.WayOf(user.AwayMove) : null;
+            static float Tall(Pokemon p) => (float)BattleAsk.InField(p.Height * p.Scale);
+            return on.Actor.Begin(move, anim.Time, Tall(anim[BattleSide.Player, 0].Shown ?? battle.PlayerPokemon), Tall(anim[BattleSide.Enemy, 0].Shown ?? battle.EnemyPokemon), away,
+                anim[move.To.Side, move.To.Slot].BehindDoll);
+        };
+    }
+
+    /// <summary>The crowns of the trees near a place, in the world.</summary>
+    private static List<Vector3> CrownsNear(OpenMap map, BattlePlace place)
+    {
+        var found = new List<Vector3>();
+        foreach (var tree in map.Trees)
+        {
+            double x = tree.X / (double)OpenPos.PerMetre, z = tree.Z / (double)OpenPos.PerMetre;
+            if (Math.Abs(x - place.Middle.X) > 14 || Math.Abs(z - place.Middle.Z) > 14) continue;
+            double y = tree.Y is { } foot ? foot / (double)OpenPos.PerMetre : place.Height(x, z);
+            found.Add(new Vector3((float)x, (float)y + 3.2f * tree.Scale, (float)z));
+        }
+        return found;
     }
 
     /// <summary>A battle fought again stands where the first did.</summary>
     private void SetTheBattleOnTheLandAgain(BattleEngine lost)
     {
-        if (landMeeting is { } m && ReferenceEquals(m.Battle, lost)) m.Battle = flow.Battle;
+        if (landMeeting is not { } m || !ReferenceEquals(m.Battle, lost)) return;
+        m.Battle = flow.Battle;
+        LetTheBodiesLead(flow.Battle);
     }
 
     /// <summary>
@@ -131,7 +169,7 @@ public partial class GameEngine
             Afloat = m.Afloat, FoeHasTrainer = m.Trainer != null, Standing = standing, Sun = sun.Y > 0f ? new OpenVec(sun.X, sun.Y, sun.Z) : null
         });
         if (m.Search.Place is { } place)
-            m.Ground = new BattleLand(place, open.Map.Ground, OpenWeatherHere(open), m.Trainer is { } person ? OpenLookOf(open.Map, person) : null)
+            m.Ground = new BattleLand(place, open.Map.Ground, OpenWeatherHere(open), m.Trainer is { } person ? OpenLookOf(open.Map, person) : null, CrownsNear(open.Map, place))
             {
                 FoeStood = m.Trainer == null ? V(OpenVec.Of(m.Foe)) : null, TrainerStood = m.Trainer is { } them ? V(OpenVec.Of(them.Pos)) : null
             };
@@ -337,8 +375,9 @@ public partial class GameEngine
         landUnderRock.Settle(open.Map.Ground, eye);
         landWalkers.Clear();
         landWalkers.Add(feet);
-        landWalkers.Add(on.Frame.Own);
-        landWalkers.Add(on.Frame.Foe);
+        // (the grass parts round the bodies where they are, and not where they stand when nothing moves them)
+        landWalkers.Add(battleRenderer.LandFeet(BattleSide.Player));
+        landWalkers.Add(battleRenderer.LandFeet(BattleSide.Enemy));
         var scene = new OpenScene(open.Map, feet, yaw, picture.Pose, OpenPlayerLook, picture.Eye, picture.Target,
             battlePhoto?.Hour ?? OpenPictureHour, picture.Weather, (float)landUnderRock.Share, FrameClock.Now, place.Afloat && mount == null && bike == null, picture.Lens,
             FiguresRoundTheBattle(open, meeting), landWalkers, mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share,

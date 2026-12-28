@@ -211,6 +211,38 @@ For the sessions after it:
 
 Not looked at: a critical hit, the Elite Four's band, a legendary's way, riding or afloat on the way in, a region but Paldea. Not measured: the frame.
 
+## IP4 as built (2026-12-28, both sittings but for what is listed)
+
+A move on the land is played by a body that goes where it strikes; all of it behind the same tool's switch (the harness's new mode `inplace`, `Modes/InPlace.cs`).
+
+- **The bodies** (`Graphics/BattleActor.cs`, GPU-free): told of a move as its line appears, it sets the user off on one of the seven ways and gives the two bodies at any moment (feet, turn, tip, squash, how deep, and the pose), a pure function of the battle's clock. The struck gives way along the blow and catches itself; nobody flickers. On the land it stands in for the stage's lunge, rush and hop. The effects are aimed at where the bodies are, and the grass parts round them there.
+- **Which way** (`Graphics/MoveStaging.cs`): contact is a run, a ballistic or a physical one from afar a throw, one that takes in everybody a call, the rest a shot; some ninety moves by name (`Named`, `Calls`, `Throws`), which is where IP5 to IP10 put what they decide. Max and Z-Moves stand their ground until IP10.
+- **The clips** (`PokemonAnimation.Land.cs`): run, crouch, leap, land, brace, dig, heave, reel, for every body plan. **The sculpts from Blender play them without being built again**: their bones carry the names of the skeletons they were sculpted on (`legL`, `hindR`, `seg3`), so the clip is laid over whichever of the file's own is playing. Limbs by other names (some fifty kinds over the 2,445 files: `trooper`, `bead`, `lowArm`) go with what they hang from.
+- **The lead** (`BattleEngine.MoveLead`, `BattleEngine.Land.cs`): the line stands in the box and what it shows and what lands with it come 0 to 1.3 s later, together. It goes by the line's length, the two heights and the move alone. A press meanwhile is kept, and the line goes on as the blow lands. The hold ends at the blow, not when the body is home: a move that follows sooner waits for whoever is late. There is no option of a battle's speed beside SPEED UP, which shortens it as it does everything.
+- **What the land does back** (`Graphics/LandTouch.cs`, `LandSolids.cs`): six grounds; marks, dust, blades, spray, stones that roll down the slope, clods, cracks, rings, a wind, leaves out of the trees near, and the wave over the land itself, which takes the place of the recipe's little one. Gone in 20 s.
+- **The camera** goes with whoever goes there (`ShotKind.Chase`) and looks over the whole line for what comes over it (`Wide`). The stage's signature punch is not taken there, a critical hit's is.
+- **Streams** have two to three times their pieces on the land (`FxPlaces.Fuller`; 1 on every stage), IP0's fault mended for the family.
+- **The checks** (`Graphics/LandChecks.cs`): the damage lands with the blow, the runner is there, nobody jumps, nothing under the ground or left over it, the pieces under 533, whoever is filmed in the picture.
+
+What is left of it, for the batches:
+
+- **Several blows** (Fury Attack, Double Kick, Surging Strikes) are one act: the rules land them at one moment.
+- **Reach** (Vine Whip, Power Whip, tentacles) runs up to its foe as any contact move does.
+- **One strike for all**: a bite, a punch, a kick and a tail are the one physical clip of the stage. IP5 wants a blow by limb.
+- **Signature moves** (Outrage, Dragon Darts, Flower Trick, Make It Rain) are not staged by hand yet; IP0's prototype has five of them to take over.
+- **Fainting** still ends with the stage's sinking into the ground, after it went down on its slope.
+- **Fly and Dig over two turns** go up and under with the stage's own leaving, and come back by the act's (seen: Dig and Bounce on their second turn, Dig by a foe in the film). A move aimed at whoever is under the ground goes to the empty place and misses there.
+- **A bird that stands on the ground** (Staraptor) goes there with its wings folded: its sculpt's bones are turned, but a folded wing hardly opens by it.
+- **Looks for the batches**: Dig's own brown clods on water, Bounce's burst of stars after the blow. Stones as large as Rock Slide's hide a small foe's legs.
+- **IP13**: with the option on, a battle's clock is longer than with it off, so a recording must be played back under the option it was made with (recordings keep the options), and a game with no window asks no body and waits nothing: `GameEngine.LetTheBodiesLead` is where that is decided.
+
+Fourteen moves were looked at on the four grounds, one Tackle by eight bodies, the traces and a film of half a minute; the checks held on the last run of each move changed. `demo` (87 shots), `battle` (46) and `dex` for six species with their built models are the same as before the session but for two that differ from run to run by themselves (`23h_battle_info_double`, known; `d01_intro_sweep`, the same in both builds when shot again). Not looked at: a trainer's battle, a very large foe struck, Max and Z-Moves, a switch in the middle (U-turn), any region but Paldea. Not measured: the frame.
+
+**Questions for the user**
+
+1. **How long a run takes** (0.5 to 1.1 s, and a second home while the next line is read). *Recommended:* as it is; SPEED UP shortens it.
+2. **Lines wait for the blow**, so nobody can read past a hit before it lands. *Recommended:* yes.
+
 ## Status
 
 - [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
@@ -218,7 +250,7 @@ Not looked at: a critical hit, the Elite Four's band, a legendary's way, riding 
 - [x] IP1 The ground a battle stands on (2026-12-27, "IP1 as built"; its tests are written and not run yet)
 - [x] IP2 The battle on the land's picture (2026-12-27, "IP2 as built"; behind a tool's switch; its tests are written and not run yet)
 - [x] IP3 The camera and the ways in and out (2026-12-27, "IP3 as built"; behind the tool's switch; its tests are written and not run yet)
-- [ ] IP4 The Pokémon really move
+- [x] IP4 The Pokémon really move (2026-12-28, "IP4 as built"; behind the tool's switch; its tests are written and not run yet)
 - [ ] IP5 to IP10 Every move
 - [ ] IP11 What lasts and what is giant
 - [ ] IP12 Every battle of the regions

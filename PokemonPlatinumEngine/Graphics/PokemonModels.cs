@@ -95,6 +95,26 @@ internal struct PokePose
 
     /// <summary>0..1 how much it chews: a treat or a berry being eaten.</summary>
     public float Eating;
+
+    // A body that really moves (plan 50 · IP4; style guide, "Bodies on the land")
+
+    /// <summary>0..1 how much of the run shows, in the walk's place (its stride is <see cref="Walk"/>'s phase).</summary>
+    public float Run;
+
+    /// <summary>0..1 how far it has gathered itself to set off.</summary>
+    public float Crouch;
+
+    /// <summary>0..1 progress through a leap, from the ground to the ground; and 0..1 of coming down from one.</summary>
+    public float Leap, Landing;
+
+    /// <summary>0..1 how far it is braced against what it sends out, and how much it digs.</summary>
+    public float Brace, Digging;
+
+    /// <summary>0..1 progress of throwing something, or bringing something down.</summary>
+    public float Heave;
+
+    /// <summary>0..1 progress of being knocked back and catching itself.</summary>
+    public float Reel;
 }
 
 /// <summary>Which eye texture shows (see <see cref="PokemonDecals"/>). <see cref="Smile"/> is a cheer's (plan 25 · Y5).</summary>

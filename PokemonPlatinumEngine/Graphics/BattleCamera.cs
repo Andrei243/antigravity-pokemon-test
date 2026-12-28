@@ -32,6 +32,10 @@ internal enum ShotKind
     Closing,
     /// <summary>An ally answering a call for help hopping onto its place (plan 45 · BC7): the foes' side from the front while it lands.</summary>
     Ally,
+    /// <summary>A body that really goes to its foe over the land (plan 50 · IP4), the camera with it. The stage's director never asks for it: only <see cref="LandDirector"/> does.</summary>
+    Chase,
+    /// <summary>The whole line from the side, for what comes over the land from outside (plan 50 · IP4); the land's alone too.</summary>
+    Wide,
 }
 
 /// <summary>

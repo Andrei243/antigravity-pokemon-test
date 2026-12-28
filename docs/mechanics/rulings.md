@@ -15549,7 +15549,7 @@ the opening's: an orchestra, in the modern sound.
 - **The old songs of Twinleaf Town and Route 201** are kept by the tests alone (`PokemonPlatinumTests/Fixtures/songs`): the DS
   sound's hashes were measured on them.
 
-## Battles on the land (2026-12-27, plan 50 · IP2, IP3)
+## Battles on the land (2026-12-27, plan 50 · IP2 to IP4)
 
 The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": all as recommended). What building the picture settled, none of it in force in the game yet (a tool's switch):
 
@@ -15562,6 +15562,11 @@ The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": 
 - **Who keeps a curtain**: a band, a legendary's and a mythical's way, two at once, Team Galactic's and the Frontier's ways; a loss and an evolution on the way out; every battle under REDUCE MOTION, or where the land has no place.
 - **The camera turned at the menu** is the window's reading, as the open camera's is: no recording holds it, and it is let go of once the player has chosen.
 - **Photo mode** works on the land as on a stage (IP3): the battle and the player stand still, and the land goes on.
+- **A move waits for its body** (IP4): the line stands in the box at once, and what it shows and what lands with it come up to 1.3 s later, together and in their order. It is the one thing of the picture the battle's own clock knows of, so a battle on the land takes longer than the same on its stage, turn for turn and roll for roll the same. The wait goes by the length of the line and the two heights alone, never by a model or a frame. With the Battle Scene off nobody goes anywhere and nothing waits.
+- **A press while a body is on its way** is kept: the line goes on by itself as the blow lands, never before it, and AUTO and the options' auto-advance do the same.
+- **Who comes home late** (a quick reader's foe sets off while its attacker is still before it) is waited for, 0.9 s at the most.
+- **A miss** still goes all the way: the runner strikes the air before a foe that steps aside. Stopped by a protection it goes there too, and nobody gives way.
+- **Marks on the land** are the picture's: gone in 20 s, and with the battle; nothing of the map, the save or the grass hears of them.
 
 ## Toma Lemnaru (the user, 2026-12-27)
 
