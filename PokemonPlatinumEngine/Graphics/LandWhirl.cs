@@ -32,7 +32,9 @@ internal static class LandWhirl
             float u = (Fx.Rand(act.Seed, i, 111) + t * 0.75f) % 1f, a = i * 2.399f + t * (9f - 3f * u), wide = round * (0.9f + 0.35f * u) * (0.92f + 0.16f * Fx.Rand(act.Seed, i, 112));
             var at = foot + Vector3.UnitY * (tall * u + 0.06f) + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide;
             float seen = share * MathF.Min(1f, MathF.Min(u * 6f, (1f - u) * 2.6f)), big = h * (0.13f + 0.08f * Fx.Rand(act.Seed, i, 113));
-            if (fire) fx.Sprite(i % 5 == 0 ? FxShape.Ember : FxShape.Flame, at, big * (1.25f - 0.5f * u), Fx.Fade(Fx.Mix(i % 3 == 0 ? col.Light : col.Main, col.Dark, 0.7f * u), seen), depth: true);
+            // (light added over a bright field is only white: most of the flames are matter, and a few of them shine)
+            if (fire && i % 4 == 0) fx.Sprite(FxShape.Ember, at, big * 0.8f, Fx.Fade(col.Light, 0.8f * seen), depth: true);
+            else if (fire) fx.Sprite(FxShape.Flame, at, big * (1.35f - 0.5f * u), Fx.Fade(Fx.Mix(i % 3 == 0 ? new Color(255, 176, 48, 255) : new Color(255, 104, 24, 255), new Color(176, 34, 16, 255), u), 0.92f * seen), FxBlend.Alpha, depth: true);
             else if (i % 3 == 0) fx.Sprite(FxShape.Dot, at, h * 0.028f, Fx.Fade(new Color(150, 116, 66, 255), seen), FxBlend.Alpha, depth: true);
             else fx.Streak(FxShape.Smoke, at, new Vector3(-MathF.Sin(a), 0.15f, MathF.Cos(a)), big * 0.62f, 2.6f, Fx.Fade(i % 2 == 0 ? new Color(232, 206, 146, 255) : new Color(196, 162, 104, 255), 0.62f * seen), FxBlend.Alpha, depth: true);
         }

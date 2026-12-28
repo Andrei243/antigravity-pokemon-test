@@ -26,7 +26,7 @@ internal static class LandBlast
             for (int i = 0; i < 46; i++)
             {
                 float a = Fx.Rand(act.Seed, i, 131) * MathF.Tau, far = wide * (0.5f + 1.3f * Fx.Rand(act.Seed, i, 132)), up = 2.2f + 2.4f * Fx.Rand(act.Seed, i, 133), t = age * (0.95f + 0.35f * Fx.Rand(act.Seed, i, 134));
-                float high = 5.2f * up * 0.62f * t - 6.8f * t * t;
+                float high = 1.6f * up * t - 6.8f * t * t;
                 if (high < 0f) continue;
                 var at = foot + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * far * t / 0.8f + Vector3.UnitY * high;
                 fx.Sprite(i % 3 == 0 ? FxShape.Ember : FxShape.Drop, at, 0.09f + 0.09f * Fx.Rand(act.Seed, i, 135), Fx.Fade(i % 3 == 0 ? col.Light : i % 3 == 1 ? new Color(255, 112, 26, 255) : new Color(196, 44, 14, 255), 1f - k * k), FxBlend.Alpha, 0f, depth: true);

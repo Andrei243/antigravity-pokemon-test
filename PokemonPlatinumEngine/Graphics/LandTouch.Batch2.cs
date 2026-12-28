@@ -40,10 +40,10 @@ internal sealed partial class LandTouch
     {
         float share = 1f - Smooth(0.1f, 0.9f, since), grown = 1f + MathF.Max(0f, since) * 1.6f;
         if (share <= 0.02f) return;
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < 5; i++)
         {
             var off = new Vector3(Rand(seed, i, 121) - 0.5f, 0.35f * Rand(seed, i, 122), Rand(seed, i, 123) - 0.5f);
-            fx.Sprite(FxShape.Smoke, lump.At + off * lump.Size * 1.1f * grown, lump.Size * 0.85f * grown, Fx.Fade(new Raylib_cs.Color(250, 252, 255, 255), 0.8f * share), FxBlend.Alpha, i * 2f + lump.Turn, depth: true);
+            fx.Sprite(FxShape.Smoke, lump.At + off * lump.Size * 1.1f * grown, lump.Size * 0.7f * grown, Fx.Fade(new Raylib_cs.Color(250, 252, 255, 255), 0.8f * share), FxBlend.Alpha, i * 2f + lump.Turn, depth: true);
         }
     }
 

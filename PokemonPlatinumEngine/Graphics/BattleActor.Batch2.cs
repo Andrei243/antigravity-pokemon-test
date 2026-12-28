@@ -25,8 +25,10 @@ internal sealed partial class BattleActor
             {
                 body.Twist = MathF.Tau * stage.Drills * turned;
                 body.Pitch += 1.3f * air;
+                // (its head goes before its feet, and must not come out behind its foe)
+                body.Feet -= Toward(act.Side) * (0.3f * me.Tall * air);
             }
-            body.Feet += Vector3.UnitY * (0.3f * me.Tall * air);
+            body.Feet += Vector3.UnitY * ((body.Twist != 0f ? 0.1f : 0.3f) * me.Tall * air);
             body.Airborne |= air > 0.05f;
             body.Moving *= 1f - air;
         }

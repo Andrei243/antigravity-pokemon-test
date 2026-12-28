@@ -105,7 +105,13 @@ public class MoveStagesBatch2Tests
     public void SnowComesDownOutOfTheAirAndClodsFromTheHand()
     {
         var (_, snow, _, act) = Played("Avalanche");
-        Assert.Contains(Solids(snow, act.Blow - 0.35f), s => s.Shape == 6 && s.At.Y > 3f);
+        // (powder on its way, lumps once it lies)
+        var air = new FxList();
+        var falling = new List<LandSolid>();
+        snow.Emit(act.Blow - 0.35f, air, new List<LyingQuad>(), falling);
+        Assert.Empty(falling);
+        Assert.Contains(air.Quads, q => q.Shape == FxShape.Smoke && q.Center.Y > 3f);
+        Assert.True(Solids(snow, act.Blow + 0.7f).Count(s => s.Shape == 6) >= 10);
         Assert.Equal(1f, act.Blow - act.Start, 3);
         var (_, mud, _, slap) = Played("Mud-Slap");
         Assert.All(Solids(mud, slap.Blow - 0.1f), s => Assert.True(s.At.Y < 2.5f));

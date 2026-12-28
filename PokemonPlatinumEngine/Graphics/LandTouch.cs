@@ -463,8 +463,10 @@ internal sealed partial class LandTouch
         foreach (var s in solids)
             if (Where(s, time) is { } thing)
             {
-                things.Add(thing);
-                if (thing.Shape == 6 && thing.Size > 0.28f) Powder(s.Seed, thing, time - s.Lands, fx);
+                // (snow out of the air is powder until it lies: a lump against the light is a stone to look at)
+                bool snow = thing.Shape == 6 && thing.Size > 0.28f;
+                if (snow) Powder(s.Seed, thing, time - s.Lands, fx);
+                if (!snow || time > s.Lands) things.Add(thing);
             }
         bool Full() => fx.Quads.Count - before >= MostQuads;
         // (the newest first, so that a full picture loses what is going already)
