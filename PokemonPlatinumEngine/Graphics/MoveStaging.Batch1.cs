@@ -41,7 +41,7 @@ internal static partial class MoveStaging
         Row(new() { Way = ActWay.Lash, Lash = LashLook.Vine }, "Power Whip");
 
         // ---- standing its ground
-        Row(new() { Way = ActWay.Shoot }, "Round, Hyper Voice, Moonblast, Hydro Pump, Bug Buzz, Psychic, Extrasensory, Water Gun, Psybeam, Ominous Wind, Water Pulse, Bubble Beam, Hex, "
+        Row(new() { Way = ActWay.Shoot }, "Round, Hyper Voice, Moonblast, Hydro Pump, Bug Buzz, Psychic, Extrasensory, Water Gun, Psybeam, Water Pulse, Bubble Beam, Hex, "
             + "Air Slash, Future Sight, Ice Beam, Echoed Voice, Dazzling Gleam, Giga Drain, Uproar, Snarl, Absorb, Solar Beam, Aurora Beam, Flamethrower, Belch, Flash Cannon, Psyshock, "
             + "Struggle Bug, Confusion, Dragon Pulse, Dark Pulse");
         Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones }, "Rock Slide, Rock Blast");
@@ -55,7 +55,7 @@ internal static partial class MoveStaging
         // ---- over the land from outside
         Row(new() { Way = ActWay.Call, Call = CalledUp.Tremor }, "Earthquake, Earth Power, Fissure");
         Row(new() { Way = ActWay.Call, Call = CalledUp.Wave }, "Muddy Water");
-        Row(new() { Way = ActWay.Call, Call = CalledUp.Wind }, "Blizzard, Razor Leaf, Powder Snow, Leaf Storm");
+        Row(new() { Way = ActWay.Call, Call = CalledUp.Wind }, "Blizzard, Razor Leaf, Powder Snow, Leaf Storm, Ominous Wind");
         Row(new() { Way = ActWay.Call, Call = CalledUp.Wind, Funnel = true }, "Hurricane");
         Row(new() { Way = ActWay.Call, Call = CalledUp.Burst }, "Discharge, Boomburst");
 

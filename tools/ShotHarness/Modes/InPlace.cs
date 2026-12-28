@@ -360,8 +360,13 @@ partial class Harness
         game.MeetWildAt(LandMon("Mudbray", 60, "Splash"), OpenPos.FromMetres(feet.MetresX + way.X, feet.MetresY, feet.MetresZ + way.Y));
         for (int i = 0; i < 1200 && game.State != GameState.Battle; i++) Skip(1 / 60.0);
         var b = game.Battle!;
-        foreach (var (mine, theirs) in new[] { ("Tackle", "Double Kick"), ("Rock Slide", "Dig"), ("Body Slam", "Earthquake"), ("Flamethrower", "Tackle"), ("Crunch", "Splash") })
+        // (INPLACE_FILM names other turns: "mine/theirs, mine/theirs")
+        var turns = (Environment.GetEnvironmentVariable("INPLACE_FILM") is { Length: > 0 } told ? told : "Tackle/Double Kick, Rock Slide/Dig, Body Slam/Earthquake, Flamethrower/Tackle, Crunch/Splash")
+            .Split(", ").Select(t => (Mine: t.Split('/')[0], Theirs: t.Split('/')[1])).ToArray();
+        (b.Random as BattleRandom)?.Force(RollKind.Accuracy, 0);
+        for (int turn = 0; turn < turns.Length; turn++)
         {
+            var (mine, theirs) = turns[turn];
             for (int i = 0; i < 80 && !b.IsBattleOver && b.HUD.MenuState != BattleMenuState.Main; i++) { Skip(0.45); if (b.HUD.MenuState != BattleMenuState.Main && i % 2 == 1) Confirm(b); }
             if (b.HUD.MenuState != BattleMenuState.Main) break;
             Skip(0.35);
@@ -371,7 +376,7 @@ partial class Harness
                 p.Moves.Clear();
                 p.Moves.Add(new Move(MoveDatabase.Get(move)!));
             }
-            if (mine == "Crunch") b.EnemyPokemon.CurrentHP = 1;
+            if (turn == turns.Length - 1) b.EnemyPokemon.CurrentHP = 1;
             b.SelectMainMenuOption(0);
             Skip(0.1);
             b.SelectMove(0);

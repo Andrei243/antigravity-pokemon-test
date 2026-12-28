@@ -304,7 +304,9 @@ internal sealed class LandTouch
                 for (int i = 0; i < count; i++)
                 {
                     float a = spikes ? i * MathF.Tau / 9f + 0.3f * Rand(seed, i, 2) : Rand(seed, i, 2) * MathF.Tau, wide = spikes ? 0.35f * foe.HalfWidth + 0.35f + 0.2f * (i % 3) : i < 2 || each || things > 0 ? 0.25f * foe.HalfWidth : 0.4f + (1.2f + 0.3f * foe.Tall) * Rand(seed, i, 3);
-                    float when = each ? act.Blow + i * act.Between : act.Blow - 0.1f + (stones ? 0.5f : 0.25f) * i / count, size = (spikes ? 0.75f + 0.45f * Rand(seed, i, 1) : act.Thrown == Thrown.Stones ? (act.Stage?.Size ?? 1f) * (0.42f + 0.4f * Rand(seed, i, 1)) : 0.2f + 0.12f * Rand(seed, i, 1)) * MathF.Min(1.5f, 0.6f + 0.4f * foe.Tall);
+                    float when = each ? act.Blow + i * act.Between : act.Blow - 0.1f + (stones ? 0.5f : 0.25f) * i / count, size = (spikes ? (0.5f + 0.3f * Rand(seed, i, 1))
+                        // (low on its user's side, or nobody would see whom they close in)
+                        * (1f - 0.5f * MathF.Max(0f, -Vector3.Dot(new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)), toward))) : act.Thrown == Thrown.Stones ? (act.Stage?.Size ?? 1f) * (0.42f + 0.4f * Rand(seed, i, 1)) : 0.2f + 0.12f * Rand(seed, i, 1)) * MathF.Min(1.5f, 0.6f + 0.4f * foe.Tall);
                     var hit = foeHome + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide + (act.Lands ? default : across * (1.2f + foe.HalfWidth));
                     // The stones come down out of the air over the foe; what is thrown crosses from the hand to it
                     var from = stones && !each ? hit - toward * 2.4f + Vector3.UnitY * (6f + 1.5f * Rand(seed, i, 5)) : home + toward * me.Reach * 0.6f + Vector3.UnitY * me.Tall * 0.7f;
@@ -398,6 +400,7 @@ internal sealed class LandTouch
         PokemonType.Fairy => (new Color(255, 178, 214, 255), FxShape.Petal),
         PokemonType.Ground => (new Color(214, 184, 126, 255), FxShape.Dot),
         PokemonType.Dark => (new Color(70, 56, 92, 255), FxShape.Wisp),
+        PokemonType.Ghost => (new Color(146, 104, 214, 255), FxShape.Wisp),
         _ => on switch
         {
             LandGround.Snow => (new Color(240, 248, 255, 255), FxShape.Dot),
