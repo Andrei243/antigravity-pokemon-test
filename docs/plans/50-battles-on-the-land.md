@@ -231,8 +231,12 @@ What is left of it, for the batches:
 - **One strike for all**: a bite, a punch, a kick and a tail are the one physical clip of the stage. IP5 wants a blow by limb.
 - **Signature moves** (Outrage, Dragon Darts, Flower Trick, Make It Rain) are not staged by hand yet; IP0's prototype has five of them to take over.
 - **Fainting** still ends with the stage's sinking into the ground, after it went down on its slope.
-- **Fly and Dig over two turns** go up and under with the stage's own leaving, and come back by the act's; not looked at yet.
+- **Fly and Dig over two turns** go up and under with the stage's own leaving, and come back by the act's (seen: Dig and Bounce on their second turn, Dig by a foe in the film). A move aimed at whoever is under the ground goes to the empty place and misses there.
+- **A bird that stands on the ground** (Staraptor) goes there with its wings folded: its sculpt's bones are turned, but a folded wing hardly opens by it.
+- **Looks for the batches**: Dig's own brown clods on water, Bounce's burst of stars after the blow. Stones as large as Rock Slide's hide a small foe's legs.
 - **IP13**: with the option on, a battle's clock is longer than with it off, so a recording must be played back under the option it was made with (recordings keep the options), and a game with no window asks no body and waits nothing: `GameEngine.LetTheBodiesLead` is where that is decided.
+
+Fourteen moves were looked at on the four grounds, one Tackle by eight bodies, the traces and a film of half a minute; the checks held on the last run of each move changed. `demo` (87 shots), `battle` (46) and `dex` for six species with their built models are the same as before the session but for two that differ from run to run by themselves (`23h_battle_info_double`, known; `d01_intro_sweep`, the same in both builds when shot again). Not looked at: a trainer's battle, a very large foe struck, Max and Z-Moves, a switch in the middle (U-turn), any region but Paldea. Not measured: the frame.
 
 **Questions for the user**
 
