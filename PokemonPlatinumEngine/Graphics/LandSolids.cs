@@ -109,11 +109,11 @@ internal static class LandSolids
     internal static int WaveRows => Profile.Length;
 
     /// <summary>The wave over the scene, inside its 3D pass: hidden by what stands before it, hiding what is behind.</summary>
-    public static void DrawWave(BattleFrame frame, Vector3 home, Vector3 toward, Vector3 across, float front, float high, float share, bool mud)
+    public static void DrawWave(BattleFrame frame, Vector3 home, Vector3 toward, Vector3 across, float front, float high, float share, WaveTint tint)
     {
         if (high <= 0.05f || share <= 0f) return;
         const int Along = 40;
-        Vector3 deep = mud ? new(96, 70, 44) : new(28, 104, 176), lift = mud ? new(50, 38, 24) : new(60, 90, 60), foams = mud ? new(206, 186, 152) : new(240, 250, 255);
+        var (deep, lift, foams) = tint;
         Color Tone(int i, int j)
         {
             float foam = j is >= 4 and <= 6 ? 0.85f : j is 3 or 7 ? 0.35f : j >= 11 ? 0.5f : 0f;
@@ -148,9 +148,9 @@ internal static class LandSolids
     }
 
     /// <summary>The spray along a wave's crest and the foam at its foot, into the effects of the world.</summary>
-    public static void Spray(FxList fx, BattleFrame frame, Vector3 home, Vector3 toward, Vector3 across, float front, float high, float share, float time, int seed, bool mud)
+    public static void Spray(FxList fx, BattleFrame frame, Vector3 home, Vector3 toward, Vector3 across, float front, float high, float share, float time, int seed, WaveTint tint)
     {
-        var colour = mud ? new Color(214, 194, 160, 255) : new Color(236, 248, 255, 255);
+        var colour = tint.Spray;
         for (int i = 0; i < 24; i++)
         {
             float u = (i / 23f * 2f - 1f) * 0.86f, beat = (time * 3.1f + Fx.Rand(seed, i, 2)) % 1f, fade = share * (1f - beat);

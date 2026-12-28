@@ -57,14 +57,22 @@ internal enum LandPose
     /// <summary>Reared up to the sky, held there, and down again.</summary>
     Summon,
     /// <summary>Drawn in on itself.</summary>
-    Curl
+    Curl,
+    /// <summary>Run down flat into itself, and up again (IP6).</summary>
+    Melt,
+    /// <summary>Rocked from side to side with what it sings or gives off (IP6).</summary>
+    Sway,
+    /// <summary>Once about itself with a hop (IP6).</summary>
+    Twirl,
+    /// <summary>Shaking low as it gathers, then thrown open (IP6).</summary>
+    Flare
 }
 
 /// <summary>
 /// How one move is staged on the land, as its batch has settled it (plan 50 · IP5 to IP10). Whatever is left out is what
 /// the move's data says.
 /// </summary>
-internal sealed record LandStage
+internal sealed partial record LandStage
 {
     public ActWay? Way { get; init; }
     public CalledUp? Call { get; init; }

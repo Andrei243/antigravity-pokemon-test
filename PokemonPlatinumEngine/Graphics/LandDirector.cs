@@ -172,7 +172,7 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
     /// </summary>
     private BattleShot? WithTheAct(BodyAct act, in LandMoment m)
     {
-        if (act.Way is ActWay.Shoot or ActWay.Throw or ActWay.Self || act.Way == ActWay.Call && act.Call == CalledUp.Burst) return null;
+        if (act.Way is ActWay.Shoot or ActWay.Throw or ActWay.Self || act.Way == ActWay.Call && act.Call == CalledUp.Burst && act.Stage is not { Whole: true }) return null;
         if (m.Anim.Time > act.LastBlow + act.Holds + 0.75f) return null;
         if (with is not { } on || !ReferenceEquals(on.Act, act)) with = on = Settle(act, m);
         if (on.Side == 0) return null;

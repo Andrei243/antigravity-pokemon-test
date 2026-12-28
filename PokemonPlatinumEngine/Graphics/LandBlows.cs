@@ -32,6 +32,8 @@ internal static class LandBlows
         ActWay.Throw => act.Thrown switch
         {
             Thrown.Stones or Thrown.Spikes => shape is FxShape.Rock,
+            Thrown.Snow => shape is FxShape.Rock or FxShape.Shard,
+            Thrown.Clods => shape is FxShape.Drop,
             Thrown.Ice => shape is FxShape.Shard,
             Thrown.Seeds => shape is FxShape.Seed,
             _ => false
@@ -120,12 +122,14 @@ internal static class LandBlows
         var foe = act.Side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player;
         var from = places.Feet(act.Side, 0) + BattleActor.Toward(act.Side) * (places.Height(act.Side, 0) + 0.8f);
         var to = places.Feet(foe, 0) + (act.Lands ? Vector3.Zero : BattleActor.Across(act.Side) * 2.5f);
+        // (one that comes up where its foe stands goes nowhere)
+        if (act.Stage.Rooted) from = to;
         var foot = Vector3.Lerp(from, to, BattleActor.Smooth(act.Start + 0.25f, act.Blow, time)) with { Y = BattleFrame.Floor };
-        float tall = 3.2f + 1.1f * places.Height(foe, 0), t = time - act.Start;
+        float tall = (3.2f + 1.1f * places.Height(foe, 0)) * act.Stage.Size, slim = MathF.Sqrt(act.Stage.Size), t = time - act.Start;
         var col = MoveFx.ColorsOf(act.Type);
         for (int i = 0; i < 84; i++)
         {
-            float u = (i % 14 + 0.5f) / 14f, a = i * 1.047f + t * (11f - 4f * u) + u * 4f, wide = (0.35f + 1.5f * u * u + 0.35f * u) * (0.9f + 0.2f * Fx.Rand(act.Seed, i, 91));
+            float u = (i % 14 + 0.5f) / 14f, a = i * 1.047f + t * (11f - 4f * u) + u * 4f, wide = (0.35f + 1.5f * u * u + 0.35f * u) * (0.9f + 0.2f * Fx.Rand(act.Seed, i, 91)) * slim;
             // (its foot drags behind its head)
             var middle = foot + Vector3.UnitY * tall * u + new Vector3(MathF.Sin(t * 5f + u * 3f), 0f, MathF.Cos(t * 4.3f + u * 3f)) * 0.16f * u;
             var at = middle + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide;

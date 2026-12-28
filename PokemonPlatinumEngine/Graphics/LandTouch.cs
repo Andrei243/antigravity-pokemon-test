@@ -31,7 +31,7 @@ internal readonly record struct LandSolid(int Shape, Vector3 At, float Size, flo
 /// happens at, so that everything it draws is a pure function of the battle's clock; what lies on the land fades within
 /// <see cref="Lasts"/> seconds and is the picture's alone. GPU-free.
 /// </summary>
-internal sealed class LandTouch
+internal sealed partial class LandTouch
 {
     /// <summary>How long a mark or a stone lies there, seconds, and how much of that it fades for.</summary>
     public const float Lasts = 20f, Fades = 7f;
@@ -196,6 +196,7 @@ internal sealed class LandTouch
                 Thud(home, act.Start + 0.3f, 0.26f * big, act.Seed, 5, 0.6f);
                 break;
         }
+        PosedMore(act, home, toward, me);
     }
 
     /// <summary>A move is played: everything the land will do about it, each at its moment.</summary>
@@ -298,24 +299,24 @@ internal sealed class LandTouch
             case ActWay.Throw:
             {
                 int things = act.Stage?.Things ?? 0;
-                bool stones = act.Thrown == Thrown.Stones && things == 0, spikes = act.Thrown == Thrown.Spikes;
+                bool stones = MoveStaging.FallsOnIt(act.Thrown, act.Stage), snow = act.Thrown == Thrown.Snow, spikes = act.Thrown == Thrown.Spikes;
                 Thud(home, act.Start + (stones ? 0.45f : 0.36f), (stones ? 0.7f : 0.35f) * big, seed + 1, stones ? 12 : 6);
                 if (stones) Lay(LandMarkKind.Crack, home + toward * 0.3f, 0.5f * me.Tall + 0.3f, 0.7f, act.Start + 0.45f);
                 // (one that lands several times throws one thing for each)
                 bool each = act.Blows > 1 && act.Thrown != Thrown.Nothing;
-                int count = each ? act.Blows : things > 0 ? things : act.Thrown switch { Thrown.Spikes => 9, Thrown.Stones => 8, Thrown.Ice => 7, Thrown.Seeds => 6, _ => 0 };
+                int count = each ? act.Blows : things > 0 ? things : act.Thrown switch { Thrown.Spikes => 9, Thrown.Stones => 8, Thrown.Snow => 10, Thrown.Clods => 5, Thrown.Ice => 7, Thrown.Seeds => 6, _ => 0 };
                 for (int i = 0; i < count; i++)
                 {
                     float a = spikes ? i * MathF.Tau / 9f + 0.3f * Rand(seed, i, 2) : Rand(seed, i, 2) * MathF.Tau, wide = spikes ? 0.35f * foe.HalfWidth + 0.35f + 0.2f * (i % 3) : i < 2 || each || things > 0 ? 0.25f * foe.HalfWidth : 0.4f + (1.2f + 0.3f * foe.Tall) * Rand(seed, i, 3);
                     float when = each ? act.Blow + i * act.Between : act.Blow - 0.1f + (stones ? 0.5f : 0.25f) * i / count, size = (spikes ? (0.5f + 0.3f * Rand(seed, i, 1))
                         // (low on its user's side, or nobody would see whom they close in)
-                        * (1f - 0.5f * MathF.Max(0f, -Vector3.Dot(new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)), toward))) : act.Thrown == Thrown.Stones ? (act.Stage?.Size ?? 1f) * (0.42f + 0.4f * Rand(seed, i, 1)) : 0.2f + 0.12f * Rand(seed, i, 1)) * MathF.Min(1.5f, 0.6f + 0.4f * foe.Tall);
+                        * (1f - 0.5f * MathF.Max(0f, -Vector3.Dot(new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)), toward))) : act.Thrown is Thrown.Stones or Thrown.Snow ? (act.Stage?.Size ?? 1f) * (0.42f + 0.4f * Rand(seed, i, 1)) : 0.2f + 0.12f * Rand(seed, i, 1)) * MathF.Min(1.5f, 0.6f + 0.4f * foe.Tall);
                     var hit = foeHome + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide + (act.Lands ? default : across * (1.2f + foe.HalfWidth));
                     // The stones come down out of the air over the foe; what is thrown crosses from the hand to it
                     var from = stones && !each ? hit - toward * 2.4f + Vector3.UnitY * (6f + 1.5f * Rand(seed, i, 5)) : home + toward * me.Reach * 0.6f + Vector3.UnitY * me.Tall * 0.7f;
-                    Throw(act.Thrown switch { Thrown.Spikes => 8, Thrown.Ice => 4, Thrown.Seeds => 5, _ => i % 3 }, from, hit, new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * 0.5f + toward * 0.4f, when, stones && !each ? 0.5f : 0.38f, size, seed + 200 + i);
-                    Thud(hit, when, 0.5f * size + 0.15f, seed + 30 + i, 5);
-                    if (stones) Lay(LandMarkKind.Furrow, hit, 0.45f * size + 0.1f, a, when);
+                    Throw(act.Thrown switch { Thrown.Clods => 3, Thrown.Snow => 6, Thrown.Spikes => 8, Thrown.Ice => 4, Thrown.Seeds => 5, _ => i % 3 }, from, hit, new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * 0.5f + toward * 0.4f, when, stones && !each ? 0.5f : 0.38f, size, seed + 200 + i);
+                    Thud(hit, when, (snow ? 0.9f : 0.5f) * size + 0.15f, seed + 30 + i, snow ? 7 : 5, 0.9f, default, snow ? LandGround.Snow : null);
+                    if (stones && !snow) Lay(LandMarkKind.Furrow, hit, 0.45f * size + 0.1f, a, when);
                 }
                 Driven(act, foeHome, toward, across, me, foe, 0.5f);
                 break;
@@ -336,6 +337,7 @@ internal sealed class LandTouch
             {
                 var on = GroundAt(OnLand(foeHome));
                 var (colour, carries) = Carried(act.Type, on);
+                if (act.Stage?.Carries is { } own) (colour, carries) = (MoveFx.CarriedColour(own, colour), own);
                 gusts.Add(new Gust(OnLand(At(-1.5f)), frame.Way(toward), frame.Way(across), act.Start + 0.15f, act.Blow - act.Start + 0.75f, colour, carries, seed));
                 if (gusts.Count > 3) gusts.RemoveAt(0);
                 Driven(act, foeHome, toward, across, me, foe, 0.7f);
@@ -360,6 +362,7 @@ internal sealed class LandTouch
             }
 
             default:
+                if (act.Stage is { Blast: > 0f } torn) Blasted(act, home, torn.Blast * MathF.Min(1.5f, 0.6f + 0.4f * me.Tall));
                 Thud(home, act.Blow, 0.6f * big, seed, 10, 0.7f);
                 Driven(act, foeHome, toward, across, me, foe, 0.6f);
                 break;
@@ -374,11 +377,11 @@ internal sealed class LandTouch
         if (!act.Lands) return;
         float metres = MathF.Min(BattleActor.MostThrown, (0.3f + 0.5f * MathF.Sqrt(me.Tall / MathF.Max(0.2f, foe.Tall))) * MathF.Min(1.2f, 0.5f + 0.5f * foe.Tall)) * share;
         for (int k = 0; k < act.Blows - 1; k++) Thud(foeHome + toward * 0.1f, act.Blow + k * act.Between, 0.25f * MathF.Sqrt(foe.Tall), act.Seed + 13 + k, 4, 0.7f);
-        Thud(foeHome + toward * metres * 0.5f, act.LastBlow + 0.05f, 0.4f * MathF.Sqrt(foe.Tall), act.Seed + 11, 8, 0.8f, toward * 0.7f);
+        Thud(foeHome + toward * metres * 0.5f, act.LastBlow + act.Holds + 0.05f, 0.4f * MathF.Sqrt(foe.Tall), act.Seed + 11, 8, 0.8f, toward * 0.7f);
         if (foe.Flies || metres < 0.2f) return;
         for (int i = 0; i < 5; i++)
             foreach (float foot in stackalloc[] { -1f, 1f })
-                Lay(LandMarkKind.Furrow, foeHome + toward * metres * (i / 4f) + across * foot * 0.35f * foe.HalfWidth, 0.12f + 0.08f * foe.Tall, i * 1.3f, act.LastBlow + 0.03f * i);
+                Lay(LandMarkKind.Furrow, foeHome + toward * metres * (i / 4f) + across * foot * 0.35f * foe.HalfWidth, 0.12f + 0.08f * foe.Tall, i * 1.3f, act.LastBlow + act.Holds + 0.03f * i);
     }
 
     private void Ground(BodyAct act, Vector3 foeHome, Vector3 toward, Vector3 across, float length, ActorSize foe)

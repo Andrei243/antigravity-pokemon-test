@@ -238,7 +238,7 @@ public sealed partial class BattleRenderer
         landThings.Clear();
         on.Touch.Emit(anim.Time, landFx, landLying, landThings);
         if (on.Touch.WaveAt(anim.Time) is { } wave)
-            LandSolids.Spray(landFx, frame, frame.Feet(wave.Act.Side), BattleActor.Toward(wave.Act.Side), BattleActor.Across(wave.Act.Side), wave.Front, wave.High, wave.Share, anim.Time, wave.Act.Seed, IsMud(wave.Act));
+            LandSolids.Spray(landFx, frame, frame.Feet(wave.Act.Side), BattleActor.Toward(wave.Act.Side), BattleActor.Across(wave.Act.Side), wave.Front, wave.High, wave.Share, anim.Time, wave.Act.Seed, WaveTint.Of(wave.Act));
 
         float shake = ((anim.ShakeAge >= 0f ? (1f - anim.ShakeAge / 0.4f) * anim.ShakeStrength : 0f) + MathF.Max(fx.Shake, on.Actor.ShakeAt(anim.Time))) * Accessibility.Motion;
         if (shake > 0f && Photo == null)
@@ -269,8 +269,6 @@ public sealed partial class BattleRenderer
         var model = PokemonModels.Get(p.LookName);
         return new ActorSize(tall, half, MathF.Min(model.Reach * tall / MathF.Max(0.05f, model.Height), tall * 1.6f), model.Imported is { Named: not null } rig ? rig.NamedPlan : model.Plan, model.Hovers);
     }
-
-    private static bool IsMud(BodyAct act) => act.Type is PokemonType.Poison or PokemonType.Ground || act.Move == "Muddy Water";
 
     /// <summary>One that goes under the ground for its move's turn leaves a mouth in the land and its clods.</summary>
     private void LandLeaves(BattleLand on, CombatantView v, BattleSide side)
@@ -717,7 +715,7 @@ public sealed partial class BattleRenderer
         var motion = BodyMotions.Of(anim, side, 0);
         bool strikes = on.Actor.ActOf(side, anim.Time) is { Way: ActWay.Strike or ActWay.Leap };
         // A body that really goes there has none of the stage's hops toward its foe (plan 50 · IP4), nor its coming up again
-        if (acts.Acting) (motion, a.Lunge) = (motion with { Toward = 0f, Up = 0f, Sink = 0f, Squash = 0f, Spin = strikes ? 0f : motion.Spin }, 0f);
+        if (acts.Acting) (motion, a.Lunge) = (motion with { Toward = 0f, Up = 0f, Sink = v.SpentAge >= 0f ? motion.Sink : 0f, Squash = 0f, Spin = strikes ? 0f : motion.Spin }, 0f);
         var feet = spot + (acts.Feet - frame.Feet(side)) + toward * MathF.Min(gap, a.Lunge * h * 0.5f + motion.Toward * h)
             + new Vector3(-toward.Z, 0f, toward.X) * a.Shake * h * 0.06f
             + Vector3.UnitY * (motion.Up - motion.Sink - a.Sink - acts.Sunk) * h;
@@ -743,6 +741,7 @@ public sealed partial class BattleRenderer
         var stands = Matrix4x4.CreateScale(size * width, size * tall, size * width);
         // (tipped about its middle, or a body in the air would swing about its feet)
         if (acts.Pitch != 0f) stands *= Matrix4x4.CreateTranslation(0f, -h * 0.45f, 0f) * Matrix4x4.CreateRotationX(acts.Pitch) * Matrix4x4.CreateTranslation(0f, h * 0.45f, 0f);
+        if (acts.Roll != 0f) stands *= Matrix4x4.CreateTranslation(0f, -h * 0.5f, 0f) * Matrix4x4.CreateRotationZ(acts.Roll) * Matrix4x4.CreateTranslation(0f, h * 0.5f, 0f);
         var root = frame.Set(stands * Matrix4x4.CreateRotationX(pitch)
             * Matrix4x4.CreateRotationY(YawOf(toward) + motion.Spin + acts.Yaw + acts.Spin) * Matrix4x4.CreateTranslation(feet));
         float phase = side == BattleSide.Player ? 0.37f : 0f;
@@ -817,7 +816,7 @@ public sealed partial class BattleRenderer
             if (of.land is not { } on || of.landBattle is not { } battle) return;
             LyingFx.Draw(of.landLying, on.Frame);
             if (on.Touch.WaveAt(battle.Anim.Time) is { } wave)
-                LandSolids.DrawWave(on.Frame, on.Frame.Feet(wave.Act.Side), BattleActor.Toward(wave.Act.Side), BattleActor.Across(wave.Act.Side), wave.Front, wave.High, wave.Share, IsMud(wave.Act));
+                LandSolids.DrawWave(on.Frame, on.Frame.Feet(wave.Act.Side), BattleActor.Toward(wave.Act.Side), BattleActor.Across(wave.Act.Side), wave.Front, wave.High, wave.Share, WaveTint.Of(wave.Act));
             FxRenderer.Draw(of.landFx, camera);
         }
 

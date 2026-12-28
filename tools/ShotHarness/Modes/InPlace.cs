@@ -112,7 +112,7 @@ partial class Harness
         b.PlayerPokemon.Moves.Clear();
         b.PlayerPokemon.Moves.Add(new Move(MoveDatabase.Get(move)!));
         // (one the rules would only refuse here is shown as its line would show it)
-        var hand = NeedsMore.Contains(move) ? InPlaceByHand(b, move) : null;
+        var hand = ByHand(move) ? InPlaceByHand(b, move) : null;
         if (hand == null)
         {
             b.SelectMainMenuOption(0);
