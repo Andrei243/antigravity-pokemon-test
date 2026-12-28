@@ -277,7 +277,11 @@ public sealed partial class BattleRenderer
     {
         bool gone = v.Away;
         if (gone && !landGone[(int)side] && v.AwayAge >= 0f && BodyMotions.WayOf(v.AwayMove) == GoneWay.Under)
-            on.Touch.Hole(on.Frame.Feet(side), on.Actor.SizeOf(side), v.AwayAge > 0f ? landTime - v.AwayAge : landTime, 4001 + (int)side);
+        {
+            float went = v.AwayAge > 0f ? landTime - v.AwayAge : landTime;
+            if (v.AwayMove == "Dive") on.Touch.Pool(on.Frame.Feet(side), on.Actor.SizeOf(side), went, 4001 + (int)side);
+            else on.Touch.Hole(on.Frame.Feet(side), on.Actor.SizeOf(side), went, 4001 + (int)side);
+        }
         landGone[(int)side] = gone;
     }
 
@@ -711,8 +715,9 @@ public sealed partial class BattleRenderer
         var spot = landSpot[(int)side];
         float gap = MathF.Max(0.1f, frame.Length - places.HalfWidth(BattleSide.Player, 0) - places.HalfWidth(BattleSide.Enemy, 0));
         var motion = BodyMotions.Of(anim, side, 0);
+        bool strikes = on.Actor.ActOf(side, anim.Time) is { Way: ActWay.Strike or ActWay.Leap };
         // A body that really goes there has none of the stage's hops toward its foe (plan 50 · IP4), nor its coming up again
-        if (acts.Acting) (motion, a.Lunge) = (motion with { Toward = 0f, Up = 0f, Sink = 0f, Squash = 0f }, 0f);
+        if (acts.Acting) (motion, a.Lunge) = (motion with { Toward = 0f, Up = 0f, Sink = 0f, Squash = 0f, Spin = strikes ? 0f : motion.Spin }, 0f);
         var feet = spot + (acts.Feet - frame.Feet(side)) + toward * MathF.Min(gap, a.Lunge * h * 0.5f + motion.Toward * h)
             + new Vector3(-toward.Z, 0f, toward.X) * a.Shake * h * 0.06f
             + Vector3.UnitY * (motion.Up - motion.Sink - a.Sink - acts.Sunk) * h;
@@ -741,7 +746,6 @@ public sealed partial class BattleRenderer
         var root = frame.Set(stands * Matrix4x4.CreateRotationX(pitch)
             * Matrix4x4.CreateRotationY(YawOf(toward) + motion.Spin + acts.Yaw + acts.Spin) * Matrix4x4.CreateTranslation(feet));
         float phase = side == BattleSide.Player ? 0.37f : 0f;
-        bool strikes = on.Actor.ActOf(side, anim.Time) is { Way: ActWay.Strike or ActWay.Leap };
         var pose = new PokePose
         {
             // (the battle's clock has stopped on the way out, and nobody stands like a statue)

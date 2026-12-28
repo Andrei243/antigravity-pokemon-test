@@ -104,14 +104,15 @@ internal sealed class LandTouch
     }
 
     /// <summary>A foot or a body coming down: what the ground there throws up.</summary>
-    private void Thud(Vector3 local, float born, float size, int seed, int count = 9, float rise = 0.9f, Vector3 away = default)
+    private void Thud(Vector3 local, float born, float size, int seed, int count = 9, float rise = 0.9f, Vector3 away = default, LandGround? of = null)
     {
         var at = OnLand(local);
-        var on = GroundAt(at);
+        var on = of ?? GroundAt(at);
         Room(puffs, MostPuffs);
         puffs.Add(new Puff(on, at, frame.Way(away), born, size, count, seed, false, rise));
         if (on is LandGround.Grass or LandGround.Water && size > 0.3f) puffs.Add(new Puff(on, at, frame.Way(away), born, size * 1.1f, Math.Min(12, count), seed + 1, true, rise));
-        if (on == LandGround.Water) Lay(LandMarkKind.Trodden, local, size * 1.4f, 0f, born);
+        if (of == LandGround.Water && GroundAt(at) != LandGround.Water) Lay(LandMarkKind.Soaked, local, size * 1.1f, 0f, born, 10f);
+        else if (on == LandGround.Water) Lay(LandMarkKind.Trodden, local, size * 1.4f, 0f, born);
     }
 
     private void Throw(int shape, Vector3 from, Vector3 hit, Vector3 roll, float lands, float falls, float size, int seed)
@@ -152,6 +153,13 @@ internal sealed class LandTouch
         gusts.Clear();
         rings.Clear();
         wave = null;
+    }
+
+    /// <summary>One that dives where there is no water goes down in a pool of its own, which the ground drinks up again.</summary>
+    public void Pool(Vector3 local, ActorSize me, float born, int seed)
+    {
+        float big = MathF.Sqrt(me.Tall);
+        for (int i = 0; i < 3; i++) Thud(local, born + 0.05f + 0.14f * i, (0.6f + 0.2f * i) * big, seed + i * 3, 14, 1.3f, default, LandGround.Water);
     }
 
     /// <summary>The grass laid down in a ring by a dance.</summary>
@@ -246,8 +254,10 @@ internal sealed class LandTouch
             case ActWay.Burrow:
             {
                 float sets = act.Start + (act.Under ? 0f : MoveStaging.Dig), under = act.Blow - sets;
-                if (!act.Under) Hole(home, me, act.Start, seed);
-                bool wet = GroundAt(OnLand(home)) == LandGround.Water;
+                bool swims = act.Type == PokemonType.Water, wet = swims || GroundAt(OnLand(home)) == LandGround.Water;
+                LandGround? of = swims ? LandGround.Water : null;
+                if (!act.Under && swims) Pool(home, me, act.Start, seed);
+                else if (!act.Under) Hole(home, me, act.Start, seed);
                 int lumps = Math.Clamp((int)(length / 0.27f), 8, 30);
                 for (int i = 0; i < lumps; i++)
                 {
@@ -255,10 +265,10 @@ internal sealed class LandTouch
                     var at = At(s, (Rand(seed, i, 3) - 0.5f) * 0.25f);
                     // The ridge heaves up out of the ground where it goes by
                     if (!wet) Throw(3, at - Vector3.UnitY * 0.4f, at, default, when, 0.12f, (0.13f + 0.13f * Rand(seed, i, 4)) * MathF.Min(1.5f, 0.6f + 0.4f * big), seed + 100 + i);
-                    if (i % 3 == 0) Thud(at, when, 0.3f, seed + 20 + i, 4);
+                    if (i % (swims ? 2 : 3) == 0) Thud(at, when, swims ? 0.42f : 0.3f, seed + 20 + i, swims ? 7 : 4, 0.9f, default, of);
                 }
-                Thud(foeHome, act.Blow, 0.9f * big + 0.3f, seed + 5, 18, 2f);
-                Lay(LandMarkKind.Hole, foeHome - toward * 0.3f, 0.75f * me.HalfWidth + 0.33f, 1f, act.Blow);
+                Thud(foeHome, act.Blow, 0.9f * big + 0.3f, seed + 5, 18, 2f, default, of);
+                if (!swims) Lay(LandMarkKind.Hole, foeHome - toward * 0.3f, 0.75f * me.HalfWidth + 0.33f, 1f, act.Blow);
                 if (!wet) Clods(foeHome - toward * 0.3f, 0.7f * me.HalfWidth + 0.5f, 9, act.Blow, seed + 40, 0.3f);
                 Shaken(foeHome, act.Blow, me.Tall, seed);
                 break;

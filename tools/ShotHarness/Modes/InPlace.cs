@@ -254,13 +254,14 @@ partial class Harness
     }
 
     /// <summary>Moves that fail in a battle's first turn or against one that does nothing.</summary>
-    static readonly HashSet<string> NeedsMore = new() { "Last Resort", "Belch", "Counter", "Mirror Coat", "Metal Burst", "Snore", "Sleep Talk", "Sucker Punch", "Dream Eater", "Spit Up", "Swallow", "Comeuppance", "Upper Hand", "Steel Roller", "Burn Up", "Double Shock", "Focus Punch" };
+    static readonly HashSet<string> NeedsMore = new() { "Last Resort", "Belch", "Splash", "Counter", "Mirror Coat", "Metal Burst", "Snore", "Sleep Talk", "Sucker Punch", "Dream Eater", "Spit Up", "Swallow", "Comeuppance", "Upper Hand", "Steel Roller", "Burn Up", "Double Shock", "Focus Punch" };
 
     /// <summary>A move played without the rules: its user sent off and its cue begun as its line would have them; what is returned is asked every frame.</summary>
     Action InPlaceByHand(BattleEngine b, string move)
     {
         var data = MoveDatabase.Get(move)!;
-        var shown = new MoveShown(move, data.Type, data.Category, new Place(BattleSide.Player, 0), new Place(BattleSide.Enemy, 0), false, false, false, false);
+        var to = data.Target is MoveTarget.User or MoveTarget.UserSide ? BattleSide.Player : BattleSide.Enemy;
+        var shown = new MoveShown(move, data.Type, data.Category, new Place(BattleSide.Player, 0), new Place(to, 0), false, false, false, false);
         float lead = b.MoveLead is { } ask ? ask(new BattleEvent[] { shown }).Seconds : 0f, begins = b.Anim.Time + lead;
         bool begun = false, hit = false;
         // (the menu shut meanwhile, or the camera is the menu's)
@@ -270,9 +271,9 @@ partial class Harness
             if (!begun && b.Anim.Time >= begins)
             {
                 begun = true;
-                b.Anim.Cue(new EffectCue { Kind = CueKind.Move, Move = move, Type = data.Type, Category = data.Category, FromSide = BattleSide.Player, ToSide = BattleSide.Enemy });
+                b.Anim.Cue(new EffectCue { Kind = CueKind.Move, Move = move, Type = data.Type, Category = data.Category, FromSide = BattleSide.Player, ToSide = to });
             }
-            if (!hit && b.Anim.Time >= begins + BattleAnimator.ImpactTime)
+            if (!hit && data.Category != MoveCategory.Status && b.Anim.Time >= begins + BattleAnimator.ImpactTime)
             {
                 hit = true;
                 b.Anim.Hit(BattleSide.Enemy, 0, 1f);
