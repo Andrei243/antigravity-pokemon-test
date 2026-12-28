@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1989 | 1924 | 65 | 1 | 0 |
-| Scripts (`script:`) | 16188 | 15568 | 620 | 18 | 36 |
+| Scripts (`script:`) | 16205 | 15585 | 620 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 26639 | 25912 | 727 | 23 | 36 |
+| **All** | 26656 | 25929 | 727 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -22,11 +22,11 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | What | Lines |
 |---|---|
 | a Pokémon's cry | 271 |
-| a question's answers | 1417 |
+| a question's answers | 1419 |
 | a sign | 1825 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 341 |
-| the game's own voice (text) | 3173 |
+| the game's own voice (text) | 3175 |
 
 ## The cast
 
@@ -184,6 +184,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `lacey` | 38 | 0 |
 | `roughneck` | 38 | 0 |
 | `wally` | 38 | 0 |
+| `zephyrine` | 38 | 0 |
 | `baoba` | 37 | 0 |
 | `byron` | 37 | 0 |
 | `class:ninja_boy (any)` | 36 | 0 |
@@ -204,7 +205,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `psychic` | 34 | 1 |
 | `saturn` | 34 | 0 |
 | `socialite` | 34 | 0 |
-| `zephyrine` | 34 | 0 |
 | `backer` | 33 | 0 |
 | `norman` | 33 | 0 |
 | `ruxandra` | 33 | 0 |
@@ -216,6 +216,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `zinzolin` | 32 | 0 |
 | `honey` | 31 | 5 |
 | `kimono_girl` | 31 | 0 |
+| `lemnaru` | 31 | 0 |
 | `look:linebacker (any)` | 31 | 0 |
 | `look:middle_aged_woman (any)` | 31 | 0 |
 | `lt_surge` | 31 | 0 |

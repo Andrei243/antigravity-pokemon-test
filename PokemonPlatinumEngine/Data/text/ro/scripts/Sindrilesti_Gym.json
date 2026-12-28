@@ -148,5 +148,149 @@
         "Te-ai împiedicat în propriile cizme! Nicio rușine, toată lumea pățește asta prima oară. Vorbește-mi când vrei să joci din nou."
       ]
     }
+  ],
+  "SignsTheGate": [
+    {
+      "en": [
+        "Toma"
+      ],
+      "text": [
+        "Toma"
+      ]
+    },
+    {
+      "en": [
+        "Toma is holding a board of pear wood, half carved."
+      ],
+      "text": [
+        "Toma ține în mâini o scândură din lemn de păr, sculptată pe jumătate."
+      ]
+    },
+    {
+      "en": [
+        "This goes on the gym's gatepost, and it won't keep still for me. Would you hold the other end?"
+      ],
+      "text": [
+        "Asta merge pe stâlpul porții de la arenă și nu-mi stă locului. Mi-o ții tu de celălalt capăt?"
+      ]
+    },
+    {
+      "en": [
+        "There, steady. Whoever carves a gate here cuts a name into the post. I've made forty of them, and I only ever cut a leaf."
+      ],
+      "text": [
+        "Așa, ține bine. La noi, cine face o poartă taie un nume pe stâlp. Eu am făcut patruzeci și n-am tăiat niciodată decât o frunză."
+      ]
+    },
+    {
+      "en": [
+        "No name sat right, so I said the leaf was my style. People believed me. It's a good leaf."
+      ],
+      "text": [
+        "Niciun nume nu se așeza cum trebuie, așa că ziceam că frunza e stilul meu. Lumea m-a crezut. E o frunză bună."
+      ]
+    },
+    {
+      "en": [
+        "I'm a man. It took me a good many rings to say it out loud. I said it last winter, in here, with shavings all over my sleeves."
+      ],
+      "text": [
+        "Sunt bărbat. Mi-au trebuit ceva inele până s-o spun cu glas tare. Am spus-o iarna trecută, chiar aici, cu mânecile pline de talaș."
+      ]
+    },
+    {
+      "en": [
+        "Toma, I told them. Grigore nodded, passed me the mallet, and asked if Toma was going to hold it all day or hit something."
+      ],
+      "text": [
+        "Toma, le-am zis. Grigore a dat din cap, mi-a întins ciocanul și m-a întrebat dacă Toma îl ține toată ziua în mână sau bate și ceva cu el."
+      ]
+    },
+    {
+      "en": [
+        "Doina wrote that same week. Four pages about thunder, and 'Dear Toma' at the top, underlined twice. That one lives in the good drawer."
+      ],
+      "text": [
+        "Doina mi-a scris în aceeași săptămână. Patru pagini despre tunete, iar sus, „Dragă Toma”, subliniat de două ori. Scrisoarea aia stă în sertarul cel bun."
+      ]
+    },
+    {
+      "en": [
+        "Some mornings it's still new, like a floor I haven't walked on yet. But I laid this floor myself, and it doesn't creak."
+      ],
+      "text": [
+        "În unele dimineți tot nou mi se pare, ca o podea pe care n-am călcat încă. Dar podeaua asta eu am pus-o, și nu scârțâie."
+      ]
+    },
+    {
+      "en": [
+        "Toma cut the last letter, blew the dust away and ran his thumb along the name."
+      ],
+      "text": [
+        "Toma a tăiat ultima literă, a suflat praful și și-a trecut degetul mare peste nume."
+      ]
+    },
+    {
+      "en": [
+        "Read it out for me, will you? I want to hear how it sounds in the doorway.",
+        "Toma Lemnaru.",
+        "That's a good name."
+      ],
+      "text": [
+        "Citește-l tu cu glas tare, vrei? Să aud cum sună în pragul ușii.",
+        "Toma Lemnaru.",
+        "E un nume bun."
+      ]
+    },
+    {
+      "en": [
+        "That's the one. Sounds like a man who'd mend your roof."
+      ],
+      "text": [
+        "Ăsta e. Sună a om care ți-ar repara acoperișul."
+      ]
+    },
+    {
+      "en": [
+        "Isn't it? I picked it the way I pick timber. I knocked on it, and it rang true."
+      ],
+      "text": [
+        "Nu-i așa? L-am ales cum aleg lemnul. Am ciocănit în el și a sunat a sănătos."
+      ]
+    },
+    {
+      "en": [
+        "Thank you for holding the other end. If anyone asks who makes the gates in Șindrilești, now it's written on the post."
+      ],
+      "text": [
+        "Mulțumesc că ai ținut de celălalt capăt. Dacă întreabă cineva cine face porțile din Șindrilești, acum scrie pe stâlp."
+      ]
+    },
+    {
+      "en": [
+        "No hurry. It's pear wood. It's good at waiting."
+      ],
+      "text": [
+        "Nicio grabă. E lemn de păr. Se pricepe la așteptat."
+      ]
+    }
+  ],
+  "NameHolds": [
+    {
+      "en": [
+        "Toma"
+      ],
+      "text": [
+        "Toma"
+      ]
+    },
+    {
+      "en": [
+        "The board's up by the door. One frost over it already, and the name hasn't moved."
+      ],
+      "text": [
+        "Scândura e pusă lângă ușă. A trecut deja un îngheț peste ea, și numele nu s-a clintit."
+      ]
+    }
   ]
 }
