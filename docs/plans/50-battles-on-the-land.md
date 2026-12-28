@@ -273,6 +273,25 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 
 **Question for the user**: Close Combat, Thrash, Outrage, Play Rough, Reversal and Flail strike three to five times to the eye while their damage lands with the first blow. *Recommended:* leave it so; the bar then drains while the blows go on.
 
+## IP6 as built (2026-12-28): the second hundred and fifty moves
+
+Ranks 151 to 300 of `il_order.txt`, from Icy Wind (met some fifteen times) to Dream Eater (five). Behind the tool's switch as before. The table is `Graphics/MoveStaging.Batch2.cs`, what it asks beside the first batch's is `LandStage.Batch2.cs`, and the bodies, the land and the effects have files of their own (`BattleActor.Batch2.cs`, `LandTouch.Batch2.cs`, `LandWhirl.cs`, `LandBlast.cs`).
+
+- **Bodies that turn on their way**: Drill Peck and Drill Run turn four times about their own length, whoever stands upright flying at its foe head first; Rapid Spin and Gyro Ball turn four and six times about themselves. All of them go on through the blow and stop facing their foe.
+- **A hold that holds** (Submission, Vital Throw, the first moves to use it): the foe is shaken where it stands for as long as it is held, and only then thrown, head over heels. IP5's hold let it fly at the first moment.
+- **Through one's own shadow**: Shadow Sneak goes as Phantom Force does, and digs nothing.
+- **A whirl that stays about its foe** (`Rooted`: Fire Spin, Sand Tomb), which IP5 left open: half as high again as whoever stands in it. Sand Tomb takes its foe in to nearly half its height and gives it back.
+- **Out of the air and out of the ground**: Avalanche is fourteen lumps of snow in their own powder, Ancient Power six stones and Mud-Slap five clods from the hand; Bulldoze ploughs a ridge up to its foe where it was a row of paper stones.
+- **A blast** (Explosion, Lava Plume) tears the land open about its user, with a dome of fire or a fountain of lava beside a recipe drawn for a platform, and is filmed over the whole line.
+- **A wave has its move's colour** (`WaveTint`): Sludge Wave had been brown mud.
+- **On the spot**: four poses more (melt, croon, twirl, flare); Whirlwind and Tailwind raise a wind over the land; the three terrains are laid over the whole field and seen from the side, where half of each had been turned about its user.
+- **Left out because the body does it**: Heavy Slam's hexagon, the swirl of the drills, Baby-Doll Eyes' pair of eyes, which hung on its flank, and the row of discs under Wide Guard.
+- **The harness**: moves the rules only refuse there, that end the battle or that need a partner are shown by hand (`Modes/InPlaceBatch2.cs`).
+
+**The batch**: Icy Wind, Assurance, Drill Peck, Hypnosis, Explosion, Counter, Giga Impact, Scratch, Sludge Bomb, Double Kick, Stomping Tantrum, Draining Kiss, Phantom Force, String Shot, Lock-On, Mist, Entrainment, Growth, Rapid Spin, Baby-Doll Eyes, Double Team, Zap Cannon, Charge, Petal Dance, Hyper Beam, Roost, Head Smash, Guillotine, Wood Hammer, Light Screen, Tailwind, Final Gambit, Dragon Dance, Ancient Power, Focus Energy, Megahorn, Mud-Slap, Double Shock, Belly Drum, Cross Poison, Dragon Claw, Heavy Slam, Baton Pass, Aura Sphere, Ice Shard, Psycho Shift, Sheer Cold, Gust, Substitute, Overheat, Perish Song, Aerial Ace, Spark, Fire Blast, Mega Drain, Metal Claw, Acid, Shadow Claw, Volt Switch, Inferno, Disarming Voice, Pursuit, Stomp, High Jump Kick, Sweet Scent, Crabhammer, Air Cutter, Submission, Parting Shot, Acid Armor, Life Dew, Bulk Up, Feint, Sky Attack, Ember, Shed Tail, Fire Fang, Payback, Thunder Shock, Sunny Day, Bulldoze, Shell Smash, Grassy Terrain, Helping Hand, Guard Split, Stockpile, Avalanche, Gunk Shot, Protect, Flatter, Gyro Ball, Soak, Sludge Wave, Focus Punch, Sand Tomb, Wide Guard, Torment, Spite, Rock Polish, Misty Terrain, Copycat, Metal Burst, Mirror Coat, Memento, Supersonic, Psycho Cut, Magical Leaf, Ingrain, Glare, Incinerate, Acupressure, Drill Run, Shift Gear, Synthesis, Wish, Mimic, Thunder Wave, Wild Charge, Sing, Aurora Veil, Double Hit, Night Shade, Role Play, Shadow Sneak, Power Trip, Quiver Dance, Surf, Whirlwind, Stored Power, Lava Plume, Lunge, Meteor Mash, Coil, Electric Terrain, Roar, Thunder, Healing Wish, Super Fang, Strength, Mystical Fire, Vital Throw, Poison Powder, Aromatic Mist, Smokescreen, Fire Spin, Retaliate, Fling, Destiny Bond, Aqua Ring, Dream Eater.
+
+LEFT
+
 ## Status
 
 - [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
@@ -282,7 +301,8 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 - [x] IP3 The camera and the ways in and out (2026-12-27, "IP3 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP4 The Pokémon really move (2026-12-28, "IP4 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP5 The first 150 moves (2026-12-28, "IP5 as built"; behind the tool's switch; its tests are written and not run yet)
-- [ ] IP6 to IP10 The other moves
+- [x] IP6 The second 150 moves (2026-12-28, "IP6 as built"; behind the tool's switch; its tests are written and not run yet)
+- [ ] IP7 to IP10 The other moves
 - [ ] IP11 What lasts and what is giant
 - [ ] IP12 Every battle of the regions
 - [ ] IP13 Into the game

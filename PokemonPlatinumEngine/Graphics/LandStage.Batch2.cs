@@ -33,8 +33,8 @@ internal sealed partial record LandStage
     /// <summary>A tremor that ploughs a ridge of the ground up before it, all the way to its foe (Bulldoze).</summary>
     public bool Ploughs { get; init; }
 
-    /// <summary>A shape of its recipe that stands for the very body that goes there, left out.</summary>
-    public FxShape? Without { get; init; }
+    /// <summary>Shapes of its recipe that stand for the very body that goes there, or were hung on it for the stage's camera, left out.</summary>
+    public FxShape[]? Without { get; init; }
 
     /// <summary>A burst round its user, or what a pose lays over the whole field (a terrain), is filmed over the whole line, as what comes over the land is: it takes in both.</summary>
     public bool Whole { get; init; }

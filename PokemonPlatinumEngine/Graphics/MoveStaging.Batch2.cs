@@ -25,12 +25,12 @@ internal static partial class MoveStaging
         Row(new() { Blow = LandBlow.Claw }, "Scratch, Dragon Claw, Metal Claw, Shadow Claw, Pursuit, Double Hit");
         Row(new() { Blow = LandBlow.Slam }, "Strength, Guillotine, Wood Hammer, Cross Poison, Crabhammer");
         Row(new() { Blow = LandBlow.Horn }, "Megahorn");
-        Row(new() { Blow = LandBlow.Horn, Drills = 4, Without = FxShape.Swirl }, "Drill Peck, Drill Run");
+        Row(new() { Blow = LandBlow.Horn, Drills = 4, Without = [FxShape.Swirl] }, "Drill Peck, Drill Run");
         Row(new() { Blow = LandBlow.Kick }, "Double Kick");
         Row(new() { Blow = LandBlow.Hold, Tosses = true }, "Submission, Vital Throw");
 
         // ---- over the ground, and through the dark
-        Row(new() { Way = ActWay.Leap, Without = FxShape.Hex }, "Heavy Slam");
+        Row(new() { Way = ActWay.Leap, Without = [FxShape.Hex] }, "Heavy Slam");
         Row(new() { Way = ActWay.Leap, Blow = LandBlow.Kick }, "Stomp, High Jump Kick");
         Row(new() { Way = ActWay.Leap, Blow = LandBlow.Kick, Blows = 3 }, "Stomping Tantrum");
         Row(new() { Way = ActWay.Leap, Blow = LandBlow.Wing }, "Aerial Ace");
@@ -48,7 +48,7 @@ internal static partial class MoveStaging
         Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Snow, Size = 0.85f }, "Avalanche");
 
         // ---- over the land from outside
-        Row(new() { Way = ActWay.Call, Call = CalledUp.Tremor, Ploughs = true, Without = FxShape.Rock }, "Bulldoze");
+        Row(new() { Way = ActWay.Call, Call = CalledUp.Tremor, Ploughs = true, Without = [FxShape.Rock] }, "Bulldoze");
         Row(new() { Way = ActWay.Call, Call = CalledUp.Tremor, Funnel = true, Rooted = true, Sinks = 0.45f }, "Sand Tomb");
         Row(new() { Way = ActWay.Call, Call = CalledUp.Wave }, "Surf, Sludge Wave");
         Row(new() { Way = ActWay.Call, Call = CalledUp.Wind }, "Icy Wind, Sheer Cold, Gust, Air Cutter");
@@ -63,12 +63,12 @@ internal static partial class MoveStaging
         Row(new() { Pose = LandPose.Cast, Gale = true }, "Whirlwind");
         Row(new() { Pose = LandPose.Stare }, "Lock-On, Spite, Mimic, Glare, Destiny Bond");
         // (the stage's pair of eyes hung on its flank, seen from beside it)
-        Row(new() { Pose = LandPose.Stare, Without = FxShape.Eye }, "Baby-Doll Eyes");
+        Row(new() { Pose = LandPose.Stare, Without = [FxShape.Orb, FxShape.Dot, FxShape.Star] }, "Baby-Doll Eyes");
         Row(new() { Pose = LandPose.Hop }, "Copycat");
         Row(new() { Pose = LandPose.Dash }, "Double Team");
         Row(new() { Pose = LandPose.Wag }, "Shed Tail");
         Row(new() { Pose = LandPose.Summon }, "Mist, Growth, Life Dew, Sunny Day, Synthesis, Wish, Aurora Veil");
-        Row(new() { Pose = LandPose.Summon, Without = FxShape.Rock }, "Wide Guard");
+        Row(new() { Pose = LandPose.Summon, Without = [FxShape.Rock] }, "Wide Guard");
         Row(new() { Pose = LandPose.Summon, Whole = true }, "Grassy Terrain, Misty Terrain, Electric Terrain");
         Row(new() { Pose = LandPose.Summon, Gale = true, Whole = true }, "Tailwind");
         Row(new() { Pose = LandPose.Curl }, "Roost, Stockpile, Protect, Ingrain, Coil");

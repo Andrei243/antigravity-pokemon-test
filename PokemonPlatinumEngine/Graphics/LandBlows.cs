@@ -17,7 +17,7 @@ namespace PokemonPlatinumEngine.Graphics;
 internal static class LandBlows
 {
     /// <summary>Whether a shape of a recipe is the stage's picture of the very limb that strikes here.</summary>
-    public static bool StandsFor(BodyAct act, FxShape shape) => act.Stage?.Without is { } without && shape == without || act.Way switch
+    public static bool StandsFor(BodyAct act, FxShape shape) => act.Stage?.Without is { } without && Array.IndexOf(without, shape) >= 0 || act.Way switch
     {
         ActWay.Leap => shape is FxShape.Foot || act.Limb is LandBlow.Punch or LandBlow.Slam && shape is FxShape.Fist or FxShape.Palm,
         ActWay.Strike => act.Limb switch
