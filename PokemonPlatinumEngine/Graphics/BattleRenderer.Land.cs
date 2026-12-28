@@ -401,16 +401,30 @@ public sealed partial class BattleRenderer
                 Bring(null, all: true);
                 continue;
             }
+            var act = cue.Kind == CueKind.Move && !cue.Charging && !cue.Arriving ? on.Actor.ActOf(cue.FromSide, anim.Time) is { } its && its.Move == cue.Move ? its : null : null;
             // (a wave goes over the land itself: the recipe's own little one gives way to it, and only its blow is left)
-            if (cue.Kind == CueKind.Move && !cue.OnSelf && !cue.Arriving && !cue.Charging && !cue.MaxMove && !cue.ZMove && MoveStaging.CallOf(cue.Move) == CalledUp.Wave) MoveFx.Blow(cue, places, aside);
+            if (act?.Stage is { Bare: true }) MoveFx.Blow(cue, places, aside);
+            else if (cue.Kind == CueKind.Move && !cue.OnSelf && !cue.Arriving && !cue.Charging && !cue.MaxMove && !cue.ZMove && MoveStaging.CallOf(cue.Move) == CalledUp.Wave) MoveFx.Blow(cue, places, aside);
             else
             {
                 MoveFx.Play(cue, places, aside);
-                // (the stage's picture of a foot stands in for the body that comes down here)
-                if (cue.Kind == CueKind.Move && on.Actor.Staged(anim.Time) is { Way: ActWay.Leap } leaps && leaps.Move == cue.Move) aside.Quads.RemoveAll(q => q.Shape == FxShape.Foot);
+                // (the stage's picture of a foot or a fist stands in for the limb that strikes here)
+                if (act != null) aside.Quads.RemoveAll(q => LandBlows.StandsFor(act, q.Shape));
             }
-            Bring(cue.FromSide == cue.ToSide ? cue.FromSide : null, all: cue.FromSide != cue.ToSide);
+            // What is drawn at the foe for the stage's one camera is turned to this one
+            if (act != null && LandBlows.Faces(act) && cue.FromSide != cue.ToSide) Bring(cue.ToSide, all: false);
+            else Bring(cue.FromSide == cue.ToSide ? cue.FromSide : null, all: cue.FromSide != cue.ToSide);
         }
+        foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy })
+            if (on.Actor.ActOf(side, anim.Time) is { } act)
+            {
+                // Each blow after the first bursts as the first did, and what reaches over the land is drawn over it
+                aside.Clear();
+                LandBlows.Again(act, anim.Time, places, aside);
+                Bring(side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player, all: false);
+                LandBlows.Lashes(act, anim.Time, places, BattleActor.Across(side), fx);
+                LandBlows.Wreath(act, anim.Time, landBodies[(int)side], on.Actor.SizeOf(side), fx);
+            }
         // The marks about each body, seen as the stage's camera sees them there
         aside.Clear();
         MoveFx.Conditions(anim, places, aside);
@@ -720,6 +734,7 @@ public sealed partial class BattleRenderer
         var root = frame.Set(stands * Matrix4x4.CreateRotationX(pitch)
             * Matrix4x4.CreateRotationY(YawOf(toward) + motion.Spin + acts.Yaw + acts.Spin) * Matrix4x4.CreateTranslation(feet));
         float phase = side == BattleSide.Player ? 0.37f : 0f;
+        bool strikes = on.Actor.ActOf(side, anim.Time) is { Way: ActWay.Strike or ActWay.Leap };
         var pose = new PokePose
         {
             // (the battle's clock has stopped on the way out, and nobody stands like a statue)
@@ -727,8 +742,9 @@ public sealed partial class BattleRenderer
             Blink = (anim.Time + (Photo?.PoseStep ?? 0f) + phase * 3f) % 3.3f < 0.12f ? 1f : 0f,
             Walk = landHeading[(int)side] == null ? acts.Walk : landWalked[(int)side] / MathF.Max(0.5f, h * 1.3f) % 1f,
             Moving = landHeading[(int)side] == null ? acts.Moving : 1f,
-            Run = acts.Run, Crouch = acts.Crouch, Leap = acts.Leap, Landing = acts.Landing, Brace = acts.Brace, Digging = acts.Digging, Heave = acts.Heave, Reel = acts.Reel,
-            Attack = Math.Max(0f, BattleAnimator.Progress(v.AttackAge, BattleAnimator.AttackTime)),
+            Run = acts.Run, Crouch = acts.Crouch, Leap = acts.Leap, Landing = acts.Landing, Brace = acts.Brace, Digging = acts.Digging, Heave = acts.Heave, Reel = acts.Reel, Blow = acts.Blow, BlowBy = acts.Limb, BlowSide = acts.BlowSide,
+            // (a blow by limb takes the place of the stage's one clip for every physical move)
+            Attack = strikes ? 0f : Math.Max(0f, BattleAnimator.Progress(v.AttackAge, BattleAnimator.AttackTime)),
             Kind = v.AttackCategory,
             Hurt = Math.Max(0f, BattleAnimator.Progress(v.HitAge, BattleAnimator.HitTime)),
             Faint = a.Faint,

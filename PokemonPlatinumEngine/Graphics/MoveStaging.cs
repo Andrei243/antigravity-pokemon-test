@@ -21,7 +21,9 @@ internal enum ActWay
     /// <summary>Something comes over the land from outside.</summary>
     Call,
     /// <summary>A pose on the spot.</summary>
-    Self
+    Self,
+    /// <summary>Stands its ground and reaches the foe over the land: a vine, a tentacle, a tongue (IP5).</summary>
+    Lash
 }
 
 /// <summary>What a <see cref="ActWay.Call"/> brings over the land.</summary>
@@ -57,7 +59,7 @@ internal enum Thrown
 /// <see cref="Named"/>; nothing else changes. <b>The times are worked out from data alone</b> (the line's length and the
 /// two heights), never from a model or a frame, since the battle's lines wait by them. GPU-free.
 /// </summary>
-internal static class MoveStaging
+internal static partial class MoveStaging
 {
     /// <summary>Moves whose way their data doesn't say.</summary>
     public static readonly IReadOnlyDictionary<string, ActWay> Named = Table(
@@ -104,6 +106,7 @@ internal static class MoveStaging
         if (onSelf || move.Category == MoveCategory.Status) return ActWay.Self;
         // A Max Move and a Z-Move have their set pieces until IP10 stages them: whoever uses one stands its ground
         if (move.Kind != MoveKind.Standard) return ActWay.Shoot;
+        if (StageOf(move.Name) is { Way: { } staged }) return staged;
         if (Named.TryGetValue(move.Name, out var way)) return way;
         if (Throws.ContainsKey(move.Name)) return ActWay.Throw;
         if (move.Flags.HasFlag(MoveFlags.Contact)) return ActWay.Strike;
@@ -111,8 +114,8 @@ internal static class MoveStaging
         return move.Category == MoveCategory.Physical || move.Flags.HasFlag(MoveFlags.Ballistic) ? ActWay.Throw : ActWay.Shoot;
     }
 
-    public static CalledUp CallOf(string move) => Calls.TryGetValue(move, out var call) ? call : CalledUp.Burst;
-    public static Thrown ThrownBy(string move) => Throws.TryGetValue(move, out var thrown) ? thrown : Thrown.Nothing;
+    public static CalledUp CallOf(string move) => StageOf(move) is { Call: { } staged } ? staged : Calls.TryGetValue(move, out var call) ? call : CalledUp.Burst;
+    public static Thrown ThrownBy(string move) => StageOf(move) is { Thrown: { } staged } ? staged : Throws.TryGetValue(move, out var thrown) ? thrown : Thrown.Nothing;
 
     // ------------------------------------------------------------------ when
 
@@ -142,6 +145,7 @@ internal static class MoveStaging
         ActWay.Burrow => Dig + 0.4f + 0.045f * length,
         ActWay.Shoot => 0.6f,
         ActWay.Throw => ThrownBy(move) == Thrown.Stones ? 1.0f : 0.75f,
+        ActWay.Lash => 0.66f,
         ActWay.Call => CallOf(move) switch { CalledUp.Wave => 1.25f, CalledUp.Wind => 0.95f, CalledUp.Tremor => 0.62f, _ => 0.6f },
         _ => Battle.BattleAnimator.ImpactTime
     };

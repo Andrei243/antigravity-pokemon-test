@@ -12,12 +12,16 @@ partial class Harness
     /// sheet (<c>il_&lt;move&gt;</c>), a row to a ground, today's stage under them. <c>INPLACE_PART=moves|bodies|trails|film</c>
     /// runs one part: <c>bodies</c> one Tackle by a Pokémon of every body plan (<c>il0_bodies</c>), <c>trails</c> what is left on each
     /// ground ten seconds later (<c>il1_trails</c>), <c>film</c> half a minute of a battle (only when named).
+    /// <c>INPLACE_BATCH=IP5</c> plays every move a batch has staged (<c>MoveStaging.MovesOf</c>), <c>INPLACE_BOARDS=1</c> lays moves
+    /// seven to a sheet instead (<c>il_board_&lt;nn&gt;</c>: a row to a move, three moments on the meadow and the blow on the other
+    /// grounds and the stage), from <c>INPLACE_FROM</c> on, and <c>INPLACE_PART=order</c> counts whose turn it is.
     /// <c>INPLACE_GROUNDS=meadow,snow</c> plays on some grounds only. It prints what each frame's checks found
     /// (<c>LandChecks</c>: the blow lands as the body arrives, nothing under the ground or left over it, nobody jumping or
     /// out of the picture, the pieces under their cap); a line that begins with <c>!!</c> is one that failed.
     /// </summary>
     public void InPlaceMode(string[] named)
     {
+        if (Environment.GetEnvironmentVariable("INPLACE_PART") == "order") { InPlaceOrder(); return; }
         engine.NewGameRegion = "Paldea";
         engine.StartNewGame();
         game.State = GameState.Overworld;
@@ -37,6 +41,14 @@ partial class Harness
         if (On("water")) sites.Add(("water", FindLand("shore", 9f, 12f, (0f, 0.09f), wet: true), "Floatzel", "Psyduck"));
         sites.RemoveAll(s => s.Site == null);
         var moves = named.Length > 0 ? named : new[] { "Tackle", "Iron Tail", "Body Slam", "Bounce", "Dig", "Phantom Force", "Flamethrower", "Hydro Pump", "Rock Slide", "Icicle Spear", "Surf", "Blizzard", "Earthquake", "Swords Dance" };
+        string batch = Environment.GetEnvironmentVariable("INPLACE_BATCH") ?? "";
+        if (batch != "")
+        {
+            var known = MoveStaging.MovesOf(batch).ToHashSet();
+            moves = named.Length > 0 ? named.Where(known.Contains).ToArray() : known.ToArray();
+            named = moves;
+        }
+        if (Environment.GetEnvironmentVariable("INPLACE_BOARDS") == "1") { InPlaceBoards(sites, moves); return; }
         if (Part("moves")) InPlaceMoves(sites, moves);
         if (Part("bodies") && named.Length == 0) InPlaceBodies(sites[0].Site);
         if (Part("trails") && named.Length == 0) InPlaceTrails(sites);
@@ -227,6 +239,45 @@ partial class Harness
         foreach (string move in moves)
             if (rows[move].Count > 0) InPlaceSheet(InPlaceName(move), rows[move]);
         Console.WriteLine(inPlaceWrong == 0 ? $"  {moves.Length} moves, every check held" : $"!! {inPlaceWrong} checks failed");
+    }
+
+    /// <summary>Moves on sheets of seven, a row to each: before, at and after its blow on the meadow, then the blow on every other ground and on the stage.</summary>
+    void InPlaceBoards(List<(string Name, LandSite Site, string Mine, string Foe)> sites, string[] moves)
+    {
+        const int each = 7;
+        int first = int.TryParse(Environment.GetEnvironmentVariable("INPLACE_FROM"), out int from) ? from : 0;
+        for (int at = first; at < moves.Length; at += each)
+        {
+            var rows = new List<(string, List<Image>)>();
+            foreach (string move in moves.Skip(at).Take(each))
+            {
+                var row = new List<Image>();
+                foreach (var (ground, site, mine, foe) in sites.Append(("the stage", sites[0].Site, sites[0].Mine, sites[0].Foe)))
+                {
+                    game.BattlesOnTheLand = ground != "the stage";
+                    var b = InPlaceMeet(ground, site, mine, foe);
+                    if (b == null || game.BattlesOnTheLand && game.BattleLand == null) { Console.WriteLine($"!! no battle on the {ground}"); LandLeave(); continue; }
+                    var shots = InPlacePlay(b, $"{move}, {ground}", move);
+                    for (int i = 0; i < shots.Count; i++)
+                    {
+                        var img = shots[i];
+                        bool kept = ground == sites[0].Name ? i is >= 1 and <= 3 : i == 2;
+                        if (kept)
+                        {
+                            Raylib.ImageResize(ref img, 340, 191);
+                            row.Add(img);
+                        }
+                        else Raylib.UnloadImage(img);
+                    }
+                    LandLeave();
+                }
+                var data = MoveDatabase.Get(move)!;
+                rows.Add(($"{move}: {MoveStaging.WayOf(data, data.Target is MoveTarget.User or MoveTarget.UserSide)} {(data.Category == MoveCategory.Status ? "" : MoveStaging.BlowOf(data))}   {string.Join(", ", sites.Select(s => s.Name))}, the stage", row));
+            }
+            InPlaceSheet($"il_board_{at / each:00}", rows, 340, 191);
+        }
+        game.BattlesOnTheLand = true;
+        Console.WriteLine(inPlaceWrong == 0 ? $"  {moves.Length - first} moves, every check held" : $"!! {inPlaceWrong} checks failed");
     }
 
     void InPlaceBodies(LandSite site)

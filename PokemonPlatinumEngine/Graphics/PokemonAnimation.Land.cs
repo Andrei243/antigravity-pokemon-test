@@ -34,9 +34,12 @@ internal static partial class PokemonAnimation
         return pose;
     }
 
+    /// <summary>The pose of a moment of a blow (0 to 1, landing at a half), for a tool's boards and the tests.</summary>
+    internal static PokePose BlowPose(LandBlow by, float t, float side = 1f) => new() { Time = 0.4f, Blow = t, BlowBy = by, BlowSide = side };
+
     /// <summary>Whether a pose has anything of the land's clips.</summary>
     internal static bool OnTheMove(in PokePose p) =>
-        p.Run > 0f || p.Crouch > 0f || p.Leap > 0f || p.Landing > 0f || p.Brace > 0f || p.Digging > 0f || p.Heave > 0f || p.Reel > 0f;
+        p.Run > 0f || p.Crouch > 0f || p.Leap > 0f || p.Landing > 0f || p.Brace > 0f || p.Digging > 0f || p.Heave > 0f || p.Reel > 0f || p.Blow > 0f;
 
     /// <summary>Everything of the land's clips a pose has, laid over what the bones have already.</summary>
     internal static void LandClips(IReadOnlyList<PokeBoneInfo> bones, BodyPlan plan, bool hovers, float height, in PokePose p, SkeletonPose pose)
@@ -44,6 +47,7 @@ internal static partial class PokemonAnimation
         if (!OnTheMove(p)) return;
         float up = 1f - (p.Faint > 0f ? Smooth(0f, 0.5f, p.Faint) : 0f);
         if (up <= 0f) return;
+        BlowClip(bones, plan, height, p, pose, up);
         // The air is a flier's; a fish on land goes by its tail; a floater glides
         bool flies = plan == BodyPlan.Bird, floats = !flies && (hovers || plan == BodyPlan.Floating), waves = plan is BodyPlan.Serpent or BodyPlan.Fish, four = plan == BodyPlan.Quadruped;
         float h = height;

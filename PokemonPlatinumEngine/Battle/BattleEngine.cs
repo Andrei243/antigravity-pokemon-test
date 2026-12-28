@@ -696,7 +696,7 @@ public partial class BattleEngine
                         showingMegaMax = false;
                     }
                     // On the land its user has a way to go first (plan 50 · IP4)
-                    if (LeadOf(said) is > 0f and var lead)
+                    if (LeadOf(said) is var lead && (lead.Seconds > 0f || lead.Between > 0f))
                     {
                         ShowAfter(lead, said, ShowTheLine);
                         return;

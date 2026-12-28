@@ -115,6 +115,10 @@ internal struct PokePose
 
     /// <summary>0..1 progress of being knocked back and catching itself.</summary>
     public float Reel;
+
+    /// <summary>A blow of a body on the land (plan 50 · IP5), 0 to 1 and landing at a half: with what, and with the left (−1) or the right (1) of a pair.</summary>
+    public float Blow, BlowSide;
+    public LandBlow BlowBy;
 }
 
 /// <summary>Which eye texture shows (see <see cref="PokemonDecals"/>). <see cref="Smile"/> is a cheer's (plan 25 · Y5).</summary>
