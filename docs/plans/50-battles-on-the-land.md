@@ -290,7 +290,22 @@ Ranks 151 to 300 of `il_order.txt`, from Icy Wind (met some fifteen times) to Dr
 
 **The batch**: Icy Wind, Assurance, Drill Peck, Hypnosis, Explosion, Counter, Giga Impact, Scratch, Sludge Bomb, Double Kick, Stomping Tantrum, Draining Kiss, Phantom Force, String Shot, Lock-On, Mist, Entrainment, Growth, Rapid Spin, Baby-Doll Eyes, Double Team, Zap Cannon, Charge, Petal Dance, Hyper Beam, Roost, Head Smash, Guillotine, Wood Hammer, Light Screen, Tailwind, Final Gambit, Dragon Dance, Ancient Power, Focus Energy, Megahorn, Mud-Slap, Double Shock, Belly Drum, Cross Poison, Dragon Claw, Heavy Slam, Baton Pass, Aura Sphere, Ice Shard, Psycho Shift, Sheer Cold, Gust, Substitute, Overheat, Perish Song, Aerial Ace, Spark, Fire Blast, Mega Drain, Metal Claw, Acid, Shadow Claw, Volt Switch, Inferno, Disarming Voice, Pursuit, Stomp, High Jump Kick, Sweet Scent, Crabhammer, Air Cutter, Submission, Parting Shot, Acid Armor, Life Dew, Bulk Up, Feint, Sky Attack, Ember, Shed Tail, Fire Fang, Payback, Thunder Shock, Sunny Day, Bulldoze, Shell Smash, Grassy Terrain, Helping Hand, Guard Split, Stockpile, Avalanche, Gunk Shot, Protect, Flatter, Gyro Ball, Soak, Sludge Wave, Focus Punch, Sand Tomb, Wide Guard, Torment, Spite, Rock Polish, Misty Terrain, Copycat, Metal Burst, Mirror Coat, Memento, Supersonic, Psycho Cut, Magical Leaf, Ingrain, Glare, Incinerate, Acupressure, Drill Run, Shift Gear, Synthesis, Wish, Mimic, Thunder Wave, Wild Charge, Sing, Aurora Veil, Double Hit, Night Shade, Role Play, Shadow Sneak, Power Trip, Quiver Dance, Surf, Whirlwind, Stored Power, Lava Plume, Lunge, Meteor Mash, Coil, Electric Terrain, Roar, Thunder, Healing Wish, Super Fang, Strength, Mystical Fire, Vital Throw, Poison Powder, Aromatic Mist, Smokescreen, Fire Spin, Retaliate, Fling, Destiny Bond, Aqua Ring, Dream Eater.
 
-LEFT
+**The next batch but one** (IP7 has ranks 301 to 450) begins at rank 451: Facade, Fiery Dance, Fire Punch, First Impression, Flip Turn, Magic Powder, Magical Torque, Noxious Torque, Quash, Raging Fury, Shell Trap, Surging Strikes, Tera Starstorm, Terrain Pulse, Wicked Blow, Wicked Torque, Fell Stinger, Vise Grip, Arm Thrust, Water Spout, Forest's Curse, Sludge, Zing Zap, Laser Focus, Snore, and goes on down `il_order.txt`.
+
+Left for the batches after it, beside what IP5 left:
+
+- **Moves whose line shows nothing**: Focus Energy, Destiny Bond, Ingrain and Aqua Ring, as Splash. The rules say their line with no `MoveShown`, so neither the stage nor the land shows the effect and the pose that are there for them; the harness shows them by hand. Substitute has an event of its own, the doll's.
+- **Blades and voices that pass their foe** (Air Cutter, Psycho Cut) come out behind it as they do on the stage.
+- **Meetings the rules decide** are still theirs: Explosion on the water was never let off against a Psyduck with Damp.
+- **Whoever is let go of by Submission is on its feet at once**; nothing here has a clip for getting up.
+- A second row of teeth, a jaw or claws painted by a recipe (Super Fang, Crabhammer's three strokes) stands over the limb that strikes, as in IP5's bites.
+
+Looked at: every move of the batch but Substitute on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck; those mended were shot again, and the checks held on the last run of each. Not looked at: the batch by birds, serpents, floaters or fish, by a very large or very small user, a foe's use of it but in the film, any region but Paldea. Not measured: the frame.
+
+**Questions for the user**
+
+1. **The four moves whose line shows nothing** (Focus Energy, Destiny Bond, Ingrain, Aqua Ring; and Splash). *Recommended:* let their lines show the move, on the stage as well, in a session of its own: it adds an event to the log and moves the golden battles, and nothing else.
+2. **Explosion fills a third of the picture with fire and hides the trainer who stands beside it.** *Recommended:* leave it so; it is over in 0.8 s.
 
 ## Status
 
