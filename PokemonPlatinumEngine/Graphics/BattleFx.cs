@@ -154,6 +154,12 @@ internal sealed class FxPlaces
         return Math.Clamp(halfWidth[(int)side, BattleAnimator.Within(slot)], h * 0.2f, h * 0.6f);
     }
 
+    /// <summary>
+    /// How many times as many pieces a stream has as its recipe asks (plan 50 · IP4): 1 on every stage, and to the bit what
+    /// it was; more on the land, where the same way is seen from the side and a stream of fourteen flames parts into sparks.
+    /// </summary>
+    public float Fuller { get; set; } = 1f;
+
     public Vector3 Feet(BattleSide side, int slot) => feet[(int)side, BattleAnimator.Within(slot)];
 
     /// <summary>Height of the Pokémon standing there (or a typical one), world units.</summary>
@@ -185,6 +191,9 @@ internal readonly struct FxCtx
     public readonly Vector3 Foe;
     public readonly float FoeSize;
 
+    /// <summary>How much fuller a stream is than its recipe asks (<see cref="FxPlaces.Fuller"/>): 1 but on the land.</summary>
+    public readonly float Fuller;
+
     /// <summary>The cue's shown age (plan 25 · Y17): its age, held a moment at a heavy signature move's impact.</summary>
     public float Age => Cue.ShownAge;
     public int Seed => Cue.Seed;
@@ -192,6 +201,7 @@ internal readonly struct FxCtx
     public FxCtx(EffectCue cue, FxPlaces places)
     {
         Cue = cue;
+        Fuller = places.Fuller;
         FromFeet = places.Feet(cue.FromSide, cue.FromSlot);
         ToFeet = places.Feet(cue.ToSide, cue.ToSlot);
         From = places.Body(cue.FromSide, cue.FromSlot);
@@ -285,6 +295,8 @@ internal static class Fx
         var path = to - from;
         float dist = path.Length();
         var (across, up) = Frame(path);
+        // (single missiles stay as many as they are)
+        if (c.Fuller > 1f && count >= 8) count = Math.Min(48, (int)(count * c.Fuller));
         for (int i = 0; i < count; i++)
         {
             float leave = t0 + (t1 - flight - t0) * (count == 1 ? 0f : i / (float)(count - 1));

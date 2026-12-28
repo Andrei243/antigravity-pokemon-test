@@ -14354,6 +14354,24 @@ Our own; no game of the series sells or hides any of these garments.
   (`FLAG_CARPATHIA_ZAMFIRA_BEATEN`), and an old salt cutter comes down to see the lake. The foundry's chamber stands
   open until the Stillers' Key (II-2, CP25) gives it a door, and the boat on the lake is only told of.
 
+### The caves' and the ridge's second sitting (2026-12-28)
+
+- **Salt and ice are covers** (`OpenCover.Salt`, `Ice`, the baker's thirteenth and fourteenth; one slot of the ground
+  program's sixteen is left), laid only by a paint that says `"underground"`, on floors, walls and roofs alike. Both are
+  a cave's ground to a battle, as the floors were before: nothing a battle does changed.
+- **A cave may have an air of its own**: `"light": "salt"` and `"ice"` of an area are drawn only by the share of rock
+  overhead (`OpenLook.CaveAirOf`), so nothing of them is seen from outside, and the lamps in such a cave are lit at
+  every hour. Every other cave is the cave rig's, to the bit.
+- **The mine's machines are the picture's alone** (`OpenWorld/SaltMine.cs`): `anim boat west|east` and `anim lift` play in
+  `salina_ocnei` on the open map and nowhere else (no time at all anywhere else), and the player's body stays where the
+  script left it until the script puts it down on the far shore, so a crossing skipped leaves what one watched does.
+  The boat lies where `FLAG_CARPATHIA_SALT_BOAT_WEST` says; the salt cutter is two people of the place, one to a shore.
+  The cage hangs where it jammed, and the wheel turns, from `FLAG_CARPATHIA_ZAMFIRA_BEATEN` on.
+- **Ours, for the user to confirm**: the lift goes up with two of the Stillers in it and sticks halfway, as Zamfira says it
+  always has; the wheel (the sketch's) is a great wheel to ride at the fair of a mine, looked at and not ridden; the
+  boatman rows for nothing, as often as he is asked, once the Stillers are gone; the foundry has their forge, cold chains
+  on their racks and nothing to pick up.
+
 ## Carpathia's wooden north (2026-12-12, plan 46 · CP23, its first sitting)
 
 - **Where the wooden north stands.** North of Ochișoara's basin, nearer than CP18's sketch: the upland is a plateau at
@@ -15549,7 +15567,7 @@ the opening's: an orchestra, in the modern sound.
 - **The old songs of Twinleaf Town and Route 201** are kept by the tests alone (`PokemonPlatinumTests/Fixtures/songs`): the DS
   sound's hashes were measured on them.
 
-## Battles on the land (2026-12-27, plan 50 · IP2, IP3)
+## Battles on the land (2026-12-27, plan 50 · IP2 to IP4)
 
 The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": all as recommended). What building the picture settled, none of it in force in the game yet (a tool's switch):
 
@@ -15562,6 +15580,11 @@ The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": 
 - **Who keeps a curtain**: a band, a legendary's and a mythical's way, two at once, Team Galactic's and the Frontier's ways; a loss and an evolution on the way out; every battle under REDUCE MOTION, or where the land has no place.
 - **The camera turned at the menu** is the window's reading, as the open camera's is: no recording holds it, and it is let go of once the player has chosen.
 - **Photo mode** works on the land as on a stage (IP3): the battle and the player stand still, and the land goes on.
+- **A move waits for its body** (IP4): the line stands in the box at once, and what it shows and what lands with it come up to 1.3 s later, together and in their order. It is the one thing of the picture the battle's own clock knows of, so a battle on the land takes longer than the same on its stage, turn for turn and roll for roll the same. The wait goes by the length of the line and the two heights alone, never by a model or a frame. With the Battle Scene off nobody goes anywhere and nothing waits.
+- **A press while a body is on its way** is kept: the line goes on by itself as the blow lands, never before it, and AUTO and the options' auto-advance do the same.
+- **Who comes home late** (a quick reader's foe sets off while its attacker is still before it) is waited for, 0.9 s at the most.
+- **A miss** still goes all the way: the runner strikes the air before a foe that steps aside. Stopped by a protection it goes there too, and nobody gives way.
+- **Marks on the land** are the picture's: gone in 20 s, and with the battle; nothing of the map, the save or the grass hears of them.
 
 ## Toma Lemnaru (the user, 2026-12-27)
 
@@ -15570,3 +15593,8 @@ Toma Lemnaru, Carpathia's Grass leader, is a trans man early in his transition. 
 **His scene** (`Sindrilesti_Gym.SignsTheGate`, scene "A name on the gatepost"): spoken to in his gym after his badge and once his tale is told at the carved gate, he asks for a hand with a board of pear wood that won't keep still. Turned down, he asks again another time; held, he tells it while he cuts his name, asks to hear it read out (either answer is a kind one), and it is told once (`FLAG_CARPATHIA_TOMA_SIGNED`). Afterwards he says the name hasn't moved, before his old line about Doina's door. After the Hall of Fame his rematch is asked first, and this after it.
 
 **What holds for whatever is written of him later:** he alone tells it, to whom he chooses; that he once had another name is never made a point of, and it is never spoken; nobody gets his name or "he" wrong, not for a joke and not to be corrected; no word of doctors or bodies, and none of his voice; Romanian has him in the masculine throughout. The village's answer is the ordinary one: Grigore hands him a mallet, Doina writes "Dear Toma". Others go on speaking of him as the leader and the carver, never of this.
+
+## The bands of Carpathia's Leaders and the castle's song (2026-12-27, plan 46)
+
+- **The bands.** The eight Leaders wear bands of their own, as every other region's do (style guide, "Bands"), after their Gym's type and town. A rematch wears the same, since the band goes by class and name.
+- **The castle's song.** `carpathia/cetatea_corbului` is the castle's: the open area of Cetatea Corbului and the keep's floors and roof. The castle's gym and halls keep the gyms' song, and the hamlet's Pokémon Center its own.

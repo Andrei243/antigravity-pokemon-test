@@ -1,0 +1,66 @@
+# Coltul Vantului, the town on the high pass: a slow waltz the wind keeps turning over, a taragot's tune (a clarinet)
+# in A with the fourth of the hills now raised and now not, a cobza rocking under it like a gate, an accordion breathing
+# on the second and third beats and a nai for the open sky; at night a caval and a celesta. Original composition for this
+# game (plan 46 · CP21), in the modern sound.
+title Coltul Vantului
+tempo 98
+meter 3/4
+reverb 0.32
+nighttempo 0.88
+room hall 1.9
+
+track tune clarinet night=caval vol=0.62 pan=-0.12 rev=0.3
+  r2. | L o5 e4. d8 c4 | o5 e4 a4 b4 | o5 a4. g8 f+4 | o5 f+8 e8 d2 |
+  o5 e4. g8 o6 c4 | o5 b4. a8 g4 | o5 a2. | r4 o5 e4 g4 |
+  o5 a4. o6 c8 c4 | o5 g4. e8 g4 | o5 f4. a8 o6 d4 | o6 c4 o5 b8 a8 e4 |
+  o5 f4 a4 o6 c4 | o6 d4. c8 o5 b4 | o5 a2. | r2. |
+  r2. | r2. | r2. | r4 o5 e4 g4 |
+  o5 f2. | o5 e2. | o5 d2 f4 | o5 e2 d4 |
+
+track sky nai night=celesta vol=0.52 pan=0.22 rev=0.42
+  r2. | L r2. | r2. | r2. | r4 o5 a4 o6 d4 |
+  r2. | r2. | r4 o6 c8 o5 b8 a4 | r2. |
+  r2. | r2. | r2. | r2. |
+  r2. | r2. | r4 o6 c8 d8 e4 | r4 o5 a4 b4 |
+  o6 c4. d8 e4 | o6 d4. c8 o5 b4 | o6 c4 o5 b8 a8 e4 | o5 g2 b4 |
+  o5 a4. b8 o6 c4 | o5 g4 e4 g4 | o5 f4 a4 o6 d4 | o5 b2 g+4 |
+
+track rock cobza night=harp vol=0.4 pan=0.32 rev=0.24
+  o3 a8 o4 c8 o4 c8 o4 e8 o4 c8 o3 a8 | L o3 a8 o4 c8 o4 c8 o4 e8 o4 c8 o3 a8 | o3 a8 o4 c8 o4 c8 o4 e8 o4 c8 o3 a8 | o4 d8 o3 a8 o4 d8 o4 f+8 o4 d8 o3 a8 | o4 d8 o3 a8 o4 d8 o4 f+8 o4 d8 o3 a8 |
+  o4 c8 o4 e8 o4 e8 o4 g8 o4 e8 o4 c8 | o3 g8 o3 b8 o4 d8 o4 g8 o4 d8 o3 b8 | o3 a8 o4 c8 o4 c8 o4 e8 o4 c8 o3 a8 | o3 a8 o4 c8 o4 c8 o4 e8 o4 c8 o3 a8 |
+  o3 f8 o3 a8 o4 c8 o4 f8 o4 c8 o3 a8 | o4 c8 o4 e8 o4 e8 o4 g8 o4 e8 o4 c8 | o4 d8 o3 a8 o4 d8 o4 f8 o4 d8 o3 a8 | o3 a8 o4 c8 o4 c8 o4 e8 o4 c8 o3 a8 |
+  o3 f8 o3 a8 o4 c8 o4 f8 o4 c8 o3 a8 | o3 g8 o3 b8 o4 d8 o4 g8 o4 d8 o3 b8 | o3 a8 o4 c8 o4 c8 o4 e8 o4 c8 o3 a8 | o3 a8 o4 c8 o4 c8 o4 e8 o4 c8 o3 a8 |
+  o4 c8 o4 e8 o4 e8 o4 g8 o4 e8 o4 c8 | o3 g8 o3 b8 o4 d8 o4 g8 o4 d8 o3 b8 | o3 a8 o4 c8 o4 c8 o4 e8 o4 c8 o3 a8 | o3 e8 o3 b8 o4 e8 o4 g8 o4 e8 o3 b8 |
+  o3 f8 o3 a8 o4 c8 o4 f8 o4 c8 o3 a8 | o4 c8 o4 e8 o4 e8 o4 g8 o4 e8 o4 c8 | o4 d8 o3 a8 o4 d8 o4 f8 o4 d8 o3 a8 | o3 e8 o3 b8 o4 e8 o4 g+8 o4 e8 o3 b8 |
+
+track breath accordion night=warmpad vol=0.17 pan=-0.3 rev=0.26
+  r4 o4 (c e a)4 o4 (c e a)4 | L r4 o4 (c e a)4 o4 (c e a)4 | r4 o4 (c e a)4 o4 (c e a)4 | r4 o4 (d f+ a)4 o4 (d f+ a)4 | r4 o4 (d f+ a)4 o4 (d f+ a)4 |
+  r4 o4 (c e g)4 o4 (c e g)4 | r4 o4 (d g b)4 o4 (d g b)4 | r4 o4 (c e a)4 o4 (c e a)4 | r4 o4 (c e a)4 o4 (c e a)4 |
+  r4 o4 (c f a)4 o4 (c f a)4 | r4 o4 (c e g)4 o4 (c e g)4 | r4 o4 (d f a)4 o4 (d f a)4 | r4 o4 (c e a)4 o4 (c e a)4 |
+  r4 o4 (c f a)4 o4 (c f a)4 | r4 o4 (d g b)4 o4 (d g b)4 | r4 o4 (c e a)4 o4 (c e a)4 | r4 o4 (c e a)4 o4 (c e a)4 |
+  r4 o4 (c e g)4 o4 (c e g)4 | r4 o4 (d g b)4 o4 (d g b)4 | r4 o4 (c e a)4 o4 (c e a)4 | r4 o4 (e g b)4 o4 (e g b)4 |
+  r4 o4 (c f a)4 o4 (c f a)4 | r4 o4 (c e g)4 o4 (c e g)4 | r4 o4 (d f a)4 o4 (d f a)4 | r4 o4 (e g+ b)4 o4 (e g+ b)4 |
+
+track wind warmpad vol=0.26 pan=0 rev=0.44
+  o3 (e a > c)2. | L o3 (e a > c)2. | o3 (e a > c)2. | o3 (f+ a > d)2. | o3 (f+ a > d)2. |
+  o3 (e g > c)2. | o3 (g b > d)2. | o3 (e a > c)2. | o3 (e a > c)2. |
+  o3 (f a > c)2. | o3 (e g > c)2. | o3 (f a > d)2. | o3 (e a > c)2. |
+  o3 (f a > c)2. | o3 (g b > d)2. | o3 (e a > c)2. | o3 (e a > c)2. |
+  o3 (e g > c)2. | o3 (g b > d)2. | o3 (e a > c)2. | o3 (e g b)2. |
+  o3 (f a > c)2. | o3 (e g > c)2. | o3 (f a > d)2. | o3 (e g+ b)2. |
+
+track bass contrabass vol=0.6 rev=0.12
+  o2 a2. | L o2 a2 o3 e4 | o2 a2. | o3 d2 o2 a4 | o3 d2. |
+  o3 c2 o2 g4 | o2 g2. | o2 a2 o3 e4 | o2 a2. |
+  o2 f2 o3 c4 | o3 c2. | o3 d2 o2 a4 | o2 a2. |
+  o2 f2 o3 c4 | o2 g2. | o2 a2 o3 e4 | o2 a2. |
+  o3 c2 o2 g4 | o2 g2. | o2 a2 o3 e4 | o3 e2. |
+  o2 f2 o3 c4 | o3 c2. | o3 d2 o2 a4 | o3 e2. |
+
+track gate kit vol=0.16 pan=0.1 rev=0.24
+  r2. | L g4 k8 k8 k4 | g4 k8 k8 k4 | g4 k8 k8 k4 | g4 k8 k8 k4 |
+  g4 k8 k8 k4 | g4 k8 k8 k4 | g4 k8 k8 k4 | g4 k8 k8 k4 |
+  g4 k8 k8 k4 | g4 k8 k8 k4 | g4 k8 k8 k4 | g4 k8 k8 k4 |
+  g4 k8 k8 k4 | g4 k8 k8 k4 | g4 k8 k8 k4 | g4 k8 k8 k4 |
+  g4 k8 k8 k4 | g4 k8 k8 k4 | g4 k8 k8 k4 | g4 k8 k8 k4 |
+  g4 k8 k8 k4 | g4 k8 k8 k4 | g4 k8 k8 k4 | g4 k8 k8 k4 |

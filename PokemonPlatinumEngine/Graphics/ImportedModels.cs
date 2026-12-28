@@ -71,6 +71,18 @@ internal sealed class ImportedRig
     internal Quaternion[] R = Array.Empty<Quaternion>();
     internal readonly Matrix4x4[] Palette = new Matrix4x4[SkinnedModel.MaxBones];
 
+    /// <summary>
+    /// The file's nodes that are bones of a body plan, told by their names (plan 50 · IP4, <see cref="ImportedModels.RolesOf"/>):
+    /// what the clips the file has none of (a run, a leap) move, over whatever clip of its own is playing. Null for a file
+    /// whose bones say nothing, which those clips move whole.
+    /// </summary>
+    internal (int Node, PokeBoneInfo Info)[]? Named;
+    internal PokeBoneInfo[] NamedBones = Array.Empty<PokeBoneInfo>();
+    internal BodyPlan NamedPlan;
+    internal SkeletonPose? NamedPose;
+    internal Matrix4x4[] Over = Array.Empty<Matrix4x4>();
+    internal int[] NamedOf = Array.Empty<int>();
+
     public bool Has(ClipRole role) => Clips.ContainsKey(role);
 }
 
@@ -307,6 +319,7 @@ internal static class ImportedModels
 
         foreach (var (role, index) in MatchClips(asset.Animations.Select(a => a.Name).ToList(), options.Clips, options.OnlyClipIsIdle)) rig.Clips[role] = index;
         m.OwnIdle = rig.Has(ClipRole.Idle);
+        FindNamedBones(m, rig, rest);
 
         // Outlines half a sprite pixel wide, like every other model
         var framing = PokemonSprites.Framing(m, SpriteView.Front, PokemonSprites.Size);
@@ -767,16 +780,105 @@ internal static class ImportedModels
         if (rig.Has(ClipRole.Dodge)) own.Dodge = 0f;
         if (rig.Has(ClipRole.Cheer)) own.Cheer = 0f;
         if (rig.Has(ClipRole.Walk)) own.Moving = 0f;
+        // The land's clips go on the file's own bones where their names say which they are (plan 50 · IP4)
+        bool layered = rig.Named != null && PokemonAnimation.OnTheMove(pose);
+        if (layered) own.Run = own.Crouch = own.Leap = own.Landing = own.Brace = own.Digging = own.Heave = own.Reel = 0f;
         PokemonAnimation.Apply(m, own, m.Pose);
         m.Skeleton.Evaluate(m.Pose, rig.BodySkin);
         var body = rig.BodySkin[1];
 
         var (clip, time) = Choose(rig, pose, m.Tempo);
         PoseNodes(rig, clip, time);
+        if (layered)
+        {
+            LayOver(m, rig, pose);
+            for (int b = 0; b < rig.Bones.Length; b++)
+            {
+                var (node, offset) = rig.Bones[b];
+                m.Skin[b] = rig.Denormalize * offset * rig.Globals[node] * rig.Normalize * rig.Over[node] * body;
+            }
+            return;
+        }
         for (int b = 0; b < rig.Bones.Length; b++)
         {
             var (node, offset) = rig.Bones[b];
             m.Skin[b] = rig.Denormalize * offset * rig.Globals[node] * rig.Normalize * body;
+        }
+    }
+
+    // ------------------------------------------------------------------ the land's clips on a file's own bones (plan 50 · IP4)
+
+    private static readonly (string Word, PokeRole Role)[] BoneWords =
+    {
+        ("root", PokeRole.Root), ("body", PokeRole.Body), ("head", PokeRole.Head), ("jaw", PokeRole.Jaw), ("maw", PokeRole.Jaw), ("hindfin", PokeRole.Fin), ("tailfin", PokeRole.Fin), ("dorsal", PokeRole.Fin), ("fin", PokeRole.Fin),
+        ("hind", PokeRole.Leg), ("rear", PokeRole.Leg), ("front", PokeRole.Leg), ("leg", PokeRole.Leg), ("arm", PokeRole.Arm), ("wing", PokeRole.Wing), ("tail", PokeRole.Tail), ("ear", PokeRole.Ear), ("seg", PokeRole.Segment),
+        ("flame", PokeRole.Flame), ("leaf", PokeRole.Leaf), ("vine", PokeRole.Leaf), ("ribbon", PokeRole.Leaf), ("plume", PokeRole.Leaf), ("trail", PokeRole.Leaf)
+    };
+
+    /// <summary>
+    /// What a bone is by its name, as the sculptors and the Blender sculpts on their skeletons name them ("legL", "hindR.001",
+    /// "seg3"), or null for one no clip of a body plan moves ("bead4"), which goes with whatever it hangs from.
+    /// </summary>
+    internal static (PokeRole Role, bool Hind, int Number)? RolesOf(string name)
+    {
+        string low = name.ToLowerInvariant();
+        foreach (var (word, role) in BoneWords)
+        {
+            if (!low.StartsWith(word, StringComparison.Ordinal)) continue;
+            // (the rest is a side, a number or nothing: "legend" is no leg)
+            string rest = low[word.Length..];
+            if (rest.Any(c => !char.IsDigit(c) && c is not ('.' or '_' or 'l' or 'r' or 'm'))) continue;
+            int.TryParse(new string(rest.Where(char.IsDigit).ToArray()), out int number);
+            return (role, word is "hind" or "rear" or "hindfin", number);
+        }
+        return null;
+    }
+
+    private static void FindNamedBones(PokeModel m, ImportedRig rig, Matrix4x4[] rest)
+    {
+        var asset = rig.Asset;
+        var used = new HashSet<int>(rig.Bones.Select(b => b.Node));
+        // (a chain's joints that move nothing by themselves count as well: the root often does)
+        var found = new List<(int Node, PokeRole Role, bool Hind, int Number, float Side)>();
+        for (int n = 0; n < asset.Nodes.Count; n++)
+        {
+            if (RolesOf(asset.Nodes[n].Name ?? "") is not { } bone) continue;
+            float x = Vector3.Transform(rest[n].Translation, rig.Normalize).X;
+            found.Add((n, bone.Role, bone.Hind, bone.Number, MathF.Abs(x) < 0.01f * m.Height ? 0f : MathF.Sign(x)));
+        }
+        if (!found.Any(f => f.Role == PokeRole.Body) || !found.Any(f => used.Contains(f.Node))) return;
+        bool hind = found.Any(f => f.Hind && f.Role == PokeRole.Leg);
+        rig.NamedPlan = hind ? BodyPlan.Quadruped : m.Plan == BodyPlan.Quadruped && found.Any(f => f.Role == PokeRole.Leg) ? BodyPlan.Biped : m.Plan;
+        rig.Named = found.Select(f => (f.Node, new PokeBoneInfo(f.Role, f.Side, f.Role == PokeRole.Segment ? f.Number : f.Role is PokeRole.Tail or PokeRole.Leaf ? 0.5f * f.Number : 0f, hind && !f.Hind))).ToArray();
+        rig.NamedBones = rig.Named.Select(f => f.Info).ToArray();
+        rig.NamedPose = new SkeletonPose(rig.Named.Length);
+        rig.Over = new Matrix4x4[asset.Nodes.Count];
+        rig.NamedOf = Enumerable.Repeat(-1, asset.Nodes.Count).ToArray();
+        for (int i = 0; i < rig.Named.Length; i++) rig.NamedOf[rig.Named[i].Node] = i;
+    }
+
+    /// <summary>
+    /// The land's clips over the nodes as the file's own clip has them: each bone turned about its joint where that clip has
+    /// put it, in the model's space, and with it all that hangs from it.
+    /// </summary>
+    private static void LayOver(PokeModel m, ImportedRig rig, PokePose p)
+    {
+        var pose = rig.NamedPose!;
+        pose.Reset();
+        PokemonAnimation.LandClips(rig.NamedBones, rig.NamedPlan, m.Hovers, m.Height, p, pose);
+        foreach (int n in rig.Asset.Order)
+        {
+            int parent = rig.Asset.Nodes[n].Parent;
+            var above = parent < 0 ? Matrix4x4.Identity : rig.Over[parent];
+            int i = rig.NamedOf[n];
+            if (i < 0)
+            {
+                rig.Over[n] = above;
+                continue;
+            }
+            var joint = Vector3.Transform(rig.Globals[n].Translation, rig.Normalize);
+            rig.Over[n] = Matrix4x4.CreateTranslation(-joint) * Matrix4x4.CreateScale(pose.Scale[i]) * Matrix4x4.CreateFromQuaternion(pose.Rotation[i])
+                * Matrix4x4.CreateTranslation(joint + pose.Offset[i]) * above;
         }
     }
 
@@ -799,8 +901,8 @@ internal static class ImportedModels
         // of the idle while the bar is in the red, held as the idle is for a frozen body
         if (p.Dodge > 0f && p.Dodge < 1f && rig.Clips.TryGetValue(ClipRole.Dodge, out c)) return (c, p.Dodge * Length(c));
         if (p.Cheer > 0f && p.Cheer < 1f && rig.Clips.TryGetValue(ClipRole.Cheer, out c)) return (c, p.Cheer * Length(c));
-        // On the move, the file's own walk at the stride's phase (plan 10 · F2)
-        if (p.Moving >= 0.5f && rig.Clips.TryGetValue(ClipRole.Walk, out c)) return (c, (p.Walk - MathF.Floor(p.Walk)) * Length(c));
+        // On the move, the file's own walk at the stride's phase (plan 10 · F2); a run is laid over the idle (plan 50 · IP4)
+        if (p.Moving >= 0.5f && (p.Run < 0.5f || rig.Named == null) && rig.Clips.TryGetValue(ClipRole.Walk, out c)) return (c, (p.Walk - MathF.Floor(p.Walk)) * Length(c));
         if ((p.Tired > 0.5f && rig.Clips.TryGetValue(ClipRole.Tired, out c)) || rig.Clips.TryGetValue(ClipRole.Idle, out c))
         {
             float length = Length(c);

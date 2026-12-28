@@ -96,6 +96,7 @@ public static partial class SoundBank
         Add("contest_cheer", SoundGroup.Field, null, "The crowd of a Hoenn contest warms to an appeal: a burst of clapping and a whoop.");
         Add("contest_groan", SoundGroup.Field, null, "The crowd of a Hoenn contest cools: a falling murmur.");
         Add("contest_judge", SoundGroup.Field, null, "The judge of a Hoenn contest takes notice, or looks away: a short spoken \"hm!\".");
+        Add("oar", SoundGroup.Field, null, "The salt cutter's oars go into the lake of Salina Ocnei and pull (plan 46 · CP22).");
         Add("tower_bell", SoundGroup.Field, null, "A bell of the delta's reed towers rings (plan 46 · CP19, Pavel's bell glide).");
 
         // ---- Battles
@@ -424,6 +425,15 @@ public static partial class SoundBank
                 d.Bell(0.38f, 0.4f, N(108), 3f, 1.4f, 0.24f);
                 d.Bell(0.45f, 0.38f, N(105), 3f, 1.4f, 0.2f);
                 return Finish(d.S, 0.36f);
+            case "oar":
+                // Wood knocking on its pin, a blade let into still water and drawn through it, drops off its end; the hall answers
+                d = new SoundDesign(0.95f, 0x0A25u);
+                d.Tone(0f, 0.05f, Wave.Triangle, 260f, 170f, 0.30f, 0.03f, 2f);
+                d.Noise(0.05f, 0.40f, Filter.Band, 620f, 1150f, 0.34f, 1.3f, 0.25f, 1.4f);
+                d.Tone(0.52f, 0.05f, Wave.Sine, 980f, 1420f, 0.13f, 0.05f, 2f);
+                d.Tone(0.64f, 0.05f, Wave.Sine, 1180f, 1640f, 0.09f, 0.05f, 2f);
+                d.Echo(0.17f, 0.30f);
+                return Finish(d.S, 0.30f);
             case "tower_bell":
                 // A brass bell in the open air, struck once and left to hum, a second stroke of its clapper under it
                 d = new SoundDesign(2.2f, 0x7B31u);

@@ -30,7 +30,16 @@ public enum OpenCover : byte
     /// A town's paving (plan 34 · PD1's second session: Mesagoza's plaza and the academy's stairs): flags of stone laid
     /// in courses, and on a slope the steps of a stair; laid by paint or a road's surface, never by the rules.
     /// </summary>
-    Paving
+    Paving,
+
+    /// <summary>
+    /// Rock salt (plan 46 · CP22, its second sitting): the floor, walls and roof of a salt mine, banded with grey clay;
+    /// laid only by a paint that says it is under the land.
+    /// </summary>
+    Salt,
+
+    /// <summary>Old ice (plan 46 · CP22, its second sitting): the floor, walls and roof of an ice cave; laid as salt is.</summary>
+    Ice
 }
 
 /// <summary>Which covers are one family (plan 32 · OW2): what the far levels may blend across as they are thinned.</summary>

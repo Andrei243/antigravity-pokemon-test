@@ -1,0 +1,58 @@
+# Pestera Ghetarului, the ice cave and the column its village calls the giant's bone: a celesta and a harp turning slowly
+# like light inside ice, a glass of small bells, a nai whose line never quite comes to rest, and under it the giant, a
+# bucium and a timpani so low and so seldom that they might be the ice moving; the last turn leans on F before it
+# begins again in E minor. At night a caval. Original composition for this game (plan 46 · CP22), in the modern sound.
+title Pestera Ghetarului
+tempo 68
+meter 4/4
+reverb 0.48
+nighttempo 0.94
+room hall 3.0 predelay=0.04
+
+track line nai night=caval vol=0.66 pan=0.12 rev=0.5
+  r1 | L r1 | o5 e2 g2 | o5 a4. b8 o6 c4 o5 a4 | o5 b2. r4 |
+  r4 o5 b4 g4 e4 | o5 d2 g4 b4 | o5 a4. g8 f+4 d4 | o5 d+2. r4 |
+  o5 g4. e8 c4 g4 | o5 f+4. a8 o6 d4 o5 a4 | o5 b4 g8 f+8 e4 b4 | o5 f+2 d2 |
+  o5 e4 g4 o6 c4 o5 g4 | o5 a4 e4 c4 e4 | o5 f4. e8 c4 a4 | o5 b2 d+4 r4 |
+
+track light celesta vol=0.34 pan=-0.3 rev=0.5
+  o4 e8 o4 b8 o5 g8 o4 b8 o5 e8 o4 b8 o4 g8 o4 b8 | L o4 e8 o4 b8 o5 g8 o4 b8 o5 e8 o4 b8 o4 g8 o4 b8 | o4 e8 o5 c8 o5 g8 o5 c8 o5 e8 o5 c8 o4 g8 o5 c8 | o4 e8 o5 c8 o5 a8 o5 c8 o5 e8 o5 c8 o4 a8 o5 c8 | o4 e8 o4 b8 o5 g8 o4 b8 o5 e8 o4 b8 o4 g8 o4 b8 |
+  o4 e8 o4 b8 o5 g8 o4 b8 o5 e8 o4 b8 o4 g8 o4 b8 | o4 g8 o5 d8 o5 b8 o5 d8 o5 g8 o5 d8 o4 b8 o5 d8 | o4 f+8 o5 d8 o5 a8 o5 d8 o5 f+8 o5 d8 o4 a8 o5 d8 | o4 f+8 o5 d+8 o5 b8 o5 d+8 o5 f+8 o5 d+8 o4 b8 o5 d+8 |
+  o4 e8 o5 c8 o5 g8 o5 c8 o5 e8 o5 c8 o4 g8 o5 c8 | o4 f+8 o5 d8 o5 a8 o5 d8 o5 f+8 o5 d8 o4 a8 o5 d8 | o4 e8 o4 b8 o5 g8 o4 b8 o5 e8 o4 b8 o4 g8 o4 b8 | o4 f+8 o5 d8 o5 b8 o5 d8 o5 f+8 o5 d8 o4 b8 o5 d8 |
+  o4 e8 o5 c8 o5 g8 o5 c8 o5 e8 o5 c8 o4 g8 o5 c8 | o4 e8 o5 c8 o5 a8 o5 c8 o5 e8 o5 c8 o4 a8 o5 c8 | o4 f8 o5 c8 o5 a8 o5 c8 o5 f8 o5 c8 o4 a8 o5 c8 | o4 f+8 o5 d+8 o5 b8 o5 d+8 o5 f+8 o5 d+8 o4 b8 o5 d+8 |
+
+track glass glockenspiel vol=0.09 pan=0.45 rev=0.7
+  r8 o5 e8 r4 r2 | L r2 r8 o5 g8 r4 | r8 o5 e8 r4 r2 | r2 r8 o5 a8 r4 | r8 o5 e8 r4 r2 |
+  r2 r8 o5 g8 r4 | r8 o5 d8 r4 r2 | r2 r8 o5 a8 r4 | r8 o5 d+8 r4 r2 |
+  r2 r8 o5 g8 r4 | r8 o5 f+8 r4 r2 | r2 r8 o5 g8 r4 | r8 o5 d8 r4 r2 |
+  r2 r8 o5 g8 r4 | r8 o5 e8 r4 r2 | r2 r8 o5 a8 r4 | r8 o5 d+8 r4 r2 |
+
+track deep harp vol=0.4 pan=0.28 rev=0.4
+  o3 e4 o3 g4 o3 b4 o3 g4 | L o3 e4 o3 g4 o3 b4 o3 g4 | o3 c4 o3 g4 o4 c4 o3 g4 | o2 a4 o3 a4 o4 c4 o3 a4 | o3 e4 o3 g4 o3 b4 o3 g4 |
+  o3 e4 o3 g4 o3 b4 o3 g4 | o3 g4 o3 b4 o4 d4 o3 b4 | o3 d4 o3 a4 o4 d4 o3 a4 | o2 b4 o3 b4 o4 d+4 o3 b4 |
+  o3 c4 o3 g4 o4 c4 o3 g4 | o3 d4 o3 a4 o4 d4 o3 a4 | o3 e4 o3 g4 o3 b4 o3 g4 | o2 b4 o3 b4 o4 d4 o3 b4 |
+  o3 c4 o3 g4 o4 c4 o3 g4 | o2 a4 o3 a4 o4 c4 o3 a4 | o3 f4 o3 a4 o4 c4 o3 a4 | o2 b4 o3 b4 o4 d+4 o3 b4 |
+
+track cold warmpad vol=0.4 pan=0 rev=0.5
+  o3 (e g b)1 | L o3 (e g b)1 | o3 (e g > c)1 | o3 (e a > c)1 | o3 (e g b)1 |
+  o3 (e g b)1 | o3 (g b > d)1 | o3 (f+ a > d)1 | o3 (f+ b > d+)1 |
+  o3 (e g > c)1 | o3 (f+ a > d)1 | o3 (e g b)1 | o3 (f+ b > d)1 |
+  o3 (e g > c)1 | o3 (e a > c)1 | o3 (f a > c)1 | o3 (f+ b > d+)1 |
+
+track giant bucium vol=0.5 pan=-0.2 rev=0.7
+  o3 e1 | L r1 | r1 | r1 | r2 o3 b2 |
+  o3 e1 | r1 | r1 | r1 |
+  r2 o4 c2 | r1 | r1 | o3 b1 |
+  r1 | r1 | r1 | r1 |
+
+track ice timpani vol=0.42 pan=0 rev=0.5
+  o2 e2 r2 | L r1 | r1 | r1 | o2 e2 r2 |
+  r1 | r1 | r1 | o2 b2 r2 |
+  r1 | r1 | r1 | o2 b2 r2 |
+  r1 | r1 | r1 | o2 b2 r2 |
+
+track floor contrabass vol=0.56 rev=0.16
+  o2 e1 | L o2 e1 | o3 c1 | o2 a1 | o2 e1 |
+  o2 e1 | o2 g1 | o3 d1 | o2 b1 |
+  o3 c1 | o3 d1 | o2 e1 | o2 b1 |
+  o3 c1 | o2 a1 | o2 f1 | o2 b1 |

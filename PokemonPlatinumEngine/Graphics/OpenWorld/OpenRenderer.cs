@@ -196,7 +196,7 @@ internal sealed class OpenRenderer
         if (scene.CaveShare > 0.02f || cave == null) cave = OpenCaves.LookOf(OpenCaves.At(scene.Map, scene.Feet + new Vector3(0, 1f, 0)));
         // A place's own light (plan 33 · GL6: Spikemuth's night, the Darkest Day) over the hour's, before the weather
         // and a season's light after the weather's, as the grid's (plan 46 · CP16; none is the rig itself)
-        var rig = OpenLook.UnderRock(ArtLook.Seasoned(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare, cave);
+        var rig = OpenLook.UnderRock(ArtLook.Seasoned(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare, cave, scene.Mood, scene.MoodShare);
         // (a guest's light falls on the land and the sky; people and bodies keep the hour's own)
         var bodyRig = rig;
         if (Guest != null) (bodyRig, rig) = (Guest.BodyLight(rig), Guest.Light(rig));
@@ -255,7 +255,7 @@ internal sealed class OpenRenderer
         shaders.SetCascades(lightVP, ends, texelWorld * 1.5f, new Vector3(Bias(0), Bias(1), Bias(2)),
             new Vector3(1f / cascades.SizeOf(0), 1f / cascades.SizeOf(1), 1f / cascades.SizeOf(2)), context.Quality.ShadowTaps);
         var lampAt = scene.Feet + new Vector3(0, (float)(OrbitCamera.Above + OpenLook.LampAbove), 0);
-        shaders.SetLamp(lampAt, OpenLook.LampStrength(scene.CaveShare), cave.Lamp, OpenLook.LampReach);
+        shaders.SetLamp(lampAt, OpenLook.LampStrength(scene.CaveShare), OpenLook.LampOf(scene.Mood, scene.MoodShare, cave.Lamp), OpenLook.LampReach);
         CaveLightsOf(scene);
         shaders.SetCave(cave, OpenLook.LampStrength(scene.CaveShare), caveLights);
         shaders.SetMirrorClip(false, 0f);
@@ -263,7 +263,7 @@ internal sealed class OpenRenderer
         shaders.SetGlow(rig.LampGlow, rig.HomeGlow, rig.GlowColor);
         // The player is lit by the light about them under rock too, as the rock round them is
         float lamp = OpenLook.LampStrength(scene.CaveShare);
-        var peopleLight = lamp > 0f ? bodyRig.Light with { SkyAmbient = bodyRig.Light.SkyAmbient + cave.Lamp * (lamp * 0.6f) + CaveLightAt(scene.Feet + new Vector3(0, 1f, 0)) * (lamp * 0.7f) } : bodyRig.Light;
+        var peopleLight = lamp > 0f ? bodyRig.Light with { SkyAmbient = bodyRig.Light.SkyAmbient + OpenLook.LampOf(scene.Mood, scene.MoodShare, cave.Lamp) * (lamp * 0.6f) + CaveLightAt(scene.Feet + new Vector3(0, 1f, 0)) * (lamp * 0.7f) } : bodyRig.Light;
         fs.SetLighting(lightVP[0], peopleLight, scene.Eye, 1f / cascades.SizeOf(0));
         fs.SetCharacterStyle(shadowStrength: 1f, rimStrength: rig.Rim);
         fs.SetFog(rig.FogColor, rig.FogAmount, rig.FogNear, rig.FogFar);
@@ -474,6 +474,15 @@ internal sealed class OpenRenderer
     private Vector3 farCentre, farSun;
     private int farAge;
 
+    // The middle map (18 m to 60 m) is drawn every other frame, never in the farthest one's: someone who runs through it
+    // is a hand's breadth on by then, which nobody sees at that distance, and no frame draws all three
+    private const float MiddleSlack = 1.1f;
+    private OpenMap? middleOf;
+    private uint middleTarget;
+    private float middleRadius;
+    private Vector3 middleCentre, middleSun;
+    private bool middleKept;
+
     private void RenderShadows(OpenScene scene, LightRig rig, OpenView view, CharacterRig? rigModel, Matrix4x4 root)
     {
         float aspect = (float)context.PartWidth / context.PartHeight;
@@ -493,6 +502,14 @@ internal sealed class OpenRenderer
                     && Vector3.DistanceSquared(centre, farCentre) < FarSlack * FarSlack && Vector3.Dot(sun, farSun) > 0.999995f;
                 if (same && ++farAge < FarFrames) continue;
                 (farOf, farTarget, farRadius, farCentre, farSun, farAge) = (scene.Map, cascades.Target(i).Id, radius, centre, sun, 0);
+            }
+            else if (i == 1)
+            {
+                radius *= 1.03f;
+                bool same = ReferenceEquals(middleOf, scene.Map) && middleTarget == cascades.Target(i).Id && middleRadius == radius
+                    && Vector3.DistanceSquared(centre, middleCentre) < MiddleSlack * MiddleSlack && Vector3.Dot(sun, middleSun) > 0.999995f;
+                if (same && !middleKept) { middleKept = true; continue; }
+                (middleOf, middleTarget, middleRadius, middleCentre, middleSun, middleKept) = (scene.Map, cascades.Target(i).Id, radius, centre, sun, false);
             }
             var (camera, clipNear, clipFar) = OpenCascades.Fit(centre, radius, sun, size);
             sliceRadius[i] = radius;
@@ -645,6 +662,7 @@ internal sealed class OpenRenderer
     // The land's pieces of a pass, gathered in their order and drawn as one run (MeshRuns): they share a material and
     // stand where they were made, and a region's land in view is hundreds of them
     private readonly List<Mesh> run = new();
+    private readonly List<(float Away, Mesh Land)> nearFirst = new();
 
     private void DrawLand(OpenView view, OpenScene scene)
     {
@@ -658,11 +676,16 @@ internal sealed class OpenRenderer
         {
             if (chunk.Level < ChunksAt.Length) ChunksAt[chunk.Level]++;
             if (!view.Sees(chunk.Min, chunk.Max)) continue;
-            run.Add(chunk.Surface);
+            float dx = MathF.Max(0f, MathF.Max(chunk.Min.X - scene.Eye.X, scene.Eye.X - chunk.Max.X)), dz = MathF.Max(0f, MathF.Max(chunk.Min.Z - scene.Eye.Z, scene.Eye.Z - chunk.Max.Z));
+            nearFirst.Add((dx * dx + dz * dz, chunk.Surface));
             FrameProfiler.Count(chunk.SurfaceTriangles);
             TerrainTriangles += chunk.SurfaceTriangles;
             ChunksDrawn++;
         }
+        // (from near to far, so a hill's far side is never shaded under its near one)
+        nearFirst.Sort(static (a, b) => a.Away.CompareTo(b.Away));
+        foreach (var (_, land) in nearFirst) run.Add(land);
+        nearFirst.Clear();
         if (horizonLoaded) { run.Add(horizon); FrameProfiler.Count(horizon.TriangleCount); }
         foreach (var tile in between)
         {

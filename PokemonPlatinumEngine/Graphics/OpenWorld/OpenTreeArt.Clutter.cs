@@ -14,6 +14,7 @@ internal static partial class OpenTreeArt
         var b = new MeshBuilder();
         if (CaveClutter(b, kind)) return b;
         var dark = Mix(look.BroadDark.A, look.BroadLight.A, 0.38f); var light = Mix(look.BroadLight.B, Rgb(206, 230, 120), 0.18f);
+        if (StrandClutter(b, kind, look, dark, light)) return b;
         switch (kind)
         {
             case OpenClutterKind.Bush: Shrub(b, 61, dark, light, null); break;

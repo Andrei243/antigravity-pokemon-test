@@ -1,0 +1,52 @@
+# Salina Ocnei, the halls of white salt and the lake at the bottom that is as still as a held breath: a vibraphone's few
+# notes let ring in a very long room, a choir far off, salt water falling a drop at a time on a cimbalom, a caval that
+# comes halfway through as if someone sang to hear the hall answer, and one low bell where the old lift stops. At night a
+# celesta and a nai. Original composition for this game (plan 46 · CP22), in the modern sound.
+title Salina Ocnei
+tempo 58
+meter 4/4
+reverb 0.5
+nighttempo 0.94
+room hall 3.6 predelay=0.05
+
+track halls vibraphone night=celesta vol=0.74 pan=-0.14 rev=0.6
+  r1 | L r4 o5 c+4 f+2 | o5 a4 f+4 d2 | r4 o5 c+4 e2 | o5 g+4 e4 o4 b2 |
+  r1 | r2 o5 b4 f+4 | r1 | r2 o5 g+4 c+4 |
+  o5 f+4 a4 o6 d2 | o6 c+4 o5 a4 e2 | o5 d4 f+4 b2 | o5 a4 f+4 c+2 |
+  r1 | r2 o5 b4 g+4 | r1 | r2 o5 c+4 f+4 |
+
+track singer caval night=nai vol=0.64 pan=0.16 rev=0.56
+  r1 | L r1 | r1 | r1 | r1 |
+  o5 c+4. d8 c+4 o4 a4 | o4 b4 o5 d4 f+2 | o5 f+4. e8 d4 o4 a4 | o4 g+2 o5 c+4 r4 |
+  r1 | r1 | r1 | r1 |
+  o5 d4. e8 f+4 a4 | o5 g+4. f+8 e4 o4 b4 | o5 c+2 o4 g+4 o5 c+4 | o4 f+2. r4 |
+
+track drops cimbalom vol=0.2 pan=0.4 rev=0.7
+  r8 o5 a8 r4 r4 o5 c+8 r8 | L r4 r8 o5 f+8 r2 | o5 a8 r8 r4 r8 o5 f+8 r4 | r2 r8 o5 a8 o5 c+8 r8 | r8 o5 b8 r4 r4 o5 e8 r8 |
+  r4 r8 o5 f+8 r2 | o5 b8 r8 r4 r8 o5 f+8 r4 | r2 r8 o5 a8 o5 d8 r8 | r8 o5 g+8 r4 r4 o5 c+8 r8 |
+  r4 r8 o5 f+8 r2 | o5 a8 r8 r4 r8 o5 e8 r4 | r2 r8 o5 b8 o5 d8 r8 | r8 o5 a8 r4 r4 o5 c+8 r8 |
+  r4 r8 o5 f+8 r2 | o5 b8 r8 r4 r8 o5 g+8 r4 | r2 r8 o5 g+8 o5 c+8 r8 | r8 o5 a8 r4 r4 o5 c+8 r8 |
+
+track air choir night=warmpad vol=0.4 pan=0 rev=0.6
+  o3 (f+ a > c+)1 | L o3 (f+ a > c+)1 | o3 (f+ a > d)1 | o3 (a > c+ e)1 | o3 (g+ b > e)1 |
+  o3 (f+ a > c+)1 | o3 (f+ b > d)1 | o3 (f+ a > d)1 | o3 (g+ > c+ f)1 |
+  o3 (f+ a > d)1 | o3 (a > c+ e)1 | o3 (f+ b > d)1 | o3 (f+ a > c+)1 |
+  o3 (f+ a > d)1 | o3 (g+ b > e)1 | o3 (g+ > c+ f)1 | o3 (f+ a > c+)1 |
+
+track lift bell vol=0.2 pan=-0.3 rev=0.7
+  o3 f+1 | L r1 | r1 | r1 | o3 e1 |
+  r1 | r1 | r1 | o3 f+1 |
+  r1 | r1 | r1 | o3 f+1 |
+  r1 | r1 | r1 | o3 f+1 |
+
+track deep contrabass vol=0.6 rev=0.2
+  o2 f+1 | L o2 f+1 | o3 d1 | o2 a1 | o3 e1 |
+  o2 f+1 | o2 b1 | o3 d1 | o3 c+1 |
+  o3 d1 | o2 a1 | o2 b1 | o2 f+1 |
+  o3 d1 | o3 e1 | o3 c+1 | o2 f+1 |
+
+track tap kit vol=0.14 pan=-0.55 rev=0.8
+  r1 | L r1 | r2 r8 w8 r8 w8 | r1 | r1 |
+  r1 | r2 r8 w8 r8 w8 | r1 | r1 |
+  r1 | r2 r8 w8 r8 w8 | r1 | r1 |
+  r1 | r2 r8 w8 r8 w8 | r1 | r1 |

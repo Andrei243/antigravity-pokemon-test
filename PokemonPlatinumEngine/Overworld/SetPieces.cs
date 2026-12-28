@@ -20,7 +20,12 @@ public enum SetPiece
     /// <summary>The same on its way down.</summary>
     ElevatorDown,
     /// <summary>The Hall of Fame's machine: a ball for each of the team set in its sockets, then all of them lit (<c>PlayHallOfFameHealingAnimation</c>).</summary>
-    HallOfFame
+    HallOfFame,
+    /// <summary>The boat rowed over Salina Ocnei's salt lake to its west shore with the player aboard, and back to its east (plan 46 · CP22; <see cref="OpenWorld.SaltMine"/>).</summary>
+    BoatWest,
+    BoatEast,
+    /// <summary>Salina Ocnei's old lift going up with the Stillers' chains and jamming halfway, as it always has.</summary>
+    MineLift
 }
 
 /// <summary>Something a set piece is heard to do at a moment of its own: a sound of the bank, or the heal's fanfare.</summary>
@@ -186,6 +191,8 @@ public static class SetPieces
         SetPiece.Heal or SetPiece.HallOfFame => MachineLength(count),
         SetPiece.PcOn => PcOnSeconds,
         SetPiece.PcOff => PcOffSeconds,
+        SetPiece.BoatWest or SetPiece.BoatEast => OpenWorld.SaltMine.CrossSeconds,
+        SetPiece.MineLift => OpenWorld.SaltMine.LiftSeconds,
         _ => ElevatorLength(count)
     };
 
@@ -197,6 +204,9 @@ public static class SetPieces
         SetPiece.PcOff => "pc off",
         SetPiece.ElevatorUp => "elevator up",
         SetPiece.ElevatorDown => "elevator down",
+        SetPiece.BoatWest => "boat west",
+        SetPiece.BoatEast => "boat east",
+        SetPiece.MineLift => "lift",
         _ => "halloffame"
     };
 
@@ -222,6 +232,16 @@ public static class SetPieces
                 break;
             case SetPiece.PcOff:
                 yield return new SetPieceCue(0f, "pc_off", false);
+                break;
+            case SetPiece.BoatWest:
+            case SetPiece.BoatEast:
+                // The oars going in, once a stroke
+                for (int stroke = 0; stroke < OpenWorld.SaltMine.Strokes; stroke++)
+                    yield return new SetPieceCue(OpenWorld.SaltMine.RowFrom + stroke * OpenWorld.SaltMine.StrokeSeconds, "oar", false);
+                break;
+            case SetPiece.MineLift:
+                for (float at = 0f; at < OpenWorld.SaltMine.ClimbSeconds - 0.2f; at += HumSeconds) yield return new SetPieceCue(at, "lift_hum", false);
+                yield return new SetPieceCue(OpenWorld.SaltMine.ClimbSeconds, "lift_stop", false);
                 break;
             default:
                 int hums = Math.Clamp(count, 1, MostHums);

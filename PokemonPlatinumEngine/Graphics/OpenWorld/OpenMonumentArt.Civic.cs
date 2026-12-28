@@ -18,7 +18,7 @@ internal static partial class OpenMonumentArt
     private static bool IsStadium(OpenBuilding b) => b.Kind == BuildingKind.Hall && b.Sign != null && b.Sign.EndsWith("STADIUM", StringComparison.Ordinal);
 
     /// <summary>Whether a building is one of those modelled whole rather than laid out by the kit.</summary>
-    public static bool IsCivic(OpenBuilding b) => b.Kind is BuildingKind.PokemonCenter or BuildingKind.Gym || IsStadium(b);
+    public static bool IsCivic(OpenBuilding b) => b.Kind is BuildingKind.PokemonCenter or BuildingKind.Gym || IsStadium(b) || IsLeague(b);
 
     /// <summary>Builds one in its own frame: its box's middle on the floor, its front toward +z, metres; <paramref name="drop"/> is how far under its floor the lowest land lies.</summary>
     public static MeshBuilder BuildCivic(OpenBuilding b, OpenBuildingPlan plan, KitBuilder kit, float width, float depth, float height, float drop,
@@ -28,6 +28,7 @@ internal static partial class OpenMonumentArt
         bool wooden = b.Town == Architecture.Wooden;
         if (b.Kind == BuildingKind.PokemonCenter) mason.PokemonCenter(b.Town);
         else if (b.Kind == BuildingKind.Gym) mason.Gym(TownsColour(b.Name), b.Town, b.Sign ?? "GYM");
+        else if (IsLeague(b)) mason.League(b.Sign!);
         else mason.Stadium(TownsColour(b.Name), b.Sign!);
         return mason.Mesh;
     }

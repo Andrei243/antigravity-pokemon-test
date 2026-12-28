@@ -109,6 +109,7 @@ internal sealed class SkinnedModel
         Gpu.Upload(ref mesh, "rig");
         var uploaded = new SkinnedModel { Mesh = mesh, BoneCount = boneCount };
         uploaded.AttachBones(n);
+        if (source.Coarse is { Length: > 0 } coarse) uploaded.AttachCoarse(coarse);
         return uploaded;
     }
 
@@ -136,11 +137,37 @@ internal sealed class SkinnedModel
         Rlgl.DisableVertexArray();
     }
 
+    // The coarse body: the same buffers through a vertex array of its own, with indices of its own
+    private Mesh coarseMesh;
+    private uint coarseArray, coarseElements;
+
+    private unsafe void AttachCoarse(int[] indices)
+    {
+        var short16 = new ushort[indices.Length];
+        for (int i = 0; i < indices.Length; i++) short16[i] = (ushort)indices[i];
+        fixed (ushort* data = short16)
+        {
+            coarseArray = Gpu.VertexArray(Mesh, () =>
+            {
+                Rlgl.EnableVertexBuffer(boneIndexBuffer);
+                Rlgl.SetVertexAttribute(BoneIndexLocation, 4, GlUnsignedByte, false, 0, 0);
+                Rlgl.EnableVertexAttribute(BoneIndexLocation);
+                Rlgl.EnableVertexBuffer(boneWeightBuffer);
+                Rlgl.SetVertexAttribute(BoneWeightLocation, 4, GlFloat, false, 0, 0);
+                Rlgl.EnableVertexAttribute(BoneWeightLocation);
+            }, data, short16.Length * sizeof(ushort), "rig", out coarseElements);
+        }
+        coarseMesh = Mesh;
+        coarseMesh.VaoId = coarseArray;
+        coarseMesh.TriangleCount = indices.Length / 3;
+    }
+
     /// <summary>
     /// Draws the model posed by <paramref name="skin"/> (from <see cref="Skeleton.Evaluate"/>) and placed by
-    /// <paramref name="model"/> (System.Numerics row-vector convention), with a skinned program's material.
+    /// <paramref name="model"/> (System.Numerics row-vector convention), with a skinned program's material;
+    /// <paramref name="coarse"/>, in the fewer triangles its mesh was given for that (<see cref="SdfMesh.Coarse"/>).
     /// </summary>
-    public void Draw(Material material, ReadOnlySpan<Matrix4x4> skin, Matrix4x4 model)
+    public void Draw(Material material, ReadOnlySpan<Matrix4x4> skin, Matrix4x4 model, bool coarse = false)
     {
         int count = Math.Min(BoneCount, skin.Length);
         for (int b = 0; b < count; b++)
@@ -159,13 +186,20 @@ internal sealed class SkinnedModel
             BoneLocations[shader.Id] = location;
         }
         if (location >= 0) Raylib.SetShaderValueV(shader, location, rows, ShaderUniformDataType.Vec4, count * 3);
-        Raylib.DrawMesh(Mesh, material, Matrix4x4.Transpose(model));
-        FrameProfiler.Count(Mesh.TriangleCount);
+        var mesh = coarse && coarseArray != 0 ? coarseMesh : Mesh;
+        Raylib.DrawMesh(mesh, material, Matrix4x4.Transpose(model));
+        FrameProfiler.Count(mesh.TriangleCount);
     }
 
     /// <summary>Frees the mesh and its buffers, the two of the bones among them. Call on the main thread, once.</summary>
     public void Unload()
     {
+        if (coarseArray != 0)
+        {
+            Gpu.UnloadVertexArray(coarseArray);
+            Gpu.UnloadVertexBuffer(coarseElements);
+            coarseArray = coarseElements = 0;
+        }
         if (boneIndexBuffer != 0) Gpu.UnloadVertexBuffer(boneIndexBuffer);
         if (boneWeightBuffer != 0) Gpu.UnloadVertexBuffer(boneWeightBuffer);
         boneIndexBuffer = boneWeightBuffer = 0;

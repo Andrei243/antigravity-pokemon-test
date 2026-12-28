@@ -7,7 +7,7 @@ namespace PokemonPlatinumEngine.OpenWorld;
 /// player's capsule mapped to the original's <see cref="BattleTerrain"/>, as <c>GameEngine.TerrainAt</c> maps the
 /// grid's tile, so the Dive and Dusk Balls, Camouflage, Nature Power and Secret Power and the battle's stage go by it.
 /// Deep grass is the tall grass's; the lighter grasses, the highland and a path are the plain's; the two rocks are a
-/// mountain's; the cave's floor a cave's; sand, snow and the marsh's mud their own; and in water (swimming, or standing
+/// mountain's; the cave's floor, a salt mine's and an ice cave's a cave's; sand, snow and the marsh's mud their own; and in water (swimming, or standing
 /// where the water is over the feet) the water's. GPU-free.
 /// </summary>
 public static class OpenBattleGround
@@ -18,7 +18,7 @@ public static class OpenBattleGround
         OpenCover.GrassDeep => BattleTerrain.Grass,
         OpenCover.Grass or OpenCover.GrassLight or OpenCover.Highland or OpenCover.Path or OpenCover.Paving => BattleTerrain.Plain,
         OpenCover.Rock or OpenCover.RockDark or OpenCover.ClimbableRock => BattleTerrain.Mountain,
-        OpenCover.CaveFloor => BattleTerrain.Cave,
+        OpenCover.CaveFloor or OpenCover.Salt or OpenCover.Ice => BattleTerrain.Cave,
         OpenCover.Sand => BattleTerrain.Sand,
         OpenCover.Snow => BattleTerrain.Snow,
         OpenCover.Mud => BattleTerrain.GreatMarsh,

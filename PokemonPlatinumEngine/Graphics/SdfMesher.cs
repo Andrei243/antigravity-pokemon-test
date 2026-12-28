@@ -27,6 +27,9 @@ internal sealed class SdfMesh
     /// <summary>Three per triangle, counter-clockwise seen from outside.</summary>
     public int[] Indices = Array.Empty<int>();
 
+    /// <summary>The same surface in fewer triangles over the same vertices, for a body seen from far and for its shadow; null for most meshes (<see cref="CoarseMesh"/>).</summary>
+    public int[]? Coarse;
+
     public int VertexCount => Positions.Length;
     public int TriangleCount => Indices.Length / 3;
 

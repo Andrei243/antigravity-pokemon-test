@@ -210,8 +210,12 @@ internal sealed class OpenFigureDraw
             if (!f.Saying && f.Gesture == null && !f.Exclaiming && !f.Dancing && f.Posed is null or Overworld.Stance.Stand) (person.Idle, person.IdleShare) = IdleActs.At(seed, time);
         }
         // (a grown rig's gait from its own motion: plan 30 · FM6)
-        if (f.Kind == OpenFigureKind.Person && grownMotion.TryGetValue(f.Key, out var gm)) gm.Fill(ref person);
-        if (f.Kind == OpenFigureKind.Person && !moving) Act(f, ref person, time);
+        // (whoever is set sitting or lying and moves all the same is carried, as the salt cutter in his boat is: no step of theirs)
+        bool carried = moving && f.Posed is not (null or Overworld.Stance.Stand);
+        if (carried) person.WalkBlend = 0f;
+        else if (f.Kind == OpenFigureKind.Person && grownMotion.TryGetValue(f.Key, out var gm)) gm.Fill(ref person);
+        if (carried) person.Running = false;
+        if (f.Kind == OpenFigureKind.Person && (!moving || carried)) Act(f, ref person, time);
         var pokemon = new PokePose { Time = (float)(time % 3600.0) + offset, Walk = m.Walk, Moving = moving ? 1f : 0f };
         return (person, pokemon);
     }
@@ -298,7 +302,8 @@ internal sealed class OpenFigureDraw
                 if (view is { } v && !Sees(v, f)) { off++; continue; }
                 var (person, _) = PoseOf(f, time);
                 // (turned the way its grown motion has it, which eases and step-turns: plan 30 · FM6)
-                float turned = grownMotion.TryGetValue(f.Key, out var gm) ? gm.Yaw : f.Yaw;
+                // (whoever sits or lies faces the way they were set, carried along or not)
+                float turned = (f.Posed is null or Overworld.Stance.Stand) && grownMotion.TryGetValue(f.Key, out var gm) ? gm.Yaw : f.Yaw;
                 var root = Matrix4x4.CreateRotationY(turned) * Matrix4x4.CreateTranslation(f.Feet);
                 if (f.Dancing && f.Posed is null or Overworld.Stance.Stand && person.WalkBlend < 0.05f)
                 {
@@ -307,7 +312,9 @@ internal sealed class OpenFigureDraw
                 }
                 else if (f.Gesture == Overworld.Gesture.Jump)
                     root *= Matrix4x4.CreateTranslation(0f, CharacterAnimation.JumpLift(f.GestureAge % Acting.JumpSeconds) / 32f * OpenBuildingKit.MetresPerTile, 0f);
-                CharacterRenderer.Draw(context, rig, person, root, pass);
+                // A shadow, and whoever stands well off, in fewer triangles
+                float off2 = Vector3.DistanceSquared(f.Feet, eye);
+                CharacterRenderer.Draw(context, rig, person, root, pass, coarse: off2 > (pass == CharacterPass.Depth ? OpenFigures.CoarseShadow * OpenFigures.CoarseShadow : OpenFigures.CoarseReach * OpenFigures.CoarseReach));
             }
             else
             {

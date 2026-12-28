@@ -10,7 +10,7 @@ namespace PokemonPlatinumEngine.Graphics;
 /// bones by role and side, so one clip serves every species of a body plan, and actions are layered over the idle
 /// loop. No GPU calls, so tests can pose a model and check where it ends up.
 /// </summary>
-internal static class PokemonAnimation
+internal static partial class PokemonAnimation
 {
     /// <summary>Radians per second of the idle loop: one breath every 1.7 s at tempo 1.</summary>
     internal const float Beat = MathF.Tau / 1.7f;
@@ -168,7 +168,9 @@ internal static class PokemonAnimation
         // On the move the idle shows at half its strength under the walk (plan 10 · F2)
         float moving = Math.Clamp(p.Moving, 0f, 1f) * (1f - down);
         if (!m.OwnIdle) Idle(m, IdleTime(p) * m.Tempo, (1f - down) * (1f - 0.6f * tired) * (1f - 0.5f * charge) * (1f - 0.5f * moving), pose);
-        if (moving > 0f && !(m.Imported?.Has(ClipRole.Walk) == true)) Walk(m, p.Walk, moving, pose);
+        // (a run takes the walk's place: plan 50 · IP4)
+        if (moving > 0f && p.Run < 1f && !(m.Imported?.Has(ClipRole.Walk) == true)) Walk(m, p.Walk, p.Run > 0f ? moving * (1f - p.Run) : moving, pose);
+        LandClips(m.Bones, m.Plan, m.Hovers, m.Height, p, pose);
         if (tired > 0f && !(m.Imported?.Has(ClipRole.Tired) == true)) Tired(m, tired, IdleTime(p), pose);
         if (charge > 0f) Charge(m, charge, IdleTime(p), pose);
         if (p.Entry > 0f && p.Entry < 1f) Entry(m, p.Entry, pose);

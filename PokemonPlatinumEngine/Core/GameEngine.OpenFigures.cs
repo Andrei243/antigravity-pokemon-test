@@ -92,6 +92,7 @@ public partial class GameEngine
         GatherLetsGoFigures(field);
         // A Leader's trial: its flock and its carts' ponies and drovers (plan 46 · CP21)
         GatherTrialFigures();
+        GatherMineFigures();
         // Whoever passes by (style guide, "Open world", "Townsfolk"): the picture's alone
         GatherTownsfolk(field, player);
         // A tool's figures put in by hand (the harness's crowd, standing about the village)

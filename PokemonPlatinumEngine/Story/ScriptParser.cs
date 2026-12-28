@@ -1774,9 +1774,13 @@ public static class ScriptParser
             // The original's set pieces (plan 09 · L12): each is played where the player stands and waited for
             case "anim":
             {
-                // anim heal | anim pc on|off | anim elevator up|down [hums] | anim halloffame
-                switch (r.OneOf("heal", "pc", "elevator", "halloffame"))
+                // anim heal | anim pc on|off | anim elevator up|down [hums] | anim halloffame | anim boat west|east | anim lift
+                switch (r.OneOf("heal", "pc", "elevator", "halloffame", "boat", "lift"))
                 {
+                    case "boat":
+                        return new Instruction { Op = Op.Anim, Line = line, Piece = r.OneOf("west", "east") == "west" ? SetPiece.BoatWest : SetPiece.BoatEast };
+                    case "lift":
+                        return new Instruction { Op = Op.Anim, Line = line, Piece = SetPiece.MineLift };
                     case "heal":
                         return new Instruction { Op = Op.Anim, Line = line, Piece = SetPiece.Heal };
                     case "pc":

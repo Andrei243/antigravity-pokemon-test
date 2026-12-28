@@ -18772,6 +18772,10 @@
         "accent": "en-us"
       }
     },
+    "old_salt_cutter": {
+      "note": "first spoken at salina_ocnei.txt(78)",
+      "provisional": true
+    },
     "oleana": {
       "note": "first spoken at Wyndon_RoseTower.txt(8)",
       "brief": {
@@ -23739,6 +23743,7 @@
     "Old Lady": "old_lady",
     "Old Man": "look:old_man",
     "Old Pell Dunmore": "old_pell_dunmore",
+    "Old Salt Cutter": "old_salt_cutter",
     "Old Woman": "look:old_woman",
     "Oleana": "oleana",
     "Olivia": "olivia",

@@ -93,8 +93,26 @@ internal static class OpenLook
     /// <summary>The hour the Darkest Day's light is drawn from before its colour is laid over it.</summary>
     public const float DarkestDayHour = 19.5f;
 
+    /// <summary>The lights of a cave of its own rock (plan 46 · CP22; style guide, "Open world", "A cave's own air"): seen only under it.</summary>
+    public const string Salt = "salt", Ice = "ice";
+
     /// <summary>Whether a light's name is one the open world draws.</summary>
-    public static bool IsMood(string? mood) => mood is Night or DarkestDay;
+    public static bool IsMood(string? mood) => mood is Night or DarkestDay or Salt or Ice;
+
+    /// <summary>A cave's own air: the light from its walls, its haze and how far one sees through it, and the light about the player.</summary>
+    public readonly record struct CaveAir(Vector3 Sky, Vector3 Ground, Vector3 Haze, float Near, float Far, Vector3 Lamp);
+
+    /// <summary>The air of a salt mine or an ice cave; null for every other light, whose caves are the cave rig's.</summary>
+    public static CaveAir? CaveAirOf(string? mood) => mood switch
+    {
+        Salt => new(new(0.60f, 0.58f, 0.62f), new(0.52f, 0.48f, 0.46f), new(0.30f, 0.28f, 0.31f), 24f, 120f, new(0.44f, 0.38f, 0.29f)),
+        Ice => new(new(0.60f, 0.68f, 0.78f), new(0.50f, 0.58f, 0.67f), new(0.18f, 0.25f, 0.35f), 22f, 100f, new(0.42f, 0.41f, 0.38f)),
+        _ => null
+    };
+
+    /// <summary>The light about the player where a cave has an air of its own, eased in with it.</summary>
+    public static Vector3 LampOf(string? mood, float share, Vector3? plain = null) =>
+        CaveAirOf(mood) is { } air ? Vector3.Lerp(plain ?? LampColour, air.Lamp, LampStrength(share)) : plain ?? LampColour;
 
     /// <summary>
     /// A place's own light eased over the rig of the hour by <paramref name="share"/> (smoothed): <see cref="Night"/> is
@@ -104,7 +122,7 @@ internal static class OpenLook
     public static LightRig InMood(LightRig open, string? mood, float share)
     {
         share = Math.Clamp(share, 0f, 1f);
-        if (share <= 0f || !IsMood(mood)) return open;
+        if (share <= 0f || mood is not (Night or DarkestDay)) return open;
         float s = share * share * (3f - 2f * share);
         var target = mood == Night ? Open(NightHour) : DarkestDayRig();
         return LightRig.Lerp(open, target, s);
@@ -160,7 +178,7 @@ internal static class OpenLook
     /// reaches through a mouth stays lit, and the rock under it is lit by the light about the player
     /// (<see cref="LampColour"/>) instead.
     /// </summary>
-    public static LightRig UnderRock(LightRig open, float share, CaveLook? look = null)
+    public static LightRig UnderRock(LightRig open, float share, CaveLook? look = null, string? mood = null, float moodShare = 0f)
     {
         share = Math.Clamp(share, 0f, 1f);
         if (share <= 0f) return open;
@@ -173,6 +191,18 @@ internal static class OpenLook
             Post = cave.Post with { TiltShift = 0f, Dof = 0f },
             CloudShade = 0f, Rim = cave.Rim
         };
+        if (CaveAirOf(mood) is { } air)
+        {
+            // Its own walls' light and haze, and the lamps that stand in it lit whatever the hour outside
+            float m = LampStrength(moodShare);
+            under = under with
+            {
+                Light = under.Light with { SkyAmbient = Vector3.Lerp(under.Light.SkyAmbient, air.Sky, m), GroundAmbient = Vector3.Lerp(under.Light.GroundAmbient, air.Ground, m) },
+                FogColor = Vector3.Lerp(under.FogColor, air.Haze, m),
+                FogNear = under.FogNear + (air.Near - under.FogNear) * m, FogFar = under.FogFar + (air.Far - under.FogFar) * m,
+                LampGlow = open.LampGlow + (1f - open.LampGlow) * m
+            };
+        }
         return LightRig.Lerp(open, under, s);
     }
 

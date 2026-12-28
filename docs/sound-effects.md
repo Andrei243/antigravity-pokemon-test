@@ -98,6 +98,7 @@ Every sound effect of the game (plan 05 · A3), what it stands for in the origin
 | `contest_cheer` | — | The crowd of a Hoenn contest warms to an appeal: clapping over a soft bed of noise and a whoop gliding up. |
 | `contest_groan` | — | The crowd of a Hoenn contest cools: a low murmur sliding downward. |
 | `contest_judge` | — | The judge of a Hoenn contest takes notice of a combo begun, or looks away: a short voiced "hm!". |
+| `oar` | — | The salt cutter's oars go into the lake of Salina Ocnei and pull (plan 46 · CP22, `anim boat`), once a stroke: wood on its pin, the blade drawn through still water, a drop or two off its end, and the hall's echo. |
 | `tower_bell` | — | A bell of the delta's reed towers rings (plan 46 · CP19, Pavel's bell glide): a brass bell struck once and left to hum in the open air, its clapper falling back on it. |
 
 **The Underground** (plan 06 · R16a) has no sounds of its own yet, and plays ones the game already has until plan 05 · A6 gives it its own: `stairs` going down, coming up and through a base's way in; `poketch_beep` for the radar's pulse and as the wall's game begins; in the wall, `ledge` for a blow of the pick, `rock_smash` for one of the hammer, `bump` on bare dark rock, `select` as a thing is bared, `levelup` when the last is out and `boulder` when the wall falls in; `exclaim` as a trap goes off, `cursor` for a turn in a hole or a bubble burst and `bump` for a blow at a trap's boulder; `rock_smash` for the Digger Drill; `levelup` for a flag put up at home.
