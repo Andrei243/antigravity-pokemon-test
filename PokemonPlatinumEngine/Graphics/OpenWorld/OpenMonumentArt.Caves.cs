@@ -113,12 +113,12 @@ internal static partial class OpenMonumentArt
         public void SaltCrystals(int seed)
         {
             Art pale = SaltArt(SaltPale), pink = SaltArt(SaltPink); float reach = MathF.Min(w, d) / 2f;
-            for (int i = 0; i < 11; i++)
+            for (int i = 0; i < 19; i++)
             {
                 float a = i * 2.4f + Roll(seed, i, 661) * 0.8f, r = i == 0 ? 0f : reach * (0.30f + 0.62f * Roll(seed, i, 662));
-                float size = i == 0 ? h * 0.36f : h * (0.10f + 0.20f * Roll(seed, i, 663)) * (1.15f - r / reach * 0.5f);
+                float size = i == 0 ? h * 0.22f : h * (0.07f + 0.13f * Roll(seed, i, 663)) * (1.3f - r / reach * 0.6f);
                 size = MathF.Min(size, reach - r * 0.6f);
-                Lump(new(MathF.Sin(a) * r, size * (0.5f + 0.35f * Roll(seed, i, 664)), MathF.Cos(a) * r), new(size, size * (i == 0 ? 1.5f : 1.1f), size), a, 0.12f + 0.42f * Roll(seed, i, 665), Roll(seed, i, 666) < 0.28f ? pink : pale, Dim(0.92f + 0.08f * Roll(seed, i, 667)));
+                Lump(new(MathF.Sin(a) * r, size * (0.5f + 0.35f * Roll(seed, i, 664)), MathF.Cos(a) * r), new(size, size * (1.2f + 1.3f * (1f - r / reach)), size), a, 0.12f + 0.42f * Roll(seed, i, 665), Roll(seed, i, 666) < 0.28f ? pink : pale, Dim(0.92f + 0.08f * Roll(seed, i, 667)));
             }
         }
 

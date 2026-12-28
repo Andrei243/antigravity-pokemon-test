@@ -210,8 +210,12 @@ internal sealed class OpenFigureDraw
             if (!f.Saying && f.Gesture == null && !f.Exclaiming && !f.Dancing && f.Posed is null or Overworld.Stance.Stand) (person.Idle, person.IdleShare) = IdleActs.At(seed, time);
         }
         // (a grown rig's gait from its own motion: plan 30 · FM6)
-        if (f.Kind == OpenFigureKind.Person && grownMotion.TryGetValue(f.Key, out var gm)) gm.Fill(ref person);
-        if (f.Kind == OpenFigureKind.Person && !moving) Act(f, ref person, time);
+        // (whoever is set sitting or lying and moves all the same is carried, as the salt cutter in his boat is: no step of theirs)
+        bool carried = moving && f.Posed is not (null or Overworld.Stance.Stand);
+        if (carried) person.WalkBlend = 0f;
+        else if (f.Kind == OpenFigureKind.Person && grownMotion.TryGetValue(f.Key, out var gm)) gm.Fill(ref person);
+        if (carried) person.Running = false;
+        if (f.Kind == OpenFigureKind.Person && (!moving || carried)) Act(f, ref person, time);
         var pokemon = new PokePose { Time = (float)(time % 3600.0) + offset, Walk = m.Walk, Moving = moving ? 1f : 0f };
         return (person, pokemon);
     }

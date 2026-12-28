@@ -342,7 +342,8 @@ internal sealed class OpenTownsfolk
         var built = of.Buildings.GroupBy(b => of.AreaAt(MiddleOf(b))?.Key).Where(g => g.Key != null).ToDictionary(g => g.Key!, g => g.Count());
         foreach (var area in of.Areas)
         {
-            if (area.Polygon.Count < 3) continue;
+            // (nobody strolls through a mine or an ice cave: whoever is there is one of the place's own)
+            if (area.Polygon.Count < 3 || OpenLook.CaveAirOf(area.Light) != null) continue;
             float x0 = area.Polygon.Min(p => p.X) / 1000f, x1 = area.Polygon.Max(p => p.X) / 1000f, z0 = area.Polygon.Min(p => p.Z) / 1000f, z1 = area.Polygon.Max(p => p.Z) / 1000f;
             folks.Add(new Folk
             {
@@ -387,7 +388,7 @@ internal sealed class OpenTownsfolk
             stops.Add(Before(b, d.Range(-1f, 1f)));
         }
         foreach (var m in map.Markers)
-            if (folk.Area.Contains(m.Pos)) stops.Add((m.Pos, (float)OpenYaw.Radians(m.Yaw)));
+            if (folk.Area.Contains(m.Pos) && OpenLook.CaveAirOf(map.AreaAt(m.Pos)?.Light) == null) stops.Add((m.Pos, (float)OpenYaw.Radians(m.Yaw)));
         stops = stops.Where(s => mesh.Nearest(s.At, 2.0) is { } on && !mesh.Polygons[on.Polygon].Swim).Select(s => (mesh.Nearest(s.At, 2.0)!.Value.Point, s.Yaw)).ToList();
         stops = stops.Where(s => !Blocked(inTheWay, new Vector3((float)s.At.MetresX, 0, (float)s.At.MetresZ), 0.3f)).ToList();
         if (stops.Count < 3) return new Plans(rounds, flocks, knots, idlers);

@@ -37,8 +37,11 @@ public partial class GameEngine
     private (SetPiece Piece, float Age)? MinePieceNow()
     {
         if (minePiece is not { } p) return null;
-        float age = (float)(FrameClock.Now - p.Born);
-        if (age >= 0f && age < SetPieces.Length(p.Piece, 0) + 0.25f) return (p.Piece, age);
+        float age = (float)(FrameClock.Now - p.Born), length = SetPieces.Length(p.Piece, 0);
+        if (age >= 0f && age < length) return (p.Piece, age);
+        // The boat stays where it came to, with whoever is aboard, until its script has the dark over it and says where it lies
+        bool there = flow.Story.Has(SaltMine.BoatWestFlag) == (p.Piece == SetPiece.BoatWest);
+        if (p.Piece != SetPiece.MineLift && !there && age < length + 3f) return (p.Piece, age);
         minePiece = null;
         return null;
     }

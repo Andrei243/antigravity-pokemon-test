@@ -293,7 +293,7 @@ internal sealed class OpenBuildingKit
             {
                 float mx = (m.Box.Min.X + m.Box.Max.X) / 2f / OpenPos.PerMetre, mz = (m.Box.Min.Z + m.Box.Max.Z) / 2f / OpenPos.PerMetre;
                 Vector3 P(float x, float z) => new(mx + x * glow, foot + 0.05f, mz + z * glow);
-                pools.For(SceneTextures.LightPool, MeshPass.Light).Quad(P(-1, 1), P(1, 1), P(1, -1), P(-1, -1), new(0, 1), new(1, 1), new(1, 0), new(0, 0), new Color((byte)170, (byte)170, (byte)170, (byte)255), Vector3.UnitY);
+                pools.For(SceneTextures.LampGlow, MeshPass.Light).Quad(P(-1, 1), P(1, 1), P(1, -1), P(-1, -1), new(0, 1), new(1, 1), new(1, 0), new(0, 0), new Color((byte)105, (byte)105, (byte)105, (byte)255), Vector3.UnitY);
             }
             Monuments++;
         }

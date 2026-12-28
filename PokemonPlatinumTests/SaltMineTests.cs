@@ -10,8 +10,8 @@ using PokemonPlatinumEngine.Overworld;
 namespace PokemonPlatinumTests;
 
 /// <summary>
-/// The second sitting of Carpathia's caves and ridge (plan 46 · CP21 and CP22): Salina Ocnei's boat, lift and wheel as
-/// functions of time, salt and ice as covers and as a cave's own air, what stands in the two caves, and the pony's tack.
+/// The second sitting of Carpathia's caves (plan 46 · CP22): Salina Ocnei's boat, lift and wheel as
+/// functions of time, salt and ice as covers and as a cave's own air, and what stands in the two caves.
 /// </summary>
 public class SaltMineTests
 {
@@ -97,14 +97,14 @@ public class SaltMineTests
         OpenCover? Under(double x, double y, double z) => land.Ground.CoverUnder(x, z, y + 0.6, y - 1.0);
         Assert.Equal(OpenCover.Salt, Under(-694, 64, -274));
         Assert.Equal(OpenCover.Ice, Under(-944, 34, -340));
-        // The village's lane outside is no salt, nor the foundry's floor
+        Assert.Equal(OpenCover.Salt, Under(-770, 64, -316));
+        // The village's lane outside is no salt
         Assert.NotEqual(OpenCover.Salt, Under(-697, 64, -182));
-        Assert.Equal(OpenCover.CaveFloor, Under(-770, 64, -316));
         foreach (var cover in new[] { OpenCover.Salt, OpenCover.Ice })
         {
             Assert.Equal(BattleTerrain.Cave, OpenBattleGround.TerrainOf(cover, false));
             var (baseColour, patch, _, _) = OpenCoverArt.ColoursOf(cover);
-            foreach (var c in new[] { baseColour, patch }) Assert.True(c.R < 200 && c.G < 200 && c.B < 212, $"{cover} is near white");
+            foreach (var c in new[] { baseColour, patch }) Assert.True(c.R < 200 && c.G < 200 && c.B < 208, $"{cover} is near white");
         }
     }
 
@@ -138,20 +138,5 @@ public class SaltMineTests
                 double x = gate.X - gate.WayZ * gate.Half * t, z = gate.Z + gate.WayX * gate.Half * t;
                 Assert.DoesNotContain(solids, s => x * 1000 > s.Min.X && x * 1000 < s.Max.X && z * 1000 > s.Min.Z && z * 1000 < s.Max.Z);
             }
-    }
-
-    [Fact]
-    public void ThePonyAloneWearsTackCutFromItsOwnCoat()
-    {
-        Assert.True(MountTack.Wears("Hutulmare"));
-        Assert.False(MountTack.Wears("Koraidon-Sprinting-Build"));
-        var model = PokemonModels.Get("Hutulmare");
-        var seat = MountLooks.SeatOf(model);
-        var cloth = MountTack.Cloth(model.Mesh, seat);
-        Assert.InRange(cloth.Mesh.TriangleCount, 100, 21845);
-        Assert.Equal(cloth.Mesh.VertexCount, cloth.Shell.VertexCount);
-        // Nothing of it further from the coat's own box than it stands off
-        float side = model.Mesh.Positions.Max(p => MathF.Abs(p.X));
-        Assert.All(cloth.Mesh.Positions, p => Assert.True(MathF.Abs(p.X) < side + 0.03f && p.Y < seat.Rest.Y + 0.08f));
     }
 }

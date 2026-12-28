@@ -72,7 +72,7 @@ internal static class OpenCoverArt
         OpenCover.ClimbableRock => (Rgb(138, 124, 108), Rgb(150, 136, 118), Rgb(96, 86, 78), Rgb(188, 176, 158)),
         OpenCover.Paving => (Rgb(206, 196, 180), Rgb(220, 210, 192), Rgb(150, 138, 124), Rgb(232, 224, 210)),
         OpenCover.Salt => (Rgb(178, 172, 174), Rgb(194, 189, 190), Rgb(112, 110, 126), Rgb(222, 218, 216)),
-        OpenCover.Ice => (Rgb(126, 160, 190), Rgb(148, 182, 208), Rgb(78, 112, 150), Rgb(208, 228, 240)),
+        OpenCover.Ice => (Rgb(138, 164, 186), Rgb(160, 184, 204), Rgb(90, 118, 148), Rgb(210, 226, 236)),
         _ => (Rgb(255, 0, 255), Rgb(255, 0, 255), Rgb(255, 0, 255), Rgb(255, 0, 255))
     };
 

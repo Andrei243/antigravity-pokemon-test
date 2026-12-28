@@ -363,13 +363,13 @@ vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out f
         float wall = smoothstep(0.12, 0.45, steep);
         c = mix(base, patch, smoothstep(0.35, 0.65, mid.r));
         c = mix(c, dark, smoothstep(0.44, 0.74, mid.g * 0.75 + fine.r * 0.25) * 0.62);
-        float crack = smoothstep(0.93, 0.995, mid.a) * 0.75 + smoothstep(0.90, 0.99, fine.a) * smoothstep(0.45, 0.70, mid.r) * 0.45;
+        float crack = smoothstep(0.978, 0.999, mid.a) * 0.55 + smoothstep(0.955, 0.998, fine.a) * smoothstep(0.42, 0.66, mid.r) * 0.60;
         c = mix(c, light, clamp(crack, 0.0, 1.0) * (1.0 - 0.6 * wall));
-        c = mix(c, light, smoothstep(0.52, 0.80, wallNoise.r) * 0.60 * wall);
+        c = mix(c, light, smoothstep(0.46, 0.74, wallNoise.r) * 0.80 * wall);
         c = mix(c, dark, smoothstep(0.58, 0.86, 1.0 - wallNoise.g) * 0.55 * wall);
         vec3 eye = normalize(viewPos - p), glow = normalize(lamp.xyz - p + vec3(0.0, 0.001, 0.0));
         float sheen = pow(max(normalize(eye + glow).y, 0.0), 40.0) * (1.0 - wall) * clamp(1.0 - length(lamp.xyz - p) / 9.0, 0.0, 1.0) * lamp.w;
-        c = mix(c, light, sheen * 0.55 + pow(1.0 - max(eye.y, 0.0), 4.0) * 0.30 * (1.0 - wall));
+        c = mix(c, light, sheen * 0.45 + pow(1.0 - max(eye.y, 0.0), 4.0) * 0.30 * (1.0 - wall));
         c *= 0.92 + 0.14 * macro.r;
         relief = wallNoise.r * 1.1 * wall;
         rough = 0.16 + 0.9 * wall;

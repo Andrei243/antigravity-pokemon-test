@@ -14370,7 +14370,6 @@ Our own; no game of the series sells or hides any of these garments.
   always has; the wheel (the sketch's) is a great wheel to ride at the fair of a mine, looked at and not ridden; the
   boatman rows for nothing, as often as he is asked, once the Stillers are gone; the foundry has their forge, cold chains
   on their racks and nothing to pick up.
-- **The pony's tack** is worn while it is ridden and only then, and is the picture's alone.
 
 ## Carpathia's wooden north (2026-12-12, plan 46 · CP23, its first sitting)
 

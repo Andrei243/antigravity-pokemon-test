@@ -87,10 +87,10 @@ label Again
   faceto player boat_west
   fade out
   hide old_salt_cutter
-  setflag FLAG_CARPATHIA_SALT_BOAT_WEST
   fade in
   anim boat west
   fade out
+  setflag FLAG_CARPATHIA_SALT_BOAT_WEST
   placeat player boat_west
   show old_salt_cutter_west
   fade in
@@ -106,10 +106,10 @@ label West
   faceto player boat_east
   fade out
   hide old_salt_cutter_west
-  clearflag FLAG_CARPATHIA_SALT_BOAT_WEST
   fade in
   anim boat east
   fade out
+  clearflag FLAG_CARPATHIA_SALT_BOAT_WEST
   placeat player boat_east
   show old_salt_cutter
   fade in

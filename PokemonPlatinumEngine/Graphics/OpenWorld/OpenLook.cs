@@ -105,8 +105,8 @@ internal static class OpenLook
     /// <summary>The air of a salt mine or an ice cave; null for every other light, whose caves are the cave rig's.</summary>
     public static CaveAir? CaveAirOf(string? mood) => mood switch
     {
-        Salt => new(new(0.60f, 0.58f, 0.62f), new(0.52f, 0.48f, 0.46f), new(0.30f, 0.28f, 0.31f), 24f, 120f, new(0.86f, 0.74f, 0.58f)),
-        Ice => new(new(0.36f, 0.50f, 0.68f), new(0.30f, 0.40f, 0.54f), new(0.15f, 0.24f, 0.38f), 22f, 100f, new(0.84f, 0.82f, 0.78f)),
+        Salt => new(new(0.60f, 0.58f, 0.62f), new(0.52f, 0.48f, 0.46f), new(0.30f, 0.28f, 0.31f), 24f, 120f, new(0.44f, 0.38f, 0.29f)),
+        Ice => new(new(0.60f, 0.68f, 0.78f), new(0.50f, 0.58f, 0.67f), new(0.18f, 0.25f, 0.35f), 22f, 100f, new(0.42f, 0.41f, 0.38f)),
         _ => null
     };
 

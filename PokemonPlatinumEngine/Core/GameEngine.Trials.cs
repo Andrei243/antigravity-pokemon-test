@@ -312,7 +312,6 @@ public partial class GameEngine
         WingBellsAndBirds();
         TheVarcolacOnTheRoof();
         TheMinesThings();
-        if (openTack is { } tack) MountTack.Add(openThings, tack.Model, tack.Seat, tack.Place, tack.Scale);
         return openThings.Count == 0 ? null : openThings;
     }
 

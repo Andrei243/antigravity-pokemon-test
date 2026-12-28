@@ -320,7 +320,6 @@ public partial class GameEngine
     {
         var body = open.Player.Body;
         int which = MountHere();
-        openTack = null;
         var cling = body.Cling;
         float dt = openViewSettled ? openFrameSeconds : 0f;
         var frame = openMount.Step(dt, new MountInput(body.Mounted, which, body.Stance, feet, yaw, ((float)cling.X, (float)cling.Z), FrameClock.Now));
@@ -350,13 +349,8 @@ public partial class GameEngine
         var riderRoot = MountLooks.RiderRoot(model, f, saddle);
         var seat = MountLooks.SeatOf(model);
         openMountTold = $"{f.Form}: size {f.Scale:0.000} m a unit, flash {f.Flash:0.00}, the rider {(f.Seated >= 1f ? "seated" : $"{f.Seated:0.00} of the way to the seat")}, {f.Stance} (crouch {f.RunBlend:0.00}), seat {seat.Rest.Y * f.Scale:0.00} m up on its line {seat.Rest.Z:0.000}, half width {seat.HalfWidth * f.Scale:0.00} m, astride {pose.Astride:0.000}";
-        // (what the pony wears goes on it once it is out of its ball; RiderRoot has posed the model)
-        if (MountTack.Wears(f.Form) && f.Flash < 0.5f) openTack = (model, seat, MountLooks.Place(f, seat), f.Scale);
         return (new OpenMountDraw(model, MountLooks.Place(f, seat), f.Pose, f.Flash), riderRoot);
     }
-
-    // The mount in its tack this frame (MountTack), for the frame's things
-    private (PokeModel Model, MountSeat Seat, Matrix4x4 Place, float Scale)? openTack;
 
     private int openMountAsked;
     private string? openMountTold;
