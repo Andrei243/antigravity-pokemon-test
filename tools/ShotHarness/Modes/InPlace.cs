@@ -111,9 +111,14 @@ partial class Harness
         foreach (var p in new[] { b.PlayerPokemon, b.EnemyPokemon }) { p.CurrentHP = p.MaxHP; p.Status = StatusCondition.None; }
         b.PlayerPokemon.Moves.Clear();
         b.PlayerPokemon.Moves.Add(new Move(MoveDatabase.Get(move)!));
-        b.SelectMainMenuOption(0);
-        Skip(0.1);
-        b.SelectMove(0);
+        // (one the rules would only refuse here is shown as its line would show it)
+        var hand = NeedsMore.Contains(move) ? InPlaceByHand(b, move) : null;
+        if (hand == null)
+        {
+            b.SelectMainMenuOption(0);
+            Skip(0.1);
+            b.SelectMove(0);
+        }
         BodyAct act = null;
         EffectCue cue = null;
         float ends = float.MaxValue, waited = 0f;
@@ -126,6 +131,7 @@ partial class Harness
             if (act == null && cue == null) Skip(1 / 60.0, draws: i % 6 == 0);
             else Frames(1);
             waited += 1 / 60f;
+            hand?.Invoke();
             float now = b.Anim.Time;
             var land = game.BattleLand;
             if (land != null) act ??= land.Actor.ActOf(BattleSide.Player, now) is { } on && on.Move == move ? on : null;
@@ -168,6 +174,7 @@ partial class Harness
         }
         else Console.WriteLine($"  {where}: {(game.BattleLand == null ? "the stage" : "a pose")}, {frames} frames, {most} pieces at the most");
         while (pictures && images.Count is > 0 and < 5) images.Add(LandImage());
+        if (hand != null) b.HUD.MenuState = BattleMenuState.Main;
         // Long over: nothing hangs in the air
         BackToTheMenu(b);
         Skip(2.5);
@@ -245,8 +252,35 @@ partial class Harness
         Console.WriteLine(inPlaceWrong == 0 ? $"  {moves.Length} moves, every check held" : $"!! {inPlaceWrong} checks failed");
     }
 
+    /// <summary>Moves that fail in a battle's first turn or against one that does nothing.</summary>
+    static readonly HashSet<string> NeedsMore = new() { "Last Resort", "Belch", "Counter", "Mirror Coat", "Metal Burst", "Snore", "Sleep Talk", "Sucker Punch", "Dream Eater", "Spit Up", "Swallow", "Comeuppance", "Upper Hand", "Steel Roller", "Burn Up", "Double Shock", "Focus Punch" };
+
+    /// <summary>A move played without the rules: its user sent off and its cue begun as its line would have them; what is returned is asked every frame.</summary>
+    Action InPlaceByHand(BattleEngine b, string move)
+    {
+        var data = MoveDatabase.Get(move)!;
+        var shown = new MoveShown(move, data.Type, data.Category, new Place(BattleSide.Player, 0), new Place(BattleSide.Enemy, 0), false, false, false, false);
+        float lead = b.MoveLead is { } ask ? ask(new BattleEvent[] { shown }).Seconds : 0f, begins = b.Anim.Time + lead;
+        bool begun = false, hit = false;
+        // (the menu shut meanwhile, or the camera is the menu's)
+        b.HUD.MenuState = BattleMenuState.Message;
+        return () =>
+        {
+            if (!begun && b.Anim.Time >= begins)
+            {
+                begun = true;
+                b.Anim.Cue(new EffectCue { Kind = CueKind.Move, Move = move, Type = data.Type, Category = data.Category, FromSide = BattleSide.Player, ToSide = BattleSide.Enemy });
+            }
+            if (!hit && b.Anim.Time >= begins + BattleAnimator.ImpactTime)
+            {
+                hit = true;
+                b.Anim.Hit(BattleSide.Enemy, 0, 1f);
+            }
+        };
+    }
+
     /// <summary>Moves after which the next is played in a battle of its own: whoever used one is not there, not free to choose, or not done with it.</summary>
-    static readonly HashSet<string> LeavesSomething = new() { "U-turn", "Volt Switch", "Flip Turn", "Thrash", "Outrage", "Petal Dance", "Raging Fury", "Uproar", "Future Sight", "Rollout", "Ice Ball", "Hyper Beam", "Giga Impact", "Explosion", "Self-Destruct", "Final Gambit" };
+    static readonly HashSet<string> LeavesSomething = new() { "U-turn", "Volt Switch", "Flip Turn", "Thrash", "Outrage", "Petal Dance", "Raging Fury", "Uproar", "Future Sight", "Dynamic Punch", "Water Pulse", "Rollout", "Ice Ball", "Hyper Beam", "Giga Impact", "Explosion", "Self-Destruct", "Final Gambit" };
 
     /// <summary>Moves on sheets of seven, a row to each: before, at and after its blow on the meadow, then the blow on every other ground and on the stage.</summary>
     void InPlaceBoards(List<(string Name, LandSite Site, string Mine, string Foe)> sites, string[] moves)

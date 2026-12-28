@@ -43,8 +43,11 @@ internal static partial class MoveStaging
         // ---- standing its ground
         Row(new() { Way = ActWay.Shoot }, "Round, Hyper Voice, Moonblast, Hydro Pump, Bug Buzz, Psychic, Extrasensory, Water Gun, Psybeam, Ominous Wind, Water Pulse, Bubble Beam, Hex, "
             + "Air Slash, Future Sight, Ice Beam, Echoed Voice, Dazzling Gleam, Giga Drain, Uproar, Snarl, Absorb, Solar Beam, Aurora Beam, Flamethrower, Belch, Flash Cannon, Psyshock, "
-            + "Leaf Storm, Struggle Bug, Confusion, Dragon Pulse, Dark Pulse");
-        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones }, "Stone Edge, Rock Slide, Rock Blast, Smack Down, Rock Throw");
+            + "Struggle Bug, Confusion, Dragon Pulse, Dark Pulse");
+        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones }, "Rock Slide, Rock Blast");
+        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones, Things = 2 }, "Rock Throw");
+        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones, Things = 1, Size = 1.5f }, "Smack Down");
+        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Spikes, Bare = true }, "Stone Edge");
         Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Ice }, "Icicle Crash");
         Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Seeds }, "Seed Bomb, Bullet Seed");
         Row(new() { Way = ActWay.Throw }, "Power Gem, Shadow Ball, Energy Ball");
@@ -52,7 +55,7 @@ internal static partial class MoveStaging
         // ---- over the land from outside
         Row(new() { Way = ActWay.Call, Call = CalledUp.Tremor }, "Earthquake, Earth Power, Fissure");
         Row(new() { Way = ActWay.Call, Call = CalledUp.Wave }, "Muddy Water");
-        Row(new() { Way = ActWay.Call, Call = CalledUp.Wind }, "Blizzard, Hurricane, Razor Leaf, Powder Snow");
+        Row(new() { Way = ActWay.Call, Call = CalledUp.Wind }, "Blizzard, Hurricane, Razor Leaf, Powder Snow, Leaf Storm");
         Row(new() { Way = ActWay.Call, Call = CalledUp.Burst }, "Discharge, Boomburst");
 
         // ---- on the spot

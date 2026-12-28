@@ -284,20 +284,21 @@ internal sealed class LandTouch
 
             case ActWay.Throw:
             {
-                bool stones = act.Thrown == Thrown.Stones;
+                int things = act.Stage?.Things ?? 0;
+                bool stones = act.Thrown == Thrown.Stones && things == 0, spikes = act.Thrown == Thrown.Spikes;
                 Thud(home, act.Start + (stones ? 0.45f : 0.36f), (stones ? 0.7f : 0.35f) * big, seed + 1, stones ? 12 : 6);
                 if (stones) Lay(LandMarkKind.Crack, home + toward * 0.3f, 0.5f * me.Tall + 0.3f, 0.7f, act.Start + 0.45f);
                 // (one that lands several times throws one thing for each)
                 bool each = act.Blows > 1 && act.Thrown != Thrown.Nothing;
-                int count = each ? act.Blows : act.Thrown switch { Thrown.Stones => 8, Thrown.Ice => 7, Thrown.Seeds => 6, _ => 0 };
+                int count = each ? act.Blows : things > 0 ? things : act.Thrown switch { Thrown.Spikes => 9, Thrown.Stones => 8, Thrown.Ice => 7, Thrown.Seeds => 6, _ => 0 };
                 for (int i = 0; i < count; i++)
                 {
-                    float a = Rand(seed, i, 2) * MathF.Tau, wide = i < 2 || each ? 0.25f * foe.HalfWidth : 0.4f + (1.2f + 0.3f * foe.Tall) * Rand(seed, i, 3);
-                    float when = each ? act.Blow + i * act.Between : act.Blow - 0.1f + (stones ? 0.5f : 0.25f) * i / count, size = (stones ? 0.42f + 0.4f * Rand(seed, i, 1) : 0.2f + 0.12f * Rand(seed, i, 1)) * MathF.Min(1.5f, 0.6f + 0.4f * foe.Tall);
+                    float a = spikes ? i * MathF.Tau / 9f + 0.3f * Rand(seed, i, 2) : Rand(seed, i, 2) * MathF.Tau, wide = spikes ? 0.35f * foe.HalfWidth + 0.35f + 0.2f * (i % 3) : i < 2 || each || things > 0 ? 0.25f * foe.HalfWidth : 0.4f + (1.2f + 0.3f * foe.Tall) * Rand(seed, i, 3);
+                    float when = each ? act.Blow + i * act.Between : act.Blow - 0.1f + (stones ? 0.5f : 0.25f) * i / count, size = (spikes ? 0.75f + 0.45f * Rand(seed, i, 1) : act.Thrown == Thrown.Stones ? (act.Stage?.Size ?? 1f) * (0.42f + 0.4f * Rand(seed, i, 1)) : 0.2f + 0.12f * Rand(seed, i, 1)) * MathF.Min(1.5f, 0.6f + 0.4f * foe.Tall);
                     var hit = foeHome + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide + (act.Lands ? default : across * (1.2f + foe.HalfWidth));
                     // The stones come down out of the air over the foe; what is thrown crosses from the hand to it
                     var from = stones && !each ? hit - toward * 2.4f + Vector3.UnitY * (6f + 1.5f * Rand(seed, i, 5)) : home + toward * me.Reach * 0.6f + Vector3.UnitY * me.Tall * 0.7f;
-                    Throw(act.Thrown switch { Thrown.Ice => 4, Thrown.Seeds => 5, _ => i % 3 }, from, hit, new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * 0.5f + toward * 0.4f, when, stones && !each ? 0.5f : 0.38f, size, seed + 200 + i);
+                    Throw(act.Thrown switch { Thrown.Spikes => 8, Thrown.Ice => 4, Thrown.Seeds => 5, _ => i % 3 }, from, hit, new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * 0.5f + toward * 0.4f, when, stones && !each ? 0.5f : 0.38f, size, seed + 200 + i);
                     Thud(hit, when, 0.5f * size + 0.15f, seed + 30 + i, 5);
                     if (stones) Lay(LandMarkKind.Furrow, hit, 0.45f * size + 0.1f, a, when);
                 }
@@ -584,6 +585,13 @@ internal sealed class LandTouch
         float k = (time - s.Lands + s.Falls) / s.Falls;
         if (k < 0f) return null;
         float spin = Rand(s.Seed, 2, 62) * 6f, size = s.Size;
+        if (s.Shape == 8)
+        {
+            // Driven up out of the ground where it is, leaning, and standing there until it goes down again; out of the water only for a moment
+            float up = MathF.Min(1f, k * 1.6f), down = ground(s.Hit.X, s.Hit.Z) == LandGround.Water ? (time - s.Lands - 0.7f) / 0.5f : (time - s.Lands - (Lasts - Fades)) / Fades;
+            if (down >= 1f) return null;
+            return new LandSolid(8, s.Hit + Vector3.UnitY * size * (0.42f - 1.45f * (1f - up * (2f - up)) - 1.45f * MathF.Max(0f, down)), size, s.Turn, 0.3f * (Rand(s.Seed, 3, 63) - 0.3f));
+        }
         if (k < 1f)
         {
             // (what falls from high up falls faster and faster; what is thrown up or across goes in an arc)

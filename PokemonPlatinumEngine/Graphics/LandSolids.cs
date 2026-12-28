@@ -15,8 +15,8 @@ internal static class LandSolids
     private static Mesh[]? shapes;
     private static Material lit, depth;
 
-    /// <summary>How many shapes there are: three stones, a clod, a splinter of ice, a husk, and a clod of snow and one of sand.</summary>
-    public const int Shapes = 8;
+    /// <summary>How many shapes there are: three stones, a clod, a splinter of ice, a husk, a clod of snow and one of sand, and a blade of rock that stands in the ground.</summary>
+    public const int Shapes = 9;
 
     public static void Draw(RenderContext context, List<LandSolid> things, CharacterPass pass)
     {
@@ -55,11 +55,32 @@ internal static class LandSolids
                 }
             return b.Upload("battle on the land");
         }
+        // Five sides drawn up to a point that leans, a metre and a half over a foot that goes into the ground
+        Mesh Blade(Color c)
+        {
+            var b = new MeshBuilder();
+            const int n = 5;
+            var tip = new Vector3(0.12f, 1.05f, 0.05f);
+            Vector3 P(int i, float y, float r)
+            {
+                float a = i % n * MathF.Tau / n + y;
+                return new Vector3(MathF.Cos(a) * r * (0.8f + 0.4f * GroundBaker.Rand01(i % n, 5, 91)), y, MathF.Sin(a) * r * 0.75f);
+            }
+            for (int i = 0; i < n; i++)
+            {
+                Vector3 p = P(i, -0.5f, 0.32f), q = P(i + 1, -0.5f, 0.32f), s = P(i + 1, 0.35f, 0.24f), t = P(i, 0.35f, 0.24f);
+                var shade = MeshBuilder.Scale(c, 0.82f + 0.32f * GroundBaker.Rand01(i, 7, 31));
+                b.Tri(p, q, s, default, default, default, shade, p with { Y = 0f } + q with { Y = 0f });
+                b.Tri(p, s, t, default, default, default, shade, p with { Y = 0f } + t with { Y = 0f });
+                b.Tri(t, s, tip, default, default, default, MeshBuilder.Scale(shade, 1.08f), t with { Y = 0.12f } + s with { Y = 0.12f });
+            }
+            return b.Upload("battle on the land");
+        }
         shapes = new[]
         {
             Stone(1, new Color(146, 134, 118, 255)), Stone(2, new Color(126, 116, 104, 255)), Stone(3, new Color(160, 146, 124, 255)),
             Stone(4, new Color(112, 78, 48, 255)), Stone(5, new Color(184, 224, 246, 255), 1.9f, 0.45f), Stone(6, new Color(128, 96, 44, 255), 1.15f, 0.12f),
-            Stone(7, new Color(222, 230, 242, 255)), Stone(8, new Color(204, 176, 122, 255))
+            Stone(7, new Color(222, 230, 242, 255)), Stone(8, new Color(204, 176, 122, 255)), Blade(new Color(150, 134, 112, 255))
         };
         lit = RenderContext.MaterialFor(context.Shaders.World, SceneTextures.White);
         depth = RenderContext.MaterialFor(context.Shaders.Depth, SceneTextures.White);

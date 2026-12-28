@@ -263,6 +263,7 @@ internal sealed class BattleActor
             ActWay.Burrow => new Struck(act.Blow, metres * 0.6f, 0.5f + 0.35f * MathF.Min(2f, me.Tall), 0.6f, 0f, 0f, way, act.Seed),
             ActWay.Lash => new Struck(act.Blow, metres * 0.7f, 0f, 0f, 0f, 0f, way, act.Seed),
             ActWay.Shoot => new Struck(act.Blow, metres * 0.6f, 0f, 0f, 0f, 0f, way, act.Seed),
+            ActWay.Throw when act.Thrown == Thrown.Spikes => new Struck(act.Blow, metres * 0.4f, 0.4f, 0.2f, 0f, 0f, way, act.Seed),
             ActWay.Throw => new Struck(act.Blow, metres * 0.5f, 0f, 0.15f, 0f, 0f, way, act.Seed),
             _ => act.Call switch
             {
@@ -470,15 +471,16 @@ internal sealed class BattleActor
             case ActWay.Throw:
             {
                 // Reared and let go; stones answer a stamp, which comes before they fall
-                float lets = act.Thrown == Thrown.Stones ? 0.42f : 0.36f, whole = lets / 0.52f;
+                bool stamps = act.Thrown == Thrown.Spikes || act.Thrown == Thrown.Stones && act.Stage is not { Things: > 0 };
+                float lets = stamps ? 0.42f : 0.36f, whole = lets / 0.52f;
                 body.Heave = Math.Clamp(t / whole, 0f, 1f);
                 // (one thing after another: the arm goes with each)
                 if (act.Blows > 1 && t > lets && t < lets + flurry) body.Heave = 0.52f - 0.12f * Hump(Frac((t - lets) / act.Between));
                 else if (act.Blows > 1 && t >= lets + flurry) body.Heave = Math.Clamp((t - flurry) / whole, 0f, 1f);
                 float hop = Math.Clamp((t - lets * 0.45f) / (lets * 0.62f), 0f, 1f);
-                if (!me.Flies) At(ref body, 0.12f * me.Tall * Hump(Math.Clamp(t / whole, 0f, 1f)), 4f * hop * (1f - hop) * (act.Thrown == Thrown.Stones ? 0.26f : 0.12f) * me.Tall);
+                if (!me.Flies) At(ref body, 0.12f * me.Tall * Hump(Math.Clamp(t / whole, 0f, 1f)), 4f * hop * (1f - hop) * (stamps ? 0.26f : 0.12f) * me.Tall);
                 body.Airborne = hop is > 0f and < 1f;
-                body.Landing = act.Thrown == Thrown.Stones ? Math.Clamp((t - lets * 1.07f) / 0.35f, 0f, 1f) : 0f;
+                body.Landing = stamps ? Math.Clamp((t - lets * 1.07f) / 0.35f, 0f, 1f) : 0f;
                 break;
             }
 

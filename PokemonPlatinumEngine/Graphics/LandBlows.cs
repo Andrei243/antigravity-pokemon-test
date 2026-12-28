@@ -28,6 +28,14 @@ internal static class LandBlows
             LandBlow.Horn => shape is FxShape.Horn or FxShape.Beak,
             _ => false
         },
+        // (what is thrown here is solid: the picture of it is left to the stage)
+        ActWay.Throw => act.Thrown switch
+        {
+            Thrown.Stones or Thrown.Spikes => shape is FxShape.Rock,
+            Thrown.Ice => shape is FxShape.Shard,
+            Thrown.Seeds => shape is FxShape.Seed,
+            _ => false
+        },
         _ => false
     };
 
@@ -39,7 +47,10 @@ internal static class LandBlows
     {
         if (act.Way is not (ActWay.Strike or ActWay.Leap or ActWay.Lash) || age >= BattleAnimator.ImpactTime - 0.07f) return;
         Vector3 own = places.Body(act.Side, 0), foe = places.Body(act.Side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player, 0);
-        bool AtTheFoe(Vector3 p) => Vector3.DistanceSquared(p, foe) < Vector3.DistanceSquared(p, own);
+        // (nor does anything run ahead of a runner: the stage's speed lines were drawn for a lunge that has arrived)
+        var toward = BattleActor.Toward(act.Side);
+        float ahead = act.Way == ActWay.Strike ? places.Height(act.Side, 0) * 0.45f : float.MaxValue;
+        bool AtTheFoe(Vector3 p) => Vector3.DistanceSquared(p, foe) < Vector3.DistanceSquared(p, own) || Vector3.Dot(p - own, toward) > ahead;
         fx.Quads.RemoveAll(q => AtTheFoe(q.Center));
         fx.Ribbons.RemoveAll(r => AtTheFoe(r.Points[^1]) && AtTheFoe(r.Points[0]));
     }
@@ -70,7 +81,7 @@ internal static class LandBlows
         var (shape, blend, size) = act.Type switch
         {
             PokemonType.Fire => (FxShape.Flame, FxBlend.Add, 0.24f),
-            PokemonType.Water => (FxShape.Drop, FxBlend.Alpha, 0.1f),
+            PokemonType.Water => (FxShape.Drop, FxBlend.Alpha, 0.085f),
             PokemonType.Electric => (FxShape.Spark, FxBlend.Add, 0.16f),
             PokemonType.Ice => (FxShape.Shard, FxBlend.Alpha, 0.12f),
             PokemonType.Dragon => (FxShape.Flame, FxBlend.Add, 0.22f),
@@ -87,9 +98,16 @@ internal static class LandBlows
             float off = (0.75f + 0.45f * u) * (act.Type == PokemonType.Water ? 1.05f : 1f);
             var at = body.Feet + Vector3.UnitY * me.Tall * (0.5f + 0.5f * off * MathF.Sin(a)) + across * (MathF.Cos(a) * wide * off) + toward * (me.Tall * (0.65f - 1.7f * u));
             if (at.Y < body.Feet.Y + 0.04f) at.Y = body.Feet.Y + 0.04f;
-            fx.Sprite(shape, at, me.Tall * size * (1.2f - 0.7f * u), Fx.Fade(Fx.Mix(i % 3 == 0 ? col.Light : col.Main, col.Dark, u * 0.6f), share * MathF.Min(1f, (1f - u) * 2.2f)), blend, shape == FxShape.Flame ? 0f : a + u * 5f, depth: true);
+            fx.Sprite(shape, at, me.Tall * size * (1.2f - 0.7f * u), Fx.Fade(blend == FxBlend.Alpha ? Fx.Mix(col.Light, Color.White, i % 3 * 0.3f) : Fx.Mix(i % 3 == 0 ? col.Light : col.Main, col.Dark, u * 0.6f), share * MathF.Min(1f, (1f - u) * 2.2f)), blend, shape == FxShape.Flame ? 0f : a + u * 5f, depth: true);
             if (i % 5 == 0) fx.Streak(FxShape.Streak, at, toward, me.Tall * 0.05f, 6f, Fx.Fade(col.Light, 0.6f * share * (1f - u)), FxBlend.Add, depth: true);
         }
+        // Water stands before its swimmer in a bow of foam
+        if (act.Type == PokemonType.Water)
+            for (int i = 0; i < 9; i++)
+            {
+                float a = (i / 8f - 0.5f) * 2.5f, beat = 0.9f + 0.1f * MathF.Sin(time * 31f + i * 2f);
+                fx.Sprite(FxShape.Smoke, body.Feet + Vector3.UnitY * me.Tall * (0.48f + 0.42f * MathF.Sin(a)) + toward * me.Tall * (0.42f * MathF.Cos(a) * beat), me.Tall * 0.17f * beat, Fx.Fade(Fx.Mix(col.Light, col.Main, 0.35f), 0.5f * share), FxBlend.Alpha, a, depth: true);
+            }
         if (blend == FxBlend.Add) fx.Sprite(FxShape.Glow, body.Feet + Vector3.UnitY * me.Tall * 0.5f, me.Tall * 0.85f, Fx.Fade(col.Main, 0.35f * share));
     }
 

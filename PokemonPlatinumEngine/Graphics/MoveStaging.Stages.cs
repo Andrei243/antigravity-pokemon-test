@@ -70,6 +70,12 @@ internal sealed record LandStage
     public CalledUp? Call { get; init; }
     public Thrown? Thrown { get; init; }
     public LandBlow? Blow { get; init; }
+
+    /// <summary>How many things a throw sends from its user's own hand: nought for the many its kind has, which stones let fall out of the air.</summary>
+    public int Things { get; init; }
+
+    /// <summary>How large each of them is, beside its kind's.</summary>
+    public float Size { get; init; } = 1f;
     public LashLook Lash { get; init; }
 
     /// <summary>How many blows its user is seen to strike, where the rules have only one (Close Combat); a move that strikes several times by the rules has as many as landed.</summary>
