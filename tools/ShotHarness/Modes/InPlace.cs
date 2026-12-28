@@ -40,6 +40,7 @@ partial class Harness
         if (On("snow")) sites.Add(("snow", FindLand("snow", 9f, 12f, (0f, 0.16f), wet: false, cover: OpenCover.Snow), "Lucario", "Mudbray"));
         if (On("water")) sites.Add(("water", FindLand("shore", 9f, 12f, (0f, 0.09f), wet: true), "Floatzel", "Psyduck"));
         sites.RemoveAll(s => s.Site == null);
+        sites = InPlaceWho(sites);
         var moves = named.Length > 0 ? named : new[] { "Tackle", "Iron Tail", "Body Slam", "Bounce", "Dig", "Phantom Force", "Flamethrower", "Hydro Pump", "Rock Slide", "Icicle Spear", "Surf", "Blizzard", "Earthquake", "Swords Dance" };
         string batch = Environment.GetEnvironmentVariable("INPLACE_BATCH") ?? "";
         if (batch != "")

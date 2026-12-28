@@ -33,7 +33,7 @@ internal enum LandBlow
 }
 
 /// <summary>What a <see cref="ActWay.Lash"/> reaches with.</summary>
-internal enum LashLook { Vine, Tentacle, Tongue, Thread, Sting }
+internal enum LashLook { Vine, Tentacle, Tongue, Thread, Sting, /* one long strand of its type's own matter (IP7) */ Whip }
 
 /// <summary>What a body does where it stands for a move that sends it nowhere (IP5): over the clip the stage has for a status move, never in its place.</summary>
 internal enum LandPose
@@ -57,7 +57,11 @@ internal enum LandPose
     /// <summary>Reared up to the sky, held there, and down again.</summary>
     Summon,
     /// <summary>Drawn in on itself.</summary>
-    Curl
+    Curl,
+    /// <summary>A step out before whatever stands behind it, braced and held (IP7).</summary>
+    Guard,
+    /// <summary>Swayed from side to side, looking round itself (IP7).</summary>
+    Sway
 }
 
 /// <summary>
@@ -98,6 +102,30 @@ internal sealed record LandStage
 
     /// <summary>A whirlwind as tall as a house goes over the land to the foe and stands about it (Hurricane).</summary>
     public bool Funnel { get; init; }
+
+    /// <summary>Goes to its foe rolled up, turning over and over (IP7).</summary>
+    public bool Rolls { get; init; }
+
+    /// <summary>Goes to its foe spinning about itself like a top, or turns twice where it stands before it shoots (IP7).</summary>
+    public bool Whirls { get; init; }
+
+    /// <summary>A shape of its recipe that its user's own body stands for here beside those of its limb (<see cref="LandBlows.StandsFor"/>): the stage's paper jaws of a bite (IP7).</summary>
+    public FxShape? Own { get; init; }
+
+    /// <summary>What breaks out of its user, passes between the two or lies over them both is seen from the side, the whole line of it (IP7).</summary>
+    public bool Wide { get; init; }
+
+    /// <summary>What a move cast on nobody has about its own user on the stage lies about the foe here, or about both, as its recipe goes from the one to the other (IP7).</summary>
+    public bool AtFoe { get; init; }
+
+    /// <summary>How high its foe is thrown by it, metres (IP7).</summary>
+    public float Lifts { get; init; }
+
+    /// <summary>How long before the blow it has hold of its foe, seconds: lifted off its feet then, and thrown down as the blow (IP7).</summary>
+    public float Toss { get; init; }
+
+    /// <summary>How long it keeps at its foe with what it strikes with, seconds: jaws that don't let go, a horn that turns (IP7).</summary>
+    public float Keeps { get; init; }
 
     /// <summary>The batch that settled it: <c>IP5</c> to <c>IP10</c>.</summary>
     public string Batch { get; init; } = "";

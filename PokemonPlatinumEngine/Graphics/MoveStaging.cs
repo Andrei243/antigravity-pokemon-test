@@ -51,7 +51,11 @@ internal enum Thrown
     /// <summary>Seeds that burst and leave their husks.</summary>
     Seeds,
     /// <summary>Blades of rock driven up out of the ground round the foe, which stand there (IP5).</summary>
-    Spikes
+    Spikes,
+    /// <summary>Pins, one after another (IP7).</summary>
+    Pins,
+    /// <summary>One apple as large as a boulder, out of the air (IP7).</summary>
+    Apple
 }
 
 /// <summary>
@@ -143,7 +147,7 @@ internal static partial class MoveStaging
     /// <summary>How long after it sets off a move's blow lands, seconds: what its line's damage, sounds and words wait for.</summary>
     public static float BlowAt(ActWay way, string move, float length, float own, float foe) => way switch
     {
-        ActWay.Strike => Gather + RunTime(move, length, own, foe),
+        ActWay.Strike => Gather + RunTime(move, length, own, foe) + (StageOf(move)?.Toss ?? 0f),
         ActWay.Leap => Crouch + 0.62f + 0.02f * length,
         ActWay.Burrow => Dig + 0.4f + 0.045f * length,
         ActWay.Shoot => 0.6f,
