@@ -149,6 +149,13 @@ uniform vec2 mirrorClip;
 uniform vec4 lamp;
 uniform vec3 lampColour;
 uniform float lampReach;
+// A cave's own (OpenCaves): its lights with their reaches and colours, its stone's colour and how far the rock takes it,
+// and how far under rock the camera's player is, how wet the rock shines and how much of the cliffs' moss it keeps
+uniform int caveCount;
+uniform vec4 caveLights[8];
+uniform vec3 caveColours[8];
+uniform vec4 caveStone;
+uniform vec3 caveWay;
 
 vec3 ApplyFog(vec3 color, vec3 world)
 {
@@ -179,7 +186,31 @@ vec3 Lamp(vec3 world, vec3 n)
     float fall = clamp(1.0 - d / lampReach, 0.0, 1.0);
     fall *= fall;
     float facing = max(dot(n, l / max(d, 0.001)), 0.0) * 0.75 + 0.25;
-    return lampColour * fall * facing * lamp.w;
+    vec3 sum = lampColour * fall * facing * lamp.w;
+    for (int i = 0; i < caveCount; i++)
+    {
+        vec3 to = caveLights[i].xyz - world;
+        float far = length(to), k = clamp(1.0 - far / caveLights[i].w, 0.0, 1.0);
+        sum += caveColours[i] * (k * k * (max(dot(n, to / max(far, 0.001)), 0.0) * 0.8 + 0.2) * lamp.w);
+    }
+    // (in a narrow passage they meet: together they come to a knee, or the stone is a blank sheet of light)
+    return sum / (1.0 + 0.62 * max(sum.r, max(sum.g, sum.b)));
+}
+
+// What wet rock and ice give back of those lights toward the eye
+vec3 Gleam(vec3 world, vec3 n)
+{
+    if (lamp.w <= 0.0 || caveWay.y <= 0.0) return vec3(0.0);
+    vec3 eye = normalize(viewPos - world), l = lamp.xyz - world;
+    float d = length(l), k = clamp(1.0 - d / lampReach, 0.0, 1.0);
+    vec3 sum = lampColour * (pow(max(dot(n, normalize(l / max(d, 0.001) + eye)), 0.0), 60.0) * k * 0.20);
+    for (int i = 0; i < caveCount; i++)
+    {
+        vec3 to = caveLights[i].xyz - world;
+        float far = length(to), c = clamp(1.0 - far / (caveLights[i].w * 1.4), 0.0, 1.0);
+        sum += caveColours[i] * (pow(max(dot(n, normalize(to / max(far, 0.001) + eye)), 0.0), 60.0) * c * 0.55);
+    }
+    return sum * (caveWay.y * lamp.w);
 }
 
 float Hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -229,6 +260,8 @@ float pavingFootprint = 0.0;
 
 // The noise drawn out down a cliff (main's, for a steep face alone): its crevices, its stains and what grows on it
 vec4 wallNoise = vec4(0.5);
+// How far a face looks down (a cave's roof): no bed is seen edge on there, and nobody ever paved it
+float roofed = 0.0;
 float relief = 0.0;
 
 // One cover's colour at a point, and how rough it is to the light
@@ -344,9 +377,10 @@ vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out f
         float s = p.y * beds + mid.r * 2.2 + macro.g * 4.0;
         float f = fract(s);
         float tone = Hash(vec2(floor(s), float(slot)));
-        c = mix(c, mix(base * 0.84, patch * 1.06, tone), steep * 0.85);
-        c = mix(c, dark, (1.0 - smoothstep(0.0, 0.10, f)) * steep * 0.65);
-        c = mix(c, light, smoothstep(0.90, 1.0, f) * steep * (slot == 11 ? 0.5 : 0.2));
+        float bedded = steep * (1.0 - roofed * 0.85);
+        c = mix(c, mix(base * 0.84, patch * 1.06, tone), bedded * 0.85);
+        c = mix(c, dark, (1.0 - smoothstep(0.0, 0.10, f)) * bedded * 0.65);
+        c = mix(c, light, smoothstep(0.90, 1.0, f) * bedded * (slot == 11 ? 0.5 : 0.2));
         c = mix(c, dark, smoothstep(0.84, 0.99, fine.a) * smoothstep(0.35, 0.65, mid.g) * 0.34);
         c = mix(c, light, smoothstep(0.76, 0.95, fine.r) * 0.26);
         if (steep > 0.25 && slot != 11)
@@ -362,10 +396,12 @@ vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out f
             // the stone in green threads like mould)
             float ledge = smoothstep(0.80, 1.0, f) * smoothstep(0.42, 0.60, mid.g);
             float garden = smoothstep(0.53, 0.68, macro.r * 0.6 + macro.g * 0.4) * smoothstep(0.43, 0.58, mid.g * 0.6 + wallNoise.b * 0.4);
-            float green = max(ledge * 0.68, garden * 0.9) * (1.0 - crevice * 0.6);
+            float green = max(ledge * 0.68, garden * 0.9) * (1.0 - crevice * 0.6) * (1.0 - roofed) * mix(1.0, caveWay.z, caveWay.x);
             c = mix(c, mix(mix(coverDark[2], vec3(0.40, 0.42, 0.30), 0.35), mix(coverPatch[2], vec3(0.52, 0.54, 0.36), 0.35), fine.a) * (0.72 + 0.4 * fine.r), green * face);
-            relief = (wallNoise.r * 1.5 + (1.0 - f) * 0.35) * face;
+            relief = (wallNoise.r * 1.5 + (1.0 - f) * 0.35 * (1.0 - roofed)) * face;
         }
+        // Under rock it takes the cave's own stone: salt, ice, limestone, the den's plum
+        if (slot != 11) c = mix(c, caveStone.rgb * (0.10 + 1.02 * dot(c, vec3(0.32, 0.50, 0.18))), caveStone.a);
         if (setts > 0.5 && slot <= 9 && steep < 0.16)
         {
             // Galar's level stone is its streets: small setts in courses, each a tone of its own, moss in some joints, and
@@ -396,6 +432,7 @@ vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out f
         float pebble = (1.0 - smoothstep(0.10, 0.20, fine.b)) * smoothstep(0.42, 0.58, mid.g * 0.7 + fine.r * 0.3);
         c = mix(c, mix(dark, light, smoothstep(0.3, 0.7, fine.r)), pebble * 0.7);
         c = mix(c, dark, smoothstep(0.62, 0.92, slot == 4 ? mid.a : fine.a) * (slot == 4 ? 0.55 : 0.16));
+        if (slot == 7) c = mix(c, caveStone.rgb * (0.08 + 0.98 * dot(c, vec3(0.32, 0.50, 0.18))), caveStone.a * 0.92);
         c *= 0.91 + 0.18 * macro.r;
         rough = slot == 4 ? 0.40 : 0.65;
     }
@@ -422,7 +459,8 @@ void main()
     vec4 fine = mirrored ? vec4(0.5) : Sheet(fragWorld, w, Fine, wdx, wdy);
     vec4 mid = Sheet(fragWorld, w, Mid, wdx, wdy);
     vec4 macro = texture(texture0, fragWorld.xz * Macro);
-    float steep = 1.0 - w.y;
+    roofed = smoothstep(0.05, 0.45, -n.y);
+    float steep = n.y < 0.0 ? max(1.0 - w.y, roofed) : 1.0 - w.y;
     if (steep > 0.25 && !mirrored) wallNoise = Sheet(vec3(fragWorld.x, fragWorld.y * 0.24, fragWorld.z), w, 1.0 / 13.0, vec3(wdx.x, wdx.y * 0.24, wdx.z), vec3(wdy.x, wdy.y * 0.24, wdy.z));
 
     // The corners' covers, those of one cover summed, each pushed by the noise and the greatest winning softly
@@ -438,19 +476,21 @@ void main()
     share /= (share.x + share.y + share.z);
 
     vec3 albedo = vec3(0.0);
-    float rough = 0.0, r;
-    if (share.x > 0.0) { albedo += Cover(c.x, fine, mid, macro, steep, fragWorld, r) * share.x; rough += r * share.x; }
-    if (share.y > 0.0) { albedo += Cover(c.y, fine, mid, macro, steep, fragWorld, r) * share.y; rough += r * share.y; }
-    if (share.z > 0.0) { albedo += Cover(c.z, fine, mid, macro, steep, fragWorld, r) * share.z; rough += r * share.z; }
+    // (how deep the stone is cut fades in with the stone: it began at once, and dotted every border of it with dark specks)
+    float rough = 0.0, r, cutIn = 0.0;
+    if (share.x > 0.0) { albedo += Cover(c.x, fine, mid, macro, steep, fragWorld, r) * share.x; rough += r * share.x; cutIn += relief * share.x; }
+    if (share.y > 0.0) { relief = 0.0; albedo += Cover(c.y, fine, mid, macro, steep, fragWorld, r) * share.y; rough += r * share.y; cutIn += relief * share.y; }
+    if (share.z > 0.0) { relief = 0.0; albedo += Cover(c.z, fine, mid, macro, steep, fragWorld, r) * share.z; rough += r * share.z; cutIn += relief * share.z; }
 
     // The grain as the light feels it: the surface's height from the noise, its slope across the picture turned
     // into a lean of the normal (far off the sheet's mip levels flatten it, so the distance is smooth)
-    float h = fine.r * 0.5 + (1.0 - fine.b) * 0.3 + mid.r * 0.2 - relief;
+    float h = fine.r * 0.5 + (1.0 - fine.b) * 0.3 + mid.r * 0.2 - cutIn;
     vec3 sx = dFdx(fragWorld), sy = dFdy(fragWorld);
     vec3 r1 = cross(sy, n), r2 = cross(n, sx);
     float det = dot(sx, r1);
     vec3 lean = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
-    vec3 nb = mirrored ? n : normalize(abs(det) * n - lean * (0.09 * rough));
+    // (by a cave's lamp, held close, the grain that suits the sun reads as a net over the stone)
+    vec3 nb = mirrored ? n : normalize(abs(det) * n - lean * (0.09 * rough * (1.0 - 0.62 * caveWay.x)));
     albedo *= 1.0 - min(rough, 1.4) * 0.16 * (0.5 - max(h, -0.6));
 
     float ndl = dot(n, sunDir);
@@ -464,6 +504,7 @@ void main()
     vec3 lit = albedo * light;
     float peak = max(lit.r, max(lit.g, lit.b));
     if (peak > 0.84) lit *= (0.84 + (1.0 - exp((0.84 - peak) / 0.2)) * 0.13) / peak;
+    lit += Gleam(fragWorld, nb);
     finalColor = vec4(ApplyFog(lit, fragWorld), 1.0);
 }";
 
@@ -829,10 +870,20 @@ out vec4 finalColor;
 void main()
 {
     if (mirrorClip.x > 0.5 && fragWorld.y < mirrorClip.y) discard;
+#ifdef LEAVES
+    // A cave's things are told by the whole number their texture's x is moved by: one back takes the cave's own stone,
+    // each one on gives a quarter of its own light
+    float code = floor(fragTexCoord.x * 0.5);
+    vec4 texel = texture(texture0, vec2(fragTexCoord.x - 2.0 * code, fragTexCoord.y));
+#else
     vec4 texel = texture(texture0, fragTexCoord);
+#endif
     if (texel.a < 0.5) discard;
     vec3 albedo = texel.rgb * colDiffuse.rgb * fragColor.rgb;
     vec3 n = normalize(fragNormal);
+#ifdef LEAVES
+    if (code < -0.5) albedo = mix(albedo, caveStone.rgb * (0.06 + 0.96 * dot(albedo, vec3(0.32, 0.50, 0.18))), caveStone.a);
+#endif
 #ifdef TWO_SIDED
     // A building is seen from every side: the underside of an eave, seen from below, is lit as facing down
     if (!gl_FrontFacing) n = -n;
@@ -867,9 +918,12 @@ void main()
     // Leaves and blades let light through and stand among one another: the sun wraps round them, a third of it
     // comes through whichever way they face, and their own shade on one another is never black
     diffuse = max(ndl * 0.6 + 0.4, 0.0) * 0.72 + 0.28;
-    shadow = mix(0.42, 1.0, CascadeShadow(fragWorld, n));
+    shadow = mix(0.42 * (1.0 - caveWay.x), 1.0, CascadeShadow(fragWorld, n));
 #endif
     vec3 color = albedo * (ambient + sunColor * diffuse * shadow * CloudLight(fragWorld) + Lamp(fragWorld, n));
+#ifdef LEAVES
+    if (code > 0.5) color = mix(color + Gleam(fragWorld, n) * 1.5, albedo * 1.18, min(code, 4.0) * 0.25);
+#endif
 #ifdef GRAIN
     if (smoothed > 0.0)
     {
@@ -888,7 +942,9 @@ void main()
     {
         float amount = texel.a > 0.7 ? glowPublic : glowHome;
         float tone = dot(texel.rgb, vec3(0.3, 0.5, 0.2));
-        color = mix(color, glowColor * (0.62 + 0.5 * tone), amount);
+        // (what is full of light of its own keeps its colour, and gives it by day too)
+        if (texel.a > 0.86) color = mix(color, texel.rgb * fragColor.rgb * 1.12, 0.78);
+        else color = mix(color, glowColor * (0.62 + 0.5 * tone), amount);
     }
     finalColor = vec4(ApplyFog(color, fragWorld), 1.0);
 }";
@@ -1119,6 +1175,27 @@ void main()
             Set(shader, "lampReach", reach);
         }
     }
+
+    /// <summary>A cave's stone, its wetness, its moss and its lights (<see cref="OpenCaves"/>), by the share of rock over the player; nought of any in the open.</summary>
+    public void SetCave(CaveLook look, float share, System.Collections.Generic.IReadOnlyList<CaveLight> lights)
+    {
+        share = System.Math.Clamp(share, 0f, 1f);
+        int count = share > 0f ? System.Math.Min(lights.Count, OpenCaves.MostLights) : 0;
+        for (int i = 0; i < count; i++) (caveAt[i], caveOf[i]) = (new Vector4(lights[i].At, lights[i].Reach), lights[i].Colour);
+        foreach (var shader in Lit)
+        {
+            SetInt(shader, "caveCount", count);
+            Set(shader, "caveStone", new Vector4(look.Stone, look.Tint * share));
+            Set(shader, "caveWay", new Vector3(share, look.Gloss, look.Moss));
+            if (count == 0) continue;
+            int at = FieldShaders.Location(shader, "caveLights"), of = FieldShaders.Location(shader, "caveColours");
+            if (at >= 0) Raylib.SetShaderValueV(shader, at, caveAt, ShaderUniformDataType.Vec4, count);
+            if (of >= 0) Raylib.SetShaderValueV(shader, of, caveOf, ShaderUniformDataType.Vec3, count);
+        }
+    }
+
+    private readonly Vector4[] caveAt = new Vector4[OpenCaves.MostLights];
+    private readonly Vector3[] caveOf = new Vector3[OpenCaves.MostLights];
 
     /// <summary>The mirror pass's cut: nothing under the plane is drawn while it runs (off: nought).</summary>
     public void SetMirrorClip(bool on, float plane)

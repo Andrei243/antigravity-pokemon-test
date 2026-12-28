@@ -235,11 +235,19 @@ internal static class GrownAnimation
     // ------------------------------------------------------------------ standing
 
     /// <summary>
+    /// How far the collarbones hang from where the figures are sculpted (radians): their shoulder joints stand level with
+    /// the neck's foot, and with nobody letting them down everyone stood as if in a padded coat (2026-12-27). Whatever sets
+    /// an arm outright gives the turn back (<see cref="SwingArm"/>, <see cref="Manners.Reach"/>), so the hands stay where they were meant.
+    /// </summary>
+    internal const float ShouldersDown = 0.19f;
+
+    /// <summary>
     /// Standing: breathing in the chest, a slow sway of the weight from foot to foot, the arms down 15° from the A-pose
     /// with the elbows a little bent, the head looking ahead. The legs are left for <see cref="SolveLegs"/>.
     /// </summary>
     private static void Standing(float t, Legs legs, SkeletonPose pose)
     {
+        const float d = ShouldersDown;
         float breath = MathF.Sin(t * Tau / 3.6f);
         pose.Offset[HumanBones.Root] += new Vector3(0.004f * legs.Size * MathF.Sin(t * 0.45f), 0, 0);
         pose.Turn(HumanBones.Spine, -0.012f - 0.006f * breath);
@@ -247,10 +255,10 @@ internal static class GrownAnimation
         pose.Turn(HumanBones.Chest, -0.01f * breath);
         pose.Turn(HumanBones.Neck, -0.03f);
         pose.Turn(HumanBones.Head, -0.05f + 0.015f * MathF.Sin(t * 2.3f + 0.6f), 0.035f * MathF.Sin(t * 0.7f));
-        pose.Turn(HumanBones.ClavicleL, 0f, 0f, -0.02f + 0.008f * breath);
-        pose.Turn(HumanBones.ClavicleR, 0f, 0f, 0.02f - 0.008f * breath);
-        pose.Turn(HumanBones.UpperArmL, 0.04f, 0f, -0.26f + 0.01f * breath);
-        pose.Turn(HumanBones.UpperArmR, 0.04f, 0f, 0.26f - 0.01f * breath);
+        pose.Turn(HumanBones.ClavicleL, 0f, 0f, -0.02f - d + 0.008f * breath);
+        pose.Turn(HumanBones.ClavicleR, 0f, 0f, 0.02f + d - 0.008f * breath);
+        pose.Turn(HumanBones.UpperArmL, 0.04f, 0f, -0.26f + d + 0.01f * breath);
+        pose.Turn(HumanBones.UpperArmR, 0.04f, 0f, 0.26f - d - 0.01f * breath);
         pose.Turn(HumanBones.ForeArmL, -0.16f, 0f, -0.04f);
         pose.Turn(HumanBones.ForeArmR, -0.16f, 0f, 0.04f);
         pose.Turn(HumanBones.HandL, 0f, 0f, -0.08f);
@@ -347,7 +355,7 @@ internal static class GrownAnimation
         var along = Vector3.Normalize((sk[left ? HumanBones.ForeArmL : HumanBones.ForeArmR].Joint - sk[left ? HumanBones.UpperArmL : HumanBones.UpperArmR].Joint) with { Z = 0f });
         var hinge = new Vector3(-along.Y, along.X, 0f);
         pose.Rotation[left ? HumanBones.UpperArmL : HumanBones.UpperArmR] = Quaternion.Normalize(
-            Pitch(swing) * Quaternion.CreateFromAxisAngle(Vector3.UnitZ, -side * close) * Quaternion.CreateFromAxisAngle(along, side * inward));
+            Pitch(swing) * Quaternion.CreateFromAxisAngle(Vector3.UnitZ, side * (ShouldersDown - close)) * Quaternion.CreateFromAxisAngle(along, side * inward));
         pose.Rotation[left ? HumanBones.ForeArmL : HumanBones.ForeArmR] = Quaternion.CreateFromAxisAngle(hinge, -bend);
         pose.Rotation[left ? HumanBones.HandL : HumanBones.HandR] = Quaternion.CreateFromAxisAngle(hinge, droop);
     }

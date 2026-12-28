@@ -4,6 +4,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Toma Lemnaru, Șindrilești's Gym Leader, could use a hand with a board once you have his badge and have heard his tale at the carved gate. Hold the other end, and he'll tell you about the name he is cutting into it.
+- A game begun in Lumiose's new era can Mega Evolve: Zéphyrine gives you a Key Stone at Hotel Z, if you have none. In a game already under way, step into the lobby.
 - Carpathia's wooden north has music of its own: a hill band's fiddle on the roads and in Șindrilești, a deep, watchful song for the old forest, and the sisters' chant at Zugrava's painted monastery.
 - Beside Șindrilești's wooden church stands its cemetery of painted crosses, each with a picture of somebody's life on it. Gavril, who paints them, will read you what they say.
 - The roots that save the painted scene at Zugrava can be seen now.
@@ -22,6 +24,12 @@ What changes from one release to the next, for players. Every session's close-ou
 - Nineteen of the new Pokémon that evolve past level 100 look far better, their shinies too: Mimestro, Solarion, Tripluma, Mimicedar, Suiseiren, Nimbusong, Volcamel, Ossuarion, Ballerilly, Primavian, Majesthound, Blazemonarch, Rollocupine, Caldertoise, Patisserene, Thistlewisp, Auroramoth, Mirastrich and Bullionaire.
 - Sixty-two more of the new Pokémon that evolve past level 100 are finished properly, each with its weak side mended: backs that were bare have fur, quills or plates, faces look like their drawings, and paws, tails and wings are whole. Their shinies follow their own drawings.
 - The mountains of Paldea, Galar, Carpathia and the expansions are no longer straight walls round the valleys: green hillsides run down to the meadows, with ledges, saddles, ridges and torn rocky tops, and woods grow on their slopes.
+- The caves of Paldea, Galar, Carpathia and the expansions are real caves now: broken rock in ledges and niches instead of smooth pipes, and each with a look of its own. Stalactites and glow-worms hang in Alfornada Cavern, icicles and ice crystals fill the glacier cave, salt lamps glow in Carpathia's salt mine, blue crystals light the Terarium's cavern, and violet mushrooms the ogre's den.
+- Cliffs in the open regions stand in broken beds with crevices and grassy ledges, and snow, mountain grass and bare rock no longer begin along straight lines.
+- Battles look far better: the stages have real trees with leaves, cut stones with moss, hills, snowy peaks, dunes and mesas behind them, grass and wild flowers underfoot, forests of kelp and coral gardens under the sea, a sea of clouds in the sky, rooms with curtains, bookshelves and an armchair, and Gyms of polished stone with a proper battle field painted on the floor.
+- People stand and walk with their shoulders down, trousers fall straight or tuck into boots, skirts sit properly at the waist, and grandmothers wear long ones.
+- Seen from very near, clothes, hats and bags are clean and smooth: no more jagged, flickering edges in the light. Pockets and buttons move with the coat, and the torches of the Terarium burn with a real flame.
+- Eight of Carpathia's Pokémon are made again and look like their drawings, their shinies too: Babut, Coloanel, Dunel, Dunaroi, Delfinel, Grindinel, Frescuta and Racoroi.
 - Waterfalls in the open regions leap from their cliff in one clean arc, bushes are full and round, roads and snow end in smooth edges, and nobody and nothing stands between you and the camera any more.
 - In Galar, Paldea and Carpathia the mouse turns the camera all the time, with no button held and no arrow on the picture. You can look up at towers and mountains, the wheel brings the camera nearer or farther, the left button talks and picks things up, the right opens the menu, and a controller's right stick turns the camera too. OPTIONS, CONTROLS has the speed.
 - The squares of Paldea's, Galar's and Carpathia's towns are full of life: café terraces with parasols and people at the tables, strings of lights and pennants between posts, clipped gardens, columns of posters, long pools with fountains, and flowers round every tree. Voioasa's square has a great compass star of red and pale granite, and Ochișoara's is paved.

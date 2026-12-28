@@ -12,6 +12,7 @@ internal static partial class OpenTreeArt
     public static MeshBuilder Clutter(OpenClutterKind kind, OpenSeasonLook look)
     {
         var b = new MeshBuilder();
+        if (CaveClutter(b, kind)) return b;
         var dark = Mix(look.BroadDark.A, look.BroadLight.A, 0.38f); var light = Mix(look.BroadLight.B, Rgb(206, 230, 120), 0.18f);
         switch (kind)
         {

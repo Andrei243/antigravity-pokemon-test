@@ -66,6 +66,9 @@ internal sealed class OpenFoliage
     public int FarTrees { get; private set; }
     public int Tufts { get; private set; }
     public int Clutter { get; private set; }
+
+    /// <summary>What of a frame's strewn things gives light under rock, with its distance from the eye (<see cref="OpenCaves.Choose"/>).</summary>
+    public List<(float Distance, CaveLight Light)> Lights { get; } = new();
     public int MapTrees => placed.Count;
     public int WoodTrees => woods.Count;
     private int nearWoods;
@@ -317,6 +320,7 @@ internal sealed class OpenFoliage
         Tufts = 0;
         Clutter = 0;
         foreach (var list in strewn) list.Clear();
+        Lights.Clear();
         foreach (var chunk in chunks)
         {
             if (chunk.Level == 0 && chunk.Clutter.Count > 0)
@@ -329,6 +333,8 @@ internal sealed class OpenFoliage
                         if (shown <= 0.05f || cleared != null && cleared(p.At)) continue;
                         strewn[(int)p.Kind].Add((d, Matrix4x4.CreateScale(p.Scale * shown) * Matrix4x4.CreateRotationY(p.Yaw) * Matrix4x4.CreateTranslation(p.At)));
                         Clutter++;
+                        if (d < OpenCaves.LightsWithin && p.Kind >= OpenClutterKind.BlueCrystals && OpenCaves.LightOf(p.Kind) is { } glow)
+                            Lights.Add((d, new CaveLight(p.At + new Vector3(0, glow.Over * p.Scale, 0), glow.Colour * (0.55f + 0.35f * p.Scale), glow.Reach * (0.6f + 0.4f * p.Scale))));
                     }
             }
             if (chunk.Level != 0 || chunk.Tufts.Count == 0) continue;

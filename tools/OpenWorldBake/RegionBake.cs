@@ -272,6 +272,15 @@ public static class RegionBake
         return files;
     }
 
+    // A file another program has open for the moment (git looking the tree over, a virus scan) is tried again for a while:
+    // one refused write lost ten minutes of a region's bake (2026-12-27)
+    private static void WriteOne(string path, byte[] bytes)
+    {
+        for (int left = 40; ; left--)
+            try { File.WriteAllBytes(path, bytes); return; }
+            catch (IOException) when (left > 0) { System.Threading.Thread.Sleep(250); }
+    }
+
     /// <summary>Writes a bake's files under <paramref name="baked"/>, and takes away any chunk file there the bake has none of.</summary>
     public static void Write(string baked, SortedDictionary<string, byte[]> files, bool partial = false)
     {
@@ -280,7 +289,7 @@ public static class RegionBake
         {
             string path = Path.Combine(baked, name);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            if (!File.Exists(path) || !File.ReadAllBytes(path).AsSpan().SequenceEqual(bytes)) File.WriteAllBytes(path, bytes);
+            if (!File.Exists(path) || !File.ReadAllBytes(path).AsSpan().SequenceEqual(bytes)) WriteOne(path, bytes);
         }
         if (partial) return;
         foreach (string stale in ExistingChunkFiles(baked).Where(f => !files.ContainsKey(f))) File.Delete(Path.Combine(baked, stale));

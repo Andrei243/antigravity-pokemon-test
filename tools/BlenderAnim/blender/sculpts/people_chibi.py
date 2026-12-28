@@ -444,6 +444,8 @@ if want("top.Coat"):
     pp.decal((0, mid - 0.006, 0.5), (0, 0, 1), (0.05, tall + 0.008), SHADE, outline=opening, rings=8, segs=36, eps=0.003)
     pp.decal((0, mid, 0.5), (0, 0, 1), (0.04, tall), A, outline=opening, rings=8, segs=36, eps=0.005)
     piece("extra.Front", "top", surface="top.Coat")
+    pp.buttons("top.Coat", 0.034, [lerp(CHEST + 0.02, HIP + 0.02, i / 2) for i in range(3)], 0.015, lift=0.008)
+    piece("extra.Buttons", "accent", surface="top.Coat")
 if want("top.Robe"):
     hem = AN[1] + 0.02
     torso_shell(HIP, flare=0.014)
@@ -560,12 +562,6 @@ if want("extra"):
         pp.add("point", strip(points, halves, 0.009), W, "under", fuse=False, mirror=True)
         pp.tie("top.Shirt", NECK - 0.034, HIP + 0.05, 0.02, 0.013, 0.027, 0.009)
         piece("extra.Tie", "accent", surface="top.Shirt")
-    hem = lerp(KN[1], HIP, 0.45)
-    for i in range(3):
-        y = lerp(CHEST + 0.02, HIP + 0.02, i / 2)
-        zc = TD * 0.95 + OFF + (0.014, 0.016, 0.03)[i]           # the last pair stands on the coat's flare
-        pp.add(f"btn{i}", E((0.034, y, zc), (0.015, 0.015, 0.01), sub=2), P, "spine" if i < 2 else "hips", fuse=False, mirror=True)
-    piece("extra.Buttons", "accent")
     # Overalls: a bib on the chest and two straps over the shoulders, in the bottom's colour
     zc = TD * 0.95 + OFF + 0.004
     pp.add("bib", Box((0, lerp(WAIST, CHEST, 0.45), zc), (TW * 0.6, (CHEST - WAIST) * 0.62, 0.012), n=5), P, "spine", fuse=False)

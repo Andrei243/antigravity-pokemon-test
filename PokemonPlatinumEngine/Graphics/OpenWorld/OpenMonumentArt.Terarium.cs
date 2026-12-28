@@ -307,16 +307,48 @@ internal static partial class OpenMonumentArt
         public void Torch()
         {
             var iron = IronArt();
-            var flame = kit.Face("mon.b.flame", 8, 16, c =>
+            // Hot and pale at its heart, red where a tongue ends, with licks of the one running up into the other
+            var flame = kit.Face("mon.b.flame", 32, 64, c =>
             {
-                for (int y = 0; y < 16; y++) c.HLine(0, y, 8, y < 5 ? new Color(236, 108, 46, 255) : y < 11 ? new Color(250, 170, 66, 255) : new Color(255, 232, 150, 255));
-                Pix.Lit(c, 0, 0, 8, 16, ArtSheet.PublicLight);
+                for (int y = 0; y < 64; y++)
+                    for (int x = 0; x < 32; x++)
+                    {
+                        float lick = 0.09f * MathF.Sin(x * MathF.Tau / 16f + y * 0.16f) + 0.05f * MathF.Sin(x * MathF.Tau / 8f - y * 0.31f);
+                        float up = Math.Clamp(1f - y / 63f + lick, 0f, 1f);
+                        Color deep = new(214, 62, 24, 255), red = new(240, 112, 36, 255), gold = new(255, 176, 62, 255), pale = new(255, 236, 160, 255);
+                        c.Rect(x, y, 1, 1, up > 0.72f ? PixelCanvas.Mix(red, deep, (up - 0.72f) / 0.28f)
+                            : up > 0.38f ? PixelCanvas.Mix(gold, red, (up - 0.38f) / 0.34f) : PixelCanvas.Mix(pale, gold, up / 0.38f));
+                    }
+                Pix.Lit(c, 0, 0, 32, 64, ArtSheet.OwnLight);
             });
             Box(-0.24f, 0.24f, -0.3f, 0.12f, -0.24f, 0.24f, iron, iron, iron, White);
-            Beam(new(0, 0.1f, 0), new(0, 1.35f, 0), 0.06f, iron, White);
-            Lathe(0, 0, new[] { (0.06f, 1.25f), (0.26f, 1.5f), (0.28f, 1.62f) }, 8, iron, White);
-            foreach (var (x, z, top) in new[] { (0f, 0f, 2.3f), (0.11f, 0.05f, 2f), (-0.1f, -0.06f, 1.92f) })
-                Lathe(x, z, new[] { (0.12f, 1.58f), (0.15f, 1.74f), (0.01f, top) }, 5, flame, White);
+            Beam(new(0, 0.1f, 0), new(0, 1.35f, 0), 0.05f, iron, White);
+            foreach (float y in new[] { 0.16f, 0.72f, 1.22f }) Lathe(0, 0, new[] { (0.05f, y - 0.03f), (0.085f, y), (0.05f, y + 0.03f) }, 12, iron, White);
+            Lathe(0, 0, new[] { (0.05f, 1.25f), (0.15f, 1.34f), (0.25f, 1.48f), (0.29f, 1.62f), (0.31f, 1.63f), (0.29f, 1.65f), (0.2f, 1.58f) }, 16, iron, White);
+            // Seven tongues, each a drop of fire drawn up to a point that leans its own way
+            for (int i = 0; i < 7; i++)
+            {
+                float a = MathF.Tau * i / 6f + 0.4f, out_ = i == 6 ? 0f : 0.105f, wide = i == 6 ? 0.135f : 0.085f + 0.018f * (i * 2 % 3), top = i == 6 ? 0.86f : 0.42f + 0.13f * (i * 3 % 4);
+                Vector3 At(float t)
+                {
+                    float sway = t * t * 0.09f;
+                    return new(MathF.Sin(a) * out_ * (1f - 0.35f * t) + sway * MathF.Sin(i * 2.1f + t * 3.4f), 1.57f + top * t, MathF.Cos(a) * out_ * (1f - 0.35f * t) + sway * MathF.Cos(i * 1.7f + t * 3.1f));
+                }
+                const int steps = 9, sides = 9;
+                float Round(float t) => wide * MathF.Pow(1f - t, 0.8f) * (0.62f + 1.5f * t * (1f - t) * (1f + (1f - t)));
+                for (int k = 0; k < steps; k++)
+                {
+                    float t0 = k / (float)steps, t1 = (k + 1) / (float)steps;
+                    Vector3 p0 = At(t0), p1 = At(t1);
+                    float r0 = Round(t0), r1 = Round(t1);
+                    for (int j = 0; j < sides; j++)
+                    {
+                        float b0 = MathF.Tau * j / sides, b1 = MathF.Tau * (j + 1) / sides, bm = (b0 + b1) / 2f;
+                        Vector3 R(float b) => new(MathF.Sin(b), 0f, MathF.Cos(b));
+                        QPart(p0 + R(b0) * r0, p0 + R(b1) * r0, p1 + R(b1) * r1, p1 + R(b0) * r1, flame, j / (float)sides, (j + 1) / (float)sides, 1f - t1, 1f - t0, White, R(bm));
+                    }
+                }
+            }
         }
 
         /// <summary>A stone full of electricity: five blue crystals leaning out of one foot, the longest the box's height, lit from inside.</summary>
@@ -328,7 +360,7 @@ internal static partial class OpenMonumentArt
                 for (int y = 0; y < 32; y++) c.HLine(0, y, 16, PixelCanvas.Mix(ChargeLight, ChargeDark, y / 40f));
                 c.VLine(3, 0, 32, ChargeLight);
                 c.VLine(12, 0, 32, Charge);
-                Pix.Lit(c, 0, 0, 16, 32, ArtSheet.PublicLight);
+                Pix.Lit(c, 0, 0, 16, 32, ArtSheet.OwnLight);
             });
             for (int i = 0; i < 5; i++)
             {

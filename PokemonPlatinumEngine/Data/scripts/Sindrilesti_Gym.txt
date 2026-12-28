@@ -5,7 +5,8 @@
 # again at once by speaking to him; his battle is here. The gyms are taken in any order (decision 8): his team is scaled to the
 # badges the challenger holds, the first three won at 15, 22 and 29 and the fourth to the eighth at 35 to 57
 # (Data/world/carpathia/trainers.json: carpathia_lemnaru_b0 to _b7), Poartaur his ace from the fourth. After the badge
-# he walks out to the old forest's carved gate to tell Muma Pădurii's tale (codrul_batran.txt). The lines are our own.
+# he walks out to the old forest's carved gate to tell Muma Pădurii's tale (codrul_batran.txt). Back from it, he asks for
+# a hand with the board that has his name on it (SignsTheGate, below). The lines are our own.
 
 
 script GymGuide
@@ -69,6 +70,9 @@ label Won
   # After the Hall of Fame (plan 46 · CP27, the chapters' A-6): a rematch at 62 to 64, once a day
   if flag CarpathiaHallOfFame goto Rematch
 label Calm
+  # (his name on the gatepost, asked once he is back from the carved gate; told, it ends the talk)
+  if flag FLAG_CARPATHIA_TOMA_SIGNED call NameHolds
+  if not flag FLAG_CARPATHIA_LEMNARU_AT_GATE call SignsTheGate
   say "I carved Doina's door when we were both young and she was already shouting at the sky. Tell her the hinge still holds."
   end
 label Rematch
@@ -101,3 +105,44 @@ label Refused
 label Stumbled
   say "You tripped over your own boots! No shame in it, everyone does the first time. Speak to me when you'd dance again."
   end
+
+
+# Toma's name on the gatepost (the user, 2026-12-27; rulings, "Toma Lemnaru"): he is a trans man early in his transition,
+# and he tells it himself, to somebody holding the other end of a board. Offered when he is spoken to at the gym after
+# his badge and his tale; turned down, it is offered again; told once (FLAG_CARPATHIA_TOMA_SIGNED), and it ends the talk.
+# What holds for every line here: only Toma tells it, the name he had before is never spoken, and nobody gets his wrong.
+script SignsTheGate
+  if flag FLAG_CARPATHIA_TOMA_SIGNED return
+  speaker lemnaru "Toma"
+  text "Toma is holding a board of pear wood, half carved."
+  ask "This goes on the gym's gatepost, and it won't keep still for me. Would you hold the other end?"
+  if no goto Later
+  scene "A name on the gatepost"
+  say "There, steady. Whoever carves a gate here cuts a name into the post. I've made forty of them, and I only ever cut a leaf."
+  say "No name sat right, so I said the leaf was my style. People believed me. It's a good leaf."
+  say "I'm a man. It took me a good many rings to say it out loud. I said it last winter, in here, with shavings all over my sleeves."
+  say "Toma, I told them. Grigore nodded, passed me the mallet, and asked if Toma was going to hold it all day or hit something."
+  say "Doina wrote that same week. Four pages about thunder, and 'Dear Toma' at the top, underlined twice. That one lives in the good drawer."
+  say "Some mornings it's still new, like a floor I haven't walked on yet. But I laid this floor myself, and it doesn't creak."
+  text "Toma cut the last letter, blew the dust away and ran his thumb along the name."
+  choose "Read it out for me, will you? I want to hear how it sounds in the doorway." "Toma Lemnaru." "That's a good name."
+  if var RESULT == 1 goto Good
+  say "That's the one. Sounds like a man who'd mend your roof."
+  goto Thanks
+label Good
+  say "Isn't it? I picked it the way I pick timber. I knocked on it, and it rang true."
+label Thanks
+  say "Thank you for holding the other end. If anyone asks who makes the gates in Șindrilești, now it's written on the post."
+  setflag FLAG_CARPATHIA_TOMA_SIGNED
+  endscene
+  end
+label Later
+  say "No hurry. It's pear wood. It's good at waiting."
+  return
+
+
+# ...and afterwards, each time he is spoken to
+script NameHolds
+  speaker lemnaru "Toma"
+  say "The board's up by the door. One frost over it already, and the name hasn't moved."
+  return

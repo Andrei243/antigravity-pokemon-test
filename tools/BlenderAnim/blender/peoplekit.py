@@ -260,13 +260,13 @@ class People:
         y = high - 0.1 * (high - low)
         self.k.add("pull", E((0, y, self.front(on, y, half) + thick * 1.1), (half * 1.1, half * 2.0, thick), sub=2), W * 0.82, "under", fuse=False)
 
-    def buttons(self, on, x, ys, r):
-        """Pairs of buttons down the front of a coat already made."""
+    def buttons(self, on, x, ys, r, lift=0.0):
+        """Pairs of buttons down the front of a coat already made, going as its cloth does; lift: over what else lies on it there (a lapel)."""
         for i, y in enumerate(ys):
             Pb = self.k.surfaces[on][0]
             near = Pb[(np.abs(Pb[:, 0] - x) < r * 1.2) & (np.abs(Pb[:, 2] - y) < r * 1.2)]
             z = float((-near[:, 1]).max()) if len(near) else self.front(on, y, x)
-            self.k.add(f"btn{i}", E((x, y, z + r * 0.2), (r, r, r * 0.62), sub=2), P, "under", fuse=False, mirror=True)
+            self.k.add(f"btn{i}", E((x, y, z + r * 0.2 + lift), (r, r, r * 0.62), sub=2), P, "laid", fuse=False, mirror=True)
 
     def decal(self, c, n, half, zone, up=(0, 1, 0), **kw):
         self.k.decal(B(c), B(n), half, zone, up=B(up), **kw)

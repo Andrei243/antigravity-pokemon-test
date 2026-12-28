@@ -160,7 +160,7 @@ internal static class OpenLook
     /// reaches through a mouth stays lit, and the rock under it is lit by the light about the player
     /// (<see cref="LampColour"/>) instead.
     /// </summary>
-    public static LightRig UnderRock(LightRig open, float share)
+    public static LightRig UnderRock(LightRig open, float share, CaveLook? look = null)
     {
         share = Math.Clamp(share, 0f, 1f);
         if (share <= 0f) return open;
@@ -168,8 +168,8 @@ internal static class OpenLook
         var cave = ArtLook.CaveRig;
         var under = open with
         {
-            Light = open.Light with { SkyAmbient = CaveSky, GroundAmbient = CaveGround },
-            FogColor = cave.FogColor, FogAmount = cave.FogAmount, FogNear = cave.FogNear, FogFar = cave.FogFar,
+            Light = open.Light with { SkyAmbient = look?.Sky ?? CaveSky, GroundAmbient = look?.Ground ?? CaveGround },
+            FogColor = look?.Fog ?? cave.FogColor, FogAmount = cave.FogAmount, FogNear = cave.FogNear, FogFar = cave.FogFar,
             Post = cave.Post with { TiltShift = 0f, Dof = 0f },
             CloudShade = 0f, Rim = cave.Rim
         };

@@ -76,7 +76,7 @@ internal static class CourseScene
     /// <summary>The Deep Wood: a forest floor under trees closing in on both sides, ferns, logs, mushrooms and bushes for screens.</summary>
     private static void Wood(MeshBatches batches, TourCourseData course, float zStart, float zEnd)
     {
-        Strip(batches, SoftTextures.Ground("forest", Rgb(86, 146, 80), Rgb(112, 166, 88), Rgb(66, 118, 70), Rgb(132, 112, 76), 0.35f), -Wide, Wide, zStart, zEnd);
+        Strip(batches, SoftTextures.Land("forest", Rgb(86, 146, 80), Rgb(112, 166, 88), Rgb(66, 118, 70), Rgb(132, 112, 76), 0.35f, SoftTextures.Grain.Litter), -Wide, Wide, zStart, zEnd);
         var white = batches.For(SceneTextures.White);
         // Tall trees on both sides, the near side thinner so the lens sees between them
         int tree = 0;
@@ -98,19 +98,19 @@ internal static class CourseScene
         for (int i = 0; i < 14; i++)
         {
             float x = -11f + Rand(i, 7, 83) * 4f, z = zEnd + 20f + i * 11f;
-            if (Clear(course, x, z, 1f)) BattleArenas.Log(white, new Vector3(x, 0, z), 2.6f + Rand(i, 8, 83) * 1.5f, 0.36f, Rand(i, 9, 83) * 3f);
+            if (Clear(course, x, z, 1f)) SoftFoliage.Log(batches, new Vector3(x, 0, z), 2.6f + Rand(i, 8, 83) * 1.5f, 0.36f, Rand(i, 9, 83) * 3f);
             float mx = -8f + Rand(i, 10, 83) * 13f, mz = zEnd + 14f + i * 11f;
-            if (Clear(course, mx, mz, 0.6f)) BattleArenas.Mushroom(white, new Vector3(mx, 0, mz), 0.32f + Rand(i, 11, 83) * 0.1f);
+            if (Clear(course, mx, mz, 0.6f)) SoftFoliage.Mushroom(batches, new Vector3(mx, 0, mz), 0.32f + Rand(i, 11, 83) * 0.1f);
         }
         // The screens: round bushes
-        foreach (var s in course.Screens) BattleArenas.Bush(white, new Vector3(s.At[0], 0, s.At[1]), s.Height * 0.85f, (int)(s.At[1] * 3));
+        foreach (var s in course.Screens) SoftFoliage.Bush(batches, new Vector3(s.At[0], 0, s.At[1]), s.Height * 0.85f, (int)(s.At[1] * 3));
     }
 
     /// <summary>The Reef Shore: a beach the rail runs along, the sea to the west, rocks, coral and islands on the horizon.</summary>
     private static void Reef(MeshBatches batches, TourCourseData course, float zStart, float zEnd)
     {
         const float shoreX = -1.5f;
-        Strip(batches, SoftTextures.Ground("tour_sand", Rgb(232, 218, 176), Rgb(244, 232, 196), Rgb(214, 198, 152), Rgb(206, 190, 150), 0.2f), shoreX - 1f, Wide, zStart, zEnd);
+        Strip(batches, SoftTextures.Land("tour_sand", Rgb(232, 218, 176), Rgb(244, 232, 196), Rgb(214, 198, 152), Rgb(206, 190, 150), 0.2f, SoftTextures.Grain.Ripples), shoreX - 1f, Wide, zStart, zEnd);
         // The sea, out to the horizon, whitening toward the shore
         var water = batches.For(SoftTextures.Water, MeshPass.SoftWater);
         for (float z = zStart; z > zEnd; z -= 6f)
@@ -144,18 +144,22 @@ internal static class CourseScene
             float x = 13f + Rand(i, 3, 87) * 14f, z = zEnd + Rand(i, 4, 87) * (zStart - zEnd);
             SoftFoliage.Rock(white, x, z, 0.6f + Rand(i, 5, 87) * 0.9f, 900 + i);
         }
-        // Palm-less dunes behind the beach, islands far out on the sea
-        var land = batches.For(SceneTextures.White);
+        // Dunes behind the beach with grass in them, islands far out on the sea
+        var land = batches.For(SceneTextures.White, MeshPass.Ground);
         for (int i = 0; i < 14; i++)
-            land.Ellipsoid(new Vector3(30f + Rand(i, 6, 87) * 14f, -0.5f, zStart - i * (zStart - zEnd) / 13f), new Vector3(9f, 2.5f + Rand(i, 7, 87) * 2f, 7f), Mix(Rgb(220, 206, 160), Rgb(150, 180, 110), Rand(i, 8, 87)), 16, 6);
+        {
+            float x = 30f + Rand(i, 6, 87) * 14f, z = zStart - i * (zStart - zEnd) / 13f;
+            StageLand.Mound(land, new Vector3(x, -0.1f, z), new Vector3(11f, 2.6f + Rand(i, 7, 87) * 2.2f, 9f), 20 + i, Rgb(232, 218, 176), Mix(Rgb(226, 212, 166), Rgb(158, 186, 112), Rand(i, 8, 87)));
+            for (int k = 0; k < 5; k++) SoftFoliage.Piece(batches, OpenWorld.OpenClutterKind.DuneGrass, x - 9f + Rand(i * 7 + k, 1, 88) * 5f, z - 6f + Rand(i * 7 + k, 2, 88) * 12f, 1.2f, i * 7 + k, 0.05f);
+        }
         for (int i = 0; i < 6; i++)
-            land.Ellipsoid(new Vector3(-60f - Rand(i, 9, 87) * 20f, -1f, zStart - 20f - i * 32f), new Vector3(12f, 4f + Rand(i, 10, 87) * 4f, 6f), Mix(Rgb(100, 150, 110), Rgb(130, 176, 124), Rand(i, 11, 87)), 18, 8);
+            StageLand.Mound(land, new Vector3(-60f - Rand(i, 9, 87) * 20f, -0.5f, zStart - 20f - i * 32f), new Vector3(15f, 4.4f + Rand(i, 10, 87) * 4f, 8f), 60 + i, Rgb(214, 204, 170), Rgb(112, 164, 112), Rgb(136, 134, 136), 0.42f, 30);
     }
 
     /// <summary>The Cavern: a cave's floor between walls of rock, stalagmites, and crystals glowing in the dark.</summary>
     private static void Cavern(MeshBatches batches, TourCourseData course, float zStart, float zEnd)
     {
-        Strip(batches, SoftTextures.Ground("cave", Rgb(122, 106, 94), Rgb(146, 128, 112), Rgb(96, 84, 78), Rgb(84, 76, 74), 0.3f), -Wide, Wide, zStart, zEnd);
+        Strip(batches, SoftTextures.Land("cave", Rgb(122, 106, 94), Rgb(146, 128, 112), Rgb(96, 84, 78), Rgb(84, 76, 74), 0.3f, SoftTextures.Grain.Cracks), -Wide, Wide, zStart, zEnd);
         var walls = batches.For(SceneTextures.White, MeshPass.Ground);
         var foot = Rgb(62, 56, 58);
         var mid = Rgb(112, 100, 94);
@@ -192,7 +196,7 @@ internal static class CourseScene
     /// <summary>The High Pass: a stony mountain road, snow in its hollows, snowy pines and peaks all round.</summary>
     private static void Pass(MeshBatches batches, TourCourseData course, float zStart, float zEnd)
     {
-        Strip(batches, SoftTextures.Ground("tour_pass", Rgb(150, 142, 128), Rgb(172, 164, 148), Rgb(124, 116, 106), Rgb(226, 232, 242), 0.3f), -Wide, Wide, zStart, zEnd);
+        Strip(batches, SoftTextures.Land("tour_pass", Rgb(150, 142, 128), Rgb(172, 164, 148), Rgb(124, 116, 106), Rgb(226, 232, 242), 0.3f, SoftTextures.Grain.Cracks), -Wide, Wide, zStart, zEnd);
         var white = batches.For(SceneTextures.White);
         // Drifts of snow and boulders between the residents
         for (int i = 0; i < 24; i++)
@@ -200,13 +204,12 @@ internal static class CourseScene
             float x = -14f + Rand(i, 1, 90) * 28f, z = zEnd + Rand(i, 2, 90) * (zStart - zEnd);
             if (!Clear(course, x, z, 1.2f)) continue;
             float s = 0.8f + Rand(i, 3, 90) * 1.4f;
-            white.Ellipsoid(new Vector3(x, 0, z), new Vector3(s * 1.6f, s * 0.4f, s), ring => Mix(Rgb(214, 224, 240), Rgb(252, 253, 255), ring / 8f), 14, 8);
+            StageLand.Mound(batches.For(SceneTextures.White, MeshPass.Ground), new Vector3(x, -0.03f, z), new Vector3(s * 1.9f, s * 0.30f, s * 1.1f), 90 + i, Rgb(222, 231, 245), Rgb(253, 254, 255), null, 0.10f);
         }
         foreach (var s in course.Screens)
         {
             float size = s.Height * 0.8f;
-            SoftFoliage.Rock(white, s.At[0], s.At[1], size, (int)(s.At[1] * 7), Rgb(96, 102, 122), Rgb(140, 146, 160), Rgb(184, 190, 204));
-            white.Ellipsoid(new Vector3(s.At[0], size * 0.78f, s.At[1]), new Vector3(0.55f * size, 0.16f * size, 0.5f * size), Rgb(248, 250, 255), 12, 6);
+            SoftFoliage.Rock(white, s.At[0], s.At[1], size, (int)(s.At[1] * 7), Rgb(96, 102, 122), Rgb(140, 146, 160), Rgb(184, 190, 204), Rgb(249, 251, 255));
         }
         // Snowy pines up the slopes, rising to either side
         int seed = 0;
@@ -215,7 +218,7 @@ internal static class CourseScene
             {
                 seed++;
                 if (Rand(seed, 4, 90) < 0.3f) continue;
-                BattleArenas.SnowPine(white, x0 + Rand(seed, 5, 90) * 3f, z + Rand(seed, 6, 90) * 2f, seed, 1.0f + Rand(seed, 7, 90) * 0.5f);
+                BattleArenas.SnowPine(batches, x0 + Rand(seed, 5, 90) * 3f, z + Rand(seed, 6, 90) * 2f, seed, 1.0f + Rand(seed, 7, 90) * 0.5f);
             }
         // Peaks white above the tree line, ahead and to both sides
         for (int i = 0; i < 16; i++)
@@ -369,20 +372,11 @@ internal static class CourseScene
                 }
 
         // Hills on the horizon ahead and to the sides
-        var hills = batches.For(SceneTextures.White);
-        var a = Rgb(112, 170, 140);
-        var b = Rgb(138, 188, 156);
-        for (int i = 0; i < 9; i++)
-        {
-            float x = -90f + i * 22f + Rand(i, 0, 75) * 8f;
-            float h = 6f + Rand(i, 1, 75) * 6f;
-            hills.Ellipsoid(new Vector3(x, -1f, zEnd - 40f - Rand(i, 3, 75) * 15f), new Vector3(22f, h, 10f), PixelCanvas.Mix(a, b, Rand(i, 2, 75)), 20, 8);
-        }
+        var hills = batches.For(SceneTextures.White, MeshPass.Ground);
+        StageLand.Range(hills, StageLand.RangeKind.Hills, -130f, 130f, zEnd - 62f, 16f, 13f, 3, Rgb(128, 176, 156), Rgb(150, 192, 164), Rgb(108, 156, 140), 90);
+        StageLand.Range(hills, StageLand.RangeKind.Hills, -90f, 90f, zEnd - 34f, 12f, 7.5f, 8, Rgb(114, 180, 98), Rgb(142, 200, 112), Rgb(76, 138, 84), 90);
         for (int i = 0; i < 12; i++)
             foreach (float side in new[] { -1f, 1f })
-            {
-                float z = zStart - i * (zStart - zEnd) / 11f;
-                hills.Ellipsoid(new Vector3(side * (Wide + 6f), -1f, z), new Vector3(10f, 5f + Rand(i, 4, 75) * 5f, 14f), PixelCanvas.Mix(a, b, Rand(i, 5, 75)), 16, 6);
-            }
+                StageLand.Mound(hills, new Vector3(side * (Wide + 9f), -0.4f, zStart - i * (zStart - zEnd) / 11f), new Vector3(15f, 5f + Rand(i, 4, 75) * 5f, 17f), 80 + i, Rgb(112, 178, 100), Rgb(140, 198, 114), Rgb(80, 142, 88), 0.24f, 24);
     }
 }

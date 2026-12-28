@@ -36,6 +36,12 @@ internal sealed class MeshBuilder
 
     public IReadOnlyList<Vector3> Vertices => positions;
 
+    /// <summary>Gives every vertex from one on one place of the texture.</summary>
+    public void Reuv(int from, Vector2 uv)
+    {
+        for (int i = from; i < uvs.Count; i++) uvs[i] = uv;
+    }
+
     /// <summary>Encodes a wind weight (0 = rigid, 1 = sways fully) into a color's alpha.</summary>
     public static Color Sway(Color c, float weight) =>
         new(c.R, c.G, c.B, (int)(255 * (1f - Math.Clamp(weight, 0f, 0.99f))));
@@ -249,6 +255,28 @@ internal sealed class MeshBuilder
             normals.Add(Vector3.Normalize(Vector3.TransformNormal(other.normals[i], transform)));
             uvs.Add(other.uvs[i]);
             colors.Add(other.colors[i]);
+        }
+    }
+
+    /// <summary>
+    /// Appends another builder's triangles moved by <paramref name="transform"/>, each colour at <paramref name="shade"/> of its light and
+    /// its texture's x moved by the whole number <paramref name="aside"/> (how the lit program knows the leaves of a battle's stage).
+    /// </summary>
+    public void AppendLaid(MeshBuilder other, Matrix4x4 transform, float aside, float shade = 1f)
+    {
+        int more = positions.Count + other.positions.Count;
+        if (positions.Capacity < more)
+        {
+            more = Math.Max(more, positions.Capacity * 2);
+            positions.Capacity = more; normals.Capacity = more; uvs.Capacity = more; colors.Capacity = more;
+        }
+        for (int i = 0; i < other.positions.Count; i++)
+        {
+            positions.Add(Vector3.Transform(other.positions[i], transform));
+            normals.Add(Vector3.Normalize(Vector3.TransformNormal(other.normals[i], transform)));
+            uvs.Add(new Vector2(other.uvs[i].X + aside, other.uvs[i].Y));
+            var c = other.colors[i];
+            colors.Add(shade == 1f ? c : Scale(c, shade) with { A = c.A });
         }
     }
 

@@ -23,6 +23,9 @@ internal sealed class ArtSheet
     /// <summary>Alpha of a texel that is smooth and catches the light (enamel, steel, a glazed roof) where the open world draws it: opaque everywhere else.</summary>
     public const byte Sheen = 246;
 
+    /// <summary>What gives a light of its own colour at every hour (a charged stone's crystal, a salt lamp), in the open world alone.</summary>
+    public const byte OwnLight = 229;
+
     /// <summary>Alpha of a texel lit in the evening but dark late at night (the windows of homes).</summary>
     public const byte HomeLight = 153;
 

@@ -446,11 +446,20 @@ void main()
     vec3 albedo = texel.rgb * colDiffuse.rgb * fragColor.rgb;
     vec3 n = normalize(fragNormal);
     float ndl = dot(n, sunDir);
-    float shadow = ndl > 0.0 ? Shadow(fragLight) : 0.0;
+    // The leaves of a battle's stage are laid sixty-four sheets to the left of any other texture (SoftFoliage.Aside):
+    // light comes through them whichever way they face, their shade on one another is never black, and no edge of
+    // theirs is a lit window
+    bool leaf = fragTexCoord.x < -48.0;
+    float shadow = ndl > 0.0 || leaf ? Shadow(fragLight) : 0.0;
     vec3 ambient = mix(groundAmbient, skyAmbient, n.y * 0.5 + 0.5);
     float diffuse = mix(max(ndl, 0.0), smoothstep(0.0, 0.3, ndl) * 0.92 + max(ndl, 0.0) * 0.08, worldRamp);
+    if (leaf)
+    {
+        diffuse = max(ndl * 0.6 + 0.4, 0.0) * 0.72 + 0.28;
+        shadow = mix(0.42, 1.0, shadow);
+    }
     vec3 color = albedo * (ambient + sunColor * diffuse * shadow * CloudLight(fragWorld));
-    if (texel.a < 0.95)
+    if (texel.a < 0.95 && !leaf)
     {
         float amount = texel.a > 0.7 ? glowPublic : glowHome;
         float tone = dot(texel.rgb, vec3(0.3, 0.5, 0.2));
@@ -601,7 +610,7 @@ vec2 FabricAt(int f, vec3 p)
         return vec2((sin(row * 6.2832) * 0.05 - pow(side, 6.0) * 0.16) * near, ((1.0 - side * side) * 0.0011 + sin(row * 6.2832) * 0.0003) * near);
     }
     if (f == 4) { float t = Noise3(p * vec3(420.0, 60.0, 420.0)), w = Noise3(p * 7.0); return vec2((sin((q.x + q.y) * 1900.0) * 0.05 * Fine(0.0033) + (t - 0.5) * 0.16 * Fine(0.006)) + (w - 0.5) * 0.10, 0.0); }   // denim, worn paler in places
-    if (f == 5) { float t = Noise3(p * 330.0), u = Noise3(p * 170.0 + 9.0); return vec2((t - 0.5) * 0.24 * Fine(0.0065) + (smoothstep(0.72, 0.8, u) * 0.2 - 0.03) * Fine(0.01), (t - 0.5) * 0.0006 * Fine(0.0065)); }  // tweed
+    if (f == 5) { float t = Noise3(p * 330.0), u = Noise3(p * 170.0 + 9.0); return vec2((t - 0.5) * 0.15 * Fine(0.0065) + (smoothstep(0.55, 0.95, u) * 0.11 - 0.02) * Fine(0.01), 0.0); }  // tweed
     if (f == 6)                                                                                                      // a print: leaves crossing in a lattice, a four-pointed star between them
     {
         vec2 c = q / 0.085; c.x += 0.5 * floor(c.y); vec2 d = fract(c) - 0.5;
@@ -664,11 +673,13 @@ void main()
         if (near > 0.0)
         {
             crease = Creases(fragRest);
-            float weave = Fine(0.0042);
-            n = Raised(n, (crease * 0.011 + (weave > 0.0 ? Weave(fragRest) * 0.00016 * weave : 0.0) + cloth.y) * near);
+            // (what is finer than a finger's breadth is a shade of the cloth and never a height: raised, a thread broke the
+            // edge of the light into teeth wherever the camera came near)
+            n = Raised(n, (crease * 0.011 + cloth.y) * near);
+            cloth.x += Weave(fragRest) * 0.028 * Fine(0.0042);
         }
     }
-    else if (person && m == 4) n = Raised(n, Noise3(fragRest * 190.0) * 0.0007 * Fine(0.0053));
+    else if (person && m == 4) cloth.x = (Noise3(fragRest * 190.0) - 0.5) * 0.12 * Fine(0.0053);
     albedo = cloth.x > 0.0 ? mix(albedo, vec3(0.93, 0.93, 0.96), cloth.x) : albedo * (1.0 + cloth.x);
     float ndl = dot(n, sunDir);
     float lit = smoothstep(0.0, ml.x, ndl);
