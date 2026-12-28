@@ -79,6 +79,9 @@ internal sealed class BodyAct
     public float Between { get; init; }
     public float Holds { get; init; }
 
+    /// <summary>How long before the blow it has its foe off its feet, seconds: nought for one that only strikes (IP7).</summary>
+    public float Toss { get; init; }
+
     /// <summary>When the last of its blows lands: the first's moment for a move of one.</summary>
     public float LastBlow => Blow + (Blows - 1) * Between;
 }
@@ -111,7 +114,10 @@ internal sealed class BattleActor
         // Struck several times: jolted by each, thrown by the last
         public int Blows { get; init; } = 1;
         public float Between { get; init; }
-        public float Last => At + (Blows - 1) * Between;
+        // Held where it stands before it is let go, or lifted off its feet and thrown down again (IP7)
+        public float Held { get; init; }
+        public float Toss { get; init; }
+        public float Last => At + Held + Toss + (Blows - 1) * Between;
     }
 
     /// <summary>How long one who seizes its foe holds it, seconds.</summary>
@@ -221,15 +227,18 @@ internal sealed class BattleActor
         float blow = MoveStaging.BlowAt(way, shown.Move, frame.Length, mine, theirs) - (under ? MoveStaging.Dig : 0f);
         float start = time + wait;
         bool lands = !shown.Missed && !shown.Blocked && shown.Category != MoveCategory.Status;
+        // (whoever has hold of nobody lifts nobody)
+        float toss = way == ActWay.Strike ? MoveStaging.StageOf(shown.Move)?.Toss ?? 0f : 0f;
+        if (!lands) (blow, toss) = (blow - toss, 0f);
         var (me, foe) = (sizes[I(side)], sizes[I(Other(side))]);
         // (its user is seen to strike as often as it lands, or as often as its batch has it)
         var limb = MoveStaging.BlowOf(data);
         var stage = MoveStaging.StageOf(shown.Move);
         int times = Math.Max(1, Math.Max(blows, lands ? stage?.Blows ?? 1 : 1));
-        float between = MoveStaging.Between(times), holds = lands && way == ActWay.Strike && limb == LandBlow.Hold ? HoldTime : 0f;
+        float between = MoveStaging.Between(times), holds = lands && way == ActWay.Strike ? limb == LandBlow.Hold ? HoldTime : stage?.Keeps ?? 0f : 0f;
         var act = new BodyAct
         {
-            Limb = limb, Stage = stage, Blows = times, Between = between, Holds = holds,
+            Limb = limb, Stage = stage, Blows = times, Between = between, Holds = holds, Toss = toss,
             Side = side, Move = shown.Move, Type = shown.Type, Way = way, Call = MoveStaging.CallOf(shown.Move), Thrown = MoveStaging.ThrownBy(shown.Move),
             Start = start, Blow = start + blow, Home = start + blow + (times - 1) * between + holds + HomeAfter(way), Lands = lands, Under = under, Above = above, Dark = BodyMotions.WayOf(shown.Move) == GoneWay.Dark && way == ActWay.Burrow,
             Seed = seed, Contact = MathF.Max(0.6f, frame.Length - foe.HalfWidth * 0.8f - MathF.Min(me.Reach, me.Tall) * 0.7f)
@@ -258,7 +267,9 @@ internal sealed class BattleActor
         var way = Toward(act.Side);
         return act.Way switch
         {
-            ActWay.Strike => new Struck(act.Blow, metres, 0f, 0f, 0f, 0f, way, act.Seed),
+            ActWay.Strike when act.Toss > 0f => new Struck(act.Blow - act.Toss, 0.25f, act.Stage!.Lifts, 0f, 0.4f, 0f, way, act.Seed) { Toss = act.Toss },
+            ActWay.Strike when act.Holds > 0f => new Struck(act.Blow, metres * 0.4f, 0f, 0f, 0f, 0f, way, act.Seed) { Held = act.Holds },
+            ActWay.Strike => new Struck(act.Blow, metres, act.Stage?.Lifts ?? 0f, 0f, 0f, 0f, way, act.Seed),
             ActWay.Leap => new Struck(act.Blow, 0.1f, 0f, 0f, 0.5f, 0f, way, act.Seed),
             ActWay.Burrow => new Struck(act.Blow, metres * 0.6f, 0.5f + 0.35f * MathF.Min(2f, me.Tall), 0.6f, 0f, 0f, way, act.Seed),
             ActWay.Lash => new Struck(act.Blow, metres * 0.7f, 0f, 0f, 0f, 0f, way, act.Seed),
@@ -285,7 +296,7 @@ internal sealed class BattleActor
             var (amount, seconds) = act.Way switch
             {
                 ActWay.Leap => (0.55f, 0.35f), ActWay.Burrow when !act.Dark => (0.45f, 0.35f), ActWay.Throw when act.Thrown == Thrown.Stones => (0.5f, 0.6f),
-                ActWay.Call when act.Call == CalledUp.Tremor => (1.1f, 1.1f), ActWay.Call when act.Call == CalledUp.Wave => (0.45f, 0.6f), ActWay.Strike => (0.25f, 0.2f), _ => (0f, 1f)
+                ActWay.Call when act.Call == CalledUp.Tremor => (1.1f, 1.1f), ActWay.Call when act.Call == CalledUp.Wave => (0.45f, 0.6f), ActWay.Strike => act.Toss > 0f ? (0.7f, 0.4f) : (0.25f, 0.2f), _ => (0f, 1f)
             };
             // (a small one shakes nothing)
             amount *= Math.Clamp(sizes[I(act.Side)].Tall / 1.2f, 0.35f, 1.3f);
@@ -340,14 +351,23 @@ internal sealed class BattleActor
                     body.Crouch = Smooth(0f, MoveStaging.Gather, t);
                     At(ref body, -0.18f * body.Crouch * MathF.Min(1.5f, me.Tall));
                 }
-                else if (since < 0f)
+                else if (since < -act.Toss)
                 {
-                    float u = (t - MoveStaging.Gather) / MathF.Max(0.01f, blow - MoveStaging.Gather);
+                    float u = (t - MoveStaging.Gather) / MathF.Max(0.01f, blow - act.Toss - MoveStaging.Gather);
                     float back = -0.18f * MathF.Min(1.5f, me.Tall), s = back + (act.Contact - back) * RunShare(u);
                     At(ref body, s, me.Flies ? 0.25f * me.Tall * Hump(u) : 0f);
                     Gait(ref body, me, s, Smooth(0f, 0.15f, u) * (1f - Smooth(0.9f, 1f, u)));
                     body.Crouch = 1f - Smooth(0f, 0.12f, u);
                     body.Pitch = 0.1f * Smooth(0f, 0.3f, u);
+                    if (act.Stage is { Rolls: true } or { Whirls: true }) Turns(act, me, RunShare(u), ref body);
+                }
+                else if (since < 0f)
+                {
+                    // It has hold of its foe: bent to it, and up with it in both arms
+                    float u = 1f + since / act.Toss;
+                    At(ref body, act.Contact);
+                    body.Crouch = 0.7f * Hump(Math.Clamp(u / 0.3f, 0f, 1f));
+                    body.Heave = 0.34f * Smooth(0.1f, 0.4f, u) * (1f - Smooth(0.75f, 0.95f, u));
                 }
                 else if (since < stays)
                 {
@@ -583,6 +603,22 @@ internal sealed class BattleActor
                 body.Crouch = held;
                 body.Squash = 0.1f * held;
                 break;
+            case LandPose.Guard:
+                // Out before what stands behind it, set against whatever comes
+                body.Feet = home + toward * (0.3f * MathF.Min(1.6f, me.Tall) * held);
+                body.Crouch = 0.45f * held;
+                body.Brace = 0.85f * held;
+                body.Moving = Hump(Math.Clamp(t / 0.33f, 0f, 1f)) * 0.6f;
+                body.Walk = 0.5f * held;
+                break;
+            case LandPose.Sway:
+            {
+                float swing = MathF.Sin(Math.Clamp(t / 1.15f, 0f, 1f) * MathF.Tau * 2f);
+                body.Feet = home + new Vector3(-toward.Z, 0f, toward.X) * (swing * 0.16f * MathF.Min(1.8f, me.Tall));
+                body.Yaw = 0.5f * swing;
+                body.Squash = 0.06f * held * MathF.Abs(swing);
+                break;
+            }
         }
     }
 
@@ -615,6 +651,19 @@ internal sealed class BattleActor
 
     private static float Hump(float u) => u is <= 0f or >= 1f ? 0f : 4f * u * (1f - u);
     private static float Frac(float x) => x - MathF.Floor(x);
+
+    /// <summary>One that goes rolled up turns over as often as its way is long, a top three times about itself; both arrive the way they set off (IP7).</summary>
+    private static void Turns(BodyAct act, ActorSize me, float way, ref ActorBody body)
+    {
+        way = Math.Clamp(way, 0f, 1f);
+        if (act.Stage!.Whirls) body.Spin += MathF.Tau * 3f * way * (((act.Seed / 7919) & 1) == 0 ? 1f : -1f);
+        if (!act.Stage.Rolls) return;
+        body.Pitch = MathF.Tau * Math.Clamp(MathF.Round(act.Contact / (MathF.PI * MathF.Max(0.3f, me.Tall))), 1f, 5f) * way;
+        float curled = Smooth(0f, 0.12f, way) * (1f - Smooth(0.92f, 1f, way));
+        (body.Crouch, body.Squash, body.Run, body.Moving) = (MathF.Max(body.Crouch, curled), 0.14f * curled, 0f, 0f);
+        // (what turns over is no foot's business: no slope tips it)
+        body.Airborne = curled > 0.5f;
+    }
 
     // The gait by how far the feet have come: a stride longer at a run than at a walk
     private static void Gait(ref ActorBody body, ActorSize me, float walked, float run)
@@ -657,7 +706,29 @@ internal sealed class BattleActor
 
     private static void GivesWay(Struck blow, ActorSize me, float since, ref ActorBody body)
     {
-        float last = blow.Last - blow.At;
+        if (since < blow.Toss)
+        {
+            // Lifted off its feet, over once in the air, and down on its back as the blow
+            float u = since / blow.Toss;
+            float up = u < 0.62f ? Smooth(0.06f, 0.62f, u) : 1f - (u - 0.62f) / 0.38f * ((u - 0.62f) / 0.38f);
+            body.Feet += Vector3.UnitY * (blow.Up * up);
+            body.Airborne = true;
+            body.Pitch -= MathF.Tau * Smooth(0.25f, 1f, u);
+            body.Reel = 0.2f * Smooth(0f, 0.2f, u);
+            return;
+        }
+        since -= blow.Toss;
+        if (since < blow.Held)
+        {
+            // Pressed and shaken where it stands for as long as it is held
+            float shut = Smooth(0f, 0.1f, since) * (1f - Smooth(blow.Held - 0.08f, blow.Held, since));
+            body.Squash += 0.07f * shut * (1f + MathF.Sin(since * 24f));
+            body.Pitch -= 0.1f * shut * (1f + 0.6f * MathF.Sin(since * 24f));
+            body.Feet += blow.Way * (0.08f * me.Tall * shut * MathF.Sin(since * 24f));
+            return;
+        }
+        since -= blow.Held;
+        float last = (blow.Blows - 1) * blow.Between;
         if (since < last)
         {
             // Jolted by each of several, and back on its feet for the next
@@ -674,7 +745,7 @@ internal sealed class BattleActor
         body.Yaw += blow.Turn * push;
         body.Reel = blow.Press > 0f || blow.Jolt > 0f ? 0f : k;
         body.Pitch -= 0.12f * push;
-        if (blow.Up > 0f)
+        if (blow.Up > 0f && blow.Toss <= 0f)
         {
             float u = Math.Clamp(since / 0.55f, 0f, 1f);
             body.Feet += Vector3.UnitY * (blow.Up * Hump(u));

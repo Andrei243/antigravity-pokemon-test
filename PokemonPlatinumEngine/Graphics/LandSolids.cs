@@ -16,7 +16,10 @@ internal static class LandSolids
     private static Material lit, depth;
 
     /// <summary>How many shapes there are: three stones, a clod, a splinter of ice, a husk, a clod of snow and one of sand, and a blade of rock that stands in the ground.</summary>
-    public const int Shapes = 9;
+    public const int Shapes = 22;
+
+    /// <summary>An apple as large as a boulder and a pin (plan 50 · IP7).</summary>
+    public const int Apple = 20, Pin = 21;
 
     public static void Draw(RenderContext context, List<LandSolid> things, CharacterPass pass)
     {
@@ -82,6 +85,10 @@ internal static class LandSolids
             Stone(4, new Color(112, 78, 48, 255)), Stone(5, new Color(184, 224, 246, 255), 1.9f, 0.45f), Stone(6, new Color(128, 96, 44, 255), 1.15f, 0.12f),
             Stone(7, new Color(222, 230, 242, 255)), Stone(8, new Color(204, 176, 122, 255)), Blade(new Color(150, 134, 112, 255))
         };
+        // (a batch's own have places of their own, and nobody asks for those between)
+        Array.Resize(ref shapes, Shapes);
+        shapes[Apple] = Stone(10, new Color(206, 52, 44, 255), 0.92f, 0.07f);
+        shapes[Pin] = Stone(11, new Color(226, 244, 172, 255), 5.5f, 0.1f);
         lit = RenderContext.MaterialFor(context.Shaders.World, SceneTextures.White);
         depth = RenderContext.MaterialFor(context.Shaders.Depth, SceneTextures.White);
     }

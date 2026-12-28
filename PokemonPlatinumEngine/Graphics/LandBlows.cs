@@ -34,6 +34,8 @@ internal static class LandBlows
             Thrown.Stones or Thrown.Spikes => shape is FxShape.Rock,
             Thrown.Ice => shape is FxShape.Shard,
             Thrown.Seeds => shape is FxShape.Seed,
+            Thrown.Apple => shape is FxShape.Orb,
+            Thrown.Pins => shape is FxShape.Streak,
             _ => false
         },
         _ => false
@@ -91,6 +93,21 @@ internal static class LandBlows
         var toward = BattleActor.Toward(act.Side);
         var across = BattleActor.Across(act.Side);
         float wide = MathF.Max(0.25f * me.Tall, me.HalfWidth), loops = time - act.Start;
+        if (act.Stage.Rolls)
+        {
+            // A wheel of it round the one that rolls in it, and what it leaves behind it
+            var middle = body.Feet + Vector3.UnitY * me.Tall * 0.5f;
+            for (int i = 0; i < 30; i++)
+            {
+                float a = i % 24 * MathF.Tau / 24f - loops * 13f, rim = me.Tall * (0.62f + 0.06f * MathF.Sin(loops * 30f + i * 2.1f));
+                var at = i < 24 ? middle + (Vector3.UnitY * MathF.Sin(a) + toward * MathF.Cos(a)) * rim + across * ((i % 2 - 0.5f) * wide * 0.5f)
+                    : middle - toward * me.Tall * (0.5f + 0.25f * (i - 23)) - Vector3.UnitY * me.Tall * 0.38f;
+                at.Y = MathF.Max(at.Y, body.Feet.Y + 0.04f);
+                fx.Sprite(shape, at, me.Tall * size * (i < 24 ? 1.15f : 0.8f), Fx.Fade(i % 3 == 0 ? col.Light : col.Main, share * (i < 24 ? 0.95f : 0.6f)), blend, shape == FxShape.Flame ? a - MathF.PI / 2f : a, depth: true);
+            }
+            if (blend == FxBlend.Add) fx.Sprite(FxShape.Glow, middle, me.Tall * 0.9f, Fx.Fade(col.Main, 0.35f * share));
+            return;
+        }
         for (int i = 0; i < 30; i++)
         {
             // Each piece is torn off the front of the body and left behind it
@@ -121,7 +138,10 @@ internal static class LandBlows
         var from = places.Feet(act.Side, 0) + BattleActor.Toward(act.Side) * (places.Height(act.Side, 0) + 0.8f);
         var to = places.Feet(foe, 0) + (act.Lands ? Vector3.Zero : BattleActor.Across(act.Side) * 2.5f);
         var foot = Vector3.Lerp(from, to, BattleActor.Smooth(act.Start + 0.25f, act.Blow, time)) with { Y = BattleFrame.Floor };
-        float tall = 3.2f + 1.1f * places.Height(foe, 0), t = time - act.Start;
+        // (a whirlpool rises about the foe itself, and is as tall as it is)
+        bool pool = act.Type == PokemonType.Water;
+        if (pool) foot = to with { Y = BattleFrame.Floor };
+        float tall = pool ? 0.7f + 1.0f * places.Height(foe, 0) : 3.2f + 1.1f * places.Height(foe, 0), t = time - act.Start;
         var col = MoveFx.ColorsOf(act.Type);
         for (int i = 0; i < 84; i++)
         {
@@ -131,7 +151,8 @@ internal static class LandBlows
             var at = middle + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide;
             var along = new Vector3(-MathF.Sin(a), 0.12f, MathF.Cos(a));
             fx.Streak(FxShape.Smoke, at, along, 0.17f + 0.2f * u, 3.4f, Fx.Fade(Fx.Mix(col.Light, col.Main, Fx.Rand(act.Seed, i, 92)), 0.34f * share), FxBlend.Alpha, depth: true);
-            if (i % 4 == 0) fx.Sprite(act.Type == PokemonType.Fire ? FxShape.Ember : FxShape.Leaf, at + Vector3.UnitY * 0.1f, 0.1f, Fx.Fade(act.Type == PokemonType.Fire ? col.Light : new Color(118, 156, 74, 255), 0.9f * share), FxBlend.Alpha, a * 2f, depth: true);
+            if (pool && i % 4 == 0) fx.Sprite(FxShape.Drop, at + Vector3.UnitY * 0.1f, 0.09f, Fx.Fade(col.Light, 0.9f * share), FxBlend.Alpha, depth: true);
+            else if (i % 4 == 0) fx.Sprite(act.Type == PokemonType.Fire ? FxShape.Ember : FxShape.Leaf, at + Vector3.UnitY * 0.1f, 0.1f, Fx.Fade(act.Type == PokemonType.Fire ? col.Light : new Color(118, 156, 74, 255), 0.9f * share), FxBlend.Alpha, a * 2f, depth: true);
         }
     }
 
@@ -143,6 +164,7 @@ internal static class LandBlows
         LashLook.Vine => (new Color(62, 132, 48, 255), new Color(150, 204, 92, 255), 0.075f),
         LashLook.Tongue => (new Color(226, 104, 138, 255), new Color(255, 176, 196, 255), 0.13f),
         LashLook.Thread => (new Color(232, 232, 226, 255), new Color(255, 255, 255, 255), 0.03f),
+        LashLook.Whip => (MoveFx.ColorsOf(type).Main, MoveFx.ColorsOf(type).Light, 0.06f),
         LashLook.Sting => (MoveFx.ColorsOf(type).Dark, MoveFx.ColorsOf(type).Main, 0.05f),
         _ => (MoveFx.ColorsOf(type).Dark, MoveFx.ColorsOf(type).Light, 0.09f)
     };
@@ -160,7 +182,7 @@ internal static class LandBlows
         float tall = places.Height(act.Side, 0), theirs = places.Height(foe, 0);
         var from = places.Feet(act.Side, 0) + Vector3.UnitY * tall * (look == LashLook.Tongue ? 0.72f : 0.55f);
         var to = places.Body(foe, 0) + (act.Lands ? Vector3.Zero : across * (theirs + 0.6f));
-        int strands = look is LashLook.Tongue ? 1 : 2;
+        int strands = look is LashLook.Tongue or LashLook.Whip ? 1 : 2;
         for (int k = 0; k < Math.Max(act.Blows, 1); k++)
             for (int s = 0; s < strands; s++)
             {
@@ -184,6 +206,8 @@ internal static class LandBlows
                 fx.Ribbon(line, w * 1.5f, Fx.Fade(main, 1f), FxBlend.Alpha, FxShape.Beam, depth: true);
                 fx.Ribbon(line, w * 0.6f, Fx.Fade(light, 0.95f), FxBlend.Alpha, FxShape.Beam, depth: true);
                 fx.Sprite(look == LashLook.Vine ? FxShape.Leaf : FxShape.Dot, line[^1], w * (look == LashLook.Vine ? 2.4f : 1.1f), light, FxBlend.Alpha, t * 12f, depth: true);
+                if (look == LashLook.Whip && act.Type == PokemonType.Fire)
+                    for (int i = 2; i < points; i++) fx.Sprite(FxShape.Flame, line[i] + Vector3.UnitY * w * 0.9f, w * (1.5f + Fx.Rand(act.Seed, i, 84)), Fx.Fade(i % 2 == 0 ? main : light, 0.9f), depth: true);
             }
     }
 }
