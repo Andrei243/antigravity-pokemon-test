@@ -621,8 +621,8 @@ public class SetPieceTests
     }
 
     [Theory]
-    [InlineData("anim", "the line ends where 'heal' or 'pc' or 'elevator' or 'halloffame'")]
-    [InlineData("anim dance", "'dance' is not 'heal' or 'pc' or 'elevator' or 'halloffame'")]
+    [InlineData("anim", "the line ends where 'heal' or 'pc' or 'elevator' or 'halloffame' or 'boat' or 'lift'")]
+    [InlineData("anim dance", "'dance' is not 'heal' or 'pc' or 'elevator' or 'halloffame' or 'boat' or 'lift'")]
     [InlineData("anim pc", "'on' or 'off'")]
     [InlineData("anim elevator", "'up' or 'down'")]
     [InlineData("anim elevator sideways", "'up' or 'down'")]

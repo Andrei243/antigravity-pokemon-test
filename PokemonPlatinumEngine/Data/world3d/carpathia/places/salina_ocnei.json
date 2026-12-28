@@ -13,7 +13,73 @@
     { "name": "salt_lake_west_shore", "at": [-738, 64, -296], "yaw": 90 },
     { "name": "foundry", "at": [-768, 64, -316], "yaw": 270 },
     // (CP25) Where the foundry's iron door turns back whoever has no Stillers' Key
-    { "name": "foundry_turned_back", "at": [-740, 64, -298], "yaw": 90 }
+    { "name": "foundry_turned_back", "at": [-740, 64, -298], "yaw": 90 },
+    // (CP22's second sitting) either end of the boat's way over the lake, and what a scene looks at
+    { "name": "boat_east", "at": [-688.6, 64, -283], "yaw": 270 },
+    { "name": "boat_west", "at": [-727.4, 64, -284.2], "yaw": 90 },
+    { "name": "mine_lift", "at": [-673, 64, -264], "yaw": 90 },
+    { "name": "mine_wheel", "at": [-714, 64, -262], "yaw": 270 }
+  ],
+  // The mine's own things (CP22's second sitting; style guide, "Monuments", "The caves"): lanterns down the gallery and
+  // round the hall, the tramway, the lift's shaft, the great wheel's stand, the light over the lake, and past the iron
+  // door the Stillers' forge with the chains they had no time to finish. The boat, the cage and the wheel move
+  // (OpenWorld/SaltMine.cs has where they stand)
+  "monuments": [
+    { "name": "a lantern of the mine, 1", "kind": "mineLantern", "min": [-701.9, 64, -199.6], "max": [-700.7, 66.7, -198.4], "faces": "right" },
+    { "name": "a lantern of the mine, 2", "kind": "mineLantern", "min": [-697.9, 64, -213.6], "max": [-696.7, 66.7, -212.4], "faces": "left" },
+    { "name": "a lantern of the mine, 3", "kind": "mineLantern", "min": [-703.8, 64, -227.6], "max": [-702.6, 66.7, -226.4], "faces": "right" },
+    { "name": "a lantern of the mine, 4", "kind": "mineLantern", "min": [-698.9, 64, -241.6], "max": [-697.7, 66.7, -240.4], "faces": "left" },
+    { "name": "a lantern of the mine, 5", "kind": "mineLantern", "min": [-691.1, 64, -268.1], "max": [-689.9, 66.7, -266.9], "faces": "left" },
+    { "name": "a lantern of the mine, 6", "kind": "mineLantern", "min": [-712.1, 64, -260.4], "max": [-710.9, 66.7, -259.2] },
+    { "name": "a lantern of the mine, 7", "kind": "mineLantern", "min": [-685.1, 64, -290.1], "max": [-683.9, 66.7, -288.9], "faces": "up" },
+    { "name": "a lantern of the mine, 8", "kind": "mineLantern", "min": [-677.2, 64, -257.8], "max": [-676, 66.7, -256.6] },
+    { "name": "a lantern of the mine, 9", "kind": "mineLantern", "min": [-731.2, 64, -289.6], "max": [-730, 66.7, -288.4], "faces": "right" },
+    { "name": "a lantern of the mine, 10", "kind": "mineLantern", "min": [-740.1, 64, -301.8], "max": [-738.9, 66.7, -300.6] },
+    { "name": "a lantern of the mine, 11", "kind": "mineLantern", "min": [-665.2, 64, -271.2], "max": [-664, 66.7, -270], "faces": "left" },
+    { "name": "the tramway in the gallery", "kind": "mineRails", "min": [-700.85, 64, -244], "max": [-699.55, 64.4, -200] },
+    { "name": "the tramway in the hall", "kind": "mineRails", "min": [-701.55, 64, -263], "max": [-700.25, 64.4, -244] },
+    { "name": "a tub of salt", "kind": "mineTub", "min": [-701.55, 64.08, -263.15], "max": [-700.25, 65.5, -261.25] },
+    { "name": "a tub of salt, 2", "kind": "mineTub", "min": [-677.15, 64, -269.05], "max": [-675.25, 65.4, -267.75], "faces": "left" },
+    { "name": "the old lift", "kind": "liftShaft", "min": [-670.4, 64, -265.7], "max": [-667.6, 80.4, -262.3], "faces": "left" },
+    { "name": "the great wheel", "kind": "wheelStand", "min": [-725.8, 64, -264.7], "max": [-718.2, 71.75, -261.3] },
+    { "name": "the light over the lake", "kind": "saltChandelier", "min": [-711.7, 67.2, -286.2], "max": [-702.3, 87.5, -276.8] },
+    { "name": "salt crystals, 1", "kind": "saltCrystals", "min": [-686.35, 63.8, -274.45], "max": [-684.45, 65.7, -272.55] },
+    { "name": "salt crystals, 2", "kind": "saltCrystals", "min": [-735, 63.8, -280.8], "max": [-732.6, 66.2, -278.4] },
+    { "name": "salt crystals, 3", "kind": "saltCrystals", "min": [-713.6, 63.8, -297.3], "max": [-711.4, 65.5, -295.1] },
+    { "name": "salt crystals, 4", "kind": "saltCrystals", "min": [-693.65, 63.8, -260.45], "max": [-691.95, 65.4, -258.75] },
+    { "name": "salt crystals, 5", "kind": "saltCrystals", "min": [-665.4, 63.8, -257.6], "max": [-663.4, 65.8, -255.6] },
+    { "name": "salt crystals, 6", "kind": "saltCrystals", "min": [-738.3, 63.8, -290.1], "max": [-736.5, 65.2, -288.3] },
+    { "name": "the Stillers' forge", "kind": "forgeHearth", "min": [-777.8, 64, -317.8], "max": [-773.4, 72.4, -314.2], "faces": "right" },
+    { "name": "a rack of chains, 1", "kind": "chainRack", "min": [-770.1, 64, -311.65], "max": [-766.9, 65.9, -309.55] },
+    { "name": "a rack of chains, 2", "kind": "chainRack", "min": [-769.3, 64, -322.45], "max": [-765.7, 65.9, -320.35], "faces": "up" }
+  ],
+  "solids": [
+    { "name": "a lantern of the mine, 1", "min": [-701.5, 64.01, -199.2], "max": [-701.1, 66.69, -198.8] },
+    { "name": "a lantern of the mine, 2", "min": [-697.5, 64.01, -213.2], "max": [-697.1, 66.69, -212.8] },
+    { "name": "a lantern of the mine, 3", "min": [-703.4, 64.01, -227.2], "max": [-703, 66.69, -226.8] },
+    { "name": "a lantern of the mine, 4", "min": [-698.5, 64.01, -241.2], "max": [-698.1, 66.69, -240.8] },
+    { "name": "a lantern of the mine, 5", "min": [-690.7, 64.01, -267.7], "max": [-690.3, 66.69, -267.3] },
+    { "name": "a lantern of the mine, 6", "min": [-711.7, 64.01, -260], "max": [-711.3, 66.69, -259.6] },
+    { "name": "a lantern of the mine, 7", "min": [-684.7, 64.01, -289.7], "max": [-684.3, 66.69, -289.3] },
+    { "name": "a lantern of the mine, 8", "min": [-676.8, 64.01, -257.4], "max": [-676.4, 66.69, -257] },
+    { "name": "a lantern of the mine, 9", "min": [-730.8, 64.01, -289.2], "max": [-730.4, 66.69, -288.8] },
+    { "name": "a lantern of the mine, 10", "min": [-739.7, 64.01, -301.4], "max": [-739.3, 66.69, -301] },
+    { "name": "a lantern of the mine, 11", "min": [-664.8, 64.01, -270.8], "max": [-664.4, 66.69, -270.4] },
+    { "name": "a tub of salt", "min": [-701.48, 64.09, -263.08], "max": [-700.32, 65.49, -261.32] },
+    { "name": "a tub of salt, 2", "min": [-677.08, 64.01, -268.98], "max": [-675.32, 65.39, -267.82] },
+    { "name": "the old lift", "min": [-670.25, 64.01, -265.55], "max": [-667.75, 80.39, -262.45] },
+    { "name": "the great wheel, west foot", "min": [-725.7, 64.01, -264.6], "max": [-724.9, 70, -261.4] },
+    { "name": "the great wheel, east foot", "min": [-719.1, 64.01, -264.6], "max": [-718.3, 70, -261.4] },
+    { "name": "salt crystals, 1", "min": [-686.08, 63.81, -274.18], "max": [-684.72, 65.69, -272.82] },
+    { "name": "salt crystals, 2", "min": [-734.66, 63.81, -280.46], "max": [-732.94, 66.19, -278.74] },
+    { "name": "salt crystals, 3", "min": [-713.29, 63.81, -296.99], "max": [-711.71, 65.49, -295.41] },
+    { "name": "salt crystals, 4", "min": [-693.41, 63.81, -260.21], "max": [-692.19, 65.39, -258.99] },
+    { "name": "salt crystals, 5", "min": [-665.12, 63.81, -257.32], "max": [-663.68, 65.79, -255.88] },
+    { "name": "salt crystals, 6", "min": [-738.05, 63.81, -289.85], "max": [-736.75, 65.19, -288.55] },
+    { "name": "the Stillers' forge, hearth", "min": [-777.7, 64.01, -317.7], "max": [-776, 66.8, -314.3] },
+    { "name": "the Stillers' forge, anvil", "min": [-775.35, 64.01, -316.45], "max": [-774.6, 64.85, -315.55] },
+    { "name": "a rack of chains, 1", "min": [-769.98, 64.01, -310.94], "max": [-767.02, 65.89, -310.26] },
+    { "name": "a rack of chains, 2", "min": [-769.18, 64.01, -321.74], "max": [-765.82, 65.89, -321.06] }
   ],
   "triggers": [
     // The gallery shut by the Stillers: a step past their man turns the player back without five badges
@@ -73,9 +139,13 @@
       "hiddenBy": "FLAG_CARPATHIA_ZAMFIRA_BEATEN"
     },
     {
-      "name": "old_salt_cutter", "at": [-704, 64, -266], "yaw": 0, "look": "old_man", "displayName": "Old Salt Cutter",
-      "shownBy": "FLAG_CARPATHIA_ZAMFIRA_BEATEN",
-      "lines": ["They're gone, and the mine's ours again. I've come down to see the lake. It's the same as when I was a boy: still as a held breath."]
+      "name": "old_salt_cutter", "at": [-689.6, 64, -280.6], "yaw": 60, "look": "old_man", "displayName": "Old Salt Cutter",
+      "script": "Boatman", "shownBy": "FLAG_CARPATHIA_ZAMFIRA_BEATEN", "hiddenBy": "FLAG_CARPATHIA_SALT_BOAT_WEST"
+    },
+    {
+      // (the same man, once he has rowed the player over)
+      "name": "old_salt_cutter_west", "at": [-726.6, 64, -286.6], "yaw": 60, "look": "old_man", "displayName": "Old Salt Cutter",
+      "script": "Boatman", "shownBy": "FLAG_CARPATHIA_SALT_BOAT_WEST"
     }
   ]
 }

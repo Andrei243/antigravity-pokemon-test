@@ -1,0 +1,74 @@
+# The pony road up the ridge, Routes 4 and 5: a shepherd's whistle over a trot, a cobza going long-short-short like the
+# pony's feet and a wood block for the hooves, in E with the sixth raised as the hills sing it; a fiddle takes the second
+# half where the road climbs, a bucium calls from the pass, and a nai has the last stretch over the open meadow. At night a nai, a caval, a celesta and a harp, at a walk. Original
+# composition for this game (plan 46 · CP21), in the modern sound.
+title Drumul Crestei
+tempo 118
+meter 4/4
+reverb 0.28
+nighttempo 0.84
+room hall 1.6
+
+track whistle tinwhistle night=nai vol=0.5 pan=-0.1 rev=0.3
+  r2 r4 o5 b8 o6 d8 | L o6 e4 g8 f+8 e4 o5 b4 | o6 c+8 d8 e8 c+8 o5 a2 | o5 a8 b8 o6 d4 f+4 e8 d8 | o6 e2. o5 b8 o6 d8 |
+  o6 e4 g8 f+8 e4 o5 b4 | o6 d8 e8 g8 a8 b4 g4 | o6 a8 g8 f+8 e8 d4 f+4 | o6 e2. r4 |
+  r1 | r2 r8 o6 f+8 e8 d8 | r1 | r2 r8 o6 a8 g8 e8 |
+  r1 | r1 | o6 f+4 d8 e8 f+4 b4 | o6 e2 r2 |
+  r1 | r1 | r1 | r1 |
+  r1 | r1 | r1 | r2 r4 o5 b8 o6 d8 |
+
+track sky nai night=celesta vol=0.62 pan=0.05 rev=0.42
+  r1 | L r1 | r1 | r1 | r1 |
+  r1 | r1 | r1 | r1 |
+  r1 | r1 | r1 | r1 |
+  r1 | r1 | r1 | r1 |
+  o5 g2 e4 g4 | o5 a4. b8 a4 f+4 | o5 g4 b4 o6 e2 | o6 d8 c+8 o5 b4 g2 |
+  o5 e4 g4 o6 c2 | o5 b4. a8 g4 d4 | o5 e4 a4 o6 c+4 e4 | o6 d4 o5 b4 r2 |
+
+track fiddle fiddle night=caval vol=0.58 pan=0.16 rev=0.26
+  r1 | L r1 | r1 | r1 | r2 o5 g8 f+8 e4 |
+  r1 | r1 | r1 | r2 r4 o5 d8 f+8 |
+  o5 g4 b8 o6 d8 g4 f+8 e8 | o6 d4 o5 a8 b8 a4 f+4 | o5 g4 b8 o6 d8 e4 d8 o5 b8 | o6 c+4 o5 a8 b8 o6 c+4 e4 |
+  o6 d4 g8 f+8 g4 d4 | o6 f+4 a8 g8 f+4 d4 | o6 d8 c+8 o5 b8 o6 c+8 d4 f+4 | o6 e2. r4 |
+  r1 | r1 | r1 | r2 o5 e4 g4 |
+  r1 | r1 | r2 o5 a4 o6 c+4 | r1 |
+
+track call bucium vol=0.42 pan=-0.45 rev=0.7
+  o3 e2 b2 | L r1 | r1 | r1 | r2 o3 b4 e4 |
+  r1 | r1 | r1 | o3 e2 b2 |
+  r1 | r1 | r1 | r1 |
+  r1 | r1 | r1 | r2 o4 e4 o3 b4 |
+  r1 | r1 | r1 | o3 e2 b2 |
+  r1 | r1 | r1 | r1 |
+
+track trot cobza night=harp vol=0.44 pan=0.3 rev=0.18
+  o3 e8 o4 e16 o4 e16 o4 g8 o4 e8 o3 e8 o4 e16 o4 e16 o3 b8 o4 g8 | L o3 e8 o4 e16 o4 e16 o4 g8 o4 e8 o3 e8 o4 e16 o4 e16 o3 b8 o4 g8 | o3 a8 o4 e16 o4 e16 o4 a8 o4 e8 o3 a8 o4 e16 o4 e16 o4 c+8 o4 a8 | o4 d8 o4 f+16 o4 f+16 o4 a8 o4 f+8 o4 d8 o4 f+16 o4 f+16 o4 d8 o4 a8 | o3 e8 o4 e16 o4 e16 o4 g8 o4 e8 o3 e8 o4 e16 o4 e16 o3 b8 o4 g8 |
+  o3 e8 o4 e16 o4 e16 o4 g8 o4 e8 o3 e8 o4 e16 o4 e16 o3 b8 o4 g8 | o3 g8 o4 d16 o4 d16 o4 g8 o4 d8 o3 g8 o4 d16 o4 d16 o3 b8 o4 g8 | o4 d8 o4 f+16 o4 f+16 o4 a8 o4 f+8 o4 d8 o4 f+16 o4 f+16 o4 d8 o4 a8 | o3 e8 o4 e16 o4 e16 o4 g8 o4 e8 o3 e8 o4 e16 o4 e16 o3 b8 o4 g8 |
+  o3 g8 o4 d16 o4 d16 o4 g8 o4 d8 o3 g8 o4 d16 o4 d16 o3 b8 o4 g8 | o4 d8 o4 f+16 o4 f+16 o4 a8 o4 f+8 o4 d8 o4 f+16 o4 f+16 o4 d8 o4 a8 | o3 e8 o4 e16 o4 e16 o4 g8 o4 e8 o3 e8 o4 e16 o4 e16 o3 b8 o4 g8 | o3 a8 o4 e16 o4 e16 o4 a8 o4 e8 o3 a8 o4 e16 o4 e16 o4 c+8 o4 a8 |
+  o3 g8 o4 d16 o4 d16 o4 g8 o4 d8 o3 g8 o4 d16 o4 d16 o3 b8 o4 g8 | o4 d8 o4 f+16 o4 f+16 o4 a8 o4 f+8 o4 d8 o4 f+16 o4 f+16 o4 d8 o4 a8 | o3 b8 o4 d16 o4 d16 o4 f+8 o4 d8 o3 b8 o4 d16 o4 d16 o3 b8 o4 f+8 | o3 e8 o4 e16 o4 e16 o4 g8 o4 e8 o3 e8 o4 e16 o4 e16 o3 b8 o4 g8 |
+  o4 c8 o4 e16 o4 e16 o4 g8 o4 e8 o4 c8 o4 e16 o4 e16 o4 c8 o4 g8 | o4 d8 o4 f+16 o4 f+16 o4 a8 o4 f+8 o4 d8 o4 f+16 o4 f+16 o4 d8 o4 a8 | o3 e8 o4 e16 o4 e16 o4 g8 o4 e8 o3 e8 o4 e16 o4 e16 o3 b8 o4 g8 | o3 e8 o4 e16 o4 e16 o4 g8 o4 e8 o3 e8 o4 e16 o4 e16 o3 b8 o4 g8 |
+  o4 c8 o4 e16 o4 e16 o4 g8 o4 e8 o4 c8 o4 e16 o4 e16 o4 c8 o4 g8 | o3 g8 o4 d16 o4 d16 o4 g8 o4 d8 o3 g8 o4 d16 o4 d16 o3 b8 o4 g8 | o3 a8 o4 e16 o4 e16 o4 a8 o4 e8 o3 a8 o4 e16 o4 e16 o4 c+8 o4 a8 | o3 b8 o4 d16 o4 d16 o4 f+8 o4 d8 o3 b8 o4 d16 o4 d16 o3 b8 o4 f+8 |
+
+track hills orchestra night=warmpad vol=0.26 pan=0 rev=0.36
+  o3 (g b > e)1 | L o3 (g b > e)1 | o3 (a > c+ e)1 | o3 (a > d f+)1 | o3 (g b > e)1 |
+  o3 (g b > e)1 | o3 (g b > d)1 | o3 (a > d f+)1 | o3 (g b > e)1 |
+  o3 (g b > d)1 | o3 (a > d f+)1 | o3 (g b > e)1 | o3 (a > c+ e)1 |
+  o3 (g b > d)1 | o3 (a > d f+)1 | o3 (b > d f+)1 | o3 (g b > e)1 |
+  o3 (g > c e)1 | o3 (a > d f+)1 | o3 (g b > e)1 | o3 (g b > e)1 |
+  o3 (g > c e)1 | o3 (g b > d)1 | o3 (a > c+ e)1 | o3 (b > d f+)1 |
+
+track bass contrabass vol=0.6 rev=0.1
+  o3 e4 r8 o3 e8 o2 b4 r4 | L o3 e4 r8 o3 e8 o2 b4 r4 | o2 a4 r8 o2 a8 o3 e4 r4 | o3 d4 r8 o3 d8 o3 a4 r4 | o3 e4 r8 o3 e8 o2 b4 r4 |
+  o3 e4 r8 o3 e8 o2 b4 r4 | o3 g4 r8 o3 g8 o3 d4 r4 | o3 d4 r8 o3 d8 o3 a4 r4 | o3 e4 r8 o3 e8 o2 b4 r4 |
+  o3 g4 r8 o3 g8 o3 d4 r4 | o3 d4 r8 o3 d8 o3 a4 r4 | o3 e4 r8 o3 e8 o2 b4 r4 | o2 a4 r8 o2 a8 o3 e4 r4 |
+  o3 g4 r8 o3 g8 o3 d4 r4 | o3 d4 r8 o3 d8 o3 a4 r4 | o2 b4 r8 o2 b8 o3 f+4 r4 | o3 e4 r8 o3 e8 o2 b4 r4 |
+  o3 c4 r8 o3 c8 o3 g4 r4 | o3 d4 r8 o3 d8 o3 a4 r4 | o3 e4 r8 o3 e8 o2 b4 r4 | o3 e4 r8 o3 e8 o2 b4 r4 |
+  o3 c4 r8 o3 c8 o3 g4 r4 | o3 g4 r8 o3 g8 o3 d4 r4 | o2 a4 r8 o2 a8 o3 e4 r4 | o2 b4 r8 o2 b8 o3 f+4 r4 |
+
+track hooves kit vol=0.24 pan=0.05 rev=0.2
+  w8 w16 w16 w8 k8 w8 w16 w16 w8 k8 | L (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 |
+  (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 |
+  (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 |
+  (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 |
+  (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 |
+  (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 | (b w)8 w16 w16 w8 k8 (g w)8 w16 w16 w8 k8 |

@@ -76,6 +76,8 @@ public partial class CarpathiaTests
         {
             ("salina_ocnei", "Zamfira", s => { foreach (string b in new[] { "Water", "Flying", "Rock", "Ice", "Grass" }) s.GiveBadge(RegionDatabase.Carpathia, b); }),
             ("pestera_ghetarului", "UriasiTale", s => s.Set("FLAG_CARPATHIA_GHETARU_AT_BONE")),
+            ("salina_ocnei", "Boatman", s => s.Set("FLAG_CARPATHIA_ZAMFIRA_BEATEN")),
+            ("salina_ocnei", "Boatman", s => { s.Set("FLAG_CARPATHIA_ZAMFIRA_BEATEN"); s.Set(SaltMine.BoatWestFlag); }),
         })
         {
             var ends = new List<string>();

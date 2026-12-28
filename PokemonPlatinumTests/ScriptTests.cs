@@ -794,6 +794,9 @@ public class ScriptTests
           anim elevator up
           anim elevator down 3
           anim halloffame
+          anim boat west
+          anim boat east
+          anim lift
           shake self
           shake rival 3
           flicker self

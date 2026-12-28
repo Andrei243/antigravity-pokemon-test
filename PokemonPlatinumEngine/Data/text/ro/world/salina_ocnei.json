@@ -84,13 +84,15 @@
         "text": [
           "Bătrânul ocnaș"
         ]
-      },
-      "dialog": {
+      }
+    },
+    "old_salt_cutter_west": {
+      "name": {
         "en": [
-          "They're gone, and the mine's ours again. I've come down to see the lake. It's the same as when I was a boy: still as a held breath."
+          "Old Salt Cutter"
         ],
         "text": [
-          "Au plecat, iar salina e iar a noastră. Am coborât să văd lacul. E ca pe când eram băiat: nemișcat ca o suflare ținută."
+          "Bătrânul ocnaș"
         ]
       }
     }

@@ -148,7 +148,8 @@ public partial class GameEngine
     /// <summary>The open frame's scene: the camera placed by its arm, the cave's share, the hour, the weather and the player's pose.</summary>
     private OpenScene OpenSceneNow(OpenField open)
     {
-        var feet = DrawnFeet(open);
+        // (aboard the salt mine's boat, where the boat is; plan 46 · CP22)
+        var feet = AboardTheSaltBoat(DrawnFeet(open));
         var ground = open.Map.Ground;
         var (eye, target) = openCamera.Place(ground, feet, openViewSettled ? openFrameSeconds : 0);
         if (OpenViewOverride is { } byHand) (eye, target) = (new OpenVec(byHand.Eye.X, byHand.Eye.Y, byHand.Eye.Z), new OpenVec(byHand.Target.X, byHand.Target.Y, byHand.Target.Z));
@@ -191,6 +192,7 @@ public partial class GameEngine
         // ...nor Nicoleta's skiff and Pavel's wing but under theirs (CP19)
         riderRoot = SailorInTheSkiff(drawn, ref pose, riderRoot);
         riderRoot = FlierUnderTheWing(open, drawn, ref pose, riderRoot);
+        riderRoot = PassengerOfTheSaltBoat(ref pose, riderRoot);
         // Fishing, the player holds the rod (rulings, "Fishing in the open maps"): their own look holding one, built in the
         // background the first time a cast is made, the plain look standing in until it is ready
         string look = OpenPlayerLook;

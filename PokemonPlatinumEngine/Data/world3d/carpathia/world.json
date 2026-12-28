@@ -53,20 +53,20 @@
     { "key": "chipeana", "name": "Chipeana", "polygon": [[50, -200], [400, -200], [400, 96], [50, 96]], "music": "carpathia/ochisoara" },
     { "key": "platoul_chipurilor", "name": "Platoul Chipurilor", "polygon": [[140, 96], [400, 96], [400, 230], [140, 230]], "music": "carpathia/ochisoara" },
     // (plan 46 · CP21) The ridge south-east of the observatory: the pony road up two meadows, the town on the high pass,
-    // the hollow up to the glacial lake and the tunnel under the crest; they share Ochișoara's song for now
-    { "key": "carpathia_route_4", "name": "Route 4", "polygon": [[-60, 20], [10, 18], [26, 40], [22, 104], [-16, 108], [-52, 104], [-60, 96]], "music": "carpathia/ochisoara" },
-    { "key": "coltul_vantului", "name": "Colțul Vântului", "polygon": [[-16, 108], [22, 104], [52, 112], [58, 150], [48, 164], [-8, 164], [-34, 154], [-34, 116]], "music": "carpathia/ochisoara" },
-    { "key": "carpathia_route_5", "name": "Route 5", "polygon": [[-8, 164], [48, 164], [56, 196], [14, 198], [-6, 190]], "music": "carpathia/ochisoara" },
-    { "key": "iezerul_fulgerului", "name": "Iezerul Fulgerului", "polygon": [[-6, 190], [14, 198], [56, 196], [96, 204], [100, 250], [78, 296], [44, 296], [10, 250]], "music": "carpathia/ochisoara" },
+    // the hollow up to the glacial lake and the tunnel under the crest; the pony road's song plays along it and the town has its own
+    { "key": "carpathia_route_4", "name": "Route 4", "polygon": [[-60, 20], [10, 18], [26, 40], [22, 104], [-16, 108], [-52, 104], [-60, 96]], "music": "carpathia/drumul_crestei" },
+    { "key": "coltul_vantului", "name": "Colțul Vântului", "polygon": [[-16, 108], [22, 104], [52, 112], [58, 150], [48, 164], [-8, 164], [-34, 154], [-34, 116]], "music": "carpathia/coltul_vantului" },
+    { "key": "carpathia_route_5", "name": "Route 5", "polygon": [[-8, 164], [48, 164], [56, 196], [14, 198], [-6, 190]], "music": "carpathia/drumul_crestei" },
+    { "key": "iezerul_fulgerului", "name": "Iezerul Fulgerului", "polygon": [[-6, 190], [14, 198], [56, 196], [96, 204], [100, 250], [78, 296], [44, 296], [10, 250]], "music": "carpathia/drumul_crestei" },
     // (plan 46 · CP22) The west mountains: Route 6 in two legs, the salt village with its hill and the mine under it (the
     // mine below 82 m, the hill's top above it Ocna Adâncă's), and the mountain village with its doline and the ice cave
-    // under Vârful Ghețarului (below 44 m); they share Ochișoara's song for now
-    { "key": "carpathia_route_6", "name": "Route 6", "polygon": [[-470, -60], [-470, 0], [-520, 10], [-600, -20], [-650, -60], [-660, -110], [-626, -130], [-600, -110], [-560, -90], [-520, -72]], "music": "carpathia/ochisoara" },
-    { "key": "ocna_adanca", "name": "Ocna Adâncă", "polygon": [[-660, -110], [-626, -130], [-620, -220], [-640, -340], [-800, -340], [-800, -226], [-770, -210], [-770, -130], [-720, -116]], "music": "carpathia/ochisoara" },
-    { "key": "salina_ocnei", "name": "Salina Ocnei", "polygon": [[-790, -340], [-640, -340], [-640, -206], [-790, -206]], "minY": 50, "maxY": 82, "music": "carpathia/ochisoara" },
-    { "key": "carpathia_route_6_west", "name": "Route 6", "polygon": [[-770, -130], [-770, -210], [-800, -226], [-860, -230], [-860, -140], [-820, -128]], "music": "carpathia/ochisoara" },
-    { "key": "brumari", "name": "Brumari", "polygon": [[-860, -140], [-860, -230], [-900, -230], [-900, -330], [-1030, -330], [-1030, -140]], "music": "carpathia/ochisoara" },
-    { "key": "pestera_ghetarului", "name": "Peștera Ghețarului", "polygon": [[-1000, -392], [-920, -392], [-920, -282], [-1000, -282]], "minY": 28, "maxY": 44, "music": "carpathia/ochisoara" },
+    // under Vârful Ghețarului (below 44 m); the two villages, the mine and the ice cave each have a song of their own
+    { "key": "carpathia_route_6", "name": "Route 6", "polygon": [[-470, -60], [-470, 0], [-520, 10], [-600, -20], [-650, -60], [-660, -110], [-626, -130], [-600, -110], [-560, -90], [-520, -72]], "music": "carpathia/ocna_adanca" },
+    { "key": "ocna_adanca", "name": "Ocna Adâncă", "polygon": [[-660, -110], [-626, -130], [-620, -220], [-640, -340], [-800, -340], [-800, -226], [-770, -210], [-770, -130], [-720, -116]], "music": "carpathia/ocna_adanca" },
+    { "key": "salina_ocnei", "name": "Salina Ocnei", "polygon": [[-790, -340], [-640, -340], [-640, -206], [-790, -206]], "minY": 50, "maxY": 82, "music": "carpathia/salina_ocnei", "light": "salt" },
+    { "key": "carpathia_route_6_west", "name": "Route 6", "polygon": [[-770, -130], [-770, -210], [-800, -226], [-860, -230], [-860, -140], [-820, -128]], "music": "carpathia/brumari" },
+    { "key": "brumari", "name": "Brumari", "polygon": [[-860, -140], [-860, -230], [-900, -230], [-900, -330], [-1030, -330], [-1030, -140]], "music": "carpathia/brumari" },
+    { "key": "pestera_ghetarului", "name": "Peștera Ghețarului", "polygon": [[-1000, -392], [-920, -392], [-920, -282], [-1000, -282]], "minY": 28, "maxY": 44, "music": "carpathia/pestera_ghetarului", "light": "ice" },
     // (plan 46 · CP23) The wooden north: Route 7 from Ochișoara's north gate over the rim, Șindrilești on its terrace,
     // Codrul Bătrân west of it, Route 8 over the saddle and Zugrava on its knoll
     { "key": "carpathia_route_7", "name": "Route 7", "polygon": [[-470, -252], [-280, -252], [-280, -505], [-470, -505]], "music": "carpathia/sindrilesti" },

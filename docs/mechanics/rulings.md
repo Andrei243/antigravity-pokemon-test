@@ -14354,6 +14354,24 @@ Our own; no game of the series sells or hides any of these garments.
   (`FLAG_CARPATHIA_ZAMFIRA_BEATEN`), and an old salt cutter comes down to see the lake. The foundry's chamber stands
   open until the Stillers' Key (II-2, CP25) gives it a door, and the boat on the lake is only told of.
 
+### The caves' and the ridge's second sitting (2026-12-28)
+
+- **Salt and ice are covers** (`OpenCover.Salt`, `Ice`, the baker's thirteenth and fourteenth; one slot of the ground
+  program's sixteen is left), laid only by a paint that says `"underground"`, on floors, walls and roofs alike. Both are
+  a cave's ground to a battle, as the floors were before: nothing a battle does changed.
+- **A cave may have an air of its own**: `"light": "salt"` and `"ice"` of an area are drawn only by the share of rock
+  overhead (`OpenLook.CaveAirOf`), so nothing of them is seen from outside, and the lamps in such a cave are lit at
+  every hour. Every other cave is the cave rig's, to the bit.
+- **The mine's machines are the picture's alone** (`OpenWorld/SaltMine.cs`): `anim boat west|east` and `anim lift` play in
+  `salina_ocnei` on the open map and nowhere else (no time at all anywhere else), and the player's body stays where the
+  script left it until the script puts it down on the far shore, so a crossing skipped leaves what one watched does.
+  The boat lies where `FLAG_CARPATHIA_SALT_BOAT_WEST` says; the salt cutter is two people of the place, one to a shore.
+  The cage hangs where it jammed, and the wheel turns, from `FLAG_CARPATHIA_ZAMFIRA_BEATEN` on.
+- **Ours, for the user to confirm**: the lift goes up with two of the Stillers in it and sticks halfway, as Zamfira says it
+  always has; the wheel (the sketch's) is a great wheel to ride at the fair of a mine, looked at and not ridden; the
+  boatman rows for nothing, as often as he is asked, once the Stillers are gone; the foundry has their forge, cold chains
+  on their racks and nothing to pick up.
+
 ## Carpathia's wooden north (2026-12-12, plan 46 · CP23, its first sitting)
 
 - **Where the wooden north stands.** North of Ochișoara's basin, nearer than CP18's sketch: the upland is a plateau at

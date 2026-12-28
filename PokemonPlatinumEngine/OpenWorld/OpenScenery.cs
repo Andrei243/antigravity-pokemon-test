@@ -328,7 +328,29 @@ public enum OpenMonumentKind
 
     // (plan 46 · CP25, the castle's owed looks)
     /// <summary>A face of jointed rock laid against a crag: columns of blocks across its box, broken off at their own heights; its box's foot goes into the ground.</summary>
-    CragFace
+    CragFace,
+
+    // (plan 46 · CP22, its second sitting: the salt mine and the ice cave; style guide, "Monuments", "The caves". Each stands on its box's bottom)
+    /// <summary>A miners' lantern on an oak post, held out to its front, lit at every hour under the rock.</summary>
+    MineLantern,
+    /// <summary>A narrow tramway along its box's depth, low enough to walk over.</summary>
+    MineRails,
+    /// <summary>A tub on its wheels, heaped with cut salt.</summary>
+    MineTub,
+    /// <summary>A cluster of salt crystals.</summary>
+    SaltCrystals,
+    /// <summary>Two rings of lamps hung by chains from the roof at its box's top.</summary>
+    SaltChandelier,
+    /// <summary>The mine lift's braced shaft with its winding wheel; the cage is a thing that moves.</summary>
+    LiftShaft,
+    /// <summary>The two frames the mine's great wheel turns between, their bearings a hand under its box's top; the wheel is a thing that moves.</summary>
+    WheelStand,
+    /// <summary>The Stillers' forge: a hearth with its embers under a hood, and an anvil before it.</summary>
+    ForgeHearth,
+    /// <summary>A rack of braided chains, and one in a coil before it.</summary>
+    ChainRack,
+    /// <summary>Ice grown in a cave: spires from the floor; "hanging" in its name, from its box's top; "column", one great column from floor to roof.</summary>
+    IceSpires
 }
 
 /// <summary>

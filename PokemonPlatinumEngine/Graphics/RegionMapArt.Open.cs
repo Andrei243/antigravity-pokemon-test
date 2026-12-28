@@ -179,6 +179,8 @@ public static partial class RegionMapArt
             OpenCover.Rock or OpenCover.ClimbableRock => Rock[2],
             OpenCover.RockDark => Rock[0],
             OpenCover.CaveFloor => DirtColor,
+            OpenCover.Salt => PavingColor,
+            OpenCover.Ice => SnowShade,
             OpenCover.Highland => grain ? Rock[3] : Rock[4],
             OpenCover.Sand => SandColor,
             OpenCover.Snow => grain ? SnowShade : SnowColor,

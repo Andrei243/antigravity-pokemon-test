@@ -196,7 +196,7 @@ internal sealed class OpenRenderer
         if (scene.CaveShare > 0.02f || cave == null) cave = OpenCaves.LookOf(OpenCaves.At(scene.Map, scene.Feet + new Vector3(0, 1f, 0)));
         // A place's own light (plan 33 · GL6: Spikemuth's night, the Darkest Day) over the hour's, before the weather
         // and a season's light after the weather's, as the grid's (plan 46 · CP16; none is the rig itself)
-        var rig = OpenLook.UnderRock(ArtLook.Seasoned(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare, cave);
+        var rig = OpenLook.UnderRock(ArtLook.Seasoned(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare, cave, scene.Mood, scene.MoodShare);
         // (a guest's light falls on the land and the sky; people and bodies keep the hour's own)
         var bodyRig = rig;
         if (Guest != null) (bodyRig, rig) = (Guest.BodyLight(rig), Guest.Light(rig));
@@ -255,7 +255,7 @@ internal sealed class OpenRenderer
         shaders.SetCascades(lightVP, ends, texelWorld * 1.5f, new Vector3(Bias(0), Bias(1), Bias(2)),
             new Vector3(1f / cascades.SizeOf(0), 1f / cascades.SizeOf(1), 1f / cascades.SizeOf(2)), context.Quality.ShadowTaps);
         var lampAt = scene.Feet + new Vector3(0, (float)(OrbitCamera.Above + OpenLook.LampAbove), 0);
-        shaders.SetLamp(lampAt, OpenLook.LampStrength(scene.CaveShare), cave.Lamp, OpenLook.LampReach);
+        shaders.SetLamp(lampAt, OpenLook.LampStrength(scene.CaveShare), OpenLook.LampOf(scene.Mood, scene.MoodShare, cave.Lamp), OpenLook.LampReach);
         CaveLightsOf(scene);
         shaders.SetCave(cave, OpenLook.LampStrength(scene.CaveShare), caveLights);
         shaders.SetMirrorClip(false, 0f);
@@ -263,7 +263,7 @@ internal sealed class OpenRenderer
         shaders.SetGlow(rig.LampGlow, rig.HomeGlow, rig.GlowColor);
         // The player is lit by the light about them under rock too, as the rock round them is
         float lamp = OpenLook.LampStrength(scene.CaveShare);
-        var peopleLight = lamp > 0f ? bodyRig.Light with { SkyAmbient = bodyRig.Light.SkyAmbient + cave.Lamp * (lamp * 0.6f) + CaveLightAt(scene.Feet + new Vector3(0, 1f, 0)) * (lamp * 0.7f) } : bodyRig.Light;
+        var peopleLight = lamp > 0f ? bodyRig.Light with { SkyAmbient = bodyRig.Light.SkyAmbient + OpenLook.LampOf(scene.Mood, scene.MoodShare, cave.Lamp) * (lamp * 0.6f) + CaveLightAt(scene.Feet + new Vector3(0, 1f, 0)) * (lamp * 0.7f) } : bodyRig.Light;
         fs.SetLighting(lightVP[0], peopleLight, scene.Eye, 1f / cascades.SizeOf(0));
         fs.SetCharacterStyle(shadowStrength: 1f, rimStrength: rig.Rim);
         fs.SetFog(rig.FogColor, rig.FogAmount, rig.FogNear, rig.FogFar);

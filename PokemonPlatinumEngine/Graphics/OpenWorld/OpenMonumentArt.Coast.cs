@@ -33,7 +33,8 @@ internal static partial class OpenMonumentArt
 
     /// <summary>The kinds that stand on their box's bottom rather than on the ground found under them (in or over water).</summary>
     private static bool StandsOnItsBox(OpenMonumentKind kind) =>
-        kind is OpenMonumentKind.QuayWall or OpenMonumentKind.Jetty or OpenMonumentKind.Boat or OpenMonumentKind.LairFront or OpenMonumentKind.TerariumDome or OpenMonumentKind.ReedTower or OpenMonumentKind.CragFace;
+        kind is OpenMonumentKind.QuayWall or OpenMonumentKind.Jetty or OpenMonumentKind.Boat or OpenMonumentKind.LairFront or OpenMonumentKind.TerariumDome or OpenMonumentKind.ReedTower or OpenMonumentKind.CragFace
+            || OfTheCaves(kind);
 
     private sealed partial class Mason
     {
