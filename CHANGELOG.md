@@ -6,6 +6,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 - Toma Lemnaru, Șindrilești's Gym Leader, could use a hand with a board once you have his badge and have heard his tale at the carved gate. Hold the other end, and he'll tell you about the name he is cutting into it.
 - A game begun in Lumiose's new era can Mega Evolve: Zéphyrine gives you a Key Stone at Hotel Z, if you have none. In a game already under way, step into the lobby.
+- Carpathia's eight Gym Leaders each open their battle on a band of their own colours.
+- The castle of Cetatea Corbului and the Raven's Keep have a song of their own.
 - Carpathia's wooden north has music of its own: a hill band's fiddle on the roads and in Șindrilești, a deep, watchful song for the old forest, and the sisters' chant at Zugrava's painted monastery.
 - Beside Șindrilești's wooden church stands its cemetery of painted crosses, each with a picture of somebody's life on it. Gavril, who paints them, will read you what they say.
 - The roots that save the painted scene at Zugrava can be seen now.

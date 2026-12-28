@@ -291,6 +291,8 @@ if (mode == "plain") h.PlainMode();
 if (mode == "trials") h.CarpathiaTrialsMode();
 // Plan 46 · CP26: the rooms of the League in Voioasa's palace, the five's bands and the rival's song (not part of all)
 if (mode == "palace") h.PalaceMode();
+// Plan 46: the bands of Carpathia's eight Gym Leaders, each on its own Leader (not part of all)
+if (mode == "carpathiabands") h.CarpathiaBandsMode();
 if (mode == "openseasons") h.OpenSeasonsMode();
 if (mode == "beats") h.LegendBeatsMode();
 if (mode == "seasons") h.SeasonsMode();

@@ -1156,15 +1156,25 @@ The drought and the abnormal weather are Emerald's (plan 21 · H8, part b): Grou
   | Drasna | dragons, a jade | `72,156,128` | `28,84,64` | `168,220,200` |
   | Diantha | the Champion's room, a diamond's rose | `216,96,120` | `124,36,60` | `248,192,204` |
 
-  **Carpathia's League** (plan 46 · CP26; `SceneTransition.CarpathiaBands`, the same beats and the same rules of colour), the four of the palace and Ruxandra, each after their room, none the base colour of a band of another region. The card behind a portrait is the band's light colour for three; Ion's is the blue of his room's boards, `124,160,204`, and Rodica's a midsummer evening's lilac, `180,188,232`, since his linen, her blouse and her pale gold hair sank into theirs. All five were judged with their grown busts on them (the harness's `palace`, `pl_band_*`). The region's eight Leaders wear the plain band still.
+  **Carpathia's thirteen** (plan 46; `SceneTransition.CarpathiaBands`, the same beats and the same rules of colour): the eight Gym Leaders, each after their Gym's type and their town, the four of the palace and Ruxandra, each after their room, none the base colour of a band of another region. The card behind a portrait is the band's light colour, but for those in the next paragraph.
 
   | Whose | After | Base | Deep | Light |
   |---|---|---|---|---|
+  | Nicoleta | water, the harbour's deep sea | `36,104,140` | `16,54,84` | `164,208,232` |
+  | Pavel | flying, the delta's dry reed | `168,152,72` | `96,84,32` | `236,224,164` |
+  | Octavian | the mind, a schoolmaster's grey violet | `140,124,164` | `72,60,96` | `220,212,236` |
+  | Vasile | rock, the crags' rose at sunset | `180,116,112` | `100,56,60` | `244,204,196` |
+  | Viorica | ice, the cave's blue green | `100,164,188` | `36,84,108` | `212,240,248` |
+  | Toma | grass, the old forest's deep green | `56,112,76` | `24,64,40` | `168,216,168` |
+  | Lavinia | sound, the Sound type's teal | `64,180,160` | `20,96,92` | `180,240,224` |
+  | Ecaterina | ghosts, the citadel's wine | `128,56,104` | `64,20,52` | `228,172,208` |
   | Costache | the night watch, midnight and moonlight | `64,72,128` | `26,30,64` | `172,182,226` |
   | Ion | the căluș, its red stitching on linen | `192,52,56` | `108,24,34` | `240,216,180` |
   | Rodica | the Sânziene's meadow, green under bedstraw | `120,168,64` | `56,92,32` | `250,228,120` |
   | Dumitru | the potter's clay | `196,112,72` | `108,54,36` | `240,200,160` |
   | Ruxandra | the dawn her bucium calls | `232,132,96` | `118,42,62` | `252,218,152` |
+
+  Of the Leaders, Pavel's card is the delta's sky, `156,196,224`, and Viorica's the blue of the cave's shadow, `128,152,208`, since his cream shirt and her white coat and pale hair sank into their light colours. Of the palace's five, Ion's card is the blue of his room's boards, `124,160,204`, and Rodica's a midsummer evening's lilac, `180,188,232`, since his linen, her blouse and her pale gold hair sank into their bands' light colours. All five were judged with their grown busts on them (the harness's `palace`, `pl_band_*`), and the eight Leaders with theirs (`carpathiabands`, `cpb_*`).
 
   The card behind a portrait is the band's light colour, but for the two whose hair is that colour: Volkner's is the pale blue of a spark, `196,224,252`, and Cynthia's a moonlit blue, `132,140,196`, between her hair's gold and her coat's night. A band's colours are chosen with its person on it (the harness's `gyms` and `league` shoot all thirteen, `g_band_<name>` and `lg_band_<name>`), never from the table alone.
 

@@ -15575,3 +15575,8 @@ Toma Lemnaru, Carpathia's Grass leader, is a trans man early in his transition. 
 **His scene** (`Sindrilesti_Gym.SignsTheGate`, scene "A name on the gatepost"): spoken to in his gym after his badge and once his tale is told at the carved gate, he asks for a hand with a board of pear wood that won't keep still. Turned down, he asks again another time; held, he tells it while he cuts his name, asks to hear it read out (either answer is a kind one), and it is told once (`FLAG_CARPATHIA_TOMA_SIGNED`). Afterwards he says the name hasn't moved, before his old line about Doina's door. After the Hall of Fame his rematch is asked first, and this after it.
 
 **What holds for whatever is written of him later:** he alone tells it, to whom he chooses; that he once had another name is never made a point of, and it is never spoken; nobody gets his name or "he" wrong, not for a joke and not to be corrected; no word of doctors or bodies, and none of his voice; Romanian has him in the masculine throughout. The village's answer is the ordinary one: Grigore hands him a mallet, Doina writes "Dear Toma". Others go on speaking of him as the leader and the carver, never of this.
+
+## The bands of Carpathia's Leaders and the castle's song (2026-12-27, plan 46)
+
+- **The bands.** The eight Leaders wear bands of their own, as every other region's do (style guide, "Bands"), after their Gym's type and town. A rematch wears the same, since the band goes by class and name.
+- **The castle's song.** `carpathia/cetatea_corbului` is the castle's: the open area of Cetatea Corbului and the keep's floors and roof. The castle's gym and halls keep the gyms' song, and the hamlet's Pokémon Center its own.
