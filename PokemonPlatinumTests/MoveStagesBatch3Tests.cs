@@ -150,7 +150,9 @@ public class MoveStagesBatch3Tests
     {
         var (_, touch, _, act) = Played("Grav Apple");
         Assert.True(Assert.Single(Solids(touch, act.Blow - 0.4f).Where(s => s.Shape == LandSolids.Apple)).At.Y > 2f);
-        Assert.True(Assert.Single(Solids(touch, act.Blow + 3f).Where(s => s.Shape == LandSolids.Apple)).At.Y < 1f);
+        Assert.True(Assert.Single(Solids(touch, act.Blow + 1f).Where(s => s.Shape == LandSolids.Apple)).At.Y < 1f);
+        // (and doesn't stand in anybody's way for the rest of the battle)
+        Assert.DoesNotContain(Solids(touch, act.Blow + LandTouch.AppleLies + 1f), s => s.Shape == LandSolids.Apple);
         (_, touch, _, act) = Played("Pin Missile", blows: 4);
         Assert.Equal(4, Solids(touch, act.LastBlow + 0.01f).Count(s => s.Shape == LandSolids.Pin));
         Assert.InRange(LandSolids.Apple, 0, LandSolids.Shapes - 1);

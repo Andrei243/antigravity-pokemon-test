@@ -59,8 +59,7 @@ internal static partial class MoveStaging
         Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Pins }, "Pin Missile");
         Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Ice }, "Icicle Spear");
         Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Apple }, "Grav Apple");
-        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones, Size = 1.25f }, "Rock Tomb");
-        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones }, "Eruption");
+        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones }, "Rock Tomb, Eruption");
 
         // ---- over the land from outside, and out of its user
         Row(new() { Way = ActWay.Call, Call = CalledUp.Wind }, "Petal Blizzard, Heat Wave, Fairy Wind, Leafage");

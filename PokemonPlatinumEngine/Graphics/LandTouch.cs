@@ -42,6 +42,9 @@ internal sealed class LandTouch
     /// <summary>How long blades of rock stand round their foe, seconds.</summary>
     public const float BladesStand = 1.8f;
 
+    /// <summary>How long Grav Apple's lies beside its foe, seconds (IP7).</summary>
+    public const float AppleLies = 1.4f;
+
     private const float PuffTime = 0.8f, BladeTime = 0.9f;
 
     private readonly record struct Mark(LandMarkKind Kind, LandGround Ground, Vector3 At, float Size, float Turn, float Born, float Life);
@@ -627,12 +630,15 @@ internal sealed class LandTouch
         // The way the land falls there
         const float d = 0.5f;
         var fall = new Vector3(frame.Height(s.Hit.X - d, s.Hit.Z) - frame.Height(s.Hit.X + d, s.Hit.Z), 0f, frame.Height(s.Hit.X, s.Hit.Z - d) - frame.Height(s.Hit.X, s.Hit.Z + d));
+        // (an apple as large as its foe would hide it for the rest of the battle: the ground takes it back before the next move)
+        bool gone = s.Shape == LandSolids.Apple;
+        if (gone && on > AppleLies + 0.6f) return null;
         bool rolls = s.Shape is < 3 or LandSolids.Apple or LandSolids.Lava;
         var lies = s.Hit + (rolls ? s.Roll + fall * 2.2f : s.Roll * 0.4f) * roll;
         if (ground(lies.X, lies.Z) == LandGround.Water)
             // Into the water, and gone
             return on > 0.25f ? null : new LandSolid(s.Shape, lies with { Y = frame.Height(lies.X, lies.Z) - on * 2f * size }, size, s.Turn, spin + 7f);
-        float bounce = rolls && on < 0.36f ? 4f * (on / 0.36f) * (1f - on / 0.36f) * 0.45f : 0f, sinks = MathF.Max(0f, (on - (Lasts - Fades)) / Fades);
+        float bounce = rolls && on < 0.36f ? 4f * (on / 0.36f) * (1f - on / 0.36f) * 0.45f : 0f, sinks = gone ? 1.3f * MathF.Max(0f, (on - AppleLies) / 0.6f) : MathF.Max(0f, (on - (Lasts - Fades)) / Fades);
         lies.Y = frame.Height(lies.X, lies.Z) + size * (0.24f - 0.75f * sinks) + bounce;
         return new LandSolid(s.Shape, lies, size, s.Turn, rolls ? spin + 7f + roll * 5f : spin);
     }
