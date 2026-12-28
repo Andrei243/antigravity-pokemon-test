@@ -28,7 +28,7 @@ label Open
 
 # The shepherd by the fold under the ridge: milk for the road, once
 script Shepherd
-  face shepherd_pass player
+  face shepherd_castle_fold player
   speaker "Shepherd"
   if flag FLAG_CARPATHIA_ROUTE_10_MILK goto Given
   say "Castle folk buy my cheese, city folk buy my cheese, and I sit in the middle and let them climb. That's business."

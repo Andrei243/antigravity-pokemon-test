@@ -1,0 +1,237 @@
+{
+  "people": {
+    "pass_warden": {
+      "name": {
+        "en": [
+          "Pass Warden"
+        ],
+        "text": [
+          "Paznica trecătorii"
+        ]
+      }
+    },
+    "shepherd_castle_fold": {
+      "name": {
+        "en": [
+          "Shepherd"
+        ],
+        "text": [
+          "Ciobanul"
+        ]
+      }
+    },
+    "lanita_castle_fold_1": {
+      "dialog": {
+        "en": [
+          "The Lanita chews and looks at you. It goes on chewing."
+        ],
+        "text": [
+          "Lanita rumegă și se uită la tine. Rumegă mai departe."
+        ]
+      }
+    },
+    "lanita_castle_fold_2": {
+      "dialog": {
+        "en": [
+          "The Lanita bleats once, very seriously."
+        ],
+        "text": [
+          "Lanita behăie o dată, foarte serios."
+        ]
+      }
+    },
+    "ciobipup_castle_fold": {
+      "dialog": {
+        "en": [
+          "The Ciobipup counts the lambs with its nose, loses count, and starts again."
+        ],
+        "text": [
+          "Ciobipup numără mieii cu nasul, le pierde șirul și o ia de la capăt."
+        ]
+      }
+    },
+    "bird_keeper_pass": {
+      "name": {
+        "en": [
+          "Bird Keeper"
+        ],
+        "text": [
+          "Păsărar"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "The ravens left the crag, so I come up here and look for them. Mine still come when they're called. Watch!",
+          "They came when I called. I never said they'd win."
+        ],
+        "text": [
+          "Corbii au plecat de pe stâncă, așa că urc aici și-i caut. Ai mei încă vin când îi chem. Ia privește!",
+          "Au venit când i-am chemat. N-am zis niciodată că și câștigă."
+        ]
+      },
+      "before": {
+        "en": [
+          "The ravens left the crag, so I come up here and look for them. Mine still come when they're called. Watch!"
+        ],
+        "text": [
+          "Corbii au plecat de pe stâncă, așa că urc aici și-i caut. Ai mei încă vin când îi chem. Ia privește!"
+        ]
+      },
+      "after": {
+        "en": [
+          "They came when I called. I never said they'd win."
+        ],
+        "text": [
+          "Au venit când i-am chemat. N-am zis niciodată că și câștigă."
+        ]
+      }
+    },
+    "hiker_pass": {
+      "name": {
+        "en": [
+          "Hiker"
+        ],
+        "text": [
+          "Drumeț"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Everybody told me to take the pass downhill. So I'm on my third time up it. Battle me while I get my breath back!",
+          "No breath, no win. I'll sit down until spring."
+        ],
+        "text": [
+          "Toți mi-au zis să iau trecătoarea la vale. Așa că o urc a treia oară. Hai la luptă, cât îmi trag sufletul!",
+          "Nici suflet, nici victorie. Mă așez jos până la primăvară."
+        ]
+      },
+      "before": {
+        "en": [
+          "Everybody told me to take the pass downhill. So I'm on my third time up it. Battle me while I get my breath back!"
+        ],
+        "text": [
+          "Toți mi-au zis să iau trecătoarea la vale. Așa că o urc a treia oară. Hai la luptă, cât îmi trag sufletul!"
+        ]
+      },
+      "after": {
+        "en": [
+          "No breath, no win. I'll sit down until spring."
+        ],
+        "text": [
+          "Nici suflet, nici victorie. Mă așez jos până la primăvară."
+        ]
+      }
+    },
+    "toll_keeper": {
+      "name": {
+        "en": [
+          "Toll Keeper"
+        ],
+        "text": [
+          "Vameșul"
+        ]
+      }
+    },
+    "psychic_gate": {
+      "name": {
+        "en": [
+          "Psychic"
+        ],
+        "text": [
+          "Clarvăzătoare"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "Six hundred years of people paid at this gate, and some of them are still in the queue. Two came with me!",
+          "They've gone back to their places in the queue. They're very polite about it."
+        ],
+        "text": [
+          "Șase sute de ani a plătit lumea la vama asta, și unii tot la coadă stau. Doi au venit cu mine!",
+          "S-au întors la locul lor la coadă. Sunt foarte politicoși."
+        ]
+      },
+      "before": {
+        "en": [
+          "Six hundred years of people paid at this gate, and some of them are still in the queue. Two came with me!"
+        ],
+        "text": [
+          "Șase sute de ani a plătit lumea la vama asta, și unii tot la coadă stau. Doi au venit cu mine!"
+        ]
+      },
+      "after": {
+        "en": [
+          "They've gone back to their places in the queue. They're very polite about it."
+        ],
+        "text": [
+          "S-au întors la locul lor la coadă. Sunt foarte politicoși."
+        ]
+      }
+    },
+    "plum_lady": {
+      "name": {
+        "en": [
+          "Plum Lady"
+        ],
+        "text": [
+          "Femeia cu prunele"
+        ]
+      }
+    },
+    "picnicker_plums": {
+      "name": {
+        "en": [
+          "Picnicker"
+        ],
+        "text": [
+          "Excursionistă"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "I came up from the capital to get away from the noise, and I brought the noise with me. Come on, let's play!",
+          "That was the quietest I've been all day."
+        ],
+        "text": [
+          "Am urcat din capitală ca să scap de gălăgie și am adus gălăgia cu mine. Hai să ne jucăm!",
+          "Asta a fost cea mai liniștită clipă a mea de azi."
+        ]
+      },
+      "before": {
+        "en": [
+          "I came up from the capital to get away from the noise, and I brought the noise with me. Come on, let's play!"
+        ],
+        "text": [
+          "Am urcat din capitală ca să scap de gălăgie și am adus gălăgia cu mine. Hai să ne jucăm!"
+        ]
+      },
+      "after": {
+        "en": [
+          "That was the quietest I've been all day."
+        ],
+        "text": [
+          "Asta a fost cea mai liniștită clipă a mea de azi."
+        ]
+      }
+    },
+    "painter_bends": {
+      "name": {
+        "en": [
+          "Painter"
+        ],
+        "text": [
+          "Pictorul"
+        ]
+      },
+      "dialog": {
+        "en": [
+          "From here you see all of it: the bends, the toll gate, the plums, and the capital's green dome at the bottom. I've painted the bends eleven times. They never sit still."
+        ],
+        "text": [
+          "De aici se vede tot: cotiturile, vama, prunii și cupola verde a capitalei, jos de tot. Am pictat cotiturile de unsprezece ori. Nu stau locului deloc."
+        ]
+      }
+    }
+  },
+  "signs": {}
+}
