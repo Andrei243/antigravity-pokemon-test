@@ -107,6 +107,43 @@ public static unsafe class Gpu
         return id;
     }
 
+    /// <summary>A second way through a mesh's vertices: a vertex array of its own on the mesh's buffers, with other indices (<see cref="SkinnedModel"/>'s coarse body). What binds the bones is handed in, since those buffers are the model's.</summary>
+    public static uint VertexArray(Mesh mesh, System.Action more, void* indices, int size, string owner, out uint elements)
+    {
+        uint id = Rlgl.LoadVertexArray();
+        Ledger.Add(GpuKind.Buffer, id | ArrayBit, owner, 0);
+        Rlgl.EnableVertexArray(id);
+        // (the places raylib's UploadMesh gives them: position, texture, normal, colour, and the second texture at five)
+        Bind(mesh.VboId[0], 0, 3, GlFloat, false);
+        Bind(mesh.VboId[1], 1, 2, GlFloat, false);
+        Bind(mesh.VboId[2], 2, 3, GlFloat, false);
+        Bind(mesh.VboId[3], 3, 4, GlUnsignedByte, true);
+        Bind(mesh.VboId[5], 5, 2, GlFloat, false);
+        more();
+        elements = Rlgl.LoadVertexBufferElement(indices, size, false);
+        Ledger.Add(GpuKind.Buffer, elements, owner, size);
+        Rlgl.DisableVertexArray();
+        return id;
+
+        static void Bind(uint buffer, uint at, int parts, int type, bool normalized)
+        {
+            if (buffer == 0) return;
+            Rlgl.EnableVertexBuffer(buffer);
+            Rlgl.SetVertexAttribute(at, parts, type, normalized, 0, 0);
+            Rlgl.EnableVertexAttribute(at);
+        }
+    }
+
+    // A vertex array's numbers are not a buffer's: one is told from the other in the ledger by its highest bit
+    private const uint ArrayBit = 0x8000_0000;
+    private const int GlUnsignedByte = 0x1401, GlFloat = 0x1406;
+
+    public static void UnloadVertexArray(uint id)
+    {
+        Ledger.Remove(GpuKind.Buffer, id | ArrayBit);
+        Rlgl.UnloadVertexArray(id);
+    }
+
     public static void UnloadVertexBuffer(uint id)
     {
         Ledger.Remove(GpuKind.Buffer, id);

@@ -195,6 +195,7 @@ internal sealed class OpenBuildingKit
             if (plan.DoorBay >= 0) info.Doors.Add((sx + plan.DoorBay, "open"));
             var style = BuildingArt.StyleOf(info, b.Town);
             if (b.Storeys > 0) style = style with { Storeys = b.Storeys };
+            style = HouseColours.Of(style, next.Region, b.Kind, b.Town, sx, sz);
             // A tall tower's shaft is most of its footprint and has more stages, or it is a needle on a wide plinth
             if (tower && boxHeight > 20 && style.Shaft <= 96)
                 style = style with { Shaft = Math.Max(97, (int)(plan.Width * BuildingArt.Bay * 0.6f)), StageCount = Math.Max(style.StageCount, 4), StackedWindows = true };
@@ -222,7 +223,14 @@ internal sealed class OpenBuildingKit
                 continue;
             }
             MeshBatches own = new(), walls = new();
-            var kit = new KitBuilder(lot.Art, 1f) { FineWalls = (wall, tint) => walls.For(WallMaterial(wall, tint)) };
+            // (painted plaster is one white material for every house, its colour its vertices': a street of ten colours is one draw)
+            var painted = new Dictionary<Color, MeshBuilder>();
+            var kit = new KitBuilder(lot.Art, 1f)
+            {
+                FineWalls = (wall, tint) => wall == WallKind.Painted && tint is { } own
+                    ? painted.TryGetValue(own, out var kept) ? kept : painted[own] = new MeshBuilder()
+                    : walls.For(WallMaterial(wall, tint))
+            };
             var lit = new MeshBatches();
             var targets = new BuildingTargets
             {
@@ -247,6 +255,12 @@ internal sealed class OpenBuildingKit
             lot.Relief.Append(kit.Flat, toWorld);
             lot.Caster.Append(kit.Caster, toWorld);
             foreach (var (tex, pass, _, builder) in walls.All) lot.Walls.For(tex, pass).Append(builder, toWorld);
+            foreach (var (tint, faces) in painted)
+            {
+                var plaster = new MeshBuilder();
+                plaster.AppendRecolored(faces, c => new Color(c.R * tint.R / 255, c.G * tint.G / 255, c.B * tint.B / 255, (int)c.A));
+                lot.Walls.For(WallMaterial(WallKind.Painted, Color.White)).Append(plaster, toWorld);
+            }
             lot.Detail.Append(kit.Detail, toWorld);
             foreach (var mark in kit.Marks) chimneys.Add(Vector3.Transform(mark, toWorld));
             foreach (var (tex, pass, _, builder) in own.All) lot.Roofs.For(tex, pass).Append(builder, toWorld);

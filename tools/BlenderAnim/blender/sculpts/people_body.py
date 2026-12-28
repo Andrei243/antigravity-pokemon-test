@@ -138,14 +138,15 @@ class Body:
         front = P[up & (np.abs(y - (eye + 0.03)) < 0.01), 2].max(); back = P[up, 2].min()
         bump = lambda X, Yy, rx, ry: np.exp(-((np.abs(x) - X) / rx) ** 2 - ((y - Yy) / ry) ** 2) * (z > front - 0.09)
         ears = ease(0.092, 0.104, np.abs(x)) * (np.abs(y - (eye - 0.012)) < 0.05) * (z < front - 0.06)
+        s.ears = ears
         # The sockets filled first, over and over, then the features lowered over the calm face
         Q = P.copy(); S = s.calm(Q, 26); keep = 0.75 * (1 - ears) + ears
         Q = S + (Q - S) * keep[:, None]
         relief = s.face(P, mark, front)
-        # The ears nearer the skull and a fifth smaller
+        # The ears close to the skull and a sixth smaller
         for sd in (1, -1):
             w = ears * (x * sd > 0); c = np.array([sd * 0.100, eye - 0.012, P[(ears > 0.5) & (x * sd > 0), 2].mean()])
-            Q = Q * (1 - w[:, None]) + (c + np.array([0, 0.013, 0]) + (Q - c) * np.array([0.88 - 0.20 * s.manly, 0.86, 0.86])) * w[:, None]
+            Q = Q * (1 - w[:, None]) + (c + np.array([0, 0.013, 0]) + (Q - c) * np.array([0.58 - 0.14 * s.manly, 0.84, 0.80])) * w[:, None]
         x, y, z = Q.T
         wide = np.abs(P[(np.abs(y - (eye + 0.05)) < 0.012) & (ears < 0.1), 0]).max()
         hx = 0.70 * R / wide; Y = np.interp(y, [foot, chin, eye, crown], [f["NeckFootY"], f["Chin"], EYE_Y, CROWN])
@@ -224,7 +225,7 @@ class Body:
         egg = lambda cx, cy, rx, ry: np.exp(-(((np.abs(x) - cx) / rx) ** 2 + ((y - cy) / ry) ** 2) ** 1.5) * front
         far = np.abs(x) > 0.63 * R
         ear = ease(0.60 * R, 0.65 * R, np.abs(x)) * (np.abs(y - (EYE_Y - 0.04 * R)) < 0.42 * R) * (z < z.max() - 0.55 * R)
-        keep = np.clip(egg(0, NOSE_Y + 0.05 * R, 0.17 * R, 0.24 * R) + 0.75 * egg(0, MY, 0.24 * R, 0.10 * R) + ear, 0, 1)
+        keep = np.clip(egg(0, NOSE_Y + 0.05 * R, 0.17 * R, 0.24 * R) + 0.75 * egg(0, MY, 0.24 * R, 0.10 * R) + 0.80 * ear, 0, 1)
         w = ((1 - keep) ** 1.5)[:, None]
         for _ in range(150):
             P = P + 0.55 * w * (mean(P) - P); P = P - 0.555 * w * (mean(P) - P)

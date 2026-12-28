@@ -31,8 +31,8 @@ internal sealed class OpenFoliage
     /// <summary>An impostor's view, in texels, and the atlas's views across.</summary>
     public const int ViewWidth = 128, ViewHeight = 160, Views = 8;
 
-    /// <summary>The atlas's rows: the pines' three shapes, then the round trees'.</summary>
-    public const int Rows = 2 * OpenTree.Variants;
+    /// <summary>The atlas's rows: the pines' three shapes, the round trees', then the kinds the regions grow (<see cref="OpenTreeShape"/>).</summary>
+    public const int Rows = (int)OpenTreeShape.SnowPine + 1;
 
     private readonly Mesh[] trees = new Mesh[Rows];
     private readonly int[] treeTriangles = new int[Rows];
@@ -148,13 +148,9 @@ internal sealed class OpenFoliage
         for (int k = 0; k < OpenClutter.Kinds; k++) clutter[k] = OpenTreeArt.Clutter((OpenClutterKind)k, look).Upload("opentree");
     }
 
-    /// <summary>A tree's shape of a row: the soft pine's or round tree's of the row's seed, standing at the origin, in a season's look.</summary>
-    private static MeshBuilder TreeOf(int row, Core.Season? season = null)
-    {
-        int variant = row % OpenTree.Variants;
-        var look = season == null ? null : OpenSeasonLook.For(season);
-        return row < OpenTree.Variants ? OpenTreeArt.Pine(variant, look) : OpenTreeArt.Broadleaf(variant, look);
-    }
+    /// <summary>A tree's shape of a row, standing at the origin, in a season's look.</summary>
+    private static MeshBuilder TreeOf(int row, Core.Season? season = null) =>
+        OpenTreeArt.Tree((OpenTreeShape)row, season == null ? null : OpenSeasonLook.For(season));
 
     /// <summary>
     /// The eight views of each shape into the atlas, once (outside any texture mode): each shape lit from above and a
@@ -245,7 +241,7 @@ internal sealed class OpenFoliage
                 ? ground.Footing(x, z, y / (double)OpenPos.PerMetre + 3, y / (double)OpenPos.PerMetre - 3)
                 : ground.Footing(x, z, 2000, -2000);
             if (foot is not { } f) continue;
-            int row = (t.Kind == OpenTreeKind.Pine ? 0 : OpenTree.Variants) + Math.Clamp(t.Variant, 0, OpenTree.Variants - 1);
+            int row = (int)OpenWoodland.Of(next.Name, (float)x, (float)z, t.Kind == OpenTreeKind.Pine, t.Variant, t.Scale, CoverAt(ground, x, f.Y, z));
             // A little into the ground, so no tree stands over a dip of the triangle it is on
             placed.Add((new Vector3((float)x, (float)f.Y - 0.05f, (float)z), t.Scale * TreeScale, t.Yaw / (float)OpenYaw.Turn * MathF.Tau, row));
         }
@@ -256,8 +252,9 @@ internal sealed class OpenFoliage
         }
         foreach (var t in next.Land?.Woods ?? Array.Empty<OpenWildTree>())
         {
-            int row = (t.Kind == OpenTreeKind.Pine ? 0 : OpenTree.Variants) + Math.Clamp(t.Variant, 0, OpenTree.Variants - 1);
-            woods.Add((new Vector3(t.X, t.Y, t.Z) / OpenPos.PerMetre, t.Scale / 1000f * TreeScale, t.Yaw / (float)OpenYaw.Turn * MathF.Tau, row));
+            var at = new Vector3(t.X, t.Y, t.Z) / OpenPos.PerMetre;
+            int row = (int)OpenWoodland.Of(next.Name, at.X, at.Z, t.Kind == OpenTreeKind.Pine, t.Variant, 1f, CoverAt(ground, at.X, at.Y, at.Z));
+            woods.Add((at, t.Scale / 1000f * TreeScale, t.Yaw / (float)OpenYaw.Turn * MathF.Tau, row));
         }
         if (woods.Count > 0)
         {
@@ -266,10 +263,14 @@ internal sealed class OpenFoliage
         }
         if (far is { Count: > 0 })
         {
-            farImpostors = ImpostorMesh(new List<OpenFarTree>(far).ConvertAll(t => (t.Foot, t.Scale * TreeScale, t.Row)));
+            farImpostors = ImpostorMesh(new List<OpenFarTree>(far).ConvertAll(t => (t.Foot, t.Scale * TreeScale,
+                (int)OpenWoodland.Of(next.Name, t.Foot.X, t.Foot.Z, t.Row < OpenTree.Variants, t.Row % OpenTree.Variants, 1f, null))));
             farImpostorsLoaded = true;
         }
     }
+
+    private static OpenCover? CoverAt(OpenGround ground, double x, double y, double z) =>
+        ground.CoverUnder(x, z, y + 0.6, y - 0.6);
 
     /// <summary>The impostors of some trees as one mesh: each a card of two triangles on its foot, its size and row in its normal.</summary>
     private Mesh ImpostorMesh(List<(Vector3 Foot, float Scale, int Row)> list)
@@ -379,7 +380,7 @@ internal sealed class OpenFoliage
             }
     }
 
-    private static readonly OpenClutterKind[] shading = { OpenClutterKind.Bush, OpenClutterKind.FlowerBush, OpenClutterKind.GorseBush, OpenClutterKind.SnowBush, OpenClutterKind.Log, OpenClutterKind.Agave };
+    private static readonly OpenClutterKind[] shading = { OpenClutterKind.Bush, OpenClutterKind.FlowerBush, OpenClutterKind.GorseBush, OpenClutterKind.SnowBush, OpenClutterKind.Log, OpenClutterKind.Agave, OpenClutterKind.Cactus, OpenClutterKind.BarrelCactus, OpenClutterKind.Bones, OpenClutterKind.BerryBush, OpenClutterKind.FirSapling, OpenClutterKind.Stump, OpenClutterKind.Driftwood, OpenClutterKind.SandRocks };
 
     /// <summary>The near trees into a shadow map, those whose box <paramref name="casts"/> says can cast into it.</summary>
     public int DrawDepth(Func<Vector3, Vector3, bool> casts)

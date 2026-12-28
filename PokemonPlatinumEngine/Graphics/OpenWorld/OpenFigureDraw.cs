@@ -307,7 +307,9 @@ internal sealed class OpenFigureDraw
                 }
                 else if (f.Gesture == Overworld.Gesture.Jump)
                     root *= Matrix4x4.CreateTranslation(0f, CharacterAnimation.JumpLift(f.GestureAge % Acting.JumpSeconds) / 32f * OpenBuildingKit.MetresPerTile, 0f);
-                CharacterRenderer.Draw(context, rig, person, root, pass);
+                // A shadow, and whoever stands well off, in fewer triangles
+                float off2 = Vector3.DistanceSquared(f.Feet, eye);
+                CharacterRenderer.Draw(context, rig, person, root, pass, coarse: off2 > (pass == CharacterPass.Depth ? OpenFigures.CoarseShadow * OpenFigures.CoarseShadow : OpenFigures.CoarseReach * OpenFigures.CoarseReach));
             }
             else
             {

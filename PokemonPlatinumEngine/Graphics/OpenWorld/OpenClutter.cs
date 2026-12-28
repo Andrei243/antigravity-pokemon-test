@@ -10,7 +10,9 @@ namespace PokemonPlatinumEngine.Graphics.OpenWorld;
 /// <summary>The kinds of undergrowth (style guide, "Open world", "Undergrowth"); a mesh each (<see cref="OpenTreeArt.Clutter"/>).</summary>
 internal enum OpenClutterKind { Bush, FlowerBush, GorseBush, SnowBush, Fern, Stones, SnowStones, Ivy, Reeds, Mushrooms, Log, Agave, DuneGrass,
     // A cave's (style guide, "Open world", "Caves")
-    Stalactites, Stalagmites, Icicles, IceSpikes, SaltHangings, SaltTeeth, SaltCrystals, BlueCrystals, AmberCrystals, VioletCrystals, SaltLamps, GlowCaps, VioletCaps, GlowWorms, Roots, Rubble }
+    Stalactites, Stalagmites, Icicles, IceSpikes, SaltHangings, SaltTeeth, SaltCrystals, BlueCrystals, AmberCrystals, VioletCrystals, SaltLamps, GlowCaps, VioletCaps, GlowWorms, Roots, Rubble,
+    // The barer grounds' (2026-12-28): a beach's, a desert's, a road's, the snow's, and two of the meadow's and the wood's
+    Driftwood, Shells, SeaWrack, Cactus, BarrelCactus, DryShrub, Bones, SandRocks, Pebbles, DryTuft, BerryBush, FirSapling, TallFlowers, Stump }
 
 /// <summary>A piece of undergrowth on an open map's ground.</summary>
 internal readonly record struct OpenClutterPiece(Vector3 At, OpenClutterKind Kind, float Yaw, float Scale);
@@ -34,15 +36,25 @@ internal static class OpenClutter
 
     // What a square metre of each cover holds, in a thicket (half as much again in its heart, a twentieth in the open)
     private static readonly (OpenClutterKind Kind, float Density, float Least, float Most)[] grass =
-        { (OpenClutterKind.Bush, 0.020f, 0.8f, 1.5f), (OpenClutterKind.FlowerBush, 0.012f, 0.7f, 1.2f), (OpenClutterKind.GorseBush, 0.008f, 0.8f, 1.4f), (OpenClutterKind.Stones, 0.010f, 0.7f, 1.3f) };
+        { (OpenClutterKind.Bush, 0.020f, 0.8f, 1.5f), (OpenClutterKind.FlowerBush, 0.012f, 0.7f, 1.2f), (OpenClutterKind.GorseBush, 0.008f, 0.8f, 1.4f), (OpenClutterKind.Stones, 0.010f, 0.7f, 1.3f), (OpenClutterKind.TallFlowers, 0.018f, 0.8f, 1.35f) };
     private static readonly (OpenClutterKind, float, float, float)[] deep =
-        { (OpenClutterKind.Fern, 0.050f, 0.8f, 1.5f), (OpenClutterKind.Bush, 0.022f, 0.9f, 1.7f), (OpenClutterKind.Mushrooms, 0.012f, 0.8f, 1.6f), (OpenClutterKind.Log, 0.004f, 0.8f, 1.2f), (OpenClutterKind.Stones, 0.008f, 0.8f, 1.5f) };
+        { (OpenClutterKind.Fern, 0.050f, 0.8f, 1.5f), (OpenClutterKind.Bush, 0.022f, 0.9f, 1.7f), (OpenClutterKind.Mushrooms, 0.012f, 0.8f, 1.6f), (OpenClutterKind.Stump, 0.005f, 0.8f, 1.4f), (OpenClutterKind.Log, 0.004f, 0.8f, 1.2f), (OpenClutterKind.Stones, 0.008f, 0.8f, 1.5f) };
     private static readonly (OpenClutterKind, float, float, float)[] highland =
         { (OpenClutterKind.Stones, 0.026f, 0.8f, 1.9f), (OpenClutterKind.GorseBush, 0.022f, 0.7f, 1.3f), (OpenClutterKind.Bush, 0.006f, 0.6f, 1.0f) };
     private static readonly (OpenClutterKind, float, float, float)[] sand =
-        { (OpenClutterKind.DuneGrass, 0.030f, 0.8f, 1.6f), (OpenClutterKind.Agave, 0.007f, 0.8f, 1.5f), (OpenClutterKind.Stones, 0.010f, 0.6f, 1.4f) };
+        { (OpenClutterKind.DuneGrass, 0.034f, 0.8f, 1.6f), (OpenClutterKind.Agave, 0.003f, 0.8f, 1.3f), (OpenClutterKind.Stones, 0.008f, 0.6f, 1.3f), (OpenClutterKind.DryShrub, 0.006f, 0.8f, 1.2f), (OpenClutterKind.Pebbles, 0.012f, 0.8f, 1.5f) };
+    // The strand, within a few metres of the water: what the tide left
+    private static readonly (OpenClutterKind, float, float, float)[] strand =
+        { (OpenClutterKind.Shells, 0.055f, 0.8f, 1.4f), (OpenClutterKind.SeaWrack, 0.026f, 0.8f, 1.5f), (OpenClutterKind.Driftwood, 0.008f, 0.7f, 1.35f), (OpenClutterKind.Pebbles, 0.050f, 0.9f, 1.7f), (OpenClutterKind.Stones, 0.008f, 0.6f, 1.2f) };
+    // A desert's sand
+    private static readonly (OpenClutterKind, float, float, float)[] desert =
+        { (OpenClutterKind.Cactus, 0.0050f, 0.85f, 1.45f), (OpenClutterKind.BarrelCactus, 0.0090f, 0.7f, 1.35f), (OpenClutterKind.DryShrub, 0.016f, 0.8f, 1.5f), (OpenClutterKind.SandRocks, 0.010f, 0.6f, 1.6f),
+          (OpenClutterKind.Agave, 0.007f, 0.8f, 1.5f), (OpenClutterKind.Bones, 0.0009f, 0.9f, 1.5f), (OpenClutterKind.DuneGrass, 0.008f, 0.7f, 1.2f), (OpenClutterKind.Pebbles, 0.016f, 0.8f, 1.6f) };
     private static readonly (OpenClutterKind, float, float, float)[] snow =
-        { (OpenClutterKind.SnowBush, 0.014f, 0.7f, 1.4f), (OpenClutterKind.SnowStones, 0.018f, 0.7f, 1.8f) };
+        { (OpenClutterKind.SnowBush, 0.012f, 0.7f, 1.4f), (OpenClutterKind.SnowStones, 0.014f, 0.7f, 1.8f), (OpenClutterKind.BerryBush, 0.008f, 0.6f, 1.1f), (OpenClutterKind.FirSapling, 0.012f, 0.7f, 1.35f) };
+    // A road's and a yard's bare earth: small things alone, so it is a road still
+    private static readonly (OpenClutterKind, float, float, float)[] earth =
+        { (OpenClutterKind.Pebbles, 0.055f, 0.7f, 1.5f), (OpenClutterKind.DryTuft, 0.045f, 0.7f, 1.3f) };
 
     // A hillside's, too steep to walk: bushes and ferns everywhere on it, so it is never a bare green ramp
     private static readonly (OpenClutterKind, float, float, float)[] slope =
@@ -50,9 +62,10 @@ internal static class OpenClutter
 
     /// <summary>
     /// The undergrowth of a chunk at its finest level; none at a thinned one. With <paramref name="cave"/>, which says
-    /// of what kind the cave a place under rock lies in is, what stands and hangs in its caves too.
+    /// of what kind the cave a place under rock lies in is, what stands and hangs in its caves too; with
+    /// <paramref name="dry"/>, which says whether a place's sand is a desert's, its cacti and bones.
     /// </summary>
-    public static List<OpenClutterPiece> Of(BakedChunk chunk, Func<Vector3, CaveKind>? cave = null)
+    public static List<OpenClutterPiece> Of(BakedChunk chunk, Func<Vector3, CaveKind>? cave = null, Func<Vector3, bool>? dry = null)
     {
         var pieces = new List<OpenClutterPiece>();
         if (chunk.Level != 0) return pieces;
@@ -67,6 +80,7 @@ internal static class OpenClutter
         }
         if (wound == 0f) wound = 1f;
         var under = CaveCells.Of(chunk, wound);
+        bool? desertHere = null;
         for (int t = 0; t < chunk.GroundTriangles; t++)
         {
             var cover = chunk.Covers[chunk.Indices[t * 3]];
@@ -103,17 +117,25 @@ internal static class OpenClutter
                 OpenCover.Highland => highland,
                 OpenCover.Sand => sand,
                 OpenCover.Snow => snow,
+                OpenCover.Path => earth,
                 _ => null
             };
             if (table == null) continue;
             int water = Shore(chunk, at);
             if (water > 0) continue;                        // under it
-            if (water == 0 && cover is not (OpenCover.Snow or OpenCover.Sand))
+            if (water < 0 && table == sand)
+            {
+                // (asked once a chunk: an area's border runs along no dune)
+                if (Shore(chunk, at, StrandCells, sea: true) == 0) table = strand;
+                else if (desertHere ??= dry?.Invoke(at) ?? false) table = desert;
+            }
+            else if (water == 0 && table == sand && Shore(chunk, at, sea: true) == 0) table = strand;
+            if (water == 0 && cover is not (OpenCover.Snow or OpenCover.Sand or OpenCover.Path))
             {
                 if (roll < 0.16f) pieces.Add(new OpenClutterPiece(at - new Vector3(0, 0.05f, 0), OpenClutterKind.Reeds, yaw, 0.7f + 0.6f * share));
                 continue;
             }
-            float drift = Drift(at.X, at.Z, Thicket, 0x33u), much = (steep ? 0.45f : 0.06f) + 1.5f * Math.Clamp((drift - 0.56f) / 0.2f, 0f, 1f), sum = 0f;
+            float drift = Drift(at.X, at.Z, Thicket, 0x33u), much = (steep ? 0.45f : cover is OpenCover.Sand or OpenCover.Snow or OpenCover.Path ? 0.32f : 0.06f) + 1.5f * Math.Clamp((drift - 0.56f) / 0.2f, 0f, 1f), sum = 0f;
             foreach (var (kind, density, least, most) in table)
             {
                 sum += density * much;
@@ -244,6 +266,13 @@ internal static class OpenClutter
         }
     }
 
+    // The areas whose sand is a desert's, where cacti stand and bones lie; any other's is a beach's or a dune's
+    private static readonly HashSet<string> dryAreas = new() { "asado_desert", "west_province_area_one", "west_province_area_two", "quaking_earth", "cascarrafa", "porto_marinada", "wild_area_dusty_bowl", "armor_potbottom_desert", "terarium_canyon_biome", "terarium_savanna_biome", "terarium_torchlit_labyrinth" };
+
+    /// <summary>Whether the sand of a place is a desert's, by the map's area there.</summary>
+    public static bool IsDry(OpenMap map, Vector3 at) =>
+        map.AreaAt(new OpenPos((int)MathF.Round(at.X * OpenPos.PerMetre), (int)MathF.Round(at.Y * OpenPos.PerMetre), (int)MathF.Round(at.Z * OpenPos.PerMetre)))?.Key is { } key && dryAreas.Contains(key);
+
     /// <summary>How large a piece is drawn at a distance from the eye.</summary>
     public static float Shown(float distance) => distance >= Reach ? 0f : Math.Clamp((Reach - distance) / Fade, 0f, 1f);
 
@@ -253,7 +282,7 @@ internal static class OpenClutter
     /// </summary>
     public static float Aside(in OpenClutterPiece piece, Vector3 eye, Vector3 feet)
     {
-        if (piece.Kind is not (OpenClutterKind.Bush or OpenClutterKind.FlowerBush or OpenClutterKind.GorseBush or OpenClutterKind.SnowBush or OpenClutterKind.Agave or OpenClutterKind.Reeds or OpenClutterKind.Log
+        if (piece.Kind is not (OpenClutterKind.Bush or OpenClutterKind.FlowerBush or OpenClutterKind.GorseBush or OpenClutterKind.SnowBush or OpenClutterKind.Agave or OpenClutterKind.Cactus or OpenClutterKind.BarrelCactus or OpenClutterKind.DryShrub or OpenClutterKind.Bones or OpenClutterKind.BerryBush or OpenClutterKind.FirSapling or OpenClutterKind.TallFlowers or OpenClutterKind.Reeds or OpenClutterKind.Log
             or >= OpenClutterKind.Stalactites and <= OpenClutterKind.Rubble)) return 1f;
         float ax = feet.X - eye.X, az = feet.Z - eye.Z, along = ax * ax + az * az;
         // (past the player's feet, or with the camera straight overhead, it hides nobody)
@@ -280,22 +309,25 @@ internal static class OpenClutter
         return 0.7f * Of(x / wide, z / wide, salt) + 0.3f * Of(x / wide * 2.7f, z / wide * 2.7f, salt + 1u);
     }
 
-    // 1 under water, 0 on the shore just over it, −1 away from any
-    private static int Shore(BakedChunk chunk, Vector3 at)
+    // 1 under water, 0 on the shore just over it, −1 away from any; the sea's alone (it lies at nought in every region) for
+    // what a tide leaves: no lake has starfish
+    private const int StrandCells = 3;
+
+    private static int Shore(BakedChunk chunk, Vector3 at, int reach = 1, bool sea = false)
     {
         float side = OpenMap.ChunkSide / (float)OpenPos.PerMetre, cell = side / BakedChunk.WaterCells;
         int i = Math.Clamp((int)MathF.Floor((at.X - chunk.ChunkX * side) / cell), 0, BakedChunk.WaterCells - 1), k = Math.Clamp((int)MathF.Floor((at.Z - chunk.ChunkZ * side) / cell), 0, BakedChunk.WaterCells - 1);
         int found = -1;
-        for (int dk = -1; dk <= 1; dk++)
-            for (int di = -1; di <= 1; di++)
+        for (int dk = -reach; dk <= reach; dk++)
+            for (int di = -reach; di <= reach; di++)
             {
                 int ci = i + di, ck = k + dk;
                 if (ci < 0 || ck < 0 || ci >= BakedChunk.WaterCells || ck >= BakedChunk.WaterCells) continue;
                 int level = chunk.WaterAt(ci, ck);
-                if (level == BakedChunk.NoWater) continue;
+                if (level == BakedChunk.NoWater || sea && Math.Abs(level) > 50) continue;
                 float over = at.Y - level / (float)OpenPos.PerMetre;
                 if (over < -0.12f) return 1;
-                if (over < 0.55f) found = 0;
+                if (over < (reach > 1 ? 1.4f : 0.55f)) found = 0;
             }
         return found;
     }

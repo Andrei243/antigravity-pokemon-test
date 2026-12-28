@@ -80,6 +80,9 @@ internal static class OpenFigures
     /// <summary>How near the eye a figure is drawn live, and with its outline's shell, in metres.</summary>
     public const float LiveReach = 45f, OutlineReach = 26f;
 
+    /// <summary>How far from the eye someone is drawn in fewer triangles (<see cref="CoarseMesh"/>), and how far off their shadow is, metres.</summary>
+    public const float CoarseReach = 12f, CoarseShadow = 7f;
+
     /// <summary>How near the eye a passer-by is drawn live, in metres: they are the picture's alone and many, so they give way to an impostor sooner than anyone one can speak to.</summary>
     public const float PassingLiveReach = 20f;
 

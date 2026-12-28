@@ -4,6 +4,13 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Trees in the open regions are no longer all alike: Paldea has stone pines, silver olives, cypresses and spreading oaks, Galar birches and copper beeches, Carpathia birch woods and plum trees in blossom, Kitakami scarlet maples and golden ginkgos. Palms stand on the beaches, and pines in the mountains are laden with snow.
+- The deserts, beaches and snowfields of the open regions are full of things to look at: cacti in flower, dry shrubs, red rocks and old bones; shells, starfish and driftwood where the sea left them; little snowy firs and bushes with red berries. Fields of wild flowers colour the meadows into the distance.
+- Every house in Paldea's and Galar's streets has colours of its own, on its walls, its roof and its shutters, and walls are clean and bright.
+- Paldea's Pokémon League is a palace of glass and white stone now, with violet domes ribbed in gold.
+- The Wild Area's rocky ground is natural stone with grass in its cracks, no longer paved like a street.
+- People's ears sit closer to the head and are drawn with their folds.
+- Towns full of people run more smoothly.
 - Toma Lemnaru, Șindrilești's Gym Leader, could use a hand with a board once you have his badge and have heard his tale at the carved gate. Hold the other end, and he'll tell you about the name he is cutting into it.
 - A game begun in Lumiose's new era can Mega Evolve: Zéphyrine gives you a Key Stone at Hotel Z, if you have none. In a game already under way, step into the lobby.
 - Carpathia's wooden north has music of its own: a hill band's fiddle on the roads and in Șindrilești, a deep, watchful song for the old forest, and the sisters' chant at Zugrava's painted monastery.

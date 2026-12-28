@@ -47,7 +47,7 @@ public class OpenClutterTests
         foreach (var kind in Enum.GetValues<OpenClutterKind>())
         {
             var mesh = OpenTreeArt.Clutter(kind, OpenSeasonLook.Default);
-            Assert.InRange(mesh.VertexCount / 3, 20, 400);
+            Assert.InRange(mesh.VertexCount / 3, 20, 620);
             Assert.All(mesh.Vertices, v => Assert.True(float.IsFinite(v.X + v.Y + v.Z) && v.Length() < 4f, $"{kind}: {v}"));
         }
         for (int i = 0; i < OpenTreeArt.Balloons; i++) Assert.All(OpenTreeArt.Balloon(i).Vertices, v => Assert.InRange(v.Y, 0f, 17.5f));
