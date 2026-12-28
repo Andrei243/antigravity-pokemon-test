@@ -72,7 +72,7 @@ public class BattleActorTests
     {
         var stand = MoveDatabase.GetAll().Where(m => m.Kind == MoveKind.Standard && m.Category != MoveCategory.Status && m.Flags.HasFlag(MoveFlags.Contact))
             .Where(m => MoveStaging.WayOf(m, false) is not (ActWay.Strike or ActWay.Leap or ActWay.Burrow)).Select(m => m.Name);
-        Assert.Empty(stand.Where(n => !MoveStaging.Named.ContainsKey(n)));
+        Assert.Empty(stand.Where(n => !MoveStaging.Named.ContainsKey(n) && MoveStaging.StageOf(n)?.Way == null));
     }
 
     /// <summary>The lead is the blow's moment less the effect's own, whatever the ground, and never a long wait.</summary>

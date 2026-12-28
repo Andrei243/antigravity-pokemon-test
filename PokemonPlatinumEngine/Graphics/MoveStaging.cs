@@ -21,7 +21,9 @@ internal enum ActWay
     /// <summary>Something comes over the land from outside.</summary>
     Call,
     /// <summary>A pose on the spot.</summary>
-    Self
+    Self,
+    /// <summary>Stands its ground and reaches the foe over the land: a vine, a tentacle, a tongue (IP5).</summary>
+    Lash
 }
 
 /// <summary>What a <see cref="ActWay.Call"/> brings over the land.</summary>
@@ -47,7 +49,9 @@ internal enum Thrown
     /// <summary>Splinters of ice.</summary>
     Ice,
     /// <summary>Seeds that burst and leave their husks.</summary>
-    Seeds
+    Seeds,
+    /// <summary>Blades of rock driven up out of the ground round the foe, which stand there (IP5).</summary>
+    Spikes
 }
 
 /// <summary>
@@ -57,7 +61,7 @@ internal enum Thrown
 /// <see cref="Named"/>; nothing else changes. <b>The times are worked out from data alone</b> (the line's length and the
 /// two heights), never from a model or a frame, since the battle's lines wait by them. GPU-free.
 /// </summary>
-internal static class MoveStaging
+internal static partial class MoveStaging
 {
     /// <summary>Moves whose way their data doesn't say.</summary>
     public static readonly IReadOnlyDictionary<string, ActWay> Named = Table(
@@ -104,6 +108,7 @@ internal static class MoveStaging
         if (onSelf || move.Category == MoveCategory.Status) return ActWay.Self;
         // A Max Move and a Z-Move have their set pieces until IP10 stages them: whoever uses one stands its ground
         if (move.Kind != MoveKind.Standard) return ActWay.Shoot;
+        if (StageOf(move.Name) is { Way: { } staged }) return staged;
         if (Named.TryGetValue(move.Name, out var way)) return way;
         if (Throws.ContainsKey(move.Name)) return ActWay.Throw;
         if (move.Flags.HasFlag(MoveFlags.Contact)) return ActWay.Strike;
@@ -111,8 +116,8 @@ internal static class MoveStaging
         return move.Category == MoveCategory.Physical || move.Flags.HasFlag(MoveFlags.Ballistic) ? ActWay.Throw : ActWay.Shoot;
     }
 
-    public static CalledUp CallOf(string move) => Calls.TryGetValue(move, out var call) ? call : CalledUp.Burst;
-    public static Thrown ThrownBy(string move) => Throws.TryGetValue(move, out var thrown) ? thrown : Thrown.Nothing;
+    public static CalledUp CallOf(string move) => StageOf(move) is { Call: { } staged } ? staged : Calls.TryGetValue(move, out var call) ? call : CalledUp.Burst;
+    public static Thrown ThrownBy(string move) => StageOf(move) is { Thrown: { } staged } ? staged : Throws.TryGetValue(move, out var thrown) ? thrown : Thrown.Nothing;
 
     // ------------------------------------------------------------------ when
 
@@ -131,7 +136,8 @@ internal static class MoveStaging
         // (the ground between the two bodies, by what bodies of such heights commonly take up)
         float ground = MathF.Max(1f, length - 0.4f * (own + foe));
         float seconds = Math.Clamp(ground / PaceOf(own), ShortestRun, LongestRun);
-        return Quick.Contains(move) ? MathF.Min(seconds, QuickRun) : seconds;
+        // (one that comes first is there at once, but nobody is quicker over the ground than the eye goes with)
+        return Quick.Contains(move) ? MathF.Min(seconds, MathF.Max(QuickRun, ground * 0.062f)) : seconds;
     }
 
     /// <summary>How long after it sets off a move's blow lands, seconds: what its line's damage, sounds and words wait for.</summary>
@@ -141,7 +147,8 @@ internal static class MoveStaging
         ActWay.Leap => Crouch + 0.62f + 0.02f * length,
         ActWay.Burrow => Dig + 0.4f + 0.045f * length,
         ActWay.Shoot => 0.6f,
-        ActWay.Throw => ThrownBy(move) == Thrown.Stones ? 1.0f : 0.75f,
+        ActWay.Throw => ThrownBy(move) == Thrown.Stones && StageOf(move) is not { Things: > 0 } ? 1.0f : 0.75f,
+        ActWay.Lash => 0.66f,
         ActWay.Call => CallOf(move) switch { CalledUp.Wave => 1.25f, CalledUp.Wind => 0.95f, CalledUp.Tremor => 0.62f, _ => 0.6f },
         _ => Battle.BattleAnimator.ImpactTime
     };

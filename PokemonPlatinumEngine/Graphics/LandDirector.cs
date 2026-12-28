@@ -110,7 +110,7 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
             {
                 (shotOf, shotCue) = (null, null);
                 Current = Wanted = goes;
-                (begun, Kind, Subject, lastCue) = (true, act.Way == ActWay.Call ? ShotKind.Wide : ShotKind.Chase, LandSubject.Act, cue);
+                (begun, Kind, Subject, lastCue) = (true, act.Way is ActWay.Call or ActWay.Lash ? ShotKind.Wide : ShotKind.Chase, LandSubject.Act, cue);
                 return Current;
             }
             // Whoever stands its ground is seen setting itself before anything leaves it
@@ -173,16 +173,16 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
     private BattleShot? WithTheAct(BodyAct act, in LandMoment m)
     {
         if (act.Way is ActWay.Shoot or ActWay.Throw or ActWay.Self || act.Way == ActWay.Call && act.Call == CalledUp.Burst) return null;
-        if (m.Anim.Time > act.Blow + 0.75f) return null;
+        if (m.Anim.Time > act.LastBlow + act.Holds + 0.75f) return null;
         if (with is not { } on || !ReferenceEquals(on.Act, act)) with = on = Settle(act, m);
         if (on.Side == 0) return null;
-        return act.Way == ActWay.Call ? on.Wide : Beside(act, m, m.Anim.Time, on.Side).Shot;
+        return act.Way is ActWay.Call or ActWay.Lash ? on.Wide : Beside(act, m, m.Anim.Time, on.Side).Shot;
     }
 
     private (BodyAct, int, BattleShot) Settle(BodyAct act, in LandMoment m)
     {
         Asked++;
-        if (act.Way == ActWay.Call)
+        if (act.Way is ActWay.Call or ActWay.Lash)
         {
             // (from the side that has room, as the finder said)
             var wide = BattleShots.SideAt(place, ground, m.OwnTall, m.FoeTall);
@@ -211,7 +211,7 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
         double mine = m.Places.Height(act.Side, 0), theirs = m.Places.Height(own ? BattleSide.Enemy : BattleSide.Player, 0);
         var (along, up, share) = m.Actor!.Progress(act, time);
         // After the blow the picture stays where it landed while its user goes home
-        if (share >= 1f) (along, up) = m.Actor.Progress(act, act.Blow) is var there ? (there.Along, there.Up * Math.Max(0f, 1f - (time - act.Blow) * 3f)) : default;
+        if (share >= 1f) (along, up) = m.Actor.Progress(act, act.Blow) is var there ? (there.Along, there.Up * Math.Max(0f, 1f - (time - act.LastBlow) * 3f)) : default;
         else if (act.Way == ActWay.Burrow) along = act.Contact * BattleActor.Smooth(act.Under ? 0f : 0.35f, 1f, share);
         double k = Math.Min(1, share), near = BattleActor.Smooth(0.45f, 1f, (float)k);
         double meets = along + (place.Length - along) * 0.5;
@@ -220,7 +220,7 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
         // (as wide a picture as the two take up at the end, as tall a one as whoever is in it)
         double high = Math.Max(1.4, Math.Max(mine * 2.4, (Math.Max(mine, theirs) * 1.55 + 0.5) * near)) + up * 0.75;
         // (room to spare, and wider again as its user goes home out of the middle of it)
-        high = Math.Max(high, both * 0.72 * near) * 1.22 * (1 + 0.35 * BattleActor.Smooth(0.15f, 0.75f, time - act.Blow));
+        high = Math.Max(high, both * 0.72 * near) * 1.22 * (1 + 0.35 * BattleActor.Smooth(0.15f, 0.75f, time - act.LastBlow - act.Holds));
         double far = Math.Max(BattleShots.Nearest, high / (2 * Math.Tan(BattleShots.SideLens * Math.PI / 360)));
         double behind = 0.95 - 0.7 * near, lift = 0.2 + 0.08 * Math.Clamp(1.2 - mine, 0, 1);
         var focus = On(from + way * at, place) + new OpenVec(0, (mine * (1 - near) + Math.Max(mine, theirs) * near) * 0.45 + up * 0.5 - high * 0.1, 0);

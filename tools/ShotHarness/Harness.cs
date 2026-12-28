@@ -155,7 +155,7 @@ partial class Harness
 
     // Advances the game by some seconds, drawing only every sixth frame: the battle's effects and camera are functions
     // of time, so the frames in between only cost time under software rendering
-    void Skip(double seconds)
+    void Skip(double seconds, bool draws = true)
     {
         int n = Math.Max(1, (int)Math.Round(seconds * 60.0));
         for (int i = 0; i < n; i++)
@@ -164,7 +164,7 @@ partial class Harness
             FrameClock.Fixed = ++tick / 60.0;
             engine.Update(1f / 60f);
             // (every frame while a film is being made: Modes/Film.cs)
-            if (Filming || i % 6 == 5 || i == n - 1) engine.Draw();
+            if (Filming || draws && (i % 6 == 5 || i == n - 1)) engine.Draw();
             if (Filming) FilmFrame();
         }
     }

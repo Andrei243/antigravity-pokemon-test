@@ -107,8 +107,9 @@ public partial class GameEngine
             var user = anim[move.From.Side, move.From.Slot];
             GoneWay? away = (user.Away || user.BackAge is >= 0f and < 0.1f) && user.AwayMove == move.Move ? BodyMotions.WayOf(user.AwayMove) : null;
             static float Tall(Pokemon p) => (float)BattleAsk.InField(p.Height * p.Scale);
-            return on.Actor.Begin(move, anim.Time, Tall(anim[BattleSide.Player, 0].Shown ?? battle.PlayerPokemon), Tall(anim[BattleSide.Enemy, 0].Shown ?? battle.EnemyPokemon), away,
-                anim[move.To.Side, move.To.Slot].BehindDoll);
+            float lead = on.Actor.Begin(move, anim.Time, Tall(anim[BattleSide.Player, 0].Shown ?? battle.PlayerPokemon), Tall(anim[BattleSide.Enemy, 0].Shown ?? battle.EnemyPokemon), away,
+                anim[move.To.Side, move.To.Slot].BehindDoll, battle.BlowsLanding);
+            return new MoveLeadTime(lead, battle.BlowsLanding > 1 ? on.Actor.LastBegun?.Between ?? 0f : 0f);
         };
     }
 
