@@ -37,7 +37,7 @@ script Shepherd
   setflag FLAG_CARPATHIA_ROUTE_10_MILK
   end
 label Given
-  say "On a clear evening the capital lights its lamps from the arch outwards. The lambs watch it. I think they count them."
+  say "On a clear evening you can see the toll gate's fires from here. The lambs watch them. I think they count them."
   end
 
 
