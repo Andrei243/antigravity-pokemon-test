@@ -47,7 +47,7 @@ public class MoveStagesBatch3Tests
         foreach (var move in MoveDatabase.GetAll())
             if (MoveStaging.StageOf(move.Name) is { } stage && (stage.Rolls || stage.Whirls || stage.Toss > 0f || stage.Lifts > 0f || stage.Keeps > 0f))
             {
-                Assert.True(MoveStaging.WayOf(move, false) == ActWay.Strike, move.Name);
+                Assert.True(MoveStaging.WayOf(move, false) == ActWay.Strike || stage is { Way: ActWay.Shoot, Whirls: true, Toss: 0f, Lifts: 0f, Rolls: false }, move.Name);
                 Assert.True(stage.Toss <= 0f || stage.Lifts > 0f && stage.Blows == 1, move.Name);
                 Assert.InRange(stage.Toss, 0f, 1.2f);
                 Assert.InRange(stage.Lifts, 0f, 3.5f);

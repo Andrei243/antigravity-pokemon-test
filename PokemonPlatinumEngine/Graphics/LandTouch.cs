@@ -321,7 +321,7 @@ internal sealed class LandTouch
                     var hit = foeHome + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide + (act.Lands ? default : across * (1.2f + foe.HalfWidth));
                     // The stones come down out of the air over the foe; what is thrown crosses from the hand to it
                     var from = falls && !each ? hit - toward * 2.4f + Vector3.UnitY * (6f + 1.5f * Rand(seed, i, 5)) : home + toward * me.Reach * 0.6f + Vector3.UnitY * me.Tall * 0.7f;
-                    Throw(act.Thrown switch { Thrown.Spikes => 8, Thrown.Ice => 4, Thrown.Seeds => 5, Thrown.Apple => LandSolids.Apple, Thrown.Pins => LandSolids.Pin, _ => i % 3 }, from, hit, new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * 0.5f + toward * 0.4f, when, falls && !each ? 0.5f : 0.38f, size, seed + 200 + i);
+                    Throw(act.Thrown switch { Thrown.Spikes => 8, Thrown.Ice => 4, Thrown.Seeds => 5, Thrown.Apple => LandSolids.Apple, Thrown.Pins => LandSolids.Pin, Thrown.Stones when act.Type == PokemonType.Fire => LandSolids.Lava, _ => i % 3 }, from, hit, new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * 0.5f + toward * 0.4f, when, falls && !each ? 0.5f : 0.38f, size, seed + 200 + i);
                     Thud(hit, when, 0.5f * size + 0.15f, seed + 30 + i, 5);
                     if (stones) Lay(LandMarkKind.Furrow, hit, 0.45f * size + 0.1f, a, when);
                 }
@@ -627,7 +627,7 @@ internal sealed class LandTouch
         // The way the land falls there
         const float d = 0.5f;
         var fall = new Vector3(frame.Height(s.Hit.X - d, s.Hit.Z) - frame.Height(s.Hit.X + d, s.Hit.Z), 0f, frame.Height(s.Hit.X, s.Hit.Z - d) - frame.Height(s.Hit.X, s.Hit.Z + d));
-        bool rolls = s.Shape is < 3 or LandSolids.Apple;
+        bool rolls = s.Shape is < 3 or LandSolids.Apple or LandSolids.Lava;
         var lies = s.Hit + (rolls ? s.Roll + fall * 2.2f : s.Roll * 0.4f) * roll;
         if (ground(lies.X, lies.Z) == LandGround.Water)
             // Into the water, and gone

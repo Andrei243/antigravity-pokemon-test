@@ -106,8 +106,17 @@ internal sealed record LandStage
     /// <summary>Goes to its foe rolled up, turning over and over (IP7).</summary>
     public bool Rolls { get; init; }
 
-    /// <summary>Goes to its foe spinning about itself like a top (IP7).</summary>
+    /// <summary>Goes to its foe spinning about itself like a top, or turns twice where it stands before it shoots (IP7).</summary>
     public bool Whirls { get; init; }
+
+    /// <summary>A shape of its recipe that its user's own body stands for here beside those of its limb (<see cref="LandBlows.StandsFor"/>): the stage's paper jaws of a bite (IP7).</summary>
+    public FxShape? Own { get; init; }
+
+    /// <summary>What breaks out of its user, passes between the two or lies over them both is seen from the side, the whole line of it (IP7).</summary>
+    public bool Wide { get; init; }
+
+    /// <summary>What a move cast on its foe's side has about its own user on the stage lies about the foe here (IP7).</summary>
+    public bool AtFoe { get; init; }
 
     /// <summary>How high its foe is thrown by it, metres (IP7).</summary>
     public float Lifts { get; init; }

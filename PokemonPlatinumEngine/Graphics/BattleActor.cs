@@ -165,12 +165,12 @@ internal sealed class BattleActor
         return blow != null && time >= blow.At && time < blow.Last + GiveWay ? blow : null;
     }
 
-    /// <summary>The move being played now or about to be, of either side, but for a pose on the spot: what the camera goes with.</summary>
+    /// <summary>The move being played now or about to be, of either side, but for a pose on the spot that is its user's alone: what the camera goes with.</summary>
     public BodyAct? Staged(float time)
     {
         BodyAct? found = null;
         foreach (var act in acts)
-            if (act is { Way: not ActWay.Self } && time < act.Home && (found == null || act.Blow > found.Blow)) found = act;
+            if (act is { Way: not ActWay.Self } or { Stage.Wide: true } && time < act.Home && (found == null || act.Blow > found.Blow)) found = act;
         return found;
     }
 
@@ -471,6 +471,8 @@ internal sealed class BattleActor
                 body.Crouch = 0.6f * aim;
                 body.Brace = Smooth(blow - 0.25f, blow - 0.05f, t) * (1f - Smooth(blow + 0.4f, blow + 0.7f, t));
                 body.Pitch = -0.07f * push;
+                // (a dance is danced before anything leaves it)
+                if (act.Stage is { Whirls: true }) body.Spin = MathF.Tau * 2f * Smooth(0.02f, blow - 0.12f, t);
                 if (since > 0.5f && push > 0.02f)
                 {
                     body.Moving = MathF.Min(1f, push * 5f);

@@ -18,8 +18,8 @@ internal static class LandSolids
     /// <summary>How many shapes there are: three stones, a clod, a splinter of ice, a husk, a clod of snow and one of sand, and a blade of rock that stands in the ground.</summary>
     public const int Shapes = 22;
 
-    /// <summary>An apple as large as a boulder and a pin (plan 50 · IP7).</summary>
-    public const int Apple = 20, Pin = 21;
+    /// <summary>A stone out of a fire mountain, an apple as large as a boulder and a pin (plan 50 · IP7).</summary>
+    public const int Lava = 19, Apple = 20, Pin = 21;
 
     public static void Draw(RenderContext context, List<LandSolid> things, CharacterPass pass)
     {
@@ -79,6 +79,35 @@ internal static class LandSolids
             }
             return b.Upload("battle on the land");
         }
+        // Round, drawn in at the top and a little at the bottom, paler where the sun hasn't reached, with its stalk
+        Mesh Fruit(Color c, Color pale)
+        {
+            var b = new MeshBuilder();
+            const int n = 14, m = 9;
+            Vector3 P(int i, int j)
+            {
+                float a = i % n * MathF.Tau / n, e = j / (float)m * MathF.PI, r = 0.5f * (1f - 0.42f * MathF.Pow(MathF.Max(0f, -MathF.Cos(e)), 7f) - 0.2f * MathF.Pow(MathF.Max(0f, MathF.Cos(e)), 7f));
+                return new Vector3(MathF.Cos(a) * MathF.Sin(e) * 0.52f, -MathF.Cos(e) * r * 0.94f, MathF.Sin(a) * MathF.Sin(e) * 0.52f);
+            }
+            for (int j = 0; j < m; j++)
+                for (int i = 0; i < n; i++)
+                {
+                    Vector3 p = P(i, j), q = P(i + 1, j), s = P(i + 1, j + 1), t = P(i, j + 1);
+                    var shade = Fx.Mix(c, pale, j is 0 or m - 1 ? 0.55f : i % 7 == 3 ? 0.18f : 0f);
+                    // (its normals are the ball's, so that it looks round)
+                    b.Tri(p, q, s, default, default, default, shade, p + q + s);
+                    b.Tri(p, s, t, default, default, default, shade, p + s + t);
+                }
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 S(int k, float y, float r) => new(MathF.Cos(k * MathF.PI / 2f) * r + (y - 0.25f) * 0.25f, y, MathF.Sin(k * MathF.PI / 2f) * r);
+                Vector3 p = S(i, 0.25f, 0.03f), q = S(i + 1, 0.25f, 0.03f), s = S(i + 1, 0.64f, 0.045f), t = S(i, 0.64f, 0.045f);
+                var side = new Vector3(MathF.Cos((i + 0.5f) * MathF.PI / 2f), 0f, MathF.Sin((i + 0.5f) * MathF.PI / 2f));
+                b.Tri(p, q, s, default, default, default, new Color(92, 62, 36, 255), side);
+                b.Tri(p, s, t, default, default, default, new Color(92, 62, 36, 255), side);
+            }
+            return b.Upload("battle on the land");
+        }
         shapes = new[]
         {
             Stone(1, new Color(146, 134, 118, 255)), Stone(2, new Color(126, 116, 104, 255)), Stone(3, new Color(160, 146, 124, 255)),
@@ -87,7 +116,8 @@ internal static class LandSolids
         };
         // (a batch's own have places of their own, and nobody asks for those between)
         Array.Resize(ref shapes, Shapes);
-        shapes[Apple] = Stone(10, new Color(206, 52, 44, 255), 0.92f, 0.07f);
+        shapes[Lava] = Stone(9, new Color(224, 84, 34, 255));
+        shapes[Apple] = Fruit(new Color(206, 46, 40, 255), new Color(236, 150, 70, 255));
         shapes[Pin] = Stone(11, new Color(226, 244, 172, 255), 5.5f, 0.1f);
         lit = RenderContext.MaterialFor(context.Shaders.World, SceneTextures.White);
         depth = RenderContext.MaterialFor(context.Shaders.Depth, SceneTextures.White);

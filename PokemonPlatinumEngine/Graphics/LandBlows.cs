@@ -17,7 +17,7 @@ namespace PokemonPlatinumEngine.Graphics;
 internal static class LandBlows
 {
     /// <summary>Whether a shape of a recipe is the stage's picture of the very limb that strikes here.</summary>
-    public static bool StandsFor(BodyAct act, FxShape shape) => act.Way switch
+    public static bool StandsFor(BodyAct act, FxShape shape) => act.Stage?.Own == shape || act.Way switch
     {
         ActWay.Leap => shape is FxShape.Foot || act.Limb is LandBlow.Punch or LandBlow.Slam && shape is FxShape.Fist or FxShape.Palm,
         ActWay.Strike => act.Limb switch
@@ -146,11 +146,12 @@ internal static class LandBlows
         for (int i = 0; i < 84; i++)
         {
             float u = (i % 14 + 0.5f) / 14f, a = i * 1.047f + t * (11f - 4f * u) + u * 4f, wide = (0.35f + 1.5f * u * u + 0.35f * u) * (0.9f + 0.2f * Fx.Rand(act.Seed, i, 91));
+            if (pool) wide = (0.45f + 0.3f * u) * places.Height(foe, 0) + places.HalfWidth(foe, 0) * 0.4f;
             // (its foot drags behind its head)
             var middle = foot + Vector3.UnitY * tall * u + new Vector3(MathF.Sin(t * 5f + u * 3f), 0f, MathF.Cos(t * 4.3f + u * 3f)) * 0.16f * u;
             var at = middle + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide;
             var along = new Vector3(-MathF.Sin(a), 0.12f, MathF.Cos(a));
-            fx.Streak(FxShape.Smoke, at, along, 0.17f + 0.2f * u, 3.4f, Fx.Fade(Fx.Mix(col.Light, col.Main, Fx.Rand(act.Seed, i, 92)), 0.34f * share), FxBlend.Alpha, depth: true);
+            fx.Streak(FxShape.Smoke, at, along, 0.17f + 0.2f * u, 3.4f, Fx.Fade(Fx.Mix(col.Light, col.Main, Fx.Rand(act.Seed, i, 92)), (pool ? 0.6f : 0.34f) * share), FxBlend.Alpha, depth: true);
             if (pool && i % 4 == 0) fx.Sprite(FxShape.Drop, at + Vector3.UnitY * 0.1f, 0.09f, Fx.Fade(col.Light, 0.9f * share), FxBlend.Alpha, depth: true);
             else if (i % 4 == 0) fx.Sprite(act.Type == PokemonType.Fire ? FxShape.Ember : FxShape.Leaf, at + Vector3.UnitY * 0.1f, 0.1f, Fx.Fade(act.Type == PokemonType.Fire ? col.Light : new Color(118, 156, 74, 255), 0.9f * share), FxBlend.Alpha, a * 2f, depth: true);
         }
