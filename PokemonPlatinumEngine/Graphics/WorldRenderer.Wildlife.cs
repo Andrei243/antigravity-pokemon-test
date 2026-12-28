@@ -46,12 +46,13 @@ public sealed partial class WorldRenderer
         GatherTravel(map, moment);
         FindLamps(map);
         if (FieldWildlife.IsNight(hour)) FieldWildlife.Moths(moment, lampPosts, wild);
-        if (player == null || GrownField) return;
+        if (player == null) return;
         critters.Gather(moment, regionId, about, wild);
         FieldCritters.Floaters(moment, regionId, about, wild);
         FindBeacons(map);
         FieldCritters.Perched(moment, regionId, ridges, about);
-        foreach (var c in about) pokemon.Add((c.At, c.Species, c.Facing, c.Frame, c.Moving, 1f, false, float.IsNaN(c.Floor) ? c.At.Y : c.Floor, null));
+        // (at a grown region's scale where its people are grown, as the map's own Pokémon are)
+        foreach (var c in about) pokemon.Add((c.At, GrownField ? FieldSprites.GrownName(c.Species) : c.Species, c.Facing, c.Frame, c.Moving, 1f, false, float.IsNaN(c.Floor) ? c.At.Y : c.Floor, null));
     }
 
     private readonly List<Garlands.Garland> garlands = new();
@@ -456,7 +457,7 @@ public sealed partial class WorldRenderer
         foreach (var p in map.Props) if (p.Type == PropType.LampPost) lampPosts.Add((p.X + 0.5f, p.Y + 0.5f));
         foreach (var light in StreetLights.In(map, new TileWindow(0, 0, map.Width, map.Height))) lampPosts.Add((light.X + 0.5f + light.Aside, light.Y + 0.5f));
         garlands.Clear();
-        if (!map.IsIndoors && !map.IsCave && !GrownField) garlands.AddRange(Garlands.Between(map, lampPosts));
+        if (!map.IsIndoors && !map.IsCave) garlands.AddRange(Garlands.Between(map, lampPosts));
     }
 
     private Map? mouthsOf;

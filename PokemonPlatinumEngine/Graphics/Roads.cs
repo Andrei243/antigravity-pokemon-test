@@ -53,7 +53,7 @@ internal static class Roads
     public static (float X, float Z)? Tuft(Map map, int x, int y)
     {
         if (HasTurf(map, x, y)) { var (tx, ty, _) = TurfOf(x, y); return (x + (16 + tx) / (float)T, y + (18 + ty) / (float)T); }
-        if (Way(map, x, y) is not { } way || Rand(x, y, 1617) > 0.5f) return null;
+        if (Way(map, x, y) is not { } way || Rand(x, y, 1617) > 0.5f || Cold(map, x, y)) return null;
         int along = (way.Down ? y : x) * T + 6 + (int)(Rand(x, y, 1618) * 20f);
         if (Strip(along, way.Middle) < 2.6f) return null;
         float line = way.Middle + (SoftCanvas.Noise(along / 74f, way.Middle * 1.7f, 1611) - 0.5f) * 12f / T;
@@ -66,8 +66,17 @@ internal static class Roads
     {
         if (Rand(x, y, 1621) >= 0.045f) return false;
         var (ax, ay) = Beyond.Nearest(map, x, y);
-        return map.AreaAt(ax, ay)?.IsTown != true && Wide(map, x, y, 2);
+        return map.AreaAt(ax, ay) is not ({ IsTown: true } or { Snowbound: true }) && Wide(map, x, y, 2);
     }
+
+    // Whether a tile lies in snow country: what lies between its road's ruts is snow, and nothing green stands in it
+    private static bool Cold(Map map, int x, int y)
+    {
+        var (ax, ay) = Beyond.Nearest(map, x, y);
+        return map.AreaAt(ax, ay)?.Snowbound == true;
+    }
+
+    private static readonly Color SnowBrow = new(232, 240, 250, 255), SnowLie = new(214, 224, 242, 255), SnowFoot = new(178, 190, 218, 255);
 
     // How far off its tile's middle a patch of turf lies, and how large it is, in texels
     private static (int X, int Y, float Radius) TurfOf(int x, int y) => ((int)((Rand(x, y, 1623) - 0.5f) * 14f), (int)((Rand(x, y, 1624) - 0.5f) * 14f), 9f + 8f * Rand(x, y, 1622));
@@ -109,6 +118,7 @@ internal static class Roads
         // Two ruts a cart's width apart, never quite straight, that fade and come again, with grass here and there between them
         void Ruts(int tx, int ty, bool down, float middle)
         {
+            bool cold = Cold(map, tx + originX, ty + originY);
             for (int i = 0; i < T; i++)
             {
                 int along = (down ? ty + originY : tx + originX) * T + i;
@@ -135,7 +145,7 @@ internal static class Roads
                     if (across < 0 || across / T != (down ? tx : ty) || MathF.Abs(k) > half) continue;
                     int x = down ? across : tx * T + i, y = down ? ty * T + i : across;
                     bool foot = down ? Strip(along + 1, middle) < MathF.Abs(k) || Strip(along + 2, middle) < MathF.Abs(k) : k + 2 > half, brow = down ? Strip(along - 1, middle) < MathF.Abs(k) : k - 1 < -half;
-                    Set(x, y, foot ? season.Tufts[0] : brow ? season.GrassLight : season.Grass);
+                    Set(x, y, cold ? foot ? SnowFoot : brow ? SnowBrow : SnowLie : foot ? season.Tufts[0] : brow ? season.GrassLight : season.Grass);
                 }
             }
         }

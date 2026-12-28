@@ -1009,6 +1009,7 @@ internal sealed partial class MapScene
 
     private void AddTrees(MeshBatches batches)
     {
+        string region = RegionId;
         // From the south, nearest the camera, to the north: each row then hides the one behind it before that
         // row is shaded, which in a forest saves most of the work
         for (int ty = forest.Bottom - 1; ty >= forest.Y; ty--)
@@ -1032,8 +1033,10 @@ internal sealed partial class MapScene
                 // (a small map's few trees are all its own kind, and so are a grove's)
                 bool pine = StyleOfTree(tx, ty) == TreeStyle.Pine;
                 var kind = !Map.IsStreamed || grove != Grove.None || snowbound ? pine ? WoodKind.Conifer : WoodKind.Broad
-                    : Woods.KindAt(tx, ty, pine, deep, deep && Wooded(tx, ty - 2) && Wooded(tx, ty - 3));
+                    : Woods.KindAt(tx, ty, pine, deep, deep && Wooded(tx, ty - 2) && Wooded(tx, ty - 3), Flora.ClimateOf(region, area, () => BySand(tx, ty)));
                 if (kind == WoodKind.Conifer) TreeModels.Pine(batches, cx, cz, tx, ty, size, y0: Y(cx, cz), snow: snowbound, season: Palette);
+                else if (kind == WoodKind.Palm) TreeModels.Palm(batches, cx, cz, tx, ty, size, Y(cx, cz), Palette);
+                else if (kind == WoodKind.Clipped) TreeModels.Clipped(batches, tx + 0.5f, ty + 0.5f, (int)(HouseLooks.Hash(area!.Key) % 3), tx, ty, 1f, Y(tx + 0.5f, ty + 0.5f), Palette);
                 else if (kind == WoodKind.Broad) TreeModels.Round(batches, cx, cz, tx, ty, size, y0: Y(cx, cz), season: Palette, grove: grove);
                 else
                 {
@@ -1050,6 +1053,24 @@ internal sealed partial class MapScene
             }
         }
         batches.Chunk = 0;
+    }
+
+    // The region this map belongs to: what grows there is its own (Flora)
+    private string RegionId => regionId ??= Data.RegionDatabase.RegionOfMap(Map.Name)?.Id ?? "";
+    private string? regionId;
+
+    // Sand within four tiles, where a tropic's palms stand
+    private bool BySand(int x, int y)
+    {
+        for (int dy = -4; dy <= 4; dy++) for (int dx = -4; dx <= 4; dx++) if (TypeAt(x + dx, y + dy) == TileType.Sand) return true;
+        return false;
+    }
+
+    // Deep water within seven tiles, and no wall or tree in the way of a beach that is one
+    private bool BySea(int x, int y)
+    {
+        for (int d = 1; d <= 7; d++) foreach (var (dx, dy) in new[] { (d, 0), (-d, 0), (0, d), (0, -d) }) if (Map.InBounds(x + dx, y + dy) && Map.IsDeepWater(x + dx, y + dy)) return true;
+        return false;
     }
 
     private bool Wooded(int x, int y) => TypeAt(x, y) is TileType.Tree or TileType.TreeTrunk or null;
@@ -1080,7 +1101,11 @@ internal sealed partial class MapScene
         {
             for (int tx = content.X; tx < content.Right; tx++)
             {
-                if (Map.GetGroundTile(tx, ty) != TileType.TallGrass) continue;
+                if (Map.GetGroundTile(tx, ty) != TileType.TallGrass)
+                {
+                    if (Map.IsStreamed && Map.GetGroundTile(tx, ty) is TileType.Grass or TileType.FlowerGrass) Strays(b, tx, ty, h, normal);
+                    continue;
+                }
                 // It grows in drifts of light and height (style guide, "Livelier land")
                 for (int row = 0; row < 2; row++)
                 {
@@ -1102,6 +1127,28 @@ internal sealed partial class MapScene
                     }
                 }
             }
+        }
+    }
+
+    /// <summary>
+    /// Clumps that have strayed from the tall grass onto the lawn beside it, half as high and the fewer the further off, so that a
+    /// field of it ends as grass ends and not on a ruled line. Nobody is met in them: the tile is lawn.
+    /// </summary>
+    private void Strays(MeshBuilder b, int tx, int ty, float h, Vector3 normal)
+    {
+        bool Tall(int dx, int dy) => TypeAt(tx + dx, ty + dy) == TileType.TallGrass;
+        bool west = Tall(-1, 0), east = Tall(1, 0), north = Tall(0, -1), south = Tall(0, 1);
+        if (!west && !east && !north && !south) return;
+        for (int i = 0; i < 9; i++)
+        {
+            float x = (i % 3 + 0.15f + 0.7f * Rand(tx, ty, 1840 + i)) / 3f, z = (i / 3 + 0.1f + 0.8f * Rand(tx, ty, 1850 + i)) / 3f;
+            float off = MathF.Min(MathF.Min(west ? x : 1f, east ? 1f - x : 1f), MathF.Min(north ? z : 1f, south ? 1f - z : 1f));
+            if (off > 0.62f || Rand(tx, ty, 1860 + i) > 0.95f - off * 1.35f) continue;
+            float tall = h * (0.74f - 0.45f * off) * (0.85f + 0.3f * Rand(tx, ty, 1870 + i)), wide = 0.25f, u = (int)(Rand(tx, ty, 1880 + i) * 4) * 0.25f, light = 0.9f - 0.12f * Rand(tx, ty, 1890 + i);
+            float x0 = tx + MathF.Round((x - wide / 2f) * GroundBaker.ArtTile) / GroundBaker.ArtTile, cz = ty + z, y0 = Y(tx + 0.5f, cz);
+            var foot = new Color((int)(255 * light), (int)(255 * (0.3f + 0.7f * light)), 255, 255);
+            b.Quad(new(x0, y0, cz), new(x0 + wide, y0, cz), new(x0 + wide, y0 + tall, cz), new(x0, y0 + tall, cz),
+                new(u, 1), new(u + 0.25f, 1), new(u + 0.25f, 0), new(u, 0), foot, MeshBuilder.Sway(foot, 0.9f), normal);
         }
     }
 
@@ -1141,17 +1188,31 @@ internal sealed partial class MapScene
         var tufts = batches.For(SceneTextures.LawnTuftIn(Season), MeshPass.Ground);
         var flowers = batches.For(SceneTextures.FlowersIn(Season), MeshPass.Ground);
         const float texel = 1f / GroundBaker.ArtTile;
+        // What grows on the region's own lawns and in its beds (style guide, "Livelier land", "What grows where")
+        var growth = Map.IsStreamed && !Map.IsCave && !Map.IsVoid && !Map.IsUnderwater ? Flora.Of(RegionId) : null;
+        var grown = new List<(Plant What, float X, float Z)>();
+        var plants = batches.For(SceneTextures.Plants, MeshPass.Ground);
         for (int ty = content.Y; ty < content.Bottom; ty++)
         {
             for (int tx = content.X; tx < content.Right; tx++)
             {
                 var t = Map.GetGroundTile(tx, ty);
+                bool planted = false;
+                if (growth != null && t is TileType.Grass or TileType.FlowerGrass && Map.AreaAt(tx, ty)?.Snowbound != true)
+                {
+                    Flora.On(growth!, t, tx, ty, grown);
+                    planted = grown.Count > 0;
+                    foreach (var (what, px, pz) in grown)
+                        TreeModels.Card(plants, tx + px - 0.25f, ty + pz, 0.5f, 0.75f * VS, (int)what / (float)Flora.Kinds, ((int)what + 1) / (float)Flora.Kinds, Y(tx + 0.5f, ty + pz));
+                }
+                if (growth != null && t == TileType.Sand && Flora.OnBeach(RegionId, tx, ty, () => BySea(tx, ty)) is { } left)
+                    TreeModels.Card(plants, tx + 0.1f + 0.3f * Rand(tx, ty, 1792), ty + 0.35f + 0.5f * Rand(tx, ty, 1793), 0.5f, 0.75f * VS, (int)left / (float)Flora.Kinds, ((int)left + 1) / (float)Flora.Kinds, Y(tx + 0.5f, ty + 0.5f), stands: true);
                 // (on the turf that has come through in a road: style guide, "Livelier land", "Roads")
                 if (t == TileType.Path && Map.IsStreamed && !Map.IsCave && !Map.IsVoid && Roads.Tuft(Map, tx, ty) is { } road)
                     TreeModels.Card(tufts, road.X - 0.25f, road.Z, 0.5f, 0.375f * VS, 0f, 1f, Y(road.X, road.Z));
                 if (t == TileType.FlowerGrass)
                 {
-                    for (int i = 0; i < 3; i++)
+                    for (int i = 0; i < 3 && !planted; i++)
                     {
                         float x = tx + (2 + i * 10 + (int)(Rand(tx, ty, 60 + i) * 3)) * texel;
                         float z = ty + 0.25f + Rand(tx, ty, 70 + i) * 0.6f;

@@ -43,7 +43,8 @@ internal sealed class FieldCritters
     }
 
     private static readonly Kin Starly = new("Starly", true, 0xB4A8A2), Wingull = new("Wingull", true, 0xF2F6FC), Pidgey = new("Pidgey", true, 0xDCB284),
-        Hoothoot = new("Hoothoot", true, 0xC09468), Taillow = new("Taillow", true, 0x7488D0), Pidove = new("Pidove", true, 0xB0B4BE);
+        Hoothoot = new("Hoothoot", true, 0xC09468), Taillow = new("Taillow", true, 0x7488D0), Pidove = new("Pidove", true, 0xB0B4BE),
+        Fletchling = new("Fletchling", true, 0xE08A62), Pikipek = new("Pikipek", true, 0x8C94A4);
 
     // Who lives where, region by region: each in its own region's Pokédex
     private static readonly Dictionary<string, Folk> Regions = new(StringComparer.OrdinalIgnoreCase)
@@ -57,7 +58,11 @@ internal sealed class FieldCritters
         ["Hoenn"] = new(new[] { Taillow, new("Zigzagoon") }, new Kin[] { new("Poochyena"), new("Oddish") }, new[] { Taillow }, new[] { Wingull },
             Array.Empty<Kin>(), new Kin[] { new("Lotad") }, new[] { "Magikarp", "Goldeen" }, new[] { "Wailmer", "Tentacool", "Spheal", "Luvdisc" }) { Strays = new Kin[] { new("Skitty"), new("Electrike") }, Floats = ("Swablu", 8f, 18f) },
         ["Unova"] = new(new[] { Pidove, new("Patrat"), Pidove, new("Minccino") }, new Kin[] { new("Purrloin"), new("Patrat") }, new[] { Pidove }, new[] { Wingull },
-            new Kin[] { new("Cubchoo") }, new Kin[] { new("Tympole") }, new[] { "Magikarp", "Basculin" }, new[] { "Ducklett", "Frillish", "Alomomola" }) { Strays = new Kin[] { new("Purrloin"), new("Lillipup") }, Floats = ("Emolga", 8f, 18f) }
+            new Kin[] { new("Cubchoo") }, new Kin[] { new("Tympole") }, new[] { "Magikarp", "Basculin" }, new[] { "Ducklett", "Frillish", "Alomomola" }) { Strays = new Kin[] { new("Purrloin"), new("Lillipup") }, Floats = ("Emolga", 8f, 18f) },
+        ["Kalos"] = new(new[] { Fletchling, new("Bunnelby"), Fletchling, new("Skiddo") }, new Kin[] { Hoothoot, new("Espurr") }, new[] { Fletchling }, new[] { Wingull, new("Dwebble") },
+            new Kin[] { new("Snover"), new("Cubchoo") }, new Kin[] { new("Goomy"), new("Quagsire") }, new[] { "Magikarp", "Goldeen" }, new[] { "Skrelp", "Mantyke", "Staryu", "Luvdisc" }) { Strays = new Kin[] { new("Espurr"), new("Furfrou") }, Floats = ("Flabébé", 8f, 18f) },
+        ["Alola"] = new(new[] { Pikipek, new("Yungoos"), Pikipek, new("Bounsweet") }, new Kin[] { Hoothoot, new("Morelull") }, new[] { Pikipek }, new[] { Wingull, new("Crabrawler"), new("Sandygast") },
+            new Kin[] { new("Snorunt"), new("Vanillite") }, new Kin[] { new("Psyduck") }, new[] { "Magikarp", "Wishiwashi" }, new[] { "Finneon", "Tentacool", "Mareanie", "Luvdisc" }) { Strays = new Kin[] { new("Rockruff"), new("Growlithe") }, Floats = ("Comfey", 8f, 18f) }
     };
 
     // Who stands about in a region's caves, by what the cave is cut into; a kind not named has the plain stone's
@@ -72,7 +77,11 @@ internal sealed class FieldCritters
         ["Hoenn"] = Dwell((CaveKind.Stone, "Makuhita Aron Sableye"), (CaveKind.Earth, "Whismur"), (CaveKind.Crystal, "Solrock Lunatone"), (CaveKind.Ice, "Spheal Snorunt"),
             (CaveKind.Sea, "Corphish Spheal"), (CaveKind.Fire, "Slugma Numel"), (CaveKind.Hall, "Aron Whismur Makuhita"), (CaveKind.Ruin, "Baltoy Sandshrew")),
         ["Unova"] = Dwell((CaveKind.Stone, "Roggenrola Timburr"), (CaveKind.Earth, "Drilbur Roggenrola"), (CaveKind.Crystal, "Joltik Ferroseed"), (CaveKind.Ice, "Cubchoo Vanillite"),
-            (CaveKind.Sea, "Tympole Dwebble"), (CaveKind.Fire, "Roggenrola Dwebble"), (CaveKind.Moss, "Axew Roggenrola"), (CaveKind.Ruin, "Yamask Sandile"))
+            (CaveKind.Sea, "Tympole Dwebble"), (CaveKind.Fire, "Roggenrola Dwebble"), (CaveKind.Moss, "Axew Roggenrola"), (CaveKind.Ruin, "Yamask Sandile")),
+        ["Kalos"] = Dwell((CaveKind.Stone, "Roggenrola Makuhita"), (CaveKind.Earth, "Whismur Geodude"), (CaveKind.Crystal, "Carbink"), (CaveKind.Ice, "Bergmite Cubchoo"),
+            (CaveKind.Sea, "Dwebble"), (CaveKind.Fire, "Solrock Geodude"), (CaveKind.Hall, "Whismur Axew"), (CaveKind.Moss, "Axew Ferroseed"), (CaveKind.Ruin, "Honedge Lunatone")),
+        ["Alola"] = Dwell((CaveKind.Stone, "Roggenrola Sableye"), (CaveKind.Earth, "Diglett Geodude"), (CaveKind.Crystal, "Carbink"), (CaveKind.Ice, "Snorunt"),
+            (CaveKind.Sea, "Psyduck Dewpider"), (CaveKind.Fire, "Cubone Geodude"), (CaveKind.Hall, "Roggenrola Carbink"), (CaveKind.Moss, "Morelull Fomantis"), (CaveKind.Ruin, "Mimikyu Gastly"))
     };
 
     private static Dictionary<CaveKind, Kin[]> Dwell(params (CaveKind Kind, string Species)[] who) =>

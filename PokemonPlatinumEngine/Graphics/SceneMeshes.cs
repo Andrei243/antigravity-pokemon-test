@@ -372,10 +372,11 @@ internal static partial class TreeModels
     /// <paramref name="x"/> is its left edge; <paramref name="u0"/> and <paramref name="u1"/> pick a frame of the texture.
     /// </summary>
     /// <param name="y0">The height of the ground it stands on.</param>
-    public static void Card(MeshBuilder b, float x, float z, float w, float h, float u0, float u1, float y0 = 0f)
+    /// <param name="stands">Whether it is a thing that stands there, which the wind doesn't move.</param>
+    public static void Card(MeshBuilder b, float x, float z, float w, float h, float u0, float u1, float y0 = 0f, bool stands = false)
     {
         var normal = Vector3.Normalize(new Vector3(0, 0.8f, 0.6f));
         b.Quad(new(x, y0, z), new(x + w, y0, z), new(x + w, y0 + h, z), new(x, y0 + h, z), new(u0, 1), new(u1, 1), new(u1, 0), new(u0, 0),
-            Color.White, MeshBuilder.Sway(Color.White, 1f), normal);
+            Color.White, stands ? Color.White : MeshBuilder.Sway(Color.White, 1f), normal);
     }
 }

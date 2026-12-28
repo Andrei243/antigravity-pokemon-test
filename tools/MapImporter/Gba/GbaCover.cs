@@ -299,6 +299,8 @@ public static class GbaCover
             // and rails round the market and along the beach
             ["gTileset_Slateport"] = new (int, int, TerrainCover)[]
             {
+                // (and what lies on Route 109's beach: mats and chairs on the sand)
+                (0x2E0, 0x2F7, TerrainCover.Sand),
                 (0x208, 0x20A, TerrainCover.Paving), (0x210, 0x212, TerrainCover.Paving), (0x216, 0x216, TerrainCover.Paving),
                 (0x218, 0x21A, TerrainCover.Paving), (0x21E, 0x21E, TerrainCover.Paving), (0x232, 0x233, TerrainCover.Paving),
                 (0x23A, 0x23B, TerrainCover.Paving), (0x270, 0x272, TerrainCover.Paving), (0x277, 0x27A, TerrainCover.Paving),
