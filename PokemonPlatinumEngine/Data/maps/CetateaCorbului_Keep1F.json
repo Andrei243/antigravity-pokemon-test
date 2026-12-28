@@ -1,7 +1,7 @@
 {
   "name": "CetateaCorbului_Keep1F",
   "displayName": "The Raven's Keep",
-  "bgmTrack": "carpathia/pescarusa",
+  "bgmTrack": "carpathia/cetatea_corbului",
   "interior": "Lab",
   "trees": "Round",
   "hall": "Keep",

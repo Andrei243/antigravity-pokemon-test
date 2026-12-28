@@ -22,7 +22,7 @@ internal static class StreetLights
     // Towns lit by paper lanterns, by a part of their area's key
     private static readonly string[] Lanterns = { "ecruteak", "violet", "azalea", "blackthorn", "mahogany", "cherrygrove", "fortree", "lavender", "pacifidlog", "celestic", "solaceon", "lacunosa", "fallarbor" };
 
-    private static readonly HashSet<string> Lit = new(StringComparer.OrdinalIgnoreCase) { "Sinnoh", "Kanto", "Johto", "Hoenn", "Unova" };
+    private static readonly HashSet<string> Lit = new(StringComparer.OrdinalIgnoreCase) { "Sinnoh", "Kanto", "Johto", "Hoenn", "Unova", "Kalos", "Alola" };
 
     /// <summary>The lamps on a map's tiles from <paramref name="within"/>, which hands over the tiles its fences and low walls stand on.</summary>
     public static List<Light> In(Map map, TileWindow within, IEnumerable<(int X, int Y)> fenced, IEnumerable<Prop> lampPosts)

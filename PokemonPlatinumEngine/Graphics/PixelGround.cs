@@ -197,6 +197,8 @@ internal static class PixelGround
         }
         bool IsBuilding(int tx, int ty) => MapStructures.IsBuildingTile(map, tx + originX, ty + originY);
         bool open = !cave && !nothing && !icy && !dusty && !map.IsIndoors;
+        // How a region paves its towns: Kalos in fans of setts, Alola in split stone (style guide, "Livelier land", "Paving")
+        var setts = open ? Setts.Of(Data.RegionDatabase.RegionOfMap(map.Name)?.Id) : Setts.Kind.None;
         // A building stands on the ground beside it (style guide, "Livelier land", "No lawn where there is none"): its walls
         // are set a little into its tiles, and lawn showed there as a green line along a house in a paved street
         TileType? FootOf(int tx, int ty)
@@ -543,7 +545,7 @@ internal static class PixelGround
                         paving = beside >= 2;
                     }
                     if (paving) PaintPaving(c, tx * T, ty * T, tx + seedX, ty + seedY, Paved(-1, 0), Paved(1, 0), Paved(0, -1), Paved(0, 1),
-                        open ? PavingLook.Of(map.AreaAt(tx + originX, ty + originY)?.Key) : null);
+                        open ? PavingLook.Of(map.AreaAt(tx + originX, ty + originY)?.Key, setts) : null);
                 }
             }
         // Where rock is broken along its edges the ground beside it goes on, and each terrace is a step lighter
@@ -635,6 +637,7 @@ internal static class PixelGround
     internal static void PaintPaving(PixelCanvas c, int ox, int oy, int seedX, int seedY, bool west, bool east, bool north, bool south, PavingLook? look = null)
     {
         if (look is { Ancient: true }) PaintAncient(c, ox, oy, seedX, seedY);
+        else if (look is { Laid: not Setts.Kind.None }) Setts.Paint(c, ox, oy, seedX, seedY, look.Laid, look.Course);
         else PaintSlabs(c, ox, oy, seedX, seedY, look);
 
         if (!north) { c.Rect(ox, oy, T, 2, Kerb); c.HLine(ox, oy + 2, T, KerbLight); }
@@ -647,7 +650,7 @@ internal static class PixelGround
     /// How a place's paving is laid out (style guide, "Livelier land"): the stone of its courses, one of six muted tones by
     /// the area's key, or the ancient floor of Spear Pillar and the Hall of Origin.
     /// </summary>
-    internal sealed record PavingLook(Color Course, bool Ancient = false)
+    internal sealed record PavingLook(Color Course, bool Ancient = false, Setts.Kind Laid = Setts.Kind.None)
     {
         /// <summary>Every so many tiles a course runs each way.</summary>
         public const int Every = 6;
@@ -659,6 +662,8 @@ internal static class PixelGround
         };
 
         private static readonly PavingLook Old = new(new Color(170, 160, 164, 255), Ancient: true);
+
+        public static PavingLook Of(string? area, Setts.Kind laid) => laid == Setts.Kind.None ? Of(area) : Of(area) with { Laid = laid };
 
         public static PavingLook Of(string? area)
         {

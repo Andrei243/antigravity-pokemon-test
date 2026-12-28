@@ -6,7 +6,7 @@ using Raylib_cs;
 namespace PokemonPlatinumEngine.Graphics;
 
 /// <summary>What a tree of a wood is (style guide, "Livelier land", "Kinds of tree").</summary>
-internal enum WoodKind { Broad, Birch, Poplar, Oak, Conifer, Flowering }
+internal enum WoodKind { Broad, Birch, Poplar, Oak, Conifer, Flowering, Palm, Clipped }
 
 /// <summary>
 /// Which kind of tree stands where: a wood is a broad-leaved or a pine wood by its place, and in it birches, poplars and
@@ -19,8 +19,17 @@ internal static class Woods
     /// <param name="pine">Whether the wood is one of pines.</param>
     /// <param name="deep">Whether trees stand on all four sides of it.</param>
     /// <param name="tall">Whether one that stands higher than its neighbours hides nothing but more of the wood: three rows of trees to the north.</param>
-    public static WoodKind KindAt(int x, int y, bool pine, bool deep, bool tall)
+    /// <param name="climate">What the place's trees are (<see cref="Flora.ClimateOf"/>).</param>
+    public static WoodKind KindAt(int x, int y, bool pine, bool deep, bool tall, Climate climate = Climate.Temperate)
     {
+        if (climate == Climate.Tropic)
+        {
+            // Palms at a wood's edge and by themselves; within, broad crowns with groups of palms among them and a tree in flower
+            float among = SoftCanvas.Noise(x / 5f, y / 5f, 1541), pick = GroundBaker.Rand01(x, y, 1542);
+            return pick > 0.95f ? WoodKind.Flowering : !deep ? pick < 0.7f ? WoodKind.Palm : WoodKind.Broad : among > 0.6f && pick < 0.7f || pick < 0.07f ? WoodKind.Palm : WoodKind.Broad;
+        }
+        // (a garden's avenue is all of one shape: only what stands within a wood has been let grow)
+        if (climate == Climate.Garden && !deep) return WoodKind.Clipped;
         float stand = SoftCanvas.Noise(x / 5.5f, y / 5.5f, 1521), other = SoftCanvas.Noise(x / 8f, y / 8f, 1522), r = GroundBaker.Rand01(x, y, 1523);
         if (pine) return stand > 0.66f && r < 0.6f ? WoodKind.Birch : WoodKind.Conifer;
         if (deep && r < 0.045f) return WoodKind.Oak;

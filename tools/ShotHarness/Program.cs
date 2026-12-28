@@ -270,6 +270,8 @@ if (mode == "liveproto") h.LiveProtoMode();
 if (mode == "landproto") h.LandProtoMode();
 // Plan 50 · IP2: battles drawn on the land they were met on, by the game itself behind a switch only this mode turns on (not part of all)
 if (mode == "land") h.LandMode();
+// Plan 50 · IP4: moves played by bodies that really move, on four grounds beside today's stage, with their checks (not part of all)
+if (mode == "inplace") h.InPlaceMode(args.Skip(2).ToArray());
 // Plan 49 · LB4: a battle in real time through the game's own face, its arenas and boards of moves from its camera (not part of all)
 if (mode == "live") h.LiveMode();
 // Plan 49 · LB5: the Lumiose era fought in real time, its gauge and the pages that name its keys (not part of all)
@@ -289,6 +291,8 @@ if (mode == "plain") h.PlainMode();
 if (mode == "trials") h.CarpathiaTrialsMode();
 // Plan 46 · CP26: the rooms of the League in Voioasa's palace, the five's bands and the rival's song (not part of all)
 if (mode == "palace") h.PalaceMode();
+// Plan 46: the bands of Carpathia's eight Gym Leaders, each on its own Leader (not part of all)
+if (mode == "carpathiabands") h.CarpathiaBandsMode();
 if (mode == "openseasons") h.OpenSeasonsMode();
 if (mode == "beats") h.LegendBeatsMode();
 if (mode == "seasons") h.SeasonsMode();

@@ -124,7 +124,7 @@ public partial class BattleEngine
     /// line, turn and menu never come while a Pokémon is still in its ball or growing (YD3's finding).
     /// </summary>
     /// <summary>A line has been read and the next waits for a growth (<see cref="GrowthHold"/>): the box shows no arrow then.</summary>
-    public bool HeldForAGrowth => !waitingForMessageConfirm && messageWaitTimer > 0f && GrowthHold > 0f;
+    public bool HeldForAGrowth => !waitingForMessageConfirm && messageWaitTimer > 0f && (GrowthHold > 0f || MoveHold > 0f);
 
     public float GrowthHold =>
         !Scene ? 0f : Anim.Cues.Where(c => c.Kind == CueKind.Dynamax).Select(c => c.Length - c.Age).DefaultIfEmpty(0f).Max();

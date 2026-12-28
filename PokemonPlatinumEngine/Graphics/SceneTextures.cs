@@ -23,7 +23,7 @@ internal static class SceneTextures
     public static void Warm()
     {
         ownerThread = Environment.CurrentManagedThreadId;
-        _ = White; _ = Bark; _ = BirchBark; _ = Leaves; _ = LeafShell; _ = Needles; _ = TallGrass; _ = Kelp; _ = LawnTuft; _ = Flowers; _ = Reeds; _ = LilyPads; _ = LedgeFaceIn(null); _ = RockLedgeFace;
+        _ = White; _ = Bark; _ = BirchBark; _ = PalmBark; _ = Frond; _ = Plants; _ = Leaves; _ = LeafShell; _ = Needles; _ = TallGrass; _ = Kelp; _ = LawnTuft; _ = Flowers; _ = Reeds; _ = LilyPads; _ = LedgeFaceIn(null); _ = RockLedgeFace;
         _ = BankFaceIn(null); _ = RockFace; _ = PowerFace; _ = Waterfall; _ = IslandUnderside;
         _ = LeagueFace(LeagueArt.Stone.Slate); _ = LeagueFace(LeagueArt.Stone.Basalt); _ = LeagueFace(LeagueArt.Stone.Marble);
         _ = LeagueFace(LeagueArt.Stone.Sandstone); _ = RoomFace;
@@ -99,6 +99,13 @@ internal static class SceneTextures
 
     /// <summary>A birch's bark: white, with dark bars.</summary>
     public static Texture2D BirchBark => Get("birch_bark", NatureArt.BirchBark, repeat: true);
+
+    /// <summary>A palm's trunk and half of its leaf (<see cref="Flora"/>).</summary>
+    public static Texture2D PalmBark => Get("palm_bark", Flora.PalmBark, repeat: true);
+    public static Texture2D Frond => Get("frond", Flora.Frond, repeat: false);
+
+    /// <summary>The plants of the regions' lawns and beds, a cell of 16 by 24 to each <see cref="Plant"/>.</summary>
+    public static Texture2D Plants => Get("plants", Flora.Sheet, repeat: false);
 
     /// <summary>Dense leaf clumps for the solid core of round tree crowns.</summary>
     public static Texture2D Leaves => Get("leaves", () => NatureArt.Leaves(cutout: false), repeat: true);

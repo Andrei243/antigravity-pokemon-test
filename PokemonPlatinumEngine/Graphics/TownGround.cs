@@ -27,14 +27,17 @@ internal static class TownGround
     /// <summary>A child's drawing in chalk on the paving, its north-west tile and which it is: a hopscotch three tiles long, a sun, a ball.</summary>
     internal readonly record struct Chalk(int X, int Y, int What);
 
-    internal sealed record Laid(IReadOnlyList<Round> Rounds, IReadOnlyList<Slab> Slabs, IReadOnlyList<Chalk> Chalks);
+    /// <summary>A towel spread on a beach, its north-west corner in texels of the map and which of four it is.</summary>
+    internal readonly record struct Towel(int X, int Y, int Look);
+
+    internal sealed record Laid(IReadOnlyList<Round> Rounds, IReadOnlyList<Slab> Slabs, IReadOnlyList<Chalk> Chalks, IReadOnlyList<Towel> Towels);
 
     private const int T = GroundBaker.ArtTile;
     private const int LeastSquare = 5, MostSquare = 9, PavedSquare = 8, ChalkSquare = 14;
 
-    private static readonly HashSet<string> Regions = new(StringComparer.OrdinalIgnoreCase) { "Sinnoh", "Kanto", "Johto", "Hoenn", "Unova" };
+    private static readonly HashSet<string> Regions = new(StringComparer.OrdinalIgnoreCase) { "Sinnoh", "Kanto", "Johto", "Hoenn", "Unova", "Kalos", "Alola" };
     private static readonly ConditionalWeakTable<Map, Laid> known = new();
-    private static readonly Laid Nothing = new(Array.Empty<Round>(), Array.Empty<Slab>(), Array.Empty<Chalk>());
+    private static readonly Laid Nothing = new(Array.Empty<Round>(), Array.Empty<Slab>(), Array.Empty<Chalk>(), Array.Empty<Towel>());
 
     private static Color Rgb(int r, int g, int b) => new(r, g, b, 255);
     private static float Rand(int x, int y, int salt) => GroundBaker.Rand01(x, y, salt);
@@ -121,10 +124,35 @@ internal static class TownGround
                 for (int j = 0; j < (what == 0 ? 3 : 1) && all; j++) all = Open(x, y + j) && map.GetGroundTile(x, y + j) == TileType.Paving;
                 if (all && !rounds.Exists(r => MathF.Abs(r.X - x) < r.Radius + 2 && MathF.Abs(r.Y - y) < r.Radius + 3)) chalks.Add(new Chalk(x, y, what));
             }
-        return new Laid(rounds, slabs, chalks);
+        // Towels where people lie by the sea: one to a stretch of sand six tiles by five, on four stretches in ten
+        var towels = new List<Towel>();
+        for (int sy = 0; sy < map.Height / 5; sy++)
+            for (int sx = 0; sx < map.Width / 6; sx++)
+            {
+                if (Rand(sx, sy, 971) > 0.4f) continue;
+                int x = sx * 6 + (int)(Rand(sx, sy, 972) * 5), y = sy * 5 + (int)(Rand(sx, sy, 973) * 3);
+                bool all = true, sea = false;
+                for (int j = 0; j < 2 && all; j++) for (int i = 0; i < 2 && all; i++) all = Open(x + i, y + j) && map.GetGroundTile(x + i, y + j) == TileType.Sand && MathF.Abs(Relief.At(map, x + i + 0.5f, y + j + 0.5f) - Relief.At(map, x + 0.5f, y + 0.5f)) < 0.02f;
+                for (int d = 2; d <= 8 && all && !sea; d++) foreach (var (dx, dy) in new[] { (d, 0), (-d, 0), (0, d), (0, -d) }) sea |= map.InBounds(x + dx, y + dy) && map.IsDeepWater(x + dx, y + dy);
+                if (all && sea && !rounds.Exists(r => MathF.Abs(r.X - x) < r.Radius + 2 && MathF.Abs(r.Y - y) < r.Radius + 2)) towels.Add(new Towel(x * T + 6 + (int)(Rand(sx, sy, 974) * 26), y * T + 6 + (int)(Rand(sx, sy, 975) * 10), (int)(Rand(sx, sy, 976) * 4) % 4));
+            }
+        return new Laid(rounds, slabs, chalks, towels);
     }
 
     // ------------------------------------------------------------------ painting
+
+    internal const int TowelWidth = 22, TowelLength = 40;
+
+    /// <summary>A texel of a towel: stripes across it or down it in two colours, a fringe at both ends, and the shade it throws on the sand along its east side and its foot.</summary>
+    internal static Color? TowelTexel(int look, int x, int y)
+    {
+        var (a, b) = look switch { 0 => (Rgb(226, 98, 92), Rgb(240, 232, 220)), 1 => (Rgb(82, 146, 208), Rgb(238, 236, 228)), 2 => (Rgb(242, 188, 84), Rgb(226, 126, 84)), _ => (Rgb(102, 178, 154), Rgb(240, 236, 222)) };
+        if (x >= TowelWidth - 2 || y >= TowelLength - 2) return x >= 2 && y >= 2 ? Rgb(196, 162, 120) : null;
+        if (y is 0 or TowelLength - 3) return x % 3 == 2 ? null : b;
+        bool stripe = look % 2 == 0 ? (y / 5) % 2 == 0 : x is >= 3 and < 6 or >= 9 and < 12 or >= 15 and < 18;
+        var col = stripe ? a : b;
+        return x == 0 || y == 1 ? PixelCanvas.Light1(col, 0.25f) : col;
+    }
 
     /// <summary>Lays it into a baked stretch of ground whose first texel is the map tile given.</summary>
     public static void Paint(PixelCanvas c, Map map, int originX, int originY, int tw, int th)
@@ -143,6 +171,13 @@ internal static class TownGround
                     if (!IsBare(now) && now != TileType.Paving) continue;
                     if (RoundTexel(r, x, y, c.Get(x - x0, y - y0)) is { } col) c.SetRaw(x - x0, y - y0, col);
                 }
+        }
+        foreach (var t in laid.Towels)
+        {
+            if (t.X + TowelWidth < x0 || t.X >= x0 + w || t.Y + TowelLength < y0 || t.Y >= y0 + h) continue;
+            for (int y = 0; y < TowelLength; y++)
+                for (int x = 0; x < TowelWidth; x++)
+                    if (TowelTexel(t.Look, x, y) is { } col && t.X + x >= x0 && t.X + x < x0 + w && t.Y + y >= y0 && t.Y + y < y0 + h) c.SetRaw(t.X + x - x0, t.Y + y - y0, col);
         }
         foreach (var s in laid.Slabs)
         {

@@ -13,6 +13,8 @@ What changes from one release to the next, for players. Every session's close-ou
 - Towns full of people run more smoothly.
 - Toma Lemnaru, Șindrilești's Gym Leader, could use a hand with a board once you have his badge and have heard his tale at the carved gate. Hold the other end, and he'll tell you about the name he is cutting into it.
 - A game begun in Lumiose's new era can Mega Evolve: Zéphyrine gives you a Key Stone at Hotel Z, if you have none. In a game already under way, step into the lobby.
+- Carpathia's eight Gym Leaders each open their battle on a band of their own colours.
+- The castle of Cetatea Corbului and the Raven's Keep have a song of their own.
 - Carpathia's wooden north has music of its own: a hill band's fiddle on the roads and in Șindrilești, a deep, watchful song for the old forest, and the sisters' chant at Zugrava's painted monastery.
 - Beside Șindrilești's wooden church stands its cemetery of painted crosses, each with a picture of somebody's life on it. Gavril, who paints them, will read you what they say.
 - The roots that save the painted scene at Zugrava can be seen now.
@@ -48,6 +50,8 @@ What changes from one release to the next, for players. Every session's close-ou
 - Pokémon Centers, Gyms and Galar's stadiums are built whole: a glazed red roof with a Poké Ball over the doors, portals with columns and banners in the Leader's colour, great bowls of brick and glass.
 - Shop signs in the open regions are smoothly lettered, and windows, enamel and steel mirror the sky.
 - Sinnoh, Kanto, Johto, Hoenn and Unova are far livelier. The wind crosses the grass in waves, tall grass grows in drifts with flowers in it, no two trees are the same size, and woods, cliffs, beaches, marshes and pavements are drawn in more detail.
+- Kalos and Alola have come alive too: palm trees, hibiscus and red ti plants in Alola, fields of lavender, poppies and sunflowers and clipped avenues in Kalos, small Pokémon in the streets and on the roofs, lights strung between the lamps, streets of old setts in Kalos and split stone with wave mosaics in Alola.
+- Every old region has wild flowers of its own on its meadows, tall grass no longer ends on a straight line, palms grow along Hoenn's beaches, and towels, balls and sandcastles lie on the sand. The odd tents of sand on Route 109's beach are gone.
 - The roofs of the old regions are lived in: dormer windows and skylights that light up at night, chimneys, weather vanes that turn with the wind, aerials, flags over Gyms and Marts and icicles in the snow. The flat roofs of the big cities have gardens, terraces with parasols, washing in the wind, water tanks, turning fans, ball courts and landing pads, and birds sit on the ridges and hop along them.
 - The world no longer stops at the edge of a map in the old regions: past the last shore the sea goes on, and past the last tree the wood.
 - Roads show that they are used: cart ruts with grass between them, stones, tracks of Pokémon that crossed. Bridges and piers have boards of many woods, ropes slung between posts and lanterns that light up at night, and Unova's great bridges have steel railings.

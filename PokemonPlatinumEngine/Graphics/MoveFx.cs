@@ -137,6 +137,12 @@ internal static partial class MoveFx
         }
     }
 
+    /// <summary>
+    /// The landing of a move alone (plan 50 · IP4): for one whose way to its foe the land shows by itself (a wave over the
+    /// real ground), where the recipe's own would be a second, smaller one beside it.
+    /// </summary>
+    internal static void Blow(EffectCue cue, FxPlaces places, FxList fx) => Impact(new FxCtx(cue, places), ColorsOf(cue.Type), fx, 1.4f);
+
     // The pieces of a capsule's burst, worked out afresh each frame (the renderer's thread only)
     private static readonly List<SealMote> SealScratch = new();
 

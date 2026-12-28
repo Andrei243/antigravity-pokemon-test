@@ -17,12 +17,15 @@ internal enum LandSubject
     /// <summary>The player, the foe's trainer, and the player beside their Pokémon.</summary>
     Player, Trainer, Winners,
     /// <summary>From behind the player as they throw, and a ball lying before the foe's place.</summary>
-    Throw, Ball
+    Throw, Ball,
+    /// <summary>A move under way: whoever goes to its foe over the land, or the whole line where something comes over it (plan 50 · IP4).</summary>
+    Act
 }
 
 /// <summary>A frame of a battle on the land as its director is told of it: who stands there and how big, and whether the player is choosing.</summary>
+/// <param name="Actor">The bodies that really move, whose way the camera goes with (plan 50 · IP4); null for none.</param>
 /// <param name="OwnTall">How tall the two are drawn, giant or not, for the menu's shot.</param>
-internal readonly record struct LandMoment(BattleAnimator Anim, FxPlaces Places, float OwnTall, float FoeTall, bool Choosing, bool HasTrainer, float Seconds);
+internal readonly record struct LandMoment(BattleAnimator Anim, FxPlaces Places, float OwnTall, float FoeTall, bool Choosing, bool HasTrainer, float Seconds, BattleActor? Actor = null);
 
 /// <summary>
 /// The camera of a battle on the land (plan 50 · IP3; style guide, "A battle on the land"). <b>What</b> is filmed, and when,
@@ -99,6 +102,20 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
             (Yaw, Pitch) = Math.Abs(Yaw) + Math.Abs(Pitch) < 0.01 ? (0, 0) : (Yaw * left, Pitch * left);
         }
         var (kind, subject, cue) = What(m.Anim, m.Places, m.Choosing, m.HasTrainer, chosen);
+        // A body on its way has the camera with it, but for a critical hit's own shot; the punch the stage gives its signature
+        // moves would cut it off just as it arrives (plan 50 · IP4)
+        if (!m.Choosing && kind is not (ShotKind.Critical or ShotKind.Faint or ShotKind.SendOut) && m.Actor?.Staged(m.Anim.Time) is { } act)
+        {
+            if (WithTheAct(act, m) is { } goes)
+            {
+                (shotOf, shotCue) = (null, null);
+                Current = Wanted = goes;
+                (begun, Kind, Subject, lastCue) = (true, act.Way == ActWay.Call ? ShotKind.Wide : ShotKind.Chase, LandSubject.Act, cue);
+                return Current;
+            }
+            // Whoever stands its ground is seen setting itself before anything leaves it
+            if (cue == null && m.Anim.Time < act.Blow) (kind, subject) = (ShotKind.Attacker, act.Side == BattleSide.Player ? LandSubject.Own : LandSubject.Foe);
+        }
         var shot = MenuNow(m.OwnTall, m.FoeTall);
         if (subject != LandSubject.Menu)
         {
@@ -141,6 +158,75 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
         // (a straight way between two places goes through the hump between them)
         eye = eye with { Y = Math.Max(eye.Y, place.Height(eye.X, eye.Z) + BattleShots.OverLand * 0.7) };
         return new BattleShot(eye, from.Target + (to.Target - from.Target) * t, from.Lens + (to.Lens - from.Lens) * t);
+    }
+
+    // ------------------------------------------------------------------ with a body that goes there (plan 50 · IP4)
+
+    // The act the camera is with, the side of the line it goes on (0: neither has room, and the act is seen as a shot of the stage's is), and where a wide shot stands
+    private (BodyAct Act, int Side, BattleShot Wide)? with;
+
+    /// <summary>
+    /// The camera going with an act: beside a body on its way to its foe and a little behind it, coming round to its side as
+    /// it arrives; or from the side over the whole line, for what comes over the land. Null where the act stands its ground
+    /// (<see cref="ActWay.Shoot"/>, <see cref="ActWay.Throw"/>), or where neither side of the line has room.
+    /// </summary>
+    private BattleShot? WithTheAct(BodyAct act, in LandMoment m)
+    {
+        if (act.Way is ActWay.Shoot or ActWay.Throw or ActWay.Self || act.Way == ActWay.Call && act.Call == CalledUp.Burst) return null;
+        if (m.Anim.Time > act.Blow + 0.75f) return null;
+        if (with is not { } on || !ReferenceEquals(on.Act, act)) with = on = Settle(act, m);
+        if (on.Side == 0) return null;
+        return act.Way == ActWay.Call ? on.Wide : Beside(act, m, m.Anim.Time, on.Side).Shot;
+    }
+
+    private (BodyAct, int, BattleShot) Settle(BodyAct act, in LandMoment m)
+    {
+        Asked++;
+        if (act.Way == ActWay.Call)
+        {
+            // (from the side that has room, as the finder said)
+            var wide = BattleShots.SideAt(place, ground, m.OwnTall, m.FoeTall);
+            return (act, 1, wide);
+        }
+        int best = 0;
+        double most = BattleShots.RoomAtLeast;
+        foreach (int side in new[] { place.CameraSide, -place.CameraSide })
+        {
+            double least = 1;
+            for (int i = 0; i <= 4; i++) least = Math.Min(least, Beside(act, m, act.Start + (act.Blow - act.Start) * i / 4f, side).Clear);
+            if (least >= BattleShots.RoomEnough) return (act, side, default);
+            if (least > most) (best, most) = (side, least);
+        }
+        if (best == 0) NoRoom++;
+        return (act, best, default);
+    }
+
+    /// <summary>The shot beside a body on its way at a moment, let down onto the land, and how much of its way out was clear.</summary>
+    private (BattleShot Shot, double Clear) Beside(BodyAct act, in LandMoment m, float time, int side)
+    {
+        bool own = act.Side == BattleSide.Player;
+        var from = own ? place.Own : place.Foe;
+        var way = own ? place.Way : place.Way * -1;
+        var aside = new OpenVec(-place.Way.Z, 0, place.Way.X) * side;
+        double mine = m.Places.Height(act.Side, 0), theirs = m.Places.Height(own ? BattleSide.Enemy : BattleSide.Player, 0);
+        var (along, up, share) = m.Actor!.Progress(act, time);
+        // After the blow the picture stays where it landed while its user goes home
+        if (share >= 1f) (along, up) = m.Actor.Progress(act, act.Blow) is var there ? (there.Along, there.Up * Math.Max(0f, 1f - (time - act.Blow) * 3f)) : default;
+        else if (act.Way == ActWay.Burrow) along = act.Contact * BattleActor.Smooth(act.Under ? 0f : 0.35f, 1f, share);
+        double k = Math.Min(1, share), near = BattleActor.Smooth(0.45f, 1f, (float)k);
+        double meets = along + (place.Length - along) * 0.5;
+        double at = along + 0.5 * mine + (meets - along - 0.5 * mine) * near;
+        double both = place.Length - along + 0.75 * (mine + theirs);
+        // (as wide a picture as the two take up at the end, as tall a one as whoever is in it)
+        double high = Math.Max(1.4, Math.Max(mine * 2.4, (Math.Max(mine, theirs) * 1.55 + 0.5) * near)) + up * 0.75;
+        // (room to spare, and wider again as its user goes home out of the middle of it)
+        high = Math.Max(high, both * 0.72 * near) * 1.22 * (1 + 0.35 * BattleActor.Smooth(0.15f, 0.75f, time - act.Blow));
+        double far = Math.Max(BattleShots.Nearest, high / (2 * Math.Tan(BattleShots.SideLens * Math.PI / 360)));
+        double behind = 0.95 - 0.7 * near, lift = 0.2 + 0.08 * Math.Clamp(1.2 - mine, 0, 1);
+        var focus = On(from + way * at, place) + new OpenVec(0, (mine * (1 - near) + Math.Max(mine, theirs) * near) * 0.45 + up * 0.5 - high * 0.1, 0);
+        var out_ = aside * Math.Cos(behind) - way * Math.Sin(behind);
+        var shot = new BattleShot(focus + out_ * (far * Math.Cos(lift)) + new OpenVec(0, far * Math.Sin(lift), 0), focus, BattleShots.SideLens);
+        return BattleShots.LetDown(ground, place.Height, place.Houses, shot, focus);
     }
 
     // Whether the way to a shot is a cut: too far, through the land or a wall, or by somebody's face

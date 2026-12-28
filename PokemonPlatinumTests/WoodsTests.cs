@@ -27,7 +27,8 @@ public class WoodsTests
                 Assert.Equal(kind, Woods.KindAt(x, y, pine: false, deep: true, tall: true));
                 count[kind] = count.GetValueOrDefault(kind) + 1;
             }
-        foreach (var kind in Enum.GetValues<WoodKind>()) Assert.True(count.GetValueOrDefault(kind) > 200, $"{kind}: {count.GetValueOrDefault(kind)} in forty thousand");
+        // (palms are a tropic's and clipped trees a garden's: FloraTests)
+        foreach (var kind in Enum.GetValues<WoodKind>().Where(k => k is not (WoodKind.Palm or WoodKind.Clipped))) Assert.True(count.GetValueOrDefault(kind) > 200, $"{kind}: {count.GetValueOrDefault(kind)} in forty thousand");
         Assert.Equal(WoodKind.Broad, count.MaxBy(k => k.Value).Key);
         Assert.InRange(count[WoodKind.Flowering], 1, 1200);
         Assert.InRange(count[WoodKind.Oak], 1, 3000);
