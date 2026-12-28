@@ -415,6 +415,8 @@ public sealed partial class BattleRenderer
                     LandBlows.NotYet(act, cue.ShownAge, places, aside);
                 }
             }
+            // (water has no cracks in it)
+            if (on.Place.Afloat) aside.Quads.RemoveAll(q => q.Shape == FxShape.Crack);
             // What is drawn at the foe for the stage's one camera is turned to this one
             if (act != null && LandBlows.Faces(act) && cue.FromSide != cue.ToSide) Bring(cue.ToSide, all: false);
             else Bring(cue.FromSide == cue.ToSide ? cue.FromSide : null, all: cue.FromSide != cue.ToSide);
@@ -427,6 +429,7 @@ public sealed partial class BattleRenderer
                 LandBlows.Again(act, anim.Time, places, aside);
                 Bring(side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player, all: false);
                 LandBlows.Lashes(act, anim.Time, places, BattleActor.Across(side), fx);
+                LandBlows.Funnel(act, anim.Time, places, fx);
                 LandBlows.Wreath(act, anim.Time, landBodies[(int)side], on.Actor.SizeOf(side), fx);
             }
         // The marks about each body, seen as the stage's camera sees them there

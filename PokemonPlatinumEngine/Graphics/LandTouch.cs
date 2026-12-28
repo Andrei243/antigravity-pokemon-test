@@ -559,7 +559,7 @@ internal sealed class LandTouch
             at.Y = frame.Height(at.X, at.Z) + over;
             float edge = share * MathF.Min(1f, MathF.Min(along, length - along) / 1.2f);
             if (air) fx.Streak(FxShape.Streak, at, g.Way, 0.14f, 6f, A(new Color(236, 244, 250, 255), 0.42f * edge), FxBlend.Alpha, depth: true);
-            else fx.Sprite(g.Carries, at, (g.Carries == FxShape.Dot ? 0.045f : 0.1f) * (0.7f + 0.8f * Rand(g.Seed, i, 5)), A(g.Colour, 0.9f * edge), FxBlend.Alpha, i + age * 6f, depth: true);
+            else fx.Sprite(g.Carries, at, (g.Carries switch { FxShape.Dot => 0.045f, FxShape.Leaf => 0.15f, _ => 0.1f }) * (0.7f + 0.8f * Rand(g.Seed, i, 5)), A(g.Colour, 0.9f * edge), FxBlend.Alpha, i + age * 6f, depth: true);
         }
     }
 

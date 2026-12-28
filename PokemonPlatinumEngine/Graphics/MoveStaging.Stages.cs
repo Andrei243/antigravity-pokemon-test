@@ -96,6 +96,9 @@ internal sealed record LandStage
     /// <summary>Its user is wrapped in its type's own matter all the way to its foe: flames, water, a wind.</summary>
     public bool Wreathed { get; init; }
 
+    /// <summary>A whirlwind as tall as a house goes over the land to the foe and stands about it (Hurricane).</summary>
+    public bool Funnel { get; init; }
+
     /// <summary>The batch that settled it: <c>IP5</c> to <c>IP10</c>.</summary>
     public string Batch { get; init; } = "";
 }

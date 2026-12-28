@@ -52,7 +52,7 @@ internal static class LandBlows
         float ahead = act.Way == ActWay.Strike ? places.Height(act.Side, 0) * 0.45f : float.MaxValue;
         bool AtTheFoe(Vector3 p) => Vector3.DistanceSquared(p, foe) < Vector3.DistanceSquared(p, own) || Vector3.Dot(p - own, toward) > ahead;
         fx.Quads.RemoveAll(q => AtTheFoe(q.Center));
-        fx.Ribbons.RemoveAll(r => AtTheFoe(r.Points[^1]) && AtTheFoe(r.Points[0]));
+        fx.Ribbons.RemoveAll(r => AtTheFoe(r.Points[^1]) || AtTheFoe(r.Points[0]));
     }
 
     /// <summary>Whether what a recipe has at the foe is turned to the camera there.</summary>
@@ -109,6 +109,30 @@ internal static class LandBlows
                 fx.Sprite(FxShape.Smoke, body.Feet + Vector3.UnitY * me.Tall * (0.48f + 0.42f * MathF.Sin(a)) + toward * me.Tall * (0.42f * MathF.Cos(a) * beat), me.Tall * 0.17f * beat, Fx.Fade(Fx.Mix(col.Light, col.Main, 0.35f), 0.5f * share), FxBlend.Alpha, a, depth: true);
             }
         if (blend == FxBlend.Add) fx.Sprite(FxShape.Glow, body.Feet + Vector3.UnitY * me.Tall * 0.5f, me.Tall * 0.85f, Fx.Fade(col.Main, 0.35f * share));
+    }
+
+    /// <summary>A whirlwind that gathers before its user, goes over the land to the foe and stands about it as the blow lands: turning bands, wider the higher, and what it has picked up.</summary>
+    public static void Funnel(BodyAct act, float time, FxPlaces places, FxList fx)
+    {
+        if (act.Stage is not { Funnel: true }) return;
+        float share = BattleActor.Smooth(act.Start + 0.1f, act.Start + 0.4f, time) * (1f - BattleActor.Smooth(act.Blow + 0.45f, act.Blow + 0.95f, time));
+        if (share <= 0.02f) return;
+        var foe = act.Side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player;
+        var from = places.Feet(act.Side, 0) + BattleActor.Toward(act.Side) * (places.Height(act.Side, 0) + 0.8f);
+        var to = places.Feet(foe, 0) + (act.Lands ? Vector3.Zero : BattleActor.Across(act.Side) * 2.5f);
+        var foot = Vector3.Lerp(from, to, BattleActor.Smooth(act.Start + 0.25f, act.Blow, time)) with { Y = BattleFrame.Floor };
+        float tall = 3.2f + 1.1f * places.Height(foe, 0), t = time - act.Start;
+        var col = MoveFx.ColorsOf(act.Type);
+        for (int i = 0; i < 84; i++)
+        {
+            float u = (i % 14 + 0.5f) / 14f, a = i * 1.047f + t * (11f - 4f * u) + u * 4f, wide = (0.35f + 1.5f * u * u + 0.35f * u) * (0.9f + 0.2f * Fx.Rand(act.Seed, i, 91));
+            // (its foot drags behind its head)
+            var middle = foot + Vector3.UnitY * tall * u + new Vector3(MathF.Sin(t * 5f + u * 3f), 0f, MathF.Cos(t * 4.3f + u * 3f)) * 0.16f * u;
+            var at = middle + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide;
+            var along = new Vector3(-MathF.Sin(a), 0.12f, MathF.Cos(a));
+            fx.Streak(FxShape.Smoke, at, along, 0.17f + 0.2f * u, 3.4f, Fx.Fade(Fx.Mix(col.Light, col.Main, Fx.Rand(act.Seed, i, 92)), 0.34f * share), FxBlend.Alpha, depth: true);
+            if (i % 4 == 0) fx.Sprite(act.Type == PokemonType.Fire ? FxShape.Ember : FxShape.Leaf, at + Vector3.UnitY * 0.1f, 0.1f, Fx.Fade(act.Type == PokemonType.Fire ? col.Light : new Color(118, 156, 74, 255), 0.9f * share), FxBlend.Alpha, a * 2f, depth: true);
+        }
     }
 
     /// <summary>How long what reaches out takes to come to the foe, and to be drawn in again, seconds.</summary>

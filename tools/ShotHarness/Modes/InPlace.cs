@@ -179,7 +179,8 @@ partial class Harness
         BackToTheMenu(b);
         Skip(2.5);
         // (what a condition, a screen or a weather goes on drawing is meant to be there)
-        bool quiet = !b.Anim.FieldLook.Any && b.Anim.Weather == BattleWeather.None && b.PlayerPokemon.Status == StatusCondition.None && b.EnemyPokemon.Status == StatusCondition.None;
+        bool quiet = !b.Anim.FieldLook.Any && b.Anim.Weather == BattleWeather.None && b.PlayerPokemon.Status == StatusCondition.None && b.EnemyPokemon.Status == StatusCondition.None
+            && !b.Anim[BattleSide.Player, 0].Condition.Any && !b.Anim[BattleSide.Enemy, 0].Condition.Any;
         if (game.BattleLand is { } after) InPlaceWrong(where, LandChecks.LeftHanging(after.Frame, quiet ? game.BattleRenderer.LandWorldFx : new FxList(), game.BattleRenderer.LandThings));
         return images;
     }

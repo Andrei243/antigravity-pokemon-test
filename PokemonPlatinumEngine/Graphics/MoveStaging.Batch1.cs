@@ -55,7 +55,8 @@ internal static partial class MoveStaging
         // ---- over the land from outside
         Row(new() { Way = ActWay.Call, Call = CalledUp.Tremor }, "Earthquake, Earth Power, Fissure");
         Row(new() { Way = ActWay.Call, Call = CalledUp.Wave }, "Muddy Water");
-        Row(new() { Way = ActWay.Call, Call = CalledUp.Wind }, "Blizzard, Hurricane, Razor Leaf, Powder Snow, Leaf Storm");
+        Row(new() { Way = ActWay.Call, Call = CalledUp.Wind }, "Blizzard, Razor Leaf, Powder Snow, Leaf Storm");
+        Row(new() { Way = ActWay.Call, Call = CalledUp.Wind, Funnel = true }, "Hurricane");
         Row(new() { Way = ActWay.Call, Call = CalledUp.Burst }, "Discharge, Boomburst");
 
         // ---- on the spot
