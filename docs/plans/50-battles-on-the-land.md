@@ -243,6 +243,36 @@ Fourteen moves were looked at on the four grounds, one Tackle by eight bodies, t
 1. **How long a run takes** (0.5 to 1.1 s, and a second home while the next line is read). *Recommended:* as it is; SPEED UP shortens it.
 2. **Lines wait for the blow**, so nobody can read past a hit before it lands. *Recommended:* yes.
 
+## IP5 as built (2026-12-28): the first hundred and fifty moves
+
+Decision 10's order counted (`inplace` with `INPLACE_PART=order`, into `il_order.txt`): 579 moves are met in the open regions, a zone counting once shared out among its rows, a trainer's Pokémon once each. The batch is its first 150, from Tackle (192) to Dragon Rush (15). Everything is still behind the tool's switch.
+
+- **A batch is a table in a file of its own** (`Graphics/MoveStaging.Batch1.cs`; `LandStage`, `MoveStaging.Stages.cs`): `Batch2` to `Batch6` are declared already and called where they are written, so sessions side by side share no line. A row says a move's way, limb, blows, reach, pose, what it throws and what of its recipe is left out; what it leaves out is what the move's data says.
+- **The blow by limb** (`LandBlow`, `PokemonAnimation.Blows.cs`; style guide): eleven, by body plan, with what a body has standing in for what it lacks. The stage's one physical clip is not played on the land, and the stage's picture of the same limb (the great fist of Superpower, a foot, a beak) is left out. A punch and a bite are told by the move's data, so the later batches have those already.
+- **Several blows** are several: the user strikes as often as the rules say it landed, each blow with its own burst, sound and share of the HP (`MoveLeadTime.Between`), the foe jolted by each and thrown by the last; Rock Blast and Bullet Seed throw one thing for each. The rules, the log and the order of the lines are what they were. Six moves of one blow are seen to strike three to five times.
+- **Reaching over the land** (`ActWay.Lash`): Power Whip's two vines go out from where its user stands. Vine Whip, tentacles and tongues are a row each when their batch comes.
+- **On the spot** (`LandPose`): nine poses for the 47 status moves of the batch; Sand Attack scrapes the ground at its foe with its back to it, Tail Whip shows its tail. They keep nobody waiting.
+- **Faults of families, mended once**: what a recipe draws about the foe before its runner is there; speed lines running ahead of a runner; strokes laid out across the stage's screen, which on the land were seen edge on; flat pictures of stones, ice and seeds where solid ones fly; cracks in water. Stone Edge is nine blades of rock out of the ground (`Thrown.Spikes`) where it was a row of paper stones, Smack Down one boulder, Rock Throw two stones from the hand, Hurricane a whirlwind that goes over the land, Leaf Storm and Ominous Wind winds full of what they are, a Dive on dry land a pool and not a burrow, and the six who go in their own fire, water or wind wear it all the way (`Wreathed`).
+- **The harness** (`INPLACE_BATCH=IP5 INPLACE_BOARDS=1`, `INPLACE_FROM`): seven moves to a sheet, a row to each: three moments on the meadow, the blow on the other three grounds and on the stage. Moves the rules only refuse there (Last Resort, Belch, Sucker Punch, Counter…) are shown by hand.
+
+**The batch**: Tackle, Covet, Crunch, Take Down, Round, Growl, Double-Edge, Earthquake, Stone Edge, Bounce, Rock Slide, Power Gem, Headbutt, Sucker Punch, Leer, Close Combat, Hyper Voice, Agility, Screech, Moonblast, Hydro Pump, Iron Head, Seed Bomb, Scary Face, Shadow Ball, Iron Defense, Bug Buzz, Play Rough, Power Whip, Peck, Psychic, Rock Blast, Discharge, Dive, Slam, Blizzard, Extrasensory, Water Gun, Psybeam, Swords Dance, Hurricane, Ominous Wind, Water Pulse, Muddy Water, Brave Bird, Thrash, Body Slam, Rain Dance, Bubble Beam, Hex, Icicle Crash, Curse, Toxic, Metal Sound, Leech Seed, Confuse Ray, Air Slash, Energy Ball, Bite, Feather Dance, Brick Break, Razor Leaf, Flail, Dig, Endeavor, Stealth Rock, Charm, Future Sight, Razor Shell, Ice Beam, Echoed Voice, Fly, Dazzling Gleam, Defense Curl, Giga Drain, Uproar, Bullet Seed, High Horsepower, Stun Spore, Swagger, Slash, Leaf Blade, Outrage, Calm Mind, Aqua Jet, Last Resort, Foul Play, Aqua Tail, Snarl, Nasty Plot, Boomburst, Recover, Wing Attack, Bug Bite, Horn Leech, Sandstorm, Pound, Sand Attack, Fury Attack, Absorb, Quick Attack, Flare Blitz, U-turn, Superpower, Taunt, Tail Whip, Poison Jab, Solar Beam, Rest, Psych Up, Smack Down, Amnesia, Earth Power, Iron Tail, Steel Wing, Reversal, Hammer Arm, Astonish, Will-O-Wisp, Liquidation, Rock Throw, Fury Cutter, Hone Claws, Safeguard, Cotton Guard, Pluck, Knock Off, Aurora Beam, Flamethrower, Splash, Belch, Dynamic Punch, Fake Tears, Heal Pulse, Flash Cannon, Powder Snow, Snowscape, Night Slash, Psyshock, Leaf Storm, X-Scissor, Fissure, Struggle Bug, Confusion, Yawn, Dragon Pulse, Ice Fang, Dark Pulse, Wave Crash, Dragon Rush.
+
+**The next batch begins with**: Icy Wind, Assurance, Drill Peck, Hypnosis, Explosion, Counter, Giga Impact, Scratch, Sludge Bomb, Double Kick, Stomping Tantrum, Draining Kiss, Phantom Force, String Shot, Lock-On, Mist, Entrainment, Growth, Rapid Spin, Baby-Doll Eyes, Double Team, Zap Cannon, Charge, Petal Dance, Hyper Beam, Roost, Head Smash, Guillotine, Wood Hammer, Light Screen, Tailwind, Final Gambit, Dragon Dance, Ancient Power, Focus Energy, Megahorn, Mud-Slap, Double Shock, Belly Drum, Cross Poison, and goes on down `il_order.txt`; its fewest-met moves are met some eight times.
+
+Left for the batches after it, beside what IP4 left:
+
+- **A foe hit by something that lasts** (Fire Spin, Whirlpool, Wrap): `Funnel` and `Hold` are there for them, and no move of this batch used `Hold`.
+- **A bird on the ground** still goes there with its wings folded, and strikes with them hardly opened.
+- **Strands** (Aurora Beam, Dragon Pulse) end a little short of the foe at the moment of the blow, as on the stage.
+- **Signature moves**: none of the regions' own is among the first 150.
+- **Fainting** is still the stage's.
+- **Splash** has a pose nobody sees in a battle: the rules' line for it shows no effect at all (on the stage neither), and the log is not this plan's to change.
+- **Psybeam** is broad and jagged where it passes near the camera; Fissure is a dark pool on water.
+
+Looked at: every move of the batch on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck; those mended were shot again. The checks held on the last run of every move. Not looked at: the batch by birds, serpents and floaters, by a foe but in the film, a very large or very small user, any region but Paldea. Not measured: the frame.
+
+**Question for the user**: Close Combat, Thrash, Outrage, Play Rough, Reversal and Flail strike three to five times to the eye while their damage lands with the first blow. *Recommended:* leave it so; the bar then drains while the blows go on.
+
 ## Status
 
 - [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
@@ -251,7 +281,8 @@ Fourteen moves were looked at on the four grounds, one Tackle by eight bodies, t
 - [x] IP2 The battle on the land's picture (2026-12-27, "IP2 as built"; behind a tool's switch; its tests are written and not run yet)
 - [x] IP3 The camera and the ways in and out (2026-12-27, "IP3 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP4 The Pokémon really move (2026-12-28, "IP4 as built"; behind the tool's switch; its tests are written and not run yet)
-- [ ] IP5 to IP10 Every move
+- [x] IP5 The first 150 moves (2026-12-28, "IP5 as built"; behind the tool's switch; its tests are written and not run yet)
+- [ ] IP6 to IP10 The other moves
 - [ ] IP11 What lasts and what is giant
 - [ ] IP12 Every battle of the regions
 - [ ] IP13 Into the game

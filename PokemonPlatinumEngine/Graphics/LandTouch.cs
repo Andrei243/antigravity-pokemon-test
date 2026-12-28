@@ -39,6 +39,9 @@ internal sealed class LandTouch
     /// <summary>The most marks, solids and puffs kept at a time, and the most quads drawn over the land in a frame: the oldest go first.</summary>
     public const int MostMarks = 72, MostSolids = 56, MostPuffs = 90, MostQuads = 260;
 
+    /// <summary>How long blades of rock stand round their foe, seconds.</summary>
+    public const float BladesStand = 1.8f;
+
     private const float PuffTime = 0.8f, BladeTime = 0.9f;
 
     private readonly record struct Mark(LandMarkKind Kind, LandGround Ground, Vector3 At, float Size, float Turn, float Born, float Life);
@@ -104,14 +107,15 @@ internal sealed class LandTouch
     }
 
     /// <summary>A foot or a body coming down: what the ground there throws up.</summary>
-    private void Thud(Vector3 local, float born, float size, int seed, int count = 9, float rise = 0.9f, Vector3 away = default)
+    private void Thud(Vector3 local, float born, float size, int seed, int count = 9, float rise = 0.9f, Vector3 away = default, LandGround? of = null)
     {
         var at = OnLand(local);
-        var on = GroundAt(at);
+        var on = of ?? GroundAt(at);
         Room(puffs, MostPuffs);
         puffs.Add(new Puff(on, at, frame.Way(away), born, size, count, seed, false, rise));
         if (on is LandGround.Grass or LandGround.Water && size > 0.3f) puffs.Add(new Puff(on, at, frame.Way(away), born, size * 1.1f, Math.Min(12, count), seed + 1, true, rise));
-        if (on == LandGround.Water) Lay(LandMarkKind.Trodden, local, size * 1.4f, 0f, born);
+        if (of == LandGround.Water && GroundAt(at) != LandGround.Water) Lay(LandMarkKind.Soaked, local, size * 1.1f, 0f, born, 10f);
+        else if (on == LandGround.Water) Lay(LandMarkKind.Trodden, local, size * 1.4f, 0f, born);
     }
 
     private void Throw(int shape, Vector3 from, Vector3 hit, Vector3 roll, float lands, float falls, float size, int seed)
@@ -143,6 +147,24 @@ internal sealed class LandTouch
         if (GroundAt(OnLand(local)) != LandGround.Water) Clods(local, rim * 1.2f, 8, born, seed);
     }
 
+    /// <summary>Everything gone at once: for a tool that plays one move after another on the same ground.</summary>
+    public void Forget()
+    {
+        marks.Clear();
+        puffs.Clear();
+        solids.Clear();
+        gusts.Clear();
+        rings.Clear();
+        wave = null;
+    }
+
+    /// <summary>One that dives where there is no water goes down in a pool of its own, which the ground drinks up again.</summary>
+    public void Pool(Vector3 local, ActorSize me, float born, int seed)
+    {
+        float big = MathF.Sqrt(me.Tall);
+        for (int i = 0; i < 3; i++) Thud(local, born + 0.05f + 0.14f * i, (0.6f + 0.2f * i) * big, seed + i * 3, 14, 1.3f, default, LandGround.Water);
+    }
+
     /// <summary>The grass laid down in a ring by a dance.</summary>
     public void Danced(BodyAct act, Vector3 home, ActorSize me)
     {
@@ -152,6 +174,28 @@ internal sealed class LandTouch
             Lay(LandMarkKind.Trodden, home + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * 0.6f * me.Tall, 0.3f, a, act.Start + 0.15f + 0.06f * i);
         }
         for (int i = 0; i < 4; i++) Thud(home, act.Start + 0.25f * (i + 1), 0.28f * MathF.Sqrt(me.Tall), act.Seed + i, 5);
+    }
+
+    /// <summary>What the ground does under a pose (<see cref="LandPose"/>): sand scraped at the foe, a puff under each hop and each quick step.</summary>
+    public void Posed(BodyAct act, Vector3 home, Vector3 toward, ActorSize me)
+    {
+        float big = MathF.Sqrt(me.Tall);
+        switch (act.Stage?.Pose)
+        {
+            case LandPose.Scrape:
+                for (int i = 0; i < 5; i++) Thud(home + toward * 0.3f * me.Tall, act.Start + 0.18f + 0.1f * i, 0.42f * big, act.Seed + i, 7, 1.1f, toward * 1.2f);
+                Lay(LandMarkKind.Furrow, home + toward * 0.25f * me.Tall, 0.3f + 0.12f * me.Tall, 0.6f, act.Start + 0.3f);
+                break;
+            case LandPose.Hop:
+                for (int i = 1; i <= 3; i++) Thud(home, act.Start + i * 1.15f / 3f, 0.34f * big, act.Seed + i, 7);
+                break;
+            case LandPose.Dash:
+                for (int i = 0; i < 6; i++) Thud(home + new Vector3(-toward.Z, 0f, toward.X) * ((i % 2 == 0 ? 0.4f : -0.4f) * me.Tall), act.Start + 0.1f + i * 0.19f, 0.26f * big, act.Seed + i, 5);
+                break;
+            case LandPose.Cry or LandPose.Curl or LandPose.Summon:
+                Thud(home, act.Start + 0.3f, 0.26f * big, act.Seed, 5, 0.6f);
+                break;
+        }
     }
 
     /// <summary>A move is played: everything the land will do about it, each at its moment.</summary>
@@ -180,7 +224,7 @@ internal sealed class LandTouch
                     }
                     if (me.Plan is BodyPlan.Serpent or BodyPlan.Fish or BodyPlan.Quadruped or BodyPlan.Biped && me.Tall <= 2.2f && me.Plan is not (BodyPlan.Serpent or BodyPlan.Fish))
                         foreach (var (way, time) in BattleActor.HopsHome)
-                            Thud(At(act.Contact * (1f - way)), act.Blow + BattleActor.Stay + time * BattleActor.Return, 0.24f * big, seed + 60 + (int)(way * 10), 5);
+                            Thud(At(act.Contact * (1f - way)), act.LastBlow + act.Holds + BattleActor.Stay + time * BattleActor.Return, 0.24f * big, seed + 60 + (int)(way * 10), 5);
                 }
                 Driven(act, foeHome, toward, across, me, foe, 1f);
                 break;
@@ -197,7 +241,7 @@ internal sealed class LandTouch
                 Thud(down, act.Blow, 1.0f * big + 0.15f, seed + 3, 16, 1f);
                 Lay(LandMarkKind.Furrow, down, 0.55f * me.Tall + 0.4f, 0.4f, act.Blow);
                 Shaken(down, act.Blow, me.Tall, seed);
-                Thud(At(length * 0.5f), act.Blow + BattleActor.Stay + 0.48f, 0.4f * big, seed + 5, 7);
+                Thud(At(length * 0.5f), act.LastBlow + BattleActor.Stay + 0.48f, 0.4f * big, seed + 5, 7);
                 break;
             }
 
@@ -213,8 +257,10 @@ internal sealed class LandTouch
             case ActWay.Burrow:
             {
                 float sets = act.Start + (act.Under ? 0f : MoveStaging.Dig), under = act.Blow - sets;
-                if (!act.Under) Hole(home, me, act.Start, seed);
-                bool wet = GroundAt(OnLand(home)) == LandGround.Water;
+                bool swims = act.Type == PokemonType.Water, wet = swims || GroundAt(OnLand(home)) == LandGround.Water;
+                LandGround? of = swims ? LandGround.Water : null;
+                if (!act.Under && swims) Pool(home, me, act.Start, seed);
+                else if (!act.Under) Hole(home, me, act.Start, seed);
                 int lumps = Math.Clamp((int)(length / 0.27f), 8, 30);
                 for (int i = 0; i < lumps; i++)
                 {
@@ -222,10 +268,10 @@ internal sealed class LandTouch
                     var at = At(s, (Rand(seed, i, 3) - 0.5f) * 0.25f);
                     // The ridge heaves up out of the ground where it goes by
                     if (!wet) Throw(3, at - Vector3.UnitY * 0.4f, at, default, when, 0.12f, (0.13f + 0.13f * Rand(seed, i, 4)) * MathF.Min(1.5f, 0.6f + 0.4f * big), seed + 100 + i);
-                    if (i % 3 == 0) Thud(at, when, 0.3f, seed + 20 + i, 4);
+                    if (i % (swims ? 2 : 3) == 0) Thud(at, when, swims ? 0.42f : 0.3f, seed + 20 + i, swims ? 7 : 4, 0.9f, default, of);
                 }
-                Thud(foeHome, act.Blow, 0.9f * big + 0.3f, seed + 5, 18, 2f);
-                Lay(LandMarkKind.Hole, foeHome - toward * 0.3f, 0.75f * me.HalfWidth + 0.33f, 1f, act.Blow);
+                Thud(foeHome, act.Blow, 0.9f * big + 0.3f, seed + 5, 18, 2f, default, of);
+                if (!swims) Lay(LandMarkKind.Hole, foeHome - toward * 0.3f, 0.75f * me.HalfWidth + 0.33f, 1f, act.Blow);
                 if (!wet) Clods(foeHome - toward * 0.3f, 0.7f * me.HalfWidth + 0.5f, 9, act.Blow, seed + 40, 0.3f);
                 Shaken(foeHome, act.Blow, me.Tall, seed);
                 break;
@@ -244,20 +290,30 @@ internal sealed class LandTouch
                 Driven(act, foeHome, toward, across, me, foe, 0.6f);
                 break;
 
+            case ActWay.Lash:
+                Thud(home, act.Blow - 0.2f, 0.3f * big, seed + 1, 6);
+                Driven(act, foeHome, toward, across, me, foe, 0.7f);
+                break;
+
             case ActWay.Throw:
             {
-                bool stones = act.Thrown == Thrown.Stones;
+                int things = act.Stage?.Things ?? 0;
+                bool stones = act.Thrown == Thrown.Stones && things == 0, spikes = act.Thrown == Thrown.Spikes;
                 Thud(home, act.Start + (stones ? 0.45f : 0.36f), (stones ? 0.7f : 0.35f) * big, seed + 1, stones ? 12 : 6);
                 if (stones) Lay(LandMarkKind.Crack, home + toward * 0.3f, 0.5f * me.Tall + 0.3f, 0.7f, act.Start + 0.45f);
-                int count = act.Thrown switch { Thrown.Stones => 8, Thrown.Ice => 7, Thrown.Seeds => 6, _ => 0 };
+                // (one that lands several times throws one thing for each)
+                bool each = act.Blows > 1 && act.Thrown != Thrown.Nothing;
+                int count = each ? act.Blows : things > 0 ? things : act.Thrown switch { Thrown.Spikes => 9, Thrown.Stones => 8, Thrown.Ice => 7, Thrown.Seeds => 6, _ => 0 };
                 for (int i = 0; i < count; i++)
                 {
-                    float a = Rand(seed, i, 2) * MathF.Tau, wide = i < 2 ? 0.25f * foe.HalfWidth : 0.4f + (1.2f + 0.3f * foe.Tall) * Rand(seed, i, 3);
-                    float when = act.Blow - 0.1f + (stones ? 0.5f : 0.25f) * i / count, size = (stones ? 0.42f + 0.4f * Rand(seed, i, 1) : 0.2f + 0.12f * Rand(seed, i, 1)) * MathF.Min(1.5f, 0.6f + 0.4f * foe.Tall);
+                    float a = spikes ? i * MathF.Tau / 9f + 0.3f * Rand(seed, i, 2) : Rand(seed, i, 2) * MathF.Tau, wide = spikes ? 0.35f * foe.HalfWidth + 0.35f + 0.2f * (i % 3) : i < 2 || each || things > 0 ? 0.25f * foe.HalfWidth : 0.4f + (1.2f + 0.3f * foe.Tall) * Rand(seed, i, 3);
+                    float when = each ? act.Blow + i * act.Between : act.Blow - 0.1f + (stones ? 0.5f : 0.25f) * i / count, size = (spikes ? (0.5f + 0.3f * Rand(seed, i, 1))
+                        // (low on its user's side, or nobody would see whom they close in)
+                        * (1f - 0.5f * MathF.Max(0f, -Vector3.Dot(new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)), toward))) : act.Thrown == Thrown.Stones ? (act.Stage?.Size ?? 1f) * (0.42f + 0.4f * Rand(seed, i, 1)) : 0.2f + 0.12f * Rand(seed, i, 1)) * MathF.Min(1.5f, 0.6f + 0.4f * foe.Tall);
                     var hit = foeHome + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide + (act.Lands ? default : across * (1.2f + foe.HalfWidth));
                     // The stones come down out of the air over the foe; what is thrown crosses from the hand to it
-                    var from = stones ? hit - toward * 2.4f + Vector3.UnitY * (6f + 1.5f * Rand(seed, i, 5)) : home + toward * me.Reach * 0.6f + Vector3.UnitY * me.Tall * 0.7f;
-                    Throw(act.Thrown switch { Thrown.Ice => 4, Thrown.Seeds => 5, _ => i % 3 }, from, hit, new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * 0.5f + toward * 0.4f, when, stones ? 0.5f : 0.38f, size, seed + 200 + i);
+                    var from = stones && !each ? hit - toward * 2.4f + Vector3.UnitY * (6f + 1.5f * Rand(seed, i, 5)) : home + toward * me.Reach * 0.6f + Vector3.UnitY * me.Tall * 0.7f;
+                    Throw(act.Thrown switch { Thrown.Spikes => 8, Thrown.Ice => 4, Thrown.Seeds => 5, _ => i % 3 }, from, hit, new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * 0.5f + toward * 0.4f, when, stones && !each ? 0.5f : 0.38f, size, seed + 200 + i);
                     Thud(hit, when, 0.5f * size + 0.15f, seed + 30 + i, 5);
                     if (stones) Lay(LandMarkKind.Furrow, hit, 0.45f * size + 0.1f, a, when);
                 }
@@ -317,11 +373,12 @@ internal sealed class LandTouch
     {
         if (!act.Lands) return;
         float metres = MathF.Min(BattleActor.MostThrown, (0.3f + 0.5f * MathF.Sqrt(me.Tall / MathF.Max(0.2f, foe.Tall))) * MathF.Min(1.2f, 0.5f + 0.5f * foe.Tall)) * share;
-        Thud(foeHome + toward * metres * 0.5f, act.Blow + 0.05f, 0.4f * MathF.Sqrt(foe.Tall), act.Seed + 11, 8, 0.8f, toward * 0.7f);
+        for (int k = 0; k < act.Blows - 1; k++) Thud(foeHome + toward * 0.1f, act.Blow + k * act.Between, 0.25f * MathF.Sqrt(foe.Tall), act.Seed + 13 + k, 4, 0.7f);
+        Thud(foeHome + toward * metres * 0.5f, act.LastBlow + 0.05f, 0.4f * MathF.Sqrt(foe.Tall), act.Seed + 11, 8, 0.8f, toward * 0.7f);
         if (foe.Flies || metres < 0.2f) return;
         for (int i = 0; i < 5; i++)
             foreach (float foot in stackalloc[] { -1f, 1f })
-                Lay(LandMarkKind.Furrow, foeHome + toward * metres * (i / 4f) + across * foot * 0.35f * foe.HalfWidth, 0.12f + 0.08f * foe.Tall, i * 1.3f, act.Blow + 0.03f * i);
+                Lay(LandMarkKind.Furrow, foeHome + toward * metres * (i / 4f) + across * foot * 0.35f * foe.HalfWidth, 0.12f + 0.08f * foe.Tall, i * 1.3f, act.LastBlow + 0.03f * i);
     }
 
     private void Ground(BodyAct act, Vector3 foeHome, Vector3 toward, Vector3 across, float length, ActorSize foe)
@@ -346,6 +403,7 @@ internal sealed class LandTouch
         PokemonType.Fairy => (new Color(255, 178, 214, 255), FxShape.Petal),
         PokemonType.Ground => (new Color(214, 184, 126, 255), FxShape.Dot),
         PokemonType.Dark => (new Color(70, 56, 92, 255), FxShape.Wisp),
+        PokemonType.Ghost => (new Color(146, 104, 214, 255), FxShape.Wisp),
         _ => on switch
         {
             LandGround.Snow => (new Color(240, 248, 255, 255), FxShape.Dot),
@@ -517,7 +575,7 @@ internal sealed class LandTouch
             at.Y = frame.Height(at.X, at.Z) + over;
             float edge = share * MathF.Min(1f, MathF.Min(along, length - along) / 1.2f);
             if (air) fx.Streak(FxShape.Streak, at, g.Way, 0.14f, 6f, A(new Color(236, 244, 250, 255), 0.42f * edge), FxBlend.Alpha, depth: true);
-            else fx.Sprite(g.Carries, at, (g.Carries == FxShape.Dot ? 0.045f : 0.1f) * (0.7f + 0.8f * Rand(g.Seed, i, 5)), A(g.Colour, 0.9f * edge), FxBlend.Alpha, i + age * 6f, depth: true);
+            else fx.Sprite(g.Carries, at, (g.Carries switch { FxShape.Dot => 0.045f, FxShape.Leaf => 0.15f, _ => 0.1f }) * (0.7f + 0.8f * Rand(g.Seed, i, 5)), A(g.Colour, 0.9f * edge), FxBlend.Alpha, i + age * 6f, depth: true);
         }
     }
 
@@ -543,6 +601,13 @@ internal sealed class LandTouch
         float k = (time - s.Lands + s.Falls) / s.Falls;
         if (k < 0f) return null;
         float spin = Rand(s.Seed, 2, 62) * 6f, size = s.Size;
+        if (s.Shape == 8)
+        {
+            // Driven up out of the ground where it is, leaning, and down again before the next move, which it would hide; out of the water only for a moment
+            float up = MathF.Min(1f, k * 1.6f), down = ground(s.Hit.X, s.Hit.Z) == LandGround.Water ? (time - s.Lands - 0.7f) / 0.5f : (time - s.Lands - BladesStand) / 0.7f;
+            if (down >= 1f) return null;
+            return new LandSolid(8, s.Hit + Vector3.UnitY * size * (0.42f - 1.45f * (1f - up * (2f - up)) - 1.45f * MathF.Max(0f, down)), size, s.Turn, 0.3f * (Rand(s.Seed, 3, 63) - 0.3f));
+        }
         if (k < 1f)
         {
             // (what falls from high up falls faster and faster; what is thrown up or across goes in an arc)

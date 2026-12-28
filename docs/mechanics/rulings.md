@@ -15598,3 +15598,13 @@ Toma Lemnaru, Carpathia's Grass leader, is a trans man early in his transition. 
 
 - **The bands.** The eight Leaders wear bands of their own, as every other region's do (style guide, "Bands"), after their Gym's type and town. A rematch wears the same, since the band goes by class and name.
 - **The castle's song.** `carpathia/cetatea_corbului` is the castle's: the open area of Cetatea Corbului and the keep's floors and roof. The castle's gym and halls keep the gyms' song, and the hamlet's Pokémon Center its own.
+
+## Carpathia's Route 10 (the user, 2026-12-28, plan 46)
+
+Built after the castle, at the user's word: the approved sketch's pass from Cetatea Corbului down to the plain. Ours throughout.
+
+- **A second way between the plain and the plateau**, beside the Red Gorge's. It stands open from the castle's side always; from the capital's side the pass's warden turns the player back until the country is open (`VAR_CARPATHIA_STORY` 9), as on Routes 13 and 15. A player who comes down before that is let through to the capital, which Route 11 has opened by then.
+- **The only way through the narrows is the toll gate's arch**, three metres wide. Nobody asks a toll. Its keeper gives a Spell Tag, once.
+- **Levels**: wild Pokémon 16 to 20 and trainers 18 to 20, between the terrace of the stone faces and the ridge's road. Lanita, Stejarel, Zimbrel, Turnulet, Strigoias (at night) and Naiet are met in the wild here and nowhere else yet.
+- **The held noon** (II-1) stays the plateau's five places': on the pass the hour is the clock's.
+- **The terrace's south edge** over the pasture is a drop of twelve metres that can be fallen down and not climbed.

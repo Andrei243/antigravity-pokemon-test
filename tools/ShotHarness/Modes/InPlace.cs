@@ -12,12 +12,16 @@ partial class Harness
     /// sheet (<c>il_&lt;move&gt;</c>), a row to a ground, today's stage under them. <c>INPLACE_PART=moves|bodies|trails|film</c>
     /// runs one part: <c>bodies</c> one Tackle by a Pokémon of every body plan (<c>il0_bodies</c>), <c>trails</c> what is left on each
     /// ground ten seconds later (<c>il1_trails</c>), <c>film</c> half a minute of a battle (only when named).
+    /// <c>INPLACE_BATCH=IP5</c> plays every move a batch has staged (<c>MoveStaging.MovesOf</c>), <c>INPLACE_BOARDS=1</c> lays moves
+    /// seven to a sheet instead (<c>il_board_&lt;nn&gt;</c>: a row to a move, three moments on the meadow and the blow on the other
+    /// grounds and the stage), from <c>INPLACE_FROM</c> on, and <c>INPLACE_PART=order</c> counts whose turn it is.
     /// <c>INPLACE_GROUNDS=meadow,snow</c> plays on some grounds only. It prints what each frame's checks found
     /// (<c>LandChecks</c>: the blow lands as the body arrives, nothing under the ground or left over it, nobody jumping or
     /// out of the picture, the pieces under their cap); a line that begins with <c>!!</c> is one that failed.
     /// </summary>
     public void InPlaceMode(string[] named)
     {
+        if (Environment.GetEnvironmentVariable("INPLACE_PART") == "order") { InPlaceOrder(); return; }
         engine.NewGameRegion = "Paldea";
         engine.StartNewGame();
         game.State = GameState.Overworld;
@@ -37,6 +41,14 @@ partial class Harness
         if (On("water")) sites.Add(("water", FindLand("shore", 9f, 12f, (0f, 0.09f), wet: true), "Floatzel", "Psyduck"));
         sites.RemoveAll(s => s.Site == null);
         var moves = named.Length > 0 ? named : new[] { "Tackle", "Iron Tail", "Body Slam", "Bounce", "Dig", "Phantom Force", "Flamethrower", "Hydro Pump", "Rock Slide", "Icicle Spear", "Surf", "Blizzard", "Earthquake", "Swords Dance" };
+        string batch = Environment.GetEnvironmentVariable("INPLACE_BATCH") ?? "";
+        if (batch != "")
+        {
+            var known = MoveStaging.MovesOf(batch).ToHashSet();
+            moves = named.Length > 0 ? named.Where(known.Contains).ToArray() : known.ToArray();
+            named = moves;
+        }
+        if (Environment.GetEnvironmentVariable("INPLACE_BOARDS") == "1") { InPlaceBoards(sites, moves); return; }
         if (Part("moves")) InPlaceMoves(sites, moves);
         if (Part("bodies") && named.Length == 0) InPlaceBodies(sites[0].Site);
         if (Part("trails") && named.Length == 0) InPlaceTrails(sites);
@@ -93,13 +105,20 @@ partial class Harness
         var images = new List<Image>();
         BackToTheMenu(b);
         if (b.HUD.MenuState != BattleMenuState.Main) { InPlaceWrong(where, "the menu never came"); return images; }
+        // (nothing left to chance: it lands, plainly, and does no more than hit)
+        (b.Random as BattleRandom)?.Force(RollKind.Accuracy, 0).Force(RollKind.Critical, 1).Force(RollKind.SideEffect, 99);
         // (both whole, and nobody asleep, away or poisoned from the move before)
         foreach (var p in new[] { b.PlayerPokemon, b.EnemyPokemon }) { p.CurrentHP = p.MaxHP; p.Status = StatusCondition.None; }
         b.PlayerPokemon.Moves.Clear();
         b.PlayerPokemon.Moves.Add(new Move(MoveDatabase.Get(move)!));
-        b.SelectMainMenuOption(0);
-        Skip(0.1);
-        b.SelectMove(0);
+        // (one the rules would only refuse here is shown as its line would show it)
+        var hand = NeedsMore.Contains(move) ? InPlaceByHand(b, move) : null;
+        if (hand == null)
+        {
+            b.SelectMainMenuOption(0);
+            Skip(0.1);
+            b.SelectMove(0);
+        }
         BodyAct act = null;
         EffectCue cue = null;
         float ends = float.MaxValue, waited = 0f;
@@ -108,8 +127,11 @@ partial class Harness
         string filmed = "nothing";
         for (int i = 0; i < 1500; i++)
         {
-            Frames(1);
+            // (nobody looks at the lines before it)
+            if (act == null && cue == null) Skip(1 / 60.0, draws: i % 6 == 0);
+            else Frames(1);
             waited += 1 / 60f;
+            hand?.Invoke();
             float now = b.Anim.Time;
             var land = game.BattleLand;
             if (land != null) act ??= land.Actor.ActOf(BattleSide.Player, now) is { } on && on.Move == move ? on : null;
@@ -152,11 +174,13 @@ partial class Harness
         }
         else Console.WriteLine($"  {where}: {(game.BattleLand == null ? "the stage" : "a pose")}, {frames} frames, {most} pieces at the most");
         while (pictures && images.Count is > 0 and < 5) images.Add(LandImage());
+        if (hand != null) b.HUD.MenuState = BattleMenuState.Main;
         // Long over: nothing hangs in the air
         BackToTheMenu(b);
-        for (int i = 0; i < 150; i++) Frames(1);
+        Skip(2.5);
         // (what a condition, a screen or a weather goes on drawing is meant to be there)
-        bool quiet = !b.Anim.FieldLook.Any && b.Anim.Weather == BattleWeather.None && b.PlayerPokemon.Status == StatusCondition.None && b.EnemyPokemon.Status == StatusCondition.None;
+        bool quiet = !b.Anim.FieldLook.Any && b.Anim.Weather == BattleWeather.None && b.PlayerPokemon.Status == StatusCondition.None && b.EnemyPokemon.Status == StatusCondition.None
+            && !b.Anim[BattleSide.Player, 0].Condition.Any && !b.Anim[BattleSide.Enemy, 0].Condition.Any;
         if (game.BattleLand is { } after) InPlaceWrong(where, LandChecks.LeftHanging(after.Frame, quiet ? game.BattleRenderer.LandWorldFx : new FxList(), game.BattleRenderer.LandThings));
         return images;
     }
@@ -229,6 +253,87 @@ partial class Harness
         Console.WriteLine(inPlaceWrong == 0 ? $"  {moves.Length} moves, every check held" : $"!! {inPlaceWrong} checks failed");
     }
 
+    /// <summary>Moves that fail in a battle's first turn or against one that does nothing.</summary>
+    static readonly HashSet<string> NeedsMore = new() { "Last Resort", "Belch", "Splash", "Counter", "Mirror Coat", "Metal Burst", "Snore", "Sleep Talk", "Sucker Punch", "Dream Eater", "Spit Up", "Swallow", "Comeuppance", "Upper Hand", "Steel Roller", "Burn Up", "Double Shock", "Focus Punch" };
+
+    /// <summary>A move played without the rules: its user sent off and its cue begun as its line would have them; what is returned is asked every frame.</summary>
+    Action InPlaceByHand(BattleEngine b, string move)
+    {
+        var data = MoveDatabase.Get(move)!;
+        var to = data.Target is MoveTarget.User or MoveTarget.UserSide ? BattleSide.Player : BattleSide.Enemy;
+        var shown = new MoveShown(move, data.Type, data.Category, new Place(BattleSide.Player, 0), new Place(to, 0), false, false, false, false);
+        float lead = b.MoveLead is { } ask ? ask(new BattleEvent[] { shown }).Seconds : 0f, begins = b.Anim.Time + lead;
+        bool begun = false, hit = false;
+        // (the menu shut meanwhile, or the camera is the menu's)
+        b.HUD.MenuState = BattleMenuState.Message;
+        return () =>
+        {
+            if (!begun && b.Anim.Time >= begins)
+            {
+                begun = true;
+                b.Anim.Cue(new EffectCue { Kind = CueKind.Move, Move = move, Type = data.Type, Category = data.Category, FromSide = BattleSide.Player, ToSide = to });
+            }
+            if (!hit && data.Category != MoveCategory.Status && b.Anim.Time >= begins + BattleAnimator.ImpactTime)
+            {
+                hit = true;
+                b.Anim.Hit(BattleSide.Enemy, 0, 1f);
+            }
+        };
+    }
+
+    /// <summary>Moves after which the next is played in a battle of its own: whoever used one is not there, not free to choose, or not done with it.</summary>
+    static readonly HashSet<string> LeavesSomething = new() { "U-turn", "Volt Switch", "Flip Turn", "Thrash", "Outrage", "Petal Dance", "Raging Fury", "Uproar", "Future Sight", "Dynamic Punch", "Water Pulse", "Rollout", "Ice Ball", "Hyper Beam", "Giga Impact", "Explosion", "Self-Destruct", "Final Gambit" };
+
+    /// <summary>Moves on sheets of seven, a row to each: before, at and after its blow on the meadow, then the blow on every other ground and on the stage.</summary>
+    void InPlaceBoards(List<(string Name, LandSite Site, string Mine, string Foe)> sites, string[] moves)
+    {
+        const int each = 7;
+        int first = int.TryParse(Environment.GetEnvironmentVariable("INPLACE_FROM"), out int from) ? from : 0;
+        for (int at = first; at < moves.Length; at += each)
+        {
+            var batch = moves.Skip(at).Take(each).ToArray();
+            var pictures = batch.ToDictionary(m => m, _ => new List<Image>());
+            // (a ground at a time, and one battle for as long as nothing of a move is left in it: the land is far to load)
+            foreach (var (ground, site, mine, foe) in sites.Append(("the stage", sites[0].Site, sites[0].Mine, sites[0].Foe)))
+            {
+                game.BattlesOnTheLand = ground != "the stage";
+                BattleEngine b = null;
+                foreach (string move in batch)
+                {
+                    b ??= InPlaceMeet(ground, site, mine, foe);
+                    if (b == null || game.BattlesOnTheLand && game.BattleLand == null) { Console.WriteLine($"!! no battle on the {ground}"); LandLeave(); break; }
+                    var shots = InPlacePlay(b, $"{move}, {ground}", move);
+                    for (int i = 0; i < shots.Count; i++)
+                    {
+                        var img = shots[i];
+                        if (ground == sites[0].Name ? i is >= 1 and <= 3 : i == 2)
+                        {
+                            Raylib.ImageResize(ref img, 340, 191);
+                            pictures[move].Add(img);
+                        }
+                        else Raylib.UnloadImage(img);
+                    }
+                    game.BattleLand?.Touch.Forget();
+                    if (b.IsBattleOver || MoveDatabase.Get(move)!.Category == MoveCategory.Status || LeavesSomething.Contains(move))
+                    {
+                        LandLeave();
+                        b = null;
+                    }
+                }
+                if (b != null) LandLeave();
+            }
+            var rows = batch.Select(move =>
+            {
+                var data = MoveDatabase.Get(move)!;
+                string way = $"{MoveStaging.WayOf(data, data.Target is MoveTarget.User or MoveTarget.UserSide)} {(data.Category == MoveCategory.Status ? MoveStaging.StageOf(move)?.Pose.ToString() ?? "" : MoveStaging.BlowOf(data))}";
+                return ($"{move}: {way}   {string.Join(", ", sites.Select(s => s.Name))}, the stage", pictures[move]);
+            }).ToList();
+            InPlaceSheet($"il_board_{at / each:00}", rows, 340, 191);
+        }
+        game.BattlesOnTheLand = true;
+        Console.WriteLine(inPlaceWrong == 0 ? $"  {moves.Length - first} moves, every check held" : $"!! {inPlaceWrong} checks failed");
+    }
+
     void InPlaceBodies(LandSite site)
     {
         if (!Wanted("il0_bodies")) return;
@@ -255,8 +360,13 @@ partial class Harness
         game.MeetWildAt(LandMon("Mudbray", 60, "Splash"), OpenPos.FromMetres(feet.MetresX + way.X, feet.MetresY, feet.MetresZ + way.Y));
         for (int i = 0; i < 1200 && game.State != GameState.Battle; i++) Skip(1 / 60.0);
         var b = game.Battle!;
-        foreach (var (mine, theirs) in new[] { ("Tackle", "Double Kick"), ("Rock Slide", "Dig"), ("Body Slam", "Earthquake"), ("Flamethrower", "Tackle"), ("Crunch", "Splash") })
+        // (INPLACE_FILM names other turns: "mine/theirs, mine/theirs")
+        var turns = (Environment.GetEnvironmentVariable("INPLACE_FILM") is { Length: > 0 } told ? told : "Tackle/Double Kick, Rock Slide/Dig, Body Slam/Earthquake, Flamethrower/Tackle, Crunch/Splash")
+            .Split(", ").Select(t => (Mine: t.Split('/')[0], Theirs: t.Split('/')[1])).ToArray();
+        (b.Random as BattleRandom)?.Force(RollKind.Accuracy, 0);
+        for (int turn = 0; turn < turns.Length; turn++)
         {
+            var (mine, theirs) = turns[turn];
             for (int i = 0; i < 80 && !b.IsBattleOver && b.HUD.MenuState != BattleMenuState.Main; i++) { Skip(0.45); if (b.HUD.MenuState != BattleMenuState.Main && i % 2 == 1) Confirm(b); }
             if (b.HUD.MenuState != BattleMenuState.Main) break;
             Skip(0.35);
@@ -266,7 +376,7 @@ partial class Harness
                 p.Moves.Clear();
                 p.Moves.Add(new Move(MoveDatabase.Get(move)!));
             }
-            if (mine == "Crunch") b.EnemyPokemon.CurrentHP = 1;
+            if (turn == turns.Length - 1) b.EnemyPokemon.CurrentHP = 1;
             b.SelectMainMenuOption(0);
             Skip(0.1);
             b.SelectMove(0);

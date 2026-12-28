@@ -1,0 +1,61 @@
+{
+  // Route 10, the castle's pass (plan 46, the user's word of 2026-12-28; the approved sketch's R10): from the south edge of
+  // Cetatea Corbului's shelf, at 64 m, down through the mountains to the capital's north-west corner on the plain's four
+  // metres. Four floors one under another, each easing into the next, with the road winding between them (roads.json): the
+  // sheepfold's pasture at 52 m, the beech slope at 44 and 36, the narrows at 29 where the castle's old toll gate stands
+  // across the road, the plum meadow at 21, and the mouth at 12, which cuts the hills north of the capital down to its
+  // streets. Everything round it is a mass of our own raised first, since nothing lay between the terrace's south slope and
+  // the capital's hills but the region's base height: mountains of 94 m under the ridge, 66 m by the narrows and 42 m
+  // behind the capital's hills, with peaks and spurs over them, its walls over 40° (plan 32's decision 14), so the pass
+  // is left by its two ends alone. Named to be read after terrain/zcastle.json (whose shelf it opens on the south) and
+  // terrain/voioasa.json (whose hills it cuts). Our own land
+  "brushes": [
+    // The mass first, falling southward in three steps; its west joins the ridge's
+    { "kind": "plateau", "name": "the mountains south of the castle", "polygon": [[122, 266], [180, 260], [246, 264], [252, 300], [238, 338], [160, 344], [96, 342], [58, 330], [64, 312], [104, 306], [116, 290]], "height": 94, "falloff": 16 },
+    { "kind": "plateau", "name": "the mountains by the narrows", "polygon": [[60, 344], [150, 340], [234, 346], [228, 380], [218, 404], [140, 398], [54, 402], [50, 370]], "height": 66, "falloff": 16 },
+    { "kind": "plateau", "name": "the hills behind the capital's", "polygon": [[42, 408], [130, 402], [216, 410], [210, 440], [200, 466], [120, 470], [36, 468], [34, 436]], "height": 42, "falloff": 15 },
+    { "kind": "dome", "name": "Vârful Vămii, over the pass", "at": [212, 300], "radius": 46, "rise": 30 },
+    { "kind": "dome", "name": "a peak west of the pass", "at": [84, 322], "radius": 38, "rise": 26 },
+    { "kind": "dome", "name": "a hilltop east of the narrows", "at": [196, 376], "radius": 36, "rise": 18 },
+    { "kind": "dome", "name": "a hilltop west of the narrows", "at": [86, 374], "radius": 34, "rise": 16 },
+    { "kind": "dome", "name": "a hilltop over the plum meadow, east", "at": [190, 436], "radius": 34, "rise": 12 },
+    { "kind": "dome", "name": "a hilltop over the plum meadow, west", "at": [66, 432], "radius": 32, "rise": 12 },
+
+    // The way out of the castle's shelf, by the south edge of the hamlet's yards
+    { "kind": "plateau", "name": "the way out of the castle's shelf", "polygon": [[120, 226], [137, 226], [143, 236], [144, 244], [126, 246], [120, 236]], "height": 60, "falloff": 8 },
+    // The floors, from the top down, so each lower one eases the one over it into itself
+    { "kind": "plateau", "name": "the sheepfold's pasture", "polygon": [[128, 250], [146, 247], [160, 253], [184, 255], [193, 264], [188, 278], [170, 283], [150, 282], [128, 279], [122, 264]], "height": 52, "falloff": 15 },
+    { "kind": "plateau", "name": "the beech slope, upper", "polygon": [[126, 290], [150, 288], [176, 290], [184, 302], [170, 308], [140, 308], [122, 302]], "height": 44, "falloff": 13 },
+    { "kind": "plateau", "name": "the beech slope, lower", "polygon": [[136, 318], [160, 316], [180, 322], [178, 336], [158, 342], [138, 336]], "height": 36, "falloff": 14 },
+    { "kind": "plateau", "name": "the narrows of the old toll gate", "polygon": [[131, 350], [158, 345], [160, 360], [151, 372], [130, 376]], "height": 29, "falloff": 11 },
+    { "kind": "plateau", "name": "the plum meadow", "polygon": [[122, 390], [146, 386], [164, 396], [162, 420], [146, 436], [120, 442], [104, 428], [108, 404]], "height": 21, "falloff": 17 },
+    { "kind": "plateau", "name": "the pass's mouth", "polygon": [[84, 452], [106, 446], [116, 460], [104, 478], [92, 490], [70, 490], [68, 470]], "height": 12, "falloff": 15 },
+    { "kind": "plateau", "name": "the cut through the capital's hills", "polygon": [[66, 502], [92, 500], [92, 540], [90, 596], [66, 596], [64, 540]], "height": 4.4, "falloff": 13 }
+  ],
+  "paint": [
+    // The road's own ground where the turf and the long grass below would grow over it (the first paint that holds a place
+    // wins, and a road is painted after them all), in stretches along its line; its top, down to the pasture, is painted in
+    // terrain/castle.json, since terrain/plateau_east.json's deep grass over the mountains is read before this file
+    { "cover": "Path", "polygon": [[169.7, 267.8], [167.9, 270.0], [164.9, 272.4], [163.1, 273.3], [160.7, 274.3], [158.0, 275.2], [155.0, 276.1], [152.1, 277.1], [149.3, 278.2], [150.7, 281.8], [153.4, 280.8], [156.2, 279.9], [159.2, 278.9], [162.0, 277.9], [164.7, 276.9], [167.1, 275.6], [170.7, 272.8], [173.2, 269.5]], "edge": 0.35 },
+    { "cover": "Path", "polygon": [[149.3, 278.2], [146.6, 279.3], [143.8, 280.4], [141.0, 281.6], [138.4, 282.8], [135.9, 284.1], [133.8, 285.5], [130.6, 288.4], [128.5, 291.7], [132.1, 293.1], [133.6, 290.9], [136.2, 288.5], [137.9, 287.5], [140.1, 286.3], [142.6, 285.2], [145.3, 284.0], [148.1, 282.9], [150.7, 281.8]], "edge": 0.35 },
+    { "cover": "Path", "polygon": [[128.5, 291.7], [128.1, 295.2], [129.3, 298.0], [131.4, 300.1], [134.1, 302.0], [137.1, 303.7], [139.5, 304.8], [142.2, 305.8], [145.0, 306.8], [146.2, 303.1], [143.5, 302.2], [141.0, 301.2], [138.9, 300.3], [136.2, 298.7], [133.9, 297.1], [132.5, 295.7], [131.9, 294.8], [132.1, 293.1]], "edge": 0.35 },
+    { "cover": "Path", "polygon": [[145.0, 306.8], [147.9, 307.7], [150.7, 308.7], [153.2, 309.8], [156.3, 311.2], [159.4, 312.7], [162.3, 314.3], [164.8, 315.9], [166.6, 317.3], [169.4, 314.7], [167.1, 312.7], [164.3, 310.9], [161.2, 309.3], [157.9, 307.7], [154.8, 306.2], [152.1, 305.1], [149.1, 304.0], [146.2, 303.1]], "edge": 0.35 },
+    { "cover": "Path", "polygon": [[166.6, 317.3], [168.6, 319.9], [169.4, 322.2], [169.2, 324.3], [168.0, 325.9], [165.8, 327.9], [162.9, 330.1], [159.8, 332.4], [157.7, 334.0], [159.9, 337.2], [162.2, 335.6], [165.3, 333.2], [168.3, 330.9], [171.0, 328.5], [172.8, 325.7], [173.3, 321.7], [172.0, 318.0], [169.4, 314.7]], "edge": 0.35 },
+    { "cover": "Path", "polygon": [[157.7, 334.0], [155.3, 335.6], [152.7, 337.3], [150.1, 339.0], [147.7, 340.8], [145.6, 342.6], [143.3, 345.3], [141.5, 347.9], [140.2, 350.6], [143.8, 352.1], [144.9, 349.9], [146.4, 347.7], [148.4, 345.4], [150.1, 343.8], [152.3, 342.2], [154.8, 340.6], [157.4, 338.9], [159.9, 337.2]], "edge": 0.35 },
+    { "cover": "Path", "polygon": [[140.2, 350.6], [139.1, 353.5], [138.5, 356.6], [138.3, 359.7], [138.3, 362.7], [138.1, 365.8], [137.7, 368.3], [137.2, 371.0], [136.6, 373.8], [140.5, 374.5], [141.0, 371.7], [141.5, 369.0], [141.9, 366.2], [142.2, 362.9], [142.2, 359.8], [142.4, 357.1], [142.9, 354.5], [143.8, 352.1]], "edge": 0.35 },
+    { "cover": "Path", "polygon": [[136.6, 373.8], [136.2, 376.9], [136.1, 380.0], [136.3, 383.3], [136.7, 386.5], [140.6, 386.0], [140.1, 382.9], [139.9, 380.0], [140.1, 377.2], [140.5, 374.5]], "edge": 0.35 },
+    // Trodden earth: round the toll gate, before the keeper's house, at the sheepfold and under the plum lady's trees
+    { "cover": "Path", "at": [140.5, 361], "radius": 7, "maxY": 33, "edge": 2 },
+    { "cover": "Path", "at": [145.5, 354], "radius": 4.5, "maxY": 34, "edge": 1.5 },
+    { "cover": "Path", "polygon": [[176, 256], [184, 256], [190, 266], [190, 276], [179, 276], [174, 266]], "maxY": 56, "edge": 2 },
+    // The long grass where the wild Pokémon live, on level ground alone
+    { "cover": "GrassDeep", "polygon": [[126, 254], [146, 250], [160, 257], [158, 263], [166, 268], [150, 276], [128, 277]], "maxY": 60, "level": true, "edge": 3 },
+    { "cover": "GrassDeep", "polygon": [[142, 314], [156, 313], [165, 322], [157, 331], [142, 336]], "level": true, "edge": 3 },
+    { "cover": "GrassDeep", "polygon": [[127, 365], [137, 365], [136, 384], [126, 384]], "level": true, "edge": 2 },
+    { "cover": "GrassDeep", "polygon": [[112, 400], [134, 392], [135, 410], [124, 426], [110, 428]], "level": true, "edge": 3 },
+    // The pasture's thin mountain turf round it, down to the first bends
+    { "cover": "Highland", "polygon": [[114, 218], [146, 232], [196, 250], [198, 286], [118, 286]], "minY": 45, "maxY": 63.4, "level": true, "edge": 4 },
+    // The mountains' slopes under their turf where nobody walks, as over Chipeana, up to where the rock takes over
+    { "cover": "GrassDeep", "polygon": [[60, 306], [250, 262], [252, 340], [232, 400], [214, 468], [40, 470], [46, 340]], "minY": 26, "maxY": 80 }
+  ]
+}

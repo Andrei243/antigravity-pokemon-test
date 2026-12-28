@@ -1,0 +1,164 @@
+{
+  "PassGate": [
+    {
+      "en": [
+        "Pass Warden"
+      ],
+      "text": [
+        "Paznica trecătorii"
+      ]
+    },
+    {
+      "en": [
+        "Hold on, please. The pass is no place to be on your own until you've got your feet under you."
+      ],
+      "text": [
+        "Stai puțin, te rog. Trecătoarea nu-i loc de umblat de unul singur până nu prinzi picioare de drum."
+      ]
+    },
+    {
+      "en": [
+        "See the professors on the plateau first. When they've sent you off properly, I'll stand aside."
+      ],
+      "text": [
+        "Treci întâi pe la profesorii de pe podiș. Când te-or porni ei la drum cum se cuvine, mă dau la o parte."
+      ]
+    }
+  ],
+  "Warden": [
+    {
+      "en": [
+        "Pass Warden"
+      ],
+      "text": [
+        "Paznica trecătorii"
+      ]
+    },
+    {
+      "en": [
+        "That's the castle's pass behind me. Sixty metres up, and every bend looks like the last one."
+      ],
+      "text": [
+        "În spatele meu e trecătoarea castelului. Șaizeci de metri de urcat, și fiecare cotitură pare ultima."
+      ]
+    },
+    {
+      "en": [
+        "Up you go, then. Plums, the old toll gate, the beeches, the sheep, and then the castle. If you meet the sheep before the plums, you're coming down."
+      ],
+      "text": [
+        "Hai, urcă. Prunii, vama veche, fagii, oile și apoi castelul. Dacă dai de oi înaintea prunilor, înseamnă că tu cobori."
+      ]
+    }
+  ],
+  "Shepherd": [
+    {
+      "en": [
+        "Shepherd"
+      ],
+      "text": [
+        "Ciobanul"
+      ]
+    },
+    {
+      "en": [
+        "Castle folk buy my cheese, city folk buy my cheese, and I sit in the middle and let them climb. That's business."
+      ],
+      "text": [
+        "Cei de la castel îmi cumpără brânza, cei de la oraș îmi cumpără brânza, iar eu stau la mijloc și-i las să urce. Asta-i negustorie."
+      ]
+    },
+    {
+      "en": [
+        "You look like you came the long way. Here, this morning's milk. Drink it before the next bend, not on it."
+      ],
+      "text": [
+        "Pari să fi venit pe drumul lung. Ține, lapte de azi-dimineață. Bea-l înainte de cotitură, nu în ea."
+      ]
+    },
+    {
+      "en": [
+        "On a clear evening you can see the toll gate's fires from here. The lambs watch them. I think they count them."
+      ],
+      "text": [
+        "În serile senine se văd de aici focurile de la vamă. Mieii se uită la ele. Cred că le numără."
+      ]
+    }
+  ],
+  "TollKeeper": [
+    {
+      "en": [
+        "Toll Keeper"
+      ],
+      "text": [
+        "Vameșul"
+      ]
+    },
+    {
+      "en": [
+        "Halt! Who goes up, and who goes down? A silver penny a cart, a copper a head, sheep by the dozen."
+      ],
+      "text": [
+        "Stai! Cine urcă și cine coboară? Un bănuț de argint de car, unul de aramă de om, oile cu duzina."
+      ]
+    },
+    {
+      "en": [
+        "Ha! Nobody's paid here in three hundred years. I only like to say it. My family kept the gate, so I keep the gate."
+      ],
+      "text": [
+        "Ha! De trei sute de ani n-a mai plătit nimeni aici. Doar îmi place s-o spun. Ai mei au ținut vama, așa că țin și eu vama."
+      ]
+    },
+    {
+      "en": [
+        "But a gate that takes ought to give back now and then. This was in the box this morning. I didn't see who paid it."
+      ],
+      "text": [
+        "Dar o vamă care ia trebuie să mai și dea. Asta era azi-dimineață în cutie. N-am văzut cine a plătit cu ea."
+      ]
+    },
+    {
+      "en": [
+        "The portcullis is stuck up. It has been since my grandfather's day. Walk under it quickly all the same."
+      ],
+      "text": [
+        "Grilajul s-a înțepenit sus, încă de pe vremea bunicului. Tu treci totuși repede pe sub el."
+      ]
+    }
+  ],
+  "PlumLady": [
+    {
+      "en": [
+        "Plum Lady"
+      ],
+      "text": [
+        "Femeia cu prunele"
+      ]
+    },
+    {
+      "en": [
+        "They're my plums, but I'm not counting. The jam takes forty kilos and a whole day of stirring, and everyone in the city wants a jar."
+      ],
+      "text": [
+        "Prunele sunt ale mele, dar nu le număr. La magiun îți trebuie patruzeci de kile și o zi întreagă de amestecat, și tot orașul vrea câte un borcan."
+      ]
+    },
+    {
+      "en": [
+        "The birds bring me these for the ones they steal. Fair's fair. Take a couple."
+      ],
+      "text": [
+        "Păsările îmi aduc astea în locul celor furate. Ce-i drept e drept. Ia și tu două."
+      ]
+    },
+    {
+      "en": [
+        "Come back in autumn and bring strong arms. The spoon's taller than I am."
+      ],
+      "text": [
+        "Întoarce-te la toamnă, și cu brațe tari. Lingura e mai înaltă decât mine."
+      ]
+    }
+  ]
+}

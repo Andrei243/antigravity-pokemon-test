@@ -5769,5 +5769,107 @@
         "personality": 1070854290
       }
     ]
+  },
+  {
+    "id": "carpathia_bird_keeper_smaranda",
+    "name": "Smaranda",
+    "class": "Bird Keeper",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 400,
+    "party": [
+      {
+        "species": "Pupazel",
+        "level": 19,
+        "ivScale": 4,
+        "personality": 882466512
+      },
+      {
+        "species": "Acvilet",
+        "level": 20,
+        "ivScale": 4,
+        "personality": 813536380
+      }
+    ]
+  },
+  {
+    "id": "carpathia_hiker_nelu",
+    "name": "Nelu",
+    "class": "Hiker",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 400,
+    "party": [
+      {
+        "species": "Stejarel",
+        "level": 19,
+        "ivScale": 4,
+        "personality": 1111430928
+      },
+      {
+        "species": "Zimbrel",
+        "level": 20,
+        "ivScale": 4,
+        "personality": 1325819871
+      }
+    ]
+  },
+  {
+    "id": "carpathia_psychic_ozana",
+    "name": "Ozana",
+    "class": "Psychic",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 400,
+    "party": [
+      {
+        "species": "Strigoias",
+        "level": 19,
+        "ivScale": 4,
+        "personality": 194365999
+      },
+      {
+        "species": "Turnulet",
+        "level": 20,
+        "ivScale": 4,
+        "personality": 1392466105
+      }
+    ]
+  },
+  {
+    "id": "carpathia_picnicker_anca",
+    "name": "Anca",
+    "class": "Picnicker",
+    "ai": [
+      "CheckHp"
+    ],
+    "items": [],
+    "prizeMoney": 380,
+    "party": [
+      {
+        "species": "Iepurel",
+        "level": 18,
+        "ivScale": 4,
+        "personality": 1050184283
+      },
+      {
+        "species": "Albinut",
+        "level": 18,
+        "ivScale": 4,
+        "personality": 1075162312
+      },
+      {
+        "species": "Naiet",
+        "level": 19,
+        "ivScale": 4,
+        "personality": 1036799555
+      }
+    ]
   }
 ]
