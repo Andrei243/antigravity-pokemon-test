@@ -159,6 +159,24 @@ public class MoveStagesTests
         }
     }
 
+    /// <summary>Blades of rock are up as the blow lands and down again before anybody else has a turn.</summary>
+    [Fact]
+    public void BladesOfRockStandForAMoment()
+    {
+        var (actor, touch, _) = Ground();
+        actor.Begin(Shown("Stone Edge"), 0f, 1.2f, 1.2f);
+        var act = actor.Staged(0f)!;
+        int Standing(float t)
+        {
+            var things = new List<LandSolid>();
+            touch.Emit(t, new FxList(), new List<LyingQuad>(), things);
+            return things.Count(s => s.Shape == 8);
+        }
+        Assert.Equal(0, Standing(act.Start + 0.1f));
+        Assert.Equal(9, Standing(act.Blow + 0.5f));
+        Assert.Equal(0, Standing(act.Blow + 0.5f + LandTouch.BladesStand + 1.2f));
+    }
+
     /// <summary>A pose is on the spot, waits for nothing and ends as it began.</summary>
     [Fact]
     public void APoseKeepsNobodyWaiting()

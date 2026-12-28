@@ -39,6 +39,9 @@ internal sealed class LandTouch
     /// <summary>The most marks, solids and puffs kept at a time, and the most quads drawn over the land in a frame: the oldest go first.</summary>
     public const int MostMarks = 72, MostSolids = 56, MostPuffs = 90, MostQuads = 260;
 
+    /// <summary>How long blades of rock stand round their foe, seconds.</summary>
+    public const float BladesStand = 1.8f;
+
     private const float PuffTime = 0.8f, BladeTime = 0.9f;
 
     private readonly record struct Mark(LandMarkKind Kind, LandGround Ground, Vector3 At, float Size, float Turn, float Born, float Life);
@@ -600,8 +603,8 @@ internal sealed class LandTouch
         float spin = Rand(s.Seed, 2, 62) * 6f, size = s.Size;
         if (s.Shape == 8)
         {
-            // Driven up out of the ground where it is, leaning, and standing there until it goes down again; out of the water only for a moment
-            float up = MathF.Min(1f, k * 1.6f), down = ground(s.Hit.X, s.Hit.Z) == LandGround.Water ? (time - s.Lands - 0.7f) / 0.5f : (time - s.Lands - (Lasts - Fades)) / Fades;
+            // Driven up out of the ground where it is, leaning, and down again before the next move, which it would hide; out of the water only for a moment
+            float up = MathF.Min(1f, k * 1.6f), down = ground(s.Hit.X, s.Hit.Z) == LandGround.Water ? (time - s.Lands - 0.7f) / 0.5f : (time - s.Lands - BladesStand) / 0.7f;
             if (down >= 1f) return null;
             return new LandSolid(8, s.Hit + Vector3.UnitY * size * (0.42f - 1.45f * (1f - up * (2f - up)) - 1.45f * MathF.Max(0f, down)), size, s.Turn, 0.3f * (Rand(s.Seed, 3, 63) - 0.3f));
         }
