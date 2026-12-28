@@ -35,6 +35,32 @@ internal sealed partial class LandTouch
         }
     }
 
+    /// <summary>The powder a lump of snow comes down in: white about it as it falls, blown off it as it lands.</summary>
+    private static void Powder(int seed, in LandSolid lump, float since, FxList fx)
+    {
+        float share = 1f - Smooth(0.1f, 0.9f, since), grown = 1f + MathF.Max(0f, since) * 1.6f;
+        if (share <= 0.02f) return;
+        for (int i = 0; i < 3; i++)
+        {
+            var off = new Vector3(Rand(seed, i, 121) - 0.5f, 0.35f * Rand(seed, i, 122), Rand(seed, i, 123) - 0.5f);
+            fx.Sprite(FxShape.Smoke, lump.At + off * lump.Size * 1.1f * grown, lump.Size * 0.85f * grown, Fx.Fade(new Raylib_cs.Color(250, 252, 255, 255), 0.8f * share), FxBlend.Alpha, i * 2f + lump.Turn, depth: true);
+        }
+    }
+
+    /// <summary>A ridge heaved up out of the ground from the one to the other, as high as a knee, there as the blow lands.</summary>
+    private void Ploughed(BodyAct act, Vector3 home, Vector3 toward, Vector3 across, float length)
+    {
+        int lumps = Math.Clamp((int)(length / 0.26f), 8, 30);
+        bool wet = GroundAt(OnLand(home)) == LandGround.Water;
+        for (int i = 0; i < lumps; i++)
+        {
+            float s = 0.7f + (length - 1f) * (i + 0.5f) / lumps, when = act.Start + 0.2f + (act.Blow - act.Start - 0.2f) * (i + 0.5f) / lumps;
+            var at = home + toward * s + across * ((Rand(act.Seed, i, 151) - 0.5f) * 0.5f);
+            if (!wet) Throw(3, at - Vector3.UnitY * 0.5f, at, default, when, 0.14f, 0.24f + 0.22f * Rand(act.Seed, i, 152), act.Seed + 100 + i);
+            if (i % 2 == 0) Thud(at, when, wet ? 0.55f : 0.45f, act.Seed + 20 + i, 6, 1.1f);
+        }
+    }
+
     /// <summary>What breaks out of a body tears the land about it open: a scorched bowl with its clods, cracks running out of it, and a ring of dust over the hill.</summary>
     private void Blasted(BodyAct act, Vector3 home, float wide)
     {

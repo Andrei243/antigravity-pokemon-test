@@ -304,7 +304,7 @@ internal sealed partial class LandTouch
                 if (stones) Lay(LandMarkKind.Crack, home + toward * 0.3f, 0.5f * me.Tall + 0.3f, 0.7f, act.Start + 0.45f);
                 // (one that lands several times throws one thing for each)
                 bool each = act.Blows > 1 && act.Thrown != Thrown.Nothing;
-                int count = each ? act.Blows : things > 0 ? things : act.Thrown switch { Thrown.Spikes => 9, Thrown.Stones => 8, Thrown.Snow => 10, Thrown.Clods => 5, Thrown.Ice => 7, Thrown.Seeds => 6, _ => 0 };
+                int count = each ? act.Blows : things > 0 ? things : act.Thrown switch { Thrown.Spikes => 9, Thrown.Stones => 8, Thrown.Snow => 14, Thrown.Clods => 5, Thrown.Ice => 7, Thrown.Seeds => 6, _ => 0 };
                 for (int i = 0; i < count; i++)
                 {
                     float a = spikes ? i * MathF.Tau / 9f + 0.3f * Rand(seed, i, 2) : Rand(seed, i, 2) * MathF.Tau, wide = spikes ? 0.35f * foe.HalfWidth + 0.35f + 0.2f * (i % 3) : i < 2 || each || things > 0 ? 0.25f * foe.HalfWidth : 0.4f + (1.2f + 0.3f * foe.Tall) * Rand(seed, i, 3);
@@ -348,6 +348,7 @@ internal sealed partial class LandTouch
 
             case ActWay.Call when act.Call == CalledUp.Tremor:
             {
+                if (act.Stage is { Ploughs: true }) Ploughed(act, home, toward, across, length);
                 Thud(home, act.Blow, 1.1f * big, seed, 16);
                 for (int i = 0; i < 3; i++)
                 {
@@ -459,7 +460,12 @@ internal sealed partial class LandTouch
         gusts.RemoveAll(g => time > g.Born + g.Life);
         rings.RemoveAll(r => time > r.Born + 1.8f);
         foreach (var m in marks) if (time >= m.Born) Lie(m, time, lying);
-        foreach (var s in solids) if (Where(s, time) is { } thing) things.Add(thing);
+        foreach (var s in solids)
+            if (Where(s, time) is { } thing)
+            {
+                things.Add(thing);
+                if (thing.Shape == 6 && thing.Size > 0.28f) Powder(s.Seed, thing, time - s.Lands, fx);
+            }
         bool Full() => fx.Quads.Count - before >= MostQuads;
         // (the newest first, so that a full picture loses what is going already)
         for (int i = puffs.Count - 1; i >= 0 && !Full(); i--)

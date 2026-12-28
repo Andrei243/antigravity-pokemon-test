@@ -432,6 +432,7 @@ public sealed partial class BattleRenderer
                 Bring(side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player, all: false);
                 LandBlows.Lashes(act, anim.Time, places, BattleActor.Across(side), fx);
                 LandBlows.Funnel(act, anim.Time, places, fx);
+                LandBlast.Emit(act, anim.Time, places, fx);
                 LandBlows.Wreath(act, anim.Time, landBodies[(int)side], on.Actor.SizeOf(side), fx);
             }
         // The marks about each body, seen as the stage's camera sees them there
@@ -739,6 +740,7 @@ public sealed partial class BattleRenderer
         float size = scale * a.Grow * motion.Grow;
         if (size <= 0.001f) return;
         var stands = Matrix4x4.CreateScale(size * width, size * tall, size * width);
+        if (acts.Twist != 0f) stands *= Matrix4x4.CreateRotationY(acts.Twist);
         // (tipped about its middle, or a body in the air would swing about its feet)
         if (acts.Pitch != 0f) stands *= Matrix4x4.CreateTranslation(0f, -h * 0.45f, 0f) * Matrix4x4.CreateRotationX(acts.Pitch) * Matrix4x4.CreateTranslation(0f, h * 0.45f, 0f);
         if (acts.Roll != 0f) stands *= Matrix4x4.CreateTranslation(0f, -h * 0.5f, 0f) * Matrix4x4.CreateRotationZ(acts.Roll) * Matrix4x4.CreateTranslation(0f, h * 0.5f, 0f);

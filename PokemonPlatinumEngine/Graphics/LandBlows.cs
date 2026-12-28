@@ -17,7 +17,7 @@ namespace PokemonPlatinumEngine.Graphics;
 internal static class LandBlows
 {
     /// <summary>Whether a shape of a recipe is the stage's picture of the very limb that strikes here.</summary>
-    public static bool StandsFor(BodyAct act, FxShape shape) => act.Way switch
+    public static bool StandsFor(BodyAct act, FxShape shape) => act.Stage?.Without is { } without && shape == without || act.Way switch
     {
         ActWay.Leap => shape is FxShape.Foot || act.Limb is LandBlow.Punch or LandBlow.Slam && shape is FxShape.Fist or FxShape.Palm,
         ActWay.Strike => act.Limb switch
@@ -117,19 +117,23 @@ internal static class LandBlows
     public static void Funnel(BodyAct act, float time, FxPlaces places, FxList fx)
     {
         if (act.Stage is not { Funnel: true }) return;
+        // (one that shuts its foe in where it stands is a whirl of its own)
+        if (act.Stage.Rooted)
+        {
+            LandWhirl.Emit(act, time, places, fx);
+            return;
+        }
         float share = BattleActor.Smooth(act.Start + 0.1f, act.Start + 0.4f, time) * (1f - BattleActor.Smooth(act.Blow + 0.45f, act.Blow + 0.95f, time));
         if (share <= 0.02f) return;
         var foe = act.Side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player;
         var from = places.Feet(act.Side, 0) + BattleActor.Toward(act.Side) * (places.Height(act.Side, 0) + 0.8f);
         var to = places.Feet(foe, 0) + (act.Lands ? Vector3.Zero : BattleActor.Across(act.Side) * 2.5f);
-        // (one that comes up where its foe stands goes nowhere)
-        if (act.Stage.Rooted) from = to;
         var foot = Vector3.Lerp(from, to, BattleActor.Smooth(act.Start + 0.25f, act.Blow, time)) with { Y = BattleFrame.Floor };
-        float tall = (3.2f + 1.1f * places.Height(foe, 0)) * act.Stage.Size, slim = MathF.Sqrt(act.Stage.Size), t = time - act.Start;
+        float tall = 3.2f + 1.1f * places.Height(foe, 0), t = time - act.Start;
         var col = MoveFx.ColorsOf(act.Type);
         for (int i = 0; i < 84; i++)
         {
-            float u = (i % 14 + 0.5f) / 14f, a = i * 1.047f + t * (11f - 4f * u) + u * 4f, wide = (0.35f + 1.5f * u * u + 0.35f * u) * (0.9f + 0.2f * Fx.Rand(act.Seed, i, 91)) * slim;
+            float u = (i % 14 + 0.5f) / 14f, a = i * 1.047f + t * (11f - 4f * u) + u * 4f, wide = (0.35f + 1.5f * u * u + 0.35f * u) * (0.9f + 0.2f * Fx.Rand(act.Seed, i, 91));
             // (its foot drags behind its head)
             var middle = foot + Vector3.UnitY * tall * u + new Vector3(MathF.Sin(t * 5f + u * 3f), 0f, MathF.Cos(t * 4.3f + u * 3f)) * 0.16f * u;
             var at = middle + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide;

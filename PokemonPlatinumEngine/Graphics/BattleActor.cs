@@ -31,6 +31,9 @@ internal struct ActorBody
     /// <summary>Turned about its own length, radians (plan 50 · IP6).</summary>
     public float Roll;
 
+    /// <summary>Turned about its own upright before it is tipped, radians: a drill that flies head first (IP6).</summary>
+    public float Twist;
+
     /// <summary>Pressed flat, and how many of its heights it is under the ground.</summary>
     public float Squash, Sunk;
 
@@ -114,7 +117,9 @@ internal sealed partial class BattleActor
         // Struck several times: jolted by each, thrown by the last
         public int Blows { get; init; } = 1;
         public float Between { get; init; }
-        public float Last => At + (Blows - 1) * Between;
+        // Held where it stands before it is let go (IP6)
+        public float Held { get; init; }
+        public float Last => At + Held + (Blows - 1) * Between;
 
         /// <summary>Thrown head over heels, and how deep the ground has it, of its own height (IP6).</summary>
         public bool Over { get; init; }
@@ -244,8 +249,7 @@ internal sealed partial class BattleActor
         Set(act);
         if (lands && !doll) (struckBefore[I(Other(side))], struck[I(Other(side))]) = (struck[I(Other(side))], BlowOf(act, me, foe) with
         {
-            // (what is held is shaken for as long as it is held, and thrown as it is let go)
-            Blows = holds > 0f ? 3 : times, Between = holds > 0f ? holds / 2f : between, Over = stage is { Tosses: true }, Sinks = stage?.Sinks ?? 0f
+            Blows = times, Between = between, Held = holds, Over = stage is { Tosses: true }, Sinks = stage?.Sinks ?? 0f
         });
         touch?.Acted(act, HomeOf(side), HomeOf(Other(side)), Toward(side), Across(side), me, foe);
         return act.Blow - BattleAnimator.ImpactTime - time;
@@ -343,7 +347,6 @@ internal sealed partial class BattleActor
         body.Acting = true;
         float flurry = (act.Blows - 1) * act.Between, stays = Stay + flurry + act.Holds;
         if (act.Way is ActWay.Strike or ActWay.Leap) Strikes(act, time, ref body);
-        TurnsOnTheWay(act, time, ref body);
         void At(ref ActorBody b, float along, float up = 0f) => b.Feet = home + toward * along + Vector3.UnitY * up;
         switch (act.Way)
         {
@@ -539,6 +542,7 @@ internal sealed partial class BattleActor
                 body.Airborne = true;
                 break;
         }
+        TurnsOnTheWay(act, me, time, ref body);
     }
 
     /// <summary>What a body does on the spot (<see cref="LandPose"/>), over 1.2 seconds; its effect leaves it 0.35 in.</summary>
@@ -673,7 +677,17 @@ internal sealed partial class BattleActor
 
     private static void GivesWay(Struck blow, ActorSize me, float since, ref ActorBody body)
     {
-        float last = blow.Last - blow.At;
+        if (since < blow.Held)
+        {
+            // Pressed and shaken where it stands for as long as it is held
+            float shut = Smooth(0f, 0.1f, since) * (1f - Smooth(blow.Held - 0.08f, blow.Held, since));
+            body.Squash += 0.07f * shut * (1f + MathF.Sin(since * 24f));
+            body.Pitch -= 0.1f * shut * (1f + 0.6f * MathF.Sin(since * 24f));
+            body.Feet += blow.Way * (0.08f * me.Tall * shut * MathF.Sin(since * 24f));
+            return;
+        }
+        since -= blow.Held;
+        float last = (blow.Blows - 1) * blow.Between;
         if (since < last)
         {
             // Jolted by each of several, and back on its feet for the next

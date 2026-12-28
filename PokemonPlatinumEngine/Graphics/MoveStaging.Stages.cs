@@ -61,7 +61,7 @@ internal enum LandPose
     /// <summary>Run down flat into itself, and up again (IP6).</summary>
     Melt,
     /// <summary>Rocked from side to side with what it sings or gives off (IP6).</summary>
-    Sway,
+    Croon,
     /// <summary>Once about itself with a hop (IP6).</summary>
     Twirl,
     /// <summary>Shaking low as it gathers, then thrown open (IP6).</summary>

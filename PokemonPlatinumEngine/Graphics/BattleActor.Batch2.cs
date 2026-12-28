@@ -10,13 +10,26 @@ internal sealed partial class BattleActor
     /// A body that turns as it goes to its foe, about its own length or upright: from its first step, quicker and quicker, on
     /// through the blow, and come to rest facing it, whole turns made.
     /// </summary>
-    private static void TurnsOnTheWay(BodyAct act, float time, ref ActorBody body)
+    private static void TurnsOnTheWay(BodyAct act, ActorSize me, float time, ref ActorBody body)
     {
-        if (act.Stage is not { } stage || act.Way is not (ActWay.Strike or ActWay.Leap) || stage.Rolls == 0 && stage.Spins == 0) return;
+        if (act.Stage is not { } stage || act.Way is not (ActWay.Strike or ActWay.Leap) || stage.Drills == 0 && stage.Spins == 0) return;
         float from = act.Start + MoveStaging.Gather * 0.6f, to = act.LastBlow + TurnsOn, u = Math.Clamp((time - from) / (to - from), 0f, 1f);
         // (at its quickest over the last of the way and through the blow)
         float turned = u * u * (3f - 2f * u);
-        body.Roll += MathF.Tau * stage.Rolls * turned;
+        if (stage.Drills > 0)
+        {
+            // What is long lies along its way already; who stands upright flies at its foe head first
+            float air = Smooth(0f, 0.25f, u) * (1f - Smooth(0.78f, 1f, u));
+            if (me.Plan is BodyPlan.Quadruped or BodyPlan.Serpent or BodyPlan.Fish) body.Roll += MathF.Tau * stage.Drills * turned;
+            else
+            {
+                body.Twist = MathF.Tau * stage.Drills * turned;
+                body.Pitch += 1.3f * air;
+            }
+            body.Feet += Vector3.UnitY * (0.3f * me.Tall * air);
+            body.Airborne |= air > 0.05f;
+            body.Moving *= 1f - air;
+        }
         body.Spin += MathF.Tau * stage.Spins * turned;
     }
 
@@ -34,7 +47,7 @@ internal sealed partial class BattleActor
                 body.Crouch = held;
                 body.Squash = held * (0.58f + 0.05f * MathF.Sin(t * 19f));
                 break;
-            case LandPose.Sway:
+            case LandPose.Croon:
             {
                 float swing = MathF.Sin(Math.Clamp(t / 1.15f, 0f, 1f) * MathF.Tau * 2f), out_ = Smooth(0f, 0.15f, t) * (1f - Smooth(1f, 1.15f, t));
                 body.Roll = 0.2f * swing * out_;

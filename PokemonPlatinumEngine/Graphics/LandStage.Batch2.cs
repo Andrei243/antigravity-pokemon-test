@@ -4,7 +4,7 @@ namespace PokemonPlatinumEngine.Graphics;
 internal sealed partial record LandStage
 {
     /// <summary>How often its user turns about its own length on the way to its foe, like a drill (Drill Peck, Drill Run).</summary>
-    public int Rolls { get; init; }
+    public int Drills { get; init; }
 
     /// <summary>How often its user turns about itself, upright, on the way to its foe, like a top (Rapid Spin, Gyro Ball).</summary>
     public int Spins { get; init; }
@@ -29,6 +29,12 @@ internal sealed partial record LandStage
 
     /// <summary>How wide the land about its user is torn open by what breaks out of it, metres (Explosion, Lava Plume); nought for not at all.</summary>
     public float Blast { get; init; }
+
+    /// <summary>A tremor that ploughs a ridge of the ground up before it, all the way to its foe (Bulldoze).</summary>
+    public bool Ploughs { get; init; }
+
+    /// <summary>A shape of its recipe that stands for the very body that goes there, left out.</summary>
+    public FxShape? Without { get; init; }
 
     /// <summary>A burst round its user is filmed over the whole line, as what comes over the land is: it takes in both.</summary>
     public bool Whole { get; init; }

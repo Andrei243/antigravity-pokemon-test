@@ -62,10 +62,10 @@ public class MoveStagesBatch2Tests
     [Fact]
     public void ABodyThatTurnsStopsFacingItsFoe()
     {
-        foreach (string move in MoveStaging.MovesOf("IP6").Where(m => MoveStaging.StageOf(m) is { Rolls: > 0 } or { Spins: > 0 }))
+        foreach (string move in MoveStaging.MovesOf("IP6").Where(m => MoveStaging.StageOf(m) is { Drills: > 0 } or { Spins: > 0 }))
         {
             var (actor, _, _, act) = Played(move);
-            float Turn(float t) => actor.Of(BattleSide.Player, t) is var b ? b.Roll + b.Spin : 0f;
+            float Turn(float t) => actor.Of(BattleSide.Player, t) is var b ? b.Roll + b.Spin + b.Twist : 0f;
             Assert.Equal(0f, Turn(act.Start + 0.05f), 3);
             Assert.True(Turn(act.Blow) - Turn(act.Blow - 0.1f) > 0.5f, move);
             float end = Turn(act.LastBlow + BattleActor.TurnsOn + 0.05f) / MathF.Tau;
@@ -135,7 +135,7 @@ public class MoveStagesBatch2Tests
             Assert.NotEmpty(fx.Quads);
             return fx.Quads.Min(q => Vector3.Distance(q.Center with { Y = 0f }, frame.Feet(BattleSide.Enemy) with { Y = 0f }));
         }
-        Assert.True(Nearest("Fire Spin", 0.5f) < 1f);
+        Assert.True(Nearest("Fire Spin", 1f) < 1f);
         Assert.True(Nearest("Hurricane", 0.4f) > 2f);
     }
 
