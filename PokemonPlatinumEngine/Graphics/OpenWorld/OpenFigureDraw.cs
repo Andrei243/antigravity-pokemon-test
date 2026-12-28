@@ -302,7 +302,8 @@ internal sealed class OpenFigureDraw
                 if (view is { } v && !Sees(v, f)) { off++; continue; }
                 var (person, _) = PoseOf(f, time);
                 // (turned the way its grown motion has it, which eases and step-turns: plan 30 · FM6)
-                float turned = grownMotion.TryGetValue(f.Key, out var gm) ? gm.Yaw : f.Yaw;
+                // (whoever sits or lies faces the way they were set, carried along or not)
+                float turned = (f.Posed is null or Overworld.Stance.Stand) && grownMotion.TryGetValue(f.Key, out var gm) ? gm.Yaw : f.Yaw;
                 var root = Matrix4x4.CreateRotationY(turned) * Matrix4x4.CreateTranslation(f.Feet);
                 if (f.Dancing && f.Posed is null or Overworld.Stance.Stand && person.WalkBlend < 0.05f)
                 {

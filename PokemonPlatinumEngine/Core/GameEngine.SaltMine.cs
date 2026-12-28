@@ -42,6 +42,8 @@ public partial class GameEngine
         // The boat stays where it came to, with whoever is aboard, until its script has the dark over it and says where it lies
         bool there = flow.Story.Has(SaltMine.BoatWestFlag) == (p.Piece == SetPiece.BoatWest);
         if (p.Piece != SetPiece.MineLift && !there && age < length + 3f) return (p.Piece, age);
+        // and the cage hangs where it jammed, the two still in it, until the scene has them gone
+        if (p.Piece == SetPiece.MineLift && age >= length && ScriptRunning && !flow.Story.Has(SaltMine.GoneFlag)) return (p.Piece, age);
         minePiece = null;
         return null;
     }
