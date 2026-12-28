@@ -31,6 +31,19 @@ internal static class LandBlows
         _ => false
     };
 
+    /// <summary>
+    /// Nothing happens to a foe nobody has come to yet: what a recipe has about it before the blow (the stage's user is
+    /// upon it from the first moment) is left out while whoever strikes, or what it reaches with, is still on its way.
+    /// </summary>
+    public static void NotYet(BodyAct act, float age, FxPlaces places, FxList fx)
+    {
+        if (act.Way is not (ActWay.Strike or ActWay.Leap or ActWay.Lash) || age >= BattleAnimator.ImpactTime - 0.07f) return;
+        Vector3 own = places.Body(act.Side, 0), foe = places.Body(act.Side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player, 0);
+        bool AtTheFoe(Vector3 p) => Vector3.DistanceSquared(p, foe) < Vector3.DistanceSquared(p, own);
+        fx.Quads.RemoveAll(q => AtTheFoe(q.Center));
+        fx.Ribbons.RemoveAll(r => AtTheFoe(r.Points[^1]) && AtTheFoe(r.Points[0]));
+    }
+
     /// <summary>Whether what a recipe has at the foe is turned to the camera there.</summary>
     public static bool Faces(BodyAct act) => act.Way is ActWay.Strike or ActWay.Leap or ActWay.Lash || act.Stage is { Faces: true };
 
@@ -125,7 +138,7 @@ internal static class LandBlows
                     line[i] = Vector3.Lerp(root, to, u * reach) + across * (swing * bow * (1f - 0.6f * reach) + 0.35f * wave * MathF.Sin(u * 9f - t * 26f) * u)
                         + Vector3.UnitY * (0.35f * bow * (0.4f + wave) + 0.12f * wave * MathF.Sin(u * 11f - t * 22f));
                 }
-                float w = thick * MathF.Max(0.55f, MathF.Sqrt(tall));
+                float w = thick * 1.9f * MathF.Max(0.6f, MathF.Sqrt(tall));
                 fx.Ribbon(line, w * 1.5f, Fx.Fade(main, 1f), FxBlend.Alpha, FxShape.Beam, depth: true);
                 fx.Ribbon(line, w * 0.6f, Fx.Fade(light, 0.95f), FxBlend.Alpha, FxShape.Beam, depth: true);
                 fx.Sprite(look == LashLook.Vine ? FxShape.Leaf : FxShape.Dot, line[^1], w * (look == LashLook.Vine ? 2.4f : 1.1f), light, FxBlend.Alpha, t * 12f, depth: true);

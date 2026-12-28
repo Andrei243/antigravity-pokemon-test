@@ -105,6 +105,8 @@ partial class Harness
         var images = new List<Image>();
         BackToTheMenu(b);
         if (b.HUD.MenuState != BattleMenuState.Main) { InPlaceWrong(where, "the menu never came"); return images; }
+        // (nothing left to chance: it lands, plainly, and does no more than hit)
+        (b.Random as BattleRandom)?.Force(RollKind.Accuracy, 0).Force(RollKind.Critical, 1).Force(RollKind.SideEffect, 99);
         // (both whole, and nobody asleep, away or poisoned from the move before)
         foreach (var p in new[] { b.PlayerPokemon, b.EnemyPokemon }) { p.CurrentHP = p.MaxHP; p.Status = StatusCondition.None; }
         b.PlayerPokemon.Moves.Clear();
@@ -120,7 +122,9 @@ partial class Harness
         string filmed = "nothing";
         for (int i = 0; i < 1500; i++)
         {
-            Frames(1);
+            // (nobody looks at the lines before it)
+            if (act == null && cue == null) Skip(1 / 60.0, draws: i % 6 == 0);
+            else Frames(1);
             waited += 1 / 60f;
             float now = b.Anim.Time;
             var land = game.BattleLand;
@@ -166,7 +170,7 @@ partial class Harness
         while (pictures && images.Count is > 0 and < 5) images.Add(LandImage());
         // Long over: nothing hangs in the air
         BackToTheMenu(b);
-        for (int i = 0; i < 150; i++) Frames(1);
+        Skip(2.5);
         // (what a condition, a screen or a weather goes on drawing is meant to be there)
         bool quiet = !b.Anim.FieldLook.Any && b.Anim.Weather == BattleWeather.None && b.PlayerPokemon.Status == StatusCondition.None && b.EnemyPokemon.Status == StatusCondition.None;
         if (game.BattleLand is { } after) InPlaceWrong(where, LandChecks.LeftHanging(after.Frame, quiet ? game.BattleRenderer.LandWorldFx : new FxList(), game.BattleRenderer.LandThings));
@@ -241,6 +245,9 @@ partial class Harness
         Console.WriteLine(inPlaceWrong == 0 ? $"  {moves.Length} moves, every check held" : $"!! {inPlaceWrong} checks failed");
     }
 
+    /// <summary>Moves after which the next is played in a battle of its own: whoever used one is not there, not free to choose, or not done with it.</summary>
+    static readonly HashSet<string> LeavesSomething = new() { "U-turn", "Volt Switch", "Flip Turn", "Thrash", "Outrage", "Petal Dance", "Raging Fury", "Uproar", "Future Sight", "Rollout", "Ice Ball", "Hyper Beam", "Giga Impact", "Explosion", "Self-Destruct", "Final Gambit" };
+
     /// <summary>Moves on sheets of seven, a row to each: before, at and after its blow on the meadow, then the blow on every other ground and on the stage.</summary>
     void InPlaceBoards(List<(string Name, LandSite Site, string Mine, string Foe)> sites, string[] moves)
     {
@@ -248,32 +255,43 @@ partial class Harness
         int first = int.TryParse(Environment.GetEnvironmentVariable("INPLACE_FROM"), out int from) ? from : 0;
         for (int at = first; at < moves.Length; at += each)
         {
-            var rows = new List<(string, List<Image>)>();
-            foreach (string move in moves.Skip(at).Take(each))
+            var batch = moves.Skip(at).Take(each).ToArray();
+            var pictures = batch.ToDictionary(m => m, _ => new List<Image>());
+            // (a ground at a time, and one battle for as long as nothing of a move is left in it: the land is far to load)
+            foreach (var (ground, site, mine, foe) in sites.Append(("the stage", sites[0].Site, sites[0].Mine, sites[0].Foe)))
             {
-                var row = new List<Image>();
-                foreach (var (ground, site, mine, foe) in sites.Append(("the stage", sites[0].Site, sites[0].Mine, sites[0].Foe)))
+                game.BattlesOnTheLand = ground != "the stage";
+                BattleEngine b = null;
+                foreach (string move in batch)
                 {
-                    game.BattlesOnTheLand = ground != "the stage";
-                    var b = InPlaceMeet(ground, site, mine, foe);
-                    if (b == null || game.BattlesOnTheLand && game.BattleLand == null) { Console.WriteLine($"!! no battle on the {ground}"); LandLeave(); continue; }
+                    b ??= InPlaceMeet(ground, site, mine, foe);
+                    if (b == null || game.BattlesOnTheLand && game.BattleLand == null) { Console.WriteLine($"!! no battle on the {ground}"); LandLeave(); break; }
                     var shots = InPlacePlay(b, $"{move}, {ground}", move);
                     for (int i = 0; i < shots.Count; i++)
                     {
                         var img = shots[i];
-                        bool kept = ground == sites[0].Name ? i is >= 1 and <= 3 : i == 2;
-                        if (kept)
+                        if (ground == sites[0].Name ? i is >= 1 and <= 3 : i == 2)
                         {
                             Raylib.ImageResize(ref img, 340, 191);
-                            row.Add(img);
+                            pictures[move].Add(img);
                         }
                         else Raylib.UnloadImage(img);
                     }
-                    LandLeave();
+                    game.BattleLand?.Touch.Forget();
+                    if (b.IsBattleOver || MoveDatabase.Get(move)!.Category == MoveCategory.Status || LeavesSomething.Contains(move))
+                    {
+                        LandLeave();
+                        b = null;
+                    }
                 }
-                var data = MoveDatabase.Get(move)!;
-                rows.Add(($"{move}: {MoveStaging.WayOf(data, data.Target is MoveTarget.User or MoveTarget.UserSide)} {(data.Category == MoveCategory.Status ? "" : MoveStaging.BlowOf(data))}   {string.Join(", ", sites.Select(s => s.Name))}, the stage", row));
+                if (b != null) LandLeave();
             }
+            var rows = batch.Select(move =>
+            {
+                var data = MoveDatabase.Get(move)!;
+                string way = $"{MoveStaging.WayOf(data, data.Target is MoveTarget.User or MoveTarget.UserSide)} {(data.Category == MoveCategory.Status ? MoveStaging.StageOf(move)?.Pose.ToString() ?? "" : MoveStaging.BlowOf(data))}";
+                return ($"{move}: {way}   {string.Join(", ", sites.Select(s => s.Name))}, the stage", pictures[move]);
+            }).ToList();
             InPlaceSheet($"il_board_{at / each:00}", rows, 340, 191);
         }
         game.BattlesOnTheLand = true;

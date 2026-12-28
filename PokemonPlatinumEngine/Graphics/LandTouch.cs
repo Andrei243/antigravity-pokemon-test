@@ -143,6 +143,17 @@ internal sealed class LandTouch
         if (GroundAt(OnLand(local)) != LandGround.Water) Clods(local, rim * 1.2f, 8, born, seed);
     }
 
+    /// <summary>Everything gone at once: for a tool that plays one move after another on the same ground.</summary>
+    public void Forget()
+    {
+        marks.Clear();
+        puffs.Clear();
+        solids.Clear();
+        gusts.Clear();
+        rings.Clear();
+        wave = null;
+    }
+
     /// <summary>The grass laid down in a ring by a dance.</summary>
     public void Danced(BodyAct act, Vector3 home, ActorSize me)
     {

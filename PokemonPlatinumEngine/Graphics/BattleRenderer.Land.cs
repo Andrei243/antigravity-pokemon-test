@@ -409,7 +409,11 @@ public sealed partial class BattleRenderer
             {
                 MoveFx.Play(cue, places, aside);
                 // (the stage's picture of a foot or a fist stands in for the limb that strikes here)
-                if (act != null) aside.Quads.RemoveAll(q => LandBlows.StandsFor(act, q.Shape));
+                if (act != null)
+                {
+                    aside.Quads.RemoveAll(q => LandBlows.StandsFor(act, q.Shape));
+                    LandBlows.NotYet(act, cue.ShownAge, places, aside);
+                }
             }
             // What is drawn at the foe for the stage's one camera is turned to this one
             if (act != null && LandBlows.Faces(act) && cue.FromSide != cue.ToSide) Bring(cue.ToSide, all: false);

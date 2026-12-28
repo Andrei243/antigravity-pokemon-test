@@ -26,7 +26,7 @@ internal static partial class MoveStaging
         Row(new() { Blow = LandBlow.Tail }, "Slam, Aqua Tail, Iron Tail");
         Row(new() { Blow = LandBlow.Wing }, "Steel Wing");
         // Many blows where the rules have one
-        Row(new() { Blow = LandBlow.Punch, Blows = 5 }, "Close Combat");
+        Row(new() { Blow = LandBlow.Punch, Blows = 5, Bare = true }, "Close Combat");
         Row(new() { Blow = LandBlow.Punch, Blows = 3 }, "Play Rough, Reversal");
         Row(new() { Blow = LandBlow.Slam, Blows = 3 }, "Thrash, Outrage");
         Row(new() { Blow = LandBlow.Ram, Blows = 3 }, "Flail");
