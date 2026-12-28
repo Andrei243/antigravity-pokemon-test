@@ -16,8 +16,7 @@ internal static partial class MoveStaging
         Row(new() { Blow = LandBlow.Ram }, "Extreme Speed, Nuzzle");
         Row(new() { Blow = LandBlow.Butt }, "Zen Headbutt");
         Row(new() { Blow = LandBlow.Bite, Own = FxShape.Fang }, "Leech Life, Poison Fang, Psychic Fangs");
-        // (the tongue is the recipe's own: nobody here has a clip for one)
-        Row(new() { Blow = LandBlow.Bite, Keeps = 0.25f }, "Lick");
+        Row(new() { Blow = LandBlow.Bite, Keeps = 0.25f, Lash = LashLook.Tongue, Bare = true }, "Lick");
         Row(new() { Blow = LandBlow.Bite, Own = FxShape.Fang, Keeps = 0.55f }, "Jaw Lock");
         Row(new() { Blow = LandBlow.Punch }, "Bullet Punch, Ice Punch, Rock Smash, Revenge, Branch Poke");
         Row(new() { Blow = LandBlow.Slam }, "Ice Hammer, Fake Out, Skitter Smack, Cross Chop, Beat Up");
@@ -29,8 +28,9 @@ internal static partial class MoveStaging
         Row(new() { Blow = LandBlow.Tail }, "Brutal Swing, Tail Slap");
         Row(new() { Blow = LandBlow.Tail, Lifts = 1.2f }, "Dragon Tail");
         // Wrapped in what they are of, and rolled up
-        Row(new() { Blow = LandBlow.Ram, Wreathed = true }, "Flame Charge, Electro Drift, Blazing Torque, Combat Torque");
+        Row(new() { Blow = LandBlow.Ram, Wreathed = true }, "Flame Charge, Blazing Torque, Combat Torque");
         Row(new() { Blow = LandBlow.Ram, Wreathed = true, Lifts = 1.3f }, "Waterfall");
+        Row(new() { Blow = LandBlow.Ram, Wreathed = true, Bare = true }, "Electro Drift");
         Row(new() { Blow = LandBlow.Ram, Rolls = true }, "Rollout");
         Row(new() { Blow = LandBlow.Ram, Rolls = true, Wreathed = true, Bare = true }, "Flame Wheel");
         Row(new() { Way = ActWay.Strike, Blow = LandBlow.Ram, Rolls = true, Wreathed = true, Bare = true }, "Aura Wheel");
@@ -70,7 +70,7 @@ internal static partial class MoveStaging
         // ---- on the spot
         Row(new() { Pose = LandPose.Cry }, "Noble Roar, Eerie Impulse");
         Row(new() { Pose = LandPose.Cast }, "Gastro Acid, Venom Drench, Worry Seed, Simple Beam, Spore, Cotton Spore, Sweet Kiss, Trick-or-Treat, Topsy-Turvy, Defog");
-        Row(new() { Pose = LandPose.Stare }, "Mean Look, Disable, Imprison");
+        Row(new() { Pose = LandPose.Stare }, "Mean Look, Disable");
         Row(new() { Pose = LandPose.Hop }, "Encore, Stuff Cheeks, Work Up");
         Row(new() { Pose = LandPose.Dash }, "Autotomize, Detect");
         Row(new() { Pose = LandPose.Sway }, "Play Nice, Tickle, Attract, Metronome, Teeter Dance, Tearful Look");
@@ -80,9 +80,10 @@ internal static partial class MoveStaging
         // Between the two, or over them both
         Row(new() { Pose = LandPose.Cast, Wide = true }, "Spikes, Strength Sap");
         Row(new() { Pose = LandPose.Cast, Wide = true, AtFoe = true }, "Sticky Web");
-        Row(new() { Pose = LandPose.Stare, Wide = true }, "Skill Swap, Guard Swap, Power Split, Pain Split");
+        Row(new() { Pose = LandPose.Stare, Wide = true }, "Skill Swap, Guard Swap, Power Split, Pain Split, Imprison");
         Row(new() { Pose = LandPose.Dash, Wide = true }, "Trick, Switcheroo");
-        Row(new() { Pose = LandPose.Summon, Wide = true }, "Hail, Haze, Gravity, Wonder Room, Magic Room");
+        Row(new() { Pose = LandPose.Summon, Wide = true }, "Haze, Wonder Room, Magic Room");
+        Row(new() { Pose = LandPose.Summon, Wide = true, AtFoe = true }, "Hail, Gravity");
         Row(new() { Pose = LandPose.Stand }, "Teleport, Clangorous Soul, Fillet Away, Power Trick");
     }
 }

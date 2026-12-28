@@ -219,11 +219,13 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
         // (one that seizes its foe is there before the blow; and a foe that is thrown up has room over it, IP7)
         float arrives = act.Toss > 0f ? 1f - act.Toss / (act.Blow - act.Start) : 1f;
         double k = Math.Min(1, share), near = BattleActor.Smooth(0.45f * arrives, arrives, (float)k), thrown = act.Lands ? (act.Stage?.Lifts ?? 0f) * BattleActor.Smooth(0.2f * arrives, arrives, (float)k) : 0;
+        // (and the picture comes down with it)
+        if (act.Toss > 0f) thrown *= 1 - 0.65 * BattleActor.Smooth(arrives + 0.6f * (1f - arrives), 1f, (float)k);
         double meets = along + (place.Length - along) * 0.5;
         double at = along + 0.5 * mine + (meets - along - 0.5 * mine) * near;
         double both = place.Length - along + 0.75 * (mine + theirs);
         // (as wide a picture as the two take up at the end, as tall a one as whoever is in it)
-        double high = Math.Max(1.4, Math.Max(mine * 2.4, (Math.Max(mine, theirs) * 1.55 + 0.5) * near)) + up * 0.75 + thrown * 1.1;
+        double high = Math.Max(1.4, Math.Max(mine * 2.4, (Math.Max(mine, theirs) * 1.55 + 0.5) * near)) + up * 0.75 + thrown * 0.95;
         // (room to spare, and wider again as its user goes home out of the middle of it)
         high = Math.Max(high, both * 0.72 * near) * 1.22 * (1 + 0.35 * BattleActor.Smooth(0.15f, 0.75f, time - act.LastBlow - act.Holds));
         double far = Math.Max(BattleShots.Nearest, high / (2 * Math.Tan(BattleShots.SideLens * Math.PI / 360)));

@@ -5,7 +5,7 @@ partial class Harness
     readonly int inPlaceBatch3 = AddToInPlace(
         // These the rules refuse there: a first turn that is over, a foe that has done nothing, no item, no wound, no Morpeko
         needsMore: "Fake Out, Encore, Disable, Trick, Switcheroo, Stuff Cheeks, Attract, Venom Drench, Teleport, Topsy-Turvy, Milk Drink, Soft-Boiled, Moonlight, Aura Wheel, Metronome, Present, "
-            + "Circle Throw, Dragon Tail, Quick Guard, Clangorous Soul, Imprison, Aromatherapy, Defog, Trick-or-Treat, Beat Up, Guard Swap, Power Split, Skill Swap",
+            + "Circle Throw, Dragon Tail, Quick Guard, Clangorous Soul, Imprison, Aromatherapy, Defog, Trick-or-Treat, Beat Up, Guard Swap, Power Split, Skill Swap, Haze, Minimize",
         // And these are not done with it
         leaves: "Wrap, Bind, Infestation, Whirlpool, Jaw Lock, Self-Destruct, Leech Life, Clear Smog, Eruption, Fake Out, Circle Throw, Dragon Tail, Beat Up, Present");
 

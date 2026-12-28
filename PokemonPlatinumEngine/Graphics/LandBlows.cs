@@ -34,7 +34,7 @@ internal static class LandBlows
             Thrown.Stones or Thrown.Spikes => shape is FxShape.Rock,
             Thrown.Ice => shape is FxShape.Shard,
             Thrown.Seeds => shape is FxShape.Seed,
-            Thrown.Apple => shape is FxShape.Orb,
+            Thrown.Apple => shape is FxShape.Orb or FxShape.Leaf,
             Thrown.Pins => shape is FxShape.Streak,
             _ => false
         },
@@ -59,6 +59,13 @@ internal static class LandBlows
 
     /// <summary>Whether what a recipe has at the foe is turned to the camera there.</summary>
     public static bool Faces(BodyAct act) => act.Way is ActWay.Strike or ActWay.Leap or ActWay.Lash || act.Stage is { Faces: true };
+
+    /// <summary>A move cast on one's own side as if on the foe: its recipe draws there, or at both, what the stage's one line has at its user alone (IP7).</summary>
+    public static EffectCue AtTheFoe(EffectCue cue) => new()
+    {
+        Kind = cue.Kind, Move = cue.Move, Type = cue.Type, Category = cue.Category, Terrain = cue.Terrain, FromSide = cue.FromSide, FromSlot = cue.FromSlot,
+        ToSide = cue.FromSide == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player, Missed = cue.Missed, Blocked = cue.Blocked, Seed = cue.Seed, Age = cue.Age
+    };
 
     /// <summary>The bursts of the blows after the first, each a landing of the move's own type at its own moment.</summary>
     public static void Again(BodyAct act, float time, FxPlaces places, FxList fx)
@@ -170,12 +177,37 @@ internal static class LandBlows
         _ => (MoveFx.ColorsOf(type).Dark, MoveFx.ColorsOf(type).Light, 0.09f)
     };
 
+    /// <summary>One that has come to its foe to lick it: a tongue out of its mouth, up the foe's side and in again (IP7).</summary>
+    private static void Tongue(BodyAct act, float time, FxPlaces places, FxList fx)
+    {
+        float t = time - act.Blow, reach = BattleActor.Smooth(-0.14f, -0.02f, t) * (1f - BattleActor.Smooth(act.Holds, act.Holds + 0.16f, t));
+        if (reach <= 0.02f || !act.Lands) return;
+        var foe = act.Side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player;
+        var (main, light, _) = LookOf(LashLook.Tongue, act.Type);
+        float tall = places.Height(act.Side, 0), theirs = places.Height(foe, 0), up = BattleActor.Smooth(-0.05f, act.Holds, t);
+        var toward = BattleActor.Toward(act.Side);
+        var from = places.Feet(act.Side, 0) + Vector3.UnitY * tall * 0.62f + toward * tall * 0.42f;
+        // (on the side of it that is seen as well as the one it is licked on)
+        var to = places.Feet(foe, 0) + Vector3.UnitY * theirs * (0.35f + 0.5f * up) - toward * places.HalfWidth(foe, 0) * 0.6f;
+        var line = new Vector3[9];
+        for (int i = 0; i < line.Length; i++)
+        {
+            float u = i / (line.Length - 1f) * reach;
+            line[i] = Vector3.Lerp(from, to, u) - Vector3.UnitY * 0.12f * tall * MathF.Sin(u * MathF.PI);
+        }
+        float w = 0.1f * MathF.Max(0.6f, MathF.Sqrt(tall));
+        fx.Ribbon(line, w * 1.4f, main, FxBlend.Alpha, FxShape.Beam);
+        fx.Ribbon(line, w * 0.5f, light, FxBlend.Alpha, FxShape.Beam);
+        fx.Sprite(FxShape.Dot, line[^1], w * 0.8f, main, FxBlend.Alpha);
+    }
+
     /// <summary>
     /// What a lash reaches with: two vines (one tongue) out of the body, over the land to the foe in a curve that
     /// straightens as it cracks, and back in again. For several blows they go by turns.
     /// </summary>
     public static void Lashes(BodyAct act, float time, FxPlaces places, Vector3 across, FxList fx)
     {
+        if (act is { Way: ActWay.Strike, Stage.Lash: LashLook.Tongue }) Tongue(act, time, places, fx);
         if (act.Way != ActWay.Lash) return;
         var foe = act.Side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player;
         var look = act.Stage?.Lash ?? LashLook.Vine;

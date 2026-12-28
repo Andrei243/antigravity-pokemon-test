@@ -115,7 +115,7 @@ internal sealed record LandStage
     /// <summary>What breaks out of its user, passes between the two or lies over them both is seen from the side, the whole line of it (IP7).</summary>
     public bool Wide { get; init; }
 
-    /// <summary>What a move cast on its foe's side has about its own user on the stage lies about the foe here (IP7).</summary>
+    /// <summary>What a move cast on nobody has about its own user on the stage lies about the foe here, or about both, as its recipe goes from the one to the other (IP7).</summary>
     public bool AtFoe { get; init; }
 
     /// <summary>How high its foe is thrown by it, metres (IP7).</summary>

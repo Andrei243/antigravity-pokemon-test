@@ -411,7 +411,7 @@ public sealed partial class BattleRenderer
             else if (cue.Kind == CueKind.Move && !cue.OnSelf && !cue.Arriving && !cue.Charging && !cue.MaxMove && !cue.ZMove && MoveStaging.CallOf(cue.Move) == CalledUp.Wave) MoveFx.Blow(cue, places, aside);
             else
             {
-                MoveFx.Play(cue, places, aside);
+                MoveFx.Play(act?.Stage is { AtFoe: true } ? LandBlows.AtTheFoe(cue) : cue, places, aside);
                 // (the stage's picture of a foot or a fist stands in for the limb that strikes here)
                 if (act != null)
                 {
@@ -419,21 +419,11 @@ public sealed partial class BattleRenderer
                     LandBlows.NotYet(act, cue.ShownAge, places, aside);
                 }
             }
-            if (act?.Stage is { AtFoe: true })
-            {
-                // (the stage has it about its own user, where nobody will ever step in it)
-                var there = cue.FromSide == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player;
-                var over = places.Feet(there, 0) - places.Feet(cue.FromSide, 0);
-                for (int i = 0; i < aside.Quads.Count; i++) aside.Quads[i] = aside.Quads[i] with { Center = aside.Quads[i].Center + over };
-                for (int i = 0; i < aside.Ribbons.Count; i++) aside.Ribbons[i] = new FxRibbon { Points = Array.ConvertAll(aside.Ribbons[i].Points, p => p + over), Width = aside.Ribbons[i].Width, Color = aside.Ribbons[i].Color, Blend = aside.Ribbons[i].Blend, Shape = aside.Ribbons[i].Shape, Depth = aside.Ribbons[i].Depth };
-                Bring(there, all: false);
-                continue;
-            }
             // (water has no cracks in it)
             if (on.Place.Afloat) aside.Quads.RemoveAll(q => q.Shape == FxShape.Crack);
             // What is drawn at the foe for the stage's one camera is turned to this one
             if (act != null && LandBlows.Faces(act) && cue.FromSide != cue.ToSide) Bring(cue.ToSide, all: false);
-            else Bring(cue.FromSide == cue.ToSide ? cue.FromSide : null, all: cue.FromSide != cue.ToSide);
+            else Bring(cue.FromSide == cue.ToSide ? cue.FromSide : null, all: cue.FromSide != cue.ToSide || act?.Stage is { Wide: true });
         }
         foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy })
             if (on.Actor.ActOf(side, anim.Time) is { } act)
