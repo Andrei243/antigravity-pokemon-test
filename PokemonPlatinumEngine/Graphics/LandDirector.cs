@@ -110,7 +110,7 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
             {
                 (shotOf, shotCue) = (null, null);
                 Current = Wanted = goes;
-                (begun, Kind, Subject, lastCue) = (true, act.Way is ActWay.Call or ActWay.Lash ? ShotKind.Wide : ShotKind.Chase, LandSubject.Act, cue);
+                (begun, Kind, Subject, lastCue) = (true, SeenWide(act) ? ShotKind.Wide : ShotKind.Chase, LandSubject.Act, cue);
                 return Current;
             }
             // Whoever stands its ground is seen setting itself before anything leaves it
@@ -172,17 +172,20 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
     /// </summary>
     private BattleShot? WithTheAct(BodyAct act, in LandMoment m)
     {
-        if (act.Way is ActWay.Shoot or ActWay.Throw or ActWay.Self || act.Way == ActWay.Call && act.Call == CalledUp.Burst && act.Stage is not { Whole: true } || act.Stage is { Rooted: true }) return null;
+        if (act.Way is ActWay.Shoot or ActWay.Throw || act.Way == ActWay.Self && act.Stage is not { Whole: true } || act.Way == ActWay.Call && act.Call == CalledUp.Burst && act.Stage is not { Whole: true } || act.Stage is { Rooted: true }) return null;
         if (m.Anim.Time > act.LastBlow + act.Holds + 0.75f) return null;
         if (with is not { } on || !ReferenceEquals(on.Act, act)) with = on = Settle(act, m);
         if (on.Side == 0) return null;
-        return act.Way is ActWay.Call or ActWay.Lash ? on.Wide : Beside(act, m, m.Anim.Time, on.Side).Shot;
+        return SeenWide(act) ? on.Wide : Beside(act, m, m.Anim.Time, on.Side).Shot;
     }
+
+    // What comes over the land, reaches over it or lies down on all of it (a terrain) is seen with the whole line
+    private static bool SeenWide(BodyAct act) => act.Way is ActWay.Call or ActWay.Lash or ActWay.Self;
 
     private (BodyAct, int, BattleShot) Settle(BodyAct act, in LandMoment m)
     {
         Asked++;
-        if (act.Way is ActWay.Call or ActWay.Lash)
+        if (SeenWide(act))
         {
             // (from the side that has room, as the finder said)
             var wide = BattleShots.SideAt(place, ground, m.OwnTall, m.FoeTall);

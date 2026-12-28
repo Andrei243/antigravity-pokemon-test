@@ -176,7 +176,7 @@ internal sealed partial class BattleActor
     {
         BodyAct? found = null;
         foreach (var act in acts)
-            if (act is { Way: not ActWay.Self } && time < act.Home && (found == null || act.Blow > found.Blow)) found = act;
+            if (act is { Way: not ActWay.Self } or { Stage: { Whole: true } } && time < act.Home && (found == null || act.Blow > found.Blow)) found = act;
         return found;
     }
 

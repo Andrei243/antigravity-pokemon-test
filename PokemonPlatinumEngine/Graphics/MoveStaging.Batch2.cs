@@ -61,12 +61,16 @@ internal static partial class MoveStaging
         Row(new() { Pose = LandPose.Cry }, "Parting Shot, Torment, Supersonic, Roar");
         Row(new() { Pose = LandPose.Cast }, "Hypnosis, String Shot, Light Screen, Psycho Shift, Guard Split, Soak, Thunder Wave, Poison Powder, Aromatic Mist, Smokescreen");
         Row(new() { Pose = LandPose.Cast, Gale = true }, "Whirlwind");
-        Row(new() { Pose = LandPose.Stare }, "Lock-On, Baby-Doll Eyes, Spite, Mimic, Glare, Destiny Bond");
+        Row(new() { Pose = LandPose.Stare }, "Lock-On, Spite, Mimic, Glare, Destiny Bond");
+        // (the stage's pair of eyes hung on its flank, seen from beside it)
+        Row(new() { Pose = LandPose.Stare, Without = FxShape.Eye }, "Baby-Doll Eyes");
         Row(new() { Pose = LandPose.Hop }, "Copycat");
         Row(new() { Pose = LandPose.Dash }, "Double Team");
         Row(new() { Pose = LandPose.Wag }, "Shed Tail");
-        Row(new() { Pose = LandPose.Summon }, "Mist, Growth, Life Dew, Sunny Day, Grassy Terrain, Misty Terrain, Electric Terrain, Wide Guard, Synthesis, Wish, Aurora Veil");
-        Row(new() { Pose = LandPose.Summon, Gale = true }, "Tailwind");
+        Row(new() { Pose = LandPose.Summon }, "Mist, Growth, Life Dew, Sunny Day, Synthesis, Wish, Aurora Veil");
+        Row(new() { Pose = LandPose.Summon, Without = FxShape.Rock }, "Wide Guard");
+        Row(new() { Pose = LandPose.Summon, Whole = true }, "Grassy Terrain, Misty Terrain, Electric Terrain");
+        Row(new() { Pose = LandPose.Summon, Gale = true, Whole = true }, "Tailwind");
         Row(new() { Pose = LandPose.Curl }, "Roost, Stockpile, Protect, Ingrain, Coil");
         Row(new() { Pose = LandPose.Melt }, "Acid Armor");
         Row(new() { Pose = LandPose.Croon }, "Perish Song, Sweet Scent, Sing");

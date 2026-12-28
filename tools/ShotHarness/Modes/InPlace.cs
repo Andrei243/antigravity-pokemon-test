@@ -260,7 +260,7 @@ partial class Harness
     Action InPlaceByHand(BattleEngine b, string move)
     {
         var data = MoveDatabase.Get(move)!;
-        var to = data.Target is MoveTarget.User or MoveTarget.UserSide ? BattleSide.Player : BattleSide.Enemy;
+        var to = data.Target is MoveTarget.User or MoveTarget.UserSide || OnOnesOwn.Contains(move) ? BattleSide.Player : BattleSide.Enemy;
         var shown = new MoveShown(move, data.Type, data.Category, new Place(BattleSide.Player, 0), new Place(to, 0), false, false, false, false);
         float lead = b.MoveLead is { } ask ? ask(new BattleEvent[] { shown }).Seconds : 0f, begins = b.Anim.Time + lead;
         bool begun = false, hit = false;

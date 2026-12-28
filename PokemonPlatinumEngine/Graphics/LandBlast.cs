@@ -1,7 +1,7 @@
 using System;
 using System.Numerics;
 using Raylib_cs;
-using PokemonPlatinumEngine.Models;
+using PokemonPlatinumEngine.Data;
 
 namespace PokemonPlatinumEngine.Graphics;
 

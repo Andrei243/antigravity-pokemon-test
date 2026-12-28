@@ -4,8 +4,11 @@ partial class Harness
     static readonly HashSet<string> NeedsMoreInBatch2 = new()
     {
         "Roar", "Whirlwind", "Guillotine", "Sheer Cold", "Baton Pass", "Parting Shot", "Shed Tail", "Psycho Shift", "Helping Hand", "Aromatic Mist", "Wide Guard", "Fling", "Aurora Veil",
-        "Copycat", "Mimic", "Roost", "Synthesis", "Life Dew"
+        "Copycat", "Mimic", "Roost", "Synthesis", "Life Dew", "Destiny Bond", "Ingrain"
     };
+
+    /// <summary>Moves for one's own side whose target the data names otherwise than the user's.</summary>
+    static readonly HashSet<string> OnOnesOwn = new() { "Life Dew", "Aromatic Mist", "Helping Hand" };
 
     /// <summary>Whether a move is shown by hand in <c>inplace</c>, whichever batch says so.</summary>
     static bool ByHand(string move) => NeedsMore.Contains(move) || NeedsMoreInBatch2.Contains(move);

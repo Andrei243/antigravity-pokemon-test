@@ -420,7 +420,9 @@ public sealed partial class BattleRenderer
             // (water has no cracks in it)
             if (on.Place.Afloat) aside.Quads.RemoveAll(q => q.Shape == FxShape.Crack);
             // What is drawn at the foe for the stage's one camera is turned to this one
-            if (act != null && LandBlows.Faces(act) && cue.FromSide != cue.ToSide) Bring(cue.ToSide, all: false);
+            // (what lies down over the whole field is turned about nobody)
+            if (act is { Way: ActWay.Self, Stage: { Whole: true } }) Bring(null, all: true);
+            else if (act != null && LandBlows.Faces(act) && cue.FromSide != cue.ToSide) Bring(cue.ToSide, all: false);
             else Bring(cue.FromSide == cue.ToSide ? cue.FromSide : null, all: cue.FromSide != cue.ToSide);
         }
         foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy })
