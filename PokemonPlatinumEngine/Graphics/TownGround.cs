@@ -30,14 +30,23 @@ internal static class TownGround
     /// <summary>A towel spread on a beach, its north-west corner in texels of the map and which of four it is.</summary>
     internal readonly record struct Towel(int X, int Y, int Look);
 
-    internal sealed record Laid(IReadOnlyList<Round> Rounds, IReadOnlyList<Slab> Slabs, IReadOnlyList<Chalk> Chalks, IReadOnlyList<Towel> Towels);
+    /// <summary>An iron lid in a great city's street, by its tile, and whether steam rises from it.</summary>
+    internal readonly record struct Lid(int X, int Y, bool Steams);
+
+    internal sealed record Laid(IReadOnlyList<Round> Rounds, IReadOnlyList<Slab> Slabs, IReadOnlyList<Chalk> Chalks, IReadOnlyList<Towel> Towels, IReadOnlyList<Lid> Lids);
 
     private const int T = GroundBaker.ArtTile;
-    private const int LeastSquare = 5, MostSquare = 9, PavedSquare = 8, ChalkSquare = 14;
+    private const int LeastSquare = 5, MostSquare = 9, PavedSquare = 8, ChalkSquare = 14, LidSquare = 9;
 
     private static readonly HashSet<string> Regions = new(StringComparer.OrdinalIgnoreCase) { "Sinnoh", "Kanto", "Johto", "Hoenn", "Unova", "Kalos", "Alola" };
+    // The great cities, whose streets have drains under them
+    private static readonly string[] Cities =
+    {
+        "castelia_city", "nimbasa_city", "driftveil_city", "virbank_city", "black_city", "opelucid_city", "saffron_city", "celadon_city", "goldenrod", "jubilife_city", "veilstone_city",
+        "hearthome_city", "canalave_city", "mauville_city", "rustboro_city", "slateport_city", "lilycove_city", "lumiose_city", "hauoli_city"
+    };
     private static readonly ConditionalWeakTable<Map, Laid> known = new();
-    private static readonly Laid Nothing = new(Array.Empty<Round>(), Array.Empty<Slab>(), Array.Empty<Chalk>(), Array.Empty<Towel>());
+    private static readonly Laid Nothing = new(Array.Empty<Round>(), Array.Empty<Slab>(), Array.Empty<Chalk>(), Array.Empty<Towel>(), Array.Empty<Lid>());
 
     private static Color Rgb(int r, int g, int b) => new(r, g, b, 255);
     private static float Rand(int x, int y, int salt) => GroundBaker.Rand01(x, y, salt);
@@ -136,10 +145,35 @@ internal static class TownGround
                 for (int d = 2; d <= 8 && all && !sea; d++) foreach (var (dx, dy) in new[] { (d, 0), (-d, 0), (0, d), (0, -d) }) sea |= map.InBounds(x + dx, y + dy) && map.IsDeepWater(x + dx, y + dy);
                 if (all && sea && !rounds.Exists(r => MathF.Abs(r.X - x) < r.Radius + 2 && MathF.Abs(r.Y - y) < r.Radius + 2)) towels.Add(new Towel(x * T + 6 + (int)(Rand(sx, sy, 974) * 26), y * T + 6 + (int)(Rand(sx, sy, 975) * 10), (int)(Rand(sx, sy, 976) * 4) % 4));
             }
-        return new Laid(rounds, slabs, chalks, towels);
+        // Iron lids in a city's streets, one to a stretch nine tiles by nine at the most, in the middle of three tiles of paving by three
+        var lids = new List<Lid>();
+        for (int sy = 0; sy < map.Height / LidSquare; sy++)
+            for (int sx = 0; sx < map.Width / LidSquare; sx++)
+            {
+                if (Rand(sx, sy, 981) > 0.62f) continue;
+                int x = sx * LidSquare + 1 + (int)(Rand(sx, sy, 982) * (LidSquare - 2)), y = sy * LidSquare + 1 + (int)(Rand(sx, sy, 983) * (LidSquare - 2));
+                if (map.AreaAt(x, y) is not { } area || !Array.Exists(Cities, c => area.Key.StartsWith(c, StringComparison.OrdinalIgnoreCase))) continue;
+                bool all = true;
+                for (int j = -1; j <= 1 && all; j++) for (int i = -1; i <= 1 && all; i++) all = Open(x + i, y + j) && map.GetGroundTile(x + i, y + j) == TileType.Paving && MathF.Abs(Relief.At(map, x + i + 0.5f, y + j + 0.5f) - Relief.At(map, x + 0.5f, y + 0.5f)) < 0.02f;
+                if (all && !rounds.Exists(r => MathF.Abs(r.X - x) < r.Radius + 2 && MathF.Abs(r.Y - y) < r.Radius + 2) && !chalks.Exists(k => Math.Abs(k.X - x) < 3 && Math.Abs(k.Y - y) < 4)) lids.Add(new Lid(x, y, Rand(sx, sy, 984) < 0.5f));
+            }
+        return new Laid(rounds, slabs, chalks, towels, lids);
     }
 
     // ------------------------------------------------------------------ painting
+
+    internal const int LidSize = 24;
+
+    /// <summary>A texel of an iron lid, or null beyond its rim: a ring, a grid of raised squares, lit from the north-west.</summary>
+    internal static Color? LidTexel(int x, int y)
+    {
+        float dx = x + 0.5f - LidSize / 2f, dy = y + 0.5f - LidSize / 2f, d = MathF.Sqrt(dx * dx + dy * dy);
+        if (d > 12f) return null;
+        if (d > 11f) return Rgb(96, 100, 116);
+        if (d > 9f) return dx + dy < 0f ? Rgb(164, 170, 184) : Rgb(120, 126, 142);
+        if (d > 8f) return Rgb(84, 88, 104);
+        return (x % 4, y % 4) switch { (0, _) or (_, 0) => Rgb(92, 97, 112), (1, _) or (_, 1) => Rgb(150, 156, 171), _ => Rgb(128, 134, 150) };
+    }
 
     internal const int TowelWidth = 22, TowelLength = 40;
 
@@ -172,6 +206,13 @@ internal static class TownGround
                     if (RoundTexel(r, x, y, c.Get(x - x0, y - y0)) is { } col) c.SetRaw(x - x0, y - y0, col);
                 }
         }
+        foreach (var lid in laid.Lids)
+            for (int y = 0; y < LidSize; y++)
+                for (int x = 0; x < LidSize; x++)
+                {
+                    int px = lid.X * T + 4 + x - x0, py = lid.Y * T + 4 + y - y0;
+                    if (px >= 0 && py >= 0 && px < w && py < h && LidTexel(x, y) is { } col) c.SetRaw(px, py, col);
+                }
         foreach (var t in laid.Towels)
         {
             if (t.X + TowelWidth < x0 || t.X >= x0 + w || t.Y + TowelLength < y0 || t.Y >= y0 + h) continue;

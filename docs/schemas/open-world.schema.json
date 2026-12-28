@@ -45,6 +45,24 @@
         },
         "outsideAreas": {
           "type": "boolean"
+        },
+        "hills": {
+          "type": "number"
+        },
+        "crags": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "woods": {
+          "type": "number"
+        },
+        "pines": {
+          "type": "integer"
         }
       },
       "additionalProperties": false

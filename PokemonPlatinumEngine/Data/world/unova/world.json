@@ -307,7 +307,7 @@
     { "name": "IcirrusCity_FanClub", "matrix": 359, "area": "icirrus_city_6", "trees": "Pine", "setting": "Indoors" },
     { "name": "IcirrusCity_PokemonCenter", "matrix": 13, "area": "icirrus_city_pokemon_center", "trees": "Pine", "setting": "Indoors" },
     { "name": "MoorOfIcirrus", "matrix": 183, "area": "moor_of_icirrus", "trees": "Pine" },
-    { "name": "TubelineBridge", "matrix": 136, "area": "tubeline_bridge", "trees": "Round" },
+    { "name": "TubelineBridge", "matrix": 136, "area": "tubeline_bridge", "trees": "Round", "seaBelow": 5, "dryDeck": true },
     { "name": "TubelineBridgeGate_West", "matrix": 129, "area": "bridge_gate_gate_2", "trees": "Round", "setting": "Indoors" },
     { "name": "TubelineBridgeGate_East", "matrix": 129, "area": "bridge_gate_gate_3", "trees": "Round", "setting": "Indoors" },
     { "name": "DragonspiralTower_1F", "matrix": 208, "area": "dragonspiral_tower_2", "trees": "Pine", "setting": "Indoors" },
@@ -375,7 +375,7 @@
     { "name": "BlackCity_Room5", "matrix": 213, "area": "black_city_5", "trees": "Round", "setting": "Indoors" },
     { "name": "BlackCity_PokemonCenter", "matrix": 13, "area": "black_city_pokemon_center", "trees": "Round", "setting": "Indoors" },
     { "name": "Route15_House", "matrix": 65, "area": "unova_route_15_2", "trees": "Round", "setting": "Indoors" },
-    { "name": "MarvelousBridge", "matrix": 135, "area": "marvelous_bridge", "trees": "Round" },
+    { "name": "MarvelousBridge", "matrix": 135, "area": "marvelous_bridge", "trees": "Round", "seaBelow": 5, "dryDeck": true },
     { "name": "MarvelousBridgeGate_West", "matrix": 131, "area": "bridge_gate_gate_6", "trees": "Round", "setting": "Indoors" },
     { "name": "MarvelousBridgeGate_East", "matrix": 130, "area": "bridge_gate_gate_7", "trees": "Round", "setting": "Indoors" },
     // Plan 22 · U10, part h: the Nature Preserve, reached only by the Cargo Service's plane from Mistralton

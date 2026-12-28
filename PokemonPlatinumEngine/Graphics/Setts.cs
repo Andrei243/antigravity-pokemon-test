@@ -5,18 +5,19 @@ namespace PokemonPlatinumEngine.Graphics;
 
 /// <summary>
 /// The paving of a region that lays its own (style guide, "Livelier land", "Paving"): Kalos's towns in fans of small setts, as
-/// its old cities are, and Alola's in split stone the colour of its sand with a course of wave mosaic. Each is a sheet that
+/// its old cities are, Alola's in split stone the colour of its sand with a course of wave mosaic, and Unova's in long cool slabs
+/// laid running, with a course of dark granite set with steel studs. Each is a sheet that
 /// repeats, laid by the map's own texels, so chunks agree; the courses are the place's own colour. GPU-free.
 /// </summary>
 internal static class Setts
 {
-    internal enum Kind { None, Fans, Split }
+    internal enum Kind { None, Fans, Split, Slabs }
 
     private const int T = GroundBaker.ArtTile, Side = 128;
 
-    public static Kind Of(string? region) => region switch { "Kalos" => Kind.Fans, "Alola" => Kind.Split, _ => Kind.None };
+    public static Kind Of(string? region) => region switch { "Kalos" => Kind.Fans, "Alola" => Kind.Split, "Unova" => Kind.Slabs, _ => Kind.None };
 
-    private static readonly Lazy<PixelCanvas> FanSheet = new(PaintFans), SplitSheet = new(PaintSplit);
+    private static readonly Lazy<PixelCanvas> FanSheet = new(PaintFans), SplitSheet = new(PaintSplit), SlabSheet = new(PaintLongSlabs);
 
     private static Color Rgb(int r, int g, int b) => new(r, g, b, 255);
     private static int Mod(int a, int n) => ((a % n) + n) % n;
@@ -24,14 +25,14 @@ internal static class Setts
     /// <summary>One tile of it at a canvas's texel, the tile's own place in the world given.</summary>
     public static void Paint(PixelCanvas c, int ox, int oy, int tileX, int tileY, Kind kind, Color course)
     {
-        var sheet = (kind == Kind.Fans ? FanSheet : SplitSheet).Value;
+        var sheet = (kind == Kind.Fans ? FanSheet : kind == Kind.Split ? SplitSheet : SlabSheet).Value;
         int px = Mod(tileX * T, Side), py = Mod(tileY * T, Side);
         for (int y = 0; y < T; y++) for (int x = 0; x < T; x++) c.SetRaw(ox + x, oy + y, sheet.Get((px + x) % Side, (py + y) % Side));
         // A course every six tiles each way, half a tile wide
         bool down = Mod(tileX, PixelGround.PavingLook.Every) == 0, across = Mod(tileY, PixelGround.PavingLook.Every) == 0;
         if (down) Course(c, ox, oy, tileY * T, kind, course, upright: true);
         if (across) Course(c, ox, oy, tileX * T, kind, course, upright: false);
-        if (down && across) Pix.Raised(c, ox, oy, 16, 16, Tone.Of(PixelCanvas.Light1(course, 0.25f)));
+        if (down && across) Pix.Raised(c, ox, oy, 16, 16, Tone.Of(kind == Kind.Slabs ? Granite : PixelCanvas.Light1(course, 0.25f)));
     }
 
     private static void Course(PixelCanvas c, int ox, int oy, int start, Kind kind, Color colour, bool upright)
@@ -42,7 +43,14 @@ internal static class Setts
             {
                 int a = Mod(start + along, Side);
                 Color col;
-                if (kind == Kind.Fans) col = off is 0 or 15 || a % 16 == 15 ? joint : off == 1 || a % 16 == 0 ? pale : colour;
+                if (kind == Kind.Slabs)
+                {
+                    // Dark granite between two lines of the place's own stone, a steel stud to every block of it
+                    int block = a % 32;
+                    col = off is 0 or 15 ? joint : off is 1 or 2 or 13 or 14 ? off is 1 or 13 ? pale : colour
+                        : off is 7 or 8 && block is 15 or 16 ? off == 7 ? Rgb(226, 232, 240) : Rgb(176, 186, 200) : block == 0 || off is 3 or 12 ? PixelCanvas.Shadow(Granite, 0.2f) : block == 1 || off == 4 ? PixelCanvas.Light1(Granite, 0.18f) : Granite;
+                }
+                else if (kind == Kind.Fans) col = off is 0 or 15 || a % 16 == 15 ? joint : off == 1 || a % 16 == 0 ? pale : colour;
                 else
                 {
                     // Waves of small stones between two pale rims
@@ -78,6 +86,28 @@ internal static class Setts
                     c.SetRaw(x, y, d > R - 1.8f ? rim : inRing < 1f || inSett < 1f ? joint : pick < 0.2f ? warm : pick < 0.5f ? b : a);
                     break;
                 }
+            }
+        return c;
+    }
+
+    private static readonly Color Granite = Rgb(142, 149, 168);
+
+    /// <summary>Long slabs two tiles by one laid running, in three cool greys, one here and there cut into four or set with a grating's lines.</summary>
+    internal static PixelCanvas PaintLongSlabs()
+    {
+        var c = new PixelCanvas(Side, Side);
+        Color[] stones = { Rgb(200, 204, 214), Rgb(192, 197, 209), Rgb(207, 209, 216) };
+        Color joint = Rgb(168, 174, 190), pale = Rgb(218, 221, 228);
+        for (int y = 0; y < Side; y++)
+            for (int x = 0; x < Side; x++)
+            {
+                int row = y / 32, along = Mod(x + row * 32 + (row / 2) * 16, Side), slab = along / 64, inX = along % 64, inY = y % 32;
+                float pick = GroundBaker.Rand01(slab, row, 1921);
+                bool cut = pick > 0.72f;
+                // (a slab cut into four: a joint half way each way)
+                bool seam = inX == 0 || inY == 0 || cut && (inX == 32 || inY == 16), lit = inX == 1 || inY == 1 || cut && (inX == 33 || inY == 17);
+                int stone = cut ? (int)(GroundBaker.Rand01(slab * 2 + inX / 32, row * 2 + inY / 16, 1922) * 3f) % 3 : (int)(GroundBaker.Rand01(slab, row, 1923) * 3f) % 3;
+                c.SetRaw(x, y, seam ? joint : lit ? pale : stones[stone]);
             }
         return c;
     }

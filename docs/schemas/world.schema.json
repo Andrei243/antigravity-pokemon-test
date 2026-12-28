@@ -84,6 +84,9 @@
               "null"
             ]
           },
+          "dryDeck": {
+            "type": "boolean"
+          },
           "movement": {
             "type": [
               "object",

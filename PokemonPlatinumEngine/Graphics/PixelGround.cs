@@ -285,7 +285,7 @@ internal static class PixelGround
                 for (int tx = 0; tx < tw && !used; tx++)
                     used = TypeAt(tx, ty) == type;
             bool Bare(int x, int y) => GroundAt(x, y) == type;
-            if (used) kindMasks[k] = Mask(tw, th, (x, y) => Bare(x, y) || type is TileType.Sand or TileType.Dirt or TileType.Snow or TileType.Rock && RunsUnder(x, y, Bare), blur: 5);
+            if (used) kindMasks[k] = Mask(tw, th, (x, y) => Bare(x, y) || type is TileType.Sand or TileType.Dirt or TileType.Snow or TileType.Rock && RunsUnder(x, y, Bare), blur: type == TileType.Puddle ? 10 : 5);
         }
 
         // The edges of the open country's ground wander (style guide, "Livelier land", "Crags and the edges of woods"): a path's, a
@@ -299,7 +299,7 @@ internal static class PixelGround
             Wander(forest, w, h, seedX, seedY, 873);
             Wander(tall, w, h, seedX, seedY, 875);
             for (int k = 0; k < Kinds.Length; k++)
-                if (Kinds[k].Type is TileType.Sand or TileType.Dirt or TileType.Snow or TileType.Marsh) Wander(kindMasks[k], w, h, seedX, seedY, 877);
+                if (Kinds[k].Type is TileType.Sand or TileType.Dirt or TileType.Snow or TileType.Marsh or TileType.Puddle) Wander(kindMasks[k], w, h, seedX, seedY, 877);
         }
         // Turf on the tops of rock nobody walks on
         var turf = open && !palette.Snow && kindMasks[KindOf(TileType.Rock)] != null
@@ -493,11 +493,17 @@ internal static class PixelGround
         waterMask = water != null || pad == 0 ? PaintWater(c, map, originX, originY, water ?? new float[w * h], w, h) : null;
 
         // Decks and stairs are built things: whole tiles with straight edges, laid over whatever the masks rounded
+        bool great = GreatBridges.Of(map) != null;
         for (int ty = 0; ty < th; ty++)
             for (int tx = 0; tx < tw; tx++)
             {
                 var t = TypeAt(tx, ty);
-                if (t == TileType.Planks)
+                if (t == TileType.Planks && great)
+                {
+                    // Unova's great bridges carry a road (style guide, "Great bridges")
+                    GreatBridges.PaintDeck(c, tx * T, ty * T, map, tx + originX, ty + originY);
+                }
+                else if (t == TileType.Planks)
                 {
                     bool Deck(int dx, int dy) => TypeAt(tx + dx, ty + dy) == TileType.Planks;
                     // A deck runs the way it is longer through this tile; its boards lie across that
@@ -1018,12 +1024,32 @@ internal static class PixelGround
         var shoreLight = map.IsCave && !map.IsIndoors && map.CaveLook == CaveLook.Rock ? CaveKinds.StoneOf(CaveKinds.Of(map)).FaceLit : StoneLight;
         bool IsWater(int x, int y) => x < 0 || y < 0 || x >= w || y >= h || water[y * w + x] >= 0.5f;
 
+        // The beaches of the sea (style guide, "Seas, lakes and beaches"): the sand runs down into the water with no rim and no
+        // bank, for the waves to wash over
+        int acrossTiles = (w + T - 1) / T, downTiles = (h + T - 1) / T;
+        var beaches = new bool[acrossTiles * downTiles];
+        bool anyBeach = false;
+        for (int ty = 0; ty < downTiles; ty++)
+            for (int tx = 0; tx < acrossTiles; tx++)
+                anyBeach |= beaches[ty * acrossTiles + tx] = Waters.IsBeach(map, tx + originX, ty + originY);
+        bool Beach(int tx, int ty) => tx >= 0 && ty >= 0 && tx < acrossTiles && ty < downTiles && beaches[ty * acrossTiles + tx];
+        bool ByBeach(int tx, int ty)
+        {
+            for (int dy = -1; dy <= 1; dy++)
+                for (int dx = -1; dx <= 1; dx++)
+                    if (Beach(tx + dx, ty + dy)) return true;
+            return false;
+        }
+        // A texel of land that is a beach's: on its tile, or the rounded corner of it that lies on the water's
+        bool Sandy(int x, int y) => Beach(x / T, y / T) || GroundBaker.IsWaterAt(map, x / T + originX, y / T + originY) && ByBeach(x / T, y / T);
+
         for (int y = 0; y < h; y++)
             for (int x = 0; x < w; x++)
             {
                 int i = y * w + x;
                 if (water[i] < 0.5f)
                 {
+                    if (anyBeach && Sandy(x, y)) continue;
                     // The last texel of land before the water catches the light
                     if (IsWater(x, y + 1) || IsWater(x, y - 1) || IsWater(x - 1, y) || IsWater(x + 1, y))
                         c.SetRaw(x, y, SameColor(c.Get(x, y), Sand) || SameColor(c.Get(x, y), SandWet) ? SandLight : shoreLight);
@@ -1033,7 +1059,7 @@ internal static class PixelGround
                 int rows = 0;
                 for (int d = 1; d <= BankDepth && rows == 0; d++)
                     if (!IsWater(x, y - d)) rows = d;
-                if (rows > 0)
+                if (rows > 0 && !(anyBeach && Sandy(x, y - rows)))
                 {
                     bool sand = SameColor(c.Get(x, y - rows), SandLight) || SameColor(c.Get(x, y - rows), Sand) || SameColor(c.Get(x, y - rows), SandWet);
                     c.SetRaw(x, y, rows <= 2 ? (sand ? SandBankTop : BankTop) : (sand ? SandBankBase : BankBase));
@@ -1075,27 +1101,67 @@ internal static class PixelGround
 
         var distance = ShoreDistance(surface, w, h);
         var mask = new PixelCanvas(w, h);
-        for (int y = 0; y < h; y++)
-            for (int x = 0; x < w; x++)
+        bool told = Waters.On(map);
+        var bed = told ? Waters.Bed(map, originX * T, originY * T, distance, w, h) : null;
+        // What holds for a whole tile of water: its current, its kind and whether a beach is near
+        var greens = new int[acrossTiles * downTiles];
+        for (int ty = 0; ty < downTiles; ty++)
+            for (int tx = 0; tx < acrossTiles; tx++)
             {
-                int i = y * w + x;
-                if (surface[i])
-                    mask.SetRaw(x, y, new Color(Math.Min(252, (int)MathF.Round(distance[i] * MaskScale)),
-                        CurrentCode(map, originX + (int)MathF.Floor(x / (float)T), originY + (int)MathF.Floor(y / (float)T)), 0, 255));
+                int mx = originX + tx, my = originY + ty, current = CurrentCode(map, mx, my);
+                greens[ty * acrossTiles + tx] = Waters.Green(current, anyBeach && current == 0 && ByBeach(tx, ty), WaterKind.Plain);
             }
+        // (how far out it is, two texels by two at a time)
+        for (int y = 0; y < h; y += 2)
+            for (int x = 0; x < w; x += 2)
+            {
+                int band = -1, kind = 0;
+                for (int by = y; by < Math.Min(h, y + 2); by++)
+                    for (int bx = x; bx < Math.Min(w, x + 2); bx++)
+                    {
+                        int i = by * w + bx;
+                        if (!surface[i]) continue;
+                        if (band < 0)
+                        {
+                            band = told && distance[i] > 40f ? Waters.BandAt(map, originX * T + x, originY * T + y) : 0;
+                            kind = told ? (int)Waters.KindOf(map, originX * T + x, originY * T + y) : 0;
+                        }
+                        int lies = bed?[i] ?? 0, green = greens[by / T * acrossTiles + bx / T] + kind;
+                        // (nothing lies in a current's way)
+                        mask.SetRaw(bx, by, new Color(Math.Min(252, (int)MathF.Round(distance[i] * MaskScale)), green, Waters.Blue(band, green >= 32 ? 0 : lies), 255));
+                    }
+            }
+
+        // The sand a wave washes over: how far from the water, in the red again, under an alpha that is no water's
+        if (anyBeach)
+        {
+            var land = new bool[w * h];
+            for (int i = 0; i < land.Length; i++) land[i] = !surface[i];
+            var up = ShoreDistance(land, w, h);
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    int i = y * w + x;
+                    if (surface[i] || up[i] > SwashReach || !Sandy(x, y)) continue;
+                    mask.SetRaw(x, y, new Color((int)MathF.Round(up[i] * MaskScale), (int)Waters.KindAt(map, originX + x / T, originY + y / T), 0, SwashAlpha));
+                }
+        }
         return mask;
     }
 
+    /// <summary>How far up a beach a wave ever washes, in texels, and the alpha that marks that sand in the water's mask (under a half: no water's).</summary>
+    public const int SwashReach = 20, SwashAlpha = 96;
+
     /// <summary>
     /// What the water's mask carries in its green for a tile (style guide, "Water", "Strong current"): the way a current
-    /// carries a surfer (64 east, 128 west, 192 north, 255 south), nought for still water.
+    /// carries a surfer (1 east, 2 west, 3 north, 4 south, in the green's upper three bits), nought for still water.
     /// </summary>
     public static int CurrentCode(Map map, int x, int y) => !map.InBounds(x, y) ? 0 : map.BehaviourAt(x, y) switch
     {
-        TileBehavior.CurrentEast => 64,
-        TileBehavior.CurrentWest => 128,
-        TileBehavior.CurrentNorth => 192,
-        TileBehavior.CurrentSouth => 255,
+        TileBehavior.CurrentEast => 1,
+        TileBehavior.CurrentWest => 2,
+        TileBehavior.CurrentNorth => 3,
+        TileBehavior.CurrentSouth => 4,
         _ => 0
     };
 

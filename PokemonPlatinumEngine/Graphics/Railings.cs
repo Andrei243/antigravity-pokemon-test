@@ -32,7 +32,8 @@ internal static class Railings
     /// <summary>The open sides of the decks on a stretch of a map.</summary>
     public static IEnumerable<Side> On(Map map, TileWindow within)
     {
-        if (map.IsIndoors || map.IsVoid || map.IsUnderwater || !map.IsStreamed) yield break;
+        // (a great bridge has sides of its own)
+        if (map.IsIndoors || map.IsVoid || map.IsUnderwater || !map.IsStreamed || GreatBridges.Of(map) != null) yield break;
         Prop[] props;
         lock (map.Props) props = map.Props.ToArray();
         // (a ship lies against its pier: nothing is slung between them)

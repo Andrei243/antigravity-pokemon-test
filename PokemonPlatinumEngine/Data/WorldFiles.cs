@@ -954,6 +954,13 @@ public sealed class WorldMapEntry
     public float? SeaBelow { get; set; }
 
     /// <summary>
+    /// With <see cref="SeaBelow"/>: the sea is only what the original draws nothing on, and the deck's tiles go on doing what the
+    /// import has them do (the Marvelous and the Tubeline Bridge, whose ends stand on land), so a battle on the bridge is
+    /// fought on the place's own ground and not on the water's.
+    /// </summary>
+    public bool DryDeck { get; set; }
+
+    /// <summary>
     /// The place's own word on movement inside a free region (plan 30 · FM1: a Gym puzzle, a minigame kept on the grid,
     /// <c>{ "directions": "Four" }</c>; a place where the region's modes are barred, <c>{ "modes": [] }</c>), which wins
     /// over the region's there (<see cref="RegionMovement.Under"/>). Left out, the region's.

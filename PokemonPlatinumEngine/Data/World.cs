@@ -433,6 +433,7 @@ public static class WorldMapBuilder
         var under = new bool[map.Width * map.Height];
         // Open tiles whose ground the import couldn't name: they take the ground round them
         var vague = new List<(int X, int Z)>();
+        var wet = new List<(int X, int Z)>();
         // Blocked tiles the original draws nothing on: forest among trees, rock anywhere else
         var blank = new List<(int X, int Z)>();
         // How many of each area's trees are broad-leaved and how many are pines, and how much of its ground is snow or green
@@ -466,7 +467,7 @@ public static class WorldMapBuilder
                 }
                 // (a Black 2 chunk's only overlapping plates are its second grid, the catwalks and bridges over its ground, which
                 // are decks as a GBA bridge's are: plan 22 · U9, Route 22's catwalks over the grass before the Giant Chasm)
-                PlaceChunk(map, chunk, cx * T, cy * T, matrix.AltitudeAt(cx, cy) / 2f, area, under, vague, blank, tilesOwn,
+                PlaceChunk(map, chunk, cx * T, cy * T, matrix.AltitudeAt(cx, cy) / 2f, area, under, vague, blank, wet, tilesOwn,
                     world.Index.BuildingsAtDoors || world.Index.Region == RegionDatabase.Unova);
                 foreach (var prop in chunk.Props)
                 {
@@ -698,6 +699,7 @@ public static class WorldMapBuilder
             }
             BareRock(map, blank);
             StreetLamps(map, under);
+            StandingWater(map, wet);
             // The mouth of a cave is no rock: it stays at the level of the ground, a dark hollow under the rock round it
             RaiseRock(map, (x, z) => map.GetGroundTile(x, z) == TileType.Rock && map.IsSolid(x, z));
             // A pool of lava lies level in the rock it has melted into (plan 01 · M10, part b): the rock under it is flat,
@@ -714,9 +716,12 @@ public static class WorldMapBuilder
         // models its import names, which are other places' props by number
         if (entry.SeaBelow is { } drop)
         {
-            parts.Clear();
-            map.Props.Clear();
-            DeckOverTheSea(map, drop, entrances);
+            if (!entry.DryDeck)
+            {
+                parts.Clear();
+                map.Props.Clear();
+            }
+            DeckOverTheSea(map, drop, entrances, entry.DryDeck ? blank.ToHashSet() : null);
         }
 
         RocksInWater(map);
@@ -1723,6 +1728,40 @@ public static class WorldMapBuilder
     /// <summary>How far a blocked tile nobody named looks for trees before it is taken for forest.</summary>
     public const int BlankReach = 2;
 
+    /// <summary>The most tiles a pool of standing water has.</summary>
+    public const int MostPuddle = 30;
+
+    /// <summary>
+    /// Water that is walked through and does nothing is a walkway over a canal (<see cref="Look"/>), but where a few tiles of it
+    /// lie in a lawn, a wood or a track they are what the rain left: Unova's puddles in spring (Pinwheel Forest, Twist
+    /// Mountain, Route 6), which its textures name as water. Only their look: what the tiles do is the import's.
+    /// </summary>
+    private static void StandingWater(Map map, List<(int X, int Z)> wet)
+    {
+        if (map.IsCave || map.IsIndoors || map.IsVoid) return;
+        var left = wet.Where(t => map.InBounds(t.X, t.Z) && map.GetGroundTile(t.X, t.Z) == TileType.Paving).ToHashSet();
+        var pool = new List<(int X, int Z)>();
+        foreach (var start in wet)
+        {
+            if (!left.Remove(start)) continue;
+            pool.Clear();
+            pool.Add(start);
+            int soft = 0, other = 0;
+            var rim = new HashSet<(int, int)>();
+            for (int n = 0; n < pool.Count; n++)
+                foreach (var (dx, dz) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+                {
+                    var next = (X: pool[n].X + dx, Z: pool[n].Z + dz);
+                    if (left.Remove(next)) { pool.Add(next); continue; }
+                    if (pool.Contains(next) || !map.InBounds(next.X, next.Z) || !rim.Add(next)) continue;
+                    if (map.GetGroundTile(next.X, next.Z) is TileType.Grass or TileType.FlowerGrass or TileType.TallGrass or TileType.Tree or TileType.Path or TileType.Dirt or TileType.Marsh or TileType.Rock) soft++;
+                    else other++;
+                }
+            if (pool.Count > MostPuddle || soft <= other * 2) continue;
+            foreach (var (x, z) in pool) map.SetGroundTile(x, z, TileType.Puddle, isSolid: false);
+        }
+    }
+
     /// <summary>How many columns either side of a way in a bridge over the sea stays ground: its abutment (<see cref="DeckOverTheSea"/>).</summary>
     public const int Abutment = 4;
 
@@ -1734,7 +1773,8 @@ public static class WorldMapBuilder
     /// there stands on the deck; but the columns within <see cref="Abutment"/> of a way in stay ground at the deck's
     /// height, as the bridge's abutments, so whoever comes in by them stands on ground and walks out onto the deck.
     /// </summary>
-    private static void DeckOverTheSea(Map map, float drop, HashSet<(int X, int Z)> entrances)
+    /// <param name="nothing">For a dry deck (<see cref="WorldMapEntry.DryDeck"/>): the tiles the original draws nothing on, which alone are the sea.</param>
+    private static void DeckOverTheSea(Map map, float drop, HashSet<(int X, int Z)> entrances, HashSet<(int X, int Z)>? nothing = null)
     {
         // The deck's own level: the lowest open ground of the bridge (its plates are all one height)
         float level = float.MaxValue;
@@ -1742,25 +1782,56 @@ public static class WorldMapBuilder
             for (int x = 0; x < map.Width; x++)
                 if (!map.IsSolid(x, z)) level = MathF.Min(level, map.HeightAt(x, z));
         if (level == float.MaxValue) return;
-        var ways = entrances.Where(e => map.InBounds(e.X, e.Z)).Select(e => e.X).Distinct().ToList();
-        bool Abutting(int x) => ways.Any(wx => Math.Abs(wx - x) <= Abutment);
+        // (along the bridge, whichever way it runs)
+        bool southward = map.Height > map.Width;
+        var ways = entrances.Where(e => map.InBounds(e.X, e.Z)).Select(e => southward ? e.Z : e.X).Distinct().ToList();
+        bool Abutting(int x, int z) => ways.Any(way => Math.Abs(way - (southward ? z : x)) <= Abutment);
+        // (a notch of a tile or two in a dry deck's side, where the original's railing stands in, is deck too, and as shut as it was)
+        bool Notch(int x, int z)
+        {
+            bool Boards(int by)
+            {
+                for (int d = 1; d <= 3; d++)
+                {
+                    int nx = southward ? x : x + d * by, nz = southward ? z + d * by : z;
+                    if (!map.InBounds(nx, nz)) return false;
+                    if (!nothing!.Contains((nx, nz)) && !map.IsSolid(nx, nz)) return true;
+                }
+                return false;
+            }
+            return Boards(-1) && Boards(1);
+        }
+        var notches = nothing?.Where(t => map.InBounds(t.X, t.Z) && Notch(t.X, t.Z)).ToHashSet();
+        if (notches != null)
+        {
+            nothing!.ExceptWith(notches);
+            // (and a strip of track beside its boards, which the original's railing stands on)
+            for (int z = 1; z < map.Height - 1; z++)
+                for (int x = 1; x < map.Width - 1; x++)
+                    if (map.IsSolid(x, z) && map.GetGroundTile(x, z) == TileType.Path && (southward ? map.GetGroundTile(x - 1, z) == TileType.Planks || map.GetGroundTile(x + 1, z) == TileType.Planks : map.GetGroundTile(x, z - 1) == TileType.Planks || map.GetGroundTile(x, z + 1) == TileType.Planks))
+                        notches.Add((x, z));
+        }
         for (int z = 0; z < map.Height; z++)
             for (int x = 0; x < map.Width; x++)
             {
                 bool solid = map.IsSolid(x, z);
-                bool sea = solid && map.GetGroundTile(x, z) != TileType.Planks;
+                bool sea = nothing != null ? nothing.Contains((x, z)) || map.GetGroundTile(x, z) == TileType.Water : solid && map.GetGroundTile(x, z) != TileType.Planks
+                    // (one tile left out of the railing's row is the railing's)
+                    && !(x > 0 && x < map.Width - 1 && map.GetGroundTile(x - 1, z) == TileType.Planks && map.GetGroundTile(x + 1, z) == TileType.Planks);
+                // (a dry deck's ends keep their land: only what is walked is laid with the bridge's boards)
+                if (nothing != null && !sea && solid && map.GetGroundTile(x, z) != TileType.Planks && !notches!.Contains((x, z))) continue;
                 if (sea)
                 {
                     map.SetGroundTile(x, z, TileType.Water, isSolid: true);
                     map.SetHeight(x, z, level - drop);
                     map.SetBehaviour(x, z, TileBehavior.Sea);
                 }
-                else if (!Abutting(x))
+                else if (!Abutting(x, z))
                 {
                     map.SetGroundTile(x, z, TileType.Planks, solid);
                     map.SetHeight(x, z, level - drop);
                     map.SetDeck(x, z, level);
-                    map.SetBehaviour(x, z, TileBehavior.Sea);
+                    if (nothing == null) map.SetBehaviour(x, z, TileBehavior.Sea);
                 }
                 else
                 {
@@ -2181,7 +2252,7 @@ public static class WorldMapBuilder
     /// <param name="blank">Gathers the blocked tiles the original draws nothing on.</param>
     /// <param name="gba">A Game Boy Advance region's chunk, whose only plates that overlap are a bridge's deck.</param>
     private static void PlaceChunk(Map map, WorldChunkFile chunk, int ox, int oy, float altitude, MapArea area, bool[] under,
-        List<(int X, int Z)> vague, List<(int X, int Z)> blank, MapArea?[]? own = null, bool gba = false)
+        List<(int X, int Z)> vague, List<(int X, int Z)> blank, List<(int X, int Z)> wet, MapArea?[]? own = null, bool gba = false)
     {
         var chunkArea = area;
         for (int z = 0; z < T; z++)
@@ -2219,6 +2290,7 @@ public static class WorldMapBuilder
                 // Black 2's rooms keep a wall's building texture there, plan 22 · U2)
                 if (cover is TerrainCover.Building or TerrainCover.Lamp && solid && map.InBounds(ox + x, oy + z)) under[(oy + z) * map.Width + ox + x] = true;
                 if (cover == TerrainCover.Unknown && !solid && type == TileType.Grass) vague.Add((ox + x, oy + z));
+                if (cover == TerrainCover.Water && !solid && type == TileType.Paving) wet.Add((ox + x, oy + z));
                 if (cover == TerrainCover.Unknown && solid && type == TileType.Tree) blank.Add((ox + x, oy + z));
                 if (prop is { } standing && (blocks || !area.Open)) map.Props.Add(new Prop { Type = standing, X = ox + x, Y = oy + z });
             }

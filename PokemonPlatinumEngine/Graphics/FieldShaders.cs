@@ -765,9 +765,22 @@ uniform vec4 mirror;
 uniform float upright;
 out vec4 finalColor;
 " + ShadowFunctions + FogFunctions + CloudFunctions + @"
-const vec3 deep = vec3(58.0, 118.0, 190.0) / 255.0;
-const vec3 middle = vec3(76.0, 146.0, 214.0) / 255.0;
-const vec3 shallow = vec3(116.0, 184.0, 232.0) / 255.0;
+// The colours of each kind of water (Waters.WaterKind, a row to a kind): the shallows, the mid and the deep band of the
+// shore, then three steps of open water (style guide, ""Seas, lakes and beaches"")
+const vec3 waters[36] = vec3[36](
+    vec3(116, 184, 232), vec3(76, 146, 214), vec3(58, 118, 190), vec3(58, 118, 190), vec3(58, 118, 190), vec3(58, 118, 190),
+    vec3(122, 200, 230), vec3(76, 152, 214), vec3(58, 122, 194), vec3(50, 108, 180), vec3(42, 94, 162), vec3(36, 82, 146),
+    vec3(140, 226, 222), vec3(84, 194, 214), vec3(58, 152, 206), vec3(48, 126, 192), vec3(40, 104, 172), vec3(34, 86, 152),
+    vec3(132, 190, 204), vec3(88, 152, 182), vec3(66, 126, 164), vec3(58, 112, 152), vec3(52, 100, 140), vec3(46, 90, 128),
+    vec3(168, 204, 224), vec3(120, 166, 200), vec3(92, 140, 182), vec3(80, 124, 168), vec3(70, 110, 154), vec3(62, 98, 142),
+    vec3(136, 160, 138), vec3(104, 136, 124), vec3(84, 116, 112), vec3(76, 106, 106), vec3(70, 98, 100), vec3(64, 90, 94));
+// What lies on the bed (Waters.BedColours, the same list)
+const vec3 beds[29] = vec3[29](
+    vec3(0, 0, 0), vec3(232, 220, 176), vec3(188, 178, 146), vec3(34, 84, 74), vec3(56, 116, 86), vec3(98, 152, 100),
+    vec3(82, 86, 104), vec3(126, 130, 146), vec3(172, 176, 184), vec3(178, 70, 106), vec3(232, 112, 140), vec3(252, 170, 176),
+    vec3(192, 98, 52), vec3(240, 150, 78), vec3(255, 200, 124), vec3(104, 78, 160), vec3(150, 116, 208), vec3(194, 168, 240),
+    vec3(214, 78, 60), vec3(255, 150, 112), vec3(84, 64, 56), vec3(122, 94, 76), vec3(158, 128, 100), vec3(238, 240, 244),
+    vec3(188, 148, 58), vec3(240, 210, 98), vec3(30, 78, 132), vec3(132, 232, 224), vec3(204, 248, 238));
 const vec3 foam = vec3(236.0, 246.0, 255.0) / 255.0;
 const vec3 foamThin = vec3(176.0, 218.0, 248.0) / 255.0;
 const vec3 waveLight = vec3(150.0, 206.0, 246.0) / 255.0;
@@ -780,13 +793,45 @@ void main()
     ivec2 size = textureSize(texture0, 0);
     ivec2 cell = clamp(ivec2(floor(fragTexCoord * vec2(size))), ivec2(0), size - 1);
     vec4 mask = texelFetch(texture0, cell, 0);
-    if (mask.a < 0.5) discard;
     float dist = mask.r * 63.75;
     vec2 t = floor(fragWorld.xz * 32.0);
+    // A wave on a beach, one every seven seconds: how far through it the shore is here (the same for the water and the sand),
+    // and how far up the sand it runs, in texels
+    float beat = time * 0.143 + 0.16 * sin(t.x * 0.021 + 1.0) + 0.16 * sin(t.y * 0.024) + 0.05 * sin((t.x - t.y) * 0.083);
+    float wave = fract(beat), reach = 7.0 + 9.0 * Hash(vec2(floor(beat), 5.0));
+    if (mask.a < 0.5)
+    {
+        if (mask.a < 0.2) discard;
+        // Up over the sand quickly, slower back, and a while with nothing but the wet it left
+        float up = wave < 0.3 ? 1.0 - (1.0 - wave / 0.3) * (1.0 - wave / 0.3) : wave < 0.72 ? 1.0 - (wave - 0.3) / 0.42 * (wave - 0.3) / 0.42 : 0.0;
+        float edge = floor(reach * up + (up > 0.0 ? 1.6 * sin(t.x * 0.31 + t.y * 0.27) : 0.0));
+        float wet = dist < reach * (wave < 0.3 ? up : 1.0) ? 0.2 * (1.0 - smoothstep(0.7, 1.0, wave)) : 0.0;
+        vec4 wash = vec4(92.0 / 255.0, 78.0 / 255.0, 62.0 / 255.0, max(wet, dist < 3.0 ? 0.16 : 0.0));
+        if (dist < edge - 1.0)
+        {
+            // A film of clear water, thinner the further up, with a lace of froth lying on it that thins as it runs back
+            wash = vec4(waters[(int(mask.g * 255.0 + 0.5) & 7) * 6] / 255.0, 0.62 - 0.3 * dist / 16.0);
+            float lace = sin(t.x * 0.55 + 1.8 * sin(t.y * 0.34 + edge * 0.2)) + sin(t.y * 0.6 - edge * 0.25 + 1.8 * sin(t.x * 0.29));
+            if (abs(lace) < (wave < 0.3 ? 0.3 : 0.3 * (1.0 - wave)) && dist > edge - 9.0) wash = vec4(foam, 0.75);
+        }
+        else if (dist <= edge && (wave < 0.34 || Hash(floor(t / 2.0) + 9.0) > (wave - 0.34) * 2.2)) wash = vec4(foam, 0.92);
+        if (wash.a < 0.02) discard;
+        wash.rgb *= skyAmbient + sunColor * max(sunDir.y, 0.0) * Shadow(fragLight) * CloudLight(fragWorld);
+        finalColor = vec4(ApplyFog(wash.rgb, fragWorld), wash.a);
+        return;
+    }
+    // What the mask's green and blue say (Waters.Green, Waters.Blue): the current, whether a beach is near, the kind of
+    // water; how far out it is and what lies on the bed, looked at through a surface that shifts it by a texel
+    int green = int(mask.g * 255.0 + 0.5), kind = min(green & 7, 5) * 6;
+    bool beach = ((green >> 3) & 1) == 1;
+    int out4 = int(mask.b * 255.0 + 0.5) >> 6;
+    vec3 shallow = waters[kind] / 255.0, middle = waters[kind + 1] / 255.0, deep = waters[kind + 2 + out4] / 255.0;
 
     // Depth bands whose edges breathe by a texel
     float breathe = sin(time * 0.9 + t.x * 0.11 + t.y * 0.17) * 1.2;
     vec3 color = dist + breathe < 7.0 ? shallow : dist + breathe < 20.0 ? middle : deep;
+    int lying = int(texelFetch(texture0, clamp(cell + ivec2(int(floor(1.1 * sin(time * 1.1 + t.y * 0.37) + 0.5)), 0), ivec2(0), size - 1), 0).b * 255.0 + 0.5) & 63;
+    if (lying > 0 && dist > 2.5) color = mix(beds[min(lying, 28)] / 255.0, color, lying >= 26 ? 0.68 : dist < 7.0 ? 0.22 : dist < 20.0 ? 0.34 : 0.5);
     // Slow swells over the mid and the deep water, in three flat steps (style guide, ""Livelier land"")
     if (dist + breathe >= 7.0)
     {
@@ -810,8 +855,42 @@ void main()
         else if (f.y == o.y + dip + 1.0) color = waveDark;
     }
 
+    // Out on the open sea a crest rises here and there, runs a few tiles toward the south and breaks: an arc of foam two
+    // texels thick with a dark face before it and its froth trailing behind
+    if (out4 > 0 && kind > 0 && kind <= 12)
+    {
+        const vec2 field = vec2(104.0, 58.0);
+        vec2 wp = vec2(t.x - floor(time * 3.0), t.y);
+        vec2 wc = floor(wp / field), wf = wp - wc * field;
+        float w1 = Hash(wc + 301.0), w2 = Hash(wc + 307.0), w3 = Hash(wc + 311.0);
+        float age = fract(time * 0.085 + w1) / 0.55;
+        if (w2 < (out4 == 1 ? 0.35 : 0.62) && age < 1.0)
+        {
+            float half = floor((10.0 + 16.0 * w3) * sin(age * 3.1416));
+            float dx = wf.x - floor(32.0 + 40.0 * w1), reachy = abs(dx) / max(half, 1.0);
+            float dy = wf.y - floor(12.0 + 20.0 * w3) - floor(age * 14.0) + floor(dx * dx * 0.014 + 0.8 * sin(dx * 0.4 + w1 * 6.0));
+            if (abs(dx) <= half)
+            {
+                float thick = reachy < 0.7 ? 2.0 : 1.0;
+                if (dy <= 0.0 && dy > -thick) color = foam;
+                else if (dy == 1.0) color = mix(color, waveDark * 0.8, 0.7);
+                else if (dy <= -thick && dy > -thick - 5.0 * (1.0 - reachy) * min(1.0, age * 2.0) && Hash(vec2(floor(wf.x / 2.0), wf.y) + wc) > 0.45 + 0.1 * -dy) color = mix(color, foamThin, 0.6);
+            }
+        }
+    }
+
+    // A wave coming in on a beach: a crest that thickens and whitens as it nears the sand, which it reaches as the one before
+    // has drained away
+    if (beach && dist < 30.0 && wave > 0.55)
+    {
+        float at = 28.0 * (1.0 - wave) / 0.45 + 1.5 * sin(t.x * 0.13 + t.y * 0.11);
+        float thick = 1.0 + 2.0 * smoothstep(0.55, 0.95, wave);
+        if (dist >= at && dist < at + thick) color = Hash(floor(t / 3.0) + floor(beat)) > 0.55 - (wave - 0.55) * 1.6 ? foam : foamThin;
+        else if (dist < at && dist >= at - 1.0) color = mix(color, waveDark, 0.45);
+        else if (dist >= at + thick && dist < at + thick + 5.0 && Hash(floor(t / 2.0) + 31.0) > 0.72) color = mix(color, foamThin, 0.7);
+    }
     // Crests of broken light rolling in toward the shore, one every six seconds, turning to foam as they near it
-    if (dist > 9.0 && dist < 60.0)
+    else if (dist > 9.0 && dist < 60.0)
     {
         // (bent by a third of a tile either way: a line that kept its distance from a straight shore drew a pool's own outline)
         float bend = 6.0 * sin(t.x * 0.045 + 1.3 * sin(t.y * 0.03)) + 6.0 * sin(t.y * 0.05 + 1.1 * sin(t.x * 0.035) + 2.0);
@@ -831,13 +910,14 @@ void main()
     // Foam: a line at the shore that laps in and out, and a broken one further out
     float lap = 1.6 + sin(time * 1.3 + (t.x + t.y) * 0.09);
     float ring = 5.0 + sin(time * 0.8 + (t.x - t.y) * 0.07) * 2.0;
-    if (dist < lap) color = foam;
+    if (beach) { if (dist < 1.5 && wave > 0.3) color = foamThin; }
+    else if (dist < lap) color = foam;
     else if (abs(dist - ring) < 0.55 && Hash(floor(t / 3.0) + 5.0) > 0.42) color = foamThin;
 
-    // A strong current (the style guide's water, 'Strong current'; the mask's green: 64 east, 128 west, 192 north,
-    // 255 south): streaks along the flow, one to a cell 16 along by 4 across, a head of foam two texels long at the
+    // A strong current (the style guide's water, 'Strong current'; the mask's green, its upper three bits: 1 east, 2 west,
+    // 3 north, 4 south): streaks along the flow, one to a cell 16 along by 4 across, a head of foam two texels long at the
     // leading end, thin foam behind it and a last texel of wave light, running 8 texels a second in whole texels
-    float flow = floor(mask.g * 4.0 + 0.5);
+    float flow = float(green >> 5);
     if (flow > 0.5 && dist >= lap)
     {
         vec2 q = flow < 1.5 ? vec2(t.x, t.y) : flow < 2.5 ? vec2(-t.x, t.y) : flow < 3.5 ? vec2(-t.y, t.x) : vec2(t.y, t.x);
@@ -861,6 +941,9 @@ void main()
     // Blue water under blue moonlight would glow: after dark it is drawn darker and greyer
     const vec3 luma = vec3(0.3, 0.5, 0.2);
     float daylight = smoothstep(0.6, 0.95, dot(skyAmbient + sunColor * max(sunDir.y, 0.0), luma));
+    // (a low sun's light is far redder than it is blue: the evening's water keeps its colour and takes the sky's on its swells)
+    float dusk = smoothstep(1.8, 2.6, sunColor.r / max(sunColor.b, 0.05)), moon = 1.0 - max(smoothstep(0.35, 0.7, dot(skyAmbient, luma)), dusk);
+    daylight = max(daylight, dusk * 0.8);
 
     // Sparkles: a plus sign that flashes for a moment, where the sun reaches
     vec2 sc = floor(t / 30.0);
@@ -875,6 +958,20 @@ void main()
     bool plain = color == band;
     color = mix(mix(vec3(dot(color, luma)), color, 0.55) * 0.62, color, daylight);
     color *= skyAmbient + sunColor * sun;
+
+    // The low sun's fire on the water, and the moon's silver: broad fields that wander, in them short strokes that flare and go
+    if (dusk + moon > 0.05 && dist > 4.0 && shadow > 0.4)
+    {
+        float where = sin(t.x * 0.011 + time * 0.05 + 1.3 * sin(t.y * 0.009)) + sin(t.y * 0.017 - time * 0.04 + 1.6 * sin(t.x * 0.007));
+        if (where > 0.0 && dusk > 0.05) color = mix(color, vec3(0.98, 0.52, 0.36), dusk * (where > 0.9 ? 0.26 : 0.13));
+        vec2 gc = floor(t / vec2(10.0, 3.0)), gf = t - gc * vec2(10.0, 3.0);
+        float flare = Hash(gc + 3.7 * floor(time * 2.4 + 9.0 * Hash(gc + 401.0)));
+        if (gf.y == 1.0 && gf.x < 2.0 + floor(5.0 * Hash(gc + 409.0)) && flare > (dusk > 0.05 ? 0.93 : 0.97) - 0.13 * max(where, 0.0))
+        {
+            color = mix(color, dusk > 0.05 ? vec3(1.0, 0.82, 0.52) : vec3(0.60, 0.70, 0.92), dusk > 0.05 ? 0.85 * dusk : 0.75 * moon);
+            plain = false;
+        }
+    }
 
     // The reflection (plan 09 · L10): in the mid and deep bands of the water at the mirror's height, one colour per
     // field texel read at its middle, each row pushed a texel east or west on a slow swell, broken into runs of six

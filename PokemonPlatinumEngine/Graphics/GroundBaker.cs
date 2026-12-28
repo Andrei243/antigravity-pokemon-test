@@ -630,7 +630,7 @@ internal static class GroundBaker
     public static bool IsWaterAt(Map map, int x, int y)
     {
         var type = TypeAt(map, x, y);
-        return type == TileType.Water || (type is TileType.Planks or TileType.Walkway && map.InBounds(x, y) && map.IsDeepWater(x, y));
+        return type == TileType.Water || (type is TileType.Planks or TileType.Walkway && map.InBounds(x, y) && (map.IsDeepWater(x, y) || type == TileType.Planks && GreatBridges.Of(map) != null && map.DeckAt(x, y) != null));
     }
 
     private static uint Hash(int x, int y, int salt)

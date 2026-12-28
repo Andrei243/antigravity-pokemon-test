@@ -27,7 +27,7 @@ partial class Harness
         // open country, one to a plan (rooms of the same size, people and furniture are shot once)
         string caveWish = Environment.GetEnvironmentVariable("REGIONS_CAVES") ?? "";
         bool caves = caveWish is "1" or "only", rooms = Environment.GetEnvironmentVariable("REGIONS_ROOMS") == "1";
-        bool strip = Environment.GetEnvironmentVariable("REGIONS_STRIP") == "1", times = Environment.GetEnvironmentVariable("REGIONS_TIMES") == "1";
+        int strip = int.TryParse(Environment.GetEnvironmentVariable("REGIONS_STRIP"), out int apart) ? apart == 1 ? 20 : apart : 0; bool times = Environment.GetEnvironmentVariable("REGIONS_TIMES") == "1";
         var places = new List<(string Key, Map Map)>();
         var plans = new HashSet<string>();
         foreach (var name in MapDatabase.MapNames)
@@ -51,6 +51,8 @@ partial class Harness
             var (key, map) = places[i];
             if (SpotIn(map, key) is not { } at) { Console.WriteLine($"  {key}: no open ground"); continue; }
             At(map.Name, at.X, at.Y, Direction.Down);
+            // (on a bridge, whoever walked there stands on its deck and not on the sea's bed)
+            if (map.DeckAt(at.X, at.Y) is { } deck) game.Player.SetHeight(deck);
             string shot = $"{region.ToLowerInvariant()}_{(key.Length > 0 ? key : map.Name)}{(hour == "day" ? "" : "_" + hour)}";
             if (times)
             {
@@ -59,7 +61,7 @@ partial class Harness
             }
             Frames(30); // whatever eases in has eased in, whatever lives there is about its business
             Shot(shot);
-            if (strip) for (int s = 1; s <= 4; s++) { Frames(20); Shot($"{shot}_s{s}"); }
+            if (strip > 0) for (int s = 1; s <= 4; s++) { Frames(strip); Shot($"{shot}_s{s}"); }
             Console.WriteLine($"  {shot}: {map.Name} ({at.X}, {at.Y})");
         }
         engine.Settings.TimeOfDay = TimeOfDay.Day;

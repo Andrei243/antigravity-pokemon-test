@@ -408,6 +408,10 @@ internal sealed partial class MapScene
             // (nothing of the map's stands past its edge)
             if (scene.content.Width > 0) OutdoorProps.Add(kit, map, batches.For(SceneTextures.LampGlow, MeshPass.Light), chunk);
             if (scene.content.Width > 0) Railings.Add(kit, map, batches.For(SceneTextures.LampGlow, MeshPass.Light), scene.content);
+            if (scene.content.Width > 0) GreatBridges.Add(kit, map, scene.content);
+            // Steam out of some of the lids in a great city's streets
+            foreach (var lid in TownGround.Of(map).Lids)
+                if (lid.Steams && scene.content.Contains(lid.X, lid.Y)) Smoke(kit, new Vector3(lid.X + 0.5f, Relief.At(map, lid.X + 0.5f, lid.Y + 0.5f) + 0.02f, lid.Y + 0.55f));
         }
 
         // Everything is packed here, so the thread that owns the window is left with the uploads alone
@@ -637,7 +641,7 @@ internal sealed partial class MapScene
                     // draws that); over dry ground the ground under it is drawn in shade. A boardwalk lies a
                     // hair above the water it rests on. (In a cave the shade is the rock's, not a lawn's: the Seafoam
                     // Islands' B2F, plan 20 · J15, had a strip of green under its plank bridge.)
-                    if (!Map.IsDeepWater(tx, ty) && deck - MathF.Max(MathF.Max(nw, ne), MathF.Max(sw, se)) > 0.3f)
+                    if (!GroundBaker.IsWaterAt(Map, tx, ty) && deck - MathF.Max(MathF.Max(nw, ne), MathF.Max(sw, se)) > 0.3f)
                         flat.Quad(new(tx, sw, ty + 1), new(tx + 1, se, ty + 1), new(tx + 1, ne, ty), new(tx, nw, ty), default, default, default, default,
                             Map.IsIndoors || Map.IsCave ? new Color(52, 46, 52, 255) : new Color(70, 96, 78, 255), Up);
                     nw = ne = sw = se = deck + WaterLevel * 3f;
@@ -692,7 +696,7 @@ internal sealed partial class MapScene
         var rock = batches.For(kind is { } cut ? SceneTextures.CaveRock(cut) : Map.CaveLook != CaveLook.Rock ? SceneTextures.CaveFace(Map.CaveLook)
             : Map.IsIndoors || Map.IsVoid || Map.IsUnderwater ? SceneTextures.RockFace : SceneTextures.CragFace);
         var beams = batches.For(SceneTextures.White);
-        var beam = new Color(104, 74, 54, 255);
+        var beam = GreatBridges.Of(Map) is { } great ? GreatBridges.SteelOf(great).Dark : new Color(104, 74, 54, 255);
         var legs = new List<DeckLeg>();
         // In the Distortion World an island's edge over the void is its underside, ending in points of rock
         var under = Map.IsVoid ? batches.For(SceneTextures.IslandUnderside) : null;
@@ -794,7 +798,8 @@ internal sealed partial class MapScene
     /// </summary>
     internal static void LegsOf(Map map, int tx, int ty, List<DeckLeg> into)
     {
-        if (map.IsIndoors || map.IsCave || map.IsVoid || map.GetGroundTile(tx, ty) != TileType.Planks) return;
+        // (a great bridge stands on its arches: GreatBridges)
+        if (map.IsIndoors || map.IsCave || map.IsVoid || map.GetGroundTile(tx, ty) != TileType.Planks || GreatBridges.Of(map) != null) return;
         if (Relief.Deck(map, tx, ty) is not { } deck) return;
         const float w = LegTexels / 32f;
         bool Planks(int x, int y) => Relief.Deck(map, x, y) is { } other && MathF.Abs(other - deck) < 0.01f;
@@ -1240,6 +1245,14 @@ internal sealed partial class MapScene
                     int kind = (int)(Rand(tx, ty, 96) * 3f);
                     float y = Y(tx + 0.5f, ty + 0.5f) + WaterLevel * 3f;
                     batches.For(SceneTextures.LilyPads, MeshPass.Ground).Quad(new(tx, y, ty + 1), new(tx + 1, y, ty + 1), new(tx + 1, y, ty), new(tx, y, ty),
+                        new(kind / 3f, 1), new((kind + 1) / 3f, 1), new((kind + 1) / 3f, 0), new(kind / 3f, 0), Color.White, Up);
+                }
+                else if (t == TileType.Water && Rand(tx, ty, 97) < 0.34f && Waters.HasFloe(Map, tx, ty))
+                {
+                    // A floe of ice, lying as the lily pads do
+                    int kind = (int)(Rand(tx, ty, 98) * 3f);
+                    float y = Y(tx + 0.5f, ty + 0.5f) + WaterLevel * 3f;
+                    batches.For(SceneTextures.Floes, MeshPass.Ground).Quad(new(tx, y, ty + 1), new(tx + 1, y, ty + 1), new(tx + 1, y, ty), new(tx, y, ty),
                         new(kind / 3f, 1), new((kind + 1) / 3f, 1), new((kind + 1) / 3f, 0), new(kind / 3f, 0), Color.White, Up);
                 }
                 else if (t == TileType.Grass && Rand(tx, ty, 80) < 0.35f)

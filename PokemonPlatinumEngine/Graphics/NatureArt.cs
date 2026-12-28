@@ -160,6 +160,44 @@ internal static class NatureArt
         return c;
     }
 
+    /// <summary>
+    /// Floes of ice (style guide, "Livelier land", "Seas, lakes and beaches"): three of 32x32 side by side, broken slabs seen from
+    /// above with their thickness showing on the south side and a dark line of water under it. Nothing between them.
+    /// </summary>
+    public static PixelCanvas Floes()
+    {
+        var c = new PixelCanvas(96, 32);
+        Color top = Rgb(206, 224, 244), lit = Rgb(230, 240, 252), side = Rgb(132, 172, 212), low = Rgb(78, 124, 176), crack = Rgb(168, 196, 226);
+        (int X, int Y)[][][] sheets =
+        {
+            new[] { new[] { (3, 8), (13, 3), (25, 6), (28, 16), (19, 24), (7, 20) } },
+            new[] { new[] { (2, 6), (10, 3), (16, 9), (12, 16), (4, 15) }, new[] { (18, 15), (26, 12), (30, 19), (24, 26), (16, 23) } },
+            new[] { new[] { (8, 10), (18, 6), (24, 13), (20, 21), (10, 20) }, new[] { (25, 4), (30, 6), (28, 11), (24, 9) }, new[] { (2, 22), (6, 21), (8, 26), (3, 27) } }
+        };
+        static bool In((int X, int Y)[] shape, float x, float y)
+        {
+            bool inside = false;
+            for (int i = 0, j = shape.Length - 1; i < shape.Length; j = i++)
+                if (shape[i].Y > y != shape[j].Y > y && x < (shape[j].X - shape[i].X) * (y - shape[i].Y) / (shape[j].Y - shape[i].Y) + shape[i].X) inside = !inside;
+            return inside;
+        }
+        for (int k = 0; k < sheets.Length; k++)
+            foreach (var shape in sheets[k])
+                for (int y = 0; y < 32; y++)
+                    for (int x = 0; x < 32; x++)
+                    {
+                        float px = x + 0.5f, py = y + 0.5f;
+                        if (In(shape, px, py))
+                        {
+                            bool edge = !In(shape, px - 1f, py) || !In(shape, px, py - 1f);
+                            bool split = k == 0 && Math.Abs(x - 14 - (y - 12) / 3) == 0 && y is > 8 and < 19;
+                            c.SetRaw(k * 32 + x, y, split ? crack : edge ? lit : top);
+                        }
+                        else if (In(shape, px, py - 3f) || In(shape, px, py - 1f)) c.SetRaw(k * 32 + x, y, In(shape, px, py - 2f) || In(shape, px, py - 1f) ? side : low);
+                    }
+        return c;
+    }
+
     /// <summary>A lawn tuft: 16x12, four short blades in the lawn's shades.</summary>
     public static PixelCanvas LawnTuft() => LawnTuft(null);
 

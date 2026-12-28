@@ -23,7 +23,7 @@ internal static class SceneTextures
     public static void Warm()
     {
         ownerThread = Environment.CurrentManagedThreadId;
-        _ = White; _ = Bark; _ = BirchBark; _ = PalmBark; _ = Frond; _ = Plants; _ = Leaves; _ = LeafShell; _ = Needles; _ = TallGrass; _ = Kelp; _ = LawnTuft; _ = Flowers; _ = Reeds; _ = LilyPads; _ = LedgeFaceIn(null); _ = RockLedgeFace;
+        _ = White; _ = Bark; _ = BirchBark; _ = PalmBark; _ = Frond; _ = Plants; _ = Leaves; _ = LeafShell; _ = Needles; _ = TallGrass; _ = Kelp; _ = LawnTuft; _ = Flowers; _ = Reeds; _ = LilyPads; _ = Floes; _ = LedgeFaceIn(null); _ = RockLedgeFace;
         _ = BankFaceIn(null); _ = RockFace; _ = PowerFace; _ = Waterfall; _ = IslandUnderside;
         _ = LeagueFace(LeagueArt.Stone.Slate); _ = LeagueFace(LeagueArt.Stone.Basalt); _ = LeagueFace(LeagueArt.Stone.Marble);
         _ = LeagueFace(LeagueArt.Stone.Sandstone); _ = RoomFace;
@@ -127,6 +127,9 @@ internal static class SceneTextures
 
     /// <summary>Lily pads lying on still water, three clusters side by side.</summary>
     public static Texture2D LilyPads => Get("lily_pads", NatureArt.LilyPads, repeat: false);
+
+    /// <summary>Floes of ice lying on cold water, three side by side.</summary>
+    public static Texture2D Floes => Get("floes", NatureArt.Floes, repeat: false);
 
     /// <summary>A small clump of grass for scattering over lawns.</summary>
     public static Texture2D LawnTuft => Get("lawn_tuft", NatureArt.LawnTuft, repeat: false);

@@ -210,7 +210,7 @@ public class FloraTests
     {
         Assert.Equal(Setts.Kind.Fans, Setts.Of(RegionDatabase.Get("Kalos").Id));
         Assert.Equal(Setts.Kind.Split, Setts.Of(RegionDatabase.Get("Alola").Id));
-        foreach (string region in new[] { "Sinnoh", "Kanto", "Johto", "Hoenn", "Unova" }) Assert.Equal(Setts.Kind.None, Setts.Of(RegionDatabase.Get(region).Id));
+        foreach (string region in new[] { "Sinnoh", "Kanto", "Johto", "Hoenn" }) Assert.Equal(Setts.Kind.None, Setts.Of(RegionDatabase.Get(region).Id));
         Assert.Equal(Setts.Kind.None, Setts.Of(null));
     }
 

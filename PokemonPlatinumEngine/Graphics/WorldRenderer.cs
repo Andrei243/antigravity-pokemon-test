@@ -420,6 +420,7 @@ public sealed partial class WorldRenderer
     public void Forget(Map map, int x, int y, int width, int height)
     {
         Ridges.Forget(map);
+        Waters.Forget(map);
         if (!map.IsStreamed)
         {
             if (scenes.Remove(map.Name, out var whole)) whole.Unload();
