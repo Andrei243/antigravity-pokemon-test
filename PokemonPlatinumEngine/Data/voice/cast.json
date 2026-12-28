@@ -19098,6 +19098,10 @@
         "accent": "en-us"
       }
     },
+    "pass_warden": {
+      "note": "first spoken at carpathia_route_10.txt(11)",
+      "provisional": true
+    },
     "pasture_keeper": {
       "note": "first spoken at jubilife_village.txt(48)",
       "brief": {
@@ -19420,6 +19424,10 @@
         "pitch": 1.024,
         "accent": "en-us"
       }
+    },
+    "plum_lady": {
+      "note": "first spoken at carpathia_route_10.txt(63)",
+      "provisional": true
     },
     "plumeria": {
       "note": "first spoken at po_town.txt(13)",
@@ -21971,6 +21979,10 @@
         "accent": "en-us"
       }
     },
+    "toll_keeper": {
+      "note": "first spoken at carpathia_route_10.txt(47)",
+      "provisional": true
+    },
     "tourist": {
       "note": "first spoken at LumioseCity_Station.txt(139)",
       "brief": {
@@ -23762,6 +23774,7 @@
     "Papa": "papa",
     "Park Attendant": "park_attendant",
     "Parry": "parry",
+    "Pass Warden": "pass_warden",
     "Pasture Keeper": "pasture_keeper",
     "Pavel": "pavel",
     "Paxton": "paxton",
@@ -23781,6 +23794,7 @@
     "Pip": "pip",
     "Plant Chief": "plant_chief",
     "Plant Worker": "plant_worker",
+    "Plum Lady": "plum_lady",
     "Plumeria": "plumeria",
     "Pokémon Ranger": "pokemon_ranger",
     "Policeman": "policeman",
@@ -23932,6 +23946,7 @@
     "Thorton": "thorton",
     "Tierno": "tierno",
     "TMV Attendant": "tmv_attendant",
+    "Toll Keeper": "toll_keeper",
     "Tourist": "tourist",
     "Tourist Guide": "tourist_guide",
     "Trade Receptionist": "trade_receptionist",
