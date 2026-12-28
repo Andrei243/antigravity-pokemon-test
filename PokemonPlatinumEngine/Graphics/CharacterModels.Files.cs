@@ -100,8 +100,18 @@ internal static partial class CharacterModels
         }
         if (grown) AddJoints(rig, 0.036f * gf!.Size, 0.052f * gf.Size, 0.47f);
         else AddJoints(rig, 0.9f * cf!.ArmR, 0.85f * cf.LegR, 0.2f);
+        // (thinned here, off the main thread: how someone far away is drawn, and everyone's shadow)
+        float tall = mesh == null ? 0f : HeightOf(mesh);
+        foreach (var part in new[] { rig.Mesh, rig.Shell, rig.Clothes, rig.ClothesShell }) CoarseMesh.Thin(part, tall);
         rig.PrepareScratch();
         return true;
+    }
+
+    private static float HeightOf(SdfMesh mesh)
+    {
+        float low = float.MaxValue, high = float.MinValue;
+        foreach (var p in mesh.Positions) (low, high) = (MathF.Min(low, p.Y), MathF.Max(high, p.Y));
+        return MathF.Max(0f, high - low);
     }
 
     /// <summary>

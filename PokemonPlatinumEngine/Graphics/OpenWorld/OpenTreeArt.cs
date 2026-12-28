@@ -247,42 +247,17 @@ internal static partial class OpenTreeArt
             Tube(b, elbow, tip, 0.055f, 0.02f, 5, bark, 0.4f, 0.8f);
         }
 
-        // The leaves: cards through the crown, more of them toward its outside, each facing more or less outward and
-        // every second one crossed by another, all shaded as one rounded crown
+        // The leaves: a heap of seven masses round the boughs' ends, never one ball (Crown)
         var dark = Mix(look.BroadDark.A, look.BroadDark.B, Rand(s, 0, 12));
         var light = Mix(look.BroadLight.A, look.BroadLight.B, Rand(s, 0, 13));
-        var core = crown - new Vector3(0, radii.Y * 0.35f, 0);
-        const int cards = 112;
-        for (int i = 0; i < cards; i++)
+        var lobes = new (Vector3, Vector3)[7];
+        lobes[0] = (crown + new Vector3(0.10f, radii.Y * 0.42f, 0.05f), radii * new Vector3(0.62f, 0.64f, 0.62f));
+        for (int i = 0; i < 6; i++)
         {
-            float z = 1f - 1.7f * Rand(s, i, 20), ring = MathF.Sqrt(MathF.Max(0f, 1f - z * z)), a = Rand(s, i, 21) * MathF.Tau;
-            var way = new Vector3(ring * MathF.Cos(a), z, ring * MathF.Sin(a));
-            float depth = 0.42f + 0.58f * MathF.Sqrt(Rand(s, i, 22));
-            var middle = crown + way * radii * depth;
-            float size = (0.52f + Rand(s, i, 23) * 0.34f) * (1.15f - 0.25f * depth);
-            var facing = Vector3.Normalize(way + new Vector3(Rand(s, i, 24) - 0.5f, Rand(s, i, 25) - 0.3f, Rand(s, i, 26) - 0.5f) * 1.3f);
-            var across = Vector3.Normalize(Vector3.Cross(facing, MathF.Abs(facing.Y) > 0.9f ? Vector3.UnitX : Vector3.UnitY));
-            var upward = Vector3.Cross(across, facing);
-            float turn = Rand(s, i, 27) * MathF.Tau;
-            (across, upward) = (across * MathF.Cos(turn) + upward * MathF.Sin(turn), upward * MathF.Cos(turn) - across * MathF.Sin(turn));
-            float tone = 0.9f + 0.2f * Rand(s, i, 28);
-
-            void Leaves(Vector3 x, Vector3 y)
-            {
-                Vector3 p00 = middle - x * size - y * size, p10 = middle + x * size - y * size, p11 = middle + x * size + y * size, p01 = middle - x * size + y * size;
-                Vector3 N(Vector3 p) => Vector3.Normalize(Vector3.Lerp(facing, Vector3.Normalize(p - core), 0.8f));
-                Color C(Vector3 p)
-                {
-                    var rel = (p - crown) / radii;
-                    float height = Math.Clamp(rel.Y * 0.5f + 0.5f, 0f, 1f), outside = Math.Clamp(rel.Length(), 0f, 1.1f);
-                    var c = MeshBuilder.Scale(Mix(dark, light, height * 0.62f + outside * outside * 0.42f - 0.08f), tone);
-                    return MeshBuilder.Sway(c, 0.10f + 0.22f * height + 0.12f * outside);
-                }
-                Card(b, 0, p00, p10, p11, p01, N(p00), N(p10), N(p11), N(p01), C(p00), C(p10), C(p11), C(p01));
-            }
-            Leaves(across, upward);
-            if (i % 2 == 0) Leaves(facing, upward);
+            float a = (i + 0.45f * Rand(s, i, 14)) * MathF.Tau / 6f, away = 0.56f + 0.14f * Rand(s, i, 15), r = 0.44f + 0.14f * Rand(s, i, 16);
+            lobes[i + 1] = (crown + new Vector3(MathF.Cos(a) * away * radii.X, (0.50f * Rand(s, i, 17) - 0.38f) * radii.Y, MathF.Sin(a) * away * radii.Z), new Vector3(r * radii.X, r * 1.05f * radii.Y, r * radii.Z));
         }
+        Crown(b, s, lobes, 124, 0.45f, dark, light);
         return b;
     }
 
@@ -362,20 +337,28 @@ internal static partial class OpenTreeArt
     public static void Tuft(MeshBuilder b, int seed, Color root, Color tip, int flower)
     {
         var up = Vector3.UnitY;
-        const int blades = 11;
+        // Five blades stand up in its heart, ten lean out round them: narrow at the foot, broadest a third of the way up,
+        // bending over more toward the tip
+        const int stand = 5, blades = 15;
         for (int i = 0; i < blades; i++)
         {
-            float a = (i + Rand(seed, i, 31) * 0.8f) * MathF.Tau / blades, from = 0.04f + Rand(seed, i, 34) * 0.14f;
+            bool inner = i < stand;
+            float a = inner ? (i + Rand(seed, i, 31)) * MathF.Tau / stand : (i - stand + Rand(seed, i, 31) * 0.8f) * MathF.Tau / (blades - stand);
+            float from = inner ? 0.015f + Rand(seed, i, 34) * 0.05f : 0.06f + Rand(seed, i, 34) * 0.12f;
             var dir = new Vector3(MathF.Cos(a), 0, MathF.Sin(a));
-            float h = 0.16f + Rand(seed, i, 32) * 0.14f, lean = 0.06f + Rand(seed, i, 33) * 0.12f;
-            var side = new Vector3(-dir.Z, 0, dir.X) * 0.034f;
+            float h = inner ? 0.23f + Rand(seed, i, 32) * 0.11f : 0.15f + Rand(seed, i, 32) * 0.11f, lean = inner ? 0.02f + Rand(seed, i, 33) * 0.06f : 0.07f + Rand(seed, i, 33) * 0.12f;
+            // (each turned a little its own way, so none of a tuft is all edges from any side)
+            float turn = a + (Rand(seed, i, 35) - 0.5f) * 1.5f;
+            var side = new Vector3(-MathF.Sin(turn), 0, MathF.Cos(turn));
             var foot = dir * from;
-            var mid = foot + dir * lean * 0.4f + new Vector3(0, h * 0.6f, 0);
+            var mid = foot + dir * lean * 0.28f + new Vector3(0, h * 0.42f, 0);
             var top = foot + dir * lean + new Vector3(0, h, 0);
-            var middle = MeshBuilder.Sway(Mix(root, tip, 0.55f), 0.4f);
-            b.Tri(foot - side, foot + side, mid + side * 0.7f, default, default, default, up, up, up, root, root, middle);
-            b.Tri(foot - side, mid + side * 0.7f, mid - side * 0.7f, default, default, default, up, up, up, root, middle, middle);
-            b.Tri(mid - side * 0.7f, mid + side * 0.7f, top, default, default, default, up, up, up, middle, middle, MeshBuilder.Sway(tip, 1f));
+            var n = Vector3.Normalize(up + dir * (inner ? 0.12f : 0.30f));
+            var middle = MeshBuilder.Sway(Mix(root, tip, 0.42f + 0.2f * Rand(seed, i, 36)), 0.35f);
+            Vector3 f0 = foot - side * 0.013f, f1 = foot + side * 0.013f, m0 = mid - side * 0.021f, m1 = mid + side * 0.021f;
+            b.Tri(f0, f1, m1, default, default, default, up, up, n, root, root, middle);
+            b.Tri(f0, m1, m0, default, default, default, up, n, n, root, middle, middle);
+            b.Tri(m0, m1, top, default, default, default, n, n, n, middle, middle, MeshBuilder.Sway(tip, 1f));
         }
         if (flower < 0) return;
         var (petal, heart) = FlowerOf(flower);

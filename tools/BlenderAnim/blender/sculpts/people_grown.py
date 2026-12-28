@@ -286,8 +286,24 @@ if want("face"):
         n = 24; q = [-1 + 2 * i / n for i in range(n + 1)]; c = bend / 0.0075
         patch(0, y, (W2 * 0.96, 0.0075 * R), THIRD * 0.8 + P * 0.2, both=False, rings=3, segs=90, eps=0.003, outline=polygon([(v, c * v * v + (1 - v * v) ** 0.5) for v in q] + [(v, c * v * v - (1 - v * v) ** 0.5) for v in q[::-1][1:-1]]))
 
+    # Where an ear's own middle is, and how far it goes up and back from there
+    ear_at = BODY.V[(BODY.ears > 0.6) & (BODY.V[:, 0] > 0)]
+    EARX, EARY, EARZ = ear_at[:, 0].max(), (ear_at[:, 1].max() + ear_at[:, 1].min()) / 2, (ear_at[:, 2].max() + ear_at[:, 2].min()) / 2
+    ERY, ERZ = (ear_at[:, 1].max() - ear_at[:, 1].min()) / 2, (ear_at[:, 2].max() - ear_at[:, 2].min()) / 2
+
+    def ear_lines():
+        """The fold inside an ear's rim and the hollow it runs down into: a stroke round it from over the lobe to the brow's side."""
+        way = np.array([1.0, 0.0, 0.22]); way /= np.linalg.norm(way); n = 11
+        at = lambda t: (EARY + 0.02 * ERY + 0.50 * ERY * math.sin(t), EARZ + 0.02 * ERZ - 0.46 * ERZ * math.cos(t))
+        for i in range(n):
+            t0, t1 = -1.15 + 3.05 * i / n, -1.15 + 3.05 * (i + 1) / n
+            (y0, z0), (y1, z1) = at(t0), at(t1); dy, dz = y1 - y0, z1 - z0; ln = math.hypot(dy, dz)
+            pp.decal((EARX + 0.25 * R, (y0 + y1) / 2, (z0 + z1) / 2 + 0.05 * R), tuple(way), (ln * 0.62, (0.007 + 0.009 * math.sin(math.pi * (i + 0.5) / n)) * R), A, up=(0, dz / ln, -dy / ln), mirror=True, rings=2, segs=10, eps=0.0018)
+        pp.decal((EARX + 0.25 * R, EARY - 0.16 * ERY, EARZ + 0.30 * ERZ + 0.05 * R), tuple(way), (0.17 * ERZ, 0.21 * ERY), A * 0.45 + P * 0.55, up=(0, 1, 0), mirror=True, rings=4, segs=18, eps=0.0016)
+
     def lines():
         """What a face has whatever it feels: a fold over each eye, the wings of the nose, and the years on an elder's."""
+        ear_lines()
         fold = 0.72 * EH
         for i in range(7):
             q = -0.72 + 1.5 * (i + 0.5) / 7; yy = lambda t: EYE_Y + fold * (1 - abs(t) ** 2.4) ** 0.5 + 0.13 * EH * t + 0.05 * R

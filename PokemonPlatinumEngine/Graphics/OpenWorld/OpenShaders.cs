@@ -227,6 +227,10 @@ in vec3 fragNormal;
 in vec4 fragBary;
 flat in ivec3 fragSlots;
 uniform sampler2D texture0;
+uniform vec4 wildSouth;         // where a region with setts has wild land, whose level stone nobody laid: two boxes, x0, z0, x1, z1
+uniform vec4 wildNorth;
+uniform vec4 wildTown;          // the town that lies between the northern one's hills and is paved like any other
+uniform float bloom;            // 1 where meadows are in flower, 0 in a season without
 uniform vec3 coverBase[16];
 uniform vec3 coverPatch[16];
 uniform vec3 coverDark[16];
@@ -257,12 +261,16 @@ vec4 Sheet(vec3 p, vec3 w, float s, vec3 dx, vec3 dy)
 // How many metres a texel of the picture spans on the ground here (main's, worked out before any branch): what the
 // paving's joints fade by, since no slope may be asked inside a branch
 float pavingFootprint = 0.0;
+// (the same as two ways along the ground, for what is read at a grain of its own inside a branch)
+vec2 spanX = vec2(0.0), spanY = vec2(0.0);
 
 // The noise drawn out down a cliff (main's, for a steep face alone): its crevices, its stains and what grows on it
 vec4 wallNoise = vec4(0.5);
 // How far a face looks down (a cave's roof): no bed is seen edge on there, and nobody ever paved it
 float roofed = 0.0;
 float relief = 0.0;
+
+bool Within(vec2 at, vec4 box) { return at.x > box.x && at.y > box.y && at.x < box.z && at.y < box.w; }
 
 // One cover's colour at a point, and how rough it is to the light
 vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out float rough)
@@ -284,6 +292,17 @@ vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out f
         c = mix(c, dark, smoothstep(0.30, 0.70, fine.b) * 0.34);
         c = mix(c, light, smoothstep(0.70, 0.95, fine.a) * 0.24);
         c = mix(c, c * vec3(1.12, 1.03, 0.78), smoothstep(0.50, 0.85, macro.g) * 0.45);
+        // Near the eye the turf itself is seen: short blades lying two ways over one another, their backs lit and the
+        // gaps between them dark, the way they lie turning from place to place
+        if (pavingFootprint < 0.06 && steep < 0.5)
+        {
+            const mat2 one = mat2(3.50, -0.41, 1.27, 1.10), two = mat2(1.97, 1.03, -3.41, 0.60);
+            vec2 q = p.xz + (mid.rg - 0.5) * 1.1;
+            float over = textureGrad(texture0, one * q, one * spanX, one * spanY).r, under = textureGrad(texture0, two * q + 0.37, two * spanX, two * spanY).a;
+            float near = (1.0 - smoothstep(0.02, 0.06, pavingFootprint)) * (1.0 - smoothstep(0.25, 0.5, steep));
+            c = mix(c, dark, (1.0 - smoothstep(0.30, 0.50, max(over, under))) * 0.55 * near);
+            c = mix(c, light, smoothstep(0.54, 0.74, over) * 0.42 * near);
+        }
         // Lusher patches some metres across, and a wider drift of tone than the other covers'
         c = mix(c, c * vec3(0.80, 0.93, 0.86), smoothstep(0.52, 0.74, mid.g) * 0.55);
         // Beyond the tufts' reach of the player (whose place the lamp's is) the level ground wears their shade itself,
@@ -293,6 +312,16 @@ vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out f
         float clump = smoothstep(0.43, 0.57, mid.r * 0.8 + fine.g * 0.2);
         c = mix(c, dark * vec3(0.86, 0.94, 0.90), (0.08 + 0.36 * clump) * tuftsGone);
         c *= 0.86 + 0.28 * macro.r;
+        // Fields of wild flowers on the open meadows: a sweep of one kind some tens of metres across, each flower a speck
+        // of the finest noise, which the distance blends into the field's own colour (<c>bloom</c> is nought out of season)
+        float field = bloom * smoothstep(0.55, 0.66, macro.b * 0.62 + mid.a * 0.38) * (1.0 - smoothstep(0.10, 0.25, steep));
+        if (field > 0.01)
+        {
+            float which = macro.a * 0.7 + macro.r * 0.3;
+            vec3 petal = which < 0.47 ? vec3(0.98, 0.84, 0.24) : which < 0.53 ? vec3(0.95, 0.42, 0.20) : vec3(0.98, 0.97, 0.90);
+            float speck = smoothstep(0.62, 0.78, fine.r * 0.55 + fine.a * 0.45);
+            c = mix(c, petal, field * speck * 0.62 * tuftsGone);
+        }
         rough = 0.45;
     }
     else if (slot == 6)
@@ -439,7 +468,30 @@ vec3 Cover(int slot, vec4 fine, vec4 mid, vec4 macro, float steep, vec3 p, out f
         }
         // Under rock it takes the cave's own stone: salt, ice, limestone, the den's plum
         if (slot != 11) c = mix(c, caveStone.rgb * (0.10 + 1.02 * dot(c, vec3(0.32, 0.50, 0.18))), caveStone.a);
-        if (setts > 0.5 && slot <= 9 && steep < 0.16)
+        if (setts > 0.5 && slot <= 9 && steep < 0.16 && (Within(p.xz, wildSouth) || Within(p.xz, wildNorth) && !Within(p.xz, wildTown)))
+        {
+            // Out in the Wild Area nobody paved it: a pavement of limestone as the weather makes one, slabs of no two shapes
+            // with lichen on them, turf in the gaps between, and the grass closing over it in drifts
+            vec2 q = p.xz / vec2(1.75, 1.30) + (mid.rg - 0.5) * 0.9, cell = floor(q), at = fract(q), own = cell;
+            float first = 9.0, second = 9.0;
+            for (int k = -1; k <= 1; k++)
+                for (int i = -1; i <= 1; i++)
+                {
+                    vec2 o = cell + vec2(float(i), float(k));
+                    vec2 r = vec2(float(i), float(k)) + 0.12 + 0.76 * vec2(Hash(o + vec2(3.0, 7.0)), Hash(o + vec2(19.0, 2.0))) - at;
+                    float d = dot(r, r);
+                    if (d < first) { second = first; first = d; own = o; } else second = min(second, d);
+                }
+            float gap = sqrt(second) - sqrt(first), tone = Hash(own + vec2(9.0, 41.0));
+            vec3 slab = mix(vec3(0.47, 0.46, 0.44), vec3(0.68, 0.66, 0.61), tone * 0.65 + fine.r * 0.35);
+            slab = mix(slab, vec3(0.64, 0.60, 0.42), smoothstep(0.60, 0.78, fine.g) * 0.35);
+            slab *= 0.80 + 0.20 * smoothstep(0.08, 0.30, gap);
+            vec3 turf = mix(coverDark[0], coverPatch[0], 0.25 + 0.75 * fine.a) * (0.82 + 0.28 * fine.r);
+            float joint = (1.0 - smoothstep(0.05, 0.15, gap)) * mix(0.45, 0.92, 1.0 - smoothstep(0.05, 0.30, pavingFootprint));
+            float grown = smoothstep(0.47, 0.57, mid.g * 0.55 + macro.b * 0.30 + fine.b * 0.15);
+            c = mix(c, mix(slab, turf, max(joint, grown)), 1.0 - smoothstep(0.08, 0.16, steep));
+        }
+        else if (setts > 0.5 && slot <= 9 && steep < 0.16)
         {
             // Galar's level stone is its streets: small setts in courses, each a tone of its own, moss in some joints, and
             // a band of pale slabs every seven metres both ways
@@ -491,6 +543,7 @@ void main()
     w /= (w.x + w.y + w.z);
     vec3 wdx = dFdx(fragWorld), wdy = dFdy(fragWorld);
     pavingFootprint = max(length(wdx), length(wdy));
+    spanX = wdx.xz; spanY = wdy.xz;
     // (what the water mirrors is seen bent and small: it needs the land's colours, not its grain)
     bool mirrored = mirrorClip.x > 0.5;
     vec4 fine = mirrored ? vec4(0.5) : Sheet(fragWorld, w, Fine, wdx, wdy);
@@ -934,9 +987,11 @@ void main()
     vec3 gw = pow(abs(n), vec3(4.0));
     gw /= (gw.x + gw.y + gw.z);
     vec4 grit = texture(texture1, fragWorld.xz * 0.43) * gw.y + texture(texture1, fragWorld.zy * 0.43) * gw.x + texture(texture1, fragWorld.xy * 0.43) * gw.z;
-    vec4 wear = texture(texture1, fragWorld.xz * 0.06) * gw.y + texture(texture1, vec2(fragWorld.z * 0.7, fragWorld.y * 0.045)) * gw.x + texture(texture1, vec2(fragWorld.x * 0.7, fragWorld.y * 0.045)) * gw.z;
-    albedo *= (0.89 + 0.14 * grit.r + 0.07 * (1.0 - grit.b)) * (0.93 + 0.12 * wear.g);
-    albedo = mix(albedo, albedo * vec3(0.72, 0.70, 0.66), smoothstep(0.70, 0.95, wear.a) * (1.0 - gw.y) * 0.22);
+    vec4 wear = texture(texture1, fragWorld.xz * 0.06) * gw.y + texture(texture1, vec2(fragWorld.z * 0.10, fragWorld.y * 0.05)) * gw.x + texture(texture1, vec2(fragWorld.x * 0.10, fragWorld.y * 0.05)) * gw.z;
+    // (pale plaster is clean and smooth: what is grain on stone and wood is dirt on a white wall)
+    float calm = 1.0 - 0.72 * smoothstep(0.50, 0.78, dot(worn, vec3(0.3, 0.5, 0.2)));
+    albedo *= mix(1.02, (0.89 + 0.14 * grit.r + 0.07 * (1.0 - grit.b)) * (0.97 + 0.05 * wear.g), calm);
+    albedo = mix(albedo, albedo * vec3(0.72, 0.70, 0.66), smoothstep(0.74, 0.96, wear.a) * (1.0 - gw.y) * 0.13 * calm);
     albedo = mix(albedo, worn, smoothed);
     float gh = grit.r * 0.6 + (1.0 - grit.b) * 0.4 + dot(texel.rgb, vec3(0.3, 0.5, 0.2)) * 0.45;
     vec3 gsx = dFdx(fragWorld), gsy = dFdy(fragWorld);
@@ -944,7 +999,7 @@ void main()
     float gdet = dot(gsx, gr1);
     // (a facet seen edge on has next to no area across the picture, and the sum can come to nothing: its normal is kept
     // then, or the pixel is black, as dashes down a round shaft's silhouette)
-    vec3 gn = abs(gdet) * n - sign(gdet) * (dFdx(gh) * gr1 + dFdy(gh) * gr2) * 0.035 * (1.0 - smoothed);
+    vec3 gn = abs(gdet) * n - sign(gdet) * (dFdx(gh) * gr1 + dFdy(gh) * gr2) * 0.035 * (1.0 - smoothed) * calm;
     n = dot(gn, gn) > 1e-20 ? normalize(gn) : n;
 #endif
     float ndl = dot(n, sunDir);
@@ -1100,6 +1155,11 @@ void main()
         SetColours("coverDark", darks);
         SetColours("coverLight", lights);
         Set(Terrain, "setts", region == "Galar" ? 1f : 0f);
+        // (the Wild Area's two halves, by its areas in Galar's world.json)
+        Set(Terrain, "wildSouth", region == "Galar" ? new Vector4(-150f, -628f, 150f, -300f) : Vector4.Zero);
+        Set(Terrain, "wildNorth", region == "Galar" ? new Vector4(-160f, -1154f, 160f, -960f) : Vector4.Zero);
+        Set(Terrain, "wildTown", region == "Galar" ? new Vector4(60f, -1056f, 160f, -960f) : Vector4.Zero);
+        Set(Terrain, "bloom", OpenSeasonLook.For(season).Flowers ? 1f : 0f);
         coversOf = season;
         stoneOf = region;
         coversSet = true;
