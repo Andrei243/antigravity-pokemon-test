@@ -176,6 +176,26 @@ public class MoveStagesBatch3Tests
         Assert.Equal(0, At(act.Blow + 1.2f).Count);
     }
 
+    /// <summary>What passes between the two or lies over both is an act the camera goes with though nobody goes anywhere; a pose that is its user's alone isn't.</summary>
+    [Fact]
+    public void WhatIsForBothIsSeenWhole()
+    {
+        Assert.NotNull(Played("Trick").Actor.Staged(0.1f));
+        Assert.NotNull(Played("Gravity").Actor.Staged(0.1f));
+        Assert.Null(Played("Harden").Actor.Staged(0.1f));
+        var cue = LandBlows.AtTheFoe(new EffectCue { Kind = CueKind.Move, Move = "Sticky Web", FromSide = BattleSide.Player, ToSide = BattleSide.Player });
+        Assert.Equal((BattleSide.Player, BattleSide.Enemy, "Sticky Web"), (cue.FromSide, cue.ToSide, cue.Move));
+    }
+
+    /// <summary>The stage's picture of what the body does here is left out: the jaws of a bite, the leaf and the ball of an apple.</summary>
+    [Fact]
+    public void WhatTheBodyDoesIsNotPainted()
+    {
+        Assert.True(LandBlows.StandsFor(Played("Jaw Lock").Act, FxShape.Fang));
+        Assert.False(LandBlows.StandsFor(Played("Jaw Lock").Act, FxShape.Spark));
+        Assert.True(LandBlows.StandsFor(Played("Grav Apple").Act, FxShape.Orb));
+    }
+
     /// <summary>The two new poses are at rest before and after, and a guard steps out toward the foe.</summary>
     [Fact]
     public void AGuardStepsOut()

@@ -145,10 +145,10 @@ internal static class LandBlows
         var from = places.Feet(act.Side, 0) + BattleActor.Toward(act.Side) * (places.Height(act.Side, 0) + 0.8f);
         var to = places.Feet(foe, 0) + (act.Lands ? Vector3.Zero : BattleActor.Across(act.Side) * 2.5f);
         var foot = Vector3.Lerp(from, to, BattleActor.Smooth(act.Start + 0.25f, act.Blow, time)) with { Y = BattleFrame.Floor };
-        // (a whirlpool rises about the foe itself, and is as tall as it is)
+        // (a whirlpool rises about the foe itself, and leaves its head out)
         bool pool = act.Type == PokemonType.Water;
         if (pool) foot = to with { Y = BattleFrame.Floor };
-        float tall = pool ? 0.7f + 1.0f * places.Height(foe, 0) : 3.2f + 1.1f * places.Height(foe, 0), t = time - act.Start;
+        float tall = pool ? 0.35f + 0.6f * places.Height(foe, 0) : 3.2f + 1.1f * places.Height(foe, 0), t = time - act.Start;
         var col = MoveFx.ColorsOf(act.Type);
         for (int i = 0; i < 84; i++)
         {
@@ -158,7 +158,7 @@ internal static class LandBlows
             var middle = foot + Vector3.UnitY * tall * u + new Vector3(MathF.Sin(t * 5f + u * 3f), 0f, MathF.Cos(t * 4.3f + u * 3f)) * 0.16f * u;
             var at = middle + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide;
             var along = new Vector3(-MathF.Sin(a), 0.12f, MathF.Cos(a));
-            fx.Streak(FxShape.Smoke, at, along, 0.17f + 0.2f * u, 3.4f, Fx.Fade(Fx.Mix(col.Light, col.Main, Fx.Rand(act.Seed, i, 92)), (pool ? 0.6f : 0.34f) * share), FxBlend.Alpha, depth: true);
+            fx.Streak(FxShape.Smoke, at, along, pool ? 0.13f + 0.05f * u : 0.17f + 0.2f * u, 3.4f, Fx.Fade(Fx.Mix(col.Light, col.Main, Fx.Rand(act.Seed, i, 92)), (pool ? 0.55f : 0.34f) * share), FxBlend.Alpha, depth: true);
             if (pool && i % 4 == 0) fx.Sprite(FxShape.Drop, at + Vector3.UnitY * 0.1f, 0.09f, Fx.Fade(col.Light, 0.9f * share), FxBlend.Alpha, depth: true);
             else if (i % 4 == 0) fx.Sprite(act.Type == PokemonType.Fire ? FxShape.Ember : FxShape.Leaf, at + Vector3.UnitY * 0.1f, 0.1f, Fx.Fade(act.Type == PokemonType.Fire ? col.Light : new Color(118, 156, 74, 255), 0.9f * share), FxBlend.Alpha, a * 2f, depth: true);
         }
