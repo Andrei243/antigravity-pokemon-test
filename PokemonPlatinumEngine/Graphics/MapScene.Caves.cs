@@ -11,7 +11,7 @@ internal sealed partial class MapScene
     /// <summary>What stands on the open country's rock and lies on the lawn under the trees (style guide, "Livelier land", "Crags and the edges of woods").</summary>
     private void AddCrags(MeshBatches batches)
     {
-        var things = batches.For(SceneTextures.CragThings, MeshPass.Ground);
+        var things = batches.For(SceneTextures.CragThingsIn(Land), MeshPass.Ground);
         bool winter = Season == Core.Season.Winter;
         // (nothing stands where a prop does)
         var taken = new HashSet<(int, int)>();
@@ -19,10 +19,27 @@ internal sealed partial class MapScene
             if (prop.X < content.Right && prop.Y < content.Bottom && prop.X + prop.Width > content.X && prop.Y + prop.Depth > content.Y)
                 for (int y = prop.Y - 1; y <= prop.Y + prop.Depth; y++)
                     for (int x = prop.X - 1; x <= prop.X + prop.Width; x++) taken.Add((x, y));
+        var own = winter || !Ridges.On(Map) ? null : Heights.Of(RegionId);
+        var heights = own == null ? null : batches.For(SceneTextures.HeightThings, MeshPass.Ground);
         for (int ty = content.Y; ty < content.Bottom; ty++)
             for (int tx = content.X; tx < content.Right; tx++)
             {
                 if (taken.Contains((tx, ty)) || MapStructures.IsBuildingTile(Map, tx, ty)) continue;
+                // A thing of the region's own on its heights, in place of what grows there
+                if (heights != null && Heights.On(Map, own!, tx, ty) is { } high)
+                {
+                    float left = (int)high.Thing / (float)Heights.Cells, right = ((int)high.Thing + 1) / (float)Heights.Cells, at = Y(tx + 0.5f, ty + 0.5f), up = Heights.CellTall / 32f * VS, wide = Heights.Cell / 32f;
+                    if (high.Mirrored) (left, right) = (right, left);
+                    heights.Quad(new(high.X, at, high.Z), new(high.X + wide, at, high.Z), new(high.X + wide, at + up, high.Z), new(high.X, at + up, high.Z),
+                        new(left, 1), new(right, 1), new(right, 0), new(left, 0), Color.White, Vector3.Normalize(new Vector3(0, 0.8f, 0.6f)));
+                    if (Heights.LightOf(high.Thing) is not null)
+                    {
+                        float reach = 1.3f, x = high.X + wide / 2f, z = high.Z + 0.35f;
+                        batches.For(SceneTextures.LampGlow, MeshPass.Light).Quad(new(x - reach, at + 0.03f, z + reach), new(x + reach, at + 0.03f, z + reach), new(x + reach, at + 0.03f, z - reach), new(x - reach, at + 0.03f, z - reach),
+                            new(0, 1), new(1, 1), new(1, 0), new(0, 0), new Color(110, 110, 110, 255), Up);
+                    }
+                    continue;
+                }
                 if ((Crags.OnRock(Map, tx, ty, winter) ?? (winter || Map.AreaAt(tx, ty)?.Snowbound == true ? null : Crags.UnderTrees(Map, tx, ty))) is not { } it) continue;
                 float u0 = (int)it.Thing / (float)Crags.Cells, u1 = ((int)it.Thing + 1) / (float)Crags.Cells, foot = Y(tx + 0.5f, ty + 0.5f), tall = Crags.CellTall / (float)Crags.Cell * VS;
                 if (it.Mirrored) (u0, u1) = (u1, u0);

@@ -40,7 +40,8 @@ public static class Weathers
     public static FieldWeather Of(string? name) => name switch
     {
         "Cloudy" => FieldWeather.Cloudy,
-        "Raining" or "Route212South" => FieldWeather.Rain,
+        // (a region drawn by hand names its weather as the game does: Alola's Route 17)
+        "Raining" or "Rain" or "Route212South" => FieldWeather.Rain,
         "HeavyRain" => FieldWeather.HeavyRain,
         "Thunderstorm" => FieldWeather.Thunderstorm,
         "Snowing" or "SnowpointCity" => FieldWeather.Snow,
@@ -49,7 +50,7 @@ public static class Weathers
         "Hailing" => FieldWeather.Hail,
         "Fog" or "DeepFog" => FieldWeather.Fog,
         "Sandstorm" => FieldWeather.Sandstorm,
-        "SlowAshfall" => FieldWeather.Ash,
+        "SlowAshfall" or "Ash" => FieldWeather.Ash,
         // Emerald's two of the titans (plan 21 · H8, part b), named by an overlay's zone
         "Drought" => FieldWeather.Drought,
         "Abnormal" => FieldWeather.Abnormal,

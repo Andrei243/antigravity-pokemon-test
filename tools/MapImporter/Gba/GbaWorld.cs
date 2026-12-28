@@ -347,6 +347,8 @@ public sealed class GbaWorld
                     // The mats and chairs on Route 109's beach are kept a level up, with a rim of "any level" round them, for
                     // whoever lies on them to be drawn right; as heights they stood up as tents of sand
                     if (tileset == "gTileset_Slateport" && metatile is >= 0x2E0 and <= 0x2F7 && m.Elevation[i] == 4) m.Elevation[i] = 3;
+                    // (and Lavaridge's two baths of hot sand, 0x2A0, which stood up out of the spring's sand on ramps)
+                    if (tileset == "gTileset_Lavaridge" && metatile == 0x2A0 && m.Elevation[i] == 4) m.Elevation[i] = 3;
                     // A tile the GBA leaves open is walked, whatever its metatile looks like: a mountain's top named for the
                     // mountain is open rock, never a cliff (the builder blocks every cliff; Route 119's way up to its
                     // bridge was one, plan 21 · H6)

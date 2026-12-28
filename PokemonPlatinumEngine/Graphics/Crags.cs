@@ -43,7 +43,7 @@ internal static class Crags
         var thing = !Grows(map.AreaAt(x, y)) ? pick < 0.45f ? Thing.Boulder : (Thing?)null
             : pick < 0.2f ? Thing.Pine : pick < 0.32f ? Thing.Pines : pick < 0.52f ? Thing.Bush : pick < 0.66f ? Thing.Boulder : pick < 0.84f ? Thing.Tuft : Thing.Heather;
         if (winter && thing is Thing.Tuft or Thing.Heather or Thing.Bush) thing = Thing.Boulder;
-        return thing is { } it ? new Standing(it, OnGrid(x + (Rand(x, y, 843) - 0.5f) * 0.5f), OnGrid(y + 0.5f + (Rand(x, y, 844) - 0.5f) * 0.5f), Rand(x, y, 845) < 0.5f) : null;
+        return thing is { } it ? new Standing(it, OnGrid(x + (Rand(x, y, 843) - 0.5f) * 0.5f), OnGrid(y + 0.5f + (Rand(x, y, 844) - 0.5f) * 0.5f), Rand(x, y, 845) < 0.5f && it is Thing.Bush or Thing.Tuft or Thing.Heather) : null;
     }
 
     /// <summary>What lies on a tile of lawn under the trees, or null: low things, which people walk through as they do through the grass's tufts.</summary>
@@ -112,7 +112,8 @@ internal static class Crags
     }
 
     /// <summary>The sheet of everything here, a cell of 32 by 48 to each <see cref="Thing"/>.</summary>
-    public static PixelCanvas Things()
+    /// <param name="land">The land whose stone its boulders are of, or null for the field's own.</param>
+    public static PixelCanvas Things(Land? land = null)
     {
         var c = new PixelCanvas(Cell * Cells, CellTall);
         int ox = 0;
@@ -160,7 +161,12 @@ internal static class Crags
                     Mound(11, 46, 9, 12, Rgb(118, 186, 92), Rgb(78, 146, 78), Rgb(48, 104, 70)); Mound(22, 47, 8, 9, Rgb(118, 186, 92), Rgb(78, 146, 78), Rgb(48, 104, 70));
                     foreach (var (x, y) in new[] { (7, 40), (13, 37), (19, 41), (25, 43), (11, 43) }) { Dot(x, y, Rgb(238, 120, 132)); Dot(x + 1, y, Rgb(206, 78, 104)); Dot(x, y + 1, Rgb(206, 78, 104)); Dot(x + 1, y + 1, Rgb(206, 78, 104)); }
                     break;
-                case Thing.Boulder: Mound(13, 47, 11, 15, Rgb(206, 198, 184), Rgb(164, 155, 148), Rgb(114, 106, 110)); Mound(25, 47, 5, 7, Rgb(206, 198, 184), Rgb(164, 155, 148), Rgb(114, 106, 110)); break;
+                case Thing.Boulder:
+                {
+                    Color light = Lands.Stone(land, Rgb(206, 198, 184)), mid = Lands.Stone(land, Rgb(164, 155, 148)), dark = Lands.Stone(land, Rgb(114, 106, 110));
+                    Mound(13, 47, 11, 15, light, mid, dark); Mound(25, 47, 5, 7, light, mid, dark);
+                    break;
+                }
                 case Thing.Tuft:
                 case Thing.Heather:
                 {

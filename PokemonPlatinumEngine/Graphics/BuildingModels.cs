@@ -978,6 +978,7 @@ internal static partial class BuildingModels
         byte lit = (byte)MathF.Round(200 * share);
         var level = new Color(lit, lit, lit, (byte)255);
         Vector3 P(float x, float z) => kit.Origin + new Vector3(x * KitBuilder.Texel, lift, z * KitBuilder.Texel);
+        level = kit.LightOn(P(cx, wallZ + 20), level);
         pools.Quad(P(cx - width / 2, wallZ + depth), P(cx + width / 2, wallZ + depth), P(cx + width / 2, wallZ), P(cx - width / 2, wallZ),
             new(0, 1), new(1, 1), new(1, 0), new(0, 0), level, Vector3.UnitY);
     }

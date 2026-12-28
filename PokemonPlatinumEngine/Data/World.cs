@@ -700,6 +700,8 @@ public static class WorldMapBuilder
             BareRock(map, blank);
             StreetLamps(map, under);
             StandingWater(map, wet);
+            Unpaved(map);
+            Catwalks(map);
             // The mouth of a cave is no rock: it stays at the level of the ground, a dark hollow under the rock round it
             RaiseRock(map, (x, z) => map.GetGroundTile(x, z) == TileType.Rock && map.IsSolid(x, z));
             // A pool of lava lies level in the rock it has melted into (plan 01 · M10, part b): the rock under it is flat,
@@ -1727,6 +1729,37 @@ public static class WorldMapBuilder
 
     /// <summary>How far a blocked tile nobody named looks for trees before it is taken for forest.</summary>
     public const int BlankReach = 2;
+
+    // Places of Unova whose ground the import's textures name as a floor and that are none: a mountain's bare earth and a crater under snow
+    private static readonly Dictionary<string, TileType> BareGround = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["reversal_mountain"] = TileType.Dirt, ["giant_chasm_3"] = TileType.Path, ["giant_chasm_4"] = TileType.Snow
+    };
+
+    /// <summary>Lays bare ground where a wild place was taken for a street. Only its look.</summary>
+    private static void Unpaved(Map map)
+    {
+        var areas = map.Areas.Where(a => BareGround.ContainsKey(a.Key)).ToList();
+        foreach (var area in areas)
+            if (map.AreaBounds(area.Key) is (int X, int Y, int Width, int Height) b)
+                for (int z = b.Y; z < b.Y + b.Height; z++)
+                    for (int x = b.X; x < b.X + b.Width; x++)
+                        if (map.InBounds(x, z) && map.GetGroundTile(x, z) == TileType.Paving && map.AreaAt(x, z)?.Key == area.Key)
+                            map.SetGroundTile(x, z, BareGround[area.Key], map.IsSolid(x, z));
+    }
+
+    /// <summary>
+    /// Boards the decks of Unova's country (Black 2's second grid: Route 22's and Route 7's catwalks) whose tiles the import has
+    /// nothing but the grass under them for: drawn as they were, they were squares of dark lawn hung in the air. Only their look.
+    /// </summary>
+    private static void Catwalks(Map map)
+    {
+        if (map.Name != "Unova") return;
+        for (int z = 0; z < map.Height; z++)
+            for (int x = 0; x < map.Width; x++)
+                if (map.DeckAt(x, z) != null && map.GetGroundTile(x, z) is TileType.Grass or TileType.FlowerGrass or TileType.TallGrass or TileType.Tree)
+                    map.SetGroundTile(x, z, TileType.Planks, map.IsSolid(x, z));
+    }
 
     /// <summary>The most tiles a pool of standing water has.</summary>
     public const int MostPuddle = 30;

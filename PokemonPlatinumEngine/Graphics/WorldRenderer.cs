@@ -913,11 +913,12 @@ public sealed partial class WorldRenderer
             if (indoors) scene.DrawLights(rig.LampGlow, 0f, rig.LightTint);
             else scene.DrawLights(rig.LampGlow * rig.LampGlow, rig.HomeGlow * rig.HomeGlow, rig.LightTint);
         }
-        DrawReflections(map, camera);
         DrawStrengthHoles(map, camera);
         DrawContactShadows(map, camera, player != null, px, pz, groundY, lift, player?.Afloat == true);
         DrawLife(map, camera, rig, upright: false);
         DrawWild(map, camera, rig, flat: true);
+        // (over the pools rain leaves, which mirror whoever walks through them)
+        DrawReflections(map, camera);
         DrawTravel(map, camera, rig, flat: true);
         DrawWheels(map, camera, rig, px, pz);
         DrawDoor(map);
@@ -2258,7 +2259,7 @@ public sealed partial class WorldRenderer
         for (int i = 0; i < actors.Count; i++)
         {
             var actor = actors[i];
-            if (Reflections.WalkerReach(map, actor.Feet) is not { } reach) continue;
+            if ((Reflections.WalkerReach(map, actor.Feet) ?? (livedIn && !map.IsCave ? WetGround.ReachOf(map, actor.Feet, Photo?.Weather) : null)) is not { } reach) continue;
             var tint = Reflections.TintOf(map.BehaviourAt((int)MathF.Floor(actor.Feet.X), (int)MathF.Floor(actor.Feet.Z)));
             if (!any) Rlgl.DisableDepthMask();
             any = true;

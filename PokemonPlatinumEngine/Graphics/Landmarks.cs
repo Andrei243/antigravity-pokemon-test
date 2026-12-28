@@ -227,7 +227,7 @@ internal static partial class Landmarks
                 Pavilion(kit, w, d);
                 return true;
             case PropType.SeaStack:
-                SeaStack(kit, prop, w, d);
+                SeaStack(kit, prop, w, d, Lands.Of(map));
                 return true;
             case PropType.Snowdrift:
             {
@@ -303,26 +303,26 @@ internal static partial class Landmarks
     /// crown is grown over with sea grass and clumps of pink flowers. The water's own foam laps round its foot
     /// (<see cref="PixelGround"/> keeps the tiles under it dry).
     /// </summary>
-    private static void SeaStack(KitBuilder kit, Prop prop, int w, int d)
+    private static void SeaStack(KitBuilder kit, Prop prop, int w, int d, Land? land)
     {
         int rows = Rows(kit, MathF.Min(prop.Height, 7f), 60, 150);
         int foot = rows * 2 / 5, body = rows * 3 / 4;
         int x0 = 6, x1 = Math.Max(x0 + 40, w - 6), z0 = 10, z1 = Math.Max(z0 + 32, d - 4);
         int bw = x1 - x0, bd = z1 - z0;
-        StackTier(kit, x0, x1 - bw / 6, z0, z1, 0, foot, wet: 12, grass: false);
-        StackTier(kit, x0 + bw / 10, x0 + bw * 2 / 3, z0 + bd / 8, z1 - bd * 3 / 10, foot, body, wet: 0, grass: false);
-        StackTier(kit, x0 + bw * 2 / 5, x1 - bw / 6 - bw / 12, z0 + bd / 20, z1 - bd * 9 / 20, foot, rows, wet: 0, grass: true);
+        StackTier(kit, x0, x1 - bw / 6, z0, z1, 0, foot, wet: 12, grass: false, land);
+        StackTier(kit, x0 + bw / 10, x0 + bw * 2 / 3, z0 + bd / 8, z1 - bd * 3 / 10, foot, body, wet: 0, grass: false, land);
+        StackTier(kit, x0 + bw * 2 / 5, x1 - bw / 6 - bw / 12, z0 + bd / 20, z1 - bd * 9 / 20, foot, rows, wet: 0, grass: true, land);
         // The boulder: low, wet to its top, off the foot's south-east corner
-        StackTier(kit, x1 - bw / 4, x1, z1 - bd / 3, z1, 0, Math.Max(10, foot / 2), wet: 10, grass: false);
+        StackTier(kit, x1 - bw / 4, x1, z1 - bd / 3, z1, 0, Math.Max(10, foot / 2), wet: 10, grass: false, land);
     }
 
     /// <summary>One block of a sea stack, every face painted at its size: rock faces, and a top of bare rock or of sea grass.</summary>
-    private static void StackTier(KitBuilder kit, int x0, int x1, int z0, int z1, int y0, int y1, int wet, bool grass)
+    private static void StackTier(KitBuilder kit, int x0, int x1, int z0, int z1, int y0, int y1, int wet, bool grass, Land? land)
     {
         int bw = x1 - x0, bd = z1 - z0, h = y1 - y0;
-        var front = kit.Face($"stack.face.{bw}x{h}.{wet}", bw, h, c => PaintStackFace(c, wet));
-        var side = kit.Face($"stack.face.{bd}x{h}.{wet}", bd, h, c => PaintStackFace(c, wet));
-        var top = kit.Face($"stack.{(grass ? "cap" : "top")}.{bw}x{bd}", bw, bd, c => PaintStackTop(c, grass));
+        var front = kit.Face($"stack.face.{bw}x{h}.{wet}", bw, h, c => { PaintStackFace(c, wet); Lands.Recut(land, c); });
+        var side = kit.Face($"stack.face.{bd}x{h}.{wet}", bd, h, c => { PaintStackFace(c, wet); Lands.Recut(land, c); });
+        var top = kit.Face($"stack.{(grass ? "cap" : "top")}.{bw}x{bd}", bw, bd, c => { PaintStackTop(c, grass); if (!grass) Lands.Recut(land, c); });
         kit.Box(x0, x1, z0, z1, y0, y1, top, front, side, side, front);
     }
 

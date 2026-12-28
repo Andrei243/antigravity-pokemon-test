@@ -90,7 +90,12 @@ internal sealed partial class MapScene
     /// </summary>
     public Core.Season? Season { get; private init; }
 
-    private SeasonPalette Palette => SeasonPalette.For(Season);
+    private SeasonPalette Palette => palette ??= Lands.GreenOf(Map, Season);
+    private SeasonPalette? palette;
+
+    // The land the map's open country lies in (style guide, "Livelier land", "A region's own land"); null for the field's own
+    private Land? Land => land ??= Lands.Of(Map);
+    private Land? land;
     public bool Indoors => Map.IsIndoors;
     public float PitchDeg { get; }
 
@@ -364,7 +369,10 @@ internal sealed partial class MapScene
         var prepared = new Prepared { Scene = scene };
         // A room that is stood in has its art at four times the fineness, and models in place of painted boxes
         bool round = RoomInTheRound.Is(map);
-        var kit = new KitBuilder(round ? new ArtSheet { FineBy = 4, Span = 1024 } : new ArtSheet(), scene.VS);
+        var kit = new KitBuilder(round ? new ArtSheet { FineBy = 4, Span = 1024 } : new ArtSheet(), scene.VS)
+        {
+            OnPale = map.IsIndoors ? null : (x, z) => map.InBounds((int)MathF.Floor(x), (int)MathF.Floor(z)) && map.GetGroundTile((int)MathF.Floor(x), (int)MathF.Floor(z)) == TileType.Paving
+        };
         MeshBuilder groundMesh = new(), waterMesh = new();
         scene.AddGround(groundMesh, batches.For(SceneTextures.White, MeshPass.Ground));
 
@@ -379,7 +387,7 @@ internal sealed partial class MapScene
             if (waterMask != null) scene.AddWater(waterMesh, batches);
             scene.AddFaces(batches);
             scene.AddTrees(batches);
-            scene.AddTallGrass(batches.For(SceneTextures.TallGrassIn(scene.Season), MeshPass.Ground));
+            scene.AddTallGrass(batches.For(SceneTextures.TallGrassIn(scene.Palette), MeshPass.Ground));
             if (map.IsUnderwater) scene.AddKelp(batches.For(SceneTextures.Kelp, MeshPass.Ground));
             scene.AddLawnDetail(batches);
             if (map.IsCave) scene.AddCaveThings(batches);
@@ -688,13 +696,13 @@ internal sealed partial class MapScene
     private void AddFaces(MeshBatches batches)
     {
         if (!Map.HasRelief) return;
-        var earth = batches.For(SceneTextures.BankFaceIn(Season));
+        var earth = batches.For(SceneTextures.BankFaceIn(Palette, Land));
         // A cave that is a building stands its levels on its own faces: dressed stone, charred planks (plan 20, wave 77)
         // and every other cave in its own kind of rock (style guide, "Caves", "Kinds of cave")
         CaveKind? kind = Map.IsCave && !Map.IsIndoors && Map.CaveLook == CaveLook.Rock ? CaveKinds.Of(Map) : null;
         // and the open country's cliffs in crags ("Livelier land", "Crags and the edges of woods")
         var rock = batches.For(kind is { } cut ? SceneTextures.CaveRock(cut) : Map.CaveLook != CaveLook.Rock ? SceneTextures.CaveFace(Map.CaveLook)
-            : Map.IsIndoors || Map.IsVoid || Map.IsUnderwater ? SceneTextures.RockFace : SceneTextures.CragFace);
+            : Map.IsIndoors || Map.IsVoid || Map.IsUnderwater ? SceneTextures.RockFace : SceneTextures.CragFaceIn(Land));
         var beams = batches.For(SceneTextures.White);
         var beam = GreatBridges.Of(Map) is { } great ? GreatBridges.SteelOf(great).Dark : new Color(104, 74, 54, 255);
         var legs = new List<DeckLeg>();
@@ -1190,8 +1198,8 @@ internal sealed partial class MapScene
     private void AddLawnDetail(MeshBatches batches)
     {
         // Like the tall grass, these are in the ground pass: they take shadows but cast none (theirs would be specks)
-        var tufts = batches.For(SceneTextures.LawnTuftIn(Season), MeshPass.Ground);
-        var flowers = batches.For(SceneTextures.FlowersIn(Season), MeshPass.Ground);
+        var tufts = batches.For(SceneTextures.LawnTuftIn(Palette), MeshPass.Ground);
+        var flowers = batches.For(SceneTextures.FlowersIn(Palette), MeshPass.Ground);
         const float texel = 1f / GroundBaker.ArtTile;
         // What grows on the region's own lawns and in its beds (style guide, "Livelier land", "What grows where")
         var growth = Map.IsStreamed && !Map.IsCave && !Map.IsVoid && !Map.IsUnderwater ? Flora.Of(RegionId) : null;
@@ -1837,7 +1845,7 @@ internal sealed partial class MapScene
     /// </summary>
     private void Plinths(MeshBatches batches, int lx, int by, float foot)
     {
-        var earth = batches.For(SceneTextures.BankFaceIn(Season));
+        var earth = batches.For(SceneTextures.BankFaceIn(Palette, Land));
         var rock = batches.For(SceneTextures.RockFace);
         var hall = HallFace(batches);
         // Beside a Gym's void the wall runs down to the room's lowest ground, as a floor's face does (AddFaces)

@@ -20,6 +20,9 @@ internal sealed record SeasonPalette(
     (Color Petal, Color Shade)[] Flowers,
     bool Snow)
 {
+    /// <summary>What the palette's own sheets are kept under: nothing for the field's own.</summary>
+    public string Name { get; init; } = "";
+
     private static Color Rgb(int r, int g, int b) => new(r, g, b, 255);
 
     /// <summary>The field's own look: no season, or spring.</summary>
@@ -41,7 +44,7 @@ internal sealed record SeasonPalette(
         Rgb(80, 164, 90), Rgb(100, 180, 94),
         Rgb(92, 168, 106), Rgb(112, 186, 116),
         new[] { (Rgb(252, 214, 72), Rgb(214, 164, 44)), (Rgb(244, 140, 52), Rgb(196, 98, 36)), (Rgb(252, 252, 252), Rgb(200, 214, 236)) },
-        Snow: false);
+        Snow: false) { Name = "summer" };
 
     public static readonly SeasonPalette Autumn = new(
         Rgb(176, 170, 92), Rgb(192, 182, 104),
@@ -51,7 +54,7 @@ internal sealed record SeasonPalette(
         Rgb(214, 120, 58), Rgb(226, 164, 70),
         Rgb(96, 150, 100), Rgb(112, 164, 108),
         new[] { (Rgb(236, 120, 60), Rgb(188, 84, 44)), (Rgb(196, 70, 64), Rgb(150, 48, 48)), (Rgb(232, 190, 96), Rgb(190, 146, 64)) },
-        Snow: false);
+        Snow: false) { Name = "autumn" };
 
     public static readonly SeasonPalette Winter = new(
         Rgb(186, 204, 232), Rgb(196, 212, 238),
@@ -61,7 +64,7 @@ internal sealed record SeasonPalette(
         Rgb(208, 218, 236), Rgb(222, 230, 242),
         Rgb(104, 178, 118), Rgb(126, 196, 128),
         new[] { (Rgb(252, 252, 252), Rgb(200, 214, 236)), (Rgb(196, 214, 240), Rgb(150, 172, 214)), (Rgb(252, 252, 252), Rgb(200, 214, 236)) },
-        Snow: true);
+        Snow: true) { Name = "winter" };
 
     /// <summary>The palette a season's field is drawn with; none (a region without seasons) or spring is the field's own.</summary>
     public static SeasonPalette For(Season? season) => season switch
@@ -76,6 +79,8 @@ internal sealed record SeasonPalette(
     /// The key a shared sheet of the season's plants is kept under: the plain name for the field's own look, so
     /// nothing a region without seasons draws is another texture than it was.
     /// </summary>
-    public static string SheetKey(string name, Season? season) =>
-        ReferenceEquals(For(season), Default) ? name : $"{name}_{season!.Value.ToString().ToLowerInvariant()}";
+    public static string SheetKey(string name, Season? season) => SheetOf(name, For(season));
+
+    /// <summary>The same for any palette: a season's or a land's (<see cref="Lands"/>).</summary>
+    public static string SheetOf(string name, SeasonPalette palette) => palette.Name.Length == 0 ? name : $"{name}_{palette.Name}";
 }

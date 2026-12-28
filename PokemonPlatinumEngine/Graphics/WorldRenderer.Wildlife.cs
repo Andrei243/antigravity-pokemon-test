@@ -45,7 +45,8 @@ public sealed partial class WorldRenderer
         FieldWildlife.Quads(moment, wild);
         GatherTravel(map, moment);
         FindLamps(map);
-        if (FieldWildlife.IsNight(hour)) FieldWildlife.Moths(moment, lampPosts, wild);
+        WetGround.Quads(moment, Photo?.Weather, lampPosts, wild);
+        if (FieldWildlife.IsNight(hour) && !Weathers.IsRain(weather)) FieldWildlife.Moths(moment, lampPosts, wild);
         if (player == null) return;
         critters.Gather(moment, regionId, about, wild);
         FieldCritters.Floaters(moment, regionId, about, wild);
@@ -377,8 +378,8 @@ public sealed partial class WorldRenderer
                         Rlgl.Begin(DrawMode.Triangles);
                         // (both faces are drawn: culling is off in the field's pass)
                         // from the lamp down to the ground it falls on
-                        Corner(lamp.X, lamp.Y, lamp.Z, warm, 0.30f);
-                        Corner(lamp.X + MathF.Cos(middle) * reach, over, lamp.Z + MathF.Sin(middle) * reach, warm, 0.14f);
+                        Corner(lamp.X, lamp.Y, lamp.Z, warm, 0.2f);
+                        Corner(lamp.X + MathF.Cos(middle) * reach, over, lamp.Z + MathF.Sin(middle) * reach, warm, 0.1f);
                         Corner(lamp.X + MathF.Cos(edge) * reach, over, lamp.Z + MathF.Sin(edge) * reach, warm, 0f);
                         Rlgl.End();
                     }
