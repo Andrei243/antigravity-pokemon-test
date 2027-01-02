@@ -25,7 +25,7 @@ internal sealed partial class LandDirector
     private ((LandGiant?, LandGiant?, float, float) Of, OpenVec Way)? giantWay;
 
     // Ways to look at the two from, radians round from straight behind the player's own, on the camera's side of the line (less than nought on the other)
-    private static readonly double[] UpAtTheFoe = { 0.34, 0.55, 0.2, -0.34, -0.55, 0.85, -0.85 };
+    private static readonly double[] UpAtTheFoe = { 0.34, 0.45, 0.55, 0.2, 0.08, -0.2, -0.34, -0.45, -0.55, 0.7, 0.85, -0.7, -0.85 };
     private static readonly double[] BesideOnesOwn = { 1.25, 1.0, 1.5, 0.75, -1.25, -1.0, -1.5, 1.85, -1.85 };
     // And at one giant alone, off the way it faces
     private static readonly double[] BeforeAGiant = { 0.5, 0.8, 0.25, 1.15, -0.5, -0.8, -1.15, 1.6, -1.6 };
@@ -83,6 +83,7 @@ internal sealed partial class LandDirector
         var feet = LandGiants.MiddleOf(place, side, giant.Back);
         yield return feet + new OpenVec(0, giant.Tall * 0.45, 0);
         yield return feet + new OpenVec(0, giant.Tall * 0.8, 0);
+        foreach (double off in new[] { -0.7, 0.7 }) yield return feet + new OpenVec(0, giant.Tall * 0.5, 0) + Aside * (off * giant.HalfWidth) + place.Way * (off * giant.Reach);
     }
 
     /// <summary>A giant alone, from before it and low; its trainer at its feet where it is growing.</summary>

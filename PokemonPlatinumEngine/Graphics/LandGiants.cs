@@ -104,10 +104,10 @@ internal static class LandGiants
     /// The shot that takes in every point asked from a way (a unit along the ground, from what is looked at to the camera), low
     /// over the land: as near as it may be for all of them to stand between the boxes and the top of the picture.
     /// </summary>
-    public static BattleShot Frame(IReadOnlyList<OpenVec> points, OpenVec from, Func<double, double, double> land, double eyeHigh = EyeHigh)
+    public static BattleShot Frame(IReadOnlyList<OpenVec> points, OpenVec from, Func<double, double, double> land, double eyeHigh = EyeHigh, double lens = Lens)
     {
         var focus = new OpenVec(points.Average(p => p.X), 0, points.Average(p => p.Z));
-        double half = Math.Tan(Lens * Math.PI / 360), across = half * 16 / 9 * Side;
+        double half = Math.Tan(lens * Math.PI / 360), across = half * 16 / 9 * Side;
         for (double far = 4; ; far += 0.5)
         {
             double x = focus.X + from.X * far, z = focus.Z + from.Z * far;
@@ -129,7 +129,7 @@ internal static class LandGiants
             if (fits || far >= Furthest)
             {
                 double reach = Math.Max(2, (focus with { Y = eye.Y } - eye).Length);
-                return new BattleShot(eye, eye + new OpenVec(Math.Sin(yaw) * Math.Cos(pitch), Math.Sin(pitch), Math.Cos(yaw) * Math.Cos(pitch)) * reach, Lens);
+                return new BattleShot(eye, eye + new OpenVec(Math.Sin(yaw) * Math.Cos(pitch), Math.Sin(pitch), Math.Cos(yaw) * Math.Cos(pitch)) * reach, lens);
             }
         }
     }
@@ -153,10 +153,10 @@ internal static class LandGiants
         BattleShot? best = null;
         double most = -1;
         var all = ways.ToList();
-        foreach (double higher in Higher)
+        foreach (var (higher, lens) in Tries)
             foreach (var way in all)
             {
-                var (stands, clear) = BattleShots.LetDown(ground, place.Height, place.Houses, Frame(points, way, place.Height, eyeHigh + higher), seen[0]);
+                var (stands, clear) = BattleShots.LetDown(ground, place.Height, place.Houses, Frame(points, way, place.Height, eyeHigh + higher, lens), seen[0]);
                 foreach (var who in seen)
                 {
                     var sight = who - stands.Eye;
@@ -178,6 +178,6 @@ internal static class LandGiants
         return best!.Value;
     }
 
-    /// <summary>How much higher than it would the camera tries to stand, metres, where something is in the way.</summary>
-    private static readonly double[] Higher = { 0, 2, 4.5 };
+    /// <summary>What the camera tries where something is in the way everywhere: a wider lens, which stands nearer and before it, and then higher than it would, metres.</summary>
+    private static readonly (double Higher, double Lens)[] Tries = { (0, Lens), (0, 68), (2, Lens), (2, 68), (4.5, Lens) };
 }
