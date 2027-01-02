@@ -28,8 +28,8 @@ public sealed partial class WorldRenderer
     /// <summary>How long a guardian's light takes to go home.</summary>
     internal const float HomeSeconds = 1.2f;
 
-    private static float KeeperSways(double now, string species) => Distortion.Keeper(species) == null ? 0f
-        : 0.55f + (Core.Accessibility.ReduceMotion ? 0f : 0.12f * MathF.Sin((float)(now % 3600.0) * 1.7f + species.Length));
+    private static float KeeperSways(double now, string species) => Distortion.Keeper(FieldSprites.ModelOf(species)) == null ? 0f
+        : 0.55f + (Core.Accessibility.ReduceMotion ? 0f : 0.12f * MathF.Sin((float)(now % 3600.0) * 1.7f + species[0]));
 
     private void WatchTheKeepers(Map map)
     {
@@ -81,15 +81,15 @@ public sealed partial class WorldRenderer
         {
             var own = Distortion.Keeper(who)!.Value;
             float middle = at.Y + (KeeperSways(Life.Now, who) + 0.6f) * vs, breath = 0.85f + 0.15f * MathF.Sin(now * 1.7f);
-            for (int i = 0; i < 3; i++) Glow(at.X, middle, at.Z - 0.3f, 2.9f - 0.75f * i, Share(own, 0.17f * breath));
+            for (int i = 0; i < 6; i++) Glow(at.X, middle, at.Z - 0.3f, 3.1f - 0.42f * i, Share(own, 0.095f * breath));
         }
         foreach (var npc in map.NPCs)
         {
             // A boulder in the pit cut for it: the pit gives light, in the colour of whoever kept it
             if (Distortion.AtRest(npc.Key) is not { } own) continue;
             float x = npc.DrawX + 0.5f, z = npc.DrawY + 0.5f, foot = Relief.Under(map, x, z, npc.Level ?? 0f), breath = 0.8f + 0.2f * MathF.Sin(now * 1.3f + x);
-            for (int i = 0; i < 3; i++) Glow(x, foot + 0.4f * vs, z - 0.4f, 2.3f - 0.5f * i, Share(own, 0.15f * breath));
-            DrawUpright(sheet, DistortionArt.Shaft, SnapToTexel(x), z - 0.45f, foot, 1.1f, 2.6f * vs, Share(own, 0.35f * breath), camera, pitchDeg);
+            for (int i = 0; i < 4; i++) Glow(x, foot + 0.4f * vs, z - 0.4f, 2.3f - 0.4f * i, Share(own, 0.075f * breath));
+            DrawUpright(sheet, DistortionArt.Shaft, SnapToTexel(x), z - 0.45f, foot, 1.1f, 2.6f * vs, Share(own, 0.16f * breath), camera, pitchDeg);
         }
         foreach (var (who, at, when) in goneHome)
         {
@@ -98,7 +98,7 @@ public sealed partial class WorldRenderer
             float u = Math.Clamp((float)(Life.Now - when) / HomeSeconds, 0f, 1f), high = 11f * u * u * u, left = 1f - u * u;
             float middle = at.Y + (1.15f + high) * vs, wide = 1.7f * (1f - 0.65f * u), tall = wide * (1f + 4f * u * u);
             for (int i = 0; i < 3; i++)
-                DrawUpright(sheet, DistortionArt.Disc, SnapToTexel(at.X), at.Z, middle - tall * (1f - 0.25f * i) * 0.5f * vs, wide * (1f - 0.25f * i), tall * (1f - 0.25f * i) * vs, Share(own, 0.6f * left), camera, pitchDeg);
+                DrawUpright(sheet, DistortionArt.Disc, SnapToTexel(at.X), at.Z, middle - tall * (1f - 0.25f * i) * 0.5f * vs, wide * (1f - 0.25f * i), tall * (1f - 0.25f * i) * vs, Share(own, 0.42f * left), camera, pitchDeg);
             Glow(at.X, at.Y + 1.15f * vs, at.Z - 0.1f, 1.5f + 3.5f * u, Share(own, 0.35f * (1f - u)));
         }
         Rlgl.DrawRenderBatchActive();
@@ -142,7 +142,7 @@ public sealed partial class WorldRenderer
             float s = double.IsNegativeInfinity(stonesSince) ? 1f : Math.Clamp(((float)(Life.Now - stonesSince) - i * StoneAfter) / StoneSeconds, 0f, 1f);
             if (s <= 0f) continue;
             float left = 1f - s, top = Relief.At(map, from.X + 0.5f, from.Y + 0.5f) - StoneFrom * left * left * left - 0.03f + 0.025f * MathF.Sin(now * 1.5f + i * 2f);
-            var tint = Dimmed(Color.White, lit);
+            var tint = Dimmed(Color.White, lit * 0.74f);
             Rlgl.SetTexture(sheet.Id);
             // (the field's own slab without its rim, whose light is for a way somewhere)
             LayFlat(camera, pitchDeg, x, z, top, half, new Rectangle(0, 32 + DistortionArt.RaftFace, 32, 32), size, tint);
