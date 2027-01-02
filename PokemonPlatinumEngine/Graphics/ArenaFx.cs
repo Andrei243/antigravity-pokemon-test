@@ -79,6 +79,7 @@ internal static partial class ArenaFx
                 Wisps(fx, time, night || spec.Summit == SummitLook.Torn);
                 switch (spec.Summit)
                 {
+                    case SummitLook.Origin: Motes(fx, time, 60, Rgba(255, 226, 150, 200), 0.05f, new Vector3(0.03f, 0.5f, 0.02f)); break;
                     case SummitLook.Torn: Motes(fx, time, 46, Rgba(214, 130, 255, 190), 0.055f, new Vector3(0.05f, 0.9f, 0.02f)); break;
                     case SummitLook.Time: Motes(fx, (float)(SummitSky.Clock(SummitLook.Time, time) % 3600.0), 44, Rgba(150, 220, 255, 180), 0.05f, new Vector3(0.35f, -0.25f, 0.05f)); break;
                     case SummitLook.Space: Motes(fx, time, 44, Rgba(255, 170, 226, 180), 0.06f, new Vector3(0.1f, 0.12f, 0.04f)); break;

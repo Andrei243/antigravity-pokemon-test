@@ -323,7 +323,7 @@ internal sealed partial class MapScene
     {
         SceneTextures.Warm();
         if (map.IsIndoors) return;
-        if (Summit.Is(map)) { _ = SceneTextures.SummitCliff; _ = SceneTextures.SummitRoot; }
+        if (Summit.Is(map)) { _ = SceneTextures.SummitCliff; _ = SceneTextures.SummitRoot; _ = SceneTextures.OriginCurtain; }
         foreach (var b in BuildingsIn(map, chunk))
         {
             var style = BuildingArt.StyleOf(b, map.ArchitectureAt(b.X0, b.Y0));

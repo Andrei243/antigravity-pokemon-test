@@ -691,7 +691,9 @@ public sealed partial class WorldRenderer
         rig = ArtLook.Weathered(rig, weather);
         // The thin air of Mt. Coronet's summit, and what shines through where it is torn or opened (style guide, "Spear Pillar")
         var summit = Summit.Of(map);
-        if (summit != null) rig = SummitSky.Stormed(rig, summit.Look, StormOver(map, summit));
+        // (the Hall of Origin stands in one light whatever the hour)
+        if (summit is { Look: SummitLook.Origin }) rig = SummitSky.Lit(ArtLook.FieldRig(10f, map), summit.Look);
+        else if (summit != null) rig = SummitSky.Stormed(rig, summit.Look, StormOver(map, summit));
         // A season's light (Unova's, plan 22 · U3), in the open alone; every other region's map has none
         if (!indoors && !map.IsCave && !map.IsVoid) rig = ArtLook.Seasoned(rig, SeasonOf(map));
         // A photo's filter, last of all (plan 12 · Q16)
@@ -726,7 +728,7 @@ public sealed partial class WorldRenderer
         // The rig's own moves: where it has been sent, its lens, the bars and the field's pace (plan 09 · L4)
         Camera.Advance(step);
         var look = Camera.Look(new Vector2(px, pz));
-        if (summit != null) look.Y -= SummitSky.Ahead(look.Y);
+        if (summit != null) look.Y -= SummitSky.Ahead(look.Y, summit.Look);
         var camera = BuildCamera(map, roomFrame, look.X, look.Y, easedGround);
         // A held lens's step (a mythical Pokémon's way in, plan 09 · L14) moves the camera and what it looks at
         // together, in whole texels, in a room as in the open
@@ -1434,7 +1436,7 @@ public sealed partial class WorldRenderer
                 // In a region whose people are grown it stands at a grown region's scale (plan 30 · FM6), its sprites
                 // baked and kept under a name of their own
                 // (and so do the lords of time and space at their own temple: style guide, "Spear Pillar")
-                string species = GrownField || Summit.Is(map) && Summit.IsLord(own) ? FieldSprites.GrownName(own) : own;
+                string species = Summit.Is(map) && Summit.IsLord(own) ? FieldSprites.LordName(own) : GrownField ? FieldSprites.GrownName(own) : own;
                 // A Pokémon of the map stands on its tile as a person does; on the move it hops a texel or two, a hop to
                 // each tile, and shows its second frame while it is off the ground (style guide, "Pokémon in the field")
                 float sx = npc.DrawX + 0.5f, sz = npc.DrawY + 0.5f;

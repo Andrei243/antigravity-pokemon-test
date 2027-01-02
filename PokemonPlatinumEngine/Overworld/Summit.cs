@@ -5,8 +5,11 @@ using PokemonPlatinumEngine.Core;
 
 namespace PokemonPlatinumEngine.Overworld;
 
-/// <summary>Which of the four summits a map is: the temple as it stands, the one Giratina has torn, and the two the orbs open, Dialga's and Palkia's.</summary>
-internal enum SummitLook { Whole, Torn, Time, Space }
+/// <summary>
+/// Which of the summits a map is: the temple as it stands, the one Giratina has torn, the two the orbs open, Dialga's and Palkia's;
+/// and the Hall of Origin that hangs over them all, where the stair of light leads (style guide, "The Hall of Origin").
+/// </summary>
+internal enum SummitLook { Whole, Torn, Time, Space, Origin }
 
 /// <summary>
 /// The temple on Mt. Coronet's summit (style guide, "Spear Pillar"): which maps it is, and the shape of its ruin. The original
@@ -26,6 +29,14 @@ internal sealed class Summit
     public const int North = 14, South = 48;
     public const float High = 3f, Low = 1f;
 
+    /// <summary>
+    /// The Hall of Origin, on the original's own plan: the heart of its round floor and how far that reaches, in tiles, and the height
+    /// it hangs at; the landing at the foot of its stair, the middle of it and its two half axes; and the stair's first and last row.
+    /// </summary>
+    public const float HallZ = 30f, HallReach = 7.1f, HallHigh = 16f, LandingZ = 52.4f, LandingWide = 6.5f, LandingDeep = 3f;
+    /// <inheritdoc cref="HallZ"/>
+    public const int StairTop = 36, StairFoot = 50;
+
     /// <summary>The gate that stands beyond the ledge at the temple's head: the row of its foot.</summary>
     public const int GateRow = 8;
 
@@ -44,6 +55,7 @@ internal sealed class Summit
         "SpearPillarDistorted" => SummitLook.Torn,
         "SpearPillarDialga" => SummitLook.Time,
         "SpearPillarPalkia" => SummitLook.Space,
+        "HallOfOrigin" => SummitLook.Origin,
         _ => null
     };
 
@@ -87,9 +99,9 @@ internal sealed class Summit
                 for (int i = 0; i < Cells * Cells && !any; i++) any = plan.At(x * Cells + i % Cells, z * Cells + i / Cells) != 0;
                 var type = map.GetGroundTile(x, z);
                 // (the way in stays the dark it is)
-                if (type == TileType.CaveMouth && map.GetWarpAt(x, z) != null) continue;
+                if (type == TileType.CaveMouth && map.GetWarpAt(x, z) != null && look != SummitLook.Origin) continue;
                 map.SetGroundTile(x, z, any ? TileType.Paving : TileType.Void, isSolid: true);
-                map.SetHeight(x, z, LevelOf(z));
+                map.SetHeight(x, z, look == SummitLook.Origin ? HallLevel(z) : LevelOf(z));
             }
         Plans.AddOrUpdate(map, plan);
     }
@@ -101,6 +113,11 @@ internal sealed class Summit
         Height = map.Height;
         int w = Width * Cells, h = Height * Cells;
         held = new byte[w * h];
+        if (look == SummitLook.Origin)
+        {
+            Hall(map);
+            return;
+        }
 
         // The tiles the floor still has: what is walked, what a column stands on and its foot, the tear's own floor, and the gate's
         var kept = new bool[Width, Height];
@@ -119,6 +136,25 @@ internal sealed class Summit
         // further out they are, their corners gone
         Slabs(kept, Cells, near => near switch { 1 => 0.17f, 2 => 0.12f, 3 => 0.06f, _ => 0f }, 5101);
         Slabs(kept, Cells / 2, near => near switch { 1 => 0.045f, 2 => 0.05f, 3 => 0.035f, 4 => 0.02f, _ => 0f }, 5103);
+    }
+
+    // The height a row of the hall lies at beside what is walked: the round floor's, or the landing's
+    private static float HallLevel(int z) => z < StairTop + 2 ? HallHigh : Low;
+
+    // The Hall of Origin: a round floor, the stair that climbs to it and the landing at its foot, each whole to a smooth edge; no slab
+    // of it has ever come away
+    private void Hall(Map map)
+    {
+        int w = Width * Cells;
+        for (int cz = 0; cz < Height * Cells; cz++)
+            for (int cx = 0; cx < w; cx++)
+            {
+                float x = (cx + 0.5f) / Cells, z = (cz + 0.5f) / Cells, dx = x - AxisX, dz = z - HallZ;
+                float a = MathF.Abs(dx) / LandingWide, b = MathF.Abs(z - LandingZ) / LandingDeep;
+                // (beside the stair's head the round floor stops where the stair begins: what is walked is never at two heights)
+                bool round = dx * dx + dz * dz < HallReach * HallReach && z < StairTop + 2;
+                if (!map.IsSolid(cx / Cells, cz / Cells) || round || z > StairFoot + 1 && a * a * a + b * b * b < 1f) held[cz * w + cx] = 2;
+            }
     }
 
     private void Slabs(bool[,] kept, int block, Func<int, float> chance, uint salt)

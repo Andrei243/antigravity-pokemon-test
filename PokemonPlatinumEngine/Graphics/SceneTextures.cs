@@ -271,6 +271,22 @@ internal static class SceneTextures
     public static Texture2D SummitMouth => Get("summit.mouth", () => SummitArt.Whirl(SummitArt.MouthWide, grey: true), repeat: false);
     /// <summary>The light in the carving of a summit's floor.</summary>
     public static Texture2D SummitGlow(Summit plan) => Get($"summit.glow.{plan.Look}", () => SummitFloor.Glow(plan), repeat: false);
+    /// <summary>The Hall of Origin (style guide, under that name): what hangs under its edge, the glass of its floor and the light in its gold, the sheet of its plates and stars, and its halo's frames.</summary>
+    public static Texture2D OriginCurtain => Get("origin.curtain", OriginArt.Curtain, repeat: true);
+    /// <inheritdoc cref="OriginCurtain"/>
+    public static Texture2D OriginGlass(Summit plan) => Get("origin.glass", () => OriginArt.Glass(plan), repeat: false);
+    /// <inheritdoc cref="OriginCurtain"/>
+    public static Texture2D OriginGlow(Summit plan) => Get("origin.glow", () => OriginArt.Glow(plan), repeat: false);
+    /// <inheritdoc cref="OriginCurtain"/>
+    public static Texture2D OriginThings => Get("origin.things", OriginArt.Sheet, repeat: false);
+    /// <inheritdoc cref="OriginCurtain"/>
+    public static Texture2D OriginHalo => Get("origin.halo", OriginArt.Halo, repeat: false);
+    /// <summary>What a battle's stage in the hall shows of the same, drawn smooth.</summary>
+    public static Texture2D OriginFloorSoft => Smooth("origin.soft.floor", () => OriginArt.FloorPicture(1024));
+    /// <inheritdoc cref="OriginFloorSoft"/>
+    public static Texture2D OriginHaloSoft => Smooth("origin.soft.halo", () => OriginArt.HaloPicture(768));
+    /// <inheritdoc cref="OriginFloorSoft"/>
+    public static Texture2D OriginWheelSoft => Smooth("origin.soft.wheel", () => OriginArt.WheelPicture(640));
     /// <summary>What a battle's stage on the summit shows of the same, drawn smooth.</summary>
     public static Texture2D SummitWheel => Smooth("summit.soft.wheel", () => SummitFloor.WheelPicture(1024));
     /// <inheritdoc cref="SummitWheel"/>
