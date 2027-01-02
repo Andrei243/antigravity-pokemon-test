@@ -657,6 +657,8 @@ public class Map
         if (IsIndoors) return Arena ?? BattleArena.Indoors;
         var named = AreaAt(x, y)?.Arena ?? Arena;
         if (named is BattleArena.Gym or BattleArena.League) return named.Value;
+        // On a high place of another region, or the lake under the Whirl Islands, on that place's own (style guide, "High places")
+        if (Summit.LookOf(this) is { } high && Summit.IsAbroad(high)) return named ?? BattleArena.Summit;
         // On the sea floor a battle is fought on the sea floor's own stage whatever the seabed is (plan 21 · H5)
         if (IsUnderwater) return named ?? BattleArena.Underwater;
         // and in the Distortion World among its islands

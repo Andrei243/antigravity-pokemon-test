@@ -343,6 +343,17 @@ internal static class SceneTextures
     public static Texture2D OriginHaloSoft => Smooth("origin.soft.halo", () => OriginArt.HaloPicture(768));
     /// <inheritdoc cref="OriginFloorSoft"/>
     public static Texture2D OriginWheelSoft => Smooth("origin.soft.wheel", () => OriginArt.WheelPicture(640));
+    /// <summary>What the platforms of a battle on the high places of other regions are laid with, and the bird of stone that stands by the one in Lugia's cavern (style guide, "High places", "The stages").</summary>
+    public static Texture2D RoofWheelSoft => Smooth("roof.soft.wheel", () => HighStageArt.Roof(1024));
+    /// <inheritdoc cref="RoofWheelSoft"/>
+    public static Texture2D PillarWheelSoft => Smooth("pillar.soft.wheel", () => HighStageArt.Pillar(1024));
+    /// <inheritdoc cref="RoofWheelSoft"/>
+    public static Texture2D SilverWheelSoft => Smooth("silver.soft.wheel", () => HighStageArt.Silver(1024));
+    /// <inheritdoc cref="RoofWheelSoft"/>
+    public static Texture2D DeepWheelSoft => Smooth("deep.soft.wheel", () => HighStageArt.Deep(1024));
+    /// <summary>A shaft of light that widens as it comes down, soft at its sides and gone before it lands.</summary>
+    public static Texture2D ShaftSoft => Soft("shaft_soft", new Color(214, 240, 255, 255), (u, v) =>
+        0.62f * Smooth(1f - MathF.Abs(u * 2f - 1f) / (0.34f + 0.66f * v)) * Smooth(v * 5f) * Smooth((1f - v) * 4f));
     /// <summary>What a battle's stage on the summit shows of the same, drawn smooth.</summary>
     public static Texture2D SummitWheel => Smooth("summit.soft.wheel", () => SummitFloor.WheelPicture(1024));
     /// <inheritdoc cref="SummitWheel"/>

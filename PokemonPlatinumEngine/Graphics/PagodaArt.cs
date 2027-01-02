@@ -105,6 +105,9 @@ internal static class PagodaArt
     /// <summary>The wheel's outer rim, in texels from its middle.</summary>
     public const float WheelRadius = 122f;
 
+    /// <summary>The colour of the wheel at a place, in texels from its middle; false past its rim.</summary>
+    public static bool WheelAt(float px, float py, out Color c) => Wheel(px, py, out c);
+
     private static bool Wheel(float px, float py, out Color c)
     {
         c = default;

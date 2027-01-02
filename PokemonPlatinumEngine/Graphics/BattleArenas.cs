@@ -75,6 +75,7 @@ internal static partial class BattleArenas
             case BattleArena.City: City(b); break;
             case BattleArena.Sky: Sky(b); break;
             case BattleArena.StarBase: StarBase(b); break;
+            case BattleArena.Summit when Overworld.Summit.IsAbroad(spec.Summit): HighStage(b, spec.Summit); break;
             case BattleArena.Summit: SummitStage(b, spec.Summit); break;
             case BattleArena.Distortion: DistortionWorld(b); break;
             default: Meadow(b, spec); break;

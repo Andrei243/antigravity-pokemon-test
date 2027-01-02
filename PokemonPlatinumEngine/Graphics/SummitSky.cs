@@ -113,9 +113,10 @@ internal static class SummitSky
     /// <summary>The light of a battle on the summit: the same over a battle's own, under a sky in the colours of its sea of clouds.</summary>
     public static LightRig OnStage(LightRig rig, float hour, SummitLook look)
     {
+        if (Summit.IsAbroad(look)) return HighSky.OnStage(rig, look);
         // (half of a summit's colour: a Pokémon is still told by its own)
         var lit = Lit(rig, look, 0.5f) with { FogAmount = rig.FogAmount * 0.6f, LampGlow = MathF.Max(rig.LampGlow, 0.45f) };
-        if (look == SummitLook.Whole || Summit.IsAbroad(look)) return lit;
+        if (look == SummitLook.Whole) return lit;
         static Color C(Vector3 v) => new((byte)(Math.Clamp(v.X, 0f, 1f) * 255f), (byte)(Math.Clamp(v.Y, 0f, 1f) * 255f), (byte)(Math.Clamp(v.Z, 0f, 1f) * 255f), (byte)255);
         // (the Hall of Origin stands in no hour: its sky is the deep before the first)
         if (look == SummitLook.Origin)

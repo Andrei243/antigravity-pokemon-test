@@ -1,5 +1,6 @@
 using System;
 using System.Numerics;
+using Raylib_cs;
 using PokemonPlatinumEngine.Overworld;
 
 namespace PokemonPlatinumEngine.Graphics;
@@ -70,6 +71,26 @@ internal static class HighSky
             Light = light with { SunColor = light.SunColor * sun, SkyAmbient = light.SkyAmbient * sky },
             Post = thin.Post with { HighlightTint = thin.Post.HighlightTint * high }
         };
+    }
+
+    /// <summary>The light of a battle on a high place, over a battle's own: thinner and clearer, over Sky Pillar with the dark of space coming down into the day; and under the Whirl Islands a blue dusk that no hour changes.</summary>
+    public static LightRig OnStage(LightRig rig, SummitLook look)
+    {
+        static Color C(int r, int g, int b) => new(r, g, b, 255);
+        if (look == SummitLook.Deep)
+        {
+            var dark = new SkyColors(C(3, 5, 16), C(6, 11, 30), C(12, 24, 54), C(24, 40, 78), 0f);
+            return rig with
+            {
+                Light = rig.Light with { SunColor = rig.Light.SunColor * new Vector3(0.62f, 0.76f, 0.92f), SkyAmbient = rig.Light.SkyAmbient * new Vector3(0.58f, 0.72f, 0.86f), GroundAmbient = rig.Light.GroundAmbient * new Vector3(0.5f, 0.66f, 0.86f) },
+                Sky = dark, Background = dark.Horizon, FogColor = new Vector3(0.05f, 0.1f, 0.22f), FogAmount = 0.5f, LampGlow = 0.95f, CloudShade = 0f,
+                GlowColor = new Vector3(0.44f, 0.88f, 0.98f)
+            };
+        }
+        var lit = Lit(rig, look, 0.35f) with { FogAmount = rig.FogAmount * 0.6f, LampGlow = MathF.Max(rig.LampGlow, 0.5f) };
+        if (look != SummitLook.Pillar) return lit;
+        var sky = lit.Sky;
+        return lit with { Sky = sky with { Zenith = PixelCanvas.Mix(sky.Zenith, C(14, 22, 82), 0.68f), Middle = PixelCanvas.Mix(sky.Middle, C(40, 78, 168), 0.35f), Stars = MathF.Max(sky.Stars, 0.45f) } };
     }
 
     /// <summary>How far north of whoever it follows the camera looks on a high place, in tiles.</summary>

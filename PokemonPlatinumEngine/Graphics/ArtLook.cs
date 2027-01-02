@@ -541,7 +541,7 @@ internal static class ArtLook
         Overworld.BattleArena.Sand => SandGrade(BattleRig(hour)),
         Overworld.BattleArena.Cave => CaveRig,
         Overworld.BattleArena.Underwater => UnderwaterArenaRig,
-        Overworld.BattleArena.Summit => SummitSky.OnStage(BattleRig(spec.Summit == Overworld.SummitLook.Origin ? 10f : hour), hour, spec.Summit),
+        Overworld.BattleArena.Summit => SummitSky.OnStage(BattleRig(spec.Summit == Overworld.SummitLook.Origin ? 10f : spec.Summit == Overworld.SummitLook.Deep ? 12f : hour), hour, spec.Summit),
         Overworld.BattleArena.Distortion => VoidArenaRig,
         Overworld.BattleArena.Indoors => AtHour(hour, RoomBattleRigFor),
         Overworld.BattleArena.Gym or Overworld.BattleArena.League => HallRig(spec.Theme, spec.Kind == Overworld.BattleArena.League),
