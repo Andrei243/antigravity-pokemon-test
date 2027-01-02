@@ -378,9 +378,13 @@ internal sealed class OpenBuildingKit
         float mx = (m.Box.Min.X + m.Box.Max.X) / 2f / OpenPos.PerMetre, mz = (m.Box.Min.Z + m.Box.Max.Z) / 2f / OpenPos.PerMetre;
         double low = m.Box.Min.Y / (double)OpenPos.PerMetre;
         if (ground.Footing(mx, mz, low + 1.5, low - 4) is not { } f) return (float)low;
+        // (nor on a neighbour's, where the two were laid over one another: a wall in Postwick stood on the wall beside it. What is
+        // described as standing up there, its own box beginning at that top, is left there)
         bool onItself = false;
         foreach (var s in map.Solids)
-            onItself |= m.Holds(s) && Math.Abs(s.Max.Y / (double)OpenPos.PerMetre - f.Y) < 0.01;
+            onItself |= Math.Abs(s.Max.Y / (double)OpenPos.PerMetre - f.Y) < 0.01
+                && (m.Holds(s) || s.Max.Y - m.Box.Min.Y > 300 && s.Min.X / (double)OpenPos.PerMetre <= mx && mx <= s.Max.X / (double)OpenPos.PerMetre
+                    && s.Min.Z / (double)OpenPos.PerMetre <= mz && mz <= s.Max.Z / (double)OpenPos.PerMetre && HeldByAMonument(map, s));
         if (!onItself) return (float)f.Y;
         return ground.Footing(mx, mz, low + 1.5, low - 4, boxes: false) is { } land ? (float)land.Y : (float)low;
     }

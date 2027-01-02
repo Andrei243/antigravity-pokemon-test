@@ -1090,6 +1090,7 @@ public class ScriptTests
               if knows "Cut" end
               if granted "Cut" end
               if has "Starly" end
+              if owns "Starly" end
               if has "Geodude" met "Safari Zone" end
               if has var VAR_A end
               if yes end

@@ -5,8 +5,8 @@
 # step down in turn to meet the challenger (our triggers on the rows 54, 39 and 24; VAR_UNOVA_NIMBASA_GYM counts them,
 # Black 2's 0x409b): Nikola (2, Black 2's TRAINER_BEAUTY_NIKOLA), Fleming (3) and Ampère (0). Elesa (4) waits on the
 # stage: her battle (Black 2's TRAINER_LEADER_ELESA; _2 is the Challenge Mode's, plan 13's), the Bolt Badge, the
-# region's fourth (`givebadge bolt`), and TM72 (FLAG_UNOVA_GOT_TM72), which our data's table, Platinum's, fills with its
-# own move; Nimbasa's count moves on (VAR_UNOVA_NIMBASA 1), and Hugh and Team Plasma wait on the street to Route 5
+# region's fourth (`givebadge bolt`), and TM72 (FLAG_UNOVA_GOT_TM72), Black 2's number for Volt Switch
+# and here TM130; Nimbasa's count moves on (VAR_UNOVA_NIMBASA 1), and Hugh and Team Plasma wait on the street to Route 5
 # (FLAG_UNOVA_HIDE_HUGH_NIMBASA and FLAG_UNOVA_HIDE_NIMBASA_PLASMA cleared).
 
 
@@ -109,7 +109,7 @@ script Elesa
   clearflag FLAG_UNOVA_HIDE_NIMBASA_PLASMA
 label Tm
   say "And a move I'm fond of. Use it if you like it as much as I do."
-  give "TM72"
+  give "TM130"
   setflag FLAG_UNOVA_GOT_TM72
   say "A model has to make other people's dreams come true without losing sight of herself. Trainers do the same for their Pokémon."
   say "Keep shining, and the Pokémon League will see you coming a long way off!"

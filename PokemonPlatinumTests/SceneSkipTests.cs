@@ -1148,6 +1148,10 @@ public class SceneSkipTests
         // (CP22) Zamfira at the salt lake and the Uriași's tale at the giant's bone, played both ways by
         // CarpathiaTests.TheCavesScenesPlayedAndSkippedLeaveTheSame
         "salina_ocnei.Zamfira at the salt lake", "pestera_ghetarului.The Uriasi tale",
+        // the trials' ends, the noon that doesn't end and its evening, and the salt cutter's boat, which the engine or an open
+        // place starts: CarpathiaTests.TheTrialsEndsTheNoonAndTheBoatPlayedAndSkippedLeaveTheSame
+        "coltul_vantului.The lambs in the fold", "pescarusa.The skiff home", "pestera_ghetarului.The sledge at the bone", "plaureni.Six bells",
+        "phone.Noon that does not end", "platoul_chipurilor.The evening comes home", "salina_ocnei.Over the salt lake", "salina_ocnei.Back over the salt lake",
         // (CP23) Teodor at the painted wall and Muma Pădurii's tale at the carved gate, played both ways by
         // CarpathiaTests.TheNorthsScenesPlayedAndSkippedLeaveTheSame
         "zugrava.Teodor's blank wall", "codrul_batran.Muma Padurii's tale",

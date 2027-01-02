@@ -220,12 +220,17 @@ public partial class LiveBattleTests
         {
             var mine = AStonesLucario("Aura Sphere", "Metal Claw", "Swords Dance");
             foreach (var m in mine.Moves) m.Mastered = true;
-            return Gauged(new[] { mine }, new[] { Modern("Snorlax", 100, "Body Slam", "Crunch") }, mind: new LiveMind(), rolls: new BattleRandom(77));
+            return Gauged(new[] { mine }, new[] { Modern("Snorlax", 100, "Lick") }, mind: new LiveMind(), rolls: new BattleRandom(77));
         }
-        var first = Begin();
-        var pilot = new LivePilot(9);
-        for (int i = 0; i < 90 * S && !first.IsOver; i++) first.Step(pilot.Play(first));
-        Assert.Contains(first.Record.Ticks, t => t.Gauge);
+        // (the first of a few pilots whose minute and a half comes to a full gauge: which one does moves with any number of the clock's)
+        LiveBattle Played(uint seed)
+        {
+            var b = Begin();
+            var pilot = new LivePilot(seed);
+            for (int i = 0; i < 90 * S && !b.IsOver; i++) b.Step(pilot.Play(b));
+            return b;
+        }
+        var first = Enumerable.Range(9, 12).Select(seed => Played((uint)seed)).First(b => b.Record.Ticks.Any(t => t.Gauge));
         var again = Begin();
         again.Play(first.Record);
         Assert.Equal(Written.Written(first.Core), Written.Written(again.Core));
@@ -273,5 +278,74 @@ public partial class LiveBattleTests
         Run(b, LiveTimes.HandsFull);
         b.Step(new() { Calm = true });
         Assert.NotNull(b.Refusal);
+    }
+
+    // ---------------------------------------------------------------- the eighteenth pass (found 2027-01-02)
+
+    [Fact]
+    public void AnAbilityGivenBackAsTheMegaEndsDoesntActAgainAsOnEntry()
+    {
+        var mine = Holding(Able(Modern("Gyarados", 60, "Waterfall"), "Intimidate"), "Gyaradosite");
+        var foe = Modern("Snorlax", 100);
+        var b = Gauged(new[] { mine }, new[] { foe });
+        Run(b, 2);
+        Assert.Equal(-1, foe.StatStages[StatType.Attack]);
+        GaugeOf(b).Fill(LiveNumbers.GaugeFull);
+        b.Step(new() { Gauge = true });
+        Tell(b);
+        Assert.Equal("Gyarados-Mega", mine.Form);
+        Until(b, () => mine.Form == null, 25 * S);
+        Run(b, S);
+        Assert.Equal("Intimidate", mine.AbilityName);
+        Assert.Equal(-1, foe.StatStages[StatType.Attack]);
+    }
+
+    [Fact]
+    public void TheWindsAMegaBroughtGoWithIt()
+    {
+        var mine = Able(Modern("Rayquaza", 60, "Dragon Ascent"), "Air Lock");
+        var b = Gauged(new[] { mine }, new[] { Modern("Snorlax", 100) });
+        GaugeOf(b).Fill(LiveNumbers.GaugeFull);
+        b.Step(new() { Gauge = true });
+        Tell(b);
+        Assert.Equal("Rayquaza-Mega", mine.Form);
+        Assert.Equal(BattleWeather.StrongWinds, b.Core.Field.Weather);
+        Until(b, () => mine.Form == null, 25 * S);
+        Assert.Equal(BattleWeather.None, b.Core.Field.Weather);
+    }
+
+    [Fact]
+    public void AnAttackSentAheadAtFullForceDoesItsQuarterMore()
+    {
+        int Taken(bool forced)
+        {
+            var mine = Modern("Alakazam", 80, "Future Sight");
+            mine.Moves[0].Mastered = true;
+            var foe = Modern("Snorlax", 100);
+            var b = Gauged(new[] { mine }, new[] { foe }, keyStone: false);
+            GaugeOf(b).Fill(LiveNumbers.GaugeFull);
+            if (forced) b.Step(new() { Gauge = true });
+            Tell(b);
+            Until(b, () => foe.CurrentHP < foe.MaxHP, 30 * S);
+            Assert.Equal(forced ? LiveNumbers.GaugeFull - LiveNumbers.GaugeOfAForce : LiveNumbers.GaugeFull, GaugeOf(b).Filled);
+            return foe.MaxHP - foe.CurrentHP;
+        }
+        int plain = Taken(false), more = Taken(true);
+        Assert.InRange(more, plain * 120 / 100, plain * 130 / 100);
+    }
+
+    [Theory]
+    [InlineData("Lucario", "Counter")]
+    [InlineData("Lucario", "Super Fang")]
+    [InlineData("Lucario", "Guillotine")]
+    public void WhatForceWouldDoNothingForCantBeToldAtFullForce(string species, string move)
+    {
+        // What a blow gives back, a share of what is left and a knock-out aren't a quarter more of anything: it cost a third of the gauge for nothing
+        var mine = Modern(species, 80, move);
+        mine.Moves[0].Mastered = true;
+        var b = Gauged(new[] { mine }, new[] { Modern("Snorlax", 100) }, keyStone: false);
+        GaugeOf(b).Fill(LiveNumbers.GaugeFull);
+        b.Step(new() { Gauge = true });
+        Assert.Equal(LivePower.None, b.Armed);
     }
 }

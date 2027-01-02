@@ -5,8 +5,8 @@
 # whose cannons fling a challenger from platform to platform; ours is the maze of its corridors with five pilots
 # (0, 1, 2, 4, 6) standing in them, and Skyla (3, FLAG_UNOVA_HIDE_SKYLA_GYM, shown by the scene in Mistralton City) on the
 # stage at the top. Her battle (Black 2's TRAINER_LEADER_SKYLA; _2 is the Challenge Mode's, plan 13's) gives the Jet Badge,
-# the region's sixth (`givebadge jet`), and TM62 (FLAG_UNOVA_GOT_TM62), which our data's table, Platinum's, fills with its
-# own move; the city's count moves on (VAR_UNOVA_MISTRALTON 2).
+# the region's sixth (`givebadge jet`), and TM62 (FLAG_UNOVA_GOT_TM62), Black 2's number for Acrobatics
+# and here TM104; the city's count moves on (VAR_UNOVA_MISTRALTON 2).
 
 
 script OnEnter
@@ -50,7 +50,7 @@ script Skyla
   if var VAR_UNOVA_MISTRALTON < 2 setvar VAR_UNOVA_MISTRALTON 2
 label Tm
   say "And I want you to have this TM, so that you'll always remember the Pokémon who flies the highest."
-  give "TM62"
+  give "TM104"
   setflag FLAG_UNOVA_GOT_TM62
   say "With a Badge from each of the winds, who knows how high you'll soar? I wonder what Professor Juniper is up to. I did promise her a ride in my plane..."
   endscene

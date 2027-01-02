@@ -48,6 +48,7 @@ public partial class GameEngine
         openFishingStance = Stance.Fish;
         openBiteAge = null;
         flow.Fishing = new FishingAttempt(rod, OpenFishing.Hook(cast.Zone, rod, field.Wild, WildLead.Of(flow.Party), fieldRandom), fieldRandom);
+        field.Wild.StandDown();
         AudioManager.PlaySound("fish_cast");
     }
 
@@ -79,6 +80,8 @@ public partial class GameEngine
         }
         if (cast.Stage != FishingStage.Done) return;
         flow.Fishing = null;
+        // The rod away, or what it hooked fought, and nothing is upon the player the moment after
+        field.Wild.Calm();
         hookRolls = KeepTheChain(cast.Caught);
         if (cast.Caught is { } fish && flow.Party.HasUsablePokemon)
         {

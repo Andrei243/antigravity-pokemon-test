@@ -312,7 +312,7 @@ public class UnovaStoryTests
         var cheren = game.Talk("0", "aspertia_city_gym");
         Assert.Contains(cheren.Log, l => l.StartsWith("battle unova_leader_cheren "));
         Assert.True(game.Story.HasBadge(RegionDatabase.Unova, "Basic"));
-        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM83")!));
+        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM286")!));
         Assert.Equal(1, game.Story.Var("VAR_UNOVA_ROUTE_20"));
         Assert.Equal(MusicRole.BattleGymLeader, MusicDirector.BattleRoleOf("Leader Cheren"));
 
@@ -381,7 +381,7 @@ public class UnovaStoryTests
         Assert.Contains(roxie.Log, l => l.StartsWith("battle unova_leader_roxie "));
         Assert.True(game.Story.HasBadge(RegionDatabase.Unova, "Toxic"));
         Assert.Equal(2, game.Story.BadgeCount(RegionDatabase.Unova));
-        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM09")!));
+        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM129")!));
         Assert.Equal(3, game.Story.Var("VAR_UNOVA_VIRBANK"));
         Assert.Equal(MusicRole.BattleGymLeader, MusicDirector.BattleRoleOf("Leader Roxie"));
 
@@ -513,7 +513,7 @@ public class UnovaStoryTests
         Assert.Contains(burgh.Log, l => l.StartsWith("battle unova_leader_burgh "));
         Assert.True(game.Story.HasBadge(RegionDatabase.Unova, "Insect"));
         Assert.Equal(3, game.Story.BadgeCount(RegionDatabase.Unova));
-        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM76")!));
+        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM105")!));
         Assert.Equal(10, game.Story.Var("VAR_UNOVA_CASTELIA"));
         Assert.Equal(MusicRole.BattleGymLeader, MusicDirector.BattleRoleOf("Leader Burgh"));
 
@@ -591,7 +591,7 @@ public class UnovaStoryTests
         Assert.Contains(elesa.Log, l => l.StartsWith("battle unova_leader_elesa "));
         Assert.True(game.Story.HasBadge(RegionDatabase.Unova, "Bolt"));
         Assert.Equal(4, game.Story.BadgeCount(RegionDatabase.Unova));
-        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM72")!));
+        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM130")!));
         Assert.Equal(1, game.Story.Var("VAR_UNOVA_NIMBASA"));
         Assert.Equal(MusicRole.BattleGymLeader, MusicDirector.BattleRoleOf("Leader Elesa"));
 
@@ -672,7 +672,7 @@ public class UnovaStoryTests
         Assert.Contains(clay.Log, l => l.StartsWith("battle unova_leader_clay "));
         Assert.True(game.Story.HasBadge(RegionDatabase.Unova, "Quake"));
         Assert.Equal(5, game.Story.BadgeCount(RegionDatabase.Unova));
-        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM78")!));
+        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM114")!));
         Assert.Equal(4, game.Story.Var("VAR_UNOVA_DRIFTVEIL"));
         Assert.Equal(MusicRole.BattleGymLeader, MusicDirector.BattleRoleOf("Leader Clay"));
 
@@ -1859,7 +1859,7 @@ public class UnovaStoryTests
         var skyla = game.TalkTo("3");
         Assert.Contains(skyla.Log, l => l.StartsWith("battle") && l.Contains("unova_leader_skyla"));
         Assert.True(game.Story.HasBadge(RegionDatabase.Unova, "Jet"));
-        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM62")!));
+        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM104")!));
         Assert.Equal(2, game.Story.Var("VAR_UNOVA_MISTRALTON"));
         Assert.NotEmpty(TrainerDatabase.Get("unova_leader_skyla")!.Party);
         // A defeated Skyla only talks
@@ -2351,12 +2351,12 @@ public class UnovaStoryTests
         var drayden = game.TalkTo("6");
         Assert.Contains(drayden.Log, l => l.StartsWith("battle unova_leader_drayden"));
         Assert.True(game.Story.HasBadge(RegionDatabase.Unova, "Legend"));
-        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM82")!));
+        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM128")!));
         Assert.Equal(2, game.Story.Var("VAR_UNOVA_OPELUCID"));
         Assert.True(game.Story.Has("FLAG_UNOVA_DRAYDEN_AT_HOME"));
         var after = game.TalkTo("6");
         Assert.DoesNotContain(after.Log, l => l.StartsWith("battle"));
-        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM82")!));
+        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM128")!));
         Assert.NotEmpty(TrainerDatabase.Get("unova_leader_drayden")!.Party);
     }
 
@@ -2629,7 +2629,7 @@ public class UnovaStoryTests
         var leader = game.TalkTo("0");
         Assert.Contains(leader.Log, l => l.StartsWith("battle unova_leader_marlon"));
         Assert.True(game.Story.HasBadge(RegionDatabase.Unova, "Wave"));
-        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM55")!));
+        Assert.Equal(1, game.Bag.GetQuantity(ItemDatabase.Get("TM214")!));
         Assert.Equal(3, game.Story.Var("VAR_UNOVA_HUMILAU"));
         // out of the Gym: Hugh and Marlon, then Route 22
         game.Arrive("Unova", 783, 173);

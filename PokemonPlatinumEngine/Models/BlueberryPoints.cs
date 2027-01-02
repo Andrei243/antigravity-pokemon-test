@@ -24,12 +24,18 @@ public static class BlueberryPoints
     /// <summary>The most held at once.</summary>
     public const int Most = 9999;
 
-    /// <summary>What a battle won or a catch in the Terarium is worth; nought for a battle lost, run from or fought elsewhere.</summary>
-    public static int For(BattleResult result, bool trainer, bool raid, string? openMap) =>
+    /// <summary>
+    /// The academy's students, whose battles the club writes down: by their ids in the data. Its four and its Champion pay by
+    /// their own scripts, and were paid for twice (found 2027-01-02).
+    /// </summary>
+    public const string Students = "paldea_bb_student_";
+
+    /// <summary>What a battle won or a catch in the Terarium is worth, <paramref name="student"/> where a student was battled; nought for a battle lost, run from or fought elsewhere.</summary>
+    public static int For(BattleResult result, bool trainer, bool raid, string? openMap, bool student = true) =>
         openMap != Map ? 0 : result switch
         {
             BattleResult.EnemyCaught => Caught,
-            BattleResult.PlayerVictory => raid ? Raid : trainer ? Trainer : Felled,
+            BattleResult.PlayerVictory => raid ? Raid : trainer ? (student ? Trainer : 0) : Felled,
             _ => 0
         };
 
@@ -37,7 +43,8 @@ public static class BlueberryPoints
     public static int Add(StoryState story, int points)
     {
         if (points <= 0 || story.Var(CountVariable) < CountedFrom) return 0;
-        int held = story.Var(Variable), now = System.Math.Min(Most, held + points);
+        // (a script's own sixty may have gone over the most: those stay, and nothing is added to them)
+        int held = story.Var(Variable), now = System.Math.Max(held, System.Math.Min(Most, held + points));
         if (now > held) story.SetVar(Variable, now);
         return now - held;
     }

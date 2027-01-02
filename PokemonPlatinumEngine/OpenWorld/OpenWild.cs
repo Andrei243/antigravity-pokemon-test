@@ -423,6 +423,21 @@ public sealed partial class OpenWildField
     /// <summary>The grace begun without a battle (the player put down, a scene's end): nothing senses or meets them for a while.</summary>
     public void Calm() => grace = Grace;
 
+    /// <summary>
+    /// Whoever was coming over or charging goes back to its zone, and nobody takes notice of the player for a moment: a rod is
+    /// out (rulings, "Fishing in the open maps": nothing wild comes over meanwhile).
+    /// </summary>
+    public void StandDown()
+    {
+        foreach (var w in all)
+        {
+            if (w.Mood is not (OpenWildMood.Coming or OpenWildMood.Watching or OpenWildMood.Charging)) continue;
+            w.Mood = OpenWildMood.Roaming;
+            w.Walk = null;
+        }
+        Calm();
+    }
+
     /// <summary>Every one gone and every zone's wait forgotten (another map come to, the field begun afresh).</summary>
     public void Clear()
     {

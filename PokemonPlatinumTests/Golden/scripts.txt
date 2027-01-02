@@ -2717,26 +2717,18 @@ way -
 === Brumari_Gym.Leader
 from Viorica at 7,3 of Brumari_Gym
 way 0
-  Viorica> Come in out of the cold. Well, into a different cold. I'm Viorica Ghețaru. I keep this gym, and I keep the ice cave.
-  Viorica> The ice down there grows a finger a year and never gives any back. Let's see how long your Pokémon hold out!
-  Viorica> You went through my team like a sledge through fresh snow. That's the Ice Badge. Take it before it melts. It won't.
-  > Lucas received the Ice Badge from Viorica!
-  Viorica> Every leader keeps a tale. Mine is told in the ice cave, at the giant's bone in the hall. Come down the doline.
-  * scene Brumari_Gym.Viorica
-  * battle carpathia_ghetaru_b0 Won
-  * fanfare FanfareBadge
-  * defeat carpathia_gym_trainer_ilinca
-  * defeat carpathia_gym_trainer_toma
-  * endscene
-  + FLAG_CARPATHIA_GHETARU_AT_BONE
-  + beaten carpathia_ghetaru_b0
-  + beaten carpathia_gym_trainer_ilinca
-  + beaten carpathia_gym_trainer_toma
-  = badges Carpathia 0 -> 1000
-  + seen Brumari_Gym.Viorica
+  Viorica> Every winter morning I take the sledge down the doline, in at the cave's mouth and once round the giant's bone. It wakes me up.
+  Viorica> Nobody battles me before they've done it too. I'll be at the bone with my glass. It holds forty-five seconds of sand.
+  Viorica> The gate with its lanterns lit is the next one. In the cave, keep the bone on your left all the way round. Foot down before a bend, not in it.
+  Viorica> And the walls are older than you are. Be polite to them. Will you take the sledge?
+  > The sledge stands at the head of the path with its nose over the edge. Far below, somebody turns a glass.
+  ? And the walls are older than you are. Be polite to them. Will you take the sledge? = Yes
+  * warpto Carpathia sledge_start
+  + FLAG_CARPATHIA_GHETARU_WATCHES
+  = VAR_CARPATHIA_SLEDGE 0 -> 1
 way 1, from answer 1
-  * battle carpathia_ghetaru_b0 Lost
-  * scene over, unseen
+  Viorica> Sensible. The boy in the square turned it down too, and he still has all his teeth. The sledge isn't going anywhere.
+  ? And the walls are older than you are. Be polite to them. Will you take the sledge? = No
 === CaboPoco_NemonasHouse.Housekeeper
 from Housekeeper at 7,6 of CaboPoco_NemonasHouse
 way -
@@ -3436,26 +3428,17 @@ way -
 === ColtulVantului_Gym.Leader
 from Vasile at 7,3 of ColtulVantului_Gym
 way 0
-  Vasile> Shut the door, the wind's in a mood. I'm Vasile Stâncu. I keep sheep, I keep this gym, and I keep telling Ilie he's wrong.
-  Vasile> Up here a stone has to stand through every storm. Let's see if your Pokémon can stand through mine!
-  Vasile> Well. You came through it like spring through a pass. That's the Rock Badge, and you've earned it.
-  > Lucas received the Rock Badge from Vasile!
-  Vasile> Every leader keeps a tale. Mine is told at Baba Dochia's rock, up Route 5 in the hollow. I'll be there.
-  * scene ColtulVantului_Gym.Vasile
-  * battle carpathia_stancu_b0 Won
-  * fanfare FanfareBadge
-  * defeat carpathia_gym_trainer_petru
-  * defeat carpathia_gym_trainer_sanda
-  * endscene
-  + FLAG_CARPATHIA_STANCU_AT_ROCK
-  + beaten carpathia_gym_trainer_petru
-  + beaten carpathia_gym_trainer_sanda
-  + beaten carpathia_stancu_b0
-  = badges Carpathia 0 -> 100
-  + seen ColtulVantului_Gym.Vasile
+  Vasile> The stones can wait. My lambs can't. Eight of them, loose in the lower meadow, and there's weather coming over that crest.
+  Vasile> Bring them up the pony road to the fold across the square. You don't carry a lamb. You stand behind it, and it goes.
+  Vasile> Walk at them and they walk. Run at them and they bolt. And mind the carts coming down: ponies stop for lambs, but lambs scatter for ponies.
+  Vasile> I'd say the rain's five minutes off. Will you fetch them up for me?
+  > Eight lambs lift their heads out of the grass of the lower meadow. A long way above, something rumbles.
+  ? I'd say the rain's five minutes off. Will you fetch them up for me? = Yes
+  * warpto Carpathia flock_start
+  = VAR_CARPATHIA_FLOCK 0 -> 1
 way 1, from answer 1
-  * battle carpathia_stancu_b0 Lost
-  * scene over, unseen
+  Vasile> Then I'll sit here and worry about them, and you can stand there and watch me do it. Tell me when you've had enough.
+  ? I'd say the rain's five minutes off. Will you fetch them up for me? = No
 === ContestHallLobby.Fantina
 from Fantina at 22,9 of ContestHallLobby
 way -
@@ -4365,8 +4348,8 @@ way 0
   Clay> Well, I'll be. You struck a seam I never saw comin'. Here, you earned it fair and square.
   > Lucas received the Quake Badge from Clay!
   Clay> Your fifth Badge, is it? Then take this along with it. A move that shakes the ground and slows down whoever it hits.
-  > Lucas received the TM78!
-  > TM78 holds the move Captivate.
+  > Lucas received the TM114!
+  > TM114 holds the move Bulldoze.
   > Lucas put it away in the TMs & HMs pocket.
   Clay> Now get on up out of my mine. I've got work to do, and so have you!
   * scene DriftveilCity_Gym.Clay
@@ -8215,8 +8198,15 @@ way -
   Barry> You're the new guest! I'm Barry. I arrived only yesterday, and I've already walked the whole city twice.
   Barry> The tower in the middle, the five districts round it, the fenced ground where the Wild Zones are going... I'll show you everything!
   Zéphyrine> Your room is up the stairs. The city is yours, Lucas.
+  Zéphyrine> One more thing, while I have you here. A guest left this in a drawer, long before the scaffolding went up.
+  Zéphyrine> It's a Key Stone. I've kept it for thirty years, and the rule of the house is that by then it belongs to whoever needs it.
+  > Lucas received the Key Stone!
+  > Lucas put it away in the Key Items pocket.
+  Zéphyrine> A Pokémon that holds its own Mega Stone will answer to it, and change. They call it Mega Evolution.
+  Zéphyrine> I hear there are wild ones out there who do it with no Trainer at all, and can't find their way back. Keep it close.
   * scene LumioseZA_HotelZ.Hotel Z
   * open Starter
+  * fanfare FanfareKeyItem
   * endscene
   + FLAG_ZA_WILD_ZONE_1_OPEN
   = VAR_OBJECTIVE 0 -> 1199
@@ -8388,6 +8378,7 @@ way 0.0.0.0.0.0.0.0.0.0.0.0.0
   > It was Suicune, and it was awake now!
   > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
   > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Suicune?
   > The Suicune is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -8477,6 +8468,7 @@ way 0.0.0.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 16
 way 0.0.0.0.0.0.0.0.0.0.0.1.0, from answer 12
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Alakazam?
   > The Alakazam is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -8536,6 +8528,7 @@ way 0.0.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 15
 way 0.0.0.0.0.0.0.0.0.1.0, from answer 10
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Scizor?
   > The Scizor is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -8580,6 +8573,7 @@ way 0.0.0.0.0.0.0.0.0.1.1.1, from answer 12
 way 0.0.0.0.0.0.1.0, from answer 7
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Heliolisk?
   > The Heliolisk is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -8624,6 +8618,7 @@ way 0.0.0.0.1.0.0.0.0.0.0.0.0, from answer 5
   > It was Suicune, and it was awake now!
   > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
   > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Suicune?
   > The Suicune is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -8706,6 +8701,7 @@ way 0.0.0.0.1.0.0.0.0.0.0.0.1.1.1.1, from answer 16
 way 0.0.0.0.1.0.0.0.0.0.0.1.0, from answer 12
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Alakazam?
   > The Alakazam is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -8765,6 +8761,7 @@ way 0.0.0.0.1.0.0.0.0.0.0.1.1.1.1, from answer 15
 way 0.0.0.0.1.0.0.0.0.1.0, from answer 10
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Scizor?
   > The Scizor is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -8809,6 +8806,7 @@ way 0.0.0.0.1.0.0.0.0.1.1.1, from answer 12
 way 0.0.0.0.1.0.1.0, from answer 7
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Heliolisk?
   > The Heliolisk is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -8867,6 +8865,7 @@ way 0.0.1.0.0.0.0.0.0.0.0.0.0, from answer 3
   > It was Suicune, and it was awake now!
   > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
   > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Suicune?
   > The Suicune is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -8951,6 +8950,7 @@ way 0.0.1.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 16
 way 0.0.1.0.0.0.0.0.0.0.0.1.0, from answer 12
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Alakazam?
   > The Alakazam is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9010,6 +9010,7 @@ way 0.0.1.0.0.0.0.0.0.0.0.1.1.1.1, from answer 15
 way 0.0.1.0.0.0.0.0.0.1.0, from answer 10
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Scizor?
   > The Scizor is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9054,6 +9055,7 @@ way 0.0.1.0.0.0.0.0.0.1.1.1, from answer 12
 way 0.0.1.0.0.0.1.0, from answer 7
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Galvantula?
   > The Galvantula is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9098,6 +9100,7 @@ way 0.0.1.0.1.0.0.0.0.0.0.0.0, from answer 5
   > It was Suicune, and it was awake now!
   > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
   > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Suicune?
   > The Suicune is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9180,6 +9183,7 @@ way 0.0.1.0.1.0.0.0.0.0.0.0.1.1.1.1, from answer 16
 way 0.0.1.0.1.0.0.0.0.0.0.1.0, from answer 12
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Alakazam?
   > The Alakazam is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9239,6 +9243,7 @@ way 0.0.1.0.1.0.0.0.0.0.0.1.1.1.1, from answer 15
 way 0.0.1.0.1.0.0.0.0.1.0, from answer 10
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Scizor?
   > The Scizor is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9283,6 +9288,7 @@ way 0.0.1.0.1.0.0.0.0.1.1.1, from answer 12
 way 0.0.1.0.1.0.1.0, from answer 7
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Galvantula?
   > The Galvantula is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9344,6 +9350,7 @@ way 0.2.0.0.0.0.0.0.0.0.0.0.0, from answer 2
   > It was Suicune, and it was awake now!
   > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
   > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Suicune?
   > The Suicune is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9432,6 +9439,7 @@ way 0.2.0.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 16
 way 0.2.0.0.0.0.0.0.0.0.0.1.0, from answer 12
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Alakazam?
   > The Alakazam is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9491,6 +9499,7 @@ way 0.2.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 15
 way 0.2.0.0.0.0.0.0.0.1.0, from answer 10
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Scizor?
   > The Scizor is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9535,6 +9544,7 @@ way 0.2.0.0.0.0.0.0.0.1.1.1, from answer 12
 way 0.2.0.0.0.0.1.0, from answer 7
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Heliolisk?
   > The Heliolisk is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9579,6 +9589,7 @@ way 0.2.0.0.1.0.0.0.0.0.0.0.0, from answer 5
   > It was Suicune, and it was awake now!
   > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
   > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Suicune?
   > The Suicune is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9661,6 +9672,7 @@ way 0.2.0.0.1.0.0.0.0.0.0.0.1.1.1.1, from answer 16
 way 0.2.0.0.1.0.0.0.0.0.0.1.0, from answer 12
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Alakazam?
   > The Alakazam is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9720,6 +9732,7 @@ way 0.2.0.0.1.0.0.0.0.0.0.1.1.1.1, from answer 15
 way 0.2.0.0.1.0.0.0.0.1.0, from answer 10
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Scizor?
   > The Scizor is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9764,6 +9777,7 @@ way 0.2.0.0.1.0.0.0.0.1.1.1, from answer 12
 way 0.2.0.0.1.0.1.0, from answer 7
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Heliolisk?
   > The Heliolisk is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9822,6 +9836,7 @@ way 0.2.1.0.0.0.0.0.0.0.0.0.0, from answer 3
   > It was Suicune, and it was awake now!
   > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
   > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Suicune?
   > The Suicune is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9906,6 +9921,7 @@ way 0.2.1.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 16
 way 0.2.1.0.0.0.0.0.0.0.0.1.0, from answer 12
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Alakazam?
   > The Alakazam is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -9965,6 +9981,7 @@ way 0.2.1.0.0.0.0.0.0.0.0.1.1.1.1, from answer 15
 way 0.2.1.0.0.0.0.0.0.1.0, from answer 10
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Scizor?
   > The Scizor is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10009,6 +10026,7 @@ way 0.2.1.0.0.0.0.0.0.1.1.1, from answer 12
 way 0.2.1.0.0.0.1.0, from answer 7
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Galvantula?
   > The Galvantula is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10053,6 +10071,7 @@ way 0.2.1.0.1.0.0.0.0.0.0.0.0, from answer 5
   > It was Suicune, and it was awake now!
   > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
   > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Suicune?
   > The Suicune is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10135,6 +10154,7 @@ way 0.2.1.0.1.0.0.0.0.0.0.0.1.1.1.1, from answer 16
 way 0.2.1.0.1.0.0.0.0.0.0.1.0, from answer 12
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Alakazam?
   > The Alakazam is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10194,6 +10214,7 @@ way 0.2.1.0.1.0.0.0.0.0.0.1.1.1.1, from answer 15
 way 0.2.1.0.1.0.0.0.0.1.0, from answer 10
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Scizor?
   > The Scizor is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10238,6 +10259,7 @@ way 0.2.1.0.1.0.0.0.0.1.1.1, from answer 12
 way 0.2.1.0.1.0.1.0, from answer 7
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Galvantula?
   > The Galvantula is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10299,6 +10321,7 @@ way 0.1.0.0.0.0.0.0.0.0.0.0.0, from answer 2
   > It was Suicune, and it was awake now!
   > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
   > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Suicune?
   > The Suicune is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10387,6 +10410,7 @@ way 0.1.0.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 16
 way 0.1.0.0.0.0.0.0.0.0.0.1.0, from answer 12
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Alakazam?
   > The Alakazam is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10446,6 +10470,7 @@ way 0.1.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 15
 way 0.1.0.0.0.0.0.0.0.1.0, from answer 10
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Scizor?
   > The Scizor is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10490,6 +10515,7 @@ way 0.1.0.0.0.0.0.0.0.1.1.1, from answer 12
 way 0.1.0.0.0.0.1.0, from answer 7
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Heliolisk?
   > The Heliolisk is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10534,6 +10560,7 @@ way 0.1.0.0.1.0.0.0.0.0.0.0.0, from answer 5
   > It was Suicune, and it was awake now!
   > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
   > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Suicune?
   > The Suicune is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10616,6 +10643,7 @@ way 0.1.0.0.1.0.0.0.0.0.0.0.1.1.1.1, from answer 16
 way 0.1.0.0.1.0.0.0.0.0.0.1.0, from answer 12
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Alakazam?
   > The Alakazam is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10675,6 +10703,7 @@ way 0.1.0.0.1.0.0.0.0.0.0.1.1.1.1, from answer 15
 way 0.1.0.0.1.0.0.0.0.1.0, from answer 10
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Scizor?
   > The Scizor is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10719,6 +10748,7 @@ way 0.1.0.0.1.0.0.0.0.1.1.1, from answer 12
 way 0.1.0.0.1.0.1.0, from answer 7
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Heliolisk?
   > The Heliolisk is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10777,6 +10807,7 @@ way 0.1.1.0.0.0.0.0.0.0.0.0.0, from answer 3
   > It was Suicune, and it was awake now!
   > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
   > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Suicune?
   > The Suicune is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10861,6 +10892,7 @@ way 0.1.1.0.0.0.0.0.0.0.0.0.1.1.1.1, from answer 16
 way 0.1.1.0.0.0.0.0.0.0.0.1.0, from answer 12
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Alakazam?
   > The Alakazam is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10920,6 +10952,7 @@ way 0.1.1.0.0.0.0.0.0.0.0.1.1.1.1, from answer 15
 way 0.1.1.0.0.0.0.0.0.1.0, from answer 10
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Scizor?
   > The Scizor is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -10964,6 +10997,7 @@ way 0.1.1.0.0.0.0.0.0.1.1.1, from answer 12
 way 0.1.1.0.0.0.1.0, from answer 7
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Galvantula?
   > The Galvantula is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -11008,6 +11042,7 @@ way 0.1.1.0.1.0.0.0.0.0.0.0.0, from answer 5
   > It was Suicune, and it was awake now!
   > The red light went out. In the quiet, a ball rocked three times, and the Suicune was caught!
   > The lift was waiting at the top. There were 12 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Suicune?
   > The Suicune is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -11090,6 +11125,7 @@ way 0.1.1.0.1.0.0.0.0.0.0.0.1.1.1.1, from answer 16
 way 0.1.1.0.1.0.0.0.0.0.0.1.0, from answer 12
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 6 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Alakazam?
   > The Alakazam is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -11149,6 +11185,7 @@ way 0.1.1.0.1.0.0.0.0.0.0.1.1.1.1, from answer 15
 way 0.1.1.0.1.0.0.0.0.1.0, from answer 10
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 4 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Scizor?
   > The Scizor is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -11193,6 +11230,7 @@ way 0.1.1.0.1.0.0.0.0.1.1.1, from answer 12
 way 0.1.1.0.1.0.1.0, from answer 7
   > The den's light rose up under everyone and blew them out, along the ways and up the shaft, in one long shout.
   > The lift was waiting at the top. There were 2 pieces of Dynite Ore in Lucas's pockets, and they were humming.
+  > One of those who were caught may come home with Lucas. They are named one at a time, the last caught first, and whoever is passed by goes back down.
   > Will you keep the Galvantula?
   > The Galvantula is yours! The others went back down in the lift, together.
   Peonia> That was the best thing I have ever done. Again! No. Yes. After a sandwich. ...Don't tell Dad they were his sandwiches.
@@ -12105,26 +12143,18 @@ way -
 === Pescarusa_Gym.Leader
 from Nicoleta at 7,3 of Pescarusa_Gym
 way 0
-  Nicoleta> High water was at ten past four this morning. I knew you'd come in on the next one. I'm Nicoleta, the leader here.
-  Nicoleta> Professor Sorescu taught me that the sea keeps time better than any clock. Let's see if you can keep up with it!
-  Nicoleta> Out with the tide, and you're still standing. That's the Water Badge, fairly won.
-  > Lucas received the Water Badge from Nicoleta!
-  Nicoleta> Every leader keeps a tale. Mine lives in the old casino on the promenade, in the card room. Come, I'll tell it there.
-  * scene Pescarusa_Gym.Nicoleta
-  * battle carpathia_valureanu_b0 Won
-  * fanfare FanfareBadge
-  * defeat carpathia_gym_trainer_marin
-  * defeat carpathia_gym_trainer_irina
-  * endscene
-  + FLAG_CARPATHIA_VALUREANU_AT_CASINO
-  + beaten carpathia_gym_trainer_irina
-  + beaten carpathia_gym_trainer_marin
-  + beaten carpathia_valureanu_b0
-  = badges Carpathia 0 -> 1
-  + seen Pescarusa_Gym.Nicoleta
+  Nicoleta> Before anybody battles me, they sail for me. My skiff's tied up at the jetty, and there are ten buoys out in the harbour.
+  Nicoleta> Every buoy carries an arrow. Go past it on the side the arrow points to. The one with its lamp lit is the next one.
+  Nicoleta> A boat turns wide when she's running and won't turn at all when she's standing. And mind the ebb, it'll set you out to sea.
+  Nicoleta> The slack of the tide lasts eighty seconds by my watch. Will you take her out?
+  > The skiff lies off the jetty's head with her sail slack. On the planks behind you, somebody winds a watch.
+  ? The slack of the tide lasts eighty seconds by my watch. Will you take her out? = Yes
+  * warpto Carpathia boat_start
+  + FLAG_CARPATHIA_VALUREANU_WATCHES
+  = VAR_CARPATHIA_BUOYS 0 -> 1
 way 1, from answer 1
-  * battle carpathia_valureanu_b0 Lost
-  * scene over, unseen
+  Nicoleta> Then we'll wait for the next tide. There's always a next tide. That's the whole point of them.
+  ? The slack of the tide lasts eighty seconds by my watch. Will you take her out? = No
 === PlaiulSoarelui_Observatory.Costel
 from Costel at 10,7 of PlaiulSoarelui_Observatory
 way -
@@ -12162,26 +12192,19 @@ way -
 === Plaureni_Gym.Leader
 from Pavel at 7,3 of Plaureni_Gym
 way 0
-  Pavel> You came over the water. Good. Anyone who'll pole a lotcă through the reeds has the patience for my birds.
-  Pavel> I'm Pavel, the leader here. A reed bends in every wind and never breaks. Let's see if you do!
-  Pavel> Bent, not broken. That's the Flying Badge. My grandmother would say you've earned a tale with it.
-  > Lucas received the Flying Badge from Pavel!
-  Pavel> Mine belongs to the trampled meadow across the fairies' arm. Meet me there after dark, and I'll tell it where it happened.
-  * scene Plaureni_Gym.Pavel
-  * battle carpathia_stufaru_b0 Won
-  * fanfare FanfareBadge
-  * defeat carpathia_gym_trainer_tudor
-  * defeat carpathia_gym_trainer_lia
-  * endscene
-  + FLAG_CARPATHIA_STUFARU_AT_MEADOW
-  + beaten carpathia_gym_trainer_lia
-  + beaten carpathia_gym_trainer_tudor
-  + beaten carpathia_stufaru_b0
-  = badges Carpathia 0 -> 10
-  + seen Plaureni_Gym.Pavel
+  Pavel> You saw the reed towers on the way in. My grandfather built them to count the birds from. Six of them have a bell.
+  Pavel> I ring all six every morning without once touching the ground. Then the birds know I'm up, and we can begin.
+  Pavel> Take my wing. Run off the edge, press {key:confirm} in the air to open it, and again to fold it and drop. Land on a deck and its bell rings.
+  Pavel> The towers stand too far apart for one breath. Where the white birds circle, the air is warm and goes up. Go up with it.
+  Pavel> I'll strike the old bell as you go. It hums for two minutes and a half. Will you fly?
+  > The reeds creak underfoot. The wing pulls at its straps like something that wants to be let out.
+  ? I'll strike the old bell as you go. It hums for two minutes and a half. Will you fly? = Yes
+  * warpto Carpathia bells_start
+  + FLAG_CARPATHIA_STUFARU_WATCHES
+  = VAR_CARPATHIA_BELLS 0 -> 1
 way 1, from answer 1
-  * battle carpathia_stufaru_b0 Lost
-  * scene over, unseen
+  Pavel> No shame in it. I was nine before I jumped, and my grandmother says I was pushed.
+  ? I'll strike the old bell as you go. It hums for two minutes and a half. Will you fly? = No
 === PlayerHouse.DoorWarning
 from the trigger at 6,10 of PlayerHouse
 way -
@@ -15528,6 +15551,7 @@ way 0
   Ion> Seven days we dance at Whitsun, with bells on our boots and sticks in our hands, so the Ielele can't steal anyone away. Keep up!
   Ion> Hoo! You've got the step. Not a beat missed, from the first bell to the last. On you go.
   * scene Voioasa_PalaceCalusRoom.Ion of the Elite Four
+  * music carpathia/eye_elite_four
   * battle carpathia_vatafu Won
   * endscene
   + FLAG_CARPATHIA_DEFEATED_VATAFU
@@ -15553,6 +15577,7 @@ way 0
   Rodica> On midsummer night the girls weave them into crowns and throw them over the roofs. Whatever heals, heals twice then. Shall we see?
   Rodica> Oh, that was lovely. Your team doesn't wilt, does it? Go through. Mind the mud on the other side.
   * scene Voioasa_PalaceMeadowRoom.Rodica of the Elite Four
+  * music carpathia/eye_elite_four
   * battle carpathia_florescu Won
   * endscene
   + FLAG_CARPATHIA_DEFEATED_FLORESCU
@@ -15568,6 +15593,7 @@ way 0
   Dumitru> The old people say the giants are asleep under them, breathing. The heaviest of them hits hardest. Come on, then!
   Dumitru> Ha. You didn't sink. Most do, the first time. The throne room's through there, and she's waiting.
   * scene Voioasa_PalaceMudRoom.Dumitru of the Elite Four
+  * music carpathia/eye_elite_four
   * battle carpathia_glodeanu Won
   * endscene
   + FLAG_CARPATHIA_DEFEATED_GLODEANU
@@ -15583,6 +15609,7 @@ way 0
   Costache> You learn the dark that way. Who's out in it, and why, and what's waiting round the corner. Let's see what you're made of when the lamps go out.
   Costache> Well. You walk the dark as if you'd brought your own lantern. Go on through.
   * scene Voioasa_PalaceNightRoom.Costache of the Elite Four
+  * music carpathia/eye_elite_four
   * battle carpathia_nopteanu Won
   * endscene
   + FLAG_CARPATHIA_DEFEATED_NOPTEANU
@@ -15600,6 +15627,7 @@ way 0
   Ruxandra> There it is. The dawn, coming up over the ridge. I thought it might look like you.
   Ruxandra> Come, Lucas. There's a room behind this one where Carpathia keeps its Champions. It's yours now.
   * scene Voioasa_PalaceThroneRoom.Ruxandra
+  * music carpathia/eye_champion
   * battle carpathia_ruxandra Won
   * endscene
   * warp Voioasa_PalaceHallOfFame 6 10
@@ -18625,8 +18653,8 @@ way 0
   Burgh> Oh ho... You're strong, all right. I suppose losing was no surprise. Here, the Insect Badge! I think it suits you!
   > Lucas received the Insect Badge from Burgh!
   Burgh> And, well, have this too. Take it as thanks for the inspiration!
-  > Lucas received the TM76!
-  > TM76 holds the move Stealth Rock.
+  > Lucas received the TM105!
+  > TM105 holds the move Struggle Bug.
   > Lucas put it away in the TMs & HMs pocket.
   Burgh> The Insect Badge looks even better on you than I imagined. Route 4 is north of the plaza, through the gate. Off you go!
   * scene castelia_city_gym.Burgh
@@ -27003,6 +27031,15 @@ way -
   * garment chateau_shirt
   * fanfare FanfareKeyItem
   + FLAG_WD_FOUND_CHATEAU_SHIRT
+=== eterna_forest_outside.PokemonBreederF
+from Woman at 232,560 of Sinnoh
+way -
+  Woman> Do you collect Accessories for your Pokémon? So do I, and I've two of this one.
+  > Lucas received the Big Tree!
+  > Lucas put it away in the Fashion Case.
+  Woman> In Floaroma Town's flower shop they swap Berries for Accessories. That's how I came by mine.
+  * fanfare FanfareItem
+  + FLAG_RECEIVED_ETERNA_FOREST_OUTSIDE_ACCESSORY_BIG_TREE
 === ever_grande_city_champions_room.Birch
 from Prof. Birch at 6,12 of EverGrandeCity_ChampionsRoom
 way -
@@ -30051,8 +30088,8 @@ way 0
   > Lucas received the Wave Badge from Marlon!
   Marlon> That's the Wave Badge, Unova's newest Gym Badge! Pretty sweet, right? Now you've got all eight, so any Pokémon will listen to you.
   Marlon> Oh yeah, I've got a TM for you too.
-  > Lucas received the TM55!
-  > TM55 holds the move Brine.
+  > Lucas received the TM214!
+  > TM214 holds the move Scald.
   > Lucas put it away in the TMs & HMs pocket.
   Marlon> Use it when the waves are with you, 'K? Shoots! I'm off, then. Hope it comes in handy!
   * scene humilau_city_gym.Marlon's battle
@@ -34469,8 +34506,8 @@ way 0
   Skyla> Here, take this. It's the Jet Badge, proof that you beat me!
   > Lucas received the Jet Badge from Skyla!
   Skyla> And I want you to have this TM, so that you'll always remember the Pokémon who flies the highest.
-  > Lucas received the TM62!
-  > TM62 holds the move Silver Wind.
+  > Lucas received the TM104!
+  > TM104 holds the move Acrobatics.
   > Lucas put it away in the TMs & HMs pocket.
   Skyla> With a Badge from each of the winds, who knows how high you'll soar? I wonder what Professor Juniper is up to. I did promise her a ride in my plane...
   * scene mistralton_city_gym.Skyla
@@ -36593,8 +36630,8 @@ way 0
   Drayden> Here, take this. It is the Legend Badge, proof that you have beaten me.
   > Lucas received the Legend Badge from Drayden!
   Drayden> Well, now. You have obtained seven of Unova's Gym Badges. Take this too, so that you remember how a dragon fights.
-  > Lucas received the TM82!
-  > TM82 holds the move Sleep Talk.
+  > Lucas received the TM128!
+  > TM128 holds the move Dragon Tail.
   > Lucas put it away in the TMs & HMs pocket.
   Drayden> A move should be understood before it is used, and used only when it is needed. That is the whole of a dragon's wisdom.
   Drayden> Professor Juniper asked me to tell you about the legendary Dragon-type Pokémon that created Unova. Please come to my house, the building on the street below, and I will tell you the story.
@@ -37117,6 +37154,15 @@ from Grunt at 614,810 of Sinnoh
 way -
   Galactic Grunt> Where's that delivery from Veilstone got to? I've been stood here for ages.
   Galactic Grunt> They'd better get a move on. The sooner it turns up, the sooner things go off with a bang. Heh heh...
+=== pastoria_city.ParasolLady
+from Parasol Lady at 614,818 of Sinnoh
+way -
+  Parasol Lady> Do you ever dress your Pokémon up? It passes a rainy afternoon like nothing else.
+  Parasol Lady> Here, start with this!
+  > Lucas received the Turtwig Mask!
+  > Lucas put it away in the Fashion Case.
+  * fanfare FanfareItem
+  + FLAG_RECEIVED_PASTORIA_CITY_ACCESSORY_STARTER_MASK
 === pastoria_city.Rival
 from {rival} at 589,828 of Sinnoh
 way -
@@ -41143,6 +41189,17 @@ way 0
 way 1, from answer 1
   * battle rival_route_203_piplup Lost
   * scene over, unseen
+=== route_204_north.AceTrainerF
+from Trainer at 191,676 of Sinnoh
+way -
+  Trainer> You look like someone who does the homework. Here, take this TM along!
+  > Lucas received the TM78!
+  > TM78 holds the move Captivate.
+  > Lucas put it away in the TMs & HMs pocket.
+  Trainer> I teach at the Trainers' School, so here's today's lesson.
+  Trainer> Some moves care whether a Pokémon is male or female. Captivate only works on the opposite gender!
+  * fanfare FanfareTM
+  + FLAG_RECEIVED_ROUTE_204_NORTH_TM78
 === route_205_south.BridgeGrunts
 from the trigger at 217,653 of Sinnoh
 way -

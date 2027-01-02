@@ -128,7 +128,7 @@ public sealed record RunRules
     public static readonly string[] RuleNames =
     {
         "nuzlocke", "monotype", "solo", "noitems", "nocenter", "nocatching", "norunning", "set", "shinyodds", "challenge", "easy", "levelcap",
-        "nolatermechanics", "nopowers", "remix"
+        "nolatermechanics", "nopowers", "remix", "pair"
     };
 
     /// <summary>Whether the run has a rule on, by its script word (<see cref="RuleNames"/>); false for a word it doesn't know.</summary>
@@ -137,6 +137,8 @@ public sealed record RunRules
         "nuzlocke" => Nuzlocke,
         "monotype" => Monotype != null,
         "solo" => PartyLimit < Party.MaxSize,
+        // (too few to have three along: the temple of two colours in the Crown Tundra)
+        "pair" => PartyLimit <= 2,
         "noitems" => NoBattleItems,
         "nocenter" => NoCenter,
         "nocatching" => NoCatching,
@@ -155,10 +157,14 @@ public sealed record RunRules
     /// <summary>
     /// Whether the run leaves no way to catch a species a scene has just been fought for (<c>if rule nocatching "Furtunaur"</c>;
     /// found 2026-12-22: the ridge's second fight started over for ever): no catching at all, a Monotype whose type isn't on it,
-    /// or a Nuzlocke under the gifts clause, where the meeting just had was the place's one chance.
+    /// or a Nuzlocke under the gifts clause, where the meeting just had was the place's one chance. Asked of the
+    /// <paramref name="form"/> that was met, where it was one: the ball goes by the types it stands there with.
     /// </summary>
-    public bool NeverCatches(PokemonSpecies species) =>
-        NoCatching || Monotype is { } type && species.PrimaryType != type && species.SecondaryType != type || Nuzlocke && GiftsCount;
+    public bool NeverCatches(PokemonSpecies species, PokemonForm? form = null) =>
+        NoCatching || Monotype is { } type && !(form?.Types is { } types ? types.Contains(type) : species.PrimaryType == type || species.SecondaryType == type) || Nuzlocke && GiftsCount;
+
+    /// <summary>The same of a Pokémon just met, by the types it has there, whatever it was named as.</summary>
+    public bool NeverCatches(Pokemon met) => NoCatching || Monotype is { } type && !met.HasType(type) || Nuzlocke && GiftsCount;
 
     /// <summary>
     /// Whether a Pokémon may be carried in the team under the run's Monotype (plan 13 · V5): one of the type, or of the

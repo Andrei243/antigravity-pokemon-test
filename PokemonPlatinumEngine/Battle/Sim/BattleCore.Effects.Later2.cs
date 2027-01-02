@@ -166,7 +166,7 @@ public sealed partial class BattleCore
                 return true;
             })
         },
-        ["ThousandArrows"] = new() { Hit = (b, use, hit) => b.SmackDown(hit) }, // and reaches what floats: DamageCalculator.HitsWhatFloats
+        ["ThousandArrows"] = new() { Follows = new[] { Elsewhere.InTheAir }, Hit = (b, use, hit) => b.SmackDown(hit) }, // and reaches what floats: DamageCalculator.HitsWhatFloats
         ["ThousandWaves"] = new() { Hit = (b, use, hit) => b.Shackle(use, hit) },
 
         // ---- Generation 7

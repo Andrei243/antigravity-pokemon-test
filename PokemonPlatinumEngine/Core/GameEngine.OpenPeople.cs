@@ -136,12 +136,12 @@ public partial class GameEngine
     private void RunTheOpenPeoplesClocks(float dt)
     {
         HearTheMine();
-        flow.Player.TickBubble(dt);
-        flow.Player.TickGesture(dt);
+        // (the player's own, and whoever a script waits for, are run with the field's small life on every frame of it,
+        // KeepTheActorActing: run here as well, an `act` was over in half its time)
         foreach (var npc in openNpcs.Values)
         {
             if (npc.BubbleTimer > 0f) npc.TickBubble(dt);
-            if (npc.Gesture != null) npc.TickGesture(dt);
+            if (npc.Gesture != null && !(actor.Waiting && npc == actor.Who)) npc.TickGesture(dt);
         }
         if (actor.Waiting && !ActorBusy) actor = default;
     }

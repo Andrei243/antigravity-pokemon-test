@@ -116,11 +116,11 @@ public class KitakamiTests
         lock (OpenRegions.Reading)
             foreach (var marker in map.Markers.Where(Walked))
                 Assert.True(NavPath.Find(map.Land!.Nav!, map.Marker("kitakami_bus_stop")!.Pos, marker.Pos) != null, $"{marker.Name} is not reached on foot");
-        // The hills that shut the valley in are never climbed: not from any side
-        double Top(double x, double z) { lock (OpenRegions.Reading) return map.Ground.Footing(x, z, 100, -10, walkableOnly: true)!.Value.Y; }
+        // The hills that shut the valley in are never climbed: not from any side (and where one is too steep to stand on nobody stands)
+        double? Top(double x, double z) { lock (OpenRegions.Reading) return map.Ground.Footing(x, z, 100, -10, walkableOnly: true)?.Y; }
         for (int i = -5; i <= 5; i++)
             foreach (var (x, z) in new[] { (i * 34, -184), (i * 34, 184), (-184, i * 34), (184, i * 34) })
-                Assert.False(walk.Reaches(OpenPos.FromMetres(x, Top(x, z), z)), $"the hill at {x}, {z} is walked");
+                Assert.False(Top(x, z) is { } y && walk.Reaches(OpenPos.FromMetres(x, y, z)), $"the hill at {x}, {z} is walked");
     }
 
     // The middle of the Crystal Pool is a sight the camera is sent to, in deep water nobody stands in

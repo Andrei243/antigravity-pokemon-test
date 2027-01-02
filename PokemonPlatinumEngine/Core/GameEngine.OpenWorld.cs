@@ -86,6 +86,9 @@ public partial class GameEngine
     private void UpdateOpenField(float dt)
     {
         var field = flow.Open!;
+        // A press no tick has had yet waits for the next frame's, and for no later one: whatever else takes the frame lets it go
+        bool waited = jumpWaits;
+        jumpWaits = false;
         // The day turns here as it does on the grid (found 2026-12-22: a den felled yesterday stayed dark until a door)
         KeepTheClock();
         RunTheOpenPeoplesClocks(dt);
@@ -145,7 +148,7 @@ public partial class GameEngine
         if (TrialUnderWay)
         {
             KeepTheTrial();
-            RunTheTrial(field, dt);
+            RunTheTrial(field, dt, waited);
             return;
         }
         // The start menu: open, it has the frame; the menu button opens it (an open map had no way to it)
@@ -177,14 +180,18 @@ public partial class GameEngine
         KeepTheMountsPowers(field);
         KeepTheBike(field);
         // What the story grants the walker (plan 33 · GL5: Galar's bike fitted for the water), derived every frame
-        field.Grants = OpenGrants.Of(flow.Story, Data.RegionDatabase.RegionOfMap(field.Map.Name)?.Id); // (the open map's own region, as the bot asks it)
+        // (each works in its own region, which is the open map's, as the bot asks it: found 2027-01-02, every region's sea was
+        // Galar's bike's, and Carpathia's glide opened over Paldea)
+        field.Grants = OpenGrants.Of(flow.Story, OpenRegions.RegionOf(field.Map.Name));
+        // (the pony's one power is its dash: the boat and the glide are the walker's own, off its back)
+        if (OpenMounted && MountHere() == MountRules.Hutulmare) field.Grants &= ~(MovementGrants.Swim | MovementGrants.Glide);
         var stick = InputManager.GetStick();
         bool run = InputManager.IsActionDown(GameAction.Run) != Settings.Autorun;
         // In the world's ways: where the stick steers by the camera, the game's window turned it as it was read (plan 32's decision 17)
         var input = new OpenInput(stick.X, stick.Y, run);
         // The press is the frame's first tick's alone
         // (on foot only where the walker glides, plan 46 · CP20: the button in the air)
-        bool jump = pressed && (OpenMounted || (field.Grants & OpenWorld.MovementGrants.Glide) != 0);
+        bool jump = (pressed || waited) && (OpenMounted || (field.Grants & OpenWorld.MovementGrants.Glide) != 0);
         var walkedFrom = field.Player.Pos;
         field.Run(dt, _ =>
         {
@@ -198,6 +205,7 @@ public partial class GameEngine
             return RaidTick(f) || CrossTheVolumes(f) || LookForOpenTrainers(f) || starRaid == null && MeetOpenWild(f) || CarpathiaCallsOutdoors() || NoonOnThePlateau()
                 || starRaid == null && WalkedInTheOpen(from, walkedFrom);
         });
+        jumpWaits = jump;
         // The bike takes a walker over the water at its edge, and off again on the far shore
         BackOnTheMountAfloat(field);
         TakeTheBikeOverTheWater(field);
@@ -210,6 +218,12 @@ public partial class GameEngine
         // A wild Pokémon that noticed the player in those ticks cries out (plan 32, after OW10)
         HearTheNoticed(field);
     }
+
+    /// <summary>
+    /// A press of the jump (or of the wing, in the bell glide) no tick has taken: the field runs at 120 ticks a second, and
+    /// on a faster display a frame may have none (found 2027-01-02: one press in two was lost at 240 frames a second).
+    /// </summary>
+    private bool jumpWaits;
 
     /// <summary>
     /// How much ground covered in an open map is one of the grid's steps, in millimetres: a metre, our own measure

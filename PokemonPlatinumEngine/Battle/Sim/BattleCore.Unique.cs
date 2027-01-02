@@ -901,7 +901,7 @@ public sealed partial class BattleCore
     {
         var last = t.Volatile.LastMove;
         var move = last == null ? null : t.Pokemon!.Moves.FirstOrDefault(m => m.Data == last);
-        if (move == null || move.CurrentPP == 0) return Fails();
+        if (move == null || HasRunOut(move)) return Fails();
         // (no PP is spent on the clock: the move is longer away, plan 49 · LB2)
         if (IsLive)
         {

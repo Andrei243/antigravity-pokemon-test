@@ -206,6 +206,9 @@ public static class LiveNumbers
     /// <summary>What Spite and a Grudge put on the cooldown of the move they take from, in seconds.</summary>
     public const double Spite = 6, Grudge = 15;
 
+    /// <summary>What an Eerie Spell puts on it: the three PP it takes in a turn, by what Spite's four come to.</summary>
+    public const double EerieSpell = 4.5;
+
     // ---------------------------------------------------------------- the Mega gauge (LB5, LiveGauge)
 
     /// <summary>

@@ -1528,14 +1528,19 @@ script CarpathiaMom
   say "Eat something hot and come home when your feet hurt. The door's never locked."
   end
 
-# Professor Doina Lupescu, in her lab in Ochișoara
+# Professor Doina Lupescu, in her lab in Ochișoara; once the ridge has taken her nobody picks it up
 script CarpathiaDoina
+  if flag FLAG_CARPATHIA_PROFESSORS_GONE goto Gone
   speaker "Professor Lupescu"
   if badges >= 1 goto Badge
   say "{player}! Heard any good tales? Write down who told it and where. The where matters more than you'd think."
   end
 label Badge
   say "A Badge already! Every leader in this country keeps a tale. Ask them for it. The worst they can say is no."
+  end
+label Gone
+  speaker none
+  text "The phone rang in the lab in Ochișoara. It rang for a long time."
   end
 
 # Mara, Doina's apprentice
@@ -1550,16 +1555,27 @@ script CarpathiaRival
   say "I've been practising a new verse for the road. You'll hear it when we battle! Whether you want to or not."
   end
 
-# Professor Ilie Sorescu, at the observatory on the first pass
+# Professor Ilie Sorescu, at the observatory on the first pass, until the ridge
 script CarpathiaIlie
+  if flag FLAG_CARPATHIA_PROFESSORS_GONE goto Gone
   speaker "Professor Sorescu"
   say "Sorescu. The sun came up at six fourteen today. Not six fifteen. I thought you'd want to know. Goodbye."
+  end
+label Gone
+  speaker none
+  text "The phone rang in the observatory. Nobody there wanted to tell anyone the time."
   end
 
 # Costel, Ilie's apprentice
 script CarpathiaCostel
+  if flag FLAG_CARPATHIA_PROFESSORS_GONE goto Alone
   speaker "Costel"
   say "The professor asked me to ring and ask if you're eating properly. He'll deny it. Are you?"
+  end
+label Alone
+  speaker "Costel"
+  say "It's Costel. I write the sunrise down every morning. Somebody has to, until he's back to say I've got it wrong."
+  say "He'd want me to ask if you're eating properly. So I'm asking."
   end
 
 

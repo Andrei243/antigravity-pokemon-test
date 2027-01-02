@@ -346,11 +346,12 @@ public class LiveRecordTests
     {
         var game = engine.Drive;
         var pressed = new HashSet<string>();
-        for (int seed = 1; seed <= 4; seed++)
+        // (four of them, and a few more where those four never found one of the three: which keys a seed mashes moves with any key the game is given)
+        for (int seed = 1; seed <= 4 || pressed.Count < 3 && seed <= 12; seed++)
         {
             foreach (var p in game.Party.Members) p.HealFull();
             var fuzzer = new Autoplayer(engine, seed, keys: true);
-            game.StartWildBattle(Entry(new[] { "Bunnelby", "Fletchling", "Pansear", "Pidgey" }[seed - 1], 20));
+            game.StartWildBattle(Entry(new[] { "Bunnelby", "Fletchling", "Pansear", "Pidgey" }[(seed - 1) % 4], 20));
             Until(engine, () => game.State == GameState.Battle, "the battle");
             var battle = game.Battle!;
             for (int f = 0; f < 60 * 60 && !fuzzer.Stopped && game.Battle == battle && !battle.IsBattleOver; f++) fuzzer.Frame(Frame);

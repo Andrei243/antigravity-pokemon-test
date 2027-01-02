@@ -299,6 +299,22 @@
       "text": [
         "Ogerpon dă din cap, se așază și începe să aranjeze paiele."
       ]
+    },
+    {
+      "en": [
+        "Ogerpon looks at {player}'s empty hands, and laughs, and takes its club under its arm."
+      ],
+      "text": [
+        "Ogerpon se uită la mâinile goale ale lui {player}, râde și își ia bâta sub braț."
+      ]
+    },
+    {
+      "en": [
+        "It hangs the three other masks on {player}'s shoulder, one after another, and walks out of the cave into the daylight. There is a whole valley it hasn't been able to look at."
+      ],
+      "text": [
+        "Îi atârnă lui {player} pe umăr celelalte trei măști, una după alta, și iese din peșteră la lumina zilei. O așteaptă o vale întreagă la care n-a putut niciodată să se uite în voie."
+      ]
     }
   ]
 }

@@ -5,12 +5,14 @@
 # Kanto Radio Tower once the Expn Card is in the bag (lavender_radio_station.txt). HeartGold has the player tune the
 # radio's dial to the channel; here the card is the radio's ear and the question is the dial (the rulings'
 # "HeartGold's Kanto, part n"). Woken, it battles at level 50, and beaten or caught it is gone for good
-# (FLAG_JOHTO_FOUGHT_SNORLAX, ours); run from, it lumbers off (HeartGold's FLAG_HIDE_ROUTE_12_SNORLAX) and is back
-# asleep on the next visit.
+# (FLAG_JOHTO_FOUGHT_SNORLAX, ours); run from, it lumbers off and is back asleep on the next visit. What hides it is
+# FLAG_JOHTO_HIDE_ROUTE_12_SNORLAX, a flag of Johto's own (the overlay's hiddenBy): HeartGold's FLAG_HIDE_ROUTE_12_SNORLAX
+# is FireRed's too, and a walk over this route had put the Snorlax beaten in Kanto back across its road.
 
 
 script OnEnter
-  if not flag FLAG_JOHTO_FOUGHT_SNORLAX clearflag FLAG_HIDE_ROUTE_12_SNORLAX
+  clearflag FLAG_JOHTO_HIDE_ROUTE_12_SNORLAX
+  if flag FLAG_JOHTO_FOUGHT_SNORLAX setflag FLAG_JOHTO_HIDE_ROUTE_12_SNORLAX
   end
 
 # R12_005: the Snorlax
@@ -31,11 +33,11 @@ script Snorlax
   wildbattle "Snorlax" 50
   if result == 2 goto Fled
   setflag FLAG_JOHTO_FOUGHT_SNORLAX
-  setflag FLAG_HIDE_ROUTE_12_SNORLAX
+  setflag FLAG_JOHTO_HIDE_ROUTE_12_SNORLAX
   hide self
   end
 label Fled
-  setflag FLAG_HIDE_ROUTE_12_SNORLAX
+  setflag FLAG_JOHTO_HIDE_ROUTE_12_SNORLAX
   hide self
   text "Snorlax lumbered off down the pier. It looks as if it's off to find another place to nap."
   end

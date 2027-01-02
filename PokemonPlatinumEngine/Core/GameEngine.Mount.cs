@@ -74,8 +74,6 @@ public partial class GameEngine
         if (!OpenMounted) return onMidpoint;
         return () =>
         {
-            // A battle met on the water (plan 32 · OW7's water zones): the mount is got back on as the field is back
-            mountLeftAfloat = flow.Open?.Player.Body.Stance == OpenStance.Swimming;
             GetOffTheMount();
             // No dismount is played behind the fade, and the camera is on foot at once (plan 30 · FM13)
             openMount.Reset();
@@ -85,18 +83,16 @@ public partial class GameEngine
         };
     }
 
-    // A fade took the player off the mount in the middle of the water
-    private bool mountLeftAfloat;
-
     /// <summary>
-    /// After the frame's ticks: a player a fade took off the mount in the middle of the water, still afloat there, is back
-    /// on it (as the bike's rider is: on foot they could neither mount nor get out of the biters' way); ashore, it is
-    /// forgotten.
+    /// After the frame's ticks: a player afloat and on foot where the mount swims is on it. On foot they could neither mount
+    /// nor get out of the biters' way, and nobody gets off there of their own accord (<see cref="MountRules.WhyNotOff"/>), so
+    /// it was a battle's fade, a script (a Repel worn off, an Egg hatching, a trainer's call from the shore), an autosave
+    /// taken up or a battle suspended that left them so. Told by where they are, never by what was noted as it happened
+    /// (found 2027-01-02: only the fade was).
     /// </summary>
     private void BackOnTheMountAfloat(OpenField field)
     {
-        if (!mountLeftAfloat || ScriptRunning) return;
-        mountLeftAfloat = false;
+        if (ScriptRunning) return;
         if (field.Player.Body is { Stance: OpenStance.Swimming, Mounted: false } && partner == null && MayWakeMounted()
             && (MountRules.Grants(flow.Story, MountHere()) & MovementGrants.Swim) != 0)
             GetOnTheMount(field);

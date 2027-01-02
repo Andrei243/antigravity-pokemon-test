@@ -299,13 +299,29 @@ public static class ShowFans
         return (Keys[(played - 1 + Keys.Length) % Keys.Length], band[(played - 1 + score) % band.Length]);
     }
 
-    /// <summary>A show done: recorded, and a fan set waiting with a gift (one fan at a time holds one).</summary>
+    /// <summary>A show done: recorded, and a fan set waiting with a gift (<see cref="Wait"/>).</summary>
     public static (string Fan, string Prop) Finish(ShowRecords records, ShowRun run)
     {
         int score = run.ScoreOf(0);
         records.Record(run.Show.Id, score, run.PlayerPlace == 1);
+        return Wait(records, score);
+    }
+
+    /// <summary>
+    /// The fan who waits after the show just recorded, with what it earned. Whoever still holds a gift keeps that one: the
+    /// next of the three with empty hands brings this, and with none of them empty-handed nobody does.
+    /// </summary>
+    public static (string Fan, string Prop) Wait(ShowRecords records, int score)
+    {
         var gift = GiftAfter(records.Played, score);
-        records.Owe(gift.Fan, gift.Prop);
-        return gift;
+        int turn = Array.IndexOf(Keys, gift.Fan);
+        for (int i = 0; i < Keys.Length; i++)
+        {
+            string fan = Keys[(turn + i) % Keys.Length];
+            if (records.WaitingWith(fan) != null) continue;
+            records.Owe(fan, gift.Prop);
+            return (fan, gift.Prop);
+        }
+        return (gift.Fan, records.WaitingWith(gift.Fan)!);
     }
 }

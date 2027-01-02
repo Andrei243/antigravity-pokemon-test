@@ -72,9 +72,12 @@ public class LiveFaceTests
         Assert.Null(b.LiveStickYaw);
         // One file of the engine hands the terms over (GameEngine.MakeTheBattle, plan 49 · LB5), so that one rule decides
         string engine = System.IO.Path.Combine(Repository.Root, "PokemonPlatinumEngine");
-        Assert.Single(System.IO.Directory.EnumerateFiles(engine, "*.cs", System.IO.SearchOption.AllDirectories)
-            .Where(f => !f.Contains($"{System.IO.Path.DirectorySeparatorChar}obj{System.IO.Path.DirectorySeparatorChar}") && System.IO.Path.GetFileName(f) != "BattleSetup.cs"),
-            f => System.IO.File.ReadAllText(f).Contains("new LiveTerms"));
+        // (GameEngine.Retry.cs, where MakeTheBattle is; a recording watched has the clock its file says, and the face asks whether
+        // the terms it was handed are the game's own)
+        Assert.Equal(new[] { "BattleEngine.Live.cs", "BattleEngine.Watching.cs", "GameEngine.Retry.cs" },
+            System.IO.Directory.EnumerateFiles(engine, "*.cs", System.IO.SearchOption.AllDirectories)
+                .Where(f => !f.Contains($"{System.IO.Path.DirectorySeparatorChar}obj{System.IO.Path.DirectorySeparatorChar}") && System.IO.Path.GetFileName(f) != "BattleSetup.cs")
+                .Where(f => System.IO.File.ReadAllText(f).Contains("new LiveTerms")).Select(System.IO.Path.GetFileName).OrderBy(f => f, StringComparer.Ordinal));
     }
 
     private static Party TeamOf(string species)
@@ -192,7 +195,7 @@ public class LiveFaceTests
         lida.Party.Add(foe);
         var b = new BattleEngine(new BattleSetup
         {
-            PlayerParty = party, Inventory = bag, Pokedex = new Pokedex(), Rules = Ruleset.Modern, Random = rolls ?? new BattleRandom(5),
+            PlayerParty = party, Inventory = bag, Pokedex = new Pokedex(), Rules = Ruleset.Modern, Random = rolls ?? new BattleRandom(5), Place = "Wild Zone 1",
             WildPokemon = trainer ? new() : new() { foe }, Trainers = trainer ? new() { lida } : new(), Live = new LiveTerms { Alone = true }
         });
         b.LiveHands = _ => default;
@@ -281,6 +284,8 @@ public class LiveFaceTests
             Assert.Equal(holds, b.Clock.IsOver);
             Run(b, 2f);
             Assert.Equal(holds ? BattleResult.EnemyCaught : BattleResult.None, b.Result);
+            // (and it keeps where it was met and at what level, which the rules' own copy had taken back: found 2027-01-02)
+            if (holds) Assert.Equal(("Wild Zone 1", 20), (b.Caught!.MetLocation, b.Caught.MetLevel));
             if (!holds) Assert.True(b.Clock.Tick > tick);
             Run(b, BattleEngine.LiveClosing + 1f);
             Assert.Equal(holds, b.IsBattleOver);
@@ -521,4 +526,35 @@ public class LiveFaceTests
     [InlineData(6.5f, 3.35f)]
     [InlineData(14.5f, 3.6f)]
     public void APokemonIsDrawnAtItsOwnHeightWithinWhatTheArenaBears(float metres, float drawn) => Assert.Equal(drawn, LiveView.DrawnHeight(metres), 2);
+
+    [Fact]
+    public void ABitesHpIsNotWrittenOverTheBlowThatFollowsIt()
+    {
+        // Found 2027-01-02: a third of a second after a burn's bite the bar sprang back to what it had been at the bite
+        var hurt = Made("Lucario", 40, 1, "Swords Dance");
+        hurt.Status = StatusCondition.Burn;
+        var b = new BattleEngine(Setup(5, new[] { hurt }, Made("Pangoro", 40, 2, "Bulk Up"), null, true));
+        int whole = b.PlayerPokemon!.CurrentHP;
+        for (int i = 0; i < 60 * 20 && b.PlayerPokemon!.CurrentHP == whole; i++) b.Update(Frame);
+        int bitten = b.PlayerPokemon!.CurrentHP;
+        Assert.InRange(bitten, 1, whole - 1);
+        b.Clock!.Core.LiveUse(LiveBattle.Foe, new Move(MoveDatabase.Get("Crunch")!.Under(Ruleset.Modern)), true, null, b.Clock.Tick);
+        int struck = b.Clock.Core.At(LiveBattle.Mine).Pokemon!.CurrentHP;
+        Assert.InRange(struck, 1, bitten - 1);
+        Run(b, 0.6f);
+        Assert.Equal(struck, b.PlayerPokemon!.CurrentHP);
+    }
+
+    [Fact]
+    public void WhatTheHandsHaveBeenToldIsDoneBeforeTheBagOpensAgain()
+    {
+        // Within one tick of the first thing chosen a second took its place, and the first was out of the bag for nothing
+        var b = WithABag(items: new[] { "Super Potion", "Ether" });
+        foreach (var p in new[] { b.PlayerPokemon, b.Core.At(LiveBattle.Mine).Pokemon! }) p!.CurrentHP = 10;
+        Assert.True(b.OpenLiveMenu(BattleMenuState.SelectBagPocket));
+        b.UseBagItem("Super Potion", 0);
+        Assert.False(b.OpenLiveMenu(BattleMenuState.SelectBagPocket));
+        Run(b, 0.1f);
+        Assert.True(b.PlayerPokemon!.CurrentHP > 10);
+    }
 }

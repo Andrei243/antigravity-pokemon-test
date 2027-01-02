@@ -249,8 +249,11 @@ public partial class GameEngine
                 WildPokemon = wild,
                 Partner = beside,
                 // A run without the later mechanics is without them here too, for both sides (plan 06 · R30; found 2026-12-22).
-                // Its other terms have nothing to refuse: no bag, no ball, and RUN is the question that gives the match up
-                Restrictions = flow.Run.NoLaterMechanics ? new RunTerms(NoLaterMechanics: true) : null,
+                // No bag and no ball leave its other terms nothing to refuse but running: before a trainer RUN is the question that
+                // gives the match up, and from a wild Pokémon (a raid of the Max Lair, the Pike, the Pyramid) a run that may not
+                // run doesn't (found 2027-01-02)
+                Restrictions = flow.Run.NoLaterMechanics || flow.Run.NoRunning && trainers.Count == 0
+                    ? new RunTerms(NoRunning: flow.Run.NoRunning && trainers.Count == 0, NoLaterMechanics: flow.Run.NoLaterMechanics) : null,
                 // FRIEND AS PARTNER (plan 13 · V20) plays a Frontier partner where it is on (plan 37 · FC3: the partners' tree's Multi room)
                 FriendPartner = Settings.Coop && beside != null,
                 Frontier = true,

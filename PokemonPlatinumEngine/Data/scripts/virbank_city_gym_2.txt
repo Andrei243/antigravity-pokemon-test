@@ -3,7 +3,7 @@
 #
 # Roxie (the room's person 0) can't hear a challenger over her band until both bandmates are beaten (1, the roughneck
 # Nicky; 2, the guitarist Billy Jo); then she battles for the Toxic Badge, the region's second (`givebadge toxic`),
-# and gives TM09 (FLAG_UNOVA_GOT_TM09), which our data's table, Platinum's, fills with its own move, and the town's
+# and gives TM09 (FLAG_UNOVA_GOT_TM09), Black 2's number for Venoshock and here TM129, and the town's
 # count moves on (VAR_UNOVA_VIRBANK 3). On the way out the studios' scout (3) stops the player, and Roxie (4, the
 # scene's own, hidden by FLAG_UNOVA_HIDE_ROXIE_SCENE) runs off after her father; Team Plasma is waiting on the dock
 # (VAR_UNOVA_VIRBANK 4, virbank_city.txt). Black 2's TRAINER_LEADER_ROXIE is the Leader of the game's usual
@@ -35,7 +35,7 @@ script Roxie
   if var VAR_UNOVA_VIRBANK < 3 setvar VAR_UNOVA_VIRBANK 3
 label Tm
   say "And take this TM too. Use it however you like, just make it loud!"
-  give "TM09"
+  give "TM129"
   setflag FLAG_UNOVA_GOT_TM09
   say "Doing what you love, the way you want to do it, with the Pokémon you love. That's the best, right?"
   say "Just don't go causing trouble for other people while you're at it. Got it?"

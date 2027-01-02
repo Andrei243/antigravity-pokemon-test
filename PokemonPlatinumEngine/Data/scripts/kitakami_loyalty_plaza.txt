@@ -34,6 +34,7 @@ label Walk
 
 # Kieran, who heard through the door that he'd been lied to, with the mask he took: his third battle, and the stones
 script TheStones
+  clearflag FLAG_PALDEA_CARMINE_AT_HOUSE
   scene "The three stones"
   letterbox on
   faceto kieran_stones player

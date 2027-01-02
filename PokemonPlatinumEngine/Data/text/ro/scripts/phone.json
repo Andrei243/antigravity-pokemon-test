@@ -3545,6 +3545,14 @@
       "text": [
         "Deja o Insignă! Fiecare lider din țara asta păstrează o poveste. Cere-i-o. Cel mult îți spune nu."
       ]
+    },
+    {
+      "en": [
+        "The phone rang in the lab in Ochișoara. It rang for a long time."
+      ],
+      "text": [
+        "Telefonul a sunat în laboratorul din Ochișoara. A sunat mult timp."
+      ]
     }
   ],
   "CarpathiaMara": [
@@ -3599,6 +3607,14 @@
       "text": [
         "Sorescu. Azi soarele a răsărit la șase și paisprezece. Nu la șase și cincisprezece. Am zis că vrei să știi. La revedere."
       ]
+    },
+    {
+      "en": [
+        "The phone rang in the observatory. Nobody there wanted to tell anyone the time."
+      ],
+      "text": [
+        "Telefonul a sunat la observator. Nimeni de acolo nu mai voia să spună cuiva cât e ceasul."
+      ]
     }
   ],
   "CarpathiaCostel": [
@@ -3616,6 +3632,30 @@
       ],
       "text": [
         "Profesorul mi-a zis să sun să întreb dacă mănânci cum trebuie. O să nege. Mănânci?"
+      ]
+    },
+    {
+      "en": [
+        "Costel"
+      ],
+      "text": [
+        "Costel"
+      ]
+    },
+    {
+      "en": [
+        "It's Costel. I write the sunrise down every morning. Somebody has to, until he's back to say I've got it wrong."
+      ],
+      "text": [
+        "Sunt Costel. Notez răsăritul în fiecare dimineață. Trebuie s-o facă cineva, până se întoarce el să-mi spună că am greșit."
+      ]
+    },
+    {
+      "en": [
+        "He'd want me to ask if you're eating properly. So I'm asking."
+      ],
+      "text": [
+        "Ar vrea să te întreb dacă mănânci cum trebuie. Așa că te întreb."
       ]
     }
   ],

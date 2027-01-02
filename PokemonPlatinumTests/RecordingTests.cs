@@ -390,13 +390,16 @@ public class RecordingTests
             game.StartTrainerBattle(new NPC { Name = "Lida", NpcType = "ace_trainer_f", TrainerData = lida });
         }
 
-        Sandbox(folder =>
+        // (the first of twelve mashers under whom the battle goes on a while: one may stand in a menu through most of its minute
+        // and a half, and which one does moves with every person put on the maps)
+        for (int masher = 17; masher < 29 && !(fought?.Tick > 300); masher++) Sandbox(folder =>
         {
+            fought = null;
             var settings = new GameSettings { Muted = true };
             var recorder = MovieRecorder.Begin(settings, folder, "Lumiose", seed: 4949, fixFrameClock: true);
             var engine = new GameEngine(settings) { NewGameRegion = "Lumiose" };
             engine.InitializeHeadless();
-            var fuzzer = new KeyFuzzer(17);
+            var fuzzer = new KeyFuzzer(masher);
             int at = 0;
             var source = new ListInput(f => f >= Frames ? null : f < Begins ? ActionFrame.None : fuzzer.Next(), Start);
             while (source.Next(Frame) is { } frame)

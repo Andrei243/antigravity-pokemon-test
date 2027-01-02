@@ -53,9 +53,9 @@ public sealed partial class LiveBattle
     public bool MayMegaEvolve(Place place) =>
         GaugeOf(place) is { IsFull: true, Mega: null } && Core.At(place).IsActive && Core.WhyNotMega(Core.At(place)) == null;
 
-    /// <summary>Whether a move of the Pokémon in a place could be told at full force now: mastered, with enough in the gauge.</summary>
+    /// <summary>Whether a move of the Pokémon in a place could be told at full force now: mastered, with enough in the gauge, and a move that force makes more of.</summary>
     public bool MayForce(Place place, Move move) =>
-        move.Mastered && GaugeOf(place) is { } gauge && gauge.Filled >= LiveNumbers.GaugeOfAForce && Core.At(place).IsActive;
+        move.Mastered && GaugeOf(place) is { } gauge && gauge.Filled >= LiveNumbers.GaugeOfAForce && Core.At(place).IsActive && Core.LiveForceTells(move);
 
     /// <summary>What could be armed for the player's next move, in the order the button goes through it.</summary>
     public IEnumerable<LivePower> CouldArm()

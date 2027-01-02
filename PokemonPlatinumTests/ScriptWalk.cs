@@ -432,7 +432,7 @@ internal sealed class ScriptWalk
                 case Query.Item when ItemDatabase.Get(c.Name) is { } item:
                     Add($"{c.Name} in the bag", host => host.Bag.AddItem(item, Math.Max(1, c.Number)));
                     break;
-                case Query.Has when PokemonDatabase.Get(c.Name) is { } species:
+                case Query.Has or Query.Owns when PokemonDatabase.Get(c.Name) is { } species:
                     Add(c.Place == null ? $"a {c.Name} on the team" : $"a {c.Name} met at {c.Place} on the team",
                         host => host.Party.Add(new Pokemon(species, 30, new Random(1)) { MetLocation = c.Place }));
                     break;

@@ -1978,6 +1978,8 @@ public static class ScriptParser
                 return Counted(Query.Friendship);
             case "granted":
                 return new Condition { Query = Query.Granted, Negated = negated, Name = r.Text("a field move's name") };
+            case "owns":
+                return new Condition { Query = Query.Owns, Negated = negated, Name = r.Text("a species' name") };
             case "knows":
                 return new Condition { Query = Query.Knows, Negated = negated, Name = r.Text("a move's name") };
             case "has":

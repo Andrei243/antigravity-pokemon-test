@@ -208,4 +208,46 @@ public class OpenFishingTests
         Assert.Contains("fishing", Assert.Throws<InvalidDataException>(() => OpenPlaceFiles.Read(Zone.Replace("WATER", "").Replace("ROWS", Row), "places/x.json")).Message);
         Assert.Contains("fishing", Assert.Throws<InvalidDataException>(() => OpenPlaceFiles.Read(Zone.Replace("WATER", Water).Replace("ROWS", ""), "places/x.json")).Message);
     }
+
+    [Fact]
+    public void NothingThatWasComingIsUponWhoeverHasJustFished()
+    {
+        // Found 2027-01-02: one that had noticed the player went on over while the line was out, and was met as it came in
+        Headless.Play(engine =>
+        {
+            Headless.PastTheOpening(engine);
+            var game = engine.Drive;
+            var map = OpenWorldPeopleTests.LabWithPeople();
+            map.Add(Pond());
+            game.AddOpenMap(map);
+            var bank = Bank(map);
+            void Run(ActionFrame? frame = null)
+            {
+                InputManager.Feed(frame ?? ActionFrame.None);
+                engine.Update(Frame);
+                InputManager.Feed(null);
+            }
+            // Somewhere dry on the land behind, where one with a temper stands and sees them
+            var there = Enumerable.Range(5, 6).Select(m => Dry(map, bank.X / 1000.0, bank.Z / 1000.0 + m)).First(d => d != null)!.Value;
+            var zone = new OpenZone("meadow", "meadow", new (int, int)[] { (there.X - 9_000, there.Z - 9_000), (there.X + 9_000, there.Z - 9_000), (there.X + 9_000, there.Z + 9_000), (there.X - 9_000, there.Z + 9_000) },
+                there.Y - 3_000, there.Y + 3_000, new[] { new OpenSlot("Mightyena", 20, 20, 1) }, 1, 1);
+            game.PlaceOpen(map, bank, OpenYaw.North);
+            Run();
+            game.OpenWild!.Put(map, zone, zone.Slots[0], 20, there, OpenYaw.North);
+            var one = game.OpenWild.All.Single(w => w.Species == "Mightyena");
+            for (int f = 0; f < 60 && one.Mood != OpenWildMood.Charging; f++) Run();
+            Assert.Equal(OpenWildMood.Charging, one.Mood);
+            game.UseFieldItem(ItemDatabase.Get("Old Rod")!);
+            Assert.NotNull(game.Fishing);
+            long from = one.Pos.GroundDistanceSquared(bank);
+            for (int f = 0; f < 60 * 12 && (game.Fishing != null || game.State is GameState.Dialogue); f++)
+                Run(game.State == GameState.Dialogue && f % 4 == 0 ? ActionFrame.None.Next(GameAction.Confirm) : null);
+            Assert.Null(game.Fishing);
+            Assert.Equal(GameState.Overworld, game.State);
+            // It went about its zone meanwhile and came no nearer than that, and takes no notice for a moment
+            Assert.NotEqual(OpenWildMood.Charging, one.Mood);
+            Assert.True(one.Pos.GroundDistanceSquared(bank) > from / 9);
+            Assert.True(game.OpenWild.GraceLeft > 0);
+        });
+    }
 }

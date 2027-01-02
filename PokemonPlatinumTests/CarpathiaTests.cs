@@ -145,13 +145,15 @@ public partial class CarpathiaTests
         var map = Open.Value;
         // A marker only an effect is lit at (`effect <kind> at <marker>`, CP24's second sitting: the crescent over Miezilă's
         // head; the old forest's scene on Zugrava's wall) or the camera is sent to look at (the carved face at Porțile de
-        // Aramă) is a point in the air, never a place to stand; every other marker is walked to
+        // Aramă; the last of Pavel's reed towers, which is only flown to) is a point in the air, never a place to stand; every
+        // other marker is walked to
         var code = ScriptLibrary.Default.All.SelectMany(s => s.Code).ToList();
         var lit = code.Where(i => i.Op == Op.Effect && i.Other != "").Select(i => i.Other).ToHashSet();
-        lit.UnionWith(code.Where(i => i.Op == Op.LookAt && i.Name == "portile_face").Select(i => i.Name));
-        var named = code.Where(i => i.Op != Op.Effect && !(i.Op == Op.LookAt && i.Name == "portile_face")).SelectMany(i => new[] { i.Name, i.Other }).ToHashSet();
+        bool Sight(Instruction i) => i.Op == Op.LookAt && i.Name is "portile_face" or "bells_end";
+        lit.UnionWith(code.Where(Sight).Select(i => i.Name));
+        var named = code.Where(i => i.Op != Op.Effect && !Sight(i)).SelectMany(i => new[] { i.Name, i.Other }).ToHashSet();
         var effectOnly = lit.Where(m => !named.Contains(m)).ToHashSet();
-        Assert.Equal(new[] { "forest_scene", "miezila_crescent", "miezila_glimpse_crescent", "portile_face" }, effectOnly.Order());
+        Assert.Equal(new[] { "bells_end", "forest_scene", "miezila_crescent", "miezila_glimpse_crescent", "portile_face" }, effectOnly.Order());
         Assert.Empty(walk!.Unreached(map.Markers.Where(m => !effectOnly.Contains(m.Name))).Select(m => m.Name));
         foreach (var trigger in map.Triggers)
         {
@@ -161,7 +163,8 @@ public partial class CarpathiaTests
             Assert.True(ground != null, $"the trigger {trigger.Name} has no ground in it");
             Assert.True(walk.Reaches(OpenPos.FromMetres(at.MetresX, ground!.Value.Y, at.MetresZ)), $"the trigger {trigger.Name} can't be come to");
         }
-        foreach (var person in map.People)
+        // (Pavel is on that last tower only while the glide is flown, FLAG_CARPATHIA_STUFARU_WATCHES, and comes down with the player)
+        foreach (var person in map.People.Where(p => p.Key != "stufaru_tower"))
             Assert.True(walk.Reaches(person.Home), $"{person.Key} stands where nobody can come");
         // The hill farm's yard is come to up its track; the hills at the region's present edges never are: the west woods'
         // rise, the hills before the gorge and west of Route 1, the narrows' bend and the far bank's bluffs over the Red

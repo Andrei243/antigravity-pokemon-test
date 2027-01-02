@@ -1150,8 +1150,7 @@ public sealed partial class HeadlessScriptHost : IScriptHost
             {
                 var show = Models.StageShow.StageShowDatabase.All[0];
                 StageShow.Record(show.Id, 30, StagePlace == 1);
-                var gift = Models.StageShow.ShowFans.GiftAfter(StageShow.Played, 30);
-                StageShow.Owe(gift.Fan, gift.Prop);
+                Models.StageShow.ShowFans.Wait(StageShow, 30);
             }
         }
         if (screen == ScriptScreen.TradeBoard) Answer = BoardChoice;

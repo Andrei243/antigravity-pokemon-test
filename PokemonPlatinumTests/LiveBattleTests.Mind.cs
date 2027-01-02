@@ -178,6 +178,18 @@ public partial class LiveBattleTests
         hurt.CurrentHP = hurt.MaxHP / 6;
         Assert.Contains("Recover", Tells(Live(Modern("Dusknoir", 80), hurt, mind: new LiveMind(), rolls: new BattleRandom(3)), 6));
 
+        // ...itself, never the Pokémon across from it: a Heal Pulse is for somebody else (found 2027-01-02)
+        foreach (string pulse in new[] { "Heal Pulse", "Floral Healing" })
+        {
+            var gives = Modern("Slowbro", 60, pulse, "Confusion");
+            gives.CurrentHP = gives.MaxHP / 4;
+            var across = Modern("Snorlax", 80);
+            across.CurrentHP = across.MaxHP / 2;
+            told = Tells(Live(across, gives, mind: new LiveMind(), rolls: new BattleRandom(3)), 12);
+            Assert.NotEmpty(told);
+            Assert.DoesNotContain(pulse, told);
+        }
+
         // With nothing else to its name it uses that: a battle goes on, as a wild Pokémon's of turns does
         Assert.NotEmpty(Tells(Live(Modern("Dusknoir", 80), Modern("Snorlax", 40, "Body Slam"), mind: new LiveMind(), rolls: new BattleRandom(3)), 10));
     }

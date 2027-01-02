@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using PokemonPlatinumEngine.Audio;
 using PokemonPlatinumEngine.Battle;
 using PokemonPlatinumEngine.Core;
@@ -691,6 +692,9 @@ public interface IScriptHost
 
     /// <summary>Every Pokémon in the PC's boxes, box by box and place by place (the lottery's draw reads them).</summary>
     IEnumerable<Pokemon> Boxed { get; }
+
+    /// <summary>Whether the player has a Pokémon of a species, wherever it is kept; never an Egg, which nobody can tell yet.</summary>
+    bool Owns(string species) => Party.Members.Concat(Boxed).Any(p => !p.IsEgg && p.Species.Name == species);
 
     // ------------------------------------------------------------------ the television (plan 08 · P8)
 

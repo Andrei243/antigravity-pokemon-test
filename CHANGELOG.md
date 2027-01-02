@@ -4,6 +4,27 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- A Pokémon you catch keeps where, when and at what level you met it. Its summary had said it was met somewhere unknown, whatever you caught and wherever. (What you caught before can't be told any more.)
+- Unova's eight Gym Leaders give you the TM they speak of: Cheren's is Work Up, Roxie's Venoshock, Burgh's Struggle Bug, Elesa's Volt Switch, Clay's Bulldoze, Skyla's Acrobatics, Drayden's Dragon Tail and Marlon's Scald.
+- Three people of Sinnoh give what they had only talked of: the Ace Trainer north on Route 204 the TM for Captivate, the woman outside Eterna Forest an Accessory, and Pastoria City's Parasol Lady a starter's mask.
+- Kitakami's tale, Blueberry Academy and everything after them go on in a run that can't catch Ogerpon. Beat it, and it goes out into its valley.
+- There's a way up out of Area Zero: once everybody is home, the machine in the Zero Lab takes you to the Zero Gate.
+- Riding over the sea, you stay on your mount when a Repel wears off, an Egg hatches or a Trainer calls from the shore.
+- Galar's bike no longer carries you over other regions' water, nor Carpathia's wing over other regions' skies; and Carpathia's pony keeps its feet on the ground.
+- In the Isle of Armor, Mustard has another Kubfu for you if yours is gone before the towers, and a randomised game gives you a Kubfu there and not something else.
+- In a game of one type, Galar's three birds and the King of the Crown Tundra can be caught by the types they have there, and leave for good only when they can't be.
+- The Crown Tundra's sealed temples open for games that can never bring what their doors ask for, and the king's steed is in your Pokédex.
+- Kanto's and Johto's Togepi Eggs can both be had, and the Snorlax you woke on Kanto's Route 12 stays gone after a walk through Johto's.
+- Battles in real time: a Mega's end no longer wakes its old ability again, Future Sight at full force hits harder for what it costs, a Pokémon knocked out of the air by Smack Down loses its strike, Eerie Spell costs time and not PP, and a hurt foe no longer heals your Pokémon.
+- Thousand Arrows reaches a Pokémon that has flown up.
+- On a fast screen, no press of the jump or the wing is lost.
+- Nothing wild walks up to you while your rod is out, and Honey isn't used up in the open regions, where there is nothing for it to draw out.
+- A rematch with Blueberry's four League members pays the sixty points they say it does.
+- The Max Lair tells you, before it asks, that one of your catches may come home with you and that whoever you pass by goes back down.
+- The fans of Nimbasa's Musical Theater keep the gift they brought you until you come for it.
+- Mochi's night stays night when you save and come back.
+- A few walls, lamps and a bench of the open regions that hung in the air stand on the ground.
+- Doina's and Ilie's phones ring out once they are gone, and Costel speaks for himself.
 - Carpathia's Route 10 is open: a mountain pass from Cetatea Corbului's hamlet down to the capital, past a sheepfold, through beech woods and the castle's old toll gate, and by a meadow of plum trees. There are four trainers, and six Pokémon that lived nowhere in the wild before, a bison calf and a walking turret among them. From the capital's side a warden keeps it until the professors have sent you on.
 - Trees in the open regions are no longer all alike: Paldea has stone pines, silver olives, cypresses and spreading oaks, Galar birches and copper beeches, Carpathia birch woods and plum trees in blossom, Kitakami scarlet maples and golden ginkgos. Palms stand on the beaches, and pines in the mountains are laden with snow.
 - The deserts, beaches and snowfields of the open regions are full of things to look at: cacti in flower, dry shrubs, red rocks and old bones; shells, starfish and driftwood where the sea left them; little snowy firs and bushes with red berries. Fields of wild flowers colour the meadows into the distance.
