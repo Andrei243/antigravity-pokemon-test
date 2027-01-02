@@ -8,7 +8,7 @@ using Raylib_cs;
 namespace OpenWorldBake;
 
 /// <summary>
-/// <c>battles [folder ...] [--places n] [--seed n] [--sun] [--out dir]</c> (plan 50 · IP1): asks
+/// <c>battles [folder ...] [--places n] [--seed n] [--sun] [--two|--horde] [--out dir]</c> (plan 50 · IP1): asks
 /// <see cref="BattleGround"/> for the ground of ten thousand battles in each open map (or those of the folders named),
 /// where battles begin: in the zones' grass, anywhere else that is walked, on the water, and before every trainer who
 /// stands there. It prints how many stand where the two met, turned or slid, how many have no place, and what was
@@ -21,6 +21,13 @@ public static class BattleSurvey
     public const double MostFailing = 1 / 50.0;
 
     enum Where { Zone, Walked, Water, Trainer }
+
+    private static (int Own, int Foe) several = (1, 1);
+
+    private static BattleAsk Of(BattleAsk ask) => several == (1, 1) ? ask : ask with
+    {
+        OwnRow = Enumerable.Repeat(ask.OwnMetres, several.Own).ToArray(), FoeRow = Enumerable.Repeat(ask.FoeMetres, several.Foe).ToArray()
+    };
 
     sealed record Meeting(Where Where, string Name, BattleAsk Ask);
 
@@ -43,6 +50,9 @@ public static class BattleSurvey
                 case "--places": places = int.Parse(args[++i], CultureInfo.InvariantCulture); break;
                 case "--seed": seed = uint.Parse(args[++i], CultureInfo.InvariantCulture); break;
                 case "--sun": sun = true; break;
+                // (plan 50 · IP12: the same meetings of two on each side, or of one against five)
+                case "--two": several = (2, 2); break;
+                case "--horde": several = (1, 5); break;
                 case "--out": dir = args[++i]; break;
                 default:
                     if (args[i].StartsWith("--")) { Console.Error.WriteLine($"unknown argument {args[i]}"); return 2; }
@@ -188,7 +198,7 @@ public static class BattleSurvey
             var m = meetings[n];
             int z = (int)Math.Floor(m.Ask.Player.Z / (double)side);
             if (z != row) { map.Land!.Forget(); row = z; }
-            var ask = m.Ask with { Sun = light };
+            var ask = Of(m.Ask) with { Sun = light };
             var search = BattleGround.Find(map, ask);
             // One in a hundred is asked twice: the same answer, or it is no function
             if (n % 100 == 0 && BattleGround.Find(map, ask).Place?.ToString() != search.Place?.ToString()) unlike++;

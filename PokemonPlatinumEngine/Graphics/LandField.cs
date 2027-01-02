@@ -43,14 +43,17 @@ internal static class LandField
     private static Vector3 Out(float a) => new(MathF.Cos(a), 0f, MathF.Sin(a));
 
     /// <summary>Everything that lies there or is going, for the two sides as they stand.</summary>
-    public static void Emit(FieldLook look, float time, in LandStanding own, in LandStanding foe, FxList fx)
+    /// <param name="at">Where each place of several stands (plan 50 · IP12); null where a side is its one place.</param>
+    public static void Emit(FieldLook look, float time, in LandStanding own, in LandStanding foe, FxList fx, Func<Place, LandStanding?>? at = null)
     {
         if (!look.Any) return;
         foreach (var side in stackalloc[] { BattleSide.Player, BattleSide.Enemy })
         {
             var me = side == BattleSide.Player ? own : foe;
             foreach (var kind in SideKinds) Side(kind, look.Of(side, kind), time, me, BattleActor.Toward(side), fx);
-            foreach (var kind in PlaceKinds) Waits(kind, look.Of(new Place(side, 0), kind), time, me, fx);
+            for (int slot = 0; slot < (at == null ? 1 : BattleAnimator.MostSlots); slot++)
+                if ((at == null ? me : at(new Place(side, slot))) is { } stands)
+                    foreach (var kind in PlaceKinds) Waits(kind, look.Of(new Place(side, slot), kind), time, stands, fx);
         }
         foreach (var kind in FieldKinds) Field(kind, look.Of(kind), time, own, foe, fx);
     }
