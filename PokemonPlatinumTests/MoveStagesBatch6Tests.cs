@@ -98,11 +98,14 @@ public class MoveStagesBatch6Tests
         {
             var what = MoveStaging.StageOf(move)!.Flies!;
             var p = Played(move, blows: what.Count == 0 ? 2 : 1);
-            var foe = p.Places.Body(BattleSide.Enemy, 0);
-            Assert.InRange(Solids(p, p.Act.Blow - 0.01f).Min(s => Vector3.Distance(s.At, foe)), 0f, 1.5f);
+            // (on the land, where the things that fly are: a place is the stage's own)
+            var foe = p.Frame.World(p.Places.Body(BattleSide.Enemy, 0));
+            float off = Solids(p, p.Act.Blow - 0.01f).Min(s => Vector3.Distance(s.At, foe));
+            Assert.True(off < 1.5f, $"{move}: {off} m off its foe as its blow lands; {string.Join("; ", Solids(p, p.Act.Blow - 0.01f).Take(3))} foe {foe}");
             Assert.True(Solids(p, p.Act.Blow - 0.3f).All(s => Vector3.Distance(s.At, foe) > 2f), move);
             if (what.Count == 0) Assert.Equal(2, new[] { p.Act.Blow - 0.1f }.SelectMany(t => Solids(p, t)).Count());
-            Assert.Empty(Solids(p, p.Act.LastBlow + 0.7f));
+            // (each of a counted volley strikes 0.035 s after the one before it, and is gone by its own strike: Barb Barrage has nine)
+            Assert.Empty(Solids(p, p.Act.LastBlow + 0.035f * Math.Max(0, what.Count - 1) + 0.7f));
         }
     }
 

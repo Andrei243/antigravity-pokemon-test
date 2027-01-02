@@ -15,7 +15,7 @@ public class GravityTests
 {
     private static readonly string[] Walled = { "DistortionWorldB1F", "DistortionWorldB2F", "DistortionWorldB3F", "DistortionWorldB4F", "DistortionWorldTurnbackCaveRoom" };
 
-    private static readonly Lazy<Dictionary<string, Map>> Maps = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh").BuildMaps().Where(m => Walled.Contains(m.Name)).ToDictionary(m => m.Name));
+    private static readonly Held<Dictionary<string, Map>> Maps = new(() => World.LoadAll().Single(w => w.Index.Region == "Sinnoh").BuildMaps().Where(m => Walled.Contains(m.Name)).ToDictionary(m => m.Name));
 
     public static IEnumerable<object[]> Every => Walled.Select(w => new object[] { w });
 

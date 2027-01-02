@@ -254,6 +254,8 @@ public class PokemonTests
             && !mapName.Contains("_BattleTent")
             // (and Black 2's hidden grotto, left by reading its tunnel mouth, plan 22 · U11)
             && mapName != "HiddenGrotto"
+            // (and the corner of the Distortion World behind Turnback Cave's portal, come to and left by it: its one platform is a wall walked along since 2027-01-02)
+            && mapName != "DistortionWorldTurnbackCaveRoom"
             // (and the Nature Preserve, flown to and from by the pilots' scripts, plan 22 · U10, part h)
             && mapName != "NaturePreserve"
             // (and the pasture, come to from a PC and left by its gate's script, plan 35 · BN5)
