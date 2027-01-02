@@ -653,6 +653,8 @@ public class Map
         if (named is BattleArena.Gym or BattleArena.League) return named.Value;
         // On the sea floor a battle is fought on the sea floor's own stage whatever the seabed is (plan 21 · H5)
         if (IsUnderwater) return named ?? BattleArena.Underwater;
+        // and in the Distortion World among its islands
+        if (IsVoid) return named ?? BattleArena.Distortion;
         if (InBounds(x, y))
         {
             switch (GetGroundTile(x, y))
@@ -661,8 +663,6 @@ public class Map
                 case TileType.Sand: return BattleArena.Sand;
                 case TileType.Snow: return BattleArena.Snow;
                 case TileType.CaveFloor: return BattleArena.Cave;
-                // The Distortion World's own stage comes with its battles (plan 02 · S13); a cave's stands in
-                case TileType.DistortionGround or TileType.DistortionSlab: return BattleArena.Cave;
                 // A city's or a town's paving, where the area's header names a city's background and its overlay no
                 // stage of its own, is a street (plan 22, wave 48: Nimbasa's plaza had been a meadow)
                 case TileType.Paving or TileType.Stairs when named == null && AreaAt(x, y)?.BattleBackground == "City": return BattleArena.City;

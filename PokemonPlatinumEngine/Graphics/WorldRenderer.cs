@@ -694,6 +694,8 @@ public sealed partial class WorldRenderer
         // (the Hall of Origin stands in one light whatever the hour)
         if (summit is { Look: SummitLook.Origin }) rig = SummitSky.Lit(ArtLook.FieldRig(10f, map), summit.Look);
         else if (summit != null) rig = SummitSky.Stormed(rig, summit.Look, StormOver(map, summit));
+        // The light in the Distortion World's cracks swells and sinks, slowly
+        if (map.IsVoid && !Core.Accessibility.ReduceMotion) rig = rig with { LampGlow = rig.LampGlow * (0.82f + 0.18f * MathF.Sin((float)(Life.Now % 3600.0) * 0.9f)) };
         // A season's light (Unova's, plan 22 · U3), in the open alone; every other region's map has none
         if (!indoors && !map.IsCave && !map.IsVoid) rig = ArtLook.Seasoned(rig, SeasonOf(map));
         // A photo's filter, last of all (plan 12 · Q16)
@@ -897,11 +899,14 @@ public sealed partial class WorldRenderer
 
         // 2. The scene itself, sampling the shadow map
         float near = indoors ? 1f : 10f, far = indoors ? 100f : 140f;
-        // (under a summit's floor and past its edges lies the sea of clouds, painted into a picture of its own first)
+        // (under a summit's floor and past its edges lies the sea of clouds, painted into a picture of its own first; so is the
+        // Distortion World's whirl)
         if (summit != null) PaintCloudSea(map, summit, camera, hour);
+        if (map.IsVoid) PrepareVoid(map, camera);
         context.BeginScene();
         Raylib.ClearBackground(rig.Background);
         if (summit != null) DrawCloudSea();
+        if (map.IsVoid) DrawVoid(map);
         // (its horizon at the camera's own: the sky's three stops come down to 46 in a hundred of what they are given)
         if (roof) SkyPainter.Draw((float)Life.Now, context.PartWidth, (int)(context.PartHeight * OpenWorld.OpenMonumentArt.RoofHorizon / 0.46f), rig.Sky);
         Rlgl.SetClipPlanes(near, far);
@@ -948,6 +953,7 @@ public sealed partial class WorldRenderer
         DrawLife(map, camera, rig, upright: true);
         DrawTravel(map, camera, rig, flat: false);
         DrawWild(map, camera, rig, flat: false);
+        DrawVoidPieces(map, camera, rig, px, pz);
         DrawShapedLight(map, camera, px, pz);
         DrawShows(map, camera, px, pz);
         DrawAloft(map, camera, rig);

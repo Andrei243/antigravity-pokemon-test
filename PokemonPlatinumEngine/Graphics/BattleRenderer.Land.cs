@@ -202,7 +202,7 @@ public sealed partial class BattleRenderer
             LandLeaves(on, v, s);
             // The effects go by where the body is, not by where it stands when it does nothing
             var body = landBodies[side] = on.Actor.Of(s, anim.Time);
-            for (int slot = 0; slot < BattleAnimator.MostSlots; slot++) places.Set(s, slot, body.Hidden ? frame.Feet(s) : body.Feet, height, half);
+            for (int slot = 0; slot < BattleAnimator.MostSlots; slot++) places.Set(s, slot, body.Hidden ? frame.Feet(s) : on.Actor.Rooted(s, anim.Time, body.Feet), height, half);
         }
         places.Fuller = MathF.Min(3f, 1f + 0.16f * frame.Length);
 

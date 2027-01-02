@@ -209,7 +209,9 @@ public enum BattleArena
     /// Mt. Coronet's summit (style guide, "Spear Pillar"): the temple's broken floor over a sea of clouds, its columns and
     /// its gate, in the colours of whichever of the four summits it is. The four overlays name it.
     /// </summary>
-    Summit
+    Summit,
+    /// <summary>The Distortion World: islands of basalt hung in the void, a light of their own.</summary>
+    Distortion
 }
 
 /// <summary>How a town's houses are built (style guide, "Buildings"); public buildings look the same everywhere.</summary>

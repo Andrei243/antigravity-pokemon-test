@@ -88,10 +88,11 @@ internal readonly record struct WaveTint(Vector3 Deep, Vector3 Lift, Vector3 Foa
         Water = new(new(28, 104, 176), new(60, 90, 60), new(240, 250, 255)),
         Mud = new(new(96, 70, 44), new(50, 38, 24), new(206, 186, 152)),
         Sludge = new(new(84, 34, 112), new(66, 40, 62), new(214, 160, 232)),
+        Sand = new(new(176, 140, 84), new(50, 44, 30), new(240, 222, 176)),
         // (out of the deepest sea: hardly blue at all, and little foam on it, IP8)
         Abyss = new(new(10, 22, 52), new(22, 44, 74), new(126, 164, 196));
 
     public Raylib_cs.Color Spray => new((int)Foam.X, (int)Foam.Y, (int)Foam.Z, 255);
 
-    public static WaveTint Of(BodyAct act) => act.Move == "Abyssal Current" ? Abyss : act.Type == PokemonType.Poison ? Sludge : act.Type == PokemonType.Ground || act.Move == "Muddy Water" ? Mud : Water;
+    public static WaveTint Of(BodyAct act) => act.Move == "Abyssal Current" ? Abyss : act.Type == PokemonType.Poison ? Sludge : act.Move == "Thousand Waves" ? Sand : act.Type == PokemonType.Ground || act.Move == "Muddy Water" ? Mud : Water;
 }

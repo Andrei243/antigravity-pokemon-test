@@ -441,7 +441,7 @@ public partial class GameEngine
             BattleArena.Snow => Battle.Sim.BattleTerrain.Snow,
             BattleArena.Sand => Battle.Sim.BattleTerrain.Sand,
             BattleArena.Indoors or BattleArena.Gym or BattleArena.City => Battle.Sim.BattleTerrain.Building,
-            BattleArena.League => Battle.Sim.BattleTerrain.Special,
+            BattleArena.League or BattleArena.Distortion => Battle.Sim.BattleTerrain.Special,
             _ => Battle.Sim.BattleTerrain.Plain
         };
     }

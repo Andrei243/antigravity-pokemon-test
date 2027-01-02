@@ -45,6 +45,9 @@ internal readonly record struct StageLight(Vector3 Color, float Amount, float Gr
         return new StageLight(color, total, Math.Max(under.Grey, over.Grey));
     }
 
+    /// <summary>What is laid over a sky that is painted by a program of its own, for the same wash.</summary>
+    public Color Veil => new((int)(Math.Clamp(Color.X, 0f, 1f) * 255f), (int)(Math.Clamp(Color.Y, 0f, 1f) * 255f), (int)(Math.Clamp(Color.Z, 0f, 1f) * 255f), (int)(Math.Clamp(Amount, 0f, 1f) * 255f));
+
     /// <summary>A colour of the stage as this light shows it (the shader's own sum: grey first, then the wash).</summary>
     public Vector3 Apply(Vector3 c)
     {

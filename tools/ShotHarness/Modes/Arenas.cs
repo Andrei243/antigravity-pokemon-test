@@ -60,6 +60,8 @@ partial class Harness
         Arena("a47_summit_time", BattleArena.Summit, summit: "SpearPillarDialga");
         Arena("a48_summit_space", BattleArena.Summit, summit: "SpearPillarPalkia");
         Arena("a49_origin", BattleArena.Summit, summit: "HallOfOrigin");
+        // The Distortion World's, whose light ignores the clock
+        Arena("a50_distortion", BattleArena.Distortion);
         engine.Settings.TimeOfDay = TimeOfDay.Day;
         engine.ApplySettings(window: false);
     }

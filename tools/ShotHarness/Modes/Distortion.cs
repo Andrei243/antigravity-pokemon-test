@@ -18,7 +18,33 @@ partial class Harness
         };
         foreach (var (name, map, x, y, facing) in distorted)
         {
+            // DISTORTION_TIMES=1: what the void and all that floats in it cost, ten frames with and ten without by turns
+            if (Environment.GetEnvironmentVariable("DISTORTION_TIMES") == "1")
+            {
+                At(map, x, y, facing); Frames(60);
+                var spent = new[] { new List<double>(), new List<double>() };
+                for (int i = 0; i < 400; i++)
+                {
+                    int with = i / 10 % 2;
+                    game.World.NoVoidLife = with == 0;
+                    var watch = System.Diagnostics.Stopwatch.StartNew();
+                    Frames(1);
+                    if (i % 10 > 0) spent[with].Add(watch.Elapsed.TotalMilliseconds);
+                }
+                game.World.NoVoidLife = false;
+                foreach (var list in spent) list.Sort();
+                double Share(int with, double at) => spent[with][(int)(spent[with].Count * at)];
+                Console.WriteLine($"  {name}: floor {Share(0, 0.1):F2} without, {Share(1, 0.1):F2} with; median {Share(0, 0.5):F2} without, {Share(1, 0.5):F2} with ms; {game.World.VoidPiecesNow.Count} pieces");
+                continue;
+            }
             At(map, x, y, facing); Frames(2); Shot(name);
+        }
+        // The shadow on its way through the void, twice, and the same place a moment on
+        foreach (var (name, map, x, y) in new[] { ("whs_shadow_1f", "DistortionWorld1F", 20, 42), ("whs_shadow_b2f", "DistortionWorldB2F", 34, 38) })
+        {
+            At(map, x, y, Direction.Down);
+            double wait = (Distortion.ShadowEvery - (game.World.Life.Now + 31.0) % Distortion.ShadowEvery) + Distortion.ShadowFor * 0.45;
+            Skip((float)wait); Shot(name); Skip(2f); Shot(name + "_on");
         }
         engine.Settings.TimeOfDay = TimeOfDay.Night;
         engine.ApplySettings(window: false);
