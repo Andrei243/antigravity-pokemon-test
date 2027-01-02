@@ -26,6 +26,7 @@ public sealed partial class WorldRenderer
     // What has come through over the whole temple in the story's scene (time, space, the shadow), eased in as they stand there; the
     // picture's alone: it asks the map who is on it and nothing else
     private (Map? Map, double At, Vector3 Is) storm;
+    private readonly List<(int X, int Y, float Open)> riftsLit = new();
 
     private Vector3 StormOver(Map map, Summit plan)
     {
@@ -294,17 +295,27 @@ public sealed partial class WorldRenderer
             Put(cx, hung, cz + 0.03f, SummitArt.Crystal(left ? hueWest : hueEast, turn), Dimmed(Color.White, 0.7f + 0.3f * lit));
             Put(cx, hung - 9f * texel * vs, cz + 0.05f, SummitArt.Soft, Faint(glowing, 0.02f + 0.38f * dim + (0.03f + 0.3f * dim) * beat), adds: true);
         }
+        // A rift a scene opens here is the summit's own, torn up into the sky, and not the field's small one
+        riftsLit.Clear();
+        Life.RiftsLit(riftsLit);
+        void Torn(float rx, float rz, bool space, float come)
+        {
+            var hue = plan.Look == SummitLook.Torn ? SummitFloor.TornGlow : space ? SummitFloor.SpaceGlow : SummitFloor.TimeGlow;
+            Put(rx, top + 0.1f, rz, SummitArt.Rift((int)(Life.Now * 8.0 + (space ? 3 : 0)) % SummitArt.RiftFrames), Faint(Mixed(hue, Color.White, 0.35f), come), size: 1.3f);
+            Put(rx, top + 1.6f, rz + 0.6f, SummitArt.Soft, Faint(hue, come * (0.13f + 0.05f * Sway(0f, 1.6f, 1f))), adds: true, size: 4.4f);
+        }
         // Behind each of the two Cyrus calls stands the rift it came through
         if (storm.Is is { X: > 0f } or { Y: > 0f })
             foreach (var npc in map.NPCs)
                 if (npc is { IsPokemon: true, Species: { } who } && Summit.IsLord(who) && !who.StartsWith("Giratina", StringComparison.Ordinal))
                 {
                     bool space = who.StartsWith("Palkia", StringComparison.Ordinal);
-                    float come = space ? storm.Is.Y : storm.Is.X, rx = npc.DrawX + 0.5f, rz = npc.DrawY + 0.5f - 0.3f;
-                    var hue = space ? SummitFloor.SpaceGlow : SummitFloor.TimeGlow;
-                    Put(rx, top + 0.1f, rz, SummitArt.Rift((int)(Life.Now * 8.0 + (space ? 3 : 0)) % SummitArt.RiftFrames), Faint(Mixed(hue, Color.White, 0.35f), come), size: 1.3f);
-                    Put(rx, top + 1.6f, rz + 0.6f, SummitArt.Soft, Faint(hue, come * (0.13f + 0.05f * Sway(0f, 1.6f, 1f))), adds: true, size: 4.4f);
+                    float come = space ? storm.Is.Y : storm.Is.X;
+                    for (int i = riftsLit.Count - 1; i >= 0; i--)
+                        if (riftsLit[i].X == npc.GridX && riftsLit[i].Y == npc.GridY) { come = MathF.Max(come, riftsLit[i].Open); riftsLit.RemoveAt(i); }
+                    Torn(npc.DrawX + 0.5f, npc.DrawY + 0.5f - 0.3f, space, come);
                 }
+        foreach (var rift in riftsLit) Torn(rift.X + 0.5f, rift.Y + 0.5f - 0.3f, rift.X + 0.5f > Summit.AxisX, rift.Open);
         // Two lights that chase one another about the wheel, time's and space's, each drawing a tail; while the temple stands whole
         if (plan.Look != SummitLook.Torn && still > 0f)
             for (int k = 0; k < 2; k++)

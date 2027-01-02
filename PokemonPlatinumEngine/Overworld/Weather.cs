@@ -44,7 +44,7 @@ public static class Weathers
         "Raining" or "Rain" or "Route212South" => FieldWeather.Rain,
         "HeavyRain" => FieldWeather.HeavyRain,
         "Thunderstorm" => FieldWeather.Thunderstorm,
-        "Snowing" or "SnowpointCity" => FieldWeather.Snow,
+        "Snowing" or "Snow" or "SnowpointCity" => FieldWeather.Snow,
         "HeavySnow" or "Route216" or "AcuityLakefront" => FieldWeather.HeavySnow,
         "Blizzard" => FieldWeather.Blizzard,
         "Hailing" => FieldWeather.Hail,

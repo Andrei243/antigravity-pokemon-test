@@ -728,7 +728,7 @@ public sealed partial class WorldRenderer
         // The rig's own moves: where it has been sent, its lens, the bars and the field's pace (plan 09 · L4)
         Camera.Advance(step);
         var look = Camera.Look(new Vector2(px, pz));
-        if (summit != null) look.Y -= SummitSky.Ahead(look.Y, summit.Look);
+        if (summit != null) look.Y -= SummitSky.Ahead(look.Y, summit.Look) + SummitSky.LooksUp(StormOver(map, summit));
         var camera = BuildCamera(map, roomFrame, look.X, look.Y, easedGround);
         // A held lens's step (a mythical Pokémon's way in, plan 09 · L14) moves the camera and what it looks at
         // together, in whole texels, in a room as in the open
@@ -1985,7 +1985,7 @@ public sealed partial class WorldRenderer
             // Butterflies and fireflies in a village's air (plan 23 · Z17, life)
             if (airAround is { } air) Life.AirQuads(map, air.X, air.Z, air.Hour, weather, (x, z) => Relief.At(map, x, z), lifeUpright);
             sceneQuads.Clear();
-            Life.SceneQuads(sceneQuads);
+            Life.SceneQuads(sceneQuads, rifts: !Summit.Is(map));
         }
         var quads = upright ? lifeUpright : lifeFlat;
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map);

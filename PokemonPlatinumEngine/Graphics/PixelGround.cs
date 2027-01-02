@@ -183,6 +183,25 @@ internal static class PixelGround
             waterMask = null;
             return SummitFloor.Bake(map, summit, window, 0);
         }
+        // Snow country is drawn as winter is (style guide, "Livelier land", "Snow country"); a chunk its edge goes through is
+        // baked both ways, and each texel is of the one or the other
+        if (season == null && worldSeeds && SnowCountry.In(map, window) is var lying && lying != SnowCountry.Share.None)
+        {
+            if (lying == SnowCountry.Share.All) return BakeIn(map, window, pad, worldSeeds, Core.Season.Winter, out waterMask);
+            var open = BakeIn(map, window, pad, worldSeeds, null, out waterMask);
+            var white = BakeIn(map, window, pad, worldSeeds, Core.Season.Winter, out _);
+            System.Threading.Tasks.Parallel.For(0, open.Height, y =>
+            {
+                for (int x = 0; x < open.Width; x++)
+                    if (!SameColor(open.Get(x, y), white.Get(x, y)) && SnowCountry.At(map, window.X + (x + 0.5f) / T, window.Y + (y + 0.5f) / T)) open.SetRaw(x, y, white.Get(x, y));
+            });
+            return open;
+        }
+        return BakeIn(map, window, pad, worldSeeds, season, out waterMask);
+    }
+
+    private static PixelCanvas BakeIn(Map map, TileWindow window, int pad, bool worldSeeds, Core.Season? season, out PixelCanvas? waterMask)
+    {
         // A region's own land (style guide, "Livelier land", "A region's own land"): its green, its tracks, its earth and its stone
         var land = Lands.Of(map);
         var palette = Lands.GreenOf(map, season);
@@ -320,8 +339,9 @@ internal static class PixelGround
                 if (Kinds[k].Type is TileType.Sand or TileType.Dirt or TileType.Snow or TileType.Marsh or TileType.Puddle) Wander(kindMasks[k], w, h, seedX, seedY, 877);
         }
         // Turf on the tops of rock nobody walks on
-        var turf = open && !palette.Snow && kindMasks[KindOf(TileType.Rock)] != null
-            ? Mask(tw, th, (x, y) => Crags.IsTop(map, x + originX, y + originY) && Crags.Grows(map.AreaAt(x + originX, y + originY)), blur: 7) : null;
+        // (and the snow that lies there in winter)
+        var turf = open && kindMasks[KindOf(TileType.Rock)] != null
+            ? Mask(tw, th, (x, y) => Crags.IsTop(map, x + originX, y + originY) && (palette.Snow ? Crags.Holds(map.AreaAt(x + originX, y + originY)) : Crags.Grows(map.AreaAt(x + originX, y + originY))), blur: palette.Snow ? 4 : 7) : null;
 
         // Moss grows on rock in the open, near what is green (style guide, "Livelier land"): not in a cave, nor where
         // snow lies or a place's air is ash, heat or frost
@@ -400,7 +420,12 @@ internal static class PixelGround
                     {
                         float lies = pool.At(gx / 2.6f, gy / 2.6f) + (SoftCanvas.Noise(gx * 2.6f, gy * 2.6f, 881) - 0.5f) * 0.18f
                             + (GroundBaker.Rand01((x + seedX * T) / 2, (y + seedY * T) / 2, 883) - 0.5f) * 0.022f - (1f - MathF.Min(1f, turf[i])) * 0.5f;
-                        if (lies > 0.57f) col = lies > 0.7f ? palette.GrassLight : lies > 0.592f ? PixelCanvas.Mix(palette.Grass, palette.Forest, 0.18f) : PixelCanvas.Mix(palette.Forest, col, 0.4f);
+                        if (palette.Snow)
+                        {
+                            lies += 0.21f;
+                            if (lies > 0.57f) col = lies < 0.585f ? SnowCountry.Edge : lies < 0.606f ? SnowCountry.Shade : lawn.At(gx / 3.5f, gy / 3.5f) > 0.56f ? SnowCountry.Lit : SnowCountry.Lies;
+                        }
+                        else if (lies > 0.57f) col = lies > 0.7f ? palette.GrassLight : lies > 0.592f ? PixelCanvas.Mix(palette.Grass, palette.Forest, 0.18f) : PixelCanvas.Mix(palette.Forest, col, 0.4f);
                     }
                     if (Kinds[k].Type == TileType.Rock && green != null && green[i] > 0.02f)
                     {
@@ -829,7 +854,9 @@ internal static class PixelGround
         Color rockLight = Lands.Stone(land, new(214, 206, 192, 255)), rockLit = Lands.Stone(land, new(194, 185, 170, 255)), rockShade = Lands.Stone(land, new(116, 108, 112, 255));
         Color lawnLight = new(168, 226, 128, 255), lawnLit = new(134, 206, 110, 255), lawnShade = new(72, 146, 82, 255);
         // (over a region's own green the brink is that green's)
-        if (land?.Green != null && ReferenceEquals(green0, land.Green)) (lawnLight, lawnLit, lawnShade) = (green0.Tufts[3], PixelCanvas.Light1(green0.GrassLight, 0.12f), green0.Tufts[0]);
+        // (and a brink under snow is snow's)
+        if (green0.Snow) (lawnLight, lawnLit, lawnShade) = (new(216, 228, 246, 255), new(204, 218, 241, 255), new(140, 160, 200, 255));
+        else if (land?.Green != null && ReferenceEquals(green0, land.Green)) (lawnLight, lawnLit, lawnShade) = (green0.Tufts[3], PixelCanvas.Light1(green0.GrassLight, 0.12f), green0.Tufts[0]);
         var foot = new Color(30, 60, 66, 255);
         for (int ty = 0; ty < th; ty++)
             for (int tx = 0; tx < tw; tx++)

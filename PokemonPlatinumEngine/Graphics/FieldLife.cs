@@ -621,10 +621,19 @@ internal sealed partial class FieldLife
     public void EndPassingEffects() => effects.RemoveAll(e => !double.IsPositiveInfinity(e.Ends));
 
     /// <summary>The effects' pieces now, in the world (<see cref="SceneFx.Quads(SceneEffect, float, float, float, int, Direction, Vector3, List{SceneQuad})"/>).</summary>
-    public void SceneQuads(List<SceneQuad> into)
+    /// <param name="rifts">Whether the rifts are among them: the summits of Mt. Coronet draw their own (<see cref="RiftsLit"/>).</param>
+    public void SceneQuads(List<SceneQuad> into, bool rifts = true)
     {
         foreach (var e in effects)
-            if (e.Marker == null) SceneFx.Quads(e.Kind, (float)(Now - e.Born), e.Seconds, Until(e), e.Seed, e.Way, e.Foot, into);
+            if (e.Marker == null && (rifts || e.Kind != SceneEffect.Rift)) SceneFx.Quads(e.Kind, (float)(Now - e.Born), e.Seconds, Until(e), e.Seed, e.Way, e.Foot, into);
+    }
+
+    /// <summary>The rifts lit on tiles now and how far each has opened (0..1): half a second to open, and as long to close.</summary>
+    public void RiftsLit(List<(int X, int Y, float Open)> into)
+    {
+        foreach (var e in effects)
+            if (e.Marker == null && e.Kind == SceneEffect.Rift)
+                into.Add((e.X, e.Y, Math.Clamp(MathF.Min((float)(Now - e.Born), Until(e) - (float)(Now - e.Born)) / 0.5f, 0f, 1f)));
     }
 
     /// <summary>When an effect ends, counted from its birth: infinity while it is held.</summary>

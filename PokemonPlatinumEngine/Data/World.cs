@@ -521,7 +521,8 @@ public static class WorldMapBuilder
         {
             if (count.Broad > count.Pine) area.Trees ??= TreeStyle.Round;
             // Twinleaf Town has patches of snow and is not snow country; Snowpoint City is
-            area.Snowbound = count.Snow > count.Green;
+            // (and so are Mt. Coronet's open faces, whose snow is in patches and never stops falling)
+            area.Snowbound = count.Snow > count.Green || count.Snow > 0 && area.Weather is FieldWeather.Snow or FieldWeather.HeavySnow or FieldWeather.Blizzard;
         }
 
         // Where the world has no chunk at all there is forest too. Round the Battle Zone, where every chunk with trees

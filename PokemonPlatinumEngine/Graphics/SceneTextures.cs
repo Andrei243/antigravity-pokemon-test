@@ -28,16 +28,18 @@ internal static class SceneTextures
         _ = LeagueFace(LeagueArt.Stone.Slate); _ = LeagueFace(LeagueArt.Stone.Basalt); _ = LeagueFace(LeagueArt.Stone.Marble);
         _ = LeagueFace(LeagueArt.Stone.Sandstone); _ = RoomFace;
         _ = TimberFace; _ = CaveFace(CaveLook.Ruins); _ = CaveFace(CaveLook.Charred);
-        _ = LightPool; _ = LampGlow; _ = SoftGlow; _ = WindowLight; _ = CragFace; _ = CragHoldsIn(null); _ = CragThings; _ = HeightThings;
+        _ = LightPool; _ = LampGlow; _ = SoftGlow; _ = WindowLight; _ = CragFace; _ = CragHoldsIn(null); _ = CragThings; _ = HeightThings; _ = SnowFaceIn(null); _ = SnowThingsIn(null);
         // The kinds of cave (style guide, "Caves", "Kinds of cave"): a face and a sheet of what stands there to each
         foreach (var kind in Enum.GetValues<CaveKind>()) { _ = CaveRock(kind); _ = CaveHolds(kind); _ = CaveThings(kind); _ = CaveLedge(kind); }
         // Unova's seasons' plants (plan 22 · U3), and every region's own (Lands): small sheets, made once, so a chunk baked in any finds them
         var unova = Lands.OfRegion("Unova");
         foreach (var season in Enum.GetValues<Core.Season>()) Greens(SeasonPalette.For(season), unova);
+        // (and snow country's, which is drawn as winter is in any region)
+        Greens(SeasonPalette.Winter, null);
         foreach (var land in Lands.All)
         {
-            Greens(land.Green ?? SeasonPalette.Default, land);
-            _ = CragFaceIn(land); _ = CragHoldsIn(land); _ = CragThingsIn(land);
+            Greens(land.Green ?? SeasonPalette.Default, land); Greens(SeasonPalette.Winter, land);
+            _ = CragFaceIn(land); _ = CragHoldsIn(land); _ = CragThingsIn(land); _ = SnowFaceIn(land); _ = SnowThingsIn(land);
         }
         static void Greens(SeasonPalette green, Land? land)
         {
@@ -182,6 +184,10 @@ internal static class SceneTextures
     /// <summary>The face of a cliff in the open and what stands on its top and lies under trees (style guide, "Livelier land", "Crags and the edges of woods").</summary>
     public static Texture2D CragFace => CragFaceIn(null);
     public static Texture2D CragFaceIn(Land? land) => Get(land == null ? "crag_face" : "crag_face_" + land.Key, () => Lands.Recut(land, Crags.Face()), repeat: true);
+    /// <summary>A cliff's face and what stands on the crags in snow country (style guide, "Livelier land", "Snow country").</summary>
+    public static Texture2D SnowFaceIn(Land? land) => Get(land == null ? "snow_face" : "snow_face_" + land.Key, () => SnowCountry.Cap(Lands.Recut(land, Crags.Face())), repeat: true);
+    /// <inheritdoc cref="SnowFaceIn"/>
+    public static Texture2D SnowThingsIn(Land? land) => Get(land == null ? "snow_things" : "snow_things_" + land.Key, () => SnowCountry.Dust(Crags.Things(land)), repeat: false);
     /// <summary>What stands on the regions' heights (<see cref="Graphics.Heights"/>), a cell to a thing.</summary>
     public static Texture2D HeightThings => Get("height_things", Heights.Sheet, repeat: false);
     public static Texture2D CragThings => CragThingsIn(null);

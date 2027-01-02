@@ -149,6 +149,16 @@ internal static class SummitSky
         return 3.4f * t * t * (3f - 2f * t);
     }
 
+    /// <summary>
+    /// How much further north the camera looks while Dialga or Palkia stands at the altar, in tiles: as far as it may with Cyrus
+    /// still over the text box. Once Giratina has come it looks down again.
+    /// </summary>
+    public static float LooksUp(Vector3 storm)
+    {
+        float t = Math.Clamp(MathF.Max(storm.X, storm.Y) * (1f - storm.Z), 0f, 1f);
+        return 0.8f * t * t * (3f - 2f * t);
+    }
+
     /// <summary>How brightly the light in the carving burns at a place, at a moment: a glow that never goes out, and a wave of it that leaves the wheel's heart every nine seconds.</summary>
     public static float Pulse(float fromHeart, double now, SummitLook look)
     {

@@ -11,7 +11,7 @@ internal sealed partial class MapScene
     /// <summary>What stands on the open country's rock and lies on the lawn under the trees (style guide, "Livelier land", "Crags and the edges of woods").</summary>
     private void AddCrags(MeshBatches batches)
     {
-        var things = batches.For(SceneTextures.CragThingsIn(Land), MeshPass.Ground);
+        var bare = batches.For(SceneTextures.CragThingsIn(Land), MeshPass.Ground);
         bool winter = Season == Core.Season.Winter;
         // (nothing stands where a prop does)
         var taken = new HashSet<(int, int)>();
@@ -40,7 +40,9 @@ internal sealed partial class MapScene
                     }
                     continue;
                 }
-                if ((Crags.OnRock(Map, tx, ty, winter) ?? (winter || Map.AreaAt(tx, ty)?.Snowbound == true ? null : Crags.UnderTrees(Map, tx, ty))) is not { } it) continue;
+                bool snowed = winter || Lying(tx, ty);
+                var things = snowed ? batches.For(SceneTextures.SnowThingsIn(Land), MeshPass.Ground) : bare;
+                if ((Crags.OnRock(Map, tx, ty, snowed) ?? (snowed || Map.AreaAt(tx, ty)?.Snowbound == true ? null : Crags.UnderTrees(Map, tx, ty))) is not { } it) continue;
                 float u0 = (int)it.Thing / (float)Crags.Cells, u1 = ((int)it.Thing + 1) / (float)Crags.Cells, foot = Y(tx + 0.5f, ty + 0.5f), tall = Crags.CellTall / (float)Crags.Cell * VS;
                 if (it.Mirrored) (u0, u1) = (u1, u0);
                 things.Quad(new(it.X, foot, it.Z), new(it.X + 1f, foot, it.Z), new(it.X + 1f, foot + tall, it.Z), new(it.X, foot + tall, it.Z),
