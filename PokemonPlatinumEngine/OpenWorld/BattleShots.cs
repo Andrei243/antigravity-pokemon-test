@@ -251,10 +251,137 @@ public static class BattleShots
 
     private static OpenVec Over(Func<double, double, double> land, OpenVec eye, double by) => eye with { Y = Math.Max(eye.Y, land(eye.X, eye.Z) + by) };
 
+    // ------------------------------------------------------------------ several on a side (plan 50 · IP12)
+
+    /// <summary>The menu's shot of several: how far round from straight behind the player's own it stands and how steeply it looks down, radians.</summary>
+    public static readonly double[] ManyAsides = { 0.16, 0.34, 0.5, 0.0 }, ManyDowns = { 0.27, 0.36, 0.46, 0.56 };
+
+    /// <summary>Where everybody must be in the picture of the menu's shot of several, of half its height and half its width (−1 its foot, 1 its top): clear of the message box and the boxes.</summary>
+    public const double ManyFoot = -0.52, ManyHead = 0.6, ManyWide = 0.8;
+
+    /// <summary>How far to the left anybody is with three foes and more, whose boxes stand one under another down the picture's left side.</summary>
+    public const double PastTheBoxes = -0.34;
+
+    /// <summary>The points of everybody a shot of several must hold: their feet, their heads and their sides.</summary>
+    private static List<OpenVec> PointsOf(IReadOnlyList<OpenVec> own, IReadOnlyList<OpenVec> foe, IReadOnlyList<double> ownTalls, IReadOnlyList<double> foeTalls, OpenVec right)
+    {
+        var points = new List<OpenVec>();
+        void Add(IReadOnlyList<OpenVec> feet, IReadOnlyList<double> talls)
+        {
+            for (int i = 0; i < feet.Count; i++)
+            {
+                double tall = BattleAsk.InField(talls[Math.Min(i, talls.Count - 1)]);
+                points.Add(feet[i]);
+                points.Add(feet[i] + new OpenVec(0, tall, 0));
+                points.Add(feet[i] + right * (tall * 0.4) + new OpenVec(0, tall * 0.5, 0));
+                points.Add(feet[i] - right * (tall * 0.4) + new OpenVec(0, tall * 0.5, 0));
+            }
+        }
+        Add(own, ownTalls);
+        Add(foe, foeTalls);
+        return points;
+    }
+
+    /// <summary>
+    /// The nearest shot from a way (a unit along the ground, from what is looked at to the camera), looking down by
+    /// <paramref name="down"/>, that holds every point within <paramref name="foot"/> and <paramref name="head"/> of the
+    /// picture and its sides.
+    /// </summary>
+    internal static BattleShot Holding(IReadOnlyList<OpenVec> points, OpenVec from, double down, double lens, double foot, double head, double wide, double leftmost = double.NaN)
+    {
+        OpenVec middle = default;
+        foreach (var p in points) middle += p * (1.0 / points.Count);
+        double half = Math.Tan(lens * Math.PI / 360), first = double.IsNaN(leftmost) ? -wide : leftmost;
+        var back = from * Math.Cos(down) + new OpenVec(0, Math.Sin(down), 0);
+        var right = new OpenVec(from.Z, 0, -from.X);
+        var up = from * -Math.Sin(down) + new OpenVec(0, Math.Cos(down), 0);
+        double Dot(OpenVec a, OpenVec b) => a.X * b.X + a.Y * b.Y + a.Z * b.Z;
+        for (double far = 3; ; far += 0.25)
+        {
+            // Where the points are across it and up it, and the lens moved so that they stand in the middle of what is free
+            double left = double.MaxValue, most = double.MinValue, low = double.MaxValue, high = double.MinValue;
+            bool before = true;
+            foreach (var p in points)
+            {
+                var at = p - middle;
+                double depth = far - Dot(at, back);
+                before &= depth > 1;
+                (left, most) = (Math.Min(left, Dot(at, right) / depth), Math.Max(most, Dot(at, right) / depth));
+                (low, high) = (Math.Min(low, Dot(at, up) / depth), Math.Max(high, Dot(at, up) / depth));
+            }
+            bool fits = before && most - left <= half * 16 / 9 * (wide - first) && high - low <= half * (head - foot);
+            if (!fits && far < 30) continue;
+            // (the camera turned, not moved, by so little that the picture hardly changes)
+            double across = (left + most) / 2 - half * 16 / 9 * (wide + first) / 2, rise = (high - half * head + low - half * foot) / 2;
+            var eye = middle + back * far;
+            return new BattleShot(eye, eye + (back * -1 + right * across + up * rise) * far, lens);
+        }
+    }
+
+    /// <summary>The menu's shot of several on a side: behind the player's own and higher than a single battle's, over one shoulder of their row, with everybody in it.</summary>
+    public static BattleShot MenuOfMany(OpenVec own, OpenVec foe, IReadOnlyList<OpenVec> owns, IReadOnlyList<OpenVec> foes, IReadOnlyList<double> ownTalls, IReadOnlyList<double> foeTalls, int side)
+    {
+        var (way, right, half) = LineOf(own, foe);
+        double falls = Math.Atan2(foe.Y - own.Y, half * 2);
+        var points = PointsOf(owns, foes, ownTalls, foeTalls, right);
+        BattleShot best = default;
+        double least = double.MaxValue;
+        // (a tall one of the player's own before a foe: from further round or from higher, whichever shows them all first)
+        foreach (double down in ManyDowns)
+            foreach (double aside in ManyAsides)
+            {
+                var from = way * -Math.Cos(aside) + right * (Math.Sin(aside) * side);
+                var shot = Holding(points, from, Math.Clamp(down - falls, 0.12, 0.62), MenuLens, ManyFoot, ManyHead, ManyWide, foes.Count > 2 ? PastTheBoxes : double.NaN);
+                double hidden = Hidden(shot, owns, foes, ownTalls, foeTalls);
+                if (hidden <= 0.02) return shot;
+                if (hidden < least - 0.05) (best, least) = (shot, hidden);
+            }
+        return best;
+    }
+
+    /// <summary>How much of the foes the player's own hide in a shot: a share of each foe's body, added up.</summary>
+    internal static double Hidden(BattleShot shot, IReadOnlyList<OpenVec> owns, IReadOnlyList<OpenVec> foes, IReadOnlyList<double> ownTalls, IReadOnlyList<double> foeTalls)
+    {
+        var ahead = (shot.Target - shot.Eye).Normalized();
+        var right = new OpenVec(-ahead.Z, 0, ahead.X).Normalized();
+        var up = new OpenVec(right.Y * ahead.Z - right.Z * ahead.Y, right.Z * ahead.X - right.X * ahead.Z, right.X * ahead.Y - right.Y * ahead.X);
+        double Dot(OpenVec a, OpenVec b) => a.X * b.X + a.Y * b.Y + a.Z * b.Z;
+        (double L, double R, double B, double T) Box(OpenVec feet, double tall)
+        {
+            tall = BattleAsk.InField(tall);
+            OpenVec low = feet - shot.Eye, high = low + new OpenVec(0, tall, 0);
+            double near = Math.Max(0.5, Dot(low, ahead)), far = Math.Max(0.5, Dot(high, ahead)), x = Dot(low, right) / near, wide = tall * 0.3 / near;
+            double a = Dot(low, up) / near, b = Dot(high, up) / far;
+            return (x - wide, x + wide, a, b);
+        }
+        double sum = 0;
+        for (int f = 0; f < foes.Count; f++)
+        {
+            var it = Box(foes[f], foeTalls[Math.Min(f, foeTalls.Count - 1)]);
+            double most = 0;
+            for (int o = 0; o < owns.Count; o++)
+            {
+                var mine = Box(owns[o], ownTalls[Math.Min(o, ownTalls.Count - 1)]);
+                double across = Math.Min(it.R, mine.R) - Math.Max(it.L, mine.L), over = Math.Min(it.T, mine.T) - Math.Max(it.B, mine.B);
+                if (across > 0 && over > 0) most = Math.Max(most, across * over / Math.Max(1e-6, (it.R - it.L) * (it.T - it.B)));
+            }
+            sum += most;
+        }
+        return sum;
+    }
+
+    /// <summary>The shot from a side of the line with everybody in it.</summary>
+    public static BattleShot SideOfMany(OpenVec own, OpenVec foe, IReadOnlyList<OpenVec> owns, IReadOnlyList<OpenVec> foes, IReadOnlyList<double> ownTalls, IReadOnlyList<double> foeTalls, int side)
+    {
+        var (way, right, _) = LineOf(own, foe);
+        var from = (right * (side * 0.94) - way * 0.342).Normalized();
+        return Holding(PointsOf(owns, foes, ownTalls, foeTalls, way), from, 0.3, SideLens, -0.5, 0.7, 0.84);
+    }
+
     /// <summary>The menu's shot at a place for two heights, let down onto the land there; turned by the player's hand where it is.</summary>
     public static BattleShot MenuAt(BattlePlace place, OpenGround ground, double ownTall, double foeTall, double yaw = 0, double pitch = 0)
     {
-        var shot = Menu(place.Own, place.Foe, ownTall, foeTall, place.CameraSide);
+        var shot = place.Many ? MenuOfMany(place.Own, place.Foe, place.Owns, place.Foes, place.OwnTalls, place.FoeTalls, place.CameraSide) : Menu(place.Own, place.Foe, ownTall, foeTall, place.CameraSide);
         if (yaw == 0 && pitch == 0) return LetDown(ground, place.Height, place.Houses, shot, MenuPivot(place.Own, place.Foe, ownTall)).Shot;
         return LetDown(ground, place.Height, place.Houses, Turned(shot, place.Own, place.Foe, yaw, pitch), TurnedAbout(place.Own, place.Foe)).Shot;
     }
@@ -263,6 +390,8 @@ public static class BattleShots
     public static BattleShot SideAt(BattlePlace place, OpenGround ground, double ownTall, double foeTall)
     {
         int side = place.CameraSide > 0 ? place.RoomRight ? 1 : -1 : place.RoomLeft ? -1 : 1;
+        if (place.Many)
+            return LetDown(ground, place.Height, place.Houses, SideOfMany(place.Own, place.Foe, place.Owns, place.Foes, place.OwnTalls, place.FoeTalls, side), place.Middle + new OpenVec(0, 1, 0)).Shot;
         var shot = Side(place.Own, place.Foe, ownTall, foeTall, side);
         return LetDown(ground, place.Height, place.Houses, shot, shot.Target).Shot;
     }
