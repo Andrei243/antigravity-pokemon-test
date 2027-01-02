@@ -209,11 +209,15 @@ public sealed partial class WorldRenderer
     /// <summary>The chunks a camera over a tile needs: the block round its own, cut off at the map's edge.</summary>
     internal static IEnumerable<(int X, int Y)> ChunksAround(Map map, float focusX, float focusZ, int reach)
     {
-        int cx = Math.Clamp((int)MathF.Floor(focusX / Map.ChunkTiles), 0, map.ChunkColumns - 1);
+        int columns = map.Gravity == null ? map.ChunkColumns : map.FloorWidth / Map.ChunkTiles;
+        int cx = Math.Clamp((int)MathF.Floor(focusX / Map.ChunkTiles), 0, columns - 1);
         int cy = Math.Clamp((int)MathF.Floor(focusZ / Map.ChunkTiles), 0, map.ChunkRows - 1);
         for (int y = Math.Max(0, cy - reach); y <= Math.Min(map.ChunkRows - 1, cy + reach); y++)
-            for (int x = Math.Max(0, cx - reach); x <= Math.Min(map.ChunkColumns - 1, cx + reach); x++)
+            for (int x = Math.Max(0, cx - reach); x <= Math.Min(columns - 1, cx + reach); x++)
                 yield return (x, y);
+        // (the Distortion World's walls are laid out in chunks of their own, and stand wherever the floors do)
+        if (map.Gravity != null)
+            foreach (var (x, y) in WallChunks(map)) yield return (x, y);
     }
 
     /// <summary>The pieces of the land past a map's edge near a camera over a tile (<see cref="Beyond"/>): none where the edge is further than it can see.</summary>
@@ -269,7 +273,7 @@ public sealed partial class WorldRenderer
             {
                 if (chunks.ContainsKey((map, x, y))) continue;
                 var window = MapScene.ChunkWindow(map, x, y);
-                if (pass == 0 && view != null && !InView(window, view.Value)) continue;
+                if (pass == 0 && view != null && window.X < map.FloorWidth && !InView(window, view.Value)) continue;
                 MapScene.Warm(map, window);
                 chunks[(map, x, y)] = StartBaking(map, window);
             }
@@ -293,7 +297,7 @@ public sealed partial class WorldRenderer
         {
             if (key.Map != map || slot.Scene != null) continue;
             var window = MapScene.ChunkWindow(map, key.X, key.Y);
-            bool seen = view == null || InView(window, view.Value);
+            bool seen = view == null || window.X >= map.FloorWidth || InView(window, view.Value);
 
             if (slot.Pending != null)
             {
@@ -463,7 +467,7 @@ public sealed partial class WorldRenderer
                 var window = MapScene.ChunkWindow(map, key.X, key.Y);
                 float dx = MathF.Max(0f, MathF.Max(window.X - focusX, focusX - window.Right));
                 float dz = MathF.Max(0f, MathF.Max(window.Y - focusZ, focusZ - window.Bottom));
-                far = MathF.Max(dx, dz) > ChunkKeepTiles;
+                far = MathF.Max(dx, dz) > ChunkKeepTiles && window.X < map.FloorWidth;
             }
             else if (slot.Scene == null)
             {
@@ -705,6 +709,9 @@ public sealed partial class WorldRenderer
         float lift = player != null ? player.HopHeight / Player.TileSize : 0f;
         // The ground under the view's middle: the deck or the hillside the player is on (zero on flat maps)
         float groundY = player != null ? Relief.Under(map, px, pz, player.HeightOn(map)) : Relief.At(map, px, pz);
+        // (carried by a slab of the Distortion World, they stand on that)
+        float followY = groundY;
+        if (player != null && Slab is { } slab) (groundY, followY) = (slab.Top, slab.Camera);
         // The height the player stands at: a Gym's floors above it are hidden (the Canalave Gym's)
         viewer = player?.HeightOn(map) ?? 0f;
         // A room is one scene and the camera looks at its middle; outdoors the camera follows the player. A streamed
@@ -719,15 +726,17 @@ public sealed partial class WorldRenderer
         // a half is an arrival somewhere else, and is taken at once), and goes where it is sent
         float step = (float)Math.Clamp(cameraClock - lastCameraTime, 0.0, 0.1);
         lastCameraTime = cameraClock;
-        if (map != easedMap || float.IsNaN(easedGround) || MathF.Abs(groundY - easedGround) > 1.5f) easedGround = groundY;
-        else easedGround += (groundY - easedGround) * MathF.Min(1f, step * 10f);
+        if (map != easedMap || float.IsNaN(easedGround) || MathF.Abs(followY - easedGround) > 1.5f) easedGround = followY;
+        else easedGround += (followY - easedGround) * MathF.Min(1f, step * 10f);
         easedMap = map;
         // What the picture is straightened about this frame: the ground the camera follows (style guide, "Relief").
         // A room isn't straightened at all, and its cards each about their own floor
+        // (where gravity turns, the camera follows the player up the wall among the floors as they lie, the world turned about them)
+        var (followX, followZ) = LookAlongTheWalls(map, player, px, pz, groundY);
         StraightGround = indoors ? 0f : easedGround;
         // The rig's own moves: where it has been sent, its lens, the bars and the field's pace (plan 09 · L4)
         Camera.Advance(step);
-        var look = Camera.Look(new Vector2(px, pz));
+        var look = Camera.Look(new Vector2(followX, followZ));
         if (summit != null) look.Y -= SummitSky.Ahead(look.Y);
         var camera = BuildCamera(map, roomFrame, look.X, look.Y, easedGround);
         // A held lens's step (a mythical Pokémon's way in, plan 09 · L14) moves the camera and what it looks at
@@ -777,7 +786,7 @@ public sealed partial class WorldRenderer
             seaPin = new Vector2(-camera.Target.X * size.X * width, -camera.Target.Z * size.Y * height);
         }
         // Where the player's middle is on the picture, for whatever closes on them (a cave's way into a battle)
-        PlayerOnPicture = player != null ? OnPicture(new Vector3(px, groundY, pz), camera, out _) : new Vector2(0.5f, 0.5f);
+        PlayerOnPicture = player != null ? OnPicture(walls != null ? walls.Feet : new Vector3(px, groundY, pz), camera, out _) : new Vector2(0.5f, 0.5f);
         // Where click to walk is going, for its ring over the picture (plan 30 · FM11)
         PlaceWalkMark(map, camera);
 
@@ -797,7 +806,9 @@ public sealed partial class WorldRenderer
 
         // Outdoors, only the part of the map near the view is drawn (rooms are small enough to draw whole)
         GroundRect? view = null, casters = null;
-        if (!indoors) (view, casters) = VisibleRects(map, camera.Target, groundY, light.SunDirection);
+        if (!indoors) (view, casters) = VisibleRects(map, camera.Target, walls != null ? easedGround : groundY, light.SunDirection);
+        // (turned, the floors are seen from a side their own ground says nothing of: all of them that are made ready are drawn)
+        if (walls is { Turned: true }) (view, casters) = (null, null);
         // A lens zoomed out, or on its way out, sees past the block of chunks kept ready round the camera: what it
         // will show is made ready as soon as the zoom is told (plan 09 · L4)
         GroundRect? ahead = !indoors && map.IsStreamed && Camera.WidestAhead < 1f
@@ -814,7 +825,7 @@ public sealed partial class WorldRenderer
         if (indoors) foreach (var scene in scenes) HoldFaces(scene);
         foreach (var scene in scenes) scene.Animate(Life.Now);
         // On a map of the whole region only the people near the view are drawn
-        sight = map.IsStreamed ? view : null;
+        sight = map.IsStreamed && walls == null ? view : null;
         VerticalScale = vs;
         GatherActors(map, player, px, pz, groundY, lift, time);
         GatherWildlife(map, player, px, pz, hour);
@@ -847,7 +858,7 @@ public sealed partial class WorldRenderer
 
         // 1. Shadow map: depth of everything that casts shadows, seen from the sun (or moon)
         // (a room's shadows are cast round its middle; a hall followed across its width takes them along)
-        var focus = roomFrame is { } framed ? framed.Center with { X = camera.Target.X, Y = 0 } : new Vector3(camera.Target.X, groundY, camera.Target.Z - 2f);
+        var focus = roomFrame is { } framed ? framed.Center with { X = camera.Target.X, Y = 0 } : new Vector3(camera.Target.X, walls != null ? easedGround : groundY, camera.Target.Z - 2f);
         // (A lens zoomed out shows more ground than the map covers at its own reach: it is spread over the wider view)
         float shadowReach = indoors ? 18f : 40f;
         if (!indoors && Camera.Lens < 1f) shadowReach /= Camera.Lens;
@@ -865,7 +876,8 @@ public sealed partial class WorldRenderer
         var lightProjection = Rlgl.GetMatrixProjection();
         Rlgl.DisableBackfaceCulling();
         foreach (var scene in scenes)
-            if (Reaches(scene, casters)) scene.DrawDepth(casters);
+            if (Reaches(scene, casters) && StandsNow(scene, casting: true)) scene.DrawDepth(walls != null && scene.Chunk?.X >= map.FloorWidth ? null : casters);
+        SceneMeshes.Placed = Matrix4x4.Identity;
         gymPieces.DrawDepth(map, viewer);
         DrawPeople(CharacterPass.Depth, FrameSection.Shadows);
         DrawThings(CharacterPass.Depth);
@@ -887,7 +899,7 @@ public sealed partial class WorldRenderer
 
         // 1b. The mirror (plan 09 · L10): what stands by the water, drawn once more through the view mirrored about the
         // water's plane, for the water to read. Nothing at all where no water is in view or the preset doesn't reflect
-        float? plane = !indoors && view is { } seen ? Reflections.PlaneIn(map, seen, new Vector2(camera.Target.X, camera.Target.Z)) : null;
+        float? plane = !indoors && walls is not { Turned: true } && view is { } seen ? Reflections.PlaneIn(map, seen, new Vector2(camera.Target.X, camera.Target.Z)) : null;
         bool mirroring = context.HasMirror && Reflections.Wanted(context.Quality, map, plane);
         if (mirroring) DrawMirror(scenes, camera, view!.Value, plane!.Value, pitchDeg);
         else shaders.SetWaterMirror(false, Matrix4x4.Identity, 0f, pitchDeg);
@@ -915,20 +927,23 @@ public sealed partial class WorldRenderer
         shaders.SetDeckLine(indoors ? Vector3.Zero : FieldShaders.DeckSight(pitchDeg));
 
         foreach (var scene in scenes)
-            if (Reaches(scene, view)) scene.Draw(view);
+            if (Reaches(scene, view) && StandsNow(scene)) scene.Draw(walls != null && scene.Chunk?.X >= map.FloorWidth ? null : view);
         gymPieces.Draw(map, viewer);
         // In a room the light on the floor is daylight; outdoors it is lamplight, which only shows once it is dark
         // (squared, so pools stay faint while the lamps are coming on at twilight)
         foreach (var scene in scenes)
         {
-            if (!Reaches(scene, view)) continue;
+            if (!Reaches(scene, view) || !StandsNow(scene)) continue;
             if (indoors) scene.DrawLights(rig.LampGlow, 0f, rig.LightTint);
             else scene.DrawLights(rig.LampGlow * rig.LampGlow, rig.HomeGlow * rig.HomeGlow, rig.LightTint);
         }
+        SceneMeshes.Placed = Matrix4x4.Identity;
+        DrawSlab(map, camera, rig);
         DrawStrengthHoles(map, camera);
         DrawContactShadows(map, camera, player != null, px, pz, groundY, lift, player?.Afloat == true);
         if (summit != null) DrawSummitFlat(map, summit, camera, rig);
-        DrawLife(map, camera, rig, upright: false);
+        bool turned = walls is { Turned: true };
+        if (!turned) DrawLife(map, camera, rig, upright: false);
         DrawWild(map, camera, rig, flat: true);
         // (over the pools rain leaves, which mirror whoever walks through them)
         DrawReflections(map, camera);
@@ -945,17 +960,18 @@ public sealed partial class WorldRenderer
         roomCards = indoors;
         DrawPokemon(CharacterPass.Color);
         DrawPeople(CharacterPass.Color, FrameSection.Scene);
+        if (map.IsVoid && player != null) DrawThePlayerThrough(camera);
         roomCards = false;
         if (indoors) shaders.SetUprightCards(0f, pitchDeg);
         if (summit != null) DrawSummitAir(map, summit, camera, rig);
-        DrawLife(map, camera, rig, upright: true);
+        if (!turned) DrawLife(map, camera, rig, upright: true);
         DrawTravel(map, camera, rig, flat: false);
         DrawWild(map, camera, rig, flat: false);
         DrawVoidPieces(map, camera, rig, px, pz);
         DrawShapedLight(map, camera, px, pz);
         DrawShows(map, camera, px, pz);
         DrawAloft(map, camera, rig);
-        DrawBubbles(map, player, camera, rig, indoors, pitchDeg, vs);
+        if (!turned) DrawBubbles(map, player, camera, rig, indoors, pitchDeg, vs);
         // The field's rules as layers, when a developer has turned any on (plan 16 · T18)
         if (Layers != DebugLayer.None || LastLayers != null) DrawDebugLayers(map, camera, view);
 
@@ -1145,9 +1161,9 @@ public sealed partial class WorldRenderer
     // ------------------------------------------------------------------ camera
 
     /// <summary>Whether a scene has anything on a rectangle of ground: a chunk outside it is skipped whole.</summary>
-    private static bool Reaches(MapScene scene, GroundRect? rect)
+    private bool Reaches(MapScene scene, GroundRect? rect)
     {
-        if (rect == null || scene.Chunk == null) return true;
+        if (rect == null || scene.Chunk == null || scene.Chunk.Value.X >= wallsFrom) return true;
         var bounds = scene.Bounds;
         return rect.Value.Touches(new Vector3(bounds.MinX, 0, bounds.MinZ), new Vector3(bounds.MaxX, 0, bounds.MaxZ));
     }
@@ -1210,12 +1226,20 @@ public sealed partial class WorldRenderer
         // edge by what they cover, or a Pokémon at the edge of a cave (Articuno on the Seafoam Islands' top row)
         // stands under the bar (plan 29)
         float barred = Camera.Bars / GameEngine.VirtualHeight * (nearOff - farOff);
-        t.X = ClampOrCenter(t.X, -overscan + halfW, map.Width + overscan - halfW);
+        float free = t.X, freeZ = t.Z;
+        t.X = ClampOrCenter(t.X, -overscan + halfW, map.FloorWidth + overscan - halfW);
         // A cave whose open ground is narrower than the picture (the Ruins of Alph's chambers, a room in the corner of
         // its chunk with rock round it) is looked at from the middle of that ground, not pushed against the chunk's edge
         if (map.IsCave && map.OpenColumns() is { } open && open.Max + 2f - (open.Min - 1f) < 2f * halfW)
             t.X = (open.Min - 1f + open.Max + 2f) / 2f;
         t.Z = ClampOrCenter(t.Z, -overscan - farOff - barred, map.Height + overscan - nearOff + barred);
+        // (the floors' edges are no edge to a world that is turning)
+        if (walls is { Turned: true } turning && map.Gravity != null)
+        {
+            float let = Math.Clamp(MathF.Abs(turning.Roll) / 0.8f, 0f, 1f);
+            t.X += (free - t.X) * let;
+            t.Z += (freeZ - t.Z) * let;
+        }
 
         // Scroll in whole texels of the pixel art, so textures and sprites don't shimmer as the view moves
         t.X = SnapToTexel(t.X);
@@ -1850,7 +1874,8 @@ public sealed partial class WorldRenderer
             var cards = thingsGrown && ThingCards.HasGrownSize(kind) ? grownThingCards : thingCards;
             if (!cards.TryGetValue(kind, out var card)) cards[kind] = card = CharacterSprites.MakeCard(context, ThingCards.Paint(kind, cards == grownThingCards), ThingCards.PartOfAWall(kind));
             if (over != null) shaders.SetDeckOver(over);
-            CharacterSprites.DrawCard(card, at, VerticalScale, pass);
+            CharacterSprites.DrawCard(card, InPlace(at), VerticalScale, pass);
+            CharacterSprites.Lean = 0f;
             if (over != null) shaders.SetDeckOver(null);
         }
         foreach (var (at, stage, berry, mulched) in berryPlants)
@@ -1874,7 +1899,8 @@ public sealed partial class WorldRenderer
             // Whoever is under a bridge's deck is hidden by its boards, and casts no shadow on them (style guide, "Relief")
             if (actor.Over != null) shaders.SetDeckOver(actor.Over);
             if (roomCards) shaders.SetCardFloor(actor.Floor);
-            CharacterSprites.DrawBillboard(context, actor.Rig, actor.Pose, actor.Yaw, actor.Feet, VerticalScale, pass, liveRigs.MirrorPlane != null);
+            CharacterSprites.DrawBillboard(context, actor.Rig, actor.Pose, actor.Yaw, InPlace(actor.Feet, actor.Who is Player), VerticalScale, pass, liveRigs.MirrorPlane != null);
+            CharacterSprites.Lean = 0f;
             if (actor.Over != null) shaders.SetDeckOver(null);
         }
         DrawMount(pass);
@@ -1888,8 +1914,9 @@ public sealed partial class WorldRenderer
         var over = mount?.Over;
         if (over != null) shaders.SetDeckOver(over);
         if (mount is { Own: { } own } carried)
-            CharacterSprites.DrawCard(own.Frames[0], carried.At, VerticalScale, pass);
-        else if (mount is { } m) SurfMount.Draw(context, m.At, m.Yaw, VerticalScale, pass);
+            CharacterSprites.DrawCard(own.Frames[0], InPlace(carried.At), VerticalScale, pass);
+        else if (mount is { } m) SurfMount.Draw(context, InPlace(m.At), m.Yaw, VerticalScale, pass);
+        CharacterSprites.Lean = 0f;
         if (over != null) shaders.SetDeckOver(null);
     }
 
@@ -1905,7 +1932,8 @@ public sealed partial class WorldRenderer
             if (roomCards) shaders.SetCardFloor(floor);
             // A Pokémon under a bridge's deck goes under it as a person does (the lead behind the player, plan 10 · F3)
             if (over != null) shaders.SetDeckOver(over);
-            DrawOnePokemon(at, name, facing, frame, moving, scale, locked, pass);
+            DrawOnePokemon(InPlace(at), name, facing, frame, moving, scale, locked, pass);
+            CharacterSprites.Lean = 0f;
             if (over != null) shaders.SetDeckOver(null);
         }
     }
@@ -2355,6 +2383,7 @@ public sealed partial class WorldRenderer
         void Blob(float cx, float cz, float ground, float scale)
         {
             float rx = 0.3f * scale, rz = 0.2f * scale, y = ground + 0.015f;
+            if (walls is { Turned: true }) { LeaningBlob(tex, new Vector3(cx, ground, cz), rx, rz, false); return; }
             // Drawn without the scenery's shader: on raised ground it is moved by hand to lie where that ground is drawn
             if (!map.IsIndoors && ground != StraightGround) cx = Straighten(camera, pitchDeg, cx, y, cz);
             Rlgl.CheckRenderBatchLimit(4);
@@ -2383,7 +2412,8 @@ public sealed partial class WorldRenderer
         // The small Pokémon about (style guide, "Livelier land"); a fish over the water has none
         foreach (var c in about)
             if (!float.IsNaN(c.Floor)) Blob(c.At.X, c.At.Z + 0.02f, c.Floor, 0.6f);
-        if (withPlayer && Seen(null) && !UnderALowDeck(px, pz, playerGround, playerAfloat))
+        if (withPlayer && walls is { Turned: true }) LeaningBlob(tex, new Vector3(px, playerGround, pz + 0.02f), 0.3f * (1f - Math.Clamp(lift * 0.8f, 0f, 0.5f)), 0.2f, true);
+        else if (withPlayer && Seen(null) && !UnderALowDeck(px, pz, playerGround, playerAfloat))
             Blob(px + NudgeOf(null), pz + 0.02f, playerGround, 1f - Math.Clamp(lift * 0.8f, 0f, 0.5f));
 
         Rlgl.SetTexture(0);

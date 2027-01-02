@@ -136,7 +136,7 @@ internal sealed class SceneMeshes
                 Rlgl.ColorMask(false, false, false, false);
                 early = true;
             }
-            Raylib.DrawMesh(part.Mesh, part.Prepass.Value, Matrix4x4.Identity);
+            Raylib.DrawMesh(part.Mesh, part.Prepass.Value, Placed);
             FrameProfiler.Count(part.Mesh.TriangleCount);
         }
         if (early) Rlgl.ColorMask(true, true, true, true);
@@ -164,7 +164,7 @@ internal sealed class SceneMeshes
                 Rlgl.ColorMask(false, false, false, false);
                 early = true;
             }
-            Raylib.DrawMesh(part.Mesh, part.Prepass.Value, Matrix4x4.Identity);
+            Raylib.DrawMesh(part.Mesh, part.Prepass.Value, Placed);
             FrameProfiler.Count(part.Mesh.TriangleCount);
         }
         if (early) Rlgl.ColorMask(true, true, true, true);
@@ -197,7 +197,7 @@ internal sealed class SceneMeshes
     private static void Shade(Part part)
     {
         if (part.Prepass.HasValue) Rlgl.DisableDepthMask();
-        Raylib.DrawMesh(part.Mesh, part.Main, Matrix4x4.Identity);
+        Raylib.DrawMesh(part.Mesh, part.Main, Placed);
         FrameProfiler.Count(part.Mesh.TriangleCount);
         if (part.Prepass.HasValue) Rlgl.EnableDepthMask();
     }
@@ -220,13 +220,19 @@ internal sealed class SceneMeshes
             material.Maps[(int)MaterialMapIndex.Albedo].Color = new Color(
                 (int)(255 * Math.Clamp(tint.X, 0f, 1f)), (int)(255 * Math.Clamp(tint.Y, 0f, 1f)),
                 (int)(255 * Math.Clamp(tint.Z, 0f, 1f)), (int)(255 * level));
-            Raylib.DrawMesh(mesh, material, Matrix4x4.Identity);
+            Raylib.DrawMesh(mesh, material, Placed);
             FrameProfiler.Count(mesh.TriangleCount);
         }
         Rlgl.DrawRenderBatchActive();
         Rlgl.SetBlendMode(BlendMode.Alpha);
         Rlgl.EnableDepthMask();
     }
+
+    /// <summary>
+    /// Where the meshes are drawn: as they lie, but for the Distortion World's walls and floors once the world is turned
+    /// (<see cref="GravityView"/>), which the renderer sets round each scene and puts back. Transposed, as raylib takes it.
+    /// </summary>
+    internal static Matrix4x4 Placed = Matrix4x4.Identity;
 
     /// <summary>Draws everything that casts shadows, for the shadow-map pass.</summary>
     /// <param name="casters">The ground whose shadows can reach the view; chunks outside it are skipped. Null draws everything.</param>
@@ -235,7 +241,7 @@ internal sealed class SceneMeshes
         foreach (var part in parts)
         {
             if (!part.Depth.HasValue || Hidden(part, casters)) continue;
-            Raylib.DrawMesh(part.Mesh, part.Depth.Value, Matrix4x4.Identity);
+            Raylib.DrawMesh(part.Mesh, part.Depth.Value, Placed);
             FrameProfiler.Count(part.Mesh.TriangleCount);
         }
     }

@@ -359,6 +359,12 @@ public class Map
     /// <summary>The Distortion World (plan 01 · M8): islands over nothing, a light of their own, no weather.</summary>
     public bool IsVoid => Setting == MapSetting.Void;
 
+    /// <summary>The walls and ceilings that are walked on here (the Distortion World's), laid out flat east of the floors; null everywhere else.</summary>
+    public Gravity? Gravity { get; set; }
+
+    /// <summary>The width of the map without the walls laid out flat beside it (<see cref="Gravity"/>): the map's own everywhere else.</summary>
+    public int FloorWidth => Gravity?.FloorWidth ?? Width;
+
     /// <summary>The sea floor (plan 21 · H5): swum along after a dive, a light of its own whatever the hour, no weather.</summary>
     public bool IsUnderwater => Setting == MapSetting.Underwater;
 

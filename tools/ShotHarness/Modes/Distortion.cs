@@ -4,8 +4,13 @@ partial class Harness
     // at Spear Pillar puts the player down to Giratina's room (its light is the same at every hour), and the models that
     // stood in for the north's last landmarks: Sunyshore's sea stack, Snowpoint's harbour storehouse and its drifts, and
     // Spear Pillar's rifts (which stand on the torn Spear Pillar of plan 02 · S12's scene, put on the pillar for the picture)
+    // DISTORTION_PART=walls: the walls and the ceiling that are walked on alone
     public void DistortionMode()
     {
+        string part = Environment.GetEnvironmentVariable("DISTORTION_PART") ?? "";
+        if (part is "" or "walls") DistortionWalls();
+        if (part is "" or "slabs") DistortionSlabs();
+        if (part is "walls" or "slabs") return;
         (string Name, string Map, int X, int Y, Direction Facing)[] distorted =
         {
             ("wh0_distortion_1f", "DistortionWorld1F", 34, 30, Direction.Down), ("wh1_distortion_1f_slab", "DistortionWorld1F", 20, 42, Direction.Down),
@@ -72,5 +77,58 @@ partial class Harness
         At("SpearPillar", 31, 28, Direction.Up); Frames(2); Shot("wi2_spear_pillar_rifts");
         foreach (var rift in rifts) pillar.Props.Remove(rift);
         renderer.Forget(pillar, 0, 0, pillar.Width, pillar.Height);
+    }
+
+    // The slabs that carry: across B2F's drop, between its two levels, and down from a floor to the next and up again
+    private void DistortionSlabs()
+    {
+        foreach (var (name, map, x, y, way) in new[]
+        {
+            ("whr1_stone", "DistortionWorldB2F", 18, 24, Direction.Down), ("whr2_level", "DistortionWorldB2F", 34, 37, Direction.Up),
+            ("whr3_down", "DistortionWorld1F", 19, 43, Direction.Down), ("whr4_up", "DistortionWorldB1F", 40, 18, Direction.Down)
+        })
+        {
+            At(map, x, y, way); Frames(4);
+            engine.Steering = (way, false);
+            for (int i = 0; i < 90 && !engine.RidingAPanel; i++) Frames(1);
+            engine.Steering = (null, false);
+            for (int i = 1; i <= 9 && engine.RidingAPanel; i++) { Frames(22); Shot($"{name}_{i}"); }
+            for (int i = 0; i < 240 && engine.RidingAPanel; i++) Frames(1);
+            Frames(20); Shot(name + "_z_off");
+            Console.WriteLine($"  {name}: at {game.Map.Name} {game.Player.GridX}, {game.Player.GridY}");
+            engine.Steering = null;
+        }
+    }
+
+    // Where gravity turns: coming near each wall, the step onto it at three moments, and along it
+    private void DistortionWalls()
+    {
+        (string Name, string Map, int X, int Y, Direction Way, (int X, int Y)[] On)[] walls =
+        {
+            ("whw1_b1f", "DistortionWorldB1F", 12, 23, Direction.Left, new[] { (75, 20), (74, 14) }),
+            ("whw2_b2f", "DistortionWorldB2F", 16, 22, Direction.Left, new[] { (77, 22), (74, 20), (73, 16) }),
+            ("whw3_b2f_top", "DistortionWorldB2F", 16, 15, Direction.Left, Array.Empty<(int, int)>()),
+            ("whw4_b3f", "DistortionWorldB3F", 10, 28, Direction.Left, new[] { (75, 33) }),
+            ("whw5_b4f", "DistortionWorldB4F", 48, 22, Direction.Right, new[] { (74, 24), (79, 28) }),
+            ("whw6_b4f_ceiling", "DistortionWorldB4F", 80, 28, Direction.Right, new[] { (106, 30), (108, 36) }),
+            ("whw7_turnback", "DistortionWorldTurnbackCaveRoom", 48, 37, Direction.Right, new[] { (73, 31) })
+        };
+        foreach (var (name, map, x, y, way, on) in walls)
+        {
+            At(map, x, y, way); Frames(4); Shot(name + "_a_before");
+            engine.Steering = (way, false);
+            for (int i = 0; i < 90 && game.Player.TurningOver == null; i++) Frames(1);
+            foreach (float at in new[] { 0.3f, 0.5f, 0.75f })
+            {
+                for (int i = 0; i < 90 && game.Player.TurningOver is { } t && t.Progress < at; i++) Frames(1);
+                Shot($"{name}_b_turning_{(int)(at * 100)}");
+            }
+            engine.Steering = (null, false);
+            for (int i = 0; i < 90 && game.Player.IsMoving; i++) Frames(1);
+            Frames(10); Shot(name + "_c_on");
+            Console.WriteLine($"  {name}: at {game.Player.GridX}, {game.Player.GridY}, the world turned {game.World.WorldRoll * 180f / MathF.PI:F0} degrees");
+            engine.Steering = null;
+            foreach (var (ox, oy) in on) { At(map, ox, oy, Direction.Up); Frames(4); Shot($"{name}_d_{ox}_{oy}"); }
+        }
     }
 }

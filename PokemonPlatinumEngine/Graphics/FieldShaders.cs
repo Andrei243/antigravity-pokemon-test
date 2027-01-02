@@ -40,6 +40,8 @@ internal sealed class FieldShaders
     public Shader Light { get; private set; }
     /// <summary>The void the Distortion World hangs in (style guide, "The Distortion World").</summary>
     public Shader Void { get; private set; }
+    /// <summary>A hole in a floor: its own colours, and a depth that lies behind everything (<see cref="Gl.DrawOverDepth"/>).</summary>
+    public Shader Hole { get; private set; }
     public Shader Post { get; private set; }
     public Shader Down { get; private set; }
     public Shader Smooth { get; private set; }
@@ -383,12 +385,25 @@ vec3 ApplyFog(vec3 color, vec3 world)
 
     // The mirror pass (plan 09 · L10) draws only what stands over the water: x is 1 while it runs, y the height under
     // which nothing is drawn (the water's plane, less a hair). Nought, so nothing is cut, everywhere else
+    // Where the Distortion World's floors stand up as a wall beside the player, they come apart toward the camera (GravityView):
+    // x is 1 while they do, y the height they begin to at. Nought, as an unset uniform is, cuts nothing
+    private const string OverheadFunctions = @"
+uniform vec2 overhead;
+void Overhead(vec3 p)
+{
+    if (overhead.x < 0.5 || p.y <= overhead.y) return;
+    vec3 c = floor(p * 4.0);
+    if (p.y > overhead.y + 5.0 * fract(sin(dot(c, vec3(12.9898, 78.233, 37.719))) * 43758.5453)) discard;
+}";
+
     private const string MirrorFunctions = @"
 uniform vec2 mirrorClip;
+" + OverheadFunctions + @"
 
 void MirrorClip(vec3 world)
 {
     if (mirrorClip.x > 0.5 && world.y < mirrorClip.y) discard;
+    Overhead(world);
 }";
 
     // Slow, broad patches of cloud shade drifting across the sunlight
@@ -481,6 +496,7 @@ uniform vec2 heart;
 uniform vec2 way;
 uniform float time;
 uniform float lair;
+uniform float turn;
 out vec4 finalColor;
 const vec3 steps[8] = vec3[8](
     vec3(13, 10, 27), vec3(22, 16, 43), vec3(34, 23, 62), vec3(49, 31, 83), vec3(66, 42, 104), vec3(62, 70, 128), vec3(70, 112, 152), vec3(150, 204, 208));
@@ -491,6 +507,13 @@ float Cloud(vec2 p) { return texture(texture0, p).r; }
 void main()
 {
     vec2 p = floor(fragTexCoord * size);
+    // (the whole of it turns about the picture's middle when the world does)
+    if (turn != 0.0)
+    {
+        vec2 m = floor(size * 0.5), o = p - m;
+        float c = cos(turn), s = sin(turn);
+        p = floor(m + vec2(o.x * c - o.y * s, o.y * c + o.x * s));
+    }
     vec2 d = (p - heart) * vec2(1.0, 1.35) / 260.0;
     float r = length(d) + 0.02, a = atan(d.y, d.x) / 6.2831853, l = log(r);
     // Two clouds wound round the heart, one faster than the other, and one that lies across them and goes with the camera
@@ -516,6 +539,20 @@ void main()
         if (e.x + e.y <= reach) color = mix(color, e.x + e.y < 0.5 ? vec3(214, 236, 244) : vec3(112, 138, 186), 0.85);
     }
     finalColor = vec4(color / 255.0, 1.0);
+}";
+
+    private const string HoleFragment = @"#version 330
+in vec2 fragTexCoord;
+in vec4 fragColor;
+out vec4 finalColor;
+void main()
+{
+    // (light from below along its far side, falling away in texels' steps)
+    vec2 p = floor(fragTexCoord * 32.0);
+    float e = min(min(p.x, 31.0 - p.x), p.y);
+    vec3 c = e < 2.0 ? vec3(0.29, 0.86, 0.82) : e < 5.0 ? vec3(0.16, 0.36, 0.47) : vec3(0.07, 0.06, 0.14);
+    finalColor = vec4(c, 1.0);
+    gl_FragDepth = 1.0;
 }";
 
     // HD-2D billboards: pixel-art sprites lit by the scene's sun and sky, without self-shadowing
@@ -564,10 +601,11 @@ in vec2 fragTexCoord;
 in vec3 fragWorld;
 uniform sampler2D texture0;
 out vec4 finalColor;
-" + DeckFunctions + @"
+" + DeckFunctions + OverheadFunctions + @"
 void main()
 {
     if (UnderDeck(fragWorld)) discard;
+    Overhead(fragWorld);
     if (texture(texture0, fragTexCoord).a < 0.5) discard;
     finalColor = vec4(1.0);
 }";
@@ -839,8 +877,10 @@ const vec3 waveDark = vec3(46.0, 104.0, 186.0) / 255.0;
 
 float Hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 
+" + OverheadFunctions + @"
 void main()
 {
+    Overhead(fragWorld);
     ivec2 size = textureSize(texture0, 0);
     ivec2 cell = clamp(ivec2(floor(fragTexCoord * vec2(size))), ivec2(0), size - 1);
     vec4 mask = texelFetch(texture0, cell, 0);
@@ -1416,6 +1456,7 @@ void main()
         Light = Gpu.ShaderFrom(CommonVertex, LightFragment, "shader");
         Post = Gpu.ShaderFrom(PostVertex, PostFragment, "shader");
         Void = Gpu.ShaderFrom(PostVertex, VoidFragment, "shader");
+        Hole = Gpu.ShaderFrom(PostVertex, HoleFragment, "shader");
         Down = Gpu.ShaderFrom(PostVertex, DownFragment, "shader");
         Smooth = Gpu.ShaderFrom(PostVertex, SmoothFragment, "shader");
         DepthCopy = Gpu.ShaderFrom(PostVertex, DepthCopyFragment, "shader");
@@ -1444,7 +1485,7 @@ void main()
     public void Unload()
     {
         if (!Loaded) return;
-        foreach (var shader in new[] { World, Depth, Prepass, Character, Outline, CharacterSkinned, DepthSkinned, OutlineSkinned, Water, SoftWater, Sprite, Light, Void, Post, Down, Smooth, DepthCopy, Blur, Ssao })
+        foreach (var shader in new[] { World, Depth, Prepass, Character, Outline, CharacterSkinned, DepthSkinned, OutlineSkinned, Water, SoftWater, Sprite, Light, Void, Hole, Post, Down, Smooth, DepthCopy, Blur, Ssao })
         {
             Gpu.Unload(shader);
         }
@@ -1867,13 +1908,22 @@ void main()
     }
 
     /// <summary>What the void's program is told: the picture's size in texels, where the heart of its whirl is, how far the camera has come, the time, and how near the lair it is.</summary>
-    public void SetVoid(Vector2 size, Vector2 heart, Vector2 way, float time, float lair)
+    /// <param name="turn">How far the world is turned (<see cref="GravityView.Roll"/>): the void turns with it.</param>
+    public void SetVoid(Vector2 size, Vector2 heart, Vector2 way, float time, float lair, float turn = 0f)
     {
+        Set(Void, "turn", turn);
         Set(Void, "size", size);
         Set(Void, "heart", heart);
         Set(Void, "way", way);
         Set(Void, "time", time);
         Set(Void, "lair", lair);
+    }
+
+    /// <summary>From which height on the scenery comes apart toward the camera (the Distortion World turned on its side), or null for none of it.</summary>
+    public void SetOverhead(float? from)
+    {
+        var overhead = from is { } y ? new Vector2(1f, y) : Vector2.Zero;
+        foreach (var shader in new[] { World, Prepass, Water, Sprite }) Set(shader, "overhead", overhead);
     }
 
     public void SetSmooth(Vector2 texel) => Set(Smooth, "texel", texel);

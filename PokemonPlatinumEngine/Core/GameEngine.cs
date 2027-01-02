@@ -1343,11 +1343,11 @@ public partial class GameEngine
     /// so a save between the two would hold neither).
     /// </summary>
     private bool CanSaveNow => gameStarted && flow.State == GameState.Overworld && !flow.Runner.IsRunning && !flow.Arrived
-        && flow.TrainerApproach == null && flow.Fishing == null && flow.Trap == null && panelRide == null && !PuzzleHoldsField && noble == null
+        && flow.TrainerApproach == null && flow.Fishing == null && flow.Trap == null && panelRide == null && slabRide == null && !PuzzleHoldsField && noble == null
         && fieldThrow == null && !TeamIsEntered && !TrialUnderWay;
 
     /// <summary>Whether a warp panel has the player now, spinning before or after its carry (the playthrough bot waits it out).</summary>
-    internal bool RidingAPanel => panelRide != null;
+    internal bool RidingAPanel => panelRide != null || slabRide != null;
 
     /// <summary>The close button's question answered: back to the game, or out of it (after saving, for SAVE AND QUIT).</summary>
     internal void AnswerClose(CloseChoice choice)
@@ -2333,6 +2333,11 @@ public partial class GameEngine
             RideThePanel(dt);
             return;
         }
+        if (slabRide != null)
+        {
+            RideTheSlab(dt);
+            return;
+        }
 
         // A scene being skipped has the field while its dark closes and opens (plan 12 · Q20)
         if (UpdateSkip(dt)) return;
@@ -3176,6 +3181,13 @@ public partial class GameEngine
         {
             AudioManager.PlaySound("warp");
             panelRide = (warp, flow.Player.Facing, 0f, false);
+            return;
+        }
+
+        // A slab of the Distortion World carries whoever steps onto it
+        if (TakesASlab(warp))
+        {
+            StepOntoTheSlab(warp);
             return;
         }
 

@@ -173,6 +173,7 @@
         "Sky",
         "StarBase",
         "Summit",
+        "Distortion",
         null
       ]
     },
@@ -342,6 +343,89 @@
             "type": [
               "string",
               "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "walls": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "side": {
+            "enum": [
+              "West",
+              "East",
+              "Ceiling"
+            ]
+          },
+          "x": {
+            "type": "integer"
+          },
+          "z": {
+            "type": "integer"
+          },
+          "edge": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "plan": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "turns": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "integer"
+          },
+          "z": {
+            "type": "integer"
+          },
+          "way": {
+            "enum": [
+              "Down",
+              "Up",
+              "Left",
+              "Right"
+            ]
+          },
+          "toX": {
+            "type": "integer"
+          },
+          "toZ": {
+            "type": "integer"
+          },
+          "back": {
+            "enum": [
+              "Down",
+              "Up",
+              "Left",
+              "Right"
             ]
           }
         },

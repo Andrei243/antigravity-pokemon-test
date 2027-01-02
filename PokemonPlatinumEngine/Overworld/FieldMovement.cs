@@ -81,7 +81,9 @@ public enum StepKind
     /// <summary>Up or down a waterfall or a rock face, to the first tile past it.</summary>
     Climb,
     /// <summary>Off a Bicycle's ramp, through the air to the tile it lands on.</summary>
-    Jump
+    Jump,
+    /// <summary>In the Distortion World, from a floor onto a wall, from a wall onto the ceiling, or back: the footing turns under whoever takes it (<see cref="Gravity"/>).</summary>
+    Turn
 }
 
 /// <summary>Why a step was refused, for what the game does about it (a bump, an offer to surf).</summary>
@@ -285,6 +287,16 @@ public static class FieldMovement
         var (dx, dy) = Delta(dir);
         int nx = x + dx, ny = y + dy;
         FieldStep No(Obstacle why) => new(StepKind.Blocked, x, y, walker.Height, Pace.Walk, walker.Mode, why);
+
+        // Where gravity turns (the Distortion World's walls and ceilings) the step is onto another footing, whatever lies
+        // beside the tile on the map: on foot alone
+        if (map.Gravity?.From(x, y, dir) is { } turn)
+        {
+            if (walker.Mode != TravelMode.OnFoot) return No(Obstacle.Solid);
+            float onto = map.HeightAt(turn.X, turn.Y);
+            return map.NpcIn(turn.X, turn.Y, onto) is { } inTheWay && inTheWay != map.Follower ? No(Obstacle.Person)
+                : new FieldStep(StepKind.Turn, turn.X, turn.Y, onto, Pace.Walk, walker.Mode, Obstacle.None);
+        }
 
         if (!map.InBounds(nx, ny)) return No(Obstacle.MapEdge);
         var here = map.BehaviourAt(x, y);

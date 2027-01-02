@@ -478,7 +478,7 @@ public class SpearPillarAndTheDistortionWorldTests
         Assert.Null(game.Present("mesprit"));
         Assert.Null(FieldScripts.TriggerAt(game.Map, 15, 23, game.Story));
         // The wall it went up is the way on
-        Assert.Equal((12, 14), (game.Map.GetWarpAt(12, 23)!.TargetX, game.Map.GetWarpAt(12, 23)!.TargetY));
+        Assert.Equal((76, 23), (game.Map.Gravity!.From(12, 23, Direction.Left)!.Value.X, game.Map.Gravity.From(12, 23, Direction.Left)!.Value.Y));
 
         // Coming down again finds nobody at the slab's foot
         game.Arrive("DistortionWorldB1F", 40, 19);
@@ -497,7 +497,9 @@ public class SpearPillarAndTheDistortionWorldTests
         SetProgress(game, 4);
         game.Arrive("DistortionWorldB2F", 18, 25);
         var cynthia = game.Present("cynthia")!;
-        Assert.Equal((20, 22), (cynthia.GridX, cynthia.GridY));
+        // (on the wall itself, as the original stands her)
+        Assert.Equal((75, 20), (cynthia.GridX, cynthia.GridY));
+        Assert.NotNull(game.Map.Gravity!.At(75, 20));
         Assert.Contains(TalkFrom(game, "cynthia", Direction.Right).Transcript, l => l.Text.Contains("more of it apart"));
         Assert.Equal(5, ProgressOf(game));
         Assert.Contains(TalkFrom(game, "cynthia", Direction.Right).Transcript, l => l.Text.Contains("needn't keep together"));

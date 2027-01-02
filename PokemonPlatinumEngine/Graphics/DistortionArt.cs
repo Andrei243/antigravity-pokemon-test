@@ -110,6 +110,29 @@ internal static class DistortionArt
         return c;
     }
 
+    // ------------------------------------------------------------------ the slabs that carry
+
+    /// <summary>A slab that carries whoever stands on it: its top, a tile of the field's own slab, and under it the face it shows, a clump of columns that ends in points.</summary>
+    public const int RaftFace = 40;
+
+    public static PixelCanvas Raft()
+    {
+        var c = new PixelCanvas(32, 32 + RaftFace);
+        PixelGround.PaintSlab(c, 0, 0);
+        for (int x = 0; x < 32; x++)
+        {
+            var column = ColumnAt(x + 32).Column;
+            // (its middle columns are the longest)
+            int reach = (int)(RaftFace * (0.3f + 0.7f * (1f - MathF.Abs(x - 15.5f) / 16f)) - 7f * Rand(column, 3, 3321));
+            for (int y = 0; y < reach; y++) c.SetRaw(x, 32 + y, y == 0 ? Rgb(176, 174, 206) : Column(x + 32, y, out _));
+        }
+        // (it is drawn with no light on it: in the colours the field's own slab has under the void's)
+        for (int y = 0; y < c.Height; y++)
+            for (int x = 0; x < 32; x++)
+                if (c.Get(x, y) is { A: > 0 } own) c.SetRaw(x, y, new Color(Math.Min(255, (int)(own.R * 1.12f)), Math.Min(255, (int)(own.G * 1.1f)), Math.Min(255, (int)(own.B * 1.38f)), 255));
+        return c;
+    }
+
     // ------------------------------------------------------------------ what floats (one sheet)
 
     public const int Splinters = 4;

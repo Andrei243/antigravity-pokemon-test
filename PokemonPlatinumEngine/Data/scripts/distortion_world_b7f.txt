@@ -9,7 +9,7 @@
 # walks out past the player, Cynthia heals the team, and the two go up to the last stretch before Giratina's room,
 # which lies north of where she stops.
 #
-# Slabs do not move yet (plan 01 · M8), so Cynthia does not ride down with the player: she is met at the foot.
+# The slab carries the player alone, so Cynthia does not ride down with them: she is met at the foot.
 
 
 # Where the two stand, by how far the story has come.

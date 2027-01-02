@@ -7,12 +7,11 @@
     { "x": 21, "z": 43, "map": "DistortionWorldB4F", "toX": 21, "toY": 43, "facing": "Down" },
     { "x": 30, "z": 33, "map": "DistortionWorldB6F", "toX": 31, "toY": 29, "facing": "Down" },
     { "x": 39, "z": 9, "map": "DistortionWorldB3F", "toX": 49, "toY": 22, "facing": "Down" },
-    // The waterfall that rises to B4F (sMapEventB5F_Waterfall: surfing east into it at 47, 42 to 45): until it
-    // carries anyone up, it takes them to the foot of B4F's wall
-    { "x": 47, "z": 42, "map": "DistortionWorldB4F", "toX": 48, "toY": 22, "facing": "Left" },
-    { "x": 47, "z": 43, "map": "DistortionWorldB4F", "toX": 48, "toY": 22, "facing": "Left" },
-    { "x": 47, "z": 44, "map": "DistortionWorldB4F", "toX": 48, "toY": 22, "facing": "Left" },
-    { "x": 47, "z": 45, "map": "DistortionWorldB4F", "toX": 48, "toY": 22, "facing": "Left" }
+    // The waterfall that rises to the water on B4F's ceiling (sMapEventB5F_Waterfall: surfing east into it at 47, 42 to 45)
+    { "x": 47, "z": 42, "map": "DistortionWorldB4F", "toX": 106, "toY": 42, "facing": "Right" },
+    { "x": 47, "z": 43, "map": "DistortionWorldB4F", "toX": 106, "toY": 43, "facing": "Right" },
+    { "x": 47, "z": 44, "map": "DistortionWorldB4F", "toX": 106, "toY": 44, "facing": "Right" },
+    { "x": 47, "z": 45, "map": "DistortionWorldB4F", "toX": 106, "toY": 45, "facing": "Right" }
   ],
   // Plan 02 · S12 (scripts/distortion_world_b5f.txt): the three boulders of the lakes' guardians, each beside the
   // hole it falls through to B6F (sMapObjectEventB5F_MespritBoulder, _AzelfBoulder and _UxieBoulder: 75, 68; 98, 67;

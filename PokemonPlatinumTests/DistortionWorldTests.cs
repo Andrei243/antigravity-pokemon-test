@@ -154,7 +154,8 @@ public class DistortionWorldTests
         var map = BuiltMaps.Value["DistortionWorldB2F"];
         Assert.False(map.IsSolid(18, 15));
         Assert.Equal(map.HeightAt(18, 38) + 8f, map.HeightAt(18, 15));
-        Assert.Equal(("DistortionWorldB2F", 16, 15), Target(map, 16, 23));
+        // (the wall between them is walked up: GravityTests)
+        Assert.Null(map.GetWarpAt(16, 23));
         Assert.Equal(("DistortionWorldB2F", 34, 33), Target(map, 34, 36));
     }
 

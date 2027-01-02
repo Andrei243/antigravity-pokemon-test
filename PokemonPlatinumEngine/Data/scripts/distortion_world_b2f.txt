@@ -2,7 +2,7 @@
 # original's beats (scripts_distortion_world_b2f.s). distortion_world_1f.txt says what VAR_DISTORTION_WORLD_PROGRESS
 # counts.
 #
-# Cynthia stands by the wall that leads up to the upper stones (on it, in the original) from the moment Mesprit has
+# Cynthia stands on the wall that leads up to the upper stones from the moment Mesprit has
 # been seen on B1F (progress 4). Spoken to, she proposes that the two search apart (progress 5), and after that only
 # says the two need not go together. She has gone on once Cyrus has been met on B3F (progress 6).
 
