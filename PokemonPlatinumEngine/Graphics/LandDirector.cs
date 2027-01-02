@@ -225,7 +225,7 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
         double at = along + 0.5 * mine + (meets - along - 0.5 * mine) * near;
         double both = place.Length - along + 0.75 * (mine + theirs);
         // (as wide a picture as the two take up at the end, as tall a one as whoever is in it)
-        double high = Math.Max(1.4, Math.Max(mine * 2.4, (Math.Max(mine, theirs) * 1.55 + 0.5) * near)) + up * 0.75 + thrown * 0.95;
+        double high = Math.Max(1.4, Math.Max(mine * 2.4, (Math.Max(mine, theirs) * 1.55 + 0.5) * near)) + up * (act.Stage is { Soars: > 0f } ? 1.2 : 0.75) + thrown * 0.95;
         // (room to spare, and wider again as its user goes home out of the middle of it)
         high = Math.Max(high, both * 0.72 * near) * 1.22 * (1 + 0.35 * BattleActor.Smooth(0.15f, 0.75f, time - act.LastBlow - act.Holds));
         double far = Math.Max(BattleShots.Nearest, high / (2 * Math.Tan(BattleShots.SideLens * Math.PI / 360)));
