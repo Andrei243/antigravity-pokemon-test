@@ -16,7 +16,7 @@ internal sealed partial class BattleActor
         float u = Math.Clamp(since / GiveWay, 0f, 1f), up = Smooth(0f, 0.16f, u) * (1f - Smooth(0.74f, 0.94f, u));
         float way = Math.Clamp((u - 0.1f) / 0.66f, 0f, 1f) * Throws, side = MathF.Sin(way * MathF.PI);
         var across = new Vector3(-blow.Way.Z, 0f, blow.Way.X);
-        float high = 0.5f + 0.5f * MathF.Min(2f, me.Tall);
+        float high = 0.2f + 0.45f * MathF.Min(2f, me.Tall);
         body.Feet += Vector3.UnitY * (high * up * (1f + 0.3f * MathF.Sin(way * 5f))) + across * (blow.Batters * side * up);
         body.Roll += 1.1f * side * up;
         body.Spin += 0.7f * MathF.Sin(way * 2.4f) * up;

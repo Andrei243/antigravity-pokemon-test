@@ -258,28 +258,29 @@ internal static class LandWonders
             {
                 if (s < length - round)
                 {
-                    float k = s / length;
-                    return Vector3.Lerp(from, spot + Vector3.UnitY * theirs * 0.3f, k) + across * (sign * (0.35f + 0.5f * (count > 1 ? 1f : 0.4f)) * MathF.Sin(k * 6.5f)) + Vector3.UnitY * (0.35f * MathF.Sin(k * 9f + phase) + 0.3f);
+                    // (its swings die out as it comes to the ring it winds round the foe)
+                    float k = s / (length - round), swings = 1f - k * k * k;
+                    return Vector3.Lerp(from, spot - toward * round + Vector3.UnitY * theirs * 0.3f, k) + (across * (sign * (0.35f + 0.5f * (count > 1 ? 1f : 0.4f)) * MathF.Sin(k * 6.5f)) + Vector3.UnitY * (0.35f * MathF.Sin(k * 9f + phase) + 0.3f)) * swings;
                 }
                 float a = (s - length + round) / round * 0.9f;
                 return spot + (-toward * MathF.Cos(a) + across * sign * MathF.Sin(a)) * round + Vector3.UnitY * (theirs * 0.3f + 0.16f * a * theirs);
             }
-            float head = (since + 0.5f) / 0.5f * length, body = 3.4f;
+            float head = (since + 0.5f) / 0.5f * length, body = 4.4f;
             const int beads = 17;
             var line = new Vector3[beads];
             for (int i = 0; i < beads; i++) line[i] = At(MathF.Max(0f, head - body * i / (beads - 1f)));
-            fx.Ribbon(line, 0.46f, Fx.Fade(dark, share), FxBlend.Alpha, depth: true);
-            fx.Ribbon(line, 0.3f, Fx.Fade(main, share), FxBlend.Alpha, depth: true);
+            fx.Ribbon(line, 0.8f, Fx.Fade(dark, share), FxBlend.Alpha, depth: true);
+            fx.Ribbon(line, 0.56f, Fx.Fade(main, share), FxBlend.Alpha, depth: true);
             fx.Ribbon(line[..11], 0.1f, Fx.Fade(light, share), FxBlend.Alpha, depth: true);
             var way = At(head + 0.1f) - At(head);
             if (way.LengthSquared() < 1e-6f) way = toward;
             way = Vector3.Normalize(way);
             var (side, up) = Fx.Frame(way);
             // A snout, a pair of horns laid back, a mane of its own fire
-            fx.Streak(FxShape.Dot, line[0], way, 0.25f, 1.7f, Fx.Fade(main, share), FxBlend.Alpha, depth: true);
-            fx.Sprite(FxShape.Dot, line[0] + way * 0.16f + Vector3.UnitY * 0.1f, 0.05f, Fx.Fade(light, share), FxBlend.Alpha);
+            fx.Streak(FxShape.Dot, line[0], way, 0.42f, 1.6f, Fx.Fade(main, share), FxBlend.Alpha, depth: true);
+            fx.Sprite(FxShape.Dot, line[0] + way * 0.2f + Vector3.UnitY * 0.16f, 0.09f, Fx.Fade(light, share), FxBlend.Alpha);
             foreach (float s in stackalloc[] { -1f, 1f })
-                fx.Streak(FxShape.Shard, line[0] - way * 0.3f + side * s * 0.16f + Vector3.UnitY * 0.2f, -way + Vector3.UnitY * 0.5f + side * s * 0.3f, 0.09f, 3.2f, Fx.Fade(light, share), FxBlend.Alpha, depth: true);
+                fx.Streak(FxShape.Shard, line[0] - way * 0.3f + side * s * 0.24f + Vector3.UnitY * 0.34f, -way + Vector3.UnitY * 0.5f + side * s * 0.3f, 0.15f, 3f, Fx.Fade(light, share), FxBlend.Alpha, depth: true);
             for (int i = 1; i < beads; i++)
                 fx.Sprite(FxShape.Flame, line[i] + Vector3.UnitY * 0.15f, 0.25f * (1f - 0.6f * i / beads), Fx.Fade(i % 2 == 0 ? main : light, 0.85f * share), FxBlend.Alpha, 0f, depth: true);
         }
@@ -300,6 +301,6 @@ internal static class LandWonders
             if (i % 2 == 0) fx.Sprite(FxShape.Smoke, p, wide * (0.2f + 0.16f * out_), Fx.Fade(i % 4 == 0 ? light : main, 0.42f * left), FxBlend.Alpha, a + age, depth: true);
             else fx.Sprite(shape, p, wide * (shape == FxShape.Flame ? 0.2f : 0.12f) * (0.8f + 0.5f * Fx.Rand(act.Seed, i, 442)), Fx.Fade(i % 3 == 0 ? light : i % 3 == 1 ? main : dark, left), FxBlend.Alpha, shape == FxShape.Flame ? 0f : a + age * 4f, depth: true);
         }
-        fx.Sprite(FxShape.Glow, at + Vector3.UnitY * wide * 0.35f, wide * 1.5f, Fx.Fade(main, 0.6f * (1f - Smooth(0f, 0.35f, age))));
+        fx.Sprite(FxShape.Glow, at + Vector3.UnitY * wide * 0.35f, wide * 1.5f, Fx.Fade(main, 0.5f * (1f - Smooth(0f, 0.35f, age))), FxBlend.Alpha);
     }
 }

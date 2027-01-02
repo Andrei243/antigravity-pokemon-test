@@ -81,18 +81,18 @@ internal static partial class LandSolids
                 b.Tri(root - Vector3.UnitZ * 0.05f, root + new Vector3(-0.02f * s, -0.12f, 0f), end, default, default, default, crest, -Vector3.UnitZ);
             }
         });
-        into[Coin] = Of(b => Bar(b, 14, [(-0.05f, 0f, 0f), (-0.05f, 0.36f, 0.36f), (-0.05f, 0.5f, 0.5f), (0.05f, 0.5f, 0.5f), (0.05f, 0.36f, 0.36f), (0.03f, 0.32f, 0.32f), (0.03f, 0f, 0f)], (i, j) => j is 1 or 3 or 2 ? Shaded(new Color(255, 222, 118, 255), i, j) : Shaded(new Color(236, 182, 60, 255), i, j)));
+        into[Coin] = Of(b => Bar(b, 14, [(-0.05f, 0f, 0f), (-0.05f, 0.36f, 0.36f), (-0.05f, 0.5f, 0.5f), (0.05f, 0.5f, 0.5f), (0.05f, 0.36f, 0.36f), (0.03f, 0.32f, 0.32f), (0.03f, 0f, 0f)], (i, j) => j is 1 or 3 or 2 ? Shaded(new Color(255, 240, 160, 255), i, j, 0.06f) : Shaded(new Color(255, 214, 96, 255), i, j)));
         // A spike of steel over a foot that goes into the ground, as the blade of rock stands
-        into[SteelBlade] = Of(b => Bar(b, 4, [(-0.5f, 0.2f, 0.2f), (0.1f, 0.17f, 0.17f), (0.62f, 0.1f, 0.1f), (1.15f, 0f, 0f)], (i, j) => i % 2 == 0 ? Shaded(pale, i, j) : Shaded(new Color(150, 162, 188, 255), i, j)));
-        into[LandWonders.IceBlade] = Of(b => Bar(b, 5, [(-0.5f, 0.24f, 0.2f), (0.15f, 0.2f, 0.17f), (0.7f, 0.1f, 0.09f), (1.1f, 0f, 0f)], (i, j) => Shaded(i % 2 == 0 ? new Color(206, 240, 255, 255) : new Color(140, 200, 238, 255), i, j, 0.2f)));
-        // Five points, thick in the middle
+        into[SteelBlade] = Of(b => Bar(b, 4, [(-0.5f, 0.2f, 0.2f), (0.1f, 0.17f, 0.17f), (0.62f, 0.1f, 0.1f), (1.15f, 0f, 0f)], (i, j) => i % 2 == 0 ? Shaded(pale, i, j) : Shaded(new Color(192, 204, 228, 255), i, j)));
+        into[LandWonders.IceBlade] = Of(b => Bar(b, 5, [(-0.5f, 0.24f, 0.2f), (0.15f, 0.2f, 0.17f), (0.7f, 0.1f, 0.09f), (1.1f, 0f, 0f)], (i, j) => Shaded(i % 2 == 0 ? new Color(232, 250, 255, 255) : new Color(176, 226, 252, 255), i, j, 0.12f)));
+        // Five points, thick in the middle, flat to whoever looks at the line from the side
         into[Star] = Of(b =>
         {
             for (int i = 0; i < 10; i++)
             {
-                Vector3 P(int k) => k * MathF.PI / 5f is var a && k % 2 == 0 ? new Vector3(MathF.Sin(a) * 0.5f, -MathF.Cos(a) * 0.5f, 0f) : new Vector3(MathF.Sin(a) * 0.22f, -MathF.Cos(a) * 0.22f, 0f);
+                Vector3 P(int k) => k * MathF.PI / 5f is var a && k % 2 == 0 ? new Vector3(0f, -MathF.Cos(a) * 0.5f, MathF.Sin(a) * 0.5f) : new Vector3(0f, -MathF.Cos(a) * 0.22f, MathF.Sin(a) * 0.22f);
                 foreach (float s in new[] { -1f, 1f })
-                    b.Tri(P(i), P((i + 1) % 10), new Vector3(0f, 0f, 0.15f * s), default, default, default, i % 2 == 0 ? new Color(255, 226, 120, 255) : new Color(255, 190, 214, 255), new Vector3(0f, 0f, s) + (P(i) + P((i + 1) % 10)) * 0.5f);
+                    b.Tri(P(i), P((i + 1) % 10), new Vector3(0.15f * s, 0f, 0f), default, default, default, i % 2 == 0 ? new Color(255, 226, 120, 255) : new Color(255, 190, 214, 255), new Vector3(s, 0f, 0f) + (P(i) + P((i + 1) % 10)) * 0.5f);
             }
         });
         // One scale, its point up

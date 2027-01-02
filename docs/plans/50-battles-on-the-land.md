@@ -394,6 +394,30 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 
 **Question for the user**: none of its own; the moves whose line shows nothing are IP6's first question, and four more wait for its answer.
 
+## IP10 as built (2027-01-02): the last moves, and every Z-Move, Max Move and G-Max Move
+
+Built beside IP11 from IP9's merge. The batch is **the 173 moves IP9 left, from Origin Pulse (618) to Banner Howl (3107), and the 89 of another kind: 36 Z-Moves, 20 Max Moves, 33 G-Max Moves**. With it every move of the game has a row. Behind the tool's switch as before. The table is `Graphics/MoveStaging.Batch6.cs` (the standard moves, then `ZMoves`, then `MaxMoves`); what it asks is in `LandStage.Batch6.cs`, `BattleActor.Batch6.cs`, `LandTouch.Batch6.cs`, `LandSolids.Batch6.cs` and `LandWonders.cs`; its tests `MoveStagesBatch6Tests.cs`, its words to the harness `Modes/InPlaceBatch6.cs`.
+
+- **A Max or a Z-Move goes by its row** where `MoveStaging.WayOf` had them all stand their ground. The stage's set piece is played with it. Whoever uses a Max Move is a giant and is sent nowhere; a Z-Move's user goes itself where the move is a charge. A type's Z-Move and Max Move take their category from the move they were made of, so a row never asks it.
+- **Weapons in the hand** (`Wields`): a sword, a hammer, a club, swung with the blow. **Volleys** (`Flies`): arrows, spines, scales, blades, and Dragon Darts' two small dragons, one to each blow. **Blades out of the ground** in a row to the foe (`Ranks`): rock, ice, steel.
+- **A ball as large as somebody** (`Ball`), **a column** (`Spouts`), **a dome** (`Dome`), **dragons of light** (`Dragons`), **a foe battered in the air** (`Batters`).
+- **Shapes of solids**: 9 to 12 and 28 to 32 (sword, hammer, club, dart, coin, steel blade, star, scale, ice blade); `LandSolids.Shapes` is 33.
+- **Left out because the body or a solid does it**: Behemoth Blade's, Mighty Cleave's and Glaive Rush's swords, which stood upright over the foe, Gigaton Hammer's badge, Dragon Hammer's block, the axe's and the cudgel's handles that stood in the grass, the leek of Meteor Assault that flew past.
+- **The harness**: a move shown by hand plays its Z or Max set piece; each of those has a battle of its own; `SHOTS_TIME_LIMIT` must be raised for a whole batch (half an hour otherwise).
+
+**The batch**: Origin Pulse, Precipice Blades, Dragon Ascent, Hyperspace Fury, Baneful Bunker, Spirit Shackle, Darkest Lariat, Sparkling Aria, Floral Healing, Spotlight, Gear Up, Pollen Puff, Speed Swap, Smart Strike, Core Enforcer, Trop Kick, Beak Blast, Clanging Scales, Dragon Hammer, Fleur Cannon, Shadow Bone, Accelerock, Prismatic Laser, Spectral Thief, Sunsteel Strike, Moongeist Beam, Nature's Madness, Multi-Attack, Mind Blown, Plasma Fists, Photon Geyser, Zippy Zap, Splishy Splash, Floaty Fall, Pika Papow, Bouncy Bubble, Buzzy Buzz, Sizzly Slide, Glitzy Glow, Baddy Bad, Sappy Seed, Freezy Frost, Sparkly Swirl, Veevee Volley, Double Iron Bash, Dynamax Cannon, Snipe Shot, No Retreat, Tar Shot, Dragon Darts, Teatime, Octolock, Bolt Beak, Fishious Rend, Court Change, Body Press, Decorate, Drum Beating, Snap Trap, Pyro Ball, Behemoth Blade, Behemoth Bash, Apple Acid, Spirit Break, Strange Steam, Obstruct, False Surrender, Meteor Assault, Eternabeam, Steel Beam, Expanding Force, Steel Roller, Scale Shot, Meteor Beam, Shell Side Arm, Misty Explosion, Grassy Glide, Rising Voltage, Burning Jealousy, Lash Out, Poltergeist, Corrosive Gas, Coaching, Triple Axel, Scorching Sands, Jungle Healing, Thunder Cage, Dragon Energy, Freezing Glare, Fiery Wrath, Thunderous Kick, Glacial Lance, Astral Barrage, Eerie Spell, Dire Claw, Psyshield Bash, Power Shift, Stone Axe, Springtide Storm, Mystical Power, Chloroblast, Mountain Gale, Victory Dance, Headlong Rush, Barb Barrage, Esper Wing, Bitter Malice, Shelter, Triple Arrows, Infernal Parade, Ceaseless Edge, Bleakwind Storm, Wildbolt Storm, Sandsear Storm, Lunar Blessing, Take Heart, Tera Blast, Silk Trap, Last Respects, Lumina Crash, Order Up, Jet Punch, Spicy Extract, Spin Out, Glaive Rush, Revival Blessing, Salt Cure, Mortal Spin, Doodle, Kowtow Cleave, Flower Trick, Torch Song, Aqua Step, Raging Bull, Make It Rain, Psyblade, Hydro Steam, Ruination, Chilly Reception, Tidy Up, Pounce, Trailblaze, Chilling Water, Rage Fist, Armor Cannon, Bitter Blade, Gigaton Hammer, Comeuppance, Blood Moon, Matcha Gotcha, Syrup Bomb, Ivy Cudgel, Electro Shot, Fickle Beam, Burning Bulwark, Thunderclap, Mighty Cleave, Tachyon Cutter, Hard Press, Dragon Cheer, Alluring Voice, Temper Flare, Supercell Slam, Psychic Noise, Upper Hand, Malignant Chain, Ki Burst, Codru's Ambush, Smith's Hammer, Sun Seizure, Moon Howl, Hailstorm Rider, Banner Howl; and every Z-Move, Max Move and G-Max Move.
+
+Left, for IP11 and after:
+
+- **A giant's own Max Move** has not been seen: the harness's user is its own size. What comes down does so from 6 to 7 m over the foe and what is hurled leaves from over its user's head, so with IP11's giants the two are to be looked at together; the thin red line of a Max Move's crossing is as wide as its user is tall.
+- **What a move leaves behind it** (Ceaseless Edge's splinters, Salt Cure, G-Max Wildfire's fire over four turns, a Max Move's weather) is the stage's or IP11's.
+- **Sinister Arrow Raid's arrows** are Thousand Arrows' brown ones with wisps behind them.
+- **Blows by several** (Triple Axel, Dragon Darts, Tachyon Cutter) play their recipe once, with the first.
+
+Looked at: every move of the batch on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck, fourteen electric ones against a Lechonk; those mended were shot again. The checks held on the last run of each. The one exception is a rule: Misty Explosion in the water, where the Psyduck's Damp keeps it from going off. Release build 0 errors, ContentCheck with its three old Land findings, `demo` and `battle` the same as before the batch but for `23h_battle_info_double`, which differs from run to run. Not looked at: the batch by birds, serpents, floaters or fish, by a foe, by a giant or a very small user, any region but Paldea, a film. Not measured: the frame. Its tests are written and compile; none has been run.
+
+**Question for the user**: none of its own.
+
 ## Status
 
 - [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
@@ -407,7 +431,7 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 - [x] IP7 The moves met third, 301 to 450 (2026-12-28, "IP7 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP8 The last moves the regions meet, 451 to 579 (2027-01-02, "IP8 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP9 The first half of the moves nobody in the open regions knows (2027-01-02, "IP9 as built"; behind the tool's switch; its tests are written and not run yet)
-- [ ] IP10 The other moves
+- [x] IP10 The other moves, Max, G-Max and Z-Moves (2027-01-02, "IP10 as built"; behind the tool's switch; its tests are written and not run yet)
 - [ ] IP11 What lasts and what is giant
 - [ ] IP12 Every battle of the regions
 - [ ] IP13 Into the game
