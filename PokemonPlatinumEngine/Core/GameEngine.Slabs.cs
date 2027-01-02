@@ -59,6 +59,7 @@ public partial class GameEngine
             world.Slab = new CarryingSlab(x + 0.5f, y + 0.5f, top, top, null);
             if (t < 1f) return;
             AudioManager.PlaySound("lift_stop");
+            world.Life.Wave(flow.Player.GridX + 0.5f, flow.Player.GridY + 0.5f, 7f);
             slabRide = null;
             world.Slab = null;
             ComeOffTheSlab(warp);
@@ -77,6 +78,7 @@ public partial class GameEngine
         if (arrived)
         {
             AudioManager.PlaySound("lift_stop");
+            world.Life.Wave(flow.Player.GridX + 0.5f, flow.Player.GridY + 0.5f, 7f);
             slabRide = null;
             world.Slab = null;
             return;

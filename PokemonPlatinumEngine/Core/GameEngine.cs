@@ -1494,6 +1494,8 @@ public partial class GameEngine
             // Thunder follows a storm's lightning, a moment after the flash
             foreach (var thunder in WeatherFx.Thunder(flow.Map.WeatherAt(flow.Player.GridX, flow.Player.GridY), before, world.Life.Now))
                 AudioManager.PlaySound(thunder);
+            // ... and the Distortion World's, a long way off
+            if (flow.Map.IsVoid && !Accessibility.ReduceMotion && !Accessibility.ReduceFlashes && Distortion.ThunderBetween(before, world.Life.Now)) AudioManager.PlaySound("thunder_rumble");
             // Rain and hail land round the player while they stand in it
             world.Life.Rainfall(flow.Map, flow.Player.PixelX / Player.TileSize + 0.5f, flow.Player.PixelY / Player.TileSize + 0.5f,
                 Weathers.LandsABeat(flow.Map.WeatherAt(flow.Player.GridX, flow.Player.GridY)));

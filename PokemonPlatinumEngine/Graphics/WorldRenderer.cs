@@ -698,6 +698,8 @@ public sealed partial class WorldRenderer
         // (the Hall of Origin stands in one light whatever the hour)
         if (summit is { Look: SummitLook.Origin }) rig = SummitSky.Lit(ArtLook.FieldRig(10f, map), summit.Look);
         else if (summit != null) rig = SummitSky.Stormed(rig, summit.Look, StormOver(map, summit));
+        // Each floor of the Distortion World has a little of its own sky's colour in its light
+        if (map.IsVoid) rig = Distortion.UnderTheSky(rig, map.Name);
         // The light in the Distortion World's cracks swells and sinks, slowly
         if (map.IsVoid && !Core.Accessibility.ReduceMotion) rig = rig with { LampGlow = rig.LampGlow * (0.82f + 0.18f * MathF.Sin((float)(Life.Now % 3600.0) * 0.9f)) };
         // A season's light (Unova's, plan 22 · U3), in the open alone; every other region's map has none
@@ -941,6 +943,7 @@ public sealed partial class WorldRenderer
         }
         SceneMeshes.Placed = Matrix4x4.Identity;
         DrawSlab(map, camera, rig);
+        DrawTheWaves(map, camera);
         DrawStrengthHoles(map, camera);
         DrawContactShadows(map, camera, player != null, px, pz, groundY, lift, player?.Afloat == true);
         if (summit != null) DrawSummitFlat(map, summit, camera, rig);

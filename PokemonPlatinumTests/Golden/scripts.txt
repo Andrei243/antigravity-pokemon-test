@@ -46295,6 +46295,7 @@ way 0
   * letterbox off
   * endscene
   * wildbattle Giratina 47 nofleeing Won
+  * cry Giratina
   + FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA
   + seen turnback_cave_giratina_room.Giratina in Turnback Cave
 way 1, from answer 1

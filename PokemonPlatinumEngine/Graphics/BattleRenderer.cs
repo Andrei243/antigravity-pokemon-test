@@ -66,7 +66,11 @@ public sealed partial class BattleRenderer
     internal CameraShot PhotoStart => BattleCamera.PhotoStart(CurrentShot, Split);
 
     /// <summary>The stage for a battle starting with the player on (<paramref name="x"/>, <paramref name="y"/>) of <paramref name="map"/>.</summary>
-    public void SetArena(Map map, int x, int y) => Arena = ArenaSpec.For(map, x, y);
+    public void SetArena(Map map, int x, int y)
+    {
+        Arena = ArenaSpec.For(map, x, y);
+        if (map.IsVoid) voidSky = Distortion.SkyOf(map.Name);
+    }
 
     /// <summary>The map's own stage, whatever the ground under the player.</summary>
     public void SetArena(Map map) => SetArena(map, -1, -1);

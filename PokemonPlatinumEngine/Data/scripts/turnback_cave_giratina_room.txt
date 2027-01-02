@@ -35,7 +35,9 @@ script Giratina
   wildbattle "Giratina" 47 nofleeing
   if var RESULT == 3 goto Caught
   setflag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA
+  cry "Giratina"
   hide self
+  wait 1.5
   say "Giratina sank back into the shadows and was gone..."
   end
 label Caught

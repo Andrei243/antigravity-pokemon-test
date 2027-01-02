@@ -179,7 +179,8 @@ public class GravityTests
         Assert.Equal(FieldSprites.Medium, FieldSprites.GrownClassOf(FieldSprites.HeightOf(keeper)));
         Assert.Equal("Mesprit", FieldSprites.NameOn(new Map(8, 8) { Name = "VerityCavern", Setting = MapSetting.Cave }, "Mesprit", false));
         var cave = new Map(8, 8) { Name = "TurnbackCaveGiratinaRoom", Setting = MapSetting.Cave };
-        Assert.Equal("Giratina", FieldSprites.NameOn(cave, "Giratina", false));
+        Assert.InRange(FieldSprites.HeightOf(FieldSprites.NameOn(cave, "Giratina", false)), 3f, 4f);
+        Assert.Equal("Giratina", FieldSprites.NameOn(new Map(8, 8) { Name = "VerityCavern", Setting = MapSetting.Cave }, "Giratina", false));
         // A tall Pokémon of a grown region keeps the card it had
         Assert.Equal(FieldSprites.Giant, FieldSprites.GrownClassOf(3.7f));
     }
@@ -226,6 +227,52 @@ public class GravityTests
         Assert.Contains(body, InSight);
         var on = body[0] - body[20];
         Assert.True(way switch { Direction.Left => on.X < 0, Direction.Right => on.X > 0, Direction.Up => on.Y < 0, _ => on.Y > 0 });
+    }
+
+    [Fact]
+    public void EveryFloorHasASkyOfItsOwnThatGrowsRedTowardGiratina()
+    {
+        var floors = new[] { "1F", "B1F", "B2F", "B3F", "B4F", "B5F", "B6F", "B7F", "GiratinaRoom" }.Select(f => Distortion.SkyOf("DistortionWorld" + f)).ToList();
+        Assert.Equal(floors.Count, floors.Distinct().Count());
+        for (int i = 1; i < floors.Count; i++) Assert.True(floors[i].Red >= floors[i - 1].Red);
+        Assert.Equal(1f, floors[^1].Red);
+    }
+
+    [Fact]
+    public void AStepSendsLightThroughTheSeamsAndItIsGoneInAMoment()
+    {
+        // The runs of a tile are its seams, texel for texel, and never longer than four
+        foreach (bool rock in new[] { false, true })
+        {
+            var runs = Distortion.SeamsOf(7, 11, rock);
+            Assert.NotEmpty(runs);
+            Assert.All(runs, r => Assert.InRange(r.Long, 1, 4));
+            int seams = 0;
+            for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++) if (Distortion.SeamAt(7 * 32 + x, 11 * 32 + y, rock)) seams++;
+            Assert.Equal(seams, runs.Sum(r => r.Long));
+        }
+        var life = new FieldLife();
+        var map = new Map(12, 12) { Setting = MapSetting.Void };
+        life.Footstep(map, 5, 5, Direction.Up, false, TravelMode.OnFoot);
+        Assert.Single(life.Waves);
+        for (int i = 0; i < 40; i++) life.Wave(3f, 3f, 12f);
+        Assert.InRange(life.Waves.Count, 2, 8);
+        // None on any other ground
+        var field = new FieldLife();
+        field.Footstep(new Map(12, 12), 5, 5, Direction.Up, false, TravelMode.OnFoot);
+        Assert.Empty(field.Waves);
+    }
+
+    [Fact]
+    public void LightningIsSeenForAMomentAndItsThunderComesAfterIt()
+    {
+        var path = new Vector2[13];
+        double strikes = Distortion.BoltEvery * 3 - 8.0;
+        Assert.Equal(0f, Distortion.Bolt(strikes - 0.05, path));
+        Assert.Equal(1f, Distortion.Bolt(strikes + 0.02, path));
+        Assert.Equal(0f, Distortion.Bolt(strikes + Distortion.BoltFor + 0.01, path));
+        Assert.False(Distortion.ThunderBetween(strikes, strikes + 1.4));
+        Assert.True(Distortion.ThunderBetween(strikes + 1.4, strikes + 1.6));
     }
 
     [Fact]

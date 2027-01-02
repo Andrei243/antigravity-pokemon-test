@@ -85,6 +85,7 @@ internal sealed partial class FieldLife
     {
         pieces.Clear();
         effects.Clear();
+        waves.Clear();
         door = null;
         ForgetPlank();
     }
@@ -154,6 +155,7 @@ internal sealed partial class FieldLife
     {
         if (!map.InBounds(x, y) || map.IsIndoors) return;
         steps++;
+        if (map.IsVoid) Wave(x + 0.5f, y + 0.5f, running ? 2.9f : 2.2f);
         var (dx, dz) = FieldMovement.Delta(facing);
         float cx = x + 0.5f, cz = y + 0.5f, ground = Relief.At(map, cx, cz);
         var type = map.GetGroundTile(x, y);
@@ -207,11 +209,28 @@ internal sealed partial class FieldLife
             pieces.Add(new Piece(Kind.Puff, new Vector3(cx - dx * 0.45f - dz * side, ground, cz - dz * 0.45f + dx * side + 0.15f), Now, DustOf(type), 0, 0f, 1f));
     }
 
+    // Light sent through the seams of the Distortion World's stone: where it began, when, and how far it goes, in tiles
+    private readonly List<(float X, float Z, double Born, float Reach)> waves = new();
+
+    /// <summary>The waves of light in the stone now (style guide, "The Distortion World", "The stone answers").</summary>
+    public IReadOnlyList<(float X, float Z, double Born, float Reach)> Waves => waves;
+
+    /// <summary>How fast a wave runs, in tiles a second.</summary>
+    public const float WavePace = 5f;
+
+    /// <summary>Sends light through the stone from a place, as far as it reaches.</summary>
+    public void Wave(float x, float z, float reach)
+    {
+        waves.RemoveAll(w => Now - w.Born > w.Reach / WavePace);
+        if (waves.Count < 8) waves.Add((x, z, Now, reach));
+    }
+
     /// <summary>Someone has landed from a hop over a ledge: dust to both sides of their feet (none off water).</summary>
     public void Landing(Map map, int x, int y)
     {
         if (!map.InBounds(x, y) || map.IsIndoors || GroundBaker.IsWaterAt(map, x, y)) return;
         float cx = x + 0.5f, cz = y + 0.5f, ground = Relief.At(map, cx, cz);
+        if (map.IsVoid) Wave(cx, cz, 5f);
         var tint = DustOf(map.GetGroundTile(x, y));
         foreach (float side in new[] { -0.3f, 0.3f })
             pieces.Add(new Piece(Kind.Puff, new Vector3(cx + side, ground, cz + 0.25f), Now, tint, 0, side, 1.25f));
@@ -539,6 +558,7 @@ internal sealed partial class FieldLife
     {
         effects.RemoveAll(e => e.Marker == null && e.X == x && e.Y == y && e.Kind == kind);
         var foot = new Vector3(x + 0.5f, Relief.At(map, x + 0.5f, y + 0.5f), y + 0.5f);
+        if (map.IsVoid && kind is SceneEffect.Ripple or SceneEffect.Burst) Wave(x + 0.5f, y + 0.5f, 12f);
         effects.Add(new Lit(kind, x, y, foot, Now, seconds, hold ? double.PositiveInfinity : Now + seconds, way, SceneFx.SeedOf(x, y)));
     }
 

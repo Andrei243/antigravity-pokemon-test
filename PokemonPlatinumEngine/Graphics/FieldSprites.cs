@@ -54,6 +54,7 @@ internal static class FieldSprites
     /// </summary>
     public static string NameOn(Overworld.Map map, string species, bool grown) =>
         map.IsVoid && map.Name.EndsWith("GiratinaRoom", StringComparison.Ordinal) && species.StartsWith("Giratina", StringComparison.Ordinal) ? VastName(species)
+        : Distortion.IsTurnbackLair(map) && species.StartsWith("Giratina", StringComparison.Ordinal) ? GrownName(species)
         : map.IsVoid && Distortion.Keeper(species) != null ? species + KeeperMark + GrownMark
         : Overworld.Summit.Is(map) && Overworld.Summit.IsLord(species) ? LordName(species) : grown ? GrownName(species) : species;
 

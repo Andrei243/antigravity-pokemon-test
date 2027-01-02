@@ -53,7 +53,7 @@ public sealed partial class WorldRenderer
     // Once a frame, before anyone is gathered: whether it is still there, and a place come to with it there
     private void WatchTheLair(Map map, Player? player)
     {
-        if (!map.IsVoid) { lairSeen = null; return; }
+        if (!map.IsVoid && !Distortion.IsTurnbackLair(map)) { lairSeen = null; return; }
         bool here = false;
         foreach (var npc in map.NPCs) if (npc is { IsPokemon: true, Species: { } who } && who.StartsWith("Giratina", StringComparison.Ordinal))
             {
@@ -82,19 +82,21 @@ public sealed partial class WorldRenderer
     {
         if (lairLeft is not { } left || Core.Accessibility.ReduceMotion) return;
         float u = Math.Clamp((float)(Life.Now - left.When) / LeavingSeconds, 0f, 1f), t = Math.Clamp((u - 0.25f) / 0.75f, 0f, 1f);
-        float up = -0.5f * MathF.Sin(MathF.PI * Math.Clamp(u / 0.4f, 0f, 1f)) + LeavingTo * t * t * t;
+        // (in Turnback Cave it sinks back into the shadow it stands on)
+        float up = lairSeen is { IsVoid: false } ? -6f * u * u : -0.5f * MathF.Sin(MathF.PI * Math.Clamp(u / 0.4f, 0f, 1f)) + LeavingTo * t * t * t;
         pokemon.Add((left.At + new Vector3(0f, up, 0f), left.Name, CharacterSprites.FacingIndex(Player.YawOf(Direction.Down)), FieldSprites.FrameAt(time), false, 1f, false, left.At.Y, null));
     }
 
     // What Giratina draws round it: a glow that swells like breath, splinters that go about it, and sparks that fall toward it
     private void DrawGiratinasCourt(Map map, Camera3D camera, LightRig rig)
     {
-        if (!map.IsVoid || !map.Name.EndsWith("GiratinaRoom", StringComparison.Ordinal) || NoVoidLife) return;
+        bool standing = Distortion.IsTurnbackLair(map);
+        if (!standing && !(map.IsVoid && map.Name.EndsWith("GiratinaRoom", StringComparison.Ordinal)) || NoVoidLife) return;
         NPC? lord = null;
         foreach (var npc in map.NPCs) if (npc is { IsPokemon: true, Species: { } who } && who.StartsWith("Giratina", StringComparison.Ordinal)) lord = npc;
         if (lord == null) return;
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map), lit = Brightness(rig);
-        float x = lord.DrawX + 0.5f, z = lord.DrawY + 0.5f, foot = Relief.Under(map, x, z, lord.Level ?? 0f) + Hovering(map, lord.Species!), middle = foot + 2.6f * vs;
+        float x = lord.DrawX + 0.5f, z = lord.DrawY + 0.5f, foot = Relief.Under(map, x, z, lord.Level ?? 0f) + Hovering(map, lord.Species!), middle = foot + (standing ? 1.7f : 2.6f) * vs, share = standing ? 0.68f : 1f;
         float now = Core.Accessibility.ReduceMotion ? 0f : (float)(Life.Now % 3600.0);
         var sheet = SceneTextures.Distortion;
         Rlgl.DrawRenderBatchActive();
@@ -104,14 +106,14 @@ public sealed partial class WorldRenderer
         // (the glow is behind it, three discs one within another)
         Rlgl.SetBlendMode(BlendMode.Additive);
         float breath = 0.75f + 0.25f * MathF.Sin(now * 1.1f);
-        for (int i = 0; i < 4; i++) Put(DistortionArt.Disc, x, middle, z - 0.7f, 6.6f - i * 1.25f, new Color((int)(30 * breath), (int)(6 * breath), (int)(13 * breath), 255));
+        for (int i = 0; i < 4; i++) Put(DistortionArt.Disc, x, middle, z - 0.7f, (6.6f - i * 1.25f) * (standing ? 0.5f : 1f), new Color((int)(30 * breath), (int)(6 * breath), (int)(13 * breath), 255));
         Rlgl.DrawRenderBatchActive();
         Rlgl.SetBlendMode(BlendMode.Alpha);
         for (int i = 0; i < 16; i++)
         {
             // Two rings that lean against one another, those before it over it and the rest behind
             bool outer = i % 2 == 0;
-            float a = now * (outer ? 0.42f : -0.6f) + i * MathF.Tau / 16f, r = outer ? 3.9f : 3.1f;
+            float a = now * (outer ? 0.42f : -0.6f) + i * MathF.Tau / 16f, r = (outer ? 3.9f : 3.1f) * share;
             float ox = MathF.Cos(a) * r, oz = MathF.Sin(a) * 0.9f, tilt = (outer ? 0.34f : -0.42f) * ox;
             Put(DistortionArt.Splinter(i % DistortionArt.Splinters), x + ox, middle + (tilt + 0.25f * MathF.Sin(now * 0.9f + i)) * vs, z + oz, 1f, Dimmed(Color.White, 0.35f + 0.65f * lit));
         }
@@ -119,7 +121,7 @@ public sealed partial class WorldRenderer
         {
             float beat = now * (0.24f + 0.16f * GroundBaker.Rand01(i, 1, 3401)) + GroundBaker.Rand01(i, 2, 3401), u = beat - MathF.Floor(beat);
             int n = (int)MathF.Floor(beat);
-            float a = GroundBaker.Rand01(n, i, 3402) * MathF.Tau + u * 1.6f, r = 5.6f * (1f - u) + 0.6f;
+            float a = GroundBaker.Rand01(n, i, 3402) * MathF.Tau + u * 1.6f, r = (5.6f * (1f - u) + 0.6f) * share;
             Put(DistortionArt.Spark(i & 1), x + MathF.Cos(a) * r, middle + MathF.Sin(a) * r * 0.75f * vs, z + 0.4f, 1f, new Color(255, 150, 160, (int)(230f * MathF.Min(1f, MathF.Min(u * 5f, (1f - u) * 5f)))));
         }
         Rlgl.DrawRenderBatchActive();

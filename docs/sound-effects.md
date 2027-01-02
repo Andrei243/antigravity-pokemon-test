@@ -83,7 +83,7 @@ Every sound effect of the game (plan 05 · A3), what it stands for in the origin
 | `snowball` | `SEQ_SE_DP_FW291` | A snowball of the Snowpoint Gym bursts as the player slides into it fast enough (`ov5_021E06A8`). |
 | `gears` | `SEQ_SE_DP_GAGAGA` | The Sunyshore Gym's gears grind round as the player steps on a button on a hub (`SunyshoreGym_PressButton`). |
 | `thunder` | `SEQ_SE_DP_T_KAMI2` | Thunder cracking close, a fifth of a second after a storm's lightning (two strikes of three, as the original's storm chooses). |
-| `thunder_rumble` | `SEQ_SE_DP_T_KAMI` | Thunder rolling from further off, a second after the lightning (one strike of three). |
+| `thunder_rumble` | `SEQ_SE_DP_T_KAMI` | Thunder rolling from further off, a second after the lightning (one strike of three); in the Distortion World, a second and a half after a bolt far off in the void. |
 | `effect_burst` | — | A story's scene throws out a burst of light (`effect burst`, plan 09 · L11): a rush of air, a deep knock and a shimmer. The original plays its own sound in each such scene; this one stands for all of them. |
 | `effect_beam` | — | A column of light stands on a tile (`effect beam`): a hum rising with a slow waver and air rushing up inside it. |
 | `effect_rift` | — | A rift tears open in the air (`effect rift`): noise climbing through a narrow band in fits, over a low growl. |

@@ -92,6 +92,84 @@ internal static class Distortion
         return Heads[tone];
     }
 
+    /// <summary>Whether a texel of the map lies in a seam between two stones, of the floor or of the rock's top.</summary>
+    public static bool SeamAt(int px, int py, bool rock) => rock ? Shard(px, py, 12.5f, 0.42f, 3111).Edge < 1.1f : Shard(px, py, 27f, 0.85f, 3101).Edge < 1.5f;
+
+    /// <summary>The seams of a tile, as runs of texels along its rows, none longer than four, so that a ring of light is round.</summary>
+    public static (byte X, byte Y, byte Long)[] SeamsOf(int x, int z, bool rock)
+    {
+        var runs = new List<(byte, byte, byte)>();
+        for (int y = 0; y < T; y++)
+        {
+            int from = -1;
+            for (int i = 0; i <= T; i++)
+            {
+                bool on = i < T && SeamAt(x * T + i, z * T + y, rock);
+                if (on && from < 0) from = i;
+                if (from >= 0 && (!on || i - from == 4))
+                {
+                    runs.Add(((byte)from, (byte)y, (byte)(i - from)));
+                    from = on ? i : -1;
+                }
+            }
+        }
+        return runs.ToArray();
+    }
+
+    /// <summary>
+    /// The colour of a floor's void (style guide, "The Distortion World", "Each floor its own sky"): what the whirl's steps are
+    /// multiplied by, and how far it has gone over to Giratina's red, which grows from B6F down.
+    /// </summary>
+    public static (Vector3 Hue, float Red) SkyOf(string map) => map switch
+    {
+        "DistortionWorldB1F" => (new(0.66f, 1.14f, 1.1f), 0f),
+        "DistortionWorldB2F" => (new(0.82f, 0.94f, 1.32f), 0f),
+        "DistortionWorldB3F" => (new(0.5f, 1.2f, 1.24f), 0f),
+        "DistortionWorldB4F" => (new(0.56f, 1.56f, 0.9f), 0f),
+        "DistortionWorldB5F" => (new(1.36f, 0.84f, 1.16f), 0f),
+        "DistortionWorldB6F" => (new(1.5f, 0.98f, 0.8f), 0.12f),
+        "DistortionWorldB7F" => (new(1.06f, 0.94f, 0.92f), 0.74f),
+        "DistortionWorldTurnbackCaveRoom" => (new(0.78f, 1f, 1.22f), 0f),
+        _ => (Vector3.One, map.EndsWith("GiratinaRoom", StringComparison.Ordinal) ? 1f : 0f)
+    };
+
+    /// <summary>The place's light with a third of its floor's sky in it.</summary>
+    public static LightRig UnderTheSky(LightRig rig, string map)
+    {
+        var (hue, red) = SkyOf(map);
+        var by = Vector3.Lerp(Vector3.One, hue, 0.34f) * Vector3.Lerp(Vector3.One, new Vector3(1.14f, 0.9f, 0.96f), red);
+        // (whoever walks there keeps the colour of their own face)
+        return rig with { PeopleWash = MathF.Max(rig.PeopleWash, 0.7f), Light = rig.Light with { SunColor = rig.Light.SunColor * by, SkyAmbient = rig.Light.SkyAmbient * by, GroundAmbient = rig.Light.GroundAmbient * by } };
+    }
+
+    // ------------------------------------------------------------------ the far lightning
+
+    /// <summary>Every how long a bolt goes through the void far off, in seconds, and how long it is seen.</summary>
+    public const double BoltEvery = 19.0, BoltFor = 0.5;
+
+    /// <summary>Whether the thunder of a bolt comes in between two moments of the field's clock: a second and a half after it, as far off as it is.</summary>
+    public static bool ThunderBetween(double before, double now) =>
+        Math.Floor((before + 8.0 - 1.5) / BoltEvery) < Math.Floor((now + 8.0 - 1.5) / BoltEvery);
+
+    /// <summary>The bolt of a moment: how bright (0 for none) and its path, in shares of the picture.</summary>
+    public static float Bolt(double now, Span<Vector2> path)
+    {
+        double beat = (now + 8.0) / BoltEvery;
+        int n = (int)(Math.Floor(beat) % 100000);
+        float age = (float)((beat - Math.Floor(beat)) * BoltEvery);
+        if (age >= BoltFor) return 0f;
+        // (it strikes, is gone, and strikes again twice, weaker)
+        float bright = age < 0.09f ? 1f : age < 0.15f ? 0f : age < 0.24f ? 0.75f : age < 0.3f ? 0.15f : 0.5f * (1f - (age - 0.3f) / 0.2f);
+        var from = new Vector2(0.1f + 0.8f * Rand(n, 1, 3501), -0.05f);
+        var to = new Vector2(from.X + 0.5f * (Rand(n, 2, 3501) - 0.5f), 0.35f + 0.5f * Rand(n, 3, 3501));
+        for (int i = 0; i < path.Length; i++)
+        {
+            float t = i / (float)(path.Length - 1);
+            path[i] = Vector2.Lerp(from, to, t) + new Vector2((Rand(n * 31 + i, 4, 3501) - 0.5f) * 0.09f * MathF.Sin(MathF.PI * MathF.Min(1f, t * 1.2f + 0.05f)), 0f);
+        }
+        return bright;
+    }
+
     /// <summary>The line an island ends in over the void, one texel wide, and the one within it.</summary>
     public static readonly Color Brink = Rgb(196, 194, 222), BrinkTop = Rgb(150, 146, 186);
 
@@ -259,6 +337,9 @@ internal static class Distortion
         }
         return false;
     }
+
+    /// <summary>Whether a map is the room at the end of Turnback Cave, where Giratina stands in the world's own shape of it.</summary>
+    public static bool IsTurnbackLair(Map map) => map.Name == "TurnbackCaveGiratinaRoom";
 
     /// <summary>The light a guardian of the lakes hangs in there, or null for anyone else.</summary>
     public static Color? Keeper(string species) => species switch

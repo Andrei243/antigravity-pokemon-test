@@ -41,11 +41,12 @@ public sealed partial class WorldRenderer
         float down = tile.Y * high / (tile.X * wide);
         var look = new Vector2(camera.Target.X + (walls != null ? walls.Unfolded - walls.Feet.X : 0f), camera.Target.Z * down) * GroundBaker.ArtTile;
         // The heart of the whirl hangs over a room's far end, or under the middle of a floor, a long way down
+        var sky = Distortion.SkyOf(map.Name);
         bool lair = map.Name.EndsWith("GiratinaRoom", StringComparison.Ordinal);
         var heart = lair ? new Vector2(15.5f, 11.5f * down) * GroundBaker.ArtTile : new Vector2(map.FloorWidth / 2f, map.Height / 2f * down) * GroundBaker.ArtTile;
         float follows = lair ? 0.55f : 0.16f;
         var middle = size / 2f + (heart - look) * follows + (lair ? new Vector2(0f, -size.Y * 0.1f) : new Vector2(0f, -size.Y * 0.16f));
-        shaders.SetVoid(size, middle, look * 0.2f, Core.Accessibility.ReduceMotion ? 0f : (float)(Life.Now % 36000.0), lair ? 1f : 0f, walls?.Roll ?? 0f);
+        shaders.SetVoid(size, middle, look * 0.2f, Core.Accessibility.ReduceMotion ? 0f : (float)(Life.Now % 36000.0), sky.Red, walls?.Roll ?? 0f, sky.Hue);
         // (kept with room to spare, so that a lens that widens doesn't make it again every frame)
         if (whirl is not { } held || held.Texture.Width < across || held.Texture.Height < tall)
         {
@@ -71,9 +72,11 @@ public sealed partial class WorldRenderer
         var (size, look) = (voidSize, voidLook);
         Raylib.DrawTexturePro(painted.Texture, new Rectangle(0, painted.Texture.Height - size.Y, size.X, -size.Y), new Rectangle(0, 0, size.X * texel, size.Y * texel), Vector2.Zero, 0f, Color.White);
 
+        DrawFarLightning(size, texel);
         farIslands.Clear();
         Distortion.FarIslands(map.Name, look, size, Life.Now, farIslands);
         bool shadow = false;
+        var sky = Distortion.SkyOf(map.Name).Hue;
         float roll = walls?.Roll ?? 0f, cos = MathF.Cos(roll), sin = MathF.Sin(roll);
         foreach (var far in farIslands)
         {
@@ -90,10 +93,54 @@ public sealed partial class WorldRenderer
             // (the farthest are half as large, and more of the void lies before them)
             float scale = texel * (near ? 1f : 0.5f);
             var at = new Vector2(MathF.Round(island.At.X) * texel, MathF.Round(island.At.Y) * texel);
-            var tint = near ? new Color(150, 146, 190, 215) : new Color(108, 104, 160, 150);
+            var tint = InTheSky(near ? new Color(150, 146, 190, 215) : new Color(108, 104, 160, 150), sky);
             Raylib.DrawTexturePro(SceneTextures.VoidIslands, src, new Rectangle(at.X, at.Y, src.Width * scale, src.Height * scale), new Vector2(src.Width, src.Height) * scale / 2f, island.Turns * 90f - roll * 180f / MathF.PI, tint);
         }
         if (!shadow) DrawTheShadow(map, size, texel);
+    }
+
+    // A colour of the void's own things under a floor's sky: half of the sky's hue
+    private static Color InTheSky(Color c, Vector3 hue)
+    {
+        byte Part(byte v, float by) => (byte)Math.Clamp(v * (0.5f + 0.5f * by), 0f, 255f);
+        return new Color(Part(c.R, hue.X), Part(c.G, hue.Y), Part(c.B, hue.Z), c.A);
+    }
+
+    // Lightning a long way off, behind the far islands, and the void lit by it
+    private void DrawFarLightning(Vector2 size, float texel)
+    {
+        if (Core.Accessibility.ReduceMotion || Core.Accessibility.ReduceFlashes) return;
+        Span<Vector2> path = stackalloc Vector2[13];
+        float bright = Distortion.Bolt(Life.Now, path);
+        if (bright <= 0f) return;
+        Raylib.BeginBlendMode(BlendMode.Additive);
+        Raylib.DrawRectangle(0, 0, (int)(size.X * texel) + 1, (int)(size.Y * texel) + 1, new Color((int)(34 * bright), (int)(28 * bright), (int)(62 * bright), 255));
+        void Line(Vector2 a, Vector2 b, float thick, Color c)
+        {
+            var d = (b - a) * size;
+            int n = Math.Max(1, (int)MathF.Ceiling(MathF.Max(MathF.Abs(d.X), MathF.Abs(d.Y)) / 2f));
+            for (int i = 0; i < n; i++)
+            {
+                var at = (a * size + d * (i / (float)n));
+                Raylib.DrawRectangleV(new Vector2(MathF.Floor(at.X - thick / 2f), MathF.Floor(at.Y)) * texel, new Vector2(thick, 2f) * texel, c);
+            }
+        }
+        Color Of(int r, int g, int b) => new((int)(r * bright), (int)(g * bright), (int)(b * bright), 255);
+        for (int i = 1; i < path.Length; i++)
+        {
+            Line(path[i - 1], path[i], 7f, Of(40, 26, 88));
+            Line(path[i - 1], path[i], i < 8 ? 2f : 1f, Of(190, 176, 255));
+            // (two arms leave it, and come to nothing)
+            if (i is not (4 or 7)) continue;
+            var arm = path[i];
+            for (int k = 0; k < 3; k++)
+            {
+                var to = arm + new Vector2((i == 4 ? 1f : -1f) * (0.035f + 0.02f * k), 0.045f + 0.02f * ((k + i) % 2));
+                Line(arm, to, 1f, Of(130 - 30 * k, 112 - 28 * k, 210 - 40 * k));
+                arm = to;
+            }
+        }
+        Raylib.EndBlendMode();
     }
 
     // What swims there: a long body, six ragged wings and two red eyes, seen for a while and gone

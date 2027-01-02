@@ -496,6 +496,7 @@ uniform vec2 heart;
 uniform vec2 way;
 uniform float time;
 uniform float lair;
+uniform vec3 hue;
 uniform float turn;
 out vec4 finalColor;
 const vec3 steps[8] = vec3[8](
@@ -527,7 +528,7 @@ void main()
     // (the border between two steps is broken by a texel's pattern, as the field's art is)
     float speck = (mod(p.x + p.y * 2.0, 4.0) < 1.0 ? 0.16 : 0.0);
     int k = int(min(rung + speck, 7.99));
-    vec3 color = mix(steps[k], red[k], lair * 0.72 + (1.0 - lair) * 0.55 * smoothstep(0.62, 0.8, across) * step(2.0, rung));
+    vec3 color = mix(steps[k], red[k], lair * 0.72 + (1.0 - lair) * 0.55 * smoothstep(0.62, 0.8, across) * step(2.0, rung)) * mix(vec3(1.0), hue, 1.0 - 0.6 * lair);
     // Lights so far off that they do not move with anything, each opening and closing
     vec2 q = p + floor(way * 0.3), c = floor(q / 19.0), f = q - c * 19.0;
     vec2 o = 2.0 + floor(vec2(Hash(c), Hash(c + 7.0)) * 15.0);
@@ -1909,8 +1910,9 @@ void main()
 
     /// <summary>What the void's program is told: the picture's size in texels, where the heart of its whirl is, how far the camera has come, the time, and how near the lair it is.</summary>
     /// <param name="turn">How far the world is turned (<see cref="GravityView.Roll"/>): the void turns with it.</param>
-    public void SetVoid(Vector2 size, Vector2 heart, Vector2 way, float time, float lair, float turn = 0f)
+    public void SetVoid(Vector2 size, Vector2 heart, Vector2 way, float time, float lair, float turn = 0f, Vector3? hue = null)
     {
+        Set(Void, "hue", hue ?? Vector3.One);
         Set(Void, "turn", turn);
         Set(Void, "size", size);
         Set(Void, "heart", heart);
