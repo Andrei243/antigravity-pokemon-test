@@ -167,4 +167,41 @@ public class SummitTests
     [Fact]
     public void TheWindIsHeardThere() =>
         Assert.Contains(FieldAmbience.Around(The("SpearPillar"), 31, 30), l => l.Bed == PokemonPlatinumEngine.Audio.AmbienceBed.Wind);
+
+    public static TheoryData<string, string> Abroad => new()
+    {
+        { "BellTower_Roof", nameof(SummitLook.Roof) }, { "SkyPillar_Top", nameof(SummitLook.Pillar) }, { "MtSilverCave_Summit", nameof(SummitLook.Silver) }, { "WhirlIslands_LugiaCave", nameof(SummitLook.Deep) }
+    };
+
+    [Theory, MemberData(nameof(Abroad))]
+    public void AHighPlaceOfAnotherRegionIsWholeUnderWhoeverWalksItAndHasItsOwnStage(string name, string expected)
+    {
+        var map = The(name);
+        var look = Enum.Parse<SummitLook>(expected);
+        Assert.Equal(look, Summit.LookOf(map));
+        Assert.True(Summit.IsAbroad(look));
+        var plan = Summit.Of(map)!;
+        int walked = 0;
+        for (int y = 0; y < map.Height; y++)
+            for (int x = 0; x < map.Width; x++)
+            {
+                if (!plan.Dry(x, y) || map.GetWarpAt(x, y) != null) continue;
+                walked++;
+                for (int i = 0; i < Summit.Cells * Summit.Cells; i++)
+                    Assert.NotEqual(0, plan.At(x * Summit.Cells + i % Summit.Cells, y * Summit.Cells + i / Summit.Cells));
+                var spec = ArenaSpec.For(map, x, y);
+                Assert.Equal(BattleArena.Summit, spec.Kind);
+                Assert.Equal(look, spec.Summit);
+            }
+        Assert.True(walked > 10, $"{walked} tiles of {name} are walked");
+    }
+
+    [Fact]
+    public void LugiasCavernHasNoHour()
+    {
+        var noon = ArtLook.ArenaRig(new ArenaSpec(BattleArena.Summit) { Summit = SummitLook.Deep }, 12f);
+        var night = ArtLook.ArenaRig(new ArenaSpec(BattleArena.Summit) { Summit = SummitLook.Deep }, 1f);
+        Assert.Equal(noon.Light.SunColor, night.Light.SunColor);
+        Assert.Equal(noon.FogColor, night.FogColor);
+    }
 }

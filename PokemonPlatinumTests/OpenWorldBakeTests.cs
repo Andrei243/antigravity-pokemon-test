@@ -241,8 +241,14 @@ public class OpenWorldBakeTests
                         }
                 }
                 bool Outside(OpenPos p) => p.X < -31_000 || p.X > 31_900 || p.Z < -31_000 || p.Z > 31_900;
-                var open = edges.Where(e => e.Value != 2 && !(Outside(e.Key.Item1) && Outside(e.Key.Item2))).Select(e => e.Key).ToList();
-                Assert.True(open.Count == 0, $"levels {a} and {b}: {open.Count} edges inside the block not two faces', the first {string.Join("; ", open.Take(3))}");
+                // (four faces at an edge is a pinch, where two walls of a cave's eaten rock touch in one cell: as closed as two.
+                // There are few, and none but at a carve; an odd number would be a hole)
+                var land = lab.Value.Land;
+                bool AtACarve(OpenPos p) => land.Carves.Any(c => c.Distance(new D3(p.X / 1000.0, p.Y / 1000.0, p.Z / 1000.0)) < CaveRock.Most + 0.5);
+                var pinched = edges.Where(e => e.Value == 4 && AtACarve(e.Key.Item1)).Select(e => e.Key).ToHashSet();
+                Assert.InRange(pinched.Count, 0, 12);
+                var open = edges.Where(e => e.Value != 2 && !pinched.Contains(e.Key) && !(Outside(e.Key.Item1) && Outside(e.Key.Item2))).Select(e => e.Key).ToList();
+                Assert.True(open.Count == 0, $"levels {a} and {b}: {open.Count} edges inside the block not two faces', the first {string.Join("; ", open.Take(5).Select(o => $"{o} {edges[o]}"))}");
             }
 
         static OpenPos Pos(ChunkMesh c, int v) => new(c.Positions[v * 3], c.Positions[v * 3 + 1], c.Positions[v * 3 + 2]);
@@ -292,7 +298,9 @@ public class OpenWorldBakeTests
         // The finest by the field (air just in front of each face away from a carve's sharp edges, rock just behind);
         // every level by its vertices' normals, which are the finest's: a thinned face turned over would disagree
         var land = lab.Value.Land;
-        bool NearACarve(D3 p) => land.Carves.Concat(land.Additions).Any(c => p.X > c.Min.X - 1 && p.X < c.Max.X + 1 && p.Z > c.Min.Z - 1 && p.Z < c.Max.Z + 1 && p.Y < c.Max.Y + 1);
+        // (a cave's rock is eaten out from its shape by as much as CaveRock.Most)
+        const double by = CaveRock.Most + 1;
+        bool NearACarve(D3 p) => land.Carves.Concat(land.Additions).Any(c => p.X > c.Min.X - by && p.X < c.Max.X + by && p.Z > c.Min.Z - by && p.Z < c.Max.Z + by && p.Y < c.Max.Y + by);
         int faces = 0, wrong = 0;
         var turned = new List<string>();
         foreach (var levels in hill.Value.Values)
@@ -310,13 +318,14 @@ public class OpenWorldBakeTests
                     faces++;
                     if (land.Field(middle + n * 0.05) <= 0 || land.Field(middle - n * 0.05) >= 0) wrong++;
                 }
-        Assert.True(faces > 30_000);
+        Assert.True(faces > 20_000, $"{faces} faces away from a carve");
         Assert.True(wrong == 0, $"{wrong} of {faces} faces of the finest don't face the air");
         // Away from a carve none; at one, where its shell is thinner than a cell (the tunnel's roof under the hill's
         // flank at x ±19) the finest has a few, and a thinned level never more than the finest has
         Assert.True(turned.All(t => t.EndsWith("near a carve")), $"faces turned against their vertices' normals: {string.Join("; ", turned.Where(t => !t.EndsWith("near a carve")).Take(12))}");
         int finestTurned = turned.Count(t => t.StartsWith("level 0"));
-        Assert.True(finestTurned <= 8, $"{finestTurned} faces of the finest turned at a carve's thin shell");
+        // (eight before a cave's rock was eaten into lumps, chips and niches, twenty-one with it, of forty thousand)
+        Assert.True(finestTurned <= 30, $"{finestTurned} faces of the finest turned at a carve's thin shell");
         for (int level = 1; level < 3; level++)
             Assert.True(turned.Count(t => t.StartsWith($"level {level}")) <= finestTurned, $"level {level} turns more faces than the finest: {string.Join("; ", turned)}");
     }

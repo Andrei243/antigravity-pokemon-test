@@ -52,6 +52,8 @@ second fight, a contest with nothing to show): the report's 4.36 to 4.44. Three 
 An eighteenth pass on 2027-01-02, with four agents reading what had been built since (battles in real time, the open regions' trials,
 fishing and swimmers, the Crown Tundra, Kitakami to Mochi Mayhem), mended some forty more, among them every catch forgetting where it was
 met, four chapters that a run's rules stopped for good and a crater with no way out: the report's 4.45 to 4.52. One question came of it.
+A nineteenth pass the same day mended what the whole suite had said of the open regions' land (a lip of rock that held the body, a mesh that led
+where nobody can walk, caves with roofs too thin) and baked the seven maps again: the report's 4.54 to 4.57.
 
 ## 1. Wants your ruling or your acceptance
 
@@ -104,17 +106,6 @@ on that day: a Champion of any region is obeyed everywhere, and the side regions
   Crown Tundra's scientist, smith, turnip man and mayor speak as on the first day, and Peony of a king who may have been let go; and the
   list of what to do next speaks of Loyalty Plaza before Kieran has been spoken to a second time.
 - **Nicoleta's skiff** never asks whether it still floats: whether a beach within reach of the course can be sailed up is not known.
-- **The navigation mesh drops over a rim the body can't climb** (found 2027-01-02 by the whole-game run of Galar, red since the land was made
-  wild on 2026-12-25): a link down (`NavBake.Open`) looks at the knee's and the head's height and at where it lands, never at the ground between,
-  so it leads over a low lip of rock whose near face is steeper than 40°, which the body slides back off. Route 3's is at (-81, 20.6, -762), on the
-  way to the Galar Mine. **A player walks round it** (walked with the game's own capsule); only what follows the mesh stops there: the bot, which then gives up fifty-seven legs
-  (`PlaythroughGalarTests`, two of its three). The mend is one check along the link, and the mesh of every open region baked again.
-- **Caves are roughened into roofs that were already thin** (`CaveRock`, since 2026-12-28): it eats the rock outward from every tunnel, the
-  roof included, by a share of what is there. `ContentTests.TheGamesOwnFilesPass` names Carpathia's tunnel under the crest (21 cm of rock),
-  the Crown Tundra's Roaring-Sea Caves (34 cm) and the Terarium's Chargestone Cavern (36 cm), each under a square metre, and six tests of
-  the baker's own lab fail on the same (`OpenWorldPlacesTests`, `OpenWorldBakeTests`, `OpenWorldPrototypeTests`, `OpenWorldCapsuleTests`: a
-  roof of 5 cm, faces turned the wrong way). Read from the code, not traced by turning it off. `TerrainWorld.Carved` could leave half a metre over every carve; then a
-  bake of the regions.
 
 ## 3. Not reached, or could not be read
 

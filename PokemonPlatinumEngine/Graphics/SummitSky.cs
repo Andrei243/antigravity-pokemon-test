@@ -79,7 +79,7 @@ internal static class SummitSky
             SummitLook.Origin => (new Vector3(1.04f, 1.07f, 1.12f), new Vector3(1.0f, 1.0f, 1.08f), new Vector3(1.0f, 0.98f, 1.06f), new Vector3(1.01f, 1f, 1f), 0.96f, new Vector3(1f, 0.9f, 0.66f)),
             _ => (Vector3.One, Vector3.One, Vector3.One, Vector3.One, 1f, rig.GlowColor)
         };
-        if (look == SummitLook.Whole) return thin;
+        if (look == SummitLook.Whole || Summit.IsAbroad(look)) return thin;
         (sun, sky, shadow, high) = (Vector3.Lerp(Vector3.One, sun, share), Vector3.Lerp(Vector3.One, sky, share), Vector3.Lerp(Vector3.One, shadow, share), Vector3.Lerp(Vector3.One, high, share));
         saturation = 1f + (saturation - 1f) * share;
         return thin with
@@ -113,6 +113,7 @@ internal static class SummitSky
     /// <summary>The light of a battle on the summit: the same over a battle's own, under a sky in the colours of its sea of clouds.</summary>
     public static LightRig OnStage(LightRig rig, float hour, SummitLook look)
     {
+        if (Summit.IsAbroad(look)) return HighSky.OnStage(rig, look);
         // (half of a summit's colour: a Pokémon is still told by its own)
         var lit = Lit(rig, look, 0.5f) with { FogAmount = rig.FogAmount * 0.6f, LampGlow = MathF.Max(rig.LampGlow, 0.45f) };
         if (look == SummitLook.Whole) return lit;

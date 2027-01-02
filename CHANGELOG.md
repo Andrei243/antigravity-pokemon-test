@@ -11,6 +11,11 @@ What changes from one release to the next, for players. Every session's close-ou
 - The three guardians of the lakes hang in the Distortion World in light of their own, and streak away home once their boulder is at rest; the stones Cynthia points at really rise; Cyrus can be glimpsed far across the gap; and the place has a sound of its own.
 - Spear Pillar has been built anew. The temple at the top of Mt. Coronet is a ruin broken off over a sea of clouds, with a great wheel of time and space in its floor whose carvings glow, fluted columns under turning crystals, pieces of the temple floating about it and a gate at its head. It has a dawn, an evening and a night of its own, and once the sky is torn, or Dialga or Palkia waits there, all of it changes. When Cyrus calls them, Dialga and Palkia come out of towering rifts at their true size, and the sky turns with them. Battles on the summit are fought on the temple's floor over the clouds, no longer in a cave.
 - The Hall of Origin is a place to remember: a stair of glass out of the dawn clouds, a round floor of pearl and gold with the colours of all eighteen types, and a wheel of stars turning behind it. It wakes as Arceus waits there, Arceus stands at its true size, and your battle is fought before the same stars.
+- The Bell Tower's roof in Johto is a place to meet Ho-Oh at last: a red-railed floor over glazed tiles high above Ecruteak's maples, a great golden bell, a rainbow, and Ho-Oh itself at its true size.
+- The top of Sky Pillar is a broken court over the clouds, so high that stars show by day, with a serpent of jade lit in its floor and Rayquaza coiled over it.
+- Mt. Silver's summit is a ridge of snow over the clouds, with a tent and a fire where somebody has been waiting for years, and northern lights after dark.
+- Lugia's cavern is a dark lake under falling water on every side, with crystals, whirlpools and one shaft of light on the pool where Lugia rests, twice the size it was.
+- Battles in those four places are fought there, each on a stage of its own.
 - Mt. Coronet's open faces, Routes 216 and 217, Lake Acuity's shore and Snowpoint City lie under real snow: on the rocks, along the cliffs with icicles under them, in the tall grass and on every bough. The light there is no longer so blue.
 - It snows over Hisui's Alabaster Icelands, as it always should have.
 - The open regions have a minimap: a little model of the land in the corner of the screen, with hills that stand up, houses, woods and glittering water, lit by the same sun, with its windows lit at night and the caves cut open. Its rim wears each region's own pattern. P makes it large; OPTIONS, DISPLAY, Minimap keeps north at the top or puts it away.
@@ -40,6 +45,9 @@ What changes from one release to the next, for players. Every session's close-ou
 - The fans of Nimbasa's Musical Theater keep the gift they brought you until you come for it.
 - Mochi's night stays night when you save and come back.
 - A few walls, lamps and a bench of the open regions that hung in the air stand on the ground.
+- In the open regions you no longer stop dead at a low edge of rock: whatever is no higher than your knee, you step over.
+- In Galar, the way from Stow-on-Side to Ballonlea goes through Glimwood Tangle again: a hole had opened in the ridge beside it. In Carpathia's salt mine, the wall beside the foundry's iron door is whole.
+- Arms no longer show through short sleeves when people reach out, ride or throw.
 - There's a Max Revive on Mt. Coronet's second floor, past the rock bridges.
 - Riding the Bicycle in the later regions, your hands are on the handlebars.
 - A skirt covers the legs through the whole of a stride, and a shiny Bascurage has its own colours.

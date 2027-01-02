@@ -79,6 +79,9 @@ internal static partial class ArenaFx
                 Motes(fx, time, 34, Rgba(120, 240, 230, 150), 0.055f, new Vector3(0.03f, 0.62f, 0.02f));
                 Motes(fx, time * 0.8f + 40f, 22, Rgba(196, 130, 255, 130), 0.05f, new Vector3(-0.05f, 0.45f, 0.03f));
                 break;
+            case BattleArena.Summit when Summit.IsAbroad(spec.Summit):
+                HighAir(fx, spec.Summit, time, night, own);
+                break;
             case BattleArena.Summit:
                 // Mt. Coronet's summit: cloud blowing past below, and what its own air is full of
                 Wisps(fx, time, night || spec.Summit == SummitLook.Torn);
@@ -96,6 +99,70 @@ internal static partial class ArenaFx
                 SeaBubbles(fx, time);
                 LightShafts(fx, time, Rgba(170, 236, 226), 40);
                 Motes(fx, time, 26, Rgba(214, 240, 236, 110), 0.04f, new Vector3(0.06f, 0.04f, 0.02f));
+                break;
+        }
+    }
+
+    // The air of a high place, and of Lugia's cavern (style guide, "High places", "The stages")
+    private static void HighAir(FxList fx, SummitLook look, float time, bool night, float own)
+    {
+        switch (look)
+        {
+            case SummitLook.Roof:
+                // Leaves of the city's maples, and gold in the light about the bell
+                Wisps(fx, time, night);
+                for (int i = 0; i < 30; i++)
+                {
+                    var p = Drift(i, time, NearMin, NearMax, new Vector3(1f + R(i, 3), -0.5f - 0.5f * R(i, 4), 0.12f), 60);
+                    p.Y += 0.3f * MathF.Sin(time * 1.9f + i);
+                    float u = (p.Y - NearMin.Y) / (NearMax.Y - NearMin.Y);
+                    var hue = (i % 3) switch { 0 => Rgba(236, 84, 44), 1 => Rgba(248, 150, 52), _ => Rgba(206, 44, 52) };
+                    fx.Sprite(FxShape.Leaf, p, 0.13f + 0.07f * R(i, 5), Rgba(hue.R, hue.G, hue.B, (int)(235 * EdgeFade(u))), FxBlend.Alpha, time * (1.4f + R(i, 6)) + i, depth: true);
+                }
+                Motes(fx, time, 22, Rgba(255, 214, 130, 170), 0.045f, new Vector3(0.1f, 0.3f, 0.02f));
+                break;
+            case SummitLook.Pillar:
+                // The wind never drops here, and the jade gives off a light of its own
+                Wisps(fx, time * 2.2f, night);
+                Motes(fx, time, 34, Rgba(120, 255, 186, 180), 0.05f, new Vector3(0.5f, 0.35f, 0.06f));
+                break;
+            case SummitLook.Deep:
+            {
+                // The falls run, spray stands at their foot, and the dust turns in the shaft of light
+                for (int i = 0; i < 130; i++)
+                {
+                    float a = -1.35f + 2.7f * R(i, 71), share = (time * (0.42f + 0.3f * R(i, 72)) + R(i, 73)) % 1f;
+                    var p = BattleArenas.FallsFoot(a);
+                    p = Vector3.Lerp(p, new Vector3(-2.6f, 0f, 5f), 0.03f) with { Y = 9.5f - 9.5f * share * (0.5f + 0.5f * share) };
+                    fx.Streak(FxShape.Streak, p, Vector3.UnitY, 0.34f + 0.3f * R(i, 74), 1.5f + 1.6f * R(i, 75), Rgba(206, 236, 255, (int)(150 * EdgeFade(share))), FxBlend.Alpha, depth: true);
+                }
+                for (int i = 0; i < 22; i++)
+                {
+                    float a = -1.3f + 2.6f * (i + 0.5f) / 22f, swell = 0.5f + 0.5f * MathF.Sin(time * 0.7f + i * 2.1f);
+                    var p = Vector3.Lerp(BattleArenas.FallsFoot(a), new Vector3(-2.6f, 0f, 5f), 0.1f);
+                    fx.Sprite(FxShape.Smoke, p with { Y = 0.5f + 0.4f * swell }, 1.9f + 0.5f * swell, Rgba(176, 214, 240, 62), FxBlend.Alpha, i + time * 0.06f, depth: true);
+                }
+                Glints(fx, time, night: true);
+                Motes(fx, time, 40, Rgba(176, 236, 255, 190), 0.05f, new Vector3(0.05f, 0.22f, 0.02f));
+                break;
+            }
+            default:
+                // Snow on the wind, and the fire; after dark the lights of the far north stand over it
+                Wisps(fx, time, night);
+                if (night)
+                    for (int i = 0; i < 26; i++)
+                    {
+                        float x = -46f + 3.5f * i, wave = MathF.Sin(i * 0.5f + time * 0.22f), y = 7.2f + 1.3f * wave + 0.9f * MathF.Sin(i * 0.21f - time * 0.1f);
+                        var hue = i % 5 == 3 ? Rgba(150, 130, 255) : wave > 0.2f ? Rgba(96, 255, 206) : Rgba(70, 214, 240);
+                        fx.Streak(FxShape.Glow, new Vector3(x, y, -74f), new Vector3(0.1f, 1f, 0f), 3.4f, 2.2f, Rgba(hue.R, hue.G, hue.B, (int)(84 + 34 * MathF.Sin(time * 0.7f + i * 1.3f))), depth: true);
+                    }
+                if (own > 0f) Snowfall(fx, time, 80, own * 0.9f);
+                for (int i = 0; i < 9; i++)
+                {
+                    float share = (time * (1.1f + 0.5f * R(i, 81)) + R(i, 82)) % 1f, aside = 0.2f * (R(i, 83) - 0.5f) * (1f - share);
+                    fx.Sprite(FxShape.Flame, BattleArenas.SilverFire + new Vector3(aside, 0.32f + 0.8f * share, 0.15f), 0.4f * (1f - 0.6f * share), i % 2 == 0 ? Rgba(255, 138, 44, (int)(230 * (1f - share))) : Rgba(255, 216, 110, (int)(230 * (1f - share))), FxBlend.Add, 0f, depth: true);
+                    fx.Sprite(FxShape.Ember, BattleArenas.SilverFire + new Vector3(0.5f * MathF.Sin(time + i * 2f) * share, 0.9f + 2.6f * share, 0.15f), 0.05f, Rgba(255, 190, 90, (int)(220 * (1f - share))), FxBlend.Add, 0f, depth: true);
+                }
                 break;
         }
     }

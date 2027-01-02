@@ -331,7 +331,12 @@ internal sealed partial class MapScene
     {
         SceneTextures.Warm();
         if (map.IsIndoors) return;
-        if (Summit.Is(map)) { _ = SceneTextures.SummitCliff; _ = SceneTextures.SummitRoot; _ = SceneTextures.OriginCurtain; }
+        if (Summit.LookOf(map) is { } look)
+        {
+            _ = SceneTextures.CliffOf(look);
+            _ = SceneTextures.RootOf(look);
+            if (look == SummitLook.Roof) { _ = SceneTextures.PagodaEave; _ = SceneTextures.PagodaLower; _ = SceneTextures.PagodaWall; }
+        }
         foreach (var b in BuildingsIn(map, chunk))
         {
             var style = BuildingArt.StyleOf(b, map.ArchitectureAt(b.X0, b.Y0));
@@ -393,6 +398,7 @@ internal sealed partial class MapScene
             if (waterMask != null) scene.AddWater(waterMesh, batches);
             scene.AddFaces(batches);
         }
+        else if (Summit.Of(map) is { Abroad: true } high) scene.AddAbroad(high, batches, kit);
         else if (Summit.Of(map) is { } summit)
         {
             scene.AddSummitEdges(summit, batches);
@@ -639,6 +645,7 @@ internal sealed partial class MapScene
     private void AddGround(MeshBuilder b, MeshBuilder flat)
     {
         float tilesW = ground.Width, tilesH = ground.Height;
+        var pagoda = Summit.Of(Map) is { Look: SummitLook.Roof } roof ? roof : null;
         for (int ty = ground.Y; ty < ground.Bottom; ty++)
         {
             for (int tx = ground.X; tx < ground.Right; tx++)
@@ -658,6 +665,12 @@ internal sealed partial class MapScene
                     continue;
                 }
 
+                // (the Bell Tower's roof is laid to its own hips and eaves, not a tile at a time)
+                if (pagoda?.Walked(tx, ty) == false)
+                {
+                    AddRoofTile(b, tx, ty, u0, v0, u1, v1);
+                    continue;
+                }
                 // With relief each tile lies at its own corners' heights: flat, a slope, or a bank up to a higher neighbour
                 var (nw, ne, sw, se) = Relief.Corners(Map, tx, ty);
                 if (Relief.Deck(Map, tx, ty) is { } deck)

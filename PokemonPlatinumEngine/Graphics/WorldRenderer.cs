@@ -696,7 +696,8 @@ public sealed partial class WorldRenderer
         // The thin air of Mt. Coronet's summit, and what shines through where it is torn or opened (style guide, "Spear Pillar")
         var summit = Summit.Of(map);
         // (the Hall of Origin stands in one light whatever the hour)
-        if (summit is { Look: SummitLook.Origin }) rig = SummitSky.Lit(ArtLook.FieldRig(10f, map), summit.Look);
+        if (summit is { Abroad: true }) rig = HighSky.Lit(ArtLook.FieldRig(hour, indoors: false), summit.Look, LordHere(map, summit));
+        else if (summit is { Look: SummitLook.Origin }) rig = SummitSky.Lit(ArtLook.FieldRig(10f, map), summit.Look);
         else if (summit != null) rig = SummitSky.Stormed(rig, summit.Look, StormOver(map, summit));
         // Each floor of the Distortion World has a little of its own sky's colour in its light
         if (map.IsVoid) rig = Distortion.UnderTheSky(rig, map.Name);
@@ -741,7 +742,8 @@ public sealed partial class WorldRenderer
         // The rig's own moves: where it has been sent, its lens, the bars and the field's pace (plan 09 · L4)
         Camera.Advance(step);
         var look = Camera.Look(new Vector2(followX, followZ));
-        if (summit != null) look.Y -= SummitSky.Ahead(look.Y, summit.Look) + SummitSky.LooksUp(StormOver(map, summit));
+        if (summit is { Abroad: true }) look.Y -= HighSky.Ahead(look.Y, summit.Look, LordHere(map, summit));
+        else if (summit != null) look.Y -= SummitSky.Ahead(look.Y, summit.Look) + SummitSky.LooksUp(StormOver(map, summit));
         var camera = BuildCamera(map, roomFrame, look.X, look.Y, easedGround);
         // A held lens's step (a mythical Pokémon's way in, plan 09 · L14) moves the camera and what it looks at
         // together, in whole texels, in a room as in the open
@@ -1231,7 +1233,8 @@ public sealed partial class WorldRenderer
         var (farOff, nearOff, halfW) = VisibleGround(t.Y - groundY, lens, aspect);
         // A cave ends at its rock and the Distortion World at its edge: the view stays inside them. The open country
         // shows a few tiles of forest past its edge
-        float overscan = map.IsCave || map.IsVoid ? 0f : 4f;
+        bool airy = Summit.LookOf(map) is { } high && Summit.IsAbroad(high);
+        float overscan = airy ? 8f : map.IsCave || map.IsVoid ? 0f : 4f;
         // The cinema bars hide the picture's top and bottom: while they are in, the view may run past the map's
         // edge by what they cover, or a Pokémon at the edge of a cave (Articuno on the Seafoam Islands' top row)
         // stands under the bar (plan 29)
@@ -1240,7 +1243,7 @@ public sealed partial class WorldRenderer
         t.X = ClampOrCenter(t.X, -overscan + halfW, map.FloorWidth + overscan - halfW);
         // A cave whose open ground is narrower than the picture (the Ruins of Alph's chambers, a room in the corner of
         // its chunk with rock round it) is looked at from the middle of that ground, not pushed against the chunk's edge
-        if (map.IsCave && map.OpenColumns() is { } open && open.Max + 2f - (open.Min - 1f) < 2f * halfW)
+        if (map.IsCave && !airy && map.OpenColumns() is { } open && open.Max + 2f - (open.Min - 1f) < 2f * halfW)
             t.X = (open.Min - 1f + open.Max + 2f) / 2f;
         t.Z = ClampOrCenter(t.Z, -overscan - farOff - barred, map.Height + overscan - nearOff + barred);
         // (the floors' edges are no edge to a world that is turning)
@@ -2300,7 +2303,8 @@ public sealed partial class WorldRenderer
         Raylib.EndMode3D();
         Raylib.EndTextureMode();
         shaders.SetUpright(ArtLook.FieldUpright, pitchDeg, StraightGround);
-        shaders.SetWaterMirror(true, Raymath.MatrixMultiply(mirrorView, mirrorProjection), plane, pitchDeg);
+        mirrorVP = Raymath.MatrixMultiply(mirrorView, mirrorProjection);
+        shaders.SetWaterMirror(true, mirrorVP, plane, pitchDeg);
     }
 
     /// <summary>

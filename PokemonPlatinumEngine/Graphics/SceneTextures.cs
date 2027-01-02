@@ -290,6 +290,37 @@ internal static class SceneTextures
     public static Texture2D SummitRoot => Get("summit.root", SummitArt.Root, repeat: false);
     /// <inheritdoc cref="SummitCliff"/>
     public static Texture2D SummitThings => Get("summit.things", SummitArt.Sheet, repeat: false);
+    /// <summary>The side of a summit's floor by which summit it is, and of a piece that has come away from it (style guide, "Spear Pillar", "The Hall of Origin", "High places").</summary>
+    public static Texture2D CliffOf(Overworld.SummitLook look) => look switch
+    {
+        Overworld.SummitLook.Origin => OriginCurtain,
+        Overworld.SummitLook.Pillar => Get("pillar.wall", HighArt.PillarWall, repeat: true),
+        Overworld.SummitLook.Silver => Get("silver.cliff", HighArt.SilverCliff, repeat: true),
+        Overworld.SummitLook.Deep => Get("cavern.cliff", CavernArt.Cliff, repeat: true),
+        _ => SummitCliff
+    };
+    /// <inheritdoc cref="CliffOf"/>
+    public static Texture2D RootOf(Overworld.SummitLook look) => look == Overworld.SummitLook.Pillar ? Get("pillar.root", HighArt.PillarRoot, repeat: false) : SummitRoot;
+    /// <summary>The Bell Tower (style guide, "High places"): what is under its eaves, the roof of a storey further down and the wall it springs from, and the sheet of its bell, lanterns and leaves.</summary>
+    public static Texture2D PagodaEave => Get("pagoda.eave", PagodaArt.Eave, repeat: true);
+    /// <inheritdoc cref="PagodaEave"/>
+    public static Texture2D PagodaLower => Get("pagoda.lower", PagodaArt.Lower, repeat: false);
+    /// <inheritdoc cref="PagodaEave"/>
+    public static Texture2D PagodaWall => Get("pagoda.wall", PagodaArt.Wall, repeat: true);
+    /// <inheritdoc cref="PagodaEave"/>
+    public static Texture2D PagodaThings => Get("pagoda.things", PagodaArt.Sheet, repeat: false);
+    /// <summary>A rainbow laid on the clouds, in its own colours.</summary>
+    public static Texture2D Rainbow => Get("high.rainbow", HighSky.Bow, repeat: false);
+    /// <summary>What moves on Sky Pillar and Mt. Silver, and the light in the pillar's inlay.</summary>
+    public static Texture2D HighThings => Get("high.things", HighArt.Sheet, repeat: false);
+    /// <summary>Lugia's cavern (style guide, "High places", "Lugia's cavern"): the water that falls round it, what hangs in its air, and how far its lake is from a shore.</summary>
+    public static Texture2D CavernFalls => Get("cavern.falls", CavernArt.Falls, repeat: true);
+    /// <inheritdoc cref="CavernFalls"/>
+    public static Texture2D CavernThings => Get("cavern.things", CavernArt.Sheet, repeat: false);
+    /// <inheritdoc cref="CavernFalls"/>
+    public static Texture2D CavernShore(Overworld.Summit plan) => Get("cavern.shore", () => CavernArt.Shore(plan), repeat: false);
+    /// <inheritdoc cref="HighThings"/>
+    public static Texture2D PillarGlow(Overworld.Summit plan) => Get("pillar.glow", () => HighArt.PillarGlow(plan), repeat: false);
     /// <summary>The whirl in the torn summit's floor, and the one in its gate's mouth: made the first time a summit that has one is drawn.</summary>
     public static Texture2D SummitTear => Get("summit.tear", () => SummitArt.Whirl(SummitArt.TearWide, grey: false), repeat: false);
     /// <inheritdoc cref="SummitTear"/>
@@ -312,6 +343,17 @@ internal static class SceneTextures
     public static Texture2D OriginHaloSoft => Smooth("origin.soft.halo", () => OriginArt.HaloPicture(768));
     /// <inheritdoc cref="OriginFloorSoft"/>
     public static Texture2D OriginWheelSoft => Smooth("origin.soft.wheel", () => OriginArt.WheelPicture(640));
+    /// <summary>What the platforms of a battle on the high places of other regions are laid with, and the bird of stone that stands by the one in Lugia's cavern (style guide, "High places", "The stages").</summary>
+    public static Texture2D RoofWheelSoft => Smooth("roof.soft.wheel", () => HighStageArt.Roof(1024));
+    /// <inheritdoc cref="RoofWheelSoft"/>
+    public static Texture2D PillarWheelSoft => Smooth("pillar.soft.wheel", () => HighStageArt.Pillar(1024));
+    /// <inheritdoc cref="RoofWheelSoft"/>
+    public static Texture2D SilverWheelSoft => Smooth("silver.soft.wheel", () => HighStageArt.Silver(1024));
+    /// <inheritdoc cref="RoofWheelSoft"/>
+    public static Texture2D DeepWheelSoft => Smooth("deep.soft.wheel", () => HighStageArt.Deep(1024));
+    /// <summary>A shaft of light that widens as it comes down, soft at its sides and gone before it lands.</summary>
+    public static Texture2D ShaftSoft => Soft("shaft_soft", new Color(214, 240, 255, 255), (u, v) =>
+        0.62f * Smooth(1f - MathF.Abs(u * 2f - 1f) / (0.34f + 0.66f * v)) * Smooth(v * 5f) * Smooth((1f - v) * 4f));
     /// <summary>What a battle's stage on the summit shows of the same, drawn smooth.</summary>
     public static Texture2D SummitWheel => Smooth("summit.soft.wheel", () => SummitFloor.WheelPicture(1024));
     /// <inheritdoc cref="SummitWheel"/>

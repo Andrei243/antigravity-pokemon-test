@@ -136,8 +136,9 @@ public class ArchitectureTests
             (root, u) => InBaker(root, u) && Clocks(u)),
         // (the wild rule's maps too are worked out side by side, a row or a column to a turn: each writes its own columns alone and reads what was finished before)
         // (and the survey of where battles may stand bakes nothing: it asks each map its meetings, a map to a thread)
-        new("A chunk is baked on one thread: in OpenWorldBake only RegionBake bakes side by side, Wilds its maps and BattleSurvey its questions (Parallel, Task, Thread)",
-            (root, u) => InBaker(root, u) && u.Caller is not ("RegionBake" or "Wilds" or "BattleSurvey") && Threads(u))
+        // (and the navigation mesh's links are each walked by the body by themselves: what one comes to is the ground's alone, and they are put in order afterwards)
+        new("A chunk is baked on one thread: in OpenWorldBake only RegionBake bakes side by side, Wilds its maps, NavBake the trying of its links and BattleSurvey its questions (Parallel, Task, Thread)",
+            (root, u) => InBaker(root, u) && u.Caller is not ("RegionBake" or "Wilds" or "NavBake" or "BattleSurvey") && Threads(u))
     };
 
     private static bool InBaker(string root, Use use) => use.Namespace == root || use.Namespace.StartsWith(root + ".");

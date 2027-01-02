@@ -65,6 +65,7 @@ public partial class GameEngine
             flow.FieldEncounter = true;
             wildSurprised = false;
             string place = field.Map.AreaAt(field.Player.Pos)?.Key ?? field.Map.Name;
+            openWildStood = seen.Pos;
             MeetWildPokemon(wild, BattleKind.Normal, nuzlockeCatch: Nuzlocke.Meet(flow.Run, flow.RunState, place, wild, flow.Pokedex));
             return true;
         }

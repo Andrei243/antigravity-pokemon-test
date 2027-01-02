@@ -15628,7 +15628,10 @@ The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": 
 
 - **The rules never hear of it.** The battle's ground is the cover under the player's own feet where the two met, wherever the picture has them slide to; the player's body stays there, is saved there and is found there afterwards.
 - **One place to a battle.** The finder is asked once, as the battle is first drawn, for the two that stand there then. A larger Pokémon sent in later moves the camera, never the line.
-- **Which battles**: a single battle in turns with a wild Pokémon that was seen on the map or with a trainer who stands on it, nobody beside the player. Doubles, hordes, calls for help, a partner, raids, a script's own wild battle, one on a rod, a sky battle and a star base's boss keep their stage until IP11 and IP12.
+- **Which battles** (IP2, IP12): every battle in turns met in an open map: singles, doubles, two trainers, a partner beside the player, hordes, calls for help, triples, a script's own wild battles (legendaries, staged ones, Titans) and a Tera crystal's raid. What keeps its stage: a Pokémon on a rod, a Max den's raid (the plan's design has the dens keep theirs), a sky battle, a star base's boss, a rotation battle and a Battle Royal.
+- **Where a script's wild Pokémon is met** (IP12): where one of its species stands on the map within 22 m, at the size it has there, and otherwise four steps before the player. The one on the map is not drawn a second time.
+- **Several on a side wait for one another** (IP12): a move's wait goes by the line between its user and its first target, and is never shorter than what is left of the blow before it. Nothing of who is hit, or when by the rules, hears of it.
+- **Onlookers** (IP12) are moved in the picture alone. The map's people and wild Pokémon stand where they stood, and the field goes on from there.
 - **A battle fought again** after a loss stands where the first did; one suspended and taken up again, one watched and one between friends are on their stage.
 - **The very large** (the user's word, 2026-12-27): the camera goes further back for them; nobody is drawn smaller for it, and 5 m stays the most.
 - **The ways in and out take the time they always took** (IP3): the transition is the game's own to the frame, its middle where it was, and only the curtain isn't drawn. What the picture shows meanwhile (who walks where, a Pokémon called back) happens nowhere but there.
@@ -15665,3 +15668,15 @@ Built after the castle, at the user's word: the approved sketch's pass from Ceta
 - **Levels**: wild Pokémon 16 to 20 and trainers 18 to 20, between the terrace of the stone faces and the ridge's road. Lanita, Stejarel, Zimbrel, Turnulet, Strigoias (at night) and Naiet are met in the wild here and nowhere else yet.
 - **The held noon** (II-1) stays the plateau's five places': on the pass the hour is the clock's.
 - **The terrace's south edge** over the pasture is a drop of twelve metres that can be fallen down and not climbed.
+
+## The nineteenth pass's rulings (2027-01-02)
+
+- **A lip of rock no higher than a step is a step.** The open maps' body steps up 35 cm without a jump and slides back off any face
+  steeper than 40° (plan 32's decision 14), but for a steep band no higher than a step. That band was known by walkable ground a body's
+  radius up the face, no lower than the feet; where a lip falls away again behind (a broken edge, a rim before a drop) there is none, and
+  eight centimetres of rock across the way held a player for good. Now a face is a step too where its crest, no higher than a step and no
+  further than that radius, comes down again (`OpenBody.IsAStep`, which the navigation mesh's bake asks as well). A face that goes on
+  rising is slid down as ever, so nothing that was shut by a slope is open.
+- **A way the navigation mesh has is one the body walks.** Every step and drop between two of its polygons is tried by the game's own body
+  as the mesh is baked, from the middle and a hand's breadth to either side (`NavBake.Takes`); what it can't do (a gap narrower than the
+  body between a table and its flower box, a line along a steep hillside) is no way.

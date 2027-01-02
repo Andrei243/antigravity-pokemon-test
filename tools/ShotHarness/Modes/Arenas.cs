@@ -62,6 +62,13 @@ partial class Harness
         Arena("a49_origin", BattleArena.Summit, summit: "HallOfOrigin");
         // The Distortion World's, whose light ignores the clock
         Arena("a50_distortion", BattleArena.Distortion);
+        // The high places of Johto and Hoenn, and the lake under the Whirl Islands
+        Arena("a51_bell_tower", BattleArena.Summit, summit: "BellTower_Roof");
+        Arena("a52_bell_tower_dusk", BattleArena.Summit, time: TimeOfDay.Twilight, summit: "BellTower_Roof");
+        Arena("a53_sky_pillar", BattleArena.Summit, summit: "SkyPillar_Top");
+        Arena("a54_mount_silver", BattleArena.Summit, summit: "MtSilverCave_Summit");
+        Arena("a55_mount_silver_night", BattleArena.Summit, time: TimeOfDay.Night, summit: "MtSilverCave_Summit");
+        Arena("a56_lugia_cave", BattleArena.Summit, summit: "WhirlIslands_LugiaCave");
         engine.Settings.TimeOfDay = TimeOfDay.Day;
         engine.ApplySettings(window: false);
     }

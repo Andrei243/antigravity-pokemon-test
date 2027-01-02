@@ -21577,6 +21577,7 @@
     {"key":"world:celestic_town_cave.cynthia.dialog.0","voice":"cynthia","speaker":"Cynthia","en":"Cynthia: ...I never tire of looking at it.","hash":"bd719f28","spoken":"Cynthia: ...I never tire of looking at it.","status":"spoken"},
     {"key":"world:distortion_world_b1f.cynthia.dialog.0","voice":"cynthia","speaker":"Cynthia","en":"Cynthia: Go on. I'm right behind you.","hash":"539c0edc","spoken":"Cynthia: Go on. I'm right behind you.","status":"spoken"},
     {"key":"world:distortion_world_b3f.cyrus.dialog.0","voice":"cyrus","speaker":"Cyrus","en":"......","hash":"d1abc85d","status":"shownOnly"},
+    {"key":"world:distortion_world_b4f.cyrus.dialog.0","voice":"cyrus","speaker":"Cyrus","en":"......","hash":"d1abc85d","status":"shownOnly"},
     {"key":"world:distortion_world_giratina_room.cyrus.dialog.0","voice":"cyrus","speaker":"Cyrus","en":"......","hash":"d1abc85d","status":"shownOnly"},
     {"key":"world:eterna_city.rival.dialog.0","voice":"rival","speaker":"{rival}","en":"{player}! The statue's this way. Come on, come on!","hash":"2c64994a","spoken":"The statue's this way. Come on, come on!","status":"spoken"},
     {"key":"world:eterna_city.cyrus.dialog.0","voice":"cyrus","speaker":"Cyrus","en":"......","hash":"d1abc85d","status":"shownOnly"},

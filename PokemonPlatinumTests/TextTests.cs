@@ -110,7 +110,7 @@ public class TextTests
         ["Core/GameEngine.MiniMap.cs"] = new[] { "{m.Painted} pages painted, {m.Waiting} to come, {game.miniMapReach:0} m to the rim, {game.miniMapPins.Count} pins ({kinds}), under rock {game.miniMapRock.Share:0.0}", "no map" },
         // Key prefixes of the open map's figures list (a person's name or a wild one's id), data and no words (plan 32 · OW9)
         ["Core/GameEngine.OpenFigures.cs"] = new[] { "person:", "wild:" },
-        ["Core/GameEngine.BattleOnLand.cs"] = new[] { "person:", "battle:trainer", "battle:foe" },
+        ["Core/GameEngine.BattleOnLand.cs"] = new[] { "person:", "battle:trainer", "battle:foe", "battle:second", "battle:partner" },
         // ...and of what moves in Carpathia's salt mine, with the look of its boatman (plan 46 · CP22)
         ["Core/GameEngine.SaltMine.cs"] = new[] { "lift:1", "lift:2", "salt boatman" },
         // The songs of Carpathia's two trials, by their ids: files of Data/music, never drawn (plan 46)

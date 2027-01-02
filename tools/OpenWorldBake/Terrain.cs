@@ -126,6 +126,19 @@ public static class CaveRock
     /// <summary>The share of the rock between a cave and the open air that may be eaten: what is thin stays.</summary>
     public const double OfTheRock = 0.32;
 
+    /// <summary>
+    /// The rock that is left whatever its share (metres): a roof no thinner is meshed whole (<see cref="CarveShells.LeastRock"/>,
+    /// and a little over it), and one that was thinner as it was described is not eaten at all. By the share alone a roof
+    /// of 60 cm came down to 45 (found 2027-01-02).
+    /// </summary>
+    public const double Kept = CarveShells.LeastRock + 0.05;
+
+    /// <summary>The deepest the rock may be eaten where the open air is <paramref name="rock"/> metres away.</summary>
+    public static double Allowed(double rock) => Math.Max(0, Math.Min(OfTheRock * rock, rock - Kept));
+
+    /// <summary>The deepest it may be eaten where another hollow, eaten as well, is <paramref name="rock"/> metres away.</summary>
+    public static double AllowedToward(double rock) => Math.Max(0, Math.Min(OfTheRock * rock, (rock - Kept) / 2));
+
     public static double Eaten(D3 p, double floor)
     {
         double lump = Noise.SmoothStep(0.30, 0.70, Noise.Smooth3(p.X / 3.1, p.Y / 2.2, p.Z / 3.1, 7101));
@@ -356,23 +369,66 @@ public sealed class TerrainWorld
     {
         var (h, norm) = Column(p.X, p.Z);
         double open = (p.Y - h) / norm, f = Open(p, h, norm);
-        foreach (var c in Carves) f = Math.Max(f, -Carved(c, p, open));
+        foreach (var c in Carves) f = Math.Max(f, -Hollowed(c, p, open));
         foreach (var a in Additions) f = Math.Min(f, a.Distance(p));
         return f;
     }
 
     /// <summary>
-    /// A carve's signed distance with its rock eaten (<see cref="CaveRock"/>) where it is a hollow under rock:
+    /// A carve's signed distance in this land with its rock eaten (<see cref="CaveRock"/>) where it is a hollow under rock:
     /// <paramref name="open"/> is the land's own distance there, below nought in the ground, by which a thin roof and a
-    /// mouth's lip keep their shape.
+    /// mouth's lip keep their shape, as the wall toward any hollow drawn apart from this one does (<see cref="ApartFrom"/>).
     /// </summary>
-    public static double Carved(ICarve c, D3 p, double open)
+    public double Hollowed(ICarve c, D3 p, double open)
     {
         if (open >= 0 || c is not IHollow { Floor: > Tunnel.NoFloor } hollow) return c.Distance(p);
         double vault = hollow.Vault(p);
         if (vault > -1.5 && vault < CaveRock.Most + 0.5)
-            vault -= Math.Min(CaveRock.Eaten(p, hollow.Floor) * Math.Min(1, hollow.Across / 3.5), CaveRock.OfTheRock * -open);
+        {
+            double most = CaveRock.Allowed(-open);
+            if (most > 0)
+                foreach (var other in ApartFrom(c)) most = Math.Min(most, CaveRock.AllowedToward(other.Distance(p)));
+            if (most > 0) vault -= Math.Min(CaveRock.Eaten(p, hollow.Floor) * Math.Min(1, hollow.Across / 3.5), most);
+        }
         return Math.Max(vault, hollow.Floor - p.Y);
+    }
+
+    Dictionary<ICarve, ICarve[]>? apartFrom;
+    readonly object gate = new();
+
+    /// <summary>
+    /// The hollows drawn apart from one and so near that both could be eaten through to one another: a wall between two
+    /// caves stays a wall. Glimwood Tangle's two mouths and the salt mine's hall and its foundry met once their rock was
+    /// eaten, past a door each (found 2027-01-02). Hollows that touch as they are drawn are one cave, and eaten as one.
+    /// </summary>
+    ICarve[] ApartFrom(ICarve c)
+    {
+        var known = Volatile.Read(ref apartFrom);
+        if (known == null)
+            lock (gate)
+                if ((known = apartFrom) == null)
+                {
+                    known = new Dictionary<ICarve, ICarve[]>(ReferenceEqualityComparer.Instance);
+                    var hollows = Carves.Where(h => h is IHollow { Floor: > Tunnel.NoFloor }).ToList();
+                    foreach (var h in Carves) known[h] = hollows.Contains(h, ReferenceEqualityComparer.Instance) ? hollows.Where(o => !ReferenceEquals(o, h) && Near(o, h) && !Touch(o, h)).ToArray() : Array.Empty<ICarve>();
+                    Volatile.Write(ref apartFrom, known);
+                }
+        return known.TryGetValue(c, out var others) ? others : Array.Empty<ICarve>();
+
+        static bool Near(ICarve a, ICarve b)
+        {
+            const double by = 2 * CaveRock.Most + 1;
+            return a.Min.X - by < b.Max.X && b.Min.X - by < a.Max.X && a.Min.Y - by < b.Max.Y && b.Min.Y - by < a.Max.Y && a.Min.Z - by < b.Max.Z && b.Min.Z - by < a.Max.Z;
+        }
+        static bool Touch(ICarve a, ICarve b)
+        {
+            const double step = 0.25;
+            for (double x = Math.Max(a.Min.X, b.Min.X) - step; x <= Math.Min(a.Max.X, b.Max.X) + step; x += step)
+                for (double z = Math.Max(a.Min.Z, b.Min.Z) - step; z <= Math.Min(a.Max.Z, b.Max.Z) + step; z += step)
+                    for (double y = Math.Max(a.Min.Y, b.Min.Y) - step; y <= Math.Min(a.Max.Y, b.Max.Y) + step; y += step)
+                        if (a.Distance(new D3(x, y, z)) < 0.1 && b.Distance(new D3(x, y, z)) < 0.1) return true;
+            return false;
+        }
     }
 
     public (double X, double Z) ChunkOrigin(int cx, int cz) => (MinX + cx * ChunkSize, MinZ + cz * ChunkSize);
