@@ -25,8 +25,6 @@ public class HeldBackTests
         ("lake_valor_drained", "item_tm25", "its shelf is reached by water, and the lake is drained"),
         // The ruins' room Maniac Tunnel leads to is shut until the tunnel is dug (Solaceon Town's door 7)
         ("solaceon_town", "item_rare_candy", "the ledge over the ruins is come to through Maniac Tunnel"),
-        // Two passages run to it under arches of rock, which the builder takes for raised ground
-        ("mt_coronet_2f", "item_max_revive", "both passages to it run under arches the builder makes cliffs of"),
         // The north face's ledge seen from the south: this map's copy of the rocks the north face's own map has
         ("mt_coronet_outside_south", "rock_smash_2", "the north face's ledge, which nothing on this map leads up to"),
         ("mt_coronet_outside_south", "rock_smash_3", "the north face's ledge, which nothing on this map leads up to"),

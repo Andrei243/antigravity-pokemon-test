@@ -33,6 +33,9 @@ What changes from one release to the next, for players. Every session's close-ou
 - The fans of Nimbasa's Musical Theater keep the gift they brought you until you come for it.
 - Mochi's night stays night when you save and come back.
 - A few walls, lamps and a bench of the open regions that hung in the air stand on the ground.
+- There's a Max Revive on Mt. Coronet's second floor, past the rock bridges.
+- Riding the Bicycle in the later regions, your hands are on the handlebars.
+- A skirt covers the legs through the whole of a stride, and a shiny Bascurage has its own colours.
 - Doina's and Ilie's phones ring out once they are gone, and Costel speaks for himself.
 - Carpathia's Route 10 is open: a mountain pass from Cetatea Corbului's hamlet down to the capital, past a sheepfold, through beech woods and the castle's old toll gate, and by a meadow of plum trees. There are four trainers, and six Pokémon that lived nowhere in the wild before, a bison calf and a walking turret among them. From the capital's side a warden keeps it until the professors have sent you on.
 - Trees in the open regions are no longer all alike: Paldea has stone pines, silver olives, cypresses and spreading oaks, Galar birches and copper beeches, Carpathia birch woods and plum trees in blossom, Kitakami scarlet maples and golden ginkgos. Palms stand on the beaches, and pines in the mountains are laden with snow.

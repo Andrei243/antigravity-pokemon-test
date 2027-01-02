@@ -106,6 +106,8 @@ public class TextTests
         ["UI/HelpScreen.cs"] = new[] { "Pixilate" },
         // The character look an open map's person is made with when its file names none: a name of characters.json, never drawn as a word (plan 32 · OW6)
         ["Core/GameEngine.OpenPeople.cs"] = new[] { "Trainer" },
+        // What the little map shows, in a line for a tool
+        ["Core/GameEngine.MiniMap.cs"] = new[] { "{m.Painted} pages painted, {m.Waiting} to come, {game.miniMapReach:0} m to the rim, {game.miniMapPins.Count} pins ({kinds}), under rock {game.miniMapRock.Share:0.0}", "no map" },
         // Key prefixes of the open map's figures list (a person's name or a wild one's id), data and no words (plan 32 · OW9)
         ["Core/GameEngine.OpenFigures.cs"] = new[] { "person:", "wild:" },
         ["Core/GameEngine.BattleOnLand.cs"] = new[] { "person:", "battle:trainer", "battle:foe" },

@@ -104,6 +104,11 @@ on that day: a Champion of any region is obeyed everywhere, and the side regions
   Crown Tundra's scientist, smith, turnip man and mayor speak as on the first day, and Peony of a king who may have been let go; and the
   list of what to do next speaks of Loyalty Plaza before Kieran has been spoken to a second time.
 - **Nicoleta's skiff** never asks whether it still floats: whether a beach within reach of the course can be sailed up is not known.
+- **The navigation mesh drops over a rim the body can't climb** (found 2027-01-02 by the whole-game run of Galar, red since the land was made
+  wild on 2026-12-25): a link down (`NavBake.Open`) looks at the knee's and the head's height and at where it lands, never at the ground between,
+  so it leads over a low lip of rock whose near face is steeper than 40°, which the body slides back off. Route 3's is at (-81, 20.6, -762), on the
+  way to the Galar Mine. **A player walks round it** (walked with the game's own capsule); only what follows the mesh stops there: the bot, which then gives up fifty-seven legs
+  (`PlaythroughGalarTests`, two of its three). The mend is one check along the link, and the mesh of every open region baked again.
 - **Caves are roughened into roofs that were already thin** (`CaveRock`, since 2026-12-28): it eats the rock outward from every tunnel, the
   roof included, by a share of what is there. `ContentTests.TheGamesOwnFilesPass` names Carpathia's tunnel under the crest (21 cm of rock),
   the Crown Tundra's Roaring-Sea Caves (34 cm) and the Terarium's Chargestone Cavern (36 cm), each under a square metre, and six tests of

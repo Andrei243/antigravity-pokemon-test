@@ -21,7 +21,8 @@ public class OpenWoodlandTests
             Assert.InRange(mesh.VertexCount / 3, 200, 800);
             Assert.All(mesh.Vertices, v => Assert.True(float.IsFinite(v.X + v.Y + v.Z), $"{shape}: {v}"));
             Assert.InRange(mesh.Vertices.Max(v => v.Y), 3f, 7.5f);
-            Assert.InRange(mesh.Vertices.Min(v => v.Y), -0.6f, 0.05f);
+            // (a pine's lowest boughs hang into the ground, by three quarters of a metre at most)
+            Assert.True(mesh.Vertices.Min(v => v.Y) is >= -0.8f and <= 0.05f, $"{shape}: its lowest point is {mesh.Vertices.Min(v => v.Y)}");
         }
     }
 

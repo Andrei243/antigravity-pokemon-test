@@ -187,6 +187,14 @@ public partial class GameEngine
         public int MiniMapWaiting => game.miniMap?.Waiting ?? 0;
 
         /// <summary>What the little map shows, in a line for a tool.</summary>
-        public string MiniMapSays => game.miniMap is { } m ? $"{m.Painted} pages painted, {m.Waiting} to come, {game.miniMapReach:0} m to the rim, {game.miniMapPins.Count} pins ({string.Join(", ", game.miniMapPins.GroupBy(p => p.Kind).Select(g => $"{g.Count()} {g.Key}"))}), under rock {game.miniMapRock.Share:0.0}" : "no map";
+        public string MiniMapSays
+        {
+            get
+            {
+                if (game.miniMap is not { } m) return "no map";
+                string kinds = string.Join(", ", game.miniMapPins.GroupBy(p => p.Kind).Select(g => $"{g.Count()} {g.Key}"));
+                return $"{m.Painted} pages painted, {m.Waiting} to come, {game.miniMapReach:0} m to the rim, {game.miniMapPins.Count} pins ({kinds}), under rock {game.miniMapRock.Share:0.0}";
+            }
+        }
     }
 }

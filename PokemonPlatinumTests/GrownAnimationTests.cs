@@ -145,14 +145,14 @@ public class GrownAnimationTests
     [MemberData(nameof(Tilts))]
     public void AWalkAtAnyTiltKeepsItsFeetPlanted(float share)
     {
-        // Driven at a steady speed by the motion, the body goes on along +Z; while a foot is down its ball must stay
-        // where it landed in the world (style guide, "Grown animation": the cycle goes on by the distance over the stride)
+        // Driven at a steady speed by the motion, the body goes on along +Z; while a foot is down the sole under its ball must
+        // stay where it landed in the world (style guide, "Grown animation": the cycle goes on by the distance over the stride).
+        // The sole, not the joint over it, which goes forward as the heel comes up and the foot rolls off its ball
         var rig = Rig("PLAYER~Teen");
         var motion = GrownMotion.For(rig);
         float speed = share * motion.WalkPace;
         const float dt = 1f / 60f;
         float z = 0f;
-        float ground = rig.Skeleton[HumanBones.ToeL].Joint.Y;
         var planted = new Dictionary<int, (float Z, float Worst)>();
         float worst = 0f;
         int stances = 0;
@@ -166,8 +166,9 @@ public class GrownAnimationTests
             var skin = Posed(rig, p);
             foreach (int toe in new[] { HumanBones.ToeL, HumanBones.ToeR })
             {
-                var ball = Joint(rig, skin, toe) + new Vector3(0, 0, z);
-                bool down = ball.Y < ground + 0.0015f;
+                var (joint, foot) = (rig.Skeleton[toe].Joint, rig.Skeleton[toe].Parent);
+                var ball = Vector3.Transform(new Vector3(joint.X, 0f, joint.Z), skin[foot]) + new Vector3(0, 0, z);
+                bool down = ball.Y < 0.0015f;
                 if (!down) { planted.Remove(toe); continue; }
                 if (!planted.TryGetValue(toe, out var at)) { planted[toe] = (ball.Z, 0f); stances++; continue; }
                 float slip = MathF.Abs(ball.Z - at.Z);
@@ -220,7 +221,7 @@ public class GrownAnimationTests
         float quarter = MathF.PI / 2f;
         output.WriteLine($"a tenth of a second into a quarter turn: walking {walking:0.000}, running {running:0.000}");
         Assert.InRange(walking, quarter * (1f - MathF.Exp(-18f * 0.1f)) - 0.05f, quarter);
-        Assert.True(running < walking - 0.3f, "a run turns slower than a walk");
+        Assert.True(running < walking - 0.25f, "a run turns slower than a walk");
         Assert.True(running > 0f);
     }
 

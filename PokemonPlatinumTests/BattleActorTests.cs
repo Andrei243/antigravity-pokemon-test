@@ -85,7 +85,8 @@ public class BattleActorTests
                 {
                     var way = MoveStaging.WayOf(move, move.Target == MoveTarget.User);
                     float lead = MoveStaging.LeadOf(way, move.Name, length, own, foe);
-                    Assert.InRange(lead, 0f, 1.3f);
+                    // (whoever is seized and thrown down lands later by the throw: Seismic Toss by 1.05 s, the style guide's)
+                    Assert.True(lead >= 0f && lead <= 1.3f + (MoveStaging.StageOf(move.Name)?.Toss ?? 0f), $"{move.Name}: {lead} over {length} m ({way})");
                     if (way == ActWay.Self) Assert.Equal(0f, lead);
                     else if (way == ActWay.Strike && length > 8f) Assert.True(lead > 0.05f, $"{move.Name}: {lead}");
                 }

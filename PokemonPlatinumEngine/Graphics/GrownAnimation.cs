@@ -384,9 +384,9 @@ internal static class GrownAnimation
         // the rest)
         float footUp = MathF.Max(ankleL.Y, ankleR.Y) - sk[HumanBones.FootL].Joint.Y;
         float kneeUp = (0.6f + 0.4f * run) * Math.Clamp(footUp / (0.34f * L), 0f, 1f);
-        pose.Turn(HumanBones.Skirt, 0.03f + 0.05f * run - 0.5f * kneeUp, 0f, 0.04f * MathF.Sin(Tau * cycle - 0.7f));
+        pose.Turn(HumanBones.Skirt, 0.03f + 0.05f * run - 0.6f * kneeUp, 0f, 0.04f * MathF.Sin(Tau * cycle - 0.7f));
         // A skirt flares fore and aft with the stride, a run's the more, so a leg forward stays under it
-        pose.Scale[HumanBones.Skirt] = new Vector3(1f + 0.03f * (1f - run) + (0.12f + 0.04f * run) * spread + 0.12f * kneeUp, 1f, 1f + (0.42f + 0.2f * run) * spread + 0.62f * kneeUp);
+        pose.Scale[HumanBones.Skirt] = new Vector3(1f + 0.03f * (1f - run) + (0.16f + 0.04f * run) * spread + 0.16f * kneeUp, 1f, 1f + (0.5f + 0.2f * run) * spread + 0.7f * kneeUp);
         pose.Turn(HumanBones.Hair, 0.04f + 0.12f * run + (0.05f + 0.07f * run) * bounce);
         pose.Turn(HumanBones.Bag, (0.05f + 0.08f * run) * bounce + 0.03f * run);
         pose.Offset[HumanBones.Bag] += new Vector3(0, (0.003f + 0.009f * run) * legs.Size * bounce, 0);
@@ -912,8 +912,9 @@ internal static class GrownAnimation
                 pose.Turn(HumanBones.Spine, 0.75f);
                 pose.Turn(HumanBones.Neck, -0.15f);
                 pose.Turn(HumanBones.Head, -0.3f);
-                pose.Turn(HumanBones.UpperArmL, -1.05f, 0f, -0.1f);
-                pose.Turn(HumanBones.UpperArmR, -1.05f, 0f, 0.1f);
+                // (the arms give back the turn the lowered shoulders took, or the hands hang wide of the grips and under them)
+                pose.Turn(HumanBones.UpperArmL, -1.05f, 0f, -0.1f - ShouldersDown);
+                pose.Turn(HumanBones.UpperArmR, -1.05f, 0f, 0.1f + ShouldersDown);
                 pose.Turn(HumanBones.ForeArmL, -0.35f);
                 pose.Turn(HumanBones.ForeArmR, -0.35f);
                 var j = sk[HumanBones.ThighL].Joint;

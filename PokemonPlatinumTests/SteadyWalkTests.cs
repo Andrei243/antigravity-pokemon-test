@@ -87,11 +87,17 @@ public class SteadyWalkTests
             CharacterAnimation.Apply(rig, p, pose);
             rig.Skeleton.Evaluate(pose, skin);
             seen.Add(bones.Select(b => Vector3.Transform(rig.Skeleton[b].Joint, skin[b])).ToArray());
-            // The ball of whichever foot is down by the gait, on the ground
+            // Whichever foot is down by the gait has some of its sole on the ground: the heel as it comes down, the ball, or
+            // the toes as it rolls off them (people walk heel to toe since 2027-01-02)
             float share = GrownAnimation.WalkStance + (GrownAnimation.RunStance - GrownAnimation.WalkStance) * motion.RunBlend;
             foreach (var (toe, phase) in new[] { (HumanBones.ToeL, motion.Cycle), (HumanBones.ToeR, (motion.Cycle + 0.5f) % 1f) })
                 if (phase > 0.02f && phase < share - 0.02f)
-                    off = Math.Max(off, Vector3.Transform(rig.Skeleton[toe].Joint, skin[rig.Skeleton[toe].Parent]).Y - rig.Skeleton[toe].Joint.Y);
+                {
+                    int foot = rig.Skeleton[toe].Parent;
+                    Vector3 ball = rig.Skeleton[toe].Joint with { Y = 0f }, heel = rig.Skeleton[foot].Joint with { Y = 0f };
+                    var tip = ball + (ball - heel) * 0.5f;
+                    off = Math.Max(off, new[] { Vector3.Transform(heel, skin[foot]).Y, Vector3.Transform(ball, skin[foot]).Y, Vector3.Transform(tip, skin[toe]).Y }.Min());
+                }
         }
         for (int k = 2; k + 2 < seen.Count; k++)
             for (int b = 0; b < bones.Length; b++)

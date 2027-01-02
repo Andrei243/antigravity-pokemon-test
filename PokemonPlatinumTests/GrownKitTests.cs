@@ -77,14 +77,14 @@ public class GrownKitTests
         Assert.Equal(HumanBones.GrownRigCount, rig.Skeleton.Count);
         Assert.True(rig.Skeleton.Count <= SkinnedModel.MaxBones);
 
-        // Every vertex bound to real bones with weights that add up to one
+        // Every vertex bound to real bones (the elbows and knees among them) with weights that add up to one
         for (int v = 0; v < mesh.VertexCount; v++)
         {
             float sum = 0f;
             for (int k = 0; k < 4; k++)
             {
                 sum += mesh.BoneWeights[v * 4 + k];
-                Assert.True(mesh.BoneIndices[v * 4 + k] < HumanBones.GrownCount);
+                Assert.True(mesh.BoneIndices[v * 4 + k] < HumanBones.GrownRigCount);
             }
             Assert.Equal(1f, sum, 3);
         }
