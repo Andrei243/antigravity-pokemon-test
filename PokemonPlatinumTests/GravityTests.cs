@@ -1,3 +1,4 @@
+using PokemonPlatinumEngine.Audio;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -171,11 +172,47 @@ public class GravityTests
         Assert.Equal("Giratina-Origin", FieldSprites.ModelOf(vast));
         Assert.True(FieldSprites.HeightOf(vast) > 5f);
         Assert.Equal(FieldSprites.Vast, FieldSprites.GrownClassOf(FieldSprites.HeightOf(vast)));
-        Assert.Equal("Mesprit", FieldSprites.NameOn(room, "Mesprit", false));
+        // A guardian of the lakes is as tall as a child there, and its own small self anywhere else
+        string keeper = FieldSprites.NameOn(room, "Mesprit", false);
+        Assert.Equal("Mesprit", FieldSprites.ModelOf(keeper));
+        Assert.InRange(FieldSprites.HeightOf(keeper), 1.2f, 1.42f);
+        Assert.Equal(FieldSprites.Medium, FieldSprites.GrownClassOf(FieldSprites.HeightOf(keeper)));
+        Assert.Equal("Mesprit", FieldSprites.NameOn(new Map(8, 8) { Name = "VerityCavern", Setting = MapSetting.Cave }, "Mesprit", false));
         var cave = new Map(8, 8) { Name = "TurnbackCaveGiratinaRoom", Setting = MapSetting.Cave };
         Assert.Equal("Giratina", FieldSprites.NameOn(cave, "Giratina", false));
         // A tall Pokémon of a grown region keeps the card it had
         Assert.Equal(FieldSprites.Giant, FieldSprites.GrownClassOf(3.7f));
+    }
+
+    [Fact]
+    public void TheStonesComeUpOverTheGapThatIsJumpedAndNothingTallHidesAGuardian()
+    {
+        var map = World.LoadAll().Single(w => w.Index.Region == "Sinnoh").BuildMaps().Single(m => m.Name == "DistortionWorldB6F");
+        var stones = Distortion.SteppingStones(map.Name);
+        Assert.Equal(2, stones.Length);
+        foreach (var (x, z, half, from) in stones)
+        {
+            // Each whole on its own tile of nothing, at the height of ground beside the gap
+            Assert.Equal(TileType.Void, map.GetGroundTile((int)x, (int)z));
+            Assert.True((int)(x - half) == (int)x && (int)(x + half) == (int)x && (int)(z - half) == (int)z && (int)(z + half) == (int)z);
+            Assert.False(map.IsSolid(from.X, from.Y));
+        }
+        Assert.Empty(Distortion.SteppingStones("DistortionWorldB5F"));
+        var keepers = map.Everyone.Where(n => n.IsPokemon).ToList();
+        Assert.Equal(3, keepers.Count);
+        foreach (var keeper in keepers)
+        {
+            Assert.NotNull(Distortion.Keeper(keeper.Species!));
+            for (int z = keeper.GridY; z <= keeper.GridY + 3; z++) Assert.Empty(Distortion.ColumnsAt(map, keeper.GridX, z));
+        }
+        Assert.Equal(3, map.Everyone.Count(n => Distortion.AtRest(n.Key) != null));
+    }
+
+    [Fact]
+    public void TheEmptinessIsHeardInTheDistortionWorldAlone()
+    {
+        Assert.Equal(AmbienceBed.Void, Assert.Single(FieldAmbience.Around(new Map(8, 8) { Setting = MapSetting.Void }, 3, 3)).Bed);
+        Assert.DoesNotContain(FieldAmbience.Around(new Map(8, 8) { Setting = MapSetting.Cave }, 3, 3), l => l.Bed == AmbienceBed.Void);
     }
 
     [Fact]

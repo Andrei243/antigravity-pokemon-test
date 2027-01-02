@@ -12,6 +12,7 @@ partial class Harness
         if (part is "" or "slabs") DistortionSlabs();
         if (part is "" or "falls") DistortionFalls();
         if (part is "" or "lair") DistortionLair();
+        if (part == "keepers") { DistortionKeepers(); return; }
         if (part == "lair") return;
         if (part == "times") { DistortionTimes(); return; }
         if (part is "walls" or "slabs" or "falls") return;
@@ -127,6 +128,25 @@ partial class Harness
     }
 
     // The slabs that carry: across B2F's drop, between its two levels, and down from a floor to the next and up again
+    // The guardians beyond their pits on B6F, one going home, a boulder at rest, the stones coming up, and Cyrus across B4F's gap
+    private void DistortionKeepers()
+    {
+        var story = game.Story;
+        foreach (var (who, x, y) in new[] { ("mesprit", 13, 31), ("uxie", 29, 24), ("azelf", 41, 28) })
+        {
+            At("DistortionWorldB6F", x, y, Direction.Up); Frames(40); Shot($"whk1_{who}");
+            story.Set($"FLAG_DISTORTION_WORLD_{who.ToUpperInvariant()}_BOULDER_IN_PIT");
+            for (int i = 0; i < 4; i++) { Skip(0.25f); Shot($"whk2_{who}_home_{i}"); }
+            Skip(1f); Shot($"whk3_{who}_at_rest");
+        }
+        At("DistortionWorldB6F", 29, 42, Direction.Down); Frames(20); Shot("whk4_before_the_stones");
+        story.Set("FLAG_DISTORTION_WORLD_STEPPING_STONES");
+        for (int i = 0; i < 5; i++) { Skip(0.3f); Shot($"whk5_stones_{i}"); }
+        story.SetVar("VAR_DISTORTION_WORLD_PROGRESS", 6);
+        At("DistortionWorldB4F", 22, 28, Direction.Down); game.ArriveOnMap();
+        for (int i = 0; i < 7; i++) { Skip(0.6f); Shot($"whk6_cyrus_{i}"); }
+    }
+
     private void DistortionSlabs()
     {
         foreach (var (name, map, x, y, way) in new[]

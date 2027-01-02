@@ -23,10 +23,11 @@ public sealed partial class WorldRenderer
     internal const float ComingSeconds = 2.6f, ComingFrom = 9f;
 
     // How far over its place a Pokémon that hangs in the void is: Giratina comes down from overhead where it wasn't before, and
-    // then rises and sinks slowly; nought for everyone else
+    // then rises and sinks slowly; a guardian of the lakes hangs a little over its place; nought for everyone else
     private float Hovering(Map map, string species)
     {
-        if (!map.IsVoid || !species.StartsWith("Giratina", StringComparison.Ordinal)) return 0f;
+        if (!map.IsVoid) return 0f;
+        if (!species.StartsWith("Giratina", StringComparison.Ordinal)) return KeeperSways(Life.Now, species) * MapScene.VerticalScaleOf(map);
         double now = Life.Now;
         if (lairSeen != map) (lairSeen, lairFirst, lairHeld) = (map, now, false);
         if (!lairHeld)

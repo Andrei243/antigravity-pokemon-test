@@ -2335,6 +2335,7 @@ public partial class GameEngine
             RideThePanel(dt);
             return;
         }
+        world.StonesUp = flow.Map.IsVoid && flow.Story.Has("FLAG_DISTORTION_WORLD_STEPPING_STONES");
         if (slabRide != null)
         {
             RideTheSlab(dt);

@@ -8,7 +8,7 @@ using static PokemonPlatinumEngine.Audio.SoundDesign;
 namespace PokemonPlatinumEngine.Audio;
 
 /// <summary>A loop of the field's background sound: weather, water, a cave (plan 05 · A7).</summary>
-public enum AmbienceBed { Rain, HeavyRain, Hail, Wind, Blizzard, Sandstorm, Waterfall, River, Waves, Cave, Underwater, Giant }
+public enum AmbienceBed { Rain, HeavyRain, Hail, Wind, Blizzard, Sandstorm, Waterfall, River, Waves, Cave, Underwater, Giant, Void }
 
 /// <summary>One bed heard at a moment: how loud (0 to 1, the bed's own level at 1) and from where (-1 left, 1 right).</summary>
 public readonly record struct AmbienceLayer(AmbienceBed Bed, float Gain, float Pan);
@@ -44,14 +44,15 @@ public static class Ambience
         new AmbienceEntry(AmbienceBed.Waves, "SEQ_SE_DP_NAMI", "The sea or a lake is near: louder the more water is round the player."),
         new AmbienceEntry(AmbienceBed.Cave, null, "In a cave: a low rumble and drips."),
         new AmbienceEntry(AmbienceBed.Underwater, null, "On the sea floor (plan 21 · H5): a muffled hum, the sea swelling slowly overhead, now and then a few low bubbles; alone, whatever the weather above."),
-        new AmbienceEntry(AmbienceBed.Giant, null, "In a battle, while a Dynamaxed Pokémon stands on its last turn (plan 25 · YD3): a slow heartbeat under the music.")
+        new AmbienceEntry(AmbienceBed.Giant, null, "In a battle, while a Dynamaxed Pokémon stands on its last turn (plan 25 · YD3): a slow heartbeat under the music."),
+        new AmbienceEntry(AmbienceBed.Void, null, "In the Distortion World: two low notes that beat against one another, breaths that swell the wrong way round, and a far bell.")
     };
 
     private static readonly ConcurrentDictionary<AmbienceBed, SoundSample> Made = new();
     private static readonly ConcurrentDictionary<AmbienceBed, Task> Making = new();
 
     /// <summary>How long a bed lasts before it starts again.</summary>
-    public static float LoopSeconds(AmbienceBed bed) => bed is AmbienceBed.Cave or AmbienceBed.River or AmbienceBed.Underwater ? 12f : 8f;
+    public static float LoopSeconds(AmbienceBed bed) => bed is AmbienceBed.Cave or AmbienceBed.River or AmbienceBed.Underwater or AmbienceBed.Void ? 12f : 8f;
 
     /// <summary>The bed, made now on this thread if it isn't made yet.</summary>
     public static SoundSample Get(AmbienceBed bed) => Made.GetOrAdd(bed, b => new SoundSample("ambience_" + b.ToString().ToLowerInvariant(), Make(b)));
@@ -163,6 +164,20 @@ public static class Ambience
                     if (at + 0.2f < all) d.Thump(at + 0.2f, 0.2f, 62f, 30f, 0.6f, 0.5f);
                 }
                 d.Noise(0, all, Filter.Low, 90f, 90f, 0.12f, 0.7f, 0.001f, 0f, flutterHz: 0.1f, flutterDepth: 0.3f);
+                break;
+            case AmbienceBed.Void:
+                // Nothing, and what hangs in it: low notes a quarter of a cycle apart (each a whole number of turns to the
+                // loop, so the join is in step), breaths that gather and break off where a wind would begin, and a bell
+                // somewhere far under
+                d.Tone(0, all, Wave.Sine, 55f, 55f, 0.2f, 0.001f, 0f);
+                d.Tone(0, all, Wave.Sine, 55.25f, 55.25f, 0.2f, 0.001f, 0f);
+                d.Tone(0, all, Wave.Sine, 82.5f, 82.5f, 0.09f, 0.001f, 0f);
+                d.Noise(0, all, Filter.Low, 150f, 150f, 0.3f, 0.7f, 0.001f, 0f, flutterHz: 1f / 12f, flutterDepth: 0.4f);
+                d.Noise(1.2f, 4.2f, Filter.Band, 260f, 1150f, 0.3f, 1.1f, 0.93f, 1f);
+                d.Noise(6.9f, 3.6f, Filter.Band, 340f, 820f, 0.24f, 1.3f, 0.92f, 1f);
+                d.Bell(5.5f, 3f, 494f, 1.41f, 1.6f, 0.07f);
+                d.Bell(9f, 2f, 370f, 1.41f, 1.6f, 0.05f);
+                d.Echo(0.41f, 0.4f);
                 break;
         }
         return Join(d.S, (int)(loop * Rate));

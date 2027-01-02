@@ -973,6 +973,7 @@ public sealed partial class WorldRenderer
         DrawTheFall(map, camera, rig, pz);
         DrawGiratinasCourt(map, camera, rig);
         DrawPortalLight(map, camera);
+        DrawTheKeepers(map, camera, rig);
         DrawShapedLight(map, camera, px, pz);
         DrawShows(map, camera, px, pz);
         DrawAloft(map, camera, rig);
@@ -1446,6 +1447,7 @@ public sealed partial class WorldRenderer
         actors.Clear();
         mount = null;
         WatchTheLair(map, player);
+        WatchTheKeepers(map);
         things.Clear();
         // (a festival thing is drawn larger where the world is built to a grown body: GrownScale)
         thingsGrown = GrownScale.Of(map);

@@ -531,6 +531,22 @@ public class SpearPillarAndTheDistortionWorldTests
     }
 
     [Fact]
+    public void CyrusIsGlimpsedAcrossB4FOnceByWhoeverTheWesternSlabSetsDown()
+    {
+        var game = NewGame();
+        SetProgress(game, 6);
+        // Not from the other slab
+        game.Arrive("DistortionWorldB4F", 38, 37);
+        Assert.False(game.Story.Var("VAR_DISTORTION_WORLD_CYRUS_APPEARANCE") == 1);
+        game.Arrive("DistortionWorldB4F", 22, 28);
+        Assert.Equal(1, game.Story.Var("VAR_DISTORTION_WORLD_CYRUS_APPEARANCE"));
+        Assert.Null(game.Present("cyrus"));
+        // He walked the original's way, a step east and four north
+        var cyrus = game.Maps["DistortionWorldB4F"].Everyone.Single(n => n.Key == "cyrus");
+        Assert.Equal((33, 26), (cyrus.GridX, cyrus.GridY));
+    }
+
+    [Fact]
     public void GiratinasShadowCrossesB4FOnceEachSide()
     {
         var game = NewGame();
