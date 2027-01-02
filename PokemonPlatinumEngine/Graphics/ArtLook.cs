@@ -316,9 +316,9 @@ internal static class ArtLook
             Light = rig.Light with
             {
                 SunDirection = low,
-                SunColor = rig.Light.SunColor * 0.78f * V(0.98f, 0.99f, 1.03f),
-                SkyAmbient = rig.Light.SkyAmbient * V(1.03f, 1.0f, 0.97f),
-                GroundAmbient = rig.Light.GroundAmbient * 1.15f
+                SunColor = rig.Light.SunColor * 0.92f * V(0.99f, 1.0f, 1.02f),
+                SkyAmbient = rig.Light.SkyAmbient * V(1.14f, 1.16f, 0.98f),
+                GroundAmbient = rig.Light.GroundAmbient * V(1.3f, 1.36f, 1.24f)
             },
             // (what shows through a seam is snow's own shade, not the lowlands' green)
             Background = new Color((byte)(rig.Background.R * 0.4f + 70), (byte)(rig.Background.G * 0.4f + 76), (byte)(rig.Background.B * 0.4f + 104), (byte)255),
@@ -330,7 +330,7 @@ internal static class ArtLook
                 BloomThreshold = MathF.Max(rig.Post.BloomThreshold, 0.95f),
                 BloomStrength = rig.Post.BloomStrength * 0.5f,
                 HighlightTint = V(1.01f, 1.0f, 1.02f),
-                ShadowTint = V(0.95f, 0.96f, 1.07f)
+                ShadowTint = V(0.96f, 1.0f, 1.05f)
             }
         };
     }
