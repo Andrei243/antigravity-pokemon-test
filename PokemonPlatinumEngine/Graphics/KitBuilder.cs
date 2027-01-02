@@ -60,6 +60,12 @@ internal sealed class KitBuilder
     /// </summary>
     public Func<WallKind, Color?, MeshBuilder>? FineWalls { get; init; }
 
+    /// <summary>Whether the ground at a point of the world is pale paving, which a lamp's light burns out to a blank; null where nobody asks (the open world, a room).</summary>
+    public Func<float, float, bool>? OnPale { get; init; }
+
+    /// <summary>A light on the ground at a point: over pale paving less of it, and more of its gold (style guide, "Lit after dark").</summary>
+    public Color LightOn(Vector3 at, Color level) => OnPale?.Invoke(at.X, at.Z) == true ? new Color((byte)(level.R * 0.62f), (byte)(level.G * 0.4f), (byte)(level.B * 0.2f), level.A) : level;
+
     /// <summary>What stands on the walls in relief and is left out far off.</summary>
     public MeshBuilder Detail { get; } = new();
 

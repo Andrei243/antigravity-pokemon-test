@@ -83,6 +83,12 @@
     // north bank to the old bridge (carve/gorge.json, whose deck carries the way over the water; a road graded across the
     // river would fill it), and on the far bank into Porțile de Aramă's gorge along its south ledge to the terrace
     { "name": "Route 15", "points": [[-366, 672], [-370, 688], [-386, 704], [-420, 712], [-470, 714], [-520, 713], [-580, 710], [-640, 712], [-700, 711], [-760, 713], [-820, 715], [-856, 717], [-868, 719]], "width": 4, "shoulder": 2 },
-    { "name": "Route 15 on the far bank into Porțile de Aramă", "points": [[-868, 785], [-880, 779], [-900, 775], [-940, 773], [-976, 778]], "width": 3, "shoulder": 2 }
+    { "name": "Route 15 on the far bank into Porțile de Aramă", "points": [[-868, 785], [-880, 779], [-900, 775], [-940, 773], [-976, 778]], "width": 3, "shoulder": 2 },
+    // (the user's word of 2026-12-28) Route 10, the castle's pass: from the hamlet's square between its houses and out over
+    // the shelf's south edge, winding down past the sheepfold and through the beeches to the old toll gate at the narrows,
+    // on by the plum meadow and the pass's mouth, and through the capital's hills between the Pokémon Center and the hotel
+    // onto the boulevard (terrain/zpass.json's floors)
+    { "name": "Route 10, the castle's pass", "points": [[138, 64, 189], [137, 64, 199], [133, 64, 208.5], [128, 64, 217], [127.5, 61.6, 230], [135, 58.6, 243], [148, 55.6, 253], [163, 53, 259], [172, 51.6, 266], [166, 50.4, 274], [150, 48.2, 280], [135, 45.8, 287], [130, 44.2, 295], [138, 42.6, 302], [154, 40.2, 308], [168, 37.8, 316], [171, 36.4, 325], [161, 34.6, 334], [147, 32.2, 344], [141, 30, 354], [140, 28.6, 366], [138, 26.4, 380], [140, 23.8, 396], [139, 21.6, 412], [130, 19.4, 428], [117, 16.8, 442], [103, 14, 456], [92, 11.6, 470], [84, 9.2, 484], [80, 7, 500], [78.5, 5.2, 520], [78, 4.4, 545], [78, 4.1, 570], [78, 4, 590]], "width": 4, "shoulder": 7 },
+    { "name": "Route 10's lane into the capital", "points": [[78, 4, 590], [78, 4, 606], [78, 4, 622], [78, 4, 634]], "width": 4, "shoulder": 1.5, "surface": "Paving" }
   ]
 }

@@ -38,6 +38,9 @@ internal sealed partial record LandStage
 
     /// <summary>A burst round its user, or what a pose lays over the whole field (a terrain), is filmed over the whole line, as what comes over the land is: it takes in both.</summary>
     public bool Whole { get; init; }
+
+    /// <summary>Seen from the side with the whole line, by either batch's word for it (<see cref="Whole"/>, IP7's <see cref="Wide"/>).</summary>
+    public bool Across => Whole || Wide;
 }
 
 internal static partial class MoveFx

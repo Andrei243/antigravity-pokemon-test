@@ -1,0 +1,148 @@
+{
+  // Route 10 (the user's word of 2026-12-28; plan 46's sketch, R10), the castle's pass: from the south edge of Cetatea
+  // Corbului's hamlet down through the mountains to the capital. A sheepfold's pasture under the ridge, beeches between the
+  // road's bends, the castle's old toll gate across the narrows, a meadow of plum trees, and the pass's foot in the
+  // capital's hills (terrain/zpass.json). A second way between the plateau and the plain beside the Red Gorge's: until the
+  // country is open the pass's warden keeps its foot (as the capital's east gate and the river road are kept). Scripts:
+  // Data/scripts/carpathia_route_10.txt; trainers are Data/world/carpathia/trainers.json's
+  "markers": [
+    {"name": "route_10_top", "at": [127.8, 61.3, 231.5], "yaw": 0},
+    {"name": "route_10_pasture", "at": [157, 52.84, 262.5], "yaw": 70},
+    {"name": "route_10_lookout", "at": [143, 51.84, 274], "yaw": 10},
+    {"name": "route_10_bends", "at": [130.5, 44.27, 294.5], "yaw": 20},
+    {"name": "route_10_beeches", "at": [160, 39.17, 311.5], "yaw": 60},
+    {"name": "route_10_toll_gate", "at": [142.5, 30.8, 350], "yaw": 350},
+    {"name": "route_10_toll_gate_south", "at": [138.8, 27.03, 376], "yaw": 180},
+    {"name": "route_10_plum_meadow", "at": [139.5, 23.26, 400], "yaw": 350},
+    {"name": "route_10_mouth", "at": [103, 14.0, 456], "yaw": 320},
+    {"name": "route_10_gate", "at": [84, 9.2, 484], "yaw": 335},
+    {"name": "route_10_turned_back", "at": [79.8, 6.91, 501], "yaw": 0}
+  ],
+  "triggers": [
+    // Across the foot from wall to wall: the warden turns the player back until the country is open
+    {"name": "the_pass_gate", "box": {"min": [44, 0, 486], "max": [134, 60, 490]}, "script": "PassGate"}
+  ],
+  "zones": [
+    {"name": "route_10_pasture", "polygon": [[126, 254], [146, 250], [160, 257], [158, 263], [166, 268], [150, 276], [128, 277]], "minY": 44, "maxY": 62, "slots": [{"species": "Lanita", "minLevel": 17, "maxLevel": 20, "weight": 30}, {"species": "Caprita", "minLevel": 17, "maxLevel": 20, "weight": 25}, {"species": "Ciobipup", "minLevel": 17, "maxLevel": 20, "weight": 15}, {"species": "Pupazel", "minLevel": 17, "maxLevel": 20, "weight": 15, "time": "Day"}, {"species": "Acvilet", "minLevel": 18, "maxLevel": 20, "weight": 15, "time": "Day"}, {"species": "Liliacel", "minLevel": 17, "maxLevel": 20, "weight": 20, "time": "Night"}, {"species": "Strigoias", "minLevel": 18, "maxLevel": 20, "weight": 10, "time": "Night"}], "density": 3, "cap": 4},
+    {"name": "route_10_beeches", "polygon": [[142, 314], [156, 313], [165, 322], [157, 331], [142, 336]], "minY": 30, "maxY": 44, "slots": [{"species": "Stejarel", "minLevel": 17, "maxLevel": 20, "weight": 25}, {"species": "Ghindel", "minLevel": 17, "maxLevel": 19, "weight": 20}, {"species": "Urslet", "minLevel": 18, "maxLevel": 20, "weight": 15}, {"species": "Veverel", "minLevel": 17, "maxLevel": 20, "weight": 20, "time": "Day"}, {"species": "Zimbrel", "minLevel": 18, "maxLevel": 20, "weight": 10, "time": "Day"}, {"species": "Paianjenel", "minLevel": 17, "maxLevel": 20, "weight": 20, "time": "Night"}, {"species": "Huhurez", "minLevel": 18, "maxLevel": 20, "weight": 10, "time": "Night"}], "density": 3, "cap": 4},
+    {"name": "route_10_toll_gate", "polygon": [[130, 366], [137, 366], [136, 384], [128, 384]], "minY": 20, "maxY": 34, "slots": [{"species": "Turnulet", "minLevel": 17, "maxLevel": 20, "weight": 30}, {"species": "Babut", "minLevel": 17, "maxLevel": 20, "weight": 25}, {"species": "Caprita", "minLevel": 17, "maxLevel": 19, "weight": 20}, {"species": "Strigoias", "minLevel": 17, "maxLevel": 20, "weight": 30, "time": "Night"}, {"species": "Porumbel", "minLevel": 17, "maxLevel": 19, "weight": 20, "time": "Day"}], "density": 3, "cap": 3},
+    {"name": "route_10_plum_meadow", "polygon": [[112, 400], [134, 392], [135, 410], [124, 426], [110, 428]], "minY": 16, "maxY": 28, "slots": [{"species": "Iepurel", "minLevel": 16, "maxLevel": 19, "weight": 25}, {"species": "Albinut", "minLevel": 16, "maxLevel": 19, "weight": 20, "time": "Day"}, {"species": "Fluturel", "minLevel": 16, "maxLevel": 19, "weight": 20, "time": "Day"}, {"species": "Harciog", "minLevel": 16, "maxLevel": 19, "weight": 20}, {"species": "Naiet", "minLevel": 17, "maxLevel": 19, "weight": 15}, {"species": "Licurici", "minLevel": 16, "maxLevel": 19, "weight": 25, "time": "Night"}, {"species": "Noptila", "minLevel": 16, "maxLevel": 19, "weight": 15, "time": "Night"}], "density": 3, "cap": 4}
+  ],
+  "solids": [
+    {"name": "the sheepfold's hut", "min": [179.5, 51.94, 256.5], "max": [186.5, 57.44, 262], "building": {"kind": "house", "town": "wooden", "faces": "left"}},
+    {"name": "the fold, north, 1", "min": [179.05, 51.84, 266.55], "max": [182.95, 52.98, 266.95]},
+    {"name": "the fold, north, 2", "min": [183.05, 51.94, 266.55], "max": [186.95, 53.08, 266.95]},
+    {"name": "the fold, north, 3", "min": [187.05, 51.94, 266.55], "max": [190.95, 53.08, 266.95]},
+    {"name": "the fold, south, 1", "min": [179.05, 51.94, 276.05], "max": [182.95, 53.08, 276.45]},
+    {"name": "the fold, south, 2", "min": [183.05, 51.94, 276.05], "max": [186.95, 53.08, 276.45]},
+    {"name": "the fold, south, 3", "min": [187.05, 51.94, 276.05], "max": [190.95, 53.08, 276.45]},
+    {"name": "the fold, east, 1", "min": [190.85, 51.94, 267.55], "max": [191.25, 53.08, 271.45]},
+    {"name": "the fold, east, 2", "min": [190.85, 52.15, 271.55], "max": [191.25, 53.29, 275.45]},
+    {"name": "the hut's woodpile", "min": [181.1, 51.94, 254.5], "max": [184.1, 53.78, 255.5]},
+    {"name": "a haystack by the fold", "min": [175.1, 51.94, 253.6], "max": [177.9, 55.28, 256.4]},
+    {"name": "the bench over the bends", "min": [141.1, 49.94, 275.7], "max": [143.3, 50.88, 276.3]},
+    {"name": "the shrine at the top of the pass", "min": [131.3, 63.87, 220.7], "max": [132.4, 67.21, 221.8]},
+    {"name": "the fingerpost at the top of the pass", "min": [123.5, 63.72, 219.5], "max": [124.3, 66.66, 220.3]},
+    {"name": "the toll gate's west tower", "min": [136.6, 28.53, 360.4], "max": [138.7, 39.53, 363.6]},
+    {"name": "the toll gate's east tower", "min": [141.7, 28.53, 360.4], "max": [143.8, 39.53, 363.6]},
+    {"name": "the toll gate's west wall", "min": [124.0, 28.53, 361.4], "max": [136.6, 33.03, 362.6]},
+    {"name": "the toll gate's east wall", "min": [143.8, 28.53, 361.4], "max": [165.0, 33.03, 362.6]},
+    {"name": "the toll keeper's house", "min": [149, 28.95, 349], "max": [156, 35.95, 355.5], "building": {"kind": "house", "town": "castle", "faces": "left"}},
+    {"name": "the toll keeper's woodpile", "min": [150.6, 28.94, 357.1], "max": [153.6, 30.78, 358.1]},
+    {"name": "the bench by the toll gate", "min": [145.5, 29.56, 352.7], "max": [146.1, 30.5, 354.9]},
+    {"name": "the beehives under the plums", "min": [155.1, 20.94, 400.1], "max": [155.8, 22.08, 403.7]},
+    {"name": "the plum meadow's fence, 1", "min": [142.85, 23.45, 392.05], "max": [143.25, 24.59, 395.95]},
+    {"name": "the plum meadow's fence, 2", "min": [142.85, 23.0, 396.05], "max": [143.25, 24.14, 399.95]},
+    {"name": "the plum meadow's fence, 3", "min": [142.85, 22.53, 400.05], "max": [143.25, 23.67, 403.95]},
+    {"name": "the plum meadow's fence, 4", "min": [142.85, 22.03, 404.05], "max": [143.25, 23.17, 407.95]},
+    {"name": "a haystack in the meadow", "min": [114.1, 20.94, 416.1], "max": [116.9, 24.28, 418.9]},
+    {"name": "a haystack in the meadow, 2", "min": [119.1, 20.94, 411.1], "max": [121.9, 24.28, 413.9]},
+    {"name": "the shrine by the meadow", "min": [133.7, 21.29, 407.1], "max": [134.8, 24.63, 408.2]},
+    {"name": "the plum picnic's table", "min": [149.1, 20.94, 409.1], "max": [151.3, 21.88, 410.9]},
+    {"name": "the fingerpost at the pass's foot", "min": [85.7, 8.03, 494.1], "max": [86.5, 10.97, 494.9]},
+    {"name": "the bench at the pass's foot", "min": [72.5, 6.67, 496.1], "max": [73.1, 7.61, 498.3]}
+  ],
+  "monuments": [
+    {"name": "the fold, north, 1", "kind": "fence", "min": [179, 51.84, 266.5], "max": [183, 53.04, 267.0]},
+    {"name": "the fold, north, 2", "kind": "fence", "min": [183, 51.94, 266.5], "max": [187, 53.14, 267.0]},
+    {"name": "the fold, north, 3", "kind": "fence", "min": [187, 51.94, 266.5], "max": [191, 53.14, 267.0]},
+    {"name": "the fold, south, 1", "kind": "fence", "min": [179, 51.94, 276], "max": [183, 53.14, 276.5]},
+    {"name": "the fold, south, 2", "kind": "fence", "min": [183, 51.94, 276], "max": [187, 53.14, 276.5]},
+    {"name": "the fold, south, 3", "kind": "fence", "min": [187, 51.94, 276], "max": [191, 53.14, 276.5]},
+    {"name": "the fold, east, 1", "kind": "fence", "min": [190.8, 51.94, 267.5], "max": [191.3, 53.14, 271.5], "faces": "left"},
+    {"name": "the fold, east, 2", "kind": "fence", "min": [190.8, 52.15, 271.5], "max": [191.3, 53.35, 275.5], "faces": "left"},
+    {"name": "the hut's woodpile", "kind": "woodPile", "min": [181, 51.94, 254.4], "max": [184.2, 53.84, 255.6]},
+    {"name": "a haystack by the fold", "kind": "haystack", "min": [175, 51.94, 253.5], "max": [178, 55.34, 256.5]},
+    {"name": "the bench over the bends", "kind": "bench", "min": [141, 49.94, 275.6], "max": [143.4, 50.94, 276.4]},
+    {"name": "the shrine at the top of the pass", "kind": "wayShrine", "min": [131.2, 63.87, 220.6], "max": [132.5, 67.27, 221.9], "faces": "left"},
+    {"name": "the fingerpost at the top of the pass", "kind": "signpost", "min": [123.4, 63.72, 219.4], "max": [124.4, 66.72, 220.4]},
+    {"name": "the old toll gate", "kind": "gatehouse", "min": [136.6, 28.53, 360.4], "max": [143.8, 39.53, 363.6]},
+    {"name": "the toll gate's west wall", "kind": "curtainWall", "min": [124.0, 28.53, 361.4], "max": [136.6, 33.03, 362.6]},
+    {"name": "the toll gate's east wall", "kind": "curtainWall", "min": [143.8, 28.53, 361.4], "max": [165.0, 33.03, 362.6]},
+    {"name": "the toll keeper's woodpile", "kind": "woodPile", "min": [150.5, 28.94, 357], "max": [153.7, 30.84, 358.2]},
+    {"name": "the bench by the toll gate", "kind": "bench", "min": [145.4, 29.56, 352.6], "max": [146.2, 30.56, 355], "faces": "left"},
+    {"name": "the beehives under the plums", "kind": "beehives", "min": [155, 20.94, 400], "max": [155.9, 22.14, 403.8], "faces": "left"},
+    {"name": "the plum meadow's fence, 1", "kind": "fence", "min": [142.8, 23.45, 392], "max": [143.3, 24.65, 396], "faces": "left"},
+    {"name": "the plum meadow's fence, 2", "kind": "fence", "min": [142.8, 23.0, 396], "max": [143.3, 24.2, 400], "faces": "left"},
+    {"name": "the plum meadow's fence, 3", "kind": "fence", "min": [142.8, 22.53, 400], "max": [143.3, 23.73, 404], "faces": "left"},
+    {"name": "the plum meadow's fence, 4", "kind": "fence", "min": [142.8, 22.03, 404], "max": [143.3, 23.23, 408], "faces": "left"},
+    {"name": "a haystack in the meadow", "kind": "haystack", "min": [114, 20.94, 416], "max": [117, 24.34, 419]},
+    {"name": "a haystack in the meadow, 2", "kind": "haystack", "min": [119, 20.94, 411], "max": [122, 24.34, 414]},
+    {"name": "the shrine by the meadow", "kind": "wayShrine", "min": [133.6, 21.29, 407], "max": [134.9, 24.69, 408.3], "faces": "right"},
+    {"name": "the plum picnic's table", "kind": "picnicTable", "min": [149, 20.94, 409], "max": [151.4, 21.94, 411]},
+    {"name": "the fingerpost at the pass's foot", "kind": "signpost", "min": [85.6, 8.03, 494], "max": [86.6, 11.03, 495]},
+    {"name": "the bench at the pass's foot", "kind": "bench", "min": [72.4, 6.67, 496], "max": [73.2, 7.67, 498.4], "faces": "right"}
+  ],
+  "people": [
+    {"name": "pass_warden", "at": [84.5, 7.68, 496], "yaw": 330, "look": "ranger_f", "displayName": "Pass Warden", "script": "Warden"},
+    {"name": "shepherd_castle_fold", "at": [176.5, 51.97, 259.5], "yaw": 270, "look": "shepherd", "displayName": "Shepherd", "script": "Shepherd"},
+    {"name": "lanita_castle_fold_1", "at": [183, 52.0, 271], "yaw": 200, "species": "Lanita", "script": "Pokemon", "lines": ["The Lanita chews and looks at you. It goes on chewing."], "moves": "wander", "radius": 2},
+    {"name": "lanita_castle_fold_2", "at": [186.5, 52.0, 273.5], "yaw": 80, "species": "Lanita", "script": "Pokemon", "lines": ["The Lanita bleats once, very seriously."], "moves": "wander", "radius": 2},
+    {"name": "ciobipup_castle_fold", "at": [176.8, 51.84, 263], "yaw": 250, "species": "Ciobipup", "script": "Pokemon", "lines": ["The Ciobipup counts the lambs with its nose, loses count, and starts again."]},
+    {"name": "bird_keeper_pass", "at": [146, 52.0, 270.5], "yaw": 230, "trainer": "carpathia_bird_keeper_smaranda", "look": "bird_keeper", "displayName": "Bird Keeper", "sight": {"length": 9, "angle": 50}, "lines": ["The ravens left the crag, so I come up here and look for them. Mine still come when they're called. Watch!", "They came when I called. I never said they'd win."]},
+    {"name": "hiker_pass", "at": [155, 40.74, 304.5], "yaw": 200, "trainer": "carpathia_hiker_nelu", "look": "hiker", "displayName": "Hiker", "sight": {"length": 9, "angle": 50}, "lines": ["Everybody told me to take the pass downhill. So I'm on my third time up it. Battle me while I get my breath back!", "No breath, no win. I'll sit down until spring."]},
+    {"name": "toll_keeper", "at": [146.6, 29.18, 358.4], "yaw": 300, "look": "old_man", "displayName": "Toll Keeper", "script": "TollKeeper"},
+    {"name": "psychic_gate", "at": [137.8, 27.77, 371], "yaw": 0, "trainer": "carpathia_psychic_ozana", "look": "psychic_f", "displayName": "Psychic", "sight": {"length": 9, "angle": 50}, "lines": ["Six hundred years of people paid at this gate, and some of them are still in the queue. Two came with me!", "They've gone back to their places in the queue. They're very polite about it."]},
+    {"name": "plum_lady", "at": [146.5, 21.57, 404], "yaw": 280, "look": "old_woman", "displayName": "Plum Lady", "script": "PlumLady"},
+    {"name": "picnicker_plums", "at": [143.6, 21.02, 419], "yaw": 300, "trainer": "carpathia_picnicker_anca", "look": "picnicker", "displayName": "Picnicker", "sight": {"length": 9, "angle": 50}, "lines": ["I came up from the capital to get away from the noise, and I brought the noise with me. Come on, let's play!", "That was the quietest I've been all day."]},
+    {"name": "painter_bends", "at": [147.4, 51.95, 271.6], "yaw": 10, "look": "artist", "displayName": "Painter", "lines": ["From here you see all of it: the beeches, the bends, the old toll gate, and the plain going blue behind it. I've painted the bends eleven times. They never sit still."]}
+  ],
+  "trees": [
+    {"at": [147.7, 395.0], "kind": "round", "size": 0.54, "trunk": true},
+    {"at": [146.9, 399.4], "kind": "round", "size": 0.52, "trunk": true},
+    {"at": [147.4, 418.3], "kind": "round", "size": 0.53, "trunk": true},
+    {"at": [153.0, 394.5], "kind": "round", "size": 0.58, "trunk": true},
+    {"at": [153.2, 399.6], "kind": "round", "size": 0.52, "trunk": true},
+    {"at": [152.5, 406.4], "kind": "round", "size": 0.56, "trunk": true},
+    {"at": [151.9, 418.0], "kind": "round", "size": 0.58, "trunk": true},
+    {"at": [157.2, 406.3], "kind": "round", "size": 0.52, "trunk": true},
+    {"at": [157.5, 413.1], "kind": "round", "size": 0.65, "trunk": true},
+    {"at": [121.5, 223], "kind": "pine", "size": 0.9, "trunk": true},
+    {"at": [137, 226], "kind": "pine", "size": 0.8, "trunk": true},
+    {"at": [171, 257], "kind": "round", "size": 1.1, "trunk": true},
+    {"at": [134, 262], "kind": "round", "size": 1.0, "trunk": true},
+    {"at": [152, 266.5], "kind": "pine", "size": 0.8, "trunk": true},
+    {"at": [133.5, 346.5], "kind": "round", "size": 1.0, "trunk": true},
+    {"at": [131.5, 392], "kind": "round", "size": 0.9, "trunk": true},
+    {"at": [107, 437], "kind": "round", "size": 1.0, "trunk": true},
+    {"at": [92, 456], "kind": "round", "size": 0.9, "trunk": true},
+    {"at": [86.5, 476], "kind": "round", "size": 0.8, "trunk": true},
+    {"at": [70, 488], "kind": "round", "size": 0.9, "trunk": true}
+  ],
+  "groves": [
+    {"name": "the beeches between the upper bends", "polygon": [[143, 289], [170, 283], [180, 290], [178, 306], [160, 303], [146, 297]], "spacing": 6, "fill": 0.5, "pines": 0.1, "seed": 4601, "trunks": true},
+    {"name": "the beeches between the lower bends", "polygon": [[138, 310], [152, 313], [164, 321], [156, 330], [140, 338], [136, 322]], "spacing": 7, "fill": 0.4, "pines": 0.1, "seed": 4603, "trunks": true},
+    {"name": "the firs on the pass's west wall", "polygon": [[100, 246], [118, 250], [119, 300], [132, 322], [130, 348], [122, 376], [104, 384], [96, 340], [104, 300]], "spacing": 7, "fill": 0.55, "pines": 0.8, "seed": 4605},
+    {"name": "the firs on the pass's east wall", "polygon": [[198, 258], [222, 262], [218, 330], [196, 352], [168, 364], [164, 346], [188, 332], [188, 300]], "spacing": 7, "fill": 0.55, "pines": 0.75, "seed": 4607},
+    {"name": "the beeches over the narrows, east", "polygon": [[156, 366], [186, 362], [186, 410], [170, 440], [166, 412], [156, 386]], "spacing": 7, "fill": 0.5, "pines": 0.25, "seed": 4609},
+    {"name": "the beeches over the plum meadow, west", "polygon": [[84, 386], [108, 392], [100, 420], [92, 440], [66, 456], [62, 430]], "spacing": 7, "fill": 0.5, "pines": 0.25, "seed": 4611},
+    {"name": "the beeches over the pass's mouth", "polygon": [[122, 450], [160, 444], [150, 470], [116, 494], [104, 494], [108, 480]], "spacing": 7, "fill": 0.5, "pines": 0.2, "seed": 4613}
+  ],
+  "air": [
+    // After dark the toll gate's baskets burn (the monument holds them; these are their glow and their sparks)
+    {"name": "the toll gate's fire, north-west", "kind": "fire", "at": [137.65, 32.66, 359.98], "size": 1},
+    {"name": "the toll gate's fire, north-east", "kind": "fire", "at": [142.75, 32.66, 359.98], "size": 1},
+    {"name": "the toll gate's fire, south-west", "kind": "fire", "at": [137.65, 32.66, 364.02], "size": 1},
+    {"name": "the toll gate's fire, south-east", "kind": "fire", "at": [142.75, 32.66, 364.02], "size": 1}
+  ]
+}

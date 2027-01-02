@@ -246,7 +246,7 @@
   "trees": [
     // The limes on the boulevard's verges
     { "at": [56, 632.5], "kind": "round", "size": 0.8, "trunk": true },
-    { "at": [80, 632.5], "kind": "round", "size": 0.8, "trunk": true },
+    { "at": [83.5, 632.5], "kind": "round", "size": 0.8, "trunk": true },
     { "at": [56, 647.5], "kind": "round", "size": 0.8, "trunk": true },
     { "at": [80, 647.5], "kind": "round", "size": 0.8, "trunk": true },
     { "at": [244, 632.5], "kind": "round", "size": 0.8, "trunk": true },
@@ -262,7 +262,9 @@
   "groves": [
     { "name": "the park's trees west of the lake", "polygon": [[150, 694], [220, 694], [220, 776], [150, 776]], "spacing": 9, "fill": 0.5, "pines": 0, "seed": 2401 },
     { "name": "the park's trees east of the lake", "polygon": [[282, 694], [362, 694], [362, 776], [282, 776]], "spacing": 9, "fill": 0.5, "pines": 0, "seed": 2403 },
-    { "name": "the woods on Dealul Mitropoliei behind the palace", "polygon": [[48, 506], [392, 506], [392, 540], [48, 540]], "spacing": 7, "fill": 0.6, "pines": 0.3, "seed": 2405 }
+    // In two halves either side of Route 10's way down through the hill (2026-12-28)
+    { "name": "the woods on Dealul Mitropoliei behind the palace", "polygon": [[90, 506], [392, 506], [392, 540], [90, 540]], "spacing": 7, "fill": 0.6, "pines": 0.3, "seed": 2405 },
+    { "name": "the woods on Dealul Mitropoliei, west of Route 10", "polygon": [[48, 506], [67, 506], [67, 540], [48, 540]], "spacing": 7, "fill": 0.6, "pines": 0.3, "seed": 2405 }
   ],
   // Monuments (plan 46 · CP24, the capital's looks; style guide, "Open world", "Monuments"): drawn only, each over the
   // solids that are its collision

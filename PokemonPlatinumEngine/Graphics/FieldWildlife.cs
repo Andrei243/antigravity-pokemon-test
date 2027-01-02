@@ -466,11 +466,11 @@ internal static class FieldWildlife
 /// </summary>
 internal static class WildlifeArt
 {
-    public const int Cell = 32, Columns = 8, Rows = 5;
+    public const int Cell = 32, Columns = 8, Rows = 6;
 
     public const int Butterfly = 0, Dragonfly = 3, Petal = 5, Mote = 7, Bird = 8, Leaf = 12, Halo = 14, Spark = 15, Ring = 16, Splash = 19, Puff = 21, Cabin = 23,
         Flame = 24, Bat = 27, Drop = 29, Deep = 30, Fin = 31,
-        Bolt = 32, Bubble = 34, Flake = 35, Feather = 36, Moth = 37, Mist = 39, Cells = 40;
+        Bolt = 32, Bubble = 34, Flake = 35, Feather = 36, Moth = 37, Mist = 39, Pools = 40, Shine = 44, Cells = 46;
 
     private static Color Grey(int v, int a = 255) => new(v, v, v, a);
 
@@ -691,6 +691,38 @@ internal static class WildlifeArt
                 {
                     float u = (x - 15.5f) / 14f, v = (y - 15.5f) / 7.5f, d = MathF.Sqrt(u * u + v * v);
                     if (d < 1f) c.SetRaw(ox + x, oy + y, Grey(255, d < 0.5f ? 200 : d < 0.78f ? 130 : 60));
+                }
+        }
+
+        // Four pools of rain: a dark, wet rim, the bank's shade along the north, the sky, and glints on it
+        for (int f = 0; f < 4; f++)
+        {
+            var (ox, oy) = At(Pools + f);
+            bool In(int x, int y)
+            {
+                float u = (x - 15.5f) / 13.2f, v = (y - 15.5f) / 8.2f, turn = MathF.Atan2(v, u);
+                float edge = 0.76f + 0.16f * MathF.Sin(turn * 2f + f * 1.9f) + 0.14f * MathF.Sin(turn * 3f + f * 2.7f + 1f) + 0.06f * MathF.Sin(turn * 5f + f * 4.1f);
+                return u * u + v * v < edge * edge;
+            }
+            for (int y = 0; y < Cell; y++)
+                for (int x = 0; x < Cell; x++)
+                {
+                    if (!In(x, y)) continue;
+                    bool rim = !In(x - 1, y) || !In(x + 1, y) || !In(x, y - 1) || !In(x, y + 1), shade = !In(x, y - 3);
+                    bool glint = !rim && !shade && y % 3 == 0 && GroundBaker.Rand01(x / 5 + f * 9, y, 2521) < 0.2f;
+                    c.SetRaw(ox + x, oy + y, rim ? Grey(96, 170) : glint ? Grey(255, 245) : shade ? Grey(158, 225) : Grey(218, 222));
+                }
+        }
+        // What a lamp draws out over wet ground: a streak that thins and breaks toward its end, in two frames
+        for (int f = 0; f < 2; f++)
+        {
+            var (ox, oy) = At(Shine + f);
+            for (int y = 0; y < Cell; y++)
+                for (int x = 0; x < Cell; x++)
+                {
+                    float v = y / (Cell - 1f), half = 4.6f * (1f - 0.55f * v), off = MathF.Abs(x - 15.5f + (GroundBaker.Rand01(y / 2, f, 2522) - 0.5f) * 3f);
+                    if (off > half || v > 0.25f && GroundBaker.Rand01(y / 2, f, 2523) < v * 0.62f) continue;
+                    c.SetRaw(ox + x, oy + y, Grey(255, (int)((off < half * 0.5f ? 190f : 96f) * (1f - v * 0.85f))));
                 }
         }
 

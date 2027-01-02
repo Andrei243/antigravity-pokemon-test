@@ -57,8 +57,8 @@ internal static class OutdoorProps
         {
             kit.Origin = new Vector3(light.X + light.Aside, Relief.At(map, light.X + 0.5f, light.Y + 0.5f), light.Y);
             if (light.Lantern) kit.Sprite(kit.Face("hisui.lantern", Landmarks.LanternWidth, LampHeight, Landmarks.PaintVillageLantern), 16, 16);
-            else kit.Sprite(kit.Face("lamp", 16, LampHeight, PaintLamp), 16, 16);
-            LampLight(kit, lamplight, light.Lantern ? LampHeight - Landmarks.LanternGlowDepth : LampHeight - 9);
+            else { StreetLamp(kit, lamplight, Lands.Of(map)); continue; }
+            LampLight(kit, lamplight, LampHeight - Landmarks.LanternGlowDepth);
         }
 
         foreach (var prop in props)
@@ -85,8 +85,7 @@ internal static class OutdoorProps
                     LampLight(kit, lamplight, LampHeight - Landmarks.LanternGlowDepth);
                     break;
                 case PropType.LampPost:
-                    kit.Sprite(kit.Face("lamp", 16, LampHeight, PaintLamp), 16, 16);
-                    LampLight(kit, lamplight);
+                    StreetLamp(kit, lamplight, Lands.Of(map));
                     break;
                 case PropType.Mailbox:
                     kit.Sprite(kit.Face("mailbox", 16, 30, PaintMailbox), 16, 16);
@@ -122,7 +121,9 @@ internal static class OutdoorProps
                     bool mirrored = (prop.X * 7 + prop.Y * 3) % 2 == 1;
                     // (in a cave it is of the cave's own stone; style guide, "Caves", "Kinds of cave")
                     CaveStone? hewn = map.IsCave && map.CaveLook == CaveLook.Rock ? CaveKinds.StoneOf(CaveKinds.Of(map)) : null;
-                    var art = kit.Face(mirrored ? "boulder.mirrored" : "boulder", 36, 30, c => PaintBoulder(c, mirrored, hewn));
+                    // (and in the open country of the region's: "Livelier land", "A region's own land")
+                    var land = Lands.Of(map);
+                    var art = kit.Face(mirrored ? "boulder.mirrored" : "boulder", 36, 30, c => { PaintBoulder(c, mirrored, hewn); if (hewn == null) Lands.Recut(land, c); });
                     kit.Sprite(art, 16, 19, inWater ? -3 : 0);
                     break;
                 }
@@ -139,14 +140,24 @@ internal static class OutdoorProps
                 kit.Origin = new Vector3(tx, Relief.At(map, tx + 0.5f, ty + 0.5f), ty);
                 // In the Ruins of Alph what is read is a carved stele, not a signboard (plan 20, wave 77)
                 if (map.CaveLook == CaveLook.Ruins) kit.Sprite(kit.Face("stele", 32, 36, BuiltArt.PaintStele), 16, 16);
+                else if (Lands.Of(map) is { } own) kit.Sprite(kit.Face("signpost", 30, 30, c => PaintSignpost(c, own.Key)), 16, 16);
                 else kit.Sprite(kit.Face("signpost", 30, 30, PaintSignpost), 16, 16);
             }
     }
 
     // ------------------------------------------------------------------ fences
 
-    /// <summary>How a town fences its yards: in wood, in white-painted wood, or with iron railings.</summary>
-    internal enum FenceKind { Wood, White, Iron }
+    /// <summary>
+    /// How a town fences its yards: in wood, in white-painted wood, or with iron railings; and where that would be plain wood, what a
+    /// region has in its place (style guide, "Livelier land", "A region's own land"): bamboo, posts and a rope, a road's steel guard,
+    /// a clipped hedge, driftwood hung with flowers.
+    /// </summary>
+    internal enum FenceKind { Wood, White, Iron, Bamboo, Rope, Guard, Hedge, Garland }
+
+    internal static FenceKind FenceOf(Architecture town, Land? land) => FenceOf(town) is var kind && kind != FenceKind.Wood ? kind : land?.Key switch
+    {
+        "johto" => FenceKind.Bamboo, "hoenn" => FenceKind.Rope, "unova" => FenceKind.Guard, "kalos" => FenceKind.Hedge, "alola" => FenceKind.Garland, _ => FenceKind.Wood
+    };
 
     internal static FenceKind FenceOf(Architecture town) => town switch
     {
@@ -176,7 +187,12 @@ internal static class OutdoorProps
             return;
         }
 
-        var kind = FenceOf(map.ArchitectureAt(x, y));
+        var kind = FenceOf(map.ArchitectureAt(x, y), Lands.Of(map));
+        if (kind is not (FenceKind.Wood or FenceKind.White or FenceKind.Iron))
+        {
+            OwnFence(kit, kind, x, y, east, west, south, north);
+            return;
+        }
         var tone = kind switch { FenceKind.White => FenceWhite, FenceKind.Iron => Iron, _ => FenceWood };
         string name = kind switch { FenceKind.White => "fence.white", FenceKind.Iron => "fence.iron", _ => "fence.wood" };
         // Iron railings are slighter than a wooden fence, and a little taller
@@ -198,6 +214,97 @@ internal static class OutdoorProps
             if (bar > 16 ? east : west) kit.Block(name + ".bar", tone, bar - 1, bar + 1, 15, 17, 6, 16);
             if (bar > 16 ? south : north) kit.Block(name + ".bar", tone, 15, 17, bar - 1, bar + 1, 6, 16);
         }
+    }
+
+    private static readonly Tone BambooPole = Tone.Of(178, 178, 98, 214, 210, 132, 126, 126, 72), BambooPost = Tone.Of(118, 86, 62, 154, 118, 86, 82, 58, 48);
+    private static readonly Tone DriftPost = Tone.Of(196, 170, 134, 226, 204, 170, 148, 122, 98), RopeTone = Tone.Of(222, 198, 150, 242, 224, 184, 172, 144, 104);
+    private static readonly Tone GuardSteel = Tone.Of(196, 204, 214, 230, 236, 242, 138, 148, 164), GuardRed = Tone.Of(222, 74, 62, 250, 132, 108, 158, 44, 48);
+
+    // A region's own fence over one tile: what joins it to each fenced neighbour runs from the middle to that side
+    private static void OwnFence(KitBuilder kit, FenceKind kind, int x, int y, bool east, bool west, bool south, bool north)
+    {
+        // From one place to another along the run, so many texels across it, at a height
+        void Run(string part, Tone tone, bool along, float from, float to, float across, float y0, float y1)
+        {
+            if (along) kit.Block(part, tone, from, to, 16 - across / 2, 16 + across / 2, y0, y1);
+            else kit.Block(part, tone, 16 - across / 2, 16 + across / 2, from, to, y0, y1);
+        }
+        void Each(string part, Tone tone, float across, float y0, float y1)
+        {
+            if (east) Run(part, tone, true, 18, 32, across, y0, y1);
+            if (west) Run(part, tone, true, 0, 14, across, y0, y1);
+            if (south) Run(part, tone, false, 18, 32, across, y0, y1);
+            if (north) Run(part, tone, false, 0, 14, across, y0, y1);
+        }
+        switch (kind)
+        {
+            case FenceKind.Bamboo:
+                kit.Block("bamboo.post", BambooPost, 14, 18, 14, 18, 0, 18);
+                Each("bamboo.rail", BambooPole, 2, 4, 6); Each("bamboo.rail", BambooPole, 2, 12, 14);
+                foreach (int bar in new[] { 3, 9, 23, 29 })
+                {
+                    if (bar > 16 ? east : west) kit.Block("bamboo.bar", BambooPole, bar - 1, bar + 1, 15, 17, 0, 16);
+                    if (bar > 16 ? south : north) kit.Block("bamboo.bar", BambooPole, 15, 17, bar - 1, bar + 1, 0, 16);
+                }
+                break;
+            case FenceKind.Rope:
+                kit.Block("rope.post", DriftPost, 14, 18, 14, 18, 0, 16);
+                // Two ropes, each hanging a little between posts
+                foreach (var (from, to, sag) in new[] { (18f, 25f, 1f), (25f, 32f, 2f) })
+                    foreach (int at in new[] { 5, 12 })
+                    {
+                        if (east) Run("rope.line", RopeTone, true, from, to, 1, at - sag, at - sag + 2);
+                        if (west) Run("rope.line", RopeTone, true, 32 - to, 32 - from, 1, at - sag, at - sag + 2);
+                        if (south) Run("rope.line", RopeTone, false, from, to, 1, at - sag, at - sag + 2);
+                        if (north) Run("rope.line", RopeTone, false, 32 - to, 32 - from, 1, at - sag, at - sag + 2);
+                    }
+                break;
+            case FenceKind.Guard:
+                kit.Block("guard.post", GuardSteel, 14, 18, 14, 18, 0, 13);
+                Each("guard.rail", GuardSteel, 3, 7, 12);
+                if (((x + y) % 2 + 2) % 2 == 0) kit.Block("guard.light", GuardRed, 14, 18, 17, 19, 8, 11);
+                break;
+            case FenceKind.Hedge:
+            {
+                // Clipped box: a block of leaves a third of a tile deep, running on from tile to tile
+                void Box(float x0, float x1, float z0, float z1)
+                {
+                    int w = (int)(x1 - x0), d = (int)(z1 - z0);
+                    var top = kit.Face($"hedge.top.{w}x{d}", w, d, c => PaintHedge(c, true));
+                    var face = kit.Face($"hedge.face.{w}", w, 15, c => PaintHedge(c, false));
+                    var side = kit.Face($"hedge.face.{d}", d, 15, c => PaintHedge(c, false));
+                    kit.Box(x0, x1, z0, z1, 0, 15, top, face, side, side, face);
+                }
+                Box(west ? 0 : 10, east ? 32 : 22, 10, 22);
+                if (north) Box(10, 22, 0, 10);
+                if (south) Box(10, 22, 22, 32);
+                break;
+            }
+            default:
+                kit.Block("garland.post", DriftPost, 13, 18, 14, 18, 0, 17);
+                Each("garland.rail", DriftPost, 3, 5, 8);
+                Each("garland.rope", RopeTone, 1, 12, 13);
+                // Flowers on the rope
+                foreach (int at in new[] { 4, 10, 22, 28 })
+                {
+                    var petal = (((x * 3 + y * 5 + at / 6) % 3 + 3) % 3) switch { 0 => GuardRed, 1 => Tone.Of(250, 204, 82, 255, 236, 150, 206, 150, 52), _ => Tone.Of(246, 240, 246, 255, 255, 255, 204, 190, 214) };
+                    if (at > 16 ? east : west) kit.Block($"garland.flower{petal.Base.G}", petal, at - 2, at + 2, 14, 18, 10, 14);
+                    if (at > 16 ? south : north) kit.Block($"garland.flower{petal.Base.G}", petal, 14, 18, at - 2, at + 2, 10, 14);
+                }
+                break;
+        }
+    }
+
+    /// <summary>The top or a face of a clipped hedge: leaves in clumps of two texels, a lit edge along the top and shade at the foot.</summary>
+    internal static void PaintHedge(PixelCanvas c, bool top)
+    {
+        for (int y = 0; y < c.Height; y++)
+            for (int x = 0; x < c.Width; x++)
+            {
+                float leaf = GroundBaker.Rand01(x / 2, y / 2, top ? 2421 : 2422);
+                c.SetRaw(x, y, top ? leaf < 0.3f ? Rgb(134, 190, 104) : leaf > 0.86f ? Rgb(74, 136, 80) : Rgb(108, 170, 92)
+                    : y < 2 ? Rgb(134, 190, 104) : y > c.Height - 3 ? Rgb(44, 92, 68) : leaf < 0.24f ? Rgb(104, 164, 90) : leaf > 0.7f ? Rgb(54, 110, 72) : Rgb(74, 136, 80));
+            }
     }
 
     /// <summary>
@@ -229,6 +336,17 @@ internal static class OutdoorProps
     // ------------------------------------------------------------------ light
 
     /// <summary>A round pool of light at the lamp's foot and a soft halo round its lantern.</summary>
+    // A street's lamp as the region has it (style guide, "Livelier land", "A region's own land"), all as tall as one another
+    private static void StreetLamp(KitBuilder kit, MeshBuilder lamplight, Land? land)
+    {
+        var (wide, glow) = LampSize(land?.Key);
+        kit.Sprite(kit.Face("lamp", wide, LampHeight, c => PaintLamp(c, land?.Key)), 16, 16);
+        LampLight(kit, lamplight, LampHeight - glow);
+    }
+
+    /// <summary>How many texels wide a region's street lamp is and how far under its top it shines.</summary>
+    internal static (int Wide, int Glow) LampSize(string? land) => land switch { "johto" => (18, 12), "hoenn" => (26, 15), "unova" => (32, 7), "kalos" => (30, 11), "alola" => (20, 8), _ => (16, 9) };
+
     private static void LampLight(KitBuilder kit, MeshBuilder lamplight, int haloAt = LampHeight - 9)
     {
         // The vertex colour scales the light: the pool is gentler than the glow texture's full strength
@@ -236,6 +354,9 @@ internal static class OutdoorProps
         var poolLevel = new Color(140, 140, 140, 255);
         var haloLevel = new Color(150, 150, 150, 255);
         var foot = kit.Origin + new Vector3(0.5f, 0.03f, 0.5f);
+        // (a lamp on a fence's strip of lawn lights the paving before it)
+        foreach (var beside in new[] { Vector3.Zero, Vector3.UnitZ, Vector3.UnitX, -Vector3.UnitX })
+            if (kit.OnPale?.Invoke(foot.X + beside.X, foot.Z + beside.Z) == true) { poolLevel = kit.LightOn(foot + beside, poolLevel); break; }
         lamplight.Quad(foot + new Vector3(-pool, 0, pool), foot + new Vector3(pool, 0, pool), foot + new Vector3(pool, 0, -pool), foot + new Vector3(-pool, 0, -pool),
             new(0, 1), new(1, 1), new(1, 0), new(0, 0), poolLevel, Vector3.UnitY);
 
@@ -297,6 +418,84 @@ internal static class OutdoorProps
         c.VLine(4, 74, 4, Iron.Light);
         c.VLine(11, 74, 4, Iron.Dark);
         c.HLine(4, 77, 8, Iron.Dark);
+        Pix.Outline(c);
+    }
+
+    private static readonly Tone LampSteel = Tone.Of(150, 160, 178, 204, 212, 224, 98, 106, 128), LampNavy = Tone.Of(58, 66, 98, 104, 114, 152, 36, 40, 66), LampTeak = Tone.Of(124, 78, 56, 168, 114, 80, 84, 52, 44);
+    private static readonly Tone LampBamboo = Tone.Of(206, 170, 98, 238, 208, 140, 150, 114, 66);
+
+    /// <summary>
+    /// A region's own street lamp, <see cref="LampSize"/> by <see cref="LampHeight"/>: a paper lantern under a little roof in Johto's
+    /// cities, two glass floats in nets on driftwood in Hoenn, a road's steel mast with two flat heads in Unova, three globes on
+    /// scrolled iron in Kalos, a torch of bamboo in Alola; the field's own everywhere else.
+    /// </summary>
+    internal static void PaintLamp(PixelCanvas c, string? land)
+    {
+        // A pole of so many texels from one height to another, lit down its left side
+        void Pole(int x, int y0, int y1, int wide, Tone t) { c.Rect(x, y0, wide, y1 - y0, t.Base); c.VLine(x, y0, y1 - y0, t.Light); if (wide > 2) c.VLine(x + wide - 1, y0, y1 - y0, t.Dark); }
+        void Lit(int x, int y, Color col) { if (c.InBounds(x, y)) c.SetRaw(x, y, col with { A = ArtSheet.PublicLight }); }
+        void Globe(int cx, int cy, int r, Color plain, Color bright)
+        {
+            for (int y = -r; y <= r; y++) for (int x = -r; x <= r; x++) if (x * x + y * y <= r * r + 1) Lit(cx + x, cy + y, x + y < -r / 2 ? bright : plain);
+        }
+        switch (land)
+        {
+            case "johto":
+                Pole(7, 22, 72, 4, LampTeak); Pole(5, 72, 78, 8, LampTeak); c.HLine(5, 72, 8, LampTeak.Light);
+                foreach (int y in new[] { 34, 60 }) { c.HLine(6, y, 6, LampTeak.Light); c.HLine(6, y + 1, 6, LampTeak.Dark); }
+                // The paper box in its frame, under a roof that flares
+                c.Rect(4, 7, 10, 13, LampTeak.Base);
+                for (int y = 8; y < 19; y++) for (int x = 5; x < 13; x++) if (x != 9 && y != 13) Lit(x, y, x == 5 || y == 8 ? Rgb(255, 250, 226) : Rgb(252, 234, 190));
+                c.HLine(3, 20, 12, LampTeak.Dark); c.HLine(5, 21, 8, LampTeak.Dark);
+                for (int row = 0; row < 5; row++) c.HLine(6 - row, 2 + row, 6 + row * 2, row == 0 ? Rgb(126, 132, 156) : row == 4 ? Rgb(52, 56, 78) : Rgb(86, 92, 118));
+                c.Rect(8, 1, 2, 1, Rgb(126, 132, 156));
+                break;
+            case "hoenn":
+                Pole(11, 4, 78, 4, DriftPost); c.Rect(10, 1, 6, 3, DriftPost.Light); c.Rect(9, 74, 8, 4, DriftPost.Dark);
+                foreach (int y in new[] { 30, 31, 56, 57 }) c.HLine(11, y, 4, y % 2 == 0 ? RopeTone.Light : RopeTone.Dark);
+                c.HLine(3, 6, 20, DriftPost.Light); c.HLine(3, 7, 20, DriftPost.Dark);
+                foreach (int x in new[] { 5, 20 })
+                {
+                    c.VLine(x, 8, 2, RopeTone.Base);
+                    Globe(x, 14, 4, Rgb(206, 240, 206), Rgb(246, 255, 238));
+                    // (the net round the glass)
+                    c.HLine(x - 4, 14, 9, RopeTone.Dark); c.HLine(x - 4, 15, 9, RopeTone.Dark);
+                    c.Rect(x - 1, 8, 3, 2, RopeTone.Dark); c.Rect(x - 1, 19, 2, 3, RopeTone.Base);
+                }
+                break;
+            case "unova":
+                Pole(15, 4, 72, 2, LampSteel); c.VLine(16, 4, 68, LampSteel.Dark); Pole(14, 40, 72, 4, LampSteel); Pole(12, 72, 78, 8, Tone.Of(172, 170, 178));
+                c.Rect(14, 48, 4, 3, GuardRed.Base);
+                c.HLine(4, 4, 24, LampSteel.Light); c.HLine(4, 5, 24, LampSteel.Dark);
+                foreach (int x in new[] { 1, 20 })
+                {
+                    c.Rect(x, 3, 11, 3, LampSteel.Base); c.HLine(x, 2, 11, LampSteel.Light); c.HLine(x, 5, 11, LampSteel.Dark);
+                    for (int k = 1; k < 10; k++) { Lit(x + k, 6, Rgb(246, 250, 255)); Lit(x + k, 7, Rgb(222, 236, 255)); }
+                }
+                break;
+            case "kalos":
+                Pole(13, 16, 70, 3, LampNavy);
+                foreach (int y in new[] { 26, 50, 62 }) { c.HLine(12, y, 5, LampNavy.Light); c.HLine(12, y + 1, 5, LampNavy.Dark); }
+                Pole(11, 66, 72, 7, LampNavy); Pole(9, 72, 78, 11, LampNavy); c.HLine(9, 72, 11, LampNavy.Light);
+                // Two arms that curl up to a globe each, and one globe over the middle
+                foreach (int way in new[] { -1, 1 })
+                    foreach (var (dx, y) in new[] { (1, 24), (2, 24), (3, 24), (4, 23), (5, 23), (6, 22), (7, 21), (8, 20), (8, 19), (3, 21), (4, 20), (3, 19) }) { c.SetRaw(14 + way * dx, y, LampNavy.Light); c.SetRaw(14 + way * dx, y + 1, LampNavy.Dark); }
+                foreach (int x in new[] { 6, 22 }) { Globe(x, 14, 4, Rgb(255, 240, 206), Rgb(255, 253, 240)); c.HLine(x - 2, 18, 5, LampNavy.Light); c.HLine(x - 1, 9, 3, LampNavy.Base); }
+                Globe(14, 7, 5, Rgb(255, 240, 206), Rgb(255, 253, 240)); c.HLine(11, 13, 7, LampNavy.Light); c.HLine(12, 14, 5, LampNavy.Base); c.HLine(12, 15, 5, LampNavy.Dark); c.Rect(13, 0, 3, 2, LampNavy.Base);
+                break;
+            case "alola":
+                Pole(8, 18, 78, 4, LampBamboo);
+                foreach (int y in new[] { 28, 40, 52, 64 }) { c.HLine(7, y, 6, LampBamboo.Light); c.HLine(7, y + 1, 6, LampBamboo.Dark); }
+                // A woven bowl with a round flame of glass in it, and leaves tied under it
+                for (int row = 0; row < 8; row++) for (int x = 3 + row / 2; x < 17 - row / 2; x++) c.SetRaw(x, 10 + row, row == 0 ? LampBamboo.Light : (x + row) % 3 == 0 ? LampBamboo.Dark : LampBamboo.Base);
+                foreach (var (y, from, wide) in new[] { (0, 9, 1), (1, 9, 2), (2, 8, 3), (3, 8, 4), (4, 7, 6), (5, 6, 8), (6, 6, 8), (7, 5, 10), (8, 5, 10), (9, 6, 8) })
+                    for (int k = 0; k < wide; k++) Lit(from + k, y, k > 1 && k < wide - 2 && y > 4 ? Rgb(255, 246, 190) : Rgb(255, 196, 92));
+                foreach (var (x, y, lean) in new[] { (6, 18, -1), (12, 18, 1), (9, 19, 0) }) for (int k = 0; k < 6; k++) { c.SetRaw(x + lean * k / 2, y + k, k < 2 ? Rgb(126, 200, 96) : Rgb(72, 150, 80)); c.SetRaw(x + 1 + lean * k / 2, y + k, Rgb(48, 112, 72)); }
+                break;
+            default:
+                PaintLamp(c);
+                return;
+        }
         Pix.Outline(c);
     }
 
@@ -840,8 +1039,40 @@ internal static class OutdoorProps
     }
 
     /// <summary>A wooden notice board on two posts, 30 by 30.</summary>
-    public static void PaintSignpost(PixelCanvas c)
+    public static void PaintSignpost(PixelCanvas c) => PaintSignpost(c, null);
+
+    /// <summary>A signpost as a region has it: under a little roof in Johto, a road's green plate in Unova, white in an iron frame in Kalos, pale wood with a flower in Alola, red wood in Hoenn.</summary>
+    internal static void PaintSignpost(PixelCanvas c, string? land)
     {
+        if (land is not (null or "kanto"))
+        {
+            var (post, board, plate, line) = land switch
+            {
+                "johto" => (Tone.Of(110, 80, 60), Tone.Of(110, 80, 60), Tone.Of(232, 216, 178), Rgb(74, 56, 52)),
+                "unova" => (Tone.Of(170, 180, 194), Tone.Of(232, 238, 240), Tone.Of(56, 132, 98), Rgb(240, 246, 244)),
+                "kalos" => (Tone.Of(74, 78, 98), Tone.Of(74, 78, 98), Tone.Of(246, 242, 232), Rgb(96, 100, 130)),
+                "alola" => (Tone.Of(202, 170, 126), Tone.Of(202, 170, 126), Tone.Of(238, 218, 178), Rgb(140, 96, 70)),
+                _ => (Tone.Of(158, 88, 62), Tone.Of(158, 88, 62), Tone.Of(238, 206, 156), Rgb(128, 66, 52))
+            };
+            foreach (int x in new[] { 6, 21 })
+            {
+                c.Rect(x, 16, 3, 14, post.Base);
+                c.VLine(x, 16, 14, post.Light);
+                c.VLine(x + 2, 16, 14, post.Dark);
+            }
+            Pix.Raised(c, 1, 4, 28, 15, board);
+            Pix.Raised(c, 3, 6, 24, 11, plate);
+            c.HLine(6, 9, 18, line);
+            c.HLine(6, 11, 14, line);
+            c.HLine(6, 13, 9, line);
+            if (land == "johto")
+                for (int row = 0; row < 5; row++) c.HLine(4 - row, row, 22 + row * 2, row == 0 ? Rgb(126, 132, 156) : row == 4 ? Rgb(52, 56, 78) : Rgb(86, 92, 118));
+            else if (land == "kalos") { c.HLine(10, 1, 10, post.Base); c.Rect(8, 2, 2, 2, post.Base); c.Rect(20, 2, 2, 2, post.Base); c.Rect(14, 0, 2, 2, post.Light); }
+            else if (land == "alola") { c.Rect(22, 2, 5, 5, Rgb(236, 82, 104)); c.Rect(24, 1, 1, 7, Rgb(255, 146, 158)); c.Rect(21, 4, 7, 1, Rgb(255, 146, 158)); c.Rect(24, 4, 1, 1, Rgb(255, 226, 120)); }
+            else if (land == "unova") { c.Rect(22, 8, 1, 7, line); c.Rect(21, 9, 3, 1, line); }
+            Pix.Outline(c);
+            return;
+        }
         foreach (int x in new[] { 6, 21 })
         {
             c.Rect(x, 16, 3, 14, DarkWood.Base);

@@ -19,8 +19,8 @@ internal sealed partial class MapScene
     {
         float plain = 0.375f * VS;
         CaveKind? kind = Map.IsCave && Map.CaveLook == CaveLook.Rock ? CaveKinds.Of(Map) : null;
-        var face = batches.For(kind is { } hewn ? SceneTextures.CaveLedge(hewn) : Map.IsCave ? SceneTextures.RockLedgeFace : SceneTextures.LedgeFaceIn(Season));
-        var tufts = Map.IsCave ? null : batches.For(SceneTextures.LawnTuftIn(Season), MeshPass.Ground);
+        var face = batches.For(kind is { } hewn ? SceneTextures.CaveLedge(hewn) : Map.IsCave ? SceneTextures.RockLedgeFace : SceneTextures.LedgeFaceIn(Palette, Land));
+        var tufts = Map.IsCave ? null : batches.For(SceneTextures.LawnTuftIn(Palette), MeshPass.Ground);
         float wide = Map.IsCave ? 1f : Turf.FaceTiles;
         const int n = Turf.Lengths;
         float tilesW = ground.Width, tilesH = ground.Height;

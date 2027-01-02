@@ -55,7 +55,11 @@ internal enum Thrown
     /// <summary>Clods of the ground itself, flung at the foe (IP6).</summary>
     Clods,
     /// <summary>Lumps of snow that come down on the foe out of the air (IP6).</summary>
-    Snow
+    Snow,
+    /// <summary>Pins, one after another (IP7).</summary>
+    Pins,
+    /// <summary>One apple as large as a boulder, out of the air (IP7).</summary>
+    Apple
 }
 
 /// <summary>
@@ -147,7 +151,7 @@ internal static partial class MoveStaging
     /// <summary>How long after it sets off a move's blow lands, seconds: what its line's damage, sounds and words wait for.</summary>
     public static float BlowAt(ActWay way, string move, float length, float own, float foe) => way switch
     {
-        ActWay.Strike => Gather + RunTime(move, length, own, foe),
+        ActWay.Strike => Gather + RunTime(move, length, own, foe) + (StageOf(move)?.Toss ?? 0f),
         ActWay.Leap => Crouch + 0.62f + 0.02f * length,
         ActWay.Burrow => Dig + 0.4f + 0.045f * length,
         ActWay.Shoot => 0.6f,

@@ -93,6 +93,9 @@ internal static class Roads
             return false;
         }
         void Set(int x, int y, Color col) { if (Bare(x, y)) c.SetRaw(x, y, col); }
+        // What is worn into a region's own track is that track's colour, as much darker as the field's own ruts are than its path
+        Color Worn(Color ours) => path[0] is { R: 222, G: 204, B: 160 } ? ours : new((byte)(path[0].R * ours.R / 222), (byte)(path[0].G * ours.G / 204), (byte)(path[0].B * ours.B / 160), (byte)255);
+        Color Rut = Worn(Roads.Rut), RutDeep = Worn(Roads.RutDeep), Track = Worn(Roads.Track);
 
         // The turf first, the ruts next to it and what lies on top last. Each is asked of a tile further round than the canvas, so
         // that whatever reaches over its edge is the same in the chunk beside it

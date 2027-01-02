@@ -23,18 +23,25 @@ internal static class SceneTextures
     public static void Warm()
     {
         ownerThread = Environment.CurrentManagedThreadId;
-        _ = White; _ = Bark; _ = BirchBark; _ = PalmBark; _ = Frond; _ = Plants; _ = Leaves; _ = LeafShell; _ = Needles; _ = TallGrass; _ = Kelp; _ = LawnTuft; _ = Flowers; _ = Reeds; _ = LilyPads; _ = Floes; _ = LedgeFaceIn(null); _ = RockLedgeFace;
-        _ = BankFaceIn(null); _ = RockFace; _ = PowerFace; _ = Waterfall; _ = IslandUnderside;
+        _ = White; _ = Bark; _ = BirchBark; _ = PalmBark; _ = Frond; _ = Plants; _ = Leaves; _ = LeafShell; _ = Needles; _ = TallGrass; _ = Kelp; _ = LawnTuft; _ = Flowers; _ = Reeds; _ = LilyPads; _ = Floes; _ = LedgeFaceIn(SeasonPalette.Default); _ = RockLedgeFace;
+        _ = BankFaceIn(SeasonPalette.Default); _ = RockFace; _ = PowerFace; _ = Waterfall; _ = IslandUnderside;
         _ = LeagueFace(LeagueArt.Stone.Slate); _ = LeagueFace(LeagueArt.Stone.Basalt); _ = LeagueFace(LeagueArt.Stone.Marble);
         _ = LeagueFace(LeagueArt.Stone.Sandstone); _ = RoomFace;
         _ = TimberFace; _ = CaveFace(CaveLook.Ruins); _ = CaveFace(CaveLook.Charred);
-        _ = LightPool; _ = LampGlow; _ = SoftGlow; _ = WindowLight; _ = CragFace; _ = CragThings;
+        _ = LightPool; _ = LampGlow; _ = SoftGlow; _ = WindowLight; _ = CragFace; _ = CragThings; _ = HeightThings;
         // The kinds of cave (style guide, "Caves", "Kinds of cave"): a face and a sheet of what stands there to each
         foreach (var kind in Enum.GetValues<CaveKind>()) { _ = CaveRock(kind); _ = CaveThings(kind); _ = CaveLedge(kind); }
-        // Unova's seasons' plants (plan 22 · U3): small sheets, made once, so a chunk baked in any season finds them
-        foreach (var season in Enum.GetValues<Core.Season>())
+        // Unova's seasons' plants (plan 22 · U3), and every region's own (Lands): small sheets, made once, so a chunk baked in any finds them
+        var unova = Lands.OfRegion("Unova");
+        foreach (var season in Enum.GetValues<Core.Season>()) Greens(SeasonPalette.For(season), unova);
+        foreach (var land in Lands.All)
         {
-            _ = TallGrassIn(season); _ = LawnTuftIn(season); _ = FlowersIn(season); _ = LedgeFaceIn(season); _ = BankFaceIn(season);
+            Greens(land.Green ?? SeasonPalette.Default, land);
+            _ = CragFaceIn(land); _ = CragThingsIn(land);
+        }
+        static void Greens(SeasonPalette green, Land? land)
+        {
+            _ = TallGrassIn(green); _ = LawnTuftIn(green); _ = FlowersIn(green); _ = LedgeFaceIn(green, land); _ = BankFaceIn(green, land);
         }
     }
 
@@ -138,23 +145,26 @@ internal static class SceneTextures
     public static Texture2D Flowers => Get("flowers", NatureArt.Flowers, repeat: false);
 
     /// <summary>The tall grass in a season's shades (plan 22 · U3): <see cref="TallGrass"/> itself with no season or in spring.</summary>
-    public static Texture2D TallGrassIn(Core.Season? season) =>
-        Get(SeasonPalette.SheetKey("tall_grass", season), () => NatureArt.TallGrass(SeasonPalette.For(season)), repeat: true);
+    public static Texture2D TallGrassIn(SeasonPalette palette) =>
+        Get(SeasonPalette.SheetOf("tall_grass", palette), () => NatureArt.TallGrass(palette), repeat: true);
 
     /// <summary>A lawn's tuft in a season's shades: <see cref="LawnTuft"/> itself with no season or in spring.</summary>
-    public static Texture2D LawnTuftIn(Core.Season? season) =>
-        Get(SeasonPalette.SheetKey("lawn_tuft", season), () => NatureArt.LawnTuft(SeasonPalette.For(season)), repeat: false);
+    public static Texture2D LawnTuftIn(SeasonPalette palette) =>
+        Get(SeasonPalette.SheetOf("lawn_tuft", palette), () => NatureArt.LawnTuft(palette), repeat: false);
 
     /// <summary>A season's three flowers: <see cref="Flowers"/> itself with no season or in spring.</summary>
-    public static Texture2D FlowersIn(Core.Season? season) =>
-        Get(SeasonPalette.SheetKey("flowers", season), () => NatureArt.Flowers(SeasonPalette.For(season)), repeat: false);
+    public static Texture2D FlowersIn(SeasonPalette palette) =>
+        Get(SeasonPalette.SheetOf("flowers", palette), () => NatureArt.Flowers(palette), repeat: false);
 
     /// <summary>A ledge's face, four tiles long, under a season's turf.</summary>
-    public static Texture2D LedgeFaceIn(Core.Season? season) => Get(SeasonPalette.SheetKey("ledge_face", season), () => Turf.LedgeFace(SeasonPalette.For(season)), repeat: true);
+    public static Texture2D LedgeFaceIn(SeasonPalette palette, Land? land = null) => Get(LandKey("ledge_face", palette, land), () => Turf.LedgeFace(palette, land), repeat: true);
     public static Texture2D RockLedgeFace => Get("rock_ledge_face", NatureArt.RockLedgeFace, repeat: true);
 
     /// <summary>The face of a step in the ground under grass (style guide, "Relief"): its top rows once, the rest repeating downward.</summary>
-    public static Texture2D BankFaceIn(Core.Season? season) => Get(SeasonPalette.SheetKey("bank_face", season), () => Turf.BankFace(SeasonPalette.For(season)), repeat: true);
+    public static Texture2D BankFaceIn(SeasonPalette palette, Land? land = null) => Get(LandKey("bank_face", palette, land), () => Turf.BankFace(palette, land), repeat: true);
+
+    // (a season's turf over a land's own earth is a sheet of its own)
+    private static string LandKey(string name, SeasonPalette palette, Land? land) => SeasonPalette.SheetOf(name, palette) + (land != null && palette.Name != land.Key ? "_" + land.Key : "");
 
     /// <summary>The face of a step in the ground under rock, snow or a cave's floor.</summary>
     public static Texture2D RockFace => Get("rock_face", NatureArt.RockFace, repeat: true);
@@ -170,8 +180,12 @@ internal static class SceneTextures
 
     /// <summary>The face between the levels of a cave that is a building, in its look (plan 20, wave 77).</summary>
     /// <summary>The face of a cliff in the open and what stands on its top and lies under trees (style guide, "Livelier land", "Crags and the edges of woods").</summary>
-    public static Texture2D CragFace => Get("crag_face", Crags.Face, repeat: true);
-    public static Texture2D CragThings => Get("crag_things", Crags.Things, repeat: false);
+    public static Texture2D CragFace => CragFaceIn(null);
+    public static Texture2D CragFaceIn(Land? land) => Get(land == null ? "crag_face" : "crag_face_" + land.Key, () => Lands.Recut(land, Crags.Face()), repeat: true);
+    /// <summary>What stands on the regions' heights (<see cref="Graphics.Heights"/>), a cell to a thing.</summary>
+    public static Texture2D HeightThings => Get("height_things", Heights.Sheet, repeat: false);
+    public static Texture2D CragThings => CragThingsIn(null);
+    public static Texture2D CragThingsIn(Land? land) => Get(land == null ? "crag_things" : "crag_things_" + land.Key, () => Crags.Things(land), repeat: false);
 
     /// <summary>The face of a kind of cave's walls: natural rock, but for the ruins' and the timber tower's (style guide, "Caves", "Kinds of cave").</summary>
     public static Texture2D CaveRock(CaveKind kind) => Get($"cave_rock_{kind}", () => kind == CaveKind.Ruin ? BuiltArt.Face(CaveLook.Ruins) : kind == CaveKind.Timber ? BuiltArt.TimberFace() : CaveArt.Face(kind), repeat: true);

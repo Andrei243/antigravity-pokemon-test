@@ -39,7 +39,7 @@ internal static class Turf
     }
 
     // A stone in the earth, lit from the upper left, in the shade of the earth over its foot
-    private static void Stone(PixelCanvas c, int cx, int cy, int rx, int ry, Color shade)
+    private static void Stone(PixelCanvas c, int cx, int cy, int rx, int ry, Color shade, Color DirtLight)
     {
         for (int y = -ry; y <= ry; y++)
             for (int x = -rx; x <= rx; x++)
@@ -53,8 +53,9 @@ internal static class Turf
     /// The face of an earth bank: 128 by <see cref="NatureArt.FaceCap"/> + <see cref="NatureArt.FaceBody"/>. Turf that hangs in
     /// blades, a few roots under it, then earth in broken strata with stones in it.
     /// </summary>
-    public static PixelCanvas BankFace(SeasonPalette season)
+    public static PixelCanvas BankFace(SeasonPalette season, Land? land = null)
     {
+        var (Dirt, DirtLight, Strata, _) = land?.Earth ?? (Turf.Dirt, Turf.DirtLight, Turf.Strata, Turf.Dark);
         const int cap = NatureArt.FaceCap, h = cap + NatureArt.FaceBody;
         var c = new PixelCanvas(W, h);
         for (int x = 0; x < W; x++)
@@ -77,15 +78,16 @@ internal static class Turf
         for (int k = 0; k < 22; k++)
         {
             int rx = 2 + (int)(Rand(k, 3, 1505) * 2.99f), ry = 1 + (int)(Rand(k, 4, 1505) * 1.99f);
-            Stone(c, (int)(Rand(k, 5, 1505) * W), k < 6 ? 11 : cap + 3 + (int)(Rand(k, 6, 1505) * (NatureArt.FaceBody - 7)), rx, ry, Strata);
+            Stone(c, (int)(Rand(k, 5, 1505) * W), k < 6 ? 11 : cap + 3 + (int)(Rand(k, 6, 1505) * (NatureArt.FaceBody - 7)), rx, ry, Strata, DirtLight);
         }
         Lip(c, season);
         return c;
     }
 
     /// <summary>A ledge's face: 128 by 12. The bank's own turf, earth with a few stones, and the dark of its foot, which is uneven.</summary>
-    public static PixelCanvas LedgeFace(SeasonPalette season)
+    public static PixelCanvas LedgeFace(SeasonPalette season, Land? land = null)
     {
+        var (Dirt, DirtLight, _, Dark) = land?.Earth ?? (Turf.Dirt, Turf.DirtLight, Turf.Strata, Turf.Dark);
         const int h = 12;
         var c = new PixelCanvas(W, h);
         for (int x = 0; x < W; x++)
@@ -93,7 +95,7 @@ internal static class Turf
             int foot = Rand(x / 4, 1, 1506) < 0.4f ? 9 : 10;
             for (int y = 0; y < h; y++) c.SetRaw(x, y, y >= foot ? Dark : Dirt);
         }
-        for (int k = 0; k < 12; k++) Stone(c, (int)(Rand(k, 7, 1507) * W), 8, 2 + (int)(Rand(k, 8, 1507) * 1.99f), 1, Dark);
+        for (int k = 0; k < 12; k++) Stone(c, (int)(Rand(k, 7, 1507) * W), 8, 2 + (int)(Rand(k, 8, 1507) * 1.99f), 1, Dark, DirtLight);
         Lip(c, season);
         return c;
     }

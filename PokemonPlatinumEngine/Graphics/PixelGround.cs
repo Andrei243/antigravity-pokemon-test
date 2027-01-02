@@ -104,6 +104,14 @@ internal static class PixelGround
         }).ToArray();
     });
 
+    // The open country's rock and bare earth in a region's own stone and earth (style guide, "Livelier land", "A region's own land")
+    private static readonly Dictionary<string, Kind[]> LandGrounds = Lands.All.ToDictionary(l => l.Key, l => Kinds.Select(k => k.Type switch
+    {
+        TileType.Rock => k with { Base = Lands.Stone(l, k.Base), Patch = Lands.Stone(l, k.Patch), Rim = Lands.Stone(l, k.Rim), Mark = Lands.Stone(l, k.Mark) },
+        TileType.Dirt => k with { Base = l.Earth.Dirt, Patch = l.Earth.Light, Rim = l.Earth.Strata, Mark = l.Earth.Strata },
+        _ => k
+    }).ToArray());
+
     // Standing water on a cave's floor, the sky's light gone from it; and the glow in the cracks of a cave of fire
     private static readonly Color CavePool = new(70, 92, 120, 255), CavePoolLight = new(98, 124, 152, 255), Ember = new(255, 132, 48, 204), EmberEdge = new(150, 62, 44, 255);
     private static readonly Color RockMoss = new(52, 78, 52, 255), RockMossLight = new(70, 102, 60, 255), Rime = new(96, 124, 170, 255), RimeLight = new(132, 164, 208, 255), Ore = new(206, 152, 78, 255), GemLight = new(140, 164, 246, 255);
@@ -169,7 +177,11 @@ internal static class PixelGround
     /// </summary>
     public static PixelCanvas Bake(Map map, TileWindow window, int pad, bool worldSeeds, Core.Season? season, out PixelCanvas? waterMask)
     {
-        var palette = SeasonPalette.For(season);
+        // A region's own land (style guide, "Livelier land", "A region's own land"): its green, its tracks, its earth and its stone
+        var land = Lands.Of(map);
+        var palette = Lands.GreenOf(map, season);
+        var (Path, PathLight, PathWorn, PathRim) = land?.Path ?? (PixelGround.Path, PixelGround.PathLight, PixelGround.PathWorn, PixelGround.PathRim);
+        var RoadColours = land == null ? PixelGround.RoadColours : new[] { Path, PathWorn };
         int tw = window.Width + pad * 2, th = window.Height + pad * 2;
         int w = tw * T, h = th * T;
         // The map tile under the canvas's first tile
@@ -180,7 +192,7 @@ internal static class PixelGround
         bool cave = map.IsCave, nothing = map.IsVoid;
         // What a natural cave is cut into gives its floor and its rock their shades
         CaveKind? hewn = cave && !map.IsIndoors && map.CaveLook == CaveLook.Rock ? CaveKinds.Of(map) : null;
-        var Kinds = hewn is { } hewnOf ? CaveGrounds[hewnOf] : PixelGround.Kinds;
+        var Kinds = hewn is { } hewnOf ? CaveGrounds[hewnOf] : land != null ? LandGrounds[land.Key] : PixelGround.Kinds;
         var CaveFloorBase = Kinds[KindOf(TileType.CaveFloor)].Base;
         bool damp = hewn is CaveKind.Sea or CaveKind.Moss, fiery = hewn == CaveKind.Fire;
         // A Gym floored with ice (the Snowpoint Gym's) has ice under everything, as a cave has its floor
@@ -475,6 +487,16 @@ internal static class PixelGround
                 ShoreStones(c, water, w, ox, oy, sx, sy);
             }
 
+        // A region's pebbles and the stones round its water are of its own stone (every one of them, whatever is baked beside
+        // it: asked only near water, a pebble at the reach of a pond was grey in one chunk and tan in the next)
+        if (land != null)
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    var old = c.Get(x, y);
+                    if (SameColor(old, Stone) || SameColor(old, StoneLight)) c.SetRaw(x, y, Lands.Stone(land, old));
+                }
+
         // Round a cave's water the stones are the cave's own
         if (hewn is { } round && water != null)
         {
@@ -521,6 +543,8 @@ internal static class PixelGround
                     bool Flight(int dx, int dy) => TypeAt(tx + dx, ty + dy) == TileType.Stairs;
                     var (slopeX, slopeZ) = map.SlopeAt(tx + originX, ty + originY);
                     PaintStairs(c, tx * T, ty * T, slopeX, slopeZ, Flight(-1, 0), Flight(1, 0), Flight(0, -1), Flight(0, 1));
+                    // (cut from the region's own stone)
+                    if (land != null) for (int y = ty * T; y < ty * T + T; y++) for (int x = tx * T; x < tx * T + T; x++) c.SetRaw(x, y, Lands.Stone(land, c.Get(x, y)));
                 }
                 else if (t == TileType.DistortionSlab)
                 {
@@ -556,9 +580,9 @@ internal static class PixelGround
             }
         // Where rock is broken along its edges the ground beside it goes on, and each terrace is a step lighter
         bool ridges = worldSeeds && Ridges.On(map);
-        if (ridges && open) PaintRidges(c, map, originX, originY, tw, th, palette, Kinds, null, null);
+        if (ridges && open) PaintRidges(c, map, originX, originY, tw, th, palette, Kinds, null, null, land);
         // Where the ground drops away its brink catches the light, and the ground at the foot of a face lies in its shade
-        if (open && map.HasRelief) PaintBrinks(c, map, originX, originY, tw, th);
+        if (open && map.HasRelief) PaintBrinks(c, map, originX, originY, tw, th, land, palette);
         // What is laid into the towns' squares and before their doors, and the wind's ripples over sand and snow
         if (open && worldSeeds)
         {
@@ -794,10 +818,12 @@ internal static class PixelGround
     /// Where the ground drops away, two texels of light along the brink (south, east and west) or of shade (north, whose
     /// face is never seen); and at the foot of a face to the north the ground in its shade, in two flat steps.
     /// </summary>
-    private static void PaintBrinks(PixelCanvas c, Map map, int originX, int originY, int tw, int th)
+    private static void PaintBrinks(PixelCanvas c, Map map, int originX, int originY, int tw, int th, Land? land, SeasonPalette green0)
     {
-        Color rockLight = new(214, 206, 192, 255), rockLit = new(194, 185, 170, 255), rockShade = new(116, 108, 112, 255);
+        Color rockLight = Lands.Stone(land, new(214, 206, 192, 255)), rockLit = Lands.Stone(land, new(194, 185, 170, 255)), rockShade = Lands.Stone(land, new(116, 108, 112, 255));
         Color lawnLight = new(168, 226, 128, 255), lawnLit = new(134, 206, 110, 255), lawnShade = new(72, 146, 82, 255);
+        // (over a region's own green the brink is that green's)
+        if (land?.Green != null && ReferenceEquals(green0, land.Green)) (lawnLight, lawnLit, lawnShade) = (green0.Tufts[3], PixelCanvas.Light1(green0.GrassLight, 0.12f), green0.Tufts[0]);
         var foot = new Color(30, 60, 66, 255);
         for (int ty = 0; ty < th; ty++)
             for (int tx = 0; tx < tw; tx++)
@@ -839,10 +865,11 @@ internal static class PixelGround
     /// the cells that are gone, in the shade of the face over it, or a shelf of wet rock where that ground is water; the brink follows
     /// the edge as it is; and every terrace is a little lighter than the one it stands on. In a cave the brink is the lit rim of its rock.
     /// </summary>
-    private static void PaintRidges(PixelCanvas c, Map map, int originX, int originY, int tw, int th, SeasonPalette palette, Kind[] kinds, Color? caveRim, Color? caveFoot)
+    private static void PaintRidges(PixelCanvas c, Map map, int originX, int originY, int tw, int th, SeasonPalette palette, Kind[] kinds, Color? caveRim, Color? caveFoot, Land? land = null)
     {
-        Color rockLight = new(214, 206, 192, 255), rockLit = new(194, 185, 170, 255), rockShade = new(116, 108, 112, 255), foot = new(30, 60, 66, 255);
-        Color wet = new(124, 116, 120, 255), wetDark = new(98, 92, 102, 255), wetLit = new(150, 144, 146, 255);
+        Color rockLight = Lands.Stone(land, new(214, 206, 192, 255)), rockLit = Lands.Stone(land, new(194, 185, 170, 255)), rockShade = Lands.Stone(land, new(116, 108, 112, 255)), foot = new(30, 60, 66, 255);
+        Color wet = Lands.Stone(land, new(124, 116, 120, 255)), wetDark = Lands.Stone(land, new(98, 92, 102, 255)), wetLit = Lands.Stone(land, new(150, 144, 146, 255));
+        var (Path, PathLight, _, PathRim) = land?.Path ?? (PixelGround.Path, PixelGround.PathLight, PixelGround.PathWorn, PixelGround.PathRim);
         const int N = Ridges.Cells, S = Ridges.CellTexels;
         // The ground right beside the rock, whose own edge wandered off from it: what showed between the two (rock, lawn, a path's
         // rim) ran round every rock as a ring once its edge was broken. It is that ground up to the rock's foot
@@ -1021,7 +1048,9 @@ internal static class PixelGround
     {
         var surface = new bool[w * h];
         bool any = false;
-        var shoreLight = map.IsCave && !map.IsIndoors && map.CaveLook == CaveLook.Rock ? CaveKinds.StoneOf(CaveKinds.Of(map)).FaceLit : StoneLight;
+        var land = Lands.Of(map);
+        var shoreLight = map.IsCave && !map.IsIndoors && map.CaveLook == CaveLook.Rock ? CaveKinds.StoneOf(CaveKinds.Of(map)).FaceLit : Lands.Stone(land, StoneLight);
+        Color BankTop = Lands.Stone(land, PixelGround.BankTop), BankBase = Lands.Stone(land, PixelGround.BankBase);
         bool IsWater(int x, int y) => x < 0 || y < 0 || x >= w || y >= h || water[y * w + x] >= 0.5f;
 
         // The beaches of the sea (style guide, "Seas, lakes and beaches"): the sand runs down into the water with no rim and no
@@ -1135,9 +1164,9 @@ internal static class PixelGround
         // The sand a wave washes over: how far from the water, in the red again, under an alpha that is no water's
         if (anyBeach)
         {
-            var land = new bool[w * h];
-            for (int i = 0; i < land.Length; i++) land[i] = !surface[i];
-            var up = ShoreDistance(land, w, h);
+            var dry = new bool[w * h];
+            for (int i = 0; i < dry.Length; i++) dry[i] = !surface[i];
+            var up = ShoreDistance(dry, w, h);
             for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
                 {

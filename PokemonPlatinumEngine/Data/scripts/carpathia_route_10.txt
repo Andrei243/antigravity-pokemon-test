@@ -1,0 +1,72 @@
+# Route 10, the castle's pass (plan 46, the user's word of 2026-12-28): from Cetatea Corbului's hamlet down to the capital,
+# past the sheepfold, through the beeches and the castle's old toll gate, and by the plum meadow. Until the country is
+# open (VAR_CARPATHIA_STORY 9, as at the capital's east gate and on the river road) the pass's warden keeps its foot.
+# The lines are our own.
+
+
+# Across the foot of the pass: the warden turns the player back until the country is open
+script PassGate
+  if var VAR_CARPATHIA_STORY >= 9 end
+  faceto player pass_warden
+  speaker "Pass Warden"
+  say "Hold on, please. The pass is no place to be on your own until you've got your feet under you."
+  say "See the professors on the plateau first. When they've sent you off properly, I'll stand aside."
+  walkto player route_10_turned_back
+  end
+
+
+# The warden, spoken to
+script Warden
+  speaker "Pass Warden"
+  if var VAR_CARPATHIA_STORY >= 9 goto Open
+  say "That's the castle's pass behind me. Sixty metres up, and every bend looks like the last one."
+  end
+label Open
+  say "Up you go, then. Plums, the old toll gate, the beeches, the sheep, and then the castle. If you meet the sheep before the plums, you're coming down."
+  end
+
+
+# The shepherd by the fold under the ridge: milk for the road, once
+script Shepherd
+  face shepherd_castle_fold player
+  speaker "Shepherd"
+  if flag FLAG_CARPATHIA_ROUTE_10_MILK goto Given
+  say "Castle folk buy my cheese, city folk buy my cheese, and I sit in the middle and let them climb. That's business."
+  say "You look like you came the long way. Here, this morning's milk. Drink it before the next bend, not on it."
+  give "Moomoo Milk" 1
+  setflag FLAG_CARPATHIA_ROUTE_10_MILK
+  end
+label Given
+  say "On a clear evening you can see the toll gate's fires from here. The lambs watch them. I think they count them."
+  end
+
+
+# The old man who keeps the toll gate: something somebody paid with, once
+script TollKeeper
+  face toll_keeper player
+  speaker "Toll Keeper"
+  if flag FLAG_CARPATHIA_ROUTE_10_TOLL goto Paid
+  say "Halt! Who goes up, and who goes down? A silver penny a cart, a copper a head, sheep by the dozen."
+  say "Ha! Nobody's paid here in three hundred years. I only like to say it. My family kept the gate, so I keep the gate."
+  say "But a gate that takes ought to give back now and then. This was in the box this morning. I didn't see who paid it."
+  give "Spell Tag" 1
+  setflag FLAG_CARPATHIA_ROUTE_10_TOLL
+  end
+label Paid
+  say "The portcullis is stuck up. It has been since my grandfather's day. Walk under it quickly all the same."
+  end
+
+
+# The old woman in the plum meadow: berries, once
+script PlumLady
+  face plum_lady player
+  speaker "Plum Lady"
+  if flag FLAG_CARPATHIA_ROUTE_10_BERRIES goto Given
+  say "They're my plums, but I'm not counting. The jam takes forty kilos and a whole day of stirring, and everyone in the city wants a jar."
+  say "The birds bring me these for the ones they steal. Fair's fair. Take a couple."
+  give "Leppa Berry" 2
+  setflag FLAG_CARPATHIA_ROUTE_10_BERRIES
+  end
+label Given
+  say "Come back in autumn and bring strong arms. The spoon's taller than I am."
+  end

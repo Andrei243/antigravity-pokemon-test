@@ -55,7 +55,8 @@ public class MoveStagesTests
             Assert.False(string.IsNullOrEmpty(stage.Batch), name);
             if (move.Category == MoveCategory.Status) Assert.True(stage.Way == null && stage.Blow == null && stage.Blows == 1, $"{name}: a status move goes nowhere");
             else Assert.True(stage.Pose == LandPose.Stand, $"{name}: a move that strikes has a way, not a pose");
-            if (stage.Lash != LashLook.Vine) Assert.Equal(ActWay.Lash, stage.Way);
+            // (a tongue may be out of the mouth of one that has come to its foe)
+            if (stage.Lash != LashLook.Vine) Assert.True(stage.Way == ActWay.Lash || stage is { Way: null, Lash: LashLook.Tongue }, name);
             if (stage.Wreathed) Assert.True(MoveStaging.WayOf(move, false) is ActWay.Strike or ActWay.Leap, name);
             Assert.InRange(stage.Blows, 1, 6);
         }

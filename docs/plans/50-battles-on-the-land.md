@@ -290,7 +290,7 @@ Ranks 151 to 300 of `il_order.txt`, from Icy Wind (met some fifteen times) to Dr
 
 **The batch**: Icy Wind, Assurance, Drill Peck, Hypnosis, Explosion, Counter, Giga Impact, Scratch, Sludge Bomb, Double Kick, Stomping Tantrum, Draining Kiss, Phantom Force, String Shot, Lock-On, Mist, Entrainment, Growth, Rapid Spin, Baby-Doll Eyes, Double Team, Zap Cannon, Charge, Petal Dance, Hyper Beam, Roost, Head Smash, Guillotine, Wood Hammer, Light Screen, Tailwind, Final Gambit, Dragon Dance, Ancient Power, Focus Energy, Megahorn, Mud-Slap, Double Shock, Belly Drum, Cross Poison, Dragon Claw, Heavy Slam, Baton Pass, Aura Sphere, Ice Shard, Psycho Shift, Sheer Cold, Gust, Substitute, Overheat, Perish Song, Aerial Ace, Spark, Fire Blast, Mega Drain, Metal Claw, Acid, Shadow Claw, Volt Switch, Inferno, Disarming Voice, Pursuit, Stomp, High Jump Kick, Sweet Scent, Crabhammer, Air Cutter, Submission, Parting Shot, Acid Armor, Life Dew, Bulk Up, Feint, Sky Attack, Ember, Shed Tail, Fire Fang, Payback, Thunder Shock, Sunny Day, Bulldoze, Shell Smash, Grassy Terrain, Helping Hand, Guard Split, Stockpile, Avalanche, Gunk Shot, Protect, Flatter, Gyro Ball, Soak, Sludge Wave, Focus Punch, Sand Tomb, Wide Guard, Torment, Spite, Rock Polish, Misty Terrain, Copycat, Metal Burst, Mirror Coat, Memento, Supersonic, Psycho Cut, Magical Leaf, Ingrain, Glare, Incinerate, Acupressure, Drill Run, Shift Gear, Synthesis, Wish, Mimic, Thunder Wave, Wild Charge, Sing, Aurora Veil, Double Hit, Night Shade, Role Play, Shadow Sneak, Power Trip, Quiver Dance, Surf, Whirlwind, Stored Power, Lava Plume, Lunge, Meteor Mash, Coil, Electric Terrain, Roar, Thunder, Healing Wish, Super Fang, Strength, Mystical Fire, Vital Throw, Poison Powder, Aromatic Mist, Smokescreen, Fire Spin, Retaliate, Fling, Destiny Bond, Aqua Ring, Dream Eater.
 
-**The next batch but one** (IP7 has ranks 301 to 450) begins at rank 451: Facade, Fiery Dance, Fire Punch, First Impression, Flip Turn, Magic Powder, Magical Torque, Noxious Torque, Quash, Raging Fury, Shell Trap, Surging Strikes, Tera Starstorm, Terrain Pulse, Wicked Blow, Wicked Torque, Fell Stinger, Vise Grip, Arm Thrust, Water Spout, Forest's Curse, Sludge, Zing Zap, Laser Focus, Snore, and goes on down `il_order.txt`.
+**The next batch** (IP8; IP7 has ranks 301 to 450) begins at rank 451: Facade, Fiery Dance, Fire Punch, First Impression, Flip Turn, Magic Powder, Magical Torque, Noxious Torque, Quash, Raging Fury, Shell Trap, Surging Strikes, Tera Starstorm, Terrain Pulse, Wicked Blow, Wicked Torque, Fell Stinger, Vise Grip, Arm Thrust, Water Spout, Forest's Curse, Sludge, Zing Zap, Laser Focus, Snore, and goes on down `il_order.txt`.
 
 Left for the batches after it, beside what IP5 left:
 
@@ -307,6 +307,35 @@ Looked at: every move of the batch but Substitute on the meadow, the hillside, t
 1. **The four moves whose line shows nothing** (Focus Energy, Destiny Bond, Ingrain, Aqua Ring; and Splash). *Recommended:* let their lines show the move, on the stage as well, in a session of its own: it adds an event to the log and moves the golden battles, and nothing else.
 2. **Explosion fills a third of the picture with fire and hides the trainer who stands beside it.** *Recommended:* leave it so; it is over in 0.8 s.
 
+## IP7 as built (2026-12-28): the moves met third, 301 to 450
+
+Built beside IP6 (151 to 300), from the same commit; the order was counted again and is IP5's. The batch runs from Bullet Punch (some five met) to Dual Chop (one): most of its moves are met on a handful of trainers. Everything is still behind the tool's switch. Its table is `Graphics/MoveStaging.Batch3.cs`, its tests `MoveStagesBatch3Tests.cs`, its words to the harness's lists `Modes/InPlaceBatch3.cs`.
+
+- **Rolled up, and as a top** (`Rolls`, `Whirls`): Rollout, Flame Wheel and Aura Wheel turn over whole times on their way, the last two in a wheel of their own fire or sparks round the body; Ice Spinner whirls there, and Revelation Dance is danced before it shoots.
+- **Thrown up** (`Lifts`; Waterfall, Dragon Tail), and **seized, lifted and thrown down** (`Toss`; Seismic Toss, Circle Throw, Storm Throw): there the user arrives first, and the blow, with its damage, is the foe's fall. The wait is still worked out from the line, the heights and the move alone. The camera leaves room over whoever goes up.
+- **Held** (`LandBlow.Hold`, used here for the first time, and `Keeps`): Wrap, Bind, Jaw Lock, Lick and the two drills keep at their foe, which is pressed and shaken where it stands before it gives way.
+- **A shape the body stands for** (`Own`): the paper jaws of the stage's bites, the great feathers of Dual Wingbeat, the snowflake of Ice Spinner are left out where the body does it.
+- **Seen from the side** (`Wide`): what passes between the two (Trick, Switcheroo, Skill Swap, Guard Swap, Power Split, Pain Split, Strength Sap), what lies over both (Haze, the rooms), what is laid at the foe's feet (Spikes, Imprison) and what breaks out of its user (Self-Destruct, Night Daze, Parabolic Charge) had been filmed at one end only. Sticky Web lies about the foe here, and Hail and Gravity come down on both (`AtFoe`); on the stage the web still opens under its own user, which looks like an old slip.
+- **Two poses more**: *guard* (Block, Endure, Quick Guard, King's Shield, Reflect) and *sway* (Metronome, Tickle, Attract, Play Nice, Tearful Look).
+- **Solids**: an apple a metre across for Grav Apple, pins, and stones of lava for Eruption. **A whirlpool** stands about the foe; **a whip of fire** reaches it; Lick has a tongue of its own out of its user's mouth.
+
+**The batch**: Bullet Punch, Play Nice, Frost Breath, Mega Kick, Gastro Acid, Harden, Endure, Twin Beam, Spit Up, Clangorous Soul, Ice Hammer, Horn Drill, Fury Swipes, Fairy Wind, Venom Drench, Venoshock, Worry Seed, Defog, Brutal Swing, Skill Swap, Infestation, Leech Life, Jaw Lock, Teleport, Spikes, Flame Wheel, Petal Blizzard, Tri Attack, Throat Chop, Dragon Breath, Aqua Cutter, Fillet Away, Brine, Fake Out, Poison Fang, Trick, Horn Attack, Eerie Impulse, Hyper Drill, Shock Wave, Triple Dive, Switcheroo, Howl, Low Kick, Freeze-Dry, Rollout, Zen Headbutt, Sticky Web, Swallow, Wrap, Charge Beam, Guard Swap, Leafage, Thunderbolt, Lick, Heat Crash, Hail, Branch Poke, Wonder Room, Low Sweep, Mean Look, Beat Up, Flame Charge, Grav Apple, Gravity, Ice Spinner, Overdrive, Skitter Smack, Electro Ball, Haze, Weather Ball, Nuzzle, Tickle, Work Up, Rock Tomb, Magic Room, Mud Shot, Bind, Topsy-Turvy, Pain Split, Pin Missile, Minimize, Simple Beam, Spore, Teeter Dance, Aura Wheel, Cotton Spore, Autotomize, Noble Roar, Revelation Dance, Quick Guard, Ice Punch, Reflect, Swift, Stuff Cheeks, Block, Psychic Fangs, Detect, Extreme Speed, Blaze Kick, Collision Course, Delta Horn, Electro Drift, King's Shield, Milk Drink, Rock Smash, Seismic Toss, Strength Sap, Tail Slap, Disable, Imprison, Crush Claw, Clear Smog, Sweet Kiss, Moonlight, Present, Metronome, Circle Throw, Icicle Spear, Whirlpool, False Swipe, Attract, Waterfall, Aromatherapy, Power Split, Heat Wave, Bonemerang, Power Trick, Dragon Tail, Eruption, Encore, Parabolic Charge, Fire Lash, Acrobatics, Dual Wingbeat, Revenge, Storm Throw, Soft-Boiled, Withdraw, Trick-or-Treat, Attack Order, Defend Order, Night Daze, Tearful Look, Axe Kick, Self-Destruct, Blazing Torque, Combat Torque, Cross Chop, Dual Chop.
+
+Left for the batches after it, beside what IP4 and IP5 left:
+
+- **Foes held for turns** (Wrap, Whirlpool, Infestation): what goes on after the move's own moment is the stage's (IP11).
+- **Haze and Minimize** show no effect at all in a battle, as Splash (the rules' lines for them carry none; on the stage neither). Theirs were looked at by hand.
+- **IP5's bites** (Crunch, Bite, Bug Bite, Ice Fang) still show the stage's paper jaws: one word (`Own = FxShape.Fang`) in its table would leave them out as here.
+- **Frost Breath, Dragon Breath, Night Daze** pass large before the camera at the foe, as Psybeam does.
+- **Two words for one thing since the merge with IP6**: IP6's `Whole` and this batch's `Wide` are both read as `Across` (seen from the side), and differ in one: a `Whole` effect on one's own side is turned about nobody, a `Wide` one about its user. IP6's `Without` is a list of what `Own` is one of. `Tosses` (IP6: over in the air once let go) is not `Toss` (seconds aloft before the blow).
+
+Looked at: every move of the batch on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck, the ten electric ones against a Lechonk; those mended were shot again. Every check held on the last run of each. Thirty or so that the rules refuse there were shown by hand, without their real line. `demo` (87 shots) and `battle` (46) were shot before and after: `demo` is the same to the pixel; two of `battle`, the known `23h_battle_info_double` and `60_trainer_intro_start`, differ between two runs of the commit before by as much. Not looked at: the batch by birds, serpents and floaters, by a foe but in the film, a very large or very small user, a throw of somebody much larger, any region but Paldea. Not measured: the frame.
+
+**Questions for the user**
+
+1. **Seismic Toss makes the lines wait a second longer** than a run does (1.05 s; the two other throws 0.6), since its damage is the fall. *Recommended:* yes.
+2. **IP5's four bites without the paper jaws**, as this batch's. *Recommended:* yes.
+
 ## Status
 
 - [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
@@ -317,7 +346,8 @@ Looked at: every move of the batch but Substitute on the meadow, the hillside, t
 - [x] IP4 The Pokémon really move (2026-12-28, "IP4 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP5 The first 150 moves (2026-12-28, "IP5 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP6 The second 150 moves (2026-12-28, "IP6 as built"; behind the tool's switch; its tests are written and not run yet)
-- [ ] IP7 to IP10 The other moves
+- [x] IP7 The moves met third, 301 to 450 (2026-12-28, "IP7 as built"; behind the tool's switch; its tests are written and not run yet)
+- [ ] IP8 to IP10 The other moves
 - [ ] IP11 What lasts and what is giant
 - [ ] IP12 Every battle of the regions
 - [ ] IP13 Into the game
