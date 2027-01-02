@@ -1,5 +1,6 @@
 using System;
 using System.Numerics;
+using PokemonPlatinumEngine.Battle;
 
 namespace PokemonPlatinumEngine.Graphics;
 
@@ -39,6 +40,9 @@ internal sealed partial class BattleActor
         body.Airborne |= down > 0.3f;
         return true;
     }
+
+    /// <summary>Where the effects have a body's feet: where they are, but for one thrown up by what stands in the ground under it, which stays there (the pledges' columns).</summary>
+    public Vector3 Rooted(BattleSide side, float time, Vector3 feet) => ActOf(Other(side), time) is { Stage.Heaves: > 0f } ? feet with { Y = HomeOf(side).Y } : feet;
 
     /// <summary>One whose pose takes it off the ground.</summary>
     private static void Rises(BodyAct act, ActorSize me, float t, ref ActorBody body)

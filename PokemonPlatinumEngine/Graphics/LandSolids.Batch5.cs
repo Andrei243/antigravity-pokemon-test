@@ -22,9 +22,18 @@ internal static partial class LandSolids
                 {
                     Vector3 p = P(i, j), q = P(i + 1, j), s = P(i + 1, j + 1), t = P(i, j + 1);
                     // (away from the middle of its own row, so that a shaft's sides look sideways)
-                    var away = smooth ? p + q + s + t : new Vector3(p.X + q.X + s.X + t.X, (rows[j].R - rows[j + 1].R) * 2f, p.Z + q.Z + s.Z + t.Z);
-                    if (rows[j].R > 0f) b.Tri(p, q, s, default, default, default, tone(i, j), away);
-                    if (rows[j + 1].R > 0f) b.Tri(p, s, t, default, default, default, tone(i, j), away);
+                    var away = new Vector3(p.X + q.X + s.X + t.X, (rows[j].R - rows[j + 1].R) * 2f, p.Z + q.Z + s.Z + t.Z);
+                    var c = tone(i, j);
+                    if (smooth)
+                    {
+                        // (a ball's normals are the ball's own, or it shows its facets)
+                        Vector3 N(Vector3 v) => Vector3.Normalize(v);
+                        if (rows[j].R > 0f) b.Tri(p, q, s, default, default, default, N(p), N(q), N(s), c, c, c);
+                        if (rows[j + 1].R > 0f) b.Tri(p, s, t, default, default, default, N(p), N(s), N(t), c, c, c);
+                        continue;
+                    }
+                    if (rows[j].R > 0f) b.Tri(p, q, s, default, default, default, c, away);
+                    if (rows[j + 1].R > 0f) b.Tri(p, s, t, default, default, default, c, away);
                 }
             return b.Upload("battle on the land");
         }
@@ -40,7 +49,7 @@ internal static partial class LandSolids
         }
         static Color Shaded(Color c, int i, int j, float by) => MeshBuilder.Scale(c, 1f - by * 0.5f + by * GroundBaker.Rand01(i, j, 57));
         into[Block] = Turned(4, [(-0.5f, 0f), (-0.5f, 0.62f), (-0.42f, 0.7f), (0.42f, 0.7f), (0.5f, 0.6f), (0.5f, 0f)], (i, j) => Shaded(new Color(176, 222, 248, 255), i, j, 0.24f), false);
-        into[Egg] = Turned(14, Ball(1.3f, 0.16f), (i, j) => GroundBaker.Rand01(i / 2, j / 2, 9) > 0.8f ? new Color(206, 172, 128, 255) : new Color(246, 236, 212, 255), true);
+        into[Egg] = Turned(14, Ball(1.3f, 0.16f), (i, j) => GroundBaker.Rand01(i, j, 9) > 0.9f ? new Color(222, 196, 156, 255) : new Color(246, 236, 212, 255), true);
         into[Diamond] = Turned(6, [(-0.6f, 0f), (0.18f, 0.42f), (0.42f, 0.26f), (0.42f, 0f)], (i, j) => Shaded(i % 2 == 0 ? new Color(214, 240, 255, 255) : new Color(150, 206, 246, 255), i, j, 0.2f), false);
         into[Arrow] = Turned(5, [(-0.5f, 0f), (-0.26f, 0.09f), (-0.26f, 0.03f), (0.3f, 0.03f), (0.34f, 0.08f), (0.5f, 0.07f), (0.5f, 0f)], (i, j) => Shaded(j < 2 ? new Color(118, 78, 42, 255) : j < 3 ? new Color(160, 116, 66, 255) : new Color(214, 176, 112, 255), i, j, 0.2f), false);
         into[IceBall] = Turned(12, Ball(1f, 0f), (i, j) => Shaded(new Color(190, 228, 250, 255), i / 2, j / 2, 0.34f), true);

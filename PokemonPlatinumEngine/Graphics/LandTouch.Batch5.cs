@@ -27,7 +27,7 @@ internal sealed partial class LandTouch
             {
                 float a = i * 2.399f + Rand(seed, 0, 161) * MathF.Tau, far = i == 0 || what.Count == 0 ? 0f : what.Round * (0.45f + 0.55f * Rand(seed, i, 162));
                 var hit = spot + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * far;
-                float lands = act.Blow + (what.Count == 0 ? i * act.Between : i == 0 ? 0f : 0.45f * (Rand(seed, i, 163) - 0.45f));
+                float lands = act.Blow + (what.Count == 0 ? i * act.Between : i == 0 ? 0f : (what.Falls ? 0.45f : 0.16f) * (Rand(seed, i, 163) - 0.45f));
                 float size = what.Size * (i == 0 ? 1f : 0.75f + 0.4f * Rand(seed, i, 164)), takes = what.Falls ? 0.5f : what.Bowls ? 0.42f : 0.38f;
                 var from = what.Falls ? hit - toward * 3f + Vector3.UnitY * (6.5f + 1.5f * Rand(seed, i, 165)) : home + toward * (me.Reach * 0.6f + (what.Bowls ? 0.3f : 0f)) + Vector3.UnitY * (what.Bowls ? 0f : me.Tall * 0.7f);
                 var on = OnLand(hit);
@@ -112,9 +112,9 @@ internal sealed partial class LandTouch
             var col = MoveFx.ColorsOf(f.Type);
             for (int i = 1; i <= 7; i++)
             {
-                float before = k - i * 0.05f;
+                float before = k - i * 0.03f;
                 if (before < 0f) break;
-                float size = f.Size * (left is FxShape.Flame or FxShape.Smoke ? 0.8f : 0.4f) * (1f - i * 0.09f);
+                float size = f.Size * (left is FxShape.Flame or FxShape.Smoke ? 1.15f : 0.4f) * (1f - i * 0.09f);
                 fx.Sprite(left, On(f, before), size, Fx.Fade(i < 3 ? col.Light : col.Main, 0.85f * (1f - i / 8f)), FxBlend.Alpha, f.Turn + i, depth: true);
             }
         }
