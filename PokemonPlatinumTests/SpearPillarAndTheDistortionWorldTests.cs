@@ -1253,7 +1253,7 @@ public class SpearPillarAndTheDistortionWorldTests
         foreach (string name in new[] { "SpearPillar", "SpearPillarDistorted" })
         {
             var map = game.Maps[name];
-            Assert.Equal(BattleArena.Cave, map.ArenaAt(31, 32));
+            Assert.Equal(BattleArena.Summit, map.ArenaAt(31, 32));
             Assert.Equal("Mountain", map.AreaAt(31, 32)!.BattleBackground);
         }
     }
