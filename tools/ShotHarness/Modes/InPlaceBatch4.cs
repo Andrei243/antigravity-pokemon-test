@@ -8,7 +8,7 @@ partial class Harness
         leaves: "Rock Wrecker, Solar Blade, Transform, Anchor Shot, Root Snare, First Impression, Raging Fury, Burn Up, Sunforge Blast, Soul Siphon, Caustic Drain, Sap Lance, Dew Kiss, Population Bomb");
 
     /// <summary>Moves for one's own side whose target the data names otherwise than the user's, of the fourth batch.</summary>
-    readonly int inPlaceOwn4 = AddOwn("Rally Cry");
+    readonly int inPlaceOwn4 = AddOwn("Rally Cry, Magic Coat");
 
     static int AddOwn(string moves)
     {

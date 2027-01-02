@@ -71,9 +71,9 @@ public class MoveStagesBatch4Tests
         var (_, _, frame, act, places) = Played(move);
         Assert.Null(LandLances.LanceAt(act, act.Start, places));
         var held = LandLances.LanceAt(act, act.Start + LandLances.Leaves - 0.01f, places)!.Value;
-        Assert.True(Vector3.Distance(held.Tip, places.Body(BattleSide.Player, 0)) < 3f);
+        Assert.True(Vector3.Distance(held.Tip, places.Body(BattleSide.Player, 0)) < 2.5f);
         var there = LandLances.LanceAt(act, act.Blow, places)!.Value;
-        Assert.True(Vector3.Distance(there.Tip, places.Body(BattleSide.Enemy, 0)) < 0.7f, $"{Vector3.Distance(there.Tip, places.Body(BattleSide.Enemy, 0)):0.00}");
+        Assert.True(Vector3.Distance(there.Tip, places.Body(BattleSide.Enemy, 0)) < 0.8f, $"{Vector3.Distance(there.Tip, places.Body(BattleSide.Enemy, 0)):0.00}");
         Vector3? last = null;
         for (float t = act.Start + 0.11f; t < act.Blow + 0.4f; t += 1f / 120f)
         {
@@ -130,15 +130,13 @@ public class MoveStagesBatch4Tests
         Assert.Equal(0, Drawn(act, places, act.Blow + 0.3f).Count);
     }
 
-    /// <summary>Roots come out of the ground round the foe, whether it was struck or cursed.</summary>
-    [Theory]
-    [InlineData("Root Snare")]
-    [InlineData("Forest's Curse")]
-    public void RootsCloseOverTheFoe(string move)
+    /// <summary>Roots come out of the ground round the foe.</summary>
+    [Fact]
+    public void RootsCloseOverTheFoe()
     {
-        var (_, _, _, act, places) = Played(move);
+        var (_, _, _, act, places) = Played("Root Snare");
         var there = Drawn(act, places, act.Blow + 0.2f);
-        Assert.Equal(14, there.Ribbons.Count);
+        Assert.Equal(21, there.Ribbons.Count);
         var foe = places.Feet(BattleSide.Enemy, 0);
         Assert.All(there.Ribbons, r => Assert.True(MathF.Abs(r.Points[0].Y - foe.Y) < 0.15f && r.Points.All(p => Vector2.Distance(new(p.X, p.Z), new(foe.X, foe.Z)) < 1.2f)));
         Assert.Equal(0, Drawn(act, places, act.Start + 0.05f).Count);
@@ -153,13 +151,19 @@ public class MoveStagesBatch4Tests
             (_, touch, _, act, _) = Played(move);
             return Solids(touch, act.Blow + 0.6f).Count(s => s.Size > 0.35f);
         }
-        Assert.Equal(1, Of("Boulder Crush", out _, out _));
-        Assert.Equal(1, Of("Rock Wrecker", out _, out _));
+        foreach (string one in new[] { "Boulder Crush", "Rock Wrecker" })
+        {
+            // Whole until it strikes, in pieces afterwards
+            Of(one, out var land, out var thrown);
+            Assert.True(Assert.Single(Solids(land, thrown.Blow - 0.15f)).Size > 1f, one);
+            Assert.Equal(7, Solids(land, thrown.Blow + 0.8f).Count(s => s.Shape < 3));
+            Assert.DoesNotContain(Solids(land, thrown.Blow + 0.8f), s => s.Shape == LandSolids.Boulder);
+        }
         Assert.Equal(7, Of("Skyfall Stone", out var touch, out var act));
         Assert.All(Solids(touch, act.Blow + 0.6f), s => Assert.Equal(LandSolids.Meteor, s.Shape));
         var (_, rivets, _, punched, _) = Played("Rivet Shot", blows: 2);
         Assert.Equal(2, Solids(rivets, punched.LastBlow + 0.01f).Count(s => s.Shape == LandSolids.Rivet));
-        foreach (int shape in new[] { LandSolids.Crystal, LandSolids.Frost, LandSolids.Spine, LandSolids.Rivet, LandSolids.Meteor }) Assert.InRange(shape, 0, LandSolids.Shapes - 1);
+        foreach (int shape in new[] { LandSolids.Crystal, LandSolids.Frost, LandSolids.Spine, LandSolids.Rivet, LandSolids.Meteor, LandSolids.Boulder }) Assert.InRange(shape, 0, LandSolids.Shapes - 1);
     }
 
     /// <summary>A rift opens from the one to the other before the blow; a heavy blow cracks the ground under its foe as it lands, and not where it missed.</summary>

@@ -50,30 +50,31 @@ internal static partial class MoveStaging
         Row(new() { Way = ActWay.Shoot }, "Terrain Pulse, Snore, Electroweb, Burn Up, Astral Pulse, Mindbreak Wave, Phantom Lantern, Sunforge Blast, Umbral Pulse, Swarm Chorus, Resonant Hymn, Wyrmflare, Tera Starstorm");
         Row(new() { Way = ActWay.Shoot, Whirls = true }, "Fiery Dance");
         Row(new() { Way = ActWay.Shoot, Faces = true }, "Mind Blade");
-        Row(new() { Way = ActWay.Shoot, Drains = true, Wide = true }, "Soul Siphon, Caustic Drain");
+        Row(new() { Way = ActWay.Shoot, Drains = true }, "Soul Siphon, Caustic Drain");
         Row(new() { Way = ActWay.Shoot, Pours = true, Bare = true }, "Ion Cascade");
         Row(new() { Way = ActWay.Shoot, Pours = true }, "Starlight Chorus");
-        Row(new() { Way = ActWay.Throw, Lance = true, Bare = true, Wide = true }, "Arc Lance, Venom Lance, Pyre Lance, Magnet Lance, Crystal Lance, Permafrost Lance");
-        Row(new() { Way = ActWay.Throw, Lance = true, Bare = true, Wide = true, Drains = true }, "Sap Lance");
-        Row(new() { Way = ActWay.Throw }, "Sludge, Acid Spray, Pay Day, Water Spout, Anchor Shot");
+        Row(new() { Way = ActWay.Throw, Lance = true, Bare = true }, "Arc Lance, Venom Lance, Pyre Lance, Magnet Lance, Crystal Lance, Permafrost Lance");
+        Row(new() { Way = ActWay.Throw, Lance = true, Bare = true, Drains = true }, "Sap Lance");
+        Row(new() { Way = ActWay.Throw }, "Sludge, Acid Spray, Pay Day, Water Spout");
+        Row(new() { Way = ActWay.Throw, Anchor = true, Bare = true }, "Anchor Shot");
         Row(new() { Way = ActWay.Throw, Roots = true, Bare = true }, "Root Snare");
-        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Pins, Things = 3 }, "Poison Sting");
-        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Pins }, "Rivet Shot");
-        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones, Things = 1, Size = 2.6f }, "Rock Wrecker");
-        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones, Rains = 1, Size = 2.6f, Cracks = 1.3f }, "Boulder Crush");
+        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Pins, Things = 3, Size = 0.6f }, "Poison Sting");
+        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Pins, Size = 1.9f }, "Rivet Shot");
+        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones, Things = 1, Size = 2.4f, Breaks = true }, "Rock Wrecker");
+        Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones, Rains = 1, Size = 2.4f, Breaks = true, Cracks = 1.3f }, "Boulder Crush");
         Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones, Rains = 7, Size = 1.1f, Burning = true }, "Skyfall Stone");
 
         // ---- over the land from outside, and out of its user
         Row(new() { Way = ActWay.Call, Call = CalledUp.Tremor, Rifts = true }, "Fault Line");
         Row(new() { Way = ActWay.Call, Call = CalledUp.Wave }, "Abyssal Current, Miasma Torrent");
-        Row(new() { Way = ActWay.Call, Call = CalledUp.Wind }, "Whiteout Gale, Jet Stream");
-        Row(new() { Way = ActWay.Call, Call = CalledUp.Burst, Blast = 1.3f, Vents = true, Wide = true, Bare = true }, "Magma Vein");
+        Row(new() { Way = ActWay.Call, Call = CalledUp.Wind }, "Jet Stream");
+        Row(new() { Way = ActWay.Call, Call = CalledUp.Wind, Veils = true, Bare = true }, "Whiteout Gale");
+        Row(new() { Way = ActWay.Call, Call = CalledUp.Burst, Blast = 1.3f, Vents = true, Bare = true }, "Magma Vein");
         Row(new() { Way = ActWay.Call, Call = CalledUp.Burst, Wide = true, Blast = 1.4f }, "Shell Trap");
 
         // ---- on the spot
         Row(new() { Pose = LandPose.Cry }, "Rally Cry, Instruct");
-        Row(new() { Pose = LandPose.Cast }, "Magic Powder, Toxic Thread, Sleep Powder, Purify, Lovely Kiss");
-        Row(new() { Pose = LandPose.Cast, Roots = true }, "Forest's Curse");
+        Row(new() { Pose = LandPose.Cast }, "Magic Powder, Toxic Thread, Sleep Powder, Purify, Lovely Kiss, Forest's Curse");
         Row(new() { Pose = LandPose.Cast, Wide = true }, "Toxic Spikes");
         Row(new() { Pose = LandPose.Cast, Wide = true, Veils = true, Without = [FxShape.Ring] }, "Grave Chill");
         Row(new() { Pose = LandPose.Cast, Wide = true, Veils = true, Lays = LandMarkKind.Soaked, Without = [FxShape.Ring] }, "Corrosive Haze");
@@ -90,7 +91,7 @@ internal static partial class MoveStaging
         Row(new() { Pose = LandPose.Rise }, "Cosmic Power");
         Row(new() { Pose = LandPose.Rise, Gale = true }, "Updraft");
         Row(new() { Pose = LandPose.Curl }, "Slack Off");
-        Row(new() { Pose = LandPose.Melt }, "Transform");
+        Row(new() { Pose = LandPose.Melt, Wide = true }, "Transform");
         Row(new() { Pose = LandPose.Guard }, "Magic Coat");
         Row(new() { Pose = LandPose.Flare }, "Overcharge, Molt Renewal");
         Row(new() { Pose = LandPose.Flare, Lays = LandMarkKind.Burnt }, "Kindle");

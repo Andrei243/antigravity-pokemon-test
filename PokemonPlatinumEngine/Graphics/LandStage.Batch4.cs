@@ -6,6 +6,9 @@ internal sealed partial record LandStage
     /// <summary>One long spear of its type's own matter goes from its user to the foe and stands in it a moment (<see cref="LandLances"/>).</summary>
     public bool Lance { get; init; }
 
+    /// <summary>An anchor on its chain, thrown as a lance is and fast in the foe as the blow lands (Anchor Shot).</summary>
+    public bool Anchor { get; init; }
+
     /// <summary>What the blow has taken out of the foe goes back over the land to its user.</summary>
     public bool Drains { get; init; }
 
@@ -32,6 +35,9 @@ internal sealed partial record LandStage
 
     /// <summary>How many stones fall, where it is not the many their kind has (one for Boulder Crush).</summary>
     public int Rains { get; init; }
+
+    /// <summary>Its one stone, as large as its foe, breaks on it: whole it would stand in everybody's way.</summary>
+    public bool Breaks { get; init; }
 
     /// <summary>Its stones come down burning (Skyfall Stone).</summary>
     public bool Burning { get; init; }

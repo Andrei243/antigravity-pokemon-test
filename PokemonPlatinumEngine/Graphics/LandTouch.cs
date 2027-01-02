@@ -322,12 +322,13 @@ internal sealed partial class LandTouch
                     float a = spikes ? i * MathF.Tau / 9f + 0.3f * Rand(seed, i, 2) : Rand(seed, i, 2) * MathF.Tau, wide = spikes ? 0.35f * foe.HalfWidth + 0.35f + 0.2f * (i % 3) : i < 2 || each || things > 0 ? 0.25f * foe.HalfWidth : 0.4f + (1.2f + 0.3f * foe.Tall) * Rand(seed, i, 3);
                     float when = each ? act.Blow + i * act.Between : act.Blow - 0.1f + (stones ? 0.5f : 0.25f) * i / count, size = (spikes ? (0.5f + 0.3f * Rand(seed, i, 1))
                         // (low on its user's side, or nobody would see whom they close in)
-                        * (1f - 0.5f * MathF.Max(0f, -Vector3.Dot(new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)), toward))) : act.Thrown is Thrown.Stones or Thrown.Snow ? (act.Stage?.Size ?? 1f) * (0.42f + 0.4f * Rand(seed, i, 1)) : act.Thrown == Thrown.Apple ? 0.95f : act.Thrown == Thrown.Pins ? 0.1f : 0.2f + 0.12f * Rand(seed, i, 1)) * MathF.Min(1.5f, 0.6f + 0.4f * foe.Tall);
+                        * (1f - 0.5f * MathF.Max(0f, -Vector3.Dot(new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)), toward))) : act.Thrown is Thrown.Stones or Thrown.Snow ? (act.Stage?.Size ?? 1f) * (0.42f + 0.4f * Rand(seed, i, 1)) : act.Thrown == Thrown.Apple ? 0.95f : act.Thrown == Thrown.Pins ? 0.1f * (act.Stage?.Size ?? 1f) : 0.2f + 0.12f * Rand(seed, i, 1)) * MathF.Min(1.5f, 0.6f + 0.4f * foe.Tall);
                     var hit = foeHome + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide + (act.Lands ? default : across * (1.2f + foe.HalfWidth));
                     // The stones come down out of the air over the foe; what is thrown crosses from the hand to it
                     var from = falls && !each ? hit - toward * 2.4f + Vector3.UnitY * (6f + 1.5f * Rand(seed, i, 5)) : home + toward * me.Reach * 0.6f + Vector3.UnitY * me.Tall * 0.7f;
-                    Throw(act.Thrown switch { Thrown.Clods => 3, Thrown.Snow => 6, Thrown.Spikes => 8, Thrown.Ice => 4, Thrown.Seeds => 5, Thrown.Apple => LandSolids.Apple, Thrown.Pins => LandSolids.PinOf(act.Type), Thrown.Stones when act.Stage is { Burning: true } => LandSolids.Meteor, Thrown.Stones when act.Type == PokemonType.Fire => LandSolids.Lava, _ => i % 3 }, from, hit, new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * 0.5f + toward * 0.4f, when, falls && !each ? 0.5f : 0.38f, size, seed + 200 + i);
+                    Throw(act.Thrown switch { Thrown.Clods => 3, Thrown.Snow => 6, Thrown.Spikes => 8, Thrown.Ice => 4, Thrown.Seeds => 5, Thrown.Apple => LandSolids.Apple, Thrown.Pins => LandSolids.PinOf(act.Type), Thrown.Stones when act.Stage is { Breaks: true } => LandSolids.Boulder, Thrown.Stones when act.Stage is { Burning: true } => LandSolids.Meteor, Thrown.Stones when act.Type == PokemonType.Fire => LandSolids.Lava, _ => i % 3 }, from, hit, new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * 0.5f + toward * 0.4f, when, falls && !each ? 0.5f : 0.38f, size, seed + 200 + i);
                     Thud(hit, when, (snow ? 0.9f : 0.5f) * size + 0.15f, seed + 30 + i, snow ? 7 : 5, 0.9f, default, snow ? LandGround.Snow : null);
+                    if (act.Stage is { Breaks: true }) Broken(hit, size, when, toward, seed);
                     if (stones && !snow) Lay(LandMarkKind.Furrow, hit, 0.45f * size + 0.1f, a, when);
                 }
                 Driven(act, foeHome, toward, across, me, foe, 0.5f);
@@ -638,8 +639,10 @@ internal sealed partial class LandTouch
             // (what falls from high up falls faster and faster; what is thrown up or across goes in an arc)
             var at = Vector3.Lerp(s.From, s.Hit, k);
             at.Y = s.From.Y > s.Hit.Y + 3f ? s.From.Y + (s.Hit.Y - s.From.Y) * k * k : at.Y + 4f * k * (1f - k) * MathF.Min(1.2f, 0.25f + 0.5f * s.Falls);
+            if (Points(s) is { } way) return new LandSolid(s.Shape, at + Vector3.UnitY * 0.25f, size, way, MathF.PI / 2f);
             return new LandSolid(s.Shape, at + Vector3.UnitY * size * 0.28f, size, s.Turn, spin + k * 7f);
         }
+        if (s.Shape == LandSolids.Boulder) return null;
         float on = time - s.Lands, roll = 1f - MathF.Exp(-on * 2.6f);
         // The way the land falls there
         const float d = 0.5f;
@@ -654,6 +657,7 @@ internal sealed partial class LandTouch
             return on > 0.25f ? null : new LandSolid(s.Shape, lies with { Y = frame.Height(lies.X, lies.Z) - on * 2f * size }, size, s.Turn, spin + 7f);
         float bounce = rolls && on < 0.36f ? 4f * (on / 0.36f) * (1f - on / 0.36f) * 0.45f : 0f, sinks = gone ? 1.3f * MathF.Max(0f, (on - AppleLies) / 0.6f) : MathF.Max(0f, (on - (Lasts - Fades)) / Fades);
         lies.Y = frame.Height(lies.X, lies.Z) + size * (0.24f - 0.75f * sinks) + bounce;
+        if (Points(s) is { } lay) return new LandSolid(s.Shape, lies, size, lay, MathF.PI / 2f);
         return new LandSolid(s.Shape, lies, size, s.Turn, rolls ? spin + 7f + roll * 5f : spin);
     }
 }

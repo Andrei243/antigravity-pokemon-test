@@ -24,6 +24,7 @@ internal static class LandLances
     {
         if (act.Stage is not { } stage) return;
         if (stage.Lance) Flight(act, time, places, fx);
+        if (stage.Anchor) Anchored(act, time, places, fx);
         if (stage.Drains && act.Lands) Drained(act, time, places, fx);
         if (stage.Pours) Poured(act, time, places, fx);
         if (stage.Roots) Rooted(act, time, places, fx);
@@ -35,7 +36,7 @@ internal static class LandLances
     {
         float lets = act.Start + Leaves, t = time - lets, flies = MathF.Max(0.1f, act.Blow - lets);
         if (time < act.Start + 0.1f || time > act.Blow + Stands + 0.25f) return null;
-        float tall = places.Height(act.Side, 0), size = 1.1f + 0.5f * MathF.Min(2f, tall);
+        float tall = places.Height(act.Side, 0), size = 1.5f + 0.6f * MathF.Min(2f, tall);
         var toward = BattleActor.Toward(act.Side);
         var hand = places.Feet(act.Side, 0) + Vector3.UnitY * tall * 1.02f + BattleActor.Across(act.Side) * tall * 0.3f;
         var to = places.Body(Other(act.Side), 0) + (act.Lands ? Vector3.Zero : BattleActor.Across(act.Side) * (places.Height(Other(act.Side), 0) + 0.8f));
@@ -74,7 +75,7 @@ internal static class LandLances
         var col = MoveFx.ColorsOf(act.Type);
         bool solid = SolidOf(act.Type) >= 0, flying = time > act.Start + Leaves && time < act.Blow;
         var tail = lance.Tip - lance.Way * lance.Long;
-        float share = lance.Share, wide = 0.045f * lance.Long;
+        float share = lance.Share, wide = 0.036f * lance.Long;
         if (!solid)
         {
             // Its heart is pale and its rim its type's own: matter first, or over a bright field it is only white
@@ -99,9 +100,43 @@ internal static class LandLances
             // Wound about the shaft, and torn off behind it while it flies
             float u = (i + 0.5f) / 20f, a = i * 2.1f + time * 15f, back = flying ? lance.Long * 0.9f * Fx.Rand(act.Seed, i, 171) : 0f;
             var at = Vector3.Lerp(tail, lance.Tip, u) + (side * MathF.Cos(a) + up * MathF.Sin(a)) * wide * (solid ? 2.2f : 1.7f) - lance.Way * back;
-            fx.Sprite(shape, at, wide * (1.5f + 1.1f * Fx.Rand(act.Seed, i, 172)), Fx.Fade(i % 3 == 0 ? col.Light : col.Main, (solid ? 0.55f : 0.85f) * share * (1f - 0.5f * back / lance.Long)), FxBlend.Alpha, a, depth: true);
+            fx.Sprite(shape, at, wide * (solid ? 0.55f : 1f) * (1.5f + 1.1f * Fx.Rand(act.Seed, i, 172)), Fx.Fade(i % 3 == 0 ? col.Light : col.Main, (solid ? 0.55f : 0.85f) * share * (1f - 0.5f * back / lance.Long)), FxBlend.Alpha, a, depth: true);
         }
         fx.Sprite(FxShape.Glow, lance.Tip, wide * 5f, Fx.Fade(col.Main, 0.4f * share));
+    }
+
+    /// <summary>An anchor of iron at the end of a chain that runs out of its user's hand, its flukes into the foe.</summary>
+    private static void Anchored(BodyAct act, float time, FxPlaces places, FxList fx)
+    {
+        if (LanceAt(act, time, places) is not { Share: > 0.02f } at) return;
+        Color iron = new(112, 122, 142, 255), lit = new(198, 208, 224, 255);
+        float share = at.Share, big = 0.45f * at.Long;
+        var up = Vector3.Normalize(Vector3.UnitY - at.Way * Vector3.Dot(Vector3.UnitY, at.Way));
+        Vector3 crown = at.Tip, ring = crown - at.Way * big;
+        void Bar(float w, params Vector3[] line)
+        {
+            fx.Ribbon(line, w, Fx.Fade(iron, share), FxBlend.Alpha, depth: true);
+            fx.Ribbon(line, w * 0.4f, Fx.Fade(lit, share), FxBlend.Alpha, depth: true);
+        }
+        Bar(0.1f * big, ring, crown);
+        Bar(0.08f * big, ring + at.Way * big * 0.2f + up * big * 0.28f, ring + at.Way * big * 0.2f - up * big * 0.28f);
+        var flukes = new Vector3[9];
+        for (int i = 0; i < 9; i++)
+        {
+            float a = (i / 8f - 0.5f) * 2.7f;
+            flukes[i] = crown - at.Way * big * 0.42f * (1f - MathF.Cos(a)) + up * big * 0.46f * MathF.Sin(a);
+        }
+        Bar(0.12f * big, flukes);
+        foreach (int end in stackalloc[] { 0, 8 }) fx.Streak(FxShape.Shard, flukes[end], flukes[end] - flukes[end == 0 ? 1 : 7], 0.12f * big, 1.6f, Fx.Fade(iron, share), FxBlend.Alpha, depth: true);
+        // The chain hangs between the hand and the ring, tighter as it runs out
+        var hand = places.Feet(act.Side, 0) + Vector3.UnitY * places.Height(act.Side, 0) * 0.7f + BattleActor.Across(act.Side) * places.Height(act.Side, 0) * 0.3f;
+        float length = Vector3.Distance(hand, ring), sag = 0.07f * length;
+        Vector3 Hangs(float u) => Vector3.Lerp(hand, ring, u) - Vector3.UnitY * sag * 4f * u * (1f - u);
+        var run = new Vector3[13];
+        for (int i = 0; i < 13; i++) run[i] = Hangs(i / 12f);
+        fx.Ribbon(run, 0.05f, Fx.Fade(iron, share), FxBlend.Alpha, depth: true);
+        int links = Math.Clamp((int)(length / 0.16f), 2, 50);
+        for (int i = 0; i < links; i++) fx.Streak(FxShape.Dot, Hangs((i + 0.5f) / links), ring - hand, 0.055f, 1.5f, Fx.Fade(i % 2 == 0 ? lit : iron, share), FxBlend.Alpha, depth: true);
     }
 
     private static void Drained(BodyAct act, float time, FxPlaces places, FxList fx)
@@ -124,7 +159,7 @@ internal static class LandLances
 
     private static void Poured(BodyAct act, float time, FxPlaces places, FxList fx)
     {
-        float from = act.Blow - 0.28f, share = BattleActor.Smooth(from, from + 0.1f, time) * (1f - BattleActor.Smooth(act.Blow + 0.35f, act.Blow + 0.65f, time));
+        float from = act.Blow - (act.Type == PokemonType.Electric ? 0.3f : 0.5f), share = BattleActor.Smooth(from, from + 0.1f, time) * (1f - BattleActor.Smooth(act.Blow + 0.35f, act.Blow + 0.65f, time));
         if (share <= 0.02f) return;
         var foe = Other(act.Side);
         var col = MoveFx.ColorsOf(act.Type);
@@ -146,27 +181,28 @@ internal static class LandLances
 
     private static void Rooted(BodyAct act, float time, FxPlaces places, FxList fx)
     {
-        // (a curse cast from where its user stands has a pose's moment; both hold for as long)
         float rises = act.Blow - 0.16f, out_ = BattleActor.Smooth(rises, rises + 0.24f, time) * (1f - BattleActor.Smooth(act.Blow + 0.5f, act.Blow + 0.78f, time));
         if (out_ <= 0.02f) return;
         var foe = Other(act.Side);
         float h = places.Height(foe, 0), round = places.HalfWidth(foe, 0) + 0.16f;
-        var foot = (places.Feet(foe, 0) + (act.Lands || act.Way == ActWay.Self ? Vector3.Zero : BattleActor.Across(act.Side) * (h + 0.8f))) with { Y = BattleFrame.Floor };
+        var foot = (places.Feet(foe, 0) + (act.Lands ? Vector3.Zero : BattleActor.Across(act.Side) * (h + 0.8f))) with { Y = BattleFrame.Floor };
         Color bark = new(104, 74, 44, 255), pale = new(156, 118, 72, 255), leaf = MoveFx.ColorsOf(PokemonType.Grass).Main;
         const int roots = 7, points = 9;
         for (int r = 0; r < roots; r++)
         {
-            float a = r * MathF.Tau / roots + 0.4f * Fx.Rand(act.Seed, r, 177), tall = h * (0.5f + 0.35f * Fx.Rand(act.Seed, r, 178)), turn = r % 2 == 0 ? 1.5f : -1.5f;
+            float a = r * MathF.Tau / roots + 0.4f * Fx.Rand(act.Seed, r, 177), tall = h * (0.5f + 0.35f * Fx.Rand(act.Seed, r, 178)), turn = (r % 2 == 0 ? 1f : -1f) * (2.2f + Fx.Rand(act.Seed, r, 183));
             var line = new Vector3[points];
             for (int i = 0; i < points; i++)
             {
                 // Out of the ground beside it, up and round it, its end drawn in over it
-                float u = i / (points - 1f) * out_, b = a + turn * u * u, off = round * (1.25f - 0.4f * u);
-                line[i] = foot + new Vector3(MathF.Cos(b) * off, tall * MathF.Sin(u * 1.7f) - 0.08f, MathF.Sin(b) * off);
+                float u = i / (points - 1f) * out_, b = a + turn * u * MathF.Sqrt(u), off = round * (1.4f - 0.75f * u) + 0.05f * MathF.Sin(i * 2.1f + r);
+                line[i] = foot + new Vector3(MathF.Cos(b) * off, tall * MathF.Sin(u * 2.2f) - 0.08f, MathF.Sin(b) * off);
             }
             float w = 0.06f * MathF.Max(0.7f, MathF.Sqrt(h));
-            fx.Ribbon(line, w * 2f, bark, FxBlend.Alpha, depth: true);
-            fx.Ribbon(line, w * 0.8f, pale, FxBlend.Alpha, depth: true);
+            // (thick at its foot and thin at its end)
+            fx.Ribbon(line, w * 1.1f, bark, FxBlend.Alpha, depth: true);
+            fx.Ribbon(line[..6], w * 2.1f, bark, FxBlend.Alpha, depth: true);
+            fx.Ribbon(line[..6], w * 0.7f, pale, FxBlend.Alpha, depth: true);
             fx.Sprite(FxShape.Leaf, line[^1], w * 2.2f, leaf, FxBlend.Alpha, a * 3f, depth: true);
             fx.Sprite(FxShape.Leaf, line[points / 2], w * 1.8f, leaf, FxBlend.Alpha, a * 5f, depth: true);
         }
@@ -193,10 +229,13 @@ internal static class LandLances
         var home = places.Feet(act.Side, 0) with { Y = BattleFrame.Floor };
         for (int i = 0; i < 52; i++)
         {
-            float lag = Fx.Rand(act.Seed, i, 179), s = front - 2.6f * lag * (0.4f + 0.6f * front / length), high = (0.15f + 0.75f * Fx.Rand(act.Seed, i, 180)) * MathF.Min(1.7f, 0.5f + 0.6f * h);
+            // (thick behind its front and thinning out along the ground after it, its sides and its top drawn in: no block of it)
+            float lag = 0.5f * (Fx.Rand(act.Seed, i, 179) + Fx.Rand(act.Seed, i, 184)), lump = MathF.Sin(MathF.PI * MathF.Pow(lag, 0.6f));
+            float s = front - 3.8f * lag * (0.35f + 0.65f * front / length), a = Fx.Rand(act.Seed, i, 181) * MathF.PI, off = MathF.Sqrt(Fx.Rand(act.Seed, i, 180)) * (0.35f + 0.65f * lump);
             if (s < 0.3f) continue;
-            var at = home + toward * s + across * ((Fx.Rand(act.Seed, i, 181) - 0.5f) * (1.6f + h)) + Vector3.UnitY * (high + 0.08f * MathF.Sin(t * 5f + i));
-            float size = 0.42f + 0.34f * Fx.Rand(act.Seed, i, 182);
+            // (half a round in cut: widest at the ground)
+            var at = home + toward * s + across * (MathF.Cos(a) * off * (0.9f + 0.6f * h)) + Vector3.UnitY * (0.12f + MathF.Sin(a) * off * MathF.Min(1.6f, 0.45f + 0.6f * h) + 0.08f * MathF.Sin(t * 5f + i));
+            float size = (0.34f + 0.36f * Fx.Rand(act.Seed, i, 182)) * (0.6f + 0.5f * lump);
             if (i % 5 == 0) fx.Sprite(mote, at + Vector3.UnitY * 0.2f, 0.12f, Fx.Fade(rim, 0.95f * share), FxBlend.Alpha, i + t * 3f, depth: true);
             else fx.Sprite(FxShape.Smoke, at, size, Fx.Fade(i % 3 == 0 ? rim : body, 0.55f * share), FxBlend.Alpha, i * 1.3f + t, depth: true);
         }

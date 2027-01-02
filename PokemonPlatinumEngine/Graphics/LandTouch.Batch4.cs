@@ -68,6 +68,21 @@ internal sealed partial class LandTouch
         }
     }
 
+    /// <summary>A boulder breaks on whoever it strikes: seven pieces of it, thrown out from half its height, a good part of them on past the foe.</summary>
+    private void Broken(Vector3 hit, float size, float when, Vector3 toward, int seed)
+    {
+        for (int i = 0; i < 7; i++)
+        {
+            float a = i * MathF.Tau / 7f + 0.6f * Rand(seed, i, 166), far = size * (0.55f + 0.7f * Rand(seed, i, 167));
+            var out_ = new Vector3(MathF.Cos(a), 0f, MathF.Sin(a));
+            Throw(i % 3, hit + Vector3.UnitY * size * 0.45f + out_ * size * 0.2f, hit + out_ * far + toward * size * 0.35f, out_ * 0.4f, when + 0.3f + 0.12f * Rand(seed, i, 168), 0.3f + 0.12f * Rand(seed, i, 168), size * (0.2f + 0.14f * Rand(seed, i, 169)), seed + 240 + i);
+        }
+        Thud(hit, when, 0.55f * size, seed + 72, 14, 1.2f, default, LandGround.Stone);
+    }
+
+    /// <summary>The way a spine or a rivet points as it flies and as it lies; null for what tumbles.</summary>
+    private static float? Points(in Flying s) => s.Shape is LandSolids.Spine or LandSolids.Rivet ? MathF.Atan2(s.Hit.X - s.From.X, s.Hit.Z - s.From.Z) : null;
+
     /// <summary>The fire a stone trails that comes down burning, and what of it is left as it strikes.</summary>
     private static void Burns(int seed, in LandSolid stone, Vector3 back, float since, FxList fx)
     {

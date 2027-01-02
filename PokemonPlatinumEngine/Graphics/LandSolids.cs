@@ -17,13 +17,13 @@ internal static class LandSolids
     private static Material lit, depth;
 
     /// <summary>How many shapes there are: three stones, a clod, a splinter of ice, a husk, a clod of snow and one of sand, and a blade of rock that stands in the ground.</summary>
-    public const int Shapes = 27;
+    public const int Shapes = 28;
 
     /// <summary>A stone out of a fire mountain, an apple as large as a boulder and a pin (plan 50 · IP7).</summary>
     public const int Lava = 19, Apple = 20, Pin = 21;
 
-    /// <summary>A lance of crystal, one of ice, a spine, a rivet and a stone that burns as it falls (plan 50 · IP8).</summary>
-    public const int Crystal = 22, Frost = 23, Spine = 24, Rivet = 25, Meteor = 26;
+    /// <summary>A lance of crystal, one of ice, a spine, a rivet and a stone that burns as it falls, and a boulder that breaks (plan 50 · IP8).</summary>
+    public const int Crystal = 22, Frost = 23, Spine = 24, Rivet = 25, Meteor = 26, Boulder = 27;
 
     /// <summary>How long a lance's shape is, of its size.</summary>
     public const float LanceLong = 6f;
@@ -129,10 +129,11 @@ internal static class LandSolids
         shapes[Lava] = Stone(9, new Color(224, 84, 34, 255));
         shapes[Apple] = Fruit(new Color(206, 46, 40, 255), new Color(236, 150, 70, 255));
         shapes[Pin] = Stone(11, new Color(226, 244, 172, 255), 5.5f, 0.1f);
-        shapes[Crystal] = Stone(12, new Color(206, 192, 244, 255), 6f, 0.34f);
+        shapes[Crystal] = Stone(12, new Color(232, 222, 255, 255), 6f, 0.34f);
         shapes[Frost] = Stone(13, new Color(168, 216, 246, 255), 6f, 0.42f);
         shapes[Spine] = Stone(14, new Color(150, 78, 186, 255), 6f, 0.12f);
         shapes[Rivet] = Stone(15, new Color(176, 186, 202, 255), 2.6f, 0.06f);
+        shapes[Boulder] = Stone(17, new Color(146, 134, 118, 255), 0.86f, 0.3f);
         shapes[Meteor] = Stone(16, new Color(104, 70, 58, 255), 0.9f, 0.34f);
         lit = RenderContext.MaterialFor(context.Shaders.World, SceneTextures.White);
         depth = RenderContext.MaterialFor(context.Shaders.Depth, SceneTextures.White);
