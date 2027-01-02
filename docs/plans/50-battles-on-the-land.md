@@ -300,7 +300,7 @@ Left for the batches after it, beside what IP5 left:
 - **Whoever is let go of by Submission is on its feet at once**; nothing here has a clip for getting up.
 - A second row of teeth, a jaw or claws painted by a recipe (Super Fang, Crabhammer's three strokes) stands over the limb that strikes, as in IP5's bites.
 
-Looked at: every move of the batch but Substitute on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck; those mended were shot again, and the checks held on the last run of each. Not looked at: the batch by birds, serpents, floaters or fish, by a very large or very small user, a foe's use of it but in the film, any region but Paldea. Not measured: the frame.
+Looked at: every move of the batch but Substitute on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck; those mended were shot again, and the checks held on the last run of each. Not looked at: the batch by birds, serpents, floaters or fish, by a very large or very small user, a foe's use of it but in the film, any region but Paldea. Not measured: the frame. After the merge with IP7 eight moves of each batch were shot again and held, and the stage is as it was: `demo`'s 87 shots to the pixel, and `battle`'s 46 but for the two that differ between two runs of one commit.
 
 **Questions for the user**
 
