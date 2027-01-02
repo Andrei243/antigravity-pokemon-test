@@ -6456,7 +6456,8 @@
       "Waves": "Waves",
       "Cave": "Cave",
       "Underwater": "Under the sea",
-      "Giant": "A giant's last turn"
+      "Giant": "A giant's last turn",
+      "Void": "The Distortion World"
     }
   },
   "gallery": {
@@ -6972,7 +6973,8 @@
       "Waves": "Waves break",
       "Cave": "The cave hums softly",
       "Underwater": "The sea murmurs",
-      "Giant": "A giant's heart beats"
+      "Giant": "A giant's heart beats",
+      "Void": "The emptiness hums"
     },
     "family": {
       "move": "{move} is used",

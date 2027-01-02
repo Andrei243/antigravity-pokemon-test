@@ -394,6 +394,98 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 
 **Question for the user**: none of its own; the moves whose line shows nothing are IP6's first question, and four more wait for its answer.
 
+## IP10 as built (2027-01-02): the last moves, and every Z-Move, Max Move and G-Max Move
+
+Built beside IP11 from IP9's merge. The batch is **the 173 moves IP9 left, from Origin Pulse (618) to Banner Howl (3107), and the 89 of another kind: 36 Z-Moves, 20 Max Moves, 33 G-Max Moves**. With it every move of the game has a row. Behind the tool's switch as before. The table is `Graphics/MoveStaging.Batch6.cs` (the standard moves, then `ZMoves`, then `MaxMoves`); what it asks is in `LandStage.Batch6.cs`, `BattleActor.Batch6.cs`, `LandTouch.Batch6.cs`, `LandSolids.Batch6.cs` and `LandWonders.cs`; its tests `MoveStagesBatch6Tests.cs`, its words to the harness `Modes/InPlaceBatch6.cs`.
+
+- **A Max or a Z-Move goes by its row** where `MoveStaging.WayOf` had them all stand their ground. The stage's set piece is played with it. Whoever uses a Max Move is a giant and is sent nowhere; a Z-Move's user goes itself where the move is a charge. A type's Z-Move and Max Move take their category from the move they were made of, so a row never asks it.
+- **Weapons in the hand** (`Wields`): a sword, a hammer, a club, swung with the blow. **Volleys** (`Flies`): arrows, spines, scales, blades, and Dragon Darts' two small dragons, one to each blow. **Blades out of the ground** in a row to the foe (`Ranks`): rock, ice, steel.
+- **A ball as large as somebody** (`Ball`), **a column** (`Spouts`), **a dome** (`Dome`), **dragons of light** (`Dragons`), **a foe battered in the air** (`Batters`).
+- **Shapes of solids**: 9 to 12 and 28 to 32 (sword, hammer, club, dart, coin, steel blade, star, scale, ice blade); `LandSolids.Shapes` is 33.
+- **Left out because the body or a solid does it**: Behemoth Blade's, Mighty Cleave's and Glaive Rush's swords, which stood upright over the foe, Gigaton Hammer's badge, Dragon Hammer's block, the axe's and the cudgel's handles that stood in the grass, the leek of Meteor Assault that flew past.
+- **The harness**: a move shown by hand plays its Z or Max set piece; each of those has a battle of its own; `SHOTS_TIME_LIMIT` must be raised for a whole batch (half an hour otherwise).
+
+**The batch**: Origin Pulse, Precipice Blades, Dragon Ascent, Hyperspace Fury, Baneful Bunker, Spirit Shackle, Darkest Lariat, Sparkling Aria, Floral Healing, Spotlight, Gear Up, Pollen Puff, Speed Swap, Smart Strike, Core Enforcer, Trop Kick, Beak Blast, Clanging Scales, Dragon Hammer, Fleur Cannon, Shadow Bone, Accelerock, Prismatic Laser, Spectral Thief, Sunsteel Strike, Moongeist Beam, Nature's Madness, Multi-Attack, Mind Blown, Plasma Fists, Photon Geyser, Zippy Zap, Splishy Splash, Floaty Fall, Pika Papow, Bouncy Bubble, Buzzy Buzz, Sizzly Slide, Glitzy Glow, Baddy Bad, Sappy Seed, Freezy Frost, Sparkly Swirl, Veevee Volley, Double Iron Bash, Dynamax Cannon, Snipe Shot, No Retreat, Tar Shot, Dragon Darts, Teatime, Octolock, Bolt Beak, Fishious Rend, Court Change, Body Press, Decorate, Drum Beating, Snap Trap, Pyro Ball, Behemoth Blade, Behemoth Bash, Apple Acid, Spirit Break, Strange Steam, Obstruct, False Surrender, Meteor Assault, Eternabeam, Steel Beam, Expanding Force, Steel Roller, Scale Shot, Meteor Beam, Shell Side Arm, Misty Explosion, Grassy Glide, Rising Voltage, Burning Jealousy, Lash Out, Poltergeist, Corrosive Gas, Coaching, Triple Axel, Scorching Sands, Jungle Healing, Thunder Cage, Dragon Energy, Freezing Glare, Fiery Wrath, Thunderous Kick, Glacial Lance, Astral Barrage, Eerie Spell, Dire Claw, Psyshield Bash, Power Shift, Stone Axe, Springtide Storm, Mystical Power, Chloroblast, Mountain Gale, Victory Dance, Headlong Rush, Barb Barrage, Esper Wing, Bitter Malice, Shelter, Triple Arrows, Infernal Parade, Ceaseless Edge, Bleakwind Storm, Wildbolt Storm, Sandsear Storm, Lunar Blessing, Take Heart, Tera Blast, Silk Trap, Last Respects, Lumina Crash, Order Up, Jet Punch, Spicy Extract, Spin Out, Glaive Rush, Revival Blessing, Salt Cure, Mortal Spin, Doodle, Kowtow Cleave, Flower Trick, Torch Song, Aqua Step, Raging Bull, Make It Rain, Psyblade, Hydro Steam, Ruination, Chilly Reception, Tidy Up, Pounce, Trailblaze, Chilling Water, Rage Fist, Armor Cannon, Bitter Blade, Gigaton Hammer, Comeuppance, Blood Moon, Matcha Gotcha, Syrup Bomb, Ivy Cudgel, Electro Shot, Fickle Beam, Burning Bulwark, Thunderclap, Mighty Cleave, Tachyon Cutter, Hard Press, Dragon Cheer, Alluring Voice, Temper Flare, Supercell Slam, Psychic Noise, Upper Hand, Malignant Chain, Ki Burst, Codru's Ambush, Smith's Hammer, Sun Seizure, Moon Howl, Hailstorm Rider, Banner Howl; and every Z-Move, Max Move and G-Max Move.
+
+Left, for IP11 and after:
+
+- **A giant's own Max Move** has not been seen: the harness's user is its own size. What comes down does so from 6 to 7 m over the foe and what is hurled leaves from over its user's head, so with IP11's giants the two are to be looked at together; the thin red line of a Max Move's crossing is as wide as its user is tall.
+- **What a move leaves behind it** (Ceaseless Edge's splinters, Salt Cure, G-Max Wildfire's fire over four turns, a Max Move's weather) is the stage's or IP11's.
+- **Sinister Arrow Raid's arrows** are Thousand Arrows' brown ones with wisps behind them.
+- **Blows by several** (Triple Axel, Dragon Darts, Tachyon Cutter) play their recipe once, with the first.
+
+Looked at: every move of the batch on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck, nineteen electric ones against a Lechonk; those mended were shot again. The checks held on the last run of each. The one exception is a rule: Misty Explosion in the water, where the Psyduck's Damp keeps it from going off. Release build 0 errors, ContentCheck with its three old Land findings, `demo` and `battle` the same as before the batch but for `23h_battle_info_double`, which differs from run to run. Not looked at: the batch by birds, serpents, floaters or fish, by a foe, by a giant or a very small user, any region but Paldea, a film. Not measured: the frame. Its tests are written and compile; none has been run.
+
+**Question for the user**: none of its own.
+
+## IP11 as built (2027-01-02): what lasts and what is giant
+
+Built beside IP10, from the same commit, in files of its own (`LandField`, `LandRelics`, `LandGiants`, `LandDirector.Giants`, `LandTouch.Last`, `BattleActor.Giants`, `BattleRenderer.LandLast`, `OpenRenderer.Guest`); what it changed in the shared ones is a line here and there, each marked IP11. Still behind the tool's switch. The numbers are the style guide's, "What lasts on the land" and "Giants on the land". No event was added to the battle's log, and no rule, save, hash or recording hears of any of it.
+
+**What the shots before it showed** (the harness's new `landlast`): the stage's looks are hairs of light round a bare platform, and in grass half a metre high they were gone. Spikes, the web, Tailwind, Trick Room, Gravity, both later rooms and all four terrains could hardly be told from nothing; a called rain was a handful of streaks; a giant was 1.25 times its size, less than a metre for the small ones, with no call and no ball; a Mega Evolution and a hold were a speck seven metres off.
+
+**What was built**
+
+- **The field** is drawn by `LandField`, a look of its own for the land for each of the side's, the field's and the place's conditions, told by the same views the stage's are. What is hard is solid and throws a shadow (`LandRelics`). The stage's `BattleFieldFx` is untouched and is no longer asked on the land.
+- **A weather a move calls** falls out of the open world's own sky: the guest says which and how much (`IOpenGuest.Called`), and how much of the land's own there still is (`OwnWeather`). The land's own now goes over a second, and comes back on the way out.
+- **Giants** of 12 to 18 m that grow back from the line, behind their trainer, as large as there is room for (`LandGiants.Fit`); the finder prefers a line with room behind whoever may grow (`BattleAsk.OwnMayGrow`, `FoeMayGrow`, a cost and never a refusal), so `MoreRoom` is not asked for and the line stays as long as it was. Whoever strikes one runs on to its feet; **how long the line waits goes by its own size**, so a game with no window waits the same.
+- **The trainer's call**, the swollen ball and the throw, on the land; the cracks, the dust and the storm over the giant's head.
+- **The camera** low and looking up where there is a giant, holding the giant, the player and whoever is small, and going round or up until no wall is before them; and close on whoever Mega Evolves, Terastallizes or is held at a turn's end.
+- **Doom Desire** tears the ground where it lands, two turns on, and Future Sight presses it. **A foe held** is whirled about, pressed and shaken again at each bite.
+
+**What was not built, and why**
+
+- **A whirl that goes on between the turns** about somebody held: no event says when a hold ends, and none was to be added. It is seen each time it bites.
+- **Trees are not felled by a giant**: it stands among them, as they are the map's.
+- **A giant against a large foe met with no band in the bag**: the finder asks as the two meet, so a Dynamax that comes any other way takes the room there is.
+- **Afloat** a giant near a shore stands on the bank behind its trainer, and the trainer who calls is a head over the water, half under the message box.
+- **A snowstorm's flakes** near the lens are the open world's own squares, as they are out walking.
+
+**Looked at** on a meadow, a hillside, the snow and the water (the giants, a side's and the field's), the rest on the meadow. **Not run**: any test (`LandLastTests` is written and compiles), the baker's `battles` (a battle with nobody who may grow is asked as it was), any timing.
+
+**For IP12**: two giants a side, or a raid's, have no place of their own yet: `LandGiants.MiddleOf` is the single battle's. **For whoever merges IP10**: its Max Moves fire from a giant at `places`, which stand where the giant does; a Max Move's blow on a small foe is unchanged.
+
+**For the user**: are 12 to 18 m right, or are they to be larger still? At 18 m the camera stands some forty metres off at the menu, and the one who fights it is small in the picture.
+
+## IP12 as built (2027-01-02): every battle of the regions
+
+Everything met in an open map in turns now has the land, but for what is listed. Still behind the tool's switch; no event of the log, nothing under `Update`, the save, the hash or a recording hears of it. The numbers are the style guide's ("Several on a side", "A giant's Max Move", "Onlookers").
+
+- **Several on a side** (doubles, two trainers, a partner, hordes, calls for help, triples, a crystal's raid). **A move between two of them is played as the move between two alone.** Each two that face one another or trade a move have a `LandPair` of their own: a line, a `BattleFrame`, a `BattleActor`, a `LandTouch` and the effects' places. So everything IP4 to IP11 wrote by side runs there unchanged, all nine hundred moves, and the picture is put together in the world. One against one is a single pair, which is the battle's own frame and bodies: 20 of 23 shots of `land` (`wild`, `change`, `ways`) came out the same to the pixel; the other three differ by the onlookers and by a send-out's wider shot, both below. `demo` (87 shots) and `battle` (46) didn't move at all.
+- **Where they stand**: `OpenWorld/BattleRows.cs`, by their heights alone. The finder is asked for the rows (`BattleAsk.OwnRow`, `FoeRow`), widens its line by them, gives everybody a spot (`BattlePlace.Owns`, `Foes`, `Partner`, `FoeSecond`) and asks for the menu's shot that has them all in it (`BattleShots.MenuOfMany`).
+- **The ways in and out** have no curtain for these either: each walks to their own place.
+- **A script's wild battle** is met where that Pokémon stands on the map, or four steps before the player. A Titan keeps the size it has there (Orthworm had shrunk from 5 m to 2.5).
+- **A roamer and one fought by LET'S GO's refusal** are met where they stood.
+- **Onlookers** (`Graphics/LandOnlookers.cs`): who would stand in it draws back to its edge, where IP3 had them gone in a frame, and whoever is near turns to look.
+- **A mount** got off waits behind the foe on the side the camera isn't; getting off is still one frame.
+- **IP10 and IP11 seen together**: a giant's Max Move crossed the land as a thread and burst as a speck forty metres from the camera. It is now seen landing from behind whoever it lands on, the giant over them, as large as it was thrown. Fourteen of them were looked at, seven G-Max among them.
+- **Two giants on a side** stand side by side (`LandGiant.Aside`).
+- **A send-out's shot** had the legs of a trainer and a small ball: whoever throws is whole in it now, in singles too.
+
+**The harness**: the mode `landevery` (`Modes/LandEvery.cs`; `EVERY_PART=max|wilds|trainers|script|raid|onlookers|met|giants`), with checks of its own. The baker's `battles` takes `--two` and `--horde`.
+
+**How often several have no place** (`battles --places 2000 --seed 50 --sun`, two thousand a map; alone, then `--two`, then `--horde`):
+
+| Map | One against one | Two against two | One against five |
+|---|---|---|---|
+| Carpathia | 0.4 % | 0.6 % | 1.8 % |
+| Crown Tundra | 0.0 | 0.0 | 1.7 |
+| Galar | 0.8 | 1.2 | 2.9 |
+| Isle of Armor | 0.0 | 0.0 | 1.2 |
+| Kitakami | 0.1 | 0.5 | 5.0 |
+| Paldea | 0.4 | 0.5 | 2.0 |
+| Terarium | 0.3 | 0.3 | 1.8 |
+
+A double keeps decision 7's one in fifty everywhere. A horde doesn't in Galar and Kitakami (streets and ledges), and has its stage there; none is met in an open region today.
+
+**What keeps its stage**: one on a rod (the player stands on land and the Pokémon is in the water: no line has both), a Max den's raid, a sky battle, a star base's boss, rotation battles and Battle Royals (none is met outdoors), a battle suspended and taken up again, one watched.
+
+**Not looked at**: several on a side on a slope, in the snow or afloat; a tag battle through its own script (Mossui's two); a triple; a switch in the middle of a double; photo mode with several; any region but Paldea. **Not measured**: the frame, with five foes or four giants. **Not run**: any test (`LandManyTests`; `BattleOnLandTests`' rule of which battles stand there is turned round).
+
+**For IP13**: what decides is `GameEngine.CanStandOnTheLand` and the two calls of `MeetingOnTheLand` in `GameEngine.Battles.cs`, which return at once with the switch off. Hordes and calls for help are met in no open region today, so the bot won't meet them. The bot's battles of several wait longer: each move waits for the blow before it. A curtain stands over nothing of these but a band and a loss.
+
+**Question for the user**: should a Max den's raid stand on the land too? It would work as a crystal's does, the boss a giant of 12 to 18 m in the open. *Recommended:* leave the dens as they are: the fight is inside one.
+
 ## Status
 
 - [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
@@ -407,7 +499,7 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 - [x] IP7 The moves met third, 301 to 450 (2026-12-28, "IP7 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP8 The last moves the regions meet, 451 to 579 (2027-01-02, "IP8 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP9 The first half of the moves nobody in the open regions knows (2027-01-02, "IP9 as built"; behind the tool's switch; its tests are written and not run yet)
-- [ ] IP10 The other moves
-- [ ] IP11 What lasts and what is giant
-- [ ] IP12 Every battle of the regions
+- [x] IP10 The other moves, Max, G-Max and Z-Moves (2027-01-02, "IP10 as built"; behind the tool's switch; its tests are written and not run yet)
+- [x] IP11 What lasts and what is giant (2027-01-02)
+- [x] IP12 Every battle of the regions (2027-01-02, "IP12 as built"; behind the tool's switch; its tests are written and not run yet)
 - [ ] IP13 Into the game

@@ -132,6 +132,9 @@ internal sealed partial class BattleActor
         /// <summary>Tripped on its face, or how high it is held in the air, metres (IP9).</summary>
         public bool Trips { get; init; }
         public float Floats { get; init; }
+
+        /// <summary>How far to each side it is thrown in the air, metres (IP10).</summary>
+        public float Batters { get; init; }
     }
 
     /// <summary>How long one who seizes its foe holds it, seconds.</summary>
@@ -209,7 +212,8 @@ internal sealed partial class BattleActor
     /// <param name="away">Where the user is out of sight for the move's own turn: the way it went, or null where it stands.</param>
     /// <param name="doll">The target stands behind a Substitute's doll, which takes the blow.</param>
     /// <param name="blows">How many times it lands by the rules: each is a blow of its own, <see cref="BodyAct.Between"/> apart.</param>
-    public float Begin(MoveShown shown, float time, float ownTall, float foeTall, GoneWay? away = null, bool doll = false, int blows = 1)
+    /// <param name="busy">How long one of the two is still busy with somebody else of several, seconds (plan 50 · IP12).</param>
+    public float Begin(MoveShown shown, float time, float ownTall, float foeTall, GoneWay? away = null, bool doll = false, int blows = 1, float busy = 0f)
     {
         var data = MoveDatabase.Get(shown.Move);
         if (data == null) return 0f;
@@ -231,7 +235,7 @@ internal sealed partial class BattleActor
             return 0f;
         }
         // Whoever is still coming home is waited for: nobody strikes at a body that isn't there
-        float wait = 0f;
+        float wait = busy;
         foreach (var s in new[] { side, Other(side) })
         {
             if (acts[I(s)] is { } last) wait = MathF.Max(wait, last.Home - time);
@@ -256,14 +260,14 @@ internal sealed partial class BattleActor
             Limb = limb, Stage = stage, Blows = times, Between = between, Holds = holds, Toss = toss,
             Side = side, Move = shown.Move, Type = shown.Type, Way = way, Call = MoveStaging.CallOf(shown.Move), Thrown = MoveStaging.ThrownBy(shown.Move),
             Start = start, Blow = start + blow, Home = start + blow + (times - 1) * between + holds + HomeAfter(way), Lands = lands, Under = under, Above = above, Dark = way == ActWay.Burrow && (BodyMotions.WayOf(shown.Move) == GoneWay.Dark || stage is { Dark: true }),
-            Seed = seed, Contact = MathF.Max(0.6f, frame.Length - foe.HalfWidth * 0.8f - MathF.Min(me.Reach, me.Tall) * 0.7f)
+            Seed = seed, Contact = MathF.Max(0.6f, frame.Length + Beyond[I(Other(side))] - foe.HalfWidth * 0.8f - MathF.Min(me.Reach, me.Tall) * 0.7f)
         };
         Set(act);
         if (lands && !doll) (struckBefore[I(Other(side))], struck[I(Other(side))]) = (struck[I(Other(side))], BlowOf(act, me, foe) with
         {
             Blows = times, Between = between, Held = holds, Over = stage is { Tosses: true }, Sinks = stage?.Sinks ?? 0f
         });
-        if (lands && !doll) struck[I(Other(side))] = AsStaged(struck[I(Other(side))]!, stage);
+        if (lands && !doll) struck[I(Other(side))] = AsStaged(struck[I(Other(side))]!, stage) with { Batters = stage?.Batters ?? 0f };
         touch?.Acted(act, HomeOf(side), HomeOf(Other(side)), Toward(side), Across(side), me, foe);
         return act.Blow - BattleAnimator.ImpactTime - time;
     }
@@ -733,7 +737,7 @@ internal sealed partial class BattleActor
 
     private static void GivesWay(Struck blow, ActorSize me, float since, ref ActorBody body)
     {
-        if (LiftedOrTripped(blow, me, since, ref body)) return;
+        if (LiftedOrTripped(blow, me, since, ref body) || Battered(blow, me, since, ref body)) return;
         if (since < blow.Toss)
         {
             // Lifted off its feet, over once in the air, and down on its back as the blow

@@ -148,8 +148,18 @@ internal static class DistortionArt
 
     public static PixelCanvas Raft()
     {
-        var c = new PixelCanvas(32, 32 + RaftFace);
+        // (a slab, its face, and under them a stone's top with no light in it)
+        var c = new PixelCanvas(32, 64 + RaftFace);
         PixelGround.PaintSlab(c, 0, 0);
+        for (int y = 0; y < 32; y++)
+            for (int x = 0; x < 32; x++)
+            {
+                int edge = Math.Min(Math.Min(x, 31 - x), Math.Min(y, 31 - y));
+                // (its corners are broken off)
+                int corner = Math.Min(x, 31 - x) + Math.Min(y, 31 - y);
+                if (corner < 4 + (int)(4f * Rand(x / 16, y / 16, 3329))) continue;
+                c.SetRaw(x, 32 + RaftFace + y, edge < 2 ? Rgb(214, 212, 236) : Distortion.Floor(x + 900, y + 420) with { A = 255 });
+            }
         for (int x = 0; x < 32; x++)
         {
             var column = ColumnAt(x + 32).Column;

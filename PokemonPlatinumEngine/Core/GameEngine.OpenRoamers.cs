@@ -90,6 +90,7 @@ public partial class GameEngine
         flow.FieldEncounter = true;
         wildSurprised = OpenWildField.FromBehind(field.Player.Yaw, seen.Yaw);
         string place = field.Map.AreaAt(field.Player.Pos)?.Key ?? field.Map.Name;
+        openWildStood = seen.Pos;
         MeetWildPokemon(wild, BattleKind.Normal, nuzlockeCatch: Nuzlocke.Meet(flow.Run, flow.RunState, place, wild, flow.Pokedex),
             terms: new BattleTerms(WatchTurns: 2, FleeAfterTurns: 3));
         return true;

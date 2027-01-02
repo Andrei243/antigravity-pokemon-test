@@ -100,51 +100,125 @@ public sealed partial class WorldRenderer
     private void DrawTheShadow(Map map, Vector2 size, float texel)
     {
         if (!Distortion.HasShadow(map.Name) || Camera.Bars > 0f) return;
-        Span<Vector2> body = stackalloc Vector2[84];
+        var body = passingBody;
         if (!Distortion.Shadow(Life.Now, body)) return;
+        // (a step darker than the darkest of the void, so that it is seen as something before it)
+        DrawTheBody(body, size, texel, 1f, new Color(9, 6, 19, 255));
+    }
+
+    // In the story's scenes it goes over the whole picture, over whoever stands there, and the light with it
+    private void DrawItGoingOver(Map map, int width, int height)
+    {
+        if (!map.IsVoid || Core.Accessibility.ReduceMotion || Life.Passing is not { } pass) return;
+        float dim = MathF.Sin(MathF.PI * pass.Through);
+        Raylib.DrawRectangle(0, 0, width, height, new Color(6, 3, 18, (int)(110f * dim)));
+        var body = passingBody;
+        Distortion.GoesOver(pass.Through, pass.Way, body);
+        // (in the field's own texels, three units of the screen each)
+        DrawTheBody(body, new Vector2(width / 3f, height / 3f), 3f, Distortion.PassingScale, new Color(7, 4, 16, 255));
+    }
+
+    private readonly Vector2[] passingBody = new Vector2[84];
+
+    // Half its width along it: a narrow head, a neck, the breast, and a long tail
+    private static float HalfAcross(float t) => 0.5f * (t < 0.05f ? 15f + t * 120f : t < 0.16f ? 19f - (t - 0.05f) * 30f : t < 0.4f ? 16f + 18f * MathF.Sin((t - 0.16f) / 0.24f * MathF.PI * 0.62f) : 33f * MathF.Pow((1f - t) / 0.6f, 0.8f) + 2f);
+
+    private void DrawTheBody(Vector2[] body, Vector2 size, float texel, float larger, Color dark)
+    {
         var sheet = SceneTextures.Distortion;
         var disc = DistortionArt.Disc;
-        // (a step darker than the darkest of the void, so that it is seen as something before it)
-        var dark = new Color(9, 6, 19, 255);
         Vector2 On(Vector2 p) => (size / 2f + p * size.X) * texel;
         void Blot(Vector2 at, float across, Color c)
         {
-            float r = MathF.Max(2f, MathF.Round(across)) * texel;
+            float r = MathF.Max(2f, MathF.Round(across * larger)) * texel;
             Raylib.DrawTexturePro(sheet, disc, new Rectangle(MathF.Round(at.X / texel) * texel - r / 2f, MathF.Round(at.Y / texel) * texel - r / 2f, r, r), Vector2.Zero, 0f, c);
         }
         float now = (float)(Life.Now % 3600.0);
+        // (close to, an edge of the void's light runs round it, and its bands and its ribs are seen)
+        bool close = larger > 1f;
+        var edge = new Color(104, 78, 176, 255);
+        for (int pass = close ? 0 : 1; pass < 2; pass++)
+        {
+        float wider = pass == 0 ? 2.2f / larger : 0f;
         // The wings first, three to a side: ragged blades that sweep back from its shoulders, each ending in a red claw
-        const int steps = 34;
+        int steps = (int)(34f * larger);
         for (int w = 0; w < 6; w++)
         {
             int pair = w / 2, root = 15 + pair * 7, side = w % 2 == 0 ? 1 : -1;
             var back = Vector2.Normalize(body[root + 3] - body[root - 3]);
             var out1 = new Vector2(-back.Y, back.X) * side;
-            float beat = 0.2f * MathF.Sin(now * 1.3f - pair * 0.8f), long1 = 0.15f - 0.022f * pair;
+            float beat = 0.2f * MathF.Sin(now * 1.3f - pair * 0.8f), long1 = (0.15f - 0.022f * pair) * larger;
             for (int i = 0; i <= steps; i++)
             {
                 float t = i / (float)steps;
                 var at = body[root] + out1 * long1 * MathF.Sin(t * (1.75f + beat)) + back * long1 * (0.15f * t + 1.05f * t * t);
                 // (its hind edge is torn: every few steps it is broader)
                 float across = 30f * MathF.Pow(1f - t, 0.75f) * (0.82f + 0.18f * (i % 5 < 3 ? 1f : 0f)) + 3f;
-                Blot(On(at), across, t > 0.9f ? new Color(150, 30, 58, 255) : dark);
+                Blot(On(at), across + wider, pass == 0 ? t > 0.9f ? new Color(246, 92, 104, 255) : edge : t > 0.9f ? new Color(150, 30, 58, 255) : dark);
             }
         }
+        }
+        // (the body over them, a little paler, with an edge of its own)
+        var flesh = close ? new Color(24, 17, 44, 255) : dark;
+        for (int pass = close ? 0 : 1; pass < 2; pass++)
+        {
+        float wider = pass == 0 ? 2.2f / larger : 0f;
         for (int i = body.Length - 1; i >= 0; i--)
         {
             float t = i / (float)(body.Length - 1);
-            // A narrow head, a neck, the breast, and a long tail
-            float across = t < 0.05f ? 15f + t * 120f : t < 0.16f ? 19f - (t - 0.05f) * 30f : t < 0.4f ? 16f + 18f * MathF.Sin((t - 0.16f) / 0.24f * MathF.PI * 0.62f) : 33f * MathF.Pow((1f - t) / 0.6f, 0.8f) + 2f;
-            Blot(On(body[i]), across, dark);
+            float across = 2f * HalfAcross(t);
+            Blot(On(body[i]), across + wider, pass == 0 ? edge : flesh);
+            if (pass == 0) continue;
             // (three bands of dull gold round its neck)
             if (i is 9 or 12 or 15) Blot(On(body[i]), across * 0.62f, new Color(74, 52, 40, 255));
         }
+        }
+        if (close)
+        {
+            // Six gold ribs to a side down its breast, a grey band between every two and a red one between those
+            void Across(int i, float from, float to, float thick, Color c)
+            {
+                var on = Vector2.Normalize(body[Math.Max(0, i - 1)] - body[Math.Min(body.Length - 1, i + 1)]);
+                var aside = new Vector2(-on.Y, on.X);
+                float half = HalfAcross(i / (float)(body.Length - 1)) * larger;
+                for (float s = from; s <= to; s += 0.5f / half) Blot(On(body[i]) + aside * s * half * texel, thick, c);
+            }
+            for (int k = 0; k < 7; k++)
+            {
+                int i = 17 + k * 5;
+                Across(i, -0.84f, 0.84f, 5.5f, new Color(104, 100, 130, 255));
+                Across(i + 2, -0.84f, 0.84f, 2f, new Color(150, 34, 56, 255));
+                if (k == 6) continue;
+                var on = Vector2.Normalize(body[i] - body[i + 2]);
+                var aside = new Vector2(-on.Y, on.X);
+                float half = HalfAcross(i / (float)(body.Length - 1)) * larger;
+                foreach (int side in new[] { -1, 1 })
+                    for (int j = 0; j <= 16; j++)
+                    {
+                        float t = j / 16f;
+                        Blot(On(body[i + 1]) + (aside * side * (half * 0.95f + 21f * t) - on * 13f * t * t) * texel, 5.4f * (1f - t) + 0.7f, t < 0.25f ? new Color(122, 86, 30, 255) : new Color(214, 166, 62, 255));
+                    }
+            }
+        }
         var ahead = Vector2.Normalize(body[0] - body[1]);
         var beside = new Vector2(-ahead.Y, ahead.X);
+        if (close)
+        {
+            // The gold helm: a plate over the brow, a crest to each side swept back from it, and the collar's points
+            for (int j = 0; j <= 10; j++) Blot(On(body[2]) - ahead * j * 1.1f * texel, 6.5f - 0.25f * j, new Color(226, 180, 70, 255));
+            foreach (int side in new[] { -1, 1 })
+                for (int part = 0; part < 2; part++)
+                    for (int j = 0; j <= 18; j++)
+                    {
+                        float t = j / 18f;
+                        var root = part == 0 ? On(body[3]) + beside * side * 7f * texel : On(body[9]) + beside * side * 9f * texel;
+                        Blot(root + (beside * side * (part == 0 ? 15f : 11f) * t - ahead * (part == 0 ? 17f : 15f) * t * t) * texel, 5.2f * (1f - t) + 0.8f, t < 0.3f ? new Color(168, 122, 42, 255) : new Color(226, 180, 70, 255));
+                    }
+        }
         foreach (int side in new[] { -1, 1 })
         {
-            var at = On(body[0]) + (ahead * 2f + beside * side * 4.5f) * texel;
-            Raylib.DrawTexturePro(sheet, DistortionArt.Eye, new Rectangle(MathF.Round(at.X / texel) * texel, MathF.Round(at.Y / texel) * texel, 3f * texel, 3f * texel), Vector2.Zero, 0f, Color.White);
+            var at = On(body[0]) + (ahead * 2f + beside * side * 4.5f) * larger * texel;
+            Raylib.DrawTexturePro(sheet, DistortionArt.Eye, new Rectangle(MathF.Round(at.X / texel) * texel, MathF.Round(at.Y / texel) * texel, 3f * MathF.Round(larger) * texel, 3f * MathF.Round(larger) * texel), Vector2.Zero, 0f, Color.White);
         }
     }
 

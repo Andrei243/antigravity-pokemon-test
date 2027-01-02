@@ -66,6 +66,10 @@
   // Plan 02 · S12 (scripts/distortion_world_b4f.txt): Giratina passes twice, each once (sMapEventsB4F: 65, 57 and 98,
   // 56 to 57 of the Distortion World's space, each while its own flag is unset: the variables are ours, since a
   // trigger waits for a variable, and the scripts set the original's flags beside them)
+  "npcs": [
+    // Cyrus, glimpsed once by whoever the western slab sets down (sMapObjectEventB4F_Cyrus: 89, 64 of the same space)
+    { "id": "cyrus", "name": "Cyrus", "npcType": "Cyrus", "x": 32, "y": 30, "facing": "Left", "hiddenBy": "FLAG_HIDE_DISTORTION_WORLD_APPARITIONS", "dialog": [ "......" ] }
+  ],
   "triggers": [
     { "x": 8, "z": 23, "variable": "VAR_DISTORTION_WORLD_B4F_SHADOW_WEST", "value": 0, "script": "ShadowWest" },
     { "x": 41, "z": 22, "depth": 2, "variable": "VAR_DISTORTION_WORLD_B4F_SHADOW_EAST", "value": 0, "script": "ShadowEast" }

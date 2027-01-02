@@ -45,7 +45,7 @@ internal sealed record OpenMountDraw(PokeModel Model, Matrix4x4 Root, PokePose P
 /// as the field is. It shares the <see cref="RenderContext"/> with the grid's and the battle's renderers, so every
 /// uniform it reads it sets each frame; nothing of theirs changes for it.
 /// </summary>
-internal sealed class OpenRenderer
+internal sealed partial class OpenRenderer
 {
     /// <summary>The width the scene is drawn at in an open map, on every preset (decision 5).</summary>
     public const int SceneWidth = 1920;
@@ -198,7 +198,7 @@ internal sealed class OpenRenderer
         if (scene.CaveShare > 0.02f || cave == null) cave = OpenCaves.LookOf(OpenCaves.At(scene.Map, scene.Feet + new Vector3(0, 1f, 0)));
         // A place's own light (plan 33 · GL6: Spikemuth's night, the Darkest Day) over the hour's, before the weather
         // and a season's light after the weather's, as the grid's (plan 46 · CP16; none is the rig itself)
-        var rig = OpenLook.UnderRock(ArtLook.Seasoned(OpenLook.Weathered(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare, cave, scene.Mood, scene.MoodShare);
+        var rig = OpenLook.UnderRock(ArtLook.Seasoned(Aired(OpenLook.InMood(OpenLook.Open(scene.Hour), scene.Mood, scene.MoodShare), scene.Weather), scene.Season), scene.CaveShare, cave, scene.Mood, scene.MoodShare);
         // (a guest's light falls on the land and the sky; people and bodies keep the hour's own)
         var bodyRig = rig;
         if (Guest != null) (bodyRig, rig) = (Guest.BodyLight(rig), Guest.Light(rig));
@@ -233,13 +233,13 @@ internal sealed class OpenRenderer
 
         var fs = context.Shaders;
         fs.SetTime((float)(scene.Time % 3600.0));
-        fs.SetWind(Weathers.Wind(scene.Weather));
+        fs.SetWind(WindNow(scene.Weather));
         fs.SetWalkers(Array.Empty<Vector3>());
         fs.SetUpright(0f, 0f);
         fs.SetGlow(0f, 0f, Vector3.Zero);
         fs.SetFlash(default, 0f);
         fs.SetStageWash(StageLight.None);
-        shaders.SetMotion((float)(scene.Time % 3600.0), Weathers.Wind(scene.Weather), Core.Accessibility.ReduceMotion, scene.Walkers ?? Array.Empty<Vector3>());
+        shaders.SetMotion((float)(scene.Time % 3600.0), WindNow(scene.Weather), Core.Accessibility.ReduceMotion, scene.Walkers ?? Array.Empty<Vector3>());
 
         // The rig on the screen: the player at the capsule's feet, facing its yaw
         var rigModel = scene.Look is { } look ? CharacterModels.TryGet(look, fs) : null;
@@ -931,7 +931,7 @@ internal sealed class OpenRenderer
     private void DrawLife(OpenScene scene, LightRig rig)
     {
         var look = scene.Target - scene.Eye;
-        var air = new OpenAir(scene.Eye, scene.Time, scene.Hour, scene.Weather, scene.CaveShare,
+        var air = new OpenAir(scene.Eye, scene.Time, scene.Hour, InTheAir(scene.Weather), scene.CaveShare,
             OpenSeasonLook.For(scene.Season).Flowers, scene.Season == Core.Season.Winter,
             look.LengthSquared() > 1e-6f ? Vector3.Normalize(look) : default, scene.CaveShare > 0f ? cave?.Motes ?? default : default);
         OpenLife.Pieces(air, (x, z) => ShelterAt(scene.Map, x, z), (x, z) => WaterOver(scene.Map, x, z), lifeLit, lifeDots, lifeGlow, buildings.Chimneys,
@@ -1068,7 +1068,8 @@ internal sealed class OpenRenderer
     {
         // Nothing falls under what roofs it over (a tunnel seen from its mouth) or inside rock: only over the first ground
         // the sky meets
-        OpenWeatherFx.Pieces(scene.Weather, scene.Eye, scene.Time, 1f - scene.CaveShare, pieces, (x, z) => ShelterAt(scene.Map, x, z));
+        OpenWeatherFx.Pieces(scene.Weather, scene.Eye, scene.Time, (1f - scene.CaveShare) * (Guest?.OwnWeather ?? 1f), pieces, (x, z) => ShelterAt(scene.Map, x, z));
+        CalledDown(scene);
         WeatherPieces = pieces.Count;
         if (pieces.Count == 0) return;
         // Lit by the scene's light as it stands: no rain glows at night

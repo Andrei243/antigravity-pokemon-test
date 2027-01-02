@@ -141,6 +141,9 @@ internal sealed class BattleFrame
     /// <summary>A direction of the battle's own space on the land (turned, never bent).</summary>
     public Vector3 Way(Vector3 way) => Vector3.TransformNormal(way, turn);
 
+    /// <summary>A direction of the land in the battle's own space: what <see cref="Way"/> turns to it.</summary>
+    public Vector3 LocalWay(Vector3 way) => Vector3.TransformNormal(way, back);
+
     /// <summary>A body's matrix in the battle's own space (its feet or its middle where it was made to stand) set on the land.</summary>
     public Matrix4x4 Set(Matrix4x4 root)
     {

@@ -43,17 +43,18 @@ internal static class FieldSprites
     public static bool IsGrown(string name) => name.EndsWith(GrownMark, StringComparison.Ordinal);
 
     // What a name carries beside the grown mark where it is drawn as tall as the tallest card holds
-    private const string HighMark = "|high", VastMark = "|vast";
+    private const string HighMark = "|high", VastMark = "|vast", KeeperMark = "|keeper";
 
     /// <summary>The name Giratina is drawn under in the depth of its own world (style guide, "The Distortion World"): far larger than the field draws anything else.</summary>
     public static string VastName(string name) => name + VastMark + GrownMark;
 
     /// <summary>
     /// The name a Pokémon standing on a map is drawn under: a lord at its temple as large as the field's largest, Giratina at the
-    /// bottom of the Distortion World larger than that, everyone else at the region's own scale.
+    /// bottom of the Distortion World larger than that, the guardians of the lakes there as tall as a child, everyone else at the region's own scale.
     /// </summary>
     public static string NameOn(Overworld.Map map, string species, bool grown) =>
         map.IsVoid && map.Name.EndsWith("GiratinaRoom", StringComparison.Ordinal) && species.StartsWith("Giratina", StringComparison.Ordinal) ? VastName(species)
+        : map.IsVoid && Distortion.Keeper(species) != null ? species + KeeperMark + GrownMark
         : Overworld.Summit.Is(map) && Overworld.Summit.IsLord(species) ? LordName(species) : grown ? GrownName(species) : species;
 
     /// <summary>
@@ -67,7 +68,8 @@ internal static class FieldSprites
     {
         if (!IsGrown(name)) return name;
         name = name[..^GrownMark.Length];
-        return name.EndsWith(HighMark, StringComparison.Ordinal) ? name[..^HighMark.Length] : name.EndsWith(VastMark, StringComparison.Ordinal) ? name[..^VastMark.Length] : name;
+        return name.EndsWith(HighMark, StringComparison.Ordinal) ? name[..^HighMark.Length] : name.EndsWith(VastMark, StringComparison.Ordinal) ? name[..^VastMark.Length]
+            : name.EndsWith(KeeperMark, StringComparison.Ordinal) ? name[..^KeeperMark.Length] : name;
     }
 
     /// <summary>
@@ -77,7 +79,7 @@ internal static class FieldSprites
     public static float GrownHeight(float metres) => Math.Clamp(0.85f * metres, 0.35f, 3.5f);
 
     /// <summary>How tall a name stands in the field: <see cref="GrownHeight"/> where it carries the grown mark, else <see cref="FieldHeight"/>.</summary>
-    public static float HeightOf(string name) => name.EndsWith(HighMark + GrownMark, StringComparison.Ordinal) ? 3.7f : name.EndsWith(VastMark + GrownMark, StringComparison.Ordinal) ? 5.7f : IsGrown(name) ? GrownHeight(MetresOf(name)) : FieldHeight(MetresOf(name));
+    public static float HeightOf(string name) => name.EndsWith(HighMark + GrownMark, StringComparison.Ordinal) ? 3.7f : name.EndsWith(VastMark + GrownMark, StringComparison.Ordinal) ? 5.7f : name.EndsWith(KeeperMark + GrownMark, StringComparison.Ordinal) ? 1.3f : IsGrown(name) ? GrownHeight(MetresOf(name)) : FieldHeight(MetresOf(name));
 
     /// <summary>Raise when the field's baking changes, so cached field sprites are baked again.</summary>
     public const int BakeVersion = 1;

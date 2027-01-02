@@ -26316,10 +26316,14 @@ way 0
   * endscene
   * wildbattle Giratina 47 Won
   * scene distortion_world_giratina_room.Giratina gone quiet
+  * camera Pan 15 11
+  * cry Giratina-Origin
+  * camera Release
   * camera Pan 15 19
   * emote Cynthia Exclaim
   * emote player Exclaim
   * camera Release
+  * effect Burst 15 13
   * sound warp
   * endscene
   = VAR_DISTORTION_WORLD_PROGRESS 0 -> 14

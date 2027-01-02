@@ -4,8 +4,29 @@
 # down (VAR_DISTORTION_WORLD_CYRUS_APPEARANCE), without a word.
 #
 # Stood in for until plan 09 · L14: a shadow's passing is a shadow sweeping over the stone (plan 09 · L11's effect),
-# Giratina's cry and a shake of the picture. Cyrus's wordless
-# appearance, which hangs on which slab the player rides, is left out with the slabs' own movement (plan 01 · M8).
+# Giratina's cry and a shake of the picture.
+
+
+# Cyrus, a long way off over the nothing, turns from whoever the western slab sets down and walks on without a word, once
+# (the original's DistWorldElevatorPlatform_CyrusB4FStartAnimation: a step east and four north).
+script OnEnter
+  if var VAR_DISTORTION_WORLD_CYRUS_APPEARANCE != 0 end
+  if var VAR_DISTORTION_WORLD_PROGRESS != 6 end
+  if var PLAYER_X != 22 end
+  if var PLAYER_Y != 28 end
+  scene "Cyrus across the gap"
+  setvar VAR_DISTORTION_WORLD_CYRUS_APPEARANCE 1
+  show cyrus
+  face player right
+  camera pan 27 28 1.0
+  emote player exclaim 0.6
+  wait 0.9
+  walk cyrus right 1
+  walk cyrus up 4
+  hide cyrus
+  camera release 0.7
+  endscene
+  end
 
 
 script ShadowWest

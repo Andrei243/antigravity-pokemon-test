@@ -243,7 +243,9 @@ public partial class GameEngine
             OwnLevel = party == flow.Party ? LeadLevel() : party.Members.FirstOrDefault(p => !p.IsFainted)?.Level ?? 0
         };
         // Where it stood on an open map, for its picture alone (plan 50 · IP2)
-        var stood = MeetingOnTheLand(openWildStood, shown: kind == BattleKind.Normal && wilds.Count == 1 && !sos && raid == null && beside == null && totem == null ? wildPkmn : null, own: party);
+        var stood = kind != BattleKind.Normal || raid is { IsTera: false } ? landMeeting = null
+            : MeetingOnTheLand(raid != null ? BattleFormat.Raid : horde != null ? BattleFormat.Horde : second != null ? BattleFormat.Double : sos ? BattleFormat.Sos : BattleFormat.Single,
+                wilds, party, beside, raid: raid);
         openWildStood = null;
         StartTransition(GameState.Battle, () =>
         {
@@ -701,7 +703,9 @@ public partial class GameEngine
         }
         // Where the trainer stands on an open map, for the battle's picture alone (plan 50 · IP2)
         var person = OpenPersonOf(trainerNpc);
-        var stood = MeetingOnTheLand(person?.Pos, person, asked == BattleFormat.Single && partner == null && !inTheAir && !trainer.AtAStarBase ? trainer.Party.Members.FirstOrDefault(p => !p.IsFainted) : null, side);
+        var stood = person == null || inTheAir || trainer.AtAStarBase ? landMeeting = null
+            : MeetingOnTheLand(asked, trainers.Count > 1 ? trainers.Select(t => t.Party.Members.FirstOrDefault(p => !p.IsFainted)).OfType<Pokemon>().ToList() : trainer.Party.Members.Where(p => !p.IsFainted).ToList(),
+                side, partner, person, secondNpc == null ? null : OpenPersonOf(secondNpc), trainers.Count);
         StartTransition(GameState.Battle, () =>
         {
             AwaitModels(shown);

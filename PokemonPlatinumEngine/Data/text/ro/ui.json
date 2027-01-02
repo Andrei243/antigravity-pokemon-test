@@ -955,7 +955,8 @@
       "Waves": "Valuri",
       "Cave": "Peșteră",
       "Underwater": "Sub mare",
-      "Giant": "Ultima tură a unui uriaș"
+      "Giant": "Ultima tură a unui uriaș",
+      "Void": "Lumea Distorsionată"
     }
   },
   "gallery": {
@@ -7025,7 +7026,8 @@
       "Waves": "Se sparg valurile",
       "Cave": "Peștera răsună încet",
       "Underwater": "Marea murmură",
-      "Giant": "Bate inima unui uriaș"
+      "Giant": "Bate inima unui uriaș",
+      "Void": "Răsună golul"
     },
     "family": {
       "move": "Se folosește {move}",

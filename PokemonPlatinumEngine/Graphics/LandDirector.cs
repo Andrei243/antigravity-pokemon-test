@@ -25,7 +25,11 @@ internal enum LandSubject
 /// <summary>A frame of a battle on the land as its director is told of it: who stands there and how big, and whether the player is choosing.</summary>
 /// <param name="Actor">The bodies that really move, whose way the camera goes with (plan 50 · IP4); null for none.</param>
 /// <param name="OwnTall">How tall the two are drawn, giant or not, for the menu's shot.</param>
-internal readonly record struct LandMoment(BattleAnimator Anim, FxPlaces Places, float OwnTall, float FoeTall, bool Choosing, bool HasTrainer, float Seconds, BattleActor? Actor = null);
+internal readonly record struct LandMoment(BattleAnimator Anim, FxPlaces Places, float OwnTall, float FoeTall, bool Choosing, bool HasTrainer, float Seconds, BattleActor? Actor = null)
+{
+    /// <summary>Everybody of a battle of several (plan 50 · IP12); null for one against one.</summary>
+    public LandCrowd? Crowd { get; init; }
+}
 
 /// <summary>
 /// The camera of a battle on the land (plan 50 · IP3; style guide, "A battle on the land"). <b>What</b> is filmed, and when,
@@ -35,8 +39,11 @@ internal readonly record struct LandMoment(BattleAnimator Anim, FxPlaces Places,
 /// nobody before them is taken (<see cref="BattleShots.First"/>); where none has, the menu's. The camera keeps to one side
 /// of the line wherever it can, so nobody changes hands from one shot to the next. GPU-free: a function of what it is told.
 /// </summary>
-internal sealed class LandDirector(BattlePlace place, OpenGround ground)
+internal sealed partial class LandDirector(BattlePlace whole, OpenGround ground)
 {
+    // The line that is filmed: the battle's, or of several the one between the two a shot is of (plan 50 · IP12)
+    private BattlePlace place = whole;
+
     /// <summary>How tall a person stands for a shot's sake, and how far out from their middle, metres.</summary>
     public const double PersonTall = 1.65, PersonWide = 0.3;
 
@@ -70,7 +77,7 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
 
     private bool begun, chosen;
     private EffectCue? lastCue, shotCue;
-    private (ShotKind Kind, LandSubject Subject, float Tall, float Other)? shotOf;
+    private (ShotKind Kind, LandSubject Subject, float Tall, float Other, (int, int) Two)? shotOf;
     private BattleShot shotKept;
     private (float Own, float Foe, double Yaw, double Pitch)? menuOf;
     private BattleShot menuKept;
@@ -83,18 +90,19 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
     }
 
     /// <summary>The menu's shot for two heights, not turned.</summary>
-    public BattleShot Menu(float own, float foe) => BattleShots.MenuAt(place, ground, own, foe);
+    public BattleShot Menu(float own, float foe) => BattleShots.MenuAt(whole, ground, own, foe);
 
     private BattleShot MenuNow(float own, float foe)
     {
         var key = (own, foe, Yaw, Pitch);
-        if (menuOf != key) (menuOf, menuKept) = (key, BattleShots.MenuAt(place, ground, own, foe, Yaw, Pitch));
+        if (menuOf != key) (menuOf, menuKept) = (key, BattleShots.MenuAt(whole, ground, own, foe, Yaw, Pitch));
         return menuKept;
     }
 
     /// <summary>A frame of the camera.</summary>
-    public BattleShot Update(in LandMoment m)
+    public BattleShot Update(in LandMoment given)
     {
+        var m = given;
         if (m.Choosing) chosen = true;
         else if (Yaw != 0 || Pitch != 0)
         {
@@ -102,13 +110,16 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
             (Yaw, Pitch) = Math.Abs(Yaw) + Math.Abs(Pitch) < 0.01 ? (0, 0) : (Yaw * left, Pitch * left);
         }
         var (kind, subject, cue) = What(m.Anim, m.Places, m.Choosing, m.HasTrainer, chosen);
+        // (of several it is the two a shot is of who are filmed, along their own line)
+        (int Own, int Foe) two = default;
+        if (m.Crowd is { } crowd) m = Between(crowd, two = WhoOf(m.Anim, crowd, subject, cue), m);
         // A body on its way has the camera with it, but for a critical hit's own shot; the punch the stage gives its signature
         // moves would cut it off just as it arrives (plan 50 · IP4)
         if (!m.Choosing && kind is not (ShotKind.Critical or ShotKind.Faint or ShotKind.SendOut) && m.Actor?.Staged(m.Anim.Time) is { } act)
         {
             if (WithTheAct(act, m) is { } goes)
             {
-                (shotOf, shotCue) = (null, null);
+                (shotOf, shotCue, lastTwo) = (null, null, two);
                 Current = Wanted = goes;
                 (begun, Kind, Subject, lastCue) = (true, FromTheSide(act) ? ShotKind.Wide : ShotKind.Chase, LandSubject.Act, cue);
                 return Current;
@@ -116,16 +127,17 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
             // Whoever stands its ground is seen setting itself before anything leaves it
             if (cue == null && m.Anim.Time < act.Blow) (kind, subject) = (ShotKind.Attacker, act.Side == BattleSide.Player ? LandSubject.Own : LandSubject.Foe);
         }
-        var shot = MenuNow(m.OwnTall, m.FoeTall);
+        var shot = MenuHere(m);
         if (subject != LandSubject.Menu)
         {
             var side = subject is LandSubject.Own or LandSubject.Winners ? BattleSide.Player : BattleSide.Enemy;
-            var key = (kind, subject, m.Places.Height(side, 0), m.Places.Height(side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player, 0));
+            var key = (kind, subject, TallFor(side, m), TallFor(side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player, m), two);
             if (shotOf != key || !ReferenceEquals(shotCue, cue))
             {
                 (shotOf, shotCue) = (key, cue);
                 Asked++;
-                if (BattleShots.First(ground, place.Height, place.Houses, Ways(kind, subject, m.Places), Others(subject, m)) is { } found) shotKept = found;
+                if (subject is LandSubject.Own or LandSubject.Foe && GiantOn(side) is { } giant) shotKept = OfAGiant(side, giant, kind);
+                else if (BattleShots.First(ground, place.Height, place.Houses, Ways(kind, subject, m.Places), Others(subject, m)) is { } found) shotKept = found;
                 else
                 {
                     NoRoom++;
@@ -138,11 +150,14 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
 
         bool cut = !begun || kind != Kind && kind is (ShotKind.Critical or ShotKind.Punch)
             || cue != null && ReferenceEquals(cue, lastCue) && subject != Subject
+            || two != lastTwo && subject != LandSubject.Menu
             || (Wanted.Eye - shot.Eye).Length > 1e-6 && CutsTo(shot, m, kind is ShotKind.Attacker or ShotKind.Push && kind != Kind ? MostToAnAttacker : MostMove);
         Current = cut ? shot : Eased(Current, shot, 1 - Math.Exp(-Math.Max(0, m.Seconds) / BattleCamera.Smoothing));
-        (begun, Kind, Subject, Wanted, lastCue) = (true, kind, subject, shot, cue);
+        (begun, Kind, Subject, Wanted, lastCue, lastTwo) = (true, kind, subject, shot, cue, two);
         return Current;
     }
+
+    private (int Own, int Foe) lastTwo;
 
     /// <summary>The camera put somewhere at once (the end of the way in): it goes on from there.</summary>
     public void Put(BattleShot shot)
@@ -174,6 +189,8 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
     {
         if (act.Stage is { Rooted: true } || act.Stage is not { Across: true } && (act.Way is ActWay.Shoot or ActWay.Throw or ActWay.Self || act.Way == ActWay.Call && act.Call == CalledUp.Burst)) return null;
         if (m.Anim.Time > act.LastBlow + act.Holds + 0.75f) return null;
+        // (with a giant there, the shot that holds them both: one beside a runner would look at its toes, plan 50 · IP11)
+        if (AnyGiant) return UnderAGiant(act, m) ?? MenuHere(m);
         if (with is not { } on || !ReferenceEquals(on.Act, act)) with = on = Settle(act, m);
         if (on.Side == 0) return null;
         return FromTheSide(act) ? on.Wide : Beside(act, m, m.Anim.Time, on.Side).Shot;
@@ -188,7 +205,7 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
         if (FromTheSide(act))
         {
             // (from the side that has room, as the finder said)
-            var wide = BattleShots.SideAt(place, ground, m.OwnTall, m.FoeTall);
+            var wide = BattleShots.SideAt(whole, ground, m.OwnTall, m.FoeTall);
             return (act, 1, wide);
         }
         int best = 0;
@@ -196,7 +213,13 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
         foreach (int side in new[] { place.CameraSide, -place.CameraSide })
         {
             double least = 1;
-            for (int i = 0; i <= 4; i++) least = Math.Min(least, Beside(act, m, act.Start + (act.Blow - act.Start) * i / 4f, side).Clear);
+            for (int i = 0; i <= 4; i++)
+            {
+                var (from, clear) = Beside(act, m, act.Start + (act.Blow - act.Start) * i / 4f, side);
+                // (of several, somebody who only stands there is not to stand before it)
+                if (m.Crowd is { } crowd && Crowded(crowd, m).Any(b => b.Who is not (LandSubject.Own or LandSubject.Foe) && BattleShots.PastSomebody(from.Eye, from.Target, b.Body) < 0.35)) clear = Math.Min(clear, 0.7);
+                least = Math.Min(least, clear);
+            }
             if (least >= BattleShots.RoomEnough) return (act, side, default);
             if (least > most) (best, most) = (side, least);
         }
@@ -264,6 +287,12 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
             case ShotKind.Follow or ShotKind.MaxMove when cue != null:
                 // (what flies is left to cross the land: from its user, then on whom it lands)
                 return cue.ShownAge < BattleCamera.CutTime ? (ShotKind.Attacker, Of(cue.FromSide), cue) : (ShotKind.Target, Of(cue.ToSide), cue);
+            // (its trainer's call first: who calls is seen, and then what grows)
+            case ShotKind.Giant when cue is { Kind: CueKind.Dynamax } && cue.Lead > 0f && cue.Age < cue.Lead + BattleAnimator.DynamaxGrowStart && (cue.ToSide == BattleSide.Player || hasTrainer):
+                return (ShotKind.Trainer, cue.ToSide == BattleSide.Player ? LandSubject.Player : LandSubject.Trainer, null);
+            // (fallen in, it is a speck where a giant stood: the menu's shot has it)
+            case ShotKind.Giant when cue is { Kind: CueKind.DynamaxEnd } && cue.Age > BattleAnimator.DynamaxShrunk - 0.15f:
+                return (ShotKind.Overview, LandSubject.Menu, null);
             case ShotKind.Giant when cue != null:
                 return (kind, Of(cue.ToSide), cue);
             case ShotKind.Throw:
@@ -275,14 +304,15 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
             case ShotKind.Trainer when hasTrainer:
                 return (kind, LandSubject.Trainer, null);
             case ShotKind.SendOut:
-                bool foes = anim[BattleSide.Enemy, 0].SendOutAge is >= 0f and < BattleAnimator.SendOutTime - 0.1f;
+                bool foes = SlotOf(anim, BattleSide.Enemy, v => v.SendOutAge is >= 0f and < BattleAnimator.SendOutTime - 0.1f) >= 0;
                 if (foes) return (kind, LandSubject.Foe, null);
                 return chosen ? (kind, LandSubject.Own, null) : (ShotKind.Overview, LandSubject.Menu, null);
             case ShotKind.Faint:
-                bool own = anim[BattleSide.Player, 0] is { FaintAge: >= 0f, FaintDelay: <= 0f };
+                bool own = SlotOf(anim, BattleSide.Player, v => v is { FaintAge: >= 0f, FaintDelay: <= 0f }) >= 0;
                 return (kind, own ? LandSubject.Own : LandSubject.Foe, null);
         }
         if (choosing) return (ShotKind.Overview, LandSubject.Menu, null);
+        if (Changing(anim) is { } changes) return changes;
         // The battle over, as its lines are read
         if (anim.ClosingAge >= 0f)
             switch (anim.Closing!.Value.Kind)
@@ -320,13 +350,15 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
         double times = kind switch { ShotKind.Critical or ShotKind.Punch => 2.1, ShotKind.SendOut or ShotKind.Faint or ShotKind.Giant => 3.4, ShotKind.Self => 2.8, _ => 3.0 };
         double Tall(BattleSide side) => places.Height(side, 0);
         double Wide(BattleSide side) => places.HalfWidth(side, 0);
+        // (whoever throws the ball is in the picture with it, and not their legs alone: plan 50 · IP12)
+        double WithWhoThrows(double frame) => kind == ShotKind.SendOut ? Math.Max(frame, PersonTall * 2.15) : frame;
         switch (subject)
         {
             case LandSubject.Foe:
-                return FoeWays.Select(a => BattleShots.Close(foe, Tall(BattleSide.Enemy), back, Aside, a, FrameOf(Tall(BattleSide.Enemy), Wide(BattleSide.Enemy), times), LiftOf(Tall(BattleSide.Enemy))));
+                return FoeWays.Select(a => BattleShots.Close(foe, Tall(BattleSide.Enemy), back, Aside, a, WithWhoThrows(FrameOf(Tall(BattleSide.Enemy), Wide(BattleSide.Enemy), times)), LiftOf(Tall(BattleSide.Enemy))));
             case LandSubject.Own:
                 bool behind = kind is ShotKind.Attacker or ShotKind.Push or ShotKind.SendOut;
-                return (behind ? OwnBehind : OwnBefore).Select(a => BattleShots.Close(own, Tall(BattleSide.Player), way, Aside, a, FrameOf(Tall(BattleSide.Player), Wide(BattleSide.Player), times), LiftOf(Tall(BattleSide.Player))));
+                return (behind ? OwnBehind : OwnBefore).Select(a => BattleShots.Close(own, Tall(BattleSide.Player), way, Aside, a, WithWhoThrows(FrameOf(Tall(BattleSide.Player), Wide(BattleSide.Player), times)), LiftOf(Tall(BattleSide.Player))));
             case LandSubject.Trainer:
                 return PersonBefore.Select(a => BattleShots.Close(On(place.FoeTrainer, place), PersonTall, back, Aside, a, PersonTall * 1.6, 0.08, 0.66));
             case LandSubject.Player:
@@ -349,9 +381,11 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
     }
 
     /// <summary>Everybody who stands there, and who they are to a shot.</summary>
-    private IEnumerable<(LandSubject Who, BattleBody Body)> Bodies(LandMoment m)
+    private IEnumerable<(LandSubject Who, BattleBody Body)> Bodies(LandMoment m) => m.Crowd is { } crowd ? Crowded(crowd, m) : BodiesOfTwo(m);
+
+    private IEnumerable<(LandSubject Who, BattleBody Body)> BodiesOfTwo(LandMoment m)
     {
-        BattleBody Of(BattleSide side, OpenVec at) => new(On(at, place), m.Places.Height(side, 0), m.Places.HalfWidth(side, 0));
+        BattleBody Of(BattleSide side, OpenVec at) => GiantBody(side) ?? new(On(at, place), m.Places.Height(side, 0), m.Places.HalfWidth(side, 0));
         if (m.Anim[BattleSide.Player, 0].Present) yield return (LandSubject.Own, Of(BattleSide.Player, place.Own));
         if (m.Anim[BattleSide.Enemy, 0].Present) yield return (LandSubject.Foe, Of(BattleSide.Enemy, place.Foe));
         yield return (LandSubject.Player, new BattleBody(On(place.Trainer, place), PersonTall, PersonWide));

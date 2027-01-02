@@ -26,6 +26,38 @@ public sealed record BattleAsk(OpenPos Player, OpenPos Foe, double OwnMetres, do
     /// <summary>Metres more on the line's length and half as much on its width, for a battle that wants room (a giant's, a double's; plan 50 · IP11, IP12).</summary>
     public double MoreRoom { get; init; }
 
+    /// <summary>
+    /// Whether the player's Pokémon and the foe may Dynamax there (a band in the bag, a trainer's; plan 50 · IP11): a line with room
+    /// behind them for a giant is preferred, as the sun is, and never asked for, since a giant is as tall as there is room for.
+    /// </summary>
+    public bool OwnMayGrow { get; init; }
+    public bool FoeMayGrow { get; init; }
+
+    /// <summary>
+    /// How tall everybody is who stands on a side, where more than one does on either (plan 50 · IP12: a double, a horde, a raid): null
+    /// for one against one, which is asked to the bit as it always was. They stand as <see cref="BattleRows"/> has them, and
+    /// <see cref="OwnMetres"/> and <see cref="FoeMetres"/> are the tallest of each.
+    /// </summary>
+    public IReadOnlyList<double>? OwnRow { get; init; }
+    public IReadOnlyList<double>? FoeRow { get; init; }
+
+    /// <summary>Whether the first of the foes stands where it was met and the others are places for whoever answers its call.</summary>
+    public bool FoeCalls { get; init; }
+
+    /// <summary>Whether somebody stands beside the player and beside the foe's trainer.</summary>
+    public bool OwnHasPartner { get; init; }
+    public bool FoeHasSecond { get; init; }
+
+    /// <summary>Whether more than one stands on a side.</summary>
+    public bool Many => OwnRow != null || FoeRow != null;
+
+    /// <summary>The rows, one of one where a side has only one.</summary>
+    internal IReadOnlyList<double> Owns => OwnRow ?? new[] { OwnMetres };
+    internal IReadOnlyList<double> Foes => FoeRow ?? new[] { FoeMetres };
+
+    /// <summary>How far out from the line the two rows reach, metres.</summary>
+    internal double Reach => Math.Max(BattleRows.Reach(Owns, true), BattleRows.Reach(Foes, false, FoeCalls));
+
     /// <summary>How tall a Pokémon is drawn in a battle on the land (decision 2): its own height between 0.6 m and 5 m.</summary>
     public static double InField(double metres) => Math.Clamp(metres, 0.6, 5.0);
 
@@ -33,7 +65,9 @@ public sealed record BattleAsk(OpenPos Player, OpenPos Foe, double OwnMetres, do
     public double Length => Math.Clamp(4.7 + 1.15 * (InField(OwnMetres) + InField(FoeMetres)), 6.0, 13.0) + MoreRoom;
 
     /// <summary>Half the width that must be clear either side of the line, metres.</summary>
-    public double HalfWidth => Math.Clamp(0.9 + 0.3 * Math.Max(InField(OwnMetres), InField(FoeMetres)), 1.2, 2.4) + MoreRoom / 2;
+    public double HalfWidth => Many ? Math.Max(Alone, Reach + 0.3) : Alone;
+
+    private double Alone => Math.Clamp(0.9 + 0.3 * Math.Max(InField(OwnMetres), InField(FoeMetres)), 1.2, 2.4) + MoreRoom / 2;
 }
 
 /// <summary>
@@ -80,6 +114,38 @@ public sealed class BattlePlace
     public required OpenVec Trainer { get; init; }
     public required OpenVec FoeTrainer { get; init; }
 
+    /// <summary>
+    /// Everybody's feet on each side, in the order of the battle's places (plan 50 · IP12): <see cref="Own"/> and <see cref="Foe"/> alone
+    /// for one against one; of several those two are the middles of their rows, where nobody need stand.
+    /// </summary>
+    public IReadOnlyList<OpenVec> Owns { get; init; } = Array.Empty<OpenVec>();
+    public IReadOnlyList<OpenVec> Foes { get; init; } = Array.Empty<OpenVec>();
+
+    /// <summary>How tall each of them was asked for, as they are drawn, metres.</summary>
+    public IReadOnlyList<double> OwnTalls { get; init; } = Array.Empty<double>();
+    public IReadOnlyList<double> FoeTalls { get; init; } = Array.Empty<double>();
+
+    /// <summary>Whether more than one stands on a side.</summary>
+    public bool Many => Owns.Count > 1 || Foes.Count > 1;
+
+    /// <summary>Where whoever battles beside the player stands, and the second of two trainers on the other side.</summary>
+    public OpenVec Partner { get; init; }
+    public OpenVec FoeSecond { get; init; }
+
+    /// <summary>
+    /// The line between two of them as if they alone fought there (plan 50 · IP12): a move goes from one to another along their
+    /// own way, and everything a battle of two has of the land is had of this one.
+    /// </summary>
+    public BattlePlace Between(OpenVec own, OpenVec foe, OpenVec trainer, OpenVec foeTrainer)
+    {
+        double dx = foe.X - own.X, dz = foe.Z - own.Z, far = Math.Max(1e-6, Math.Sqrt(dx * dx + dz * dz));
+        return new BattlePlace(sheet)
+        {
+            Own = own, Foe = foe, Trainer = trainer, FoeTrainer = foeTrainer, Way = new OpenVec(dx / far, 0, dz / far), Length = far, HalfWidth = HalfWidth,
+            Afloat = Afloat, CameraSide = CameraSide, RoomRight = RoomRight, RoomLeft = RoomLeft, Slid = Slid, Turned = Turned, Rise = (foe.Y - own.Y) / far, Sunlit = Sunlit, Cost = Cost
+        };
+    }
+
     /// <summary>The way from the player's Pokémon to the foe on the ground, a unit long.</summary>
     public required OpenVec Way { get; init; }
 
@@ -113,6 +179,9 @@ public sealed class BattlePlace
 
     /// <summary>The buildings near, which a camera keeps further off than a wall (<see cref="BattleShots.OffAHouse"/>).</summary>
     public IReadOnlyList<OpenBox> Houses => sheet.Houses;
+
+    /// <summary>What stands near with its box, which a giant and the camera on it keep out of (plan 50 · IP11).</summary>
+    internal BattleThings.Nearby Things => sheet.Things;
 
     /// <summary>The line's way as a yaw.</summary>
     public int Yaw => OpenTriangles.YawOf(Way.X, Way.Z);
@@ -188,7 +257,7 @@ public static class BattleGround
 
     // What a line costs: a metre slid, half a turn turned, a slope of one in one along and across, a metre of hump, the shade, the camera on its other side, one side alone
     private const double SlideCost = 0.12, TurnCost = 0.35;
-    internal const double RiseCost = 0.9, AcrossCost = 0.7, BumpCost = 0.25, ShadeCost = 0.6, OtherSideCost = 0.05, OneSideCost = 0.1;
+    internal const double RiseCost = 0.9, AcrossCost = 0.7, BumpCost = 0.25, ShadeCost = 0.6, OtherSideCost = 0.05, OneSideCost = 0.1, GiantCost = 1.1;
 
     // The turns' sines and cosines, a sixteenth of a turn each
     private static readonly (double Sin, double Cos)[] turns = MakeTurns();
@@ -236,7 +305,7 @@ public static class BattleGround
         (dx, dz) = apart > 0.05 ? (dx / apart, dz / apart) : (0, 1);
 
         var line = new BattleLine(map, ask, sheet, afloat, search);
-        double reach = ask.Length / 2 + 3.5;
+        double reach = Math.Max(ask.Length / 2 + 3.5, ask.Many ? ask.HalfWidth + 2 : 0);
         BattlePlace? best = null;
         var furthest = BattleFault.NoGround;
         for (int ring = 0; ring * RingStep <= MostSlide + 1e-9; ring++)
@@ -315,10 +384,41 @@ internal sealed class BattleLine(OpenMap map, BattleAsk ask, BattleSheet sheet, 
             return sheet.At(tx, tz) is { } y ? new OpenVec(tx, y, tz) : null;
         }
         double behind = 0.2 + 0.35 * own, beyond = 0.6 + 0.35 * foe;
-        var left = Beside(a, -behind, own, -1);
-        var right = Beside(a, -behind, own, 1);
+        // (of several each where they stand; a trainer at the outer end of the row, and the foe's behind theirs)
+        var (owns, foes) = ask.Many ? (Row(a, ask.Owns, true, false, -1), Row(b, ask.Foes, false, ask.FoeCalls, 1)) : (null, null);
+        if (ask.Many && (owns == null || foes == null)) return BattleFault.NotClear;
+        OpenVec[]? Row(OpenVec middle, IReadOnlyList<double> metres, bool player, bool calls, int away)
+        {
+            var row = BattleRows.Of(metres, player, calls);
+            var at = new OpenVec[row.Count];
+            for (int i = 0; i < at.Length; i++)
+            {
+                double px = middle.X + sx * row[i].Right + dx * row[i].Back * away, pz = middle.Z + sz * row[i].Right + dz * row[i].Back * away;
+                if (sheet.At(px, pz) is not { } y) return null;
+                at[i] = new OpenVec(px, y, pz);
+            }
+            return at;
+        }
+        OpenVec? AtTheEnd(OpenVec middle, double back, double out_, int side)
+        {
+            double tx = middle.X + dx * back + sx * side * out_, tz = middle.Z + dz * back + sz * side * out_;
+            return sheet.At(tx, tz) is { } y ? new OpenVec(tx, y, tz) : null;
+        }
+        double end = ask.OwnRow != null ? BattleRows.Reach(ask.Owns, true) + 0.75 : 0;
+        var left = ask.OwnRow != null ? AtTheEnd(a, -0.9, end, -1) : Beside(a, -behind, own, -1);
+        var right = ask.OwnRow != null ? AtTheEnd(a, -0.9, end, 1) : Beside(a, -behind, own, 1);
         if (left == null && right == null) return BattleFault.NoTrainerSpot;
         var theirs = Beside(b, beyond, foe, 1) ?? Beside(b, beyond, foe, -1);
+        OpenVec? second = null;
+        if (ask.FoeRow != null && ask.FoeHasTrainer)
+        {
+            // (behind the row, each of two behind their own, or between the two Pokémon of one)
+            double back = 0.9 + 0.35 * foe;
+            theirs = AtTheEnd(b, back, ask.FoeHasSecond ? Math.Abs(BattleRows.Of(ask.Foes, false)[0].Right) : 0, 1);
+            second = ask.FoeHasSecond ? AtTheEnd(b, back, Math.Abs(BattleRows.Of(ask.Foes, false)[^1].Right), -1) : null;
+            if (ask.FoeHasSecond && second == null) return BattleFault.NoTrainerSpot;
+        }
+        if (ask.OwnHasPartner && (left == null || right == null)) return BattleFault.NoTrainerSpot;
         if (theirs == null && ask.FoeHasTrainer) return BattleFault.NoTrainerSpot;
 
         double rise = (b.Y - a.Y) / length, tilt = 0, bump = 0;
@@ -351,15 +451,15 @@ internal sealed class BattleLine(OpenMap map, BattleAsk ask, BattleSheet sheet, 
         foreach (int side in new[] { 1, -1 })
         {
             if ((side == 1 ? left : right) == null) continue;
-            if (!Sees(BattleShots.Menu(a, b, own, foe, side), BattleShots.MenuPivot(a, b, own))) continue;
+            if (!Sees(ask.Many ? BattleShots.MenuOfMany(a, b, owns!, foes!, ask.Owns, ask.Foes, side) : BattleShots.Menu(a, b, own, foe, side), BattleShots.MenuPivot(a, b, own))) continue;
             camera = side;
             break;
         }
         if (camera == 0) return BattleFault.NoCamera;
         bool Side(int side)
         {
-            var shot = BattleShots.Side(a, b, own, foe, side);
-            return Sees(shot, shot.Target);
+            var shot = ask.Many ? BattleShots.SideOfMany(a, b, owns!, foes!, ask.Owns, ask.Foes, side) : BattleShots.Side(a, b, own, foe, side);
+            return Sees(shot, ask.Many ? (a + b) * 0.5 + new OpenVec(0, 1, 0) : shot.Target);
         }
         bool roomRight = Side(1), roomLeft = Side(-1);
         if (!roomRight && !roomLeft) return BattleFault.NoCamera;
@@ -370,13 +470,32 @@ internal sealed class BattleLine(OpenMap map, BattleAsk ask, BattleSheet sheet, 
         bool sunlit = Sunny(a) && Sunny(middle) && Sunny(b);
         if (!sunlit) cost += BattleGround.ShadeCost;
         if (best != null && cost >= best.Cost) return BattleFault.None;
+        foreach (bool mine in stackalloc[] { true, false })
+            if (mine ? ask.OwnMayGrow : ask.FoeMayGrow) cost += BattleGround.GiantCost * (1 - RoomBehind(mine ? a : b, mine ? -1 : 1, dx, dz));
+        if (best != null && cost >= best.Cost) return BattleFault.None;
         best = new BattlePlace(sheet)
         {
             Own = a, Foe = b, Trainer = (camera > 0 ? left : right)!.Value, FoeTrainer = theirs ?? b, Way = new OpenVec(dx, 0, dz),
             Length = length, HalfWidth = wide, Afloat = afloat, CameraSide = camera, RoomRight = roomRight, RoomLeft = roomLeft,
-            Slid = slid, Turned = turned, Rise = rise, Sunlit = sunlit, Cost = cost
+            Slid = slid, Turned = turned, Rise = rise, Sunlit = sunlit, Cost = cost,
+            Owns = owns ?? new[] { a }, Foes = foes ?? new[] { b }, OwnTalls = ask.Owns.Select(BattleAsk.InField).ToArray(), FoeTalls = ask.Foes.Select(BattleAsk.InField).ToArray(),
+            Partner = (camera > 0 ? right : left) ?? a, FoeSecond = second ?? theirs ?? b
         };
         return BattleFault.None;
+    }
+
+    // How much of the ground a giant would stand on behind a place is clear and no cliff's, 0 to 1
+    private double RoomBehind(OpenVec at, int way, double dx, double dz)
+    {
+        int clear = 0, asked = 0;
+        for (double s = 4; s <= 15; s += 2.75)
+            foreach (double off in stackalloc[] { -4.5, 0, 4.5 })
+            {
+                asked++;
+                double x = at.X + dx * s * way - dz * off, z = at.Z + dz * s * way + dx * off, y = Land(x, z);
+                if (Math.Abs(y - at.Y) < 3.4 && (sheet.Things.StandingAt(x, y, z) is not { } thing || thing.Y1 - y < 1.5) && map.Ground.Underside(x, z, y + 1, y + 12) == null) clear++;
+            }
+        return clear / (double)asked;
     }
 
     private OpenVec On(double x, double z) => new(x, sheet.At(x, z) ?? 0, z);
@@ -434,7 +553,7 @@ internal sealed class BattleSheet
     private readonly List<(int I, int K)> edge = new();
 
     // How far the grid reaches either side of the player: the slide, half the longest line, what is behind it and the two's own distance
-    private double Half => BattleGround.MostSlide + ask.Length / 2 + 5;
+    private double Half => BattleGround.MostSlide + ask.Length / 2 + 5 + (ask.Many ? 3 : 0);
 
     public BattleSheet(OpenMap map, BattleAsk ask, bool afloat, BattleSearch search)
     {

@@ -15628,7 +15628,10 @@ The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": 
 
 - **The rules never hear of it.** The battle's ground is the cover under the player's own feet where the two met, wherever the picture has them slide to; the player's body stays there, is saved there and is found there afterwards.
 - **One place to a battle.** The finder is asked once, as the battle is first drawn, for the two that stand there then. A larger Pokémon sent in later moves the camera, never the line.
-- **Which battles**: a single battle in turns with a wild Pokémon that was seen on the map or with a trainer who stands on it, nobody beside the player. Doubles, hordes, calls for help, a partner, raids, a script's own wild battle, one on a rod, a sky battle and a star base's boss keep their stage until IP11 and IP12.
+- **Which battles** (IP2, IP12): every battle in turns met in an open map: singles, doubles, two trainers, a partner beside the player, hordes, calls for help, triples, a script's own wild battles (legendaries, staged ones, Titans) and a Tera crystal's raid. What keeps its stage: a Pokémon on a rod, a Max den's raid (the plan's design has the dens keep theirs), a sky battle, a star base's boss, a rotation battle and a Battle Royal.
+- **Where a script's wild Pokémon is met** (IP12): where one of its species stands on the map within 22 m, at the size it has there, and otherwise four steps before the player. The one on the map is not drawn a second time.
+- **Several on a side wait for one another** (IP12): a move's wait goes by the line between its user and its first target, and is never shorter than what is left of the blow before it. Nothing of who is hit, or when by the rules, hears of it.
+- **Onlookers** (IP12) are moved in the picture alone. The map's people and wild Pokémon stand where they stood, and the field goes on from there.
 - **A battle fought again** after a loss stands where the first did; one suspended and taken up again, one watched and one between friends are on their stage.
 - **The very large** (the user's word, 2026-12-27): the camera goes further back for them; nobody is drawn smaller for it, and 5 m stays the most.
 - **The ways in and out take the time they always took** (IP3): the transition is the game's own to the frame, its middle where it was, and only the curtain isn't drawn. What the picture shows meanwhile (who walks where, a Pokémon called back) happens nowhere but there.
@@ -15640,6 +15643,8 @@ The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": 
 - **Who comes home late** (a quick reader's foe sets off while its attacker is still before it) is waited for, 0.9 s at the most.
 - **A miss** still goes all the way: the runner strikes the air before a foe that steps aside. Stopped by a protection it goes there too, and nobody gives way.
 - **Marks on the land** are the picture's: gone in 20 s, and with the battle; nothing of the map, the save or the grass hears of them.
+- **A giant's size and place** (IP11) are the picture's: 12 to 18 m as there is room, its middle metres behind its own place. The rules' two places, the line and how long a move waits for its body are what they are for its own size. A band in the bag, or a trainer's, only has the finder prefer a line with room behind them.
+- **The land's own weather and a battle's** (IP11): one a move calls stands in the land's place until the battle is over, even when it has ended itself, since the battle then has no weather; on the way out the land's is there again.
 
 ## Toma Lemnaru (the user, 2026-12-27)
 

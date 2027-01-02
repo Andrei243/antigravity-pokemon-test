@@ -281,7 +281,7 @@ partial class Harness
             if (!begun && b.Anim.Time >= begins)
             {
                 begun = true;
-                b.Anim.Cue(new EffectCue { Kind = CueKind.Move, Move = move, Type = data.Type, Category = data.Category, FromSide = BattleSide.Player, ToSide = to });
+                b.Anim.Cue(new EffectCue { Kind = CueKind.Move, Move = move, Type = data.Type, Category = data.Category, FromSide = BattleSide.Player, ToSide = to, ZMove = data.Kind == MoveKind.ZMove, MaxMove = data.Kind is MoveKind.MaxMove or MoveKind.GMaxMove });
             }
             if (!hit && data.Category != MoveCategory.Status && b.Anim.Time >= begins + BattleAnimator.ImpactTime)
             {
@@ -324,7 +324,7 @@ partial class Harness
                         else Raylib.UnloadImage(img);
                     }
                     game.BattleLand?.Touch.Forget();
-                    if (b.IsBattleOver || MoveDatabase.Get(move)!.Category == MoveCategory.Status || LeavesSomething.Contains(move))
+                    if (b.IsBattleOver || MoveDatabase.Get(move)!.Category == MoveCategory.Status || LeavesSomething.Contains(move) || OfAnotherKind(move))
                     {
                         LandLeave();
                         b = null;

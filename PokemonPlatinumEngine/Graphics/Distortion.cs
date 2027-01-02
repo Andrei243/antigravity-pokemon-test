@@ -260,10 +260,70 @@ internal static class Distortion
         return false;
     }
 
+    /// <summary>The light a guardian of the lakes hangs in there, or null for anyone else.</summary>
+    public static Color? Keeper(string species) => species switch
+    {
+        "Mesprit" => Rgb(255, 120, 172),
+        "Uxie" => Rgb(255, 208, 96),
+        "Azelf" => Rgb(104, 164, 255),
+        _ => null
+    };
+
+    /// <summary>The light of a boulder at rest in its guardian's pit, by its key in B6F's file, or null for anything else.</summary>
+    public static Color? AtRest(string? key) => key switch
+    {
+        "mesprit_boulder_in_pit" => Keeper("Mesprit"),
+        "uxie_boulder_in_pit" => Keeper("Uxie"),
+        "azelf_boulder_in_pit" => Keeper("Azelf"),
+        _ => null
+    };
+
+    /// <summary>
+    /// The stones that come up out of nothing (the story's FLAG_DISTORTION_WORLD_STEPPING_STONES): the middle of each, half its
+    /// width, and the tile whose height it lies at. They are over the gap of B6F that is jumped, and change nothing of that.
+    /// </summary>
+    public static (float X, float Z, float Half, (int X, int Y) From)[] SteppingStones(string map) => map == "DistortionWorldB6F" ? B6FsStones : Array.Empty<(float, float, float, (int, int))>();
+
+    private static readonly (float, float, float, (int, int))[] B6FsStones = { (29.46f, 44.42f, 0.34f, (29, 43)), (29.56f, 45.38f, 0.36f, (29, 46)) };
+
+    // Where the guardians hang on B6F: nothing tall stands before them
+    private static bool BeforeAKeeper(Map map, int x, int z)
+    {
+        if (map.Name != "DistortionWorldB6F") return false;
+        foreach (var (kx, kz) in new[] { (12, 26), (26, 22), (40, 33) })
+            if (Math.Abs(x - kx) <= 1 && z >= kz && z <= kz + 3) return true;
+        return false;
+    }
+
+    /// <summary>How much larger than the one that swims far off the shadow is that goes over in the story's scenes.</summary>
+    public const float PassingScale = 1.9f;
+
+    /// <summary>
+    /// The body of Giratina going over the picture in a scene (style guide, "The Distortion World", "It goes over"), as
+    /// <see cref="Shadow"/> has it: from beyond one side to beyond the other by <paramref name="through"/> of its crossing.
+    /// </summary>
+    public static void GoesOver(float through, Data.Direction way, Span<Vector2> body)
+    {
+        var along = Vector2.Normalize(way switch
+        {
+            Data.Direction.Left => new Vector2(-1f, 0.16f),
+            Data.Direction.Right => new Vector2(1f, -0.16f),
+            Data.Direction.Up => new Vector2(0.3f, -1f),
+            _ => new Vector2(-0.3f, 1f)
+        });
+        var across = new Vector2(-along.Y, along.X);
+        const float length = 0.56f * PassingScale;
+        for (int i = 0; i < body.Length; i++)
+        {
+            float s = -0.72f + (1.44f + length) * through - i * length / body.Length;
+            body[i] = along * s + across * (0.06f * MathF.Sin(s * 5f - through * 3f));
+        }
+    }
+
     /// <summary>The columns that stand up out of a tile of rock: where each is, how wide and how high. None that would hide ground one walks.</summary>
     public static IEnumerable<(float X, float Z, float Wide, float High)> ColumnsAt(Map map, int x, int z)
     {
-        if (!map.InBounds(x, z) || map.GetGroundTile(x, z) != TileType.Rock || !map.IsSolid(x, z) || OverAWall(map, x, z)) yield break;
+        if (!map.InBounds(x, z) || map.GetGroundTile(x, z) != TileType.Rock || !map.IsSolid(x, z) || OverAWall(map, x, z) || BeforeAKeeper(map, x, z)) yield break;
         bool Free(int dz) => !map.InBounds(x, z - dz) || map.IsSolid(x, z - dz);
         float most = !Free(1) ? 0.14f : !Free(2) ? 0.5f : 1.5f;
         // (they stand in groups)

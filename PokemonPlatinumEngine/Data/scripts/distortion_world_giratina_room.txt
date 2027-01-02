@@ -104,8 +104,13 @@ script Giratina
   wildbattle "Giratina-Origin" 47
   scene "Giratina gone quiet"
   setvar VAR_DISTORTION_WORLD_PROGRESS 14
-  hide giratina
   if result == 3 goto Caught
+  # It gathers itself and is gone overhead into the dark (the renderer's, WorldRenderer.Lair)
+  camera pan 15 11 0.7
+  cry "Giratina-Origin"
+  hide giratina
+  wait 1.6
+  camera release 0.7
   if result == 2 goto Fled
   call CynthiaComes
   speaker "Cynthia"
@@ -119,6 +124,7 @@ label Fled
   say "You wouldn't fight it, and it saw that. It has slipped away to somewhere in our own world. Perhaps it will let itself be found again."
   goto After
 label Caught
+  hide giratina
   setflag FLAG_CAUGHT_GIRATINA
   setflag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA
   clearflag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_ITEM
@@ -152,9 +158,10 @@ label After
   speaker "Cynthia"
   say "He can't feel glad of anything. Not even of being alive. I hope he learns to, wherever he goes."
   face cynthia up
+  effect burst 15 13
   sound "warp"
   show portal
-  wait 0.5
+  wait 0.9
   say "Look, a way out, where Giratina was. Come on, {player}. Let's go home."
   endscene
   end

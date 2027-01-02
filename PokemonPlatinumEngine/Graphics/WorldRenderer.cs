@@ -973,6 +973,7 @@ public sealed partial class WorldRenderer
         DrawTheFall(map, camera, rig, pz);
         DrawGiratinasCourt(map, camera, rig);
         DrawPortalLight(map, camera);
+        DrawTheKeepers(map, camera, rig);
         DrawShapedLight(map, camera, px, pz);
         DrawShows(map, camera, px, pz);
         DrawAloft(map, camera, rig);
@@ -1004,6 +1005,7 @@ public sealed partial class WorldRenderer
         if (Core.Accessibility.ReduceMotion) wavers = default; // plan 12 · Q9
         context.Composite(new Rectangle(0, 0, destWidth, destHeight), wavers.Reach > ripple.Reach ? wavers : ripple);
         if (underwater) DrawCaustics(destWidth, destHeight);
+        if (lairSeen is { } below) DrawItGoingOver(below, destWidth, destHeight);
         DrawWeather(destWidth, destHeight);
         if (dark) DrawDarkness(destWidth, destHeight);
         if (gymFog > 0f) DrawGymFog(destWidth, destHeight);
@@ -1446,12 +1448,14 @@ public sealed partial class WorldRenderer
         actors.Clear();
         mount = null;
         WatchTheLair(map, player);
+        WatchTheKeepers(map);
         things.Clear();
         // (a festival thing is drawn larger where the world is built to a grown body: GrownScale)
         thingsGrown = GrownScale.Of(map);
         berryPlants.Clear();
         apricornTrees.Clear();
         pokemon.Clear();
+        GatherTheLeaving(time);
         // The strokes swimmers have taken since the last frame drawn are looked for in what has passed of the field's
         // clock since then (plan 11 · C8); a clock that has gone back (a new place) starts again from now
         if (strokesSince > Life.Now) strokesSince = Life.Now;
@@ -2023,7 +2027,7 @@ public sealed partial class WorldRenderer
             // Butterflies and fireflies in a village's air (plan 23 · Z17, life)
             if (airAround is { } air) Life.AirQuads(map, air.X, air.Z, air.Hour, weather, (x, z) => Relief.At(map, x, z), lifeUpright);
             sceneQuads.Clear();
-            Life.SceneQuads(sceneQuads, rifts: !Summit.Is(map));
+            Life.SceneQuads(sceneQuads, rifts: !Summit.Is(map), shadows: !map.IsVoid || Core.Accessibility.ReduceMotion);
         }
         var quads = upright ? lifeUpright : lifeFlat;
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map);

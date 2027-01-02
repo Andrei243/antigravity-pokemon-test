@@ -622,10 +622,22 @@ internal sealed partial class FieldLife
 
     /// <summary>The effects' pieces now, in the world (<see cref="SceneFx.Quads(SceneEffect, float, float, float, int, Direction, Vector3, List{SceneQuad})"/>).</summary>
     /// <param name="rifts">Whether the rifts are among them: the summits of Mt. Coronet draw their own (<see cref="RiftsLit"/>).</param>
-    public void SceneQuads(List<SceneQuad> into, bool rifts = true)
+    /// <param name="shadows">Whether the shadows are: in the Distortion World Giratina itself goes over (<see cref="Passing"/>).</param>
+    public void SceneQuads(List<SceneQuad> into, bool rifts = true, bool shadows = true)
     {
         foreach (var e in effects)
-            if (e.Marker == null && (rifts || e.Kind != SceneEffect.Rift)) SceneFx.Quads(e.Kind, (float)(Now - e.Born), e.Seconds, Until(e), e.Seed, e.Way, e.Foot, into);
+            if (e.Marker == null && (rifts || e.Kind != SceneEffect.Rift) && (shadows || e.Kind != SceneEffect.Shadow)) SceneFx.Quads(e.Kind, (float)(Now - e.Born), e.Seconds, Until(e), e.Seed, e.Way, e.Foot, into);
+    }
+
+    /// <summary>The shadow that crosses now: how far through its crossing it is (0..1) and the way it goes, or null for none.</summary>
+    public (float Through, Direction Way)? Passing
+    {
+        get
+        {
+            foreach (var e in effects)
+                if (e.Marker == null && e.Kind == SceneEffect.Shadow && Now < e.Ends) return ((float)((Now - e.Born) % e.Seconds / e.Seconds), e.Way);
+            return null;
+        }
     }
 
     /// <summary>The rifts lit on tiles now and how far each has opened (0..1): half a second to open, and as long to close.</summary>

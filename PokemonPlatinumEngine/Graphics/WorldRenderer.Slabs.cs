@@ -21,18 +21,7 @@ public sealed partial class WorldRenderer
     {
         if (Slab is not { } slab || walls is { Turned: true }) return;
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map);
-        void Flat(float x, float z, float y, float half, Rectangle src, Vector2 sheet)
-        {
-            float x0 = Straighten(camera, pitchDeg, x - half, y, z), x1 = Straighten(camera, pitchDeg, x + half, y, z);
-            float u0 = src.X / sheet.X, v0 = src.Y / sheet.Y, u1 = (src.X + src.Width) / sheet.X, v1 = (src.Y + src.Height) / sheet.Y;
-            Rlgl.Begin(DrawMode.Quads);
-            Rlgl.Color4ub(slabTint.R, slabTint.G, slabTint.B, 255);
-            Rlgl.TexCoord2f(u0, v1); Rlgl.Vertex3f(x0, y, z + half);
-            Rlgl.TexCoord2f(u1, v1); Rlgl.Vertex3f(x1, y, z + half);
-            Rlgl.TexCoord2f(u1, v0); Rlgl.Vertex3f(x1, y, z - half);
-            Rlgl.TexCoord2f(u0, v0); Rlgl.Vertex3f(x0, y, z - half);
-            Rlgl.End();
-        }
+        void Flat(float x, float z, float y, float half, Rectangle src, Vector2 sheet) => LayFlat(camera, pitchDeg, x, z, y, half, src, sheet, slabTint);
         if (slab.Hole is { } hole)
         {
             Rlgl.DrawRenderBatchActive();
@@ -56,4 +45,18 @@ public sealed partial class WorldRenderer
     }
 
     private Color slabTint = Color.White;
+
+    // A square of a sheet lying flat at a height, straightened as the ground is
+    private void LayFlat(Camera3D camera, float pitchDeg, float x, float z, float y, float half, Rectangle src, Vector2 sheet, Color tint)
+    {
+        float x0 = Straighten(camera, pitchDeg, x - half, y, z), x1 = Straighten(camera, pitchDeg, x + half, y, z);
+        float u0 = src.X / sheet.X, v0 = src.Y / sheet.Y, u1 = (src.X + src.Width) / sheet.X, v1 = (src.Y + src.Height) / sheet.Y;
+        Rlgl.Begin(DrawMode.Quads);
+        Rlgl.Color4ub(tint.R, tint.G, tint.B, tint.A);
+        Rlgl.TexCoord2f(u0, v1); Rlgl.Vertex3f(x0, y, z + half);
+        Rlgl.TexCoord2f(u1, v1); Rlgl.Vertex3f(x1, y, z + half);
+        Rlgl.TexCoord2f(u1, v0); Rlgl.Vertex3f(x1, y, z - half);
+        Rlgl.TexCoord2f(u0, v0); Rlgl.Vertex3f(x0, y, z - half);
+        Rlgl.End();
+    }
 }
