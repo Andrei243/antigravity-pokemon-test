@@ -52,6 +52,10 @@ internal enum Thrown
     Seeds,
     /// <summary>Blades of rock driven up out of the ground round the foe, which stand there (IP5).</summary>
     Spikes,
+    /// <summary>Clods of the ground itself, flung at the foe (IP6).</summary>
+    Clods,
+    /// <summary>Lumps of snow that come down on the foe out of the air (IP6).</summary>
+    Snow,
     /// <summary>Pins, one after another (IP7).</summary>
     Pins,
     /// <summary>One apple as large as a boulder, out of the air (IP7).</summary>
@@ -151,7 +155,7 @@ internal static partial class MoveStaging
         ActWay.Leap => Crouch + 0.62f + 0.02f * length,
         ActWay.Burrow => Dig + 0.4f + 0.045f * length,
         ActWay.Shoot => 0.6f,
-        ActWay.Throw => ThrownBy(move) == Thrown.Stones && StageOf(move) is not { Things: > 0 } ? 1.0f : 0.75f,
+        ActWay.Throw => FallsOnIt(ThrownBy(move), StageOf(move)) ? 1.0f : 0.75f,
         ActWay.Lash => 0.66f,
         ActWay.Call => CallOf(move) switch { CalledUp.Wave => 1.25f, CalledUp.Wind => 0.95f, CalledUp.Tremor => 0.62f, _ => 0.6f },
         _ => Battle.BattleAnimator.ImpactTime

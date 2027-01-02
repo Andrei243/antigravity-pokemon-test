@@ -273,6 +273,40 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 
 **Question for the user**: Close Combat, Thrash, Outrage, Play Rough, Reversal and Flail strike three to five times to the eye while their damage lands with the first blow. *Recommended:* leave it so; the bar then drains while the blows go on.
 
+## IP6 as built (2026-12-28): the second hundred and fifty moves
+
+Ranks 151 to 300 of `il_order.txt`, from Icy Wind (met some fifteen times) to Dream Eater (five). Behind the tool's switch as before. The table is `Graphics/MoveStaging.Batch2.cs`, what it asks beside the first batch's is `LandStage.Batch2.cs`, and the bodies, the land and the effects have files of their own (`BattleActor.Batch2.cs`, `LandTouch.Batch2.cs`, `LandWhirl.cs`, `LandBlast.cs`).
+
+- **Bodies that turn on their way**: Drill Peck and Drill Run turn four times about their own length, whoever stands upright flying at its foe head first; Rapid Spin and Gyro Ball turn four and six times about themselves. All of them go on through the blow and stop facing their foe.
+- **A hold that holds** (Submission, Vital Throw, the first moves to use it): the foe is shaken where it stands for as long as it is held, and only then thrown, head over heels. IP5's hold let it fly at the first moment.
+- **Through one's own shadow**: Shadow Sneak goes as Phantom Force does, and digs nothing.
+- **A whirl that stays about its foe** (`Rooted`: Fire Spin, Sand Tomb), which IP5 left open: half as high again as whoever stands in it. Sand Tomb takes its foe in to nearly half its height and gives it back.
+- **Out of the air and out of the ground**: Avalanche is fourteen lumps of snow in their own powder, Ancient Power six stones and Mud-Slap five clods from the hand; Bulldoze ploughs a ridge up to its foe where it was a row of paper stones.
+- **A blast** (Explosion, Lava Plume) tears the land open about its user, with a dome of fire or a fountain of lava beside a recipe drawn for a platform, and is filmed over the whole line.
+- **A wave has its move's colour** (`WaveTint`): Sludge Wave had been brown mud.
+- **On the spot**: four poses more (melt, croon, twirl, flare); Whirlwind and Tailwind raise a wind over the land; the three terrains are laid over the whole field and seen from the side, where half of each had been turned about its user.
+- **Left out because the body does it**: Heavy Slam's hexagon, the swirl of the drills, Baby-Doll Eyes' pair of eyes, which hung on its flank, and the row of discs under Wide Guard.
+- **The harness**: moves the rules only refuse there, that end the battle or that need a partner are shown by hand (`Modes/InPlaceBatch2.cs`).
+
+**The batch**: Icy Wind, Assurance, Drill Peck, Hypnosis, Explosion, Counter, Giga Impact, Scratch, Sludge Bomb, Double Kick, Stomping Tantrum, Draining Kiss, Phantom Force, String Shot, Lock-On, Mist, Entrainment, Growth, Rapid Spin, Baby-Doll Eyes, Double Team, Zap Cannon, Charge, Petal Dance, Hyper Beam, Roost, Head Smash, Guillotine, Wood Hammer, Light Screen, Tailwind, Final Gambit, Dragon Dance, Ancient Power, Focus Energy, Megahorn, Mud-Slap, Double Shock, Belly Drum, Cross Poison, Dragon Claw, Heavy Slam, Baton Pass, Aura Sphere, Ice Shard, Psycho Shift, Sheer Cold, Gust, Substitute, Overheat, Perish Song, Aerial Ace, Spark, Fire Blast, Mega Drain, Metal Claw, Acid, Shadow Claw, Volt Switch, Inferno, Disarming Voice, Pursuit, Stomp, High Jump Kick, Sweet Scent, Crabhammer, Air Cutter, Submission, Parting Shot, Acid Armor, Life Dew, Bulk Up, Feint, Sky Attack, Ember, Shed Tail, Fire Fang, Payback, Thunder Shock, Sunny Day, Bulldoze, Shell Smash, Grassy Terrain, Helping Hand, Guard Split, Stockpile, Avalanche, Gunk Shot, Protect, Flatter, Gyro Ball, Soak, Sludge Wave, Focus Punch, Sand Tomb, Wide Guard, Torment, Spite, Rock Polish, Misty Terrain, Copycat, Metal Burst, Mirror Coat, Memento, Supersonic, Psycho Cut, Magical Leaf, Ingrain, Glare, Incinerate, Acupressure, Drill Run, Shift Gear, Synthesis, Wish, Mimic, Thunder Wave, Wild Charge, Sing, Aurora Veil, Double Hit, Night Shade, Role Play, Shadow Sneak, Power Trip, Quiver Dance, Surf, Whirlwind, Stored Power, Lava Plume, Lunge, Meteor Mash, Coil, Electric Terrain, Roar, Thunder, Healing Wish, Super Fang, Strength, Mystical Fire, Vital Throw, Poison Powder, Aromatic Mist, Smokescreen, Fire Spin, Retaliate, Fling, Destiny Bond, Aqua Ring, Dream Eater.
+
+**The next batch** (IP8; IP7 has ranks 301 to 450) begins at rank 451: Facade, Fiery Dance, Fire Punch, First Impression, Flip Turn, Magic Powder, Magical Torque, Noxious Torque, Quash, Raging Fury, Shell Trap, Surging Strikes, Tera Starstorm, Terrain Pulse, Wicked Blow, Wicked Torque, Fell Stinger, Vise Grip, Arm Thrust, Water Spout, Forest's Curse, Sludge, Zing Zap, Laser Focus, Snore, and goes on down `il_order.txt`.
+
+Left for the batches after it, beside what IP5 left:
+
+- **Moves whose line shows nothing**: Focus Energy, Destiny Bond, Ingrain and Aqua Ring, as Splash. The rules say their line with no `MoveShown`, so neither the stage nor the land shows the effect and the pose that are there for them; the harness shows them by hand. Substitute has an event of its own, the doll's.
+- **Blades and voices that pass their foe** (Air Cutter, Psycho Cut) come out behind it as they do on the stage.
+- **Meetings the rules decide** are still theirs: Explosion on the water was never let off against a Psyduck with Damp.
+- **Whoever is let go of by Submission is on its feet at once**; nothing here has a clip for getting up.
+- A second row of teeth, a jaw or claws painted by a recipe (Super Fang, Crabhammer's three strokes) stands over the limb that strikes, as in IP5's bites.
+
+Looked at: every move of the batch but Substitute on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck; those mended were shot again, and the checks held on the last run of each. Not looked at: the batch by birds, serpents, floaters or fish, by a very large or very small user, a foe's use of it but in the film, any region but Paldea. Not measured: the frame. After the merge with IP7 eight moves of each batch were shot again and held, and the stage is as it was: `demo`'s 87 shots to the pixel, and `battle`'s 46 but for the two that differ between two runs of one commit.
+
+**Questions for the user**
+
+1. **The four moves whose line shows nothing** (Focus Energy, Destiny Bond, Ingrain, Aqua Ring; and Splash). *Recommended:* let their lines show the move, on the stage as well, in a session of its own: it adds an event to the log and moves the golden battles, and nothing else.
+2. **Explosion fills a third of the picture with fire and hides the trainer who stands beside it.** *Recommended:* leave it so; it is over in 0.8 s.
+
 ## IP7 as built (2026-12-28): the moves met third, 301 to 450
 
 Built beside IP6 (151 to 300), from the same commit; the order was counted again and is IP5's. The batch runs from Bullet Punch (some five met) to Dual Chop (one): most of its moves are met on a handful of trainers. Everything is still behind the tool's switch. Its table is `Graphics/MoveStaging.Batch3.cs`, its tests `MoveStagesBatch3Tests.cs`, its words to the harness's lists `Modes/InPlaceBatch3.cs`.
@@ -293,7 +327,7 @@ Left for the batches after it, beside what IP4 and IP5 left:
 - **Haze and Minimize** show no effect at all in a battle, as Splash (the rules' lines for them carry none; on the stage neither). Theirs were looked at by hand.
 - **IP5's bites** (Crunch, Bite, Bug Bite, Ice Fang) still show the stage's paper jaws: one word (`Own = FxShape.Fang`) in its table would leave them out as here.
 - **Frost Breath, Dragon Breath, Night Daze** pass large before the camera at the foe, as Psybeam does.
-- **The merge with IP6**: both add to `LandStage`, the enums, `BattleActor` and `LandDirector`; the solids of this batch have numbers of their own (19 to 21).
+- **Two words for one thing since the merge with IP6**: IP6's `Whole` and this batch's `Wide` are both read as `Across` (seen from the side), and differ in one: a `Whole` effect on one's own side is turned about nobody, a `Wide` one about its user. IP6's `Without` is a list of what `Own` is one of. `Tosses` (IP6: over in the air once let go) is not `Toss` (seconds aloft before the blow).
 
 Looked at: every move of the batch on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck, the ten electric ones against a Lechonk; those mended were shot again. Every check held on the last run of each. Thirty or so that the rules refuse there were shown by hand, without their real line. `demo` (87 shots) and `battle` (46) were shot before and after: `demo` is the same to the pixel; two of `battle`, the known `23h_battle_info_double` and `60_trainer_intro_start`, differ between two runs of the commit before by as much. Not looked at: the batch by birds, serpents and floaters, by a foe but in the film, a very large or very small user, a throw of somebody much larger, any region but Paldea. Not measured: the frame.
 
@@ -311,7 +345,7 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 - [x] IP3 The camera and the ways in and out (2026-12-27, "IP3 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP4 The Pokémon really move (2026-12-28, "IP4 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP5 The first 150 moves (2026-12-28, "IP5 as built"; behind the tool's switch; its tests are written and not run yet)
-- [ ] IP6 The moves met second, 151 to 300
+- [x] IP6 The second 150 moves (2026-12-28, "IP6 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP7 The moves met third, 301 to 450 (2026-12-28, "IP7 as built"; behind the tool's switch; its tests are written and not run yet)
 - [ ] IP8 to IP10 The other moves
 - [ ] IP11 What lasts and what is giant

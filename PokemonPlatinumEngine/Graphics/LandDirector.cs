@@ -172,15 +172,15 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
     /// </summary>
     private BattleShot? WithTheAct(BodyAct act, in LandMoment m)
     {
-        if (act.Stage is not { Wide: true } && (act.Way is ActWay.Shoot or ActWay.Throw or ActWay.Self || act.Way == ActWay.Call && act.Call == CalledUp.Burst)) return null;
+        if (act.Stage is { Rooted: true } || act.Stage is not { Across: true } && (act.Way is ActWay.Shoot or ActWay.Throw or ActWay.Self || act.Way == ActWay.Call && act.Call == CalledUp.Burst)) return null;
         if (m.Anim.Time > act.LastBlow + act.Holds + 0.75f) return null;
         if (with is not { } on || !ReferenceEquals(on.Act, act)) with = on = Settle(act, m);
         if (on.Side == 0) return null;
         return FromTheSide(act) ? on.Wide : Beside(act, m, m.Anim.Time, on.Side).Shot;
     }
 
-    /// <summary>Whether an act is seen from the side, the whole line of it: what comes or reaches over the land, and what lies over both (IP7).</summary>
-    private static bool FromTheSide(BodyAct act) => act.Way is ActWay.Call or ActWay.Lash || act.Stage is { Wide: true };
+    /// <summary>Whether an act is seen from the side, the whole line of it: what comes or reaches over the land, and what lies over both (IP6, IP7).</summary>
+    private static bool FromTheSide(BodyAct act) => act.Way is ActWay.Call or ActWay.Lash || act.Stage is { Across: true };
 
     private (BodyAct, int, BattleShot) Settle(BodyAct act, in LandMoment m)
     {

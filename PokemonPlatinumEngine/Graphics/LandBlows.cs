@@ -17,7 +17,7 @@ namespace PokemonPlatinumEngine.Graphics;
 internal static class LandBlows
 {
     /// <summary>Whether a shape of a recipe is the stage's picture of the very limb that strikes here.</summary>
-    public static bool StandsFor(BodyAct act, FxShape shape) => act.Stage?.Own == shape || act.Way switch
+    public static bool StandsFor(BodyAct act, FxShape shape) => act.Stage?.Own == shape || act.Stage?.Without is { } without && Array.IndexOf(without, shape) >= 0 || act.Way switch
     {
         ActWay.Leap => shape is FxShape.Foot || act.Limb is LandBlow.Punch or LandBlow.Slam && shape is FxShape.Fist or FxShape.Palm,
         ActWay.Strike => act.Limb switch
@@ -32,6 +32,8 @@ internal static class LandBlows
         ActWay.Throw => act.Thrown switch
         {
             Thrown.Stones or Thrown.Spikes => shape is FxShape.Rock,
+            Thrown.Snow => shape is FxShape.Rock or FxShape.Shard,
+            Thrown.Clods => shape is FxShape.Drop,
             Thrown.Ice => shape is FxShape.Shard,
             Thrown.Seeds => shape is FxShape.Seed,
             Thrown.Apple => shape is FxShape.Orb or FxShape.Leaf,
@@ -139,6 +141,12 @@ internal static class LandBlows
     public static void Funnel(BodyAct act, float time, FxPlaces places, FxList fx)
     {
         if (act.Stage is not { Funnel: true }) return;
+        // (one that shuts its foe in where it stands is a whirl of its own)
+        if (act.Stage.Rooted)
+        {
+            LandWhirl.Emit(act, time, places, fx);
+            return;
+        }
         float share = BattleActor.Smooth(act.Start + 0.1f, act.Start + 0.4f, time) * (1f - BattleActor.Smooth(act.Blow + 0.45f, act.Blow + 0.95f, time));
         if (share <= 0.02f) return;
         var foe = act.Side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player;
