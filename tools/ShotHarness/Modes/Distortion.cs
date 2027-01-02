@@ -104,6 +104,7 @@ partial class Harness
             ("b3f_lean", "DistortionWorldB3F", 10, 28), ("b3f_wall", "DistortionWorldB3F", 75, 33), ("b4f_floor", "DistortionWorldB4F", 30, 23), ("b4f_wall", "DistortionWorldB4F", 74, 24), ("b4f_ceiling", "DistortionWorldB4F", 106, 30), ("b4f_fall", "DistortionWorldB4F", 108, 43), ("b5f_fall", "DistortionWorldB5F", 45, 43)
         })
         {
+            if (Environment.GetEnvironmentVariable("SHOTS_ONLY") is { Length: > 0 } only && !name.Contains(only)) continue;
             At(map, x, y, Direction.Up); Frames(60);
             var spent = new List<double>();
             for (int i = 0; i < 200; i++) { var watch = System.Diagnostics.Stopwatch.StartNew(); Frames(1); spent.Add(watch.Elapsed.TotalMilliseconds); }
