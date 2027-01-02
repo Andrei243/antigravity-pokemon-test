@@ -7,9 +7,11 @@ namespace PokemonPlatinumEngine.Overworld;
 
 /// <summary>
 /// Which of the summits a map is: the temple as it stands, the one Giratina has torn, the two the orbs open, Dialga's and Palkia's;
-/// and the Hall of Origin that hangs over them all, where the stair of light leads (style guide, "The Hall of Origin").
+/// and the Hall of Origin that hangs over them all, where the stair of light leads (style guide, "The Hall of Origin"). After them the
+/// high places of other regions (style guide, "High places"): the Bell Tower's roof, the top of Sky Pillar and Mt. Silver's summit; and, as
+/// far under the sea as they are over it, Lugia's cavern ("Lugia's cavern").
 /// </summary>
-internal enum SummitLook { Whole, Torn, Time, Space, Origin }
+internal enum SummitLook { Whole, Torn, Time, Space, Origin, Roof, Pillar, Silver, Deep }
 
 /// <summary>
 /// The temple on Mt. Coronet's summit (style guide, "Spear Pillar"): which maps it is, and the shape of its ruin. The original
@@ -17,7 +19,7 @@ internal enum SummitLook { Whole, Torn, Time, Space, Origin }
 /// shows through. Nothing that is walked on changes: a tile that was open is open at its height and one that was blocked is
 /// blocked. GPU-free; the picture of it is <c>Graphics/SummitArt.cs</c>'s and its fellows'.
 /// </summary>
-internal sealed class Summit
+internal sealed partial class Summit
 {
     /// <summary>How many cells of the floor's outline a tile is across, and how many texels a cell is.</summary>
     public const int Cells = 8, CellTexels = 4;
@@ -56,6 +58,10 @@ internal sealed class Summit
         "SpearPillarDialga" => SummitLook.Time,
         "SpearPillarPalkia" => SummitLook.Space,
         "HallOfOrigin" => SummitLook.Origin,
+        "BellTower_Roof" => SummitLook.Roof,
+        "SkyPillar_Top" => SummitLook.Pillar,
+        "MtSilverCave_Summit" => SummitLook.Silver,
+        "WhirlIslands_LugiaCave" => SummitLook.Deep,
         _ => null
     };
 
@@ -63,10 +69,13 @@ internal sealed class Summit
 
     /// <summary>
     /// Whether a Pokémon that stands on a summit is one of those the temple was raised to: they are drawn there as large as the
-    /// field's sprites go, three tiles and a half tall, where anywhere else of Sinnoh nothing stands over two.
+    /// field's sprites go, three tiles and a half tall, where anywhere else of Sinnoh nothing stands over two; and so are Ho-Oh on its
+    /// tower, Rayquaza on its pillar and Lugia in its pool.
     /// </summary>
     public static bool IsLord(string species) => species.StartsWith("Dialga", StringComparison.Ordinal) || species.StartsWith("Palkia", StringComparison.Ordinal)
-        || species.StartsWith("Giratina", StringComparison.Ordinal) || species.StartsWith("Arceus", StringComparison.Ordinal);
+        || species.StartsWith("Giratina", StringComparison.Ordinal) || species.StartsWith("Arceus", StringComparison.Ordinal)
+        || species.StartsWith("Ho-Oh", StringComparison.Ordinal) || species.StartsWith("Rayquaza", StringComparison.Ordinal)
+        || species.StartsWith("Lugia", StringComparison.Ordinal);
 
     /// <summary>The shape of a summit's ruin, worked out as its map was made; null for every other map.</summary>
     public static Summit? Of(Map map) => Plans.TryGetValue(map, out var plan) ? plan : null;
@@ -90,6 +99,11 @@ internal sealed class Summit
     public static void Shape(Map map)
     {
         if (LookOf(map) is not { } look || !map.HasRelief) return;
+        if (IsAbroad(look))
+        {
+            ShapeAbroad(map, look);
+            return;
+        }
         var plan = new Summit(map, look);
         for (int z = 0; z < map.Height; z++)
             for (int x = 0; x < map.Width; x++)
@@ -113,6 +127,14 @@ internal sealed class Summit
         Height = map.Height;
         int w = Width * Cells, h = Height * Cells;
         held = new byte[w * h];
+        if (IsAbroad(look))
+        {
+            reached = Reached(map);
+            wet = Wet(map);
+            HoldAbroad(map);
+            if (look == SummitLook.Deep) SetStones();
+            return;
+        }
         if (look == SummitLook.Origin)
         {
             Hall(map);

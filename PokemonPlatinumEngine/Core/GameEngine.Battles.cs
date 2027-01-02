@@ -438,6 +438,8 @@ public partial class GameEngine
         return map.ArenaAt(x, y) switch
         {
             BattleArena.Forest => Battle.Sim.BattleTerrain.Grass,
+            // (Sky Pillar's own map names no background: its paving has always been plain ground to the rules)
+            BattleArena.Summit when Summit.LookOf(map) == SummitLook.Pillar => Battle.Sim.BattleTerrain.Plain,
             BattleArena.Cave or BattleArena.Summit => Battle.Sim.BattleTerrain.Cave,
             BattleArena.Water or BattleArena.Underwater => Battle.Sim.BattleTerrain.Water,
             BattleArena.Snow => Battle.Sim.BattleTerrain.Snow,

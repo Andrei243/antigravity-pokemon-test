@@ -368,12 +368,15 @@ internal static class SoftTextures
     }, repeat: false);
 
     /// <summary>Battle water (repeats): a calm blue with soft lighter swells; green carries the foam's breakup.</summary>
-    public static Texture2D Water => Get("soft_water", () =>
+    public static Texture2D Water => Get("soft_water", () => Waves(C(58, 118, 190), C(116, 184, 232)), repeat: true);
+
+    /// <summary>The same under the ground, where no sky lies on it: the lake of Lugia's cavern (style guide, "High places", "The stages").</summary>
+    public static Texture2D DarkWater => Get("dark_water", () => Waves(C(10, 30, 72), C(36, 92, 158)), repeat: true);
+
+    private static SoftCanvas Waves(Vector4 deep, Vector4 light)
     {
         const int s = 256;
         var c = new SoftCanvas(s, s);
-        var deep = C(58, 118, 190);
-        var light = C(116, 184, 232);
         for (int y = 0; y < s; y++)
             for (int x = 0; x < s; x++)
             {
@@ -385,5 +388,5 @@ internal static class SoftTextures
                 c.SetPixel(x, y, col);
             }
         return c;
-    }, repeat: true);
+    }
 }

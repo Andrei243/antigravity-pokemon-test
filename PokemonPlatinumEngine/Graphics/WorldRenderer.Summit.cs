@@ -45,6 +45,9 @@ public sealed partial class WorldRenderer
     private void PaintCloudSea(Map map, Summit plan, Camera3D camera, float hour)
     {
         hourOfSummit = hour;
+        // (Lugia's cavern has a lake about it, painted where it lies)
+        lakeOf = plan.Look == SummitLook.Deep ? (map, plan, camera) : null;
+        if (lakeOf != null) return;
         if (cloudProgram.Id == 0) cloudProgram = Gpu.ShaderFrom(SummitSky.Vertex, SummitSky.Fragment, "summit");
         if (cloudSea.Id == 0)
         {
@@ -58,6 +61,11 @@ public sealed partial class WorldRenderer
         if (plan.Look == SummitLook.Origin)
         {
             PaintOriginSky(camera, w, h);
+            return;
+        }
+        if (plan.Abroad)
+        {
+            PaintHighSky(map, plan, camera, hour, w, h);
             return;
         }
         float pitch = MapScene.PitchOf(map) * MathF.PI / 180f, down = GroundBaker.ArtTile * MathF.Sin(pitch);
@@ -77,6 +85,9 @@ public sealed partial class WorldRenderer
         // Other summits, and pieces of the temple that have drifted far, between the two layers of cloud
         if (plan.Look != SummitLook.Torn)
         {
+            // (their alpha stays out of the picture's own, which is laid over the scene's clear)
+            Rlgl.DrawRenderBatchActive();
+            Rlgl.ColorMask(true, true, true, false);
             var sheet = SceneTextures.SummitThings;
             var tone = Vector3.Lerp(clouds.Lit, clouds.Mid, 0.35f);
             var tint = new Color((byte)(Math.Clamp(tone.X, 0f, 1f) * 255f), (byte)(Math.Clamp(tone.Y, 0f, 1f) * 255f), (byte)(Math.Clamp(tone.Z, 0f, 1f) * 255f), (byte)255);
@@ -88,6 +99,8 @@ public sealed partial class WorldRenderer
                 var src = SummitArt.Peaks[piece].Source;
                 Raylib.DrawTextureRec(sheet, src, new Vector2(px - src.Width / 2f, pz - src.Height), tint);
             }
+            Rlgl.DrawRenderBatchActive();
+            Rlgl.ColorMask(true, true, true, true);
         }
         Layer(1f, NearMoves);
         Raylib.EndTextureMode();
@@ -114,8 +127,11 @@ public sealed partial class WorldRenderer
         (0, 21f, 6f), (1, 43f, 2f), (2, 32.5f, -12f), (1, 19.5f, -14f), (0, 45f, -18f), (2, 20f, 34f), (0, 44.5f, 30f), (1, 42f, 62f), (2, 20.5f, 70f)
     };
 
-    private void DrawCloudSea() =>
-        Raylib.DrawTexturePro(cloudSea.Texture, cloudPart, new Rectangle(0, 0, context.PartWidth, context.PartHeight), Vector2.Zero, 0f, Color.White);
+    private void DrawCloudSea()
+    {
+        if (lakeOf is var (map, plan, camera)) DrawLake(map, plan, camera);
+        else Raylib.DrawTexturePro(cloudSea.Texture, cloudPart, new Rectangle(0, 0, context.PartWidth, context.PartHeight), Vector2.Zero, 0f, Color.White);
+    }
 
     // ------------------------------------------------------------------ on the floor
 
@@ -141,6 +157,11 @@ public sealed partial class WorldRenderer
         if (plan.Look == SummitLook.Origin)
         {
             DrawOriginFlat(map, plan, camera);
+            return;
+        }
+        if (plan.Abroad)
+        {
+            DrawHighFlat(map, plan, camera, rig);
             return;
         }
         float pitchDeg = MapScene.PitchOf(map);
@@ -222,6 +243,11 @@ public sealed partial class WorldRenderer
         if (plan.Look == SummitLook.Origin)
         {
             DrawOriginAir(map, camera);
+            return;
+        }
+        if (plan.Abroad)
+        {
+            DrawHighAir(map, plan, camera, rig);
             return;
         }
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map), lit = Brightness(rig), dim = 1f - lit;

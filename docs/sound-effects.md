@@ -1125,7 +1125,7 @@ The field's background sound (plan 05 · A7): loops ("beds") on the mixer's ambi
 | `Wind` | `SEQ_SE_DP_KAZE` | Snow: softly in light snow, harder in heavy snow. And Mt. Coronet's summit, at half its strength, whatever the weather. |
 | `Blizzard` | `SEQ_SE_DP_KAZE2` | A blizzard: a gale with a whistle in it. |
 | `Sandstorm` | — | A sandstorm. |
-| `Waterfall` | — | A waterfall within nine tiles: louder the nearer, from its side of the screen. |
+| `Waterfall` | — | A waterfall within nine tiles: louder the nearer, from its side of the screen; and the falls all round Lugia's cavern, over the cave's own bed. |
 | `River` | — | Running water (river tiles) within reach. |
 | `Waves` | `SEQ_SE_DP_NAMI` | The sea, or a lake: louder the more of the view is water, from its side. |
 | `Cave` | — | In a cave (a map whose setting is a cave): a low rumble, and drips that ring round the walls. |

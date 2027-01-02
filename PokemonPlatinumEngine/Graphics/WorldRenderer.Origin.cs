@@ -201,6 +201,15 @@ public sealed partial class WorldRenderer
         }
 
         Rlgl.DisableDepthMask();
+        DrawHung(camera, pitchDeg, vs);
+        Rlgl.EnableDepthMask();
+
+        static float Kept(float at, float middle, float span) => middle + ((at - middle) % span + span * 1.5f) % span - span / 2f;
+    }
+
+    // Whatever hangs in the air of a high place, from the far to the near, the light of it added and a soft light over everything
+    private void DrawHung(Camera3D camera, float pitchDeg, float vs)
+    {
         hung.Sort((p, q) => p.At.Z.CompareTo(q.At.Z));
         bool adding = false, over = false;
         foreach (var (at, from, source, size, tint, adds, laid) in hung)
@@ -222,8 +231,5 @@ public sealed partial class WorldRenderer
         if (adding) Raylib.EndBlendMode();
         Rlgl.DrawRenderBatchActive();
         Rlgl.EnableDepthTest();
-        Rlgl.EnableDepthMask();
-
-        static float Kept(float at, float middle, float span) => middle + ((at - middle) % span + span * 1.5f) % span - span / 2f;
     }
 }
