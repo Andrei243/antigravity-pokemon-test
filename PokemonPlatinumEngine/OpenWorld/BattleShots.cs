@@ -262,6 +262,9 @@ public static class BattleShots
     /// <summary>How far to the left anybody is with three foes and more, whose boxes stand one under another down the picture's left side.</summary>
     public const double PastTheBoxes = -0.34;
 
+    /// <summary>And how far to the right with three of the player's side and more, whose boxes stand one under another on that side.</summary>
+    public const double ShortOfTheBoxes = 0.4;
+
     /// <summary>The points of everybody a shot of several must hold: their feet, their heads and their sides.</summary>
     private static List<OpenVec> PointsOf(IReadOnlyList<OpenVec> own, IReadOnlyList<OpenVec> foe, IReadOnlyList<double> ownTalls, IReadOnlyList<double> foeTalls, OpenVec right)
     {
@@ -331,7 +334,7 @@ public static class BattleShots
             foreach (double aside in ManyAsides)
             {
                 var from = way * -Math.Cos(aside) + right * (Math.Sin(aside) * side);
-                var shot = Holding(points, from, Math.Clamp(down - falls, 0.12, 0.62), MenuLens, ManyFoot, ManyHead, ManyWide, foes.Count > 2 ? PastTheBoxes : double.NaN);
+                var shot = Holding(points, from, Math.Clamp(down - falls, 0.12, 0.62), MenuLens, ManyFoot, ManyHead, owns.Count > 2 ? ShortOfTheBoxes : ManyWide, foes.Count > 2 ? PastTheBoxes : -ManyWide);
                 double hidden = Hidden(shot, owns, foes, ownTalls, foeTalls);
                 if (hidden <= 0.02) return shot;
                 if (hidden < least - 0.05) (best, least) = (shot, hidden);

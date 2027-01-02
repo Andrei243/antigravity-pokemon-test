@@ -53,6 +53,9 @@ public partial class GameEngine
         public bool FoeCalls { get; init; }
         public bool Many => Own.Count > 1 || Foes.Count > 1;
 
+        /// <summary>How many times its kind's size the foe is: one of the map's that stands there larger (a Titan).</summary>
+        public double FoeSize => Fought is { Size: > 1.01 } large ? large.Size : 1;
+
         /// <summary>The battle it is of: no other is ever drawn on its ground.</summary>
         public BattleEngine? Battle { get; set; }
 
@@ -64,6 +67,9 @@ public partial class GameEngine
         public BattleShot? From { get; set; }
         public Vector3 Feet { get; set; }
         public bool Rode { get; set; }
+
+        /// <summary>The mount the player got off, which waits at the edge of the battle's ground until it is over; null for none.</summary>
+        public string? Mount { get; set; }
 
         /// <summary>The finder's answer, asked for once; and the ground made of it, or null where the battle has its stage.</summary>
         public BattleSearch? Search { get; set; }
@@ -161,7 +167,7 @@ public partial class GameEngine
             var user = anim[move.From.Side, move.From.Slot];
             GoneWay? away = (user.Away || user.BackAge is >= 0f and < 0.1f) && user.AwayMove == move.Move ? BodyMotions.WayOf(user.AwayMove) : null;
             static float Tall(Pokemon p) => (float)BattleAsk.InField(p.Height * p.Scale);
-            float lead = on.Actor.Begin(move, anim.Time, Tall(anim[BattleSide.Player, 0].Shown ?? battle.PlayerPokemon), Tall(anim[BattleSide.Enemy, 0].Shown ?? battle.EnemyPokemon), away,
+            float lead = on.Actor.Begin(move, anim.Time, Tall(anim[BattleSide.Player, 0].Shown ?? battle.PlayerPokemon), on.FoeTall ?? Tall(anim[BattleSide.Enemy, 0].Shown ?? battle.EnemyPokemon), away,
                 anim[move.To.Side, move.To.Slot].BehindDoll, battle.BlowsLanding);
             return new MoveLeadTime(lead, battle.BlowsLanding > 1 ? on.Actor.LastBegun?.Between ?? 0f : 0f);
         };
@@ -237,7 +243,7 @@ public partial class GameEngine
         var standing = open.Map.PeopleNear(m.Player, 26 * OpenPos.PerMetre, landStanding).Where(p => p.Present && p != m.Trainer && p != m.Second && p != m.Fought && p.Look != NPC.ItemBallType
             && (m.Partner is not { } aside || !p.Pos.Equals(aside))).Select(p => p.Pos).ToList();
         static double Metres(Pokemon p) => p.Height * p.Scale;
-        m.Search = BattleGround.Find(open.Map, new BattleAsk(m.Player, m.Foe, m.Many ? m.Own.Max(Metres) : own.Height * own.Scale, m.Many ? m.Foes.Max(Metres) : foe.Height * foe.Scale)
+        m.Search = BattleGround.Find(open.Map, new BattleAsk(m.Player, m.Foe, m.Many ? m.Own.Max(Metres) : own.Height * own.Scale, m.Many ? m.Foes.Max(Metres) : foe.Height * foe.Scale * m.FoeSize)
         {
             OwnRow = m.Own.Count > 1 ? m.Own.Select(Metres).ToArray() : null, FoeRow = m.Foes.Count > 1 ? m.Foes.Select(Metres).ToArray() : null, FoeCalls = m.FoeCalls,
             OwnHasPartner = m.PartnerLook != null, FoeHasSecond = m.HasSecond,
@@ -248,7 +254,7 @@ public partial class GameEngine
             m.Ground = new BattleLand(place, open.Map.Ground, OpenWeatherHere(open), m.Trainer is { } person ? OpenLookOf(open.Map, person) : null, CrownsNear(open.Map, place))
             {
                 FoeStood = m.Trainer == null ? V(OpenVec.Of(m.Foe)) : null, TrainerStood = m.Trainer is { } them ? V(OpenVec.Of(them.Pos)) : null,
-                HasPartner = m.PartnerLook != null, Partner = m.PartnerLook, PartnerStood = m.Partner is { } beside ? V(OpenVec.Of(beside)) : null,
+                FoeTall = m.FoeSize > 1 ? (float)BattleAsk.InField(foe.Height * foe.Scale * m.FoeSize) : null, HasPartner = m.PartnerLook != null, Partner = m.PartnerLook, PartnerStood = m.Partner is { } beside ? V(OpenVec.Of(beside)) : null,
                 HasSecond = m.HasSecond, Second = m.Second is { } other ? OpenLookOf(open.Map, other) : null, SecondStood = m.Second is { } stands ? V(OpenVec.Of(stands.Pos)) : null
             };
         return m.Ground != null;
@@ -308,10 +314,11 @@ public partial class GameEngine
         {
             m.From = new BattleShot(new OpenVec(scene.Eye.X, scene.Eye.Y, scene.Eye.Z), new OpenVec(scene.Target.X, scene.Target.Y, scene.Target.Z), scene.Lens);
             (m.Feet, m.Rode) = (scene.Feet, open.Player.Body.Mounted || open.Player.Body.Cycling);
+            m.Mount = open.Player.Body.Mounted ? openMount.Target : null;
             way = way with { From = m.From.Value };
         }
         float Tall(Pokemon p) => (float)BattleAsk.InField(p.Height * p.Scale);
-        var shot = BattleRenderer.LandSwing(on, way, Tall(m.OwnShown!), Tall(m.FoeShown!));
+        var shot = BattleRenderer.LandSwing(on, way, Tall(m.OwnShown!), on.FoeTall ?? Tall(m.FoeShown!));
         // The player on their way to their place (riding, they are off their mount first), the foe or its trainer to theirs
         var pose = scene.Pose;
         var (feet, yaw) = m.Rode ? (scene.Feet, scene.Yaw) : PlayerOnTheLand(m, on, way, ref pose);
@@ -326,7 +333,7 @@ public partial class GameEngine
                 var (stood, goes) = (BattleRenderer.LandCameFrom(on, on.FoeStood!.Value, i), on.Ranks.Spot(BattleSide.Enemy, i));
                 var at = OnTheLand(on, Vector3.Lerp(stood, goes, way.Share));
                 var toward = way.Share < 0.92f && Vector3.Distance(stood, goes) > 0.4f ? goes - stood : on.Frame.Own - at;
-                openFigures.Add(new OpenFigure(OpenFigureKind.Pokemon, i == 0 ? "battle:foe" : "battle:foe" + i, foe.LookName, at, MathF.Atan2(toward.X, toward.Z), Height: foe.Height * foe.Scale));
+                openFigures.Add(new OpenFigure(OpenFigureKind.Pokemon, i == 0 ? "battle:foe" : "battle:foe" + i, foe.LookName, at, MathF.Atan2(toward.X, toward.Z), Height: on.FoeTall ?? foe.Height * foe.Scale));
             }
         if (m.Second is { } two && on.SecondStood is { } was)
             openFigures.Add(new OpenFigure(OpenFigureKind.Person, "battle:second", OpenLookOf(open.Map, two), OnTheLand(on, BattleRenderer.LandPasses(on, was, V(on.Place.FoeSecond), way.Share, BattleSide.Enemy)), (float)OpenYaw.Radians(two.Yaw)));
@@ -498,10 +505,16 @@ public partial class GameEngine
         GatherOpenFigures(open);
         openFigures.RemoveAll(f => fights.Contains(f.Key) || f.Key == "follower" && (f.Kind == OpenFigureKind.Pokemon || meeting.PartnerLook != null)
             || meeting.Partner is { } beside && f.Key.StartsWith("person:", StringComparison.Ordinal) && Vector3.Distance(f.Feet, V(OpenVec.Of(beside))) < 0.05f);
+        // (got off at the way's middle, it goes aside from there as anybody does; afloat it swims under them)
+        if (meeting is { Mount: { } mount, Battle: not null } && !OpenMounted && !on.Place.Afloat)
+        {
+            openFigures.Add(new OpenFigure(OpenFigureKind.Pokemon, "battle:mount", mount, meeting.Feet, (float)OpenYaw.Radians(open.Player.Yaw), Height: HeightOf(mount)));
+        }
         for (int i = openFigures.Count - 1; i >= 0; i--)
         {
             var f = openFigures[i];
-            if (LandOnlookers.Look(on.Place, f, share, open.Map.Ground, landOnlookers) is { } stands) openFigures[i] = stands;
+            float gone = f.Key == "battle:mount" && LandWayNow().Way == LandPassage.In ? Math.Clamp(share * 2f - 1f, 0f, 1f) : share;
+            if (LandOnlookers.Look(on.Place, f, gone, open.Map.Ground, landOnlookers) is { } stands) openFigures[i] = stands;
             else openFigures.RemoveAt(i);
         }
         return openFigures;

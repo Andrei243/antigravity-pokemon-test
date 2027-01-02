@@ -283,6 +283,10 @@ public sealed partial class BattleRenderer
         if (walks) feet = LandPasses(on, stood!.Value, feet, landPassing.Way == LandPassage.In ? landPassing.Share : 1f - landPassing.Share, side);
         feet.Y = on.Frame.Height(feet.X, feet.Z);
         if (on.Place.Afloat) feet.Y -= (float)OpenBody.SwimDepth;
+        // (one who would stand before the lens of a shot of somebody else is left out of it)
+        if (!walks && Photo == null && on.Director.Subject != LandSubject.Menu && Vector3.Distance(camera.Position, feet) < Vector3.Distance(camera.Position, camera.Target) * 0.8f
+            && BattleShots.PastSomebody(Of(camera.Position), Of(camera.Target), new BattleBody(Of(feet), LandDirector.PersonTall, LandDirector.PersonWide)) < 0.35) return -1;
+        static OpenVec Of(Vector3 v) => new(v.X, v.Y, v.Z);
         var stands = new CharacterPose { Time = time, Blink = time % 3.7f < 0.12f, Ready = true };
         if (walks && person)
         {

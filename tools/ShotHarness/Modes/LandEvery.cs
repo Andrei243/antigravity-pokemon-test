@@ -100,7 +100,7 @@ partial class Harness
     }
 
     /// <summary>A turn chosen (a move and its target's card for each place asked) and run to the ages of a cue of one of its moves.</summary>
-    List<Image> EveryTurn(string name, BattleEngine b, (int Move, int Target)[] chosen, string look, float[] ages, Action arm = null, bool blow = false)
+    List<Image> EveryTurn(string name, BattleEngine b, (int Move, int Target)[] chosen, string look, float[] ages, Action arm = null, bool blow = false, int tries = 3)
     {
         var row = new List<Image>();
         BackToTheMenu(b);
@@ -129,6 +129,8 @@ partial class Harness
             if (i % 60 == 59) { if (b.HUD.MenuState == BattleMenuState.Main) break; Confirm(b); }
             Skip(1 / 60.0);
         }
+        // (somebody flinched, or was paralysed: another turn)
+        if (cue == null && tries > 1 && !b.IsBattleOver) return EveryTurn(name, b, chosen, look, ages, arm, blow, tries - 1);
         if (cue == null) { LastWrong($"{name}: {look} never came ({b.HUD.MenuState}, hold {b.MoveHold:0.0}, \"{b.CurrentMessage}\")"); return row; }
         foreach (float at in ages)
         {
@@ -205,8 +207,8 @@ partial class Harness
     {
         if (Wanted("lx20_wild_pair"))
         {
-            EveryMeet(new[] { LandMon("Lycanroc", 70, "Crunch", "Rock Slide"), LandMon("Mudsdale", 45, "Earthquake", "Stomp"), LandMon("Pikachu", 30, "Thunderbolt") },
-                LandMon("Skeledirge", 52, "Flamethrower"), LandMon("Snorlax", 52, "Body Slam"));
+            EveryMeet(new[] { LandMon("Lycanroc", 70, "Crunch", "Rock Slide"), LandMon("Mudsdale", 70, "Earthquake", "Stomp"), LandMon("Pikachu", 30, "Thunderbolt") },
+                LandMon("Garganacl", 60, "Salt Cure", "Stone Edge"), LandMon("Snorlax", 60, "Body Slam"));
             var rows = new List<(string, List<Image>)> { ("two wild ones met: the way in", EveryWayIn()) };
             var b = game.Battle!;
             rows.Add(("the menu, from the side", EveryMenu("lx20_wild_pair", b)));
@@ -214,19 +216,23 @@ partial class Harness
             rows[^1].Item2.AddRange(EveryTurn("lx20", b, new[] { (0, 1), (1, 1) }, "Crunch", EveryAges, blow: true));
             rows.Add(("Rock Slide on both, Earthquake on everybody else", EveryTurn("lx20", b, new[] { (1, 0), (0, 0) }, "Rock Slide", EveryAges)));
             rows[^1].Item2.AddRange(EveryTurn("lx20", b, new[] { (1, 0), (0, 0) }, "Earthquake", EveryAges));
-            rows.Add(("a wild one's Body Slam and Flamethrower", EveryTurn("lx20", b, new[] { (0, 0), (1, 0) }, "Body Slam", EveryAges, blow: true)));
-            rows[^1].Item2.AddRange(EveryTurn("lx20", b, new[] { (0, 0), (1, 0) }, "Flamethrower", EveryAges));
+            rows.Add(("a wild one's Body Slam and Salt Cure", EveryTurn("lx20", b, new[] { (0, 0), (1, 0) }, "Body Slam", EveryAges, blow: true)));
+            rows[^1].Item2.AddRange(EveryTurn("lx20", b, new[] { (0, 0), (1, 0) }, "Salt Cure", EveryAges));
             InPlaceSheet("lx20_wild_pair", rows, 560, 315);
             // One falls, and the other fights on
             BackToTheMenu(b);
             EveryWhole(b);
             b.Anim[BattleSide.Enemy, 1].Shown!.CurrentHP = 1;
             var falls = new List<Image>();
-            b.SelectMainMenuOption(0); Skip(0.1); b.SelectMove(0); Skip(0.1);
-            if (b.HUD.MenuState == BattleMenuState.SelectTarget) b.SelectTarget(1);
-            Skip(0.1);
-            b.SelectMainMenuOption(0); Skip(0.1); b.SelectMove(1); Skip(0.1);
-            if (b.HUD.MenuState == BattleMenuState.SelectTarget) b.SelectTarget(1);
+            foreach (int move in new[] { 0, 1 })
+            {
+                if (b.HUD.MenuState != BattleMenuState.Main) continue;
+                b.SelectMainMenuOption(0); Skip(0.1); b.SelectMove(move); Skip(0.1);
+                if (b.HUD.MenuState == BattleMenuState.Moves) b.SelectMove(0);
+                // (the cards have the foe's second first)
+                if (b.HUD.MenuState == BattleMenuState.SelectTarget) b.SelectTarget(0);
+                Skip(0.1);
+            }
             for (int i = 0; i < 2400 && b.Anim[BattleSide.Enemy, 1].FaintAge < 0.4f; i++) { if (i % 60 == 59) Confirm(b); Skip(1 / 60.0); }
             falls.Add(LandImage());
             EveryChecks("lx20 one falls", b, false);
@@ -522,7 +528,7 @@ partial class Harness
         {
             LandTeam(LandMon("Lycanroc", 40, "Crunch"));
             LandStand(lastSite);
-            game.Story.Set("FLAG_PALDEA_HAS_MOUNT");
+            game.Story.SetVar(MountRules.MountVariable, MountRules.Koraidon);
             if (!game.ToggleMount()) LastWrong("the mount refused: " + game.WhyNotMount);
             Skip(1);
             var row = new List<Image> { LandImage() };
@@ -550,7 +556,29 @@ partial class Harness
             t => { EveryTeam(t[0], LandMon("Mudsdale", 90, "Heavy Slam")); t[0].DynamaxBand = true; EveryTeam(t[1], LandMon("Houndoom", 90, "Flamethrower")); t[1].DynamaxBand = true; }, partner, out _);
         var rows = new List<(string, List<Image>)>();
         rows.Add(("the menu, from the side", EveryMenu("lx80_giants_before", b)));
-        rows.Add(("the turn they grow in", LastChange(b, "lx80", CueKind.Dynamax, () => b.ToggleLaterMechanic(), GrowthAges)));
+        BackToTheMenu(b);
+        EveryWhole(b);
+        b.SelectMainMenuOption(0);
+        Skip(0.1);
+        b.ToggleLaterMechanic();
+        b.SelectMove(0);
+        Skip(0.1);
+        if (b.HUD.MenuState == BattleMenuState.SelectTarget) b.SelectTarget(0);
+        var grows = new List<Image>();
+        var told = new HashSet<EffectCue>();
+        for (int i = 0; i < 6000 && b.HUD.MenuState != BattleMenuState.Main && !b.IsBattleOver; i++)
+        {
+            if (b.Anim.Cues.FirstOrDefault(c => (c.Kind == CueKind.Dynamax && c.Age - c.Lead > 1.3f || c.Kind == CueKind.Move && c.MaxMove && c.Age > 0.4f) && !told.Contains(c)) is { } seen)
+            {
+                told.Add(seen);
+                grows.Add(LandImage());
+                EveryChecks($"lx80 {seen.Kind} {seen.Move}", b, false);
+            }
+            if (i % 60 == 59) Confirm(b);
+            Skip(1 / 60.0);
+            if (i % 200 == 0) EveryWhole(b);
+        }
+        rows.Add(("the turn they grow in: each growth, each Max Move as it lands", grows));
         rows.Add(("the menu with the giants, from the side", EveryMenu("lx80_giants", b)));
         for (int slot = 0; slot < 2; slot++) Console.WriteLine($"  slot {slot}: {game.BattleRenderer.LandGiantOf(BattleSide.Player, slot)} and {game.BattleRenderer.LandGiantOf(BattleSide.Enemy, slot)} m tall and back");
         InPlaceSheet("lx80_giants", rows, 560, 315);

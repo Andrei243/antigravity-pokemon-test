@@ -295,7 +295,7 @@ public class BattleOnLandGameTests
     }
 
     [Fact]
-    public void OnlyASingleBattleInTurnsStandsOnTheLand()
+    public void ABattleInTurnsStandsOnTheLandWhateverItsFormat()
     {
         BattleEngine Made(params string[] wilds)
         {
@@ -310,6 +310,7 @@ public class BattleOnLandGameTests
             });
         }
         Assert.True(GameEngine.CanStandOnTheLand(Made("Bidoof")));
-        Assert.False(GameEngine.CanStandOnTheLand(Made("Bidoof", "Bidoof")));
+        // (several on a side since plan 50 · IP12)
+        Assert.True(GameEngine.CanStandOnTheLand(Made("Bidoof", "Bidoof")));
     }
 }

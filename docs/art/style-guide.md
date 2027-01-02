@@ -1605,6 +1605,29 @@ The looks of "What lies on the field" and "Weather in battle" are made for a bar
 - **A stream on the land** (flames, water, leaves; whatever has eight pieces or more) has 1 and 0.16 of the line's metres times as many pieces, 3 at the most and never over 48: seen from the side over eight metres, the stage's fourteen part into sparks.
 - **The camera goes with a body** that goes there (`ShotKind.Chase`): beside it and a little behind (0.95 rad off square), coming round to its side (0.25) as it arrives, both in the picture at the blow, and it stays there while the body goes home. What comes over the land is seen from the side, the whole line (`ShotKind.Wide`). Whoever stands its ground is seen setting itself, then the cut to the target as ever. A critical hit keeps its punch.
 
+#### Several on a side (plan 50 · IP12)
+
+- **Where they stand** (`BattleRows`): in a row across the line, each with 0.95 m and 0.72 of its height as it is drawn, 9 m from the first to the last at the most; the player's first on the left and the foe's first on the right, as their boxes have them. Three foes and more stand in a bow, its middle 0.45 of half its width further back. One that calls for help stays where it was met, and whoever answers comes hopping from 3.2 m behind the place beside it.
+- **The trainers**: the player at one end of their row and whoever battles beside them at the other, 0.75 m past it and 0.9 m back; one trainer of two Pokémon between and behind them; each of two behind their own. Two who change sides on the way in pass one another 1.3 m apart. One beside the player who stands nowhere on the map comes up from behind.
+- **A move is played between two**: along their own line, by the same bodies, marks and shots as between two alone. Aimed at several, its user acts once, toward the first, and all of them are struck at that moment; what comes over the whole field comes once. Nobody sets off until the last blow has been landed for 0.3 s, and one that turns from one foe to another turns in a third of a second.
+- **The menu's shot** holds everybody: from behind the player's row, 0.16 rad off the line and looking down by 0.27, as near as they all stand between 0.76 of the way down the picture and 0.2; further round (to 0.5) or higher (to 0.56) where one of the player's own would hide a foe; to the right of the foes' boxes from three foes on, and to the left of the player's from three of theirs on.
+- **The other shots** are those of two alone, along the line between the two a shot is of, with everybody else kept out from before it; a second trainer who would fill the lens of one is left out of it.
+- **Whoever throws a ball** is in the picture with what comes out of it: a send-out's shot is 3.5 m high at the least, in a single battle too.
+- **Two giants on a side** stand side by side, 0.85 of their two half widths apart, and are seen from further behind (0.62 rad) than one.
+- **Raids** of a crystal stand the four raiders in a row against the boss. A Titan and whoever else stands on the map larger than its kind keeps that size in its battle, 5 m at the most.
+
+#### A giant's Max Move (plan 50 · IP12)
+
+- It is seen gathered at the giant's chest, and from 0.16 s before it lands from behind whoever it lands on: they to the left and near, what comes down on them before the lens, the giant over them to the right. Two giants are seen from the side throughout.
+- What crosses the land is as thick as the giant is tall: 0.085 of its height of red, 0.05 of the type's colour, 0.02 of white, in an arc a tenth of its height high, a head of light 0.13 of it. The recipe's own thread is left out. Vines and lances are their own crossing.
+- It lands as large as on somebody of 2.6 m, however small its target is.
+
+#### Onlookers (plan 50 · IP12)
+
+- Whoever stands on the battle's ground (its clear width and 1.6 m, 8 m behind the player's Pokémon, 3 m behind the foe) draws back over the way in to its nearest edge that can be walked to, 0.8 to 2.4 m past it, and goes back over the way out. Passers-by who come to it stop at its edge.
+- Within 20 m everybody turns to look, but whoever sits, dances, speaks or is in the middle of a gesture. A wild Pokémon's "!" is gone once the battle has begun.
+- A mount got off waits among them.
+
 ### Light, shadow and grading (day)
 
 | Setting | Value |

@@ -71,8 +71,9 @@ public sealed partial class BattleRenderer
     private readonly float[,] landSmall = new float[2, BattleAnimator.MostSlots];
 
     /// <summary>How tall a side is when it is no giant: as it was before it grew, since a Gigantamax form's own height is the giant's.</summary>
-    private float LandSmall(CombatantView v, BattleSide side, int slot)
+    private float LandSmall(BattleLand on, CombatantView v, BattleSide side, int slot)
     {
+        if (side == BattleSide.Enemy && slot == 0 && on.FoeTall is { } its) return landSmall[1, 0] = its;
         ref float small = ref landSmall[(int)side, slot];
         if (small <= 0f || !v.Dynamaxed && v.GiantAge < 0f || v.SendOutAge >= 0f) small = LandHeight(v.Shown!);
         return small;

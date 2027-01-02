@@ -78,6 +78,8 @@ internal static class LandOnlookers
         var at = f.Feet;
         float yaw = f.Yaw;
         bool moved = false;
+        // (its surprise was at the player who has walked up; the battle has that answered)
+        if (share > 0.2f) f = f with { Exclaiming = false };
         if (kept.Spots.TryGetValue(f.Key, out var spot))
         {
             if (spot is not { } to) return share < 0.5f ? f : null;

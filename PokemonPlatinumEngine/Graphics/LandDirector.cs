@@ -350,13 +350,15 @@ internal sealed partial class LandDirector(BattlePlace whole, OpenGround ground)
         double times = kind switch { ShotKind.Critical or ShotKind.Punch => 2.1, ShotKind.SendOut or ShotKind.Faint or ShotKind.Giant => 3.4, ShotKind.Self => 2.8, _ => 3.0 };
         double Tall(BattleSide side) => places.Height(side, 0);
         double Wide(BattleSide side) => places.HalfWidth(side, 0);
+        // (whoever throws the ball is in the picture with it, and not their legs alone: plan 50 · IP12)
+        double WithWhoThrows(double frame) => kind == ShotKind.SendOut ? Math.Max(frame, PersonTall * 2.15) : frame;
         switch (subject)
         {
             case LandSubject.Foe:
-                return FoeWays.Select(a => BattleShots.Close(foe, Tall(BattleSide.Enemy), back, Aside, a, FrameOf(Tall(BattleSide.Enemy), Wide(BattleSide.Enemy), times), LiftOf(Tall(BattleSide.Enemy))));
+                return FoeWays.Select(a => BattleShots.Close(foe, Tall(BattleSide.Enemy), back, Aside, a, WithWhoThrows(FrameOf(Tall(BattleSide.Enemy), Wide(BattleSide.Enemy), times)), LiftOf(Tall(BattleSide.Enemy))));
             case LandSubject.Own:
                 bool behind = kind is ShotKind.Attacker or ShotKind.Push or ShotKind.SendOut;
-                return (behind ? OwnBehind : OwnBefore).Select(a => BattleShots.Close(own, Tall(BattleSide.Player), way, Aside, a, FrameOf(Tall(BattleSide.Player), Wide(BattleSide.Player), times), LiftOf(Tall(BattleSide.Player))));
+                return (behind ? OwnBehind : OwnBefore).Select(a => BattleShots.Close(own, Tall(BattleSide.Player), way, Aside, a, WithWhoThrows(FrameOf(Tall(BattleSide.Player), Wide(BattleSide.Player), times)), LiftOf(Tall(BattleSide.Player))));
             case LandSubject.Trainer:
                 return PersonBefore.Select(a => BattleShots.Close(On(place.FoeTrainer, place), PersonTall, back, Aside, a, PersonTall * 1.6, 0.08, 0.66));
             case LandSubject.Player:

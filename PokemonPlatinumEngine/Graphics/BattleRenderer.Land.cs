@@ -52,6 +52,9 @@ internal sealed class BattleLand
     public bool HasPartner { get; init; }
     public bool HasSecond { get; init; }
 
+    /// <summary>How tall the foe is drawn where it is one of the map's that is not its kind's size (a Titan), metres; null for its own height.</summary>
+    public float? FoeTall { get; init; }
+
     /// <summary>The looks the partner and the second trainer have where they stand on the map, and where that is; null where they stand on no map.</summary>
     public string? Partner { get; init; }
     public string? Second { get; init; }
@@ -259,7 +262,7 @@ public sealed partial class BattleRenderer
             if (v.Shown is { } shown && !(passing.HalfOut && s == BattleSide.Enemy))
             {
                 var model = PokemonModels.Get(shown.LookName);
-                float small = LandSmall(v, s, slot);
+                float small = LandSmall(on, v, s, slot);
                 half = PokemonSprites.Framing(model, SpriteView.Front, PokemonSprites.Size).HalfWidth * small / MathF.Max(0.05f, model.Height);
                 (landTall[side, slot], landHalf[side, slot]) = (LandGrows(on, v, s, slot, model, small, half), half);
                 landHalf[side, slot] *= landTall[side, slot] / small;
@@ -289,7 +292,7 @@ public sealed partial class BattleRenderer
         LandTurnsRound(on, anim, seconds);
 
         // The camera, for whoever stands there now
-        float ownTall = landGiants[0, 0] != null ? landSmall[0, 0] : LandHeight(anim[BattleSide.Player, 0].Shown ?? battle.PlayerPokemon), foeTall = landGiants[1, 0] != null ? landSmall[1, 0] : LandHeight(anim[BattleSide.Enemy, 0].Shown ?? battle.EnemyPokemon);
+        float ownTall = landGiants[0, 0] != null ? landSmall[0, 0] : LandHeight(anim[BattleSide.Player, 0].Shown ?? battle.PlayerPokemon), foeTall = landGiants[1, 0] != null ? landSmall[1, 0] : on.FoeTall ?? LandHeight(anim[BattleSide.Enemy, 0].Shown ?? battle.EnemyPokemon);
         var shot = Photo != null ? LandShotOf(Photo.Shot)
             : LandShot != BattleLandShot.Directed ? on.Shot(LandShot, ownTall, foeTall)
             : passing.Way != LandPassage.None ? LandSwing(on, passing, ownTall, foeTall, LandRan(anim, passing) >= 0f)

@@ -447,6 +447,33 @@ Built beside IP10, from the same commit, in files of its own (`LandField`, `Land
 
 **For the user**: are 12 to 18 m right, or are they to be larger still? At 18 m the camera stands some forty metres off at the menu, and the one who fights it is small in the picture.
 
+## IP12 as built (2027-01-02): every battle of the regions
+
+Everything met in an open map in turns now has the land, but for what is listed. Still behind the tool's switch; no event of the log, nothing under `Update`, the save, the hash or a recording hears of it. The numbers are the style guide's ("Several on a side", "A giant's Max Move", "Onlookers").
+
+- **Several on a side** (doubles, two trainers, a partner, hordes, calls for help, triples, a crystal's raid). **A move between two of them is played as the move between two alone.** Each two that face one another or trade a move have a `LandPair` of their own: a line, a `BattleFrame`, a `BattleActor`, a `LandTouch` and the effects' places. So everything IP4 to IP11 wrote by side runs there unchanged, all nine hundred moves, and the picture is put together in the world. One against one is a single pair, which is the battle's own frame and bodies: 21 of the 23 sheets of `land` (`wild`, `change`, `ways`) came out the same to the pixel; the other two differ by the onlookers and by the hour a shot was taken at.
+- **Where they stand**: `OpenWorld/BattleRows.cs`, by their heights alone. The finder is asked for the rows (`BattleAsk.OwnRow`, `FoeRow`), widens its line by them, gives everybody a spot (`BattlePlace.Owns`, `Foes`, `Partner`, `FoeSecond`) and asks for the menu's shot that has them all in it (`BattleShots.MenuOfMany`).
+- **The ways in and out** have no curtain for these either: each walks to their own place.
+- **A script's wild battle** is met where that Pokémon stands on the map, or four steps before the player. A Titan keeps the size it has there (Orthworm had shrunk from 5 m to 2.5).
+- **A roamer and one fought by LET'S GO's refusal** are met where they stood.
+- **Onlookers** (`Graphics/LandOnlookers.cs`): who would stand in it draws back to its edge, where IP3 had them gone in a frame, and whoever is near turns to look.
+- **A mount** got off waits at the edge of the battle's ground; getting off is still one frame.
+- **IP10 and IP11 seen together**: a giant's Max Move crossed the land as a thread and burst as a speck forty metres from the camera. It is now seen landing from behind whoever it lands on, the giant over them, as large as it was thrown. Fourteen of them were looked at, seven G-Max among them.
+- **Two giants on a side** stand side by side (`LandGiant.Aside`).
+- **A send-out's shot** had the legs of a trainer and a small ball: whoever throws is whole in it now, in singles too.
+
+**The harness**: the mode `landevery` (`Modes/LandEvery.cs`; `EVERY_PART=max|wilds|trainers|script|raid|onlookers|met|giants`), with checks of its own. The baker's `battles` takes `--two` and `--horde`.
+
+@@SURVEY@@
+
+**What keeps its stage**: one on a rod (the player stands on land and the Pokémon is in the water: no line has both), a Max den's raid, a sky battle, a star base's boss, rotation battles and Battle Royals (none is met outdoors), a battle suspended and taken up again, one watched.
+
+**Not looked at**: several on a side on a slope, in the snow or afloat; a tag battle through its own script (Mossui's two); a triple; a switch in the middle of a double; photo mode with several; any region but Paldea. **Not measured**: the frame, with five foes or four giants. **Not run**: any test (`LandManyTests`; `BattleOnLandTests`' rule of which battles stand there is turned round).
+
+**For IP13**: what decides is `GameEngine.CanStandOnTheLand` and the two calls of `MeetingOnTheLand` in `GameEngine.Battles.cs`, which return at once with the switch off. Hordes and calls for help are met in no open region today, so the bot won't meet them. The bot's battles of several wait longer: each move waits for the blow before it. A curtain stands over nothing of these but a band and a loss.
+
+**Question for the user**: should a Max den's raid stand on the land too? It would work as a crystal's does, the boss a giant of 12 to 18 m in the open. *Recommended:* leave the dens as they are: the fight is inside one.
+
 ## Status
 
 - [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
@@ -462,5 +489,5 @@ Built beside IP10, from the same commit, in files of its own (`LandField`, `Land
 - [x] IP9 The first half of the moves nobody in the open regions knows (2027-01-02, "IP9 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP10 The other moves, Max, G-Max and Z-Moves (2027-01-02, "IP10 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP11 What lasts and what is giant (2027-01-02)
-- [ ] IP12 Every battle of the regions
+- [x] IP12 Every battle of the regions (2027-01-02, "IP12 as built"; behind the tool's switch; its tests are written and not run yet)
 - [ ] IP13 Into the game
