@@ -198,7 +198,9 @@ public enum BattleArena
     /// A Team Star base's yard (plan 34 · PD5): a dirt yard before the crew's black tent, painted pads, crates and
     /// floodlights. No map names it; a boss's battle (a trainer whose format is "starmobile") sets it.
     /// </summary>
-    StarBase
+    StarBase,
+    /// <summary>The Distortion World: islands of basalt hung in the void, a light of their own.</summary>
+    Distortion
 }
 
 /// <summary>How a town's houses are built (style guide, "Buildings"); public buildings look the same everywhere.</summary>

@@ -70,6 +70,13 @@ internal static partial class BattleArenas
                 rim = Rgb(104, 108, 100);
                 Round(batches, radius, LiveKelp);
                 break;
+            case BattleArena.Distortion:
+                Causeway(batches.For(SceneTextures.White), new Vector3(0f, -0.06f, 0f), radius * 1.35f, 12f, 13, spacing: 1.1f, hole: radius * 1.02f);
+                disc = SoftTextures.Land("live_void", Rgb(98, 102, 122), Rgb(110, 114, 134), Rgb(84, 87, 107), Rgb(76, 79, 99), 0.16f, SoftTextures.Grain.Cracks);
+                rim = Rgb(104, 98, 138);
+                stud = Rgb(92, 226, 216);
+                Round(batches, radius, LiveVoid);
+                break;
             case BattleArena.Sky:
                 LiveClouds(batches, radius);
                 disc = SoftTextures.Ground("live_sky", Rgb(200, 215, 240), Rgb(218, 230, 248), Rgb(164, 188, 226), Rgb(190, 208, 236));

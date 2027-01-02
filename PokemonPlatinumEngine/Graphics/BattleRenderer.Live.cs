@@ -138,7 +138,8 @@ public sealed partial class BattleRenderer
         shaders.SetGlow(0f, 0f, Vector3.Zero);
         shaders.SetUpright(0f, 0f);
         context.BeginScene();
-        SkyPainter.Draw(anim.Time, context.PartWidth, context.PartHeight, stageLight.Apply(rig.Sky), clouds: Arena.Outdoors);
+        if (Arena.Kind == BattleArena.Distortion) DrawVoid(anim.Time, context.PartWidth, context.PartHeight, stageLight);
+        else SkyPainter.Draw(anim.Time, context.PartWidth, context.PartHeight, stageLight.Apply(rig.Sky), clouds: Arena.Outdoors);
         Rlgl.SetClipPlanes(LiveNear, Far);
         Raylib.BeginMode3D(camera);
         Rlgl.DisableBackfaceCulling();

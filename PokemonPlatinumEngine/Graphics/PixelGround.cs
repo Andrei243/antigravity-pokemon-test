@@ -78,7 +78,7 @@ internal static class PixelGround
         // guide, "The sea floor"; plan 21 · H5). It goes before the Distortion World's stone, which stays the last
         new(TileType.Kelp, new(150, 156, 112, 255), new(166, 170, 124, 255), new(108, 120, 84, 255), new(92, 112, 76, 255), 83),
         // The grey-violet stone of the Distortion World's islands (style guide, "The Distortion World")
-        new(TileType.DistortionGround, new(122, 112, 138, 255), new(136, 126, 152, 255), new(84, 74, 100, 255), new(100, 90, 118, 255), 82)
+        new(TileType.DistortionGround, new(142, 142, 166, 255), new(151, 151, 175, 255), new(106, 104, 132, 255), new(66, 60, 90, 255), 82)
     };
 
     // Livelier land (style guide): moss on rock near what is green, standing water in a marsh
@@ -112,6 +112,10 @@ internal static class PixelGround
         _ => k
     }).ToArray());
 
+    // The Distortion World's rock is its own basalt (style guide, "The Distortion World")
+    private static readonly Kind[] VoidGrounds = Kinds.Select(k => k.Type == TileType.Rock
+        ? k with { Base = new(72, 68, 96, 255), Patch = new(82, 78, 108, 255), Rim = new(140, 136, 176, 255), Mark = new(46, 42, 66, 255) } : k).ToArray();
+
     // Standing water on a cave's floor, the sky's light gone from it; and the glow in the cracks of a cave of fire
     private static readonly Color CavePool = new(70, 92, 120, 255), CavePoolLight = new(98, 124, 152, 255), Ember = new(255, 132, 48, 204), EmberEdge = new(150, 62, 44, 255);
     private static readonly Color RockMoss = new(52, 78, 52, 255), RockMossLight = new(70, 102, 60, 255), Rime = new(96, 124, 170, 255), RimeLight = new(132, 164, 208, 255), Ore = new(206, 152, 78, 255), GemLight = new(140, 164, 246, 255);
@@ -120,11 +124,11 @@ internal static class PixelGround
     private static readonly Color IceBase = Kinds.First(k => k.Type == TileType.Ice).Base;
 
     // A slab set into an island of the Distortion World where a way somewhere is
-    private static readonly Color Slab = new(170, 162, 188, 255);
+    private static readonly Color Slab = new(176, 176, 200, 255);
     private static readonly Color SlabLight = new(204, 198, 218, 255);
     private static readonly Color SlabDark = new(118, 108, 138, 255);
     private static readonly Color SlabJoint = new(76, 68, 94, 255);
-    private static readonly Color SlabMark = new(226, 218, 244, 255);
+    private static readonly Color SlabMark = new(150, 250, 238, (int)ArtSheet.PublicLight);
 
     // Built ground, painted tile for tile with straight edges: paving, bridge decks, walkways and stairs
     private static readonly Color Paving = new(204, 206, 214, 255);
@@ -192,7 +196,7 @@ internal static class PixelGround
         bool cave = map.IsCave, nothing = map.IsVoid;
         // What a natural cave is cut into gives its floor and its rock their shades
         CaveKind? hewn = cave && !map.IsIndoors && map.CaveLook == CaveLook.Rock ? CaveKinds.Of(map) : null;
-        var Kinds = hewn is { } hewnOf ? CaveGrounds[hewnOf] : land != null ? LandGrounds[land.Key] : PixelGround.Kinds;
+        var Kinds = nothing ? VoidGrounds : hewn is { } hewnOf ? CaveGrounds[hewnOf] : land != null ? LandGrounds[land.Key] : PixelGround.Kinds;
         var CaveFloorBase = Kinds[KindOf(TileType.CaveFloor)].Base;
         bool damp = hewn is CaveKind.Sea or CaveKind.Moss, fiery = hewn == CaveKind.Fire;
         // A Gym floored with ice (the Snowpoint Gym's) has ice under everything, as a cave has its floor
@@ -204,7 +208,7 @@ internal static class PixelGround
         TileType? TypeAt(int tx, int ty)
         {
             var type = GroundBaker.TypeAt(map, tx + originX, ty + originY);
-            if (nothing && type is TileType.Void or TileType.LedgeDown or TileType.LedgeLeft or TileType.LedgeRight) return TileType.DistortionGround;
+            if (nothing && type is TileType.Void or TileType.Grass or TileType.FlowerGrass or TileType.TallGrass or TileType.Tree or TileType.TreeTrunk or TileType.LedgeDown or TileType.LedgeLeft or TileType.LedgeRight) return TileType.DistortionGround;
             return cave && type is TileType.LedgeDown or TileType.LedgeLeft or TileType.LedgeRight ? TileType.CaveFloor : type;
         }
         bool IsBuilding(int tx, int ty) => MapStructures.IsBuildingTile(map, tx + originX, ty + originY);
@@ -390,6 +394,9 @@ internal static class PixelGround
                     col = rim ? Kinds[k].Rim
                         : patches[k].At(gx / 3f, gy / 3f) > 0.58f ? Kinds[k].Patch : Kinds[k].Base;
                     if (rim) continue;
+                    // (the Distortion World's stone is broken into plates and its rock into the heads of columns)
+                    if (nothing && Kinds[k].Type == TileType.Rock) { col = Distortion.Top(x + seedX * T, y + seedY * T); continue; }
+                    if (nothing && Kinds[k].Type == TileType.DistortionGround) { col = Distortion.Floor(x + seedX * T, y + seedY * T); continue; }
                     if (Kinds[k].Type == TileType.Rock && turf != null && turf[i] > 0.55f)
                     {
                         float lies = pool.At(gx / 2.6f, gy / 2.6f) + (SoftCanvas.Noise(gx * 2.6f, gy * 2.6f, 881) - 0.5f) * 0.18f
@@ -513,6 +520,24 @@ internal static class PixelGround
 
         // (Without water there is only the canvas's own outermost texel to paint, which a chunk's border cuts off)
         waterMask = water != null || pad == 0 ? PaintWater(c, map, originX, originY, water ?? new float[w * h], w, h) : null;
+
+        // The Distortion World's islands end raggedly over the nothing they hang in, and where a sea lies under them in the
+        // same pale line, with no stones of this world's shores along it
+        if (nothing && water != null)
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float shore = water[y * w + x];
+                    if (shore > 0.3f && GroundBaker.TypeAt(map, x / T + originX, y / T + originY) is not (TileType.Water or TileType.Void))
+                        c.SetRaw(x, y, shore >= 0.5f ? new Color(0, 0, 0, 0) : shore > 0.42f ? Distortion.Brink : Distortion.BrinkTop);
+                }
+        if (nothing)
+            for (int ty = 0; ty < th; ty++)
+                for (int tx = 0; tx < tw; tx++)
+                {
+                    bool Hollow(int dx, int dy) => GroundBaker.TypeAt(map, tx + originX + dx, ty + originY + dy) == TileType.Void;
+                    if (!Hollow(0, 0)) Distortion.Fray(c, tx * T, ty * T, tx + originX, ty + originY, GroundBaker.TypeAt(map, tx + originX, ty + originY) == TileType.Rock, Hollow);
+                }
 
         // Decks and stairs are built things: whole tiles with straight edges, laid over whatever the masks rounded
         bool great = GreatBridges.Of(map) != null;
@@ -650,8 +675,7 @@ internal static class PixelGround
         for (int i = -7; i <= 7; i++)
         {
             int width = Math.Max(1, (7 - Math.Abs(i)) / 3);
-            c.Rect(mx - width, my + i, width * 2, 1, SlabMark);
-            c.Rect(mx + i, my - width, 1, width * 2, SlabMark);
+            for (int k = -width; k < width; k++) { c.SetRaw(mx + k, my + i, SlabMark); c.SetRaw(mx + i, my + k, SlabMark); }
         }
         c.Rect(mx - 1, my - 1, 2, 2, SlabDark);
     }

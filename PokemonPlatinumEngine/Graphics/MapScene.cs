@@ -392,7 +392,7 @@ internal sealed partial class MapScene
             scene.AddLawnDetail(batches);
             if (map.IsCave) scene.AddCaveThings(batches);
             else if (!map.IsVoid && !map.IsUnderwater) scene.AddCrags(batches);
-            if (map.IsVoid) scene.AddLedges(batches); else scene.AddBanks(groundMesh, batches);
+            if (map.IsVoid) { scene.AddLedges(batches); scene.AddStrange(batches); } else scene.AddBanks(groundMesh, batches);
 
             var targets = new BuildingTargets
             {
@@ -702,7 +702,7 @@ internal sealed partial class MapScene
         CaveKind? kind = Map.IsCave && !Map.IsIndoors && Map.CaveLook == CaveLook.Rock ? CaveKinds.Of(Map) : null;
         // and the open country's cliffs in crags ("Livelier land", "Crags and the edges of woods")
         var rock = batches.For(kind is { } cut ? SceneTextures.CaveRock(cut) : Map.CaveLook != CaveLook.Rock ? SceneTextures.CaveFace(Map.CaveLook)
-            : Map.IsIndoors || Map.IsVoid || Map.IsUnderwater ? SceneTextures.RockFace : SceneTextures.CragFaceIn(Land));
+            : Map.IsVoid ? SceneTextures.DistortionFace : Map.IsIndoors || Map.IsUnderwater ? SceneTextures.RockFace : SceneTextures.CragFaceIn(Land));
         var beams = batches.For(SceneTextures.White);
         var beam = GreatBridges.Of(Map) is { } great ? GreatBridges.SteelOf(great).Dark : new Color(104, 74, 54, 255);
         var legs = new List<DeckLeg>();
@@ -901,8 +901,8 @@ internal sealed partial class MapScene
     /// </summary>
     private static void Underside(MeshBuilder mesh, Vector3 a, float topA, Vector3 b, float topB, Vector3 normal, float along)
     {
-        float u0 = along / NatureArt.UndersideTiles, u1 = (along + 1f) / NatureArt.UndersideTiles;
-        float drop = Data.WorldMapBuilder.VoidDrop;
+        float u0 = along / DistortionArt.UndersideTiles, u1 = (along + 1f) / DistortionArt.UndersideTiles;
+        float drop = DistortionArt.UndersideDrop;
         mesh.Quad(a with { Y = topA - drop }, b with { Y = topB - drop }, b with { Y = topB }, a with { Y = topA },
             new(u0, 1f), new(u1, 1f), new(u1, 0f), new(u0, 0f), Color.White, normal);
     }
@@ -1047,6 +1047,7 @@ internal sealed partial class MapScene
                 bool pine = StyleOfTree(tx, ty) == TreeStyle.Pine;
                 var kind = !Map.IsStreamed || grove != Grove.None || snowbound ? pine ? WoodKind.Conifer : WoodKind.Broad
                     : Woods.KindAt(tx, ty, pine, deep, deep && Wooded(tx, ty - 2) && Wooded(tx, ty - 3), Flora.ClimateOf(region, area, () => BySand(tx, ty)));
+                if (Map.IsVoid) { TreeModels.Warped(batches, cx, cz, tx, ty, size, Y(cx, cz)); continue; }
                 if (kind == WoodKind.Conifer) TreeModels.Pine(batches, cx, cz, tx, ty, size, y0: Y(cx, cz), snow: snowbound, season: Palette);
                 else if (kind == WoodKind.Palm) TreeModels.Palm(batches, cx, cz, tx, ty, size, Y(cx, cz), Palette);
                 else if (kind == WoodKind.Clipped) TreeModels.Clipped(batches, tx + 0.5f, ty + 0.5f, (int)(HouseLooks.Hash(area!.Key) % 3), tx, ty, 1f, Y(tx + 0.5f, ty + 0.5f), Palette);
@@ -1211,6 +1212,8 @@ internal sealed partial class MapScene
             {
                 var t = Map.GetGroundTile(tx, ty);
                 bool planted = false;
+                // (the Distortion World's green is its own: AddStrange)
+                if (Map.IsVoid) continue;
                 if (growth != null && t is TileType.Grass or TileType.FlowerGrass && Map.AreaAt(tx, ty)?.Snowbound != true)
                 {
                     Flora.On(growth!, t, tx, ty, grown);
@@ -1292,6 +1295,27 @@ internal sealed partial class MapScene
         return green;
     }
 
+    /// <summary>What grows on the Distortion World's islands and the columns that stand up out of their rock (style guide, "The Distortion World").</summary>
+    private void AddStrange(MeshBatches batches)
+    {
+        var growths = batches.For(SceneTextures.DistortionGrowths, MeshPass.Ground);
+        var stone = batches.For(SceneTextures.White);
+        Color side = new(92, 86, 124, 255), head = new(90, 86, 118, 255), pale = new(118, 114, 148, 255);
+        for (int ty = content.Y; ty < content.Bottom; ty++)
+            for (int tx = content.X; tx < content.Right; tx++)
+            {
+                bool built = false;
+                foreach (var (x, z, wide, high) in Distortion.ColumnsAt(Map, tx, ty))
+                {
+                    built |= high > 0.16f;
+                    stone.Cylinder(new(x, Y(x, z) - 0.02f, z), wide, wide * 0.94f, high * VS, 6, side, cap: true, capColor: Rand(tx, ty, 3211) < 0.4f ? pale : head);
+                }
+                if (built || Distortion.GrowthAt(Map, tx, ty) is not { } grown) continue;
+                float u0 = grown.Look / (float)DistortionArt.Growths, u1 = (grown.Look + 1) / (float)DistortionArt.Growths;
+                TreeModels.Card(growths, MathF.Round((tx + grown.X) * GroundBaker.ArtTile) / GroundBaker.ArtTile, ty + grown.Z, 0.5f, 0.75f * VS, u0, u1, Y(tx + 0.5f, ty + grown.Z), stands: grown.Look is >= 3 and <= 6);
+            }
+    }
+
     /// <summary>
     /// A ledge of the Distortion World is a low ridge: its stone rises gently from the north to a flat top, then drops in a
     /// face. It can be jumped down, not climbed. (Every other place's ledges are banks: <see cref="AddBanks"/>.)
@@ -1299,9 +1323,9 @@ internal sealed partial class MapScene
     private void AddLedges(MeshBatches batches)
     {
         float h = 0.375f * VS;
-        Color lawn = new(136, 126, 152, 255), dirt = new(84, 74, 100, 255);
+        Color lawn = new(142, 142, 166, 255), dirt = new(74, 70, 98, 255);
         var flat = batches.For(SceneTextures.White);
-        var face = batches.For(SceneTextures.RockLedgeFace);
+        var face = batches.For(SceneTextures.DistortionLedge);
         for (int ty = content.Y; ty < content.Bottom; ty++)
         {
             for (int tx = content.X; tx < content.Right; tx++)
@@ -1357,7 +1381,7 @@ internal sealed partial class MapScene
         var outward = westward ? -Vector3.UnitX : Vector3.UnitX;
         var slope = Vector3.Normalize(new Vector3(westward ? 0.7f : -0.7f, 1, 0));
         // (a paler line of its stone)
-        var lip = new Color(170, 160, 190, 255);
+        var lip = new Color(196, 194, 222, 255);
 
         flat.Quad(new(xBack, g, z1), new(xTop, top, z1), new(xTop, top, z0), new(xBack, g, z0), default, default, default, default, lawn, slope);
         flat.Quad(new(xTop, top, z1), new(xFront, top, z1), new(xFront, top, z0), new(xTop, top, z0), default, default, default, default, lawn, Up);

@@ -1,0 +1,301 @@
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+using System.Runtime.CompilerServices;
+using Raylib_cs;
+using PokemonPlatinumEngine.Overworld;
+
+namespace PokemonPlatinumEngine.Graphics;
+
+/// <summary>A piece that floats or rises about the player in the Distortion World, a quad of <see cref="DistortionArt"/>'s sheet standing in the scene.</summary>
+internal readonly record struct VoidPiece(Vector3 At, Rectangle Piece, Color Tint, float Size = 1f, bool Lit = false);
+
+/// <summary>An island far off in the void: where its middle is on the picture in texels, how far off it lies, and how it has come to hang.</summary>
+internal readonly record struct FarIsland(Vector2 At, int Look, int Layer, int Turns);
+
+/// <summary>
+/// The Distortion World as it is seen (style guide, "The Distortion World"): the shattered basalt its islands are made of, what
+/// floats and rises about the player, the islands far off in the void and the shadow that swims among them. Each is a pure function
+/// of the place and the field's clock, never <c>Dice</c>, and the picture's alone: nobody is met in it and nothing is walked on
+/// that wasn't. GPU-free.
+/// </summary>
+internal static class Distortion
+{
+    private const int T = GroundBaker.ArtTile;
+    private static Color Rgb(int r, int g, int b, int a = 255) => new(r, g, b, a);
+    private static float Rand(int x, int y, int salt) => GroundBaker.Rand01(x, y, salt);
+
+    // ------------------------------------------------------------------ the stone
+
+    // The floor one walks: pale plates, split by dark cracks; and the rock that rims it: the heads of basalt columns, much darker
+    private static readonly Color[] Plates = { Rgb(132, 132, 156), Rgb(142, 142, 166), Rgb(151, 151, 175) };
+    private static readonly Color PlateLight = Rgb(178, 180, 202), PlateDark = Rgb(106, 104, 132), Crack = Rgb(66, 60, 90);
+    private static readonly Color[] Heads = { Rgb(62, 58, 84), Rgb(72, 68, 96), Rgb(82, 78, 108), Rgb(94, 90, 122) };
+    private static readonly Color HeadLight = Rgb(126, 124, 158), HeadDark = Rgb(46, 42, 66), HeadCrack = Rgb(30, 26, 46);
+
+    /// <summary>The light in the cracks: marked as lit, so that it glows with the place's own light at every hour.</summary>
+    public static readonly Color Vein = new(86, 226, 214, (int)ArtSheet.PublicLight), VeinEdge = Rgb(74, 118, 140);
+
+    // The nearest of a scatter of points to a texel, one to a cell, and how much nearer it is than the next: the plates' and the
+    // columns' outlines. The same from whichever chunk it is asked
+    private static (int Id, float Edge, float Dx, float Dy) Shard(int px, int py, float cell, float stray, int salt)
+    {
+        float gx = px / cell, gy = py / cell;
+        int cx = (int)MathF.Floor(gx), cy = (int)MathF.Floor(gy);
+        float best = float.MaxValue, next = float.MaxValue, bx = 0f, by = 0f;
+        int id = 0;
+        for (int dy = -1; dy <= 1; dy++)
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                int ax = cx + dx, ay = cy + dy;
+                // (every other row half a cell on, as columns pack)
+                float x = ax + 0.5f + ((ay & 1) == 0 ? 0.25f : -0.25f) + (Rand(ax, ay, salt) - 0.5f) * stray - gx, y = ay + 0.5f + (Rand(ax, ay, salt + 1) - 0.5f) * stray - gy;
+                float d = MathF.Sqrt(x * x + y * y);
+                if (d < best) (next, best, bx, by, id) = (best, d, -x, -y, (ax * 73856093) ^ (ay * 19349663));
+                else if (d < next) next = d;
+            }
+        return (id, (next - best) * cell, bx * cell, by * cell);
+    }
+
+    /// <summary>The floor's stone at a texel of the map.</summary>
+    public static Color Floor(int px, int py)
+    {
+        var (id, edge, dx, dy) = Shard(px, py, 27f, 0.85f, 3101);
+        float broken = SoftCanvas.Noise(px / 150f, py / 130f, 3103);
+        if (edge < 1.5f)
+        {
+            // Light comes up through the cracks where the ground is most broken, in runs that come and go
+            float run = SoftCanvas.Noise(px / 62f, py / 54f, 3105);
+            if (broken > 0.5f && run > 0.44f) return edge < 0.9f ? Vein : VeinEdge;
+            return Crack;
+        }
+        if (edge < 3f) return dx + dy < 0f ? PlateLight : PlateDark;
+        // Here and there a plate has split again
+        if (((id >> 3) & 3) == 0)
+        {
+            float split = MathF.Abs(dx * 0.8f + dy * 0.6f * ((id & 1) == 0 ? 1f : -1f) + 2.5f * MathF.Sin(dy * 0.5f + id % 7));
+            if (split < 0.8f) return PlateDark;
+        }
+        int tone = ((id >> 5) & 0xFF) % Plates.Length;
+        // (chips, two texels across, a shade off)
+        if (Rand(px >> 1, py >> 1, 3107) > 0.975f) return PlateDark;
+        return Plates[tone];
+    }
+
+    /// <summary>The rock's top at a texel of the map: the heads of its columns, each at a height of its own.</summary>
+    public static Color Top(int px, int py)
+    {
+        var (id, edge, dx, dy) = Shard(px, py, 12.5f, 0.42f, 3111);
+        if (edge < 1.1f) return HeadCrack;
+        int tone = Math.Clamp((int)(SoftCanvas.Noise(px / 46f, py / 40f, 3113) * 2.6f + ((id >> 4) & 0xFF) / 255f * 2.2f), 0, Heads.Length - 1);
+        if (edge < 2.3f) return dx + dy < 0f ? tone > 0 ? HeadLight : Heads[3] : HeadDark;
+        return Heads[tone];
+    }
+
+    /// <summary>The line an island ends in over the void, one texel wide, and the one within it.</summary>
+    public static readonly Color Brink = Rgb(196, 194, 222), BrinkTop = Rgb(150, 146, 186);
+
+    /// <summary>
+    /// Frays a tile's edges over the void: notches up to three texels deep along every side but the south, where the underside
+    /// hangs, and a pale line where the stone ends.
+    /// </summary>
+    public static void Fray(PixelCanvas c, int ox, int oy, int mapX, int mapY, bool rock, Func<int, int, bool> isVoid)
+    {
+        bool north = isVoid(0, -1), south = isVoid(0, 1), west = isVoid(-1, 0), east = isVoid(1, 0);
+        if (!north && !south && !west && !east) return;
+        // How deep the edge is bitten at a place along it: in steps, three to a tile, none next to the south side
+        int Bite(int along, int side) => (int)(3.4f * SoftCanvas.Noise(along / 5f, side * 7.3f, 3121));
+        var pale = rock ? BrinkTop : Brink;
+        for (int y = 0; y < T; y++)
+            for (int x = 0; x < T; x++)
+            {
+                int ax = mapX * T + x, ay = mapY * T + y, off = 99;
+                if (north) off = Math.Min(off, y - Bite(ax, mapY));
+                if (west) off = Math.Min(off, x - (south && y > T - 5 ? 0 : Bite(ay, mapX * 2)));
+                if (east) off = Math.Min(off, T - 1 - x - (south && y > T - 5 ? 0 : Bite(ay, mapX * 2 + 1)));
+                // (the corners to the north are broken off)
+                if (north && west) off = Math.Min(off, x + y - 6);
+                if (north && east) off = Math.Min(off, T - 1 - x + y - 6);
+                if (off < 0) { c.SetRaw(ox + x, oy + y, new Color(0, 0, 0, 0)); continue; }
+                if (south) off = Math.Min(off, T - 1 - y);
+                if (off == 0) c.SetRaw(ox + x, oy + y, pale);
+                else if (off == 1 && !rock) c.SetRaw(ox + x, oy + y, PlateLight);
+            }
+    }
+
+    // ------------------------------------------------------------------ what floats and rises
+
+    /// <summary>A tile of nothing.</summary>
+    private static bool IsNothing(Map map, int x, int y) => !map.InBounds(x, y) || map.GetGroundTile(x, y) is TileType.Void;
+
+    /// <summary>How far round the player there is something in the air, in tiles each way.</summary>
+    private const int Across = 15, North = 12, South = 10;
+
+    /// <summary>Everything that floats, falls up or shines round a place.</summary>
+    /// <param name="ground">The drawn height of the ground at a point.</param>
+    public static void Pieces(Map map, float px, float pz, double now, float vs, Func<float, float, float> ground, List<VoidPiece> into)
+    {
+        bool still = Core.Accessibility.ReduceMotion;
+        double clock = still ? 0.0 : now;
+        int x0 = (int)MathF.Floor(px) - Across, x1 = (int)MathF.Floor(px) + Across, z0 = (int)MathF.Floor(pz) - North, z1 = (int)MathF.Floor(pz) + South;
+        float level = ground(px, pz);
+        for (int z = z0; z <= z1; z++)
+            for (int x = x0; x <= x1; x++)
+            {
+                bool nothing = IsNothing(map, x, z);
+                // Splinters of stone hanging in the nothing beside an island, turning over slowly as they bob
+                if (nothing && Rand(x, z, 3131) < 0.1f && Beside(map, x, z))
+                {
+                    int look = (int)(Rand(x, z, 3132) * DistortionArt.Splinters);
+                    float bob = 0.16f * MathF.Sin((float)(clock % 3600.0) * (0.5f + 0.4f * Rand(x, z, 3133)) + 6f * Rand(x, z, 3134));
+                    into.Add(new VoidPiece(new Vector3(x + 0.2f + 0.6f * Rand(x, z, 3135), level - 0.5f - 0.7f * Rand(x, z, 3136) + bob, z + 0.5f), DistortionArt.Splinter(look), Color.White, Lit: true));
+                }
+                // Dust and sparks that fall upward, out of the void and past the islands
+                if (Rand(x, z, 3141) < 0.17f)
+                {
+                    float pace = 0.07f + 0.07f * Rand(x, z, 3142);
+                    double beat = clock * pace + Rand(x, z, 3143);
+                    int n = (int)(Math.Floor(beat) % 100000);
+                    float u = (float)(beat - Math.Floor(beat)), sx = x + Rand(n, x * 31 + z, 3144) + 0.25f * MathF.Sin(u * 7f + x), from = nothing ? -4f : 0.1f, to = nothing ? 4.5f : 3.4f;
+                    float shown = MathF.Min(1f, MathF.Min(u * 5f, (1f - u) * 4f));
+                    bool spark = Rand(x, z, 3145) < 0.45f;
+                    into.Add(new VoidPiece(new Vector3(sx, (nothing ? level : ground(x + 0.5f, z + 0.5f)) + (from + (to - from) * u) * (vs * 0.62f), z + 0.5f), spark ? DistortionArt.Spark((int)(clock * 5.0 + x) & 1) : DistortionArt.Dust(x + z & 1), new Color(255, 255, 255, (int)((spark ? 235f : 200f) * shown))));
+                }
+                if (nothing || !map.InBounds(x, z)) continue;
+                var type = map.GetGroundTile(x, z);
+                // A way somewhere: a shaft of light stands on its slab and sparks climb in it
+                if (type == TileType.DistortionSlab)
+                {
+                    float foot = ground(x + 0.5f, z + 0.5f), pulse = still ? 0.8f : 0.75f + 0.25f * MathF.Sin((float)(clock % 3600.0) * 1.7f);
+                    into.Add(new VoidPiece(new Vector3(x + 0.5f, foot, z + 0.86f), DistortionArt.Shaft, new Color(255, 255, 255, (int)(84f * pulse))));
+                    for (int i = 0; i < 6; i++)
+                    {
+                        double beat = clock * (0.28 + 0.1 * Rand(i, x, 3151)) + Rand(i, z, 3152);
+                        float u = (float)(beat - Math.Floor(beat));
+                        int n = (int)(Math.Floor(beat) % 100000);
+                        into.Add(new VoidPiece(new Vector3(x + 0.18f + 0.64f * Rand(n, i, 3153), foot + 1.5f * u * vs, z + 0.9f), DistortionArt.Spark(i & 1), new Color(255, 255, 255, (int)(240f * MathF.Min(1f, MathF.Min(u * 6f, (1f - u) * 3f))))));
+                    }
+                }
+                // Water that has forgotten which way is down: it climbs an island's side out of the dark and comes apart over its edge
+                else if (RisesAt(map, x, z))
+                {
+                    float top = ground(x + 0.5f, z + 0.5f);
+                    int frame = (int)(clock * 9.0) & 3;
+                    for (int i = 0; i < 3; i++)
+                        into.Add(new VoidPiece(new Vector3(x + 0.5f, top - (i + 1) * vs, z + 1.03f), DistortionArt.Rise(frame, i), new Color(255, 255, 255, 235)));
+                    for (int i = 0; i < 7; i++)
+                    {
+                        double beat = clock * (0.7 + 0.3 * Rand(i, x, 3161)) + Rand(i, z, 3162);
+                        float u = (float)(beat - Math.Floor(beat));
+                        int n = (int)(Math.Floor(beat) % 100000);
+                        into.Add(new VoidPiece(new Vector3(x + 0.18f + 0.64f * Rand(n, i, 3163) + 0.2f * u * (Rand(n, i, 3164) - 0.5f), top + (-0.1f + 1.3f * u) * vs, z + 1.04f), DistortionArt.Drop, new Color(255, 255, 255, (int)(230f * (1f - u)))));
+                    }
+                }
+            }
+    }
+
+    private static bool Beside(Map map, int x, int z)
+    {
+        for (int dz = -2; dz <= 2; dz++) for (int dx = -2; dx <= 2; dx++) if (!IsNothing(map, x + dx, z + dz)) return true;
+        return false;
+    }
+
+    /// <summary>Whether water climbs the south side of a tile: a run of rock over at least four tiles of nothing, one in fourteen.</summary>
+    public static bool RisesAt(Map map, int x, int z)
+    {
+        if (map.GetGroundTile(x, z) != TileType.Rock || Rand(x, z, 3165) >= 1f / 14f) return false;
+        for (int i = 1; i <= 4; i++) if (!map.InBounds(x, z + i) || map.GetGroundTile(x, z + i) != TileType.Void) return false;
+        return map.InBounds(x - 1, z) && map.InBounds(x + 1, z) && !IsNothing(map, x - 1, z) && !IsNothing(map, x + 1, z);
+    }
+
+    // ------------------------------------------------------------------ what grows and stands
+
+    /// <summary>What stands on a tile for the picture alone: a look of <see cref="DistortionArt.Growths"/> and where on the tile, or null.</summary>
+    public static (int Look, float X, float Z)? GrowthAt(Map map, int x, int z)
+    {
+        if (!map.InBounds(x, z)) return null;
+        var type = map.GetGroundTile(x, z);
+        float r = Rand(x, z, 3171), sx = 0.05f + 0.4f * Rand(x, z, 3172), sz = 0.3f + 0.5f * Rand(x, z, 3173);
+        // (the lawn of the import's odd green tile always has something on it)
+        if (type is TileType.Grass or TileType.FlowerGrass) return ((int)(Rand(x, z, 3174) * 3), sx, sz);
+        if (type == TileType.DistortionGround && !map.IsSolid(x, z)) return r < 0.06f ? ((int)(Rand(x, z, 3174) * 3), sx, sz) : null;
+        if (type == TileType.Rock) return r < 0.15f ? (3 + (int)(Rand(x, z, 3174) * 4.99f), sx, sz) : null;
+        return null;
+    }
+
+    /// <summary>The columns that stand up out of a tile of rock: where each is, how wide and how high. None that would hide ground one walks.</summary>
+    public static IEnumerable<(float X, float Z, float Wide, float High)> ColumnsAt(Map map, int x, int z)
+    {
+        if (!map.InBounds(x, z) || map.GetGroundTile(x, z) != TileType.Rock || !map.IsSolid(x, z)) yield break;
+        bool Free(int dz) => !map.InBounds(x, z - dz) || map.IsSolid(x, z - dz);
+        float most = !Free(1) ? 0.14f : !Free(2) ? 0.5f : 1.5f;
+        // (they stand in groups)
+        float crowd = SoftCanvas.Noise(x / 3.2f, z / 3.2f, 3181);
+        if (crowd < 0.54f) yield break;
+        for (int i = 0; i < 4; i++)
+        {
+            if (Rand(x, z, 3182 + i) > crowd) continue;
+            // (a few tall among many low, as broken ground is)
+            float tall = Rand(x, z, 3190 + i), high = most * (0.12f + 0.88f * tall * tall) * Math.Clamp((crowd - 0.44f) * 3.4f, 0.3f, 1f);
+            yield return (x + 0.27f + 0.46f * (i & 1) + 0.16f * (Rand(x, z, 3200 + i) - 0.5f), z + 0.27f + 0.44f * (i >> 1) + 0.12f * (Rand(x, z, 3205 + i) - 0.5f), 0.14f + 0.12f * Rand(x, z, 3210 + i), high);
+        }
+    }
+
+    // ------------------------------------------------------------------ far off in the void
+
+    /// <summary>How much of the camera's way each layer of far islands moves, the farthest first.</summary>
+    public static readonly float[] Parallax = { 0.14f, 0.34f };
+    private static readonly Vector2[] Cells = { new(210f, 150f), new(330f, 250f) };
+
+    /// <summary>The far islands in view, the farthest first.</summary>
+    /// <param name="camera">What the camera looks at, in texels of the picture.</param>
+    /// <param name="size">The picture's width and height in texels.</param>
+    public static void FarIslands(string map, Vector2 camera, Vector2 size, double now, List<FarIsland> into)
+    {
+        int seed = (int)(HouseLooks.Hash(map) % 977);
+        double clock = Core.Accessibility.ReduceMotion ? 0.0 : now;
+        for (int layer = 0; layer < Parallax.Length; layer++)
+        {
+            var cell = Cells[layer];
+            var corner = camera * Parallax[layer] - size / 2f;
+            for (int cy = (int)MathF.Floor(corner.Y / cell.Y) - 1; cy <= (corner.Y + size.Y) / cell.Y + 1; cy++)
+                for (int cx = (int)MathF.Floor(corner.X / cell.X) - 1; cx <= (corner.X + size.X) / cell.X + 1; cx++)
+                {
+                    int s = 3221 + layer * 20 + seed;
+                    if (Rand(cx, cy, s) > 0.72f) continue;
+                    float bob = 3.5f * MathF.Sin((float)(clock % 7200.0) * (0.22f + 0.16f * Rand(cx, cy, s + 1)) + 6.3f * Rand(cx, cy, s + 2));
+                    var at = new Vector2((cx + 0.15f + 0.7f * Rand(cx, cy, s + 3)) * cell.X, (cy + 0.15f + 0.7f * Rand(cx, cy, s + 4)) * cell.Y + bob) - corner;
+                    // (more than half of them hang as an island should; the rest on their heads or their sides)
+                    float way = Rand(cx, cy, s + 5);
+                    into.Add(new FarIsland(at, (int)(Rand(cx, cy, s + 6) * DistortionArt.Islands), layer, way < 0.56f ? 0 : way < 0.76f ? 2 : way < 0.88f ? 1 : 3));
+                }
+        }
+    }
+
+    /// <summary>How long it is from one passing of the shadow to the next, and how long it is in sight, in seconds.</summary>
+    public const double ShadowEvery = 47.0, ShadowFor = 13.0;
+
+    /// <summary>Whether something swims in the void of a map: every floor of the story's way down but the room where it waits and the one it has left.</summary>
+    public static bool HasShadow(string map) => map.StartsWith("DistortionWorld", StringComparison.Ordinal) && !map.EndsWith("Room", StringComparison.Ordinal);
+
+    /// <summary>
+    /// The shadow's way across the picture: the points of its body from its head to its tail, in shares of the picture's width
+    /// about its middle, or none where it isn't passing.
+    /// </summary>
+    public static bool Shadow(double now, Span<Vector2> body)
+    {
+        double beat = (now + 31.0) / ShadowEvery;
+        int n = (int)(Math.Floor(beat) % 100000);
+        float u = (float)((beat - Math.Floor(beat)) * ShadowEvery / ShadowFor);
+        if (u >= 1f || Core.Accessibility.ReduceMotion) return false;
+        float turn = (Rand(n, 0, 3291) < 0.5f ? 0f : MathF.PI) + (Rand(n, 1, 3291) - 0.5f) * 0.9f, aside = (Rand(n, 2, 3291) - 0.5f) * 0.28f;
+        var along = new Vector2(MathF.Cos(turn), MathF.Sin(turn));
+        var across = new Vector2(-along.Y, along.X);
+        for (int i = 0; i < body.Length; i++)
+        {
+            float s = -0.75f + 2.1f * u - i * 0.56f / body.Length;
+            body[i] = along * s + across * (aside + 0.045f * MathF.Sin(s * 8f - (float)now * 1.1f));
+        }
+        return true;
+    }
+}

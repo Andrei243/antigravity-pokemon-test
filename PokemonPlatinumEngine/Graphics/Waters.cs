@@ -20,7 +20,9 @@ internal enum WaterKind : byte
     Fresh,
     /// <summary>A lake in snow country.</summary>
     Cold,
-    Marsh
+    Marsh,
+    /// <summary>The sea under the Distortion World's islands.</summary>
+    Abyss
 }
 
 /// <summary>
@@ -47,7 +49,7 @@ internal static class Waters
     public static void Forget(Map map) => Known.Remove(map);
 
     /// <summary>Whether a map's water is told apart at all: the imported country, never a room, a cave, the void or the sea floor.</summary>
-    public static bool On(Map map) => map.IsStreamed && !map.IsIndoors && !map.IsCave && !map.IsVoid && !map.IsUnderwater;
+    public static bool On(Map map) => map.IsStreamed && !map.IsIndoors && !map.IsCave && !map.IsUnderwater;
 
     private static Table? Of(Map map)
     {
@@ -121,6 +123,12 @@ internal static class Waters
                 off[i] = (byte)d;
             }
 
+        // (the Distortion World's is all one water, and nothing of this world lies in it)
+        if (map.IsVoid)
+        {
+            for (int i = 0; i < off.Length; i++) if (off[i] != 0) kind[i] = (byte)WaterKind.Abyss;
+            return new Table(w, h, kind, off);
+        }
         string region = RegionDatabase.RegionOfMap(map.Name)?.Id ?? "";
         var sea = IsWarm(map, region) ? WaterKind.Tropic : WaterKind.Sea;
         bool lake = map.Name.StartsWith("Lake", StringComparison.OrdinalIgnoreCase);
@@ -320,7 +328,7 @@ internal static class Waters
                 float n = SoftCanvas.Noise(px / 74f, py / 46f, 2203) * 0.7f + SoftCanvas.Noise(px / 19f, py / 13f, 2204) * 0.3f;
                 if (n is > 0.27f and < 0.72f) continue;
                 var kind = KindAt(map, Floor(px, T), Floor(py, T));
-                if (kind is WaterKind.Plain or WaterKind.Marsh || n <= 0.27f && kind != WaterKind.Tropic) continue;
+                if (kind is WaterKind.Plain or WaterKind.Marsh or WaterKind.Abyss || n <= 0.27f && kind != WaterKind.Tropic) continue;
                 byte lies = n >= 0.72f ? (byte)Deep : (byte)Shoal;
                 for (int by = y; by < Math.Min(h, y + 2); by++)
                     for (int bx = x; bx < Math.Min(w, x + 2); bx++) bed[by * w + bx] = lies;
@@ -378,7 +386,7 @@ internal static class Waters
     public static bool HasFloe(Map map, int x, int y)
     {
         if (!map.InBounds(x, y) || PixelGround.CurrentCode(map, x, y) != 0 || SoftCanvas.Noise(x / 5f, y / 4f, 2215) < 0.5f) return false;
-        if (KindAt(map, x, y) is var kind && kind == WaterKind.Plain || kind != WaterKind.Cold && map.AreaAt(x, y)?.Snowbound != true) return false;
+        if (KindAt(map, x, y) is var kind && kind is WaterKind.Plain or WaterKind.Abyss || kind != WaterKind.Cold && map.AreaAt(x, y)?.Snowbound != true) return false;
         for (int dy = -1; dy <= 1; dy++)
             for (int dx = -1; dx <= 1; dx++)
                 if (!GroundBaker.IsWaterAt(map, x + dx, y + dy) || map.InBounds(x + dx, y + dy) && (map.DeckAt(x + dx, y + dy) != null || map.BehaviourAt(x + dx, y + dy) == TileBehavior.Waterfall)) return false;

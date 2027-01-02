@@ -38,6 +38,8 @@ internal sealed class FieldShaders
     public Shader SoftWater { get; private set; }
     public Shader Sprite { get; private set; }
     public Shader Light { get; private set; }
+    /// <summary>The void the Distortion World hangs in (style guide, "The Distortion World").</summary>
+    public Shader Void { get; private set; }
     public Shader Post { get; private set; }
     public Shader Down { get; private set; }
     public Shader Smooth { get; private set; }
@@ -468,6 +470,54 @@ void main()
     finalColor = vec4(ApplyFog(color, fragWorld), 1.0);
 }";
 
+    // The void of the Distortion World: clouds wound round a heart a long way down, in flat steps of colour and whole texels of
+    // the field. texture0 is a noise that repeats (DistortionArt.Noise); its turns about the heart are whole, so no seam shows
+    private const string VoidFragment = @"#version 330
+in vec2 fragTexCoord;
+in vec4 fragColor;
+uniform sampler2D texture0;
+uniform vec2 size;
+uniform vec2 heart;
+uniform vec2 way;
+uniform float time;
+uniform float lair;
+out vec4 finalColor;
+const vec3 steps[8] = vec3[8](
+    vec3(13, 10, 27), vec3(22, 16, 43), vec3(34, 23, 62), vec3(49, 31, 83), vec3(66, 42, 104), vec3(62, 70, 128), vec3(70, 112, 152), vec3(150, 204, 208));
+const vec3 red[8] = vec3[8](
+    vec3(13, 8, 22), vec3(24, 12, 34), vec3(40, 16, 48), vec3(62, 20, 62), vec3(92, 26, 72), vec3(130, 38, 76), vec3(176, 66, 84), vec3(236, 170, 150));
+float Hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float Cloud(vec2 p) { return texture(texture0, p).r; }
+void main()
+{
+    vec2 p = floor(fragTexCoord * size);
+    vec2 d = (p - heart) * vec2(1.0, 1.35) / 260.0;
+    float r = length(d) + 0.02, a = atan(d.y, d.x) / 6.2831853, l = log(r);
+    // Two clouds wound round the heart, one faster than the other, and one that lies across them and goes with the camera
+    float wound = Cloud(vec2(a * 2.0 + l * 0.62 - time * 0.006, l * 0.34 + time * 0.011));
+    float inner = Cloud(vec2(a * 3.0 + l * 1.1 - time * 0.013, l * 0.6 + time * 0.02) + 0.37);
+    float across = Cloud((p + way) / vec2(620.0, 400.0) + vec2(time * 0.0016, 0.0));
+    float arms = 0.5 + 0.5 * sin(a * 6.2831853 * 2.0 + l * 4.2 - time * 0.07);
+    float v = wound * 0.46 + inner * 0.24 + across * 0.3 - 0.1 + (arms - 0.5) * 0.16;
+    v = v * (0.62 + 0.5 * exp(-r * 1.1)) + 0.34 * exp(-r * 3.4) * (1.0 + lair * 0.5);
+    float rung = clamp(v * 8.6, 0.0, 7.99);
+    // (the border between two steps is broken by a texel's pattern, as the field's art is)
+    float speck = (mod(p.x + p.y * 2.0, 4.0) < 1.0 ? 0.16 : 0.0);
+    int k = int(min(rung + speck, 7.99));
+    vec3 color = mix(steps[k], red[k], lair * 0.72 + (1.0 - lair) * 0.55 * smoothstep(0.62, 0.8, across) * step(2.0, rung));
+    // Lights so far off that they do not move with anything, each opening and closing
+    vec2 q = p + floor(way * 0.3), c = floor(q / 19.0), f = q - c * 19.0;
+    vec2 o = 2.0 + floor(vec2(Hash(c), Hash(c + 7.0)) * 15.0);
+    float beat = fract(time * 0.11 * (0.5 + Hash(c + 3.0)) + Hash(c + 11.0));
+    if (Hash(c + 19.0) > 0.74 && beat < 0.6)
+    {
+        float reach = beat > 0.15 && beat < 0.4 && Hash(c + 23.0) > 0.7 ? 1.0 : 0.0;
+        vec2 e = abs(f - o);
+        if (e.x + e.y <= reach) color = mix(color, e.x + e.y < 0.5 ? vec3(214, 236, 244) : vec3(112, 138, 186), 0.85);
+    }
+    finalColor = vec4(color / 255.0, 1.0);
+}";
+
     // HD-2D billboards: pixel-art sprites lit by the scene's sun and sky, without self-shadowing
     private const string SpriteFragment = @"#version 330
 in vec2 fragTexCoord;
@@ -767,13 +817,14 @@ out vec4 finalColor;
 " + ShadowFunctions + FogFunctions + CloudFunctions + @"
 // The colours of each kind of water (Waters.WaterKind, a row to a kind): the shallows, the mid and the deep band of the
 // shore, then three steps of open water (style guide, ""Seas, lakes and beaches"")
-const vec3 waters[36] = vec3[36](
+const vec3 waters[42] = vec3[42](
     vec3(116, 184, 232), vec3(76, 146, 214), vec3(58, 118, 190), vec3(58, 118, 190), vec3(58, 118, 190), vec3(58, 118, 190),
     vec3(122, 200, 230), vec3(76, 152, 214), vec3(58, 122, 194), vec3(50, 108, 180), vec3(42, 94, 162), vec3(36, 82, 146),
     vec3(140, 226, 222), vec3(84, 194, 214), vec3(58, 152, 206), vec3(48, 126, 192), vec3(40, 104, 172), vec3(34, 86, 152),
     vec3(132, 190, 204), vec3(88, 152, 182), vec3(66, 126, 164), vec3(58, 112, 152), vec3(52, 100, 140), vec3(46, 90, 128),
     vec3(168, 204, 224), vec3(120, 166, 200), vec3(92, 140, 182), vec3(80, 124, 168), vec3(70, 110, 154), vec3(62, 98, 142),
-    vec3(136, 160, 138), vec3(104, 136, 124), vec3(84, 116, 112), vec3(76, 106, 106), vec3(70, 98, 100), vec3(64, 90, 94));
+    vec3(136, 160, 138), vec3(104, 136, 124), vec3(84, 116, 112), vec3(76, 106, 106), vec3(70, 98, 100), vec3(64, 90, 94),
+    vec3(104, 112, 176), vec3(66, 66, 124), vec3(44, 42, 92), vec3(38, 36, 84), vec3(33, 30, 74), vec3(28, 25, 64));
 // What lies on the bed (Waters.BedColours, the same list)
 const vec3 beds[29] = vec3[29](
     vec3(0, 0, 0), vec3(232, 220, 176), vec3(188, 178, 146), vec3(34, 84, 74), vec3(56, 116, 86), vec3(98, 152, 100),
@@ -822,7 +873,7 @@ void main()
     }
     // What the mask's green and blue say (Waters.Green, Waters.Blue): the current, whether a beach is near, the kind of
     // water; how far out it is and what lies on the bed, looked at through a surface that shifts it by a texel
-    int green = int(mask.g * 255.0 + 0.5), kind = min(green & 7, 5) * 6;
+    int green = int(mask.g * 255.0 + 0.5), kind = min(green & 7, 6) * 6;
     bool beach = ((green >> 3) & 1) == 1;
     int out4 = int(mask.b * 255.0 + 0.5) >> 6;
     vec3 shallow = waters[kind] / 255.0, middle = waters[kind + 1] / 255.0, deep = waters[kind + 2 + out4] / 255.0;
@@ -934,6 +985,9 @@ void main()
             else if (qf.y == so.y + 1.0 && from >= 1.0) color = waveDark;
         }
     }
+
+    // The water of the Distortion World takes nothing of the sea's blue: its foam and its marks are its own violets
+    if (kind == 36) color = mix(color, mix(deep, vec3(0.72, 0.74, 0.96), dot(color, vec3(0.3, 0.5, 0.2))), 0.8);
 
     float shadow = Shadow(fragLight);
     float sun = max(sunDir.y, 0.0) * shadow * CloudLight(fragWorld);
@@ -1361,6 +1415,7 @@ void main()
         Sprite = Gpu.ShaderFrom(CommonVertex, SpriteFragment, "shader");
         Light = Gpu.ShaderFrom(CommonVertex, LightFragment, "shader");
         Post = Gpu.ShaderFrom(PostVertex, PostFragment, "shader");
+        Void = Gpu.ShaderFrom(PostVertex, VoidFragment, "shader");
         Down = Gpu.ShaderFrom(PostVertex, DownFragment, "shader");
         Smooth = Gpu.ShaderFrom(PostVertex, SmoothFragment, "shader");
         DepthCopy = Gpu.ShaderFrom(PostVertex, DepthCopyFragment, "shader");
@@ -1389,7 +1444,7 @@ void main()
     public void Unload()
     {
         if (!Loaded) return;
-        foreach (var shader in new[] { World, Depth, Prepass, Character, Outline, CharacterSkinned, DepthSkinned, OutlineSkinned, Water, SoftWater, Sprite, Light, Post, Down, Smooth, DepthCopy, Blur, Ssao })
+        foreach (var shader in new[] { World, Depth, Prepass, Character, Outline, CharacterSkinned, DepthSkinned, OutlineSkinned, Water, SoftWater, Sprite, Light, Void, Post, Down, Smooth, DepthCopy, Blur, Ssao })
         {
             Gpu.Unload(shader);
         }
@@ -1809,6 +1864,16 @@ void main()
         Raylib.SetShaderValueTexture(Post, Location(Post, "bloomTex"), bloom);
         Raylib.SetShaderValueTexture(Post, Location(Post, "aoTex"), ao);
         Raylib.SetShaderValueTexture(Post, Location(Post, "depthTex"), depth);
+    }
+
+    /// <summary>What the void's program is told: the picture's size in texels, where the heart of its whirl is, how far the camera has come, the time, and how near the lair it is.</summary>
+    public void SetVoid(Vector2 size, Vector2 heart, Vector2 way, float time, float lair)
+    {
+        Set(Void, "size", size);
+        Set(Void, "heart", heart);
+        Set(Void, "way", way);
+        Set(Void, "time", time);
+        Set(Void, "lair", lair);
     }
 
     public void SetSmooth(Vector2 texel) => Set(Smooth, "texel", texel);

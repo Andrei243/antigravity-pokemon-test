@@ -72,6 +72,7 @@ internal static partial class BattleArenas
             case BattleArena.City: City(b); break;
             case BattleArena.Sky: Sky(b); break;
             case BattleArena.StarBase: StarBase(b); break;
+            case BattleArena.Distortion: DistortionWorld(b); break;
             default: Meadow(b, spec); break;
         }
     }

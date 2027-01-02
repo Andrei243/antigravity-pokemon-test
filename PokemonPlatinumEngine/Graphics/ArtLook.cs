@@ -165,14 +165,15 @@ internal static class ArtLook
     /// deep violet that far islands fade into; the colour is drained and the corners close in.
     /// </summary>
     public static readonly LightRig VoidFieldRig = new(
-        new SceneLighting(Dir(-0.32f, 0.88f, 0.34f), V(0.5f, 0.48f, 0.6f), V(0.46f, 0.42f, 0.58f), V(0.3f, 0.36f, 0.38f)),
-        Rgb(36, 30, 50), V(0.16f, 0.13f, 0.21f), 0.4f, 40f, 76f,
+        new SceneLighting(Dir(-0.32f, 0.88f, 0.34f), V(0.58f, 0.57f, 0.64f), V(0.5f, 0.49f, 0.62f), V(0.28f, 0.38f, 0.44f)),
+        Rgb(22, 16, 43), V(0.12f, 0.09f, 0.2f), 0.4f, 40f, 76f,
         FieldDayPost with
         {
-            BloomThreshold = 0.92f, BloomStrength = 0.2f, Saturation = 0.78f, Contrast = 1.08f,
-            ShadowTint = V(0.92f, 0.86f, 1.16f), HighlightTint = V(0.98f, 1.03f, 1.0f), Vignette = 0.42f
+            BloomThreshold = 0.78f, BloomStrength = 0.34f, Saturation = 0.96f, Contrast = 1.08f,
+            ShadowTint = V(0.94f, 0.88f, 1.14f), HighlightTint = V(0.98f, 1.03f, 1.02f), Vignette = 0.38f
         },
-        0f, 0.32f, NoSky);
+        0.9f, 0.36f, NoSky)
+        { GlowColor = V(0.36f, 0.98f, 0.94f) };
 
     /// <summary>
     /// The field inside a cave (style guide, "Caves"): it ignores the clock. A low warm key from the upper left,
@@ -538,6 +539,7 @@ internal static class ArtLook
         Overworld.BattleArena.Sand => SandGrade(BattleRig(hour)),
         Overworld.BattleArena.Cave => CaveRig,
         Overworld.BattleArena.Underwater => UnderwaterArenaRig,
+        Overworld.BattleArena.Distortion => VoidArenaRig,
         Overworld.BattleArena.Indoors => AtHour(hour, RoomBattleRigFor),
         Overworld.BattleArena.Gym or Overworld.BattleArena.League => HallRig(spec.Theme, spec.Kind == Overworld.BattleArena.League),
         _ => BattleRig(hour)
@@ -773,6 +775,20 @@ internal static class ArtLook
             ShadowTint = V(0.84f, 0.96f, 1.12f), HighlightTint = V(0.94f, 1.04f, 1.02f), Vignette = 0.32f
         },
         0f, 0.35f, new SkyColors(Rgb(92, 170, 184), Rgb(46, 112, 132), Rgb(20, 56, 80), Rgb(92, 170, 184), 0f));
+
+    /// <summary>
+    /// The Distortion World in battle (style guide, "Arenas (G8)"): it ignores the clock. A cool pale key from high over the
+    /// left, violet light all round and a teal bounce out of the void; far islands sink into a deep violet.
+    /// </summary>
+    public static readonly LightRig VoidArenaRig = new(
+        new SceneLighting(Dir(-0.42f, 0.8f, 0.46f), V(0.72f, 0.69f, 0.74f), V(0.4f, 0.38f, 0.54f), V(0.22f, 0.36f, 0.42f)),
+        Rgb(30, 20, 54), V(0.16f, 0.1f, 0.28f), 0.72f, 30f, 105f,
+        BattleDayPost with
+        {
+            BloomThreshold = 0.72f, BloomStrength = 0.4f, Saturation = 1f, Contrast = 1.07f,
+            ShadowTint = V(0.92f, 0.86f, 1.16f), HighlightTint = V(1f, 1.02f, 1.02f), Vignette = 0.34f
+        },
+        1f, 0.6f, new SkyColors(Rgb(24, 16, 46), Rgb(44, 28, 80), Rgb(66, 40, 104), Rgb(70, 46, 110), 0f));
 
     /// <summary>A room in battle: the indoor light of the time of day, graded like the battles.</summary>
     public static LightRig RoomBattleRigFor(TimeOfDay time)

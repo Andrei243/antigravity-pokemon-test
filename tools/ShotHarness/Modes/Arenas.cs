@@ -51,6 +51,8 @@ partial class Harness
         // A sky battle's stage (plan 14 · B2), by day and after dark
         Arena("a42_sky", BattleArena.Sky);
         Arena("a43_sky_night", BattleArena.Sky, time: TimeOfDay.Night);
+        // The Distortion World's, whose light ignores the clock
+        Arena("a44_distortion", BattleArena.Distortion);
         engine.Settings.TimeOfDay = TimeOfDay.Day;
         engine.ApplySettings(window: false);
     }
