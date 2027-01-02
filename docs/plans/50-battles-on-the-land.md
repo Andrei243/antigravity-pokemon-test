@@ -356,7 +356,7 @@ Left for the batches after it, beside what IP4 to IP7 left:
 - **Beams that set off as their blow lands** (Light of Ruin) are at the foe a tenth of a second after it: their recipe has it so, and a stage doesn't show it.
 - **Doom Desire's strike**, turns later, is the stage's (IP11).
 
-Looked at: every move of the batch on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck, the electric ones against a Lechonk; those mended were shot again, and then the whole batch once more with every frame held to the checks: FINAL. Some forty that the rules refuse there were shown by hand, without their real line. `demo` (87 shots) and `battle` (46) are the same to the pixel as before the session. Not looked at: the batch by birds, serpents, floaters or fish, by a foe, by a very large or very small user, any region but Paldea, a film. Not measured: the frame.
+Looked at: every move of the batch on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck, the electric ones against a Lechonk; those mended were shot again, and then the whole batch once more with every frame held to the checks, and every check held. Some forty that the rules refuse there were shown by hand, without their real line. `demo` (87 shots) and `battle` (46) are the same to the pixel as before the session. Not looked at: the batch by birds, serpents, floaters or fish, by a foe, by a very large or very small user, any region but Paldea, a film. Not measured: the frame.
 
 **Question for the user**: none of its own; the moves whose line shows nothing are IP6's first question, and four more wait for its answer.
 
