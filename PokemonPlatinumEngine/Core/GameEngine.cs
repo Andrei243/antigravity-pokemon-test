@@ -1343,11 +1343,11 @@ public partial class GameEngine
     /// so a save between the two would hold neither).
     /// </summary>
     private bool CanSaveNow => gameStarted && flow.State == GameState.Overworld && !flow.Runner.IsRunning && !flow.Arrived
-        && flow.TrainerApproach == null && flow.Fishing == null && flow.Trap == null && panelRide == null && slabRide == null && !PuzzleHoldsField && noble == null
+        && flow.TrainerApproach == null && flow.Fishing == null && flow.Trap == null && panelRide == null && slabRide == null && fallRide == null && !PuzzleHoldsField && noble == null
         && fieldThrow == null && !TeamIsEntered && !TrialUnderWay;
 
     /// <summary>Whether a warp panel has the player now, spinning before or after its carry (the playthrough bot waits it out).</summary>
-    internal bool RidingAPanel => panelRide != null || slabRide != null;
+    internal bool RidingAPanel => panelRide != null || slabRide != null || fallRide != null;
 
     /// <summary>The close button's question answered: back to the game, or out of it (after saving, for SAVE AND QUIT).</summary>
     internal void AnswerClose(CloseChoice choice)
@@ -2338,6 +2338,11 @@ public partial class GameEngine
             RideTheSlab(dt);
             return;
         }
+        if (fallRide != null)
+        {
+            RideTheFall(dt);
+            return;
+        }
 
         // A scene being skipped has the field while its dark closes and opens (plan 12 · Q20)
         if (UpdateSkip(dt)) return;
@@ -2568,7 +2573,7 @@ public partial class GameEngine
                      .Where(n => n.IsPokemon && n.Species != null && Math.Abs(n.GridX - flow.Player.GridX) <= CharacterReach && Math.Abs(n.GridY - flow.Player.GridY) <= CharacterReach)
                      .Select(n => n.Species!).Distinct())
             // (in a region whose people are grown, the sprites of a grown region's scale: plan 30 · FM6)
-            if (!FieldSprites.Ready(Summit.Is(flow.Map) && Summit.IsLord(species) ? FieldSprites.LordName(species) : KitHere == Data.CharacterKit.Grown ? FieldSprites.GrownName(species) : species)) flow.WantModel(species);
+            if (!FieldSprites.Ready(FieldSprites.NameOn(flow.Map, species, KitHere == Data.CharacterKit.Grown))) flow.WantModel(species);
     }
 
     private readonly HeldKey poketchAcross = new(), poketchDown = new();
@@ -3184,6 +3189,12 @@ public partial class GameEngine
             return;
         }
 
+        // Its falling water takes a surfer up or down with it
+        if (TakesTheFall(warp))
+        {
+            SurfIntoTheFall(warp);
+            return;
+        }
         // A slab of the Distortion World carries whoever steps onto it
         if (TakesASlab(warp))
         {

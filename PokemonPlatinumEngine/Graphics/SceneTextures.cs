@@ -24,7 +24,7 @@ internal static class SceneTextures
     {
         ownerThread = Environment.CurrentManagedThreadId;
         _ = White; _ = Bark; _ = BirchBark; _ = PalmBark; _ = Frond; _ = Plants; _ = Leaves; _ = LeafShell; _ = Needles; _ = TallGrass; _ = Kelp; _ = LawnTuft; _ = Flowers; _ = Reeds; _ = LilyPads; _ = Floes; _ = LedgeFaceIn(SeasonPalette.Default); _ = RockLedgeFace;
-        _ = BankFaceIn(SeasonPalette.Default); _ = RockFace; _ = PowerFace; _ = Waterfall; _ = IslandUnderside; _ = DistortionFace; _ = DistortionLedge; _ = DistortionGrowths; _ = DistortionGleam; _ = DistortionRaft;
+        _ = BankFaceIn(SeasonPalette.Default); _ = RockFace; _ = PowerFace; _ = Waterfall; _ = IslandUnderside; _ = DistortionFace; _ = DistortionLedge; _ = DistortionGrowths; _ = DistortionGleam; _ = DistortionRaft; _ = DistortionFall;
         _ = LeagueFace(LeagueArt.Stone.Slate); _ = LeagueFace(LeagueArt.Stone.Basalt); _ = LeagueFace(LeagueArt.Stone.Marble);
         _ = LeagueFace(LeagueArt.Stone.Sandstone); _ = RoomFace;
         _ = TimberFace; _ = CaveFace(CaveLook.Ruins); _ = CaveFace(CaveLook.Charred);
@@ -219,6 +219,7 @@ internal static class SceneTextures
     public static Texture2D DistortionLedge => Get("distortion_ledge", DistortionArt.LedgeFace, repeat: true);
     public static Texture2D Distortion => Get("distortion", DistortionArt.Sheet, repeat: false);
     public static Texture2D DistortionRaft => Get("distortion_raft", DistortionArt.Raft, repeat: false);
+    public static Texture2D DistortionFall => Get("distortion_fall", DistortionArt.Fall, repeat: true);
     public static Texture2D DistortionGrowths => Get("distortion_growths", DistortionArt.GrowthSheet, repeat: false);
     public static Texture2D DistortionGleam => Get("distortion_gleam", DistortionArt.Gleam, repeat: false);
     public static Texture2D VoidIslands => Get("void_islands", DistortionArt.IslandSheet, repeat: false);

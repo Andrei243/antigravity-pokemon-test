@@ -26242,12 +26242,15 @@ from the trigger at 15,14 of DistortionWorldGiratinaRoom
 way -
   > Giratina hangs in the dark before Lucas, and its eyes do not leave them.
   * scene distortion_world_giratina_room.Giratina comes down
-  * fade out
+  * letterbox on
+  * camera Pan 15 11
+  * effect Shadow 15 14 Left
+  * sound thunder_rumble
   * cry Giratina-Origin
   * camera Shake
-  * fade in
-  * camera Pan 15 13
   * effect Ripple 15 13
+  * emote player Exclaim
+  * letterbox off
   * camera Release
   * endscene
   = VAR_DISTORTION_WORLD_PROGRESS 0 -> 13
@@ -26272,8 +26275,8 @@ way 0
   * scene distortion_world_giratina_room.Giratina
   * music stop
   * letterbox on
-  * camera Pan 15 13
-  * camera Zoom 1.4
+  * camera Pan 15 11
+  * camera Zoom 1.15
   * effect Shadow 15 13 Left
   * slowmo 0.5
   * effect Ripple 15 13

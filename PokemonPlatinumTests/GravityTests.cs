@@ -162,4 +162,33 @@ public class GravityTests
                     Assert.NotEqual(TileType.Tree, map.GetGroundTile(x, z));
                 }
     }
+
+    [Fact]
+    public void GiratinaIsVastInItsOwnRoomAndAsEverElsewhere()
+    {
+        var room = new Map(8, 8) { Name = "DistortionWorldGiratinaRoom", Setting = MapSetting.Void };
+        string vast = FieldSprites.NameOn(room, "Giratina-Origin", false);
+        Assert.Equal("Giratina-Origin", FieldSprites.ModelOf(vast));
+        Assert.True(FieldSprites.HeightOf(vast) > 5f);
+        Assert.Equal(FieldSprites.Vast, FieldSprites.GrownClassOf(FieldSprites.HeightOf(vast)));
+        Assert.Equal("Mesprit", FieldSprites.NameOn(room, "Mesprit", false));
+        var cave = new Map(8, 8) { Name = "TurnbackCaveGiratinaRoom", Setting = MapSetting.Cave };
+        Assert.Equal("Giratina", FieldSprites.NameOn(cave, "Giratina", false));
+        // A tall Pokémon of a grown region keeps the card it had
+        Assert.Equal(FieldSprites.Giant, FieldSprites.GrownClassOf(3.7f));
+    }
+
+    [Fact]
+    public void TheFallStandsInTheWaterItIsSurfedIntoOnBothFloors()
+    {
+        var world = World.LoadAll().Single(w => w.Index.Region == "Sinnoh");
+        foreach (var map in world.BuildMaps().Where(m => m.Name is "DistortionWorldB4F" or "DistortionWorldB5F"))
+        {
+            var fall = Distortion.FallOn(map.Name)!.Value;
+            var ways = map.Warps.Where(w => map.IsDeepWater(w.SourceX, w.SourceY)).ToList();
+            Assert.Equal(4, ways.Count);
+            Assert.All(ways, w => Assert.True(w.SourceX >= fall.X - 0.01f && w.SourceX < fall.X + fall.Wide && w.SourceY >= fall.Z - 0.5f && w.SourceY < fall.Z + fall.Deep));
+        }
+        Assert.Null(Distortion.FallOn("DistortionWorldB6F"));
+    }
 }

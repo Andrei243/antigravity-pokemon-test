@@ -91,6 +91,48 @@ public partial class GameEngine
         });
     }
 
+    /// <summary>Water of the Distortion World that falls from a floor's ceiling to the next floor has a surfer: the warp, how long, and whether they have come through.</summary>
+    private (Warp Warp, float Clock, bool Arrived)? fallRide;
+
+    private bool TakesTheFall(Warp warp) =>
+        flow.Map.IsVoid && !Accessibility.ReduceMotion && flow.Player.Mode == TravelMode.Surfing && FloorOf(flow.Map.Name) != null && FloorOf(warp.TargetMap) != null
+        && flow.Map.IsDeepWater(warp.SourceX, warp.SourceY);
+
+    private void SurfIntoTheFall(Warp warp)
+    {
+        AudioManager.PlaySound("surf");
+        fallRide = (warp, 0f, false);
+    }
+
+    // Whichever way it is taken, the far end is overhead: into the water's foot, up with it out of sight, and down it again on
+    // the other side, where what was up is down
+    private void RideTheFall(float dt)
+    {
+        var (warp, clock, arrived) = fallRide!.Value;
+        clock += dt;
+        fallRide = (warp, clock, arrived);
+        flow.Player.StandStill(dt);
+        const float seconds = 1.15f, far = 9f;
+        float s = Math.Clamp(clock / seconds, 0f, 1f);
+        world.Lift = far * (arrived ? 1f - s * s : s * s * s);
+        if (s < 1f) return;
+        if (arrived)
+        {
+            AudioManager.PlaySound("dive");
+            fallRide = null;
+            world.Lift = 0f;
+            return;
+        }
+        PlayAreaMusic(MapDatabase.Get(warp.TargetMap), warp.TargetX, warp.TargetY);
+        StartTransition(GameState.Overworld, () =>
+        {
+            ComeOffTheSlab(warp);
+            flow.Player.ComeDownOn(flow.Map);
+            fallRide = (warp, 0f, true);
+            world.Lift = far;
+        });
+    }
+
     private bool slabGoesDown;
 
     // What coming through any way does, once the slab has come to rest

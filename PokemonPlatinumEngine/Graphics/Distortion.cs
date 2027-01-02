@@ -194,6 +194,17 @@ internal static class Distortion
             }
     }
 
+    /// <summary>
+    /// Where water falls between a floor and the ceiling over it, on the map's own tiles: B4F's ceiling lets it fall into B5F's
+    /// pool, and seen from either end it comes from overhead. Null where none does.
+    /// </summary>
+    public static (float X, float Z, float Wide, float Deep)? FallOn(string map) => map switch
+    {
+        "DistortionWorldB4F" => (104f, 42.1f, 2f, 3.8f),
+        "DistortionWorldB5F" => (47f, 42.1f, 2f, 3.8f),
+        _ => null
+    };
+
     private static bool Beside(Map map, int x, int z)
     {
         for (int dz = -2; dz <= 2; dz++) for (int dx = -2; dx <= 2; dx++) if (!IsNothing(map, x + dx, z + dz)) return true;

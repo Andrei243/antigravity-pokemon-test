@@ -110,6 +110,37 @@ internal static class DistortionArt
         return c;
     }
 
+    // ------------------------------------------------------------------ water that falls between floors
+
+    /// <summary>A strand of the falling water: two tiles across, four high and repeating that way; two strands side by side, the body of it and the white that runs before it.</summary>
+    public const int FallWide = 64, FallHigh = 128;
+
+    public static PixelCanvas Fall()
+    {
+        var c = new PixelCanvas(FallWide * 2, FallHigh);
+        for (int x = 0; x < FallWide; x++)
+            for (int y = 0; y < FallHigh; y++)
+            {
+                // Its sides are ragged, and come round where the sheet repeats
+                int ragged = 2 + (int)(2.6f + 2.6f * MathF.Sin(y * MathF.Tau / 64f + (x < 32 ? 0f : 2f)) + 1.4f * MathF.Sin(y * MathF.Tau / 21.33f));
+                int side = Math.Min(x, FallWide - 1 - x);
+                // Strands two to five texels wide, each at a shade of its own, that shift a texel now and then on their way down
+                int strand = (x + (int)(1.5f * MathF.Sin(y * MathF.Tau / 128f + x * 0.4f))) / 3;
+                float shade = Rand(strand, 1, 3431), run = ((y + (int)(Rand(strand, 2, 3431) * 128f)) % 128) / 128f;
+                if (side >= ragged)
+                {
+                    var body = shade < 0.3f ? Rgb(48, 40, 118) : shade < 0.62f ? Rgb(66, 56, 150) : shade < 0.86f ? Rgb(92, 82, 184) : Rgb(128, 120, 214);
+                    if (side < ragged + 2) body = Rgb(178, 172, 240);
+                    c.SetRaw(x, y, body with { A = (byte)(shade < 0.3f ? 205 : 185) });
+                }
+                // The white before it: long broken streaks, thickest at the sides
+                float much = side < ragged + 9 ? 0.5f : 0.26f;
+                if (side >= ragged - 1 && Rand(strand, 3, 3431) < much && run < 0.34f + 0.3f * shade)
+                    c.SetRaw(FallWide + x, y, run < 0.03f || x % 3 == 2 && shade < 0.5f ? Rgb(178, 172, 240, 200) : Rgb(236, 234, 255, 225));
+            }
+        return c;
+    }
+
     // ------------------------------------------------------------------ the slabs that carry
 
     /// <summary>A slab that carries whoever stands on it: its top, a tile of the field's own slab, and under it the face it shows, a clump of columns that ends in points.</summary>

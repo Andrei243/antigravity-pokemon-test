@@ -18,7 +18,7 @@
 #
 # The shadows are a shadow sweeping across the room (plan 09 · L11's effect), Giratina's cry and a shake of the
 # picture; its coming down out of the dark (the original's EVENT_CMD_PLAY_GIRATINA_ARRIVAL, the sky darkening as it
-# descends) is the script's fade, the camera rising to it and the air wavering, and the battle's own beat is plan 29's
+# descends) is the renderer's, the camera rising to it and the air wavering, and the battle's own beat is plan 29's
 # (below); the stones that rise and sink as the player comes and goes are there all the time. The Griseous Orb is in
 # the room Turnback Cave's portal leads to, as in the original.
 
@@ -56,18 +56,24 @@ script Arrival
   setvar VAR_DISTORTION_WORLD_PROGRESS 13
   scene "Giratina comes down"
   face player up
-  fade out 0.6
-  cry "Giratina-Origin"
-  camera shake 1.0
-  show giratina
-  fade in 0.8
-  # The camera rises to where it hangs over the head of the stones
-  camera pan 15 13 1.2
-  effect ripple 15 13
+  letterbox on 0.5
+  # The camera rises to where it will hang over the head of the stones, and it comes down out of the dark there, far
+  # larger than anything the field has (the renderer's own descent, WorldRenderer.Lair: two seconds and a half)
+  camera pan 15 11 0.9
+  effect shadow 15 14 1.6 left
+  sound "thunder_rumble"
   wait 0.5
+  show giratina
+  wait 2.2
+  cry "Giratina-Origin"
+  camera shake 1.2
+  effect ripple 15 13
+  emote player exclaim 0.8
+  wait 1.0
   speaker none
   say "Giratina hangs in the dark before {player}, and its eyes do not leave them."
-  camera release 0.6
+  letterbox off 0.5
+  camera release 0.8
   endscene
   end
 
@@ -81,8 +87,8 @@ script Giratina
   music stop
   face player giratina
   letterbox on 0.4
-  camera pan 15 13 1.2
-  camera zoom 1.4 0.8
+  camera pan 15 11 1.2
+  camera zoom 1.15 0.8
   effect shadow 15 13 2 left
   slowmo 0.5 1.5
   effect ripple 15 13

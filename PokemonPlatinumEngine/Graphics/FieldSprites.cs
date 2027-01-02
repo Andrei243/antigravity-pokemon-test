@@ -27,6 +27,9 @@ internal static class FieldSprites
     /// </summary>
     public const int Huge = 96, Giant = 128;
 
+    /// <summary>The card of a Pokémon met in a place of its own where nothing measures it (<see cref="VastName"/>): six tiles across.</summary>
+    public const int Vast = 192;
+
     /// <summary>
     /// What a species' or a form's name carries where it is drawn at a grown region's scale (<see cref="GrownName"/>):
     /// its sprites are baked, kept and cached apart from the chibi regions' under the name with this after it.
@@ -40,7 +43,18 @@ internal static class FieldSprites
     public static bool IsGrown(string name) => name.EndsWith(GrownMark, StringComparison.Ordinal);
 
     // What a name carries beside the grown mark where it is drawn as tall as the tallest card holds
-    private const string HighMark = "|high";
+    private const string HighMark = "|high", VastMark = "|vast";
+
+    /// <summary>The name Giratina is drawn under in the depth of its own world (style guide, "The Distortion World"): far larger than the field draws anything else.</summary>
+    public static string VastName(string name) => name + VastMark + GrownMark;
+
+    /// <summary>
+    /// The name a Pokémon standing on a map is drawn under: a lord at its temple as large as the field's largest, Giratina at the
+    /// bottom of the Distortion World larger than that, everyone else at the region's own scale.
+    /// </summary>
+    public static string NameOn(Overworld.Map map, string species, bool grown) =>
+        map.IsVoid && map.Name.EndsWith("GiratinaRoom", StringComparison.Ordinal) && species.StartsWith("Giratina", StringComparison.Ordinal) ? VastName(species)
+        : Overworld.Summit.Is(map) && Overworld.Summit.IsLord(species) ? LordName(species) : grown ? GrownName(species) : species;
 
     /// <summary>
     /// The name a legendary Pokémon is drawn under in its own temple (style guide, "Spear Pillar", "The Hall of Origin"): at a grown
@@ -53,7 +67,7 @@ internal static class FieldSprites
     {
         if (!IsGrown(name)) return name;
         name = name[..^GrownMark.Length];
-        return name.EndsWith(HighMark, StringComparison.Ordinal) ? name[..^HighMark.Length] : name;
+        return name.EndsWith(HighMark, StringComparison.Ordinal) ? name[..^HighMark.Length] : name.EndsWith(VastMark, StringComparison.Ordinal) ? name[..^VastMark.Length] : name;
     }
 
     /// <summary>
@@ -63,7 +77,7 @@ internal static class FieldSprites
     public static float GrownHeight(float metres) => Math.Clamp(0.85f * metres, 0.35f, 3.5f);
 
     /// <summary>How tall a name stands in the field: <see cref="GrownHeight"/> where it carries the grown mark, else <see cref="FieldHeight"/>.</summary>
-    public static float HeightOf(string name) => name.EndsWith(HighMark + GrownMark, StringComparison.Ordinal) ? 3.7f : IsGrown(name) ? GrownHeight(MetresOf(name)) : FieldHeight(MetresOf(name));
+    public static float HeightOf(string name) => name.EndsWith(HighMark + GrownMark, StringComparison.Ordinal) ? 3.7f : name.EndsWith(VastMark + GrownMark, StringComparison.Ordinal) ? 5.7f : IsGrown(name) ? GrownHeight(MetresOf(name)) : FieldHeight(MetresOf(name));
 
     /// <summary>Raise when the field's baking changes, so cached field sprites are baked again.</summary>
     public const int BakeVersion = 1;
@@ -97,10 +111,10 @@ internal static class FieldSprites
     /// </summary>
     public static int GrownClassOf(float fieldHeight)
     {
-        foreach (int size in new[] { Medium, Large, Huge, Giant })
+        foreach (int size in new[] { Medium, Large, Huge, Giant, Vast })
             if (fieldHeight < 0.7f && size == Medium) return Small;
             else if ((size - FootRows - 1f) / CharacterSprites.TexelsPerUnit >= fieldHeight) return size;
-        return Giant;
+        return Vast;
     }
 
     /// <summary>A species' or a form's height in metres, from its data; half a metre for a name the data doesn't know.</summary>

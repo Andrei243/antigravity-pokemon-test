@@ -708,7 +708,7 @@ public sealed partial class WorldRenderer
         weatherLight = Brightness(rig);
 
         float time = (float)FrameClock.Now;
-        float lift = player != null ? player.HopHeight / Player.TileSize : 0f;
+        float lift = player != null ? player.HopHeight / Player.TileSize + Lift : 0f;
         // The ground under the view's middle: the deck or the hillside the player is on (zero on flat maps)
         float groundY = player != null ? Relief.Under(map, px, pz, player.HeightOn(map)) : Relief.At(map, px, pz);
         // (carried by a slab of the Distortion World, they stand on that)
@@ -970,6 +970,9 @@ public sealed partial class WorldRenderer
         DrawTravel(map, camera, rig, flat: false);
         DrawWild(map, camera, rig, flat: false);
         DrawVoidPieces(map, camera, rig, px, pz);
+        DrawTheFall(map, camera, rig, pz);
+        DrawGiratinasCourt(map, camera, rig);
+        DrawPortalLight(map, camera);
         DrawShapedLight(map, camera, px, pz);
         DrawShows(map, camera, px, pz);
         DrawAloft(map, camera, rig);
@@ -1442,6 +1445,7 @@ public sealed partial class WorldRenderer
     {
         actors.Clear();
         mount = null;
+        WatchTheLair(map, player);
         things.Clear();
         // (a festival thing is drawn larger where the world is built to a grown body: GrownScale)
         thingsGrown = GrownScale.Of(map);
@@ -1466,7 +1470,7 @@ public sealed partial class WorldRenderer
                 // In a region whose people are grown it stands at a grown region's scale (plan 30 · FM6), its sprites
                 // baked and kept under a name of their own
                 // (and so do the lords of time and space at their own temple: style guide, "Spear Pillar")
-                string species = Summit.Is(map) && Summit.IsLord(own) ? FieldSprites.LordName(own) : GrownField ? FieldSprites.GrownName(own) : own;
+                string species = FieldSprites.NameOn(map, own, GrownField);
                 // A Pokémon of the map stands on its tile as a person does; on the move it hops a texel or two, a hop to
                 // each tile, and shows its second frame while it is off the ground (style guide, "Pokémon in the field")
                 float sx = npc.DrawX + 0.5f, sz = npc.DrawY + 0.5f;
@@ -1476,7 +1480,7 @@ public sealed partial class WorldRenderer
                 bool walks = moving && FieldSprites.GetWalk(species, facingIndex) != null;
                 bool up = moving && !walks && MathF.Sin(npc.WalkCycle * MathF.Tau * 2f) > 0f;
                 // A hop a script or the follower's ledge gives it (plan 10 · F3), and a Pokémon in the water half under it
-                float hop = (up ? Rows(2f) : 0f) + Rows(npc.Hop * HopRows);
+                float hop = (up ? Rows(2f) : 0f) + Rows(npc.Hop * HopRows) + Hovering(map, species);
                 float floorUnder = npc.Level is { } deck ? Relief.Under(map, sx, sz, deck) : Relief.At(map, sx, sz);
                 float ground = floorUnder - SinkAt(map, sx, sz) - Rows(npc.Wading);
                 pokemon.Add((new Vector3(sx + nudge, ground + hop, sz), species, facingIndex,
@@ -1691,7 +1695,7 @@ public sealed partial class WorldRenderer
             float mx = ridden.X + 0.5f, mz = ridden.Y + 0.5f;
             // A little nearer the camera than its rider, so its back covers the rider's shoes
             float sunk = carrier != null ? CarrierSunk(carrier) + FieldSprites.FootRows : 2f;
-            mount = (new Vector3(mx, Relief.At(map, mx, mz) + bob - Rows(sunk), mz + 0.06f), player.Yaw, carrier, Relief.At(map, mx, mz),
+            mount = (new Vector3(mx, Relief.At(map, mx, mz) + Lift + bob - Rows(sunk), mz + 0.06f), player.Yaw, carrier, Relief.At(map, mx, mz),
                 Relief.DeckOver(map, mx, mz, Relief.At(map, mx, mz), afloat: true));
         }
         // A ride on land stands on the ground under its rider, a little nearer the camera, so its back covers their shoes

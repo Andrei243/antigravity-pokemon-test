@@ -10,7 +10,11 @@ partial class Harness
         string part = Environment.GetEnvironmentVariable("DISTORTION_PART") ?? "";
         if (part is "" or "walls") DistortionWalls();
         if (part is "" or "slabs") DistortionSlabs();
-        if (part is "walls" or "slabs") return;
+        if (part is "" or "falls") DistortionFalls();
+        if (part is "" or "lair") DistortionLair();
+        if (part == "lair") return;
+        if (part == "times") { DistortionTimes(); return; }
+        if (part is "walls" or "slabs" or "falls") return;
         (string Name, string Map, int X, int Y, Direction Facing)[] distorted =
         {
             ("wh0_distortion_1f", "DistortionWorld1F", 34, 30, Direction.Down), ("wh1_distortion_1f_slab", "DistortionWorld1F", 20, 42, Direction.Down),
@@ -77,6 +81,48 @@ partial class Harness
         At("SpearPillar", 31, 28, Direction.Up); Frames(2); Shot("wi2_spear_pillar_rifts");
         foreach (var rift in rifts) pillar.Props.Remove(rift);
         renderer.Forget(pillar, 0, 0, pillar.Width, pillar.Height);
+    }
+
+    // Giratina coming down on the last stone, by the room's own script, and hanging there
+    private void DistortionLair()
+    {
+        At("DistortionWorldGiratinaRoom", 15, 17, Direction.Up); Frames(4);
+        game.Story.SetVar("VAR_DISTORTION_WORLD_PROGRESS", 12);
+        engine.Steering = (Direction.Up, false);
+        for (int i = 0; i < 120 && game.ScriptNow == null; i++) Frames(1);
+        engine.Steering = (null, false);
+        for (int i = 0; i < 14; i++) { Frames(24); Shot($"whg2_lair_{i:00}"); }
+        engine.Steering = null;
+    }
+
+    // What a frame costs on the floors, near a wall, on it and on the ceiling
+    private void DistortionTimes()
+    {
+        foreach (var (name, map, x, y) in new[]
+        {
+            ("1f", "DistortionWorld1F", 34, 30), ("b2f_floor", "DistortionWorldB2F", 34, 38), ("b2f_lean", "DistortionWorldB2F", 16, 22), ("b2f_wall", "DistortionWorldB2F", 74, 20), ("b3f_floor", "DistortionWorldB3F", 18, 22),
+            ("b3f_lean", "DistortionWorldB3F", 10, 28), ("b3f_wall", "DistortionWorldB3F", 75, 33), ("b4f_floor", "DistortionWorldB4F", 30, 23), ("b4f_wall", "DistortionWorldB4F", 74, 24), ("b4f_ceiling", "DistortionWorldB4F", 106, 30), ("b4f_fall", "DistortionWorldB4F", 108, 43), ("b5f_fall", "DistortionWorldB5F", 45, 43)
+        })
+        {
+            At(map, x, y, Direction.Up); Frames(60);
+            var spent = new List<double>();
+            for (int i = 0; i < 200; i++) { var watch = System.Diagnostics.Stopwatch.StartNew(); Frames(1); spent.Add(watch.Elapsed.TotalMilliseconds); }
+            spent.Sort();
+            Console.WriteLine($"  {name}: floor {spent[20]:F2}, median {spent[100]:F2}, worst tenth {spent[180]:F2} ms");
+        }
+    }
+
+    // The water on B4F's ceiling, its fall, B5F's pool and the way up it again, a shot every third of a second
+    private void DistortionFalls()
+    {
+        foreach (var (name, map, x, y, way) in new[] { ("whf1_ceiling", "DistortionWorldB4F", 108, 43, Direction.Left), ("whf2_pool", "DistortionWorldB5F", 45, 43, Direction.Right) })
+        {
+            At(map, x, y, way); game.Player.SetMode(TravelMode.Surfing); Frames(4); Shot(name + "_0");
+            engine.Steering = (way, false);
+            for (int i = 1; i <= 14; i++) { Frames(20); if (game.Map.Name != map) engine.Steering = (null, false); Shot($"{name}_{i:00}"); }
+            engine.Steering = null;
+            game.Player.SetMode(TravelMode.OnFoot);
+        }
     }
 
     // The slabs that carry: across B2F's drop, between its two levels, and down from a floor to the next and up again
