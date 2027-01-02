@@ -1,6 +1,7 @@
 using System;
 using System.Numerics;
 using Raylib_cs;
+using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Overworld;
 
 namespace PokemonPlatinumEngine.Graphics;
@@ -18,6 +19,14 @@ public sealed partial class WorldRenderer
     private Map? lairSeen;
     private bool lairHeld;
     private double lairSince = double.NegativeInfinity, lairFirst;
+    private (Vector3 At, string Name, double When)? lairLeft;
+    private (Vector3 At, string Name, double From)? lairLast;
+
+    /// <summary>Whether Giratina is in a ball of the player's, told by the game: then nothing flies off.</summary>
+    internal bool LordCaught { get; set; }
+
+    /// <summary>How long Giratina takes to be gone overhead once it is beaten, and how far it goes, in tiles.</summary>
+    internal const float LeavingSeconds = 1.7f, LeavingTo = 17f;
 
     /// <summary>How long Giratina takes to come down out of the dark, and from how high, in tiles.</summary>
     internal const float ComingSeconds = 2.6f, ComingFrom = 9f;
@@ -46,13 +55,35 @@ public sealed partial class WorldRenderer
     {
         if (!map.IsVoid) { lairSeen = null; return; }
         bool here = false;
-        foreach (var npc in map.NPCs) if (npc is { IsPokemon: true, Species: { } who } && who.StartsWith("Giratina", StringComparison.Ordinal)) here = true;
+        foreach (var npc in map.NPCs) if (npc is { IsPokemon: true, Species: { } who } && who.StartsWith("Giratina", StringComparison.Ordinal))
+            {
+                here = true;
+                float x = npc.DrawX + 0.5f, z = npc.DrawY + 0.5f;
+                lairLast = (new Vector3(x, Relief.Under(map, x, z, npc.Level ?? 0f), z), FieldSprites.NameOn(map, who, GrownField), lairLast?.From ?? Life.Now);
+            }
         if (lairSeen != map)
         {
             (lairSeen, lairHeld) = (map, here);
             lairSince = double.NegativeInfinity;
+            (lairLeft, lairLast) = (null, here ? lairLast : null);
         }
-        else if (!here) lairHeld = false;
+        else if (!here)
+        {
+            // (a room come to again has it there for a frame, until the room's own script has taken it off)
+            if (lairHeld && lairLast is { } last && Life.Now - last.From > 0.5 && !LordCaught) lairLeft = (last.At, last.Name, Life.Now);
+            lairHeld = false;
+            lairLast = null;
+        }
+        if (here || LordCaught || lairLeft is { } gone && Life.Now - gone.When > LeavingSeconds) lairLeft = null;
+    }
+
+    // Beaten, it gathers itself, sinking a little, and is gone overhead
+    private void GatherTheLeaving(float time)
+    {
+        if (lairLeft is not { } left || Core.Accessibility.ReduceMotion) return;
+        float u = Math.Clamp((float)(Life.Now - left.When) / LeavingSeconds, 0f, 1f), t = Math.Clamp((u - 0.25f) / 0.75f, 0f, 1f);
+        float up = -0.5f * MathF.Sin(MathF.PI * Math.Clamp(u / 0.4f, 0f, 1f)) + LeavingTo * t * t * t;
+        pokemon.Add((left.At + new Vector3(0f, up, 0f), left.Name, CharacterSprites.FacingIndex(Player.YawOf(Direction.Down)), FieldSprites.FrameAt(time), false, 1f, false, left.At.Y, null));
     }
 
     // What Giratina draws round it: a glow that swells like breath, splinters that go about it, and sparks that fall toward it

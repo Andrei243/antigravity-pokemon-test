@@ -208,6 +208,26 @@ public class GravityTests
         Assert.Equal(3, map.Everyone.Count(n => Distortion.AtRest(n.Key) != null));
     }
 
+    [Theory]
+    [InlineData(Direction.Left)]
+    [InlineData(Direction.Right)]
+    [InlineData(Direction.Up)]
+    [InlineData(Direction.Down)]
+    public void GiratinaGoesOverTheWholePictureAndIsOutOfItAtEachEnd(Direction way)
+    {
+        // In shares of the picture's width, from its middle: half of it is 0.5 across and 0.28 down
+        var body = new Vector2[84];
+        bool InSight(Vector2 p) => MathF.Abs(p.X) < 0.5f && MathF.Abs(p.Y) < 0.28f;
+        Distortion.GoesOver(0f, way, body);
+        Assert.DoesNotContain(body, InSight);
+        Distortion.GoesOver(1f, way, body);
+        Assert.DoesNotContain(body, InSight);
+        Distortion.GoesOver(0.5f, way, body);
+        Assert.Contains(body, InSight);
+        var on = body[0] - body[20];
+        Assert.True(way switch { Direction.Left => on.X < 0, Direction.Right => on.X > 0, Direction.Up => on.Y < 0, _ => on.Y > 0 });
+    }
+
     [Fact]
     public void TheEmptinessIsHeardInTheDistortionWorldAlone()
     {

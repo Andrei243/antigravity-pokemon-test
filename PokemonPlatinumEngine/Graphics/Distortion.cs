@@ -295,6 +295,31 @@ internal static class Distortion
         return false;
     }
 
+    /// <summary>How much larger than the one that swims far off the shadow is that goes over in the story's scenes.</summary>
+    public const float PassingScale = 1.9f;
+
+    /// <summary>
+    /// The body of Giratina going over the picture in a scene (style guide, "The Distortion World", "It goes over"), as
+    /// <see cref="Shadow"/> has it: from beyond one side to beyond the other by <paramref name="through"/> of its crossing.
+    /// </summary>
+    public static void GoesOver(float through, Data.Direction way, Span<Vector2> body)
+    {
+        var along = Vector2.Normalize(way switch
+        {
+            Data.Direction.Left => new Vector2(-1f, 0.16f),
+            Data.Direction.Right => new Vector2(1f, -0.16f),
+            Data.Direction.Up => new Vector2(0.3f, -1f),
+            _ => new Vector2(-0.3f, 1f)
+        });
+        var across = new Vector2(-along.Y, along.X);
+        const float length = 0.56f * PassingScale;
+        for (int i = 0; i < body.Length; i++)
+        {
+            float s = -0.72f + (1.44f + length) * through - i * length / body.Length;
+            body[i] = along * s + across * (0.06f * MathF.Sin(s * 5f - through * 3f));
+        }
+    }
+
     /// <summary>The columns that stand up out of a tile of rock: where each is, how wide and how high. None that would hide ground one walks.</summary>
     public static IEnumerable<(float X, float Z, float Wide, float High)> ColumnsAt(Map map, int x, int z)
     {

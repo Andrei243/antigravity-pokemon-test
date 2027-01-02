@@ -12,6 +12,7 @@ partial class Harness
         if (part is "" or "slabs") DistortionSlabs();
         if (part is "" or "falls") DistortionFalls();
         if (part is "" or "lair") DistortionLair();
+        if (part == "over") { DistortionOver(); return; }
         if (part == "keepers") { DistortionKeepers(); return; }
         if (part == "lair") return;
         if (part == "times") { DistortionTimes(); return; }
@@ -102,12 +103,13 @@ partial class Harness
         foreach (var (name, map, x, y) in new[]
         {
             ("1f", "DistortionWorld1F", 34, 30), ("b2f_floor", "DistortionWorldB2F", 34, 38), ("b2f_lean", "DistortionWorldB2F", 16, 22), ("b2f_wall", "DistortionWorldB2F", 74, 20), ("b3f_floor", "DistortionWorldB3F", 18, 22),
-            ("b3f_lean", "DistortionWorldB3F", 10, 28), ("b3f_wall", "DistortionWorldB3F", 75, 33), ("b4f_floor", "DistortionWorldB4F", 30, 23), ("b4f_wall", "DistortionWorldB4F", 74, 24), ("b4f_ceiling", "DistortionWorldB4F", 106, 30), ("b4f_fall", "DistortionWorldB4F", 108, 43), ("b5f_fall", "DistortionWorldB5F", 45, 43)
+            ("b3f_lean", "DistortionWorldB3F", 10, 28), ("b3f_wall", "DistortionWorldB3F", 75, 33), ("b4f_floor", "DistortionWorldB4F", 30, 23), ("b4f_wall", "DistortionWorldB4F", 74, 24), ("b4f_ceiling", "DistortionWorldB4F", 106, 30), ("b4f_fall", "DistortionWorldB4F", 108, 43), ("b5f_fall", "DistortionWorldB5F", 45, 43), ("b6f_keepers", "DistortionWorldB6F", 29, 24), ("lair", "DistortionWorldGiratinaRoom", 15, 15), ("over", "DistortionWorldB4F", 30, 23)
         })
         {
             if (Environment.GetEnvironmentVariable("SHOTS_ONLY") is { Length: > 0 } only && !name.Contains(only)) continue;
             At(map, x, y, Direction.Up); Frames(60);
             var spent = new List<double>();
+            if (name == "over") game.World.Life.Effect(game.Map, SceneEffect.Shadow, x, y, 9f, Direction.Right, false);
             for (int i = 0; i < 200; i++) { var watch = System.Diagnostics.Stopwatch.StartNew(); Frames(1); spent.Add(watch.Elapsed.TotalMilliseconds); }
             spent.Sort();
             Console.WriteLine($"  {name}: floor {spent[20]:F2}, median {spent[100]:F2}, worst tenth {spent[180]:F2} ms");
@@ -145,6 +147,23 @@ partial class Harness
         story.SetVar("VAR_DISTORTION_WORLD_PROGRESS", 6);
         At("DistortionWorldB4F", 22, 28, Direction.Down); game.ArriveOnMap();
         for (int i = 0; i < 7; i++) { Skip(0.6f); Shot($"whk6_cyrus_{i}"); }
+    }
+
+    // Giratina going over the picture each way, and gone overhead once it is beaten
+    private void DistortionOver()
+    {
+        foreach (var (name, map, x, y, way) in new[] { ("1f_right", "DistortionWorld1F", 34, 30, Direction.Right), ("b4f_up", "DistortionWorldB4F", 41, 22, Direction.Up), ("room_left", "DistortionWorldGiratinaRoom", 15, 19, Direction.Left) })
+        {
+            At(map, x, y, Direction.Down); Frames(20);
+            game.World.Life.Effect(game.Map, SceneEffect.Shadow, x, y, 2f, way, false);
+            for (int i = 0; i < 5; i++) { Skip(0.35f); Shot($"who1_{name}_{i}"); }
+        }
+        At("DistortionWorldGiratinaRoom", 15, 15, Direction.Up);
+        var lord = game.Map.Everyone.First(n => n.Key == "giratina");
+        game.Story.SetVar("VAR_DISTORTION_WORLD_PROGRESS", 13);
+        lord.Forced = true; game.Map.ApplyPresence(game.Story.Has); Frames(60); game.World.Camera.Pan(15.5f, 11.5f, 0.1f); Frames(10); Shot("who2_there");
+        lord.Forced = false; game.Map.ApplyPresence(game.Story.Has);
+        for (int i = 0; i < 6; i++) { Skip(0.27f); Shot($"who3_leaves_{i}"); }
     }
 
     private void DistortionSlabs()
