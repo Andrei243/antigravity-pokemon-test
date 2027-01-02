@@ -25,6 +25,20 @@ internal static class LandOnlookers
     /// <summary>From how near anybody turns to look, metres from the battle's middle.</summary>
     public const double Looks = 20;
 
+    /// <summary>The mount the player got off, as a figure.</summary>
+    public const string MountKey = "battle:mount";
+
+    private static IEnumerable<(double Along, double Across)> MountWaits(BattlePlace place)
+    {
+        double far = place.HalfWidth + Beside + Off + MountOff;
+        foreach (double along in new[] { place.Length / 2 + Beyond, place.Length / 2 + Beyond + 4, 0 })
+            yield return (along, far * -place.CameraSide);
+        yield return (place.Length / 2 + Beyond + 4, far * place.CameraSide);
+    }
+
+    /// <summary>How much further off than anybody else a mount waits, metres.</summary>
+    public const double MountOff = 2.5;
+
     /// <summary>Where each has drawn back to in one battle.</summary>
     public sealed class Kept
     {
@@ -52,7 +66,9 @@ internal static class LandOnlookers
         int seed = key.Aggregate(17, (h, c) => h * 31 + c & 0xffff);
         double wide = place.HalfWidth + Beside + Off + Apart * (seed % 97 / 97.0), far = place.Length / 2 + Beyond + Off + Apart * (seed % 89 / 89.0);
         var edges = new (double Along, double Across)[] { (along, wide), (along, -wide), (far, across), (far, wide * 0.6), (far, -wide * 0.6) };
-        foreach (var (s, a) in edges.OrderBy(e => Math.Abs(e.Along - along) + Math.Abs(e.Across - across)))
+        // (a mount is as large as any of them: on the side the camera isn't, and behind the foe)
+        if (key == MountKey) edges = MountWaits(place).ToArray();
+        foreach (var (s, a) in key == MountKey ? edges : edges.OrderBy(e => Math.Abs(e.Along - along) + Math.Abs(e.Across - across)).AsEnumerable())
         {
             double x = place.Middle.X + place.Way.X * s - place.Way.Z * a, z = place.Middle.Z + place.Way.Z * s + place.Way.X * a;
             if (place.Things.StandingAt(x, from.Y, z) != null) continue;
@@ -74,7 +90,7 @@ internal static class LandOnlookers
         }
         // (somebody of the map who stands for good is kept clear of by the battle itself, and is only turned)
         bool stays = f.Key.StartsWith("person:", StringComparison.Ordinal);
-        if (!stays && !kept.Spots.ContainsKey(f.Key) && IsInTheWay(place, f.Feet.X, f.Feet.Z)) kept.Spots[f.Key] = DrawsBackTo(place, f.Feet, f.Key, ground);
+        if (!stays && !kept.Spots.ContainsKey(f.Key) && (f.Key == MountKey || IsInTheWay(place, f.Feet.X, f.Feet.Z))) kept.Spots[f.Key] = DrawsBackTo(place, f.Feet, f.Key, ground);
         var at = f.Feet;
         float yaw = f.Yaw;
         bool moved = false;

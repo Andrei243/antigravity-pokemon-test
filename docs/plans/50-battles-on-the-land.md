@@ -451,20 +451,32 @@ Built beside IP10, from the same commit, in files of its own (`LandField`, `Land
 
 Everything met in an open map in turns now has the land, but for what is listed. Still behind the tool's switch; no event of the log, nothing under `Update`, the save, the hash or a recording hears of it. The numbers are the style guide's ("Several on a side", "A giant's Max Move", "Onlookers").
 
-- **Several on a side** (doubles, two trainers, a partner, hordes, calls for help, triples, a crystal's raid). **A move between two of them is played as the move between two alone.** Each two that face one another or trade a move have a `LandPair` of their own: a line, a `BattleFrame`, a `BattleActor`, a `LandTouch` and the effects' places. So everything IP4 to IP11 wrote by side runs there unchanged, all nine hundred moves, and the picture is put together in the world. One against one is a single pair, which is the battle's own frame and bodies: 21 of the 23 sheets of `land` (`wild`, `change`, `ways`) came out the same to the pixel; the other two differ by the onlookers and by the hour a shot was taken at.
+- **Several on a side** (doubles, two trainers, a partner, hordes, calls for help, triples, a crystal's raid). **A move between two of them is played as the move between two alone.** Each two that face one another or trade a move have a `LandPair` of their own: a line, a `BattleFrame`, a `BattleActor`, a `LandTouch` and the effects' places. So everything IP4 to IP11 wrote by side runs there unchanged, all nine hundred moves, and the picture is put together in the world. One against one is a single pair, which is the battle's own frame and bodies: 20 of 23 shots of `land` (`wild`, `change`, `ways`) came out the same to the pixel; the other three differ by the onlookers and by a send-out's wider shot, both below. `demo` (87 shots) and `battle` (46) didn't move at all.
 - **Where they stand**: `OpenWorld/BattleRows.cs`, by their heights alone. The finder is asked for the rows (`BattleAsk.OwnRow`, `FoeRow`), widens its line by them, gives everybody a spot (`BattlePlace.Owns`, `Foes`, `Partner`, `FoeSecond`) and asks for the menu's shot that has them all in it (`BattleShots.MenuOfMany`).
 - **The ways in and out** have no curtain for these either: each walks to their own place.
 - **A script's wild battle** is met where that Pokémon stands on the map, or four steps before the player. A Titan keeps the size it has there (Orthworm had shrunk from 5 m to 2.5).
 - **A roamer and one fought by LET'S GO's refusal** are met where they stood.
 - **Onlookers** (`Graphics/LandOnlookers.cs`): who would stand in it draws back to its edge, where IP3 had them gone in a frame, and whoever is near turns to look.
-- **A mount** got off waits at the edge of the battle's ground; getting off is still one frame.
+- **A mount** got off waits behind the foe on the side the camera isn't; getting off is still one frame.
 - **IP10 and IP11 seen together**: a giant's Max Move crossed the land as a thread and burst as a speck forty metres from the camera. It is now seen landing from behind whoever it lands on, the giant over them, as large as it was thrown. Fourteen of them were looked at, seven G-Max among them.
 - **Two giants on a side** stand side by side (`LandGiant.Aside`).
 - **A send-out's shot** had the legs of a trainer and a small ball: whoever throws is whole in it now, in singles too.
 
 **The harness**: the mode `landevery` (`Modes/LandEvery.cs`; `EVERY_PART=max|wilds|trainers|script|raid|onlookers|met|giants`), with checks of its own. The baker's `battles` takes `--two` and `--horde`.
 
-@@SURVEY@@
+**How often several have no place** (`battles --places 2000 --seed 50 --sun`, two thousand a map; alone, then `--two`, then `--horde`):
+
+| Map | One against one | Two against two | One against five |
+|---|---|---|---|
+| Carpathia | 0.4 % | 0.6 % | 1.8 % |
+| Crown Tundra | 0.0 | 0.0 | 1.7 |
+| Galar | 0.8 | 1.2 | 2.9 |
+| Isle of Armor | 0.0 | 0.0 | 1.2 |
+| Kitakami | 0.1 | 0.5 | 5.0 |
+| Paldea | 0.4 | 0.5 | 2.0 |
+| Terarium | 0.3 | 0.3 | 1.8 |
+
+A double keeps decision 7's one in fifty everywhere. A horde doesn't in Galar and Kitakami (streets and ledges), and has its stage there; none is met in an open region today.
 
 **What keeps its stage**: one on a rod (the player stands on land and the Pokémon is in the water: no line has both), a Max den's raid, a sky battle, a star base's boss, rotation battles and Battle Royals (none is met outdoors), a battle suspended and taken up again, one watched.
 

@@ -107,7 +107,6 @@ internal sealed partial class LandDirector
     // ------------------------------------------------------------------ giants among several
 
     private (string Of, double Yaw, double Pitch, BattleShot Shot)? crowdMenu;
-    private static readonly double[] BehindTwo = { 0.62, 0.8, 0.45, 1.0, -0.62, -0.8, -0.45, 1.25, -1.25 };
 
     /// <summary>The menu's shot with a giant among several: low and looking up, with all of them in it.</summary>
     private BattleShot MenuOfACrowd(LandCrowd crowd)
@@ -135,9 +134,7 @@ internal sealed partial class LandDirector
         var filmed = place;
         place = whole;
         bool mine = crowd.Ones.Any(o => o.Side == BattleSide.Player && o.Giant != null);
-        // (two giants side by side are seen side by side from further behind, and one behind the other from beside them)
-        bool pairs = crowd.Ones.Where(o => o.There && o.Giant != null).GroupBy(o => o.Side).Any(g => g.Count() > 1);
-        var ways = (mine ? pairs ? BehindTwo : BesideOnesOwn.Select(a => a * LeftHandOf(BattleSide.Player)) : UpAtTheFoe).Select(a => Turned(whole.Way * -1, a + Yaw));
+        var ways = (mine ? BesideOnesOwn.Select(a => a * LeftHandOf(BattleSide.Player)) : UpAtTheFoe).Select(a => Turned(whole.Way * -1, a + Yaw));
         var shot = Yaw == 0 && Pitch == 0 ? LandGiants.First(whole, ground, points, ways, seen, large)
             : BattleShots.LetDown(ground, whole.Height, whole.Houses, LandGiants.Frame(points, ways.First(), whole.Height, LandGiants.EyeHigh + Math.Max(0, Pitch) * 20), seen[0]).Shot;
         place = filmed;

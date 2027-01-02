@@ -508,12 +508,12 @@ public partial class GameEngine
         // (got off at the way's middle, it goes aside from there as anybody does; afloat it swims under them)
         if (meeting is { Mount: { } mount, Battle: not null } && !OpenMounted && !on.Place.Afloat)
         {
-            openFigures.Add(new OpenFigure(OpenFigureKind.Pokemon, "battle:mount", mount, meeting.Feet, (float)OpenYaw.Radians(open.Player.Yaw), Height: HeightOf(mount)));
+            openFigures.Add(new OpenFigure(OpenFigureKind.Pokemon, LandOnlookers.MountKey, mount, meeting.Feet, (float)OpenYaw.Radians(open.Player.Yaw), Height: HeightOf(mount)));
         }
         for (int i = openFigures.Count - 1; i >= 0; i--)
         {
             var f = openFigures[i];
-            float gone = f.Key == "battle:mount" && LandWayNow().Way == LandPassage.In ? Math.Clamp(share * 2f - 1f, 0f, 1f) : share;
+            float gone = f.Key == LandOnlookers.MountKey && LandWayNow().Way == LandPassage.In ? Math.Clamp(share * 2f - 1f, 0f, 1f) : share;
             if (LandOnlookers.Look(on.Place, f, gone, open.Map.Ground, landOnlookers) is { } stands) openFigures[i] = stands;
             else openFigures.RemoveAt(i);
         }

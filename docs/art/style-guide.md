@@ -1613,7 +1613,7 @@ The looks of "What lies on the field" and "Weather in battle" are made for a bar
 - **The menu's shot** holds everybody: from behind the player's row, 0.16 rad off the line and looking down by 0.27, as near as they all stand between 0.76 of the way down the picture and 0.2; further round (to 0.5) or higher (to 0.56) where one of the player's own would hide a foe; to the right of the foes' boxes from three foes on, and to the left of the player's from three of theirs on.
 - **The other shots** are those of two alone, along the line between the two a shot is of, with everybody else kept out from before it; a second trainer who would fill the lens of one is left out of it.
 - **Whoever throws a ball** is in the picture with what comes out of it: a send-out's shot is 3.5 m high at the least, in a single battle too.
-- **Two giants on a side** stand side by side, 0.85 of their two half widths apart, and are seen from further behind (0.62 rad) than one.
+- **Two giants on a side** stand side by side, 0.85 of their two half widths apart, and are seen from where one is, the nearer before the further.
 - **Raids** of a crystal stand the four raiders in a row against the boss. A Titan and whoever else stands on the map larger than its kind keeps that size in its battle, 5 m at the most.
 
 #### A giant's Max Move (plan 50 · IP12)
@@ -1626,7 +1626,7 @@ The looks of "What lies on the field" and "Weather in battle" are made for a bar
 
 - Whoever stands on the battle's ground (its clear width and 1.6 m, 8 m behind the player's Pokémon, 3 m behind the foe) draws back over the way in to its nearest edge that can be walked to, 0.8 to 2.4 m past it, and goes back over the way out. Passers-by who come to it stop at its edge.
 - Within 20 m everybody turns to look, but whoever sits, dances, speaks or is in the middle of a gesture. A wild Pokémon's "!" is gone once the battle has begun.
-- A mount got off waits among them.
+- A mount got off waits 2.5 m further off than they do, behind the foe on the side the camera isn't.
 
 ### Light, shadow and grading (day)
 

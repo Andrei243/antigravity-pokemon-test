@@ -224,7 +224,7 @@ partial class Harness
             EveryWhole(b);
             b.Anim[BattleSide.Enemy, 1].Shown!.CurrentHP = 1;
             var falls = new List<Image>();
-            foreach (int move in new[] { 0, 1 })
+            foreach (int move in new[] { 0, 0 })
             {
                 if (b.HUD.MenuState != BattleMenuState.Main) continue;
                 b.SelectMainMenuOption(0); Skip(0.1); b.SelectMove(move); Skip(0.1);
@@ -239,8 +239,9 @@ partial class Harness
             BackToTheMenu(b);
             Skip(0.5);
             falls.Add(LandImage());
-            b.SelectSwitch(2);
-            for (int i = 0; i < 2400 && b.Anim[BattleSide.Player, 0].SendOutAge < 0.35f; i++) { if (b.HUD.MenuState == BattleMenuState.Main) { b.SelectMainMenuOption(0); Skip(0.1); b.SelectMove(1); Skip(0.1); if (b.HUD.MenuState == BattleMenuState.SelectTarget) b.SelectTarget(0); } else if (i % 60 == 59) Confirm(b); Skip(1 / 60.0); }
+            EveryWhole(b);
+            if (!b.IsBattleOver) b.SelectSwitch(2);
+            for (int i = 0; i < 2400 && !b.IsBattleOver && b.Anim[BattleSide.Player, 0].SendOutAge < 0.35f; i++) { if (b.HUD.MenuState == BattleMenuState.Main) { b.SelectMainMenuOption(0); Skip(0.1); b.SelectMove(1); Skip(0.1); if (b.HUD.MenuState == BattleMenuState.SelectTarget) b.SelectTarget(0); } else if (i % 60 == 59) Confirm(b); Skip(1 / 60.0); }
             falls.Add(LandImage());
             BackToTheMenu(b);
             Skip(0.5);
