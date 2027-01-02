@@ -1,6 +1,7 @@
 using System;
 using System.Numerics;
 using Raylib_cs;
+using PokemonPlatinumEngine.Battle;
 using PokemonPlatinumEngine.Data;
 
 namespace PokemonPlatinumEngine.Graphics;
@@ -17,10 +18,11 @@ internal static class LandBlast
         if (act.Stage is not { Blast: > 0f } torn) return;
         float age = time - act.Blow + 0.04f;
         if (age is < 0f or > 0.8f) return;
-        var foot = places.Feet(act.Side, 0) with { Y = BattleFrame.Floor };
+        // (one that breaks out under the foe is told by its own word, IP8)
+        var foot = places.Feet(torn.Vents ? act.Side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player : act.Side, 0) with { Y = BattleFrame.Floor };
         float wide = torn.Blast * MathF.Min(1.5f, 0.6f + 0.4f * places.Height(act.Side, 0)), k = age / 0.8f;
         var col = MoveFx.ColorsOf(PokemonType.Fire);
-        if (act.Type == PokemonType.Fire)
+        if (act.Type == PokemonType.Fire || torn.Vents)
         {
             // Thrown up, each drop its own way, and down again
             for (int i = 0; i < 46; i++)

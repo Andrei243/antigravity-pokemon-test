@@ -17,8 +17,8 @@ internal sealed class GrownMotion
     /// <summary>Walking pace, in legs (hip joint to ankle) a second.</summary>
     public const float WalkPacePerLeg = 1.75f;
 
-    /// <summary>The run comes in between these shares of walking pace (plan 30: 1.2 to 1.8 times walking).</summary>
-    public const float RunFrom = 1.2f, RunTo = 1.8f;
+    /// <summary>The run comes in between these shares of walking pace, where a person breaks into one.</summary>
+    public const float RunFrom = 1.4f, RunTo = 1.95f;
 
     /// <summary>How quickly the yaw eases toward the way the body goes, a second: standing or walking, and running.</summary>
     public const float SettleStanding = 18f, SettleRunning = 7f;
@@ -48,7 +48,13 @@ internal sealed class GrownMotion
 
     public float WalkPace => WalkPacePerLeg * Leg;
 
-    public float Yaw, Cycle, Speed, WalkBlend, RunBlend, Lean, Stride;
+    public float Yaw, Cycle, Speed, WalkBlend, RunBlend, Lean, Stride, Surge;
+
+    /// <summary>The ground's rise under the feet as the body has come to it (<see cref="CharacterPose.Slope"/>).</summary>
+    public Vector2 Slope;
+
+    /// <summary>The most a body tips as it gathers pace, and as it brakes.</summary>
+    public const float MostForward = 0.17f, MostBack = 0.21f;
 
     private float startAge = -1f, stopAge = -1f, turnAge = -1f, turnFrom, turnAngle;
     private Vector2 lastVelocity, eased;
@@ -69,14 +75,14 @@ internal sealed class GrownMotion
     public bool Turning => turnAge >= 0f;
 
     /// <summary>
-    /// The stride (two steps) at a speed: 0.75 of the leg standing to 1.4 at walking pace, then a leg more for each
-    /// walking pace more, up to 2.4 at twice it.
+    /// The stride (two steps) at a speed: longer as the square root of it, as people's are, a walk's and a run's own
+    /// (<see cref="GrownAnimation.WalkStride"/>, <see cref="GrownAnimation.RunStride"/>) at the paces the field goes at.
     /// </summary>
     public float StrideAt(float speed)
     {
-        float share = WalkPace > 0f ? speed / WalkPace : 0f;
-        float legs = share <= 1f ? 0.75f + 0.65f * share : MathF.Min(2.4f, 1.4f + (share - 1f));
-        return Leg * legs;
+        float legs = Leg > 0f ? MathF.Max(0f, speed) / Leg : 0f;
+        float run = Smooth(RunFrom * WalkPacePerLeg, RunTo * WalkPacePerLeg, legs);
+        return Leg * MathF.Max(0.55f, MathF.Sqrt(legs) * (1.223f + 0.112f * run));
     }
 
     /// <summary>
@@ -101,7 +107,8 @@ internal sealed class GrownMotion
         if (still) velocity = eased;
         Speed = speed;
 
-        if (nowMoving && !moving) { startAge = 0f; stopAge = -1f; turnAge = -1f; }
+        // (a walk is begun from standing with one foot under the body and the other just lifted past it, never from wherever the last one left off)
+        if (nowMoving && !moving) { startAge = 0f; stopAge = -1f; turnAge = -1f; if (WalkBlend < 0.1f) Cycle = Cycle < 0.5f ? 0.76f : 0.26f; }
         else if (!nowMoving && moving && WalkBlend > 0.5f) { stopAge = 0f; startAge = -1f; }
         moving = nowMoving;
         if (startAge >= 0f && (startAge += dt) >= StartSeconds) startAge = -1f;
@@ -148,6 +155,18 @@ internal sealed class GrownMotion
         var left = new Vector2(MathF.Cos(Yaw), -MathF.Sin(Yaw));
         float leanWanted = nowMoving ? Math.Clamp(MathF.Atan(Vector2.Dot(accel, left) / Gravity), -MaxLean, MaxLean) : 0f;
         Lean = Math.Clamp(Lean + (leanWanted - Lean) * (1f - MathF.Exp(-7f * dt)), -MaxLean, MaxLean);
+        // The tip forward into a start and back against a stop, by the way gained or lost along the body's own way
+        float gains = nowMoving ? Vector2.Dot(accel, new Vector2(MathF.Sin(Yaw), MathF.Cos(Yaw))) : 0f;
+        float tip = Math.Clamp(0.5f * MathF.Atan(gains / Gravity), -MostBack, MostForward);
+        Surge += (tip - Surge) * (1f - MathF.Exp(-10f * dt));
+    }
+
+    /// <summary>One frame on a slope: the feet and the body come to it over a tenth of a second, so a step's edge is no jerk.</summary>
+    public void StandOn(float dt, Vector2 slope)
+    {
+        if (dt <= 0f) return;
+        slope = new Vector2(Math.Clamp(slope.X, -0.75f, 0.75f), Math.Clamp(slope.Y, -0.75f, 0.75f));
+        Slope += (slope - Slope) * (1f - MathF.Exp(-11f * dt));
     }
 
     /// <summary>Where the head has come to look, and how far they have come to speaking with a hand.</summary>
@@ -180,6 +199,8 @@ internal sealed class GrownMotion
         pose.Running = RunBlend >= 0.5f;
         pose.Stride = Stride;
         pose.Lean = Lean;
+        pose.Surge = Surge;
+        pose.Slope = Slope;
         pose.StepTurn = turnAge >= 0f ? Math.Clamp(turnAge / StepTurnSeconds, 1e-4f, 0.9999f) : 0f;
         pose.StepTurnAngle = turnAge >= 0f ? turnAngle : 0f;
         pose.Start = startAge >= 0f ? Math.Clamp(startAge / StartSeconds, 1e-4f, 0.9999f) : 0f;

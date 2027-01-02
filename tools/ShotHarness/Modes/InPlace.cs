@@ -22,6 +22,11 @@ partial class Harness
     public void InPlaceMode(string[] named)
     {
         if (Environment.GetEnvironmentVariable("INPLACE_PART") == "order") { InPlaceOrder(); return; }
+        if (inPlaceQuick)
+        {
+            engine.Settings.Quality = GraphicsQuality.Low;
+            engine.ApplySettings(window: false);
+        }
         engine.NewGameRegion = "Paldea";
         engine.StartNewGame();
         game.State = GameState.Overworld;
@@ -57,6 +62,9 @@ partial class Harness
     }
 
     int inPlaceWrong;
+
+    /// <summary><c>INPLACE_QUICK=1</c>: the Low preset, every third frame of a move drawn and one in twenty-four of what is skipped, for a whole batch on a card other runs share.</summary>
+    readonly bool inPlaceQuick = Environment.GetEnvironmentVariable("INPLACE_QUICK") == "1";
 
     void InPlaceWrong(string where, string what)
     {
@@ -130,7 +138,8 @@ partial class Harness
         {
             // (nobody looks at the lines before it)
             if (act == null && cue == null) Skip(1 / 60.0, draws: i % 6 == 0);
-            else Frames(1);
+            else if (!inPlaceQuick || i % 3 == 0) Frames(1);
+            else Skip(1 / 60.0, draws: false);
             waited += 1 / 60f;
             hand?.Invoke();
             float now = b.Anim.Time;
@@ -261,7 +270,7 @@ partial class Harness
     Action InPlaceByHand(BattleEngine b, string move)
     {
         var data = MoveDatabase.Get(move)!;
-        var to = data.Target is MoveTarget.User or MoveTarget.UserSide || OnOnesOwn.Contains(move) ? BattleSide.Player : BattleSide.Enemy;
+        var to = (data.Target is MoveTarget.User or MoveTarget.UserSide || OnOnesOwn.Contains(move)) && !LetGoAtTheFoe.Contains(move) ? BattleSide.Player : BattleSide.Enemy;
         var shown = new MoveShown(move, data.Type, data.Category, new Place(BattleSide.Player, 0), new Place(to, 0), false, false, false, false);
         float lead = b.MoveLead is { } ask ? ask(new BattleEvent[] { shown }).Seconds : 0f, begins = b.Anim.Time + lead;
         bool begun = false, hit = false;

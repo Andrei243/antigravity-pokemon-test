@@ -61,6 +61,8 @@ public static class FieldAmbience
             return layers;
         }
         if (OfWeather(map.WeatherAt(x, y)) is var (bed, gain)) layers.Add(new AmbienceLayer(bed, gain, 0f));
+        // Over the clouds the wind never drops (style guide, "Spear Pillar")
+        if (Summit.Is(map)) layers.Add(new AmbienceLayer(AmbienceBed.Wind, 0.5f, 0f));
         if (map.IsCave) layers.Add(new AmbienceLayer(AmbienceBed.Cave, 0.8f, 0f));
 
         if (!map.IsIndoors)

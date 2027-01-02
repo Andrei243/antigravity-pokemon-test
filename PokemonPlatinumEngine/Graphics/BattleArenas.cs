@@ -17,11 +17,14 @@ internal readonly record struct ArenaSpec(BattleArena Kind, PokemonType? Theme =
     {
         var kind = map.ArenaAt(x, y);
         return new ArenaSpec(kind, kind is BattleArena.Gym or BattleArena.League ? map.ArenaType : null, map.TreesAt(x, y),
-            kind == BattleArena.Grass && map.HasLakeNear(x, y));
+            kind == BattleArena.Grass && map.HasLakeNear(x, y)) { Summit = Overworld.Summit.LookOf(map) ?? SummitLook.Whole };
     }
 
+    /// <summary>Which of Mt. Coronet's four summits a battle on it is fought on (style guide, "Spear Pillar").</summary>
+    public SummitLook Summit { get; init; }
+
     /// <summary>Under the open sky, lit by the time of day.</summary>
-    public bool Outdoors => Kind is BattleArena.Grass or BattleArena.Forest or BattleArena.Water or BattleArena.Snow or BattleArena.Sand or BattleArena.City or BattleArena.Sky or BattleArena.StarBase;
+    public bool Outdoors => Kind is BattleArena.Grass or BattleArena.Forest or BattleArena.Water or BattleArena.Snow or BattleArena.Sand or BattleArena.City or BattleArena.Sky or BattleArena.StarBase or BattleArena.Summit;
 
     /// <summary>A gym or a room of the League.</summary>
     public bool Hall => Kind is BattleArena.Gym or BattleArena.League;
@@ -72,6 +75,7 @@ internal static partial class BattleArenas
             case BattleArena.City: City(b); break;
             case BattleArena.Sky: Sky(b); break;
             case BattleArena.StarBase: StarBase(b); break;
+            case BattleArena.Summit: SummitStage(b, spec.Summit); break;
             case BattleArena.Distortion: DistortionWorld(b); break;
             default: Meadow(b, spec); break;
         }

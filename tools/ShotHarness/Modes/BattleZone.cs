@@ -18,11 +18,12 @@ partial class Harness
             foreach (string spot in args.Skip(2))
             {
                 string[] parts = spot.Split(',');
-                bool night = parts.Length > 3 && parts[3] == "night";
-                if (night) { engine.Settings.TimeOfDay = TimeOfDay.Night; engine.ApplySettings(window: false); }
+                // (any of the clock's five times by its name: night, twilight, morning)
+                bool night = parts.Length > 3 && Enum.TryParse(parts[3], ignoreCase: true, out TimeOfDay hour) && hour != TimeOfDay.Day;
+                if (night) { engine.Settings.TimeOfDay = Enum.Parse<TimeOfDay>(parts[3], ignoreCase: true); engine.ApplySettings(window: false); }
                 At(parts[0], int.Parse(parts[1]), int.Parse(parts[2]), Direction.Up);
                 if (parts.Length > 3 && parts[3] == "surf") game.Player.SetMode(TravelMode.Surfing);
-                Settle(); Shot($"wjx_{parts[0]}_{parts[1]}_{parts[2]}{(night ? "_night" : "")}");
+                Settle(); Shot($"wjx_{parts[0]}_{parts[1]}_{parts[2]}{(night ? "_" + parts[3] : "")}");
                 // What stands where the player was put: a spot that looks wrong is first a question of what the map holds there
                 Console.WriteLine($"  {game.Map.Name} ({game.Player.GridX},{game.Player.GridY}): {game.Map.GetGroundTile(game.Player.GridX, game.Player.GridY)}"
                     + $"{(game.Map.IsSolid(game.Player.GridX, game.Player.GridY) ? ", blocked" : "")}, height {game.Map.HeightAt(game.Player.GridX, game.Player.GridY):0.##}"

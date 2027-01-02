@@ -336,6 +336,9 @@ if (mode == "delve") h.DelveMode();
 if (mode == "loop") h.LoopMode();
 if (mode == "kitwalk") h.KitWalkMode();
 if (mode == "steady") h.SteadyMode();
+if (mode == "reel") h.ReelMode();
+// The open regions' little map at places of theirs (2027-01-02), not part of `all`
+if (mode == "minimap") h.MiniMapMode();
 if (mode == "regions") h.RegionsMode();
 if (mode == "wildlife") h.WildlifeMode();
 if (mode == "travel") h.TravellersMode();

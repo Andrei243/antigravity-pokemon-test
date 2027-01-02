@@ -127,6 +127,15 @@ public static class AudioManager
         mixer.PlaySound(sound, AudioBus.Sound, 1f, pan);
     }
 
+    /// <summary>A foot set down (2027-01-02): a sound as <see cref="PlaySound"/> plays it, at a share of its level, named in no caption (there are two or four to a stride) and felt by no pad.</summary>
+    public static void PlayStep(string soundName, float volume, float pan = 0f)
+    {
+        if (hushed) return;
+        heard?.Add(soundName);
+        if (isMuted || !isInitialized || SoundBank.Get(soundName) is not { } sound) return;
+        mixer.PlaySound(sound, AudioBus.Sound, Math.Clamp(volume, 0f, 1f), pan);
+    }
+
     /// <summary>
     /// Plays a Pokémon's cry on the cry bus, which dips the music under it. <paramref name="pan"/> is -1 for the
     /// left, 1 for the right. Tests hear it as "cry &lt;species or form&gt;", with the mode after unless it is normal.

@@ -36,7 +36,7 @@ public static class Ambience
         new AmbienceEntry(AmbienceBed.Rain, "SEQ_SE_DP_T_AME", "It rains where the player stands."),
         new AmbienceEntry(AmbienceBed.HeavyRain, "SEQ_SE_DP_T_OOAME", "Heavy rain or a thunderstorm."),
         new AmbienceEntry(AmbienceBed.Hail, null, "Hail."),
-        new AmbienceEntry(AmbienceBed.Wind, "SEQ_SE_DP_KAZE", "Snow falls (softly in light snow, harder in heavy snow)."),
+        new AmbienceEntry(AmbienceBed.Wind, "SEQ_SE_DP_KAZE", "Snow falls (softly in light snow, harder in heavy snow), and on Mt. Coronet's summit over the clouds."),
         new AmbienceEntry(AmbienceBed.Blizzard, "SEQ_SE_DP_KAZE2", "A blizzard."),
         new AmbienceEntry(AmbienceBed.Sandstorm, null, "A sandstorm."),
         new AmbienceEntry(AmbienceBed.Waterfall, null, "A waterfall is near: louder the nearer, from its side of the screen."),

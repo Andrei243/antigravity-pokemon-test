@@ -440,6 +440,45 @@ internal static class NatureArt
         return c;
     }
 
+    /// <summary>
+    /// A rock face that is climbed (style guide, "Relief", "A face that is climbed"), a tile of it as it is seen on its slope,
+    /// its top row uphill: worn stone with four pale holds standing out of it, left and right by turns, each lit along its top
+    /// with a dark hollow under it. It repeats every tile both ways. In a cave's stone, or the field's own.
+    /// </summary>
+    public static PixelCanvas ClimbHolds(CaveStone? stone = null)
+    {
+        const int w = 32, h = 32;
+        Color top = stone?.FaceTop ?? Rgb(214, 206, 192), lit = stone?.FaceLit ?? Rgb(186, 177, 163), rock = stone?.Face ?? Rgb(158, 149, 143);
+        Color deep = stone?.FaceDeep ?? Rgb(112, 104, 108), crack = stone?.FaceCrack ?? Rgb(80, 73, 82);
+        var c = new PixelCanvas(w, h);
+        void Dot(int x, int y, Color col) => c.SetRaw((x % w + w) % w, (y % h + h) % h, col);
+        var worn = PixelCanvas.Mix(rock, deep, 0.45f);
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++) c.SetRaw(x, y, worn);
+        // The stone between the holds: short seams that run down it, and flakes that catch the light
+        foreach (var (x, y, length) in new[] { (15, 1, 5), (30, 9, 6), (16, 16, 6), (1, 25, 5) })
+            for (int k = 0; k < length; k++) Dot(x + (k > length / 2 ? 1 : 0), y + k, deep);
+        foreach (var (x, y, length) in new[] { (22, 2, 4), (6, 11, 3), (24, 18, 4), (7, 27, 4) })
+            for (int k = 0; k < length; k++) Dot(x + k, y, rock);
+        // The holds: where each begins, its row, and how wide it is
+        foreach (var (x0, y0, wide) in new[] { (3, 2, 11), (18, 7, 11), (4, 17, 10), (18, 23, 11) })
+        {
+            for (int x = 0; x < wide; x++)
+            {
+                bool end = x == 0 || x == wide - 1;
+                if (!end) Dot(x0 + x, y0, top);
+                Dot(x0 + x, y0 + 1, end ? lit : top);
+                Dot(x0 + x, y0 + 2, lit);
+                Dot(x0 + x, y0 + 3, end ? deep : rock);
+                if (!end) Dot(x0 + x, y0 + 4, deep);
+                // (the hollow under it, a texel to the side the light doesn't come from)
+                Dot(x0 + x + 1, y0 + 5, crack);
+                if (x > 1 && !end) Dot(x0 + x, y0 + 6, crack);
+            }
+        }
+        return c;
+    }
+
     // ------------------------------------------------------------------ the Distortion World's islands
 
     /// <summary>How many tiles of an island's edge one width of its underside's art covers, so its points don't repeat tile by tile.</summary>

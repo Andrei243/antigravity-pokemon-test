@@ -172,6 +172,8 @@ public partial class GameEngine
             if (MovementHere.Offers(RegionMode.RotomBike)) ToggleBike();
             else ToggleMount();
         }
+        // The little map made large, and small again (style guide, "The little map"): the Pokétch's button, which has no Pokétch to show here
+        if (InputManager.IsActionPressed(GameAction.Poketch)) TurnTheMiniMap();
         // Let's Go: the lead sent at the wild Pokémon nearest, or a raid's crew (plan 34 · PD5); a real battle met instead ends the frame
         if (InputManager.IsActionPressed(GameAction.LetsGo) && LetsGo(field)) return;
         KeepTheMountsPowers(field);

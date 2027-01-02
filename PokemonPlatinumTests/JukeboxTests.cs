@@ -206,18 +206,20 @@ public class JukeboxTests
         // (FRIEND AS PARTNER, plan 13 · V20, went in after the streamer kit's two, BATTLE CAMERA, plan 45 · BC1, after it, and
         // HIDDEN ITEMS GLINT, plan 38 · EX3, after that)
         // (RESOLUTION, for other shapes of screen, last before Help)
+        // (the little map of the open regions, 2027-01-02, last of all)
+        Assert.Equal(OptionRow.MiniMap, rows[^3]);
         // (BATTLES, plan 49 · LB5, after it)
-        Assert.Equal(OptionRow.Battles, rows[^3]);
-        Assert.Equal(OptionRow.Resolution, rows[^4]);
-        Assert.Equal(OptionRow.MouseCamera, rows[^5]);
-        Assert.Equal(OptionRow.ItemGlints, rows[^6]);
-        Assert.Equal(OptionRow.Care, rows[^7]);
-        Assert.Equal(OptionRow.BattleCamera, rows[^8]);
-        Assert.Equal(OptionRow.Coop, rows[^9]);
-        Assert.Equal(OptionRow.StreamSafe, rows[^10]);
-        Assert.Equal(OptionRow.StreamFeed, rows[^11]);
-        Assert.Equal(OptionRow.Packs, rows[^12]);
-        Assert.Equal(OptionRow.Jukebox, rows[^13]);
+        Assert.Equal(OptionRow.Battles, rows[^4]);
+        Assert.Equal(OptionRow.Resolution, rows[^5]);
+        Assert.Equal(OptionRow.MouseCamera, rows[^6]);
+        Assert.Equal(OptionRow.ItemGlints, rows[^7]);
+        Assert.Equal(OptionRow.Care, rows[^8]);
+        Assert.Equal(OptionRow.BattleCamera, rows[^9]);
+        Assert.Equal(OptionRow.Coop, rows[^10]);
+        Assert.Equal(OptionRow.StreamSafe, rows[^11]);
+        Assert.Equal(OptionRow.StreamFeed, rows[^12]);
+        Assert.Equal(OptionRow.Packs, rows[^13]);
+        Assert.Equal(OptionRow.Jukebox, rows[^14]);
 
         var options = new OptionsScreen();
         options.Open();

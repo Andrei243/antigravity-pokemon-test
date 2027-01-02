@@ -36,6 +36,11 @@ Every sound effect of the game (plan 05 · A3), what it stands for in the origin
 | `step_puddle` | `SEQ_SE_DP_FOOT3_0` | A step through a puddle. |
 | `step_shallows` | `SEQ_SE_DP_FOOT3_1` | A step through ankle-deep water. |
 | `step_mud` | `SEQ_SE_DP_MARSH_WALK` | A step in mud that isn't deep. |
+| `foot_soft` | — | The player's foot on earth or sand, out in an open region (2027-01-02; `OpenTrail.SoundOf`). |
+| `foot_grass` | — | The player's foot in grass, out in an open region. |
+| `foot_hard` | — | The player's foot on stone, out in an open region. |
+| `hoof_soft` | — | A hoof of the mount's on earth or grass: one for each of the four feet as its gait sets it down. |
+| `hoof_hard` | — | A hoof of the mount's on stone. |
 | `door_open` | `SEQ_SE_DP_DOOR_OPEN` | A door opens as the player steps up to it. |
 | `door_close` | `SEQ_SE_DP_DOOR_CLOSE2` | The door shuts behind the player who came out of it. |
 | `door_slide` | `SEQ_SE_DP_DOOR10` | Glass doors slide open (a Pokémon Center, a Mart). |
@@ -1117,7 +1122,7 @@ The field's background sound (plan 05 · A7): loops ("beds") on the mixer's ambi
 | `Rain` | `SEQ_SE_DP_T_AME` | Rain where the player stands. |
 | `HeavyRain` | `SEQ_SE_DP_T_OOAME` | Heavy rain, or a thunderstorm (with `thunder` after its lightning). |
 | `Hail` | — | Hail. |
-| `Wind` | `SEQ_SE_DP_KAZE` | Snow: softly in light snow, harder in heavy snow. |
+| `Wind` | `SEQ_SE_DP_KAZE` | Snow: softly in light snow, harder in heavy snow. And Mt. Coronet's summit, at half its strength, whatever the weather. |
 | `Blizzard` | `SEQ_SE_DP_KAZE2` | A blizzard: a gale with a whistle in it. |
 | `Sandstorm` | — | A sandstorm. |
 | `Waterfall` | — | A waterfall within nine tiles: louder the nearer, from its side of the screen. |

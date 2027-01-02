@@ -181,6 +181,12 @@ internal static class PixelGround
     /// </summary>
     public static PixelCanvas Bake(Map map, TileWindow window, int pad, bool worldSeeds, Core.Season? season, out PixelCanvas? waterMask)
     {
+        // The temple on Mt. Coronet's summit has a floor of its own, painted as one picture (style guide, "Spear Pillar")
+        if (Summit.Of(map) is { } summit)
+        {
+            waterMask = null;
+            return SummitFloor.Bake(map, summit, window, 0);
+        }
         // A region's own land (style guide, "Livelier land", "A region's own land"): its green, its tracks, its earth and its stone
         var land = Lands.Of(map);
         var palette = Lands.GreenOf(map, season);

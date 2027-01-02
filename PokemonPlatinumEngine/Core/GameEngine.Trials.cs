@@ -463,10 +463,10 @@ public partial class GameEngine
     private void DrawTheTrial()
     {
         if (flow.Open == null) return;
-        if (flock is { } drive) ModernUi.TrialCount(VirtualWidth, Text.Of("field.trial.fold"), drive.Home, FlockDrive.Count, drive.SecondsLeft);
-        if (sledge is { } ride) ModernUi.TrialCount(VirtualWidth, Text.Of("field.trial.gates"), ride.Next, SledgeRide.Gates.Count, ride.SecondsLeft, late: 10);
-        if (buoys is { } course) ModernUi.TrialCount(VirtualWidth, Text.Of("field.trial.buoys"), course.Next, BuoyCourse.Buoys.Count, course.SecondsLeft, late: 15);
-        if (bells is { } glide) ModernUi.TrialCount(VirtualWidth, Text.Of("field.trial.bells"), glide.Rung, BellGlide.Bells, glide.SecondsLeft);
+        if (flock is { } drive) ModernUi.TrialCount(CornerWidth, Text.Of("field.trial.fold"), drive.Home, FlockDrive.Count, drive.SecondsLeft);
+        if (sledge is { } ride) ModernUi.TrialCount(CornerWidth, Text.Of("field.trial.gates"), ride.Next, SledgeRide.Gates.Count, ride.SecondsLeft, late: 10);
+        if (buoys is { } course) ModernUi.TrialCount(CornerWidth, Text.Of("field.trial.buoys"), course.Next, BuoyCourse.Buoys.Count, course.SecondsLeft, late: 15);
+        if (bells is { } glide) ModernUi.TrialCount(CornerWidth, Text.Of("field.trial.bells"), glide.Rung, BellGlide.Bells, glide.SecondsLeft);
     }
 
     internal sealed partial class Driver

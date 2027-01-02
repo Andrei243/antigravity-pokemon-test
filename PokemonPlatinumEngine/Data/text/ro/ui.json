@@ -283,6 +283,19 @@
         "LIsA": "Butonul de umăr din stânga confirmă ca A. Atingerea Pokétch-ului rămâne atunci doar pe tastatură (I)."
       }
     },
+    "miniMap": {
+      "label": "Minihartă",
+      "value": {
+        "Turning": "Se rotește cu tine",
+        "NorthUp": "Nordul sus",
+        "Off": "Oprită"
+      },
+      "help": {
+        "Turning": "În Galar, Paldea și Carpathia, o machetă mică a ținutului stă în colț și se rotește odată cu camera. {KEY:poketch} o mărește.",
+        "NorthUp": "În Galar, Paldea și Carpathia, o machetă mică a ținutului stă în colț, cu nordul mereu sus. {KEY:poketch} o mărește.",
+        "Off": "Nicio hartă în colț. Harta din geantă arată în continuare toată regiunea."
+      }
+    },
     "mouseCamera": {
       "label": "Viteza camerei cu mouse-ul",
       "value": "{n} din 10",
@@ -2732,6 +2745,7 @@
     "hooks": "AGĂȚATE",
     "steps": "PAȘI",
     "starRaid": { "felled": "ÎNVINȘI", "count": "{felled}/{goal}", "clock": "TIMP" },
+    "miniMap": { "compass": { "north": "N", "east": "E", "south": "S", "west": "V" } },
     "trial": { "fold": "ÎN STÂNĂ", "gates": "PORȚI", "buoys": "BALIZE", "bells": "CLOPOTE" },
     "royale": { "rank": "RANG", "points": "PUNCTE", "count": "{points}/{threshold}", "tonight": "CARTEA NOPȚII",
       "card": { "onetype": "Un singur tip", "nohit": "Nicio lovitură", "threeturns": "În trei ture", "twentyseconds": "În 20 de secunde" } }
@@ -7049,6 +7063,11 @@
       "dive": "O scufundare în adânc",
       "bubbles": "Se ridică bule",
       "bridgeWalk": "Scârțâie scândurile",
+      "footSoft": "Un pas pe pământ",
+      "footGrass": "Un pas prin iarbă",
+      "footHard": "Un pas pe piatră",
+      "hoofSoft": "Copite pe pământ",
+      "hoofHard": "Copite pe piatră",
       "grottoEnter": "Crengile foșnesc la o parte",
       "grottoRustle": "Foșnesc frunze în apropiere",
       "crossingHorn": "Sună sirena unei nave",

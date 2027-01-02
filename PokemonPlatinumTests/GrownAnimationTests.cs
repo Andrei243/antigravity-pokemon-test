@@ -188,13 +188,14 @@ public class GrownAnimationTests
             for (int i = 0; i < 120; i++) motion.Step(1f / 60f, new Vector2(0f, share * motion.WalkPace));
             return motion.RunBlend;
         }
-        Assert.InRange(Settle(1.15f), 0f, 0.001f);
-        float mid = Settle(1.5f);
+        Assert.InRange(Settle(1.35f), 0f, 0.001f);
+        float mid = Settle(1.675f);
         Assert.InRange(mid, 0.3f, 0.7f);
-        Assert.InRange(Settle(1.85f), 0.999f, 1f);
-        Assert.Equal(1.4f * 0.7f, motion.StrideAt(motion.WalkPace), 4);
-        Assert.Equal(2.4f * 0.7f, motion.StrideAt(2f * motion.WalkPace), 4);
-        Assert.Equal(2.4f * 0.7f, motion.StrideAt(3f * motion.WalkPace), 4);
+        Assert.InRange(Settle(2f), 0.999f, 1f);
+        // The stride goes by the root of the speed, and a run's is longer still (style guide, "The walk and the run")
+        Assert.Equal(0.7f * MathF.Sqrt(1.75f) * 1.223f, motion.StrideAt(motion.WalkPace), 3);
+        Assert.Equal(0.7f * MathF.Sqrt(3.5f) * (1.223f + 0.112f), motion.StrideAt(2f * motion.WalkPace), 3);
+        Assert.True(motion.StrideAt(3f * motion.WalkPace) > motion.StrideAt(2f * motion.WalkPace));
         Assert.True(motion.StrideAt(0.5f * motion.WalkPace) < motion.StrideAt(motion.WalkPace));
         // Walking blends in fully by an eighth of walking pace, and standing is none of it
         var slow = new GrownMotion(0.7f);

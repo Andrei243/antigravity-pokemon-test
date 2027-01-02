@@ -23,7 +23,9 @@ internal sealed record OpenScene(
     // The "!" over the player, by how long it has stood (a bite on the rod), or null for none
     float? PlayerBubble = null,
     // The things that move about the map and are nobody (plan 46 · CP21: carts), or null for none
-    IReadOnlyList<OpenThingDraw>? Things = null);
+    IReadOnlyList<OpenThingDraw>? Things = null,
+    // What the player's feet do to the ground (2027-01-02), or null for a tool's scene without it
+    OpenTrail? Trail = null);
 
 /// <summary>
 /// The mount as a frame draws it (plan 30 · FM13; style guide, "Open world", "The mount"): its ride form's model, its
@@ -225,6 +227,7 @@ internal sealed class OpenRenderer
         var figures = scene.Figures ?? Array.Empty<OpenFigure>();
         figureDraw.SetEye(scene.Eye);
         figureDraw.Player = scene.Feet;
+        figureDraw.Ground = scene.Map.Ground;
         figureDraw.Prepare(context, shaders, figures, scene.Eye, scene.Time);
         FrameProfiler.Lap(FrameSection.Prepare);
 
@@ -933,13 +936,71 @@ internal sealed class OpenRenderer
             look.LengthSquared() > 1e-6f ? Vector3.Normalize(look) : default, scene.CaveShare > 0f ? cave?.Motes ?? default : default);
         OpenLife.Pieces(air, (x, z) => ShelterAt(scene.Map, x, z), (x, z) => WaterOver(scene.Map, x, z), lifeLit, lifeDots, lifeGlow, buildings.Chimneys,
             (x, z) => GrassAt(scene.Map, x, z), scene.Map.AirSpots);
+        scene.Trail?.Pieces(scene.Time, lifeLit, lifeDots, scene.Eye);
         LifePieces = lifeLit.Count + lifeDots.Count + lifeGlow.Count;
         if (LifePieces == 0) return;
         var lightLevel = rig.Light.SkyAmbient * 0.8f + rig.Light.SunColor * MathF.Max(0f, rig.Light.SunDirection.Y) * 0.9f;
         float lit = Math.Clamp((lightLevel.X + lightLevel.Y + lightLevel.Z) / 3f * 1.35f, 0.25f, 1.1f);
+        if (scene.Trail is { Prints.Count: > 0 } trail) DrawPrints(trail, scene.Time, lit);
         DrawBeamRibbons(scene, lifeLit, BlendMode.Alpha, lit);
         DrawDots(scene, lifeDots, BlendMode.Alpha, lit);
         DrawDots(scene, lifeGlow, BlendMode.Additive, 1f);
+    }
+
+    /// <summary>
+    /// The prints on the ground (style guide, "Open world", "Under the feet"): each an oval laid on the slope it was made on, a
+    /// hair over it, dark at the middle and soft at its rim; a hoof's is two halves with the ground showing between.
+    /// </summary>
+    private static void DrawPrints(OpenTrail trail, double now, float lit)
+    {
+        Rlgl.DrawRenderBatchActive();
+        Raylib.BeginBlendMode(BlendMode.Alpha);
+        Rlgl.DisableDepthMask();
+        Rlgl.DisableBackfaceCulling();
+        Rlgl.SetTexture(Rlgl.GetTextureIdDefault());
+        Rlgl.Begin(DrawMode.Triangles);
+        foreach (var print in trail.Prints)
+        {
+            float shows = OpenTrail.Shows(print, now);
+            if (shows <= 0f) continue;
+            (float sin, float cos) = MathF.SinCos(print.Yaw);
+            var ahead = new Vector3(sin, print.Slope.Y, cos);
+            var left = new Vector3(cos, print.Slope.X, -sin);
+            var c = print.Colour;
+            byte r = (byte)Math.Min(255f, c.R * lit), g = (byte)Math.Min(255f, c.G * lit), b = (byte)Math.Min(255f, c.B * lit), a = (byte)(c.A * shows);
+            void Oval(Vector3 middle, float along, float across)
+            {
+                const int Sides = 9;
+                for (int i = 0; i < Sides; i++)
+                {
+                    (float s0, float c0) = MathF.SinCos(MathF.PI * 2f * i / Sides);
+                    (float s1, float c1) = MathF.SinCos(MathF.PI * 2f * (i + 1) / Sides);
+                    var p0 = middle + ahead * (c0 * along) + left * (s0 * across);
+                    var p1 = middle + ahead * (c1 * along) + left * (s1 * across);
+                    Rlgl.Color4ub(r, g, b, a);
+                    Rlgl.Vertex3f(middle.X, middle.Y, middle.Z);
+                    Rlgl.Color4ub(r, g, b, 0);
+                    Rlgl.Vertex3f(p0.X, p0.Y, p0.Z);
+                    Rlgl.Vertex3f(p1.X, p1.Y, p1.Z);
+                }
+            }
+            var at = print.At + new Vector3(0f, 0.022f, 0f);
+            if (print.Hoof)
+            {
+                Oval(at + left * (print.Wide * 0.30f), print.Long * 0.62f, print.Wide * 0.36f);
+                Oval(at - left * (print.Wide * 0.30f), print.Long * 0.62f, print.Wide * 0.36f);
+            }
+            else
+            {
+                Oval(at + ahead * (print.Long * 0.20f), print.Long * 0.42f, print.Wide * 0.66f);
+                Oval(at - ahead * (print.Long * 0.34f), print.Long * 0.24f, print.Wide * 0.52f);
+            }
+        }
+        Rlgl.End();
+        Rlgl.DrawRenderBatchActive();
+        Rlgl.EnableBackfaceCulling();
+        Rlgl.EnableDepthMask();
+        Raylib.EndBlendMode();
     }
 
     /// <summary>

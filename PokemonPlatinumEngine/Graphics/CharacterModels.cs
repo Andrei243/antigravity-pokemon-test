@@ -71,6 +71,12 @@ internal struct CharacterPose
     /// <summary>How far the body leans into a turn, in radians: positive toward its left (+X), at most 8°.</summary>
     public float Lean;
 
+    /// <summary>How far the body tips with its own gathering of pace (positive, forward) and its braking (back), in radians.</summary>
+    public float Surge;
+
+    /// <summary>The ground's rise under the feet, a unit up for each unit to their left (x) and ahead (y): nought on the level.</summary>
+    public System.Numerics.Vector2 Slope;
+
     /// <summary>Progress through a step-turn from standing (0 for none), and the turn's whole angle, positive to the left.</summary>
     public float StepTurn, StepTurnAngle;
 
@@ -101,6 +107,13 @@ internal struct CharacterPose
     /// clear it. Nought for the old fixed spread.
     /// </summary>
     public float Astride;
+
+    /// <summary>
+    /// A rider on a mount with a gait of its own (2027-01-02; style guide, "Open world", "Four legs"): the gait under them
+    /// (<see cref="GaitPose.Gait"/>), null for a mount that plays its clips. The reins are then in their hands, they rise to the
+    /// trot and stand in the stirrups over a gallop; <see cref="Walk"/> is the mount's stride and <see cref="WalkBlend"/> its going.
+    /// </summary>
+    public float? RideGait;
 
     /// <summary>
     /// How far a rider astride folds the legs up, 0 to 1 (a ride on land of the grid, by species: <see cref="RideSeats"/>):

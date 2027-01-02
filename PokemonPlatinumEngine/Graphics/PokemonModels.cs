@@ -119,6 +119,11 @@ internal struct PokePose
     /// <summary>A blow of a body on the land (plan 50 · IP5), 0 to 1 and landing at a half: with what, and with the left (−1) or the right (1) of a pair.</summary>
     public float Blow, BlowSide;
     public LandBlow BlowBy;
+
+    // On four jointed legs (2027-01-02; style guide, "Open world", "Four legs")
+
+    /// <summary>How it goes on its four legs in the open world, which a model with jointed legs (<see cref="LegRig"/>) is posed by in place of any clip; null everywhere else.</summary>
+    public GaitPose? Gait;
 }
 
 /// <summary>Which eye texture shows (see <see cref="PokemonDecals"/>). <see cref="Smile"/> is a cheer's (plan 25 · Y5).</summary>

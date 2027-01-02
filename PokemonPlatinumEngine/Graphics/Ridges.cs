@@ -34,11 +34,12 @@ internal static class Ridges
     public static void Forget(Map map) => Steps.Remove(map);
 
     /// <summary>Whether a map's rock is shaped at all: the imported country and the natural caves, never a room, a building's cave, the void or the sea floor.</summary>
-    public static bool On(Map map) => map.HasRelief && map.IsStreamed && !map.IsIndoors && !map.IsVoid && !map.IsUnderwater && map.CaveLook == CaveLook.Rock;
+    public static bool On(Map map) => map.HasRelief && map.IsStreamed && !map.IsIndoors && !map.IsVoid && !map.IsUnderwater && map.CaveLook == CaveLook.Rock && !Summit.Is(map);
 
     /// <summary>Whether a tile is rock that nobody walks on, with nothing built over it.</summary>
     public static bool IsRock(Map map, int x, int y) => map.InBounds(x, y) && map.IsSolid(x, y)
-        && (map.IsCave ? map.GetGroundTile(x, y) == TileType.CaveWall : map.GetGroundTile(x, y) is TileType.Rock or TileType.Snow) && map.DeckAt(x, y) == null;
+        && (map.IsCave ? map.GetGroundTile(x, y) == TileType.CaveWall : map.GetGroundTile(x, y) is TileType.Rock or TileType.Snow) && map.DeckAt(x, y) == null
+        && !FieldMovement.IsRockFace(map.BehaviourAt(x, y));
 
     // ------------------------------------------------------------------ terraces
 
@@ -103,11 +104,11 @@ internal static class Ridges
         public float Low(int column, int row) => Ground(Side(column, row), (column + 0.5f) / Cells, (row + 0.5f) / Cells);
     }
 
-    // What an edge is never broken over: a way in, a flight of stairs, a fall, a deck, a building, the void
+    // What an edge is never broken over: a way in, a flight of stairs, a fall, a face that is climbed, a deck, a building, the void
     private static bool Plain(Map map, int x, int y)
     {
         if (!map.InBounds(x, y) || map.DeckAt(x, y) != null || MapStructures.IsBuildingTile(map, x, y)) return false;
-        if (map.BehaviourAt(x, y) is TileBehavior.Waterfall or TileBehavior.WaterfallLip) return false;
+        if (map.BehaviourAt(x, y) is TileBehavior.Waterfall or TileBehavior.WaterfallLip or TileBehavior.RockClimbNorthSouth or TileBehavior.RockClimbEastWest) return false;
         return map.GetGroundTile(x, y) is not (TileType.CaveMouth or TileType.ForestMouth or TileType.Stairs or TileType.Door or TileType.Void or TileType.Signpost
             or TileType.Planks or TileType.Walkway)
             // (every way there is at some point of the story, not only the one that is open now)

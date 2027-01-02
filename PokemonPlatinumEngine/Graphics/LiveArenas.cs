@@ -99,6 +99,13 @@ internal static partial class BattleArenas
                 LiveWalls(batches, radius, 14f, wall, MeshBuilder.Scale(wall, 0.7f), trim, (accent, glow));
                 break;
             }
+            case BattleArena.Summit:
+                GroundDisc(batches, SoftTextures.Land("summit", Rgb(186, 185, 194), Rgb(206, 204, 210), Rgb(150, 150, 168), Rgb(168, 170, 188), 0.25f, SoftTextures.Grain.Cracks), drift: 0.3f);
+                disc = SoftTextures.Land("live_summit", Rgb(200, 199, 208), Rgb(214, 212, 219), Rgb(168, 167, 182), Rgb(182, 183, 198), 0.2f, SoftTextures.Grain.Cracks);
+                rim = Rgb(70, 78, 128);
+                stud = Rgb(224, 196, 128);
+                Round(batches, radius, LiveRockWall);
+                break;
             case BattleArena.StarBase:
                 GroundDisc(batches, SoftTextures.Land("starbase", Rgb(176, 150, 116), Rgb(160, 134, 104), Rgb(132, 110, 86), Rgb(150, 126, 98), 0.3f, SoftTextures.Grain.Grit), drift: 0.30f);
                 disc = SoftTextures.Ground("live_starbase", Rgb(70, 64, 78), Rgb(78, 72, 86), Rgb(56, 52, 64), Rgb(62, 58, 70));

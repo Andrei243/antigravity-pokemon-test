@@ -79,6 +79,17 @@ internal static partial class ArenaFx
                 Motes(fx, time, 34, Rgba(120, 240, 230, 150), 0.055f, new Vector3(0.03f, 0.62f, 0.02f));
                 Motes(fx, time * 0.8f + 40f, 22, Rgba(196, 130, 255, 130), 0.05f, new Vector3(-0.05f, 0.45f, 0.03f));
                 break;
+            case BattleArena.Summit:
+                // Mt. Coronet's summit: cloud blowing past below, and what its own air is full of
+                Wisps(fx, time, night || spec.Summit == SummitLook.Torn);
+                switch (spec.Summit)
+                {
+                    case SummitLook.Torn: Motes(fx, time, 46, Rgba(214, 130, 255, 190), 0.055f, new Vector3(0.05f, 0.9f, 0.02f)); break;
+                    case SummitLook.Time: Motes(fx, (float)(SummitSky.Clock(SummitLook.Time, time) % 3600.0), 44, Rgba(150, 220, 255, 180), 0.05f, new Vector3(0.35f, -0.25f, 0.05f)); break;
+                    case SummitLook.Space: Motes(fx, time, 44, Rgba(255, 170, 226, 180), 0.06f, new Vector3(0.1f, 0.12f, 0.04f)); break;
+                    default: Motes(fx, time, 40, Rgba(238, 246, 255, 170), 0.045f, new Vector3(0.5f, -0.3f, 0.08f)); break;
+                }
+                break;
             case BattleArena.Underwater:
                 // The sea floor (plan 21 · H5): bubbles rising, the waves' light slanting down, motes adrift
                 SeaBubbles(fx, time);
