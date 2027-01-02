@@ -10,7 +10,8 @@ namespace PokemonPlatinumEngine.Graphics;
 /// How a Dynamaxed Pokémon stands on the land (plan 50 · IP11): how tall it is when it is grown, how far back from its own place its
 /// middle is then, how far out from there it reaches to the sides and along the line, metres.
 /// </summary>
-internal readonly record struct LandGiant(float Tall, float Back, float HalfWidth, float Reach);
+/// <param name="Aside">How far to the right of the battle's line it stands from behind its own place, where another giant is beside it (plan 50 · IP12).</param>
+internal readonly record struct LandGiant(float Tall, float Back, float HalfWidth, float Reach, float Aside = 0f);
 
 /// <summary>
 /// The giants of a battle on the land (plan 50 · IP11; style guide, "Giants on the land"): twelve to eighteen metres, as the

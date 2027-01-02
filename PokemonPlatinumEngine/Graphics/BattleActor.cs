@@ -212,7 +212,8 @@ internal sealed partial class BattleActor
     /// <param name="away">Where the user is out of sight for the move's own turn: the way it went, or null where it stands.</param>
     /// <param name="doll">The target stands behind a Substitute's doll, which takes the blow.</param>
     /// <param name="blows">How many times it lands by the rules: each is a blow of its own, <see cref="BodyAct.Between"/> apart.</param>
-    public float Begin(MoveShown shown, float time, float ownTall, float foeTall, GoneWay? away = null, bool doll = false, int blows = 1)
+    /// <param name="busy">How long one of the two is still busy with somebody else of several, seconds (plan 50 · IP12).</param>
+    public float Begin(MoveShown shown, float time, float ownTall, float foeTall, GoneWay? away = null, bool doll = false, int blows = 1, float busy = 0f)
     {
         var data = MoveDatabase.Get(shown.Move);
         if (data == null) return 0f;
@@ -234,7 +235,7 @@ internal sealed partial class BattleActor
             return 0f;
         }
         // Whoever is still coming home is waited for: nobody strikes at a body that isn't there
-        float wait = 0f;
+        float wait = busy;
         foreach (var s in new[] { side, Other(side) })
         {
             if (acts[I(s)] is { } last) wait = MathF.Max(wait, last.Home - time);

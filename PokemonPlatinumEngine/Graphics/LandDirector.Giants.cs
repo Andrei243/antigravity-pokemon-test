@@ -39,6 +39,7 @@ internal sealed partial class LandDirector
     /// <summary>The menu's shot: the land's own, or with a giant on either side one that holds both.</summary>
     private BattleShot MenuHere(in LandMoment m)
     {
+        if (m.Crowd is { } crowd) return crowd.Ones.Any(o => o.Giant != null) ? MenuOfACrowd(crowd) : MenuNow(m.OwnTall, m.FoeTall);
         if (!AnyGiant) return MenuNow(m.OwnTall, m.FoeTall);
         var (own, foe) = (GiantOn(BattleSide.Player), GiantOn(BattleSide.Enemy));
         var key = (own, foe, m.OwnTall, m.FoeTall, Yaw, Pitch);
@@ -80,7 +81,7 @@ internal sealed partial class LandDirector
     // Its belly and its head
     private IEnumerable<OpenVec> Bulk(BattleSide side, LandGiant giant)
     {
-        var feet = LandGiants.MiddleOf(place, side, giant.Back);
+        var feet = MiddleOf(side, giant);
         yield return feet + new OpenVec(0, giant.Tall * 0.45, 0);
         yield return feet + new OpenVec(0, giant.Tall * 0.8, 0);
         foreach (double off in new[] { -0.7, 0.7 }) yield return feet + new OpenVec(0, giant.Tall * 0.5, 0) + Aside * (off * giant.HalfWidth) + place.Way * (off * giant.Reach);
@@ -90,7 +91,7 @@ internal sealed partial class LandDirector
     private BattleShot OfAGiant(BattleSide side, LandGiant giant, ShotKind kind)
     {
         bool own = side == BattleSide.Player;
-        var feet = LandGiants.MiddleOf(place, side, giant.Back);
+        var feet = MiddleOf(side, giant);
         var points = LandGiants.Points(feet, giant.Tall, Math.Max(giant.HalfWidth, giant.Reach * 0.7)).ToList();
         if (kind == ShotKind.Giant) points.AddRange(LandGiants.Points(On(own ? place.Trainer : place.FoeTrainer, place), PersonTall, PersonWide));
         var front = On(own ? place.Own : place.Foe, place);
@@ -102,7 +103,7 @@ internal sealed partial class LandDirector
 
     /// <summary>A giant as somebody who may stand before the camera.</summary>
     private BattleBody? GiantBody(BattleSide side) =>
-        GiantOn(side) is { } g ? new BattleBody(LandGiants.MiddleOf(place, side, g.Back), g.Tall, Math.Max(g.HalfWidth, g.Reach * 0.6)) : null;
+        GiantOn(side) is { } g ? new BattleBody(MiddleOf(side, g), g.Tall, Math.Max(g.HalfWidth, g.Reach * 0.6)) : null;
 
     /// <summary>
     /// What changes somebody or has hold of them as its line is read, which the stage films from its one place: seen close here,
