@@ -114,9 +114,9 @@ internal static partial class MoveStaging
     public static ActWay WayOf(MoveData move, bool onSelf)
     {
         if (onSelf || move.Category == MoveCategory.Status) return ActWay.Self;
-        // A Max Move and a Z-Move have their set pieces until IP10 stages them: whoever uses one stands its ground
-        if (move.Kind != MoveKind.Standard) return ActWay.Shoot;
         if (StageOf(move.Name) is { Way: { } staged }) return staged;
+        // A Max Move or a Z-Move no batch has staged stands its ground
+        if (move.Kind != MoveKind.Standard) return ActWay.Shoot;
         if (Named.TryGetValue(move.Name, out var way)) return way;
         if (Throws.ContainsKey(move.Name)) return ActWay.Throw;
         if (move.Flags.HasFlag(MoveFlags.Contact)) return ActWay.Strike;
