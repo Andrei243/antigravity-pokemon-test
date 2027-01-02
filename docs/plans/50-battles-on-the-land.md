@@ -394,6 +394,35 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 
 **Question for the user**: none of its own; the moves whose line shows nothing are IP6's first question, and four more wait for its answer.
 
+## IP11 as built (2027-01-02): what lasts and what is giant
+
+Built beside IP10, from the same commit, in files of its own (`LandField`, `LandRelics`, `LandGiants`, `LandDirector.Giants`, `LandTouch.Last`, `BattleActor.Giants`, `BattleRenderer.LandLast`, `OpenRenderer.Guest`); what it changed in the shared ones is a line here and there, each marked IP11. Still behind the tool's switch. The numbers are the style guide's, "What lasts on the land" and "Giants on the land". No event was added to the battle's log, and no rule, save, hash or recording hears of any of it.
+
+**What the shots before it showed** (the harness's new `landlast`): the stage's looks are hairs of light round a bare platform, and in grass half a metre high they were gone. Spikes, the web, Tailwind, Trick Room, Gravity, both later rooms and all four terrains could hardly be told from nothing; a called rain was a handful of streaks; a giant was 1.25 times its size, less than a metre for the small ones, with no call and no ball; a Mega Evolution and a hold were a speck seven metres off.
+
+**What was built**
+
+- **The field** is drawn by `LandField`, a look of its own for the land for each of the side's, the field's and the place's conditions, told by the same views the stage's are. What is hard is solid and throws a shadow (`LandRelics`). The stage's `BattleFieldFx` is untouched and is no longer asked on the land.
+- **A weather a move calls** falls out of the open world's own sky: the guest says which and how much (`IOpenGuest.Called`), and how much of the land's own there still is (`OwnWeather`). The land's own now goes over a second, and comes back on the way out.
+- **Giants** of 12 to 18 m that grow back from the line, behind their trainer, as large as there is room for (`LandGiants.Fit`); the finder prefers a line with room behind whoever may grow (`BattleAsk.OwnMayGrow`, `FoeMayGrow`, a cost and never a refusal), so `MoreRoom` is not asked for and the line stays as long as it was. Whoever strikes one runs on to its feet; **how long the line waits goes by its own size**, so a game with no window waits the same.
+- **The trainer's call**, the swollen ball and the throw, on the land; the cracks, the dust and the storm over the giant's head.
+- **The camera** low and looking up where there is a giant, holding the giant, the player and whoever is small, and going round or up until no wall is before them; and close on whoever Mega Evolves, Terastallizes or is held at a turn's end.
+- **Doom Desire** tears the ground where it lands, two turns on, and Future Sight presses it. **A foe held** is whirled about, pressed and shaken again at each bite.
+
+**What was not built, and why**
+
+- **A whirl that goes on between the turns** about somebody held: no event says when a hold ends, and none was to be added. It is seen each time it bites.
+- **Trees are not felled by a giant**: it stands among them, as they are the map's.
+- **A giant against a large foe met with no band in the bag**: the finder asks as the two meet, so a Dynamax that comes any other way takes the room there is.
+- **Afloat** a giant near a shore stands on the bank behind its trainer, and the trainer who calls is a head over the water, half under the message box.
+- **A snowstorm's flakes** near the lens are the open world's own squares, as they are out walking.
+
+**Looked at** on a meadow, a hillside, the snow and the water (the giants, a side's and the field's), the rest on the meadow. **Not run**: any test (`LandLastTests` is written and compiles), the baker's `battles` (a battle with nobody who may grow is asked as it was), any timing.
+
+**For IP12**: two giants a side, or a raid's, have no place of their own yet: `LandGiants.MiddleOf` is the single battle's. **For whoever merges IP10**: its Max Moves fire from a giant at `places`, which stand where the giant does; a Max Move's blow on a small foe is unchanged.
+
+**For the user**: are 12 to 18 m right, or are they to be larger still? At 18 m the camera stands some forty metres off at the menu, and the one who fights it is small in the picture.
+
 ## Status
 
 - [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
@@ -408,6 +437,6 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 - [x] IP8 The last moves the regions meet, 451 to 579 (2027-01-02, "IP8 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP9 The first half of the moves nobody in the open regions knows (2027-01-02, "IP9 as built"; behind the tool's switch; its tests are written and not run yet)
 - [ ] IP10 The other moves
-- [ ] IP11 What lasts and what is giant
+- [x] IP11 What lasts and what is giant (2027-01-02)
 - [ ] IP12 Every battle of the regions
 - [ ] IP13 Into the game

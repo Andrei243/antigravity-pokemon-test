@@ -71,6 +71,9 @@ partial class Harness
         var p = game.Party;
         p.Clear();
         foreach (var mon in team) p.Add(mon);
+        // (plan 50 · IP11: who goes first may hold a stone, or grow into a Gigantamax)
+        if (LandTeamHolds is { } held) team[0].HeldItem = ItemDatabase.Get(held);
+        if (LandTeamGmax) team[0].GigantamaxFactor = true;
     }
 
     void LandStand(LandSite site)

@@ -256,7 +256,7 @@ internal sealed partial class BattleActor
             Limb = limb, Stage = stage, Blows = times, Between = between, Holds = holds, Toss = toss,
             Side = side, Move = shown.Move, Type = shown.Type, Way = way, Call = MoveStaging.CallOf(shown.Move), Thrown = MoveStaging.ThrownBy(shown.Move),
             Start = start, Blow = start + blow, Home = start + blow + (times - 1) * between + holds + HomeAfter(way), Lands = lands, Under = under, Above = above, Dark = way == ActWay.Burrow && (BodyMotions.WayOf(shown.Move) == GoneWay.Dark || stage is { Dark: true }),
-            Seed = seed, Contact = MathF.Max(0.6f, frame.Length - foe.HalfWidth * 0.8f - MathF.Min(me.Reach, me.Tall) * 0.7f)
+            Seed = seed, Contact = MathF.Max(0.6f, frame.Length + Beyond[I(Other(side))] - foe.HalfWidth * 0.8f - MathF.Min(me.Reach, me.Tall) * 0.7f)
         };
         Set(act);
         if (lands && !doll) (struckBefore[I(Other(side))], struck[I(Other(side))]) = (struck[I(Other(side))], BlowOf(act, me, foe) with
