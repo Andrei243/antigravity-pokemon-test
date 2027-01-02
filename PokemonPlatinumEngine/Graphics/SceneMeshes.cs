@@ -330,6 +330,24 @@ internal static partial class TreeModels
                 b.Tri(apex, rim0, rim1, new((u0 + u1) / 2f, 0), new(u0, 1), new(u1, 1), na, n0, n1,
                     MeshBuilder.Sway(tip, sway), MeshBuilder.Sway(tierColor, sway * 0.6f), MeshBuilder.Sway(tierColor, sway * 0.6f));
             }
+            // And what lies on the boughs: a cap on each tier with a ragged foot, some of its tongues run down further than others
+            if (!snow) continue;
+            var cap = batches.For(SceneTextures.White);
+            Vector3 On(int i, out Vector3 normal)
+            {
+                float a = spin + i * MathF.Tau / segments, down = (i % 2 == 0 ? 0.74f : 0.5f) + 0.2f * (Rand(seedX * 7 + i % segments, seedY * 5 + k, 1921) - 0.5f);
+                var d = new Vector3(MathF.Cos(a), 0, MathF.Sin(a));
+                normal = Vector3.Normalize(d * h + Up * r);
+                return apex + (new Vector3(cx, y0 + baseY * s, cz) + d * r - apex) * down + normal * 0.025f * s;
+            }
+            Color crown = new(244, 248, 255, 255), fringe = new(206, 220, 244, 255);
+            for (int i = 0; i < segments; i++)
+            {
+                var p = On(i, out var np);
+                var q = On(i + 1, out var nq);
+                cap.Tri(apex + Up * 0.03f * s, p, q, default, default, default, Vector3.Normalize(np + nq), np, nq,
+                    MeshBuilder.Sway(crown, sway), MeshBuilder.Sway(fringe, sway * 0.75f), MeshBuilder.Sway(fringe, sway * 0.75f));
+            }
         }
     }
 

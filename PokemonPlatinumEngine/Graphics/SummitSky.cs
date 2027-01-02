@@ -48,6 +48,7 @@ internal static class SummitSky
             }
         return look switch
         {
+            SummitLook.Origin => OriginSky.Clouds,
             SummitLook.Torn => CloudColours.Lerp(now, Torn, 0.9f),
             SummitLook.Time => CloudColours.Lerp(now, Time, 0.82f),
             SummitLook.Space => CloudColours.Lerp(now, Space, 0.82f),
@@ -75,6 +76,7 @@ internal static class SummitSky
             SummitLook.Torn => (new Vector3(0.66f, 0.54f, 0.66f), new Vector3(0.8f, 0.68f, 0.8f), new Vector3(1f, 0.88f, 1.06f), new Vector3(1.03f, 0.96f, 1.03f), 0.72f, new Vector3(0.8f, 0.42f, 1f)),
             SummitLook.Time => (new Vector3(0.74f, 0.86f, 0.94f), new Vector3(0.8f, 0.94f, 1.02f), new Vector3(0.9f, 0.98f, 1.08f), new Vector3(0.96f, 1.02f, 1.05f), 0.86f, new Vector3(0.44f, 0.8f, 1f)),
             SummitLook.Space => (new Vector3(0.94f, 0.8f, 0.86f), new Vector3(0.96f, 0.84f, 0.94f), new Vector3(1.02f, 0.9f, 1.06f), new Vector3(1.04f, 0.98f, 1.03f), 0.86f, new Vector3(1f, 0.56f, 0.88f)),
+            SummitLook.Origin => (new Vector3(1.04f, 1.07f, 1.12f), new Vector3(1.0f, 1.0f, 1.08f), new Vector3(1.0f, 0.98f, 1.06f), new Vector3(1.01f, 1f, 1f), 0.96f, new Vector3(1f, 0.9f, 0.66f)),
             _ => (Vector3.One, Vector3.One, Vector3.One, Vector3.One, 1f, rig.GlowColor)
         };
         if (look == SummitLook.Whole) return thin;
@@ -115,6 +117,12 @@ internal static class SummitSky
         var lit = Lit(rig, look, 0.5f) with { FogAmount = rig.FogAmount * 0.6f, LampGlow = MathF.Max(rig.LampGlow, 0.45f) };
         if (look == SummitLook.Whole) return lit;
         static Color C(Vector3 v) => new((byte)(Math.Clamp(v.X, 0f, 1f) * 255f), (byte)(Math.Clamp(v.Y, 0f, 1f) * 255f), (byte)(Math.Clamp(v.Z, 0f, 1f) * 255f), (byte)255);
+        // (the Hall of Origin stands in no hour: its sky is the deep before the first)
+        if (look == SummitLook.Origin)
+        {
+            var before = new SkyColors(new Color(14, 12, 42, 255), new Color(58, 38, 108, 255), new Color(232, 168, 168, 255), new Color(120, 78, 150, 255), 1f);
+            return lit with { Sky = before, Background = before.Horizon, FogColor = new Vector3(0.62f, 0.44f, 0.62f), LampGlow = MathF.Max(rig.LampGlow, 0.85f) };
+        }
         var c = ColoursAt(hour, look);
         var sky = new SkyColors(C(Vector3.Lerp(c.Deep, c.Shade, 0.15f)), C(Vector3.Lerp(c.Shade, c.Deep, 0.25f)), C(c.Haze), C(c.Mid), c.Stars);
         return lit with { Sky = sky, Background = sky.Horizon, FogColor = c.Haze, LampGlow = MathF.Max(rig.LampGlow, 0.7f) };
@@ -134,10 +142,21 @@ internal static class SummitSky
     }
 
     /// <summary>How far north of whoever it follows the camera looks as they come up to the temple's head, in tiles: so that the whole of the gate is seen over them.</summary>
-    public static float Ahead(float z)
+    public static float Ahead(float z, SummitLook look = SummitLook.Whole)
     {
+        if (look == SummitLook.Origin) return OriginSky.Ahead(z);
         float t = Math.Clamp((21f - z) / 9f, 0f, 1f);
         return 3.4f * t * t * (3f - 2f * t);
+    }
+
+    /// <summary>
+    /// How much further north the camera looks while Dialga or Palkia stands at the altar, in tiles: as far as it may with Cyrus
+    /// still over the text box. Once Giratina has come it looks down again.
+    /// </summary>
+    public static float LooksUp(Vector3 storm)
+    {
+        float t = Math.Clamp(MathF.Max(storm.X, storm.Y) * (1f - storm.Z), 0f, 1f);
+        return 0.8f * t * t * (3f - 2f * t);
     }
 
     /// <summary>How brightly the light in the carving burns at a place, at a moment: a glow that never goes out, and a wave of it that leaves the wheel's heart every nine seconds.</summary>
@@ -243,6 +262,7 @@ uniform vec3 haze;
 uniform float stars;
 uniform float flash;
 uniform vec2 heart;
+uniform float lift;
 out vec4 finalColor;
 
 float Bayer(vec2 p)
@@ -283,7 +303,7 @@ void main()
     float h = Heaps(p, big, time);
     vec2 sun = vec2(-4.0, -7.0) * big;
     float toward = Heaps(p + sun, big, time);
-    float over = near > 0.5 ? 0.56 : 0.3;
+    float over = (near > 0.5 ? 0.56 : 0.3) + lift;
     float thick = h - over;
     float grain = Bayer(on) - 0.5;
     vec3 colour;

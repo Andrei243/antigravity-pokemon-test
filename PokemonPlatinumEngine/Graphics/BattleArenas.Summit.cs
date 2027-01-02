@@ -14,6 +14,11 @@ internal static partial class BattleArenas
 {
     private static void SummitStage(MeshBatches batches, SummitLook look)
     {
+        if (look == SummitLook.Origin)
+        {
+            OriginStage(batches);
+            return;
+        }
         var (fold, crest, west, east) = look switch
         {
             SummitLook.Torn => (Rgb(74, 48, 112), Rgb(158, 116, 196), SummitFloor.TornGlow, SummitFloor.TornGlow),
@@ -180,9 +185,9 @@ internal static partial class BattleArenas
     }
 
     // A fluted shaft in drums on two steps: whole, with its head on, or broken off
-    private static void SummitShaft(MeshBuilder b, Vector3 at, float r, float high, bool whole, int seed)
+    private static void SummitShaft(MeshBuilder b, Vector3 at, float r, float high, bool whole, int seed, bool pearly = false)
     {
-        Color light = Rgb(216, 215, 224), body = Rgb(184, 184, 200), dark = Rgb(126, 126, 156);
+        Color light = pearly ? Rgb(246, 240, 248) : Rgb(216, 215, 224), body = pearly ? Rgb(218, 206, 232) : Rgb(184, 184, 200), dark = pearly ? Rgb(160, 140, 200) : Rgb(126, 126, 156);
         void Step(float half, float y0, float y1)
         {
             Vector3 lo = at + new Vector3(-half, y0, -half), hi = at + new Vector3(half, y1, half);

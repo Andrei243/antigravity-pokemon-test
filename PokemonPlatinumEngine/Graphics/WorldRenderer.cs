@@ -695,7 +695,9 @@ public sealed partial class WorldRenderer
         rig = ArtLook.Weathered(rig, weather);
         // The thin air of Mt. Coronet's summit, and what shines through where it is torn or opened (style guide, "Spear Pillar")
         var summit = Summit.Of(map);
-        if (summit != null) rig = SummitSky.Stormed(rig, summit.Look, StormOver(map, summit));
+        // (the Hall of Origin stands in one light whatever the hour)
+        if (summit is { Look: SummitLook.Origin }) rig = SummitSky.Lit(ArtLook.FieldRig(10f, map), summit.Look);
+        else if (summit != null) rig = SummitSky.Stormed(rig, summit.Look, StormOver(map, summit));
         // The light in the Distortion World's cracks swells and sinks, slowly
         if (map.IsVoid && !Core.Accessibility.ReduceMotion) rig = rig with { LampGlow = rig.LampGlow * (0.82f + 0.18f * MathF.Sin((float)(Life.Now % 3600.0) * 0.9f)) };
         // A season's light (Unova's, plan 22 · U3), in the open alone; every other region's map has none
@@ -737,7 +739,7 @@ public sealed partial class WorldRenderer
         // The rig's own moves: where it has been sent, its lens, the bars and the field's pace (plan 09 · L4)
         Camera.Advance(step);
         var look = Camera.Look(new Vector2(followX, followZ));
-        if (summit != null) look.Y -= SummitSky.Ahead(look.Y);
+        if (summit != null) look.Y -= SummitSky.Ahead(look.Y, summit.Look) + SummitSky.LooksUp(StormOver(map, summit));
         var camera = BuildCamera(map, roomFrame, look.X, look.Y, easedGround);
         // A held lens's step (a mythical Pokémon's way in, plan 09 · L14) moves the camera and what it looks at
         // together, in whole texels, in a room as in the open
@@ -1464,7 +1466,7 @@ public sealed partial class WorldRenderer
                 // In a region whose people are grown it stands at a grown region's scale (plan 30 · FM6), its sprites
                 // baked and kept under a name of their own
                 // (and so do the lords of time and space at their own temple: style guide, "Spear Pillar")
-                string species = GrownField || Summit.Is(map) && Summit.IsLord(own) ? FieldSprites.GrownName(own) : own;
+                string species = Summit.Is(map) && Summit.IsLord(own) ? FieldSprites.LordName(own) : GrownField ? FieldSprites.GrownName(own) : own;
                 // A Pokémon of the map stands on its tile as a person does; on the move it hops a texel or two, a hop to
                 // each tile, and shows its second frame while it is off the ground (style guide, "Pokémon in the field")
                 float sx = npc.DrawX + 0.5f, sz = npc.DrawY + 0.5f;
@@ -2017,7 +2019,7 @@ public sealed partial class WorldRenderer
             // Butterflies and fireflies in a village's air (plan 23 · Z17, life)
             if (airAround is { } air) Life.AirQuads(map, air.X, air.Z, air.Hour, weather, (x, z) => Relief.At(map, x, z), lifeUpright);
             sceneQuads.Clear();
-            Life.SceneQuads(sceneQuads);
+            Life.SceneQuads(sceneQuads, rifts: !Summit.Is(map));
         }
         var quads = upright ? lifeUpright : lifeFlat;
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map);

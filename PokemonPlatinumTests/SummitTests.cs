@@ -71,6 +71,39 @@ public class SummitTests
     }
 
     [Fact]
+    public void TheHallOfOriginIsWholeUnderWhoeverWalksItAndHasItsOwnSkyAndStage()
+    {
+        var map = The("HallOfOrigin");
+        Assert.Equal(SummitLook.Origin, Summit.LookOf(map));
+        var plan = Summit.Of(map)!;
+        int walked = 0;
+        for (int y = 0; y < map.Height; y++)
+            for (int x = 0; x < map.Width; x++)
+            {
+                if (map.IsSolid(x, y)) continue;
+                walked++;
+                for (int i = 0; i < Summit.Cells * Summit.Cells; i++)
+                    Assert.Equal(2, plan.At(x * Summit.Cells + i % Summit.Cells, y * Summit.Cells + i / Summit.Cells));
+            }
+        Assert.True(walked > 40, $"{walked} tiles of the hall are walked");
+        var spec = ArenaSpec.For(map, 31, 40);
+        Assert.Equal(BattleArena.Summit, spec.Kind);
+        Assert.Equal(SummitLook.Origin, spec.Summit);
+        // The clouds are left behind as the stair is climbed, and the light never goes out
+        Assert.Equal(0f, OriginSky.Risen(52f));
+        Assert.Equal(1f, OriginSky.Risen(30f));
+        for (double t = 0; t < 21; t += 0.1) Assert.InRange(OriginSky.Pulse(3f, t), 0.05f, 1.6f);
+    }
+
+    [Fact]
+    public void TheCameraLooksUpAtTheTwoLordsAndDownAgainAtTheThird()
+    {
+        Assert.Equal(0f, SummitSky.LooksUp(System.Numerics.Vector3.Zero));
+        Assert.True(SummitSky.LooksUp(System.Numerics.Vector3.UnitX) is > 0.5f and < 1.2f);
+        Assert.Equal(0f, SummitSky.LooksUp(System.Numerics.Vector3.One));
+    }
+
+    [Fact]
     public void OnlyDialgasAirRunsBack()
     {
         foreach (var look in new[] { SummitLook.Whole, SummitLook.Torn, SummitLook.Space }) Assert.Equal(41.25, SummitSky.Clock(look, 41.25));

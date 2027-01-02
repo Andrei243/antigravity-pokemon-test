@@ -317,10 +317,12 @@ internal static class ArtLook
             Light = rig.Light with
             {
                 SunDirection = low,
-                SunColor = rig.Light.SunColor * 0.74f * V(0.92f, 0.97f, 1.08f),
-                SkyAmbient = rig.Light.SkyAmbient * V(0.94f, 0.98f, 1.06f),
-                GroundAmbient = rig.Light.GroundAmbient * 1.15f
+                SunColor = rig.Light.SunColor * 0.92f * V(0.99f, 1.0f, 1.02f),
+                SkyAmbient = rig.Light.SkyAmbient * V(1.14f, 1.16f, 0.98f),
+                GroundAmbient = rig.Light.GroundAmbient * V(1.3f, 1.36f, 1.24f)
             },
+            // (what shows through a seam is snow's own shade, not the lowlands' green)
+            Background = new Color((byte)(rig.Background.R * 0.4f + 70), (byte)(rig.Background.G * 0.4f + 76), (byte)(rig.Background.B * 0.4f + 104), (byte)255),
             FogColor = Vector3.Lerp(rig.FogColor, V(0.8f, 0.86f, 0.96f), 0.5f),
             Post = rig.Post with
             {
@@ -328,8 +330,8 @@ internal static class ArtLook
                 Contrast = rig.Post.Contrast * 1.04f,
                 BloomThreshold = MathF.Max(rig.Post.BloomThreshold, 0.95f),
                 BloomStrength = rig.Post.BloomStrength * 0.5f,
-                HighlightTint = V(0.98f, 1.0f, 1.06f),
-                ShadowTint = V(0.86f, 0.92f, 1.18f)
+                HighlightTint = V(1.01f, 1.0f, 1.02f),
+                ShadowTint = V(0.96f, 1.0f, 1.05f)
             }
         };
     }
@@ -539,7 +541,7 @@ internal static class ArtLook
         Overworld.BattleArena.Sand => SandGrade(BattleRig(hour)),
         Overworld.BattleArena.Cave => CaveRig,
         Overworld.BattleArena.Underwater => UnderwaterArenaRig,
-        Overworld.BattleArena.Summit => SummitSky.OnStage(BattleRig(hour), hour, spec.Summit),
+        Overworld.BattleArena.Summit => SummitSky.OnStage(BattleRig(spec.Summit == Overworld.SummitLook.Origin ? 10f : hour), hour, spec.Summit),
         Overworld.BattleArena.Distortion => VoidArenaRig,
         Overworld.BattleArena.Indoors => AtHour(hour, RoomBattleRigFor),
         Overworld.BattleArena.Gym or Overworld.BattleArena.League => HallRig(spec.Theme, spec.Kind == Overworld.BattleArena.League),

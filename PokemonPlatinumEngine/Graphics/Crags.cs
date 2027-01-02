@@ -27,6 +27,9 @@ internal static class Crags
     /// <summary>Whether an area's rock grows anything: a temperate place, in no sandstorm, snow, ash or heat.</summary>
     public static bool Grows(MapArea? area) => area is null or { Snowbound: false, Climate: AreaClimate.Temperate } && area?.Weather is not (FieldWeather.Sandstorm or FieldWeather.Ash);
 
+    /// <summary>Whether snow stays on an area's rock where it is winter: anywhere but in heat, ash and a sandstorm.</summary>
+    public static bool Holds(MapArea? area) => area is null or { Climate: AreaClimate.Temperate or AreaClimate.Frozen } && area?.Weather is not (FieldWeather.Sandstorm or FieldWeather.Ash);
+
     /// <summary>Whether a tile is the bare top of rock that nobody walks on.</summary>
     public static bool IsTop(Map map, int x, int y) => map.InBounds(x, y) && map.GetGroundTile(x, y) == TileType.Rock && map.IsSolid(x, y);
 
@@ -40,7 +43,9 @@ internal static class Crags
         if (roll > 0.4f || roll > (SoftCanvas.Noise(x / 4.7f, y / 3.9f, 846) - 0.5f) * 1.6f || !IsTop(map, x, y)) return null;
         for (int up = 1; up <= 3; up++) if (map.InBounds(x, y - up) && !map.IsSolid(x, y - up)) return null;
         float pick = Rand(x, y, 842);
-        var thing = !Grows(map.AreaAt(x, y)) ? pick < 0.45f ? Thing.Boulder : (Thing?)null
+        // (snow country grows firs and little else)
+        var thing = map.AreaAt(x, y) is { Snowbound: true, Climate: AreaClimate.Temperate } ? pick < 0.3f ? Thing.Pine : pick < 0.48f ? Thing.Pines : pick < 0.75f ? Thing.Boulder : (Thing?)null
+            : !Grows(map.AreaAt(x, y)) ? pick < 0.45f ? Thing.Boulder : (Thing?)null
             : pick < 0.2f ? Thing.Pine : pick < 0.32f ? Thing.Pines : pick < 0.52f ? Thing.Bush : pick < 0.66f ? Thing.Boulder : pick < 0.84f ? Thing.Tuft : Thing.Heather;
         if (winter && thing is Thing.Tuft or Thing.Heather or Thing.Bush) thing = Thing.Boulder;
         return thing is { } it ? new Standing(it, OnGrid(x + (Rand(x, y, 843) - 0.5f) * 0.5f), OnGrid(y + 0.5f + (Rand(x, y, 844) - 0.5f) * 0.5f), Rand(x, y, 845) < 0.5f && it is Thing.Bush or Thing.Tuft or Thing.Heather) : null;
