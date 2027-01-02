@@ -365,7 +365,12 @@ public sealed partial class BattleCore
         if (!applies) return;
         v.SmackedDown = true;
         v.MagnetRiseTurns = 0;
-        if (flying) Unlock(t);
+        if (flying)
+        {
+            Unlock(t);
+            // (on the clock its strike is the driver's, which asks: LiveCutShort)
+            if (IsLive) cutShort.Add(t.Place);
+        }
         Say(Text.Of("battle.fellStraightDown", ("target", t.Name)));
     }
 

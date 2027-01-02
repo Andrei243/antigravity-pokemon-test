@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using PokemonPlatinumEngine.Battle;
 using PokemonPlatinumEngine.Models;
 
@@ -15,7 +17,8 @@ public partial class GameEngine
     {
         if (fought.Kind != BattleKind.Normal) return;
         pointsToTell += BlueberryPoints.Add(flow.Story,
-            BlueberryPoints.For(fought.Result, fought.IsTrainerBattle, fought.Core.IsRaid, flow.Open?.Map.Name));
+            BlueberryPoints.For(fought.Result, fought.IsTrainerBattle, fought.Core.IsRaid, flow.Open?.Map.Name,
+                fought.Trainers.Any(t => t.Id.StartsWith(BlueberryPoints.Students, StringComparison.Ordinal))));
     }
 
     private void TellTheBlueberryPoints()

@@ -126,6 +126,45 @@ public partial class CarpathiaTests
         }
     }
 
+    /// <summary>
+    /// The scenes the trials' ends, the stopped noon and the salt lake's boat play (plan 46 · CP19, CP21, CP22, CP25, CP26), which
+    /// the engine or an open place starts and the walk of every script never reaches.
+    /// </summary>
+    [Fact]
+    public void TheTrialsEndsTheNoonAndTheBoatPlayedAndSkippedLeaveTheSame()
+    {
+        foreach (var (file, script, scene, set) in new (string, string, string, Action<StoryState>)[]
+        {
+            ("coltul_vantului", "FlockHome", "The lambs in the fold", _ => { }),
+            ("pescarusa", "BoatInTime", "The skiff home", _ => { }),
+            ("pestera_ghetarului", "SledgeInTime", "The sledge at the bone", _ => { }),
+            ("plaureni", "BellsRung", "Six bells", _ => { }),
+            ("phone", "CarpathiaEndlessNoon", "Noon that does not end", _ => { }),
+            ("platoul_chipurilor", "OnEnter", "The evening comes home", s => s.Set("FLAG_CARPATHIA_EVENING_OWED")),
+            ("salina_ocnei", "Boatman", "Over the salt lake", _ => { }),
+            ("salina_ocnei", "Boatman", "Back over the salt lake", s => s.Set("FLAG_CARPATHIA_SALT_BOAT_WEST")),
+        })
+        {
+            var ends = new List<string>();
+            foreach (bool hurry in new[] { false, true })
+            {
+                var host = new HeadlessScriptHost { Region = RegionDatabase.Carpathia, OpenMap = Open.Value, OpenMapNamed = n => n == "Carpathia" ? Open.Value : null };
+                StoryMigration.BeginNewGame(host.Story, ScriptLibrary.Default);
+                host.Story.SetVar("VAR_CARPATHIA_STORY", 12);
+                set(host.Story);
+                host.Party.Add(new Pokemon(PokemonDatabase.Get("Lynkit")!, 25, new Random(0)));
+                var runner = new ScriptRunner(ScriptLibrary.Default, host) { Impatient = hurry };
+                runner.Start(ScriptLibrary.Default.Find(script, file)!, null);
+                runner.RunToEnd();
+                Assert.Empty(host.Problems);
+                Assert.True(host.Story.ScenesSeen.Contains($"{file}.{scene}"), $"{file}.{scene} was not played to its end: {string.Join(", ", host.Story.ScenesSeen)}");
+                ends.Add(System.Text.Json.JsonSerializer.Serialize(host.Story.Snapshot()) + "|"
+                    + string.Join(",", host.OnMarker.OrderBy(m => m.Key).Select(m => m.Key + "=" + m.Value)));
+            }
+            Assert.True(ends[0] == ends[1], $"{file}.{script} skipped leaves otherwise than played:\n{ends[0]}\n{ends[1]}");
+        }
+    }
+
     [Fact]
     public void TheRidgeIsComeToOnFootAndTheCrestIsShut()
     {

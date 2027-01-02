@@ -5,7 +5,7 @@
 # Black 2's Gym is a mine of lifts on rails, which the reader leaves out: ours is a hall of the mine with rock walls
 # zigzagging up it and Black 2's seven workers on its shifts (their trainers of the data). Clay (clay) waits at its head:
 # his battle (Black 2's TRAINER_LEADER_CLAY; _2 is the Challenge Mode's, plan 13's), the Quake Badge, the region's
-# fifth (`givebadge quake`), and TM78 (FLAG_UNOVA_GOT_TM78), which our data's table, Platinum's, fills with its own move.
+# fifth (`givebadge quake`), and TM78 (FLAG_UNOVA_GOT_TM78), Black 2's number for Bulldoze and here TM114.
 # Driftveil's count moves on (VAR_UNOVA_DRIFTVEIL 4), and Clay and Hugh wait outside the Gym.
 
 
@@ -31,7 +31,7 @@ script Clay
   clearflag FLAG_UNOVA_HIDE_HUGH_GYM
 label Tm
   say "Your fifth Badge, is it? Then take this along with it. A move that shakes the ground and slows down whoever it hits."
-  give "TM78"
+  give "TM114"
   setflag FLAG_UNOVA_GOT_TM78
   say "Now get on up out of my mine. I've got work to do, and so have you!"
   endscene

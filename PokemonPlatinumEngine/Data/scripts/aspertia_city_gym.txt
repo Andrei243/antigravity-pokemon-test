@@ -3,7 +3,7 @@
 #
 # Cheren, its new Leader (the room's person 0), battles once both his pupils are beaten (1, the youngster Pedro; 2,
 # the lass Serena); the Basic Badge is the region's first, `givebadge basic`, and he gives TM83 (FLAG_UNOVA_GOT_TM83),
-# which our data's table, Platinum's, fills with its own move. The guide by the door gives a bottle of Fresh Water
+# Black 2's number for Work Up and here TM286. The guide by the door gives a bottle of Fresh Water
 # once (FLAG_UNOVA_GOT_FRESH_WATER). Black 2's TRAINER_LEADER_CHEREN is the Leader of the game's usual difficulty; his
 # _2 is the Challenge Mode's, plan 13's. The Badge also lets the hiker on Route 20 battle (VAR_UNOVA_ROUTE_20 1).
 
@@ -29,7 +29,7 @@ script Cheren
   if var VAR_UNOVA_ROUTE_20 == 0 setvar VAR_UNOVA_ROUTE_20 1
 label Tm
   say "Take this too. Use it however you think best."
-  give "TM83"
+  give "TM286"
   setflag FLAG_UNOVA_GOT_TM83
   say "There are eight Gyms in Unova, and eight Badges. Where you go from here is up to you, {player}."
   say "Don't worry about losing your way. You have your Pokémon beside you."

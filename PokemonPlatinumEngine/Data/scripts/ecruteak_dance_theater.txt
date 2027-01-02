@@ -129,7 +129,8 @@ script Gentleman
   face t27r0501_gsgentleman player
   speaker "Gentleman"
   if var VAR_UNK_410C == 2 goto Thanks
-  if flag FLAG_GOT_HM03 goto Given
+  # (FLAG_GOT_HM03 is Kanto's Safari Zone's too)
+  if var VAR_UNK_410C >= 3 goto Given
   say "I never miss a performance. My Psyduck enjoys it as much as I do."
   end
 label Thanks

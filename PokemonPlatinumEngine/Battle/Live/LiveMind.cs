@@ -351,6 +351,8 @@ public sealed class LiveMind : ILiveMind
     private int Gives(LiveBattle b, Battler self, MoveData data)
     {
         int missing = 100 - mine!.CurrentHP * 100 / mine.MaxHP;
+        // (a Heal Pulse is for somebody else, and there is nobody else here but the one it is fighting)
+        if (data.HealPercent > 0 && LiveShapes.IsAimed(data.Target)) return 0;
         if (data.HealPercent > 0 || data.Effect is "HealHalfMoreInSun" or "HealHalfRemoveFlyingType" or "Rest" or "ShoreUp" or "HealIn3Turns" or "Swallow")
             return missing < LiveNumbers.HealsFrom ? 0 : missing * LiveNumbers.WorthOfHealth / 100;
         if (IsAGuard(data))

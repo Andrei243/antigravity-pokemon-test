@@ -3,8 +3,8 @@
 #
 # Clyde (4) gives a challenger Fresh Water at the door (FLAG_UNOVA_GOT_WATER_CASTELIA). Burgh (burgh) waits at the
 # head of the hall once he is back from the sewers: his battle (Black 2's TRAINER_LEADER_BURGH; _2 is the Challenge
-# Mode's, plan 13's), the Insect Badge, the region's third (`givebadge insect`), and TM76 (FLAG_UNOVA_GOT_TM76), which
-# our data's table, Platinum's, fills with its own move; the city's count moves on (VAR_UNOVA_CASTELIA 10), and
+# Mode's, plan 13's), the Insect Badge, the region's third (`givebadge insect`), and TM76 (FLAG_UNOVA_GOT_TM76), Black 2's number for Struggle Bug
+# and here TM105; the city's count moves on (VAR_UNOVA_CASTELIA 10), and
 # Colress waits on the plaza (FLAG_UNOVA_HIDE_COLRESS_PLAZA cleared).
 
 
@@ -50,7 +50,7 @@ script Burgh
   clearflag FLAG_UNOVA_HIDE_COLRESS_PLAZA
 label Tm
   say "And, well, have this too. Take it as thanks for the inspiration!"
-  give "TM76"
+  give "TM105"
   setflag FLAG_UNOVA_GOT_TM76
   say "The Insect Badge looks even better on you than I imagined. Route 4 is north of the plaza, through the gate. Off you go!"
   endscene

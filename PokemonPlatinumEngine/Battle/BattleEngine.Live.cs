@@ -241,7 +241,8 @@ public partial class BattleEngine
     /// <summary>Why nothing can be done with the hands now, bag or run; null when it can.</summary>
     private string? WhyNotTheHands() =>
         !core.At(LiveBattle.Mine).IsActive ? Text.Of("liveBattle.nobodyOut")
-        : clocked!.Tick < clocked.HandsFreeAt || clocked.MyBody.Calling >= 0 ? Text.Of("liveBattle.handsBusy")
+        // (what has just been chosen is the next tick's, and there is one pair of hands to do it)
+        : clocked!.Tick < clocked.HandsFreeAt || clocked.MyBody.Calling >= 0 || held.Item != null || held.Run || held.Calm ? Text.Of("liveBattle.handsBusy")
         : null;
 
     /// <summary>The same, for whoever draws the commands.</summary>
@@ -473,6 +474,14 @@ public partial class BattleEngine
                 return SettleTheMove(move);
             case Charging:
                 // Getting ready is the wind-up's own crouch
+                return true;
+            case HpChanged bite when OnAMomentsLine:
+                // A bite's HP lands with its line: a third of a second later a blow may have fallen, or somebody else come in
+                if (At(bite.Place).Pokemon is { } bitten)
+                {
+                    bitten.CurrentHP = bite.Hp;
+                    if (bite.Place.Side == BattleSide.Enemy && RedAt(bitten, bite.Hp)) SayABeastWord(bitten, inTheRed: true);
+                }
                 return true;
             case Recalled recalled when recalling[(int)recalled.Place.Side]:
                 // Seen going since it was called (SeeTheRecall)

@@ -25,10 +25,28 @@ script TheSplitTemple
   if flag FLAG_GALAR_SPLIT_TEMPLE_OPEN end
   text "The hollows over this door point at one another across a line: yellow on the left, red on the right."
   text "Under them, in worn letters: \"When three stand together, two shall be offered, and one shall answer.\" It won't open."
-  if not has "Regirock" end
-  if not has "Regice" end
-  if not has "Registeel" end
+  # Each of the three on the team; or stood before in its temple, where the player has it nowhere (a run that catches
+  # nothing, or nothing of its type, or has buried it) or can't have three along at all
+  if has "Regirock" goto Ice
+  if not flag FLAG_GALAR_TUNDRA_REGIROCK end
+  if rule pair goto Ice
+  if owns "Regirock" end
+label Ice
+  if has "Regice" goto Steel
+  if not flag FLAG_GALAR_TUNDRA_REGICE end
+  if rule pair goto Steel
+  if owns "Regice" end
+label Steel
+  if has "Registeel" goto Together
+  if not flag FLAG_GALAR_TUNDRA_REGISTEEL end
+  if rule pair goto Together
+  if owns "Registeel" end
+label Together
+  if not has "Regirock" goto Remembered
+  if not has "Regice" goto Remembered
+  if not has "Registeel" goto Remembered
   text "Three Poké Balls rattled at your belt, all together: rock, and ice, and steel."
+label Opens
   shake player 6
   cry "Regirock"
   cry "Regice"
@@ -36,6 +54,9 @@ script TheSplitTemple
   text "The hollows lit, the yellow and the red. The door split down the line between them, and stood open."
   setflag FLAG_GALAR_SPLIT_TEMPLE_OPEN
   end
+label Remembered
+  text "The three aren't all with you. But you have stood before each of them, and the door seemed to know it."
+  goto Opens
 
 
 script TracksGreen1

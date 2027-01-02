@@ -15,7 +15,6 @@
     { "warp": 1, "map": "Route208GateToHearthomeCity", "x": 1, "y": 7, "facing": "Right" }
   ],
   "people": {
-    // In Platinum he hands over the Odd Keystone; the gift is plan 02's (S5)
     // He gives the Odd Keystone (plan 02 · S7, scripts/route_208.txt)
     "black_belt": { "name": "Black Belt", "script": "BlackBelt" },
     "hiker_robert": {

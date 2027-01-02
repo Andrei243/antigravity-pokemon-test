@@ -144,7 +144,8 @@
       "x": 5,
       "y": 9,
       "facing": "Up",
-      "script": "Arven"
+      "script": "Arven",
+      "hiddenBy": "FLAG_PALDEA_WAY_HOME"
     },
     {
       "id": "nemona",
@@ -153,7 +154,8 @@
       "x": 9,
       "y": 9,
       "facing": "Up",
-      "script": "Nemona"
+      "script": "Nemona",
+      "hiddenBy": "FLAG_PALDEA_WAY_HOME"
     },
     {
       "id": "penny",
@@ -162,7 +164,8 @@
       "x": 4,
       "y": 10,
       "facing": "Up",
-      "script": "Penny"
+      "script": "Penny",
+      "hiddenBy": "FLAG_PALDEA_WAY_HOME"
     }
   ],
   "tileScripts": [

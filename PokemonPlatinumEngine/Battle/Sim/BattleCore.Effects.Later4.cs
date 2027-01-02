@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokemonPlatinumEngine.Battle.Effects;
+using PokemonPlatinumEngine.Battle.Live;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
 
@@ -360,7 +361,13 @@ public sealed partial class BattleCore
         if (!SideEffectReaches(use, hit)) return;
         var last = t.Volatile.LastMove;
         var move = last == null ? null : t.Pokemon!.Moves.FirstOrDefault(m => m.Data == last);
-        if (move == null || move.CurrentPP == 0) return;
+        if (move == null || HasRunOut(move)) return;
+        // (no PP is taken on the clock: the move is longer away, three quarters of what Spite's four are)
+        if (IsLive)
+        {
+            SetBack(t, move, LiveNumbers.EerieSpell);
+            return;
+        }
         int taken = Math.Min(3, move.CurrentPP);
         move.CurrentPP -= taken;
         Say(Text.Of("battle.itReducedThePp", ("target", t.Name), ("move", move.DisplayName), ("taken", taken)));

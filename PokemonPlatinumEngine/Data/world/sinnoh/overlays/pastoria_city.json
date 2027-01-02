@@ -80,6 +80,7 @@
     },
     "parasol_lady": {
       "name": "Parasol Lady",
+      "script": "ParasolLady",
       "dialog": [
         "Just west of town, on Route 212, the rain hardly ever stops.",
         "In Pastoria the sun shines, but I keep my parasol up anyway. You never know!"

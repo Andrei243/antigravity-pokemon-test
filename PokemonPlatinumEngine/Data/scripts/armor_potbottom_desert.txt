@@ -33,7 +33,7 @@ label Stand
   letterbox off
   wildbattle "Moltres-Galar" 70
   if result == 3 goto Caught
-  if rule nocatching "Moltres" goto Caught
+  if rule nocatching "Moltres-Galar" goto Caught
   setflag FLAG_DAILY_GALAR_MOLTRES
   hide moltres_desert
   text "It left a scorched feather and no other sign. The stone is still warm. It'll be back for it tomorrow."

@@ -26,6 +26,7 @@ public class KitakamiStoryTests
         public readonly StoryState Story = new();
         public readonly Party Party = new();
         public readonly Inventory Bag = new();
+        public RunRules Rules = RunRules.Normal;
         private readonly Func<string, Map> rooms = MapDatabase.Fresh();
 
         public Game(int count)
@@ -48,7 +49,7 @@ public class KitakamiStoryTests
             var host = new HeadlessScriptHost(Story, Party, Bag)
             {
                 Fight = who => who == null ? wild : battle, Map = map, OpenMap = room == null ? Valley : null,
-                OpenMapNamed = n => n == Name ? Valley : null, Region = RegionDatabase.Paldea
+                OpenMapNamed = n => n == Name ? Valley : null, Region = RegionDatabase.Paldea, Rules = Rules
             };
             if (map != null)
             {
@@ -352,4 +353,34 @@ public class KitakamiStoryTests
     }
 
     private static readonly Dictionary<string, string> Owed = new();
+
+    [Theory]
+    [InlineData("nothing caught", 16)]
+    [InlineData("fire alone", 16)]
+    [InlineData("gifts counted", 16)]
+    [InlineData("grass alone", 15)]
+    [InlineData("normal", 15)]
+    public void ARunThatCanNeverCatchOgerponGoesOnOnceItIsBeaten(string run, int count)
+    {
+        // Found 2027-01-02: the valley's tale waited for a ball such a run can't throw, and the academy's, the disk's and the
+        // mochi's after it. A run that could catch it still tries again
+        var g = new Game(15)
+        {
+            Rules = run switch
+            {
+                "nothing caught" => new RunRules { NoCatching = true },
+                "fire alone" => new RunRules { Monotype = PokemonType.Fire },
+                "gifts counted" => new RunRules { Nuzlocke = true, GiftsCount = true },
+                "grass alone" => new RunRules { Monotype = PokemonType.Grass },
+                _ => RunRules.Normal
+            }
+        };
+        g.Story.Set("FLAG_PALDEA_OGERPON_TRIAL");
+        g.Story.Set("FLAG_PALDEA_OGRE_HOME");
+        g.Play("kitakami_infernal_pass", "Ogerpon");
+        Assert.Equal(count, g.Count);
+        Assert.Equal(count == 16, g.Story.Has("FLAG_PALDEA_OGERPON_CAUGHT"));
+        Assert.Equal(count == 16, !g.There().Contains("ogre_den"));
+        Assert.Equal(count == 16 ? 1 : 0, g.Bag.GetQuantity(ItemDatabase.Get("Cornerstone Mask")!));
+    }
 }

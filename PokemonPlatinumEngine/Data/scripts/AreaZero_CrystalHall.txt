@@ -79,9 +79,12 @@ label Loose
   goto Told
 label Stays
   text "Terapagos yawned, climbed back onto its bed of crystal, and went to sleep. It didn't look frightened any more."
+  place terapagos 7 3 down
+  goto Sorry
 label Told
   setflag FLAG_PALDEA_UD_TERAPAGOS_GONE
   hide terapagos
+label Sorry
   speaker "Kieran"
   say "I wanted to be you so much that I forgot I was anybody. I was horrible to everyone. I was horrible to it."
   say "I'm sorry. You were my first friend from anywhere else, and I made you into a page in a notebook."

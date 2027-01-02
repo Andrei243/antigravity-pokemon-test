@@ -1,0 +1,17 @@
+# The clearing outside Eterna Forest (plan 01 · M5). docs/scripts.md describes the language; the lines are our own, on the
+# original's beats (scripts_eterna_forest_outside.s).
+
+# The woman by the soft soil gives an Accessory away, once (the original's EternaForestOutside_PokemonBreederF;
+# FLAG_RECEIVED_ETERNA_FOREST_OUTSIDE_ACCESSORY_BIG_TREE); what she says of Berries is the overlay's own
+script PokemonBreederF
+  face self player
+  if flag FLAG_RECEIVED_ETERNA_FOREST_OUTSIDE_ACCESSORY_BIG_TREE goto Berries
+  say "Do you collect Accessories for your Pokémon? So do I, and I've two of this one."
+  giveaccessory "Big Tree"
+  if result == 0 goto Berries
+  setflag FLAG_RECEIVED_ETERNA_FOREST_OUTSIDE_ACCESSORY_BIG_TREE
+  say "In Floaroma Town's flower shop they swap Berries for Accessories. That's how I came by mine."
+  end
+label Berries
+  sayown
+  end

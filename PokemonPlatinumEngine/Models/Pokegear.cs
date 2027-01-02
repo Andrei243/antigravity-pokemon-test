@@ -619,10 +619,17 @@ public static class StoryCalls
     /// <summary>How many of the PC's boxes are full.</summary>
     public static int FullBoxes(PcBoxes boxes) => boxes.Boxes.Count(b => b.Count >= PcBoxes.BoxSize);
 
+    /// <summary>
+    /// Whether Elm's aide has handed Johto's Egg over in Violet City: he comes with the Zephyr Badge and goes home once it is
+    /// given. The flag alone was Five Island's old gentleman's too in saves from before he had one of his own (found 2027-01-02).
+    /// </summary>
+    private static bool AideGaveTheEgg(StoryState story) =>
+        story.Has("FLAG_GOT_TOGEPI_EGG") && story.HasBadge(RegionDatabase.Johto, "Zephyr") && story.Has("FLAG_HIDE_VIOLET_POKECENTER_AIDE");
+
     /// <summary>The script of the call due now, or null: Elm first, then the shop, then Bill.</summary>
     public static string? Due(StoryState story, Party party, PcBoxes boxes)
     {
-        if (story.Has(Pokegear.ContactFlag("prof_elm")) && story.Has("FLAG_GOT_TOGEPI_EGG") && !story.Has(ElmEggFlag)
+        if (story.Has(Pokegear.ContactFlag("prof_elm")) && AideGaveTheEgg(story) && !story.Has(ElmEggFlag)
             && party.Members.Any(p => !p.IsEgg && EggLine.Contains(p.Species.Name)))
             return ElmEgg;
         if (story.Has(Pokegear.ContactFlag("bike_shop")) && story.Has("FLAG_UNK_089") && !story.Has(BikeLentTodayFlag) && !story.Has(BikeShopFlag))

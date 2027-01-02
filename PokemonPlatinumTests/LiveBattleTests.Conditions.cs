@@ -601,4 +601,91 @@ public partial class LiveBattleTests
         Until(b, () => b.MyBody.Act == null);
         Assert.True(b.Core.At(LiveBattle.Foe).Volatile.Cursed);
     }
+
+    // ---------------------------------------------------------------- the eighteenth pass (found 2027-01-02)
+
+    [Theory]
+    [InlineData("Smack Down")]
+    [InlineData("Thousand Arrows")]
+    public void OneBroughtDownOutOfTheAirLosesItsStrike(string move)
+    {
+        // The stone is on its way as the foe goes up, sooner or later: whenever it meets it in the air it brings it down for good
+        int broughtDown = 0;
+        for (int goesUp = 0; goesUp < 80; goesUp += 4)
+        {
+            var mine = Modern("Tyranitar", 50, move);
+            var b = Live(mine, Modern("Pidgeot", 60, "Fly"), mind: TellsAt(goesUp));
+            bool caught = false;
+            b.Step(new() { Move = 1 });
+            for (int i = 0; i < 6 * S; i++)
+            {
+                int Fallen() => Lines(b.Core.Log).Count(l => l.Contains("fell straight down"));
+                int fallen = Fallen();
+                bool up = b.Core.At(LiveBattle.Foe).Volatile.Elsewhere == Elsewhere.InTheAir;
+                b.Step();
+                caught |= up && Fallen() > fallen;
+            }
+            if (!caught) continue;
+            broughtDown++;
+            Assert.Contains(Of<WindUpBroken>(b), w => w.Place == LiveBattle.Foe);
+            Assert.Equal(mine.MaxHP, mine.CurrentHP);
+        }
+        Assert.True(broughtDown > 0);
+    }
+
+    [Fact]
+    public void AnEerieSpellIsTimeAwayAndTakesNoPp()
+    {
+        var mine = Modern("Meganium", 50, "Razor Leaf");
+        var b = Live(mine, Modern("Slowking", 30, "Eerie Spell"), mind: new Told(b => new(Move: Of<Landed>(b).Count == 1 && b.FoeBody.Ordered == 0 && b.FoeBody.Act == null ? 1 : 0)));
+        Tell(b);
+        Until(b, () => b.MyBody.Act == null);
+        int back = b.ReadyAt(mine, 0);
+        Until(b, () => Of<Landed>(b).Count == 2);
+        Run(b, 2);
+        Assert.Equal(mine.Moves[0].MaxPP, mine.Moves[0].CurrentPP);
+        Assert.Equal(back + LiveTimes.Ticks(LiveNumbers.Spite * 3 / 4), b.ReadyAt(mine, 0));
+    }
+
+    [Theory]
+    [InlineData("Encore")]
+    [InlineData("Disable")]
+    [InlineData("Spite")]
+    public void AMoveWithNoPpLeftIsAMoveLikeAnyOtherOnTheClock(string move)
+    {
+        // (no PP is spent or asked for there: one that came in with none is told all the same)
+        var mine = Modern("Meganium", 50, "Razor Leaf");
+        mine.Moves[0].CurrentPP = 0;
+        var b = Live(mine, Modern("Misdreavus", 60, move), mind: new Told(b => new(Move: Of<Landed>(b).Count == 1 && b.FoeBody.Ordered == 0 && b.FoeBody.Act == null ? 1 : 0)));
+        Tell(b);
+        Until(b, () => Of<Landed>(b).Count == 2);
+        Run(b, 2);
+        Assert.DoesNotContain(Lines(b.Core.Log), l => l.Contains("But it failed"));
+    }
+
+    [Fact]
+    public void ARampageOverIsOverWhateverWasStillBeingWoundUp()
+    {
+        // Told again at every chance: the blow being wound up as it ended had begun another rampage, its user confused already
+        var mine = Modern("Garchomp", 50, "Outrage", "Tackle");
+        var b = Live(mine, Modern("Golem", 90), rolls: Calm().Force(RollKind.Duration, 0));
+        for (int i = 0; i < 20 * S && !b.Core.At(LiveBattle.Mine).IsConfused; i++) b.Step(new() { Move = 1 });
+        Assert.True(b.Core.At(LiveBattle.Mine).IsConfused);
+        Run(b, 2 * S);
+        Assert.False(b.Core.At(LiveBattle.Mine).IsHeldToItsMove);
+        Assert.NotEqual(LiveRefusal.Held, b.WhyNot(LiveBattle.Mine, 1));
+    }
+
+    [Fact]
+    public void AFlinchEndsARampageWithNoConfusion()
+    {
+        var b = Live(Modern("Garchomp", 50, "Outrage", "Tackle"), Modern("Golem", 90), rolls: Calm().Force(RollKind.Duration, 0));
+        Tell(b);
+        Until(b, () => b.MyBody.Act == null);
+        Assert.True(b.Core.At(LiveBattle.Mine).IsHeldToItsMove);
+        b.Core.LiveBroken(LiveBattle.Mine);
+        Assert.False(b.Core.At(LiveBattle.Mine).IsHeldToItsMove);
+        for (int i = 0; i < 5 * S; i++) b.Step();
+        Assert.False(b.Core.At(LiveBattle.Mine).IsConfused);
+    }
 }
