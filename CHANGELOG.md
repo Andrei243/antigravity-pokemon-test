@@ -4,6 +4,8 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- The rock bridges on Mt. Coronet's second floor are bridges: you can walk through under them, where a wall of stone stood in the way.
+- Rock faces you can climb with Rock Climb are easy to spot everywhere: pale handholds run up them. They used to look like any other wall in caves, and like a strip of grass with fence posts outdoors.
 - Carpathia's Route 10 is open: a mountain pass from Cetatea Corbului's hamlet down to the capital, past a sheepfold, through beech woods and the castle's old toll gate, and by a meadow of plum trees. There are four trainers, and six Pokémon that lived nowhere in the wild before, a bison calf and a walking turret among them. From the capital's side a warden keeps it until the professors have sent you on.
 - Trees in the open regions are no longer all alike: Paldea has stone pines, silver olives, cypresses and spreading oaks, Galar birches and copper beeches, Carpathia birch woods and plum trees in blossom, Kitakami scarlet maples and golden ginkgos. Palms stand on the beaches, and pines in the mountains are laden with snow.
 - The deserts, beaches and snowfields of the open regions are full of things to look at: cacti in flower, dry shrubs, red rocks and old bones; shells, starfish and driftwood where the sea left them; little snowy firs and bushes with red berries. Fields of wild flowers colour the meadows into the distance.

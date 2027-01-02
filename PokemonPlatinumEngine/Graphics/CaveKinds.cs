@@ -159,7 +159,8 @@ internal static class CaveKinds
     }
 
     /// <summary>Whether a tile is a cave's rock: nothing walked, built or read.</summary>
-    internal static bool IsRock(Map map, int x, int y) => map.InBounds(x, y) && map.GetGroundTile(x, y) == TileType.CaveWall && map.IsSolid(x, y);
+    internal static bool IsRock(Map map, int x, int y) => map.InBounds(x, y) && map.GetGroundTile(x, y) == TileType.CaveWall && map.IsSolid(x, y)
+        && !FieldMovement.IsRockFace(map.BehaviourAt(x, y));
 
     /// <summary>Whether a tile is open floor of a cave's own ground.</summary>
     internal static bool IsFloor(Map map, int x, int y) => map.InBounds(x, y) && !map.IsSolid(x, y) && map.GetGroundTile(x, y) is TileType.CaveFloor or TileType.Rock or TileType.Dirt;

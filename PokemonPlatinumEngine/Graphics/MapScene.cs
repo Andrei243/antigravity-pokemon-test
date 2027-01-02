@@ -386,6 +386,7 @@ internal sealed partial class MapScene
         {
             if (waterMask != null) scene.AddWater(waterMesh, batches);
             scene.AddFaces(batches);
+            scene.AddClimbs(batches);
             scene.AddTrees(batches);
             scene.AddTallGrass(batches.For(SceneTextures.TallGrassIn(scene.Palette), MeshPass.Ground));
             if (map.IsUnderwater) scene.AddKelp(batches.For(SceneTextures.Kelp, MeshPass.Ground));
@@ -651,7 +652,8 @@ internal sealed partial class MapScene
                     // Islands' B2F, plan 20 · J15, had a strip of green under its plank bridge.)
                     if (!GroundBaker.IsWaterAt(Map, tx, ty) && deck - MathF.Max(MathF.Max(nw, ne), MathF.Max(sw, se)) > 0.3f)
                         flat.Quad(new(tx, sw, ty + 1), new(tx + 1, se, ty + 1), new(tx + 1, ne, ty), new(tx, nw, ty), default, default, default, default,
-                            Map.IsIndoors || Map.IsCave ? new Color(52, 46, 52, 255) : new Color(70, 96, 78, 255), Up);
+                            Map.IsCave && !Map.IsIndoors && Map.CaveLook == CaveLook.Rock ? UnderRock(CaveKinds.StoneOf(CaveKinds.Of(Map)))
+                            : Map.IsIndoors || Map.IsCave ? new Color(52, 46, 52, 255) : new Color(70, 96, 78, 255), Up);
                     nw = ne = sw = se = deck + WaterLevel * 3f;
                 }
 
@@ -771,8 +773,24 @@ internal sealed partial class MapScene
                     if (!BrokenFaces(face, tx, ty, 0, -1, nw, ne, n.SW, n.SE, wide)) Face(face, new(tx + 1, 0, ty), ne, n.SE, new(tx, 0, ty), nw, n.SW, -South, tx, wide);
                 }
 
-                // A bridge's deck has a beam along each side that is open
-                if (Relief.Deck(Map, tx, ty) is { } deck)
+                // A bridge of a cave's own rock is a slab of it, its broken side seen along each side that is open
+                if (Map.IsCave && Map.GetGroundTile(tx, ty) != TileType.Planks && Relief.Deck(Map, tx, ty) is { } slab)
+                {
+                    float foot = slab - RockDeckDepth, along = Map.CaveLook == CaveLook.Rock ? NatureArt.RockFaceTiles : 1f;
+                    if (Relief.Deck(Map, tx, ty + 1) == null) Face(rock, new(tx, 0, ty + 1), slab, foot, new(tx + 1, 0, ty + 1), slab, foot, South, tx, along);
+                    if (Relief.Deck(Map, tx + 1, ty) == null) Face(rock, new(tx + 1, 0, ty + 1), slab, foot, new(tx + 1, 0, ty), slab, foot, Vector3.UnitX, ty, along);
+                    if (Relief.Deck(Map, tx - 1, ty) == null) Face(rock, new(tx, 0, ty), slab, foot, new(tx, 0, ty + 1), slab, foot, -Vector3.UnitX, ty, along);
+                    // (its far side is never seen, so the edge over the way behind it is drawn on its top, as rock's is)
+                    if (Relief.Deck(Map, tx, ty - 1) == null && slab - Relief.At(Map, tx + 0.5f, ty - 0.5f) >= Relief.WeldLimit)
+                    {
+                        const float rim = 2f / 32f;
+                        float y = slab + WaterLevel * 4f;
+                        beams.Quad(new(tx, y, ty + rim), new(tx + 1, y, ty + rim), new(tx + 1, y, ty), new(tx, y, ty), default, default, default, default,
+                            CaveKinds.StoneOf(kind ?? CaveKind.Stone).TopRim, Up);
+                    }
+                }
+                // Any other bridge's deck has a beam along each side that is open
+                else if (Relief.Deck(Map, tx, ty) is { } deck)
                 {
                     const float depth = BeamDepth;
                     void Beam(Vector3 a, Vector3 c, Vector3 normal) =>
@@ -787,6 +805,37 @@ internal sealed partial class MapScene
                     foreach (var leg in legs)
                         beams.Quad(new(leg.X0, leg.Foot, leg.Z), new(leg.X1, leg.Foot, leg.Z), new(leg.X1, leg.Top, leg.Z), new(leg.X0, leg.Top, leg.Z), default, default, default, default, beam, South);
                 }
+            }
+    }
+
+    /// <summary>How thick a bridge of a cave's own rock is, in tiles: room is left under it for whoever walks there to be seen going in.</summary>
+    internal const float RockDeckDepth = 0.6f;
+
+    // The way under one: the floor in the dark of the rock over it
+    private static Color UnderRock(CaveStone stone) => PixelCanvas.Mix(stone.Floor, stone.Top, 0.6f);
+
+    /// <summary>
+    /// The faces climbed with Rock Climb (style guide, "Relief", "A face that is climbed"): a sheet of holds down the
+    /// world's own slope, in the stone of the rock round it, its rows running down whichever way the face falls.
+    /// </summary>
+    private void AddClimbs(MeshBatches batches)
+    {
+        if (!Map.HasRelief) return;
+        MeshBuilder? holds = null;
+        for (int ty = ground.Y; ty < ground.Bottom; ty++)
+            for (int tx = ground.X; tx < ground.Right; tx++)
+            {
+                if (!Map.InBounds(tx, ty) || !FieldMovement.IsRockFace(Map.BehaviourAt(tx, ty))) continue;
+                holds ??= batches.For(Map.IsCave ? SceneTextures.CaveHolds(CaveKinds.Of(Map)) : SceneTextures.CragHoldsIn(Land), MeshPass.Ground);
+                const float lift = WaterLevel * 2f;
+                var (nw, ne, sw, se) = Relief.Corners(Map, tx, ty);
+                var (slopeX, slopeZ) = Map.SlopeAt(tx, ty);
+                // Where a corner of the tile lies on the art, whose rows run downhill
+                Vector2 On(float x, float z) => Map.BehaviourAt(tx, ty) == TileBehavior.RockClimbEastWest
+                    ? slopeX > 0f ? new(z, -x) : new(-z, x)
+                    : slopeZ > 0f ? new(-x, -z) : new(x, z);
+                holds.Quad(new(tx, sw + lift, ty + 1), new(tx + 1, se + lift, ty + 1), new(tx + 1, ne + lift, ty), new(tx, nw + lift, ty),
+                    On(tx, ty + 1), On(tx + 1, ty + 1), On(tx + 1, ty), On(tx, ty), Color.White, Vector3.Normalize(new Vector3(-slopeX, 2f, -slopeZ)));
             }
     }
 

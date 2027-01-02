@@ -436,6 +436,8 @@ public static class WorldMapBuilder
         var wet = new List<(int X, int Z)>();
         // Blocked tiles the original draws nothing on: forest among trees, rock anywhere else
         var blank = new List<(int X, int Z)>();
+        // A cave's open tiles with a second floor under the one that is walked (RockBridges)
+        var twofold = new List<Twofold>();
         // How many of each area's trees are broad-leaved and how many are pines, and how much of its ground is snow or green
         var trees = new Dictionary<MapArea, (int Broad, int Pine, int Snow, int Green)>();
         // The chunks that have trees at all (a chunk of open sea or of bare rock has no say in what a forest beside it is)
@@ -467,7 +469,7 @@ public static class WorldMapBuilder
                 }
                 // (a Black 2 chunk's only overlapping plates are its second grid, the catwalks and bridges over its ground, which
                 // are decks as a GBA bridge's are: plan 22 · U9, Route 22's catwalks over the grass before the Giant Chasm)
-                PlaceChunk(map, chunk, cx * T, cy * T, matrix.AltitudeAt(cx, cy) / 2f, area, under, vague, blank, wet, tilesOwn,
+                PlaceChunk(map, chunk, cx * T, cy * T, matrix.AltitudeAt(cx, cy) / 2f, area, under, vague, blank, wet, twofold, tilesOwn,
                     world.Index.BuildingsAtDoors || world.Index.Region == RegionDatabase.Unova);
                 foreach (var prop in chunk.Props)
                 {
@@ -538,6 +540,7 @@ public static class WorldMapBuilder
         // A room cut down to what can be walked to (a DS game's, plan 20 · J2) leaves its chunk's open tiles beyond it
         vague.RemoveAll(t => !map.InBounds(t.X, t.Z));
         blank.RemoveAll(t => !map.InBounds(t.X, t.Z));
+        RockBridges(map, twofold);
 
         // The tiles that lead somewhere, in every area whose file the game has: a building's way in
         var entrances = new HashSet<(int X, int Z)>();
@@ -1894,8 +1897,10 @@ public static class WorldMapBuilder
     /// wall between a room's two levels was a lip a quarter of a tile under the upper floor, joined to it by a slope,
     /// and the walls along a ramp half a tile off their neighbours: faces with slanted tops (Iron Island).
     /// </param>
-    private static void RaiseRock(Map map, Func<int, int, bool> IsRock, bool onTheHigherFloor = false)
+    private static void RaiseRock(Map map, Func<int, int, bool> isRock, bool onTheHigherFloor = false)
     {
+        // (a face that is climbed keeps the slope the world gives it: stood up, nothing told it from the wall round it)
+        bool IsRock(int x, int z) => isRock(x, z) && !FieldMovement.IsRockFace(map.BehaviourAt(x, z));
         int w = map.Width, h = map.Height;
 
         // Each tile of rock stands on the height of the nearest ground that isn't rock
@@ -2218,6 +2223,10 @@ public static class WorldMapBuilder
                 return (TileType.Water, solid, solid && cover == TerrainCover.Boulder ? PropType.Boulder : null);
             case TileBehavior.Ice:
                 return (TileType.Ice, solid, null);
+            // A face climbed with Rock Climb is rock on the world's own slope, whatever its texture was taken for (a fence, in
+            // Sinnoh; a tree or a cliff in Johto): its holds are drawn over it (MapScene.AddClimbs)
+            case TileBehavior.RockClimbNorthSouth or TileBehavior.RockClimbEastWest:
+                return (TileType.Rock, true, null);
         }
 
         return cover switch
@@ -2285,7 +2294,7 @@ public static class WorldMapBuilder
     /// <param name="blank">Gathers the blocked tiles the original draws nothing on.</param>
     /// <param name="gba">A Game Boy Advance region's chunk, whose only plates that overlap are a bridge's deck.</param>
     private static void PlaceChunk(Map map, WorldChunkFile chunk, int ox, int oy, float altitude, MapArea area, bool[] under,
-        List<(int X, int Z)> vague, List<(int X, int Z)> blank, List<(int X, int Z)> wet, MapArea?[]? own = null, bool gba = false)
+        List<(int X, int Z)> vague, List<(int X, int Z)> blank, List<(int X, int Z)> wet, List<Twofold> twofold, MapArea?[]? own = null, bool gba = false)
     {
         var chunkArea = area;
         for (int z = 0; z < T; z++)
@@ -2296,7 +2305,7 @@ public static class WorldMapBuilder
                 var behaviour = chunk.BehaviourAt(x, z);
                 bool solid = chunk.SolidAt(x, z);
                 map.SetBehaviour(ox + x, oy + z, behaviour);
-                PlaceHeight(map, chunk, x, z, ox, oy, altitude, behaviour, gba);
+                PlaceHeight(map, chunk, x, z, ox, oy, altitude, behaviour, gba, solid ? null : twofold);
 
                 var (type, blocks, prop) = Look(cover, behaviour, solid);
                 // Soft soil is blocked by the patch that stands on it (an object of the area, plan 06 · R14a), not by
@@ -2336,7 +2345,7 @@ public static class WorldMapBuilder
     /// overlapping plate for nothing but a deck (<c>GbaWorld.Plates</c>), so the overlap alone says it is one.
     /// </summary>
     private static void PlaceHeight(Map map, WorldChunkFile chunk, int x, int z, int ox, int oy, float altitude, TileBehavior behaviour,
-        bool gba = false)
+        bool gba = false, List<Twofold>? twofold = null)
     {
         float mx = x + 0.5f, mz = z + 0.5f;
         HeightPlate? ground = null, upper = null;
@@ -2354,6 +2363,52 @@ public static class WorldMapBuilder
         var stand = deck ? ground : upper!;
         map.SetHeight(ox + x, oy + z, altitude + stand.HeightAt(mx, mz), stand.SlopeX, stand.SlopeZ);
         if (deck) map.SetDeck(ox + x, oy + z, altitude + upper!.HeightAt(mx, mz));
+        // (a bridge of a cave's own rock has no behaviour that says so: whether this is one its neighbours tell, RockBridges)
+        else if (twofold != null && map.IsCave && behaviour == TileBehavior.CaveFloor && upper!.HeightAt(mx, mz) - ground.HeightAt(mx, mz) >= FieldMovement.StepLimit)
+            twofold.Add(new Twofold(ox + x, oy + z, altitude + ground.HeightAt(mx, mz), ground.SlopeX, ground.SlopeZ));
+    }
+
+    /// <summary>An open tile with a floor under the one it was given: how high the lower one lies and how it slopes.</summary>
+    private readonly record struct Twofold(int X, int Z, float Low, float SlopeX, float SlopeZ);
+
+    /// <summary>
+    /// The bridges of a cave's own rock (Mt. Coronet's second floor has two; style guide, "Caves"): the original lays one
+    /// floor over another there with nothing on the tiles that says bridge, since it always carries a walker on the plate
+    /// nearest them. A stretch of such tiles is a bridge where the lower floor is walked right through under it: open
+    /// ground at its height, a step or less away, on two opposite sides. Then the lower floor is the ground and the upper
+    /// the deck. A floor hidden under a terrace leads nowhere and stays hidden.
+    /// </summary>
+    private static void RockBridges(Map map, List<Twofold> twofold)
+    {
+        var left = twofold.Where(t => map.InBounds(t.X, t.Z)).ToDictionary(t => (t.X, t.Z));
+        var every = left.Keys.ToHashSet();
+        while (left.Count > 0)
+        {
+            var span = new List<Twofold> { left.Values.First() };
+            left.Remove((span[0].X, span[0].Z));
+            var opens = new HashSet<(int, int)>();
+            for (int i = 0; i < span.Count; i++)
+                foreach (var (dx, dz) in new[] { (0, -1), (1, 0), (0, 1), (-1, 0) })
+                {
+                    var tile = span[i];
+                    int nx = tile.X + dx, nz = tile.Z + dz;
+                    if (left.TryGetValue((nx, nz), out var next) && MathF.Abs(next.Low - tile.Low) < FieldMovement.StepLimit)
+                    {
+                        left.Remove((nx, nz));
+                        span.Add(next);
+                    }
+                    else if (map.InBounds(nx, nz) && !every.Contains((nx, nz)) && !map.IsSolid(nx, nz)
+                             && MathF.Abs(map.HeightAt(nx, nz) - tile.Low) < FieldMovement.StepLimit
+                             && map.HeightAt(tile.X, tile.Z) - map.HeightAt(nx, nz) >= FieldMovement.StepLimit)
+                        opens.Add((dx, dz));
+                }
+            if (!(opens.Contains((0, -1)) && opens.Contains((0, 1)) || opens.Contains((1, 0)) && opens.Contains((-1, 0)))) continue;
+            foreach (var tile in span)
+            {
+                map.SetDeck(tile.X, tile.Z, map.HeightAt(tile.X, tile.Z));
+                map.SetHeight(tile.X, tile.Z, tile.Low, tile.SlopeX, tile.SlopeZ);
+            }
+        }
     }
 
     // ---------------------------------------------------------------- models: buildings and what stands about
