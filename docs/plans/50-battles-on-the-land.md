@@ -370,6 +370,30 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 
 **Question for the user**: the lances, the boulder that breaks and the low clouds are the land's alone, and on the stage these seventy-one moves of our own still play their type's template. *Recommended:* leave the stage as it is until the land is in the game, and then see whether anybody misses them there.
 
+## IP9 as built (2027-01-02): the first half of the moves nobody there knows
+
+Built beside IP8 (ranks 451 to 579), from the same commit. The order was counted again and is IP5's: 579 moves. Of the game's moves 347 are none of them and no Max, G-Max or Z-Move; this batch is **the first 174 of those by number: from Karate Chop (2) to Light of Ruin (617)**. **IP10 begins at Origin Pulse (618)** and has the other 173, to Banner Howl (3107), beside the Max, G-Max and Z-Moves. Behind the tool's switch as before. The table is `Graphics/MoveStaging.Batch5.cs`; what it asks is in `LandStage.Batch5.cs`, `BattleActor.Batch5.cs`, `LandTouch.Batch5.cs` and `LandSolids.Batch5.cs`; its tests `MoveStagesBatch5Tests.cs`, its words to the harness `Modes/InPlaceBatch5.cs`.
+
+- **Hurled over the land** (`Hurls`): solids of a move's own, out of the hand, along the ground or out of the sky: an egg, a berry, balls of steel, a ball of ice that rolls there, arrows of earth and diamonds that stand in the ground, burning stones, a block of ice. Their shapes are numbers 13 to 18 of `LandSolids` (9 to 12 are free).
+- **The land torn open at the foe** (`Crater`), and **out of the ground under it** (`Heaves`: the pledges, Steam Eruption, Frenzy Plant, Land's Wrath), where the effect stays in the ground while its foe goes up.
+- **Tripped** (Grass Knot), **held in the air** (Telekinesis), **risen** (Magnet Rise), **three furrows turned up** (Rototiller). Thousand Waves is a wave of sand.
+- **Signature moves by hand**: Draco Meteor, Blast Burn, Frenzy Plant, Volt Tackle, V-create, Bolt Strike, Freeze Shock, Diamond Storm, Thousand Arrows, Thousand Waves, Land's Wrath, Steam Eruption, Magma Storm, Shadow Force and Judgment each do something to the land of their own.
+- **Broad beams from the side** (Hydro Cannon, Aeroblast, Roar of Time, Light of Ruin, ten in all): the fault IP5 and IP7 left in Psybeam and the breaths, mended for these with one word (`Wide`), which would mend those too.
+- **The harness**: `INPLACE_QUICK=1` plays a batch on the Low preset with every third frame drawn. Three sessions shared the card, and it was full: sheets of this batch are from it.
+
+**The batch**: Karate Chop, Double Slap, Comet Punch, Thunder Punch, Razor Wind, Cut, Vine Whip, Jump Kick, Rolling Kick, Twineedle, Sonic Boom, Dragon Rage, Meditate, Rage, Barrier, Bide, Mirror Move, Egg Bomb, Smog, Bone Club, Clamp, Skull Bash, Spike Cannon, Constrict, Kinesis, Poison Gas, Barrage, Bubble, Dizzy Punch, Flash, Psywave, Hyper Fang, Sharpen, Conversion, Struggle, Triple Kick, Spider Web, Mind Reader, Nightmare, Conversion 2, Aeroblast, Mach Punch, Feint Attack, Octazooka, Foresight, Bone Rush, Sleep Talk, Heal Bell, Return, Frustration, Sacred Fire, Magnitude, Morning Sun, Hidden Power, Twister, Smelling Salts, Nature Power, Assist, Recycle, Refresh, Grudge, Snatch, Secret Power, Camouflage, Tail Glow, Luster Purge, Mist Ball, Mud Sport, Ice Ball, Needle Arm, Blast Burn, Hydro Cannon, Odor Sleuth, Silver Wind, Grass Whistle, Signal Beam, Shadow Punch, Sky Uppercut, Frenzy Plant, Volt Tackle, Water Sport, Doom Desire, Psycho Boost, Miracle Eye, Wake-Up Slap, Natural Gift, Embargo, Trump Card, Heal Block, Wring Out, Lucky Chant, Me First, Punishment, Heart Swap, Magnet Rise, Force Palm, Drain Punch, Vacuum Wave, Focus Blast, Thunder Fang, Mud Bomb, Mirror Shot, Rock Climb, Trick Room, Draco Meteor, Magnet Bomb, Captivate, Grass Knot, Chatter, Judgment, Heal Order, Roar of Time, Spacial Rend, Lunar Dance, Crush Grip, Magma Storm, Dark Void, Seed Flare, Shadow Force, Telekinesis, Flame Burst, Synchronoise, Chip Away, Ally Switch, Scald, Sky Drop, Reflect Type, Bestow, Water Pledge, Fire Pledge, Grass Pledge, Heart Stamp, Sacred Sword, Leaf Tornado, Steamroller, Psystrike, Searing Shot, Techno Blast, Relic Song, Secret Sword, Glaciate, Bolt Strike, Blue Flare, Freeze Shock, Ice Burn, V-create, Fusion Flare, Fusion Bolt, Flying Press, Mat Block, Rototiller, Ion Deluge, Crafty Shield, Flower Shield, Electrify, Fairy Lock, Diamond Storm, Steam Eruption, Hyperspace Hole, Water Shuriken, Spiky Shield, Powder, Geomancy, Magnetic Flux, Happy Hour, Celebrate, Hold Hands, Hold Back, Power-Up Punch, Oblivion Wing, Thousand Arrows, Thousand Waves, Land's Wrath, Light of Ruin.
+
+Left for the batches after it, beside what IP4 to IP7 left:
+
+- **Four moves more whose line shows nothing** (Grudge, Mud Sport, Water Sport, Magnet Rise), as Splash and IP6's four: the harness shows them by hand.
+- **Sky Drop** comes down on its foe as Fly does; the turn before, in which it carries it up, is the stage's own leaving.
+- **Beams that set off as their blow lands** (Light of Ruin) are at the foe a tenth of a second after it: their recipe has it so, and a stage doesn't show it.
+- **Doom Desire's strike**, turns later, is the stage's (IP11).
+
+Looked at: every move of the batch on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck, the electric ones against a Lechonk; those mended were shot again, and then the whole batch once more with every frame held to the checks, and every check held. Some forty that the rules refuse there were shown by hand, without their real line. `demo` (87 shots) and `battle` (46) are the same to the pixel as before the session. Not looked at: the batch by birds, serpents, floaters or fish, by a foe, by a very large or very small user, any region but Paldea, a film. Not measured: the frame.
+
+**Question for the user**: none of its own; the moves whose line shows nothing are IP6's first question, and four more wait for its answer.
+
 ## Status
 
 - [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
@@ -382,7 +406,8 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 - [x] IP6 The second 150 moves (2026-12-28, "IP6 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP7 The moves met third, 301 to 450 (2026-12-28, "IP7 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP8 The last moves the regions meet, 451 to 579 (2027-01-02, "IP8 as built"; behind the tool's switch; its tests are written and not run yet)
-- [ ] IP9 and IP10 The other moves
+- [x] IP9 The first half of the moves nobody in the open regions knows (2027-01-02, "IP9 as built"; behind the tool's switch; its tests are written and not run yet)
+- [ ] IP10 The other moves
 - [ ] IP11 What lasts and what is giant
 - [ ] IP12 Every battle of the regions
 - [ ] IP13 Into the game

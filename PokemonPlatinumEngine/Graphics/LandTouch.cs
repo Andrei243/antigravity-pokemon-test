@@ -156,6 +156,7 @@ internal sealed partial class LandTouch
         marks.Clear();
         puffs.Clear();
         solids.Clear();
+        flung.Clear();
         gusts.Clear();
         rings.Clear();
         wave = null;
@@ -201,6 +202,7 @@ internal sealed partial class LandTouch
         }
         PosedMore(act, home, toward, me);
         PosedOfTheFourth(act, home, toward, me);
+        Tilled(act, home, toward);
     }
 
     /// <summary>A move is played: everything the land will do about it, each at its moment.</summary>
@@ -382,6 +384,7 @@ internal sealed partial class LandTouch
                 break;
         }
         ActedOfTheFourth(act, home, foeHome, toward, across, foe);
+        ActedMore(act, home, foeHome, toward, across, me, foe);
         // What fire, water and ice leave where they land
         if (act.Way is not ActWay.Call && act.Lands) Ground(act, foeHome, toward, across, length, foe);
     }
@@ -483,6 +486,7 @@ internal sealed partial class LandTouch
                 if (!snow || time > s.Lands) things.Add(thing);
                 if (thing.Shape == LandSolids.Meteor) Burns(s.Seed, thing, Vector3.Normalize(s.From - s.Hit), time - s.Lands, fx);
             }
+        EmitMore(time, fx, things);
         bool Full() => fx.Quads.Count - before >= MostQuads;
         // (the newest first, so that a full picture loses what is going already)
         for (int i = puffs.Count - 1; i >= 0 && !Full(); i--)
