@@ -32,13 +32,13 @@ internal static partial class MoveStaging
         Row(new() { Blow = LandBlow.Kick, Spins = 2 }, "Rolling Kick");
         Row(new() { Blow = LandBlow.Hold }, "Constrict, Wring Out");
         Row(new() { Blow = LandBlow.Hold, Without = [FxShape.Crack] }, "Crush Grip");
-        Row(new() { Way = ActWay.Strike, Blow = LandBlow.Ram, Rolls = true, Own = FxShape.Orb }, "Steamroller");
+        Row(new() { Way = ActWay.Strike, Blow = LandBlow.Ram, Rolls = true, Without = [FxShape.Orb, FxShape.Star, FxShape.Swirl] }, "Steamroller");
         Row(new() { Blow = LandBlow.Ram, Ploughs = true, Without = [FxShape.Rock] }, "Rock Climb");
 
         // ---- over the ground, and through the dark
         Row(new() { Way = ActWay.Leap, Blow = LandBlow.Kick }, "Jump Kick, Heart Stamp");
         Row(new() { Way = ActWay.Leap, Blow = LandBlow.Claw }, "Sky Drop");
-        Row(new() { Way = ActWay.Leap }, "Flying Press");
+        Row(new() { Way = ActWay.Leap, Blow = LandBlow.Slam }, "Flying Press");
         Row(new() { Way = ActWay.Leap, Wreathed = true, Crater = 1.5f }, "Bolt Strike");
         Row(new() { Way = ActWay.Burrow, Dark = true }, "Shadow Force");
 
@@ -67,7 +67,7 @@ internal static partial class MoveStaging
         // ---- out of the sky
         Row(new() { Way = ActWay.Throw, Hurls = new(1, 9, 0.8f) { Falls = true, Round = 3f, Trail = FxShape.Flame }, Crater = 2.2f, Without = [FxShape.Rock], Wide = true }, "Draco Meteor");
         Row(new() { Way = ActWay.Throw, Hurls = new(LandSolids.Arrow, 14, 1.5f) { Falls = true, Stands = true, Round = 2f }, Without = [FxShape.Arrow], Wide = true }, "Thousand Arrows");
-        Row(new() { Way = ActWay.Throw, Hurls = new(LandSolids.Block, 1, 1.5f) { Falls = true, Trail = FxShape.Spark }, Crater = 1.2f, Without = [FxShape.Hex], Wide = true }, "Freeze Shock");
+        Row(new() { Way = ActWay.Throw, Hurls = new(LandSolids.Block, 1, 1.25f) { Falls = true, Trail = FxShape.Spark }, Crater = 1.2f, Without = [FxShape.Hex], Wide = true }, "Freeze Shock");
 
         // ---- over the land from outside, and out of it
         Row(new() { Way = ActWay.Call, Call = CalledUp.Wave }, "Thousand Waves");
@@ -104,7 +104,7 @@ internal static partial class MoveStaging
         Row(new() { Pose = LandPose.Cast, Wide = true }, "Bestow, Electrify");
         Row(new() { Pose = LandPose.Cast, Wide = true, Floats = 0.9f }, "Telekinesis");
         Row(new() { Pose = LandPose.Summon, Wide = true }, "Ion Deluge, Flower Shield, Fairy Lock");
-        Row(new() { Pose = LandPose.Summon, Whole = true }, "Trick Room");
+        Row(new() { Pose = LandPose.Summon, Wide = true, AtFoe = true }, "Trick Room");
         Row(new() { Pose = LandPose.Scrape, Wide = true, Tills = true }, "Rototiller");
     }
 }

@@ -9,7 +9,7 @@ internal sealed partial class BattleActor
 {
     /// <summary>A blow as its batch has it: what breaks out of the ground throws its foe up, a knot of grass trips it.</summary>
     private static Struck AsStaged(Struck blow, LandStage? stage) =>
-        stage is { Heaves: > 0f } ? blow with { Up = stage.Heaves, Metres = blow.Metres * 0.5f } : stage is { Trips: true } ? blow with { Trips = true, Metres = 0.15f } : blow;
+        stage is { Heaves: > 0f } ? blow with { Up = stage.Heaves, Metres = blow.Metres * 0.5f, Jolt = 0f } : stage is { Trips: true } ? blow with { Trips = true, Metres = 0.15f } : blow;
 
     /// <summary>A foe a pose lifts off the ground: a blow that hurts nobody.</summary>
     private void Lifted(BodyAct act, LandStage? stage)

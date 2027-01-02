@@ -63,7 +63,7 @@ partial class Harness
 
     int inPlaceWrong;
 
-    /// <summary><c>INPLACE_QUICK=1</c>: the Low preset and every third frame of a move drawn, for a whole batch on a card other runs share.</summary>
+    /// <summary><c>INPLACE_QUICK=1</c>: the Low preset, every third frame of a move drawn and one in twenty-four of what is skipped, for a whole batch on a card other runs share.</summary>
     readonly bool inPlaceQuick = Environment.GetEnvironmentVariable("INPLACE_QUICK") == "1";
 
     void InPlaceWrong(string where, string what)

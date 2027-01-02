@@ -15,7 +15,7 @@ partial class Harness
 
     static int Apart()
     {
-        OnOnesOwn.UnionWith(new[] { "Hold Hands", "Flower Shield", "Rototiller", "Ion Deluge", "Fairy Lock", "Magnetic Flux", "Mat Block", "Crafty Shield", "Happy Hour", "Heal Bell", "Sleep Talk", "Assist" });
+        OnOnesOwn.UnionWith(new[] { "Hold Hands", "Flower Shield", "Rototiller", "Ion Deluge", "Fairy Lock", "Magnetic Flux", "Mat Block", "Crafty Shield", "Happy Hour", "Heal Bell", "Sleep Talk", "Assist", "Mud Sport", "Water Sport" });
         return OnOnesOwn.Count;
     }
 }

@@ -164,7 +164,7 @@ partial class Harness
             FrameClock.Fixed = ++tick / 60.0;
             engine.Update(1f / 60f);
             // (every frame while a film is being made: Modes/Film.cs)
-            if (Filming || draws && (i % 6 == 5 || i == n - 1)) engine.Draw();
+            if (Filming || draws && (inPlaceQuick ? tick % 24 == 0 || n > 30 && i == n - 1 : i % 6 == 5 || i == n - 1)) engine.Draw();
             if (Filming) FilmFrame();
         }
     }

@@ -48,10 +48,10 @@ internal static partial class LandSolids
             return rows;
         }
         static Color Shaded(Color c, int i, int j, float by) => MeshBuilder.Scale(c, 1f - by * 0.5f + by * GroundBaker.Rand01(i, j, 57));
-        into[Block] = Turned(4, [(-0.5f, 0f), (-0.5f, 0.62f), (-0.42f, 0.7f), (0.42f, 0.7f), (0.5f, 0.6f), (0.5f, 0f)], (i, j) => Shaded(new Color(176, 222, 248, 255), i, j, 0.24f), false);
+        into[Block] = Turned(4, [(-0.5f, 0f), (-0.5f, 0.62f), (-0.42f, 0.7f), (0.42f, 0.7f), (0.5f, 0.6f), (0.5f, 0f)], (i, j) => Shaded(new Color(200, 238, 255, 255), i, j, 0.2f), false);
         into[Egg] = Turned(14, Ball(1.3f, 0.16f), (i, j) => GroundBaker.Rand01(i, j, 9) > 0.9f ? new Color(222, 196, 156, 255) : new Color(246, 236, 212, 255), true);
-        into[Diamond] = Turned(6, [(-0.6f, 0f), (0.18f, 0.42f), (0.42f, 0.26f), (0.42f, 0f)], (i, j) => Shaded(i % 2 == 0 ? new Color(214, 240, 255, 255) : new Color(150, 206, 246, 255), i, j, 0.2f), false);
-        into[Arrow] = Turned(5, [(-0.5f, 0f), (-0.26f, 0.09f), (-0.26f, 0.03f), (0.3f, 0.03f), (0.34f, 0.08f), (0.5f, 0.07f), (0.5f, 0f)], (i, j) => Shaded(j < 2 ? new Color(118, 78, 42, 255) : j < 3 ? new Color(160, 116, 66, 255) : new Color(214, 176, 112, 255), i, j, 0.2f), false);
+        into[Diamond] = Turned(6, [(-0.6f, 0f), (0.18f, 0.42f), (0.42f, 0.26f), (0.42f, 0f)], (i, j) => Shaded(i % 2 == 0 ? new Color(244, 252, 255, 255) : new Color(190, 228, 252, 255), i, j, 0.2f), false);
+        into[Arrow] = Turned(5, [(-0.5f, 0f), (-0.26f, 0.09f), (-0.26f, 0.03f), (0.3f, 0.03f), (0.36f, 0.06f), (0.5f, 0.045f), (0.5f, 0f)], (i, j) => Shaded(j < 2 ? new Color(118, 78, 42, 255) : j < 3 ? new Color(160, 116, 66, 255) : new Color(214, 176, 112, 255), i, j, 0.2f), false);
         into[IceBall] = Turned(12, Ball(1f, 0f), (i, j) => Shaded(new Color(190, 228, 250, 255), i / 2, j / 2, 0.34f), true);
         into[Steel] = Turned(12, Ball(1f, 0f), (i, j) => j is 4 ? new Color(206, 62, 56, 255) : new Color(150, 160, 176, 255), true);
     }
