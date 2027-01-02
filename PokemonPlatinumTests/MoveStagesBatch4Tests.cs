@@ -189,7 +189,7 @@ public class MoveStagesBatch4Tests
             Assert.Null(LandChecks.GoesSmoothly(actor, BattleSide.Player, 0f, act.Home + 0.1f));
             return Enumerable.Range(0, 60).Max(i => actor.Of(BattleSide.Player, act.Start + (act.Blow - act.Start) * i / 60f).Feet.Y - frame.Feet(BattleSide.Player).Y);
         }
-        Assert.True(High("Zenith Plunge") > High("Serpent Crash") + 2.5f);
+        Assert.True(High("Zenith Plunge") > High("Serpent Crash") + 1.6f);
     }
 
     /// <summary>One that rises is off the ground in the middle of its pose, one that plants itself isn't, and both are at rest before and after.</summary>

@@ -38,7 +38,7 @@ internal static partial class MoveStaging
 
         // ---- over the ground
         Row(new() { Way = ActWay.Leap, Wreathed = true }, "Riptide Slam");
-        Row(new() { Way = ActWay.Leap, Wreathed = true, Soars = 3f, Cracks = 1.1f }, "Zenith Plunge");
+        Row(new() { Way = ActWay.Leap, Wreathed = true, Soars = 2f, Cracks = 1.1f }, "Zenith Plunge");
         Row(new() { Way = ActWay.Leap, Wreathed = true, Blow = LandBlow.Kick }, "Cinder Stomp, Talon Dive");
         Row(new() { Way = ActWay.Leap, Wreathed = true, Cracks = 1.1f }, "Serpent Crash");
         Row(new() { Way = ActWay.Leap, Cracks = 1.6f }, "Tectonic Rend");

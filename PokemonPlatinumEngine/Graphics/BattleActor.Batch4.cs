@@ -16,7 +16,7 @@ internal sealed partial class BattleActor
                 // Lifted off the ground, held there on nothing, and let down
                 float up = Smooth(0.08f, 0.45f, t) * (1f - Smooth(0.72f, 1.12f, t));
                 body.Crouch = 0.5f * Smooth(0f, 0.1f, t) * (1f - Smooth(0.12f, 0.25f, t));
-                body.Feet = home + Vector3.UnitY * (up * (0.25f + 0.45f * MathF.Min(2f, me.Tall)) + 0.03f * up * MathF.Sin(t * 11f));
+                body.Feet = home + Vector3.UnitY * (up * (0.2f + 0.4f * MathF.Min(2f, me.Tall)) + 0.03f * up * MathF.Sin(t * 11f));
                 body.Airborne = up > 0.03f;
                 body.Leap = 0.45f * up;
                 body.Landing = Math.Clamp((t - 1.02f) / 0.18f, 0f, 1f);
