@@ -4,6 +4,7 @@ What changes from one release to the next, for players. Every session's close-ou
 
 ## [Unreleased]
 
+- Spear Pillar has been built anew. The temple at the top of Mt. Coronet is a ruin broken off over a sea of clouds, with a great wheel of time and space in its floor whose carvings glow, fluted columns under turning crystals, pieces of the temple floating about it and a gate at its head. It has a dawn, an evening and a night of its own, and once the sky is torn, or Dialga or Palkia waits there, all of it changes. When Cyrus calls them, Dialga and Palkia come out of towering rifts at their true size, and the sky turns with them. Battles on the summit are fought on the temple's floor over the clouds, no longer in a cave.
 - The open regions have a minimap: a little model of the land in the corner of the screen, with hills that stand up, houses, woods and glittering water, lit by the same sun, with its windows lit at night and the caves cut open. Its rim wears each region's own pattern. P makes it large; OPTIONS, DISPLAY, Minimap keeps north at the top or puts it away.
 - Carpathia's pony walks, trots, canters and gallops like a real horse, its mane and tail streaming, and you ride it like a rider: reins in hand, rising to the trot, up off the saddle at a gallop. Dust and clods fly from its hooves.
 - Wild Pokémon with four legs, and the one that follows you, go by the same gaits in the open regions.

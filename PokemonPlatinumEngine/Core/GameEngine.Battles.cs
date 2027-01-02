@@ -436,7 +436,7 @@ public partial class GameEngine
         return map.ArenaAt(x, y) switch
         {
             BattleArena.Forest => Battle.Sim.BattleTerrain.Grass,
-            BattleArena.Cave => Battle.Sim.BattleTerrain.Cave,
+            BattleArena.Cave or BattleArena.Summit => Battle.Sim.BattleTerrain.Cave,
             BattleArena.Water or BattleArena.Underwater => Battle.Sim.BattleTerrain.Water,
             BattleArena.Snow => Battle.Sim.BattleTerrain.Snow,
             BattleArena.Sand => Battle.Sim.BattleTerrain.Sand,

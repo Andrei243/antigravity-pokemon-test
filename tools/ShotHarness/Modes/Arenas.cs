@@ -5,13 +5,15 @@ partial class Harness
     {
         var renderer = game.BattleRenderer;
         void Arena(string name, BattleArena kind, PokemonType? theme = null, TreeStyle trees = TreeStyle.Round, bool lakeside = false, TimeOfDay time = TimeOfDay.Day,
-            BattleWeather sky = BattleWeather.None)
+            BattleWeather sky = BattleWeather.None, string? summit = null)
         {
             if (!Wanted(name)) return;
             engine.Settings.TimeOfDay = time;
             engine.ApplySettings(window: false);
             game.Map = MapDatabase.Get("Sinnoh");
             renderer.SetArena(kind, theme, trees, lakeside);
+            // (the summit's stage is one of four: the map of it says which)
+            if (summit != null) renderer.SetArena(MapDatabase.Get(summit), 31, 30);
             var foe = new Pokemon(PokemonDatabase.Get("Shinx")!, 5, new Random(2));
             // A battle's weather (plan 25 · Y1) comes in as the battle opens, as the field's does
             var b = sky == BattleWeather.None
@@ -51,6 +53,12 @@ partial class Harness
         // A sky battle's stage (plan 14 · B2), by day and after dark
         Arena("a42_sky", BattleArena.Sky);
         Arena("a43_sky_night", BattleArena.Sky, time: TimeOfDay.Night);
+        // Mt. Coronet's summit, the four of them
+        Arena("a44_summit", BattleArena.Summit, summit: "SpearPillar");
+        Arena("a45_summit_night", BattleArena.Summit, time: TimeOfDay.Night, summit: "SpearPillar");
+        Arena("a46_summit_torn", BattleArena.Summit, summit: "SpearPillarDistorted");
+        Arena("a47_summit_time", BattleArena.Summit, summit: "SpearPillarDialga");
+        Arena("a48_summit_space", BattleArena.Summit, summit: "SpearPillarPalkia");
         engine.Settings.TimeOfDay = TimeOfDay.Day;
         engine.ApplySettings(window: false);
     }

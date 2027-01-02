@@ -1122,7 +1122,7 @@ The field's background sound (plan 05 · A7): loops ("beds") on the mixer's ambi
 | `Rain` | `SEQ_SE_DP_T_AME` | Rain where the player stands. |
 | `HeavyRain` | `SEQ_SE_DP_T_OOAME` | Heavy rain, or a thunderstorm (with `thunder` after its lightning). |
 | `Hail` | — | Hail. |
-| `Wind` | `SEQ_SE_DP_KAZE` | Snow: softly in light snow, harder in heavy snow. |
+| `Wind` | `SEQ_SE_DP_KAZE` | Snow: softly in light snow, harder in heavy snow. And Mt. Coronet's summit, at half its strength, whatever the weather. |
 | `Blizzard` | `SEQ_SE_DP_KAZE2` | A blizzard: a gale with a whistle in it. |
 | `Sandstorm` | — | A sandstorm. |
 | `Waterfall` | — | A waterfall within nine tiles: louder the nearer, from its side of the screen. |

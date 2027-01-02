@@ -689,6 +689,9 @@ public sealed partial class WorldRenderer
         climateMap = map;
         if (climateMix > 0f) rig = LightRig.Lerp(rig, ArtLook.InClimate(rig, climateNow, map.IsCave), climateMix);
         rig = ArtLook.Weathered(rig, weather);
+        // The thin air of Mt. Coronet's summit, and what shines through where it is torn or opened (style guide, "Spear Pillar")
+        var summit = Summit.Of(map);
+        if (summit != null) rig = SummitSky.Stormed(rig, summit.Look, StormOver(map, summit));
         // A season's light (Unova's, plan 22 · U3), in the open alone; every other region's map has none
         if (!indoors && !map.IsCave && !map.IsVoid) rig = ArtLook.Seasoned(rig, SeasonOf(map));
         // A photo's filter, last of all (plan 12 · Q16)
@@ -723,6 +726,7 @@ public sealed partial class WorldRenderer
         // The rig's own moves: where it has been sent, its lens, the bars and the field's pace (plan 09 · L4)
         Camera.Advance(step);
         var look = Camera.Look(new Vector2(px, pz));
+        if (summit != null) look.Y -= SummitSky.Ahead(look.Y);
         var camera = BuildCamera(map, roomFrame, look.X, look.Y, easedGround);
         // A held lens's step (a mythical Pokémon's way in, plan 09 · L14) moves the camera and what it looks at
         // together, in whole texels, in a room as in the open
@@ -891,8 +895,11 @@ public sealed partial class WorldRenderer
 
         // 2. The scene itself, sampling the shadow map
         float near = indoors ? 1f : 10f, far = indoors ? 100f : 140f;
+        // (under a summit's floor and past its edges lies the sea of clouds, painted into a picture of its own first)
+        if (summit != null) PaintCloudSea(map, summit, camera, hour);
         context.BeginScene();
         Raylib.ClearBackground(rig.Background);
+        if (summit != null) DrawCloudSea();
         // (its horizon at the camera's own: the sky's three stops come down to 46 in a hundred of what they are given)
         if (roof) SkyPainter.Draw((float)Life.Now, context.PartWidth, (int)(context.PartHeight * OpenWorld.OpenMonumentArt.RoofHorizon / 0.46f), rig.Sky);
         Rlgl.SetClipPlanes(near, far);
@@ -915,6 +922,7 @@ public sealed partial class WorldRenderer
         }
         DrawStrengthHoles(map, camera);
         DrawContactShadows(map, camera, player != null, px, pz, groundY, lift, player?.Afloat == true);
+        if (summit != null) DrawSummitFlat(map, summit, camera, rig);
         DrawLife(map, camera, rig, upright: false);
         DrawWild(map, camera, rig, flat: true);
         // (over the pools rain leaves, which mirror whoever walks through them)
@@ -934,6 +942,7 @@ public sealed partial class WorldRenderer
         DrawPeople(CharacterPass.Color, FrameSection.Scene);
         roomCards = false;
         if (indoors) shaders.SetUprightCards(0f, pitchDeg);
+        if (summit != null) DrawSummitAir(map, summit, camera, rig);
         DrawLife(map, camera, rig, upright: true);
         DrawTravel(map, camera, rig, flat: false);
         DrawWild(map, camera, rig, flat: false);
@@ -1424,7 +1433,8 @@ public sealed partial class WorldRenderer
             {
                 // In a region whose people are grown it stands at a grown region's scale (plan 30 · FM6), its sprites
                 // baked and kept under a name of their own
-                string species = GrownField ? FieldSprites.GrownName(own) : own;
+                // (and so do the lords of time and space at their own temple: style guide, "Spear Pillar")
+                string species = GrownField || Summit.Is(map) && Summit.IsLord(own) ? FieldSprites.GrownName(own) : own;
                 // A Pokémon of the map stands on its tile as a person does; on the move it hops a texel or two, a hop to
                 // each tile, and shows its second frame while it is off the ground (style guide, "Pokémon in the field")
                 float sx = npc.DrawX + 0.5f, sz = npc.DrawY + 0.5f;

@@ -2563,7 +2563,7 @@ public partial class GameEngine
                      .Where(n => n.IsPokemon && n.Species != null && Math.Abs(n.GridX - flow.Player.GridX) <= CharacterReach && Math.Abs(n.GridY - flow.Player.GridY) <= CharacterReach)
                      .Select(n => n.Species!).Distinct())
             // (in a region whose people are grown, the sprites of a grown region's scale: plan 30 · FM6)
-            if (!FieldSprites.Ready(KitHere == Data.CharacterKit.Grown ? FieldSprites.GrownName(species) : species)) flow.WantModel(species);
+            if (!FieldSprites.Ready(KitHere == Data.CharacterKit.Grown || Summit.Is(flow.Map) && Summit.IsLord(species) ? FieldSprites.GrownName(species) : species)) flow.WantModel(species);
     }
 
     private readonly HeldKey poketchAcross = new(), poketchDown = new();

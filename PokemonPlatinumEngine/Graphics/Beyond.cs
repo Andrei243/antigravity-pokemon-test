@@ -14,7 +14,7 @@ internal static class Beyond
     public const int Rim = 16;
 
     /// <summary>Whether a map's land goes on past its edge: the open country of a streamed map, never a cave, a room, the void or the sea floor.</summary>
-    public static bool GoesOn(Map map) => map.IsStreamed && !map.IsIndoors && !map.IsCave && !map.IsVoid && !map.IsUnderwater;
+    public static bool GoesOn(Map map) => map.IsStreamed && !map.IsIndoors && !map.IsCave && !map.IsVoid && !map.IsUnderwater && !Summit.Is(map);
 
     /// <summary>The tile of the map nearest to one past its edge.</summary>
     public static (int X, int Y) Nearest(Map map, int x, int y) => (Math.Clamp(x, 0, map.Width - 1), Math.Clamp(y, 0, map.Height - 1));

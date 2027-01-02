@@ -36,7 +36,7 @@ public sealed partial class WorldRenderer
         about.Clear();
         wild.Clear();
         hourNow = hour;
-        livedIn = !map.IsIndoors && !map.IsVoid && !map.IsUnderwater && !dark;
+        livedIn = !map.IsIndoors && !map.IsVoid && !map.IsUnderwater && !dark && !Summit.Is(map);
         // A room has an air of its own (style guide, "Rooms", "The air of a room")
         if (map.IsIndoors && !dark) RoomLife.Quads(new WildMoment(map, px, pz, hour, weather, Life.Now, null, (x, z) => Relief.At(map, x, z)), wild);
         if (!livedIn) return;

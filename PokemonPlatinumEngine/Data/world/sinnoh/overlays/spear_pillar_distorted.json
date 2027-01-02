@@ -2,7 +2,7 @@
   "area": "spear_pillar_distorted",
   "bgmTrack": "sinnoh/spear_pillar",
   "evolutionSites": [ "Magnetic Field" ],
-  "battleArena": "Cave",
+  "battleArena": "Summit",
   // Plan 02 · S12 (scripts/spear_pillar_distorted.txt): the summit once Giratina has taken Cyrus. The scene plays as
   // the player is brought here (the place's OnEnter); afterwards Cynthia waits by the tear and asks again. The two
   // rifts over the altar are read where they hang (the original's background events 7 and 8)

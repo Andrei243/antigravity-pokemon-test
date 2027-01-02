@@ -67,6 +67,7 @@ internal sealed partial class MapScene
 
     // Alola's own (the user's switch of 2026-11-12; style guide, "Scale in a grown region", "Alola's camera"): lower and a
     // little nearer than Kalos's, so the islands' sea and far shore show past the player
+    public const float SummitPitchDeg = 52f, SummitFovYDeg = 22f, SummitDistance = 540f / 16f;
     public const float AlolaPitchDeg = 46f;
     public const float AlolaFovYDeg = 22f;
     public const float AlolaDistance = 500f / 16f;
@@ -175,6 +176,7 @@ internal sealed partial class MapScene
             FieldCamera.CoronetSouth => new FieldView(CoronetSouthPitchDeg, CoronetSouthFovYDeg, CoronetSouthDistance),
             FieldCamera.StarkMountain => new FieldView(StarkMountainPitchDeg, StarkMountainFovYDeg, StarkMountainDistance),
             FieldCamera.Drawbridge => new FieldView(DrawbridgePitchDeg, DrawbridgeFovYDeg, DrawbridgeDistance),
+            FieldCamera.SpearPillar => new FieldView(SummitPitchDeg, SummitFovYDeg, SummitDistance),
             FieldCamera.Kalos => OutdoorOverride ?? new FieldView(KalosPitchDeg, KalosFovYDeg, KalosDistance),
             FieldCamera.Alola => OutdoorOverride ?? new FieldView(AlolaPitchDeg, AlolaFovYDeg, AlolaDistance),
             _ => OutdoorOverride ?? FieldView.Outdoor
@@ -321,6 +323,7 @@ internal sealed partial class MapScene
     {
         SceneTextures.Warm();
         if (map.IsIndoors) return;
+        if (Summit.Is(map)) { _ = SceneTextures.SummitCliff; _ = SceneTextures.SummitRoot; }
         foreach (var b in BuildingsIn(map, chunk))
         {
             var style = BuildingArt.StyleOf(b, map.ArchitectureAt(b.X0, b.Y0));
@@ -381,6 +384,11 @@ internal sealed partial class MapScene
             scene.AddInterior(batches, kit);
             if (waterMask != null) scene.AddWater(waterMesh, batches);
             scene.AddFaces(batches);
+        }
+        else if (Summit.Of(map) is { } summit)
+        {
+            scene.AddSummitEdges(summit, batches);
+            scene.AddSummitThings(summit, kit);
         }
         else
         {

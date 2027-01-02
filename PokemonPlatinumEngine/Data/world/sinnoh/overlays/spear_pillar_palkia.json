@@ -2,8 +2,8 @@
   "area": "spear_pillar_palkia",
   "bgmTrack": "sinnoh/spear_pillar",
   "evolutionSites": [ "Magnetic Field" ],
-  // The summit's battles are fought on bare rock: the cave's stage stands in for the mountain's, as on the pillar itself
-  "battleArena": "Cave",
+  // The summit's own stage (style guide, "Spear Pillar")
+  "battleArena": "Summit",
   // Plan 02 · S15, part c (scripts/spear_pillar_palkia.txt): the pillar a Champion with the Lustrous Orb finds, with
   // nobody on it. Palkia's rift over the altar is read from below it (the original's background events, both script 1).
   // The Hall of Origin's step before the way down (trigger 0) plays the Azure Flute (plan 29 · LS11a: the summits' AzureFlute)
