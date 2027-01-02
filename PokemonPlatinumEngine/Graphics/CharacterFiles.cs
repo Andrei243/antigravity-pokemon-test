@@ -34,6 +34,9 @@ internal sealed class CharacterFile
 {
     public string Path = "";
     public readonly Dictionary<string, CharacterPiece> Pieces = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>What is drawn of the arms under each top asked for so far (<see cref="CharacterSleeves"/>).</summary>
+    public readonly Dictionary<string, int[]?> ArmsSeen = new(StringComparer.OrdinalIgnoreCase);
 }
 
 /// <summary>
@@ -442,8 +445,9 @@ internal static class CharacterFiles
     /// The named pieces as one mesh in a look's colours (those the file lacks and those in <paramref name="hidden"/>
     /// left out), or null when it would hold nothing. <paramref name="lift"/> pushes it out along its normals.
     /// </summary>
-    public static SdfMesh? Assemble(CharacterFile file, IEnumerable<string> names, CharacterStyle s, ISet<string>? hidden = null, float lift = 0f)
+    public static SdfMesh? Assemble(CharacterFile file, IEnumerable<string> names, CharacterStyle s, ISet<string>? hidden = null, float lift = 0f, int[]? arms = null)
     {
+        int[] Drawn(CharacterPiece p) => arms != null && p.Name.Equals("body.arms", StringComparison.OrdinalIgnoreCase) ? arms : p.Mesh.Indices;
         var pieces = names.Select(n => n.TrimEnd('?')).Where(n => hidden == null || !hidden.Contains(n))
             .Select(n => Find(file, n)).Where(p => p != null && p.Mesh.VertexCount > 0).Select(p => p!).ToList();
         int count = pieces.Sum(p => p.Mesh.VertexCount);
@@ -452,7 +456,7 @@ internal static class CharacterFiles
         var mesh = new SdfMesh
         {
             Positions = new Vector3[count], Normals = new Vector3[count], Colors = new Color[count], Materials = new byte[count],
-            BoneIndices = new byte[count * 4], BoneWeights = new float[count * 4], Indices = new int[pieces.Sum(p => p.Mesh.Indices.Length)]
+            BoneIndices = new byte[count * 4], BoneWeights = new float[count * 4], Indices = new int[pieces.Sum(p => Drawn(p).Length)]
         };
         int at = 0, index = 0;
         // A grown person's own face: the head and all that lies on it bent alike, and living skin on it
@@ -477,7 +481,7 @@ internal static class CharacterFiles
             }
             Array.Copy(m.BoneIndices, 0, mesh.BoneIndices, at * 4, n * 4);
             Array.Copy(m.BoneWeights, 0, mesh.BoneWeights, at * 4, n * 4);
-            foreach (int i in m.Indices) mesh.Indices[index++] = at + i;
+            foreach (int i in Drawn(piece)) mesh.Indices[index++] = at + i;
             at += n;
         }
         return mesh;

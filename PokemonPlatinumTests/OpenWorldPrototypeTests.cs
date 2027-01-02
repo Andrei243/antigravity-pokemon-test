@@ -39,7 +39,9 @@ public class OpenWorldPrototypeTests
         // the ground away from a carve's sharp edges has air just in front of it and rock just behind (along a portal's
         // rim or where a cavern's floor meets its wall, 5 cm can cross a wedge thinner than that)
         var (world, bake, _) = hill.Value;
-        bool NearACarve(D3 p) => world.Carves.Any(c => p.X > c.Min.X - 1 && p.X < c.Max.X + 1 && p.Z > c.Min.Z - 1 && p.Z < c.Max.Z + 1 && p.Y < c.Max.Y + 1);
+        // (a cave's rock is eaten out from its shape by as much as CaveRock.Most)
+        const double by = CaveRock.Most + 1;
+        bool NearACarve(D3 p) => world.Carves.Any(c => p.X > c.Min.X - by && p.X < c.Max.X + by && p.Z > c.Min.Z - by && p.Z < c.Max.Z + by && p.Y < c.Max.Y + by);
         int faces = 0, wrong = 0;
         foreach (var chunk in bake.Chunks.Values)
             for (int t = 0; t < chunk.GroundTriangles + chunk.ApronTriangles; t++)

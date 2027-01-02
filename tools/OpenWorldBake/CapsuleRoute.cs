@@ -76,6 +76,8 @@ public sealed class CapsuleRoute
                 walk.Reached.Add(target.Name);
                 stop++;
                 closest = double.MaxValue;
+                // (a way that goes out and comes back is no standing still)
+                (stuckFrom, stuckTick) = (body.Pos, body.Tick);
                 continue;
             }
             if (dist < closest - 0.01) { closest = dist; closestTick = body.Tick; }

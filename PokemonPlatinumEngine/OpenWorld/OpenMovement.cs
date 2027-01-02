@@ -719,9 +719,8 @@ public sealed class OpenBody
     /// <summary>
     /// The face stood on: steeper than 40°, the way down it is kept, and the body slides that way the next tick and
     /// the stick can't take it up. But a steep band no higher than a step is a step (the end of a rock bridge rising
-    /// out of the meadow, a kerb's rounded edge): where walkable ground lies within <see cref="StepUp"/> over the feet
-    /// a body's radius up the face, the face is stood on as any ground is, so what is stepped as a wall is stepped as a
-    /// slope too.
+    /// out of the meadow, a kerb's rounded edge; <see cref="IsAStep"/>): it is stood on as any ground is, so what is
+    /// stepped as a wall is stepped as a slope too.
     /// </summary>
     private void TakeFace(OpenGround ground, in OpenGround.Triangle face, double x, double y, double z)
     {
@@ -730,10 +729,36 @@ public sealed class OpenBody
         var n = face.Normal;
         double h = Math.Sqrt(n.X * n.X + n.Z * n.Z);
         if (h < 1e-9) return;
-        double downX = n.X / h, downZ = n.Z / h;
-        if (ground.Footing(x - downX * Radius, z - downZ * Radius, y + StepUp, y - 0.05, walkableOnly: true) != null) return;
-        steepX = downX;
-        steepZ = downZ;
+        if (IsAStep(ground, n, x, y, z)) return;
+        steepX = n.X / h;
+        steepZ = n.Z / h;
+    }
+
+    /// <summary>How far up a steep face its crest is looked for, in metres: three looks, the last a body's radius away.</summary>
+    private static readonly double[] CrestLooks = { 0.12, 0.24, Radius };
+
+    /// <summary>
+    /// Whether a face steeper than 40° is only a step to a body whose feet are on it at x, y, z: walkable ground lies
+    /// within <see cref="StepUp"/> over the feet a body's radius up the face; or the face is a low lip, whose crest, no
+    /// higher than a step and no further than that radius, falls away again behind. By the first alone eight centimetres of
+    /// rock across the way slid a body back for good, since behind the crest there was nothing as high as its feet (found
+    /// 2027-01-02, after the wild land's rock was broken up). A long slope goes on rising and is slid down as ever. The
+    /// navigation mesh's bake asks the same.
+    /// </summary>
+    public static bool IsAStep(OpenGround ground, OpenVec normal, double x, double y, double z)
+    {
+        double h = Math.Sqrt(normal.X * normal.X + normal.Z * normal.Z);
+        if (h < 1e-9) return true;
+        double downX = normal.X / h, downZ = normal.Z / h;
+        if (ground.Footing(x - downX * Radius, z - downZ * Radius, y + StepUp, y - 0.05, walkableOnly: true) != null) return true;
+        double last = y;
+        foreach (double d in CrestLooks)
+        {
+            if (ground.Footing(x - downX * d, z - downZ * d, y + StepUp, y - SnapDown) is not { } at) return false;
+            if (at.Y < last - 0.005) return true;
+            last = at.Y;
+        }
+        return false;
     }
 
     /// <summary>

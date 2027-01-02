@@ -6,7 +6,7 @@ namespace OpenWorldBake;
 /// <summary>What a bake of the navigation mesh found, as counts (plan 32 · OW4): what the baker prints.</summary>
 public sealed class NavReport
 {
-    public int Triangles, Walkable, Steps, Steep, Columns, Spans, Swum, Unclear, Walled, Polygons, Portals, StepLinks, DropLinks, SwimLinks, Pieces, Largest;
+    public int Triangles, Walkable, Steps, Steep, Columns, Spans, Swum, Unclear, Walled, Polygons, Portals, StepLinks, DropLinks, SwimLinks, Untaken, Pieces, Largest;
 
     /// <summary>The mount's links (plan 34 · PD2), made only for a region that is ridden.</summary>
     public int HopLinks, HighJumpLinks, ClimbLinks, GlideLinks;
@@ -14,7 +14,7 @@ public sealed class NavReport
     public override string ToString() =>
         $"{Triangles} triangles of level 0 and the boxes' tops: {Walkable} walkable ({Steps} of them a steep band no higher than a step), {Steep} too steep or facing down; "
         + $"{Columns} columns of {NavBake.Cell} m with {Spans} places a body stands ({Swum} of them swum), {Unclear} under something lower than a body, {Walled} nearer a wall than a body's radius; "
-        + $"{Polygons} polygons, {Portals} shared edges each way, {StepLinks} steps, {DropLinks} drops and {SwimLinks} swims off the mesh; "
+        + $"{Polygons} polygons, {Portals} shared edges each way, {StepLinks} steps, {DropLinks} drops and {SwimLinks} swims off the mesh ({Untaken} more the body does not take); "
         + $"{Pieces} pieces joined by walking and drops, the largest {Largest} polygons"
         + (HopLinks + HighJumpLinks + ClimbLinks + GlideLinks > 0
             ? $"; the mount's {HopLinks} hops, {HighJumpLinks} high jumps, {ClimbLinks} climbs and {GlideLinks} glides" : "");
@@ -25,7 +25,7 @@ public sealed class NavReport
 /// tops of the map's boxes, as Recast bakes one from a collision mesh:
 /// <list type="number">
 /// <item>Each triangle is <b>walked</b> where the capsule stands on it without sliding (under 40°, or a steep band no
-/// higher than a step, as <see cref="Body"/>'s <c>TakeFace</c> takes it), and <b>passed</b> where it is walked or lies
+/// higher than a step, as <see cref="Body.IsAStep"/> takes it), and <b>passed</b> where it is walked or lies
 /// under water deeper than the body swims.</item>
 /// <item>On the world's own grid of <see cref="Cell"/> columns, every walked triangle (or one under water that is swum)
 /// that a column's middle meets is a <b>span</b>, a place a body stands, where it has its clearance there: nothing over
@@ -38,10 +38,10 @@ public sealed class NavReport
 /// links each way.</item>
 /// <item>From each span's side that joins nothing, probes past it look for ground a step up or any drop down, open at the
 /// knees and the head and with nothing over the landing: a link off the mesh (a kerb stepped, a ledge dropped, a way
-/// down only).</item>
+/// down only), if the game's own body takes it (<see cref="Takes"/>).</item>
 /// </list>
-/// Single-threaded, every loop in the grid's order or the collision mesh's keys, so the same chunks bake the same bytes
-/// on any machine.
+/// Every loop goes in the grid's order or the collision mesh's keys, and the one step shared among threads (the links
+/// tried) asks each link by itself, so the same chunks bake the same bytes on any machine.
 /// </summary>
 public static class NavBake
 {
@@ -474,7 +474,8 @@ public static class NavBake
         }
 
         // ---------------------------------------------------------------- links off the mesh: steps and drops
-        var off = new SortedDictionary<(int, int), (double Length, OpenNavLink Link)>();
+        // Each pair of polygons keeps its shortest few: the body tries them, and the first it really takes is the link
+        var tries = new SortedDictionary<(int, int), List<(double Length, OpenNavLink Link, OpenPos Start)>>();
         foreach (var s in spans)
         {
             foreach (var (dx, dz, joined) in new[] { (1, 0, s.East), (-1, 0, s.West), (0, 1, s.South), (0, -1, s.North) })
@@ -500,12 +501,24 @@ public static class NavBake
                     var from = OpenPos.FromMetres(mx, s.Feet, mz);
                     var link = new OpenNavLink(s.Polygon, q, from, from, flags, true, OpenPos.FromMetres(px, landFeet, pz));
                     double length = Math.Sqrt(reach * reach + dy * dy);
-                    if (!joinedPolygons.Contains((s.Polygon, q)) && (!off.TryGetValue((s.Polygon, q), out var best) || length < best.Length - 1e-9))
-                        off[(s.Polygon, q)] = (length, link);
+                    if (!joinedPolygons.Contains((s.Polygon, q)))
+                    {
+                        if (!tries.TryGetValue((s.Polygon, q), out var some)) tries[(s.Polygon, q)] = some = new();
+                        int place = some.Count;
+                        while (place > 0 && length < some[place - 1].Length - 1e-9) place--;
+                        if (place < MostTries)
+                        {
+                            some.Insert(place, (length, link, OpenPos.FromMetres((s.I + 0.5) * Cell, s.Feet, (s.K + 0.5) * Cell)));
+                            if (some.Count > MostTries) some.RemoveAt(MostTries);
+                        }
+                    }
                     break;
                 }
             }
         }
+        var off = new SortedDictionary<(int, int), (double Length, OpenNavLink Link)>();
+        foreach (var (pair, taken) in Tried(tries, () => new OpenGround((x, z) => byChunk.GetValueOrDefault((x, z)), boxList, waters, trees, 24), report))
+            off[pair] = taken;
         foreach (var (_, (_, link)) in off)
         {
             links.Add(link);
@@ -725,14 +738,8 @@ public static class NavBake
         return true;
     }
 
-    /// <summary>A steep face stood on as ground, as the capsule takes it: walkable ground within a step over the feet a body's radius up the face.</summary>
-    private static bool StepBand(OpenGround ground, OpenVec n, OpenVec c)
-    {
-        double h = Math.Sqrt(n.X * n.X + n.Z * n.Z);
-        if (h < 1e-9) return true;
-        double downX = n.X / h, downZ = n.Z / h;
-        return ground.Footing(c.X - downX * Body.Radius, c.Z - downZ * Body.Radius, c.Y + Body.StepUp, c.Y - 0.05, walkableOnly: true) != null;
-    }
+    /// <summary>A steep face stood on as ground, as the capsule takes it at the face's middle (<see cref="Body.IsAStep"/>).</summary>
+    private static bool StepBand(OpenGround ground, OpenVec n, OpenVec c) => Body.IsAStep(ground, n, c.X, c.Y, c.Z);
 
     /// <summary>Whether a body with its feet at x, y, z has a face that isn't walkable ground nearer one of its three spheres than its radius.</summary>
     private static bool Walled(OpenGround ground, List<int> near, double[] spheres, double x, double y, double z, double radius)
@@ -815,6 +822,73 @@ public static class NavBake
             return at;
         }
         return null;
+    }
+
+    /// <summary>How many ways between two polygons the body tries before there is none.</summary>
+    public const int MostTries = 4;
+
+    /// <summary>
+    /// The first way of each pair that the game's own body takes (<see cref="Takes"/>). The probes say where a link could
+    /// lead; whether a body a third of a metre round gets through the gap, and over the rim before the drop, only it can
+    /// say (found 2027-01-02: one link in thirty led over a low lip whose near face slides, or between a table and its
+    /// flower box). Every link is tried on its own, so the threads they are shared among change nothing of what comes out.
+    /// </summary>
+    private static List<((int, int) Pair, (double Length, OpenNavLink Link) Taken)> Tried(
+        SortedDictionary<(int, int), List<(double Length, OpenNavLink Link, OpenPos Start)>> tries, Func<OpenGround> groundOf, NavReport report)
+    {
+        // (near one another together, so that each thread's ground stays a few chunks)
+        var pairs = tries.OrderBy(t => FloorDiv(t.Value[0].Start.Z, OpenMap.ChunkSide)).ThenBy(t => FloorDiv(t.Value[0].Start.X, OpenMap.ChunkSide)).ThenBy(t => t.Key).ToArray();
+        var taken = new (double Length, OpenNavLink Link)?[pairs.Length];
+        const int lot = 256;
+        Parallel.For(0, (pairs.Length + lot - 1) / lot, new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, Math.Min(6, Environment.ProcessorCount / 2)) }, groundOf, (l, _, ground) =>
+        {
+            for (int i = l * lot; i < Math.Min(pairs.Length, (l + 1) * lot); i++)
+                foreach (var (length, link, start) in pairs[i].Value)
+                    if (Takes(ground, start, link)) { taken[i] = (length, link); break; }
+            return ground;
+        }, _ => { });
+        report.Untaken = taken.Count(t => t == null);
+        return pairs.Zip(taken).Where(p => p.Second != null).Select(p => (p.First.Key, p.Second!.Value)).OrderBy(p => p.Key).ToList();
+    }
+
+    /// <summary>
+    /// Whether a body that stands at <paramref name="start"/>, in the middle of the span a link leaves from, and walks
+    /// straight for its landing comes to rest there, and so does one a hand's breadth to either side of it: nobody walks a
+    /// path to the centimetre, and along a steep hillside there was one line that could be walked and none beside it.
+    /// </summary>
+    public static bool Takes(OpenGround ground, OpenPos start, in OpenNavLink link)
+    {
+        double dx = link.Land.X - start.X, dz = link.Land.Z - start.Z, far = Math.Sqrt(dx * dx + dz * dz);
+        if (far < 1) return true;
+        int sideX = (int)Math.Round(-dz / far * 200), sideZ = (int)Math.Round(dx / far * 200);
+        return Comes(ground, start, link, 0, 0) && Comes(ground, start, link, sideX, sideZ) && Comes(ground, start, link, -sideX, -sideZ);
+    }
+
+    /// <summary>
+    /// Whether the body comes to the landing from so many millimetres beside the start, aiming for it at every step as whoever
+    /// follows a path does: there in the time the way takes and a little, and on the landing's own ground.
+    /// </summary>
+    private static bool Comes(OpenGround ground, OpenPos start, in OpenNavLink link, int besideX, int besideZ)
+    {
+        var grants = (link.Flags & OpenNavFlags.Swim) != 0 ? MovementGrants.Swim : MovementGrants.None;
+        var body = new Body(new OpenPos(start.X + besideX, start.Y, start.Z + besideZ), 0);
+        const double near = 120;
+        double far = Math.Sqrt(body.Pos.GroundDistanceSquared(link.Land));
+        // A quarter as long again as the way takes at a walk, and half a second; and never a third of a second with nothing
+        // gained: a body that wears its way round a table's corner is one that is held there on another day
+        int most = (int)((far / OpenPos.PerMetre / Body.WalkSpeed * 1.25 + 0.5) * Body.TicksPerSecond), gained = 0;
+        double closest = double.MaxValue;
+        for (int t = 0; ; t++)
+        {
+            double dx = link.Land.X - body.Pos.X, dz = link.Land.Z - body.Pos.Z, left = Math.Sqrt(dx * dx + dz * dz);
+            if (left < near) break;
+            if (left < closest - 5) (closest, gained) = (left, t);
+            if (t >= most || t - gained > Body.TicksPerSecond / 3) return false;
+            body.Step(ground, new OpenInput(dx / left, dz / left), grants);
+        }
+        // (in the air still, it comes down where it is)
+        for (int t = 0; t < 4 * Body.TicksPerSecond && body.Stance == OpenStance.Falling; t++) body.Step(ground, OpenInput.None, grants);
+        return Math.Abs(body.Pos.Y - link.Land.Y) < 750;
     }
 
     /// <summary>

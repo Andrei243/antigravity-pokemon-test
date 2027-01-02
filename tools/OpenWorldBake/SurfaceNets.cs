@@ -168,7 +168,7 @@ public static class SurfaceNets
                 {
                     double y = (j0 + j) * cell;
                     double open = (y - h) / norm, v = world.Open(new D3(x, y, z), h, norm, colB.AsSpan((k * cxn + i) * TerrainWorld.BehindOf, TerrainWorld.BehindOf));
-                    foreach (var c in carves) v = Math.Max(v, -TerrainWorld.Carved(c, new D3(x, y, z), open));
+                    foreach (var c in carves) v = Math.Max(v, -world.Hollowed(c, new D3(x, y, z), open));
                     foreach (var a in additions) v = Math.Min(v, a.Distance(new D3(x, y, z)));
                     f[Corner(i, j, k)] = v;
                 }

@@ -227,6 +227,36 @@ public class OpenMovementTests
         Assert.False(walker.Sliding);
     }
 
+    /// <summary>
+    /// A lip of rock no higher than a step is a step though the ground falls away behind it (found 2027-01-02: eight
+    /// centimetres across the way slid a body back for good); a higher one is not, whatever the pace.
+    /// </summary>
+    [Theory]
+    [InlineData(0.08, 0.10, 0.0, true)]
+    [InlineData(0.20, 0.15, 0.0, true)]
+    [InlineData(0.30, 0.25, 0.0, true)]
+    [InlineData(0.20, 0.15, -0.6, true)]
+    [InlineData(0.60, 0.45, 0.0, false)]
+    [InlineData(0.90, 0.70, -0.6, false)]
+    public void ALowLipIsSteppedOverAndAHighOneIsNot(double height, double half, double behind, bool passes)
+    {
+        var ground = Chunk(Profile((0, 0), (10, 0), (10 + half, height), (10 + half + (height - behind) * half / height, behind), (32, behind)));
+        foreach (var input in new[] { East, East with { Run = true }, new OpenInput(0.5, 0), new OpenInput(0.9, 0.3) })
+        {
+            var body = new OpenBody(OpenPos.FromMetres(8, 0, 12));
+            Run(body, ground, input, 6 * T);
+            if (passes) Assert.True(body.Pos.MetresX > 10.2 + 2 * half, $"held at {body.Pos} going {input}");
+            else Assert.True(body.Pos.MetresX < 10 + half, $"over it, at {body.Pos} going {input}");
+        }
+        // From the far side the same, where the far side is as low a lip
+        if (behind == 0)
+        {
+            var back = new OpenBody(OpenPos.FromMetres(13, 0, 12));
+            Run(back, ground, new OpenInput(-1, 0), 4 * T);
+            Assert.Equal(passes, back.Pos.MetresX < 9.8);
+        }
+    }
+
     [Fact]
     public void ADropOfMoreThanAMetreEndsInALandingAndALessOneDoesnt()
     {

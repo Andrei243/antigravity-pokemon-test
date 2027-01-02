@@ -15663,3 +15663,15 @@ Built after the castle, at the user's word: the approved sketch's pass from Ceta
 - **Levels**: wild Pokémon 16 to 20 and trainers 18 to 20, between the terrace of the stone faces and the ridge's road. Lanita, Stejarel, Zimbrel, Turnulet, Strigoias (at night) and Naiet are met in the wild here and nowhere else yet.
 - **The held noon** (II-1) stays the plateau's five places': on the pass the hour is the clock's.
 - **The terrace's south edge** over the pasture is a drop of twelve metres that can be fallen down and not climbed.
+
+## The nineteenth pass's rulings (2027-01-02)
+
+- **A lip of rock no higher than a step is a step.** The open maps' body steps up 35 cm without a jump and slides back off any face
+  steeper than 40° (plan 32's decision 14), but for a steep band no higher than a step. That band was known by walkable ground a body's
+  radius up the face, no lower than the feet; where a lip falls away again behind (a broken edge, a rim before a drop) there is none, and
+  eight centimetres of rock across the way held a player for good. Now a face is a step too where its crest, no higher than a step and no
+  further than that radius, comes down again (`OpenBody.IsAStep`, which the navigation mesh's bake asks as well). A face that goes on
+  rising is slid down as ever, so nothing that was shut by a slope is open.
+- **A way the navigation mesh has is one the body walks.** Every step and drop between two of its polygons is tried by the game's own body
+  as the mesh is baked, from the middle and a hand's breadth to either side (`NavBake.Takes`); what it can't do (a gap narrower than the
+  body between a table and its flower box, a line along a steep hillside) is no way.

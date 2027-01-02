@@ -90,7 +90,7 @@ public static class CarveShells
         // The carve's ceiling: down from over its top until inside it, then halved to a centimetre
         // (as the land has it, its rock eaten)
         var (height, norm) = land.Column(x, z);
-        double Carved(double at) => TerrainWorld.Carved(carve, new D3(x, at, z), (at - height) / norm);
+        double Carved(double at) => land.Hollowed(carve, new D3(x, at, z), (at - height) / norm);
         double y = top + 0.1, inside = double.NaN;
         for (; y > bottom - 0.1; y -= 0.25)
             if (Carved(y) < 0) { inside = y; break; }

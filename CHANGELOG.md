@@ -38,6 +38,9 @@ What changes from one release to the next, for players. Every session's close-ou
 - The fans of Nimbasa's Musical Theater keep the gift they brought you until you come for it.
 - Mochi's night stays night when you save and come back.
 - A few walls, lamps and a bench of the open regions that hung in the air stand on the ground.
+- In the open regions you no longer stop dead at a low edge of rock: whatever is no higher than your knee, you step over.
+- In Galar, the way from Stow-on-Side to Ballonlea goes through Glimwood Tangle again: a hole had opened in the ridge beside it. In Carpathia's salt mine, the wall beside the foundry's iron door is whole.
+- Arms no longer show through short sleeves when people reach out, ride or throw.
 - There's a Max Revive on Mt. Coronet's second floor, past the rock bridges.
 - Riding the Bicycle in the later regions, your hands are on the handlebars.
 - A skirt covers the legs through the whole of a stride, and a shiny Bascurage has its own colours.

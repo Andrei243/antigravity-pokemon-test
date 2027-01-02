@@ -56,13 +56,14 @@ internal static partial class CharacterModels
         float outline = grown ? GrownOutlineThickness : OutlineThickness;
         var (body, clothes, held) = CharacterFiles.Wanted(s);
         var hidden = CharacterFiles.HiddenBy(file, clothes);
+        var arms = CharacterSleeves.ArmsSeen(file, clothes, skeleton);
         // What grows on the face is drawn with the body but has no rim of its own
         var rimmed = body.Where(CharacterFiles.HasRim).ToList();
         SdfMesh? mesh, shell, wear, wearShell, holds, holdsShell;
         try
         {
-            mesh = CharacterFiles.Assemble(file, body, s, hidden);
-            shell = CharacterFiles.Assemble(file, rimmed, s, hidden, outline);
+            mesh = CharacterFiles.Assemble(file, body, s, hidden, arms: arms);
+            shell = CharacterFiles.Assemble(file, rimmed, s, hidden, outline, arms);
             wear = CharacterFiles.Assemble(file, clothes, s);
             wearShell = CharacterFiles.Assemble(file, clothes.Where(CharacterFiles.HasRim), s, lift: outline);
             holds = CharacterFiles.Assemble(file, held, s);
