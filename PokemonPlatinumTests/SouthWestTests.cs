@@ -300,6 +300,8 @@ public class SouthWestTests
         foreach (var (x, y) in Tiles(map))
         {
             if (map.GetGroundTile(x, y) != TileType.Rock || !map.IsSolid(x, y)) continue;
+            // (a face climbed with Rock Climb lies on its own slope)
+            if (FieldMovement.IsRockFace(map.BehaviourAt(x, y))) continue;
             // A cracked rock stands on the ground as it is, and so does a way in that leads nowhere yet, shut
             if (map.Props.Any(p => p.Covers(x, y)) || ShutWays.Value.Contains((x, y))) continue;
             raised++;

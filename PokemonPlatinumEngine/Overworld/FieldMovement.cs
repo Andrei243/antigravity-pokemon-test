@@ -229,6 +229,9 @@ public static class FieldMovement
         _ => false
     };
 
+    /// <summary>Whether a tile is a rock face climbed with Rock Climb, whichever way it runs.</summary>
+    public static bool IsRockFace(TileBehavior behaviour) => behaviour is TileBehavior.RockClimbNorthSouth or TileBehavior.RockClimbEastWest;
+
     /// <summary>Whether a rock face is climbed along a direction (north and south, or east and west).</summary>
     public static bool IsRockFace(TileBehavior behaviour, Direction along) => behaviour switch
     {

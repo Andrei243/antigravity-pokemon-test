@@ -28,16 +28,16 @@ internal static class SceneTextures
         _ = LeagueFace(LeagueArt.Stone.Slate); _ = LeagueFace(LeagueArt.Stone.Basalt); _ = LeagueFace(LeagueArt.Stone.Marble);
         _ = LeagueFace(LeagueArt.Stone.Sandstone); _ = RoomFace;
         _ = TimberFace; _ = CaveFace(CaveLook.Ruins); _ = CaveFace(CaveLook.Charred);
-        _ = LightPool; _ = LampGlow; _ = SoftGlow; _ = WindowLight; _ = CragFace; _ = CragThings; _ = HeightThings;
+        _ = LightPool; _ = LampGlow; _ = SoftGlow; _ = WindowLight; _ = CragFace; _ = CragHoldsIn(null); _ = CragThings; _ = HeightThings;
         // The kinds of cave (style guide, "Caves", "Kinds of cave"): a face and a sheet of what stands there to each
-        foreach (var kind in Enum.GetValues<CaveKind>()) { _ = CaveRock(kind); _ = CaveThings(kind); _ = CaveLedge(kind); }
+        foreach (var kind in Enum.GetValues<CaveKind>()) { _ = CaveRock(kind); _ = CaveHolds(kind); _ = CaveThings(kind); _ = CaveLedge(kind); }
         // Unova's seasons' plants (plan 22 · U3), and every region's own (Lands): small sheets, made once, so a chunk baked in any finds them
         var unova = Lands.OfRegion("Unova");
         foreach (var season in Enum.GetValues<Core.Season>()) Greens(SeasonPalette.For(season), unova);
         foreach (var land in Lands.All)
         {
             Greens(land.Green ?? SeasonPalette.Default, land);
-            _ = CragFaceIn(land); _ = CragThingsIn(land);
+            _ = CragFaceIn(land); _ = CragHoldsIn(land); _ = CragThingsIn(land);
         }
         static void Greens(SeasonPalette green, Land? land)
         {
@@ -189,6 +189,10 @@ internal static class SceneTextures
 
     /// <summary>The face of a kind of cave's walls: natural rock, but for the ruins' and the timber tower's (style guide, "Caves", "Kinds of cave").</summary>
     public static Texture2D CaveRock(CaveKind kind) => Get($"cave_rock_{kind}", () => kind == CaveKind.Ruin ? BuiltArt.Face(CaveLook.Ruins) : kind == CaveKind.Timber ? BuiltArt.TimberFace() : CaveArt.Face(kind), repeat: true);
+
+    /// <summary>A face climbed with Rock Climb, seen on its slope, in a cave's stone and in a land's (style guide, "Relief", "A face that is climbed").</summary>
+    public static Texture2D CaveHolds(CaveKind kind) => Get($"cave_holds_{kind}", () => NatureArt.ClimbHolds(CaveKinds.StoneOf(kind)), repeat: true);
+    public static Texture2D CragHoldsIn(Land? land) => Get(land == null ? "crag_holds" : "crag_holds_" + land.Key, () => Lands.Recut(land, NatureArt.ClimbHolds()), repeat: true);
 
     /// <summary>The face of a ledge in a kind of cave, in its own stone.</summary>
     public static Texture2D CaveLedge(CaveKind kind) => Get($"cave_ledge_{kind}", () => NatureArt.RockLedgeFace(CaveKinds.StoneOf(kind)), repeat: true);

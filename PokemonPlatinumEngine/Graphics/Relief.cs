@@ -79,14 +79,14 @@ internal static class Relief
         float h = Own(map, tx, ty, vx, vy);
         // The top of a cave's rock is level: it meets whatever stands a little higher (the wall of another floor, the
         // upper floor itself) by a step, never by a slope (style guide, "Caves": such a lip had a slanted top)
-        if (IsCaveRock(map, tx, ty)) return h;
+        if (IsCaveRock(map, tx, ty) || IsClimbed(map, tx, ty)) return h;
 
         Span<float> others = stackalloc float[3];
         int n = 0;
         for (int oy = vy - 1; oy <= vy; oy++)
             for (int ox = vx - 1; ox <= vx; ox++)
             {
-                if ((ox == tx && oy == ty) || !map.InBounds(ox, oy)) continue;
+                if ((ox == tx && oy == ty) || !map.InBounds(ox, oy) || IsClimbed(map, ox, oy)) continue;
                 others[n++] = Own(map, ox, oy, vx, vy);
             }
 
@@ -98,6 +98,9 @@ internal static class Relief
             if (others[i] > h && others[i] - h < WeldLimit) h = others[i];
         return h;
     }
+
+    // A face climbed with Rock Climb keeps its own even slope, and what lies beside it doesn't rise to meet it half way up
+    private static bool IsClimbed(Map map, int tx, int ty) => FieldMovement.IsRockFace(map.BehaviourAt(tx, ty));
 
     private static bool IsCaveRock(Map map, int tx, int ty) => map.GetGroundTile(tx, ty) == TileType.CaveWall && map.IsSolid(tx, ty);
 
