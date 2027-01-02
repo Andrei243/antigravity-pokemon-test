@@ -17,7 +17,7 @@ internal static partial class LandSolids
     private static Material lit, depth;
 
     /// <summary>How many shapes there are: three stones, a clod, a splinter of ice, a husk, a clod of snow and one of sand, and a blade of rock that stands in the ground.</summary>
-    public const int Shapes = 28;
+    public const int Shapes = 33;
 
     /// <summary>A stone out of a fire mountain, an apple as large as a boulder and a pin (plan 50 · IP7).</summary>
     public const int Lava = 19, Apple = 20, Pin = 21;
@@ -127,6 +127,7 @@ internal static partial class LandSolids
         // (a batch's own have places of their own, and nobody asks for those between)
         Array.Resize(ref shapes, Shapes);
         OfTheFifthBatch(shapes);
+        OfTheSixthBatch(shapes);
         shapes[Lava] = Stone(9, new Color(224, 84, 34, 255));
         shapes[Apple] = Fruit(new Color(206, 46, 40, 255), new Color(236, 150, 70, 255));
         shapes[Pin] = Stone(11, new Color(226, 244, 172, 255), 5.5f, 0.1f);
