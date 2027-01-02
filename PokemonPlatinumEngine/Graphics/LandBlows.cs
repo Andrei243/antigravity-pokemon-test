@@ -97,6 +97,9 @@ internal static class LandBlows
             PokemonType.Ice => (FxShape.Shard, FxBlend.Alpha, 0.12f),
             PokemonType.Dragon => (FxShape.Flame, FxBlend.Add, 0.22f),
             PokemonType.Flying => (FxShape.Feather, FxBlend.Alpha, 0.1f),
+            PokemonType.Poison => (FxShape.Bubble, FxBlend.Alpha, 0.15f),
+            PokemonType.Dark or PokemonType.Ghost => (FxShape.Wisp, FxBlend.Alpha, 0.2f),
+            PokemonType.Fairy => (FxShape.Star, FxBlend.Alpha, 0.13f),
             _ => (FxShape.Spark, FxBlend.Add, 0.12f)
         };
         var toward = BattleActor.Toward(act.Side);
@@ -147,7 +150,8 @@ internal static class LandBlows
             LandWhirl.Emit(act, time, places, fx);
             return;
         }
-        float share = BattleActor.Smooth(act.Start + 0.1f, act.Start + 0.4f, time) * (1f - BattleActor.Smooth(act.Blow + 0.45f, act.Blow + 0.95f, time));
+        // (one that takes its foe into a whirl as it gets there has none before, IP8)
+        float rises = act.Way == ActWay.Strike ? act.Blow - 0.3f : act.Start + 0.1f, share = BattleActor.Smooth(rises, rises + 0.3f, time) * (1f - BattleActor.Smooth(act.Blow + 0.45f, act.Blow + 0.95f, time));
         if (share <= 0.02f) return;
         var foe = act.Side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player;
         var from = places.Feet(act.Side, 0) + BattleActor.Toward(act.Side) * (places.Height(act.Side, 0) + 0.8f);
@@ -243,7 +247,7 @@ internal static class LandBlows
                     line[i] = Vector3.Lerp(root, to, u * reach) + across * (swing * bow * (1f - 0.6f * reach) + 0.35f * wave * MathF.Sin(u * 9f - t * 26f) * u)
                         + Vector3.UnitY * (0.35f * bow * (0.4f + wave) + 0.12f * wave * MathF.Sin(u * 11f - t * 22f));
                 }
-                float w = thick * 1.9f * MathF.Max(0.6f, MathF.Sqrt(tall));
+                float w = thick * 1.9f * MathF.Max(0.6f, MathF.Sqrt(tall)) * (act.Stage?.Size ?? 1f);
                 fx.Ribbon(line, w * 1.5f, Fx.Fade(main, 1f), FxBlend.Alpha, FxShape.Beam, depth: true);
                 fx.Ribbon(line, w * 0.6f, Fx.Fade(light, 0.95f), FxBlend.Alpha, FxShape.Beam, depth: true);
                 fx.Sprite(look == LashLook.Vine ? FxShape.Leaf : FxShape.Dot, line[^1], w * (look == LashLook.Vine ? 2.4f : 1.1f), light, FxBlend.Alpha, t * 12f, depth: true);

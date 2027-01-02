@@ -200,6 +200,7 @@ internal sealed partial class LandTouch
                 break;
         }
         PosedMore(act, home, toward, me);
+        PosedOfTheFourth(act, home, toward, me);
     }
 
     /// <summary>A move is played: everything the land will do about it, each at its moment.</summary>
@@ -314,7 +315,7 @@ internal sealed partial class LandTouch
                 if (stones) Lay(LandMarkKind.Crack, home + toward * 0.3f, 0.5f * me.Tall + 0.3f, 0.7f, act.Start + 0.45f);
                 // (one that lands several times throws one thing for each)
                 bool each = act.Blows > 1 && act.Thrown != Thrown.Nothing;
-                int count = each ? act.Blows : things > 0 ? things : act.Thrown switch { Thrown.Spikes => 9, Thrown.Stones => 8, Thrown.Snow => 14, Thrown.Clods => 5, Thrown.Ice => 7, Thrown.Seeds => 6, Thrown.Pins => 5, Thrown.Apple => 1, _ => 0 };
+                int count = each ? act.Blows : things > 0 ? things : act.Stage is { Rains: > 0 and var rains } ? rains : act.Thrown switch { Thrown.Spikes => 9, Thrown.Stones => 8, Thrown.Snow => 14, Thrown.Clods => 5, Thrown.Ice => 7, Thrown.Seeds => 6, Thrown.Pins => 5, Thrown.Apple => 1, _ => 0 };
                 bool falls = stones || act.Thrown == Thrown.Apple;
                 for (int i = 0; i < count; i++)
                 {
@@ -325,7 +326,7 @@ internal sealed partial class LandTouch
                     var hit = foeHome + new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * wide + (act.Lands ? default : across * (1.2f + foe.HalfWidth));
                     // The stones come down out of the air over the foe; what is thrown crosses from the hand to it
                     var from = falls && !each ? hit - toward * 2.4f + Vector3.UnitY * (6f + 1.5f * Rand(seed, i, 5)) : home + toward * me.Reach * 0.6f + Vector3.UnitY * me.Tall * 0.7f;
-                    Throw(act.Thrown switch { Thrown.Clods => 3, Thrown.Snow => 6, Thrown.Spikes => 8, Thrown.Ice => 4, Thrown.Seeds => 5, Thrown.Apple => LandSolids.Apple, Thrown.Pins => LandSolids.Pin, Thrown.Stones when act.Type == PokemonType.Fire => LandSolids.Lava, _ => i % 3 }, from, hit, new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * 0.5f + toward * 0.4f, when, falls && !each ? 0.5f : 0.38f, size, seed + 200 + i);
+                    Throw(act.Thrown switch { Thrown.Clods => 3, Thrown.Snow => 6, Thrown.Spikes => 8, Thrown.Ice => 4, Thrown.Seeds => 5, Thrown.Apple => LandSolids.Apple, Thrown.Pins => LandSolids.PinOf(act.Type), Thrown.Stones when act.Stage is { Burning: true } => LandSolids.Meteor, Thrown.Stones when act.Type == PokemonType.Fire => LandSolids.Lava, _ => i % 3 }, from, hit, new Vector3(MathF.Cos(a), 0f, MathF.Sin(a)) * 0.5f + toward * 0.4f, when, falls && !each ? 0.5f : 0.38f, size, seed + 200 + i);
                     Thud(hit, when, (snow ? 0.9f : 0.5f) * size + 0.15f, seed + 30 + i, snow ? 7 : 5, 0.9f, default, snow ? LandGround.Snow : null);
                     if (stones && !snow) Lay(LandMarkKind.Furrow, hit, 0.45f * size + 0.1f, a, when);
                 }
@@ -374,11 +375,12 @@ internal sealed partial class LandTouch
             }
 
             default:
-                if (act.Stage is { Blast: > 0f } torn) Blasted(act, home, torn.Blast * MathF.Min(1.5f, 0.6f + 0.4f * me.Tall));
+                if (act.Stage is { Blast: > 0f } torn) Blasted(act, torn.Vents ? foeHome : home, torn.Blast * MathF.Min(1.5f, 0.6f + 0.4f * me.Tall));
                 Thud(home, act.Blow, 0.6f * big, seed, 10, 0.7f);
                 Driven(act, foeHome, toward, across, me, foe, 0.6f);
                 break;
         }
+        ActedOfTheFourth(act, home, foeHome, toward, across, foe);
         // What fire, water and ice leave where they land
         if (act.Way is not ActWay.Call && act.Lands) Ground(act, foeHome, toward, across, length, foe);
     }
@@ -478,6 +480,7 @@ internal sealed partial class LandTouch
                 bool snow = thing.Shape == 6 && thing.Size > 0.28f;
                 if (snow) Powder(s.Seed, thing, time - s.Lands, fx);
                 if (!snow || time > s.Lands) things.Add(thing);
+                if (thing.Shape == LandSolids.Meteor) Burns(s.Seed, thing, Vector3.Normalize(s.From - s.Hit), time - s.Lands, fx);
             }
         bool Full() => fx.Quads.Count - before >= MostQuads;
         // (the newest first, so that a full picture loses what is going already)
@@ -644,7 +647,7 @@ internal sealed partial class LandTouch
         // (an apple as large as its foe would hide it for the rest of the battle: the ground takes it back before the next move)
         bool gone = s.Shape == LandSolids.Apple;
         if (gone && on > AppleLies + 0.6f) return null;
-        bool rolls = s.Shape is < 3 or LandSolids.Apple or LandSolids.Lava;
+        bool rolls = s.Shape is < 3 or LandSolids.Apple or LandSolids.Lava or LandSolids.Meteor;
         var lies = s.Hit + (rolls ? s.Roll + fall * 2.2f : s.Roll * 0.4f) * roll;
         if (ground(lies.X, lies.Z) == LandGround.Water)
             // Into the water, and gone

@@ -78,6 +78,9 @@ internal sealed partial class BattleActor
                 body.Feet = home + new Vector3(-toward.Z, 0f, toward.X) * (0.025f * me.Tall * low * MathF.Sin(t * 70f));
                 break;
             }
+            default:
+                PosesOfTheFourth(pose, me, home, t, ref body);
+                break;
         }
     }
 }
