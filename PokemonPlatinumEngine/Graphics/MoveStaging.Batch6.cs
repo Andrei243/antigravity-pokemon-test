@@ -80,7 +80,7 @@ internal static partial class MoveStaging
         Row(new() { Way = ActWay.Throw }, "Pollen Puff, Shadow Bone, Bouncy Bubble, Syrup Bomb");
         Row(new() { Way = ActWay.Throw, Wide = true }, "Astral Barrage, Infernal Parade");
         Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Stones, Things = 4, Size = 0.6f }, "Poltergeist");
-        Row(new() { Way = ActWay.Throw, Veils = true }, "Last Respects");
+        Row(new() { Way = ActWay.Throw, Veils = true, Wide = true }, "Last Respects");
         Row(new() { Way = ActWay.Throw, Ball = new(1.3f), Dome = 1.1f, Bare = true, Wide = true }, "Ki Burst");
         Row(new() { Way = ActWay.Throw, Thrown = Graphics.Thrown.Seeds, Roots = true }, "Sappy Seed");
         Row(new() { Way = ActWay.Throw, Flies = new(LandSolids.Arrow, 1, 1.5f) { Sticks = true }, Without = [FxShape.Arrow, FxShape.Beam] }, "Spirit Shackle");
