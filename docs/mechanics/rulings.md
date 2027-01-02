@@ -14983,6 +14983,19 @@ The user's word: in this part of the game the mouse is not to be shown, and the 
 - **How fast** is the options' Mouse camera speed (CONTROLS, 1 to 10, 5 unless chosen: 0.0016 radians a count of the mouse).
 - **Nothing of it is in the game's frame** (`GameEngine.ByTheWindow`, before the frame is recorded): the buttons go in as the presses they stand for and the pointer is left out, so the rules, a recording and a replay never know of the mouse there.
 
+## The little map (2027-01-02)
+
+The user's word, having played in Carpathia: the 3D regions want a minimap.
+- **The little map reads and changes nothing** (style guide, "Open world", "The little map"): it is the picture's alone, so nothing of it is saved, hashed or recorded but the press of the button that makes it large (the Pokétch's, which an open region has no other use for).
+- **It gives nothing away.** What is pinned is what one could see from there: people, wild Pokémon and balls on the ground within 70 m, doors that are open, and the buildings a town is known by. A hidden item, a door the story keeps shut, a roamer and a story's person not there yet are not on it. Only the nearest Pokémon Center is pointed at from beyond the disc, within 700 m, because being lost with a tired team is no fun.
+- **It shows the land and not the way**: what comes next is still the objective's line, in words.
+
+## A body's weight in the open regions (2027-01-02)
+
+The user's word the same day: far better animation for the horse and for people.
+- **The window eases the stick** (`StickEase`): in the open regions the game's own window eases the stick and the keys as a body gathers and loses speed, before the frame is kept. The rules still do at once what the stick says, so a recording plays back the same, and the bot, the fuzzer and every test steer as before. Nobody is slower than they were: the top speeds are what they were, and a press still moves the player in the same frame; a mount turns in an arc, wider the faster it goes, and is held in while it comes round.
+- **The gaits are the picture's too**: how fast a mount goes is `MountRules`', and its legs follow.
+
 ## A region with other than eight Badges (2026-12-22, the bug hunt's fifteenth pass)
 
 Platinum's tables count to eight Badges: the level a traded Pokémon obeys up to (`Obedience`), what the Marts' common

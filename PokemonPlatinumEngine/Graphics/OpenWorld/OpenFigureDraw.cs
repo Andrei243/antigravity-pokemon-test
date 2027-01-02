@@ -36,6 +36,18 @@ internal sealed class OpenFigureDraw
     // Each person's grown motion (plan 30 · FM6): its gait, yaw, lean and turns from how fast its feet moved over the ground
     private readonly Dictionary<string, GrownMotion> grownMotion = new();
 
+    // How each Pokémon on four jointed legs goes (style guide, "Open world", "Four legs"): its gait, its legs' length and its size in metres, the way it has come to face
+    private sealed class Going
+    {
+        public readonly GaitMotion Motion = new();
+        public float Leg, Scale, Yaw;
+    }
+
+    private readonly Dictionary<string, Going> gaits = new();
+
+    /// <summary>How near the eye a Pokémon goes by its gait: further off it is an impostor, or as good as one.</summary>
+    private const float GaitReach = 60f;
+
     // The frame's figures as they are drawn: each at its eased place
     private readonly List<OpenFigure> own = new();
     private Texture2D atlas;
@@ -109,11 +121,23 @@ internal sealed class OpenFigureDraw
             {
                 if (!grownMotion.TryGetValue(f.Key, out var gm)) grownMotion[f.Key] = gm = GrownMotion.For(rig, f.Yaw);
                 gm.Step(dt, Graphics.FieldRigChoice.VelocityOf(m.Last, f.Feet, dt, 1f), f.Yaw);
+                if (Ground is { } ground && Vector3.DistanceSquared(f.Feet, eye) < OpenFigures.OutlineReach * OpenFigures.OutlineReach) gm.StandOn(dt, OpenFooting.SlopeUnder(ground, f.Feet, gm.Yaw));
                 var (look, says) = Attends(list, n, gm.Yaw, time);
                 gm.Attend(dt, look, says);
             }
+            else if (f.Kind != OpenFigureKind.Person && Vector3.DistanceSquared(f.Feet, eye) < GaitReach * GaitReach && PokemonModels.TryGet(f.Look, out var model) && model.Imported?.Legs is { } legs)
+            {
+                float scale = PokemonScale(model, f);
+                if (!gaits.TryGetValue(f.Key, out var go)) gaits[f.Key] = go = new Going { Yaw = f.Yaw };
+                (go.Leg, go.Scale) = (legs.Reach * scale, scale);
+                float turn = Math.Clamp(GrownMotion.Wrap(f.Yaw - go.Yaw) * (1f - MathF.Exp(-9f * dt)), -5f * dt, 5f * dt);
+                go.Yaw = GrownMotion.Wrap(go.Yaw + turn);
+                var rise = go.Motion.Moving + speed > 0.01f || go.Motion.Slope == Vector2.Zero ? SlopeFor(f, go.Yaw, legs.Reach * scale) : go.Motion.Slope;
+                go.Motion.Step(dt, speed, dt > 0f ? turn / dt : 0f, go.Leg, rise);
+            }
             if (f.Exclaiming) Exclaiming++;
         }
+        foreach (var key in new List<string>(gaits.Keys)) if (!seen.Contains(key)) gaits.Remove(key);
         foreach (var key in new List<string>(motion.Keys)) if (!seen.Contains(key)) motion.Remove(key);
         foreach (var key in new List<string>(grownMotion.Keys)) if (!seen.Contains(key)) grownMotion.Remove(key);
 
@@ -145,6 +169,9 @@ internal sealed class OpenFigureDraw
         PokemonModels.Request(f.Look);
         return false;
     }
+
+    /// <summary>The land the figures stand on, whose slope the near ones' feet go by; null for a tool's scene without one.</summary>
+    public PokemonPlatinumEngine.OpenWorld.OpenGround? Ground { get; set; }
 
     /// <summary>Where the player stands, whom people near look at; null for a tool's scene without one.</summary>
     public Vector3? Player { get; set; }
@@ -217,6 +244,8 @@ internal sealed class OpenFigureDraw
         if (carried) person.Running = false;
         if (f.Kind == OpenFigureKind.Person && (!moving || carried)) Act(f, ref person, time);
         var pokemon = new PokePose { Time = (float)(time % 3600.0) + offset, Walk = m.Walk, Moving = moving ? 1f : 0f };
+        // (one with jointed legs by its own gait: style guide, "Open world", "Four legs")
+        if (gaits.TryGetValue(f.Key, out var gait)) pokemon.Gait = gait.Motion.Pose(gait.Leg, gait.Scale, pokemon.Time, SeedOf(f.Key));
         return (person, pokemon);
     }
 
@@ -251,6 +280,10 @@ internal sealed class OpenFigureDraw
         float side = MathF.Sin(beats * MathF.PI / 2f);
         return (side * DanceStep, MathF.Abs(MathF.Sin(beats * MathF.PI)) * DanceHop, side * DanceSwing);
     }
+
+    /// <summary>The ground's rise under a body on four feet, as far before and behind it as its legs are long.</summary>
+    private Vector2 SlopeFor(OpenFigure f, float yaw, float reach) =>
+        Ground is { } ground ? OpenFooting.SlopeUnder(ground, f.Feet, yaw, Math.Clamp(reach, 0.15f, 0.8f), Math.Clamp(reach * 0.5f, 0.1f, 0.4f)) : Vector2.Zero;
 
     private static Matrix4x4 RootOf(OpenFigure f) => Matrix4x4.CreateRotationY(f.Yaw) * Matrix4x4.CreateTranslation(f.Feet);
 
@@ -321,7 +354,7 @@ internal sealed class OpenFigureDraw
                 if (!PokemonModels.TryGet(f.Look, out var model)) continue;
                 if (view is { } v && !Sees(v, f, model)) { off++; continue; }
                 var (_, pokemon) = PoseOf(f, time);
-                var root = Matrix4x4.CreateScale(PokemonScale(model, f)) * RootOf(f);
+                var root = Matrix4x4.CreateScale(PokemonScale(model, f)) * RootOf(gaits.TryGetValue(f.Key, out var going) ? f with { Yaw = going.Yaw } : f);
                 PokemonRenderer.Draw(context, model, pokemon, root, pass);
             }
             drawn++;

@@ -225,7 +225,7 @@ public partial class GameEngine
     /// <summary>The raid's corner (its count and its clock), over the open field while one is under way.</summary>
     private void DrawStarRaidCorner()
     {
-        if (flow.Open != null && starRaid is { } raid) ModernUi.StarRaidCount(VirtualWidth, raid.Felled, StarRaid.Goal, raid.SecondsLeft);
+        if (flow.Open != null && starRaid is { } raid) ModernUi.StarRaidCount(CornerWidth, raid.Felled, StarRaid.Goal, raid.SecondsLeft);
     }
 
     /// <summary>No raid and no Let's Go under way: a new game, a loaded one, the player put down in an open map.</summary>

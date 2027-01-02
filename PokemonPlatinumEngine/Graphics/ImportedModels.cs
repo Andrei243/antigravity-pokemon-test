@@ -83,6 +83,9 @@ internal sealed class ImportedRig
     internal Matrix4x4[] Over = Array.Empty<Matrix4x4>();
     internal int[] NamedOf = Array.Empty<int>();
 
+    /// <summary>The joints of a model on four legs (<see cref="LegRig"/>), or null for any other.</summary>
+    public LegRig? Legs;
+
     public bool Has(ClipRole role) => Clips.ContainsKey(role);
 }
 
@@ -245,7 +248,7 @@ internal static class ModelOverrides
 /// and played with the file's own clips where their names say what they are for, with the body plan's motion for
 /// the rest. Everything but <see cref="Upload"/> runs without GPU calls.
 /// </summary>
-internal static class ImportedModels
+internal static partial class ImportedModels
 {
     /// <summary>Raise when the conversion changes, so menu sprites baked from imported models are baked again.</summary>
     public const int Version = 2;
@@ -302,6 +305,7 @@ internal static class ImportedModels
         rig.Normalize = yaw * Matrix4x4.CreateScale(scale) * Matrix4x4.CreateTranslation(-(min.X + max.X) / 2f * scale, -min.Y * scale, -(min.Z + max.Z) / 2f * scale);
         Matrix4x4.Invert(rig.Normalize, out rig.Denormalize);
 
+        rig.Legs = JointLegs(asset, gathered, rig, rest);
         BuildParts(asset, gathered, rig, yaw);
         Measure(m, gathered, rig);
 
@@ -772,6 +776,11 @@ internal static class ImportedModels
     public static void Animate(PokeModel m, PokePose pose)
     {
         var rig = m.Imported!;
+        if (pose.Gait is { } gait && rig.Legs is { } legs)
+        {
+            legs.Pose(gait, m.Skin);
+            return;
+        }
         var own = pose;
         if (rig.Has(ClipRole.Faint)) own.Faint = 0f;
         if (rig.Has(ClipRole.Hit)) own.Hurt = 0f;

@@ -3962,6 +3962,8 @@ public partial class GameEngine
                 DrawWalkMark();
                 DrawPoisonFlash();
                 DrawTrap();
+                // The open regions' little map in the corner, under a script's dark and everything that is said (style guide, "The little map")
+                DrawTheMiniMap();
                 // A script's black screen covers the field and leaves the text over it
                 DrawScriptFade();
                 // ... and so do a scene's cinema bars (plan 09 · L4)
@@ -3969,9 +3971,9 @@ public partial class GameEngine
                 DrawCutIn();
                 // The Pokétch shows over the field while nothing else is on the screen
                 if (shown == GameState.Overworld && !flow.StartMenu.IsActive && !ScriptRunning) flow.PoketchView.Draw(VirtualWidth, VirtualHeight, flow.Poketch, PoketchNow());
-                if (flow.Safari.Active) ModernUi.SafariCount(VirtualWidth, flow.Safari.Balls, flow.Safari.Steps, flow.Safari.Endless);
+                if (flow.Safari.Active) ModernUi.SafariCount(CornerWidth, flow.Safari.Balls, flow.Safari.Steps, flow.Safari.Endless);
                 // ...or, where neither game is on, the catch streak and the chain of hooks (plan 38 · EX3)
-                else if (!InBugContest && StreakShown is var (streakSpecies, streak, hooks)) ModernUi.StreakCount(VirtualWidth, streakSpecies, streak, hooks);
+                else if (!InBugContest && StreakShown is var (streakSpecies, streak, hooks)) ModernUi.StreakCount(CornerWidth, streakSpecies, streak, hooks);
                 // The candle in hand in Cetatea Corbului's halls (plan 46 · CP25)
                 DrawTheCandle();
                 // A raid on a Team Star base's gate: its count and its clock (plan 34 · PD5)
@@ -4418,6 +4420,7 @@ public partial class GameEngine
         band.End();
         albumBusts.End();
         openRenderer?.Unload();
+        miniMap?.Unload();
         renderContext.Unload();
         RegionMapPictures.Unload();
         Gpu.Unload(virtualScreen);

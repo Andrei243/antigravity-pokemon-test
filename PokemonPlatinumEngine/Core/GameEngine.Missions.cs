@@ -47,7 +47,7 @@ public partial class GameEngine
     private void DrawMissionCorner()
     {
         if (flow.Missions.Running is not { } m || !string.Equals(m.Region, Here.Id, System.StringComparison.OrdinalIgnoreCase)) return;
-        ModernUi.MissionCorner(VirtualWidth, m, flow.Missions.SecondsLeft);
+        ModernUi.MissionCorner(CornerWidth, m, flow.Missions.SecondsLeft);
     }
 
     /// <summary>The board's screen, opened by a script's <c>missions open</c>; the script hears the pennants it paid out.</summary>

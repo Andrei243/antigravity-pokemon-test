@@ -319,7 +319,8 @@ public sealed class OrbitCamera
     /// numbers eased toward the stance's (<paramref name="speed"/> over the ground, metres a second, for a sprint's).
     /// Back on foot with the share at nought, the numbers are the trot's again for the next ride.
     /// </summary>
-    public void Ride(bool mounted, OpenStance stance, double speed, double seconds)
+    /// <param name="size">How large the mount is beside Koraidon: a pony is ridden nearer to the eye, and its gallop from lower behind it.</param>
+    public void Ride(bool mounted, OpenStance stance, double speed, double seconds, double size = 1)
     {
         if (seconds <= 0) return;
         rideShare = Math.Clamp(rideShare + (mounted ? 1 : -1) * seconds / RideSeconds, 0, 1);
@@ -334,6 +335,7 @@ public sealed class OrbitCamera
             OpenStance.Gliding => (GlideAbove, GlideArm, GlidePitchDegrees, GlideLens, 0.0),
             OpenStance.Climbing => (ClimbAbove, ClimbArm, ClimbPitchDegrees, LensDegrees, 0.0),
             OpenStance.Swimming => (SwimAbove, SwimArm, RidePitchDegrees, LensDegrees, 0.0),
+            _ when size < 1 => (RideAbove * (size + 0.06), (RideArm + SprintArm * sprint) * size, RidePitchDegrees - 3 - 4 * sprint, LensDegrees + (SprintLens + 6) * sprint, SprintLead * sprint),
             _ => (RideAbove, RideArm + SprintArm * sprint, RidePitchDegrees, LensDegrees + SprintLens * sprint, SprintLead * sprint)
         };
         double k = 1 - Math.Pow(0.5, seconds / RideHalfLife);

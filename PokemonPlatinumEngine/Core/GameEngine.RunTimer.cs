@@ -103,7 +103,7 @@ public partial class GameEngine
             return;
         var finish = timer.Finish;
         var last = timer.Last(Settings.RunTimer);
-        ModernUi.RunTimerCorner(VirtualWidth, ACountStandsTopRight ? ModernUi.TimerCornerLow : ModernUi.TimerCornerTop,
+        ModernUi.RunTimerCorner(CornerWidth, ACountStandsTopRight ? ModernUi.TimerCornerLow : ModernUi.TimerCornerTop,
             RunTimer.Format(finish?.RealSeconds ?? timer.RealSeconds), RunTimer.Format(finish?.GameSeconds ?? timer.GameSeconds, tenths: false),
             last is { } l ? (l.Point.Shown, RunTimer.Format(l.Split.RealSeconds, tenths: false)) : null, finish != null);
     }

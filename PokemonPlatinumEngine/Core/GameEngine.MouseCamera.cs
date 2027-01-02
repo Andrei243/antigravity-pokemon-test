@@ -65,6 +65,35 @@ public partial class GameEngine
         TurnTheLandCameraByHand(frame);
         if (turns && SteersByTheCamera && InputManager.ReadRightStick() is var stick && stick != Vector2.Zero)
             openCamera.Look(stick.X * StickTurn * frame.Dt, stick.Y * StickTip * frame.Dt);
-        return CameraSteering.Turn(frame, OpenStickYaw);
+        frame = CameraSteering.Turn(frame, OpenStickYaw);
+        return frame with { Actions = EaseTheStick(frame.Actions, frame.Dt) };
+    }
+
+    private readonly StickEase stickEase = new();
+
+    /// <summary>
+    /// The stick eased as a body's weight would have it (<see cref="StickEase"/>; rulings, "A body's weight in the open
+    /// regions"): while the player is out on their feet, a mount or a bike in an open map and the field is theirs; a Leader's
+    /// trial, a climb, a swim, a glide and a fall have paces and ways of their own, and are left as they are.
+    /// </summary>
+    internal ActionFrame EaseTheStick(ActionFrame frame, float dt)
+    {
+        if (flow.Open is not { } open || flow.State != GameState.Overworld || ScriptRunning || flow.StartMenu.IsActive || flow.Fishing != null || CarriedByTheTrial
+            || open.Player.Body is not { Stance: OpenWorld.OpenStance.Standing } body)
+        {
+            stickEase.Reset();
+            return frame;
+        }
+        bool dashes = (open.Player.RideGrants & OpenWorld.MovementGrants.Dash) != 0;
+        var (pace, runPace) = body.Mounted ? (OpenWorld.OpenBody.TrotSpeed, dashes ? OpenWorld.OpenBody.SprintSpeed : OpenWorld.OpenBody.TrotSpeed)
+            : body.Cycling ? (OpenWorld.OpenBody.BikeSpeed, OpenWorld.OpenBody.BikeBoostSpeed)
+            : (OpenWorld.OpenBody.WalkSpeed, OpenWorld.OpenBody.RunSpeed);
+        return stickEase.Next(frame, dt, new StickBody(body.Mounted || body.Cycling, pace, runPace, OpenWorld.OpenYaw.Radians(body.Yaw)));
+    }
+
+    internal sealed partial class Driver
+    {
+        /// <summary>A stick eased as the game's own window eases it (<see cref="GameEngine.EaseTheStick"/>): a tool that shows how a body moves as a player sees it.</summary>
+        public ActionFrame EaseTheStick(ActionFrame frame, float dt) => game.EaseTheStick(frame, dt);
     }
 }

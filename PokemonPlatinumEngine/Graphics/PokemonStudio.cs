@@ -30,7 +30,7 @@ internal static class PokemonStudio
     /// <paramref name="zoom"/> times the model's largest dimension, centred at <paramref name="lookY"/> of its height.
     /// </summary>
     public static Image Strip(RenderContext context, string species, string clip, float[] times, float[] yaws, int w, int h,
-        float zoom = 1.5f, float lookY = 0.5f, bool blink = false)
+        float zoom = 1.5f, float lookY = 0.5f, bool blink = false, Func<int, GaitPose>? gait = null)
     {
         context.EnsureLoaded();
         var model = Model(species);
@@ -55,6 +55,8 @@ internal static class PokemonStudio
             float pitch = 10f * MathF.PI / 180f;
             var camera = new Camera3D(look + new Vector3(0, MathF.Sin(pitch), MathF.Cos(pitch)) * 8f, look, Vector3.UnitY, zoom * span, CameraProjection.Orthographic);
             var pose = PoseOf(clip, times[Math.Min(i, times.Length - 1)], blink);
+            // (a model on jointed legs by its gaits)
+            if (gait != null) pose.Gait = gait(i);
             // A dodge's step aside is the battle's, along the way it goes there (to the model's right, here)
             var root = Matrix4x4.CreateRotationY(yaws[Math.Min(i, yaws.Length - 1)])
                 * Matrix4x4.CreateTranslation(PokemonAnimation.DodgeAside(model, pose.Dodge) * model.Height, 0f, 0f);

@@ -14,7 +14,9 @@ namespace PokemonPlatinumEngine.Graphics.OpenWorld;
 internal readonly record struct MountSeat(Vector3 Rest, float HalfWidth, int Bone);
 
 /// <summary>What the field tells the mount's rig each frame (plan 30 · FM13): who rides, what the body does, where its feet are drawn.</summary>
-internal readonly record struct MountInput(bool Mounted, int Mount, OpenStance Stance, Vector3 Feet, float Yaw, (float X, float Z) Cling, double Time);
+/// <param name="Slope">The ground's rise under it, to its left and ahead (<see cref="OpenFooting.SlopeUnder"/>).</param>
+/// <param name="Leg">The length of its legs in metres where its model has jointed ones (<see cref="LegRig"/>), which then go by a gait; nought for one that plays its clips.</param>
+internal readonly record struct MountInput(bool Mounted, int Mount, OpenStance Stance, Vector3 Feet, float Yaw, (float X, float Z) Cling, double Time, Vector2 Slope = default, float Leg = 0f);
 
 /// <summary>
 /// A frame of the mount (plan 30 · FM13): the form shown, how it is turned (no scale), where its root stands and at what
@@ -74,6 +76,10 @@ internal sealed class MountRig
     private float changeAge = float.PositiveInfinity, onAge = float.PositiveInfinity, offAge = float.PositiveInfinity;
     private float walk, moving;
     private Vector3? lastFeet;
+    private float? faced;
+
+    /// <summary>How a mount with jointed legs goes: its gait, its stride, its lean (style guide, "Open world", "Four legs").</summary>
+    public readonly GaitMotion Going = new();
     private MountFrame? last;
 
     /// <summary>The form the rig wants now (after a change it shows), or null.</summary>
@@ -91,6 +97,8 @@ internal sealed class MountRig
         changeAge = onAge = offAge = float.PositiveInfinity;
         walk = moving = 0f;
         lastFeet = null;
+        faced = null;
+        Going.Reset();
     }
 
     /// <summary>The frame of the mount and its rider, or null where nothing of the mount is drawn (on foot, and once a dismount is over).</summary>
@@ -108,6 +116,8 @@ internal sealed class MountRig
             walk = 0f;
             moving = 0f;
             lastFeet = null;
+            faced = null;
+            Going.Reset();
         }
         if (!input.Mounted && wasMounted)
             offAge = last != null ? 0f : float.PositiveInfinity;
@@ -125,6 +135,24 @@ internal sealed class MountRig
             if (metres < 3f) speed = metres / dt;
         }
         lastFeet = input.Feet;
+
+        // On jointed legs it turns as a body with four feet does, never at once, and goes by its gait
+        bool stands = input.Leg > 0f && input.Stance == OpenStance.Standing;
+        var at = input;
+        if (stands)
+        {
+            float was = faced ?? input.Yaw;
+            float turn = GrownMotion.Wrap(input.Yaw - was) * (1f - MathF.Exp(-13f * dt));
+            turn = Math.Clamp(turn, -6.5f * dt, 6.5f * dt);
+            faced = GrownMotion.Wrap(was + turn);
+            Going.Step(dt, speed, dt > 0f ? turn / dt : 0f, input.Leg, input.Slope);
+            at = input with { Yaw = faced.Value };
+        }
+        else
+        {
+            faced = null;
+            Going.Reset();
+        }
 
         // The form wanted, and a change toward it
         bool ridden = onAge >= RiddenAfter;
@@ -144,6 +172,13 @@ internal sealed class MountRig
         float want = !still && speed > 0.3f ? 1f : 0f;
         moving += (want - moving) * Math.Min(1f, dt * 6f);
         var pose = new PokePose { Time = (float)(input.Time % 3600.0), Walk = walk, Moving = moving };
+        if (stands)
+        {
+            pose.Gait = Going.Pose(input.Leg, MetresPerUnit(mount), pose.Time, 0.31f);
+            pose.Walk = Going.Phase;
+            pose.Moving = Going.Moving;
+            pose.Blink = IdleActs.Blinks(0.31f, input.Time) ? 1f : 0f;
+        }
 
         // Its size and its flash: out of its ball, and through a change of form
         float scale = MetresPerUnit(mount), flash = 0f;
@@ -160,7 +195,7 @@ internal sealed class MountRig
             flash = MathF.Max(flash, ChangeFlash * tri);
         }
 
-        var (turn, origin) = Stand(input);
+        var (turned, origin) = Stand(at);
         float run = Math.Clamp((speed - CrouchFrom) / (DashOver - CrouchFrom), 0f, 1f);
         var stance = input.Stance switch
         {
@@ -171,9 +206,9 @@ internal sealed class MountRig
         };
         // The rider's hop on: from beside the mount to the seat
         float seated = onAge < HopFrom ? 0f : onAge < OnSeconds ? Smooth((onAge - HopFrom) / (OnSeconds - HopFrom)) : 1f;
-        var right = Vector3.TransformNormal(Vector3.UnitX, turn);
+        var right = Vector3.TransformNormal(Vector3.UnitX, turned);
         var ground = input.Feet - new Vector3(right.X, 0f, right.Z) * Beside;
-        var frame = new MountFrame(shown, turn, origin, scale, pose, flash, input.Stance == OpenStance.Swimming, seated, ground, stance, run);
+        var frame = new MountFrame(shown, turned, origin, scale, pose, flash, input.Stance == OpenStance.Swimming, seated, ground, stance, run);
         last = frame;
 
         onAge += dt;
@@ -253,7 +288,7 @@ internal static class MountLooks
         ["Miraidon-Aquatic-Mode"] = -0.03f,
         ["Miraidon-Glide-Mode"] = -0.03f,
         // (plan 46 · CP21) Carpathia's pony, sat just behind its withers
-        ["Hutulmare"] = -0.04f,
+        ["Hutulmare"] = 0.02f,
     };
 
     /// <summary>A form whose back has something over it that is the body's own (Miraidon's sail on its mast) is sat under it: nothing over this height (model units) is the seat.</summary>
@@ -262,8 +297,25 @@ internal static class MountLooks
         ["Miraidon-Glide-Mode"] = 0.56f,
     };
 
+    /// <summary>Where the bit sits in the mouth of a mount that is ridden with reins, on its left side, in the straightened model.</summary>
+    public static readonly IReadOnlyDictionary<string, Vector3> Bits = new Dictionary<string, Vector3>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Hutulmare"] = new(0.052f, 0.715f, 0.515f),
+    };
+
+    /// <summary>Where the bit is in the world, left and right, once the model is posed.</summary>
+    public static (Vector3 Left, Vector3 Right)? BitOf(PokeModel model, in MountFrame frame)
+    {
+        if (!Bits.TryGetValue(model.Species, out var bit) || model.Imported?.Legs is not { } legs || frame.Pose.Gait == null) return null;
+        var root = Place(frame, SeatOf(model));
+        return (Vector3.Transform(Vector3.Transform(bit, legs.HeadPosed), root), Vector3.Transform(Vector3.Transform(bit with { X = -bit.X }, legs.HeadPosed), root));
+    }
+
     /// <summary>How far the seat's column reaches either side of the middle line and of the seat line, in model units.</summary>
     public const float SeatColumn = 0.035f, SeatAlong = 0.03f;
+
+    /// <summary>The widest half a file's mount is sat across, in model units: what stands out further is its load.</summary>
+    public const float MostHalf = 0.20f;
 
     /// <summary>How far under the seat a swimming form's water line is, in model units: the rider's knees clear of the water.</summary>
     public const float FloatUnder = 0.13f;
@@ -283,6 +335,9 @@ internal static class MountLooks
     {
         int body = Math.Max(0, model.Find(PokeRole.Body));
         var mesh = model.Mesh;
+        // (a file's model is measured as one piece, with no word of which bone has what: all of it counts, but what it carries
+        // at its sides, and the seat goes with the bone its body is)
+        bool file = model.Imported != null;
         float top = float.NegativeInfinity;
         // On the body's own surface first (a wing, a tail or a plume over the back is no seat), anything at all after
         foreach (float least in new[] { 0.5f, 0f })
@@ -301,10 +356,11 @@ internal static class MountLooks
         for (int v = 0; v < mesh.VertexCount; v++)
         {
             var p = mesh.Positions[v];
-            if (MathF.Abs(p.Z - line) > SeatAlong * 2f || p.Y > top || p.Y < top - 0.14f || mesh.WeightOf(v, body) < 0.5f) continue;
+            if (MathF.Abs(p.Z - line) > SeatAlong * 2f || p.Y > top || p.Y < top - 0.14f || !file && mesh.WeightOf(v, body) < 0.5f) continue;
+            if (file && MathF.Abs(p.X) > MostHalf) continue;
             half = MathF.Max(half, MathF.Abs(p.X));
         }
-        return new MountSeat(new Vector3(0f, top, line), half, body);
+        return new MountSeat(new Vector3(0f, top, line), half, model.Imported?.Legs is { } legs ? legs.BodyBone : body);
     }
 
     /// <summary>The mount's root as drawn: a swimming form dropped so its water line is the water's surface.</summary>
@@ -331,7 +387,13 @@ internal static class MountLooks
         if (frame.Stance == RideStance.Climb && frame.Seated >= 1f)
             return Matrix4x4.CreateTranslation(0f, -saddle, 0f) * Matrix4x4.CreateRotationX(GrownAnimation.ClimbLean) * turn
                 * Matrix4x4.CreateTranslation(atSeat + frame.Up * saddle);
-        if (frame.Seated >= 1f) return turn * Matrix4x4.CreateTranslation(atSeat);
+        if (frame.Seated >= 1f)
+        {
+            // Leaning into a turn with the mount, about the seat
+            if (frame.Pose.Gait is { Lean: not 0f } gait)
+                return Matrix4x4.CreateTranslation(0f, -saddle, 0f) * Matrix4x4.CreateRotationZ(-1.15f * gait.Lean) * turn * Matrix4x4.CreateTranslation(atSeat + frame.Up * saddle);
+            return turn * Matrix4x4.CreateTranslation(atSeat);
+        }
         // A hop: the yaw kept, the place over an arc from the ground to the seat
         float t = frame.Seated;
         var at = Vector3.Lerp(frame.Ground, atSeat, t) + new Vector3(0f, MountRig.HopRise * MathF.Sin(t * MathF.PI), 0f);

@@ -31,6 +31,7 @@ public partial class GameEngine
     // The player's grown body's motion (plan 30 · FM6): its gait, yaw, lean and turns from how fast the drawn feet moved
     private GrownMotion? openMotion;
     private Vector3 openMotionFeet;
+    private float openStoodFor;
 
     /// <summary>The open renderer, made the first time an open map is drawn (it needs the window).</summary>
     private OpenRenderer OpenRendererNow => openRenderer ??= new OpenRenderer(renderContext);
@@ -98,7 +99,7 @@ public partial class GameEngine
         }
         openLastFeet = feet;
         // Over the mount while it is ridden (plan 30 · FM13): nothing of it reaches the camera on foot
-        openCamera.Ride(open.Player.Body.Mounted || CarriedByTheTrial, open.Player.Body.Stance, speed, dt);
+        openCamera.Ride(open.Player.Body.Mounted || CarriedByTheTrial, open.Player.Body.Stance, speed, dt, open.Player.Body.Mounted && MountHere() == MountRules.Hutulmare ? 0.72 : 1);
         openCamera.Advance(dt, open.Player.Yaw, speed);
         if (openScriptWasRunning && !ScriptRunning) openCamera.Home();
         openScriptWasRunning = ScriptRunning;
@@ -177,13 +178,26 @@ public partial class GameEngine
             float dt = openViewSettled ? openFrameSeconds : 0f;
             openMotion.Step(dt, FieldRigChoice.VelocityOf(openMotionFeet, drawn, dt, 1f), yaw);
             openMotionFeet = drawn;
+            bool stands = body.Stance == OpenStance.Standing && !body.Mounted && !body.Cycling;
+            openMotion.StandOn(dt, stands ? OpenFooting.SlopeUnder(ground, drawn, openMotion.Yaw) : System.Numerics.Vector2.Zero);
+            // Standing about a while, the player is as alive as anybody in the street: they blink, look round, shift their weight
+            openStoodFor = stands && openMotion.WalkBlend < 0.05f && flow.State == GameState.Overworld && !ScriptRunning && flow.Fishing == null ? openStoodFor + dt : 0f;
+            openMotion.Attend(dt, openStoodFor > 2.5f ? IdleActs.Glance(0.37f, FrameClock.Now) : System.Numerics.Vector2.Zero, false);
+            pose.Blink = IdleActs.Blinks(0.37f, FrameClock.Now);
+            if (openStoodFor > 6f)
+            {
+                (pose.Idle, pose.IdleShare) = IdleActs.At(0.37f, FrameClock.Now);
+                pose.IdleShare *= Math.Clamp((openStoodFor - 6f) / 0.8f, 0f, 1f);
+            }
             openMotion.Fill(ref pose);
             yaw = openMotion.Yaw;
         }
         // Who and what stands there beside the player, and whom the grass parts round (plan 32 · OW9)
         var figures = GatherOpenFigures(open);
         // The mount and the rider on it (plan 30 · FM13): nothing of it on foot once a dismount is over
+        openTrail.Reins.Clear();
         var (mount, riderRoot) = OpenMountNow(open, drawn, yaw, ref pose);
+        TheFeetComeDown(open, drawn, yaw, pose, mount);
         // The Rotom Bike and its rider (style guide, "The Rotom Bike"): nothing on foot
         OpenBikeDraw? bike = null;
         if (body.Cycling && mount == null) (bike, riderRoot) = OpenBikeNow(open, drawn, yaw, ref pose, riderRoot);
@@ -208,7 +222,7 @@ public partial class GameEngine
         return OpenSceneShown = new OpenScene(open.Map, V(feet), yaw, pose, look,
             V(eye), V(target), OpenPictureHour, OpenWeatherHere(open), (float)openUnderRock.Share, FrameClock.Now,
             body.Stance == OpenStance.Swimming && buoysSeen == null, (float)openCamera.RideLens(OrbitCamera.LensFor(world.Camera.Lens)), figures, OpenWalkersOf(open, figures),
-            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike, OpenEffectsNow(), OpenBiteAge, OpenThingsNow());
+            mount, riderRoot, OpenBeamsNow(open), openMood.Mood, (float)openMood.Share, SeasonOnOpen(open.Map), bike, OpenEffectsNow(), OpenBiteAge, OpenThingsNow(), openTrail);
     }
 
     private readonly List<Graphics.SceneQuad> openEffects = new();
@@ -322,7 +336,15 @@ public partial class GameEngine
         int which = MountHere();
         var cling = body.Cling;
         float dt = openViewSettled ? openFrameSeconds : 0f;
-        var frame = openMount.Step(dt, new MountInput(body.Mounted, which, body.Stance, feet, yaw, ((float)cling.X, (float)cling.Z), FrameClock.Now));
+        // (a mount whose model has jointed legs goes by its gaits, over the slope under it)
+        float leg = 0f;
+        var slope = Vector2.Zero;
+        if (body.Mounted && !IsHeadless && openMount.Target is { } shown && PokemonModels.TryGet(shown, out var ridden) && ridden.Imported?.Legs is { } legs)
+        {
+            leg = legs.Reach * MountRig.MetresPerUnit(which);
+            if (body.Grounded) slope = OpenFooting.SlopeUnder(open.Map.Ground, feet, yaw, 0.55f, 0.28f);
+        }
+        var frame = openMount.Step(dt, new MountInput(body.Mounted, which, body.Stance, feet, yaw, ((float)cling.X, (float)cling.Z), FrameClock.Now, slope, leg));
         if (frame is not { } f) return (null, null);
         if (IsHeadless) return (null, null);
         AskForTheRideForms(which);
@@ -344,12 +366,93 @@ public partial class GameEngine
             // (the walk's own fields stand as the motion filled them: the rock of the ride is the mount's stride)
             pose.Walk = f.Pose.Walk;
             pose.WalkBlend = f.Pose.Moving;
+            pose.RideGait = f.Pose.Gait?.Gait;
         }
         float saddle = rig != null ? GrownAnimation.SaddleOf(rig.Skeleton) * rigScale : 0.8f;
         var riderRoot = MountLooks.RiderRoot(model, f, saddle);
+        ReinsInHand(rig, model, f, pose, riderRoot);
         var seat = MountLooks.SeatOf(model);
         openMountTold = $"{f.Form}: size {f.Scale:0.000} m a unit, flash {f.Flash:0.00}, the rider {(f.Seated >= 1f ? "seated" : $"{f.Seated:0.00} of the way to the seat")}, {f.Stance} (crouch {f.RunBlend:0.00}), seat {seat.Rest.Y * f.Scale:0.00} m up on its line {seat.Rest.Z:0.000}, half width {seat.HalfWidth * f.Scale:0.00} m, astride {pose.Astride:0.000}";
         return (new OpenMountDraw(model, MountLooks.Place(f, seat), f.Pose, f.Flash), riderRoot);
+    }
+
+    // ------------------------------------------------------------------ under the feet (2027-01-02)
+
+    private readonly OpenTrail openTrail = new();
+    private OpenMap? openTrailOn;
+    private float openTrailPhase;
+    private bool openTrailRode;
+
+    /// <summary>The reins from the mount's bit to the rider's hands, as both are posed this frame.</summary>
+    private void ReinsInHand(CharacterRig? rig, PokeModel model, in MountFrame frame, CharacterPose pose, Matrix4x4 riderRoot)
+    {
+        if (rig == null || frame.Seated < 1f || MountLooks.BitOf(model, frame) is not { } bit) return;
+        rig.Animate(pose);
+        Vector3 Hand(int bone) => Vector3.Transform(Vector3.Transform(rig.Skeleton[bone].Joint - new Vector3(0f, 0.03f, 0f), rig.Skin[bone]) * rig.Scale, riderRoot);
+        float slack = 0.05f - 0.03f * Math.Clamp(frame.Pose.Gait?.Gait ?? 0f, 0f, 3f) / 3f;
+        var left = Vector3.Normalize(Vector3.TransformNormal(Vector3.UnitX, frame.Turn)) * (0.11f * frame.Scale);
+        OpenTrail.Rein(bit.Left, Hand(HumanBones.HandL), slack, left, openTrail.Reins);
+        OpenTrail.Rein(bit.Right, Hand(HumanBones.HandR), slack, -left, openTrail.Reins);
+    }
+
+    /// <summary>
+    /// The feet that came down this frame, the player's own or their mount's (style guide, "Open world", "Under the feet"):
+    /// each raises what it stands on, leaves its print where the ground takes one and is heard. Only out in the field, at the
+    /// frame's own pace.
+    /// </summary>
+    private void TheFeetComeDown(OpenField open, Vector3 feet, float yaw, in CharacterPose pose, OpenMountDraw? mount)
+    {
+        if (openTrailOn != open.Map)
+        {
+            openTrail.Clear();
+            openTrailOn = open.Map;
+        }
+        var body = open.Player.Body;
+        bool rides = mount?.Pose.Gait != null, walks = openMotion != null && !body.Mounted && !body.Cycling;
+        if (body.Stance != OpenStance.Standing || !(rides || walks) || flow.State is not (GameState.Overworld or GameState.Dialogue)) return;
+        float phase = rides ? openMount.Going.Phase : openMotion!.Cycle, was = openTrailPhase;
+        openTrailPhase = phase;
+        // (just got on or off: the two strides have nothing to do with one another)
+        if (openTrailRode != rides) { openTrailRode = rides; return; }
+        float went = phase - was;
+        went -= MathF.Floor(went);
+        float going = rides ? openMount.Going.Moving : openMotion!.WalkBlend;
+        if (went <= 0f || went > 0.45f || going < 0.35f) return;
+        bool Passed(float at)
+        {
+            float since = phase - at;
+            return since - MathF.Floor(since) < went;
+        }
+        float speed = rides ? openMount.Going.Speed : openMotion!.Speed;
+        void Down(float left, float ahead, float hard, bool hoof, float gain)
+        {
+            (float sin, float cos) = MathF.SinCos(yaw);
+            var at = feet + new Vector3(cos * left + sin * ahead, 0f, -sin * left + cos * ahead);
+            if (OpenFooting.HeightAt(open.Map.Ground, at.X, at.Z, feet.Y, MathF.Abs(ahead) + 0.2f) is { } y) at.Y = y;
+            var water = open.Map.Ground.WaterAt(at.X, at.Z);
+            bool shallows = water is { } surface && surface > at.Y + 0.03;
+            if (shallows) at.Y = (float)water!.Value;
+            var cover = open.Map.Ground.CoverUnder(at.X, at.Z, at.Y + 0.6, at.Y - 0.8);
+            openTrail.Foot(at, yaw, speed, cover, shallows, rides ? openMount.Going.Slope : openMotion!.Slope, hard, hoof, FrameClock.Now);
+            AudioManager.PlayStep(OpenTrail.SoundOf(cover, shallows, hoof), gain, Math.Clamp(left * 0.5f, -0.3f, 0.3f));
+        }
+        if (rides)
+        {
+            var gait = mount!.Pose.Gait!.Value;
+            var shape = GaitShape.At(gait.Gait);
+            float scale = MountRig.MetresPerUnit(MountHere());
+            yaw = MathF.Atan2(mount.Root.M31, mount.Root.M33);
+            foreach (var leg in mount.Model.Imported!.Legs!.Legs)
+                if (Passed(LegRig.LandsAt(leg, shape)))
+                {
+                    var on = mount.Model.Imported.Legs.LandsOn(leg, gait) * scale;
+                    Down(on.X, on.Y, Math.Clamp(0.14f + speed / 11f, 0f, 1f), true, Math.Clamp(0.35f + 0.06f * speed, 0.35f, 1f) * (leg.Hind ? 0.85f : 1f));
+                }
+            return;
+        }
+        float run = openMotion!.RunBlend, step = (GrownAnimation.WalkStance + (GrownAnimation.RunStance - GrownAnimation.WalkStance) * run) * openMotion.Stride / 2f;
+        for (int side = 0; side < 2; side++)
+            if (Passed(side * 0.5f)) Down(side == 0 ? 0.085f : -0.085f, step, 0.10f + 0.40f * run, false, 0.45f + 0.4f * run);
     }
 
     private int openMountAsked;

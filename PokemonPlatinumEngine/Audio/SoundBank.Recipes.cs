@@ -32,6 +32,11 @@ public static partial class SoundBank
         Add("step_puddle", SoundGroup.Field, "SEQ_SE_DP_FOOT3_0", "A step through a puddle.");
         Add("step_shallows", SoundGroup.Field, "SEQ_SE_DP_FOOT3_1", "A step through ankle-deep water.");
         Add("step_mud", SoundGroup.Field, "SEQ_SE_DP_MARSH_WALK", "A step in mud that isn't deep.");
+        Add("foot_soft", SoundGroup.Field, null, "The player's foot on earth or sand, out in an open region.");
+        Add("foot_grass", SoundGroup.Field, null, "The player's foot in grass, out in an open region.");
+        Add("foot_hard", SoundGroup.Field, null, "The player's foot on stone, out in an open region.");
+        Add("hoof_soft", SoundGroup.Field, null, "A hoof of the mount's on earth or grass.");
+        Add("hoof_hard", SoundGroup.Field, null, "A hoof of the mount's on stone.");
         Add("door_open", SoundGroup.Field, "SEQ_SE_DP_DOOR_OPEN", "A door opens as the player steps up to it.");
         Add("door_close", SoundGroup.Field, "SEQ_SE_DP_DOOR_CLOSE2", "The door shuts behind the player who came out of it.");
         Add("door_slide", SoundGroup.Field, "SEQ_SE_DP_DOOR10", "Glass doors slide open (a Pokémon Center, a Mart).");
@@ -264,6 +269,42 @@ public static partial class SoundBank
                 d.Noise(0, 0.15f, Filter.Low, 900f, 300f, 0.7f, 1.6f, 0.2f, 1.3f);
                 d.Tone(0, 0.15f, Wave.Sine, 220f, 110f, 0.4f, 0.2f, 1.6f, vibratoHz: 22f, vibratoDepth: 0.06f);
                 return Finish(d.S, 0.32f);
+            case "foot_soft":
+                // A heel and then the sole on trodden earth: a dull pat with a little grit in it
+                d = new SoundDesign(0.12f, 0xF007u);
+                d.Thump(0, 0.05f, 150f, 80f, 0.45f, 0.1f);
+                d.Noise(0.004f, 0.07f, Filter.Low, 1500f, 500f, 0.30f, 0.7f, 0.1f, 1.8f);
+                d.Crackle(0.01f, 0.06f, 5, 2200f, 0.14f);
+                return Finish(d.S, 0.15f);
+            case "foot_grass":
+                // The same foot among blades that brush it
+                d = new SoundDesign(0.15f, 0xF6A5u);
+                d.Thump(0, 0.045f, 130f, 75f, 0.30f, 0.05f);
+                d.Noise(0, 0.11f, Filter.Band, 3000f, 2000f, 0.34f, 0.8f, 0.2f, 1.5f, 38f, 0.5f);
+                return Finish(d.S, 0.14f);
+            case "foot_hard":
+                // A shoe on stone: a small dry tap and its scuff
+                d = new SoundDesign(0.11f, 0xF0DDu);
+                d.Noise(0, 0.014f, Filter.Band, 1900f, 1500f, 0.7f, 2.2f, 0.05f, 2f);
+                d.Thump(0, 0.035f, 240f, 130f, 0.35f, 0.25f);
+                d.Noise(0.02f, 0.06f, Filter.Band, 2600f, 2000f, 0.14f, 1f, 0.2f, 1.5f);
+                return Finish(d.S, 0.16f);
+            case "hoof_soft":
+                // A hoof on turf or earth: a deep round thud, the ground giving under it
+                d = new SoundDesign(0.2f, 0x400Fu);
+                d.Thump(0, 0.11f, 125f, 52f, 0.95f, 0.12f);
+                d.Noise(0, 0.05f, Filter.Low, 900f, 350f, 0.45f, 0.8f, 0.05f, 2f);
+                d.Crackle(0.02f, 0.1f, 6, 1500f, 0.12f);
+                return Finish(d.S, 0.30f);
+            case "hoof_hard":
+                // A shod hoof on stone: the hollow clop, two woody tones over a knock, with a ring of iron
+                d = new SoundDesign(0.18f, 0x401Du);
+                d.Noise(0, 0.01f, Filter.Band, 2300f, 1800f, 0.7f, 2.5f, 0.05f, 2f);
+                d.Tone(0, 0.07f, Wave.Sine, 760f, 640f, 0.55f, 0.02f, 2.4f);
+                d.Tone(0, 0.055f, Wave.Triangle, 1240f, 1080f, 0.22f, 0.02f, 2.6f);
+                d.Thump(0, 0.05f, 210f, 110f, 0.4f, 0.1f);
+                d.Bell(0.002f, 0.1f, 2900f, 1.41f, 0.6f, 0.05f);
+                return Finish(d.S, 0.26f);
             case "door_open":
                 // The latch clicks, the door swings in on its hinges
                 d = new SoundDesign(0.34f, 0xD0u);

@@ -179,6 +179,9 @@ public sealed class GameSettings
     /// <summary>How fast the mouse turns the camera of the open regions, 1 to 10 (<see cref="GameEngine.MouseTurn"/>): 5 unless chosen.</summary>
     public int MouseCamera { get; set; } = 5;
 
+    /// <summary>The little relief map of the open regions (style guide, "The little map"): turning with the camera unless chosen, held north up, or off.</summary>
+    public MiniMapMode MiniMap { get; set; } = MiniMapMode.Turning;
+
     /// <summary>How far the pad's left stick must be pushed before it walks or moves a cursor, in percent (<see cref="StickDeadZones"/>): 35 unless chosen.</summary>
     public int StickDeadZone { get; set; } = 35;
 
