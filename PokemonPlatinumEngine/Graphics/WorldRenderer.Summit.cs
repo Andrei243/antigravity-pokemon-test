@@ -268,7 +268,7 @@ public sealed partial class WorldRenderer
                     float come = space ? storm.Is.Y : storm.Is.X, rx = npc.DrawX + 0.5f, rz = npc.DrawY + 0.5f - 0.3f;
                     var hue = space ? SummitFloor.SpaceGlow : SummitFloor.TimeGlow;
                     Put(rx, top + 0.1f, rz, SummitArt.Rift((int)(Life.Now * 8.0 + (space ? 3 : 0)) % SummitArt.RiftFrames), Faint(Mixed(hue, Color.White, 0.35f), come), size: 1.3f);
-                    Put(rx, top + 1.6f, rz + 0.6f, SummitArt.Soft, Faint(hue, come * (0.42f + 0.14f * Sway(0f, 1.6f, 1f))), adds: true, size: 4f);
+                    Put(rx, top + 1.6f, rz + 0.6f, SummitArt.Soft, Faint(hue, come * (0.13f + 0.05f * Sway(0f, 1.6f, 1f))), adds: true, size: 4.4f);
                 }
         // Two lights that chase one another about the wheel, time's and space's, each drawing a tail; while the temple stands whole
         if (plan.Look != SummitLook.Torn && still > 0f)
@@ -280,7 +280,7 @@ public sealed partial class WorldRenderer
                     float x = Summit.AxisX + MathF.Sin(a) * r, z = Summit.WheelZ - MathF.Cos(a) * r, y = top + 0.5f + 0.22f * MathF.Sin(a * 3f);
                     var hue = Mixed(k == 0 ? west : east, Color.White, n == 0 ? 0.6f : 0.25f * share);
                     Put(x, y, z, n % 4 == 0 ? SummitArt.Glint : SummitArt.Mote, Faint(hue, MathF.Sqrt(share)), adds: dim > 0.3f);
-                    if (n % 10 == 0) Put(x, y - 0.55f, z + 0.01f, SummitArt.Soft, Faint(hue, (0.5f + 0.3f * dim) * share), adds: true, size: 1.5f - n * 0.03f);
+                    if (n % 10 == 0) Put(x, y - 0.55f, z + 0.01f, SummitArt.Soft, Faint(hue, (0.3f + 0.35f * dim) * share), adds: true, size: 1.5f - n * 0.03f);
                 }
         SummitMotes(plan, camera, clock, top, lit, west, east, Put);
 

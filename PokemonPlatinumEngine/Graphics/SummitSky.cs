@@ -270,15 +270,15 @@ void main()
     vec2 p = on - size * 0.5;
     if (look > 0.5 && look < 1.5)
     {
-        // The torn sky is wound about the tear
-        vec2 to = on - heart;
-        float r = length(to * vec2(1.0, 1.35)), turn = 2.6 / (1.0 + r / 150.0) + time * (near > 0.5 ? 0.05 : 0.03);
+        // The torn sky is wound about the tear (laid back as the eye sees it before it is turned, so its heaps are never drawn out)
+        vec2 to = (on - heart) * vec2(1.0, 1.5);
+        float r = length(to), turn = 1.5 / (1.0 + r / 150.0) + time * (near > 0.5 ? 0.05 : 0.03);
         p = mat2(cos(turn), -sin(turn), sin(turn), cos(turn)) * to;
     }
     // Space bends what is seen through it
     if (look > 2.5) p += vec2(9.0 * sin(p.y * 0.021 + time * 0.5), 7.0 * sin(p.x * 0.017 - time * 0.4));
     p *= 1.0 + 0.5 * off;
-    p = vec2(p.x, p.y * 1.5) + scroll;
+    p = vec2(p.x, look > 0.5 && look < 1.5 ? p.y : p.y * 1.5) + scroll;
     float big = near > 0.5 ? 1.5 : 1.0;
     float h = Heaps(p, big, time);
     vec2 sun = vec2(-4.0, -7.0) * big;
