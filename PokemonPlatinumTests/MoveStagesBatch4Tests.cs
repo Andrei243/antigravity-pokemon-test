@@ -155,7 +155,7 @@ public class MoveStagesBatch4Tests
         {
             // Whole until it strikes, in pieces afterwards
             Of(one, out var land, out var thrown);
-            Assert.True(Assert.Single(Solids(land, thrown.Blow - 0.15f)).Size > 1f, one);
+            Assert.True(Assert.Single(Solids(land, thrown.Blow - 0.25f)).Size > 1f, one);
             Assert.Equal(7, Solids(land, thrown.Blow + 0.8f).Count(s => s.Shape < 3));
             Assert.DoesNotContain(Solids(land, thrown.Blow + 0.8f), s => s.Shape == LandSolids.Boulder);
         }

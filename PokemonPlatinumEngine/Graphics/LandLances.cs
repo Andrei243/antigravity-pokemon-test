@@ -51,7 +51,7 @@ internal static class LandLances
         var at = Vector3.Lerp(from - toward * size * 0.2f, to, u) + Vector3.UnitY * arc * 4f * u * (1f - u);
         var way = Vector3.Normalize((to - from) / flies + Vector3.UnitY * arc * 4f * (1f - 2f * u) / flies);
         // (a third of it in the foe)
-        float deep = act.Lands ? 0.3f * size * BattleActor.Smooth(0.96f, 1f, u) : 0f;
+        float deep = act.Lands ? 0.3f * size * BattleActor.Smooth(0.82f, 1f, u) : 0f;
         return (at + way * deep, way, size, 1f - BattleActor.Smooth(act.Blow + Stands - 0.1f, act.Blow + Stands + 0.25f, time));
     }
 
