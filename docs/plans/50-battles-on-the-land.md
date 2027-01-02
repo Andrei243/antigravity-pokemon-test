@@ -414,6 +414,10 @@ Built beside IP10, from the same commit, in files of its own (`LandField`, `Land
 - **A whirl that goes on between the turns** about somebody held: no event says when a hold ends, and none was to be added. It is seen each time it bites.
 - **Trees are not felled by a giant**: it stands among them, as they are the map's.
 - **A giant against a large foe met with no band in the bag**: the finder asks as the two meet, so a Dynamax that comes any other way takes the room there is.
+- **Afloat** a giant near a shore stands on the bank behind its trainer, and the trainer who calls is a head over the water, half under the message box.
+- **A snowstorm's flakes** near the lens are the open world's own squares, as they are out walking.
+
+**Looked at** on a meadow, a hillside, the snow and the water (the giants, a side's and the field's), the rest on the meadow. **Not run**: any test (`LandLastTests` is written and compiles), the baker's `battles` (a battle with nobody who may grow is asked as it was), any timing.
 
 **For IP12**: two giants a side, or a raid's, have no place of their own yet: `LandGiants.MiddleOf` is the single battle's. **For whoever merges IP10**: its Max Moves fire from a giant at `places`, which stand where the giant does; a Max Move's blow on a small foe is unchanged.
 
