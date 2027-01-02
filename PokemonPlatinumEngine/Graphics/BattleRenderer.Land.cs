@@ -237,6 +237,8 @@ public sealed partial class BattleRenderer
         landFx.Quads.RemoveAll(q => q.Center.Y < frame.Height(q.Center.X, q.Center.Z) - q.Size);
         landThings.Clear();
         on.Touch.Emit(anim.Time, landFx, landLying, landThings);
+        foreach (var side in new[] { BattleSide.Player, BattleSide.Enemy })
+            if (on.Actor.ActOf(side, anim.Time) is { } thrower) LandLances.Solid(thrower, anim.Time, places, frame, landThings);
         if (on.Touch.WaveAt(anim.Time) is { } wave)
             LandSolids.Spray(landFx, frame, frame.Feet(wave.Act.Side), BattleActor.Toward(wave.Act.Side), BattleActor.Across(wave.Act.Side), wave.Front, wave.High, wave.Share, anim.Time, wave.Act.Seed, WaveTint.Of(wave.Act));
 
@@ -435,6 +437,7 @@ public sealed partial class BattleRenderer
                 LandBlows.Lashes(act, anim.Time, places, BattleActor.Across(side), fx);
                 LandBlows.Funnel(act, anim.Time, places, fx);
                 LandBlast.Emit(act, anim.Time, places, fx);
+                LandLances.Emit(act, anim.Time, places, fx);
                 LandBlows.Wreath(act, anim.Time, landBodies[(int)side], on.Actor.SizeOf(side), fx);
             }
         // The marks about each body, seen as the stage's camera sees them there

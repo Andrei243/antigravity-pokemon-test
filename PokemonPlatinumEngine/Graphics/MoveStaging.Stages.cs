@@ -69,7 +69,11 @@ internal enum LandPose
     /// <summary>A step out before whatever stands behind it, braced and held (IP7).</summary>
     Guard,
     /// <summary>Swayed from side to side, looking round itself (IP7).</summary>
-    Sway
+    Sway,
+    /// <summary>Lifted off the ground and held there on nothing (IP8).</summary>
+    Rise,
+    /// <summary>Down with its whole weight where it stands, and not stirring (IP8).</summary>
+    Plant
 }
 
 /// <summary>

@@ -99,7 +99,7 @@ internal static partial class MoveStaging
     /// <summary>Moves that are there before anybody has seen them set off.</summary>
     private static readonly HashSet<string> Quick = new(StringComparer.Ordinal)
     {
-        "Quick Attack", "Extreme Speed", "Mach Punch", "Bullet Punch", "Aqua Jet", "Shadow Sneak", "Sucker Punch", "Accelerock", "Fake Out", "Jet Punch", "First Impression", "Grassy Glide", "Zippy Zap", "Upper Hand", "Snapstep", "Voltstep"
+        "Quick Attack", "Extreme Speed", "Mach Punch", "Bullet Punch", "Aqua Jet", "Shadow Sneak", "Sucker Punch", "Accelerock", "Fake Out", "Jet Punch", "First Impression", "Grassy Glide", "Zippy Zap", "Upper Hand", "Snapstep", "Voltstep", "Darting Sting"
     };
 
     private static IReadOnlyDictionary<string, T> Table<T>(params (T What, string Moves)[] rows)
