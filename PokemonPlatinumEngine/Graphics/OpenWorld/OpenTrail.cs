@@ -19,7 +19,7 @@ internal readonly record struct OpenPrint(Vector3 At, float Yaw, Vector2 Slope, 
 internal sealed class OpenTrail
 {
     /// <summary>The most puffs and the most prints there are at once: the oldest give way.</summary>
-    public const int MostPuffs = 150, MostPrints = 90;
+    public const int MostPuffs = 190, MostPrints = 90;
 
     /// <summary>How long a print stays, fading over its last third.</summary>
     public const float PrintSeconds = 22f;
@@ -74,11 +74,14 @@ internal sealed class OpenTrail
             {
                 int k = (int)stuff * 97 + i * 7;
                 // (off the ground the foot pushes back: some of the body's own way stays in it)
-                var goes = -way * (back * (0.5f + 0.8f * Roll(k))) + way * (speed * 0.12f) + aside * ((Roll(k + 1) - 0.5f) * 2f * apart) + Vector3.UnitY * (up * (0.5f + 0.7f * Roll(k + 2)));
+                var goes = -way * (back * (0.5f + 0.8f * Roll(k))) + way * (speed * (0.12f + 0.16f * hard)) + aside * ((Roll(k + 1) - 0.5f) * 2f * apart) + Vector3.UnitY * (up * (0.5f + 0.7f * Roll(k + 2)));
                 byte Tone(byte c) => (byte)Math.Clamp(c * (0.88f + 0.24f * Roll(k + 3)), 0f, 255f);
                 if (puffs.Count >= MostPuffs) puffs.RemoveAt(0);
-                puffs.Add(new Puff(stuff, at + aside * ((Roll(k + 4) - 0.5f) * 0.12f) + Vector3.UnitY * 0.03f, goes, size * (0.7f + 0.6f * Roll(k + 5)), lives * (0.75f + 0.5f * Roll(k + 6)),
-                    new Color(Tone(colour.R), Tone(colour.G), Tone(colour.B), colour.A), now, at.Y));
+                // (a cloud is many small ones strewn about, some great and most little: laid on one another they were one bright ball)
+                bool cloud = stuff is Stuff.Dust or Stuff.Powder;
+                float strewn = cloud ? 0.14f + 0.46f * hard : 0.12f, great = Roll(k + 5);
+                puffs.Add(new Puff(stuff, at + aside * ((Roll(k + 4) - 0.5f) * strewn) - way * (cloud ? Roll(k + 7) * 0.55f * hard : 0f) + Vector3.UnitY * (0.03f + (cloud ? 0.10f * hard * Roll(k + 8) : 0f)), goes, size * (cloud ? 0.5f + 1.3f * great * great : 0.7f + 0.6f * great), lives * (0.55f + 0.7f * Roll(k + 6)),
+                    new Color(Tone(colour.R), Tone(colour.G), Tone(colour.B), cloud ? (byte)(colour.A * (0.45f + 0.55f * hard)) : colour.A), now, at.Y));
             }
         }
         int Some(float most) => (int)(most * hard + Roll(90));
@@ -90,13 +93,13 @@ internal sealed class OpenTrail
         switch (cover)
         {
             case OpenCover.Snow:
-                Throw(Stuff.Powder, Some(5f), 0.9f * hard, 0.9f * hard + 0.2f, 0.5f, 0.30f, 0.75f, new Color(246, 250, 255, 190));
+                Throw(Stuff.Powder, Some(10f), 0.9f * hard, 1.2f * hard + 0.2f, 0.45f + 0.8f * hard, 0.25f + 0.13f * hard, 0.95f, new Color(238, 244, 252, 150));
                 break;
             case OpenCover.Sand:
-                Throw(Stuff.Dust, Some(5f), 1.0f * hard, 0.75f * hard + 0.15f, 0.45f, 0.36f, 0.95f, new Color(236, 214, 168, 170));
+                Throw(Stuff.Dust, Some(10f), 1.0f * hard, 1.0f * hard + 0.15f, 0.45f + 0.8f * hard, 0.25f + 0.14f * hard, 1.05f, new Color(240, 222, 184, 140));
                 break;
             case OpenCover.Path or OpenCover.CaveFloor or OpenCover.Salt or null:
-                Throw(Stuff.Dust, Some(7f), 1.0f * hard, 0.9f * hard + 0.15f, 0.55f, 0.46f, 1.15f, new Color(212, 200, 178, 150));
+                Throw(Stuff.Dust, Some(12f), 1.0f * hard, 1.6f * hard + 0.15f, 0.45f + 0.95f * hard, 0.28f + 0.20f * hard, 1.2f, new Color(229, 217, 194, 138));
                 if (hoof && hard > 0.7f) Throw(Stuff.Clod, Some(2.2f), 2.2f, 2.6f, 0.8f, 0.045f, 0.7f, new Color(124, 98, 70, 255));
                 break;
             case OpenCover.Mud:
@@ -124,7 +127,8 @@ internal sealed class OpenTrail
     public static float Shows(in OpenPrint print, double now) => Math.Clamp((PrintSeconds - (float)(now - print.Born)) / (PrintSeconds / 3f), 0f, 1f);
 
     /// <summary>The frame's pieces: what is soft as round dots, clods and blades and reins as lit ribbons; what is over is let go of.</summary>
-    public void Pieces(double now, List<WeatherPiece> lit, List<WeatherPiece> dots)
+    /// <param name="eye">Where it is looked at from: a cloud ridden into thins out before the lens.</param>
+    public void Pieces(double now, List<WeatherPiece> lit, List<WeatherPiece> dots, Vector3? eye = null)
     {
         puffs.RemoveAll(p => now - p.Born >= p.Lives || now < p.Born);
         prints.RemoveAll(p => now - p.Born >= PrintSeconds || now < p.Born);
@@ -134,8 +138,9 @@ internal sealed class OpenTrail
             if (p.Stuff is Stuff.Dust or Stuff.Powder)
             {
                 // (the air stops it at once; then it swells, drifts up and thins away)
-                var at = p.From + p.Speed * ((1f - MathF.Exp(-5f * age)) / 5f) + Vector3.UnitY * (0.18f * age);
-                float size = p.Size * (0.35f + 1.25f * MathF.Sqrt(t)), strength = MathF.Min(1f, age / 0.05f) * (1f - t) * (1f - t);
+                var at = p.From + p.Speed * ((1f - MathF.Exp(-3.4f * age)) / 3.4f) + Vector3.UnitY * (0.12f * age);
+                float size = p.Size * (0.55f + 1.35f * MathF.Sqrt(t)), strength = MathF.Min(1f, age / 0.04f) * MathF.Pow(1f - t, 1.4f);
+                if (eye is { } lens) strength *= Math.Clamp((Vector3.Distance(at, lens) - 1.1f) / 2.2f, 0f, 1f);
                 dots.Add(new WeatherPiece(at, at, size, p.Colour with { A = (byte)(p.Colour.A * strength) }));
                 continue;
             }

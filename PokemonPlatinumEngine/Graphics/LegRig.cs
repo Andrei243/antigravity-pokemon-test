@@ -116,8 +116,8 @@ internal sealed class LegRig
         // The tail carried out behind the faster it goes, streaming with the stride; standing it swishes
         float swish = (float)Math.Sin(now * 1.9) * 0.10f + (Roll(6, turn) > 0.5f ? Held(0.3f, 0.3f) * (float)Math.Sin(now * 5.2) * 0.38f : 0f);
         float lift = go * (shape.Tail + 0.10f * Wave(beats * (f - 0.25f))) + still * 0.02f;
-        float wag = still * swish + go * (0.09f * Wave(f - 0.15f) - 0.5f * p.Lean);
-        parts[Tail] = At(TailJoint, Turn(0.62f * lift, 0f, wag)) * body;
+        float wag = still * swish + go * ((0.07f + 0.20f * fast) * Wave(f - 0.15f) - 0.5f * p.Lean);
+        parts[Tail] = At(TailJoint, Turn((0.62f + 0.20f * fast) * lift, 0f, wag)) * body;
         parts[TailEnd] = At(TailMiddle, Turn(0.42f * lift + go * 0.12f * Wave(beats * (f - 0.42f)), 0f, 0.8f * wag + still * 0.3f * (float)Math.Sin(now * 5.2 - 0.9) * MathF.Abs(swish))) * parts[Tail];
 
         for (int i = 0; i < Legs.Length; i++)

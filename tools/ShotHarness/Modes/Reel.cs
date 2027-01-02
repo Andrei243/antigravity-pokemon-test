@@ -3,7 +3,7 @@ using PokemonPlatinumEngine.OpenWorld;
 // How people and the mount move in an open map, looked at (not part of `all`; 2027-01-02): the player set down at a place
 // and steered through a written way (standing, a walk, a run, a turn, a stop; the same astride where REEL_MOUNT=1), a
 // camera kept beside them, and every few frames a picture cut round them, laid on one sheet a stretch (reel_<name>_NN).
-// REEL_ONLY=film, asked for by name alone: setting off, a walk, the run, two bends and a stop as thirty pictures a second
+// REEL_ONLY=film, asked for by name alone (side: the same from beside them): setting off, a walk, the run, two bends and a stop as thirty pictures a second
 // (film_00000 on, 1280 by 720), for ffmpeg to make a film of.
 // REEL_AT=<map>:<marker>, REEL_WAY=<degrees the way goes>, REEL_FROM=<degrees the camera stands round from the way, 90 the
 // side>, REEL_EVERY=<frames between pictures>, REEL_ONLY=<stretches>, REEL_FAR=<metres>, REEL_RAW=1 the stick unshaped
@@ -70,6 +70,7 @@ partial class Harness
             ("about", new (double?, bool, int)[] { (0, true, 70), (180, true, 60) }, 64),
             ("stop", new (double?, bool, int)[] { (0, true, 70), (null, false, 54) }, 62),
             ("film", new (double?, bool, int)[] { (null, false, 40), (0, false, 110), (0, true, 130), (-35, true, 45), (0, true, 90), (null, false, 75) }, int.MaxValue),
+            ("side", new (double?, bool, int)[] { (null, false, 20), (0, false, 90), (0, true, 130), (null, false, 60) }, int.MaxValue),
         };
         if (mount)
         {
@@ -81,7 +82,8 @@ partial class Harness
         var big = Env("REEL_BIG", "").Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToHashSet();
         foreach (var (name, steps, skip) in stretches)
         {
-            if (only.Length > 0 && !only.Contains(name) || name == "film" && !only.Contains(name)) continue;
+            if (only.Length > 0 && !only.Contains(name) || (name is "film" or "side") && !only.Contains(name)) continue;
+            bool ownNow = own && name != "side";
             PutInOpenMap(map, marker.Pos, OpenYaw.FromRadians(way));
             game.OpenCamera.Pose(way, 0.2, 5.5);
             Frames(30);
@@ -108,14 +110,14 @@ partial class Harness
                     wasAt = at;
                     double round = facing + from;
                     var look = new Vector3((float)at.X, (float)at.Y + (mount ? 1.15f : 0.85f), (float)at.Z);
-                    if (!own) game.OpenView = (look + new Vector3((float)(Math.Sin(round) * far), (float)(far * 0.16), (float)(Math.Cos(round) * far)), look);
+                    if (!ownNow) game.OpenView = (look + new Vector3((float)(Math.Sin(round) * far), (float)(far * 0.16), (float)(Math.Cos(round) * far)), look);
                     Frames(1);
-                    if (name == "film" && f % 2 == 0)
+                    if ((name is "film" or "side") && f % 2 == 0)
                     {
                         var still = Raylib.LoadImageFromTexture(game.VirtualScreen.Texture);
                         Raylib.ImageFlipVertical(ref still);
                         Raylib.ImageResize(ref still, 1280, 720);
-                        Save(still, $"film_{f / 2:00000}");
+                        Save(still, $"{name}_{f / 2:00000}");
                     }
                     if (big.Contains(f))
                     {
