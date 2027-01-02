@@ -59,6 +59,41 @@ internal static class Woods
 
 internal static partial class TreeModels
 {
+    /// <summary>
+    /// A tree of the Distortion World (style guide, "The Distortion World"): a bent black stem under flat crowns of teal and
+    /// violet, one over the other; one in five hangs on its head, its crown a little over the ground and its roots in the air.
+    /// </summary>
+    public static void Warped(MeshBatches batches, float cx, float cz, int seedX, int seedY, float scale, float y0)
+    {
+        float s = (0.86f + Rand(seedX, seedY, 3221) * 0.3f) * scale, phase = Rand(seedX, seedY, 3222) * 6.3f, lean = 0.13f + 0.1f * Rand(seedX, seedY, 3223);
+        var stem = new Color(96, 84, 128, 255);
+        float other = SoftCanvas.Noise(seedX / 5f, seedY / 5f, 3224);
+        var crown = PixelCanvas.Mix(new Color(64, 160, 170, 255), new Color(122, 92, 190, 255), Math.Clamp((other - 0.36f) * 3.6f, 0f, 1f));
+        if (Rand(seedX, seedY, 3225) < 0.06f) crown = new Color(196, 84, 150, 255);
+        var bark = batches.For(SceneTextures.White);
+        Vector3 Stem(float up) => new(cx + lean * MathF.Sin(up * 2.3f + phase) * up * 0.7f, y0 + up * s, cz + lean * 0.4f * MathF.Cos(up * 2.1f + phase));
+        const int parts = 7;
+        if (Rand(seedX, seedY, 3226) < 0.2f)
+        {
+            // On its head: the crowns below, the stem above them, the roots spread on nothing
+            for (int i = 0; i < parts; i++) bark.Cylinder(Stem(0.75f + i * 0.24f), 0.06f * s + 0.012f * i, 0.072f * s + 0.012f * i, 0.31f * s, 6, stem, cap: i == parts - 1, capColor: stem);
+            var head = Stem(0.75f + parts * 0.24f);
+            for (int r = 0; r < 5; r++)
+                for (int k = 0; k < 6; k++)
+                {
+                    float a = r * MathF.Tau / 5f + phase, reach = (0.05f + 0.07f * k) * s;
+                    bark.Cylinder(head + new Vector3(MathF.Cos(a) * reach, (0.07f * k - 0.05f) * s, MathF.Sin(a) * reach), (0.06f - 0.008f * k) * s, (0.054f - 0.008f * k) * s, 0.13f * s, 5, stem, cap: true, capColor: stem);
+                }
+            LeafBall(batches, Stem(0.34f), 0.34f * s, 0.14f * s, PixelCanvas.Light1(crown, 0.1f), 0.1f);
+            LeafBall(batches, Stem(0.64f), 0.56f * s, 0.17f * s, crown, 0.14f);
+            return;
+        }
+        for (int i = 0; i < parts - 1; i++) bark.Cylinder(Stem(i * 0.34f), (0.13f - 0.012f * i) * s, (0.118f - 0.012f * i) * s, 0.38f * s, 6, stem, cap: false);
+        LeafBall(batches, Stem(1.2f), 0.62f * s, 0.15f * s, PixelCanvas.Shadow(crown, 0.16f), 0.18f);
+        LeafBall(batches, Stem(1.86f), 0.46f * s, 0.14f * s, crown, 0.3f);
+        LeafBall(batches, Stem(2.46f), 0.29f * s, 0.12f * s, PixelCanvas.Light1(crown, 0.14f), 0.42f);
+    }
+
     /// <summary>A tree of one of a broad-leaved wood's own kinds (style guide, "Livelier land", "Kinds of tree"); a plain one is <see cref="Round"/> and a conifer <see cref="Pine"/>.</summary>
     public static void Wood(MeshBatches batches, WoodKind kind, float cx, float cz, int seedX, int seedY, float scale, float y0, SeasonPalette season)
     {

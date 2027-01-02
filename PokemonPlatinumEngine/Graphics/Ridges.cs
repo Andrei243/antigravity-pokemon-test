@@ -34,7 +34,7 @@ internal static class Ridges
     public static void Forget(Map map) => Steps.Remove(map);
 
     /// <summary>Whether a map's rock is shaped at all: the imported country and the natural caves, never a room, a building's cave, the void or the sea floor.</summary>
-    public static bool On(Map map) => map.HasRelief && map.IsStreamed && !map.IsIndoors && !map.IsVoid && !map.IsUnderwater && map.CaveLook == CaveLook.Rock;
+    public static bool On(Map map) => map.HasRelief && map.IsStreamed && !map.IsIndoors && !map.IsVoid && !map.IsUnderwater && map.CaveLook == CaveLook.Rock && !Summit.Is(map);
 
     /// <summary>Whether a tile is rock that nobody walks on, with nothing built over it.</summary>
     public static bool IsRock(Map map, int x, int y) => map.InBounds(x, y) && map.IsSolid(x, y)

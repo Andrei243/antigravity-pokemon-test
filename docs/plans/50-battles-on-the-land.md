@@ -336,6 +336,64 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 1. **Seismic Toss makes the lines wait a second longer** than a run does (1.05 s; the two other throws 0.6), since its damage is the fall. *Recommended:* yes.
 2. **IP5's four bites without the paper jaws**, as this batch's. *Recommended:* yes.
 
+## IP8 as built (2027-01-02): the last of the moves the regions meet, 451 to 579
+
+Ranks 451 to 579 of `il_order.txt`, from Facade to Permafrost Lance: the 129 left that any open region meets, each once or hardly ever. Seventy-one of them are this game's own, learned past level 100, and have their type's template for a recipe: there the body and the land have to say what the move is. Behind the tool's switch as before. The table is `Graphics/MoveStaging.Batch4.cs`, its words `LandStage.Batch4.cs`, its bodies and its ground `BattleActor.Batch4.cs` and `LandTouch.Batch4.cs`, what it sends over the land `LandLances.cs`, its tests `MoveStagesBatch4Tests.cs`, its words to the harness's lists `Modes/InPlaceBatch4.cs`.
+
+- **Seven lances** (`Lance`; Arc, Venom, Pyre, Magnet, Crystal, Permafrost, Sap): a spear longer than its user is tall grows in the hand, flies and stands in the foe for half a second: solid of crystal, ice or horn, a shaft of light for the other four. The template had sent a beam or a few paper stones.
+- **An anchor on its chain** (`Anchor`; Anchor Shot) flies as a lance does and is fast in its foe; the stage's stood flat over it, its chain across the camera.
+- **Taken home** (`Drains`; Soul Siphon, Caustic Drain, Sap Lance, Dew Kiss): motes go back from the foe to its user. **Poured down** (`Pours`; Ion Cascade, Starlight Chorus): a sheet of sparks, or of stars, out of the air.
+- **Roots** (`Roots`; Root Snare): seven come up out of the ground about the foe and close over it.
+- **A low cloud** (`Veils`; Dust Veil, Dread Aura, Grave Chill, Corrosive Haze, Hoarfrost, Whiteout Gale) rolls over the ground to the foe in place of the template's rings and beam; Haze and Hoarfrost leave the ground wet and white (`Lays`).
+- **The ground opens**: a line from the one to the other with both its lips thrown up (`Rifts`, Fault Line), molten rock under the foe (`Vents`, Magma Vein), cracks where a heavy blow lands (`Cracks`: Mountain Breaker, Forge Hammer, Titan Tackle, Glacier Ram, Serpent Crash, Tectonic Rend, Zenith Plunge, Boulder Crush).
+- **Stones**: one boulder hurled (Rock Wrecker), one brought down (`Rains`, Boulder Crush), each breaking on its foe (`Breaks`), seven that come down burning (`Burning`, Skyfall Stone); rivets for Rivet Shot, spines for Poison Sting.
+- **Waves**: Abyssal Current's is nearly black, Miasma Torrent's is the purple of Sludge Wave. Maelstrom Crash takes its foe into a whirl as it gets there.
+- **Zenith Plunge** goes 2 m higher than any other leap, and the camera further back for it (`Soars`).
+- **Two poses**: *rise* (Cosmic Power, Updraft) and *plant* (Shore Up, Alloy Plating, Centered Stance, Monolith Pose).
+- **Wrapped on the way** in more types: bubbles of poison, wisps of the dark, stars of Fairy.
+- **Left out because the body does it**: Vise Grip's two bars of teeth, Fell Stinger's stings that flew ahead of it.
+- Darting Sting is among the moves that are there before anybody has seen them set off, as Snapstep and Voltstep were.
+
+**The batch**: Facade, Fiery Dance, Fire Punch, First Impression, Flip Turn, Magic Powder, Magical Torque, Noxious Torque, Quash, Raging Fury, Shell Trap, Surging Strikes, Tera Starstorm, Terrain Pulse, Wicked Blow, Wicked Torque, Fell Stinger, Vise Grip, Arm Thrust, Water Spout, Forest's Curse, Sludge, Zing Zap, Laser Focus, Snore, Sleep Powder, Cosmic Power, Transform, Psychic Terrain, Toxic Spikes, Purify, Slack Off, After You, Population Bomb, Rock Wrecker, Rage Powder, Follow Me, Breaking Swipe, Shore Up, Head Charge, Toxic Thread, Confide, Gear Grind, Pay Day, Poison Sting, Electroweb, Riptide Slam, Acid Spray, Burn Up, Power Swap, Tidal Ward, Poison Tail, Forge Hammer, Rivet Shot, Clairvoyance, Dust Veil, Crescent Kick, Dread Aura, Magic Coat, Solar Blade, Anchor Shot, Lovely Kiss, Thief, Rally Cry, Fault Line, Snapstep, Abyssal Current, Grave Chill, Astral Pulse, Moonlit Grace, Overcharge, Rending Fang, Corrosive Haze, Alloy Plating, Voltstep, Centered Stance, Titan Tackle, Soul Siphon, Mountain Breaker, Starlight Chorus, Mindbreak Wave, Hoarfrost, Kindle, Arc Lance, Pilfer Strike, Instruct, Phantom Lantern, Mind Blade, Maelstrom Crash, Spectral Claw, Miasma Torrent, Caustic Drain, Wyrm Dance, Glacier Ram, Ion Cascade, Tectonic Rend, Mega Punch, Venom Lance, Boulder Crush, Darting Sting, Updraft, Zenith Plunge, Sap Lance, Mandible Crush, Sketch, Magma Vein, Sunforge Blast, Dew Kiss, Umbral Pulse, Whiteout Gale, Monolith Pose, Root Snare, Molt Renewal, Cinder Stomp, Fey Strike, Scale Rend, Verdant Renewal, Pyre Lance, Swarm Chorus, Resonant Hymn, Jet Stream, Serpent Crash, Thornlash, Magnet Lance, Skyfall Stone, Talon Dive, Wyrmflare, Crystal Lance, Permafrost Lance.
+
+No open region meets any other move: what is left is IP9's.
+
+Left for the batches after it, beside what IP5 to IP7 left:
+
+- **The three torques** ride in the recipe's own great wheel, which stands about the two at the blow, as IP7's two do.
+- **Facade's and Mega Punch's stars** hide the blow for a tenth of a second, as on the stage.
+- **Poison Tail's and Breaking Swipe's arcs** are the stage's, drawn on the far side of the foe while the tail comes from the near one.
+- **Transform** is seen from the side, the whole line, with its user small in it; the shape it takes comes after its act, as on the stage.
+- **The clouds** pass before the foe's feet and are gone within the pose: none of them lies there for the turns its lowered stat lasts (the rules have nothing of the kind to show).
+
+Looked at: every move of the batch on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck, the five electric ones against a Lechonk as well; those mended were shot again, and the checks held on the last run of each. Seventeen that the rules refuse there, or whose line shows nothing, were shown by hand, without their real line. `demo`'s 87 shots and `battle`'s 46 were shot before and after: `demo` is the same to the pixel, and `battle` but for `23h_battle_info_double`, which differs as much between two runs of the commit before; `60_trainer_intro_start`, which IP7 found to do so too, differed in one run of two. ContentCheck finds its three old Land findings and nothing else. Not looked at: the batch by birds, serpents, floaters or fish, by a very large or very small user, a foe's use of it, a film, any region but Paldea. Not measured: the frame. Its tests are written and compile; none has been run.
+
+**Question for the user**: the lances, the boulder that breaks and the low clouds are the land's alone, and on the stage these seventy-one moves of our own still play their type's template. *Recommended:* leave the stage as it is until the land is in the game, and then see whether anybody misses them there.
+
+## IP9 as built (2027-01-02): the first half of the moves nobody there knows
+
+Built beside IP8 (ranks 451 to 579), from the same commit. The order was counted again and is IP5's: 579 moves. Of the game's moves 347 are none of them and no Max, G-Max or Z-Move; this batch is **the first 174 of those by number: from Karate Chop (2) to Light of Ruin (617)**. **IP10 begins at Origin Pulse (618)** and has the other 173, to Banner Howl (3107), beside the Max, G-Max and Z-Moves. Behind the tool's switch as before. The table is `Graphics/MoveStaging.Batch5.cs`; what it asks is in `LandStage.Batch5.cs`, `BattleActor.Batch5.cs`, `LandTouch.Batch5.cs` and `LandSolids.Batch5.cs`; its tests `MoveStagesBatch5Tests.cs`, its words to the harness `Modes/InPlaceBatch5.cs`.
+
+- **Hurled over the land** (`Hurls`): solids of a move's own, out of the hand, along the ground or out of the sky: an egg, a berry, balls of steel, a ball of ice that rolls there, arrows of earth and diamonds that stand in the ground, burning stones, a block of ice. Their shapes are numbers 13 to 18 of `LandSolids` (9 to 12 are free).
+- **The land torn open at the foe** (`Crater`), and **out of the ground under it** (`Heaves`: the pledges, Steam Eruption, Frenzy Plant, Land's Wrath), where the effect stays in the ground while its foe goes up.
+- **Tripped** (Grass Knot), **held in the air** (Telekinesis), **risen** (Magnet Rise), **three furrows turned up** (Rototiller). Thousand Waves is a wave of sand.
+- **Signature moves by hand**: Draco Meteor, Blast Burn, Frenzy Plant, Volt Tackle, V-create, Bolt Strike, Freeze Shock, Diamond Storm, Thousand Arrows, Thousand Waves, Land's Wrath, Steam Eruption, Magma Storm, Shadow Force and Judgment each do something to the land of their own.
+- **Broad beams from the side** (Hydro Cannon, Aeroblast, Roar of Time, Light of Ruin, ten in all): the fault IP5 and IP7 left in Psybeam and the breaths, mended for these with one word (`Wide`), which would mend those too.
+- **The harness**: `INPLACE_QUICK=1` plays a batch on the Low preset with every third frame drawn. Three sessions shared the card, and it was full: sheets of this batch are from it.
+
+**The batch**: Karate Chop, Double Slap, Comet Punch, Thunder Punch, Razor Wind, Cut, Vine Whip, Jump Kick, Rolling Kick, Twineedle, Sonic Boom, Dragon Rage, Meditate, Rage, Barrier, Bide, Mirror Move, Egg Bomb, Smog, Bone Club, Clamp, Skull Bash, Spike Cannon, Constrict, Kinesis, Poison Gas, Barrage, Bubble, Dizzy Punch, Flash, Psywave, Hyper Fang, Sharpen, Conversion, Struggle, Triple Kick, Spider Web, Mind Reader, Nightmare, Conversion 2, Aeroblast, Mach Punch, Feint Attack, Octazooka, Foresight, Bone Rush, Sleep Talk, Heal Bell, Return, Frustration, Sacred Fire, Magnitude, Morning Sun, Hidden Power, Twister, Smelling Salts, Nature Power, Assist, Recycle, Refresh, Grudge, Snatch, Secret Power, Camouflage, Tail Glow, Luster Purge, Mist Ball, Mud Sport, Ice Ball, Needle Arm, Blast Burn, Hydro Cannon, Odor Sleuth, Silver Wind, Grass Whistle, Signal Beam, Shadow Punch, Sky Uppercut, Frenzy Plant, Volt Tackle, Water Sport, Doom Desire, Psycho Boost, Miracle Eye, Wake-Up Slap, Natural Gift, Embargo, Trump Card, Heal Block, Wring Out, Lucky Chant, Me First, Punishment, Heart Swap, Magnet Rise, Force Palm, Drain Punch, Vacuum Wave, Focus Blast, Thunder Fang, Mud Bomb, Mirror Shot, Rock Climb, Trick Room, Draco Meteor, Magnet Bomb, Captivate, Grass Knot, Chatter, Judgment, Heal Order, Roar of Time, Spacial Rend, Lunar Dance, Crush Grip, Magma Storm, Dark Void, Seed Flare, Shadow Force, Telekinesis, Flame Burst, Synchronoise, Chip Away, Ally Switch, Scald, Sky Drop, Reflect Type, Bestow, Water Pledge, Fire Pledge, Grass Pledge, Heart Stamp, Sacred Sword, Leaf Tornado, Steamroller, Psystrike, Searing Shot, Techno Blast, Relic Song, Secret Sword, Glaciate, Bolt Strike, Blue Flare, Freeze Shock, Ice Burn, V-create, Fusion Flare, Fusion Bolt, Flying Press, Mat Block, Rototiller, Ion Deluge, Crafty Shield, Flower Shield, Electrify, Fairy Lock, Diamond Storm, Steam Eruption, Hyperspace Hole, Water Shuriken, Spiky Shield, Powder, Geomancy, Magnetic Flux, Happy Hour, Celebrate, Hold Hands, Hold Back, Power-Up Punch, Oblivion Wing, Thousand Arrows, Thousand Waves, Land's Wrath, Light of Ruin.
+
+Left for the batches after it, beside what IP4 to IP7 left:
+
+- **Four moves more whose line shows nothing** (Grudge, Mud Sport, Water Sport, Magnet Rise), as Splash and IP6's four: the harness shows them by hand.
+- **Sky Drop** comes down on its foe as Fly does; the turn before, in which it carries it up, is the stage's own leaving.
+- **Beams that set off as their blow lands** (Light of Ruin) are at the foe a tenth of a second after it: their recipe has it so, and a stage doesn't show it.
+- **Doom Desire's strike**, turns later, is the stage's (IP11).
+
+Looked at: every move of the batch on the meadow, the hillside, the snow, the water and the stage, by Lycanroc, Lucario and Floatzel against Mudbray and Psyduck, the electric ones against a Lechonk; those mended were shot again, and then the whole batch once more with every frame held to the checks, and every check held. Some forty that the rules refuse there were shown by hand, without their real line. `demo` (87 shots) and `battle` (46) are the same to the pixel as before the session. Not looked at: the batch by birds, serpents, floaters or fish, by a foe, by a very large or very small user, any region but Paldea, a film. Not measured: the frame.
+
+**Question for the user**: none of its own; the moves whose line shows nothing are IP6's first question, and four more wait for its answer.
+
 ## Status
 
 - [x] The user's answers to decisions 1 to 10 (2026-12-27, all as recommended)
@@ -347,7 +405,9 @@ Looked at: every move of the batch on the meadow, the hillside, the snow, the wa
 - [x] IP5 The first 150 moves (2026-12-28, "IP5 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP6 The second 150 moves (2026-12-28, "IP6 as built"; behind the tool's switch; its tests are written and not run yet)
 - [x] IP7 The moves met third, 301 to 450 (2026-12-28, "IP7 as built"; behind the tool's switch; its tests are written and not run yet)
-- [ ] IP8 to IP10 The other moves
+- [x] IP8 The last moves the regions meet, 451 to 579 (2027-01-02, "IP8 as built"; behind the tool's switch; its tests are written and not run yet)
+- [x] IP9 The first half of the moves nobody in the open regions knows (2027-01-02, "IP9 as built"; behind the tool's switch; its tests are written and not run yet)
+- [ ] IP10 The other moves
 - [ ] IP11 What lasts and what is giant
 - [ ] IP12 Every battle of the regions
 - [ ] IP13 Into the game

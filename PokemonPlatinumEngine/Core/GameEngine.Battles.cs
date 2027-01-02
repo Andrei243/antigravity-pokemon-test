@@ -436,12 +436,12 @@ public partial class GameEngine
         return map.ArenaAt(x, y) switch
         {
             BattleArena.Forest => Battle.Sim.BattleTerrain.Grass,
-            BattleArena.Cave => Battle.Sim.BattleTerrain.Cave,
+            BattleArena.Cave or BattleArena.Summit => Battle.Sim.BattleTerrain.Cave,
             BattleArena.Water or BattleArena.Underwater => Battle.Sim.BattleTerrain.Water,
             BattleArena.Snow => Battle.Sim.BattleTerrain.Snow,
             BattleArena.Sand => Battle.Sim.BattleTerrain.Sand,
             BattleArena.Indoors or BattleArena.Gym or BattleArena.City => Battle.Sim.BattleTerrain.Building,
-            BattleArena.League => Battle.Sim.BattleTerrain.Special,
+            BattleArena.League or BattleArena.Distortion => Battle.Sim.BattleTerrain.Special,
             _ => Battle.Sim.BattleTerrain.Plain
         };
     }

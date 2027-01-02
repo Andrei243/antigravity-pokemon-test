@@ -140,7 +140,13 @@ public enum FieldCamera
     /// 2026-11-12; style guide, "Scale in a grown region", "Alola's camera"), lower and nearer than Kalos's, so the
     /// islands' sea and far shore show past the player. An area may name it as <c>Alola</c>.
     /// </summary>
-    Alola
+    Alola,
+    /// <summary>
+    /// 540 units away, pitched 52°, 22° of view: the temple on Mt. Coronet's summit, lower and wider than the overworld's so
+    /// its columns stand up and the sea of clouds shows round it (style guide, "Spear Pillar"). The original's own is lower still
+    /// and far nearer (316.5 units, 33.76° of view), which our stretched uprights don't bear.
+    /// </summary>
+    SpearPillar
 }
 
 /// <summary>
@@ -198,7 +204,14 @@ public enum BattleArena
     /// A Team Star base's yard (plan 34 · PD5): a dirt yard before the crew's black tent, painted pads, crates and
     /// floodlights. No map names it; a boss's battle (a trainer whose format is "starmobile") sets it.
     /// </summary>
-    StarBase
+    StarBase,
+    /// <summary>
+    /// Mt. Coronet's summit (style guide, "Spear Pillar"): the temple's broken floor over a sea of clouds, its columns and
+    /// its gate, in the colours of whichever of the four summits it is. The four overlays name it.
+    /// </summary>
+    Summit,
+    /// <summary>The Distortion World: islands of basalt hung in the void, a light of their own.</summary>
+    Distortion
 }
 
 /// <summary>How a town's houses are built (style guide, "Buildings"); public buildings look the same everywhere.</summary>

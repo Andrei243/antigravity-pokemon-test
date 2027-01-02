@@ -383,7 +383,8 @@ public sealed partial class BattleRenderer
             context.BeginScene();
         }
         // The sky, the stage, its lights and whoever stands on it take a move's light; the Pokémon do not (plan 25 · Y16)
-        SkyPainter.Draw(anim.Time, tw, th, stageLight.Apply(rig.Sky), clouds: Arena.Outdoors);
+        if (Arena.Kind == BattleArena.Distortion) DrawVoid(anim.Time, tw, th, stageLight);
+        else SkyPainter.Draw(anim.Time, tw, th, stageLight.Apply(rig.Sky), clouds: Arena.Outdoors);
 
         Rlgl.SetClipPlanes(Near, Far);
         Raylib.BeginMode3D(view);

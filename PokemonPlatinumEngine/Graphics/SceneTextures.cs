@@ -24,7 +24,7 @@ internal static class SceneTextures
     {
         ownerThread = Environment.CurrentManagedThreadId;
         _ = White; _ = Bark; _ = BirchBark; _ = PalmBark; _ = Frond; _ = Plants; _ = Leaves; _ = LeafShell; _ = Needles; _ = TallGrass; _ = Kelp; _ = LawnTuft; _ = Flowers; _ = Reeds; _ = LilyPads; _ = Floes; _ = LedgeFaceIn(SeasonPalette.Default); _ = RockLedgeFace;
-        _ = BankFaceIn(SeasonPalette.Default); _ = RockFace; _ = PowerFace; _ = Waterfall; _ = IslandUnderside;
+        _ = BankFaceIn(SeasonPalette.Default); _ = RockFace; _ = PowerFace; _ = Waterfall; _ = IslandUnderside; _ = DistortionFace; _ = DistortionLedge; _ = DistortionGrowths; _ = DistortionGleam;
         _ = LeagueFace(LeagueArt.Stone.Slate); _ = LeagueFace(LeagueArt.Stone.Basalt); _ = LeagueFace(LeagueArt.Stone.Marble);
         _ = LeagueFace(LeagueArt.Stone.Sandstone); _ = RoomFace;
         _ = TimberFace; _ = CaveFace(CaveLook.Ruins); _ = CaveFace(CaveLook.Charred);
@@ -206,7 +206,24 @@ internal static class SceneTextures
     public static Texture2D LeagueFace(LeagueArt.Stone stone) => Get($"league_face_{stone}", () => LeagueArt.Face(stone), repeat: true);
 
     /// <summary>The underside of the Distortion World's islands, which ends in points of rock over the void.</summary>
-    public static Texture2D IslandUnderside => Get("island_underside", NatureArt.IslandUnderside, repeat: true);
+    public static Texture2D IslandUnderside => Get("island_underside", DistortionArt.Underside, repeat: true);
+
+    /// <summary>The Distortion World's own (style guide, "The Distortion World"): the face its rock stands on and its ledges', what floats there, what grows, a scrap of light, the islands far off and the noise its void is made of.</summary>
+    public static Texture2D DistortionFace => Get("distortion_face", DistortionArt.Face, repeat: true);
+    public static Texture2D DistortionLedge => Get("distortion_ledge", DistortionArt.LedgeFace, repeat: true);
+    public static Texture2D Distortion => Get("distortion", DistortionArt.Sheet, repeat: false);
+    public static Texture2D DistortionGrowths => Get("distortion_growths", DistortionArt.GrowthSheet, repeat: false);
+    public static Texture2D DistortionGleam => Get("distortion_gleam", DistortionArt.Gleam, repeat: false);
+    public static Texture2D VoidIslands => Get("void_islands", DistortionArt.IslandSheet, repeat: false);
+    public static Texture2D VoidNoise => Smoothed("void_noise", DistortionArt.Noise);
+
+    private static Texture2D Smoothed(string key, Func<PixelCanvas> build)
+    {
+        bool made = Cache.ContainsKey(key);
+        var tex = Get(key, build, repeat: true);
+        if (!made) Raylib.SetTextureFilter(tex, TextureFilter.Bilinear);
+        return tex;
+    }
 
     /// <summary>The sheet of a waterfall, repeating down it.</summary>
     public static Texture2D Waterfall => Get("waterfall", NatureArt.Waterfall, repeat: true);
@@ -259,6 +276,48 @@ internal static class SceneTextures
     public static Texture2D Caustics => Get("caustics", LifeArt.Caustics, repeat: true);
 
     /// <summary>Mist, drawn large and smooth over the picture in drifting layers (<see cref="LifeArt.Haze"/>).</summary>
+    /// <summary>Mt. Coronet's summit (style guide, "Spear Pillar"): the cliff under its floor, the root of a slab that has come away, and the sheet of what floats about it.</summary>
+    public static Texture2D SummitCliff => Get("summit.cliff", SummitArt.Cliff, repeat: true);
+    /// <inheritdoc cref="SummitCliff"/>
+    public static Texture2D SummitRoot => Get("summit.root", SummitArt.Root, repeat: false);
+    /// <inheritdoc cref="SummitCliff"/>
+    public static Texture2D SummitThings => Get("summit.things", SummitArt.Sheet, repeat: false);
+    /// <summary>The whirl in the torn summit's floor, and the one in its gate's mouth: made the first time a summit that has one is drawn.</summary>
+    public static Texture2D SummitTear => Get("summit.tear", () => SummitArt.Whirl(SummitArt.TearWide, grey: false), repeat: false);
+    /// <inheritdoc cref="SummitTear"/>
+    public static Texture2D SummitMouth => Get("summit.mouth", () => SummitArt.Whirl(SummitArt.MouthWide, grey: true), repeat: false);
+    /// <summary>The light in the carving of a summit's floor.</summary>
+    public static Texture2D SummitGlow(Summit plan) => Get($"summit.glow.{plan.Look}", () => SummitFloor.Glow(plan), repeat: false);
+    /// <summary>What a battle's stage on the summit shows of the same, drawn smooth.</summary>
+    public static Texture2D SummitWheel => Smooth("summit.soft.wheel", () => SummitFloor.WheelPicture(1024));
+    /// <inheritdoc cref="SummitWheel"/>
+    public static Texture2D SummitGateSoft => Smooth("summit.soft.gate", () => FineArt.Upscale(SummitArt.Gate(), 4));
+    /// <inheritdoc cref="SummitWheel"/>
+    public static Texture2D SummitMouthSoft => Smooth("summit.soft.mouth", () => SummitArt.Mouth(512));
+    /// <inheritdoc cref="SummitWheel"/>
+    public static Texture2D SummitAfloatSoft => Smooth("summit.soft.afloat", () => FineArt.Upscale(SummitArt.Part(0, 0, SummitArt.AfloatWide, SummitArt.AfloatHigh), 4));
+    /// <inheritdoc cref="SummitWheel"/>
+    public static Texture2D SummitPeaksSoft => Smooth("summit.soft.peaks", () => FineArt.Upscale(SummitArt.Part(0, SummitArt.Peaks[0].Y, SummitArt.PeaksWide, SummitArt.PeaksHigh), 2));
+
+    private static Texture2D Smooth(string key, Func<PixelCanvas> build)
+    {
+        if (Cache.TryGetValue(key, out var made)) return made;
+        var tex = Get(key, build, repeat: false);
+        Raylib.SetTextureFilter(tex, TextureFilter.Bilinear);
+        return tex;
+    }
+
+    /// <summary>The noise the sea of clouds is made of.</summary>
+    public static Texture2D SummitNoise
+    {
+        get
+        {
+            var tex = Get("summit.noise", SummitSky.Noise, repeat: true);
+            Raylib.SetTextureFilter(tex, TextureFilter.Bilinear);
+            return tex;
+        }
+    }
+
     public static Texture2D Haze
     {
         get

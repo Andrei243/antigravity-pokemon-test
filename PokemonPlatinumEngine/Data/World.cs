@@ -753,6 +753,8 @@ public static class WorldMapBuilder
         if (world.Index.BuildingsAtDoors && !cave && !nothing && !room && !sea)
             map.PlacedBuildings.AddRange(BuildingsAtDoors(map, blank, world.Index.Maps.FirstOrDefault(m => m.Matrix == 0)?.Name,
                 world.Index.Maps.Where(m => m.Setting != MapSetting.Indoors).Select(m => m.Name)));
+        // The temple on Mt. Coronet's summit has its floor broken away where the original only blocks it (style guide, "Spear Pillar")
+        Summit.Shape(map);
         return map;
     }
 
@@ -1360,6 +1362,7 @@ public static class WorldMapBuilder
         "MtCoronetExtSouth" => FieldCamera.CoronetSouth,
         "StarkMountainRoom2" => FieldCamera.StarkMountain,
         "Drawbridge" => FieldCamera.Drawbridge,
+        "SpearPillar" => FieldCamera.SpearPillar,
         "Kalos" => FieldCamera.Kalos,
         "Alola" => FieldCamera.Alola,
         _ => FieldCamera.Default

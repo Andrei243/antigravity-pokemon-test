@@ -119,7 +119,7 @@ public class WatersTests
         {
             var (gathered, alone, share) = Waters.Beds(kind);
             Assert.InRange(share, 0f, 0.4f);
-            Assert.Equal(kind is WaterKind.Plain or WaterKind.Marsh, gathered.Length == 0);
+            Assert.Equal(kind is WaterKind.Plain or WaterKind.Marsh or WaterKind.Abyss, gathered.Length == 0);
             foreach (var what in gathered.Concat(alone))
             {
                 Assert.All(what.Rows, r => Assert.Equal(what.Width, r.Length));
