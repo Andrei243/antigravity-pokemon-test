@@ -128,6 +128,10 @@ internal sealed partial class BattleActor
         /// <summary>Thrown head over heels, and how deep the ground has it, of its own height (IP6).</summary>
         public bool Over { get; init; }
         public float Sinks { get; init; }
+
+        /// <summary>Tripped on its face, or how high it is held in the air, metres (IP9).</summary>
+        public bool Trips { get; init; }
+        public float Floats { get; init; }
     }
 
     /// <summary>How long one who seizes its foe holds it, seconds.</summary>
@@ -223,6 +227,7 @@ internal sealed partial class BattleActor
             Set(dance);
             if (dances) touch?.Danced(dance, HomeOf(side), sizes[I(side)]);
             else touch?.Posed(dance, HomeOf(side), Toward(side), sizes[I(side)]);
+            Lifted(dance, settled);
             return 0f;
         }
         // Whoever is still coming home is waited for: nobody strikes at a body that isn't there
@@ -258,6 +263,7 @@ internal sealed partial class BattleActor
         {
             Blows = times, Between = between, Held = holds, Over = stage is { Tosses: true }, Sinks = stage?.Sinks ?? 0f
         });
+        if (lands && !doll) struck[I(Other(side))] = AsStaged(struck[I(Other(side))]!, stage);
         touch?.Acted(act, HomeOf(side), HomeOf(Other(side)), Toward(side), Across(side), me, foe);
         return act.Blow - BattleAnimator.ImpactTime - time;
     }
@@ -309,7 +315,7 @@ internal sealed partial class BattleActor
             if (act == null || time < act.Blow || !act.Lands && act.Way != ActWay.Leap) continue;
             var (amount, seconds) = act.Way switch
             {
-                ActWay.Leap => (0.55f, 0.35f), ActWay.Burrow when !act.Dark => (0.45f, 0.35f), ActWay.Throw when act.Thrown is Thrown.Stones or Thrown.Snow => (0.5f, 0.6f), ActWay.Call when act.Stage is { Blast: > 0f } => (1.2f, 0.9f),
+                _ when act.Stage is { Crater: > 0f } => (0.9f, 0.7f), ActWay.Leap => (0.55f, 0.35f), ActWay.Burrow when !act.Dark => (0.45f, 0.35f), ActWay.Throw when act.Thrown is Thrown.Stones or Thrown.Snow => (0.5f, 0.6f), ActWay.Call when act.Stage is { Blast: > 0f } => (1.2f, 0.9f),
                 ActWay.Call when act.Call == CalledUp.Tremor => (1.1f, 1.1f), ActWay.Call when act.Call == CalledUp.Wave => (0.45f, 0.6f), ActWay.Strike => act.Toss > 0f ? (0.7f, 0.4f) : (0.25f, 0.2f), _ => (0f, 1f)
             };
             // (a small one shakes nothing)
@@ -563,6 +569,7 @@ internal sealed partial class BattleActor
                 break;
         }
         TurnsOnTheWay(act, me, time, ref body);
+        Rises(act, me, t, ref body);
     }
 
     /// <summary>What a body does on the spot (<see cref="LandPose"/>), over 1.2 seconds; its effect leaves it 0.35 in.</summary>
@@ -726,6 +733,7 @@ internal sealed partial class BattleActor
 
     private static void GivesWay(Struck blow, ActorSize me, float since, ref ActorBody body)
     {
+        if (LiftedOrTripped(blow, me, since, ref body)) return;
         if (since < blow.Toss)
         {
             // Lifted off its feet, over once in the air, and down on its back as the blow

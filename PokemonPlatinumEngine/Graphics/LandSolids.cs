@@ -10,7 +10,7 @@ namespace PokemonPlatinumEngine.Graphics;
 /// splinters of ice and husks, a few small meshes of our own, lit and shadowed as the land is; and the wall of water a
 /// move calls up over the land itself. Only a battle on the land asks for either.
 /// </summary>
-internal static class LandSolids
+internal static partial class LandSolids
 {
     private static Mesh[]? shapes;
     private static Material lit, depth;
@@ -116,6 +116,7 @@ internal static class LandSolids
         };
         // (a batch's own have places of their own, and nobody asks for those between)
         Array.Resize(ref shapes, Shapes);
+        OfTheFifthBatch(shapes);
         shapes[Lava] = Stone(9, new Color(224, 84, 34, 255));
         shapes[Apple] = Fruit(new Color(206, 46, 40, 255), new Color(236, 150, 70, 255));
         shapes[Pin] = Stone(11, new Color(226, 244, 172, 255), 5.5f, 0.1f);

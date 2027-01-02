@@ -81,5 +81,5 @@ internal static partial class MoveStaging
     }
 
     /// <summary>What answers a stamp and comes down on the foe out of the air, rather than out of its user's hand.</summary>
-    public static bool FallsOnIt(Thrown thrown, LandStage? stage) => thrown is Graphics.Thrown.Stones or Graphics.Thrown.Snow && stage is not { Things: > 0 };
+    public static bool FallsOnIt(Thrown thrown, LandStage? stage) => thrown is Graphics.Thrown.Stones or Graphics.Thrown.Snow && stage is not { Things: > 0 } || stage is { Hurls.Falls: true };
 }

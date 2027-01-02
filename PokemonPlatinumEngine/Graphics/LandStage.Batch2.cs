@@ -46,5 +46,5 @@ internal sealed partial record LandStage
 internal static partial class MoveFx
 {
     /// <summary>The colour of what a wind of its own carries (<see cref="LandStage.Carries"/>).</summary>
-    internal static Raylib_cs.Color CarriedColour(FxShape what, Raylib_cs.Color otherwise) => what == FxShape.Petal ? new Raylib_cs.Color(255, 160, 190, 255) : otherwise;
+    internal static Raylib_cs.Color CarriedColour(FxShape what, Raylib_cs.Color otherwise) => what == FxShape.Petal ? new Raylib_cs.Color(255, 160, 190, 255) : what == FxShape.Shard ? new Raylib_cs.Color(222, 236, 250, 255) : otherwise;
 }
