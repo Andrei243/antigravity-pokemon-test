@@ -8,9 +8,10 @@ namespace PokemonPlatinumEngine.Overworld;
 /// <summary>
 /// Which of the summits a map is: the temple as it stands, the one Giratina has torn, the two the orbs open, Dialga's and Palkia's;
 /// and the Hall of Origin that hangs over them all, where the stair of light leads (style guide, "The Hall of Origin"). After them the
-/// high places of other regions (style guide, "High places"): the Bell Tower's roof, the top of Sky Pillar and Mt. Silver's summit.
+/// high places of other regions (style guide, "High places"): the Bell Tower's roof, the top of Sky Pillar and Mt. Silver's summit; and, as
+/// far under the sea as they are over it, Lugia's cavern ("Lugia's cavern").
 /// </summary>
-internal enum SummitLook { Whole, Torn, Time, Space, Origin, Roof, Pillar, Silver }
+internal enum SummitLook { Whole, Torn, Time, Space, Origin, Roof, Pillar, Silver, Deep }
 
 /// <summary>
 /// The temple on Mt. Coronet's summit (style guide, "Spear Pillar"): which maps it is, and the shape of its ruin. The original
@@ -60,6 +61,7 @@ internal sealed partial class Summit
         "BellTower_Roof" => SummitLook.Roof,
         "SkyPillar_Top" => SummitLook.Pillar,
         "MtSilverCave_Summit" => SummitLook.Silver,
+        "WhirlIslands_LugiaCave" => SummitLook.Deep,
         _ => null
     };
 
@@ -68,11 +70,12 @@ internal sealed partial class Summit
     /// <summary>
     /// Whether a Pokémon that stands on a summit is one of those the temple was raised to: they are drawn there as large as the
     /// field's sprites go, three tiles and a half tall, where anywhere else of Sinnoh nothing stands over two; and so are Ho-Oh on its
-    /// tower and Rayquaza on its pillar.
+    /// tower, Rayquaza on its pillar and Lugia in its pool.
     /// </summary>
     public static bool IsLord(string species) => species.StartsWith("Dialga", StringComparison.Ordinal) || species.StartsWith("Palkia", StringComparison.Ordinal)
         || species.StartsWith("Giratina", StringComparison.Ordinal) || species.StartsWith("Arceus", StringComparison.Ordinal)
-        || species.StartsWith("Ho-Oh", StringComparison.Ordinal) || species.StartsWith("Rayquaza", StringComparison.Ordinal);
+        || species.StartsWith("Ho-Oh", StringComparison.Ordinal) || species.StartsWith("Rayquaza", StringComparison.Ordinal)
+        || species.StartsWith("Lugia", StringComparison.Ordinal);
 
     /// <summary>The shape of a summit's ruin, worked out as its map was made; null for every other map.</summary>
     public static Summit? Of(Map map) => Plans.TryGetValue(map, out var plan) ? plan : null;
@@ -127,7 +130,9 @@ internal sealed partial class Summit
         if (IsAbroad(look))
         {
             reached = Reached(map);
+            wet = Wet(map);
             HoldAbroad(map);
+            if (look == SummitLook.Deep) SetStones();
             return;
         }
         if (look == SummitLook.Origin)

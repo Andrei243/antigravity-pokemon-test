@@ -49,11 +49,21 @@ internal static class HighSky
     /// <summary>The light on a high place, over the hour's: the thin air of a summit; gold on the tower's roof while the bird of its bell stands there, green over the pillar while its serpent does.</summary>
     public static LightRig Lit(LightRig rig, SummitLook look, float lord)
     {
+        // (no hour of the day comes down into the cavern: it has the light of the moon, through a hole in its roof, and the water's own)
+        if (look == SummitLook.Deep) rig = ArtLook.FieldRig(12f, indoors: false);
         var thin = SummitSky.Lit(rig, SummitLook.Whole);
+        if (look == SummitLook.Deep)
+            return thin with
+            {
+                Light = thin.Light with { SunColor = thin.Light.SunColor * new Vector3(0.64f, 0.74f, 0.84f) * (1f + 0.12f * lord), SkyAmbient = thin.Light.SkyAmbient * new Vector3(0.66f, 0.74f, 0.76f), GroundAmbient = thin.Light.GroundAmbient * new Vector3(0.6f, 0.7f, 0.74f) },
+                Post = thin.Post with { Saturation = thin.Post.Saturation * 0.86f, ShadowTint = new Vector3(0.94f, 1f, 1.06f), HighlightTint = new Vector3(0.96f, 1.01f, 1.05f) },
+                LampGlow = 0.9f, CloudShade = 0f,
+                GlowColor = new Vector3(0.44f, 0.88f, 0.98f)
+            };
         if (look == SummitLook.Silver) return ArtLook.Snowbound(thin);
         var light = thin.Light;
         var (sun, sky, high) = look == SummitLook.Roof
-            ? (new Vector3(1.04f + 0.1f * lord, 1f + 0.03f * lord, 0.94f - 0.1f * lord), new Vector3(1f + 0.12f * lord, 1f + 0.02f * lord, 1f - 0.06f * lord), new Vector3(1.02f + 0.04f * lord, 1f, 0.97f - 0.04f * lord))
+            ? (new Vector3(1.04f, 1f - 0.02f * lord, 0.94f - 0.05f * lord), new Vector3(1f + 0.03f * lord, 1f, 1f - 0.02f * lord), new Vector3(1.02f, 1f, 0.97f - 0.01f * lord))
             : (new Vector3(1.03f - 0.06f * lord, 1f, 0.98f), new Vector3(1f - 0.05f * lord, 1f + 0.02f * lord, 1.02f), Vector3.One);
         return thin with
         {
@@ -63,13 +73,14 @@ internal static class HighSky
     }
 
     /// <summary>How far north of whoever it follows the camera looks on a high place, in tiles.</summary>
-    public static float Ahead(float z, SummitLook look)
+    public static float Ahead(float z, SummitLook look, float lord)
     {
         static float Ease(float t) { t = Math.Clamp(t, 0f, 1f); return t * t * (3f - 2f * t); }
         return look switch
         {
-            SummitLook.Roof => 0.6f - 1.2f * Ease((z - 20f) / 4f),
-            SummitLook.Pillar => 1.6f * Ease((12f - z) / 5f),
+            SummitLook.Roof => (0.6f + 1.1f * lord) - (1.2f + 0.6f * lord) * Ease((z - 20f) / 4f),
+            SummitLook.Pillar => 1.6f * Ease((12f - z) / 5f) + 1.8f * lord * Ease((17f - z) / 4f),
+            SummitLook.Deep => 0.9f + (2.9f + 0.9f * lord) * Ease((33f - z) / 4.5f) + 1.5f * Ease((z - 33.5f) / 3f),
             _ => 1.2f + 2.9f * Ease((20f - z) / 7f)
         };
     }

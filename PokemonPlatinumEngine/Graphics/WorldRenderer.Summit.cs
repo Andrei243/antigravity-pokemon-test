@@ -45,6 +45,9 @@ public sealed partial class WorldRenderer
     private void PaintCloudSea(Map map, Summit plan, Camera3D camera, float hour)
     {
         hourOfSummit = hour;
+        // (Lugia's cavern has a lake about it, painted where it lies)
+        lakeOf = plan.Look == SummitLook.Deep ? (map, plan, camera) : null;
+        if (lakeOf != null) return;
         if (cloudProgram.Id == 0) cloudProgram = Gpu.ShaderFrom(SummitSky.Vertex, SummitSky.Fragment, "summit");
         if (cloudSea.Id == 0)
         {
@@ -124,8 +127,11 @@ public sealed partial class WorldRenderer
         (0, 21f, 6f), (1, 43f, 2f), (2, 32.5f, -12f), (1, 19.5f, -14f), (0, 45f, -18f), (2, 20f, 34f), (0, 44.5f, 30f), (1, 42f, 62f), (2, 20.5f, 70f)
     };
 
-    private void DrawCloudSea() =>
-        Raylib.DrawTexturePro(cloudSea.Texture, cloudPart, new Rectangle(0, 0, context.PartWidth, context.PartHeight), Vector2.Zero, 0f, Color.White);
+    private void DrawCloudSea()
+    {
+        if (lakeOf is var (map, plan, camera)) DrawLake(map, plan, camera);
+        else Raylib.DrawTexturePro(cloudSea.Texture, cloudPart, new Rectangle(0, 0, context.PartWidth, context.PartHeight), Vector2.Zero, 0f, Color.White);
+    }
 
     // ------------------------------------------------------------------ on the floor
 

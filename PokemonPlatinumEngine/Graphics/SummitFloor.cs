@@ -69,6 +69,7 @@ internal static class SummitFloor
             case SummitLook.Roof: return PagodaArt.Floor(plan, x, y);
             case SummitLook.Pillar: return HighArt.PillarFloor(plan, x, y, held);
             case SummitLook.Silver: return HighArt.SilverFloor(plan, x, y);
+            case SummitLook.Deep: return CavernArt.Floor(plan, x, y);
         }
         // (the Hall of Origin's floor is another one altogether, and where it is glass there is no texel of it: the renderer lays it)
         if (plan.Look == SummitLook.Origin) return OriginArt.Floor(plan, x, y, out var laidThere) ? laidThere : new Color(0, 0, 0, 0);

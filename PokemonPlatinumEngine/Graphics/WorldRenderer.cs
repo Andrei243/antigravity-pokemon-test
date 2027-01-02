@@ -740,7 +740,7 @@ public sealed partial class WorldRenderer
         // The rig's own moves: where it has been sent, its lens, the bars and the field's pace (plan 09 · L4)
         Camera.Advance(step);
         var look = Camera.Look(new Vector2(followX, followZ));
-        if (summit is { Abroad: true }) look.Y -= HighSky.Ahead(look.Y, summit.Look);
+        if (summit is { Abroad: true }) look.Y -= HighSky.Ahead(look.Y, summit.Look, LordHere(map, summit));
         else if (summit != null) look.Y -= SummitSky.Ahead(look.Y, summit.Look) + SummitSky.LooksUp(StormOver(map, summit));
         var camera = BuildCamera(map, roomFrame, look.X, look.Y, easedGround);
         // A held lens's step (a mythical Pokémon's way in, plan 09 · L14) moves the camera and what it looks at
@@ -2300,7 +2300,8 @@ public sealed partial class WorldRenderer
         Raylib.EndMode3D();
         Raylib.EndTextureMode();
         shaders.SetUpright(ArtLook.FieldUpright, pitchDeg, StraightGround);
-        shaders.SetWaterMirror(true, Raymath.MatrixMultiply(mirrorView, mirrorProjection), plane, pitchDeg);
+        mirrorVP = Raymath.MatrixMultiply(mirrorView, mirrorProjection);
+        shaders.SetWaterMirror(true, mirrorVP, plane, pitchDeg);
     }
 
     /// <summary>

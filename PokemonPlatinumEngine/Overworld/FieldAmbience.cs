@@ -62,10 +62,13 @@ public static class FieldAmbience
         }
         if (OfWeather(map.WeatherAt(x, y)) is var (bed, gain)) layers.Add(new AmbienceLayer(bed, gain, 0f));
         // Over the clouds the wind never drops (style guide, "Spear Pillar")
-        if (Summit.Is(map)) layers.Add(new AmbienceLayer(AmbienceBed.Wind, 0.5f, 0f));
+        // (and in Lugia's cavern there is the water that falls round it)
+        bool deep = Summit.LookOf(map) == SummitLook.Deep;
+        if (deep) layers.Add(new AmbienceLayer(AmbienceBed.Waterfall, Math.Clamp(0.92f - 0.035f * (y - 16), 0.3f, 0.9f), 0f));
+        else if (Summit.Is(map)) layers.Add(new AmbienceLayer(AmbienceBed.Wind, 0.5f, 0f));
         if (map.IsVoid) layers.Add(new AmbienceLayer(AmbienceBed.Void, 0.75f, 0f));
         // (a high place the files call a cave is under the open sky)
-        if (map.IsCave && !Summit.Is(map)) layers.Add(new AmbienceLayer(AmbienceBed.Cave, 0.8f, 0f));
+        if (map.IsCave && (deep || !Summit.Is(map))) layers.Add(new AmbienceLayer(AmbienceBed.Cave, 0.8f, 0f));
 
         if (!map.IsIndoors)
         {

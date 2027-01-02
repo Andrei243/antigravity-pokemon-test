@@ -296,6 +296,7 @@ internal static class SceneTextures
         Overworld.SummitLook.Origin => OriginCurtain,
         Overworld.SummitLook.Pillar => Get("pillar.wall", HighArt.PillarWall, repeat: true),
         Overworld.SummitLook.Silver => Get("silver.cliff", HighArt.SilverCliff, repeat: true),
+        Overworld.SummitLook.Deep => Get("cavern.cliff", CavernArt.Cliff, repeat: true),
         _ => SummitCliff
     };
     /// <inheritdoc cref="CliffOf"/>
@@ -312,6 +313,12 @@ internal static class SceneTextures
     public static Texture2D Rainbow => Get("high.rainbow", HighSky.Bow, repeat: false);
     /// <summary>What moves on Sky Pillar and Mt. Silver, and the light in the pillar's inlay.</summary>
     public static Texture2D HighThings => Get("high.things", HighArt.Sheet, repeat: false);
+    /// <summary>Lugia's cavern (style guide, "High places", "Lugia's cavern"): the water that falls round it, what hangs in its air, and how far its lake is from a shore.</summary>
+    public static Texture2D CavernFalls => Get("cavern.falls", CavernArt.Falls, repeat: true);
+    /// <inheritdoc cref="CavernFalls"/>
+    public static Texture2D CavernThings => Get("cavern.things", CavernArt.Sheet, repeat: false);
+    /// <inheritdoc cref="CavernFalls"/>
+    public static Texture2D CavernShore(Overworld.Summit plan) => Get("cavern.shore", () => CavernArt.Shore(plan), repeat: false);
     /// <inheritdoc cref="HighThings"/>
     public static Texture2D PillarGlow(Overworld.Summit plan) => Get("pillar.glow", () => HighArt.PillarGlow(plan), repeat: false);
     /// <summary>The whirl in the torn summit's floor, and the one in its gate's mouth: made the first time a summit that has one is drawn.</summary>

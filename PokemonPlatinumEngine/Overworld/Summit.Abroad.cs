@@ -31,6 +31,50 @@ internal sealed partial class Summit
     /// <inheritdoc cref="SilverX"/>
     public const int SilverHead = 10, SilverMouth = 36;
 
+    /// <summary>Lugia's cavern: the middle line of it all, the heart of the pool where it rests, and the heart of the basin on the islet before it.</summary>
+    public const float DeepX = 16.5f, DeepZ = 17.6f, BasinZ = 30.5f;
+
+    /// <summary>What stands out of the cavern's water: where, and which; from ten on it is a crystal.</summary>
+    public IReadOnlyList<(float X, float Z, int Kind)> Stones => stones;
+    private readonly List<(float X, float Z, int Kind)> stones = new();
+
+    // Which tiles are water anyone can ride over
+    private readonly bool[,] wet = new bool[0, 0];
+
+    private static bool[,] Wet(Map map)
+    {
+        var water = new bool[map.Width, map.Height];
+        for (int z = 0; z < map.Height; z++)
+            for (int x = 0; x < map.Width; x++)
+                water[x, z] = map.IsDeepWater(x, z) || map.GetGroundTile(x, z) == TileType.Water;
+        return water;
+    }
+
+    /// <summary>Whether a tile that can be come to is dry ground.</summary>
+    public bool Dry(int x, int z) => Walked(x, z) && !wet[x, z];
+
+    // The ring of rocks that shuts the pool in, one to every blocked tile beside its water, and a few things further out in the lake
+    private void SetStones()
+    {
+        for (int z = 0; z < 24; z++)
+            for (int x = 0; x < Width; x++)
+            {
+                if (Walked(x, z) || At(x * Cells + 4, z * Cells + 4) != 0) continue;
+                bool beside = false;
+                foreach (var (dx, dz) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) }) beside |= Walked(x + dx, z + dz) && wet[x + dx, z + dz];
+                // (the south side of the pool is the islet's own shore)
+                if (!beside || z > 22 && MathF.Abs(x + 0.5f - DeepX) < 1.2f) continue;
+                int kind = Hash(x, z, 6121) % 7 == 0 ? 10 + (int)(Hash(x, z, 6123) % 3) : (int)(Hash(x, z, 6125) % 4);
+                // (they bow outward, as the falls behind them do, and here and there another stands behind)
+                float aside = x + 0.5f - DeepX, bow = MathF.Abs(aside) > 4f ? MathF.Sign(aside) * (0.5f * MathF.Sin(MathF.PI * Math.Clamp((z - 13f) / 10f, 0f, 1f)) + 0.34f * Rand(x, z, 6127)) : 0.24f * (Rand(x, z, 6127) - 0.5f);
+                float back = z < 13 ? -0.45f * Rand(x, z, 6141) : 0f;
+                stones.Add((x + 0.5f + bow, z + 0.72f + 0.24f * (Rand(x, z, 6129) - 0.5f) + back, kind));
+                if (z < 23 && Hash(x, z, 6143) % 5 < 2) stones.Add((x + 0.5f + bow + (MathF.Abs(aside) > 4f ? MathF.Sign(aside) * (0.9f + 0.5f * Rand(x, z, 6145)) : 0.5f), z + 0.72f - (z < 13 ? 0.9f : 0.3f), (int)(Hash(x, z, 6147) % 4)));
+            }
+        foreach (var stone in new[] { (7.9f, 21.6f, 11), (25.4f, 22.4f, 10), (8.6f, 23.1f, 1), (24.1f, 24.2f, 3), (2.1f, 30.6f, 12), (30.9f, 25.4f, 10), (24.6f, 35.1f, 11), (25.6f, 35.9f, 0), (7.9f, 31.3f, 2), (29.6f, 34.4f, 1), (1.4f, 23.4f, 0), (31.2f, 20.8f, 2) })
+            stones.Add(stone);
+    }
+
     // Which tiles anyone can come to from a way in
     private readonly bool[,] reached = new bool[0, 0];
 
@@ -45,7 +89,7 @@ internal sealed partial class Summit
         for (int dz = -within; dz <= within; dz++)
             for (int dx = -within; dx <= within; dx++)
             {
-                if (!Walked(tx + dx, tz + dz)) continue;
+                if (!Walked(tx + dx, tz + dz) || wet[tx + dx, tz + dz]) continue;
                 float ax = MathF.Max(0f, MathF.Max(tx + dx - x, x - (tx + dx + 1))), az = MathF.Max(0f, MathF.Max(tz + dz - z, z - (tz + dz + 1)));
                 best = MathF.Min(best, ax * ax + az * az);
             }
@@ -113,7 +157,7 @@ internal sealed partial class Summit
             for (int cx = 0; cx < w; cx++)
             {
                 float x = (cx + 0.5f) / Cells, z = (cz + 0.5f) / Cells;
-                if (Walked(cx / Cells, cz / Cells) || Holds(x, z, cx, cz)) held[cz * w + cx] = 2;
+                if (Look == SummitLook.Deep ? Dry(cx / Cells, cz / Cells) || !Walked(cx / Cells, cz / Cells) && Holds(x, z, cx, cz) : Walked(cx / Cells, cz / Cells) || Holds(x, z, cx, cz)) held[cz * w + cx] = 2;
             }
         if (Look != SummitLook.Pillar) return;
         // Pieces of the court that have come away and hang beside it
@@ -141,6 +185,16 @@ internal sealed partial class Summit
                 // (broken to whole cells, deeper here and there)
                 return from < 0.62f + 0.5f * Rand(cx / 3, cz / 3, 6107) - (Rand(cx / 7, cz / 7, 6109) < 0.16f ? 0.4f : 0f);
             }
+            case SummitLook.Deep:
+            {
+                // (the islet: its two courts worn round, its steps with a shoulder of rock to either side, and under the basin whole)
+                if (MathF.Abs(x - DeepX) < 2f && MathF.Abs(z - BasinZ) < 2f) return true;
+                // (and the way out goes on into the rock)
+                if (MathF.Abs(x - DeepX) < 1.5f && z is >= 38.5f and < 41.5f) return true;
+                float from = FromWalked(x, z, 1);
+                bool steps = z is >= 23.2f and < 26f or >= 35f and < 37f;
+                return from < (steps ? 0.5f + 0.16f * Rand(cx / 3, cz / 3, 6131) : 0.66f + 0.34f * Rand(cx / 3, cz / 3, 6133) + 0.3f * (Smooth(x / 2.1f, z / 2.1f, 6135) - 0.5f));
+            }
             default:
             {
                 if (z is < 1.2f || z > SilverMouth + 4.5f) return false;
@@ -166,6 +220,8 @@ internal sealed partial class Summit
             }
             case SummitLook.Pillar:
                 return 1f;
+            case SummitLook.Deep:
+                return z is >= 26 and < 35 ? 3f : z is 24 or 25 or 35 or 36 ? map.HeightAt((int)DeepX, z) : 1f;
             default:
             {
                 int row = Math.Clamp(z, SilverHead, SilverMouth);
@@ -197,7 +253,8 @@ internal sealed partial class Summit
                 bool any = false;
                 for (int i = 0; i < Cells * Cells && !any; i++) any = plan.At(x * Cells + i % Cells, z * Cells + i / Cells) != 0;
                 map.SetGroundTile(x, z, any ? TileType.Paving : TileType.Void, isSolid: map.IsSolid(x, z));
-                map.SetHeight(x, z, heights[x, z]);
+                // (the cavern's water lies level wherever it is)
+                map.SetHeight(x, z, any || look != SummitLook.Deep ? heights[x, z] : 1f);
             }
         Plans.AddOrUpdate(map, plan);
     }

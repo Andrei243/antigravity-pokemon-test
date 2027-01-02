@@ -61,14 +61,22 @@ internal sealed partial class MapScene
                 return;
             }
             const int wide = SummitArt.CliffWide, deep = SummitArt.CliffDeep;
-            float foot = top - deep * texel * VS;
+            float foot = top - deep * texel * VS, end = 1f;
+            // (in Lugia's cavern the rock goes down into the lake, and a little of it is seen through the water)
+            if (plan.Look == SummitLook.Deep)
+            {
+                // (and where the way out goes into the rock it has no edge at all)
+                if (z > 38.9f) return;
+                foot = MathF.Max(foot, Relief.At(Map, Summit.DeepX, 18.5f) - 0.3f);
+                end = (top - foot) / (deep * texel * VS);
+            }
             // (the row of tiles it stands on moves the rock along, so two edges one behind the other are never the same piece; and it
             // reaches a hair past its ends, where the next piece stands a little behind it)
             x0 -= texel * 0.75f;
             x1 += texel * 0.75f;
             float shift = (cz - 1) / cells * 83 % wide / (float)wide, u0 = x0 * GroundBaker.ArtTile / wide + shift, u1 = x1 * GroundBaker.ArtTile / wide + shift;
             cliff.Quad(new(x0, foot, z), new(x1, foot, z), new(x1, top, z), new(x0, top, z),
-                new(u0, 1f), new(u1, 1f), new(u1, 0f), new(u0, 0f), Color.White, KitBuilder.FrontNormal);
+                new(u0, end), new(u1, end), new(u1, 0f), new(u0, 0f), Color.White, KitBuilder.FrontNormal);
         }
     }
 

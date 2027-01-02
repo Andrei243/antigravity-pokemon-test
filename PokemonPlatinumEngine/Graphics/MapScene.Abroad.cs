@@ -23,6 +23,10 @@ internal sealed partial class MapScene
                 AddSummitEdges(plan, batches);
                 AddPillarCourts(plan, kit);
                 break;
+            case SummitLook.Deep:
+                AddSummitEdges(plan, batches);
+                AddCavern(plan, kit);
+                break;
             default:
                 // (its flanks go out into the clouds by themselves: there is no edge to them)
                 AddSilver(kit);
@@ -224,6 +228,56 @@ internal sealed partial class MapScene
     }
 
     // ------------------------------------------------------------------ Mt. Silver
+
+    // ------------------------------------------------------------------ Lugia's cavern
+
+    private void AddCavern(Summit plan, KitBuilder kit)
+    {
+        float lake = Relief.At(Map, Summit.DeepX, 18.5f);
+        void Stand(float x, float y, float z, string key, int w, int h, Action<PixelCanvas> paint)
+        {
+            if (!content.Contains((int)x, (int)z)) return;
+            kit.Origin = new Vector3(x, y, z);
+            kit.Sprite(kit.Face(key, w, h, paint), 0f, 0f);
+        }
+        void Stone(float x, float y, float z, int kind)
+        {
+            if (kind >= 10) Stand(x, y, z, "cavern.crystal." + kind, CavernArt.CrystalWide, CavernArt.CrystalHigh, c => CavernArt.PaintCrystal(c, (kind - 10) % CavernArt.CrystalKinds));
+            else Stand(x, y, z, "cavern.rock." + kind, CavernArt.RockWide, CavernArt.RockHigh, c => CavernArt.PaintRock(c, kind % CavernArt.RockKinds));
+        }
+        foreach (var (x, z, kind) in plan.Stones) Stone(x, lake - 0.02f, z, kind);
+        // The two birds, before the islet's north shore, looking in over the pool
+        Stand(12.1f, lake - 0.02f, 24.1f, "cavern.bird.l", CavernArt.BirdWide, CavernArt.BirdHigh, c => CavernArt.PaintBird(c, turned: false));
+        Stand(20.9f, lake - 0.02f, 24.1f, "cavern.bird.r", CavernArt.BirdWide, CavernArt.BirdHigh, c => CavernArt.PaintBird(c, turned: true));
+        // Crystals where the islet's own stones are in the way, one tile of it each
+        for (int z = 26; z < 35; z++)
+            for (int x = 12; x <= 20; x++)
+            {
+                if (plan.Walked(x, z) || MathF.Abs(x + 0.5f - Summit.DeepX) < 2f && MathF.Abs(z + 0.5f - Summit.BasinZ) < 2f) continue;
+                int kind = (x * 5 + z * 3) % 3 == 0 ? 10 + (x + z) % 3 : (x * 7 + z) % 2 == 0 ? 12 - (x + z) % 2 : -1;
+                if (kind >= 0) Stone(x + 0.5f, Relief.At(Map, x + 0.5f, z + 0.5f) - 0.02f, z + 0.7f, kind);
+            }
+        // A post of silver to either side of the way out
+        var post = kit.Face("cavern.post", 8, 12, c => Plain(c, CavernArt.Silver.Base, CavernArt.Silver.Light, CavernArt.Silver.Dark));
+        var cap = kit.Face("cavern.cap", 8, 8, c => Plain(c, CavernArt.Silver.Light, Color.White, CavernArt.Silver.Base));
+        foreach (float x in new[] { Summit.DeepX - 1.75f, Summit.DeepX + 1.75f })
+        {
+            if (!content.Contains((int)x, 38)) continue;
+            kit.Origin = new Vector3(x, Relief.At(Map, Summit.DeepX, 38.5f), 39.3f);
+            kit.Box(-6f, 6f, -5f, 5f, 0f, 14f, cap, post, post, post);
+        }
+        // The basin at the heart of the islet, a post of silver at each corner
+        if (!content.Contains((int)Summit.DeepX, (int)Summit.BasinZ)) return;
+        kit.Origin = new Vector3(Summit.DeepX, Relief.At(Map, Summit.DeepX, 28.5f), Summit.BasinZ);
+        var step = kit.Face("cavern.step", 92, 6, CavernArt.PaintCourse);
+        var course = kit.Face("cavern.course", 80, 8, CavernArt.PaintCourse);
+        var tread = kit.Face("cavern.tread", 92, 92, c => Plain(c, CavernArt.Slate.Base, CavernArt.Silver.Light, CavernArt.Slate.Dark));
+        var basin = kit.Face("cavern.basin", 80, 80, CavernArt.PaintBasin);
+        kit.Box(-46f, 46f, -46f, 46f, 0f, 6f, tread, step, step, step);
+        kit.Box(-40f, 40f, -40f, 40f, 6f, 14f, basin, course, course, course);
+        foreach (var (px, pz) in new[] { (-36f, -36f), (36f, -36f), (-36f, 36f), (36f, 36f) })
+            kit.Box(px - 4f, px + 4f, pz - 4f, pz + 4f, 14f, 26f, cap, post, post, post);
+    }
 
     /// <summary>The rows of the poles that stand in pairs along Mt. Silver's path, a cord of pennants between each two.</summary>
     internal static readonly float[] SilverPoles = { 34.6f, 29.7f, 24.8f, 19.9f, 15.4f };

@@ -80,6 +80,7 @@ public sealed partial class WorldRenderer
 
     private void DrawHighFlat(Map map, Summit plan, Camera3D camera, LightRig rig)
     {
+        if (plan.Look == SummitLook.Deep) DrawFalls(map, camera);
         if (plan.Look != SummitLook.Pillar) return;
         // The light in the serpent's scales runs from its head to its tail, and burns while the real one lies on it
         float pitchDeg = MapScene.PitchOf(map), lord = LordHere(map, plan), dim = 1f - Brightness(rig);
@@ -137,9 +138,10 @@ public sealed partial class WorldRenderer
         {
             case SummitLook.Roof: OverTheRoof(map, camera, air, vs, LordHere(map, plan)); break;
             case SummitLook.Pillar: OverThePillar(map, camera, air, vs, LordHere(map, plan)); break;
+            case SummitLook.Deep: OverTheLake(map, plan, camera, vs, LordHere(map, plan)); break;
             default: OverSilver(map, camera, air, vs); break;
         }
-        Wisps(map, plan, camera, vs);
+        if (plan.Look != SummitLook.Deep) Wisps(map, plan, camera, vs);
         Rlgl.DisableDepthMask();
         DrawHung(camera, pitchDeg, vs);
         Rlgl.EnableDepthMask();
@@ -175,13 +177,13 @@ public sealed partial class WorldRenderer
         {
             var who = actors[0].Feet;
             float behind = Math.Clamp((foot - 0.1f - who.Z) * 3f, 0f, 1f) * Math.Clamp((2.6f - MathF.Abs(who.X - mx)) * 2f, 0f, 1f) * Math.Clamp((who.Z - foot + 5.5f) * 2f, 0f, 1f);
-            seen = 1f - 0.62f * behind;
+            seen = 1f - 0.62f * MathF.Max(behind, lord);
         }
         HangUp(mx, floor, foot, sheet, PagodaArt.Frame, lit with { A = (byte)(seen * 255f) });
         float swing = Stir * (1.2f + 2.2f * lord) * MathF.Sin((float)(now % 628.0) * 1.5f);
         HangUp(mx + MathF.Round(swing) * texel, floor + 17f * texel * vs, foot + 0.02f, sheet, PagodaArt.Bell, lit with { A = (byte)(seen * 255f) });
         float hum = 0.5f + 0.5f * MathF.Sin((float)(now % 628.0) * 1.5f);
-        Shine(mx - 0.1f, floor + 48f * texel * vs, foot + 0.05f, PagodaArt.Gold.Light, (0.1f + 0.14f * dark + 0.3f * lord) * (0.7f + 0.3f * hum) * seen, 2.6f + lord, vs);
+        Shine(mx - 0.1f, floor + 48f * texel * vs, foot + 0.05f, PagodaArt.Gold.Light, (0.1f + 0.14f * dark) * (0.7f + 0.3f * hum) * seen * (1f - lord), 2.6f, vs);
 
         // Lanterns at the corners of the floor and beside the stair, lit when it is dark, rocking
         foreach (var (x, z, k) in new[] { (-4.3f, -4.35f, 0), (4.3f, -4.35f, 1), (-4.3f, 4.3f, 2), (4.3f, 4.3f, 3), (-1.05f, 4.33f, 4), (1.05f, 4.33f, 5) })
@@ -221,11 +223,11 @@ public sealed partial class WorldRenderer
             if (i % 2 == 0)
             {
                 HangUp(x, y, z, sheet, PagodaArt.Feather((int)((now * 3.0 + i) % PagodaArt.FeatherFrames)), Alpha(Mixed(hue, Color.White, 0.3f), faint));
-                Shine(x, y + 0.5f, z + 0.01f, hue, 0.45f * faint, 0.9f, vs);
+                Shine(x, y + 0.5f, z + 0.01f, hue, 0.22f * faint, 0.9f, vs);
             }
             else HangUp(x, y, z, SceneTextures.SummitThings, i % 4 == 1 ? SummitArt.Glint : SummitArt.Mote, Alpha(new Color(255, 214, 120, 255), faint), adds: true);
         }
-        Shine(mx, floor + 2.2f, mz + 0.6f, new Color(255, 168, 74, 255), 0.26f * lord * (0.9f + 0.1f * hum), 7.5f, vs);
+        Shine(mx, floor + 2.2f, mz + 0.6f, new Color(255, 168, 74, 255), (0.1f + 0.2f * dark) * lord * (0.9f + 0.1f * hum), 8.5f, vs);
     }
 
     private void OverThePillar(Map map, Camera3D camera, Vector3 air, float vs, float lord)
@@ -273,7 +275,7 @@ public sealed partial class WorldRenderer
                 HangUp(x, y, z, sheet, HighArt.Scale, Alpha(Mixed(HighArt.JadeGlow, Color.White, 0.25f + 0.3f * (i % 3) / 2f), 0.85f * faint), size: 1.25f - 0.5f * t);
                 if (i % 9 == 0) Shine(x, y + 0.2f, z + 0.01f, HighArt.JadeGlow, (0.1f + 0.16f * dark) * faint, 1.3f, vs);
             }
-        Shine(HighArt.CoilX, floor + 1.6f, HighArt.CoilZ + 0.6f, HighArt.JadeGlow, (0.06f + 0.1f * dark) * lord, 7f, vs);
+        Shine(HighArt.CoilX, floor + 1.6f, HighArt.CoilZ + 0.6f, HighArt.JadeGlow, (0.06f + 0.2f * dark) * lord, 7f, vs);
     }
 
     // The colours the pennants come in
