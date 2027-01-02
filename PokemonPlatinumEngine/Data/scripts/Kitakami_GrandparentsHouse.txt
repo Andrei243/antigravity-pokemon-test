@@ -59,7 +59,7 @@ label Mending
   clearflag FLAG_PALDEA_KIERAN_AT_DOOR
   speaker "Carmine"
   say "Kieran! He'll go to the stones. He always goes to the stones. {player}, you're faster than me. Please!"
-  clearflag FLAG_PALDEA_CARMINE_AT_HOUSE
+  # (she is still in the room, with something to say: the stones take her, kitakami_loyalty_plaza.txt)
   setflag FLAG_PALDEA_KIERAN_AT_STONES
   setvar VAR_PALDEA_KITAKAMI 11
   endscene

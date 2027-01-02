@@ -4,7 +4,7 @@
 # Black 2's pool of lily pads is not walked here: the walkway from the door, the cross-walk with two ace trainers on it and the
 # dock where Marlon (0) waits once he is back from his swim (VAR_UNOVA_HUMILAU 2). His battle (Black 2's TRAINER_LEADER_MARLON;
 # _2 is the Challenge Mode's, plan 13's) gives the Wave Badge, the region's eighth (`givebadge wave`), and TM55
-# (FLAG_UNOVA_GOT_TM55), which our data's table, Platinum's, fills with its own move; then he goes out ahead (3).
+# (FLAG_UNOVA_GOT_TM55), Black 2's number for Scald and here TM214; then he goes out ahead (3).
 
 
 script OnEnter
@@ -48,7 +48,7 @@ script Marlon
   text "{player} received the Wave Badge from Marlon!"
   say "That's the Wave Badge, Unova's newest Gym Badge! Pretty sweet, right? Now you've got all eight, so any Pokémon will listen to you."
   say "Oh yeah, I've got a TM for you too."
-  give "TM55"
+  give "TM214"
   setflag FLAG_UNOVA_GOT_TM55
   say "Use it when the waves are with you, 'K? Shoots! I'm off, then. Hope it comes in handy!"
   fade out 0.3
@@ -64,7 +64,7 @@ label Won
   end
 label Tm
   say "Whoa, you forgot your TM! Here."
-  give "TM55"
+  give "TM214"
   setflag FLAG_UNOVA_GOT_TM55
   end
 label Back

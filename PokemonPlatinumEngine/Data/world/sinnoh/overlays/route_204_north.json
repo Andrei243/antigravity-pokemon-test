@@ -10,9 +10,10 @@
         "A team that's all one type goes down together the moment it meets the type it's weak to."
       ]
     },
-    // In Platinum she gives away the TM for Captivate; the gift is plan 02's (S5)
+    // She gives the TM for Captivate away, once (scripts/route_204_north.txt)
     "ace_trainer_f": {
       "name": "Trainer",
+      "script": "AceTrainerF",
       "dialog": [
         "I teach at the Trainers' School, so here's today's lesson.",
         "Some moves care whether a Pokémon is male or female. Captivate only works on the opposite gender!"

@@ -106,9 +106,13 @@ public class TextTests
         ["UI/HelpScreen.cs"] = new[] { "Pixilate" },
         // The character look an open map's person is made with when its file names none: a name of characters.json, never drawn as a word (plan 32 · OW6)
         ["Core/GameEngine.OpenPeople.cs"] = new[] { "Trainer" },
+        // What the little map shows, in a line for a tool
+        ["Core/GameEngine.MiniMap.cs"] = new[] { "{m.Painted} pages painted, {m.Waiting} to come, {game.miniMapReach:0} m to the rim, {game.miniMapPins.Count} pins ({kinds}), under rock {game.miniMapRock.Share:0.0}", "no map" },
         // Key prefixes of the open map's figures list (a person's name or a wild one's id), data and no words (plan 32 · OW9)
         ["Core/GameEngine.OpenFigures.cs"] = new[] { "person:", "wild:" },
-        ["Core/GameEngine.BattleOnLand.cs"] = new[] { "person:" },
+        ["Core/GameEngine.BattleOnLand.cs"] = new[] { "person:", "battle:trainer", "battle:foe" },
+        // ...and of what moves in Carpathia's salt mine, with the look of its boatman (plan 46 · CP22)
+        ["Core/GameEngine.SaltMine.cs"] = new[] { "lift:1", "lift:2", "salt boatman" },
         // The songs of Carpathia's two trials, by their ids: files of Data/music, never drawn (plan 46)
         ["Core/GameEngine.Calus.cs"] = new[] { "carpathia/calus" },
         ["Core/GameEngine.Choir.cs"] = new[] { "carpathia/corul" },
@@ -236,6 +240,7 @@ public class TextTests
             "PLAYER", "DAWN", "ROWAN", "Poké Ball", "Great Ball", "Ultra Ball", "Master Ball", "Journal", "Potion", "Revive", "Turtwig",
             "Glitter Powder", "PoffinCase", "TownMap", "Leader", "Elite Four", "Champion", "Sinnoh", "PlayerHouse",
             "Soot Sack", // the item that gathers Route 113's ash (plan 21 · H4), by its name in the data
+            "Kitakami", // an open map's name: Mochi's night is held there as a save wakes in it (plan 34 · PD12)
             "slot {s.Number} {s.Outcome}" // how the slots read, for the log's line after it
         },
         // The region, the starter and its move an old save was given, and the save's field of its checksum
@@ -262,6 +267,8 @@ public class TextTests
             // Hoenn's (plan 21 · H9, part b): its Leaders, the Elite Four and Wallace by name
             "Roxanne", "Brawly", "Wattson", "Flannery", "Norman", "Winona", "Tate & Liza", "Juan", "Sidney", "Phoebe", "Glacia",
             "Drake", "Wallace",
+            // Carpathia's (plan 46 · CP26): its eight Leaders by name
+            "Nicoleta", "Pavel", "Octavian", "Vasile", "Viorica", "Toma", "Lavinia", "Ecaterina",
             // Johto's (plan 20 · J14): its Leaders, Will, Karen and the Champion by name
             "Falkner", "Bugsy", "Whitney", "Morty", "Chuck", "Jasmine", "Pryce", "Clair", "Will", "Karen",
             // Kalos's (plan 23, Kalos's rows of the other plans' tables): its Leaders, the Elite Four and Diantha by name

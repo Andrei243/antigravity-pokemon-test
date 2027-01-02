@@ -11,9 +11,9 @@ A **line** is one string a character says in a text box (a script's `say` and th
 | battle | 140 | 137 | 3 | 0 | 0 |
 | The introduction (`intro:`) | 192 | 192 | 0 | 0 | 0 |
 | People of the hand-made maps (`map:`) | 1989 | 1924 | 65 | 1 | 0 |
-| Scripts (`script:`) | 16226 | 15606 | 620 | 18 | 36 |
+| Scripts (`script:`) | 16236 | 15616 | 620 | 18 | 36 |
 | People of the world (`world:`) | 8130 | 8091 | 39 | 4 | 0 |
-| **All** | 26677 | 25950 | 727 | 23 | 36 |
+| **All** | 26687 | 25960 | 727 | 23 | 36 |
 
 ## Not voiced, by decision
 
@@ -26,14 +26,14 @@ Plan 26's decision 7: the game's own voice, a question's answers, signs and a Po
 | a sign | 1825 |
 | a thing's words | 81 |
 | the game's own voice (speaker none) | 341 |
-| the game's own voice (text) | 3175 |
+| the game's own voice (text) | 3183 |
 
 ## The cast
 
 - Named characters: 1416 voices (9 provisional: added for a name nobody has cast yet, with nothing said about how they sound).
 - Designed for Kokoro-82M (a `design`: a blend of its voices, a speed and a pitch): 1406 voices.
 - Archetypes in use: 258, with 779 voices to cast (V5).
-- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 510.
+- Lines whose voice is the person spoken to, decided as the talk starts (`@self`): 511.
 
 ## Lines by voice
 
@@ -48,7 +48,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `look:lady (any)` | 601 | 10 |
 | `look:lass (any)` | 587 | 22 |
 | `look:youngster (any)` | 531 | 32 |
-| `@self` | 510 | 71 |
+| `@self` | 511 | 71 |
 | `look:receptionist (any)` | 400 | 44 |
 | `look:attendant (any)` | 352 | 15 |
 | `look:scientist (any)` | 342 | 14 |
@@ -98,9 +98,9 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `beauty` | 82 | 6 |
 | `class:camper (any)` | 82 | 0 |
 | `kanto_rival` | 79 | 0 |
+| `mustard` | 79 | 1 |
 | `prof_laventon` | 79 | 2 |
 | `arven` | 77 | 0 |
-| `mustard` | 77 | 1 |
 | `waitress` | 76 | 0 |
 | `look:girl (any)` | 75 | 0 |
 | `class:veteran (any)` | 74 | 0 |
@@ -258,6 +258,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:preschooler (any)` | 26 | 0 |
 | `class:stiller (any)` | 26 | 0 |
 | `look:butler (any)` | 26 | 0 |
+| `look:pokemon_breeder_f (any)` | 26 | 0 |
 | `lottery_clerk` | 26 | 2 |
 | `n` | 26 | 0 |
 | `shadow_triad` | 26 | 7 |
@@ -283,7 +284,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `korrina` | 24 | 0 |
 | `look:camper (any)` | 24 | 0 |
 | `look:guitarist (any)` | 24 | 0 |
-| `look:pokemon_breeder_f (any)` | 24 | 0 |
 | `lysandre` | 24 | 1 |
 | `pavel` | 24 | 1 |
 | `veteran` | 24 | 0 |
@@ -294,6 +294,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `eusine` | 23 | 0 |
 | `fishing_guru` | 23 | 3 |
 | `hapu` | 23 | 2 |
+| `look:ace_trainer_f (any)` | 23 | 1 |
 | `look:bug_catcher (any)` | 23 | 0 |
 | `look:little_girl (any)` | 23 | 4 |
 | `look:plasma_grunt (any)` | 23 | 0 |
@@ -310,7 +311,6 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:pokemaniac (any)` | 22 | 0 |
 | `class:sis_and_bro (any)` | 22 | 0 |
 | `fan` | 22 | 0 |
-| `look:ace_trainer_f (any)` | 22 | 1 |
 | `look:ninja_boy (any)` | 22 | 0 |
 | `look:rich_boy (any)` | 22 | 0 |
 | `nicoleta` | 22 | 0 |
@@ -337,6 +337,7 @@ The voices with twenty lines or more; archetypes are summed over their voices.
 | `class:double_team (any)` | 20 | 0 |
 | `class:pkmn_ranger (any)` | 20 | 0 |
 | `class:tuber (any)` | 20 | 0 |
+| `costel` | 20 | 1 |
 | `gladion` | 20 | 4 |
 | `morty` | 20 | 0 |
 

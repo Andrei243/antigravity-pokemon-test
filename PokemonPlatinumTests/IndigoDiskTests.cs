@@ -210,6 +210,15 @@ public class IndigoDiskTests
         Assert.Equal(0, BlueberryPoints.For(BattleResult.PlayerVictory, false, false, "Paldea"));
         Assert.Equal(0, BlueberryPoints.For(BattleResult.PlayerVictory, false, false, null));
         Assert.Equal(0, BlueberryPoints.For(BattleResult.PlayerDefeat, true, false, "Terarium"));
+        // The four and the Champion pay by their own scripts, and aren't paid for a second time (found 2027-01-02)
+        Assert.Equal(0, BlueberryPoints.For(BattleResult.PlayerVictory, true, false, "Terarium", student: false));
+        Assert.NotNull(TrainerDatabase.Get(BlueberryPoints.Students + "dario", RegionDatabase.Paldea));
+        // Over the most, which a script's sixty may bring them to, nothing is added and nothing taken
+        var full = new StoryState();
+        full.SetVar(BlueberryPoints.CountVariable, 11);
+        full.SetVar(BlueberryPoints.Variable, BlueberryPoints.Most + 51);
+        Assert.Equal(0, BlueberryPoints.Add(full, BlueberryPoints.Trainer));
+        Assert.Equal(BlueberryPoints.Most + 51, full.Var(BlueberryPoints.Variable));
         var story = new StoryState();
         story.SetVar("VAR_PALDEA_BLUEBERRY", 3);
         Assert.Equal(0, BlueberryPoints.Add(story, 10));

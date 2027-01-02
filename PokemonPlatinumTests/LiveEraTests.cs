@@ -36,7 +36,8 @@ public class LiveEraTests
     public void TheRowFollowsTheRegionUnlessChosen()
     {
         var rows = Enum.GetValues<OptionRow>();
-        Assert.Equal(OptionRow.Battles, rows[Array.IndexOf(rows, OptionRow.Help) - 1]);
+        // (the little map's row stands between it and HELP)
+        Assert.Equal(OptionRow.Battles, rows[Array.IndexOf(rows, OptionRow.Help) - 2]);
         Assert.Equal(OptionCategory.Battle, OptionsScreen.CategoryOf(OptionRow.Battles));
         var s = new GameSettings();
         Assert.Equal(BattlesChoice.AsTheRegion, s.Battles);

@@ -49,10 +49,18 @@ questions came of it, section 1's.
 A seventeenth pass on 2026-12-23, with four agents reading, mended some thirty-five more, seven of which could lock a save or a
 region's story for good (a loss in the Lumiose era, Grant and Milo beaten late, the Battle Zone's roads, the Lunar Wing, Furtunaur's
 second fight, a contest with nothing to show): the report's 4.36 to 4.44. Three questions and section 2's list came of it.
+An eighteenth pass on 2027-01-02, with four agents reading what had been built since (battles in real time, the open regions' trials,
+fishing and swimmers, the Crown Tundra, Kitakami to Mochi Mayhem), mended some forty more, among them every catch forgetting where it was
+met, four chapters that a run's rules stopped for good and a crater with no way out: the report's 4.45 to 4.52. One question came of it.
 
 ## 1. Wants your ruling or your acceptance
 
 Each of these was read and is true; what the game should do is yours to say.
+
+One from the eighteenth pass (2027-01-02):
+
+- **Kubfu in a run of one type.** A run that isn't Fighting can't carry the cub Mustard entrusts, so the towers stay shut and the Isle of
+  Armor's story stops there. May a one-type run carry Kubfu, as it may its starter? (Recommended: yes, until it is an Urshifu.)
 
 Three from the seventeenth pass (2026-12-23):
 
@@ -83,16 +91,30 @@ on that day: a Champion of any region is obeyed everywhere, and the side regions
 - section 5 (all four: GivePokemon, fly/teleport/escape, defeat, a trade in HeadlessScriptHost). Only `defeat` was read (it is as the lead says; the headless host has only the one map a test hands it). The mend moves rules out of the game's host into something both hosts call and rewrites scripts.txt: a session of its own.
 
 
-- **Flags with one name in two regions** (the seventeenth pass, each read and true). `FLAG_GOT_TOGEPI_EGG` is Kanto's Five Island's
-  and Johto's Violet City's: the first Egg taken loses the other for good. `FLAG_HIDE_ROUTE_12_SNORLAX` is FireRed's Route 12's and
-  HeartGold's: walking onto the second brings the first's Snorlax back across its road. `FLAG_GOT_HM01` to `03` make three people of
-  Johto thank a Champion of Kanto for what they haven't done. Johto's need names of their own and a step of `StoryMigration`.
-- **Clay's TM78 and Drayden's TM82** are Captivate and Sleep Talk by this game's machines, and their words describe Bulldoze and
-  Dragon Tail.
-- **A record begun by a species that evolves while its challenge rests** is never offered the battles already won.
-- **Smaller leads of the seventeenth pass, not traced to their end**: a fourth stage show takes back a fan's gift not yet collected;
-  Kubfu gone between two of the Isle of Armor's steps might stop its story; Doina and Ilie still answer the phone after the ridge;
-  `begin` at the streak house and the Battle Tree saves nothing, as the five facilities' desks do.
+- **Six machines on Unova's ground** go by Black 2's numbers, as its Leaders' did (the report's 4.50): the Giant Chasm's TM03 should be
+  Psyshock (TM133), Mistralton City's TM58 Sky Drop (TM290), the Plasma Frigate's TM67 Retaliate (TM272), Route 18's TM19 Telekinesis
+  (TM300), Victory Road's TM01 Hone Claws (TM297) and Wellspring Cave's TM47 Low Sweep (TM124). The area files are the importer's, and Black
+  2's source is not on this machine: the importer's item table wants the same change and a run of `--game black2 --data`.
+- **A streak of the Battle Hall belongs to the species it was begun with**, so a Pokémon that evolves while it rests can't go on with it.
+  Platinum's own rule; left.
+- **`begin` at the streak house and the Battle Tree saves nothing**, as the five facilities' desks do.
+- **People who go on telling what is over** (the eighteenth pass, each read and true, none of it in the way of anything): Kitakami Hall's
+  keeper counts three masks after they are stolen; Carmine stands in Mossui Town's square and in Blueberry's club room at once, still
+  waiting for her brother; Briar stays in the community center; the shop "shuts at seven" and is open all through Mochi's night; the
+  Crown Tundra's scientist, smith, turnip man and mayor speak as on the first day, and Peony of a king who may have been let go; and the
+  list of what to do next speaks of Loyalty Plaza before Kieran has been spoken to a second time.
+- **Nicoleta's skiff** never asks whether it still floats: whether a beach within reach of the course can be sailed up is not known.
+- **The navigation mesh drops over a rim the body can't climb** (found 2027-01-02 by the whole-game run of Galar, red since the land was made
+  wild on 2026-12-25): a link down (`NavBake.Open`) looks at the knee's and the head's height and at where it lands, never at the ground between,
+  so it leads over a low lip of rock whose near face is steeper than 40°, which the body slides back off. Route 3's is at (-81, 20.6, -762), on the
+  way to the Galar Mine. **A player walks round it** (walked with the game's own capsule); only what follows the mesh stops there: the bot, which then gives up fifty-seven legs
+  (`PlaythroughGalarTests`, two of its three). The mend is one check along the link, and the mesh of every open region baked again.
+- **Caves are roughened into roofs that were already thin** (`CaveRock`, since 2026-12-28): it eats the rock outward from every tunnel, the
+  roof included, by a share of what is there. `ContentTests.TheGamesOwnFilesPass` names Carpathia's tunnel under the crest (21 cm of rock),
+  the Crown Tundra's Roaring-Sea Caves (34 cm) and the Terarium's Chargestone Cavern (36 cm), each under a square metre, and six tests of
+  the baker's own lab fail on the same (`OpenWorldPlacesTests`, `OpenWorldBakeTests`, `OpenWorldPrototypeTests`, `OpenWorldCapsuleTests`: a
+  roof of 5 cm, faces turned the wrong way). Read from the code, not traced by turning it off. `TerrainWorld.Carved` could leave half a metre over every carve; then a
+  bake of the regions.
 
 ## 3. Not reached, or could not be read
 

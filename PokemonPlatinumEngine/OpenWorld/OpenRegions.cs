@@ -91,6 +91,12 @@ public static class OpenRegions
         return areas!.GetValueOrDefault(area);
     }
 
+    /// <summary>
+    /// The id of the region an open map is of, or null for a map of none (a test's). <see cref="RegionDatabase.RegionOfMap"/>
+    /// knows the grid's maps alone and answers null for every open one.
+    /// </summary>
+    public static string? RegionOf(string? map) => map != null && MapNames.TryGetValue(map, out var id) ? RegionDatabase.Get(id)?.Id : null;
+
     /// <summary>Whether a name is an open map's.</summary>
     public static bool IsOpenMap(string? name) => name != null && MapNames.ContainsKey(name);
 

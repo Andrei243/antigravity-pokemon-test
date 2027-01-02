@@ -1,14 +1,16 @@
 # The charcoal kiln in Azalea Town (plan 20 · J7). docs/scripts.md describes the language; the lines are our own, on
 # HeartGold's beats (scr_seq_T23R0201): the master's word before the well, while his apprentice is lost in Ilex Forest
-# and once HM01 is given; the apprentice's Charcoal once he is home (FLAG_GOT_CHARCOAL_FROM_AZALEA_TOWN_MAN).
+# and once he is home, by the well won back (FLAG_BEAT_AZALEA_ROCKETS) and the boy gone from the wood
+# (FLAG_HIDE_ILEX_APPRENTICE, which ilex_forest.txt sets with HM01: FLAG_GOT_HM01 is the S.S. Anne's captain's too); the
+# apprentice's Charcoal then (FLAG_GOT_CHARCOAL_FROM_AZALEA_TOWN_MAN).
 
 
 script Master
-  if flag FLAG_GOT_HM01 goto Home
-  if flag FLAG_BEAT_AZALEA_ROCKETS goto Lost
+  if flag FLAG_BEAT_AZALEA_ROCKETS goto Beaten
   say "With Team Rocket in town and the Slowpoke gone, nobody's got the heart for work. Even the kiln's gone cold."
   end
-label Lost
+label Beaten
+  if flag FLAG_HIDE_ILEX_APPRENTICE goto Home
   say "My apprentice took our two Farfetch'd into Ilex Forest to cut wood, and he still isn't back."
   say "That boy. Without wood there's no charcoal, and without charcoal there's no work. I'll go and fetch him myself."
   end
@@ -18,7 +20,9 @@ label Home
 
 
 script Apprentice
-  if flag FLAG_GOT_HM01 goto Home
+  if not flag FLAG_BEAT_AZALEA_ROCKETS goto Cold
+  if flag FLAG_HIDE_ILEX_APPRENTICE goto Home
+label Cold
   say "I'll find wood. Just watch me!"
   end
 label Home

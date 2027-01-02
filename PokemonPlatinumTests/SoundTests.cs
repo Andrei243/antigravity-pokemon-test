@@ -50,11 +50,13 @@ public class SoundTests
             Assert.All(s, x => Assert.True(float.IsFinite(x)));
             // Thunder alone rolls on for seconds; the later mechanics' set pieces (a Mega Evolution, the Z-Power, a
             // Z-Move: plan 25 · Y14) play under cues of up to 1.8 s, and are given 2; a crossing's horn or engine plays
-            // under the dark of its voyage (plan 18 · W5), and is given 3
-            Assert.InRange(sound.Duration, 0.02, name.StartsWith("thunder") ? 3.5 : name.StartsWith("crossing_") ? 3.0 : SoundBank.IsSetPiece(name) ? 2.0 : 1.0);
+            // under the dark of its voyage (plan 18 · W5), and is given 3; a brass bell on the delta's towers hums on (plan 46 · CP19)
+            Assert.InRange(sound.Duration, 0.02, name.StartsWith("thunder") ? 3.5 : name == "tower_bell" ? 2.5 : name.StartsWith("crossing_") ? 3.0 : SoundBank.IsSetPiece(name) ? 2.0 : 1.0);
             float peak = s.Max(MathF.Abs);
-            Assert.True(peak is >= 0.3f and <= 0.6f, $"{name} peaks at {peak}");
-            Assert.True(Rms(s) > 0.02, $"{name} is nearly silent");
+            // (a footfall comes several times a second under everything else: it is kept well down, and out of the bus's window)
+            bool footfall = name.StartsWith("foot_") || name.StartsWith("hoof_");
+            Assert.True(peak >= (footfall ? 0.1f : 0.3f) && peak <= (footfall ? 0.35f : 0.6f), $"{name} peaks at {peak}");
+            Assert.True(Rms(s) > (footfall ? 0.01 : 0.02), $"{name} is nearly silent");
             // A sound's ends are rounded off, so it starts and stops without a click
             Assert.True(MathF.Abs(s[0]) < 0.02f && MathF.Abs(s[^1]) < 0.02f, $"{name} clicks");
             Assert.True(MathF.Abs(s.Average()) < 0.05f, $"{name} has a DC offset");
@@ -64,7 +66,7 @@ public class SoundTests
             mixer.PlaySound(sound, AudioBus.Sound);
             var (low, high) = Loudness.Target(AudioBus.Sound);
             double loud = Loudness.Of(Render(mixer, sound.Duration + 0.1), 2, AudioMixer.Rate);
-            Assert.True(loud >= low && loud <= high, $"{name} measures {loud:0.0} dB, outside {low} to {high}");
+            Assert.True((loud >= low || footfall) && loud <= high, $"{name} measures {loud:0.0} dB, outside {low} to {high}");
         }
     }
 

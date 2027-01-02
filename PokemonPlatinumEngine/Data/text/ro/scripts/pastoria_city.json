@@ -534,5 +534,17 @@
         "Noroiul alunecă de pe ei. Ciudat, nu?"
       ]
     }
+  ],
+  "ParasolLady": [
+    {
+      "en": [
+        "Do you ever dress your Pokémon up? It passes a rainy afternoon like nothing else.",
+        "Here, start with this!"
+      ],
+      "text": [
+        "Îți gătești vreodată Pokémonii? Nimic nu alungă mai bine o după-amiază ploioasă.",
+        "Uite, începe cu asta!"
+      ]
+    }
   ]
 }

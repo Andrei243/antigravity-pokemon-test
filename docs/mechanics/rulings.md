@@ -2935,13 +2935,13 @@ scenes, who stands where, the battles and the gifts, and nothing of their text.
   ranch and the Town Map handed over, the owners' lost Herdier found in the grove beside Team Plasma's first grunt, who
   runs and leaves TM21 behind, Alder's lesson at home (two of the school's pupils, Seymour's monkey weak to the starter
   and Cassie's strong, then five Oran Berries), Cheren's Gym (Pedro and Serena first, then `unova_leader_cheren`, the
-  Basic Badge and TM83), Bianca's TM27 and Cheren taking Hugh's challenge outside the school, the hiker on Route 20 who
+  Basic Badge and TM286, Work Up), Bianca's TM27 and Cheren taking Hugh's challenge outside the school, the hiker on Route 20 who
   wants a Badge, and Cheren's dark-grass advice and three Pecha Berries. Hugh's teams are `unova_rival`, `_2` and `_3`
   (then `_4` to `_6`) by the starter: his is the one strong against it.
 - **Our tellings where Black 2's are another's.** Hugh doesn't follow the player round town (Black 2's follower walk):
   he looks on his own side and catches up at the outlook's steps. The Town Map is one item; the second is a flag of
   ours (`FLAG_UNOVA_HUGHS_TOWN_MAP`) until it is handed over. The C-Gear, the Xtransceiver's numbers, the nickname
-  question and Bianca's Habitat List are left out (no such device or screen yet). Cheren's TM83 is our data's TM83
+  question and Bianca's Habitat List are left out (no such device or screen yet). Cheren's TM83 was our data's TM83
   (Platinum's table, Natural Gift), not Black 2's Work Up: the item table is Platinum's. The gate's guard turns back a
   player with no Pokémon in the gate house as well as the town's own row (`VAR_UNOVA_ASPERTIA` 1).
 - **Flags and variables.** The decompilation's are by value (`EVENT_FLAG_0x02e9`), which the importer writes as
@@ -2975,7 +2975,7 @@ the scenes, who stands where, the battles and the gifts, and nothing of their te
 - **The chapter**: the gate's guard gives two Great Balls; Roxie and her father, the captain of Virbank's ship, argue
   in the street as the player comes in, and he leaves for Pokéstar Studios; the studios' man turns the player back at
   the north gate until the Toxic Badge; the Gym's guide gives Fresh Water; Roxie can't hear a challenger over her band
-  until Nicky and Billy Jo are beaten, then battles (`unova_leader_roxie`) for the Toxic Badge and TM09; on the way out
+  until Nicky and Billy Jo are beaten, then battles (`unova_leader_roxie`) for the Toxic Badge and TM129, Venoshock; on the way out
   the studios' scout stops the player and Roxie runs to fetch her father; Team Plasma's three grunts face Roxie and Hugh
   on the dock, the player beats the one in charge (`unova_team_plasma_grunt_44`), the grunts flee and Roxie gives HM01;
   Hugh searches Route 20, where the grunt who ran that way is beaten in the dark grass (`unova_team_plasma_grunt_48`)
@@ -2986,8 +2986,8 @@ the scenes, who stands where, the battles and the gifts, and nothing of their te
   Roxie's words. The Xtransceiver's call as the player comes in is left out. The grunts on the dock flee east along the
   quay, where Black 2 runs them west through the town past the player. The terminal's captain stands at the top of the
   hall: Black 2's tile is cut away with the berth behind it. The voyage to Castelia City is part c's (Castelia's streets
-  stand on rails the importer doesn't read yet): until then the captain is still warming his engines. TM09 is our data's
-  TM09 (Platinum's table). The Poké Toy's item ball is held back: our item table has no such item. The complex's three
+  stand on rails the importer doesn't read yet): until then the captain is still warming his engines. TM09 was our data's
+  TM09 (Platinum's table) until 2027-01-02 ("The eighteenth pass's rulings"). The Poké Toy's item ball is held back: our item table has no such item. The complex's three
   workers battle when spoken to, without waiting for the foreman to ask.
 - **Flags and variables**, ours where Black 2's are by value: `VAR_UNOVA_VIRBANK` is `0x40ac` (0, 2 to 8 as Black 2
   counts them, its 1 being the call), `_VIRBANK_GYM` `0x40aa`, `_VIRBANK_GATE` `0x4151`, `_COMPLEX_TALK` `0x40dd`, and
@@ -3021,7 +3021,7 @@ scenes, who stands where, the battles and the gifts, and nothing of their text.
   player's starter); the grunts flee, Burgh comes along the passage, Hugh hands over HM04 and goes after the rest of
   Team Plasma, a stranger in a white coat praises the battle and slips away, and Burgh goes back to his Gym; Iris, back on
   Thumb Pier, sends the player to the Gym, whose door Clyde leaves; Burgh's battle (`unova_leader_burgh`) gives the
-  Insect Badge and TM76; on the plaza the stranger looks over the team, names himself Colress and goes to wait on Route
+  Insect Badge and TM105, Struggle Bug; on the plaza the stranger looks over the team, names himself Colress and goes to wait on Route
   4, where he wakes the row of Crustle everyone took for boulders, battles the player (`unova_colress`), gives a Protein
   and goes on north.
 - **Castelia's avenue and the street across its north stand on Black 2's rails.** Black 2 lays both out on rails, whose
@@ -3047,7 +3047,7 @@ scenes, who stands where, the battles and the gifts, and nothing of their text.
   reaches Burgh's own room through the honey by a script's warp; the room is cut to what its ways in reach, so Burgh's
   room has nothing. The honey's puzzle is left for later: the Harlequins stand in the hall (two moved off the walls
   their cocoons hang over), and Burgh waits at the head of it (a person of ours, `FLAG_UNOVA_HIDE_BURGH_GYM`, shown once
-  he is back from the sewers). The hall is Bug's (`arenaType`), the Gym's building Bug's colour. TM76 is our data's TM76
+  he is back from the sewers). The hall is Bug's (`arenaType`), the Gym's building Bug's colour. TM76 was our data's TM76
   (Platinum's table), as Roxie's TM09.
 - **Left out, for later sessions**: the Castelia Harlequin Hunt (its medals are plan 13 · V9's; its Bicycle is the beat
   kept, and a Champion who brought one of their own is told so); Mode Street's ice-cream stand and its daily sale (its
@@ -3085,7 +3085,7 @@ their text.
   (`unova_rosa`, `_2`, `_3` and `unova_nate`, `_2`, `_3` for Snivy, Tepig and Oshawott, Black 2's `0x4030`), and who
   gives a Vs. Recorder; in the amusement park the Nimbasa Gym's guide gives Fresh Water, three models step down the
   runway to battle in turn (`unova_beauty_nikola`, `_fleming`, `_amp_re`), and Elesa (`unova_leader_elesa`) gives the
-  Bolt Badge and TM72; back in the city Hugh faces four of Team Plasma on the street west to Route 5, the player beats
+  Bolt Badge and TM130, Volt Switch; back in the city Hugh faces four of Team Plasma on the street west to Route 5, the player beats
   two (`unova_team_plasma_grunt_4` and `_47`), they flee, and Hugh tells of his sister's Purrloin, heals the team and
   goes on.
 - **Our tellings where Black 2's are another's.** The Gym's runway is three triggers of ours, each model stepping down
@@ -3097,7 +3097,7 @@ their text.
   it with shops, only talks: the avenue's shops are left. The daily gifts and games of Route 4's houses (the fast
   Pokémon's reward, the Cottonee for Petilil trade, the waitress's cry quiz) only talk of themselves. The Braviary that
   lands on Route 4 on Thursdays, the Anville delivery man and his Pokémon, the Battle Institute's girl and the Gym
-  guide at the park's door are left out. TM72 is our data's TM72 (Platinum's table), as Burgh's TM76.
+  guide at the park's door are left out. TM72 was our data's TM72 (Platinum's table), as Burgh's TM76.
 - **The places**: Nimbasa builds in a way of its own (`Architecture.Funfair`, the style guide's row); its stadiums,
   theater and Ferris wheel are halls (the wheel a hall until it is drawn as one, part b), and the park's two archways
   (`c4_gate`) are ground walked under, since a gate house there shut the Gym away. Route 4's houses of flats are
@@ -3153,7 +3153,7 @@ the order of the scenes, who stands where, the battles and the gifts, and nothin
   leaves out: ours is a hall of the mine (`Data/maps/DriftveilCity_Gym.json`) with rock walls zigzagging up it and the
   seven workers of the original's Gym on its shifts, reached from the lobby by the lift's car at the head of its path (an
   overlay exit; Black 2's switch beside it is read for its words). Clay (`unova_leader_clay`) gives the Quake Badge and
-  TM78 (our data's TM78, Platinum's table). Outside, Clay and Hugh: Hugh asks why Clay let the former members stay, and
+  TM114, Bulldoze (until 2027-01-02 our data's TM78, Platinum's table). Outside, Clay and Hugh: Hugh asks why Clay let the former members stay, and
   Clay tells them both of the Pokémon World Tournament south of the city (`0x40c3` 4 to 5). The motorcyclist who
   explains Triple and Rotation Battles only talks until plan 14 builds them; the market's goods, the flats' upper floors
   and the World Tournament beyond its gate (whose south door stays shut) are left.
@@ -3312,13 +3312,13 @@ value can't be named in a script).
   the professor), N alone in its long corridor (he is gone after one word; Colress's grunts and N's later scenes are part
   b's). In Mistralton City Professor Juniper and Skyla meet the player on the road (the Master Ball for the Pokédex, once;
   `VAR_UNOVA_MISTRALTON` 1): the professor goes on to the Celestial Tower, Skyla to her Gym. Skyla's Gym (2, the Jet
-  Badge, TM62) is a maze of wind with five pilots; the professor in the tower gives a Lucky Egg once and, once the Badge is
+  Badge, TM104) is a maze of wind with five pilots; the professor in the tower gives a Lucky Egg once and, once the Badge is
   won, goes back to the cargo hall (3); there Skyla asks whether the player is ready, Bianca dashes in for the ride, and the
   plane flies to Lentimas Town (4: a scene of the fade and lines over the dark, as the voyage to Castelia is). In Lentimas
   Town Juniper tells of the two stones, the dragons in them and Drayden of Opelucid City, and Bianca goes on to Reversal
   Mountain (`VAR_UNOVA_LENTIMAS` 1); an attendant on the strip flies anyone back to Mistralton City.
 - **The Jet Badge** is the region's sixth (`givebadge jet`, the order of `unova.json`'s badges); Skyla's team is Black 2's
-  (`unova_leader_skyla`), TM62 is the Gym's TM in our data's table (Platinum's, which the importer fills).
+  (`unova_leader_skyla`), the Gym's TM is TM104, Acrobatics, Black 2's TM62 (until 2027-01-02 our data's TM62).
 - **The Celestial Tower** has five floors on the original's plans; its spiral ramp is a rail Black 2 rides and the importer
   leaves out, so each floor has a way up at a tile of its own and a way down at the strip the original gives (overlay
   `exits` and `doors`), as Castelia's avenue has. The great bell at the summit may be rung by anyone; Black 2's Mesprit,
@@ -3409,7 +3409,7 @@ Seaside Cave and the Frigate's rooms) is the next session's.
   as platforms over a void: ours joins them with six exits of the overlay (the entrance hall's corridor to the first platform, that to
   the second, the third and the fourth, and the last back to the first), with the five veterans standing on the platforms where the
   overlay puts them (`at`) and Drayden in the strip at the top. Black 2's Triple and Rotation battles (the veterans', the Gym's own, the
-  Battle House's) are fought as single ones until plan 14 · B6 and B7. The Legend Badge is the region's seventh; Drayden gives TM82 as the
+  Battle House's) are fought as single ones until plan 14 · B6 and B7. The Legend Badge is the region's seventh; Drayden gives TM128, Dragon Tail (until 2027-01-02 TM82), as the
   data's table, Platinum's, fills it.
 - **The Village Bridge's rooms are not built.** Its houses stand on Black 2's rails, which give a warp no tile (as Castelia's avenue's
   do): the bridge, its gates and its trainers and balls are open and its seven rooms (the stone house, the restaurant, the Hip Waders'
@@ -3437,7 +3437,7 @@ scripts, read for the order alone) on flags of ours. `VAR_UNOVA_HUMILAU` is the 
 - **The order of the chapter.** The gate north of Undella Town (`MarineTubeGate_Undella`) turns the player back until Opelucid's
   chapter has ended (`VAR_UNOVA_OPELUCID` 7; our trigger, `VAR_UNOVA_TUBE`); the Marine Tube leads to Humilau City's gate. Hugh waits by
   the Gym and sends the player to the beach (1), where Marlon goes back to his Gym (2); his battle gives the Wave Badge, the region's
-  eighth, and TM55 as the data's table, Platinum's, fills it (3). Coming out, Hugh and Marlon talk (Marlon's question of whether Team
+  eighth, and TM214, Scald (until 2027-01-02 the data's TM55) (3). Coming out, Hugh and Marlon talk (Marlon's question of whether Team
   Plasma is bad, answered either way) and Hugh sends the player to Route 22 (4), where Colress gives his machine and tells of the Seaside
   Cave (5). The machine wakes the Crustle lying like a boulder before the cave's way out to Route 21's east beach (a wild battle at level
   42; it scuttles off whatever happens and the machine breaks). On the beach Hugh finds the anchored Frigate and Marlon throws down the
@@ -15148,6 +15148,47 @@ FIELD HELPERS an HM's move is needed by nobody, but the rule is the original's a
   wait for the ridge (`FLAG_CARPATHIA_PROFESSORS_GONE`) as well as for the Hall of Fame.
 - **The sparring room's streak is rested and taken up again**, as its section said and its coach never offered.
 
+## The eighteenth pass's rulings (2027-01-02)
+
+- **A Unova Leader's machine holds the move Black 2 gives there.** Plan 36 · TR9 numbered the later games' machines on from Platinum's
+  TM92, so Black 2's own numbers hold Platinum's moves here (its TM83, Work Up, was our Natural Gift). Cheren gives TM286 Work Up, Roxie
+  TM129 Venoshock, Burgh TM105 Struggle Bug, Elesa TM130 Volt Switch, Clay TM114 Bulldoze, Skyla TM104 Acrobatics, Drayden TM128 Dragon
+  Tail and Marlon TM214 Scald; the flags keep Black 2's numbers, since saves have them. Whoever has been given the old one keeps it.
+- **What is done in Kanto is not done in Johto, nor the other way** where the two games' data share a flag's name: Five Island's Egg has a
+  flag of its own (`FLAG_KANTO_GOT_TOGEPI_EGG`; an older save's one flag was his unless Elm's aide has gone home), HeartGold's Snorlax on
+  Route 12 another (`FLAG_JOHTO_HIDE_ROUTE_12_SNORLAX`, the overlay's `hiddenBy`), and the kiln in Azalea, Chuck's wife and the gentleman
+  of the Dance Theater go by what Johto's own scripts set. A flag that two regions' scripts name is asked about only where either's
+  answer is the same.
+- **A story goes on for a run that can never have what it asks for.** Ogerpon goes out into its valley once beaten by a run that can't
+  catch it (`if rule nocatching "Ogerpon"`), and its masks are left with the player; the temple of two colours counts a titan stood before
+  and had nowhere, or any of the three for a team of two at most (`rule pair`); the temple of ice is knocked at by a run that catches
+  nothing or has one type; and Mustard has another cub for whoever has lost theirs before the towers (`if not owns "Kubfu"`). Whether a
+  run can catch a Pokémon is asked of the one that was met, its form and a randomised run's other species with it.
+- **A gift a script goes on to ask for is never swapped** in a randomised run: `has`, `owns`, `team pick` and `choosepokemon` all ask.
+- **A region's grant works in that region**: Galar's bike on the water, Carpathia's boat and its glide. An open map's region is
+  `OpenRegions.RegionOf`; `RegionDatabase.RegionOfMap` knows the grid's maps alone. The pony's one power stays its dash: the boat and
+  the glide are the walker's.
+- **Whoever is afloat on foot where the mount swims is on it** in the next free frame, whatever put them there.
+- **Honey isn't spent in an open map**, where every wild Pokémon is seen and none hides in the grass; a sweet smell draws nothing there.
+- **Area Zero has a way up.** Once the friends are home, the machine in the Zero Lab takes the player to the Zero Gate; the crater's
+  ledges are still jumped one way.
+- **The Max Lair says what it is about to ask**: one of the haul comes home, named one at a time, and whoever is passed by goes back down.
+- **No running** holds for a wild Pokémon met under the Frontier's rules as well (a raid of the lair, the Battle Pike, the Pyramid).
+- **Blueberry Points** for a Trainer are the students' (`BlueberryPoints.Students`); the four, the Champion and the friends pay by their
+  own scripts.
+- **A fan of the stage show keeps the gift they brought** until it is taken: the next show's is the next empty-handed fan's, and with all
+  three waiting nobody brings another.
+- **On the clock** (battles in real time):
+
+| Rule | In real time |
+|---|---|
+| A Mega's end | its own ability is back and has done what it does on coming in; the weather its Mega form brought goes |
+| Eerie Spell | the last move is 4.5 s longer away (Spite's 6 s for four PP, three of them) and no PP is taken |
+| Encore, Disable, Spite, Eerie Spell on a move with no PP | work: PP isn't asked for there |
+| Smack Down, Thousand Arrows | one brought down out of the air loses its strike (Thousand Arrows reaches one up there, in turns as well) |
+| The end of an Outrage or an Uproar | the blow still being wound up is lost with it; a flinch ends an Outrage with no confusion, as in turns |
+| Heal Pulse, Floral Healing | no mind uses them on the Pokémon it is fighting |
+
 ## Wild Pokémon that swim in the open maps (2026-12-23, plan 32 · OW7's water zones)
 
 OW7's zones stood on walked ground only, so the delta, the sea and the lakes of the open regions had nobody in them and
@@ -15383,7 +15424,7 @@ Ours, every number of it (`LiveNumbers`). **It is the trainer's**, not a Pokémo
 | A move at full force | a third |
 
 - **Mega Evolution**: with the gauge full, a Key Stone and the Pokémon's own stone, the next move told Mega Evolves it first; the clock stands while it is watched. The gauge drains while the Mega is out, nothing fills it meanwhile (or it would never end), and with nothing left the Pokémon has its own form and ability back, which doesn't act again as on entry. **Called back, a Mega keeps its form and the gauge stands still.** One that faints leaves what was in the gauge, and is itself again once it has left, so a Revive brings no Mega back. Once a battle is the rule of turns; here it is as often as the gauge is full, one at a time.
-- **Full force**: a move the Pokémon has **mastered**, told from a third of the gauge, does a quarter more damage; one that does none makes what it brings up last a quarter longer (a screen, a weather, a terrain, a Tailwind, a Taunt, a sleep). An attack is paid for as it lands, on somebody or on bare ground; a move that made nothing last longer costs nothing. It needs no Key Stone. Mastered as in Hisui, ten levels past the one the move is learned at (`Mastery`), learned as a battle in real time is made.
+- **Full force**: a move the Pokémon has **mastered**, told from a third of the gauge, does a quarter more damage; one that does none makes what it brings up last a quarter longer (a screen, a weather, a terrain, a Tailwind, a Taunt, a sleep). An attack is paid for as it lands, on somebody or on bare ground; a move that made nothing last longer costs nothing. It needs no Key Stone. An attack sent ahead (Future Sight, Doom Desire) has its quarter as it comes down; a move full force makes nothing of can't be told at it (what a blow gives back, a share of the HP left, a knock-out, Bide). Mastered as in Hisui, ten levels past the one the move is learned at (`Mastery`), learned as a battle in real time is made.
 - **One button** (G, the pad's right stick pressed) goes through what the gauge can do now with the next move: a Mega Evolution, full force, nothing. What is armed stays armed until a move takes it; an unmastered move told meanwhile goes as it is.
 - **A trainer of the other side** has a gauge only with a Key Stone, fills it by the same landings and Mega Evolves with its next move as soon as it is full, where in turns it does at once. None tells a move at full force. A wild Pokémon has none.
 - **A run with none of the later mechanics** has no gauge.

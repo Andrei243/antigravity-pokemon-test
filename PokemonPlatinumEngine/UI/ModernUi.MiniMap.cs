@@ -65,7 +65,13 @@ internal static partial class ModernUi
         {
             float turn = north + k * MathF.PI / 2f;
             var at = middle + new Vector2(MathF.Sin(turn), -MathF.Cos(turn)) * rim;
-            string letter = Text.Of($"field.miniMap.compass.{(k == 0 ? "north" : k == 1 ? "east" : k == 2 ? "south" : "west")}");
+            string letter = k switch
+            {
+                0 => Text.Of("field.miniMap.compass.north"),
+                1 => Text.Of("field.miniMap.compass.east"),
+                2 => Text.Of("field.miniMap.compass.south"),
+                _ => Text.Of("field.miniMap.compass.west")
+            };
             float stud = (k == 0 ? 13.5f : 10f) * size, tall = (k == 0 ? 20f : 14f) * size;
             UiShapes.Circle(at + new Vector2(0f, 1.5f), stud + 1f, new Color((byte)16, (byte)18, (byte)34, A(0.45f)));
             UiShapes.Circle(at, stud, k == 0 ? new Color((byte)255, (byte)255, (byte)255, A(1f)) : new Color((byte)44, (byte)52, (byte)78, A(1f)));

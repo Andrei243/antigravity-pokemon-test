@@ -50,6 +50,9 @@ public sealed partial class ScriptRunner
     // The region a harbour's question chose to sail to (plan 18 · W8), handed to the crossing at "travel go"
     private string? travelPick;
     private BattleOutcome lastOutcome;
+
+    /// <summary>The wild Pokémon the script last met, by the name its line gave it (a randomised run meets another species under it).</summary>
+    private (string Named, Pokemon Wild)? wildMet;
     private string lastItem = "";
 
     // The last lottery drawn, and the day's ticket (plan 06 · R14a)
@@ -137,6 +140,7 @@ public sealed partial class ScriptRunner
         Pokemon? pokemon = null, NPC? pair = null, (string Place, string Key)? sign = null)
     {
         ownPokemon = pokemon;
+        wildMet = null;
         Pair = pair;
         ownItem = item ?? (subject is { Item: { } held } ? ((string, int)?)(held, Math.Max(1, subject.ItemCount)) : null);
         ownFlag = flag ?? subject?.HiddenBy;
@@ -963,6 +967,7 @@ public sealed partial class ScriptRunner
                 if (!swapped && !string.Equals(species.Name, i.Name, StringComparison.OrdinalIgnoreCase)) wild.ChangeForm(i.Name);
                 // One met fused has its partner in it (plan 33 · GL9: Calyrex on its steed, whom the Reins of Unity part once caught)
                 if (i.Op == Op.WildBattle && wild.Form != null) FormChanges.MeetFused(wild, Math.Max(1, i.Number - 5), host.Chance);
+                if (i.Op == Op.WildBattle) wildMet = (i.Name, wild);
                 // One that holds something (the eon Pokémon's Soul Dew, plan 21 · H12)
                 if (i.Op == Op.WildBattle && i.Other.Length > 0) wild.HeldItem = ItemDatabase.Get(i.Other);
                 // One met already worn down (plan 46 · CP25b: `hp 33`, Furtunaur after the binding), its share of HP in hundredths
@@ -3012,6 +3017,8 @@ public sealed partial class ScriptRunner
             Query.Granted => FieldMoveRules.Of(c.Name) is { } grantedMove && host.Granted.Contains(grantedMove),
             // "has var VAR_X" asks after the species whose National Pokédex number the variable holds (plan 19 · K9, part c)
             Query.Has => SpeciesAskedAbout(c) is { } asked && host.Party.Members.Any(p => p.Species.Name == asked && (c.Place == null || p.MetLocation == c.Place)),
+            // ...anywhere among the player's own (found 2027-01-02: a Kubfu lost before the towers stopped the Isle of Armor's story)
+            Query.Owns => host.Owns(c.Name),
             Query.Yes => Result == 1,
             Query.No => Result == 0,
             Query.Won => lastOutcome == BattleOutcome.Won,
@@ -3043,7 +3050,11 @@ public sealed partial class ScriptRunner
             Query.NationalDex => host.NationalDex,
             Query.Objective => host.ShowsObjectives && Objectives.Current(host.Story, host.Region) != null,
             // The ways to play (plan 13 · V5)
-            Query.Rule => c.Other is { Length: > 0 } of && Data.PokemonDatabase.Get(of) is { } asked ? host.Rules.NeverCatches(asked) : host.Rules.Has(c.Name),
+            // (whoever the wild battle just fought was really with, a randomised run's other species among them; else the
+            // species by its name, or the form of one: "Articuno-Galar")
+            Query.Rule when c.Other is { Length: > 0 } && wildMet is { } met && met.Named == c.Other => host.Rules.NeverCatches(met.Wild),
+            Query.Rule => c.Other is { Length: > 0 } of && (PokemonDatabase.Get(of) ?? PokemonDatabase.SpeciesOfForm(of)) is { } asked
+                ? host.Rules.NeverCatches(asked, asked.Forms?.FirstOrDefault(f => f.Name == of)) : host.Rules.Has(c.Name),
             // The Masters' Hall (plan 14 · B15): the chosen one's master beaten already
             Query.Titled => chosenMember is { IsEgg: false } titled && MasterTitles.Holds(story, titled.Species.Name),
             // IsMirageIslandPresent (plan 21 · H12, part h)
@@ -3125,7 +3136,8 @@ public sealed partial class ScriptRunner
         return match.Groups[1].Value switch
         {
             "var" when argument.Length > 0 => Value(argument).ToString(),
-            "lead" => host.Party.Members.FirstOrDefault()?.DisplayName ?? "your Pokémon",
+            // (an Egg at the head is passed by, as whoever asks for the first of the team passes it)
+            "lead" => (host.Party.Members.FirstOrDefault(p => !p.IsEgg) ?? host.Party.Members.FirstOrDefault())?.DisplayName ?? "your Pokémon",
             // (the starters by their slots, named as the species the slot goes to in a randomised run: plan 13 · V6)
             "starter" => NameOfSpecies(Shown(host.Story.PlayerStarter)),
             "rivalstarter" => NameOfSpecies(Shown(host.Story.RivalStarter)),

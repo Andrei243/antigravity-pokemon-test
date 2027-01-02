@@ -1,0 +1,14 @@
+# Route 204, its northern half (plan 01 · M5). docs/scripts.md describes the language; the lines are our own, on the original's
+# beats (scripts_route_204_north.s).
+
+# The Ace Trainer who teaches at the Trainers' School gives TM78 away, once (the original's Route204North_AceTrainerF;
+# FLAG_RECEIVED_ROUTE_204_NORTH_TM78); her lesson is the overlay's own lines
+script AceTrainerF
+  face self player
+  if flag FLAG_RECEIVED_ROUTE_204_NORTH_TM78 goto Lesson
+  say "You look like someone who does the homework. Here, take this TM along!"
+  give "TM78"
+  setflag FLAG_RECEIVED_ROUTE_204_NORTH_TM78
+label Lesson
+  sayown
+  end

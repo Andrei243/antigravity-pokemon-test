@@ -209,6 +209,12 @@ internal static class MoveSightings
         return (ranks, maps);
     }
 
+    /// <summary>
+    /// Machines given in places earlier than the batch that drew their move, since that batch was written: the move stays
+    /// its batch's (Captivate Y8b's; the woman of Route 204's north gives TM78 since the eighteenth bug pass, 2027-01-02).
+    /// </summary>
+    private static readonly HashSet<(string Place, string Machine)> GivenSince = new() { ("route_204_north", "TM78") };
+
     /// <summary>Places that come early in the order of opening but that only Surf leads to.</summary>
     private static readonly HashSet<string> OverWater = new(StringComparer.OrdinalIgnoreCase) { "route_219", "route_220" };
 
@@ -266,6 +272,7 @@ internal static class MoveSightings
         }
         void Item(string? item, string place, string how)
         {
+            if (GivenSince.Contains((place, item ?? ""))) return;
             if (item != null && ItemDatabase.Get(item) is { } data && MoveTeaching.IsMachine(data)) Saw(data.TeachesMove!, place, $"{data.Name} ({how})");
         }
         void Scripts(string file, string place)

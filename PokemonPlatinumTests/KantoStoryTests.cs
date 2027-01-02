@@ -2410,16 +2410,16 @@ public class KantoStoryTests
         // Not yet: the lead's friendship is short of the most
         game.Party.Members[0].Friendship = 254;
         game.Talk(gentleman);
-        Assert.False(game.Story.Has("FLAG_GOT_TOGEPI_EGG"));
+        Assert.False(game.Story.Has("FLAG_KANTO_GOT_TOGEPI_EGG"));
         // With a full team he asks the player to come back, and gives nothing
         game.Party.Members[0].Friendship = 255;
         while (game.Party.Members.Count < 6) game.Party.Members.Add(new Pokemon(PokemonDatabase.Get("Rattata")!, 5));
         game.Talk(gentleman);
-        Assert.False(game.Story.Has("FLAG_GOT_TOGEPI_EGG"));
+        Assert.False(game.Story.Has("FLAG_KANTO_GOT_TOGEPI_EGG"));
         // With room, a Togepi Egg, once
         game.Party.Members.RemoveAt(5);
         game.Talk(gentleman);
-        Assert.True(game.Story.Has("FLAG_GOT_TOGEPI_EGG"));
+        Assert.True(game.Story.Has("FLAG_KANTO_GOT_TOGEPI_EGG"));
         var egg = Assert.Single(game.Party.Members, p => p.IsEgg);
         Assert.Equal("Togepi", egg.Species.Name);
         game.Talk(gentleman);

@@ -76,6 +76,9 @@ public sealed partial class BattleCore
     /// <summary>Whom a fit of paralysis or of love has just taken, until the driver has asked (<see cref="LiveSeized"/>).</summary>
     private readonly HashSet<Place> seized = new();
 
+    /// <summary>Whom a Smack Down has just brought out of the air, or whose rampage is just over, until the driver has asked (<see cref="LiveCutShort"/>).</summary>
+    private readonly HashSet<Place> cutShort = new();
+
     /// <summary>Moves put further off by Spite or a Grudge, until the driver has taken them (<see cref="LiveSetBacks"/>).</summary>
     private readonly List<(Place Who, MoveData Move, int Ticks)> setBacks = new();
 
@@ -489,6 +492,9 @@ public sealed partial class BattleCore
     internal void LiveBroken(Place who)
     {
         var b = At(who);
+        // (told again at once it lands, and nothing would be left to say that it was ever lost)
+        b.Volatile.RampageTurns = 0;
+        b.Volatile.UproarTurns = Math.Min(b.Volatile.UproarTurns, 1);
         Unlock(b);
         b.Turn.MoveFailed = true;
         if (b.Pokemon != null) failedOnTurn[b.Pokemon] = Turn;
@@ -503,6 +509,18 @@ public sealed partial class BattleCore
     /// <summary>Whether a fit of paralysis or of love has just taken the Pokémon in a place, which is used up.</summary>
     internal bool LiveSeized(Place who) => seized.Remove(who);
 
+    /// <summary>
+    /// Whether what the Pokémon in a place was getting ready is over with what it was part of (a strike out of the air, the
+    /// last of an Outrage), which is used up.
+    /// </summary>
+    internal bool LiveCutShort(Place who) => cutShort.Remove(who);
+
+    /// <summary>
+    /// Whether full force makes anything of a move: not of a share of what is left, a knock-out or what a blow gives back,
+    /// which are whole on the clock whoever tells them, nor of a Bide.
+    /// </summary>
+    internal bool LiveForceTells(Move move) => !EffectOf(move.Data).WholeOnTheClock && move.Data.Effect != "Bide";
+
     /// <summary>The moves Spite and a Grudge have put further off since last asked, and by how long.</summary>
     internal List<(Place Who, MoveData Move, int Ticks)> LiveSetBacks()
     {
@@ -510,6 +528,9 @@ public sealed partial class BattleCore
         setBacks.Clear();
         return taken;
     }
+
+    /// <summary>Whether a move has nothing left: never on the clock, where PP is neither spent nor asked for.</summary>
+    private bool HasRunOut(Move move) => move.CurrentPP == 0 && !IsLive;
 
     private void SetBack(Battler b, Move move, double seconds)
     {
@@ -543,6 +564,8 @@ public sealed partial class BattleCore
         var b = At(who);
         BeginLiveAction();
         if (GiveBackMega(b.Pokemon!, b)) Say(Text.Of("battle.megaOver", ("pokemon", b.Name))).With(Reshaping(b));
+        // (strong winds or a strong sun that came with the Mega's own ability go with it)
+        CheckStrongWeather(null);
         EndLiveAction();
     }
 
@@ -558,6 +581,9 @@ public sealed partial class BattleCore
         if (stands == null) return true;
         stands.Volatile.Types = null;
         stands.Volatile.AddedType = null;
+        // What it did as it came in it has done: Mega Evolving had wiped the marks, and the foe was Intimidated again as each Mega ended
+        foreach (var (done, _) in EntryPhases) stands.Volatile.Announced |= done;
+        stands.Volatile.Announced |= EntryCheck.Other;
         if (stands.Volatile.Original is { } o)
         {
             if (o.AbilityKept) o.AbilityName = p.AbilityName;

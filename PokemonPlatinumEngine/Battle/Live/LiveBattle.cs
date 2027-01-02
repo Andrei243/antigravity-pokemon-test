@@ -661,6 +661,7 @@ public sealed partial class LiveBattle
                 Break(place);
                 body.HeldUntil = Math.Max(body.HeldUntil, Tick + LiveTimes.Seized);
             }
+            if (Core.LiveCutShort(place) && b.IsActive) Break(place);
             if (b.IsActive && b.Pokemon is { } p && IsDrowsy(b) != drowsy.Contains(p))
             {
                 if (drowsy.Remove(p)) Stretch(place, p, 100, LiveNumbers.DrowsyCooldown);

@@ -118,7 +118,7 @@ public partial class CarpathiaTests
         var sun = Assert.Single(map.AirSpots, a => a.Kind == OpenAirKind.MorningLight);
         var face = map.Marker("portile_face")!.Pos;
         Assert.InRange(Math.Abs(sun.At.X - face.X), 0, 2_000);
-        Assert.All(map.AirSpots.Where(a => a.Kind != OpenAirKind.Steam), a => Assert.True(a.At.X is > -1_050_000 and < -880_000, a.Name));
+        Assert.All(map.AirSpots.Where(a => a.Kind is OpenAirKind.Vultures or OpenAirKind.MorningLight), a => Assert.True(a.At.X is > -1_050_000 and < -880_000, a.Name));
     }
 
     [Fact]

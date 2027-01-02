@@ -190,7 +190,7 @@ internal static partial class ModernUi
         // (on a pad the bag has no button of its own: it is on the panel MENU opens)
         bool ownButton = InputManager.LastDevice != InputDevice.Pad || Prompts.PadName(GameAction.LiveBag) != null;
         if (ownButton || busy > 0f)
-            right = LiveChip(right, busy > 0f ? $"{Text.Of("liveBattle.bag")} {Tenths(busy)}" : Text.Of("liveBattle.bag"), ownButton ? GameAction.LiveBag : null, busy > 0f ? LiveQuiet : Color.White);
+            right = LiveChip(right, busy > 0f ? Text.Of("liveBattle.bag") + " " + Tenths(busy) : Text.Of("liveBattle.bag"), ownButton ? GameAction.LiveBag : null, busy > 0f ? LiveQuiet : Color.White);
         LiveChip(right, Text.Of("liveBattle.menu"), GameAction.Menu, Color.White);
         // Nobody out: how long is left to say who comes in
         if (view.ChoosesFor is not (>= 0f and var chooses)) return;

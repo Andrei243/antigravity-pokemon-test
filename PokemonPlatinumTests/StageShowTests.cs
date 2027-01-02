@@ -233,6 +233,31 @@ public class StageShowTests
         Assert.NotEqual(fan, next.Fan);
     }
 
+    [Fact]
+    public void AFansGiftIsNotTakenBackByTheShowsAfterIt()
+    {
+        // Four shows with nobody in the lobby spoken to: the first fan keeps what they came with
+        var records = new ShowRecords();
+        records.GiveTrunk();
+        ShowRun Played()
+        {
+            var run = new ShowRun(Show(), Player("paper_crown_gold"), 2);
+            run.PlayOut();
+            return run;
+        }
+        var first = ShowFans.Finish(records, Played());
+        ShowFans.Finish(records, Played());
+        ShowFans.Finish(records, Played());
+        var waiting = ShowFans.Keys.ToDictionary(k => k, k => records.WaitingWith(k));
+        Assert.DoesNotContain(null, waiting.Values);
+        ShowFans.Finish(records, Played());
+        foreach (string key in ShowFans.Keys) Assert.Equal(waiting[key], records.WaitingWith(key));
+        // Once one of them has been thanked, the next show's gift is that fan's to hold
+        records.TakeFrom(first.Fan);
+        ShowFans.Finish(records, Played());
+        Assert.NotNull(records.WaitingWith(first.Fan));
+    }
+
     // ------------------------------------------------------------------ the scripts, headless
 
     private static HeadlessScriptHost Play(string script, ShowRecords records, Action<HeadlessScriptHost>? ready = null)

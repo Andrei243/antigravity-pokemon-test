@@ -248,7 +248,9 @@ public partial class JohtoStoryTests
 
         // Elm, once the Egg from his aide has hatched
         Pokegear.Register(story, "prof_elm");
+        story.GiveBadge(RegionDatabase.Johto, "Zephyr");
         story.Set("FLAG_GOT_TOGEPI_EGG");
+        story.Set("FLAG_HIDE_VIOLET_POKECENTER_AIDE");
         Assert.Null(StoryCalls.Due(story, party, boxes));
         party.Add(new Pokemon(PokemonDatabase.Get("Togepi")!, 5));
         Assert.Equal(StoryCalls.ElmEgg, StoryCalls.Ring(story, party, boxes));

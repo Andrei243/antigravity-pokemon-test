@@ -191,6 +191,9 @@ public class ResolutionTests
     [Fact]
     public void TheRowDefaultsOffCyclesAndSaysWhereItCantBeUsed()
     {
+        // (whether the card can be timed is the process's, and an engine another test made on a machine with none has said no)
+        bool was = OptionsScreen.DynamicResolutionUsable;
+        OptionsScreen.DynamicResolutionUsable = true;
         var s = new GameSettings();
         Assert.False(s.DynamicResolution);
         var rows = Enum.GetValues<OptionRow>();
@@ -202,7 +205,6 @@ public class ResolutionTests
         OptionsScreen.Change(s, OptionRow.DynamicResolution, -1);
         Assert.False(s.DynamicResolution);
 
-        bool was = OptionsScreen.DynamicResolutionUsable;
         try
         {
             OptionsScreen.DynamicResolutionUsable = false;

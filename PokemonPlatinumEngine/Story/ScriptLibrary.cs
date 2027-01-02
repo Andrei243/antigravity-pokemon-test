@@ -232,9 +232,10 @@ public sealed class ScriptLibrary
 
     private IReadOnlySet<string>? itemsAsked, speciesAsked;
 
-    /// <summary>The species any script asks the team for (<c>if has "Regirock"</c>, plan 13 · V6): a gift or a static encounter of one is never swapped, or the question could never be answered.</summary>
+    /// <summary>The species any script asks the team for (<c>if has "Regirock"</c>, <c>if owns "Kubfu"</c>, <c>team pick "Kubfu"</c>, <c>choosepokemon "Furfrou"</c>; plan 13 · V6): a gift or a static encounter of one is never swapped, or the question could never be answered.</summary>
     public IReadOnlySet<string> SpeciesAsked => speciesAsked ??= All.SelectMany(s => s.Everything())
-        .Where(i => i.Condition?.Query == Query.Has && i.Condition.Name.Length > 0).Select(i => i.Condition!.Name)
+        .Select(i => i.Condition?.Query is Query.Has or Query.Owns ? i.Condition.Name : i.Op == Op.ChoosePokemon ? i.Name : i.Op == Op.Team && i.Name == "pick" ? i.Other : "")
+        .Where(name => !string.IsNullOrEmpty(name)).Select(name => name!)
         .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The people a script names besides <c>player</c> and <c>self</c>, each with the line that names them.</summary>
@@ -457,7 +458,7 @@ public sealed class ScriptLibrary
                         Wrong(i, $"there is no item '{c.Name}'");
                         break;
                     // "has var VAR_X" names no species of its own (plan 19 · K9, part c)
-                    case Query.Has or Query.Starter or Query.Caught when c.Name.Length > 0 && PokemonDatabase.Get(c.Name) == null:
+                    case Query.Has or Query.Owns or Query.Starter or Query.Caught when c.Name.Length > 0 && PokemonDatabase.Get(c.Name) == null:
                         Wrong(i, $"there is no species '{c.Name}'");
                         break;
                     case Query.Granted when Overworld.FieldMoveRules.Of(c.Name) == null:

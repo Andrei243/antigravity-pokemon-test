@@ -166,7 +166,7 @@ internal static partial class OpenMonumentArt
             }
             // The day's list, chalked on a board that stands like a tent before the terrace
             float bx = -w / 2f + 0.85f, bz = d / 2f - 0.45f;
-            var list = Lay("cafe.list", 64, 96, (x, y) =>
+            var list = Lay("cafeList", 64, 96, (x, y) =>
             {
                 if (x < 5 || x > 58 || y < 5 || y > 90) return Hue(150, 98, 58);
                 bool head = y is > 13 and < 21 && x is > 14 and < 50 && (x / 3 + y / 4) % 3 != 0;

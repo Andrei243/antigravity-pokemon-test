@@ -174,11 +174,13 @@ label LostTrial
   end
 
 label SightsOn
+  if not owns "Kubfu" call AnotherCub
   speaker "Mustard"
   say "The wetlands, the lagoon, the lowlands. With Kubfu, mind. You've seen water before. It hasn't."
   end
 
 label Towers
+  if not owns "Kubfu" call AnotherCub
   speaker "Mustard"
   say "I can smell the sea on that cub. And reeds. And is that my curry? Good. It's a different animal from the one under the porch."
   say "So now there's a choice, and it isn't mine. Two towers. In the Tower of Darkness you learn to strike once. In the Tower of Waters you learn never to stop."
@@ -189,6 +191,7 @@ label Towers
   end
 
 label TowersOn
+  if not owns "Kubfu" call AnotherCub
   speaker "Mustard"
   say "The Tower of Darkness is on the rock off Challenge Beach. The Tower of Waters is at the top of Challenge Road. No, I shan't tell you which is better."
   end
@@ -525,3 +528,15 @@ script Avery
   speaker avery_armor "Avery"
   say "You will find that I am the dojo's most promising student. I have told everyone so."
   end
+
+
+# The player's cub is gone for good before the towers have made an Urshifu of it (buried by a Nuzlocke, let go, traded away):
+# nobody else may climb them, so there is another
+script AnotherCub
+  speaker "Mustard"
+  say "Your cub isn't with you, and it isn't waiting in a box. ...No, don't tell me. I've come home without one myself."
+  say "There's another under the porch. It's seen the other one go, and it still wants to. Sit with it a bit before you teach it anything."
+  cry "Kubfu"
+  givepokemon "Kubfu" 58 knowing "Close Combat"
+  text "{player} was trusted with another Kubfu."
+  return

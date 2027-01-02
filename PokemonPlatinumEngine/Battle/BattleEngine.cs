@@ -805,6 +805,21 @@ public partial class BattleEngine
         }
     }
 
+    /// <summary>
+    /// A Pokémon caught is noted where, when and at what level it was met, on the rules' own copy as well: the screen's takes
+    /// everything over from that one once the log has been shown, and had lost all three with it (found 2027-01-02).
+    /// </summary>
+    private void MetHere(Pokemon theirs, Pokemon mine)
+    {
+        foreach (var p in new[] { theirs, mine }.Distinct())
+        {
+            p.Met(place, GameClock.Today);
+            if (p.FusedWith is not { } under) continue;
+            under.Met(place, GameClock.Today);
+            under.Ball ??= mine.Ball;
+        }
+    }
+
     /// <summary>Everything the rules worked out has been shown: the screen's Pokémon are the rules' again, and the next menu opens.</summary>
     private void LogPlayed()
     {
@@ -1386,7 +1401,7 @@ public partial class BattleEngine
                 var mine = mirror.Shown(caught.Pokemon);
                 mine.ResetStatStages();
                 mine.Ball = caught.Ball;
-                mine.Met(place, GameClock.Today);
+                MetHere(caught.Pokemon, mine);
                 if (!reclaimed.Contains(mine)) reclaimed.Add(mine);
                 if (Scene) Anim.Cheer(BattleSide.Player);
                 break;
@@ -1408,7 +1423,9 @@ public partial class BattleEngine
                 mine.ResetStatStages();
                 mine.Ball = caught.Ball;
                 // Where, when and at what level it was met (Pokemon_SetCatchData)
-                mine.Met(place, GameClock.Today);
+                MetHere(caught.Pokemon, mine);
+                // (whoever it carries under it is the player's from now on as well: the king of the Crown Tundra's steed)
+                if (mine.FusedWith is { } under) Pokedex.RegisterCaught(under);
                 // ...and the mark the moment gave it, if any (plan 10 · F9), read from its personality alone
                 // (on the rules' copy too, which the screen's takes everything over from as a menu is published)
                 if (encounter is { } moment && !Watching)

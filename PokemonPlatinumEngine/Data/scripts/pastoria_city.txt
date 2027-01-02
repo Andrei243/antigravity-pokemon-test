@@ -319,3 +319,26 @@ script WardrobeGiftMudproofShorts
 label OwnMudproofShorts
   sayown
   end
+
+# The Parasol Lady gives a mask, once (the original's PastoriaCity_ParasolLady; FLAG_RECEIVED_PASTORIA_CITY_ACCESSORY_STARTER_MASK):
+# of the two starters the player didn't choose, the one the socialite of Veilstone's Department Store doesn't
+script ParasolLady
+  face self player
+  if flag FLAG_RECEIVED_PASTORIA_CITY_ACCESSORY_STARTER_MASK goto Rain
+  say "Do you ever dress your Pokémon up? It passes a rainy afternoon like nothing else." "Here, start with this!"
+  if starter "Turtwig" goto Chimchar
+  if starter "Chimchar" goto Piplup
+  giveaccessory "Turtwig Mask"
+  goto After
+label Chimchar
+  giveaccessory "Chimchar Mask"
+  goto After
+label Piplup
+  giveaccessory "Piplup Mask"
+label After
+  if result == 0 goto Rain
+  setflag FLAG_RECEIVED_PASTORIA_CITY_ACCESSORY_STARTER_MASK
+  end
+label Rain
+  sayown
+  end

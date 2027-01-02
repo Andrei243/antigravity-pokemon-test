@@ -6,7 +6,7 @@
 # the first). Five veterans (1 to 5; Black 2 gives each a single, a triple or a rotation battle and asks for three healthy Pokémon: the
 # triples and rotations are fought as singles until plan 14 · B6 and B7) stand on the platforms, and Drayden (6) in the strip at the
 # top. His battle (Black 2's TRAINER_LEADER_DRAYDEN; _2 is the Challenge Mode's, plan 13's) gives the Legend Badge, the region's
-# seventh (`givebadge legend`), and TM82 (FLAG_UNOVA_GOT_TM82), which our data's table, Platinum's, fills with its own move; then he
+# seventh (`givebadge legend`), and TM82 (FLAG_UNOVA_GOT_TM82), Black 2's number for Dragon Tail and here TM128; then he
 # asks the player to his house (VAR_UNOVA_OPELUCID 2).
 
 
@@ -116,7 +116,7 @@ script Drayden
   objective unovaMarlon
   text "{player} received the Legend Badge from Drayden!"
   say "Well, now. You have obtained seven of Unova's Gym Badges. Take this too, so that you remember how a dragon fights."
-  give "TM82"
+  give "TM128"
   setflag FLAG_UNOVA_GOT_TM82
   say "A move should be understood before it is used, and used only when it is needed. That is the whole of a dragon's wisdom."
   say "Professor Juniper asked me to tell you about the legendary Dragon-type Pokémon that created Unova. Please come to my house, the building on the street below, and I will tell you the story."
@@ -131,7 +131,7 @@ label Won
   end
 label Tm
   say "You forgot your TM, I see. Here it is."
-  give "TM82"
+  give "TM128"
   setflag FLAG_UNOVA_GOT_TM82
   end
 label Back

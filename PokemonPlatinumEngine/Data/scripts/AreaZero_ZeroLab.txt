@@ -165,12 +165,25 @@ script Penny
 
 
 # The machine at the lab's back wall: quiet until Briar's indigo disk is in it (plan 34 · PD11), then the lift to the Underdepths
+# Once the friends are home its floor goes up to the gate as well: the crater's ledges are jumped one way, nothing flies or
+# tunnels out of it, and whoever had come down again could only leave by losing a battle (found 2027-01-02)
 script TheMachine
   if var VAR_PALDEA_BLUEBERRY >= 8 goto Lift
   text "The machine hums. Its panel shows one word over and over: OPEN."
+  if var VAR_PALDEA_ZERO >= 8 goto Up
   end
 label Lift
   ask "The indigo disk turns slowly in the machine. Take the floor down to the Underdepths?"
-  if no end
+  if no goto Home
   warp "AreaZero_Underdepths" 11 28 up
+  end
+label Home
+  if var VAR_PALDEA_ZERO >= 8 goto Up
+  end
+label Up
+  ask "The floor under the machine goes up as well, all the way to the Zero Gate. Take it up?"
+  if no end
+  fade out 0.6
+  warp "AreaZero_Gate" 5 4 down
+  fade in
   end

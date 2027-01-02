@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokemonPlatinumEngine.Battle.Effects;
+using PokemonPlatinumEngine.Battle.Live;
 using PokemonPlatinumEngine.Data;
 using PokemonPlatinumEngine.Models;
 
@@ -906,6 +907,8 @@ public sealed partial class BattleCore
         place.DoomDamage = DamageCalculator.Calculate(user, t, use.Move, rng, spread: false, rules: Rules, noCrit: true, typeless: true).Damage;
         // An ally's Helping Hand counts twice here: once in the formula, and once more on what it gives (the original's own doing)
         if (user.Turn.HelpingHand) place.DoomDamage = place.DoomDamage * 15 / 10;
+        // (told at full force, it is worth as much more when it comes)
+        if (liveForced) place.DoomDamage = place.DoomDamage * LiveNumbers.ForceDamage / 100;
         Say(use.Data.Name == "Doom Desire" ? Text.Of("battle.choseDoomDesireAs", ("user", user.Name)) : Text.Of("battle.foresawAnAttack", ("user", user.Name)))
             .With(new PlaceConditionChanged(t.Place, PlaceState.AheadAs(use.Data), Up: true));
     }
@@ -1169,7 +1172,7 @@ public sealed partial class BattleCore
         var v = t.Volatile;
         var last = v.LastMove;
         var known = last == null ? null : t.Pokemon!.Moves.FirstOrDefault(m => m.Data == last);
-        if (v.Encored != null || known == null || known.CurrentPP == 0 || (last!.Effect != null && NotForEncore.Contains(last.Effect))) return Fails();
+        if (v.Encored != null || known == null || HasRunOut(known) || (last!.Effect != null && NotForEncore.Contains(last.Effect))) return Fails();
         v.Encored = last;
         v.EncoreTurns = Lasting(Rules.EncoreTurns);
         Say(Text.Of("battle.receivedAnEncore", ("target", t.Name)));
@@ -1182,7 +1185,7 @@ public sealed partial class BattleCore
         var v = t.Volatile;
         var last = v.LastMove;
         var known = last == null ? null : t.Pokemon!.Moves.FirstOrDefault(m => m.Data == last);
-        if (v.Disabled != null || known == null || known.CurrentPP == 0) return Fails();
+        if (v.Disabled != null || known == null || HasRunOut(known)) return Fails();
         v.Disabled = last;
         v.DisableTurns = Lasting(Rules.DisableTurns);
         Say(Text.Of("battle.wasDisabled", ("target", t.Name), ("move", last!.DisplayName)));

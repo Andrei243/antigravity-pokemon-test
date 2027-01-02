@@ -102,7 +102,7 @@ public partial class GameEngine
     /// The open field's frame under a trial: the player walked by the stick as ever, the trial stepped after every tick,
     /// and nothing else of the field asked.
     /// </summary>
-    private void RunTheTrial(OpenField field, float dt)
+    private void RunTheTrial(OpenField field, float dt, bool waited)
     {
         field.PeopleMayWander = !PeopleStayPut;
         field.WildMayAct = false;
@@ -115,7 +115,7 @@ public partial class GameEngine
         field.Grants = buoys != null ? BuoyCourse.Grants : bells != null ? BellGlide.Grants : MovementGrants.None;
         TakeThemBackUp(field);
         // (the button is the frame's first tick's alone, as on any frame of the field)
-        bool jump = bells != null && InputManager.IsActionPressed(GameAction.Confirm);
+        bool jump = bells != null && (waited || InputManager.IsActionPressed(GameAction.Confirm));
         // (what carries the player is steered tick by tick, and the body goes where it takes it)
         field.Run(dt, f =>
         {
@@ -125,6 +125,7 @@ public partial class GameEngine
             return sledge is { } ride ? ride.Steer(body, tick) : buoys is { } course ? course.Steer(body, tick)
                 : bells is not { } glide ? tick : backUpTheTower ? OpenInput.None : glide.Steer(body, tick);
         }, TrialTick);
+        jumpWaits = jump && bells != null;
         // (what is crossed under a trial is no crossing once it is over)
         openCrossings.Settle(field.Map, field.Player.Pos);
         ComeToTheOpenArea(field);
@@ -187,7 +188,8 @@ public partial class GameEngine
         if (backUpTheTower) return false;
         glide.After(field.Player.Pos, field.Player.Body);
         if (glide.RangNow > 0) RingTheTower(glide.RangNow);
-        if (glide.TakeBack)
+        // (not with the clock run out on the same tick: the dark would be asked for after the end had looked for it)
+        if (glide.TakeBack && !glide.Over)
         {
             backUpTheTower = true;
             flow.ScriptFade.To(true, 0.25f);

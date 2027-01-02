@@ -25,10 +25,5 @@
     "cave_painting": { "name": "Cave painting", "npcType": "CavePainting", "script": "CavePainting" },
     "cave_painting_shards_left": { "name": "Rubble", "npcType": "Rubble", "script": "Shards" },
     "cave_painting_shards_right": { "name": "Rubble", "npcType": "Rubble", "script": "Shards" }
-  },
-  // The Max Revive lies in the middle of the floor, reached by two passages that run under arches of rock. The
-  // original gives an arch's tiles two heights on plain cave floor, and the world builder makes a deck of two heights
-  // only where the tile says it is a bridge: it takes the arches for raised ground, so both passages end at a cliff
-  // until it doesn't
-  "heldBack": [ "item_max_revive" ]
+  }
 }

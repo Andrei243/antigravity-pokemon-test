@@ -297,6 +297,7 @@ public sealed partial class BattleCore
                     v.UproarTurns = 0;
                     if (!b.IsHeldToItsMove) v.LockedMove = null;
                     Say(Text.Of("battle.calmedDown", ("pokemon", b.Name)));
+                    if (IsLive) cutShort.Add(b.Place);
                 }
                 else Say(Text.Of("battle.isMakingAnUproar", ("pokemon", b.Name)));
             }
@@ -308,6 +309,7 @@ public sealed partial class BattleCore
                 if (b.Turn.MoveFailed) v.RampageTurns = 0;
                 else if (v.RampageTurns == 0 && !b.IsConfused) Confuse(b, null, false, By.Other, Text.Of("battle.becameConfusedDueTo", ("pokemon", b.Name)));
                 if (v.RampageTurns == 0 && !b.IsHeldToItsMove) v.LockedMove = null;
+                if (IsLive && v.RampageTurns == 0) cutShort.Add(b.Place);
             }
 
             if (b.IsActive && Due(Timed.Disable, b) && v.Disabled != null)

@@ -642,6 +642,13 @@ public partial class GameEngine
         // Honey from the bag draws out a wild Pokémon as Sweet Scent does, and is used up (UseHoneyFromMenu)
         if (item.FieldUse == "Honey")
         {
+            // (in an open map nothing wild hides in the grass to be drawn out of it, and the jar was spent all the same)
+            if (flow.Open != null)
+            {
+                ShowNotification(Text.Of("bag.cantUseThatHere"));
+                AudioManager.PlaySound("error");
+                return;
+            }
             StartScript(FieldScripts.UseHoney);
             return;
         }
@@ -1881,6 +1888,8 @@ public partial class GameEngine
 
         public bool SweetScent()
         {
+            // (the grid's tile is where the player last stood on it, which in an open map is some room's)
+            if (game.flow.Open != null) return false;
             var map = game.flow.Map;
             int x = game.flow.Player.GridX, y = game.flow.Player.GridY;
             var underfoot = map.BehaviourAt(x, y);
@@ -1972,6 +1981,10 @@ public partial class GameEngine
         public bool CameInFromOutdoors => game.cameInFromOutdoors;
 
         public IEnumerable<Pokemon> Boxed => game.flow.Boxes.All;
+
+        // (whoever is only away is the player's still: a contest's team set aside, a Poké Job, the Stroll Counter)
+        public bool Owns(string species) => game.OwnedPokemon().Concat(game.flow.BugContest.Team).Any(p => !p.IsEgg && p.Species.Name == species)
+            || game.flow.Jobs.Away.Append(game.flow.Stroll.Pokemon).Any(p => p is { IsEgg: false } && p.SpeciesName == species);
 
         // ---- the television (plan 08 · P8): the clock as the game reads it, the time played and the whole Pokédex
         public BroadcastFacts Broadcast()

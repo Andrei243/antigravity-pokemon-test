@@ -91,7 +91,7 @@ script ZapdosThird
   text "It has stopped. It kicks the ground once, and a crack runs up to the toe of your shoe. You've kept up. Now for the other thing."
   wildbattle "Zapdos-Galar" 70
   if result == 3 goto Caught
-  if rule nocatching "Zapdos" goto Caught
+  if rule nocatching "Zapdos-Galar" goto Caught
   setflag FLAG_DAILY_GALAR_ZAPDOS
   hide zapdos_fields_3
   clearflag FLAG_GALAR_ZAPDOS_RUN_3

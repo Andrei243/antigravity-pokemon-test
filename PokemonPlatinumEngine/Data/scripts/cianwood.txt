@@ -45,7 +45,8 @@ label Fly
 script ChucksWife
   face t24_middlewoman1_2 player
   speaker "Woman"
-  if flag FLAG_GOT_HM02 goto Given
+  # (FLAG_GOT_HM02 is Kanto's Route 16's too)
+  if var VAR_UNK_4116 >= 2 goto Given
   say "My husband is the Gym Leader. He's out there under that waterfall day and night, bellowing at it."
   say "If you ever beat him, come and find me. I've got something for a Trainer like that."
   end

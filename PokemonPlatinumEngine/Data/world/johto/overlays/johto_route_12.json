@@ -21,7 +21,9 @@
       "npcType": "Pokemon",
       "species": "Snorlax",
       "still": true,
-      "script": "Snorlax"
+      "script": "Snorlax",
+      // (HeartGold's own flag is FireRed's too, whose Snorlax is another)
+      "hiddenBy": "FLAG_JOHTO_HIDE_ROUTE_12_SNORLAX"
     },
     "r12_fishing_2": {
       "name": "Kyle",

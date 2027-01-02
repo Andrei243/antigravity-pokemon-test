@@ -107,6 +107,8 @@ label Trial
 label Leaf
   wildbattle "Ogerpon" 70 nofleeing
   if result == 3 goto Caught
+  # (a run that can never catch it: the tale, and the academy's and the disk's after it, waited for a ball nobody could throw)
+  if rule nocatching "Ogerpon" goto GoesOut
   text "Ogerpon sits down, laughing, and pats the straw beside it. It will wait as long as you like."
   endscene
   end
@@ -124,4 +126,16 @@ label Caught
   end
 label Later
   text "Ogerpon nods, sits down, and starts to tidy the straw."
+  end
+label GoesOut
+  text "Ogerpon looks at {player}'s empty hands, and laughs, and takes its club under its arm."
+  text "It hangs the three other masks on {player}'s shoulder, one after another, and walks out of the cave into the daylight. There is a whole valley it hasn't been able to look at."
+  give "Wellspring Mask"
+  give "Hearthflame Mask"
+  give "Cornerstone Mask"
+  setflag FLAG_PALDEA_OGERPON_CAUGHT
+  setflag FLAG_PALDEA_LOYAL_THREE_BACK
+  setflag FLAG_PALDEA_CARMINE_IN_SQUARE
+  setvar VAR_PALDEA_KITAKAMI 16
+  endscene
   end

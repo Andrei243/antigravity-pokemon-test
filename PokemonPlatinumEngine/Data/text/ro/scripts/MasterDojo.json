@@ -1180,5 +1180,39 @@
         "Vei constata că sunt cel mai promițător elev al dojoului. Le-am spus-o tuturor."
       ]
     }
+  ],
+  "AnotherCub": [
+    {
+      "en": [
+        "Mustard"
+      ],
+      "text": [
+        "Mustard"
+      ]
+    },
+    {
+      "en": [
+        "Your cub isn't with you, and it isn't waiting in a box. ...No, don't tell me. I've come home without one myself."
+      ],
+      "text": [
+        "Puiul tău nu e cu tine și nici nu te așteaptă într-o cutie. ...Nu, nu-mi spune. Și eu m-am întors acasă fără unul, odată."
+      ]
+    },
+    {
+      "en": [
+        "There's another under the porch. It's seen the other one go, and it still wants to. Sit with it a bit before you teach it anything."
+      ],
+      "text": [
+        "Mai e unul sub pridvor. L-a văzut pe celălalt plecând și tot vrea. Stai puțin cu el înainte să-l înveți ceva."
+      ]
+    },
+    {
+      "en": [
+        "{player} was trusted with another Kubfu."
+      ],
+      "text": [
+        "{player} a primit în grijă un alt Kubfu."
+      ]
+    }
   ]
 }

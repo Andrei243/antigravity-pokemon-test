@@ -105,6 +105,7 @@ label Up
   if result == 0 goto Empty
   text "The lift was waiting at the top. There were {result} pieces of Dynite Ore in {player}'s pockets, and they were humming."
   if rule nocatching goto Let
+  goto Told
 label Haul
   adventure haul
   if result == 0 goto Let
@@ -122,6 +123,10 @@ label Empty
 label Over
   adventure end
   return
+label Told
+  # (said once: whoever is passed by isn't asked about again)
+  text "One of those who were caught may come home with {player}. They are named one at a time, the last caught first, and whoever is passed by goes back down."
+  goto Haul
 
 
 script Peonia

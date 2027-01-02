@@ -93,7 +93,13 @@ label Shadow
   wildbattle "Calyrex-Shadow" 80 nofleeing
 label Fought
   if result == 3 goto Caught
-  if rule nocatching "Calyrex" goto Leaves
+  # (the ball goes by the types it stands there with, which are the steed's too)
+  if var VAR_GALAR_CALYREX_STEED == 2 goto OnTheShadow
+  if rule nocatching "Calyrex-Ice" goto Leaves
+  goto Stays
+label OnTheShadow
+  if rule nocatching "Calyrex-Shadow" goto Leaves
+label Stays
   speaker "Calyrex"
   say "You were gentle with an old king. Come again, and don't be."
   return
