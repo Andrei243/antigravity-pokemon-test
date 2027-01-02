@@ -321,14 +321,14 @@ ever want a recorded or cloned part. What it was written for:
 
 - [x] V1 The catalogue, the cast and the keys
 - [x] V2 Playing a voice
-- [ ] V3 A designed voice for Barry (reshaped 2026-11-07)
+- [x] V3 A designed voice for Barry (reshaped 2026-11-07) (ticked 2027-01-02: every line below is done and the voice was approved 2026-12-01)
   - [x] the sample script, `docs/voice/recording.md`, the booth page, `check-samples`, `bake-samples` (kept, unused since the ruling)
   - [x] `bake`, `jobs`, `generate`, `reroll`, `trial`, tested with synthesised stand-ins
   - [x] Kokoro-82M set up (`tools/VoiceGen/setup-kokoro.sh`, `kokoro_speak.py`, `engine.kokoro.json`), credited
   - [x] Barry's brief and design; his Sinnoh lines generated with their variants
   - [x] (approved by the user 2026-12-01) the user listens to his reel and approves the voice (or asks for another design), and in the game; rerolls where wanted
   - ~~the user records the 21 passages~~, ~~the cloning trial~~, ~~whisper.cpp~~: not wanted (2026-11-07)
-- [ ] V4 The designed cast
+- [x] V4 The designed cast (ticked 2027-01-02: every line below is done and the voices were approved 2026-12-01)
   - [x] `Data/voice/lexicon.json` (50 names, Sinnoh's first places, people and species) and `VoiceTool lexicon` for the rest
   - [x] briefs and Kokoro designs for Sinnoh's named cast (95 voices: the professor, both assistants, both mothers, Cynthia, Looker, Cyrus and his commanders and Charon, the eight Gym Leaders, the Elite Four and the rest of the story's people, and Sinnoh's role-named speakers)
   - [x] Sinnoh's lines of those voices generated into the pack (`generate <voices> --region sinnoh`): 2,098 lines, 2,197 takes (the assistant's in both voices), no take with a finding, `VoiceTool check` clean; 647 MB of WAV, kept in `~/.cache/pokemon-voicegen/voice/en` on the Windows machine
