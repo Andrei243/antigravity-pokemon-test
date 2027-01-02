@@ -1068,6 +1068,15 @@ public sealed class WorldOverlayFile
     /// </summary>
     public List<OverlaySwitch>? Switches { get; set; }
 
+    /// <summary>
+    /// The walls and ceilings of the Distortion World that are walked on (<see cref="Overworld.Gravity"/>; docs/data-files.md,
+    /// "Walls walked on"), each laid out flat east of the floors, and the steps that lead onto them.
+    /// </summary>
+    public List<OverlayWall>? Walls { get; set; }
+
+    /// <inheritdoc cref="Walls"/>
+    public List<OverlayTurn>? Turns { get; set; }
+
     /// <summary>Ways out the original doesn't have: onto a neighbouring map that isn't imported yet.</summary>
     public List<OverlayExit>? Exits { get; set; }
 
@@ -1406,6 +1415,34 @@ public sealed class OverlayTrigger
     public int Depth { get; set; } = 1;
     public string? Variable { get; set; }
     public int Value { get; set; }
+}
+
+/// <summary>A wall or a ceiling walked on, laid out flat (<see cref="WorldOverlayFile.Walls"/>).</summary>
+public sealed class OverlayWall
+{
+    public GravitySide Side { get; set; }
+    /// <summary>Its first column, east of the floors' chunks: what stands on it is placed by these tiles.</summary>
+    public int X { get; set; }
+    /// <summary>Its first row, which is the row of the floor beside it.</summary>
+    public int Z { get; set; }
+    /// <summary>The line of the floor it stands up at, in tiles from the west: a west wall stands where that column begins, an east wall likewise. Left out for a ceiling, which goes on from the wall named before it.</summary>
+    public int? Edge { get; set; }
+    /// <summary>Its rows, a character to a tile: <c>.</c> stone walked on, <c>#</c> rock, <c>~</c> water, a space nothing.</summary>
+    public List<string> Plan { get; set; } = new();
+}
+
+/// <summary>A step that turns one's footing, and the way back (<see cref="WorldOverlayFile.Turns"/>).</summary>
+[JsonConverter(typeof(OneLine<OverlayTurn>))]
+public sealed class OverlayTurn
+{
+    public int X { get; set; }
+    public int Z { get; set; }
+    /// <summary>The way one steps from that tile.</summary>
+    public Direction Way { get; set; }
+    public int ToX { get; set; }
+    public int ToZ { get; set; }
+    /// <summary>The way one steps from the other tile to come back.</summary>
+    public Direction Back { get; set; }
 }
 
 /// <summary>A tile of an imported area that leads onto a hand-made map.</summary>

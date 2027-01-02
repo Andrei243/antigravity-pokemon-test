@@ -26,6 +26,7 @@ public sealed partial class WorldRenderer
     // What has come through over the whole temple in the story's scene (time, space, the shadow), eased in as they stand there; the
     // picture's alone: it asks the map who is on it and nothing else
     private (Map? Map, double At, Vector3 Is) storm;
+    private readonly List<(int X, int Y, float Open)> riftsLit = new();
 
     private Vector3 StormOver(Map map, Summit plan)
     {
@@ -54,29 +55,21 @@ public sealed partial class WorldRenderer
         int w = Math.Clamp((int)MathF.Round(GroundBaker.ArtTile / MathF.Max(tile.X, 0.01f)), 160, CloudWide);
         int h = Math.Min(CloudHigh, w * height / width);
         cloudPart = new Rectangle(0, CloudHigh - h, w, -h);
+        if (plan.Look == SummitLook.Origin)
+        {
+            PaintOriginSky(camera, w, h);
+            return;
+        }
         float pitch = MapScene.PitchOf(map) * MathF.PI / 180f, down = GroundBaker.ArtTile * MathF.Sin(pitch);
         var at = new Vector2(camera.Target.X * GroundBaker.ArtTile, camera.Target.Z * down);
         var clouds = SummitSky.Stormed(SummitSky.ColoursAt(hour, plan.Look), hour, storm.Is);
         double now = SummitSky.Clock(plan.Look, Life.Now);
         float time = (float)(now % 21600.0);
-        var noise = SceneTextures.SummitNoise;
         float flash = Core.Accessibility.Flash(SummitSky.Lightning(Life.Now) * (plan.Look == SummitLook.Torn ? 1f : storm.Is.Z));
         var heart = OnPicture(new Vector3(Summit.AxisX, StraightGround, 25.4f), camera, out _);
 
-        void Layer(float near, float moves)
-        {
-            void F(string name, float v) => Raylib.SetShaderValue(cloudProgram, FieldShaders.Location(cloudProgram, name), v, ShaderUniformDataType.Float);
-            void V2(string name, Vector2 v) => Raylib.SetShaderValue(cloudProgram, FieldShaders.Location(cloudProgram, name), v, ShaderUniformDataType.Vec2);
-            void V3(string name, Vector3 v) => Raylib.SetShaderValue(cloudProgram, FieldShaders.Location(cloudProgram, name), v, ShaderUniformDataType.Vec3);
-            V2("size", new Vector2(w, h));
-            V2("scroll", new Vector2(MathF.Floor(at.X * moves), MathF.Floor(at.Y * moves)) + new Vector2(near * 611f, near * 233f));
-            V2("heart", new Vector2(heart.X * w, heart.Y * h));
-            F("time", time); F("near", near); F("look", (float)plan.Look); F("stars", clouds.Stars); F("flash", flash);
-            V3("lit", clouds.Lit); V3("mid", clouds.Mid); V3("shade", clouds.Shade); V3("deep", clouds.Deep); V3("haze", clouds.Haze);
-            Raylib.BeginShaderMode(cloudProgram);
-            Raylib.DrawTexturePro(noise, new Rectangle(0, 0, noise.Width, noise.Height), new Rectangle(0, 0, w, h), Vector2.Zero, 0f, Color.White);
-            Raylib.EndShaderMode();
-        }
+        void Layer(float near, float moves) => CloudLayer(w, h, near, new Vector2(MathF.Floor(at.X * moves), MathF.Floor(at.Y * moves)) + new Vector2(near * 611f, near * 233f),
+            clouds, time, (float)plan.Look, flash, new Vector2(heart.X * w, heart.Y * h), 0f);
 
         Raylib.BeginTextureMode(cloudSea);
         Raylib.ClearBackground(Color.Black);
@@ -100,6 +93,21 @@ public sealed partial class WorldRenderer
         Raylib.EndTextureMode();
     }
 
+    // One layer of cloud over the picture of them; the higher it is lifted the less of it is left
+    private void CloudLayer(int w, int h, float near, Vector2 scroll, in CloudColours clouds, float time, float look, float flash, Vector2 heart, float lift)
+    {
+        void F(string name, float v) => Raylib.SetShaderValue(cloudProgram, FieldShaders.Location(cloudProgram, name), v, ShaderUniformDataType.Float);
+        void V2(string name, Vector2 v) => Raylib.SetShaderValue(cloudProgram, FieldShaders.Location(cloudProgram, name), v, ShaderUniformDataType.Vec2);
+        void V3(string name, Vector3 v) => Raylib.SetShaderValue(cloudProgram, FieldShaders.Location(cloudProgram, name), v, ShaderUniformDataType.Vec3);
+        V2("size", new Vector2(w, h)); V2("scroll", scroll); V2("heart", heart);
+        F("time", time); F("near", near); F("look", look); F("stars", clouds.Stars); F("flash", flash); F("lift", lift);
+        V3("lit", clouds.Lit); V3("mid", clouds.Mid); V3("shade", clouds.Shade); V3("deep", clouds.Deep); V3("haze", clouds.Haze);
+        var noise = SceneTextures.SummitNoise;
+        Raylib.BeginShaderMode(cloudProgram);
+        Raylib.DrawTexturePro(noise, new Rectangle(0, 0, noise.Width, noise.Height), new Rectangle(0, 0, w, h), Vector2.Zero, 0f, Color.White);
+        Raylib.EndShaderMode();
+    }
+
     // Which peak stands where over the far clouds: across from the temple's middle line in tiles of the picture, and the row it is level with
     private static readonly (int Piece, float X, float Z)[] FarPeaks =
     {
@@ -111,8 +119,30 @@ public sealed partial class WorldRenderer
 
     // ------------------------------------------------------------------ on the floor
 
+    // Which tiles of a picture laid over the floor hold anything at all: most of a floor's light is in a few of them, and a quad is
+    // drawn for those alone
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Summit, Dictionary<string, bool[]>> laidTiles = new();
+    private static bool[] TilesOf(Summit plan, string what, Func<PixelCanvas> paint)
+    {
+        var known = laidTiles.GetOrCreateValue(plan);
+        if (known.TryGetValue(what, out var tiles)) return tiles;
+        var c = paint();
+        const int t = GroundBaker.ArtTile;
+        int across = c.Width / t, down = c.Height / t;
+        tiles = new bool[across * down];
+        for (int y = 0; y < c.Height; y++)
+            for (int x = 0; x < c.Width; x++)
+                if (c.Get(x, y).A != 0) tiles[y / t * across + x / t] = true;
+        return known[what] = tiles;
+    }
+
     private void DrawSummitFlat(Map map, Summit plan, Camera3D camera, LightRig rig)
     {
+        if (plan.Look == SummitLook.Origin)
+        {
+            DrawOriginFlat(map, plan, camera);
+            return;
+        }
         float pitchDeg = MapScene.PitchOf(map);
         double now = SummitSky.Clock(plan.Look, Life.Now);
         float top = Relief.At(map, Summit.AxisX, 30.5f);
@@ -147,6 +177,7 @@ public sealed partial class WorldRenderer
         // The light in the carving, a tile at a time so a wave of it can run: laid over the stone first as colour, then, the darker the
         // hour, added as light
         var glow = SceneTextures.SummitGlow(plan);
+        var shines = TilesOf(plan, "glow", () => SummitFloor.Glow(plan));
         float dim = 1f - Brightness(rig), px = camera.Target.X, pz = camera.Target.Z;
         foreach (bool added in new[] { false, true })
         {
@@ -156,7 +187,7 @@ public sealed partial class WorldRenderer
             for (int tz = Math.Max(SummitFloor.GlowZ, (int)pz - 14); tz < Math.Min(SummitFloor.GlowZ + SummitFloor.GlowDeep, (int)pz + 11); tz++)
                 for (int tx = SummitFloor.GlowX; tx < SummitFloor.GlowX + SummitFloor.GlowWide; tx++)
                 {
-                    if (map.GetGroundTile(tx, tz) == TileType.Void || map.SlopeAt(tx, tz) != (0f, 0f)) continue;
+                    if (!shines[(tz - SummitFloor.GlowZ) * SummitFloor.GlowWide + tx - SummitFloor.GlowX] || map.GetGroundTile(tx, tz) == TileType.Void || map.SlopeAt(tx, tz) != (0f, 0f)) continue;
                     float y = Relief.At(map, tx + 0.5f, tz + 0.5f) + 0.008f;
                     Color At(float x, float z)
                     {
@@ -188,6 +219,11 @@ public sealed partial class WorldRenderer
 
     private void DrawSummitAir(Map map, Summit plan, Camera3D camera, LightRig rig)
     {
+        if (plan.Look == SummitLook.Origin)
+        {
+            DrawOriginAir(map, camera);
+            return;
+        }
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map), lit = Brightness(rig), dim = 1f - lit;
         // What floats is lit as the floor is: by the sun and the sky of the hour and the place
         var air = Vector3.Clamp(rig.Light.SunColor * 0.66f + rig.Light.SkyAmbient * 0.9f, new Vector3(0.2f), Vector3.One);
@@ -259,17 +295,27 @@ public sealed partial class WorldRenderer
             Put(cx, hung, cz + 0.03f, SummitArt.Crystal(left ? hueWest : hueEast, turn), Dimmed(Color.White, 0.7f + 0.3f * lit));
             Put(cx, hung - 9f * texel * vs, cz + 0.05f, SummitArt.Soft, Faint(glowing, 0.02f + 0.38f * dim + (0.03f + 0.3f * dim) * beat), adds: true);
         }
+        // A rift a scene opens here is the summit's own, torn up into the sky, and not the field's small one
+        riftsLit.Clear();
+        Life.RiftsLit(riftsLit);
+        void Torn(float rx, float rz, bool space, float come)
+        {
+            var hue = plan.Look == SummitLook.Torn ? SummitFloor.TornGlow : space ? SummitFloor.SpaceGlow : SummitFloor.TimeGlow;
+            Put(rx, top + 0.1f, rz, SummitArt.Rift((int)(Life.Now * 8.0 + (space ? 3 : 0)) % SummitArt.RiftFrames), Faint(Mixed(hue, Color.White, 0.35f), come), size: 1.3f);
+            Put(rx, top + 1.6f, rz + 0.6f, SummitArt.Soft, Faint(hue, come * (0.13f + 0.05f * Sway(0f, 1.6f, 1f))), adds: true, size: 4.4f);
+        }
         // Behind each of the two Cyrus calls stands the rift it came through
         if (storm.Is is { X: > 0f } or { Y: > 0f })
             foreach (var npc in map.NPCs)
                 if (npc is { IsPokemon: true, Species: { } who } && Summit.IsLord(who) && !who.StartsWith("Giratina", StringComparison.Ordinal))
                 {
                     bool space = who.StartsWith("Palkia", StringComparison.Ordinal);
-                    float come = space ? storm.Is.Y : storm.Is.X, rx = npc.DrawX + 0.5f, rz = npc.DrawY + 0.5f - 0.3f;
-                    var hue = space ? SummitFloor.SpaceGlow : SummitFloor.TimeGlow;
-                    Put(rx, top + 0.1f, rz, SummitArt.Rift((int)(Life.Now * 8.0 + (space ? 3 : 0)) % SummitArt.RiftFrames), Faint(Mixed(hue, Color.White, 0.35f), come), size: 1.3f);
-                    Put(rx, top + 1.6f, rz + 0.6f, SummitArt.Soft, Faint(hue, come * (0.13f + 0.05f * Sway(0f, 1.6f, 1f))), adds: true, size: 4.4f);
+                    float come = space ? storm.Is.Y : storm.Is.X;
+                    for (int i = riftsLit.Count - 1; i >= 0; i--)
+                        if (riftsLit[i].X == npc.GridX && riftsLit[i].Y == npc.GridY) { come = MathF.Max(come, riftsLit[i].Open); riftsLit.RemoveAt(i); }
+                    Torn(npc.DrawX + 0.5f, npc.DrawY + 0.5f - 0.3f, space, come);
                 }
+        foreach (var rift in riftsLit) Torn(rift.X + 0.5f, rift.Y + 0.5f - 0.3f, rift.X + 0.5f > Summit.AxisX, rift.Open);
         // Two lights that chase one another about the wheel, time's and space's, each drawing a tail; while the temple stands whole
         if (plan.Look != SummitLook.Torn && still > 0f)
             for (int k = 0; k < 2; k++)

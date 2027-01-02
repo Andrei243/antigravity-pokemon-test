@@ -423,6 +423,25 @@ internal static class CharacterSprites
     /// Draws a prepared sprite as an upright card at <paramref name="feet"/>, stretched by the field's vertical
     /// scale so it reads at its true proportions from the steep camera.
     /// </summary>
+    /// <summary>
+    /// How far the next card leans about its foot, in radians counter-clockwise (the Distortion World's walls, <see cref="GravityView"/>):
+    /// nought everywhere else, where a card is drawn exactly as ever.
+    /// </summary>
+    internal static float Lean;
+
+    /// <summary>The colour the next sprite is drawn in, its alpha how much of its own is kept (the sprite program's <c>colDiffuse</c>); null, as ever, its own.</summary>
+    internal static Color? Through;
+
+    // A card's own matrix: as large as it is, turned about its foot where it leans. It is stretched upright for the steep
+    // camera, and lying on its side it is its width that stands up: each is stretched by as much as it stands
+    private static Matrix4x4 Standing(float wide, float high, float vs, Vector3 foot, Vector3 off)
+    {
+        if (Lean == 0f) return Matrix4x4.CreateScale(wide, high * vs, 1f) * Matrix4x4.CreateTranslation(foot + off);
+        float cos = MathF.Cos(Lean), sin = MathF.Sin(Lean), low = 1f / (vs * vs);
+        float up = 1f / MathF.Sqrt(sin * sin + cos * cos * low), across = 1f / MathF.Sqrt(cos * cos + sin * sin * low);
+        return Matrix4x4.CreateScale(wide * across, high * up, 1f) * Matrix4x4.CreateTranslation(0f, off.Y / vs * up, 0f) * Matrix4x4.CreateRotationZ(Lean) * Matrix4x4.CreateTranslation(foot + new Vector3(0f, 0f, off.Z));
+    }
+
     public static void DrawBillboard(RenderContext context, CharacterRig rig, CharacterPose pose, float yaw, Vector3 feet, float vs, CharacterPass pass, bool mirrored = false)
     {
         if (pass == CharacterPass.Outline) return;
@@ -432,8 +451,18 @@ internal static class CharacterSprites
         bool cycles = rig.Kind == RigKind.Humanoid && Cycles(pose);
         if (cycles) feet = OnItsFoot(feet, CycleMargin, vs, pass == CharacterPass.Depth || mirrored || FacingIndex(yaw) is 1 or 3);
         var at = new Vector3(WorldRenderer.SnapToTexel(feet.X), feet.Y, WorldRenderer.SnapToTexel(feet.Z));
-        var m = Matrix4x4.CreateScale(FrameW, FrameH * vs, 1f) * Matrix4x4.CreateTranslation(at + new Vector3(0, cycles ? 0f : -0.05f * vs, 0.02f));
-        Raylib.DrawMesh(quad, pass == CharacterPass.Depth ? baked.Depth : baked.Color, Matrix4x4.Transpose(m));
+        var m = Standing(FrameW, FrameH, vs, at, new Vector3(0, cycles ? 0f : -0.05f * vs, 0.02f));
+        if (Through is { } tint && pass == CharacterPass.Color)
+        {
+            unsafe
+            {
+                var was = baked.Color.Maps[(int)MaterialMapIndex.Albedo].Color;
+                baked.Color.Maps[(int)MaterialMapIndex.Albedo].Color = tint;
+                Raylib.DrawMesh(quad, baked.Color, Matrix4x4.Transpose(m));
+                baked.Color.Maps[(int)MaterialMapIndex.Albedo].Color = was;
+            }
+        }
+        else Raylib.DrawMesh(quad, pass == CharacterPass.Depth ? baked.Depth : baked.Color, Matrix4x4.Transpose(m));
         FrameProfiler.Count(2);
     }
 
@@ -524,7 +553,7 @@ internal static class CharacterSprites
     {
         if (pass == CharacterPass.Outline) return;
         var at = new Vector3(WorldRenderer.SnapToTexel(foot.X), foot.Y, WorldRenderer.SnapToTexel(foot.Z));
-        var m = Matrix4x4.CreateScale(card.Width * scale, card.Height * vs * scale, 1f) * Matrix4x4.CreateTranslation(at);
+        var m = Standing(card.Width * scale, card.Height * scale, vs, at, Vector3.Zero);
         var material = pass == CharacterPass.Depth ? card.Depth : card.Color;
         // A tint is the material's own colour for this one draw (a locked heart's grey, plan 44 · SD2), put back after
         if (tint is { } t && pass != CharacterPass.Depth && material.Maps != null)

@@ -57,6 +57,8 @@ internal static class Reflections
     public static float? WalkerReach(Map map, Vector3 feet)
     {
         int tx = (int)MathF.Floor(feet.X), tz = (int)MathF.Floor(feet.Z);
+        // (the glass of the Hall of Origin mirrors all over, but on its stair, which falls away from whoever stands on it)
+        if (Summit.Of(map) is { Look: SummitLook.Origin }) return tz is >= Summit.StairTop and <= Summit.StairFoot ? null : MathF.Max(0.2f, MathF.Min(2.2f, (tz < Summit.StairTop ? Summit.StairTop : 54f) - feet.Z));
         if (!map.InBounds(tx, tz) || !MirrorsWalker(map.BehaviourAt(tx, tz))) return null;
         int end = tz + 1;
         while (end < tz + 4 && map.InBounds(tx, end) && MirrorsWalker(map.BehaviourAt(tx, end))) end++;

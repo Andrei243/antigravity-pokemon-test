@@ -6,7 +6,7 @@ partial class Harness
     // under the sky (caves with REGIONS_CAVES=1), stands the player on the open tile nearest the middle of its ground and
     // shoots it (<region>_<area>[_<hour>]), so that a region can be looked at whole. Two or three parts can be run side by
     // side, each with an out dir of its own. REGIONS_STRIP=1 shoots each place four times a third of a second apart as
-    // well (_s1 to _s4), to see what moves there; REGIONS_TIMES=1 prints the frame's floor and median instead of shooting.
+    // well (_s1 to _s4), to see what moves there; REGIONS_TIMES=1 prints the frame's time instead of shooting, =2 its floor and each pass's share.
     public void RegionsMode()
     {
         string region = args.Length > 2 ? args[2] : "Sinnoh";
@@ -27,7 +27,7 @@ partial class Harness
         // open country, one to a plan (rooms of the same size, people and furniture are shot once)
         string caveWish = Environment.GetEnvironmentVariable("REGIONS_CAVES") ?? "";
         bool caves = caveWish is "1" or "only", rooms = Environment.GetEnvironmentVariable("REGIONS_ROOMS") == "1";
-        int strip = int.TryParse(Environment.GetEnvironmentVariable("REGIONS_STRIP"), out int apart) ? apart == 1 ? 20 : apart : 0; bool times = Environment.GetEnvironmentVariable("REGIONS_TIMES") == "1";
+        int strip = int.TryParse(Environment.GetEnvironmentVariable("REGIONS_STRIP"), out int apart) ? apart == 1 ? 20 : apart : 0; bool times = Environment.GetEnvironmentVariable("REGIONS_TIMES") is "1" or "2";
         var places = new List<(string Key, Map Map)>();
         var plans = new HashSet<string>();
         foreach (var name in MapDatabase.MapNames)
@@ -56,7 +56,8 @@ partial class Harness
             string shot = $"{region.ToLowerInvariant()}_{(key.Length > 0 ? key : map.Name)}{(hour == "day" ? "" : "_" + hour)}";
             if (times)
             {
-                Timing(shot, 120);
+                // (REGIONS_TIMES=2: the scene's floor and each pass's share of it, as `profile` tells them)
+                if (Environment.GetEnvironmentVariable("REGIONS_TIMES") == "2") Profile(shot, 150); else Timing(shot, 120);
                 continue;
             }
             Frames(30); // whatever eases in has eased in, whatever lives there is about its business

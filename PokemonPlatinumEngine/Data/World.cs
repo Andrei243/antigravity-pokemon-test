@@ -364,6 +364,10 @@ public static class WorldMapBuilder
                 : room && !world.Index.BuildingsAtDoors && matrix.Width * matrix.Height > 1
                     ? RoomsReach(world, entry, matrix, ChunkOf)
                     : (matrix.Width * T, matrix.Height * T);
+        // The Distortion World's walls and ceilings are laid out flat in chunks of their own east of its floors
+        int floors = mapWidth;
+        var walls = nothing && entry.Area != null ? world.Overlay(entry.Area) : null;
+        if (walls?.Walls is { Count: > 0 } laid) mapWidth = Math.Max(mapWidth, (laid.Max(w => w.X + w.Plan.Max(r => r.Length)) + T) / T * T);
         var map = new Map(mapWidth, mapHeight)
         {
             Name = entry.Name, DisplayName = world.Index.Region, Trees = entry.Trees, GroundLevel = GroundLevel, Setting = entry.Setting,
@@ -521,7 +525,8 @@ public static class WorldMapBuilder
         {
             if (count.Broad > count.Pine) area.Trees ??= TreeStyle.Round;
             // Twinleaf Town has patches of snow and is not snow country; Snowpoint City is
-            area.Snowbound = count.Snow > count.Green;
+            // (and so are Mt. Coronet's open faces, whose snow is in patches and never stops falling)
+            area.Snowbound = count.Snow > count.Green || count.Snow > 0 && area.Weather is FieldWeather.Snow or FieldWeather.HeavySnow or FieldWeather.Blizzard;
         }
 
         // Where the world has no chunk at all there is forest too. Round the Battle Zone, where every chunk with trees
@@ -586,7 +591,8 @@ public static class WorldMapBuilder
         }
         else if (nothing)
         {
-            VoidIslands(map);
+            VoidIslands(map, floors);
+            if (walls != null) LayWalls(map, floors, walls);
         }
         else if (room)
         {
@@ -1619,7 +1625,8 @@ public static class WorldMapBuilder
     /// nearest island, so each island's edge shows its underside; and the rock that rims an island stands
     /// <see cref="VoidRimRise"/> above it.
     /// </summary>
-    private static void VoidIslands(Map map)
+    /// <param name="floors">The width of the floors: what lies east of it is walls laid flat, and no sea runs out there.</param>
+    private static void VoidIslands(Map map, int floors)
     {
         int w = map.Width, h = map.Height;
         bool Nothing(int x, int z) => map.GetGroundTile(x, z) == TileType.Void;
@@ -1630,7 +1637,7 @@ public static class WorldMapBuilder
         var flood = new Queue<(int X, int Z)>();
         for (int z = 0; z < h; z++)
             for (int x = 0; x < w; x++)
-                if ((x == 0 || z == 0 || x == w - 1 || z == h - 1) && Water(x, z))
+                if ((x == 0 || z == 0 || x == floors - 1 || z == h - 1) && Water(x, z))
                 {
                     sea[z * w + x] = true;
                     flood.Enqueue((x, z));
@@ -1641,7 +1648,7 @@ public static class WorldMapBuilder
             foreach (var (dx, dz) in new[] { (0, 1), (1, 0), (-1, 0), (0, -1) })
             {
                 int nx = x + dx, nz = z + dz;
-                if (!map.InBounds(nx, nz) || sea[nz * w + nx] || !(Water(nx, nz) || Nothing(nx, nz))) continue;
+                if (!map.InBounds(nx, nz) || nx >= floors || sea[nz * w + nx] || !(Water(nx, nz) || Nothing(nx, nz))) continue;
                 sea[nz * w + nx] = true;
                 flood.Enqueue((nx, nz));
             }
@@ -1692,6 +1699,63 @@ public static class WorldMapBuilder
                 else if (Below(x, z)) map.SetHeight(x, z, MathF.Floor(near[z * w + x]) - VoidDrop);
                 else if (map.GetGroundTile(x, z) == TileType.Rock && map.IsSolid(x, z)) map.SetHeight(x, z, map.HeightAt(x, z) + VoidRimRise);
             }
+    }
+
+    /// <summary>
+    /// Lays out the Distortion World's walls and ceilings (<see cref="Gravity"/>; <see cref="WorldOverlayFile.Walls"/>): each a
+    /// flat piece of its own among nothing, at the height of the floor it is walked onto from, its rock standing over it as an
+    /// island's does.
+    /// </summary>
+    private static void LayWalls(Map map, int floors, WorldOverlayFile overlay)
+    {
+        if (overlay.Walls is not { Count: > 0 } walls) return;
+        var turns = overlay.Turns ?? new();
+        var nets = new List<GravityNet>();
+        foreach (var wall in walls)
+        {
+            int cols = wall.Plan.Max(r => r.Length), rows = wall.Plan.Count;
+            if (wall.X < floors || wall.Z < 0 || wall.Z + rows > map.Height) throw new InvalidDataException($"{map.Name}: a wall laid at ({wall.X}, {wall.Z}) is not east of the floors or runs off the map.");
+            var on = wall.Side == GravitySide.Ceiling ? nets.LastOrDefault() ?? throw new InvalidDataException($"{map.Name}: a ceiling has no wall before it to go on from.") : null;
+            // The height of the floor some step leads onto it from
+            float level = on?.Level ?? GroundLevel;
+            if (on == null)
+                foreach (var t in turns)
+                    if (t.ToX >= wall.X && t.ToX < wall.X + cols && t.X < floors && map.InBounds(t.X, t.Z)) { level = map.HeightAt(t.X, t.Z); break; }
+            nets.Add(new GravityNet(wall.Side, wall.X, wall.Z, cols, rows, wall.Edge ?? on?.Edge ?? 0, level, on));
+            // (the nothing round it as deep under it as under an island)
+            for (int z = 0; z < map.Height; z++)
+                for (int x = wall.X / T * T; x < Math.Min(map.Width, (wall.X + cols + T - 1) / T * T); x++) map.SetHeight(x, z, level - VoidDrop);
+            for (int z = 0; z < rows; z++)
+                for (int x = 0; x < wall.Plan[z].Length; x++)
+                {
+                    var (type, solid, rise) = wall.Plan[z][x] switch
+                    {
+                        '.' => (TileType.DistortionGround, false, 0f),
+                        '~' => (TileType.Water, false, 0f),
+                        '#' => (TileType.Rock, true, VoidRimRise),
+                        ' ' => (TileType.Void, true, -VoidDrop),
+                        var c => throw new InvalidDataException($"{map.Name}: a wall's plan has '{c}', which is no tile of one.")
+                    };
+                    map.SetGroundTile(wall.X + x, wall.Z + z, type, solid);
+                    map.SetHeight(wall.X + x, wall.Z + z, level + rise);
+                    if (type == TileType.Water) map.SetBehaviour(wall.X + x, wall.Z + z, TileBehavior.Sea);
+                }
+        }
+        var gravity = new Gravity(floors, nets);
+        foreach (var t in turns) gravity.Join((t.X, t.Z), t.Way, (t.ToX, t.ToZ), t.Back);
+        map.Gravity = gravity;
+        // (a tree of the floors that would lie across a wall is rock instead: in the way as ever)
+        for (int z = 0; z < map.Height; z++)
+            for (int x = 0; x < floors; x++)
+                if (map.GetGroundTile(x, z) == TileType.Tree && map.IsSolid(x, z) && Graphics.Distortion.OverAWall(map, x, z))
+                {
+                    map.SetGroundTile(x, z, TileType.Rock, isSolid: true);
+                    map.SetHeight(x, z, map.HeightAt(x, z) + VoidRimRise);
+                }
+        // (the walls are the place's own area, for its name, its song and its wild Pokémon)
+        if (map.AreaAt(0, 0) is { } area)
+            for (int cy = 0; cy < map.ChunkRows; cy++)
+                for (int cx = floors / T; cx < map.ChunkColumns; cx++) map.SetArea(cx, cy, area);
     }
 
     /// <summary>

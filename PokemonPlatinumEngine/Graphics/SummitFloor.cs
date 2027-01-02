@@ -64,6 +64,8 @@ internal static class SummitFloor
 
     private static Color At(Summit plan, int x, int y, int held)
     {
+        // (the Hall of Origin's floor is another one altogether, and where it is glass there is no texel of it: the renderer lays it)
+        if (plan.Look == SummitLook.Origin) return OriginArt.Floor(plan, x, y, out var laidThere) ? laidThere : new Color(0, 0, 0, 0);
         float dx = x + 0.5f - AxisX, side = Math.Clamp(dx / 200f, -1f, 1f);
         if (Stair(x, y) is { } step) return step;
         var stone = Slab(x, y, held, out bool seam);

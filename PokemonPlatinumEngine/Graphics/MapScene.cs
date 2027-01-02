@@ -92,6 +92,14 @@ internal sealed partial class MapScene
     public Core.Season? Season { get; private init; }
 
     private SeasonPalette Palette => palette ??= Lands.GreenOf(Map, Season);
+    // What a tile is drawn in: in snow country (where the region has no seasons of its own) winter's
+    private SeasonPalette PaletteAt(int x, int y) => Lying(x, y) ? SeasonPalette.Winter : Palette;
+    // Whether a tile lies in snow country
+    private bool Lying(int x, int y) => (snows ??= Season != null || !Map.IsStreamed ? SnowCountry.Share.None : SnowCountry.In(Map, ground)) switch
+    {
+        SnowCountry.Share.None => false, SnowCountry.Share.All => true, _ => SnowCountry.On(Map, x, y)
+    };
+    private SnowCountry.Share? snows;
     private SeasonPalette? palette;
 
     // The land the map's open country lies in (style guide, "Livelier land", "A region's own land"); null for the field's own
@@ -323,7 +331,7 @@ internal sealed partial class MapScene
     {
         SceneTextures.Warm();
         if (map.IsIndoors) return;
-        if (Summit.Is(map)) { _ = SceneTextures.SummitCliff; _ = SceneTextures.SummitRoot; }
+        if (Summit.Is(map)) { _ = SceneTextures.SummitCliff; _ = SceneTextures.SummitRoot; _ = SceneTextures.OriginCurtain; }
         foreach (var b in BuildingsIn(map, chunk))
         {
             var style = BuildingArt.StyleOf(b, map.ArchitectureAt(b.X0, b.Y0));
@@ -396,7 +404,7 @@ internal sealed partial class MapScene
             scene.AddFaces(batches);
             scene.AddClimbs(batches);
             scene.AddTrees(batches);
-            scene.AddTallGrass(batches.For(SceneTextures.TallGrassIn(scene.Palette), MeshPass.Ground));
+            scene.AddTallGrass(batches);
             if (map.IsUnderwater) scene.AddKelp(batches.For(SceneTextures.Kelp, MeshPass.Ground));
             scene.AddLawnDetail(batches);
             if (map.IsCave) scene.AddCaveThings(batches);
@@ -713,6 +721,10 @@ internal sealed partial class MapScene
         // and the open country's cliffs in crags ("Livelier land", "Crags and the edges of woods")
         var rock = batches.For(kind is { } cut ? SceneTextures.CaveRock(cut) : Map.CaveLook != CaveLook.Rock ? SceneTextures.CaveFace(Map.CaveLook)
             : Map.IsVoid ? SceneTextures.DistortionFace : Map.IsIndoors || Map.IsUnderwater ? SceneTextures.RockFace : SceneTextures.CragFaceIn(Land));
+        // (in snow country under a lip of snow and icicles)
+        var (bareRock, bareEarth) = (rock, earth);
+        MeshBuilder? whiteRock = null, whiteEarth = null;
+        bool capped = kind == null && Map.CaveLook == CaveLook.Rock && !Map.IsIndoors && !Map.IsVoid && !Map.IsUnderwater;
         var beams = batches.For(SceneTextures.White);
         var beam = GreatBridges.Of(Map) is { } great ? GreatBridges.SteelOf(great).Dark : new Color(104, 74, 54, 255);
         var legs = new List<DeckLeg>();
@@ -739,6 +751,11 @@ internal sealed partial class MapScene
             for (int tx = ground.X; tx < ground.Right; tx++)
             {
                 if (!There(tx, ty) || !Drawn(tx, ty)) continue;
+                if (capped)
+                {
+                    bool white = Lying(tx, ty);
+                    (rock, earth) = white ? (whiteRock ??= batches.For(SceneTextures.SnowFaceIn(Land)), whiteEarth ??= batches.For(SceneTextures.BankFaceIn(SeasonPalette.Winter, Land))) : (bareRock, bareEarth);
+                }
                 // The void has no ground, so no edge of its own: only an island's edge over it shows. Nor has a room's:
                 // what stands over it is a Gym's own piece (the Sunyshore Gym's gears), drawn apart
                 if ((under != null || Map.IsIndoors) && TypeAt(tx, ty) == TileType.Void) continue;
@@ -1099,27 +1116,28 @@ internal sealed partial class MapScene
                 var (ax, ay) = Beyond.Nearest(Map, tx, ty);
                 var area = Map.AreaAt(ax, ay);
                 var grove = Season == null ? Groves.Of(area?.Key) : Grove.None;
-                bool deep = Wooded(tx - 1, ty) && Wooded(tx + 1, ty) && Wooded(tx, ty - 1) && Wooded(tx, ty + 1), snowbound = area?.Snowbound == true;
+                bool deep = Wooded(tx - 1, ty) && Wooded(tx + 1, ty) && Wooded(tx, ty - 1) && Wooded(tx, ty + 1), snowbound = area?.Snowbound == true || Lying(tx, ty);
+                var green = PaletteAt(tx, ty);
                 // (a small map's few trees are all its own kind, and so are a grove's)
                 bool pine = StyleOfTree(tx, ty) == TreeStyle.Pine;
                 var kind = !Map.IsStreamed || grove != Grove.None || snowbound ? pine ? WoodKind.Conifer : WoodKind.Broad
                     : Woods.KindAt(tx, ty, pine, deep, deep && Wooded(tx, ty - 2) && Wooded(tx, ty - 3), Flora.ClimateOf(region, area, () => BySand(tx, ty)));
                 if (Map.IsVoid) { TreeModels.Warped(batches, cx, cz, tx, ty, size, Y(cx, cz)); continue; }
-                if (kind == WoodKind.Conifer) TreeModels.Pine(batches, cx, cz, tx, ty, size, y0: Y(cx, cz), snow: snowbound, season: Palette);
-                else if (kind == WoodKind.Palm) TreeModels.Palm(batches, cx, cz, tx, ty, size, Y(cx, cz), Palette);
-                else if (kind == WoodKind.Clipped) TreeModels.Clipped(batches, tx + 0.5f, ty + 0.5f, (int)(HouseLooks.Hash(area!.Key) % 3), tx, ty, 1f, Y(tx + 0.5f, ty + 0.5f), Palette);
-                else if (kind == WoodKind.Broad) TreeModels.Round(batches, cx, cz, tx, ty, size, y0: Y(cx, cz), season: Palette, grove: grove);
+                if (kind == WoodKind.Conifer) TreeModels.Pine(batches, cx, cz, tx, ty, size, y0: Y(cx, cz), snow: snowbound, season: green);
+                else if (kind == WoodKind.Palm) TreeModels.Palm(batches, cx, cz, tx, ty, size, Y(cx, cz), green);
+                else if (kind == WoodKind.Clipped) TreeModels.Clipped(batches, tx + 0.5f, ty + 0.5f, (int)(HouseLooks.Hash(area!.Key) % 3), tx, ty, 1f, Y(tx + 0.5f, ty + 0.5f), green);
+                else if (kind == WoodKind.Broad) TreeModels.Round(batches, cx, cz, tx, ty, size, y0: Y(cx, cz), season: green, grove: grove);
                 else
                 {
                     // (slender ones stand further off their tiles' middles, or their rows show)
                     float off = deep && kind is WoodKind.Birch or WoodKind.Poplar ? 0.34f : 0f, wx = cx + (Rand(tx, ty, 1530) - 0.5f) * off, wz = cz + (Rand(tx, ty, 1531) - 0.5f) * off;
-                    TreeModels.Wood(batches, kind, wx, wz, tx, ty, size, Y(wx, wz), Palette);
+                    TreeModels.Wood(batches, kind, wx, wz, tx, ty, size, Y(wx, wz), green);
                 }
                 // Bushes along a wood's southern edge, on the trees' own tiles
                 if (Map.IsStreamed && !snowbound && !Wooded(tx, ty + 1) && Rand(tx, ty, 1527) < 0.5f)
                 {
                     float bx = tx + 0.2f + 0.6f * Rand(tx, ty, 1528), radius = 0.2f + 0.1f * Rand(tx, ty, 1529), bz = ty + 0.98f - radius * 0.8f;
-                    TreeModels.Bush(batches, bx, bz, tx, ty, radius, Y(bx, bz), Palette);
+                    TreeModels.Bush(batches, bx, bz, tx, ty, radius, Y(bx, bz), green);
                 }
             }
         }
@@ -1164,14 +1182,16 @@ internal sealed partial class MapScene
     /// Two rows of clumps per tile, the second half a clump out of step with the first. The tops sway, and lean
     /// away from anyone walking through (see the field shaders).
     /// </summary>
-    private void AddTallGrass(MeshBuilder b)
+    private void AddTallGrass(MeshBatches batches)
     {
+        var own = batches.For(SceneTextures.TallGrassIn(Palette), MeshPass.Ground);
         float h = 0.5f * VS;
         var normal = Vector3.Normalize(new Vector3(0, 0.7f, 0.7f));
         for (int ty = content.Y; ty < content.Bottom; ty++)
         {
             for (int tx = content.X; tx < content.Right; tx++)
             {
+                var b = Lying(tx, ty) ? batches.For(SceneTextures.TallGrassIn(SeasonPalette.Winter), MeshPass.Ground) : own;
                 if (Map.GetGroundTile(tx, ty) != TileType.TallGrass)
                 {
                     if (Map.IsStreamed && Map.GetGroundTile(tx, ty) is TileType.Grass or TileType.FlowerGrass) Strays(b, tx, ty, h, normal);
@@ -1256,8 +1276,7 @@ internal sealed partial class MapScene
     private void AddLawnDetail(MeshBatches batches)
     {
         // Like the tall grass, these are in the ground pass: they take shadows but cast none (theirs would be specks)
-        var tufts = batches.For(SceneTextures.LawnTuftIn(Palette), MeshPass.Ground);
-        var flowers = batches.For(SceneTextures.FlowersIn(Palette), MeshPass.Ground);
+        var (ownTufts, ownFlowers) = (batches.For(SceneTextures.LawnTuftIn(Palette), MeshPass.Ground), batches.For(SceneTextures.FlowersIn(Palette), MeshPass.Ground));
         const float texel = 1f / GroundBaker.ArtTile;
         // What grows on the region's own lawns and in its beds (style guide, "Livelier land", "What grows where")
         var growth = Map.IsStreamed && !Map.IsCave && !Map.IsVoid && !Map.IsUnderwater ? Flora.Of(RegionId) : null;
@@ -1268,10 +1287,14 @@ internal sealed partial class MapScene
             for (int tx = content.X; tx < content.Right; tx++)
             {
                 var t = Map.GetGroundTile(tx, ty);
+                // (snow country's are winter's)
+                bool snowed = Lying(tx, ty);
+                var tufts = snowed ? batches.For(SceneTextures.LawnTuftIn(SeasonPalette.Winter), MeshPass.Ground) : ownTufts;
+                var flowers = snowed ? batches.For(SceneTextures.FlowersIn(SeasonPalette.Winter), MeshPass.Ground) : ownFlowers;
                 bool planted = false;
                 // (the Distortion World's green is its own: AddStrange)
                 if (Map.IsVoid) continue;
-                if (growth != null && t is TileType.Grass or TileType.FlowerGrass && Map.AreaAt(tx, ty)?.Snowbound != true)
+                if (growth != null && t is TileType.Grass or TileType.FlowerGrass && !snowed && Map.AreaAt(tx, ty)?.Snowbound != true)
                 {
                     Flora.On(growth!, t, tx, ty, grown);
                     planted = grown.Count > 0;
@@ -1294,7 +1317,7 @@ internal sealed partial class MapScene
                         TreeModels.Card(flowers, x, z, 0.5f, 0.5f * VS, kind / 3f, (kind + 1) / 3f, Y(tx + 0.5f, z));
                     }
                 }
-                else if (t == TileType.TallGrass && Season != Core.Season.Winter && Rand(tx, ty, 84) < 1f / 7f && SoftCanvas.Noise(tx / 6f, ty / 6f, 412) > 0.5f)
+                else if (t == TileType.TallGrass && Season != Core.Season.Winter && !snowed && Rand(tx, ty, 84) < 1f / 7f && SoftCanvas.Noise(tx / 6f, ty / 6f, 412) > 0.5f)
                 {
                     // A flower standing over the grass, in drifts of them
                     float x = tx + (int)(Rand(tx, ty, 85) * 16) * texel, z = ty + 0.3f + Rand(tx, ty, 86) * 0.5f;

@@ -16,7 +16,7 @@ internal sealed partial class MapScene
     // has come away. Nothing is drawn for the other sides, which the field's camera sees edge on or not at all
     private void AddSummitEdges(Summit plan, MeshBatches batches)
     {
-        var cliff = batches.For(SceneTextures.SummitCliff, MeshPass.Ground);
+        var cliff = batches.For(plan.Look == SummitLook.Origin ? SceneTextures.OriginCurtain : SceneTextures.SummitCliff, MeshPass.Ground);
         var root = batches.For(SceneTextures.SummitRoot, MeshPass.Ground);
         const int cells = Summit.Cells;
         const float cell = 1f / cells;
@@ -77,6 +77,11 @@ internal sealed partial class MapScene
     // Everything of the temple's that stands on this chunk
     private void AddSummitThings(Summit plan, KitBuilder kit)
     {
+        if (plan.Look == SummitLook.Origin)
+        {
+            AddOriginPillars(kit);
+            return;
+        }
         foreach (var prop in Map.Props)
         {
             if (prop.Type != PropType.Column || !content.Contains(prop.X, prop.Y)) continue;
@@ -144,6 +149,43 @@ internal sealed partial class MapScene
             float turn = (i + Rand(salt, i, 5413)) * MathF.Tau / 4f, off = 23f + 7f * Rand(salt, i, 5415);
             int half = 4 + (int)(5f * Rand(salt, i, 5417));
             Stone(kit, MathF.Round(MathF.Sin(turn) * off), MathF.Round(MathF.Cos(turn) * off * 0.8f), half, 0, half + 3, salt + i + 4);
+        }
+    }
+
+    // The Hall of Origin's pillars: whole, and standing on nothing, each on a foot of pearl with crystals under it; the map's own
+    // columns, which stood on the ground that isn't there, are not drawn
+    private void AddOriginPillars(KitBuilder kit)
+    {
+        const int sides = SummitArt.Sides, wide = SummitArt.SideWide;
+        for (int k = 0; k < OriginArt.Pillars.Length; k++)
+        {
+            var (x, z, level, rows) = OriginArt.Pillars[k];
+            if (!content.Contains((int)x, (int)z)) continue;
+            kit.Origin = new Vector3(x, Relief.At(Map, Summit.AxisX, level) - 0.55f, z);
+            Slab(22, 0, 7);
+            Slab(18, 7, 12);
+            kit.Sprite(kit.Face("origin.hang", OriginArt.HangWide, OriginArt.HangDeep, OriginArt.PaintHang), 0f, 20f, -OriginArt.HangDeep);
+            int salt = k % 11;
+            var skin = kit.Face($"origin.shaft.{rows}.{salt}", sides * wide, rows, c => OriginArt.PaintShaft(c, salt));
+            const float foot = 12f, low = 13.4f, high = 11.8f;
+            for (int i = 0; i < sides; i++)
+            {
+                var (a, b, c, d) = (Round(i, low), Round(i + 1, low), Round(i, high), Round(i + 1, high));
+                float middle = (i + 0.5f) * MathF.Tau / sides;
+                kit.Solid.Quad(kit.At(a.X, foot, a.Y), kit.At(b.X, foot, b.Y), kit.At(d.X, foot + rows, d.Y), kit.At(c.X, foot + rows, c.Y),
+                    new(skin.X + i * wide, skin.Y + rows), new(skin.X + (i + 1) * wide, skin.Y + rows), new(skin.X + (i + 1) * wide, skin.Y), new(skin.X + i * wide, skin.Y),
+                    Color.White, Vector3.Normalize(new Vector3(MathF.Sin(middle), 0.18f, MathF.Cos(middle))));
+            }
+            Slab(15, foot + rows, foot + rows + 5);
+            Slab(19, foot + rows + 5, foot + rows + 11);
+        }
+
+        void Slab(int half, float y0, float y1)
+        {
+            int across = half * 2, tall = (int)(y1 - y0);
+            var top = kit.Face($"origin.top.{across}", across, across, OriginArt.PaintTop);
+            var front = kit.Face($"origin.block.{across}x{tall}", across, tall, OriginArt.PaintBlock);
+            kit.Box(-half, half, -half, half, y0, y1, top, front, front, front);
         }
     }
 

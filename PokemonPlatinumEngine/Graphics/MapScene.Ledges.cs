@@ -19,8 +19,8 @@ internal sealed partial class MapScene
     {
         float plain = 0.375f * VS;
         CaveKind? kind = Map.IsCave && Map.CaveLook == CaveLook.Rock ? CaveKinds.Of(Map) : null;
-        var face = batches.For(kind is { } hewn ? SceneTextures.CaveLedge(hewn) : Map.IsCave ? SceneTextures.RockLedgeFace : SceneTextures.LedgeFaceIn(Palette, Land));
-        var tufts = Map.IsCave ? null : batches.For(SceneTextures.LawnTuftIn(Palette), MeshPass.Ground);
+        var ownFace = batches.For(kind is { } hewn ? SceneTextures.CaveLedge(hewn) : Map.IsCave ? SceneTextures.RockLedgeFace : SceneTextures.LedgeFaceIn(Palette, Land));
+        var ownTufts = Map.IsCave ? null : batches.For(SceneTextures.LawnTuftIn(Palette), MeshPass.Ground);
         float wide = Map.IsCave ? 1f : Turf.FaceTiles;
         const int n = Turf.Lengths;
         float tilesW = ground.Width, tilesH = ground.Height;
@@ -32,6 +32,9 @@ internal sealed partial class MapScene
             {
                 var type = Map.GetGroundTile(tx, ty);
                 if (!IsLedge(type)) continue;
+                bool snowed = !Map.IsCave && Lying(tx, ty);
+                var face = snowed ? batches.For(SceneTextures.LedgeFaceIn(SeasonPalette.Winter, Land)) : ownFace;
+                var tufts = snowed ? batches.For(SceneTextures.LawnTuftIn(SeasonPalette.Winter), MeshPass.Ground) : ownTufts;
                 bool side = type != TileType.LedgeDown;
                 // Measured along the run (eastward, or southward for one hopped to a side) and across it, from the side one comes from
                 int along = side ? ty : tx, line = side ? tx : ty;

@@ -14,9 +14,8 @@
 #
 # Stood in for until plan 09 lands (L14): Giratina's shadow crossing the sky (the original's
 # StartDistortionWorldGiratinaShadowEvent) is a shadow sweeping over the stone (plan 09 · L11's effect), its cry, a
-# shake of the picture and the two looking round. Slabs do not
-# move yet (plan 01 · M8): the one here is a way down through a fade, so Cynthia does not ride it with the player but
-# is met again at its foot.
+# shake of the picture and the two looking round. The slab
+# carries the player alone, so Cynthia does not ride it with them but is met again at its foot.
 
 
 script OnEnter

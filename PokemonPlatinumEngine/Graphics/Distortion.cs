@@ -223,10 +223,36 @@ internal static class Distortion
         return null;
     }
 
+    /// <summary>
+    /// Whether what stands up out of a tile would reach out over a wall that is walked on, or over the floor or the ceiling such a
+    /// wall meets, once the world has turned (<see cref="GravityView"/>): then nothing tall stands there.
+    /// </summary>
+    public static bool OverAWall(Map map, int x, int z)
+    {
+        if (map.Gravity is not { } gravity) return false;
+        foreach (var net in gravity.Nets)
+        {
+            bool beside = z >= net.Z - 1 && z < net.Z + net.Rows + 7;
+            if (!beside) continue;
+            if (x < gravity.FloorWidth)
+            {
+                // (the floor stands at the wall's side as a wall itself)
+                if (net.Side == GravitySide.West ? x >= net.Edge && x < net.Edge + 7 : net.Side == GravitySide.East && x < net.Edge && x >= net.Edge - 7) return true;
+            }
+            else if (net.Side == GravitySide.Ceiling)
+            {
+                // ... and so does the wall at its ceiling's, and the ceiling at its wall's
+                if (x >= net.On!.X + net.On.Cols - 6 && x < net.On.X + net.On.Cols) return true;
+            }
+            else if (net.Side == GravitySide.West ? x >= net.X + net.Cols - 2 && x < net.X + net.Cols : x >= net.X && x < net.X + 2) return true;
+        }
+        return false;
+    }
+
     /// <summary>The columns that stand up out of a tile of rock: where each is, how wide and how high. None that would hide ground one walks.</summary>
     public static IEnumerable<(float X, float Z, float Wide, float High)> ColumnsAt(Map map, int x, int z)
     {
-        if (!map.InBounds(x, z) || map.GetGroundTile(x, z) != TileType.Rock || !map.IsSolid(x, z)) yield break;
+        if (!map.InBounds(x, z) || map.GetGroundTile(x, z) != TileType.Rock || !map.IsSolid(x, z) || OverAWall(map, x, z)) yield break;
         bool Free(int dz) => !map.InBounds(x, z - dz) || map.IsSolid(x, z - dz);
         float most = !Free(1) ? 0.14f : !Free(2) ? 0.5f : 1.5f;
         // (they stand in groups)

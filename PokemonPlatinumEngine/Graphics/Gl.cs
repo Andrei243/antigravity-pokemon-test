@@ -27,6 +27,7 @@ internal static unsafe class Gl
     private static delegate* unmanaged<uint, byte*> getString;
     private static delegate* unmanaged<uint, uint, void> bindTexture;
     private static delegate* unmanaged<uint, uint, int, void> texParameteri;
+    private static delegate* unmanaged<uint, void> depthFunc;
     private static bool looked;
 
     private static void Look()
@@ -39,6 +40,7 @@ internal static unsafe class Gl
             if (NativeLibrary.TryGetExport(library, "glFinish", out var f)) finish = (delegate* unmanaged<void>)f;
             if (NativeLibrary.TryGetExport(library, "glBindTexture", out var b)) bindTexture = (delegate* unmanaged<uint, uint, void>)b;
             if (NativeLibrary.TryGetExport(library, "glTexParameteri", out var t)) texParameteri = (delegate* unmanaged<uint, uint, int, void>)t;
+            if (NativeLibrary.TryGetExport(library, "glDepthFunc", out var d)) depthFunc = (delegate* unmanaged<uint, void>)d;
             if (NativeLibrary.TryGetExport(library, "glGetString", out var g)) getString = (delegate* unmanaged<uint, byte*>)g;
             // What came after OpenGL 1.1 the system's library gives out only by name, and only while a window is open
             delegate* unmanaged<byte*, nint> ask = null;
@@ -139,6 +141,24 @@ internal static unsafe class Gl
         if (getString == null) return null;
         byte* name = getString(RendererName);
         return name == null ? null : Marshal.PtrToStringUTF8((nint)name);
+    }
+
+    /// <summary>Whether what is drawn next covers whatever lies nearer, its own depth written over it (a hole let into a floor), until it is put back. False where it can't be done.</summary>
+    public static bool DrawOverDepth(bool on)
+    {
+        Look();
+        if (depthFunc == null) return false;
+        depthFunc(on ? 0x0207u : (uint)Lequal);
+        return true;
+    }
+
+    /// <summary>Whether only what something nearer hides is drawn next (someone seen through the stone before them), until it is put back. False where it can't be done.</summary>
+    public static bool DrawOnlyHidden(bool on)
+    {
+        Look();
+        if (depthFunc == null) return false;
+        depthFunc(on ? 0x0204u : (uint)Lequal);
+        return true;
     }
 
     /// <summary>

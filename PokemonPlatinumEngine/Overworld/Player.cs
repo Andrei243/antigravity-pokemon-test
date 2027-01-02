@@ -246,6 +246,7 @@ public class Player
     private Direction movingDir = Direction.Down;
     private TravelMode modeAfter;
     private StepKind stepKind;
+    private Direction turnFacing;
     private bool mounting;
 
     // The height underfoot; unknown after being put somewhere, until the next update looks at the map
@@ -268,6 +269,13 @@ public class Player
 
     /// <summary>True when the step that just ended took the player out onto the water.</summary>
     public bool JustRodeOut { get; private set; }
+
+    /// <summary>
+    /// A step under way that turns the player's footing (the Distortion World's walls; <see cref="Overworld.Gravity"/>): the tile it
+    /// leaves, the one it comes to and how much of it has passed; null on any other step and between steps.
+    /// </summary>
+    public ((int X, int Y) From, (int X, int Y) To, float Progress)? TurningOver =>
+        IsMoving && stepKind == StepKind.Turn ? ((GridX, GridY), (targetGridX, targetGridY), moveProgress) : null;
 
     /// <summary>The tile a step in progress is taking the player to; where they stand, between steps.</summary>
     public (int X, int Y) Heading => IsMoving ? (targetGridX, targetGridY) : Standing;
@@ -904,6 +912,7 @@ public class Player
         height = toHeight;
         standing = toHeight;
         Mode = modeAfter;
+        if (stepKind == StepKind.Turn) Facing = movingDir = turnFacing;
         // Off the water, Sharpedo goes home (plan 23, Alola's water ride)
         if (Mode != TravelMode.Surfing && RidePager.IsWaterRide(Steed)) SetJet(null);
         offX = offY = 0;
@@ -1315,6 +1324,9 @@ public class Player
         }
     }
 
+    /// <summary>How long a step that turns one's footing takes (<see cref="StepKind.Turn"/>).</summary>
+    public const float TurnSeconds = 0.62f;
+
     private void Begin(Map map, FieldStep step, Direction dir, bool sliding = false, float? tilesPerSecond = null,
         PokemonPlatinumEngine.Overworld.Heading? diagonal = null)
     {
@@ -1338,18 +1350,21 @@ public class Player
         stepKind = step.Kind;
         // A hop over a ledge takes as long as a step; a climb takes as long as the tiles it covers, and a jump from
         // a ramp, which flies, two thirds as long
-        stepRate = step.Kind switch { StepKind.Climb => speed / tiles, StepKind.Jump => speed * 1.5f / tiles, _ => speed };
+        stepRate = step.Kind switch { StepKind.Climb => speed / tiles, StepKind.Jump => speed * 1.5f / tiles,
+            // (the footing turns in a little over half a second, wherever on the map the wall is laid out)
+            StepKind.Turn => 1f / TurnSeconds, _ => speed };
+        if (step.Kind == StepKind.Turn && map.Gravity?.From(GridX, GridY, dir) is { } turn) turnFacing = turn.Facing;
         // A diagonal crosses √2 of a tile at the same speed over the ground (plan 30 · FM2)
         if (diagonal != null) stepRate = speed / MathF.Sqrt(2f);
         stride = speed;
-        hopArc = step.Kind switch { StepKind.Hop => 16f, StepKind.Land => 9f, StepKind.Jump => 8f + 6f * tiles, _ => 0f };
+        hopArc = step.Kind switch { StepKind.Hop => 16f, StepKind.Land => 9f, StepKind.Jump => 8f + 6f * tiles, StepKind.Turn => 14f, _ => 0f };
         IsHoppingLedge = hopArc > 0f;
         IsSliding = sliding;
         IsMoving = true;
         // A step stands them up from whatever a script set them in (plan 11 · C7)
         Posed = null;
         moveProgress = 0f;
-        if (step.Kind is StepKind.Hop or StepKind.Jump) AudioManager.PlaySound("ledge");
+        if (step.Kind is StepKind.Hop or StepKind.Jump or StepKind.Turn) AudioManager.PlaySound("ledge");
         else if (Mode is not (TravelMode.Surfing or TravelMode.Diving) && SoundBank.StepSound(map.BehaviourAt(step.X, step.Y)) is { } footfall) AudioManager.PlaySound(footfall);
     }
 

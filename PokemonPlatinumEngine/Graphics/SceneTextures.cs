@@ -24,20 +24,22 @@ internal static class SceneTextures
     {
         ownerThread = Environment.CurrentManagedThreadId;
         _ = White; _ = Bark; _ = BirchBark; _ = PalmBark; _ = Frond; _ = Plants; _ = Leaves; _ = LeafShell; _ = Needles; _ = TallGrass; _ = Kelp; _ = LawnTuft; _ = Flowers; _ = Reeds; _ = LilyPads; _ = Floes; _ = LedgeFaceIn(SeasonPalette.Default); _ = RockLedgeFace;
-        _ = BankFaceIn(SeasonPalette.Default); _ = RockFace; _ = PowerFace; _ = Waterfall; _ = IslandUnderside; _ = DistortionFace; _ = DistortionLedge; _ = DistortionGrowths; _ = DistortionGleam;
+        _ = BankFaceIn(SeasonPalette.Default); _ = RockFace; _ = PowerFace; _ = Waterfall; _ = IslandUnderside; _ = DistortionFace; _ = DistortionLedge; _ = DistortionGrowths; _ = DistortionGleam; _ = DistortionRaft;
         _ = LeagueFace(LeagueArt.Stone.Slate); _ = LeagueFace(LeagueArt.Stone.Basalt); _ = LeagueFace(LeagueArt.Stone.Marble);
         _ = LeagueFace(LeagueArt.Stone.Sandstone); _ = RoomFace;
         _ = TimberFace; _ = CaveFace(CaveLook.Ruins); _ = CaveFace(CaveLook.Charred);
-        _ = LightPool; _ = LampGlow; _ = SoftGlow; _ = WindowLight; _ = CragFace; _ = CragHoldsIn(null); _ = CragThings; _ = HeightThings;
+        _ = LightPool; _ = LampGlow; _ = SoftGlow; _ = WindowLight; _ = CragFace; _ = CragHoldsIn(null); _ = CragThings; _ = HeightThings; _ = SnowFaceIn(null); _ = SnowThingsIn(null);
         // The kinds of cave (style guide, "Caves", "Kinds of cave"): a face and a sheet of what stands there to each
         foreach (var kind in Enum.GetValues<CaveKind>()) { _ = CaveRock(kind); _ = CaveHolds(kind); _ = CaveThings(kind); _ = CaveLedge(kind); }
         // Unova's seasons' plants (plan 22 · U3), and every region's own (Lands): small sheets, made once, so a chunk baked in any finds them
         var unova = Lands.OfRegion("Unova");
         foreach (var season in Enum.GetValues<Core.Season>()) Greens(SeasonPalette.For(season), unova);
+        // (and snow country's, which is drawn as winter is in any region)
+        Greens(SeasonPalette.Winter, null);
         foreach (var land in Lands.All)
         {
-            Greens(land.Green ?? SeasonPalette.Default, land);
-            _ = CragFaceIn(land); _ = CragHoldsIn(land); _ = CragThingsIn(land);
+            Greens(land.Green ?? SeasonPalette.Default, land); Greens(SeasonPalette.Winter, land);
+            _ = CragFaceIn(land); _ = CragHoldsIn(land); _ = CragThingsIn(land); _ = SnowFaceIn(land); _ = SnowThingsIn(land);
         }
         static void Greens(SeasonPalette green, Land? land)
         {
@@ -182,6 +184,10 @@ internal static class SceneTextures
     /// <summary>The face of a cliff in the open and what stands on its top and lies under trees (style guide, "Livelier land", "Crags and the edges of woods").</summary>
     public static Texture2D CragFace => CragFaceIn(null);
     public static Texture2D CragFaceIn(Land? land) => Get(land == null ? "crag_face" : "crag_face_" + land.Key, () => Lands.Recut(land, Crags.Face()), repeat: true);
+    /// <summary>A cliff's face and what stands on the crags in snow country (style guide, "Livelier land", "Snow country").</summary>
+    public static Texture2D SnowFaceIn(Land? land) => Get(land == null ? "snow_face" : "snow_face_" + land.Key, () => SnowCountry.Cap(Lands.Recut(land, Crags.Face())), repeat: true);
+    /// <inheritdoc cref="SnowFaceIn"/>
+    public static Texture2D SnowThingsIn(Land? land) => Get(land == null ? "snow_things" : "snow_things_" + land.Key, () => SnowCountry.Dust(Crags.Things(land)), repeat: false);
     /// <summary>What stands on the regions' heights (<see cref="Graphics.Heights"/>), a cell to a thing.</summary>
     public static Texture2D HeightThings => Get("height_things", Heights.Sheet, repeat: false);
     public static Texture2D CragThings => CragThingsIn(null);
@@ -212,6 +218,7 @@ internal static class SceneTextures
     public static Texture2D DistortionFace => Get("distortion_face", DistortionArt.Face, repeat: true);
     public static Texture2D DistortionLedge => Get("distortion_ledge", DistortionArt.LedgeFace, repeat: true);
     public static Texture2D Distortion => Get("distortion", DistortionArt.Sheet, repeat: false);
+    public static Texture2D DistortionRaft => Get("distortion_raft", DistortionArt.Raft, repeat: false);
     public static Texture2D DistortionGrowths => Get("distortion_growths", DistortionArt.GrowthSheet, repeat: false);
     public static Texture2D DistortionGleam => Get("distortion_gleam", DistortionArt.Gleam, repeat: false);
     public static Texture2D VoidIslands => Get("void_islands", DistortionArt.IslandSheet, repeat: false);
@@ -288,6 +295,22 @@ internal static class SceneTextures
     public static Texture2D SummitMouth => Get("summit.mouth", () => SummitArt.Whirl(SummitArt.MouthWide, grey: true), repeat: false);
     /// <summary>The light in the carving of a summit's floor.</summary>
     public static Texture2D SummitGlow(Summit plan) => Get($"summit.glow.{plan.Look}", () => SummitFloor.Glow(plan), repeat: false);
+    /// <summary>The Hall of Origin (style guide, under that name): what hangs under its edge, the glass of its floor and the light in its gold, the sheet of its plates and stars, and its halo's frames.</summary>
+    public static Texture2D OriginCurtain => Get("origin.curtain", OriginArt.Curtain, repeat: true);
+    /// <inheritdoc cref="OriginCurtain"/>
+    public static Texture2D OriginGlass(Summit plan) => Get("origin.glass", () => OriginArt.Glass(plan), repeat: false);
+    /// <inheritdoc cref="OriginCurtain"/>
+    public static Texture2D OriginGlow(Summit plan) => Get("origin.glow", () => OriginArt.Glow(plan), repeat: false);
+    /// <inheritdoc cref="OriginCurtain"/>
+    public static Texture2D OriginThings => Get("origin.things", OriginArt.Sheet, repeat: false);
+    /// <inheritdoc cref="OriginCurtain"/>
+    public static Texture2D OriginHalo => Get("origin.halo", OriginArt.Halo, repeat: false);
+    /// <summary>What a battle's stage in the hall shows of the same, drawn smooth.</summary>
+    public static Texture2D OriginFloorSoft => Smooth("origin.soft.floor", () => OriginArt.FloorPicture(1024));
+    /// <inheritdoc cref="OriginFloorSoft"/>
+    public static Texture2D OriginHaloSoft => Smooth("origin.soft.halo", () => OriginArt.HaloPicture(768));
+    /// <inheritdoc cref="OriginFloorSoft"/>
+    public static Texture2D OriginWheelSoft => Smooth("origin.soft.wheel", () => OriginArt.WheelPicture(640));
     /// <summary>What a battle's stage on the summit shows of the same, drawn smooth.</summary>
     public static Texture2D SummitWheel => Smooth("summit.soft.wheel", () => SummitFloor.WheelPicture(1024));
     /// <inheritdoc cref="SummitWheel"/>

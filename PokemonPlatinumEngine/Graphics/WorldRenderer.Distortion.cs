@@ -39,13 +39,13 @@ public sealed partial class WorldRenderer
         var size = new Vector2(across, tall);
         // What the camera looks at, in texels of the picture: a tile to the south is a little less than one across
         float down = tile.Y * high / (tile.X * wide);
-        var look = new Vector2(camera.Target.X, camera.Target.Z * down) * GroundBaker.ArtTile;
+        var look = new Vector2(camera.Target.X + (walls != null ? walls.Unfolded - walls.Feet.X : 0f), camera.Target.Z * down) * GroundBaker.ArtTile;
         // The heart of the whirl hangs over a room's far end, or under the middle of a floor, a long way down
         bool lair = map.Name.EndsWith("GiratinaRoom", StringComparison.Ordinal);
-        var heart = lair ? new Vector2(15.5f, 11.5f * down) * GroundBaker.ArtTile : new Vector2(map.Width / 2f, map.Height / 2f * down) * GroundBaker.ArtTile;
+        var heart = lair ? new Vector2(15.5f, 11.5f * down) * GroundBaker.ArtTile : new Vector2(map.FloorWidth / 2f, map.Height / 2f * down) * GroundBaker.ArtTile;
         float follows = lair ? 0.55f : 0.16f;
         var middle = size / 2f + (heart - look) * follows + (lair ? new Vector2(0f, -size.Y * 0.1f) : new Vector2(0f, -size.Y * 0.16f));
-        shaders.SetVoid(size, middle, look * 0.2f, Core.Accessibility.ReduceMotion ? 0f : (float)(Life.Now % 36000.0), lair ? 1f : 0f);
+        shaders.SetVoid(size, middle, look * 0.2f, Core.Accessibility.ReduceMotion ? 0f : (float)(Life.Now % 36000.0), lair ? 1f : 0f, walls?.Roll ?? 0f);
         // (kept with room to spare, so that a lens that widens doesn't make it again every frame)
         if (whirl is not { } held || held.Texture.Width < across || held.Texture.Height < tall)
         {
@@ -74,8 +74,16 @@ public sealed partial class WorldRenderer
         farIslands.Clear();
         Distortion.FarIslands(map.Name, look, size, Life.Now, farIslands);
         bool shadow = false;
-        foreach (var island in farIslands)
+        float roll = walls?.Roll ?? 0f, cos = MathF.Cos(roll), sin = MathF.Sin(roll);
+        foreach (var far in farIslands)
         {
+            // (the void turns with the world, about the middle of the picture)
+            var island = far;
+            if (roll != 0f)
+            {
+                var off = far.At - size / 2f;
+                island = far with { At = size / 2f + new Vector2(off.X * cos + off.Y * sin, off.Y * cos - off.X * sin) };
+            }
             if (island.Layer > 0 && !shadow) { shadow = true; DrawTheShadow(map, size, texel); }
             var src = DistortionArt.Island(island.Look);
             bool near = island.Layer > 0;
@@ -83,7 +91,7 @@ public sealed partial class WorldRenderer
             float scale = texel * (near ? 1f : 0.5f);
             var at = new Vector2(MathF.Round(island.At.X) * texel, MathF.Round(island.At.Y) * texel);
             var tint = near ? new Color(150, 146, 190, 215) : new Color(108, 104, 160, 150);
-            Raylib.DrawTexturePro(SceneTextures.VoidIslands, src, new Rectangle(at.X, at.Y, src.Width * scale, src.Height * scale), new Vector2(src.Width, src.Height) * scale / 2f, island.Turns * 90f, tint);
+            Raylib.DrawTexturePro(SceneTextures.VoidIslands, src, new Rectangle(at.X, at.Y, src.Width * scale, src.Height * scale), new Vector2(src.Width, src.Height) * scale / 2f, island.Turns * 90f - roll * 180f / MathF.PI, tint);
         }
         if (!shadow) DrawTheShadow(map, size, texel);
     }
@@ -146,12 +154,17 @@ public sealed partial class WorldRenderer
         voidPieces.Clear();
         if (!map.IsVoid || NoVoidLife) return;
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map), lit = Brightness(rig);
+        // (on a step that turns the footing the player is on no tile: what is about the floor they leave goes with it)
+        if (walls is { Turned: true } && map.Gravity!.At(px, pz) == null && px >= map.FloorWidth) return;
         Distortion.Pieces(map, px, pz, Life.Now, vs, (x, z) => Relief.At(map, x, z), voidPieces);
         var sheet = SceneTextures.Distortion;
         Rlgl.DrawRenderBatchActive();
         Rlgl.DisableDepthMask();
-        foreach (var p in voidPieces)
+        foreach (var piece in voidPieces)
+        {
+            var p = walls is { Turned: true } ? piece with { At = walls.PlaceBeside(piece.At, new Vector3(px, 0f, pz)) } : piece;
             DrawUpright(sheet, p.Piece, SnapToTexel(p.At.X), p.At.Z, p.At.Y, p.Piece.Width * p.Size / 32f, p.Piece.Height * p.Size / 32f * vs, p.Lit ? Dimmed(p.Tint, 0.25f + 0.75f * lit) : p.Tint, camera, pitchDeg);
+        }
         Rlgl.DrawRenderBatchActive();
         Rlgl.EnableDepthMask();
     }

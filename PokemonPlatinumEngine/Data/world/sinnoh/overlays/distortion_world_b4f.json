@@ -1,15 +1,67 @@
 {
   "area": "distortion_world_b4f",
   "bgmTrack": "sinnoh/distortion_world",
+  // Up the wall and across the ceiling to the waterfall (the original's floating platforms 0 and 1, with the water that lies
+  // on the ceiling and is surfed on there), laid out flat east of the floors, the ceiling in chunks of its own
+  "walls": [
+    { "side": "East", "x": 72, "z": 19, "edge": 49, "plan": [
+      "#########",
+      "...######",
+      "...######",
+      "...######",
+      "...######",
+      "......###",
+      "......###",
+      "......###",
+      ".........",
+      "###......",
+      "###......",
+      "#########"
+    ] },
+    { "side": "Ceiling", "x": 104, "z": 24, "plan": [
+      "#######",
+      "..#####",
+      "..#####",
+      "......#",
+      "......#",
+      "......#",
+      "......#",
+      "......#",
+      "......#",
+      "####..#",
+      "####..#",
+      "####..#",
+      "####..#",
+      "~~~~~~#",
+      "##~~~~#",
+      "##~~~~#",
+      "##~~~~#",
+      "##~~~~#",
+      "#~~~~~#",
+      "#~~~~~#",
+      "#~~~~~#",
+      "#~~~~~#",
+      "##~~~~#",
+      "#######"
+    ] }
+  ],
+  "turns": [
+    { "x": 48, "z": 22, "way": "Right", "toX": 72, "toZ": 22, "back": "Left" },
+    { "x": 48, "z": 23, "way": "Right", "toX": 72, "toZ": 23, "back": "Left" },
+    { "x": 80, "z": 27, "way": "Right", "toX": 104, "toZ": 27, "back": "Left" },
+    { "x": 80, "z": 28, "way": "Right", "toX": 104, "toZ": 28, "back": "Left" },
+    { "x": 80, "z": 29, "way": "Right", "toX": 104, "toZ": 29, "back": "Left" }
+  ],
   "exits": [
     // The slabs: up to B3F (sMovingPlatformMapTemplateB4F_1 and B4F_2, paths 10 and 11) and down to B5F (B4F_3, path 12)
     { "x": 22, "z": 28, "map": "DistortionWorldB3F", "toX": 32, "toY": 41, "facing": "Down" },
     { "x": 38, "z": 37, "map": "DistortionWorldB3F", "toX": 48, "toY": 50, "facing": "Down" },
     { "x": 21, "z": 43, "map": "DistortionWorldB5F", "toX": 21, "toY": 43, "facing": "Down" },
-    // Up the wall (floating platform 0), across the ceiling (platform 1) to the waterfall that falls to B5F
-    // (sMapEventB4F_Waterfall, a cascade 42 tiles down): until gravity turns, the wall's foot carries the player to
-    // the shore of the pool the waterfall falls into
-    { "x": 48, "z": 22, "map": "DistortionWorldB5F", "toX": 44, "toY": 33, "facing": "Left" }
+    // The waterfall that falls from the ceiling's water into B5F's pool (sMapEventB4F_Waterfall, a cascade 42 tiles down)
+    { "x": 105, "z": 42, "map": "DistortionWorldB5F", "toX": 46, "toY": 42, "facing": "Left" },
+    { "x": 105, "z": 43, "map": "DistortionWorldB5F", "toX": 46, "toY": 43, "facing": "Left" },
+    { "x": 105, "z": 44, "map": "DistortionWorldB5F", "toX": 46, "toY": 44, "facing": "Left" },
+    { "x": 105, "z": 45, "map": "DistortionWorldB5F", "toX": 46, "toY": 45, "facing": "Left" }
   ],
   // Plan 02 · S12 (scripts/distortion_world_b4f.txt): Giratina passes twice, each once (sMapEventsB4F: 65, 57 and 98,
   // 56 to 57 of the Distortion World's space, each while its own flag is unset: the variables are ours, since a

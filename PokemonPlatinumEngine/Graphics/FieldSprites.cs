@@ -39,8 +39,22 @@ internal static class FieldSprites
     /// <summary>Whether a name is drawn at a grown region's scale.</summary>
     public static bool IsGrown(string name) => name.EndsWith(GrownMark, StringComparison.Ordinal);
 
-    /// <summary>The model a name is baked from: the name without its grown mark.</summary>
-    public static string ModelOf(string name) => IsGrown(name) ? name[..^GrownMark.Length] : name;
+    // What a name carries beside the grown mark where it is drawn as tall as the tallest card holds
+    private const string HighMark = "|high";
+
+    /// <summary>
+    /// The name a legendary Pokémon is drawn under in its own temple (style guide, "Spear Pillar", "The Hall of Origin"): at a grown
+    /// region's scale, and Arceus, whose three metres would leave it no taller than its halo's hub, as tall as Dialga and Palkia.
+    /// </summary>
+    public static string LordName(string name) => name.StartsWith("Arceus", StringComparison.Ordinal) ? name + HighMark + GrownMark : GrownName(name);
+
+    /// <summary>The model a name is baked from: the name without its marks.</summary>
+    public static string ModelOf(string name)
+    {
+        if (!IsGrown(name)) return name;
+        name = name[..^GrownMark.Length];
+        return name.EndsWith(HighMark, StringComparison.Ordinal) ? name[..^HighMark.Length] : name;
+    }
 
     /// <summary>
     /// How tall a Pokémon stands in a region whose people are grown, in tiles (plan 30 · FM6): 0.85 of its height in
@@ -49,7 +63,7 @@ internal static class FieldSprites
     public static float GrownHeight(float metres) => Math.Clamp(0.85f * metres, 0.35f, 3.5f);
 
     /// <summary>How tall a name stands in the field: <see cref="GrownHeight"/> where it carries the grown mark, else <see cref="FieldHeight"/>.</summary>
-    public static float HeightOf(string name) => IsGrown(name) ? GrownHeight(MetresOf(name)) : FieldHeight(MetresOf(name));
+    public static float HeightOf(string name) => name.EndsWith(HighMark + GrownMark, StringComparison.Ordinal) ? 3.7f : IsGrown(name) ? GrownHeight(MetresOf(name)) : FieldHeight(MetresOf(name));
 
     /// <summary>Raise when the field's baking changes, so cached field sprites are baked again.</summary>
     public const int BakeVersion = 1;

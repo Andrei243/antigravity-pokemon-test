@@ -75,7 +75,9 @@ public static class Overlays
                 return matrix.AreaKeys[own];
             return matrix.AreaAt(cx, cz) ?? world.MapOf(key)?.Area;
         }
-        bool Inside(int x, int z) => string.Equals(AreaAt(x, z), key, StringComparison.OrdinalIgnoreCase);
+        // (a wall of the Distortion World laid out flat east of the floors is the place's own)
+        bool OnAWall(int x, int z) => overlay.Walls?.Any(w => z >= w.Z && z < w.Z + w.Plan.Count && x >= w.X && x < w.X + w.Plan[z - w.Z].Length) == true;
+        bool Inside(int x, int z) => OnAWall(x, z) || string.Equals(AreaAt(x, z), key, StringComparison.OrdinalIgnoreCase);
         // The map the game makes of it, where the world loads
         var map = world.MapOf(key) is { } entry ? region.Maps?.FirstOrDefault(m => m.Name == entry.Name) : null;
         NPC? Built(string id) => map?.Everyone.FirstOrDefault(n => n.Key == id && n.ScriptFile == key);
