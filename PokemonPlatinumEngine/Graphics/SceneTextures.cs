@@ -290,6 +290,30 @@ internal static class SceneTextures
     public static Texture2D SummitRoot => Get("summit.root", SummitArt.Root, repeat: false);
     /// <inheritdoc cref="SummitCliff"/>
     public static Texture2D SummitThings => Get("summit.things", SummitArt.Sheet, repeat: false);
+    /// <summary>The side of a summit's floor by which summit it is, and of a piece that has come away from it (style guide, "Spear Pillar", "The Hall of Origin", "High places").</summary>
+    public static Texture2D CliffOf(Overworld.SummitLook look) => look switch
+    {
+        Overworld.SummitLook.Origin => OriginCurtain,
+        Overworld.SummitLook.Pillar => Get("pillar.wall", HighArt.PillarWall, repeat: true),
+        Overworld.SummitLook.Silver => Get("silver.cliff", HighArt.SilverCliff, repeat: true),
+        _ => SummitCliff
+    };
+    /// <inheritdoc cref="CliffOf"/>
+    public static Texture2D RootOf(Overworld.SummitLook look) => look == Overworld.SummitLook.Pillar ? Get("pillar.root", HighArt.PillarRoot, repeat: false) : SummitRoot;
+    /// <summary>The Bell Tower (style guide, "High places"): what is under its eaves, the roof of a storey further down and the wall it springs from, and the sheet of its bell, lanterns and leaves.</summary>
+    public static Texture2D PagodaEave => Get("pagoda.eave", PagodaArt.Eave, repeat: true);
+    /// <inheritdoc cref="PagodaEave"/>
+    public static Texture2D PagodaLower => Get("pagoda.lower", PagodaArt.Lower, repeat: false);
+    /// <inheritdoc cref="PagodaEave"/>
+    public static Texture2D PagodaWall => Get("pagoda.wall", PagodaArt.Wall, repeat: true);
+    /// <inheritdoc cref="PagodaEave"/>
+    public static Texture2D PagodaThings => Get("pagoda.things", PagodaArt.Sheet, repeat: false);
+    /// <summary>A rainbow laid on the clouds, in its own colours.</summary>
+    public static Texture2D Rainbow => Get("high.rainbow", HighSky.Bow, repeat: false);
+    /// <summary>What moves on Sky Pillar and Mt. Silver, and the light in the pillar's inlay.</summary>
+    public static Texture2D HighThings => Get("high.things", HighArt.Sheet, repeat: false);
+    /// <inheritdoc cref="HighThings"/>
+    public static Texture2D PillarGlow(Overworld.Summit plan) => Get("pillar.glow", () => HighArt.PillarGlow(plan), repeat: false);
     /// <summary>The whirl in the torn summit's floor, and the one in its gate's mouth: made the first time a summit that has one is drawn.</summary>
     public static Texture2D SummitTear => Get("summit.tear", () => SummitArt.Whirl(SummitArt.TearWide, grey: false), repeat: false);
     /// <inheritdoc cref="SummitTear"/>

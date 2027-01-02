@@ -16,8 +16,8 @@ internal sealed partial class MapScene
     // has come away. Nothing is drawn for the other sides, which the field's camera sees edge on or not at all
     private void AddSummitEdges(Summit plan, MeshBatches batches)
     {
-        var cliff = batches.For(plan.Look == SummitLook.Origin ? SceneTextures.OriginCurtain : SceneTextures.SummitCliff, MeshPass.Ground);
-        var root = batches.For(SceneTextures.SummitRoot, MeshPass.Ground);
+        var cliff = batches.For(SceneTextures.CliffOf(plan.Look), MeshPass.Ground);
+        var root = batches.For(SceneTextures.RootOf(plan.Look), MeshPass.Ground);
         const int cells = Summit.Cells;
         const float cell = 1f / cells;
         float texel = KitBuilder.Texel;

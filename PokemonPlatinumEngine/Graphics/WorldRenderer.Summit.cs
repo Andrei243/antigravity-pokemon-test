@@ -60,6 +60,11 @@ public sealed partial class WorldRenderer
             PaintOriginSky(camera, w, h);
             return;
         }
+        if (plan.Abroad)
+        {
+            PaintHighSky(map, plan, camera, hour, w, h);
+            return;
+        }
         float pitch = MapScene.PitchOf(map) * MathF.PI / 180f, down = GroundBaker.ArtTile * MathF.Sin(pitch);
         var at = new Vector2(camera.Target.X * GroundBaker.ArtTile, camera.Target.Z * down);
         var clouds = SummitSky.Stormed(SummitSky.ColoursAt(hour, plan.Look), hour, storm.Is);
@@ -77,6 +82,9 @@ public sealed partial class WorldRenderer
         // Other summits, and pieces of the temple that have drifted far, between the two layers of cloud
         if (plan.Look != SummitLook.Torn)
         {
+            // (their alpha stays out of the picture's own, which is laid over the scene's clear)
+            Rlgl.DrawRenderBatchActive();
+            Rlgl.ColorMask(true, true, true, false);
             var sheet = SceneTextures.SummitThings;
             var tone = Vector3.Lerp(clouds.Lit, clouds.Mid, 0.35f);
             var tint = new Color((byte)(Math.Clamp(tone.X, 0f, 1f) * 255f), (byte)(Math.Clamp(tone.Y, 0f, 1f) * 255f), (byte)(Math.Clamp(tone.Z, 0f, 1f) * 255f), (byte)255);
@@ -88,6 +96,8 @@ public sealed partial class WorldRenderer
                 var src = SummitArt.Peaks[piece].Source;
                 Raylib.DrawTextureRec(sheet, src, new Vector2(px - src.Width / 2f, pz - src.Height), tint);
             }
+            Rlgl.DrawRenderBatchActive();
+            Rlgl.ColorMask(true, true, true, true);
         }
         Layer(1f, NearMoves);
         Raylib.EndTextureMode();
@@ -141,6 +151,11 @@ public sealed partial class WorldRenderer
         if (plan.Look == SummitLook.Origin)
         {
             DrawOriginFlat(map, plan, camera);
+            return;
+        }
+        if (plan.Abroad)
+        {
+            DrawHighFlat(map, plan, camera, rig);
             return;
         }
         float pitchDeg = MapScene.PitchOf(map);
@@ -222,6 +237,11 @@ public sealed partial class WorldRenderer
         if (plan.Look == SummitLook.Origin)
         {
             DrawOriginAir(map, camera);
+            return;
+        }
+        if (plan.Abroad)
+        {
+            DrawHighAir(map, plan, camera, rig);
             return;
         }
         float pitchDeg = MapScene.PitchOf(map), vs = MapScene.VerticalScaleOf(map), lit = Brightness(rig), dim = 1f - lit;

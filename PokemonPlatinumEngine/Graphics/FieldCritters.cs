@@ -207,7 +207,7 @@ internal sealed class FieldCritters
     public void Gather(in WildMoment at, string region, List<Critter> into, List<WildQuad> quads)
     {
         var map = at.Map;
-        if (!Regions.TryGetValue(region, out var folk) || map.IsIndoors || map.IsVoid || map.IsUnderwater) return;
+        if (!Regions.TryGetValue(region, out var folk) || map.IsIndoors || map.IsVoid || map.IsUnderwater || Overworld.Summit.Is(map)) return;
         var dwellers = Array.Empty<Kin>();
         if (map.IsCave)
         {

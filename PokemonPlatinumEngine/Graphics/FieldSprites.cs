@@ -59,9 +59,11 @@ internal static class FieldSprites
 
     /// <summary>
     /// The name a legendary Pokémon is drawn under in its own temple (style guide, "Spear Pillar", "The Hall of Origin"): at a grown
-    /// region's scale, and Arceus, whose three metres would leave it no taller than its halo's hub, as tall as Dialga and Palkia.
+    /// region's scale, and Arceus, whose three metres would leave it no taller than its halo's hub, as tall as Dialga and Palkia, and Rayquaza, whose
+    /// coils are as deep as they are tall, on the largest card of all.
     /// </summary>
-    public static string LordName(string name) => name.StartsWith("Arceus", StringComparison.Ordinal) ? name + HighMark + GrownMark : GrownName(name);
+    public static string LordName(string name) => name.StartsWith("Arceus", StringComparison.Ordinal) ? name + HighMark + GrownMark
+        : name.StartsWith("Rayquaza", StringComparison.Ordinal) ? VastName(name) : GrownName(name);
 
     /// <summary>The model a name is baked from: the name without its marks.</summary>
     public static string ModelOf(string name)

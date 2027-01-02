@@ -64,7 +64,8 @@ public static class FieldAmbience
         // Over the clouds the wind never drops (style guide, "Spear Pillar")
         if (Summit.Is(map)) layers.Add(new AmbienceLayer(AmbienceBed.Wind, 0.5f, 0f));
         if (map.IsVoid) layers.Add(new AmbienceLayer(AmbienceBed.Void, 0.75f, 0f));
-        if (map.IsCave) layers.Add(new AmbienceLayer(AmbienceBed.Cave, 0.8f, 0f));
+        // (a high place the files call a cave is under the open sky)
+        if (map.IsCave && !Summit.Is(map)) layers.Add(new AmbienceLayer(AmbienceBed.Cave, 0.8f, 0f));
 
         if (!map.IsIndoors)
         {
