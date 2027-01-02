@@ -15640,6 +15640,8 @@ The user's ten answers of 2026-12-27 are in the plan ("Decisions for the user": 
 - **Who comes home late** (a quick reader's foe sets off while its attacker is still before it) is waited for, 0.9 s at the most.
 - **A miss** still goes all the way: the runner strikes the air before a foe that steps aside. Stopped by a protection it goes there too, and nobody gives way.
 - **Marks on the land** are the picture's: gone in 20 s, and with the battle; nothing of the map, the save or the grass hears of them.
+- **A giant's size and place** (IP11) are the picture's: 12 to 18 m as there is room, its middle metres behind its own place. The rules' two places, the line and how long a move waits for its body are what they are for its own size. A band in the bag, or a trainer's, only has the finder prefer a line with room behind them.
+- **The land's own weather and a battle's** (IP11): one a move calls stands in the land's place until the battle is over, even when it has ended itself, since the battle then has no weather; on the way out the land's is there again.
 
 ## Toma Lemnaru (the user, 2026-12-27)
 

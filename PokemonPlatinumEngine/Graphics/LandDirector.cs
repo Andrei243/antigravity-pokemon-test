@@ -35,7 +35,7 @@ internal readonly record struct LandMoment(BattleAnimator Anim, FxPlaces Places,
 /// nobody before them is taken (<see cref="BattleShots.First"/>); where none has, the menu's. The camera keeps to one side
 /// of the line wherever it can, so nobody changes hands from one shot to the next. GPU-free: a function of what it is told.
 /// </summary>
-internal sealed class LandDirector(BattlePlace place, OpenGround ground)
+internal sealed partial class LandDirector(BattlePlace place, OpenGround ground)
 {
     /// <summary>How tall a person stands for a shot's sake, and how far out from their middle, metres.</summary>
     public const double PersonTall = 1.65, PersonWide = 0.3;
@@ -116,16 +116,17 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
             // Whoever stands its ground is seen setting itself before anything leaves it
             if (cue == null && m.Anim.Time < act.Blow) (kind, subject) = (ShotKind.Attacker, act.Side == BattleSide.Player ? LandSubject.Own : LandSubject.Foe);
         }
-        var shot = MenuNow(m.OwnTall, m.FoeTall);
+        var shot = MenuHere(m);
         if (subject != LandSubject.Menu)
         {
             var side = subject is LandSubject.Own or LandSubject.Winners ? BattleSide.Player : BattleSide.Enemy;
-            var key = (kind, subject, m.Places.Height(side, 0), m.Places.Height(side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player, 0));
+            var key = (kind, subject, TallFor(side, m), TallFor(side == BattleSide.Player ? BattleSide.Enemy : BattleSide.Player, m));
             if (shotOf != key || !ReferenceEquals(shotCue, cue))
             {
                 (shotOf, shotCue) = (key, cue);
                 Asked++;
-                if (BattleShots.First(ground, place.Height, place.Houses, Ways(kind, subject, m.Places), Others(subject, m)) is { } found) shotKept = found;
+                if (subject is LandSubject.Own or LandSubject.Foe && GiantOn(side) is { } giant) shotKept = OfAGiant(side, giant, kind);
+                else if (BattleShots.First(ground, place.Height, place.Houses, Ways(kind, subject, m.Places), Others(subject, m)) is { } found) shotKept = found;
                 else
                 {
                     NoRoom++;
@@ -174,6 +175,8 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
     {
         if (act.Stage is { Rooted: true } || act.Stage is not { Across: true } && (act.Way is ActWay.Shoot or ActWay.Throw or ActWay.Self || act.Way == ActWay.Call && act.Call == CalledUp.Burst)) return null;
         if (m.Anim.Time > act.LastBlow + act.Holds + 0.75f) return null;
+        // (with a giant there, the shot that holds them both: one beside a runner would look at its toes, plan 50 · IP11)
+        if (AnyGiant) return MenuHere(m);
         if (with is not { } on || !ReferenceEquals(on.Act, act)) with = on = Settle(act, m);
         if (on.Side == 0) return null;
         return FromTheSide(act) ? on.Wide : Beside(act, m, m.Anim.Time, on.Side).Shot;
@@ -264,6 +267,12 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
             case ShotKind.Follow or ShotKind.MaxMove when cue != null:
                 // (what flies is left to cross the land: from its user, then on whom it lands)
                 return cue.ShownAge < BattleCamera.CutTime ? (ShotKind.Attacker, Of(cue.FromSide), cue) : (ShotKind.Target, Of(cue.ToSide), cue);
+            // (its trainer's call first: who calls is seen, and then what grows)
+            case ShotKind.Giant when cue is { Kind: CueKind.Dynamax } && cue.Lead > 0f && cue.Age < cue.Lead + BattleAnimator.DynamaxGrowStart && (cue.ToSide == BattleSide.Player || hasTrainer):
+                return (ShotKind.Trainer, cue.ToSide == BattleSide.Player ? LandSubject.Player : LandSubject.Trainer, null);
+            // (fallen in, it is a speck where a giant stood: the menu's shot has it)
+            case ShotKind.Giant when cue is { Kind: CueKind.DynamaxEnd } && cue.Age > BattleAnimator.DynamaxShrunk - 0.15f:
+                return (ShotKind.Overview, LandSubject.Menu, null);
             case ShotKind.Giant when cue != null:
                 return (kind, Of(cue.ToSide), cue);
             case ShotKind.Throw:
@@ -283,6 +292,7 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
                 return (kind, own ? LandSubject.Own : LandSubject.Foe, null);
         }
         if (choosing) return (ShotKind.Overview, LandSubject.Menu, null);
+        if (Changing(anim) is { } changes) return changes;
         // The battle over, as its lines are read
         if (anim.ClosingAge >= 0f)
             switch (anim.Closing!.Value.Kind)
@@ -351,7 +361,7 @@ internal sealed class LandDirector(BattlePlace place, OpenGround ground)
     /// <summary>Everybody who stands there, and who they are to a shot.</summary>
     private IEnumerable<(LandSubject Who, BattleBody Body)> Bodies(LandMoment m)
     {
-        BattleBody Of(BattleSide side, OpenVec at) => new(On(at, place), m.Places.Height(side, 0), m.Places.HalfWidth(side, 0));
+        BattleBody Of(BattleSide side, OpenVec at) => GiantBody(side) ?? new(On(at, place), m.Places.Height(side, 0), m.Places.HalfWidth(side, 0));
         if (m.Anim[BattleSide.Player, 0].Present) yield return (LandSubject.Own, Of(BattleSide.Player, place.Own));
         if (m.Anim[BattleSide.Enemy, 0].Present) yield return (LandSubject.Foe, Of(BattleSide.Enemy, place.Foe));
         yield return (LandSubject.Player, new BattleBody(On(place.Trainer, place), PersonTall, PersonWide));

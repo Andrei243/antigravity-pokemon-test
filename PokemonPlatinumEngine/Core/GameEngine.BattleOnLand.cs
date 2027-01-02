@@ -167,6 +167,7 @@ public partial class GameEngine
         var standing = open.Map.PeopleNear(m.Player, 26 * OpenPos.PerMetre, landStanding).Where(p => p.Present && p != m.Trainer && p.Look != NPC.ItemBallType).Select(p => p.Pos).ToList();
         m.Search = BattleGround.Find(open.Map, new BattleAsk(m.Player, m.Foe, own.Height * own.Scale, foe.Height * foe.Scale)
         {
+            OwnMayGrow = MayGrow(flow.Bag), FoeMayGrow = m.Trainer is { } grower && NpcOf(open.Map, grower).TrainerData is { } theirs && (theirs.DynamaxBand || theirs.MegaMaxBand),
             Afloat = m.Afloat, FoeHasTrainer = m.Trainer != null, Standing = standing, Sun = sun.Y > 0f ? new OpenVec(sun.X, sun.Y, sun.Z) : null
         });
         if (m.Search.Place is { } place)
@@ -176,6 +177,10 @@ public partial class GameEngine
             };
         return m.Ground != null;
     }
+
+    /// <summary>Whether the player has what lets a Pokémon of theirs Dynamax (plan 50 · IP11): their battles are fought where a giant has room.</summary>
+    private static bool MayGrow(Inventory bag) =>
+        new[] { BattleCore.DynamaxBandItem, BattleCore.MegaMaxBandItem }.Any(name => Data.ItemDatabase.Get(name) is { } band && bag.GetQuantity(band) > 0);
 
     // ------------------------------------------------------------------ the ways in and out (plan 50 · IP3)
 

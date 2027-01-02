@@ -385,6 +385,7 @@ internal sealed partial class LandTouch
         }
         ActedOfTheFourth(act, home, foeHome, toward, across, foe);
         ActedMore(act, home, foeHome, toward, across, me, foe);
+        ActedOfTheSixth(act, home, foeHome, toward, across, foe);
         // What fire, water and ice leave where they land
         if (act.Way is not ActWay.Call && act.Lands) Ground(act, foeHome, toward, across, length, foe);
     }

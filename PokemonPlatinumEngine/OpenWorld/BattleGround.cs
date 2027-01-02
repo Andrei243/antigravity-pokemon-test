@@ -26,6 +26,13 @@ public sealed record BattleAsk(OpenPos Player, OpenPos Foe, double OwnMetres, do
     /// <summary>Metres more on the line's length and half as much on its width, for a battle that wants room (a giant's, a double's; plan 50 · IP11, IP12).</summary>
     public double MoreRoom { get; init; }
 
+    /// <summary>
+    /// Whether the player's Pokémon and the foe may Dynamax there (a band in the bag, a trainer's; plan 50 · IP11): a line with room
+    /// behind them for a giant is preferred, as the sun is, and never asked for, since a giant is as tall as there is room for.
+    /// </summary>
+    public bool OwnMayGrow { get; init; }
+    public bool FoeMayGrow { get; init; }
+
     /// <summary>How tall a Pokémon is drawn in a battle on the land (decision 2): its own height between 0.6 m and 5 m.</summary>
     public static double InField(double metres) => Math.Clamp(metres, 0.6, 5.0);
 
@@ -114,6 +121,9 @@ public sealed class BattlePlace
     /// <summary>The buildings near, which a camera keeps further off than a wall (<see cref="BattleShots.OffAHouse"/>).</summary>
     public IReadOnlyList<OpenBox> Houses => sheet.Houses;
 
+    /// <summary>What stands near with its box, which a giant and the camera on it keep out of (plan 50 · IP11).</summary>
+    internal BattleThings.Nearby Things => sheet.Things;
+
     /// <summary>The line's way as a yaw.</summary>
     public int Yaw => OpenTriangles.YawOf(Way.X, Way.Z);
 
@@ -188,7 +198,7 @@ public static class BattleGround
 
     // What a line costs: a metre slid, half a turn turned, a slope of one in one along and across, a metre of hump, the shade, the camera on its other side, one side alone
     private const double SlideCost = 0.12, TurnCost = 0.35;
-    internal const double RiseCost = 0.9, AcrossCost = 0.7, BumpCost = 0.25, ShadeCost = 0.6, OtherSideCost = 0.05, OneSideCost = 0.1;
+    internal const double RiseCost = 0.9, AcrossCost = 0.7, BumpCost = 0.25, ShadeCost = 0.6, OtherSideCost = 0.05, OneSideCost = 0.1, GiantCost = 1.1;
 
     // The turns' sines and cosines, a sixteenth of a turn each
     private static readonly (double Sin, double Cos)[] turns = MakeTurns();
@@ -370,6 +380,9 @@ internal sealed class BattleLine(OpenMap map, BattleAsk ask, BattleSheet sheet, 
         bool sunlit = Sunny(a) && Sunny(middle) && Sunny(b);
         if (!sunlit) cost += BattleGround.ShadeCost;
         if (best != null && cost >= best.Cost) return BattleFault.None;
+        foreach (bool mine in stackalloc[] { true, false })
+            if (mine ? ask.OwnMayGrow : ask.FoeMayGrow) cost += BattleGround.GiantCost * (1 - RoomBehind(mine ? a : b, mine ? -1 : 1, dx, dz));
+        if (best != null && cost >= best.Cost) return BattleFault.None;
         best = new BattlePlace(sheet)
         {
             Own = a, Foe = b, Trainer = (camera > 0 ? left : right)!.Value, FoeTrainer = theirs ?? b, Way = new OpenVec(dx, 0, dz),
@@ -377,6 +390,20 @@ internal sealed class BattleLine(OpenMap map, BattleAsk ask, BattleSheet sheet, 
             Slid = slid, Turned = turned, Rise = rise, Sunlit = sunlit, Cost = cost
         };
         return BattleFault.None;
+    }
+
+    // How much of the ground a giant would stand on behind a place is clear and no cliff's, 0 to 1
+    private double RoomBehind(OpenVec at, int way, double dx, double dz)
+    {
+        int clear = 0, asked = 0;
+        for (double s = 4; s <= 15; s += 2.75)
+            foreach (double off in stackalloc[] { -4.5, 0, 4.5 })
+            {
+                asked++;
+                double x = at.X + dx * s * way - dz * off, z = at.Z + dz * s * way + dx * off, y = Land(x, z);
+                if (Math.Abs(y - at.Y) < 3.4 && (sheet.Things.StandingAt(x, y, z) is not { } thing || thing.Y1 - y < 1.5) && map.Ground.Underside(x, z, y + 1, y + 12) == null) clear++;
+            }
+        return clear / (double)asked;
     }
 
     private OpenVec On(double x, double z) => new(x, sheet.At(x, z) ?? 0, z);

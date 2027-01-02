@@ -26,6 +26,12 @@ internal interface IOpenGuest
     /// </summary>
     StageLight Wash => StageLight.None;
 
+    /// <summary>How much of the land's own weather falls and is in its light, 0 to 1: a battle's move puts it away over a second (plan 50 · IP11).</summary>
+    float OwnWeather => 1f;
+
+    /// <summary>The weathers a battle's moves have called, and how much of each there is: they fall out of the whole sky beside the land's own or in its place.</summary>
+    void Called(System.Collections.Generic.List<(Overworld.FieldWeather Weather, float Share)> into) { }
+
     /// <summary>Whether no undergrowth is drawn at a place (it is the picture's alone, and a bush hides whoever fights behind it).</summary>
     bool Clears(Vector3 at) => false;
 
