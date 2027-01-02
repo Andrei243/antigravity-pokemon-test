@@ -288,7 +288,7 @@ public static partial class SoundBank
                 d.Noise(0, 0.014f, Filter.Band, 1900f, 1500f, 0.7f, 2.2f, 0.05f, 2f);
                 d.Thump(0, 0.035f, 240f, 130f, 0.35f, 0.25f);
                 d.Noise(0.02f, 0.06f, Filter.Band, 2600f, 2000f, 0.14f, 1f, 0.2f, 1.5f);
-                return Finish(d.S, 0.16f);
+                return Finish(d.S, 0.20f);
             case "hoof_soft":
                 // A hoof on turf or earth: a deep round thud, the ground giving under it
                 d = new SoundDesign(0.2f, 0x400Fu);
