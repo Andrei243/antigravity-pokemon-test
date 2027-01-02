@@ -26014,7 +26014,7 @@ way -
   * cry Mesprit
   = VAR_DISTORTION_WORLD_PROGRESS 0 -> 4
 === distortion_world_b2f.Cynthia
-from Cynthia at 20,22 of DistortionWorldB2F
+from Cynthia at 75,20 of DistortionWorldB2F
 way -
   Cynthia> The stones here don't lie in one plane. Some hang over the others, and a wall is as good a floor as any.
   Cynthia> We'll cover more of it apart. You take whichever way opens to you, and I'll take another. Call out if you find Cyrus, or Giratina.
