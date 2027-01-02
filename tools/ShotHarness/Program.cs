@@ -270,6 +270,8 @@ if (mode == "liveproto") h.LiveProtoMode();
 if (mode == "landproto") h.LandProtoMode();
 // Plan 50 · IP2: battles drawn on the land they were met on, by the game itself behind a switch only this mode turns on (not part of all)
 if (mode == "land") h.LandMode();
+// Plan 50 · IP11: what lasts and what is giant, looked at on the land (not part of all)
+if (mode == "landlast") h.LandLastMode();
 // Plan 50 · IP4: moves played by bodies that really move, on four grounds beside today's stage, with their checks (not part of all)
 if (mode == "inplace") h.InPlaceMode(args.Skip(2).ToArray());
 // Plan 49 · LB4: a battle in real time through the game's own face, its arenas and boards of moves from its camera (not part of all)
